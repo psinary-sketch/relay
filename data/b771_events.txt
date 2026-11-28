@@ -111,7 +111,7 @@ COMPONENT 1:
      FINDINGS OWED" (relay 09411ea6, 04:51:12Z, step 5); the price-foot reader set to b771's eight figures and the post-seal count to none,
      b770 having written no post-seal bank (relay 6455b0c3, 04:54:30Z, step 6); the dry PENDING at 04:54:56Z on data/b771_ceiling.txt.
 
-    (20) THE TOOL'S [CLOSE ; REPEAT b770 events (56)]: [K34] REPAIRED, THE SHARED LINE. VERSION v1.38.33 to v1.38.34 (the Edit tool,
+    (20) THE TOOL'S [CLOSE ; REPEAT b770 events (56)]: [K34] REPAIRED, THE SHARED LINE; ITS COMMIT REFUSED ONCE, A SEND ENDED AT A GUARD. VERSION v1.38.33 to v1.38.34 (the Edit tool,
      04:47:30Z); the repair's commit refused by the one-call tool at 04:56:29Z, tools/terminal_table.py a shared tool outside act_current's
      shared_edits (defect (j)); `amend.py shared --staged --write` (04:56:46Z) wrote shared_edits ['tools/terminal_table.py'],
      data/act_current.json staged beside the repair and the commit sent again: relay 4d771857 at 04:57:03Z, v1.38.34, step 7
@@ -217,7 +217,7 @@ COMPONENT 4:
      cited (data/b771_misses.txt (8)). The renders compiled 7 of 7 after each pass (scratch compile771.py); committed relay 681f9f93
      (07:54:58Z, step 13) before any probe ran them.
 
-    (32) THE TOOL'S [CLOSE ; NEW]: THE ACT PART'S PROBE REFUSED FOUR TIMES, EACH CAUSE SET AND COMMITTED BEFORE THE NEXT. `fold.py checks
+    (32) THE TOOL'S [CLOSE ; NEW]: THE ACT PART'S PROBE REFUSED FOUR TIMES, EACH CAUSE SET AND COMMITTED BEFORE THE NEXT; A SEND ENDED AT A GUARD FOUR TIMES. `fold.py checks
      --part act` captured by scratch cap767.py: the first (probe771_act1.txt, 07:56:09Z) refused at import, the suite's REQUIRED_BANKS
      naming the papers' push capture, which the root's exclusion takes out, the name removed (relay e28dd122, 07:56:49Z, step 14); the
      second (probe771_act2.txt, 07:58:31Z) refused, the previous act's post-push combine not in its session's capture, b770 having run
@@ -306,3 +306,23 @@ COMPONENT 4:
      bank's until this row, the absence entered first. After it: chain771A106 ROWS 498836, WRITES LOST 0, 630 boundaries, one more than
      A105's 629 (09:45:50Z); harness771_106 3 of 3 AS WANTED (09:46:40Z), the harness 2.1.322 and the model claude-opus-5-5; one process,
      no lean (09:48:37Z); scratch tl771_o.txt no flag read 0 over 116 shell calls since :497712.
+
+    (39) THE SEAT'S [CLOSE ; REPEAT b770 events (125)]: STEP 23 COMMITTED, ITS FIRST SEND REFUSED ON ITS PHASE, A SEND ENDED AT A GUARD;
+     THE WORKLIST'S CHAIN; THE TOUCH READ BY HAND, ONE ROW SET; THE FOUR NEEDLE CALLS. The commit of rows (36) to (38) and of the face and
+     lock gate tools sent at 09:50:29Z under the phase 'close tools', refused by the one-call tool, the phase not one of its list, nothing
+     committed and no row written; sent again under 'component 4': relay aac58df2 (09:50:52Z, step 23), the scan PLACES 76, CONTROLS 8 OF
+     8. The worklist's CHAIN and CHAIN_WORDS given aac58df2 (the Edit tool, 09:52Z) and committed before the entry's dry and the locator
+     read it: relay 5cdab8f8 (09:53:00Z, step 24). THE TOUCH READ: the entry by the record route's dry (09:53:28Z, scratch
+     entrydry771f.txt, 59 lines, its screens clean, read whole); its order paragraph naming the act's kind by [K27], which
+     tools/standing/cadence.py gives to LEAN AND NO PAPER (:41, :87-:90), where this act's is [K29], NO PAPER AND NO LEAN (:52, :92-:95;
+     scratch cadence771a.txt :1): the live composer's clause set (tools/acts/b771.py :5144, no line moving) and committed before the next
+     run, relay 8d406827 (09:55:45Z, step 25), b770's kept composer (:5439) left as carried and read by nothing; the trail composed by
+     scratch trailfull771.py (09:56:26Z, 59 lines, 11,140 characters); the locator's ten parts (09:57:21Z-10:00:49Z); the repairs bank's
+     STATE lines by the Grep tool, two where the locator's reader took one; the class of (a) to its root b767 (f) over the defects banks
+     of b767 to b770 (10:02Z); the roots bank by count (10:04:44Z); the dry again (10:02:40Z, scratch entrydry771g.txt) printing [K29] at
+     its :23; data/b771_touch.txt written by the Write tool (10:05Z), 50 rows, AGREES 50, DIFFERS 0 at this read, row (11) read DIFFERS
+     first and set. The heads of rows (20) and (32), whose bodies each name a refused send, given "A SEND ENDED AT A GUARD" by the Edit
+     tool, no line moving, as b770 gave its row (56) the words (data/b770_events.txt (107)). THE NEEDLE CALLS by tools/standing/needle.py
+     (data/b771_needle_calls.txt): the entry, 43 of 43 standing (10:07:01Z); the trail, 25 of 25 (10:07:29Z); the touch bank's foot,
+     'ROWS 50 ; AGREES 50 ; DIFFERS 0' standing (10:07:37Z); the arm G-TOUCH-READ on the composed sources PASS, its needle standing
+     (10:13:03Z, 317.7 s).
