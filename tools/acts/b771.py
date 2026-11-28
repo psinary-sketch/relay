@@ -7162,8 +7162,10 @@ def _trail_text_b771():
              ORD.open_line(op), '',
              '**The orders by the tool:** %d of %s open at PLACE-papers main, the open-orders line from tools/standing/orders.py’s output (its entry read outside quotations and hand sections, '
              'v1.27.0; a row ID’s token no order, v1.32.0).' % (len(op), len(ORD.read(ORD.trail('HEAD')))), '',
-             '**The standing versions:** %s to %s by the %d commits of (4), each with its planted control (relay data/b771_repairs.txt, data/b771_repair_controls.txt); HANDOFF.md written once '
-             'by tools/standing/handoff.py before the gate, at relay %s.' % (f['st_entering'], f['st_version'], len(K.STANDING_REPAIRS), (K.HANDOFF_COMMIT or 'NOT SET')[:8]), '',
+             '**The standing versions:** %s to %s by the %d commits of (4), each with its planted control (relay data/b771_repairs.txt, data/b771_repair_controls.txt); %s.' % (
+                 f['st_entering'], f['st_version'], len(K.STANDING_REPAIRS), ('HANDOFF.md written once by tools/standing/handoff.py before the gate, at relay %s' % K.HANDOFF_COMMIT[:8]) if K.HANDOFF_COMMIT
+                 else 'HANDOFF.md not written: tools/standing/handoff.py refused at its dry, this ruling carrying no clause opening “(n) THE DRAFT stands at” (tools/standing/handoff.py '
+                      ':65, :216-:221), and tools/standing/ moved by the commits of (4) alone (N2; relay data/b771_events.txt (46))'), '',   # ### b771, Component 4 (the Edit tool, 12:2xZ): the page's sentence read from the worklist, where the carry printed NOT SET
              '**The author’s name and address:** PREVIOUS ADDRESS: %s, the ORCID %s (relay data/b771_address_scan.txt).' % (f['addr'], f['orcid']), '',
              '**The standing line:** relay data/standing_clauses_v9.txt from `%s`; the touch read relay data/b771_touch.txt; the act’s counter '
              'CLAIM %d, CLOSE %d; REPEAT %d of %d, the closing carries the last figure; %s. %s' % (K.STANDING_COMMIT[:8], f['claim'], f['close'], rep, tot, _runs3_line(),
@@ -8196,7 +8198,7 @@ def _trail_text_b770_kept():
     ('arms left the arm list this act', 0, 0, 'arms', '### none: the run list 116.'),
 #⟪END⟫
 #⟪SECTION regspec 12⟫
-    ('shared banks written by ruling', 4, 4, 'banks', '### data/act_current.json at step zero, its shared_edits by amend.py shared at [K34]; the corrigenda bank, appended, row (91); HANDOFF.md by tools/standing/handoff.py before the gate (the standing clauses, Component 4); data/act_roots.txt at the root; data/arm_tags.json not written (outside (W)).'),   # ### b771, Component 4 (the Edit tool): b771's rows, where b770's stood
+    ('shared banks written by ruling', 3, 3, 'banks', '### data/act_current.json at step zero, its shared_edits by amend.py shared at [K34]; the corrigenda bank, appended, row (91); data/act_roots.txt at the root; HANDOFF.md not written, tools/standing/handoff.py refusing at its dry on this ruling`s wording (data/b771_events.txt (46)); data/arm_tags.json not written (outside (W)).'),   # ### b771, Component 4 (the Edit tool): b771's rows, where b770's stood; 12:2xZ, 4 to 3, the handoff page not written (events (46))
 #⟪END⟫
 #⟪SECTION regspec 13⟫
     ('computations run with free memory beneath the hold', 'BENEATH', 'BENEATH', 'computations', '### the 2,560 MB hold read before each suite part and computation; MEASURED off the defects bank.'),
