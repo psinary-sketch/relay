@@ -442,6 +442,17 @@ _rdn_strict = rdn; rdn = lambda name, optional=False: _rdn_strict(name, optional
 #⟪OVERRIDE record MARK 7606fc9891fa 1 REPAIR (reader)⟫
 DEFECT_ROW = R.DEFECT_ROW = P3.DEFECT_ROW = P7.DEFECT_ROW = re.compile(r"^    \(([a-z]'*)\) ")   # ### b754 (m''): any number of primes
 #⟪END⟫
+# ### b771, Component 4 (the Edit tool, 08:09Z): the act part's probe (07:57:37Z) refused at the template's line :499 -- b770, halted ahead of
+# ### its root on the author's answer ((R381)(1)), ran no post-push suite and no combine in its window (scratch tailfind770.py over the
+# ### session, 07:59Z-08:00Z, hits 0); its last suite step the seal (data/b770_steps.json :742-:746, relay 2c9d6e98 at 21:52:15Z). So where
+# ### no combine stands, the previous act's window opens at its step bank's last seal row, its pre-root steps and the halt among the commands
+# ### read (the transcript's ISO stamps against the row's `at`, edit_route.py :230); where a combine stands, the template's own reading
+#⟪OVERRIDE record MARK 17b90f8ee955 3⟫
+    first = [r['ts'] for r in rows if '%s_checks_postpush' % PREV in r['cmd'] and '--combine' in r['cmd']] \
+        or [s_['at'] for s_ in (json.loads(rdn('%s_steps.json' % PREV)).get('rows') or []) if s_.get('phase') == 'seal'][-1:]
+    if not first:
+        sys.exit('### THE PREVIOUS ACT`S POST-PUSH COMBINE IS NOT IN ITS SESSION`S CAPTURE AND ITS STEP BANK HOLDS NO SEAL ROW -- NOTHING READ')
+#⟪END⟫
 # ### b754, Component 1 (the Edit tool), tools/standing/ v1.34.0, (R364)(3)(v) and (viii): b753's override of _counter's read (the events
 # ### bank optional) retired -- the template's line now carries it, with the post-seal events bank read beside it and a letter of any number
 # ### of primes (record.tpl's _counter)
