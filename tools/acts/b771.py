@@ -488,8 +488,11 @@ DISPATCH_CMD = re.compile(r'(^|&&\s*|;\s*)gh workflow run\b|_record\.py (?:port)
 # ### b755, Component 6 (the Edit tool): the corrigendum's foot carries b754's post-seal events beside its events and defects
 # ### (data/b755_corrigendum.txt :47, "EVENTS 79, POST-SEAL 16, DEFECTS 70"); the template's reader wants the two side by side and refused
 # ### the foot; read with the post-seal count optional, the seven groups in the template's order
+# ### b771, Component 1 (the Edit tool, 04:50Z, before [K34]'s standing dry, as b770's [K31] set its carried price-foot reader before its
+# ### dry, relay 90085aff): (R381)(1)'s corrigendum is short and its FINDINGS entry is owed with this act's record (data/b771_misses.txt
+# ### (6)); its foot carries b770's banks by count in the template's form and "THE ENTRY AT FINDINGS OWED", read here as the seventh group
 #⟪OVERRIDE record MARK 909ece48c5e6 2⟫
-    ci = _bfig('%s_corrigendum.txt' % ACT, r'\*\*ITEMS (\d+): EVENTS (\d+), (?:POST-SEAL \d+, )?DEFECTS (\d+) ; CLAIM (\d+), CLOSE (\d+) ; REPEAT (\d+) ;.*THE ENTRY AT FINDINGS :(\d+)\.\*\*',
+    ci = _bfig('%s_corrigendum.txt' % ACT, r'\*\*ITEMS (\d+): EVENTS (\d+), (?:POST-SEAL \d+, )?DEFECTS (\d+) ; CLAIM (\d+), CLOSE (\d+) ; REPEAT (\d+) ;.*THE ENTRY AT FINDINGS :?(\d+|OWED)\b.*\.\*\*',
                'the corrigendum`s foot')
 #⟪END⟫
 # ### b754: b753's override of G-DIFFERS-ERRATA (two ERRATA entries at its sitting) retired; b754 writes no ERRATA entry ((R364)(6)), so
