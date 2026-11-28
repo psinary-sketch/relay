@@ -1,0 +1,19 @@
+{
+ "act": "b771",
+ "of": "b770",
+ "at": "2026-11-28T04:33:00Z",
+ "ruling": "(R381)(1)",
+ "reads": "scratch corr771.py 04:31:12Z; scratch tailfind770.py 04:31:32Z-04:31:40Z",
+ "copies": [
+  {"path": "data/b770_postlock_rows_scratch.txt", "sha256_16": "d2846e219e1a91af", "bytes": 134285, "lines": 1082, "lines_by_split": 1083},
+  {"path": "data/b770_events_pending_scratch.txt", "sha256_16": "4efa13165c770779", "bytes": 172385, "lines": 1356, "lines_by_split": 1357}
+ ],
+ "banks": {"events": {"rows": 179, "claim": 10, "close": 169, "repeat": 159}, "defects": {"rows": 36, "claim": 0, "close": 36, "repeat": 31}},
+ "correction": {"given": [1083, 1357], "true": [1082, 1356], "first_printed": "transcript line 483145"},
+ "claims_otherwise": [
+  {"clause": "(R381)(1)", "ruling": "the halting message at 2026-11-28T01:36Z", "bank": "transcript line 482996 at 2026-11-28T01:37:15Z"}
+ ],
+ "claims_as_banked": ["the scope read's heads", "(2) the root answer, data/b770_author_answers.txt :13, :16", "[K34] terminal_table.py :514, :592", "[K35] rootparts.py :104-:105, :150; push_gated.sh :239; commit.py :1250-:1251", "(8) cc2f3ba8"],
+ "corrigenda_row": 91,
+ "findings": "owed with b771's record"
+}
