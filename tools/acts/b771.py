@@ -5141,7 +5141,7 @@ def _finding_text_b771(f, S, rep, tot):
          '**The order of the act** (N2): the step-zero reads at %s and the chain read at %s, before the first write at %s (relay data/b771_stepzero.txt); step zero '
          'from %s (data/act_current.json) to its banks at %s; then, by time, %s; tools/standing/ and tools/terminal_table.py moved by the two commits of (4) alone, '
          'from %s to %s, VERSION moved by each, each with its planted control; each act tool committed before its run, a count, a read, a search or a compile check '
-         'naming its path being no run; the per-commit scan at every commit; by [K27], the act-root chain’s four parts not run at the suites or at the prev-mode '
+         'naming its path being no run; the per-commit scan at every commit; by [K29], the act-root chain’s four parts not run at the suites or at the prev-mode '
          'dry; the pre-lock comparison and the probe-path refusal printed before the lock gate (relay data/b771_prelock.txt, data/b771_pathrefusal.txt); the Project '
          'set built at the close from the close’s own export by [K24].' % (
              szt_[0].group(1), szt_[1].group(1), szt_[2].group(1), K.ACT_CURRENT_COMMIT[:8], K.STEPZERO_BANKS[:8],
