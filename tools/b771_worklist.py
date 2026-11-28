@@ -278,8 +278,76 @@ CHAIN_HALVES = (('b624', 'b658'), ('b659', 'b771'))
 CHAIN_QUARTERS = (('b624', 'b627'), ('b628', 'b631'), ('b632', 'b635'), ('b636', 'b658'))   # ### carried from b753
 FACES_PAGE = 'THE_CLAUSE_AND_ITS_COMPILED_FACES.md'
 ARCHIVE_DIR = 'archive/2026-10-22-b706-partner-copies'
-STANDING_ADDED = ()          # ### LEFT EMPTY BY (R380)(11): tools/standing/ moved under (8) alone, by the three commits 60e769a5, 75a8c747 and 9432d7ce changing VERSION and eight files more and adding hostmask.py, no arm name gained or lost (scratch armset770.py over 376e35db and HEAD, 2026-11-27T10:50:33Z: 106 quoted at each), so no standing arm added; b769's clause (R379)(11) set to b770's before the lock. b769's: by 48ccc5c7 and 84333f27, 106 at each (2026-11-26T00:18:35Z)
-SHARED_APPENDED = ('data/b675_corrigenda.txt',)   # ### (R364)(2): the corrigenda row
+STANDING_ADDED = ()          # ### LEFT EMPTY BY (R381)(4): tools/standing/ moved under (4) alone, by the two commits 4d771857 ([K34], VERSION, with tools/terminal_table.py outside it) and 1e31e754 ([K35], VERSION and commit.py), no arm name gained or lost (scratch armset771.py over 82f6484d and HEAD, 2026-11-28T07:02:20Z: 106 quoted at each), so no standing arm added; b770's clause (R380)(11) set to b771's at Component 4 (the Edit tool). b770's: by 60e769a5, 75a8c747 and 9432d7ce, 106 at each (2026-11-27T10:50:33Z)
+# ### b771, Component 4 (the Edit tool, 2026-11-28): (R381)(7) ROUTE (ii) -- "b770 stands HALTED, its banks enter this act's root" -- by the
+# ### route the root already carries: b698's root_banks names data/<act>_* and the worklist's SHARED_APPENDED (tools/b698_record.py
+# ### :1291-:1293), so every tracked bank of b770 stands here, 192 by git's list at HEAD ec50aed9 (scratch rootlist771.py, read-only,
+# ### 07:29:17Z): the 156 b770's own root route names now (its record tool loaded through the fold, root_banks() read) and the 36 its kinds
+# ### leave out (its events, defects, steps, scores, commands, exercises and the rest, written after a root by design; b770 is halted and
+# ### none is written after this act's root). Its 44 untracked files stay out -- the root names committed banks alone (G-ROOT-BANKS-
+# ### COMMITTED) -- the two copies of (R381)(1) among them, removed by nothing ((R381)(6)), their text in data/b770_events_postseal.txt.
+# ### No CR LF in any (scratch b770banks771.py, 07:26:04Z). The same tuple lets the suite's REQUIRED_BANKS name them and keeps the changed
+# ### ones (b770_bank_hashes.json, b770_address_scan_commits.txt) out of the prior-bank reading, the two other readers of this constant
+B770_ROOT_BANKS = (
+    'data/b770_address_scan.txt', 'data/b770_address_scan_commits.txt', 'data/b770_address_scan_postlock.txt',
+    'data/b770_amendments.json', 'data/b770_arm_seconds.json', 'data/b770_arm_seconds.txt', 'data/b770_arm_seconds_act.json',
+    'data/b770_arm_seconds_standing-a1.json', 'data/b770_arm_seconds_standing-a2.json', 'data/b770_arm_seconds_standing-b1.json',
+    'data/b770_arm_seconds_standing-b2a.json', 'data/b770_arm_seconds_standing-b2b.json', 'data/b770_arm_seconds_standing-b2c.json',
+    'data/b770_arm_seconds_standing-b2d.json', 'data/b770_arm_seconds_standing-b3.json', 'data/b770_arm_seconds_standing-c.json',
+    'data/b770_arms_prerun.txt', 'data/b770_arms_prerun_act.txt', 'data/b770_arms_prerun_standing-a1.txt',
+    'data/b770_arms_prerun_standing-a2.txt', 'data/b770_arms_prerun_standing-b1.txt', 'data/b770_arms_prerun_standing-b2a.txt',
+    'data/b770_arms_prerun_standing-b2b.txt', 'data/b770_arms_prerun_standing-b2c.txt', 'data/b770_arms_prerun_standing-b2d.txt',
+    'data/b770_arms_prerun_standing-b3.txt', 'data/b770_arms_prerun_standing-c.txt', 'data/b770_author_answers.json',
+    'data/b770_author_answers.txt', 'data/b770_author_words_preseal.txt', 'data/b770_bank_hashes.json', 'data/b770_carry_acts.txt',
+    'data/b770_carry_address_scan.txt', 'data/b770_carry_carry.txt', 'data/b770_carry_face.txt', 'data/b770_carry_lockgate.txt',
+    'data/b770_carry_prepaths.txt', 'data/b770_carry_worklist.txt', 'data/b770_ceiling.txt', 'data/b770_census_stepzero.txt',
+    'data/b770_citation_check.json', 'data/b770_citation_check.txt', 'data/b770_close_dry.txt', 'data/b770_closing_dry.txt',
+    'data/b770_commands.json', 'data/b770_commands.txt', 'data/b770_controls.txt', 'data/b770_controls_control.txt',
+    'data/b770_corrigendum.json', 'data/b770_corrigendum.txt', 'data/b770_corrigendum_landing.json', 'data/b770_defects.txt',
+    'data/b770_dispatch_rows.json', 'data/b770_events.txt', 'data/b770_events_postseal.txt', 'data/b770_exercise_act.json',
+    'data/b770_exercise_standing-a1.json', 'data/b770_exercise_standing-a2.json', 'data/b770_exercise_standing-b1.json',
+    'data/b770_exercise_standing-b2a.json', 'data/b770_exercise_standing-b2b.json', 'data/b770_exercise_standing-b2c.json',
+    'data/b770_exercise_standing-b2d.json', 'data/b770_exercise_standing-b3.json', 'data/b770_exercise_standing-c.json',
+    'data/b770_faces_census_stepzero.txt', 'data/b770_ferry.txt', 'data/b770_ferry_scan.txt', 'data/b770_findings.json',
+    'data/b770_guard_dry.json', 'data/b770_guard_dry.txt', 'data/b770_hook_control.txt', 'data/b770_hook_refusals.txt',
+    'data/b770_kernel_bases.json', 'data/b770_kernels_face.json', 'data/b770_ledgers_c2.json', 'data/b770_ledgers_c2.txt',
+    'data/b770_ledgers_c2i.json', 'data/b770_ledgers_c2i.txt', 'data/b770_ledgers_c2s.json', 'data/b770_ledgers_c2s.txt',
+    'data/b770_ledgers_c3.json', 'data/b770_ledgers_c3.txt', 'data/b770_ledgers_c4.json', 'data/b770_ledgers_c4.txt',
+    'data/b770_li_index.json', 'data/b770_li_index.txt', 'data/b770_lockgate.json', 'data/b770_lockgate_notes.txt',
+    'data/b770_lsr_prerun_act.json', 'data/b770_lsr_prerun_standing-a1.json', 'data/b770_lsr_prerun_standing-a2.json',
+    'data/b770_lsr_prerun_standing-b1.json', 'data/b770_lsr_prerun_standing-b2a.json', 'data/b770_lsr_prerun_standing-b2b.json',
+    'data/b770_lsr_prerun_standing-b2c.json', 'data/b770_lsr_prerun_standing-b2d.json', 'data/b770_lsr_prerun_standing-b3.json',
+    'data/b770_lsr_prerun_standing-c.json', 'data/b770_misses.txt', 'data/b770_names.txt', 'data/b770_needle_calls.txt',
+    'data/b770_orders.txt', 'data/b770_pathrefusal.txt', 'data/b770_pins_stepzero.txt', 'data/b770_plan.txt',
+    'data/b770_prelock.txt', 'data/b770_prevdry_act.json', 'data/b770_prevdry_standing-a1.json',
+    'data/b770_prevdry_standing-a2.json', 'data/b770_prevdry_standing-b1.json', 'data/b770_prevdry_standing-b3.json',
+    'data/b770_prevdry_standing-c.json', 'data/b770_prevrun_act.json', 'data/b770_prevrun_act.txt',
+    'data/b770_prevrun_exercise_act.json', 'data/b770_prevrun_exercise_standing-a1.json',
+    'data/b770_prevrun_exercise_standing-a2.json', 'data/b770_prevrun_exercise_standing-b1.json',
+    'data/b770_prevrun_exercise_standing-b2a.json', 'data/b770_prevrun_exercise_standing-b2b.json',
+    'data/b770_prevrun_exercise_standing-b2c.json', 'data/b770_prevrun_exercise_standing-b2d.json',
+    'data/b770_prevrun_exercise_standing-b3.json', 'data/b770_prevrun_exercise_standing-c.json',
+    'data/b770_prevrun_standing-a1.json', 'data/b770_prevrun_standing-a1.txt', 'data/b770_prevrun_standing-a2.json',
+    'data/b770_prevrun_standing-a2.txt', 'data/b770_prevrun_standing-b1.json', 'data/b770_prevrun_standing-b1.txt',
+    'data/b770_prevrun_standing-b2a.json', 'data/b770_prevrun_standing-b2a.txt', 'data/b770_prevrun_standing-b2b.json',
+    'data/b770_prevrun_standing-b2b.txt', 'data/b770_prevrun_standing-b2c.json', 'data/b770_prevrun_standing-b2c.txt',
+    'data/b770_prevrun_standing-b2d.json', 'data/b770_prevrun_standing-b2d.txt', 'data/b770_prevrun_standing-b3.json',
+    'data/b770_prevrun_standing-b3.txt', 'data/b770_prevrun_standing-c.json', 'data/b770_prevrun_standing-c.txt',
+    'data/b770_price.json', 'data/b770_price.txt', 'data/b770_put_1.json', 'data/b770_put_2.json', 'data/b770_put_3.json',
+    'data/b770_put_4.json', 'data/b770_put_5.json', 'data/b770_question.json', 'data/b770_readfirst.txt',
+    'data/b770_readfirst_rows.json', 'data/b770_recut_inputs.json', 'data/b770_recut_inputs.txt', 'data/b770_reg_gate.txt',
+    'data/b770_reg_termscan.txt', 'data/b770_registration_2026-11-26.txt', 'data/b770_regspec_run.txt',
+    'data/b770_repair_controls.txt', 'data/b770_repairs.txt', 'data/b770_report.json', 'data/b770_report.txt',
+    'data/b770_report_dry.txt', 'data/b770_reproduce.json', 'data/b770_reproduce.txt', 'data/b770_root_banks_dry.json',
+    'data/b770_root_banks_dry.txt', 'data/b770_root_banks_parts.json', 'data/b770_rootprompt_remote.json',
+    'data/b770_rowgen_stepzero.txt', 'data/b770_satisfiable.json', 'data/b770_scores.json', 'data/b770_scores_dry.txt',
+    'data/b770_seal_hashes.json', 'data/b770_sitting_agenda.json', 'data/b770_sitting_agenda.txt', 'data/b770_standing_dry.txt',
+    'data/b770_standing_figures.json', 'data/b770_standing_figures.txt', 'data/b770_steps.json', 'data/b770_stepzero.txt',
+    'data/b770_table_final.json', 'data/b770_table_final.txt', 'data/b770_targets_1b413384.json', 'data/b770_targets_5e1c7b72.json',
+    'data/b770_targets_97d7285b.json', 'data/b770_targets_b34fdb2e.json', 'data/b770_targets_c8913190.json',
+    'data/b770_targets_cc2f3ba8.json', 'data/b770_touch.txt', 'data/b770_wlist.json')
+assert len(B770_ROOT_BANKS) == len(set(B770_ROOT_BANKS)) == 192
+SHARED_APPENDED = ('data/b675_corrigenda.txt',) + B770_ROOT_BANKS   # ### (R364)(2): the corrigenda row; b771 (the Edit tool): b770's banks by (R381)(7) route (ii), above
 CENSUS_PREV = 'phase2/method/THE_KEYSTONE_CENSUS_v0_8_2.md'
 CENSUS_NEW = 'phase2/method/THE_KEYSTONE_CENSUS_v0_8_3.md'    # ### the census at its current version (the touch read's source)
 COMPANION = 'day1/Silence_of_Foundations_CORRESPONDENCE.md'
@@ -526,7 +594,7 @@ NEW_TOOLS = tuple('standing/' + f for f in STANDING_FILES)   # ### the standing 
 FOLD_FILES = tuple(sorted('standing/fold/' + f for f in os.listdir(os.path.join(ROOT, 'tools', 'standing', 'fold')) if f.endswith('.tpl')
                           and f != 'report.tpl')) + ('acts/b771.py',)
 NEW_TOOLS = NEW_TOOLS + FOLD_FILES
-STANDING_VERSION = 'v1.38.33'            # ### entering; (R381)(4) moves tools/terminal_table.py by [K34] and tools/standing/ by [K35], each in Component 1, VERSION with each, and nothing else (N2); set at the close
+STANDING_VERSION = 'v1.38.35'            # ### b771, Component 4 (the Edit tool): (R381)(4) moved tools/terminal_table.py by [K34] (v1.38.34, relay 4d771857) and tools/standing/ by [K35] (v1.38.35, relay 1e31e754), each in Component 1, VERSION with each, and nothing else (N2); entering v1.38.33
 STANDING_VERSION_ENTERING = 'v1.38.33'
 LEAN_TREES = (('D:/SIDE-explicit-formula', 'ffefddc6'), ('D:/SIDE-dirichlet-mod-24', 'e5ebdd15'))   # ### (R381) SCOPE READ's Lean pins: main at v0.46 (ffefddc6), push-b770-proof at cc2f3ba8 holding the thirteen statements ((8)); SIDE-dirichlet-mod-24 at v0.2.0; nothing built and no kernel touched ((8), N1, N5)
 # ### b764 step zero (17:3xZ, after the citation check's dry halted on two Lean paths): the trees are the pins (R374)'s SCOPE READ names for
@@ -542,8 +610,14 @@ COMPARATIVE_ROWS = ()   # ### comparative word in them ("at least" excepted by t
 # ### read by git diff --name-status 376e35db HEAD -- tools/standing/ (10:43:52Z and scratch armset770.py, 10:50:33Z): nine modified and
 # ### hostmask.py added; read by regspec's STANDINGWRITTEN alone (regspec.tpl :398, the module's regspec 11), where the carry left b769's
 # ### six and its empty marker under b770's name; b769's lists kept beside under its names, read by nothing
-STANDING_CHANGED = ('VERSION', 'act.py', 'commit.py', 'components.py', 'fold/checks.tpl', 'fold/closing.tpl', 'fold/record.tpl', 'hook.py', 'prevdry.py')
-STANDING_NEW = ('hostmask.py',)   # ### b770 (R380)(8): [K32]'s shared mask, added by 75a8c747
+# ### b771, Component 4 (the Edit tool, 2026-11-28): (R381)(4)'s two commits, [K34] 4d771857 (VERSION, with tools/terminal_table.py
+# ### outside tools/standing/) and [K35] 1e31e754 (VERSION, commit.py), read by git diff --name-status 82f6484d HEAD -- tools/standing/
+# ### tools/terminal_table.py (06:52:06Z): VERSION and commit.py modified, tools/terminal_table.py modified, nothing added; b770's lists
+# ### kept beside under its names, read by nothing
+STANDING_CHANGED = ('VERSION', 'commit.py')
+STANDING_NEW = ()   # ### b771: nothing added under tools/standing/ by (4)
+STANDING_CHANGED_B770 = ('VERSION', 'act.py', 'commit.py', 'components.py', 'fold/checks.tpl', 'fold/closing.tpl', 'fold/record.tpl', 'hook.py', 'prevdry.py')
+STANDING_NEW_B770 = ('hostmask.py',)   # ### b770 (R380)(8): [K32]'s shared mask, added by 75a8c747
 STANDING_CHANGED_B769 = ('VERSION', 'cadence.py', 'fold/checks.tpl', 'prevdry.py', 'roster.py', 'v1345.py')   # ### b769's: [K29] and [K30]'s files, git diff 55166251 HEAD (2026-11-25T23:26:05Z)
 STANDING_NEW_B769 = ()   # ### b769's: LEFT EMPTY BY (R379)(11) at its act, none added
 STANDING_CHANGED_B764 = ('VERSION', 'act.py', 'append.py', 'armnorm.py', 'carry.py', 'cites.py', 'close.py', 'commit.py', 'controls.py',
@@ -576,7 +650,8 @@ DOORS = ('tools/b771_doors.py', '2bc7eca8', 'data/b771_doors.txt', 'c98beed0')  
 C5_LANDED, C5_CARRIED = 5, 0   # ### the repairs of (8): (i) the cut, (ii) v1.35.5, (iii) the gh-call reader, (iv) REGISTRY's header, (v) the two descriptions; none carried
 C1_STANDING_REPAIR = None          # ### none in Component 1
 C4_STANDING = None                 # ### none
-C1_RELAY = None              # ### the c1 route, the corrigendum banks ((R381)(1))
+C1_RELAY = '65320af6'        # ### b771, Component 4 (the Edit tool, 2026-11-28): the corrigendum banks ((R381)(1)), the c1 route's commit, the same as C1_CORR (step 3, 04:33:30Z); read by checks 8's commit times; b770's 767a8641 its own
+C1_RELAY_B770 = '767a8641'   # ### b770's: the c1 route, events rows (31)-(50) and the worklist's STEPZERO_BANKS (step 11, 23:03:51Z)
 C1_CEILING_TOOL = ()         # ### b765: no ceiling tool -- the ceiling read at step zero in the price table and after Component 2 by a read-only scratch (events (52), 14:13:35Z), banked in no file
 C1_CEILING_TOOL_B764 = ('542354bf',)   # ### b764's, kept beside
 C1_CORR = '65320af6'         # ### b771: the corrigendum banks for b770, data/b771_corrigendum.txt, .json and the corrigenda bank's row (91), step 3 (04:33:30Z); the foot set to the template's counts at 09411ea6 (step 5)
@@ -736,7 +811,7 @@ GENS_B755 = ()   # ### b755's list (the walk, the candidates, the rules at -59, 
 # ### its first add), the bank and the bank's last commit; the plan, the price table, the misses, the corrigendum, the repairs bank and
 # ### the ceiling read the seat's by the Write tool, a scratch writer or the act module's c1 route, so no row; the names classed at
 # ### step zero; the two banks that rode with their tool's commit in GENS_WITH_BANK below (checks 34, N2_GENS_N 12)
-GENS = ()   # ### b771: every tool of the act committed before the bank it wrote, (name, tool, its commits before the bank, bank, the bank's commit), set as made
+GENS = (('the repairs` planted controls', 'tools/b771_repair_controls.py', ('0aa48ab3', '68f1e612'), 'data/b771_repair_controls.txt', '70df4b7d'),)   # ### b771, Component 4 (the Edit tool; git log --name-only 82f6484d..HEAD, 06:10:18Z): every tool of the act committed before the bank it wrote, (name, tool, its commits before the bank, bank, the bank's commit) -- the control tool first added at 0aa48ab3 ([K34]'s, run 04:45:16Z) and set for [K35] at 68f1e612 (run 05:08:24Z), its bank committed alone of the two at 70df4b7d; the address scan's row appended when its bank is committed (its tool first added at 6445c47b); the carry, the price, the misses, the corrigendum, the repairs bank and the ceiling written by the standing carry route, the Write tool or a scratch writer, so no row (N2_GENS_N 2)
 GENS_B770 = ()   # ### b770's stand in git at tools/b770_worklist.py
 GENS_B769 = ()   # ### b769's stand in git at tools/b769_worklist.py
 GENS_B768 = ()   # ### b768's stand in git at tools/b768_worklist.py
@@ -794,7 +869,9 @@ GENS_WITH_BANK_B764 = (('the repairs` planted controls', 'tools/b770_repair_cont
 # ### b766's keys stand in git at tools/b766_worklist.py
 # ### b768, Component 1 (the Edit tool): the act's relay commits after step zero's banks (850b09d5, step 4), in their order, each read from
 # ### its step row (steps 5 and 7), appended as made; b767's stands in git at tools/b767_worklist.py
-CHAIN = ()   # ### b771: the act's relay commits after step zero's banks, in their order, appended as made; b770's stands in git at tools/b770_worklist.py
+CHAIN = (('corr', '65320af6'), ('k34_ctl', '0aa48ab3'), ('corr_foot', '09411ea6'), ('price_foot', '6455b0c3'), ('k34', '4d771857'),
+         ('k35_ctl', '68f1e612'), ('k35', '1e31e754'), ('c1_banks', '70df4b7d'), ('steprow_10', 'caa54590'), ('c2_rows', '24a9a708'),
+         ('c3_route', 'ec50aed9'))   # ### b771, Component 4 (the Edit tool; git log 82f6484d..HEAD, 06:10:02Z): the act's relay commits after step zero's banks (6445c47b, step 2), every one, in their order (steps 3 to 12 and the step-rows commit caa54590, which writes no row of its own); later commits appended as made; b770's stands in git at tools/b770_worklist.py
 CHAIN_B765 = ()   # ### b765's fifty keys stand in git at tools/b765_worklist.py
 CHAIN_B764 = ()   # ### b764's sixty keys stand in git at tools/b764_worklist.py
 CHAIN_B763 = ()   # ### b763's fifty-seven keys stand in git at tools/b763_worklist.py
@@ -846,7 +923,20 @@ TIME_ORDER = ('actcur', 'stepzero') + tuple(x_ for k_ in _KEYS for x_ in ((_PP_B
 # ### by nothing
 # ### b769, before the lock (the Edit tool, 2026-11-25): each key's words from its commit's subject (scratch chainchk769.py, 22:25:24Z),
 # ### later keys given words as made; b768's kept below as CHAIN_WORDS_B768 (the carry having left them under b769's name), read by nothing
-CHAIN_WORDS.update({'c1': 'the c1 route with b770`s findings after its lock and the navigator`s claims as events', 'c1pp': 'the corrigendum for b770',
+# ### b771, Component 4 (the Edit tool): each key's words from its commit's subject (git log 82f6484d..HEAD, 06:10:02Z), later keys given
+# ### words as made; b770's kept below as CHAIN_WORDS_B770 (the carry having left them under b771's name), read by nothing
+CHAIN_WORDS.update({'corr': 'b770 at its halt and the corrigendum short by (R381)(1), the corrigenda row (91) and events rows (16) and (17)',
+                    'k34_ctl': '[K34]`s planted control of the grade cell reader committed before its run',
+                    'corr_foot': 'the record`s corrigendum foot reader and the corrigendum foot set to b771`s short form before the standing dry',
+                    'price_foot': 'the record`s price foot reader set to b771`s eight figures and the post-seal count to none before the standing dry',
+                    'k34': '[K34] the grade cell reader at v1.38.34, both yields printed, the standing dry beside it',
+                    'k35_ctl': '[K35]`s planted control committed before its run, five controls in a scratch pair',
+                    'k35': '[K35] the forward route at v1.38.35, the act`s own pre-root branch moved forward to HEAD, no delete, the delete list named and not taken',
+                    'c1_banks': 'the repairs bank with [K34] and [K35], the controls bank, events rows (18) to (24), defects (i) and (j) with (b) corrected and the worklist`s Component 1 commits',
+                    'steprow_10': 'the step row for relay 70df4b7d, so the papers` gated push reads the step bank clean',
+                    'c2_rows': 'rows (180) to (234) and the pending events in b770`s post-seal bank by its step [21] route, b770`s answers pair and put_5 committed',
+                    'c3_route': 'route (ii) by the tools` test and the price by both readings of the answer, events rows (25) to (28), b770`s three banks outside git committed'})
+CHAIN_WORDS_B770 = ({'c1': 'the c1 route with b770`s findings after its lock and the navigator`s claims as events', 'c1pp': 'the corrigendum for b770',
                     'corr': 'the corrigendum banks and the corrigenda row (90)',
                     # ### b770, Component 4 (the Edit tool, while dispatch 8 builds): b770's keys, each from its commit's subject (scratch
                     # ### steps770s.py, 03:43:41Z), where the carry had left b769's; later keys given words as made
@@ -1065,7 +1155,7 @@ CHAIN_WORDS_B765 = ({'c1': 'the c1 route with b770`s findings after its lock and
 # ### carrying its row and its control, the control's verdict line in data/b765_repair_controls.txt), read from data/b765_repairs.txt, the
 # ### controls bank's feet and the step rows (scratch steprows765.py, 15:3xZ); [R4] has no row in the repairs bank, its control alone, as
 # ### b764's [R7]
-STANDING_REPAIRS = ()   # ### b771 (R381)(4): [K34] and [K35], each (key, version, commit, the commit carrying its row and its control, the control's verdict line), set as made
+STANDING_REPAIRS = (('[K34]', 'v1.38.34', '4d771857', '70df4b7d', 20), ('[K35]', 'v1.38.35', '1e31e754', '70df4b7d', 38))   # ### b771 (R381)(4): [K34] (step 7) and [K35] (step 9), each (key, version, commit, the commit carrying its row and its control, the control's verdict line in data/b771_repair_controls.txt, "### [K..] at WORK: 5 OF 5 AS WANTED"), both banks committed at step 10 (the Edit tool, Component 4)
 STANDING_REPAIRS_B770 = (('[K31]', 'v1.38.31', '60e769a5', '99a723a1', 26), ('[K32]', 'v1.38.32', '75a8c747', '4f318345', 49), ('[K33]', 'v1.38.33', '9432d7ce', '0e99a945', 70))   # ### b770 (R380)(8): [K31] (steps 16-17), [K32] (steps 20-21), [K33] (steps 24-25); [K32] and [K33] appended as made, three commits of tools/standing/, each (key, version, commit, the commit carrying its row and its control, the control's verdict line in data/b770_repair_controls.txt), set as made
 STANDING_REPAIRS_B769 = (('[K29]', 'v1.38.29', '48ccc5c7', '28be31c6', 32), ('[K30]', 'v1.38.30', '84333f27', 'b2982d66', 53))   # ### b769 (R379)(8): [K29] (steps 10-11, Component 1) and [K30] (steps 20-21, Component 2, after (4)(b)'s control read as wanted), two commits of tools/standing/; each (key, version, commit, the commit carrying its row and its control, the control's verdict line in data/b769_repair_controls.txt), b768's form
 STANDING_REPAIRS_B768 = (('[K26]', 'v1.38.26', '70aefe23', 'ec61c120', 31), ('[K27]', 'v1.38.27', '690c4238', 'b5e8b01c', 62),
