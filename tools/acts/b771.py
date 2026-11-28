@@ -915,7 +915,7 @@ CLOSING_SECTIONS = ('CORRIGENDUM ((R381)(1)-(2))',   # ### the template's headin
 # ### fixed part of it (the ferry's ACT line, data/b771_ferry.txt :42), the figures the banks give at the close left out
 TITLE_NEEDLES = ('## The close of b770, under (R381): b770 at its halt and the corrigendum, ',
                  ' items of its banks read (b771_corrigendum); two keys, each with its planted control, [K34] and [K35] (b771_repairs); ',
-                 'the papers’ push of b770’s seven commits, ', ' rows regenerated and ', ' grade cells moved (b771_PLACE-papers_push-b770-preroot_push_out); ',
+                 'the papers’ push of b770’s seven commits, ', ' rows regenerated and ', ' grade cells moved (b771_events); ',
                  'the rows after b770’s lock, (', ') and its pending events to its post-seal bank, ',
                  ' lines (b770_events_postseal); b770 halted and entered by route (ii) (b771_events); ', ' open (b771_orders); ', ' dispatches')
 #⟪END⟫
@@ -1798,7 +1798,7 @@ _K5_DEL = 'no kernel branch removed by this act; %s kept at %s, %s at %s, %s at 
     '    no branch deleted at step zero or after, the worklist`s DELETE none, b770`s push-b770-preroot standing in the relay and PLACE-papers (relay data/b771_misses.txt (2)) ; N2: the step-zero reads, the chain read and the carry before any write ; tools/standing/ moved by the two commits of (4), ' + WL.STANDING_VERSION_ENTERING + ' to ' + WL.STANDING_VERSION + ', VERSION moved by each, tools/terminal_table.py beside [K34]`s, each planted control printed before and after (relay data/b771_repair_controls.txt) ; each act tool committed before its run, a count, a read, a search or a compile check naming its path being no run ; the kernel`s main moved by nothing ; the (W) regeneration and the pre-lock dry before the lock gate, the lock block in the lock commit, the scan over the staged set before every commit to its own bank ;',
     # ### b771, Component 4 (the Edit tool): N3 and N4 as (R381)`s expectations word them, where b770's groups stood under b771's name
     '    N3: no file under day1/, phase1.5/, phase2/ or internal/ differing from its bytes at ' + WL.PRE_PP[:8] + ' ; REGISTRY, ERRATA, the census, the register and SPIRAL_MAP.md not written ; OPEN_TRAILS and FINDINGS each a byte prefix of its new bytes ; the text [H1] as entered, a line of the trail record, equal to its second form with its fields filled ; no sentence of a paper written ; the entry`s INTEGRATION line carried from b770`s ferry :41, the paper this act serves the same (relay data/b771_ferry.txt :5) ;',
-    '    N4: after [K34] the table regenerated and read before the papers` push, its statement read in the cell the committed table gives it and no cell moved, the push sent on that reading (relay data/b771_PLACE-papers_push-b770-preroot_push_out.txt) ;',
+    '    N4: after [K34] the table regenerated and read before the papers` push, its statement read in the cell the committed table gives it and no cell moved, the push sent on that reading (relay data/b771_events.txt (25), (26)) ;',
     '    N5: of PLACE-papers and the other private repositories, what rows (6) to (9) of relay data/b754_rules.txt allow, and of the lines of [Q]`s row (3) their path, line and digest ; no identifier of the author, host folder or account name in anything the act wrote, committed or pushed ((R381)(10)), the copies of the papers in the Project`s repository carrying theirs as written (relay data/b771_address_scan.txt, data/b771_address_scan_postlock.txt, data/b771_address_scan_commits.txt) ;',
     '    the commits under the GitHub login and its noreply address ; ' + FF.outbound_clause('gh reads under the GitHub login') + ' ; nothing fetched from the web by the seat (N1) ;',
     # ### b771, Component 4 (the Edit tool): the holds of (R381)(10) and N6, and the act's PLACE-papers writes (FINDINGS and OPEN_TRAILS
@@ -2275,9 +2275,15 @@ def _trail_resolved(text):
 """   # ### b771, Component 4: b770's reads of this section above, kept as a string, not run
 #⟪END⟫
 #⟪SECTION record 5⟫
-                corr_repeat=ci[5], corr_row=co.get('row'),
+                corr_repeat=ci[5], corr_row=co.get('row', co.get('corrigenda_row')),   # ### b771 (08:59Z): b771's json names it corrigenda_row (data/b771_corrigendum.json :17, row (91)), b770's row (:202)
                 corr_postseal=0,   # ### b771 (the Edit tool, 04:53Z): b770 wrote no post-seal events bank at its halt; (6) appended data/b770_events_postseal.txt at this act (p6 below)
-                corr_findings=((co.get('findings') or {}).get('claim'), (co.get('findings') or {}).get('close'), (co.get('findings') or {}).get('repeat')),
+                # ### b771, Component 4 (the Edit tool, 08:50Z; the entry's first dry, 08:47:56Z, stopped here on 'str' object has no attribute
+                # ### 'get'): b771's corrigendum json gives `findings` as the owed word ("owed with b771's record"), where b770's gave a dict of
+                # ### three figures; so the figures are summed from its two banks' rows (events and defects: claim 10, close 205, repeat 190, the
+                # ### foot's own, data/b771_corrigendum.txt :19), a dict where one stands read as before
+                corr_findings=tuple((co.get('findings') if isinstance(co.get('findings'), dict) else dict(
+                    (k_, sum(int(((co.get('banks') or {}).get(b_) or {}).get(k_) or 0) for b_ in ('events', 'defects'))) for k_ in ('claim', 'close', 'repeat'))).get(k_)
+                    for k_ in ('claim', 'close', 'repeat')),
                 # ### b771, Component 4 (the Edit tool, before the lock): the figures over b771's objects, in the order of (R381)'s clauses --
                 # ### (3) the price's eight figures and the ceiling read before the lock; (4) the two keys, their versions and controls; (5) the
                 # ### papers' push and the committed table; (6) b770's post-seal bank and the two copies; b770 at its halt; the roster at HEAD; the
@@ -3109,8 +3115,7 @@ _INTEG = {}
 # ### is b770's keystone, phase1.5/spectral/THE_EPSTEIN_CONTROL_OBJECT_v0_2.md, so the line b770's ruling gave for that keystone
 # ### (data/b770_ferry.txt :41) is read from its bank and carried, refused where b771's :5 does not name the same keystone; the names
 # ### those record 31's title carries
-INTEG_NAMES = ('b771_corrigendum', 'b771_repairs', 'b771_PLACE-papers_push-b770-preroot_push_out', 'b770_events_postseal', 'b771_events',
-               'b771_orders')
+INTEG_NAMES = ('b771_corrigendum', 'b771_repairs', 'b771_events', 'b770_events_postseal', 'b771_orders')   # ### b771, Component 4 (08:53Z): the title's names in their order, each once; (5)'s bank the events bank (25)-(26), the papers' push capture untracked (b769's papers captures none tracked, 08:28:24Z)
 INTEG_KEYSTONE = 'phase1.5/spectral/THE_EPSTEIN_CONTROL_OBJECT_v0_2.md'   # ### (R380)(10), and (R381)'s paper served (:5): the keystone
 INTEG_TABLE_NAME = 'THE_EPSTEIN_CONTROL_OBJECT'                          # ### the cluster table's row naming the keystone, read against the ruling's cluster
 INTEG_DEFAULT = None                                                     # ### b770's ruling gave the line whole; no default
@@ -4401,7 +4406,7 @@ def _guard(f):
     """the entry's title by its objects, b771's (the ferry's ACT line, data/b771_ferry.txt :42, as the act did it; b771, Component 4, the
     Edit tool, 2026-11-28, where b770's objects stood under b771's name): b770 at its halt and the corrigendum (b771_corrigendum); the two
     keys of (4), each with its planted control (b771_repairs); the papers' push of (5), its regenerated rows and grade cells moved from the
-    push's capture (b771_PLACE-papers_push-b770-preroot_push_out); the rows after b770's lock and its pending events of (6), their rows from
+    push's capture, cited by the events bank's rows (25) and (26) (b771_events), the capture untracked; the rows after b770's lock and its pending events of (6), their rows from
     the post-seal bank (b770_events_postseal); (7)'s route from the events bank (b771_events); the roster at HEAD (b771_orders); no
     dispatch. Each object's name in the heading, the act's FINDINGS names for the line reader; every figure from the banks' feet, in
     digits; the apostrophe typographic and no backtick, (R368)(3)'s rule, which tools/standing/titlerule.py refuses at the landing; no
@@ -4422,9 +4427,9 @@ def _guard(f):
     rt_ = 'b770 halted and entered by route (ii)' if re.search(r'ROUTE \(ii\):\s+b770 stands HALTED', ev_) else 'the route of (7) not read'
     return ('## The close of b770, under (R381): b770 at its halt and the corrigendum, %d items of its banks read (b771_corrigendum); '
             'two keys, each with its planted control, %s (b771_repairs); the papers’ push of b770’s seven commits, %d rows regenerated and %d '
-            'grade cells moved (b771_PLACE-papers_push-b770-preroot_push_out); the rows after b770’s lock, (%d) to (%d), and its pending events '
+            'grade cells moved (b771_events); the rows after b770’s lock, (%d) to (%d), and its pending events '
             'to its post-seal bank, %d lines (b770_events_postseal); %s (b771_events); %d open (b771_orders); %d dispatches' % (
-                f['corr_items'], ' and '.join('[%s]' % k_ for k_ in sorted(f['srep'])), f['p5']['regen'], f['p5']['moved'],
+                int(f['corr_items']), ' and '.join('[%s]' % k_ for k_ in sorted(f['srep'])), f['p5']['regen'], f['p5']['moved'],   # ### b771, Component 4 (the Edit tool, 08:52Z): corr_items a string from the corrigendum's foot (_bfig's groups), so int() for its %d (the entry's second dry, 08:49:54Z); the push's bank the events bank (25)-(26), the push capture staying untracked as b769's papers captures stood (git ls-files, 08:28:24Z)
                 f['p6']['rows'][0], f['p6']['rows'][1], f['p6']['lines'], rt_, f['ord_head'][1], f['disp']))
 #⟪END⟫
 #⟪SECTION record 32⟫
@@ -5065,7 +5070,7 @@ def _finding_text_b771(f, S, rep, tot):
     checks = __import__('standing.nouns', fromlist=['answer_checks']).answer_checks(rdn('%s_answer_check.txt' % ACT))   # ### v1.10.0, (R363)(2)(v)
     wb_, b8b_, b7b_, b6b_ = K.WEIL_BRANCH[1][:8], K.WEIL_BRANCH_B768[1][:8], K.WEIL_BRANCH_B767[1][:8], K.WEIL_BRANCH_B766[1][:8]
     e = ['', _title(), '',
-         'b770 closed by route (ii) of (R381)(7): it stands halted, its banks entering this act’s root, and the trail’s line [H1] says so in its second form. '
+         'b770 halted and entered by route (ii) of (R381)(7): it stands halted, its banks entering this act’s root, and the trail’s line [H1] says so in its second form. '
          'Its papers’ seven commits sent by the gated push after [K34], the table regenerated with no grade cell moved; the rows after its lock, (%d) to (%d), '
          'and its pending events appended to its post-seal bank by its own route; its answers pair and its fifth prompt committed. Two keys of the standing '
          'tools, each with its planted control: [K34], the grade cell reader of the terminal table, and [K35], the forward route for an act’s own pre-root '
@@ -5073,7 +5078,7 @@ def _finding_text_b771(f, S, rep, tot):
              p6_['rows'][0], p6_['rows'][1]), '',
          '*Filed at b771 on the author’s ruling `(R381)` and the author’s answer on its ceiling; %d question%s put before the root%s. Banks: relay '
          '`data/b771_misses.txt`, `data/b771_price.txt`, `data/b771_ceiling.txt`, `data/b771_corrigendum.txt`, `data/b771_repairs.txt`, '
-         '`data/b771_repair_controls.txt`, `data/b771_standing_dry.txt`, `data/b771_PLACE-papers_push-b770-preroot_push_out.txt`, '
+         '`data/b771_repair_controls.txt`, `data/b771_standing_dry.txt`, '
          '`data/b770_events_postseal.txt`, `data/b771_orders.txt`, `data/b771_author_answers.txt`, `data/b771_events.txt`, `data/b771_defects.txt`, '
          '`data/b771_prelock.txt`, `data/b771_pathrefusal.txt`, `data/b771_address_scan.txt`, `data/b771_touch.txt`, `data/b771_standing_figures.txt`.*' % (
              n_ans, '' if n_ans == 1 else 's', (' (and %d refused at the hook before it was shown, put again through the composer)' % n_ref) if n_ref else ''), '',
@@ -5105,11 +5110,11 @@ def _finding_text_b771(f, S, rep, tot):
          '**The papers’ push** ((R381)(5)): with [K34] committed (relay %s), the table regenerated by tools/table_gate.py’s own reader, each repository at its HEAD, '
          'and read against the relay’s committed table: rows regenerated %s, committed %s, grade cells moved %d, rows added %d and gone %d, the cell b770 found '
          'moved reading as committed. So b770’s seven commits were sent by the papers’ gated push, the table gate passing at the push (face %s, rows %s, moved %d): '
-         '%s..%s from push-b770-preroot to main, the remote head read back at %s, %d tags pushed (relay data/b771_PLACE-papers_push-b770-preroot_push_out.txt).' % (
+         '%s..%s from push-b770-preroot to main, the remote head read back at %s, %d tags pushed (relay data/b771_events.txt (26)).' % (
              ch_['k34'], cm_(p5_['regen']), cm_(p5_['prior']), p5_['moved'], p5_['added'], p5_['gone'], p5_['face'], cm_(p5_['regen']), p5_['moved'],
              p5_['old'], p5_['new'], p5_['head'][:8], p5_['tags']), '',
          '**The rows after b770’s lock, its pending events and its two banks** ((R381)(6)): each untracked copy of (1) read by its sha256 against the figure of (1) '
-         'before it was read, %s; the rows (%d) to (%d), %d in order with no gap, and the pending events reached b770’s post-seal bank by the route its step [21] '
+         'before it was read, %s; the rows (%d) to (%d), %d in order with none missing, and the pending events reached b770’s post-seal bank by the route its step [21] '
          'would have used, tools/standing/append.py, nothing rewritten: %s; data/b770_events_postseal.txt %s lines; the copies untracked and removed by nothing. '
          'b770’s answers pair and data/b770_put_5.json committed as b770’s answers route wrote them (relay %s). No route refused.' % (
              ', '.join('%s %s, equal' % (n_, s_) for n_, s_ in p6_['copies']), p6_['rows'][0], p6_['rows'][1], p6_['rows'][2],
@@ -7117,7 +7122,7 @@ def _trail_text_b771():
              'and their controls: relay data/b771_repairs.txt, data/b771_repair_controls.txt.' % (
                  f['st_entering'], f['st_version'], len(K.STANDING_REPAIRS), len(f['rep_states']['REPAIRED']), _key_sentences(f)), '',
              '**The papers’ push** ((R381)(5)): after [K34] at relay %s, the table regenerated, %s rows against %s committed, %d grade cells moved, %d added and %d gone; '
-             'b770’s seven commits sent by the gated push, %s..%s, the remote head read back at %s (relay data/b771_PLACE-papers_push-b770-preroot_push_out.txt).' % (
+             'b770’s seven commits sent by the gated push, %s..%s, the remote head read back at %s (relay data/b771_events.txt (26)).' % (
                  ch_['k34'], cm_(p5_['regen']), cm_(p5_['prior']), p5_['moved'], p5_['added'], p5_['gone'], p5_['old'], p5_['new'], p5_['head'][:8]), '',
              '**The rows and events of (6):** the two copies equal to (1)’s figures (%s); rows (%d) to (%d), %d, and the pending events appended to '
              'data/b770_events_postseal.txt by tools/standing/append.py, %s lines, nothing rewritten; b770’s answers pair and data/b770_put_5.json committed at relay %s; the '
