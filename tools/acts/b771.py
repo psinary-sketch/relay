@@ -1930,9 +1930,9 @@ def _trail_resolved(text):
     # ### its full date and time; fourteen figures in the foot's order (step zero, the lower sum, the ceiling, the upper sum, the dispatches'
     # ### two and their cap, the restore on's two and its cap, the Lean's two, the names classed, the last step dispatch), handed on in record
     # ### 5; the texts that print them rewritten with section 4 at Component 5.
-    prf_ = _bfig('%s_price.txt' % ACT, r'\*\*THE PRICE TABLE: STEP ZERO ([\d.]+) h ; THE LOWER SUM ([\d.]+) h AGAINST THE CEILING (\d+) h ; THE UPPER SUM '
-                 r'([\d.]+) h ; DISPATCHES (\d+)-(\d+) OF AT MOST (\d+), WITH THE RESTORE ON (\d+)-(\d+) OF AT MOST (\d+) ; THE LEAN (\d+)-(\d+) LINES ; '
-                 r'THE NAMES CLASSED AT ([\d.]+) h ; THE LAST STEP DISPATCH BY (\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ)\.\*\*', 'the price table`s foot')
+    prf_ = _bfig('%s_price.txt' % ACT, r'\*\*THE PRICE TABLE: STEP ZERO ([\d.]+) h ; THE LOWER SUM ([\d.]+) h AGAINST THE CEILING (\d+) h, OVER BY ([\d.]+) h \(ROUTE \(ii\) '   # ### b771, Component 1 (the Edit tool, 04:53Z, before [K34]'s standing dry): b771's own foot (data/b771_price.txt :31)
+                 r'([\d.]+) h, OVER BY [\d.]+ h\) ; THE UPPER SUM ([\d.]+) h ; DISPATCHES (\d+) ; NO LEAN ; THE LAST ITEM OF \(4\) TO \(7\) BEGUN BY '   # ### eight figures: step zero, the lower sum, the ceiling, over by, route (ii)'s lower sum, the upper sum, the dispatches, the begin-by
+                 r'(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ) ; ASKED BEFORE COMPONENT 1\.\*\*', 'the price table`s foot')
     # ### b771, Component 1 (the same Edit): the comment carried here from b770 named b770's ceiling words; (R381)(3)'s ceiling is 30 h
     # ### with 16 in reserve, no item of (4), (5) or (6) begun later than 14 h after the opening row, and the act's passing 30 h printed
     # ### before the lock.
@@ -2200,15 +2200,15 @@ def _trail_resolved(text):
 #⟪END⟫
 #⟪SECTION record 5⟫
                 corr_repeat=ci[5], corr_row=co.get('row'),
-                corr_postseal=_bfig('%s_corrigendum.txt' % ACT, r'\*\*ITEMS \d+: EVENTS \d+, POST-SEAL (\d+), DEFECTS \d+ ;', 'the corrigendum`s post-seal count')[0],
+                corr_postseal=0,   # ### b771 (the Edit tool, 04:53Z): b770 wrote no post-seal events bank; its rows (180)-(234) stand in the copy of (R381)(1) until (6)
                 corr_findings=((co.get('findings') or {}).get('claim'), (co.get('findings') or {}).get('close'), (co.get('findings') or {}).get('repeat')),
                 # ### b771, Component 1 (the Edit tool, with record 4's price-foot reader, 2026-11-26): the fourteen price figures in b771's
                 # ### foot's order, b768's hand-off (tools/acts/b768.py :2390-:2392) with pr_names and pr_last at the foot's date and time; b770's
                 # ### growth cut and [K29] hours stand in no foot of b771, so pr_cut, pr_saving and pr_k29 are None for the carried texts that
                 # ### read them, each rewritten at Component 5
-                pr_rows=prow_, pr_step0=prf_[0], pr_lower=prf_[1], pr_ceiling=int(prf_[2]), pr_carried=None, pr_upper=prf_[3], pr_last=prf_[13],
-                pr_minutes=(prj_.get('closure_min'), prj_.get('whole_min')), pr_disp=(int(prf_[4]), int(prf_[5])), pr_cap=int(prf_[6]),
-                pr_on=(int(prf_[7]), int(prf_[8])), pr_oncap=int(prf_[9]), pr_lean=(int(prf_[10]), int(prf_[11])), pr_names=prf_[12],
+                pr_rows=prow_, pr_step0=prf_[0], pr_lower=prf_[1], pr_ceiling=int(prf_[2]), pr_carried=None, pr_upper=prf_[5], pr_last=prf_[7],   # ### b771 (04:53Z): b771's eight figures
+                pr_minutes=(prj_.get('closure_min'), prj_.get('whole_min')), pr_disp=(int(prf_[6]), int(prf_[6])), pr_cap=0, pr_over=prf_[3], pr_lower_ii=prf_[4],
+                pr_on=(0, 0), pr_oncap=0, pr_lean=(0, 0), pr_names=None,   # ### no restore, no Lean and no names classed at b771 (N1, (8))
                 pr_cut=None, pr_saving=None, pr_k29=None, pr_reserve=prj_.get('reserve_h'),
                 ce_at=ce_[0], ce_spent=ce_[1], ce_last=ce_[2], ce_last_h=ce_[3], ce_left=ce_[4], ce_ceiling=int(ce_[5]), ce_reserve=int(ce_[6]),
                 ce_b770=ce_[7], ce_close=ce_[8], ce_word=ce_[9],
