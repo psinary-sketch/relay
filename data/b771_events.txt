@@ -39,11 +39,12 @@ STEP ZERO:
      twice as text (about 03:10:30Z and 04:20:50Z) and stands in the transcript in no text record: scratch rlines769.py read RECORDS
      OPENING WITH A NUMBERED ITEM: 0 at 03:10:43Z, 03:12:32Z and 04:21:03Z, its planted controls AS WANTED each time; a search for the
      restatement's own words found only the search's command (03:12:42Z, 04:21:14Z), where the seat's prose status line stands as a text
-     record (:486886, 03:12:42Z's control search at 04:19:38Z). Writes followed each (defects (a), (b)).
+     record (:486886, 03:12:42Z's control search at 04:19:38Z). Writes followed each (defect (a); defect (b) corrected at Component 1, the
+     times above each summary's text stamp, its boundary record at 02:45:04Z and 03:09:31Z for the last two, events (22)).
 
     (8) THE SEAT'S [CLOSE ; REPEAT b770 events (13)]: THE READ-FIRST BANK. data/b771_readfirst_rows.json (the head, a note of four lines, the
-     ferry's sixteen rows and six of the seat's own) and `tools/standing/readfirst.py write b771`, first at 02:44:22Z, between a summary's
-     line and its first attachment (defect (b)); the bank removed, untracked, and written again at 03:01:18Z after b770's counts were read
+     ferry's sixteen rows and six of the seat's own) and `tools/standing/readfirst.py write b771`, first at 02:44:22Z, before the summary's
+     boundary record at 02:45:04Z (defect (b), corrected at Component 1); the bank removed, untracked, and written again at 03:01:18Z after b770's counts were read
      again (events (10)): data/b771_readfirst.txt, 41 lines.
 
     (9) THE SEAT'S [CLOSE ; REPEAT b770 events (12)]: THE SUBJECT READ. tools/standing/subject.py, its control AS WANTED (scratch
@@ -60,7 +61,7 @@ STEP ZERO:
      03:02:17Z: CITES 78, OK 78, MISSES 0; the ferry's paths 24, OK 19, NONE 0; data/b771_citation_check.txt and .json, THE CHECK CLEAN.
 
     (12) THE SEAT'S [CLOSE ; REPEAT b770 events (16)]: THE PRICE TABLE, BANKED BEFORE COMPONENT 1. Scratch price771.py from the step banks of
-     b769 and b770 (dry 03:08:49Z, written 03:09:11Z, between a summary's line and its first attachment, defect (b)): data/b771_price.txt
+     b769 and b770 (dry 03:08:49Z, written 03:09:11Z, before the summary's boundary record at 03:09:31Z, defect (b) as corrected): data/b771_price.txt
      (32 lines) and .json; step zero 0.48 h; the lower sum 24.65 h by route (i) and 20.79 h by route (ii) against 10 h, the upper 38.91 h
      and 29.98 h; the close of Component 4 alone 18.30 h at b769's rows 45 to 81, the last close at this act's kind; THE LOWER SUM EXCEEDS
      THE CEILING, the seat to ask before Component 1 ((R381)(3)).
@@ -94,3 +95,52 @@ COMPONENT 1:
      [K34]'s and [K35]'s lines as the ruling cites them; the halting message's record at line 482996, 01:37:15Z, where (R381)(1) gives
      01:36Z. Written by the Write tool in b770's form, the c1 route's override carrying b769's shape: data/b771_corrigendum.txt (20 lines)
      and .json; the corrigenda bank appended at row (91) (data/b675_corrigenda.txt, 686 lines); FINDINGS owed with this act's record.
+
+    (18) THE SEAT'S [CLOSE ; REPEAT b770 events (53)]: [K34] THE GRADE CELL READER, ITS DESIGN AND ITS CONTROL. tools/terminal_table.py read
+     at :500-:748, :882-:941, :1020-:1119 and :1225-:1246 (04:34:00Z-04:35:29Z); three matchers measured beside the committed one in scratch
+     k34m.py (04:36Z-04:42Z): v4 427 cells over 245 names, moving rh_imp_h2_sign alone; a plain sentence rule 410 over 236, moving two other
+     cells and losing two rows, DISCARDED; the rule narrowed, one row lost, DISCARDED; the subject-word rule 426 over 245, moved 0, added 0,
+     gone 0. The control tool tools/b771_repair_controls.py committed before its run (relay 0aa48ab3, 04:44:49Z, step 4), read at HEAD at
+     04:45:16Z, 5 of 5, the fault read; tools/terminal_table.py edited at 04:46:11Z-04:46:18Z and read at 04:46:42Z, 5 of 5
+     (data/b771_repair_controls.txt :3-:20).
+
+    (19) THE SEAT'S [CLOSE ; REPEAT b769 events (46)]: TWO CARRIED READERS OF THE RECORD SET BEFORE THE DRY'S NEXT RUN. The standing dry read
+     NOT CLEAN at 04:47:36Z on the act module's override of the corrigendum's foot (b770's seven groups) and at 04:51:38Z on its price-foot
+     reader (b770's fourteen figures); each set to b771's own bank and committed before the next run: the corrigendum's foot given the
+     template's counts of b770's banks (ITEMS 215: EVENTS 179, DEFECTS 36 ; CLAIM 10, CLOSE 205 ; REPEAT 190) and its reader "THE ENTRY AT
+     FINDINGS OWED" (relay 09411ea6, 04:51:12Z, step 5); the price-foot reader set to b771's eight figures and the post-seal count to none,
+     b770 having written no post-seal bank (relay 6455b0c3, 04:54:30Z, step 6); the dry PENDING at 04:54:56Z on data/b771_ceiling.txt.
+
+    (20) THE TOOL'S [CLOSE ; REPEAT b770 events (56)]: [K34] REPAIRED, THE SHARED LINE. VERSION v1.38.33 to v1.38.34 (the Edit tool,
+     04:47:30Z); the repair's commit refused by the one-call tool at 04:56:29Z, tools/terminal_table.py a shared tool outside act_current's
+     shared_edits (defect (j)); `amend.py shared --staged --write` (04:56:46Z) wrote shared_edits ['tools/terminal_table.py'],
+     data/act_current.json staged beside the repair and the commit sent again: relay 4d771857 at 04:57:03Z, v1.38.34, step 7
+     (data/b771_repairs.txt [K34]).
+
+    (21) THE HOST'S [CLOSE ; REPEAT b771 events (7)]: A SEVENTH SUMMARY, THE RESTATEMENT RECORDED. The summary's text record at transcript
+     line 488077, stamped 04:49:15Z, after records stamped to 04:56:53Z (:488053), the messages it kept copied after it untimed
+     (:488095-:488157), its first attachment 04:57:45Z. The ritual's reads (04:58:02Z-04:59:10Z), then the restatement as ten plain numbered
+     lines, recorded as text at :488275 (04:59:34Z: lines 10, numbered 10, sub-lines 0, scratch rlines769.py at 04:59:37Z); the chain read
+     ROWS 488289, LOST 0, BOUNDARIES 620 (scratch chain771A96.txt, 04:59:48Z); the harness 3 of 3, 2.1.322, claude-opus-5-5 (scratch
+     harness771_96.txt, 05:00:54Z); no change of session, harness or store. No write between the boundary and the restatement.
+
+    (22) THE SEAT'S [CLOSE ; NEW]: A SUMMARY'S TEXT STAMP IS NOT ITS TIME. Read at 05:03Z-05:14Z by scratch tl767.py and btime770.py: each
+     summary's text record carries a stamp earlier than records standing before it in the transcript (:485905 at 02:43:01Z after :485893
+     at 02:44:47Z; :486728 at 03:08:36Z after :486716 at 03:09:31Z; :488077 at 04:49:15Z after :488053 at 04:56:53Z), and the transcript's
+     boundary record stands just before it at the time it was written (:485901 at 02:45:04Z, :486724 at 03:09:31Z). Step zero's defect (b)
+     read its windows by the text stamp: every write it named stands before its boundary by line, made in the context before the summary;
+     (b) corrected (data/b771_defects.txt (b)). b770's defect (b) and its repeats read the same window; no bank of b770 is rewritten by this
+     act, and the reading goes to the closing for the act that rules it.
+
+    (23) THE SEAT'S [CLOSE ; REPEAT b770 events (56)]: [K35] THE FORWARD ROUTE, ITS DESIGN, CONTROL AND REPAIR. The one-call tool's branch
+     write and its ff and pushto routes (commit.py :681-:725, :965-:1074, :1180-:1289), rootparts.py :95-:156, push_gated.sh :1-:289 and
+     pushcheck.py :21-:89 read (04:57:41Z-05:05:40Z); the two repairs priced (data/b771_repairs.txt [K35]), the forward route taken and the
+     delete list named. The control committed before its run (relay 68f1e612, 05:07:29Z, step 8), read at HEAD at 05:08:07Z (unbanked) and
+     05:08:24Z (banked), 5 of 5, the fault read; the edits of tools/standing/commit.py at 05:09Z, read at 05:09:27Z, 5 of 5, the scratch
+     pair removed each time; VERSION v1.38.34 to v1.38.35; the standing dry PENDING at 05:09:45Z; relay 1e31e754 at 05:11:21Z, v1.38.35,
+     step 9 (data/b771_repair_controls.txt :22-:38).
+
+    (24) THE SEAT'S [CLOSE ; REPEAT b770 events (58)]: THE REPAIRS BANK, THE WORKLIST AND THE DEFECTS OF COMPONENT 1. data/b771_repairs.txt
+     written by the Write tool (two rows in b770's form, the discarded matchers' yields in [K34]'s); the worklist's STEPZERO_SCAN and
+     STEPZERO_BANKS set to 6445c47b, C1_STANDING to (4d771857, 1e31e754) and C1_CORR to 65320af6 (the Edit tool, 05:16Z); defects (i) and
+     (j) entered and (b) corrected; committed with the controls bank and this bank.

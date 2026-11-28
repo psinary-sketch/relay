@@ -1,0 +1,78 @@
+b771 -- THE REPAIRS BY CLASS, (R381)(4): ONE ROW A KEY, IN THE ORDER OF REPAIR (2026-11-28)
+
+### each row: the key, its class (by data/b764_repairs.txt's classes), its evidence by bank and line, its state (REPAIRED, READ AS DESIGNED or
+### CARRIED), the version and its commit, the control's bank and line, its price (data/b771_price.txt) and what it took (from Component 1's
+### last commit before the key to the control's reading at the working revision); then the state's sentence with its fields filled, as the
+### FINDINGS entry and the trail take it. Each repair moves VERSION by its own commit, the standing dry beside it ((R381)(4), N2). The
+### control: tools/b771_repair_controls.py, each revision probed apart (HEAD's by git show, the working file's as it stands), banked in
+### data/b771_repair_controls.txt.
+
+    [K34] CLASS TWO, A TEXT COMPOSED IN ONE FORM AND GRADED IN ANOTHER (a ledger line naming one statement and grading the statements it
+     speaks of in words, read by the terminal table's tight matcher as the named statement's cell) ; EVIDENCE: (R381)(4) (data/b771_ferry.txt
+     :18); data/b771_price.txt :16 ([K34]'s row); tools/terminal_table.py :514 (WINDOW = 120) and the pairing from :592 at relay 0aa48ab3;
+     the line [D1] at OPEN_TRAILS :19607 in the papers' 9f0ebf1f, read through the masks (scratch d1line771.txt); the fault read at HEAD,
+     SIDEExplicitFormula.B321.rh_imp_h2_sign DERIVES to CONFLICT against relay HEAD's data/terminal_table.json (data/b771_repair_controls.txt
+     :7-:9) ; STATE: REPAIRED ; VERSION: v1.38.34, relay 4d771857 (tools/terminal_table.py 49 lines added and 1 removed: SENT_ABBREV,
+     SENT_END, WORDS_SUBJECT, sentence_ends and same_sentence after WINDOW; grade_cells(sentences=True), a grade word whose sentence opens on
+     a words subject ("Each statement", "These theorems", ...) and names no statement in it not paired with a name standing before that
+     sentence; build() printing v4 (the committed tight matcher, sentences=False) and v5 beside it; VERSION v1.38.33 to v1.38.34;
+     data/act_current.json's shared_edits given tools/terminal_table.py by `amend.py shared --staged --write`; data/b771_standing_dry.txt
+     beside them, 04:54:56Z, PENDING on a component's bank (data/b771_ceiling.txt), files 1, renders 357 over 51 act modules, new render
+     failures 0) ; THE CONTROL: data/b771_repair_controls.txt :3-:20 ; PRICE: 0.49-2.50 h, 40-160 python lines, no dispatch
+     (data/b771_price.txt :16); 49 python lines added ; TOOK: 0.22 h (04:33:30Z, Component 1's last commit before the key, 65320af6, to
+     04:46:42Z, the control banked at the working revision: the key's design reads from 04:34:00Z; the three matchers measured in scratch
+     k34m.py, 04:36Z-04:42Z; the control tool committed before its run, relay 0aa48ab3, 04:44:49Z; the committed control read at HEAD, the
+     fault, 04:45:16Z; the edit of tools/terminal_table.py, 04:46:11Z-04:46:18Z; the control at the working revision, AS WANTED, 04:46:42Z;
+     the standing dry NOT CLEAN at 04:47:36Z and 04:51:38Z on two of the act module's carried readers (the corrigendum's foot and the price
+     table's foot, each set to b771's banks and committed before the next run, relay 09411ea6 at 04:51:12Z and 6455b0c3 at 04:54:30Z), and
+     PENDING at 04:54:56Z; the repair's commit REFUSED by the one-call tool at 04:56:29Z, tools/terminal_table.py a shared tool outside
+     act_current's shared_edits, and sent again after the shared line, 04:57:03Z)
+     "[K34] repaired at v1.38.34: tools/terminal_table.py's tight matcher takes a grade word as a name's cell only where the word stands in
+     that name's own row cell or the line's grammar joins it to the name; a grade word in a sentence whose subject is statements spoken of in
+     words and which names none is not paired with a name standing before that sentence, so [D1]'s INTERFACES is no longer
+     rh_imp_h2_sign's cell; no ledger line rewritten, both yields printed (v4 427 cells over 245 names, v5 426 over 245); its planted control
+     read the fault before and reads clean after, the committed table's other 2,110 rows unmoved (data/b771_repair_controls.txt :20)"
+     THE YIELDS (the lineage rule, every matcher measured, scratch k34m2.txt to k34m4.txt): v4, the committed tight matcher, 427 cells over
+     245 names, moving rh_imp_h2_sign alone; a plain sentence rule (no grade word paired across a sentence's end), 410 cells over 236 names,
+     moving grh_structural_exhaustiveness_proved INTERFACES to DERIVES and conservation_of_spectra CONFLICT to DERIVES and losing 2 rows,
+     DISCARDED; the rule narrowed to a sentence naming no statement, 1 row lost (SIDE-substrate-cluster test_1_substrate_steane), DISCARDED;
+     the subject-word rule taken, 426 cells over 245 names, moved 0, added 0, gone 0, the one cell apart [D1]'s INTERFACES at OPEN_TRAILS
+     :19607. THE REPAIR'S LIMIT: the subject words are a closed list (Each, Every, All, Both, These, Those, The, then up to two words, then
+     statement, theorem, lemma or declaration); a line grading statements in words by another subject ("Its two halves", "Both new
+     results") is read as before, by the nearest name in the window; the sentence's end is read by its closing mark and a capital or a
+     backtick after it, nineteen abbreviations skipped. THE SEAT'S READ: (R381)(4) names three planted controls; the control plants [D1]'s
+     form (C1), a second statement graded by name (C2) and a row whose own cell moves read by tools/table_gate.py's own comparison (C3), and
+     reads the committed table against the in-memory build (C4) and the live [D1] cell (C5). The two carried readers set before the dry are
+     the class of b770 events (46), entered as events; the shared tool's refusal is the class of b770's [K32] commit, entered as an event.
+
+    [K35] CLASS THREE, THE CLOSE ORDER, ITS GUARDS AND ITS RATES (the pre-root push after a late answer: the root's second reading, the gated
+     push's branch and the one-call tool's branch write) ; EVIDENCE: (R381)(4) (data/b771_ferry.txt :19); data/b771_price.txt :17 ([K35]'s
+     row); tools/standing/rootparts.py :104-:105 (the remote main not HEAD) and :150 (ready only where pushed); tools/push_gated.sh :239 (the
+     push of the branch to main); tools/standing/commit.py :1250-:1251 at relay 4d771857 (the branch write, which git refuses where the name
+     stands); data/b771_misses.txt (3) (the two repairs and the delete arm) ; STATE: REPAIRED ; VERSION: v1.38.35, relay 1e31e754
+     (tools/standing/commit.py 66 lines added and 1 removed: 'forward' in WRITES, the usage line `<relay|pp> forward push-<act>-preroot`,
+     forward_refusal, forward_plan and forward_route, the route read in write_route; VERSION v1.38.34 to v1.38.35; data/b771_standing_dry.txt
+     beside them, 05:09:45Z, PENDING on a component's bank (data/b771_ceiling.txt), files 2, renders 357 over 51 act modules, new render
+     failures 0) ; THE CONTROL: data/b771_repair_controls.txt :22-:38 ; PRICE: 0.24-1.20 h, 30-120 python lines, no dispatch
+     (data/b771_price.txt :17); 66 python lines added ; TOOK: 0.21 h (04:57:03Z, Component 1's last commit before the key, 4d771857, to
+     05:09:27Z, the control banked at the working revision: the key's design reads from 04:57:41Z, a summary of the session at 04:57:45Z
+     within them; the control tool committed before its run, relay 68f1e612, 05:07:29Z; the committed control read at HEAD, the fault,
+     05:08:07Z unbanked and 05:08:24Z banked; the edits of tools/standing/commit.py, 05:09Z; the control at the working revision, AS WANTED,
+     05:09:27Z; the standing dry PENDING at its one run, 05:09:45Z; the repair's commit 05:11:21Z)
+     "[K35] repaired at v1.38.35: tools/standing/commit.py's route `forward push-<act>-preroot` moves the act's own pre-root branch forward
+     to HEAD, in the relay or the papers, where the branch is local alone (no ref of its name at the remote) and an ancestor of HEAD, by
+     update-ref from its old value and read back, so the gated push after a late answer sends HEAD and no branch is deleted; the other
+     repair, the list of branches an act may delete naming the act's own pre-root branch, named and not taken; its planted control read the
+     fault before and reads clean after, a pre-root branch behind HEAD moved, pushed by tools/push_gated.sh and read back at HEAD with no
+     branch deleted, and a branch no ancestor of HEAD refused (data/b771_repair_controls.txt :38)"
+     THE OTHER REPAIR, NAMED AND NOT TAKEN: the rule's list of branches an act may delete naming the act's own pre-root branch. Its price by
+     the tools' lines: a row of the worklist's DELETE and a reading in tools/standing/allow.py, fewer lines, but a delete in every act that
+     meets a late answer, which allow.py reads outside wherever a ruling names no branch (four delete clauses read in (R381), none allowed,
+     scratch delpred771.txt :7-:8), and which G-DELETES-ONE-BRANCH and N5 read as a delete; the forward move writes no delete, so the
+     cheaper by what each act pays is the route. THE REPAIR'S LIMIT: the route moves the act's own pre-root branch alone (push-<act>-preroot
+     of the act data/act_current.json names), never the record's or the closing's, never a kernel's; a branch whose name stands at the
+     remote, a branch checked out, a branch absent and a branch no ancestor of HEAD are refused, and nothing is forced; the push is the gated
+     push's, run by the act as before; the route reads the remote by one ls-remote. THE SEAT'S READ: (R381)(4) names two planted controls,
+     a branch behind HEAD moved and pushed with no delete and a non-ancestor refused; the control runs them in a scratch pair (a bare origin
+     and a clone, removed after, no path printed), with three more: another stage's branch refused (C3), a branch at HEAD writing nothing
+     (C4), a branch whose name stands at the remote refused (C5); only short shas of the scratch pair, names, counts and booleans are printed.

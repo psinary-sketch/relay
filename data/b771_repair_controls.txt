@@ -1,0 +1,39 @@
+b771 -- THE PLANTED CONTROLS OF THE KEYS OF (R381)(4), BANKED BY tools/b771_repair_controls.py --bank, EACH RUN APPENDED
+
+### [K34] the planted controls at the HEAD revision of tools/terminal_table.py (2026-11-28T04:45:16Z)
+  C1 the [D1] form, one statement named and the next sentence grading statements in words: cells [('alpha_prior_sign', 'INTERFACES')] ; the former`s [('alpha_prior_sign', 'INTERFACES')] ; want [('alpha_prior_sign', 'INTERFACES')] -> AS WANTED
+  C2 one statement named and a second graded by name: cells [('beta_next_sign', 'INTERFACES')] ; want beta_next_sign INTERFACES and none for alpha_prior_sign -> AS WANTED
+  C3 a planted row whose own grade cell is moved: was [('delta_row_sign', 'DERIVES')] ; now [('delta_row_sign', 'INTERFACES')] ; the gate`s comparison moved [('PLANT', 'delta_row_sign', 'DERIVES', 'INTERFACES')] -> AS WANTED
+  C4 the committed table`s other cells (relay HEAD data/terminal_table.json, 2110 rows) against the table regenerated in memory (2110 rows): moved 1 ; added 0 ; gone 0 ; want [('SIDE-explicit-formula', 'SIDEExplicitFormula.B321.rh_imp_h2_sign', 'DERIVES', 'CONFLICT')] -> AS WANTED
+     moved SIDE-explicit-formula / SIDEExplicitFormula.B321.rh_imp_h2_sign : DERIVES -> CONFLICT
+  C5 the live [D1] cell, an INTERFACES cell for rh_imp_h2_sign: [('PLACE-papers/OPEN_TRAILS.md', 19607)] ; want [('PLACE-papers/OPEN_TRAILS.md', 19607)] -> AS WANTED
+  THE YIELDS (the lineage rule): v4, the committed tight matcher, 427 cells over 245 names (HEAD carries v4 alone) ; v5, the sentence-aware matcher, not in HEAD
+### [K34] at HEAD: 5 OF 5 AS WANTED (THE FAULT READ AT HEAD, AS WANTED) ; 33 s
+
+### [K34] the planted controls at the WORK revision of tools/terminal_table.py (2026-11-28T04:46:42Z)
+  C1 the [D1] form, one statement named and the next sentence grading statements in words: cells [] ; the former`s [] ; want none -> AS WANTED
+  C2 one statement named and a second graded by name: cells [('beta_next_sign', 'INTERFACES')] ; want beta_next_sign INTERFACES and none for alpha_prior_sign -> AS WANTED
+  C3 a planted row whose own grade cell is moved: was [('delta_row_sign', 'DERIVES')] ; now [('delta_row_sign', 'INTERFACES')] ; the gate`s comparison moved [('PLANT', 'delta_row_sign', 'DERIVES', 'INTERFACES')] -> AS WANTED
+  C4 the committed table`s other cells (relay HEAD data/terminal_table.json, 2110 rows) against the table regenerated in memory (2110 rows): moved 0 ; added 0 ; gone 0 ; want none moved -> AS WANTED
+  C5 the live [D1] cell, an INTERFACES cell for rh_imp_h2_sign: [] ; want none -> AS WANTED
+  THE YIELDS (the lineage rule): v4, the committed tight matcher, 427 cells over 245 names ; v5, the sentence-aware matcher, 426 cells over 245 names
+### [K34] at WORK: 5 OF 5 AS WANTED ; 34 s
+
+### [K35] the planted controls at the HEAD revision of tools/standing/commit.py (2026-11-28T05:08:24Z)
+  C1 a planted pre-root branch behind HEAD (pushed at c1, HEAD at c2 by a late answer): the route REFUSED (the write 'forward' is not one of add | restore | delete | branch | switch | merge | ff | ) ; the branch at c1 ; the remake by `branch` REFUSED ; push_gated.sh exit 0, the remote main read back c1 (HEAD b1b1273d) ; branches before 2, after 2, the same True ; want the route absent (the fault), the branch`s remake refused, the gated push sending the old tip: the remote main not HEAD -> AS WANTED
+  C2 a planted pre-root branch that is no ancestor of HEAD: the route REFUSED (the write 'forward' is not one of add | restore | delete | branch | switch | merge | ff | pushto | rdelete) ; the branch at as planted ; want refused, the branch as planted -> AS WANTED
+  C3 a planted branch behind HEAD that is not the act`s own pre-root branch (push-b9k35-record): the route REFUSED (the write 'forward' is not one of add | restore | delete | branch | switch | merge | ff | pushto | r) ; want refused, the branch as planted -> AS WANTED
+  C4 a planted pre-root branch at HEAD already: the route REFUSED (the write 'forward' is not one of add | restore | delete | branch | switch | merge | ff | pushto | r) ; want nothing written -> AS WANTED
+  C5 a planted pre-root branch behind HEAD whose name stands at the remote: the route REFUSED (the write 'forward' is not one of add | restore | delete | branch | switch | merge | ff | pushto | r) ; want refused, the branch as planted -> AS WANTED
+  THE SCRATCH PAIR REMOVED: True
+### [K35] at HEAD: 5 OF 5 AS WANTED (THE FAULT READ AT HEAD, AS WANTED) ; 4 s
+
+### [K35] the planted controls at the WORK revision of tools/standing/commit.py (2026-11-28T05:09:27Z)
+  C1 a planted pre-root branch behind HEAD (pushed at c1, HEAD at c2 by a late answer): the route DONE (MOVED FORWARD: push-b9k35-preroot 2ea68418 -> de919ed9 (HEAD), local alone, an ancestor of) ; the branch at HEAD ; the remake by `branch` REFUSED ; push_gated.sh exit 0, the remote main read back HEAD (HEAD de919ed9) ; branches before 2, after 2, the same True ; want moved to HEAD, pushed by push_gated.sh, the remote main read back equal to HEAD, no branch deleted -> AS WANTED
+  C2 a planted pre-root branch that is no ancestor of HEAD: the route REFUSED (THE BRANCH`S TIP bb22cd76 IS NOT AN ANCESTOR OF HEAD de919ed9 -- NOT A FORWARD MOVE ; nothing written, nothing) ; the branch at as planted ; want refused, the branch as planted -> AS WANTED
+  C3 a planted branch behind HEAD that is not the act`s own pre-root branch (push-b9k35-record): the route REFUSED (NOT THE ACT`S OWN PRE-ROOT BRANCH: 'push-b9k35-record' -- the forward move takes push-b9k35-preroot ) ; want refused, the branch as planted -> AS WANTED
+  C4 a planted pre-root branch at HEAD already: the route DONE (THE BRANCH STANDS AT HEAD: push-b9k35-preroot at de919ed9 ; NOTHING WRITTEN) ; want nothing written -> AS WANTED
+  C5 a planted pre-root branch behind HEAD whose name stands at the remote: the route REFUSED (NOT LOCAL ALONE: push-b9k35-preroot stands at the remote at 2ea68418 -- the forward move takes a bra) ; want refused, the branch as planted -> AS WANTED
+  THE SCRATCH PAIR REMOVED: True
+### [K35] at WORK: 5 OF 5 AS WANTED ; 4 s
+

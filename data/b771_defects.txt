@@ -1,7 +1,7 @@
 b771 -- THE ACT'S DEFECTS, LETTERED AS FOUND, EACH TAGGED CLAIM OR CLOSE ((R332)(2), v9 row (80)) AND NEW OR REPEAT WITH THE ACT AND LETTER OF ITS CLASS (2026-11-28)
 
 ### rows are defects, each opening four spaces: (letter) THE <ACTOR>'S [TAG ; NEW | REPEAT <act> (<letter>)]: what was done, when, and what the
-### standing rows say. Rows (a) to (h) are step zero's. The hook's refusals stand in data/b771_hook_refusals.txt, which the hook appends: none
+### standing rows say. Rows (a) to (h) are step zero's, (b) corrected at Component 1; (i) and (j) are Component 1's. The hook's refusals stand in data/b771_hook_refusals.txt, which the hook appends: none
 ### of this act at step zero, the bank absent. By [U3] (data/b754_rules.txt (12)) a refusal takes no letter and is counted by kind. The
 ### seat's model: claude-opus-5-5 throughout; six summaries within step zero (data/b771_events.txt (7)).
 
@@ -14,13 +14,16 @@ b771 -- THE ACT'S DEFECTS, LETTERED AS FOUND, EACH TAGGED CLAIM OR CLOSE ((R332)
      a write sent where the counter read no record of the restatement. The host records the seat's prose status lines as text and not
      the numbered restatement (events (7)); no repair of the host's record is the seat's to make.
 
-    (b) THE SEAT'S [CLOSE ; REPEAT b770 (b)]: WRITES BETWEEN A SUMMARY'S LINE AND ITS FIRST ATTACHMENT. Between the summary's line at
-     02:43:01Z (transcript 485905) and its first attachment at 02:45:04Z: data/b771_readfirst_rows.json, the read-first bank (02:44:22Z,
-     later removed and written again) and the subject control's capture. Between the summary's line at 03:08:36Z (486728) and its first
-     attachment at 03:09:31Z: the price table's dry capture (03:08:49Z), an Edit of scratch price771.py, and data/b771_price.txt and .json
-     with their capture (03:09:11Z). Each before a restatement of its summary stood. FOR THE MEASURE: REPEAT b770 (b); not the class of a
-     carried constant. The banks stand as written; the price table's figures are read from the step banks it names and do not depend on
-     the summary.
+    (b) THE SEAT'S [CLOSE ; NEW]: A SUMMARY'S TEXT STAMP READ AS ITS TIME, AND A DEFECT ENTERED THAT THE TRANSCRIPT DOES NOT CARRY. At step
+     zero this row read "WRITES BETWEEN A SUMMARY'S LINE AND ITS FIRST ATTACHMENT" (REPEAT b770 (b)): the read-first rows and bank (02:44:16Z,
+     02:44:22Z) and the subject control's capture after the summary's text record stamped 02:43:01Z (transcript 485905), and the price
+     table's dry, scratch price771.py's Edit and data/b771_price.txt and .json (03:08:42Z-03:09:11Z) after the one stamped 03:08:36Z
+     (486728). Read again at Component 1 (scratch tl771_b.txt, 05:14Z): each summary's text record carries a stamp earlier than records
+     standing before it, and the transcript's boundary record stands just before it at the time it was written (:485901 at 02:45:04Z,
+     :486724 at 03:09:31Z); every write the row named stands before its boundary by line (:485861, :485871; :486666 to :486697), made in the
+     context before the summary, and none followed a summary. THE DEFECTIVE PREDICATE: the window read from the summary's text stamp, where
+     the boundary record's line and time govern; the row as first written withdrawn by this text (data/b771_events.txt (22)). FOR THE
+     MEASURE: NEW; not the class of a carried constant. The banks stand as written.
 
     (c) THE SEAT'S [CLOSE ; REPEAT b770 (h')]: A TOOL'S SOURCE READ BEFORE ITS COUNT, ONE LINE HOLDING A FOLDER PRINTED. tools/standing/subject.py
      read by the Read tool with no count before it; its line :53, which holds the papers' repository's path, printed into the seat's
@@ -52,3 +55,16 @@ b771 -- THE ACT'S DEFECTS, LETTERED AS FOUND, EACH TAGGED CLAIM OR CLOSE ((R332)
     (h) THE SEAT'S [CLOSE ; NEW]: A SCRATCH READER PRINTED A LINE CARRYING THE [Q] WORD. Scratch facts771b.py printed the relay's full branch
      list into its capture (scratch facts771b.txt :47 carries the [Q] word); the line was skipped by its count and never read, and no
      bank carries it. FOR THE MEASURE: NEW; not the class of a carried constant. No scratch reader prints the relay's full branch list.
+
+COMPONENT 1:
+    (i) THE SEAT'S [CLOSE ; REPEAT b769 (j)]: PLACE-PAPERS' FOLDER PRINTED TO THE SEAT'S CONTEXT BY A SEARCH WHOSE PATTERN NAMED A FLAGGED
+     CONSTANT. A Grep over tools/standing/commit.py for [K35]'s helpers (05:03Z) carried an arm `^REPOS`, and printed the file's line :186,
+     which its count (04:57:41Z) had flagged as holding the folder; the line stands in the seat's context and in no bank, file, commit or
+     command line. FOR THE MEASURE: REPEAT b769 (j) (b769's own (c) its class); not the class of a carried constant. The line (now :187,
+     after [K35]'s usage line) stays on the list of lines never read; no Grep pattern names a constant a count has flagged.
+
+    (j) THE SEAT'S [CLOSE ; REPEAT b770 (g)]: A SHARED TOOL STAGED OUTSIDE act_current'S shared_edits. [K34]'s repair commit was sent at
+     04:56:29Z with tools/terminal_table.py staged and data/act_current.json's shared_edits empty; the one-call tool refused it, nothing
+     committed, and `amend.py shared --staged --write` (04:56:46Z) gave the line before the commit was sent again (relay 4d771857,
+     04:57:03Z). The tool's docstring names the module SHARED (read before the key, 04:43:36Z). FOR THE MEASURE: REPEAT b770 (g), b770's
+     [K32] commit its like; not the class of a carried constant.
