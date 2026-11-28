@@ -1416,6 +1416,14 @@ def research_reproduces_ok(S):
 #⟪OVERRIDE checks MARK 4a7437c58287 1⟫
      and S['rootsf'].count(NL + PREV_ACT + ' ') == 0, lambda S: put(S, 'rootsf', S['rootsf'] + NL + PREV_ACT + ' x y' + NL)),
 #⟪END⟫
+# ### b771, Component 4 (the Edit tool, 08:29Z): the template's arm (checks.tpl :1679-:1680) asks the step-zero commit to carry the previous
+# ### act's closing push capture; b770 halted ahead of its root ((R381)(1)), its steps [14] to [25] not run, so no closing push capture
+# ### stands (scratch exists770.py, 08:28:47Z: data/b770_relay_push-b770-closing_push_out.txt ABSENT, data/b770_closing.txt ABSENT), the
+# ### worklist's STEPZERO none and no step-zero commit carrying one; the plant unchanged
+#⟪OVERRIDE checks MARK 82761d0a2a40 2⟫
+    ('G-PUSHOUT-COMMITTED', 'b770 halted ahead of its root ((R381)(1)): no closing push capture of b770`s, none on disk and none in any commit; the worklist`s STEPZERO none', lambda S: S['pushout'] == ([], False) and K.STEPZERO is None
+     and not rd('b770_relay_push-b770-closing_push_out.txt') and not rd('b770_closing.txt'), lambda S: put(S, 'pushout', (['data/x'], True))),
+#⟪END⟫
 #⟪SECTION checks 61⟫
     rec('  ### PLACE-papers` changed files on main %d against the allowed %d (FINDINGS and OPEN_TRAILS): beyond %s' % (
 #⟪END⟫

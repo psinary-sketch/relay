@@ -107,7 +107,7 @@ DELETE_TIPS = {('D:/relay', 'push-b770-preroot'): '82f6484d', (PP, 'push-b770-pr
 #   ### so the five names the carry set above read outside. They are kept here as carried and set to none; b770's push-b770-* stay,
 #   ### merged, for the act that rules their removal. (10)'s one delete of the act's own pre-root branch is not a step-zero delete.
 DELETE_B771_CARRIED, DELETE_TIPS_B771_CARRIED = DELETE, DELETE_TIPS
-DELETE, DELETE_TIPS = (), {}
+DELETE, DELETE_TIPS = (), {}   # ### DELETE LEFT EMPTY BY (R381)(10), DELETE_TIPS LEFT EMPTY BY (R381)(10): no branch deleted, [K35]'s forward route in force (relay 1e31e754), so (10)'s one delete of the act's own pre-root branch not needed (data/b771_misses.txt (2)); [K1]'s markers set at Component 4 (the Edit tool, 08:24Z) after the act part's probe withheld arms on them
 #   ### b771 step zero: set from the --merged listing (scratch merged771.py, 02:33:28Z), each merged into main (the papers' main at
 #   ### 9f0ebf1f, seven commits ahead of its remote); no push-b769-* stands in either; each delete read against (R381)(10) and N5
 #   ### before it is made; PLACE-papers' keys by the worklist's PP
@@ -143,8 +143,8 @@ DELETE_TIPS_B762 = {('D:/relay', 'push-b761-closing'): 'fb9fbaef', ('D:/relay', 
                     ('D:/MY-DOwnloads/PLACE-papers', 'push-b761-preroot'): '1e762ee8', ('D:/MY-DOwnloads/PLACE-papers', 'push-b761-record'): 'da82a9d5'}   # ### b762's five, kept beside
 # ### (R373)(4): "No other clause of this ruling removes a branch" -- no kernel branch removed at any remote; this act's own push-b763-*
 # ### branches, the kernel's among them, stay for the next act's step zero
-DELETE_REMOTE = ()
-DELETE_REMOTE_TIPS = {}
+DELETE_REMOTE = ()   # ### LEFT EMPTY BY (R381)(10): "no kernel branch is removed", no branch removed at any remote
+DELETE_REMOTE_TIPS = {}   # ### LEFT EMPTY BY (R381)(10): no remote delete, so no tip
 DELETE_REMOTE_B760 = (('D:/SIDE-explicit-formula', ('push-b759-weil',)),)   # ### b760's one, (R370)(4), at a3aad4cc, the carry's shift set back
 DELETE_REMOTE_TIPS_B760 = {'push-b759-weil': 'a3aad4cc'}
 DELETE_REMOTE_B759 = (('D:/SIDE-explicit-formula', ('push-b757-join', 'push-b757-coeff', 'push-b758-land', 'push-b758-coeff')),
@@ -518,7 +518,7 @@ ACT_CURRENT = 'data/act_current.json'
 STANDING_DIR = 'tools/standing'         # ### the standing close toolset, versioned by tools/standing/VERSION, at v1.5.0 entering this act
 STANDING_COMMIT = 'd973955897'          # ### standing clauses v9 (b723's Component 1), binding this act whole (carried name)
 ACT_CURRENT_COMMIT = '6882b6f5'   # ### data/act_current.json for b771 committed alone through the one-call tool ((R381)(3)), the scan in the call; its row step 1, the act's opening row (02:40:18Z)
-STEPZERO = None             # ### b770 left no closing push capture and no put bank answered after a root; its uncommitted and untracked banks stand as they are at step zero, each by its route in Components 2 and 3 ((R381)(6), (7))
+STEPZERO = None             # ### LEFT EMPTY BY (R381)(1): b770 halted ahead of its root, its steps [14] to [25] not run, so it left no closing push capture and no put bank answered after a root; its uncommitted and untracked banks stand as they are at step zero, each by its route in Components 2 and 3 ((R381)(6), (7))
 # ### b766: b765's carried files, each committed alone through the one-call tool ((R376)(3)), in the order made: (commit, step, the files);
 # ### tools/mirror_prevbuild.json NOT CARRIED: its working bytes equal HEAD's (git status, 06:56Z), so no add and no commit; b765's eight
 # ### push captures wait on [K23] in Component 1, each holding the account; data/b764_hook_refusals.txt and data/b765_hook_refusals.txt stay
@@ -547,8 +547,8 @@ STEPZERO_CARRIED_B765 = (('3c200e7c', 2, 'the closing push-out capture'), ('2a23
 STEPZERO_CARRIED_B764 = (('baff91ad', 2, 'the closing push-out capture'), ('8f4c353d', 3, 'data/b770_address_scan_commits.txt'))   # ### b764's, kept beside (the carry had shifted its scan bank's name to b765's)
 STEPZERO_CARRIED_B763 =(('9fbd3ac6', 2, 'the closing push-out capture'), ('b17f66d6', 3, 'tools/mirror_prevbuild.json with data/act_current.json'),
                          ('dc063f7d', 4, 'data/b770_address_scan_commits.txt'))   # ### b763's, kept beside (the carry had shifted its scan bank's name to b764's)
-STEPZERO_PREDICTIONS = None   # ### LEFT EMPTY BY (R381): its one text [H1], no predictions text
-STEPZERO_REGISTRATION = None   # ### LEFT EMPTY BY (R380)(9): "The registration: none at this act, so the worklist's REG_COMMIT is empty." b769 left it None ((R379)(9)). b768 left it None ((R378)(6), (9)). b767 (R377)(6): H-GRADED-WINDOW, data/b767_registration.txt, committed alone before the tool's run at graded knots, b9224ba6 (step 20, 11:53:18Z); b766 left it None ((R376)(4))
+STEPZERO_PREDICTIONS = None   # ### LEFT EMPTY BY (R381)(7): its one text [H1], no predictions text
+STEPZERO_REGISTRATION = None   # ### LEFT EMPTY BY (R381)(2): b771 closes b770 and writes nothing else of substance, so nothing registered and REG_COMMIT empty (b771, Component 4: where b770's clause (R380)(9) stood, "The registration: none at this act, so the worklist's REG_COMMIT is empty."). b769 left it None ((R379)(9)). b768 left it None ((R378)(6), (9)). b767 (R377)(6): H-GRADED-WINDOW, data/b767_registration.txt, committed alone before the tool's run at graded knots, b9224ba6 (step 20, 11:53:18Z); b766 left it None ((R376)(4))
 STEPZERO_REGISTRATION_B765 = '7907161c'   # ### b765's, kept beside. (R375)(4), (5)(c): [G2], H-RUNNER-RESTORE and H-SPLINE-WINDOW, banked as data/b765_registration.txt (scratch reg765.py, dry 10:09:2xZ, written 10:09:33Z: the ferry's :46-:50, 3,050 bytes, sha256 117b3672...) and committed alone before any dispatch and before the tool's run, step 4 (10:09:46Z)
 STEPZERO_PREDICTIONS_B764 = '69200958'   # ### b764's (R374)(10): [P1] banked verbatim as data/b764_navigator_predictions.txt (scratch pred764.py, 17 lines, sha256 49bb42fb...) and committed alone before Component 1, step 4 (17:08:35Z)
 STEPZERO_CARRIED_B762 = (('6052a453', 2, 'the closing push-out capture'), ('6096dca3', 3, 'data/b770_address_scan_commits.txt'))   # ### b762's, kept beside
@@ -615,7 +615,7 @@ COMPARATIVE_ROWS = ()   # ### comparative word in them ("at least" excepted by t
 # ### tools/terminal_table.py (06:52:06Z): VERSION and commit.py modified, tools/terminal_table.py modified, nothing added; b770's lists
 # ### kept beside under its names, read by nothing
 STANDING_CHANGED = ('VERSION', 'commit.py')
-STANDING_NEW = ()   # ### b771: nothing added under tools/standing/ by (4)
+STANDING_NEW = ()   # ### LEFT EMPTY BY (R381)(4): nothing added under tools/standing/ by (4), its two keys editing VERSION and commit.py
 STANDING_CHANGED_B770 = ('VERSION', 'act.py', 'commit.py', 'components.py', 'fold/checks.tpl', 'fold/closing.tpl', 'fold/record.tpl', 'hook.py', 'prevdry.py')
 STANDING_NEW_B770 = ('hostmask.py',)   # ### b770 (R380)(8): [K32]'s shared mask, added by 75a8c747
 STANDING_CHANGED_B769 = ('VERSION', 'cadence.py', 'fold/checks.tpl', 'prevdry.py', 'roster.py', 'v1345.py')   # ### b769's: [K29] and [K30]'s files, git diff 55166251 HEAD (2026-11-25T23:26:05Z)
@@ -666,14 +666,14 @@ C1_CORR_B762 = '6918f5d9'    # ### b762's, kept beside for the carried arms
 C1_CORR_B761 = '9a33e6b3'    # ### b761's, kept beside for the carried arms
 B757_CLOSE = '401d3bda'      # ### b758 (R368)(1): b757's steps [22]-[25] under v1.35.7, committed under component 1 (01:07:08Z, events (19))
 STATEMENTS_GEN = '4f069656'  # ### (R368)(7): tools/b758_statements.py as last committed before its bank (events (42))
-KERNEL_DELETES = ()   # ### b771 step zero, (R381)(8), (10), N5: no kernel branch removed; push-b770-proof kept at cc2f3ba8, push-b768-proof at ffefddc6, push-b767-proof at 89fd5b54 and push-b766-proof at 3c67b8b5, each read there at the close
+KERNEL_DELETES = ()   # ### LEFT EMPTY BY (R381)(10): b771 step zero, (R381)(8), (10), N5: no kernel branch removed; push-b770-proof kept at cc2f3ba8, push-b768-proof at ffefddc6, push-b767-proof at 89fd5b54 and push-b766-proof at 3c67b8b5, each read there at the close
 KERNEL_DELETES_B770 = ()   # ### LEFT EMPTY BY (R380)(9): "The worklist's KERNEL_DELETES: nothing." b770 step zero, (R380)(3), (9), (12), N5: nothing; push-b768-proof kept at ffefddc6, push-b767-proof at 89fd5b54 and push-b766-proof at 3c67b8b5, each read there at the close
 KERNEL_DELETES_B769 = ()   # ### LEFT EMPTY BY (R379)(9): "The worklist's KERNEL_DELETES: nothing." b769 step zero, (R379)(3), (9), (12), N5: no kernel branch removed; push-b768-proof kept at ffefddc6, push-b767-proof at 89fd5b54 and push-b766-proof at 3c67b8b5, each read there at the close
 KERNEL_DELETES_B768 = ()   # ### LEFT EMPTY BY (R378)(9): no kernel branch removed ((R378)(3), (12), N5); push-b767-proof kept at 89fd5b54 and push-b766-proof at 3c67b8b5, each read there at the close (set at b768's step zero, its marker at Component 5 before the probes, as b767 gave its own)
 KERNEL_DELETES_B767 = ()   # ### LEFT EMPTY BY (R377)(12): no kernel branch removed (N5); push-b766-proof kept at 3c67b8b5 and read there at the close (set at b767's step zero, its marker at Component 5 after the act part's probe withheld two arms on it)
 KERNEL_DELETES_B766 = ('push-b765-planted',)   # ### b766 step zero, (R376)(7) [K22], N5: push-b765-planted removed at the kernel's remote and in its clone after [K22], its listing printed before and its absence read after; no other kernel branch (the carry had shifted the name to push-b766-planted)
 KERNEL_DELETES_B765 = ('push-b765-planted',)   # ### b765's, kept beside. b765 (R375)(4), N5: the delete sent by the one-call tool's delete route before the lock, its listing printed (the command capture's deletes read by G-DELETES-ONE-BRANCH); the remote branch stays (RDELETE_ACTS not given b765, data/b765_misses.txt (3)), named in the closing message. b763's four push-b763-* branches and push-b764-runner kept
-KERNEL_DELETES_REFUSED = ()   # ### LEFT EMPTY BY (R380)(9): "The worklist's KERNEL_DELETES: nothing." and (12) "no kernel branch removed", so no delete sent and none refused (b769's (R379)(9) set to b770's before the lock; b768's (R378)(9) set to b769's at its)
+KERNEL_DELETES_REFUSED = ()   # ### LEFT EMPTY BY (R381)(10): "no kernel branch is removed", so no delete sent and none refused (b771, Component 4: where b770's clause (R380)(9) stood, "The worklist's KERNEL_DELETES: nothing." and its (12); b769's (R379)(9) set to b770's before the lock; b768's (R378)(9) set to b769's at its)
 KERNEL_DELETES_REFUSED_B765 = (('push-b765-planted', '2026-11-21T19:19:48Z', 'not fully merged'),)   # ### b765's, kept beside (b766 step zero: the carry had shifted its name). b765: the route's `git branch -d` refused the branch, no upstream set and its tip on no main and not in HEAD, nothing written; by (4) "where the route does not, the branch stays, its name its warning, named in the closing message for removal by the author's word" -- kept in the clone and at its remote at 7d86a245
 KERNEL_REMOVED = tuple(b_ for b_ in KERNEL_DELETES if b_ not in [r_[0] for r_ in KERNEL_DELETES_REFUSED])   # ### the branches the route removed from the clone: none
 KERNEL_DELETES_B760 = (('push-b759-weil', 'a3aad4cc'),)   # ### b760's (R370)(4): removed at SIDE-explicit-formula's remote by `commit.py SIDE-explicit-formula rdelete push-b759-weil` under v1.37.1 (flag 09:34:35Z), read back ABSENT
@@ -688,7 +688,7 @@ KERNEL_DELETES_HALT = ()
 # ### and push-b758-coeff, carried for want of the route; removed at b759 by (R369)(3) above
 KERNEL_DELETES_HALT_B758 = ('the delete of a kernel`s branch at its remote', 'push-b757-join', 'push-b757-coeff', 'push-b758-land', 'push-b758-coeff')
 CHAIN_WORDS = {}             # ### b758: each CHAIN and PP_CHAIN key's words in the entry's order paragraph, set with CHAIN at Component 5
-C1_RULES = None        # ### LEFT EMPTY BY (R380)(11): "The standing clauses' bank is not rewritten."; the three keys standing in the repairs bank and its tool, so no rules bank of this act; data/b756_rules.txt's rows (a)-(c) in force (b769's clause (R379)(11) set to b770's before the lock)
+C1_RULES = None        # ### LEFT EMPTY BY (R381)(2): b771 writes nothing else of substance; the two keys standing in the repairs bank and its tool, so no rules bank of this act; data/b756_rules.txt's rows (a)-(c) in force (b771, Component 4: where b770's clause (R380)(11) stood, "The standing clauses' bank is not rewritten."; b769's clause (R379)(11) set to b770's before its lock)
 B756_RULES = ('data/b756_rules.txt', '0a151012')   # ### the rule this act works by ((R366)(2)), its bank and b756's commit carrying it; b758: the carry had shifted the path to b757's name, which no commit holds (defect (e))
 RULES_COMMITS = ()
 C1_CEILING = ''      # ### b771 (R381)(3): the ceiling read, set when banked
@@ -699,18 +699,18 @@ C1_CEILING_B767 = '72861d88'      # ### b767 (R377)(3): the ceiling read before 
 C1_CEILING_B766 = '15008621'      # ### b766 (R376)(3): the ceiling read after (4)(c), data/b766_ceiling.txt, UNDER BY 4.58 h, NOTHING CARRIED (step 26, 10:16:16Z, events (52)); the carry had left b765's LEFT EMPTY marker by (R375)(3)
 C1_CEILING_B765 = None       # ### b765's: no ceiling bank
 C1_CEILING_B764 = 'f0ad4589'   # ### b764's, kept beside
-C1_PP = ''                   # ### PLACE-papers: none before the record -- the corrigendum for b770, short ((R381)(1)), owed at FINDINGS with this act's record (data/b771_corrigendum.txt :19, data/b771_misses.txt (6)); empty, as REG_COMMIT and HANDOFF_COMMIT stand, where None stopped the suite's files read at checks.tpl :591 (the act part's probe, 08:09:57Z) and every `[:8]` reader
+C1_PP = ''                   # ### LEFT EMPTY BY (R381)(1): PLACE-papers: none before the record -- the corrigendum for b770, short ((R381)(1)), owed at FINDINGS with this act's record (data/b771_corrigendum.txt :19, data/b771_misses.txt (6)); empty, as REG_COMMIT and HANDOFF_COMMIT stand, where None stopped the suite's files read at checks.tpl :591 (the act part's probe, 08:09:57Z) and every `[:8]` reader
 C1_TAG_PP = ()                     # ### (carried name) no tag note this act
 C1_DISCHARGE_PP = ()               # ### (carried name) no discharge this act
 C2_TOOL = None                     # ### (carried name) no driver this act
-WEIGHT_LINE = None   # ### FINDINGS: no weight line ((R381)(1) orders b770 at its halt within the corrigendum), set when written
-CORR_LINE = None     # ### FINDINGS: the corrigendum for b770 (Component 1), set when written
+WEIGHT_LINE = None   # ### LEFT EMPTY BY (R381)(1): FINDINGS: no weight line ((R381)(1) orders b770 at its halt within the corrigendum)
+CORR_LINE = None     # ### LEFT EMPTY BY (R381)(1): FINDINGS: the corrigendum for b770 the entry's first paragraph with this act's record, no line of its own before it (data/b771_misses.txt (6), data/b771_corrigendum.txt :19); the arms read it None (checks 14, 53)
 NEXT_TRAIL_LINE = 18491      # ### OPEN_TRAILS: (R367)(1)'s dated line giving b756's answer, in (9)'s block (Component 6, PLACE-papers b14256c2)
-DIFFERS_LINE = None   # ### LEFT EMPTY BY (R380)(12): no DIFFERS entry, no clause of (R380) ordering one; "REGISTRY, ERRATA, the census, the register and SPIRAL_MAP.md not written" (v1.38.1 [K1]'s marker; b770, before the lock, the Edit tool: b769's (R379)(12), under which REGISTRY, ERRATA and SPIRAL_MAP.md were written, set to b770's)
-ERRATA_LINE = None   # ### LEFT EMPTY BY (R380)(12): ERRATA not written at this act ("REGISTRY, ERRATA, the census, the register and SPIRAL_MAP.md not written"), so no entry line; b770, Component 5 (the Edit tool): set where the carry left b769's 1163 (E-2026-11-25-1, PLACE-papers 5111e451) under b770's name, the errata override of checks 53 reading K.ERRATA_LINE is None
+DIFFERS_LINE = None   # ### LEFT EMPTY BY (R381)(2): no DIFFERS entry, no clause of (R381) ordering one, N3 "REGISTRY, ERRATA, the census, the register and SPIRAL_MAP.md are not written" (b771, Component 4: where b770's clause (R380)(12) stood); b770's words: "REGISTRY, ERRATA, the census, the register and SPIRAL_MAP.md not written" (v1.38.1 [K1]'s marker; b770, before the lock, the Edit tool: b769's (R379)(12), under which REGISTRY, ERRATA and SPIRAL_MAP.md were written, set to b770's)
+ERRATA_LINE = None   # ### LEFT EMPTY BY (R381)(2): ERRATA not written at this act (N3; b771, Component 4: where b770's clause (R380)(12) stood) ("REGISTRY, ERRATA, the census, the register and SPIRAL_MAP.md not written"), so no entry line; b770, Component 5 (the Edit tool): set where the carry left b769's 1163 (E-2026-11-25-1, PLACE-papers 5111e451) under b770's name, the errata override of checks 53 reading K.ERRATA_LINE is None
 ERRATA_LINE_B769 = 1163   # ### b769's: E-2026-11-25-1 at ERRATA :1163 (group c3, PLACE-papers 5111e451), kept beside, read by nothing
 ERRATA_LINE_B764 = 1149   # ### b764 (R374)(9)(a): [E1], E-2026-11-21-1, at ERRATA's end from :1149, PLACE-papers 772d5cf0, kept beside
-C2_PLAN_FIRST = None   # ### no plan and no dispatch at this act ((R381)(8))
+C2_PLAN_FIRST = None   # ### LEFT EMPTY BY (R381)(8): no plan and no dispatch at this act
 C2_RELAY = None   # ### the last of Component 2's relay commits
 # ### (R366)(4): each tool of the map beside its banks -- (name, generator, the generator's commits before the bank, bank, the bank's commit)
 C2_MAP = (('the constellation rerun', 'tools/b771_constellation.py', ('3e112065', 'd2f78fab', '16ba8fbb', 'e4701c5f'),
@@ -827,7 +827,7 @@ GENS_B758 = ()   # ### b758's ten stand in git at tools/b758_worklist.py
 PASSED_BANK = None   # ### (carried name) no passed writes this act
 # ### b761: two banks of the sitting tool rode in a commit with a later state of their tool, each written by the tool as last committed before
 # ### the write (the tool committed before each run, (N2)): (name, tool, bank, the commit carrying both, the bank's commit as it stands at HEAD)
-GENS_WITH_BANK = ()   # ### b771: none yet
+GENS_WITH_BANK = ()   # ### LEFT EMPTY BY (R381)(2): no generator's bank rides with its tool's commit at this act; its two generators (the repairs' controls, the address scan) each a row of GENS
 GENS_WITH_BANK_B770 = (('the sitting`s agenda', 'tools/b770_sitting.py', 'data/b770_sitting_agenda.txt', 'a2a39a09', 'a2a39a09'),   # ### b770: written by the tool as committed at 2d4d28d7 and committed with the inputs route's commit a2a39a09, its only commit (scratch gens770.py, 04:19:58Z; events (69), (70))
                   ('the ledgers of group c3', 'tools/b770_rulings.py', 'data/b770_ledgers_c3.txt', 'ea1a9943', 'ea1a9943'))   # ### b770: written by the tool as committed at 4bfa29e4 and committed with the c4 group's commit ea1a9943, its only commit (events (86), (88))
 GENS_WITH_BANK_B769 = ()   # ### LEFT EMPTY BY (R379)(9): N2's run clause as (9) reads it, each tool committed before the command that executes it; b769: none, no bank rode with its own tool's commit (scratch gens769.py, 22:19:31Z), a reading the toset rule has no form for but this marker, checks 34 wanting none
@@ -892,7 +892,7 @@ CHAIN_B759 = ()   # ### b759's sixty-odd keys stand in git at tools/b759_worklis
 # ### that cut it and before its relay banks (steps 25 and 63); the entry and the trail at the close appended as made
 # ### b768: the corrigendum for b767 (FINDINGS, step 6); the lines of (7), [R2] and [A3], and the outcome's text in OPEN_TRAILS, each after
 # ### the tool's commit that cut it and before its relay banks; the entry and the trail at the close appended as made
-PP_CHAIN = ()   # ### b771: the act's PLACE-papers commits in their order, appended as made
+PP_CHAIN = ()   # ### LEFT EMPTY BY (R381)(2): no PLACE-papers commit of this act before the record, b770's seven sent by (5)'s push standing in the base 9f0ebf1f; the entry and the trail at the record not of the chain (b768's and b769's chains their pre-record commits alone, git grep 08:23:43Z)
 PP_CHAIN_B770 = (('c1pp', '11fe9707'), ('c2pp', 'f945cbd9'), ('c2ipp', 'c599930d'), ('c2spp', 'a0ac08c9'), ('c3pp', 'c0146cf4'), ('c4pp', '423a6b78'))   # ### b770: the act's PLACE-papers commits in their order, appended as made (step 12, the corrigendum at FINDINGS :16329; step 29, [A5] at OPEN_TRAILS :19595; step 38, [I1] at :19597; step 44, [S5] at :19599; step 55, [Z1] to [L1] at :19603-:19609 under their head at :19601; step 58, [C11] at :19611)
 PP_CHAIN_B769 = (('c1pp', 'b382b95e'), ('c2pp', '5cfb9577'), ('c2pp_map', '9aab5f65'), ('c2pp_ot', 'd4808187'), ('c2pp_arc', '4570c462'), ('c2pp_c2b', '41170e41'), ('c3pp', '5111e451'), ('c4pp', '3deb3dca'))   # ### b769: the act's PLACE-papers commits in their order, appended as made (steps 6, 15, 18, 25, 29, 32, 35 and 42: the corrigendum, the registry's block, the map's merge, [X4] and [M5] in OPEN_TRAILS, the cluster's source record, [B1] and [A4] with [C9], the four entries of ERRATA with [F2]-[F5] and [R3], [V1]), b768's keys
 PP_CHAIN_B768 = (('c1pp', '9c43f4bb'), ('c2pp', 'eea70a2d'), ('c5pp', '45f187d1'))   # ### b768: the act's PLACE-papers commits in their order, appended as made (steps 6, 22 and 66)
@@ -1195,7 +1195,7 @@ STANDING_BANKS_B758 = (('v1.35.6', 'ac6a0a77', 'data/b758_standing_v1356.txt', 1
 # ### b770, Component 4 (the Edit tool, while dispatch 8 builds): the act's seven kernel commits on push-b770-proof, cut from push-b768-proof
 # ### at ffefddc6 ((R380)(4)), each by the one-call tool and pushed alone by the gated branch mode, read back (the step rows, scratch
 # ### steps770s.py, 03:43:41Z); the branch each stands on at the close push-b770-proof, as b768's stood on push-b768-proof
-KERNEL_COMMITS = ()   # ### b771 (R381)(8), N5: no kernel commit at this act
+KERNEL_COMMITS = ()   # ### LEFT EMPTY BY (R381)(8): N5, no kernel commit at this act
 KERNEL_COMMITS_B770 = (('b', 'SIDE-explicit-formula', '1b413384', 'push-b770-proof'),       # ### (4)(b) FromCoefficients.lean (step 33, 01:11:50Z), dispatch 1 KERNEL
                   ('c', 'SIDE-explicit-formula', 'f5e2cec9', 'push-b770-proof'),       # ### (4)(c) SupportPositivity.lean (step 45, 02:01:30Z), refused ahead of a send by the Lean text check
                   ('c_fix', 'SIDE-explicit-formula', 'c8913190', 'push-b770-proof'),   # ### the compact support by an obtain pattern (step 47, 02:09:48Z), dispatch 2 KERNEL
@@ -1286,7 +1286,7 @@ PLANTED_BRANCH_B768 = ('', '')   # ### b768 step zero, (R378)(4): no planted bui
 PLANTED_BRANCH_B767 = ('', '')   # ### b767 step zero, (R377)(4): no planted build ordered at this act, so no planted branch
 PLANTED_BRANCH_B766 = ('push-b765-planted', '7d86a2459d167673252372a46185329b33f25970')   # ### b766 step zero, (R376)(7) [K22]: b765's planted branch, which this act removes at the kernel's remote and in its clone (the carry had shifted its name to push-b766-planted); (R376)(4) orders no planted build. b765 (R375)(4)(a): cut at d540bc98 (11:46:03Z), its one commit 7d86a245 (step 19), pushed alone and read back (11:47:22Z); the local branch deleted before the lock where the route allows, the remote kept and named in the closing message
 WEIL_BRANCH_B764 = ('push-b764-runner', '38a57e02074a22eebbf33c6ff9ce5c7e58335d4a')   # ### b764's (R374)(7), kept at its tip, local and remote (b766 step zero: the carry's push-b765-runner set back)
-WEIL_TAG = None   # ### b771 (R381)(8), (10), N5: no tag cut or moved; v0.39 to v0.46 and v0.2.0 peeling as before at the close
+WEIL_TAG = None   # ### LEFT EMPTY BY (R381)(8): and (10), N5, no tag cut or moved; v0.39 to v0.46 and v0.2.0 peeling as before at the close
 WEIL_TAG_B770 = None   # ### LEFT EMPTY BY (R380)(4): "Where the build and its repeat each stop under the hold, [C11] is entered, main is not moved and no tag is cut." Both stopped at cc2f3ba8 (runs 45933637198 and 45935483550), [C11] at OPEN_TRAILS :19611; v0.39 to v0.46 and v0.2.0 peeling as before at the close (N5)
 WEIL_TAG_B769 = None   # ### LEFT EMPTY BY (R379)(12): no tag cut or moved; b769 N5: v0.39 to v0.46 and v0.2.0 peeling as before at the close
 WEIL_TAG_B768 = ('v0.46', '56a00b6511e29d15c3440aa2ae47d9656bf7796a', 'ffefddc61b05fcca089ff20cc8cd2f103dd0a5f1')   # ### b768 (R378)(4), Component 4 (the Edit tool, 03:1xZ): v0.46 cut by the gated push after main`s read-back at ffefddc6, on run 45521560784 with the restore off and on no other; (name, object, peel), the peel read back at the remote equal (data/b768_SIDE-explicit-formula_push-b768-proof_push_out.txt, 03:10:3xZ); its readers the act module`s regspec override :627, checks 34 :1278, checks 35 :1344-:1348, the kernels line :2111 and the arm at :2641
@@ -1298,7 +1298,7 @@ WEIL_TAG_CEILING_B768 = 'v0.46'   # ### (R378)(9): in place of v0.45
 WEIL_TAG_CEILING_B767 = 'v0.45'   # ### (R376)(8): in place of v0.44
 WEIL_TAG_B765 = ('v0.44', 'bd0248375a7930985f6b18886b6af5a9b125fa27', '0ba9cd61e1a071446fd366896c710ae13356bf3e')   # ### b765's, kept beside. b765 (R375)(4): v0.44 cut under HELD by the gated push after main's read-back at 0ba9cd61, on run 44918855502 with the restore off and on no other; (name, object, peel), the peel read back at the remote equal
 WEIL_TAG_B764 = None   # ### b764 cut none
-RUNNER_COMMIT = ''   # ### b771 (R381)(8): nothing built, so no runner commit
+RUNNER_COMMIT = ''   # ### LEFT EMPTY BY (R381)(8): nothing built, so no runner commit
 RUNNER_COMMIT_B770 = 'cc2f3ba872c1103a5fe7226de77d5ac84ce160d2'   # ### b770 (R380)(4): the act's closing Lean commit, the last at which a restored build read exit 0 (dispatch 6, run 45933086394), set at Component 4
 RUNNER_COMMIT_B769 = ''   # ### LEFT EMPTY BY (R379)(12): no kernel touched and no dispatch sent, so no Lean written, no build and no runner commit
 RUNNER_COMMIT_B768 = 'ffefddc61b05fcca089ff20cc8cd2f103dd0a5f1'   # ### b768: the act's closing Lean commit, the last at which a restored build read exit 0 ((R378)(4)): ffefddc6 (step 63), dispatch 12, run 45514975816, axioms sha256 2a9e26774e7e0c96 (data/b768_events.txt (103)); built once from source by route (i) at dispatch 13, run 45518506879 (events (104)); set at Component 4 (events (106))
@@ -1379,7 +1379,7 @@ HANDOFF_COMMIT_B760 = '8d99ac80'   # ### (R370)(5): b760's, built and written by
 # ### b762, Component 6: PLACE-papers' writes before the record, each (item, the file, the PLACE-papers commit), read by the act module's N3
 # ### arms against the banks' sha256 (data/b762_page.json's page and REGISTRY digests; data/b762_ledgers.json's file)
 # ### b763, Component 6: (1)'s corrigendum with [I1]; the ledgers of (9) appended when written
-PP_WRITES = ()   # ### b771 (R381): each write of this act in PLACE-papers, OPEN_TRAILS and FINDINGS and no other file (N3), (key, file, commit), appended as made
+PP_WRITES = ()   # ### LEFT EMPTY BY (R381)(2): no PLACE-papers write of this act before the record (b768's and b769's PP_WRITES their pre-record writes alone); the entry and the trail at the record in FINDINGS and OPEN_TRAILS (N3)
 PP_WRITES_B770 = (('corr', 'FINDINGS.md', '11fe9707'), ('trails_c2', 'OPEN_TRAILS.md', 'f945cbd9'), ('trails_c2i', 'OPEN_TRAILS.md', 'c599930d'),
              ('trails_c2s', 'OPEN_TRAILS.md', 'a0ac08c9'), ('trails_c3', 'OPEN_TRAILS.md', 'c0146cf4'), ('trails_c4', 'OPEN_TRAILS.md', '423a6b78'))   # ### b770 (R380)(9): each write of this act in the papers` repository, OPEN_TRAILS and FINDINGS and no other file, (key, file, commit), from the step rows (steps 12, 29, 38, 44, 55 and 58), appended as made
 PP_WRITES_B769 = (('corr', 'FINDINGS.md', 'b382b95e'), ('registry_block', 'REGISTRY.md', '5cfb9577'), ('map_merge', 'SPIRAL_MAP.md', '9aab5f65'),
@@ -1438,7 +1438,7 @@ C4_RUN = None
 C4_PP = None
 C4_RELAY = C4_LIST       # ### b755: Component 4's last commit, the list and the two verdicts
 C5_RELAY = '562707bb'    # ### b755: Component 5's bank, data/b755_census_from_primes.txt (step 25)
-REG_COMMIT = ''   # ### LEFT EMPTY BY (R381): nothing registered at this act, so the registration's commit empty
+REG_COMMIT = ''   # ### LEFT EMPTY BY (R381)(2): nothing registered at this act, so the registration's commit empty
 REG_COMMIT_B770 = ''   # ### LEFT EMPTY BY (R380)(9): the registration none at this act, so the registration's commit empty
 REG_COMMIT_B769 = ''   # ### LEFT EMPTY BY (R379)(9): nothing registered at this act, so the registration's commit empty again
 REG_COMMIT_B768 = ''   # ### LEFT EMPTY BY (R378)(6), (9): nothing registered at this act, so the registration's commit empty again
@@ -1472,7 +1472,7 @@ MAX_DISPATCHES_B769 = 0        # ### b769 step zero, (R379)(9), N1: the dispatch
 MAX_DISPATCHES_B768 = 40        # ### b768 step zero, (R378)(4), (9), N1: at most 40 dispatches of SIDE-explicit-formula -- at most 36 with the restore on, and with the restore off the closing build and one repeat of it where it stopped under the hold; the trial's kind of b767 not used; no cap by price row; no planted build
 MAX_DISPATCHES_B767 = 40        # ### b767 step zero, (R377)(4), (9), N1: at most 40 dispatches of SIDE-explicit-formula -- at most 36 with the restore on, and with the restore off the trial of (5), the closing build and one repeat of each where it stopped under the hold; no cap by price row (b766's table of rows raised not carried); no planted build
 MAX_DISPATCHES_B766 = 20        # ### b766 step zero, (R376)(4), (8), N1: at most 20 dispatches of SIDE-explicit-formula -- at most 18 with the restore on, the closing one from source and one repeat of a build stopped under the hold; no planted kind and no kind for a save on main
-MAX_DISPATCHES_KINDS = ()   # ### b771 step zero, (R381)(8): no kind, the cap being 0
+MAX_DISPATCHES_KINDS = ()   # ### LEFT EMPTY BY (R381)(8): b771 step zero, no kind, the cap being 0
 MAX_DISPATCHES_KINDS_B770 = (('restore', 36), ('closing', 1), ('repeat', 1))   # ### b770 step zero, (R380)(4), (9): the cap's kinds as b768 held them, each with its count; the repeat one, of the closing build where it stopped under the hold
 MAX_DISPATCHES_KINDS_B769 = ()   # ### LEFT EMPTY BY (R379)(9): no kind, the cap being 0 and "the kinds of b768's cap" not carried (b769 step zero)
 MAX_DISPATCHES_KINDS_B768 = (('restore', 36), ('closing', 1), ('repeat', 1))   # ### b768 step zero, (R378)(4), (9): the cap's kinds, each with its count; the repeat one, of the closing build where it stopped under the hold; the trial's kind and its restored run not carried
@@ -1544,7 +1544,7 @@ EF_BRANCHES_ENTERING = ('01fd33c2d7dc62d4702b075de3dda9253c5c2f87', '0395f15d3b2
 # ### b768: the act's dispatches of SIDE-explicit-formula by run id, in their order, as rowed in data/b768_dispatch_rows.json: 1-2 the trial at
 # ### small size (item a), 3-9 L9c (item b), 10 L11c (item c), 11-12 L11d and L12 (item d), 13 the closing build from source at ffefddc6
 # ### (restore off, route (i)); a repeat appended where the closing build stops under the hold (set at Component 4, events (106))
-EF_RUNS = ()   # ### b771 (R381)(8), N1: no dispatch of SIDE-explicit-formula at this act, so no run id; b770's eight beside
+EF_RUNS = ()   # ### LEFT EMPTY BY (R381)(8): N1, no dispatch of SIDE-explicit-formula at this act, so no run id; b770's eight beside
 EF_RUNS_B770 = (45922049731, 45927530723, 45929106349, 45930524580, 45931997405, 45933086394, 45933637198, 45935483550)   # ### b770 (R380)(4), N1: the act's dispatches of SIDE-explicit-formula by run id, in their order, as rowed in data/b770_dispatch_rows.json (8 rows of kind dispatch, read by scratch ceilfacts770.py 06:22:40Z): 1-6 the steps (b) to (g) with the restore on at 1b413384, c8913190, 5e1c7b72, 97d7285b, b34fdb2e and cc2f3ba8, each COMPILED; 7 the closing build from source at cc2f3ba8 (restore off, route (i)) and 8 its one repeat, each STOPPED UNDER THE HOLD, [C11] (events (72)-(90)); set at Component 5 by the Edit tool, where the carry left it empty
 EF_RUNS_B769 = ()   # ### LEFT EMPTY BY (R379)(9): the dispatch cap 0, no dispatch of SIDE-explicit-formula at this act, so no run id
 EF_RUNS_B768 = (45439584241, 45447787162, 45454217113, 45459715839, 45463999522, 45469187228, 45474141600, 45478679725, 45489301040, 45494658063,
@@ -1588,7 +1588,7 @@ ACT_ARMS = ('G-ACT-CURRENT', 'G-ARM-TAGS', 'G-ARMS-RETIRED', 'G-BRANCHES-BANKED'
             'G-WRITELIST-MIRROR-STATE')
 
 # ### b754 writes no kernel ((R364)(5)): no main touched, no branch made on a kernel
-SITTING_TIPS = {}   # ### LEFT EMPTY BY (R380)(12): "no kernel touched beyond SIDE-explicit-formula", and its main not moved ([C11] by (R380)(4)), so no sitting's tips (b769's clause (R379)(12), no kernel touched, set to b770's before the lock, in b768's ground)
+SITTING_TIPS = {}   # ### LEFT EMPTY BY (R381)(8): no kernel written, main moved by nothing, so no sitting's tips (b771, Component 4: where b770's clause (R380)(12) stood, "no kernel touched beyond SIDE-explicit-formula", and its main not moved ([C11] by (R380)(4)); b769's clause (R379)(12), no kernel touched, set to b770's before the lock, in b768's ground)
 SITTING_BASE = EF_BASE
 SITTING_REPOS = tuple(sorted(SITTING_TIPS))
 SITTING_BRANCH = None
