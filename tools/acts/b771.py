@@ -1042,23 +1042,30 @@ REPORT_KEYS = ('CERTIFIED -- THE TWO KEYS OF (4), EACH BY ITS PLANTED CONTROL',
 # ### the live _finding_text_b770 (record 34, b768's form) writes it, read there by scratch heads770.py (05:39:38Z, the flagged lines
 # ### skipped), and the banks and orders its paragraphs cite; the last the INTEGRATION line as (R380)(10) gives it (data/b770_ferry.txt
 # ### :41, read by _integ_line, written by no reader of the act's banks)
-ENTRY_NEEDLES = ('**b770 at its weight and the corrigendum**', '**The price and the ceiling**', '**The names classed and the two prices**', '**Three keys**',
+# ### b771, Component 4 (the Edit tool, 09:27Z, where b770's headings and banks stood under b771's names): each heading as the live
+# ### _finding_text_b771 (record 34) writes it, read in the entry's fifth dry by the Grep tool with -o (scratch entrydry771e.txt, 09:26:45Z),
+# ### "**The scores.**" left out, its line printed after the root as b770's was; each bank its paragraphs cite, read there the same way;
+# ### the counter line and the INTEGRATION line, bare, as (R381)'s ferry gives the keystone (:5)
+ENTRY_NEEDLES = ('**b770 at its halt and the corrigendum**', '**The price and the ceiling**', '**Two keys**', '**The papers’ push**',
+                 '**The rows after b770’s lock, its pending events and its two banks**', '**The root and the close of b770**',
+                 '**[C11] and the kernel**', '**The order of the act**', '**What this act is not**',
+                 '**The author’s name and address**', '**The touch read**', '**The standing arms**', '**The citation check**',
+                 '**The hours by the step rows**', '**Read in mutual light**', '**Carried to:**', '**Next.**',
+                 'data/b771_misses.txt', 'data/b771_price.txt', 'data/b771_ceiling.txt', 'data/b771_corrigendum.txt',
+                 'data/b771_repairs.txt', 'data/b771_repair_controls.txt', 'data/b771_standing_dry.txt', 'data/b770_events_postseal.txt',
+                 'data/b771_orders.txt', 'data/b771_author_answers.txt', 'data/b771_events.txt', 'data/b771_defects.txt',
+                 'data/b771_prelock.txt', 'data/b771_pathrefusal.txt', 'data/b771_address_scan.txt', 'data/b771_touch.txt',
+                 'data/b771_standing_figures.txt', 'data/b770_author_answers.txt', 'data/b770_put_5.json', 'data/b771_put_1.json',
+                 'data/b771_stepzero.txt', 'data/b771_hook_refusals.txt', 'data/b771_citation_check.txt', 'data/b771_steps.json',
+                 'The act’s counter CLAIM ',
+                 'INTEGRATION: cluster The Epstein instance ; keystone phase1.5/spectral/THE_EPSTEIN_CONTROL_OBJECT_v0_2.md ; stage CLUSTERED')
+ENTRY_NEEDLES_B770 = ('**b770 at its weight and the corrigendum**', '**The price and the ceiling**', '**The names classed and the two prices**', '**Three keys**',
                  '**The plan, before any dispatch**', '**The statements in Lean**', '**The closing build from source, main and the tag**',
                  '**The build from source**', '**The two index banks read**', '**The sitting of the tenth act**',
                  '**The rulings entered**', '**The ledgers**',
                  '**The research instruments reproduced**', '**The order of the act**', '**What this act is not**',
                  '**The author’s name and address**', '**The touch read**', '**The standing arms**', '**The citation check**',
-                 '**The report of (10)**', '**Read in mutual light**', '**Carried to:**', '**Next.**',
-                 'data/b771_misses.txt', 'data/b771_price.txt', 'data/b771_ceiling.txt', 'data/b771_names.txt', 'data/b771_corrigendum.txt',
-                 'data/b771_repairs.txt', 'data/b771_repair_controls.txt', 'data/b771_plan.txt',
-                 'data/b771_controls_control.txt', 'data/b771_dispatch_rows.json', 'data/b771_controls.txt',
-                 'data/b771_li_index.txt', 'data/b771_sitting_agenda.txt', 'data/b771_recut_inputs.txt',
-                 'data/b771_ledgers_c2.txt', 'data/b771_ledgers_c2i.txt', 'data/b771_ledgers_c2s.txt', 'data/b771_ledgers_c3.txt', 'data/b771_ledgers_c4.txt',
-                 'data/b771_orders.txt', 'data/b771_reproduce.txt', 'data/b771_events.txt',
-                 'data/b771_address_scan.txt', 'data/b771_touch.txt',
-                 'W-ORD-SOURCE-BUILD', 'W-ORD-LI-INDEX',
-                 'The act’s counter CLAIM ',
-                 'INTEGRATION: cluster The Epstein instance ; keystone phase1.5/spectral/THE_EPSTEIN_CONTROL_OBJECT_v0_2.md ; stage CLUSTERED')
+                 '**The report of (10)**', '**Read in mutual light**', '**Carried to:**', '**Next.**')   # ### b770's headings as carried, read by nothing
 #⟪END⟫
 #⟪SECTION checks 30⟫
 NAV_LETTERS = ()   # ### b755: no navigator's row in the defects bank; the navigator's figure of (R365)(3) stands as events (12)

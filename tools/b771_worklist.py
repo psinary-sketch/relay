@@ -873,7 +873,7 @@ CHAIN = (('corr', '65320af6'), ('k34_ctl', '0aa48ab3'), ('corr_foot', '09411ea6'
          ('k35_ctl', '68f1e612'), ('k35', '1e31e754'), ('c1_banks', '70df4b7d'), ('steprow_10', 'caa54590'), ('c2_rows', '24a9a708'),
          ('c3_route', 'ec50aed9'), ('c4_module', '681f9f93'), ('c4_reqbanks', 'e28dd122'), ('c4_window', '009f19c3'), ('c4_c1pp', '081e308b'),
          ('c4_ceiling', '3b8ad1d2'), ('c4_banks', 'b640a0eb'), ('prepaths_gen', 'e6961fbe'), ('c4_prepaths', '624caacc'),
-         ('c4_entry', '5e9d8d5a'))   # ### b771, Component 4 (the Edit tool, 09:02Z): steps 13 to 21 appended from git log ec50aed9..HEAD (09:01:15Z), each key's words from its subject; (the Edit tool; git log 82f6484d..HEAD, 06:10:02Z): the act's relay commits after step zero's banks (6445c47b, step 2), every one, in their order (steps 3 to 12 and the step-rows commit caa54590, which writes no row of its own); later commits appended as made; b770's stands in git at tools/b770_worklist.py
+         ('c4_entry', '5e9d8d5a'), ('c4_rows', '1c6c8e7f'))   # ### b771, Component 4 (the Edit tool, 09:02Z; step 22 at 09:24Z): steps 13 to 21 appended from git log ec50aed9..HEAD (09:01:15Z), each key's words from its subject; (the Edit tool; git log 82f6484d..HEAD, 06:10:02Z): the act's relay commits after step zero's banks (6445c47b, step 2), every one, in their order (steps 3 to 12 and the step-rows commit caa54590, which writes no row of its own); later commits appended as made; b770's stands in git at tools/b770_worklist.py
 CHAIN_B765 = ()   # ### b765's fifty keys stand in git at tools/b765_worklist.py
 CHAIN_B764 = ()   # ### b764's sixty keys stand in git at tools/b764_worklist.py
 CHAIN_B763 = ()   # ### b763's fifty-seven keys stand in git at tools/b763_worklist.py
@@ -946,7 +946,8 @@ CHAIN_WORDS.update({'corr': 'b770 at its halt and the corrigendum short by (R381
                     'c4_banks': 'the orders bank at b770`s figures, the reproduction run 64 of 68 reproducing, the address scan clean and the ceiling`s commit in the worklist',
                     'prepaths_gen': 'the probe-path refusal tool carried from b770`s, committed before its run',
                     'c4_prepaths': 'the probe-path refusal clear over 42,532 tracked paths and the kernels face of 24 kernels',
-                    'c4_entry': 'the entry composed by its dry clean after five fixes to the record`s figures and title'})
+                    'c4_entry': 'the entry composed by its dry clean after five fixes to the record`s figures and title',
+                    'c4_rows': 'events rows (29) to (35) and defects (k) to (m), the step-zero bank`s times before any write and the worklist`s chain given steps 13 to 21 with their words'})
 CHAIN_WORDS_B770 = ({'c1': 'the c1 route with b770`s findings after its lock and the navigator`s claims as events', 'c1pp': 'the corrigendum for b770',
                     'corr': 'the corrigendum banks and the corrigenda row (90)',
                     # ### b770, Component 4 (the Edit tool, while dispatch 8 builds): b770's keys, each from its commit's subject (scratch
