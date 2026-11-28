@@ -874,7 +874,7 @@ CHAIN = (('corr', '65320af6'), ('k34_ctl', '0aa48ab3'), ('corr_foot', '09411ea6'
          ('c3_route', 'ec50aed9'), ('c4_module', '681f9f93'), ('c4_reqbanks', 'e28dd122'), ('c4_window', '009f19c3'), ('c4_c1pp', '081e308b'),
          ('c4_ceiling', '3b8ad1d2'), ('c4_banks', 'b640a0eb'), ('prepaths_gen', 'e6961fbe'), ('c4_prepaths', '624caacc'),
          ('c4_entry', '5e9d8d5a'), ('c4_rows', '1c6c8e7f'), ('c4_tools', 'aac58df2'), ('c4_chain', '5cdab8f8'), ('c4_kind', '8d406827'),
-         ('c4_touch', 'e9731946'))   # ### b771, Component 4 (the Edit tool, 09:02Z; step 22 at 09:14:16Z; step 23 at 09:50:52Z; steps 24 to 26 at 10:54Z, their commits 09:53:00Z, 09:55:45Z and 10:14:34Z, the comment's times for steps 22 and 23 set from 09:24Z and 09:52Z by the step rows): steps 13 to 21 appended from git log ec50aed9..HEAD (09:01:15Z), each key's words from its subject; (the Edit tool; git log 82f6484d..HEAD, 06:10:02Z): the act's relay commits after step zero's banks (6445c47b, step 2), every one, in their order (steps 3 to 12 and the step-rows commit caa54590, which writes no row of its own); later commits appended as made; b770's stands in git at tools/b770_worklist.py
+         ('c4_touch', 'e9731946'), ('c4_override', 'deae3df4'), ('c4_rowgen', '47818b5d'))   # ### b771, Component 4 (the Edit tool, 09:02Z; step 22 at 09:14:16Z; step 23 at 09:50:52Z; steps 24 to 26 at 10:54Z, their commits 09:53:00Z, 09:55:45Z and 10:14:34Z, the comment's times for steps 22 and 23 set from 09:24Z and 09:52Z by the step rows; steps 27 and 28 at 12:00Z, their commits 10:57:49Z and 11:40:16Z, from git log e9731946..HEAD at 12:00:14Z): steps 13 to 21 appended from git log ec50aed9..HEAD (09:01:15Z), each key's words from its subject; (the Edit tool; git log 82f6484d..HEAD, 06:10:02Z): the act's relay commits after step zero's banks (6445c47b, step 2), every one, in their order (steps 3 to 12 and the step-rows commit caa54590, which writes no row of its own); later commits appended as made; b770's stands in git at tools/b770_worklist.py
 CHAIN_B765 = ()   # ### b765's fifty keys stand in git at tools/b765_worklist.py
 CHAIN_B764 = ()   # ### b764's sixty keys stand in git at tools/b764_worklist.py
 CHAIN_B763 = ()   # ### b763's fifty-seven keys stand in git at tools/b763_worklist.py
@@ -952,7 +952,9 @@ CHAIN_WORDS.update({'corr': 'b770 at its halt and the corrigendum short by (R381
                     'c4_tools': 'the face and lock gate tools carried and set before any run with their carry banks, the face block file for b771, the entry needles, the write list from the face, events rows (36) to (38) and defects (n) and (o)',
                     'c4_chain': 'the worklist`s chain given step 23 with its words before the entry`s dry and the touch locator read it',
                     'c4_kind': 'the entry`s order paragraph naming the act`s kind by [K29] where the carry gave [K27], found by the touch read',
-                    'c4_touch': 'the touch read by hand with one row set, the four needle calls, events row (39) and the heads of rows (20) and (32) given the guard words'})
+                    'c4_touch': 'the touch read by hand with one row set, the four needle calls, events row (39) and the heads of rows (20) and (32) given the guard words',
+                    'c4_override': 'the long-phase arm reading the halted previous act`s part banks against its root route`s part 2 map where its root bank is absent',
+                    'c4_rowgen': 'the rowgen step-zero bank run late after the act part`s probe found it absent'})
 CHAIN_WORDS_B770 = ({'c1': 'the c1 route with b770`s findings after its lock and the navigator`s claims as events', 'c1pp': 'the corrigendum for b770',
                     'corr': 'the corrigendum banks and the corrigenda row (90)',
                     # ### b770, Component 4 (the Edit tool, while dispatch 8 builds): b770's keys, each from its commit's subject (scratch
