@@ -1,0 +1,1200 @@
+b771 closed: relay 82f6484d, PLACE-papers 9f0ebf1; suite ### NOT READ; root ### NOT READ; 1 prompt answered; scores ### NOT READ; 21 defects
+========================================================================================================
+b771 -- THE CLOSING RECORD. ### **LANE TWO, ACT ONE HUNDRED AND NINETY-EIGHT, THE CLOSE OF b770: TWO KEYS, [K34] AND [K35] REPAIRED, THE PAPERS’ PUSH SENT, 9f0ebf1f READ BACK, THE ROWS AFTER THE LOCK APPENDED TO b770`S POST-SEAL BANK, THE ROOT AND THE CLOSE BY ROUTE (ii), b770 HALTED AND ENTERED; UNDER (R381).**
+========================================================================================================
+### THE COUNTER ((R381) Component 5, the act`s events and defects together; relay data/b771_defects.txt, data/b771_events.txt): CLAIM 0, CLOSE 73, REPEAT 55 OF 73 ; THE SET: DEFECTS 21, EVENTS 52, THE LAST event (52)
+
+### THE SEALED TOOLS` HASHES AT THE CLOSE (OPEN_TRAILS :13307; recorded at the seal, relay data/b771_seal_hashes.json; the report tool unsealed by data/b708_rules.txt row (1)):
+      b771_address_scan.py           seal - ; close 54c5ea060e343fd5 ; ABSENT
+      b771_carry.py                  seal - ; close efedd29108a00847 ; ABSENT
+      b771_face.py                   seal - ; close fc2923911362232f ; ABSENT
+      b771_lockgate.py               seal - ; close 0f98249ab7737506 ; ABSENT
+      b771_prepaths.py               seal - ; close e0e5bdb2b15e1245 ; ABSENT
+      b771_repair_controls.py        seal - ; close b5932ae01a6aa99e ; ABSENT
+      b771_worklist.py               seal - ; close bb770ca693480c5d ; ABSENT
+      standing/VERSION               seal - ; close 1a0390119644c7f5 ; ABSENT
+      standing/act.py                seal - ; close 968e8279e0145b12 ; ABSENT
+      standing/actlog.py             seal - ; close 506e5d630ad9f42e ; ABSENT
+      standing/actmodule.py          seal - ; close dc64678909778a11 ; ABSENT
+      standing/allow.py              seal - ; close bccf549eba732208 ; ABSENT
+      standing/amend.py              seal - ; close 3726715416cb49aa ; ABSENT
+      standing/append.py             seal - ; close 4ae46dff21c89358 ; ABSENT
+      standing/armnorm.py            seal - ; close 8d6b095848aec3ba ; ABSENT
+      standing/arms.py               seal - ; close 5de7abdf63a5aa28 ; ABSENT
+      standing/authorwords.py        seal - ; close d213dfa55d8e6bd3 ; ABSENT
+      standing/cadence.py            seal - ; close 958f79598e423ebf ; ABSENT
+      standing/carry.py              seal - ; close 28443dd32af5a772 ; ABSENT
+      standing/chain.py              seal - ; close 8cca3dbf3899dd2c ; ABSENT
+      standing/citeprint.py          seal - ; close 0ec6535fc836aaff ; ABSENT
+      standing/cites.py              seal - ; close 2c723e9b0831262e ; ABSENT
+      standing/classes.py            seal - ; close 0ccf4ec896e66baf ; ABSENT
+      standing/close.py              seal - ; close fadf8dc505cb07ca ; ABSENT
+      standing/closebound.py         seal - ; close 76115a079c6718e4 ; ABSENT
+      standing/commit.py             seal - ; close 150d79276e3c3a5a ; ABSENT
+      standing/compilecontrol.py     seal - ; close bee6747ffef89282 ; ABSENT
+      standing/components.py         seal - ; close 0c93c7eaa7069855 ; ABSENT
+      standing/controls.py           seal - ; close fcf5d36240253801 ; ABSENT
+      standing/counter.py            seal - ; close 48d47fb2699b6d94 ; ABSENT
+      standing/counterline.py        seal - ; close bb3feb9076243d1e ; ABSENT
+      standing/cuts.py               seal - ; close 9c43b9b55f0ed6ca ; ABSENT
+      standing/defectids.py          seal - ; close de294ce0d63d5123 ; ABSENT
+      standing/defectrow.py          seal - ; close 70b219bf160541a3 ; ABSENT
+      standing/deletefree.py         seal - ; close cd4f2fe63246588b ; ABSENT
+      standing/deletes.py            seal - ; close 7ab51fb8de472709 ; ABSENT
+      standing/delread.py            seal - ; close 043e39be6f7e3e6d ; ABSENT
+      standing/dispatchrate.py       seal - ; close a52c0039c37d3f26 ; ABSENT
+      standing/dispatchrows.py       seal - ; close 043843f1ed6e3681 ; ABSENT
+      standing/facebranches.py       seal - ; close 4aed6d1e40d973c8 ; ABSENT
+      standing/faceform.py           seal - ; close 503517e6ed4f1fa8 ; ABSENT
+      standing/figbank.py            seal - ; close ffe26adc2eb476ee ; ABSENT
+      standing/fold.py               seal - ; close 71c6696c618c0d6e ; ABSENT
+      standing/gitwrite.py           seal - ; close 86160482c3b01fcd ; ABSENT
+      standing/haltprice.py          seal - ; close 0a37f8aa676f206f ; ABSENT
+      standing/handoff.py            seal - ; close e8d92b84fa31c17b ; ABSENT
+      standing/harness.py            seal - ; close 0e9ab2c2e92e7200 ; ABSENT
+      standing/harnessmoves.py       seal - ; close db0957db1dac164d ; ABSENT
+      standing/hold.py               seal - ; close b22e3ab24507f474 ; ABSENT
+      standing/hook.py               seal - ; close 0b86dfa57b96fb91 ; ABSENT
+      standing/hostmask.py           seal - ; close 9f3f6e792f2d3206 ; ABSENT
+      standing/keystone.py           seal - ; close 30229a8111c4c9b7 ; ABSENT
+      standing/ledgers.py            seal - ; close de0f835bdf08a2ce ; ABSENT
+      standing/legacy.py             seal - ; close aa7846f9505eb38f ; ABSENT
+      standing/limits.py             seal - ; close 87ac78066b959218 ; ABSENT
+      standing/linematch.py          seal - ; close dd14ddb0342d2a4b ; ABSENT
+      standing/lockdate.py           seal - ; close 8435bb32b58719cc ; ABSENT
+      standing/lsrread.py            seal - ; close 3642607fad2379a4 ; ABSENT
+      standing/manifest.py           seal - ; close d9ce2013a15ea0fa ; ABSENT
+      standing/needle.py             seal - ; close 6bbf1de138389bdc ; ABSENT
+      standing/needles.py            seal - ; close 375b1bbd0480ce59 ; ABSENT
+      standing/nextact.py            seal - ; close abcab1bba3030cf5 ; ABSENT
+      standing/nouns.py              seal - ; close 836a1d8c2e7914cd ; ABSENT
+      standing/onereader.py          seal - ; close 350965b62b35afd7 ; ABSENT
+      standing/orders.py             seal - ; close 18003e0b113c6e9e ; ABSENT
+      standing/orderstate.py         seal - ; close 41aa13031a6916b3 ; ABSENT
+      standing/originsearch.py       seal - ; close 2cafc50b3c1fdf18 ; ABSENT
+      standing/outbound.py           seal - ; close a63f6408e84b0623 ; ABSENT
+      standing/peek.py               seal - ; close 55955817773c1895 ; ABSENT
+      standing/phases.py             seal - ; close 33b3b9e7ed8d483d ; ABSENT
+      standing/postseal.py           seal - ; close 9dc58f0c6a6b6ed2 ; ABSENT
+      standing/prelock.py            seal - ; close 4d3a08cb2a6b6c24 ; ABSENT
+      standing/prevdry.py            seal - ; close 1b86f2cada5ab2aa ; ABSENT
+      standing/pricebank.py          seal - ; close 51119cf98eb519c8 ; ABSENT
+      standing/probes.py             seal - ; close 48c76d2d83f5fc64 ; ABSENT
+      standing/publishstate.py       seal - ; close e46a9fe979795699 ; ABSENT
+      standing/pushcheck.py          seal - ; close bcae2d05a2a9625d ; ABSENT
+      standing/ranahead.py           seal - ; close b9f2bb458cf6d976 ; ABSENT
+      standing/readfirst.py          seal - ; close 5fb4ff72fcc2ffca ; ABSENT
+      standing/refused.py            seal - ; close 2c9192115aef2e54 ; ABSENT
+      standing/relaypath.py          seal - ; close 7024425dea360b8b ; ABSENT
+      standing/remotecache.py        seal - ; close ea0ce6f21ccfc2b5 ; ABSENT
+      standing/remoteread.py         seal - ; close 91a1bb6ae5921d9c ; ABSENT
+      standing/repaircommits.py      seal - ; close 46267ada6ec1fdc7 ; ABSENT
+      standing/repairs.py            seal - ; close d6ed41236cf5d43c ; ABSENT
+      standing/repeat.py             seal - ; close 5010b087812eafd2 ; ABSENT
+      standing/replay.py             seal - ; close e83382723e0c07ed ; ABSENT
+      standing/reportdry.py          seal - ; close 7382bbd2d4ba2c86 ; ABSENT
+      standing/rootbanks.py          seal - ; close 7152ecbb8be5c5ab ; ABSENT
+      standing/rootparts.py          seal - ; close 33af9505a137242c ; ABSENT
+      standing/rootprompt.py         seal - ; close 8f0dc5abf4a39e3e ; ABSENT
+      standing/roster.py             seal - ; close dd25127f656b6878 ; ABSENT
+      standing/rowid.py              seal - ; close 246e848147315034 ; ABSENT
+      standing/runs.py               seal - ; close 6d0f1af26b88625f ; ABSENT
+      standing/salthead.py           seal - ; close df5f82d4bd93a97f ; ABSENT
+      standing/scan.py               seal - ; close e5753fef4e4c5833 ; ABSENT
+      standing/scratchfsck.py        seal - ; close 3c40433ff13b7210 ; ABSENT
+      standing/sealcheck.py          seal - ; close 5c45631ca492395b ; ABSENT
+      standing/seatfile.py           seal - ; close cefc818c997288b8 ; ABSENT
+      standing/sectionput.py         seal - ; close c88f0ce68de8f610 ; ABSENT
+      standing/standingdry.py        seal - ; close 62af1fb35c7906d6 ; ABSENT
+      standing/statedir.py           seal - ; close 2b1925cbf4334777 ; ABSENT
+      standing/subject.py            seal - ; close e80a708074bc1e5b ; ABSENT
+      standing/subjects.py           seal - ; close a9595b203bba0452 ; ABSENT
+      standing/tablescratch.py       seal - ; close 7ae1c939e151a482 ; ABSENT
+      standing/title.py              seal - ; close 9679d862a34a6242 ; ABSENT
+      standing/titlerule.py          seal - ; close b33f91cfb8763864 ; ABSENT
+      standing/toset.py              seal - ; close c0d501c304bd38d4 ; ABSENT
+      standing/used.py               seal - ; close 130a09591306a0c1 ; ABSENT
+      standing/v1100.py              seal - ; close efd18867d3a7c9ee ; ABSENT
+      standing/v1110.py              seal - ; close 81c4f09d720a2af7 ; ABSENT
+      standing/v1120.py              seal - ; close 5f2858353de3e9cf ; ABSENT
+      standing/v1130.py              seal - ; close 2574e909767b2000 ; ABSENT
+      standing/v1140.py              seal - ; close 5305681e9c54a879 ; ABSENT
+      standing/v1150.py              seal - ; close 2609fbde09302cee ; ABSENT
+      standing/v1160.py              seal - ; close e24a5d36eb0eb5ed ; ABSENT
+      standing/v1170.py              seal - ; close 68022e2dae0cf8e3 ; ABSENT
+      standing/v1180.py              seal - ; close 4f044515a4766f01 ; ABSENT
+      standing/v1190.py              seal - ; close b2bcc7f04c9a95a3 ; ABSENT
+      standing/v1200.py              seal - ; close 384a8d9e9dd293ea ; ABSENT
+      standing/v121.py               seal - ; close ffd9f39096fce689 ; ABSENT
+      standing/v1210.py              seal - ; close e35c2c7cc8d6d2e0 ; ABSENT
+      standing/v122.py               seal - ; close 2a522a0e4cc127d2 ; ABSENT
+      standing/v1220.py              seal - ; close 943e9eea06b3d8dc ; ABSENT
+      standing/v1230.py              seal - ; close 6c59a1ede9ff8929 ; ABSENT
+      standing/v1240.py              seal - ; close 1d422f455eb18a9e ; ABSENT
+      standing/v1250.py              seal - ; close 0b79682392cab881 ; ABSENT
+      standing/v1260.py              seal - ; close 67d0b7e703b82929 ; ABSENT
+      standing/v1270.py              seal - ; close 1b8e5e0881edf676 ; ABSENT
+      standing/v1280.py              seal - ; close 02a72b4342ff57d3 ; ABSENT
+      standing/v1281.py              seal - ; close d01781f9aad89bbf ; ABSENT
+      standing/v1290.py              seal - ; close 9d354580be5fd9c2 ; ABSENT
+      standing/v130.py               seal - ; close bb13697fa9812105 ; ABSENT
+      standing/v1300.py              seal - ; close 0dedf917e35c3ca1 ; ABSENT
+      standing/v1310.py              seal - ; close 218d85118bfc7739 ; ABSENT
+      standing/v1320.py              seal - ; close fe421db0bad38e6c ; ABSENT
+      standing/v1330.py              seal - ; close cf04e2d1a290a280 ; ABSENT
+      standing/v1340.py              seal - ; close 483b24510445cb79 ; ABSENT
+      standing/v1341.py              seal - ; close 3dc17110c0b8087c ; ABSENT
+      standing/v1342.py              seal - ; close 8e75704bd7f63d10 ; ABSENT
+      standing/v1343.py              seal - ; close 02427c1d2b501d67 ; ABSENT
+      standing/v1344.py              seal - ; close 5b1066123fe208f6 ; ABSENT
+      standing/v1345.py              seal - ; close cde993e92f330856 ; ABSENT
+      standing/v1346.py              seal - ; close 881d1b8bcb0223ef ; ABSENT
+      standing/v1347.py              seal - ; close 4f406d48ab730be7 ; ABSENT
+      standing/v1348.py              seal - ; close c698f8184ba367bc ; ABSENT
+      standing/v1349.py              seal - ; close 26cf970c92f05fb0 ; ABSENT
+      standing/v1350.py              seal - ; close 4f08f7b5bcb3f1c0 ; ABSENT
+      standing/v1351.py              seal - ; close 291edfdecd07d87b ; ABSENT
+      standing/v1352.py              seal - ; close d88643e8cefd7e97 ; ABSENT
+      standing/v1353.py              seal - ; close af8bf795310b13af ; ABSENT
+      standing/v1354.py              seal - ; close 46436838ec47094a ; ABSENT
+      standing/v1355.py              seal - ; close e15470e081d473d4 ; ABSENT
+      standing/v1356.py              seal - ; close a7c112935d1c128d ; ABSENT
+      standing/v1357.py              seal - ; close 3645e5141020721b ; ABSENT
+      standing/v1358.py              seal - ; close 53661e260c578bc3 ; ABSENT
+      standing/v1359.py              seal - ; close 0922da3f9a5a4fb3 ; ABSENT
+      standing/v1360.py              seal - ; close ac3f30cc3d421b29 ; ABSENT
+      standing/v1361.py              seal - ; close 28fb9667428b4ef8 ; ABSENT
+      standing/v1362.py              seal - ; close fc7a3a964bc16675 ; ABSENT
+      standing/v1363.py              seal - ; close 75fd133d1a745605 ; ABSENT
+      standing/v1364.py              seal - ; close fced604577e7af98 ; ABSENT
+      standing/v1365.py              seal - ; close 8c00e09bfa4d57f6 ; ABSENT
+      standing/v1366.py              seal - ; close 07ac37026e7965bb ; ABSENT
+      standing/v1367.py              seal - ; close b1fde0c24f67ce8a ; ABSENT
+      standing/v1368.py              seal - ; close e5ad3341ed83bcc1 ; ABSENT
+      standing/v1369.py              seal - ; close 53b44172aea573c5 ; ABSENT
+      standing/v1370.py              seal - ; close e311ea66efacd3ee ; ABSENT
+      standing/v1371.py              seal - ; close 097609f070837ad9 ; ABSENT
+      standing/v1372.py              seal - ; close 4b5e161c97b15e29 ; ABSENT
+      standing/v140.py               seal - ; close 57c0f35b8b6352b2 ; ABSENT
+      standing/v150.py               seal - ; close e444484955b2a5b4 ; ABSENT
+      standing/v160.py               seal - ; close 243ce38a848eab28 ; ABSENT
+      standing/v170.py               seal - ; close f6084ddc3644f033 ; ABSENT
+      standing/v180.py               seal - ; close 5ab059b30e714a03 ; ABSENT
+      standing/v190.py               seal - ; close 9be5ecadc49e0df2 ; ABSENT
+      standing/wlist.py              seal - ; close d3afe7d3177b7fb3 ; ABSENT
+      standing/words.py              seal - ; close 37f4d3450d457634 ; ABSENT
+      standing/fold/checks.tpl       seal - ; close da941fa987335e64 ; ABSENT
+      standing/fold/citation.tpl     seal - ; close 2f66a730232dce64 ; ABSENT
+      standing/fold/closing.tpl      seal - ; close 07147c103269ae96 ; ABSENT
+      standing/fold/record.tpl       seal - ; close 23409326a5152cfb ; ABSENT
+      standing/fold/reg_gate.tpl     seal - ; close 2d00a99e4e660cbd ; ABSENT
+      standing/fold/regspec.tpl      seal - ; close dcf1f69006799860 ; ABSENT
+      acts/b771.py                   seal - ; close 80d92f9a6a24ed5c ; ABSENT
+      terminal_table.py              seal - ; close 7bb8a4b52bf22003 ; ABSENT
+      ### AGREE 0 of 186
+
+### THE CITATION CHECK (the gate step at step zero; relay data/b771_citation_check.txt): CITES CHECKED 78 ; OK 78 ; MISSES 0 ; the misses as the bank lists them: 0 (NONE) ; the answers checked ((R278)(4)), by their needles: NONE, the prints NONE ; entered as the defects bank letters them: the navigator`s NONE
+
+### THE RECORD LINES ((R381)(1); relay data/b771_record_lines.json): 
+
+### THE DRY RUN ((R267)(2), standing; relay data/b771_reg_gate.txt, the gate`s step before the lock): THE DRY-RUN STEP : CLEAN ; THE TRAIL`S DEFECTS LINE AGAINST THE BANK: THE TRAIL`S DEFECTS LINE EQUAL TO THE DEFECTS BANK True ; THE TRAIL`S RESOLVED LINE AGAINST THE BANK: THE TRAIL`S RESOLVED LINE EQUAL TO THE DEFECTS BANK True ; THE CLOSING`S DRY RUN (relay data/b675_rules.txt row 1): THE CLOSING DRY-RUN STEP : CLEAN
+
+### THE CORRIGENDUM ((R381)(1)-(2)):
+    the generated entry for b770`s events and defects, CLAIM or CLOSE, NEW or REPEAT (relay data/b771_corrigendum.txt): ITEMS 215: EVENTS 179, DEFECTS 36 ; CLAIM 10, CLOSE 205 ; REPEAT 190 ; b770 AT ITS HALT: 7 ITEMS READ FROM THEIR BANKS ; THE CORRIGENDUM: THE SEAT'S TWO LINE COUNTS CORRECTED (1,083 TO 1,082, 1,357 TO 1,356) ; CLAIMS OF (R381) A BANK READS OTHERWISE 1 (THE HALTING MESSAGE AT 01:37:15Z, NOT 01:36Z) ; THE ENTRY AT FINDINGS OWED WITH THIS ACT'S RECORD
+    b770 at its halt and the corrigendum, short, the bank`s foot ((R381)(1)) (relay data/b771_corrigendum.txt): ITEMS 215: EVENTS 179, DEFECTS 36 ; CLAIM 10, CLOSE 205 ; REPEAT 190 ; b770 AT ITS HALT: 7 ITEMS READ FROM THEIR BANKS ; THE CORRIGENDUM: THE SEAT'S TWO LINE COUNTS CORRECTED (1,083 TO 1,082, 1,357 TO 1,356) ; CLAIMS OF (R381) A BANK READS OTHERWISE 1 (THE HALTING MESSAGE AT 01:37:15Z, NOT 01:36Z) ; THE ENTRY AT FINDINGS OWED WITH THIS ACT'S RECORD.**
+    the seat`s read of what the ruling misses, printed to the author before Component 1 and again before the lock ((R381)(3)), its head (relay data/b771_misses.txt): b771 -- THE SEAT'S READ OF WHAT (R381) MISSES (step zero, ten lines or fewer, printed to the author before Component 1 and once more before the lock; 2026-11-28, after the author's answer on the ceiling, data/b771_author_answers.txt)
+    the root route`s dry run on the pre-root tree (data/b706_rules.txt row (1)) (relay data/b771_root_banks_dry.txt): ### ABSENT
+
+### THE PRICE AND THE CEILING ((R381)(3) AND THE AUTHOR`S ANSWER):
+    the price table from banked timings, banked before Component 1, the seat`s own readings printed as the seat`s (relay data/b771_price.txt): THE PRICE TABLE: STEP ZERO 0.48 h ; THE LOWER SUM 24.65 h AGAINST THE CEILING 10 h, OVER BY 14.65 h (ROUTE (ii) 20.79 h, OVER BY 10.79 h) ; THE UPPER SUM 38.91 h ; DISPATCHES 0 ; NO LEAN ; THE LAST ITEM OF (4) TO (7) BEGUN BY 2026-11-28T08:40:18Z ; ASKED BEFORE COMPONENT 1
+    the ceiling read before the lock, read-only over the price table`s figures and the step rows (relay data/b771_ceiling.txt): THE CEILING READ BEFORE THE LOCK ((R381)(3) AND THE AUTHOR`S ANSWER, read-only, 08:27:37Z): SPENT 5.79 h FROM THE OPENING ROW ; THE LAST ITEM OF (4) TO (7) BEGUN AT 05:31:18Z, 2.85 h FROM THE OPENING ROW ; LEFT 24.21 h OF 30 h ; THE CLOSE AT b769`S 11.11 h FROM ITS LOCK, 24.09 h FROM THE OPENING ROW ; WITHIN THE CEILING
+
+### THE TWO KEYS [K34] AND [K35] ((R381)(4)):
+    [K34]`s planted control, read at the commit before its repair and at the repair`s work, its last line (relay data/b771_repair_controls.txt): ### [K34] at WORK: 5 OF 5 AS WANTED ; 34 s
+    [K35]`s planted control, read at the commit before its repair and at the repair`s work, its last line (relay data/b771_repair_controls.txt): ### [K35] at WORK: 5 OF 5 AS WANTED ; 4 s
+    the repairs bank, its two rows with their states, versions, controls and sentences (relay data/b771_repairs.txt): b771 -- THE REPAIRS BY CLASS, (R381)(4): ONE ROW A KEY, IN THE ORDER OF REPAIR (2026-11-28)
+
+### THE PAPERS` PUSH ((R381)(5)):
+    the table regenerated after [K34] and read by the gate before the push (relay data/b771_PLACE-papers_push-b770-preroot_push_out.txt): table_gate: face b770_registration_2026-11-26.txt ; prior rows 2110 (relay HEAD data/terminal_table.json) ; regenerated rows 2110 ; rows added 0 ; gone 0 ; grade cells moved 0 ; named on the face 0
+    b770`s seven commits sent by the gated push, the remote head read back (relay data/b771_PLACE-papers_push-b770-preroot_push_out.txt): push_gated: main read back at the remote: 9f0ebf1f30e2c3e5b8b9aa60fc50e17535ef04e9
+
+### THE ROWS AFTER b770`S LOCK AND ITS PENDING EVENTS ((R381)(6)):
+    the rows (180) to (234) and the pending events appended beneath b770`s post-seal bank by tools/standing/append.py, the last head (relay data/b770_events_postseal.txt): ## APPENDED BY tools/standing/append.py AT 2026-11-28T05:25:33Z FROM b770_events_pending_scratch.txt (sha256 239fcf338587e1be), VERBATIM:
+
+### THE ROOT AND THE CLOSE OF b770 ((R381)(7)):
+    the tools` test, the price by both readings and the route taken, the events bank`s row (28) (relay data/b771_events.txt): (28) THE SEAT'S [CLOSE ; NEW]: (7) BEGUN AT 05:30Z, BEFORE 08:40:18Z: THE TOOLS' TEST, THE PRICE BY BOTH READINGS, ROUTE (ii). THE
+
+### THE ROSTER:
+    the roster read by tools/standing/orders.py, its count at PLACE-papers HEAD (relay data/b771_orders.txt): ORDERS 229 ; OPEN 69 ; CLOSED 160
+
+### THE NAME AND ADDRESS (N5):
+    the scan over every commit and bank of the act, the counts alone (relay data/b771_address_scan.txt): PREVIOUS ADDRESS: 0 ; THE AUTHOR`S NAME: 0 ; PREVIOUS NAME: 0 ; THE ORCID: 0 ; PLACES 64 ; CONTROLS 8 OF 8 AS WANTED ; 3 s
+
+### THE TOUCH READ (standing clauses v9):
+    every line found for the entry`s objects, AGREES or DIFFERS, by hand before the root (relay data/b771_touch.txt): ### ### **ROWS 50 ; AGREES 50 ; DIFFERS 0 AT THIS READ (row (11) read DIFFERS first and set before the record, relay 8d406827, events (39) ; rows (3), (5), (6), (11), (12), (14)-(18), (20), (24), (25), (31), (33), (34), (36), (38)-(40), (42), (44)-(50) read again at the record, the root, the lock or the closing).**
+
+### THE STANDING ARMS:
+    the four figures against b770`s, read by b706`s tool (relay data/b771_standing_figures.txt): FIGURES AT b771: CORRESPONDENCE 1 ; README 1 ; PARTNERS 0 (ONE COPY 20 OF 20 TABLES) ; PINS 0 -- AGAINST b770`S 1, 1, 0, 0 ; THE ROSTER b706`S, 20 TABLES
+
+### THE STANDING REPORT ((R381)(3)): ### data/b771_report.txt NOT YET WRITTEN (tools/b771_report.py bank runs before the root)
+
+### THE KERNELS: the face`s reading of the kernels (relay data/b771_kernels_face.json): 24 kernels read before the seal, none written ((R381)(8)), SIDE-explicit-formula among them, nothing built and no dispatch sent, the workflow`s file changed by nothing ; SIDE-explicit-formula main ffefddc61b05 (unmoved at ffefddc6, no tag cut ((R381)(8))), v0.37 38e273477257, v0.17 5a1630b8292b, v0.38 peeling to 14ca572560f5, v0.39 to v0.46 as the acts before this one cut them, no tag beyond v0.46, push-b770-proof at cc2f3ba8 (b770`s, kept), the held branches off main, the challenge branch challenge-b720-h2-sign-iff-rh at 3391647518cd standing ; SIDE-lv-conservation main 305a87c9e09c (b735`s [41]), v0.10.0 93c27ec2cb9b (the deposit), port-b707 cb0aea56354a (b712`s tip, KEPT, no commit this act), v0.14.0 peeled cb0aea56354a (b714`s tag, unmoved) ; SIDE-faces-join main 11a472b90553 (unmoved), its tag v0.1.0 unmoved
+
+### THE ROOT`S BANKS (relay data/b771_root_banks.txt): TO BE READ AT THE ROOT, before it is computed
+
+### THE MIRROR (relay data/b771_mirror.txt, the b670 form, after the root and the last PLACE-papers push): ### TO BE BUILT AFTER THE ROOT AND THE LAST PLACE-papers PUSH (the b670 form, mirror-refresh-2026-11-28-b771.zip; over the roster read from PLACE-papers main ((R381)(5), relay data/b771_roster.txt), the builder`s state file tools/mirror_prevbuild.json named in (W))
+
+### THE CARRY`S DIFFS (each carried tool against its b770 source, by tools/b771_carry.py; relay data/b771_carry_*.txt): 6 banks -- b771_carry_acts.txt, b771_carry_address_scan.txt, b771_carry_carry.txt, b771_carry_face.txt, b771_carry_lockgate.txt, b771_carry_worklist.txt
+    the remote reads this run: 38 repositories, one call each in sequence ; empty reads re-read alone: NONE
+
+### THE AUTHOR'S WORD AFTER THE SEAL (data/b771_author_words.txt): COMPOSED AT THE CLOSE FROM ITS BANK, which is appended after the root by design and read apart; not yet composed
+
+### THE AUTHOR`S ANSWERS AND WORDS (relay data/b771_author_answers.txt): 1 prompt(s) put by the seat in this act (2026-11-28), banked verbatim with the options and the recommended mark
+    (N1) ? (N2) ? (N3) ? (N4) ? (N5) ? ; (S1) ? (S2) ? (S3) ?
+
+### THE SCORES IN FULL (relay data/b771_scores.json, written once before the entry; a reading that waited, from relay data/b771_scores_close.json):
+    (N1) ? --  [record]
+    (N2) ? --  [record]
+    (N3) ? --  [record]
+    (N4) ? --  [record]
+    (N5) ? --  [record]
+    (S1) ? --  [record]
+    (S2) ? --  [record]
+    (S3) ? --  [record]
+
+### THIS ACT`S DEFECTS (the desk), THE SEAT`S AND THE NAVIGATOR`S.
+b771 -- THE ACT'S DEFECTS, LETTERED AS FOUND, EACH TAGGED CLAIM OR CLOSE ((R332)(2), v9 row (80)) AND NEW OR REPEAT WITH THE ACT AND LETTER OF ITS CLASS (2026-11-28)
+
+### rows are defects, each opening four spaces: (letter) THE <ACTOR>'S [TAG ; NEW | REPEAT <act> (<letter>)]: what was done, when, and what the
+### standing rows say. Rows (a) to (h) are step zero's, (b) corrected at Component 1; (i) and (j) are Component 1's; (k) to (u) Component 4's. The hook's refusals stand in data/b771_hook_refusals.txt, which the hook appends: none
+### of this act at step zero, the bank absent. By [U3] (data/b754_rules.txt (12)) a refusal takes no letter and is counted by kind. The
+### seat's model: claude-opus-5-5 throughout; six summaries within step zero (data/b771_events.txt (7)).
+
+    (a) THE SEAT'S [CLOSE ; REPEAT b770 (s)]: WRITES SENT AFTER RESTATEMENTS THE COUNTER READ NO RECORD OF. After the summaries at transcript
+     lines 483491 to 486728 (data/b771_events.txt (7)) the ten-line restatement was emitted as text and the counter read no record of it;
+     after the last (03:08:36Z) it read 0 at 03:10:43Z and 03:12:32Z, and the seat went on: the question's scratch file and data/b771_put_1.json
+     (03:13:45Z), the answers route (04:16:59Z), the progress note, the worklist's Edit (04:23Z), data/b771_misses.txt and
+     data/b771_events.txt; the restatement emitted again at about 04:20:50Z read 0 at 04:21:03Z. FOR THE MEASURE: REPEAT b770 (s), (k) and
+     (a), no key's evidence in data/b769_repairs.txt or b770's [K31] to [K33]; not the class of a carried constant. The defective step:
+     a write sent where the counter read no record of the restatement. The host records the seat's prose status lines as text and not
+     the numbered restatement (events (7)); no repair of the host's record is the seat's to make.
+
+    (b) THE SEAT'S [CLOSE ; NEW]: A SUMMARY'S TEXT STAMP READ AS ITS TIME, AND A DEFECT ENTERED THAT THE TRANSCRIPT DOES NOT CARRY. At step
+     zero this row read "WRITES BETWEEN A SUMMARY'S LINE AND ITS FIRST ATTACHMENT" (REPEAT b770 (b)): the read-first rows and bank (02:44:16Z,
+     02:44:22Z) and the subject control's capture after the summary's text record stamped 02:43:01Z (transcript 485905), and the price
+     table's dry, scratch price771.py's Edit and data/b771_price.txt and .json (03:08:42Z-03:09:11Z) after the one stamped 03:08:36Z
+     (486728). Read again at Component 1 (scratch tl771_b.txt, 05:14Z): each summary's text record carries a stamp earlier than records
+     standing before it, and the transcript's boundary record stands just before it at the time it was written (:485901 at 02:45:04Z,
+     :486724 at 03:09:31Z); every write the row named stands before its boundary by line (:485861, :485871; :486666 to :486697), made in the
+     context before the summary, and none followed a summary. THE DEFECTIVE PREDICATE: the window read from the summary's text stamp, where
+     the boundary record's line and time govern; the row as first written withdrawn by this text (data/b771_events.txt (22)). FOR THE
+     MEASURE: NEW; not the class of a carried constant. The banks stand as written.
+
+    (c) THE SEAT'S [CLOSE ; REPEAT b770 (h')]: A TOOL'S SOURCE READ BEFORE ITS COUNT, ONE LINE HOLDING A FOLDER PRINTED. tools/standing/subject.py
+     read by the Read tool with no count before it; its line :53, which holds the papers' repository's path, printed into the seat's
+     context (no bank, file or commit carries it). FOR THE MEASURE: REPEAT b770 (h'); not the class of a carried constant. The line is
+     added to the seat's list of lines never read again.
+
+    (d) THE SEAT'S [CLOSE ; NEW]: A FIGURE WRITTEN BEFORE ITS READER'S LINEAGE WAS READ. b770's events and defects counted by a scratch reader
+     whose pattern took sub-rows (194 and 38), and those figures written into data/b771_readfirst_rows.json and the first read-first bank
+     before the citation template's own row readers were run (179 and 36, scratch facts771b.py, 02:55Z); corrected by four Edits and the
+     bank written again (events (8), (10)). The standing rule: a matcher's yield printed beside every other version's before a figure is
+     banked. FOR THE MEASURE: NEW; not the class of a carried constant.
+
+    (e) THE SEAT'S [CLOSE ; NEW]: THE FERRY SCAN RUN BEFORE data/act_current.json NAMED b771. The ferry scan banked over data/b771_ferry.txt
+     before the act's current file was written for b771 (02:18:41Z); the scan reads the act from that file. Its result, 0 hits, read again
+     at the citation check, which reads the ferry bank's paths (24, OK 19, NONE 0). FOR THE MEASURE: NEW; not the class of a carried
+     constant.
+
+    (f) THE SEAT'S [CLOSE ; NEW]: CARRIED TOOLS RUN BEFORE THEIR COMMIT. tools/b771_carry.py, tools/b771_worklist.py, tools/acts/b771.py and
+     tools/b771_address_scan.py were run untracked at step zero (the carry, the worklist's two stages, the scan tool's control, the
+     read-first and citation routes through the act module), as b770's step zero ran its own before its step-zero commits; (N2) reads
+     "each tool this act writes commits before the command that executes it". FOR THE MEASURE: NEW; not the class of a carried constant.
+     Each is committed in the step-zero commit, before Component 1; printed beside N2 at the close.
+
+    (g) THE SEAT'S [CLOSE ; REPEAT b770 (h')]: THREE FILES SEARCHED OR READ BEFORE THEIR COUNT after the summary of 03:08:36Z:
+     data/b770_price.json (a Grep, about 03:13Z), data/b771_author_answers.txt (a Grep in count mode, about 04:17Z) and scratch grep771.py
+     (a Grep and a Read, about 04:23Z). None carries a flagged line by its own count since. FOR THE MEASURE: REPEAT b770 (h'); not the
+     class of a carried constant.
+
+    (h) THE SEAT'S [CLOSE ; NEW]: A SCRATCH READER PRINTED A LINE CARRYING THE [Q] WORD. Scratch facts771b.py printed the relay's full branch
+     list into its capture (scratch facts771b.txt :47 carries the [Q] word); the line was skipped by its count and never read, and no
+     bank carries it. FOR THE MEASURE: NEW; not the class of a carried constant. No scratch reader prints the relay's full branch list.
+
+COMPONENT 1:
+    (i) THE SEAT'S [CLOSE ; REPEAT b769 (j)]: PLACE-PAPERS' FOLDER PRINTED TO THE SEAT'S CONTEXT BY A SEARCH WHOSE PATTERN NAMED A FLAGGED
+     CONSTANT. A Grep over tools/standing/commit.py for [K35]'s helpers (05:03Z) carried an arm `^REPOS`, and printed the file's line :186,
+     which its count (04:57:41Z) had flagged as holding the folder; the line stands in the seat's context and in no bank, file, commit or
+     command line. FOR THE MEASURE: REPEAT b769 (j) (b769's own (c) its class); not the class of a carried constant. The line (now :187,
+     after [K35]'s usage line) stays on the list of lines never read; no Grep pattern names a constant a count has flagged.
+
+    (j) THE SEAT'S [CLOSE ; REPEAT b770 (g)]: A SHARED TOOL STAGED OUTSIDE act_current'S shared_edits. [K34]'s repair commit was sent at
+     04:56:29Z with tools/terminal_table.py staged and data/act_current.json's shared_edits empty; the one-call tool refused it, nothing
+     committed, and `amend.py shared --staged --write` (04:56:46Z) gave the line before the commit was sent again (relay 4d771857,
+     04:57:03Z). The tool's docstring names the module SHARED (read before the key, 04:43:36Z). FOR THE MEASURE: REPEAT b770 (g), b770's
+     [K32] commit its like; not the class of a carried constant.
+
+COMPONENT 4:
+    (k) THE SEAT'S [CLOSE ; REPEAT b771 (a)]: WRITES SENT AFTER RESTATEMENTS THE COUNTER READ NO RECORD OF, AT FOUR SUMMARIES OF COMPONENTS
+     3 AND 4. After the ninth summary (boundary :490120, 05:52:45Z) the counter read 0 four times (05:55:17Z-05:59:58Z) and the seat went
+     on: scratch names771.py (06:01:42Z) and the act module's Edits from 06:02:24Z; after the tenth (:491180, 06:18:31Z) 0 at 06:19:54Z
+     and 06:20:12Z, the module's Edits from 06:25:53Z; after the thirteenth (:494077, 07:31:19Z) 0 at 07:32:51Z and 07:33:04Z, the plan's
+     Edit at 07:37:33Z and the module's from 07:37:53Z; after the fifteenth (:496752, 08:52:15Z) 0 at 08:53:31Z and 08:53:43Z, the
+     module's Edits about 08:57:30Z. A search for each restatement's own words found only the search's command (data/b771_events.txt
+     (30); scratch tl771_k.txt, tl771_l.txt and tl771_m.txt). FOR THE MEASURE: REPEAT b771 (a), as (a) reads it; not the class of a
+     carried constant. The host records the seat's prose status lines as text and not the numbered restatement each time; no repair of
+     the host's record is the seat's to make.
+
+    (l) THE SEAT'S [CLOSE ; REPEAT b771 (c)]: A PATH UNDER THE HOME FOLDER PRINTED TO THE SEAT'S CONTEXT THREE TIMES, THE COUNT NOT
+     FLAGGING IT. Scratch tailfind770.py and peekrow754.py read whole by the Read tool (07:06:52Z on, after the twelfth summary), each
+     holding at one line a path under the user's profile, which scratch ppcount768.py's folder screen does not flag; and the act part's
+     third probe (08:11:54Z) printing a traceback whose library frames carry that path (scratch probe771_act3.txt :25-:36), the capture's
+     mask counting 0. No bank, file, commit or command line carries it. FOR THE MEASURE: REPEAT b771 (c); not the class of a carried
+     constant. The three places stay on the seat's list of lines never read; each capture since is read for a traceback through scratch
+     readmask771.py, which masks a home folder by either slash (08:48:33Z on).
+
+    (m) THE SEAT'S [CLOSE ; NEW]: A SHELL COMMAND SENT WITHOUT ITS FLAG READ. A Bash call at 07:46:14Z (transcript :494741), a read-only
+     check that two banks stood, sent with no flag read before it, where the working rule reads the restart flag, the free memory and both
+     volumes before each command; nothing written. Found by scratch tl767.py's count (scratch tl771_l.txt :994, with no flag read 2, the
+     call and its own record). FOR THE MEASURE: NEW; not the class of a carried constant.
+
+    (n) THE SEAT'S [CLOSE ; REPEAT b771 (k)]: A WRITE SENT AFTER A RESTATEMENT THE COUNTER READ NO RECORD OF, BEFORE THE ABSENCE WAS
+     ENTERED. After the sixteenth summary (boundary :497712, 09:16:51Z) the counter read 0 four times (09:18:10Z-09:19:06Z) and, the
+     ritual's reads done, the seat's plan (scratch c4plan771.md) was given its summary paragraph by the Edit tool at 09:22:23Z (transcript
+     :497953) before this act's events bank entered the absence (data/b771_events.txt (36)), where b770's repair of its defect (s) enters
+     the absence before the next write (data/b770_events.txt (118)). FOR THE MEASURE: REPEAT b771 (k), as (k) reads it; not the class of a
+     carried constant. No bank was written before the row.
+
+    (o) THE SEAT'S [CLOSE ; REPEAT b771 (n)]: A WRITE SENT AFTER A SUMMARY, BEFORE ITS RESTATEMENT. After the seventeenth summary (boundary
+     :498552, 09:40:57Z) the seat's first act was `tools/standing/wlist.py bank b771` (09:41:13Z), writing data/b771_wlist.json, the step
+     the block file's write orders after it, sent before the boundary was found and the restatement stated, where the restatement comes
+     before any write (CLAUDE.md, (R364)(3)(xviii)); the restatement then stated three times and recorded in no record, and the absence
+     entered as the first write after it (data/b771_events.txt (38)). FOR THE MEASURE: REPEAT b771 (n), the same rule at an earlier step
+     of it; not the class of a carried constant. The bank's content stands as its tool wrote it; the tool is run again after the next
+     block-file write.
+
+    (p) THE SEAT'S [CLOSE ; REPEAT b771 (m)]: A SHELL COMMAND WHOSE FLAG READ CAME SECOND. A Bash call at 09:55:26Z (transcript :499114),
+     the act module's staging after the [K29] set, ran scratch ppcount768.py's count before the flag read in the same command, the flag
+     read then standing before the add, where the working rule puts the flag read first in every shell command. Scratch tl767.py's count
+     (tl771_o.txt, tl771_p.txt) read 0 on it, its test reading only that the flag read stands in the command (:53); found by scratch
+     flagorder771.py (10:28:36Z, data/b771_events.txt (40)). Nothing was written before the flag read. FOR THE MEASURE: REPEAT b771 (m),
+     the same rule; not the class of a carried constant. The order reader runs beside tl767.py at each later ritual.
+
+    (q) THE SEAT'S [CLOSE ; NEW]: A STEP-ZERO ROUTE NOT RUN AT STEP ZERO. `tools/standing/fold.py record rowgen` (b670 rules row 3), which
+     b769's and b770's step zeros ran and banked (data/b770_stepzero.txt :65, data/b770_events.txt (28)), not run at b771's step zero;
+     the step-zero order was carried from b770's events and not read against the routes b770's step-zero bank names. Found at the act
+     part's probe (11:28:05Z), G-ROWGEN-STEPZERO failing on its bank absent; the route run at Component 4 (11:38:08Z), its figures
+     b770's (data/b771_events.txt (42)). FOR THE MEASURE: NEW (the defects banks of b760 to b770 name no such route, git grep 11:37:32Z);
+     not the class of a carried constant. The bank stands with its own time; the step-zero bank names it late. The first probe of
+     standing-a2 had named the bank missing at 10:45Z, in its rule arms' reading of G-RULE-ROWGEN-REVIEW (scratch probe771_a2.txt :17),
+     a reading line the seat did not read then (data/b771_events.txt (44)).
+
+    (r) THE SEAT'S [CLOSE ; NEW]: A READER LEFT ASKING FOR A NOUN ITS SUBJECT HAD STOPPED CARRYING. N3's noun list in the act module (record
+     20, set at Component 4, data/b771_events.txt (31)) asked the entry to name the papers' push capture, and the entry's cites of that
+     capture were moved to this act's events rows (25) and (26) at its third dry (events (35)), the capture untracked and outside the
+     root; the list was not read again with the change. Found by the score routes' dry (12:48:17Z, data/b771_scores_dry.txt), N3 REFUTED
+     on that list alone, its waiting clauses (c) and (d) aside; the list given data/b771_events.txt in the capture's place by the Edit
+     tool before the lock (events (49)). FOR THE MEASURE: NEW; not the class of a carried constant.
+
+    (s) THE SEAT'S [CLOSE ; REPEAT b771 (q)]: A CARRIED FORM NOT READ WHOLE AGAINST b770'S. The face's block file, written for b771 in
+     b770's form (events (37)), left out the (W) row of b770's face that named relay/data/b764_hook_refusals.txt and
+     relay/data/b765_hook_refusals.txt, modified in the working tree before the act and left unstaged (data/b770_registration_2026-11-26.txt
+     :329), so N5's reader of the relay's files beyond the face's list (tools/standing/fold/record.tpl :2583, :2586) named both at the score
+     routes' dry. The row given back by the Edit tool before the lock, the (W) bank after it (events (49)). FOR THE MEASURE: REPEAT b771
+     (q), a carried order or form not read against b770's source; not the class of a carried constant.
+
+    (t) THE SEAT'S [CLOSE ; REPEAT b771 (l)]: A PATH UNDER THE HOME FOLDER PRINTED TO THE SEAT'S CONTEXT BY THE INTERPRETER. A read-only
+     command (12:58:53Z) closed by calling a scratch reader that does not stand (gensok771.py, b770's reader's name carried in the seat's
+     memory, never written for b771), and the interpreter's refusal printed its own executable's path, which runs under the user's profile,
+     into the seat's context; no bank, file, commit or command line carries it. The CHAIN read against git log instead (12:59:05Z). FOR THE
+     MEASURE: REPEAT b771 (l); not the class of a carried constant. A scratch reader is called only after exists770.py reads it present.
+
+    (u) THE SEAT'S [CLOSE ; REPEAT b770 (e')]: NUMERALS BESIDE ARTIFACT NOUNS IN THE FACE, READ BY THE SATISFIABILITY SPEC AS PREDICTED
+     COUNTS. `fold.py record gatebanks --act b771` (flag 14:05:39Z, GO, 140 s, scratch gatebanks771a.txt), after the gate's second run
+     CLEAR over the face as committed at relay 259f7f7e (flag 14:03:55Z, scratch gate771b.txt) and before any gate commit: banned_terms
+     CLEAN; regspec ARTIFACT-COUNT PREDICTIONS FOUND : 7, at the face's :14 and :56 ("TWO BANKS"), :57 and :69 ("three banks"), :58 ("four
+     needle") and :116 and :202 ("two banks") (data/b771_regspec_run.txt :35-:42), and reg_satisfiable NOT SATISFIABLE, 1 contradictory
+     clause, its demand 0 by U-1 STRUCK against 7 measured by b300_regspec.count_predictions, imported
+     (data/audit_b771_reg_satisfiable.txt :365-:369), DO NOT SEAL. Three are reports of the seat's own commits in the block file's fields;
+     four carry (R381)(6)'s own title, "THE TWO BANKS OF b770", into the face's heading line, its Component 2 field, its title reading
+     (xv) and its entry needle, the needle quoting the act module's entry heading (tools/acts/b771.py ENTRY_NEEDLES and the entry's
+     paragraph head). b770 (e')'s repair, the artifact-count reader run over the block file after each write of it and before the face
+     is written, was not carried into this act's order; the reader was not run before the gate banks. Located by scratch preds771.py
+     (b770's preds770.py for b771, read-only, the counter imported; 14:09:02Z, preds771a.txt): the planted sentence 2, AS WANTED; the
+     block file 7, the face 7. Set: the module's heading and its needle given "the answers route's banks" for the two banks, the
+     answers bank and data/b770_put_5.json that (R381)(6) names (two Edits, 14:11Z, the module 8,952 lines, its flags unmoved, 7 of 7
+     compiling), the block file by seven Edits, each in a message of its own with the (W) bank after it (14:11:12Z to 14:12:38Z,
+     wlist771_166.txt, _111, _15, _56, _57, _58f and _69): the needle, the title reading and the heading line given the same words, the
+     Component 2 field head "THE ANSWERS ROUTE`S BANKS", "b770`s banks outside git, all three", "the needle calls, four in all" and
+     "its banks outside git, all three"; the reader again (14:12:38Z, preds771b.txt): the planted sentence 2, AS WANTED; the block file
+     0; the face 7, written before the Edits. The module edited after the prev-mode dries, so the six parts run again on its new blob
+     (tools/standing/prevdry.py :192-:215). A shorter needle that left the heading as it was would have weakened the entry's check; not
+     taken. FOR THE MEASURE: REPEAT b770 (e'), b769 (u)'s class; not the class of a carried constant (the sentences written at this act).
+     The repair carried on: the reader run over the block file after each write of it and before the face is written.
+
+### THE EVENTS AFTER THE SEAL (standing clauses v2 row (52); relay data/b771_events.txt and data/b771_events_postseal.txt, unlettered, for the next act`s corrigendum):
+    (1) THE AUTHOR'S [CLOSE ; REPEAT b770 events (1)]: THE RULING DELIVERED IN ONE PART. RULING (R381) and its ferry, BEGIN to FERRY END
+     (transcript line 483147, 01:48:13Z), the first user text after b770's halt and the author's copy word; received in full, the tail
+     'FERRY END' present. Banked by the transcript reader before anything of it was used: data/b771_ferry.txt, 57 lines by the counter
+     (56 line ends), 11,007 bytes, LF line ends, sha256 29efa45fb49288f6..., RULING (R381) BEGIN at :1, its END at :38, FERRY BEGIN at
+     :40 and FERRY END at :56; the ferry scan banked (data/b771_ferry_scan.txt, 0 hits, nothing refused), run before data/act_current.json
+     named b771 (defect (e)). No author's word stood beside the ruling at its delivery.
+    (2) THE SEAT'S [CLOSE ; REPEAT b770 events (2)]: THE CHAIN READ AND THE STEP-ZERO READS. The chain read and the harness control before
+     the carry, each again after every summary (events (7)): the last, scratch chain771A95.txt at 03:10:53Z, ROWS 486857, LOST (a parent no
+     row holds) 0, BOUNDARIES 619; scratch harness771_95.txt at 03:11:35Z, 3 of 3 AS WANTED, the harness 2.1.322 and the model
+     claude-opus-5-5, as at b770; no change of session, harness or store, so no control of (R364)(3)(xix) owed.
+    (3) THE TOOL'S [CLOSE ; REPEAT b770 events (3)]: THE CARRY. The carry tool by the standing route: tools/b771_carry.py (its pairs set
+     back by three Edits), and by it the worklist tools/b771_worklist.py, the act module tools/acts/b771.py (8,229 lines as carried) and
+     the scan tool tools/b771_address_scan.py (data/b771_carry_*.txt); each run before its commit, as b770's step zero ran its own
+     (defect (f)).
+    (4) THE SEAT'S [CLOSE ; REPEAT b770 events (4)]: data/act_current.json, THE WORKLIST'S TWO STAGES, THE (W) BANK AND THE RULED READING.
+     data/act_current.json for b771 (scratch actcur771.py, 02:18:41Z): five components 0 to 4, b770 in the replay, the chain fields kept
+     at b769's root. The --merged listing (scratch merged771.py, 02:33:28Z); the worklist's first stage (scratch wl771.py, 47 stubs,
+     W_WORDS read from (R381)'s clauses, which give no list in words) and its second (scratch wl771b.py, 02:35:16Z: MAX_DISPATCHES 0,
+     EF_RUNS none, b770's kept beside); the (W) bank `tools/standing/wlist.py bank b771` (data/b771_wlist.json, 27 patterns);
+     `carry.py ruled b771 b770`, eleven sections of the act module reading MAX_DISPATCHES or EF_RUNS refused, owed to Component 4.
+    (5) THE SEAT'S [CLOSE ; NEW]: THE SCAN TOOL'S CONTROL SET BACK. (R381) carries its identifier rule in (10) and N5 no byline exception;
+     the scan tool's carried control read a byline exception, so its control and its shifted notes were set back to b770's text (scratch
+     setback771.py): BYLINE_HELD False, NO_BYLINE False, BYLINE_FILES none; CONTROLS 8 OF 8 AS WANTED.
+    (6) THE SEAT'S [CLOSE ; REPEAT b770 events (7)]: THE OPENING ROW. data/act_current.json alone through the one-call tool, the scan over
+     the staged set in the call: relay 6882b6f5 at 02:40:18Z, step 1, the act's opening row; not pushed. The ceiling read from it, 10 hours
+     to 12:40:18Z, the last item of (4) to (7) begun by 08:40:18Z, until the author's answer (events (13)).
+    (7) THE HOST'S [CLOSE ; REPEAT b770 events (5)]: SIX SUMMARIES AT STEP ZERO, THE RESTATEMENTS NOT RECORDED AS TEXT. Summaries of the
+     session at transcript lines 483491 (01:55:10Z), 483977 (01:59:24Z), 484395 (02:08:14Z), 484830 (02:15:32Z), 485905 (02:43:01Z, its
+     first attachment 02:45:04Z) and 486728 (03:08:36Z, its first attachment 03:09:31Z). After the last the ten-line restatement was emitted
+     twice as text (about 03:10:30Z and 04:20:50Z) and stands in the transcript in no text record: scratch rlines769.py read RECORDS
+     OPENING WITH A NUMBERED ITEM: 0 at 03:10:43Z, 03:12:32Z and 04:21:03Z, its planted controls AS WANTED each time; a search for the
+     restatement's own words found only the search's command (03:12:42Z, 04:21:14Z), where the seat's prose status line stands as a text
+     record (:486886, 03:12:42Z's control search at 04:19:38Z). Writes followed each (defect (a); defect (b) corrected at Component 1, the
+     times above each summary's text stamp, its boundary record at 02:45:04Z and 03:09:31Z for the last two, events (22)).
+    (8) THE SEAT'S [CLOSE ; REPEAT b770 events (13)]: THE READ-FIRST BANK. data/b771_readfirst_rows.json (the head, a note of four lines, the
+     ferry's sixteen rows and six of the seat's own) and `tools/standing/readfirst.py write b771`, first at 02:44:22Z, before the summary's
+     boundary record at 02:45:04Z (defect (b), corrected at Component 1); the bank removed, untracked, and written again at 03:01:18Z after b770's counts were read
+     again (events (10)): data/b771_readfirst.txt, 41 lines.
+    (9) THE SEAT'S [CLOSE ; REPEAT b770 events (12)]: THE SUBJECT READ. tools/standing/subject.py, its control AS WANTED (scratch
+     subject771_c.txt) and its read (scratch subject771_r.txt); the tool's own source read by the Read tool without a count before it,
+     one line holding the papers' repository's path printed (defect (c)).
+    (10) THE SEAT'S [CLOSE ; NEW]: b770'S BANKS BY THE TEMPLATE'S READERS. The citation template's own row readers (scratch facts771b.py,
+     02:55Z): data/b770_events.txt rows (1) to (179), 179 rows each tagged by the owner form, CLAIM 10, CLOSE 169, REPEAT 159, 2,512 lines
+     by the counter; data/b770_defects.txt rows (a) to (z) and (a') to (j'), 36 rows each tagged, CLAIM 0, CLOSE 36, REPEAT 31. A first
+     count by a looser reader that took sub-rows read 194 and 38 and was written into the read-first rows before this read (defect (d)).
+    (11) THE SEAT'S [CLOSE ; REPEAT b770 events (13)]: THE CITATION CHECK, BANKED. The act module's citation sections 1 and 4 to 12 written
+     by scratch cite771.py from cite771_body.txt (the template tools/standing/fold/citation.tpl); `fold.py citation check --act b771` at
+     03:02:17Z: CITES 78, OK 78, MISSES 0; the ferry's paths 24, OK 19, NONE 0; data/b771_citation_check.txt and .json, THE CHECK CLEAN.
+    (12) THE SEAT'S [CLOSE ; REPEAT b770 events (16)]: THE PRICE TABLE, BANKED BEFORE COMPONENT 1. Scratch price771.py from the step banks of
+     b769 and b770 (dry 03:08:49Z, written 03:09:11Z, before the summary's boundary record at 03:09:31Z, defect (b) as corrected): data/b771_price.txt
+     (32 lines) and .json; step zero 0.48 h; the lower sum 24.65 h by route (i) and 20.79 h by route (ii) against 10 h, the upper 38.91 h
+     and 29.98 h; the close of Component 4 alone 18.30 h at b769's rows 45 to 81, the last close at this act's kind; THE LOWER SUM EXCEEDS
+     THE CEILING, the seat to ask before Component 1 ((R381)(3)).
+    (13) THE AUTHOR'S [CLOSE ; NEW]: THE CEILING ASKED AND ANSWERED. The question composed and banked by `tools/standing/rootprompt.py put
+     b771` (data/b771_put_1.json, 03:13:45Z) and put as banked (transcript line 486936, 03:13:52Z); the answer at line 486937 (04:16:41Z),
+     banked by the answers route (data/b771_author_answers.txt, 04:16:59Z, 7 lines appended): "Ceiling 30 hours, as option 1. At (7) take
+     route (ii) unless your price shows route (i) at or below it; the last item of (4) to (7) still begun by hour 6." The ceiling now 30
+     hours from the opening row, to 2026-11-29T08:40:18Z; the last item of (4) to (7) begun by 2026-11-28T08:40:18Z; "it" read two ways
+     (data/b771_misses.txt (1)).
+    (14) THE ARM'S [CLOSE ; REPEAT b770 events (15)]: THE DELETES READ, NONE MADE. tools/standing/allow.py over this ferry (scratch delpred771.txt): four delete
+     clauses read, no branch allowed by name; the worklist's carried DELETE (the relay's push-b770-closing, push-b770-preroot and
+     push-b770-record, the papers' push-b770-preroot and push-b770-record) read outside, and this act's own push-b771-preroot outside too.
+     The worklist keeps the carried names beside and sets DELETE and DELETE_TIPS to none (the Edit tool, 04:23Z); no branch deleted at
+     step zero; b770's push-b770-preroot stands in the relay at 82f6484d and in the papers at 9f0ebf1f, each merged.
+    (15) THE SEAT'S [CLOSE ; REPEAT b770 events (24)]: THE MISSES, BANKED. data/b771_misses.txt, eight items: the answer's "it", the deletes,
+     [K35]'s two repairs and the arm, the files the ruling does not name, route (i) under b770's name, the corrigendum's place, the kind,
+     the act module's carried sections; printed to the author in the message after the step-zero commit.
+    (16) THE SEAT'S [CLOSE ; REPEAT b770 events (7)]: THE STEP-ZERO COMMIT. The carried tools (compiled first, scratch compile771.py at
+     04:27:51Z: the three relay tools COMPILE, the seven renders COMPILING 7 OF 7, the act module a template rendered by the fold) and the
+     step-zero banks staged by an explicit list (04:28:10Z) and committed through the one-call tool: relay 6445c47b at 04:29:00Z, step 2,
+     the scan over the staged set CONTROLS 8 OF 8 AS WANTED, PLACES 10, no identifier; the misses printed to the author after it.
+    (17) THE SEAT'S [CLOSE ; REPEAT b770 events (51)]: b770 AT ITS HALT AND THE CORRIGENDUM, SHORT. The claims of (R381) read against their
+     banks by scratch corr771.py (04:31:12Z) and the transcript (04:31:32Z-04:31:40Z): the two copies at 1,082 and 1,356 line ends (the
+     split count 1,083 and 1,357, the seat's halting figure); b770's root question at data/b770_author_answers.txt :13, its RESULT the tip;
+     [K34]'s and [K35]'s lines as the ruling cites them; the halting message's record at line 482996, 01:37:15Z, where (R381)(1) gives
+     01:36Z. Written by the Write tool in b770's form, the c1 route's override carrying b769's shape: data/b771_corrigendum.txt (20 lines)
+     and .json; the corrigenda bank appended at row (91) (data/b675_corrigenda.txt, 686 lines); FINDINGS owed with this act's record.
+    (18) THE SEAT'S [CLOSE ; REPEAT b770 events (53)]: [K34] THE GRADE CELL READER, ITS DESIGN AND ITS CONTROL. tools/terminal_table.py read
+     at :500-:748, :882-:941, :1020-:1119 and :1225-:1246 (04:34:00Z-04:35:29Z); three matchers measured beside the committed one in scratch
+     k34m.py (04:36Z-04:42Z): v4 427 cells over 245 names, moving rh_imp_h2_sign alone; a plain sentence rule 410 over 236, moving two other
+     cells and losing two rows, DISCARDED; the rule narrowed, one row lost, DISCARDED; the subject-word rule 426 over 245, moved 0, added 0,
+     gone 0. The control tool tools/b771_repair_controls.py committed before its run (relay 0aa48ab3, 04:44:49Z, step 4), read at HEAD at
+     04:45:16Z, 5 of 5, the fault read; tools/terminal_table.py edited at 04:46:11Z-04:46:18Z and read at 04:46:42Z, 5 of 5
+     (data/b771_repair_controls.txt :3-:20).
+    (19) THE SEAT'S [CLOSE ; REPEAT b769 events (46)]: TWO CARRIED READERS OF THE RECORD SET BEFORE THE DRY'S NEXT RUN. The standing dry read
+     NOT CLEAN at 04:47:36Z on the act module's override of the corrigendum's foot (b770's seven groups) and at 04:51:38Z on its price-foot
+     reader (b770's fourteen figures); each set to b771's own bank and committed before the next run: the corrigendum's foot given the
+     template's counts of b770's banks (ITEMS 215: EVENTS 179, DEFECTS 36 ; CLAIM 10, CLOSE 205 ; REPEAT 190) and its reader "THE ENTRY AT
+     FINDINGS OWED" (relay 09411ea6, 04:51:12Z, step 5); the price-foot reader set to b771's eight figures and the post-seal count to none,
+     b770 having written no post-seal bank (relay 6455b0c3, 04:54:30Z, step 6); the dry PENDING at 04:54:56Z on data/b771_ceiling.txt.
+    (20) THE TOOL'S [CLOSE ; REPEAT b770 events (56)]: [K34] REPAIRED, THE SHARED LINE; ITS COMMIT REFUSED ONCE, A SEND ENDED AT A GUARD. VERSION v1.38.33 to v1.38.34 (the Edit tool,
+     04:47:30Z); the repair's commit refused by the one-call tool at 04:56:29Z, tools/terminal_table.py a shared tool outside act_current's
+     shared_edits (defect (j)); `amend.py shared --staged --write` (04:56:46Z) wrote shared_edits ['tools/terminal_table.py'],
+     data/act_current.json staged beside the repair and the commit sent again: relay 4d771857 at 04:57:03Z, v1.38.34, step 7
+     (data/b771_repairs.txt [K34]).
+    (21) THE HOST'S [CLOSE ; REPEAT b771 events (7)]: A SEVENTH SUMMARY, THE RESTATEMENT RECORDED. The summary's text record at transcript
+     line 488077, stamped 04:49:15Z, after records stamped to 04:56:53Z (:488053), the messages it kept copied after it untimed
+     (:488095-:488157), its first attachment 04:57:45Z. The ritual's reads (04:58:02Z-04:59:10Z), then the restatement as ten plain numbered
+     lines, recorded as text at :488275 (04:59:34Z: lines 10, numbered 10, sub-lines 0, scratch rlines769.py at 04:59:37Z); the chain read
+     ROWS 488289, LOST 0, BOUNDARIES 620 (scratch chain771A96.txt, 04:59:48Z); the harness 3 of 3, 2.1.322, claude-opus-5-5 (scratch
+     harness771_96.txt, 05:00:54Z); no change of session, harness or store. No write between the boundary and the restatement.
+    (22) THE SEAT'S [CLOSE ; REPEAT b770 events (227)]: A SUMMARY'S TEXT STAMP IS NOT ITS TIME (b770's post-lock rows (227), (229), (231)
+     and (233), read in its post-seal bank at 05:29Z, found records stamped before their place). Read at 05:03Z-05:14Z by scratch tl767.py and btime770.py: each
+     summary's text record carries a stamp earlier than records standing before it in the transcript (:485905 at 02:43:01Z after :485893
+     at 02:44:47Z; :486728 at 03:08:36Z after :486716 at 03:09:31Z; :488077 at 04:49:15Z after :488053 at 04:56:53Z), and the transcript's
+     boundary record stands just before it at the time it was written (:485901 at 02:45:04Z, :486724 at 03:09:31Z). Step zero's defect (b)
+     read its windows by the text stamp: every write it named stands before its boundary by line, made in the context before the summary;
+     (b) corrected (data/b771_defects.txt (b)). b770's defect (b) and its repeats read the same window; no bank of b770 is rewritten by this
+     act, and the reading goes to the closing for the act that rules it.
+    (23) THE SEAT'S [CLOSE ; REPEAT b770 events (56)]: [K35] THE FORWARD ROUTE, ITS DESIGN, CONTROL AND REPAIR. The one-call tool's branch
+     write and its ff and pushto routes (commit.py :681-:725, :965-:1074, :1180-:1289), rootparts.py :95-:156, push_gated.sh :1-:289 and
+     pushcheck.py :21-:89 read (04:57:41Z-05:05:40Z); the two repairs priced (data/b771_repairs.txt [K35]), the forward route taken and the
+     delete list named. The control committed before its run (relay 68f1e612, 05:07:29Z, step 8), read at HEAD at 05:08:07Z (unbanked) and
+     05:08:24Z (banked), 5 of 5, the fault read; the edits of tools/standing/commit.py at 05:09Z, read at 05:09:27Z, 5 of 5, the scratch
+     pair removed each time; VERSION v1.38.34 to v1.38.35; the standing dry PENDING at 05:09:45Z; relay 1e31e754 at 05:11:21Z, v1.38.35,
+     step 9 (data/b771_repair_controls.txt :22-:38).
+    (24) THE SEAT'S [CLOSE ; REPEAT b770 events (58)]: THE REPAIRS BANK, THE WORKLIST AND THE DEFECTS OF COMPONENT 1. data/b771_repairs.txt
+     written by the Write tool (two rows in b770's form, the discarded matchers' yields in [K34]'s); the worklist's STEPZERO_SCAN and
+     STEPZERO_BANKS set to 6445c47b, C1_STANDING to (4d771857, 1e31e754) and C1_CORR to 65320af6 (the Edit tool, 05:16Z); defects (i) and
+     (j) entered and (b) corrected; committed with the controls bank and this bank (relay 70df4b7d, 05:17:46Z, step 10).
+    (25) THE TOOL'S [CLOSE ; REPEAT b770 events (221)]: (5) THE TABLE REGENERATED AND READ AFTER [K34]. Scratch tread771.py (05:19:42Z,
+     read-only, through tools/table_gate.py's own regenerate() and committed_prior(), each repository at its HEAD, the papers' HEAD
+     9f0ebf1f): relay HEAD 70df4b7d, tools/terminal_table.py equal to HEAD's blob; rows regenerated 2,110, committed 2,110;
+     SIDEExplicitFormula.B321.rh_imp_h2_sign DERIVES in both; MOVED 0, ADDED 0, GONE 0: THE PAPERS' PUSH GOES ((R381)(5), N4 HELD).
+    (26) THE SEAT'S [CLOSE ; REPEAT b770 events (223)]: (5) THE PAPERS' GATED PUSH: b770'S SEVEN COMMITS SENT. The step row committed first
+     so the gated push's pushcheck reads the step bank clean (relay caa54590, 05:20:55Z, "the step row for relay 70df4b7d", no row of its
+     own). Scratch pushpp771.py (pushpp770.py's form, the papers' folder taken from the worklist and printed nowhere): the preflight
+     (05:21:26Z) main checked out at 9f0ebf1f, push-b770-preroot at 9f0ebf1f, the tracking main 78685602, tracked status 0, 7 commits past
+     it touching FINDINGS.md and OPEN_TRAILS.md alone; the push (05:21:42Z): capture data/b771_PLACE-papers_push-b770-preroot_push_out.txt
+     (untracked), PRIVATE, pushcheck CLEAR, the table gate PASS (face b770_registration_2026-11-26.txt, rows 2,110, moved 0),
+     7868560..9f0ebf1 push-b770-preroot -> main, THE REMOTE HEAD READ BACK 9f0ebf1f30e2c3e5b8b9aa60fc50e17535ef04e9, 0 tags, DONE.
+    (27) THE SEAT'S [CLOSE ; REPEAT b770 events (180)]: (6) THE TWO COPIES CHECKED AND BANKED BY b770'S STEP [21] ROUTE; THE ANSWERS PAIR AND
+     put_5 COMMITTED. Each copy's sha256 read against (1) before it was read (scratch pend771.py, 05:23:54Z): d2846e219e1a91af EQUAL,
+     4efa13165c770779 EQUAL; the rows copy rows (180) to (234), 55, in order, no gap; the pending copy's notes by their own words: 11 ENTERED
+     to b770's events rows, 11 for the post-lock rows in the rows source (E-108 to E-118), 7 lettered to defects, 100 carrying no such mark
+     (E-1 to E-94, D-1 to D-3, E-96 twice, E-99; the copy's head reads them entered at the step-zero banks). `tools/standing/append.py b770
+     events` twice, b770's route at [21] (its row (180)): the rows copy (05:24:27Z, 1,083 lines beneath 0) and the pending copy beneath it
+     (05:25:33Z, 1,358 lines beneath 1,083), data/b770_events_postseal.txt 2,442 lines by the counter, nothing rewritten, the chain read
+     beside each 0 lost; each head names the sha256 of its text less the final line end (8be5ea4f40aaf1de, 239fcf338587e1be,
+     tools/standing/act.py :392-:394), read equal at 05:27:31Z. The copies read again unchanged (05:27:06Z) and untracked, removed by
+     nothing. Committed with b770's answers pair (data/b770_author_answers.txt, 50 lines, and .json, as its answers route wrote them at its
+     halt) and data/b770_put_5.json: relay 24a9a708, 05:27:57Z, step 11. No route refused.
+    (28) THE SEAT'S [CLOSE ; NEW]: (7) BEGUN AT 05:30Z, BEFORE 08:40:18Z: THE TOOLS' TEST, THE PRICE BY BOTH READINGS, ROUTE (ii). THE
+     TOOLS' TEST first (data/b771_misses.txt (5)): tools/standing/fold.py takes --act (:21-:23, :339-:344) and tools/act_root.py takes
+     `compute <act>` (:502), but the one-call tool composes every subject and step row from data/act_current.json alone, its main() passing
+     no act to run() (tools/standing/commit.py :1456, its call at :1478, at 1e31e754, read at 05:05Z and by line at 05:30:57Z); b770's steps [14] to [25] (the record's and the
+     closing's commits, the step rows) would stand as b771's, so the tools do not carry the close of an earlier act under its name. THE
+     PRICE from the hours spent (2.83 h at 05:30Z from the opening row): route (i) the rest 22.26-31.43 h (b770's [14]-[25] 3.96-9.43 and
+     this act's close 18.30-22.00, data/b771_price.txt :20-:21), in all 25.09-34.26 h; route (ii) the rest 18.40-22.50 h, in all
+     21.23-25.33 h. READING A, "it" the ceiling of 30 h: route (i)'s lower sum stands at or below it and its upper sum above it, and route
+     (i) is not carried by the tools; READING B, "it" route (ii)'s own price: route (i) 25.09 h above route (ii)'s 21.23 h. Both readings
+     give ROUTE (ii) under (R381)(7)'s own test ("the route its tools carry"), so no question is put (data/b771_misses.txt (1)). ROUTE (ii):
+     b770 stands HALTED; its banks enter this act's root; [H1] in its second form. G-TABLE-FINAL, N5 and G-DELETES-ONE-BRANCH are run where
+     route (i) is taken and are not run. b770's three banks outside git (data/b770_bank_hashes.json and data/b770_address_scan_commits.txt
+     modified, data/b770_root_banks_parts.json untracked; data/b771_misses.txt (4)) committed with this row, as its banks.
+    (29) THE SEAT'S [CLOSE ; NEW]: THE TIMES BEFORE ANY WRITE, READ AT COMPONENT 4 FOR N2. Scratch tailfind770.py and btime770.py over the
+     session's transcript (06:07Z-06:09Z): the step-zero reads at 01:48:30Z (the first flag read, transcript :483159), the chain read at
+     01:49:01Z (scratch chain771A1.txt, :483196, its result by 01:49:51Z), the first write at 02:01:53Z (a scratch file by the Write tool,
+     :483829), the carry at 02:20:15Z (:484794) and the opening row, data/act_current.json alone, at 02:40:18Z (relay 6882b6f5, events
+     (6)). Written into the step-zero bank as its paragraph THE TIMES BEFORE ANY WRITE (data/b771_stepzero.txt :7-:10) by the Edit tool,
+     the record's N2 reader set to read it there; committed with this row.
+    (30) THE HOST'S [CLOSE ; REPEAT b771 events (21)]: EIGHT SUMMARIES AT COMPONENTS 3 AND 4, FOUR RESTATEMENTS RECORDED. The boundary
+     records at transcript lines 489326 (05:33:35Z), 490120 (05:52:45Z), 491180 (06:18:31Z), 492020 (06:41:27Z), 493078 (07:05:29Z),
+     494077 (07:31:19Z), 495289 (08:01:32Z) and 496752 (08:52:15Z), each found by scratch tailfind770.py and timed by btime770.py. After
+     each, the ritual's reads, then the restatement as ten plain numbered lines: recorded as text after the eighth (:489505, 05:35:20Z),
+     the eleventh (:492138), the twelfth (:493296, 07:08:03Z) and the fourteenth (:495484, 08:03:24Z), each lines 10, numbered 10,
+     sub-lines 0 by scratch rlines769.py; after the ninth, the tenth, the thirteenth and the fifteenth the counter read no record (four
+     times 05:55:17Z-05:59:58Z; 06:19:54Z and 06:20:12Z; 07:32:51Z and 07:33:04Z; 08:53:31Z and 08:53:43Z; its planted controls AS WANTED
+     each time), and a search for each restatement's own words found only the search's command (05:58:46Z and 05:59:32Z, 06:20:30Z,
+     07:33:19Z, 08:53:59Z) (defect (k)). The chain read after each: ROWS 489511, 490304, 491346, 492151, 493309, 494251, 495491 and
+     496948, WRITES LOST 0 each, boundaries 621 to 628 (scratch chain771A97.txt to chain771A104.txt); the harness 3 of 3 AS WANTED each,
+     2.1.322 and claude-opus-5-5 (scratch harness771_97.txt to harness771_104.txt); no lean process; no change of session, harness or
+     store, so no control of (R364)(3)(xix) owed.
+    (31) THE SEAT'S [CLOSE ; NEW]: THE ACT MODULE'S SECTIONS PORTED TO b771'S OBJECTS. From 05:33Z to 07:54Z, across summaries eight to
+     thirteen, by the Edit tool in the order of the seat's plan (scratch c4plan771.md): the record's figures over b771's banks, N1 to N5
+     with N6 printed beside N5, the title by the ferry's ACT line (:42), the entry with the corrigendum its first paragraph and the trail
+     with [H1] in its second form; the reports, the registration spec, the closing and the suite's sections and overrides (52, 53, 31 and
+     58 to 62 the last); the worklist's STANDING_REPAIRS, GENS, CHAIN and C1_RELAY, and B770_ROOT_BANKS, b770's 192 tracked banks for
+     route (ii)'s root, in SHARED_APPENDED; the eleven sections `carry.py ruled` refused set to the no-dispatch forms with (R381)(8)
+     cited (data/b771_misses.txt (8)). The renders compiled 7 of 7 after each pass (scratch compile771.py); committed relay 681f9f93
+     (07:54:58Z, step 13) before any probe ran them.
+    (32) THE TOOL'S [CLOSE ; NEW]: THE ACT PART'S PROBE REFUSED FOUR TIMES, EACH CAUSE SET AND COMMITTED BEFORE THE NEXT; A SEND ENDED AT A GUARD FOUR TIMES. `fold.py checks
+     --part act` captured by scratch cap767.py: the first (probe771_act1.txt, 07:56:09Z) refused at import, the suite's REQUIRED_BANKS
+     naming the papers' push capture, which the root's exclusion takes out, the name removed (relay e28dd122, 07:56:49Z, step 14); the
+     second (probe771_act2.txt, 07:58:31Z) refused, the previous act's post-push combine not in its session's capture, b770 having run
+     none at its halt, the record's window given an override opening at b770's step bank's last seal row, 2c9d6e98 at 21:52:15Z (relay
+     009f19c3, 08:09:01Z, step 15); the third (probe771_act3.txt, 08:11:54Z) stopped on a TypeError, the worklist's C1_PP None read as a
+     commit, set to '' (relay 081e308b, 08:13:47Z, step 16), its traceback printing a path under the home folder (defect (l)); the fourth
+     (probe771_act4.txt, 08:20:27Z) refused on data/b771_ceiling.txt absent, [K1] withholding nine arms on constants TO SET:
+     tools/standing/toset.py read (scratch toset771_1.txt 08:22:45Z, toset771_2.txt 08:25:13Z), twenty-two empty constants marked LEFT
+     EMPTY BY (R381)(k) by their clauses, and the push-out arm given an override for b770 halted with no closing capture; committed with
+     the ceiling bank (relay 3b8ad1d2, 08:29:33Z, step 17).
+    (33) THE SEAT'S [CLOSE ; REPEAT b770 events (109)]: THE CEILING READ BEFORE THE LOCK, THE ORDERS, THE REPRODUCTION RUN AND THE SCAN.
+     Scratch ceil771.py (ceil770.py's form, read-only; its two dries refusing first on route (ii)'s row, read from the price json's
+     beside list, and on control (6)'s needle, each set) written by --write at 08:27:37Z: data/b771_ceiling.txt, CONTROLS 8 OF 8; SPENT
+     5.79 h FROM THE OPENING ROW ; THE LAST ITEM OF (4) TO (7) BEGUN AT 05:31:18Z, 2.85 h FROM IT ; LEFT 24.21 h OF 30 h ; THE CLOSE AT
+     b769'S 11.11 h FROM ITS LOCK, 24.09 h FROM THE OPENING ROW ; WITHIN THE CEILING; the worklist's C1_CEILING 3b8ad1d2. The orders bank
+     by tools/standing/orders.py (08:30:21Z): ORDERS 229 ; OPEN 69 ; CLOSED 160, b770's figures. The reproduction run (08:31:17Z, 396 s):
+     ROWS 68 ; REPRODUCES 64 ; DIFFERS 0 ; NOT RUN 4 ; PLANTED CONTROLS AS WANTED 64 OF 64. The address scan (08:38:33Z): every count 0,
+     PLACES 64, CONTROLS 8 OF 8. GENS one row, the address scan a step-zero carry as b768 to b770 kept theirs (N2_GENS_N 1). Committed
+     relay b640a0eb (08:40:28Z, step 18).
+    (34) THE TOOL'S [CLOSE ; NEW]: THE PROBE-PATH REFUSAL AND THE KERNELS FACE. tools/b771_prepaths.py carried from b770's with the act's
+     names set by the Write tool (08:42Z) and committed before its run (relay e6961fbe, 08:42:19Z, step 19); run with --bank in the
+     foreground (08:42:45Z, 212 s): CLEAR, 42,532 tracked paths read, controls 4 of 4 (data/b771_pathrefusal.txt). `fold.py record kernels
+     --act b771` (08:46:36Z, 22 s): 24 kernels read, SIDE-explicit-formula's main at ffefddc6 with v0.46 peeling to it, unmoved, no tag
+     cut, push-b770-proof at cc2f3ba8, no kernel branch removed (data/b771_kernels_face.json, its hash in data/b771_bank_hashes.json).
+     Committed relay 624caacc (08:47:31Z, step 20).
+    (35) THE SEAT'S [CLOSE ; REPEAT b770 events (125)]: THE ENTRY'S DRIES, FIVE FIXES, AND THE ORDER PARAGRAPH GIVEN COMPONENT 4'S COMMITS.
+     `fold.py record findings dry --act b771`, each capture read through scratch readmask771.py: the first (08:47:56Z) stopped in the
+     record's figures, b771's corrigendum json giving `findings` as the owed word where b770's gave three figures, set to the sum of its
+     two banks' rows; the second (08:49:54Z) on the title's figure of items read from the corrigendum's foot as a string, given int(),
+     and the title's, N4's and two paragraphs' cites of the untracked papers' push capture set to this bank's rows (25) and (26); the
+     third (08:57:38Z, exit 0, 80 lines) read the stem screen NOT CLEAN on a banned stem in the (6) paragraph and the corrigenda row as
+     None, b771's json naming it corrigenda_row, each set; the fourth (08:59:01Z) CLEAN, unread figures NONE, stems NONE. Committed relay
+     5e9d8d5a (08:59:56Z, step 21). The order paragraph named nothing after ec50aed9: the worklist's CHAIN and CHAIN_WORDS given steps 13
+     to 21 from git log ec50aed9..HEAD (09:01:15Z), the fifth dry (09:01:36Z) naming 5e9d8d5a last; the trail composed as its dry composes
+     it by scratch trailfull771.py (09:03:43Z, 59 lines, [H1] in its second form with <root> waiting for the root); committed with this
+     row.
+    (36) THE HOST'S [CLOSE ; REPEAT b771 events (30)]: A SIXTEENTH SUMMARY; THE RESTATEMENT STATED THREE TIMES AND RECORDED IN NO RECORD;
+     THE ABSENCE ENTERED WITH THE PHRASE SEARCH AND ITS CONTROL. The boundary record at transcript line 497712 (09:16:51Z, the summary's
+     text :497716), found by scratch tailfind770.py (09:17:12Z) and timed by btime770.py (09:17:20Z), after the standing dry bank, b770's
+     pre-lock and figures banks and its events :1470-:1692 were read, the lock gate's tools read (tools/b770_lockgate.py whole,
+     tools/b378_lockgate.py :1-:120, tools/b770_face.py :1-:120) and b771's eight gate banks but the ferry scan read absent (09:16:02Z);
+     nothing written after relay 1c6c8e7f but the seat's plan and progress note. The count (09:17:39Z); the ferry, the author's answers,
+     step-zero (40 lines), events (260, two reads) and defects (95) read whole; THEN the restatement opening its message in ten plain
+     numbered lines, stated three times, the counter reading 0 records each time (09:18:10Z, 09:18:25Z, 09:18:53Z and 09:19:06Z, its
+     planted controls AS WANTED); the finder found none of them by the phrase 'lock gate wants a face and eight banks' (09:18:38Z), while
+     the seat's status line stands as a text record (:497839, :497850), the control. No write between the boundary and the third
+     statement. chain771A105 ROWS 497912, WRITES LOST 0, 629 boundaries, one more than A104's 628 (09:19:17Z); one process (09:21:57Z);
+     harness771_105 3 of 3 AS WANTED (09:20:11Z), the harness 2.1.322 and the model claude-opus-5-5; scratch tl771_n.txt no flag read 0
+     (09:22:10Z). The plan given its summary paragraph by the Edit tool at 09:22:23Z (:497953), before this row (defect (n)).
+    (37) THE SEAT'S [CLOSE ; REPEAT b770 events (116)]: THE LOCK GATE AND FACE TOOLS CARRIED AND SET BEFORE ANY RUN; THE ENTRY'S NEEDLES
+     SET TO b771'S HEADINGS AND BANKS; THE FACE'S BLOCK FILE WRITTEN FOR b771 IN b770'S FORM. After relay 1c6c8e7f (step 22): the face
+     tool carried by `tools/b771_carry.py carry face` (09:24:50Z, data/b771_carry_face.txt) and set by the Edit tool before any run --
+     its old face b770's registration, the act names' map and pattern b771's over b770's and b769's, the logs' comment at the worklist's
+     PRE_RELAY and PRE_PP, summaries() reading this bank's rows (7), (21), (30) and (36) with row (22)'s reading, and FIXES set to nine
+     pairs over the gaps carried from b770's face (scratch gaps771.txt), b770's six kept beside and read by nothing: the components'
+     names; the earlier tools run unedited (git grep and scratch grepskip771.py, 09:30:58Z: tools/b757_ghcalls.py imported by the act
+     module at :4336 and tools/b722_llm_line.py by the scan tool at :138, b758_presend and b761_registry by no tool of b771); the kind's
+     three sentences to [K29] (scratch cadence771a.txt :1); the allowance at v1.38.35; the hook's reading, tools/standing/hook.py
+     written by neither key; and (R381)'s (W) list, which no clause (13) names; DECLARED, DECLARED_LINES and NEWLY left for the probes.
+     The act module's ENTRY_NEEDLES (checks 29) set from b770's headings to b771's, 43 in all, b770's kept beside as ENTRY_NEEDLES_B770
+     and read by nothing. The lock gate carried by `tools/b771_carry.py carry lockgate` (09:31:30Z, data/b771_carry_lockgate.txt: 153
+     lines, 14 changed by the substitution, one cite OWN), its docstring's ferry cite set from b770's :122 to this ferry's Component 4
+     at :52 and its notes' head to COMPONENT 4 by the Edit tool before any run. The (W) table's reader read (tools/standing/wlist.py
+     :95-:139) and the banks' first commits read (scratch addedby771.py, 09:33:49Z, a read-only git log reader the host moved to the
+     background at its 120 s limit, 27 lines, nothing written); tools/b771_face_blocks.txt written by the Write tool before 09:40:57Z,
+     twelve blocks in b770's order (HEAD, ZERO, A, B_TOOLS, B_LAST, C, D, NEEDLES, G2, G2_RUN, W, Z), 253 lines, the placeholders kept,
+     the entry's 43 needles and the trail's 25 (scratch trailfull771_a.txt) in its NEEDLES block.
+    (38) THE HOST'S [CLOSE ; REPEAT b771 events (36)]: A SEVENTEENTH SUMMARY; A WRITE BEFORE THE RESTATEMENT; THE RESTATEMENT STATED
+     THREE TIMES AND RECORDED IN NO RECORD, NOR ANY TEXT OF THE SEAT'S AFTER THE BOUNDARY. The boundary record at transcript line 498552
+     (09:40:57Z, the summary's text :498556), after the block file's write. The seat's first act after it was the (W) bank's
+     regeneration, `tools/standing/wlist.py bank b771` at 09:41:13Z (data/b771_wlist.json: its source the face's block file, patterns
+     66 where the kinds gave 27; relay/data/b772_rules.txt the one pattern of the kinds' not in the face's list, as in b770's face and
+     (W) bank, no next act's rules bank written since b760), a write before the restatement (defect (o)). Then the boundary found by
+     scratch tailfind770.py (09:41:40Z) and timed by btime770.py (09:41:50Z); the banks' presence, the author-words and refusals banks
+     absent; the count (09:42:03Z); the ferry, the author's answers, step-zero (40 lines), events (274) and defects (102) read whole, with
+     the plan and the progress note; the restatement in ten plain numbered lines stated three times, the counter reading 0 records each
+     time (09:42:47Z, 09:43:04Z and 09:43:23Z, its planted controls AS WANTED); the finder found neither the restatement's words nor the
+     seat's status line written after the boundary (09:43:23Z), only the search's own command; the control, the seat's texts from before
+     the boundary, found at :498384 and :498415 with their copies after it at :498574 and :498580 (09:43:43Z). No write after the (W)
+     bank's until this row, the absence entered first. After it: chain771A106 ROWS 498836, WRITES LOST 0, 630 boundaries, one more than
+     A105's 629 (09:45:50Z); harness771_106 3 of 3 AS WANTED (09:46:40Z), the harness 2.1.322 and the model claude-opus-5-5; one process,
+     no lean (09:48:37Z); scratch tl771_o.txt no flag read 0 over 116 shell calls since :497712.
+    (39) THE SEAT'S [CLOSE ; REPEAT b770 events (125)]: STEP 23 COMMITTED, ITS FIRST SEND REFUSED ON ITS PHASE, A SEND ENDED AT A GUARD;
+     THE WORKLIST'S CHAIN; THE TOUCH READ BY HAND, ONE ROW SET; THE FOUR NEEDLE CALLS. The commit of rows (36) to (38) and of the face and
+     lock gate tools sent at 09:50:29Z under the phase 'close tools', refused by the one-call tool, the phase not one of its list, nothing
+     committed and no row written; sent again under 'component 4': relay aac58df2 (09:50:52Z, step 23), the scan PLACES 76, CONTROLS 8 OF
+     8. The worklist's CHAIN and CHAIN_WORDS given aac58df2 (the Edit tool, 09:52Z) and committed before the entry's dry and the locator
+     read it: relay 5cdab8f8 (09:53:00Z, step 24). THE TOUCH READ: the entry by the record route's dry (09:53:28Z, scratch
+     entrydry771f.txt, 59 lines, its screens clean, read whole); its order paragraph naming the act's kind by [K27], which
+     tools/standing/cadence.py gives to LEAN AND NO PAPER (:41, :87-:90), where this act's is [K29], NO PAPER AND NO LEAN (:52, :92-:95;
+     scratch cadence771a.txt :1): the live composer's clause set (tools/acts/b771.py :5144, no line moving) and committed before the next
+     run, relay 8d406827 (09:55:45Z, step 25), b770's kept composer (:5439) left as carried and read by nothing; the trail composed by
+     scratch trailfull771.py (09:56:26Z, 59 lines, 11,140 characters); the locator's ten parts (09:57:21Z-10:00:49Z); the repairs bank's
+     STATE lines by the Grep tool, two where the locator's reader took one; the class of (a) to its root b767 (f) over the defects banks
+     of b767 to b770 (10:02Z); the roots bank by count (10:04:44Z); the dry again (10:02:40Z, scratch entrydry771g.txt) printing [K29] at
+     its :23; data/b771_touch.txt written by the Write tool (10:05Z), 50 rows, AGREES 50, DIFFERS 0 at this read, row (11) read DIFFERS
+     first and set. The heads of rows (20) and (32), whose bodies each name a refused send, given "A SEND ENDED AT A GUARD" by the Edit
+     tool, no line moving, as b770 gave its row (56) the words (data/b770_events.txt (107)). THE NEEDLE CALLS by tools/standing/needle.py
+     (data/b771_needle_calls.txt): the entry, 43 of 43 standing (10:07:01Z); the trail, 25 of 25 (10:07:29Z); the touch bank's foot,
+     'ROWS 50 ; AGREES 50 ; DIFFERS 0' standing (10:07:37Z); the arm G-TOUCH-READ on the composed sources PASS, its needle standing
+     (10:13:03Z, 317.7 s).
+    (40) THE HOST'S [CLOSE ; REPEAT b771 events (21)]: AN EIGHTEENTH SUMMARY, THE RESTATEMENT RECORDED; THE FLAG READ'S PLACE READ OVER
+     THE ACT. After relay e9731946 (step 26, 10:14:34Z) and the probe of standing-a1 (run at 10:15:59Z, scratch probe771_a1.txt, 39 lines:
+     ARMS 0, its rows banked for standing-a2 in data/b771_chain_half_nsm1_probe.json, 23 kernels, pairs unequal 0, sorry in code 15, the
+     remote reads 23 repositories PASS, 361 s; its bank data/b771_probe_standing-a1.txt untracked as b770's), the boundary record at
+     transcript line 499604 (10:22:22Z, the summary's text :499608), found by scratch tailfind770.py (10:23:28Z) and timed by btime770.py
+     (10:23:41Z); the banks' presence, the refusals bank absent; the count; the ferry, the author's answers, step-zero (40 lines), events
+     (329, two reads) and defects (110) read whole, with the plan, the progress note and the probe's capture; the restatement in ten plain
+     numbered lines, recorded as text at :499788 (10:24:28Z: lines 10, numbered 10, sub-lines 0, scratch rlines769.py at 10:24:38Z, its
+     planted controls AS WANTED). No write between the boundary and the restatement. chain771A107 ROWS 499806, WRITES LOST 0, 631
+     boundaries, one more than A106's 630 (10:24:52Z); harness771_107 3 of 3 AS WANTED (10:25:52Z), the harness 2.1.322 and the model
+     claude-opus-5-5; one process, no lean (10:27:33Z); scratch tl771_p.txt no flag read 0 over 163 shell calls since :498552
+     (10:27:47Z). That counter reads only whether the flag read stands in a command (scratch tl767.py :53), not whether it comes first:
+     scratch flagorder771.py (read-only, its planted controls AS WANTED, 10:28:36Z) over the 1,863 shell-call records since the delivery
+     at :483147 found two calls whose first python call is not the flag read, each recorded twice, the second record untimed: :494741
+     (07:46:14Z, no flag read, defect (m)) and :499114 (09:55:26Z, the flag read second, defect (p)).
+    (41) THE TOOL'S [CLOSE ; NEW]: THE PROBES OF standing-a1 AND standing-a2; ONE POSITIVE CONTROL PASSING, G-RULE-LONG-PHASE-SPLIT'S, ITS
+     FIGURES READ AGAINST A ROOT b770 NEVER WROTE; THE ACT MODULE'S OVERRIDE BEFORE THE LOCK; G-PP-SCOPE FAILING UNTIL THE RECORD. Each
+     part by `tools/standing/fold.py checks --part <part>` in the foreground through scratch cap767.py after a flag read of its own.
+     standing-a1 (flag 10:15:41Z, 400 s by the capture, the run 361 s; 39 lines, no line flagged): ARMS 0, its rows banked for standing-a2;
+     G-NO-SORRY-MAIN's first half 23 kernels, pairs unequal 0, sorry in code 15; G-AXIOM-CLAIM 0 claims; the remote reads 23
+     repositories, PASS. standing-a2 at relay e9731946 (flag 10:29:41Z; moved to the background by the harness at 600 s as at b769 and
+     b770, task bpt1x2pc2, no part killed and none sent again; exit 1, the part's exit where an arm fails live, 946 s by the capture, the
+     run 857 s; the capture, the task's output and data/b771_probe_standing-a2.txt counted 10:45:36Z, 152, 6 and 137 lines, no line
+     flagged; its stderr three SyntaxWarnings of an invalid escape, each printed three times): ARMS 78 ; LIVE PASSING 53 ; LIVE FAILING
+     25 ; NEGATIVE-CONTROL FAILURES 0 ; POSITIVE-CONTROL PASSES 1, G-RULE-LONG-PHASE-SPLIT, "POS PASSES -- DEFECTIVE"; the remote reads 22
+     repositories, PASS. The failing list against b770's bank of the part by name (scratch cmpa2_771.py, 10:55:13Z): b770's 24 each
+     failing here in the same order, and G-PP-SCOPE beside them: its predicate (checks.tpl :1393-:1397) wants FINDINGS and OPEN_TRAILS
+     changed on the papers' main since 9f0ebf1f, where b770's seven commits stood changed at b770's probe and this act writes its entry
+     and trail at the record (the capture's :43, changed 0), so the arm fails until the record, as its words say ("none before the
+     record"), and is no repair's. G-RULE-LONG-PHASE-SPLIT: b770's own probe read its plant failing (data/b770_probe_standing-a2.txt :33
+     and :123, the previous act's pre-run 322 s over 10 parts); here its line read the previous act's pre-run at 0 s over 0 parts. The
+     cause, read by the Grep and Read tools (10:46Z-10:49Z): the checks template's ra_sources (:286-:289) gives the arm its figures from
+     tools/standing/arms.py prev_longest (:64-:93), each of b770's ten part banks read against b770's root by tools/standing/act.py
+     root_named (:149-:157), which reads data/b770_act_root.json; b770 halted before its root and stands entered by route (ii), so that
+     bank is absent, every part bank was refused "not named by the root", and the arm's plant (500 s and one part, tools/rule_arms.py
+     :675) passed on one part against 0. b770's root route, begun before its halt, wrote its part 2 bank map at 01:21:11Z
+     (data/b770_root_banks_parts.json, committed at ec50aed9), naming each of the ten part banks with its sha256. Scratch plongest771.py
+     (read-only; its first run stopped in the arm's reading for want of the act's number, given; plongest771b.txt, 10:50:55Z): against
+     b770's root 0 of 10 read, longest 0 s, the plant PASS; against the root route's part 2 10 of 10 EQUAL, longest 410 s, the plant FAIL
+     AS WANTED; b769 against its own root, the control, 10 of 10, 322 s, the plant FAIL AS WANTED. The precedent read first: b758's
+     pre-run read a positive control passing and its seal refused after the lock on it (data/b758_events.txt (70)). The act module given
+     an override of the template's :288 (MARK 4115dec6ec1b, found once by scratch mark771.py, 10:53:08Z) by the Edit tool before any run
+     of it: where the previous act's root bank is absent, its part banks read against its root route's part 2 map, and where it stands,
+     the template's reading. tools/standing/controls.py's case (i), which reads the same figure, banked at b715 and b716 alone
+     (data/b715_standing_controls.txt, data/b716_standing_controls.txt), no bank of b768 to b771. The renders 7 of 7 (scratch
+     compile771.py, 10:53:58Z; the checks render 3,215 lines). The worklist's CHAIN given 5cdab8f8, 8d406827 and e9731946 with their
+     words from their subjects, its comment's times for steps 22 and 23 set from 09:24Z and 09:52Z to the step rows' 09:14:16Z and
+     09:50:52Z. Committed with this row before the next part runs the module; standing-a2 run again after the other parts, its plant read
+     there.
+    (42) THE SEAT'S [CLOSE ; REPEAT b770 events (137)]: THE PROBES OF standing-c, standing-b1, standing-b3 AND act AT deae3df4; ONE NEW
+     FAILURE IN THE ACT PART, G-ROWGEN-STEPZERO, ITS STEP-ZERO BANK NEVER WRITTEN; THE ROUTE RUN AT COMPONENT 4. After relay deae3df4 (step
+     27, 10:57:49Z), each part by `tools/standing/fold.py checks --part <part>` in the foreground through scratch cap767.py after a flag
+     read of its own, each capture and bank counted before it was read. standing-c (flag 10:58:15Z; moved to the background by the
+     harness at 600 s, task bas0d2krp, none killed or sent again; exit 0, 663 s by the capture, the run 598 s; 45 and 44 lines, no line
+     flagged): ARMS 5 ; LIVE PASSING 5 ; the four standing figures 1, 1, 0 and 0, each equal to b770's; G-CURRENTS-UNEDITED's 25
+     differing 0; G-PRIORBANK-UNCHANGED over 37,406 banks at 82f6484d, changed data/act_current.json and the refusal banks of b764 and
+     b765, as b770's part read; the tracked files written 68, each read uncovered by the (W) globs, as b769's and b770's probes of the part
+     read theirs (103 of 103, 114 of 114) where b770's pre-run read 0 of 144 (scratch uncov771.py, 11:09:51Z). standing-b1 (flag 11:10:02Z,
+     465 s, the run 425 s; 34 and 33 lines): ARMS 1, G-SHARED-ADDITIVE PASS PASS FAIL, no repository read, NOT READ, counted apart from a
+     pass. standing-b3 (flag 11:18:11Z, 560 s, the run 521 s; 38 and 37 lines): ARMS 1, G-ACTROOT-VERIFY PASS PASS FAIL, part B b659 to
+     b769 recomputed at commit, each AGREE, the boundary's two lines equal, the first half not recomputed at [K29]'s kind and
+     standing-b2a to standing-b2d not run; 37 repositories read and one from the run cache, at most one each, PASS, the slowest named by
+     its role. The act part (flag 11:28:05Z, 475 s, the run 435 s, exit 1; 64 and 63 lines): ARMS 31 ; LIVE PASSING 20 ; LIVE FAILING 11
+     ; NEGATIVE-CONTROL FAILURES 0 ; POSITIVE-CONTROL PASSES 0. Against b770's probe of the part by name (scratch cmpa2_771.py, 11:36:25Z):
+     b770's ten, G-R380-ENTERED read as this act's G-R381-ENTERED, in the same order, and G-ROWGEN-STEPZERO beside them: its predicate
+     (checks.tpl :900-:901) reads data/b771_rowgen_stepzero.txt's verdict line (:524), and no such bank stood; b769's and b770's step
+     zeros banked theirs by `fold.py record rowgen` (data/b770_stepzero.txt :65, data/b770_events.txt (28)), b771's step zero did not
+     (defect (q)). The route read before its run (record.tpl :217-:246): one bank written by put_txt, its two instruments run as
+     subprocesses, tools/rowgen/rowgen.py in its constellation mode reading and exiting (:280-:295; its writing paths, :45 and :299, the
+     generate and diff modes', not called) and tools/rowgen/diff_rowpin.py writing nothing. `fold.py record rowgen --act b771` (flag
+     11:38:08Z, scratch rowgen771_a.txt, 38 s, exit 0; 15 and 43 lines, no line flagged): CONSTELLATION EXIT 0 ; ROWGEN DIFF EXIT 0 ;
+     TABLES 19 ; RE-POINTED 8 (checked 153, present 153, STALE 0) at the papers' 9f0ebf1, b770's figures at 78685602;
+     data/b771_rowgen_stepzero.txt, its head naming STEPZERO, the time 11:38:46Z. b770's step-zero bank's seventeen routes read against
+     this act's (11:39:10Z): the others run at step zero or b770's own (its five held out, its removals, its names), none other missed.
+     The step-zero bank given a line in its order naming the route and this row by the Edit tool.
+    (43) THE HOST'S [CLOSE ; REPEAT b771 events (38)]: A NINETEENTH SUMMARY; THE RESTATEMENT STATED AND RECORDED IN NO RECORD, NOR THE
+     SEAT'S STATUS LINE AFTER THE BOUNDARY; THE ABSENCE ENTERED FIRST. After relay 47818b5d (step 28, 11:40:16Z), the second probe of
+     standing-a2 (flag 11:40:42Z) and the pre-lock print (flag 11:52:46Z, scratch prelock771a.txt, 18 lines, nothing written), the
+     boundary record at transcript line 500935 (11:52:47Z, the summary's text :500939), found by scratch tailfind770.py (11:53:16Z) and
+     timed by btime770.py (11:53:25Z); the banks' presence (11:53:50Z), the refusals bank and an amendments bank absent; the count
+     (11:53:59Z); the ferry, the author's answers, the misses, events (407, three reads) and defects (124) read whole, with the plan, the
+     progress note and the pre-lock capture, the step-zero bank (42 lines) as the host attached it at the boundary; the restatement in ten
+     plain numbered lines, the counter reading 0 records twice (11:54:55Z and 11:55:09Z, its planted controls AS WANTED); the finder found
+     neither the restatement's words nor the seat's status line written after the boundary, only the search's own command (11:55:09Z); the
+     control, the seat's texts from before the boundary, found at :500709 and :500874 with their copies after it at :500967 and :501003
+     (11:55:22Z). No write between the boundary and this row. After it: chain771A108 ROWS 501186, WRITES LOST 0, 632 boundaries, one
+     more than A107's 631 (11:55:49Z); harness771_108 3 of 3 AS WANTED (11:56:50Z), the harness 2.1.322 and the model claude-opus-5-5;
+     one process, no lean (11:58:46Z); scratch tl771_q.txt no flag read 0 over 212 shell calls since :499604, and scratch
+     flagorder771.py the flag read not the first python call 0 over the same 212 (11:58:46Z).
+    (44) THE SEAT'S [CLOSE ; REPEAT b770 events (137)]: THE SECOND PROBE OF standing-a2, AFTER THE OVERRIDE: G-RULE-LONG-PHASE-SPLIT'S
+     PLANT FAILING AS WANTED; THE PRE-LOCK PRINT; DEFECT (q)'S SEARCH GIVEN ITS CONTROL. standing-a2 at relay 47818b5d (flag 11:40:42Z;
+     moved to the background by the harness at 600 s, task b8kijn2hd, none killed or sent again; exit 1, 665 s by the capture, the run
+     586 s; the capture, the task's output and data/b771_probe_standing-a2.txt counted 11:51:58Z, 152, 6 and 137 lines, no line flagged):
+     ARMS 78 ; LIVE PASSING 53 ; LIVE FAILING 25 ; NEGATIVE-CONTROL FAILURES 0 ; POSITIVE-CONTROL PASSES 0; the failing list the first
+     probe's by name, in the same order (scratch cmpa2_771.py, 11:52:21Z); G-RULE-LONG-PHASE-SPLIT PASS PASS FAIL, its reading the
+     previous act's pre-run's longest phase 410 s over 10 parts, this act's 10 (scratch probe771_a2b.txt :33 and :126); the remote reads
+     PASS. The rule arms' reading of G-RULE-ROWGEN-REVIEW, an arm with no row of its own in the part's table, read FAIL at the first
+     probe, b771's bank missing (scratch probe771_a2.txt :17), and PASS at the second over 98 banks (probe771_a2b.txt :17): the first
+     probe had named defect (q)'s bank at 10:45Z, in a reading line the seat did not read then. THE PRE-LOCK PRINT, `tools/standing/
+     prelock.py print b771` (flag 11:52:46Z, scratch prelock771a.txt, 18 lines, exit 0, nothing written): arms read 116 ; failing here
+     36 ; failing at b770's pre-run 22 ; banks absent the four of standing-b2a to standing-b2d ; NEWLY FAILING 14, seven of standing-a2
+     (G-ARMS-DECLARED-EQ-RUN, G-LOCKGATE-EIGHT, G-NOTHING-RAN-AHEAD, G-PP-SCOPE, G-RULE-SCORES-BEFORE-SEAL, G-SEAL-VERIFIES,
+     G-SEALED-AFTER-COMPONENTS) and seven of the act part (G-CLOSING-DRY-STEP, G-DELETES-ONE-BRANCH, G-DRY-STEP-CLEAN, G-GUARD-HELD,
+     G-ROOTDRY-READY, G-ROWGEN-STEPZERO, G-WRITELIST-MIRROR-STATE), the act part's bank written before the route of (42). DEFECT (q)'S
+     SEARCH, its absence given a control (11:59:01Z): the same git grep over the defects banks of b760 to b770 with data/b770_stepzero.txt
+     beside them, the control file 2 lines, each defects bank 0.
+    (45) THE SEAT'S [CLOSE ; REPEAT b770 events (139)]: THE FOUR HELD PARTS CALLED, EACH NOT RUN BY THE CADENCE; THE ACT PART PROBED AGAIN
+     AFTER THE ROWGEN ROUTE; THE PRINT AGAIN, 13 NEWLY FAILING; THE CADENCE SHOWN; THE FACE'S DECLARED ARMS SET. After relay a2231e29 (step
+     29, 12:01:39Z), standing-b2a to standing-b2d each by `tools/standing/fold.py checks --part <part>` in the foreground after a flag read
+     of its own, one a message (12:02:32Z, 12:03:11Z, 12:03:36Z and 12:04:01Z, 18 s to 19 s each through scratch cap767.py; the captures
+     and banks counted, 3 and 9 lines each, no line flagged; standing-b2a's bank and capture read whole, the other three banks' foot read
+     equal by the Grep tool): each "NOT RUN IN THE MODE mid -- (R379)(8) [K29]", ARMS 0, DECLARED EQ RUN NOTRUN, 0 s, with its json and
+     its mid exercise json, untracked as b770's. The print again (flag 12:04:30Z, scratch prelock771b.txt, 18 lines): banks absent NONE ;
+     failing here 36 ; NEWLY FAILING 14. `tools/standing/cadence.py show b771` (flag 12:04:49Z, scratch cadence771b.txt, 32 lines, read
+     whole): THE KIND NO PAPER AND NO LEAN ((R379)(8) [K29], v1.38.29, the (W) list's 66 patterns naming no kernel's files and no path
+     under day1/, phase1.5/, phase2/ or internal/); prerun six parts RUN and standing-b2a to standing-b2d NOT RUN; prev standing-a1,
+     standing-a2 and act RUN, standing-c, standing-b1 and standing-b3 NOT RUN (the ferry's title carries no SITTING) and the four NOT RUN;
+     post-push six RUN and the four NOT RUN. The act part again, its bank having been written before the route of (42) (flag 12:05:10Z,
+     scratch probe771_act6.txt, 512 s, the run 472 s, exit 1; 64 and 63 lines, no line flagged): ARMS 31 ; LIVE PASSING 21 ; LIVE FAILING
+     10 ; NEGATIVE-CONTROL FAILURES 0 ; POSITIVE-CONTROL PASSES 0; G-ROWGEN-STEPZERO PASS PASS FAIL (:27); the failing list the first
+     probe's less G-ROWGEN-STEPZERO, in the same order (scratch cmpa2_771.py, 12:13:55Z), b770's ten by name. The print a third time
+     (12:13:55Z, scratch prelock771c.txt, 17 lines, read whole): arms read 116 ; failing here 35 ; failing at b770's pre-run 22 ; banks
+     absent NONE ; NEWLY FAILING 13, b770's twelve by name (data/b770_events.txt (139)) and G-PP-SCOPE. The grounds of b770's three
+     declared arms read again in b771's banks, each file counted first (12:14:41Z-12:17:00Z, no line flagged in any read): the probes of
+     standing-a1 :19, :20, :22 (its sorry hits by the Grep tool, 15 of 15 in SIDEExplicitFormula/C2Field/) and :23 and of standing-a2
+     :38, :66, :68, :73 and :127; tools/b649_checks.py :452-:454; tools/rule_arms.py :389 and :617; tools/no_sorry_main.py :1-:12;
+     checks.tpl :1784 and :1788 and G-PP-SCOPE's predicate at :1393-:1397; data/b757_defects.txt (q) at :30; the act module's G-PP-SCOPE
+     row at :1422; no data/b771_*cut* tracked or untracked by git ls-files and git status (12:14:55Z), data/b757_cut.txt the control.
+     tools/b771_face.py by three Edits: DECLARED G-AXIOM-CLAIM, G-RULE-RECUT-QUOTE, G-NO-SORRY-MAIN and G-PP-SCOPE, b770's three with
+     each line set to b771's state (no Lean, no build, no dispatch, the kernel's main at ffefddc6, b770's statements on push-b770-proof
+     at cc2f3ba8; no cut bank; this ferry's :5) and G-PP-SCOPE beside them, failing at the pre-run by this act's own order, its two files
+     written at the record alone; the [K10] line citing this ferry's Component 4 at :52, where the carry left b770's Component 5 at :122;
+     NEWLY the thirteen of the print; G-DELETES-ONE-BRANCH not declared, its command bank written by `record commands` before the lock;
+     b770's set kept beside as DECLARED_B770, DECLARED_LINES_B770 and NEWLY_B770, read by nothing. The face counted (494 lines, no line
+     flagged) and compiled with the renders, 7 of 7 (scratch compile771.py, 12:17:51Z); committed with this row before the face's run.
+    (46) THE TOOL'S [CLOSE ; NEW]: THE HANDOFF PAGE REFUSED AT ITS DRY, THE RULING CARRYING NO HOLDS LINE IN THE TOOL'S SHAPE; THE PAGE NOT
+     WRITTEN, ITS SENTENCES SET. After relay f277e313 (step 30, 12:18:39Z), b770's order after its declarations (data/b770_events.txt
+     (141)): `tools/standing/handoff.py dry` (flag 12:19:07Z, scratch handoff771_dry.txt, exit 2, 2 lines): "REFUSED, NOTHING WRITTEN:
+     the holds clause read 0 times in data/b771_ferry.txt, one wanted". The tool read by the Grep and Read tools, counted first
+     (12:19:21Z, 515 lines, its :374 flagged and not read): THE HOLDS IN FORCE quoted from the newest ferry bank at the relay's HEAD, its one
+     line opening "(n) THE DRAFT stands at" (:9-:10), the matcher HOLD (:65) and its reader holds() (:210-:222), refusing where the line
+     stands other than once (:220-:221); no argument names another ferry. THE POSITIVE CONTROL (git grep in count mode, 12:19:49Z): the
+     ferries of b760 to b770 one such line each, b771's none; (R381) gives its holds as (10), "THE HOLDS.", in a shape the matcher does not
+     take. N2 leaves tools/standing/ differing from b770's halt by (4)'s commits alone, so the matcher is changed by nothing, and no page
+     is written by any other hand: HANDOFF.md stands as b770's page (relay 53a0a2e6), written by nothing at this act, owed to the act
+     whose ferry carries the line, and named in the misses' second printing as item (10) beside item (9), N6 read beside N5
+     (data/b771_misses.txt, the Edit tool). What reads the page's commit, read first (12:19:49Z-12:22:02Z): the act module's _chain()
+     (:613-:615, through tools/standing/act.py chain_in_time(), the handoff placed where it is made), files_of at :786 and :2622 each
+     skipping an empty commit, the closing's line at :1829 printing "HANDOFF.md not written" where the commit is empty; no arm of
+     checks.tpl names it; the lock gate's handoff census is step zero's STOPPED count (tools/b771_lockgate.py :11-:13), not this page;
+     `tools/standing/toset.py b771` (12:21:52Z, scratch toset771_3.txt) reads HANDOFF_COMMIT among 123 constants still to set, where
+     every part's probe read WITHHELD 0, so no arm is withheld on it. Set by the Edit tool: the trail's standing-versions sentence
+     (tools/acts/b771.py :7165-:7169), which printed "at relay NOT SET" where the commit stood empty, now reading the page not written
+     and why (scratch trailfull771.py, 12:23:30Z: 59 lines, 11,726 characters, the sentence at its :30); regspec 12's shared banks
+     written by ruling from 4 to 3, HANDOFF.md named not written; the worklist's HANDOFF_COMMIT left '' with its comment naming the
+     refusal; the face's block file at :69 and its writers table at :192, one Edit a message with the (W) bank after each. The tools
+     compiled and the renders 7 of 7 (12:23:19Z).
+    (47) THE SEAT'S [CLOSE ; REPEAT b770 events (143)]: STEP 31 COMMITTED; THE FOUR STANDING FIGURES, THE GUARD'S DRY AND THE COMMAND BANK
+     BY THE RECORD'S ROUTES. Row (46), the misses, the module, the worklist, the block file and the (W) bank (12:24:57Z, 66 patterns, the
+     block file its source, sha256 05ea115894d60db7; counted, 253 and 112 lines, no line flagged), the named paths read by git status
+     (12:25:07Z, eight modified), committed: relay af62f978 (step 31, 12:25:22Z), its scan 8 of 8 AS WANTED, PLACES 132, every count 0,
+     its subject read back EQUAL. b770's order after the handoff (data/b770_events.txt (143)): `tools/standing/fold.py record figures
+     --act b771` (flag 12:25:57Z, scratch figures771.txt, 22 s, 12 lines; counted with its banks, 59 and 704 lines, no line flagged):
+     FIGURES AT b771: CORRESPONDENCE 1 ; README 1 ; PARTNERS 0 (ONE COPY 20 OF 20 TABLES) ; PINS 0, against b770's 1, 1, 0 and 0, each AT
+     OR BELOW; data/b771_standing_figures.txt and .json. `record guard` (flag 12:26:36Z, scratch guard771.txt, 36 s, 15 lines, counted
+     with its bank, read whole): THE GUARD HELD ; THE POST-ROOT PATH WRITES NONE OF THE PER-PART SECONDS BANKS ; THE PRE-RUN WRITES THEM
+     ALONE, the guard at the rendered checks tool's :3092 (data/b771_guard_dry.txt, 15 lines). `record commands` (flag 12:27:29Z, scratch
+     commands771.txt, 90 s, 2 lines; its banks counted 12:29:19Z, 1,040 and 7,781 lines, the json's :3097 and :3801 flagged and not read;
+     the text bank read at :1-:71): COMMANDS 966 ; G-EDIT-ROUTE OFFENCES 0 (SED IN ANY FORM AMONG THEM 0) ; b770 AFTER ITS POST-PUSH
+     SUITE 549 COMMANDS, OFFENCES 0 ; LOCAL lean OR lake COMMANDS 0 ; DISPATCHES 0 ; DETACHED RUNS 0 ; REDIRECTS 0 ; PIPES 0 ; ONE-LINE
+     PROGRAMS 24, each in the bank by its first line, each opening with the flag read ; MOVE OR DELETE COMMANDS 1, the untracked
+     read-first bank removed by its absolute path at 03:01:10Z (events (8)) ; BRANCH DELETES 0 OF 0 ; OUTBOUND REQUESTS 0;
+     data/b771_commands.txt and .json. The worklist's CHAIN given a2231e29 (step 29), f277e313 (step 30) and af62f978 (step 31) with
+     their words, by the Edit tool; committed with this row.
+    (48) THE HOST'S [CLOSE ; REPEAT b771 events (43)]: A TWENTIETH SUMMARY; THE RESTATEMENT STATED AND RECORDED IN NO RECORD, THE SEAT'S
+     STATUS LINE AFTER THE BOUNDARY RECORDED; THE ABSENCE ENTERED FIRST. After relay 7b86114d (step 32, 12:30:38Z: row (47) and the
+     record's three banks) and relay f3fa915d (step 33, 12:34:07Z: the face block file's ZERO fields, defects (a) to (q), 17 rows, NEW
+     7, REPEAT 10, the flag read's order of defect (p), the probes' moves to the background and Component 4 to row (47), four Edits each
+     in a message of its own with the (W) bank after it, 66 patterns; the face tool's dry before it, 12:33:24Z, nothing written, 95,603
+     characters, 355 lines, MISSING AFTER none), the boundary record at transcript line 502263 (12:34:24Z, the summary's text :502267),
+     found by scratch tailfind770.py (12:34:51Z) and timed by btime770.py (12:35:01Z); the banks' presence (12:35:12Z), the refusals
+     bank, an amendments bank and a preseal author-words bank absent; the count (12:35:19Z); the ferry, the author's answers, the misses
+     (16 lines), step-zero (42), events (511, three reads) and defects (126) read whole, with the plan (140 lines) and the progress note
+     (26, counted 12:35:50Z); the restatement in ten plain numbered lines, the counter reading 0 records (12:36:13Z, its planted controls
+     AS WANTED); the finder found the restatement's words only in the search's own command (:502474, 12:36:27Z), while the seat's status
+     line written after the boundary stands as a text record (:502387, :502402), and the control, the seat's text from before the
+     boundary, at :502068 and :502071 with its copy after it at :502291. No write between the boundary and this row. After it:
+     chain771A109 ROWS 502498, WRITES LOST 0, 633 boundaries, one more than A108's 632 (12:36:55Z); harness771_109 3 of 3 AS WANTED
+     (12:38:06Z), the harness 2.1.322 and the model claude-opus-5-5; one process, no lean (12:40:07Z); scratch tl771_r.txt no flag read 0
+     over 215 shell calls since :500935, and scratch flagorder771.py the flag read not the first python call 0 over the same 215
+     (12:40:18Z).
+    (49) THE SEAT'S [CLOSE ; REPEAT b770 events (145)]: STEPS 34 AND 35 COMMITTED; THE FACE BY ITS TOOL; THE GATE'S FIRST RUN NOT CLEAR, THE
+     SCORE ROUTES' DRY AND THE PREV-MODE DRIES NOT YET RUN, NO ARM MISS AND [U3] CLEAR; THE BAR CALL; THE SCORE ROUTES' DRY, N3 AND N5
+     REFUTED, EACH CAUSE SET BEFORE THE LOCK (DEFECTS (r) AND (s)). Row (48) committed: relay 7c6206fa (step 34, 12:41:29Z), its scan 8 of
+     8, PLACES 141, every count 0. The block file's Component 4 field given f3fa915d, row (48) and 7c6206fa by one Edit with the (W) bank
+     after it (12:42:17Z, scratch wlist771_58b.txt), and the worklist's CHAIN given 7b86114d, f3fa915d and 7c6206fa with their words
+     (counted 1,624 lines, the flags unmoved; 22 keys after ec50aed9 equal in order to git log at 12:42:38Z; 7 of 7 compiling); committed
+     relay c162a53e (step 35, 12:43:02Z), PLACES 144. `tools/b771_face.py --dry` (flag 12:43:25Z, scratch facedry771b.txt, 16 lines, read
+     whole): the (W) regeneration from the ruling's clauses and 0 amendment rows, the face lacking none, MISSING AFTER none; DRY: nothing
+     written, 95,851 characters, 355 lines. Written (flag 12:43:44Z, scratch facewrite771a.txt): data/b771_registration_2026-11-28.txt,
+     356 lines by the counter, no line flagged; read whole at :1-:356 before the gate: twenty summaries within it (events (7), (21), (30),
+     (36), (38), (40), (43) and (48)), the pre-face commits to c162a53e, the declared arms and the [K10] line as set, b770's refusals bank
+     read by kind (COMPOSER 1, PIPE 2, WLIST 1, its four rows read whole); its :83 citing (R381)(3), the step-zero clause, for the two files
+     N3 allows, set in the block file by one Edit with the (W) bank after it (12:44:42Z, scratch wlist771_79.txt) and the face written
+     again (flag 12:45:07Z, scratch facewrite771b.txt, 355 lines). `tools/standing/fold.py reg_gate --act b771` (flag 12:45:29Z, scratch
+     gate771a.txt, 108 s, exit 1, 210 lines; counted with data/b771_reg_gate.txt and data/b771_closing_dry.txt, 209 and 1,025 lines, a
+     drive path near the folder's name at the capture's and the gate bank's :34 and the closing dry's :1 and :219, the [Q] word at the
+     closing dry's :1002, none read; the capture read at :1-:33 and :35-:210): THE INDEX-QUERY GATE PASS, marks 0; the fixtures True;
+     thresholds 0, FLOOR MISSES 0; multi-arm 0, ARM MISSES 0; arm+repo-state paragraphs 3, UNDECLARED 0; THE DRY-RUN STEP CLEAN, the
+     entry's needles 43 of 43 and the trail's 25 of 25, the Defects and Resolved lines equal to the bank, 17 lettered; THE CLOSING DRY-RUN
+     STEP CLEAN, the counter CLAIM 0, CLOSE 65, REPEAT 48 OF 65, the last event (48); REPORT DRY CLEAN; THE PRE-LOCK COMPARISON NOT CLEAR:
+     arms read 116, failing 35, failing at b770's pre-run 22, banks absent NONE, NEWLY FAILING 13, each on the face; the score routes' dry
+     ABSENT; THE PREV-MODE DRY NOT CLEAR, standing-a1, standing-a2, standing-c, standing-b1, standing-b3 and act not run, standing-b2a to
+     standing-b2d held at the act's kind by [K29]; the tags 65 rows; [U3] CLEAR, refusals 0; GATE VERDICT : NOT CLEAR, as b770's first run
+     read (data/b770_events.txt (145)). [K5]'s bar call, `tools/standing/needle.py b771 bar` over the face (flag 12:47:55Z, scratch
+     needle771_bar1.txt, 5 lines, read whole): threshold paragraphs 0 ; multi-arm paragraphs 0 ; FLOOR MISSES 0 ; ARM MISSES 0, appended
+     to data/b771_needle_calls.txt (91 lines). `tools/standing/fold.py record scores dry --act b771` (flag 12:48:17Z, scratch
+     scoresdry771a.txt, 284 s, exit 0, 9 lines; the capture and data/b771_scores_dry.txt counted 12:53:10Z, 9 and 16 lines, the bank's :8
+     and :10 a drive path near the papers' repository's name, read through scratch safeline768.py at 12:53:53Z): N1 HELD ; N2 HELD ; N3
+     REFUTED ; N4 PENDING ; N5 REFUTED ; S1 to S3 PENDING. N3 REFUTED on its noun list alone (tools/acts/b771.py record 20, :4059-:4061): the
+     entry not naming the papers' push capture, whose cites moved to rows (25) and (26) at row (35); every other clause True, (c) and (d)
+     waiting on the trail's landing (defect (r)); the list given data/b771_events.txt in the capture's place by the Edit tool, the module
+     8,952 lines, its flags at 1610, 1753, 1794, 4099, 4559, 4707, 6921 and 6925 and the [Q] word at 1830, 7 of 7 compiling (12:56:26Z).
+     N5 REFUTED on the sealed tools not agreeing before the seal, by design as at b769's and b770's dries, and on the relay's files beyond
+     the face's (W) list, data/b764_hook_refusals.txt and data/b765_hook_refusals.txt, modified in the working tree before this act and
+     read by tools/standing/fold/record.tpl :2583 and :2586 against the face's globs, which b770's face named in a row of its (W) table
+     (:329) and b771's block file left out (defect (s)); the row given back by one Edit with the (W) bank after it (12:56:46Z, scratch
+     wlist771_w1.txt, the bank 114 lines naming both at :58 and :59). N4 PENDING before the lock, N1 and N2 HELD. Defects (r) and (s)
+     entered; the block file's defects line and floors sentence given them and its Component 4 field c162a53e and this row, three Edits
+     each in a message of its own with the (W) bank after it (12:57:45Z, 12:58:00Z, 12:58:16Z); the worklist's CHAIN given c162a53e, a
+     first Edit missing its anchor on a space an earlier Edit had dropped, the space restored (counted 1,625 lines, the flags unmoved; 7
+     of 7 compiling, 12:58:53Z); that command's last call named a scratch reader that does not stand, the interpreter printing a path under
+     the home folder into the seat's context (defect (t)); the CHAIN's 23 keys after ec50aed9 read equal in order to git log (12:59:05Z).
+     Committed with this row before the face, the gate and the dry run again.
+    (50) THE SEAT'S [CLOSE ; REPEAT b770 events (159) AND (162)]: STEP 36 COMMITTED; THE FACE AGAIN; THE SCORE ROUTES' DRY AGAIN, N3 PENDING
+     AND N5 REFUTED ON THE SEALED TOOLS ALONE; THE SIX PREV-MODE PARTS EACH SOURCES OK, standing-c BY [K28]'S PAIR; THE PRINT CLEAR. The
+     add of nine paths (13:00:01Z) and the commit, each after a flag read: relay 7b64a4a9 (step 36, 13:00:16Z), row (49), defects (r) to
+     (t), the module's noun list, the block file, the (W) bank, the worklist, the needle bank, the step rows and the scan bank, its scan
+     8 of 8 AS WANTED, PLACES 153, every count 0, its subject read back EQUAL; the face, the gate bank, the closing dry and the score
+     routes' dry bank left untracked. The face by its tool (flag 13:00:41Z, scratch facewrite771c.txt, 16 lines, counted, no line
+     flagged): the face lacking none, the (W) regeneration owing no composer row, MISSING AFTER none; written, 96,589 characters, 357
+     lines by the counter, no line flagged. `tools/standing/fold.py record scores dry --act b771` (flag 13:00:59Z, scratch
+     scoresdry771b.txt, 144 s, exit 0, 9 lines; counted 13:03:31Z with the bank, 16 lines, its :8 and :10 flagged as at row (49); the
+     bank's foot read at :15 and its :10 through scratch safeline768.py, 13:03:43Z): N1 HELD ; N2 HELD ; N3 PENDING ; N4 PENDING ; N5
+     REFUTED ; S1 to S3 PENDING. N3 waits on the trail's landing alone; N5 REFUTED on the sealed tools not agreeing alone, before the seal
+     by design as at b769's and b770's dries, its every other clause NONE or True, the relay's files beyond the face's (W) list NONE. The
+     prev-mode dries at 7b64a4a9 by `tools/standing/prevdry.py run <part>` in b770's form (data/b770_events.txt (159) and (162)), each in
+     the foreground after a flag read of its own (each GO), one a message, captured by scratch cap767.py with its part as marker, each
+     capture and bank counted in the message after it (no line flagged) and read whole: act (flag 13:04:09Z, 319 s by the capture):
+     SOURCES OK (318.0 s), sources 259, the module's blob 334bedfc (data/b771_prevdry_act.json, 13:09:28Z); standing-a1 (flag 13:09:49Z,
+     375 s): SOURCES OK (374.5 s, 13:16:05Z); standing-a2 (flag 13:16:26Z, 546 s): SOURCES OK (545.6 s, 13:25:33Z); standing-c (flag
+     13:25:54Z, GO, free memory 5,018 MB) moved to the background by the harness at its 600 s limit (task b7zx9nvxb) and not sent again;
+     scratch memwatch770.py in the foreground beside it (counted, 58 lines, and read whole first; 13:36:34Z-13:41:34Z, 21 readings, each
+     at or above the hold, the low 4,246 MB, C: 23,147 to 23,148 MB) until its capture closed; its notice: completed, exit 0, 934 s by the
+     capture. THE FIRST SEND ENDED AT THE 590 s GUARD (13:35:45Z), THE SECOND SEND UNDER 900 s, THE PAIR ONE EVENT, NO DEFECT ([K28]):
+     SOURCES OK (343.2 s), sources 260 (data/b771_prevdry_standing-c.json, 26 lines, its first_send and second_send recorded, 13:41:28Z);
+     the output, the capture and the bank counted (13:41:42Z, 6, 4 and 26 lines, no line flagged) and read whole. standing-b1 (flag
+     13:41:58Z, GO, 439 s): SOURCES OK (438.1 s, 13:49:18Z). standing-b3 (flag 13:49:37Z, GO, 519 s): SOURCES OK (518.4 s, 13:58:16Z).
+     `tools/standing/prevdry.py print` (flag 13:58:36Z, scratch prevdry771_print.txt, 13 lines, counted, no line flagged, read whole):
+     THE PREV-MODE DRY : CLEAR (parts 10 ; not clear NONE ; held at the act's kind standing-b2a to standing-b2d), the six parts SOURCES
+     OK on the act module at 334bedfc. b770's step 82 (relay 0647a607, git show --stat, 13:59:02Z) committed its six prev-mode banks with
+     its score routes' dry bank; the six banks and this act's score routes' dry bank committed with this row in that form, under the (W)
+     bank's relay/data/b771_*, before the face, the bar call and the gate's second run.
+    (51) THE SEAT'S [CLOSE ; REPEAT b770 events (166)]: STEPS 37 AND 38 COMMITTED; THE GATE'S SECOND RUN CLEAR OVER THE FACE AS COMMITTED;
+     THE GATE BANKS NOT SATISFIABLE ON THE FACE'S COUNT PREDICTIONS, SET (DEFECT (u)). The add of thirteen paths (14:00:40Z) and the
+     commit, each after a flag read: relay 44abce8e (step 37, 14:00:57Z), row (50), the six prev-mode banks, the score routes' dry bank,
+     the block file, the (W) bank, the worklist, the step rows and the scan bank, its scan 8 of 8 AS WANTED, PLACES 155, every count 0,
+     its subject read back EQUAL. The block file's Component 4 field given 44abce8e by one Edit with the (W) bank after it (14:01:36Z,
+     scratch wlist771_58e.txt); the worklist's CHAIN given ('prevdry_banks', '44abce8e') and its words by two Edits (counted 1,627
+     lines, the flags unmoved; 25 keys after ec50aed9 equal in order to git log; 7 of 7 compiling, 14:01:55Z), the key read once in
+     b771's CHAIN_WORDS, its other hit a carried dict ending at b770's 'gate'; a space the Edit tool had dropped from a comment at :879
+     given back (14:02:30Z). The face by its tool (flags 14:02:30Z and 14:02:47Z, scratch facedry771c.txt and facewrite771d.txt, 16
+     lines each, read): the face lacking none, no (W) row owed, MISSING AFTER none; DRY 96,905 characters, 356 lines; written, 357 lines
+     by the counter, no line flagged. The bar call (flag 14:02:47Z, scratch needle771_bar2.txt, 5 lines, counted with the needle bank, 95
+     lines, no line flagged, read whole): threshold paragraphs 0 ; multi-arm paragraphs 0 ; FLOOR MISSES 0 ; ARM MISSES 0. The add of
+     seven, the face among them (14:03:15Z), and the commit, each after a flag read: relay 259f7f7e (step 38, 14:03:30Z), the face, the
+     needle bank, the block file, the (W) bank, the worklist, the step rows and the scan bank, its scan 8 of 8 AS WANTED, PLACES 157,
+     every count 0, its subject read back EQUAL; the gate bank, the closing dry and the probe banks left untracked. The gate's second run
+     over the face as committed (flag 14:03:55Z, scratch gate771b.txt, 77 s, exit 0, 215 lines; counted with the gate bank and the
+     closing dry: the capture's and the gate bank's :34, 214 lines, a drive path near the folder's name, the closing dry 1,117 lines, :1
+     and :219 so and :1094 carrying the [Q] word, none read; the capture read at :1-:33 and :35-:215): THE INDEX-QUERY GATE PASS, marks
+     0; thresholds 0, FLOOR MISSES 0; multi-arm 0, ARM MISSES 0; arm+repo-state paragraphs 3, UNDECLARED 0; THE DRY-RUN STEP CLEAN, the
+     entry's needles 43 of 43 and the trail's 25 of 25, the trail's Defects line 20 lettered, CLAIM 0, CLOSE 20, the seat's 20, and its
+     Resolved line, each equal to the bank; THE CLOSING DRY-RUN STEP CLEAN, the counter CLAIM 0, CLOSE 70, REPEAT 52 OF 70, DEFECTS 20,
+     EVENTS 50, the last event (50); REPORT DRY CLEAN; THE PRE-LOCK COMPARISON: arms read 116, failing 35, failing at b770's pre-run 22,
+     banks absent NONE, NEWLY FAILING 13, each ON THE FACE; the score routes' dry form STANDS; THE PREV-MODE DRY CLEAR, parts 10; the
+     tags 70 rows; [U3] CLEAR, refusals 0; GATE VERDICT : CLEAR. `tools/standing/fold.py record gatebanks --act b771` (flag 14:05:39Z,
+     scratch gatebanks771a.txt, 140 s, exit 0, 11 lines, counted, no line flagged, read whole): banned_terms CLEAN; ARTIFACT-COUNT
+     PREDICTIONS FOUND : 7; NOT SATISFIABLE, 1 contradictory clause, DO NOT SEAL; the census NONE; the faces' census TOTAL MISSING 0; the
+     pins REPOS HARD-FAILING 0; four banks stamped with the face's sha256 1f72a961a8ec5d25. data/b771_regspec_run.txt (110 lines) read at
+     :25-:54 and data/audit_b771_reg_satisfiable.txt (380 lines, its :349 carrying the [Q] word) at :350-:380, each counted first
+     (14:08:29Z); b770's way read (data/b770_events.txt (166) and (168), data/b770_defects.txt (e') :353-:378, counted, 458 lines); scratch
+     preds770.py (24 lines, counted, read whole) carried as scratch preds771.py by the Write tool, the paths alone changed; the counter's
+     word lists read (tools/b300_regspec.py :38-:67, counted, 159 lines): a numeral beside an artifact noun, a line in the ceiling form
+     not counted, that form not used. The seven set (defect (u)); the module's entry heading among them, so the prev-mode dry is run again
+     on the module's new blob before the face, the gate and the gate banks again; committed with this row and defect (u) first.
+    (52) THE SEAT'S [CLOSE ; REPEAT b771 events (50)]: STEP 39 COMMITTED; THE FACE AGAIN, ITS PREDICTIONS 0; THE SIX PREV-MODE PARTS AGAIN ON
+     THE MODULE'S NEW BLOB, EACH SOURCES OK, standing-a2 AND standing-c BY [K28]'S PAIR; THE PRINT CLEAR. Row (51), defect (u) and the
+     block file's defects line, floors sentence and Component 4 field given them, three Edits each in a message of its own with the (W)
+     bank after it and the predictions reader after each (14:13:52Z, 14:14:14Z, 14:14:37Z; the block file 0 each time); the worklist's
+     CHAIN given ('face_chain', '259f7f7e') and its words (counted 1,628 lines, the flags unmoved; 7 of 7 compiling; the log after
+     7b64a4a9 read, 14:15:02Z); the command banks found modified, written at 14:07:22Z inside the gate banks' run (commands read 1,077,
+     offending 0; git diff --stat 1,003 lines added, 4 taken out; last committed at 7b86114d), committed in their place. The add of ten
+     (14:15:47Z) and the commit, each after a flag read: relay 7718b243 (step 39, 14:16:05Z), row (51), defect (u), the module, the block
+     file, the (W) bank, the worklist, the command banks, the step rows and the scan bank, its scan 8 of 8 AS WANTED, PLACES 166, every
+     count 0, its subject read back EQUAL. The face by its tool (flag 14:16:37Z, scratch facewrite771e.txt, 16 lines, read at :11-:16):
+     the face lacking none, MISSING AFTER none; written, 97,276 characters; scratch preds771.py after it (preds771f.txt, 5 lines, read
+     whole): the planted sentence 2, AS WANTED; the block file 0; the face 0; PREDICTIONS OVER THE TWO FILES 0. The prev-mode dries at
+     7718b243 in row (50)'s form, each after a flag read of its own (each GO), one a message, each capture and bank counted in the
+     message after it (no line flagged) and read whole: act (flag 14:16:52Z, 313 s): SOURCES OK (312.6 s), sources 259, the module's blob
+     a100b7ce (14:22:05Z); standing-a1 (flag 14:22:25Z, 375 s): SOURCES OK (374.3 s, 14:28:41Z); standing-a2 (flag 14:29:01Z, GO, free
+     memory 5,087 MB) moved to the background by the harness at its 600 s limit (task bf0wzj2x9), not sent again, scratch memwatch770.py
+     in the foreground beside it in two calls (14:39:10Z-14:48:25Z, 38 readings, the first call's budget spent, its exit 1 by design;
+     then 14:48:34Z-14:48:49Z, 2 readings; each at or above the hold, the low 4,433 MB), its notice completed, exit 0, 1,182 s by the
+     capture: THE FIRST SEND ENDED AT THE 590 s GUARD (14:38:51Z), THE SECOND SEND UNDER 900 s, THE PAIR ONE EVENT, NO DEFECT ([K28]):
+     SOURCES OK (590.8 s, 14:48:43Z; data/b771_prevdry_standing-a2.json, 26 lines, its first_send and second_send recorded), where its
+     run at row (50) closed in 545.6 s in one send; standing-c (flag 14:49:12Z, GO, free memory 4,913 MB) moved to the background at 600 s
+     (task b87a2ozam), not sent again, the watch beside it (14:59:20Z-15:05:20Z, 25 readings, each at or above the hold, the low 4,379
+     MB), its notice completed, exit 0, 964 s: THE FIRST SEND ENDED AT THE 590 s GUARD (14:59:02Z), THE SECOND SEND UNDER 900 s, THE
+     PAIR ONE EVENT, NO DEFECT ([K28]): SOURCES OK (373.3 s, 15:05:16Z), sources 260; standing-b1 (flag 15:05:42Z, 453 s): SOURCES OK
+     (452.1 s, 15:13:15Z); standing-b3 (flag 15:13:34Z, 527 s): SOURCES OK (526.5 s, 15:22:22Z). `tools/standing/prevdry.py print` (flag
+     15:22:30Z, scratch prevdry771_print2.txt, 13 lines, counted, no line flagged, read whole): THE PREV-MODE DRY : CLEAR (parts 10 ;
+     not clear NONE ; held at the act's kind standing-b2a to standing-b2d), the six parts SOURCES OK on the act module at a100b7ce. The
+     six banks committed with this row before the face, the bar call, the gate's third run and the gate banks again.
+    THE HEAD LINE: relay: the remote`s main 82f6484d is read back by no push capture of the act (0 captures of the repository)
+    THE HEAD LINE: PLACE-papers: the remote`s main 9f0ebf1 is read back by no push capture of the act (0 captures of the repository)
+    ### EVENTS 52 ; THE HEAD LINE`S 2
+
+### THE COMMITS, THE CENSUSES.
+    pre-push : ### NOT FOUND
+    pre-push : ### NOT FOUND
+    post-push : ### NOT FOUND
+    post-push : ### NOT FOUND
+      relay                            main ef45740d1c4c ; remote 82f6484dc822 ; ### DIFFER
+      PLACE-papers                     main 9f0ebf1f30e2 ; remote 9f0ebf1f30e2 ; AGREE
+      SIDE-global-section              main 504e146bc038 ; remote 504e146bc038 ; AGREE
+      SIDE-explicit-formula            main ffefddc61b05 ; remote ffefddc61b05 ; AGREE
+      SIDE-faces-join                  main 11a472b90553 ; remote 11a472b90553 ; AGREE
+      SIDE-kernel                      main f8534ef26322 ; remote f8534ef26322 ; AGREE
+      SIDE-lv-conservation             main 305a87c9e09c ; remote 305a87c9e09c ; AGREE
+      SIDE-effects                     main db0575c6a0cd ; remote db0575c6a0cd ; AGREE
+      SIDE-silence-principle           main e7ee890ed1f9 ; remote e7ee890ed1f9 ; AGREE
+      SIDE-omega-b                     main f44b98a18ab0 ; remote f44b98a18ab0 ; AGREE
+      SIDE-cosmo                       main a1847d66f35e ; remote a1847d66f35e ; AGREE
+      SIDE-trivium                     main 18a351a13b3b ; remote 18a351a13b3b ; AGREE
+      SIDE-residual-bridge             main 0936c87202ff ; remote 0936c87202ff ; AGREE
+      SIDE-yang-mills-formation        main 1bfc716b6c55 ; remote 1bfc716b6c55 ; AGREE
+      SIDE-substrate-cluster           main d6aaac346edf ; remote d6aaac346edf ; AGREE
+      SIDE-constants                   main 545dde2671c2 ; remote 545dde2671c2 ; AGREE
+      SIDE-simplicity                  main 967f747c4365 ; remote 967f747c4365 ; AGREE
+      SIDE-bsd-formation-transfer      main 1eb78bad0659 ; remote 1eb78bad0659 ; AGREE
+      SIDE-bsd-multiplicity            main d77ce309e6bd ; remote d77ce309e6bd ; AGREE
+      SIDE-t7-topology-cmb             main 936cd65de384 ; remote 936cd65de384 ; AGREE
+      SIDE-local-cosmic-interface      main 4a7e75f12138 ; remote 4a7e75f12138 ; AGREE
+      SIDE-quaternionic-dark-sector    main ec4557b7b77f ; remote ec4557b7b77f ; AGREE
+      SIDE-spinor                      main 25c76d8ea207 ; remote 25c76d8ea207 ; AGREE
+      SIDE-bijection                   main 909836d01b5d ; remote 909836d01b5d ; AGREE
+      SIDE-class-coupling              main 406e05f39d55 ; remote 406e05f39d55 ; AGREE
+      SIDE-coupling                    main cbe66d9c9438 ; remote cbe66d9c9438 ; AGREE
+      SIDE-formation-arithmetic        main cd64a5c280bc ; remote cd64a5c280bc ; AGREE
+      SIDE-meta                        main a80bc3a59851 ; remote a80bc3a59851 ; AGREE
+      SIDE-orchestrator                main 5d0a34109fd0 ; remote 5d0a34109fd0 ; AGREE
+      SIDE-structural-error-correction main 5eabc6cf2c7e ; remote 5eabc6cf2c7e ; AGREE
+      SIDE-carrier-spec                main dd54a6163c17 ; remote dd54a6163c17 ; AGREE
+      SIDE-grh-transfer                main 6e149db34ab5 ; remote 6e149db34ab5 ; AGREE
+      SIDE-window                      main b9055074f965 ; remote b9055074f965 ; AGREE
+      SIDE-class-number-anomaly        main 68df58d440be ; remote 68df58d440be ; AGREE
+      SIDE-li-map                      main 9e02bc0010f1 ; remote 9e02bc0010f1 ; AGREE
+      SIDE-rcurve                      main 0bcb6c1d7076 ; remote 0bcb6c1d7076 ; AGREE
+      SIDE-archimedean                 main b71ffb8aa3fd ; remote b71ffb8aa3fd ; AGREE
+      SIDE-interfaces                  main d7a6c64e55ff ; remote d7a6c64e55ff ; AGREE
+      SIDE-explicit-formula            v0.37 peeled 38e273477257 ; at the remote 38e273477257 (annotated, peeled) ; main ffefddc61b05 ; AGREE
+      SIDE-explicit-formula            v0.36 peeled dfadc8cb6b36 ; at the remote dfadc8cb6b36 (annotated, peeled) ; main ffefddc61b05 ; AGREE
+      SIDE-explicit-formula            v0.35 peeled d4e046adbb84 ; at the remote d4e046adbb84 (annotated, peeled) ; main ffefddc61b05 ; AGREE
+      SIDE-explicit-formula            v0.34.1 peeled e5fcda7b08f1 ; at the remote e5fcda7b08f1 (annotated, peeled) ; main ffefddc61b05 ; AGREE
+      SIDE-explicit-formula            v0.34 peeled 8fbc27bef051 ; at the remote 8fbc27bef051 (annotated, peeled) ; main ffefddc61b05 ; AGREE
+      SIDE-explicit-formula            v0.17 peeled 5a1630b8292b ; at the remote 5a1630b8292b (annotated, peeled) ; main ffefddc61b05 ; AGREE
+      SIDE-explicit-formula            v0.2 peeled 5c72cad24303 ; at the remote 5c72cad24303 (annotated, peeled) ; main ffefddc61b05 ; AGREE
+      SIDE-explicit-formula            v0.1 peeled baed4df861da ; at the remote baed4df861da (annotated, peeled) ; main ffefddc61b05 ; AGREE
+      SIDE-substrate-cluster           v0.4.1 peeled 0c98a9a23cdb ; at the remote 0c98a9a23cdb (annotated, peeled) ; main d6aaac346edf ; AGREE
+      SIDE-substrate-cluster           v0.4 peeled 06b61c3afe80 ; at the remote 06b61c3afe80 (lightweight, its own line) ; main d6aaac346edf ; AGREE
+      SIDE-simplicity                  v0.1.2 peeled 967f747c4365 ; at the remote 967f747c4365 (annotated, peeled) ; main 967f747c4365 ; AGREE
+      SIDE-simplicity                  v0.1.1 peeled 53df27fb6dcc ; at the remote 53df27fb6dcc (annotated, peeled) ; main 967f747c4365 ; AGREE
+      SIDE-simplicity                  v0.1.0 peeled 54ba4f38b729 ; at the remote 54ba4f38b729 (annotated, peeled) ; main 967f747c4365 ; AGREE
+      SIDE-interfaces                  v0.2.1 peeled c8bd217af5ff ; at the remote c8bd217af5ff (annotated, peeled) ; main d7a6c64e55ff ; AGREE
+      SIDE-interfaces                  v0.2 peeled 172879629642 ; at the remote 172879629642 (annotated, peeled) ; main d7a6c64e55ff ; AGREE
+      SIDE-archimedean                 v0.1.1 peeled fcecc454077c ; at the remote fcecc454077c (annotated, peeled) ; main b71ffb8aa3fd ; AGREE
+      SIDE-archimedean                 v0.1.0 peeled 8019d9dfee87 ; at the remote 8019d9dfee87 (annotated, peeled) ; main b71ffb8aa3fd ; AGREE
+      SIDE-rcurve                      v0.1.1 peeled 54c9040709cf ; at the remote 54c9040709cf (annotated, peeled) ; main 0bcb6c1d7076 ; AGREE
+      SIDE-rcurve                      v0.1.0 peeled d5f33b44ef7b ; at the remote d5f33b44ef7b (annotated, peeled) ; main 0bcb6c1d7076 ; AGREE
+      SIDE-li-map                      v0.1.1 peeled 9e02bc0010f1 ; at the remote 9e02bc0010f1 (annotated, peeled) ; main 9e02bc0010f1 ; AGREE
+      SIDE-spinor                      v0.1.2 peeled 7e570eeddb57 ; at the remote 7e570eeddb57 (annotated, peeled) ; main 25c76d8ea207 ; AGREE
+      SIDE-class-number-anomaly        v0.2.1 peeled 68df58d440be ; at the remote 68df58d440be (annotated, peeled) ; main 68df58d440be ; AGREE
+      SIDE-window                      v0.5.2 peeled b9055074f965 ; at the remote b9055074f965 (annotated, peeled) ; main b9055074f965 ; AGREE
+      SIDE-trivium                     v0.1.2 peeled 6ede9af61387 ; at the remote 6ede9af61387 (annotated, peeled) ; main 18a351a13b3b ; AGREE
+      SIDE-silence-principle           v0.2.2 peeled 716b686ea846 ; at the remote 716b686ea846 (annotated, peeled) ; main e7ee890ed1f9 ; AGREE
+      SIDE-bijection                   v0.2.1 peeled b800504350f0 ; at the remote b800504350f0 (annotated, peeled) ; main 909836d01b5d ; AGREE
+      SIDE-grh-transfer                v0.5.1 peeled 6e149db34ab5 ; at the remote 6e149db34ab5 (annotated, peeled) ; main 6e149db34ab5 ; AGREE
+      SIDE-cosmo                       v0.3.1 peeled ca04c8cf467a ; at the remote ca04c8cf467a (annotated, peeled) ; main a1847d66f35e ; AGREE
+      SIDE-effects                     v0.1.1 peeled 78bbcff533b7 ; at the remote 78bbcff533b7 (annotated, peeled) ; main db0575c6a0cd ; AGREE
+      SIDE-carrier-spec                v0.4.2 peeled dd54a6163c17 ; at the remote dd54a6163c17 (annotated, peeled) ; main dd54a6163c17 ; AGREE
+      SIDE-structural-error-correction v0.2.3 peeled 5476ef356920 ; at the remote 5476ef356920 (annotated, peeled) ; main 5eabc6cf2c7e ; AGREE
+      SIDE-lv-conservation             v0.14.0 peeled cb0aea56354a ; at the remote cb0aea56354a (annotated, peeled) ; main 305a87c9e09c ; AGREE
+      SIDE-lv-conservation             v0.13.0 peeled 8e3bc76cbb32 ; at the remote 8e3bc76cbb32 (annotated, peeled) ; main 305a87c9e09c ; AGREE
+      SIDE-lv-conservation             v0.10.0 peeled 93c27ec2cb9b ; at the remote 93c27ec2cb9b (annotated, peeled) ; main 305a87c9e09c ; AGREE
+      SIDE-global-section              v0.3.0 peeled 504e146bc038 ; at the remote 504e146bc038 (annotated, peeled) ; main 504e146bc038 ; AGREE
+      SIDE-kernel                      v1.8 peeled 70aba3cd7392 ; at the remote 70aba3cd7392 (annotated, peeled) ; main f8534ef26322 ; AGREE
+      port-b707                        local cb0aea56354a ; remote cb0aea56354a ; AGREE (the forward-port`s branch, KEPT under (R381)(12): b712`s tip cb0aea56, no commit this act, tagged v0.14.0)
+      recut-b712-silence               local absent ; remote 0aeca8341ae4 ; ### DIFFER (the re-cut, merged into main at a86c9429 by b714, its second parent 0aeca834, on main True; deleted at b770`s step zero, (R380)(9))
+      SIDE-faces-join                  tags local ['v0.1.0'] ; at the remote ['refs/tags/v0.1.0', 'refs/tags/v0.1.0^{}'] ; v0.1.0 peeled 11a472b90553 ; AGREE (the join`s tag, b712`s, unmoved)
+      sorry-quarantine-SIDE-kernel     local a28f62f1f5f8 ; remote a28f62f1f5f8 ; AGREE (the quarantine and its legacy map)
+      sorry-quarantine-SIDE-lv-conserv local 011121e5d446 ; remote 011121e5d446 ; AGREE (the quarantine and its legacy map)
+      detection-region-b559            local 8faf7ded8754 ; remote 8faf7ded8754 ; AGREE (kept)
+      li-weil-b561                     local 2df46d79bd59 ; remote 2df46d79bd59 ; AGREE (kept)
+      grh-weil-b562                    local de1f175ec026 ; remote de1f175ec026 ; AGREE (kept)
+      li-weil-b563                     local 1e4a00792008 ; remote 1e4a00792008 ; AGREE (kept)
+      grh-weil-b564                    local 6ec71b302998 ; remote 6ec71b302998 ; AGREE (kept)
+      vendor-bulka-backport-b566       local 76c1f11eff5b ; remote 76c1f11eff5b ; AGREE (kept)
+      vendor-bulka-forward-b566        local e5a5a8347af1 ; remote e5a5a8347af1 ; AGREE (kept)
+      residue-discharge-b567           local fee07817fd27 ; remote fee07817fd27 ; AGREE (kept)
+      grh-weil-b567                    local 6baed63ae664 ; remote 6baed63ae664 ; AGREE (kept)
+      grh-weil-b569                    local 19b7d1e48a40 ; remote 19b7d1e48a40 ; AGREE (kept)
+      grh-weil-b569-held               local 0fdbe6545659 ; remote 0fdbe6545659 ; AGREE (kept)
+      grh-weil-b570                    local 141e844b7445 ; remote 141e844b7445 ; AGREE (kept)
+      grh-weil-b571                    local ac157c1d0024 ; remote ac157c1d0024 ; AGREE (kept)
+      grh-weil-b572                    local 4dce7b97eb29 ; remote 4dce7b97eb29 ; AGREE (kept)
+      grh-weil-b573                    local 21c8c522bfc8 ; remote 21c8c522bfc8 ; AGREE (kept)
+      epstein-b590                     local c404e727d7f7 ; remote c404e727d7f7 ; AGREE (kept)
+      simplicity-b596                  local 5a1630b8292b ; remote 5a1630b8292b ; AGREE (kept)
+      product-b600                     local 1dd5cd739bcc ; remote 1dd5cd739bcc ; AGREE (kept)
+      doubling-keiper-b601             local 5fc0c878182d ; remote 5fc0c878182d ; AGREE (kept)
+      sign-window-b602                 local 914c4137e196 ; remote 914c4137e196 ; AGREE (kept)
+      family-b603                      local 1d5d4dd9a481 ; remote 1d5d4dd9a481 ; AGREE (kept)
+      platt-b626                       local e939c9282e0c ; remote e939c9282e0c ; AGREE (kept)
+      cite-b628                        local 98b7668d1989 ; remote 98b7668d1989 ; AGREE (kept)
+      nb-b629                          local aa17442f98cc ; remote aa17442f98cc ; AGREE (kept)
+      dedekind-b631                    local 8c51431ada77 ; remote 8c51431ada77 ; AGREE (kept)
+      sec-axiom-b623                   local 6bf19ab0ef6a ; v0.2.2 peeled 6bf19ab0ef6a, at the remote 6bf19ab0ef6a (annotated, peeled) ; main 5eabc6cf2c7e (unmoved by this act) ; AGREE (kept, local)
+      TECHNE-Core                      main 36352a0b10e6 ; remote-tracking 29208f635b13 ; ahead 4, behind 0 -- PRIVATE, NOT PUSHED, NOT WRITTEN BY THIS ACT
+    censuses : the handoff count STOPPED ((R364)(5)[H1] (a), b754: HANDOFF.md regenerated by tools/standing/handoff.py) / TOTAL MISSING : 0
+    pins : REPOS HARD-FAILING : 0
+    pre-push, (R381)(2) : NOT YET RUN
+    post-push, (R381)(2) : NOT YET RUN
+    kernels written, N5`s clause as the ferry words it: the kernel's main and tags stand as (8) says ;
+    SIDE-explicit-formula as (R381)(8) holds it: nothing built and no dispatch sent ; push-b770-proof at cc2f3ba8, b770`s thirteen statements, cited by commit and written by nothing ; main entering at ffefddc6, unmoved at ffefddc6, no tag cut ((R381)(8)), never forced ; v0.38 to v0.46 peeling as before, no tag beyond v0.46 ;
+    the local main of SIDE-explicit-formula unmoved ; SIDE-dirichlet-mod-24`s main e5ebdd15 and v0.2.0 peeling to e5ebdd15, unmoved, nothing pushed there ;
+    the held branches of SIDE-explicit-formula at their tips, none removed, zq-b730 at 1e658870 unmoved ; push-b768-proof, push-b767-proof, push-b766-proof, push-b765-centre, push-b764-runner, push-b763-arith, push-b763-keiper, push-b763-form, push-b763-squares kept ; no kernel branch removed by this act; push-b770-proof kept at cc2f3ba8, push-b768-proof at ffefddc6, push-b767-proof at 89fd5b54 and push-b766-proof at 3c67b8b5 ((R381)(8), (10)) ; the rebuild-b721 branches of the wave 1 kernels as b771 found them ;
+    no runner dispatch in SIDE-explicit-formula or SIDE-dirichlet-mod-24, the cap 0 ((R381)(8), N1), 0 run ids in the worklist ; no pin moved ;
+    port-b707 of SIDE-lv-conservation at b712`s tip cb0aea56, KEPT, its tag v0.14.0 unmoved ; SIDE-lv-conservation`s deposit v0.10.0 unmoved ;
+    SIDE-faces-join`s main 11a472b9 with its tag v0.1.0 unmoved ; N1: no lean or lake process on this host ; free memory read before each record route, suite part and dispatch ;
+    no branch deleted at step zero or after, the worklist`s DELETE none, b770`s push-b770-preroot standing in the relay and PLACE-papers (relay data/b771_misses.txt (2)) ; N2: the step-zero reads, the chain read and the carry before any write ; tools/standing/ moved by the two commits of (4), v1.38.33 to v1.38.35, VERSION moved by each, tools/terminal_table.py beside [K34]`s, each planted control printed before and after (relay data/b771_repair_controls.txt) ; each act tool committed before its run, a count, a read, a search or a compile check naming its path being no run ; the kernel`s main moved by nothing ; the (W) regeneration and the pre-lock dry before the lock gate, the lock block in the lock commit, the scan over the staged set before every commit to its own bank ;
+    N3: no file under day1/, phase1.5/, phase2/ or internal/ differing from its bytes at 9f0ebf1f ; REGISTRY, ERRATA, the census, the register and SPIRAL_MAP.md not written ; OPEN_TRAILS and FINDINGS each a byte prefix of its new bytes ; the text [H1] as entered, a line of the trail record, equal to its second form with its fields filled ; no sentence of a paper written ; the entry`s INTEGRATION line carried from b770`s ferry :41, the paper this act serves the same (relay data/b771_ferry.txt :5) ;
+    N4: after [K34] the table regenerated and read before the papers` push, its statement read in the cell the committed table gives it and no cell moved, the push sent on that reading (relay data/b771_events.txt (25), (26)) ;
+    N5: of PLACE-papers and the other private repositories, what rows (6) to (9) of relay data/b754_rules.txt allow, and of the lines of [Q]`s row (3) their path, line and digest ; no identifier of the author, host folder or account name in anything the act wrote, committed or pushed ((R381)(10)), the copies of the papers in the Project`s repository carrying theirs as written (relay data/b771_address_scan.txt, data/b771_address_scan_postlock.txt, data/b771_address_scan_commits.txt) ;
+    the commits under the GitHub login and its noreply address ; no identifier of the author in any outbound request header, URL, input or payload, or in any workflow file ; no secret added ; the outbound reads: the seat`s plain requests to github.com ; gh reads under the GitHub login ; nothing fetched from the web by the seat (N1) ;
+    N6: nothing deposited ; no Zenodo call ; no draft standing, the draft 23228113 discarded at b749 (REGISTRY :1247) and none made ; no anchor edited ; in OPEN_TRAILS the trail, [H1] in its second form a line of it ; no order entered, retired or closed by the seat ;
+    on PLACE-papers main, after b770`s seven commits sent by (5), FINDINGS (the entry, the corrigendum for b770 in it) and OPEN_TRAILS (the trail) ; no sentence of a paper written or edited ; no paper moved or renamed ;
+    no FOUNDATIONS or faces page byte ; data/act_roots.txt (b771`s root) and the corrigenda bank appended ; data/b770_events_postseal.txt appended by (6), nothing rewritten ; data/act_current.json written at step zero ; data/arm_tags.json unedited ; no rules bank written, data/b754_rules.txt not rewritten ; the standing clauses` bank not rewritten ;
+    tools/standing/ v1.38.33 to v1.38.35, 2 version commits, each with its planted control (relay data/b771_repairs.txt, data/b771_repair_controls.txt) ; HANDOFF.md not written ; act_current`s shared_edits as standing/carry.py shared reads them, tools/terminal_table.py among them by amend.py shared at [K34] ;the Project`s repository written by its builder alone at [23a] from the close`s own export ([K24]) ; the mirror zip and the two ledgers` cuts written outside every repository by tools/mirror_build.ps1 over the
+    roster it reads from PLACE-papers main, the builder`s state file tools/mirror_prevbuild.json written at the build and named in (W) ; nothing of any patent written
+
+### CARRIED FORWARD.
+    (a) ### **THE NEXT**: the act after this one, as the author answers at the root (the answers bank) ((R381)(9)): relay data/b771_author_answers.txt; as put: THE TIP, the act after this one, under the ruling the navigator has drafted ahead of it; or another the author names.
+    (b) The open orders: the trail`s open-orders line written from tools/standing/orders.py`s output, none carried by hand; W-ORD-LI-INDEX read at its two banks by [I1], put to the author for closing beside the root`s question; W-ORD-SOURCE-BUILD as [S1] entered it, its route held by [S2], main not moved and no tag cut; the statements of (4) entered by [Z1], [U1], [D1] and [L1] for the texts that W-ORD-DETECTION-REGION and W-ORD-ONSET-DENSITY name, those orders not moved; the author`s rulings of 2026-11-26 entered by [A5]; the sitting of the tenth act held by [S5] ((R381)(4)-(7));
+        none entered or retired by the seat; the orders before this act as they stand.
+    (c) For the next act, each from its bank: the root`s one question on the act after this one ((R381)(9)), THE TIP, under the ruling the navigator has drafted ahead of it, or another the author names, with the price of (3) (relay data/b771_price.txt) printed beside it, its answer in relay data/b771_author_answers.txt ;
+        the larger runner`s rate read at the tip, by the author`s choice of 2026-11-27 ((R381)(8)) ; b770`s thirteen statements on push-b770-proof at cc2f3ba8, cited by commit, main unmoved at ffefddc6, no tag cut ((R381)(8)) ; the next edition of The Epstein Control Object at Discriminant -23 entered by the act after this one (relay data/b771_ferry.txt :5) ;
+        b770 halted and entered by route (ii) of (R381)(7), [H1] in its second form in the trail, its banks in this act`s root, no root of its own (relay data/b771_events.txt (28)) ; W-ORD-DETECTION-REGION and W-ORD-ONSET-DENSITY not moved ;
+        the items of the seat`s read of what the ruling misses, printed again before the lock (relay data/b771_misses.txt) ; the defects of relay data/b771_defects.txt for the next corrigendum ; no draft standing ((R381)(10)).
+    (d) b628`s full intake bank, the navigator`s export, b671`s uncompressed points file, b681`s units file, data/b694_witness_units.jsonl,
+        data/b696_witness_balls_units.jsonl, data/b707_onset_units.jsonl, b709`s grid and pairs units files, b711`s, b713`s and b717`s
+        units files, b714`s rectangle units file (declared in their tools` heads) and records.json at relay`s root
+        (2026-09-24, not this act`s) stay local and untracked.
+    (e) The act root of b771 is relay data/act_roots.txt`s last line, chained from b770`s root; the mirror export carries it in MANIFEST.
+    (f) Branches left for the next act`s step zero: the push-b771* branches of relay and PLACE-papers. KEPT, not for deletion:
+        port-b707 of SIDE-lv-conservation (at the remote at cb0aea56, tagged v0.14.0); keiper-b725 at 01fd33c2, c2-b725 at 0395f15d, detect-b729 at 1023301c and zq-b730 at 1e658870 of
+        SIDE-explicit-formula, off main, zq-b730 carrying the tag v0.38 at 14ca5725 and b745`s Lean past it to 1e658870, unmoved this act; push-b759-weil, removed at the kernel`s remote by b760, its local branch on the clone kept at a3aad4cc;
+        push-b763-arith at ec14e9d9, push-b763-keiper at a59632eb, push-b763-form at 4964e957, push-b763-squares at 819e4a83 of SIDE-explicit-formula, b763`s, push-b764-runner at 38a57e02, b764`s, push-b765-centre at 0ba9cd61, b765`s, push-b766-proof at 3c67b8b5, b766`s, push-b767-proof at 89fd5b54, b767`s, push-b768-proof at ffefddc6, b768`s, and push-b770-proof at cc2f3ba8, b770`s, at the remote and on the clone, kept, its Lean cited there by commit ;
+        push-b757-workflow of SIDE-dirichlet-mod-24, a local branch of its clone, merged into its main at e5ebdd15; scratch-b724 of SIDE-lv-conservation; corrigendum-b723 of relay;
+        challenge-b720-h2-sign-iff-rh of SIDE-explicit-formula; the pin-b718-de5ce8a9 branches; the rebuild-b721 branches of the wave 1 kernels as b771 found them.
+    (g) This act`s closing push-out bank gains the as-of lines after its push; the next act commits it.
+========================================================================================================
