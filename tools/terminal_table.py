@@ -513,6 +513,41 @@ RETIRED_DIRS = ('archive/2026-10-22-b706-partner-copies',)
 # ### ### **BOTH YIELDS ARE PRINTED** (b381's lineage rule: never replace a matcher silently).
 WINDOW = 120
 
+# ### ### **b771, (R381)(4) [K34]: A GRADE THE LINE GIVES TO STATEMENTS IT SPEAKS OF IN WORDS IS NOT AN EARLIER NAME'S CELL.**
+# ### b770's [D1] (OPEN_TRAILS :19607 at the papers' 9f0ebf1f) names the two new statements, then "its half at zeta being
+# ### `rh_imp_h2_sign`, compiled at an earlier act. Each statement binds its premises and nothing else; its grade is INTERFACES on those
+# ### named premises": v4 took INTERFACES, 95 characters on, as rh_imp_h2_sign's cell, and the regenerated table moved
+# ### SIDEExplicitFormula.B321.rh_imp_h2_sign from DERIVES to CONFLICT; the statement and its proof did not change.
+# ### ### **v5: A NAME STANDING IN AN EARLIER SENTENCE OF THE LINE THAN THE GRADE WORD IS NOT ITS CELL WHERE THE GRADE'S OWN SENTENCE
+# ### ### OPENS ON STATEMENTS SPOKEN OF IN WORDS** (each, every, all, both, these, those or the, before statement(s), theorem(s),
+# ### lemma(s) or declaration(s)) and names none by name: the line's grammar gives that grade to those statements. A name in the grade's
+# ### own sentence, a name after the grade, and a table row's own cell read as v4 read them. The sentence's end is a full stop, `!` or `?`
+# ### (closing marks after it allowed) before white space and a capital, a backtick, `*`, `[` or `(`, not after e.g., i.e., cf., vs. and
+# ### the like. Measured before this edit against relay HEAD's committed table (scratch k34m.py, 04:41Z): v4 427 cells over 245 names,
+# ### v5 426 over 245, the one cell apart [D1]'s, rows moved 0, added 0, gone 0. A plain same-sentence rule moved two other committed
+# ### rows and dropped two (04:37Z), and a rule refusing every earlier sentence's name where the grade's sentence names none dropped
+# ### test_1_substrate_steane's row (04:39Z); both discarded, their yields printed in data/b771_repairs.txt. No ledger line is rewritten.
+SENT_ABBREV = ('e.g', 'i.e', 'cf', 'vs', 'etc', 'al', 'approx', 'resp', 'Thm', 'Lem', 'Prop', 'Cor', 'Def', 'Eq', 'Fig', 'Sec', 'No', 'p', 'pp')
+SENT_END = re.compile(r'[.!?][*`"\')\]]*\s+(?=[A-Z`*\[(])')
+WORDS_SUBJECT = re.compile(r'[\s*_]*(?:Each|Every|All|Both|These|Those|The)\s+(?:[a-z-]+\s+){0,2}?(?:statements?|theorems?|lemmas?|declarations?)\b')
+
+
+def sentence_ends(seg):
+    """b771 [K34]: the offsets in `seg` of each sentence's closing mark."""
+    out = []
+    for m in SENT_END.finditer(seg):
+        w = re.search(r'([A-Za-z][A-Za-z.]*)$', seg[:m.start()])
+        if w and w.group(1).rstrip('.') in SENT_ABBREV:
+            continue
+        out.append(m.start())
+    return out
+
+
+def same_sentence(ends, x, y):
+    """b771 [K34]: True where no sentence's closing mark lies between offsets x and y."""
+    lo, hi = min(x, y), max(x, y)
+    return not any(lo <= s < hi for s in ends)
+
 
 def _names_on(ln):
     out = []
@@ -585,8 +620,10 @@ def grade_cells_v2():
     return cells
 
 
-def grade_cells(loose=False):
+def grade_cells(loose=False, sentences=True):
     """### ### **EVERY GRADE CELL: `(name, grade, ledger, line, quote)`.**
+    ### b771 [K34]: `sentences` (default True) applies v5's rule (above, at SENT_END); sentences=False is v4, kept so its yield is
+    ### printed beside v5's by build().
 
     ### ### **TIGHT (the one used):** ### the name and the grade word lie in the SAME table cell
     ### (or the same non-table line) and ### **WITHIN 120 CHARACTERS OF EACH OTHER**, so the pairing
@@ -657,11 +694,19 @@ def grade_cells(loose=False):
                             continue
                     merged.append((g0, g1, gr))
                 gs_ = merged
+                ends = sentence_ends(seg) if sentences else []
                 for g0, g1, gr in gs_:
+                    # ### b771 [K34]: the grade's own sentence, whether it names a statement, and whether it opens on statements in words
+                    s_lo = max([s + 1 for s in ends if s < g0] or [0])
+                    s_hi = min([s for s in ends if s >= g1] or [len(seg)])
+                    in_words = (sentences and not any(a0 >= s_lo and b0 <= s_hi + 1 for a0, b0, _ in names)
+                                and bool(WORDS_SUBJECT.match(seg[s_lo:g0])))
                     best, bd = None, None
                     for a0, b0, nm in names:
                         d = (g0 - b0) if g0 >= b0 else (a0 - g1)
                         d = abs(d)
+                        if in_words and g0 >= b0 and not same_sentence(ends, b0, g0):
+                            continue
                         if d <= WINDOW and (bd is None or d < bd):
                             best, bd = (a0, b0, nm), d
                     if best is None:
@@ -886,6 +931,7 @@ def build():
     loose = grade_cells(loose=True)
     v2 = grade_cells_v2()
     v3 = grade_cells_v3()
+    v4c = grade_cells(sentences=False)   # ### b771 [K34]: v4's yield, printed beside v5's
     by_name = {}
     for c in cells:
         by_name.setdefault(c['name'], []).append(c)
@@ -918,6 +964,8 @@ def build():
     rec('    v3 NEAREST (each grade attaches to its NEAREST name)   : %d cells, %d names'
         % (len(v3), len(set(c['name'] for c in v3))))
     rec('    ### **v4 COMPOUND-AWARE (adjacent grades = ONE verdict)    : %d cells, %d names**'
+        % (len(v4c), len(set(c['name'] for c in v4c))))
+    rec('    ### **v5 SENTENCE-AWARE (b771 [K34]: a grade given to statements in words is no earlier name`s) : %d cells, %d names**'
         % (len(cells), len(set(c['name'] for c in cells))))
     rec('    ### ### **v1 AND v2 ARE DISCARDED AND THEIR YIELDS ARE PRINTED ANYWAY** -- b381`s')
     rec('    ### rule, that a matcher is never replaced silently. ### These ledgers carry')
