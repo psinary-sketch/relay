@@ -1060,7 +1060,7 @@ REPORT_KEYS = ('CERTIFIED -- THE TWO KEYS OF (4), EACH BY ITS PLANTED CONTROL',
 # ### "**The scores.**" left out, its line printed after the root as b770's was; each bank its paragraphs cite, read there the same way;
 # ### the counter line and the INTEGRATION line, bare, as (R381)'s ferry gives the keystone (:5)
 ENTRY_NEEDLES = ('**b770 at its halt and the corrigendum**', '**The price and the ceiling**', '**Two keys**', '**The papers’ push**',
-                 '**The rows after b770’s lock, its pending events and its two banks**', '**The root and the close of b770**',
+                 '**The rows after b770’s lock, its pending events and the answers route’s banks**', '**The root and the close of b770**',
                  '**[C11] and the kernel**', '**The order of the act**', '**What this act is not**',
                  '**The author’s name and address**', '**The touch read**', '**The standing arms**', '**The citation check**',
                  '**The hours by the step rows**', '**Read in mutual light**', '**Carried to:**', '**Next.**',
@@ -5136,7 +5136,7 @@ def _finding_text_b771(f, S, rep, tot):
          '%s..%s from push-b770-preroot to main, the remote head read back at %s, %d tags pushed (relay data/b771_events.txt (26)).' % (
              ch_['k34'], cm_(p5_['regen']), cm_(p5_['prior']), p5_['moved'], p5_['added'], p5_['gone'], p5_['face'], cm_(p5_['regen']), p5_['moved'],
              p5_['old'], p5_['new'], p5_['head'][:8], p5_['tags']), '',
-         '**The rows after b770’s lock, its pending events and its two banks** ((R381)(6)): each untracked copy of (1) read by its sha256 against the figure of (1) '
+         '**The rows after b770’s lock, its pending events and the answers route’s banks** ((R381)(6)): each untracked copy of (1) read by its sha256 against the figure of (1) '
          'before it was read, %s; the rows (%d) to (%d), %d in order with none missing, and the pending events reached b770’s post-seal bank by the route its step [21] '
          'would have used, tools/standing/append.py, nothing rewritten: %s; data/b770_events_postseal.txt %s lines; the copies untracked and removed by nothing. '
          'b770’s answers pair and data/b770_put_5.json committed as b770’s answers route wrote them (relay %s). No route refused.' % (
