@@ -158,6 +158,7 @@ v1.38.33, (R380)(8) [K33], b769 events (37)-(40): THE CLOSING ACT HELD UNTIL ITS
 
   python -X utf8 -u tools/standing/commit.py <relay|pp> <gate|lock|seal>
   python -X utf8 -u tools/standing/commit.py <relay|pp> branch push-<act>-<preroot|record|closing>
+  python -X utf8 -u tools/standing/commit.py <relay|pp> forward push-<act>-preroot
   python -X utf8 -u tools/standing/commit.py relay repair <the words naming the edits>
   python -X utf8 -u tools/standing/commit.py <relay|pp> "component 1" <the words>
   python -X utf8 -u tools/standing/commit.py <relay|pp> add <path> [<path> ...]
@@ -362,7 +363,7 @@ def lock_face(repo, act, read, data, run_seal=True):
 
 
 ACT_PHASES = ('step zero', 'component 1', 'component 2', 'component 3', 'component 4', 'component 5', 'component 6', 'pre-root', 'root', 'record', 'closing')   # ### v1.28.1: root ; v1.34.6, (R365)(2)(iii) with b755's amendment row 1: components 5 and 6
-WRITES = ('add', 'restore', 'delete', 'branch', 'switch', 'merge', 'ff', 'pushto', 'rdelete')   # ### v1.28.1: branch, the push-<act>-<stage> branch at HEAD ; v1.35.4, (R367)(3): switch and merge, a kernel's alone ; v1.36.0, (R368)(6)(i): ff, a kernel's alone, by FF_ACTS ; v1.36.1, (R368)(6)(ii): pushto, a kernel's alone, by PUSHTO_ACTS ; v1.36.3, (R369)(4)(i): rdelete, a kernel's alone, by RDELETE_ACTS
+WRITES = ('add', 'restore', 'delete', 'branch', 'switch', 'merge', 'ff', 'pushto', 'rdelete', 'forward')   # ### v1.38.35, (R381)(4) [K35]: forward, the act's own pre-root branch moved forward to HEAD, the relay's or the papers' ; v1.28.1: branch, the push-<act>-<stage> branch at HEAD ; v1.35.4, (R367)(3): switch and merge, a kernel's alone ; v1.36.0, (R368)(6)(i): ff, a kernel's alone, by FF_ACTS ; v1.36.1, (R368)(6)(ii): pushto, a kernel's alone, by PUSHTO_ACTS ; v1.36.3, (R369)(4)(i): rdelete, a kernel's alone, by RDELETE_ACTS
 MARK = os.path.join(RELAY, '.git', 'standing_write_open.json')
 
 
@@ -1180,6 +1181,64 @@ def rdelete_route(key, args, act, repo, table=None, kept=None, ftable=None):
         name, tip[:8], main_sha[:8])
 
 
+# ================================================================================ v1.38.35, (R381)(4) [K35]: THE PRE-ROOT PUSH AFTER A LATE ANSWER
+# ### b769 and b770: an answer banked after the act's pre-root push adds commits; the root's second reading wants HEAD at the remote main
+# ### (rootparts.py :104-:105, :150); the gated push sends main from the push branch's tip (push_gated.sh :239); and `branch` refuses a name
+# ### that stands (git branch). The cheaper of the two repairs (R381)(4) names: this route moves the act's own pre-root branch forward to
+# ### HEAD where the branch is local alone (no ref of its name at the remote) and an ancestor of HEAD, by update-ref from its old value, so
+# ### the gated push sends HEAD and no branch is deleted. The other, the rule's list of branches an act may delete naming the act's own
+# ### pre-root branch, is not taken: it adds a delete that tools/standing/allow.py reads outside wherever a ruling names no branch.
+def forward_refusal(key, act, args):
+    """None, or the refusal, for `forward` in `key` while `act` runs: the relay or the papers, one branch, the act's own pre-root branch. Pure."""
+    if key in KERNELS:
+        return 'THE FORWARD MOVE IS THE RELAY`S OR THE PAPERS` ALONE: %r ((R381)(4) [K35])' % key
+    if len(args) != 1:
+        return 'ONE BRANCH PER CALL: `forward push-%s-preroot` ((R381)(4) [K35])' % act
+    if args[0] != 'push-%s-preroot' % act:
+        return 'NOT THE ACT`S OWN PRE-ROOT BRANCH: %r -- the forward move takes push-%s-preroot alone ((R381)(4) [K35])' % (args[0], act)
+    return None
+
+
+def forward_plan(name, tip, head, remote_tip, ancestor, checked_out):
+    """the git argument list of the forward move, None where the branch stands at HEAD (nothing to write), or Refused. Pure."""
+    if not tip:
+        raise Refused('THE BRANCH %s DOES NOT STAND -- made by `branch`, not moved ; nothing written ((R381)(4) [K35])' % name)
+    if not head:
+        raise Refused('HEAD NOT READ -- nothing written ((R381)(4) [K35])')
+    if remote_tip:
+        raise Refused('NOT LOCAL ALONE: %s stands at the remote at %s -- the forward move takes a branch the remote does not carry ; nothing '
+                      'written, no push forced ((R381)(4) [K35])' % (name, remote_tip[:8]))
+    if tip == head:
+        return None
+    if not ancestor:
+        raise Refused('THE BRANCH`S TIP %s IS NOT AN ANCESTOR OF HEAD %s -- NOT A FORWARD MOVE ; nothing written, nothing forced ((R381)(4) [K35])' % (
+            tip[:8], head[:8]))
+    if checked_out:
+        raise Refused('THE BRANCH %s IS CHECKED OUT -- nothing written ((R381)(4) [K35])' % name)
+    return ['update-ref', '-m', 'commit.py forward ((R381)(4) [K35])', 'refs/heads/%s' % name, head, tip]
+
+
+def forward_route(key, args, act, repo):
+    """`forward push-<act>-preroot` in the relay or the papers: the line printed, or Refused."""
+    name = args[0]
+    tip = _commit_of(repo, 'refs/heads/%s' % name)
+    head = _commit_of(repo, 'HEAD')
+    rt, rc = remote_head(repo, name)
+    if rc != 0:
+        raise Refused('THE REMOTE NOT READ (ls-remote exit %d) -- nothing written ((R381)(4) [K35])' % rc)
+    anc = bool(tip and head) and _git(repo, 'merge-base', '--is-ancestor', tip, head).returncode == 0
+    cmd = forward_plan(name, tip, head, rt, anc, _head_branch(repo) == name)
+    if cmd is None:
+        return 'THE BRANCH STANDS AT HEAD: %s at %s ; NOTHING WRITTEN' % (name, head[:8])
+    r = _git(repo, *cmd)
+    back = _commit_of(repo, 'refs/heads/%s' % name)
+    if r.returncode != 0 or back != head:
+        raise Refused('THE FORWARD MOVE FAILED: git update-ref exit %d (%s) ; the branch reads %s, HEAD %s' % (
+            r.returncode, ((r.stderr or r.stdout) or '').strip()[:120], back[:8], head[:8]))
+    return 'MOVED FORWARD: %s %s -> %s (HEAD), local alone, an ancestor of HEAD ; update-ref from the old value ; read back %s, EQUAL ; no branch deleted' % (
+        name, tip[:8], head[:8], back[:8])
+
+
 def usage_lines():
     """v1.31.0, (R361)(3)(viii), b750 defects (b), (k), (o), (u), (y): the tool's usage, its phases and its word form, printed by the carry at step
     zero (tools/standing/carry.py ruled) so the seat reads them before its opening call."""
@@ -1218,6 +1277,10 @@ def write_route(key, verb, args, act=None, repo=None, mark_path=MARK):
         bad = pushto_refusal(key, act)
         if bad:
             raise Refused(bad)
+    elif verb == 'forward':   # ### v1.38.35, (R381)(4) [K35]: the act's own pre-root branch alone, in the relay or the papers
+        bad = forward_refusal(key, act, args)
+        if bad:
+            raise Refused(bad)
     elif verb == 'rdelete':   # ### v1.36.3, (R369)(4)(i): its own table, the kept list and the named branches, read again in the route
         if len(args) != 1:
             raise Refused('ONE BRANCH PER CALL: `rdelete <branch>` ((R369)(4)(i))')
@@ -1244,6 +1307,8 @@ def write_route(key, verb, args, act=None, repo=None, mark_path=MARK):
             return pushto_route(key, args, act, repo)
         if verb == 'rdelete':   # ### v1.36.3
             return rdelete_route(key, args, act, repo)
+        if verb == 'forward':   # ### v1.38.35, (R381)(4) [K35]
+            return forward_route(key, args, act, repo)
         if kern:
             cmd = kernel_write(key, verb, args, act, repo)
         else:
