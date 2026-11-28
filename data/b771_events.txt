@@ -124,7 +124,8 @@ COMPONENT 1:
      ROWS 488289, LOST 0, BOUNDARIES 620 (scratch chain771A96.txt, 04:59:48Z); the harness 3 of 3, 2.1.322, claude-opus-5-5 (scratch
      harness771_96.txt, 05:00:54Z); no change of session, harness or store. No write between the boundary and the restatement.
 
-    (22) THE SEAT'S [CLOSE ; NEW]: A SUMMARY'S TEXT STAMP IS NOT ITS TIME. Read at 05:03Z-05:14Z by scratch tl767.py and btime770.py: each
+    (22) THE SEAT'S [CLOSE ; REPEAT b770 events (227)]: A SUMMARY'S TEXT STAMP IS NOT ITS TIME (b770's post-lock rows (227), (229), (231)
+     and (233), read in its post-seal bank at 05:29Z, found records stamped before their place). Read at 05:03Z-05:14Z by scratch tl767.py and btime770.py: each
      summary's text record carries a stamp earlier than records standing before it in the transcript (:485905 at 02:43:01Z after :485893
      at 02:44:47Z; :486728 at 03:08:36Z after :486716 at 03:09:31Z; :488077 at 04:49:15Z after :488053 at 04:56:53Z), and the transcript's
      boundary record stands just before it at the time it was written (:485901 at 02:45:04Z, :486724 at 03:09:31Z). Step zero's defect (b)
@@ -143,4 +144,45 @@ COMPONENT 1:
     (24) THE SEAT'S [CLOSE ; REPEAT b770 events (58)]: THE REPAIRS BANK, THE WORKLIST AND THE DEFECTS OF COMPONENT 1. data/b771_repairs.txt
      written by the Write tool (two rows in b770's form, the discarded matchers' yields in [K34]'s); the worklist's STEPZERO_SCAN and
      STEPZERO_BANKS set to 6445c47b, C1_STANDING to (4d771857, 1e31e754) and C1_CORR to 65320af6 (the Edit tool, 05:16Z); defects (i) and
-     (j) entered and (b) corrected; committed with the controls bank and this bank.
+     (j) entered and (b) corrected; committed with the controls bank and this bank (relay 70df4b7d, 05:17:46Z, step 10).
+
+COMPONENT 2:
+    (25) THE TOOL'S [CLOSE ; REPEAT b770 events (221)]: (5) THE TABLE REGENERATED AND READ AFTER [K34]. Scratch tread771.py (05:19:42Z,
+     read-only, through tools/table_gate.py's own regenerate() and committed_prior(), each repository at its HEAD, the papers' HEAD
+     9f0ebf1f): relay HEAD 70df4b7d, tools/terminal_table.py equal to HEAD's blob; rows regenerated 2,110, committed 2,110;
+     SIDEExplicitFormula.B321.rh_imp_h2_sign DERIVES in both; MOVED 0, ADDED 0, GONE 0: THE PAPERS' PUSH GOES ((R381)(5), N4 HELD).
+
+    (26) THE SEAT'S [CLOSE ; REPEAT b770 events (223)]: (5) THE PAPERS' GATED PUSH: b770'S SEVEN COMMITS SENT. The step row committed first
+     so the gated push's pushcheck reads the step bank clean (relay caa54590, 05:20:55Z, "the step row for relay 70df4b7d", no row of its
+     own). Scratch pushpp771.py (pushpp770.py's form, the papers' folder taken from the worklist and printed nowhere): the preflight
+     (05:21:26Z) main checked out at 9f0ebf1f, push-b770-preroot at 9f0ebf1f, the tracking main 78685602, tracked status 0, 7 commits past
+     it touching FINDINGS.md and OPEN_TRAILS.md alone; the push (05:21:42Z): capture data/b771_PLACE-papers_push-b770-preroot_push_out.txt
+     (untracked), PRIVATE, pushcheck CLEAR, the table gate PASS (face b770_registration_2026-11-26.txt, rows 2,110, moved 0),
+     7868560..9f0ebf1 push-b770-preroot -> main, THE REMOTE HEAD READ BACK 9f0ebf1f30e2c3e5b8b9aa60fc50e17535ef04e9, 0 tags, DONE.
+
+    (27) THE SEAT'S [CLOSE ; REPEAT b770 events (180)]: (6) THE TWO COPIES CHECKED AND BANKED BY b770'S STEP [21] ROUTE; THE ANSWERS PAIR AND
+     put_5 COMMITTED. Each copy's sha256 read against (1) before it was read (scratch pend771.py, 05:23:54Z): d2846e219e1a91af EQUAL,
+     4efa13165c770779 EQUAL; the rows copy rows (180) to (234), 55, in order, no gap; the pending copy's notes by their own words: 11 ENTERED
+     to b770's events rows, 11 for the post-lock rows in the rows source (E-108 to E-118), 7 lettered to defects, 100 carrying no such mark
+     (E-1 to E-94, D-1 to D-3, E-96 twice, E-99; the copy's head reads them entered at the step-zero banks). `tools/standing/append.py b770
+     events` twice, b770's route at [21] (its row (180)): the rows copy (05:24:27Z, 1,083 lines beneath 0) and the pending copy beneath it
+     (05:25:33Z, 1,358 lines beneath 1,083), data/b770_events_postseal.txt 2,442 lines by the counter, nothing rewritten, the chain read
+     beside each 0 lost; each head names the sha256 of its text less the final line end (8be5ea4f40aaf1de, 239fcf338587e1be,
+     tools/standing/act.py :392-:394), read equal at 05:27:31Z. The copies read again unchanged (05:27:06Z) and untracked, removed by
+     nothing. Committed with b770's answers pair (data/b770_author_answers.txt, 50 lines, and .json, as its answers route wrote them at its
+     halt) and data/b770_put_5.json: relay 24a9a708, 05:27:57Z, step 11. No route refused.
+
+COMPONENT 3:
+    (28) THE SEAT'S [CLOSE ; NEW]: (7) BEGUN AT 05:30Z, BEFORE 08:40:18Z: THE TOOLS' TEST, THE PRICE BY BOTH READINGS, ROUTE (ii). THE
+     TOOLS' TEST first (data/b771_misses.txt (5)): tools/standing/fold.py takes --act (:21-:23, :339-:344) and tools/act_root.py takes
+     `compute <act>` (:502), but the one-call tool composes every subject and step row from data/act_current.json alone, its main() passing
+     no act to run() (tools/standing/commit.py :1456, its call at :1478, at 1e31e754, read at 05:05Z and by line at 05:30:57Z); b770's steps [14] to [25] (the record's and the
+     closing's commits, the step rows) would stand as b771's, so the tools do not carry the close of an earlier act under its name. THE
+     PRICE from the hours spent (2.83 h at 05:30Z from the opening row): route (i) the rest 22.26-31.43 h (b770's [14]-[25] 3.96-9.43 and
+     this act's close 18.30-22.00, data/b771_price.txt :20-:21), in all 25.09-34.26 h; route (ii) the rest 18.40-22.50 h, in all
+     21.23-25.33 h. READING A, "it" the ceiling of 30 h: route (i)'s lower sum stands at or below it and its upper sum above it, and route
+     (i) is not carried by the tools; READING B, "it" route (ii)'s own price: route (i) 25.09 h above route (ii)'s 21.23 h. Both readings
+     give ROUTE (ii) under (R381)(7)'s own test ("the route its tools carry"), so no question is put (data/b771_misses.txt (1)). ROUTE (ii):
+     b770 stands HALTED; its banks enter this act's root; [H1] in its second form. G-TABLE-FINAL, N5 and G-DELETES-ONE-BRANCH are run where
+     route (i) is taken and are not run. b770's three banks outside git (data/b770_bank_hashes.json and data/b770_address_scan_commits.txt
+     modified, data/b770_root_banks_parts.json untracked; data/b771_misses.txt (4)) committed with this row, as its banks.
