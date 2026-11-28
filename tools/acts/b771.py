@@ -198,6 +198,19 @@ def runner_ok(S):
 #⟪OVERRIDE checks MARK b8db532db6e0 1⟫
         and (bool(S['hook_refusals']) or (not os.path.exists(os.path.join(ROOT, 'data', 'b771_hook_refusals.txt')) and 'the bank absent' in (rd('b771_defects.txt') or '')))
 #⟪END⟫
+# ### b771, Component 4 (the Edit tool, 2026-11-28, found at the probe of standing-a2, data/b771_events.txt (41)): G-RULE-LONG-PHASE-SPLIT's
+# ### figures read b770's ten part banks against b770's root (tools/standing/arms.py :64-:93 by tools/standing/act.py root_named); b770
+# ### halted before its root and stands entered by route (ii), so data/b770_act_root.json is absent, each part bank was refused "not named
+# ### by the root", the figures read 0 s over 0 parts, and the arm's plant (500 s and one part, tools/rule_arms.py :675) passed: POS
+# ### PASSES, DEFECTIVE. Read as: where the previous act's root bank is absent, its part banks against its root route's part 2 bank map
+# ### (data/b770_root_banks_parts.json, written by b770's root route at 01:21:11Z before its halt, committed at ec50aed9), the map
+# ### root_named reads from a root bank; where the root bank stands, the template's reading. Scratch plongest771b.txt (10:50:55Z): against
+# ### the root 0 of 10 read, the plant PASS; against part 2 10 of 10 EQUAL, 410 s, the plant FAIL AS WANTED; b769 against its own root,
+# ### the control, 10 of 10, 322 s, the plant FAIL AS WANTED
+#⟪OVERRIDE checks MARK 4115dec6ec1b 1⟫
+    _named_b771 = (None if os.path.exists(os.path.join(ROOT, 'data', '%s_act_root.json' % PREV_ACT)) else json.load(open(os.path.join(ROOT, 'data', '%s_root_banks_parts.json' % PREV_ACT), encoding='utf-8'))['parts']['2']['banks'])
+    pl = STA.prev_longest(PREV_ACT, __import__('standing.prelock', fromlist=['parts_of']).parts_of(PREV_ACT), named=_named_b771)   # ### b771: route (ii), the previous act's root route part 2 where its root bank is absent
+#⟪END⟫
 # ### b754, C4, defect (n) (the Edit tool), carried: the step-zero bank writes each deleted ref's tip as "(was 28255aea, 19:01:51Z)"
 # ### (data/b755_stepzero.txt :57-:59), b753's form "(d784fd66)"; the reader takes either, the tip the group as before
 #⟪OVERRIDE checks MARK 6454dd7b4cad 1⟫
