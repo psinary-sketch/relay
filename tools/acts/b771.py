@@ -4056,8 +4056,11 @@ def _pp_units():
     # ### b771, Component 4 (the Edit tool): the entry's nouns b771's -- its banks of (1), (3), (4), (5) and (6) and the roster -- in place
     # ### of b770's names, plan, dispatch, index, sitting, inputs, ledgers and reproduction banks and its two orders, none of which b771
     # ### writes or names
+    # ### b771, Component 4 (the Edit tool, after the score routes' dry of 12:48Z read N3 REFUTED on this list alone): the papers' push
+    # ### capture left out, the entry citing (5)'s push by this act's events rows (25) and (26) since its third dry (data/b771_events.txt
+    # ### (35)), the capture untracked and outside the root (data/b771_misses.txt (4)); data/b771_events.txt in its place
     nouns_ = [w_ for w_ in ['data/%s_%s' % (ACT, b_) for b_ in ('corrigendum.txt', 'price.txt', 'ceiling.txt', 'repairs.txt', 'repair_controls.txt',
-                                                                'PLACE-papers_push-b770-preroot_push_out.txt', 'orders.txt')]
+                                                                'events.txt', 'orders.txt')]
               + ['data/b770_events_postseal.txt'] if w_ not in text]
     ans_ = rdn('%s_author_answers.txt' % ACT, optional=True) or ''
     # ### the root prompt is this act's second prompt (the first the ceiling's, data/b771_put_1.json): read only once a prompt after the
