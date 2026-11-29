@@ -317,14 +317,14 @@ def dry(act, text, needles=None, title=None):
 def foot(res):
     rows = res['rows']
     by = lambda arm: [r for r in rows if r['arm'] == arm]   # noqa: E731
-    def word(arm):
+    def word(arm):   # ### v1.39.7: each state counted apart, where v1.39.6 printed a READ row as OK (the block's four, 04:40:34Z)
         rs = by(arm)
         if not rs:
             return 'NONE'
-        if any(r['state'] == 'VACUOUS' for r in rs):
+        c = dict((s, sum(1 for r in rs if r['state'] == s)) for s in ('OK', 'READ', 'MISMATCH', 'VACUOUS'))
+        if c['VACUOUS']:
             return 'VACUOUS'
-        m = sum(1 for r in rs if r['state'] == 'MISMATCH')
-        return ('%d OF %d MISMATCHED' % (m, len(rs))) if m else ('%d OK' % len(rs) if len(rs) > 1 else 'OK')
+        return ', '.join('%d %s' % (c[s], w) for s, w in (('OK', 'OK'), ('READ', 'READ'), ('MISMATCH', 'MISMATCHED')) if c[s]) or 'NONE'
     return ('### ### **THE INTAKE OF %s`S RULING: MISMATCHES %d ; THE BLOCK %s ; THE HOLDS %s ; THE PLACE %s ; THE TITLE %s ; THE PATHS %s ; '
             'THE LINES %s.**' % (res['act'], len(res['mismatches']), ('%d KEYS, %s' % (len(res['block_keys']), word('BLOCK'))) if res['block_keys']
                                  else 'NONE', word('HOLDS'), word('PLACE'), word('TITLE'), word('PATHS'), word('LINES')))
