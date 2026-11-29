@@ -222,8 +222,8 @@ def refs_at(repo, ep):
 def _set_refs(clone, refs, origin_from):
     """the clone's refs set to `refs`; its remote-tracking refs read from the live repository's own remote-tracking refs (origin_from)."""
     have = [l.split(' ')[0] for l in _git(clone, 'for-each-ref', '--format=%(refname)').split(NL) if l.strip()]
-    if have:
-        _git(clone, 'update-ref', '--stdin', inp=(''.join('delete %s\n' % r for r in have)).encode('utf-8'))
+    if have:   # ### v1.39.13: --no-deref, so the symbolic origin/HEAD is removed as itself and not as a second update of origin/main
+        _git(clone, 'update-ref', '--no-deref', '--stdin', inp=(''.join('delete %s\n' % r for r in have)).encode('utf-8'))
     bad = 0
     for ref, sha in sorted(refs.items()):
         r = subprocess.run(['git', '-C', clone, 'update-ref', ref, sha], capture_output=True)

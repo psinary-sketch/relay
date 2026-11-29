@@ -2,12 +2,12 @@
  {
   "name": "U0 the control folders an earlier run left, each verified as this tool`s, removed",
   "as_wanted": true,
-  "detail": "found 1, standing after 0"
+  "detail": "found 0, standing after 0"
  },
  {
   "name": "U1 the state stored and read back at an unchanged key: every pickled key equal, the two restored keys left out",
   "as_wanted": true,
-  "detail": "STORED (4 keys, 2 left out and restored by the caller: ['REC', 'tracked']) ; READ (stored 2026-11-29T05:04:58Z by part standing-a1, 4 keys)"
+  "detail": "STORED (4 keys, 2 left out and restored by the caller: ['REC', 'tracked']) ; READ (stored 2026-11-29T06:10:00Z by part standing-a1, 4 keys)"
  },
  {
   "name": "U2 a part`s own banks written between parts: the key unmoved, the cache read",
@@ -43,6 +43,31 @@
   "name": "U8 a cache older than MAX_AGE: not read",
   "as_wanted": true,
   "detail": "OLDER THAN 14400 s (14460 s)"
+ },
+ {
+  "name": "U10 the commands captured by their new lines equal edit_route.capture`s own, at the first read and after two lines appended (read NEW)",
+  "as_wanted": true,
+  "detail": "rows 2 and 4, equal True and True ; the second read capture seat WHOLE 791 bytes, capture seat NEW 372 bytes"
+ },
+ {
+  "name": "U11 a last line with no line end: read and not kept; equal before and after its line end is written",
+  "as_wanted": true,
+  "detail": "rows 5 and 5, equal True and True"
+ },
+ {
+  "name": "U12 the transcript`s opening altered: the whole file read again, equal",
+  "as_wanted": true,
+  "detail": "equal True ; the read WHOLE"
+ },
+ {
+  "name": "U13 the background calls by their new lines equal b698_record`s own _bg_calls over _session_rows (their source lines run on the planted session), before and after a line appended",
+  "as_wanted": true,
+  "detail": "the session folder`s constant pointed 1 ; calls 2 and 3, equal True and True"
+ },
+ {
+  "name": "U14 a reader whose source moved: nothing replaced, the reason named",
+  "as_wanted": true,
+  "detail": "THE TRANSCRIPT`S READERS AS THEY STAND: the source moved for edit_route.capture"
  },
  {
   "name": "U9 the temporary repository and its cache removed",

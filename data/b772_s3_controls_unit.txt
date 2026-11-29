@@ -1,13 +1,13 @@
-b772 -- THE UNIT CONTROLS OF THE STATE CACHE, (R382)(4) [S3] (tools/standing/statecache.py, tools/standing/ v1.39.9, 2026-11-29T05:04:58Z)
+b772 -- THE UNIT CONTROLS OF THE STATE CACHE, (R382)(4) [S3] (tools/standing/statecache.py, tools/standing/ v1.39.12, 2026-11-29T06:10:00Z)
 
 ### planted in a temporary repository and a temporary cache folder, both removed; the ruling`s control (the pre-run at --act b771
 ### giving b771`s 116 verdicts) is the replay`s, banked apart.
 
 ## U0 the control folders an earlier run left, each verified as this tool`s, removed: AS WANTED
-  found 1, standing after 0
+  found 0, standing after 0
 
 ## U1 the state stored and read back at an unchanged key: every pickled key equal, the two restored keys left out: AS WANTED
-  STORED (4 keys, 2 left out and restored by the caller: ['REC', 'tracked']) ; READ (stored 2026-11-29T05:04:58Z by part standing-a1, 4 keys)
+  STORED (4 keys, 2 left out and restored by the caller: ['REC', 'tracked']) ; READ (stored 2026-11-29T06:10:00Z by part standing-a1, 4 keys)
 
 ## U2 a part`s own banks written between parts: the key unmoved, the cache read: AS WANTED
   key EQUAL
@@ -30,7 +30,22 @@ b772 -- THE UNIT CONTROLS OF THE STATE CACHE, (R382)(4) [S3] (tools/standing/sta
 ## U8 a cache older than MAX_AGE: not read: AS WANTED
   OLDER THAN 14400 s (14460 s)
 
+## U10 the commands captured by their new lines equal edit_route.capture`s own, at the first read and after two lines appended (read NEW): AS WANTED
+  rows 2 and 4, equal True and True ; the second read capture seat WHOLE 791 bytes, capture seat NEW 372 bytes
+
+## U11 a last line with no line end: read and not kept; equal before and after its line end is written: AS WANTED
+  rows 5 and 5, equal True and True
+
+## U12 the transcript`s opening altered: the whole file read again, equal: AS WANTED
+  equal True ; the read WHOLE
+
+## U13 the background calls by their new lines equal b698_record`s own _bg_calls over _session_rows (their source lines run on the planted session), before and after a line appended: AS WANTED
+  the session folder`s constant pointed 1 ; calls 2 and 3, equal True and True
+
+## U14 a reader whose source moved: nothing replaced, the reason named: AS WANTED
+  THE TRANSCRIPT`S READERS AS THEY STAND: the source moved for edit_route.capture
+
 ## U9 the temporary repository and its cache removed: AS WANTED
   removed
 
-### ### **THE STATE CACHE`S UNIT CONTROLS : 10 OF 10 AS WANTED.**
+### ### **THE STATE CACHE`S UNIT CONTROLS : 15 OF 15 AS WANTED.**
