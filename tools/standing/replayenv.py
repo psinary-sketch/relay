@@ -183,18 +183,24 @@ def _logged(gd, ref, ep):
     p = os.path.join(gd, 'logs', *ref.split('/'))
     if not os.path.isfile(p):
         return None, False
-    val = None
+    ents = []
     for l in io.open(p, encoding='utf-8', errors='replace'):
         m = LOGLINE.match(l.split('\t', 1)[0].rstrip())
-        if m and int(m.group(3)) <= ep:
-            val = m.group(2)
-    return (None if val in (None, ZERO) else val), True
+        if m:
+            ents.append((m.group(1), m.group(2), int(m.group(3))))
+    if not ents:   # ### v1.39.14: a reflog whose entries were all expired: the ref unmoved since, as it stands
+        return None, False
+    le = [e for e in ents if e[2] <= ep]
+    # ### v1.39.14: no entry at or before the clock: the value before the first entry kept (an expired history leaves an update first, its
+    # ### old value the ref's then); absent only where that first entry created the ref (v1.39.13 read every such ref absent: 318 at 06:12Z)
+    val = le[-1][1] if le else ents[0][0]
+    return (None if val == ZERO else val), True
 
 
 def refs_at(repo, ep):
     """{ref: sha} for refs/heads, refs/remotes and refs/tags as they stood at the clock; (refs, counts)."""
     gd = _gitdir(repo)
-    out, c = {}, dict(heads=0, remotes=0, tags=0, unlogged=0, absent=0)
+    out, c = {}, dict(heads=0, remotes=0, tags=0, unlogged=0, absent=0, absent_heads=0, absent_remotes=0, absent_tags=0)
     for l in _git(repo, 'for-each-ref', '--format=%(refname) %(objectname) %(creatordate:unix)', 'refs/heads', 'refs/remotes', 'refs/tags').split(NL):
         p = l.split(' ')
         if len(p) < 3 or p[0].endswith('/HEAD'):
@@ -206,6 +212,7 @@ def refs_at(repo, ep):
                 c['tags'] += 1
             else:
                 c['absent'] += 1
+                c['absent_tags'] += 1
             continue
         val, logged = _logged(gd, ref, ep)
         if not logged:
@@ -213,6 +220,7 @@ def refs_at(repo, ep):
             c['unlogged'] += 1
         if val is None:
             c['absent'] += 1
+            c['absent_heads' if ref.startswith('refs/heads/') else 'absent_remotes'] += 1
             continue
         out[ref] = val
         c['heads' if ref.startswith('refs/heads/') else 'remotes'] += 1
@@ -500,8 +508,9 @@ def make(name, rev, stamp, overlay=()):
             _git(clone, 'checkout', '--quiet', '--force', 'main')
         else:
             _git(clone, 'checkout', '--quiet', '--force', '--detach', at)
-        rows.append(('%s: refs at the clock: branches %d, remote-tracking %d, tags %d (with no reflog, as they stand %d ; absent then %d) ; refs not set %d'
-                     % (label, c['heads'], c['remotes'], c['tags'], c['unlogged'], c['absent'], bad), ''))
+        rows.append(('%s: refs at the clock: branches %d, remote-tracking %d, tags %d (with no reflog entry, as they stand %d ; absent then %d: '
+                     'branches %d, remote-tracking %d, tags %d) ; refs not set %d' % (label, c['heads'], c['remotes'], c['tags'], c['unlogged'],
+                                                                                   c['absent'], c['absent_heads'], c['absent_remotes'], c['absent_tags'], bad), ''))
         rows.append(('  its tree and HEAD at %s' % ('main' if on_main else 'a detached HEAD'), at[:12]))
         if label == 'THE RELAY':
             rows.append(('  main at the clock %s the commit asked' % ('EQUAL TO' if main == full else 'NOT'), (main or 'NONE')[:12]))
