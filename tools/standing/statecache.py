@@ -138,9 +138,35 @@ def store(k, state, restored=(), part=''):
 
 
 # ================================================================ the planted controls, in a temporary repository
+CTL_PREFIX = 'statecache_ctl_'
+
+
+def _rm(path):
+    """v1.39.9 (U9 NOT AS WANTED at 05:02:37Z): a tree removed with git's read-only object files made writable first, snapshot.py's _rm,
+    where shutil.rmtree(ignore_errors=True) left them standing."""
+    import stat
+
+    def onerr(fn, p, _e):
+        os.chmod(p, stat.S_IWRITE)
+        fn(p)
+    shutil.rmtree(path, onerror=onerr)
+
+
+def _stale_ctl():
+    """the control folders an earlier run left: each under the temporary directory, named with the prefix, holding `repo` and `cache` alone."""
+    t = tempfile.gettempdir()
+    return [os.path.join(t, n) for n in sorted(os.listdir(t)) if n.startswith(CTL_PREFIX) and os.path.isdir(os.path.join(t, n))
+            and set(os.listdir(os.path.join(t, n))) <= {'repo', 'cache'} and os.path.isdir(os.path.join(t, n, 'repo', '.git'))]
+
+
 def controls():
     out = []
-    base = tempfile.mkdtemp(prefix='statecache_ctl_')
+    stale = _stale_ctl()
+    for p in stale:
+        _rm(p)
+    out.append(('U0 the control folders an earlier run left, each verified as this tool`s, removed', not any(os.path.exists(p) for p in stale),
+                'found %d, standing after %d' % (len(stale), sum(1 for p in stale if os.path.exists(p)))))
+    base = tempfile.mkdtemp(prefix=CTL_PREFIX)
     old_dir = globals()['DIR']
     globals()['DIR'] = os.path.join(base, 'cache')
     try:
@@ -190,7 +216,7 @@ def controls():
         out.append(('U8 a cache older than MAX_AGE: not read', g8 is None and w8.startswith('OLDER'), w8))
     finally:
         globals()['DIR'] = old_dir
-        shutil.rmtree(base, ignore_errors=True)
+        _rm(base)
     out.append(('U9 the temporary repository and its cache removed', not os.path.exists(base), 'removed' if not os.path.exists(base) else 'STANDS'))
     return out
 
