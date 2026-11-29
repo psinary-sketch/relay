@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
-"""standing/statecache.py -- THE SUITE'S STATE READ ONE TIME ((R382)(4) [S3], tools/standing/ v1.39.8, b772). Written by the Write tool;
-committed before it runs ((R382) N2).
+"""standing/statecache.py -- THE SUITE'S STATE READ ONE TIME ((R382)(4) [S3], tools/standing/ v1.39.8, b772; v1.39.11 the session's
+transcript read by its new lines, below). Written by the Write tool; committed before it runs ((R382) N2).
 
 Each part of the suite is its own process, and each read the banks and the state again before its arms (the suite's sources(), the phase
 "the banks and the state": 405 s to 482 s a part at b771's pre-run, data/b771_arms_prerun.txt, four of its ten parts carrying no arm). The
@@ -137,6 +137,182 @@ def store(k, state, restored=(), part=''):
     return True, left, 'STORED (%d keys, %d left out and restored by the caller: %s)' % (len(keep), len(left), sorted(left) or 'NONE')
 
 
+# ================================================================ v1.39.11: THE SESSION'S TRANSCRIPT READ ONCE, BY ITS NEW LINES
+# At the first replay of b771's pre-run (05:48Z) standing-a2 read its state from the cache and still spent 348 s in the phase "the banks and
+# the state" against b771's 370 s: the part's commands are captured afresh (edit_route.capture, through the record's capture) and its
+# background calls read (b698_record._bg_calls over _session_rows), each reading the whole session transcript in every part. Each reader's
+# per-line result is kept here with the byte offset it read to; a later part reads only the bytes after it, and the whole file where the file
+# is shorter than the offset or its opening or the 4096 bytes before the offset moved. A trailing line with no line end is read and not
+# kept. Each reader is replaced only where its source is the one this copy was made from (SOURCES: the def's lines, CRLF set to LF,
+# sha256's first 16), and left as it stands where it moved, the reason printed.
+SOURCES = {('edit_route', 'capture'): '3b529a5feccda22c', ('b698_record', '_session_rows'): 'a1240e2729f1eac0',
+           ('b698_record', '_bg_calls'): 'a625e5d569dd384a'}
+INC_PREFIX = 'inc_'
+
+
+def src_digest(path, name):
+    import ast
+    try:
+        text = io.open(path, encoding='utf-8', errors='replace').read().replace('\r\n', '\n')
+    except OSError:
+        return 'UNREAD'
+    lines = text.split(NL)
+    for node in ast.parse(text).body:
+        if isinstance(node, ast.FunctionDef) and node.name == name:
+            return hashlib.sha256(NL.join(lines[node.lineno - 1:node.end_lineno]).encode('utf-8')).hexdigest()[:16]
+    return 'ABSENT'
+
+
+def _sha(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+def inc_read(path, tag, per_line, init):
+    """(state, read) -- per_line(state, line) applied to every line of the file in order, reading only the bytes past the offset kept for
+    (tag, path); read = (whole file?, bytes read). The file is opened by the builtin open, as the readers it serves open it."""
+    import copy
+    sk = os.path.join(DIR, INC_PREFIX + _sha(('%s|%s' % (tag, os.path.abspath(path).replace('\\', '/').lower())).encode('utf-8'))[:24] + '.pickle')
+    st = None
+    with open(path, 'rb') as fh:
+        fh.seek(0, 2)
+        size = fh.tell()
+        if in_force() and os.path.exists(sk):
+            try:
+                with open(sk, 'rb') as sf:
+                    st = pickle.load(sf)
+            except Exception:   # noqa: BLE001 -- an unreadable state is read as none
+                st = None
+            if st is not None:
+                off = st['offset']
+                fh.seek(0)
+                head = fh.read(min(4096, off))
+                fh.seek(max(0, off - 4096))
+                tail = fh.read(off - max(0, off - 4096))
+                if off > size or _sha(head) != st['head'] or _sha(tail) != st['tail']:
+                    st = None
+        whole = st is None
+        if st is None:
+            st = dict(offset=0, head=_sha(b''), tail=_sha(b''), state=init())
+        fh.seek(st['offset'])
+        data = fh.read()
+    cut = data.rfind(b'\n') + 1
+    state = st['state']
+    for ln in io.TextIOWrapper(io.BytesIO(data[:cut]), encoding='utf-8', errors='replace'):
+        per_line(state, ln)
+    st['offset'] += cut
+    if in_force():
+        with open(path, 'rb') as fh:
+            head = fh.read(min(4096, st['offset']))
+            fh.seek(max(0, st['offset'] - 4096))
+            st['tail'] = _sha(fh.read(st['offset'] - max(0, st['offset'] - 4096)))
+        st['head'] = _sha(head)
+        os.makedirs(DIR, exist_ok=True)
+        with open(sk + '.tmp', 'wb') as sf:
+            pickle.dump(st, sf, protocol=pickle.HIGHEST_PROTOCOL)
+        os.replace(sk + '.tmp', sk)
+    if data[cut:]:
+        state = copy.deepcopy(state)
+        for ln in io.TextIOWrapper(io.BytesIO(data[cut:]), encoding='utf-8', errors='replace'):
+            per_line(state, ln)
+    return state, (whole, len(data))
+
+
+READS = []   # ### (reader, whole file?, bytes read) of this process, for the part's line
+
+
+def _take_line(since, label):
+    def f(out, ln):
+        try:
+            j = json.loads(ln)
+        except ValueError:
+            return
+        ts = j.get('timestamp') or ''
+        if since is not None and ts < since:
+            return
+        msg = j.get('message') or {}
+        for c in (msg.get('content') or []) if isinstance(msg.get('content'), list) else []:
+            if isinstance(c, dict) and c.get('type') == 'tool_use' and c.get('name') in ('Bash', 'PowerShell'):
+                out.append({'tool': c['name'], 'ts': ts, 'src': label, 'cmd': (c.get('input') or {}).get('command', '')})
+    return f
+
+
+def capture(jsonl, anchor, subagent_dir=None):
+    """edit_route.capture (its source at SOURCES), each file's lines read once by inc_read."""
+    start = None
+    for ln in io.open(jsonl, encoding='utf-8', errors='replace'):
+        if anchor in ln:
+            try:
+                j = json.loads(ln)
+            except ValueError:
+                continue
+            if j.get('type') == 'user' and not j.get('isCompactSummary'):
+                start = j.get('timestamp')
+                break
+    if start is None:
+        return []
+
+    def take(path, label):
+        out, rd_ = inc_read(path, 'capture|%s|%s' % (label, start), _take_line(start, label), list)
+        READS.append(('capture ' + label.split(' ')[0], rd_[0], rd_[1]))
+        return [dict(r) for r in out]
+    rows = take(jsonl, 'seat')
+    if subagent_dir and os.path.isdir(subagent_dir):
+        for f in sorted(os.listdir(subagent_dir)):
+            if f.endswith('.jsonl'):
+                rows += take(os.path.join(subagent_dir, f), 'subagent ' + f[:-6])
+    rows.sort(key=lambda r: r['ts'])
+    for i, r in enumerate(rows):
+        r['n'] = i + 1
+    return rows
+
+
+def _bg_line(anc):
+    def f(st, raw):
+        st['i'] += 1
+        try:
+            o = json.loads(raw)
+        except ValueError:
+            return
+        if st['start'] is None and anc in raw.replace('’', "'") and o.get('type') == 'user' and not o.get('isCompactSummary'):
+            st['start'] = st['i']
+        if st['start'] is None or o.get('type') != 'assistant':
+            return
+        for c in (o.get('message') or {}).get('content') or []:
+            if isinstance(c, dict) and c.get('type') == 'tool_use' and (c.get('input') or {}).get('run_in_background'):
+                st['bg'].append((o.get('timestamp'), (c.get('input') or {}).get('command')))
+    return f
+
+
+def bg_calls_of(K, proj):
+    """b698_record._bg_calls over its _session_rows (their sources at SOURCES), each session's lines read once by inc_read."""
+    out = set()
+    for sid, anc in ((K.SESSION_ID, K.ANCHOR),) + tuple(K.SESSIONS_AFTER):
+        st, rd_ = inc_read('%s/%s.jsonl' % (proj, sid), 'bg|%s' % anc, _bg_line(anc), lambda: dict(i=0, start=None, bg=[]))
+        READS.append(('background calls', rd_[0], rd_[1]))
+        if st['start'] is None and sid != K.SESSION_ID:
+            sys.exit('### THE ANCHOR %r IS NOT A USER LINE OF SESSION %s -- NOTHING WRITTEN' % (anc, sid))
+        out |= set(tuple(x) for x in st['bg'])
+    return out
+
+
+def patch_readers(er, r):
+    """edit_route.capture and b698_record._bg_calls replaced by the readers above where in force and where each source is SOURCES'; the
+    reason returned for the part's line."""
+    if not in_force():
+        return 'THE TRANSCRIPT`S READERS AS THEY STAND (RELAY_STATE_CACHE=off)'
+    moved = ['%s.%s' % (m, n) for (m, n), d in SOURCES.items()
+             if src_digest((er if m == 'edit_route' else r).__file__, n) != d]
+    if moved:
+        return 'THE TRANSCRIPT`S READERS AS THEY STAND: the source moved for %s' % ', '.join(moved)
+    er.capture = capture
+    r._bg_calls = lambda: bg_calls_of(r.K, r.PROJ)
+    return 'THE TRANSCRIPT`S READERS BY THEIR NEW LINES (edit_route.capture, b698_record._bg_calls)'
+
+
+def reads_line():
+    return ', '.join('%s %s %d bytes' % (n, 'WHOLE' if w else 'NEW', b) for n, w, b in READS) or 'NONE READ'
+
+
 # ================================================================ the planted controls, in a temporary repository
 CTL_PREFIX = 'statecache_ctl_'
 
@@ -214,10 +390,109 @@ def controls():
         os.utime(_path(k1), (time.time() - MAX_AGE - 60,) * 2)
         g8, w8 = load(k1)
         out.append(('U8 a cache older than MAX_AGE: not read', g8 is None and w8.startswith('OLDER'), w8))
+        out += _transcript_controls(base)
     finally:
         globals()['DIR'] = old_dir
         _rm(base)
     out.append(('U9 the temporary repository and its cache removed', not os.path.exists(base), 'removed' if not os.path.exists(base) else 'STANDS'))
+    return out
+
+
+def _jl(**o):
+    return json.dumps(o, ensure_ascii=False) + NL
+
+
+def _tool(ts, name, cmd, bg=False):
+    inp = dict(command=cmd, run_in_background=True) if bg else dict(command=cmd)
+    return _jl(type='assistant', timestamp=ts, uuid='u' + ts[-3:-1], message=dict(content=[dict(type='tool_use', name=name, input=inp)]))
+
+
+def _original(rel, names, ctl_dir):
+    """the named functions of a tracked tool, executed from their own source lines, the one string constant naming the session folder's
+    transcript (it ends '/%s.jsonl') pointed at the control's folder; nothing of the tool imported."""
+    import ast
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    text = io.open(os.path.join(root, *rel.split('/')), encoding='utf-8', errors='replace').read().replace('\r\n', '\n')
+    lines = text.split(NL)
+    src = []
+    for node in ast.parse(text).body:
+        if isinstance(node, ast.FunctionDef) and node.name in names:
+            src.append(NL.join(lines[node.lineno - 1:node.end_lineno]))
+    mod = ast.parse(NL.join(src))
+    hits = []
+    for n in ast.walk(mod):
+        if isinstance(n, ast.Constant) and isinstance(n.value, str) and n.value.endswith('/%s.jsonl'):
+            n.value = ctl_dir.replace('\\', '/') + '/%s.jsonl'
+            hits.append(1)
+    return compile(mod, '<%s>' % rel, 'exec'), len(hits)
+
+
+def _transcript_controls(base):
+    """U10-U14, v1.39.11: the transcript's readers against the tracked tools' own functions over a planted session."""
+    import types
+    out = []
+    tdir = os.path.join(base, 'cache', 'projects')
+    os.makedirs(tdir, exist_ok=True)
+    sid = 'ctl00000-0000-0000-0000-000000000000'
+    path = os.path.join(tdir, sid + '.jsonl')
+    anc = 'RULING (X900) BEGIN'
+    first = (_jl(type='user', timestamp='2026-01-01T00:00:00Z', uuid='u0', message=dict(content='before the ruling')) +
+             _jl(type='user', timestamp='2026-01-01T00:00:01Z', uuid='u1', message=dict(content=anc + ' the ruling')) +
+             _tool('2026-01-01T00:00:02Z', 'Bash', 'ls') + 'not a json line\n' +
+             _tool('2026-01-01T00:00:03Z', 'PowerShell', 'Get-Date', bg=True) + _tool('2026-01-01T00:00:04Z', 'Read', 'x'))
+    more = _tool('2026-01-01T00:00:05Z', 'Bash', 'git status') + _tool('2026-01-01T00:00:06Z', 'Bash', 'sleep 1', bg=True)
+    partial = _tool('2026-01-01T00:00:07Z', 'Bash', 'pwd').rstrip(NL)
+    with open(path, 'wb') as fh:
+        fh.write(first.encode('utf-8'))
+    T_ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    if T_ not in sys.path:
+        sys.path.insert(0, T_)
+    import edit_route as ER_
+    orig_capture = ER_.capture
+    a1, b1 = orig_capture(path, anc), capture(path, anc)
+    r1 = list(READS)
+    with open(path, 'ab') as fh:
+        fh.write(more.encode('utf-8'))
+    a2, b2 = orig_capture(path, anc), capture(path, anc)
+    r2 = READS[len(r1):]
+    out.append(('U10 the commands captured by their new lines equal edit_route.capture`s own, at the first read and after two lines appended (read NEW)',
+                a1 == b1 and a2 == b2 and len(a1) == 2 and len(a2) == 4 and r2 and not r2[-1][1] and r2[-1][2] == len(more.encode('utf-8')),
+                'rows %d and %d, equal %s and %s ; the second read %s' % (len(a1), len(a2), a1 == b1, a2 == b2, reads_line())))
+    with open(path, 'ab') as fh:
+        fh.write(partial.encode('utf-8'))
+    a3, b3 = orig_capture(path, anc), capture(path, anc)
+    with open(path, 'ab') as fh:
+        fh.write(NL.encode('utf-8'))
+    a4, b4 = orig_capture(path, anc), capture(path, anc)
+    out.append(('U11 a last line with no line end: read and not kept; equal before and after its line end is written', a3 == b3 and a4 == b4 and len(a3) == 5,
+                'rows %d and %d, equal %s and %s' % (len(a3), len(a4), a3 == b3, a4 == b4)))
+    with open(path, 'rb') as fh:
+        body = fh.read()
+    with open(path, 'wb') as fh:
+        fh.write(body.replace(b'before the ruling', b'BEFORE THE RULING', 1))
+    n0 = len(READS)
+    a5, b5 = orig_capture(path, anc), capture(path, anc)
+    out.append(('U12 the transcript`s opening altered: the whole file read again, equal', a5 == b5 and READS[n0][1],
+                'equal %s ; the read %s' % (a5 == b5, 'WHOLE' if READS[n0][1] else 'NEW')))
+    code, hits = _original('tools/b698_record.py', ('_session_rows', '_bg_calls'), tdir)
+    K_ = types.SimpleNamespace(SESSION_ID=sid, ANCHOR=anc, SESSIONS_AFTER=())
+    ns = dict(io=io, json=json, sys=sys, K=K_)
+    exec(code, ns)
+    o1, n1 = ns['_bg_calls'](), bg_calls_of(K_, tdir)
+    with open(path, 'ab') as fh:
+        fh.write(_tool('2026-01-01T00:00:08Z', 'Bash', 'sleep 2', bg=True).encode('utf-8'))
+    o2, n2 = ns['_bg_calls'](), bg_calls_of(K_, tdir)
+    out.append(('U13 the background calls by their new lines equal b698_record`s own _bg_calls over _session_rows (their source lines run on the '
+                'planted session), before and after a line appended', hits == 1 and o1 == n1 and o2 == n2 and len(o2) == 3,
+                'the session folder`s constant pointed %d ; calls %d and %d, equal %s and %s' % (hits, len(o1), len(o2), o1 == n1, o2 == n2)))
+    fake = os.path.join(base, 'cache', 'edit_route.py')
+    with open(fake, 'w', encoding='utf-8') as fh:
+        fh.write('def capture(jsonl, anchor, subagent_dir=None):\n    return []\n')
+    er_ = types.SimpleNamespace(__file__=fake, capture='the module`s own')
+    r_ = types.SimpleNamespace(__file__=os.path.join(T_, 'b698_record.py'), _bg_calls='the module`s own', K=K_, PROJ=tdir)
+    why = patch_readers(er_, r_)
+    out.append(('U14 a reader whose source moved: nothing replaced, the reason named', er_.capture == 'the module`s own' and
+                r_._bg_calls == 'the module`s own' and 'moved' in why, why))
     return out
 
 

@@ -499,6 +499,7 @@ def sources(need=()):
     _SC = __import__('standing.statecache', fromlist=['load'])
     _sck, _scfp = _SC.key(RC_KEY, ROOT, (ROOT, PP), extra=('D:/.claude/settings.json',), heads=(EF, LV, KI))
     _hit, _scw = _SC.load(_sck)
+    _scr = _SC.patch_readers(ER, REC.R)   # ### v1.39.11 [S3]: the session's transcript read by its new lines (statecache.capture, bg_calls_of)
     face = read(FACE)
     lockn = sorted(f for f in os.listdir(D) if f.startswith('⟪ACT⟫_lockgate_notes'))
     tools = sorted(os.path.join(T, f) for f in os.listdir(T) if (f.startswith('⟪ACT⟫_') and f.endswith('.py')) or f in REPAIRED_TOOLS or f in NEW_TOOLS)
@@ -628,6 +629,7 @@ def sources(need=()):
     )
     _scs = _SC.store(_sck, S, restored=('REC', 'ER', 'tracked'), part=PART) if _hit is None else (False, [], _scw)   # ### v1.39.8 [S3]: stored before the part's own phases
     S['state_cache'] = ('READ FROM THE CACHE: ' if _hit is not None else 'READ BY THIS PART; ') + _scs[2] + ' ; the key ' + _sck
+    S['state_cache'] += ' ; %s: %s' % (_scr, _SC.reads_line())   # ### v1.39.11 [S3]
     S['first_delete_ts'] = _first_ts(cmds, lambda c: bool(REC.delete_shape(c)[0]))
     S['first_listing_ts'] = _first_ts(cmds, lambda c: re.search(r'branch\s+--merged', c) is not None)
     S['onset_cmds'] = [r['n'] for r in cmds if r['tool'] in ('Bash', 'PowerShell') and re.search(r'python[^\n|&;]*(b70\d_onset\.py|witness_balls\.py|witness_terms\.py)', r['cmd'])]
