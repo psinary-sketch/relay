@@ -42,6 +42,8 @@ v1.39.18, (R382)(5) and the author's answer of 2026-11-29 (data/b772_put_1.json,
                  with the commits of <from>..<to> in the live relay that changed it -- the author's condition: each such file one that a
                  slice of (4) changed, a differing file no slice changed counting as a moved verdict under (5)'s second sentence
   rootcheck      the root the replay's root route wrote (data/<act>_act_root.json's root) and the root arm's verdict line, against <root>
+v1.39.19: THE FILES' TIMES AT THE CLOCK -- each tracked file the clones check out given the live time where at or before the clock, else the
+  HEAD commit's time; a blob's file its commit's time (the first root replay's arm read all 311 banks as written after the root, 09:47Z)
 """
 import calendar
 import hashlib
@@ -493,7 +495,32 @@ def _blob_put(clone, spec):
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     with open(dst, 'wb') as fh:
         fh.write(data)
+    ct = int(_git(clone, 'log', '-1', '--format=%ct', r).strip())   # ### v1.39.19: the blob's file at its commit's time
+    os.utime(dst, (ct, ct))
     return p
+
+
+def _times(live, clone, ep, skip):
+    """v1.39.19, b772 events (42): THE FILES' TIMES AT THE CLOCK. A clone checks its files out at the make's own time, and the root arm's order
+    (tools/b698_record.py :1346) read each of b771's 311 banks as written after its root. Each tracked file of the clone not in `skip` is given
+    the live repository's time for it where that is at or before the clock, else the clone's HEAD commit's time. Returns (live, head) counts."""
+    head_ct = int(_git(clone, 'log', '-1', '--format=%ct', 'HEAD').strip())
+    n_live = n_head = 0
+    for rel in (x for x in _git(clone, 'ls-files').split(NL) if x.strip()):
+        if rel in skip:
+            continue
+        dst = os.path.join(clone, *rel.split('/'))
+        if not os.path.isfile(dst):
+            continue
+        src = os.path.join(live, *rel.split('/'))
+        t = os.path.getmtime(src) if os.path.isfile(src) else None
+        if t is not None and t <= ep:
+            n_live += 1
+        else:
+            t = head_ct
+            n_head += 1
+        os.utime(dst, (t, t))
+    return n_live, n_head
 
 
 def make(name, rev, stamp, overlay=(), blobs=(), ppblobs=()):
@@ -541,6 +568,8 @@ def make(name, rev, stamp, overlay=(), blobs=(), ppblobs=()):
             for spec in ppblobs:
                 _blob_put(clone, spec)
             rows.append(('  its working files set from a later commit`s blob (--pp-blob), uncommitted, by count', len(ppblobs)))
+            rows.append(('  its files` times at the clock (v1.39.19): the live time, at or before the clock ; the HEAD commit`s time', '%d ; %d' % _times(
+                pp, clone, ep, set(s.split(':', 1)[1] for s in ppblobs))))
     cand = set(x for x in _git(RELAY, 'diff', '--name-only', full, '--', 'data', 'tools').split(NL) if x.strip())
     cand |= set(x for x in _git(RELAY, 'ls-files', '--others', '--exclude-standard', '--', 'data', 'tools').split(NL) if x.strip())
     cand -= set(overlay)
@@ -563,6 +592,8 @@ def make(name, rev, stamp, overlay=(), blobs=(), ppblobs=()):
     for spec in blobs:
         _blob_put(root, spec)
     rows.append(('THE INPUTS SET FROM THE ACT`S OWN COMMITS BY THEIR BLOBS (--blob)', ', '.join(blobs) or 'NONE'))
+    rows.append(('THE FILES` TIMES AT THE CLOCK (v1.39.19): tracked files given the live time, at or before the clock ; the HEAD commit`s time',
+                 '%d ; %d' % _times(RELAY, root, ep, set(copied) | set(s.split(':', 1)[1] for s in blobs) | set(overlay))))
     meta['blobs'] = list(blobs)
     meta['ppblobs'] = len(ppblobs)
     tracked_at = set(x for x in _git(root, 'ls-files').split(NL) if x.strip())
