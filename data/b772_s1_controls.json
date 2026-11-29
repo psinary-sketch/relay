@@ -1,0 +1,226 @@
+{
+ "T": {
+  "name": "T THE TEMPLATES",
+  "templates": [
+   [
+    "address_scan",
+    308,
+    206,
+    206,
+    0,
+    0,
+    [],
+    [],
+    true
+   ],
+   [
+    "carry",
+    272,
+    199,
+    202,
+    5,
+    2,
+    [],
+    [],
+    true
+   ],
+   [
+    "lockgate",
+    161,
+    110,
+    117,
+    8,
+    1,
+    [],
+    [],
+    true
+   ],
+   [
+    "prepaths",
+    42,
+    27,
+    27,
+    0,
+    0,
+    [],
+    [],
+    true
+   ]
+  ],
+  "as_wanted": true,
+  "at": "2026-11-29T04:26:44Z"
+ },
+ "D": {
+  "name": "D THE DIVISION",
+  "rows": [
+   [
+    "arms.py equal to `actfile.py arms b770 b771`",
+    true,
+    74
+   ],
+   [
+    "b771: blocks in the act file 151, given by the arms 74 ; renders equal 7 of 7",
+    true,
+    74
+   ],
+   [
+    "b770: blocks in the act file 140, given by the arms 74 ; renders equal 7 of 7",
+    true,
+    74
+   ],
+   [
+    "the block of data/b772_ferry.txt: 10 keys (act, kind, ceiling_hours, last_slice_begun_by_hour, paper_served, clauses, expectations, defaults, texts, root_question) ; data/b771_ferry.txt: NONE",
+    true,
+    10
+   ],
+   [
+    "b772`s file from its block: 8243 lines, 152 blocks, stubs 18, the section `block 1` present ; the seven rendered 7 of 7",
+    true,
+    7
+   ]
+  ],
+  "as_wanted": true,
+  "at": "2026-11-29T04:26:56Z"
+ },
+ "P": {
+  "name": "P THE PLANTS",
+  "rows": [
+   [
+    "a digest compared after one byte appended",
+    false,
+    false
+   ],
+   [
+    "an arm altered by one line (O 8df6a527436b) moves checks`s render at b771",
+    true,
+    true
+   ],
+   [
+    "a template`s code line altered (prepaths) reads in T",
+    false,
+    false
+   ]
+  ],
+  "as_wanted": true,
+  "at": "2026-11-29T04:27:03Z"
+ },
+ "O1": {
+  "name": "O1 THE PROBE-PATH TOOL",
+  "rev": "e6961fbe",
+  "parent_head": false,
+  "tool": "prepaths",
+  "stamp": "2026-11-28T08:47:31Z",
+  "compared": [
+   [
+    "data/b771_pathrefusal.txt",
+    "624caacc",
+    "900d0b7e84292e25",
+    "900d0b7e84292e25",
+    true
+   ]
+  ],
+  "rows": [
+   [
+    "the run",
+    "CASE prepaths b771 EXIT 0 ; STDOUT 89 BYTES"
+   ]
+  ],
+  "relay_unmoved": true,
+  "snapshot_removed": true,
+  "seconds": 253,
+  "as_wanted": true,
+  "at": "2026-11-29T04:25:19Z"
+ },
+ "O2": {
+  "name": "O2 THE CARRY",
+  "rev": "aac58df2",
+  "parent_head": true,
+  "tool": "carry",
+  "stamp": "2026-11-28T09:31:30Z",
+  "compared": [
+   [
+    "data/b771_carry_lockgate.txt",
+    "aac58df2",
+    "fadd6ba2b52a7798",
+    "fadd6ba2b52a7798",
+    true
+   ]
+  ],
+  "rows": [
+   [
+    "the run",
+    "CASE carry b771 EXIT 0 ; STDOUT 1215 BYTES"
+   ]
+  ],
+  "relay_unmoved": true,
+  "snapshot_removed": true,
+  "seconds": 72,
+  "as_wanted": true,
+  "at": "2026-11-29T04:26:37Z"
+ },
+ "O3": {
+  "name": "O3 THE LOCK GATE",
+  "rev": "853c725d",
+  "parent_head": false,
+  "tool": "lockgate",
+  "stamp": "2026-11-28T16:15:08Z",
+  "compared": [
+   [
+    "data/b771_lockgate.json",
+    "b9834543",
+    "020b2ff937262909",
+    "020b2ff937262909",
+    true
+   ],
+   [
+    "data/b771_lockgate_notes.txt",
+    "b9834543",
+    "f31e1a4f9fe9c3c3",
+    "f31e1a4f9fe9c3c3",
+    true
+   ]
+  ],
+  "rows": [
+   [
+    "the run",
+    "CASE lockgate b771 EXIT 0 ; STDOUT 7884 BYTES"
+   ]
+  ],
+  "relay_unmoved": true,
+  "snapshot_removed": true,
+  "seconds": 47,
+  "as_wanted": true,
+  "at": "2026-11-29T04:19:47Z"
+ },
+ "O4": {
+  "name": "O4 THE ADDRESS SCAN",
+  "rev": "d7a433b5",
+  "parent_head": true,
+  "tool": "address_scan",
+  "stamp": "2026-11-28T23:46:17Z",
+  "compared": [
+   [
+    "data/b771_address_scan_commits.txt, its last run",
+    "1359e18d",
+    "a7776c78937c8f6b",
+    "a7776c78937c8f6b",
+    true
+   ]
+  ],
+  "rows": [
+   [
+    "the act`s untracked banks copied in",
+    37
+   ],
+   [
+    "the run",
+    "CASE address_scan b771 EXIT 0 ; STDOUT 2253 BYTES"
+   ]
+  ],
+  "relay_unmoved": true,
+  "snapshot_removed": true,
+  "seconds": 59,
+  "as_wanted": true,
+  "at": "2026-11-29T04:20:54Z"
+ }
+}

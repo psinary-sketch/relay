@@ -1,0 +1,46 @@
+b772 -- THE CONTROLS OF tools/standing/ v1.39.0, (R382)(4) [S1], THE ACT`S NUMBER AS AN ARGUMENT (tools/standing/v1390.py, 2026-11-29T04:27:09Z)
+
+### the ruling`s control: "each rebuilt tool run at --act b771 against b771`s banks gives b771`s banked output, compared by digest";
+### each row the control`s name, its run`s time and what it compared; the snapshot named by its role, never by its path.
+
+## O1 THE PROBE-PATH TOOL (run 2026-11-29T04:25:19Z): AS WANTED
+  the snapshot at e6961fbe ; the tool prepaths at --act b771, the clock at 2026-11-28T08:47:31Z ; the relay unmoved True ; the snapshot removed True ; 253 s
+  the run: CASE prepaths b771 EXIT 0 ; STDOUT 89 BYTES
+  data/b771_pathrefusal.txt at 624caacc: banked 900d0b7e84292e25 ; rebuilt 900d0b7e84292e25 ; EQUAL
+
+## O2 THE CARRY (run 2026-11-29T04:26:37Z): AS WANTED
+  the snapshot at aac58df2, HEAD at its parent ; the tool carry at --act b771, the clock at 2026-11-28T09:31:30Z ; the relay unmoved True ; the snapshot removed True ; 72 s
+  the run: CASE carry b771 EXIT 0 ; STDOUT 1215 BYTES
+  data/b771_carry_lockgate.txt at aac58df2: banked fadd6ba2b52a7798 ; rebuilt fadd6ba2b52a7798 ; EQUAL
+
+## O3 THE LOCK GATE (run 2026-11-29T04:19:47Z): AS WANTED
+  the snapshot at 853c725d ; the tool lockgate at --act b771, the clock at 2026-11-28T16:15:08Z ; the relay unmoved True ; the snapshot removed True ; 47 s
+  the run: CASE lockgate b771 EXIT 0 ; STDOUT 7884 BYTES
+  data/b771_lockgate.json at b9834543: banked 020b2ff937262909 ; rebuilt 020b2ff937262909 ; EQUAL
+  data/b771_lockgate_notes.txt at b9834543: banked f31e1a4f9fe9c3c3 ; rebuilt f31e1a4f9fe9c3c3 ; EQUAL
+
+## O4 THE ADDRESS SCAN (run 2026-11-29T04:20:54Z): AS WANTED
+  the snapshot at d7a433b5, HEAD at its parent ; the tool address_scan at --act b771, the clock at 2026-11-28T23:46:17Z ; the relay unmoved True ; the snapshot removed True ; 59 s
+  the act`s untracked banks copied in: 37
+  the run: CASE address_scan b771 EXIT 0 ; STDOUT 2253 BYTES
+  data/b771_address_scan_commits.txt, its last run at 1359e18d: banked a7776c78937c8f6b ; rebuilt a7776c78937c8f6b ; EQUAL
+
+## T THE TEMPLATES (run 2026-11-29T04:26:44Z): AS WANTED
+  address_scan rendered at b771 308 lines ; code lines copy 206, template 206 ; differing new 0, old 0 ; outside the set-by-code lines NONE
+  carry        rendered at b771 272 lines ; code lines copy 199, template 202 ; differing new 5, old 2 ; outside the set-by-code lines NONE
+  lockgate     rendered at b771 161 lines ; code lines copy 110, template 117 ; differing new 8, old 1 ; outside the set-by-code lines NONE
+  prepaths     rendered at b771 42 lines ; code lines copy 27, template 27 ; differing new 0, old 0 ; outside the set-by-code lines NONE
+
+## D THE DIVISION (run 2026-11-29T04:26:56Z): AS WANTED
+  arms.py equal to `actfile.py arms b770 b771`: True
+  b771: blocks in the act file 151, given by the arms 74 ; renders equal 7 of 7: True
+  b770: blocks in the act file 140, given by the arms 74 ; renders equal 7 of 7: True
+  the block of data/b772_ferry.txt: 10 keys (act, kind, ceiling_hours, last_slice_begun_by_hour, paper_served, clauses, expectations, defaults, texts, root_question) ; data/b771_ferry.txt: NONE: True
+  b772`s file from its block: 8243 lines, 152 blocks, stubs 18, the section `block 1` present ; the seven rendered 7 of 7: True
+
+## P THE PLANTS (run 2026-11-29T04:27:03Z): AS WANTED
+  a digest compared after one byte appended: False
+  an arm altered by one line (O 8df6a527436b) moves checks`s render at b771: True
+  a template`s code line altered (prepaths) reads in T: False
+
+### ### **[S1]`S CONTROLS : 7 OF 7 AS WANTED.**
