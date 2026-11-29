@@ -419,7 +419,10 @@ def summaries():
         m_ = re.search(r"(?ms)^    \(%d\) .*?(?=^    \(\d+\) |^\S|\Z)" % n_, src_)
         return m_.group(0) if m_ else ''
     FOUND_AFTER_B769 = set()   # ### b772: no row left out by number; the name kept from b771's reader
-    BODY_SUMMARIES = {'41': 'An eighth summary, its boundary at transcript :6729'}
+    # ### b772 (the Edit tool, 2026-11-29T23:13Z, data/b772_events.txt (77)): the eighteenth summary stands in the body of the author's
+    # ### row (63) alone ("An eighteenth summary, its boundary at transcript :15275"), as the eighth in (41); the count read against the
+    # ### chain read's boundaries by hand before the face is composed: 21, the last at :17646
+    BODY_SUMMARIES = {'41': 'An eighth summary, its boundary at transcript :6729', '63': 'An eighteenth summary, its boundary at transcript :15275'}
     for n_, ph_ in BODY_SUMMARIES.items():
         if ph_ not in ' '.join(_row(int(n_), t).split()):
             raise SystemExit("REFUSED: the events bank's row (%s) does not carry the summary its body was read to name" % n_)

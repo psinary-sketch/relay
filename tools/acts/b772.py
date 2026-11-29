@@ -5501,14 +5501,16 @@ def _ceiling_amended_b772():
             sys.exit('### AN AMENDMENT ROW STANDS AND THE PRICE JSON CARRIES NO AMENDED CEILING -- NOTHING COMPOSED')
         return 'No amendment row of (3).'
     bl_ = re.match(r'data/b772_author_words_preseal\.txt :(\d+)$', (am_[0].get('bank') if len(am_) == 1 else '') or '')
-    il_ = re.search(r'(?m)^  the seat idle from its restatement at (\d\d:\d\d:\d\dZ) \(transcript :(\d+)\) to the author`s word at (\d\d:\d\d:\d\dZ) '
-                    r'\(transcript :(\d+)\): ([\d.]+) h$', rdn('%s_ceiling.txt' % ACT))
-    if not bl_ or not il_ or '36 hours from the opening row, in place of the 30 of (R382)(3)' not in (am_[0].get('words') or ''):
+    # ### b772, Component 4 (the Edit tool, 2026-11-29T23:30Z, data/b772_defects.txt (n')): the idle line's match named idle_, where il_
+    # ### made the report dry (tools/standing/reportdry.py :71-:76) read record 21's unevaluated il_ live through this reached function
+    idle_ = re.search(r'(?m)^  the seat idle from its restatement at (\d\d:\d\d:\d\dZ) \(transcript :(\d+)\) to the author`s word at (\d\d:\d\d:\d\dZ) '
+                      r'\(transcript :(\d+)\): ([\d.]+) h$', rdn('%s_ceiling.txt' % ACT))
+    if not bl_ or not idle_ or '36 hours from the opening row, in place of the 30 of (R382)(3)' not in (am_[0].get('words') or ''):
         sys.exit('### THE AMENDMENT ROW, ITS LINE IN THE AUTHOR-WORDS BANK OR THE CEILING READ`S IDLE LINE NOT READ -- NOTHING COMPOSED')
     return ('The ceiling for this act’s close %d hours from the opening row, to %s, in place of (3)’s %d ending at %s, by the author’s word of '
             '2026-11-29, its line 3, banked as amendment row 1 (relay data/b772_amendments.json, data/b772_author_words_preseal.txt :%s) and entered in '
             'data/b772_price.json, the bank the ceiling read takes its figure from; the seat stood idle %s h, from its restatement at %s to that word.' % (
-                int(pj_['ceiling_amended_h']), pj_['ceiling_amended_end'], int(pj_['ceiling_h']), pj_['ceiling_end'], bl_.group(1), il_.group(5), il_.group(1)))
+                int(pj_['ceiling_amended_h']), pj_['ceiling_amended_end'], int(pj_['ceiling_h']), pj_['ceiling_end'], bl_.group(1), idle_.group(5), idle_.group(1)))
 
 
 def _finding_text_b772(f, S, rep, tot):
