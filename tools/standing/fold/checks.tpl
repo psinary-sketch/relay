@@ -493,6 +493,12 @@ def sources(need=()):
     import additive_shared as ADD
     import chain_page as CP
     REC = REC0
+    # ### v1.39.8, (R382)(4) [S3], THE SUITE'S STATE READ ONE TIME (tools/standing/statecache.py): the banks and the state of the dict below read by
+    # ### the run's first part and stored; a later part of the same run, every input unchanged (the relay's and the papers' status by the bytes of
+    # ### each path, the kernels' heads, the settings), reads them from the cache; its commands captured afresh; RELAY_STATE_CACHE=off reads none
+    _SC = __import__('standing.statecache', fromlist=['load'])
+    _sck, _scfp = _SC.key(RC_KEY, ROOT, (ROOT, PP), extra=('D:/.claude/settings.json',), heads=(EF, LV, KI))
+    _hit, _scw = _SC.load(_sck)
     face = read(FACE)
     lockn = sorted(f for f in os.listdir(D) if f.startswith('⟪ACT⟫_lockgate_notes'))
     tools = sorted(os.path.join(T, f) for f in os.listdir(T) if (f.startswith('⟪ACT⟫_') and f.endswith('.py')) or f in REPAIRED_TOOLS or f in NEW_TOOLS)
@@ -507,7 +513,7 @@ def sources(need=()):
     cmds = capture_now()
     ranking = (rd('b705_i6_ranking.txt') or '').split(NL)
     gz_g, gz_p = os.path.join(D, '⟪ACT⟫_grid.json.gz'), os.path.join(D, '⟪ACT⟫_pairs.json.gz')
-    S = dict(
+    S = dict(_hit, REC=REC, ER=ER, cmds=cmds, tracked=lambda p: bool(gs(ROOT, 'ls-files', '--', p).strip())) if _hit is not None else dict(
         REC=REC, ER=ER, face=face, ferry=rd('⟪ACT⟫_ferry.txt'), scan=rd('⟪ACT⟫_ferry_scan.txt'), stepz=rd('⟪ACT⟫_stepzero.txt'),
         readfirst=rd('⟪ACT⟫_readfirst.txt'), defects=rd('⟪ACT⟫_defects.txt'),
         lock=read(os.path.join(D, lockn[-1])) if lockn else '', lock_epoch=utc_epoch(face, 'locked at (UTC)'),
@@ -620,6 +626,8 @@ def sources(need=()):
         plog=[(l.split(' ', 2)[0], l.split(' ', 2)[2] if l.count(' ') >= 2 else '', int(l.split(' ', 2)[1])) for l in
               gs(PP, 'log', '--reverse', '--format=%h %ct %s', PRE['pp'] + '..HEAD').split(NL) if l.strip()],
     )
+    _scs = _SC.store(_sck, S, restored=('REC', 'ER', 'tracked'), part=PART) if _hit is None else (False, [], _scw)   # ### v1.39.8 [S3]: stored before the part's own phases
+    S['state_cache'] = ('READ FROM THE CACHE: ' if _hit is not None else 'READ BY THIS PART; ') + _scs[2] + ' ; the key ' + _sck
     S['first_delete_ts'] = _first_ts(cmds, lambda c: bool(REC.delete_shape(c)[0]))
     S['first_listing_ts'] = _first_ts(cmds, lambda c: re.search(r'branch\s+--merged', c) is not None)
     S['onset_cmds'] = [r['n'] for r in cmds if r['tool'] in ('Bash', 'PowerShell') and re.search(r'python[^\n|&;]*(b70\d_onset\.py|witness_balls\.py|witness_terms\.py)', r['cmd'])]
@@ -2215,6 +2223,7 @@ def main():
                                               if PRERUN else 'a mid-act re-run; no table regenerated.'))
     rec('=' * 104)
     S = sources(NEED[PART])
+    rec('  ### v1.39.8, (R382)(4) [S3], THE RUN`S STATE: %s' % S.get('state_cache'))
     S['pushed'] = pushed
     if PART == 'standing-b3' and not _CAD.chain_quarters_run('⟪ACT⟫', ROOT):   # ### v1.38.27, (R378)(8) [K27]: no first half joined; G-ACTROOT-VERIFY reads b3's half and the boundary
         S['half_a'] = dict(head=gs(ROOT, 'rev-parse', 'HEAD'), acts=[], reads={}, boundary={}, quarters=False)
