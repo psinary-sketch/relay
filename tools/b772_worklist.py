@@ -727,7 +727,7 @@ DIFFERS_LINE = None   # ### LEFT EMPTY BY (R382)(2): no DIFFERS entry, the paper
 ERRATA_LINE = None   # ### LEFT EMPTY BY (R382)(2): ERRATA not written at this act, the papers taking the entry and the trail lines alone (N5) (b772, Component 4: where b771's clause stood). b771's words: LEFT EMPTY BY (R381)(2): ERRATA not written at this act (N3; b771, Component 4: where b770's clause (R380)(12) stood) ("REGISTRY, ERRATA, the census, the register and SPIRAL_MAP.md not written"), so no entry line; b770, Component 5 (the Edit tool): set where the carry left b769's 1163 (E-2026-11-25-1, PLACE-papers 5111e451) under b770's name, the errata override of checks 53 reading K.ERRATA_LINE is None
 ERRATA_LINE_B769 = 1163   # ### b769's: E-2026-11-25-1 at ERRATA :1163 (group c3, PLACE-papers 5111e451), kept beside, read by nothing
 ERRATA_LINE_B764 = 1149   # ### b764 (R374)(9)(a): [E1], E-2026-11-21-1, at ERRATA's end from :1149, PLACE-papers 772d5cf0, kept beside
-C2_PLAN_FIRST = None   # ### no plan and no dispatch at this act ((R382)(11))
+C2_PLAN_FIRST = None   # ### LEFT EMPTY BY (R382)(11): no plan and no dispatch at this act (marked at Component 4 after the act part's second probe withheld G-DERIVATION-GRADED on it, 14:36:13Z)
 C2_RELAY = None   # ### the last of Component 2's relay commits
 # ### (R366)(4): each tool of the map beside its banks -- (name, generator, the generator's commits before the bank, bank, the bank's commit)
 C2_MAP = (('the constellation rerun', 'tools/b772_constellation.py', ('3e112065', 'd2f78fab', '16ba8fbb', 'e4701c5f'),
