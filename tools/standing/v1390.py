@@ -220,7 +220,10 @@ def O2():
 
 
 def O3():
-    return snapshot_case('O3 THE LOCK GATE', 'b9834543', True, ['data/b771_lockgate.json', 'data/b771_lockgate_notes.txt'], 'lockgate',
+    # ### v1.39.5 (O3 at 04:11:34Z and 04:15:37Z, the face 6fdd7535 against a8d2317b; scratch face772.py, 04:15:59Z): the lock commit
+    # ### b9834543 wrote the face's lock lines, the step row and the scan bank beside the gate's two banks, so the gate's state at 16:15:08Z is
+    # ### the tree of its parent 853c725d (the face there a8d2317b, the gate's banks absent); the two banks compared with b9834543's blobs
+    return snapshot_case('O3 THE LOCK GATE', '853c725d', False, ['data/b771_lockgate.json', 'data/b771_lockgate_notes.txt'], 'lockgate',
                          '2026-11-28T16:15:08Z', 0, ['b771', 'data/b771_registration_2026-11-28.txt'],
                          [('data/b771_lockgate.json', ('b9834543', 'data/b771_lockgate.json')),
                           ('data/b771_lockgate_notes.txt', ('b9834543', 'data/b771_lockgate_notes.txt'))])
