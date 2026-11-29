@@ -1,14 +1,24 @@
 # HANDOFF
 
-*Written whole by `tools/standing/handoff.py` (tools/standing/ v1.38.33) at relay `ad351148` and PLACE-papers `423a6b78`, 2026-11-27T12:21:55Z, from the banks: the closings and ferries of b758 to b769 (data/<act>_closing.txt :1, data/<act>_ferry.txt), data/b770_ferry.txt (the holds), PLACE-papers OPEN_TRAILS.md (the Next and the open orders), REGISTRY.md, FINDINGS.md, phase1.5/method/INSTRUMENTS.md and the census, and the relay`s standing clauses, rules banks and registrations banks; edited by no hand ((R364)(5)[H1]). Its earlier pages stand in this file`s history.*
+*Written whole by `tools/standing/handoff.py` (tools/standing/ v1.39.21) at relay `1143a954` and PLACE-papers `7124aef2`, 2026-11-29T22:55:36Z, from the banks: the closings and ferries of b759 to b771 (data/<act>_closing.txt :1, data/<act>_ferry.txt), data/b772_ferry.txt (the holds), PLACE-papers OPEN_TRAILS.md (the Next and the open orders), REGISTRY.md, FINDINGS.md, phase1.5/method/INSTRUMENTS.md and the census, and the relay`s standing clauses, rules banks and registrations banks; edited by no hand ((R364)(5)[H1]). Its earlier pages stand in this file`s history.*
 
 ## The holds in force
 
-The last ruling`s clause on them, data/b770_ferry.txt :45:
+The last ruling`s clause on them, data/b772_ferry.txt :52:
 
-> (12) THE DRAFT stands at no version: the draft 23228113 was discarded at b749 (REGISTRY :1247), and none is made at this act. No deposit and no Zenodo call; no kernel touched beyond SIDE-explicit-formula; no push forced; no tag cut or moved beyond v0.47 under (4); no kernel branch removed; no sentence of a paper written or edited; REGISTRY, ERRATA, the census, the register and SPIRAL_MAP.md not written; nothing fetched from the web by the seat; nothing computed at a zero, and the window's frequency read by name and not printed. tools/research/reproduce.py's full run is made and banked as the standing clauses order it, and the rows of a bank of zeros that the run itself reads are read by it and by nothing else.
+> (11) THE DRAFT stands at no version: the draft 23228113 was discarded at b749 (REGISTRY :1247), and none is made at this act. Nothing deposits and nothing is written to Zenodo. Nothing is built and no dispatch is sent. No tag is cut or moved, no kernel branch is removed, no push is forced. No author identifier, host folder or account name stands in anything the act writes.
 
 ## The last twelve acts, newest first
+
+### b771
+
+data/b771_closing.txt :1:
+
+> b771 closed: relay 597e72b7, PLACE-papers 7124aef; suite 109 of 116; root 284f73fe2d67738c…; 2 prompts answered; scores 8 of 8 HELD; 23 defects
+
+data/b771_ferry.txt :13, THE ACT`S PLACE:
+
+> (2) THE ACT'S PLACE. The author answered b770's root with the tip (data/b770_author_answers.txt, the answer to the prompt named b771). By the author's choice of 2026-11-27, returned to the navigator after the halt, a closing act comes ahead of the tip: this act closes b770 and writes nothing else of substance, and the tip is the act this act's root names.
 
 ### b769
 
@@ -120,25 +130,15 @@ data/b760_places.txt :8, THE ACT`S PLACE:
 
 > THE ACT'S PLACE. The control's statements stood on main and the Epstein document still read as five sections under nine dated notes. b759 entered the document at v0.2 from those statements, landed the failure of positivity in the criterion's own form, reproduced the appendix's table, and re-cut fourteen sentences elsewhere in the corpus to what is proved, compiled and observed.
 
-### b758
-
-data/b758_closing.txt :1:
-
-> b758 closed: relay c25f8b53, PLACE-papers 4ea4194; suite 111 of 116; root 81ae9220f799745e…; 3 prompts answered; scores 7 of 8 HELD; 8 defects
-
-data/b760_places.txt :7, THE ACT`S PLACE:
-
-> THE ACT'S PLACE. b757 built the control's parts and left them on branches. b758 joined them on one main under one tag and landed the two coefficient statements and the wide direction, so that sections 6 to 8 of the Epstein document could be written from compiled statements on main.
-
 ## The Next
 
-PLACE-papers OPEN_TRAILS.md :19591, the trail of b769 headed at :19527:
+PLACE-papers OPEN_TRAILS.md :19669, the trail of b771 headed at :19613:
 
-> **Next:** the act after this one, as the author answers at the root (the answers bank) ((R379)(13)): relay data/b769_author_answers.txt :14, the author chose: b770 is the tip, as recommended: the Day 1 record brought current with the monograph's next edition taking b769's fact items, beside it the record of SIDE-explicit-formula at v0.46 and The Epstein Control Object at the deposit rubric, the four parts of the act-root chain run again, and nothing published before my word at a prompt of its own. The Lean act waits until I have read the navigator's (R380), cut to the parts I have read.; as put: THE TIP, the draft of the Day 1 record brought current with the monograph’s next edition taking this act’s fact items, the Day 1 files at their current editions and the description at a sixth edition from the navigator’s text, beside it the record of SIDE-explicit-formula at v0.46 and The Epstein Control Object at the deposit rubric, the four parts of the act-root chain run again and nothing published before the author’s word at a prompt of its own; or THE LEAN ACT, the composition of (7)(a), the criterion’s bounded-support form for a configuration and the price of a shorter window for the control’s failure; or another the author names; the open orders whose status names b770 (OPEN_TRAILS, read at closing time): NONE.
+> **Next:** the act after this one, as the author answers at the root (the answers bank) ((R381)(9)): relay data/b771_author_answers.txt :17, the author chose: Another route, by the author's word of 2026-11-27. The act after b771 is an act that rebuilds the close of an act and writes to no paper and no kernel, under a ruling the navigator writes after the executor's own diagnosis of the close. The tip follows that act, in three parts, and still serves The Epstein Control Object at Discriminant -23 and its next edition.; as put: THE TIP, the act after this one, under the ruling the navigator has drafted ahead of it; or another the author names; the open orders whose status names b772 (OPEN_TRAILS, read at closing time): NONE.
 
 ## The open orders
 
-69 open of 229 orders, read by `tools/standing/orders.py` from PLACE-papers OPEN_TRAILS.md at `423a6b78`:
+69 open of 229 orders, read by `tools/standing/orders.py` from PLACE-papers OPEN_TRAILS.md at `7124aef2`:
 
 `W-ORD-ROUTE-DE-EQUIV`, `W-ORD-P2-9-RESYNC`, `W-ORD-IMP2-TAU`, `W-ORD-LI-WEIL-BRIDGE`, `W-ORD-LI-FAMILY-CONTROL`, `W-ORD-FLOOR-HELD-AXES`, `W-ORD-MATCHER-SHAPE`, `W-ORD-EXACT-SUPPORT`, `W-ORD-STRICT-BOUND`, `W-ORD-SEAM-UPSTREAM`, `W-ORD-DETECTION-REGION`, `W-ORD-POWER-SWEEP`, `W-ORD-STORMER-CLASH`, `W-ORD-DEPRECATIONS`, `W-ORD-KEIPER-FACE`, `W-ORD-PNT-CHI`, `W-ORD-VENDOR-FINALMULT`, `W-ORD-ZETA23-SERIAL-BUILD`, `W-ORD-PREMISE-BOUNDPREMISES`, `W-ORD-PREMISE-NONTRIVIALZEROEXISTSINSTRIP`, `W-ORD-PREMISE-PERCLASSEXCLUDES`, `W-ORD-PREMISE-REGISTER4-CHANNELINEQUALITY`, `W-ORD-PREMISE-REGISTER4-POSITIVITY`, `W-ORD-PREMISE-ZEROACTINGPAIRING`, `W-ORD-PREMISE-IS-XI-ZERO`, `W-ORD-STATEMENT-PIN`, `W-ORD-H2-PI1`, `W-ORD-LATE-BANKS`, `W-ORD-READER-COMPREHENSION`, `W-ORD-TESTS-WITH-THE-LISTS-IN-FORCE`, `W-ORD-CLOSE-PAIR-BENCH`, `W-ORD-E2-SEPARATION`, `W-ORD-ROOT-BINARY-BANK`, `W-ORD-BESSEL-BOUND-TIGHTEN`, `W-ORD-GRADE-MOVED`, `W-ORD-PRINT-TARGETS`, `W-ORD-ABSENT-DECLARATIONS`, `W-ORD-PROSE-PINS`, `W-ORD-CHAIN-PAGE-B638-CASES`, `W-ORD-CORRESPONDENCE-BEHIND-SCOPE`, `W-ORD-B518-FLOAT`, `W-ORD-EXPLICIT-FORMULA-C1`, `W-ORD-KEYSTONE-HEADS`, `W-ORD-QUASI-RH-FIELD-WATCH`, `W-ORD-MOVES-BY-LOCUS`, `W-ORD-MECHANISM-TABLE`, `W-ORD-VISIBILITY`, `W-ORD-ADMISSIBLE-CONE`, `W-ORD-DETECTION-DUAL`, `W-ORD-SIDE-DIAGNOSTIC`, `W-ORD-CHAIN-PAGE-LLM-LINE`, `W-ORD-ZQ-FAMILY`, `W-ORD-LI-INDEX`, `W-ORD-CAPACITY-ATTRIBUTION`, `W-ORD-EPSTEIN-SECTIONS-3-4`, `W-ORD-WSC-TITCHMARSH`, `W-ORD-RECUT-QUOTE-W4`, `W-ORD-RECUT-QUOTE-W8`, `W-ORD-RECUT-QUOTE-W9`, `W-ORD-RECUT-QUOTE-C4`, `W-ORD-SIGN-SECTORS`, `W-ORD-EPSTEIN-CLASSICAL`, `W-ORD-ONSET-DENSITY`, `W-ORD-STATEMENT-FILE`, `W-ORD-ONEPAGE-REFERENCES`, `W-ORD-ONEPAGE-POINTERS`, `W-ORD-PREMISE-POSITIONS`, `W-ORD-SOURCE-BUILD`, `W-ORD-NOVEMBER-RIDERS`
 
