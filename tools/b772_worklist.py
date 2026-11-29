@@ -915,7 +915,9 @@ CHAIN = (('corr', 'de98121b'),
          ('s4_tool', '75dc40a0'), ('s4_controls', 'f88f2727'),
          ('s5_tool', '947565be'), ('s5_words', 'c9029155'), ('s5_controls', 'ed40fc2d'),
          ('replay_seal', '0841bb4a'), ('replay_times', 'cc24b24d'), ('replay_root', 'af78ac95'), ('replay_apart', '0d5c8d67'),
-         ('replay_measure', '62975536'), ('carry', 'fa5e76f6'), ('carried_controls', 'e206831f'))
+         ('replay_measure', '62975536'), ('carry', 'fa5e76f6'), ('carried_controls', 'e206831f'),
+         ('c4_module', '2d1ad559'), ('c4_toset', '5bedd7e5'), ('c4_banks', 'e593577c'), ('prepaths_gen', '61e63c4e'), ('c4_prepaths', 'a3e54990'))
+# ### b772, Component 4 (the Edit tool, 2026-11-29, after the entry's first dry, 14:57:45Z, named e206831f last): steps 34 to 38 appended
 CHAIN_B765 = ()   # ### b765's fifty keys stand in git at tools/b765_worklist.py
 CHAIN_B764 = ()   # ### b764's sixty keys stand in git at tools/b764_worklist.py
 CHAIN_B763 = ()   # ### b763's fifty-seven keys stand in git at tools/b763_worklist.py
@@ -993,15 +995,20 @@ CHAIN_WORDS.update({'corr': 'b771 at its weight and the corrigendum by (R382)(1)
                     's4_tool': '[S4] the state card, the ritual route and the incremental boundary count committed before any of them ran at v1.39.15',
                     's4_controls': '[S4] committed with its controls 11 of 11 AS WANTED at v1.39.15',
                     's5_tool': '[S5] the defaults reader and the composer`s default route committed before either ran at v1.39.16, with misses (18)',
-                    's5_words': '[S5] at v1.39.17 the last item of a clause quoted to its first sentence, with defect (aa), before the controls ran',
+                    's5_words': '[S5] at v1.39.17 the last item of a clause quoted to its first sentence, with defect (a\'), before the controls ran',
                     's5_controls': '[S5] committed with its controls 7 of 7 AS WANTED at v1.39.17',
                     'replay_seal': 'the replay tool at v1.39.18 for the close`s inputs by their blobs, the banks by stem, the seal`s files by slice and the root check, committed before it ran',
                     'replay_times': 'the replay tool at v1.39.19, the clones` file times at the clock, committed before it ran',
-                    'replay_root': 'b771`s root recomputed to 284f73fe by the rebuilt tools and the first pre-push replay read as a diagnostic, with the seal question`s bank, events rows (42) to (47) and defects (ab) and (ac)',
+                    'replay_root': 'b771`s root recomputed to 284f73fe by the rebuilt tools and the first pre-push replay read as a diagnostic, with the seal question`s bank, events rows (42) to (47) and defects (b\') and (c\')',
                     'replay_apart': 'the replay tool at v1.39.20, arms read apart by the author`s word alone, committed before it ran',
                     'replay_measure': 'the measured replay of b771`s pre-push suite reading (5)`s measure EQUAL, 114 verdicts equal and two read apart by the author`s word, with the second question and events rows (48) to (50)',
-                    'carry': 'at v1.39.21 the slices carried from b773 by legacy.CARRIED, the act-numbered copies named and [S3]`s cache gated so this act`s close runs as carried, with defect (ad) and misses (19)',
-                    'carried_controls': 'the carry`s controls 9 of 9 AS WANTED at v1.39.21 and events row (51) with the text [T1] in its first form'})
+                    'carry': 'at v1.39.21 the slices carried from b773 by legacy.CARRIED, the act-numbered copies named and [S3]`s cache gated so this act`s close runs as carried, with defect (d\') and misses (19)',
+                    'carried_controls': 'the carry`s controls 9 of 9 AS WANTED at v1.39.21 and events row (51) with the text [T1] in its first form',
+                    'c4_module': 'the act module and the worklist ported to b772`s objects before any probe ran them, with the ceiling read before the lock, events rows (52) to (54) and defect (e\')',
+                    'c4_toset': 'the worklist`s C1_PP set to empty where the act part`s probe read None as a commit, the constants the ruling leaves empty marked by their clauses for [K1], C1_CEILING and the answers pair of the two questions',
+                    'c4_banks': 'the orders bank at b771`s figures, the reproduction run 64 of 68 reproducing with its controls 64 of 64 and the address scan clean',
+                    'prepaths_gen': 'the probe-path refusal tool carried from b771`s by the carry tool and committed before its run',
+                    'c4_prepaths': 'the probe-path refusal clear over 42,806 tracked paths and the kernels face of 24 kernels, the kernels line given b772`s words'})
 CHAIN_WORDS_B771 = ({'corr': 'b771 at its halt and the corrigendum short by (R382)(1), the corrigenda row (91) and events rows (16) and (17)',
                     'k34_ctl': '[K34]`s planted control of the grade cell reader committed before its run',
                     'corr_foot': 'the record`s corrigendum foot reader and the corrigendum foot set to b772`s short form before the standing dry',
