@@ -1,0 +1,52 @@
+[
+ {
+  "name": "U0 the control folders an earlier run left, each verified as this tool`s, removed",
+  "as_wanted": true,
+  "detail": "found 1, standing after 0"
+ },
+ {
+  "name": "U1 the state stored and read back at an unchanged key: every pickled key equal, the two restored keys left out",
+  "as_wanted": true,
+  "detail": "STORED (4 keys, 2 left out and restored by the caller: ['REC', 'tracked']) ; READ (stored 2026-11-29T05:04:58Z by part standing-a1, 4 keys)"
+ },
+ {
+  "name": "U2 a part`s own banks written between parts: the key unmoved, the cache read",
+  "as_wanted": true,
+  "detail": "key EQUAL"
+ },
+ {
+  "name": "U3 a tracked bank altered: the key moved, no cache for it",
+  "as_wanted": true,
+  "detail": "NONE FOR THIS KEY"
+ },
+ {
+  "name": "U4 an untracked bank written: the key moved",
+  "as_wanted": true,
+  "detail": "key MOVED"
+ },
+ {
+  "name": "U5 another run`s key (a commit or a push moves the run key): no cache for it",
+  "as_wanted": true,
+  "detail": "NONE FOR THIS KEY"
+ },
+ {
+  "name": "U6 a value that does not pickle and is not restored by the caller: the store refused, nothing written",
+  "as_wanted": true,
+  "detail": "REFUSED: keys that do not pickle and that the caller does not restore: ['gen']"
+ },
+ {
+  "name": "U7 the cache turned off: nothing read",
+  "as_wanted": true,
+  "detail": "OFF (RELAY_STATE_CACHE=off)"
+ },
+ {
+  "name": "U8 a cache older than MAX_AGE: not read",
+  "as_wanted": true,
+  "detail": "OLDER THAN 14400 s (14460 s)"
+ },
+ {
+  "name": "U9 the temporary repository and its cache removed",
+  "as_wanted": true,
+  "detail": "removed"
+ }
+]

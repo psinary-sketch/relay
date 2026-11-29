@@ -1,0 +1,36 @@
+b772 -- THE UNIT CONTROLS OF THE STATE CACHE, (R382)(4) [S3] (tools/standing/statecache.py, tools/standing/ v1.39.9, 2026-11-29T05:04:58Z)
+
+### planted in a temporary repository and a temporary cache folder, both removed; the ruling`s control (the pre-run at --act b771
+### giving b771`s 116 verdicts) is the replay`s, banked apart.
+
+## U0 the control folders an earlier run left, each verified as this tool`s, removed: AS WANTED
+  found 1, standing after 0
+
+## U1 the state stored and read back at an unchanged key: every pickled key equal, the two restored keys left out: AS WANTED
+  STORED (4 keys, 2 left out and restored by the caller: ['REC', 'tracked']) ; READ (stored 2026-11-29T05:04:58Z by part standing-a1, 4 keys)
+
+## U2 a part`s own banks written between parts: the key unmoved, the cache read: AS WANTED
+  key EQUAL
+
+## U3 a tracked bank altered: the key moved, no cache for it: AS WANTED
+  NONE FOR THIS KEY
+
+## U4 an untracked bank written: the key moved: AS WANTED
+  key MOVED
+
+## U5 another run`s key (a commit or a push moves the run key): no cache for it: AS WANTED
+  NONE FOR THIS KEY
+
+## U6 a value that does not pickle and is not restored by the caller: the store refused, nothing written: AS WANTED
+  REFUSED: keys that do not pickle and that the caller does not restore: ['gen']
+
+## U7 the cache turned off: nothing read: AS WANTED
+  OFF (RELAY_STATE_CACHE=off)
+
+## U8 a cache older than MAX_AGE: not read: AS WANTED
+  OLDER THAN 14400 s (14460 s)
+
+## U9 the temporary repository and its cache removed: AS WANTED
+  removed
+
+### ### **THE STATE CACHE`S UNIT CONTROLS : 10 OF 10 AS WANTED.**
