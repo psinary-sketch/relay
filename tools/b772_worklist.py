@@ -918,7 +918,7 @@ CHAIN = (('corr', 'de98121b'),
          ('replay_measure', '62975536'), ('carry', 'fa5e76f6'), ('carried_controls', 'e206831f'),
          ('c4_module', '2d1ad559'), ('c4_toset', '5bedd7e5'), ('c4_banks', 'e593577c'), ('prepaths_gen', '61e63c4e'), ('c4_prepaths', 'a3e54990'),
          ('c4_letters', '13f8a0af'), ('c4_dries', 'fd8310cb'), ('face_tool', '994b847e'), ('face_blocks', 'caf25d61'), ('lockgate_gen', 'a9430f4e'),
-         ('c4_word', 'd5ee64ec'), ('c4_touch', 'db8f9498'), ('c4_probes', '422a6788'))
+         ('c4_word', 'd5ee64ec'), ('c4_touch', 'db8f9498'), ('c4_probes', '422a6788'), ('c4_declared', '1143a954'), ('handoff', 'a66f9d3c'))
 # ### b772, Component 4 (the Edit tool, 2026-11-29, after the entry's first dry, 14:57:45Z, named e206831f last): steps 34 to 38 appended;
 # ### steps 39 to 44 appended at the touch read (19:52Z), the entry's dry of 19:51:00Z naming 13f8a0af last (data/b772_touch.txt (11))
 CHAIN_B765 = ()   # ### b765's fifty keys stand in git at tools/b765_worklist.py
@@ -1019,7 +1019,9 @@ CHAIN_WORDS.update({'corr': 'b771 at its weight and the corrigendum by (R382)(1)
                     'lockgate_gen': 'the lock gate carried from b771`s by the carry tool and set before its run to this ferry`s Component 4, with events row (62)',
                     'c4_word': 'the author`s word of 2026-11-29 banked verbatim and its line 3 as amendment row 1 of (3), the ceiling of this act`s close 36 hours entered in the price json and read again at 36 from it, the act module set to read it before any run, with events rows (63) and (64) and defect (h\')',
                     'c4_touch': 'the touch read by hand, 47 rows agreeing after two sets, with the step row for relay d5ee64ec, the chain given steps 40 to 44 and C1_CEILING d5ee64ec, the trail`s ceiling separator and events rows (65) to (68)',
-                    'c4_probes': 'the four needle calls standing and the probes of the six parts, four carried overrides of the act module set to b772`s banks, with the step row for relay db8f9498, the chain given db8f9498, events rows (69) to (71) and defects (i\') and (j\')'})
+                    'c4_probes': 'the four needle calls standing and the probes of the six parts, four carried overrides of the act module set to b772`s banks, with the step row for relay db8f9498, the chain given db8f9498, events rows (69) to (71) and defects (i\') and (j\')',
+                    'c4_declared': 'the rowgen route run late and named in the step-zero bank, the act part and standing-a2 probed again, the four held parts called, the print and the arms declared on the face, with events rows (72) to (74) and the chain given 422a6788',
+                    'handoff': 'the handoff page written once by its tool'})
 CHAIN_WORDS_B771 =({'corr': 'b771 at its halt and the corrigendum short by (R382)(1), the corrigenda row (91) and events rows (16) and (17)',
                     'k34_ctl': '[K34]`s planted control of the grade cell reader committed before its run',
                     'corr_foot': 'the record`s corrigendum foot reader and the corrigendum foot set to b772`s short form before the standing dry',
@@ -1484,7 +1486,7 @@ SITTING_GH = ()
 SITTING_SETTINGS = ()
 SITTING_ITEMS = None          # ### no sitting at this act
 SITTING_STATES = {}
-HANDOFF_COMMIT = ''   # ### b772's, written once by tools/standing/handoff.py before the gate ((R382) Component 4, its holds from (11)), set when made
+HANDOFF_COMMIT = 'a66f9d3c'   # ### b772's, written once by tools/standing/handoff.py before the gate ((R382) Component 4, its holds from (11) at data/b772_ferry.txt :52), 154 lines, 18243 bytes, sha256 1443fc13698c778f (step 48, 2026-11-29T22:58:04Z), committed alone
 HANDOFF_COMMIT_B770 = '53a0a2e6'   # ### b770's, written once by tools/standing/handoff.py before the gate ((R380)(13)'s (W) list names HANDOFF.md), 154 lines, 19121 bytes, sha256 73d9d6b02772d9e8 (step 77, 2026-11-27T12:23:56Z), committed alone
 HANDOFF_COMMIT_B769 = 'fdd92da2'   # ### b769's, written once by tools/standing/handoff.py before the gate ((R379)(13)'s (W) list names HANDOFF.md), 154 lines, 18809 bytes, sha256 2b2d99148e589d4f (step 60, 2026-11-26T05:24:07Z), committed alone
 HANDOFF_COMMIT_B768 = '5588d3b5'   # ### b768's, written once by tools/standing/handoff.py before the gate ((R378)(13)'s (W) list names HANDOFF.md), 154 lines, 17037 bytes, sha256 11ee46e64f20f244 (step 89, 2026-11-25T08:15:13Z), committed alone
