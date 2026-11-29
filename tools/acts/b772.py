@@ -1903,8 +1903,10 @@ _K5_DEL = 'no kernel branch removed by this act; %s kept at %s, %s at %s, %s at 
     # ### b771, Component 4 (the Edit tool): (R381)(8), (10), N5 -- nothing built, no dispatch, main moved by nothing and no tag cut in
     # ### SIDE-explicit-formula; b770's thirteen statements on push-b770-proof at cc2f3ba8, cited by commit; no branch cut and no kernel
     # ### branch removed; SIDE-dirichlet-mod-24 untouched. b770's print below, kept as a string, not run.
-    print('  kernels read: %d (SIDE-explicit-formula at main %s with %s peeling to %s, unmoved, no tag cut by this act ((R382)(8)); %s at %s '
-          'holding b771`s thirteen statements, cited by commit; no branch cut and no kernel branch removed; the earlier branches kept: %s; '
+    # ### b772, Component 4 (the Edit tool, 2026-11-29, after the kernels route's run at 14:55:53Z printed the carry's words): (R382)(11),
+    # ### where the carry's (R382)(8) stood for b771's (R381)(8), and b770's thirteen statements, where the carry's shift read b771's
+    print('  kernels read: %d (SIDE-explicit-formula at main %s with %s peeling to %s, unmoved, no tag cut by this act ((R382)(11)); %s at %s '
+          'holding b770`s thirteen statements, cited by commit; no branch cut and no kernel branch removed; the earlier branches kept: %s; '
           'SIDE-dirichlet-mod-24 at main %s with %s peeling to %s, untouched)' % (
               len(ks), K.EF_MAIN[:8], K.WEIL_TAG_B768[0], K.WEIL_TAG_B768[2][:8], K.WEIL_BRANCH[0], K.WEIL_BRANCH[1][:8],
               ', '.join('%s at %s' % (b_, s_[:8]) for b_, s_ in (K.WEIL_BRANCH_B768, K.WEIL_BRANCH_B767, K.WEIL_BRANCH_B766, K.WEIL_BRANCH_B765, K.WEIL_BRANCH_B764, K.ARITH_BRANCH_B763,
