@@ -1,0 +1,31 @@
+b772 -- THE CEILING READ BEFORE THE LOCK, (R382)(3): 30 HOURS FROM THE OPENING ROW, THE LAST SLICE TAKEN BEGUN BY HOUR 12, READ-ONLY (2026-11-29T13:11:38Z)
+
+## THE CONTROLS
+  (1) the table read whole by its own sum (data/b772_price.txt :23): step zero 0.37 h plus its 8 summed rows at their lower figures, against its lower sum 22.75: 22.75 -> AS WANTED
+  (2) the opening row read from the step rows (step 1, relay 8c133e28, 01:56:56) against the table`s opening row 01:56:56 -> AS WANTED
+  (3) (3)`s ceiling and its hour read from the ruling (data/b772_ferry.txt :15): 30 hours from the opening row, the last slice taken begun by hour 12, the bar 13:56:56 (the table`s 13:56:56) -> AS WANTED
+  (4) the last slice taken, [S5], read from the step rows: its first row step 24, relay 947565be, 08:17:49, phase component 2, at or before the bar 13:56:56; past the bar 0 -> AS WANTED
+  (5) each row named done is a row of the table: done 7, absent 0 [] ; left 1 (close) -> AS WANTED
+  (6) the close row b771`s from its first Component 4 row to its closing (data/b772_price.txt :22): 15.86 h, b771 rows 13 to 55 -> AS WANTED
+  (7) PLANTED: a read 6.00 h later moves the spent hours and the close by 6.00 h each (11.24 -> 17.25 ; 27.10 -> 33.11), and a read at 18.00 h prints "THE ACT WOULD PASS 30 h AT ITS CLOSE" (the close at 33.86 h) -> AS WANTED
+  (8) PLANTED: a slice`s first row 57 s past the bar read as past it: 1 -> AS WANTED
+
+## THE ROWS DONE, BY NAME (each row of (1), (4) and (5) ended; the hours they took stand in the spent hours)
+  (1)                    the corrigendum, data/b772_corrigendum.txt and .json, relay de98121b (step 3), the corrigenda bank`s row (92); its entry at FINDINGS owed with this act`s record (events (19))
+  (4) [S1]               relay 4d302f04 (step 10), v1.39.5, data/b772_s1_controls.txt 7 OF 7 AS WANTED (events (20) to (25))
+  (4) [S2]               relay d5b45461 (step 13), v1.39.7, data/b772_s2_controls.txt 6 OF 6 AS WANTED (events (28), (29))
+  (4) [S3]               relay 54abfdd1 (step 21), v1.39.14, data/b772_s3_controls.txt 116 verdicts EQUAL, its unit controls 15 OF 15 (events (31) to (38))
+  (4) [S4]               relay f88f2727 (step 23), v1.39.15, data/b772_s4_controls.txt 11 OF 11 AS WANTED (events (40))
+  (4) [S5]               relay ed40fc2d (step 26), v1.39.17, data/b772_s5_controls.txt 7 OF 7 AS WANTED (events (41))
+  (5)                    the replay of b771`s close: the root 284f73fe recomputed (data/b772_replay_root.txt, relay af78ac95) and the measured pre-push replay EQUAL (data/b772_replay_prepush.txt, relay 62975536); the slices carried from b773, relay e206831f (events (42) to (51))
+
+## THE ROWS LEFT, AT THE TABLE`S FIGURES (data/b772_price.json)
+  close                  15.86 h (upper 22.00 h ; dispatches 0-0)
+
+## THE READING
+  spent from the opening row (2026-11-29T01:56:56Z, step 1) to 2026-11-29T13:11:38Z: 11.24 h
+  the last slice taken: [S5], its first row step 24 (relay 947565be) at 08:17:49, 6.35 h from the opening row; the bar of (3) at 13:56:56 (12 h) reached by no slice; nothing dropped; no dispatch at this act ((R382)(11))
+  left: 18.76 h of 30 h (no reserve named by (R382)(3))
+  the close at the table`s close row from this read (data/b772_price.txt :22: b771`s rows from its first Component 4 row to its closing, 15.86 h, the measure of data/b771_price.txt :11): the close at 27.10 h from the opening row: within the ceiling
+
+### ### **THE CEILING READ BEFORE THE LOCK ((R382)(3), read-only, 13:11:38Z): SPENT 11.24 h FROM THE OPENING ROW ; THE LAST SLICE TAKEN, [S5], BEGUN AT 08:17:49Z, 6.35 h FROM THE OPENING ROW ; LEFT 18.76 h OF 30 h ; THE CLOSE AT b771`S 15.86 h FROM ITS FIRST COMPONENT 4 ROW, 27.10 h FROM THE OPENING ROW ; WITHIN THE CEILING.**

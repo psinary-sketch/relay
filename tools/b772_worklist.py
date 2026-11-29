@@ -527,7 +527,7 @@ ACT_CURRENT = 'data/act_current.json'
 STANDING_DIR = 'tools/standing'         # ### the standing close toolset, versioned by tools/standing/VERSION, at v1.5.0 entering this act
 STANDING_COMMIT = 'd973955897'          # ### standing clauses v9 (b723's Component 1), binding this act whole (carried name)
 ACT_CURRENT_COMMIT = '8c133e28'   # ### data/act_current.json for b772 committed alone through the one-call tool ((R382)(3)), the scan in the call (8 of 8, 0 occurrences); its row step 1 at 2026-11-29T01:56:56Z, the act's opening row
-STEPZERO = None             # ### b771's closing push capture (data/b771_relay_push-b771-closing_push_out.txt) and data/b772_address_scan_commits.txt begun by b771's closing route, untracked at step zero, committed with step zero's banks; set when committed
+STEPZERO = 'b58f5dbd'       # ### b771's closing push capture (data/b771_relay_push-b771-closing_push_out.txt) and data/b772_address_scan_commits.txt begun by b771's closing route, untracked at step zero, committed with step zero's banks in relay b58f5dbd (step 2, 02:26:32Z, 24 files; data/b772_events.txt (18)), where b770 committed its capture alone (8130e16b); b772, Component 4 (the Edit tool, 2026-11-29): set where step zero left None
 # ### b766: b765's carried files, each committed alone through the one-call tool ((R376)(3)), in the order made: (commit, step, the files);
 # ### tools/mirror_prevbuild.json NOT CARRIED: its working bytes equal HEAD's (git status, 06:56Z), so no add and no commit; b765's eight
 # ### push captures wait on [K23] in Component 1, each holding the account; data/b764_hook_refusals.txt and data/b765_hook_refusals.txt stay
@@ -577,7 +577,7 @@ STEPZERO_SCAN_B766 = 'c323bf50'   # ### data/b766_address_scan_commits.txt as b7
 STEPZERO_SCAN_B765 = '2a237834'   # ### b765's, kept beside
 STEPZERO_SCAN_B764 = '8f4c353d'   # ### b764's, kept beside
 STEPZERO_SCAN_B763 = 'dc063f7d'   # ### b763's, kept beside
-STEPZERO_BANKS = None      # ### step zero's banks and carried tools, one commit (data/b772_stepzero.txt among them); set at this act's step zero
+STEPZERO_BANKS = 'b58f5dbd'      # ### step zero's banks and carried tools, one commit (data/b772_stepzero.txt among them), relay b58f5dbd, step 2 (02:26:32Z); b772, Component 4 (the Edit tool, 2026-11-29): set where step zero left None
 STEPZERO_AFTER = STEPZERO_BANKS      # ### b756: no restart and no stop at step zero; step zero's banks the last step-zero commit; the name kept for the carried arms (b754's 65972bf1), each rewritten at Component 6
 STEPZERO_BANK_COMMIT = STEPZERO_BANKS
 STEPZERO_ANSWERS = None
@@ -603,7 +603,7 @@ NEW_TOOLS = tuple('standing/' + f for f in STANDING_FILES)   # ### the standing 
 FOLD_FILES = tuple(sorted('standing/fold/' + f for f in os.listdir(os.path.join(ROOT, 'tools', 'standing', 'fold')) if f.endswith('.tpl')
                           and f != 'report.tpl')) + ('acts/b772.py',)
 NEW_TOOLS = NEW_TOOLS + FOLD_FILES
-STANDING_VERSION = 'v1.38.35'            # ### entering; (R382)(4) moves tools/standing/ by each slice taken, VERSION with each, and nothing else; set at the close
+STANDING_VERSION = 'v1.39.21'            # ### b772, Component 4 (the Edit tool, 2026-11-29): (R382)(4) and (5) moved tools/standing/ by 22 commits, v1.39.0 at 9568d5d3 to v1.39.21 at fa5e76f6, VERSION with each (scratch facts772c4.py, 14:03:49Z); the record's guard reads it (this module's record 29)
 STANDING_VERSION_ENTERING = 'v1.38.35'
 LEAN_TREES = (('D:/SIDE-explicit-formula', 'ffefddc6'), ('D:/SIDE-dirichlet-mod-24', 'e5ebdd15'))   # ### (R382) SCOPE READ's Lean pins: main at v0.46 (ffefddc6), push-b770-proof at cc2f3ba8; SIDE-dirichlet-mod-24 at v0.2.0; nothing built and no kernel touched ((11), N1, N5)
 # ### b764 step zero (17:3xZ, after the citation check's dry halted on two Lean paths): the trees are the pins (R374)'s SCOPE READ names for
@@ -623,8 +623,13 @@ COMPARATIVE_ROWS = ()   # ### comparative word in them ("at least" excepted by t
 # ### outside tools/standing/) and [K35] 1e31e754 (VERSION, commit.py), read by git diff --name-status 82f6484d HEAD -- tools/standing/
 # ### tools/terminal_table.py (06:52:06Z): VERSION and commit.py modified, tools/terminal_table.py modified, nothing added; b770's lists
 # ### kept beside under its names, read by nothing
-STANDING_CHANGED = ('VERSION', 'commit.py')
-STANDING_NEW = ()   # ### LEFT EMPTY BY (R381)(4): nothing added under tools/standing/ by (4), its two keys editing VERSION and commit.py
+# ### b772, Component 4 (the Edit tool, 2026-11-29): (R382)(4)'s five slices and (5)'s replay tool and carry, read by git diff
+# ### --name-status 1359e18d HEAD -- tools/standing (14:16:03Z): five modified and fourteen added; b771's lists kept beside under its names
+STANDING_CHANGED = ('VERSION', 'fold.py', 'fold/checks.tpl', 'legacy.py', 'rootprompt.py')
+STANDING_NEW = ('actfile.py', 'card.py', 'carried.py', 'defaults.py', 'fold/address_scan.tpl', 'fold/arms.py', 'fold/carry.tpl', 'fold/lockgate.tpl',
+                'fold/prepaths.tpl', 'intake.py', 'replayenv.py', 'snapshot.py', 'statecache.py', 'v1390.py')
+STANDING_CHANGED_B771 = ('VERSION', 'commit.py')
+STANDING_NEW_B771 = ()   # ### b771's: LEFT EMPTY BY (R381)(4), its two keys editing VERSION and commit.py
 STANDING_CHANGED_B770 = ('VERSION', 'act.py', 'commit.py', 'components.py', 'fold/checks.tpl', 'fold/closing.tpl', 'fold/record.tpl', 'hook.py', 'prevdry.py')
 STANDING_NEW_B770 = ('hostmask.py',)   # ### b770 (R380)(8): [K32]'s shared mask, added by 75a8c747
 STANDING_CHANGED_B769 = ('VERSION', 'cadence.py', 'fold/checks.tpl', 'prevdry.py', 'roster.py', 'v1345.py')   # ### b769's: [K29] and [K30]'s files, git diff 55166251 HEAD (2026-11-25T23:26:05Z)
@@ -644,7 +649,10 @@ B714_RECORD = 'cbb89c06'     # ### the last record commit (relay), b771's
 B714_ROOT = '284f73fe2d67738c36128d331c7460e3008554f05daea0f4210367aa36b54a70'   # ### the last root, b771's, data/act_roots.txt's last row
 B723_ROOT_BANKS = '0857d92d'  # ### the last root commit, b771's, the banks its root rode with
 # ### later stages: the commits of the components, read from the logs after each was made (None until made)
-C1_STANDING = None           # ### (R382)(4): the slices [S1] to [S5], each committed with its controls, VERSION with each; set as made
+C1_STANDING = ('9568d5d3', 'c8ef1fc4', 'd7a718fe', '21a044b8', '8f17bf52', '7a5bdbf6', '46fcdbf5', '9fe406b9', '1b0733a8', '1c532b75', '07b85561',
+               '5048665c', '19603e67', 'e0a61157', 'c794d3ef', '75dc40a0', '947565be', 'c9029155', '0841bb4a', 'cc24b24d', '0d5c8d67', 'fa5e76f6')
+# ### (R382)(4), (5): the act's 22 commits under tools/standing/, v1.39.0 to v1.39.21, oldest first, each carrying VERSION (scratch
+# ### facts772c4.py, 14:03:49Z); b772, Component 4 (the Edit tool, 2026-11-29): set where step zero left None
 C1_LOCKGATE = ''     # ### b772: tools/b772_lockgate.py carried and its cite set, committed before any run, set when made
 C1_LOCKGATE_B770 = ''     # ### b770: tools/b770_lockgate.py carried and its cite set, committed before any run, set when made
 C1_LOCKGATE_B769 = ''     # ### b769: tools/b769_lockgate.py carried and its cite set, committed before any run, set when made
@@ -659,11 +667,11 @@ DOORS = ('tools/b772_doors.py', '2bc7eca8', 'data/b772_doors.txt', 'c98beed0')  
 C5_LANDED, C5_CARRIED = 5, 0   # ### the repairs of (8): (i) the cut, (ii) v1.35.5, (iii) the gh-call reader, (iv) REGISTRY's header, (v) the two descriptions; none carried
 C1_STANDING_REPAIR = None          # ### none in Component 1
 C4_STANDING = None                 # ### none
-C1_RELAY = None              # ### the c1 route, the corrigendum banks ((R382)(1))
+C1_RELAY = 'de98121b'        # ### the corrigendum banks ((R382)(1)), no c1 route at this act, relay de98121b (step 3, 02:30:15Z), as b771's C1_RELAY named its corrigendum commit; b772, Component 4 (the Edit tool, 2026-11-29): set where step zero left None
 C1_RELAY_B770 = '767a8641'   # ### b770's: the c1 route, events rows (31)-(50) and the worklist's STEPZERO_BANKS (step 11, 23:03:51Z)
 C1_CEILING_TOOL = ()         # ### b765: no ceiling tool -- the ceiling read at step zero in the price table and after Component 2 by a read-only scratch (events (52), 14:13:35Z), banked in no file
 C1_CEILING_TOOL_B764 = ('542354bf',)   # ### b764's, kept beside
-C1_CORR = ''         # ### b772: the corrigendum banks for b771 (Component 1, (R382)(1)), set when made
+C1_CORR = 'de98121b'         # ### b772: the corrigendum banks for b771 (Component 1, (R382)(1)), data/b772_corrigendum.txt and .json and the corrigenda bank's row (92), relay de98121b (step 3, 02:30:15Z); set at Component 4 by the Edit tool, 2026-11-29
 C1_CORR_B770 = '4d274231'         # ### b770: the corrigendum banks for b769, data/b770_corrigendum.txt, .json, the landing bank and the corrigenda bank's row (90), with events rows (51)-(52) and the worklist (step 13, 23:09:58Z); its readers checks 8 and the record's composers
 C1_CORR_B769 = '1c4e6109'         # ### b769: the corrigendum banks, data/b769_corrigendum.txt, .json, the landing bank and the corrigenda bank's row (89) (step 7, 19:10:21Z, git show --name-only); b769, before the lock (the Edit tool, 2026-11-26): set where Component 1 left it empty, its readers checks 8 and the record's composers
 C1_CORR_B768 = '1ddea88d'         # ### b768: the corrigendum banks, data/b768_corrigendum.txt, .json, the landing bank and the corrigenda bank's row (88) (step 7, 14:24:20Z)
@@ -820,7 +828,24 @@ GENS_B755 = ()   # ### b755's list (the walk, the candidates, the rules at -59, 
 # ### its first add), the bank and the bank's last commit; the plan, the price table, the misses, the corrigendum, the repairs bank and
 # ### the ceiling read the seat's by the Write tool, a scratch writer or the act module's c1 route, so no row; the names classed at
 # ### step zero; the two banks that rode with their tool's commit in GENS_WITH_BANK below (checks 34, N2_GENS_N 12)
-GENS = ()   # ### b772: every tool of the act committed before the bank it wrote, (name, tool, its commits before the bank, bank, the bank's commit), set as made
+# ### b772, Component 4 (the Edit tool, 2026-11-29, from git by scratch facts772c4.py, read-only, 14:03:49Z: the relay's commits after
+# ### 1359e18d touching each slice's tool and each of its banks): each standing tool that wrote a bank of (4) or (5), its commits up to
+# ### the bank (the first its first add), the bank and the bank's commit; a tool changed after its bank read by the later row whose bank
+# ### follows that commit (replayenv.py by the replay's three rows; statecache.py's fa5e76f6, the carry's own commit, by the carry's
+# ### row); the corrigendum, the price, the misses and the ceiling the seat's by scratch writers, so no row; the address scan a step-zero
+# ### carry, no row, as b768 to b771 kept theirs; no row with its bank (checks 34, record N2_GENS_N 11)
+GENS = (('s1_controls', 'tools/standing/v1390.py', ('9568d5d3', 'd7a718fe', '8f17bf52', '7a5bdbf6'), 'data/b772_s1_controls.txt', '4d302f04'),
+        ('s2_controls', 'tools/standing/intake.py', ('46fcdbf5', '9fe406b9'), 'data/b772_s2_controls.txt', 'd5b45461'),
+        ('intake', 'tools/standing/intake.py', ('46fcdbf5', '9fe406b9'), 'data/b772_intake.txt', 'd5b45461'),
+        ('s3_controls_unit', 'tools/standing/statecache.py', ('1b0733a8', '1c532b75', '5048665c', '19603e67'), 'data/b772_s3_controls_unit.txt', 'e0a61157'),
+        ('s3_controls', 'tools/standing/replayenv.py', ('07b85561', '5048665c', 'e0a61157', 'c794d3ef'), 'data/b772_s3_controls.txt', '54abfdd1'),
+        ('s4_controls', 'tools/standing/card.py', ('75dc40a0',), 'data/b772_s4_controls.txt', 'f88f2727'),
+        ('s5_controls', 'tools/standing/defaults.py', ('947565be', 'c9029155'), 'data/b772_s5_controls.txt', 'ed40fc2d'),
+        ('replay_root', 'tools/standing/replayenv.py', ('07b85561', '5048665c', 'e0a61157', 'c794d3ef', '0841bb4a', 'cc24b24d'), 'data/b772_replay_root.txt', 'af78ac95'),
+        ('replay_prepush1', 'tools/standing/replayenv.py', ('07b85561', '5048665c', 'e0a61157', 'c794d3ef', '0841bb4a', 'cc24b24d'), 'data/b772_replay_prepush1.txt', 'af78ac95'),
+        ('replay_prepush', 'tools/standing/replayenv.py', ('07b85561', '5048665c', 'e0a61157', 'c794d3ef', '0841bb4a', 'cc24b24d', '0d5c8d67'), 'data/b772_replay_prepush.txt', '62975536'),
+        ('carried_controls', 'tools/standing/carried.py', ('fa5e76f6',), 'data/b772_carried_controls.txt', 'e206831f'))
+GENS_B771 = ()   # ### b771's one row stands in git at tools/b771_worklist.py
 GENS_B770 = ()   # ### b770's stand in git at tools/b770_worklist.py
 GENS_B769 = ()   # ### b769's stand in git at tools/b769_worklist.py
 GENS_B768 = ()   # ### b768's stand in git at tools/b768_worklist.py
@@ -878,7 +903,19 @@ GENS_WITH_BANK_B764 = (('the repairs` planted controls', 'tools/b770_repair_cont
 # ### b766's keys stand in git at tools/b766_worklist.py
 # ### b768, Component 1 (the Edit tool): the act's relay commits after step zero's banks (850b09d5, step 4), in their order, each read from
 # ### its step row (steps 5 and 7), appended as made; b767's stands in git at tools/b767_worklist.py
-CHAIN = ()   # ### b772: the act's relay commits after step zero's banks, in their order, appended as made; b771's stands in git at tools/b771_worklist.py
+# ### b772, Component 4 (the Edit tool, 2026-11-29): the act's relay commits after step zero's banks (b58f5dbd, step 2), every one, in
+# ### their order, read by git log --reverse b58f5dbd..HEAD (14:18:36Z: 31 commits, steps 3 to 33 of data/b772_steps.json); later
+# ### commits appended as made; b771's stands in git at tools/b771_worklist.py
+CHAIN = (('corr', 'de98121b'),
+         ('s1_tools', '9568d5d3'), ('s1_arms', 'c8ef1fc4'), ('s1_keys', 'd7a718fe'), ('s1_lookup', '21a044b8'), ('s1_lineend', '8f17bf52'),
+         ('s1_state', '7a5bdbf6'), ('s1_controls', '4d302f04'),
+         ('s2_tool', '46fcdbf5'), ('s2_foot', '9fe406b9'), ('s2_controls', 'd5b45461'),
+         ('s3_cache', '1b0733a8'), ('s3_removal', '1c532b75'), ('replay_tool', '07b85561'), ('s3_readers', '5048665c'), ('s3_folder', '19603e67'),
+         ('replay_deref', 'e0a61157'), ('replay_reflog', 'c794d3ef'), ('s3_controls', '54abfdd1'),
+         ('s4_tool', '75dc40a0'), ('s4_controls', 'f88f2727'),
+         ('s5_tool', '947565be'), ('s5_words', 'c9029155'), ('s5_controls', 'ed40fc2d'),
+         ('replay_seal', '0841bb4a'), ('replay_times', 'cc24b24d'), ('replay_root', 'af78ac95'), ('replay_apart', '0d5c8d67'),
+         ('replay_measure', '62975536'), ('carry', 'fa5e76f6'), ('carried_controls', 'e206831f'))
 CHAIN_B765 = ()   # ### b765's fifty keys stand in git at tools/b765_worklist.py
 CHAIN_B764 = ()   # ### b764's sixty keys stand in git at tools/b764_worklist.py
 CHAIN_B763 = ()   # ### b763's fifty-seven keys stand in git at tools/b763_worklist.py
@@ -932,7 +969,40 @@ TIME_ORDER = ('actcur', 'stepzero') + tuple(x_ for k_ in _KEYS for x_ in ((_PP_B
 # ### later keys given words as made; b768's kept below as CHAIN_WORDS_B768 (the carry having left them under b769's name), read by nothing
 # ### b771, Component 4 (the Edit tool): each key's words from its commit's subject (git log 82f6484d..HEAD, 06:10:02Z), later keys given
 # ### words as made; b770's kept below as CHAIN_WORDS_B770 (the carry having left them under b771's name), read by nothing
-CHAIN_WORDS.update({'corr': 'b771 at its halt and the corrigendum short by (R382)(1), the corrigenda row (91) and events rows (16) and (17)',
+# ### b772, Component 4 (the Edit tool, 2026-11-29): each key's words from its commit's subject (git log b58f5dbd..HEAD, 14:18:36Z),
+# ### later keys given words as made; b771's kept below as CHAIN_WORDS_B771 (the carry having left them under b772's name), read by nothing
+CHAIN_WORDS.update({'corr': 'b771 at its weight and the corrigendum by (R382)(1), one line each, the corrigenda row (92) and events rows (18) and (19)',
+                    's1_tools': '[S1] the four act tools as standing templates served by fold.py with the act as an argument, the act module divided by actfile.py, the snapshot tool and the controls committed before any run at v1.39.0',
+                    's1_arms': '[S1] the standing arms written by actfile.py from b770 and b771, 74 blocks, at v1.39.1',
+                    's1_keys': '[S1] repaired at v1.39.2 before its controls ran again, the carry template`s keys built by chr and the snapshot tool`s maker named make',
+                    's1_lookup': '[S1] repaired at v1.39.3, the carry template reading the act before by keys built by chr',
+                    's1_lineend': '[S1] repaired at v1.39.4, the snapshot checked out under the relay`s line-end setting (its cause not the cause, defect (l))',
+                    's1_state': '[S1] repaired at v1.39.5, the lock gate`s control at the lock commit`s parent 853c725d',
+                    's1_controls': '[S1] committed with its controls 7 of 7 AS WANTED at v1.39.5, with events rows (20) to (27), defects (i) to (n) and misses (11) to (13)',
+                    's2_tool': '[S2] the intake tool committed before it ran at v1.39.6',
+                    's2_foot': '[S2] the intake`s foot repaired at v1.39.7, each state counted apart',
+                    's2_controls': '[S2] committed with its controls 6 of 6 AS WANTED at v1.39.7, (R382)`s block read clean and b771`s ferry giving its two mismatches, with events rows (28) and (29), defects (o) to (q) and misses (14)',
+                    's3_cache': '[S3] the state cache committed before it ran at v1.39.8, with events row (30), defects (r) to (t) and misses (15)',
+                    's3_removal': '[S3] the cache`s controls repaired at v1.39.9, the temporary repository removed with its read-only files made writable first',
+                    'replay_tool': '[S3] the replay tool committed before it ran at v1.39.10, with the cache`s unit controls 10 of 10 AS WANTED',
+                    's3_readers': '[S3] at v1.39.11 the transcript read by its new lines and the replay tool rebuilt, N4 at every run',
+                    's3_folder': '[S3] at v1.39.12 the unit controls` reader of the tracked tools reading the relay`s folder',
+                    'replay_deref': '[S3] at v1.39.13 the clones` refs removed without dereference, the unit controls 15 of 15 AS WANTED',
+                    'replay_reflog': '[S3] at v1.39.14 a ref with no reflog entry at the clock read at the value before its first kept entry',
+                    's3_controls': '[S3] committed with its controls at v1.39.14, the pre-run at --act b771 giving b771`s 116 verdicts equal, N4 equal at every run and at close',
+                    's4_tool': '[S4] the state card, the ritual route and the incremental boundary count committed before any of them ran at v1.39.15',
+                    's4_controls': '[S4] committed with its controls 11 of 11 AS WANTED at v1.39.15',
+                    's5_tool': '[S5] the defaults reader and the composer`s default route committed before either ran at v1.39.16, with misses (18)',
+                    's5_words': '[S5] at v1.39.17 the last item of a clause quoted to its first sentence, with defect (aa), before the controls ran',
+                    's5_controls': '[S5] committed with its controls 7 of 7 AS WANTED at v1.39.17',
+                    'replay_seal': 'the replay tool at v1.39.18 for the close`s inputs by their blobs, the banks by stem, the seal`s files by slice and the root check, committed before it ran',
+                    'replay_times': 'the replay tool at v1.39.19, the clones` file times at the clock, committed before it ran',
+                    'replay_root': 'b771`s root recomputed to 284f73fe by the rebuilt tools and the first pre-push replay read as a diagnostic, with the seal question`s bank, events rows (42) to (47) and defects (ab) and (ac)',
+                    'replay_apart': 'the replay tool at v1.39.20, arms read apart by the author`s word alone, committed before it ran',
+                    'replay_measure': 'the measured replay of b771`s pre-push suite reading (5)`s measure EQUAL, 114 verdicts equal and two read apart by the author`s word, with the second question and events rows (48) to (50)',
+                    'carry': 'at v1.39.21 the slices carried from b773 by legacy.CARRIED, the act-numbered copies named and [S3]`s cache gated so this act`s close runs as carried, with defect (ad) and misses (19)',
+                    'carried_controls': 'the carry`s controls 9 of 9 AS WANTED at v1.39.21 and events row (51) with the text [T1] in its first form'})
+CHAIN_WORDS_B771 = ({'corr': 'b771 at its halt and the corrigendum short by (R382)(1), the corrigenda row (91) and events rows (16) and (17)',
                     'k34_ctl': '[K34]`s planted control of the grade cell reader committed before its run',
                     'corr_foot': 'the record`s corrigendum foot reader and the corrigendum foot set to b772`s short form before the standing dry',
                     'price_foot': 'the record`s price foot reader set to b772`s eight figures and the post-seal count to none before the standing dry',
