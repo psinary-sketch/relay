@@ -1,0 +1,30 @@
+{
+ "act": "b772",
+ "at": "2026-11-29T11:15:11Z",
+ "composed": "check_hand over each question, entry_unbacked over each option",
+ "questions": [
+  {
+   "header": "(5) apart",
+   "question": "The replay of b771's pre-push suite, read as a diagnostic, gave 82 verdicts equal and 3 differing (data/b772_replay_prepush1.txt :73). G-SEAL-HASHES is read apart by your answer; G-ACTROOT-LAST was the replay's own file times, repaired in the replay tool. Two more come from the seal's construction, which the question you answered did not name. G-TRAIL-CARRIES-SEAL (data/b772_replay_prepush1.txt :61) wants each sealed tool named in b771's trail rows, and the sealed list is read from the directories (tools/b771_worklist.py :590, :594), which now hold the files the slices added. The act part halted at b771's composer guard (tools/acts/b771.py :4416), which wants VERSION at v1.38.35 (tools/b771_worklist.py :597) where the overlay set v1.39.19 (data/b772_replay_prepush1.txt :1), VERSION being moved by each slice (data/b772_ferry.txt :17); its 31 arms were not read (data/b772_replay_prepush1.txt :54). Which reading does the measured replay take?",
+   "multiSelect": false,
+   "options": [
+    {
+     "label": "Both read apart (Recommended)",
+     "description": "One measured replay with b771's VERSION kept, the label its guard reads, so the act part's arms are read; G-TRAIL-CARRIES-SEAL read apart beside G-SEAL-HASHES on one listing of the changed and added files, each to be a file a slice changed, a file no slice changed a moved verdict; the other verdicts and the root decide (5)'s sentence. About ninety minutes more."
+    },
+    {
+     "label": "VERSION kept, trail arm moved",
+     "description": "One measured replay with b771's VERSION kept, so the act part's arms are read; G-TRAIL-CARRIES-SEAL counted a moved verdict under (5)'s second sentence, so each slice that added a file to those directories is not carried, which is every slice; [T1] in its second form, the copies standing."
+    },
+    {
+     "label": "Read (5) as written",
+     "description": "No further replay: G-TRAIL-CARRIES-SEAL a moved verdict and the act part's arms unread, so no slice is carried and the copies stand; [T1] in its second form."
+    },
+    {
+     "label": "Replay not run",
+     "description": "(5)'s third sentence: the replay said not run, for this construction; nothing carried, the slices committed and unused; [T1] in its third form."
+    }
+   ]
+  }
+ ]
+}
