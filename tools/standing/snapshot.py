@@ -9,7 +9,8 @@ Every git write this tool makes is a write to the snapshot's own repository; the
 state before and after -- its HEAD, its refs, its index file's digest and its `status --porcelain` digest -- and prints the two equal or
 refuses (N4: the relay's tree outside the snapshot as it was found). The snapshot is named by its role in what it prints, never by its path.
 
-  open(rev, parent_head=False) -> the snapshot's root (a new folder under the system's temporary directory)
+  make(rev, parent_head=False) -> the snapshot's root (a new folder under the system's temporary directory; v1.39.2: named make, the
+                                  name open having shadowed the builtin its own state read calls)
   move(root, rev, parent_head=False)   the snapshot's tree checked out at another commit
   close(root)                          the snapshot removed, its path verified as one this tool made
   relay_state()                        (HEAD, refs digest, index digest, status digest) of the relay
@@ -56,7 +57,7 @@ def _inside_a_repo(path):
     return r.returncode == 0
 
 
-def open(rev, parent_head=False):   # noqa: A001 -- the module's verb
+def make(rev, parent_head=False):
     before = relay_state()
     base = tempfile.gettempdir()
     if _inside_a_repo(base):

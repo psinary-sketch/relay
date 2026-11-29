@@ -115,7 +115,9 @@ def _carry(name, src_rel, dst_rel, *a):
     stubbed = []
     if name == 'acts':
         rul = [b for a_, b in SUBS if a_.startswith('R')]
-        nm = {'⟪ACT⟫': ACT, '⟪PREV⟫': PREV, '⟪RUL⟫': rul[0] if rul else '', '⟪PRUL⟫': rul[1] if len(rul) > 1 else ''}
+        # ### v1.39.2 (v1390 T, 03:52:43Z): the four keys are fold.names' own tokens, which stub_check hands to fold in place of names(act);
+        # ### built by chr() so the render, which replaces each token in a template line, leaves them standing (b771's copy holds them as typed)
+        nm = dict((chr(0x27ea) + k_ + chr(0x27eb), v_) for k_, v_ in (('ACT', ACT), ('PREV', PREV), ('RUL', rul[0] if rul else ''), ('PRUL', rul[1] if len(rul) > 1 else '')))
         new, stubs = CR.carry_module(old, SUBS, ACT)
         new, res = CR.stub_check(ACT, new, stubs, nm=nm)
         bad = dict((k, v) for k, v in res.items() if v != 'COMPILES')

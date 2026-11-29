@@ -157,7 +157,7 @@ def snapshot_case(name, rev, parent_head, remove, tool, stamp, seconds, args, ta
     import snapshot as S
     before = S.relay_state()
     t0 = time.time()
-    root = S.open(rev, parent_head)
+    root = S.make(rev, parent_head)
     rows = []
     try:
         lay(root)
@@ -230,7 +230,7 @@ def O4():
                          scan_block=('1359e18d', 'data/b771_address_scan_commits.txt'))
 
 
-SET_BY_CODE = {'carry': re.compile(r"_FOLD|_BEFORE|^SUBS = |^sys\.path\.insert\(0, os\.path\.join\(T, 'standing'\)\)$"),
+SET_BY_CODE = {'carry': re.compile(r"_FOLD|_BEFORE|^SUBS = |^sys\.path\.insert\(0, os\.path\.join\(T, 'standing'\)\)$|^nm = dict\(\(chr\(0x27ea\) \+ k_ \+ chr\(0x27eb\), v_\)|^nm = \{'.ACT.': ACT, '.PREV.': PREV, '.RUL.': rul\[0\] if rul else '', '.PRUL.': "),
                'lockgate': re.compile(r"LOCK_COMPONENT|lock_component|^\s*(import json|with open\(os\.path\.join\(D, 'act_current\.json'\)|ac = json\.load|comps = ac|return \[c\['n'\])"),
                'prepaths': None, 'address_scan': None}
 
