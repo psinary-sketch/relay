@@ -1,0 +1,53 @@
+b772 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b771_lockgate.py -> tools/b772_lockgate.py (2026-11-29T15:32:28Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b771 -> b772, b770 -> b771, R381 -> R382, R380 -> R381); 153 lines, 14 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b771_tool_repairs.txt AND data/b771_repairdiff_lockgate.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b771; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 1 (OWN 1)
+  :2 OWN data/b772_ferry.txt :52 (the source line cited data/b771_ferry.txt :52)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b771_lockgate.py
+  +++ tools/b772_lockgate.py
+  @@ -2,2 +2,2 @@
+  -"""tools/b771_lockgate.py -- b771: THE LOCK GATE WITH THE HANDOFF CENSUS READ AS STOPPED, the ferry's Component 4 under (R381) (data/b771_ferry.txt :52): carried from
+  -tools/b770_lockgate.py by tools/b771_carry.py (data/b771_carry_lockgate.txt) and committed before it runs. b754's lift, from b754's defect
+  +"""tools/b772_lockgate.py -- b772: THE LOCK GATE WITH THE HANDOFF CENSUS READ AS STOPPED, the ferry's Component 4 under (R382) (data/b772_ferry.txt :52): carried from
+  +tools/b771_lockgate.py by tools/b772_carry.py (data/b772_carry_lockgate.txt) and committed before it runs. b754's lift, from b754's defect
+  @@ -5,5 +5,5 @@
+  -:192). ### b771, the carry's note: the substitution b770 -> b771, b769 -> b770, R380 -> R381 and R379 -> R380, which moved no citation of
+  -b754's banks or of (R364)(5)[H1] (:3-:5, :11-:12, :105-:106 read after it); the ferry's line at :2, which the shift carried as b770's :122
+  -under b771's name, where b771's ferry of 57 lines holds its Component 4 at :52 (the carry's [K2] reader printed it OWN,
+  -data/b771_carry_lockgate.txt), set by the Edit tool before any run (data/b771_events.txt (37)) to b771's :52, which orders "THIS ACT'S
+  -LOCK, SUITE, RECORD, MIRROR AND PROJECT SET, as the standing clauses order them" (:2 here, the notes at :105); N2 named under (R381) (:23).
+  +:192). ### b772, the carry's note: the substitution b771 -> b772, b769 -> b771, R381 -> R382 and R379 -> R381, which moved no citation of
+  +b754's banks or of (R364)(5)[H1] (:3-:5, :11-:12, :105-:106 read after it); the ferry's line at :2, which the shift carried as b771's :122
+  +under b772's name, where b772's ferry of 57 lines holds its Component 4 at :52 (the carry's [K2] reader printed it OWN,
+  +data/b772_carry_lockgate.txt), set by the Edit tool before any run (data/b772_events.txt (37)) to b772's :52, which orders "THIS ACT'S
+  +LOCK, SUITE, RECORD, MIRROR AND PROJECT SET, as the standing clauses order them" (:2 here, the notes at :105); N2 named under (R382) (:23).
+  @@ -23,1 +23,1 @@
+  -committed before its run ((R381) N2, each generator commits before it runs).
+  +committed before its run ((R382) N2, each generator commits before it runs).
+  @@ -25,2 +25,2 @@
+  -  python -X utf8 -u tools/b771_lockgate.py controls b771 <face>
+  -  python -X utf8 -u tools/b771_lockgate.py b771 <face>
+  +  python -X utf8 -u tools/b772_lockgate.py controls b772 <face>
+  +  python -X utf8 -u tools/b772_lockgate.py b772 <face>
+  @@ -43,1 +43,1 @@
+  -ACT = 'b771'
+  +ACT = 'b772'
+  @@ -86,1 +86,1 @@
+  -    tmp = tempfile.mkdtemp(prefix='b771lg_')
+  +    tmp = tempfile.mkdtemp(prefix='b772lg_')
+  @@ -105,1 +105,1 @@
+  -    L = ['  ### THE FERRY`S COMPONENT 4 UNDER (R381), b754`S LIFT CARRIED (data/b754_put_11.json, option 2, "Lock gate and census stopped", 2026-11-14T10:23:59.652Z;',
+  +    L = ['  ### THE FERRY`S COMPONENT 4 UNDER (R382), b754`S LIFT CARRIED (data/b754_put_11.json, option 2, "Lock gate and census stopped", 2026-11-14T10:23:59.652Z;',
+  @@ -132,1 +132,1 @@
+  -        print('usage: b771_lockgate.py [controls] b771 <face> -- this act`s tool, for b771 alone; nothing read, nothing written')
+  +        print('usage: b772_lockgate.py [controls] b772 <face> -- this act`s tool, for b772 alone; nothing read, nothing written')
+
+### ### **CARRIED tools/b772_lockgate.py ; LINES 153 ; CHANGED BY THE SUBSTITUTION 14 ; REPAIR SPANS AT b771 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**
