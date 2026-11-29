@@ -40,17 +40,23 @@ PAT = re.compile('|'.join(re.escape(x) for x in KEEP + ('b771_registration_2026-
 # ### the pre-face commits after them (the carry had left b771's 82f6484d and 9f0ebf1f in this comment)
 LOGS = ((ROOT, K.PRE_RELAY), (K.PP, K.PRE_PP))
 W_ANCHOR = '### No Zeta23 or vendored byte;'
-# ### b772 (the Edit tool, before any run, data/b772_events.txt (37)): the sentences of b771's face carried between its blocks are read
-# ### against b772 (scratch gaps771.py) and set where (R382) or the standing toolset at v1.38.35 reads otherwise, each pair below with
-# ### its gap's line in b771's face; b771's six kept as FIXES_B770, read by nothing. Read at 09:29:33Z (scratch gaps771.txt, 107 lines in 12
-# ### gaps): (G1)'s order (:202) to b772's components, its Component 4 the close ((R382)'s ferry :52); the tools run unedited (:161) to those
-# ### b772's module and tools import (git grep and scratch grepskip771.py, 09:30:58Z: b757_ghcalls at tools/acts/b772.py :4336, b722_llm_line
-# ### at tools/b772_address_scan.py :138), b758_presend and b761_registry imported by no tool of b772; the kind's three sentences (:207, :265,
-# ### :282) from [K27] to [K29], b772's kind NO PAPER AND NO LEAN (`tools/standing/cadence.py show b772`, scratch cadence771a.txt :1,
-# ### 09:30:05Z); G-DELETES-ONE-BRANCH's allowance (:252) to v1.38.35 (tools/standing/VERSION); G-HOOK-WIRED's reading (:275) to
-# ### tools/standing/hook.py written by neither key of (R382)(4) (its commits 4d771857 and 1e31e754, data/b772_repairs.txt); and (R382)'s
-# ### (W) list, which no clause (13) names (:244, :279), the ruling's ten clauses giving the list in no words of its own.
+# ### b772 (the Edit tool, before the face's first run, data/b772_events.txt (59)): the sentences of b771's face carried between its blocks
+# ### read against b772 (scratch gaps772.py over the face tool committed at relay 994b847e, 2026-11-29T15:11:59Z: 107 lines in 12 gaps) and
+# ### set where (R382) or the standing toolset at v1.39.21 reads otherwise, each pair with its gap's line in b771's face: G-DELETES-ONE-BRANCH's
+# ### allowance (:243) to v1.39.21 (tools/standing/VERSION at HEAD); G-HOOK-WIRED's reading (:266) to tools/standing/hook.py written by no
+# ### commit of this act (git log 1359e18d..HEAD over it, 15:09:33Z, empty) and its blob b771's at its close, where the shift left "neither key
+# ### of (R382)(4)" and "b771`s halt". Read and standing as carried: (G1)'s order (:193) with COMPONENTS 0-3 AND COMPONENT 4`S BANKS, b772's
+# ### components 0 to 4 with Component 4 the close (data/b772_ferry.txt :74); the tools run unedited (:146-:152), b757_ghcalls imported at
+# ### tools/acts/b772.py :4704 and no other act-numbered tool but the act's own (git grep, 15:12:25Z); the kind by [K29] (:198, :256, :273),
+# ### b772's NO PAPER AND NO LEAN (`tools/standing/cadence.py show b772`, 15:09:33Z); the act shift's arm G-R382-ENTERED (:213, :235;
+# ### tools/acts/b772.py :1330, :1409); the carry by diff through data/b772_carry_acts.txt (:270-:271, tracked); no rules row ordered by
+# ### (R382). b771's nine pairs kept as FIXES_B771, read by nothing.
 FIXES = (
+    ('tools/standing/allow.py at v1.38.35', 'tools/standing/allow.py at v1.39.21'),
+    ('tools/standing/hook.py written by neither key of (R382)(4), its blob at HEAD the blob at b771`s halt, and b715`s control bank;',
+     'tools/standing/hook.py written by no commit of this act, its blob at HEAD the blob at b771`s close, and b715`s control bank;'),
+)
+FIXES_B771 = (
     ('COMPONENTS 0-4 AND COMPONENT 5`S BANKS (the listings before any clause; each',
      'COMPONENTS 0-3 AND COMPONENT 4`S BANKS (the listings before any clause; each'),
     ('`tools/b723_*.py`, `tools/b724_*.py`, `tools/b725_*.py`, `tools/b757_ghcalls.py`, `tools/b758_presend.py` and `tools/b761_registry.py` run unedited',
@@ -384,7 +390,7 @@ def summaries():
     clause naming it). The eighth summary stands in the body of the seat's row (41) alone ("An eighth summary, its boundary at transcript
     :6729"), so BODY_SUMMARIES names it, its phrase read in the row before it is counted. No row is left out by number at b772 (b771's
     reader left out its row (22), a reading of the transcript's stamps; b772's row (22) is [S1]'s controls and names no summary). The count
-    read against the chain read's boundaries after the delivery's line by hand before the face is composed (16 at :13883). Returns the
+    read against the chain read's boundaries after the delivery's line by hand before the face is composed (17 at :14563). Returns the
     phrase "<n words> summaries within it (events (a), ..., (z))"."""
     t = open(os.path.join(D, 'b772_events.txt'), encoding='utf-8').read()
     def _row(n_, src_):

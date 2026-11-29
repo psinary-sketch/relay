@@ -7780,6 +7780,10 @@ def _trail_text_b772():
                   K.JOIN_NEW_TIP[:8], K.JOIN_TAG[0]), '',
               '**The mirror:** the export made after this root, its set carrying OPEN_TRAILS as entered, HANDOFF.md among its files, its file named in the closing by '
               'its name, bytes and hash and its folder by role (relay data/b772_closing.txt).', '',
+              # ### b772, Component 4 (the Edit tool, 15:14:25Z, the trail composed at 15:06:47Z read beside b771's 25 needles): b771's Project set
+              # ### line, which this close still runs at step [23a] ((R382)(8): nothing of (6) applied), where the port had left it out
+              '**The Project set** ([K24]): built at the close at step [23a] from the close’s own export, the one carrying the root line, after this record and the mirror, '
+              'its banks committed at [25]; printed in the closing message; at this act by (R382)(8), (6)(b) applying from b773.', '',
               '**The standing arms:** the four figures %s, %s, %s, %s against b771’s %s, %s, %s, %s (relay data/b772_standing_figures.txt).' % (
                   f['figs']['correspondence'], f['figs']['readme'], f['figs']['partners'], f['figs']['pins'],
                   f['figs10']['correspondence'], f['figs10']['readme'], f['figs10']['partners'], f['figs10']['pins']), '',
