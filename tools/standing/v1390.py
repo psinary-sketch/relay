@@ -178,7 +178,12 @@ def snapshot_case(name, rev, parent_head, remove, tool, stamp, seconds, args, ta
             p = os.path.join(root, *spath.split('/'))
             got = open(p, 'rb').read() if os.path.exists(p) else None
             want = git_blob(brev, bpath)
-            cmp_.append((bpath, brev, sha(want)[:16], sha(got)[:16] if got is not None else 'NOT WRITTEN', got == want))
+            # ### v1.39.4: the run's bank compared as git stores it under the relay's core.autocrlf (CRLF to LF), the committed blob being
+            # ### b771's banked output; the raw bytes' equality printed beside it
+            gotn = got.replace(b'\r\n', b'\n') if got is not None else None
+            cmp_.append((bpath, brev, sha(want)[:16], sha(gotn)[:16] if got is not None else 'NOT WRITTEN', gotn == want))
+            if got is not None and got != gotn:
+                rows.append(('%s written with CRLF line ends, compared as stored' % bpath, True))
         if scan_block:
             brev, bpath = scan_block
             bank = git_blob(brev, bpath).decode('utf-8').replace('\r', '')

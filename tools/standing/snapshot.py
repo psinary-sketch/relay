@@ -33,8 +33,19 @@ class Refused(Exception):
     pass
 
 
+def _relay_autocrlf():
+    r = subprocess.run(['git', '-C', RELAY, 'config', '--get', 'core.autocrlf'], capture_output=True, encoding='utf-8', errors='replace')
+    return (r.stdout or '').strip() or 'false'
+
+
+# ### v1.39.4 (v1390 O3, 04:11:34Z: the face's sha256 6fdd7535 in the snapshot against b771's a8d2317b): every git call here under the
+# ### relay's own core.autocrlf, so the snapshot's working files are the bytes the relay's tools read at the commit (CRLF where the relay
+# ### checks out CRLF), where core.autocrlf=false had checked out LF
+AUTOCRLF = _relay_autocrlf()
+
+
 def _git(repo, *a, check=True):
-    r = subprocess.run(['git', '-c', 'core.autocrlf=false', '-C', repo] + list(a), capture_output=True, encoding='utf-8', errors='replace')
+    r = subprocess.run(['git', '-c', 'core.autocrlf=%s' % AUTOCRLF, '-C', repo] + list(a), capture_output=True, encoding='utf-8', errors='replace')
     if check and r.returncode != 0:
         raise Refused('git %s in the %s: exit %d: %s' % (a[0], 'relay' if repo == RELAY else 'snapshot', r.returncode, (r.stderr or '').strip()[:200]))
     return r.stdout
