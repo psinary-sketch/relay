@@ -21,6 +21,14 @@ data/act_current.json for the act and the act before it, and from its `replay` r
   python -X utf8 tools/standing/fold.py <tool> [args...] [--act bNNN]
                      runs the act's tool as `python tools/<act>_<tool>.py args...` runs it (its own __main__, tools/ first on the path),
                      the act from data/act_current.json unless --act names one
+
+v1.39.0, b772, (R382)(4) [S1], THE ACT'S NUMBER AS AN ARGUMENT: the carry, the lock gate, the probe-path tool and the address scan
+(ACT_TOOLS) are templates beside the seven, tools/standing/fold/<tool>.tpl, rendered with the act's names (from data/act_current.json or its
+replay rows), an act's module optional for them; `fold.py <tool>` runs them, and the finder serves <act>_<tool> from its template where the
+act has no act-numbered copy (a copy in tools/ is imported as before, so an act that carried its copies runs on them). An act's module that
+holds the line #⟪ARMS⟫ takes the standing arms, tools/standing/fold/arms.py (the sections and overrides every act shares, their act names as
+tokens), for each key it does not hold itself (tools/standing/actfile.py divides a module and writes an act's file from a ruling's block); a
+module without that line renders as before.
 """
 import hashlib
 import importlib.abc
@@ -38,6 +46,9 @@ ROOT = os.path.dirname(TOOLS_DIR)
 TPL_DIR = os.path.join(HERE, 'fold')
 ROUTES_DIR = os.path.join(HERE, 'routes')   # ### v1.5.0: the predecessor routes copied under their own names
 TOOLS =('checks', 'citation', 'closing', 'record', 'reg_gate', 'regspec', 'report')
+ACT_TOOLS = ('address_scan', 'carry', 'lockgate', 'prepaths')   # ### v1.39.0, (R382)(4) [S1]: the act's number as an argument
+ARMS_LINE = re.compile(r'(?m)^#⟪ARMS⟫$')                        # ### v1.39.0: a module taking the standing arms
+ARMS_PATH = os.path.join(TPL_DIR, 'arms.py')
 ACT_NAME = re.compile(r'^b\d{3}_\w+$')
 SLOT = re.compile(r'(?m)^⟪SLOT (\d+)⟫\n')
 SECTION = re.compile(r'(?m)^#⟪(SECTION|OVERRIDE) (\w+) (\d+)(?: (\d+))?( NOEOL)?(?: REPAIR ([\w()]+))?⟫\n')
@@ -97,6 +108,35 @@ def _parse(act, t=None):
     template's lines first..last (1-based, inclusive; last = first - 1 inserts before first), the way an act changes a line every earlier
     act shares without changing their renders: the template stays, the act's module carries the change. Edited by the Edit tool."""
     t = _rd(sections_path(act)) if t is None else t   # ### v1.12.0: a module's text passed, a blob read at its commit
+    secs, ovs = _parse_text(act, t)
+    if ARMS_LINE.search(t):
+        merge_arms(act, secs, ovs)
+    return secs, ovs
+
+
+def arms_text(act, arms=None):
+    """v1.39.0: the standing arms with the act's names in place of their tokens."""
+    t = _rd(ARMS_PATH) if arms is None else arms
+    for tok, v in names(act).items():
+        t = t.replace(tok, v)
+    return t
+
+
+def merge_arms(act, secs, ovs, arms=None):
+    """v1.39.0: each standing arm the act's module does not hold itself (a section by its tool and slot, an override by its tool and mark),
+    added to the module's parse in place."""
+    a_secs, a_ovs = _parse_text(act, arms_text(act, arms))
+    for k, v in a_secs.items():
+        secs.setdefault(k, v)
+    for tool, lst in a_ovs.items():
+        have = set((f, l) for f, l, _x in ovs.get(tool, []))
+        for f, l, x in lst:
+            if (f, l) not in have:
+                ovs.setdefault(tool, []).append((f, l, x))
+    return secs, ovs
+
+
+def _parse_text(act, t):
     secs, ovs, i = {}, {}, 0
     while True:
         m, k = SECTION.search(t, i), MARK.search(t, i)
@@ -159,7 +199,7 @@ def render(act, tool, secs=None, ovs=None, tpl=None):
     tpl = (_rd(os.path.join(TPL_DIR, tool + '.tpl')) if tpl is None else tpl).splitlines(keepends=True)   # ### v1.15.0: a template's text passed, a blob read at its commit
     nm = names(act)
     if secs is None or ovs is None:
-        s0, o0 = _parse(act)
+        s0, o0 = ({}, {}) if tool in ACT_TOOLS and not has_sections(act) else _parse(act)   # ### v1.39.0: no module needed for the four
         secs = s0 if secs is None else secs
         ovs = o0 if ovs is None else ovs
     at = {}
@@ -283,6 +323,12 @@ class Finder(importlib.abc.MetaPathFinder, importlib.abc.Loader):
         if '.' in fullname or not ACT_NAME.match(fullname):
             return None
         act, tool = fullname[:4], fullname[5:]
+        if tool in ACT_TOOLS and not os.path.isfile(os.path.join(TOOLS_DIR, fullname + '.py')):
+            try:                            # ### v1.39.0: the act's tool from its template where the act has no copy and has names
+                names(act)
+                return importlib.util.spec_from_loader(fullname, self)
+            except (FoldRefused, KeyError, ValueError, OSError):
+                pass
         if tool in TOOLS and has_sections(act):
             return importlib.util.spec_from_loader(fullname, self)
         if has_sections(act) and tool not in TOOLS and os.path.isfile(os.path.join(TOOLS_DIR, fullname + '.py')):
@@ -340,8 +386,8 @@ def main(argv):
         i = argv.index('--act')
         act = argv[i + 1]
         argv = argv[:i] + argv[i + 2:]
-    if not argv or argv[0] not in TOOLS:
-        sys.exit('usage: fold.py <%s> [args...] [--act bNNN]' % '|'.join(TOOLS))
+    if not argv or argv[0] not in TOOLS + ACT_TOOLS:
+        sys.exit('usage: fold.py <%s> [args...] [--act bNNN]' % '|'.join(TOOLS + ACT_TOOLS))
     act = act or act_current()['act']
     tool = argv[0]
     sys.path[0] = TOOLS_DIR                 # ### as `python tools/<act>_<tool>.py` sets it

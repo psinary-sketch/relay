@@ -4,16 +4,20 @@ Option 2). THE STATED EXCEPTION TO tools/standing/act.py`S RULE: tools/standing/
 through only where it is a folded tool or is named here. Written at b723 by tools/b723_fold.py legacy from the imports written in
 the folded tools and, followed, in the modules they reach; their flattening priced and carried to b724 (data/b723_fold.txt).
 v1.5.0 ((R335)(2)(iii), b725): b644_record removed -- served from its standing copy tools/standing/routes/b644_record.py (fold.py's
-RouteLoader); 191 names remain, listed with their price in data/b725_standing_v150.txt."""
+RouteLoader); 191 names remain, listed with their price in data/b725_standing_v150.txt. v1.39.0 ((R382)(4) [S1], b772): b307_handoff_census,
+b378_lockgate and b722_llm_line added, the predecessors the standing lock gate and address scan (tools/standing/fold/lockgate.tpl,
+address_scan.tpl) import when fold.py serves them; 194 names."""
 NAMES = (
     'b300_regspec',
     'b302_correspondence',
     'b303_correspondence',
     'b303_source',
     'b305_source',
+    'b307_handoff_census',
     'b327_bridge_pairs',
     'b327_faces_row',
     'b327_faces_rows',
+    'b378_lockgate',
     'b378_terminals',
     'b551_record',
     'b558_record',
@@ -193,6 +197,7 @@ NAMES = (
     'b720_worklist',
     'b721_tests',
     'b721_worklist',
+    'b722_llm_line',
     'b722_tests',
     'b722_worklist',
     'b723_tests',

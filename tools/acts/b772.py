@@ -1920,9 +1920,12 @@ def _trail_resolved(text):
     if not isinstance(prj_, dict) or not prj_.get('rows'):
         sys.exit('### data/%s_price.json DOES NOT CARRY ITS ROWS -- NOTHING COMPOSED' % ACT)
     prow_ = dict((r_['key'], r_) for r_ in list(prj_['rows']) + list(prj_.get('beside') or []))
-    prf_ = _bfig('%s_price.txt' % ACT, r'\*\*THE PRICE TABLE: STEP ZERO ([\d.]+) h ; THE LOWER SUM ([\d.]+) h AGAINST THE CEILING (\d+) h, OVER BY ([\d.]+) h \(ROUTE \(ii\) '
-                 r'([\d.]+) h, OVER BY [\d.]+ h\) ; THE UPPER SUM ([\d.]+) h ; DISPATCHES (\d+) ; NO LEAN ; THE LAST ITEM OF \(4\) TO \(7\) BEGUN BY '
-                 r'(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ) ; ASKED BEFORE COMPONENT 1\.\*\*', 'the price table`s foot')
+    # ### b772, Component 1, [S1] (the Edit tool, before [S1]'s standing dry, which read NOT CLEAN on b771's foot form): the price table's foot
+    # ### read in b772's own form (data/b772_price.txt :32), the eight places kept, the two b772's foot does not carry (over by, route (ii))
+    # ### empty; the composition rewritten for b772's record at Component 4
+    prf_ = _bfig('%s_price.txt' % ACT, r'\*\*THE PRICE TABLE: STEP ZERO ([\d.]+) h ; THE LOWER SUM ([\d.]+) h AGAINST THE CEILING (\d+) h, WITHIN, NOTHING DROPPED()() '
+                 r'; THE UPPER SUM ([\d.]+) h ; DISPATCHES (\d+) ; NO LEAN ; THE LAST SLICE TAKEN BEGUN BY '
+                 r'(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ) ; NO QUESTION PUT', 'the price table`s foot')
     # ### (3) and the author's answer: the ceiling read before the lock, b769's no-dispatch form with (R381)'s items and no reserve -- the
     # ### hours spent from the opening row, the last item of (4) to (7) begun and its hour, the hours left of 30, the close at b769's hours
     # ### from its lock (the table's close row, data/b771_price.txt :21, b769's lock to its closing at :10)
