@@ -26,11 +26,22 @@ hardpaths772.py, 05:06:14Z). The replay sets each as it stood at the step's bank
 
 The folders are named by role in what is printed, never by path; the papers' path and their file names are never printed.
 
-  python -X utf8 -u tools/standing/replayenv.py make <name> <rev> <stamp> [--overlay <path>,...]
+  python -X utf8 -u tools/standing/replayenv.py make <name> <rev> <stamp> [--overlay <path>,...] [--blob <rev>:<path>,...] [--pp-blob <rev>:<path>,...]
   python -X utf8 -u tools/standing/replayenv.py probe <name> <act> <stamp>          the environment's planted controls, run in the replay
   python -X utf8 -u tools/standing/replayenv.py run <name> <stamp> [--cache off] -- <tool argv in the snapshot>
-  python -X utf8 -u tools/standing/replayenv.py verdicts <name> <act> <mode> <bank rev> [<parts>] [--bank]
+  python -X utf8 -u tools/standing/replayenv.py verdicts <name> <act> <mode> <bank rev> [<parts>] [--as <stem>] [--seal <from>..<to>] [--bank]
+  python -X utf8 -u tools/standing/replayenv.py rootcheck <name> <act> <root> [--as <stem>] [--bank]
   python -X utf8 -u tools/standing/replayenv.py close <name> [--bank]
+
+v1.39.18, (R382)(5) and the author's answer of 2026-11-29 (data/b772_put_1.json, Option 1 with its condition): THE CLOSE'S REPLAY.
+  --blob         a relay file set from a commit's blob, as git checks it out (cat-file --filters): an input b771's close took, by its blob
+  --pp-blob      the same in the papers' clone's working tree, uncommitted (the trail b771 wrote to OPEN_TRAILS at 20:09:41Z and committed
+                 at 21:42:49Z stood in the working tree through its pre-push suite); the papers' file names never printed, their count alone
+  --as           the bank's stem: data/<act>_<stem>.txt and .json (s3_controls where none is given, [S3]'s control as banked)
+  --seal         G-SEAL-HASHES's files: each sealed tool whose bytes, as the arm reads them in the snapshot, differ from the act's seal bank,
+                 with the commits of <from>..<to> in the live relay that changed it -- the author's condition: each such file one that a
+                 slice of (4) changed, a differing file no slice changed counting as a moved verdict under (5)'s second sentence
+  rootcheck      the root the replay's root route wrote (data/<act>_act_root.json's root) and the root arm's verdict line, against <root>
 """
 import calendar
 import hashlib
@@ -474,7 +485,18 @@ def _code_files(root):
     return out
 
 
-def make(name, rev, stamp, overlay=()):
+def _blob_put(clone, spec):
+    """v1.39.18: write <rev>:<path>'s blob into the clone's working tree as git checks it out; returns the path."""
+    r, p = spec.split(':', 1)
+    data = _git(clone, 'cat-file', '--filters', '%s:%s' % (r, p), raw=True)
+    dst = os.path.join(clone, *p.split('/'))
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    with open(dst, 'wb') as fh:
+        fh.write(data)
+    return p
+
+
+def make(name, rev, stamp, overlay=(), blobs=(), ppblobs=()):
     if not re.match(r'^[A-Za-z0-9]+$', name):
         raise Refused('a replay`s name is letters and digits')
     if _top_of(name):
@@ -516,6 +538,9 @@ def make(name, rev, stamp, overlay=()):
             rows.append(('  main at the clock %s the commit asked' % ('EQUAL TO' if main == full else 'NOT'), (main or 'NONE')[:12]))
         else:
             meta['pprev'] = at
+            for spec in ppblobs:
+                _blob_put(clone, spec)
+            rows.append(('  its working files set from a later commit`s blob (--pp-blob), uncommitted, by count', len(ppblobs)))
     cand = set(x for x in _git(RELAY, 'diff', '--name-only', full, '--', 'data', 'tools').split(NL) if x.strip())
     cand |= set(x for x in _git(RELAY, 'ls-files', '--others', '--exclude-standard', '--', 'data', 'tools').split(NL) if x.strip())
     cand -= set(overlay)
@@ -535,6 +560,11 @@ def make(name, rev, stamp, overlay=()):
     rows.append(('THE TREE AT THE CLOCK: paths changed against the commit or untracked, under data/ and tools/', len(cand)))
     rows.append(('  copied in, last written at or before the clock ; left at the commit, written after ; absent', '%d ; %d ; %d' % (
         len(copied), len(later), len(gone))))
+    for spec in blobs:
+        _blob_put(root, spec)
+    rows.append(('THE INPUTS SET FROM THE ACT`S OWN COMMITS BY THEIR BLOBS (--blob)', ', '.join(blobs) or 'NONE'))
+    meta['blobs'] = list(blobs)
+    meta['ppblobs'] = len(ppblobs)
     tracked_at = set(x for x in _git(root, 'ls-files').split(NL) if x.strip())
     for rel in overlay:
         dst = os.path.join(root, *rel.split('/'))
@@ -692,6 +722,40 @@ def verdicts(name, act, mode, bank_rev, parts):
     return j, res
 
 
+def seal_diff(j, act, rng):
+    """v1.39.18, the author's condition on Option 1 (data/b772_put_1.json): [(sealed tool, DIFFERS or ABSENT, [the commits of <from>..<to>
+    in the live relay that changed it])] for each sealed tool whose bytes, as the arm reads them in the snapshot (a rewritten file's kept
+    bytes, served to `open`), differ from the snapshot's seal bank."""
+    tools = json.load(io.open(os.path.join(j['root'], 'data', '%s_seal_hashes.json' % act), encoding='utf-8')).get('tools') or {}
+    kp = os.path.join(j['site'], 'kept.json')
+    kept = dict((k.lower(), v) for k, v in json.load(io.open(kp, encoding='utf-8')).items()) if os.path.exists(kp) else {}
+    a, b = rng.split('..')
+    out = []
+    for t in sorted(tools):
+        f = os.path.abspath(os.path.join(j['root'], 'tools', *t.split('/'))).replace('\\', '/')
+        src = kept.get(f.lower()) or (f if os.path.isfile(f) else None)
+        h = _sha(open(src, 'rb').read()) if src else None
+        if h != tools[t]:
+            cs = [l for l in _git(RELAY, 'log', '--format=%h %s', '%s..%s' % (a, b), '--', 'tools/' + t).split(NL) if l.strip()]
+            out.append((t, 'ABSENT' if h is None else 'DIFFERS', cs))
+    return out
+
+
+def rootcheck(name, act, want):
+    """v1.39.18: the root the replay's root route wrote and the root arm's verdict line, against `want`."""
+    j = _meta(name)
+    jp = os.path.join(j['root'], 'data', '%s_act_root.json' % act)
+    got = json.load(io.open(jp, encoding='utf-8')).get('root') if os.path.exists(jp) else None
+    ap = os.path.join(j['root'], 'data', '%s_root_arm.txt' % act)
+    arm = [l for l in io.open(ap, encoding='utf-8').read().split(NL) if l.startswith('### ### **')] if os.path.exists(ap) else []
+    live = _git(RELAY, 'show', '%s:data/%s_act_root.json' % (j['rev'], act), check=False)
+    try:
+        theirs = json.loads(live).get('root') if live.strip() else None
+    except ValueError:
+        theirs = None
+    return j, dict(got=got, want=want, equal=bool(got) and got.startswith(want), arm=arm[-1] if arm else None, at_rev=theirs)
+
+
 def _cur_act():
     try:
         return json.load(io.open(os.path.join(RELAY, 'data', 'act_current.json'), encoding='utf-8'))['act']
@@ -703,10 +767,14 @@ def _version():
     return io.open(os.path.join(S, 'VERSION'), encoding='utf-8').read().strip()
 
 
-def report(j, res, act, mode, bank_rev):
-    L = ['%s -- [S3]`S CONTROL, (R382)(4): THE PRE-RUN AT --act %s REPLAYED IN A SNAPSHOT AT %s, ITS VERDICTS AGAINST %s`S BANKS AT %s '
-         '(tools/standing/replayenv.py, tools/standing/ %s, %s)' % (_cur_act(), act, j['rev'][:8], act, bank_rev, _version(),
-                                                                     time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())), '',
+def report(j, res, act, mode, bank_rev, stem='s3_controls', seal=None):
+    if stem == 's3_controls':
+        head = '%s -- [S3]`S CONTROL, (R382)(4): THE PRE-RUN AT --act %s REPLAYED IN A SNAPSHOT AT %s, ITS VERDICTS AGAINST %s`S BANKS AT %s ' % (
+            _cur_act(), act, j['rev'][:8], act, bank_rev)
+    else:
+        head = '%s -- (R382)(5)`S MEASURE: %s`S CLOSE REPLAYED ON THE REBUILT TOOLS, ITS %s AT --act %s IN A SNAPSHOT AT %s, ITS VERDICTS AGAINST %s`S BANKS AT %s ' % (
+            _cur_act(), act, {'checks': 'PRE-PUSH SUITE', 'arms_prerun': 'PRE-RUN'}.get(mode, mode.upper()), act, j['rev'][:8], act, bank_rev)
+    L = [head + '(tools/standing/replayenv.py, tools/standing/ %s, %s)' % (_version(), time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())), '',
          '## THE REPLAY MADE (%s; its clock %s)' % (j['made'], j['stamp'])]
     L += ['  %s %s' % (k, v) for k, v in j.get('make_rows') or []]
     L += ['', '## THE RUNS, EACH WITH THE RELAY`S AND THE PAPERS` FULL STATE READ BEFORE AND AFTER IT (N4)']
@@ -732,10 +800,38 @@ def report(j, res, act, mode, bank_rev):
         wc[0] if wc else '-', wc[1] if wc else '-', wc[2] if wc else '-', ('%s, %s, %s' % gc) if gc else 'NOT WRITTEN'))
     cad_ok = all(ok for _p, ok in res['cadence'])
     yield_ok = all(p['act_foot'] is None or p['act_rows'] == p['act_foot'] for p in res['parts'])
-    allok = not res['differ'] and not res['missing'] and cad_ok and yield_ok and wc is not None and gc is not None and tuple(wc) == tuple(gc)
-    L += ['', '### ### **[S3]`S CONTROL: %s ; VERDICTS EQUAL %d ; DIFFERING %d ; PARTS NOT WRITTEN %s ; THE COMBINED BANK %s ; N4 AT EVERY RUN %s.**' % (
-        'AS WANTED' if allok else 'NOT AS WANTED', res['equal'], len(res['differ']), ', '.join(res['missing']) or 'NONE',
-        'EQUAL' if (wc and gc and tuple(wc) == tuple(gc)) else 'NOT EQUAL', 'EQUAL' if all(x['n4_relay'] and x['n4_pp'] for x in j['runs']) else 'MOVED'), '']
+    n4 = 'EQUAL' if all(x['n4_relay'] and x['n4_pp'] for x in j['runs']) else 'MOVED'
+    if stem == 's3_controls':
+        allok = not res['differ'] and not res['missing'] and cad_ok and yield_ok and wc is not None and gc is not None and tuple(wc) == tuple(gc)
+        L += ['', '### ### **[S3]`S CONTROL: %s ; VERDICTS EQUAL %d ; DIFFERING %d ; PARTS NOT WRITTEN %s ; THE COMBINED BANK %s ; N4 AT EVERY RUN %s.**' % (
+            'AS WANTED' if allok else 'NOT AS WANTED', res['equal'], len(res['differ']), ', '.join(res['missing']) or 'NONE',
+            'EQUAL' if (wc and gc and tuple(wc) == tuple(gc)) else 'NOT EQUAL', n4), '']
+        return L, allok
+    # ### v1.39.18, the author's Option 1 with its condition (data/b772_put_1.json): G-SEAL-HASHES read apart where every file it reads as
+    # ### differing is one a slice of (4) changed; a differing file no slice changed counts as a moved verdict
+    seal = seal or []
+    L += ['', '## G-SEAL-HASHES`S FILES: each sealed tool whose bytes in the snapshot differ from the seal bank, with the slices` commits that changed it']
+    L += ['  %-40s %-8s %s' % (t, k, ' | '.join(cs) if cs else 'NO SLICE CHANGED IT') for t, k, cs in seal] or ['  NONE']
+    seal_ok = all(cs for _t, _k, cs in seal)
+    apart = [d for d in res['differ'] if d[1] == 'G-SEAL-HASHES']
+    agree = bool(apart) == bool(seal)
+    L.append('  THE LISTING AND THE ARM: %s' % ('AGREE (the arm differs exactly where files differ)' if agree else
+                                            'DISAGREE (the arm %s, the files differing %d)' % ('differs' if apart else 'equal', len(seal))))
+    moved = [d for d in res['differ'] if d[1] != 'G-SEAL-HASHES']
+    moved += [('-', 'G-SEAL-HASHES', '%s, which no slice changed' % t, '') for t, _k, cs in seal if not cs]
+    if apart and not seal:
+        moved += apart
+    adj = gc
+    if gc and apart and apart[0][2] and apart[0][3] and apart[0][2].split(' ')[0] == 'PASS' and apart[0][3].split(' ')[0] == 'FAIL':
+        adj = (gc[0], str(int(gc[1]) + 1), str(int(gc[2]) - 1))
+    comb_ok = wc is not None and adj is not None and tuple(wc) == tuple(adj)
+    allok = not moved and agree and not res['missing'] and cad_ok and yield_ok and comb_ok
+    L += ['  THE COMBINED BANK WITH G-SEAL-HASHES READ APART: the replay`s %s' % (('%s, %s, %s' % adj) if adj else 'NOT WRITTEN'),
+          '', '### ### **(5)`S MEASURE: %s ; VERDICTS EQUAL %d ; DIFFERING %d, G-SEAL-HASHES READ APART %d ; ITS FILES %d, EACH CHANGED BY A SLICE %s ; '
+          'MOVED VERDICTS %d ; PARTS NOT WRITTEN %s ; THE COMBINED BANK %s ; N4 AT EVERY RUN %s.**' % (
+              'EQUAL' if allok else 'NOT EQUAL', res['equal'], len(res['differ']), len(apart), len(seal), seal_ok, len(moved),
+              ', '.join(res['missing']) or 'NONE', 'EQUAL' if comb_ok else 'NOT EQUAL', n4), '']
+    res['seal'], res['moved'], res['seal_ok'] = seal, moved, seal_ok
     return L, allok
 
 
@@ -755,14 +851,60 @@ def close(name):
     return gone, b, dict(after, relay=_aside(after['relay'], banked)), banked
 
 
+def _opt(argv, name, default):
+    """v1.39.18: (the value after `name`, argv without the two), or (default, argv)."""
+    if name in argv:
+        i = argv.index(name)
+        return argv[i + 1], argv[:i] + argv[i + 2:]
+    return default, argv
+
+
+def _bank(j, stem, L, body):
+    """v1.39.18: data/<act>_<stem>.txt and .json, both set aside at close (`banked`), the stem kept for close --bank."""
+    a = _cur_act()
+    rels = ['data/%s_%s.txt' % (a, stem), 'data/%s_%s.json' % (a, stem)]
+    j['banked'] = sorted(set((j.get('banked') or []) + rels))
+    j['bank_stem'] = stem
+    _meta_put(j['top'], j)
+    for rel, data in ((rels[0], NL.join(L)), (rels[1], json.dumps(body, ensure_ascii=False, indent=1) + NL)):
+        p = os.path.join(RELAY, *rel.split('/'))
+        with open(p + '.tmp', 'wb') as fh:
+            fh.write(data.encode('utf-8'))
+        os.replace(p + '.tmp', p)
+    print('written %s and .json' % rels[0])
+
+
 def main(argv):
     bank = '--bank' in argv
     argv = [a for a in argv if a != '--bank']
+    stem, argv = _opt(argv, '--as', 's3_controls')
+    seal_rng, argv = _opt(argv, '--seal', None)
     if argv[:1] == ['make'] and len(argv) >= 4:
         ov = argv[argv.index('--overlay') + 1].split(',') if '--overlay' in argv else []
-        for k, v in make(argv[1], argv[2], argv[3], ov):
+        bl = argv[argv.index('--blob') + 1].split(',') if '--blob' in argv else []
+        pb = argv[argv.index('--pp-blob') + 1].split(',') if '--pp-blob' in argv else []
+        for k, v in make(argv[1], argv[2], argv[3], ov, bl, pb):
             print('  %-110s %s' % (k, v))
         return 0
+    if argv[:1] == ['rootcheck'] and len(argv) == 4:
+        j, r = rootcheck(argv[1], argv[2], argv[3])
+        L = ['%s -- (R382)(5)`S MEASURE: THE ROOT OF %s RECOMPUTED BY THE REBUILT TOOLS IN A SNAPSHOT AT %s, ITS CLOCK %s (tools/standing/replayenv.py, '
+             'tools/standing/ %s, %s)' % (_cur_act(), argv[2], j['rev'][:8], j['stamp'], _version(), time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())), '',
+             '## THE REPLAY MADE (%s; its clock %s)' % (j['made'], j['stamp'])]
+        L += ['  %s %s' % (k, v) for k, v in j.get('make_rows') or []]
+        L += ['', '## THE RUNS, EACH WITH THE RELAY`S AND THE PAPERS` FULL STATE READ BEFORE AND AFTER IT (N4)']
+        for x in j['runs']:
+            L.append('  %s at %s: exit %d, %d s ; N4 the relay %s, the papers %s ; the module`s log %s' % (
+                x['argv'].replace('tools/standing/fold.py ', ''), x['stamp'], x['exit'], x['secs'], 'EQUAL' if x['n4_relay'] else 'MOVED',
+                'EQUAL' if x['n4_pp'] else 'MOVED', ', '.join('%s %d' % kv for kv in sorted(x['log'].items())) or 'EMPTY'))
+        L += ['', '## THE ROOT', '  the replay`s root route wrote %s' % (r['got'] or 'NO ROOT'), '  the root asked %s ; the act`s own root bank at %s %s' % (
+            r['want'], j['rev'][:8], (r['at_rev'] or 'NONE')[:16]), '  the root arm`s verdict line in the snapshot: %s' % (r['arm'] or 'NONE'),
+              '', '### ### **(5)`S ROOT: %s ; N4 AT EVERY RUN %s.**' % ('RECOMPUTED %s' % r['want'] if r['equal'] else 'NOT RECOMPUTED',
+                                                                        'EQUAL' if all(x['n4_relay'] and x['n4_pp'] for x in j['runs']) else 'MOVED'), '']
+        print(NL.join(L))
+        if bank:
+            _bank(j, stem, L, dict(runs=j['runs'], make_rows=j.get('make_rows'), root=r))
+        return 0 if r['equal'] else 1
     if argv[:1] == ['probe'] and len(argv) == 4:
         j = _meta(argv[1])
         rec, out, err = run(argv[1], argv[3], [os.path.join(j['site'], 'probe.py'), argv[2], argv[3], j['rev'], j.get('pprev', '')])
@@ -792,22 +934,15 @@ def main(argv):
     if argv[:1] == ['verdicts'] and len(argv) >= 5:
         parts = argv[5].split(',') if len(argv) > 5 else PARTS
         j, res = verdicts(argv[1], argv[2], argv[3], argv[4], parts)
-        L, ok = report(j, res, argv[2], argv[3], argv[4])
+        seal = seal_diff(j, argv[2], seal_rng) if seal_rng else None
+        L, ok = report(j, res, argv[2], argv[3], argv[4], stem, seal)
         print(NL.join(L))
         if bank:
-            a = _cur_act()
-            j['banked'] = ['data/%s_s3_controls.txt' % a, 'data/%s_s3_controls.json' % a]
-            _meta_put(j['top'], j)
-            for rel, body in (('data/%s_s3_controls.txt' % a, NL.join(L)), ('data/%s_s3_controls.json' % a, json.dumps(dict(
-                    runs=j['runs'], make_rows=j.get('make_rows'), parts=res['parts'], differ=res['differ'], cadence=res['cadence'],
-                    combined=res['combined'], equal=res['equal'], as_wanted=ok), ensure_ascii=False, indent=1) + NL)):
-                p = os.path.join(RELAY, *rel.split('/'))
-                with open(p + '.tmp', 'wb') as fh:
-                    fh.write(body.encode('utf-8'))
-                os.replace(p + '.tmp', p)
-            print('written data/%s_s3_controls.txt and .json' % a)
+            _bank(j, stem, L, dict(runs=j['runs'], make_rows=j.get('make_rows'), parts=res['parts'], differ=res['differ'], cadence=res['cadence'],
+                                   combined=res['combined'], equal=res['equal'], seal=res.get('seal'), moved=res.get('moved'), as_wanted=ok))
         return 0
     if argv[:1] == ['close'] and len(argv) == 2:
+        stem = _meta(argv[1]).get('bank_stem') or 's3_controls'
         gone, b, a, banked = close(argv[1])
         moved = _moved_paths(b['relay']['rows'], a['relay']['rows'])
         L = ['## THE CLOSE (%s)' % time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
@@ -821,11 +956,11 @@ def main(argv):
                                                                                            _same(b['pp'], a['pp']))]
         print(NL.join(L))
         if bank:
-            p = os.path.join(RELAY, 'data', '%s_s3_controls.txt' % _cur_act())
+            p = os.path.join(RELAY, 'data', '%s_%s.txt' % (_cur_act(), stem))
             if os.path.exists(p):
                 with open(p, 'ab') as fh:
                     fh.write((NL.join(L) + NL).encode('utf-8'))
-                print('appended to data/%s_s3_controls.txt' % _cur_act())
+                print('appended to data/%s_%s.txt' % (_cur_act(), stem))
         return 0 if gone and _same(b['relay'], a['relay']) and _same(b['pp'], a['pp']) else 1
     sys.exit(__doc__)
 
