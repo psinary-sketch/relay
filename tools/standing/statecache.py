@@ -15,7 +15,10 @@ them in a state cache outside data/ and tools/; every later part of the same run
   load(key)          -> (state or None, the reason): None where no cache stands for the key, it is older than MAX_AGE, or it is unreadable
   store(key, state, restored)  -> (stored, the keys left out, the reason): each value pickled alone; a value that does not pickle is left
                                   out, and the store refused unless every key left out is one the caller restores itself (`restored`)
-  in_force()         the cache read and written (RELAY_STATE_CACHE=off in the environment turns both off: the uncached run of a control)
+  in_force()         the cache read and written (RELAY_STATE_CACHE=off in the environment turns both off: the uncached run of a control);
+                     v1.39.21, (R382)(5) and (8): and only where [S3] serves ACT, the act the suite sets (tools/standing/legacy.py
+                     in_force('S3', ACT): from the act CARRIED names, or in a replay's child); ACT None for the unit controls
+  off_reason()       the reason a part's line prints where the cache is not in force
 
 The parts' own banks are written between parts and are no input of the state (the suite's per-part banks, the chain halves, the exercise
 and run-cache banks, PART_BANK); every other change of a tracked or untracked file of a repository named moves the key, and the part reads
@@ -44,8 +47,32 @@ PART_BANK = re.compile(r'(^|/)data/b\d+_(?:[a-z_]*?_)?(?:standing-[a-z0-9]+|act)
                        r'(^|/)data/b\d+_lsr_|(^|/)data/b\d+_arm_seconds_|__pycache__|\.pyc$')
 
 
+ACT = None   # ### v1.39.21, (R382)(5) and (8): the act whose suite reads the cache, set by tools/standing/fold/checks.tpl; None for the controls
+
+
+def _served(act):
+    try:
+        import legacy as LG
+    except ImportError:
+        from standing import legacy as LG
+    return LG.in_force('S3', act)
+
+
 def in_force():
-    return os.environ.get('RELAY_STATE_CACHE', '').lower() != 'off'
+    if os.environ.get('RELAY_STATE_CACHE', '').lower() == 'off':
+        return False
+    return ACT is None or _served(ACT)
+
+
+def off_reason():
+    if os.environ.get('RELAY_STATE_CACHE', '').lower() == 'off':
+        return 'OFF (RELAY_STATE_CACHE=off)'
+    try:
+        import legacy as LG
+    except ImportError:
+        from standing import legacy as LG
+    return 'OFF ([S3] serves from %s by tools/standing/legacy.py CARRIED; the act %s runs as carried, (R382)(8))' % (
+        (getattr(LG, 'CARRIED', None) or {}).get('S3') or 'no act', ACT)
 
 
 def _git(repo, *a):
@@ -101,7 +128,7 @@ def _path(k):
 
 def load(k):
     if not in_force():
-        return None, 'OFF (RELAY_STATE_CACHE=off)'
+        return None, off_reason()
     p = _path(k)
     if not os.path.exists(p):
         return None, 'NONE FOR THIS KEY'
@@ -118,7 +145,7 @@ def load(k):
 
 def store(k, state, restored=(), part=''):
     if not in_force():
-        return False, [], 'OFF (RELAY_STATE_CACHE=off)'
+        return False, [], off_reason()
     keep, left = {}, []
     for n, v in state.items():
         try:
@@ -299,7 +326,7 @@ def patch_readers(er, r):
     """edit_route.capture and b698_record._bg_calls replaced by the readers above where in force and where each source is SOURCES'; the
     reason returned for the part's line."""
     if not in_force():
-        return 'THE TRANSCRIPT`S READERS AS THEY STAND (RELAY_STATE_CACHE=off)'
+        return 'THE TRANSCRIPT`S READERS AS THEY STAND: %s' % off_reason()
     moved = ['%s.%s' % (m, n) for (m, n), d in SOURCES.items()
              if src_digest((er if m == 'edit_route' else r).__file__, n) != d]
     if moved:

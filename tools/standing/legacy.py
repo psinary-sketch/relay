@@ -6,7 +6,9 @@ the folded tools and, followed, in the modules they reach; their flattening pric
 v1.5.0 ((R335)(2)(iii), b725): b644_record removed -- served from its standing copy tools/standing/routes/b644_record.py (fold.py's
 RouteLoader); 191 names remain, listed with their price in data/b725_standing_v150.txt. v1.39.0 ((R382)(4) [S1], b772): b307_handoff_census,
 b378_lockgate and b722_llm_line added, the predecessors the standing lock gate and address scan (tools/standing/fold/lockgate.tpl,
-address_scan.tpl) import when fold.py serves them; 194 names."""
+address_scan.tpl) import when fold.py serves them; 194 names. v1.39.21 ((R382)(5), b772): (5) read equal (data/b772_replay_prepush.txt,
+data/b772_replay_root.txt), so the rebuilt tools serve from the act after this one: CARRIED names the first act each slice serves, COPIES
+the act-numbered copies made no more from it, ROUTES each slice's route, and in_force(slice, act) the gate the slices' tools read."""
 NAMES = (
     'b300_regspec',
     'b302_correspondence',
@@ -203,3 +205,41 @@ NAMES = (
     'b723_tests',
     'b723_worklist',
 )
+
+# ### v1.39.21, (R382)(5)'s first sentence, b772: THE REBUILT TOOLS SERVE FROM THE ACT AFTER THIS ONE. Each slice of (R382)(4) serves from the
+# ### act named here; in_force(slice, act) reads it, a replay's child (RELAY_REPLAY_DIR set) being in force for every slice, as (5)'s replay ran
+# ### them. b772's own close runs on the tools as carried from b771 ((R382)(8)): no slice is in force at b772 outside a replay.
+CARRIED = {'S1': 'b773', 'S2': 'b773', 'S3': 'b773', 'S4': 'b773', 'S5': 'b773'}
+
+# ### THE ACT-NUMBERED COPIES, MADE NO MORE FROM THE ACT CARRIED NAMES FOR [S1]: (the copy, the standing tool serving in its place). The copies
+# ### of the acts before it stand as written; none is removed. Two readers still find a copy by its path, each run before its own commit
+# ### (the one-call tool at every add and commit, the hook at every call), so neither is changed at b772 ((R382) N2): tools/standing/commit.py
+# ### run_scan and carry_check (tools/<act>_address_scan.py) and tools/standing/limits.py's row for tools/<act>_prepaths.py.
+COPIES = (
+    ('tools/<act>_carry.py', 'tools/standing/fold.py carry --act <act> (tools/standing/fold/carry.tpl)'),
+    ('tools/<act>_lockgate.py', 'tools/standing/fold.py lockgate --act <act> (tools/standing/fold/lockgate.tpl)'),
+    ('tools/<act>_prepaths.py', 'tools/standing/fold.py prepaths --act <act> (tools/standing/fold/prepaths.tpl)'),
+    ('tools/<act>_address_scan.py', 'tools/standing/fold.py address_scan --act <act> (tools/standing/fold/address_scan.tpl)'),
+    ('the blocks every act shares, copied into tools/acts/<act>.py by the carry',
+     'tools/standing/fold/arms.py, taken by a module holding the ARMS line; the act file written by tools/standing/actfile.py from the ruling`s block'),
+)
+
+# ### EACH SLICE'S ROUTE FROM THE ACT CARRIED NAMES FOR IT (the slices [S2] to [S5] replace no act-numbered file).
+ROUTES = {
+    'S1': 'tools/standing/fold.py <carry|lockgate|prepaths|address_scan> [args] --act <act>; tools/standing/actfile.py for the act file',
+    'S2': 'tools/standing/intake.py dry <act>, its one dry run inside step zero',
+    'S3': 'tools/standing/statecache.py, read by the suite (tools/standing/fold/checks.tpl) where in_force("S3", act)',
+    'S4': 'tools/standing/card.py write <act> after each row; card.py ritual <act> <session> after a summary, its count incremental',
+    'S5': 'tools/standing/rootprompt.py default <act> <key> <question json>, where tools/standing/defaults.py in_force(act)',
+}
+
+
+def in_force(slice_, act):
+    """True in a replay's child (RELAY_REPLAY_DIR set), or where `act` is at or after the act CARRIED names for the slice; False for no act."""
+    import os
+    import re
+    if os.environ.get('RELAY_REPLAY_DIR'):
+        return True
+    first = CARRIED.get(slice_)
+    num = lambda a: int(re.sub(r'\D', '', str(a)) or 0)   # noqa: E731
+    return bool(first) and bool(act) and num(act) >= num(first)

@@ -497,7 +497,10 @@ def sources(need=()):
     # ### the run's first part and stored; a later part of the same run, every input unchanged (the relay's and the papers' status by the bytes of
     # ### each path, the kernels' heads, the settings), reads them from the cache; its commands captured afresh; RELAY_STATE_CACHE=off reads none
     _SC = __import__('standing.statecache', fromlist=['load'])
-    _sck, _scfp = _SC.key(RC_KEY, ROOT, (ROOT, PP), extra=('D:/.claude/settings.json',), heads=(EF, LV, KI))
+    # ### v1.39.21, (R382)(5) and (8): the cache read and written only where [S3] serves the act (tools/standing/legacy.py CARRIED) or in a
+    # ### replay's child; an act before it reads the banks and the state in each part, as carried from b771, and computes no key
+    _SC.ACT = '⟪ACT⟫'
+    _sck, _scfp = _SC.key(RC_KEY, ROOT, (ROOT, PP), extra=('D:/.claude/settings.json',), heads=(EF, LV, KI)) if _SC.in_force() else ('-', None)
     _hit, _scw = _SC.load(_sck)
     _scr = _SC.patch_readers(ER, REC.R)   # ### v1.39.11 [S3]: the session's transcript read by its new lines (statecache.capture, bg_calls_of)
     face = read(FACE)
