@@ -708,7 +708,7 @@ CHAIN_WORDS = {}             # ### b758: each CHAIN and PP_CHAIN key's words in 
 C1_RULES = None        # ### LEFT EMPTY BY (R382)(2): the act's one purpose the close rebuilt, no rules bank of this act, data/b756_rules.txt's rows (a)-(c) in force (b772, Component 4: where b771's clause stood). b771's words: LEFT EMPTY BY (R381)(2): b771 writes nothing else of substance; the two keys standing in the repairs bank and its tool, so no rules bank of this act; data/b756_rules.txt's rows (a)-(c) in force (b771, Component 4: where b770's clause (R380)(11) stood, "The standing clauses' bank is not rewritten."; b769's clause (R379)(11) set to b770's before its lock)
 B756_RULES = ('data/b756_rules.txt', '0a151012')   # ### the rule this act works by ((R366)(2)), its bank and b756's commit carrying it; b758: the carry had shifted the path to b757's name, which no commit holds (defect (e))
 RULES_COMMITS = ()
-C1_CEILING = '2d1ad559'      # ### b772 (R382)(3): the ceiling read before the lock, data/b772_ceiling.txt, WITHIN THE CEILING (scratch ceil772.py, 13:11:38Z, controls 8 of 8), committed with the port at relay 2d1ad559 (step 34, 14:24:58Z); set by the Edit tool after that commit
+C1_CEILING = 'd5ee64ec'      # ### b772 (R382)(3) as its amendment row 1 reads it (data/b772_amendments.json): the ceiling read before the lock again, data/b772_ceiling.txt, LEFT 18.30 h OF 36 h, WITHIN THE CEILING (scratch ceil772.py, 19:39:13Z, controls 10 of 10), committed at relay d5ee64ec (step 44, 19:42:51Z); set by the Edit tool after that commit. Its first read at 30 h (13:11:38Z, controls 8 of 8) committed with the port at relay 2d1ad559 (step 34)
 C1_CEILING_B770 = '7bdb8198'      # ### b770 (R380)(3), Component 5 (the Edit tool): the ceiling read before the lock, data/b770_ceiling.txt, WITHIN THE CEILING, the close read at 22.69 h from the opening row at b768's 4.85 h from its lock (step 62, 06:27:06Z; scratch ceil770.py, its controls 7 of 7); its readers read first (scratch grep770.py, 06:21:40Z): checks 34 :1333-:1337 (the bank's blob at this commit and its last commit, its foot), record 4 :2318-:2320, the entry :5340 and the report :8568, the four set to b768 at this commit where the carried form read b769
 C1_CEILING_B769 = '2285c3f7'      # ### b769 (R379)(3), Component 5 (the Edit tool): the ceiling read before the lock, data/b769_ceiling.txt, WITHIN THE CEILING, the close read at 20.26 h from the opening row (step 45, 00:54:19Z, events (79)); its readers searched first (Grep with -o, 00:58Z): checks 34 :1300-:1301 (the bank's blob at this commit and its last commit), and a kept b755 text at :6300 and :6303 that record 34's return for b769 passes by
 C1_CEILING_B768 = '03fd29f9'      # ### b768 (R378)(3), Component 5 (the Edit tool): the ceiling read before the lock, data/b768_ceiling.txt, WITHIN THE CEILING, the close read at 26.48 h from the opening row (step 78, 03:23:17Z, events (126)); its readers searched first (Grep with -o, 03:2xZ): checks 34 :1262-:1263 (the bank's blob at this commit and its last commit), and a carried finding text at :5578 and :5581
@@ -917,8 +917,10 @@ CHAIN = (('corr', 'de98121b'),
          ('replay_seal', '0841bb4a'), ('replay_times', 'cc24b24d'), ('replay_root', 'af78ac95'), ('replay_apart', '0d5c8d67'),
          ('replay_measure', '62975536'), ('carry', 'fa5e76f6'), ('carried_controls', 'e206831f'),
          ('c4_module', '2d1ad559'), ('c4_toset', '5bedd7e5'), ('c4_banks', 'e593577c'), ('prepaths_gen', '61e63c4e'), ('c4_prepaths', 'a3e54990'),
-         ('c4_letters', '13f8a0af'))
-# ### b772, Component 4 (the Edit tool, 2026-11-29, after the entry's first dry, 14:57:45Z, named e206831f last): steps 34 to 38 appended
+         ('c4_letters', '13f8a0af'), ('c4_dries', 'fd8310cb'), ('face_tool', '994b847e'), ('face_blocks', 'caf25d61'), ('lockgate_gen', 'a9430f4e'),
+         ('c4_word', 'd5ee64ec'))
+# ### b772, Component 4 (the Edit tool, 2026-11-29, after the entry's first dry, 14:57:45Z, named e206831f last): steps 34 to 38 appended;
+# ### steps 39 to 44 appended at the touch read (19:52Z), the entry's dry of 19:51:00Z naming 13f8a0af last (data/b772_touch.txt (11))
 CHAIN_B765 = ()   # ### b765's fifty keys stand in git at tools/b765_worklist.py
 CHAIN_B764 = ()   # ### b764's sixty keys stand in git at tools/b764_worklist.py
 CHAIN_B763 = ()   # ### b763's fifty-seven keys stand in git at tools/b763_worklist.py
@@ -1010,7 +1012,12 @@ CHAIN_WORDS.update({'corr': 'b771 at its weight and the corrigendum by (R382)(1)
                     'c4_banks': 'the orders bank at b771`s figures, the reproduction run 64 of 68 reproducing with its controls 64 of 64 and the address scan clean',
                     'prepaths_gen': 'the probe-path refusal tool carried from b771`s by the carry tool and committed before its run',
                     'c4_prepaths': 'the probe-path refusal clear over 42,806 tracked paths and the kernels face of 24 kernels, the kernels line given b772`s words',
-                    'c4_letters': 'the defects past (z) lettered in the primed form the counter reads, with defect (f\'), and events rows (55) and (56)'})
+                    'c4_letters': 'the defects past (z) lettered in the primed form the counter reads, with defect (f\'), and events rows (55) and (56)',
+                    'c4_dries': 'the entry dried clean with the counter at 88 and the chain given step 39, the trail composed as its dry composes it, with events rows (57) and (58)',
+                    'face_tool': 'the face tool carried from b771`s and set to b771`s face and blocks, the names shifted, the declared fields left for the probes, before any run',
+                    'face_blocks': 'the face`s block file written for b772 in b771`s form and read against git and the banks before its stage, with the face tool`s two fixes, the trail`s Project set line, events rows (59) to (61) and defect (g\')',
+                    'lockgate_gen': 'the lock gate carried from b771`s by the carry tool and set before its run to this ferry`s Component 4, with events row (62)',
+                    'c4_word': 'the author`s word of 2026-11-29 banked verbatim and its line 3 as amendment row 1 of (3), the ceiling of this act`s close 36 hours entered in the price json and read again at 36 from it, the act module set to read it before any run, with events rows (63) and (64) and defect (h\')'})
 CHAIN_WORDS_B771 = ({'corr': 'b771 at its halt and the corrigendum short by (R382)(1), the corrigenda row (91) and events rows (16) and (17)',
                     'k34_ctl': '[K34]`s planted control of the grade cell reader committed before its run',
                     'corr_foot': 'the record`s corrigendum foot reader and the corrigendum foot set to b772`s short form before the standing dry',

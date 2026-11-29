@@ -7782,7 +7782,7 @@ def _trail_text_b772():
                  slc_['carried'][0], slc_['carried'][1]), '',
              '**Three runs moved to the deposit** ((R382)(6)): the post-push suite, the mirror and the Project set, and the second prev-mode dry, from %s; none of '
              'them moved at this act ((R382)(8)).' % fr_, '',
-             '**The ceiling:** the lower sum %s h against the ruled %d h at step zero, nothing dropped; %s Read before the lock at %s, %s h spent, [S5] begun at %s, %s h '
+             '**The ceiling:** the lower sum %s h against the ruled %d h at step zero, nothing dropped. %s Read before the lock at %s, %s h spent, [S5] begun at %s, %s h '
              'left of %d, %s (relay data/b772_price.txt, data/b772_ceiling.txt).' % (
                  f['pr_lower'], f['pr_ceiling'], _ceiling_amended_b772(), f['ce_at'], f['ce_spent'], f['ce_last'], f['ce_left'], f['ce_ceiling'], f['ce_word'].lower()), '',
              '**The hours:** %s; the step rows by component in the entry; this close’s hours in the closing beside b771’s %s; no dispatch.' % (r10h_, f['ce_b771']), '',
