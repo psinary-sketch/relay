@@ -1175,11 +1175,19 @@ NAV_LETTERS = ()   # ### b755: no navigator's row in the defects bank; the navig
                                       "THE CORRIGENDUM: 4 ITEMS, (a) TO (d), EACH READ AS (R382)(1) GIVES IT ; CLAIMS OF (R382)(1) A BANK READS OTHERWISE 0 ; "
                                       "THE ENTRY AT FINDINGS OWED WITH THIS ACT'S RECORD.")]
     ft_ = [_vlast(_txt(rd(n_))) == w_ for n_, w_ in feet_]
+    # ### b772, the author's word of 2026-11-29, its line 3 (data/b772_amendments.json row 1): the ceiling for this act's close 36 hours
+    # ### from the opening row in place of (3)'s 30, entered in data/b772_price.json (ceiling_amended_h), the bank the ceiling read takes its
+    # ### figure from; the figure read from that bank and held to the amendment row's words, 30 where no amendment row stands
+    pj_ = __import__('json').loads(rd('b772_price.json') or '{}')
+    amr_ = (__import__('json').loads(rd('b772_amendments.json') or '{}').get('rows')) or []
+    cg_ = int(pj_.get('ceiling_amended_h') or pj_.get('ceiling_h') or 0)
+    amok_ = (cg_ == 30 and not amr_) or (cg_ == 36 and len(amr_) == 1 and '36 hours from the opening row, in place of the 30 of (R382)(3)' in (amr_[0].get('words') or '')
+                                         and not amr_[0].get('widens') and not amr_[0].get('narrows'))
     cer_ = re.match(r'^THE CEILING READ BEFORE THE LOCK \(\(R382\)\(3\), read-only, \d\d:\d\d:\d\dZ\): SPENT [\d.]+ h FROM THE OPENING ROW ; '
-                    r'THE LAST SLICE TAKEN, \[S5\], BEGUN AT 08:17:49Z, [\d.]+ h FROM THE OPENING ROW ; LEFT -?[\d.]+ h OF 30 h ; THE CLOSE AT b771`S [\d.]+ h FROM ITS FIRST COMPONENT 4 ROW, '
-                    r'[\d.]+ h FROM THE OPENING ROW ; (WITHIN THE CEILING|THE ACT WOULD PASS 30 h AT ITS CLOSE)\.$', _vlast(_txt(S['ceilt'])))   # ### b772: record 4's form (its _bfig reader), the last slice taken begun at 947565be's time
+                    r'THE LAST SLICE TAKEN, \[S5\], BEGUN AT 08:17:49Z, [\d.]+ h FROM THE OPENING ROW ; LEFT -?[\d.]+ h OF %d h ; THE CLOSE AT b771`S [\d.]+ h FROM ITS FIRST COMPONENT 4 ROW, '
+                    r'[\d.]+ h FROM THE OPENING ROW ; (WITHIN THE CEILING|THE ACT WOULD PASS %d h AT ITS CLOSE)\.$' % (cg_, cg_), _vlast(_txt(S['ceilt'])))   # ### b772: record 4's form (its _bfig reader), the last slice taken begun at 947565be's time
     ce_ = bool(K.C1_CEILING) and bool(_txt(S['ceilt'])) and _txt(S['ceilt']) == _txt(blob(ROOT, '%s:data/b772_ceiling.txt' % K.C1_CEILING)) \
-        and gs(ROOT, 'log', '-1', '--format=%H', '--', 'data/b772_ceiling.txt').strip()[:8] == K.C1_CEILING[:8] and bool(cer_)
+        and gs(ROOT, 'log', '-1', '--format=%H', '--', 'data/b772_ceiling.txt').strip()[:8] == K.C1_CEILING[:8] and bool(cer_) and amok_
     # ### b771: no plan and no dispatch ((R381)(8)), so neither bank stands and the worklist names no first plan; no group of the rulings
     # ### tool (LEDGER_GROUPS none); the roster read against b770's own orders bank's foot, no order entered or retired at this act.
     # ### b772: the same ((R382)(11)), the roster read against b771's orders bank's foot
@@ -1812,7 +1820,9 @@ _K5_DEL = 'no kernel branch removed by this act; %s kept at %s, %s at %s, %s at 
             # ### address-scan banks come before the lock
             ('THE PRICE AND THE CEILING ((R382)(3))', [
                 ('the price table from banked timings, banked before Component 1, one row for each slice and one for this act`s close', 'b772_price.txt'),
-                ('the ceiling read before the lock, read-only over the price table`s figures and the step rows', 'b772_ceiling.txt')]),
+                ('the ceiling read before the lock, read-only over the price table`s figures and the step rows', 'b772_ceiling.txt'),
+                ('the author`s word of 2026-11-29, its line 3, banked as the amendment row of (3)`s ceiling for this act`s close (data/b772_amendments.json row 1), its first sentence',
+                 'b772_author_words_preseal.txt', r"(?m)^3\. THE CEILING, for this act's close: [^.]*\.")]),
             ('THE FIVE SLICES ((R382)(4))', [   # ### "THE " as G-CLOSING-SENTENCE prefixes each CLOSING_SECTIONS name, b763 defect (o)
                 ('[S1]`s planted controls, the act`s number as an argument, its foot', 'b772_s1_controls.txt', r'FOOT:(?m)(?<=^### ### \*\*)\[S1\]`S CONTROLS : [^\n]*'),
                 ('[S2]`s planted controls, the intake of a ruling`s block, its foot', 'b772_s2_controls.txt', r'FOOT:(?m)(?<=^### ### \*\*)\[S2\]`S CONTROLS : [^\n]*'),
@@ -5467,6 +5477,28 @@ TOOK_NOTES10 = {'(3) names': 'the span from the step-zero commits, the citation 
                 '(4)(e)': 'the events rows’ commit among them', '(4)(g)': 'the events rows’ commit among them'}
 
 
+def _ceiling_amended_b772():
+    """b772, the author's word of 2026-11-29, its line 3 (data/b772_amendments.json row 1; the Edit tool, 2026-11-29, before the lock): the
+    sentence on the ceiling for this act's close, each figure from its bank -- the amended hours and their end from data/b772_price.json
+    (ceiling_amended_h, ceiling_amended_end), (3)'s from the same bank (ceiling_h, ceiling_end), the row's line in the author-words bank, the
+    seat's idle hours from the ceiling read's own line (data/b772_ceiling.txt); refuses where a bank does not carry its figure."""
+    pj_ = jl('%s_price.json' % ACT) or {}
+    am_ = (jl('%s_amendments.json' % ACT) or {}).get('rows') or []
+    if not pj_.get('ceiling_amended_h'):
+        if am_:
+            sys.exit('### AN AMENDMENT ROW STANDS AND THE PRICE JSON CARRIES NO AMENDED CEILING -- NOTHING COMPOSED')
+        return 'No amendment row of (3).'
+    bl_ = re.match(r'data/b772_author_words_preseal\.txt :(\d+)$', (am_[0].get('bank') if len(am_) == 1 else '') or '')
+    il_ = re.search(r'(?m)^  the seat idle from its restatement at (\d\d:\d\d:\d\dZ) \(transcript :(\d+)\) to the author`s word at (\d\d:\d\d:\d\dZ) '
+                    r'\(transcript :(\d+)\): ([\d.]+) h$', rdn('%s_ceiling.txt' % ACT))
+    if not bl_ or not il_ or '36 hours from the opening row, in place of the 30 of (R382)(3)' not in (am_[0].get('words') or ''):
+        sys.exit('### THE AMENDMENT ROW, ITS LINE IN THE AUTHOR-WORDS BANK OR THE CEILING READ`S IDLE LINE NOT READ -- NOTHING COMPOSED')
+    return ('The ceiling for this act’s close %d hours from the opening row, to %s, in place of (3)’s %d ending at %s, by the author’s word of '
+            '2026-11-29, its line 3, banked as amendment row 1 (relay data/b772_amendments.json, data/b772_author_words_preseal.txt :%s) and entered in '
+            'data/b772_price.json, the bank the ceiling read takes its figure from; the seat stood idle %s h, from its restatement at %s to that word.' % (
+                int(pj_['ceiling_amended_h']), pj_['ceiling_amended_end'], int(pj_['ceiling_h']), pj_['ceiling_end'], bl_.group(1), il_.group(5), il_.group(1)))
+
+
 def _finding_text_b772(f, S, rep, tot):
     """b772's paragraphs over b772's objects ((R382)(1)-(11) and the author's two answers at Component 3; b772, Component 4, the Edit tool,
     2026-11-29, where b771's composer stood under b772's name, that one kept below as _finding_text_b772_b771c4 and not called): every
@@ -5520,8 +5552,10 @@ def _finding_text_b772(f, S, rep, tot):
          'answers, so (5)’s first sentence: the rebuilt tools serve from %s and the act-numbered copies are named in tools/standing/legacy.py. This '
          'act closes on the tools as carried from b771, in b771’s order. Nothing built, no dispatch sent and no lean process on this host; no '
          'paper sentence written and the kernels untouched.' % (r5_['equal'], r5_['apart'] + r5_['beside'], fr_), '',
-         '*Filed at b772 on the author’s ruling `(R382)` and the author’s two answers at its replay; %d question%s put before the root%s. Banks: relay '
-         '`data/b772_misses.txt`, `data/b772_price.txt`, `data/b772_ceiling.txt`, `data/b772_corrigendum.txt`, `data/b772_s1_controls.txt`, '
+         '*Filed at b772 on the author’s ruling `(R382)`, the author’s two answers at its replay and the author’s word of 2026-11-29, its line 3 an '
+         'amendment row of (3)’s ceiling; %d question%s put before the root%s. Banks: relay '
+         '`data/b772_misses.txt`, `data/b772_price.txt`, `data/b772_ceiling.txt`, `data/b772_author_words_preseal.txt`, `data/b772_amendments.json`, '
+         '`data/b772_corrigendum.txt`, `data/b772_s1_controls.txt`, '
          '`data/b772_s2_controls.txt`, `data/b772_intake.txt`, `data/b772_s3_controls.txt`, `data/b772_s3_controls_unit.txt`, `data/b772_s4_controls.txt`, '
          '`data/b772_s5_controls.txt`, `data/b772_replay_root.txt`, `data/b772_replay_prepush1.txt`, `data/b772_replay_prepush.txt`, '
          '`data/b772_carried_controls.txt`, `data/b772_put_1.json`, `data/b772_put_2.json`, `data/b772_standing_dry.txt`, `data/b772_orders.txt`, '
@@ -5543,11 +5577,11 @@ def _finding_text_b772(f, S, rep, tot):
          '**The price and the ceiling** ((R382)(3)): the price table banked at step zero before Component 1 from the banked timings, one row for each '
          'slice and one for this act’s own close: step zero %s h; the lower sum %s h against the ceiling of %d h, within, nothing dropped; the upper sum '
          '%s h; no dispatch and no Lean; the last slice taken begun by %s (relay data/b772_price.txt). No question put, (3) giving its default in place of '
-         'one. Read before the lock, read-only, at %s: %s h spent from the opening row; the last slice taken, [S5], begun at %s, %s h from the opening '
+         'one. %s Read before the lock, read-only, at %s: %s h spent from the opening row; the last slice taken, [S5], begun at %s, %s h from the opening '
          'row; %s h left of %d; the close at b771’s %s h from its first Component 4 row, %s h from the opening row: %s (relay data/b772_ceiling.txt). The '
          'seat’s read of what the ruling misses, printed to the author after the step-zero commit and once more before the lock (relay '
          'data/b772_misses.txt).' % (
-             f['pr_step0'], f['pr_lower'], f['pr_ceiling'], f['pr_upper'], f['pr_last'], f['ce_at'], f['ce_spent'], f['ce_last'], f['ce_last_h'],
+             f['pr_step0'], f['pr_lower'], f['pr_ceiling'], f['pr_upper'], f['pr_last'], _ceiling_amended_b772(), f['ce_at'], f['ce_spent'], f['ce_last'], f['ce_last_h'],
              f['ce_left'], f['ce_ceiling'], f['ce_b771'], f['ce_close'], f['ce_word'].lower()), '',
          '**The five slices** ((R382)(4)), in its order, each committed with its planted controls, VERSION moved by each, tools/standing/ from %s to %s, '
          'the standing dry before each commit (relay data/b772_standing_dry.txt): %s. The draft of [S4]’s tool written while [S3]’s control ran stands as '
@@ -7728,7 +7762,9 @@ def _trail_text_b772():
     fr_ = ' and '.join(sorted(set(ca_.get(s_) or '-' for s_ in N3_SLICES)))
     rows_ = ['', TRAIL_HEAD(), '',
              '**(R382) ratified.** Its components as the ferry orders them (relay data/b772_ferry.txt), each read below from its bank; beside the ruling, the author’s '
-             'two answers at its replay, on b771’s seal and on the two arms reading it (relay data/b772_author_answers.txt, data/b772_put_1.json, data/b772_put_2.json).', '',
+             'two answers at its replay, on b771’s seal and on the two arms reading it (relay data/b772_author_answers.txt, data/b772_put_1.json, data/b772_put_2.json), '
+             'and the author’s word of 2026-11-29, its line 3 an amendment row of (3)’s ceiling for this act’s close (relay data/b772_author_words_preseal.txt, '
+             'data/b772_amendments.json).', '',
              _t1_line(), '',
              '**Entered:** FINDINGS.md%s, the corrigendum for b771 in it; OPEN_TRAILS.md: [T1], the line above, in its first form; this record.' % (
                  (':%s (the entry)' % fj['entry_line']) if fj.get('entry_line') else ' (the entry at step [12], not yet landed)'), '',
@@ -7746,9 +7782,9 @@ def _trail_text_b772():
                  slc_['carried'][0], slc_['carried'][1]), '',
              '**Three runs moved to the deposit** ((R382)(6)): the post-push suite, the mirror and the Project set, and the second prev-mode dry, from %s; none of '
              'them moved at this act ((R382)(8)).' % fr_, '',
-             '**The ceiling:** the lower sum %s h against the ruled %d h at step zero, nothing dropped; read before the lock at %s, %s h spent, [S5] begun at %s, %s h '
+             '**The ceiling:** the lower sum %s h against the ruled %d h at step zero, nothing dropped; %s Read before the lock at %s, %s h spent, [S5] begun at %s, %s h '
              'left of %d, %s (relay data/b772_price.txt, data/b772_ceiling.txt).' % (
-                 f['pr_lower'], f['pr_ceiling'], f['ce_at'], f['ce_spent'], f['ce_last'], f['ce_left'], f['ce_ceiling'], f['ce_word'].lower()), '',
+                 f['pr_lower'], f['pr_ceiling'], _ceiling_amended_b772(), f['ce_at'], f['ce_spent'], f['ce_last'], f['ce_left'], f['ce_ceiling'], f['ce_word'].lower()), '',
              '**The hours:** %s; the step rows by component in the entry; this close’s hours in the closing beside b771’s %s; no dispatch.' % (r10h_, f['ce_b771']), '',
              ORD.open_line(op), '',
              '**The orders by the tool:** %d of %s open at PLACE-papers main, the open-orders line from tools/standing/orders.py’s output (its entry read outside quotations and hand sections, '

@@ -1,14 +1,16 @@
-b772 -- THE CEILING READ BEFORE THE LOCK, (R382)(3): 30 HOURS FROM THE OPENING ROW, THE LAST SLICE TAKEN BEGUN BY HOUR 12, READ-ONLY (2026-11-29T13:11:38Z)
+b772 -- THE CEILING READ BEFORE THE LOCK, (R382)(3) AS ITS AMENDMENT ROW 1 READS IT: 36 HOURS FROM THE OPENING ROW IN PLACE OF (3)`S 30, THE LAST SLICE TAKEN BEGUN BY HOUR 12, READ-ONLY (2026-11-29T19:39:13Z); THE READ OF 13:11:38Z, AT 30 HOURS, IN GIT AT 2d1ad559
 
 ## THE CONTROLS
   (1) the table read whole by its own sum (data/b772_price.txt :23): step zero 0.37 h plus its 8 summed rows at their lower figures, against its lower sum 22.75: 22.75 -> AS WANTED
   (2) the opening row read from the step rows (step 1, relay 8c133e28, 01:56:56) against the table`s opening row 01:56:56 -> AS WANTED
   (3) (3)`s ceiling and its hour read from the ruling (data/b772_ferry.txt :15): 30 hours from the opening row, the last slice taken begun by hour 12, the bar 13:56:56 (the table`s 13:56:56) -> AS WANTED
-  (4) the last slice taken, [S5], read from the step rows: its first row step 24, relay 947565be, 08:17:49, phase component 2, at or before the bar 13:56:56; past the bar 0 -> AS WANTED
-  (5) each row named done is a row of the table: done 7, absent 0 [] ; left 1 (close) -> AS WANTED
-  (6) the close row b771`s from its first Component 4 row to its closing (data/b772_price.txt :22): 15.86 h, b771 rows 13 to 55 -> AS WANTED
-  (7) PLANTED: a read 6.00 h later moves the spent hours and the close by 6.00 h each (11.24 -> 17.25 ; 27.10 -> 33.11), and a read at 18.00 h prints "THE ACT WOULD PASS 30 h AT ITS CLOSE" (the close at 33.86 h) -> AS WANTED
-  (8) PLANTED: a slice`s first row 57 s past the bar read as past it: 1 -> AS WANTED
+  (4) the ceiling for this act`s close read from data/b772_price.json (ceiling_amended_h 36.0, its end 2026-11-30T13:56:56Z) against the amendment row (data/b772_amendments.json, rows 1, at 2026-11-29T19:31:27.506Z, widens 0, narrows 0): its words "36 hours from the opening row, in place of the 30 of (R382)(3)" and "the 36 end at 2026-11-30T13:56:56Z", the opening row plus 36 h 2026-11-30T13:56:56Z, and the words verbatim at data/b772_author_words_preseal.txt :8 -> AS WANTED
+  (5) the seat idle from its restatement (transcript :15408, 2026-11-29T15:42:58.293Z) to the author`s word (transcript :15411, 2026-11-29T19:31:27.506Z, the amendment row`s time 2026-11-29T19:31:27.506Z): 3.81 h -> AS WANTED
+  (6) the last slice taken, [S5], read from the step rows: its first row step 24, relay 947565be, 08:17:49, phase component 2, at or before the bar 13:56:56; past the bar 0 -> AS WANTED
+  (7) each row named done is a row of the table: done 7, absent 0 [] ; left 1 (close) -> AS WANTED
+  (8) the close row b771`s from its first Component 4 row to its closing (data/b772_price.txt :22): 15.86 h, b771 rows 13 to 55 -> AS WANTED
+  (9) PLANTED: a read 6.00 h later moves the spent hours and the close by 6.00 h each (17.70 -> 23.70 ; 33.56 -> 39.56), and a read at 24.00 h prints "THE ACT WOULD PASS 36 h AT ITS CLOSE" (the close at 39.86 h) -> AS WANTED
+  (10) PLANTED: a slice`s first row 57 s past the bar read as past it: 1 -> AS WANTED
 
 ## THE ROWS DONE, BY NAME (each row of (1), (4) and (5) ended; the hours they took stand in the spent hours)
   (1)                    the corrigendum, data/b772_corrigendum.txt and .json, relay de98121b (step 3), the corrigenda bank`s row (92); its entry at FINDINGS owed with this act`s record (events (19))
@@ -23,9 +25,12 @@ b772 -- THE CEILING READ BEFORE THE LOCK, (R382)(3): 30 HOURS FROM THE OPENING R
   close                  15.86 h (upper 22.00 h ; dispatches 0-0)
 
 ## THE READING
-  spent from the opening row (2026-11-29T01:56:56Z, step 1) to 2026-11-29T13:11:38Z: 11.24 h
+  spent from the opening row (2026-11-29T01:56:56Z, step 1) to 2026-11-29T19:39:13Z: 17.70 h
   the last slice taken: [S5], its first row step 24 (relay 947565be) at 08:17:49, 6.35 h from the opening row; the bar of (3) at 13:56:56 (12 h) reached by no slice; nothing dropped; no dispatch at this act ((R382)(11))
-  left: 18.76 h of 30 h (no reserve named by (R382)(3))
-  the close at the table`s close row from this read (data/b772_price.txt :22: b771`s rows from its first Component 4 row to its closing, 15.86 h, the measure of data/b771_price.txt :11): the close at 27.10 h from the opening row: within the ceiling
+  the ceiling: 36 h from the opening row, to 2026-11-30T13:56:56Z, by the author`s word of 2026-11-29, its line 3 (data/b772_amendments.json row 1; data/b772_author_words_preseal.txt :8), entered in data/b772_price.json (ceiling_amended_h), the bank this read takes its figure from; (3)`s 30 h ending at 2026-11-30T07:56:56Z
+  the seat idle from its restatement at 15:42:58Z (transcript :15408) to the author`s word at 19:31:27Z (transcript :15411): 3.81 h
+  left: 18.30 h of 36 h (no reserve named by (R382)(3))
+  the outcome the read places, by the word`s sentences for the closing: the close past 30 h and within 36 h: the closing to say so, the 3.81 h the seat stood idle printed beside the close`s hours
+  the close at the table`s close row from this read (data/b772_price.txt :22: b771`s rows from its first Component 4 row to its closing, 15.86 h, the measure of data/b771_price.txt :11): the close at 33.56 h from the opening row: within the ceiling
 
-### ### **THE CEILING READ BEFORE THE LOCK ((R382)(3), read-only, 13:11:38Z): SPENT 11.24 h FROM THE OPENING ROW ; THE LAST SLICE TAKEN, [S5], BEGUN AT 08:17:49Z, 6.35 h FROM THE OPENING ROW ; LEFT 18.76 h OF 30 h ; THE CLOSE AT b771`S 15.86 h FROM ITS FIRST COMPONENT 4 ROW, 27.10 h FROM THE OPENING ROW ; WITHIN THE CEILING.**
+### ### **THE CEILING READ BEFORE THE LOCK ((R382)(3), read-only, 19:39:13Z): SPENT 17.70 h FROM THE OPENING ROW ; THE LAST SLICE TAKEN, [S5], BEGUN AT 08:17:49Z, 6.35 h FROM THE OPENING ROW ; LEFT 18.30 h OF 36 h ; THE CLOSE AT b771`S 15.86 h FROM ITS FIRST COMPONENT 4 ROW, 33.56 h FROM THE OPENING ROW ; WITHIN THE CEILING.**
