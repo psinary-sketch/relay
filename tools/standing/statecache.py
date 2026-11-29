@@ -411,7 +411,7 @@ def _original(rel, names, ctl_dir):
     """the named functions of a tracked tool, executed from their own source lines, the one string constant naming the session folder's
     transcript (it ends '/%s.jsonl') pointed at the control's folder; nothing of the tool imported."""
     import ast
-    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # ### v1.39.12: the relay's folder (v1.39.11 read tools/tools/)
     text = io.open(os.path.join(root, *rel.split('/')), encoding='utf-8', errors='replace').read().replace('\r\n', '\n')
     lines = text.split(NL)
     src = []
