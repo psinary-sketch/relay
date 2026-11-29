@@ -1,0 +1,61 @@
+b772 -- THE CONTROLS OF THE STATE CARD, THE RITUAL AND THE INCREMENTAL COUNT, (R382)(4) [S4] (tools/standing/card.py, tools/standing/ v1.39.15, 2026-11-29T08:04:00Z)
+
+### planted in a temporary folder of the host`s, removed; the line checks` plants held in memory; K2 and K3 are the ruling`s controls.
+
+## K1 the incremental count equals chain.chain() at the first read (the whole file) and after two rows appended (read from the last offset, the appended bytes alone; a row whose parent comes after it not counted lost): AS WANTED
+  rows 6 and 8 ; lost [3] and [3] ; the second read FROM THE OFFSET, 107 bytes of 107 appended ; equal True and True
+
+## K2 (R382)(4) [S4]: A PLANTED BOUNDARY IS COUNTED -- the incremental count reads it from the last offset at its line, equal to chain.chain(), and the finder names it as the one boundary after the card`s: AS WANTED
+  boundaries 1 then 2, the planted at :9 (chain.chain: [4, 9]) ; read FROM THE OFFSET ; the card entered :4, the finder after it [9]
+
+## K3 (R382)(4) [S4]: A CARD WHOSE DIGEST IS ALTERED REFUSES -- a bank`s digest in the card changed: REFUSED, every bank to be read whole; the card`s digest line taken out: REFUSED: AS WANTED
+  the card as written CLEAR ; altered REFUSED (to read whole 13 of 13) ; without its digest line REFUSED
+
+## K4 a bank written after the card: that bank alone named to read whole, the rest UNCHANGED: AS WANTED
+  READ 1 WHOLE: ['data/b000_events.txt'] ; unchanged 12
+
+## K5 a card that would run above 60 lines refuses and writes nothing: AS WANTED
+  refused True ; the card unmoved True
+
+## K6 the file`s opening rewritten: the whole file read again, equal to chain.chain(): AS WANTED
+  read WHOLE ; rows 10 ; equal True
+
+## K10 a last line with no line end: not counted by the incremental count, counted by chain.chain(); once ended, equal: AS WANTED
+  rows 10 against chain`s 11 ; ended 11 against 11, equal True
+
+## K7 the restatement`s line check: the plain plant (10, 10, 0) FOUND, the nested plant (14, 10, 4) not, a status line not read as one: AS WANTED
+  :3 lines 14 numbered 10 sub-lines 4 NOT, :5 lines 10 numbered 10 sub-lines 0 FOUND
+
+## K8 the line checks: the papers` folder (its own form a drive path near its name too), a drive path near its name, the [Q] word and two paths under the profile each flagged at its own line, the clean lines at none (the plants in memory, never written, never printed): AS WANTED
+  the folder at [2] ; near at [2, 3] ; the word at [4] (its screen READ) ; the profile at [5, 6]
+
+## K9 the ritual over this act`s live session (the card in a temporary folder): one verdict line, the last ; the incremental count read from its last offset ; CLEAR: AS WANTED
+  THE RITUAL: CLEAR ; BOUNDARIES 7, AFTER THE CARD`S 0 ; LOST 0 ; HARNESS AS WANTED ; LEAN 0 ; LINES FLAGGED 0 ; RESTATEMENT FOUND ; THE CARD CLEAR
+
+## K9`S RITUAL, AS IT PRINTED:
+  ### THE BOUNDARY FINDER: boundaries 7 ; after the last the card entered (:5901) 0: NONE
+  ### THE CHAIN COUNT (incremental, FROM THE LAST OFFSET): rows 6588 ; writes lost 0 ; bytes read 0
+  ### THE HARNESS: ### harness.py control: 3 OF 3 AS WANTED
+  ### THE PROCESS LIST: lean processes 0
+  ### THE LINE CHECKS over the card`s banks:
+    data/b772_ferry.txt: ABSENT
+    data/b772_amendments.json: ABSENT
+    data/b772_author_words_preseal.txt: ABSENT
+    data/b772_author_words.txt: ABSENT
+    data/b772_author_answers.txt: ABSENT
+    data/b772_stepzero.txt: ABSENT
+    data/b772_events.txt: ABSENT
+    data/b772_events_postseal.txt: ABSENT
+    data/b772_defects.txt: ABSENT
+    data/b772_misses.txt: ABSENT
+    data/b772_steps.json: ABSENT
+    CLAUDE.md: ABSENT
+    data/b772_hook_refusals.txt: ABSENT
+    the [Q] word`s screen: READ (never printed)
+  ### THE RESTATEMENT AFTER THE LAST BOUNDARY (:5901): records 1 ; FOUND (opening with a numbered item, ten lines or fewer, each numbered, no sub-line) 1 ; the first found at :6092 2026-11-29T07:04:29.450Z, lines 10, numbered 10, sub-lines 0
+  ### THE CARD: CLEAR (the card`s digest verified) ; to read whole: NONE
+  ### ### **THE RITUAL: CLEAR ; BOUNDARIES 7, AFTER THE CARD`S 0 ; LOST 0 ; HARNESS AS WANTED ; LEAN 0 ; LINES FLAGGED 0 ; RESTATEMENT FOUND ; THE CARD CLEAR.**
+
+## THE TEMPORARY FOLDER REMOVED: AS WANTED
+
+### ### **THE CARD`S CONTROLS : 11 OF 11 AS WANTED.**
