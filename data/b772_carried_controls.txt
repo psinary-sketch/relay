@@ -1,0 +1,22 @@
+b772 -- THE CARRY OF (R382)`S SLICES: THE GATES` CONTROLS ((R382)(5)`s first sentence; tools/standing/carried.py, tools/standing/ v1.39.21, 2026-11-29T13:04:58Z)
+
+  AS WANTED     G1 legacy.in_force outside a replay: b771 and b772 not in force, b773 and b800 in force, no act not, for each slice
+                READ: CARRIED {"S1": "b773", "S2": "b773", "S3": "b773", "S4": "b773", "S5": "b773"} ; S1=FFTTF S2=FFTTF S3=FFTTF S4=FFTTF S5=FFTTF
+  AS WANTED     G2 [S5]`s gate (defaults.in_force) agrees with legacy.in_force("S5"): b772 not in force, b773 in force
+                READ: defaults b772 False b773 True
+  AS WANTED     G3 a replay`s child: every slice in force at b772, as (5)`s replay ran them
+                READ: b772 in a replay [True, True, True, True, True]
+  AS WANTED     G4 [S3] at b772 outside a replay: the cache neither read nor written, the transcript readers as they stand, the reason naming CARRIED
+                READ: in_force False ; load 'OFF ([S3] serves from b773 by tools/standing/legacy.py CARRIED; the act b772 runs as carried, (R382)(8))' ; store (False, [])
+  AS WANTED     G5 [S3] at b773 in force, and with no act (the unit controls) in force
+                READ: b773 True ; None True
+  AS WANTED     G6 RELAY_STATE_CACHE=off still turns the cache off where [S3] serves
+                READ: (False, 'OFF (RELAY_STATE_CACHE=off)')
+  AS WANTED     G7 the suite template rendered at b771 and b772 sets the act for the cache and computes its key only where it is in force
+                READ: b771: act line True, gated key True ; b772: act line True, gated key True
+  AS WANTED     G8 the four act tools fold.py serves each named once among the copies, the routes keyed as CARRIED, the names 194 as at v1.39.0
+                READ: named ['address_scan', 'carry', 'lockgate', 'prepaths'] ; copies 5 ; routes ['S1', 'S2', 'S3', 'S4', 'S5'] ; names 194
+  AS WANTED     G9 [S3]`s unit controls at v1.39.21 (no act set): every control as wanted
+                READ: UNIT CONTROLS : 15 OF 15 AS WANTED
+
+### ### **THE CARRY`S CONTROLS : 9 OF 9 AS WANTED.**

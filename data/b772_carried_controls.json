@@ -1,0 +1,54 @@
+{
+ "act": "b772",
+ "at": "2026-11-29T13:04:58Z",
+ "version": "v1.39.21",
+ "cases": [
+  {
+   "name": "G1 legacy.in_force outside a replay: b771 and b772 not in force, b773 and b800 in force, no act not, for each slice",
+   "ok": true,
+   "read": "CARRIED {\"S1\": \"b773\", \"S2\": \"b773\", \"S3\": \"b773\", \"S4\": \"b773\", \"S5\": \"b773\"} ; S1=FFTTF S2=FFTTF S3=FFTTF S4=FFTTF S5=FFTTF"
+  },
+  {
+   "name": "G2 [S5]`s gate (defaults.in_force) agrees with legacy.in_force(\"S5\"): b772 not in force, b773 in force",
+   "ok": true,
+   "read": "defaults b772 False b773 True"
+  },
+  {
+   "name": "G3 a replay`s child: every slice in force at b772, as (5)`s replay ran them",
+   "ok": true,
+   "read": "b772 in a replay [True, True, True, True, True]"
+  },
+  {
+   "name": "G4 [S3] at b772 outside a replay: the cache neither read nor written, the transcript readers as they stand, the reason naming CARRIED",
+   "ok": true,
+   "read": "in_force False ; load 'OFF ([S3] serves from b773 by tools/standing/legacy.py CARRIED; the act b772 runs as carried, (R382)(8))' ; store (False, [])"
+  },
+  {
+   "name": "G5 [S3] at b773 in force, and with no act (the unit controls) in force",
+   "ok": true,
+   "read": "b773 True ; None True"
+  },
+  {
+   "name": "G6 RELAY_STATE_CACHE=off still turns the cache off where [S3] serves",
+   "ok": true,
+   "read": "(False, 'OFF (RELAY_STATE_CACHE=off)')"
+  },
+  {
+   "name": "G7 the suite template rendered at b771 and b772 sets the act for the cache and computes its key only where it is in force",
+   "ok": true,
+   "read": "b771: act line True, gated key True ; b772: act line True, gated key True"
+  },
+  {
+   "name": "G8 the four act tools fold.py serves each named once among the copies, the routes keyed as CARRIED, the names 194 as at v1.39.0",
+   "ok": true,
+   "read": "named ['address_scan', 'carry', 'lockgate', 'prepaths'] ; copies 5 ; routes ['S1', 'S2', 'S3', 'S4', 'S5'] ; names 194"
+  },
+  {
+   "name": "G9 [S3]`s unit controls at v1.39.21 (no act set): every control as wanted",
+   "ok": true,
+   "read": "UNIT CONTROLS : 15 OF 15 AS WANTED"
+  }
+ ],
+ "ok": 9,
+ "of": 9
+}
