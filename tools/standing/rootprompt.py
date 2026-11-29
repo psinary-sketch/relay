@@ -18,8 +18,10 @@ composer prints the token only when the token stands on that line of that bank, 
                                      ("remote at <sha>; local <n> commits past it"); a clause naming a commit as pushed that is no remote head refuses the prompt
   put / put_check / put_fault   v1.31.0, (R361)(3)(iii): every prompt (sitting items, halts, root) through check_hand before it is put, banked once as
                                      data/<act>_put_<k>.json; the hook refuses an AskUserQuestion no such bank carries
+  default       v1.39.16, (R382)(4) [S5]: a default of the ruling's block entered into the answers pair as the author's answer given in the ruling, with the
+                                     clause it stands in (tools/standing/defaults.py); a default with no clause behind it refuses
 Pure in its arguments; nothing written -- except remote_read (the CLI `remote`), which reads the remote once and banks data/<act>_rootprompt_remote.json,
-and put (the CLI `put`), which writes its one new bank.
+put (the CLI `put`), which writes its one new bank, and default (the CLI `default`), which writes its put bank and the answers pair.
 """
 import re
 
@@ -308,6 +310,65 @@ def put_fault(act, questions, relay='D:/relay'):
     return None
 
 
+# ================================================================================ v1.39.16, (R382)(4) [S5]: THE DEFAULTS' WAY INTO THE ANSWERS PAIR
+# ### "A default of a ruling's block enters the answers pair through the composer as an answer of the author's given in the ruling, marked as
+# ### such, with the clause it stands in. A default stands on the author's word and on no other ground. Control: a default with no clause behind
+# ### it refuses." The default and its clause read by tools/standing/defaults.py, a default no clause carries refused there before anything is
+# ### written; the question it answers checked as check_hand checks a hand question (put_check); banked once as data/<act>_put_<k>.json of kind
+# ### DEFAULT, its question under default_question and never under questions, so put_fault never reads it as put; its three lines entered into
+# ### the answers pair by standing.act.answers_append (no line already in the bank rewritten) and its call into the json pair by id. In force in
+# ### a replay's child and from the act legacy.CARRIED names for [S5]; at b772 reached by its controls alone ((R382)(8), b772 misses (8)).
+def _defaults():
+    try:
+        from standing import defaults as DF
+    except ImportError:
+        import defaults as DF
+    return DF
+
+
+def default(act, key, header, question, entry='', remotes=None, relay='D:/relay', force=False):
+    """the block's default `key` entered as the author's answer, given in the ruling, to the question (header, question); returns (the put
+    bank's relay path, the count of the pair's lines appended). SystemExit, nothing written, where [S5] is not in force at the act (`force`,
+    the controls' alone, passes that gate), where no clause stands behind the default, or where the question fails the composer's check."""
+    import json
+    import os
+    import time
+    DF = _defaults()
+    if not force and not DF.in_force(act):
+        raise SystemExit('### [S5] NOT IN FORCE AT %s: the default %s not entered -- the question asked as before ((R382)(7), (8))' % (act, key))
+    d = DF.find(act, key, relay)
+    q = dict(header=header, question=question)
+    put_check([q], relay_reader(relay), entry, DF.ruling_text(act, relay), remotes)
+    k = 1
+    while os.path.exists(os.path.join(relay, 'data', '%s_put_%d.json' % (act, k))):
+        k += 1
+    rel = 'data/%s_put_%d.json' % (act, k)
+    j = dict(act=act, at=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), kind='DEFAULT GIVEN IN THE RULING',
+             composed='the default read with its clause by tools/standing/defaults.py ; check_hand over the question it answers',
+             default=d, default_question=q)
+    with open(os.path.join(relay, rel), 'x', encoding='utf-8', newline='\n') as fh:
+        fh.write(json.dumps(j, indent=1, ensure_ascii=False) + '\n')
+    try:
+        from standing import act as SA
+    except ImportError:
+        import act as SA
+    tp = os.path.join(relay, 'data', '%s_author_answers.txt' % act)
+    prior = open(tp, encoding='utf-8').read() if os.path.isfile(tp) else ''
+    text, n = SA.answers_append(prior, DF.answer_lines(rel, j), j['at'], tool='the composer`s default route')
+    if n:
+        with open(tp, 'w', encoding='utf-8', newline='\n') as fh:
+            fh.write(text)
+    jp = os.path.join(relay, 'data', '%s_author_answers.json' % act)
+    pj = json.load(open(jp, encoding='utf-8')) if os.path.isfile(jp) else {}
+    calls = list(pj.get('calls') or [])
+    c = DF.answer_call(rel, j)
+    if c['id'] not in [x.get('id') for x in calls]:
+        calls.append(c)
+    with open(jp, 'w', encoding='utf-8', newline='\n') as fh:
+        fh.write(json.dumps(dict(at=j['at'], calls=calls), indent=1, ensure_ascii=False) + '\n')
+    return rel, n
+
+
 REPOS = {'relay': 'D:/relay', 'pp': 'D:/MY-DOwnloads/PLACE-papers'}
 
 
@@ -366,7 +427,22 @@ if __name__ == '__main__':
             e = open(os.path.join('D:/relay', sys.argv[4]), encoding='utf-8').read()
         rel = put(sys.argv[2], qs, e)
         print('THE QUESTIONS COMPOSED, CHECKED AND BANKED: %s (%d question%s)' % (rel, len(qs), '' if len(qs) == 1 else 's'))
+    elif len(sys.argv) in (5, 6) and sys.argv[1] == 'default':
+        # ### v1.39.16, (R382)(4) [S5]: rootprompt.py default <act> <key> <question json {"header", "question"}> [<entry file, a relay path>]
+        import json
+        import os
+        if hasattr(sys.stdout, 'reconfigure'):
+            sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+        q = json.load(open(sys.argv[4], encoding='utf-8'))
+        e = ''
+        if len(sys.argv) == 6:
+            if not os.path.isfile(os.path.join('D:/relay', sys.argv[5])):
+                raise SystemExit('### REFUSED: %s resolves to no file' % sys.argv[5])
+            e = open(os.path.join('D:/relay', sys.argv[5]), encoding='utf-8').read()
+        rel, n = default(sys.argv[2], sys.argv[3], q.get('header') or '', q.get('question') or '', e)
+        print('THE DEFAULT %s ENTERED AS THE AUTHOR`S ANSWER GIVEN IN THE RULING: %s ; the answers pair, %d line(s) appended' % (sys.argv[3], rel, n))
     else:
         raise SystemExit('usage: rootprompt.py remote <relay|pp> <act>   (one remote read per command)\n'
                          '       rootprompt.py hand <question file> <entry file>   (v1.27.0: a question after the seal through compose_checked)\n'
-                         '       rootprompt.py put <act> <questions json> [<entry file>]   (v1.31.0: every prompt composed, checked and banked before it is put)')
+                         '       rootprompt.py put <act> <questions json> [<entry file>]   (v1.31.0: every prompt composed, checked and banked before it is put)\n'
+                         '       rootprompt.py default <act> <key> <question json> [<entry file>]   (v1.39.16, (R382)(4) [S5]: a default of the block entered with its clause)')
