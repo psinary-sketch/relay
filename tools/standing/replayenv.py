@@ -29,7 +29,7 @@ The folders are named by role in what is printed, never by path; the papers' pat
   python -X utf8 -u tools/standing/replayenv.py make <name> <rev> <stamp> [--overlay <path>,...] [--blob <rev>:<path>,...] [--pp-blob <rev>:<path>,...]
   python -X utf8 -u tools/standing/replayenv.py probe <name> <act> <stamp>          the environment's planted controls, run in the replay
   python -X utf8 -u tools/standing/replayenv.py run <name> <stamp> [--cache off] -- <tool argv in the snapshot>
-  python -X utf8 -u tools/standing/replayenv.py verdicts <name> <act> <mode> <bank rev> [<parts>] [--as <stem>] [--seal <from>..<to>] [--bank]
+  python -X utf8 -u tools/standing/replayenv.py verdicts <name> <act> <mode> <bank rev> [<parts>] [--as <stem>] [--seal <from>..<to>] [--apart <arm>,...] [--bank]
   python -X utf8 -u tools/standing/replayenv.py rootcheck <name> <act> <root> [--as <stem>] [--bank]
   python -X utf8 -u tools/standing/replayenv.py close <name> [--bank]
 
@@ -44,6 +44,11 @@ v1.39.18, (R382)(5) and the author's answer of 2026-11-29 (data/b772_put_1.json,
   rootcheck      the root the replay's root route wrote (data/<act>_act_root.json's root) and the root arm's verdict line, against <root>
 v1.39.19: THE FILES' TIMES AT THE CLOCK -- each tracked file the clones check out given the live time where at or before the clock, else the
   HEAD commit's time; a blob's file its commit's time (the first root replay's arm read all 311 banks as written after the root, 09:47Z)
+v1.39.20, b772 events (47), the first pre-push replay read as a diagnostic: a file whose live time is after the clock given its own last
+  commit's time at or before HEAD (data/b675_corrigenda.txt, written by b772 after the clock, read as written after b771's root under the
+  HEAD commit's); --seal also lists each file the act's sealed list takes from its directories beyond the seal's names (ADDED);
+  --apart       arms read apart beside G-SEAL-HASHES, by the author's word alone, each reading the same listing (a moved verdict where a
+                 listed file no slice changed); none by default
 """
 import calendar
 import hashlib
@@ -503,9 +508,11 @@ def _blob_put(clone, spec):
 def _times(live, clone, ep, skip):
     """v1.39.19, b772 events (42): THE FILES' TIMES AT THE CLOCK. A clone checks its files out at the make's own time, and the root arm's order
     (tools/b698_record.py :1346) read each of b771's 311 banks as written after its root. Each tracked file of the clone not in `skip` is given
-    the live repository's time for it where that is at or before the clock, else the clone's HEAD commit's time. Returns (live, head) counts."""
+    the live repository's time for it where that is at or before the clock, else (v1.39.20, b772 events (47)) its own last commit's time at
+    or before the clone's HEAD, where v1.39.19 gave it the HEAD commit's: data/b675_corrigenda.txt, written by b772 after b771's clock and
+    last committed at 2026-11-28T04:33:30Z, read as written after b771's root under the HEAD commit's 20:08:02Z. Returns (live, commit)."""
+    n_live = n_commit = 0
     head_ct = int(_git(clone, 'log', '-1', '--format=%ct', 'HEAD').strip())
-    n_live = n_head = 0
     for rel in (x for x in _git(clone, 'ls-files').split(NL) if x.strip()):
         if rel in skip:
             continue
@@ -517,10 +524,11 @@ def _times(live, clone, ep, skip):
         if t is not None and t <= ep:
             n_live += 1
         else:
-            t = head_ct
-            n_head += 1
+            ct = _git(clone, 'log', '-1', '--format=%ct', 'HEAD', '--', rel, check=False).strip()
+            t = int(ct) if ct.isdigit() else head_ct
+            n_commit += 1
         os.utime(dst, (t, t))
-    return n_live, n_head
+    return n_live, n_commit
 
 
 def make(name, rev, stamp, overlay=(), blobs=(), ppblobs=()):
@@ -568,7 +576,7 @@ def make(name, rev, stamp, overlay=(), blobs=(), ppblobs=()):
             for spec in ppblobs:
                 _blob_put(clone, spec)
             rows.append(('  its working files set from a later commit`s blob (--pp-blob), uncommitted, by count', len(ppblobs)))
-            rows.append(('  its files` times at the clock (v1.39.19): the live time, at or before the clock ; the HEAD commit`s time', '%d ; %d' % _times(
+            rows.append(('  its files` times at the clock (v1.39.20): the live time, at or before the clock ; their last commit`s at or before HEAD', '%d ; %d' % _times(
                 pp, clone, ep, set(s.split(':', 1)[1] for s in ppblobs))))
     cand = set(x for x in _git(RELAY, 'diff', '--name-only', full, '--', 'data', 'tools').split(NL) if x.strip())
     cand |= set(x for x in _git(RELAY, 'ls-files', '--others', '--exclude-standard', '--', 'data', 'tools').split(NL) if x.strip())
@@ -592,7 +600,7 @@ def make(name, rev, stamp, overlay=(), blobs=(), ppblobs=()):
     for spec in blobs:
         _blob_put(root, spec)
     rows.append(('THE INPUTS SET FROM THE ACT`S OWN COMMITS BY THEIR BLOBS (--blob)', ', '.join(blobs) or 'NONE'))
-    rows.append(('THE FILES` TIMES AT THE CLOCK (v1.39.19): tracked files given the live time, at or before the clock ; the HEAD commit`s time',
+    rows.append(('THE FILES` TIMES AT THE CLOCK (v1.39.20): tracked files given the live time, at or before the clock ; their last commit`s at or before HEAD',
                  '%d ; %d' % _times(RELAY, root, ep, set(copied) | set(s.split(':', 1)[1] for s in blobs) | set(overlay))))
     meta['blobs'] = list(blobs)
     meta['ppblobs'] = len(ppblobs)
@@ -756,19 +764,29 @@ def verdicts(name, act, mode, bank_rev, parts):
 def seal_diff(j, act, rng):
     """v1.39.18, the author's condition on Option 1 (data/b772_put_1.json): [(sealed tool, DIFFERS or ABSENT, [the commits of <from>..<to>
     in the live relay that changed it])] for each sealed tool whose bytes, as the arm reads them in the snapshot (a rewritten file's kept
-    bytes, served to `open`), differ from the snapshot's seal bank."""
+    bytes, served to `open`), differ from the snapshot's seal bank. v1.39.20, b772 events (47): and each file the act's sealed list takes
+    from its directories beyond the seal's names (ADDED), G-SEAL-HASHES wanting the seal's names equal to that list
+    (tools/standing/fold/checks.tpl :1283): b771's list reads every VERSION and .py of tools/standing and every .tpl of tools/standing/fold
+    but report.tpl (tools/b771_worklist.py :590, :594)."""
     tools = json.load(io.open(os.path.join(j['root'], 'data', '%s_seal_hashes.json' % act), encoding='utf-8')).get('tools') or {}
     kp = os.path.join(j['site'], 'kept.json')
     kept = dict((k.lower(), v) for k, v in json.load(io.open(kp, encoding='utf-8')).items()) if os.path.exists(kp) else {}
     a, b = rng.split('..')
+
+    def commits(t):
+        return [l for l in _git(RELAY, 'log', '--format=%h %s', '%s..%s' % (a, b), '--', 'tools/' + t).split(NL) if l.strip()]
     out = []
     for t in sorted(tools):
         f = os.path.abspath(os.path.join(j['root'], 'tools', *t.split('/'))).replace('\\', '/')
         src = kept.get(f.lower()) or (f if os.path.isfile(f) else None)
         h = _sha(open(src, 'rb').read()) if src else None
         if h != tools[t]:
-            cs = [l for l in _git(RELAY, 'log', '--format=%h %s', '%s..%s' % (a, b), '--', 'tools/' + t).split(NL) if l.strip()]
-            out.append((t, 'ABSENT' if h is None else 'DIFFERS', cs))
+            out.append((t, 'ABSENT' if h is None else 'DIFFERS', commits(t)))
+    st = os.path.join(j['root'], 'tools', 'standing')
+    dirs = ['standing/' + f for f in os.listdir(st) if f == 'VERSION' or f.endswith('.py')]
+    dirs += ['standing/fold/' + f for f in os.listdir(os.path.join(st, 'fold')) if f.endswith('.tpl') and f != 'report.tpl']
+    for t in sorted(set(dirs) - set(tools)):
+        out.append((t, 'ADDED', commits(t)))
     return out
 
 
@@ -798,7 +816,7 @@ def _version():
     return io.open(os.path.join(S, 'VERSION'), encoding='utf-8').read().strip()
 
 
-def report(j, res, act, mode, bank_rev, stem='s3_controls', seal=None):
+def report(j, res, act, mode, bank_rev, stem='s3_controls', seal=None, apart_more=()):
     if stem == 's3_controls':
         head = '%s -- [S3]`S CONTROL, (R382)(4): THE PRE-RUN AT --act %s REPLAYED IN A SNAPSHOT AT %s, ITS VERDICTS AGAINST %s`S BANKS AT %s ' % (
             _cur_act(), act, j['rev'][:8], act, bank_rev)
@@ -841,26 +859,35 @@ def report(j, res, act, mode, bank_rev, stem='s3_controls', seal=None):
     # ### v1.39.18, the author's Option 1 with its condition (data/b772_put_1.json): G-SEAL-HASHES read apart where every file it reads as
     # ### differing is one a slice of (4) changed; a differing file no slice changed counts as a moved verdict
     seal = seal or []
-    L += ['', '## G-SEAL-HASHES`S FILES: each sealed tool whose bytes in the snapshot differ from the seal bank, with the slices` commits that changed it']
+    L += ['', '## G-SEAL-HASHES`S FILES: each sealed tool whose bytes in the snapshot differ from the seal bank, and each file the act`s sealed list takes '
+          'from its directories beyond the seal`s names (ADDED), with the slices` commits that changed it']
     L += ['  %-40s %-8s %s' % (t, k, ' | '.join(cs) if cs else 'NO SLICE CHANGED IT') for t, k, cs in seal] or ['  NONE']
     seal_ok = all(cs for _t, _k, cs in seal)
     apart = [d for d in res['differ'] if d[1] == 'G-SEAL-HASHES']
     agree = bool(apart) == bool(seal)
     L.append('  THE LISTING AND THE ARM: %s' % ('AGREE (the arm differs exactly where files differ)' if agree else
                                             'DISAGREE (the arm %s, the files differing %d)' % ('differs' if apart else 'equal', len(seal))))
-    moved = [d for d in res['differ'] if d[1] != 'G-SEAL-HASHES']
+    # ### v1.39.20: arms read apart beside G-SEAL-HASHES by the author's word (--apart), each reading the same listing; none by default
+    more = [d for d in res['differ'] if d[1] in apart_more]
+    if apart_more:
+        L.append('  THE ARMS READ APART BESIDE IT BY THE AUTHOR`S WORD (--apart %s): %s' % (','.join(apart_more), '; '.join(
+            '%s %s the act`s %s, the replay`s %s' % (p, arm, w, g) for p, arm, w, g in more) or 'NONE DIFFERING'))
+    moved = [d for d in res['differ'] if d[1] != 'G-SEAL-HASHES' and d[1] not in apart_more]
     moved += [('-', 'G-SEAL-HASHES', '%s, which no slice changed' % t, '') for t, _k, cs in seal if not cs]
     if apart and not seal:
         moved += apart
+    if more and not seal_ok:
+        moved += more
     adj = gc
-    if gc and apart and apart[0][2] and apart[0][3] and apart[0][2].split(' ')[0] == 'PASS' and apart[0][3].split(' ')[0] == 'FAIL':
-        adj = (gc[0], str(int(gc[1]) + 1), str(int(gc[2]) - 1))
+    for d in apart + more:
+        if adj and d[2] and d[3] and d[2].split(' ')[0] == 'PASS' and d[3].split(' ')[0] == 'FAIL':
+            adj = (adj[0], str(int(adj[1]) + 1), str(int(adj[2]) - 1))
     comb_ok = wc is not None and adj is not None and tuple(wc) == tuple(adj)
     allok = not moved and agree and not res['missing'] and cad_ok and yield_ok and comb_ok
-    L += ['  THE COMBINED BANK WITH G-SEAL-HASHES READ APART: the replay`s %s' % (('%s, %s, %s' % adj) if adj else 'NOT WRITTEN'),
-          '', '### ### **(5)`S MEASURE: %s ; VERDICTS EQUAL %d ; DIFFERING %d, G-SEAL-HASHES READ APART %d ; ITS FILES %d, EACH CHANGED BY A SLICE %s ; '
+    L += ['  THE COMBINED BANK WITH THE ARMS READ APART: the replay`s %s' % (('%s, %s, %s' % adj) if adj else 'NOT WRITTEN'),
+          '', '### ### **(5)`S MEASURE: %s ; VERDICTS EQUAL %d ; DIFFERING %d, G-SEAL-HASHES READ APART %d, BESIDE IT %d ; ITS FILES %d, EACH CHANGED BY A SLICE %s ; '
           'MOVED VERDICTS %d ; PARTS NOT WRITTEN %s ; THE COMBINED BANK %s ; N4 AT EVERY RUN %s.**' % (
-              'EQUAL' if allok else 'NOT EQUAL', res['equal'], len(res['differ']), len(apart), len(seal), seal_ok, len(moved),
+              'EQUAL' if allok else 'NOT EQUAL', res['equal'], len(res['differ']), len(apart), len(more), len(seal), seal_ok, len(moved),
               ', '.join(res['missing']) or 'NONE', 'EQUAL' if comb_ok else 'NOT EQUAL', n4), '']
     res['seal'], res['moved'], res['seal_ok'] = seal, moved, seal_ok
     return L, allok
@@ -910,6 +937,8 @@ def main(argv):
     argv = [a for a in argv if a != '--bank']
     stem, argv = _opt(argv, '--as', 's3_controls')
     seal_rng, argv = _opt(argv, '--seal', None)
+    apart_more, argv = _opt(argv, '--apart', '')
+    apart_more = tuple(a for a in apart_more.split(',') if a)
     if argv[:1] == ['make'] and len(argv) >= 4:
         ov = argv[argv.index('--overlay') + 1].split(',') if '--overlay' in argv else []
         bl = argv[argv.index('--blob') + 1].split(',') if '--blob' in argv else []
@@ -966,7 +995,7 @@ def main(argv):
         parts = argv[5].split(',') if len(argv) > 5 else PARTS
         j, res = verdicts(argv[1], argv[2], argv[3], argv[4], parts)
         seal = seal_diff(j, argv[2], seal_rng) if seal_rng else None
-        L, ok = report(j, res, argv[2], argv[3], argv[4], stem, seal)
+        L, ok = report(j, res, argv[2], argv[3], argv[4], stem, seal, apart_more)
         print(NL.join(L))
         if bank:
             _bank(j, stem, L, dict(runs=j['runs'], make_rows=j.get('make_rows'), parts=res['parts'], differ=res['differ'], cadence=res['cadence'],
