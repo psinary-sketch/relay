@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """standing/defaults.py -- THE DEFAULTS OF A RULING'S BLOCK, EACH READ WITH THE CLAUSE IT STANDS IN, AND THEIR WAY INTO THE ANSWERS PAIR
-((R382)(4) [S5], tools/standing/ v1.39.16, b772). Written by the Write tool; committed before it runs ((R382) N2).
+((R382)(4) [S5], tools/standing/ v1.39.16, b772; v1.39.17 the last item's words and the value's line). Written by the Write tool;
+committed before it runs ((R382) N2).
 
 (R382)(4) [S5]: "A default of a ruling's block enters the answers pair through the composer as an answer of the author's given in the
 ruling, marked as such, with the clause it stands in. A default stands on the author's word and on no other ground. Control: a default with
@@ -12,7 +13,8 @@ the block's own lines and the ferry after the ruling left out -- whose words car
 or fewer as a whole word, a longer one as the opening of a word), the clause the block's `clauses:` line names for the defaults taken first.
 A default whose key no clause carries has no clause behind it and REFUSES: it is entered nowhere, and the question is asked as before. The
 value's words are read in the clause or in a clause it cites by number and printed beside it; the value stands on the clause, never on a
-reading of the seat's.
+reading of the seat's. A lettered item within its clause's line runs to the next item; the last such item to the end of its first
+sentence, the rest of the line standing as the clause's own (v1.39.17, b772 defect (aa): (7)(c) had carried (7)'s closing sentence).
 
 THE WAY INTO THE PAIR: tools/standing/rootprompt.py's `default` route (the composer) reads the default here, checks the question it answers
 as check_hand checks a hand question, banks it as data/<act>_put_<k>.json (kind DEFAULT, the question kept under default_question and never
@@ -126,7 +128,10 @@ def clauses(text):
             its = list(ITEM_IN.finditer(l))
             for k, mm in enumerate(its):
                 end = its[k + 1].start() if k + 1 < len(its) else len(l)
-                out.append(('(%s)(%s)' % (cur, mm.group(1)), i + 1, l[mm.start():end].strip()))
+                w = l[mm.start():end].strip()
+                if k + 1 == len(its):   # ### v1.39.17, b772 defect (aa): the last item's words end at its first sentence; the rest of the line is the clause's
+                    w = re.split(r'(?<=\.)\s+(?=[A-Z])', w, 1)[0]
+                out.append(('(%s)(%s)' % (cur, mm.group(1)), i + 1, w))
             continue
         mi = ITEM_LINE.match(l)
         if mi and cur:
@@ -166,14 +171,15 @@ def clause_of(text, key):
 
 
 def value_read(text, words, value):
-    """where the value's words stand: 'IN THE CLAUSE', 'IN THE CLAUSE IT CITES (n)', or 'NOT READ IN THE CLAUSE' (printed, never a ground)."""
+    """(where the value's words stand, the clause cited, its line) -- ('IN THE CLAUSE', None, None), ('IN THE CLAUSE IT CITES (n)', '(n)',
+    its line) or ('NOT READ IN THE CLAUSE', None, None); printed, never a ground."""
     if _carries(words, value):
-        return 'IN THE CLAUSE'
+        return 'IN THE CLAUSE', None, None
     for n in re.findall(r'\((\d+)\)', words):
-        for lab, _ln, w in clauses(text):
+        for lab, ln, w in clauses(text):
             if lab == '(%s)' % n and _carries(w, value):
-                return 'IN THE CLAUSE IT CITES (%s)' % n
-    return 'NOT READ IN THE CLAUSE'
+                return 'IN THE CLAUSE IT CITES (%s)' % n, lab, ln
+    return 'NOT READ IN THE CLAUSE', None, None
 
 
 def find(act, key, relay=ROOT, text=None):
@@ -188,7 +194,9 @@ def find(act, key, relay=ROOT, text=None):
     if c is None:
         raise Refused('### A DEFAULT WITH NO CLAUSE BEHIND IT REFUSED: %s=%s -- no clause of the ruling carries its words; nothing entered, '
                       'the question asked as before' % (key, dv[key]))
-    return dict(key=key, value=dv[key], clause=c[0], bank='data/%s_ferry.txt' % act, line=c[1], words=c[2], value_read=value_read(text, c[2], dv[key]))
+    vr, vlab, vln = value_read(text, c[2], dv[key])
+    return dict(key=key, value=dv[key], clause=c[0], bank='data/%s_ferry.txt' % act, line=c[1], words=c[2], value_read=vr, value_clause=vlab,
+                value_line=vln)
 
 
 def read_all(act, relay=ROOT, text=None):
@@ -220,14 +228,16 @@ def answer_lines(rel, j):
     d, q = j['default'], j['default_question']
     return ['### DEFAULT GIVEN IN THE RULING (%s, entered by the composer at %s; no question put): %s' % (rel, j['at'], q['header']),
             '### THE QUESTION THE DEFAULT ANSWERS (%s, %s): %s' % (rel, q['header'], q['question']),
-            'ANSWER (%s; THE AUTHOR`S, GIVEN IN THE RULING AS THE DEFAULT %s=%s OF ITS BLOCK; THE CLAUSE %s, %s :%d): "%s"' % (
-                rel, d['key'], d['value'], d['clause'], d['bank'], d['line'], d['words'])]
+            'ANSWER (%s; THE AUTHOR`S, GIVEN IN THE RULING AS THE DEFAULT %s=%s OF ITS BLOCK; THE CLAUSE %s, %s :%d%s): "%s"' % (
+                rel, d['key'], d['value'], d['clause'], d['bank'], d['line'],
+                ('; ITS VALUE READ IN THE CLAUSE IT CITES %s, %s :%d' % (d['value_clause'], d['bank'], d['value_line'])) if d.get('value_clause') else '',
+                d['words'])]
 
 
 def answer_call(rel, j):
     d = j['default']
     return dict(id='default:%s' % rel, kind='DEFAULT GIVEN IN THE RULING', line=None, ts=j['at'], result_ts=None, key=d['key'], value=d['value'],
-                clause=d['clause'], bank=d['bank'], clause_line=d['line'])
+                clause=d['clause'], bank=d['bank'], clause_line=d['line'], value_clause=d.get('value_clause'), value_line=d.get('value_line'))
 
 
 # ================================================================ the controls
@@ -260,11 +270,16 @@ def controls():
         # ### D1 this ruling's three defaults, each with its clause
         rows = read_all('b000', text=real)
         got = [(k, f and f['clause'], f and f['line'], f and f['value_read']) for k, _v, f, _r in rows]
+        fc = rows[2][2] if len(rows) == 3 and rows[2][2] else {}
+        words_ok = (fc.get('words') == '(c) The price over the ceiling: (3).' and (fc.get('value_clause'), fc.get('value_line')) == ('(3)', 15)
+                    and not any(f and 'next act' in f['words'] for _k, _v, f, _r in rows))
         put('D1 this ruling`s three defaults, each found with the clause it stands in: root_not_ready (7)(a), papers_captures (7)(b), '
-            'price_over_ceiling (7)(c), each value read in its clause or the clause it cites',
+            'price_over_ceiling (7)(c), each value read in its clause or the clause it cites; (7)(c)`s words its own sentence alone, not (7)`s '
+            'closing sentence, its value at (3) :15 (defect (aa))',
             [(g[0], g[1]) for g in got] == [('root_not_ready', '(7)(a)'), ('papers_captures', '(7)(b)'), ('price_over_ceiling', '(7)(c)')]
-            and all(g[3] != 'NOT READ IN THE CLAUSE' for g in got),
-            '; '.join('%s %s :%s, the value %s' % g for g in got))
+            and all(g[3] != 'NOT READ IN THE CLAUSE' for g in got) and words_ok,
+            '; '.join('%s %s :%s, the value %s' % g for g in got) + ' ; (7)(c)`s words "%s", its value at %s :%s' % (
+                fc.get('words'), fc.get('value_clause'), fc.get('value_line')))
         # ### D2, the ruling's: a default with no clause behind it refuses -- by the reader and through the composer
         planted = real.replace('price_over_ceiling=drop_from_the_end', 'price_over_ceiling=drop_from_the_end; tea_time=at_four', 1)
         plant('b000', planted)
