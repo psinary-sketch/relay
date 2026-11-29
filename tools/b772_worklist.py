@@ -916,7 +916,8 @@ CHAIN = (('corr', 'de98121b'),
          ('s5_tool', '947565be'), ('s5_words', 'c9029155'), ('s5_controls', 'ed40fc2d'),
          ('replay_seal', '0841bb4a'), ('replay_times', 'cc24b24d'), ('replay_root', 'af78ac95'), ('replay_apart', '0d5c8d67'),
          ('replay_measure', '62975536'), ('carry', 'fa5e76f6'), ('carried_controls', 'e206831f'),
-         ('c4_module', '2d1ad559'), ('c4_toset', '5bedd7e5'), ('c4_banks', 'e593577c'), ('prepaths_gen', '61e63c4e'), ('c4_prepaths', 'a3e54990'))
+         ('c4_module', '2d1ad559'), ('c4_toset', '5bedd7e5'), ('c4_banks', 'e593577c'), ('prepaths_gen', '61e63c4e'), ('c4_prepaths', 'a3e54990'),
+         ('c4_letters', '13f8a0af'))
 # ### b772, Component 4 (the Edit tool, 2026-11-29, after the entry's first dry, 14:57:45Z, named e206831f last): steps 34 to 38 appended
 CHAIN_B765 = ()   # ### b765's fifty keys stand in git at tools/b765_worklist.py
 CHAIN_B764 = ()   # ### b764's sixty keys stand in git at tools/b764_worklist.py
@@ -1005,10 +1006,11 @@ CHAIN_WORDS.update({'corr': 'b771 at its weight and the corrigendum by (R382)(1)
                     'carry': 'at v1.39.21 the slices carried from b773 by legacy.CARRIED, the act-numbered copies named and [S3]`s cache gated so this act`s close runs as carried, with defect (d\') and misses (19)',
                     'carried_controls': 'the carry`s controls 9 of 9 AS WANTED at v1.39.21 and events row (51) with the text [T1] in its first form',
                     'c4_module': 'the act module and the worklist ported to b772`s objects before any probe ran them, with the ceiling read before the lock, events rows (52) to (54) and defect (e\')',
-                    'c4_toset': 'the worklist`s C1_PP set to empty where the act part`s probe read None as a commit, the constants the ruling leaves empty marked by their clauses for [K1], C1_CEILING and the answers pair of the two questions',
+                    'c4_toset': 'the worklist`s C1_PP set to empty where the act part`s probe read an absent value as a commit, the constants the ruling leaves empty marked by their clauses for [K1], C1_CEILING and the answers pair of the two questions',
                     'c4_banks': 'the orders bank at b771`s figures, the reproduction run 64 of 68 reproducing with its controls 64 of 64 and the address scan clean',
                     'prepaths_gen': 'the probe-path refusal tool carried from b771`s by the carry tool and committed before its run',
-                    'c4_prepaths': 'the probe-path refusal clear over 42,806 tracked paths and the kernels face of 24 kernels, the kernels line given b772`s words'})
+                    'c4_prepaths': 'the probe-path refusal clear over 42,806 tracked paths and the kernels face of 24 kernels, the kernels line given b772`s words',
+                    'c4_letters': 'the defects past (z) lettered in the primed form the counter reads, with defect (f\'), and events rows (55) and (56)'})
 CHAIN_WORDS_B771 = ({'corr': 'b771 at its halt and the corrigendum short by (R382)(1), the corrigenda row (91) and events rows (16) and (17)',
                     'k34_ctl': '[K34]`s planted control of the grade cell reader committed before its run',
                     'corr_foot': 'the record`s corrigendum foot reader and the corrigendum foot set to b772`s short form before the standing dry',
