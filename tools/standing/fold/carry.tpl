@@ -29,8 +29,10 @@ if hasattr(sys.stdout, 'reconfigure'):
 PREV, ACT = '⟪PREV⟫', '⟪ACT⟫'
 sys.path.insert(0, os.path.join(T, 'standing'))
 import fold as _FOLD   # noqa: E402  -- v1.39.0: the act before's own names, as fold reads them
-_BEFORE = _FOLD.names(PREV)
-SUBS = ((PREV, ACT), (_BEFORE['⟪PREV⟫'], PREV), ('⟪PRUL⟫', '⟪RUL⟫'), (_BEFORE['⟪PRUL⟫'], '⟪PRUL⟫'))   # ### b716's carry-time repair kept: the bare pairs in
+# ### v1.39.3 (v1390 O2, 04:06:11Z, KeyError 'b770'): the act before's two names read by fold.names' own token keys, built by chr() so the
+# ### render, which replaces each token in a template line, leaves the keys standing
+_BEFORE = dict((k_, _FOLD.names(PREV)[chr(0x27ea) + k_ + chr(0x27eb)]) for k_ in ('PREV', 'PRUL'))
+SUBS = ((PREV, ACT), (_BEFORE['PREV'], PREV), ('⟪PRUL⟫', '⟪RUL⟫'), (_BEFORE['PRUL'], '⟪PRUL⟫'))   # ### b716's carry-time repair kept: the bare pairs in
 #   ### descending order shift each name once
 
 
