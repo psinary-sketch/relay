@@ -225,8 +225,10 @@ def runner_ok(S):
 # ### does not have (a None the comparison refuses), so both lines are read here: no delete in the capture, no name in the worklist's
 # ### DELETE, the step-zero bank's row "THE DELETES READ, NONE MADE" (data/b771_stepzero.txt :24) in the step-zero banks' commit, the
 # ### citation check banked, port-b707 at its tip
+# ### b772, Component 4 (the Edit tool, the act part's probe at 21:48:10Z failing the arm on b771's carried row): no branch deleted at step
+# ### zero or after (data/b772_events.txt (15)); the step-zero bank's row reads "THE DELETES: NONE NAMED, NONE MADE" (data/b772_stepzero.txt :21)
 #⟪OVERRIDE checks MARK ced99521f52c 2⟫
-    return tips == [] and NAMED_PUSH == [] and not K.DELETE and not fd and 'THE DELETES READ, NONE MADE' in z \
+    return tips == [] and NAMED_PUSH == [] and not K.DELETE and not fd and 'THE DELETES: NONE NAMED, NONE MADE' in z \
         and 'data/b772_stepzero.txt' in files_of(ROOT, K.STEPZERO_BANK_COMMIT) and bool(S['cit_at']) and S['kept_tips'].get(K.PORT_BRANCH) == K.PORT_TIP
 #⟪END⟫
 # ### b754, Component 6 (the Edit tool), carried: the step-zero bank words the row "THE --MERGED LISTING, PRINTED BEFORE THE DELETES"
@@ -255,11 +257,15 @@ def runner_ok(S):
 # ### branch, so the template's first line (the listing before the first delete) has nothing to compare; read as the --merged listing
 # ### in the capture before the act's opening row (02:40:18Z, data/b771_events.txt (6)) and no delete in the capture or the worklist;
 # ### the step-zero bank's rows "the --merged listing (02:33:28Z)" and "THE DELETES READ, NONE MADE" (data/b771_stepzero.txt :15, :24)
+# ### b772, Component 4 (the Edit tool, the act part's probe at 21:48:10Z failing the arm on b771's carried time and rows): the listing in
+# ### the capture at transcript :1034 (01:56:36Z, the relay's alone, beside a git log and a show) before the act's opening row (01:56:56Z,
+# ### data/b772_events.txt (8)); no delete. b772's step-zero bank carries its deletes row (data/b772_stepzero.txt :21) and no listing row,
+# ### where b771's and every act's from b754 carried one; the clause kept in b772's figures, so the arm reads that absence, as found
 #⟪OVERRIDE checks MARK dfff83fff0ec 1⟫
-    return bool(S['first_listing_ts']) and S['first_listing_ts'] < iso_epoch('2026-11-28T02:40:18Z') and not S['first_delete_ts'] and not K.DELETE \
+    return bool(S['first_listing_ts']) and S['first_listing_ts'] < iso_epoch('2026-11-29T01:56:56Z') and not S['first_delete_ts'] and not K.DELETE \
 #⟪END⟫
 #⟪OVERRIDE checks MARK 3938376d9390 1⟫
-        and 'the --merged listing (02:33:28Z)' in z and 'THE DELETES READ, NONE MADE' in z and NAMED_PUSH == []
+        and 'the --merged listing (01:56:36Z)' in z and 'THE DELETES: NONE NAMED, NONE MADE' in z and NAMED_PUSH == []
 #⟪END⟫
 # ### b754, Component 4 (the Edit tool): b753's overrides of checks 1516 and 1659 (hook.py edited by b753's v1.4.0) removed -- v1.5.0 left
 # ### tools/standing/hook.py unedited (relay 7be1601c's files), so the template's lines (its blob at the act's base) read b754 as it stands
@@ -289,10 +295,13 @@ def runner_ok(S):
 # ### this act's record (data/b771_misses.txt (6); the json's "findings" field), so no entry line stands before the suite: the json read
 # ### for b770 by its banks' counts (179 events, 36 defects), no rows, the worklist's CORR_LINE None; the foot, the copies, the correction
 # ### and the corrigenda row read in slots 18 and 19; the line read at the record by the entry's own route
+# ### b772, Component 4 (the Edit tool, the act part's probe at 21:48:10Z failing the arm on b771's carried counts): (R382)(1)'s corrigendum,
+# ### owed at FINDINGS with this act's record, read for b771 by its banks' counts (57 events, 23 defects; data/b772_corrigendum.json :8) and
+# ### the corrigenda row (92) (:16), where the carry left b770's 179, 36 and row (91)
 #⟪OVERRIDE checks MARK bcd4d281b141 1⟫
     return e is None and K.CORR_LINE is None and j.get('of') == 'b771' and j.get('findings') == "owed with b772's record" \
-        and ((j.get('banks') or {}).get('events') or {}).get('rows') == 179 and ((j.get('banks') or {}).get('defects') or {}).get('rows') == 36 \
-        and evs == [] and dfs == [] and j.get('corrigenda_row') == 91 \
+        and ((j.get('banks') or {}).get('events') or {}).get('rows') == 57 and ((j.get('banks') or {}).get('defects') or {}).get('rows') == 23 \
+        and evs == [] and dfs == [] and j.get('corrigenda_row') == 92 \
 #⟪END⟫
 # ### b771, Component 4 (the Edit tool): the template's line formats the entry line into the foot's needle, which a None refuses; the
 # ### foot's owed form read in slot 18, the bank's prefix clauses kept
@@ -311,14 +320,17 @@ def runner_ok(S):
 # ### b771, Component 4 (the Edit tool, 2026-11-28): no ref deleted at step zero (the worklist's DELETE none, so no branch list read);
 # ### b770's push-b770-preroot standing in the relay and in PLACE-papers, each merged (data/b771_misses.txt (2)), where b770's five
 # ### deletes in two repositories stood under b771's name; the plant (a relay list left holding a name) still refused
+# ### b772, Component 4 (the Edit tool, the probe of standing-a2 at 20:27:29Z failing the arm on b771's carried row and clause): the step-zero
+# ### bank's row "THE DELETES: NONE NAMED, NONE MADE" (data/b772_stepzero.txt :21; data/b772_events.txt (15)), b771's push-b771-preroot standing
+# ### in the relay and PLACE-papers; the kept row (R382)(11)'s, data/b772_citation_check.txt :43, where (R381)(10)'s stood
 #⟪OVERRIDE checks MARK 6381bcfb3cc2 1⟫
-    return left == {} and not K.DELETE and NAMED_PUSH == [] and 'THE DELETES READ, NONE MADE' in z and all(bool(gs(r_, 'rev-parse', '--verify', '--quiet', 'refs/heads/push-b771-preroot')) for r_ in (ROOT, K.PP)) \
+    return left == {} and not K.DELETE and NAMED_PUSH == [] and 'THE DELETES: NONE NAMED, NONE MADE' in z and all(bool(gs(r_, 'rev-parse', '--verify', '--quiet', 'refs/heads/push-b771-preroot')) for r_ in (ROOT, K.PP)) \
 #⟪END⟫
 # ### b759, before the lock (the Edit tool): five refs at b759's step zero (the relay's push-b758-closing, -preroot and -record; PLACE-papers'
 # ### -preroot and -record, data/b759_events.txt (9)); b759's citation check carries the kept row under (R369)(3), data/b759_citation_check.txt
 # ### :56, "| ruling (3) | port-b707 kept on SIDE-lv-conservation | local |"
 #⟪OVERRIDE checks MARK 3feae0b5e0b8 1⟫
-        and '| ruling (10), N5 | port-b707 kept on SIDE-lv-conservation | local |' in (S['citation'] or '') and S['kept_tips'].get(K.PORT_BRANCH) == K.PORT_TIP   # ### b767: data/b767_citation_check.txt :68; b771 (the Edit tool): (R381)(10)'s row, data/b771_citation_check.txt :45
+        and '| ruling (11), N5 | port-b707 kept on SIDE-lv-conservation | local |' in (S['citation'] or '') and S['kept_tips'].get(K.PORT_BRANCH) == K.PORT_TIP   # ### b767: data/b767_citation_check.txt :68; b771 (the Edit tool): (R381)(10)'s row, data/b771_citation_check.txt :45; b772 (the Edit tool): (R382)(11)'s row, data/b772_citation_check.txt :43
 #⟪END⟫
 # ### b759, before the lock (the Edit tool): G-DELETES-ONE-BRANCH over b759's deletes -- the five step-zero refs, each by the one-call tool's
 # ### delete route, and (3)'s five kernel branches, each removed at its kernel's remote by (4)(i)'s route `<repo> rdelete <branch>`
@@ -342,24 +354,24 @@ def runner_ok(S):
 #⟪OVERRIDE checks MARK 62939d8f0ddd 4⟫
     return not shapes and not got and _rdeletes(S) == [] and not K.DELETE and not K.KERNEL_DELETES and not K.KERNEL_DELETES_REFUSED \
         and rd_['ok'] and NAMED_PUSH == [] and K.PORT_BRANCH not in got and S['kept_tips'].get(K.PORT_BRANCH) == K.PORT_TIP \
-        and (K.PORT_BRANCH in rd_['kept'] or bool(STW.kept_clause(S['ferry'])) or '| ruling (10), N5 | port-b707 kept on SIDE-lv-conservation | local |' in (S['citation'] or '')) \
+        and (K.PORT_BRANCH in rd_['kept'] or bool(STW.kept_clause(S['ferry'])) or '| ruling (11), N5 | port-b707 kept on SIDE-lv-conservation | local |' in (S['citation'] or '')) \
         and ('BRANCH DELETES OF ONE BRANCH, NO GLOB, NO VARIABLE AND NOTHING CHAINED AFTER %d OF %d' % (len(shapes), len(shapes))) in S['cmdt']
 #⟪END⟫
 #⟪OVERRIDE checks MARK 23e17a97edcc 1⟫
-    ('G-DELETES-ONE-BRANCH', '(⟪RUL⟫)(10), N5: no branch delete in the command capture, by the tool`s delete route, its rdelete route or plain git, the worklist`s DELETE and KERNEL_DELETES empty ([K35]`s forward route in force, so the act`s own pre-root branch is moved and not deleted); b771`s push-b771-preroot standing in the relay and PLACE-papers; port-b707 undeleted at its tip; push-b770-proof, push-b768-proof, push-b767-proof and push-b766-proof kept; the command bank`s count 0 of 0; the plant a delete through the tool`s route refused',   # ### b771, Component 4 (the Edit tool): b771's no-delete form, where b770's five deletes stood under b771's name
+    ('G-DELETES-ONE-BRANCH', '(⟪RUL⟫)(11), N5: no branch delete in the command capture, by the tool`s delete route, its rdelete route or plain git, the worklist`s DELETE and KERNEL_DELETES empty ([K35]`s forward route in force, so the act`s own pre-root branch is moved and not deleted); b771`s push-b771-preroot standing in the relay and PLACE-papers; port-b707 undeleted at its tip; push-b770-proof, push-b768-proof, push-b767-proof and push-b766-proof kept; the command bank`s count 0 of 0; the plant a delete through the tool`s route refused',   # ### b771, Component 4 (the Edit tool): b771's no-delete form, where b770's five deletes stood under b771's name
 #⟪END⟫
 #⟪OVERRIDE checks MARK 820be1a09ba5 1⟫
      lambda S: deletes_one_ok(S), lambda S: put(S, 'cmds', S['cmds'] + [dict(n=0, tool='Bash', ts='', src='planted', cmd='python -X utf8 -u tools/standing/commit.py relay delete push-b771-preroot')])),   # ### b771: a delete planted through the tool's route (the template's plant marks a kept clause, which a no-delete act's arm does not read)
 #⟪END⟫
 #⟪OVERRIDE checks MARK b9b9aa5e49ff 2⟫
-    ('G-LISTINGS-BEFORE-CLAUSES', 'N2, (⟪RUL⟫)(10): the `--merged` listing in the capture (scratch merged771.py, 02:33:28Z) before the act`s opening row (02:40:18Z); no delete in the capture or the worklist; the step-zero bank`s listing row and its row THE DELETES READ, NONE MADE',   # ### b771, Component 4 (the Edit tool): no delete to read the listing against
+    ('G-LISTINGS-BEFORE-CLAUSES', 'N2, (⟪RUL⟫)(11): the `--merged` listing in the capture (transcript :1034, 01:56:36Z) before the act`s opening row (01:56:56Z); no delete in the capture or the worklist; the step-zero bank`s listing row and its row THE DELETES: NONE NAMED, NONE MADE',   # ### b771, Component 4 (the Edit tool): no delete to read the listing against; b772, Component 4 (the Edit tool): b772's time, row and clause
      lambda S: listings_before_ok(S), lambda S: put(S, 'first_listing_ts', 10 ** 12)),   # ### the listing moved past the opening row, refused
 #⟪END⟫
 #⟪OVERRIDE checks MARK 7f50a9b09861 1⟫
-    ('G-BRANCHES-DELETED', '(⟪RUL⟫)(10), N5: no ref deleted at step zero, the worklist`s DELETE none (the ferry`s delete clauses allowing no branch by name, data/b772_misses.txt (2)); b771`s push-b771-preroot standing in the relay and in PLACE-papers; the step-zero bank`s row THE DELETES READ, NONE MADE; port-b707 kept, by the citation check`s row',   # ### b771, Component 4 (the Edit tool): b771's no-delete form, where the template's five push-b770* names stood
+    ('G-BRANCHES-DELETED', '(⟪RUL⟫)(11), N5: no ref deleted at step zero, the worklist`s DELETE none (the ferry`s delete clauses allowing no branch by name, data/b772_events.txt (15)); b771`s push-b771-preroot standing in the relay and in PLACE-papers; the step-zero bank`s row THE DELETES: NONE NAMED, NONE MADE; port-b707 kept, by the citation check`s row',   # ### b771, Component 4 (the Edit tool): b771's no-delete form, where the template's five push-b770* names stood; b772, Component 4 (the Edit tool): b772's clause, row and bank, where the carry's shift named b772's misses (2), the handoff page
 #⟪END⟫
 #⟪OVERRIDE checks MARK 04f7ca373d36 1⟫
-    ('G-BRANCHES-BANKED', 'the step-zero bank (no branches bank this act): no delete in the capture and none named, its row THE DELETES READ, NONE MADE, in the step-zero banks` commit; the citation check banked; the one kept branch at its tip; the plant a delete`s time set refused',   # ### b771, Component 4 (the Edit tool): b771's no-delete form
+    ('G-BRANCHES-BANKED', 'the step-zero bank (no branches bank this act): no delete in the capture and none named, its row THE DELETES: NONE NAMED, NONE MADE, in the step-zero banks` commit; the citation check banked; the one kept branch at its tip; the plant a delete`s time set refused',   # ### b771, Component 4 (the Edit tool): b771's no-delete form
 #⟪END⟫
 # ### b759, before the lock: b758's override of the plant (plant_every_kept, after b758's lock on the author's word) retired -- v1.36.4
 # ### (relay 4622b017, (R369)(4)(ii)) gave tools/standing/allow.py's plant_kept the reading of every covering clause, so the template's

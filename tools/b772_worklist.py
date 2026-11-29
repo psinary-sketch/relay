@@ -918,7 +918,7 @@ CHAIN = (('corr', 'de98121b'),
          ('replay_measure', '62975536'), ('carry', 'fa5e76f6'), ('carried_controls', 'e206831f'),
          ('c4_module', '2d1ad559'), ('c4_toset', '5bedd7e5'), ('c4_banks', 'e593577c'), ('prepaths_gen', '61e63c4e'), ('c4_prepaths', 'a3e54990'),
          ('c4_letters', '13f8a0af'), ('c4_dries', 'fd8310cb'), ('face_tool', '994b847e'), ('face_blocks', 'caf25d61'), ('lockgate_gen', 'a9430f4e'),
-         ('c4_word', 'd5ee64ec'))
+         ('c4_word', 'd5ee64ec'), ('c4_touch', 'db8f9498'))
 # ### b772, Component 4 (the Edit tool, 2026-11-29, after the entry's first dry, 14:57:45Z, named e206831f last): steps 34 to 38 appended;
 # ### steps 39 to 44 appended at the touch read (19:52Z), the entry's dry of 19:51:00Z naming 13f8a0af last (data/b772_touch.txt (11))
 CHAIN_B765 = ()   # ### b765's fifty keys stand in git at tools/b765_worklist.py
@@ -1017,8 +1017,9 @@ CHAIN_WORDS.update({'corr': 'b771 at its weight and the corrigendum by (R382)(1)
                     'face_tool': 'the face tool carried from b771`s and set to b771`s face and blocks, the names shifted, the declared fields left for the probes, before any run',
                     'face_blocks': 'the face`s block file written for b772 in b771`s form and read against git and the banks before its stage, with the face tool`s two fixes, the trail`s Project set line, events rows (59) to (61) and defect (g\')',
                     'lockgate_gen': 'the lock gate carried from b771`s by the carry tool and set before its run to this ferry`s Component 4, with events row (62)',
-                    'c4_word': 'the author`s word of 2026-11-29 banked verbatim and its line 3 as amendment row 1 of (3), the ceiling of this act`s close 36 hours entered in the price json and read again at 36 from it, the act module set to read it before any run, with events rows (63) and (64) and defect (h\')'})
-CHAIN_WORDS_B771 = ({'corr': 'b771 at its halt and the corrigendum short by (R382)(1), the corrigenda row (91) and events rows (16) and (17)',
+                    'c4_word': 'the author`s word of 2026-11-29 banked verbatim and its line 3 as amendment row 1 of (3), the ceiling of this act`s close 36 hours entered in the price json and read again at 36 from it, the act module set to read it before any run, with events rows (63) and (64) and defect (h\')',
+                    'c4_touch': 'the touch read by hand, 47 rows agreeing after two sets, with the step row for relay d5ee64ec, the chain given steps 40 to 44 and C1_CEILING d5ee64ec, the trail`s ceiling separator and events rows (65) to (68)'})
+CHAIN_WORDS_B771 =({'corr': 'b771 at its halt and the corrigendum short by (R382)(1), the corrigenda row (91) and events rows (16) and (17)',
                     'k34_ctl': '[K34]`s planted control of the grade cell reader committed before its run',
                     'corr_foot': 'the record`s corrigendum foot reader and the corrigendum foot set to b772`s short form before the standing dry',
                     'price_foot': 'the record`s price foot reader set to b772`s eight figures and the post-seal count to none before the standing dry',
