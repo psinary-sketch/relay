@@ -8,7 +8,7 @@
    "pos_raised": null,
    "shown_failing": true,
    "reads": "the chain recomputed at commit in parts by act with the suite`s own remote reads: standing-b2a`s banked b624-b627, standing-b2b`s banked b628-b631, standing-b2c`s banked b632-b635, standing-b2d`s banked b636-b658 and standing-b3`s b659-b772 all AGREE, the boundary link equal, b680 read through its corrigendum row (4 banks), b772 written LF",
-   "secs": 0.0893
+   "secs": 0.0808
   }
  },
  "run": 1,
@@ -19,20 +19,20 @@
  "neg_failures": 0,
  "withheld": [],
  "part": "standing-b3",
- "mode": "pre-push",
- "at": "2026-11-30T06:55:45Z",
- "relay_head": "5945d754ff26a8d671b7056346e8df893772de85",
+ "mode": "post-push",
+ "at": "2026-11-30T07:48:43Z",
+ "relay_head": "48ea65642e08b6b8617fda36dc71d4148e5a072f",
  "cadence": {
   "version": "v1.34.9",
   "held": "run",
-  "why": "every part runs in the mode pre-push",
-  "mode": "pre-push",
+  "why": "every part runs in the mode rerun",
+  "mode": "rerun",
   "reads": {
    "files": {
-    "other|14cacfbd490f25d0": "UNREADABLE",
-    "other|3a6e170a1e8c3be8": "UNREADABLE",
-    "other|c05987f059a88036": "UNREADABLE",
+    "other|29d232deb51b4048": "UNREADABLE",
+    "other|993a3903c684f512": "UNREADABLE",
     "other|cbc26fe1e7567a58": "UNREADABLE",
+    "other|db7e6e32f43c0b65": "UNREADABLE",
     "pp|ERRATA.md": "208126:c3e260254687fff887daf318f20aa2c6699d460415a778d4e961f25dc02b4f39",
     "pp|FINDINGS.md": "3352969:d96bd0510c01a4403751201493e97b1e2fc867ef53e22453915757a9a05d731b",
     "pp|OPEN_TRAILS.md": "3418071:7ac29c3f65b058f430b22a10276b3b22e0237d30c44ac72ccaed89f6352222d1",
@@ -65,7 +65,7 @@
     "proj|11d67961-2aa4-4353-bc12-a982038bfa55/subagents/agent-a7e3a28d8edaaec9b.jsonl": "946835:7cbd058f0eb808e3b6223d9959c9c6ae6b3ed052abc722b1f210aa7681f9a4a7",
     "proj|11d67961-2aa4-4353-bc12-a982038bfa55/subagents/agent-a85ffc021f82f799e.jsonl": "1471661:aa8aaa170c12ec8afd119678e5097bcb007d9a79ec20ab8f581df923de95e162",
     "proj|11d67961-2aa4-4353-bc12-a982038bfa55/subagents/agent-acee833f6c57e7c9a.jsonl": "1601210:5f0426ce2b1e796f15e7ffcac458536351d5a7bde13dee5de10ae01cb9a9c55e",
-    "proj|3ef8998a-a5bf-4999-8deb-136b82f03d8c.jsonl": "88727102:b02c6ff28b3a38964ee25b2462ee61235eeb16b6bd85d42e09f076db9925f2b4",
+    "proj|3ef8998a-a5bf-4999-8deb-136b82f03d8c.jsonl": "89706943:41acbb2de70596d8eeb441eeb17b3e5d9ec0c092e4adaa883d28cc91787b8438",
     "relay|data/act_current.json": "28509:78a9b865d124387de87b82a658fcca2b8b15e9ee0e7a0aea7b6cb597b971fb0b",
     "relay|data/act_roots.txt": "20729:08d88ed3a32bcf9dc0a6dbdbca3ca42bfcb4903ddf6828363c33cb2cebf6fc29",
     "relay|data/arm_tags.json": "9774:23aed072a4d55905145567e09ffb1c639fe917b515acd926c008ead62884bd65",
@@ -332,7 +332,7 @@
     "relay|data/b772_standing_control.txt": "ABSENT",
     "relay|data/b772_standing_figures.json": "16982:c72f272bbee0bbd7517c343c64e0b989dd0be25a56121889038fb77628a344b1",
     "relay|data/b772_standing_figures.txt": "7820:a344647acd69d924f12d6591ab413d20f289bd22522a78878a4a9f29387fbca2",
-    "relay|data/b772_steps.json": "20028:a10d48d47d6f8c32bed38d7fc1476d42a346844e61b10038df4069682cd0b23c",
+    "relay|data/b772_steps.json": "20599:4f66e873a37dbced46b9737a5e0372d5f97bc5a366134cc3d9a4e6abd0a0f89e",
     "relay|data/b772_stepzero.txt": "3646:af112817e45386446a016dd7928fa0f03cf8dd9a18557aaa2a291f7543fa5fac",
     "relay|data/b772_table_final.json": "105:a0c821e176839b105e3a691e6d1a2daf749b11711a400b62cc85e2c924d4b962",
     "relay|data/b772_tests_stepzero.json": "ABSENT",
@@ -1061,9 +1061,9 @@
     "relay|HEAD:tools/test_push_gated.sh": "9ec495a3eea80109a75f4a8432f699e4ca217f1d"
    },
    "listings": {
-    "pp|tree": "tree:545829afda660959641be87590f16f990c05dc89",
+    "pp|tree": "tree:1ec35146f564af4847a6e21f6eec0ec3309c972d",
     "relay|status": "status:ded9a719ae9a76c1cdea6845c8205b97fc9e11f1c99422dbebff592ab2fdeb92",
-    "relay|tree": "tree:3659d2bb7a3e1f363579b5573b30a434ffa4ed62"
+    "relay|tree": "tree:8c01c7752f74dcc1cc77b4bde0bab03b96ce4e0b"
    }
   }
  }
