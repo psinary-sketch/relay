@@ -446,4 +446,54 @@ COMPONENT 3:
     (62) THE SEAT'S [CLOSE ; REPEAT b773 events (52)]: [G6]'S RELAY SIDE COMMITTED. data/b773_standing_sentences.txt,
      data/b773_alpoge_tasks_price.txt and data/b773_mechanism_rows.txt, the [G6] section of data/b773_fact_items_read.txt and its json,
      data/b773_banks_g6.txt and .json; the worklist's PP_CHAIN to g6pp 5e94f354 and PP_WRITES to trails_g6, by the Edit tool; this bank's
-     rows (55) to (62), the misses' (16) and the defects' (h) and (i); committed together before [G7] is begun (N3).
+     rows (55) to (62), the misses' (16) and the defects' (h) and (i); committed together before [G7] is begun (N3): relay 8cfd0760 at
+     16:21:10Z (step 29).
+
+    (63) THE SEAT'S [CLOSE ; REPEAT b773 events (28)]: THE CARD AFTER [G6], ITS WRITE AFTER A FLAG READ BENEATH THE HOLD. The card written
+     after step 29 by `tools/standing/card.py write b773 --boundary 33213` (16:21:41Z), in the command whose flag read printed 2418 MB,
+     beneath the hold (defect (j)); the seat's progress note set after it. From 16:28Z each route, commit and write was chained after
+     scratch memwait773.py in the foreground (three readings at or above 2700 MB), so that a reading beneath its bar holds the chain.
+
+    (64) THE SEAT'S [CLOSE ; NEW]: [G7]'S NAMED LINES READ BEFORE ITS TOOL WAS WRITTEN, AND (h)'S SEARCH WIDENED BEFORE ITS COUNT WAS BANKED.
+     Scratch pgrep773.py (written 16:11:05Z: a pattern over named papers files at HEAD through the masks and the card's screens), pp773.py
+     and kwic773.py, 16:11Z-16:24Z. (h): OPEN_TRAILS.md and FINDINGS.md read in four shapes (a zero, a crossing or a sign change at 2 pi;
+     2 pi in other notations or 6.28; a crossing or a sign change near the kernel's names; 2 pi standing alone), none placing the kernel's
+     zero at 2 pi, OPEN_TRAILS :6011 and :6113 saying 2 pi is not u0; the same matcher over A Place to Stand finding :2279 and :2285, the
+     control; widened to the two ledgers' split archives of 2026-08-24, one line, OPEN_TRAILS-archive-2 :8768 (misses (17)). (a): E-5 read
+     at that archive's :2335, once as an item, its other mentions a status list (:2342, :2354) and FINDINGS :4949, of another kind. (k):
+     the held document's :1 to :8, its status line :3 with :4 beneath it and no blank line between. relay data/b440_closing.txt :42 read.
+
+    (65) THE TOOL'S [CLOSE ; NEW]: THE [G7] TOOL, COMMITTED BEFORE ITS RUN, AND ITS PRINTED COUNTS CORRECTED. tools/b773_annotate.py,
+     importing the errata and orders tools' readers, written by the Write tool (16:27:51Z), compiled and counted clean (16:28:21Z) and
+     committed alone, relay 9a3b50e7 at 16:29:01Z (step 30), before any run (N2); [G7] begun with it, before 22:03:06Z. Its dry route
+     through scratch run773.py (16:29:32Z; 105 lines, counted clean and read whole): CONTROLS 19 OF 19, the named lines 11 AGREE 11; its
+     yield table printed each file's lines one above its count, the empty piece after the final line end counted, and its hand-read
+     sentence named kinds its wider lines do not hold. Both set by the Edit tool (16:29:50Z, 16:29:52Z), compiled and counted clean,
+     staged and committed alone, relay 135a5961 at 16:30:35Z (step 31), before the next run; the dry route again at 16:31:06Z, each file's
+     lines its own.
+
+    (66) THE TOOL'S [CLOSE ; NEW]: [G7] WRITTEN. `g7 write` (16:31:30Z-16:31:34Z, after the wait): THE NAMED LINES READ 11 ; AGREE 11 ; NOT
+     AS NAMED 0 ; NOT FOUND 0 ; OPEN_TRAILS LINES 2 ; THE HELD DOCUMENT 1 LINE ; THE ORDERS 239, OPEN 75, MOVED 0 ; CONTROLS 19 OF 19.
+     OPEN_TRAILS 19853 to 19857 lines: (a)'s line at :19855 naming the archive's :2335, (h)'s annotation at :19857 naming the archive's
+     :8768, a blank line before each; the held document 24 to 25 lines, (k)'s line at :4 beneath its status line (data/b773_lines_g7.txt).
+     (h): THE TWO FILES AS NAMED 0 LINES ; THEIR SPLIT ARCHIVES 1 ; THE COUNT 1, NOT FIVE ; ANNOTATED 1 ; THE CONTROL FOUND (A Place to
+     Stand :2279, :2285; The Residue of RH :148) ; the wider reading 22 lines, none placing the zero at 2 pi ; no ERRATA entry
+     (data/b773_annotations.txt).
+
+    (67) THE SEAT'S [CLOSE ; REPEAT b773 events (60)]: [G7] COMMITTED IN THE PAPERS. Scratch ppdiff773.py (16:31:41Z): OPEN_TRAILS.md added
+     4, removed 0, its bytes at HEAD a prefix of its working bytes, sha256 5962eabc5142da90; the held document added 1, removed 0, one line
+     inserted after :3, so its bytes at HEAD are no prefix of its working bytes, sha256 ce75446da0ebb776; each with no carriage return and
+     a final line end, the digests data/b773_lines_g7.txt prints; the two untracked files of the repository's own staged by none. Staged
+     (16:31:59Z) and committed in the next message: pp 98ffc342 at 16:32:23Z (step 32), the scan over the staged set 0 on every
+     identifier, CONTROLS 8 OF 8 AS WANTED; not pushed.
+
+    (68) THE SEAT'S [CLOSE ; REPEAT b773 events (61)]: THE TOOLS' ERRORS FROM [G6]'S RELAY SIDE TO [G7], BY KIND (scratch errtail773.py and
+     tl772.py over :33386 onward, 16:33:22Z: BASH 33, NOFLAG 0, ERRORS 3). No refusal; data/b773_hook_refusals.txt, untracked, three rows,
+     ENV 2 and PIPE 1. Errors: a scratch search's pattern refused by the regular-expression parser three times (16:22:34Z, a flag set
+     inside the pattern; 16:22:41Z and 16:22:51Z, a doubled backslash that reached the parser single, the shell's arguments collapsing it),
+     each printing the error's kind alone (defect (i)'s repair); sent again with the backslash as its code (16:22:59Z).
+
+    (69) THE SEAT'S [CLOSE ; REPEAT b773 events (62)]: [G7]'S RELAY SIDE COMMITTED. data/b773_annotations.txt, the [G7] section of
+     data/b773_fact_items_read.txt and its json, data/b773_lines_g7.txt and .json; the worklist's PP_CHAIN to g7pp 98ffc342 and PP_WRITES
+     to trails_g7 and held_g7, by the Edit tool; this bank's rows (63) to (69), the misses' (17) and the defects' (j); committed together
+     before [G8] is begun (N3).
