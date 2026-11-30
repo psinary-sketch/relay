@@ -346,7 +346,14 @@ B770_ROOT_BANKS = (
     'data/b771_targets_97d7285b.json', 'data/b771_targets_b34fdb2e.json', 'data/b771_targets_c8913190.json',
     'data/b771_targets_cc2f3ba8.json', 'data/b771_touch.txt', 'data/b771_wlist.json')
 assert len(B770_ROOT_BANKS) == len(set(B770_ROOT_BANKS)) == 192
-SHARED_APPENDED = ('data/b675_corrigenda.txt',) + B770_ROOT_BANKS   # ### (R364)(2): the corrigenda row; b771 (the Edit tool): b770's banks by (R381)(7) route (ii), above
+# ### b772, Component 4 (the Edit tool, 2026-11-30, found by the root's dry at 02:07:37Z, READY False on 39 banks MISSING): the tuple above is
+# ### b771's (R381)(7) route (ii) -- b770 halted, its banks entering b771's root -- carried with its names shifted b770 to b771 by the carry,
+# ### so 192 names of b771 stood in this act's root, 39 of them b770's banks that b771 never wrote (b771_amendments.json, b771_put_3.json ...
+# ### b771_registration_2026-11-26.txt). b771 closed with its own root 284f73fe over its own banks (data/act_roots.txt), and (R382) carries no
+# ### route (ii); so the corrigenda row alone, b770's form (tools/b770_worklist.py :271). The tuple kept beside, read by nothing; no b771 bank
+# ### changed since the act's base 1359e18d (git diff --name-status at 02:09:48Z: data/b675_corrigenda.txt modified and b771's closing push
+# ### capture added, nothing else), so the prior-bank reading moves by none of them
+SHARED_APPENDED = ('data/b675_corrigenda.txt',)   # ### (R364)(2): the corrigenda row
 CENSUS_PREV = 'phase2/method/THE_KEYSTONE_CENSUS_v0_8_2.md'
 CENSUS_NEW = 'phase2/method/THE_KEYSTONE_CENSUS_v0_8_3.md'    # ### the census at its current version (the touch read's source)
 COMPANION = 'day1/Silence_of_Foundations_CORRESPONDENCE.md'
@@ -923,7 +930,9 @@ CHAIN = (('corr', 'de98121b'),
          ('c4_gate1', '68ef403c'),
          ('c4_prevdry', 'fb4ef943'),
          ('c4_face2', '86be2b5b'),
-         ('c4_gatebanks', 'd717c4a4'))
+         ('c4_gatebanks', 'd717c4a4'),
+         ('c4_face3', '40d1b31c'),
+         ('gate', 'aa89d55f'))
 # ### b772, Component 4 (the Edit tool, 2026-11-29, after the entry's first dry, 14:57:45Z, named e206831f last): steps 34 to 38 appended;
 # ### steps 39 to 44 appended at the touch read (19:52Z), the entry's dry of 19:51:00Z naming 13f8a0af last (data/b772_touch.txt (11))
 CHAIN_B765 = ()   # ### b765's fifty keys stand in git at tools/b765_worklist.py
@@ -1032,7 +1041,9 @@ CHAIN_WORDS.update({'corr': 'b771 at its weight and the corrigendum by (R382)(1)
                     'c4_gate1': 'the face by its tool and the gate first run not clear with the report dry cause set and the face tool edit committed and events rows (80) and (81) with defects (n\') to (p\') and the chain given 17e2c1af',
                     'c4_prevdry': 'the prev-mode dry banks of the six parts each SOURCES OK with their print CLEAR and the score routes dry bank after the face write table given the row for b771 closing push capture with events rows (82) and (83) and defect (q\') and the chain given 68ef403c',
                     'c4_face2': 'the face by its tool over the block file given fb4ef943 and the bar call with no floor or arm miss before the gate second run',
-                    'c4_gatebanks': 'the gate second run CLEAR and the gate banks not clean on a banned stem and not satisfiable on the face count predictions, each set in the face tool and the block file, with events row (84) and defect (r\')'})
+                    'c4_gatebanks': 'the gate second run CLEAR and the gate banks not clean on a banned stem and not satisfiable on the face count predictions, each set in the face tool and the block file, with events row (84) and defect (r\')',
+                    'c4_face3': 'the face by its tool over the block file given d717c4a4 with its predictions and stems none and the bar call with no floor or arm miss before the gate third run',
+                    'gate': 'the gate commit with its subject composed by the one-call tool from its banks'})
 CHAIN_WORDS_B771 =({'corr': 'b771 at its halt and the corrigendum short by (R382)(1), the corrigenda row (91) and events rows (16) and (17)',
                     'k34_ctl': '[K34]`s planted control of the grade cell reader committed before its run',
                     'corr_foot': 'the record`s corrigendum foot reader and the corrigendum foot set to b772`s short form before the standing dry',
