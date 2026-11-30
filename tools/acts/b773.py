@@ -1507,9 +1507,13 @@ def research_reproduces_ok(S):
     eb_ = open(p('data', 'b773_entries.txt'), 'rb').read() if os.path.exists(p('data', 'b773_entries.txt')) else b''
     ebl_ = eb_.split(b'\n')
     el_ = [re.match(rb'^\(([a-z]{1,2})\) ', l_).group(1) for l_ in ebl_ if re.match(rb'^\(([a-z]{1,2})\) ', l_)]
-    add('ruling PATHS, (4)', 'data/b773_entries.txt, the delivery`s second part banked whole: 39,200 bytes, 105 line ends, LF, sha256 015c8a97603db7b1..., ENTRIES BEGIN at :3 and ENTRIES END at :105, fifty entries (a) to (ax), the figure the ruling`s PATHS line gives',
-        len(eb_) == 39200 and eb_.count(b'\n') == 105 and b'\r' not in eb_ and _h.sha256(eb_).hexdigest().startswith('015c8a97603db7b1') and ebl_[2] == b'ENTRIES BEGIN'
-        and ebl_[104] == b'ENTRIES END' and len(el_) == 50 and el_[0] == b'a' and el_[-1] == b'ax',
+    # ### b773, at [G6]'s opening (the Edit tool): the author's word of 2026-11-30 (data/b773_author_words_preseal.txt) amended entry (g) in
+    # ### the bank; the row reads the amended bytes, and the delivered bytes of the opening row by undoing that one change
+    add('ruling PATHS, (4)', 'data/b773_entries.txt, the delivery`s second part banked whole at the opening row (39,200 bytes, sha256 015c8a97603db7b1...) and amended at entry (g) by the author`s word of 2026-11-30 (data/b773_author_words_preseal.txt), that the one change: 39,217 bytes, 105 line ends, LF, sha256 d55b0c906c4339f2..., the delivered digest read again with the change undone, ENTRIES BEGIN at :3 and ENTRIES END at :105, fifty entries (a) to (ax), the figure the ruling`s PATHS line gives',
+        len(eb_) == 39217 and eb_.count(b'\n') == 105 and b'\r' not in eb_ and _h.sha256(eb_).hexdigest().startswith('d55b0c906c4339f2')
+        and _h.sha256(eb_.replace(b'stated with the statement it rests on. REVISED 2026-11-29, and on 2026-11-30 in its closing words, by the author.',
+                                  b'stated as a conditional not proved until its Lean compiles. REVISED 2026-11-29 in that one word.', 1)).hexdigest().startswith('015c8a97603db7b1')
+        and ebl_[2] == b'ENTRIES BEGIN' and ebl_[104] == b'ENTRIES END' and len(el_) == 50 and el_[0] == b'a' and el_[-1] == b'ax',
         '%d bytes ; %d line ends ; entries %d' % (len(eb_), eb_.count(b'\n'), len(el_)), '0')
     tb_ = open(p('data', 'b773_texts.txt'), 'rb').read() if os.path.exists(p('data', 'b773_texts.txt')) else b''
     tbl_ = tb_.split(b'\n')
