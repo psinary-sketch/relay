@@ -500,8 +500,8 @@ def g8(mode):
           '%s); one naming LiWeil.LiCoeff alone, found by none; a block comment naming both, read by none: %s' % (
               pl_s1, pl_s3, pl_s4, 'AS WANTED' if plant_ok else 'NOT AS WANTED'),
           '', '## THE READING, the seat`s: the %d statements of [1] relate zeta`s Li coefficients to zeta`s own form; none names the control`s '
-          'configuration or the control`s form. The %d of [2] state of the control`s Li coefficients alone that they are not all nonnegative, from '
-          'an off-line zero, and name no form. main holds the existential form of B (ControlFailureExists, proved as controlFailureExists at '
+          'configuration or the control`s form. The %d of [2] concern the control`s Li coefficients alone (that their nonnegativity fails, or '
+          'that it would place each zero of the configuration on the line) and name no form. main holds the existential form of B (ControlFailureExists, proved as controlFailureExists at '
           'Window/ArithNeg.lean :31); B at its named window and A stand on the branch alone. The navigator`s two lines (Schema/LiCfg.lean :32, '
           'Schema/Wide/StripFree.lean :312) read as named: two schemas, a configuration`s coefficient each.' % (len(s1[2]), len(s2[2])),
           '', '### ### **%s: NO STATEMENT OF MAIN RELATES THEM ; THE SEARCH [1] %d, NONE THE CONTROL`S ; [2] %d, NONE NAMING A FORM ; [3] %d ; [4] %d ; '
