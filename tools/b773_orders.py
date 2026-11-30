@@ -409,8 +409,8 @@ def g3(mode):
         '[%s] %s, entry %s: its named lines %s' % (x[0], x[2], x[1], ', '.join((':%d' % r['line']) if r['line'] else r['path']
                                                                              for r in rows if r['item'] == x[0] and r['verdict'] != 'AGREES'))
         for x in LN if x[0] in left) or 'none'),
-          '   (entry (k) names Annex D at :456, the paragraph at :490 and the cross-references line at :492; at HEAD :456 closes Annex C, '
-          ':490 is a row of Annex D`s table and :492 its paragraph on the single object; Annex D`s heading stands at :464, the paragraph '
+          '   (entry (k) names Annex D at :456, the paragraph at :490 and the cross-references line at :492; at HEAD :456 stands in Annex C, '
+          'whose last paragraph is :460, :490 is a row of Annex D`s table and :492 its paragraph on the single object; Annex D`s heading stands at :464, the paragraph '
           'before its cross-references at :498 and the cross-references line at :500. No line is substituted: the order is not entered, '
           'and the place is put to the author with the closing.)' if 'k1' in left else '',
           '## THE ITEMS NOT FOUND, PASSING TO THE ACT AFTER: %s' % (notfound or 'none'),
