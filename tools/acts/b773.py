@@ -843,12 +843,21 @@ CLOSING_SECTIONS = ('CORRIGENDUM ((R383)(1)-(2))',   # ### the template's headin
 # ### b772, Component 4 (the Edit tool, 2026-11-29, where b771's needles stood under b772's names): set to record 31's b772 title (this
 # ### module :4836-:4840), each needle a fixed part of it (the ferry's ACT line, data/b772_ferry.txt :64), the figures the banks give at
 # ### the close left out
-TITLE_NEEDLES = ('## The close of an act rebuilt, under (R383): b772 at its weight and the corrigendum, ',
+# ### b773, Component 4 (the Edit tool, 2026-11-30, where b772's needles stood under b773's names): set to record 31's b773 title (this
+# ### module :4885-:4892), read in the entry's first dry on the committed act file (scratch entrydry773a.txt, 21:26:03Z, its line 3), each
+# ### needle a fixed part of it (the ferry's ACT line, data/b773_ferry.txt :63), the figures the banks give and the rerun's word left out
+TITLE_NEEDLES = ('## The record’s upkeep, under (R383): b772 at its weight and the corrigendum, ',
+                 ' items of its banks read (b773_corrigendum); the author’s rulings of 26 to 29 November and the errata entered in nine groups, '
+                 'each committed before the next, ', ' named lines read, ', ' agreeing, ', ' not as named and ',
+                 ' not found (b773_fact_items_read); ten errata and a rider at the end of ERRATA (b773_ledgers_g1); the orders’ lines, ',
+                 ' open before them and ', ' after (b773_orders_g3); ', ' reads that need no build (b773_reads); the rerun of entry (av) entered as a control, ',
+                 ' zeros, ', ' curves and ', ' points on each of two forms (b773_rcurve_rerun); ', ' open (b773_orders); ', ' dispatches')
+_TITLE_NEEDLES_B772 = ('## The close of an act rebuilt, under (R383): b772 at its weight and the corrigendum, ',
                  ' items of its banks read (b773_corrigendum); five slices, each committed with its controls (b773_s1_controls, b773_s2_controls, '
                  'b773_s3_controls, b773_s4_controls, b773_s5_controls); b772’s close replayed on them, ',
                  ' verdicts equal and ', ' read apart, the measure ', ' (b773_replay_prepush); the root ',
                  ' recomputed (b773_replay_root); the slices carried from the act after this one, the copies named (b773_carried_controls); ',
-                 ' open (b773_orders); ', ' dispatches')
+                 ' open (b773_orders); ', ' dispatches')   # ### b772's, kept and read by nothing
 #⟪END⟫
 #⟪SECTION checks 17⟫
     """(R383)(1): b772 at its weight and the corrigendum, banked in Component 1 (data/b773_corrigendum.txt and .json, 12:48Z, in C1_CORR
@@ -880,10 +889,15 @@ TITLE_NEEDLES = ('## The close of an act rebuilt, under (R383): b772 at its weig
 # ### deposited, nothing built and the kernel untouched HELD, the template's own last key (checks.tpl :1104, b769's 'the draft at v5') set
 # ### to it by the override after this section (MARK c8e2f00f6338); seven lines, G-REPORT-UNSEALED's n set to seven by the override
 # ### of its two lines below (MARK 1d3a99d1fc24)
-REPORT_KEYS = ('CERTIFIED -- THE FIVE SLICES OF (4), EACH COMMITTED WITH ITS PLANTED CONTROLS BEFORE THE NEXT WAS BEGUN',
-               'CERTIFIED -- b772’S CLOSE REPLAYED ON THE SLICES', 'REGISTERED -- b772 AT ITS WEIGHT AND THE CORRIGENDUM',
-               'REGISTERED -- THE PRICE AND THE CEILING OF (3)', 'REGISTERED -- (5)’S FIRST SENTENCE AND [T1] IN ITS FIRST FORM',
-               'REGISTERED -- THE ROSTER AT HEAD',
+# ### b773, Component 4 (the Edit tool, 2026-11-30, where b772's keys stood under b773's name): b773's report lines (report sections 2-5,
+# ### this module's keys['CORRIGENDUM'], ['GROUPS'], ['RERUN'], ['PRICE'], ['ENTERED'], ['READS'], ['ORDERS'] and ['HELD']), each key the
+# ### phrase its line opens with -- no line on KERNEL ((R383)(11), N1); the nine groups and [G9]'s rerun CERTIFIED; b772 at its weight and
+# ### the corrigendum, the price and the ceiling, the texts entered, [G8]'s reads and the roster REGISTERED; the HELD line by the override
+# ### after this section (MARK c8e2f00f6338); eight lines, G-REPORT-UNSEALED's n set to eight by the override below (MARK 1d3a99d1fc24)
+REPORT_KEYS = ('CERTIFIED -- THE NINE GROUPS OF (5), EACH COMMITTED BEFORE THE NEXT WAS BEGUN',
+               'CERTIFIED -- THE RERUN OF ENTRY (av), ENTERED AS A CONTROL AND NOT AS A TEST', 'REGISTERED -- b772 AT ITS WEIGHT AND THE CORRIGENDUM',
+               'REGISTERED -- THE PRICE AND THE CEILING OF (3)', 'REGISTERED -- THE TEXTS ENTERED AND THE ROSTER MOVED',
+               'REGISTERED -- THE READS OF [G8], WITH NO BUILD, NO DISPATCH AND NO PRINT', 'REGISTERED -- THE ROSTER AT HEAD',
 #⟪END⟫
 # ### b772, Component 4 (the Edit tool, 2026-11-29): the template's last report key, b769's draft at v5, set to b772's HELD line (report 4,
 # ### keys['HELD'], this module :9443), where b771's stood under b772's name
@@ -895,8 +909,8 @@ REPORT_KEYS = ('CERTIFIED -- THE FIVE SLICES OF (4), EACH COMMITTED WITH ITS PLA
 # ### call reads seven and its description says so; the plant unchanged. The mark 1d3a99d1fc24 is checks.tpl :1743-:1744, one span
 # ### (scratch mark771.py, 14:11:04Z)
 #⟪OVERRIDE checks MARK 1d3a99d1fc24 2⟫
-    ('G-REPORT-UNSEALED', 'the standing report bank by the unsealed tool before the root: its stamp after the lock and at or before the root`s, its seven lines by its JSON in footing order (KERNEL, CERTIFIED, REGISTERED, HELD; none on KERNEL at this act), every source seated, its keys read case-insensitively, no scores line in it, the tool unsealed',
-     lambda S: report_unsealed_ok(S, n=7), lambda S: put(S, 'reportj', dict(S['reportj'], lines=(S['reportj'].get('lines') or [])[:1]))),
+    ('G-REPORT-UNSEALED', 'the standing report bank by the unsealed tool before the root: its stamp after the lock and at or before the root`s, its eight lines by its JSON in footing order (KERNEL, CERTIFIED, REGISTERED, HELD; none on KERNEL at this act: two CERTIFIED, five REGISTERED, one HELD), every source seated, its keys read case-insensitively, no scores line in it, the tool unsealed',
+     lambda S: report_unsealed_ok(S, n=8), lambda S: put(S, 'reportj', dict(S['reportj'], lines=(S['reportj'].get('lines') or [])[:1]))),
 #⟪END⟫
 #⟪SECTION checks 24⟫
     """N1, b773 ((R383)(11), N1: "Nothing is built and no dispatch is sent"; b769's no-dispatch form, the cite set at b773's Component 4 by
@@ -965,18 +979,24 @@ REPORT_KEYS = ('CERTIFIED -- THE FIVE SLICES OF (4), EACH COMMITTED WITH ITS PLA
 # ### _finding_text_b772 (record 34, this module :5462-:5615) writes it, read there by scratch heads772.py (14:15:00Z, two lines skipped
 # ### by its screen), "**The scores.**" left out, its line printed after the root as b771's was; each bank its paragraphs cite, read there
 # ### the same way; the counter line and the INTEGRATION line, bare, as b770's ferry :41 gives it (_integ_line)
-ENTRY_NEEDLES = ('**b772 at its weight and the corrigendum**', '**The price and the ceiling**', '**The five slices**', '**b772’s close replayed**',
-                 '**Three runs moved to the deposit**', '**The defaults**', '**This act’s own close**', '**The order of the act**',
+# ### b773, Component 4 (the Edit tool, 2026-11-30, where b772's headings and banks stood under b773's names): each heading as the live
+# ### _finding_text_b773 (record 34) writes it, read in the entry's first dry on the committed act file (scratch entrydry773a.txt,
+# ### 21:26:03Z), "**The scores.**" left out, its line printed after the root as b772's was; each bank its paragraphs cite, read there the
+# ### same way; the counter line and the INTEGRATION line, bare, as b770's ferry :41 gives it (_integ_line; misses (20))
+ENTRY_NEEDLES = ('**b772 at its weight and the corrigendum**', '**The price and the ceiling**', '**The groups**', '**The texts and the items**',
+                 '**The orders**', '**The three banks and the lines**', '**The reads that need no build**', '**The rerun**',
+                 '**What this act leaves to the acts after**', '**The defaults**', '**This act’s own close**', '**The order of the act**',
                  '**What this act is not**', '**The author’s name and address**', '**The touch read**', '**The standing arms**',
                  '**The citation check**', '**The hours by the step rows**', '**Read in mutual light**', '**Carried to:**', '**Next.**',
-                 'data/b773_corrigendum.txt', 'data/b773_misses.txt', 'data/b773_price.txt', 'data/b773_ceiling.txt',
-                 'data/b773_s1_controls.txt', 'data/b773_s2_controls.txt', 'data/b773_intake.txt', 'data/b773_s3_controls.txt',
-                 'data/b773_s3_controls_unit.txt', 'data/b773_s4_controls.txt', 'data/b773_s5_controls.txt', 'data/b773_replay_root.txt',
-                 'data/b773_replay_prepush1.txt', 'data/b773_replay_prepush.txt', 'data/b773_carried_controls.txt', 'data/b773_put_1.json',
-                 'data/b773_put_2.json', 'data/b773_standing_dry.txt', 'data/b773_orders.txt', 'data/b773_author_answers.txt',
-                 'data/b773_events.txt', 'data/b773_defects.txt', 'data/b773_prelock.txt', 'data/b773_pathrefusal.txt',
-                 'data/b773_address_scan.txt', 'data/b773_touch.txt', 'data/b773_standing_figures.txt', 'data/b773_stepzero.txt',
-                 'data/b773_citation_check.txt', 'data/b773_steps.json',
+                 'data/b773_misses.txt', 'data/b773_price.txt', 'data/b773_ceiling.txt', 'data/b773_intake.txt',
+                 'data/b773_author_words_preseal.txt', 'data/b773_corrigendum.txt', 'data/b773_fact_items_read.txt', 'data/b773_ledgers_g1.txt',
+                 'data/b773_ledgers_g2.txt', 'data/b773_orders_g3.txt', 'data/b773_facts_g4.txt', 'data/b773_biblio_g5.txt',
+                 'data/b773_spira_reading.txt', 'data/b773_banks_g6.txt', 'data/b773_standing_sentences.txt', 'data/b773_alpoge_tasks_price.txt',
+                 'data/b773_mechanism_rows.txt', 'data/b773_lines_g7.txt', 'data/b773_annotations.txt', 'data/b773_reads.txt',
+                 'data/b773_li_weil_reading.txt', 'data/b773_lines_g8.txt', 'data/b773_rcurve_rerun.txt', 'data/b773_orders.txt',
+                 'data/b773_author_answers.txt', 'data/b773_events.txt', 'data/b773_defects.txt', 'data/b773_prelock.txt',
+                 'data/b773_pathrefusal.txt', 'data/b773_address_scan.txt', 'data/b773_touch.txt', 'data/b773_standing_figures.txt',
+                 'data/b773_stepzero.txt', 'data/b773_citation_check.txt', 'data/b773_steps.json',
                  'The act’s counter CLAIM ',
                  'INTEGRATION: cluster The Epstein instance ; keystone phase1.5/spectral/THE_EPSTEIN_CONTROL_OBJECT_v0_2.md ; stage CLUSTERED')
 ENTRY_NEEDLES_B770 = ('**b772 at its weight and the corrigendum**', '**The price and the ceiling**', '**The names classed and the two prices**', '**Three keys**',
@@ -5512,7 +5532,7 @@ def _ceiling_amended_b773():
 
 
 def _finding_text_b773(f, S, rep, tot):
-    """b773's paragraphs over b773's objects ((R383)(1)-(11) and the author's three words of 2026-11-30; b773, Component 4, the Edit tool,
+    """b773's paragraphs over b773's objects ((R383)(1)-(11) and the author's four words of 2026-11-30; b773, Component 4, the Edit tool,
     2026-11-30, where b772's composer of its slices and replay stood under b773's name, that one kept below as
     _finding_text_b773_b772close and not called): every figure from a bank's foot, json or line as record 4 reads it or as read here
     through _bfig; b772 at its weight and the corrigendum of (1) from its json, at FINDINGS in this entry as its bank's foot owes it
@@ -5586,8 +5606,8 @@ def _finding_text_b773(f, S, rep, tot):
              sum(d_['read'] for d_ in gr_.values()), sum(d_['agree'] for d_ in gr_.values()), sum(d_['nan'] for d_ in gr_.values()),
              sum(d_['nf'] for d_ in gr_.values()), tx_['entered'], tx_['delivered'], f['g8_reads'], g9_['word'].lower(), g9_['zeros'], g9_['curves'],
              g9_['points']), '',
-         '*Filed at b773 on the author’s ruling `(R383)` and the author’s three words of 2026-11-30 (entry (g) amended; the act continued from [G8], '
-         'and from [G9] through Component 4); %d question%s put before the root%s. Banks: relay `data/b773_misses.txt`, `data/b773_price.txt`, '
+         '*Filed at b773 on the author’s ruling `(R383)` and the author’s four words of 2026-11-30 (entry (g) amended; the act continued from [G8]; '
+         'from [G9] to Component 4; Component 4 and the closing through the root question); %d question%s put before the root%s. Banks: relay `data/b773_misses.txt`, `data/b773_price.txt`, '
          '`data/b773_ceiling.txt`, `data/b773_intake.txt`, `data/b773_author_words_preseal.txt`, `data/b773_corrigendum.txt`, '
          '`data/b773_fact_items_read.txt`, `data/b773_ledgers_g1.txt`, `data/b773_ledgers_g2.txt`, `data/b773_orders_g3.txt`, `data/b773_facts_g4.txt`, '
          '`data/b773_biblio_g5.txt`, `data/b773_spira_reading.txt`, `data/b773_banks_g6.txt`, `data/b773_standing_sentences.txt`, '
