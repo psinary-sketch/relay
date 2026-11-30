@@ -549,7 +549,7 @@ ACT_CURRENT = 'data/act_current.json'
 STANDING_DIR = 'tools/standing'         # ### the standing close toolset, versioned by tools/standing/VERSION, at v1.5.0 entering this act
 STANDING_COMMIT = 'd973955897'          # ### standing clauses v9 (b723's Component 1), binding this act whole (carried name)
 ACT_CURRENT_COMMIT = '28ee8600'         # ### data/act_current.json for b773 committed through the one-call tool ((R383)(3)), the scan in the call; its row step 1, the act's opening row (2026-11-30T12:03:06Z), with the three parts of (R383) banked whole and the carried tools (the worklist, the scan copy, the probe-path copy) and the act file committed in it, so no tool of the act runs before its first commit (b772 defect (b))
-STEPZERO = None             # ### b772's closing push capture (data/b772_relay_push-b772-closing_push_out.txt) and data/b773_address_scan_commits.txt begun by b772's closing route, untracked at step zero, committed with step zero's banks; set when committed
+STEPZERO = '3d281c59'       # ### b772's closing push capture (data/b772_relay_push-b772-closing_push_out.txt) and data/b773_address_scan_commits.txt begun by b772's closing route, untracked at step zero, committed with step zero's banks (step 4, 12:40:58Z, git show --name-only); set at Component 4 by the Edit tool after the act part's first probe stopped at the rendered checks :800
 # ### b766: b765's carried files, each committed alone through the one-call tool ((R376)(3)), in the order made: (commit, step, the files);
 # ### tools/mirror_prevbuild.json NOT CARRIED: its working bytes equal HEAD's (git status, 06:56Z), so no add and no commit; b765's eight
 # ### push captures wait on [K23] in Component 1, each holding the account; data/b764_hook_refusals.txt and data/b765_hook_refusals.txt stay
@@ -692,7 +692,7 @@ DOORS = ('tools/b773_doors.py', '2bc7eca8', 'data/b773_doors.txt', 'c98beed0')  
 C5_LANDED, C5_CARRIED = 5, 0   # ### the repairs of (8): (i) the cut, (ii) v1.35.5, (iii) the gh-call reader, (iv) REGISTRY's header, (v) the two descriptions; none carried
 C1_STANDING_REPAIR = None          # ### none in Component 1
 C4_STANDING = None                 # ### none
-C1_RELAY = None              # ### the c1 route, the corrigendum banks ((R383)(1))
+C1_RELAY = 'd31c8d4a'        # ### the corrigendum banks ((R383)(1)), no c1 route at this act, relay d31c8d4a (step 6, 12:47:45Z), as b772's C1_RELAY its C1_CORR; set at Component 4 by the Edit tool, the act part's first probe stopping on its None read as a commit (rendered checks :800)
 C1_RELAY_B770 = '767a8641'   # ### b770's: the c1 route, events rows (31)-(50) and the worklist's STEPZERO_BANKS (step 11, 23:03:51Z)
 C1_CEILING_TOOL = ()         # ### b765: no ceiling tool -- the ceiling read at step zero in the price table and after Component 2 by a read-only scratch (events (52), 14:13:35Z), banked in no file
 C1_CEILING_TOOL_B764 = ('542354bf',)   # ### b764's, kept beside
