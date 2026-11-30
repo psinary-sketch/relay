@@ -8037,10 +8037,15 @@ def _trail_text_b773():
     if not w_:
         sys.exit('### THE CORRIGENDUM`S JSON DOES NOT CARRY b772`S WEIGHT -- NOTHING COMPOSED')
     gr_, g9_, tx_ = f['gr'], f['g9'], f['tx']
+    # ### b773, Component 4 (the Edit tool, 2026-11-30, the trail read of 22:09Z): the preseal bank holds four words (15:23:57Z, 17:25:48Z,
+    # ### 17:59:56Z, 20:29:54Z), the line named three; the count read from the bank, the composition refusing where it is not four
+    pw_ = len(re.findall(r'(?m)^## APPENDED BY tools/standing/append\.py AT ', rdn('%s_author_words_preseal.txt' % ACT)))
+    if pw_ != 4:
+        sys.exit('### THE PRESEAL BANK HOLDS %d WORDS, THE TRAIL NAMES FOUR -- NOTHING COMPOSED' % pw_)
     rows_ = ['', TRAIL_HEAD(), '',
              '**(R383) ratified.** Its components as the ferry orders them (relay data/b773_ferry.txt), each read below from its bank; beside the ruling, '
-             'the author’s three words of 2026-11-30: entry (g) amended in the entries bank, the act continued from [G8], and from [G9] through '
-             'Component 4 and the closing (relay data/b773_author_words_preseal.txt).', '',
+             'the author’s four words of 2026-11-30: entry (g) amended in the entries bank, the act continued from [G8], from [G9] to Component 4, '
+             'and Component 4 and the closing through the root question (relay data/b773_author_words_preseal.txt).', '',
              '**Entered:** FINDINGS.md%s, the corrigendum for b772 in it; ERRATA.md, OPEN_TRAILS.md, REGISTRY.md, BIBLIOGRAPHY.md, the method canon’s end '
              'and the held document’s line by the nine groups; this record.' % (
                  (':%s (the entry)' % fj['entry_line']) if fj.get('entry_line') else ' (the entry at step [12], not yet landed)'), '',
@@ -8100,11 +8105,17 @@ def _trail_text_b773():
                   f['figs']['correspondence'], f['figs']['readme'], f['figs']['partners'], f['figs']['pins'],
                   f['figs10']['correspondence'], f['figs10']['readme'], f['figs10']['partners'], f['figs10']['pins']), '',
               '**The sealed tools at the record:** %s.' % ', '.join('%s %s' % (t_, v) for t_, v in sh), '',
-              '**Resolved by the seat, for the author’s strike:** %s.' % ap_(_for_author()), '',
+              '**Resolved by the seat, for the author’s strike:** %s.' % ap_(_for_author()).replace('W-ORD-ANNEX-D-SINGLE-ZERO', 'the order of item k1'), '',
               '**Defects** (relay data/b773_defects.txt): %s.' % ('; '.join(_letters_now()) or 'none'), '',
               '**' + ' · '.join('%s %s' % (k2, _sv(S, k2)) for k2 in NK + SK) + '.** (the scores bank; the readings that waited, at the close)', '',
               '**Next:** %s.' % ap_(K.next_line()), '']
-    return NL.join(rows_)
+    # ### b773, Component 4 (the Edit tool, 2026-11-30, the trail read of 22:09Z): the Resolved line carried misses (12)'s name of the order
+    # ### [G3] left out (entry (k)); the trail stands at OPEN_TRAILS' end, where tools/standing/orders.py would enter that order by its first
+    # ### mention. The name given as its item's key above, and the composition refusing any trail that still carries it
+    tt_ = NL.join(rows_)
+    if 'ANNEX-D-SINGLE-ZERO' in tt_:
+        sys.exit('### THE TRAIL NAMES THE ORDER [G3] LEFT OUT, WHICH tools/standing/orders.py WOULD ENTER BY ITS FIRST MENTION -- NOTHING COMPOSED')
+    return tt_
 
 
 def _trail_text_b773_b772close():
