@@ -80,6 +80,10 @@ A_WORD = [('Riemann Hypothesis', re.compile(r'(?<![A-Za-z0-9])Riemann Hypothesis
 B_WORDS = ('proved', 'proof', 'theorem', 'open', 'conditional', 'equivalent', 'premise', 'holds', 'true')
 B_LIT = [(w, re.compile(re.escape(w), re.I)) for w in B_WORDS]
 B_WORD = [(w, re.compile(r'(?<![A-Za-z0-9])' + re.escape(w), re.I)) for w in B_WORDS]
+# ### two stricter readings, yields only: the nine words in lower case as written (V3); every term as written, at a word's start (V4)
+B_CS = [(w, re.compile(r'(?<![A-Za-z0-9])' + re.escape(w))) for w in B_WORDS]
+A_CS = [('Riemann Hypothesis', re.compile(r'(?<![A-Za-z0-9])Riemann Hypothesis')), ('RH', re.compile(r'(?<![A-Za-z0-9])RH(?![A-Za-z0-9])')),
+        ('h2_sign', re.compile(r'(?<![A-Za-z0-9_])h2_sign')), ('Weil positivity', re.compile(r'(?<![A-Za-z0-9])Weil positivity'))]
 NAV_BOUND = (988, 111)   # ### the navigator's count of 2026-11-28 by a like pattern, an upper bound and no banked figure (entry (af))
 
 
@@ -165,7 +169,9 @@ def af_scan(src, rows, order, taken, files_at_head):
             a, b = terms(l, A_LIT, B_LIT)
             if a and b:
                 aw, bw = terms(l, A_WORD, B_WORD)
-                hits.append(dict(line=i + 1, a=a, b=b, word=bool(aw and bw), sha=E.sha(l)[:12]))
+                _a3, b3 = terms(l, A_WORD, B_CS)
+                a4, _b4 = terms(l, A_CS, B_CS)
+                hits.append(dict(line=i + 1, a=a, b=b, word=bool(aw and bw), v3=bool(aw and b3), v4=bool(a4 and b3), sha=E.sha(l)[:12]))
         out.append(dict(file=f, rows=byfile[f]['rows'], why=byfile[f]['why'], n=len(L), sha=E.sha(NL.join(L))[:16], hits=hits))
     return out, notfound, excluded, other
 
@@ -310,13 +316,24 @@ def g6(mode):
     n_word = sum(sum(1 for x in s['hits'] if x['word']) for s in scan)
     n_files_hit = sum(1 for s in scan if s['hits'])
     sof_listed = any(s['file'] == SOF and any(x['line'] == 15 for x in s['hits']) for s in scan)
-    planted = [('The Riemann Hypothesis is proved here.', True, True), ('PERHAPS the gap stays open.', True, False),
-               ('The Riemann Hypothesis.', False, False), ('Weil positivity holds on classK.', True, True), ('RH thresholds.', True, False)]
+    planted = [('The Riemann Hypothesis is proved here.', True, True, True, True), ('PERHAPS the gap stays open.', True, False, False, False),
+               ('The Riemann Hypothesis.', False, False, False, False), ('Weil positivity holds on classK.', True, True, True, True),
+               ('RH thresholds.', True, False, False, False), ('The RH is OPEN.', True, True, False, False),
+               ('the riemann hypothesis is open', True, True, True, False)]
     pl_ok = []
-    for t, lit, word in planted:
+    for t, lit, word, v3, v4 in planted:
         a, b = terms(t, A_LIT, B_LIT)
         aw, bw = terms(t, A_WORD, B_WORD)
-        pl_ok.append(bool(a and b) == lit and bool(aw and bw) == word)
+        _a3, b3 = terms(t, A_WORD, B_CS)
+        a4, _b4 = terms(t, A_CS, B_CS)
+        pl_ok.append(bool(a and b) == lit and bool(aw and bw) == word and bool(aw and b3) == v3 and bool(a4 and b3) == v4)
+    yv = {k: (sum(sum(1 for x in s['hits'] if x[k]) for s in scan), sum(1 for s in scan if any(x[k] for x in s['hits'])))
+          for k in ('word', 'v3', 'v4')}
+    bystat = {}
+    for s in scan:
+        k = (rws[s['rows'][0]]['status'].split(' ') or ['-'])[0].strip(';,.') or '-'
+        f0, l0 = bystat.get(k, (0, 0))
+        bystat[k] = (f0 + (1 if s['hits'] else 0), l0 + len(s['hits']))
     departures = [(rid, taken[rid][0][0], taken[rid][0][1]) for rid in order if taken[rid][0][0] != rws[rid]['cell']]
     # ### (u)
     row('u', 'a', 'pp', MANIFEST, 29, '2401c143261c36bb', 's')
@@ -389,6 +406,15 @@ def g6(mode):
     SL.append('## THE FILES NOT AT THE PAPERS` HEAD, NOT FOUND: %s' % ('; '.join('%s %s' % (r, f) for r, f in af_nf) or 'none'))
     SL.append('## A FOLDER OR A FILE NOT OF TEXT, NOT READ: %s' % ('; '.join('%s %s' % (r, f) for r, f in af_other) or 'none'))
     SL.append('## OUTSIDE ONE PAGE, NOT READ: %s' % '; '.join('%s %s' % (r, f) for r, f in af_ex))
+    SL.append('## THE YIELDS OF FOUR READINGS, the first listed below and the others printed for the measure: LITERAL %d lines in %d files ; '
+              'WORD %d in %d ; WORD WITH THE NINE WORDS IN LOWER CASE AS WRITTEN %d in %d ; EVERY TERM AS WRITTEN, AT A WORD`S START %d in '
+              '%d' % (n_lit, n_files_hit, yv['word'][0], yv['word'][1], yv['v3'][0], yv['v3'][1], yv['v4'][0], yv['v4'][1]))
+    SL.append('## THE LITERAL YIELD BY THE STATUS CELL`S FIRST WORD (the file`s first row): %s' % '; '.join(
+        '%s %d lines in %d files' % (k, bystat[k][1], bystat[k][0]) for k in sorted(bystat, key=lambda z: -bystat[z][1])))
+    SL.append('## BESIDE THE NAVIGATOR`S BOUND: the literal reading lists %d lines, %s the bound of %d lines in %d files that entry (af) gives as '
+              'an upper bound by a like pattern; that pattern is not banked and is not reconstructed here, so the difference is printed and '
+              'not explained, and the readings above are its measure.' % (
+                  n_lit, 'ABOVE' if n_lit > NAV_BOUND[0] else 'WITHIN', NAV_BOUND[0], NAV_BOUND[1]))
     SL.append('')
     SL.append('## line | the standing terms held | the standing words held | WORD or LITERAL ONLY | sha256 of the line, opening')
     for s in scan:
@@ -488,11 +514,11 @@ def g6(mode):
            'LITERATURE 1 (ROW 3) ; b763`S ROW NOT FOUND, PASSING TO THE ACT AFTER.**']
     mtext = NL.join(ML) + NL
     # ### the two OPEN_TRAILS lines
-    G_LINE = ('Dated line, %s, b773, `(R383)`(5) [G6], by the author`s word of 2026-11-30 (relay data/b773_author_words_preseal.txt), to '
+    G_LINE = ('Dated line, %s, b773, `(R383)`(5) [G6], by the author\'s word of 2026-11-30 (relay data/b773_author_words_preseal.txt), to '
               'OPEN_TRAILS :%d, the line [A6] entered at [G2], which holds entry (g) in its words as delivered and is not rewritten: entry (g) '
               'as revised reads "%s"' % (day, A6_LINE, gtext))
-    U_LINE = ('Dated line, %s, b773, `(R383)`(5) [G6], entry (u): the other seat`s tasks [a] to [d], with [j] of entry (x) beside them, are '
-              'priced in relay data/b773_alpoge_tasks_price.txt from the record`s own engine and its banked timings, no zero printed in that '
+    U_LINE = ('Dated line, %s, b773, `(R383)`(5) [G6], entry (u): the other seat\'s tasks [a] to [d], with [j] of entry (x) beside them, are '
+              'priced in relay data/b773_alpoge_tasks_price.txt from the record\'s own engine and its banked timings, no zero printed in that '
               'bank, each whose price cannot be read from the banks printed NOT PRICED there with the reason; none is built.' % day)
     app = [G_LINE, U_LINE]
     new_o = base_o + NL + (NL + NL).join(app) + NL
@@ -523,7 +549,7 @@ def g6(mode):
                ', '.join('%s %s' % (r, f) for r, f, _w in departures) or 'none'),
             sorted((r, f) for r, f, _w in departures) == [('1.5h-3', 'phase1.5/method/ENUMERA_v1_6.md'), ('d1-3', WSC)]),
            ('(af) POSITIVE CONTROL: %s :15 ("The Riemann Hypothesis is equivalent to h2_sign") listed (%s)' % (SOF, sof_listed), sof_listed),
-           ('(af) PLANTED: five lines read by both readings as wanted (%s)' % ', '.join('AS WANTED' if o else 'NOT' for o in pl_ok), all(pl_ok)),
+           ('(af) PLANTED: seven lines read by the four readings as wanted (%s)' % ', '.join('AS WANTED' if o else 'NOT' for o in pl_ok), all(pl_ok)),
            ('(u): the named lines read %s ; the cluster`s list located by entry (u)`s digest at %s :29' % (
                'AGREE' if agree['u'] else 'NOT AS NAMED', MANIFEST), agree['u']),
            ('(u): the band timings equal to the seat`s scratch read: %s' % '; '.join(
@@ -612,7 +638,7 @@ def g6(mode):
     E.put(FBANK, fb.rstrip(NL) + NL + sect)
     fj.setdefault('groups', {})['G6'] = dict(at=E.utc(), pp_head=pp_head, rows=rows,
                                              af=dict(rows=len(order), files=len(scan), listed=n_lit, word=n_word, not_found=af_nf,
-                                                     not_read=af_other, departures=departures),
+                                                     not_read=af_other, departures=departures, yields=yv, by_status=bystat),
                                              u=dict(totals={a: round(v) for a, v in tot.items()}, a=dict(lo=pa['lo'], hi=pa['hi']),
                                                     d35=dict(lo=d35['lo'], hi=d35['hi'])),
                                              ae=dict(b763_hits=hits763), controls=[[w, o] for w, o in ctl])
