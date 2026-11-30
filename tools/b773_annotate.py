@@ -118,7 +118,7 @@ def g7(mode):
             elif W2.search(l) and KW.search(l):
                 m = W2.search(l)
                 wide.append(dict(path=p, line=i + 1, window=l[max(0, m.start() - 90):m.end() + 90]))
-        yields[p] = (n, len(L))
+        yields[p] = (n, len(L) - 1 if L and L[-1] == '' else len(L))   # ### the lines read, the empty piece after the final line end not counted
     n_named = sum(yields[p][0] for p in NAMED)
     n_arch = sum(yields[p][0] for p in ARCHIVES)
     for x in found:
@@ -192,8 +192,8 @@ def g7(mode):
                '%s %s' % (p, ', '.join(':%d' % i for i in ctl_found[p])) for p in CONTROL),
            '## THE MATCHER`S PLANTED LINES: %d of %d read as wanted.' % (sum(pl_ok), len(pl_ok)), '',
            '## THE WIDER READING, FOR THE HAND READ: 2 pi standing alone or 6.28 in a line that names the kernel and that the matcher does not '
-           'take, %d lines; read by the seat, none places the kernel`s zero at 2 pi (OPEN_TRAILS :6011 and :6113 say it is not there; the '
-           'others write 2 pi in a normalising factor, a log 2 pi, a support or a frequency, or name u0 at 6.2898...):' % len(wide)]
+           'take, %d lines; read by the seat, none places the kernel`s zero at 2 pi (OPEN_TRAILS :6011 says it is not there; the others write 2 '
+           'pi in a factor 1/(2 pi) or a scaling by 2 pi, in a log 2 pi, or name u0 at 6.2898...):' % len(wide)]
     for w in wide:
         n, _w = E.screened(w['window'])
         AL.append('  %s :%d -- %s' % (w['path'], w['line'], '<withheld: the screens flag it>' if n else w['window']))
