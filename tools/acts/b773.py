@@ -5616,6 +5616,13 @@ def _finding_text_b773(f, S, rep, tot):
                 r'\(ax\)\[4\] AND \(au\) (v0\.14\.0) NOT ON main, (\d+) FILES AGAINST (\d+), THE NEWEST TAG ON main (v0\.13\.0) ; \(ao\) IT DOES ; '
                 r'\(ap\) (\d+) DECLARATIONS AT THEIR TAGS ; W-ORD-B518-FLOAT CARRIED TO A PRICED RE-RUN\.\*\*', 'the reads` foot')
     o3_ = re.search(r'THE ORDERS (\d+), OPEN (\d+), TO (\d+), OPEN (\d+)', gr_['G3']['foot'])
+    # ### b773, Component 4 (the Edit tool, 2026-11-30, the touch read's row (8): the paragraph printed the count before [G3] and not the
+    # ### count before the groups that (R383)(4) orders, nor the moves beside what the entries order): the count before the groups as [G1]'s
+    # ### read bank prints it (data/b773_fact_items_read.txt :25) and [G3]'s moves as its control prints them (:264)
+    og1_ = _bfig('%s_fact_items_read.txt' % ACT, r'the orders by tools/standing/orders\.py`s rule: at HEAD (\d+), OPEN (\d+) ; after the write \1, OPEN \2 ; '
+                 r'moved none', 'the count before the groups')
+    og3_ = _bfig('%s_fact_items_read.txt' % ACT, r'the orders by tools/standing/orders\.py`s rule: at HEAD \d+, OPEN \d+ ; after the write \d+, OPEN \d+ ; '
+                 r'moved (\d+) \([^)]*\) ; wanted: entered OPEN (\d+), closed or retired (\d+) AS WANTED', '[G3]`s moves')
     gw_ = dict(G1='the errata [E6], [E7], [R2], [R3], [R5], [R6], [E8], [E9], [E10] and [E11] at the end of ERRATA, ten entries, with the rider [D1] '
                   'to E-2026-11-25-3, and their fact items [F6], [F7] and those of [E7] and the four [R] entries at the end of OPEN_TRAILS',
                G2='[A6] at the end of OPEN_TRAILS, [M1] and [N1] at the end of the method canon, [V1] at the end of REGISTRY',
@@ -5688,10 +5695,15 @@ def _finding_text_b773(f, S, rep, tot):
          'that order), each passing to the act after and put to the author with the closing (relay data/b773_misses.txt (12), (13)).' % (
              tx_['entered'], tx_['g1'], tx_['g1_composed'], tx_['g2'], tx_['g4'], tx_['g5'], tx_['left'], tx_['nf'], len(tx_['items_left']),
              len(tx_['items_nf'])), '',
-         '**The orders** ((R383)(4)): by tools/standing/orders.py’s count at the papers’ HEAD, %s orders, %s open, before [G3] and %s, %s open, after it, '
-         'the count before [G3] one more than before the groups by the order [A6]’s own words enter at their first mention (relay data/b773_misses.txt '
-         '(11)); after the groups %d, %d open at HEAD (relay data/b773_orders.txt).' % (
-             o3_.group(1), o3_.group(2), o3_.group(3), o3_.group(4), f['ord_head'][0], f['ord_head'][1]), '',
+         '**The orders** ((R383)(4)): by tools/standing/orders.py’s count at the papers’ HEAD, %s orders, %s open, before the groups (relay '
+         'data/b773_fact_items_read.txt, [G1]); %s, %s open, before [G3], one more by the order [A6]’s own words enter at their first mention '
+         '(relay data/b773_misses.txt (11)); %s, %s open, after [G3], its lines moving %s orders, %s entered open and %s closed, retired or '
+         'discharged (W-ORD-LI-INDEX closed, W-ORD-PREMISE-IS-XI-ZERO and W-ORD-FLOOR-HELD-AXES retired, W-ORD-PREMISE-POSITIONS entered '
+         'discharged), beside what the entries order, ten entered, one closed, two retired and one entered DISCHARGED: of the ten, nine entered '
+         'and entry (k)’s order for Annex D’s single zero left out with its lines; after the groups %d, %d open at HEAD (relay '
+         'data/b773_orders.txt).' % (
+             og1_[0], og1_[1], o3_.group(1), o3_.group(2), o3_.group(3), o3_.group(4), og3_[0], og3_[1], og3_[2], f['ord_head'][0],
+             f['ord_head'][1]), '',
          '**The three banks and the lines** ([G6], [G7]): entry (af)’s lines listed and not classed, %s lines by the entry’s words read literally, %s by '
          'word, beside the navigator’s upper bound of %s lines in %s files, over %s files read of %s registry rows (relay '
          'data/b773_standing_sentences.txt); entry (u)’s tasks priced, [a] %s to %s hours, [d] at -35 %s to %s hours, the others not priced with their '
