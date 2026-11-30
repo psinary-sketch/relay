@@ -558,7 +558,9 @@ def g1(mode):
         left = sorted(set(FIELD.findall(app)))
         ticks = [k + 1 for k, l in enumerate(app.split(NL)) if l.count('`') % 2]
         held_dates = re.findall(r'^## E-%s-\d+' % re.escape(date), base_e, re.M)
-        once = dict((k, (C['new_e'] + C['new_o']).count(v.split(NL)[0][:120]) == 1 and v.split(NL)[0][:120] not in base_e + base_o)
+        # ### the whole text, not its first 120 characters: the dry run of 13:08:02Z read the fact item of [E7] as standing at HEAD, an
+        # ### earlier fact item opening with the same two papers (scratch dbg773.py, 13:08:20Z: the opening twice in the new files, once at HEAD)
+        once = dict((k, (C['new_e'] + C['new_o']).count(v) == 1 and v not in base_e + base_o)
                     for k, v in list(E.items()) + [('F6', C['F6']), ('D1', TP['D1']), ('F7', TP['F7'])] + [('fact ' + e, C['facts'][e]) for e in FACTS])
         ob, oa = dict(O.read(base_o.split(NL))), dict(O.read(C['new_o'].split(NL)))
         moved = sorted(n for n in set(ob) | set(oa) if (ob.get(n) or {}).get('status') != (oa.get(n) or {}).get('status'))
