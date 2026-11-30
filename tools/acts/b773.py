@@ -5623,6 +5623,8 @@ def _finding_text_b773(f, S, rep, tot):
                  r'moved none', 'the count before the groups')
     og3_ = _bfig('%s_fact_items_read.txt' % ACT, r'the orders by tools/standing/orders\.py`s rule: at HEAD \d+, OPEN \d+ ; after the write \d+, OPEN \d+ ; '
                  r'moved (\d+) \([^)]*\) ; wanted: entered OPEN (\d+), closed or retired (\d+) AS WANTED', '[G3]`s moves')
+    # ### (R383)(4) names beside the entries' moves "those an outcome of entry (y) or (ac) discharges": [G8]'s foot gives its two lines' moves
+    og8_ = _bfig('%s_fact_items_read.txt' % ACT, r'\*\*\[G8\] THE NAMED LINES: .*? THE ORDERS \d+, OPEN \d+, MOVED (\d+) ;', '[G8]`s moves')
     gw_ = dict(G1='the errata [E6], [E7], [R2], [R3], [R5], [R6], [E8], [E9], [E10] and [E11] at the end of ERRATA, ten entries, with the rider [D1] '
                   'to E-2026-11-25-3, and their fact items [F6], [F7] and those of [E7] and the four [R] entries at the end of OPEN_TRAILS',
                G2='[A6] at the end of OPEN_TRAILS, [M1] and [N1] at the end of the method canon, [V1] at the end of REGISTRY',
@@ -5700,9 +5702,10 @@ def _finding_text_b773(f, S, rep, tot):
          '(relay data/b773_misses.txt (11)); %s, %s open, after [G3], its lines moving %s orders, %s entered open and %s closed, retired or '
          'discharged (W-ORD-LI-INDEX closed, W-ORD-PREMISE-IS-XI-ZERO and W-ORD-FLOOR-HELD-AXES retired, W-ORD-PREMISE-POSITIONS entered '
          'discharged), beside what the entries order, ten entered, one closed, two retired and one entered DISCHARGED: of the ten, nine entered '
-         'and entry (k)’s order for Annex D’s single zero left out with its lines; after the groups %d, %d open at HEAD (relay '
+         'and entry (k)’s order for Annex D’s single zero left out with its lines; of those an outcome of entry (y) or (ac) discharges, none, '
+         'their lines at [G3] carrying their orders open and [G8]’s two lines moving %s; after the groups %d, %d open at HEAD (relay '
          'data/b773_orders.txt).' % (
-             og1_[0], og1_[1], o3_.group(1), o3_.group(2), o3_.group(3), o3_.group(4), og3_[0], og3_[1], og3_[2], f['ord_head'][0],
+             og1_[0], og1_[1], o3_.group(1), o3_.group(2), o3_.group(3), o3_.group(4), og3_[0], og3_[1], og3_[2], og8_[0], f['ord_head'][0],
              f['ord_head'][1]), '',
          '**The three banks and the lines** ([G6], [G7]): entry (af)’s lines listed and not classed, %s lines by the entry’s words read literally, %s by '
          'word, beside the navigator’s upper bound of %s lines in %s files, over %s files read of %s registry rows (relay '

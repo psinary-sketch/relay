@@ -949,9 +949,11 @@ CHAIN = (('sz_set', '383d339b'), ('corr', 'd31c8d4a'),
          ('g7_tool', '9a3b50e7'), ('g7_ctl', '135a5961'), ('g7', 'fbd4f578'),
          ('g8_tool', '231f32c4'), ('g8_read', '7090e31d'), ('g8', '61dbbbce'),
          ('g9_tool', '1f55027e'), ('g9_bank', 'fd5cdc51'), ('g9', 'da56360b'),
-         ('c4_port', '5a7ec494'), ('c4_banks', '484c3f5e'), ('c4_c1relay', '373cc077'), ('c4_arms', 'da05060b'))
-# ### b773, Component 4 (the Edit tool, 2026-11-30, at the touch read: the entry's dry of 22:03:40Z naming da56360b, step 40, last): steps 41
-# ### to 44 appended from their subjects and files (git show at 21:58:32Z; data/b773_touch.txt), later commits given to CHAIN as made
+         ('c4_port', '5a7ec494'), ('c4_banks', '484c3f5e'), ('c4_c1relay', '373cc077'), ('c4_arms', 'da05060b'),
+         ('c4_touch', '3649a62f'), ('c4_trail', '4c705222'))
+# ### b773, Component 4 (the Edit tool, 2026-11-30, at the touch read: the entry's dry sent at 22:03:29Z naming da56360b, step 40, last): steps
+# ### 41 to 44 appended from their subjects in the step bank and, for steps 42 and 43, their file lists (21:58:32Z) (data/b773_touch.txt (14));
+# ### steps 45 and 46 given as made (22:21Z), later commits given to CHAIN as made
 # ### b772, Component 4 (the Edit tool, 2026-11-29, after the entry's first dry, 14:57:45Z, named e206831f last): steps 34 to 38 appended;
 # ### steps 39 to 44 appended at the touch read (19:52Z), the entry's dry of 19:51:00Z naming 13f8a0af last (data/b772_touch.txt (11))
 CHAIN_B765 = ()   # ### b765's fifty keys stand in git at tools/b765_worklist.py
@@ -1054,7 +1056,9 @@ CHAIN_WORDS.update({'sz_set': 'the worklist given STEPZERO_BANKS and STEPZERO_SC
                     'c4_port': 'the act module ported to the objects of this act, the N4 and N5 readers of the record, the title and lines of the closing, the checks and regspec at its figures, the ceiling bank, the word of the author of 20:28Z, events rows (85) to (92), misses (20) and defects (m) to (o)',
                     'c4_banks': 'the banks owed before the lock by the standing routes, the orders roster at 239 and 75 open, the address scan, the probe-path refusal, the kernels face and the reproduction run, the needles of the checks set to the first dry of the entry, events rows (93) to (95)',
                     'c4_c1relay': 'the worklist C1_RELAY set to the corrigendum commit and STEPZERO to the step-zero commit, the first probe of the act part having stopped on it',
-                    'c4_arms': 'the act arms ported as the second probe read them, the eight papers commits against PP_WRITES, no standing commit, nine generator rows, the roster at 239 and 75 open, ERRATA at 1219, events rows (96) to (99) and defect (p)'})
+                    'c4_arms': 'the act arms ported as the second probe read them, the eight papers commits against PP_WRITES, no standing commit, nine generator rows, the roster at 239 and 75 open, ERRATA at 1219, events rows (96) to (99) and defect (p)',
+                    'c4_touch': 'the rowgen route run late with its bank, the orders paragraph of the entry reading the count before the groups and the moves of G3, steps 41 to 44 given to CHAIN with their words, at the touch read',
+                    'c4_trail': 'the trail composer naming the four words of the preseal bank by its count and giving the order G3 left out as its item key k1, at the touch read'})
 CHAIN_WORDS_B772 = ({'corr': 'b772 at its weight and the corrigendum by (R383)(1), one line each, the corrigenda row (92) and events rows (18) and (19)',
                     's1_tools': '[S1] the four act tools as standing templates served by fold.py with the act as an argument, the act module divided by actfile.py, the snapshot tool and the controls committed before any run at v1.39.0',
                     's1_arms': '[S1] the standing arms written by actfile.py from b770 and b772, 74 blocks, at v1.39.1',
