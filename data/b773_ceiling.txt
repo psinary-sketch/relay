@@ -1,0 +1,40 @@
+b773 -- THE CEILING READ BEFORE THE LOCK, (R383)(3): 30 HOURS FROM THE OPENING ROW, THE LAST GROUP TAKEN BEGUN BY HOUR 10, READ-ONLY (2026-11-30T18:26:24Z)
+
+## THE CONTROLS
+  (1) the table read whole by its own sum (data/b773_price.txt :27): step zero 0.46 h plus its 11 summed rows at their lower figures, against its lower sum 20.27: 20.27 -> AS WANTED
+  (2) the opening row read from the step rows (step 1, relay 28ee8600, 12:03:06) against the table`s opening row 12:03:06 -> AS WANTED
+  (3) (3)`s ceiling and its hour read from the ruling (data/b773_ferry.txt :15): 30 hours from the opening row, the last group taken begun by hour 10, the bar 22:03:06 (the table`s 22:03:06), the end 2026-12-01T18:03:06Z (the table`s 2026-12-01T18:03:06Z) -> AS WANTED
+  (4) the seat idle from its last record before the author`s word (transcript :34157, 2026-11-30T16:38:08.219Z) to the word (transcript :34159, 2026-11-30T17:25:02.385Z): 0.78 h -> AS WANTED
+  (5) the seat idle from its last record before the author`s word (transcript :35347, 2026-11-30T17:55:53.952Z) to the word (transcript :35349, 2026-11-30T17:59:06.842Z): 0.05 h -> AS WANTED
+  (6) the last group taken, [G9], read from the step rows: its first row step 38, relay 1f55027e, 18:09:01, phase component 3, at or before the bar 22:03:06; past the bar 0 -> AS WANTED
+  (7) each row named done is a row of the table and each commit it names a step row: done 10, absent 0 [], unstepped 0 [] ; left 1 (close) -> AS WANTED
+  (8) the close row b771`s from its first Component 4 row to its closing (data/b773_price.txt :26): 15.86 h, b771 rows 13 to 55, b772`s 18.03 h beside -> AS WANTED
+  (9) PLANTED: a read 6.00 h later moves the spent hours and the close by 6.00 h each (6.39 -> 12.39 ; 22.25 -> 28.25), and a read at 20.00 h prints "THE ACT WOULD PASS 30 h AT ITS CLOSE" (the close at 35.86 h) -> AS WANTED
+  (10) PLANTED: a group`s first row 57 s past the bar read as past it: 1 -> AS WANTED
+
+## THE ROWS DONE, BY NAME (each row of (1) and (5) ended; the hours they took stand in the spent hours)
+  (1)      the corrigendum, data/b773_corrigendum.txt and .json, relay d31c8d4a (events (20), (21)); its entry at FINDINGS owed with this act`s record
+  [G1]     papers d6b6dc82 (step 9), relay 3f0f322b (step 10): the named lines 135 AGREE 135 (events (25) to (28))
+  [G2]     papers 9ae37a35 (step 13), relay 8e004371 (step 14): 32 AGREE 32, texts 4 of 4 (events (31) to (33))
+  [G3]     papers f0f0f470 (step 17), relay 9991f77e (step 18): 120 read, 117 agree, 3 NOT AS NAMED, 31 lines, 1 left out (events (37) to (40))
+  [G4]     papers fdd1a0aa (step 20), relay 89697f62 (step 21): 111 read, 109 agree, 20 items entered (events (44) to (47))
+  [G5]     papers b6881f98 (step 23), relay 073f8bd5 (step 24): 16 AGREE 16, works 5 of 5 (events (49) to (52))
+  [G6]     papers 5e94f354 (step 28), relay 8cfd0760 (step 29): 54 AGREE 54, banks 3 (events (59) to (62))
+  [G7]     papers 98ffc342 (step 32), relay fbd4f578 (step 33): 11 AGREE 11, the count of (h) 1 not five (events (66) to (69))
+  [G8]     papers f7d3d4ed (step 36), relay 61dbbbce (step 37): 78 AGREE 78, reads 8 (events (74) to (77))
+  [G9]     relay fd5cdc51 (step 39, the bank alone), relay da56360b (step 40): RERUN HELD, zeros 30, curves 30, points 750 on each form (events (81), (82), (84))
+
+## THE ROWS LEFT, AT THE TABLE`S FIGURES (data/b773_price.json)
+  close    15.86 h (upper 22.00 h ; dispatches 0-0)
+
+## THE READING
+  spent from the opening row (2026-11-30T12:03:06Z, step 1) to 2026-11-30T18:26:24Z: 6.39 h
+  the last group taken: [G9], its first row step 38 (relay 1f55027e) at 18:09:01, 6.10 h from the opening row, before the bar of (3) at 22:03:06 (10 h); nothing dropped; no dispatch at this act ((R383)(11), N1)
+  the ceiling: 30 h from the opening row, to 2026-12-01T18:03:06Z ((3); no amendment row)
+  the seat idle from its last record at 16:38:08Z (transcript :34157) to the author`s word at 17:25:02Z (transcript :34159): 0.78 h
+  the seat idle from its last record at 17:55:53Z (transcript :35347) to the author`s word at 17:59:06Z (transcript :35349): 0.05 h
+  the seat idle in all: 0.84 h (data/b773_defects.txt (k) and (l)), printed beside the close`s hours by (R383)(8)
+  left: 23.61 h of 30 h (no reserve named by (R383)(3))
+  the close at the table`s close row from this read (data/b773_price.txt :26: b771`s rows from its first Component 4 row to its closing, 15.86 h, b772`s 18.03 h beside): the close at 22.25 h from the opening row: within the ceiling; at b772`s 18.03 h, at 24.42 h: within the ceiling
+
+### ### **THE CEILING READ BEFORE THE LOCK ((R383)(3), read-only, 18:26:24Z): SPENT 6.39 h FROM THE OPENING ROW ; THE LAST GROUP TAKEN, [G9], BEGUN AT 18:09:01Z, 6.10 h FROM THE OPENING ROW ; LEFT 23.61 h OF 30 h ; IDLE 0.84 h ; THE CLOSE AT b771`S 15.86 h FROM ITS FIRST COMPONENT 4 ROW, 22.25 h FROM THE OPENING ROW ; WITHIN THE CEILING.**

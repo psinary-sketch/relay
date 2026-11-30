@@ -647,9 +647,13 @@ COMPARATIVE_ROWS = ()   # ### comparative word in them ("at least" excepted by t
 # ### kept beside under its names, read by nothing
 # ### b772, Component 4 (the Edit tool, 2026-11-29): (R382)(4)'s five slices and (5)'s replay tool and carry, read by git diff
 # ### --name-status 1359e18d HEAD -- tools/standing (14:16:03Z): five modified and fourteen added; b771's lists kept beside under its names
-STANDING_CHANGED = ('VERSION', 'fold.py', 'fold/checks.tpl', 'legacy.py', 'rootprompt.py')
-STANDING_NEW = ('actfile.py', 'card.py', 'carried.py', 'defaults.py', 'fold/address_scan.tpl', 'fold/arms.py', 'fold/carry.tpl', 'fold/lockgate.tpl',
-                'fold/prepaths.tpl', 'intake.py', 'replayenv.py', 'snapshot.py', 'statecache.py', 'v1390.py')
+# ### b773, Component 4 (the Edit tool, 2026-11-30): (R383) orders no standing change; git log 43ae8fb2..HEAD -- tools/standing (20:56:15Z):
+# ### none of the act's 32 relay commits touches it, so both lists are empty; b772's kept beside under its names, read by nothing
+STANDING_CHANGED = ()
+STANDING_NEW = ()
+STANDING_CHANGED_B772 = ('VERSION', 'fold.py', 'fold/checks.tpl', 'legacy.py', 'rootprompt.py')
+STANDING_NEW_B772 = ('actfile.py', 'card.py', 'carried.py', 'defaults.py', 'fold/address_scan.tpl', 'fold/arms.py', 'fold/carry.tpl', 'fold/lockgate.tpl',
+                     'fold/prepaths.tpl', 'intake.py', 'replayenv.py', 'snapshot.py', 'statecache.py', 'v1390.py')
 STANDING_CHANGED_B771 = ('VERSION', 'commit.py')
 STANDING_NEW_B771 = ()   # ### b771's: LEFT EMPTY BY (R381)(4), its two keys editing VERSION and commit.py
 STANDING_CHANGED_B770 = ('VERSION', 'act.py', 'commit.py', 'components.py', 'fold/checks.tpl', 'fold/closing.tpl', 'fold/record.tpl', 'hook.py', 'prevdry.py')
@@ -855,7 +859,20 @@ GENS_B755 = ()   # ### b755's list (the walk, the candidates, the rules at -59, 
 # ### follows that commit (replayenv.py by the replay's three rows; statecache.py's fa5e76f6, the carry's own commit, by the carry's
 # ### row); the corrigendum, the price, the misses and the ceiling the seat's by scratch writers, so no row; the address scan a step-zero
 # ### carry, no row, as b768 to b771 kept theirs; no row with its bank (checks 34, record N2_GENS_N 11)
-GENS = ()   # ### b773: every tool of the act committed before the bank it wrote, (name, tool, its commits before the bank, bank, the bank's commit), set as made
+# ### b773, Component 4 (the Edit tool, 2026-11-30, from git by scratch toolcommits773.py, read-only, 18:33:07Z: the relay's commits after
+# ### 43ae8fb2 touching each tools/b773_*.py and each data/b773_* bank): each group's tool, its commits up to its bank (the first its first
+# ### add), the group's bank that no later commit touches and the bank's commit; no tool commit carried a bank and no bank commit a tool;
+# ### the corrigendum, the price, the misses, the step-zero banks and the ceiling the seat's by the Write tool or a scratch writer, so no row;
+# ### the address scan and the probe-path copy step-zero carries, no row, as b768 to b772 kept theirs; no row with its bank (checks 34)
+GENS = (('[G1] the errata', 'tools/b773_errata.py', ('09482194', '6dfc99ed'), 'data/b773_ledgers_g1.txt', '3f0f322b'),
+        ('[G2] the ledger lines', 'tools/b773_ledgers.py', ('d0b8694a', '4fb8c0e9'), 'data/b773_ledgers_g2.txt', '8e004371'),
+        ('[G3] the orders', 'tools/b773_orders.py', ('6c5a4a6a', 'd94b3dcd'), 'data/b773_orders_g3.txt', '9991f77e'),
+        ('[G4] the fact items', 'tools/b773_facts.py', ('c5ecb810',), 'data/b773_facts_g4.txt', '89697f62'),
+        ('[G5] the bibliography', 'tools/b773_biblio.py', ('0f1f5d7e',), 'data/b773_biblio_g5.txt', '073f8bd5'),
+        ('[G6] three banks', 'tools/b773_standing.py', ('fbe084a5', '1fdbfbf3'), 'data/b773_banks_g6.txt', '8cfd0760'),
+        ('[G7] the dated annotations', 'tools/b773_annotate.py', ('9a3b50e7', '135a5961'), 'data/b773_lines_g7.txt', 'fbd4f578'),
+        ('[G8] the reads', 'tools/b773_reads.py', ('231f32c4', '7090e31d'), 'data/b773_lines_g8.txt', '61dbbbce'),
+        ('[G9] the rerun', 'tools/b773_rcurve.py', ('1f55027e',), 'data/b773_rcurve_rerun.txt', 'fd5cdc51'))
 GENS_B771 = ()   # ### b771's one row stands in git at tools/b771_worklist.py
 GENS_B770 = ()   # ### b770's stand in git at tools/b770_worklist.py
 GENS_B769 = ()   # ### b769's stand in git at tools/b769_worklist.py
@@ -872,7 +889,7 @@ GENS_B758 = ()   # ### b758's ten stand in git at tools/b758_worklist.py
 PASSED_BANK = None   # ### (carried name) no passed writes this act
 # ### b761: two banks of the sitting tool rode in a commit with a later state of their tool, each written by the tool as last committed before
 # ### the write (the tool committed before each run, (N2)): (name, tool, bank, the commit carrying both, the bank's commit as it stands at HEAD)
-GENS_WITH_BANK = ()   # ### b773: none yet
+GENS_WITH_BANK = ()   # ### b773, Component 4 (the Edit tool, 2026-11-30): none, no bank rode with its own tool's commit (scratch toolcommits773.py, 18:33:07Z)
 GENS_WITH_BANK_B770 = (('the sitting`s agenda', 'tools/b770_sitting.py', 'data/b770_sitting_agenda.txt', 'a2a39a09', 'a2a39a09'),   # ### b770: written by the tool as committed at 2d4d28d7 and committed with the inputs route's commit a2a39a09, its only commit (scratch gens770.py, 04:19:58Z; events (69), (70))
                   ('the ledgers of group c3', 'tools/b770_rulings.py', 'data/b770_ledgers_c3.txt', 'ea1a9943', 'ea1a9943'))   # ### b770: written by the tool as committed at 4bfa29e4 and committed with the c4 group's commit ea1a9943, its only commit (events (86), (88))
 GENS_WITH_BANK_B769 = ()   # ### LEFT EMPTY BY (R379)(9): N2's run clause as (9) reads it, each tool committed before the command that executes it; b769: none, no bank rode with its own tool's commit (scratch gens769.py, 22:19:31Z), a reading the toset rule has no form for but this marker, checks 34 wanting none
@@ -917,7 +934,21 @@ GENS_WITH_BANK_B764 = (('the repairs` planted controls', 'tools/b770_repair_cont
 # ### b772, Component 4 (the Edit tool, 2026-11-29): the act's relay commits after step zero's banks (b58f5dbd, step 2), every one, in
 # ### their order, read by git log --reverse b58f5dbd..HEAD (14:18:36Z: 31 commits, steps 3 to 33 of data/b772_steps.json); later
 # ### commits appended as made; b771's stands in git at tools/b771_worklist.py
-CHAIN = ()   # ### b773: the act's relay commits after step zero's banks, in their order, appended as made; b772's stands in git at tools/b772_worklist.py
+# ### b773, Component 4 (the Edit tool, 2026-11-30): the act's relay commits after step zero's banks (3d281c59, step 4), every one, in
+# ### their order, read by git log --reverse 3d281c59..HEAD (scratch chainrows773.py, 18:34:07Z: 28 commits, steps 5 to 40 of
+# ### data/b773_steps.json, the papers' eight steps apart, each the child of the one before); later commits appended as made; b772's
+# ### stands in git at tools/b772_worklist.py
+CHAIN = (('sz_set', '383d339b'), ('corr', 'd31c8d4a'),
+         ('g1_tool', '09482194'), ('g1_ctl', '6dfc99ed'), ('g1', '3f0f322b'),
+         ('g2_tool', 'd0b8694a'), ('g2_ctl', '4fb8c0e9'), ('g2', '8e004371'),
+         ('g3_tool', '6c5a4a6a'), ('g3_read', 'd94b3dcd'), ('g3', '9991f77e'),
+         ('g4_tool', 'c5ecb810'), ('g4', '89697f62'),
+         ('g5_tool', '0f1f5d7e'), ('g5', '073f8bd5'),
+         ('word_g', '73227f20'),
+         ('g6_tool', 'fbe084a5'), ('g6_ctl', '1fdbfbf3'), ('g6', '8cfd0760'),
+         ('g7_tool', '9a3b50e7'), ('g7_ctl', '135a5961'), ('g7', 'fbd4f578'),
+         ('g8_tool', '231f32c4'), ('g8_read', '7090e31d'), ('g8', '61dbbbce'),
+         ('g9_tool', '1f55027e'), ('g9_bank', 'fd5cdc51'), ('g9', 'da56360b'))
 # ### b772, Component 4 (the Edit tool, 2026-11-29, after the entry's first dry, 14:57:45Z, named e206831f last): steps 34 to 38 appended;
 # ### steps 39 to 44 appended at the touch read (19:52Z), the entry's dry of 19:51:00Z naming 13f8a0af last (data/b772_touch.txt (11))
 CHAIN_B765 = ()   # ### b765's fifty keys stand in git at tools/b765_worklist.py
@@ -960,7 +991,10 @@ _KEYS = tuple(k_ for k_, _h in CHAIN)
 # ### group's OPEN_TRAILS commit before that group's relay banks (scratch steps768.py: 14:23:33Z, 15:35:31Z, 00:23:41Z)
 # ### b769, before the lock (the Edit tool, 2026-11-25): each PLACE-papers key placed before the relay commit that follows it in time
 # ### (scratch chainchk769.py, 22:25:24Z: 19:08:47Z, 19:54:20Z, 20:06:39Z, 20:47:18Z, 21:02:32Z, 21:13:23Z, 21:26:24Z and 22:12:04Z)
-_PP_BEFORE = {}   # ### b773: each PLACE-papers write's key beside the chain key before it, set as made
+# ### b773, Component 4 (the Edit tool, 2026-11-30): each papers key placed before the relay commit that follows it in time, each group's
+# ### papers commit before that group's relay side (scratch chainrows773.py, 18:34:07Z: 13:11:57Z, 13:25:06Z, 13:49:53Z, 14:14:36Z,
+# ### 14:26:31Z, 16:16:28Z, 16:32:23Z and 17:50:14Z, each before its group's relay commit and after its tool's last)
+_PP_BEFORE = {'g1': 'g1pp', 'g2': 'g2pp', 'g3': 'g3pp', 'g4': 'g4pp', 'g5': 'g5pp', 'g6': 'g6pp', 'g7': 'g7pp', 'g8': 'g8pp'}
 TIME_ORDER = ('actcur', 'stepzero') + tuple(x_ for k_ in _KEYS for x_ in ((_PP_BEFORE[k_], k_) if k_ in _PP_BEFORE else (k_,)))
 # ### b766, Component 5 (the Edit tool, before any run): each key's words, from its commit's subject and files (scratch steps766r.py,
 # ### 18:38:32Z); later keys given words as made. b765's kept below under its own name, read by nothing
@@ -975,7 +1009,46 @@ TIME_ORDER = ('actcur', 'stepzero') + tuple(x_ for k_ in _KEYS for x_ in ((_PP_B
 # ### words as made; b770's kept below as CHAIN_WORDS_B770 (the carry having left them under b771's name), read by nothing
 # ### b772, Component 4 (the Edit tool, 2026-11-29): each key's words from its commit's subject (git log b58f5dbd..HEAD, 14:18:36Z),
 # ### later keys given words as made; b771's kept below as CHAIN_WORDS_B771 (the carry having left them under b772's name), read by nothing
-CHAIN_WORDS.update({'corr': 'b772 at its weight and the corrigendum by (R383)(1), one line each, the corrigenda row (92) and events rows (18) and (19)',
+# ### b773, Component 4 (the Edit tool, 2026-11-30): each key's words from its commit's subject (git log 3d281c59..HEAD, scratch
+# ### chainrows773.py, 18:34:07Z), no semicolon and no apostrophe in them, the papers' eight keys from their groups' banks; later keys given
+# ### words as made; b772's kept below as CHAIN_WORDS_B772 (the carry having left them under b773's name), read by nothing
+CHAIN_WORDS.update({'sz_set': 'the worklist given STEPZERO_BANKS and STEPZERO_SCAN at the step-zero commit, before Component 1',
+                    'corr': 'b772 at its weight and the corrigendum by (R383)(1), one line each for (a) to (e), the ten rows b772 printed after its append carried whole, the corrigenda row (93) and events rows (19) to (21)',
+                    'g1_tool': 'the errata tool for [G1] committed before its run, its rows the lines each text names, its controls planted',
+                    'g1_ctl': 'the errata tool with its once-entered control reading each whole text, committed before its next run',
+                    'g1pp': '[G1] in the papers, the errata E-2026-11-30-1 to -10 and the rider [D1] at the end of ERRATA, the fact items at the end of OPEN_TRAILS',
+                    'g1': '[G1] on the relay, the named lines 135 agreeing 135 with its controls 19 of 19, the ledger bank of papers d6b6dc82, events rows (22) to (28) and defect (d)',
+                    'g2_tool': 'the ledger tool for [G2] committed before its run, its rows the lines the texts and the seventeen entries of [A6] name',
+                    'g2_ctl': 'the ledger tool with its roster control naming the one order [A6] enters by its own words, committed before its next run',
+                    'g2pp': '[G2] in the papers, [A6] at the end of OPEN_TRAILS, [M1] and [N1] at the end of the method canon and [V1] at the end of REGISTRY',
+                    'g2': '[G2] on the relay, the named lines 32 agreeing 32 with its controls 15 of 15, the ledger bank of papers 9ae37a35, events rows (29) to (33), defect (e) and misses (11)',
+                    'g3_tool': 'the orders tool for [G3] committed before its run, an item whose named line differs left out by (R383)(5)',
+                    'g3_read': 'the orders tool with its printed reading of Paths :456 corrected, committed before its next run',
+                    'g3pp': '[G3] in the papers, 31 lines of the orders at the end of OPEN_TRAILS',
+                    'g3': '[G3] on the relay, the named lines 120 agreeing 117 with 3 NOT AS NAMED and one order left out, its controls 17 of 17, the orders 230 to 239 and OPEN 70 to 75, events rows (34) to (40) and misses (12)',
+                    'g4_tool': 'the facts tool for [G4] committed before its run, an item whose named line differs left out by (R383)(5)',
+                    'g4pp': '[G4] in the papers, 20 fact items at the end of OPEN_TRAILS',
+                    'g4': '[G4] on the relay, the named lines 111 agreeing 109, one item left out NOT AS NAMED and one NOT FOUND, its controls 17 of 17, events rows (41) to (47), misses (13) and defect (f)',
+                    'g5_tool': 'the bibliography tool for [G5] committed before its run, each file of the author found by its size and named by no path',
+                    'g5pp': '[G5] in the papers, five rows in a section 7 at the end of BIBLIOGRAPHY',
+                    'g5': '[G5] on the relay and the close of Component 2, the lines read 16 agreeing 16 with its controls 17 of 17, five works entered and [S1] banked whole, events rows (48) to (52), misses (14) and defect (g)',
+                    'word_g': 'the word of the author amending entry (g) banked verbatim before the seal, the entries bank amended at its line 17 alone and the citation row of the act module read again, events rows (53) and (54) and misses (15)',
+                    'g6_tool': 'the [G6] tool committed before its run, its three banks and two OPEN_TRAILS lines held by its controls',
+                    'g6_ctl': 'the [G6] tool with plain apostrophes in its two OPEN_TRAILS lines and four readings of (af) printed, committed before its next run',
+                    'g6pp': '[G6] in the papers, two lines at the end of OPEN_TRAILS, the revised words of entry (g) and the line of entry (u)',
+                    'g6': '[G6] on the relay, the named lines 54 agreeing 54 with its controls 24 of 24, the three banks of entries (af), (u) and (ae), events rows (55) to (62), misses (16) and defects (h) and (i)',
+                    'g7_tool': 'the [G7] tool committed before its run, the search of (h) with its positive control',
+                    'g7_ctl': 'the [G7] tool with its lines read by file and its hand-read sentence corrected, committed before its next run',
+                    'g7pp': '[G7] in the papers, two lines at the end of OPEN_TRAILS and one line beneath the status line of the held document',
+                    'g7': '[G7] on the relay, the named lines 11 agreeing 11 with its controls 19 of 19, the annotations bank with the count 1 not five, events rows (63) to (69), misses (17) and defect (j)',
+                    'g8_tool': 'the [G8] tool committed before its run, its reads at each kernel clone and ref with no fetch',
+                    'g8_read': 'the [G8] tool with its reading of the five statements on the Li coefficients of the control corrected, committed before its next run',
+                    'g8pp': '[G8] in the papers, two lines at the end of OPEN_TRAILS, W-ORD-LI-WEIL-BRIDGE standing with its line and W-ORD-B518-FLOAT carried',
+                    'g8': '[G8] on the relay, the named lines 78 agreeing 78 with its controls 21 of 21, the reads bank and the Li-Weil reading, the word of the author of 17:25Z, events rows (70) to (77), misses (18) and defect (k)',
+                    'g9_tool': 'the [G9] tool committed before its run, the rerun of entry (av) by the printed protocol on both forms of xi',
+                    'g9_bank': '[G9] the rerun bank committed alone, RERUN HELD, zeros 30, curves 30, points 750 on each form, exceptions 0',
+                    'g9': '[G9] on the relay and the close of Component 3, the named lines 30 agreeing 30 with its controls 14 of 14, the word of the author of 17:59Z, events rows (78) to (84), misses (19) and defect (l)'})
+CHAIN_WORDS_B772 = ({'corr': 'b772 at its weight and the corrigendum by (R383)(1), one line each, the corrigenda row (92) and events rows (18) and (19)',
                     's1_tools': '[S1] the four act tools as standing templates served by fold.py with the act as an argument, the act module divided by actfile.py, the snapshot tool and the controls committed before any run at v1.39.0',
                     's1_arms': '[S1] the standing arms written by actfile.py from b770 and b772, 74 blocks, at v1.39.1',
                     's1_keys': '[S1] repaired at v1.39.2 before its controls ran again, the carry template`s keys built by chr and the snapshot tool`s maker named make',
