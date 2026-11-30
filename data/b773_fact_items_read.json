@@ -6668,6 +6668,1267 @@
      true
     ]
    ]
+  },
+  "G8": {
+   "at": "2026-11-30T17:49:23Z",
+   "pp_head": "98ffc34251da04522edf055d541867a457c23836",
+   "rows": [
+    {
+     "group": "ax1",
+     "item": "entry",
+     "where": "relay",
+     "rev": null,
+     "path": "data/b773_entries.txt",
+     "line": 103,
+     "anchor": "(ax) FOUR READS OF STATEMENTS AND REFS, with no build and no print",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": null
+    },
+    {
+     "group": "ax1",
+     "item": "premise",
+     "where": "SIDE-kernel",
+     "rev": "v1.8",
+     "path": "Bridge/ConservationBridge.lean",
+     "line": 21,
+     "anchor": "def ConservationHypothesis : Prop :=",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": "def ConservationHypothesis : Prop :="
+    },
+    {
+     "group": "ax1",
+     "item": "premise",
+     "where": "SIDE-kernel",
+     "rev": "v1.8",
+     "path": "Bridge/ConservationBridge.lean",
+     "line": 22,
+     "anchor": "∀ (σ : ℝ), is_xi_zero σ →",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": "  ∀ (σ : ℝ), is_xi_zero σ →"
+    },
+    {
+     "group": "ax1",
+     "item": "premise",
+     "where": "SIDE-kernel",
+     "rev": "v1.8",
+     "path": "Bridge/ConservationBridge.lean",
+     "line": 23,
+     "anchor": "∃ (p : Nat) (hp : Nat.Prime p),",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": "  ∃ (p : Nat) (hp : Nat.Prime p),"
+    },
+    {
+     "group": "ax1",
+     "item": "premise",
+     "where": "SIDE-kernel",
+     "rev": "v1.8",
+     "path": "Bridge/ConservationBridge.lean",
+     "line": 24,
+     "anchor": "(prime_as_real p hp) ^ (-σ) = (prime_as_real p hp) ^ (-(1 - σ))",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": "  (prime_as_real p hp) ^ (-σ) = (prime_as_real p hp) ^ (-(1 - σ))"
+    },
+    {
+     "group": "ax1",
+     "item": "zero",
+     "where": "SIDE-kernel",
+     "rev": "v1.8",
+     "path": "Kernel/XiDef.lean",
+     "line": 1,
+     "anchor": "import Mathlib.NumberTheory.LSeries.RiemannZeta",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": "import Mathlib.NumberTheory.LSeries.RiemannZeta"
+    },
+    {
+     "group": "ax1",
+     "item": "zero",
+     "where": "SIDE-kernel",
+     "rev": "v1.8",
+     "path": "Kernel/XiDef.lean",
+     "line": 34,
+     "anchor": "def is_xi_zero (sigma : Real) : Prop :=",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": "def is_xi_zero (sigma : Real) : Prop :="
+    },
+    {
+     "group": "ax1",
+     "item": "zero",
+     "where": "SIDE-kernel",
+     "rev": "v1.8",
+     "path": "Kernel/XiDef.lean",
+     "line": 35,
+     "anchor": "Exists (fun t : Real =>",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": "  Exists (fun t : Real =>"
+    },
+    {
+     "group": "ax1",
+     "item": "zero",
+     "where": "SIDE-kernel",
+     "rev": "v1.8",
+     "path": "Kernel/XiDef.lean",
+     "line": 36,
+     "anchor": "riemannZeta (⟨sigma, t⟩ : ℂ) = 0",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": "    riemannZeta (⟨sigma, t⟩ : ℂ) = 0 /\\"
+    },
+    {
+     "group": "ax1",
+     "item": "zero",
+     "where": "SIDE-kernel",
+     "rev": "v1.8",
+     "path": "Kernel/XiDef.lean",
+     "line": 37,
+     "anchor": "(⟨sigma, t⟩ : ℂ) = -2 * (↑n + 1)",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": "    (Not (Exists (fun n : Nat => (⟨sigma, t⟩ : ℂ) = -2 * (↑n + 1)))) /\\"
+    },
+    {
+     "group": "ax1",
+     "item": "zero",
+     "where": "SIDE-kernel",
+     "rev": "v1.8",
+     "path": "Kernel/XiDef.lean",
+     "line": 38,
+     "anchor": "(⟨sigma, t⟩ : ℂ) ≠ 1)",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": "    (⟨sigma, t⟩ : ℂ) ≠ 1)"
+    },
+    {
+     "group": "ax1",
+     "item": "prime",
+     "where": "SIDE-kernel",
+     "rev": "v1.8",
+     "path": "Kernel/Voice1.lean",
+     "line": 8,
+     "anchor": "def prime_as_real (p : Nat) (_ : Nat.Prime p) : Real := (p : Real)",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": "def prime_as_real (p : Nat) (_ : Nat.Prime p) : Real := (p : Real)"
+    },
+    {
+     "group": "ax1",
+     "item": "premise",
+     "where": "SIDE-explicit-formula",
+     "rev": "v0.46",
+     "path": "SIDEExplicitFormula/H2Bridge.lean",
+     "line": 33,
+     "anchor": "def conservationHypothesis : Prop :=",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": "def conservationHypothesis : Prop :="
+    },
+    {
+     "group": "ax1",
+     "item": "premise",
+     "where": "SIDE-explicit-formula",
+     "rev": "v0.46",
+     "path": "SIDEExplicitFormula/H2Bridge.lean",
+     "line": 34,
+     "anchor": "riemannZeta (⟨σ, t⟩ : ℂ) = 0 ∧ ¬ (∃ n : ℕ, (⟨σ, t⟩ : ℂ) = -2 * ((n : ℂ) + 1)) ∧ (⟨σ, t⟩ : ℂ) ≠ 1",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": "  ∀ σ : ℝ, (∃ t : ℝ, riemannZeta (⟨σ, t⟩ : ℂ) = 0 ∧ ¬ (∃ n : ℕ, (⟨σ, t⟩ : ℂ) = -2 * ((n : ℂ) + 1)) ∧ (⟨σ, t⟩ : ℂ) ≠ 1) →"
+    },
+    {
+     "group": "ax1",
+     "item": "premise",
+     "where": "SIDE-explicit-formula",
+     "rev": "v0.46",
+     "path": "SIDEExplicitFormula/H2Bridge.lean",
+     "line": 35,
+     "anchor": "∃ p : ℕ, ∃ _ : Nat.Prime p, (p : ℝ) ^ (-σ) = (p : ℝ) ^ (-(1 - σ))",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": "    ∃ p : ℕ, ∃ _ : Nat.Prime p, (p : ℝ) ^ (-σ) = (p : ℝ) ^ (-(1 - σ))"
+    },
+    {
+     "group": "ax1",
+     "item": "note",
+     "where": "SIDE-explicit-formula",
+     "rev": "v0.46",
+     "path": "SIDEExplicitFormula/H2Bridge.lean",
+     "line": 10,
+     "anchor": "Lean v4.29.0-rc8 / Mathlib e960b84 against v4.33.0-rc2 / 51e6992",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": "unfolded; the two kernels cannot import each other (Lean v4.29.0-rc8 / Mathlib e960b84 against v4.33.0-rc2 / 51e6992),"
+    },
+    {
+     "group": "ax1",
+     "item": "note",
+     "where": "SIDE-explicit-formula",
+     "rev": "v0.46",
+     "path": "SIDEExplicitFormula/H2Bridge.lean",
+     "line": 11,
+     "anchor": "so the identity of this restatement with the deposited one is a statement-read, not a kernel fact",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": "so the identity of this restatement with the deposited one is a statement-read, not a kernel fact."
+    },
+    {
+     "group": "ax1",
+     "item": "pin",
+     "where": "SIDE-kernel",
+     "rev": "v1.8",
+     "path": "lake-manifest.json",
+     "line": 8,
+     "anchor": "\"rev\": \"e960b84129b3caf423ecf0ea7409a8758a47012c\"",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": "   \"rev\": \"e960b84129b3caf423ecf0ea7409a8758a47012c\","
+    },
+    {
+     "group": "ax1",
+     "item": "pin",
+     "where": "SIDE-kernel",
+     "rev": "v1.8",
+     "path": "lake-manifest.json",
+     "line": 9,
+     "anchor": "\"name\": \"mathlib\"",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": "   \"name\": \"mathlib\","
+    },
+    {
+     "group": "ax1",
+     "item": "pin",
+     "where": "SIDE-kernel",
+     "rev": "v1.8",
+     "path": "lean-toolchain",
+     "line": 1,
+     "anchor": "leanprover/lean4:v4.29.0-rc8",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": "leanprover/lean4:v4.29.0-rc8"
+    },
+    {
+     "group": "ax1",
+     "item": "pin",
+     "where": "SIDE-explicit-formula",
+     "rev": "v0.46",
+     "path": "lake-manifest.json",
+     "line": 10,
+     "anchor": "\"rev\": \"de5ce8a9a66a4aa68a9bdbb35b63a06d34d9ca11\"",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": "   \"rev\": \"de5ce8a9a66a4aa68a9bdbb35b63a06d34d9ca11\","
+    },
+    {
+     "group": "ax1",
+     "item": "pin",
+     "where": "SIDE-explicit-formula",
+     "rev": "v0.46",
+     "path": "lake-manifest.json",
+     "line": 11,
+     "anchor": "\"name\": \"mathlib\"",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": "   \"name\": \"mathlib\","
+    },
+    {
+     "group": "ax1",
+     "item": "pin",
+     "where": "SIDE-explicit-formula",
+     "rev": "v0.46",
+     "path": "lean-toolchain",
+     "line": 1,
+     "anchor": "leanprover/lean4:v4.34.0-rc1",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": "leanprover/lean4:v4.34.0-rc1"
+    },
+    {
+     "group": "ax2",
+     "item": "root",
+     "where": "SIDE-kernel",
+     "rev": "v1.8",
+     "path": "Bridge/TheBridgeComplete.lean",
+     "line": 249,
+     "anchor": "theorem structural_exhaustiveness_proved :",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": "theorem structural_exhaustiveness_proved :"
+    },
+    {
+     "group": "ax2",
+     "item": "root",
+     "where": "SIDE-kernel",
+     "rev": "v1.8",
+     "path": "Bridge/TheBridgeComplete.lean",
+     "line": 250,
+     "anchor": "StructuralExhaustiveness :=",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": "    StructuralExhaustiveness :="
+    },
+    {
+     "group": "ax2",
+     "item": "bridge",
+     "where": "SIDE-kernel",
+     "rev": "v1.8",
+     "path": "Bridge/ConservationBridge.lean",
+     "line": 7,
+     "anchor": "namespace ConservationBridge",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": "namespace ConservationBridge"
+    },
+    {
+     "group": "ax2",
+     "item": "bridge",
+     "where": "SIDE-kernel",
+     "rev": "v1.8",
+     "path": "Bridge/ConservationBridge.lean",
+     "line": 40,
+     "anchor": "theorem structural_exhaustiveness_proved",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": "theorem structural_exhaustiveness_proved"
+    },
+    {
+     "group": "ax2",
+     "item": "bridge",
+     "where": "SIDE-kernel",
+     "rev": "v1.8",
+     "path": "Bridge/ConservationBridge.lean",
+     "line": 41,
+     "anchor": "(h_cons : ConservationHypothesis) : StructuralExhaustiveness := by",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": "    (h_cons : ConservationHypothesis) : StructuralExhaustiveness := by"
+    },
+    {
+     "group": "ax2",
+     "item": "bridge",
+     "where": "SIDE-kernel",
+     "rev": "v1.8",
+     "path": "Bridge/ConservationBridge.lean",
+     "line": 51,
+     "anchor": "end ConservationBridge",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": "end ConservationBridge"
+    },
+    {
+     "group": "ax2",
+     "item": "monograph",
+     "where": "pp",
+     "rev": null,
+     "path": "day1/A_Place_to_Stand.md",
+     "line": 1676,
+     "anchor": "_root_.structural_exhaustiveness_proved",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": null
+    },
+    {
+     "group": "ax3",
+     "item": "rat",
+     "where": "SIDE-kernel",
+     "rev": "v1.8",
+     "path": "Kernel/ProductFormula_Rat.lean",
+     "line": 7,
+     "anchor": "namespace ProductFormula",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": "namespace ProductFormula"
+    },
+    {
+     "group": "ax3",
+     "item": "rat",
+     "where": "SIDE-kernel",
+     "rev": "v1.8",
+     "path": "Kernel/ProductFormula_Rat.lean",
+     "line": 71,
+     "anchor": "theorem conservation_of_spectra :",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": "theorem conservation_of_spectra :"
+    },
+    {
+     "group": "ax3",
+     "item": "rat",
+     "where": "SIDE-kernel",
+     "rev": "v1.8",
+     "path": "Kernel/ProductFormula_Rat.lean",
+     "line": 72,
+     "anchor": "∀ (s : Int), (1 : Rat) ^ s = 1 :=",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": "    ∀ (s : Int), (1 : Rat) ^ s = 1 :="
+    },
+    {
+     "group": "ax3",
+     "item": "count",
+     "where": "SIDE-kernel",
+     "rev": "v1.8",
+     "path": "Kernel/StructuralCount.lean",
+     "line": 8,
+     "anchor": "namespace techne_kernel_structural_count",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": "namespace techne_kernel_structural_count"
+    },
+    {
+     "group": "ax3",
+     "item": "count",
+     "where": "SIDE-kernel",
+     "rev": "v1.8",
+     "path": "Kernel/StructuralCount.lean",
+     "line": 157,
+     "anchor": "theorem conservation_of_spectra :",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": "theorem conservation_of_spectra :"
+    },
+    {
+     "group": "ax3",
+     "item": "count",
+     "where": "SIDE-kernel",
+     "rev": "v1.8",
+     "path": "Kernel/StructuralCount.lean",
+     "line": 158,
+     "anchor": "Stage.count Stage.interface = 0 := rfl",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": "    Stage.count Stage.interface = 0 := rfl"
+    },
+    {
+     "group": "ax3",
+     "item": "meta",
+     "where": "SIDE-kernel",
+     "rev": "v1.8",
+     "path": "MetaKernel.lean",
+     "line": 199,
+     "anchor": "namespace SpectralSilence",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": "namespace SpectralSilence"
+    },
+    {
+     "group": "ax3",
+     "item": "meta",
+     "where": "SIDE-kernel",
+     "rev": "v1.8",
+     "path": "MetaKernel.lean",
+     "line": 264,
+     "anchor": "theorem conservation_of_spectra :",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": "theorem conservation_of_spectra :"
+    },
+    {
+     "group": "ax3",
+     "item": "meta",
+     "where": "SIDE-kernel",
+     "rev": "v1.8",
+     "path": "MetaKernel.lean",
+     "line": 265,
+     "anchor": "product_formula.essential = true ∧",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": "    product_formula.essential = true ∧"
+    },
+    {
+     "group": "ax3",
+     "item": "meta",
+     "where": "SIDE-kernel",
+     "rev": "v1.8",
+     "path": "MetaKernel.lean",
+     "line": 301,
+     "anchor": "end SpectralSilence",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": "end SpectralSilence"
+    },
+    {
+     "group": "ax3",
+     "item": "monograph",
+     "where": "pp",
+     "rev": null,
+     "path": "day1/A_Place_to_Stand.md",
+     "line": 108,
+     "anchor": "conservation_of_spectra",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": null
+    },
+    {
+     "group": "ax3",
+     "item": "monograph",
+     "where": "pp",
+     "rev": null,
+     "path": "day1/A_Place_to_Stand.md",
+     "line": 804,
+     "anchor": "conservation_of_spectra",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": null
+    },
+    {
+     "group": "ax3",
+     "item": "monograph",
+     "where": "pp",
+     "rev": null,
+     "path": "day1/A_Place_to_Stand.md",
+     "line": 1586,
+     "anchor": "conservation_of_spectra",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": null
+    },
+    {
+     "group": "au",
+     "item": "entry",
+     "where": "relay",
+     "rev": null,
+     "path": "data/b773_entries.txt",
+     "line": 97,
+     "anchor": "(au) A READ AT THIS ACT, in [G8], as read (4) of entry (ax) words it",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": null
+    },
+    {
+     "group": "ao",
+     "item": "entry",
+     "where": "relay",
+     "rev": null,
+     "path": "data/b773_entries.txt",
+     "line": 85,
+     "anchor": "A READ AT THIS ACT, in [G8], with no build: whether Mathlib at SIDE-kernel's pin holds the product formula for number fields (Mathlib/NumberTheory/NumberField/ProductFormula.lean)",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": null
+    },
+    {
+     "group": "ap",
+     "item": "entry",
+     "where": "relay",
+     "rev": null,
+     "path": "data/b773_entries.txt",
+     "line": 87,
+     "anchor": "(ap) THREE NAMES CONFIRMED AT THEIR TAGS, a read at this act, in [G8]",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": null
+    },
+    {
+     "group": "ap",
+     "item": "chi",
+     "where": "SIDE-explicit-formula",
+     "rev": "v0.46",
+     "path": "SIDEExplicitFormula/Chi/CriterionConverse.lean",
+     "line": 270,
+     "anchor": "theorem h2_sign_chi_iff_grh_chi (χ : DirichletCharacter ℂ N) (hχ : χ.IsPrimitive) (h1 : χ ≠ 1) :",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": "theorem h2_sign_chi_iff_grh_chi (χ : DirichletCharacter ℂ N) (hχ : χ.IsPrimitive) (h1 : χ ≠ 1) :"
+    },
+    {
+     "group": "ap",
+     "item": "chi",
+     "where": "SIDE-explicit-formula",
+     "rev": "v0.46",
+     "path": "SIDEExplicitFormula/OnePageStatement.lean",
+     "line": 69,
+     "anchor": "theorem h2_sign_chi_iff_grh_chi {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (hχ : χ.IsPrimitive) (h1 : χ ≠ 1) :",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": "theorem h2_sign_chi_iff_grh_chi {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (hχ : χ.IsPrimitive) (h1 : χ ≠ 1) :"
+    },
+    {
+     "group": "ap",
+     "item": "lam",
+     "where": "SIDE-li-map",
+     "rev": "v0.1.1",
+     "path": "LiLinearMap.lean",
+     "line": 55,
+     "anchor": "theorem lam_add (η η' : Nat → Int) (n : Nat) :",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": "theorem lam_add (η η' : Nat → Int) (n : Nat) :"
+    },
+    {
+     "group": "ap",
+     "item": "keiper",
+     "where": "SIDE-explicit-formula",
+     "rev": "v0.46",
+     "path": "SIDEExplicitFormula/KeiperFinite.lean",
+     "line": 33,
+     "anchor": "theorem liCoeff_succ_eq_keiperSum (n : ℕ) : LiWeil.LiCoeff (n + 1) = (keiperSum n).re := by",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": "theorem liCoeff_succ_eq_keiperSum (n : ℕ) : LiWeil.LiCoeff (n + 1) = (keiperSum n).re := by"
+    },
+    {
+     "group": "lw",
+     "item": "entry",
+     "where": "relay",
+     "rev": null,
+     "path": "data/b773_entries.txt",
+     "line": 53,
+     "anchor": "TAKEN AT THIS ACT, in [G8], as a reading, with no build and no run: ControlFailureA and ControlFailureB, as the branch push-b763-arith of SIDE-explicit-formula declares them",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": null
+    },
+    {
+     "group": "lw",
+     "item": "order",
+     "where": "pp",
+     "rev": null,
+     "path": "OPEN_TRAILS.md",
+     "line": 3548,
+     "anchor": "W-ORD-LI-WEIL-BRIDGE",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": null
+    },
+    {
+     "group": "lw",
+     "item": "order",
+     "where": "pp",
+     "rev": null,
+     "path": "OPEN_TRAILS.md",
+     "line": 19069,
+     "anchor": "ControlFailureB and ControlFailureA are read side by side with the kernel's declarations that relate the Li coefficients to the form",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": null
+    },
+    {
+     "group": "lw",
+     "item": "B",
+     "where": "SIDE-explicit-formula",
+     "rev": "push-b763-arith",
+     "path": "SIDEExplicitFormula/ControlFailureStatement.lean",
+     "line": 66,
+     "anchor": "def ControlFailureB : Prop :=",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": "def ControlFailureB : Prop :="
+    },
+    {
+     "group": "lw",
+     "item": "B",
+     "where": "SIDE-explicit-formula",
+     "rev": "push-b763-arith",
+     "path": "SIDEExplicitFormula/ControlFailureStatement.lean",
+     "line": 67,
+     "anchor": "classK witnessK ∧ (∀ u : ℝ, witnessWidth < |u| → witnessK u = 0) ∧",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": "  classK witnessK ∧ (∀ u : ℝ, witnessWidth < |u| → witnessK u = 0) ∧"
+    },
+    {
+     "group": "lw",
+     "item": "B",
+     "where": "SIDE-explicit-formula",
+     "rev": "push-b763-arith",
+     "path": "SIDEExplicitFormula/ControlFailureStatement.lean",
+     "line": 68,
+     "anchor": "(poleTerm witnessK - Schema.primeTermQ Schema.ZQ.cQ witnessK + Schema.archTermQ witnessK).re < 0",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": "    (poleTerm witnessK - Schema.primeTermQ Schema.ZQ.cQ witnessK + Schema.archTermQ witnessK).re < 0"
+    },
+    {
+     "group": "lw",
+     "item": "A",
+     "where": "SIDE-explicit-formula",
+     "rev": "push-b763-arith",
+     "path": "SIDEExplicitFormula/ControlFailureStatement.lean",
+     "line": 71,
+     "anchor": "def ControlFailureA (n : ℕ) : Prop :=",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": "def ControlFailureA (n : ℕ) : Prop :="
+    },
+    {
+     "group": "lw",
+     "item": "A",
+     "where": "SIDE-explicit-formula",
+     "rev": "push-b763-arith",
+     "path": "SIDEExplicitFormula/ControlFailureStatement.lean",
+     "line": 72,
+     "anchor": "Schema.Wide.liCoeff Schema.ZQ.zqZeroConfig n < 0",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": "  Schema.Wide.liCoeff Schema.ZQ.zqZeroConfig n < 0"
+    },
+    {
+     "group": "lw",
+     "item": "main",
+     "where": "SIDE-explicit-formula",
+     "rev": "main",
+     "path": "SIDEExplicitFormula/ControlFailureExists.lean",
+     "line": 23,
+     "anchor": "def ControlFailureExists : Prop :=",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": "def ControlFailureExists : Prop :="
+    },
+    {
+     "group": "lw",
+     "item": "main",
+     "where": "SIDE-explicit-formula",
+     "rev": "main",
+     "path": "SIDEExplicitFormula/Window/ArithNeg.lean",
+     "line": 31,
+     "anchor": "theorem controlFailureExists : B321.ControlFailureExists :=",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": "theorem controlFailureExists : B321.ControlFailureExists :="
+    },
+    {
+     "group": "lw",
+     "item": "navigator",
+     "where": "SIDE-explicit-formula",
+     "rev": "main",
+     "path": "SIDEExplicitFormula/Schema/LiCfg.lean",
+     "line": 32,
+     "anchor": "theorem liCoeff_eq_liCoeffCfg (n : ℕ) : LiWeil.LiCoeff n = liCoeffCfg zetaZeroConfig n := rfl",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": "theorem liCoeff_eq_liCoeffCfg (n : ℕ) : LiWeil.LiCoeff n = liCoeffCfg zetaZeroConfig n := rfl"
+    },
+    {
+     "group": "lw",
+     "item": "navigator",
+     "where": "SIDE-explicit-formula",
+     "rev": "main",
+     "path": "SIDEExplicitFormula/Schema/Wide/StripFree.lean",
+     "line": 312,
+     "anchor": "theorem c2_liCoeff_one_neg : liCoeff c2Config 1 < 0 := by",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": "theorem c2_liCoeff_one_neg : liCoeff c2Config 1 < 0 := by"
+    },
+    {
+     "group": "b5",
+     "item": "entry",
+     "where": "relay",
+     "rev": null,
+     "path": "data/b773_entries.txt",
+     "line": 61,
+     "anchor": "W-ORD-B518-FLOAT (:15168; :18859), in [G8]: a read of the cause of b518's float figure in that act's tool and banks, with no run.",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": null
+    },
+    {
+     "group": "b5",
+     "item": "order",
+     "where": "pp",
+     "rev": null,
+     "path": "OPEN_TRAILS.md",
+     "line": 15168,
+     "anchor": "its cause (the float archimedean term, the float zero list) to be read at the reading act",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": null
+    },
+    {
+     "group": "b5",
+     "item": "order",
+     "where": "pp",
+     "rev": null,
+     "path": "OPEN_TRAILS.md",
+     "line": 18859,
+     "anchor": "its trigger met: the act after b763's build reads the cause of the float figure",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": null
+    },
+    {
+     "group": "b5",
+     "item": "tool",
+     "where": "relay",
+     "rev": null,
+     "path": "tools/b518_window.py",
+     "line": 97,
+     "anchor": "A = F.arch(Hb, F.U_BASE, F.KER[kz + '_base'])",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": null
+    },
+    {
+     "group": "b5",
+     "item": "tool",
+     "where": "relay",
+     "rev": null,
+     "path": "tools/b518_window.py",
+     "line": 112,
+     "anchor": "G = F.GQ",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": null
+    },
+    {
+     "group": "b5",
+     "item": "tool",
+     "where": "relay",
+     "rev": null,
+     "path": "tools/b518_window.py",
+     "line": 113,
+     "anchor": "zt = 2.0 * W.khat(G).real",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": null
+    },
+    {
+     "group": "b5",
+     "item": "tool",
+     "where": "relay",
+     "rev": null,
+     "path": "tools/b518_window.py",
+     "line": 127,
+     "anchor": "Z = Zon + float(np.sum(offterms))",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": null
+    },
+    {
+     "group": "b5",
+     "item": "tool",
+     "where": "relay",
+     "rev": null,
+     "path": "tools/b518_window.py",
+     "line": 128,
+     "anchor": "r = Z - (P - PR + A)",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": null
+    },
+    {
+     "group": "b5",
+     "item": "cell",
+     "where": "relay",
+     "rev": null,
+     "path": "data/b518_cells.jsonl",
+     "line": 119,
+     "anchor": "\"a\": 14.106735979665885",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": null
+    },
+    {
+     "group": "b5",
+     "item": "cell",
+     "where": "relay",
+     "rev": null,
+     "path": "data/b518_cells.jsonl",
+     "line": 119,
+     "anchor": "\"Z\": 681.322615776695",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": null
+    },
+    {
+     "group": "b5",
+     "item": "cell",
+     "where": "relay",
+     "rev": null,
+     "path": "data/b518_cells.jsonl",
+     "line": 119,
+     "anchor": "\"r\": 6.821210263296962e-13, \"B\": 5.336591575378133e-08",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": null
+    },
+    {
+     "group": "b5",
+     "item": "report",
+     "where": "relay",
+     "rev": null,
+     "path": "data/b518_report.txt",
+     "line": 125,
+     "anchor": "14.106736  +6.813226e+02",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": null
+    },
+    {
+     "group": "b5",
+     "item": "b694",
+     "where": "relay",
+     "rev": null,
+     "path": "tools/b694_witness_terms.py",
+     "line": 52,
+     "anchor": "B518_A = '14.106736'",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": null
+    },
+    {
+     "group": "b5",
+     "item": "b694",
+     "where": "relay",
+     "rev": null,
+     "path": "tools/b694_witness_terms.py",
+     "line": 535,
+     "anchor": "B518_G0 = '16.290216'",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": null
+    },
+    {
+     "group": "b5",
+     "item": "b694",
+     "where": "relay",
+     "rev": null,
+     "path": "data/b694_witness_controls.txt",
+     "line": 24,
+     "anchor": "S 681.32261344334 +- 3.64e-17",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": null
+    },
+    {
+     "group": "b5",
+     "item": "b694",
+     "where": "relay",
+     "rev": null,
+     "path": "data/b694_witness_controls.txt",
+     "line": 25,
+     "anchor": "Z - b518`s Z -2.333e-6 +- 1.02e-24",
+     "verdict": "AGREES",
+     "how": "exactly",
+     "line_text": null
+    }
+   ],
+   "refs": [
+    [
+     "SIDE-kernel",
+     "v1.8",
+     "70aba3cd",
+     "70aba3cd"
+    ],
+    [
+     "SIDE-explicit-formula",
+     "v0.46",
+     "ffefddc6",
+     "ffefddc6"
+    ],
+    [
+     "SIDE-explicit-formula",
+     "main",
+     "ffefddc6",
+     "ffefddc6"
+    ],
+    [
+     "SIDE-explicit-formula",
+     "push-b763-arith",
+     "ec14e9d9",
+     "ec14e9d9"
+    ],
+    [
+     "SIDE-lv-conservation",
+     "v0.14.0",
+     "cb0aea56",
+     "cb0aea56"
+    ],
+    [
+     "SIDE-lv-conservation",
+     "v0.13.0",
+     "8e3bc76c",
+     "8e3bc76c"
+    ],
+    [
+     "SIDE-lv-conservation",
+     "main",
+     "305a87c9",
+     "305a87c9"
+    ],
+    [
+     "SIDE-lv-conservation",
+     "port-b707",
+     "cb0aea56",
+     "cb0aea56"
+    ],
+    [
+     "SIDE-li-map",
+     "v0.1.1",
+     "9e02bc00",
+     "9e02bc00"
+    ],
+    [
+     "SIDE-li-map",
+     "main",
+     "9e02bc00",
+     "9e02bc00"
+    ]
+   ],
+   "ax2": [
+    [
+     "Bridge/ConservationBridge.lean",
+     40,
+     "ConservationBridge.structural_exhaustiveness_proved"
+    ],
+    [
+     "Bridge/TheBridgeComplete.lean",
+     249,
+     "_root_.structural_exhaustiveness_proved"
+    ]
+   ],
+   "ax3": [
+    [
+     "Kernel/ProductFormula_Rat.lean",
+     71,
+     "ProductFormula.conservation_of_spectra"
+    ],
+    [
+     "Kernel/StructuralCount.lean",
+     157,
+     "techne_kernel_structural_count.conservation_of_spectra"
+    ],
+    [
+     "MetaKernel.lean",
+     264,
+     "SpectralSilence.conservation_of_spectra"
+    ]
+   ],
+   "ax4": {
+    "tag": 15,
+    "main": 30,
+    "main_only": [
+     "AxiomCheck_pairing.lean",
+     "CircuitClosure.lean",
+     "SIDELvConservation/AxiomCheck_D2.lean",
+     "SIDELvConservation/AxiomCheck_LeadLaw.lean",
+     "SIDELvConservation/AxiomCheck_v0_10_0.lean",
+     "SIDELvConservation/CompositionBarrier.lean",
+     "SIDELvConservation/FieldLayer.lean",
+     "SIDELvConservation/Genus5.lean",
+     "SIDELvConservation/Genus5Confinement.lean",
+     "SIDELvConservation/LeadLaw.lean",
+     "SIDELvConservation/QWantedPoster.lean",
+     "SIDELvConservation/SaltCheck_LeadLaw.lean",
+     "SIDELvConservation/TwoSidesIdentity.lean",
+     "SIDELvConservation/ZeroActingPairing.lean",
+     "SIDELvConservation/ZeroActingPartial.lean"
+    ],
+    "tag_only": [],
+    "newest_on_main": "v0.13.0"
+   },
+   "ao": {
+    "pin": "e960b84129b3caf423ecf0ea7409a8758a47012c",
+    "held": true,
+    "present": true,
+    "theorem": 98
+   },
+   "ap": [
+    {
+     "name": "h2_sign_chi_iff_grh_chi",
+     "kernel": "SIDE-explicit-formula",
+     "tag": "v0.46",
+     "commit": "ffefddc6",
+     "file": "SIDEExplicitFormula/Chi/CriterionConverse.lean",
+     "line": 270,
+     "full": "SIDEExplicitFormula.GRHWeil.h2_sign_chi_iff_grh_chi",
+     "text": "theorem h2_sign_chi_iff_grh_chi (χ : DirichletCharacter ℂ N) (hχ : χ.IsPrimitive) (h1 : χ ≠ 1) :"
+    },
+    {
+     "name": "h2_sign_chi_iff_grh_chi",
+     "kernel": "SIDE-explicit-formula",
+     "tag": "v0.46",
+     "commit": "ffefddc6",
+     "file": "SIDEExplicitFormula/OnePageStatement.lean",
+     "line": 69,
+     "full": "SIDEExplicitFormula.OnePage.h2_sign_chi_iff_grh_chi",
+     "text": "theorem h2_sign_chi_iff_grh_chi {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (hχ : χ.IsPrimitive) (h1 : χ ≠ 1) :"
+    },
+    {
+     "name": "lam_add",
+     "kernel": "SIDE-li-map",
+     "tag": "v0.1.1",
+     "commit": "9e02bc00",
+     "file": "LiLinearMap.lean",
+     "line": 55,
+     "full": "LiLinearMap.lam_add",
+     "text": "theorem lam_add (η η' : Nat → Int) (n : Nat) :"
+    },
+    {
+     "name": "liCoeff_succ_eq_keiperSum",
+     "kernel": "SIDE-explicit-formula",
+     "tag": "v0.46",
+     "commit": "ffefddc6",
+     "file": "SIDEExplicitFormula/KeiperFinite.lean",
+     "line": 33,
+     "full": "SIDEExplicitFormula.Keiper.liCoeff_succ_eq_keiperSum",
+     "text": "theorem liCoeff_succ_eq_keiperSum (n : ℕ) : LiWeil.LiCoeff (n + 1) = (keiperSum n).re := by"
+    }
+   ],
+   "lw": {
+    "s1": [
+     {
+      "file": "SIDEExplicitFormula/LiWeil.lean",
+      "line": 372,
+      "kind": "theorem",
+      "name": "SIDEExplicitFormula.LiWeil.li_identity_of_exchange",
+      "statement": "theorem li_identity_of_exchange (n : ℕ) (hX : LiLimitExchange n) (c : ℕ → ℝ) (fs : ∀ m, ContDiffBump (c m)) (hc : ∀ m, c m + (fs m).rOut ≤ 0) (h1 : ∀ u : ℝ, u < 0 → Filter.Tendsto (fun m => (fs m) u) Filter.atTop (nhds 1)) : Filter.Tendsto (fun m => EF.literatureRHS (truncMember n (fs m))) Filter.atTop (nhds (LiCoeff n : ℂ))"
+     },
+     {
+      "file": "SIDEExplicitFormula/LiWeilSym.lean",
+      "line": 1218,
+      "kind": "theorem",
+      "name": "SIDEExplicitFormula.LiWeil.li_identity_sym",
+      "statement": "theorem li_identity_sym (n : ℕ) : Tendsto (fun δ => EF.literatureRHS (symMember n δ)) (𝓝[>] 0) (𝓝 (LiCoeff n : ℂ))"
+     },
+     {
+      "file": "SIDEExplicitFormula/RegisterBridge.lean",
+      "line": 34,
+      "kind": "theorem",
+      "name": "SIDEExplicitFormula.RegisterBridge.h2_sign_iff_register4_positivity_liCoeff",
+      "statement": "theorem h2_sign_iff_register4_positivity_liCoeff : h2_sign ↔ Register4_positivity LiCoeff"
+     }
+    ],
+    "s2": [
+     {
+      "file": "SIDEExplicitFormula/OnePageStatement.lean",
+      "line": 120,
+      "kind": "theorem",
+      "name": "SIDEExplicitFormula.OnePage.zq_li_nonneg_fails",
+      "statement": "theorem zq_li_nonneg_fails : ¬ (∀ n : ℕ, 0 ≤ Schema.Wide.liCoeff Schema.ZQ.zqZeroConfig n)"
+     },
+     {
+      "file": "SIDEExplicitFormula/Schema/ZQ/EF/Main.lean",
+      "line": 205,
+      "kind": "theorem",
+      "name": "SIDEExplicitFormula.Schema.ZQ.EF.zq_li_nonneg_imp_online_instance",
+      "statement": "theorem zq_li_nonneg_imp_online_instance : (∀ n : ℕ, 0 ≤ Wide.liCoeff zqZeroConfig n) → ∀ ρ ∈ zqZeroConfig.carrier, ρ.re = 1 / 2"
+     },
+     {
+      "file": "SIDEExplicitFormula/Schema/ZQ/OffZero/Frame.lean",
+      "line": 92,
+      "kind": "theorem",
+      "name": "SIDEExplicitFormula.Schema.ZQ.OffZero.lamF_li_not_nonneg",
+      "statement": "theorem lamF_li_not_nonneg (c : ℂ) (hc : c ∈ boxA) (m : ℝ) (hcm : ‖lamF c‖ < m) (hfr : ∀ z ∈ frontier boxA, m ≤ ‖lamF z‖) : ¬ ∀ n : ℕ, 0 ≤ Wide.liCoeff zqZeroConfig n"
+     },
+     {
+      "file": "SIDEExplicitFormula/Schema/ZQ/OffZero/Main.lean",
+      "line": 31,
+      "kind": "theorem",
+      "name": "SIDEExplicitFormula.Schema.ZQ.OffZero.zq_li_not_nonneg_of_box",
+      "statement": "theorem zq_li_not_nonneg_of_box (c : ℂ) (hc : c ∈ boxA) (m : ℝ) (hcm : ‖zqFn c‖ < m) (hfr : ∀ z ∈ frontier boxA, m ≤ ‖zqFn z‖) : ¬ ∀ n : ℕ, 0 ≤ Wide.liCoeff zqZeroConfig n"
+     },
+     {
+      "file": "SIDEExplicitFormula/Schema/ZQ/OffZero/SP4.lean",
+      "line": 36,
+      "kind": "theorem",
+      "name": "SIDEExplicitFormula.Schema.ZQ.OffZero.zq_li_nonneg_fails",
+      "statement": "theorem zq_li_nonneg_fails : ¬ (∀ n : ℕ, 0 ≤ Wide.liCoeff zqZeroConfig n)"
+     }
+    ],
+    "s3": [],
+    "s4": [],
+    "relation": false
+   },
+   "b5": {
+    "predicted": -2.3332960597167343e-06,
+    "offset": -2.333354306077843e-06,
+    "step": 2.0334115116384056e-08,
+    "c2_seconds": 1
+   },
+   "controls": [
+    [
+     "the entries at their amended bytes (sha256 d55b0c906c4339f2), LF",
+     true
+    ],
+    [
+     "the papers` HEAD 98ffc342, [G7]`s commit 98ffc342 the last of the worklist`s PP_CHAIN (98ffc342) (N3: [G7] committed before [G8])",
+     true
+    ],
+    [
+     "each ref named peels to the commit read before the tool (10 of 10)",
+     true
+    ],
+    [
+     "each clone`s refs EQUAL before and after the reads (nothing fetched, nothing moved)",
+     true
+    ],
+    [
+     "the named lines read 78, AGREE 78 (by group: ax1 AGREE, ax2 AGREE, ax3 AGREE, au AGREE, ao AGREE, ap AGREE, lw AGREE, b5 AGREE)",
+     true
+    ],
+    [
+     "(ax)[2]: two declarations of the short name, the root namespace`s and ConservationBridge`s (['ConservationBridge.structural_exhaustiveness_proved', '_root_.structural_exhaustiveness_proved'])",
+     true
+    ],
+    [
+     "(ax)[3]: three declarations of the short name in three namespaces (['ProductFormula.conservation_of_spectra', 'techne_kernel_structural_count.conservation_of_spectra', 'SpectralSilence.conservation_of_spectra'])",
+     true
+    ],
+    [
+     "(ax)[4]: v0.14.0 not on main and held by port-b707, v0.13.0 the newest tag on main, 15 files against 30, the two files named at main alone, none at the tag alone",
+     true
+    ],
+    [
+     "(ao): the pin held in the store, the file present, NumberField.prod_abs_eq_one found",
+     true
+    ],
+    [
+     "(ap): each of the three names at its tag (4 declarations; h2_sign_chi_iff_grh_chi, lam_add, liCoeff_succ_eq_keiperSum)",
+     true
+    ],
+    [
+     "W-ORD-LI-WEIL-BRIDGE: A and B on the branch, neither on main by name (0); the planted declarations as wanted; [1] 3, none the control`s; [2] 5, none naming a form; [3] 0 ; [4] 0",
+     true
+    ],
+    [
+     "W-ORD-B518-FLOAT: the estimate within 1e-9 of the offset (5.8e-11), b518`s r beneath its B at the cell, the cells 119, the c2 unit`s seconds read (1)",
+     true
+    ],
+    [
+     "each appended line names its own order and no other ([['W-ORD-LI-WEIL-BRIDGE'], ['W-ORD-B518-FLOAT']])",
+     true
+    ],
+    [
+     "the order [G3] left out named in no appended line or bank (0)",
+     true
+    ],
+    [
+     "each appended line entered one time, absent at HEAD",
+     true
+    ],
+    [
+     "no field left in the appended lines (none)",
+     true
+    ],
+    [
+     "each appended line`s backticks paired (lines odd: none)",
+     true
+    ],
+    [
+     "OPEN_TRAILS` bytes at HEAD a prefix of the new bytes (no line moves); OPEN_TRAILS in the worklist`s PP_EDITED (N5)",
+     true
+    ],
+    [
+     "the orders by tools/standing/orders.py`s rule: at HEAD 239, OPEN 75 ; after the write 239, OPEN 75 ; moved 0 (none) ; W-ORD-LI-WEIL-BRIDGE and W-ORD-B518-FLOAT OPEN",
+     true
+    ],
+    [
+     "the author`s identifiers, the account and a host`s address in the lines and the banks: 0 (5 read, never printed)",
+     true
+    ],
+    [
+     "the card`s screens over the lines and the banks: 0 ; the [Q] word READ",
+     true
+    ]
+   ]
   }
  }
 }

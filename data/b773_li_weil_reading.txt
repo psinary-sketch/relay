@@ -1,0 +1,46 @@
+b773 -- (R383)(5) [G8], ENTRY (y)[2]: THE READING OF W-ORD-LI-WEIL-BRIDGE, WITH NO BUILD AND NO RUN (2026-11-30T17:49:22Z; SIDE-explicit-formula`s main ffefddc6, its branch push-b763-arith ec14e9d9; the papers` HEAD 98ffc342)
+
+### the entry`s words: "ControlFailureA and ControlFailureB, as the branch push-b763-arith of SIDE-explicit-formula declares them, are read beside the statements of main that name both a Li coefficient and the form, which the seat lists by a search of main. THE SENTENCE FOR EACH OUTCOME: a relation found is stated in data/b773_li_weil_reading.txt with each name at its file and line, and the order is entered DISCHARGED; where none is found the bank reads 'no statement of main relates them' with the search it ran, and the order stands with that line." (relay data/b773_entries.txt :53, entry (y)[2])
+
+## THE LINES READ
+  [entry] relay | data/b773_entries.txt :53 | "TAKEN AT THIS ACT, in [G8], as a reading, with no build and no run: ControlFailureA and ControlFailureB, as the branch push-b763-arith of SIDE-explicit-formula declares them" | AGREES, exactly
+  [order] pp | OPEN_TRAILS.md :3548 | "W-ORD-LI-WEIL-BRIDGE" | AGREES, exactly
+  [order] pp | OPEN_TRAILS.md :19069 | "ControlFailureB and ControlFailureA are read side by side with the kernel's declarations that relate the Li coefficients to the form" | AGREES, exactly
+  [B] SIDE-explicit-formula at push-b763-arith | SIDEExplicitFormula/ControlFailureStatement.lean :66 | "def ControlFailureB : Prop :=" | AGREES, exactly
+     THE LINE AS IT STANDS: def ControlFailureB : Prop :=
+  [B] SIDE-explicit-formula at push-b763-arith | SIDEExplicitFormula/ControlFailureStatement.lean :67 | "classK witnessK ∧ (∀ u : ℝ, witnessWidth < |u| → witnessK u = 0) ∧" | AGREES, exactly
+     THE LINE AS IT STANDS: classK witnessK ∧ (∀ u : ℝ, witnessWidth < |u| → witnessK u = 0) ∧
+  [B] SIDE-explicit-formula at push-b763-arith | SIDEExplicitFormula/ControlFailureStatement.lean :68 | "(poleTerm witnessK - Schema.primeTermQ Schema.ZQ.cQ witnessK + Schema.archTermQ witnessK).re < 0" | AGREES, exactly
+     THE LINE AS IT STANDS: (poleTerm witnessK - Schema.primeTermQ Schema.ZQ.cQ witnessK + Schema.archTermQ witnessK).re < 0
+  [A] SIDE-explicit-formula at push-b763-arith | SIDEExplicitFormula/ControlFailureStatement.lean :71 | "def ControlFailureA (n : ℕ) : Prop :=" | AGREES, exactly
+     THE LINE AS IT STANDS: def ControlFailureA (n : ℕ) : Prop :=
+  [A] SIDE-explicit-formula at push-b763-arith | SIDEExplicitFormula/ControlFailureStatement.lean :72 | "Schema.Wide.liCoeff Schema.ZQ.zqZeroConfig n < 0" | AGREES, exactly
+     THE LINE AS IT STANDS: Schema.Wide.liCoeff Schema.ZQ.zqZeroConfig n < 0
+  [main] SIDE-explicit-formula at main | SIDEExplicitFormula/ControlFailureExists.lean :23 | "def ControlFailureExists : Prop :=" | AGREES, exactly
+     THE LINE AS IT STANDS: def ControlFailureExists : Prop :=
+  [main] SIDE-explicit-formula at main | SIDEExplicitFormula/Window/ArithNeg.lean :31 | "theorem controlFailureExists : B321.ControlFailureExists :=" | AGREES, exactly
+     THE LINE AS IT STANDS: theorem controlFailureExists : B321.ControlFailureExists :=
+  [navigator] SIDE-explicit-formula at main | SIDEExplicitFormula/Schema/LiCfg.lean :32 | "theorem liCoeff_eq_liCoeffCfg (n : ℕ) : LiWeil.LiCoeff n = liCoeffCfg zetaZeroConfig n := rfl" | AGREES, exactly
+     THE LINE AS IT STANDS: theorem liCoeff_eq_liCoeffCfg (n : ℕ) : LiWeil.LiCoeff n = liCoeffCfg zetaZeroConfig n := rfl
+  [navigator] SIDE-explicit-formula at main | SIDEExplicitFormula/Schema/Wide/StripFree.lean :312 | "theorem c2_liCoeff_one_neg : liCoeff c2Config 1 < 0 := by" | AGREES, exactly
+     THE LINE AS IT STANDS: theorem c2_liCoeff_one_neg : liCoeff c2Config 1 < 0 := by
+  ControlFailureA or ControlFailureB named on main (git grep, the Lean files): 0
+
+## THE SEARCH OF main (each declaration`s statement from its keyword to its first := or where, comments dropped)
+  [1] a Li coefficient (liCoeff, LiCoeff) and the form (Weil but not the namespace LiWeil., weilTest, weilForm, poleTerm, primeTerm, archTerm, h2_sign, literatureRHS, arithSide): files 33, declarations read 373, matching 3:
+    SIDEExplicitFormula/LiWeil.lean :372 | theorem SIDEExplicitFormula.LiWeil.li_identity_of_exchange | theorem li_identity_of_exchange (n : ℕ) (hX : LiLimitExchange n) (c : ℕ → ℝ) (fs : ∀ m, ContDiffBump (c m)) (hc : ∀ m, c m + (fs m).rOut ≤ 0) (h1 : ∀ u : ℝ, u < 0 → Filter.Tendsto (fun m => (fs m) u) Filter.atTop (nhds 1)) : Filter.Tendsto (fun m => EF.literatureRHS (truncMember n (fs m))) Filter.atTop (nhds (LiCoeff n : ℂ))
+    SIDEExplicitFormula/LiWeilSym.lean :1218 | theorem SIDEExplicitFormula.LiWeil.li_identity_sym | theorem li_identity_sym (n : ℕ) : Tendsto (fun δ => EF.literatureRHS (symMember n δ)) (𝓝[>] 0) (𝓝 (LiCoeff n : ℂ))
+    SIDEExplicitFormula/RegisterBridge.lean :34 | theorem SIDEExplicitFormula.RegisterBridge.h2_sign_iff_register4_positivity_liCoeff | theorem h2_sign_iff_register4_positivity_liCoeff : h2_sign ↔ Register4_positivity LiCoeff
+  [2] the control`s Li coefficient (a Li coefficient of zqZeroConfig): files 15, declarations read 161, matching 5, of them naming the form or the control`s form 0:
+    SIDEExplicitFormula/OnePageStatement.lean :120 | theorem SIDEExplicitFormula.OnePage.zq_li_nonneg_fails | theorem zq_li_nonneg_fails : ¬ (∀ n : ℕ, 0 ≤ Schema.Wide.liCoeff Schema.ZQ.zqZeroConfig n)
+    SIDEExplicitFormula/Schema/ZQ/EF/Main.lean :205 | theorem SIDEExplicitFormula.Schema.ZQ.EF.zq_li_nonneg_imp_online_instance | theorem zq_li_nonneg_imp_online_instance : (∀ n : ℕ, 0 ≤ Wide.liCoeff zqZeroConfig n) → ∀ ρ ∈ zqZeroConfig.carrier, ρ.re = 1 / 2
+    SIDEExplicitFormula/Schema/ZQ/OffZero/Frame.lean :92 | theorem SIDEExplicitFormula.Schema.ZQ.OffZero.lamF_li_not_nonneg | theorem lamF_li_not_nonneg (c : ℂ) (hc : c ∈ boxA) (m : ℝ) (hcm : ‖lamF c‖ < m) (hfr : ∀ z ∈ frontier boxA, m ≤ ‖lamF z‖) : ¬ ∀ n : ℕ, 0 ≤ Wide.liCoeff zqZeroConfig n
+    SIDEExplicitFormula/Schema/ZQ/OffZero/Main.lean :31 | theorem SIDEExplicitFormula.Schema.ZQ.OffZero.zq_li_not_nonneg_of_box | theorem zq_li_not_nonneg_of_box (c : ℂ) (hc : c ∈ boxA) (m : ℝ) (hcm : ‖zqFn c‖ < m) (hfr : ∀ z ∈ frontier boxA, m ≤ ‖zqFn z‖) : ¬ ∀ n : ℕ, 0 ≤ Wide.liCoeff zqZeroConfig n
+    SIDEExplicitFormula/Schema/ZQ/OffZero/SP4.lean :36 | theorem SIDEExplicitFormula.Schema.ZQ.OffZero.zq_li_nonneg_fails | theorem zq_li_nonneg_fails : ¬ (∀ n : ℕ, 0 ≤ Wide.liCoeff zqZeroConfig n)
+  [3] the control`s Li coefficient and the form: files 15, declarations read 161, matching 0
+  [4] the control`s form (primeTermQ, archTermQ, cQ, witnessK) and a Li coefficient: files 20, declarations read 301, matching 0
+  THE MATCHER`S PLANTED DECLARATIONS: one naming the control`s Li coefficient and the control`s form, found by [1], [3] and [4] (['P.planted_rel'], ['P.planted_rel'], ['P.planted_rel']); one naming LiWeil.LiCoeff alone, found by none; a block comment naming both, read by none: AS WANTED
+
+## THE READING, the seat`s: the 3 statements of [1] relate zeta`s Li coefficients to zeta`s own form; none names the control`s configuration or the control`s form. The 5 of [2] concern the control`s Li coefficients alone (that their nonnegativity fails, or that it would place each zero of the configuration on the line) and name no form. main holds the existential form of B (ControlFailureExists, proved as controlFailureExists at Window/ArithNeg.lean :31); B at its named window and A stand on the branch alone. The navigator`s two lines (Schema/LiCfg.lean :32, Schema/Wide/StripFree.lean :312) read as named: two schemas, a configuration`s coefficient each.
+
+### ### **W-ORD-LI-WEIL-BRIDGE: NO STATEMENT OF MAIN RELATES THEM ; THE SEARCH [1] 3, NONE THE CONTROL`S ; [2] 5, NONE NAMING A FORM ; [3] 0 ; [4] 0 ; THE ORDER STANDS WITH ITS LINE.**

@@ -1,0 +1,197 @@
+b773 -- (R383)(5) [G8]: THE READS WITH NO BUILD, NO DISPATCH AND NO PRINT, EACH FROM A KERNEL`S CLONE AT THE TAG OR BRANCH NAMED, ITS LINES BANKED: ENTRY (ax) [1] TO [4], ENTRIES (ao), (ap) AND (au), AND THE READ OF W-ORD-B518-FLOAT OF ENTRY (ac) (2026-11-30T17:49:22Z; the papers` HEAD 98ffc342)
+
+### each kernel read in its local clone by git show, git grep, git ls-tree and git merge-base, no fetch; the refs of each clone read before and after the reads, EQUAL True; no lean process, no build, no print of axioms. Rows: [item] kernel at ref | file :line | "the anchor" | verdict, how; the line as it stands beneath.
+
+## THE REFS NAMED: kernel | ref | the commit it peels to | as read
+  SIDE-kernel | v1.8 | 70aba3cd | AS READ
+  SIDE-explicit-formula | v0.46 | ffefddc6 | AS READ
+  SIDE-explicit-formula | main | ffefddc6 | AS READ
+  SIDE-explicit-formula | push-b763-arith | ec14e9d9 | AS READ
+  SIDE-lv-conservation | v0.14.0 | cb0aea56 | AS READ
+  SIDE-lv-conservation | v0.13.0 | 8e3bc76c | AS READ
+  SIDE-lv-conservation | main | 305a87c9 | AS READ
+  SIDE-lv-conservation | port-b707 | cb0aea56 | AS READ
+  SIDE-li-map | v0.1.1 | 9e02bc00 | AS READ
+  SIDE-li-map | main | 9e02bc00 | AS READ
+
+## (ax)[1] WHETHER ConservationBridge.ConservationHypothesis (SIDE-kernel v1.8) AND SIDEExplicitFormula.B321.conservationHypothesis (SIDE-explicit-formula v0.46) STATE THE SAME PROPOSITION
+  [entry] relay | data/b773_entries.txt :103 | "(ax) FOUR READS OF STATEMENTS AND REFS, with no build and no print" | AGREES, exactly
+  [premise] SIDE-kernel at v1.8 | Bridge/ConservationBridge.lean :21 | "def ConservationHypothesis : Prop :=" | AGREES, exactly
+     THE LINE AS IT STANDS: def ConservationHypothesis : Prop :=
+  [premise] SIDE-kernel at v1.8 | Bridge/ConservationBridge.lean :22 | "∀ (σ : ℝ), is_xi_zero σ →" | AGREES, exactly
+     THE LINE AS IT STANDS: ∀ (σ : ℝ), is_xi_zero σ →
+  [premise] SIDE-kernel at v1.8 | Bridge/ConservationBridge.lean :23 | "∃ (p : Nat) (hp : Nat.Prime p)," | AGREES, exactly
+     THE LINE AS IT STANDS: ∃ (p : Nat) (hp : Nat.Prime p),
+  [premise] SIDE-kernel at v1.8 | Bridge/ConservationBridge.lean :24 | "(prime_as_real p hp) ^ (-σ) = (prime_as_real p hp) ^ (-(1 - σ))" | AGREES, exactly
+     THE LINE AS IT STANDS: (prime_as_real p hp) ^ (-σ) = (prime_as_real p hp) ^ (-(1 - σ))
+  [zero] SIDE-kernel at v1.8 | Kernel/XiDef.lean :1 | "import Mathlib.NumberTheory.LSeries.RiemannZeta" | AGREES, exactly
+     THE LINE AS IT STANDS: import Mathlib.NumberTheory.LSeries.RiemannZeta
+  [zero] SIDE-kernel at v1.8 | Kernel/XiDef.lean :34 | "def is_xi_zero (sigma : Real) : Prop :=" | AGREES, exactly
+     THE LINE AS IT STANDS: def is_xi_zero (sigma : Real) : Prop :=
+  [zero] SIDE-kernel at v1.8 | Kernel/XiDef.lean :35 | "Exists (fun t : Real =>" | AGREES, exactly
+     THE LINE AS IT STANDS: Exists (fun t : Real =>
+  [zero] SIDE-kernel at v1.8 | Kernel/XiDef.lean :36 | "riemannZeta (⟨sigma, t⟩ : ℂ) = 0" | AGREES, exactly
+     THE LINE AS IT STANDS: riemannZeta (⟨sigma, t⟩ : ℂ) = 0 /\
+  [zero] SIDE-kernel at v1.8 | Kernel/XiDef.lean :37 | "(⟨sigma, t⟩ : ℂ) = -2 * (↑n + 1)" | AGREES, exactly
+     THE LINE AS IT STANDS: (Not (Exists (fun n : Nat => (⟨sigma, t⟩ : ℂ) = -2 * (↑n + 1)))) /\
+  [zero] SIDE-kernel at v1.8 | Kernel/XiDef.lean :38 | "(⟨sigma, t⟩ : ℂ) ≠ 1)" | AGREES, exactly
+     THE LINE AS IT STANDS: (⟨sigma, t⟩ : ℂ) ≠ 1)
+  [prime] SIDE-kernel at v1.8 | Kernel/Voice1.lean :8 | "def prime_as_real (p : Nat) (_ : Nat.Prime p) : Real := (p : Real)" | AGREES, exactly
+     THE LINE AS IT STANDS: def prime_as_real (p : Nat) (_ : Nat.Prime p) : Real := (p : Real)
+  [premise] SIDE-explicit-formula at v0.46 | SIDEExplicitFormula/H2Bridge.lean :33 | "def conservationHypothesis : Prop :=" | AGREES, exactly
+     THE LINE AS IT STANDS: def conservationHypothesis : Prop :=
+  [premise] SIDE-explicit-formula at v0.46 | SIDEExplicitFormula/H2Bridge.lean :34 | "riemannZeta (⟨σ, t⟩ : ℂ) = 0 ∧ ¬ (∃ n : ℕ, (⟨σ, t⟩ : ℂ) = -2 * ((n : ℂ) + 1)) ∧ (⟨σ, t⟩ : ℂ) ≠ 1" | AGREES, exactly
+     THE LINE AS IT STANDS: ∀ σ : ℝ, (∃ t : ℝ, riemannZeta (⟨σ, t⟩ : ℂ) = 0 ∧ ¬ (∃ n : ℕ, (⟨σ, t⟩ : ℂ) = -2 * ((n : ℂ) + 1)) ∧ (⟨σ, t⟩ : ℂ) ≠ 1) →
+  [premise] SIDE-explicit-formula at v0.46 | SIDEExplicitFormula/H2Bridge.lean :35 | "∃ p : ℕ, ∃ _ : Nat.Prime p, (p : ℝ) ^ (-σ) = (p : ℝ) ^ (-(1 - σ))" | AGREES, exactly
+     THE LINE AS IT STANDS: ∃ p : ℕ, ∃ _ : Nat.Prime p, (p : ℝ) ^ (-σ) = (p : ℝ) ^ (-(1 - σ))
+  [note] SIDE-explicit-formula at v0.46 | SIDEExplicitFormula/H2Bridge.lean :10 | "Lean v4.29.0-rc8 / Mathlib e960b84 against v4.33.0-rc2 / 51e6992" | AGREES, exactly
+     THE LINE AS IT STANDS: unfolded; the two kernels cannot import each other (Lean v4.29.0-rc8 / Mathlib e960b84 against v4.33.0-rc2 / 51e6992),
+  [note] SIDE-explicit-formula at v0.46 | SIDEExplicitFormula/H2Bridge.lean :11 | "so the identity of this restatement with the deposited one is a statement-read, not a kernel fact" | AGREES, exactly
+     THE LINE AS IT STANDS: so the identity of this restatement with the deposited one is a statement-read, not a kernel fact.
+  [pin] SIDE-kernel at v1.8 | lake-manifest.json :8 | ""rev": "e960b84129b3caf423ecf0ea7409a8758a47012c"" | AGREES, exactly
+     THE LINE AS IT STANDS: "rev": "e960b84129b3caf423ecf0ea7409a8758a47012c",
+  [pin] SIDE-kernel at v1.8 | lake-manifest.json :9 | ""name": "mathlib"" | AGREES, exactly
+     THE LINE AS IT STANDS: "name": "mathlib",
+  [pin] SIDE-kernel at v1.8 | lean-toolchain :1 | "leanprover/lean4:v4.29.0-rc8" | AGREES, exactly
+     THE LINE AS IT STANDS: leanprover/lean4:v4.29.0-rc8
+  [pin] SIDE-explicit-formula at v0.46 | lake-manifest.json :10 | ""rev": "de5ce8a9a66a4aa68a9bdbb35b63a06d34d9ca11"" | AGREES, exactly
+     THE LINE AS IT STANDS: "rev": "de5ce8a9a66a4aa68a9bdbb35b63a06d34d9ca11",
+  [pin] SIDE-explicit-formula at v0.46 | lake-manifest.json :11 | ""name": "mathlib"" | AGREES, exactly
+     THE LINE AS IT STANDS: "name": "mathlib",
+  [pin] SIDE-explicit-formula at v0.46 | lean-toolchain :1 | "leanprover/lean4:v4.34.0-rc1" | AGREES, exactly
+     THE LINE AS IT STANDS: leanprover/lean4:v4.34.0-rc1
+  Mathlib`s riemannZeta at the two pins: SIDE-kernel`s e960b84129b3, :119 "def riemannZeta := hurwitzZetaEven 0 /  / lemma HurwitzZeta.hurwitzZetaEven_zero : hurwitzZetaEven 0 = riemannZeta := rfl"; SIDE-explicit-formula`s de5ce8a9a66a, :121 "def riemannZeta := hurwitzZetaEven 0 /  / lemma HurwitzZeta.hurwitzZetaEven_zero : hurwitzZetaEven 0 = riemannZeta := rfl"
+  the definition at the two pins THE SAME LINES ; a definition of riemannZeta of SIDE-kernel`s own at v1.8: none
+  THE READING, PART BY PART, the seat`s: (1) each is a statement for every real sigma; (2) each asks a real t with riemannZeta at <sigma, t> equal to 0, Mathlib`s function in both (SIDE-kernel through is_xi_zero, XiDef.lean :34 to :38); (3) each excludes the trivial zeros -2(n + 1), written `-2 * (↑n + 1)` and `-2 * ((n : ℂ) + 1)`, the coercion of a natural number into ℂ in both; (4) each excludes the pole 1; (5) each concludes a prime p with p^(-sigma) = p^(-(1 - sigma)) over the reals, SIDE-kernel through prime_as_real (Voice1.lean :8, defined as (p : Real)) and a named proof of primality, SIDE-explicit-formula with (p : ℝ) and an unnamed one. The differences are of notation alone (Exists and fun against ∃, /\ against ∧, Not against ¬, sigma against σ, Real and Nat against ℝ and ℕ, a definition unfolded). The two kernels pin Mathlib at e960b84129b3 (Lean v4.29.0-rc8) and de5ce8a9a66a (Lean v4.34.0-rc1), and cannot import each other, so the identity is a statement-read and not a kernel fact, as H2Bridge.lean :9 to :11 says of itself; its :10 names the explicit-formula kernel`s pins of the comment`s writing (v4.33.0-rc2 / 51e6992), where v0.46`s manifest and toolchain read the pins above.
+  THE OUTCOME (entry (ax)[1]`s sentence): THE SAME, by the statement-read above: the monograph`s sentence that the premise implies the Hypothesis and is equivalent to it stands as keyed; that the two are one proposition is a reading of two statements at two Mathlib pins, not a statement compiled in either kernel.
+
+## (ax)[2] THE TWO DECLARATIONS OF SIDE-kernel v1.8 NAMED structural_exhaustiveness_proved, EACH BY ITS FULL NAME
+  [root] SIDE-kernel at v1.8 | Bridge/TheBridgeComplete.lean :249 | "theorem structural_exhaustiveness_proved :" | AGREES, exactly
+     THE LINE AS IT STANDS: theorem structural_exhaustiveness_proved :
+  [root] SIDE-kernel at v1.8 | Bridge/TheBridgeComplete.lean :250 | "StructuralExhaustiveness :=" | AGREES, exactly
+     THE LINE AS IT STANDS: StructuralExhaustiveness :=
+  [bridge] SIDE-kernel at v1.8 | Bridge/ConservationBridge.lean :7 | "namespace ConservationBridge" | AGREES, exactly
+     THE LINE AS IT STANDS: namespace ConservationBridge
+  [bridge] SIDE-kernel at v1.8 | Bridge/ConservationBridge.lean :40 | "theorem structural_exhaustiveness_proved" | AGREES, exactly
+     THE LINE AS IT STANDS: theorem structural_exhaustiveness_proved
+  [bridge] SIDE-kernel at v1.8 | Bridge/ConservationBridge.lean :41 | "(h_cons : ConservationHypothesis) : StructuralExhaustiveness := by" | AGREES, exactly
+     THE LINE AS IT STANDS: (h_cons : ConservationHypothesis) : StructuralExhaustiveness := by
+  [bridge] SIDE-kernel at v1.8 | Bridge/ConservationBridge.lean :51 | "end ConservationBridge" | AGREES, exactly
+     THE LINE AS IT STANDS: end ConservationBridge
+  [monograph] pp | day1/A_Place_to_Stand.md :1676 | "_root_.structural_exhaustiveness_proved" | AGREES, exactly
+  BY THE SEARCH (git grep at v1.8 of a theorem of that short name, the Lean files): 2 ; Bridge/ConservationBridge.lean :40, ConservationBridge.structural_exhaustiveness_proved; Bridge/TheBridgeComplete.lean :249, _root_.structural_exhaustiveness_proved
+  THE OUTCOME: the monograph cites `_root_.structural_exhaustiveness_proved` at its :1676 (the line above); a print by the short name alone may resolve to either, so each is printed by its full name at the Lean act; no print is made here.
+
+## (ax)[3] THE THREE DECLARATIONS OF SIDE-kernel v1.8 NAMED conservation_of_spectra, EACH BY ITS FULL NAME
+  [rat] SIDE-kernel at v1.8 | Kernel/ProductFormula_Rat.lean :7 | "namespace ProductFormula" | AGREES, exactly
+     THE LINE AS IT STANDS: namespace ProductFormula
+  [rat] SIDE-kernel at v1.8 | Kernel/ProductFormula_Rat.lean :71 | "theorem conservation_of_spectra :" | AGREES, exactly
+     THE LINE AS IT STANDS: theorem conservation_of_spectra :
+  [rat] SIDE-kernel at v1.8 | Kernel/ProductFormula_Rat.lean :72 | "∀ (s : Int), (1 : Rat) ^ s = 1 :=" | AGREES, exactly
+     THE LINE AS IT STANDS: ∀ (s : Int), (1 : Rat) ^ s = 1 :=
+  [count] SIDE-kernel at v1.8 | Kernel/StructuralCount.lean :8 | "namespace techne_kernel_structural_count" | AGREES, exactly
+     THE LINE AS IT STANDS: namespace techne_kernel_structural_count
+  [count] SIDE-kernel at v1.8 | Kernel/StructuralCount.lean :157 | "theorem conservation_of_spectra :" | AGREES, exactly
+     THE LINE AS IT STANDS: theorem conservation_of_spectra :
+  [count] SIDE-kernel at v1.8 | Kernel/StructuralCount.lean :158 | "Stage.count Stage.interface = 0 := rfl" | AGREES, exactly
+     THE LINE AS IT STANDS: Stage.count Stage.interface = 0 := rfl
+  [meta] SIDE-kernel at v1.8 | MetaKernel.lean :199 | "namespace SpectralSilence" | AGREES, exactly
+     THE LINE AS IT STANDS: namespace SpectralSilence
+  [meta] SIDE-kernel at v1.8 | MetaKernel.lean :264 | "theorem conservation_of_spectra :" | AGREES, exactly
+     THE LINE AS IT STANDS: theorem conservation_of_spectra :
+  [meta] SIDE-kernel at v1.8 | MetaKernel.lean :265 | "product_formula.essential = true ∧" | AGREES, exactly
+     THE LINE AS IT STANDS: product_formula.essential = true ∧
+  [meta] SIDE-kernel at v1.8 | MetaKernel.lean :301 | "end SpectralSilence" | AGREES, exactly
+     THE LINE AS IT STANDS: end SpectralSilence
+  [monograph] pp | day1/A_Place_to_Stand.md :108 | "conservation_of_spectra" | AGREES, exactly
+  [monograph] pp | day1/A_Place_to_Stand.md :804 | "conservation_of_spectra" | AGREES, exactly
+  [monograph] pp | day1/A_Place_to_Stand.md :1586 | "conservation_of_spectra" | AGREES, exactly
+  BY THE SEARCH (git grep at v1.8, the Lean files): 3 ; Kernel/ProductFormula_Rat.lean :71, ProductFormula.conservation_of_spectra; Kernel/StructuralCount.lean :157, techne_kernel_structural_count.conservation_of_spectra; MetaKernel.lean :264, SpectralSilence.conservation_of_spectra
+  THE OUTCOME: no print is asked; the note is for the kernel`s README at the Lean act. The monograph`s file as pushed names the Rat statement at the lines above; entry (ax)[3] reads the monograph after its key L-164, which this act does not apply.
+
+## (ax)[4] AND (au) SIDE-lv-conservation: THE TAG v0.14.0 AGAINST main
+  [entry] relay | data/b773_entries.txt :97 | "(au) A READ AT THIS ACT, in [G8], as read (4) of entry (ax) words it" | AGREES, exactly
+  THE TAGS, each with its commit and whether it is an ancestor of main (305a87c9):
+    v0.1.0 45c27596 ON main
+    v0.2.0 c8e3d310 ON main
+    v0.3.0 e26a9fcd ON main
+    v0.3.1 36388abe ON main
+    v0.4.0 0d2d74cd ON main
+    v0.4.1 ef620273 ON main
+    v0.5.0 1767bd64 ON main
+    v0.5.1 bc4751ee ON main
+    v0.6.0 c80bdc26 ON main
+    v0.7.0 2d86182b ON main
+    v0.8.0 6efa9e54 ON main
+    v0.9.0 e3d08b6e ON main
+    v0.10.0 93c27ec2 ON main
+    v0.11.0 2f71068a ON main
+    v0.12.0 b4c55b97 ON main
+    v0.13.0 8e3bc76c ON main
+    v0.14.0 cb0aea56 NOT ON main
+  the newest tag that is an ancestor of main: v0.13.0 ; the branches that hold v0.14.0`s commit: port-b707, origin/port-b707
+  THE LEAN FILES: at v0.14.0 15 ; at main 30 ; at v0.13.0 29 ; at both v0.14.0 and main 15, of them byte-equal at the two 5
+  AT main ALONE (15):
+    AxiomCheck_pairing.lean
+    CircuitClosure.lean
+    SIDELvConservation/AxiomCheck_D2.lean
+    SIDELvConservation/AxiomCheck_LeadLaw.lean
+    SIDELvConservation/AxiomCheck_v0_10_0.lean
+    SIDELvConservation/CompositionBarrier.lean
+    SIDELvConservation/FieldLayer.lean
+    SIDELvConservation/Genus5.lean
+    SIDELvConservation/Genus5Confinement.lean
+    SIDELvConservation/LeadLaw.lean
+    SIDELvConservation/QWantedPoster.lean
+    SIDELvConservation/SaltCheck_LeadLaw.lean
+    SIDELvConservation/TwoSidesIdentity.lean
+    SIDELvConservation/ZeroActingPairing.lean
+    SIDELvConservation/ZeroActingPartial.lean
+  AT v0.14.0 ALONE (0): none
+  THE OUTCOME: the read agrees with entry (ax)[4] as written. Which tag the wave`s deposit of this kernel takes is put to the author with the closing; the sentence for each outcome goes to the table of pins of each paper that cites the kernel. The entry`s sentence that every name the monograph cites for this kernel stands at v0.14.0 is not read at this act; the list of declarations for the deposit`s act reads it.
+
+## (ao) WHETHER MATHLIB AT SIDE-kernel`S PIN HOLDS THE PRODUCT FORMULA FOR NUMBER FIELDS
+  [entry] relay | data/b773_entries.txt :85 | "A READ AT THIS ACT, in [G8], with no build: whether Mathlib at SIDE-kernel's pin holds the product formula for number fields (Mathlib/NumberTheory/NumberField/ProductFormula.lean)" | AGREES, exactly
+  the pin: SIDE-kernel v1.8 lake-manifest.json :8 (the row of (ax)[1] above), Mathlib e960b84129b3 ; SIDE-kernel`s package store of Mathlib holds the commit: True ; Mathlib/NumberTheory/NumberField/ProductFormula.lean at it: PRESENT (102 lines)
+  its namespace: :36 namespace NumberField
+  its theorems: :45 theorem FinitePlace.prod_eq_inv_abs_norm_int {x : 𝓞 K} (h_x_nezero : x ≠ 0) :; :77 theorem FinitePlace.prod_eq_inv_abs_norm {x : K} (h_x_nezero : x ≠ 0) :; :98 theorem prod_abs_eq_one {x : K} (h_x_nezero : x ≠ 0) :
+  THE OUTCOME (entry (ao)`s sentence): IT DOES, NumberField.prod_abs_eq_one at :98: s-darkness for every number field is priced as one statement more, at the Lean act after this one ((R383)(6)); nothing is built here.
+
+## (ap) THREE NAMES AT THEIR TAGS
+  [entry] relay | data/b773_entries.txt :87 | "(ap) THREE NAMES CONFIRMED AT THEIR TAGS, a read at this act, in [G8]" | AGREES, exactly
+  [chi] SIDE-explicit-formula at v0.46 | SIDEExplicitFormula/Chi/CriterionConverse.lean :270 | "theorem h2_sign_chi_iff_grh_chi (χ : DirichletCharacter ℂ N) (hχ : χ.IsPrimitive) (h1 : χ ≠ 1) :" | AGREES, exactly
+     THE LINE AS IT STANDS: theorem h2_sign_chi_iff_grh_chi (χ : DirichletCharacter ℂ N) (hχ : χ.IsPrimitive) (h1 : χ ≠ 1) :
+  [chi] SIDE-explicit-formula at v0.46 | SIDEExplicitFormula/OnePageStatement.lean :69 | "theorem h2_sign_chi_iff_grh_chi {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (hχ : χ.IsPrimitive) (h1 : χ ≠ 1) :" | AGREES, exactly
+     THE LINE AS IT STANDS: theorem h2_sign_chi_iff_grh_chi {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (hχ : χ.IsPrimitive) (h1 : χ ≠ 1) :
+  [lam] SIDE-li-map at v0.1.1 | LiLinearMap.lean :55 | "theorem lam_add (η η' : Nat → Int) (n : Nat) :" | AGREES, exactly
+     THE LINE AS IT STANDS: theorem lam_add (η η' : Nat → Int) (n : Nat) :
+  [keiper] SIDE-explicit-formula at v0.46 | SIDEExplicitFormula/KeiperFinite.lean :33 | "theorem liCoeff_succ_eq_keiperSum (n : ℕ) : LiWeil.LiCoeff (n + 1) = (keiperSum n).re := by" | AGREES, exactly
+     THE LINE AS IT STANDS: theorem liCoeff_succ_eq_keiperSum (n : ℕ) : LiWeil.LiCoeff (n + 1) = (keiperSum n).re := by
+  BY THE SEARCH (git grep at the tag, a theorem, lemma or def of the short name):
+    h2_sign_chi_iff_grh_chi | SIDE-explicit-formula v0.46 (ffefddc6) | SIDEExplicitFormula/Chi/CriterionConverse.lean :270 | SIDEExplicitFormula.GRHWeil.h2_sign_chi_iff_grh_chi | AT A TAG
+    h2_sign_chi_iff_grh_chi | SIDE-explicit-formula v0.46 (ffefddc6) | SIDEExplicitFormula/OnePageStatement.lean :69 | SIDEExplicitFormula.OnePage.h2_sign_chi_iff_grh_chi | AT A TAG
+    lam_add | SIDE-li-map v0.1.1 (9e02bc00) | LiLinearMap.lean :55 | LiLinearMap.lam_add | AT A TAG
+    liCoeff_succ_eq_keiperSum | SIDE-explicit-formula v0.46 (ffefddc6) | SIDEExplicitFormula/KeiperFinite.lean :33 | SIDEExplicitFormula.Keiper.liCoeff_succ_eq_keiperSum | AT A TAG
+  THE OUTCOME: each of the three stands at a tag; h2_sign_chi_iff_grh_chi stands twice at v0.46, each printed by its full name above. The axiom prints at SIDE-kernel v1.8 and SIDE-explicit-formula v0.46 are owed to the Lean act.
+
+## W-ORD-B518-FLOAT (ENTRY (ac)): THE CAUSE OF b518`S FLOAT FIGURE, READ IN THAT ACT`S TOOL AND BANKS, WITH NO RUN
+  [entry] relay | data/b773_entries.txt :61 | "W-ORD-B518-FLOAT (:15168; :18859), in [G8]: a read of the cause of b518's float figure in that act's tool and banks, with no run." | AGREES, exactly
+  [order] pp | OPEN_TRAILS.md :15168 | "its cause (the float archimedean term, the float zero list) to be read at the reading act" | AGREES, exactly
+  [order] pp | OPEN_TRAILS.md :18859 | "its trigger met: the act after b763's build reads the cause of the float figure" | AGREES, exactly
+  [tool] relay | tools/b518_window.py :97 | "A = F.arch(Hb, F.U_BASE, F.KER[kz + '_base'])" | AGREES, exactly
+  [tool] relay | tools/b518_window.py :112 | "G = F.GQ" | AGREES, exactly
+  [tool] relay | tools/b518_window.py :113 | "zt = 2.0 * W.khat(G).real" | AGREES, exactly
+  [tool] relay | tools/b518_window.py :127 | "Z = Zon + float(np.sum(offterms))" | AGREES, exactly
+  [tool] relay | tools/b518_window.py :128 | "r = Z - (P - PR + A)" | AGREES, exactly
+  [cell] relay | data/b518_cells.jsonl :119 | ""a": 14.106735979665885" | AGREES, exactly
+  [cell] relay | data/b518_cells.jsonl :119 | ""Z": 681.322615776695" | AGREES, exactly
+  [cell] relay | data/b518_cells.jsonl :119 | ""r": 6.821210263296962e-13, "B": 5.336591575378133e-08" | AGREES, exactly
+  [report] relay | data/b518_report.txt :125 | "14.106736  +6.813226e+02" | AGREES, exactly
+  [b694] relay | tools/b694_witness_terms.py :52 | "B518_A = '14.106736'" | AGREES, exactly
+  [b694] relay | tools/b694_witness_terms.py :535 | "B518_G0 = '16.290216'" | AGREES, exactly
+  [b694] relay | data/b694_witness_controls.txt :24 | "S 681.32261344334 +- 3.64e-17" | AGREES, exactly
+  [b694] relay | data/b694_witness_controls.txt :25 | "Z - b518`s Z -2.333e-6 +- 1.02e-24" | AGREES, exactly
+  THE READING, the seat`s: b518`s Z is the zero side alone (tools/b518_window.py :127, the on-line terms over the float list of zeros and the off-line terms), and r = Z - (P - PR + A) (:128) sets it against the arithmetic side, on which the float archimedean term A stands. At the cell (data/b518_cells.jsonl :119) Z 681.322615776695 and P - PR + A 681.3226157766943 (its fields P, PR and A; its field h2 the same), r 6.82e-13 against B 5.34e-08: the two sides agree with each other, so an offset in the float archimedean term alone, or in the float list of zeros alone, would stand in r, and does not. b694`s C2 (data/b694_witness_controls.txt :24, :25) reads S 681.32261344334 at the width 14.106736 (tools/b694_witness_terms.py :52, the width as data/b518_report.txt :125 prints it), where the cell`s width is 14.106735979665885; the step 2.033412e-08. The slope of b518`s own P - PR + A in the width at the cell, from its last three cells by the quadratic through them, -114.747854 per unit, curvature 23.7668; the change it gives for the step -2.333296e-06; the offset (C2`s S less the cell`s P - PR + A) -2.333354e-06, (less the cell`s Z) -2.333355e-06; the two differ by 5.8e-11.
+  THE OUTCOME (entry (ac)`s sentence): the cause is found in neither the float archimedean term nor the float list of zeros; the read points to the width of C2`s re-read, by an estimate from banked figures, and a read alone does not settle it: the order is carried to a priced re-run, C2 at the cell`s own width 14.106735979665885 in balls; its computation 1 s at b694 (data/b694_witness.json.gz, the c2 unit), the tool around it b694`s own. Where the re-run meets b518`s figure within its B, C2`s line (data/b694_witness_controls.txt :25) reads an offset of the width and not of b518`s float figure; no bank is edited here.
+
+### ### **[G8] THE READS: (ax)[1] THE SAME BY A STATEMENT-READ ; (ax)[2] TWO, ConservationBridge.structural_exhaustiveness_proved, _root_.structural_exhaustiveness_proved ; (ax)[3] THREE, ProductFormula.conservation_of_spectra, techne_kernel_structural_count.conservation_of_spectra, SpectralSilence.conservation_of_spectra ; (ax)[4] AND (au) v0.14.0 NOT ON main, 15 FILES AGAINST 30, THE NEWEST TAG ON main v0.13.0 ; (ao) IT DOES ; (ap) 4 DECLARATIONS AT THEIR TAGS ; W-ORD-B518-FLOAT CARRIED TO A PRICED RE-RUN.**
