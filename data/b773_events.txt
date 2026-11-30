@@ -181,4 +181,38 @@ COMPONENT 1:
     (28) THE SEAT'S [CLOSE ; REPEAT b773 events (19)]: [G1]'S RELAY SIDE COMMITTED. data/b773_fact_items_read.txt (185 lines) and .json,
      data/b773_ledgers_g1.txt (25 lines) and .json; the worklist's C1_CORR set to d31c8d4a, PP_CHAIN to g1pp d6b6dc82 and PP_WRITES to
      ERRATA.md and OPEN_TRAILS.md at d6b6dc82, by the Edit tool; this bank's rows (22) to (28) and the defects' (d); committed together
-     before [G2] is begun (N3).
+     before [G2] is begun (N3): relay 3f0f322b at 13:15:26Z (step 10), the card written after it (13:15:57Z).
+
+    (29) THE SEAT'S [CLOSE ; NEW]: [G2]'S NAMED LINES READ BEFORE ITS TOOL WAS WRITTEN. Scratch pp773.py and kr773.py, 13:16:25Z-13:19:23Z:
+     the canon's sections XXII (:319, its criterion (6) at :331), XXIV (:384) and XXV (:395); REGISTRY's d1-1 row (:83) and its Zenodo
+     row (:423) for [V1]; and the lines the seventeen entries of [A6] name, by file and line, by order and by a kernel's file and ref, each
+     agreeing. SIDE-kernel's local branches hold no phase-1.5; its remote-tracking ref origin/phase-1.5 (9792769a) does, with its README,
+     read in the clone with no fetch. KeiperPolygamma.lean was found by a search of every ref of both kernels: it stands in
+     SIDE-explicit-formula at push-b763-keiper (a59632eb) alone, absent on main, which (i) calls branch-resident; Kernel/DerivativeEngine.lean
+     stands in SIDE-kernel at derivative-engine (01e5633a) alone, absent on main and at v1.8. A read of the orders tool's rule (Grep and the
+     Read tool, 13:19Z-13:23Z; defect (e)).
+
+    (30) THE TOOL'S [CLOSE ; NEW]: THE LEDGER TOOL, COMMITTED BEFORE ITS RUN, AND ITS ROSTER CONTROL. tools/b773_ledgers.py, importing the
+     errata tool's readers, compiled and counted clean (13:21:29Z) and committed alone, relay d0b8694a at 13:21:44Z (step 11), before any
+     run (N2). Its dry route through scratch run773.py (13:22:26Z) read 32 rows AGREE and held the write: the roster control read the orders
+     at 229, OPEN 69, before and 230, OPEN 70, after, W-ORD-MIDDLE-CUT-PAPER-ROWS entered OPEN by tools/standing/orders.py's rule (an order's
+     entry is its first mention outside a quotation, a hand section or a roll line) at [A6]'s line, where entry (j) names it as "an order
+     that act's own ruling enters". No word of [A6] is changed ((R383) ferry :55: each entry as the entries bank holds it); the control set
+     to name that one move and hold on any other, compiled, staged and committed alone, relay 4fb8c0e9 at 13:23:54Z (step 12); the move
+     printed in the read bank's [G2] section and named for the author (data/b773_misses.txt (11)).
+
+    (31) THE TOOL'S [CLOSE ; NEW]: [G2] WRITTEN. The dry route again (13:24:27Z, CONTROLS 15 OF 15, read in its scratch file), then `g2
+     write` (13:24:44Z): THE NAMED LINES READ 32 ; AGREE 32 ; NOT AS NAMED 0 ; NOT FOUND 0 ; TEXTS ENTERED 4 ([A6], [M1], [N1], [V1]) OF 4,
+     LEFT OUT 0, NOT FOUND 0. [A6] at OPEN_TRAILS :19743 (one line, 7,084 characters); [M1] and [N1] at the canon's :405 and :407; [V1] at
+     REGISTRY :1573 (data/b773_ledgers_g2.txt). The orders after [G2]: 230, OPEN 70, the one more W-ORD-MIDDLE-CUT-PAPER-ROWS.
+
+    (32) THE SEAT'S [CLOSE ; REPEAT b773 events (26)]: [G2] COMMITTED IN THE PAPERS. Scratch ppdiff773.py (13:24:50Z): OPEN_TRAILS.md added 2,
+     REGISTRY.md added 2, the canon added 4, each removed 0, each file's bytes at HEAD a prefix of its working bytes, no carriage return, a
+     final line end, the sha256 of data/b773_ledgers_g2.txt's line; the two untracked files of the repository's own staged by none. Staged
+     (13:24:55Z) and committed in the next message: pp 9ae37a35 at 13:25:06Z (step 13), the scan over the staged set 0 on every
+     identifier, CONTROLS 8 OF 8 AS WANTED; not pushed.
+
+    (33) THE SEAT'S [CLOSE ; REPEAT b773 events (28)]: [G2]'S RELAY SIDE COMMITTED. The [G2] section of data/b773_fact_items_read.txt and its
+     json, data/b773_ledgers_g2.txt and .json; the worklist's C1_PP set to 9ae37a35, PP_CHAIN to g2pp and PP_WRITES to the three files at
+     9ae37a35, by the Edit tool; this bank's rows (29) to (33), the defects' (e) and the misses' (11); committed together before [G3] is
+     begun (N3). Component 1 ends with it: the corrigendum, [G1] and [G2].
