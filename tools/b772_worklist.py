@@ -932,7 +932,8 @@ CHAIN = (('corr', 'de98121b'),
          ('c4_face2', '86be2b5b'),
          ('c4_gatebanks', 'd717c4a4'),
          ('c4_face3', '40d1b31c'),
-         ('gate', 'aa89d55f'))
+         ('gate', 'aa89d55f'),
+         ('c4_rootset', '74c2d505'))
 # ### b772, Component 4 (the Edit tool, 2026-11-29, after the entry's first dry, 14:57:45Z, named e206831f last): steps 34 to 38 appended;
 # ### steps 39 to 44 appended at the touch read (19:52Z), the entry's dry of 19:51:00Z naming 13f8a0af last (data/b772_touch.txt (11))
 CHAIN_B765 = ()   # ### b765's fifty keys stand in git at tools/b765_worklist.py
@@ -1043,7 +1044,8 @@ CHAIN_WORDS.update({'corr': 'b771 at its weight and the corrigendum by (R382)(1)
                     'c4_face2': 'the face by its tool over the block file given fb4ef943 and the bar call with no floor or arm miss before the gate second run',
                     'c4_gatebanks': 'the gate second run CLEAR and the gate banks not clean on a banned stem and not satisfiable on the face count predictions, each set in the face tool and the block file, with events row (84) and defect (r\')',
                     'c4_face3': 'the face by its tool over the block file given d717c4a4 with its predictions and stems none and the bar call with no floor or arm miss before the gate third run',
-                    'gate': 'the gate commit with its subject composed by the one-call tool from its banks'})
+                    'gate': 'the gate commit with its subject composed by the one-call tool from its banks',
+                    'c4_rootset': 'the root dry not ready on a carried constant of b771 route (ii) and the worklist shared list set to the corrigenda row alone, with events rows (85) to (87) and defects (s\') and (t\')'})
 CHAIN_WORDS_B771 =({'corr': 'b771 at its halt and the corrigendum short by (R382)(1), the corrigenda row (91) and events rows (16) and (17)',
                     'k34_ctl': '[K34]`s planted control of the grade cell reader committed before its run',
                     'corr_foot': 'the record`s corrigendum foot reader and the corrigendum foot set to b772`s short form before the standing dry',
