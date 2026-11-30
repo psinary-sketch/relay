@@ -89,6 +89,11 @@ FILES = [
 REFS = [('z', 'SIDE-explicit-formula', 'push-b770-proof', 'cc2f3ba8')]
 # ### an order by its count in OPEN_TRAILS at HEAD: (text, name, kind) -- o present, n absent (a later ruling enters it)
 ORDERS = [('j', 'W-ORD-ROUTE-DE-EQUIV', 'o'), ('j', 'W-ORD-MIDDLE-CUT-PAPER-ROWS', 'n'), ('z', 'W-ORD-SOURCE-BUILD', 'o')]
+# ### THE ORDER [A6]'S WORDS ENTER BY THE ROSTER'S RULE: tools/standing/orders.py reads an order's entry as its first mention outside a
+# ### quotation, a hand section or a roll line (its RULE, :46-:56); entry (j) names W-ORD-MIDDLE-CUT-PAPER-ROWS, "an order that act's own
+# ### ruling enters", and no line of OPEN_TRAILS names it at HEAD, so [A6], entered as the entries bank holds it ((R383) ferry :55), enters
+# ### it OPEN at its line. No word of [A6] is changed; the move is printed in the read bank and beside the count of orders after the groups.
+FIRST_MENTION = ('W-ORD-MIDDLE-CUT-PAPER-ROWS',)
 # ### a relay line: (text, path, line, anchor)
 RELAY_ROWS = [('z', 'data/b770_report.txt', 7, 'run 45933086394 at cc2f3ba8'), ('z', 'data/b770_report.txt', 7, 'the 13 theorems at cc2f3ba8')]
 
@@ -217,9 +222,13 @@ def g2(mode):
            ('each appended line`s backticks paired (lines odd: %s)' % (ticks or 'none'), not ticks),
            ('OPEN_TRAILS`, the canon`s and REGISTRY`s bytes at HEAD each a prefix of the new bytes (no line moves)',
             bool(new_o) and new_o.startswith(base_o) and new_c.startswith(base_c) and new_r.startswith(base_r)),
-           ('the orders by tools/standing/orders.py`s rule: at HEAD %d, OPEN %d ; after the write %d, OPEN %d ; moved %s' % (
+           ('the orders by tools/standing/orders.py`s rule: at HEAD %d, OPEN %d ; after the write %d, OPEN %d ; moved %s ; the move the '
+            'rule makes of [A6]`s own words, and no other: %s entered OPEN by its first mention, in entry (j), which says a later act`s ruling '
+            'enters it (the dry run of 13:22:26Z held on it)' % (
                len(ob), sum(1 for o in ob.values() if o['status'] == 'OPEN'), len(oa), sum(1 for o in oa.values() if o['status'] == 'OPEN'),
-               moved or 'none'), not moved and set(ob) == set(oa)),
+               moved or 'none', ', '.join(FIRST_MENTION)),
+            moved == list(FIRST_MENTION) and set(oa) == set(ob) | set(FIRST_MENTION)
+            and all((oa.get(n) or {}).get('status') == 'OPEN' for n in FIRST_MENTION)),
            ('the author`s identifiers, the account and a host`s address in the appended text: %d (%d read, never printed)' % (idn, len(I)),
             idn == 0 and len(I) >= 4),
            ('the card`s screens over the appended text: %d ; the [Q] word %s' % (scr, wr), scr == 0 and wr == 'READ')]
@@ -254,7 +263,10 @@ def g2(mode):
           '## THE PLACES: [A6] at OPEN_TRAILS` end (its last line :%d); [M1] and [N1] at the canon`s end (:%d), each one paragraph, entered as '
           'written: the canon`s sections since b743 carry an HTML marker and an italic line of provenance, and [M1] and [N1] carry their '
           'provenance in their own words; [V1] at REGISTRY`s end (:%d), entered as written, naming the row d1-1 (:83) by its title and not by '
-          'its line' % (len(base_o.split(NL)) - 1, len(base_c.split(NL)) - 1, len(base_r.split(NL)) - 1)]
+          'its line' % (len(base_o.split(NL)) - 1, len(base_c.split(NL)) - 1, len(base_r.split(NL)) - 1),
+          '## THE ROSTER: [A6]`s line enters %s OPEN by tools/standing/orders.py`s rule (an order`s entry its first mention), where entry (j) '
+          'says a later act`s ruling enters it; no word of [A6] changed; one order more than the entries order, printed again beside the '
+          'count of orders after the groups' % ', '.join(FIRST_MENTION)]
     nag = sum(1 for r in allrows if r['verdict'] == 'AGREES')
     P += ['', '### ### **[G2] THE NAMED LINES: READ %d ; AGREE %d ; NOT AS NAMED %d ; NOT FOUND %d ; TEXTS ENTERED 4 ([A6], [M1], [N1], [V1]) '
           'OF 4, LEFT OUT 0, NOT FOUND 0 ; CONTROLS %d OF %d AS WANTED ; %s.**' % (
