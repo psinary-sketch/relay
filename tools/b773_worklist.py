@@ -692,7 +692,7 @@ C1_RELAY = None              # ### the c1 route, the corrigendum banks ((R383)(1
 C1_RELAY_B770 = '767a8641'   # ### b770's: the c1 route, events rows (31)-(50) and the worklist's STEPZERO_BANKS (step 11, 23:03:51Z)
 C1_CEILING_TOOL = ()         # ### b765: no ceiling tool -- the ceiling read at step zero in the price table and after Component 2 by a read-only scratch (events (52), 14:13:35Z), banked in no file
 C1_CEILING_TOOL_B764 = ('542354bf',)   # ### b764's, kept beside
-C1_CORR = ''         # ### b773: the corrigendum banks for b772 (Component 1, (R383)(1)), set when made
+C1_CORR = 'd31c8d4a'         # ### b773: the corrigendum banks for b772 (Component 1, (R383)(1)), data/b773_corrigendum.txt and .json with the corrigenda bank's row (93) (step 6, 12:47:45Z), set at [G1]'s relay commit
 C1_CORR_B770 = '4d274231'         # ### b770: the corrigendum banks for b769, data/b770_corrigendum.txt, .json, the landing bank and the corrigenda bank's row (90), with events rows (51)-(52) and the worklist (step 13, 23:09:58Z); its readers checks 8 and the record's composers
 C1_CORR_B769 = '1c4e6109'         # ### b769: the corrigendum banks, data/b769_corrigendum.txt, .json, the landing bank and the corrigenda bank's row (89) (step 7, 19:10:21Z, git show --name-only); b769, before the lock (the Edit tool, 2026-11-26): set where Component 1 left it empty, its readers checks 8 and the record's composers
 C1_CORR_B768 = '1ddea88d'         # ### b768: the corrigendum banks, data/b768_corrigendum.txt, .json, the landing bank and the corrigenda bank's row (88) (step 7, 14:24:20Z)
@@ -940,7 +940,7 @@ CHAIN_B759 = ()   # ### b759's sixty-odd keys stand in git at tools/b759_worklis
 # ### that cut it and before its relay banks (steps 25 and 63); the entry and the trail at the close appended as made
 # ### b768: the corrigendum for b767 (FINDINGS, step 6); the lines of (7), [R2] and [A3], and the outcome's text in OPEN_TRAILS, each after
 # ### the tool's commit that cut it and before its relay banks; the entry and the trail at the close appended as made
-PP_CHAIN = ()   # ### b773: the act's PLACE-papers commits in their order, appended as made
+PP_CHAIN = (('g1pp', 'd6b6dc82'),)   # ### b773: the act's PLACE-papers commits in their order, appended as made (step 9, 13:11:57Z: [G1], ERRATA :1219-:1359 and OPEN_TRAILS :19727-:19741)
 PP_CHAIN_B770 = (('c1pp', '11fe9707'), ('c2pp', 'f945cbd9'), ('c2ipp', 'c599930d'), ('c2spp', 'a0ac08c9'), ('c3pp', 'c0146cf4'), ('c4pp', '423a6b78'))   # ### b770: the act's PLACE-papers commits in their order, appended as made (step 12, the corrigendum at FINDINGS :16329; step 29, [A5] at OPEN_TRAILS :19595; step 38, [I1] at :19597; step 44, [S5] at :19599; step 55, [Z1] to [L1] at :19603-:19609 under their head at :19601; step 58, [C11] at :19611)
 PP_CHAIN_B769 = (('c1pp', 'b382b95e'), ('c2pp', '5cfb9577'), ('c2pp_map', '9aab5f65'), ('c2pp_ot', 'd4808187'), ('c2pp_arc', '4570c462'), ('c2pp_c2b', '41170e41'), ('c3pp', '5111e451'), ('c4pp', '3deb3dca'))   # ### b769: the act's PLACE-papers commits in their order, appended as made (steps 6, 15, 18, 25, 29, 32, 35 and 42: the corrigendum, the registry's block, the map's merge, [X4] and [M5] in OPEN_TRAILS, the cluster's source record, [B1] and [A4] with [C9], the four entries of ERRATA with [F2]-[F5] and [R3], [V1]), b768's keys
 PP_CHAIN_B768 = (('c1pp', '9c43f4bb'), ('c2pp', 'eea70a2d'), ('c5pp', '45f187d1'))   # ### b768: the act's PLACE-papers commits in their order, appended as made (steps 6, 22 and 66)
@@ -1513,7 +1513,7 @@ HANDOFF_COMMIT_B760 = '8d99ac80'   # ### (R370)(5): b760's, built and written by
 # ### b762, Component 6: PLACE-papers' writes before the record, each (item, the file, the PLACE-papers commit), read by the act module's N3
 # ### arms against the banks' sha256 (data/b762_page.json's page and REGISTRY digests; data/b762_ledgers.json's file)
 # ### b763, Component 6: (1)'s corrigendum with [I1]; the ledgers of (9) appended when written
-PP_WRITES = ()   # ### b773 (R383): each write of this act in PLACE-papers, in the files of PP_EDITED and no other file (N5), (key, file, commit), appended as made
+PP_WRITES = (('errata_g1', 'ERRATA.md', 'd6b6dc82'), ('trails_g1', 'OPEN_TRAILS.md', 'd6b6dc82'))   # ### b773 (R383): each write of this act in PLACE-papers, in the files of PP_EDITED and no other file (N5), (key, file, commit), appended as made (step 9: [G1], its sha256 in data/b773_ledgers_g1.json)
 PP_WRITES_B770 = (('corr', 'FINDINGS.md', '11fe9707'), ('trails_c2', 'OPEN_TRAILS.md', 'f945cbd9'), ('trails_c2i', 'OPEN_TRAILS.md', 'c599930d'),
              ('trails_c2s', 'OPEN_TRAILS.md', 'a0ac08c9'), ('trails_c3', 'OPEN_TRAILS.md', 'c0146cf4'), ('trails_c4', 'OPEN_TRAILS.md', '423a6b78'))   # ### b770 (R380)(9): each write of this act in the papers` repository, OPEN_TRAILS and FINDINGS and no other file, (key, file, commit), from the step rows (steps 12, 29, 38, 44, 55 and 58), appended as made
 PP_WRITES_B769 = (('corr', 'FINDINGS.md', 'b382b95e'), ('registry_block', 'REGISTRY.md', '5cfb9577'), ('map_merge', 'SPIRAL_MAP.md', '9aab5f65'),
