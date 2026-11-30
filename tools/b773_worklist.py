@@ -951,7 +951,7 @@ CHAIN = (('sz_set', '383d339b'), ('corr', 'd31c8d4a'),
          ('g9_tool', '1f55027e'), ('g9_bank', 'fd5cdc51'), ('g9', 'da56360b'),
          ('c4_port', '5a7ec494'), ('c4_banks', '484c3f5e'), ('c4_c1relay', '373cc077'), ('c4_arms', 'da05060b'),
          ('c4_touch', '3649a62f'), ('c4_trail', '4c705222'), ('c4_orders_y', '7caccc19'), ('c4_touchbank', '52273b4d'),
-         ('c4_ceiling', '55eb6291'))
+         ('c4_ceiling', '55eb6291'), ('c4_c1ceiling', '06b87070'))
 # ### b773, Component 4 (the Edit tool, 2026-11-30, at the touch read: the entry's dry sent at 22:03:29Z naming da56360b, step 40, last): steps
 # ### 41 to 44 appended from their subjects in the step bank and, for steps 42 and 43, their file lists (21:58:32Z) (data/b773_touch.txt (14));
 # ### steps 45 and 46 given as made (22:21Z), later commits given to CHAIN as made
@@ -1062,7 +1062,8 @@ CHAIN_WORDS.update({'sz_set': 'the worklist given STEPZERO_BANKS and STEPZERO_SC
                     'c4_trail': 'the trail composer naming the four words of the preseal bank by its count and giving the order G3 left out as its item key k1, at the touch read',
                     'c4_orders_y': 'the orders paragraph of the entry naming those an outcome of entry y or ac discharges by the foot of G8, steps 45 and 46 given to CHAIN, the worklist comment on steps 41 to 44 set to its sources, at the touch read',
                     'c4_touchbank': 'the touch read by hand, 50 rows agreeing with four set and read again on their committed files, the rowgen route late line in the step-zero bank, events rows (100) to (103), step 47 given to CHAIN',
-                    'c4_ceiling': 'the ceiling read again before the lock, spent 10.45 h, left 19.55 h of 30, the last group G9 begun at 18:09:01Z, idle 2.42 h, within the ceiling, controls 11 of 11'})
+                    'c4_ceiling': 'the ceiling read again before the lock, spent 10.45 h, left 19.55 h of 30, the last group G9 begun at 18:09:01Z, idle 2.42 h, within the ceiling, controls 11 of 11',
+                    'c4_c1ceiling': 'the worklist C1_CEILING set to 55eb6291, the ceiling bank last commit, steps 48 and 49 given to CHAIN, events row (104)'})
 CHAIN_WORDS_B772 = ({'corr': 'b772 at its weight and the corrigendum by (R383)(1), one line each, the corrigenda row (92) and events rows (18) and (19)',
                     's1_tools': '[S1] the four act tools as standing templates served by fold.py with the act as an argument, the act module divided by actfile.py, the snapshot tool and the controls committed before any run at v1.39.0',
                     's1_arms': '[S1] the standing arms written by actfile.py from b770 and b772, 74 blocks, at v1.39.1',
@@ -1700,7 +1701,7 @@ MAX_DISPATCHES_B769 = 0        # ### b769 step zero, (R379)(9), N1: the dispatch
 MAX_DISPATCHES_B768 = 40        # ### b768 step zero, (R378)(4), (9), N1: at most 40 dispatches of SIDE-explicit-formula -- at most 36 with the restore on, and with the restore off the closing build and one repeat of it where it stopped under the hold; the trial's kind of b767 not used; no cap by price row; no planted build
 MAX_DISPATCHES_B767 = 40        # ### b767 step zero, (R377)(4), (9), N1: at most 40 dispatches of SIDE-explicit-formula -- at most 36 with the restore on, and with the restore off the trial of (5), the closing build and one repeat of each where it stopped under the hold; no cap by price row (b766's table of rows raised not carried); no planted build
 MAX_DISPATCHES_B766 = 20        # ### b766 step zero, (R376)(4), (8), N1: at most 20 dispatches of SIDE-explicit-formula -- at most 18 with the restore on, the closing one from source and one repeat of a build stopped under the hold; no planted kind and no kind for a save on main
-MAX_DISPATCHES_KINDS = ()   # ### b773 step zero, (R383)(11): no kind, the cap being 0
+MAX_DISPATCHES_KINDS = ()   # ### LEFT EMPTY BY (R383)(11): b773 step zero, no kind, the cap being 0 (the mark set at Component 4, 2026-11-30T23:09Z, where the standing-a2 probe withheld G-RUNNER-READ and G-RUNNER-GATE on it as still to set, b772's mark the form)
 MAX_DISPATCHES_KINDS_B770 = (('restore', 36), ('closing', 1), ('repeat', 1))   # ### b770 step zero, (R380)(4), (9): the cap's kinds as b768 held them, each with its count; the repeat one, of the closing build where it stopped under the hold
 MAX_DISPATCHES_KINDS_B769 = ()   # ### LEFT EMPTY BY (R379)(9): no kind, the cap being 0 and "the kinds of b768's cap" not carried (b769 step zero)
 MAX_DISPATCHES_KINDS_B768 = (('restore', 36), ('closing', 1), ('repeat', 1))   # ### b768 step zero, (R378)(4), (9): the cap's kinds, each with its count; the repeat one, of the closing build where it stopped under the hold; the trial's kind and its restored run not carried
