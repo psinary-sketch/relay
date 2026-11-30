@@ -855,3 +855,58 @@ b773 -- (R383)(5): THE NAMED LINES READ BEFORE EACH TEXT IS FILED (N4); NOT AS N
 ## THE OUTCOMES: (ax)[1] the same, by a statement-read ; (ax)[2] and (ax)[3] each declaration by its full name ; (ax)[4] and (au) as entry (ax)[4] reads ; (ao) it does ; (ap) each at its tag ; W-ORD-LI-WEIL-BRIDGE no statement of main relates them, the order standing with its line at OPEN_TRAILS :19859 ; W-ORD-B518-FLOAT carried to a priced re-run by its line at :19861
 
 ### ### **[G8] THE NAMED LINES: READ 78 ; AGREE 78 ; NOT AS NAMED 0 ; NOT FOUND 0 ; READS 8 ; OPEN_TRAILS LINES 2 ; THE ORDERS 239, OPEN 75, MOVED 0 ; CONTROLS 21 OF 21 AS WANTED ; WRITTEN.**
+
+## [G9] THE RERUN OF ENTRY (av), READ 2026-11-30T18:17:05Z by tools/b773_rcurve.py g9; the papers` repository at HEAD f7d3d4ed
+### kinds: s a phrase of the line (relay exactly; papers normalised); x absent from the file
+
+## THE CONTROLS
+  the entries at their amended bytes (sha256 d55b0c906c4339f2), LF                                                                                       AS WANTED
+  the papers` HEAD f7d3d4ed, [G8]`s commit f7d3d4ed the last of the worklist`s PP_CHAIN (f7d3d4ed); the relay`s [G8] side 61dbbbce an ancestor of HEAD 1f55027e (N3) AS WANTED
+  the named lines read 30, AGREE 30                                                                                                                      AS WANTED
+  entry (av)`s nine lines each hold 25,000, four of them 10,000 (:315, :692, :1410, :1450)                                                               AS WANTED
+  mpmath 1.3.0 at 50 digits throughout (mp.dps 50)                                                                                                       AS WANTED
+  the zeros: 30, increasing, gamma_1 14.1347251417, gamma_30 101.317851006, each a zero of both forms (|F|/|F`| at the zero at most 8.03e-50)            AS WANTED
+  each curve tracked to every sample, Newton settling beneath 1e-40 (most iterations at a step 5)                                                        AS WANTED
+  each sample on Re F = 0: |Re F|/|F`| at most 8.55e-50                                                                                                  AS WANTED
+  the Beta-V Identity (:82) at each sample: |beta - V Re(F`/F)|/|beta| at most 2.31e-49                                                                  AS WANTED
+  each curve stays within half the gap to its neighbouring zeros (no curve taken for another)                                                            AS WANTED
+  the counts: xi zeros 30, curves 30, points 750 ; lam19 zeros 30, curves 30, points 750                                                                 AS WANTED
+  the checker`s planted samples through check(): clean 0, beta flipped at one point 1, Re(xi`/xi) zero at one point 1, V` flipped at one point 1         AS WANTED
+  W-ORD-RCURVE-RERUN at the papers` HEAD by tools/standing/orders.py`s rule: OPEN (no line written by [G9])                                              AS WANTED
+  the bank: the author`s identifiers 0, the card`s screens 0 (the [Q] word READ), the order [G3] left out 0                                              AS WANTED
+
+## THE ROWS: group | [item] where | file :line | "the anchor" | verdict, how
+  (av) [entry] relay | data/b773_entries.txt :99 | "(av) W-ORD-RCURVE-RERUN, ENTERED" | AGREES, exactly
+  (av) [the monograph] pp | day1/A_Place_to_Stand.md :40 | "25,000" | AGREES, exactly
+  (av) [the monograph] pp | day1/A_Place_to_Stand.md :315 | "25,000" | AGREES, exactly
+  (av) [the monograph] pp | day1/A_Place_to_Stand.md :319 | "25,000" | AGREES, exactly
+  (av) [the monograph] pp | day1/A_Place_to_Stand.md :692 | "25,000" | AGREES, exactly
+  (av) [the monograph] pp | day1/A_Place_to_Stand.md :1410 | "25,000" | AGREES, exactly
+  (av) [the monograph] pp | day1/A_Place_to_Stand.md :1450 | "25,000" | AGREES, exactly
+  (av) [the monograph] pp | day1/A_Place_to_Stand.md :1456 | "25,000" | AGREES, exactly
+  (av) [the monograph] pp | day1/A_Place_to_Stand.md :1792 | "25,000" | AGREES, exactly
+  (av) [the monograph] pp | day1/A_Place_to_Stand.md :1846 | "25,000" | AGREES, exactly
+  (av) [the record`s run] pp | phase1.5/rcurve/R_CURVE_CRITERION.md :274 | "30-zero / 25,000-point run at 50-digit precision" | AGREES, exactly
+  (av) [the curves`s values] pp | phase1.5/rcurve/R_CURVE_CRITERION.md :281 | "giving approximately 25 sample points per R-curve" | AGREES, exactly
+  (av) [the points] pp | phase1.5/rcurve/R_CURVE_CRITERION.md :285 | "Total sample points: approximately 25,000 across 30 R-curves." | AGREES, exactly
+  (av) [P22 prints no count of points] pp | phase1.5/rcurve/P22_REPORT.md :- | "points" | AGREES, absent from its 216 lines
+  (protocol) [the zeros] pp | phase1.5/rcurve/R_CURVE_CRITERION.md :278 | "For each of the first 30 zeros:" | AGREES, exactly
+  (protocol) [Newton] pp | phase1.5/rcurve/R_CURVE_CRITERION.md :280 | "Track R-curves by Newton iteration on $\mathrm{Re}(\xi(\sigma + i t_R)) = 0$" | AGREES, exactly
+  (protocol) [sigma] pp | phase1.5/rcurve/R_CURVE_CRITERION.md :281 | "Sample $\sigma$ from $0.51$ to $0.99$ in steps of $0.02$" | AGREES, exactly
+  (protocol) [precision] pp | phase1.5/rcurve/R_CURVE_CRITERION.md :282 | "Compute $\xi$, $\xi'$, $\xi'/\xi$ at 50-digit precision using mpmath" | AGREES, exactly
+  (protocol) [the signs] pp | phase1.5/rcurve/R_CURVE_CRITERION.md :283 | "Verify $\beta$ sign maintenance, $\mathrm{Re}(\xi'/\xi) > 0$, $V'$ constant sign" | AGREES, exactly
+  (defs) [xi at :19] pp | phase1.5/rcurve/R_CURVE_CRITERION.md :19 | "\xi(s) = \pi^{-s/2} \Gamma(s/2) \zeta(s)" | AGREES, exactly
+  (defs) [the completion factor at :138] pp | phase1.5/rcurve/R_CURVE_CRITERION.md :138 | "\pi^{-s/2} \Gamma(s/2) \cdot s(s-1)/2" | AGREES, exactly
+  (defs) [the completion factor in P22] pp | phase1.5/rcurve/P22_REPORT.md :61 | "log(π^{-s/2}Γ(s/2)·s(s−1)/2)" | AGREES, exactly
+  (defs) [the criterion of Lagarias] pp | phase1.5/rcurve/R_CURVE_CRITERION.md :54 | "RH is equivalent to $\mathrm{Re}(\xi'/\xi) > 0$ for all $s$ in" | AGREES, exactly
+  (defs) [the R-curves] pp | phase1.5/rcurve/R_CURVE_CRITERION.md :40 | "The R-curves are the connected components of $\{\mathrm{Re}\,\xi = 0\}$ that pass through nontrivial zeros" | AGREES, exactly
+  (defs) [V] pp | phase1.5/rcurve/R_CURVE_CRITERION.md :50 | "V_k(\sigma) = \mathrm{Im}\,\xi(\sigma + i t_k(\sigma))" | AGREES, exactly
+  (defs) [the Monotonicity Formula] pp | phase1.5/rcurve/R_CURVE_CRITERION.md :64 | "V_k'(\sigma) = \frac{|\xi'(s(\sigma))|^2}{\beta_k(\sigma)}" | AGREES, exactly
+  (defs) [alpha and beta] pp | phase1.5/rcurve/R_CURVE_CRITERION.md :70 | "Writing $\xi'(s) = \alpha + i\beta$" | AGREES, exactly
+  (defs) [the slope] pp | phase1.5/rcurve/R_CURVE_CRITERION.md :72 | "t_k'(\sigma) = \alpha / \beta" | AGREES, exactly
+  (defs) [the Beta-V Identity] pp | phase1.5/rcurve/R_CURVE_CRITERION.md :82 | "\beta_k = V_k \cdot \mathrm{Re}" | AGREES, exactly
+  (defs) [the convention] pp | phase1.5/rcurve/R_CURVE_CRITERION.md :104 | "taking the convention that the R-curve enters the right half from the zero in the direction of increasing $V$" | AGREES, exactly
+
+## THE OUTCOME: RERUN HELD ; ZEROS 30 ; CURVES 30 ; POINTS 750, ON EACH OF THE TWO FORMS ; EXCEPTIONS 0 ; the bank data/b773_rcurve_rerun.txt
+
+### ### **[G9] THE NAMED LINES: READ 30 ; AGREE 30 ; NOT AS NAMED 0 ; NOT FOUND 0 ; RERUN HELD ; ZEROS 30 ; CURVES 30 ; POINTS 750, ON EACH OF THE TWO FORMS ; EXCEPTIONS 0 ; CONTROLS 14 OF 14 AS WANTED ; WRITTEN.**

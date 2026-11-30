@@ -561,4 +561,49 @@ COMPONENT 3:
     (77) THE SEAT'S [CLOSE ; REPEAT b773 events (69)]: [G8]'S RELAY SIDE COMMITTED. data/b773_reads.txt, data/b773_li_weil_reading.txt, the
      [G8] section of data/b773_fact_items_read.txt and its json, data/b773_lines_g8.txt and .json; the worklist's PP_CHAIN to g8pp f7d3d4ed
      and PP_WRITES to trails_g8, by the Edit tool; the author's word of 17:25Z in data/b773_author_words_preseal.txt; this bank's rows (70)
-     to (77), the misses' (18) and the defects' (k); committed together before [G9] is begun (N3).
+     to (77), the misses' (18) and the defects' (k); committed together before [G9] is begun (N3): relay 61dbbbce at 17:54:06Z (step 37),
+     the card written after it (17:54:52Z, boundary 34488).
+
+    (78) THE HOST'S [CLOSE ; REPEAT b773 events (70)]: THE SUMMARY OF 17:55:06Z. Boundary at transcript :35147, read by the chain read's
+     boundary rule (17:55:22Z); the banks counted by the screens (17:55:30Z), the three parts (the texts but their two flagged lines) and the
+     act's banks read whole (17:55:32Z-17:55:48Z), the ten lines given (:35347, 17:55:53Z, FOUND); the seat's turn ended there (defect
+     (l)). After the author's word: the short form alone (:35358, 17:59:19Z, three lines, FOUND) and the card's ritual CLEAR at 17:59:23Z,
+     before any write.
+
+    (79) THE AUTHOR'S [CLOSE ; REPEAT b773 events (71)]: THE AUTHOR'S WORD OF 17:59:06Z. The word (transcript :35349, 210 characters):
+     "continue the act with [G9] as your ten lines state it, then Component 4 and the closing. The ruling is unchanged. A question, if one
+     arises, goes through rootprompt.py put as the ruling says." Banked verbatim by `tools/standing/append.py b773 preseal` after the wait
+     (17:59:56Z; data/b773_author_words_preseal.txt), its source scratch b773_word_g9.txt counted clean. The seat stood idle from the ten
+     lines at 17:55:53Z to the word, 0.05 h, entered among the idle hours of (R383)(8).
+
+    (80) THE SEAT'S [CLOSE ; NEW]: [G9]'S NAMED LINES READ BEFORE ITS TOOL WAS WRITTEN. Scratch pp773.py and kwic773.py, 18:00:07Z-18:08:01Z:
+     phase1.5/rcurve/R_CURVE_CRITERION.md :262 to :300 (the protocol at :278 to :283), its Chapters 1 and 2 (:29 to :122), the rest of
+     Chapter 6 (:300 to :344) and its headings; the definitions of xi in the paper and in phase1.5/rcurve/P22_REPORT.md, the paper printing
+     xi without the factor s(s-1)/2 at :19 and with it at :138, P22 :61 with it (misses (19)); P22 printing no count of points; the nine
+     lines of A Place to Stand entry (av) names, each holding 25,000, four of them 10,000 (:315, :692, :1410, :1450). Two scratch readers,
+     read only, writing nothing: mptime773.py (18:02:00Z: mpmath 1.3.0, about 5 ms a call at 50 digits) and rproto773.py (18:03:51Z: a
+     prototype of the tracker on zeros 1 to 3, and a planted off-line pair at two placements, 18:03:54Z and 18:04:25Z).
+
+    (81) THE TOOL'S [CLOSE ; NEW]: THE [G9] TOOL, COMMITTED BEFORE ITS RUN. tools/b773_rcurve.py written by the Write tool (18:07:16Z) and
+     set by two Edits before any compile (18:07:49Z, 18:07:52Z: the neighbouring gap written plainly; the beside reading set from the
+     computed result, not written ahead of it); its compile refused an unmatched bracket (18:08:13Z), set by the Edit tool (18:08:16Z),
+     compiled and counted clean (18:08:20Z), staged (18:08:26Z) and committed alone, relay 1f55027e at 18:09:01Z (step 38), before any run
+     (N2); [G9] begun with it, before 22:03:06Z. Its dry route through scratch run773b.py (18:09:43Z-18:13:02Z, 198 s; 191 lines, counted
+     clean and read whole): RERUN HELD, CONTROLS 14 OF 14.
+
+    (82) THE TOOL'S [CLOSE ; NEW]: [G9] WRITTEN, ITS BANK COMMITTED ALONE. `g9 write` (18:13:34Z-18:17:05Z, 210 s, after the wait): THE NAMED
+     LINES READ 30 ; AGREE 30 ; NOT AS NAMED 0 ; NOT FOUND 0 ; RERUN HELD ; ZEROS 30 ; CURVES 30 ; POINTS 750, ON EACH OF THE TWO FORMS ;
+     EXCEPTIONS 0 ; CONTROLS 14 OF 14. data/b773_rcurve_rerun.txt (1639 lines, sha256 de3034fda22aba6b): the protocol's lines as read, the
+     curves of each form, the exceptions NONE, the controls, the 1500 points, and beside, not gating, a planted off-line pair at two
+     placements with no exception on the curve from the line zero (misses (19)); the [G9] section of data/b773_fact_items_read.txt and its
+     json. The papers untouched (scratch ppdiff773.py, 18:17:13Z: no path changed). The bank read at its head and tail, staged alone
+     (18:17:24Z) and committed alone: relay fd5cdc51 at 18:18:02Z (step 39). Its three counts are one line of the closing.
+
+    (83) THE SEAT'S [CLOSE ; REPEAT b773 events (76)]: THE HOOK'S REFUSALS AND THE TOOLS' ERRORS FROM [G8]'S RELAY SIDE TO [G9], BY KIND
+     (scratch errtail773.py and tl772.py over :35018 onward, 18:18:40Z: BASH 32, NOFLAG 0, ERRORS 1). No refusal;
+     data/b773_hook_refusals.txt, untracked, four rows, ENV 3 and PIPE 1. One error: the compile of the [G9] tool refused an unmatched
+     bracket (18:08:13Z), its frames naming the scratch reader in the short form alone.
+
+    (84) THE SEAT'S [CLOSE ; REPEAT b773 events (77)]: [G9]'S RELAY SIDE COMMITTED. The [G9] section of data/b773_fact_items_read.txt and
+     its json; the author's word of 17:59Z in data/b773_author_words_preseal.txt; this bank's rows (78) to (84), the misses' (19) and the
+     defects' (l); committed together before Component 4 is begun (N3). Component 3 ends with it: [G6], [G7], [G8] and [G9].
