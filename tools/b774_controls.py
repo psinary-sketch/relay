@@ -1,0 +1,493 @@
+# -*- coding: utf-8 -*-
+"""tools/b774_controls.py -- (R384)(3), (4), (5), (6), (8), (P): THE DISPATCHES OF b774 IN ITS THREE KERNELS, AND THEIR READS.
+Written for b774 from tools/b770_controls.py (no tools/b773_controls.py stands: b773 wrote no Lean), whose pure readers it imports and does
+not change (the cache's record, the minutes, the axioms, the names' state, the tip's refusal, the tree's modules, SIDE-explicit-formula's
+print_targets.txt reader); its own: the kernels three, the items of (R384) each with the line of its clause, the cap across the act, the
+lanes by kernel, the hour of (3), and the act's names read against each kernel's base.
+
+THE KERNELS ((R384) N5): EF SIDE-explicit-formula, SK SIDE-kernel, LV SIDE-lv-conservation, each by tools/standing/commit.py KERNELS; the
+workflow build-module.yml in each (the input restore in EF's alone); one new empty folder a run under RUNS on the data volume.
+THE ITEMS, each with its clause's line (the licence: the earliest relay commit whose bank carries it, tools/standing/dispatchrows.py):
+  row6 EF (5)(a) ; row4 EF (L)(e) ; row2 EF (L)(c) ; row3 EF (L)(d) ; row5 EF (L)(f) ; witness EF (L)(n)
+  row1 SK (L)(b) ; stmtfile SK (L)(m) ; printsSK SK (8) ; tag6 LV (6) ; t3 LV (5)(e) ; printsLV LV (8)
+THE CAP ((R384)(3), the worklist's MAX_DISPATCHES 32, the price table's upper count): the dispatches numbered 1, 2, ... across the act, all
+kernels; a row past its upper count is printed and asks no question.
+THE LANES: one run read before the next is sent in the same kernel.
+THE HOUR ((R384)(3)): an item's first dispatch no later than LAST_BEGUN, 16 hours after the opening row; a row begun before it goes on.
+THE COMMIT: the remote tip of the branch named by --at, read by one ls-remote; the workflow that runs is that branch's.
+No lean process runs on this host for a dispatch; each run is read by its run id from its downloaded artifact, the exit file governing. The
+kernel's remote is read from its own git config at each call and its account printed masked; no account name is written by this tool.
+
+  control [--bank]                                    the tool's planted controls, printed (data/b774_controls_control.txt with --bank)
+  targets <EF|SK|LV> <rev> [<Module> ...]             the target modules at rev, each a module of the tree: EF with none named, from its
+                                                      print_targets.txt by tools/b770_controls.py targets_of; written to
+                                                      data/b774_targets_<k>_<sha8>.json for --targets-json
+  dispatch <EF|SK|LV> <sha> <n> <item> --at <branch> --targets-json <file> [--restore on|off]
+                                                      the holds, the cap, the series, the lane, the hour, the licence, the commit the
+                                                      remote tip of the branch, the targets; then gh workflow run; the row; the run id
+  status <EF|SK|LV> <run> | download <EF|SK|LV> <run> | errors <EF|SK|LV> <run> | axioms <EF|SK|LV> <run>
+  read <EF|SK|LV> <n> <run>                           the run's read row: exit, stop, errors, axioms, the act's names against the base
+  compare <EF|SK|LV> <run_a> <run_b>                  two runs' axioms files line for line
+"""
+import hashlib
+import io
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+
+T = os.path.dirname(os.path.abspath(__file__))
+RELAY = os.path.dirname(T)
+D = os.path.join(RELAY, 'data')
+for p_ in (T, os.path.join(T, 'standing')):
+    if p_ not in sys.path:
+        sys.path.insert(0, p_)
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+import b774_worklist as K        # noqa: E402
+import dispatchrows as DR        # noqa: E402
+import commit as CT              # noqa: E402  (KERNELS: the kernels' keys and folders, the one source)
+import b770_controls as B        # noqa: E402  (its pure readers, unchanged)
+
+NL = '\n'
+ACT = 'b774'
+ROWS = os.path.join(D, 'b774_dispatch_rows.json')
+CONTROL_BANK = os.path.join(D, 'b774_controls_control.txt')
+RUNS = 'D:/b774-runs'      # ### the artifacts' folder on the data volume, outside every repository; one new empty folder a run
+RUNS_ROLE = 'RUNS'         # ### the name a row gives that folder
+FLOOR = 5000
+STANDARD = ('propext', 'Classical.choice', 'Quot.sound')
+KEYS = {'EF': 'SIDE-explicit-formula', 'SK': 'SIDE-kernel', 'LV': 'SIDE-lv-conservation'}
+WORKFLOW = 'build-module.yml'
+WF = '.github/workflows/build-module.yml'
+RESTORE_KERNELS = ('EF',)  # ### the input restore stands in SIDE-explicit-formula's workflow alone
+OPENING = '2026-12-01T13:49:04Z'       # ### the opening row, relay 672b6ec4 (step 1)
+LAST_BEGUN = '2026-12-02T05:49:04Z'    # ### (R384)(3): 16 hours after the opening row (data/b774_price.txt :48)
+FERRY, CLAUSES = 'data/b774_ferry.txt', 'data/b774_clauses.txt'
+ITEMS = {'row6': ('EF', FERRY, '(5)(a) ROW 6, IN SIDE-explicit-formula'),
+         'row4': ('EF', CLAUSES, '(L)(e) ROW 4, IN SIDE-explicit-formula'),
+         'row2': ('EF', CLAUSES, '(L)(c) ROW 2, IN SIDE-explicit-formula'),
+         'row3': ('EF', CLAUSES, '(L)(d) ROW 3, IN SIDE-explicit-formula'),
+         'row5': ('EF', CLAUSES, '(L)(f) ROW 5, IN SIDE-explicit-formula'),
+         'witness': ('EF', CLAUSES, '(L)(n) THE CEILING WITNESS WITH COMPILED MEMBERS'),
+         'row1': ('SK', CLAUSES, '(L)(b) ROW 1, IN SIDE-kernel'),
+         'stmtfile': ('SK', CLAUSES, '(L)(m) WHAT THE ACT'),
+         'printsSK': ('SK', FERRY, '(8) THE PRINTS, by clause (P)'),
+         'tag6': ('LV', FERRY, '(6) THE TAG OF SIDE-lv-conservation'),
+         't3': ('LV', FERRY, '(5)(e) IN SIDE-lv-conservation'),
+         'printsLV': ('LV', FERRY, '(8) THE PRINTS, by clause (P)')}
+STOPPED = B.STOPPED
+PRINT_LINE = re.compile(r'^\s*#print\s+axioms\s+(\S+)\s*$', re.M)
+
+
+def git(repo, *a):
+    return B.git(repo, *a)
+
+
+def _now():
+    return time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+
+
+def _rows():
+    return json.load(io.open(ROWS, encoding='utf-8')) if os.path.exists(ROWS) else []
+
+
+def kpath(k):
+    if k not in KEYS:
+        sys.exit('### NOT A KERNEL OF THIS ACT: %r (%s)' % (k, ' | '.join(sorted(KEYS))))
+    return CT.KERNELS[KEYS[k]]
+
+
+def remote(k):
+    """(owner/name, owner) from the kernel's own origin; the owner used only to mask prints and to call gh, never written."""
+    u = git(kpath(k), 'remote', 'get-url', 'origin').strip()
+    m = re.search(r'github\.com[:/]([^/\s]+)/([^/\s]+?)(?:\.git)?/?$', u)
+    if not m or m.group(2) != KEYS[k]:
+        sys.exit('### THE REMOTE OF %s NOT READ AS ITS OWN GITHUB REPOSITORY -- nothing done' % KEYS[k])
+    return '%s/%s' % (m.group(1), m.group(2)), m.group(1)
+
+
+def heads_now(k):
+    """[(sha, ref)] from one ls-remote of the kernel's heads."""
+    return [tuple(l.split('\t')) for l in subprocess.run(['git', '-C', kpath(k), 'ls-remote', '--heads', 'origin'], capture_output=True, text=True,
+                                                         encoding='utf-8', errors='replace').stdout.split(NL) if '\t' in l]
+
+
+def bases():
+    return json.load(io.open(os.path.join(RELAY, K.KERNEL_BASES), encoding='utf-8'))
+
+
+# ================================================================================ the refusals, pure
+def dispatch_refusal(k, item, n, rows, read, dk, now=None, restore=None):
+    """why a dispatch is refused before anything is sent, or None. Pure in its arguments."""
+    now = now or _now()
+    if item not in ITEMS:
+        return 'an item (R384) does not order: %r (%s)' % (item, ' | '.join(sorted(ITEMS)))
+    if ITEMS[item][0] != k:
+        return 'the item %s is %s`s, not %s`s' % (item, KEYS[ITEMS[item][0]], KEYS.get(k, k))
+    if (k in RESTORE_KERNELS) != (restore in ('on', 'off')):
+        return 'the input restore %r where %s`s workflow %s it' % (restore, KEYS[k], 'carries' if k in RESTORE_KERNELS else 'does not carry')
+    if read[0] < DR.HOLD:
+        return 'free %d MB under the hold %d' % (read[0], DR.HOLD)
+    low = sorted(v for v, mb in dk.items() if mb < FLOOR)
+    if low:
+        return 'the volume %s under the floor %d MB' % (', '.join(low), FLOOR)
+    if not 1 <= n <= K.MAX_DISPATCHES:
+        return 'dispatch %d past the act`s %d ((R384)(3))' % (n, K.MAX_DISPATCHES)
+    disp = [r for r in rows if r.get('kind') == 'dispatch']
+    if any(r.get('n') == n for r in disp):
+        return 'dispatch %d rowed already' % n
+    if n != 1 + len(disp):
+        return 'dispatch %d is not the next in the series (%d rowed)' % (n, len(disp))
+    reads = set(int(r['run']) for r in rows if r.get('kind') == 'read' and r.get('run'))
+    mine = [r for r in disp if r.get('kernel') == KEYS[k]]
+    if mine and int(mine[-1]['run']) not in reads:
+        return 'dispatch %d (run %s) in %s not yet read: one run read before the next is sent in a kernel' % (mine[-1]['n'], mine[-1]['run'], KEYS[k])
+    if not any(r.get('item') == item for r in disp) and now > LAST_BEGUN:
+        return 'the first dispatch of %s at %s, past the hour %s by which a row is begun ((R384)(3))' % (item, now, LAST_BEGUN)
+    return None
+
+
+def act_names(names, base_names):
+    """the names printed at the run that the kernel's base did not print, in their order."""
+    b = set(base_names)
+    return [x for x in names if x not in b]
+
+
+def names_at(k, rev):
+    """the names a kernel's print step prints at rev: print_targets.txt's lines where it stands, and each #print axioms line of the workflow."""
+    pt = git(kpath(k), 'show', '%s:print_targets.txt' % rev)
+    out = [l.strip() for l in pt.replace('\r', '').split(NL) if l.strip() and not l.strip().startswith('#')]
+    out += [m.group(1) for m in PRINT_LINE.finditer(git(kpath(k), 'show', '%s:%s' % (rev, WF)))]
+    seen, res = set(), []
+    for x in out:
+        if x not in seen:
+            seen.add(x)
+            res.append(x)
+    return res
+
+
+# ================================================================================ targets, dispatch
+def _tj(path_):
+    p = os.path.join(RELAY, path_) if not os.path.isabs(path_) else path_
+    if not os.path.basename(p).startswith('b774_targets_') or not os.path.exists(p):
+        sys.exit('### NOT A TARGETS FILE THIS TOOL WROTE: %r' % path_)
+    return json.load(io.open(p, encoding='utf-8'))
+
+
+def cmd_targets(k, rev, *mods):
+    repo = kpath(k)
+    full = git(repo, 'rev-parse', rev).strip()
+    if mods:
+        ms, bad, n, reader = sorted(set(mods)), [], None, 'the modules named at the call'
+    elif k == 'EF':
+        full, ms, bad, n = B.targets_of(full)
+        reader = 'tools/b770_controls.py targets_of (tools/b757_join.py targets_at through tools/b758_presend.py), unchanged'
+    else:
+        sys.exit('### %s: the target modules are named at the call' % KEYS[k])
+    nt = DR.targets_refused(' '.join(ms), B.module_files(repo, full))
+    print('  %s at %s: names %s ; modules %d ; resolved to no one module %d %s ; modules not of the tree %d %s' % (
+        KEYS[k], full[:8], n, len(ms), len(bad), bad[:4], len(nt or []), (nt or [])[:4]))
+    if bad or nt or not ms:
+        sys.exit('### THE TARGETS REFUSED -- nothing written')
+    out = os.path.join(D, 'b774_targets_%s_%s.json' % (k.lower(), full[:8]))
+    with io.open(out, 'w', encoding='utf-8', newline='\n') as f:
+        f.write(json.dumps(dict(kernel=KEYS[k], rev=full, names=n, modules=ms, refused=bad, at=_now(), reader=reader), indent=1) + NL)
+    print('written data/%s: %d modules at %s' % (os.path.basename(out), len(ms), full[:8]))
+
+
+def _opt(rest, name):
+    return rest[rest.index(name) + 1] if name in rest and rest.index(name) + 1 < len(rest) else None
+
+
+def cmd_dispatch(k, sha, n, item, *rest):
+    rest = list(rest)
+    branch, tjp, restore = _opt(rest, '--at'), _opt(rest, '--targets-json'), _opt(rest, '--restore')
+    if not branch or not tjp:
+        sys.exit('### usage: dispatch <EF|SK|LV> <sha> <n> <item> --at <branch> --targets-json <file> [--restore on|off]')
+    repo = kpath(k)
+    read, dk, rows = DR.free(), B.disk(), _rows()
+    slug, owner = remote(k)
+    full = git(repo, 'rev-parse', sha).strip()
+    tj = _tj(tjp)
+    if tj.get('kernel') != KEYS[k] or tj.get('rev') != full or tj.get('refused') or not tj.get('modules'):
+        sys.exit('### NOT DISPATCHED: the targets file %r read %s at %s against %s at %s, refused %s, modules %d' % (
+            tjp, tj.get('kernel'), str(tj.get('rev'))[:8], KEYS[k], full[:8], tj.get('refused'), len(tj.get('modules') or [])))
+    why = dispatch_refusal(k, item, int(n), rows, read, dk, restore=restore)
+    if why:
+        sys.exit('### NOT DISPATCHED: %s' % why)
+    heads = heads_now(k)
+    why = B.tip_refusal(full, heads, branch)
+    if why:
+        sys.exit('### NOT DISPATCHED: %s' % why)
+    target = ' '.join(tj['modules'])
+    tree = B.module_files(repo, full)
+    nt = DR.targets_refused(target, tree)
+    if nt:
+        sys.exit('### NOT DISPATCHED: targets not modules of the tree at %s: %s' % (full[:8], nt))
+    try:
+        lic = DR.licence(ITEMS[item][1], ITEMS[item][2], by=read[1])
+    except DR.Refused as e:
+        sys.exit(str(e))
+    print('  dispatch %s, %s in %s at %s on %s (restore %s) ; the targets %d modules from %s ; the licence %s %s :%d, committed %s ; free %d MB '
+          'at %s, the hold %d ; volumes %s, the floor %d ; the hour %s' % (n, item, KEYS[k], full[:8], branch, restore or '-', len(tj['modules']), tjp,
+                                                                            lic['bank'], lic['commit'][:8], lic['line'], lic['committed_at'], read[0],
+                                                                            read[1], DR.HOLD, dk, FLOOR, LAST_BEGUN))
+    at0 = _now()
+    cmd = ['gh', 'workflow', 'run', WORKFLOW, '--repo', slug, '--ref', branch, '-f', 'ref=' + full, '-f', 'target=' + target]
+    if k in RESTORE_KERNELS:
+        cmd += ['-f', 'restore=' + restore]
+    r = subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8', errors='replace')
+    print(B.mask((r.stdout or '') + (r.stderr or ''), owner).strip())
+    rows = _rows()
+    if r.returncode != 0:
+        rows.append(DR.row('dispatch_refused', read, kernel=KEYS[k], item=item, n=int(n), sha=full, target=target, at=at0, restore=restore,
+                           at_ref=branch, error=B.mask(r.stderr or '', owner)[:300]))
+    else:
+        m = re.search(r'/runs/(\d+)', r.stdout + r.stderr)
+        rid = m.group(1) if m else ''
+        for _ in range(8):
+            if rid:
+                break
+            time.sleep(5)
+            lst = json.loads(subprocess.run(['gh', 'run', 'list', '--repo', slug, '--workflow', WORKFLOW, '--event', 'workflow_dispatch', '--branch', branch,
+                                             '--limit', '5', '--json', 'databaseId,createdAt'], capture_output=True, text=True, encoding='utf-8').stdout or '[]')
+            new = sorted((x['createdAt'], x['databaseId']) for x in lst if x['createdAt'] >= at0)
+            rid = str(new[0][1]) if new else ''
+        if not rid:
+            sys.exit('### DISPATCHED, NO RUN ID READ BACK in 40 s -- no row written; read `gh run list` by hand and row it before any other dispatch')
+        rows.append(DR.row('dispatch', read, kernel=KEYS[k], item=item, n=int(n), workflow=WORKFLOW, at_ref=branch, restore=restore, sha=full,
+                           target=target, run=int(rid), at=at0, licence=lic, disk_mb=dk, tree=tree, branch_tip=full))
+    DR.write(ROWS, rows)
+    print(dict((x, rows[-1].get(x)) for x in ('kind', 'kernel', 'item', 'n', 'restore', 'at_ref', 'sha', 'run', 'free_mb', 'at')))
+
+
+# ================================================================================ the reads
+def _view(k, run):
+    slug, owner = remote(k)
+    v = subprocess.run(['gh', 'run', 'view', str(run), '--repo', slug, '--json', 'status,conclusion,createdAt,updatedAt,headSha,headBranch,event'],
+                       capture_output=True, text=True, encoding='utf-8', errors='replace')
+    if v.returncode != 0:
+        sys.exit('### THE RUN NOT READ: %s' % B.mask(v.stderr, owner)[:300])
+    return json.loads(v.stdout), slug, owner
+
+
+def _art(k, run, runs=None):
+    return os.path.join(runs or RUNS, '%s-%s' % (k.lower(), run), 'build-module-%s' % run)
+
+
+def _f(art, name):
+    return B._f(art, name)
+
+
+def _printed(art):
+    """the names the run's print step printed: its print_targets.txt where it stands, else its Axioms.lean's #print axioms lines."""
+    pt = [l.strip() for l in _f(art, 'print_targets.txt').replace('\r', '').split(NL) if l.strip() and not l.strip().startswith('#')]
+    return pt or [m.group(1) for m in PRINT_LINE.finditer(_f(art, 'Axioms.lean'))]
+
+
+def cmd_status(k, run):
+    v, _s, _o = _view(k, run)
+    print('  %s run %s: %s, %s ; created %s ; updated %s ; event %s ; the workflow at %s %s ; minutes so far %s' % (
+        KEYS[k], run, v['status'], v['conclusion'] or '-', v['createdAt'], v['updatedAt'], v['event'], v['headBranch'], v['headSha'][:8],
+        B.run_minutes(v['createdAt'], v['updatedAt'] if v['status'] == 'completed' else _now())))
+
+
+def cmd_download(k, run):
+    v, slug, owner = _view(k, run)
+    if v['status'] != 'completed':
+        sys.exit('### THE RUN IS %s -- nothing downloaded (no waiting loop: read its status again later)' % v['status'])
+    dst = os.path.join(RUNS, '%s-%s' % (k.lower(), run))
+    if os.path.exists(dst):
+        sys.exit('### THE RUN`S FOLDER STANDS ALREADY -- nothing downloaded (one new empty folder a run)')
+    os.makedirs(dst)
+    r = subprocess.run(['gh', 'run', 'download', str(run), '--repo', slug, '--dir', dst], capture_output=True, text=True, encoding='utf-8', errors='replace')
+    print(B.mask((r.stdout or '') + (r.stderr or ''), owner).strip() or '(gh printed nothing)')
+    for base, _dirs, files in os.walk(dst):
+        for f in sorted(files):
+            p = os.path.join(base, f)
+            print('  %s %d bytes' % (os.path.relpath(p, dst).replace('\\', '/'), os.path.getsize(p)))
+    if r.returncode != 0:
+        sys.exit('### gh run download exit %d' % r.returncode)
+
+
+def cmd_read(k, n, run):
+    art = _art(k, run)
+    if not os.path.exists(os.path.join(art, 'build_exit.txt')):
+        sys.exit('### NO build_exit.txt IN THE RUN`S FOLDER -- nothing written (download the run first)')
+    v, _slug, _owner = _view(k, run)
+    rows = _rows()
+    d = [r for r in rows if r.get('kind') == 'dispatch' and r.get('kernel') == KEYS[k] and r.get('n') == int(n)]
+    if not d or int(d[0]['run']) != int(run):
+        sys.exit('### DISPATCH %s IS NOT RUN %s IN %s BY ITS ROW -- nothing written' % (n, run, KEYS[k]))
+    if any(r.get('kind') == 'read' and int(r.get('run', 0)) == int(run) for r in rows):
+        sys.exit('### RUN %s READ ALREADY -- nothing written' % run)
+    ex = _f(art, 'build_exit.txt').strip()
+    log = _f(art, 'build.log')
+    mem = _f(art, 'mem.log')
+    ref = _f(art, 'ref.txt').strip().split()
+    errs = [l for l in log.split(NL) if l.startswith('error: ') or ': error' in l]
+    warn_sorry = [l for l in log.split(NL) if 'declaration uses' in l and 'sorry' in l]
+    stop = [l for l in mem.split(NL) if l.startswith('STOP ')]
+    axt = _f(art, 'axioms.txt')
+    targets = _printed(art)
+    ax = B.axioms_read(axt, targets)
+    nums = [int(x) for x in re.findall(r'avail_mb=(\d+)', mem)]
+    verdict = STOPPED if (stop or ex == '143') else 'KERNEL' if ex == '0' else 'BREAKS'
+    axp = B.axioms_print(axt, ax)
+    cr = B.cache_record(_f(art, 'cache_kernel.txt')) if k in RESTORE_KERNELS else {}
+    base = bases().get(KEYS[k])
+    mine = act_names(targets, names_at(k, base) if base else [])
+    ns = B.names_state(axt, ex, mine)
+    rows.append(DR.row('read', DR.free(), kernel=KEYS[k], n=int(n), run=int(run), item=d[0].get('item'), restore_input=d[0].get('restore'),
+                       at_ref=d[0].get('at_ref'), status=v['status'], conclusion=v['conclusion'], workflow_branch=v['headBranch'],
+                       workflow_sha=v['headSha'], workflow_at_ref=v['headBranch'] == d[0].get('at_ref'),
+                       built_ref=ref[0] if ref else None, built_equal=bool(ref) and ref[0] == d[0]['sha'], toolchain=ref[-1] if len(ref) > 1 else None,
+                       build_exit=ex, verdict=verdict, stop=stop[:3], errors=errs[:40], sorry_warnings=len(warn_sorry), targets=len(targets),
+                       axiom_lines=ax['lines'], axiom_within=ax['within'], axiom_outside=dict((a, list(b)) for a, b in ax['outside'].items()),
+                       axiom_missing=ax['missing'][:60], axiom_missing_n=len(ax['missing']), sorryAx=ax['sorryAx'], axioms_print=axp,
+                       axioms_file_lines=len(axt.replace('\r', '').rstrip('\n').split(NL)) if axt.strip() else 0,
+                       axioms_sha256=hashlib.sha256(axt.replace('\r', '').encode('utf-8')).hexdigest(),
+                       cache=cr, restore_kind=B.restore_kind(cr) if cr else None, build_min=B.build_minutes(_f(art, 'build_times.txt')),
+                       run_min=B.run_minutes(v['createdAt'], v['updatedAt']), runner_low_mb=min(nums) if nums else None, at=v['updatedAt'],
+                       base=(base or '')[:8], names=[list(x) for x in ns], artifact='%s/%s-%s/build-module-%s' % (RUNS_ROLE, k.lower(), run, run)))
+    DR.write(ROWS, rows)
+    r = rows[-1]
+    print(dict((x, r[x]) for x in ('kernel', 'n', 'run', 'item', 'restore_input', 'conclusion', 'workflow_at_ref', 'built_ref', 'built_equal', 'build_exit',
+                                   'verdict', 'sorry_warnings', 'targets', 'axiom_lines', 'axiom_within', 'axiom_missing_n', 'sorryAx', 'axioms_file_lines',
+                                   'build_min', 'run_min', 'runner_low_mb', 'free_mb')), 'errors', len(errs))
+    print('  THE AXIOMS PRINT: %s ; the file`s sha256 %s ; the restore`s kind %s' % (axp, r['axioms_sha256'][:16], r['restore_kind']))
+    print('  THE ACT`S NAMES (printed at the run and not at the base %s): %d' % (r['base'], len(ns)))
+    for nm, st, why in ns:
+        print('    %-70s %s %s' % (nm, st, why))
+    for nm, a in sorted(ax['outside'].items()):
+        print('  OUTSIDE THE STANDARD THREE: %s [%s]' % (nm, ', '.join(a)))
+    for nm in ax['missing'][:40]:
+        print('  NO AXIOMS LINE: %s' % nm)
+    for l in errs[:20]:
+        print('  ERR', l[:300])
+
+
+def cmd_errors(k, run):
+    log = (_f(_art(k, run), 'build_part_one.log') + NL + _f(_art(k, run), 'build.log')).split(NL)
+    out, keep = [], 0
+    for l in log:
+        if re.search(r'^(error|warning: .*sorry)', l) or ': error' in l:
+            keep = 16
+        if keep:
+            out.append(l)
+            keep -= 1
+    print(NL.join(out[:300]))
+    print('### LOG LINES %d ; ERROR HEADS %d' % (len(log), len([l for l in log if l.startswith('error') or ': error' in l])))
+
+
+def cmd_axioms(k, run):
+    art = _art(k, run)
+    targets = _printed(art)
+    ax = B.axioms_of(_f(art, 'axioms.txt'))
+    for t in targets:
+        a = ax.get(t)
+        print('  %-80s %s' % (t, 'NO AXIOMS LINE' if a is None else '[%s]%s' % (', '.join(a), '' if set(a) <= set(STANDARD) else '  OUTSIDE')))
+    s = B.axioms_read(_f(art, 'axioms.txt'), targets)
+    print('### TARGETS %d ; AXIOM LINES %d ; WITHIN THE STANDARD THREE %d ; OUTSIDE %d ; MISSING %d ; sorryAx %s' % (
+        len(targets), s['lines'], s['within'], len(s['outside']), len(s['missing']), s['sorryAx']))
+
+
+def cmd_compare(k, run_a, run_b):
+    c = B.axioms_compare(_f(_art(k, run_a), 'axioms.txt'), _f(_art(k, run_b), 'axioms.txt'))
+    print('  the axioms files of runs %s and %s: lines %d and %d ; positions equal %d ; the first difference at line %s ; EQUAL LINE FOR LINE %s' % (
+        run_a, run_b, c['lines_a'], c['lines_b'], c['equal_positions'], c['first_diff'], c['equal']))
+
+
+# ================================================================================ the tool's own controls
+def controls():
+    """[(name, as wanted, detail)]: each refusal planted and read refused, and the clean case read clean."""
+    out = []
+
+    def put(name, ok, det):
+        out.append((name, bool(ok), det))
+
+    rd, dk = (4000, '2026-12-01T16:00:00Z'), {'C:/': 19000, 'D:/': 600000}
+    early, late = '2026-12-01T16:00:00Z', '2026-12-02T06:00:00Z'
+    d1 = dict(kind='dispatch', kernel=KEYS['EF'], item='row6', n=1, run=101)
+    r1 = dict(kind='read', kernel=KEYS['EF'], n=1, run=101)
+    s1 = dict(kind='dispatch', kernel=KEYS['SK'], item='row1', n=2, run=202)
+    clean = dispatch_refusal('EF', 'row6', 1, [], rd, dk, now=early, restore='on')
+    put('clean: the first dispatch, row6 in EF with the restore on', clean is None, clean)
+    for name, args in (('an item not ordered', ('EF', 'row9', 1, [], rd, dk, early, 'on')),
+                       ('an item of another kernel', ('SK', 'row6', 1, [], rd, dk, early, None)),
+                       ('the restore missing in EF', ('EF', 'row6', 1, [], rd, dk, early, None)),
+                       ('the restore given in SK', ('SK', 'row1', 1, [], rd, dk, early, 'on')),
+                       ('free memory under the hold', ('EF', 'row6', 1, [], (2000, early), dk, early, 'on')),
+                       ('a volume under the floor', ('EF', 'row6', 1, [], rd, {'C:/': 4000, 'D:/': 600000}, early, 'on')),
+                       ('past the cap', ('EF', 'row6', K.MAX_DISPATCHES + 1, [], rd, dk, early, 'on')),
+                       ('a number rowed already', ('EF', 'row4', 1, [d1, r1], rd, dk, early, 'on')),
+                       ('not the next in the series', ('EF', 'row4', 3, [d1, r1], rd, dk, early, 'on')),
+                       ('the kernel`s last run unread', ('EF', 'row4', 2, [d1], rd, dk, early, 'on')),
+                       ('a first dispatch past the hour', ('EF', 'row4', 2, [d1, r1], rd, dk, late, 'on'))):
+        w = dispatch_refusal(*args[:6], now=args[6], restore=args[7])
+        put('refused: ' + name, w is not None, w)
+    w = dispatch_refusal('SK', 'row1', 2, [d1], rd, dk, now=early)
+    put('clean: another kernel`s lane while EF`s run is unread', w is None, w)
+    w = dispatch_refusal('EF', 'row6', 3, [d1, r1, s1], rd, dk, now=late, restore='on')
+    put('clean: a begun item after the hour', w is None, w)
+    sha = 'a' * 40
+    w1 = B.tip_refusal(sha, [(sha, 'refs/heads/main')], 'main')
+    w2 = B.tip_refusal(sha, [('b' * 40, 'refs/heads/main'), (sha, 'refs/heads/push-b774-row2')], 'main')
+    put('the commit the remote tip of the branch: read clean, and refused at another branch`s tip', w1 is None and w2 is not None, w2)
+    an = act_names(['A.x', 'B.y', 'C.z'], ['B.y'])
+    put('the act`s names: those printed and not at the base', an == ['A.x', 'C.z'], an)
+    t = DR.targets_refused('Kernel.ProductFormula_Cpow Kernel.Nope', ['Kernel/ProductFormula_Cpow.lean'])
+    put('a target that is no module of the tree refused', len(t) == 1 and 'Kernel.Nope' in t[0], t)
+    lic = []
+    for item, (k, bank, needle) in sorted(ITEMS.items()):
+        try:
+            lic.append((item, DR.licence(bank, needle)['line']))
+        except DR.Refused as e:
+            lic.append((item, 'REFUSED %s' % str(e)[:60]))
+    put('each item`s clause line read in its committed bank', all(isinstance(x, int) for _i, x in lic), lic)
+    return out
+
+
+def cmd_control(*a):
+    out = controls()
+    L = ['## THE CONTROLS OF tools/b774_controls.py (%s)' % _now()]
+    L += ['  %s %s -- %s' % ('AS WANTED' if ok else 'NOT AS WANTED', nm, det) for nm, ok, det in out]
+    good = sum(1 for _n, ok, _d in out if ok)
+    L += ['### ### **THE CONTROLS: CASES %d ; AS WANTED %d.**' % (len(out), good)]
+    print(NL.join(L))
+    if '--bank' in a:
+        prior = io.open(CONTROL_BANK, encoding='utf-8').read() if os.path.exists(CONTROL_BANK) else (
+            'b774 -- THE CONTROLS OF tools/b774_controls.py, appended by its control --bank' + NL + NL)
+        with open(CONTROL_BANK + '.tmp', 'w', encoding='utf-8', newline='\n') as fh:
+            fh.write(prior.rstrip(NL) + NL + NL + NL.join(L) + NL)
+        os.replace(CONTROL_BANK + '.tmp', CONTROL_BANK)
+        print('appended to data/b774_controls_control.txt')
+    sys.exit(0 if good == len(out) else 1)
+
+
+def main(argv):
+    if not argv:
+        sys.exit(__doc__)
+    c, a = argv[0], argv[1:]
+    if c == 'control':
+        cmd_control(*a)
+    elif c == 'targets' and len(a) >= 2:
+        cmd_targets(*a)
+    elif c == 'dispatch' and len(a) >= 4:
+        cmd_dispatch(*a)
+    elif c in ('status', 'download', 'errors', 'axioms') and len(a) == 2:
+        dict(status=cmd_status, download=cmd_download, errors=cmd_errors, axioms=cmd_axioms)[c](*a)
+    elif c == 'read' and len(a) == 3:
+        cmd_read(*a)
+    elif c == 'compare' and len(a) == 3:
+        cmd_compare(*a)
+    else:
+        sys.exit(__doc__)
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])
