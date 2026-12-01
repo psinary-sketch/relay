@@ -1,0 +1,88 @@
+b774 -- THE INTAKE OF THE RULING`S BLOCK, (R382)(4) [S2], ONE DRY RUN OVER data/b774_ferry.txt (tools/standing/intake.py, 2026-12-01T14:35:18Z)
+
+### each mismatch between the ruling and what the tools match: the block`s keys, the holds clause (handoff.py`s HOLD), the place
+### clause (handoff.py`s PLACE), the title against the act`s TITLE_NEEDLES, each cited path and line; nothing written but this bank.
+
+
+## BLOCK
+  OK        act : block 'b774' ; asked 'b774' ; the ACT line 'b774'
+  MISMATCH  ceiling_hours : block '36' ; (3)`s THE CEILING None
+  OK        last_slice_begun_by_hour : block '16' ; (3)`s begun by hour '16'
+  MISMATCH  paper_served : block 'A Place to Stand' ; THE PAPER THIS ACT SERVES None
+  OK        clause (1) corrigendum : (1) b773 AT ITS WEIGHT, AND THE CORRIGENDUM. b773 closed at relay 99fb
+  OK        clause (2) place : (2) THE ACT'S PLACE. By the author's answer at b773's root, "The middl
+  OK        clause (3) price : (3) STEP ZERO, THE PRICE AND THE CEILING. The standing step-zero reads
+  OK        clause (4) rows 1 to 5 and the ceiling witness : (4) ROWS 1 TO 5 AND THE CEILING WITNESS, by the clauses (L)(a) to (L)(
+  OK        clause (5) rows added : (5) ROWS ADDED SINCE 2026-11-27, each with one line in the same bank a
+  OK        clause (6) the tag : (6) THE TAG OF SIDE-lv-conservation. v0.14.0 holds 15 Lean files; main
+  OK        clause (7) the library : (7) THE LIBRARY, READ AT ITS CURRENT COMMIT. A read, with no Lean writ
+  OK        clause (8) the prints : (8) THE PRINTS, by clause (P) of part 2, the prints clause of 2026-11-
+  OK        clause (9) left to the acts after : (9) WHAT THIS ACT LEAVES TO THE ACTS AFTER, each named by one line of 
+  OK        clause (10) defaults : (10) THE DEFAULTS THIS RULING CARRIES, each the author's, each entered
+  OK        clause (11) block : (11) THE BLOCK, for the intake of (R382)[S2]; its keys are the seat's 
+  OK        clause (12) root : (12) THIS ACT'S ROOT. One question at the root: the act of the papers'
+  MISMATCH  clause (13) holds : clause (13) is not the line handoff.py`s HOLD reads
+  OK        expectations : block N1 N2 N3 N4 N5 ; the ferry N1 N2 N3 N4 N5
+  READ      default root_not_ready : root_not_ready=recommended
+  READ      default papers_captures : papers_captures=stage_after_masked_read
+  READ      default price_over_ceiling : price_over_ceiling=carry_from_the_end
+  READ      default seal_and_close_order : seal_and_close_order=change_if_priced_within_1.5h
+  MISMATCH  texts : a part 'none' is no "<K> -> <file>"
+  OK        root_question : the root clause (12) ; parts 3 ; not in it NONE
+  READ      kind : LEAN AND NO PAPER
+
+## HOLDS
+  MISMATCH  the holds clause : ABSENT: no line opening "(n) THE DRAFT stands at" (handoff.py`s HOLD, :65) ; the second shape 0
+
+## PLACE
+  OK        the place clause : :12 (handoff.py`s PLACE, :61)
+
+## TITLE
+  VACUOUS   the title : no composed title (data/b774_findings.json not written before the record): the act`s 14 needles read against nothing
+
+## PATHS
+  OK        CLAUDE.md : relay ; OK
+  OK        data/b774_ferry.txt : relay ; OK
+  OK        data/b773_misses.txt : relay ; OK
+  OK        data/b774_clauses.txt : relay ; OK
+  OK        phase1.5/simplicity/ALL_ZEROS_SIMPLE.md : PLACE-papers ; OK
+  OK        data/b724_orders_triage.txt : relay ; OK
+  OK        data/b773_author_answers.txt : relay ; OK
+  OK        data/b774_middle_cut.txt : relay ; THE ACT`S OWN, TO BE WRITTEN
+  OK        data/b773_entries.txt : relay ; OK
+  OK        data/b773_spira_reading.txt : relay ; OK
+  OK        FINDINGS.md : PLACE-papers ; OK
+  OK        data/b771_closing.txt : relay ; OK
+  OK        THE_FINDINGS_AS_THEY_STAND.md : PLACE-papers ; OK
+  OK        tools/class_scheme.py : relay ; OK
+  OK        data/standing_clauses_v9.txt : relay ; OK
+  OK        tools/ferry_scan.py : relay ; OK
+  OK        tools/registration_gate.py : relay ; OK
+  OK        data/b773_closing.txt : relay ; OK
+  OK        data/b773_events.txt : relay ; OK
+  OK        data/b773_defects.txt : relay ; OK
+  OK        data/b773_price.txt : relay ; OK
+  OK        data/b773_steps.json : relay ; OK
+  OK        data/b773_ferry.txt : relay ; OK
+  OK        OPEN_TRAILS.md : PLACE-papers ; OK
+  OK        REGISTRY.md : PLACE-papers ; OK
+
+## LINES
+  OK        data/b724_orders_triage.txt :22 : the file`s lines 531
+  OK        data/b771_closing.txt :247 : the file`s lines 2041
+  OK        data/b771_closing.txt :673 : the file`s lines 2041
+  MISMATCH  THE_FINDINGS_AS_THEY_STAND.md :493 : the file`s lines UNREAD
+  OK        OPEN_TRAILS :19909 : the file OPEN_TRAILS.md`s lines 19915
+  OK        OPEN_TRAILS :16431 : the file OPEN_TRAILS.md`s lines 19915
+  OK        OPEN_TRAILS :19785 : the file OPEN_TRAILS.md`s lines 19915
+
+## THE MISMATCHES, NAMED
+  (1) BLOCK / ceiling_hours: block '36' ; (3)`s THE CEILING None
+  (2) BLOCK / paper_served: block 'A Place to Stand' ; THE PAPER THIS ACT SERVES None
+  (3) BLOCK / clause (13) holds: clause (13) is not the line handoff.py`s HOLD reads
+  (4) BLOCK / texts: a part 'none' is no "<K> -> <file>"
+  (5) HOLDS / the holds clause: ABSENT: no line opening "(n) THE DRAFT stands at" (handoff.py`s HOLD, :65) ; the second shape 0
+  (6) LINES / THE_FINDINGS_AS_THEY_STAND.md :493: the file`s lines UNREAD
+  VACUOUS: TITLE / the title
+
+### ### **THE INTAKE OF b774`S RULING: MISMATCHES 6 ; THE BLOCK 10 KEYS, 16 OK, 5 READ, 4 MISMATCHED ; THE HOLDS 1 MISMATCHED ; THE PLACE 1 OK ; THE TITLE VACUOUS ; THE PATHS 25 OK ; THE LINES 6 OK, 1 MISMATCHED.**
