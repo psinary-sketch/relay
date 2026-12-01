@@ -445,6 +445,7 @@ W_WORDS = (('relay/HANDOFF.md', '(R384) Component 4, the close as the standing c
            ('SIDE-kernel/Kernel/SimplicityRouteE.lean', '(R384)(4), (L)(c): one docstring line at the placeholder :82, not removed'),
            ('SIDE-kernel/Kernel/PoissonExhaustion.lean', '(R384)(5)(d): one line beneath the comment at :50-:57, the comment not removed'),
            ('SIDE-kernel/Kernel/StormerTest.lean', '(R384)(4), (L)(m): divideOut at :6 renamed with its uses in that file, ahead of the tag, where the act tags SIDE-kernel'),
+           ('SIDE-kernel/Bridge/OnePageStatement.lean', '(R384)(4), (L)(m): the statement file`s three rows in SIDE-kernel under W-ORD-STATEMENT-FILE (OPEN_TRAILS :18987), in the form of SIDEExplicitFormula/OnePageStatement.lean, priced at data/b774_price.txt :30 and built within the act`s hours'),
            ('SIDE-kernel/lakefile.lean', '(R384)(4), (L)(b), (L)(c): the library`s roots, where the new file of row 1 or DerivativeEngine.lean needs one'),
            ('SIDE-kernel/.github/workflows/*', '(R384)(8), (P)(b): the workflow`s print list, the order`s entries for this kernel and product_formula_rat, one workflow write'),
            ('SIDE-kernel/AxiomCheck_ProductFormula.lean', '(R384)(8), (P)(b): the scratch file of its own importing Kernel.ProductFormula_Clean and no other module of the kernel'),
