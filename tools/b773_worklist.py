@@ -954,7 +954,8 @@ CHAIN = (('sz_set', '383d339b'), ('corr', 'd31c8d4a'),
          ('c4_ceiling', '55eb6291'), ('c4_c1ceiling', '06b87070'), ('c4_probes', 'a2dbd6ce'), ('c4_probes2', '6157b677'),
          ('c4_reprobe', '7a4f2609'), ('face_tool', '98c8e227'), ('face_fix', 'a4874724'), ('handoff', '5cff3785'),
          ('handoff_chain', '81777f02'), ('c4_scores_n2', 'ca8e13cc'), ('c4_blocks', '2f6b4f2f'), ('c4_face', '6727ef37'),
-         ('c4_prevdry', '8c38cf94'), ('c4_blocks2', 'c5201130'), ('c4_face2', 'b4c45c42'))
+         ('c4_prevdry', '8c38cf94'), ('c4_blocks2', 'c5201130'), ('c4_face2', 'b4c45c42'), ('c4_gatebanks', 'd16d1b28'),
+         ('c4_row129', '72b3a668'), ('c4_face3', 'fa12722d'), ('gate', '3f8934ab'))
 # ### b773, Component 4 (the Edit tool, 2026-11-30, at the touch read: the entry's dry sent at 22:03:29Z naming da56360b, step 40, last): steps
 # ### 41 to 44 appended from their subjects in the step bank and, for steps 42 and 43, their file lists (21:58:32Z) (data/b773_touch.txt (14));
 # ### steps 45 and 46 given as made (22:21Z), later commits given to CHAIN as made
@@ -1079,7 +1080,11 @@ CHAIN_WORDS.update({'sz_set': 'the worklist given STEPZERO_BANKS and STEPZERO_SC
                     'c4_face': 'the face by its tool over the block file given ca8e13cc, thirty-seven summaries, the face lacking none',
                     'c4_prevdry': 'the prev-mode dries of the ten parts each SOURCES OK and the print CLEAR, standing-a2 stopped by the harness at low memory and restarted on the word of the author, events rows (124) to (126) and defects (v) and (w)',
                     'c4_blocks2': 'the face block file given steps 59 to 61 at its Component 4 paragraph with the write list regenerated, the chain given 8c38cf94 and the card at boundary 48282',
-                    'c4_face2': 'the face by its tool over the block file given c5201130, thirty-eight summaries, defects (a) to (w), the question typed straight and the answer of the author named'})
+                    'c4_face2': 'the face by its tool over the block file given c5201130, thirty-eight summaries, defects (a) to (w), the question typed straight and the answer of the author named',
+                    'c4_gatebanks': 'the gate first run CLEAR and the gate banks not satisfiable on six count predictions of the face, each set in the block file with the act module unchanged, the chain words given to steps 52 to 63, events rows (127) and (128) and defect (x), the summaries reader at thirty-nine',
+                    'c4_row129': 'the summary of 05:17Z entered as events row (129) with the face tool summaries reader at forty, the block file given step 64 and the summary with the write list regenerated, the card at boundary 49052',
+                    'c4_face3': 'the face by its tool over the block file given 72b3a668, forty summaries, defects (a) to (x), its count predictions none, the card at boundary 49699',
+                    'gate': 'the gate commit with its subject composed by the one-call tool from its banks, the gate set of thirteen after the gate second run CLEAR and the gate banks jointly satisfiable'})
 CHAIN_WORDS_B772 = ({'corr': 'b772 at its weight and the corrigendum by (R383)(1), one line each, the corrigenda row (92) and events rows (18) and (19)',
                     's1_tools': '[S1] the four act tools as standing templates served by fold.py with the act as an argument, the act module divided by actfile.py, the snapshot tool and the controls committed before any run at v1.39.0',
                     's1_arms': '[S1] the standing arms written by actfile.py from b770 and b772, 74 blocks, at v1.39.1',
