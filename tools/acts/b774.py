@@ -406,13 +406,20 @@ def runner_ok(S):
             and not os.path.exists(os.path.join(D, 'b774_carry_acts.txt')) \
 #⟪END⟫
 #⟪OVERRIDE checks MARK 70c819b3e902 1 REPAIR (needle)⟫
-        and (_ for _ in ()).throw(SystemExit('### b774`s a probe`s needle (OVERRIDE checks MARK 70c819b3e902 1 REPAIR (needle)) IS A CARRIED STUB (tools/standing/carry.py v1.34.0): written for the act before use -- NOTHING COMPOSED'))   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the body carried, 1 code lines, stands in the carry`s diff bank
+        and not any('report' in t for t in K.SEALED if t != 'standing/reportdry.py') and 'b774_report.py' not in (S['sealj'].get('tools') or {})   # ### b774, Component 4 (the Edit tool, 2026-12-01, the act part's probe refusing to compile the checks render at 20:09:01Z): the carried stub set for the act, b773's body (tools/acts/b773.py :394) with the act's name; no tool of b774 carries the word
 #⟪END⟫
 # ### b754, Component 7 (the Edit tool): G-CONVERSION-ONE's needle `def conv(` read tools/b754_c2_check.py's Dirichlet convolution
 # ### conv(A, B, cut) as a second text conversion (the probe's LIVE FAIL); the needle tightened on content to the conversion's own shape, a
 # ### one-argument def conv (b652_record's conv(t)), which a planted `def conv(t):` still meets
 #⟪OVERRIDE checks MARK 02e1cbdc95b7 8 REPAIR (needle)⟫
-    raise SystemExit('### b774`s a probe`s needle (OVERRIDE checks MARK 02e1cbdc95b7 8 REPAIR (needle)) IS A CARRIED STUB (tools/standing/carry.py v1.34.0): written for the act before use -- NOTHING COMPOSED')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the body carried, 8 code lines, stands in the carry`s diff bank
+    toks = ['def _' + P, 'def ' + P, '._' + P, '.' + P, ' ' + P, '(' + P, '=' + P, 'Q.' + 'line_of', 'Q.' + 'guard_absent', 'Q.' + 'append_to']
+    one_arg = re.compile(r'(?m)^\s*def ' + r'conv\(\s*\w+\s*\)')
+    bad = []
+    for f in sorted(os.listdir(T)):
+        if (f.startswith('b774_') and f.endswith('.py')) or f in REPAIRED_TOOLS or f in NEW_TOOLS:   # ### b774, Component 4 (the Edit tool, 2026-12-01, the act part's probe refusing to compile the checks render at 20:09:01Z): the carried stub set for the act, b773's body (tools/acts/b773.py :400-:407) with the act's name
+            t = strip_prose(read(os.path.join(T, f)))
+            if any(x in t for x in toks) or one_arg.search(t):
+                bad.append(f)
 #⟪END⟫
 # ### b754, Component 4 (the Edit tool): the closing's counter line with the repeat count beside it (Component 4 of (R364): the counter
 # ### line "CLAIM n, CLOSE m, REPEAT r of t"; v9 row (83): "the closing prints the count of repeats")
@@ -435,7 +442,7 @@ def runner_ok(S):
 # ### b754, Component 4's probe: G-LISTINGS-BEFORE-CLAUSES read no listing -- step zero ran `git -C D:/relay branch -v --merged main --list`
 # ### (12:2xZ, before the first delete), and the needle `branch\s+--merged` takes no flag between the two words; widened to flags before --merged
 #⟪OVERRIDE checks MARK 50e2a7dc436a 1 REPAIR (needle)⟫
-    raise SystemExit('### b774`s a probe`s needle (OVERRIDE checks MARK 50e2a7dc436a 1 REPAIR (needle)) IS A CARRIED STUB (tools/standing/carry.py v1.34.0): written for the act before use -- NOTHING COMPOSED')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the body carried, 1 code lines, stands in the carry`s diff bank
+    S['first_listing_ts'] = _first_ts(cmds, lambda c: re.search(r'branch(?:\s+-[\w-]+)*\s+--merged', c) is not None)   # ### b774, Component 4 (the Edit tool, 2026-12-01, the act part's probe refusing to compile the checks render at 20:09:01Z): b773's widened needle (tools/acts/b773.py :430) -- b774 lists no branch by --merged and deletes none ((R384)(13) removes no kernel branch, the worklist's DELETE none, data/b774_events.txt (18)), so the arm reads b774 as it stands
 #⟪END⟫
 # ### b754, Component 4's dry composition: v1.27.0's rdn (repair (7)) refuses a missing file, and the record reads three banks the root and the
 # ### close write -- the answers bank, the answer check and the events bank -- before they can exist (the entry's dry composition for the touch
@@ -511,7 +518,10 @@ def runner_ok(S):
 # ### removed; the ledger exclusion unchanged. The arm stands in tools/standing/arms.py's RETIRED and is not in the run list; read so, its
 # ### template line :971 would fire on N3's label of the landed entry (record.tpl :2444, a string naming FINDINGS.md), not edited here
 #⟪OVERRIDE checks MARK 295ca0b779b3 2 REPAIR (needle)⟫
-    raise SystemExit('### b774`s a probe`s needle (OVERRIDE checks MARK 295ca0b779b3 2 REPAIR (needle)) IS A CARRIED STUB (tools/standing/carry.py v1.34.0): written for the act before use -- NOTHING COMPOSED')
+    # ### b764 to b773, each (the Edit tool): the carried stub's refusal taken out, b763's body kept as it stood (the arm RETIRED);
+    # ### b774, Component 4 (the Edit tool, 2026-12-01): again, b773's two lines as they stood (tools/acts/b773.py :508-:509)
+    return bool(n) and '_commands.json' in n and "_dispatch_rows.json' % ACT" in n and 'N2_CONTROLS' in n and '_first_add(' in n \
+        and "_walk.txt' % ACT" in n and '_seal_hashes.json' in n and '_steps.json' in n and 'jl(HASHES)' in n \
 #⟪END⟫
 # ### b754, (R364)(2)(iii): b753's override of G-DELETES-ONE-BRANCH retired, the template's line reading the kept clause through standing.allow.kept_clause in either wording
 # ### b754, Component 7 (the Edit tool), step [5]: the gate banks' route ran the regspec as tools/b754_regspec.py, a file the fold does not
@@ -1336,7 +1346,11 @@ def research_reproduces_ok(S):
     ('G-PP-SCOPE', 'the papers` repository`s changed files on main against the act`s list, the worklist`s PP_EDITED (ERRATA, OPEN_TRAILS, REGISTRY, BIBLIOGRAPHY, the method canon and the held document by the groups of (R384)(5); FINDINGS: the entry with the corrigendum; OPEN_TRAILS: the trail; (R384)(1), (5), N5); no rename (N5)',   # ### b774, Component 4 (the Edit tool, 2026-11-30): (R384)'s seven files, where b773's two stood
 #⟪END⟫
 #⟪SECTION checks 60⟫
-    raise SystemExit('### b774`s a block reading an act ordinal or the read-first needles (SECTION checks 60) IS A CARRIED STUB (tools/standing/carry.py v1.34.0): written for the act before use -- NOTHING COMPOSED')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the body carried, 1 code lines, stands in the carry`s diff bank
+    # ### b774, Component 4 (the Edit tool, 2026-12-01, the carried stub's refusal taken out before any run of the arm; b773's form,
+    # ### tools/acts/b773.py :1344-:1348): b773 CLOSED at relay 99fb5b2c with its root 74f285c2 in data/act_roots.txt ((R384)(1)); its
+    # ### trail head as OPEN_TRAILS :19863 carries it (scratch ppgrep774.py, 20:10:03Z, one hit), the dash typographic as the landed file
+    # ### holds it; the template's continuation asks b773's root line once
+    ('G-PRIOR-CLOSED-PUSHED', 'b773`s trail record on OPEN_TRAILS (:19863) and its root in the chain', lambda S: '### b773 — lane two, act two hundred, The record’s upkeep, under (R383)' in S['ot']
 #⟪END⟫
 # ### (carried; b760 moves no main): a main at a sitting tip, its tags unmoved, is not a move against b758's face
 # ### b773, Component 5 (the Edit tool, defect (t)): the command bank's json kept every command whole (record.tpl :612, its mark read by
