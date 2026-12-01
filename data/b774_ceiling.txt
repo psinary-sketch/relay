@@ -1,0 +1,47 @@
+b774 -- THE CEILING READ BEFORE THE LOCK, (R384)(3): 36 HOURS FROM THE OPENING ROW, A ROW NOT BEGUN BY HOUR 16 NOT BEGUN, READ-ONLY (2026-12-01T18:29:32Z)
+
+## THE CONTROLS
+  (1) the table read whole by its own sum (data/b774_price.txt :37): step zero 0.74 h plus its 18 summed rows at their lower figures read at their kind, against its lower sum 28.73: 28.73 -> AS WANTED
+  (2) the opening row read from the step rows (step 1, relay 672b6ec4, 13:49:04) against the table`s opening row 13:49:04 -> AS WANTED
+  (3) (3)`s ceiling and its hour read from the ruling (data/b774_ferry.txt :14): 36 hours from the opening row, a row not begun by hour 16 not begun, the bar 2026-12-02T05:49:04Z (the table`s 2026-12-02T05:49:04Z), the end 2026-12-03T01:49:04Z (the table`s 2026-12-03T01:49:04Z) -> AS WANTED
+  (4) the author`s words read from the preseal bank: 2, at 13:36:46, 13:36:48; after the opening row 0, so no idle stretch ends in a word of the author -> AS WANTED
+  (5) the last row begun, (L)(j)`s tags, read from the capture of SIDE-explicit-formula`s tag (the run that made v0.47 at 2026-12-01T18:18:38Z, one stamp above it of 4): at or before the bar 2026-12-02T05:49:04Z: yes -> AS WANTED
+  (6) each row named done is a row of the table and each commit it names a step row: done 17, absent 0 [], unstepped 0 [] ; left 1 (close) ; not summed 1 ((p)) -> AS WANTED
+  (7) the close row, b773`s close less its pass and its rows 80 to 81 with the remote heads (data/b774_price.txt :36): 12.23 h, b773`s 14.80 h beside -> AS WANTED
+  (8) PLANTED: a read 6.00 h later moves the spent hours and the close by 6.00 h each (4.67 -> 10.67 ; 16.90 -> 22.90), and a read at 26.00 h prints "THE ACT WOULD PASS 36 h AT ITS CLOSE" (the close at 38.23 h) -> AS WANTED
+  (9) PLANTED: a last row begun 57 s past the bar read as past it: True -> AS WANTED
+
+## THE ROWS DONE, BY NAME (each row of (1) and (4) to (8) and (L)(j) ended; the hours they took stand in the spent hours)
+  (1)               the corrigendum, data/b774_corrigendum.txt and .json, relay bd296e1b (step 7) (events (24))
+  route             the kernel route at v1.40.1: relay 3ac187be (step 8), relay a78cf1cf (step 9), relay 108f6dbe (step 10), relay 6a63d18e (step 11) (events (26))
+  tool              the dispatch tool: relay 88b24836 (step 12), its controls 18 of 18 relay 2208a329 (step 13) (events (27))
+  (5)(a) row 6      SIDE-explicit-formula main moved forward to cc2f3ba8 (no commit of the act), dispatch 1 run 46681635822 KERNEL; its rows relay 39846167 (step 17)
+  (L)(b) row 1      SIDE-kernel 8e26c992 (step 14), SIDE-kernel 91c599e2 (step 15), dispatch 2 run 46682886113 KERNEL
+  (L)(e) row 4      SIDE-explicit-formula bbb6b1e4 (step 16); built with rows 2, 3 and 5 at f1bb361f
+  (L)(c) row 2      SIDE-explicit-formula 4bb1d515 (step 18), SIDE-explicit-formula f1bb361f (step 21), runs 46691730973 and 46696087455 (KERNEL), read at relay 471a4452 (step 23)
+  (L)(d) row 3      in the commits and runs of row 2
+  (L)(f) row 5      in the commits and runs of row 2
+  (L)(n)            in the commits and runs of row 2
+  (5)(d) and lines  SIDE-kernel 60d9364d (step 19), SIDE-kernel fb710d32 (step 24)
+  (L)(m) file       Bridge/OnePageStatement.lean in SIDE-kernel fb710d32 (step 24), run 46700088466 KERNEL, read at relay 932c2cf0 (step 27)
+  (6) the tag       SIDE-lv-conservation 1b56568c (step 30), SIDE-lv-conservation 803b29d6 (step 33), runs 46706604161 and 46709233442 KERNEL, banked at relay 527939fb (step 35)
+  (5)(e)            SIDE-lv-conservation e41bc85f (step 31), graded at relay 0641d63b (step 34)
+  (7) library       data/b774_library.txt at relay a9cd8ddc (step 36)
+  (8) the prints    SIDE-kernel 4705c562 (step 25), SIDE-lv-conservation 30adba6c (step 32), runs 46701732874 and 46710880513 KERNEL, banked at relay 0641d63b (step 34) and relay a9cd8ddc (step 36)
+  (L)(j) the tags   SIDE-explicit-formula v0.47 at f1bb361f, SIDE-kernel v1.9 at 4705c562 and SIDE-lv-conservation v0.15.0 at 803b29d6, each by tools/push_gated.sh after main read back; the first capture at relay 526a5b02 (step 38)
+
+## THE ROWS LEFT, AT THE TABLE`S FIGURES (data/b774_price.json)
+  close             12.23 h (upper 18.03 h ; dispatches 0-0)
+
+## NOT SUMMED AND NOT TAKEN (data/b774_misses.txt (9))
+  (p)                0.32 h (upper  1.50 h ; dispatches 1-3): not built at this act, W-ORD-DETECTION-DUAL standing at this price, named in the closing as carried
+
+## THE READING
+  spent from the opening row (2026-12-01T13:49:04Z, step 1) to 2026-12-01T18:29:32Z: 4.67 h
+  the last row begun: (L)(j)`s tags, at 2026-12-01T18:18:38Z, 4.49 h from the opening row, before the bar of (3) at 2026-12-02T05:49:04Z (16 h); no row of (4) to (8) carried by the bar; dispatches 9 of the cap 32
+  the ceiling: 36 h from the opening row, to 2026-12-03T01:49:04Z ((3); the amendment row moves no hour)
+  the seat idle before an author`s word: none; the author`s two words of 2026-12-01 (13:36:46Z, 13:36:48Z) stand before the opening row
+  left: 31.33 h of 36 h (no reserve named by (R384)(3))
+  the close at the table`s close row from this read (data/b774_price.txt :36: b773`s close less the moved runs, 12.23 h, b773`s 14.80 h beside): the close at 16.90 h from the opening row: within the ceiling; at b773`s 14.80 h, at 19.47 h: within the ceiling
+
+### ### **THE CEILING READ BEFORE THE LOCK ((R384)(3), read-only, 18:29:32Z): SPENT 4.67 h FROM THE OPENING ROW ; THE LAST ROW BEGUN, (L)(j)`S TAGS, AT 18:18:38Z, 4.49 h FROM THE OPENING ROW ; LEFT 31.33 h OF 36 h ; IDLE 0.00 h ; THE CLOSE AT THE TABLE`S 12.23 h, 16.90 h FROM THE OPENING ROW ; WITHIN THE CEILING.**

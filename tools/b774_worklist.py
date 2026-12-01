@@ -713,7 +713,7 @@ B714_RECORD = '55351c7f'     # ### the last record commit (relay), b773's
 B714_ROOT = '74f285c2431978460f8c0d0d2a26fe54a92d31d353c75a9acccb493c6b37f6a3'   # ### the last root, b773's, data/act_roots.txt's last row
 B723_ROOT_BANKS = 'f0a6baad'  # ### the last root commit, b773's, the banks its root rode with
 # ### later stages: the commits of the components, read from the logs after each was made (None until made)
-C1_STANDING = None           # ### (R384)(10)(d): set where the seal's and the close order's change is made at step zero; else none
+C1_STANDING = ('ab982967', '108f6dbe')   # ### (R384)(10)(d): set where the seal's and the close order's change is made at step zero; else none. b774, Component 4 (the Edit tool, 2026-12-01): made, tools/standing/ v1.40.0 at relay ab982967 (step 2), and the kernel route v1.40.1 at relay 108f6dbe (step 10), each STANDING_REPAIRS's row
 # ### (R382)(4), (5): the act's 22 commits under tools/standing/, v1.39.0 to v1.39.21, oldest first, each carrying VERSION (scratch
 # ### facts772c4.py, 14:03:49Z); b772, Component 4 (the Edit tool, 2026-11-29): set where step zero left None
 C1_LOCKGATE = ''     # ### b774: the lock gate served by tools/standing/fold.py lockgate ([S1] in force, no act-numbered copy), set when its cite is made
@@ -779,7 +779,7 @@ C1_CEILING_B767 = '72861d88'      # ### b767 (R377)(3): the ceiling read before 
 C1_CEILING_B766 = '15008621'      # ### b766 (R376)(3): the ceiling read after (4)(c), data/b766_ceiling.txt, UNDER BY 4.58 h, NOTHING CARRIED (step 26, 10:16:16Z, events (52)); the carry had left b765's LEFT EMPTY marker by (R375)(3)
 C1_CEILING_B765 = None       # ### b765's: no ceiling bank
 C1_CEILING_B764 = 'f0ad4589'   # ### b764's, kept beside
-C1_PP = None                 # ### PLACE-papers: the ledger lines Component 1 writes (the corrigendum's orders, row 6's lines), at the ends of FINDINGS.md and OPEN_TRAILS.md ((R384)(1), (5)(a), N4); set as made
+C1_PP = 'd77d1bf3'           # ### PLACE-papers: the ledger lines Component 1 writes (the corrigendum's orders, row 6's lines), at the ends of FINDINGS.md and OPEN_TRAILS.md ((R384)(1), (5)(a), N4); set as made: b774, Component 4 (the Edit tool, 2026-12-01, the act part's probe stopping on this None at 20:11:50Z), the one papers commit that wrote them with every other ledger line of the act, by tools/b774_ledgers.py (step 41, 19:21:51Z), OPEN_TRAILS.md alone
 C1_TAG_PP = ()                     # ### (carried name) no tag note this act
 C1_DISCHARGE_PP = ()               # ### (carried name) no discharge this act
 C2_TOOL = None                     # ### (carried name) no driver this act
