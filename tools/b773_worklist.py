@@ -951,7 +951,8 @@ CHAIN = (('sz_set', '383d339b'), ('corr', 'd31c8d4a'),
          ('g9_tool', '1f55027e'), ('g9_bank', 'fd5cdc51'), ('g9', 'da56360b'),
          ('c4_port', '5a7ec494'), ('c4_banks', '484c3f5e'), ('c4_c1relay', '373cc077'), ('c4_arms', 'da05060b'),
          ('c4_touch', '3649a62f'), ('c4_trail', '4c705222'), ('c4_orders_y', '7caccc19'), ('c4_touchbank', '52273b4d'),
-         ('c4_ceiling', '55eb6291'), ('c4_c1ceiling', '06b87070'), ('c4_probes', 'a2dbd6ce'), ('c4_probes2', '6157b677'))
+         ('c4_ceiling', '55eb6291'), ('c4_c1ceiling', '06b87070'), ('c4_probes', 'a2dbd6ce'), ('c4_probes2', '6157b677'),
+         ('c4_reprobe', '7a4f2609'), ('face_tool', '98c8e227'), ('face_fix', 'a4874724'), ('handoff', '5cff3785'))
 # ### b773, Component 4 (the Edit tool, 2026-11-30, at the touch read: the entry's dry sent at 22:03:29Z naming da56360b, step 40, last): steps
 # ### 41 to 44 appended from their subjects in the step bank and, for steps 42 and 43, their file lists (21:58:32Z) (data/b773_touch.txt (14));
 # ### steps 45 and 46 given as made (22:21Z), later commits given to CHAIN as made
@@ -1585,7 +1586,7 @@ SITTING_GH = ()
 SITTING_SETTINGS = ()
 SITTING_ITEMS = None          # ### no sitting at this act
 SITTING_STATES = {}
-HANDOFF_COMMIT = ''   # ### b773's, written once by tools/standing/handoff.py before the gate ((R383) Component 4, its holds from (11)), set when made
+HANDOFF_COMMIT = '5cff3785'   # ### b773's, written once by tools/standing/handoff.py before the gate ((R383) Component 4, its holds from (11)), 154 lines, 18079 bytes, sha256 09c0427ee062adf0 (step 56, 2026-12-01T01:46:18Z), committed alone; set as made (the Edit tool) where '' stood under the note "set when made"
 HANDOFF_COMMIT_B770 = '53a0a2e6'   # ### b770's, written once by tools/standing/handoff.py before the gate ((R380)(13)'s (W) list names HANDOFF.md), 154 lines, 19121 bytes, sha256 73d9d6b02772d9e8 (step 77, 2026-11-27T12:23:56Z), committed alone
 HANDOFF_COMMIT_B769 = 'fdd92da2'   # ### b769's, written once by tools/standing/handoff.py before the gate ((R379)(13)'s (W) list names HANDOFF.md), 154 lines, 18809 bytes, sha256 2b2d99148e589d4f (step 60, 2026-11-26T05:24:07Z), committed alone
 HANDOFF_COMMIT_B768 = '5588d3b5'   # ### b768's, written once by tools/standing/handoff.py before the gate ((R378)(13)'s (W) list names HANDOFF.md), 154 lines, 17037 bytes, sha256 11ee46e64f20f244 (step 89, 2026-11-25T08:15:13Z), committed alone
