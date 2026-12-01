@@ -178,17 +178,32 @@ def _tj(path_):
     return json.load(io.open(p, encoding='utf-8'))
 
 
+LIB_LINE = re.compile(r'^\s*(?:@\[[^\]]*\]\s*)?lean_lib\s+[«]?([A-Za-z_][A-Za-z0-9_]*)[»]?', re.M)
+
+
+def lean_libs(repo, rev):
+    """the lake libraries the kernel's lakefile.lean declares at rev (b774, (P)(b): SIDE-kernel's target Kernel Bridge MetaKernel names two
+    libraries with no root file); a target name that is one of them is a lake target, read here and printed, not a module."""
+    return sorted(set(LIB_LINE.findall(git(repo, 'show', '%s:lakefile.lean' % rev))))
+
+
+def _not_libs(names, libs):
+    return [x for x in names if x not in libs]
+
+
 def cmd_targets(k, rev, *mods):
     repo = kpath(k)
     full = git(repo, 'rev-parse', rev).strip()
     if mods:
-        ms, bad, n, reader = sorted(set(mods)), [], None, 'the modules named at the call'
+        ms, bad, n, reader = list(dict.fromkeys(mods)), [], None, 'the modules or libraries named at the call'
     elif k == 'EF':
         full, ms, bad, n = B.targets_of(full)
         reader = 'tools/b770_controls.py targets_of (tools/b757_join.py targets_at through tools/b758_presend.py), unchanged'
     else:
         sys.exit('### %s: the target modules are named at the call' % KEYS[k])
-    nt = DR.targets_refused(' '.join(ms), B.module_files(repo, full))
+    libs = lean_libs(repo, full)
+    print('  the libraries of lakefile.lean at %s: %s ; named as targets: %s' % (full[:8], libs, [x for x in ms if x in libs]))
+    nt = DR.targets_refused(' '.join(_not_libs(ms, libs)), B.module_files(repo, full))
     print('  %s at %s: names %s ; modules %d ; resolved to no one module %d %s ; modules not of the tree %d %s' % (
         KEYS[k], full[:8], n, len(ms), len(bad), bad[:4], len(nt or []), (nt or [])[:4]))
     if bad or nt or not ms:
@@ -225,7 +240,7 @@ def cmd_dispatch(k, sha, n, item, *rest):
         sys.exit('### NOT DISPATCHED: %s' % why)
     target = ' '.join(tj['modules'])
     tree = B.module_files(repo, full)
-    nt = DR.targets_refused(target, tree)
+    nt = DR.targets_refused(' '.join(_not_libs(tj['modules'], lean_libs(repo, full))), tree)
     if nt:
         sys.exit('### NOT DISPATCHED: targets not modules of the tree at %s: %s' % (full[:8], nt))
     try:

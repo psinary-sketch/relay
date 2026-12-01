@@ -96,6 +96,22 @@ AXIOMS, read after the lines above (tools/b774_controls.py read EF 4 46696087455
  premise; THE CEILING WITNESS compiles as drafted, 5. Each sentence is written under the act's heading in FINDINGS.md and under its order
  with the tag's name when the tag exists.
 
+### (L)(m), W-ORD-STATEMENT-FILE: THE STATEMENT FILE'S THREE ROWS IN SIDE-kernel, priced 0.09-1.00 h (data/b774_price.txt :30), written as
+### SIDE-kernel Bridge/OnePageStatement.lean (44 lines, the form of SIDE-explicit-formula's SIDEExplicitFormula/OnePageStatement.lean) at
+### fb710d32 on push-b774-lines, with the route lines of (L)(c); built in run 46700088466 (dispatch 5, item stmtfile, at 4705c562, target
+### Bridge.OnePageStatement): Built Bridge.OnePageStatement 1.9 s, build_exit 0, 2949 jobs. Each line written at 17:15Z, read at its text and
+### graded before that run's axioms file was opened (N1). There is no draft of the navigator's for this file: each statement is the cited
+### declaration's own, restated.
+(L)(m) ; OnePage.seven_classes ; Bridge/OnePageStatement.lean :25 ; Fintype.card MechanismClass = 7, closed by _root_.seven_classes (Bridge/TheBridgeComplete.lean :25) ; READ: the type the file defines at :20 has seven elements; a count of a defined type, by decide at its source ; GRADE DERIVES ; COMPILED.
+(L)(m) ; OnePage.produces_offline_def ; :29 ; each of the seven classes' conditions (Bridge/TheBridgeComplete.lean :158-:165) as the definition's unfolding, closed by Iff.rfl seven times ; READ: six conditions are an equation in a real sigma together with sigma ≠ 1/2 (σ = 1 - σ ; -σ = -(1 - σ) ; (1 - σ) = σ ; 1 - σ = σ ; σ - 1/2 = 0 ; zero_codimension σ = 1, Kernel/Voice3b.lean :109), each holding at sigma = 1/2 alone; the seventh compares hadamard_contrib, the constant 0 (:138), at two points ; GRADE DERIVES (a definition unfolded) ; COMPILED.
+(L)(m) ; OnePage.none_produce ; :41 ; ∀ c : MechanismClass, ¬ produces_offline c, closed by _root_.none_produce (:198) ; READ: no class's condition holds; a statement about these seven conditions on a real sigma, naming no zero of any function ; GRADE DERIVES ; COMPILED.
+AXIOMS (L)(m), read after the three lines above (17:14:59Z): run 46700088466, KERNEL, build_exit 0, sorry 0; its axioms file 14 lines,
+ sha256 6e5346e29430fa5a; the new print step of 4705c562 printed OnePage.seven_classes, OnePage.produces_offline_def and OnePage.none_produce
+ each [propext, Classical.choice, Quot.sound], and ostrowski_exhaustive the same (Bridge.OstrowskiBridge built as an import); the other
+ modules of its table and the fixed list's first import (Bridge.CardDerived) were not built by this narrow target and print "object file
+ ... does not exist" (9 lines), as the step is written to let one module's stop leave the others' prints. The step at main with the target
+ Kernel Bridge MetaKernel serves the whole table ((8), (P)(b)).
+
 CEILING WITNESS ((L)(n), (5)(b)) ; AllOnLine ; SIDEExplicitFormula/Schema/ZQ/CeilingWitness.lean :31 ; def AllOnLine (Z : WideConfig) : Prop := ∀ ρ ∈ Z.carrier, ρ.re = 1 / 2 ; COMPILED AS DRAFTED (the file given `open Schema (WideConfig)` at :28, the name otherwise bound as an implicit variable; no statement changed).
 CEILING WITNESS ; allOnLine_pc, not_allOnLine_zq ; :33, :35 ; AllOnLine pcConfig (from pc_online, Schema/Wide/PositiveControl.lean :124) ; ¬ AllOnLine zqZeroConfig (from zq_offline_zero, Schema/ZQ/OffZero/SP4.lean :32) ; GRADE DERIVES each ; COMPILED AS DRAFTED.
 CEILING WITNESS ; allOnLine_separates ; :41 ; AllOnLine pcConfig ∧ ¬ AllOnLine zqZeroConfig ; READ: DERIVES "the two-point control has all members on the line and the Epstein control at discriminant -23 does not"; the member on the line is the control of two points at 1/2 + i and 1/2 - i, and is not the zeros of zeta; the member off the line is the Epstein control, and is not the Davenport-Heilbronn function ; GRADE DERIVES ; COMPILED AS DRAFTED.
