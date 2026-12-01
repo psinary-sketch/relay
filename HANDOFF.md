@@ -1,14 +1,24 @@
 # HANDOFF
 
-*Written whole by `tools/standing/handoff.py` (tools/standing/ v1.39.21) at relay `1143a954` and PLACE-papers `7124aef2`, 2026-11-29T22:55:36Z, from the banks: the closings and ferries of b759 to b771 (data/<act>_closing.txt :1, data/<act>_ferry.txt), data/b772_ferry.txt (the holds), PLACE-papers OPEN_TRAILS.md (the Next and the open orders), REGISTRY.md, FINDINGS.md, phase1.5/method/INSTRUMENTS.md and the census, and the relay`s standing clauses, rules banks and registrations banks; edited by no hand ((R364)(5)[H1]). Its earlier pages stand in this file`s history.*
+*Written whole by `tools/standing/handoff.py` (tools/standing/ v1.39.21) at relay `a4874724` and PLACE-papers `f7d3d4ed`, 2026-12-01T01:42:58Z, from the banks: the closings and ferries of b760 to b772 (data/<act>_closing.txt :1, data/<act>_ferry.txt), data/b773_ferry.txt (the holds), PLACE-papers OPEN_TRAILS.md (the Next and the open orders), REGISTRY.md, FINDINGS.md, phase1.5/method/INSTRUMENTS.md and the census, and the relay`s standing clauses, rules banks and registrations banks; edited by no hand ((R364)(5)[H1]). Its earlier pages stand in this file`s history.*
 
 ## The holds in force
 
-The last ruling`s clause on them, data/b772_ferry.txt :52:
+The last ruling`s clause on them, data/b773_ferry.txt :53:
 
 > (11) THE DRAFT stands at no version: the draft 23228113 was discarded at b749 (REGISTRY :1247), and none is made at this act. Nothing deposits and nothing is written to Zenodo. Nothing is built and no dispatch is sent. No tag is cut or moved, no kernel branch is removed, no push is forced. No author identifier, host folder or account name stands in anything the act writes.
 
 ## The last twelve acts, newest first
+
+### b772
+
+data/b772_closing.txt :1:
+
+> b772 closed: relay 48ea6564, PLACE-papers c1ac0b9; suite 108 of 116; root e92cf306da4ba5d2…; 3 prompts answered; scores 6 of 8 HELD; 47 defects
+
+data/b772_ferry.txt :13, THE ACT`S PLACE:
+
+> (2) THE ACT'S PLACE. By the author's answer at b771's root (data/b771_author_answers.txt, the answer to the prompt named b772): this act rebuilds the close of an act and writes to no paper and no kernel, and the tip follows it in three parts. The purpose is one: an act whose own work takes one hour should not pay fifteen to close.
 
 ### b771
 
@@ -120,27 +130,17 @@ data/b760_ferry.txt :11, THE ACT`S PLACE:
 
 > (2) THE ACT'S PLACE. The Epstein document stands at v0.2 and the corpus's sentences about the control agree with it. This act carries the same re-cut to the paper that asks the question the control answers in part, Which Structure Confines: its opening states its results by their terminals and their status, its table names what is compiled at discriminant -23, and its claim about the seven classes says what the record's finding says. The Residue of RH follows it.
 
-### b759
-
-data/b759_closing.txt :1:
-
-> b759 closed: relay e853642a, PLACE-papers d711a5d; suite 112 of 116; root ec0ffeb72d1a72de…; 1 prompt answered; scores 8 of 8 HELD; 11 defects
-
-data/b760_places.txt :8, THE ACT`S PLACE:
-
-> THE ACT'S PLACE. The control's statements stood on main and the Epstein document still read as five sections under nine dated notes. b759 entered the document at v0.2 from those statements, landed the failure of positivity in the criterion's own form, reproduced the appendix's table, and re-cut fourteen sentences elsewhere in the corpus to what is proved, compiled and observed.
-
 ## The Next
 
-PLACE-papers OPEN_TRAILS.md :19669, the trail of b771 headed at :19613:
+PLACE-papers OPEN_TRAILS.md :19725, the trail of b772 headed at :19671:
 
-> **Next:** the act after this one, as the author answers at the root (the answers bank) ((R381)(9)): relay data/b771_author_answers.txt :17, the author chose: Another route, by the author's word of 2026-11-27. The act after b771 is an act that rebuilds the close of an act and writes to no paper and no kernel, under a ruling the navigator writes after the executor's own diagnosis of the close. The tip follows that act, in three parts, and still serves The Epstein Control Object at Discriminant -23 and its next edition.; as put: THE TIP, the act after this one, under the ruling the navigator has drafted ahead of it; or another the author names; the open orders whose status names b772 (OPEN_TRAILS, read at closing time): NONE.
+> **Next:** the act after this one, as the author answers at the root (the answers bank) ((R382)(10)): relay data/b772_author_answers.txt :26, the author chose: The tip's part one (Recommended); as put: THE TIP’S PART ONE, THE RECORD’S UPKEEP, under a ruling the navigator delivers after this act’s closing; or another the author names; the open orders whose status names b773 (OPEN_TRAILS, read at closing time): NONE.
 
 ## The open orders
 
-69 open of 229 orders, read by `tools/standing/orders.py` from PLACE-papers OPEN_TRAILS.md at `7124aef2`:
+75 open of 239 orders, read by `tools/standing/orders.py` from PLACE-papers OPEN_TRAILS.md at `f7d3d4ed`:
 
-`W-ORD-ROUTE-DE-EQUIV`, `W-ORD-P2-9-RESYNC`, `W-ORD-IMP2-TAU`, `W-ORD-LI-WEIL-BRIDGE`, `W-ORD-LI-FAMILY-CONTROL`, `W-ORD-FLOOR-HELD-AXES`, `W-ORD-MATCHER-SHAPE`, `W-ORD-EXACT-SUPPORT`, `W-ORD-STRICT-BOUND`, `W-ORD-SEAM-UPSTREAM`, `W-ORD-DETECTION-REGION`, `W-ORD-POWER-SWEEP`, `W-ORD-STORMER-CLASH`, `W-ORD-DEPRECATIONS`, `W-ORD-KEIPER-FACE`, `W-ORD-PNT-CHI`, `W-ORD-VENDOR-FINALMULT`, `W-ORD-ZETA23-SERIAL-BUILD`, `W-ORD-PREMISE-BOUNDPREMISES`, `W-ORD-PREMISE-NONTRIVIALZEROEXISTSINSTRIP`, `W-ORD-PREMISE-PERCLASSEXCLUDES`, `W-ORD-PREMISE-REGISTER4-CHANNELINEQUALITY`, `W-ORD-PREMISE-REGISTER4-POSITIVITY`, `W-ORD-PREMISE-ZEROACTINGPAIRING`, `W-ORD-PREMISE-IS-XI-ZERO`, `W-ORD-STATEMENT-PIN`, `W-ORD-H2-PI1`, `W-ORD-LATE-BANKS`, `W-ORD-READER-COMPREHENSION`, `W-ORD-TESTS-WITH-THE-LISTS-IN-FORCE`, `W-ORD-CLOSE-PAIR-BENCH`, `W-ORD-E2-SEPARATION`, `W-ORD-ROOT-BINARY-BANK`, `W-ORD-BESSEL-BOUND-TIGHTEN`, `W-ORD-GRADE-MOVED`, `W-ORD-PRINT-TARGETS`, `W-ORD-ABSENT-DECLARATIONS`, `W-ORD-PROSE-PINS`, `W-ORD-CHAIN-PAGE-B638-CASES`, `W-ORD-CORRESPONDENCE-BEHIND-SCOPE`, `W-ORD-B518-FLOAT`, `W-ORD-EXPLICIT-FORMULA-C1`, `W-ORD-KEYSTONE-HEADS`, `W-ORD-QUASI-RH-FIELD-WATCH`, `W-ORD-MOVES-BY-LOCUS`, `W-ORD-MECHANISM-TABLE`, `W-ORD-VISIBILITY`, `W-ORD-ADMISSIBLE-CONE`, `W-ORD-DETECTION-DUAL`, `W-ORD-SIDE-DIAGNOSTIC`, `W-ORD-CHAIN-PAGE-LLM-LINE`, `W-ORD-ZQ-FAMILY`, `W-ORD-LI-INDEX`, `W-ORD-CAPACITY-ATTRIBUTION`, `W-ORD-EPSTEIN-SECTIONS-3-4`, `W-ORD-WSC-TITCHMARSH`, `W-ORD-RECUT-QUOTE-W4`, `W-ORD-RECUT-QUOTE-W8`, `W-ORD-RECUT-QUOTE-W9`, `W-ORD-RECUT-QUOTE-C4`, `W-ORD-SIGN-SECTORS`, `W-ORD-EPSTEIN-CLASSICAL`, `W-ORD-ONSET-DENSITY`, `W-ORD-STATEMENT-FILE`, `W-ORD-ONEPAGE-REFERENCES`, `W-ORD-ONEPAGE-POINTERS`, `W-ORD-PREMISE-POSITIONS`, `W-ORD-SOURCE-BUILD`, `W-ORD-NOVEMBER-RIDERS`
+`W-ORD-ROUTE-DE-EQUIV`, `W-ORD-P2-9-RESYNC`, `W-ORD-IMP2-TAU`, `W-ORD-LI-WEIL-BRIDGE`, `W-ORD-LI-FAMILY-CONTROL`, `W-ORD-MATCHER-SHAPE`, `W-ORD-EXACT-SUPPORT`, `W-ORD-STRICT-BOUND`, `W-ORD-SEAM-UPSTREAM`, `W-ORD-DETECTION-REGION`, `W-ORD-POWER-SWEEP`, `W-ORD-STORMER-CLASH`, `W-ORD-DEPRECATIONS`, `W-ORD-KEIPER-FACE`, `W-ORD-PNT-CHI`, `W-ORD-VENDOR-FINALMULT`, `W-ORD-ZETA23-SERIAL-BUILD`, `W-ORD-PREMISE-BOUNDPREMISES`, `W-ORD-PREMISE-NONTRIVIALZEROEXISTSINSTRIP`, `W-ORD-PREMISE-PERCLASSEXCLUDES`, `W-ORD-PREMISE-REGISTER4-CHANNELINEQUALITY`, `W-ORD-PREMISE-REGISTER4-POSITIVITY`, `W-ORD-PREMISE-ZEROACTINGPAIRING`, `W-ORD-STATEMENT-PIN`, `W-ORD-H2-PI1`, `W-ORD-LATE-BANKS`, `W-ORD-READER-COMPREHENSION`, `W-ORD-TESTS-WITH-THE-LISTS-IN-FORCE`, `W-ORD-CLOSE-PAIR-BENCH`, `W-ORD-E2-SEPARATION`, `W-ORD-ROOT-BINARY-BANK`, `W-ORD-BESSEL-BOUND-TIGHTEN`, `W-ORD-GRADE-MOVED`, `W-ORD-PRINT-TARGETS`, `W-ORD-ABSENT-DECLARATIONS`, `W-ORD-PROSE-PINS`, `W-ORD-CHAIN-PAGE-B638-CASES`, `W-ORD-CORRESPONDENCE-BEHIND-SCOPE`, `W-ORD-B518-FLOAT`, `W-ORD-EXPLICIT-FORMULA-C1`, `W-ORD-KEYSTONE-HEADS`, `W-ORD-QUASI-RH-FIELD-WATCH`, `W-ORD-MOVES-BY-LOCUS`, `W-ORD-MECHANISM-TABLE`, `W-ORD-VISIBILITY`, `W-ORD-ADMISSIBLE-CONE`, `W-ORD-DETECTION-DUAL`, `W-ORD-SIDE-DIAGNOSTIC`, `W-ORD-CHAIN-PAGE-LLM-LINE`, `W-ORD-ZQ-FAMILY`, `W-ORD-CAPACITY-ATTRIBUTION`, `W-ORD-EPSTEIN-SECTIONS-3-4`, `W-ORD-WSC-TITCHMARSH`, `W-ORD-RECUT-QUOTE-W4`, `W-ORD-RECUT-QUOTE-W8`, `W-ORD-RECUT-QUOTE-W9`, `W-ORD-RECUT-QUOTE-C4`, `W-ORD-SIGN-SECTORS`, `W-ORD-EPSTEIN-CLASSICAL`, `W-ORD-ONSET-DENSITY`, `W-ORD-STATEMENT-FILE`, `W-ORD-ONEPAGE-REFERENCES`, `W-ORD-ONEPAGE-POINTERS`, `W-ORD-SOURCE-BUILD`, `W-ORD-NOVEMBER-RIDERS`, `W-ORD-MIDDLE-CUT-PAPER-ROWS`, `W-ORD-ANNEX-D-UNIFORMITY`, `W-ORD-CEILING-WITNESS-COMPILED-MEMBERS`, `W-ORD-STANDING-IN-ONE-PLACE`, `W-ORD-SEPARATING-FUNCTIONS`, `W-ORD-T3-GENERAL-STATEMENT`, `W-ORD-ROOT-BUILD`, `W-ORD-PANEL-TARGET-ROW`, `W-ORD-RANDOM-DIRICHLET-RUN`, `W-ORD-RCURVE-RERUN`
 
 ## Where each kind of state is held
 
