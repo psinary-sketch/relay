@@ -243,3 +243,46 @@ def in_force(slice_, act):
     first = CARRIED.get(slice_)
     num = lambda a: int(re.sub(r'\D', '', str(a)) or 0)   # noqa: E731
     return bool(first) and bool(act) and num(act) >= num(first)
+
+
+# ### v1.40.0, (R384)(10)(d) as the author's word of 2026-12-01 amends it, (1) and (2), b774: THE RULING'S MOVES. An act that deposits nothing
+# ### may move runs of its close to the deposit act by the author's word, banked as an amendment row of data/<act>_amendments.json carrying
+# ### `deposits` false, `moves` (the runs' keys, below) and, for a run another read stands in for, `stands_in` {key: that read's bank}. The
+# ### seal (tools/standing/close.py, the parts' runs on the previous act's banks) and the close order (tools/act_close.py close_refuses) read
+# ### them here and set the moved runs aside; an act that deposits, or whose bank carries no row with `moves`, reads as before.
+MOVE_KEYS = {
+    'prev': 'the pass in the previous act`s mode (the parts` runs on the previous act`s banks, read by the seal, tools/standing/close.py)',
+    'postpush': 'the post-push suite (the close`s step [20], data/<act>_checks_postpush.txt)',
+    'mirror': 'the mirror (the close`s step [23], data/<act>_mirror.txt)',
+    'project_set': 'the Project set (tools/project_set.py at the close)',
+}
+MOVE_EVIDENCE = {'postpush': 'data/<act>_checks_postpush.txt', 'mirror': 'data/<act>_mirror.txt'}   # the close order's evidence of a moved step
+
+
+def moves(act, dd=None):
+    """the act's moves, dict(deposits, moves, stands_in, row): read from the last row of data/<act>_amendments.json (in `dd`, the relay's data
+    folder by default) that carries `moves`; row is that row's number in the bank. Where no row carries `moves`, or the row does not say
+    `deposits` false, the act deposits and nothing is moved. A key outside MOVE_KEYS refuses."""
+    import io
+    import json
+    import os
+    dd = dd or os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'data')
+    p = os.path.join(dd, '%s_amendments.json' % act)
+    rows = []
+    if act and os.path.exists(p):
+        with io.open(p, encoding='utf-8') as f:
+            rows = [(i, r) for i, r in enumerate(json.load(f).get('rows') or [], 1) if r.get('moves')]
+    if not rows:
+        return dict(deposits=True, moves=(), stands_in={}, row=None)
+    i, r = rows[-1]
+    bad = [m for m in r['moves'] if m not in MOVE_KEYS]
+    if bad:
+        raise SystemExit('### THE MOVES OF data/%s_amendments.json ROW %d NAME %s, OUTSIDE %s -- REFUSED' % (act, i, bad, sorted(MOVE_KEYS)))
+    if r.get('deposits') is not False:
+        return dict(deposits=True, moves=(), stands_in={}, row=i)
+    return dict(deposits=False, moves=tuple(r['moves']), stands_in=dict(r.get('stands_in') or {}), row=i)
+
+
+def moved(act, key, dd=None):
+    """True where the act deposits nothing and its ruling's moves (moves() above) name the run `key`."""
+    return key in moves(act, dd)['moves']

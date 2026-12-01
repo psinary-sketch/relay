@@ -429,6 +429,22 @@ def seconds_gathered(act, parts, rev=None):
                 missing_arms=missing_arms)
 
 
+def prev_missing(act, aparts, jl=None, dd=None):
+    """v1.40.0, (R384)(10)(d) as the author's word of 2026-12-01 amends it, (1), b774: the parts whose arms are not run on the previous act's
+    banks before the seal, and the lines printed where none is required: where the ruling's moves (tools/standing/legacy.py moves(), read from
+    data/<act>_amendments.json) name `prev` for an act that deposits nothing, the pass in the previous act's mode is moved to the deposit act
+    and set aside, no part missing; otherwise each part whose data/<act>_prevrun_exercise_<part>.json does not read mode `prev` is missing, as
+    before. `jl` and `dd` read a planted folder for the control (tools/standing/v1400.py). Returns (missing, lines)."""
+    import legacy as LG
+    jl = jl or A.jl
+    mv = LG.moves(act, dd or A.D)
+    if 'prev' in mv['moves']:
+        return [], ['  THE PASS IN THE PREVIOUS ACT`S MODE MOVED TO THE DEPOSIT ACT (data/%s_amendments.json row %d, the act depositing nothing; '
+                    'v1.40.0, read through tools/standing/legacy.py): the runs of %d part(s) on the previous act`s banks SET ASIDE, not required by '
+                    'the seal' % (act, mv['row'], len(aparts))]
+    return [q for q in aparts if jl('%s_prevrun_exercise_%s.json' % (act, q)).get('mode') != 'prev'], []
+
+
 def seal_write(act, parts, date, withheld_spec, prev=None, write=True):
     """step [8], the seal: refused where the face is not locked, the record exists, a sealed tool is edited after its last commit (the
     guard), an arm is without its NEG control shown failing, or a part's run on the previous act's banks is not banked; else the record
@@ -460,7 +476,8 @@ def seal_write(act, parts, date, withheld_spec, prev=None, write=True):
     arms = arms_of(banks, parts)
     ns = neg_shown(arms, banks, withheld_entries(withheld_spec))
     aparts = sorted(set(q for _n, q in arms))
-    missing = [q for q in aparts if A.jl('%s_prevrun_exercise_%s.json' % (act, q)).get('mode') != 'prev']
+    missing, set_aside = prev_missing(act, aparts)
+    L += set_aside
     L += ['  WITHHELD, NOT EXERCISABLE: %-46s %s' % (n, w) for n, w in ns.withheld]
     L += ['  VACUOUS, NEITHER A PASS NOR A FAILURE: %s' % n for n in ns.vacuous]
     L += ['  HELD, NOT RUN IN THE PRE-RUN FOR A CONSTANT STILL TO SET (v1.38.1, (R374)(5) [K1]): %-46s %s' % (n, ', '.join(c)) for n, c in ns.held]

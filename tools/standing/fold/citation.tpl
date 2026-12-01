@@ -45,7 +45,7 @@ C.SESSIONS_AFTER = continuation_sessions()
 NL = chr(10)
 PP = C.PP
 C.ANCHOR, C.TAIL = K.ANCHOR, K.TAIL
-ANCHOR, TAIL = C.ANCHOR, C.TAIL
+ANCHOR, TAIL = C.ANCHOR, C.TAIL; from standing import chain as _CHN; C.ferry_text = _CHN.ferry_reader(C, K, ROOT)   # noqa: E702,E402  ### v1.40.0, (R384), b774 defect (a): the ruling delivered as a file read as the delivery (tools/standing/chain.py ferry_reader), on this line so that no line of the template moves (the acts before b735 key their overrides by line)
 g, rd = C.g, C.rd
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8', errors='replace')

@@ -161,15 +161,39 @@ def evidence_ok(path, qualifier='', present=None):
     return True
 
 
+def ruling_moves(act, dd=None):
+    """v1.40.0, (R384)(10)(d) as the author's word of 2026-12-01 amends it, (1), b774: the act's moves read through tools/standing/legacy.py
+    (moves(), from data/<act>_amendments.json in `dd`) and {evidence pattern: run key} for the close's steps they move (legacy.MOVE_EVIDENCE)."""
+    import sys
+    s = os.path.join(ROOT, 'tools', 'standing')
+    if s not in sys.path:
+        sys.path.insert(0, s)
+    import legacy as LG
+    mv = LG.moves(act, dd or D)
+    return mv, dict((e, k) for k, e in LG.MOVE_EVIDENCE.items() if k in mv['moves'])
+
+
 def close_refuses(act, n, dd=None, v4_text=None, present=None):
     """the refusal's text where a step lower than n lacks its evidence or its evidence does not read as its row qualifies it, '' where step n
-    may run. `present(path)` decides a bank's presence (default: the file exists) so a replay can read the banks as they stood at a time."""
+    may run. `present(path)` decides a bank's presence (default: the file exists) so a replay can read the banks as they stood at a time.
+    v1.40.0, (R384)(10)(d) as amended (1), b774: where the ruling's moves (ruling_moves above) move a step to the deposit act for an act that
+    deposits nothing, that step is refused as moved, and a later step reads the moved step's evidence as the bank that stands in its place
+    (`stands_in`) or, where none stands in, does not require it; an act that deposits, or moves nothing, reads as before."""
     dd = dd or D
     row, name = _close_row(v4_text)
     steps = close_steps(v4_text)
     quals = step_qualifiers(v4_text)
     if not steps or n not in [s[0] for s in steps]:
         return '### THE CLOSE`S ORDER (%s) CARRIES NO STEP [%d] -- REFUSED' % (name, n)
+    mv, moved = ruling_moves(act, dd)
+    here = [s for s in steps if s[0] == n][0]
+    if here[2] in moved:
+        si = mv['stands_in'].get(moved[here[2]])
+        return ('### THE CLOSE IN ONE ORDER (standing clauses %s): STEP [%d] (%s) IS MOVED TO THE DEPOSIT ACT BY data/%s_amendments.json ROW %d, '
+                'THE ACT DEPOSITING NOTHING%s -- NOT RUN' % (name, n, here[1][:60], act, mv['row'],
+                                                             ('; %s STANDS IN ITS PLACE' % si) if si else '; NOTHING STANDS IN ITS PLACE'))
+    steps = [(k, w, (mv['stands_in'].get(moved[e]) if e in moved else e)) for k, w, e in steps]
+    steps = [(k, w, e) for k, w, e in steps if e]   # a moved step with nothing standing in its place is not required
     miss = [(k, w, e) for k, w, e in steps if k < n and _evidence(e, act, dd) and not evidence_ok(_evidence(e, act, dd), quals.get(k, ''), present)]
     if miss:
         k, w, e = miss[0]

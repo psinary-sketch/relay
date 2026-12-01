@@ -212,6 +212,71 @@ def delivery_line(path, anchor, tail):
     return last
 
 
+PASTED = re.compile(r'(?s)^\s*<pasted_content[^>]*>\s*(.*?)\s*</pasted_content[^>]*>\s*$')
+
+
+def word_line(path, anchor, digest):
+    """v1.40.0, (R384), b774 defect (a): THE RULING DELIVERED AS A FILE. The transcript line of the last user text (the host's pasted-content
+    element stripped) whose text opens with the anchor and names `digest`, the opening (16 hex) of the ferry bank's sha256 -- the author's word
+    that delivers the ruling as a file and names it by its digest, ratifying it as if pasted; None where none, or where either is empty."""
+    if not anchor or not digest:
+        return None
+    last = None
+    for i, o in _rows(path):
+        if not o or o.get('type') != 'user' or o.get('isCompactSummary'):
+            continue
+        cs = (o.get('message') or {}).get('content')
+        for t in ([cs] if isinstance(cs, str) else [c.get('text', '') for c in (cs or []) if isinstance(c, dict) and c.get('type') == 'text']):
+            t = PASTED.sub(r'\1', (t or '').replace('\r', '')).lstrip()
+            if t.startswith(anchor) and digest in t:
+                last = i
+    return last
+
+
+def ferry_digest(cur, relay=RELAY):
+    """the opening (16 hex) of the sha256 of the ferry bank data/act_current.json names (`ferry`, read as LF bytes), or None where it names
+    none or the bank is absent."""
+    import hashlib
+    rel = (cur or {}).get('ferry')
+    p = os.path.join(relay, *rel.split('/')) if rel else None
+    if not p or not os.path.exists(p):
+        return None
+    with open(p, 'rb') as fh:
+        return hashlib.sha256(fh.read().replace(b'\r\n', b'\n')).hexdigest()[:16]
+
+
+def ferry_reader(C, K, relay=RELAY, proj=PROJ):
+    """v1.40.0, (R384), b774 defect (a): THE CITATION TOOL'S FERRY READER (tools/standing/fold/citation.tpl, its line installing it). b677's
+    reader (C.ferry_text) takes the ruling from a user text holding its opening and closing markers each alone on a line; a ruling delivered as
+    a file stands in no user text. Returned: a reader that tries b677's first and, where no user text is a delivery, takes the author's word
+    delivering the ruling (act_sessions above, its word_line: a user text opening with the act's anchor and naming the opening of the ferry
+    bank's sha256) as ratifying the banked ferry as if pasted, and returns data/<act>_ferry.txt from its opening marker (K.RULING_ANCHOR) to
+    its closing marker (K.TAIL), as b677's delivery() cuts a pasted one; refused where the bank lacks either marker."""
+    pasted = C.ferry_text
+
+    def read():
+        try:
+            return pasted()
+        except SystemExit:
+            cur = json.load(io.open(os.path.join(relay, 'data', 'act_current.json'), encoding='utf-8'))
+            dg = ferry_digest(cur, relay)
+            sid, at = act_sessions(relay=relay, proj=proj, cur=cur)[0]   # ### refuses where neither a pasted delivery nor the word stands
+            p = os.path.join(relay, *(cur.get('ferry') or 'data/-').split('/'))
+            L_ = io.open(p, encoding='utf-8').read().replace('\r', '').split('\n') if os.path.exists(p) else []
+            b = next((k for k, l in enumerate(L_) if l.strip() == K.RULING_ANCHOR), None)
+            e = next((k for k in range(b + 1, len(L_)) if L_[k].strip() == K.TAIL), None) if b is not None else None
+            if b is None or e is None or not dg:
+                raise SystemExit('### THE FERRY BANK %s DOES NOT HOLD %r THEN %r ALONE ON A LINE, OR NAMES NO DIGEST -- NOTHING WRITTEN' % (
+                    cur.get('ferry'), K.RULING_ANCHOR, K.TAIL))
+            text = '\n'.join(L_[b:e + 1])
+            print('  the ferry reader (v1.40.0, (R384), b774 defect (a)): no user text is a delivery; the author`s word at :%d of session %s opens '
+                  'with the act`s anchor and names %s, the opening of the sha256 of %s -- the ruling taken from that bank, lines :%d-:%d, %d '
+                  'characters' % (at, sid[:8], dg, cur.get('ferry'), b + 1, e + 1, len(text)))
+            return text
+    read.pasted = pasted
+    return read
+
+
 def act_sessions(act=None, relay=RELAY, proj=PROJ, cur=None):
     """[(session id, from line)]: the act's sessions in chain order -- the worklist's SESSION_ID from the delivery's line (the anchor and the
     tail data/act_current.json gives), then each of SESSIONS_AFTER from its first line. A worklist naming no SESSION_ID, or a first session
@@ -225,6 +290,8 @@ def act_sessions(act=None, relay=RELAY, proj=PROJ, cur=None):
     if not first:
         raise SystemExit('### NO SESSION_ID IN tools/%s_worklist.py -- THE ACT`S SESSIONS UNREAD' % act)
     at = delivery_line(path_of(first, proj), cur.get('anchor'), cur.get('tail'))
+    if at is None:   # ### v1.40.0, (R384), b774 defect (a): no pasted delivery; the author's word delivering the ruling as a file, named by its digest
+        at = word_line(path_of(first, proj), cur.get('anchor'), ferry_digest(cur, relay))
     if at is None:
         raise SystemExit('### NO DELIVERY OF %s IN SESSION %s -- THE ACT`S SESSIONS UNREAD' % (cur.get('anchor'), first[:8]))
     after = [s if isinstance(s, str) else s[0] for s in (k.get('SESSIONS_AFTER') or ())]
