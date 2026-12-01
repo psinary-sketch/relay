@@ -1,0 +1,73 @@
+b774 -- (R384)(6), THE TAG OF SIDE-lv-conservation: THE RULING v0.14.0 WAS PORTED UNDER, THE READING, AND FOR EACH OF THE FIFTEEN FILES
+v0.14.0 LACKS WHETHER IT BUILDS AT v0.14.0's TOOLCHAIN (2026-12-01)
+
+### (6), verbatim: "v0.14.0 holds 15 Lean files; main holds 30; ZeroActingPairing.lean, ZeroActingPartial.lean and CompositionBarrier.lean
+### are among the fifteen that v0.14.0 lacks, and papers cite statements of all three. The act reads the ruling under which v0.14.0 was
+### ported and banks, for each of the fifteen files, whether it builds at v0.14.0's toolchain. Each builds: a tag holding all 30 is cut by
+### this ruling's word, and the papers' rows move to it at their next editions. Some do not: the bank lists each with the opening line of
+### its error, the papers cite those statements at v0.13.0, and no tag is cut. No tag is moved."
+
+## THE RULING UNDER WHICH v0.14.0 WAS PORTED
+  b714's (R324)(3)(i) tagged cb0aea56, the port's tip on port-b707, as v0.14.0, "lv's main and the deposit v0.10.0 = 93c27ec untouched"
+  (relay data/b714_ferry.txt :11); the port was dispatched under (R322) and (R323) (data/b711_ferry.txt :13, data/b712_ferry.txt :13).
+  v0.14.0 stands at leanprover/lean4:v4.34.0-rc1 and Mathlib de5ce8a9; main 305a87c9 at v4.29.1 and Mathlib 5e932f97; their merge base
+  93c27ec2 (v0.10.0); v0.14.0 is not an ancestor of main (data/b774_misses.txt (7)).
+
+## THE FILES, COUNTED AT THE REFS (git grep -l over *.lean)
+  v0.14.0 = cb0aea56: 15 -- AxiomCheck.lean, PinnedGoal.lean, lakefile.lean and twelve under SIDELvConservation/ (C7FiniteTypeFalse,
+    C7OrderBounds, CouplingsAtPhi, DirichletC7Order, GammaBounds, PartialPositivity, RegisterPentagon, Smoke, T1_MellinFactorization,
+    T2_SDarkness, T3_StepNineBridge, ZeroCarrier).
+  main 305a87c9 and the port's tip: 30 -- those fifteen and the fifteen below.
+
+## THE READING, AND THE ROUTE
+  "Whether it builds at v0.14.0's toolchain" is read as each file standing with main's others on a line at v0.14.0's toolchain and built
+  there (data/b774_misses.txt (7)). A branch made at v0.14.0 and merged with main was refused by the act's scan on the identity in the
+  fields of v0.14.0's five commits (data/b774_defects.txt (j)); the scan was not changed. So the port was carried onto a branch made at
+  main 305a87c9, push-b774-port, as git merge-file gives each of its six files from the base 93c27ec2, main and cb0aea56 (no merge parent,
+  no hand edit): lean-toolchain, lake-manifest.json and lakefile.lean equal to v0.14.0's blobs, C7OrderBounds.lean, DirichletC7Order.lean
+  and GammaBounds.lean three-way with 0 conflicts, the diff against main exactly v0.14.0's port hunks. push-b774-port:
+    1b56568c  the port of v0.14.0 carried (the six files)
+    e41bc85f  (5)(e), two declarations appended to SIDELvConservation/T3_StepNineBridge.lean after :180
+    30adba6c  (P)(a), print_targets.txt and the workflow's print step (the diff over the source modules EMPTY)
+    803b29d6  the workflow compiles each root file outside the target (the diff over the source modules EMPTY)
+  push-b774-tag stands at cb0aea56, local, never pushed, not removed. No tag moved.
+
+## THE RUNS, AT THE TOOLCHAIN (each run's out/ref.txt: the commit and leanprover/lean4:v4.34.0-rc1)
+  dispatch 7, run 46706604161, at 30adba6c, target SIDELvConservation: completed success ; build exit 0 ; KERNEL ; sorry warnings 0 ;
+    46 targets, 46 printed, sorryAx none ; runner low 12,544 MB ; 3.4 min ; the closure step ran (602 records, 25 programme modules)
+  dispatch 8, run 46709233442, at 803b29d6, the same target: completed success ; build exit 0 ; KERNEL ; sorry warnings 0 ; the axioms
+    file equal to run 7's line for line (81 lines, sha256 bdb8c37a994a0a50) ; the root files compiled (out/rootfiles.txt :1-:3, exit 0
+    each) ; runner low 12,590 MB ; 3.4 min ; 25 "Built SIDELvConservation" lines, as at run 7
+  Each lake env lean call prints one warning, "manifest out of date: git url of dependency 'mathlib' changed": v0.14.0's lakefile.lean :12
+    names the mathlib4 repository without ".git" and its lake-manifest.json :6 with it, the two carried byte for byte; the rev de5ce8a9 is
+    the same in both. The build's other warnings are deprecations and unused simp arguments; its info lines are the AxiomCheck modules'
+    own prints. No error line, no sorry.
+
+## THE FIFTEEN FILES v0.14.0 LACKS, EACH (the build log's line at run 46706604161; the root files at run 46709233442)
+  SIDELvConservation/AxiomCheck_D2.lean          BUILDS  "Built SIDELvConservation.AxiomCheck_D2" (build.log :71, info: its prints)
+  SIDELvConservation/AxiomCheck_LeadLaw.lean     BUILDS  "Built SIDELvConservation.AxiomCheck_LeadLaw" (:164, info: its prints)
+  SIDELvConservation/AxiomCheck_v0_10_0.lean     BUILDS  "Built SIDELvConservation.AxiomCheck_v0_10_0" (:138, info: its prints)
+  SIDELvConservation/CompositionBarrier.lean     BUILDS  "Built SIDELvConservation.CompositionBarrier" (:178)
+  SIDELvConservation/FieldLayer.lean             BUILDS  "Built SIDELvConservation.FieldLayer" (:26, deprecation warnings)
+  SIDELvConservation/Genus5.lean                 BUILDS  "Built SIDELvConservation.Genus5" (:36)
+  SIDELvConservation/Genus5Confinement.lean      BUILDS  "Built SIDELvConservation.Genus5Confinement" (:35)
+  SIDELvConservation/LeadLaw.lean                BUILDS  "Built SIDELvConservation.LeadLaw" (:70)
+  SIDELvConservation/QWantedPoster.lean          BUILDS  "Built SIDELvConservation.QWantedPoster" (:137)
+  SIDELvConservation/SaltCheck_LeadLaw.lean      BUILDS  "Built SIDELvConservation.SaltCheck_LeadLaw" (:93)
+  SIDELvConservation/TwoSidesIdentity.lean       BUILDS  "Built SIDELvConservation.TwoSidesIdentity" (:30)
+  SIDELvConservation/ZeroActingPairing.lean      BUILDS  "Built SIDELvConservation.ZeroActingPairing" (:134)
+  SIDELvConservation/ZeroActingPartial.lean      BUILDS  "Built SIDELvConservation.ZeroActingPartial" (:160, a warning)
+  CircuitClosure.lean (the root, no module)      BUILDS  its text run by lake env lean after the imports of the 25 modules at the
+                                                         closure step (out/Closure.lean): closure_log.txt "closure records 602 ;
+                                                         programme modules 25", no error, at both runs
+  AxiomCheck_pairing.lean (the root, 5 lines)    BUILDS  "AxiomCheck_pairing.lean exit 0" (out/rootfiles.txt :2, run 46709233442), its
+                                                         three prints (root_AxiomCheck_pairing.lean.log) the same as the module's
+                                                         scratch file's
+  v0.14.0's own fifteen at the port's tip: its twelve library modules each "Built" in the same log, AxiomCheck.lean and PinnedGoal.lean
+    "exit 0" (out/rootfiles.txt :1, :3), lakefile.lean the build's own.
+
+## THE VERDICT
+  EACH OF THE FIFTEEN BUILDS at v0.14.0's toolchain. By (6)'s word a tag holding all 30 is cut: v0.15.0, the next after v0.14.0 (the
+  kernel's local tags read v0.1.0 to v0.14.0 at 18:02:47Z), at the commit main takes from push-b774-port (803b29d6, a fast
+  forward from 305a87c9, not forced), after the dispatch at main of (P)(a) is read, so that the prints of (8) are that tag's; cut at the
+  close with the tags of (L)(j). The papers' rows move to it at their next editions; no paper is edited at this act. No tag is moved.
