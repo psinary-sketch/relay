@@ -2519,7 +2519,7 @@ _K5_DEL = 'no kernel branch removed by this act; %s kept at %s, %s at %s, %s at 
                 # ### b774, Component 4 (the Edit tool, 2026-12-01, where b773's groups, [G9] and texts keys stood): the ceiling in b774's form
                 # ### (ce_row the last row begun, ce_table the close at the table's hours); the middle cut, the prints, (6), (7), the tags and
                 # ### the dispatches by record 4's reads
-                ce_at=ce_[0], ce_spent=ce_[1], ce_row=ce_[2], ce_last=ce_[3], ce_last_h=ce_[4], ce_left=ce_[5], ce_ceiling=int(ce_[6]),
+                ce_at=ce_[0], ce_spent=ce_[1], ce_row=ce_[2].replace('`S TAGS', '`s tags'), ce_last=ce_[3], ce_last_h=ce_[4], ce_left=ce_[5], ce_ceiling=int(ce_[6]),
                 ce_idle=ce_[7], ce_table=ce_[8], ce_close=ce_[9], ce_word=ce_[10],
                 mc=dict(n=int(mc5_[0]), row4=int(mc5_[1]), row2=int(mc5_[2]), row3=int(mc5_[3]), row5=int(mc5_[4]), witness=int(mc5_[5]),
                         drafted=int(mc5_[6]), changed=int(mc5_[7]), not_compiled=int(mc5_[8]), change=mc2_[3], part6=int(mc2_[4]),

@@ -988,7 +988,12 @@ CHAIN = (('sz_set', '5657afbd'), ('corr', 'bd296e1b'), ('route_ctl', '3ac187be')
          ('rows_c3c', 'a425f646'), ('disp_rowsent', '9bc87894'), ('lv_wlist', '6dca31f0'), ('rows_c3d', 'a52abebf'), ('sk_prints', '0641d63b'),
          ('rows_c3e', 'e990a57d'), ('lv_tag', '527939fb'), ('rows_c3f', '27bd9123'), ('lv_prints', 'a9cd8ddc'), ('rows_c3g', '3dc1ab5a'),
          ('rows_c3h', '521f1ac0'), ('ef_tag', '526a5b02'), ('rows_c3i', '4ba492f6'), ('ledger_tool', '5aaf7033'), ('rows_c4a', '60b560a1'),
-         ('ledger_tool2', 'db915f28'), ('ledgers', 'cce6bc6a'), ('rows_c4b', '298ebcc9'))
+         ('ledger_tool2', 'db915f28'), ('ledgers', 'cce6bc6a'), ('rows_c4b', '298ebcc9'), ('chain', 'f29a0d5f'), ('ascan', '6ee59384'),
+         ('finding_comp', '5b86f121'), ('trail_comp', '715028f0'), ('entry_rep', '5bc27600'), ('rows_c4c', '66de2772'),
+         ('kernels_rec', '3c2f77e7'), ('checks_stubs', 'afddf967'), ('c1_consts', '5d0ed931'), ('arms_port', '368a048d'))
+# ### b774, Component 4 (the Edit tool, 2026-12-01, at the touch read: the entry's dry of 21:04:54Z naming 298ebcc9 last): the ten relay
+# ### commits after it appended by git log --reverse 298ebcc9..HEAD (21:07:16Z), each key worded from its subject; later commits given to
+# ### CHAIN as made and read again at the lock
 # ### b773, Component 4 (the Edit tool, 2026-11-30, at the touch read: the entry's dry sent at 22:03:29Z naming da56360b, step 40, last): steps
 # ### 41 to 44 appended from their subjects in the step bank and, for steps 42 and 43, their file lists (21:58:32Z) (data/b773_touch.txt (14));
 # ### steps 45 and 46 given as made (22:21Z), later commits given to CHAIN as made
@@ -1098,7 +1103,17 @@ CHAIN_WORDS.update({'sz_set': 'the worklist given STEPZERO_BANKS and STEPZERO_SC
                     'ledger_tool2': 'the ledger tool second form committed before its second run, the digest of the entries read from the root bank of b773 by defect (p), events rows (42) and (43)',
                     'ledgerspp': 'the ledger lines of this act in the papers, 86 lines and a head at the end of OPEN_TRAILS, the order of (1)(a) entered and three orders closed',
                     'ledgers': 'the ledger lines banked by line and sha256 after the papers commit, the roster bank read at that HEAD with 240 orders and 73 open, events row (44)',
-                    'rows_c4b': 'the step rows of the second ledger tool, the papers commit and the ledger banks'})
+                    'rows_c4b': 'the step rows of the second ledger tool, the papers commit and the ledger banks',
+                    'chain': 'the worklist CHAIN given the 38 relay commits after the step zero banks, PP_CHAIN the papers commit d77d1bf3 before the relay ledger banks, CHAIN_WORDS one line for each key, events row (45)',
+                    'ascan': 'the address scan banked before the lock by its tool with 194 places and controls 8 of 8, events row (46) and the step row of the chain commit',
+                    'finding_comp': 'the finding composer of the record over the objects of this act, the sentences of (L)(h), (L)(n) and (5)(e) read from the ledger commit with their sha256, before the next dry',
+                    'trail_comp': 'the trail composer of the record over the objects of this act with a guard on the roster of the orders tool, the integration line read at the papers served, events row (47) and defect (q)',
+                    'entry_rep': 'the entry giving row 6 its grades at the gate of b770, the prints by kernel and the dispatch verdicts as banked, after the first dry read by hand',
+                    'rows_c4c': 'the step rows of the address scan, the two composers and the entry repair',
+                    'kernels_rec': 'the kernels route printing the three kernels of the act from the face it writes, each main with the tag cut at it and its entering main',
+                    'checks_stubs': 'the four carried stubs of the checks and its section 60 written for the act from the bodies of b773, so that the checks render compiles before the act part is probed',
+                    'c1_consts': 'the worklist C1_PP and C1_STANDING set for the checks sources, events row (48), the path refusal, the kernels face, the bank hashes, the reproduce bank and the ceiling bank',
+                    'arms_port': 'the worklist kernel constants set from the kernel refs and the dispatch rows, the act arms over the commits, the tags, the runs and the generator rows written for this act, events rows (49) and (50)'})
 CHAIN_WORDS_B773 = ({'sz_set': 'the worklist given STEPZERO_BANKS and STEPZERO_SCAN at the step-zero commit, before Component 1',
                     'corr': 'b773 at its weight and the corrigendum by (R384)(1), one line each for (a) to (e), the ten rows b773 printed after its append carried whole, the corrigenda row (93) and events rows (19) to (21)',
                     'g1_tool': 'the errata tool for [G1] committed before its run, its rows the lines each text names, its controls planted',
@@ -1922,7 +1937,7 @@ EF_RUNS_B764 = (44826208702, 44838771976, 44838852797)   # ### b764's three, rea
 EF_RUNS_B763 = (44610575175, 44625270777, 44641876790, 44646848292, 44661759569, 44670834879, 44674735311)   # ### b763's seven, read not re-run (data/b763_dispatch_rows.json): dispatch 1 BREAKS, 2 KERNEL, 3 STOPPED UNDER THE HOLD, 4 KERNEL, 5 KERNEL ((7)'s statement), 6 KERNEL (SQUARES-AT-24), 7 KERNEL (KEIPER-FACE's first file)
 EF_RUNS_B762 = ()   # ### b762's: none
 EF_RUNS_B759 = (44162171267,)   # ### b759's one, read not re-run
-M24_RUNS = ()   # ### LEFT EMPTY BY (R384): SIDE-dirichlet-mod-24 is not among the kernels this act touches (N5)
+M24_RUNS = ()   # ### LEFT EMPTY BY (R384)(8): the dispatches of (4), (5), (6) and (8) are in SIDE-explicit-formula, SIDE-kernel and SIDE-lv-conservation; SIDE-dirichlet-mod-24 is not among the kernels this act touches (N5) (the clause given at Component 4, the Edit tool, 2026-12-01, after the act part's probe at 20:54:32Z withheld G-COUNT-ROUTE-PRICED on the bare (R384))
 EF_RUNS_B758 = (43997787796, 44007490629)   # ### b758's two, read not re-run: (4)'s join at v0.39 = d1afb4fc, (5)'s three results at v0.40 = 630cba16 (data/b758_outcomes.txt)
 EF_RUNS_B757 = (43818699881, 43834018078, 43835333285, 43836818700, 43839463729, 43841545568)   # ### b757's six, read not re-run (tools/b757_controls.py): the join KERNEL (the print failed at the import), T0 KERNEL (print stopped at maxErrors), T0 KERNEL (10 names), T1 BREAKS (recursion depth), T1 KERNEL (31 names), the wide direction KERNEL (24 names)
 M24_RUNS_B757 = (43835913340, 43836415096)   # ### b757's two SIDE-dirichlet-mod-24 runs, read not re-run: the workflow's control KERNEL (2 names), the module KERNEL (8 names)
