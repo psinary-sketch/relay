@@ -1838,6 +1838,19 @@ _K5_DEL = 'no kernel branch removed by this act; %s kept at %s, %s at %s, %s at 
     # ### branch removed; SIDE-dirichlet-mod-24 untouched. b770's print below, kept as a string, not run.
     # ### b772, Component 4 (the Edit tool, 2026-11-29, after the kernels route's run at 14:55:53Z printed the carry's words): (R382)(11),
     # ### where the carry's (R382)(8) stood for b771's (R381)(8), and b770's thirteen statements, where the carry's shift read b771's
+    # ### b774, Component 4 (the Edit tool, 2026-12-01, after the route's run at 19:58:50Z printed b773's words over b774's kernels, its
+    # ### main and tag from the carried EF_MAIN and WEIL_TAG_B768): each of the act's three kernels read from the face just written, its
+    # ### main and each tag peeling to it ((L)(j), (6)), its entering main from data/b774_kernel_bases.json; b773's print below, kept as a
+    # ### string, not run
+    kf_ = (jl('%s_kernels_face.json' % ACT) or {}).get('kernels') or {}
+    kb_ = jl('%s_kernel_bases.json' % ACT) or {}
+    cut_ = lambda k_: ', '.join(t_ for t_, c_ in sorted(kf_[k_][1].items()) if c_ == kf_[k_][0]) or 'no tag at it'   # noqa: E731
+    print('  kernels read: %d (%s; no tag moved and no kernel branch removed; %s at %s kept; derivative-engine and phase-1.5 kept at '
+          'SIDE-kernel`s remote; SIDE-dirichlet-mod-24 at main %s, untouched)' % (
+              len(ks), '; '.join('%s at main %s, entering at %s, %s at it' % (k_, kf_[k_][0], kb_[k_][:7], cut_(k_))
+                                 for k_ in ('SIDE-explicit-formula', 'SIDE-kernel', 'SIDE-lv-conservation')),
+              K.WEIL_BRANCH[0], K.WEIL_BRANCH[1][:8], kf_['SIDE-dirichlet-mod-24'][0]))
+    _B773_KERNELS_PRINT = r"""   # ### b773's print, kept as a string, not run (b774, Component 4)
     print('  kernels read: %d (SIDE-explicit-formula at main %s with %s peeling to %s, unmoved, no tag cut by this act ((R384)(11)); %s at %s '
           'holding b770`s thirteen statements, cited by commit; no branch cut and no kernel branch removed; the earlier branches kept: %s; '
           'SIDE-dirichlet-mod-24 at main %s with %s peeling to %s, untouched)' % (
@@ -1845,6 +1858,7 @@ _K5_DEL = 'no kernel branch removed by this act; %s kept at %s, %s at %s, %s at 
               ', '.join('%s at %s' % (b_, s_[:8]) for b_, s_ in (K.WEIL_BRANCH_B768, K.WEIL_BRANCH_B767, K.WEIL_BRANCH_B766, K.WEIL_BRANCH_B765, K.WEIL_BRANCH_B764, K.ARITH_BRANCH_B763,
                                                                   K.ORDER_BRANCHES_B763[1], K.WEIL_BRANCH_B763, K.ORDER_BRANCHES_B763[0])),
               K.M24_MAIN[:8], K.M24_TAG[0], K.M24_TAG[2][:8]))
+"""
     _B770_KERNELS_PRINT = r"""   # ### b773's print, kept as a string, not run
     _le1_ = {}
     for _g1_ in N3_GROUPS:
