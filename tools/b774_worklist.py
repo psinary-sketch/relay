@@ -991,7 +991,10 @@ CHAIN = (('sz_set', '5657afbd'), ('corr', 'bd296e1b'), ('route_ctl', '3ac187be')
          ('ledger_tool2', 'db915f28'), ('ledgers', 'cce6bc6a'), ('rows_c4b', '298ebcc9'), ('chain', 'f29a0d5f'), ('ascan', '6ee59384'),
          ('finding_comp', '5b86f121'), ('trail_comp', '715028f0'), ('entry_rep', '5bc27600'), ('rows_c4c', '66de2772'),
          ('kernels_rec', '3c2f77e7'), ('checks_stubs', 'afddf967'), ('c1_consts', '5d0ed931'), ('arms_port', '368a048d'),
-         ('rowgen', '7a1b406b'))
+         ('rowgen', '7a1b406b'), ('trail_split', '79da715e'), ('touch', '2b1af23e'), ('score_port', 'b751b73e'), ('heads_tool', '1a6943f1'),
+         ('arms_a2', '3f6fa3ec'))
+# ### b774, Component 4 (the Edit tool, 2026-12-01, after the act part's probe of 23:40:05Z): the five relay commits after 7a1b406b
+# ### appended by git log --reverse 7a1b406b..HEAD (23:25:28Z, and 3f6fa3ec at step 57), each key worded from its subject
 # ### b774, Component 4 (the Edit tool, 2026-12-01, at the touch read: the entry's dry of 21:04:54Z naming 298ebcc9 last): the ten relay
 # ### commits after it appended by git log --reverse 298ebcc9..HEAD (21:07:16Z), each key worded from its subject; later commits given to
 # ### CHAIN as made and read again at the lock
@@ -1115,7 +1118,12 @@ CHAIN_WORDS.update({'sz_set': 'the worklist given STEPZERO_BANKS and STEPZERO_SC
                     'checks_stubs': 'the four carried stubs of the checks and its section 60 written for the act from the bodies of b773, so that the checks render compiles before the act part is probed',
                     'c1_consts': 'the worklist C1_PP and C1_STANDING set for the checks sources, events row (48), the path refusal, the kernels face, the bank hashes, the reproduce bank and the ceiling bank',
                     'arms_port': 'the worklist kernel constants set from the kernel refs and the dispatch rows, the act arms over the commits, the tags, the runs and the generator rows written for this act, events rows (49) and (50)',
-                    'rowgen': 'the rowgen bank by its route with the bank hashes, the worklist CHAIN given the ten relay commits to HEAD with their words, the entry ceiling words in lower case, events row (51)'})
+                    'rowgen': 'the rowgen bank by its route with the bank hashes, the worklist CHAIN given the ten relay commits to HEAD with their words, the entry ceiling words in lower case, events row (51)',
+                    'trail_split': 'the trail prints line split into the names at two kernels mains by their dispatches and those served at SIDE-explicit-formula main by its run, the worklist CHAIN given 7a1b406b with its words, events row (52)',
+                    'touch': 'the touch read of standing clauses v9 banked before the root by hand, 53 rows each AGREES with four set before the record, events row (53)',
+                    'score_port': 'the score readers of N1 to N5, the regspec, the report and closing sections and the runner and gate arms ported to the objects of this act before any dry, probe or gate runs them, the step-zero times, the N1 order bank, events rows (54) to (59) and defect (r)',
+                    'heads_tool': 'the remote heads tool by the amending word of 2026-12-01, its (2), one read of each remote head after the pushes against the pushed commits in the place of the post-push suite, committed before its first run with its four planted controls',
+                    'arms_a2': 'three arms of the suite ported to the kernels of this act after the standing-a2 probe, the kept row of (R384)(13), SIDE-lv-conservation main at v0.15.0 by fast-forward and SIDE-kernel workflow at the entering main, events rows (61) and (62)'})
 CHAIN_WORDS_B773 = ({'sz_set': 'the worklist given STEPZERO_BANKS and STEPZERO_SCAN at the step-zero commit, before Component 1',
                     'corr': 'b773 at its weight and the corrigendum by (R384)(1), one line each for (a) to (e), the ten rows b773 printed after its append carried whole, the corrigenda row (93) and events rows (19) to (21)',
                     'g1_tool': 'the errata tool for [G1] committed before its run, its rows the lines each text names, its controls planted',
