@@ -1,0 +1,41 @@
+{
+ "exercise": {
+  "G-ACTROOT-VERIFY": {
+   "live": false,
+   "neg": false,
+   "pos": false,
+   "vacuous": false,
+   "pos_raised": null,
+   "shown_failing": true,
+   "reads": "the chain recomputed at commit in parts by act with the suite`s own remote reads: standing-b2a`s banked b624-b627, standing-b2b`s banked b628-b631, standing-b2c`s banked b632-b635, standing-b2d`s banked b636-b658 and standing-b3`s b659-b772 all AGREE, the boundary link equal, b680 read through its corrigendum row (4 banks), b772 written LF",
+   "secs": 0.0882
+  }
+ },
+ "run": 1,
+ "live_failing": [
+  "G-ACTROOT-VERIFY"
+ ],
+ "defective": [],
+ "neg_failures": 0,
+ "withheld": [],
+ "part": "standing-b3",
+ "mode": "prerun",
+ "at": "2026-12-01T06:32:01Z",
+ "relay_head": "e157fe75b4a4cd412246df276c6d67114f1aa303",
+ "cadence": {
+  "version": "v1.34.9",
+  "rule": "relay data/b754_rules.txt (10)",
+  "fit": "relay data/b754_agenda.txt :358-:380",
+  "held": "read",
+  "why": "tools/standing/ unmoved since the run data/b772_arms_prerun_standing-b3.txt repeats (relay 16692d43): tree b708d8bece65 at both, no tracked change",
+  "at": "2026-12-01T06:32:01Z",
+  "source": "data/b772_arms_prerun_standing-b3.txt",
+  "source_exercise": "data/b772_exercise_standing-b3.json",
+  "source_commit": "d652203f4d5df6222bfc6695cad4bbc9517c2eac",
+  "source_mode": "prerun",
+  "source_at": "2026-11-30T03:36:17Z",
+  "source_head": "16692d4313adb12a90a7933125aaa634276bcff3",
+  "run_head": "16692d4313adb12a90a7933125aaa634276bcff3",
+  "source_seconds": 534
+ }
+}
