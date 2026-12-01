@@ -156,6 +156,15 @@ v1.38.33, (R380)(8) [K33], b769 events (37)-(40): THE CLOSING ACT HELD UNTIL ITS
   (close_add), the list printed, so that no carried note decides what the closing commit holds. Its control (tools/b770_repair_controls.py
   K33) plants a closing record with no closing commit and reads the act as read, and a closing list lacking one capture and reads it refused.
 
+v1.40.1, (R384)(5)(a), (4), (6), (8), N5 and (13): THE KERNEL ROUTE FOR b774. KERNELS held SIDE-explicit-formula and SIDE-dirichlet-mod-24
+  alone, and KERNEL_ACTS and FF_ACTS named no b774 (data/b774_misses.txt (2)), so row 6, row 1, (4)(e), (5)(d), (6), (5)(e) and the
+  prints of (8) were refused before anything was read. KERNELS takes SIDE-kernel and SIDE-lv-conservation, and b774 opens the three
+  kernels N5 names ("each kernel takes the files this ruling and part 2 name and no other source file") in KERNEL_ACTS and FF_ACTS, and
+  SIDE-kernel alone in PUSHTO_ACTS for (4)(e) ("the branch phase-1.5 takes one README line saying what it holds"). RDELETE_ACTS and
+  FORCED_DELETES name nothing for b774 ((13) "No kernel branch is removed and no push is forced"); SIDE-dirichlet-mod-24 stays closed; no
+  file is named for a conflicted merge. fold/record.tpl's STEP_REPOS takes the same two kernels in its one line. Its control
+  (tools/b774_repair_controls.py ROUTE) plants a fifth kernel's name and reads it refused.
+
   python -X utf8 -u tools/standing/commit.py <relay|pp> <gate|lock|seal>
   python -X utf8 -u tools/standing/commit.py <relay|pp> branch push-<act>-<preroot|record|closing>
   python -X utf8 -u tools/standing/commit.py <relay|pp> forward push-<act>-preroot
@@ -190,7 +199,8 @@ RECORD = {'seal': '%s_seal_hashes.json', 'lock': '%s_lockgate.json'}
 SETTINGS = 'D:/.claude/settings.json'   # ### the seat's project settings carrying the hook (b743 events (4): its sha256 read before and after each lift)
 # ### v1.35.4, (R367)(3): the kernels the tool writes; each opened by an act's ruling for that act alone; the one file each ruling names for a
 # ### conflicted merge. fold/record.tpl's STEP_REPOS carries the same kernels (the step route's rows), the controls reading the two equal.
-KERNELS = {'SIDE-explicit-formula': 'D:/SIDE-explicit-formula', 'SIDE-dirichlet-mod-24': 'D:/SIDE-dirichlet-mod-24'}
+KERNELS = {'SIDE-explicit-formula': 'D:/SIDE-explicit-formula', 'SIDE-dirichlet-mod-24': 'D:/SIDE-dirichlet-mod-24',
+           'SIDE-kernel': 'D:/SIDE-kernel', 'SIDE-lv-conservation': 'D:/SIDE-lv-conservation'}   # ### v1.40.1, (R384) N5: the two kernels b774 writes beside SIDE-explicit-formula
 KERNEL_ACTS = {'b757': ('SIDE-explicit-formula', 'SIDE-dirichlet-mod-24'),   # ### (R367)(4): the holds lifted "in this act alone"
                'b758': ('SIDE-explicit-formula',),   # ### v1.35.9, (R368)(5), (10): "lifted for SIDE-explicit-formula in this act alone"; SIDE-dirichlet-mod-24's local main by (6)(i)'s route alone
                'b759': ('SIDE-explicit-formula',),   # ### v1.36.7, (R369)(5), (11): "lifted for SIDE-explicit-formula in this act alone"; "no kernel touched beyond SIDE-explicit-formula's tree and the five branches of (3)"
@@ -200,7 +210,8 @@ KERNEL_ACTS = {'b757': ('SIDE-explicit-formula', 'SIDE-dirichlet-mod-24'),   # #
                'b766': ('SIDE-explicit-formula',),   # ### v1.38.22, (R376)(7) [K22], (4), (11) "no kernel touched beyond SIDE-explicit-formula": push-b766-proof cut from main at 0ba9cd61, the files of (4) in the kernel's source folder and print_targets.txt; the local delete of push-b765-planted by FORCED_DELETES
                'b767': ('SIDE-explicit-formula',),   # ### v1.38.25, (R377)(8) [K25], (4), (12) "no kernel touched beyond SIDE-explicit-formula": push-b767-proof cut from push-b766-proof at 3c67b8b5, the files of (4) in the kernel's source folder, print_targets.txt and, under (5), the workflow's file
                'b768': ('SIDE-explicit-formula',),   # ### v1.38.26, (R378)(8) [K26], (4), (12) "no kernel touched beyond SIDE-explicit-formula": push-b768-proof cut from push-b767-proof at 89fd5b54, the files of (4) in the kernel's source folder and print_targets.txt
-               'b770': ('SIDE-explicit-formula',)}   # ### v1.38.31, (R380)(8) [K31], (4), (12) "no kernel touched beyond SIDE-explicit-formula": push-b770-proof cut from push-b768-proof at ffefddc6, the files of (4) in the kernel's source folder and print_targets.txt
+               'b770': ('SIDE-explicit-formula',),   # ### v1.38.31, (R380)(8) [K31], (4), (12) "no kernel touched beyond SIDE-explicit-formula": push-b770-proof cut from push-b768-proof at ffefddc6, the files of (4) in the kernel's source folder and print_targets.txt
+               'b774': ('SIDE-explicit-formula', 'SIDE-kernel', 'SIDE-lv-conservation')}   # ### v1.40.1, (R384)(5)(a), (4), (6), (8), N5 "each kernel takes the files this ruling and part 2 name and no other source file": SIDE-explicit-formula's main moved forward to push-b770-proof (cc2f3ba8), rows 2 to 5 and (L)(n); SIDE-kernel's row 1, Kernel/DerivativeEngine.lean, the docstrings of (L)(c) and (5)(d), (L)(m)'s rename and (P)(b)'s workflow; SIDE-lv-conservation's (6), (5)(e), print_targets.txt and (P)(a)'s workflow
 NAMED_CONFLICTS = {'b757': {'SIDE-explicit-formula': ('print_targets.txt',)},   # ### (R367)(4): "the one file this ruling names for (3)'s conflicted merge"
                    'b758': {'SIDE-explicit-formula': ('print_targets.txt',)}}   # ### v1.35.9, (R368)(5): "One file is named for a conflicted merge: print_targets.txt"
 # ### v1.36.0, (R368)(6)(i): `ff main`, a kernel's local main fast-forwarded to its remote's main, opened act by act by its own table and
@@ -213,10 +224,13 @@ FF_ACTS = {'b758': ('SIDE-dirichlet-mod-24', 'SIDE-explicit-formula'),
            'b766': ('SIDE-explicit-formula',),   # ### v1.38.22, (R376)(7) [K22], (4): the local main following the remote's after the gated push moves main to the closing Lean commit on equal axioms files alone
            'b767': ('SIDE-explicit-formula',),   # ### v1.38.25, (R377)(8) [K25], (4): the local main following the remote's after the gated push moves main to the closing Lean commit on equal axioms files alone
            'b768': ('SIDE-explicit-formula',),   # ### v1.38.26, (R378)(8) [K26], (4): the local main following the remote's after the gated push moves main to the closing Lean commit on equal axioms files alone
-           'b770': ('SIDE-explicit-formula',)}   # ### v1.38.31, (R380)(8) [K31], (4): the local main following the remote's after the gated push moves main to the closing Lean commit on equal axioms files alone
+           'b770': ('SIDE-explicit-formula',),   # ### v1.38.31, (R380)(8) [K31], (4): the local main following the remote's after the gated push moves main to the closing Lean commit on equal axioms files alone
+           'b774': ('SIDE-explicit-formula', 'SIDE-kernel', 'SIDE-lv-conservation')}   # ### v1.40.1, (R384)(5)(a), (4), (6), (8): the local main following the remote's after each gated push that moves a kernel's main -- SIDE-explicit-formula's to push-b770-proof's tip and after rows 2 to 5, SIDE-kernel's after row 1 and (4)(e), SIDE-lv-conservation's after (5)(e) and the prints
 # ### v1.36.1, (R368)(6)(ii): `pushto <commit> <branch>`, a named commit pushed to a named non-main branch of a kernel, not forced, opened act by
 # ### act by its own table -- "It has no use in this act once (5) lands, zq-b730 staying at 1e658870; it is built for the acts after": none opened
-PUSHTO_ACTS = {}
+# ### v1.40.1, (R384)(4)(e): "the branch phase-1.5 takes one README line saying what it holds" -- SIDE-kernel alone, the line's commit made on
+# ### a push-b774-* branch cut at phase-1.5's remote tip and pushed to phase-1.5 as a fast-forward ((13) "no push is forced")
+PUSHTO_ACTS = {'b774': ('SIDE-kernel',)}
 # ### v1.36.3, (R369)(4)(i): `rdelete <branch>`, a branch removed at a kernel's remote, opened act by act and kernel by kernel by its own table
 # ### naming the branches the act's ruling removes -- (R369)(3): "at the remote of SIDE-explicit-formula push-b757-join, push-b757-coeff,
 # ### push-b758-land and push-b758-coeff, and at the remote of SIDE-dirichlet-mod-24 push-b757-mod24"
@@ -238,7 +252,9 @@ FORCED_DELETES = {'b766': {'SIDE-explicit-formula': ('push-b765-planted',)}}
 # ### local delete refuse every name for b768, push-b767-proof and push-b766-proof among them ((12) "no kernel branch removed")
 # ### v1.38.31, (R380)(8) [K31]: "RDELETE_ACTS names nothing for b770" -- neither table is given b770, so the removal at a remote and the forced
 # ### local delete refuse every name for b770, push-b768-proof, push-b767-proof and push-b766-proof among them ((12) "no kernel branch removed")
-NOREPLY = '@users.noreply.github.com'
+# ### v1.40.1, (R384)(13): "No kernel branch is removed and no push is forced" -- neither table is given b774, so the removal at a remote and the
+# ### forced local delete refuse every name for b774, push-b770-proof, derivative-engine and phase-1.5 among them
+NOREPLY ='@users.noreply.github.com'
 REPOS.update(KERNELS)
 if S not in sys.path:
     sys.path.insert(0, S)
