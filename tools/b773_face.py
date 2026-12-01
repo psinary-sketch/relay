@@ -461,14 +461,14 @@ def refusals():
 def summaries():
     """### b773 (the Edit tool, before any run, data/b773_events.txt (119)), from the events bank: the act's summaries of the session, the
     rows of any actor whose head names a SUMMARY or SUMMARIES -- b773 entered each in the host's rows, (7), (22), (34), (43), (55), (70),
-    (78), (86), (89), (94), (98), (100), (107), (111), (116), (118), (120), (123), (126) and (128). A row's head is read across its lines, from its tag to the first
+    (78), (86), (89), (94), (98), (100), (107), (111), (116), (118), (120), (123), (126), (128) and (129). A row's head is read across its lines, from its tag to the first
     full stop after which most letters of the next thirty characters are small (the body's opening among them); each row counted for each
     summary its head names (a head naming "<WORD> SUMMARIES" by its number word; otherwise one, and one more for each " AND A " in the
     clause naming it). The summary of 14:30:12Z stands in the body of the author's row (53) alone ("After the summary of 14:30:12Z
     (boundary :31319)"), so BODY_SUMMARIES names it, its phrase read in the row before it is counted. The count read against the chain
-    read's boundaries after the delivery's line (:25720) by hand before the face is composed: 39, :26290 to :49052 (2026-12-01T05:01:29Z),
+    read's boundaries after the delivery's line (:25720) by hand before the face is composed: 40, :26290 to :49699 (2026-12-01T05:17:19Z),
     row (118) naming the three after row (116), :45292, :45710 and :46066, row (120) the one after it, :46631, row (123) :47389,
-    row (126) :48282, and row (128) :49052.
+    row (126) :48282, row (128) :49052, and row (129) :49699.
     Returns the phrase "<n words> summaries within it (events (a), ..., (z))"."""
     t = open(os.path.join(D, 'b773_events.txt'), encoding='utf-8').read()
     def _row(n_, src_):
