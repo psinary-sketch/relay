@@ -578,7 +578,7 @@ def next_line(pp=PP, act=NEXT_ACT, text=None):
 ACT_CURRENT = 'data/act_current.json'
 STANDING_DIR = 'tools/standing'         # ### the standing close toolset, versioned by tools/standing/VERSION, at v1.5.0 entering this act
 STANDING_COMMIT = 'd973955897'          # ### standing clauses v9 (b723's Component 1), binding this act whole (carried name)
-ACT_CURRENT_COMMIT = None         # ### data/act_current.json for b774 committed through the one-call tool ((R384)(3)), the scan in the call; its row step 1, the act's opening row
+ACT_CURRENT_COMMIT = '672b6ec4'   # ### data/act_current.json for b774 committed through the one-call tool ((R384)(3)), the scan in the call; its row step 1 (2026-12-01T13:49:04Z), the act's opening row, fifteen files with the amendment row and the preseal bank
 STEPZERO = None             # ### b773's closing push capture (data/b773_relay_push-b773-closing_push_out.txt) and data/b774_address_scan_commits.txt begun by b773's closing route, untracked at step zero, committed with step zero's banks; set when committed
 # ### b766: b765's carried files, each committed alone through the one-call tool ((R376)(3)), in the order made: (commit, step, the files);
 # ### tools/mirror_prevbuild.json NOT CARRIED: its working bytes equal HEAD's (git status, 06:56Z), so no add and no commit; b765's eight
@@ -655,7 +655,7 @@ NEW_TOOLS = tuple('standing/' + f for f in STANDING_FILES)   # ### the standing 
 FOLD_FILES = tuple(sorted('standing/fold/' + f for f in os.listdir(os.path.join(ROOT, 'tools', 'standing', 'fold')) if f.endswith('.tpl')
                           and f != 'report.tpl')) + ('acts/b774.py',)
 NEW_TOOLS = NEW_TOOLS + FOLD_FILES
-STANDING_VERSION = 'v1.39.21'            # ### entering; (R384)(10)(d) moves VERSION where the seal's and the close order's change is priced at 1.5 hours or less and made at step zero; set at the close
+STANDING_VERSION = 'v1.40.0'             # ### b774 step zero: (R384)(10)(d) as the author's word of 2026-12-01 amends it (ordered up to 2 hours), v1.40.0 committed at relay ab982967 (step 2, 14:01:13Z) with its controls, which ran after that commit (data/b774_standing_v1400.txt, 30 of 30)
 STANDING_VERSION_ENTERING = 'v1.39.21'
 LEAN_TREES = (('D:/SIDE-explicit-formula', 'ffefddc6'), ('D:/SIDE-kernel', 'f8534ef2'), ('D:/SIDE-lv-conservation', '305a87c9'))   # ### (R384) SCOPE READ's Lean pins, each main equal to its tracking ref at step zero: SIDE-explicit-formula at v0.46 (ffefddc6), push-b770-proof at cc2f3ba8; SIDE-kernel at f8534ef2, v1.8 at 70aba3cd, derivative-engine at 01e5633a; SIDE-lv-conservation at 305a87c9, v0.14.0 at cb0aea56, v0.13.0 at 8e3bc76c
 # ### b764 step zero (17:3xZ, after the citation check's dry halted on two Lean paths): the trees are the pins (R374)'s SCOPE READ names for

@@ -1,0 +1,133 @@
+b774 -- THE CONTROLS OF tools/standing/ v1.40.0, (R384)(10)(d) AS THE AUTHOR`S WORD OF 2026-12-01 AMENDS IT AND b774 DEFECT (a) (2026-12-01T14:01:49Z)
+
+## THE CONTROLS
+  the bank is its controls: the compile control first, then each repair`s instances through both routes; the free memory read before each; written through tools/standing/figbank.py
+
+### THE COMPILE CONTROL, BEFORE ANY FIGURE ((R345)(2)(i), carried):
+  checks render            FAIL  SyntaxError line 1275: and not re.search(r'\b(FIND|OT)\b|FINDINGS|OPEN_TRAILS|(?<!_)findings|entry_line', n) \
+  citation render          FAIL  SyntaxError line 148: at(lines_of(p('tools', 'standing', 'VERSION')), 1), '1')
+  closing render           OK    752 lines
+  record render            OK    11340 lines
+  reg_gate render          OK    92 lines
+  regspec render           OK    605 lines
+  report render            OK    853 lines
+  tools/b774_worklist.py   OK    1845 lines
+### THE COMPILE CONTROL : NOT CLEAR, 2 OF 8 FAIL
+
+### each case through both routes, the route before read from 672b6ec4
+
+  free 4430 MB at 2026-12-01T14:01:51Z, the hold 2560 MET
+### (moves) (R384)(10)(d) AS AMENDED (1): THE RULING`S MOVES READ THROUGH tools/standing/legacy.py
+  (moves) a planted act depositing nothing, its row 2 moving the four runs with a read standing in for the post-push suite
+      BEFORE (v1.39.21): legacy.moves at BASE: ABSENT -> FAILS
+      AFTER  (v1.40.0): moves ('prev', 'postpush', 'mirror', 'project_set') ; deposits False ; stands_in {'postpush': 'data/b998_remote_heads.txt'} ; row 2 -> PASSES
+      AS WANTED
+  (moves) GUARD, NO FAILING SIDE: a planted act that deposits, its row naming the same four: nothing moved
+      AFTER  (v1.40.0): moves () ; deposits True -> HOLDS
+      AS WANTED
+  (moves) GUARD, NO FAILING SIDE: a planted act with no amendments bank: nothing moved
+      AFTER  (v1.40.0): moves () ; deposits True ; row None -> HOLDS
+      AS WANTED
+  (moves) GUARD, NO FAILING SIDE: a planted row moving a run outside MOVE_KEYS refuses
+      AFTER  (v1.40.0): ### THE MOVES OF data/b996_amendments.json ROW 2 NAME ['elsewhere'], OUTSIDE ['mirror', 'postpush', 'prev', 'p -> HOLDS
+      AS WANTED
+  (moves) GUARD, NO FAILING SIDE: the live act`s moves, data/b774_amendments.json
+      AFTER  (v1.40.0): moves ('prev', 'postpush', 'mirror', 'project_set') ; deposits False ; stands_in {'postpush': 'data/b774_remote_heads.txt'} ; row 1 -> HOLDS
+      AS WANTED
+  (moves) GUARD, NO FAILING SIDE: the planted folder removed by its own absolute path
+      AFTER  (v1.40.0): removed True -> HOLDS
+      AS WANTED
+
+  free 4430 MB at 2026-12-01T14:01:51Z, the hold 2560 MET
+### (seal) (R384)(10)(d) AS AMENDED (1): THE SEAL SETS THE PASS IN THE PREVIOUS ACT`S MODE ASIDE FOR AN ACT THAT DEPOSITS NOTHING
+  (seal) GUARD, NO FAILING SIDE: tools/standing/close.py :463 at BASE is the read the repair replaces
+      AFTER  (v1.40.0): missing = [q for q in aparts if A.jl('%s_prevrun_exercise_%s.json' % (act, q)).get('mode') != 'prev'] -> HOLDS
+      AS WANTED
+  (seal) a planted act depositing nothing, the pass moved, no part run on the previous act`s banks: the seal`s read of the parts
+      BEFORE (v1.39.21): :463 at BASE: missing ['act', 'standing-a1'] -> the seal refuses -> FAILS
+      AFTER  (v1.40.0): prev_missing: missing [] ; THE PASS IN THE PREVIOUS ACT`S MODE MOVED TO THE DEPOSIT ACT (data/b998_amendments.json row 2, the act depositing nothing; v1.40.0, read through tools -> PASSES
+      AS WANTED
+  (seal) GUARD, NO FAILING SIDE: a planted act that deposits, its banks the same: the seal still refuses on the parts not run
+      AFTER  (v1.40.0): missing ['act', 'standing-a1'] ; lines 0 -> HOLDS
+      AS WANTED
+  (seal) GUARD, NO FAILING SIDE: the depositing act with each part run in the previous act`s mode: none missing, as before
+      AFTER  (v1.40.0): missing [] -> HOLDS
+      AS WANTED
+  (seal) GUARD, NO FAILING SIDE: the planted folder removed by its own absolute path
+      AFTER  (v1.40.0): removed True -> HOLDS
+      AS WANTED
+  (seal) GUARD, NO FAILING SIDE: seal_write reads the parts through prev_missing on disk, the read of :463 at BASE gone
+      AFTER  (v1.40.0): prev_missing called True ; the old read ABSENT -> HOLDS
+      AS WANTED
+
+  free 4430 MB at 2026-12-01T14:01:51Z, the hold 2560 MET
+### (order) (R384)(10)(d) AS AMENDED (1) AND (2): THE CLOSE ORDER SETS THE MOVED STEPS ASIDE FOR AN ACT THAT DEPOSITS NOTHING
+  (order) a planted act depositing nothing: every bank of [1] to [22] but [20], the read standing in for [20], no mirror [23]; step [25] asked
+      BEFORE (v1.39.21): ### THE CLOSE IN ONE ORDER (standing clauses v5 row (79)): STEP [25] REFUSED -- STEP [20] (the post-push suite in seven parts) IS UNFINISHED, ITS EVID -> FAILS
+      AFTER  (v1.40.0): MAY RUN -> PASSES
+      AS WANTED
+  (order) GUARD, NO FAILING SIDE: the moved step [20] itself, asked: refused as moved, the read standing in named
+      AFTER  (v1.40.0): ### THE CLOSE IN ONE ORDER (standing clauses v5 row (79)): STEP [20] (the post-push suite in seven parts) IS MOVED TO THE DEPOSIT ACT BY data/b998_amendments.json ROW 2, THE ACT DEPOSITING NOTHING; da -> HOLDS
+      AS WANTED
+  (order) GUARD, NO FAILING SIDE: the moved step [23] itself, asked: refused as moved, nothing standing in
+      AFTER  (v1.40.0): ### THE CLOSE IN ONE ORDER (standing clauses v5 row (79)): STEP [23] (the mirror after the root and the last PLACE-papers push, CL) IS MOVED TO THE DEPOSIT ACT BY data/b998_amendments.json ROW 2, THE  -> HOLDS
+      AS WANTED
+  (order) GUARD, NO FAILING SIDE: a planted act that deposits, its banks the same: step [25] still refused on [20], as at BASE
+      AFTER  (v1.40.0): ### THE CLOSE IN ONE ORDER (standing clauses v5 row (79)): STEP [25] REFUSED -- STEP [20] (the post-push suite in seven parts) IS UNFINISHED, ITS EVIDENCE data/ -> HOLDS
+      AS WANTED
+  (order) GUARD, NO FAILING SIDE: the act depositing nothing with the read standing in for [20] absent: step [25] refused on that read
+      AFTER  (v1.40.0): ### THE CLOSE IN ONE ORDER (standing clauses v5 row (79)): STEP [25] REFUSED -- STEP [20] (the post-push suite in seven parts) IS UNFINISHED, ITS EVIDENCE data/b998_remote_heads.tx -> HOLDS
+      AS WANTED
+  (order) GUARD, NO FAILING SIDE: the planted folder removed by its own absolute path
+      AFTER  (v1.40.0): removed True -> HOLDS
+      AS WANTED
+
+  free 4430 MB at 2026-12-01T14:01:51Z, the hold 2560 MET
+### (delivery) b774 DEFECT (a): THE RULING DELIVERED AS A FILE, READ AS THE DELIVERY
+  (delivery) a planted session whose one user text is the author`s word opening with the anchor and naming 8436a545c2644621, the bank`s digest
+      BEFORE (v1.39.21): act_sessions at BASE: ### NO DELIVERY OF The planted word delivers the ruling IN SESSION 44444444 -- THE ACT`S SESSIONS UNREAD -> FAILS
+      AFTER  (v1.40.0): act_sessions: [('44444444-0000-4000-8000-000000000004', 1)] -> PASSES
+      AS WANTED
+  (delivery) the citation tool`s ferry reader over the same session, b677`s reader refusing (no user text a delivery)
+      BEFORE (v1.39.21): BASE: ferry_reader ABSENT -> FAILS
+      AFTER  (v1.40.0): ferry_reader: 92 characters, from 'RULING (RX) BEGIN' to 'FERRY END' -> PASSES
+      AS WANTED
+  (delivery) GUARD, NO FAILING SIDE: the planted folder of the word naming the bank`s digest removed by its own absolute path
+      AFTER  (v1.40.0): removed True -> HOLDS
+      AS WANTED
+  (delivery) GUARD, NO FAILING SIDE: a planted word naming another digest than the bank`s (8436a545c2644621): refused, as at BASE
+      AFTER  (v1.40.0): ### NO DELIVERY OF The planted word delivers the ruling IN SESSION 44444444 -- THE ACT`S SESSIONS UNREAD -> HOLDS
+      AS WANTED
+  (delivery) GUARD, NO FAILING SIDE: the ferry reader over the word naming another digest: refused
+      AFTER  (v1.40.0): ### NO DELIVERY OF The planted word delivers the ruling IN SESSION 44444444 -- THE ACT`S SESSIONS UNREAD -> HOLDS
+      AS WANTED
+  (delivery) GUARD, NO FAILING SIDE: the planted folder of a word naming another digest removed by its own absolute path
+      AFTER  (v1.40.0): removed True -> HOLDS
+      AS WANTED
+  (delivery) GUARD, NO FAILING SIDE: a planted pasted delivery (the anchor, then the ferry`s closing marker alone on a later line): read as at BASE
+      AFTER  (v1.40.0): [('44444444-0000-4000-8000-000000000004', 1)] ; BASE [('44444444-0000-4000-8000-000000000004', 1)] -> HOLDS
+      AS WANTED
+  (delivery) GUARD, NO FAILING SIDE: the ferry reader where b677`s reader finds a pasted delivery: that text taken, the bank not read
+      AFTER  (v1.40.0): the pasted text -> HOLDS
+      AS WANTED
+  (delivery) GUARD, NO FAILING SIDE: the planted folder of a pasted delivery removed by its own absolute path
+      AFTER  (v1.40.0): removed True -> HOLDS
+      AS WANTED
+  (delivery) tools/standing/fold/citation.tpl installs the reader on its line :48, no line of the template moved (the acts before b735 key their overrides by line)
+      BEFORE (v1.39.21): at BASE: installed False ; lines 399 -> FAILS
+      AFTER  (v1.40.0): on disk: installed at [48] ; lines 399 ; lines differing [48] -> PASSES
+      AS WANTED
+  (delivery) the live act b774, its ruling delivered as a file by the word at its anchor (data/act_current.json)
+      BEFORE (v1.39.21): act_sessions at BASE: ### NO DELIVERY OF The ruling (R384) for b774 is delivered by this word IN SESSION 3ef8998a -- THE ACT`S SESSI -> FAILS
+      AFTER  (v1.40.0): act_sessions: 3ef8998a from :57214 ; the bank`s digest 4e0dcc8a40bf3c30 -> PASSES
+      AS WANTED
+
+  free 4417 MB at 2026-12-01T14:01:56Z, the hold 2560 MET
+### (version): THE STANDING VERSION PRINTED
+  (version) tools/standing/VERSION
+      BEFORE (v1.39.21): v1.39.21 -> FAILS
+      AFTER  (v1.40.0): v1.40.0 -> PASSES
+      AS WANTED
+
+### per repair: (moves) 6 of 6 ; (seal) 6 of 6 ; (order) 6 of 6 ; (delivery) 11 of 11 ; (version) 1 of 1
+### ### **v1.40.0: CONTROLS (moves), (seal), (order), (delivery), (version) ; CASES 30 ; AS WANTED 30 ; ALL AS WANTED.**
