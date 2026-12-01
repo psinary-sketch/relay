@@ -24,7 +24,7 @@ card's screens over what is appended.
                       three closed (Part 6, (L)(n), (5)(e)), no other status moved.
                       THE WRITE: OPEN_TRAILS.md, a dated head and the lines at its end, a blank line before each; data/b774_ledgers.txt
                       and .json, the read, the controls and each line by its number and sha256. Controls before the write, printed,
-                      five of them planted to fire.
+                      six of them planted to fire.
 
 No PLACE-papers line is printed but the lines this tool appends and a row NOT AS NAMED through the screens; the identifiers and the account
 are counted, never printed; no git write; nothing fetched.
@@ -49,7 +49,7 @@ import b773_orders as O3    # noqa: E402
 ACT, NL, PP = 'b774', '\n', K.PP
 OT, FIND = 'OPEN_TRAILS.md', 'FINDINGS.md'
 MC, AX = 'data/b774_middle_cut.txt', 'data/b774_axiom_prints.txt'
-ENTRIES, ENTRIES_SHA = 'data/b773_entries.txt', '015c8a97603db7b1'
+ENTRIES, ROOTBANK = 'data/b773_entries.txt', 'data/b773_act_root.txt'   # the digest read from b773's root bank, never typed (defect (p))
 LBANK, LJSON = os.path.join(D, 'b774_ledgers.txt'), os.path.join(D, 'b774_ledgers.json')
 AP, SPIN = 'day1/A_Place_to_Stand.md', 'day1/Spectral_Inertness.md'
 PATHS, TUS = 'phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE.md', 'phase1.5/proofs/THE_UNCONDITIONAL_SURROUND.md'
@@ -76,6 +76,13 @@ ROWS = [
     ('m6', 'pp', OT, 14448, 'SIMPLICITY_OF_RIEMANN_ZEROS :436 `SIDEDerivative.exactly_c1_derives`', 's'),
     ('m6', 'pp', OT, 14448, 'R_CURVE_CRITERION :354 `SIDEDerivative.no_onLine_double_iff_transversal`', 's'),
     ('m6', 'pp', OT, 14448, 'ADDITIVE_MULTIPLICATIVE_CONSPIRACY :412 `no_conspiracy_twins` (SIDE-effects)', 's'),
+    ('m6', 'pp', SRZ, 440, 'exactly_c1_derives', 's'),
+    ('m6', 'pp', SRZ, 441, 'onLine_doubleZero_iff_imDeriv_zero', 's'),
+    ('m6', 'pp', SRZ, 442, 'no_onLine_double_iff_transversal', 's'),
+    ('m6', 'pp', SRZ, 490, 'line 436 was:', 's'),
+    ('m6', 'pp', RCC, 352, 'exactly_c1_derives', 's'),
+    ('m6', 'pp', RCC, 353, 'onLine_doubleZero_iff_imDeriv_zero', 's'),
+    ('m6', 'pp', RCC, 354, 'no_onLine_double_iff_transversal', 's'),
     ('m6', 'k', (KN, 'v1.9', 'Kernel/DerivativeEngine.lean'), 61, 'exactly_c1_derives', 's'),
     ('m6', 'k', (KN, 'v1.9', 'Kernel/DerivativeEngine.lean'), 68, 'onLine_doubleZero_iff_imDeriv_zero', 's'),
     ('m6', 'k', (KN, 'v1.9', 'Kernel/DerivativeEngine.lean'), 81, 'no_onLine_double_iff_transversal', 's'),
@@ -103,8 +110,13 @@ ROWS = [
     ('pt', 'relay', 'data/b688_axioms_SIDE-li-map_after.txt', 9, 'lam_add', 's'),
     ('pt', 'relay', 'data/b695_axioms_SIDE-interfaces_after.txt', 5, 'parametric_mechanism_theorem', 's'),
     ('pt', 'relay', 'data/b694_axioms_SIDE-lv-conservation_after.txt', None, None, 'f'),
+    ('pk', 'relay', AX, 18, "THE COMMIT'S DIFF OVER THE SOURCE MODULES", 's'),
+    ('pk', 'relay', AX, 18, '4705c562, the workflow write of (P)(b)): EMPTY', 's'),
+    ('pl', 'relay', AX, 71, 'THE OLD NAMES READ EQUAL ((P)(a)): the eight names the workflow printed before', 's'),
     ('sf', 'pp', OT, 18889, '`W-ORD-STATEMENT-FILE` ENTERED at b762', 's'),
     ('sf', 'pp', OT, 18987, 'its object from here the same file for the three rows in SIDE-kernel', 's'),
+    ('sf', 'pp', OT, 18987, 'its nineteen rows of SIDE-explicit-formula closed by', 's'),
+    ('sf', 'pp', OT, 18987, 'SIDE-explicit-formula v0.42 = 4964e957', 's'),
     ('sf', 'k', (KN, 'v1.9', 'Bridge/OnePageStatement.lean'), 25, 'seven_classes', 's'),
     ('sf', 'k', (KN, 'v1.9', 'Bridge/OnePageStatement.lean'), 29, 'produces_offline_def', 's'),
     ('sf', 'k', (KN, 'v1.9', 'Bridge/OnePageStatement.lean'), 41, 'none_produce', 's'),
@@ -118,13 +130,14 @@ ROWS = [
     ('st', 'k', (KN, 'v1.9', 'Kernel/StormerTest.lean'), 18, 'smooth23', 's'),
     ('st', 'k', (KN, 'v1.9', 'Kernel/Stormer.lean'), 19, 'consecSmooth', 's'),
     ('st', 'k', (KN, 'v1.9', 'Kernel/StormerTest.lean'), 23, 'consecSmooth', 's'),
+    ('st', 'k', (KN, 'v1.9', 'Kernel/Stormer.lean'), None, 'namespace Stormer', 'g'),
+    ('st', 'k', (KN, 'v1.9', 'Kernel/StormerTest.lean'), None, 'namespace Stormer', 'g'),
 ] + [('tag', 'k', (k_, t_, None), None, c_, 'r') for k_, t_, c_ in TAGS] + [('tag', 'k', (k_, 'main', None), None, c_, 'r') for k_, _t, c_ in TAGS]
 # ### beside, not gating: (L)(i)'s places, each line read for its presence (kind l: within the file and not blank)
 BESIDE = [('mc', AP, n) for n in (770, 786, 1209, 1553, 1400, 1600, 1604)] + [('mc', SPIN, 57), ('mc', SPIN, 113),
           ('mc', 'day1/Silence_of_Foundations.md', 70), ('mc', 'day1/Seven_Mechanism_Classes.md', 155), ('mc', TUS, 61), ('mc', SRZ, 71),
           ('mc', SRZ, 304), ('mc', SRZ, 146), ('mc', 'phase2/method/SIGN_ARRANGEMENT_RECONCILIATION.md', 50),
-          ('mc', 'phase2/method/THE_FINDINGS_AS_THEY_STAND_v0_7.md', 539)] + [('m6', SRZ, n) for n in (436, 437, 438)] + \
-    [('m6', RCC, n) for n in (352, 353, 354)]
+          ('mc', 'phase2/method/THE_FINDINGS_AS_THEY_STAND_v0_7.md', 539)]
 NEW_ORDERS = ('W-ORD-ANNEX-D-SINGLE-ZERO',)
 CLOSING = ('W-ORD-CEILING-WITNESS-COMPILED-MEMBERS', 'W-ORD-ROUTE-DE-EQUIV', 'W-ORD-T3-GENERAL-STATEMENT')
 STANDING = ('W-ORD-MIDDLE-CUT-PAPER-ROWS', 'W-ORD-ABSENT-DECLARATIONS', 'W-ORD-PRINT-TARGETS', 'W-ORD-STATEMENT-FILE', 'W-ORD-STORMER-CLASH')
@@ -202,6 +215,15 @@ def compose(day, base_n, eb, mc, P):
     if t2 is None or t4 is None or t2.count('ALL_ZEROS_SIMPLE.md :278') != 1:
         E.die('ENTRY (t)`S ITEMS (ii) AND (iv) NOT READ AT THEIR MARKERS')
     t2 = t2.replace('ALL_ZEROS_SIMPLE.md :278', 'ALL_ZEROS_SIMPLE.md :421')
+    # ### (1)(a): entry (k)'s words for the order, its three lines as the seat read them, each replaced once (the corrigendum's (a))
+    k1 = entry_part(eb, 'k', 'W-ORD-ANNEX-D-SINGLE-ZERO: the held', ' W-ORD-ANNEX-D-UNIFORMITY:')
+    sub = (('PATHS_TO_THE_CRITICAL_LINE.md :456)', 'PATHS_TO_THE_CRITICAL_LINE.md :464)'), ('paragraph at :490 ', 'paragraph at :498 '),
+           ('line at :492;', 'line at :500;'))
+    if k1 is None or any(k1.count(a) != 1 for a, _b in sub):
+        E.die('ENTRY (k)`S ORDER NOT READ AT ITS MARKERS, OR A LINE OF IT NOT ONCE')
+    k1 = k1[len('W-ORD-ANNEX-D-SINGLE-ZERO: '):]
+    for a, b in sub:
+        k1 = k1.replace(a, b)
     five = FIVE.search(mc)
     if not five:
         E.die('data/b774_middle_cut.txt DOES NOT CARRY ITS FOOT OF THE FIVE')
@@ -218,10 +240,7 @@ def compose(day, base_n, eb, mc, P):
                 day, base_n))
     L = [('a1', 'W-ORD-ANNEX-D-SINGLE-ZERO', 'ENTERED',
           '''`W-ORD-ANNEX-D-SINGLE-ZERO` ENTERED at b774 under `(R384)`(1)(a), in the words of entry (k) of relay data/b773_entries.txt, its '''
-          '''three lines as the seat read them at the papers' HEAD: the held document's account of a single zero (a double zero on the line '''
-          '''is excluded exactly where the zero is a simple crossing, with the compiled statements named at the tag they then hold) enters '''
-          '''Annex D (phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE.md :464) between the paragraph at :498 and the cross-references line at '''
-          ''':500; its condition is that paper's next re-cut act.'''),
+          '''three lines as the seat read them at the papers' HEAD: ''' + k1),
          ('t4', None, None, 'A FACT ITEM FOR THE NEXT EDITION OF %s, entered at b774 under `(R384)`(1)(b), entry (t), beside the order of '
           '(1)(a): %s' % (PATHS, t4)),
          ('t2', None, None, 'A FACT ITEM FOR THE NEXT EDITION OF %s, entered at b774 under `(R384)`(1)(b), entry (t), its archival source '
@@ -241,7 +260,8 @@ def compose(day, base_n, eb, mc, P):
           '''`W-ORD-ABSENT-DECLARATIONS` (its entry :14448), %s(L)(m): Kernel/DerivativeEngine.lean stands on SIDE-kernel's main under '''
           '''the tag v1.9 (4705c562), declaring SIDEDerivative.exactly_c1_derives (:61), SIDEDerivative.onLine_doubleZero_iff_imDeriv_zero '''
           '''(:68) and SIDEDerivative.no_onLine_double_iff_transversal (:81), so that its six rows on SIDE-kernel '''
-          '''(phase1.5/simplicity/SIMPLICITY_OF_RIEMANN_ZEROS.md :436 to :438, phase1.5/rcurve/R_CURVE_CRITERION.md :352 to :354) have a '''
+          '''(phase1.5/simplicity/SIMPLICITY_OF_RIEMANN_ZEROS.md :436 to :438 as the order names them, standing at :440 to :442 at the '''
+          '''papers' HEAD, and phase1.5/rcurve/R_CURVE_CRITERION.md :352 to :354) have a '''
           '''declaration at that tag; no paper is edited at this act, and the six rows join W-ORD-MIDDLE-CUT-PAPER-ROWS, each taken at its '''
           '''document's next re-cut act; its seventh row (ADDITIVE_MULTIPLICATIVE_CONSPIRACY :412, no_conspiracy_twins, SIDE-effects) '''
           '''stands under this order.''' % dl)]
@@ -263,7 +283,7 @@ def compose(day, base_n, eb, mc, P):
            '''`W-ORD-CEILING-WITNESS-COMPILED-MEMBERS` (its entry :19749), %s(L)(n): DISCHARGED at b774: AllOnLine separates pcConfig '''
            '''from zqZeroConfig, and ceiling_of_related holds over a relation given as a hypothesis, at SIDE-explicit-formula v0.47, axioms '''
            '''%s; the datum of SIDE-kernel's model of two points now has a compiled counterpart for its off-line member; the row of '''
-           '''FINDINGS.md :4225, which (L)(n) has read BUILT AT v0.47, is not edited at this act, N4 holding every line above that '''
+           '''FINDINGS.md :4225, which (L)(n)'s sentence gives as reading BUILT AT v0.47, is not edited at this act, N4 holding every line above that '''
            '''file's end in place, and reads as it stood (relay data/b774_misses.txt (14)). No paper says the E-Difficulty witness is '''
            '''compiled.''' % (dl, PROFILE)),
           ('t3', 'W-ORD-T3-GENERAL-STATEMENT', 'CLOSED',
@@ -351,6 +371,10 @@ def ledgers(mode):
     p_row = read_row(src, 'P', 'pp', PATHS, 456, '## ANNEX D', 's')[0]
     p_azs = read_row(src, 'P', 'pp', AZS, 278, 'No mechanism produces double zeros (I+D+S)', 's')[0]
     p_tag = read_row(src, 'P', 'k', (EF, 'v0.47', None), None, '4705c562', 'r')[0]
+    p_srz = read_row(src, 'P', 'pp', SRZ, 436, 'exactly_c1_derives', 's')[0]
+    rb = relay_bytes(ROOTBANK).decode('utf-8').split(NL)
+    rh = [(k + 1, m.group(1)) for k, l in enumerate(rb) for m in [re.match(r'^\s*data/b773_entries\.txt ([0-9a-f]{64})\s*$', l)] if m]
+    root_ln, root_sha = rh[0] if len(rh) == 1 else (None, None)
     p_o = dict(O.read((base_o + NL + (NL + NL).join([head] + [x[3] for x in LN if x[0] != 'p6']) + NL).split(NL)))
     p_st = dict(O.read((base_o + NL + '`W-ORD-STORMER-CLASH` DISCHARGED at the planted control, in memory alone.' + NL).split(NL)))
     I = ids()
@@ -362,11 +386,12 @@ def ledgers(mode):
     fig = tuple(int(x) for x in five.groups()) if five else None
     anc = [(EF, 'cc2f3ba8', 'v0.47'), (KN, '91c599e2', 'v1.9'), (KN, '60d9364d', 'v1.9'), (LV, 'e41bc85f', 'v0.15.0')]
     anc_ok = [(k_, a_, b_, ancestor(k_, a_, b_)) for k_, a_, b_ in anc]
-    bank_ok = [(rel, committed(rel)) for rel in (MC, AX, ENTRIES)]
+    bank_ok = [(rel, committed(rel)) for rel in (MC, AX, ENTRIES, ROOTBANK)]
     pk = dict((k_, (len(v_), sorted(set((x[1], x[2], x[3]) for x in v_)))) for k_, v_ in P.items())
     ctl = [('the banks read at their bytes committed at the relay`s HEAD: %s' % ', '.join('%s %s' % (r_, 'EQUAL' if o_ else 'DIFFERS')
                                                                                          for r_, o_ in bank_ok), all(o_ for _r, o_ in bank_ok)),
-           ('the entries at their step-zero bytes of b773 (sha256 %s)' % ENTRIES_SHA, E.sha(eb)[:16] == ENTRIES_SHA and b'\r' not in eb),
+           ('the entries at the digest b773`s root bank reads for them (%s :%s, sha256 %s)' % (ROOTBANK, root_ln, (root_sha or 'NONE')[:16]),
+            root_sha is not None and E.sha(eb) == root_sha and b'\r' not in eb),
            ('the papers` path the worklist`s and b773_errata`s alike', E.PP == K.PP),
            ('the papers` HEAD %s and origin/main %s at the act`s base %s, the worklist`s PP_CHAIN empty: this the act`s first write there '
             '(N4)' % (pp_head[:8], origin[:8], K.PRE_PP[:8]), pp_head == K.PRE_PP and origin == K.PRE_PP and not K.PP_CHAIN),
@@ -380,6 +405,8 @@ def ledgers(mode):
            ('PLANTED: Paths` :456 read for Annex D`s heading reads NOT AS NAMED (%s)' % p_row, p_row == 'NOT AS NAMED'),
            ('PLANTED: the archival file`s :278 read for (t)(ii)`s source reads NOT AS NAMED (%s)' % p_azs, p_azs == 'NOT AS NAMED'),
            ('PLANTED: the tag v0.47 read at SIDE-kernel`s 4705c562 reads NOT AS NAMED (%s)' % p_tag, p_tag == 'NOT AS NAMED'),
+           ('PLANTED: Simplicity of Riemann Zeros` :436, where the order names its first row, read for that row`s name at HEAD reads NOT AS '
+            'NAMED (%s)' % p_srz, p_srz == 'NOT AS NAMED'),
            ('PLANTED: the lines without Part 6`s leave W-ORD-ROUTE-DE-EQUIV OPEN (%s)' % (p_o.get('W-ORD-ROUTE-DE-EQUIV') or {}).get('status'),
             (p_o.get('W-ORD-ROUTE-DE-EQUIV') or {}).get('status') == 'OPEN'),
            ('PLANTED: a line giving W-ORD-STORMER-CLASH a closing word closes it (%s), so the act`s line, with none, leaves it as it stood'
@@ -404,7 +431,7 @@ def ledgers(mode):
     Pn = sum(len(v_) for v_ in P.values()) + 2
     W = ['%s -- (R384), N4: THE LEDGER LINES OF THE LEAN ACT OF THE MIDDLE CUT, READ %s by tools/b774_ledgers.py ledgers %s; the papers` '
          'repository at HEAD %s' % (ACT, E.utc(), mode, pp_head[:8]), '',
-         '### kinds: s a phrase of the line as the seat read it through the masks (19:03Z-19:04Z); g a phrase anywhere in the file; x a phrase '
+         '### kinds: s a phrase of the line as the seat read it through the masks (19:03Z-19:04Z, (L)(m)`s six at 19:16Z-19:17Z); g a phrase anywhere in the file; x a phrase '
          'absent from the file; p the line a paragraph; f a file present; r a ref at its commit; l (beside) the line present and not blank',
          '', '## THE CONTROLS']
     W += ['  %-160s %s' % (w, 'AS WANTED' if o else 'NOT AS WANTED') for w, o in ctl]
@@ -415,7 +442,7 @@ def ledgers(mode):
         if r['line_text'] is not None:
             n, _w = E.screened(r['line_text'])
             W.append('     THE LINE AS IT STANDS: %s' % ('<withheld: the screens flag it>' if n else r['line_text'][:300]))
-    W += ['', '## BESIDE, NOT GATING: (L)(i)`s places and the six rows of (L)(m), each line read for its presence (item | file | line | verdict)']
+    W += ['', '## BESIDE, NOT GATING: (L)(i)`s places, each line read for its presence (item | file | line | verdict)']
     W += ['  [%s] | %s | :%d | %s, %s' % (b['item'], b['path'], b['line'], b['verdict'], b['how']) for b in beside]
     W += ['', '## THE READINGS',
           '  (P)`s "one line of OPEN_TRAILS for each kernel" read with its printed form "<name>: axioms ..." as one line for each kernel '
