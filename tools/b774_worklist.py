@@ -452,7 +452,13 @@ W_WORDS = (('relay/HANDOFF.md', '(R384) Component 4, the close as the standing c
            ('SIDE-kernel/README.md', '(R384)(4)(e): on the branch phase-1.5, one line saying what it holds'),
            ('SIDE-lv-conservation/print_targets.txt', '(R384)(8), (P)(a): the file at the kernel`s root, the names its workflow prints now and the order`s entries for this kernel'),
            ('SIDE-lv-conservation/.github/workflows/build-module.yml', '(R384)(8), (P)(a): the workflow`s print step reading print_targets.txt and importing each name`s module, one workflow write'),
-           ('SIDE-lv-conservation/SIDELvConservation/T3_StepNineBridge.lean', '(R384)(5)(e): the general statement above T3prime_shared_witness proved, or its one unproved step marked as a named premise'))
+           ('SIDE-lv-conservation/SIDELvConservation/T3_StepNineBridge.lean', '(R384)(5)(e): the general statement above T3prime_shared_witness proved, or its one unproved step marked as a named premise'),
+           ('SIDE-lv-conservation/lean-toolchain', '(R384)(6): the port of v0.14.0 (cb0aea56, tagged under (R324)(3)(i) at b714, lv`s main then left untouched) carried onto main`s line so that the tag holding all 30 files stands at v0.14.0`s toolchain: each file as the three-way merge of v0.14.0 and main from their base 93c27ec2 gives it, byte for byte, no hand edit; carried and not merged, since a merge parent brings v0.14.0`s five commits, whose fields carry the identity, into main`s history (the act`s scan refused that commit at 17:26:57Z)'),
+           ('SIDE-lv-conservation/lake-manifest.json', '(R384)(6): the port of v0.14.0 carried onto main`s line, as the entry for lean-toolchain says'),
+           ('SIDE-lv-conservation/lakefile.lean', '(R384)(6): the port of v0.14.0 carried onto main`s line, as the entry for lean-toolchain says'),
+           ('SIDE-lv-conservation/SIDELvConservation/C7OrderBounds.lean', '(R384)(6): the port of v0.14.0 carried onto main`s line, as the entry for lean-toolchain says'),
+           ('SIDE-lv-conservation/SIDELvConservation/DirichletC7Order.lean', '(R384)(6): the port of v0.14.0 carried onto main`s line, as the entry for lean-toolchain says'),
+           ('SIDE-lv-conservation/SIDELvConservation/GammaBounds.lean', '(R384)(6): the port of v0.14.0 carried onto main`s line, as the entry for lean-toolchain says'))
 #   ### b774 step zero: (R384)'s (W) list, read from its clauses and part 2's (the ruling gives no list in words of its own): the
 #   ### banks as data/b774_* and their generators as tools/b774_*.py; tools/acts/b774.py; data/act_current.json; b773's closing push
 #   ### capture; data/b675_corrigenda.txt's row; data/b775_address_scan_commits.txt; HANDOFF.md at the close (the mirror and the

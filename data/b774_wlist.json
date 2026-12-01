@@ -1,6 +1,6 @@
 {
  "act": "b774",
- "at": "2026-12-01T16:52:14Z",
+ "at": "2026-12-01T17:30:32Z",
  "source": "kinds",
  "patterns": [
   "relay/data/b774_*",
@@ -51,7 +51,13 @@
   "SIDE-kernel/README.md",
   "SIDE-lv-conservation/print_targets.txt",
   "SIDE-lv-conservation/.github/workflows/build-module.yml",
-  "SIDE-lv-conservation/SIDELvConservation/T3_StepNineBridge.lean"
+  "SIDE-lv-conservation/SIDELvConservation/T3_StepNineBridge.lean",
+  "SIDE-lv-conservation/lean-toolchain",
+  "SIDE-lv-conservation/lake-manifest.json",
+  "SIDE-lv-conservation/lakefile.lean",
+  "SIDE-lv-conservation/SIDELvConservation/C7OrderBounds.lean",
+  "SIDE-lv-conservation/SIDELvConservation/DirichletC7Order.lean",
+  "SIDE-lv-conservation/SIDELvConservation/GammaBounds.lean"
  ],
  "sources": {
   "data/b774_ferry.txt": "4e0dcc8a40bf3c309836c7836310ed2535ac0d90cce2e3cd4011581531c52ead",
@@ -59,7 +65,7 @@
   "tools/b774_worklist.py#PP_EDITED": "6af5cb14afabce75b55c4a51a066b1731477b00dcf174f0797bff7305b0fad13",
   "data/b774_face.txt": "ABSENT",
   "tools/b774_face_blocks.txt": "ABSENT",
-  "tools/b774_worklist.py#W_WORDS": "2063e5e83f33feb51dabdba817653efe8fed70a66710ce1cfc2a5ffe289bb8da"
+  "tools/b774_worklist.py#W_WORDS": "d08d5db45ea2b4ff36a4dc1cef871b988d86c0e2abaaf4566ddd8c283e2bc291"
  },
  "word_rows": [
   {
@@ -181,6 +187,30 @@
   {
    "pattern": "SIDE-lv-conservation/SIDELvConservation/T3_StepNineBridge.lean",
    "clause": "(R384)(5)(e): the general statement above T3prime_shared_witness proved, or its one unproved step marked as a named premise"
+  },
+  {
+   "pattern": "SIDE-lv-conservation/lean-toolchain",
+   "clause": "(R384)(6): the port of v0.14.0 (cb0aea56, tagged under (R324)(3)(i) at b714, lv`s main then left untouched) carried onto main`s line so that the tag holding all 30 files stands at v0.14.0`s toolchain: each file as the three-way merge of v0.14.0 and main from their base 93c27ec2 gives it, byte for byte, no hand edit; carried and not merged, since a merge parent brings v0.14.0`s five commits, whose fields carry the identity, into main`s history (the act`s scan refused that commit at 17:26:57Z)"
+  },
+  {
+   "pattern": "SIDE-lv-conservation/lake-manifest.json",
+   "clause": "(R384)(6): the port of v0.14.0 carried onto main`s line, as the entry for lean-toolchain says"
+  },
+  {
+   "pattern": "SIDE-lv-conservation/lakefile.lean",
+   "clause": "(R384)(6): the port of v0.14.0 carried onto main`s line, as the entry for lean-toolchain says"
+  },
+  {
+   "pattern": "SIDE-lv-conservation/SIDELvConservation/C7OrderBounds.lean",
+   "clause": "(R384)(6): the port of v0.14.0 carried onto main`s line, as the entry for lean-toolchain says"
+  },
+  {
+   "pattern": "SIDE-lv-conservation/SIDELvConservation/DirichletC7Order.lean",
+   "clause": "(R384)(6): the port of v0.14.0 carried onto main`s line, as the entry for lean-toolchain says"
+  },
+  {
+   "pattern": "SIDE-lv-conservation/SIDELvConservation/GammaBounds.lean",
+   "clause": "(R384)(6): the port of v0.14.0 carried onto main`s line, as the entry for lean-toolchain says"
   }
  ]
 }
