@@ -1,0 +1,65 @@
+b774 -- THE AXIOM PRINTS OF (R384)(8) AND CLAUSE (P): THE PRINTS OF EACH KERNEL'S DISPATCH AT ITS MAIN, THE TWO CITED AT THEIR BANKS, AND THE
+NAMES SERVED BY A RUN ALREADY READ (2026-12-01)
+
+### Each printed line in (P)'s form: "<name>: axioms <profile>, <kernel> at <commit>, run <id>; read at <file> :<line>". The profile is the
+### print's own list; "none" where the print reads "does not depend on any axioms". Each statement this act compiled was read at its text and
+### graded before its axioms were read (N1): rows 6 and 1, the three names of (4)(e), rows 4, 2, 3 and 5, the witness and the statement
+### file's three rows in data/b774_middle_cut.txt; (5)(e)'s two in that bank before LV's run is read. No tag is cut by a prints commit.
+
+## SIDE-kernel, (P)(b): dispatch 6 (item printsSK), run 46701732874, at main 4705c562 with b721's target Kernel Bridge MetaKernel
+  The read (17:44:42Z): completed success ; built 4705c562, equal ; build exit 0 ; KERNEL ; sorry warnings 0 ; runner low 13,021 MB ;
+    3.3 minutes ; the axioms file 71 lines, sha256 c949f7850fc4aa16, every line a print: 47 [propext, Classical.choice, Quot.sound], 4
+    [propext, Quot.sound], 20 none ; no sorryAx, no error, no warning.
+  THE BRIDGE LIBRARY: the kernel's runner builds it. The run's target Kernel Bridge MetaKernel built with exit 0, and the fixed list's first
+    import Bridge.CardDerived, whose missing object file stopped b721's axioms step at v1.5 = 0e5233f with the same target (data/
+    b721_rebuild.txt :14, :15), stood built: the fixed list's 54 names printed (34 [propext, Classical.choice, Quot.sound], 3 [propext,
+    Quot.sound], 17 none), and the Bridge modules' names below printed from their own scratch files. The workflow's push build at 91c599e2
+    (run 46684937292, success) takes the same target. No dispatch is owed for the Bridge library.
+  THE COMMIT'S DIFF OVER THE SOURCE MODULES (fb710d32 to 4705c562, the workflow write of (P)(b)): EMPTY ; one file changed,
+    .github/workflows/build-module.yml, 33 insertions: a second print step after the first, the order's entries for this kernel, the two
+    statements of (8), the act's rows and ProductFormula.product_formula_rat, each module's names from a scratch file of its own (out/prints/,
+    product_formula_rat's file importing Kernel.ProductFormula_Clean and no other module of the kernel). No tag cut.
+  THE ORDER'S ENTRIES FOR SIDE-kernel (W-ORD-PRINT-TARGETS, OPEN_TRAILS :14446: nine cells, seven names), each printed:
+    PoissonExhaustion.gate_e_exhaustive_derived: axioms [propext, Classical.choice, Quot.sound], SIDE-kernel at 4705c562, run 46701732874; read at Kernel/PoissonExhaustion.lean :58
+    PerpendicularCrossing.perpendicular_gradients: axioms [propext, Classical.choice, Quot.sound], SIDE-kernel at 4705c562, run 46701732874; read at Kernel/PerpendicularCrossing.lean :73
+    PerpendicularCrossing.simplicity_from_trace_structure: axioms none, SIDE-kernel at 4705c562, run 46701732874; read at Kernel/PerpendicularCrossing.lean :49
+    techne_kernel.ExhaustiveCatalogue.covers_all: axioms none, SIDE-kernel at 4705c562, run 46701732874; read at Kernel/Layer1.lean :23 (a field of the structure at :21)
+    ostrowski_exhaustive: axioms [propext, Classical.choice, Quot.sound], SIDE-kernel at 4705c562, run 46701732874; read at Bridge/OstrowskiBridge.lean :94
+    neg_eq_neg_one_sub_iff: axioms [propext, Classical.choice, Quot.sound], SIDE-kernel at 4705c562, run 46701732874; read at Bridge/LocalZeta.lean :4
+    e_difficulty_xi: axioms [propext, Quot.sound], SIDE-kernel at 4705c562, run 46701732874; read at Kernel/Cascade/SieveCeiling.lean :338
+  (8)'s TWO IN SIDE-kernel (statements about completedRiemannZeta₀):
+    SIDEBridge.xi_none_produces: axioms [propext, Classical.choice, Quot.sound], SIDE-kernel at 4705c562, run 46701732874; read at Bridge/SIDEBridge.lean :64
+    SIDEBridge.side_exclusion_bridge: axioms [propext, Classical.choice, Quot.sound], SIDE-kernel at 4705c562, run 46701732874; read at Bridge/SIDEBridge.lean :88
+  THE ACT'S STATEMENTS IN SIDE-kernel (row 1, (4)(e), (L)(m)) AND product_formula_rat:
+    SIDEDerivative.exactly_c1_derives: axioms none, SIDE-kernel at 4705c562, run 46701732874; read at Kernel/DerivativeEngine.lean :61
+    SIDEDerivative.onLine_doubleZero_iff_imDeriv_zero: axioms [propext, Classical.choice, Quot.sound], SIDE-kernel at 4705c562, run 46701732874; read at Kernel/DerivativeEngine.lean :68
+    SIDEDerivative.no_onLine_double_iff_transversal: axioms [propext, Classical.choice, Quot.sound], SIDE-kernel at 4705c562, run 46701732874; read at Kernel/DerivativeEngine.lean :81
+    ProductFormula.adelic_norm_cpow_eq_one: axioms [propext, Classical.choice, Quot.sound], SIDE-kernel at 4705c562, run 46701732874; read at Kernel/ProductFormula_Cpow.lean :19
+    ProductFormula.product_formula_rat: axioms [propext, Classical.choice, Quot.sound], SIDE-kernel at 4705c562, run 46701732874; read at Kernel/ProductFormula_Clean.lean :132
+    OnePage.seven_classes: axioms [propext, Classical.choice, Quot.sound], SIDE-kernel at 4705c562, run 46701732874; read at Bridge/OnePageStatement.lean :25
+    OnePage.produces_offline_def: axioms [propext, Classical.choice, Quot.sound], SIDE-kernel at 4705c562, run 46701732874; read at Bridge/OnePageStatement.lean :29
+    OnePage.none_produce: axioms [propext, Classical.choice, Quot.sound], SIDE-kernel at 4705c562, run 46701732874; read at Bridge/OnePageStatement.lean :41
+  The prints are those of the tag SIDE-kernel cuts at 4705c562 by (L)(j) where it is cut there ((8): "Where (6) cuts a tag at the commit a
+    dispatch ran on, its prints are that tag's"); the tag is cut at the close, and a commit after 4705c562 in that kernel moves this line.
+
+## CITED AT THEIR BANKS, NO DISPATCH ((P): "Each is entered by one line citing its bank, after the seat reads the kernel's main and the bank's line again")
+  lam_add: axioms [propext, Quot.sound], SIDE-li-map at 9e02bc0 (the tag v0.1.1, peeled 9e02bc00, = main at its remote, read 17:45:20Z);
+    relay data/b688_axioms_SIDE-li-map_after.txt :9, read again (17:4xZ); declared at LiLinearMap.lean :55. Main has not moved.
+  parametric_mechanism_theorem: axioms [propext, Classical.choice, Quot.sound], SIDE-interfaces at the tag v0.2.1 = c8bd217 (peeled
+    c8bd217a); relay data/b695_axioms_SIDE-interfaces_after.txt :5, read again; main at its remote d7a6c64 (read 17:45:25Z), differing
+    from the tag in README.md alone (one file, 7 insertions, 26 deletions); declared at Interfaces/ConnectionRequiresStructure.lean :41.
+    No source module has moved; no print is owed.
+
+## SERVED BY A RUN ALREADY READ: (8)'s two that A Place to Stand cites, in SIDE-explicit-formula (their names are not SIDE-lv-conservation's;
+## the seat's declaration reader over that kernel's library reads NOT FOUND for both, and SIDE-explicit-formula declares them at main)
+  SIDEExplicitFormula.LiCriterionBridge.li_nonneg_iff_rh: axioms [propext, Classical.choice, Quot.sound], SIDE-explicit-formula at f1bb361f, run 46696087455; read at SIDEExplicitFormula/LiCriterionBridge.lean :179
+  SIDEExplicitFormula.LiCriterionBridge.arith_limit_nonneg_iff_rh: axioms [propext, Classical.choice, Quot.sound], SIDE-explicit-formula at f1bb361f, run 46696087455; read at SIDEExplicitFormula/LiCriterionBridge.lean :191
+    (the run's axioms file :32 and :543-:545; the copies SIDEExplicitFormula.OnePage.li_nonneg_iff_rh and .arith_limit_nonneg_iff_rh at
+    SIDEExplicitFormula/OnePageStatement.lean :78, :82 print the same at :596, :597.) The prints of rows 6, 4, 2, 3 and 5 and of the
+    witness stand in data/b774_middle_cut.txt's AXIOMS paragraphs, at the same run.
+
+## SIDE-lv-conservation, (P)(a): PENDING
+  The port of v0.14.0 carried onto main's line (1b56568c), (5)(e) (e41bc85f) and the prints commit (30adba6c: print_targets.txt with 46
+  names in 15 modules, the workflow's print step; its diff over the source modules EMPTY, read 17:42:08Z) stand on push-b774-port, pushed
+  alone; dispatch 7 (item tag6, run 46706604161) builds the library there. Main moves to that commit only where it reads KERNEL, and the
+  dispatch at main (item printsLV) is that kernel's print.

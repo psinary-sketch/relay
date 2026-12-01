@@ -60,3 +60,35 @@ b774 -- THE ACT'S DEFECTS, LETTERED AS FOUND, EACH TAGGED CLAIM OR CLOSE ((R332)
      sent after it stands in no text record (data/b774_events.txt (25)), so the card's ritual read RESTATEMENT NOT FOUND. No act write
      stood between. FOR THE MEASURE: REPEAT b769 (d); not the class of a carried constant. The restatement is drafted plain, one line to
      an item, before it is sent, since a later message's text may not reach the record.
+
+    (h) THE SEAT'S [CLOSE ; NEW]: A STEP-ROWS COMMIT SENT WITH A PUSH CAPTURE STAGED BESIDE THE STEP BANK. relay 2c4cddda (17:08:47Z) took the
+     step-rows words for SIDE-kernel fb710d3 and 4705c56 with data/b774_SIDE-explicit-formula_push-b774-rows_push_out.txt staged beside the
+     step bank, so the one-call tool read it as a regular commit and wrote its own row (step 26); the row was committed by a pure step-rows
+     commit after it (c0bc25f9). Nothing else changed. FOR THE MEASURE: NEW; not the class of a carried constant. A step-rows commit stages
+     the step bank and the per-commit scan bank alone; a capture goes in a regular commit before it.
+
+    (i) THE SEAT'S [CLOSE ; NEW]: A DISPATCH SENT WHOSE ROW THE ROW WRITER REFUSED AFTER THE SEND. tools/b774_controls.py was given the
+     lakefile's libraries for the targets file at relay 932c2cf0 (17:16:51Z), but the dispatch route still handed the row writer
+     (tools/standing/dispatchrows.py row, (R353)(3)(v)) the tree, whose module check has no file for a library: dispatch 6 (run 46701732874,
+     17:18:51Z, SIDE-kernel main, Kernel Bridge MetaKernel) was sent and its row refused, nothing written. The route was repaired and a
+     route for the refused row's case added (rowsent: the run read back at its commit, event and branch before the row), committed at relay
+     9bc87894 (17:21:07Z) before it ran; the row written at 17:21:53Z, before any other dispatch. FOR THE MEASURE: NEW; not the class of a
+     carried constant. A repair that changes what a route accepts is read through every writer the route calls, the row writer included,
+     before the route is sent.
+
+    (j) THE SEAT'S [CLOSE ; NEW]: SIDE-lv-conservation's TAG BRANCH MADE AT v0.14.0, ITS FIRST COMMIT REFUSED BY THE ACT'S SCAN. push-b774-tag
+     was made at cb0aea56 (17:23:14Z) to merge main into the port line; the commit of main's workflow carried onto it was refused at 17:26:57Z,
+     the scan reading the five commits of v0.14.0's line from the kernel's base 305a87c9 to HEAD and finding the identity in their fields
+     (10 each of three needles; places 42da39ea, 69e239d9, 92af8a34, be3052ac, cb0aea56), nothing committed. Those commits stand at the remote
+     under the tag already; a merge parent would still bring them into main's history. The scan was not changed: the port's six files were
+     carried onto a branch at main (push-b774-port) as the three-way merge gives each, byte for byte (SIDE-lv-conservation 1b56568c), the
+     (W) list given them under (6) first (relay 6dca31f0); push-b774-tag stands at cb0aea56, local, never pushed, not removed. FOR THE
+     MEASURE: NEW; not the class of a carried constant. A route that brings older commits into a line is read against the act's scan, which
+     reads every commit from the base, before the branch is made.
+
+    (k) THE SEAT'S [CLOSE ; NEW]: A W_WORDS ENTRY WRITTEN WITH A NAME IN PLACE OF A LITERAL. The six port entries were first written naming a
+     constant LV_PORT (17:29Z); tools/standing/wlist.py reads W_WORDS by ast.literal_eval (tools/standing/carry.py literals), which skips a
+     non-literal assignment, so the list read 0 word entries and the hook refused the next Edit as stale. The bank regenerated through its
+     tool (17:30:21Z, 0 word entries), the entries written as literal strings, the bank regenerated again (17:30:32Z, 36 entries) before any
+     write to a kernel file; nothing committed between. FOR THE MEASURE: NEW; not the class of a carried constant. A worklist constant a
+     standing reader parses is written as a literal.

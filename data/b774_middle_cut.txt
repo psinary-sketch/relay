@@ -111,6 +111,22 @@ AXIOMS (L)(m), read after the three lines above (17:14:59Z): run 46700088466, KE
  modules of its table and the fixed list's first import (Bridge.CardDerived) were not built by this narrow target and print "object file
  ... does not exist" (9 lines), as the step is written to let one module's stop leave the others' prints. The step at main with the target
  Kernel Bridge MetaKernel serves the whole table ((8), (P)(b)).
+(L)(m), W-ORD-STORMER-CLASH (OPEN_TRAILS :11257, :11261, carried at :18434): divideOut of Kernel/StormerTest.lean :6 renamed divideOutWF
+ with its uses in that file at SIDE-kernel 60d9364c (step 19), ahead of the tag of (L)(j); the file builds at main (run 46701732874, the
+ Kernel library, exit 0). THE TWO MODULES STILL DO NOT IMPORT TOGETHER: Stormer.smooth23 (Kernel/Stormer.lean :15, Kernel/StormerTest.lean
+ :18) and Stormer.consecSmooth (:19, :23) are declared in both, each inside namespace Stormer (:3, :3), read at 4705c562 at 17:47Z. By
+ (L)(m) the order is entered DISCHARGED only where the two modules then import together, so it is NOT DISCHARGED: it stands, its trigger
+ unchanged, with these two names as its remaining clash; the order named divideOut alone, and no other declaration is renamed at this act.
+
+### (5)(e), W-ORD-T3-GENERAL-STATEMENT (OPEN_TRAILS :19785): IN SIDE-lv-conservation, SIDELvConservation/T3_StepNineBridge.lean at e41bc85f on
+### push-b774-port (the port of v0.14.0 carried onto main's line at 1b56568c beneath it). The order read the statement at v0.14.0 :121, a
+### theorem closed by sorry; at main the statement stands since b648 ((R258)(2)) as a definition, T3_perClass_to_combinations (:90), a
+### proposition with no proof, and its universal form is refuted in the same file (T3doubleprime_general_commutation_fails, :120). It
+### cannot be proved for every family; its one unproved step, the commutation of the per-class witnesses into one joint witness, is marked
+### as a named premise. Written at 17:35Z and appended after :180 so that no line a paper cites moves; read at its text and graded here
+### before any run that builds it is read (N1).
+(5)(e) ; T3.WitnessesCoincide ; :186 ; def WitnessesCoincide (𝒞 : Set Coupling) : Prop := ∀ C₁ ∈ 𝒞, ∀ C₂ ∈ 𝒞, ∀ Φ₁ Φ₂ : ℝ → ℂ, C₁ Φ₁ → C₂ Φ₂ → Φ₁ = Φ₂ ; READ: the named premise: any two couplings of the family are satisfied by one integrand only; it is not the conclusion and names no point s; the countermodel of :120 violates it (its two couplings are satisfied by f1 and f2, which differ at t = -1) ; A DEFINITION, the premise quoted.
+(5)(e) ; T3.T3_perClass_to_combinations_of_witnessesCoincide ; :192 ; (𝒞 : Set Coupling) (s : ℂ) (hne : 𝒞.Nonempty) (hW : WitnessesCoincide 𝒞) : T3_perClass_to_combinations 𝒞 s ; READ: for a nonempty family whose witnesses coincide, per-class exclusion at s gives combined exclusion at s, at every s, the witness of one class being the joint witness (through T3b_joint_witness_gives_combinations_exclude, :71); the family's nonemptiness is a second hypothesis, the empty family's case being a statement on the Mellin factor alone and no part of the step ; GRADE INTERFACES on the named premise WitnessesCoincide, with 𝒞 nonempty ; the order to be entered CLOSED AS A NAMED PREMISE where the build reads KERNEL, the premise quoted. Not the claim for the bridge at the programme's couplings: no family of the kernel is shown to satisfy the premise here.
 
 CEILING WITNESS ((L)(n), (5)(b)) ; AllOnLine ; SIDEExplicitFormula/Schema/ZQ/CeilingWitness.lean :31 ; def AllOnLine (Z : WideConfig) : Prop := ∀ ρ ∈ Z.carrier, ρ.re = 1 / 2 ; COMPILED AS DRAFTED (the file given `open Schema (WideConfig)` at :28, the name otherwise bound as an implicit variable; no statement changed).
 CEILING WITNESS ; allOnLine_pc, not_allOnLine_zq ; :33, :35 ; AllOnLine pcConfig (from pc_online, Schema/Wide/PositiveControl.lean :124) ; ¬ AllOnLine zqZeroConfig (from zq_offline_zero, Schema/ZQ/OffZero/SP4.lean :32) ; GRADE DERIVES each ; COMPILED AS DRAFTED.
