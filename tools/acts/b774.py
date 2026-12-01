@@ -3427,7 +3427,12 @@ _INTEG = {}
 # ### Epstein keystone's first line is that paper's title (18:51:06Z), so b770's line is read as b771 and b772 read it, the served paper
 # ### read by its title (INTEG_SERVES_TITLE); put to the author with the closing (data/b773_misses.txt (20)); the names record 31's title
 # ### carries, in their order, each once
-INTEG_NAMES = ('b774_corrigendum', 'b774_fact_items_read', 'b774_ledgers_g1', 'b774_orders_g3', 'b774_reads', 'b774_rcurve_rerun', 'b774_orders')
+# ### b774, Component 4 (the Edit tool, 2026-12-01, the record's dry stopping here at 19:43:12Z on the carry's :5, a blank line of
+# ### data/b774_ferry.txt): (R384) gives no INTEGRATION line; its :4, "THE PAPERS THIS ACT SERVES, by title", names four papers, The
+# ### Epstein Control Object at Discriminant -23 the second, so b770's line is read as b771 to b773 read it, the served paper by its title
+# ### at :4; the names record 31's title carries, in their order, each once; b773's kept as INTEG_NAMES_B773, read by nothing
+INTEG_NAMES = ('b774_corrigendum', 'b774_middle_cut', 'b774_axiom_prints', 'b774_lv_tag', 'b774_library', 'b774_orders')
+INTEG_NAMES_B773 = ('b774_corrigendum', 'b774_fact_items_read', 'b774_ledgers_g1', 'b774_orders_g3', 'b774_reads', 'b774_rcurve_rerun', 'b774_orders')
 INTEG_SERVES_TITLE = 'The Epstein Control Object at Discriminant -23'
 INTEG_NAMES_B772 = ('b774_corrigendum', 'b774_s1_controls', 'b774_s2_controls', 'b774_s3_controls', 'b774_s4_controls', 'b774_s5_controls', 'b774_replay_prepush',
                     'b774_replay_root', 'b774_carried_controls', 'b774_orders')   # ### b772's, kept beside, read by nothing
@@ -3437,7 +3442,7 @@ INTEG_TABLE_NAME = 'THE_EPSTEIN_CONTROL_OBJECT'                          # ### t
 INTEG_DEFAULT = None                                                     # ### b770's ruling gave the line whole; no default
 INTEG_FERRY_LINE = 41                                                    # ### (R380)(9): "the INTEGRATION line in clause (10) at :41", read from b770's ferry bank
 INTEG_FERRY = 'b770_ferry.txt'                                           # ### b771: the bank the line is read from, (R381) giving none; b772: set back from the carry's b771_ferry.txt, (R382) giving none
-INTEG_SERVES_LINE = 5                                                    # ### b771: THE PAPER THIS ACT SERVES, data/b771_ferry.txt :5
+INTEG_SERVES_LINE = 4                                                    # ### b774: THE PAPERS THIS ACT SERVES, data/b774_ferry.txt :4 (b771 to b773: THE PAPER THIS ACT SERVES at :5)
 
 
 def _integ_line(f):
@@ -3452,7 +3457,7 @@ def _integ_line(f):
         fl_ = (rdn(INTEG_FERRY).replace(chr(13), '').split(NL) + [''] * INTEG_FERRY_LINE)[INTEG_FERRY_LINE - 1]
         sv_ = (rdn('%s_ferry.txt' % ACT).replace(chr(13), '').split(NL) + [''] * INTEG_SERVES_LINE)[INTEG_SERVES_LINE - 1]
         ms_ = re.findall(r'`(INTEGRATION: cluster ([^;`]+?) ; keystone ([^;`]+?) ; stage ([A-Z]+))`', fl_)
-        if len(ms_) != 1 or ms_[0][2] != INTEG_KEYSTONE or not sv_.startswith('THE PAPER THIS ACT SERVES') \
+        if len(ms_) != 1 or ms_[0][2] != INTEG_KEYSTONE or not re.match(r'THE PAPERS? THIS ACT SERVES\b', sv_) \
                 or (('(%s)' % INTEG_KEYSTONE) not in sv_ and INTEG_SERVES_TITLE not in sv_):   # ### b773: the keystone by its path or by its title
             sys.exit('### data/%s :%d DOES NOT CARRY ONE INTEGRATION LINE NAMING THE KEYSTONE, OR data/%s_ferry.txt :%d DOES NOT SERVE IT -- NOTHING COMPOSED' % (
                 INTEG_FERRY, INTEG_FERRY_LINE, ACT, INTEG_SERVES_LINE))
@@ -8393,6 +8398,125 @@ def _t1_line():
 
 
 def _trail_text_b774():
+    """b774's trail record over b774's objects ((R384) as the author's word of 2026-12-01 amends it; b774, Component 4, the Edit tool,
+    2026-12-01, where b773's composer of its nine groups stood under b774's name, that one kept below as _trail_text_b774_b773g and not
+    called): the ruling and the author's two words; the entry's place and the ledger lines; b773 at its weight and the corrigendum; the
+    rows; the prints, the tags and the dispatches; the ceiling; the hours; the close as amended; the open-orders line from
+    tools/standing/orders.py's output over the trail at HEAD; the standing versions; the author's name and address; the standing line;
+    the act root; the prompts; the author's word after the seal; the kernels, each main read at its clone against its tag and its base
+    from the kernel bases bank; the mirror and the Project set moved; the standing arms; the sealed tools; the Resolved and Defects lines;
+    the scores; the Next line. The roster read over the trail at HEAD with this record appended is refused where it differs from the
+    roster without it (tools/standing/orders.py read), so that no line here enters, closes or reopens an order. Every possessive the
+    typographic apostrophe."""
+    import standing.orders as ORD
+    S, J = jl('%s_scores.json' % ACT), jl('%s_act_root.json' % ACT)
+    fj = jl('%s_findings.json' % ACT) or {}
+    _qc_, _aa_ = __import__('standing.act', fromlist=['question_count']).question_count, rdn('%s_author_answers.txt' % ACT, optional=True) or ''
+    _rf_ = [b for b in re.split(r'(?m)^(?=### CALL )', _aa_) if b.startswith('### CALL ') and re.search(r'(?m)^RESULT [^\n]*hook error: REFUSED', b)]
+    n_ref = sum(_qc_(b)['prompts'] for b in _rf_)
+    n_ans = _qc_(_aa_)['prompts'] - n_ref
+    _r, _n, sh = seal_hashes()
+    f = _figs()
+    _guard(f)
+    rep, tot = _repeats()
+    tl_ = ORD.trail('HEAD')
+    ra_ = ORD.read(tl_)
+    op = ORD.report(ra_, 'HEAD')[1]
+    r10h_, _r10p = _report10()
+    ap_ = lambda s_: str(s_).replace('`', '’')   # noqa: E731
+    co_ = jl('%s_corrigendum.json' % ACT) or {}
+    w_ = co_.get('weight') or {}
+    if not w_:
+        sys.exit('### THE CORRIGENDUM`S JSON DOES NOT CARRY b773`S WEIGHT -- NOTHING COMPOSED')
+    pw_ = len(re.findall(r'(?m)^## APPENDED BY tools/standing/append\.py AT ', rdn('%s_author_words_preseal.txt' % ACT)))
+    am_ = ((jl('%s_amendments.json' % ACT) or {}).get('rows') or [{}])[0]
+    if pw_ != 2 or am_.get('deposits') is not False or am_.get('moves') != ['prev', 'postpush', 'mirror', 'project_set']:
+        sys.exit('### THE PRESEAL BANK DOES NOT HOLD THE TWO WORDS, OR THE AMENDMENT ROW THE FOUR MOVED RUNS -- NOTHING COMPOSED')
+    lf_ = _bfig('%s_ledgers.txt' % ACT, r'\*\*THE LEDGER: OPEN_TRAILS (\d+) TO (\d+) LINES ; LINES ENTERED (\d+) AND THE HEAD, THE \(P\) LINES (\d+) ; THE ORDERS (\d+), '
+                r'OPEN (\d+), TO (\d+), OPEN (\d+) ; sha256 ([0-9a-f]{16})\.\*\*', 'the ledger`s foot')
+    lpp_ = dict(K.PP_CHAIN).get('ledgerspp') or '-'
+    kb_ = jl('%s_kernel_bases.json' % ACT) or {}
+    tgd_ = dict((k_, (t_, c_, s_)) for k_, t_, c_, s_ in f['tags'])
+    rv_ = lambda d_, r_: subprocess.run(['git', '-C', d_, 'rev-parse', '--short=8', r_], capture_output=True).stdout.decode('utf-8', 'replace').strip()   # noqa: E731
+    km_ = dict(EF=rv_(K.EF_DIR, 'refs/heads/main'), SK=rv_(K.KERNEL_DIR, 'refs/heads/main'), LV=rv_(K.LV_DIR, 'refs/heads/main'))
+    kr_ = dict(wb=rv_(K.EF_DIR, 'refs/remotes/origin/%s' % K.WEIL_BRANCH[0]), de=rv_(K.KERNEL_DIR, 'refs/remotes/origin/derivative-engine'),
+               ph=rv_(K.KERNEL_DIR, 'refs/remotes/origin/phase-1.5'), v14=rv_(K.LV_DIR, 'refs/tags/v0.14.0^{commit}'))
+    if km_['EF'] != tgd_['SIDE-explicit-formula'][1] or km_['SK'] != tgd_['SIDE-kernel'][1] or km_['LV'] != tgd_['SIDE-lv-conservation'][1] \
+            or not all(kr_.values()) or sorted(kb_) != ['SIDE-explicit-formula', 'SIDE-kernel', 'SIDE-lv-conservation']:
+        sys.exit('### A KERNEL`S MAIN IS NOT AT ITS TAG, A KEPT BRANCH NOT READ, OR THE KERNEL BASES BANK NOT THE THREE -- NOTHING COMPOSED')
+    rows_ = ['', TRAIL_HEAD(), '',
+             '**(R384) ratified.** Its components as the ferry orders them (relay data/b774_ferry.txt, its clauses data/b774_clauses.txt), each read '
+             'below from its bank; beside the ruling, the author’s two words of 2026-12-01, the question on the shortest close answered in ten lines and '
+             'the word amending (R384) entered as its amendment row (relay data/b774_author_words_preseal.txt, data/b774_amendments.json).', '',
+             '**Entered:** FINDINGS.md%s, the corrigendum for b773 in it; OPEN_TRAILS.md :%d to :%d, the act’s ledger lines and their head, by '
+             'tools/b774_ledgers.py at the papers’ %s; this record. No paper sentence.' % (
+                 (':%s (the entry)' % fj['entry_line']) if fj.get('entry_line') else ' (the entry at step [12], not yet landed)', int(lf_[0]) + 1, int(lf_[1]),
+                 lpp_[:8]), '',
+             '**b773 at its weight** ((R384)(1)): closed at relay %s, its root %s chained from %s, %.2f hours from its opening row and its close %.2f; the '
+             'corrigendum, (a) to (n), one line each in the corrigendum bank; claims of (R384)(1) a bank reads otherwise none (relay '
+             'data/b774_corrigendum.txt).' % (w_['closing'], w_['root'], w_['root_chained_from'], float(w_['act_hours']), float(w_['close_hours'])), '',
+             '**The rows** ((R384)(4), (5)): rows 4, 2, 3 and 5 and the ceiling witness, %d statements and definitions, %d as drafted, %d with a change '
+             'and %d not compiled; row 1 and the three names of the derivative engine in SIDE-kernel; row 6, b770’s %s statements, at '
+             'SIDE-explicit-formula’s main, the build there reading as on the branch; the general statement of T3 on a named premise; (5)(d)’s line in '
+             'SIDE-kernel; each row’s sentence under the act’s heading in the entry and under its order in the ledger lines (relay '
+             'data/b774_middle_cut.txt).' % (f['mc']['n'], f['mc']['drafted'], f['mc']['changed'], f['mc']['not_compiled'], f['row6']['count']), '',
+             '**The prints, the tags and the dispatches** ((R384)(6), (7), (8), (L)(j)): %d names printed in (P)’s form at two kernels’ mains; the tags '
+             '%s, each peeled equal at its clone and at the remote; the library read, %s; dispatches %d of the cap %d (relay data/b774_axiom_prints.txt, '
+             'data/b774_lv_tag.txt, data/b774_library.txt, data/b774_dispatch_rows.json).' % (
+                 len(f['prints']['lines']), ', '.join('%s %s at %s' % (k_, t_, c_) for k_, t_, c_, _s in f['tags']), f['library']['word'].lower(),
+                 f['disp'], K.MAX_DISPATCHES), '',
+             '**The ceiling:** the lower sum %s h against the ruled %d h at step zero, within. Read before the lock at %s, %s h spent, the last row '
+             'begun, %s, at %s, %s h left of %d, the seat idle %s h, %s (relay data/b774_price.txt, data/b774_ceiling.txt).' % (
+                 f['pr_lower'], f['pr_ceiling'], f['ce_at'], f['ce_spent'], ap_(f['ce_row']), f['ce_last'], f['ce_left'], f['ce_ceiling'], f['ce_idle'],
+                 f['ce_word'].lower()), '',
+             '**The hours:** %s; the step rows by component in the entry; this close’s hours, from the lock to the closing commit, step by step in the '
+             'closing beside b773’s %.2f, the waits apart.' % (r10h_, float(w_['close_hours'])), '',
+             '**This close, as the author’s word of 2026-12-01 amends (R384)** (relay data/b774_amendments.json): the act deposits nothing; the pass in '
+             'the previous act’s mode, the post-push suite, the mirror and the Project set move to the deposit act; one read of each remote’s head after '
+             'the pushes, compared with the pushed commits, stands in the post-push suite’s place (relay %s); the standing rule to mirror after the '
+             'last push takes this exception.' % (am_.get('stands_in') or {}).get('postpush'), '',
+             ORD.open_line(op), '',
+             '**The orders by the tool:** %d of %s open at PLACE-papers main, the open-orders line from tools/standing/orders.py’s output (its entry read outside quotations and hand sections, '
+             'v1.27.0; a row ID’s token no order, v1.32.0).' % (len(op), len(ra_)), '',
+             '**The standing versions:** %s entering and %s at the close, the change of (R384)(10)(d) as amended and the kernel route among them; %s.' % (
+                 f['st_entering'], f['st_version'], ('HANDOFF.md written once by tools/standing/handoff.py before the gate, at relay %s' % K.HANDOFF_COMMIT[:8]) if K.HANDOFF_COMMIT
+                 else 'HANDOFF.md not written by tools/standing/handoff.py at this act'), '',
+             '**The author’s name and address:** PREVIOUS ADDRESS: %s, the ORCID %s (relay data/b774_address_scan.txt).' % (f['addr'], f['orcid']), '',
+             '**The standing line:** relay data/standing_clauses_v9.txt from `%s`; the touch read relay data/b774_touch.txt; the act’s counter '
+             'CLAIM %d, CLOSE %d; REPEAT %d of %d, the closing carries the last figure; %s. %s' % (K.STANDING_COMMIT[:8], f['claim'], f['close'], rep, tot, _runs3_line(),
+                                                                                                  __import__('standing.counter', fromlist=['refusals_line']).refusals_line(ACT)), '',
+             '**Act root:** b774 `%s` (previous `%s`, b773’s; relay data/act_roots.txt), computed after the last bank it names, every one of them LF and committed and '
+             'pushed at the commit it records (G-ROOT-BANKS-COMMITTED).' % ((J or {}).get('root'), (J or {}).get('previous')), '',
+             '**Prompts to the author:** %d question%s in %d call%s before the root%s (relay data/b774_author_answers.txt).' % (
+                 n_ans, '' if n_ans == 1 else 's', len(_calls()) - len(_rf_), '' if len(_calls()) - len(_rf_) == 1 else 's', (
+                     ' (and %d refused at the hook before it was shown, put again through the composer)' % n_ref) if n_ref else ''), '',
+             '**The standing clauses:** relay data/standing_clauses_v9.txt; tools/standing/ at %s.' % f['ver'], '']
+    aw = AC.author_words_section(ACT)   # ### the author's word after the seal, from its bank, verbatim
+    rows_ += ['**' + aw[0][4:].rstrip(':') + ':**'] + ['> ' + l[4:] if l.startswith('    ') else '> ' + l for l in aw[1:]] + ['']
+    rows_ += ['**The kernels:** SIDE-explicit-formula’s main at %s, %s, entering at %s, and %s at %s kept; SIDE-kernel’s main at %s, %s, entering at %s, '
+              'and derivative-engine at %s and phase-1.5 at %s kept; SIDE-lv-conservation’s main at %s, %s, entering at %s, and v0.14.0 at %s unmoved; no '
+              'tag moved, no kernel branch removed and no push forced; each build on its kernel’s runner by a dispatch.' % (
+                  km_['EF'], tgd_['SIDE-explicit-formula'][0], kb_['SIDE-explicit-formula'][:8], K.WEIL_BRANCH[0], kr_['wb'],
+                  km_['SK'], tgd_['SIDE-kernel'][0], kb_['SIDE-kernel'][:8], kr_['de'], kr_['ph'],
+                  km_['LV'], tgd_['SIDE-lv-conservation'][0], kb_['SIDE-lv-conservation'][:8], kr_['v14']), '',
+              '**The mirror and the Project set:** moved to the deposit act by the author’s word of 2026-12-01, neither run at this close; the closing '
+              'says so in one line.', '',
+              '**The standing arms:** the four figures %s, %s, %s, %s against b773’s %s, %s, %s, %s (relay data/b774_standing_figures.txt).' % (
+                  f['figs']['correspondence'], f['figs']['readme'], f['figs']['partners'], f['figs']['pins'],
+                  f['figs10']['correspondence'], f['figs10']['readme'], f['figs10']['partners'], f['figs10']['pins']), '',
+              '**The sealed tools at the record:** %s.' % ', '.join('%s %s' % (t_, v) for t_, v in sh), '',
+              '**Resolved by the seat, for the author’s strike:** %s.' % ap_(_for_author()), '',
+              '**Defects** (relay data/b774_defects.txt): %s.' % ('; '.join(_letters_now()) or 'none'), '',
+              '**' + ' · '.join('%s %s' % (k2, _sv(S, k2)) for k2 in NK + SK) + '.** (the scores bank; the readings that waited, at the close)', '',
+              '**Next:** %s.' % ap_(K.next_line()), '']
+    tt_ = NL.join(rows_)
+    rb_ = ORD.read(list(tl_) + tt_.split(NL))
+    if [(n_, o_['status']) for n_, o_ in ra_] != [(n_, o_['status']) for n_, o_ in rb_]:
+        sys.exit('### THE TRAIL WOULD MOVE THE ROSTER OF tools/standing/orders.py (%d orders before, %d with it) -- NOTHING COMPOSED' % (len(ra_), len(rb_)))
+    return tt_
+
+
+def _trail_text_b774_b773g():
     """b773's trail record over b773's objects ((R383) and the author's three words of 2026-11-30; b773, Component 4, the Edit tool,
     2026-11-30, where b772's composer of its slices and replay stood under b773's name, that one kept below as _trail_text_b773_b772close
     and not called): the ruling; the entry's place; b772 at its weight and the corrigendum; the nine groups by their feet and commits; the
