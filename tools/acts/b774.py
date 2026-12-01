@@ -5708,6 +5708,247 @@ def _ceiling_amended_b774():
 
 
 def _finding_text_b774(f, S, rep, tot):
+    """b774's paragraphs over b774's objects ((R384)(1)-(13) as the author's word of 2026-12-01 amends it; b774, Component 4, the Edit
+    tool, 2026-12-01, where b773's paragraphs over its nine groups stood under b774's name, that one kept below as
+    _finding_text_b774_b773g and not called): every figure from a bank's foot, json or line as records 4 and 5 read it or as read here
+    through _bfig; b773 at its weight and the corrigendum of (1) from its json; the sentences of (L)(h), (L)(n) and (5)(e) for rows 1 to
+    5, Part 6, the ceiling witness and the general statement of T3 read from OPEN_TRAILS at the papers' ledger commit (PP_CHAIN
+    'ledgerspp') at the lines data/b774_ledgers.json names, each line's sha256 equal to the bank's, so that each sentence under the act's
+    heading is the one under its order ((L)(h)); row 6's composed from the middle cut's line, (5)(d)'s from its line at SIDE-kernel's
+    tag and its step row; the step-zero times from the step-zero bank; every possessive the typographic apostrophe; the entry's last line
+    the INTEGRATION line (_integ_line)."""
+    ap_ = lambda s_: str(s_).replace('`', '’')   # noqa: E731
+    co_ = jl('%s_corrigendum.json' % ACT) or {}
+    w_, it_ = co_.get('weight') or {}, co_.get('corrigendum') or []
+    if not w_ or [x_.get('item') for x_ in it_] != ['(%s)' % c_ for c_ in 'abcdefghijklmn'] or co_.get('claims_otherwise') != [] or co_.get('of') != PREV:
+        sys.exit('### THE CORRIGENDUM`S JSON DOES NOT CARRY b773`S WEIGHT, ITS FOURTEEN ITEMS AND NO CLAIM READ OTHERWISE -- NOTHING COMPOSED')
+    sz_ = ' '.join(rdn('%s_stepzero.txt' % ACT).split())
+    szd_ = re.search(r'THE DELIVERY as five files and the author.s word naming part 1 by its size and digest \(transcript :(\d+), (\d\d:\d\d:\d\dZ)\)', sz_)
+    szo_ = re.search(r'THE OPENING ROW: relay ([0-9a-f]{8}) at (\d\d:\d\d:\d\dZ)', sz_)
+    if not szd_ or not szo_ or szo_.group(1) != (K.ACT_CURRENT_COMMIT or '')[:8]:
+        sys.exit('### THE STEP-ZERO BANK DOES NOT CARRY THE DELIVERY`S TIME AND THE OPENING ROW AT ACT_CURRENT_COMMIT -- NOTHING COMPOSED')
+    ch_ = dict(K.CHAIN)
+    sh_, sht_, shn_ = _step_hours()
+    r10h_, _r10p = _report10()
+    _qc_, _aa_ = __import__('standing.act', fromlist=['question_count']).question_count, rdn('%s_author_answers.txt' % ACT, optional=True) or ''
+    _rf_ = [b for b in re.split(r'(?m)^(?=### CALL )', _aa_) if b.startswith('### CALL ') and re.search(r'(?m)^RESULT [^\n]*hook error: REFUSED', b)]
+    n_ref = sum(_qc_(b)['prompts'] for b in _rf_)
+    n_ans = _qc_(_aa_)['prompts'] - n_ref
+    cl2_ = rdn(K.CITATION_BANK).replace('\r', '').split(NL)
+    cwl_ = next((i_ for i_, l_ in enumerate(cl2_, 1) if l_.startswith('### THE COMPARATIVE SENTENCES AGAINST THE TABLES THEY CITE')), 0)
+    cw_ = re.search(r': banks (\d+), words (\d+), rows (\d+) ;', cl2_[cwl_ - 1]) if cwl_ else None
+    checks = __import__('standing.nouns', fromlist=['answer_checks']).answer_checks(rdn('%s_answer_check.txt' % ACT, optional=True) or '')
+    # ### the sentences of (L)(h), (L)(n) and (5)(e), each the line under its order at the papers' ledger commit, its sha256 the ledger bank's
+    lj_ = jl('%s_ledgers.json' % ACT) or {}
+    lby_ = dict((e_.get('key'), e_) for e_ in (lj_.get('ledger') or []))
+    lpp_ = dict(K.PP_CHAIN).get('ledgerspp') or ''
+    ot_ = subprocess.run(['git', '-C', K.PP, 'show', '%s:OPEN_TRAILS.md' % lpp_], capture_output=True).stdout.decode('utf-8', 'replace').split(NL) if lpp_ else []
+    sen_ = {}
+    for k_, p_ in (('r1', '(L)(h). '), ('r4', '(L)(h). '), ('r2', '(L)(h). '), ('r3', '(L)(h). '), ('r5', '(L)(h). '), ('p6', '(L)(h), Part 6: '),
+                   ('cw', '(L)(n): '), ('t3', '(5)(e): ')):
+        e_ = lby_.get(k_) or {}
+        n_ = int(str(e_.get('line') or '0').lstrip(':') or 0)
+        t_ = ot_[n_ - 1].rstrip('\r') if 0 < n_ <= len(ot_) else ''
+        i_ = t_.find('under `(R384)`' + p_)
+        if not t_ or i_ < 0 or not e_.get('sha256') or hashlib.sha256(t_.encode('utf-8')).hexdigest()[:16] != str(e_['sha256'])[:16]:
+            sys.exit('### THE LEDGER LINE [%s] NOT READ AT THE PAPERS` %s WITH ITS BANK`S sha256 AND ITS CLAUSE -- NOTHING COMPOSED' % (k_, lpp_[:8] or '-'))
+        sen_[k_] = (n_, t_[i_ + len('under `(R384)`' + p_):])
+    if '`' in ''.join(s_ for _n, s_ in sen_.values()):
+        sys.exit('### A LEDGER SENTENCE CARRIES A BACKTICK -- NOTHING COMPOSED')
+    lf_ = _bfig('%s_ledgers.txt' % ACT, r'\*\*THE LEDGER: OPEN_TRAILS (\d+) TO (\d+) LINES ; LINES ENTERED (\d+) AND THE HEAD, THE \(P\) LINES (\d+) ; THE ORDERS (\d+), '
+                r'OPEN (\d+), TO (\d+), OPEN (\d+) ; sha256 ([0-9a-f]{16})\.\*\*', 'the ledger`s foot')
+    ln_ = _bfig('%s_ledgers.txt' % ACT, r'\*\*THE NAMED LINES: READ (\d+) ; AGREE (\d+) ; NOT AS NAMED (\d+) ; NOT FOUND (\d+) ; BESIDE (\d+), PRESENT (\d+) ; .*? ; '
+                r'CONTROLS (\d+) OF (\d+) AS WANTED ; WRITTEN\.\*\*', 'the ledger`s named lines')
+    mv_ = list(lj_.get('moved') or [])
+    if [int(x_) for x_ in lf_[4:8]] != list(lj_.get('orders_before') or []) + list(lj_.get('orders_after') or []) \
+            or list(lj_.get('orders_after') or []) != [f['ord_head'][0], f['ord_head'][1]] or not mv_ or ln_[0] != ln_[1] or ln_[6] != ln_[7]:
+        sys.exit('### THE LEDGER`S FOOT, ITS JSON AND THE ROSTER AT HEAD DO NOT AGREE ON THE ORDERS -- NOTHING COMPOSED')
+    # ### row 6 by its middle-cut line; (5)(d) by its line at SIDE-kernel's tag and its step row; the tags by record 4
+    tgd_ = dict((k_, (t_, c_, s_)) for k_, t_, c_, s_ in f['tags'])
+    r6_ = f['row6']
+    r6l_ = next((l_ for l_ in rdn('%s_middle_cut.txt' % ACT).split(NL) if l_.startswith('ROW 6 ((5)(a)) ; ')), '')
+    if r6_['build'] != 'THE BUILD AT MAIN READS AS ON THE BRANCH' or 'cq_nonneg_ok []' not in r6l_ or len(tgd_) != 3:
+        sys.exit('### ROW 6`S LINE OR THE THREE TAGS NOT READ AS THE ENTRY STATES THEM -- NOTHING COMPOSED')
+    sr_ = (jl('%s_steps.json' % ACT) or {}).get('rows') or []
+    pds_ = [(i_, r_) for i_, r_ in enumerate(sr_, 1) if r_.get('repo') == 'SIDE-kernel' and 'PoissonExhaustion.lean' in (r_.get('subject') or '')]
+    pe_ = subprocess.run(['git', '-C', K.KERNEL_DIR, 'show', '%s:Kernel/PoissonExhaustion.lean' % tgd_['SIDE-kernel'][0]], capture_output=True).stdout.decode(
+        'utf-8', 'replace').replace('\r', '').split(NL)
+    pd_ = [(i_, l_.strip()) for i_, l_ in enumerate(pe_, 1) if l_.strip().startswith('`none_produce` reads each class')]
+    if len(pd_) != 1 or len(pds_) != 1:
+        sys.exit('### (5)(d)`S LINE NOT READ ONCE AT SIDE-kernel`S TAG, OR ITS STEP ROW NOT ONE -- NOTHING COMPOSED')
+    am_ = ((jl('%s_amendments.json' % ACT) or {}).get('rows') or [{}])[0]
+    if am_.get('deposits') is not False or am_.get('moves') != ['prev', 'postpush', 'mirror', 'project_set'] \
+            or (am_.get('stands_in') or {}).get('postpush') != 'data/%s_remote_heads.txt' % ACT:
+        sys.exit('### THE AMENDMENT ROW DOES NOT CARRY THE FOUR MOVED RUNS AND THE REMOTE HEADS IN THE POST-PUSH SUITE`S PLACE -- NOTHING COMPOSED')
+    sr10_ = next((r_ for r_ in K.STANDING_REPAIRS if r_[0] == '(10)(d)'), None)
+    srr_ = next((r_ for r_ in K.STANDING_REPAIRS if r_[0] == 'route'), None)
+    if not sr10_ or not srr_:
+        sys.exit('### THE WORKLIST`S STANDING_REPAIRS DOES NOT CARRY (10)(d) AND THE KERNEL ROUTE -- NOTHING COMPOSED')
+    mc_, pr_ = f['mc'], f['prints']
+    s6_ = ('Row 6 ((5)(a)): b770’s %s statements of %s compiled at SIDE-explicit-formula %s, its main moved forward to %s with no commit between '
+           'before any file of rows 2 to 5 or of (L)(n) was written there, axioms [propext, Classical.choice, Quot.sound] and cq_nonneg_ok none; the '
+           'build at main reads as on the branch (run %d at main %s), so the rows of the control paper and of the criterion paper that name the branch '
+           'take the tag at their next editions; the branch not removed.' % (r6_['count'], r6_['branch'], tgd_['SIDE-explicit-formula'][0], r6_['main'],
+                                                                            r6_['run'], r6_['at']))
+    s5d_ = ('(5)(d): one line beneath the comment of Kernel/PoissonExhaustion.lean in SIDE-kernel that one class suffices, at :%d under %s (%s, step '
+            '%d), reading “%s”; the comment not removed.' % (pd_[0][0], tgd_['SIDE-kernel'][0], str(pds_[0][1].get('commit') or '')[:8], pds_[0][0],
+                                                            pd_[0][1].replace('`', '').rstrip(' -/').strip()))
+    e = ['', _title(), '',
+         'b774 compiled the middle cut for the Day 1 papers and the control paper, rows 1 to 7 of (R384) in three kernels: %d statements and '
+         'definitions of rows 4, 2, 3 and 5 and the ceiling witness, %d as drafted, %d with a change and %d not compiled; row 1 and the three names '
+         'of the derivative engine in SIDE-kernel; row 6, b770’s %s statements, at SIDE-explicit-formula’s main; the general statement of T3 closed '
+         'as a named premise in SIDE-lv-conservation; each statement read at its text and graded before its axioms were printed (N1). Three tags cut '
+         'by the ruling’s word, %s; %d names printed in (P)’s form; %d dispatches of the cap of %d in all; the library read, none of the three found. '
+         'No paper sentence written; nothing deposits.' % (
+             mc_['n'], mc_['drafted'], mc_['changed'], mc_['not_compiled'], r6_['count'],
+             ', '.join('%s %s at %s' % (k_, t_, c_) for k_, t_, c_, _s in f['tags']), len(pr_['lines']), f['disp'], K.MAX_DISPATCHES), '',
+         '*Filed at b774 on the author’s ruling `(R384)`, delivered as five files and the author’s word of 2026-12-01, and that day’s word amending '
+         'it; %d question%s put before the root%s. Banks: relay `data/b774_misses.txt`, `data/b774_price.txt`, `data/b774_ceiling.txt`, '
+         '`data/b774_intake.txt`, `data/b774_author_words_preseal.txt`, `data/b774_amendments.json`, `data/b774_corrigendum.txt`, '
+         '`data/b774_middle_cut.txt`, `data/b774_axiom_prints.txt`, `data/b774_lv_tag.txt`, `data/b774_library.txt`, `data/b774_kernel_bases.json`, '
+         '`data/b774_dispatch_rows.json`, `data/b774_repair_controls.txt`, `data/b774_standing_v1400.txt`, `data/b774_ledgers.txt`, '
+         '`data/b774_orders.txt`, `data/b774_author_answers.txt`, `data/b774_events.txt`, `data/b774_defects.txt`, `data/b774_prelock.txt`, '
+         '`data/b774_pathrefusal.txt`, `data/b774_address_scan.txt`, `data/b774_touch.txt`, `data/b774_standing_figures.txt`.*' % (
+             n_ans, '' if n_ans == 1 else 's', (' (and %d refused at the hook before it was shown, put again through the composer)' % n_ref) if n_ref else ''), '',
+         '**b773 at its weight and the corrigendum** ((R384)(1)): b773 closed at relay %s with its closing step row %s; its root %s at relay %s, chained '
+         'from %s; its record at the papers’ %s; %.2f hours from its opening row to its closing commit, its close %.2f hours, within it the pass in '
+         'the previous act’s mode %.2f and the post-push suite %.2f with waits of %.2f, and %.2f idle before the close; its suites %d of %d and %d of '
+         '%d, its scores %d of %d. Its banks by count, each item CLAIM or CLOSE and NEW or REPEAT: %s items -- events %s, defects %s; CLAIM %s, CLOSE '
+         '%s, %s repeats. THE CORRIGENDUM, fourteen items (a) to (n), one line each in the corrigendum bank, each read as (1) gives it, with b773’s '
+         'rows (161) to (176) and its defects (z), (a’) and (b’) carried whole. Claims of (R384)(1) a bank reads otherwise: none. The corrigenda bank '
+         'appended at row (%s) (relay data/b774_corrigendum.txt, relay %s).' % (
+             w_['closing'], w_['step_row'], w_['root'], w_['root_commit'], w_['root_chained_from'], w_['record_pp'], float(w_['act_hours']),
+             float(w_['close_hours']), float(w_['prev_pass_hours']), float(w_['postpush_hours']), float(w_['wait_hours']), float(w_['idle_hours_before_close']),
+             w_['suites'][0][0], w_['suites'][0][1], w_['suites'][1][0], w_['suites'][1][1], w_['scores'][0], w_['scores'][1],
+             f['corr_items'], f['corr_events'], f['corr_defects'], f['corr_claim'], f['corr_close'], f['corr_repeat'], co_.get('corrigenda_row'),
+             (K.C1_CORR or '-')[:8]), '',
+         '**The price and the ceiling** ((R384)(3), (L)(k)): the price table banked at step zero before Component 1 from the banked rates, each row '
+         'of (4) and (5), the tag of (6), the read of (7) and the prints of (8) in lines and dispatches, with this act’s close at b773’s %.2f hours: '
+         'step zero %s h; the lower sum %s h against the ceiling of %d h, within; the upper sum %s h; dispatches from %d to the cap of %d; the last '
+         'row begun by %s; (p) priced and not summed (relay data/b774_price.txt). No question put, (3) giving its rule in place of one. The intake '
+         'of (R382)[S2] over the ruling’s block at step zero: %d mismatches, each a needle’s shape against the ruling’s wording, its title arm '
+         'vacuous (relay data/b774_intake.txt). Read before the lock, read-only, at %s: %s h spent from the opening row; the last row begun, %s, at '
+         '%s, %s h from the opening row; %s h left of %d; the seat idle %s h; the close at the table’s %s h, %s h from the opening row: %s (relay '
+         'data/b774_ceiling.txt). The seat’s read of what the ruling misses, printed to the author after the step-zero commit and once more before '
+         'the lock (relay data/b774_misses.txt).' % (
+             float(w_['close_hours']), f['pr_step0'], f['pr_lower'], f['pr_ceiling'], f['pr_upper'], f['pr_disp'], K.MAX_DISPATCHES, f['pr_last'],
+             f['ik_mism'], f['ce_at'], f['ce_spent'], ap_(f['ce_row']), f['ce_last'], f['ce_last_h'], f['ce_left'], f['ce_ceiling'], f['ce_idle'],
+             f['ce_table'], f['ce_close'], f['ce_word'].lower()), '',
+         '**The seal and the close order** ((R384)(10)(d) as the author’s word of 2026-12-01 amends it): tools/standing/legacy.py, tools/standing/close.py '
+         'and tools/act_close.py read the ruling’s moves and set the moved runs aside when the act deposits nothing, each with its two planted '
+         'controls, committed at relay %s as tools/standing/ %s before the command that uses it, its controls read at relay '
+         'data/b774_standing_v1400.txt :%d. The kernel route for the act’s three kernels at %s, relay %s, its planted control read before and clean '
+         'after (relay data/b774_repair_controls.txt :%d).' % (sr10_[2], sr10_[1], sr10_[4], srr_[1], srr_[2], srr_[4]), '',
+         '**The rows** ((R384)(4), (5), (L)(h)), each sentence the one written under its order in OPEN_TRAILS (:%d to :%d), the tag of (L)(j) cut at the '
+         'close: %s %s %s %s %s The salt check of rows 2 and 3: the crossing statements compile at the control, a function with a compiled zero off '
+         'the line, as at xi, so they say nothing on where a zero lies; row 3’s simple_zero_stays_on_line stands on the named premise %s, and row '
+         '5’s spira_on_line on DerivNonzeroNearThetaMin, Spira’s paper of 1969 a source the record has not read at content (relay '
+         'data/b774_middle_cut.txt).' % (sen_['r1'][0], sen_['r5'][0], sen_['r1'][1], sen_['r4'][1], sen_['r2'][1], sen_['r3'][1], sen_['r5'][1],
+                                         mc_['premise3'][0]), '',
+         '**Row 6, Part 6, the ceiling witness and the rows added** ((R384)(5), (L)(c), (L)(n)): %s Part 6 (W-ORD-ROUTE-DE-EQUIV): %s The ceiling '
+         'witness (W-ORD-CEILING-WITNESS-COMPILED-MEMBERS): %s The general statement of T3 (W-ORD-T3-GENERAL-STATEMENT): %s %s' % (
+             s6_, sen_['p6'][1], sen_['cw'][1], sen_['t3'][1], s5d_), '',
+         '**(4)(e) and (L)(m)**: Kernel/DerivativeEngine.lean taken onto SIDE-kernel’s main byte for byte from the branch derivative-engine, which '
+         'stands, its three names graded as deriving their statements (%s), so that the six rows W-ORD-ABSENT-DECLARATIONS reads as absent have a '
+         'declaration under %s and join W-ORD-MIDDLE-CUT-PAPER-ROWS, no paper edited; the statement file’s three rows in SIDE-kernel '
+         '(Bridge/OnePageStatement.lean: %s), each graded as deriving its statement, W-ORD-STATEMENT-FILE’s object so built in both kernels, its line '
+         'carrying no status word and its status put to the author with the closing (relay data/b774_misses.txt (15)); W-ORD-STORMER-CLASH not '
+         'discharged: divideOut renamed with its uses at %s (step %d) ahead of the tag, the two modules still declaring smooth23 and consecSmooth in '
+         'one namespace, so the order stands with its trigger unchanged.' % (
+             ', '.join('%s :%d' % (n_, l_) for n_, l_ in f['engine']), tgd_['SIDE-kernel'][0], ', '.join(f['stmtfile']), f['stormer']['at'],
+             f['stormer']['step']), '',
+         '**The tag of SIDE-lv-conservation and the library** ((R384)(6), (7)): the ruling under which v0.14.0 was ported read first; each of the %d '
+         'files v0.14.0 lacks read as building at its toolchain, so a tag holding all %d is cut by the ruling’s word, %s at %s, and v0.14.0 is not '
+         'moved (relay data/b774_lv_tag.txt). For the Hadamard factorization of genus 1, the Li coefficients as a sum over zeros and the count of '
+         'zeros to height T, Mathlib at the kernel’s pin %s read by two shapes of matcher, each with a positive control: %s, the census’s sentence '
+         'standing with the new date (relay data/b774_library.txt).' % (
+             f['lv_tag']['builds'], f['lv_tag']['all'], f['lv_tag']['tag'], tgd_['SIDE-lv-conservation'][1], f['library']['pin'],
+             f['library']['word'].lower()), '',
+         '**The prints** ((R384)(8), (P)): one workflow write and one dispatch in each of two kernels, each commit’s diff over the source modules read '
+         'empty: %s; %d names printed in (P)’s form, each with its axioms, kernel, commit, run and line; the two cited at their banks, %s; the names no '
+         'kernel’s targets reach: %s; W-ORD-PRINT-TARGETS served for SIDE-kernel and SIDE-lv-conservation and standing for SIDE-cosmo and '
+         'SIDE-effects (relay data/b774_axiom_prints.txt).' % (
+             '; '.join('%s by dispatch %d, run %d at main %s' % (h_['kernel'], h_['n'], h_['run'], h_['at']) for h_ in pr_['heads']), len(pr_['lines']),
+             ', '.join('%s %s at %s' % (n_, a_, k_) for n_, a_, k_ in pr_['cited']), pr_['unreachable'].lower()), '',
+         '**The tags and the dispatches** ((L)(j), (6), (13)): %s, each peeled equal at its clone and at the remote; no tag moved, no kernel branch '
+         'removed and no push forced. Dispatches %d of the cap %d, each read before the next in its kernel: %s (relay data/b774_dispatch_rows.json).' % (
+             '; '.join('%s %s at %s (step %d)' % (k_, t_, c_, s_) for k_, t_, c_, s_ in f['tags']), f['disp'], K.MAX_DISPATCHES,
+             ', '.join('%d %s' % (n_, str(v_).lower()) for n_, v_ in sorted(f['run_verdicts'].items()))), '',
+         '**The ledger lines and the orders** (N4; (R384)(1)(a), (L)(h), (L)(n), (5)(e), (8)): %d lines and a head appended at the end of OPEN_TRAILS, '
+         'the file from %s lines to %s, %s of them the lines of (P), each named line read at the papers’ HEAD before the write (%s read, %s agreeing; '
+         '%s places of (L)(i) beside, %s present) and the controls %s of %s as wanted; committed in the papers at %s, no paper sentence written '
+         '(relay data/b774_ledgers.txt). By tools/standing/orders.py’s count at the papers’ HEAD, %s orders, %s open, before the lines, %s, %s open, '
+         'after them, %d moved: %s (relay data/b774_orders.txt). W-ORD-KEIPER-FACE and W-ORD-DETECTION-DUAL stand at their prices, (L)(o) and (p) '
+         'not built ((R384)(4)(c); relay data/b774_misses.txt (9)).' % (
+             int(lf_[2]), lf_[0], lf_[1], lf_[3], ln_[0], ln_[1], ln_[4], ln_[5], ln_[6], ln_[7], lpp_[:8], lf_[4], lf_[5], lf_[6], lf_[7], len(mv_),
+             ', '.join(mv_)), '',
+         '**What this act leaves to the acts after** ((R384)(9)), each one line of the closing: rows 8 and 10 to 14, to the Lean act’s second cut; '
+         'the ERRATA entries for Theorem 8.5 of The Trivium Identity Subspace and for “widths from 34 to 60”, the move of the five-door table’s '
+         'address, the census’s literature bank and the BIBLIOGRAPHY rows of the two sources the author fetched, to the act of the papers’ texts; '
+         'Omar’s second quantity at the control, the modulus of the derivative at the located zero and the averages of the prime part of the Li '
+         'coefficients, with the search for the two scripts the log of July names, to an act that computes and banks; tools/class_scheme.py on each '
+         'edition whose head note on the numbering of the classes leaves; the masking tool’s role for the profile folder and the concordance by '
+         'result, to the next act that edits tools; the read of the vendored series for Keiper’s identity, the sweep of the kernels’ refs, the '
+         'declaration index, deposited against pushed and the chain of editions, to the ruling of the reads. From this act’s own work: the pointer '
+         'in SIDE-kernel that (L)(n) names, no SIDE-kernel commit of this act following SIDE-explicit-formula’s tag (relay data/b774_misses.txt '
+         '(11)); W-ORD-STORMER-CLASH’s two remaining names; the row of FINDINGS.md :4225 and W-ORD-STATEMENT-FILE’s status, each put to the author '
+         'with the closing (relay data/b774_misses.txt (14), (15)).', '',
+         '**The defaults** ((R384)(10)): (10)(a) at the root as the author’s answer reads; (10)(b) at the papers’ push captures, staged after a masked '
+         'reading; (10)(c) not applied, the lower sum within the ceiling at step zero; (10)(d) made as the author’s word amends it.', '',
+         '**This act’s own close** ((R384)(10)(d), (13), as the author’s word of 2026-12-01 amends them): the act deposits nothing, and four runs move to '
+         'the deposit act -- the pass in the previous act’s mode, the post-push suite, the mirror and the Project set; one read of each remote’s head '
+         'after the pushes, compared with the pushed commits, stands in the post-push suite’s place (relay %s, written in the close); the standing '
+         'rule to mirror after the last push takes this exception (relay data/b774_amendments.json). Its hours, from the lock to the closing commit, '
+         'printed step by step in the closing message with the waits apart, beside b773’s %.2f.' % (
+             am_['stands_in']['postpush'], float(w_['close_hours'])), '',
+         '**The order of the act** (N2, N3): the five files found by their sizes and digests on the author’s word at transcript :%s (%s); the step-zero '
+         'reads and the chain read before the opening row, relay %s at %s, the act’s first write, data/act_current.json with the act’s carried tools '
+         'so that no tool ran before its first commit (relay data/b774_stepzero.txt, data/b774_defects.txt (d)); step zero’s banks at %s; then, by '
+         'time, %s; each tool this act wrote committed before its first run, but the record’s dry over its uncommitted port (relay '
+         'data/b774_defects.txt (o)); the per-commit scan at every commit; in SIDE-explicit-formula main moved forward to row 6’s branch before any '
+         'other commit of the act landed there (N3); the pre-lock comparison and the probe-path refusal printed before the lock gate (relay '
+         'data/b774_prelock.txt, data/b774_pathrefusal.txt).' % (
+             szd_.group(1), szd_.group(2), szo_.group(1), szo_.group(2), (K.STEPZERO_BANKS or '-')[:8],
+             '; '.join('%s at %s %s' % (ap_(K.CHAIN_WORDS.get(k_, k_)), 'the papers’' if k_ in dict(K.PP_CHAIN) else 'relay',
+                                        (ch_.get(k_) or dict(K.PP_CHAIN).get(k_) or '-')[:8]) for k_ in K.TIME_ORDER if k_ not in ('actcur', 'stepzero')) or 'none'), '',
+         '**What this act is not** ((R384)(13)): nothing deposits and nothing is written to Zenodo; no tag moved, the three tags those of (L)(j) and '
+         '(6) by the ruling’s word; no kernel branch removed and no push forced; no paper sentence written, the papers’ texts not entering by the '
+         'author’s word of 2026-12-01; PLACE-papers takes the act’s ledger lines and this entry and its trail at the ends of OPEN_TRAILS and '
+         'FINDINGS, no line above the end of OPEN_TRAILS, FINDINGS or REGISTRY moved; each kernel takes the files the ruling and part 2 name and no '
+         'other source file (N5); each build on its kernel’s runner by a dispatch; no byline.', '',
+         '**The author’s name and address** ((R384)(13)): the scan over every commit and bank of the act, no byline written: PREVIOUS ADDRESS: %s, the '
+         'author’s name %s, the previous name %s, the ORCID %s, over %s places, its controls %d of %d as wanted (relay data/b774_address_scan.txt).' % (
+             f['addr'], f['name'], f['prev_name'], f['orcid'], f['addr_places'], f['addr_ctl'][0], f['addr_ctl'][1]), '',
+         '**The touch read** (standing clauses v9): each object this entry names looked up and marked AGREES or DIFFERS by hand before the root (relay '
+         'data/b774_touch.txt). The act’s counter CLAIM %d, CLOSE %d, REPEAT %d of %d. %s' % (
+             f['claim'], f['close'], rep, tot, __import__('standing.counter', fromlist=['refusals_line']).refusals_line(ACT)), '',
+         '**The standing arms**: the four figures at b774 -- %s, %s, %s, %s -- against b773’s %s, %s, %s, %s, read by b706’s tool over b706’s roster (relay '
+         'data/b774_standing_figures.txt); standing arms added %d.' % (
+             f['figs']['correspondence'], f['figs']['readme'], f['figs']['partners'], f['figs']['pins'],
+             f['figs10']['correspondence'], f['figs10']['readme'], f['figs10']['partners'], f['figs10']['pins'], len(K.STANDING_ADDED)), '',
+         '**The citation check** (the gate step from b662): %s cites checked, %s OK, %s missed, each printed; the comparative read vacuous, %s, a pass that '
+         'could not fire (relay data/b774_citation_check.txt%s); %d answer check%s before the root.' % (
+             f['cit_n'], f['cit_ok'], f['cit_miss'],
+             ('%s comparative words in %s banks, %s rows' % (cw_.group(2), cw_.group(1), cw_.group(3))) if cw_ else 'its line unread',
+             (' :%d' % cwl_) if cwl_ else '', checks, '' if checks == 1 else 's'), '',
+         scores_line(S), '',
+         '**The hours by the step rows**: %s (the closing comes after this entry and its row is printed in the closing message). The step rows summed by component, '
+         'each row’s span from the row before it given to its own phase, the act’s step rows of every repository to this entry (relay data/b774_steps.json):' % r10h_, '',
+         '| component | step rows | hours |', '| --- | ---: | ---: |'] + ['| %s | %d | %.2f |' % (p_, n_, hh_) for p_, n_, hh_ in sh_] + ['| all | %d | %.2f |' % (shn_, sht_), ''] + [
+         '**Read in mutual light** ((R204)(3)(ii)-(iii)): each statement read at its text and graded before its axioms were printed, and set beside '
+         'its draft; each ledger line read against the lines it names at the papers’ HEAD before it was written; each print read against the '
+         'kernel’s targets at the commit it ran on. Each is a statement about the record and the compiled statements, promoting nothing, and none '
+         'places a zero of zeta.', '',
+         '**Carried to:** %s, per (R384)(12), as the author answers the one question at the root: the act of the papers’ texts, under a ruling of its '
+         'own; or the reads; or another the author names. Orders open after the act: %d (relay data/b774_orders.txt); %s at %s, derivative-engine '
+         'and phase-1.5 at their kernels’ remotes, no kernel branch removed.' % (K.NEXT_ACT, f['ord_head'][1], K.WEIL_BRANCH[0], K.WEIL_BRANCH[1][:8]), '',
+         '**Next.** %s.' % ap_(K.next_line()), '',
+         '*Nothing here is a statement that RH or GRH holds or fails, that Weil positivity on classK holds or fails for zeta, or about the zeros of zeta.*', '',
+         _integ_line(f), '']
+    return _title(), NL.join(e)
+
+
+def _finding_text_b774_b773g(f, S, rep, tot):
     """b773's paragraphs over b773's objects ((R383)(1)-(11) and the author's four words of 2026-11-30; b773, Component 4, the Edit tool,
     2026-11-30, where b772's composer of its slices and replay stood under b773's name, that one kept below as
     _finding_text_b773_b772close and not called): every figure from a bank's foot, json or line as record 4 reads it or as read here

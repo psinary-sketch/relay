@@ -586,7 +586,7 @@ ACT_CURRENT = 'data/act_current.json'
 STANDING_DIR = 'tools/standing'         # ### the standing close toolset, versioned by tools/standing/VERSION, at v1.5.0 entering this act
 STANDING_COMMIT = 'd973955897'          # ### standing clauses v9 (b723's Component 1), binding this act whole (carried name)
 ACT_CURRENT_COMMIT = '672b6ec4'   # ### data/act_current.json for b774 committed through the one-call tool ((R384)(3)), the scan in the call; its row step 1 (2026-12-01T13:49:04Z), the act's opening row, fifteen files with the amendment row and the preseal bank
-STEPZERO = None             # ### b773's closing push capture (data/b773_relay_push-b773-closing_push_out.txt) and data/b774_address_scan_commits.txt begun by b773's closing route, untracked at step zero, committed with step zero's banks; set when committed
+STEPZERO = 'baf3e34e'       # ### b774, Component 4 (the Edit tool, 2026-12-01): set to the commit of step zero's banks (step 5, 14:45:34Z), which carried both files as the note below says; b773's closing push capture (data/b773_relay_push-b773-closing_push_out.txt) and data/b774_address_scan_commits.txt begun by b773's closing route, untracked at step zero, committed with step zero's banks; set when committed
 # ### b766: b765's carried files, each committed alone through the one-call tool ((R376)(3)), in the order made: (commit, step, the files);
 # ### tools/mirror_prevbuild.json NOT CARRIED: its working bytes equal HEAD's (git status, 06:56Z), so no add and no commit; b765's eight
 # ### push captures wait on [K23] in Component 1, each holding the account; data/b764_hook_refusals.txt and data/b765_hook_refusals.txt stay
@@ -730,11 +730,11 @@ DOORS = ('tools/b774_doors.py', '2bc7eca8', 'data/b774_doors.txt', 'c98beed0')  
 C5_LANDED, C5_CARRIED = 5, 0   # ### the repairs of (8): (i) the cut, (ii) v1.35.5, (iii) the gh-call reader, (iv) REGISTRY's header, (v) the two descriptions; none carried
 C1_STANDING_REPAIR = None          # ### none in Component 1
 C4_STANDING = None                 # ### none
-C1_RELAY = None              # ### the corrigendum banks ((R384)(1))
+C1_RELAY = 'bd296e1b'        # ### the corrigendum banks ((R384)(1)): b774, Component 4 (the Edit tool, 2026-12-01), set to their commit (step 7, 14:52:12Z), as b773 set its own
 C1_RELAY_B770 = '767a8641'   # ### b770's: the c1 route, events rows (31)-(50) and the worklist's STEPZERO_BANKS (step 11, 23:03:51Z)
 C1_CEILING_TOOL = ()         # ### b765: no ceiling tool -- the ceiling read at step zero in the price table and after Component 2 by a read-only scratch (events (52), 14:13:35Z), banked in no file
 C1_CEILING_TOOL_B764 = ('542354bf',)   # ### b764's, kept beside
-C1_CORR = ''         # ### b774: the corrigendum banks for b773 (Component 1, (R384)(1)), set when made
+C1_CORR = 'bd296e1b'         # ### b774: the corrigendum banks for b773 (Component 1, (R384)(1)), data/b774_corrigendum.txt, .json and the corrigenda bank's row (94) (step 7, 14:52:12Z); set at Component 4 (the Edit tool, 2026-12-01)
 C1_CORR_B770 = '4d274231'         # ### b770: the corrigendum banks for b769, data/b770_corrigendum.txt, .json, the landing bank and the corrigenda bank's row (90), with events rows (51)-(52) and the worklist (step 13, 23:09:58Z); its readers checks 8 and the record's composers
 C1_CORR_B769 = '1c4e6109'         # ### b769: the corrigendum banks, data/b769_corrigendum.txt, .json, the landing bank and the corrigenda bank's row (89) (step 7, 19:10:21Z, git show --name-only); b769, before the lock (the Edit tool, 2026-11-26): set where Component 1 left it empty, its readers checks 8 and the record's composers
 C1_CORR_B768 = '1ddea88d'         # ### b768: the corrigendum banks, data/b768_corrigendum.txt, .json, the landing bank and the corrigenda bank's row (88) (step 7, 14:24:20Z)
@@ -1691,7 +1691,7 @@ HANDOFF_COMMIT_B760 = '8d99ac80'   # ### (R370)(5): b760's, built and written by
 # ### b762, Component 6: PLACE-papers' writes before the record, each (item, the file, the PLACE-papers commit), read by the act module's N3
 # ### arms against the banks' sha256 (data/b762_page.json's page and REGISTRY digests; data/b762_ledgers.json's file)
 # ### b763, Component 6: (1)'s corrigendum with [I1]; the ledgers of (9) appended when written
-PP_WRITES = ()   # ### b774 (R384) N4: each ledger write of this act in PLACE-papers, in the files of PP_EDITED and no other file, no paper sentence, (key, file, commit), appended as made
+PP_WRITES = (('ledgers', 'OPEN_TRAILS.md', 'd77d1bf3'),)   # ### b774 (R384) N4: each ledger write of this act in PLACE-papers, in the files of PP_EDITED and no other file, no paper sentence, (key, file, commit), appended as made (step 41, 19:21:51Z, by tools/b774_ledgers.py)
 PP_WRITES_B770 = (('corr', 'FINDINGS.md', '11fe9707'), ('trails_c2', 'OPEN_TRAILS.md', 'f945cbd9'), ('trails_c2i', 'OPEN_TRAILS.md', 'c599930d'),
              ('trails_c2s', 'OPEN_TRAILS.md', 'a0ac08c9'), ('trails_c3', 'OPEN_TRAILS.md', 'c0146cf4'), ('trails_c4', 'OPEN_TRAILS.md', '423a6b78'))   # ### b770 (R380)(9): each write of this act in the papers` repository, OPEN_TRAILS and FINDINGS and no other file, (key, file, commit), from the step rows (steps 12, 29, 38, 44, 55 and 58), appended as made
 PP_WRITES_B769 = (('corr', 'FINDINGS.md', 'b382b95e'), ('registry_block', 'REGISTRY.md', '5cfb9577'), ('map_merge', 'SPIRAL_MAP.md', '9aab5f65'),
