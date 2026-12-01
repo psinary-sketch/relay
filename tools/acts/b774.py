@@ -363,8 +363,10 @@ def runner_ok(S):
 # ### b759, before the lock (the Edit tool): five refs at b759's step zero (the relay's push-b758-closing, -preroot and -record; PLACE-papers'
 # ### -preroot and -record, data/b759_events.txt (9)); b759's citation check carries the kept row under (R369)(3), data/b759_citation_check.txt
 # ### :56, "| ruling (3) | port-b707 kept on SIDE-lv-conservation | local |"
+# ### b774, Component 4 (the Edit tool, 2026-12-01, the standing-a2 probe of 23:14:26Z failing the arm on b772's carried clause; scratch
+# ### evalarms774.py, read only, 23:33:43Z, the one operand False): (R384)'s kept row, data/b774_citation_check.txt :32, where (R382)(11)'s stood
 #⟪OVERRIDE checks MARK 3feae0b5e0b8 1⟫
-        and '| ruling (11), N5 | port-b707 kept on SIDE-lv-conservation | local |' in (S['citation'] or '') and S['kept_tips'].get(K.PORT_BRANCH) == K.PORT_TIP   # ### b767: data/b767_citation_check.txt :68; b771 (the Edit tool): (R381)(10)'s row, data/b771_citation_check.txt :45; b772 (the Edit tool): (R382)(11)'s row, data/b772_citation_check.txt :43
+        and '| ruling (13), N5 | port-b707 kept on SIDE-lv-conservation | local |' in (S['citation'] or '') and S['kept_tips'].get(K.PORT_BRANCH) == K.PORT_TIP   # ### b767: data/b767_citation_check.txt :68; b771 (the Edit tool): (R381)(10)'s row, data/b771_citation_check.txt :45; b772 (the Edit tool): (R382)(11)'s row, data/b772_citation_check.txt :43; b774 (the Edit tool): (R384)(13)'s row, data/b774_citation_check.txt :32
 #⟪END⟫
 # ### b759, before the lock (the Edit tool): G-DELETES-ONE-BRANCH over b759's deletes -- the five step-zero refs, each by the one-call tool's
 # ### delete route, and (3)'s five kernel branches, each removed at its kernel's remote by (4)(i)'s route `<repo> rdelete <branch>`
@@ -388,7 +390,7 @@ def runner_ok(S):
 #⟪OVERRIDE checks MARK 62939d8f0ddd 4⟫
     return not shapes and not got and _rdeletes(S) == [] and not K.DELETE and not K.KERNEL_DELETES and not K.KERNEL_DELETES_REFUSED \
         and rd_['ok'] and NAMED_PUSH == [] and K.PORT_BRANCH not in got and S['kept_tips'].get(K.PORT_BRANCH) == K.PORT_TIP \
-        and (K.PORT_BRANCH in rd_['kept'] or bool(STW.kept_clause(S['ferry'])) or '| ruling (11), N5 | port-b707 kept on SIDE-lv-conservation | local |' in (S['citation'] or '')) \
+        and (K.PORT_BRANCH in rd_['kept'] or bool(STW.kept_clause(S['ferry'])) or '| ruling (13), N5 | port-b707 kept on SIDE-lv-conservation | local |' in (S['citation'] or '')) \
         and ('BRANCH DELETES OF ONE BRANCH, NO GLOB, NO VARIABLE AND NOTHING CHAINED AFTER %d OF %d' % (len(shapes), len(shapes))) in S['cmdt']
 #⟪END⟫
 #⟪OVERRIDE checks MARK 23e17a97edcc 1⟫
@@ -1491,7 +1493,51 @@ def research_reproduces_ok(S):
 # ### to the relay beyond the manifest's sha256 and its counts"; each archive printed by its folder and its role, the manifest by its
 # ### name, the list's length and every other path as before. b773 writes no path under that folder, so its print is the template's; kept
 #⟪SECTION checks 58⟫
-    ('G-MERGES-ON-GATE', 'the three kernels the act writes ((R384)(4) to (8), N5; SIDE-explicit-formula`s main and tags read by G-OFFSET-POST-HOC), each main moved by fast-forward alone, no merge commit: each repaired wave 1 kernel`s rebuild-b721 as b773 left it, beyond its pin by b723`s axiom seat`s commits (one each; SIDE-frobenius three, its first two b721`s rebuild seat`s), off main and untagged, each equal to its remote; SIDE-explicit-formula`s main at the worklist`s EF_MAIN, f1bb361f, v0.47 there by (L)(j), and v0.37 unmoved; SIDE-lv-conservation`s deposit, port-b707 and v0.14.0 unmoved; the join kernel`s main and its one tag v0.1.0',
+    ('G-MERGES-ON-GATE', 'the three kernels the act writes ((R384)(4) to (8), N5; SIDE-explicit-formula`s main and tags read by G-OFFSET-POST-HOC), each main moved by fast-forward alone, no merge commit: each repaired wave 1 kernel`s rebuild-b721 as b773 left it, beyond its pin by b723`s axiom seat`s commits (one each; SIDE-frobenius three, its first two b721`s rebuild seat`s), off main and untagged, each equal to its remote; SIDE-explicit-formula`s main at the worklist`s EF_MAIN, f1bb361f, v0.47 there by (L)(j), and v0.37 unmoved; SIDE-lv-conservation`s main at v0.15.0`s commit by (6) (the worklist`s ORDER_TAGS), its entering main an ancestor of it, v0.15.0 the one tag beside v0.14.0 above v0.13.0, its deposit, port-b707 and v0.14.0 unmoved; the join kernel`s main and its one tag v0.1.0',
+#⟪END⟫
+# ### b774, Component 4 (the Edit tool, 2026-12-01, the standing-a2 probe of 23:14:26Z failing G-MERGES-ON-GATE; scratch evalarms774.py,
+# ### read only, 23:33:43Z: S['lv_main'] == K.LV_MAIN and the tags above v0.13.0 == [K.LV_TAG] the two operands False): (6) moved
+# ### SIDE-lv-conservation's main by fast-forward, 305a87c..803b29d (data/b774_events.txt (35)), and cut v0.15.0 there, where b773's
+# ### clauses read its main at the act's entering commit and v0.14.0 alone above v0.13.0. K.LV_MAIN stays the entering main (the citation
+# ### check's and the other arms' reading of it, unchanged); the main read at v0.15.0's commit from ORDER_TAGS, the entering main its
+# ### ancestor, and the tags above v0.13.0 v0.14.0 and v0.15.0. Template lines 1275-1276 (scratch mark774.py, 23:36:30Z, found once)
+#⟪OVERRIDE checks MARK 670c4fd1a1c6 2⟫
+        and S['lv_main'] == dict((k_, c_) for k_, _t, _o, c_ in K.ORDER_TAGS)['SIDE-lv-conservation'] \
+        and subprocess.run(['git', '-C', LV, 'merge-base', '--is-ancestor', K.LV_MAIN, S['lv_main'] or K.LV_MAIN]).returncode == 0 and S['lv_main'] != K.LV_MAIN \
+        and S['lv_v0100'] == K.LV_V0100 and S['lv_port'] == K.PORT_NEW_TIP and not S['lv_tip_on_main'] \
+        and [t for t in S['lv_tags'] if t.startswith('v0.1') and t > 'v0.13.0'] == [K.LV_TAG, dict((k_, t_) for k_, t_, _o, _c in K.ORDER_TAGS)['SIDE-lv-conservation']] \
+#⟪END⟫
+# ### b774, Component 4 (the Edit tool, 2026-12-01, the standing-a2 probe of 23:14:26Z failing G-WORKFLOW-FILES; scratch evalarms774.py,
+# ### read only, 23:33:43Z: rebuild_wf_ok's `kd == want` the one operand False): the standing arm (tools/standing/fold/arms.py :6-:28)
+# ### reads SIDE-kernel's workflow on main, which (8) and (P)(b) changed at 4705c562 (a second print step, data/b774_events.txt (33));
+# ### b723's kdraft4_clear diff was taken against main as it stood before this act, so main's workflow is read at the act's entering
+# ### main, read from data/b774_kernel_bases.json (f8534ef2, the main b773 read when the arm passed), not typed; every other clause as
+# ### the standing arm holds it. The act module's own override of the same key, which fold.py keeps over the standing arm's
+#⟪OVERRIDE checks MARK 8df6a527436b 13⟫
+def rebuild_wf_ok(S):
+    """(R363)(7), as b753 left the branches: the workflow at each rebuild branch's tip -- the five kernels other than SIDE-frobenius
+    carrying build-module.yml on main; SIDE-frobenius none on main, its tip's workflow SIDE-explicit-formula's at the act's entering main
+    with b721's two lines (the push trigger to the branch, the target fixed) and nothing else, the hold kept; SIDE-kernel's tip carrying
+    the build-module.yml of SIDE-kernel's main as this act entered it (data/b774_kernel_bases.json; (8) changed main's at 4705c562)
+    changed in the four places of b723's kdraft4_clear row (data/b723_axiom_rows.json) and nothing else; no identifier of the author and
+    no secret at either tip."""
+    import difflib
+    st = S['rebuild_state'] or {}
+    fr, kn = st.get('SIDE-frobenius') or {}, st.get('SIDE-kernel') or {}
+    src = read_blob(EF, K.EF_BASE_B765 + ':.github/workflows/build-module.yml') or ''   # ### b766: b721's base by its name, the worklist's EF_BASE_B765 (the note above; defect (q))
+    tip = fr.get('wf_tip') or ''
+    d = [x for x in difflib.unified_diff(src.split(NL), tip.split(NL), lineterm='', n=0) if x[:1] in '+-' and x[:3] not in ('+++', '---')]
+    kb_ = json.load(open(os.path.join(ROOT, K.KERNEL_BASES), encoding='utf-8')).get('SIDE-kernel') or ''   # ### b774: SIDE-kernel's main as the act entered it
+    km = read_blob('D:/SIDE-kernel', kb_ + ':.github/workflows/build-module.yml') if kb_ else ''
+    km = km or ''
+    kt = kn.get('wf_tip') or ''
+    kd = [x for x in difflib.unified_diff(km.split(NL), kt.split(NL), lineterm='', n=0) if x[:1] in '+-' and x[:3] not in ('+++', '---')]
+    row = [r for r in (S['rebuild_rows_b723'] or []) if r.get('kind') == 'kdraft4_clear' and r.get('kernel') == 'SIDE-kernel']
+    want = [x for x in (row[-1].get('diff') or []) if x[:1] in '+-' and x[:3] not in ('+++', '---')] if row else None
+    return all(v['wf_main'] for k, v in st.items() if k != 'SIDE-frobenius') and fr.get('wf_main') is False \
+        and d == ['+  push: { branches: [%s] }' % K.REBUILD_BRANCH, '-      TARGET: ${{ inputs.target }}', '+      TARGET: SIDEFrobenius'] \
+        and bool(kb_) and bool(kt) and bool(want) and kd == want and not any(w in (x or '').lower() for x in (tip, kt) for w in IDENT_WF) \
+        and 'hold_mb: "2560"' in tip.lower()
 #⟪END⟫
 #⟪SECTION checks 59⟫
     ('G-PP-SCOPE', 'the papers` repository`s changed files on main against the act`s list, the worklist`s PP_EDITED (OPEN_TRAILS: the ledger lines of tools/b774_ledgers.py and the trail; FINDINGS: the entry with the corrigendum; (R384)(1), N4); no rename (N4)',   # ### b774, Component 4 (the Edit tool, 2026-12-01): (R384)'s two files, where b773's seven stood under b774's name
