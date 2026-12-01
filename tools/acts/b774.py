@@ -1895,10 +1895,83 @@ _K5_DEL = 'no kernel branch removed by this act; %s kept at %s, %s at %s, %s at 
                  r'THE UPPER SUM ([\d.]+) h ; DISPATCHES (\d+)-\d+, THE CAP \d+ ; THE LEAN [\d,]+ LINES DRAFTED BESIDE ROW 1 ; \(10\)\(d\) AS AMENDED MADE '
                  r'WITHIN 2 HOURS ; THE LAST ROW BEGUN BY (\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ) ; NO QUESTION PUT',
                  'the price table`s foot')
+    # ### b774, Component 4 (the Edit tool, 2026-12-01, where b773's ceiling needle and its nine groups' reads stood; b773's group reads
+    # ### kept below as a string, not run): the ceiling read before the lock in b774's form (data/b774_ceiling.txt :47, scratch
+    # ### ceil774.py); the middle cut by its feet and its rows' lines (data/b774_middle_cut.txt :9, :11, :13-:15, :59, :70, :80, :81,
+    # ### :105-:107, :114-:119, :128-:129, :131-:135); the prints by their two runs, their lines in (P)'s form, the two cited and the names
+    # ### no target reaches (data/b774_axiom_prints.txt :9, :45-:51, :61, :125); (6) by the tag bank's fifteen lines and verdict
+    # ### (data/b774_lv_tag.txt :47-:63, :70); (7) by the library's three lines and verdict (data/b774_library.txt :16-:21, :53); the
+    # ### three tags by the gated pushes' captures and each kernel's clone, peeled, each at a step row; the dispatch rows bank, each
+    # ### dispatch with its read. Each refuses by name where its bank does not carry its figure.
     ce_ = _bfig('%s_ceiling.txt' % ACT, r'\*\*THE CEILING READ BEFORE THE LOCK \(\(R384\)\(3\), read-only, (\d\d:\d\d:\d\dZ)\): SPENT ([\d.]+) h FROM THE OPENING ROW ; '
-                r'THE LAST GROUP TAKEN, \[(G\d)\], BEGUN AT (\d\d:\d\d:\d\dZ), ([\d.]+) h FROM THE OPENING ROW ; LEFT (-?[\d.]+) h OF (\d+) h ; IDLE ([\d.]+) h ; '
-                r'THE CLOSE AT b771`S ([\d.]+) h FROM ITS FIRST COMPONENT 4 ROW, ([\d.]+) h FROM THE OPENING ROW ; (WITHIN THE CEILING|THE ACT WOULD PASS \d+ h AT ITS CLOSE)\.\*\*',
+                r'THE LAST ROW BEGUN, (.+?), AT (\d\d:\d\d:\d\dZ), ([\d.]+) h FROM THE OPENING ROW ; LEFT (-?[\d.]+) h OF (\d+) h ; IDLE ([\d.]+) h ; '
+                r'THE CLOSE AT THE TABLE`S ([\d.]+) h, ([\d.]+) h FROM THE OPENING ROW ; (WITHIN THE CEILING|THE ACT WOULD PASS \d+ h AT ITS CLOSE)\.\*\*',
                 'the ceiling`s reading before the lock')
+    sr_ = (jl('%s_steps.json' % ACT) or {}).get('rows') or []
+    sn_ = dict((str(r_.get('commit') or '')[:8], i_) for i_, r_ in enumerate(sr_, 1))
+    mct_ = rdn('%s_middle_cut.txt' % ACT)
+    mc5_ = _bfig('%s_middle_cut.txt' % ACT, r'(?m)^### The five: (\d+) statements and definitions \(row 4 (\d+), row 2 (\d+), row 3 (\d+), row 5 (\d+), '
+                 r'the witness (\d+)\), (\d+) COMPILED AS DRAFTED, (\d+) COMPILED WITH A CHANGE, (\d+) NOT COMPILED\.$', 'the foot of the five')
+    mc2_ = _bfig('%s_middle_cut.txt' % ACT, r'(?m)^### Row 2 whole: (\d+) statements and definitions, (\d+) COMPILED AS DRAFTED, (\d+) COMPILED WITH A CHANGE '
+                 r'\((\w+), [^)]*\); Part 6, (\d+) of them, COMPILED AS DRAFTED\.$', 'row 2`s foot')
+    mc3_ = _bfig('%s_middle_cut.txt' % ACT, r'(?m)^### Row 3 whole: (\d+) statements and definitions, each COMPILED AS DRAFTED; (\w+) stays a named premise, '
+                 r'with (\w+) on it\.$', 'row 3`s foot')
+    mc5r_ = _bfig('%s_middle_cut.txt' % ACT, r'(?m)^### Row 5 whole, .*?\): (\d+) statements and definitions, each COMPILED AS DRAFTED\.$', 'row 5`s foot')
+    mcw_ = _bfig('%s_middle_cut.txt' % ACT, r'(?m)^### The witness whole: (\d+) statements and definitions, each COMPILED AS DRAFTED\.$', 'the witness`s foot')
+    mc6_ = _bfig('%s_middle_cut.txt' % ACT, r"(?m)^ROW 6 \(\(5\)\(a\)\) ; b770's (\w+) statements of (push-b770-proof) ; SIDE-explicit-formula main moved forward to "
+                 r"([0-9a-f]{8}) with no commit between .*? DERIVES (\d+), INTERFACES (\d+) .*? ; run (\d+) at main ([0-9a-f]{8}), .*? ; "
+                 r"(THE BUILD AT MAIN READS AS ON THE BRANCH) ; (COMPILED AS DRAFTED) ;", 'row 6`s line')
+    mc1_ = _bfig('%s_middle_cut.txt' % ACT, r'(?m)^ROW 1 \(\(L\)\(b\)\) ; (ProductFormula\.adelic_norm_cpow_eq_one) ; (Kernel/ProductFormula_Cpow\.lean) :(\d+) at '
+                 r'SIDE-kernel ([0-9a-f]{8}) \(main\) ; .* ; GRADE (DERIVES) ; run (\d+) .* ; axioms OWED to the SIDE-kernel dispatch of \(8\) ; (COMPILED AS DRAFTED)\.$',
+                 'row 1`s line')
+    mce_ = re.findall(r'(?m)^\(4\)\(e\) ; SIDEDerivative\.(\w+) ; Kernel/DerivativeEngine\.lean :(\d+)\b.* ; GRADE DERIVES\b.* ; COMPILED AS DRAFTED\.$', mct_)
+    mcm_ = re.findall(r'(?m)^\(L\)\(m\) ; OnePage\.(\w+) ; .* ; GRADE DERIVES\b.* ; COMPILED\.$', mct_)
+    mct5_ = re.findall(r'(?m)^\(5\)\(e\) ; T3\.(\w+) ; :(\d+) ; .*; (A DEFINITION, the premise quoted|GRADE INTERFACES on the named premise (\w+))', mct_)
+    mcwl_ = re.findall(r'(?m)^CEILING WITNESS(?: \(\(L\)\(n\), \(5\)\(b\)\))? ; ([\w, ]+) ; .* ; COMPILED AS DRAFTED\b', mct_)
+    mcst_ = re.search(r'(?ms)^\(L\)\(m\), W-ORD-STORMER-CLASH \(OPEN_TRAILS :(\d+), :(\d+), carried at :(\d+)\): .*?(?=^\S|\Z)', mct_)
+    mcsc_ = re.search(r'at SIDE-kernel ([0-9a-f]{8}) \(step (\d+)\)', mcst_.group(0)) if mcst_ else None
+    mcax_ = re.findall(r'(?m)^AXIOMS(?: \(L\)\(m\))?, read after the (?:three )?lines above \((?:tools/b774_controls\.py read EF 4 \d+, )?(\d\d:\d\d:\d\dZ)\): '
+                       r'run (\d+)', mct_)
+    if len(mce_) != 3 or len(mcm_) != 3 or len(mct5_) != 2 or len(mcwl_) != 4 or not mcst_ or 'it is NOT DISCHARGED' not in mcst_.group(0) \
+            or not mcsc_ or sn_.get(mcsc_.group(1)) != int(mcsc_.group(2)) or len(mcax_) != 2 \
+            or int(mc5_[0]) != sum(int(x_) for x_ in mc5_[1:6]) or int(mc5_[0]) != int(mc5_[6]) + int(mc5_[7]) + int(mc5_[8]) \
+            or int(mc5_[2]) != int(mc2_[0]) or int(mc5_[3]) != int(mc3_[0]) or int(mc5_[4]) != int(mc5r_[0]) or int(mc5_[5]) != int(mcw_[0]) \
+            or sn_.get(mc1_[3]) is None:
+        sys.exit('### data/%s_middle_cut.txt DOES NOT CARRY ITS ROWS` LINES, FEET, AXIOMS PARAGRAPHS AND THE STORMER LINE AT ITS STEP ROW SUMMING -- NOTHING COMPOSED' % ACT)
+    apt_ = rdn('%s_axiom_prints.txt' % ACT)
+    aph_ = re.findall(r'(?m)^## (SIDE-kernel|SIDE-lv-conservation), \(P\)\(([ab])\): dispatch (\d+) \(item (prints\w+)\), run (\d+), at main ([0-9a-f]{8}) ', apt_)
+    apl_ = re.findall(r'(?m)^ +(\S+): axioms (\[[^\]]*\]|none), (SIDE-[\w-]+) at ([0-9a-f]{8}), run (\d+); read at (\S+) :(\d+)', apt_)
+    apc_ = re.findall(r'(?m)^  (lam_add|parametric_mechanism_theorem): axioms (\[[^\]]*\]), (SIDE-[\w-]+) at ', apt_)
+    apu_ = re.search(r"(?m)^## NAMES THE KERNELS' TARGETS CANNOT REACH \(\(8\)\): (\w+)\.", apt_)
+    apn_ = re.search(r'(?m)^  The read \(\d\d:\d\d:\d\dZ\): completed success ; built 803b29d6, equal ; build exit 0 ; KERNEL ; sorry warnings 0 ; (\d+) targets, (\d+) printed,', apt_)
+    aps_ = re.search(r'the axioms file (\d+) lines, sha256 ([0-9a-f]{16}), every line a print', apt_)
+    if len(aph_) != 2 or len(apc_) != 2 or not apu_ or not apn_ or not aps_ \
+            or any(sum(1 for x_ in apl_ if x_[2] == k_ and x_[3] == c_ and x_[4] == r_) == 0 for k_, _p, _d, _i, r_, c_ in aph_):
+        sys.exit('### data/%s_axiom_prints.txt DOES NOT CARRY ITS TWO RUNS, THEIR LINES IN (P)`S FORM, THE TWO CITED AND THE NAMES NO TARGET REACHES -- NOTHING COMPOSED' % ACT)
+    lvt_ = rdn('%s_lv_tag.txt' % ACT)
+    lvb_ = re.findall(r'(?m)^  (\S+\.lean)(?: \([^)]*\))? +BUILDS ', lvt_)
+    lvv_ = re.search(r"(?m)^  EACH OF THE FIFTEEN BUILDS at v0\.14\.0's toolchain\. By \(6\)'s word a tag holding all (\d+) is cut: (v[\d.]+), ", lvt_)
+    lbt_ = rdn('%s_library.txt' % ACT)
+    lbn_ = re.findall(r'(?m)^  THE [A-Z0-9 ]+: NOT FOUND at ([0-9a-f]{8})\b', lbt_)
+    lbv_ = re.search(r'(?m)^  (NONE IS FOUND)\. By \(7\) ', lbt_)
+    if len(lvb_) != 15 or 'DOES NOT BUILD' in lvt_ or not lvv_ or len(lbn_) != 3 or not lbv_:
+        sys.exit('### THE TAG BANK`S FIFTEEN LINES AND VERDICT OR THE LIBRARY`S THREE LINES AND VERDICT NOT READ -- NOTHING COMPOSED')
+    tg_ = []
+    for kn_, kd_, cb_ in (('SIDE-explicit-formula', K.EF_DIR, 'push-b774-rows'), ('SIDE-kernel', K.KERNEL_DIR, 'push-b774-lines'),
+                          ('SIDE-lv-conservation', K.LV_DIR, 'push-b774-port')):
+        tm_ = re.search(r'(?m)^push_gated: tag (v[\d.]+) peeled local ([0-9a-f]{40}) remote ([0-9a-f]{40})$', rdn('%s_%s_%s_push_out.txt' % (ACT, kn_, cb_)))
+        tp_ = (g(kd_, 'rev-parse', '%s^{commit}' % tm_.group(1)) or '').strip() if tm_ else ''
+        if not tm_ or tm_.group(2) != tm_.group(3) or tp_ != tm_.group(2) or sn_.get(tp_[:8]) is None:
+            sys.exit('### %s`S TAG NOT READ FROM ITS GATED PUSH, PEELED EQUAL AT ITS CLONE AND AT A STEP ROW -- NOTHING COMPOSED' % kn_)
+        tg_.append((kn_, tm_.group(1), tp_[:8], sn_[tp_[:8]]))
+    dr_ = jl(K.DISPATCH_ROWS.split('/', 1)[1])
+    drr_ = dr_ if isinstance(dr_, list) else ((dr_ or {}).get('rows') or [])
+    runs_ = [r_ for r_ in drr_ if r_.get('kind') == 'dispatch']
+    rds_ = dict((r_.get('n'), r_) for r_ in drr_ if r_.get('kind') == 'read')
+    if not runs_ or [r_.get('n') for r_ in runs_] != list(range(1, len(runs_) + 1)) or len(runs_) > K.MAX_DISPATCHES \
+            or any((rds_.get(r_['n']) or {}).get('run') != r_.get('run') for r_ in runs_):
+        sys.exit('### THE DISPATCH ROWS DO NOT READ EACH DISPATCH IN ITS ORDER WITH ITS READ, WITHIN THE CAP -- NOTHING COMPOSED')
+    _B773_GROUPS_C4 = r"""   # ### b773's group reads of this section, kept as a string, not run (b774, Component 4)
     # ### (5): each group's foot in the read bank (its middle as written, its controls n of m) and its own bank's foot; its commits by the
     # ### worklist's chains (its tool, a control or a read set before the run, its bank where it rode alone, the papers' commit, its relay
     # ### side), each a step row, in the order of the step rows
@@ -1950,6 +2023,7 @@ _K5_DEL = 'no kernel branch removed by this act; %s kept at %s, %s at %s, %s at 
     tx_['entered'] = tx_['g1'] + tx_['g2'] + tx_['g4'] + tx_['g5']
     if tx_['entered'] != tx_['delivered'] + 1:   # ### the 24 texts of part 3 and [A6], each entered one time (N3)
         sys.exit('### THE TEXTS ENTERED (%d) ARE NOT THE DELIVERED %d AND [A6] -- NOTHING COMPOSED' % (tx_['entered'], tx_['delivered']))
+"""   # ### b774, Component 4: b773's group reads above, kept as a string, not run
     _B772_PRICE_FOOT = r"""   # ### b773's price-foot reader, kept as a string, not run (b774, Component 4)
     prf_ = _bfig('%s_price.txt' % ACT, r'\*\*THE PRICE TABLE: STEP ZERO ([\d.]+) h ; THE LOWER SUM ([\d.]+) h AGAINST THE CEILING (\d+) h, WITHIN, NOTHING DROPPED()() '
                  r'; THE UPPER SUM ([\d.]+) h ; DISPATCHES (\d+) ; NO LEAN ; THE LAST SLICE TAKEN BEGUN BY '
@@ -2348,10 +2422,27 @@ _K5_DEL = 'no kernel branch removed by this act; %s kept at %s, %s at %s, %s at 
                 # ### dispatch, no build and no key of a repairs bank: runs, disp, reps and srep empty, read so by the guard.
                 pr_rows=prow_, pr_step0=prf_[0], pr_lower=prf_[1], pr_ceiling=int(prf_[2]), pr_upper=prf_[3], pr_disp=int(prf_[4]), pr_last=prf_[5],
                 pr_end=prj_.get('ceiling_end'), pr_begin_by=prj_.get('begin_by_h'),
-                ce_at=ce_[0], ce_spent=ce_[1], ce_group=ce_[2], ce_last=ce_[3], ce_last_h=ce_[4], ce_left=ce_[5], ce_ceiling=int(ce_[6]),
-                ce_idle=ce_[7], ce_b771=ce_[8], ce_close=ce_[9], ce_word=ce_[10],
-                gr=gr_, g9=dict(word=g9_.group(1), zeros=int(g9_.group(2)), curves=int(g9_.group(3)), points=int(g9_.group(4)), exceptions=int(g9_.group(5)),
-                                bank_ctl=(int(g9b_.group(1)), int(g9b_.group(2)))), g8_reads=int(g8_.group(1)), tx=tx_,
+                # ### b774, Component 4 (the Edit tool, 2026-12-01, where b773's groups, [G9] and texts keys stood): the ceiling in b774's form
+                # ### (ce_row the last row begun, ce_table the close at the table's hours); the middle cut, the prints, (6), (7), the tags and
+                # ### the dispatches by record 4's reads
+                ce_at=ce_[0], ce_spent=ce_[1], ce_row=ce_[2], ce_last=ce_[3], ce_last_h=ce_[4], ce_left=ce_[5], ce_ceiling=int(ce_[6]),
+                ce_idle=ce_[7], ce_table=ce_[8], ce_close=ce_[9], ce_word=ce_[10],
+                mc=dict(n=int(mc5_[0]), row4=int(mc5_[1]), row2=int(mc5_[2]), row3=int(mc5_[3]), row5=int(mc5_[4]), witness=int(mc5_[5]),
+                        drafted=int(mc5_[6]), changed=int(mc5_[7]), not_compiled=int(mc5_[8]), change=mc2_[3], part6=int(mc2_[4]),
+                        premise3=(mc3_[1], mc3_[2]), axioms=[(t_, int(r_)) for t_, r_ in mcax_]),
+                row6=dict(count=mc6_[0], branch=mc6_[1], main=mc6_[2], derives=int(mc6_[3]), interfaces=int(mc6_[4]), run=int(mc6_[5]), at=mc6_[6],
+                          build=mc6_[7], verdict=mc6_[8]),
+                row1=dict(name=mc1_[0], file=mc1_[1], line=int(mc1_[2]), at=mc1_[3], grade=mc1_[4], run=int(mc1_[5]), verdict=mc1_[6]),
+                engine=[(n_, int(l_)) for n_, l_ in mce_], stmtfile=list(mcm_), t3=[(n_, int(l_), w_, p_) for n_, l_, w_, p_ in mct5_],
+                witness=list(mcwl_), stormer=dict(lines=(int(mcst_.group(1)), int(mcst_.group(2)), int(mcst_.group(3))), at=mcsc_.group(1),
+                                                  step=int(mcsc_.group(2)), word='NOT DISCHARGED'),
+                prints=dict(heads=[dict(kernel=k_, clause=p_, n=int(d_), item=i_, run=int(r_), at=c_) for k_, p_, d_, i_, r_, c_ in aph_],
+                            lines=[dict(name=n_, axioms=a_, kernel=k_, at=c_, run=int(r_), file=f_, line=int(l_)) for n_, a_, k_, c_, r_, f_, l_ in apl_],
+                            cited=[(n_, a_, k_) for n_, a_, k_ in apc_], unreachable=apu_.group(1), lv_targets=(int(apn_.group(1)), int(apn_.group(2))),
+                            sk_file=(int(aps_.group(1)), aps_.group(2))),
+                lv_tag=dict(builds=len(lvb_), all=int(lvv_.group(1)), tag=lvv_.group(2)),
+                library=dict(word=lbv_.group(1), not_found=len(lbn_), pin=lbn_[0]),
+                tags=tg_,
                 ik_mism=int(ik_[0]),
                 b773=dict(steps=len(s71_), open=(str(s71_[0].get('commit') or '')[:8], s71_[0].get('at')),
                           close=(str(clo71_.get('commit') or '')[:8], clo71_.get('at')),
@@ -2360,7 +2451,9 @@ _K5_DEL = 'no kernel branch removed by this act; %s kept at %s, %s at %s, %s at 
                 reps=[], rep_states=dict((s_, []) for s_ in ('REPAIRED', 'READ AS DESIGNED', 'REMOVED', 'CARRIED')), srep={}, rep_ctl={},
                 st_entering=K.STANDING_VERSION_ENTERING, st_version=K.STANDING_VERSION,
                 ord_head=(int(od_[0]), int(od_[1]), int(od_[2])),
-                runs=[], disp=0, disp_ef=0, read_ef=0, disp_m24=0,
+                runs=runs_, disp=len(runs_), reads=len(rds_), disp_ef=sum(1 for r_ in runs_ if r_.get('kernel') == 'SIDE-explicit-formula'),
+                read_ef=sum(1 for r_ in rds_.values() if r_.get('kernel') == 'SIDE-explicit-formula'), disp_m24=0,
+                run_verdicts=dict((r_['n'], (rds_.get(r_['n']) or {}).get('verdict')) for r_ in runs_),
                 cit_n=cit[0], cit_ok=cit[1], cit_miss=cit[2],
                 addr=ad[0], name=ad[1], prev_name=ad[2], orcid=ad[3], addr_places=ad[4], addr_ctl=(int(ad[5]), int(ad[6])),
                 _b773_live_c5=r"""   # ### b773's keys of this section, kept as a string, not read (b774, Component 4)
@@ -4857,13 +4950,16 @@ def _n4g_controls(t, gr, rows):
     # ### ruling's ordinal and title (the ferry's ACT line, data/b773_ferry.txt :63) as the act did it, read from the banks: the nine groups by
     # ### their feet, the texts entered, [G8]'s reads and [G9]'s rerun (_figs, record 4), the standing versions; the dash and apostrophe
     # ### typographic, (R368)(3). Its opening to "under (R383)" is the next act's needle for b773's trail record
+    # ### b774, Component 4 (the Edit tool, 2026-12-01, where b773's head of its nine groups stood): the ordinal after b773's "act two
+    # ### hundred" (OPEN_TRAILS :19863, read through the masked reader 18:52:52Z) and the ferry's ACT line (data/b774_ferry.txt :68) as the
+    # ### act did it, every figure from _figs (record 4)
     f_ = _figs()
-    gv_ = list(f_['gr'].values())
-    return ('### b774 — lane two, act two hundred, The record’s upkeep, under (R384): b773 at its weight and the corrigendum; the author’s rulings of '
-            '26 to 29 November and the errata entered in nine groups, [G1] to [G9], each committed before the next, %d named lines read, %d agreeing; '
-            '%d texts entered one time; %d reads that need no build; the rerun of entry (av), %s, %d points on each of two forms; the kernels untouched; '
-            'tools/standing/ at %s' % (sum(g_['read'] for g_ in gv_), sum(g_['agree'] for g_ in gv_), f_['tx']['entered'], f_['g8_reads'],
-                                       f_['g9']['word'].lower(), f_['g9']['points'], f_['st_version']))
+    tg_ = ', '.join('%s %s' % (t_, k_) for k_, t_, _c, _s in f_['tags'])
+    return ('### b774 — lane two, act two hundred and one, The Lean act of the middle cut, under (R384): b773 at its weight and the corrigendum; '
+            'b770’s %s statements brought to the main of SIDE-explicit-formula; rows 1, 4, 2, 3 and 5 and the ceiling witness compiled, %d statements '
+            'and definitions, %d as drafted and %d with a change; the axioms printed at the mains of SIDE-kernel and SIDE-lv-conservation; each of '
+            'fifteen files building at the toolchain of v0.14.0; the library read, none of three found; %d dispatches; the tags %s; tools/standing/ '
+            'at %s' % (f_['row6']['count'], f_['mc']['n'], f_['mc']['drafted'], f_['mc']['changed'], f_['disp'], tg_, f_['st_version']))
 #⟪END⟫
 #⟪SECTION record 29⟫
 # ### b756: the figures of the title, entry and trail read from the banks' feet (_figs); the guard refuses where the feet disagree with
@@ -4872,12 +4968,32 @@ def _n4g_controls(t, gr, rows):
 
 
 def _guard(f):
-    """b773, Component 4 (the Edit tool, 2026-11-30, where b772's guard over its measure and its slices stood under b773's name; b772's
-    stands in git at tools/acts/b772.py record 29): the composer's refusals before any sentence, where the banks' feet disagree with one
-    another (never on a verdict) -- VERSION at HEAD the worklist's closing version, tools/standing/ unmoved by the act; no dispatch, no run
-    and no cap at an act that sends none (N1, (R383)(11)); the nine groups of (5) each read, each group's named lines summing (read equal
-    to agreeing, not as named and not found) and its controls all as wanted; [G9]'s two forms' counts its zeros' and curves' alike; the
-    roster's counts summing at HEAD. A verdict otherwise than wanted is printed, never refused here."""
+    """b774, Component 4 (the Edit tool, 2026-12-01, where b773's guard over its nine groups stood; b773's kept below it as
+    _guard_b773_groups, not called): the composer's refusals before any sentence, where the banks' feet disagree with one another (never
+    on a verdict) -- VERSION at HEAD the worklist's closing version (tools/standing/ moved at step zero and Component 1 by (10)(d) and the
+    kernel route, so the entering version is not read here); each dispatch read, in its order, within the cap; each run the banks name a
+    dispatch of the rows bank in its kernel; the three tags one in each kernel, (6)'s the tag its bank names; the middle cut's figures
+    summing; the roster's counts summing at HEAD. A verdict otherwise than wanted is printed, never refused here."""
+    if f['ver'] != K.STANDING_VERSION or f['st_version'] != K.STANDING_VERSION:
+        sys.exit('### VERSION AT HEAD (%s) AND THE WORKLIST`S CLOSING VERSION (%s) DISAGREE -- NOTHING COMPOSED' % (f['ver'], K.STANDING_VERSION))
+    if not f['runs'] or f['disp'] > K.MAX_DISPATCHES or f['reads'] != f['disp'] or any(v_ is None for v_ in f['run_verdicts'].values()):
+        sys.exit('### A DISPATCH UNREAD, OUT OF ITS ORDER OR PAST THE CAP -- NOTHING COMPOSED')
+    rr_ = dict((r_['run'], r_.get('kernel')) for r_ in f['runs'])
+    named_ = [(h_['run'], h_['kernel']) for h_ in f['prints']['heads']] + [(f['row6']['run'], 'SIDE-explicit-formula'), (f['row1']['run'], 'SIDE-kernel')] \
+        + [(r_, k_) for (_t, r_), k_ in zip(f['mc']['axioms'], ('SIDE-explicit-formula', 'SIDE-kernel'))]
+    if any(rr_.get(r_) != k_ for r_, k_ in named_):
+        sys.exit('### A RUN THE BANKS NAME IS NOT A DISPATCH OF THE ROWS BANK IN ITS KERNEL -- NOTHING COMPOSED')
+    tk_ = dict((k_, t_) for k_, t_, _c, _s in f['tags'])
+    if sorted(tk_) != ['SIDE-explicit-formula', 'SIDE-kernel', 'SIDE-lv-conservation'] or len(f['tags']) != 3 or tk_['SIDE-lv-conservation'] != f['lv_tag']['tag']:
+        sys.exit('### THE TAGS ARE NOT ONE IN EACH KERNEL, OR (6)`S TAG IS NOT THE ONE ITS PUSH CUT -- NOTHING COMPOSED')
+    if f['mc']['n'] != f['mc']['drafted'] + f['mc']['changed'] + f['mc']['not_compiled'] or f['lv_tag']['builds'] != 15:
+        sys.exit('### THE MIDDLE CUT`S FIGURES OR THE TAG BANK`S FIFTEEN DO NOT SUM -- NOTHING COMPOSED')
+    if f['ord_head'][1] + f['ord_head'][2] != f['ord_head'][0]:
+        sys.exit('### THE ROSTER`S COUNTS DO NOT SUM -- NOTHING COMPOSED')
+
+
+def _guard_b773_groups(f):
+    """b773's guard over its nine groups, kept as it stood and not called (b774, Component 4)."""
     if f['ver'] != K.STANDING_VERSION or f['st_version'] != K.STANDING_VERSION or f['st_entering'] != K.STANDING_VERSION:
         sys.exit('### VERSION AT HEAD (%s), THE WORKLIST`S ENTERING AND CLOSING VERSIONS (%s, %s) DISAGREE -- NOTHING COMPOSED' % (
             f['ver'], f['st_entering'], K.STANDING_VERSION))
@@ -4915,13 +5031,16 @@ def _guard_b773(f):
         sys.exit('### THE ROSTER`S COUNTS DO NOT SUM -- NOTHING COMPOSED')
 #⟪END⟫
 #⟪SECTION record 30⟫
-    """the entry's title by its objects, b774's (the ferry's ACT line, data/b774_ferry.txt :63, as the act did it; b774, Component 4, the
-    Edit tool, 2026-11-30, where b773's title of its slices and replay stood): b773 at its weight and the corrigendum (b774_corrigendum);
-    the nine groups of (5), each committed before the next, their named lines read and their outcomes (b774_fact_items_read); the errata
-    and their rider (b774_ledgers_g1); the orders' lines (b774_orders_g3); the reads that need no build (b774_reads); the rerun of entry
-    (av), its three counts (b774_rcurve_rerun); the roster at HEAD (b774_orders); no dispatch. Each object's name in the heading, the act's
-    FINDINGS names for the line reader; every figure from the banks' feet, in digits; the apostrophe typographic and no backtick, (R368)(3)'s
-    rule, which tools/standing/titlerule.py refuses at the landing.
+    """the entry's title by its objects, b774's (the ferry's ACT line, data/b774_ferry.txt :68, as the act did it; b774, Component 4, the
+    Edit tool, 2026-12-01, where b773's title of its nine groups stood): b773 at its weight and the corrigendum (b774_corrigendum); row 6
+    brought to main and rows 1, 4, 2, 3 and 5 and the ceiling witness compiled, each read at its text before its axioms (b774_middle_cut);
+    the prints at two kernels' mains (b774_axiom_prints); (6)'s fifteen files and its tag (b774_lv_tag); (7)'s library read
+    (b774_library); the three tags by their pushes; the roster at HEAD (b774_orders); the dispatches. Each object's name in the heading,
+    the act's FINDINGS names for the line reader; every figure from the banks' feet, in digits; the apostrophe typographic and no
+    backtick, (R368)(3)'s rule, which tools/standing/titlerule.py refuses at the landing; no grade word beside a statement's name.
+    b773's words of this docstring under b774's name (the 2026-11-30 Edit), kept: b773 at its weight and the corrigendum (b774_corrigendum);
+    the nine groups of (5), each committed before the next, their named lines read and their outcomes; the errata and their rider; the
+    orders' lines; the reads that need no build; the rerun of entry (av), its three counts; the roster at HEAD (b774_orders); no dispatch.
     b773's words of this docstring under b774's name (the 2026-11-28 Edit), kept: b773 at its halt and the corrigendum (b774_corrigendum); the two
     keys of (4), each with its planted control (b774_repairs); the papers' push of (5), its regenerated rows and grade cells moved from the
     push's capture, cited by the events bank's rows (25) and (26) (b774_events), the capture untracked; the rows after b773's lock and its pending events of (6), their rows from
@@ -4945,11 +5064,19 @@ def _guard_b773(f):
     # ### b773, Component 4 (the Edit tool, 2026-11-30, where b772's title stood under b773's name; b772's stands in git at
     # ### tools/acts/b772.py record 31): the title by the ferry's ACT line (data/b773_ferry.txt :63) and its objects, each figure from its
     # ### bank's foot or the figures (record 4)
+    # ### b774, Component 4 (the Edit tool, 2026-12-01, where b773's title of its nine groups stood; kept below as a string): the title by
+    # ### the ferry's ACT line (data/b774_ferry.txt :68) and its objects, each figure from its bank's foot or the figures (record 4)
     _guard(f)
-    gv_ = list(f['gr'].values())
-    o3_ = re.search(r'THE ORDERS (\d+), OPEN (\d+), TO (\d+), OPEN (\d+)', f['gr']['G3']['foot'])
-    if not o3_:
-        sys.exit('### [G3]`S FOOT DOES NOT CARRY THE ORDERS BEFORE AND AFTER -- NOTHING COMPOSED')
+    tg_ = ', '.join('%s of %s' % (t_, k_) for k_, t_, _c, _s in f['tags'])
+    npk_ = lambda k_: sum(1 for x_ in f['prints']['lines'] if x_['kernel'] == k_)   # noqa: E731
+    return ('## The Lean act of the middle cut, under (R384): b773 at its weight and the corrigendum, %d items of its banks read (b774_corrigendum); '
+            'b770’s %s statements brought to the main of SIDE-explicit-formula and rows 1, 4, 2, 3 and 5 and the ceiling witness compiled, %d statements '
+            'and definitions, %d as drafted and %d with a change, each read at its text before its axioms (b774_middle_cut); the axioms printed at '
+            'two kernels’ mains, %d names at SIDE-kernel and %d at SIDE-lv-conservation (b774_axiom_prints); each of fifteen files building at the '
+            'toolchain of v0.14.0 (b774_lv_tag); the library read, none of three found (b774_library); the tags %s; %d open (b774_orders); %d dispatches' % (
+                int(f['corr_items']), f['row6']['count'], f['mc']['n'], f['mc']['drafted'], f['mc']['changed'], npk_('SIDE-kernel'),
+                npk_('SIDE-lv-conservation'), tg_, f['ord_head'][1], f['disp']))
+    _B773_TITLE = r"""   # ### b773's title, kept as a string, not run (b774, Component 4)
     return ('## The record’s upkeep, under (R384): b773 at its weight and the corrigendum, %d items of its banks read (b774_corrigendum); '
             'the author’s rulings of 26 to 29 November and the errata entered in nine groups, each committed before the next, %d named lines read, '
             '%d agreeing, %d not as named and %d not found (b774_fact_items_read); ten errata and a rider at the end of ERRATA (b774_ledgers_g1); '
@@ -4958,6 +5085,7 @@ def _guard_b773(f):
                 int(f['corr_items']), sum(g_['read'] for g_ in gv_), sum(g_['agree'] for g_ in gv_), sum(g_['nan'] for g_ in gv_), sum(g_['nf'] for g_ in gv_),
                 int(o3_.group(2)), int(o3_.group(4)), f['g8_reads'], f['g9']['word'].lower(), f['g9']['zeros'], f['g9']['curves'], f['g9']['points'],
                 f['ord_head'][1], f['disp']))
+"""   # ### b774, Component 4: b773's title above, kept as a string, not run
     _B772_TITLE = r"""   # ### b773's title, kept as a string, not run (b774, Component 4)
     r_ = f['rp5']
     return ('## The close of an act rebuilt, under (R384): b773 at its weight and the corrigendum, %d items of its banks read (b774_corrigendum); '
