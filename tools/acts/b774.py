@@ -5791,10 +5791,17 @@ def _finding_text_b774(f, S, rep, tot):
         sys.exit('### THE WORKLIST`S STANDING_REPAIRS DOES NOT CARRY (10)(d) AND THE KERNEL ROUTE -- NOTHING COMPOSED')
     mc_, pr_ = f['mc'], f['prints']
     s6_ = ('Row 6 ((5)(a)): b770’s %s statements of %s compiled at SIDE-explicit-formula %s, its main moved forward to %s with no commit between '
-           'before any file of rows 2 to 5 or of (L)(n) was written there, axioms [propext, Classical.choice, Quot.sound] and cq_nonneg_ok none; the '
-           'build at main reads as on the branch (run %d at main %s), so the rows of the control paper and of the criterion paper that name the branch '
-           'take the tag at their next editions; the branch not removed.' % (r6_['count'], r6_['branch'], tgd_['SIDE-explicit-formula'][0], r6_['main'],
-                                                                            r6_['run'], r6_['at']))
+           'before any file of rows 2 to 5 or of (L)(n) was written there, graded at b770’s gate DERIVES %s and INTERFACES %s, each of the %s with '
+           'axioms [propext, Classical.choice, Quot.sound] and cq_nonneg_ok beside them with none; the build at main reads as on the branch (run %d at '
+           'main %s), so the rows of the control paper and of the criterion paper that name the branch take the tag at their next editions; the branch '
+           'not removed.' % (r6_['count'], r6_['branch'], tgd_['SIDE-explicit-formula'][0], r6_['main'], r6_['derives'], r6_['interfaces'], r6_['count'],
+                             r6_['run'], r6_['at']))
+    pk_ = []
+    for x_ in pr_['lines']:
+        if x_['kernel'] not in pk_:
+            pk_.append(x_['kernel'])
+    pks_ = ', '.join('%d at %s' % (sum(1 for x_ in pr_['lines'] if x_['kernel'] == k_), k_) for k_ in pk_) + (
+        ', those at SIDE-explicit-formula served by its run of rows 2 to 5 already read' if 'SIDE-explicit-formula' in pk_ else '')
     s5d_ = ('(5)(d): one line beneath the comment of Kernel/PoissonExhaustion.lean in SIDE-kernel that one class suffices, at :%d under %s (%s, step '
             '%d), reading “%s”; the comment not removed.' % (pd_[0][0], tgd_['SIDE-kernel'][0], str(pds_[0][1].get('commit') or '')[:8], pds_[0][0],
                                                             pd_[0][1].replace('`', '').rstrip(' -/').strip()))
@@ -5870,15 +5877,15 @@ def _finding_text_b774(f, S, rep, tot):
              f['lv_tag']['builds'], f['lv_tag']['all'], f['lv_tag']['tag'], tgd_['SIDE-lv-conservation'][1], f['library']['pin'],
              f['library']['word'].lower()), '',
          '**The prints** ((R384)(8), (P)): one workflow write and one dispatch in each of two kernels, each commit’s diff over the source modules read '
-         'empty: %s; %d names printed in (P)’s form, each with its axioms, kernel, commit, run and line; the two cited at their banks, %s; the names no '
-         'kernel’s targets reach: %s; W-ORD-PRINT-TARGETS served for SIDE-kernel and SIDE-lv-conservation and standing for SIDE-cosmo and '
+         'empty: %s; %d names printed in (P)’s form (%s), each with its axioms, kernel, commit, run and line; the two cited at their banks, %s; the '
+         'names no kernel’s targets reach: %s; W-ORD-PRINT-TARGETS served for SIDE-kernel and SIDE-lv-conservation and standing for SIDE-cosmo and '
          'SIDE-effects (relay data/b774_axiom_prints.txt).' % (
-             '; '.join('%s by dispatch %d, run %d at main %s' % (h_['kernel'], h_['n'], h_['run'], h_['at']) for h_ in pr_['heads']), len(pr_['lines']),
+             '; '.join('%s by dispatch %d, run %d at main %s' % (h_['kernel'], h_['n'], h_['run'], h_['at']) for h_ in pr_['heads']), len(pr_['lines']), pks_,
              ', '.join('%s %s at %s' % (n_, a_, k_) for n_, a_, k_ in pr_['cited']), pr_['unreachable'].lower()), '',
          '**The tags and the dispatches** ((L)(j), (6), (13)): %s, each peeled equal at its clone and at the remote; no tag moved, no kernel branch '
          'removed and no push forced. Dispatches %d of the cap %d, each read before the next in its kernel: %s (relay data/b774_dispatch_rows.json).' % (
              '; '.join('%s %s at %s (step %d)' % (k_, t_, c_, s_) for k_, t_, c_, s_ in f['tags']), f['disp'], K.MAX_DISPATCHES,
-             ', '.join('%d %s' % (n_, str(v_).lower()) for n_, v_ in sorted(f['run_verdicts'].items()))), '',
+             ', '.join('%d %s' % (n_, v_) for n_, v_ in sorted(f['run_verdicts'].items()))), '',
          '**The ledger lines and the orders** (N4; (R384)(1)(a), (L)(h), (L)(n), (5)(e), (8)): %d lines and a head appended at the end of OPEN_TRAILS, '
          'the file from %s lines to %s, %s of them the lines of (P), each named line read at the papers’ HEAD before the write (%s read, %s agreeing; '
          '%s places of (L)(i) beside, %s present) and the controls %s of %s as wanted; committed in the papers at %s, no paper sentence written '
