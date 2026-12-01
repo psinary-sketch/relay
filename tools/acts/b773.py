@@ -2684,10 +2684,14 @@ def _execs_tool(cmd, tool):
     tm_ = [ct_(r_, h_) for r_, h_ in chain_]
     order_ = len(chain_) == len(okeys_) and set(okeys_) == set(keyed_) and all(tm_) and tm_ == sorted(tm_)
     # ### (i) the step-zero reads and the chain read before a write, by the step-zero bank's times (its lines joined at their wrap)
+    # ### b773 (the Edit tool, Component 4, after the score routes' dry of 2026-12-01T02:00:53Z read the four times unread): the step-zero
+    # ### bank's own form, the first flag read with the chain read at one time (data/b773_stepzero.txt :5), so the chain read takes the flag
+    # ### read's time; b772's form, four times apart ("the first flag read X, the controls Y, the chain read Z, the first write W"), stands in
+    # ### git at tools/acts/b772.py
     sz_ = ' '.join(rdn('%s_stepzero.txt' % ACT).split())
-    szm_ = re.search(r'THE STEP-ZERO READS AND THE CHAIN READ before a write: the first flag read (\d\d:\d\d:\d\d)Z, the controls (\d\d:\d\d:\d\d)Z, '
-                     r'the chain read (\d\d:\d\d:\d\d)Z, the first write (\d\d:\d\d:\d\d)Z', sz_)
-    szt_ = [(n_, szm_.group(i_ + 1) if szm_ else None) for i_, n_ in enumerate(('the first flag read', 'the controls', 'the chain read', 'the first write'))]
+    szm_ = re.search(r'THE STEP-ZERO READS AND THE CHAIN READ before a write: the first flag read with the chain read (\d\d:\d\d:\d\d)Z, '
+                     r'the controls (\d\d:\d\d:\d\d)Z, the first write (\d\d:\d\d:\d\d)Z', sz_)
+    szt_ = [(n_, szm_.group(g_) if szm_ else None) for n_, g_ in (('the first flag read', 1), ('the controls', 2), ('the chain read', 1), ('the first write', 3))]
     sze_ = [_hms_epoch(t_) if t_ else None for _n, t_ in szt_]
     actcur_ct_ = ct_(ROOT, K.ACT_CURRENT_COMMIT)
     stepzero_ = all(sze_) and max(sze_[:3]) < sze_[3] < actcur_ct_

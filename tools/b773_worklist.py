@@ -952,7 +952,8 @@ CHAIN = (('sz_set', '383d339b'), ('corr', 'd31c8d4a'),
          ('c4_port', '5a7ec494'), ('c4_banks', '484c3f5e'), ('c4_c1relay', '373cc077'), ('c4_arms', 'da05060b'),
          ('c4_touch', '3649a62f'), ('c4_trail', '4c705222'), ('c4_orders_y', '7caccc19'), ('c4_touchbank', '52273b4d'),
          ('c4_ceiling', '55eb6291'), ('c4_c1ceiling', '06b87070'), ('c4_probes', 'a2dbd6ce'), ('c4_probes2', '6157b677'),
-         ('c4_reprobe', '7a4f2609'), ('face_tool', '98c8e227'), ('face_fix', 'a4874724'), ('handoff', '5cff3785'))
+         ('c4_reprobe', '7a4f2609'), ('face_tool', '98c8e227'), ('face_fix', 'a4874724'), ('handoff', '5cff3785'),
+         ('handoff_chain', '81777f02'))
 # ### b773, Component 4 (the Edit tool, 2026-11-30, at the touch read: the entry's dry sent at 22:03:29Z naming da56360b, step 40, last): steps
 # ### 41 to 44 appended from their subjects in the step bank and, for steps 42 and 43, their file lists (21:58:32Z) (data/b773_touch.txt (14));
 # ### steps 45 and 46 given as made (22:21Z), later commits given to CHAIN as made
