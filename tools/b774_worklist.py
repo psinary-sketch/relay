@@ -968,7 +968,18 @@ GENS_WITH_BANK_B764 = (('the repairs` planted controls', 'tools/b770_repair_cont
 # ### their order, read by git log --reverse 3d281c59..HEAD (scratch chainrows773.py, 18:34:07Z: 28 commits, steps 5 to 40 of
 # ### data/b773_steps.json, the papers' eight steps apart, each the child of the one before); later commits appended as made; b772's
 # ### stands in git at tools/b772_worklist.py
-CHAIN = ()   # ### b774: the act's relay commits after step zero's banks, in their order, appended as made; b773's stands in git at tools/b773_worklist.py
+# ### b774, Component 4 (the Edit tool, 2026-12-01): the act's relay commits after step zero's banks (baf3e34e, step 5), every one, in their
+# ### order, read by git log --reverse baf3e34e..HEAD (19:25:23Z: 38 commits, the step-rows commits among them, each writing no row of its
+# ### own, the kernels' and the papers' steps apart); read by the act module's arms by time and by ancestry (_chain, _anc_pairs), no arm
+# ### reading a parent; later commits appended as made; b773's stands in git at tools/b773_worklist.py
+CHAIN = (('sz_set', '5657afbd'), ('corr', 'bd296e1b'), ('route_ctl', '3ac187be'), ('rec_foot', 'a78cf1cf'), ('route', '108f6dbe'),
+         ('route_bank', '6a63d18e'), ('disp_tool', '88b24836'), ('disp_ctl', '2208a329'), ('rows_c1a', '4073c184'), ('r61', '39846167'),
+         ('rows_c1b', '5c8939ec'), ('c2_targets', 'dbd41ee4'), ('rows_c2a', '6a1f940f'), ('rows_c2b', '5314dcf4'), ('sf_wlist', '76ea783d'),
+         ('c2_read', '471a4452'), ('rows_c2c', '475ccd57'), ('rows_c3a', '2c4cddda'), ('rows_c3b', 'c0bc25f9'), ('disp_lib', '932c2cf0'),
+         ('rows_c3c', 'a425f646'), ('disp_rowsent', '9bc87894'), ('lv_wlist', '6dca31f0'), ('rows_c3d', 'a52abebf'), ('sk_prints', '0641d63b'),
+         ('rows_c3e', 'e990a57d'), ('lv_tag', '527939fb'), ('rows_c3f', '27bd9123'), ('lv_prints', 'a9cd8ddc'), ('rows_c3g', '3dc1ab5a'),
+         ('rows_c3h', '521f1ac0'), ('ef_tag', '526a5b02'), ('rows_c3i', '4ba492f6'), ('ledger_tool', '5aaf7033'), ('rows_c4a', '60b560a1'),
+         ('ledger_tool2', 'db915f28'), ('ledgers', 'cce6bc6a'), ('rows_c4b', '298ebcc9'))
 # ### b773, Component 4 (the Edit tool, 2026-11-30, at the touch read: the entry's dry sent at 22:03:29Z naming da56360b, step 40, last): steps
 # ### 41 to 44 appended from their subjects in the step bank and, for steps 42 and 43, their file lists (21:58:32Z) (data/b773_touch.txt (14));
 # ### steps 45 and 46 given as made (22:21Z), later commits given to CHAIN as made
@@ -994,7 +1005,7 @@ CHAIN_B759 = ()   # ### b759's sixty-odd keys stand in git at tools/b759_worklis
 # ### that cut it and before its relay banks (steps 25 and 63); the entry and the trail at the close appended as made
 # ### b768: the corrigendum for b767 (FINDINGS, step 6); the lines of (7), [R2] and [A3], and the outcome's text in OPEN_TRAILS, each after
 # ### the tool's commit that cut it and before its relay banks; the entry and the trail at the close appended as made
-PP_CHAIN = ()   # ### b774: the act's PLACE-papers commits in their order, appended as made
+PP_CHAIN = (('ledgerspp', 'd77d1bf3'),)   # ### b774: the act's PLACE-papers commits in their order, appended as made (step 41, 19:21:51Z: the ledger lines of N4, OPEN_TRAILS :19916-:20089, by tools/b774_ledgers.py)
 PP_CHAIN_B770 = (('c1pp', '11fe9707'), ('c2pp', 'f945cbd9'), ('c2ipp', 'c599930d'), ('c2spp', 'a0ac08c9'), ('c3pp', 'c0146cf4'), ('c4pp', '423a6b78'))   # ### b770: the act's PLACE-papers commits in their order, appended as made (step 12, the corrigendum at FINDINGS :16329; step 29, [A5] at OPEN_TRAILS :19595; step 38, [I1] at :19597; step 44, [S5] at :19599; step 55, [Z1] to [L1] at :19603-:19609 under their head at :19601; step 58, [C11] at :19611)
 PP_CHAIN_B769 = (('c1pp', 'b382b95e'), ('c2pp', '5cfb9577'), ('c2pp_map', '9aab5f65'), ('c2pp_ot', 'd4808187'), ('c2pp_arc', '4570c462'), ('c2pp_c2b', '41170e41'), ('c3pp', '5111e451'), ('c4pp', '3deb3dca'))   # ### b769: the act's PLACE-papers commits in their order, appended as made (steps 6, 15, 18, 25, 29, 32, 35 and 42: the corrigendum, the registry's block, the map's merge, [X4] and [M5] in OPEN_TRAILS, the cluster's source record, [B1] and [A4] with [C9], the four entries of ERRATA with [F2]-[F5] and [R3], [V1]), b768's keys
 PP_CHAIN_B768 = (('c1pp', '9c43f4bb'), ('c2pp', 'eea70a2d'), ('c5pp', '45f187d1'))   # ### b768: the act's PLACE-papers commits in their order, appended as made (steps 6, 22 and 66)
@@ -1017,7 +1028,9 @@ _KEYS = tuple(k_ for k_, _h in CHAIN)
 # ### b773, Component 4 (the Edit tool, 2026-11-30): each papers key placed before the relay commit that follows it in time, each group's
 # ### papers commit before that group's relay side (scratch chainrows773.py, 18:34:07Z: 13:11:57Z, 13:25:06Z, 13:49:53Z, 14:14:36Z,
 # ### 14:26:31Z, 16:16:28Z, 16:32:23Z and 17:50:14Z, each before its group's relay commit and after its tool's last)
-_PP_BEFORE = {}   # ### b774: each PLACE-papers write's key beside the chain key before it, set as made
+# ### b774, Component 4 (the Edit tool, 2026-12-01): the papers' one commit placed before the relay commit that follows it in time, its
+# ### tool's second form (db915f28, 19:20:36Z) before it and its relay banks (cce6bc6a, 19:24:00Z) after it (step rows 40 to 42)
+_PP_BEFORE = {'ledgers': 'ledgerspp'}
 TIME_ORDER = ('actcur', 'stepzero') + tuple(x_ for k_ in _KEYS for x_ in ((_PP_BEFORE[k_], k_) if k_ in _PP_BEFORE else (k_,)))
 # ### b766, Component 5 (the Edit tool, before any run): each key's words, from its commit's subject and files (scratch steps766r.py,
 # ### 18:38:32Z); later keys given words as made. b765's kept below under its own name, read by nothing
@@ -1035,7 +1048,49 @@ TIME_ORDER = ('actcur', 'stepzero') + tuple(x_ for k_ in _KEYS for x_ in ((_PP_B
 # ### b773, Component 4 (the Edit tool, 2026-11-30): each key's words from its commit's subject (git log 3d281c59..HEAD, scratch
 # ### chainrows773.py, 18:34:07Z), no semicolon and no apostrophe in them, the papers' eight keys from their groups' banks; later keys given
 # ### words as made; b772's kept below as CHAIN_WORDS_B772 (the carry having left them under b773's name), read by nothing
+# ### b774, Component 4 (the Edit tool, 2026-12-01): each key's words from its commit's subject (git log --reverse baf3e34e..HEAD,
+# ### 19:25:23Z), no semicolon, no apostrophe and no backtick in them, the papers' key from its tool's bank; later keys given words as made;
+# ### b773's kept below as CHAIN_WORDS_B773 (the carry having left them under b774's name), read by nothing
 CHAIN_WORDS.update({'sz_set': 'the worklist given STEPZERO_BANKS and STEPZERO_SCAN at the step-zero commit, before Component 1',
+                    'corr': 'b773 at its weight and the corrigendum by (R384)(1), one line each for (a) to (n), b773 rows (161) to (176) and its defects z, a prime and b prime carried whole, the corrigenda row (94) and events rows (23) and (24)',
+                    'route_ctl': 'the planted control of the kernel route committed before its first run, events row (25) and defect (g)',
+                    'rec_foot': 'the record section reading the price table foot in the form of this act, committed before the standing dry ran it',
+                    'route': 'the kernel route at v1.40.1, the one-call tool opened to the three kernels, the standing dry beside it',
+                    'route_bank': 'the kernel route control banked as wanted, the kernel bases bank by hand at each local main, events row (26)',
+                    'disp_tool': 'the dispatch tool for the three kernels committed before its first run, with the repairs row for the kernel route',
+                    'disp_ctl': 'the dispatch tool controls banked, 18 of 18 as wanted, before its first dispatch, events rows (27) and (28)',
+                    'rows_c1a': 'the step rows of the seven relay commits of Component 1 before it',
+                    'r61': 'the dispatch rows of row 6 and row 1 with their targets and push captures, row 1 read KERNEL at exit 0',
+                    'rows_c1b': 'the step rows of row 1, the derivative engine, row 4 and the dispatch rows',
+                    'c2_targets': 'events row (29), the targets of SIDE-explicit-formula at 4bb1d515 and the push capture of SIDE-kernel main',
+                    'rows_c2a': 'the step rows of rows 2, 3 and 5 with the ceiling witness, the docstring of (5)(d) and the targets commit',
+                    'rows_c2b': 'the step row of the repairs of run 46691730973 at SIDE-explicit-formula f1bb361f',
+                    'sf_wlist': 'the write list given the statement file of SIDE-kernel by (L)(m), events row (30), the middle cut bank begun with rows 6 and 1',
+                    'c2_read': 'rows 4, 2, 3 and 5 and the ceiling witness read at run 46696087455, 99 statements graded at their text before their axioms, events row (31)',
+                    'rows_c2c': 'the step rows of the write list commit and the middle cut reading',
+                    'rows_c3a': 'the step rows of the route lines of (L)(c) and the prints workflow of SIDE-kernel, read as a regular commit by defect (h)',
+                    'rows_c3b': 'the step row of the step-rows commit that carried a push capture, by defect (h)',
+                    'disp_lib': 'the dispatch tool reading the libraries of the kernel lakefile, committed before it ran, the statement file read at run 46700088466 KERNEL',
+                    'rows_c3c': 'the step row of the dispatch tool library repair',
+                    'disp_rowsent': 'the dispatch tool rowing a library target and writing the row of a dispatch sent before its row, dispatch 6 at SIDE-kernel 4705c562, by defect (i)',
+                    'lv_wlist': 'the write list given the six files of the port of v0.14.0 by (6), carried onto main as the three-way merge gives each, events row (32), by defect (j)',
+                    'rows_c3d': 'the step rows of the two relay commits before it and the three commits of SIDE-lv-conservation',
+                    'sk_prints': 'the prints of SIDE-kernel at main 4705c562 read KERNEL, the two cited prints read again, (5)(e) graded before its run, events rows (33) and (34) and defects (h) to (k)',
+                    'rows_c3e': 'the step rows of the root files commit of SIDE-lv-conservation and the prints of SIDE-kernel',
+                    'lv_tag': 'the tag of SIDE-lv-conservation by (6), each of the fifteen files read as building at v4.34.0-rc1, the tag v0.15.0 owed at the close',
+                    'rows_c3f': 'the step row of the tag reading of SIDE-lv-conservation',
+                    'lv_prints': 'the prints of SIDE-lv-conservation at main 803b29d6 read KERNEL, 46 names, the library read by (7) with none found, events row (35)',
+                    'rows_c3g': 'the step row of the prints of SIDE-lv-conservation',
+                    'rows_c3h': 'the step row of the README line of phase-1.5 in SIDE-kernel',
+                    'ef_tag': 'events row (36), the README line of phase-1.5 pushed and the tag v0.47 of SIDE-explicit-formula cut at f1bb361f by (L)(j), defect (l)',
+                    'rows_c3i': 'the step row of events row (36) and the tag push capture',
+                    'ledger_tool': 'the ledger tool for N4 committed before its first run, the record port of five records, events rows (40) and (41), defects (m) to (o), misses (14) to (16) and the tag captures of v1.9 and v0.15.0',
+                    'rows_c4a': 'the step row of the ledger tool commit',
+                    'ledger_tool2': 'the ledger tool second form committed before its second run, the digest of the entries read from the root bank of b773 by defect (p), events rows (42) and (43)',
+                    'ledgerspp': 'the ledger lines of this act in the papers, 86 lines and a head at the end of OPEN_TRAILS, the order of (1)(a) entered and three orders closed',
+                    'ledgers': 'the ledger lines banked by line and sha256 after the papers commit, the roster bank read at that HEAD with 240 orders and 73 open, events row (44)',
+                    'rows_c4b': 'the step rows of the second ledger tool, the papers commit and the ledger banks'})
+CHAIN_WORDS_B773 = ({'sz_set': 'the worklist given STEPZERO_BANKS and STEPZERO_SCAN at the step-zero commit, before Component 1',
                     'corr': 'b773 at its weight and the corrigendum by (R384)(1), one line each for (a) to (e), the ten rows b773 printed after its append carried whole, the corrigenda row (93) and events rows (19) to (21)',
                     'g1_tool': 'the errata tool for [G1] committed before its run, its rows the lines each text names, its controls planted',
                     'g1_ctl': 'the errata tool with its once-entered control reading each whole text, committed before its next run',
