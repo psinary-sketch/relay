@@ -821,3 +821,40 @@ COMPONENT 4:
      EMPTY BY (R383)(11), by the Edit tool (23:09Z), so that G-RUNNER-READ and G-RUNNER-GATE run at the next probe of standing-a2; CHAIN
      given step 50 (06b87070) as made. The two findings of the standing-a2 probe entered as defects (r) and (s), and the seat's mistyped
      scratch path of 22:34:42Z as defect (q). Committed with this row before the next part is probed (N2).
+
+    (109) THE TOOL'S [CLOSE ; REPEAT b772 events (71)]: THE PROBES OF standing-c, standing-b1, standing-b2a TO standing-b2d AND
+     standing-b3, BEFORE THE FACE. Each by `tools/standing/fold.py checks --part <part>` in the mode mid, captured by scratch cap767.py and
+     counted clean, its bank untracked, one at a time and each after its predecessor's bank, negative-control failures 0 in each.
+     standing-c (run at 23:13:51Z, 584 s): ARMS 5 ; LIVE PASSING 5 ; the run's state stored in [S3]'s cache at 23:15:16Z, 225 keys, each
+     later part reading it from there (data/b773_probe_standing-c.txt). standing-b1 (23:26:21Z, 400 s): ARMS 1 ; LIVE PASSING 1.
+     standing-b2a (23:34:02Z, 495 s), standing-b2b (23:43:06Z, 491 s), standing-b2c (23:52:17Z, 565 s) and standing-b2d (2026-12-01T00:02:42Z,
+     511 s): ARMS 0 each, their verdicts banked for standing-b3 in data/b773_chain_half_a1_probe.json to data/b773_chain_half_a4_probe.json.
+     standing-b3 (00:12:08Z, 446 s): ARMS 1 ; LIVE FAILING 1, G-ACTROOT-VERIFY: the act-root chain's part B reads b659 to b769, b771 and
+     b772 AGREE and holds no row for b770, which closed no root; the boundary equal True; the first half 35 acts AGREE at HEAD a2dbd6ce
+     (data/b773_probe_standing-b3.txt :15, :16, :18, :28); G-NOTHING-RAN-AHEAD's reading the face's section (0) ABSENT (:21); PLACE-papers'
+     changed files on main 6 against the allowed 7, beyond NONE (:23).
+
+    (110) THE HOST'S [CLOSE ; REPEAT b773 events (106)]: TWO PROBES MOVED TO THE BACKGROUND AT THE HOST'S LIMIT. The probe of standing-c
+     (its flag read 23:13:20Z) and that of standing-b2c (23:51:38Z), each sent in the foreground with the 600 s limit, the memory wait
+     before the capture in the same call; at that limit the host moved each call to the background, and its capture ran on to its end,
+     exit 0, 642 s and 595 s by the capture's own clock, its bank written. Neither killed nor sent again, and no second part sent while
+     either ran. A suite part in the background is the host's move and not the seat's (the seat file's rule; b772 events (69), (71)).
+
+    (111) THE HOST'S [CLOSE ; REPEAT b773 events (107)]: TWO SUMMARIES AFTER THE PROBES. Boundaries at transcript :43728 (23:23:21Z) and
+     :44222 (2026-12-01T00:22:57Z), each read by the chain read's boundary rule; after each, before any write, the chain read, the banks
+     counted by the screens, the three parts (the texts but their two flagged lines) and the act's banks read whole, the ten lines with a
+     tool call after them in the same message, the short form and the card's ritual. After the first: the short form at :43960 and the
+     ritual CLEAR at 23:24:43Z. After the second: the chain read at 00:23:09Z (ROWS 44263, LOST 0, BOUNDARIES 63), the banks counted at
+     00:23:21Z, the short form at :44418 (00:24:29Z, three lines, FOUND) and the ritual CLEAR at 00:24:32Z.
+
+    (112) THE TOOL'S [CLOSE ; REPEAT b772 events (72)]: THE PRE-LOCK PRINT. `tools/standing/prelock.py print b773` at 00:20Z, after the ten
+     probes, its print captured to a scratch file: ARMS READ 116 ; FAILING HERE 40 ; FAILING AT b772'S PRE-RUN 28 ; BANKS ABSENT NONE ;
+     NEWLY FAILING 13: G-ACT-CURRENT, G-ARMS-DECLARED-EQ-RUN, G-CLOSING-DRY-STEP, G-DELETE-FREE, G-DELETES-ONE-BRANCH, G-DRY-STEP-CLEAN,
+     G-GUARD-HELD, G-LOCKGATE-EIGHT, G-NOTHING-RAN-AHEAD, G-ROOTDRY-READY, G-RULE-SCORES-BEFORE-SEAL, G-SEAL-VERIFIES and
+     G-WRITELIST-MIRROR-STATE. Of these, G-ACT-CURRENT (defect (a)) and G-DELETE-FREE (defect (r)) read real state and are declared on the
+     face; G-DELETES-ONE-BRANCH reads the command bank `record commands` writes, absent when the act part was probed; the other ten each
+     read an object not yet written when the probes ran, as b772's eleven read (data/b772_registration_2026-11-29.txt :86).
+
+    (113) THE SEAT'S [CLOSE ; REPEAT b773 events (108)]: THE PROBES' ROWS ENTERED AND STEP 51 GIVEN TO CHAIN. The worklist's CHAIN given
+     step 51 (a2dbd6ce) as made, with its words, by the Edit tool; this bank's rows (109) to (113); committed together before the face
+     tool is written (N2).
