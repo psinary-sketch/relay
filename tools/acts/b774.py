@@ -1889,8 +1889,11 @@ _K5_DEL = 'no kernel branch removed by this act; %s kept at %s, %s at %s, %s at 
     if not isinstance(prj_, dict) or not prj_.get('rows'):
         sys.exit('### data/%s_price.json DOES NOT CARRY ITS ROWS -- NOTHING COMPOSED' % ACT)
     prow_ = dict((r_['key'], r_) for r_ in list(prj_['rows']) + list(prj_.get('beside') or []))
-    prf_ = _bfig('%s_price.txt' % ACT, r'\*\*THE PRICE TABLE: STEP ZERO ([\d.]+) h ; THE LOWER SUM ([\d.]+) h AGAINST THE CEILING (\d+) h, WITHIN, NOTHING DROPPED ; '
-                 r'THE UPPER SUM ([\d.]+) h ; DISPATCHES (\d+) ; NO LEAN ; THE LAST GROUP TAKEN BEGUN BY (\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ) ; NO QUESTION PUT',
+    # ### b774, Component 1 (the Edit tool, 2026-12-01T15:07Z, the standing dry of v1.40.1 reading NOT CLEAN on b773's form): the price
+    # ### table's foot read in b774's own form (data/b774_price.txt :54), the six figures in b773's order, the dispatches at their lower count
+    prf_ = _bfig('%s_price.txt' % ACT, r'\*\*THE PRICE TABLE: STEP ZERO ([\d.]+) h ; THE LOWER SUM ([\d.]+) h AGAINST THE CEILING (\d+) h, WITHIN BY [\d.]+ h ; '
+                 r'THE UPPER SUM ([\d.]+) h ; DISPATCHES (\d+)-\d+, THE CAP \d+ ; THE LEAN [\d,]+ LINES DRAFTED BESIDE ROW 1 ; \(10\)\(d\) AS AMENDED MADE '
+                 r'WITHIN 2 HOURS ; THE LAST ROW BEGUN BY (\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ) ; NO QUESTION PUT',
                  'the price table`s foot')
     ce_ = _bfig('%s_ceiling.txt' % ACT, r'\*\*THE CEILING READ BEFORE THE LOCK \(\(R384\)\(3\), read-only, (\d\d:\d\d:\d\dZ)\): SPENT ([\d.]+) h FROM THE OPENING ROW ; '
                 r'THE LAST GROUP TAKEN, \[(G\d)\], BEGUN AT (\d\d:\d\d:\d\dZ), ([\d.]+) h FROM THE OPENING ROW ; LEFT (-?[\d.]+) h OF (\d+) h ; IDLE ([\d.]+) h ; '
