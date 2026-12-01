@@ -275,9 +275,63 @@ def cmd_dispatch(k, sha, n, item, *rest):
         if not rid:
             sys.exit('### DISPATCHED, NO RUN ID READ BACK in 40 s -- no row written; read `gh run list` by hand and row it before any other dispatch')
         rows.append(DR.row('dispatch', read, kernel=KEYS[k], item=item, n=int(n), workflow=WORKFLOW, at_ref=branch, restore=restore, sha=full,
-                           target=target, run=int(rid), at=at0, licence=lic, disk_mb=dk, tree=tree, branch_tip=full))
+                           target=target, run=int(rid), at=at0, licence=lic, disk_mb=dk, branch_tip=full,
+                           **_tree_or_libs(tj['modules'], lean_libs(repo, full), tree)))
     DR.write(ROWS, rows)
     print(dict((x, rows[-1].get(x)) for x in ('kind', 'kernel', 'item', 'n', 'restore', 'at_ref', 'sha', 'run', 'free_mb', 'at')))
+
+
+LIBS_READ = 'the modules against the tree at the commit and the libraries against its lakefile.lean, by tools/b774_controls.py before the send'
+
+
+def _tree_or_libs(names, libs, tree):
+    """the row's fields for its targets' check: the tree, which the row writer reads each name against ((R353)(3)(v)), where every name is a
+    module; where a name is one of the lakefile's libraries (SIDE-kernel's Kernel Bridge MetaKernel, (P)(b)), the libraries and the line saying
+    the act tool read both before the send, the writer's module check having no file to find for a library with no root file."""
+    if any(x in libs for x in names):
+        return dict(libraries=libs, targets_read=LIBS_READ)
+    return dict(tree=tree)
+
+
+def cmd_rowsent(k, sha, n, item, run, *rest):
+    """b774: the row of a dispatch sent whose row the writer refused after the send (dispatch 6, run 46701732874, sent 17:18:51Z, its library
+    target refused by the writer's module check); written once, the run read back at the commit and as a dispatch, before any other dispatch."""
+    rest = list(rest)
+    branch, tjp, restore, at0 = _opt(rest, '--at'), _opt(rest, '--targets-json'), _opt(rest, '--restore'), _opt(rest, '--sent-at')
+    if not branch or not tjp or not at0:
+        sys.exit('### usage: rowsent <EF|SK|LV> <sha> <n> <item> <run> --at <branch> --targets-json <file> --sent-at <time> [--restore on|off]')
+    repo = kpath(k)
+    full = git(repo, 'rev-parse', sha).strip()
+    tj = _tj(tjp)
+    if tj.get('kernel') != KEYS[k] or tj.get('rev') != full or not tj.get('modules'):
+        sys.exit('### NOT ROWED: the targets file %r does not read %s at %s' % (tjp, KEYS[k], full[:8]))
+    if item not in ITEMS or ITEMS[item][0] != k:
+        sys.exit('### NOT ROWED: %r is no item of %s' % (item, KEYS[k]))
+    rows = _rows()
+    disp = [r for r in rows if r.get('kind') == 'dispatch']
+    if any(str(r.get('run')) == str(run) for r in rows):
+        sys.exit('### NOT ROWED: run %s rowed already' % run)
+    if int(n) != 1 + len(disp):
+        sys.exit('### NOT ROWED: dispatch %s is not the next in the series (%d rowed)' % (n, len(disp)))
+    v, slug, owner = _view(k, run)
+    print('  run %s read back: headSha %s ; event %s ; branch %s ; created %s' % (run, str(v.get('headSha'))[:8], v.get('event'),
+                                                                                 v.get('headBranch'), v.get('createdAt')))
+    if v.get('headSha') != full or v.get('event') != 'workflow_dispatch' or v.get('headBranch') != branch:
+        sys.exit('### NOT ROWED: the run is not the dispatch of %s at %s on %s' % (KEYS[k], full[:8], branch))
+    libs = lean_libs(repo, full)
+    nt = DR.targets_refused(' '.join(_not_libs(tj['modules'], libs)), B.module_files(repo, full))
+    if nt:
+        sys.exit('### NOT ROWED: targets not modules of the tree at %s: %s' % (full[:8], nt))
+    read, dk = DR.free(), B.disk()
+    try:
+        lic = DR.licence(ITEMS[item][1], ITEMS[item][2], by=at0)
+    except DR.Refused as e:
+        sys.exit(str(e))
+    rows.append(DR.row('dispatch', read, kernel=KEYS[k], item=item, n=int(n), workflow=WORKFLOW, at_ref=branch, restore=restore, sha=full,
+                       target=' '.join(tj['modules']), run=int(run), at=at0, licence=lic, disk_mb=dk, branch_tip=full,
+                       rowed_after_send=_now(), **_tree_or_libs(tj['modules'], libs, B.module_files(repo, full))))
+    DR.write(ROWS, rows)
+    print(dict((x, rows[-1].get(x)) for x in ('kind', 'kernel', 'item', 'n', 'at_ref', 'sha', 'run', 'at', 'rowed_after_send', 'libraries')))
 
 
 # ================================================================================ the reads
@@ -494,6 +548,8 @@ def main(argv):
         cmd_targets(*a)
     elif c == 'dispatch' and len(a) >= 4:
         cmd_dispatch(*a)
+    elif c == 'rowsent' and len(a) >= 5:
+        cmd_rowsent(*a)
     elif c in ('status', 'download', 'errors', 'axioms') and len(a) == 2:
         dict(status=cmd_status, download=cmd_download, errors=cmd_errors, axioms=cmd_axioms)[c](*a)
     elif c == 'read' and len(a) == 3:
