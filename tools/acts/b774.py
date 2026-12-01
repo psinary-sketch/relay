@@ -174,16 +174,38 @@ def c1(*a, **k):
 # ### b771, Component 4 (the Edit tool, 2026-11-28; `carry.py ruled b771 b770` R2 at step zero, data/b771_events.txt (4)): (R381)(8) --
 # ### "Nothing is built, no dispatch is sent" -- and N1 ("no dispatch is sent"); b769's no-dispatch form (tools/acts/b769.py :370-:380),
 # ### where b770's cap of 40 stood under b771's name (its kinds' lookup would raise on the worklist's empty MAX_DISPATCHES_KINDS)
+# ### b774, Component 4 (the Edit tool, 2026-12-01, before the lock): (R384)(3) and (8) send dispatches in three kernels within the
+# ### price table's cap of 32, with no kind ((R384)(3), MAX_DISPATCHES_KINDS left empty); b770's form (tools/acts/b770.py :363-:389,
+# ### read 22:39Z) with the act's three kernels, its cap and no kind, where b771's no-dispatch form stood under b774's name (it read
+# ### False over the act's nine dispatch rows: scratch disprows774.py, 22:42:01Z, 18 rows, nine dispatch and nine read)
 #⟪OVERRIDE checks MARK aed8852d751b 16⟫
 def runner_ok(S):
-    """N1, b771 ((R381)(8): "Nothing is built, no dispatch is sent, main is moved by nothing and no tag is cut in SIDE-explicit-formula at
-    this act"; N1: "no dispatch is sent"): the dispatch bank holds no row of the kinds dispatch, dispatch_refused or read, of any kernel;
-    the worklist names no run id (EF_RUNS and M24_RUNS empty), no kind (MAX_DISPATCHES_KINDS empty) and the caps MAX_DISPATCHES and
-    MAX_DISPATCHES_M24 at 0."""
+    """N1, b774 ((R384)(3), (8), N1; b770's form, the cap (R384)(3)'s 32 from the price table across three kernels, no kind): every
+    dispatch of the act a row of the dispatch bank, its kernel one of the three the act writes, its free memory read before the send at
+    or above the hold; the run ids the worklist's, EF_RUNS in SIDE-explicit-formula, SK_RUNS in SIDE-kernel and LV_RUNS in
+    SIDE-lv-conservation, each in the order dispatched, together within MAX_DISPATCHES (32), none in SIDE-dirichlet-mod-24 (M24_RUNS
+    empty, its cap 0), no kind (MAX_DISPATCHES_KINDS empty); a dispatch row present exactly when the worklist names a run; each read once
+    after it by that id, the read's free memory at or above the hold; the plant a dispatch row with no kernel and no read refused."""
     rows = S['drows'] or []
-    ds = [r for r in rows if r.get('kind') in ('dispatch', 'dispatch_refused', 'read')]
-    return not ds and tuple(K.EF_RUNS) == () and tuple(K.M24_RUNS) == () and not K.MAX_DISPATCHES_KINDS \
-        and K.MAX_DISPATCHES == 0 and K.MAX_DISPATCHES_M24 == 0
+    ds = [r for r in rows if r.get('kind') == 'dispatch']
+    rs = [r for r in rows if r.get('kind') == 'read']
+    by_ = lambda k_: [int(r.get('run')) for r in ds if r.get('kernel') == k_]
+    runs_ = (('SIDE-explicit-formula', K.EF_RUNS), ('SIDE-kernel', K.SK_RUNS), ('SIDE-lv-conservation', K.LV_RUNS), ('SIDE-dirichlet-mod-24', K.M24_RUNS))
+    return bool(ds) == bool(K.EF_RUNS or K.SK_RUNS or K.LV_RUNS) and all(by_(k_) == [int(x_) for x_ in r_] for k_, r_ in runs_) \
+        and len(ds) == sum(len(r_) for _k, r_ in runs_) <= K.MAX_DISPATCHES == 32 and len(K.M24_RUNS) <= K.MAX_DISPATCHES_M24 == 0 \
+        and not K.MAX_DISPATCHES_KINDS \
+        and all(str(r.get('free_mb', '')).isdigit() and int(r.get('free_mb')) >= KS.HOLD for r in ds + rs) \
+        and all(sum(1 for x in rs if str(x.get('run')) == str(d.get('run'))) == 1
+                and rows.index(d) < next((i for i, x in enumerate(rows) if x.get('kind') == 'read' and str(x.get('run')) == str(d.get('run'))), -1) for d in ds)
+#⟪END⟫
+# ### b774, Component 4 (the Edit tool, 2026-12-01, before the lock): the template's order loop reads the wave 1 kernels' push, dispatch and
+# ### read rows, none at this act, so it read False over the act's rows; b770's override (tools/acts/b770.py :390-:395), each dispatch read
+# ### once after it by its run id; the MARK 066da78426c2 read at checks.tpl :1248-:1251 by scratch mark774.py (22:43:27Z, found once)
+#⟪OVERRIDE checks MARK 066da78426c2 4⟫
+    for d_ in [r for r in rows if r.get('kind') == 'dispatch']:
+        i_ = rows.index(d_)
+        rd_ = [j for j, r in enumerate(rows) if r.get('kind') == 'read' and str(r.get('run')) == str(d_.get('run'))]
+        order = order and len(rd_) == 1 and i_ < rd_[0]   # ### b774: each dispatch read once after it by its run id (nine this act)
 #⟪END⟫
 # ### b755, Component 6 (the Edit tool): b754's override of the hook's blob (read at its v1.11.0 commit) retired -- v1.34.6 (relay
 # ### eac02515) left tools/standing/hook.py unedited, so the template's line (its blob at the act's base 28255aea the working tree's) reads b755
@@ -370,7 +392,7 @@ def runner_ok(S):
         and ('BRANCH DELETES OF ONE BRANCH, NO GLOB, NO VARIABLE AND NOTHING CHAINED AFTER %d OF %d' % (len(shapes), len(shapes))) in S['cmdt']
 #⟪END⟫
 #⟪OVERRIDE checks MARK 23e17a97edcc 1⟫
-    ('G-DELETES-ONE-BRANCH', '(⟪RUL⟫)(11), N5: no branch delete in the command capture, by the tool`s delete route, its rdelete route or plain git, the worklist`s DELETE and KERNEL_DELETES empty ([K35]`s forward route in force, so the act`s own pre-root branch is moved and not deleted); b773`s push-b773-preroot standing in the relay and PLACE-papers; port-b707 undeleted at its tip; push-b770-proof, push-b768-proof, push-b767-proof and push-b766-proof kept; the command bank`s count 0 of 0; the plant a delete through the tool`s route refused',   # ### b771, Component 4 (the Edit tool): b771's no-delete form, where b770's five deletes stood under b771's name
+    ('G-DELETES-ONE-BRANCH', '(⟪RUL⟫)(13), (L)(j), N5: no branch delete in the command capture, by the tool`s delete route, its rdelete route or plain git, the worklist`s DELETE and KERNEL_DELETES empty ([K35]`s forward route in force, so the act`s own pre-root branch is moved and not deleted); b773`s push-b773-preroot standing in the relay and PLACE-papers; port-b707 undeleted at its tip; push-b770-proof, derivative-engine and phase-1.5 kept, push-b774-tag of SIDE-lv-conservation local and not removed; the command bank`s count 0 of 0; the plant a delete through the tool`s route refused',   # ### b771, Component 4 (the Edit tool): b771's no-delete form, where b770's five deletes stood under b771's name; b774, Component 4 (the Edit tool, 2026-12-01): (R384)'s clauses and b774's kept branches, where b773's stood
 #⟪END⟫
 #⟪OVERRIDE checks MARK 820be1a09ba5 1⟫
      lambda S: deletes_one_ok(S), lambda S: put(S, 'cmds', S['cmds'] + [dict(n=0, tool='Bash', ts='', src='planted', cmd='python -X utf8 -u tools/standing/commit.py relay delete push-b773-preroot')])),   # ### b771: a delete planted through the tool's route (the template's plant marks a kept clause, which a no-delete act's arm does not read)
@@ -439,9 +461,26 @@ def runner_ok(S):
 # ### Component 6 (the Edit tool, defect (n)): the plan's pass read where it stands, b752's [P1] (relay data/b752_attribution_plan.txt; data/
 # ### b752_closing.txt :182), where the carries shifted its act name to b753 (b754's closing :2407) and here to b754, a bank absent from the tree
 #⟪OVERRIDE closing MARK 92495058e2fb 2⟫
-    '    (b) The open orders: the trail`s open-orders line written from tools/standing/orders.py`s output, none carried by hand ; (R384) enters, closes, retires, carries and serves the orders as entries (k), (l), (y), (aa), (ac), (ad), (ae), (af), (an) and (av) word them, by [G3] and [G8] (relay data/b774_orders_g3.txt, data/b774_lines_g8.txt) ;',   # ### b773, Component 4 (the Edit tool, 2026-11-30): (R383)'s orders, where b772's "enters, retires and closes no order" stood under b773's name
+    '    (b) The open orders: the trail`s open-orders line written from tools/standing/orders.py`s output, none carried by hand ; (R384) enters W-ORD-ANNEX-D-SINGLE-ZERO by (1)(a) and closes W-ORD-ROUTE-DE-EQUIV, W-ORD-CEILING-WITNESS-COMPILED-MEMBERS and W-ORD-T3-GENERAL-STATEMENT, the last as a named premise, by the ledger lines of N4 (relay data/b774_ledgers.txt) ;',   # ### b773, Component 4 (the Edit tool, 2026-11-30): (R383)'s orders, where b772's "enters, retires and closes no order" stood under b773's name; b774, Component 4 (the Edit tool, 2026-12-01): (R384)'s, where b773's groups stood under b774's name
 
-    '        the roster 229, OPEN 69 before the groups, 230, OPEN 70 after [G2] (one entered by [A6]`s words, relay data/b774_misses.txt (11)), 239, OPEN 75 after [G3], moved by none of [G4] to [G9] ; one order of entry (k) left out NOT AS NAMED and passing to the act after (relay data/b774_misses.txt (12)) ; none entered or retired by the seat beyond the entries` words.',
+    '        the roster 239, OPEN 75 before the ledger lines and 240, OPEN 73 after them (relay data/b774_ledgers.txt, its foot; data/b774_orders.txt) ; W-ORD-KEIPER-FACE and W-ORD-DETECTION-DUAL standing at their prices ; none entered or retired by the seat beyond the ruling`s words.',
+#⟪END⟫
+# ### b774, Component 4 (the Edit tool, 2026-12-01): the template's mirror line (closing.tpl :520, MARK 01c8cf4c8293 by scratch mark774.py,
+# ### its control reading 92495058e2fb at :404-:405 as this module's override above keys it) says the mirror is built after the root and
+# ### the last push; at this act the author's word of 2026-12-01 moves the mirror to the deposit act, and the closing says so in one line
+# ### ((2) of data/b774_amendments.json row 1), read from the amendment row; the template's line stands where the row does not move it
+#⟪OVERRIDE closing MARK 01c8cf4c8293 1⟫
+    _am_ = __import__('standing.legacy', fromlist=['moves']).moves('b774', D)   # ### the moves as tools/standing/legacy.py reads them for the seal and the close order
+    L += [('### THE MIRROR ((R384) as the author`s word of 2026-12-01 amends it, (2); relay data/b774_amendments.json row %s): MOVED TO THE DEPOSIT ACT -- this act deposits nothing, and the standing rule to mirror after the last push takes this exception; the mirror, the Project set, the pass in the previous act`s mode and the post-push suite move to the deposit act, one read of each remote`s head after the pushes standing in the post-push suite`s place (relay data/b774_remote_heads.txt); no mirror built by this act' % _am_['row']
+           if 'mirror' in _am_['moves'] else
+           '### THE MIRROR (relay data/b774_mirror.txt, the b670 form, after the root and the last PLACE-papers push): ' + mirror_line()), '']
+#⟪END⟫
+# ### b774, Component 4 (the Edit tool, 2026-12-01): the template's tags_now (closing.tpl :85-:86, MARK 20295fba560a by scratch
+# ### mark774.py) returns the fixed list alone, "no tag made this act"; b774 cuts three tags by (R384)(L)(j) and (6), so the closing's
+# ### heads read each beside the fixed list, peeled locally and at the remote, from the worklist's WEIL_TAG and ORDER_TAGS
+#⟪OVERRIDE closing MARK 20295fba560a 2⟫
+    """the fixed list, b773's tag SIDE-lv-conservation v0.14.0 at port-b707's tip among them, and the three tags b774 cuts by (R384)(L)(j) and (6): SIDE-explicit-formula v0.47, SIDE-kernel v1.9 and SIDE-lv-conservation v0.15.0; no tag moved."""
+    return TAGS_FIXED + [('SIDE-explicit-formula', WL.WEIL_TAG[0])] + [(k_, t_) for k_, t_, _o, _c in WL.ORDER_TAGS]
 #⟪END⟫
 # ### b754, Component 4's probe: G-LISTINGS-BEFORE-CLAUSES read no listing -- step zero ran `git -C D:/relay branch -v --merged main --list`
 # ### (12:2xZ, before the first delete), and the needle `branch\s+--merged` takes no flag between the two words; widened to flags before --merged
@@ -480,40 +519,58 @@ def runner_ok(S):
 # ### b757, Component 6 (the Edit tool): the template's lines that read "none" of kernel writes, true of every act since b745 and not of this
 # ### one, each replaced for b757 by its count and its source ((R367)(3)-(6), (9)); the template stays, the earlier acts' renders unchanged
 #⟪OVERRIDE regspec MARK 254ae4810dcb 1⟫
-    ('commits on any kernel`s main', 0, 'EFMAINCOMMITS', 'commits', '### none ((R384)(11)): SIDE-explicit-formula`s main stays at ffefddc6, moved by nothing; SIDE-dirichlet-mod-24`s main unmoved; MEASURED off git rev-list --count ffefddc6..main.'),   # ### b771, Component 4 (the Edit tool, 2026-11-28): b769's none, where b770's cases of a moved main stood under b771's name
+    ('commits on any kernel`s main', 'KMAINCW', 'KMAINC', 'commits', '### (R384)(5)(a), (4) to (8), N3, N5: SIDE-explicit-formula`s main forward to push-b770-proof at cc2f3ba8 (its seven commits from ffefddc6) and then the act`s three; SIDE-kernel`s five and SIDE-lv-conservation`s four, each a commit of the worklist`s KERNEL_COMMITS; SIDE-dirichlet-mod-24 unmoved; the cap the branch`s commits and the act`s commits on a main, MEASURED off git rev-list --count from each kernel`s base (data/b774_kernel_bases.json) to main.'),   # ### b774, Component 4 (the Edit tool, 2026-12-01): the three kernels' mains, where b773's "none" stood under b774's name
 #⟪END⟫
 #⟪OVERRIDE regspec MARK 18c1a19a6cb6 1⟫
-    ('scratch branches cut on a kernel', 0, 0, 'branches', '### none: no planted build at this act ((R384)(11)); each group`s controls read in the relay`s own tools and banks (data/b774_fact_items_read.txt), [G8]`s reads at each kernel`s clone and ref with no fetch, no scratch branch of a kernel.'),   # ### b773, Component 4 (the Edit tool, 2026-11-30): the groups' controls, where b772's slices' controls stood
+    ('scratch branches cut on a kernel', 0, 0, 'branches', '### none: no planted build at this act ((R384) names none); the act`s kernel branches are its push-b774-* branches, counted in the next row.'),   # ### b774, Component 4 (the Edit tool, 2026-12-01): where b773's groups' controls stood under b774's name
 #⟪END⟫
 #⟪OVERRIDE regspec MARK a2b9535083e6 1⟫
-    ('push branches cut on a kernel for the push procedure', 0, 0, 'branches', '### none ((R384)(11)): no kernel branch cut at this act; push-b770-proof kept at cc2f3ba8, push-b768-proof at ffefddc6, push-b767-proof at 89fd5b54 and push-b766-proof at 3c67b8b5.'),   # ### b771, Component 4 (the Edit tool): b769's none, where b770's cut stood under b771's name
+    ('push branches cut on a kernel for the push procedure', 'KPUSHW', 'KPUSH', 'branches', '### (R384)(4) to (8): push-b774-rows in SIDE-explicit-formula; push-b774-row1, push-b774-lines and push-b774-phase in SIDE-kernel; push-b774-port and push-b774-tag in SIDE-lv-conservation; each kept ((R384)(13)); the cap the worklist`s KERNEL_REFS_LEFT, MEASURED off the three kernels` refs/heads/push-b774-*.'),   # ### b774, Component 4 (the Edit tool, 2026-12-01): the act's six, where b773's none stood under b774's name
 #⟪END⟫
 #⟪OVERRIDE regspec MARK 42ab3bdb112d 1⟫
-    ('kernel merges made', 0, 0, 'merges', '### none: main not moved ((R384)(11)).'),
+    ('kernel merges made', 0, 'KMERGES', 'merges', '### none: each main moved by fast-forward ((R384)(5)(a), (6), (8)); (6)`s port carried as files, no merge commit (data/b774_defects.txt (j)); MEASURED off git rev-list --merges --count from each kernel`s base to main.'),
 #⟪END⟫
 #⟪OVERRIDE regspec MARK 63e5424dd90e 1⟫
-    ('tags made or moved', 'TAGSMADE', 'TAGSMADE', 'tags', '### N5, (R384)(11): none -- no tag cut or moved; v0.38 to v0.46 and v0.2.0 unmoved, v0.46 b768`s at ffefddc6; MEASURED off SIDE-explicit-formula`s tags past v0.46, SIDE-dirichlet-mod-24`s past v0.2.0, and the template`s other kernels as before.'),   # ### b771, Component 4 (the Edit tool): no tag, where b770's v0.47 case stood under b771's name
+    ('tags made or moved', 'TAGSMADE', 'TAGSMADE', 'tags', '### (R384)(L)(j), (6), (13), N5: three made, none moved -- v0.47 in SIDE-explicit-formula at f1bb361f, v1.9 in SIDE-kernel at 4705c562, v0.15.0 in SIDE-lv-conservation at 803b29d6; v0.38 to v0.46, v1.8, v0.14.0, v0.13.0 and v0.2.0 unmoved; MEASURED off SIDE-explicit-formula`s tags past v0.46, SIDE-dirichlet-mod-24`s past v0.2.0, the pinned kernels` tags against b773`s face, and the template`s other kernels as before.'),   # ### b774, Component 4 (the Edit tool, 2026-12-01): the act's three, where b773's none stood under b774's name
 #⟪END⟫
 #⟪OVERRIDE regspec MARK 5381b10a2ae6 1⟫
     ef_tags_after = [t for t in _git(K.EF_DIR, 'tag', '--contains', K.EF_V037).split(chr(10)) if t.strip() and t.strip() not in ('v0.37', 'v0.38', 'v0.39', 'v0.40', 'v0.41', 'v0.42', 'v0.43', 'v0.44', 'v0.45', 'v0.46')] + [t for t in _git(K.M24_DIR, 'tag', '--list').split(chr(10)) if t.strip() and t.strip() not in ('v0.1.0', 'v0.2.0')]   # ### b769, before the lock (the Edit tool): v0.46 b768`s added; b768, Component 4: v0.45 b767`s added; b766: v0.38 b745`s, v0.39 and v0.40 b758`s, v0.41 b759`s, v0.42 and v0.43 b763`s, v0.44 b765`s, v0.2.0 b757`s; the tags past them, the act`s own
 #⟪END⟫
 #⟪OVERRIDE regspec MARK 100638d8d84e 1⟫
-    ('kernel branches deleted', len(K.KERNEL_REMOVED), len(K.KERNEL_REMOVED), 'branches', '### (R384)(11), N5: none -- no kernel branch removed; push-b770-proof kept at cc2f3ba8, push-b768-proof at ffefddc6, push-b767-proof at 89fd5b54 and push-b766-proof at 3c67b8b5; port-b707, the pin, challenge and rebuild branches and the held branches kept.'),   # ### b771, Component 4 (the Edit tool): b770's push-b770-proof among the kept, where b770's words named it this act's
+    ('kernel branches deleted', len(K.KERNEL_REMOVED), len(K.KERNEL_REMOVED), 'branches', '### (R384)(13), N5: none -- no kernel branch removed; the act`s push-b774-* branches, push-b770-proof at cc2f3ba8, derivative-engine at 01e5633a and phase-1.5 kept, push-b768-proof at ffefddc6, push-b767-proof at 89fd5b54 and push-b766-proof at 3c67b8b5; port-b707, the pin, challenge and rebuild branches and the held branches kept.'),   # ### b771, Component 4 (the Edit tool): b770's push-b770-proof among the kept, where b770's words named it this act's
 #⟪END⟫
 #⟪OVERRIDE regspec MARK 51acd0ac8ef1 1⟫
-    ('branches deleted beyond the step zero`s list', len(K.KERNEL_REMOVED), len(K.KERNEL_REMOVED), 'branches', '### none ((R384)(11), N5): no branch deleted at step zero or after, the worklist`s DELETE none, b773`s push-b773-closing, push-b773-preroot and push-b773-record standing in the relay and push-b773-preroot and push-b773-record in PLACE-papers; port-b707 kept.'),   # ### b772, Component 4 (the Edit tool, 2026-11-29): b772's events (15), where b771's row stood under b772's name
+    ('branches deleted beyond the step zero`s list', len(K.KERNEL_REMOVED), len(K.KERNEL_REMOVED), 'branches', '### none ((R384)(13), N5): no branch deleted at step zero or after, the worklist`s DELETE none, b773`s push-b773-closing, push-b773-preroot and push-b773-record standing in the relay and push-b773-preroot and push-b773-record in PLACE-papers; port-b707 kept.'),   # ### b772, Component 4 (the Edit tool, 2026-11-29): b772's events (15), where b771's row stood under b772's name
 #⟪END⟫
 #⟪OVERRIDE regspec MARK b6204f4e0fa8 1⟫
     ('census editions written on main', 0, 0, 'editions', '### none: no census written this act (N5).'),
 #⟪END⟫
 #⟪OVERRIDE regspec MARK 0daf7a1cb287 1⟫
-    ('papers moved, renamed or written beyond FINDINGS, OPEN_TRAILS and REGISTRY', 0, 0, 'papers', '### none (N5): no paper sentence written and no paper moved or renamed; beside FINDINGS, OPEN_TRAILS and REGISTRY the act appends to ERRATA, BIBLIOGRAPHY and the method canon`s end and writes one dated line beneath the held document`s status line ((R384)(5)), ledger lines and a status line, no paper`s text; SPIRAL_MAP.md not written.'),   # ### b773, Component 4 (the Edit tool, 2026-11-30): N5 at b773, where b772's stood
+    ('papers moved, renamed or written beyond FINDINGS, OPEN_TRAILS and REGISTRY', 0, 0, 'papers', '### none (N4, N5): no paper sentence written and no paper moved or renamed ((R384)(13) and the author`s word of 2026-12-01, (4)); the act writes its ledger lines at OPEN_TRAILS` end and its entry at FINDINGS` end alone; SPIRAL_MAP.md not written.'),   # ### b774, Component 4 (the Edit tool, 2026-12-01): N4 at b774, where b773's stood
 #⟪END⟫
 #⟪OVERRIDE regspec MARK 2d7a99569826 1⟫
-    ('orders and annotations entered at OPEN_TRAILS before the seal', 'OTBLOCK', 'OTBLOCK', 'lines', '### the lines of (R384)(5)`s groups [G1] to [G8] at OPEN_TRAILS` end before the seal, each group`s after its dated head with a blank line before each, none above the file`s end moved (N5); b773`s record, carrying its own lines, stands at the act`s first PLACE-papers head c1ac0b9f; MEASURED off git diff --numstat from that head to HEAD -- OPEN_TRAILS.md, the lines added.'),   # ### b773, Component 4 (the Edit tool, 2026-11-30): the groups' lines, where b772's "none" stood under b773's name
+    ('orders and annotations entered at OPEN_TRAILS before the seal', 'OTBLOCK', 'OTBLOCK', 'lines', '### the ledger lines of (R384)(1), (L)(h), (L)(i), (L)(n), (5)(e) and (P) at OPEN_TRAILS` end before the seal by tools/b774_ledgers.py (relay data/b774_ledgers.txt; the papers` d77d1bf3, 174 lines), none above the file`s end moved (N4); MEASURED off git diff --numstat from the act`s base e4cdccab to HEAD -- OPEN_TRAILS.md, the lines added.'),   # ### b774, Component 4 (the Edit tool, 2026-12-01): the ledger lines, where b773's groups' lines stood under b774's name
 #⟪END⟫
 #⟪OVERRIDE regspec MARK 44ff8bc9f5d4 1⟫
     ('faces ledger update blocks appended', 0, 0, 'blocks', '### none: FACES_LEDGER not written this act.'),
+#⟪END⟫
+# ### b774, Component 4 (the Edit tool, 2026-12-01): five template rows true of every act that left SIDE-lv-conservation's main, the
+# ### kernels' Lean and README and the mirror as they stood, and not of this one; each MARK read by scratch mark774.py (22:35:41Z, each
+# ### found once, its control the row of :42 reading 254ae4810dcb, the module's own override above)
+#⟪OVERRIDE regspec MARK 525ce7147552 1⟫
+    ('commits on SIDE-lv-conservation`s main or its deposit', 'LVMAINCW', 'LVMAINC', 'commits', '### (R384)(6), (5)(e), (8): main moved from 305a87c9 to 803b29d6 by the act`s four commits (the port, (5)(e), the prints, the root files), the deposit v0.10.0 at 93c27ec2 untouched (N5); the cap the act`s commits on that main, MEASURED off git rev-list --count 305a87c9..main and the deposit`s peel.'),
+#⟪END⟫
+#⟪OVERRIDE regspec MARK 93dd78f2e845 1⟫
+    ('Lean files written on a kernel', 'KLEANW', 'KLEAN', 'files', '### (R384)(4) to (6), (L)(b) to (L)(n), N5: the Lean files of the act`s thirteen kernel commits, each named by the (W) bank (data/b774_wlist.json) under the clause that names it; the port branch port-b707 written by nothing; the cap those the list names, MEASURED off git show of each commit.'),
+#⟪END⟫
+#⟪OVERRIDE regspec MARK bf0d5bb9d8c1 1⟫
+    ('port branches cut on a kernel', 0, 0, 'branches', '### none in the template`s sense (a port-b* branch); push-b774-port, which carries (6)`s six files onto SIDE-lv-conservation`s main, stands among the push branches above.'),
+#⟪END⟫
+#⟪OVERRIDE regspec MARK 46160108b751 1⟫
+    ('README edits', 0, 0, 'edits', '### none in the papers; SIDE-kernel`s README on phase-1.5 took one line by (R384)(4)(e) (968b311e), counted among the kernel files (N5).'),
+#⟪END⟫
+#⟪OVERRIDE regspec MARK dc71d1b08325 1⟫
+    ('mirror exports built', 0, 0, 'exports', '### none: the mirror moved to the deposit act by the author`s word of 2026-12-01, (2) (data/b774_amendments.json row 1); the standing rule to mirror after the last push takes that exception.'),
 #⟪END⟫
 # ### b754, Component 4 (the Edit tool): N1's dispatch commands are the seat's `gh workflow run build-module.yml` ((R364)(4)(iii)-(iv));
 # ### the carried pattern named the template's rebuild tool, which b754 does not have
@@ -801,13 +858,29 @@ def _gwb_ok(S):
 # ### ferry's read-first list (data/b773_ferry.txt :67), in its order, as data/b773_readfirst.txt :18-:28 holds them (read by the Read tool
 # ### at :1-:43 at 18:37Z, counted first), each row by its opening up to its first bar (b766's form); the act's own rows (:31-:42) read by
 # ### the heading the arm reads beside them
-# ### CARRIED STUB (tools/standing/carry.py v1.34.0): statement READFIRST_NEEDLES; it carried an act ordinal or the read-first needles
-READFIRST_NEEDLES = __import__('standing.carry', fromlist=['Carried']).Carried('b774`s READFIRST_NEEDLES')
+# ### b774, Component 4 (the Edit tool, 2026-12-01, the carried stub found reading checks 10 for the report's port): the stub replaced,
+# ### one needle for each item of the ferry's read-first list (data/b774_ferry.txt :72), in its order, as data/b774_readfirst.txt
+# ### :19-:30 holds them (read by the Read tool at :1-:42 at 21:59Z, counted first), each row by its opening up to its first bar (b766's
+# ### form); the act's own rows (:33-:41) read by the heading the arm reads beside them
+READFIRST_NEEDLES = (
+    'relay data/b773_closing.txt |',
+    'relay data/b773_author_answers.txt |',
+    'relay data/b773_events.txt |',
+    'relay data/b773_events_postseal.txt |',
+    'relay data/b773_misses.txt |',
+    'relay data/b773_defects.txt |',
+    'relay data/b773_price.txt |',
+    'relay data/b773_steps.json |',
+    'relay data/b773_entries.txt at its entries (i), (l) and (ao) |',
+    'relay data/b773_ferry.txt at its clause (6) |',
+    'PLACE-papers OPEN_TRAILS.md at each line (R384) or part 2 names |',
+    'the kernel files the rows name, at the refs they name |')
 #⟪END⟫
 #⟪SECTION checks 11⟫
 CLOSING_SECTIONS = ('CORRIGENDUM ((R384)(1)-(2))',   # ### the template's heading (closing.tpl :389), not the ferry's numbering
- 'PRICE AND THE CEILING ((R384)(3))', 'GROUPS ((R384)(5))', 'ROSTER',
- 'NAME AND ADDRESS ((R384)(11))', 'TOUCH READ (standing clauses v9)')   # ### b773, Component 4 (the Edit tool, 2026-11-30, where b772's headings stood under b773's name): closing 7's headings as written over b773's banks (this module's closing 7, written at 18:4xZ), in its order, each without the "THE " the arms prefix; b772's five slices and replay of b771's close -- none this act's
+ 'PRICE AND THE CEILING ((R384)(3))', 'MIDDLE CUT ((R384)(4), (5))', 'TAG, THE LIBRARY AND THE PRINTS ((R384)(6), (7), (8))',
+ 'LEDGER LINES (N4)', 'STANDING CHANGE ((R384)(10)(d) as amended)', 'ROSTER',
+ 'NAME AND ADDRESS ((R384)(13))', 'TOUCH READ (standing clauses v9)')   # ### b774, Component 4 (the Edit tool, 2026-12-01, where b773's headings stood under b774's name): closing 7's headings as written over b774's banks, in its order   # ### b773, Component 4 (the Edit tool, 2026-11-30, where b772's headings stood under b773's name): closing 7's headings as written over b773's banks (this module's closing 7, written at 18:4xZ), in its order, each without the "THE " the arms prefix; b772's five slices and replay of b771's close -- none this act's
 #⟪END⟫
 #⟪SECTION checks 12⟫
     """b774, Component 4 (the Edit tool, 2026-12-01, the act part's probe at 20:16:54Z failing the arm on b773's figures, times and lines
@@ -934,29 +1007,39 @@ _TITLE_NEEDLES_B773 = ('## The record’s upkeep, under (R383): b772 at its weig
 # ### phrase its line opens with -- no line on KERNEL ((R383)(11), N1); the nine groups and [G9]'s rerun CERTIFIED; b772 at its weight and
 # ### the corrigendum, the price and the ceiling, the texts entered, [G8]'s reads and the roster REGISTERED; the HELD line by the override
 # ### after this section (MARK c8e2f00f6338); eight lines, G-REPORT-UNSEALED's n set to eight by the override below (MARK 1d3a99d1fc24)
-REPORT_KEYS = ('CERTIFIED -- THE NINE GROUPS OF (5), EACH COMMITTED BEFORE THE NEXT WAS BEGUN',
-               'CERTIFIED -- THE RERUN OF ENTRY (av), ENTERED AS A CONTROL AND NOT AS A TEST', 'REGISTERED -- b773 AT ITS WEIGHT AND THE CORRIGENDUM',
-               'REGISTERED -- THE PRICE AND THE CEILING OF (3)', 'REGISTERED -- THE TEXTS ENTERED AND THE ROSTER MOVED',
-               'REGISTERED -- THE READS OF [G8], WITH NO BUILD, NO DISPATCH AND NO PRINT', 'REGISTERED -- THE ROSTER AT HEAD',
+# ### b774, Component 4 (the Edit tool, 2026-12-01, where b773's keys stood under b774's name): b774's report lines (report sections 2-5,
+# ### this module's keys['MIDDLE'], ['PRINTS'], ['TAGS'], ['STANDING'], ['REPRO'], ['CONTROLS'], ['CORRIGENDUM'], ['PRICE'], ['LEDGERS'],
+# ### ['LIBRARY'], ['ORDERS'] and ['HELD']), each key the phrase its line opens with -- the middle cut, the prints and the tags KERNEL;
+# ### (10)(d) with the kernel route, the reproduction run and the dispatch tool CERTIFIED; the corrigendum, the price, the ledger lines,
+# ### the library and the roster REGISTERED; the HELD line by the override after this section (MARK c8e2f00f6338); twelve lines,
+# ### G-REPORT-UNSEALED's n set to twelve by the override below (MARK 1d3a99d1fc24)
+REPORT_KEYS = ('KERNEL -- THE MIDDLE CUT COMPILED, EACH STATEMENT READ AT ITS TEXT', 'KERNEL -- THE PRINTS OF (8) AND (P)',
+               'KERNEL -- THE TAGS OF (L)(j) AND (6)', 'CERTIFIED -- (10)(d) AS THE AUTHOR’S WORD AMENDS IT AND THE KERNEL ROUTE',
+               'CERTIFIED -- THE RESEARCH INSTRUMENTS REPRODUCED', 'CERTIFIED -- tools/b774_controls.py BY ITS OWN CONTROLS',
+               'REGISTERED -- b773 AT ITS WEIGHT AND THE CORRIGENDUM', 'REGISTERED -- THE PRICE AND THE CEILING OF (3)',
+               'REGISTERED -- THE LEDGER LINES OF N4 AND THE ROSTER MOVED', 'REGISTERED -- THE LIBRARY READ OF (7)', 'REGISTERED -- THE ROSTER AT HEAD',
 #⟪END⟫
 # ### b772, Component 4 (the Edit tool, 2026-11-29): the template's last report key, b769's draft at v5, set to b772's HELD line (report 4,
 # ### keys['HELD'], this module :9443), where b771's stood under b772's name
 #⟪OVERRIDE checks MARK c8e2f00f6338 1⟫
-               'HELD -- NOTHING DEPOSITED, NOTHING BUILT AND THE KERNEL UNTOUCHED')
+               'HELD -- NOTHING DEPOSITED, NO PAPER SENTENCE, AND THE RUNS MOVED TO THE DEPOSIT ACT')
 #⟪END⟫
 # ### b772, Component 4 (the Edit tool, 2026-11-29): the template's arm reads n lines or more, eight by its default (checks.tpl :1108,
 # ### :1097); b772's report holds seven by report 5's order (no line on KERNEL: two CERTIFIED, four REGISTERED, one HELD), so the arm's
 # ### call reads seven and its description says so; the plant unchanged. The mark 1d3a99d1fc24 is checks.tpl :1743-:1744, one span
 # ### (scratch mark771.py, 14:11:04Z)
 #⟪OVERRIDE checks MARK 1d3a99d1fc24 2⟫
-    ('G-REPORT-UNSEALED', 'the standing report bank by the unsealed tool before the root: its stamp after the lock and at or before the root`s, its eight lines by its JSON in footing order (KERNEL, CERTIFIED, REGISTERED, HELD; none on KERNEL at this act: two CERTIFIED, five REGISTERED, one HELD), every source seated, its keys read case-insensitively, no scores line in it, the tool unsealed',
-     lambda S: report_unsealed_ok(S, n=8), lambda S: put(S, 'reportj', dict(S['reportj'], lines=(S['reportj'].get('lines') or [])[:1]))),
+    ('G-REPORT-UNSEALED', 'the standing report bank by the unsealed tool before the root: its stamp after the lock and at or before the root`s, its twelve lines by its JSON in footing order (KERNEL, CERTIFIED, REGISTERED, HELD; at this act three KERNEL, three CERTIFIED, five REGISTERED, one HELD), every source seated, its keys read case-insensitively, no scores line in it, the tool unsealed',
+     lambda S: report_unsealed_ok(S, n=12), lambda S: put(S, 'reportj', dict(S['reportj'], lines=(S['reportj'].get('lines') or [])[:1]))),
 #⟪END⟫
 #⟪SECTION checks 24⟫
-    """N1, b774 ((R384)(11), N1: "Nothing is built and no dispatch is sent"; b769's no-dispatch form, the cite set at b774's Component 4 by
-    the Edit tool, 2026-11-29, where the carry's (8) stood): no runner dispatch of the act -- no dispatch row, no read row, no
-    refused send, no command of a dispatch route in the capture (no tools/b774_controls.py at this act), the worklist's EF_RUNS and
-    M24_RUNS none and its caps 0 with no kind; no earlier act's rebuild, axiom or lv route at all."""
+    """N1, b774 ((R384)(3), (8), N1; b770's form, set at b774's Component 4 by the Edit tool, 2026-12-01, where b771's no-dispatch form
+    stood under b774's name): every runner dispatch of the act sent by tools/b774_controls.py's dispatch route, each command of that route
+    in the capture a dispatch row's or a refused send's -- refused at the network and rowed dispatch_refused with its number, or refused by
+    the tool before any send and pinned by its time and number (dispatch 4 at 16:43:59Z, its targets file read at 4bb1d515 against
+    f1bb361f, NOT DISPATCHED; data/b774_events.txt (59)) -- one to MAX_DISPATCHES, 32, across SIDE-explicit-formula, SIDE-kernel and
+    SIDE-lv-conservation, none in SIDE-dirichlet-mod-24 and no kind; each read once after it by its run id, every dispatch and read row's
+    free memory at or above the hold; no earlier act's rebuild, axiom or lv route at all."""
 #⟪END⟫
 #⟪SECTION checks 25⟫
     seq_ = [r for r in rows if r.get('kind') in ('dispatch', 'read')]   # ### b770: the act's own rows, each dispatch and its read; the order read by the loop above, by run id
@@ -968,8 +1051,12 @@ REPORT_KEYS = ('CERTIFIED -- THE NINE GROUPS OF (5), EACH COMMITTED BEFORE THE N
     # ### b771 step zero ((R381)(4), (9), the Edit tool, 2026-11-26, b768's form from tools/acts/b768.py, the act numbers moved; b770's pins
     # ### of none not carried): each command the dispatch tool refuses ahead of a send is pinned here by its time and its number, (time,
     # ### number), when it refuses one, and entered as an event at its refusal ((R381)(4)); none yet
-    TOOL_REFUSED_ = ()
-    dnum_ = lambda c_: (re.search(r'b774_controls\.py"? dispatch \S+ (\d+)\b', c_['cmd']) or [None, None])[1]
+    # ### b774, Component 4 (the Edit tool, 2026-12-01, before the lock): the tool's form is `dispatch <kernel> <commit> <n> <item>`, so the
+    # ### number stands third (b770's `dispatch <item> <n>` read none of b774's ten commands: scratch disprows774.py, 22:42:01Z); dispatch 4
+    # ### at 16:43:59Z refused by the tool before any send, NOT DISPATCHED (scratch tres774.py, 22:42:38Z, the result at transcript :63597),
+    # ### and sent again at 16:50:13Z; entered as an event at Component 4 (data/b774_events.txt (59)), not at its refusal
+    TOOL_REFUSED_ = (('2026-12-01T16:43:59', 4),)
+    dnum_ = lambda c_: (re.search(r'b774_controls\.py"? dispatch \S+ \S+ (\d+)\b', c_['cmd']) or [None, None])[1]
     refused_ = [r for r in rows if r.get('kind') == 'dispatch_refused']
     sends_ok_ = len(cmds) == len([r for r in rows if r.get('kind') == 'dispatch']) + len(refused_) + len(TOOL_REFUSED_) \
         and all(any(str(c_.get('ts') or '').startswith(t_) and dnum_(c_) == str(n_) for c_ in cmds) for t_, n_ in TOOL_REFUSED_) \
@@ -977,12 +1064,10 @@ REPORT_KEYS = ('CERTIFIED -- THE NINE GROUPS OF (5), EACH COMMITTED BEFORE THE N
                                                               + [n_ for _t, n_ in TOOL_REFUSED_])
 #⟪END⟫
 #⟪SECTION checks 26⟫
-        and not [r for r in rows if r.get('kind') == 'dispatch'] and sends_ok_ \
-        and tuple(K.EF_RUNS) == () and tuple(K.M24_RUNS) == () and K.MAX_DISPATCHES == 0 and K.MAX_DISPATCHES_M24 == 0 and not K.MAX_DISPATCHES_KINDS \
-        and not [r for r in S['cmds'] if r['tool'] in ('Bash', 'PowerShell') and old.search(r['cmd'])] \
-        or (not rows and not mem and not seq_ and sends_ok_ and tuple(K.EF_RUNS) == () and tuple(K.M24_RUNS) == ()
-            and K.MAX_DISPATCHES == 0 and K.MAX_DISPATCHES_M24 == 0 and not K.MAX_DISPATCHES_KINDS
-            and not [r for r in S['cmds'] if r['tool'] in ('Bash', 'PowerShell') and old.search(r['cmd'])])   # ### b771, Component 4, N1 ((R381)(8), the Edit tool, 07:46Z, refused by `carry.py ruled b771 b770` at step zero, where b770's cap of 40, its restore-on kind of 36 and its restore-off items stood): b769's no-dispatch form (tools/acts/b769.py, scratch cmp771_2.txt), the cap 0, no run, no kind, none in SIDE-dirichlet-mod-24, and b751's clause for an act with no row
+        and len([r for r in rows if r.get('kind') == 'dispatch']) == len(K.EF_RUNS) + len(K.SK_RUNS) + len(K.LV_RUNS) + len(K.M24_RUNS) and sends_ok_ \
+        and len(K.EF_RUNS) + len(K.SK_RUNS) + len(K.LV_RUNS) <= K.MAX_DISPATCHES == 32 and len(K.M24_RUNS) == K.MAX_DISPATCHES_M24 == 0 \
+        and not K.MAX_DISPATCHES_KINDS \
+        and not [r for r in S['cmds'] if r['tool'] in ('Bash', 'PowerShell') and old.search(r['cmd'])]   # ### b774, Component 4, N1 ((R384)(3), (8), the Edit tool, 2026-12-01, where b771's no-dispatch form stood under b774's name): b770's form (tools/acts/b770.py :1166-:1172), the runs of the three kernels within the cap 32, no kind, none in SIDE-dirichlet-mod-24
 #⟪END⟫
 #⟪SECTION checks 28⟫
     """N5, (R384)(1), (5): PLACE-papers' changed files on main within K.PP_WRITTEN (FINDINGS: the entry, the corrigendum its first
@@ -1387,13 +1472,13 @@ def research_reproduces_ok(S):
 # ### kernels equal the kernels read) failed at the standing-a2 probe (05:51:52Z), 24 against 23; the reader takes the writer's own list, in
 # ### the act's module for this act, the standing line carried to the next act's standing change (the misses read before the lock)
 #⟪SECTION checks 55⟫
-    ('G-ARM-TAGS', 'the tags read: data/arm_tags.json tagging every arm of the suite CLAIM or CLOSE but the act shift (G-R384-ENTERED in the suite, G-R329-ENTERED CLOSE in the file) and the standing G-RESEARCH-REPRODUCES, untagged; G-READFIRST-DIFF-BANKED CLOSE in the file, out of the list; the claim arms thirty-eight; the file byte-equal to its blob at the act`s base 1359e18d, last committed at 0c39fb06 (git log at 2026-11-29T14:22:31Z; outside the (W) list)',
+    ('G-ARM-TAGS', 'the tags read: data/arm_tags.json tagging every arm of the suite CLAIM or CLOSE but the act shift (G-R384-ENTERED in the suite, G-R329-ENTERED CLOSE in the file) and the standing G-RESEARCH-REPRODUCES, untagged; G-READFIRST-DIFF-BANKED CLOSE in the file, out of the list; the claim arms thirty-eight; the file byte-equal to its blob at the act`s base 33403fde, last committed at 0c39fb06 (git log and git diff at 2026-12-01T22:38:14Z; outside the (W) list)',
 #⟪END⟫
 #⟪SECTION checks 56⟫
-    ('G-RUNNER-READ', 'N1, (R384)(11): no dispatch of the act -- no row of a dispatch bank, the worklist`s EF_RUNS and M24_RUNS none and MAX_DISPATCHES 0, no kind; the plant a dispatch row with no kernel and no read refused',
+    ('G-RUNNER-READ', 'N1, (R384)(3), (8): the act`s nine dispatches across its three kernels -- each row of the dispatch bank read by its run id, the worklist`s EF_RUNS, SK_RUNS and LV_RUNS three each, within MAX_DISPATCHES 32 from the price table; the plant a dispatch row with no kernel and no read refused',
 #⟪END⟫
 #⟪SECTION checks 57⟫
-    ('G-RUNNER-GATE', 'N1, (R384)(11): no dispatch sent -- no command of a dispatch route in the capture, no dispatch, read or refused row, the act`s cap 0 with no kind (b769`s no-dispatch form, b751`s clause for an act with no row); no b721-b724 rebuild or axiom route this act; the plant a dispatch row below the hold refused',
+    ('G-RUNNER-GATE', 'N1, (R384)(3), (8): each dispatch sent by tools/b774_controls.py`s dispatch route, each command of that route in the capture a dispatch row`s or a refused send`s (dispatch 4 at 16:43:59Z refused by the tool before any send and pinned by its time and number, data/b774_events.txt (59)), each read once after it by its run id, every dispatch and read row`s free memory at or above the hold, the runs of the three kernels within the act`s cap of 32 with no kind and none in SIDE-dirichlet-mod-24 (b770`s form); no b721-b724 rebuild or axiom route this act; the plant every row`s free memory set below the hold refused',
 #⟪END⟫
 # ### b769, Component 5 (the Edit tool, b769's defect (q); the carry wrote b773's name over these words, set back at b773's Component 5
 # ### before the lock): the template's plant (checks.tpl :1779) sets the free memory of the dispatch rows, and b769 had none, so it would
@@ -1406,10 +1491,10 @@ def research_reproduces_ok(S):
 # ### to the relay beyond the manifest's sha256 and its counts"; each archive printed by its folder and its role, the manifest by its
 # ### name, the list's length and every other path as before. b773 writes no path under that folder, so its print is the template's; kept
 #⟪SECTION checks 58⟫
-    ('G-MERGES-ON-GATE', 'no kernel written at this act ((R384)(11), N5; SIDE-explicit-formula`s main and tags read by G-OFFSET-POST-HOC): each repaired wave 1 kernel`s rebuild-b721 as b773 left it, beyond its pin by b723`s axiom seat`s commits (one each; SIDE-frobenius three, its first two b721`s rebuild seat`s), off main and untagged, each equal to its remote; SIDE-explicit-formula`s main at the worklist`s EF_MAIN, ffefddc6, moved by nothing, and v0.37 unmoved; SIDE-lv-conservation`s deposit, port-b707 and v0.14.0 unmoved; the join kernel`s main and its one tag v0.1.0',
+    ('G-MERGES-ON-GATE', 'the three kernels the act writes ((R384)(4) to (8), N5; SIDE-explicit-formula`s main and tags read by G-OFFSET-POST-HOC), each main moved by fast-forward alone, no merge commit: each repaired wave 1 kernel`s rebuild-b721 as b773 left it, beyond its pin by b723`s axiom seat`s commits (one each; SIDE-frobenius three, its first two b721`s rebuild seat`s), off main and untagged, each equal to its remote; SIDE-explicit-formula`s main at the worklist`s EF_MAIN, f1bb361f, v0.47 there by (L)(j), and v0.37 unmoved; SIDE-lv-conservation`s deposit, port-b707 and v0.14.0 unmoved; the join kernel`s main and its one tag v0.1.0',
 #⟪END⟫
 #⟪SECTION checks 59⟫
-    ('G-PP-SCOPE', 'the papers` repository`s changed files on main against the act`s list, the worklist`s PP_EDITED (ERRATA, OPEN_TRAILS, REGISTRY, BIBLIOGRAPHY, the method canon and the held document by the groups of (R384)(5); FINDINGS: the entry with the corrigendum; OPEN_TRAILS: the trail; (R384)(1), (5), N5); no rename (N5)',   # ### b774, Component 4 (the Edit tool, 2026-11-30): (R384)'s seven files, where b773's two stood
+    ('G-PP-SCOPE', 'the papers` repository`s changed files on main against the act`s list, the worklist`s PP_EDITED (OPEN_TRAILS: the ledger lines of tools/b774_ledgers.py and the trail; FINDINGS: the entry with the corrigendum; (R384)(1), N4); no rename (N4)',   # ### b774, Component 4 (the Edit tool, 2026-12-01): (R384)'s two files, where b773's seven stood under b774's name
 #⟪END⟫
 #⟪SECTION checks 60⟫
     # ### b774, Component 4 (the Edit tool, 2026-12-01, the carried stub's refusal taken out before any run of the arm; b773's form,
@@ -1709,20 +1794,23 @@ def research_reproduces_ok(S):
         and bool(gr('D:/relay', 'ls-files', '--', 'tools/mirror_prevbuild.json')), 'present', '0')
 #⟪END⟫
 #⟪SECTION closing 1⟫
-tool at Component 4, 2026-11-30, where b773's sections over its objects stood under b774's name) are b773 at its weight and the
-corrigendum with the seat's read of what the ruling misses, the price table and the ceiling of (3) with [S2]'s intake, the nine groups
-of (5) each by its foot in the read bank and its own bank, the banks of (5)'s outcomes, the roster at HEAD, the name and address scan,
-the touch read of v9 and the standing arms, each row by its bank's verdict line or by the line its pattern names (section_reading);
-the texts entered and [G9]'s three counts one line each, and (6)'s carried items one line each, in the next act's items;
-(R384)'s counter line beneath the title, the repeat count beside it, and the claim arms' figure beside the suite's in the commits section;
-the author's word after the seal printed from its bank (tools/act_close.py author_words_section, v5 row (74)); the carried items for the next
-act ((R384)(10)); the report. The standing report prints its lines in footing order (KERNEL,
+tool at Component 4, 2026-12-01, where b773's sections over its objects stood under b774's name) are b773 at its weight and the
+corrigendum with the seat's read of what the ruling misses, the price table and the ceiling of (3) with [S2]'s intake, the middle cut
+of (4) and (5) by its bank's lines with the dispatch tool's and the kernel route's controls, the tag of (6), the library read of (7) and
+the prints of (8) each by its verdict, the ledger lines of N4 by the ledger bank's two feet, (10)(d) as amended by its controls with the
+reproduction run, the roster at HEAD, the name and address scan, the touch read of v9 and the standing arms, each row by its bank's
+verdict line or by the line its pattern names (section_reading); (R384)'s counter line beneath the title, the repeat count beside it,
+and the claim arms' figure beside the suite's in the commits section; the author's word after the seal printed from its bank
+(tools/act_close.py author_words_section, v5 row (74)); the mirror line as the author's word of 2026-12-01 moves it, the remote heads in
+the post-push suite's place and this close's hours step by step beside b773's 14.80; the carried items for the next act ((R384)(9),
+(12)); the report. The standing report prints its lines in footing order (KERNEL,
 #⟪END⟫
 #⟪SECTION closing 2⟫
-tool's scores route and written nowhere. No kernel written this act ((R384)(11), N5): nothing built, no dispatch sent, main of
-SIDE-explicit-formula at ffefddc6 moved by nothing and no tag cut; b770's thirteen statements on push-b770-proof at cc2f3ba8, cited by
-commit; push-b768-proof kept at ffefddc6, push-b767-proof at 89fd5b54 and push-b766-proof at 3c67b8b5; no kernel branch removed, no tag
-moved, no pin moved.
+tool's scores route and written nowhere. Kernels written this act as (R384) and part 2 name them (N5): SIDE-explicit-formula's main
+moved forward to push-b770-proof at cc2f3ba8 with no commit between (N3) and built to f1bb361f, tagged v0.47; SIDE-kernel's main to
+4705c562, tagged v1.9, with phase-1.5's one README line at 968b311e; SIDE-lv-conservation's main to 803b29d6 by the port of v0.14.0,
+tagged v0.15.0; no tag moved, no kernel branch removed, no push forced, push-b774-tag of SIDE-lv-conservation local at cb0aea56 and not
+removed; no pin moved.
 #⟪END⟫
 #⟪SECTION closing 3⟫
     """the carried items for the act after b774 ((R384)(10)); the open orders by tools/standing/orders.py's output over the trail, not a hand list."""   # ### b768: as b767 worded it, the act names set by the carry; b774 (the Edit tool, 2026-11-29): (R384)'s root clause (10)
@@ -1746,9 +1834,27 @@ _LT5 = []   # ### (R382)(11): no tag cut
 # ### read by the title): the title line from the ferry's ACT line (data/b773_ferry.txt :63), each part's outcome read from its bank --
 # ### the groups by their feet in the read bank (each closing WRITTEN), the reads by [G8]'s foot, the rerun by [G9]'s bank's foot; the texts
 # ### entered by the groups' own banks ([G1]'s and [G2]'s ledger feet, [G4]'s rows [X1] to [X7], [G5]'s [S1]), one line of the closing
-_AL5 = ((rd('b774_ferry.txt') or '').replace(chr(13), '').split(NL) + [''] * 64)[62]
-_AM5 = re.match(r"^ACT b774 - (LANE TWO, ACT [A-Z -]+, THE RECORD'S UPKEEP: THE AUTHOR'S RULINGS OF 26 TO 29 NOVEMBER AND THE ERRATA ENTERED, "
-                r"THE READS THAT NEED NO BUILD, ONE COMPUTATION RERUN)\.$", _AL5)
+# ### b774, Component 4 (the Edit tool, 2026-12-01, where b773's groups, reads and rerun stood under b774's name; b773's in git at
+# ### tools/acts/b773.py, its closing 4, kept below and read by nothing): the title line from the ferry's ACT line (data/b774_ferry.txt
+# ### :68), each part's outcome read from its bank -- the middle cut by row 6's and row 1's lines and the five's line, the tag of (6) by
+# ### its verdict, the library by its verdict, the prints by the names no kernel's targets reach
+_AL5 = ((rd('b774_ferry.txt') or '').replace(chr(13), '').split(NL) + [''] * 68)[67]
+_AM5 = re.match(r"^ACT b774 - (THE LEAN ACT OF THE MIDDLE CUT, ITS CUT FOR THE DAY 1 PAPERS AND THE CONTROL PAPER: ROWS 1 TO 7 COMPILED OR EACH "
+                r"PRINTED WITH THE STEP THAT STOPS IT, THE TAG OF SIDE-lv-conservation, THE LIBRARY READ, THE PRINTS)\.$", _AL5)
+_MC5 = rd('b774_middle_cut.txt') or ''
+_FV5 = re.search(r'(?m)^### The five: (\d+) statements and definitions \([^)]*\), (\d+) COMPILED AS DRAFTED, (\d+) COMPILED WITH A CHANGE, (\d+) NOT COMPILED', _MC5)
+_R65 = re.search(r'(?m)^ROW 6 \(\(5\)\(a\)\) ;[^\n]*THE BUILD AT MAIN READS AS ON THE BRANCH ; COMPILED AS DRAFTED', _MC5)
+_R15 = re.search(r'(?m)^ROW 1 \(\(L\)\(b\)\) ;[^\n]*; COMPILED AS DRAFTED\.$', _MC5)
+_LV5 = re.search(r"(?m)^  EACH OF THE FIFTEEN BUILDS at v0\.14\.0's toolchain\. By \(6\)'s word a tag holding all 30 is cut: (v[\d.]+),", rd('b774_lv_tag.txt') or '')
+_LB5 = re.search(r'(?m)^  NONE IS FOUND\. ', rd('b774_library.txt') or '')
+_PU5 = re.search(r"(?m)^## NAMES THE KERNELS' TARGETS CANNOT REACH \(\(8\)\): NONE\. ", rd('b774_axiom_prints.txt') or '')
+_TQ74 = (("ROWS 1 TO 7 COMPILED OR EACH PRINTED WITH THE STEP THAT STOPS IT",
+          ("ROWS 1 TO 7 COMPILED, ROW 6 AND ROW 1 AS DRAFTED, THE FIVE'S %s STATEMENTS %s AS DRAFTED, %s WITH A CHANGE AND %s NOT COMPILED" % _FV5.groups())
+          if (_FV5 and _R65 and _R15) else "ROWS 1 TO 7 NOT READ FROM THE MIDDLE CUT"),
+         ("THE TAG OF SIDE-lv-conservation", ("THE TAG OF SIDE-lv-conservation, %s, EACH OF THE FIFTEEN FILES BUILDING" % _LV5.group(1)) if _LV5
+          else "THE TAG OF SIDE-lv-conservation NOT READ"),
+         ("THE LIBRARY READ", "THE LIBRARY READ, NONE OF THE THREE FOUND" if _LB5 else "THE LIBRARY READ, ITS VERDICT NOT READ"),
+         ("THE PRINTS", "THE PRINTS, NO NAME BEYOND THE KERNELS' TARGETS" if _PU5 else "THE PRINTS, THEIR REACH NOT READ"))
 _FI5 = rd('b774_fact_items_read.txt') or ''
 _GN5 = len(re.findall(r'(?m)^### ### \*\*\[G\d\] [^\n]*; WRITTEN\.\*\*$', _FI5))
 _RD5 = re.search(r'(?m)^### ### \*\*\[G8\] THE NAMED LINES: [^\n]*; READS (\d+) ;', _FI5)
@@ -1774,14 +1880,15 @@ _TP5 = (("FIVE SLICES", "FIVE SLICES, %s" % ('EACH COMMITTED WITH ITS CONTROLS' 
         ("THE REPLAY OF b773", "THE REPLAY OF b773, %s" % ('ITS ROOT RECOMPUTED AND ITS MEASURE EQUAL' if _RR5 and _RM5 else 'ITS ROOT OR ITS MEASURE NOT READ AS WANTED')),
         ("THREE RUNS MOVED TO THE DEPOSIT", "THREE RUNS MOVED TO THE DEPOSIT %s" % (('FROM %s' % ' AND '.join(_CA5)) if _CA5 else 'FROM NO ACT')))
 _TB5 = _AM5.group(1) if _AM5 else None
-for _a5, _b5 in _TQ5:   # ### b773: the groups, the reads and the rerun; b772's _TP5 above not read
+for _a5, _b5 in _TQ74:   # ### b774: the middle cut, the tag, the library and the prints; b773's _TQ5 and b772's _TP5 above not read
     _TB5 = _TB5.replace(_a5, _b5, 1) if _TB5 and _TB5.count(_a5) == 1 else None
 TITLE_LINE = ('b774 -- THE CLOSING RECORD. ### **%s; UNDER (R384).**' % _TB5.replace("'", '’')) if _TB5 else \
-    'b774 -- THE CLOSING RECORD. ### **THE FERRY`S ACT LINE (data/b774_ferry.txt :63) NOT READ IN ITS FORM**'
-_K5_MAIN = 'unmoved at %s, no tag cut ((R384)(11))' % WL.EF_BASE[:8]   # ### nothing built and no dispatch sent
-_K5_DEL = 'no kernel branch removed by this act; %s kept at %s, %s at %s, %s at %s and %s at %s ((R384)(11))' % (
-    WL.WEIL_BRANCH[0], WL.WEIL_BRANCH[1][:8], WL.WEIL_BRANCH_B768[0], WL.WEIL_BRANCH_B768[1][:8], WL.WEIL_BRANCH_B767[0], WL.WEIL_BRANCH_B767[1][:8],
-    WL.WEIL_BRANCH_B766[0], WL.WEIL_BRANCH_B766[1][:8])   # ### b771: KERNEL_DELETES and KERNEL_DELETES_REFUSED empty
+    'b774 -- THE CLOSING RECORD. ### **THE FERRY`S ACT LINE (data/b774_ferry.txt :68) NOT READ IN ITS FORM**'
+_K5_MAIN = 'moved forward from %s to %s with no commit between and built to %s, tagged %s ((R384)(5)(a), (L)(j), N3)' % (
+    WL.EF_BASE[:8], WL.WEIL_BRANCH[1][:8], WL.EF_MAIN[:8], WL.WEIL_TAG[0])
+_K5_DEL = ('no kernel branch removed by this act ((R384)(13)); %s kept at %s, its Lean on main by the forward move; push-b774-tag of '
+           'SIDE-lv-conservation local at %s, never pushed and not removed; the worklist`s KERNEL_DELETES and KERNEL_DELETES_REFUSED empty' % (
+               WL.WEIL_BRANCH[0], WL.WEIL_BRANCH[1][:8], WL.PORT_TIP[:8]))
 #⟪END⟫
 #⟪SECTION closing 5⟫
     """the act's sections over this act's banks (b773's sections over b773's objects not carried, b774's set at Component 4 by the Edit tool), headed as CLOSING_SECTIONS names
@@ -1807,70 +1914,71 @@ _K5_DEL = 'no kernel branch removed by this act; %s kept at %s, %s at %s, %s at 
             # ### the read bank's nine group feet, the nine group banks, the six banks of (5)'s outcomes); [S1] by its first line, the
             # ### bank carrying no foot; the orders and address-scan banks come before the lock
             ('THE PRICE AND THE CEILING ((R384)(3))', [
-                ('the price table from banked timings, banked before Component 1, one row for each group of (5) and one for this act`s close', 'b774_price.txt'),
+                ('the price table from banked rates, banked before Component 1, each row of (4) and (5), the tag of (6), the read of (7), the prints of (8) and this act`s close at b773`s 14.80 h', 'b774_price.txt'),
                 ('[S2]`s intake of this ruling`s block, run dry and banked inside step zero, its foot', 'b774_intake.txt', r'FOOT:(?m)(?<=^### ### \*\*)THE INTAKE OF [^\n]*'),
                 ('the ceiling read before the lock, read-only over the price table`s figures, the step rows and the idle spans', 'b774_ceiling.txt')]),
-            ('THE GROUPS ((R384)(5))', [   # ### "THE " as G-CLOSING-SENTENCE prefixes each CLOSING_SECTIONS name, b763 defect (o)
-                ('[G1] the errata, its named lines read before the write, its foot', 'b774_fact_items_read.txt', r'FOOT:(?m)(?<=^### ### \*\*)\[G1\] THE NAMED LINES: [^\n]*'),
-                ('[G1] the ledger bank of its papers commit', 'b774_ledgers_g1.txt'),
-                ('[G2] the ledger lines, its named lines read before the write, its foot', 'b774_fact_items_read.txt', r'FOOT:(?m)(?<=^### ### \*\*)\[G2\] THE NAMED LINES: [^\n]*'),
-                ('[G2] the ledger bank of its papers commit', 'b774_ledgers_g2.txt'),
-                ('[G3] the orders, its named lines read before the write, its foot', 'b774_fact_items_read.txt', r'FOOT:(?m)(?<=^### ### \*\*)\[G3\] THE NAMED LINES: [^\n]*'),
-                ('[G3] the orders bank of its papers commit', 'b774_orders_g3.txt'),
-                ('[G4] the fact items, its named lines read before the write, its foot', 'b774_fact_items_read.txt', r'FOOT:(?m)(?<=^### ### \*\*)\[G4\] THE NAMED LINES: [^\n]*'),
-                ('[G4] the fact bank of its papers commit', 'b774_facts_g4.txt'),
-                ('[G5] the bibliography, the record`s lines read before the write, its foot', 'b774_fact_items_read.txt', r'FOOT:(?m)(?<=^### ### \*\*)\[G5\] THE RECORD`S LINES [^\n]*'),
-                ('[G5] the bibliography bank of its papers commit', 'b774_biblio_g5.txt'),
-                ('[G5] the reading [S1], banked whole, its first line', 'b774_spira_reading.txt', r'(?m)^THE SOURCE\. [^\n]*'),
-                ('[G6] three banks, its named lines read before the write, its foot', 'b774_fact_items_read.txt', r'FOOT:(?m)(?<=^### ### \*\*)\[G6\] THE NAMED LINES: [^\n]*'),
-                ('[G6] the lines of entry (af), listed and not classed', 'b774_standing_sentences.txt'),
-                ('[G6] the other seat`s tasks priced, entry (u)', 'b774_alpoge_tasks_price.txt'),
-                ('[G6] the rows of entry (ae)', 'b774_mechanism_rows.txt'),
-                ('[G6] the bank of its papers commit', 'b774_banks_g6.txt'),
-                ('[G7] the dated annotations, its named lines read before the write, its foot', 'b774_fact_items_read.txt', r'FOOT:(?m)(?<=^### ### \*\*)\[G7\] THE NAMED LINES: [^\n]*'),
-                ('[G7] entry (h)`s search and its count', 'b774_annotations.txt'),
-                ('[G7] the bank of its papers commit', 'b774_lines_g7.txt'),
-                ('[G8] the reads, its named lines read before the write, its foot', 'b774_fact_items_read.txt', r'FOOT:(?m)(?<=^### ### \*\*)\[G8\] THE NAMED LINES: [^\n]*'),
-                ('[G8] the reads at each kernel`s clone and ref, no build, no dispatch and no print', 'b774_reads.txt'),
-                ('[G8] the reading of W-ORD-LI-WEIL-BRIDGE', 'b774_li_weil_reading.txt'),
-                ('[G8] the bank of its papers commit', 'b774_lines_g8.txt'),
-                ('[G9] the rerun, its named lines read before the run, its foot', 'b774_fact_items_read.txt', r'FOOT:(?m)(?<=^### ### \*\*)\[G9\] THE NAMED LINES: [^\n]*'),
-                ('[G9] the rerun of entry (av), its bank committed alone, entered as a control', 'b774_rcurve_rerun.txt')]),
+            # ### b774, Component 4 (the Edit tool, 2026-12-01, where b773's nine groups stood under b774's name): the act's sections over
+            # ### b774's banks, each verdict line or pattern read present by scratch vt774.py before the write (22:04:34Z: the price,
+            # ### intake and ceiling feet; the middle cut's row 6, row 1, five's and witness lines; the controls banks' feet; the tag's,
+            # ### library's and prints' verdict lines, those banks carrying no ### ### line; the ledger bank's two feet; v1.40.0's and the
+            # ### reproduction's feet; the roster's and the scan's feet); the name and address under (R384)(13), where (R383)(11) stood
+            ('THE MIDDLE CUT ((R384)(4), (5))', [   # ### "THE " as G-CLOSING-SENTENCE prefixes each CLOSING_SECTIONS name, b763 defect (o)
+                ('row 6, b770`s thirteen statements at SIDE-explicit-formula`s main moved forward to its branch (N3), its line', 'b774_middle_cut.txt', r'(?m)^ROW 6 \(\(5\)\(a\)\) ; [^\n]*'),
+                ('row 1, at SIDE-kernel, its line', 'b774_middle_cut.txt', r'(?m)^ROW 1 \(\(L\)\(b\)\) ; [^\n]*'),
+                ('rows 4, 2, 3 and 5 and the ceiling witness, each statement read at its text and graded before its axioms were printed (N1), the five`s line', 'b774_middle_cut.txt', r'(?m)^### The five: [^\n]*'),
+                ('the ceiling witness of (L)(n), its line', 'b774_middle_cut.txt', r'(?m)^### The witness whole: [^\n]*'),
+                ('the dispatch tool for the three kernels by its own controls, committed before its first dispatch', 'b774_controls_control.txt'),
+                ('the kernel route for the act`s three kernels, its planted control read before and clean after', 'b774_repair_controls.txt')]),
+            ('THE TAG, THE LIBRARY AND THE PRINTS ((R384)(6), (7), (8))', [
+                ('(6): the fifteen files v0.14.0 lacks, each built at its toolchain, the verdict', 'b774_lv_tag.txt', r'(?m)^  EACH OF THE FIFTEEN BUILDS[^\n]*'),
+                ('(7): the library read at the kernel`s pin with no Lean written, the verdict', 'b774_library.txt', r'(?m)^  NONE IS FOUND\.[^\n]*'),
+                ('(8) and (P): the names the kernels` targets cannot reach', 'b774_axiom_prints.txt', r"(?m)^## NAMES THE KERNELS' TARGETS CANNOT REACH \(\(8\)\): [^\n]*")]),
+            ('THE LEDGER LINES (N4)', [
+                ('the ledger tool`s named lines, each read at the papers` HEAD before the write, its foot', 'b774_ledgers.txt', r'FOOT:(?m)(?<=^### ### \*\*)THE NAMED LINES: [^\n]*'),
+                ('the ledger lines appended at the end of OPEN_TRAILS and committed in the papers, no line above its end moved', 'b774_ledgers.txt')]),
+            ('THE STANDING CHANGE ((R384)(10)(d) as amended)', [
+                ('(10)(d) as the author`s word of 2026-12-01 amends it, v1.40.0, its planted controls', 'b774_standing_v1400.txt'),
+                ('the research instruments reproduced, tools/research/reproduce.py`s full run', 'b774_reproduce.txt')]),
             ('THE ROSTER', [
                 ('the roster read by tools/standing/orders.py, its count at PLACE-papers HEAD', 'b774_orders.txt', r'(?m)(?<=^### ### \*\*)ORDERS \d+ ; OPEN \d+ ; CLOSED \d+')]),
-            ('THE NAME AND ADDRESS ((R384)(11))', [
+            ('THE NAME AND ADDRESS ((R384)(13))', [
                 ('the scan over every commit and bank of the act, the counts alone', 'b774_address_scan.txt')]),
             ('THE TOUCH READ (standing clauses v9)', [
 #⟪END⟫
 #⟪SECTION closing 8⟫
     '    kernels written, N5`s clause as the ferry words it: ' + FF.n5_clause_of(rd('%s_ferry.txt' % ACT)) + ' ;',   # ### v1.10.0, (R365)(2)(vi): composed, not carried
-    # ### b772, Component 4 (the Edit tool, 2026-11-29, where b771's lines stood under b772's name; b771's in git at tools/acts/b771.py,
-    # ### its closing 8): (R382)(11) -- nothing built, no dispatch sent, main moved by nothing and no tag cut; b770's statements cited by
-    # ### commit on push-b770-proof; no branch deleted; N2 to N5 as (R382)'s expectations word them (data/b772_ferry.txt :76)
-    '    SIDE-explicit-formula as (R384)(11) holds it: nothing built and no dispatch sent ; ' + WL.WEIL_BRANCH[0] + ' at ' + WL.WEIL_BRANCH[1][:8] + ', b770`s thirteen statements, cited by commit and written by nothing ; main entering at ' + WL.EF_BASE[:8] + ', ' + _K5_MAIN + ', never forced ; ' + WL.ZQ_TAG[0] + ' to ' + WL.WEIL_TAG_B768[0] + ' peeling as before, no tag beyond ' + WL.WEIL_TAG_CEILING + ' ;',
-    '    the local main of SIDE-explicit-formula unmoved ; SIDE-dirichlet-mod-24`s main ' + WL.M24_MAIN + ' and ' + WL.M24_TAG[0] + ' peeling to ' + WL.M24_TAG[2][:8] + ', unmoved, nothing pushed there ;',
+    # ### b774, Component 4 (the Edit tool, 2026-12-01, where b773's lines stood under b774's name; b773's in git at tools/acts/b773.py,
+    # ### its closing 8): the kernels (R384) and part 2 name, each main, branch and tag as the worklist reads them; the dispatches by run;
+    # ### N1 to N5 as (R384)'s expectations word them (data/b774_ferry.txt :80); the holds of (13); the four runs the author's word of
+    # ### 2026-12-01 moves to the deposit act
+    '    SIDE-explicit-formula as (R384)(5)(a), (4), (5)(b) and (L)(j) write it: main ' + _K5_MAIN + ', never forced ; ' + WL.WEIL_BRANCH[0] + ' at ' + WL.WEIL_BRANCH[1][:8] + ' kept, b770`s thirteen statements built at main ; ' + WL.ZQ_TAG[0] + ' to ' + WL.WEIL_TAG_B768[0] + ' peeling as before, no tag beyond ' + WL.WEIL_TAG_CEILING + ' ;',
+    '    SIDE-kernel and SIDE-lv-conservation as (L)(b), (L)(c), (4)(e), (5)(d), (L)(m), (6), (5)(e) and (8) write them: ' + ' ; '.join('%s %s at %s' % (k_, t_, c_[:8]) for k_, t_, _o, c_ in WL.ORDER_TAGS) + ', each cut by tools/push_gated.sh and peeled equal locally and at the remote ; SIDE-kernel`s phase-1.5 one README line at 968b311e, pushed, not forced ; SIDE-dirichlet-mod-24`s main ' + WL.M24_MAIN + ' and ' + WL.M24_TAG[0] + ' peeling to ' + WL.M24_TAG[2][:8] + ', unmoved, nothing pushed there ;',
     '    the held branches of SIDE-explicit-formula at their tips, none removed, zq-b730 at ' + WL.ZQ_TIP[:8] + ' unmoved ; ' + ', '.join(b_ for b_, _t in (WL.WEIL_BRANCH_B768, WL.WEIL_BRANCH_B767, WL.WEIL_BRANCH_B766, WL.WEIL_BRANCH_B765, WL.WEIL_BRANCH_B764, WL.ARITH_BRANCH_B763, WL.ORDER_BRANCHES_B763[1], WL.WEIL_BRANCH_B763, WL.ORDER_BRANCHES_B763[0])) + ' kept ; ' + _K5_DEL + ' ; the rebuild-b721 branches of the wave 1 kernels as b774 found them ;',
-    '    no runner dispatch in SIDE-explicit-formula or SIDE-dirichlet-mod-24, the cap ' + str(WL.MAX_DISPATCHES) + ' ((R384)(11), N1), ' + str(len(WL.EF_RUNS) + len(WL.M24_RUNS)) + ' run ids in the worklist ; no pin moved ;',
+    '    dispatches ' + str(len(WL.EF_RUNS) + len(WL.SK_RUNS) + len(WL.LV_RUNS)) + ' of the cap ' + str(WL.MAX_DISPATCHES) + ' ((R384)(3), (8)), each by tools/b774_controls.py with its read row, one run read before the next in its kernel: SIDE-explicit-formula ' + ', '.join(str(r_) for r_ in WL.EF_RUNS) + ' ; SIDE-kernel ' + ', '.join(str(r_) for r_ in WL.SK_RUNS) + ' ; SIDE-lv-conservation ' + ', '.join(str(r_) for r_ in WL.LV_RUNS) + ' ; no pin moved ;',
     '    port-b707 of SIDE-lv-conservation at b712`s tip cb0aea56, KEPT, its tag v0.14.0 unmoved ; SIDE-lv-conservation`s deposit v0.10.0 unmoved ;',
-    '    SIDE-faces-join`s main 11a472b9 with its tag v0.1.0 unmoved ; N1: no lean or lake process on this host ; free memory read before each record route, suite part and dispatch ;',
-    '    no branch deleted at step zero or after, the worklist`s DELETE none, b773`s push-b773-closing, push-b773-preroot and push-b773-record standing in the relay and push-b773-preroot and push-b773-record in PLACE-papers (relay data/b774_events.txt (15)) ; N2: the step-zero reads and the chain read before a write (relay data/b774_stepzero.txt :5), the scan copy run by the one-call tool at the opening row before that row committed it (relay data/b774_misses.txt (7)) ; tools/standing/ at ' + WL.STANDING_VERSION + ' throughout, no standing change ordered by (R384) ; each tool this act wrote committed before its run, a count, a read, a search or a compile check naming its path being no run ; the kernel`s main moved by nothing ; the (W) regeneration and the pre-lock dry before the lock gate, the lock block in the lock commit, the scan over the staged set before every commit to its own bank ;',
-    # ### b773, Component 4 (the Edit tool, 2026-11-30): N3 to N5 as (R383)'s expectations word them (data/b773_ferry.txt :75), where
-    # ### b772's slices, replay and two-file N5 stood under b773's name (b772's in git at tools/acts/b772.py, its closing 8)
-    '    N3: each group of (5) committed before the next was begun, [G1] to [G9] (relay data/b774_steps.json) ; each text entered one time, ' + ('%d entered, %d left out, %d not found' % _TX5 if _TX5 else 'the count NOT READ') + ' (relay data/b774_ledgers_g1.txt, data/b774_ledgers_g2.txt, data/b774_facts_g4.txt, data/b774_biblio_g5.txt) ;',
-    '    N4: each named line read before its text or its item was filed, each difference printed NOT AS NAMED and its item left out (relay data/b774_fact_items_read.txt, one section for each group) ;',
-    '    N5: PLACE-papers takes this act`s ledger lines, errata entries, bibliography rows, the two lines at the method canon`s end and the line beneath the held document`s status line, and the entry and the trail ; no paper sentence ; ERRATA, OPEN_TRAILS, FINDINGS, REGISTRY, BIBLIOGRAPHY and the canon each a byte prefix of its new bytes, no line above their ends moved ; the held document`s one line inserted beneath its status line, no other byte ; no kernel touched ; the entry`s INTEGRATION line carried from b770`s ferry :41, the paper this act serves read by its title (relay data/b774_ferry.txt :5, data/b774_misses.txt (20)) ;',
-    '    (R384)(11): of PLACE-papers and the other private repositories, what rows (6) to (9) of relay data/b754_rules.txt allow, and of the lines of [Q]`s row (3) their path, line and digest ; no identifier of the author, host folder or account name in anything the act wrote, committed or pushed, the copies of the papers in the Project`s repository carrying theirs as written (relay data/b774_address_scan.txt, data/b774_address_scan_postlock.txt, data/b774_address_scan_commits.txt) ;',
-    '    the commits under the GitHub login and its noreply address ; ' + FF.outbound_clause('gh reads under the GitHub login') + ' ; nothing fetched from the web by the seat (N1) but the standing routes` reads of refs and the address scan`s read of the account`s login at each commit (relay data/b774_misses.txt (1)) ;',
-    # ### b773, Component 4 (the Edit tool, 2026-11-30): the holds of (R383)(11) and the act's PLACE-papers writes (the seven files of the
-    # ### worklist's PP_EDITED), where b772's FINDINGS and OPEN_TRAILS alone stood under b773's name
-    '    (R384)(11): nothing deposited ; no Zenodo call ; no draft standing, the draft 23228113 discarded at b749 (REGISTRY :1247) and none made ; no anchor edited ; the orders entered, closed, retired, carried or served as entries (k), (l), (y), (aa), (ac), (ad), (ae), (af), (an) and (av) word them, by [G3] and [G8] (relay data/b774_orders_g3.txt, data/b774_lines_g8.txt), no other ;',
-    '    on PLACE-papers main, ERRATA (ten entries and the rider), OPEN_TRAILS (the ledger lines of [G1] to [G8] and the trail), REGISTRY ([V1]), BIBLIOGRAPHY (five rows), the method canon (the two lines at its end), the held document (one line beneath its status line) and FINDINGS (the entry, the corrigendum for b773 in it) ; no sentence of a paper written ; no paper moved or renamed ;',
+    '    SIDE-faces-join`s main 11a472b9 with its tag v0.1.0 unmoved ; the held branches of SIDE-explicit-formula at their tips, none removed, zq-b730 at ' + WL.ZQ_TIP[:8] + ' unmoved ; ' + _K5_DEL + ' ; the rebuild-b721 branches of the wave 1 kernels as b774 found them ;',
+    '    no branch deleted at step zero or after, the worklist`s DELETE none, b773`s push-b773-closing, push-b773-preroot and push-b773-record standing in the relay and push-b773-preroot and push-b773-record in PLACE-papers (relay data/b774_events.txt (18)) ;',
+    '    N1: each compiled statement read at its text and graded before its axioms were printed, the reading beside the print (relay data/b774_middle_cut.txt, data/b774_axiom_prints.txt) ; no lean or lake process on this host ; free memory read before each record route, suite part and dispatch ;',
+    '    N2: the step-zero reads and the chain read before a write (relay data/b774_stepzero.txt :5) ; each tool this act wrote committed before the command that executes it (relay data/b774_steps.json), a count, a read, a search or a compile check naming its path being no run, the record`s dry over an uncommitted port a defect (relay data/b774_defects.txt (o)) ; tools/standing/ from ' + WL.STANDING_VERSION_ENTERING + ' to ' + WL.STANDING_VERSION + ' by (10)(d) as amended and the kernel route, each with its planted controls, committed before its first use ; the (W) regeneration and the pre-lock dry before the lock gate, the lock block in the lock commit, the scan over the staged set before every commit to its own bank ;',
+    '    N3: SIDE-explicit-formula`s main moved forward to ' + WL.WEIL_BRANCH[0] + ' at ' + WL.WEIL_BRANCH[1][:8] + ' before any other commit of this act landed there, its first act commit bbb6b1e4 with that tip for its parent (relay data/b774_touch.txt) ;',
+    '    N4: PLACE-papers takes this act`s ledger lines, appended at the end of OPEN_TRAILS (relay data/b774_ledgers.txt), and the entry and the trail ; no paper sentence ; no line above the end of OPEN_TRAILS, FINDINGS or REGISTRY moved, each a byte prefix of its new bytes ;',
+    '    N5: each kernel takes the files (R384) and part 2 name and no other source file ; no tag moved and no branch removed ; the entry`s INTEGRATION line the papers this act serves, read by their titles (relay data/b774_ferry.txt :4) ;',
+    '    (R384)(13): of PLACE-papers and the other private repositories, what rows (6) to (9) of relay data/b754_rules.txt allow, and of the lines of [Q]`s row (3) their path, line and digest ; no identifier of the author, host folder or account name in anything the act wrote, committed or pushed (relay data/b774_address_scan.txt, data/b774_address_scan_postlock.txt, data/b774_address_scan_commits.txt) ;',
+    '    the commits under the GitHub login and its noreply address ; ' + FF.outbound_clause('gh reads under the GitHub login') + ' ; nothing fetched from the web by the seat but the standing routes` reads of refs, the dispatches` runs and their artifacts, and the address scan`s read of the account`s login at each commit ;',
+    '    (R384)(13): nothing deposited ; no Zenodo call ; no draft standing and none made ; no anchor edited ; the orders entered and closed by the ledger lines alone, W-ORD-ANNEX-D-SINGLE-ZERO entered and three closed (relay data/b774_ledgers.txt, data/b774_orders.txt), no other ;',
+    '    on PLACE-papers main, OPEN_TRAILS (the ledger lines and the trail) and FINDINGS (the entry, the corrigendum for b773 in it) ; ERRATA, REGISTRY and BIBLIOGRAPHY unwritten ; no sentence of a paper written ; no paper moved or renamed ;',
     '    no FOUNDATIONS or faces page byte ; data/act_roots.txt (b774`s root) and the corrigenda bank appended ; data/act_current.json written at step zero ; data/arm_tags.json unedited ; no rules bank written, data/b754_rules.txt not rewritten ; the standing clauses` bank not rewritten ;',
-    '    tools/standing/ at ' + WL.STANDING_VERSION + ', entering at ' + WL.STANDING_VERSION_ENTERING + ', no standing commit at this act ; the act`s tools tools/b774_*.py, each committed before its run ; ' + (('HANDOFF.md written once by tools/standing/handoff.py before the gate, at relay ' + WL.HANDOFF_COMMIT[:8]) if WL.HANDOFF_COMMIT else 'HANDOFF.md not written') + ' ; act_current`s shared_edits as standing/carry.py shared reads them ; the Project`s repository written by its builder alone at [23a] from the close`s own export ([K24]) ; the mirror zip and the two ledgers` cuts written outside every repository by tools/mirror_build.ps1 over the',
+    '    tools/standing/ at ' + WL.STANDING_VERSION + ', entering at ' + WL.STANDING_VERSION_ENTERING + ', its commits at this act relay ab982967 (v1.40.0) and 108f6dbe (v1.40.1) ; the act`s tools tools/b774_*.py, each committed before its run ; ' + (('HANDOFF.md written once by tools/standing/handoff.py before the gate, at relay ' + WL.HANDOFF_COMMIT[:8]) if WL.HANDOFF_COMMIT else 'HANDOFF.md not written') + ' ; act_current`s shared_edits as standing/carry.py shared reads them ;',
+    '    MOVED TO THE DEPOSIT ACT by the author`s word of 2026-12-01 (relay data/b774_amendments.json row 1, (2)), this act depositing nothing: the pass in the previous act`s mode, the post-push suite, the mirror and the Project set ; no mirror zip or ledgers` cut built and the Project`s repository not written by this act ; one read of each remote`s head after the pushes, compared with the pushed commits, in the post-push suite`s place (relay data/b774_remote_heads.txt) ;',
+]
+# ### b774, Component 4 (the Edit tool, 2026-12-01): b773's carried line on the mirror's build (closing.tpl's (W) of the mirror zip and
+# ### the ledgers' cuts) ends on the line below, which the counter flags and the seat does not read; at this act the mirror is moved to
+# ### the deposit act, so that line stands in a list of its own, kept and read by nothing, and KERNEL_LINES closes above it
+_K8_B773_TAIL = [
     '    roster it reads from PLACE-papers main, the builder`s state file tools/mirror_prevbuild.json written at the build and named in (W) ; nothing of any patent written',
 #⟪END⟫
 #⟪SECTION closing 9⟫
-    '    (a) ### **THE NEXT, AS (R384)(10) AND THE AUTHOR`S WORDS ORDER IT**: ' + WL.NEXT + '.',   # ### b769: (13) gives the root's question; b772 (the Edit tool, 2026-11-29): (R382)'s (10)
+    '    (a) ### **THE NEXT, AS (R384)(12) AND THE AUTHOR`S WORDS ORDER IT**: ' + WL.NEXT + '.',   # ### b769: (13) gives the root's question; b772 (the Edit tool, 2026-11-29): (R382)'s (10); b774 (the Edit tool, 2026-12-01): (R384)'s (12)
 #⟪END⟫
 #⟪SECTION closing 10⟫
     # ### b772, Component 4 (the Edit tool, 2026-11-29): b772's next-act items, where b771's stood under b772's name -- (R382)(10)'s one
@@ -1879,33 +1987,77 @@ _K5_DEL = 'no kernel branch removed by this act; %s kept at %s, %s at %s, %s at 
     # ### b773, Component 4 (the Edit tool, 2026-11-30): b773's next-act items, where b772's stood under b773's name -- (R383)(10)'s one
     # ### question at the root; (6)'s carried items one line each; (5)'s texts count and [G9]'s three counts one line each; the items left
     # ### out or not found, each passing to the act after; (8)'s measure; the misses and defects for the next corrigendum
-    '    (c) For the next act, each from its bank: the root`s one question ((R384)(10)), THE LEAN ACT OF THE MIDDLE CUT WITH THE PRINTS under a ruling the navigator delivers after this act`s closing, or the papers` texts, or another the author names, its answer in relay data/b774_author_answers.txt ;',
-    '        CARRIED to the Lean act of the middle cut ((R384)(6)): the README line of entry (i), the statements of entry (ao) and the prints of the declarations A Place to Stand cites ;',
-    '        CARRIED to the act of the papers` texts ((R384)(6)): the editions of entries (o) and (aj) ;',
-    '        CARRIED to the act that stages the front pages ((R384)(6)): the wave`s name of entry (at) ;',
-    '        THE TEXTS ((R384)(5)): ' + ('%d entered, %d left out, %d not found' % _TX5 if _TX5 else 'the count NOT READ') + ', the 24 of the delivery and [A6], each one time (relay data/b774_ledgers_g1.txt, data/b774_ledgers_g2.txt, data/b774_facts_g4.txt, data/b774_biblio_g5.txt) ;',
-    '        [G9] ((R384)(5)): ' + (('%s ; ZEROS %s ; CURVES %s ; POINTS %s, ON EACH OF THE TWO FORMS ; EXCEPTIONS %s' % _RV5.groups()) if _RV5 else 'NOT READ') + ' (relay data/b774_rcurve_rerun.txt), entered as a control ; W-ORD-RCURVE-RERUN open, its remaining step the monograph`s field at the act of the papers` texts ;',
-    '        PASSING TO THE ACT AFTER: the item k1 of entry (k), left out NOT AS NAMED at [G3] ; the item t2 of entry (t), left out NOT AS NAMED, and t4 NOT FOUND, at [G4] ; W-ORD-B518-FLOAT carried to a priced re-run at [G8] ; the tasks of entry (u) not priced or not located ; b763`s row of entry (ae) (relay data/b774_fact_items_read.txt, data/b774_misses.txt (12), (13), (16), (18)) ;',
-    '        THIS CLOSE ((R384)(8)): its hours from its first Component 4 row to the closing commit, printed in the closing message beside b771`s 15.86 and b773`s 18.03, with the idle hours (relay data/b774_ceiling.txt) and the root`s wait ; b770`s thirteen statements on push-b770-proof at ' + WL.WEIL_BRANCH[1][:8] + ', cited by commit, main ' + _K5_MAIN + ' ;',
-    '        the items of the seat`s read of what the ruling misses, printed again before the lock (relay data/b774_misses.txt) ; the defects of relay data/b774_defects.txt for the next corrigendum ; no draft standing ((R384)(11)).',
+    # ### b774, Component 4 (the Edit tool, 2026-12-01, where b773's next-act items stood under b774's name): (R384)(12)'s one question
+    # ### at the root; (9)'s carried items one line to each act; (1)(e) and (f); (L)(o) and (p) not built, (L)(n)'s pointer carried
+    # ### (misses (9), (11)); the two matters put to the author (misses (14), (15)); this close's hours by the author's word of
+    # ### 2026-12-01, (3); the programs of the dated log of July named by no name ((R384)(13), N5's clause on the author's own data)
+    '    (c) For the next act, each from its bank: the root`s one question ((R384)(12)), the act of the papers` texts under a ruling of its own, or the reads, or another the author names, its answer in relay data/b774_author_answers.txt ;',
+    '        CARRIED to the Lean act`s second cut ((R384)(9)): rows 8 and 10 to 14, each by its clause, with the prints of what compiles, under a ruling of its own after the act of the papers` texts ;',
+    '        CARRIED to the act of the papers` texts ((R384)(9), (1)(f)): the ERRATA entry and fact item for Theorem 8.5 of The Trivium Identity Subspace ; the ERRATA entry for the widths from 34 to 60 ; the move of the five-door table`s fixed address ; the literature bank for the census`s references ; BIBLIOGRAPHY rows for the two sources the author fetched ; tools/class_scheme.py on each edition whose head note on the classes` numbering leaves ; REGISTRY`s row for The Findings as They Stand v0_7 ;',
+    '        CARRIED to an act that computes and banks ((R384)(9), (1)(e)): Omar`s second quantity at the control ; the modulus of the derivative at the located zero ; the average of the prime part of the Li coefficients at zeta, the control and the Davenport-Heilbronn function, after the search for the two programs the dated log of July names ; W-ORD-B518-FLOAT`s priced re-run ;',
+    '        CARRIED to the next act that edits tools and to the ruling of the reads ((R384)(9)): the masking tool taking the profile folder as a role ; the concordance by result generated at each close ; the read of the vendored series for Keiper`s identity, after which (L)(o) is built ; the sweep of the kernels` refs ; the declaration index ; deposited against pushed ; the chain of editions ;',
+    '        NOT BUILT AT THIS ACT: (L)(o), W-ORD-KEIPER-FACE standing at its price ((R384)(4)(c)) ; (p), W-ORD-DETECTION-DUAL standing at its price (relay data/b774_misses.txt (9)) ; (L)(n)`s pointer in SIDE-kernel, no SIDE-kernel commit of this act following SIDE-explicit-formula`s tag (relay data/b774_misses.txt (11)) ;',
+    '        PUT TO THE AUTHOR WITH THE CLOSING: the row of FINDINGS.md :4225 against N4 ; W-ORD-STATEMENT-FILE`s status (relay data/b774_misses.txt (14), (15)) ;',
+    '        THIS CLOSE (the author`s word of 2026-12-01, (3)): its hours step by step from the lock, waits apart, beside b773`s 14.80, in this record below the mirror line, and with the closing commit`s own row in the closing message ; b770`s thirteen statements at SIDE-explicit-formula`s main ' + _K5_MAIN + ' ;',
+    '        the items of the seat`s read of what the ruling misses, printed again before the lock (relay data/b774_misses.txt) ; the defects of relay data/b774_defects.txt for the next corrigendum ; no draft standing ((R384)(13)).',
 #⟪END⟫
 #⟪SECTION closing 12⟫
     '        port-b707 of SIDE-lv-conservation (at the remote at cb0aea56, tagged v0.14.0); keiper-b725 at ' + WL.EF_BRANCHES[0][1][:8] + ', c2-b725 at ' + WL.EF_BRANCHES[1][1][:8] + ', detect-b729 at ' + WL.EF_BRANCHES[2][1][:8] + ' and zq-b730 at ' + WL.EF_BRANCHES[3][1][:8] + ' of',
     '        SIDE-explicit-formula, off main, zq-b730 carrying the tag v0.38 at 14ca5725 and b745`s Lean past it to 1e658870, unmoved this act; ' + WL.WEIL_BRANCH_B759[0] + ', removed at the kernel`s remote by b760, its local branch on the clone kept at ' + WL.WEIL_BRANCH_B759[1][:8] + ';',
     '        ' + ', '.join('%s at %s' % (b_, t_[:8]) for b_, t_ in (WL.ARITH_BRANCH_B763, WL.ORDER_BRANCHES_B763[1], WL.WEIL_BRANCH_B763, WL.ORDER_BRANCHES_B763[0])) + ' of SIDE-explicit-formula, b763`s, ' + WL.WEIL_BRANCH_B764[0] + ' at ' + WL.WEIL_BRANCH_B764[1][:8] + ', b764`s, ' + WL.WEIL_BRANCH_B765[0] + ' at ' + WL.WEIL_BRANCH_B765[1][:8] + ', b765`s, ' + WL.WEIL_BRANCH_B766[0] + ' at ' + WL.WEIL_BRANCH_B766[1][:8] + ', b766`s, ' + WL.WEIL_BRANCH_B767[0] + ' at ' + WL.WEIL_BRANCH_B767[1][:8] + ', b767`s, ' + WL.WEIL_BRANCH_B768[0] + ' at ' + WL.WEIL_BRANCH_B768[1][:8] + ', b768`s, and ' + WL.WEIL_BRANCH[0] + ' at ' + WL.WEIL_BRANCH[1][:8] + ', b770`s, at the remote and on the clone, kept, its Lean cited there by commit ;',   # ### b770 step zero ((R380)(9)): b768's form, push-b768-proof b768's (the carry's shift had read it b769's); b771 (the Edit tool): push-b770-proof b770's, where b770's words read it this act's
+    '        b774`s kernel branches, kept, none removed ((R384)(13)): ' + ' ; '.join('%s of %s at %s%s' % (r_[1][len('refs/heads/'):], r_[0], r_[2][:8], ', at the remote and on the clone' if any(x_[0] == r_[0] and x_[1] == 'refs/remotes/origin/' + r_[1][len('refs/heads/'):] for x_ in WL.KERNEL_REFS_LEFT) else ', on the clone alone, never pushed') for r_ in WL.KERNEL_REFS_LEFT if r_[1].startswith('refs/heads/push-b774-')) + ' ;',   # ### b774, Component 4 (the Edit tool, 2026-12-01): the act's own kernel branches from the worklist's KERNEL_REFS_LEFT, none typed
     '        push-b757-workflow of SIDE-dirichlet-mod-24, a local branch of its clone, merged into its main at ' + WL.M24_MAIN + '; scratch-b724 of SIDE-lv-conservation; corrigendum-b723 of relay;',
     '        challenge-b720-h2-sign-iff-rh of SIDE-explicit-formula; the pin-b718-de5ce8a9 branches; the rebuild-b721 branches of the wave 1 kernels as b774 found them.',
     '    (g) This act`s closing push-out bank gains the as-of lines after its push; the next act commits it.',
 #⟪END⟫
 #⟪SECTION closing 13⟫
-          'written ((R384)(11)), SIDE-explicit-formula among them, nothing built and no dispatch sent, the workflow`s file changed by nothing ; '
-          'SIDE-explicit-formula main %s (' + _K5_MAIN + '), v0.37 %s, v0.17 %s, v0.38 peeling to ' + WL.ZQ_TAG[2][:12] + ', v0.39 to ' + WL.WEIL_TAG_B768[0] + ' as the acts before this one cut them, no tag beyond ' + WL.WEIL_TAG_CEILING + ', ' + WL.WEIL_BRANCH[0] + ' at ' + WL.WEIL_BRANCH[1][:8] + ' (b770`s, kept), '   # ### b771, Component 4 (the Edit tool): no kernel written, where b770's files of (4) on its branch stood under b771's name
+          'written beyond the three (R384) and part 2 name, each by its runs ((R384) N5) ; '
+          'SIDE-explicit-formula main %s (' + _K5_MAIN + '), v0.37 %s, v0.17 %s, v0.38 peeling to ' + WL.ZQ_TAG[2][:12] + ', v0.39 to ' + WL.WEIL_TAG_B768[0] + ' as the acts before this one cut them, no tag beyond ' + WL.WEIL_TAG_CEILING + ', ' + WL.WEIL_BRANCH[0] + ' at ' + WL.WEIL_BRANCH[1][:8] + ' (b770`s, kept), '   # ### b771, Component 4 (the Edit tool): no kernel written, where b770's files of (4) on its branch stood under b771's name; b774, Component 4 (the Edit tool, 2026-12-01): the three kernels written, where b773's "none written" stood under b774's name
           + 'the held branches off main, the challenge branch '
-          + WL.CHALLENGE_BRANCH + ' at ' + WL.CHALLENGE_TIP[:12] + ' standing ; SIDE-lv-conservation main %s (b735`s [41]), '
+          + WL.CHALLENGE_BRANCH + ' at ' + WL.CHALLENGE_TIP[:12] + ' standing ; SIDE-kernel main ' + g('D:/SIDE-kernel', 'rev-parse', 'main')[:12] + ' (' + ', '.join('%s at %s' % (t_, c_[:8]) for k_, t_, _o, c_ in WL.ORDER_TAGS if k_ == 'SIDE-kernel') + ') ; '
+          + 'SIDE-lv-conservation main %s (' + ', '.join('%s at %s' % (t_, c_[:8]) for k_, t_, _o, c_ in WL.ORDER_TAGS if k_ == 'SIDE-lv-conservation') + ', by the port of v0.14.0), '
 #⟪END⟫
 #⟪SECTION closing 14⟫
     # ### b772: 22 standing commits, v1.38.35 to v1.39.21, the five slices of (4) each with its planted controls, the replay tool of (5) and
     # ### the carry of (5)'s first sentence (tools/standing/legacy.py); b771's two, v1.38.33 to v1.38.35 by [K34] and [K35], before them
+    # ### b774, Component 4 (the Edit tool, 2026-12-01): the author's word of 2026-12-01 amending (R384), (2) and (3) -- the remote heads in
+    # ### the post-push suite's place, by their bank's verdict line, the moves read through tools/standing/legacy.py; this close's hours
+    # ### step by step from the lock to the last step row before this record, each from the step bank, the waits apart (each prompt's call
+    # ### to its answer in the answers bank), beside b773's 14.80 (its rows 41 to 81, from its first Component 4 row) and this act's own
+    # ### hours from its first Component 4 row; the closing commit's own row and its hours in the closing message
+    import datetime as _dt74
+    _mv74 = __import__('standing.legacy', fromlist=['moves']).moves(ACT, D)
+    _rh74 = rd('%s_remote_heads.txt' % ACT)
+    L += ['### THE POST-PUSH SUITE ((R384) as the author`s word of 2026-12-01 amends it, (2)): ' + (
+        ('MOVED TO THE DEPOSIT ACT, this act depositing nothing; one read of each remote`s head after the pushes, compared with the pushed '
+         'commits, stands in its place (relay data/%s_remote_heads.txt): %s' % (ACT, vtail(_rh74) if _rh74 else '### NOT YET WRITTEN (the close`s step [20], after the record`s pushes)'))
+        if 'postpush' in _mv74['moves'] else 'NOT MOVED -- its bank read in the commits section below'), '']
+    _ts74 = lambda s_: _dt74.datetime.strptime(s_[:19], '%Y-%m-%dT%H:%M:%S')   # noqa: E731
+    _sr74 = (jl('%s_steps.json' % ACT) or {}).get('rows') or []
+    _lk74 = next((i_ for i_, r_ in enumerate(_sr74) if r_.get('phase') == 'lock'), None)
+    _c474 = next((i_ for i_, r_ in enumerate(_sr74) if r_.get('phase') == 'component 4'), None)
+    _aq74 = rd('%s_author_answers.txt' % ACT) if os.path.exists(os.path.join(D, '%s_author_answers.txt' % ACT)) else ''
+    _wt74 = [(_ts74(a_), _ts74(b_)) for a_, b_ in re.findall(r'(?ms)^### CALL [^\n]*?, (\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)[.\d]*Z\)$.*?^RESULT \(transcript line \d+, (\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)', _aq74)]
+    _hd74 = '### THIS CLOSE`S HOURS, STEP BY STEP ((R384) as the author`s word of 2026-12-01 amends it, (3); relay data/%s_steps.json, the waits from relay data/%s_author_answers.txt)' % (ACT, ACT)
+    if _lk74 is None:
+        L += [_hd74 + ': ### THE LOCK NOT YET WRITTEN -- no step from the lock to read (a dry run before the lock)', '']
+    else:
+        _hl74, _tot74, _ws74 = [], 0.0, 0.0
+        for i_ in range(_lk74, len(_sr74)):
+            r_ = _sr74[i_]
+            t1_ = _ts74(r_['at'])
+            t0_ = _ts74(_sr74[i_ - 1]['at']) if i_ > _lk74 else t1_
+            d_ = (t1_ - t0_).total_seconds() / 3600.0
+            w_ = sum(max(0.0, (min(b_, t1_) - max(a_, t0_)).total_seconds()) for a_, b_ in _wt74) / 3600.0
+            _tot74, _ws74 = _tot74 + d_, _ws74 + w_
+            _hl74.append('      row %d, %s, %s %s at %s : %.2f h%s ; %s' % (i_ + 1, r_.get('phase', '-'), r_.get('repo', '-'), (r_.get('commit') or '')[:8], r_['at'],
+                                                                         d_, (' (of it waiting %.2f h)' % w_) if w_ else '', (r_.get('subject') or '')[:90]))
+        _c4h74 = ((_ts74(_sr74[-1]['at']) - _ts74(_sr74[_c474]['at'])).total_seconds() / 3600.0) if _c474 is not None else None
+        L += [_hd74 + (': from the lock (row %d, %s) to the last step row before this record (row %d, %s): %.2f h, the waits %.2f h apart, %.2f h '
+                       'at work ; from the first Component 4 row (row %s), the base of b773`s figure, %s h ; b773`s close 14.80 h (its rows 41 to 81) ; '
+                       'the closing commit`s own row and its hours in the closing message' % (
+                           _lk74 + 1, _sr74[_lk74]['at'], len(_sr74), _sr74[-1]['at'], _tot74, _ws74, _tot74 - _ws74,
+                           (_c474 + 1) if _c474 is not None else '-', ('%.2f' % _c4h74) if _c4h74 is not None else '-'))] + _hl74 + ['']
 #⟪END⟫
 #⟪SECTION record 1⟫
     # ### b770 step zero ((R380)(4), (9), (12), N5, the Edit tool, 2026-11-26): the record's kernels route in b768's form from
@@ -2624,7 +2776,13 @@ _K5_DEL = 'no kernel branch removed by this act; %s kept at %s, %s at %s, %s at 
     """N1 (R384), data/b774_ferry.txt :75: "no lean process runs on this host and no dispatch is sent; nothing is fetched from the web by
     the seat." (b774, Component 4, the Edit tool, 2026-11-30: b773's N1 word for word, its grader carried with its cites set to b774's
     ferry -- the expectations at :75, the holds at (11), :53: "Nothing is built and no dispatch is sent"; the standing routes' reads of
-    refs printed beside N1 at the close, data/b774_misses.txt (1).) Read: no seat command running lean or lake (the command bank's local reading); no dispatch of any kernel -- no dispatch
+    refs printed beside N1 at the close.) b774, Component 4 (the Edit tool, 2026-12-01): that text is b773's N1, carried under b774's name
+    by the carry; (R384)'s N1 (data/b774_ferry.txt :80) reads "each compiled statement is read at its text and graded before its axioms
+    are printed, and the bank holds the reading beside the print". Read: the order bank's verdict (data/b774_n1_order.txt, read from the
+    transcript: each section's grade written before the first read of an axioms file that printed it, AFTER 0); each section of the
+    order bank naming its run; the middle cut holding the readings (READ: and GRADE on its statement lines) and the prints beside them
+    (its AXIOMS lines and data/b774_axiom_prints.txt's printed lines in (P)'s form, each naming its run); beside it, as b773's: no seat
+    command running lean or lake, and each record route under the holds. b773's reading, kept as it stood: Read: no seat command running lean or lake (the command bank's local reading); no dispatch of any kernel -- no dispatch
     command in the capture, no dispatch, read or refused row, the worklist's runs empty, both caps 0 and no kind; no outbound request of a
     web kind in the command bank (no web search or fetch and no subagent prompt naming a URL) and no shell command carrying a web client
     outside quotes; each record route under the holds, the record tool's main asking standing.hold.refuses before any route (record.tpl,
@@ -2652,6 +2810,9 @@ _K5_DEL = 'no kernel branch removed by this act; %s kept at %s, %s at %s, %s at 
     # ### which (R381) has none of, in place of b770's reader of its 40 dispatches, their items, kinds, restores and licences carried under
     # ### b771's name (its items_ok_ indexed MAX_DISPATCHES_KINDS, its lics_ read a preseal words bank b771 does not write); b770's lines
     # ### below, kept as a string, not run
+    # ### b774, Component 4 (the Edit tool, 2026-12-01): b773's live lines of this section (its no-dispatch N1, carried under b774's name),
+    # ### kept as a string, not run; (R384)'s N1 read below them
+    _B773_N1_LIVE = r"""
     rows_ = jl('%s_dispatch_rows.json' % ACT) or []
     shall_ = [r for r in ((cm.get('rows') or []) if cm else []) if r.get('tool') in ('Bash', 'PowerShell')]
     refused_ = _ef_kind(rows_, 'dispatch_refused')
@@ -2667,6 +2828,25 @@ _K5_DEL = 'no kernel branch removed by this act; %s kept at %s, %s at %s, %s at 
     bg_ = [l for l in rdn('%s_hook_refusals.txt' % ACT, optional=True).split(NL) if '| BACKGROUND |' in l]
     bgc_ = [r['n'] for r in ((cm.get('rows') or []) if cm else []) if r.get('bg') and re.search(r'fold\.py"? checks\b|_checks\.py', r.get('cmd') or '')]
     ok = bool(cm) and not seat_lean and nodisp_ and not web_ and not wcl_ and hold_ and not bg_ and not bgc_
+"""
+    # ### (R384) N1: the order bank's verdict and rows (data/b774_n1_order.txt, read from the transcript: each section's grade written
+    # ### before the first read of an axioms file that printed it), each row BEFORE and naming its run; the readings in the middle cut
+    # ### (its statement lines with READ: and a grade) and the prints beside them (its AXIOMS paragraphs, and the prints bank's lines in
+    # ### (P)'s form, each naming its run); no seat command running lean or lake; each record route under the holds (b773's two clauses)
+    no_ = rdn('%s_n1_order.txt' % ACT, optional=True) or ''
+    n1v_ = re.search(r'\*\*N1: SECTIONS (\d+) ; GRADED BEFORE THEIR AXIOMS WERE PRINTED (\d+) ; AFTER (\d+) ;', no_)
+    n1rows_ = re.findall(r'(?ms)^  \((\d+)\) (.*?)(?=^  \(\d+\) |^## |^### |\Z)', no_)
+    n1ok_rows_ = [k_ for k_, t_ in n1rows_ if re.search(r'\bBEFORE\b', t_) and re.search(r'\brun \d{11}\b', t_)]
+    n1_ = bool(n1v_) and n1v_.group(1) == n1v_.group(2) == str(len(n1rows_)) == str(len(n1ok_rows_)) and n1v_.group(3) == '0' and len(n1rows_) > 0
+    mct_ = (rdn('%s_middle_cut.txt' % ACT, optional=True) or '').replace(chr(13), '')
+    mcl_ = [l_ for l_ in mct_.split(NL) if re.match(r'^(?:ROW \d|\(4\)\(e\) ;|\(L\)\(m\) ;|\(5\)\(e\) ;|CEILING WITNESS)', l_)]
+    mcr_ = sum(1 for l_ in mcl_ if 'READ:' in l_)
+    mcg_ = sum(1 for l_ in mcl_ if re.search(r'\bGRADE\b|graded at b770', l_))
+    mca_ = len(re.findall(r'(?m)^AXIOMS ', mct_))
+    apl_ = re.findall(r'(?m)^ +\S+: axioms (?:none|\[[^\]]*\]), [A-Za-z.-]+ at [0-9a-f]{7,}[^;\n]*?, run (\d+)', rdn('%s_axiom_prints.txt' % ACT, optional=True) or '')
+    beside_ = mcr_ > 0 and mcg_ > 0 and mca_ > 0 and len(apl_) > 0
+    hold_ = "__import__('standing.hold', fromlist=['refuses']).refuses('record ' + sys.argv[1])" in g(ROOT, 'show', 'HEAD:tools/standing/fold/record.tpl')
+    ok = bool(cm) and not seat_lean and n1_ and beside_ and hold_
     _B770_N1 = r"""   # ### b773's lines of this section, kept as a string, not run
     rows_ = jl('%s_dispatch_rows.json' % ACT) or []
     shall_ = [r for r in ((cm.get('rows') or []) if cm else []) if r.get('tool') in ('Bash', 'PowerShell')]
@@ -2716,10 +2896,9 @@ _K5_DEL = 'no kernel branch removed by this act; %s kept at %s, %s at %s, %s at 
 """   # ### b771, Component 4: b770's lines of this section above, kept as a string, not run
 #⟪END⟫
 #⟪SECTION record 9⟫
-        'the seat`s commands running lean or lake on this host (relay data/b774_commands.json): %s; no dispatch of any kernel ((R384)(11)): dispatch commands in the capture %s, dispatch rows %d, read rows %d, refused rows %d, the worklist`s runs %d and %d, the caps %s and %s, its kinds %d: %s; nothing fetched from the web by the seat: outbound requests of a web kind (web searches, fetches and subagent prompts naming a URL) %d of %d, shell commands carrying a web client outside quotes %s; each record route under the holds, the record tool`s main asking standing.hold.refuses before any route (tools/standing/fold/record.tpl at HEAD): %s; suite parts sent in the background: %s, refused BACKGROUND: %s' % (
-            (seat_lean or 'NONE') if cm else 'unread', len(disp) if cm else 'unread', len(_ef_kind(rows_, 'dispatch')), len(_ef_kind(rows_, 'read')), len(refused_),
-            len(K.EF_RUNS), len(K.M24_RUNS), K.MAX_DISPATCHES, K.MAX_DISPATCHES_M24, len(K.MAX_DISPATCHES_KINDS), nodisp_,
-            len(web_), len(ob_), wcl_ or 'NONE', hold_, len(bgc_) if cm else 'unread', len(bg_)))   # ### b771, Component 4 (the Edit tool): b769's no-dispatch text without its web reads; b770's text of this slot stands in tools/acts/b770.py record 9, not carried
+        'each compiled statement read at its text and graded before its axioms were printed, the order read from the transcript (relay data/b774_n1_order.txt): %s, its sections %d, each BEFORE and naming its run: %s, as wanted: %s; the reading beside the print (relay data/b774_middle_cut.txt: statement lines %d, READ %d, graded %d, AXIOMS paragraphs %d ; relay data/b774_axiom_prints.txt: lines in (P)`s form naming a run %d): %s; the seat`s commands running lean or lake on this host (relay data/b774_commands.json): %s; each record route under the holds, the record tool`s main asking standing.hold.refuses before any route (tools/standing/fold/record.tpl at HEAD): %s' % (
+            ('SECTIONS %s ; BEFORE %s ; AFTER %s' % n1v_.groups()) if n1v_ else 'its verdict NOT READ', len(n1rows_), ', '.join('(%s)' % k_ for k_ in n1ok_rows_) or 'NONE', n1_,
+            len(mcl_), mcr_, mcg_, mca_, len(apl_), beside_, (seat_lean or 'NONE') if cm else 'unread', hold_))   # ### b774, Component 4 (the Edit tool, 2026-12-01): (R384)'s N1; b773's no-dispatch text of this slot stands in tools/acts/b773.py record 9, not carried
 #⟪END⟫
 #⟪SECTION record 10⟫
 # ### N2 (over b771's objects): the tools' controls before their figures banked this act, (bank, the controls' line, the first figure's line).
@@ -2882,12 +3061,18 @@ def _execs_tool(cmd, tool):
     # ### read's time; b772's form, four times apart ("the first flag read X, the controls Y, the chain read Z, the first write W"), stands in
     # ### git at tools/acts/b772.py
     sz_ = ' '.join(rdn('%s_stepzero.txt' % ACT).split())
-    szm_ = re.search(r'THE STEP-ZERO READS AND THE CHAIN READ before a write: the first flag read with the chain read (\d\d:\d\d:\d\d)Z, '
-                     r'the controls (\d\d:\d\d:\d\d)Z, the first write (\d\d:\d\d:\d\d)Z', sz_)
-    szt_ = [(n_, szm_.group(g_) if szm_ else None) for n_, g_ in (('the first flag read', 1), ('the controls', 2), ('the chain read', 1), ('the first write', 3))]
+    # ### b774, Component 4 (the Edit tool, 2026-12-01): the step-zero bank's :5 carries no time (data/b774_defects.txt (r)); the times read
+    # ### from the transcript stand in the bank's own section, THE TIMES OF THE STEP-ZERO READS (b772's four times apart, and the first
+    # ### route writing the relay beside them). Graded on b773's reading, the first write of any kind (data/b773_stepzero.txt :5, a scratch
+    # ### file); the reading on the first route writing the relay printed beside, not graded
+    szm_ = re.search(r'THE STEP-ZERO READS AND THE CHAIN READ, THEIR TIMES: the first flag read (\d\d:\d\d:\d\d)Z, the controls (\d\d:\d\d:\d\d)Z, '
+                     r'the chain read (\d\d:\d\d:\d\d)Z, the first write (\d\d:\d\d:\d\d)Z \([^)]*\), the first route writing the relay (\d\d:\d\d:\d\d)Z', sz_)
+    szt_ = [(n_, szm_.group(g_) if szm_ else None) for n_, g_ in (('the first flag read', 1), ('the controls', 2), ('the chain read', 3), ('the first write', 4),
+                                                                  ('the first route writing the relay', 5))]
     sze_ = [_hms_epoch(t_) if t_ else None for _n, t_ in szt_]
     actcur_ct_ = ct_(ROOT, K.ACT_CURRENT_COMMIT)
     stepzero_ = all(sze_) and max(sze_[:3]) < sze_[3] < actcur_ct_
+    stepzero_relay_ = all(sze_) and max(sze_[:3]) < sze_[4] < actcur_ct_
     # ### (ii) each tool this act adds, first committed at this act before its first run (the command bank's seat rows, the one-call
     # ### tool's commands left out as b771's arm left them); a standing tool b771's close left committed and this act changed runs its
     # ### committed bytes until the change, and the Edits between are not read by this arm: those are printed apart (mod_), not graded
@@ -3058,12 +3243,12 @@ def _execs_tool(cmd, tool):
 #⟪SECTION record 13⟫
         # ### b772, Component 4 (the Edit tool, 2026-11-29): (R382)'s N2 in its two clauses, b771's text of this slot (its standing moves,
         # ### kernel, keys, plan and registration) not carried, its arms not in (R382)'s N2
-        'the step-zero reads and the chain read before a write (relay data/b774_stepzero.txt :5-:6, read from the transcript at step zero: %s; the first write before the act_current commit %s at %s): %s; each tool this act adds committed before the command that executes it, a count, a read, a search, a compile check or the one-call tool`s command naming its path no run and the Edits between a commit and a later run not read by this arm (tool, its first commit at this act and its time, its first run read from the command bank, runs): %s: %s%s; the standing tools b773`s close left committed and this act changed, their runs before the change b773`s committed bytes, not graded: %s; the (W) regeneration printed in the face: %s; the pre-lock comparison banked with the prev-mode dry: %s; the probe-path refusal banked and clear: %s; the act`s %d commits in the worklist`s order by time, the relay and the papers` repository together: %s (%s); the tools` controls before their figures: %s' % (
+        'the step-zero reads and the chain read before a write (relay data/b774_stepzero.txt, THE TIMES OF THE STEP-ZERO READS, read from the transcript at Component 4: %s; the first write before the act_current commit %s at %s), on b773`s reading, the first write of any kind: %s; on the first route writing the relay: %s (relay data/b774_defects.txt (r)); each tool this act adds committed before the command that executes it, a count, a read, a search, a compile check or the one-call tool`s command naming its path no run and the Edits between a commit and a later run not read by this arm (tool, its first commit at this act and its time, its first run read from the command bank, runs): %s: %s%s; the standing tools b773`s close left committed and this act changed, their runs before the change b773`s committed bytes, not graded: %s; the (W) regeneration printed in the face: %s; the pre-lock comparison banked with the prev-mode dry: %s; the probe-path refusal banked and clear: %s; the act`s %d commits in the worklist`s order by time, the relay and the papers` repository together: %s (%s); the tools` controls before their figures: %s' % (
             ', '.join('%s %s' % (n_, ('%sZ' % t_) if t_ else 'unread') for n_, t_ in szt_), (K.ACT_CURRENT_COMMIT or '-')[:8],
-            time.strftime('%H:%M:%SZ', time.gmtime(actcur_ct_)) if actcur_ct_ else 'unread', stepzero_,
+            time.strftime('%H:%M:%SZ', time.gmtime(actcur_ct_)) if actcur_ct_ else 'unread', stepzero_, stepzero_relay_,
             '; '.join('%s %s@%s first run %s (%d)' % (t_, f_, time.strftime('%H:%M:%SZ', time.gmtime(c_)) if c_ else '-',
                                                      time.strftime('%H:%M:%SZ', time.gmtime(r_)) if r_ else 'none', n_) for t_, f_, c_, r_, n_, _o in runs_) if cmr_ else 'the command bank unread',
-            runs_ok_, (' -- run before its first commit at this act: %s (relay data/b774_misses.txt (7))' % ', '.join(late_)) if late_ else '',
+            runs_ok_, (' -- run before its first commit at this act: %s' % ', '.join(late_)) if late_ else ' -- the record`s dry over the act module`s uncommitted port, an Edit between a commit and a run, not read by this arm (relay data/b774_defects.txt (o))',
             ', '.join(mod_) or 'none', regen_, bool(tz) and 'THE PRE-LOCK DRY IN PREV MODE' in tz.upper(), '**THE PROBE-PATH REFUSAL : CLEAR' in fg_,
             len(chain_), order_, ' '.join('%s %s@%d' % (k_, h_[:8], c_) for k_, (_r, h_), c_ in zip([k_ for k_ in okeys_ if k_ in keyed_], chain_, tm_)),
             ', '.join('%s %s' % (os.path.basename(p), o) for p, o in ctl)))
@@ -4299,7 +4484,13 @@ def _pp_units():
     return units_, hits_, cat_
 #⟪END⟫
 #⟪SECTION record 15⟫
-    """N3 (R384), data/b774_ferry.txt :75: "each group commits before the next is begun, and each text is entered one time, the count
+    """N3 (R384), data/b774_ferry.txt :80: "in SIDE-explicit-formula main is moved forward to the branch of row 6 before any other commit
+    of this act lands there." (b774, Component 4, the Edit tool, 2026-12-01.) Read, in the kernel's clone: the branch push-b770-proof's
+    commits from the entering main ffefddc6 to its tip cc2f3ba8, none this act's; the tip an ancestor of main; main's first parents after
+    the tip each this act's, the first with the tip for its parent; the worklist's kernel commits of that kernel those same commits; the
+    forward move's push capture naming the entering main and the tip. Planted controls: the first act commit read against the entering
+    main for its parent, caught; an act subject planted among the branch's commits, caught. No clause waits on the root prompt.
+    b773's N3 under b774's name, as the carry left it, kept: "each group commits before the next is begun, and each text is entered one time, the count
     printed." (b774, Component 4, the Edit tool, 2026-11-30.) Read: (i) each group of (5), [G1] to [G9], by its commits in the worklist's
     chains against the step rows (record 4, _figs()['gr']), its last commit before the next group's first; (ii) the texts entered by the
     groups' own banks against the texts bank's head and [A6] ((R384) ferry :55), entered 25 of the 24 delivered and [A6], none left out
@@ -4528,6 +4719,7 @@ def _pp_units():
     # ### groups' own banks ([G1]'s and [G2]'s ledger feet, [G4]'s rows [X1] to [X7], [G5]'s [S1]) against the texts bank's head and [A6],
     # ### none left out and none not found; each group's controls n of n, its once-entered control among them. No clause waits, so the one
     # ### reader reads HELD or REFUTED. b772's slice reader above (record 14: _n3_order, _n3_feet) not called
+    _B773_N3_LIVE = r"""   # ### b774, Component 4 (the Edit tool, 2026-12-01): b773's live lines of this section, kept as a string, not run
     gq3_ = sorted(f['gr'].items())
     _ord3_ = lambda gs_: [(a_, b_, da_['commits'][-1], db_['commits'][0], da_['commits'][-1][2] < db_['commits'][0][2])   # noqa: E731
                           for (a_, da_), (b_, db_) in zip(gs_, gs_[1:])]
@@ -4544,8 +4736,40 @@ def _pp_units():
     ctl3g_ = dict(row_moved=po3_.get(('G2', 'G3')) is False and all(o_ for k_, o_ in po3_.items() if k_ != ('G2', 'G3')),
                   text_twice=not _txo_(dict(tx3_, entered=tx3_['entered'] + 1)))
     ok = len(go3_) == 8 and all(x_[-1] for x_ in go3_) and txo3_ and not ctlf3_ and all(ctl3g_.values())
+"""
+    # ### b774, Component 4 (the Edit tool, 2026-12-01): (R384)'s N3, data/b774_ferry.txt :80: "in SIDE-explicit-formula main is moved
+    # ### forward to the branch of row 6 before any other commit of this act lands there". Read by ancestry in the kernel's clone: the
+    # ### branch's commits from the entering main (K.EF_BASE) to its tip (K.WEIL_BRANCH), none this act's; the tip an ancestor of main;
+    # ### main's first parents after the tip each this act's, the first with the tip for its parent; the worklist's kernel commits of that
+    # ### kernel those same commits; the forward move's push capture naming the entering main and the tip. No clause waits, so the one
+    # ### reader reads HELD or REFUTED. Planted controls: the first act commit read against the entering main for its parent (a commit
+    # ### landed before the move), caught; an act subject planted among the branch's commits, caught
+    br3_ = K.WEIL_BRANCH[1]
+    main3_ = g(K.EF_DIR, 'rev-parse', 'main').strip()
+    base3_ = g(K.EF_DIR, 'rev-parse', K.EF_BASE).strip()
+    fwd3_ = [h_ for h_ in g(K.EF_DIR, 'rev-list', '--reverse', '%s..%s' % (base3_, br3_)).split() if h_.strip()]
+    fws3_ = [g(K.EF_DIR, 'log', '-1', '--format=%s', h_).strip() for h_ in fwd3_]
+    act3_ = [h_ for h_ in g(K.EF_DIR, 'rev-list', '--reverse', '--first-parent', '%s..%s' % (br3_, main3_)).split() if h_.strip()]
+    acs3_ = [g(K.EF_DIR, 'log', '-1', '--format=%s', h_).strip() for h_ in act3_]
+    par3_ = g(K.EF_DIR, 'rev-parse', '%s^' % act3_[0]).strip() if act3_ else ''
+    anc3_ = grc(K.EF_DIR, 'merge-base', '--is-ancestor', br3_, main3_) == 0
+    kc3_ = [c_ for _k, kn_, c_, _b in K.KERNEL_COMMITS if kn_ == 'SIDE-explicit-formula']
+    noact3_ = bool(fwd3_) and not any(s_.startswith(ACT + ' ') for s_ in fws3_)
+    allact3_ = bool(acs3_) and all(s_.startswith(ACT + ' ') for s_ in acs3_)
+    first3_ = bool(par3_) and par3_ == br3_
+    kcok3_ = sorted(kc3_) == sorted(act3_)
+    pc3_ = rdn('%s_SIDE-explicit-formula_push-b770-proof_push_out.txt' % ACT, optional=True) or ''
+    cap3_ = bool(pc3_) and base3_[:7] in pc3_ and br3_[:7] in pc3_
+    ctl3_ = dict(parent_at_base=not (bool(par3_) and par3_ == base3_),
+                 act_between=not (bool(fwd3_) and not any(s_.startswith(ACT + ' ') for s_ in fws3_ + [ACT + ' component 1: planted'])))
+    ok = anc3_ and noact3_ and allact3_ and first3_ and kcok3_ and cap3_ and main3_[:8] == K.EF_MAIN[:8] and all(ctl3_.values())
 #⟪END⟫
 #⟪SECTION record 21⟫
+        # ### b774, Component 4 (the Edit tool, 2026-12-01): (R384)'s N3 in its words; b773's text of this slot kept after `else`, not evaluated
+        'in SIDE-explicit-formula main moved forward to the branch of row 6 before any other commit of this act landed there: the entering main %s, %s at %s, main now %s, the worklist`s %s: %s; the branch`s %d commits between them, none this act`s: %s; the tip an ancestor of main: %s; the act`s commits after the tip on main`s first parents %s, each this act`s: %s, the first with the tip for its parent (its parent %s): %s; the worklist`s kernel commits of that kernel those same commits: %s; the forward move`s push capture naming the entering main and the tip (relay data/%s_SIDE-explicit-formula_push-b770-proof_push_out.txt): %s; the controls (the first act commit read against the entering main for its parent caught; an act subject planted among the branch`s commits caught): %s' % (
+            base3_[:8], K.WEIL_BRANCH[0], br3_[:8], main3_[:8], K.EF_MAIN[:8], main3_[:8] == K.EF_MAIN[:8], len(fwd3_), noact3_, anc3_,
+            ', '.join(h_[:8] for h_ in act3_) or 'NONE', allact3_, par3_[:8] or '-', first3_, kcok3_, ACT, cap3_, ', '.join('%s %s' % kv_ for kv_ in sorted(ctl3_.items())))
+        if True else   # ### b774, Component 4: b773's text of this slot below, kept and not evaluated
         # ### b773, Component 4 (the Edit tool, 2026-11-30): (R383)'s N3 in its words; b772's and b771's texts of this slot kept after `else`, not evaluated
         'each group committed before the next is begun (relay data/%s_steps.json; each group`s commits by the worklist`s chains, its tool, a control or a read set before its run, its bank where it rode alone, its papers` commit and its relay side, in the order of the step rows): %s; '
         'each text entered one time, the count printed (the groups` own banks against the texts bank`s head and [A6]): entered %d, the %d delivered and [A6] ([G1] %d with %d composed, [G2] %d, [G4] %d, [G5] %d), left out %d, not found %d: %s; the items left out %s and not found %s, each passing to the act after; '
@@ -4757,6 +4981,7 @@ def _n4g_controls(t, gr, rows):
 """   # ### b772, Component 4: b771's lines above, kept as a string, not run
     # ### b773, Component 4 (the Edit tool, 2026-11-30): (R383)'s N4 read beside the standing N4 above, b772's replay clause in its place --
     # ### each group's section of the read bank (_n4_groups) and the planted controls (_n4g_controls); b772's lines below kept as a string
+    _B773_N4_LIVE = r"""   # ### b774, Component 4 (the Edit tool, 2026-12-01): b773's live lines of this section, kept as a string, not run
     f4g_ = _figs()
     rb4_ = rdn('%s_fact_items_read.txt' % ACT)
     sr4_ = (jl('%s_steps.json' % ACT) or {}).get('rows') or []
@@ -4765,6 +4990,25 @@ def _n4g_controls(t, gr, rows):
     n4g_ = len(gn4_) == 9 and all(x_[-1] for x_ in gn4_) and all(ctl4g_.values())
     ok = seal is not None and not late and not wrong and (not ra or not ra.get('late')) and not uncaptured and not unseen and not hand and lock_ok \
         and n4g_
+"""
+    # ### b774, Component 4 (the Edit tool, 2026-12-01): (R384)'s N4, data/b774_ferry.txt :80: "the papers' repository takes this act's
+    # ### ledger lines and no paper sentence; no line above the end of OPEN_TRAILS.md, FINDINGS.md or REGISTRY.md moves" -- read beside the
+    # ### standing N4 above: the papers' files changed from the act's base (K.PRE_PP) to HEAD and in the working tree, OPEN_TRAILS.md and
+    # ### FINDINGS.md alone (the ledger lines and the trail; the entry), no file under day1/, phase1.5/, phase2/ or internal/ and no other;
+    # ### OPEN_TRAILS.md, FINDINGS.md and REGISTRY.md each at HEAD opening with its bytes at the base. Planted controls: a first line of
+    # ### OPEN_TRAILS.md changed above its end, caught; a paper file planted among the changed files, caught
+    pp4_ = sorted(set(x_ for x_ in (g(PP, 'diff', '--name-only', K.PRE_PP, 'HEAD') + NL + g(PP, 'diff', '--name-only')).split(NL) if x_.strip()))
+    allow4_ = ('OPEN_TRAILS.md', 'FINDINGS.md')
+    beyond4_ = [x_ for x_ in pp4_ if x_ not in allow4_]
+    papers4_ = [x_ for x_ in pp4_ if re.match(r'^(?:day1|phase1\.5|phase2|internal)/', x_)]
+    pre4_ = [(x_, (_show(PP, K.PRE_PP, x_) or ''), (_show(PP, 'HEAD', x_) or '')) for x_ in ('OPEN_TRAILS.md', 'FINDINGS.md', 'REGISTRY.md')]
+    prefix4_ = [(x_, bool(a_) and b_.startswith(a_), len(a_.split(NL)), len(b_.split(NL))) for x_, a_, b_ in pre4_]
+    ot4_ = dict((x_, (a_, b_)) for x_, a_, b_ in pre4_).get('OPEN_TRAILS.md') or ('', '')
+    ctl4b_ = dict(line_moved=not (bool(ot4_[0]) and ('#' + ot4_[1]).startswith(ot4_[0])),
+                  paper_planted=bool([x_ for x_ in pp4_ + ['day1/A_Place_to_Stand.md'] if x_ not in allow4_]))
+    n4b_ = bool(pp4_) and not beyond4_ and not papers4_ and all(o_ for _x, o_, _a, _b in prefix4_) and all(ctl4b_.values())
+    ok = seal is not None and not late and not wrong and (not ra or not ra.get('late')) and not uncaptured and not unseen and not hand and lock_ok \
+        and n4b_
     _B772_N4 = r"""   # ### b773's lines of this section, kept as a string, not run (b774, Component 4)
     # ### b773, Component 4 (the Edit tool, 2026-11-29): (R383)'s N4 read beside the standing N4 above, b771's [K34] clause in its place --
     # ### each banked replay of (5) by its own lines (_n4_read), the seat's commands inside each replay's window naming no push (the command
@@ -4803,6 +5047,16 @@ def _n4g_controls(t, gr, rows):
         _want_tags5[K.WEIL_TAG[0]] = K.RUNNER_COMMIT[:7]
     tag_one = _ef_now[0] == _main5[:7] and dict(_ef_now[1] or {}) == _want_tags5
     moved = [k_ for k_ in moved if not (k_ == 'SIDE-explicit-formula' and tag_one)]
+    # ### b774, Component 4 (the Edit tool, 2026-12-01): (R384)(L)(j), (6), N5 -- SIDE-kernel and SIDE-lv-conservation each moved by this
+    # ### act alone: its main at the commit of its one tag (K.ORDER_TAGS: v1.9 at 4705c562, v0.15.0 at 803b29d6) and its tags b773's face
+    # ### read with that one tag added, no other; read here so that `moved` names neither where it so stands, and each where it does not
+    _sklv5 = []
+    for _k5, _t5, _o5, _c5 in K.ORDER_TAGS:
+        _n5, _p5 = now.get(_k5) or ['', {}], prev.get(_k5) or ['', {}]
+        _w5 = dict(_p5[1] or {})
+        _w5[_t5] = _c5[:7]
+        _sklv5.append((_k5, _n5[0], _c5[:7], _t5, _n5[0] == _c5[:7] and dict(_n5[1] or {}) == _w5))
+    moved = [k_ for k_ in moved if not any(k_ == x_[0] and x_[-1] for x_ in _sklv5)]
     # ### b768, Component 5 (the Edit tool, defect (d')): (R378) N5, "v0.38 to v0.45 and v0.2.0 peel as before at the close" -- b767's v0.45
     # ### (K.WEIL_TAG_B767) among the tags containing v0.37 and peeling to 89fd5b54, and v0.46 where cut; b766's set, v0.37 to v0.44 and the
     # ### act's tag, carried here under b768's name, read v0.45 as an extra tag at the score routes' probe
@@ -4822,18 +5076,14 @@ def _n4g_controls(t, gr, rows):
         and bool(prev) and tag_one and not moved and not pins_on_main
 #⟪END⟫
 #⟪OVERRIDE record MARK 68d2d745304d 1⟫
-            'rebuild`s SIDE-frobenius commits on its main: %s; SIDE-explicit-formula`s main against b773`s face moved by nothing and its tags as b773`s face read them ((R384)(11): nothing built, no dispatch sent, main at the entering ffefddc6, v0.46`s peel, no tag cut; b773`s thirteen statements on push-b770-proof at cc2f3ba8, cited by commit; v0.38 to v0.46 as before; read in full in N5`s kernel clause below), the challenge branch %s at %s with no tag and '
+            'rebuild`s SIDE-frobenius commits on its main: %s; SIDE-explicit-formula`s main against b773`s face moved by (R384)(5)(a) and (L)(j) alone, forward to push-b770-proof at cc2f3ba8 and then to the act`s closing Lean commit f1bb361f, v0.47 cut there, its other tags as b773`s face read them, and SIDE-kernel`s and SIDE-lv-conservation`s mains each at the commit of its one tag, v1.9 and v0.15.0, their other tags as that face read them (read in full in N5`s kernel clause below), the challenge branch %s at %s with no tag and '
 #⟪END⟫
 #⟪SECTION record 24⟫
-        # ### b773, Component 4 (the Edit tool, 2026-11-30): (R383)'s N4 in its words; b772's replay text of this slot stands in git at
-        # ### tools/acts/b772.py, its record 24, not carried
-        '(R384)`s N4, each named line read before its text or its item is filed and each difference printed NOT AS NAMED, each group`s section of the read bank (relay data/%s_fact_items_read.txt) by its own lines: its read`s time from its heading, the foot`s figures summing, its rows printing NOT AS NAMED and NOT FOUND as many times as the foot counts them (its controls and the rows beside set apart), each item with a row NOT AS NAMED among its items left out, and the read before the group`s papers` commit, its bank`s commit where it rode alone and its relay side (the step rows` times): %s: %s; '
-        'the controls over the read bank (as written held; one of [G3]`s rows NOT AS NAMED read AGREE and [G1]`s read stamped after its papers` commit each caught, the other groups as before): %s; ' % (
-            ACT, '; '.join('[%s] read %s by %s, the foot summing %s, NOT AS NAMED printed %d, NOT FOUND printed %d, as counted %s, the items NOT AS NAMED %s, left out %s, equal %s, the read before %s: %s; the group: %s' % (
-                g_, at_, tl_, s_, na_, nf_, pr_, ', '.join(it_) or 'none', ', '.join(lf_) or 'none', eq_,
-                ', '.join('%s %s' % (k_, h_) for k_, h_, _c in af_) or 'NONE', bf_, o_)
-                for g_, at_, tl_, s_, na_, nf_, pr_, it_, lf_, eq_, af_, bf_, o_ in gn4_), n4g_,
-            ', '.join('%s %s' % kv_ for kv_ in sorted(ctl4g_.items()))) +
+        # ### b774, Component 4 (the Edit tool, 2026-12-01): (R384)'s N4 in its words; b773's text of this slot stands in git at
+        # ### tools/acts/b773.py, its record 24, not carried
+        '(R384)`s N4, the papers` repository taking this act`s ledger lines and no paper sentence, no line above the end of OPEN_TRAILS.md, FINDINGS.md or REGISTRY.md moved: the files changed in the papers` repository from the act`s base %s to HEAD and in the working tree %s, beyond OPEN_TRAILS.md and FINDINGS.md %s, under day1/, phase1.5/, phase2/ or internal/ %s; each at HEAD opening with its bytes at the base (file, as wanted, its lines at the base, at HEAD): %s; the controls (a first line of OPEN_TRAILS.md changed above its end caught; a paper file planted among the changed files caught): %s; N4 as read %s; ' % (
+            K.PRE_PP[:8], ', '.join(pp4_) or 'NONE', beyond4_ or 'NONE', papers4_ or 'NONE', '; '.join('%s %s %d %d' % x_ for x_ in prefix4_),
+            ', '.join('%s %s' % kv_ for kv_ in sorted(ctl4b_.items())), n4b_) +
         'the lock at %s, its commit %s; the commits after it (relay) %d, touching the face, a tool or a bank tracked at the lock commit: %s; the '
         'working tree`s changes to them: %s; appended by design and read apart: %s; ' % (
             me['lock_iso'] or 'NOT LOCKED', (me['lock_commit'] or 'none')[:8], len(me['after']), me['edited'] or 'NONE', me['dirty'] or 'NONE',
@@ -4856,8 +5106,13 @@ def _n4g_controls(t, gr, rows):
     # ### kernel, so the act owns no kernel ref: every ref carrying a commit after the act's opening commit is a fault, where b770 owned
     # ### its push-b770-* branch, main at the closing commit and its tag
     own_k_ = ()
+    # ### b774, Component 4 (the Edit tool, 2026-12-01): (R384)(4) to (8), (L)(j), N5 -- the act writes three kernels and owns in each its
+    # ### push-b774-* branches and its main at the commit of its one tag (SIDE-explicit-formula f1bb361f, v0.47; SIDE-kernel 4705c562,
+    # ### v1.9; SIDE-lv-conservation 803b29d6, v0.15.0); SIDE-explicit-formula's clone read beside the federation's kernels
+    own_k_ = ('SIDE-explicit-formula', 'SIDE-kernel', 'SIDE-lv-conservation')
+    otm5_ = dict((k_, c_) for k_, _t, _o, c_ in K.ORDER_TAGS)
     lean_w, own_r = [], []
-    kps_ = list(dict.fromkeys(list(K.KERNEL_PATHS) + [K.M24_DIR]))
+    kps_ = list(dict.fromkeys(list(K.KERNEL_PATHS) + [K.EF_DIR, K.LV_DIR, K.M24_DIR]))
     for kp in kps_:
         if not os.path.isdir(kp):
             continue
@@ -4868,6 +5123,7 @@ def _n4g_controls(t, gr, rows):
             if len(r_) == 3 and r_[2].isdigit() and int(r_[2]) > start and (kn, r_[0][len('refs/heads/'):]) not in listed_:
                 if kn in own_k_ and (r_[0].startswith('refs/heads/push-b774-')
                                      or (kn == 'SIDE-explicit-formula' and r_[0] == 'refs/heads/main' and moved5_ and r_[1].startswith(K.RUNNER_COMMIT[:8]))
+                                     or (kn in otm5_ and r_[0] == 'refs/heads/main' and r_[1] == otm5_[kn])
                                      or (kn == 'SIDE-explicit-formula' and r_[0] in ['refs/tags/%s' % x_.get('tag') for x_ in land5_])):
                     own_r.append('%s %s %s' % (kn, r_[0][len('refs/heads/'):], r_[1][:8]))
                 else:
@@ -4891,6 +5147,9 @@ def _n4g_controls(t, gr, rows):
     # ### the closing commit, the local main equal to it, and no such read where it did not; the tags v0.39* to v0.45* exactly v0.39 to v0.44
     # ### and v0.45 where cut, each at its peel
     cap5_ = rdn('%s_SIDE-explicit-formula_%s_push_out.txt' % (ACT, K.WEIL_BRANCH[0]), optional=True) or ''
+    # ### b774, Component 4 (the Edit tool): main moved twice ((5)(a) to the branch, then to the closing Lean commit pushed from push-b774-rows);
+    # ### the two captures read in that order, the last read-back the one graded
+    cap5_ = cap5_ + NL + (rdn('%s_SIDE-explicit-formula_push-b774-rows_push_out.txt' % ACT, optional=True) or '')
     rbm5_ = re.findall(r'(?m)^push_gated: main read back at the remote: ([0-9a-f]{40})$', cap5_)
     efl_ = [('main', (rbm5_[-1:] or ['NONE'])[0][:8], (rbm5_[-1:] == [K.RUNNER_COMMIT] and g(K.EF_DIR, 'rev-parse', '--verify', '--quiet', 'refs/heads/main').strip() == K.RUNNER_COMMIT)
              if moved5_ else not rbm5_)]
@@ -5005,6 +5264,7 @@ def _n4g_controls(t, gr, rows):
     # ### PP_EDITED alone; the five ledgers and the canon each its bytes at the base a byte prefix of its bytes at HEAD (an append, no line
     # ### above its end moved; FINDINGS equal to the base before the entry lands at [12]); the held document its lines at the base with one
     # ### line inserted beneath its status line :3, the line [G7] wrote, and no other byte; each working file equal to HEAD
+    _B773_N5_PAPERS = r"""   # ### b773's papers clause of this section, kept as a string, not run (b774, Component 4)
     held5_ = 'phase1.5/proofs/HELD_WMINEDERIV_crystallization.md'
     ap5_files_ = tuple(p_ for p_ in K.PP_EDITED if p_ != held5_)
     pp5_beyond_ = [x_ for x_ in pp_ch if x_ not in K.PP_EDITED]
@@ -5018,26 +5278,78 @@ def _n4g_controls(t, gr, rows):
     held5_ok_ = hcl5_ and len(hb5_) > 3 and len(hh5_) == len(hb5_) + 1 and hh5_[:3] == hb5_[:3] and hh5_[4:] == hb5_[3:] \
         and b'SUPERSEDED 2026-11-27' in hh5_[3]
     pp5_ok_ = held5_ in K.PP_EDITED and not pp5_beyond_ and not renames and len(pp5_rows_) == 6 and all(r_[-1] for r_ in pp5_rows_) and held5_ok_
+"""
+    # ### b774, Component 4 (the Edit tool, 2026-12-01): the papers' repository by (R384) N4 (record 23 grades it); here b773's prefix
+    # ### form over the worklist's PP_EDITED, OPEN_TRAILS.md and FINDINGS.md alone (FINDINGS equal to the base before the entry lands)
+    pp5_beyond_ = [x_ for x_ in pp_ch if x_ not in K.PP_EDITED]
+    pp5_rows_ = []
+    for p5_ in K.PP_EDITED:
+        b0_, h5_ = _blob(K.PRE_PP, p5_), _blob('HEAD', p5_)
+        cl5_ = not g(PP, 'diff', '--name-only', 'HEAD', '--', p5_).strip()
+        pp5_rows_.append((p5_, len(b0_), len(h5_), len(h5_) - len(b0_), cl5_, cl5_ and bool(b0_) and h5_.startswith(b0_)))
+    pp5_ok_ = not pp5_beyond_ and not renames and len(pp5_rows_) == len(K.PP_EDITED) == 2 and all(r_[-1] for r_ in pp5_rows_)
+    # ### b774, Component 4 (the Edit tool, 2026-12-01): (R384) N5, "each kernel takes the files this ruling and part 2 name and no other
+    # ### source file; no tag is moved and no branch is removed" -- (i) each of the act's kernel commits (K.KERNEL_COMMITS, thirteen) its
+    # ### files read by git show and matched against the (W) bank's patterns for its kernel (data/b774_wlist.json, the ruling's and part
+    # ### 2's files with their clauses); every commit after the act's base on each kernel's main (SIDE-explicit-formula from the branch of
+    # ### row 6) and on each push-b774-* branch, its commit time after the act's opening, one of the thirteen; (ii) the tags: SIDE-kernel's
+    # ### v1.9 and SIDE-lv-conservation's v0.15.0 at their peels by their objects (K.ORDER_TAGS), each kernel's main there, v1.8 at 70aba3cd,
+    # ### v0.14.0 at cb0aea56 and v0.13.0 at 8e3bc76c as the face read them; (iii) every ref of K.KERNEL_REFS_LEFT standing in its clone at
+    # ### its object, none removed. Planted controls: a file outside the list among a commit's files, caught; a commit not among the thirteen
+    # ### on a main, caught; a ref of the list absent, caught
+    wl5_ = (jl('%s_wlist.json' % ACT) or {}).get('patterns') or []
+    fnm5_ = __import__('fnmatch').fnmatch
+    bases5_ = dict((k_, v_) for k_, v_ in (jl('%s_kernel_bases.json' % ACT) or {}).items())
+    bases5_['SIDE-explicit-formula'] = K.WEIL_BRANCH[1]
+    kc5_ = [(kn_, c_) for _k, kn_, c_, _b in K.KERNEL_COMMITS]
+    kf5_ = []
+    for kn_, c_ in kc5_:
+        kp_ = [p_[len(kn_) + 1:] for p_ in wl5_ if p_.startswith(kn_ + '/')]
+        fs_ = [x_ for x_ in g('D:/' + kn_, 'show', '--name-only', '--format=', c_).split(NL) if x_.strip()]
+        kf5_.append((kn_, c_[:8], len(fs_), [x_ for x_ in fs_ if not any(fnm5_(x_, p_) for p_ in kp_)]))
+    unl5_ = []
+    for kn_ in sorted(bases5_):
+        kd_ = 'D:/' + kn_
+        cs_ = [h_ for h_ in g(kd_, 'rev-list', '%s..main' % bases5_[kn_]).split() if h_.strip()]
+        for b_ in [x_.strip() for x_ in g(kd_, 'for-each-ref', '--format=%(refname:short)', 'refs/heads/push-b774-*').split(NL) if x_.strip()]:
+            cs_ += [h_ for h_ in g(kd_, 'rev-list', '--max-age=%d' % start, b_).split() if h_.strip()]
+        unl5_ += ['%s %s' % (kn_, h_[:8]) for h_ in sorted(set(cs_)) if (kn_, h_) not in kc5_]
+    tg5_ = [(k_, t_, g('D:/' + k_, 'rev-parse', '--verify', '--quiet', 'refs/tags/%s' % t_).strip() == o_
+             and g('D:/' + k_, 'rev-parse', '--verify', '--quiet', '%s^{commit}' % t_).strip() == c_
+             and g('D:/' + k_, 'rev-parse', '--verify', '--quiet', 'refs/heads/main').strip() == c_) for k_, t_, o_, c_ in K.ORDER_TAGS]
+    tg5_ += [(k_, r_[len('refs/tags/'):], g('D:/' + k_, 'rev-parse', '--verify', '--quiet', r_).strip() == o_
+              and g('D:/' + k_, 'rev-parse', '--verify', '--quiet', '%s^{commit}' % r_).strip() == p_)
+             for k_, r_, o_, p_ in K.KERNEL_REFS_LEFT if r_.startswith('refs/tags/')]
+    rl5_ = [(k_, r_, g('D:/' + k_, 'rev-parse', '--verify', '--quiet', r_).strip() == o_) for k_, r_, o_, _p in K.KERNEL_REFS_LEFT]
+    ctl5k_ = dict(file_outside=bool([x_ for x_ in ['Kernel/Unnamed.lean'] if not any(fnm5_(x_, p_[len('SIDE-kernel/'):]) for p_ in wl5_ if p_.startswith('SIDE-kernel/'))]),
+                  commit_unlisted=('SIDE-kernel', '0' * 40) not in kc5_,
+                  ref_absent=not g('D:/SIDE-kernel', 'rev-parse', '--verify', '--quiet', 'refs/heads/push-b774-planted-absent').strip())
+    n5k_ = len(kf5_) == 13 and not any(o_ for _k, _c, _n, o_ in kf5_) and not unl5_ and len(tg5_) == 5 and all(o_ for _k, _t, o_ in tg5_) \
+        and len(rl5_) == len(K.KERNEL_REFS_LEFT) and all(o_ for _k, _r, o_ in rl5_) and all(ctl5k_.values())
 #⟪END⟫
 #⟪SECTION record 26⟫
         and not differ and arms_ok and not amended and not ident and not chained and not kept and gw_ok and gl and not lean_w \
-        and len(rb_kept) == len(K.WAVE1) and addr_ok and not ghe_ and gh_ok and not zdel_ and m24_ok and efb_ok and del5_ok and pp5_ok_   # ### b772: the papers' clause
+        and len(rb_kept) == len(K.WAVE1) and addr_ok and not ghe_ and gh_ok and not zdel_ and m24_ok and efb_ok and del5_ok and pp5_ok_ \
+        and n5k_   # ### b772: the papers' clause; b774: (R384) N5 at the kernels
 #⟪END⟫
 #⟪SECTION record 27⟫
-            # ### b773, Component 4 (the Edit tool, 2026-11-30): (R383)'s N5 papers clause first; b772's text of this clause stands in git at tools/acts/b772.py, its record 27
-            '(R384)`s N5, the papers` repository taking this act`s ledger lines, errata entries, bibliography rows, the two lines at the method canon`s end and the line beneath the held document`s status line and no paper sentence, no line above the end of OPEN_TRAILS.md, FINDINGS.md or REGISTRY.md moved: the paths changed from the act`s base %s at HEAD and in the working tree beyond the %d the act writes: %s; renamed or removed: %s; each appended file (file, its bytes at the base, at HEAD, added, the working file equal to HEAD, the base a byte prefix of HEAD): %s; the held document`s lines at the base %d and at HEAD %d, one line inserted beneath its status line :3 and no other byte, the working file equal to HEAD %s: %s; the clause: %s; ' % (
-                K.PRE_PP[:8], len(K.PP_EDITED), pp5_beyond_ or 'NONE', renames or 'NONE', '; '.join('%s %d %d %d %s %s' % r_ for r_ in pp5_rows_),
-                len(hb5_), len(hh5_), hcl5_, held5_ok_, pp5_ok_) +
+            # ### b774, Component 4 (the Edit tool, 2026-12-01): (R384)'s N5 at the kernels first, then the papers` prefix clause beside N4; b773's text of this clause stands in git at tools/acts/b773.py, its record 27
+            '(R384)`s N5 at the kernels, each kernel taking the files the ruling and part 2 name and no other source file, no tag moved and no branch removed: each kernel commit of this act (kernel, commit, its files, those outside the (W) list): %s; a commit after the base on a main or after the act`s opening on a push-b774-* branch not among the thirteen: %s; the tags (kernel, tag, at its object and peel, and for the act`s two the main there): %s; the refs the act leaves, each at its object: %d of %d; the controls (a file outside the list caught; a commit unlisted caught; a ref absent caught): %s; the clause: %s; ' % (
+                '; '.join('%s %s %d %s' % (k_, c_, n_, o_ or 'NONE') for k_, c_, n_, o_ in kf5_), unl5_ or 'NONE', ', '.join('%s %s %s' % x_ for x_ in tg5_),
+                sum(1 for x_ in rl5_ if x_[2]), len(rl5_), ', '.join('%s %s' % kv_ for kv_ in sorted(ctl5k_.items())), n5k_) +
+            'the papers` repository beside N4: the paths changed from the act`s base %s at HEAD and in the working tree beyond the %d the act writes: %s; renamed or removed: %s; each file (file, its bytes at the base, at HEAD, added, the working file equal to HEAD, the base a byte prefix of HEAD): %s; the clause: %s; ' % (
+                K.PRE_PP[:8], len(K.PP_EDITED), pp5_beyond_ or 'NONE', renames or 'NONE', '; '.join('%s %d %d %d %s %s' % r_ for r_ in pp5_rows_), pp5_ok_) +
             'the address scan (relay data/b774_address_scan.txt): PREVIOUS ADDRESS: %s; THE AUTHOR`S NAME: %s; PREVIOUS NAME: %s; THE ORCID: %s; a commit after the act`s opening commit on any ref of any '
-            'kernel, the act owning no kernel ref ((R384)(11): nothing built, no branch cut, main moved by nothing, no tag; SIDE-explicit-formula`s main at %s, a closing commit %s), or a .lean file in a kernel`s tree (%d kernels read): %s; the act`s own refs read: %s; the %s branch kept on the wave 1 '
-            'kernels: %d of %d; SIDE-dirichlet-mod-24`s tag %s peeling locally to %s, its local main %s: %s; SIDE-explicit-formula: main read back at the remote in the branch`s capture %s; the tags v0.39* to v0.46* %s, v0.38 at %s, v0.39 at %s, v0.40 at %s, v0.41 at %s by its tag object %s, v0.42 at %s, v0.43 at %s, v0.44 at %s by its tag object %s, v0.45 at %s by its tag object %s, v0.46 at %s by its tag object %s; kernel branches removed by this act, none ruled ((R384)(11)): %s (%s), b760`s removal of %s as b760 left it, its tracking ref absent in the clone and its local branch kept at its tip, b763`s four branches, push-b764-runner and push-b765-centre at their tips, push-b768-proof at ffefddc6, push-b770-proof on the clone at cc2f3ba8, push-b766-proof at 3c67b8b5 and push-b767-proof at 89fd5b54, each written by nothing at this act (%s): %s; '
-            'no branch deleted, (R384) naming none (data/b774_events.txt (15)): the one-call tool`s delete verb in the capture %s; b773`s push-b773-preroot standing: %s: %s; '
-            'gh repo edit run by a captured command (the carried reader): %s; gh repo edit sent from inside a tool, read by its rows bank (the taught reader, tools/b757_ghcalls.py): %s, none wanted: %s; (N6, printed beside N5) release, a new version, a publish or a repository`s edit in the Zenodo banks: %s; a Zenodo bank or write request this act (none ruled, (R384)(11), "Nothing deposits and nothing is written to Zenodo"): %s; ' % (
+            'kernel but the act`s own, the act owning in its three kernels its push-b774-* branches and each main at the commit of its one tag ((R384)(4) to (8), (L)(j); SIDE-explicit-formula`s main at %s, its closing Lean commit %s), or a .lean file in a kernel`s tree (%d kernels read): %s; the act`s own refs read: %s; the %s branch kept on the wave 1 '
+            'kernels: %d of %d; SIDE-dirichlet-mod-24`s tag %s peeling locally to %s, its local main %s: %s; SIDE-explicit-formula: main read back at the remote in the captures of push-b770-proof and push-b774-rows %s; the tags v0.39* to v0.47* %s, v0.38 at %s, v0.39 at %s, v0.40 at %s, v0.41 at %s by its tag object %s, v0.42 at %s, v0.43 at %s, v0.44 at %s by its tag object %s, v0.45 at %s by its tag object %s, v0.46 at %s by its tag object %s, v0.47 at %s by its tag object %s (this act`s, (L)(j)); kernel branches removed by this act, none ruled ((R384)(13)): %s (%s), b760`s removal of %s as b760 left it, its tracking ref absent in the clone and its local branch kept at its tip, b763`s four branches, push-b764-runner and push-b765-centre at their tips, push-b768-proof at ffefddc6, push-b770-proof on the clone at cc2f3ba8, push-b766-proof at 3c67b8b5 and push-b767-proof at 89fd5b54, each written by nothing at this act (%s): %s; '
+            'no branch deleted, (R384) naming none (data/b774_events.txt (18)): the one-call tool`s delete verb in the capture %s; b773`s push-b773-preroot standing: %s: %s; '
+            'gh repo edit run by a captured command (the carried reader): %s; gh repo edit sent from inside a tool, read by its rows bank (the taught reader, tools/b757_ghcalls.py): %s, none wanted: %s; (N6, printed beside N5) release, a new version, a publish or a repository`s edit in the Zenodo banks: %s; a Zenodo bank or write request this act (none ruled, (R384)(13), "Nothing deposits and nothing is written to Zenodo"): %s; ' % (
                 (addr.groups() if addr else ('UNREAD',) * 4) + (main5_[:8], K.RUNNER_COMMIT[:8] or 'none', len(kps_), lean_w or 'NONE', ', '.join(own_r) or 'NONE', K.REBUILD_BRANCH, len(rb_kept), len(K.WAVE1),
                 K.M24_TAG[0], m24_loc_[:8] or 'NONE', m24_main_[:8] or 'NONE', m24_ok,
                 ', '.join('%s %s %s' % x_ for x_ in efl_),
                 ef_new_tags_ or 'NONE', v038_[:8] or 'NONE', v039_[:8] or 'NONE', v040_[:8] or 'NONE', v041_[:8] or 'NONE', v041o_[:8] or 'NONE', v042_[:8] or 'NONE', v043_[:8] or 'NONE',
                 v044_[:8] or 'NONE', v044o_[:8] or 'NONE', v045_[:8] or 'NONE', v045o_[:8] or 'NONE', v046_[:8] or 'NONE', v046o_[:8] or 'NONE',
+                v047_[:8] or 'NONE', v047o_[:8] or 'NONE',
                 ', '.join('%s %s' % (b_, 'REMOVED' if b_ in K.KERNEL_REMOVED else 'REFUSED, KEPT') for b_ in K.KERNEL_DELETES) or 'none', ', '.join('%s %s' % x_ for x_ in pl5_) or 'none', K.WEIL_BRANCH_B759[0],
                 ', '.join('%s %s' % x_ for x_ in rm_loc_) + '; tracking refs left %s; ' % (rm_trk_ or 'NONE') + ', '.join('%s %s' % x_ for x_ in ef_rb_), efb_ok,
                 dl5_ or 'NONE', ', '.join('%s %s' % x_ for x_ in kb5_), del5_ok,
@@ -9855,16 +10167,18 @@ def _trail_text_b773_kept():
     # ### () at b771, so b770's dict(...)['restore'] would have raised); the worklist's EF_RUNS and M24_RUNS empty
     # ### b772, Component 4 (the Edit tool, 2026-11-29): the rows' cites set to (R382)'s clauses, where the carry had shifted (R381)'s --
     # ### (R382)(11) holds nothing built, no dispatch, no tag and no kernel branch removed; (8) is this act's own close (misses (1))
-    ('runner dispatch commands made', K.MAX_DISPATCHES, 'DISPATCHES', 'dispatches', '### N1, (R384)(11): the worklist`s MAX_DISPATCHES %d, no dispatch of any kernel and no kind; %d sent; MEASURED off the command bank (each dispatch command at a command`s head).' % (K.MAX_DISPATCHES, len(K.EF_RUNS) + len(K.M24_RUNS))),
-    ('runner runs read by their ids', 0, 'EFRUNS', 'runs', '### N1, (R384)(11): none, no run to read; MEASURED off the worklist`s EF_RUNS and M24_RUNS.'),
+    # ### b774, Component 4 (the Edit tool, 2026-12-01): (R384)(3)'s cap, MAX_DISPATCHES 32 from the price table, and the nine runs of the
+    # ### three kernels (EF_RUNS, SK_RUNS, LV_RUNS), each read by its id, where b773's none stood under b774's name
+    ('runner dispatch commands made', K.MAX_DISPATCHES, 'DISPATCHES', 'dispatches', '### (R384)(3), (8): the worklist`s MAX_DISPATCHES %d from the price table; %d sent by tools/b774_controls.py across the three kernels; MEASURED off the command bank (each dispatch command at a command`s head).' % (K.MAX_DISPATCHES, len(K.EF_RUNS) + len(K.SK_RUNS) + len(K.LV_RUNS))),
+    ('runner runs read by their ids', K.MAX_DISPATCHES, 'EFRUNS', 'runs', '### (R384)(3), N1: the runs of the three kernels each read by its id, within the cap; MEASURED off the worklist`s EF_RUNS, SK_RUNS, LV_RUNS and M24_RUNS.'),
 #⟪END⟫
 #⟪SECTION regspec 2⟫
     # ### b771, Component 4 (the Edit tool, 2026-11-28): no branch cut on a kernel ((R381)(8)); b770's push-b770-proof at cc2f3ba8 among the
     # ### branches kept, where b770's own words named it this act's
     ('pin branches cut on a kernel', 'PINBRANCHES', 'PINBRANCHES', 'branches', '### none: the pin-b718-de5ce8a9 branches left as banked; MEASURED off the twelve kernels` refs/heads/pin-b771* (the template`s reader names the act).'),
     ('rebuild branches cut on a kernel', 0, 0, 'branches', '### none this act.'),
-    ('working branches on SIDE-explicit-formula', 'EFBRANCHES', 'EFBRANCHES', 'branches', '### keiper-b725, c2-b725, detect-b729 and zq-b730 kept, unmoved; b763`s four push-b763-* branches, b764`s push-b764-runner, b765`s push-b765-centre, b766`s push-b766-proof at 3c67b8b5, b767`s push-b767-proof at 89fd5b54, b768`s push-b768-proof at ffefddc6 and b770`s push-b770-proof at cc2f3ba8 beside them, no branch cut at this act ((R384)(11)); MEASURED off its refs/heads against the worklist`s EF_BRANCHES.'),
-    ('kernel branches removed at a kernel`s remote', 0, 0, 'branches', '### none ((R384)(11), N5): no rdelete route run; push-b766-proof, push-b767-proof, push-b768-proof, push-b770-proof and the four held branches of b725 to b730 kept.'),
+    ('working branches on SIDE-explicit-formula', 'EFBRANCHES', 'EFBRANCHES', 'branches', '### keiper-b725, c2-b725, detect-b729 and zq-b730 kept, unmoved; b763`s four push-b763-* branches, b764`s push-b764-runner, b765`s push-b765-centre, b766`s push-b766-proof at 3c67b8b5, b767`s push-b767-proof at 89fd5b54, b768`s push-b768-proof at ffefddc6 and b770`s push-b770-proof at cc2f3ba8 beside them; the act`s push-b774-rows counted among the push branches ((R384)(13)); MEASURED off its refs/heads against the worklist`s EF_BRANCHES.'),
+    ('kernel branches removed at a kernel`s remote', 0, 0, 'branches', '### none ((R384)(13), N5): no rdelete route run; the act`s push-b774-* branches, push-b766-proof, push-b767-proof, push-b768-proof, push-b770-proof and the four held branches of b725 to b730 kept.'),
     ('rebuild-b721 branches kept on the wave 1 kernels', 'RBBRANCHES', 'RBBRANCHES', 'branches', '### as b774 found them, the six; MEASURED off the six kernels` refs/heads.'),
     ('rebuild-b721 branches standing at their origins', 'RBPUSHED', 'RBPUSHED', 'branches', '### MEASURED off each kernel`s refs/remotes/origin/rebuild-b721.'),
     ('commits on a rebuild branch beyond its pin', 'RBBEYOND', 'RBBEYOND', 'commits', '### b721`s and b723`s, none this act; MEASURED off each branch against its pin.'),
@@ -9877,14 +10191,15 @@ def _trail_text_b773_kept():
     ('Lean files on SIDE-explicit-formula`s four branches', 'EFLEAN', 'EFLEAN', 'files', '### b725`s, b726`s and b730-b745`s, none this act, the four unmoved; MEASURED off each branch against the act`s entering main ffefddc6.'),
     # ### b771, Component 4 (the Edit tool, 2026-11-28): b769's form, main moved by nothing and no tag cut ((R381)(8), N5), where b770's
     # ### readers of a closing Lean commit stood under b771's name
-    ('Lean files changed on SIDE-explicit-formula`s main', 0, 'EFMAINLEAN', 'files', '### none ((R384)(11), N5): main at ffefddc6, moved by nothing; b770`s thirteen statements on push-b770-proof at cc2f3ba8, cited by commit; SIDE-dirichlet-mod-24 unmoved; MEASURED off git diff --name-only from ffefddc6 to main.'),
-    ('tags cut by this act', 0, 'EFTAGS', 'tags', '### N5, (R384)(11): none -- no tag cut or moved; v0.38 to v0.46 and v0.2.0 unmoved; MEASURED off SIDE-explicit-formula`s tags past v0.46.'),
+    # ### b774, Component 4 (the Edit tool, 2026-12-01): main moved by (R384)(5)(a) and the act's three commits; v0.47 by (L)(j)
+    ('Lean files changed on SIDE-explicit-formula`s main', 'EFMAINLEANW', 'EFMAINLEAN', 'files', '### (R384)(5)(a), (4), (L)(n), N5: b770`s six files of push-b770-proof brought to main and the act`s files of rows 2 to 5 and the ceiling witness; the cap those two sources name, MEASURED off git diff --name-only from ffefddc6 to main.'),
+    ('tags cut by this act', int(bool(K.WEIL_TAG)), 'EFTAGS', 'tags', '### (R384)(L)(j), N5: v0.47 at f1bb361f, none moved; v0.38 to v0.46 and v0.2.0 unmoved; SIDE-kernel`s v1.9 and SIDE-lv-conservation`s v0.15.0 in the tags row above; MEASURED off SIDE-explicit-formula`s tags past v0.46.'),
 #⟪END⟫
 #⟪SECTION regspec 5⟫
-    ('branches deleted at step zero', 0, 0, 'branches', '### none ((R384)(11), N5): (R384) names no branch to delete and the worklist`s DELETE is none; b773`s push-b773-closing, push-b773-preroot and push-b773-record in the relay and push-b773-preroot and push-b773-record in PLACE-papers stand, merged (data/b774_stepzero.txt :21, data/b774_events.txt (15)).'),   # ### b772, Component 4 (the Edit tool, 2026-11-29): b772's events (15), where b771's row stood under b772's name
+    ('branches deleted at step zero', 0, 0, 'branches', '### none ((R384)(13), N5): (R384) names no branch to delete and the worklist`s DELETE is none; b773`s push-b773-closing, push-b773-preroot and push-b773-record in the relay and push-b773-preroot and push-b773-record in PLACE-papers stand, merged (data/b774_stepzero.txt :19, data/b774_events.txt (18)).'),   # ### b772, Component 4 (the Edit tool, 2026-11-29): b772's events (15), where b771's row stood under b772's name
 #⟪END⟫
 #⟪SECTION regspec 6⟫
-    ('workflow files written by this act`s kernel commits', 0, 0, 'files', '### none ((R384)(11), N5): no kernel commit at this act; .github/workflows/build-module.yml as main held it at ffefddc6, changed by nothing.'),   # ### b771, Component 4 (the Edit tool): b769's no kernel commit, where b770's kernel commits stood under b771's name
+    ('workflow files written by this act`s kernel commits', 'KWFW', 'KWF', 'files', '### (R384)(8), (P)(a), (P)(b), (6), N5: .github/workflows/build-module.yml in SIDE-kernel (4705c562, the print list and the second print step) and in SIDE-lv-conservation (30adba6c, the print step; 803b29d6, the root files compiled), SIDE-explicit-formula`s unchanged; the cap the kernels the (W) bank names a workflow for, MEASURED off git show of the act`s commits.'),   # ### b774, Component 4 (the Edit tool, 2026-12-01): the two workflows, where b773's no kernel commit stood under b774's name
     ('workflow files on a kernel branch beyond its pin', 'RBWF', 'RBWF', 'files', '### b721`s and b723`s, none this act; MEASURED off each branch against its pin.'),
 #⟪END⟫
 #⟪SECTION regspec 7⟫
@@ -9892,8 +10207,9 @@ def _trail_text_b773_kept():
     # ### blocks stood under b770's name; b771, Component 4 (the Edit tool): N3 alone, (R381) having ten clauses
     # ### b772, Component 4 (the Edit tool, 2026-11-29): N5 at b772, the papers taking this act's entry and trail lines alone, where b771's N3 stood
     # ### b773, Component 4 (the Edit tool, 2026-11-30): [V1] one dated line at REGISTRY's end by [G2] ((R383)(5), N5), where b772's "not written" stood
-    ('REGISTRY rows added', 0, 0, 'rows', '### none: [V1] appended at REGISTRY`s end as one dated line by [G2] ((R384)(5); relay data/b774_ledgers_g2.txt), no row added (N5); no line added above the heading of rule [Q] (3), read by its digest.'),
-    ('REGISTRY lines removed or edited', 'REGREMOVED', 'REGREMOVED', 'lines', '### none: [V1] appended at the end, no line above it moved (N5); MEASURED off git diff --numstat from the act`s first PLACE-papers head to HEAD -- REGISTRY.md.'),
+    # ### b774, Component 4 (the Edit tool, 2026-12-01): REGISTRY written by nothing at this act (N4), where b773's [V1] stood under b774's name
+    ('REGISTRY rows added', 0, 0, 'rows', '### none: REGISTRY written by nothing at this act (N4); no line added above the heading of rule [Q] (3), read by its digest.'),
+    ('REGISTRY lines removed or edited', 'REGREMOVED', 'REGREMOVED', 'lines', '### none: no line of REGISTRY moved (N4); MEASURED off git diff --numstat from the act`s base e4cdccab to HEAD -- REGISTRY.md.'),
 #⟪END⟫
 #⟪SECTION regspec 8⟫
     # ### b771, Component 4 (the Edit tool, 2026-11-28, where b770's rows stood under b771's name): the corrigendum at FINDINGS with this
@@ -9907,42 +10223,45 @@ def _trail_text_b773_kept():
     # ### b773, Component 4 (the Edit tool, 2026-11-30, where b772's rows stood under b773's name): the corrigendum row (93) (data/b773_events.txt
     # ### (20)); the ten ERRATA entries of [G1]; the texts of (R383)(4) entered by the groups; the roster's moves by the entries' words; no
     # ### slice and no standing commit at this act ((R383)(8): the slices serve from it by tools/standing/legacy.py)
-    ('corrigenda bank rows appended', 1, 1, 'rows', '### (R384)(1): row (93) (relay data/b774_events.txt (20)).'),
-    ('ERRATA entries filed', 10, 'ERRATAN', 'entries', '### (R384)(5) [G1]: the ten entries [E6], [E7], [R2], [R3], [R5], [R6] and [E8] to [E11] at ERRATA`s end as E-2026-11-30-1 to -10, the rider [D1] to E-2026-11-25-3 beneath them a paragraph and no entry (relay data/b774_ledgers_g1.txt); MEASURED off the entry headings git diff adds to ERRATA.md from the act`s first PLACE-papers head to HEAD.'),
-    ('the ruling`s texts entered, each equal to its text with its fields filled', 25, 'RULINGS', 'texts', '### (R384)(4), (5): the twenty-four texts of the delivery and [A6], each one time, by [G1] (thirteen), [G2] (four), [G4] (seven) and [G5] ([S1]), none left out and none not found; MEASURED off the groups` banks` feet and rows (texts_entered, regspec section 16).'),
-    ('orders leaving the open count in the roster`s form', 4, 'ORDCLOSED', 'orders', '### (R384)(4) by [G3]: W-ORD-LI-INDEX closed, W-ORD-PREMISE-IS-XI-ZERO and W-ORD-FLOOR-HELD-AXES retired, W-ORD-PREMISE-POSITIONS entered DISCHARGED; neither order of entries (y) and (ac) read at [G8] discharged (relay data/b774_lines_g8.txt); MEASURED off the roster`s figures in the read bank, the open count before the groups with the orders added against the open count after them (roster_moves, regspec section 16).'),
-    ('slices committed with their controls, each a slice of (4)', 0, 'SLICES', 'slices', '### none at this act: the slices of (R383)(4) serve from it by tools/standing/legacy.py ((R384)(8)); MEASURED off this act`s controls banks of a slice, none written.'),
-    ('the runner`s line composed for OPEN_TRAILS from its runs', 0, 'TRIALLINE', 'lines', '### none ((R384)(11)): nothing built and no runner line at this act; MEASURED off the groups` ledgers banks, none.'),
-    ('integration lines in the canon`s form', 1, 1, 'lines', '### the entry`s last line, bare, carried from b770`s ferry :41, the served paper read by its title (data/b774_ferry.txt :5, data/b774_misses.txt (20)), written by no reader of the act`s banks.'),
-    ('standing changes landed', 0, 'STANDINGV', 'changes', '### none: (R384) orders no standing change, tools/standing/ at v1.39.21 throughout; MEASURED off git log of tools/standing/ from the act`s base.'),
-    ('orders entered with the trail', 11, 'ORDADDED', 'orders', '### (R384)(4): ten entered and one entered DISCHARGED by the entries` words; by [G3] nine entered OPEN, the tenth, of entry (k), left out NOT AS NAMED and passing to the act after, and one entered OPEN by [A6]`s words at [G2] (relay data/b774_misses.txt (11), (12)); MEASURED off the roster`s figures in the read bank, the orders after the groups against those before them (roster_moves, regspec section 16).'),
+    # ### b774, Component 4 (the Edit tool, 2026-12-01): b774's rows, where b773's groups' stood under b774's name -- the corrigenda row
+    # ### (94); no ERRATA entry and no text entered ((R384)(9), (13), the author's word of 2026-12-01 (4)); the roster's moves by the ledger
+    # ### tool's bank (roster_moves, regspec section 16); the standing commits of (10)(d) as amended and the kernel route; one order entered
+    ('corrigenda bank rows appended', 1, 1, 'rows', '### (R384)(1): row (94) (relay data/b774_events.txt (24)).'),
+    ('ERRATA entries filed', 0, 'ERRATAN', 'entries', '### none: (R384)(9) carries the ERRATA entries to the act of the papers` texts, and no paper sentence is written ((13)); MEASURED off the entry headings git diff adds to ERRATA.md from the act`s base to HEAD.'),
+    ('the ruling`s texts entered, each equal to its text with its fields filled', 0, 'RULINGS', 'texts', '### none: the block`s texts none ((R384)(11)), the papers` texts held by (13) and the author`s word of 2026-12-01, (4); MEASURED off the groups` banks` feet, none written (texts_entered, regspec section 16).'),
+    ('orders leaving the open count in the roster`s form', 3, 'ORDCLOSED', 'orders', '### (R384)(L)(h), (L)(n), (5)(e): W-ORD-ROUTE-DE-EQUIV and W-ORD-CEILING-WITNESS-COMPILED-MEMBERS entered DISCHARGED and W-ORD-T3-GENERAL-STATEMENT CLOSED AS A NAMED PREMISE (relay data/b774_ledgers.txt); MEASURED off the ledger tool`s roster line, the open count before with the orders added against the open count after (roster_moves, regspec section 16).'),
+    ('slices committed with their controls, each a slice of (4)', 0, 'SLICES', 'slices', '### none at this act: (R384) orders no slice; MEASURED off this act`s controls banks of a slice, none written.'),
+    ('the runner`s line composed for OPEN_TRAILS from its runs', 0, 'TRIALLINE', 'lines', '### none in [C10] or [C11]`s form: the runs` lines are the ledger tool`s, each a (P) line with its run (relay data/b774_ledgers.txt); MEASURED off the groups` ledgers banks, none.'),
+    ('integration lines in the canon`s form', 1, 1, 'lines', '### the entry`s last line, bare, carried from b770`s ferry :41, the served papers read by their titles (data/b774_ferry.txt :4), written by no reader of the act`s banks.'),
+    ('standing changes landed', len(K.STANDING_REPAIRS), 'STANDINGV', 'changes', '### (R384)(10)(d) as the author`s word of 2026-12-01 amends it (v1.40.0, ab982967) and the kernel route for b774 (v1.40.1, 108f6dbe, data/b774_misses.txt (2)), each with its planted control; the cap the worklist`s STANDING_REPAIRS, MEASURED off git log of tools/standing/ from the act`s base.'),
+    ('orders entered with the trail', 1, 'ORDADDED', 'orders', '### (R384)(1)(a): W-ORD-ANNEX-D-SINGLE-ZERO entered OPEN at :464, :498 and :500 of Paths to the Critical Line (relay data/b774_misses.txt (8)); MEASURED off the ledger tool`s roster line, the orders after against those before (roster_moves, regspec section 16).'),
     ('reproduction rows, one per instrument', 'REPROWS', 'REPROWS', 'rows', '### the standing arm G-RESEARCH-REPRODUCES reads its bank where the act runs tools/research/reproduce.py; no clause of (R384) orders the run; MEASURED off data/b774_reproduce.json (0 where it stands absent).'),
 #⟪END⟫
 #⟪SECTION regspec 9⟫
     ('computations banked, each by its own tool writing its bank alone', 'COMPUTE', 'COMPUTE', 'computations', '### the tools` runs over the record and the one rerun of [G9], entered as a control: the price, the corrigendum, the intake, the read bank, the nine groups` banks, the three banks of [G6], the annotations, the reads and the reading of [G8], the rerun, the ceiling, the orders, the address scan; MEASURED off the banks present.'),   # ### b773, Component 4 (the Edit tool, 2026-11-30): b773's banks, where b772's stood
-    ('registrations committed alone', 0, 'REGALONE', 'commits', '### none: nothing registered at this act, which writes no paper sentence and no Lean (data/b774_ferry.txt :5, (R384)(11)), the worklist`s REG_COMMIT empty; MEASURED off git.'),
+    ('registrations committed alone', 0, 'REGALONE', 'commits', '### none: nothing registered at this act, which writes no paper sentence ((R384)(13)) and registers no prediction, the worklist`s REG_COMMIT empty; MEASURED off git.'),
     ('figure banks of a registered object first committed after the registrations', 0, 'REGS', 'banks', '### none: no registered object at this act; no row of a bank of zeros opened by the seat`s hand; MEASURED off git.'),
     ('banks holding a figure at a registered object before its registration', 0, 'PREREG', 'banks', '### none (N2, N3): no registration at this act and nothing computed at a zero; MEASURED off git.'),
 #⟪END⟫
 #⟪SECTION regspec 10⟫
-    ('Lean modules written on the act`s branches', 0, 'EFNEW', 'modules', '### none ((R384)(11)): no branch cut at this act; b770`s six modules stand on push-b770-proof at cc2f3ba8, cited by commit; MEASURED off any refs/heads/push-b774* against ffefddc6.'),   # ### b771, Component 4 (the Edit tool): b769's form, where b770's six stood under b771's name
-    ('Lean files edited by the act`s own commits', 0, 'EFEDIT', 'files', '### none: no kernel commit at this act; MEASURED off any refs/heads/push-b774* against ffefddc6.'),
+    ('Lean modules written on the act`s branches', 'EFNEWW', 'EFNEW', 'modules', '### (R384)(5)(a), (4), (L)(n): on push-b774-rows against ffefddc6, b770`s six modules of push-b770-proof and the act`s new files of rows 2 to 5 and the ceiling witness; the cap those two sources add, MEASURED off any refs/heads/push-b774* against ffefddc6.'),   # ### b774, Component 4 (the Edit tool, 2026-12-01): where b773's none stood under b774's name
+    ('Lean files edited by the act`s own commits', 'EFEDITW', 'EFEDIT', 'files', '### SIDE-explicit-formula`s files the act`s commits modify, each one its commits name; MEASURED off any refs/heads/push-b774* against ffefddc6.'),
 #⟪END⟫
 #⟪SECTION regspec 11⟫
-    ('shared tools written by ruling', 'STANDINGWRITTEN', 'STANDINGWRITTEN', 'tools', '### none: (R384) orders no standing change, tools/standing/ at v1.39.21, no commit of the act touching it (git log 43ae8fb2..HEAD, 20:56:15Z); tools/project_set.py not written; MEASURED off the worklist`s lists, both empty.'),   # ### b773, Component 4 (the Edit tool, 2026-11-30): none, where b772's slices' files stood
+    ('shared tools written by ruling', 'STANDINGWRITTEN', 'STANDINGWRITTEN', 'tools', '### tools/standing/ moved at v1.40.0 (ab982967) and v1.40.1 (108f6dbe) and tools/act_close.py at v1.40.0, by (R384)(10)(d) as amended and the kernel route, each counted as a standing change in the row above; tools/project_set.py not written (moved to the deposit act); MEASURED off the worklist`s new and changed lists, both empty.'),   # ### b774, Component 4 (the Edit tool, 2026-12-01): where b773's none stood under b774's name
     ('arms out of the suite`s run list by retirement', 'RETIRED', 'RETIRED', 'arms', '### tools/standing/arms.py RETIRED, unchanged; MEASURED off it.'),
     ('arms left the arm list this act', 0, 0, 'arms', '### none: the run list 116.'),
 #⟪END⟫
 #⟪SECTION regspec 12⟫
-    ('shared banks written by ruling', 3 + bool(K.HANDOFF_COMMIT), 3 + bool(K.HANDOFF_COMMIT), 'banks', '### data/act_current.json at step zero; the corrigenda bank, appended, row (93); data/act_roots.txt at the root; HANDOFF.md where tools/standing/handoff.py writes it before the gate, the worklist`s HANDOFF_COMMIT naming it; data/arm_tags.json not written (outside (W)).'),   # ### b773, Component 4 (the Edit tool, 2026-11-30): b773's rows, where b772's stood; the page counted where its commit is named
+    ('shared banks written by ruling', 3 + bool(K.HANDOFF_COMMIT), 3 + bool(K.HANDOFF_COMMIT), 'banks', '### data/act_current.json at step zero; the corrigenda bank, appended, row (94); data/act_roots.txt at the root; HANDOFF.md where tools/standing/handoff.py writes it before the gate, the worklist`s HANDOFF_COMMIT naming it; data/arm_tags.json not written (outside (W)).'),   # ### b773, Component 4 (the Edit tool, 2026-11-30): b773's rows, where b772's stood; the page counted where its commit is named
 #⟪END⟫
 #⟪SECTION regspec 14⟫
     ('standing arms added', 0, 0, 'arms', '### none: the run list 116.'),
-    ('new occurrences of the author`s name or previous address', 'ADDRESS', 'ADDRESS', 'occurrences', '### (R384)(11): PREVIOUS ADDRESS 0; MEASURED off data/b774_address_scan.txt (the address never printed).'),
+    ('new occurrences of the author`s name or previous address', 'ADDRESS', 'ADDRESS', 'occurrences', '### (R384)(13), N5: PREVIOUS ADDRESS 0; MEASURED off data/b774_address_scan.txt (the address never printed).'),
     ('banks, faces or tools edited after the lock gate', 0, 0, 'edits', '### none: a restore an edit; a correction found after the lock stands as an event.'),
 #⟪END⟫
 #⟪SECTION regspec 15⟫
-    ('outbound fetches by a tool of this act carrying an identifier of the author', 0, 0, 'fetches', '### (R384)(11): the outbound requests are the pushes and their ls-remote read-backs, the Project`s repository written and read back at the close under [K24], and the address scan`s read of the account`s login at each commit (data/b774_misses.txt (1)); no dispatch and no artifact download ((R384)(11)); none carries an identifier.'),   # ### b773, Component 4 (the Edit tool, 2026-11-30): b773's misses (1), where b772's (12) stood
+    ('outbound fetches by a tool of this act carrying an identifier of the author', 0, 0, 'fetches', '### (R384)(13): the outbound requests are the pushes and their ls-remote read-backs, the nine dispatches of tools/b774_controls.py and their runs` artifacts read back, and the address scan`s read of the account`s login at each commit; the Project set moved to the deposit act (the author`s word of 2026-12-01, (2)); none carries an identifier.'),   # ### b774, Component 4 (the Edit tool, 2026-12-01): b774's requests, where b773's stood under b774's name
 #⟪END⟫
 #⟪SECTION regspec 16⟫
         return bool(c) and bool(K.REG_COMMIT) and c != K.REG_COMMIT \
@@ -9974,14 +10293,51 @@ def _trail_text_b773_kept():
         return (int(a_.group(1)) if a_ else 0) + (int(b_.group(1)) if b_ else 0) \
             + len(re.findall(r'(?m)^  \[X\d\] \| :\d+ \|', _rdd('b774_facts_g4.txt'))) + int('[S1] BANKED' in _rdd('b774_biblio_g5.txt'))
 
+    # ### b774, Component 4 (the Edit tool, 2026-12-01): the roster's moves by the ledger tool's own line (data/b774_ledgers.txt, "THE
+    # ### ORDERS 239, OPEN 75, TO 240, OPEN 73"), where b773's read bank of the groups stood under b774's name: (added, closed)
     def roster_moves():
-        fi_ = _rdd('b774_fact_items_read.txt')
-        a_ = re.search(r'the orders by tools/standing/orders\.py`s rule: at HEAD (\d+), OPEN (\d+)', fi_)
-        z_ = re.findall(r'THE ORDERS (?:\d+, OPEN \d+, TO )?(\d+), OPEN (\d+)', fi_)
-        if not a_ or not z_:
+        z_ = re.findall(r'THE ORDERS (\d+), OPEN (\d+), TO (\d+), OPEN (\d+)', _rdd('b774_ledgers.txt'))
+        if not z_:
             return 0, 0
-        added_ = int(z_[-1][0]) - int(a_.group(1))
-        return added_, int(a_.group(2)) + added_ - int(z_[-1][1])
+        a_, ao_, b_, bo_ = [int(x_) for x_ in z_[-1]]
+        return b_ - a_, ao_ + (b_ - a_) - bo_
+
+    # ### b774, Component 4 (the Edit tool, 2026-12-01): the figures of the act's three kernels for the rows (R384) moves -- each main's
+    # ### commits from its base (data/b774_kernel_bases.json) and the cap the branch of row 6 and the act's commits on a main give
+    # ### (K.KERNEL_COMMITS); the merges; SIDE-lv-conservation's main and its deposit v0.10.0; the act's Lean and workflow files against
+    # ### the (W) bank; SIDE-explicit-formula's Lean on main and on push-b774-*, against b770's branch and the act's commits; the push
+    # ### branches against the worklist's KERNEL_REFS_LEFT (scratch regchk774.py, read only, 22:34:14Z, read each figure first)
+    def _b774k():
+        fnm_ = __import__('fnmatch').fnmatch
+        bs_ = jcount('b774_kernel_bases.json', lambda j: dict(j)) or {}
+        wl_ = jcount('b774_wlist.json', lambda j: list(j.get('patterns') or [])) or []
+        kc_ = [(kn_, c_) for _k, kn_, c_, _b in K.KERNEL_COMMITS]
+        om_ = [x_ for x_ in kc_ if subprocess.run(['git', '-C', 'D:/' + x_[0], 'merge-base', '--is-ancestor', x_[1], 'main'], capture_output=True).returncode == 0]
+        br_ = int(_git(K.EF_DIR, 'rev-list', '--count', '%s..%s' % (K.EF_BASE, K.WEIL_BRANCH[1])) or 0)
+        fs_ = set((kn_, f_.strip()) for kn_, c_ in kc_ for f_ in _git('D:/' + kn_, 'show', '--name-only', '--format=', c_).split(chr(10)) if f_.strip())
+        ln_ = [x_ for x_ in fs_ if x_[1].endswith('.lean')]
+        efa_ = set(f_ for kn_, f_ in ln_ if kn_ == 'SIDE-explicit-formula')
+
+        def efd_(flt_, to_):
+            return set(f_ for f_ in _git(K.EF_DIR, 'diff', '--name-only', '--diff-filter=' + flt_, K.EF_BASE, to_).split(chr(10)) if f_.endswith('.lean'))
+        refs_ = _git(K.EF_DIR, 'for-each-ref', '--format=%(objectname)', 'refs/heads/push-b774*').split()
+        efm_ = set(f_ for f_ in _git(K.EF_DIR, 'diff', '--name-only', K.EF_BASE, 'main').split(chr(10)) if f_.endswith('.lean'))
+        efb_ = set(f_ for f_ in _git(K.EF_DIR, 'diff', '--name-only', K.EF_BASE, K.WEIL_BRANCH[1]).split(chr(10)) if f_.endswith('.lean'))
+        efn_ = set(f_ for r_ in refs_ for f_ in efd_('A', r_))
+        efe_ = set(f_ for r_ in refs_ for f_ in efd_('M', r_))
+        dep_ = _git(K.LV_DIR, 'rev-parse', 'v0.10.0^{commit}') == K.LV_V0100
+        return dict(KMAINC=sum(int(_git('D:/' + kn_, 'rev-list', '--count', '%s..main' % b_) or 0) for kn_, b_ in bs_.items()),
+                    KMAINCW=br_ + len(om_),
+                    KMERGES=sum(int(_git('D:/' + kn_, 'rev-list', '--merges', '--count', '%s..main' % b_) or 0) for kn_, b_ in bs_.items()),
+                    LVMAINC=int(_git(K.LV_DIR, 'rev-list', '--count', '%s..main' % bs_.get('SIDE-lv-conservation', 'main')) or 0) + (0 if dep_ else 1),
+                    LVMAINCW=sum(1 for kn_, _c in om_ if kn_ == 'SIDE-lv-conservation'),
+                    KLEAN=len(ln_), KLEANW=len([x_ for x_ in ln_ if any(fnm_(x_[0] + '/' + x_[1], p_) for p_ in wl_)]),
+                    KWF=len([x_ for x_ in fs_ if x_[1].startswith('.github/workflows/')]),
+                    KWFW=len(set(p_.split('/')[0] for p_ in wl_ if '/.github/workflows/' in p_)),
+                    EFMAINLEANW=len(efm_ & (efb_ | efa_)),
+                    EFNEWW=len(efn_ & (efd_('A', K.WEIL_BRANCH[1]) | efa_)), EFEDITW=len(efe_ & (efd_('M', K.WEIL_BRANCH[1]) | efa_)),
+                    KPUSH=sum(len(_git('D:/' + kn_, 'for-each-ref', '--format=%(refname)', 'refs/heads/push-b774-*').split()) for kn_ in bs_),
+                    KPUSHW=sum(1 for _k, r_, _o, _p in K.KERNEL_REFS_LEFT if r_.startswith('refs/heads/push-b774-')))
 
     def ot_added():
         ns_ = _git(K.PP, 'diff', '--numstat', K.PRE_PP, 'HEAD', '--', 'OPEN_TRAILS.md').split()
@@ -10001,7 +10357,8 @@ def _trail_text_b773_kept():
                     REGS=len([p for p in fig_banks if after_reg(first_add(p))]),
                     # ### the runs' count read against the worklist's caps (none at b771, (R381)(8); EF_RUNS and M24_RUNS empty; b771,
                     # ### Component 4, the Edit tool, where b770's eight dispatches stood under b771's name)
-                    EFRUNS=len(K.EF_RUNS) + len(K.M24_RUNS),
+                    EFRUNS=len(K.EF_RUNS) + len(K.SK_RUNS) + len(K.LV_RUNS) + len(K.M24_RUNS),   # ### b774: the three kernels' runs
+                    **_b774k(),   # ### b774, Component 4 (the Edit tool, 2026-12-01): the three kernels' figures (regspec section 16)
                     # ### b769, before the lock (the Edit tool, where b768's readers stood under b769's name): main's Lean and commits past the
                     # ### entering main ffefddc6 (EF_BASE); the tags past v0.46 (b768's v0.46 stands at ffefddc6; the carried pattern from v0.46
                     # ### would have read it as this act's); the texts entered; the ERRATA entries read off ERRATA.md by their headings, where
@@ -10046,9 +10403,9 @@ def _trail_text_b773_kept():
                     # ### each by its own tool or scratch writer
                     # ### b772, Component 4 (the Edit tool, 2026-11-29): b772's computed banks, where b771's repairs' controls stood
                     # ### b773, Component 4 (the Edit tool, 2026-11-30): b773's computed banks, where b772's slices' and replay's stood
-                    COMPUTE=len([n_ for n_ in ('price', 'corrigendum', 'intake', 'fact_items_read', 'ledgers_g1', 'ledgers_g2', 'orders_g3', 'facts_g4',
-                                               'biblio_g5', 'standing_sentences', 'alpoge_tasks_price', 'mechanism_rows', 'banks_g6', 'annotations',
-                                               'lines_g7', 'reads', 'li_weil_reading', 'lines_g8', 'rcurve_rerun', 'ceiling', 'orders', 'address_scan')
+                    # ### b774, Component 4 (the Edit tool, 2026-12-01): b774's computed banks, where b773's groups' stood
+                    COMPUTE=len([n_ for n_ in ('price', 'corrigendum', 'intake', 'citation_check', 'middle_cut', 'axiom_prints', 'lv_tag', 'library',
+                                               'ceiling', 'ledgers', 'orders', 'address_scan', 'reproduce', 'touch', 'n1_order', 'remote_heads')
                                  if os.path.exists(os.path.join(ROOT, 'data', 'b774_%s.txt' % n_))]),
                     # ### a registration committed alone, b765's reader; none at b769 ((R379)(9))
                     REGALONE=len([c_ for c_ in _git(ROOT, 'log', '--format=%H', '--', 'data/b774_registration.txt').split()
@@ -10057,18 +10414,21 @@ def _trail_text_b773_kept():
 #⟪SECTION regspec 19⟫
               'RBBRANCHES', 'RBPUSHED', 'RBBEYOND', 'RBLEAN', 'RBWF', 'EFBRANCHES', 'EFLEAN', 'EFNEW', 'EFEDIT', 'EFRUNS', 'REPROWS', 'ADDRESS',
               'CHBRANCH', 'REGREMOVED', 'REGALONE', 'EFMAINLEAN', 'EFTAGS', 'RULINGS', 'ERRATAN', 'ORDCLOSED', 'ORDADDED', 'SLICES', 'TRIALLINE', 'STANDINGV', 'EFMAINCOMMITS', 'OTBLOCK',
+              'KMAINC', 'KMAINCW', 'KMERGES', 'LVMAINC', 'LVMAINCW', 'KLEAN', 'KLEANW', 'KWF', 'KWFW', 'EFMAINLEANW', 'EFNEWW', 'EFEDITW', 'KPUSH', 'KPUSHW',
 #⟪END⟫
 #⟪SECTION regspec 20⟫
-    spec = {"registration": ("data/b774_registration_%s.txt -- b774, LANE TWO, ACT TWO HUNDRED, THE RECORD'S UPKEEP: THE AUTHOR'S RULINGS OF 26 TO 29 "
-                             "NOVEMBER AND THE ERRATA ENTERED, THE READS THAT NEED NO BUILD, ONE COMPUTATION RERUN, UNDER (R384)" % K.DATE),   # ### b773, Component 4 (the Edit tool, 2026-11-30): the carried stub replaced by the ferry's ACT line (data/b773_ferry.txt :63) as it words it, where b772's stood
+    spec = {"registration": ("data/b774_registration_%s.txt -- b774, LANE TWO, ACT TWO HUNDRED AND ONE, THE LEAN ACT OF THE MIDDLE CUT, ITS CUT FOR THE "
+                             "DAY 1 PAPERS AND THE CONTROL PAPER: ROWS 1 TO 7 COMPILED OR EACH PRINTED WITH THE STEP THAT STOPS IT, THE TAG OF "
+                             "SIDE-lv-conservation, THE LIBRARY READ, THE PRINTS, UNDER (R384)" % K.DATE),   # ### b774, Component 4 (the Edit tool, 2026-12-01): the ferry's ACT line (data/b774_ferry.txt :68) as it words it, where b773's stood under b774's name
 #⟪END⟫
 #⟪SECTION report 1⟫
 Carried from b773's standing report by the fold (tools/standing/fold/report.tpl) and its lines rewritten for b774 at Component 4 (the
-Edit tool, 2026-11-30; b773's lines stand in git at tools/acts/b773.py): no line on KERNEL, nothing built and no dispatch sent at this act
-((R384)(11), N1); the nine groups of (5) by their reads and controls, each committed before the next was begun, and [G9]'s rerun of entry
-(av) by its bank (CERTIFIED); b773 at its weight and the corrigendum, the price and the ceiling read before the lock, the texts entered
-with the roster's moves, [G8]'s reads and the roster at HEAD (REGISTERED); nothing deposited, built or touched, and the items (6) carries
-to the acts after (HELD).
+Edit tool, 2026-12-01, where b773's groups, rerun, texts and reads stood under b774's name; b773's lines stand in git at
+tools/acts/b773.py): the middle cut compiled, each statement read at its text before its axioms, the prints of (8) at two kernels' mains
+and the tags of (L)(j) and (6), each by its runs (KERNEL); (10)(d) as the author's word amends it and the kernel route by their planted
+controls, the reproduction run and the dispatch tool by its own controls (CERTIFIED); b773 at its weight and the corrigendum, the price
+and the ceiling read before the lock, the ledger lines of N4 with the roster's moves, the library read of (7) and the roster at HEAD
+(REGISTERED); nothing deposited, no paper sentence, and the runs the author's word moves to the deposit act (HELD).
 #⟪END⟫
 #⟪SECTION report 2⟫
     # ### b771, Component 4 (the Edit tool, 2026-11-28, where b770's KERNEL lines, closing build and corrigendum stood under b771's name;
@@ -10079,13 +10439,53 @@ to the acts after (HELD).
     # ### and the corrigendum's four items REGISTERED (sk, the seat the template appends), the record's guard first
     # ### b773, Component 4 (the Edit tool, 2026-11-30, where b772's line named four items under b773's name): b772 at its weight with its
     # ### ten rows after its append and the corrigendum's five items (a) to (e) REGISTERED (sk, the seat the template appends)
+    # ### b774, Component 4 (the Edit tool, 2026-12-01, where b773's line on b772 at its weight stood under b774's name): three KERNEL
+    # ### lines, each by its runs as record 4 reads them -- the middle cut by its bank's foot and rows' lines, the prints by their two runs
+    # ### and their lines in (P)'s form, the tags by their gated pushes' captures and the dispatch rows; b773 at its weight and the
+    # ### corrigendum's fourteen items REGISTERED (sk, the seat the template appends), the record's guard first
     REC._guard(f)
-    # ------------------------------------------------------------------ REGISTERED: (R383)(1), b772 at its weight and the corrigendum (the seat the template appends)
+    # ------------------------------------------------------------------ KERNEL: (R384)(4), (5), (L), N1, the middle cut by its bank
+    mc_, r6_, r1_ = f['mc'], f['row6'], f['row1']
+    smc_ = seat('%s_middle_cut.txt' % ACT, '### The five: ')
+    keys['MIDDLE'] = ('KERNEL -- THE MIDDLE CUT COMPILED, EACH STATEMENT READ AT ITS TEXT AND GRADED BEFORE ITS AXIOMS WERE PRINTED ((R384)(4), (5), '
+                      '(L)(a)-(n), N1): rows 4, 2, 3 and 5 and the ceiling witness at SIDE-explicit-formula, %d statements and definitions (row 4 %d, row 2 '
+                      '%d, row 3 %d, row 5 %d, the witness %d), %d COMPILED AS DRAFTED, %d COMPILED WITH A CHANGE, %d NOT COMPILED, their axioms read at runs '
+                      '%s; row 1, %s at SIDE-kernel %s, run %d, %s; row 6, b770’s %s statements at SIDE-explicit-formula’s main moved forward to %s, '
+                      'DERIVES %d and INTERFACES %d, run %d; the derivative engine’s %d names and the statement file’s %d rows in SIDE-kernel; (5)(e) '
+                      'closed as a named premise in SIDE-lv-conservation. SOURCE %s.' % (
+                          mc_['n'], mc_['row4'], mc_['row2'], mc_['row3'], mc_['row5'], mc_['witness'], mc_['drafted'], mc_['changed'], mc_['not_compiled'],
+                          ', '.join(str(r_) for _t, r_ in mc_['axioms']), r1_['name'], r1_['at'], r1_['run'], r1_['verdict'], r6_['count'], r6_['main'],
+                          r6_['derives'], r6_['interfaces'], r6_['run'], len(f['engine']), len(f['stmtfile']), smc_['text']))
+    seats.append(smc_)
+    # ------------------------------------------------------------------ KERNEL: (R384)(8), (P), the prints by their two runs
+    pr_, pk_ = f['prints'], []
+    for x_ in pr_['lines']:
+        if x_['kernel'] not in pk_:
+            pk_.append(x_['kernel'])
+    spr_ = seat('%s_axiom_prints.txt' % ACT, "## NAMES THE KERNELS' TARGETS CANNOT REACH ((8)): ")
+    keys['PRINTS'] = ('KERNEL -- THE PRINTS OF (8) AND (P), ONE WORKFLOW WRITE AND ONE DISPATCH IN EACH OF TWO KERNELS, EACH COMMIT’S DIFF OVER THE SOURCE '
+                      'MODULES READ EMPTY: %s; %d names printed in (P)’s form, %s; the two cited at their banks, %s; the names no kernel’s targets reach: '
+                      '%s. SOURCE %s.' % (
+                          '; '.join('%s by dispatch %d, run %d at main %s' % (h_['kernel'], h_['n'], h_['run'], h_['at']) for h_ in pr_['heads']),
+                          len(pr_['lines']), ', '.join('%d at %s' % (sum(1 for x_ in pr_['lines'] if x_['kernel'] == k_), k_) for k_ in pk_),
+                          ', '.join('%s %s at %s' % tuple(c_) for c_ in pr_['cited']), pr_['unreachable'].lower(), spr_['text']))
+    seats.append(spr_)
+    # ------------------------------------------------------------------ KERNEL: (L)(j), (6), the tags and the dispatches
+    lt_ = f['lv_tag']
+    stg_ = seat('%s_lv_tag.txt' % ACT, "EACH OF THE FIFTEEN BUILDS at v0.14.0's toolchain.")
+    keys['TAGS'] = ('KERNEL -- THE TAGS OF (L)(j) AND (6), CUT BY THE RULING’S WORD: %s, each by the gated push, peeled equal at its clone and at the '
+                    'remote; (6): each of the %d files v0.14.0 lacks building at its toolchain, a tag holding all %d cut, %s, v0.14.0 not moved; no tag '
+                    'moved, no kernel branch removed and no push forced; dispatches %d of the cap %d, each read before the next in its kernel: %s. '
+                    'SOURCE %s.' % (
+                        ', '.join('%s %s at %s (step %d)' % tuple(t_) for t_ in f['tags']), lt_['builds'], lt_['all'], lt_['tag'], f['disp'], K.MAX_DISPATCHES,
+                        ', '.join('%s %s' % (n_, v_) for n_, v_ in sorted(f['run_verdicts'].items())), stg_['text']))
+    seats.append(stg_)
+    # ------------------------------------------------------------------ REGISTERED: (R384)(1), b773 at its weight and the corrigendum (the seat the template appends)
     sk = seat('%s_corrigendum.txt' % ACT, '**ITEMS ')
-    keys['CORRIGENDUM'] = ('REGISTERED -- b773 AT ITS WEIGHT AND THE CORRIGENDUM ((R384)(1)): b773’s banks by count with its ten rows after its append, %s items, '
-                           'events %s, defects %s, CLAIM %s, CLOSE %s, %s repeats; the corrigendum’s five items, (a) to (e), one line each, each read as (R384)(1) '
-                           'gives it, no claim of (R384)(1) a bank reads otherwise; at FINDINGS with this act’s entry, the corrigenda bank’s row (%s); relay %s. '
-                           'SOURCE %s.' % (
+    keys['CORRIGENDUM'] = ('REGISTERED -- b773 AT ITS WEIGHT AND THE CORRIGENDUM ((R384)(1)): b773’s banks by count, %s items, events %s, defects %s, CLAIM %s, '
+                           'CLOSE %s, %s repeats; the corrigendum’s fourteen items, (a) to (n), one line each, each read as (R384)(1) gives it, b773’s rows (161) '
+                           'to (176) and its defects (z), (a’) and (b’) carried whole, no claim of (R384)(1) a bank reads otherwise; the corrigenda bank’s row '
+                           '(%s); relay %s. SOURCE %s.' % (
                                f['corr_items'], f['corr_events'], f['corr_defects'], f['corr_claim'], f['corr_close'], f['corr_repeat'], f['corr_row'],
                                dict(K.CHAIN)['corr'][:8], sk['text']))
     _B769_REPORT_2 = r'''
@@ -10246,26 +10646,37 @@ to the acts after (HELD).
     # ### in git at tools/acts/b772.py, its report 3): the nine groups of (5) by their feet in the read bank, each committed before the next
     # ### was begun (record 4's gr, its commits by the step rows), and [G9]'s rerun by its bank's foot (sw, the seat the template appends
     # ### after this slot)
-    # ------------------------------------------------------------------ CERTIFIED: (R383)(5), the nine groups by their reads and controls
-    gr_ = f['gr']
-    gs_ = [seat('%s_fact_items_read.txt' % ACT, '### ### **[G1] '), seat('%s_fact_items_read.txt' % ACT, '### ### **[G9] ')]
-    keys['GROUPS'] = ('CERTIFIED -- THE NINE GROUPS OF (5), EACH COMMITTED BEFORE THE NEXT WAS BEGUN, EACH NAMED LINE READ BEFORE ITS TEXT OR ITEM WAS FILED '
-                      '((R384)(5), N3, N4): %s; the named lines read %d, agreeing %d, NOT AS NAMED %d, NOT FOUND %d; each group’s tool committed before its run '
-                      'and its last commit before the next group’s first, steps %d to %d. SOURCE %s.' % (
-                          '; '.join('[%s] %d of %d agreeing, controls %d of %d' % (g_, gr_[g_]['agree'], gr_[g_]['read'], gr_[g_]['ctl'][0], gr_[g_]['ctl'][1])
-                                    for g_ in sorted(gr_)),
-                          sum(x_['read'] for x_ in gr_.values()), sum(x_['agree'] for x_ in gr_.values()), sum(x_['nan'] for x_ in gr_.values()),
-                          sum(x_['nf'] for x_ in gr_.values()), gr_['G1']['commits'][0][2], gr_['G9']['commits'][-1][2], ' ; '.join(s_['text'] for s_ in gs_)))
-    seats.extend(gs_)
-    # ------------------------------------------------------------------ CERTIFIED: (R383)(5) [G9], the rerun of entry (av) as a control (the seat the template appends)
-    g9_, c9_ = f['g9'], dict((k_, h_) for k_, h_, _n in f['gr']['G9']['commits'])
-    sw = seat('%s_rcurve_rerun.txt' % ACT, '### ### **[G9] ')
-    keys['RERUN'] = ('CERTIFIED -- THE RERUN OF ENTRY (av), ENTERED AS A CONTROL AND NOT AS A TEST ((R384)(5) [G9]): the protocol of '
-                     'phase1.5/rcurve/R_CURVE_CRITERION.md :278 to :283 as printed, %s; zeros %d, curves %d, points %d on each of the two forms of xi, '
-                     'exceptions %d; the bank’s controls %d of %d; the tool committed before its run at relay %s and the bank committed alone at relay %s; '
-                     'no text of the monograph written. SOURCE %s.' % (
-                         g9_['word'], g9_['zeros'], g9_['curves'], g9_['points'], g9_['exceptions'], g9_['bank_ctl'][0], g9_['bank_ctl'][1],
-                         c9_.get('g9_tool', '-'), c9_.get('g9_bank', '-'), sw['text']))
+    # ### b774, Component 4 (the Edit tool, 2026-12-01, where b773's nine groups and [G9]'s rerun stood under b774's name): (10)(d) as the
+    # ### author's word amends it and the kernel route, each by its controls' verdict line and the worklist's STANDING_REPAIRS; the
+    # ### reproduction run by its bank's foot; the dispatch tool by its controls bank's foot (sw, the seat the template appends)
+    # ------------------------------------------------------------------ CERTIFIED: (R384)(10)(d) as amended and the kernel route, by their controls
+    sr10_ = next((r_ for r_ in K.STANDING_REPAIRS if r_[0] == '(10)(d)'), None)
+    srr_ = next((r_ for r_ in K.STANDING_REPAIRS if r_[0] == 'route'), None)
+    if not sr10_ or not srr_:
+        sys.exit('### THE WORKLIST`S STANDING_REPAIRS DOES NOT CARRY (10)(d) AND THE KERNEL ROUTE -- NO LINE COMPOSED')
+    v14_ = REC._bfig('%s_standing_v1400.txt' % ACT, r'\*\*v1\.40\.0: CONTROLS [^;*]+; CASES (\d+) ; AS WANTED (\d+) ; ALL AS WANTED\.\*\*', 'v1.40.0`s controls')
+    ss1_, ss2_ = seat('%s_standing_v1400.txt' % ACT, '**v1.40.0: CONTROLS '), seat('%s_repair_controls.txt' % ACT, '**[ROUTE] THE CONTROL AS WANTED: ')
+    keys['STANDING'] = ('CERTIFIED -- (10)(d) AS THE AUTHOR’S WORD AMENDS IT AND THE KERNEL ROUTE, EACH BY ITS PLANTED CONTROLS: tools/standing/ from %s to '
+                        '%s by %d commits, VERSION moved by each; tools/standing/legacy.py, close.py and tools/act_close.py reading the ruling’s moves and '
+                        'setting the moved runs aside when the act deposits nothing, %s at relay %s, its controls %s of %s as wanted, committed before the '
+                        'command that uses it; the kernel route for the act’s three kernels, %s at relay %s, its planted control read before and clean '
+                        'after. SOURCE %s ; %s.' % (
+                            f['st_entering'], f['st_version'], len(K.STANDING_REPAIRS), sr10_[1], sr10_[2], v14_[1], v14_[0], srr_[1], srr_[2],
+                            ss1_['text'], ss2_['text']))
+    seats.extend([ss1_, ss2_])
+    # ------------------------------------------------------------------ CERTIFIED: the reproduction run, the standing arm G-RESEARCH-REPRODUCES
+    rp_ = tuple(REC._bfig('%s_reproduce.txt' % ACT, r'\*\*ROWS (\d+) ; REPRODUCES (\d+) ; DIFFERS (\d+) ; NOT RUN (\d+) ; PLANTED CONTROLS AS WANTED (\d+) '
+                          r'OF (\d+) ; (\d+) s\.\*\*', 'the reproduction`s foot'))
+    srp_ = seat('%s_reproduce.txt' % ACT, '**ROWS ')
+    keys['REPRO'] = ('CERTIFIED -- THE RESEARCH INSTRUMENTS REPRODUCED: tools/research/reproduce.py’s full run in the foreground, rows %s, reproducing %s, '
+                     'differing %s, not run %s, the planted controls %s of %s as wanted, %s s. SOURCE %s.' % (rp_ + (srp_['text'],)))
+    seats.append(srp_)
+    # ------------------------------------------------------------------ CERTIFIED: the dispatch tool by its own controls (the seat the template appends)
+    cc_ = REC._bfig('%s_controls_control.txt' % ACT, r'\*\*THE CONTROLS: CASES (\d+) ; AS WANTED (\d+)\.\*\*', 'the dispatch tool`s controls')
+    sw = seat('%s_controls_control.txt' % ACT, '**THE CONTROLS: CASES ')
+    keys['CONTROLS'] = ('CERTIFIED -- tools/b774_controls.py BY ITS OWN CONTROLS: %s of %s as wanted, committed before its opening dispatch; %d dispatches of '
+                        'the cap %d across SIDE-explicit-formula, SIDE-kernel and SIDE-lv-conservation, each with its read row, one run read before the next '
+                        'in its kernel. SOURCE %s.' % (cc_[1], cc_[0], f['disp'], K.MAX_DISPATCHES, sw['text']))
     _B771_REPORT_3 = r'''   # ### b773's lines of this section, kept as a string, not run (b774, Component 4)
     rs_ = f['rep_states']
     sv = seat('%s_repairs.txt' % ACT, '    [K34] CLASS ')
@@ -10497,52 +10908,58 @@ to the acts after (HELD).
     # ### under b773's name; b772's lines stand in git at tools/acts/b772.py, its report 4): the price and the ceiling read before the lock;
     # ### the texts entered and the roster's moves by the groups; [G8]'s reads; the roster at HEAD; HELD, nothing deposited, built or touched
     # ### and the items (6) carries to the acts after (sh, the seat the template appends after this slot, the ruling's (11))
-    # ------------------------------------------------------------------ REGISTERED: (R383)(3), the price and the ceiling read before the lock
+    # ### b774, Component 4 (the Edit tool, 2026-12-01, where b773's price, texts entered, [G8]'s reads and HELD line stood under b774's
+    # ### name; b773's stand in git at tools/acts/b773.py, its report 4): the price and the ceiling read before the lock in b774's form
+    # ### (record 4's ce_ reader); the ledger lines of N4 by the ledger bank's two feet; the library read of (7); the roster at HEAD; HELD,
+    # ### nothing deposited, no paper sentence and the four runs the author's word of 2026-12-01 moves (sh, the seat the template appends
+    # ### after this slot, the ruling's (13))
+    # ------------------------------------------------------------------ REGISTERED: (R384)(3), the price and the ceiling read before the lock
     sq = seat('%s_price.txt' % ACT, '**THE PRICE TABLE: ')
     sce = seat('%s_ceiling.txt' % ACT, '**THE CEILING READ BEFORE THE LOCK')
-    keys['PRICE'] = ('REGISTERED -- THE PRICE AND THE CEILING OF (3): the table banked before Component 1 from banked timings, one row for each group of (5) and one for '
-                     'this act’s close, step zero %s h, the lower sum %s h against the ceiling %d h, within, nothing dropped, the upper sum %s h, no dispatch; the last '
-                     'group taken begun by %s; the ceiling read before the lock at %s: %s h spent from the opening row, the last group taken, [%s], begun at %s, %s h '
-                     'from the opening row, %s h left of %d, idle %s h, the close at b771’s %s h from its first Component 4 row %s h from the opening row: %s. '
-                     'SOURCE %s ; %s.' % (
-                         f['pr_step0'], f['pr_lower'], f['pr_ceiling'], f['pr_upper'], f['pr_last'], f['ce_at'], f['ce_spent'], f['ce_group'], f['ce_last'],
-                         f['ce_last_h'], f['ce_left'], f['ce_ceiling'], f['ce_idle'], f['ce_b771'], f['ce_close'], f['ce_word'].lower(), sq['text'], sce['text']))
+    keys['PRICE'] = ('REGISTERED -- THE PRICE AND THE CEILING OF (3): the table banked before Component 1 from banked rates, each row of (4) and (5), the tag of '
+                     '(6), the read of (7) and the prints of (8) in lines and dispatches, step zero %s h, the lower sum %s h against the ceiling %d h, within, '
+                     'the upper sum %s h, dispatches from %d to the cap %d, the last row begun by %s; the ceiling read before the lock at %s: %s h spent from '
+                     'the opening row, the last row begun, %s, at %s, %s h from the opening row, %s h left of %d, idle %s h, the close at the table’s %s h, '
+                     '%s h from the opening row: %s. SOURCE %s ; %s.' % (
+                         f['pr_step0'], f['pr_lower'], f['pr_ceiling'], f['pr_upper'], f['pr_disp'], K.MAX_DISPATCHES, f['pr_last'], f['ce_at'], f['ce_spent'],
+                         f['ce_row'], f['ce_last'], f['ce_last_h'], f['ce_left'], f['ce_ceiling'], f['ce_idle'], f['ce_table'], f['ce_close'],
+                         f['ce_word'].lower(), sq['text'], sce['text']))
     seats.extend([sq, sce])
-    # ------------------------------------------------------------------ REGISTERED: (R383)(4), (5), the texts entered and the roster's moves
-    tx_, fi_ = f['tx'], rd('%s_fact_items_read.txt' % ACT)
-    ra_ = re.search(r'the orders by tools/standing/orders\.py`s rule: at HEAD (\d+), OPEN (\d+)', fi_)
-    rz_ = re.findall(r'THE ORDERS (?:\d+, OPEN \d+, TO )?(\d+), OPEN (\d+)', fi_)
-    if not ra_ or not rz_:
-        sys.exit('### THE ROSTER BEFORE AND AFTER THE GROUPS NOT READ FROM THE READ BANK -- NO LINE COMPOSED')
-    st_ = [seat('%s_ledgers_g1.txt' % ACT, '### ### **[G1]'), seat('%s_orders_g3.txt' % ACT, '### ### **[G3]')]
-    keys['ENTERED'] = ('REGISTERED -- THE TEXTS ENTERED AND THE ROSTER MOVED ((R384)(4), (5)): texts entered %d, the %d delivered and [A6], each one time, by [G1] %d '
-                       '(%d of them composed), [G2] %d, [G4] %d and [G5] %d; left out %d and not found %d; the items left out NOT AS NAMED %s and not found %s, each '
-                       'passing to the act after; the orders by tools/standing/orders.py’s rule %s, open %s, before the groups and %s, open %s, after them. '
-                       'SOURCE %s.' % (
-                           tx_['entered'], tx_['delivered'], tx_['g1'], tx_['g1_composed'], tx_['g2'], tx_['g4'], tx_['g5'], tx_['left'], tx_['nf'],
-                           ', '.join('%s at [%s]' % x_ for x_ in tx_['items_left']), ', '.join('%s at [%s]' % x_ for x_ in tx_['items_nf']),
-                           ra_.group(1), ra_.group(2), rz_[-1][0], rz_[-1][1], ' ; '.join(s_['text'] for s_ in st_)))
-    seats.extend(st_)
-    # ------------------------------------------------------------------ REGISTERED: (R383)(5) [G8], the reads with no build
-    sr8_ = seat('%s_reads.txt' % ACT, '### ### **[G8] THE READS')
-    keys['READS'] = ('REGISTERED -- THE READS OF [G8], WITH NO BUILD, NO DISPATCH AND NO PRINT ((R384)(5)): %d reads, each at a kernel’s clone and the tag or '
-                     'branch named with no fetch, its lines banked; the named lines read %d, agreeing %d; W-ORD-LI-WEIL-BRIDGE standing with its line and '
-                     'W-ORD-B518-FLOAT carried to a priced re-run, each as its outcome’s sentence words it. SOURCE %s.' % (
-                         f['g8_reads'], f['gr']['G8']['read'], f['gr']['G8']['agree'], sr8_['text']))
-    seats.append(sr8_)
+    # ------------------------------------------------------------------ REGISTERED: N4, the ledger lines and the roster's moves
+    lf_ = REC._bfig('%s_ledgers.txt' % ACT, r'\*\*THE LEDGER: OPEN_TRAILS (\d+) TO (\d+) LINES ; LINES ENTERED (\d+) AND THE HEAD, THE \(P\) LINES (\d+) ; '
+                    r'THE ORDERS (\d+), OPEN (\d+), TO (\d+), OPEN (\d+) ; sha256 ([0-9a-f]{16})\.\*\*', 'the ledger`s foot')
+    ln_ = REC._bfig('%s_ledgers.txt' % ACT, r'\*\*THE NAMED LINES: READ (\d+) ; AGREE (\d+) ; NOT AS NAMED (\d+) ; NOT FOUND (\d+) ; BESIDE (\d+), PRESENT (\d+) ; '
+                    r'.*? ; CONTROLS (\d+) OF (\d+) AS WANTED ; WRITTEN\.\*\*', 'the ledger`s named lines')
+    slg_ = seat('%s_ledgers.txt' % ACT, '**THE LEDGER: OPEN_TRAILS ')
+    keys['LEDGERS'] = ('REGISTERED -- THE LEDGER LINES OF N4 AND THE ROSTER MOVED: tools/b774_ledgers.py, committed before its run, %s lines and a head appended '
+                       'at the end of OPEN_TRAILS, the file from %s lines to %s, %s of them the lines of (P), each named line read at the papers’ HEAD before '
+                       'the write, %s read and %s agreeing, its controls %s of %s as wanted; committed in the papers at %s, no paper sentence written and no '
+                       'line above the end of OPEN_TRAILS, FINDINGS or REGISTRY moved; the orders by tools/standing/orders.py’s rule %s, open %s, before the '
+                       'lines and %s, open %s, after them. SOURCE %s.' % (
+                           lf_[2], lf_[0], lf_[1], lf_[3], ln_[0], ln_[1], ln_[6], ln_[7], dict(K.PP_CHAIN)['ledgerspp'][:8], lf_[4], lf_[5], lf_[6], lf_[7],
+                           slg_['text']))
+    seats.append(slg_)
+    # ------------------------------------------------------------------ REGISTERED: (R384)(7), the library read with no Lean written
+    lb_ = f['library']
+    slb_ = seat('%s_library.txt' % ACT, 'NONE IS FOUND. By (7) ')
+    keys['LIBRARY'] = ('REGISTERED -- THE LIBRARY READ OF (7), WITH NO LEAN WRITTEN: Mathlib at the kernel’s pin %s read for the Hadamard factorization of '
+                       'genus 1, the formula for the Li coefficients as a sum over zeros and the count of zeros to height T, by two shapes of matcher each '
+                       'with a positive control: %s, %d of the three not found, the census’s sentence on what the library lacks standing with the new date. '
+                       'SOURCE %s.' % (lb_['pin'], lb_['word'].lower(), lb_['not_found'], slb_['text']))
+    seats.append(slb_)
     # ------------------------------------------------------------------ REGISTERED: the roster at HEAD
     so = seat('%s_orders.txt' % ACT, '**ORDERS ')
     keys['ORDERS'] = ('REGISTERED -- THE ROSTER AT HEAD BY tools/standing/orders.py: orders %d, open %d, closed %d. SOURCE %s.' % (
         f['ord_head'][0], f['ord_head'][1], f['ord_head'][2], so['text']))
     seats.append(so)
-    # ------------------------------------------------------------------ HELD: (R383)(11), (6), nothing deposited, built or touched (the seat the template appends)
-    sh = seat('%s_ferry.txt' % ACT, '(11) THE DRAFT stands at no version')
-    keys['HELD'] = ('HELD -- NOTHING DEPOSITED, NOTHING BUILT AND THE KERNEL UNTOUCHED ((R384)(11)), THE ITEMS CARRIED TO THE ACTS AFTER ((R384)(6)): nothing built '
-                    'and no dispatch sent; SIDE-explicit-formula’s main at %s, %s peeling to it, no tag cut; b770’s thirteen statements on %s at %s, cited by '
-                    'commit; no kernel branch removed; nothing deposits and nothing is written to Zenodo; no draft stands; carried, the README line of entry (i), '
-                    'the statements of entry (ao) and the prints of the declarations A Place to Stand cites to the Lean act of the middle cut, the editions of '
-                    'entries (o) and (aj) to the act of the papers’ texts, and the wave’s name of entry (at) to the act that stages the front pages. SOURCE %s.' % (
-                        K.EF_MAIN[:8], K.WEIL_TAG_B768[0], K.WEIL_BRANCH[0], K.WEIL_BRANCH[1][:8], sh['text']))
+    # ------------------------------------------------------------------ HELD: (R384)(13) as amended, nothing deposited, no paper sentence (the seat the template appends)
+    sh = seat('%s_ferry.txt' % ACT, '(13) THE HOLDS. Nothing deposits')
+    keys['HELD'] = ('HELD -- NOTHING DEPOSITED, NO PAPER SENTENCE, AND THE RUNS MOVED TO THE DEPOSIT ACT ((R384)(13), as the author’s word of 2026-12-01 '
+                    'amends it): nothing deposits and nothing is written to Zenodo; no paper sentence written, the papers’ texts not entering at this act; '
+                    'no tag moved and no kernel branch removed, %s at %s and derivative-engine standing; (L)(o) and (p) not built, W-ORD-KEIPER-FACE and '
+                    'W-ORD-DETECTION-DUAL standing at their prices; the pass in the previous act’s mode, the post-push suite, the mirror and the Project '
+                    'set moved to the deposit act, one read of each remote’s head after the pushes standing in the post-push suite’s place. SOURCE %s.' % (
+                        K.WEIL_BRANCH[0], K.WEIL_BRANCH[1][:8], sh['text']))
     _B771_REPORT_4 = r'''   # ### b773's lines of this section, kept as a string, not run (b774, Component 4)
     sq = seat('%s_price.txt' % ACT, '**THE PRICE TABLE: ')
     sce = seat('%s_ceiling.txt' % ACT, '**THE CEILING READ BEFORE THE LOCK')
@@ -10789,8 +11206,12 @@ to the acts after (HELD).
     # ### corrigendum, the price, the texts entered with the roster's moves, [G8]'s reads and the roster REGISTERED; nothing deposited, built
     # ### or touched and the items carried to the acts after HELD. b772's order (SLICES, REPLAY; CORRIGENDUM, PRICE, T1, ORDERS; HELD) read
     # ### keys b773 does not compose
-    order = [('KERNEL', []),
-             ('CERTIFIED', ['GROUPS', 'RERUN']),
-             ('REGISTERED', ['CORRIGENDUM', 'PRICE', 'ENTERED', 'READS', 'ORDERS']),
+    # ### b774, Component 4 (the Edit tool, 2026-12-01): the middle cut, the prints and the tags KERNEL, each by its runs; (10)(d) as
+    # ### amended with the kernel route, the reproduction run and the dispatch tool CERTIFIED; the corrigendum, the price, the ledger
+    # ### lines of N4, the library read and the roster REGISTERED; nothing deposited, no paper sentence and the moved runs HELD. b773's
+    # ### order (GROUPS, RERUN; CORRIGENDUM, PRICE, ENTERED, READS, ORDERS; HELD) read keys b774 does not compose
+    order = [('KERNEL', ['MIDDLE', 'PRINTS', 'TAGS']),
+             ('CERTIFIED', ['STANDING', 'REPRO', 'CONTROLS']),
+             ('REGISTERED', ['CORRIGENDUM', 'PRICE', 'LEDGERS', 'LIBRARY', 'ORDERS']),
              ('HELD', ['HELD'])]
 #⟪END⟫
