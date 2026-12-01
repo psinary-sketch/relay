@@ -990,7 +990,8 @@ CHAIN = (('sz_set', '5657afbd'), ('corr', 'bd296e1b'), ('route_ctl', '3ac187be')
          ('rows_c3h', '521f1ac0'), ('ef_tag', '526a5b02'), ('rows_c3i', '4ba492f6'), ('ledger_tool', '5aaf7033'), ('rows_c4a', '60b560a1'),
          ('ledger_tool2', 'db915f28'), ('ledgers', 'cce6bc6a'), ('rows_c4b', '298ebcc9'), ('chain', 'f29a0d5f'), ('ascan', '6ee59384'),
          ('finding_comp', '5b86f121'), ('trail_comp', '715028f0'), ('entry_rep', '5bc27600'), ('rows_c4c', '66de2772'),
-         ('kernels_rec', '3c2f77e7'), ('checks_stubs', 'afddf967'), ('c1_consts', '5d0ed931'), ('arms_port', '368a048d'))
+         ('kernels_rec', '3c2f77e7'), ('checks_stubs', 'afddf967'), ('c1_consts', '5d0ed931'), ('arms_port', '368a048d'),
+         ('rowgen', '7a1b406b'))
 # ### b774, Component 4 (the Edit tool, 2026-12-01, at the touch read: the entry's dry of 21:04:54Z naming 298ebcc9 last): the ten relay
 # ### commits after it appended by git log --reverse 298ebcc9..HEAD (21:07:16Z), each key worded from its subject; later commits given to
 # ### CHAIN as made and read again at the lock
@@ -1113,7 +1114,8 @@ CHAIN_WORDS.update({'sz_set': 'the worklist given STEPZERO_BANKS and STEPZERO_SC
                     'kernels_rec': 'the kernels route printing the three kernels of the act from the face it writes, each main with the tag cut at it and its entering main',
                     'checks_stubs': 'the four carried stubs of the checks and its section 60 written for the act from the bodies of b773, so that the checks render compiles before the act part is probed',
                     'c1_consts': 'the worklist C1_PP and C1_STANDING set for the checks sources, events row (48), the path refusal, the kernels face, the bank hashes, the reproduce bank and the ceiling bank',
-                    'arms_port': 'the worklist kernel constants set from the kernel refs and the dispatch rows, the act arms over the commits, the tags, the runs and the generator rows written for this act, events rows (49) and (50)'})
+                    'arms_port': 'the worklist kernel constants set from the kernel refs and the dispatch rows, the act arms over the commits, the tags, the runs and the generator rows written for this act, events rows (49) and (50)',
+                    'rowgen': 'the rowgen bank by its route with the bank hashes, the worklist CHAIN given the ten relay commits to HEAD with their words, the entry ceiling words in lower case, events row (51)'})
 CHAIN_WORDS_B773 = ({'sz_set': 'the worklist given STEPZERO_BANKS and STEPZERO_SCAN at the step-zero commit, before Component 1',
                     'corr': 'b773 at its weight and the corrigendum by (R384)(1), one line each for (a) to (e), the ten rows b773 printed after its append carried whole, the corrigenda row (93) and events rows (19) to (21)',
                     'g1_tool': 'the errata tool for [G1] committed before its run, its rows the lines each text names, its controls planted',

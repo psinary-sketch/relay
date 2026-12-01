@@ -8561,10 +8561,12 @@ def _trail_text_b774():
              'SIDE-explicit-formula’s main, the build there reading as on the branch; the general statement of T3 on a named premise; (5)(d)’s line in '
              'SIDE-kernel; each row’s sentence under the act’s heading in the entry and under its order in the ledger lines (relay '
              'data/b774_middle_cut.txt).' % (f['mc']['n'], f['mc']['drafted'], f['mc']['changed'], f['mc']['not_compiled'], f['row6']['count']), '',
-             '**The prints, the tags and the dispatches** ((R384)(6), (7), (8), (L)(j)): %d names printed in (P)’s form at two kernels’ mains; the tags '
+             '**The prints, the tags and the dispatches** ((R384)(6), (7), (8), (L)(j)): %d names printed in (P)’s form, %d at two kernels’ mains by '
+             'their dispatches and %d served at SIDE-explicit-formula’s main by its run already read; the tags '
              '%s, each peeled equal at its clone and at the remote; the library read, %s; dispatches %d of the cap %d (relay data/b774_axiom_prints.txt, '
              'data/b774_lv_tag.txt, data/b774_library.txt, data/b774_dispatch_rows.json).' % (
-                 len(f['prints']['lines']), ', '.join('%s %s at %s' % (k_, t_, c_) for k_, t_, c_, _s in f['tags']), f['library']['word'].lower(),
+                 len(f['prints']['lines']), sum(1 for x_ in f['prints']['lines'] if x_['kernel'] != 'SIDE-explicit-formula'),
+                 sum(1 for x_ in f['prints']['lines'] if x_['kernel'] == 'SIDE-explicit-formula'), ', '.join('%s %s at %s' % (k_, t_, c_) for k_, t_, c_, _s in f['tags']), f['library']['word'].lower(),
                  f['disp'], K.MAX_DISPATCHES), '',
              '**The ceiling:** the lower sum %s h against the ruled %d h at step zero, within. Read before the lock at %s, %s h spent, the last row '
              'begun, %s, at %s, %s h left of %d, the seat idle %s h, %s (relay data/b774_price.txt, data/b774_ceiling.txt).' % (
