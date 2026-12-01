@@ -58,8 +58,70 @@ NAMES SERVED BY A RUN ALREADY READ (2026-12-01)
     SIDEExplicitFormula/OnePageStatement.lean :78, :82 print the same at :596, :597.) The prints of rows 6, 4, 2, 3 and 5 and of the
     witness stand in data/b774_middle_cut.txt's AXIOMS paragraphs, at the same run.
 
-## SIDE-lv-conservation, (P)(a): PENDING
-  The port of v0.14.0 carried onto main's line (1b56568c), (5)(e) (e41bc85f) and the prints commit (30adba6c: print_targets.txt with 46
-  names in 15 modules, the workflow's print step; its diff over the source modules EMPTY, read 17:42:08Z) stand on push-b774-port, pushed
-  alone; dispatch 7 (item tag6, run 46706604161) builds the library there. Main moves to that commit only where it reads KERNEL, and the
-  dispatch at main (item printsLV) is that kernel's print.
+## SIDE-lv-conservation, (P)(a): dispatch 9 (item printsLV), run 46710880513, at main 803b29d6 with the target SIDELvConservation
+  THE PRINTS COMMITS: 30adba6c (print_targets.txt at the root, 46 lines "<module> <full name>" in 15 modules, each name read at its file;
+    the workflow's print step reading it and importing each name's module from a scratch file of its own, as SIDE-li-map's does) and
+    803b29d6 (the root files compiled, data/b774_lv_tag.txt); THE DIFF OVER THE SOURCE MODULES of each EMPTY (e41bc85f..30adba6c and
+    30adba6c..803b29d6 over *.lean, read 17:42:08Z and 18:11:38Z; the second commit changes .github/workflows/build-module.yml
+    alone, 19 insertions). No tag cut by them. Main moved to 803b29d6 from 305a87c9 by a fast
+    forward (18:05:33Z, read back) after dispatches 7 and 8 read KERNEL on push-b774-port (data/b774_lv_tag.txt).
+  The read (18:10:18Z): completed success ; built 803b29d6, equal ; build exit 0 ; KERNEL ; sorry warnings 0 ; 46 targets, 46 printed,
+    none missing ; sorryAx none ; runner low 13,002 MB ; 3.4 minutes ; the root files exit 0 each ; the axioms file 81 lines, sha256
+    ff0e5660ba5ad351 (the tool's), every name a print, the manifest warning of data/b774_lv_tag.txt between modules.
+  THE OLD NAMES READ EQUAL ((P)(a)): the eight names the workflow printed before, the axioms file :2-:13, read equal line for line to relay
+    data/b694_axioms_SIDE-lv-conservation_after.txt :1-:12 (12 lines each, sha256 1883f3c193b13b25 each; scratch cmp774.py, its two
+    controls AS WANTED). The whole file equal to run 46709233442's and run 46706604161's (81 lines, sha256 bdb8c37a994a0a50).
+  EACH NAME, in (P)'s form (the file under SIDELvConservation/; the line its declaration's):
+    SIDELvConservation.T3.ZeroLoc: axioms [propext, Classical.choice, Quot.sound], SIDE-lv-conservation at 803b29d6, run 46710880513; read at T3_StepNineBridge.lean :48
+    SIDELvConservation.T3.PerClassExcludes: axioms [propext, Classical.choice, Quot.sound], SIDE-lv-conservation at 803b29d6, run 46710880513; read at T3_StepNineBridge.lean :52
+    SIDELvConservation.T3.CombinationsExclude: axioms [propext, Classical.choice, Quot.sound], SIDE-lv-conservation at 803b29d6, run 46710880513; read at T3_StepNineBridge.lean :57
+    SIDELvConservation.T3.T3a_zeroLoc_is_function_of_Phi: axioms [propext, Classical.choice, Quot.sound], SIDE-lv-conservation at 803b29d6, run 46710880513; read at T3_StepNineBridge.lean :63
+    SIDELvConservation.T3.T3b_joint_witness_gives_combinations_exclude: axioms [propext, Classical.choice, Quot.sound], SIDE-lv-conservation at 803b29d6, run 46710880513; read at T3_StepNineBridge.lean :71
+    SIDELvConservation.T3.T3_perClass_to_combinations: axioms [propext, Classical.choice, Quot.sound], SIDE-lv-conservation at 803b29d6, run 46710880513; read at T3_StepNineBridge.lean :90
+    SIDELvConservation.T3.T3prime_shared_witness: axioms [propext, Classical.choice, Quot.sound], SIDE-lv-conservation at 803b29d6, run 46710880513; read at T3_StepNineBridge.lean :104
+    SIDELvConservation.T3.T3doubleprime_general_commutation_fails: axioms [propext, Classical.choice, Quot.sound], SIDE-lv-conservation at 803b29d6, run 46710880513; read at T3_StepNineBridge.lean :120
+    SIDELvConservation.T3.WitnessesCoincide: axioms [propext, Classical.choice, Quot.sound], SIDE-lv-conservation at 803b29d6, run 46710880513; read at T3_StepNineBridge.lean :186
+    SIDELvConservation.T3.T3_perClass_to_combinations_of_witnessesCoincide: axioms [propext, Classical.choice, Quot.sound], SIDE-lv-conservation at 803b29d6, run 46710880513; read at T3_StepNineBridge.lean :192
+    SIDELvConservation.exists_norm_completedRiemannZeta₀_le_exp: axioms [propext, Classical.choice, Quot.sound], SIDE-lv-conservation at 803b29d6, run 46710880513; read at C7OrderBounds.lean :380
+    SIDELvConservation.C1_realness_at_Phi: axioms [propext, Classical.choice, Quot.sound], SIDE-lv-conservation at 803b29d6, run 46710880513; read at CouplingsAtPhi.lean :173
+    SIDELvConservation.C2_halfplane_nonvanishing_at_Phi: axioms [propext, Classical.choice, Quot.sound], SIDE-lv-conservation at 803b29d6, run 46710880513; read at CouplingsAtPhi.lean :181
+    SIDELvConservation.C3_theta_transformation_at_Phi: axioms [propext, Classical.choice, Quot.sound], SIDE-lv-conservation at 803b29d6, run 46710880513; read at CouplingsAtPhi.lean :219
+    SIDELvConservation.C4_modularity_at_Phi: axioms [propext, Classical.choice, Quot.sound], SIDE-lv-conservation at 803b29d6, run 46710880513; read at CouplingsAtPhi.lean :290
+    SIDELvConservation.C5_input_at_Phi: axioms [propext, Classical.choice, Quot.sound], SIDE-lv-conservation at 803b29d6, run 46710880513; read at CouplingsAtPhi.lean :237
+    SIDELvConservation.C6_holomorphic_extension_at_Phi: axioms [propext, Classical.choice, Quot.sound], SIDE-lv-conservation at 803b29d6, run 46710880513; read at CouplingsAtPhi.lean :198
+    SIDELvConservation.C7_entirety_at_Phi: axioms [propext, Classical.choice, Quot.sound], SIDE-lv-conservation at 803b29d6, run 46710880513; read at CouplingsAtPhi.lean :252
+    SIDELvConservation.C7_order_at_Phi: axioms [propext, Classical.choice, Quot.sound], SIDE-lv-conservation at 803b29d6, run 46710880513; read at CouplingsAtPhi.lean :273
+    SIDELvConservation.h1_complete_at_Phi: axioms [propext, Classical.choice, Quot.sound], SIDE-lv-conservation at 803b29d6, run 46710880513; read at CouplingsAtPhi.lean :388
+    SIDELvConservation.T1_completedRiemannZeta_factors_through_mellin: axioms [propext, Classical.choice, Quot.sound], SIDE-lv-conservation at 803b29d6, run 46710880513; read at T1_MellinFactorization.lean :36
+    SIDELvConservation.completedRiemannZeta_eq_mellinPhi: axioms [propext, Classical.choice, Quot.sound], SIDE-lv-conservation at 803b29d6, run 46710880513; read at T2_SDarkness.lean :66
+    SIDELvConservation.T2d_zero_iff_mellinPhi_zero: axioms [propext, Classical.choice, Quot.sound], SIDE-lv-conservation at 803b29d6, run 46710880513; read at T2_SDarkness.lean :103
+    SIDELvConservation.RegisterPentagon.goalState_of_h1_h2: axioms [propext, Classical.choice, Quot.sound], SIDE-lv-conservation at 803b29d6, run 46710880513; read at RegisterPentagon.lean :205
+    SIDELvConservation.RegisterPentagon.R5_input_at_Phi: axioms [propext, Classical.choice, Quot.sound], SIDE-lv-conservation at 803b29d6, run 46710880513; read at RegisterPentagon.lean :230
+    SIDELvConservation.RegisterPentagon.R4_positivity_to_RH: axioms [propext, Classical.choice, Quot.sound], SIDE-lv-conservation at 803b29d6, run 46710880513; read at RegisterPentagon.lean :264
+    SIDELvConservation.RegisterPentagon.R1_universality_to_goal: axioms [propext, Classical.choice, Quot.sound], SIDE-lv-conservation at 803b29d6, run 46710880513; read at RegisterPentagon.lean :272
+    SIDELvConservation.RegisterPentagon.R5_output_HilbertPolya_to_RH: axioms [propext, Classical.choice, Quot.sound], SIDE-lv-conservation at 803b29d6, run 46710880513; read at RegisterPentagon.lean :282
+    SIDELvConservation.RegisterPentagon.certifiedInput_not_zeroRealizing: axioms [propext, Classical.choice, Quot.sound], SIDE-lv-conservation at 803b29d6, run 46710880513; read at RegisterPentagon.lean :341
+    SIDELvConservation.PartialPositivity.blTerm_nonneg_of_onLine: axioms [propext, Classical.choice, Quot.sound], SIDE-lv-conservation at 803b29d6, run 46710880513; read at PartialPositivity.lean :51
+    SIDELvConservation.PartialPositivity.lowFinset_mem_iff: axioms [propext, Classical.choice, Quot.sound], SIDE-lv-conservation at 803b29d6, run 46710880513; read at PartialPositivity.lean :123
+    SIDELvConservation.PartialPositivity.partialPositivity_finiteRange: axioms [propext, Classical.choice, Quot.sound], SIDE-lv-conservation at 803b29d6, run 46710880513; read at PartialPositivity.lean :140
+    SIDELvConservation.exists_norm_completedLFunction_le_exp: axioms [propext, Classical.choice, Quot.sound], SIDE-lv-conservation at 803b29d6, run 46710880513; read at DirichletC7Order.lean :772
+    SIDELvConservation.C7_finite_type_false: axioms [propext, Classical.choice, Quot.sound], SIDE-lv-conservation at 803b29d6, run 46710880513; read at C7FiniteTypeFalse.lean :68
+    SIDELvConservation.RegisterPentagon.zeroActingPairing_to_channelInequality: axioms [propext, Classical.choice, Quot.sound], SIDE-lv-conservation at 803b29d6, run 46710880513; read at ZeroActingPairing.lean :56
+    SIDELvConservation.RegisterPentagon.zeroActingPairing_to_RH: axioms [propext, Classical.choice, Quot.sound], SIDE-lv-conservation at 803b29d6, run 46710880513; read at ZeroActingPairing.lean :65
+    SIDELvConservation.RegisterPentagon.distinctFromInput_discharged: axioms [propext, Classical.choice, Quot.sound], SIDE-lv-conservation at 803b29d6, run 46710880513; read at ZeroActingPairing.lean :76
+    SIDELvConservation.RegisterPentagon.edge_drift_nonneg: axioms [propext, Classical.choice, Quot.sound], SIDE-lv-conservation at 803b29d6, run 46710880513; read at ZeroActingPairing.lean :160
+    SIDELvConservation.RegisterPentagon.xRealization_to_RH: axioms [propext, Classical.choice, Quot.sound], SIDE-lv-conservation at 803b29d6, run 46710880513; read at ZeroActingPairing.lean :376
+    SIDELvConservation.RegisterPentagon.simplicityFamily_generic_not_universal: axioms none, SIDE-lv-conservation at 803b29d6, run 46710880513; read at ZeroActingPairing.lean :401
+    SIDELvConservation.RegisterPentagon.escape_kind_discriminates: axioms none, SIDE-lv-conservation at 803b29d6, run 46710880513; read at ZeroActingPairing.lean :433
+    SIDELvConservation.RegisterPentagon.residue_irreducible: axioms [propext, Classical.choice, Quot.sound], SIDE-lv-conservation at 803b29d6, run 46710880513; read at ZeroActingPartial.lean :111
+    SIDELvConservation.CompositionBarrier.composition_barrier: axioms none, SIDE-lv-conservation at 803b29d6, run 46710880513; read at CompositionBarrier.lean :88
+    SIDELvConservation.LeadLaw.lead_law: axioms [propext, Classical.choice, Quot.sound], SIDE-lv-conservation at 803b29d6, run 46710880513; read at LeadLaw.lean :172
+    SIDELvConservation.Genus5.classification: axioms [propext, Quot.sound], SIDE-lv-conservation at 803b29d6, run 46710880513; read at Genus5.lean :91
+    SIDELvConservation.TwoSides.heine_three: axioms [propext, Classical.choice, Quot.sound], SIDE-lv-conservation at 803b29d6, run 46710880513; read at TwoSidesIdentity.lean :77
+  The prints are those of the tag v0.15.0 that (6) cuts at 803b29d6 at the close ((8)); a commit after 803b29d6 in that kernel moves this
+    line. The names A Place to Stand cites as li_nonneg_iff_rh and arith_limit_nonneg_iff_rh are SIDE-explicit-formula's (above); none of
+    (8)'s names for this kernel is unreached.
+
+## NAMES THE KERNELS' TARGETS CANNOT REACH ((8)): NONE. Every name (8) and (P) list for SIDE-kernel and SIDE-lv-conservation printed at
+## its kernel's main; the two Li names are served at SIDE-explicit-formula's main by its run already read; the two cited stand at their
+## banks with their mains read again.

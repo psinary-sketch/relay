@@ -1,0 +1,56 @@
+b774 -- (R384)(7), THE LIBRARY READ AT ITS CURRENT COMMIT: MATHLIB AT THE KERNEL'S PIN de5ce8a9, FOR THE THREE INGREDIENTS (2026-12-01)
+
+### (7), verbatim: "A read, with no Lean written. For the Hadamard factorization of genus 1, the formula for the Li coefficients as a sum over
+### zeros, and the count of zeros to height T: whether Mathlib at the kernel's pin holds each, with the name and line where it does. The
+### earlier read is of 2026-07-22 at 5e932f97. The bank data/<act>_library.txt gives one line each. A name is found: the three operator
+### builds the navigator listed are priced against it and the price table goes to the author. None is found: the census's sentence on what
+### the library lacks stands with the new date."
+### THE CHECKOUT: SIDE-explicit-formula's .lake/packages/mathlib at HEAD de5ce8a9a66a4aa68a9bdbb35b63a06d34d9ca11, equal to the pin its
+### lake-manifest.json :13 names (read 17:58:43Z); every search by git grep over the tree at de5ce8a9 (Mathlib/), read only; no Lean written.
+### THE EARLIER READ: the K3 freeze of 2026-07-22 at 5e932f97, its grade in the census, Paths to the Critical Line :357-:360 (OPEN_TRAILS
+### :4961): the census's sentence on what the library lacks is :359, "Absent ingredients (named): the genus-1 Hadamard/Weierstrass
+### factorization (product over zeros); the Li-coefficient explicit formula λ_n = Σ_ρ Re[1−(1−1/ρ)^n] (Bombieri–Lagarias 1999);
+### zero-counting N(T) ~ (T/2π)log(T/2π) (Riemann–von Mangoldt). None present at 5e932f97."
+
+## ONE LINE EACH
+  THE HADAMARD FACTORIZATION OF GENUS 1: NOT FOUND at de5ce8a9. Mathlib/Analysis/Complex/Hadamard.lean is the three-lines theorem (:12 "#
+    Hadamard three-lines Theorem"); the other eight files naming Hadamard are the Cauchy-Hadamard radius and Hadamard matrices and
+    products; no elementary (Weierstrass) factor, no canonical product, no product over the zeros of an entire function of finite order.
+  THE LI COEFFICIENTS AS A SUM OVER ZEROS: NOT FOUND at de5ce8a9. No line of Mathlib names Li coefficients, Keiper, Bombieri, Lagarias, a
+    Li criterion or a xi function, and no line states a sum over the nontrivial zeros.
+  THE COUNT OF ZEROS TO HEIGHT T: NOT FOUND at de5ce8a9 for ζ or any L-function. Present beside it, and not it: Jensen's formula,
+    Mathlib/Analysis/Complex/JensenFormula.lean (:14 "# Jensen's Formula of Complex Analysis"; MeromorphicOn.circleAverage_log_norm :309,
+    AnalyticOnNhd.circleAverage_log_norm :377, AnalyticOnNhd.sum_divisor_le :391, the zeros of an analytic function in a disc bounded by
+    its maximum modulus), and the logarithmic counting function of value distribution (Mathlib/Analysis/Complex/ValueDistribution/
+    LogCounting/, e.g. finite_support_iff_logCounting_isBigO_log at Asymptotic.lean :164). Each counts zeros in discs about a centre; none
+    counts the zeros of ζ in the strip by height.
+
+## THE MATCHERS, THEIR YIELDS AND THE HAND-READ RESIDUE (two shapes for each ingredient, and a positive control)
+  Hadamard, shape 1: "hadamard" (case-blind) -- 9 files, each read by its title or its line: Analysis/Complex/Hadamard.lean (three lines),
+    Analysis/Analytic/RadiusLiminf.lean (Cauchy-Hadamard), six matrix files (the Hadamard product, Hadamard matrices),
+    Combinatorics/SimpleGraph/AdjMatrix.lean (the Hadamard product). Shape 1b: "weierstrass.?factor|canonical.?product|genus.?(one|1)|entire
+    function of (finite )?order|finite order|order of growth" -- 35 files, none on entire functions (orders of group elements, power
+    series' orders, the Weierstrass preparation of power series, interval orders). Shape 1c: "elementary.?factor|weierstrass(E|Factor|
+    Product)|primary factor|entire function" over Analysis/ and NumberTheory/ -- docstrings naming Mathlib's entire functions (Λ₀,
+    Hurwitz zeta, Dirichlet L) and Analysis/Complex/Positivity.lean; no factorization. Shape 2: "(∏'|tprod).{0,80}(zero|1 - z ?/)" over
+    Analysis/ and NumberTheory/ -- 9 lines in 4 files: tprod_one_add_ne_zero_of_summable (Log/Summable.lean :215), the Euler product
+    (EulerProduct/Basic.lean :264, :415), the Dedekind eta product (DedekindEta.lean :111-:175), the discriminant (Discriminant.lean :167);
+    none a product over zeros.
+  Li, shape 1: "li.?coefficient|keiper|bombieri|lagarias|li.?criterion|xi.?function" -- 0 hits (git grep exit 1). Shape 2: "sum over (the
+    )?(non.?trivial )?zeros|non.?trivial.?zero|over the zeros of" -- 1 hit, Algebra/MonoidAlgebra/NoZeroDivisors.lean :21 ("nontrivial
+    zero divisors"), not it.
+  Zero count, shape 1: "riemann.?von.?mangoldt|zero.?counting|jensen.?s formula|jensen formula|logCounting|counting function" -- 11 files:
+    JensenFormula.lean and six ValueDistribution files (above), Meromorphic/LogDeriv.lean, Data/Nat/Choose/Basic.lean,
+    NumberTheory/Chebyshev.lean and NumberTheory/PrimeCounting.lean (prime counting), none the count of ζ's zeros. Shape 2: "zeros?.{0,60}
+    (height|imaginary part|\.im ≤|im ≤ T)|N\(T\)" over NumberTheory/ and Analysis/Complex/ -- 21 lines in 5 files: Weil heights
+    (Height/Basic.lean, MvPolynomial.lean, Projectivization.lean), UpperHalfPlane/Topology.lean :180, NumberField/DirichletDensity.lean
+    :70; none a count of zeros.
+  THE POSITIVE CONTROL: the same reader over names the pin holds -- completedRiemannZeta₀ and riemannZeta_ne_zero_of_one_le_re: 18 lines
+    in NumberTheory/LSeries/RiemannZeta.lean and 2 in NumberTheory/LSeries/Nonvanishing.lean; Jensen's formula and the three-lines theorem
+    found by shape 1 of their rows. The reader finds what the pin holds.
+
+## THE VERDICT
+  NONE IS FOUND. By (7) the census's sentence on what the library lacks stands with the new date: none of the three is present at
+  de5ce8a9 (2026-12-01), as none was at 5e932f97 (2026-07-22); no price table is owed. The census is not edited at this act ((13)); the
+  date enters at its next edition. One ingredient present beside the third, Jensen's formula, is named above for the act that prices the
+  operator builds.
