@@ -954,7 +954,7 @@ CHAIN = (('sz_set', '383d339b'), ('corr', 'd31c8d4a'),
          ('c4_ceiling', '55eb6291'), ('c4_c1ceiling', '06b87070'), ('c4_probes', 'a2dbd6ce'), ('c4_probes2', '6157b677'),
          ('c4_reprobe', '7a4f2609'), ('face_tool', '98c8e227'), ('face_fix', 'a4874724'), ('handoff', '5cff3785'),
          ('handoff_chain', '81777f02'), ('c4_scores_n2', 'ca8e13cc'), ('c4_blocks', '2f6b4f2f'), ('c4_face', '6727ef37'),
-         ('c4_prevdry', '8c38cf94'))
+         ('c4_prevdry', '8c38cf94'), ('c4_blocks2', 'c5201130'), ('c4_face2', 'b4c45c42'))
 # ### b773, Component 4 (the Edit tool, 2026-11-30, at the touch read: the entry's dry sent at 22:03:29Z naming da56360b, step 40, last): steps
 # ### 41 to 44 appended from their subjects in the step bank and, for steps 42 and 43, their file lists (21:58:32Z) (data/b773_touch.txt (14));
 # ### steps 45 and 46 given as made (22:21Z), later commits given to CHAIN as made
@@ -1068,7 +1068,18 @@ CHAIN_WORDS.update({'sz_set': 'the worklist given STEPZERO_BANKS and STEPZERO_SC
                     'c4_ceiling': 'the ceiling read again before the lock, spent 10.45 h, left 19.55 h of 30, the last group G9 begun at 18:09:01Z, idle 2.42 h, within the ceiling, controls 11 of 11',
                     'c4_c1ceiling': 'the worklist C1_CEILING set to 55eb6291, the ceiling bank last commit, steps 48 and 49 given to CHAIN, events row (104)',
                     'c4_probes': 'the probes of the act part and standing-a1 and standing-a2 before the face, the worklist MAX_DISPATCHES_KINDS marked LEFT EMPTY BY (R383)(11), step 50 given to CHAIN, events rows (105) to (108) and defects (q) to (s)',
-                    'c4_probes2': 'the probes of standing-c, standing-b1, standing-b2a to standing-b2d and standing-b3 before the face, the pre-lock print, step 51 given to CHAIN, events rows (109) to (113)'})
+                    'c4_probes2': 'the probes of standing-c, standing-b1, standing-b2a to standing-b2d and standing-b3 before the face, the pre-lock print, step 51 given to CHAIN, events rows (109) to (113)',
+                    'c4_reprobe': 'the probe of standing-a2 again with its runner arms run, 51 passing and the same 27 failing, step 52 given to CHAIN, events rows (114) to (117)',
+                    'face_tool': 'the face tool set from the tool of b772 before any run and its block file written whole for b773, the summaries reader given rows (116) and (118), events rows (118) and (119)',
+                    'face_fix': 'the face tool line for G-PP-SCOPE reading the pre-push suite of the closing where it named a post-push suite, committed before the face was written again',
+                    'handoff': 'the handoff page written once by its tool',
+                    'handoff_chain': 'the worklist given HANDOFF_COMMIT and the chain to 5cff3785 with the needle calls standing, events rows (120) and (121)',
+                    'c4_scores_n2': 'the score routes dry reading N2 on a reader left in the form of b772, set to the step-zero bank form of this act before the lock, the figures, guard and command banks by the record routes, events row (122) and defects (t) and (u)',
+                    'c4_blocks': 'the face block file given steps 57 and 58 at its Component 4 paragraph with the write list regenerated, events row (123)',
+                    'c4_face': 'the face by its tool over the block file given ca8e13cc, thirty-seven summaries, the face lacking none',
+                    'c4_prevdry': 'the prev-mode dries of the ten parts each SOURCES OK and the print CLEAR, standing-a2 stopped by the harness at low memory and restarted on the word of the author, events rows (124) to (126) and defects (v) and (w)',
+                    'c4_blocks2': 'the face block file given steps 59 to 61 at its Component 4 paragraph with the write list regenerated, the chain given 8c38cf94 and the card at boundary 48282',
+                    'c4_face2': 'the face by its tool over the block file given c5201130, thirty-eight summaries, defects (a) to (w), the question typed straight and the answer of the author named'})
 CHAIN_WORDS_B772 = ({'corr': 'b772 at its weight and the corrigendum by (R383)(1), one line each, the corrigenda row (92) and events rows (18) and (19)',
                     's1_tools': '[S1] the four act tools as standing templates served by fold.py with the act as an argument, the act module divided by actfile.py, the snapshot tool and the controls committed before any run at v1.39.0',
                     's1_arms': '[S1] the standing arms written by actfile.py from b770 and b772, 74 blocks, at v1.39.1',
