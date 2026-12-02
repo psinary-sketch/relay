@@ -1,0 +1,823 @@
+{
+ "act": "b775",
+ "at": "2026-12-02T12:10:23Z",
+ "pp_head": "8144514979788c991bb53bf7bbe8793b24b5349b",
+ "rows": [
+  {
+   "key": "P1",
+   "text_bytes": 20252,
+   "text_sha256": "0c4b94f7be6966c5667ad19b2feda9955a653922bce22d791d688fcf0f026790",
+   "anomalies": [],
+   "held": [],
+   "source": {
+    "path": "day1/ONE_PAGE_PROOF_v2_0.md",
+    "rev": "c1ac0b9",
+    "named_sha256": "d782283b843dd4ca",
+    "at_head_sha256": "d782283b843dd4ca",
+    "lines": 84,
+    "named_lines": 84,
+    "closing_newline": true,
+    "bytes": 10164,
+    "named_bytes": 10164,
+    "confirmed": true
+   },
+   "expected": {
+    "nlines": 96,
+    "nbytes": 16321,
+    "sha256": "646e72a24db0422aa921d28d92ae0f4d0c3037390ca3360157d857f5e94c74e1"
+   },
+   "counts": {
+    "keys": 1,
+    "rules": 0,
+    "sections": 0,
+    "composition_keys": 0,
+    "kinds": {
+     "REPLACE": 1
+    }
+   },
+   "composition": {
+    "lines": 96,
+    "bytes": 16321,
+    "sha256": "646e72a24db0422aa921d28d92ae0f4d0c3037390ca3360157d857f5e94c74e1"
+   },
+   "fields": {
+    "AX": 1,
+    "DATE": 1,
+    "VERSION": 1
+   },
+   "verdict": "EQUAL"
+  },
+  {
+   "key": "P2",
+   "text_bytes": 70498,
+   "text_sha256": "fa1a73de1db7b06cc5538458685f412c7b34ff69c9d53ea536c2a99a22771053",
+   "anomalies": [],
+   "held": [],
+   "source": {
+    "path": "phase1.5/spectral/THE_EPSTEIN_CONTROL_OBJECT_v0_2.md",
+    "rev": "c1ac0b9",
+    "named_sha256": "27bdf76f6b6bcef1",
+    "at_head_sha256": "27bdf76f6b6bcef1",
+    "lines": 553,
+    "named_lines": 553,
+    "closing_newline": true,
+    "bytes": 79393,
+    "named_bytes": 79393,
+    "confirmed": true
+   },
+   "expected": {
+    "nlines": 532,
+    "nbytes": 64766,
+    "sha256": "a804f56c5b489f051a1beaaf9e0c483f7ca2e9525794391bcba0f77bdb0114e6"
+   },
+   "counts": {
+    "keys": 1,
+    "rules": 0,
+    "sections": 0,
+    "composition_keys": 2,
+    "kinds": {
+     "REPLACE": 1
+    }
+   },
+   "composition": {
+    "lines": 532,
+    "bytes": 64766,
+    "sha256": "a804f56c5b489f051a1beaaf9e0c483f7ca2e9525794391bcba0f77bdb0114e6"
+   },
+   "fields": {
+    "BANK": 1,
+    "DATE": 1,
+    "VERSION": 1
+   },
+   "verdict": "EQUAL"
+  },
+  {
+   "key": "P3",
+   "text_bytes": 283801,
+   "text_sha256": "8d38609f8ee85c3c2b3400f45eea21fd69fad41caacfa2badcb6fd34b90c8a18",
+   "anomalies": [],
+   "held": [
+    {
+     "id": "L-189",
+     "kind": "REMOVE",
+     "line": 2244,
+     "why": "beyond the source (3191 lines)",
+     "found": null
+    }
+   ],
+   "source": {
+    "path": "day1/A_Place_to_Stand.md",
+    "rev": "7124aef",
+    "named_sha256": "312930f8cad5bf5b",
+    "at_head_sha256": "312930f8cad5bf5b",
+    "lines": 3191,
+    "named_lines": 3191,
+    "closing_newline": true,
+    "bytes": 485857,
+    "named_bytes": null,
+    "confirmed": true
+   },
+   "expected": {
+    "nlines": 2290,
+    "nbytes": 267689,
+    "sha256": "eb85ff44be6f9d6ad39c2e1fe03999ae626c48a5aad2a1a3e24b23a542c0fc3d"
+   },
+   "counts": {
+    "keys": 394,
+    "rules": 10,
+    "sections": 5,
+    "composition_keys": 0,
+    "kinds": {
+     "WHOLE": 55,
+     "PART": 291,
+     "REMOVE": 16,
+     "REPLACE": 5,
+     "PARA-AFTER": 26,
+     "BREAK-AFTER": 1
+    }
+   },
+   "assembly_paragraph": "0d6201cc9df80087",
+   "composition": {
+    "lines": 2290,
+    "bytes": 267689,
+    "sha256": "eb85ff44be6f9d6ad39c2e1fe03999ae626c48a5aad2a1a3e24b23a542c0fc3d"
+   },
+   "fields": {
+    "AX": 1,
+    "DATE": 2,
+    "DEPOSIT": 2,
+    "R-POINTS": 10,
+    "THIS-EDITION": 1
+   },
+   "verdict": "HELD (1 keys or rules)"
+  },
+  {
+   "key": "P4",
+   "text_bytes": 35020,
+   "text_sha256": "b2abbb6fd6571bbf012033dcb2a871c03f4f6a4a26102b59c0e32b1cd466eb91",
+   "anomalies": [],
+   "held": [],
+   "source": {
+    "path": "day1/Which_Structure_Confines_v2_5_0.md",
+    "rev": "c1ac0b9",
+    "named_sha256": "b53210e79e9af60f",
+    "at_head_sha256": "b53210e79e9af60f",
+    "lines": 443,
+    "named_lines": 443,
+    "closing_newline": true,
+    "bytes": 63978,
+    "named_bytes": 63978,
+    "confirmed": true
+   },
+   "expected": {
+    "nlines": 274,
+    "nbytes": 30864,
+    "sha256": "80d480c3128fcca798e286ebdd8eebb9fc61fdea8a98c429ef861caef5a5706d"
+   },
+   "counts": {
+    "keys": 24,
+    "rules": 0,
+    "sections": 0,
+    "composition_keys": 0,
+    "kinds": {
+     "WHOLE": 15,
+     "REPLACE": 9
+    }
+   },
+   "composition": {
+    "lines": 274,
+    "bytes": 30864,
+    "sha256": "80d480c3128fcca798e286ebdd8eebb9fc61fdea8a98c429ef861caef5a5706d"
+   },
+   "fields": {
+    "AX": 1,
+    "DATE": 1,
+    "VERSION": 1
+   },
+   "verdict": "EQUAL"
+  },
+  {
+   "key": "P5",
+   "text_bytes": 21757,
+   "text_sha256": "518bef7a3e57a803d8ed15e590e51ebe93fea78d17397be959ceb91c652be005",
+   "anomalies": [],
+   "held": [],
+   "source": {
+    "path": "day1/Exhaustive_Enumeration.md",
+    "rev": "c1ac0b9",
+    "named_sha256": "0781001440b675a1",
+    "at_head_sha256": "0781001440b675a1",
+    "lines": 188,
+    "named_lines": 188,
+    "closing_newline": true,
+    "bytes": 17178,
+    "named_bytes": 17178,
+    "confirmed": true
+   },
+   "expected": {
+    "nlines": 198,
+    "nbytes": 20932,
+    "sha256": "26ef6f631170943b9038cd0c84a2b0ea4c4c4d6bb292475c6d43eeca2568f5de"
+   },
+   "counts": {
+    "keys": 14,
+    "rules": 0,
+    "sections": 0,
+    "composition_keys": 0,
+    "kinds": {
+     "WHOLE": 10,
+     "REPLACE": 4
+    }
+   },
+   "composition": {
+    "lines": 198,
+    "bytes": 20932,
+    "sha256": "26ef6f631170943b9038cd0c84a2b0ea4c4c4d6bb292475c6d43eeca2568f5de"
+   },
+   "fields": {
+    "AX": 1,
+    "DATE": 1,
+    "VERSION": 1
+   },
+   "verdict": "EQUAL"
+  },
+  {
+   "key": "P6",
+   "text_bytes": 19634,
+   "text_sha256": "333f1ffcce2fc4cf5dbd5a9c0306cba0ff072d6cf2edab9c2a2c60229a1246d1",
+   "anomalies": [],
+   "held": [],
+   "source": {
+    "path": "day1/Spectral_Inertness.md",
+    "rev": "c1ac0b9",
+    "named_sha256": "e0aad280beaab345",
+    "at_head_sha256": "e0aad280beaab345",
+    "lines": 206,
+    "named_lines": 206,
+    "closing_newline": true,
+    "bytes": 19173,
+    "named_bytes": 19173,
+    "confirmed": true
+   },
+   "expected": {
+    "nlines": 198,
+    "nbytes": 18366,
+    "sha256": "bd4898280e549c82da4b0ecf2213d956ec015d0e13ba25fa03e31fa78a4399ac"
+   },
+   "counts": {
+    "keys": 15,
+    "rules": 0,
+    "sections": 0,
+    "composition_keys": 0,
+    "kinds": {
+     "WHOLE": 7,
+     "PART": 1,
+     "REPLACE": 7
+    }
+   },
+   "composition": {
+    "lines": 198,
+    "bytes": 18366,
+    "sha256": "bd4898280e549c82da4b0ecf2213d956ec015d0e13ba25fa03e31fa78a4399ac"
+   },
+   "fields": {
+    "AX": 1,
+    "DATE": 1,
+    "VERSION": 1
+   },
+   "verdict": "EQUAL"
+  },
+  {
+   "key": "P7",
+   "text_bytes": 25698,
+   "text_sha256": "a585dcb3753b1962755808ae5ea37ee78fa3b75f26aea0c934ae581aa5dc6fb8",
+   "anomalies": [],
+   "held": [],
+   "source": {
+    "path": "day1/Seven_Mechanism_Classes.md",
+    "rev": "c1ac0b9",
+    "named_sha256": "4b28984202430966",
+    "at_head_sha256": "4b28984202430966",
+    "lines": 297,
+    "named_lines": 297,
+    "closing_newline": true,
+    "bytes": 29887,
+    "named_bytes": 29887,
+    "confirmed": true
+   },
+   "expected": {
+    "nlines": 299,
+    "nbytes": 30045,
+    "sha256": "2b8d2ce8fe058ee8c0fad2cf33203c1d570a0dacd8c0243231eeb3aa3ad59e4e"
+   },
+   "counts": {
+    "keys": 21,
+    "rules": 0,
+    "sections": 0,
+    "composition_keys": 0,
+    "kinds": {
+     "WHOLE": 13,
+     "REPLACE": 8
+    }
+   },
+   "composition": {
+    "lines": 299,
+    "bytes": 30045,
+    "sha256": "2b8d2ce8fe058ee8c0fad2cf33203c1d570a0dacd8c0243231eeb3aa3ad59e4e"
+   },
+   "fields": {
+    "AX": 1,
+    "DATE": 1,
+    "VERSION": 1
+   },
+   "verdict": "EQUAL"
+  },
+  {
+   "key": "P8",
+   "text_bytes": 21704,
+   "text_sha256": "7dbeabfca4346130838d6612fc78be5cd6a4b47c1521816677ddd21787bccf89",
+   "anomalies": [],
+   "held": [],
+   "source": {
+    "path": "day1/Silence_of_Foundations.md",
+    "rev": "c1ac0b9",
+    "named_sha256": "61f7482b2e30a76a",
+    "at_head_sha256": "61f7482b2e30a76a",
+    "lines": 266,
+    "named_lines": 266,
+    "closing_newline": true,
+    "bytes": 32154,
+    "named_bytes": 32154,
+    "confirmed": true
+   },
+   "expected": {
+    "nlines": 236,
+    "nbytes": 28570,
+    "sha256": "d6f608d5514af2d3f25638a9140ba395f43a4b73672f2d96ac626724429682a8"
+   },
+   "counts": {
+    "keys": 12,
+    "rules": 0,
+    "sections": 0,
+    "composition_keys": 0,
+    "kinds": {
+     "WHOLE": 10,
+     "REPLACE": 2
+    }
+   },
+   "composition": {
+    "lines": 236,
+    "bytes": 28570,
+    "sha256": "d6f608d5514af2d3f25638a9140ba395f43a4b73672f2d96ac626724429682a8"
+   },
+   "fields": {
+    "AX": 1,
+    "DATE": 1,
+    "VERSION": 1
+   },
+   "verdict": "EQUAL"
+  },
+  {
+   "key": "P9",
+   "text_bytes": 23323,
+   "text_sha256": "b5fc4f4fbcb07458f1010caf3fdeda7da6ead403a675d59fb24ea112ce78fce4",
+   "anomalies": [],
+   "held": [],
+   "source": {
+    "path": "day1/Third_Identity_Element.md",
+    "rev": "c1ac0b9",
+    "named_sha256": "bf03908edcb09921",
+    "at_head_sha256": "bf03908edcb09921",
+    "lines": 284,
+    "named_lines": 284,
+    "closing_newline": true,
+    "bytes": 25104,
+    "named_bytes": 25104,
+    "confirmed": true
+   },
+   "expected": {
+    "nlines": 275,
+    "nbytes": 24591,
+    "sha256": "e1e98572391dcc66b3ed265b45c9b077852dba37fe44905cb2ec69d8f97552a3"
+   },
+   "counts": {
+    "keys": 21,
+    "rules": 0,
+    "sections": 0,
+    "composition_keys": 0,
+    "kinds": {
+     "WHOLE": 14,
+     "REPLACE": 7
+    }
+   },
+   "composition": {
+    "lines": 275,
+    "bytes": 24591,
+    "sha256": "e1e98572391dcc66b3ed265b45c9b077852dba37fe44905cb2ec69d8f97552a3"
+   },
+   "fields": {
+    "AX": 1,
+    "DATE": 1,
+    "VERSION": 1
+   },
+   "verdict": "EQUAL"
+  },
+  {
+   "key": "P10",
+   "text_bytes": 66378,
+   "text_sha256": "ddcace7944f9220160144cd5fbe1f77b8bbb02bd90183a5ad1d8236828aa5690",
+   "anomalies": [],
+   "held": [],
+   "source": {
+    "path": "phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE.md",
+    "rev": "c1ac0b9",
+    "named_sha256": "7f2e182e1357aef2",
+    "at_head_sha256": "7f2e182e1357aef2",
+    "lines": 702,
+    "named_lines": 702,
+    "closing_newline": true,
+    "bytes": 138415,
+    "named_bytes": 138415,
+    "confirmed": true
+   },
+   "expected": {
+    "nlines": 400,
+    "nbytes": 60689,
+    "sha256": "2162fc922e9acee8cb6774b00c6ae8abf2e33f52328b08f82e4f0fd9712afa94"
+   },
+   "counts": {
+    "keys": 1,
+    "rules": 0,
+    "sections": 0,
+    "composition_keys": 0,
+    "kinds": {
+     "REPLACE": 1
+    }
+   },
+   "composition": {
+    "lines": 400,
+    "bytes": 60689,
+    "sha256": "2162fc922e9acee8cb6774b00c6ae8abf2e33f52328b08f82e4f0fd9712afa94"
+   },
+   "fields": {
+    "AX": 1,
+    "BANK": 2,
+    "DATE": 1,
+    "VERSION": 1
+   },
+   "verdict": "EQUAL"
+  },
+  {
+   "key": "P11",
+   "text_bytes": 44058,
+   "text_sha256": "a3b554b97325ed623d0468e33e091c8d5203beb41d4b04c1a1a184ccb229dcb5",
+   "anomalies": [],
+   "held": [],
+   "source": {
+    "path": "phase1.5/proofs/THE_UNCONDITIONAL_SURROUND.md",
+    "rev": "c1ac0b9",
+    "named_sha256": "fef7032c053cc415",
+    "at_head_sha256": "fef7032c053cc415",
+    "lines": 314,
+    "named_lines": 314,
+    "closing_newline": true,
+    "bytes": 49809,
+    "named_bytes": 49809,
+    "confirmed": true
+   },
+   "expected": {
+    "nlines": 272,
+    "nbytes": 35636,
+    "sha256": "31e7bdc376ffc450b2fd6902c36b9cdef89570038b79bb897cc9e776fb304145"
+   },
+   "counts": {
+    "keys": 1,
+    "rules": 0,
+    "sections": 0,
+    "composition_keys": 0,
+    "kinds": {
+     "REPLACE": 1
+    }
+   },
+   "composition": {
+    "lines": 272,
+    "bytes": 35636,
+    "sha256": "31e7bdc376ffc450b2fd6902c36b9cdef89570038b79bb897cc9e776fb304145"
+   },
+   "fields": {
+    "AX": 1,
+    "DATE": 1,
+    "VERSION": 1
+   },
+   "verdict": "EQUAL"
+  },
+  {
+   "key": "P12",
+   "text_bytes": 27269,
+   "text_sha256": "3310f2e0db1892fff5e076c0c890930b8a6efb7d4a529d901167c343b0225fe0",
+   "anomalies": [],
+   "held": [],
+   "source": {
+    "path": "phase1.5/proofs/INDEX_ARITY_AT_THE_CRITICAL_LINE.md",
+    "rev": "c1ac0b9",
+    "named_sha256": "69b413039c8d2ec8",
+    "at_head_sha256": "69b413039c8d2ec8",
+    "lines": 799,
+    "named_lines": 799,
+    "closing_newline": true,
+    "bytes": 103864,
+    "named_bytes": 103864,
+    "confirmed": true
+   },
+   "expected": {
+    "nlines": 159,
+    "nbytes": 23287,
+    "sha256": "cc9a38442c191442d6fa304f05d75ef961bc7b128e126c0d1f708b211c23dce5"
+   },
+   "counts": {
+    "keys": 1,
+    "rules": 0,
+    "sections": 0,
+    "composition_keys": 0,
+    "kinds": {
+     "REPLACE": 1
+    }
+   },
+   "composition": {
+    "lines": 159,
+    "bytes": 23287,
+    "sha256": "cc9a38442c191442d6fa304f05d75ef961bc7b128e126c0d1f708b211c23dce5"
+   },
+   "fields": {
+    "AX": 1,
+    "DATE": 1,
+    "VERSION": 1
+   },
+   "verdict": "EQUAL"
+  },
+  {
+   "key": "P13",
+   "text_bytes": 49459,
+   "text_sha256": "9501cd83eeb14529042f7550f6765687b410eed2230a6afd8b7cb0aeae775aee",
+   "anomalies": [],
+   "held": [],
+   "source": {
+    "path": "phase1.5/proofs/THE_RESIDUE_OF_RH.md",
+    "rev": "c1ac0b9",
+    "named_sha256": "1a2743fd132188e2",
+    "at_head_sha256": "1a2743fd132188e2",
+    "lines": 350,
+    "named_lines": 350,
+    "closing_newline": true,
+    "bytes": 52564,
+    "named_bytes": 52564,
+    "confirmed": true
+   },
+   "expected": {
+    "nlines": 323,
+    "nbytes": 42662,
+    "sha256": "5ca0aa39a92a200a08fc6b9aa133a3ddc418c51d4e6cc8401028662da7b66a82"
+   },
+   "counts": {
+    "keys": 1,
+    "rules": 0,
+    "sections": 0,
+    "composition_keys": 0,
+    "kinds": {
+     "REPLACE": 1
+    }
+   },
+   "composition": {
+    "lines": 323,
+    "bytes": 42662,
+    "sha256": "5ca0aa39a92a200a08fc6b9aa133a3ddc418c51d4e6cc8401028662da7b66a82"
+   },
+   "fields": {
+    "AX": 1,
+    "DATE": 1,
+    "VERSION": 1
+   },
+   "verdict": "EQUAL"
+  },
+  {
+   "key": "P14",
+   "text_bytes": 28133,
+   "text_sha256": "6c55e5f68dce546e277dddd560e25853a1d2c6143f61fb263abd4436314f031e",
+   "anomalies": [],
+   "held": [],
+   "source": {
+    "path": "phase1.5/spectral/BALANCE_AND_POSITIVITY.md",
+    "rev": "c1ac0b9",
+    "named_sha256": "6a30d26c41cab383",
+    "at_head_sha256": "6a30d26c41cab383",
+    "lines": 931,
+    "named_lines": 931,
+    "closing_newline": true,
+    "bytes": 150390,
+    "named_bytes": 150390,
+    "confirmed": true
+   },
+   "expected": {
+    "nlines": 191,
+    "nbytes": 24516,
+    "sha256": "ed87733252e0869b1f72ce269f5eeb27dac45fbcaa8e3e445b319323485b1cc8"
+   },
+   "counts": {
+    "keys": 1,
+    "rules": 0,
+    "sections": 0,
+    "composition_keys": 0,
+    "kinds": {
+     "REPLACE": 1
+    }
+   },
+   "composition": {
+    "lines": 191,
+    "bytes": 24516,
+    "sha256": "ed87733252e0869b1f72ce269f5eeb27dac45fbcaa8e3e445b319323485b1cc8"
+   },
+   "fields": {
+    "AX": 1,
+    "DATE": 1,
+    "VERSION": 1
+   },
+   "verdict": "EQUAL"
+  },
+  {
+   "key": "P15",
+   "text_bytes": 28621,
+   "text_sha256": "cb8f0dfce2627335b11d3cf942cb5a1f7fae3f7bede4d6d8e4a17ce958a3ce6a",
+   "anomalies": [],
+   "held": [],
+   "source": {
+    "path": "phase1.5/simplicity/SIMPLICITY_OF_RIEMANN_ZEROS.md",
+    "rev": "c1ac0b9",
+    "named_sha256": "a7e530c3abb265ba",
+    "at_head_sha256": "a7e530c3abb265ba",
+    "lines": 712,
+    "named_lines": 712,
+    "closing_newline": true,
+    "bytes": 98457,
+    "named_bytes": 98457,
+    "confirmed": true
+   },
+   "expected": {
+    "nlines": 179,
+    "nbytes": 23327,
+    "sha256": "a4eb166f93374a4b27ea5e1358be5ed0c640e966575472bfdf015b4acaf62be9"
+   },
+   "counts": {
+    "keys": 1,
+    "rules": 0,
+    "sections": 0,
+    "composition_keys": 0,
+    "kinds": {
+     "REPLACE": 1
+    }
+   },
+   "composition": {
+    "lines": 179,
+    "bytes": 23327,
+    "sha256": "a4eb166f93374a4b27ea5e1358be5ed0c640e966575472bfdf015b4acaf62be9"
+   },
+   "fields": {
+    "AX": 1,
+    "DATE": 1,
+    "VERSION": 1
+   },
+   "verdict": "EQUAL"
+  },
+  {
+   "key": "P16",
+   "text_bytes": 23348,
+   "text_sha256": "9fcee43d3c63bdfc58a4726e41a95591531383bf065e1b3f8d466e901efa08b4",
+   "anomalies": [],
+   "held": [],
+   "source": {
+    "path": "phase1.5/rcurve/R_CURVE_CRITERION.md",
+    "rev": "c1ac0b9",
+    "named_sha256": "0426a115b901c9b1",
+    "at_head_sha256": "0426a115b901c9b1",
+    "lines": 601,
+    "named_lines": 601,
+    "closing_newline": true,
+    "bytes": 66206,
+    "named_bytes": 66206,
+    "confirmed": true
+   },
+   "expected": {
+    "nlines": 178,
+    "nbytes": 18888,
+    "sha256": "8dc4ee63a44106531d319cf5bbb226792452d4e87d146d9e29c43234d20f6481"
+   },
+   "counts": {
+    "keys": 1,
+    "rules": 0,
+    "sections": 0,
+    "composition_keys": 0,
+    "kinds": {
+     "REPLACE": 1
+    }
+   },
+   "composition": {
+    "lines": 178,
+    "bytes": 18888,
+    "sha256": "8dc4ee63a44106531d319cf5bbb226792452d4e87d146d9e29c43234d20f6481"
+   },
+   "fields": {
+    "AX": 1,
+    "DATE": 1,
+    "VERSION": 1
+   },
+   "verdict": "EQUAL"
+  },
+  {
+   "key": "P17",
+   "text_bytes": 23822,
+   "text_sha256": "5add29462ad2fde7b8acdca260a30d76dee35d17c97a58b6fa5319273adf7724",
+   "anomalies": [],
+   "held": [],
+   "source": {
+    "path": "phase1.5/deep-structure/THE_TWO_THREE_SUBSTRATE_AND_THE_TRIVIUM_v0_2.md",
+    "rev": "c1ac0b9",
+    "named_sha256": "588041e37ba95f48",
+    "at_head_sha256": "588041e37ba95f48",
+    "lines": 269,
+    "named_lines": 269,
+    "closing_newline": true,
+    "bytes": 47530,
+    "named_bytes": 47530,
+    "confirmed": true
+   },
+   "expected": {
+    "nlines": 167,
+    "nbytes": 20318,
+    "sha256": "f57f8d33c7461cd87a6653a4a728bfc5c6a3cffe9e2d353a2872357e78baebbb"
+   },
+   "counts": {
+    "keys": 1,
+    "rules": 0,
+    "sections": 0,
+    "composition_keys": 0,
+    "kinds": {
+     "REPLACE": 1
+    }
+   },
+   "composition": {
+    "lines": 167,
+    "bytes": 20318,
+    "sha256": "f57f8d33c7461cd87a6653a4a728bfc5c6a3cffe9e2d353a2872357e78baebbb"
+   },
+   "fields": {
+    "AX": 1,
+    "DATE": 1,
+    "VERSION": 1
+   },
+   "verdict": "EQUAL"
+  },
+  {
+   "key": "P18",
+   "text_bytes": 31686,
+   "text_sha256": "fa3186535f9a5a847812ca551399f8abad47d138718de298ddb146b15a76fa88",
+   "anomalies": [],
+   "held": [],
+   "source": {
+    "path": "phase1.5/method/INVARIANCE_BARRIERS.md",
+    "rev": "c1ac0b9",
+    "named_sha256": "40d75bc1a3bdb966",
+    "at_head_sha256": "40d75bc1a3bdb966",
+    "lines": 814,
+    "named_lines": 814,
+    "closing_newline": true,
+    "bytes": 95209,
+    "named_bytes": 95209,
+    "confirmed": true
+   },
+   "expected": {
+    "nlines": 218,
+    "nbytes": 28225,
+    "sha256": "053481e5f36761562cb450ad07b7d5641cc18bc19c8d1d414f2c100c9c014cff"
+   },
+   "counts": {
+    "keys": 1,
+    "rules": 0,
+    "sections": 0,
+    "composition_keys": 0,
+    "kinds": {
+     "REPLACE": 1
+    }
+   },
+   "composition": {
+    "lines": 218,
+    "bytes": 28225,
+    "sha256": "053481e5f36761562cb450ad07b7d5641cc18bc19c8d1d414f2c100c9c014cff"
+   },
+   "fields": {
+    "AX": 1,
+    "DATE": 1,
+    "VERSION": 1
+   },
+   "verdict": "EQUAL"
+  }
+ ]
+}
