@@ -104,10 +104,10 @@ def ids_apply(key, t, ans, ids, lines=None):
         kinds = [k for k in ('name', 'orcid', 'address', 'previous') if low[k] and low[k] in ll]
         if kinds:
             hit.append(i)
-            if 'address' in kinds or 'previous' in kinds:
+            if 'address' in kinds:
                 bad.append(i)
     if bad:
-        raise ValueError('the previous address or the previous name at %d line(s): no answer covers them' % len(bad))
+        raise ValueError('the previous address at %d line(s): no answer covers it' % len(bad))
     if not hit:
         return t, [], []
     if tuple(hit) != tuple(lines.get(key, ())):
@@ -119,7 +119,8 @@ def ids_apply(key, t, ans, ids, lines=None):
         raise ValueError('%d line(s) carrying an identifier and the act`s scan takes no exception at this act' % len(hit))
     out = re.sub(re.escape(ids['name']), '‹AUTHOR›', t, flags=re.I)
     out = out.replace(ids['orcid'], '‹ORCID›')
-    left = [i for i, l in enumerate(out.split(NL), 1) if low['name'] in l.lower() or low['orcid'] in l.lower()]
+    # ### the previous name stands on a named line only within the name the marker takes; standing apart, it is left and refuses
+    left = [i for i, l in enumerate(out.split(NL), 1) if any(low[k] and low[k] in l.lower() for k in ('name', 'orcid', 'previous'))]
     if left:
         raise ValueError('an identifier left after its marker at %d line(s)' % len(left))
     kept = [m for m in ('AUTHOR', 'ORCID') if '‹%s›' % m in out and '‹%s›' % m not in t]
@@ -876,8 +877,13 @@ def route_controls():
          lambda: raises(lambda: ids_apply('P1', sc, ia, _IDS, dict(P5=(2, 4))), 'the lines differ'))
     case('the previous address refuses, no answer covering it',
          lambda: raises(lambda: ids_apply('P5', sc + 'mail planted.address@example.invalid\n', ia, _IDS, dict(P5=(2, 4))), 'no answer covers'))
-    case('the previous name refuses, no answer covering it',
-         lambda: raises(lambda: ids_apply('P5', sc + 'by Planted Previous Name\n', ia, _IDS, dict(P5=(2, 4))), 'no answer covers'))
+    case('the previous name at a line the question does not name refuses',
+         lambda: raises(lambda: ids_apply('P5', sc + 'by Planted Previous Name\n', ia, _IDS, dict(P5=(2, 4))), 'the lines differ'))
+    case('the previous name within the name on a named line: taken by the ‹AUTHOR› marker, nothing left',
+         lambda: ids_apply('P5', sc, ia, dict(_IDS, previous='author name'), dict(P5=(2, 4)))[1:] == ([2, 4], ['AUTHOR']))
+    case('the previous name standing apart on a named line: left after the marker, refused',
+         lambda: raises(lambda: ids_apply('P5', sc.replace('A companion paper', 'Planted Previous Name'), ia, _IDS, dict(P5=(2, 4))),
+                        'left after its marker'))
     case('a text with no identifier passes unchanged', lambda: ids_apply('P5', 'a\nb\n', ia, _IDS, dict()) == ('a\nb\n', [], []))
     case('through fill: the ‹AUTHOR› marker kept, not refused as a marker left',
          lambda: (lambda r: r[1]['kept'] == ['AUTHOR'] and r[1]['ids'] == [9])(
