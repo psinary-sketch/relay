@@ -578,7 +578,7 @@ ACT_CURRENT = 'data/act_current.json'
 STANDING_DIR = 'tools/standing'         # ### the standing close toolset, versioned by tools/standing/VERSION, at v1.5.0 entering this act
 STANDING_COMMIT = 'd973955897'          # ### standing clauses v9 (b723's Component 1), binding this act whole (carried name)
 ACT_CURRENT_COMMIT = '054a13be'         # ### data/act_current.json for b775 committed through the one-call tool ((R385)(3)), the scan in the call; its row step 1, the act's opening row (2026-12-02T10:35:00Z); set by the Edit tool at step zero after the standing repairs' commits
-STEPZERO = None             # ### b774's closing push capture (data/b774_relay_push-b774-closing_push_out.txt) and data/b775_address_scan_commits.txt begun by b774's closing route, untracked at step zero, committed with step zero's banks ((R385)(3)); set when committed
+STEPZERO = '38082c81'             # ### b774's closing push capture (data/b774_relay_push-b774-closing_push_out.txt) and data/b775_address_scan_commits.txt begun by b774's closing route, untracked at step zero, committed with step zero's banks ((R385)(3)): relay 38082c81, step 7 (11:34:32Z)
 # ### b766: b765's carried files, each committed alone through the one-call tool ((R376)(3)), in the order made: (commit, step, the files);
 # ### tools/mirror_prevbuild.json NOT CARRIED: its working bytes equal HEAD's (git status, 06:56Z), so no add and no commit; b765's eight
 # ### push captures wait on [K23] in Component 1, each holding the account; data/b764_hook_refusals.txt and data/b765_hook_refusals.txt stay
@@ -619,7 +619,7 @@ STEPZERO_LATE = None
 STEPZERO_HASHES = None
 STEPZERO_PREVBUILD = None   # ### set from git status at step zero: tools/mirror_prevbuild.json read against HEAD
 STEPZERO_REFUSALS = ()   # ### b775: data/b775_hook_refusals.txt, begun by this act's hook (one row at step zero, READ 1), never staged; the refusals banks of b764 to b774 stay as they were left, (R385) naming none of them
-STEPZERO_SCAN = ''   # ### b775: data/b775_address_scan_commits.txt, begun by b774's closing route and appended by this act's commits, set when committed
+STEPZERO_SCAN = '38082c81'   # ### b775: data/b775_address_scan_commits.txt, begun by b774's closing route and appended by this act's commits, first committed with step zero's banks (relay 38082c81, step 7, 11:34:32Z)
 STEPZERO_SCAN_B770 = '8cea6031'   # ### b770: data/b770_address_scan_commits.txt as b769's closing step-row commit began it, with this act's step-zero runs, committed alone, step 5 (21:04:01Z)
 STEPZERO_SCAN_B769 = 'aea820a4'   # ### b769: data/b769_address_scan_commits.txt as b768's closing step-row commit began it, with this act's step-zero runs, committed alone, step 3 (17:56:12Z)
 STEPZERO_SCAN_B768 = 'a300b357'   # ### b768: data/b768_address_scan_commits.txt as b767's closing step-row commit began it, with this act's step-zero runs, committed alone, step 3 (13:07:20Z)
@@ -628,7 +628,7 @@ STEPZERO_SCAN_B766 = 'c323bf50'   # ### data/b766_address_scan_commits.txt as b7
 STEPZERO_SCAN_B765 = '2a237834'   # ### b765's, kept beside
 STEPZERO_SCAN_B764 = '8f4c353d'   # ### b764's, kept beside
 STEPZERO_SCAN_B763 = 'dc063f7d'   # ### b763's, kept beside
-STEPZERO_BANKS = None      # ### step zero's banks, one commit (data/b775_stepzero.txt among them); set at this act's step zero
+STEPZERO_BANKS = '38082c81'      # ### step zero's banks, one commit (data/b775_stepzero.txt among them): relay 38082c81, step 7 (11:34:32Z)
 STEPZERO_AFTER = STEPZERO_BANKS      # ### b756: no restart and no stop at step zero; step zero's banks the last step-zero commit; the name kept for the carried arms (b754's 65972bf1), each rewritten at Component 6
 STEPZERO_BANK_COMMIT = STEPZERO_BANKS
 STEPZERO_ANSWERS = None
@@ -1862,7 +1862,8 @@ MAX_DISPATCHES_B757 = (14, 4)   # ### b757's caps, (R367)(10)
 MAX_DISPATCHES_B756 = 0    # ### b756's: no runner dispatch
 MAX_C2, MAX_KEIPER = 0, 0
 EF_DIR = 'D:/SIDE-explicit-formula'
-EF_BASE = 'ffefddc61b05fcca089ff20cc8cd2f103dd0a5f1'   # ### b771 step zero: SIDE-explicit-formula's main entering the act, v0.46 (wlfacts771.py, 02:27:07Z: main ffefddc6 equal to origin/main)
+EF_BASE = 'f1bb361f701d65d871628f93dc972f607d9bd839'   # ### b775 step zero: SIDE-explicit-formula's main entering the act, b774's v0.47 (local refs 11:35:17Z: main, origin/main and v0.47 all f1bb361f); this act writes no kernel ((11), N4)
+EF_BASE_B771 = 'ffefddc61b05fcca089ff20cc8cd2f103dd0a5f1'   # ### b771 step zero: SIDE-explicit-formula's main entering the act, v0.46 (wlfacts771.py, 02:27:07Z: main ffefddc6 equal to origin/main), kept beside
 EF_BASE_B770 = 'ffefddc61b05fcca089ff20cc8cd2f103dd0a5f1'   # ### b770 step zero: SIDE-explicit-formula's main entering the act, b768's v0.46 (wlfacts770.py: main ffefddc6 equal to origin/main)
 EF_BASE_B769 = 'ffefddc61b05fcca089ff20cc8cd2f103dd0a5f1'   # ### b769 step zero: SIDE-explicit-formula's main entering the act, b768's v0.46 (wlfacts769.py, 17:38:32Z: main ffefddc6 equal to origin/main)
 EF_BASE_B768 = '89fd5b54941b246d707bd2e9708a8a24e222ba5c'   # ### b768 step zero: SIDE-explicit-formula's main entering the act, b767's v0.45 (wlfacts768.py, 12:54:48Z: main 89fd5b54 equal to origin/main)
