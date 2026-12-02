@@ -37,9 +37,19 @@ if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 
 
-def head_text(rel):
-    r = subprocess.run(['git', 'show', 'HEAD:%s' % rel], cwd=RELAY, capture_output=True)
+def head_text(rel, rev='HEAD'):
+    r = subprocess.run(['git', 'show', '%s:%s' % (rev, rel)], cwd=RELAY, capture_output=True)
     return r.stdout.decode('utf-8') if r.returncode == 0 else None
+
+
+def before_text(rel, needle):
+    """the file's text before the repair: at the parent of the oldest commit whose change to `rel` adds `needle` (git log -S), so the control
+    reads the same before-text whether it runs before or after the repair's commit (b775 defect: its first run read HEAD, the repaired text,
+    as the before-text). (text, rev)."""
+    r = subprocess.run(['git', 'log', '--reverse', '--format=%H', '-S', needle, '--', rel], cwd=RELAY, capture_output=True, text=True)
+    revs = [x for x in (r.stdout or '').split() if x]
+    rev = (revs[0] + '^') if revs else 'HEAD'
+    return head_text(rel, rev), rev[:9]
 
 
 def figure_fn(tpl_text):
@@ -97,17 +107,19 @@ def g1():
 
 
 def g2():
-    L, oks = ['## (g2) THE CLOSING`S FIGURE COUNTS A WITHHELD ARM APART (tools/standing/fold/closing.tpl claim_figure)'], []
-    old, new = figure_fn(head_text('tools/standing/fold/closing.tpl')), figure_fn(io.open(os.path.join(S, 'fold', 'closing.tpl'), encoding='utf-8').read())
+    bt, brev = before_text('tools/standing/fold/closing.tpl', 'NL_ = chr(10)')
+    L, oks = ['## (g2) THE CLOSING`S FIGURE COUNTS A WITHHELD ARM APART (tools/standing/fold/closing.tpl claim_figure; the before-text at %s, '
+              'the parent of the repair`s commit; the after-text the working file)' % brev], []
+    old, new = figure_fn(bt), figure_fn(io.open(os.path.join(S, 'fold', 'closing.tpl'), encoding='utf-8').read())
     if old is None or new is None:
-        return False, L + ['  ### claim_figure NOT CUT (HEAD %s ; working %s)' % (old is not None, new is not None)]
+        return False, L + ['  ### claim_figure NOT CUT (before %s ; working %s)' % (old is not None, new is not None)]
     rd = lambda n: io.open(os.path.join(D, n), encoding='utf-8').read() if os.path.isfile(os.path.join(D, n)) else ''   # noqa: E731
     b774 = rd('b774_checks.txt')
     o, n = old(b774), new(b774)
     ok = o.startswith('107 OF 116 RUN') and n.startswith('106 OF 116 RUN ; FAILING 9 ') and "WITHHELD 1 ['G-CORRESPONDENCE-CURRENCY']" in n
     oks.append(ok)
-    L += ['  b774`s combined bank (data/b774_checks.txt):', '    HEAD    %s' % o[:150], '    working %s' % n[:150],
-          '    the withheld arm counted passing at HEAD, apart in the working figure: %s' % ('AS WANTED' if ok else '### NOT AS WANTED')]
+    L += ['  b774`s combined bank (data/b774_checks.txt):', '    before  %s' % o[:150], '    working %s' % n[:150],
+          '    the withheld arm counted passing before the repair, apart in the working figure: %s' % ('AS WANTED' if ok else '### NOT AS WANTED')]
     planted_b = '\n'.join(['  G-A                PASS  PASS  PASS  0.100', '  G-B                FAIL  FAIL  FAIL  0.200',
                            '  G-C                PASS  PASS  PASS  0.000    WITHHELD, NOT EXERCISABLE', ''])
     planted_c = '\n'.join(['  G-A                PASS  PASS  PASS  0.100', '  G-B                FAIL  FAIL  FAIL  0.200', '  G-C                PASS  VAC  VAC  0.000', ''])
