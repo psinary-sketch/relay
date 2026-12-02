@@ -3983,7 +3983,8 @@ _INTEG = {}
 # ### data/b774_ferry.txt): (R384) gives no INTEGRATION line; its :4, "THE PAPERS THIS ACT SERVES, by title", names four papers, The
 # ### Epstein Control Object at Discriminant -23 the second, so b770's line is read as b771 to b773 read it, the served paper by its title
 # ### at :4; the names record 31's title carries, in their order, each once; b773's kept as INTEG_NAMES_B773, read by nothing
-INTEG_NAMES = ('b775_corrigendum', 'b775_middle_cut', 'b775_axiom_prints', 'b775_lv_tag', 'b775_library', 'b775_orders')
+INTEG_NAMES = ('b775_corrigendum', 'b775_editions', 'b775_lines', 'b775_safe', 'b775_rows', 'b775_litbank', 'b775_t8_found', 'b775_orders')   # ### b775, Component 4 (the Edit tool, 2026-12-02): the names record 31's title carries at the findings dry of 21:35:15Z, in their order, each once; b774's, under the carry's shifted name, kept as INTEG_NAMES_B774
+INTEG_NAMES_B774 = ('b775_corrigendum', 'b775_middle_cut', 'b775_axiom_prints', 'b775_lv_tag', 'b775_library', 'b775_orders')   # ### b774's, kept beside, read by nothing
 INTEG_NAMES_B773 = ('b775_corrigendum', 'b775_fact_items_read', 'b775_ledgers_g1', 'b775_orders_g3', 'b775_reads', 'b775_rcurve_rerun', 'b775_orders')
 INTEG_SERVES_TITLE = 'The Epstein Control Object at Discriminant -23'
 INTEG_NAMES_B772 = ('b775_corrigendum', 'b775_s1_controls', 'b775_s2_controls', 'b775_s3_controls', 'b775_s4_controls', 'b775_s5_controls', 'b775_replay_prepush',
