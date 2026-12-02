@@ -1,0 +1,45 @@
+{
+ "act": "b775",
+ "at": "2026-12-02T13:45:34Z",
+ "composed": "check_hand over each question, entry_unbacked over each option",
+ "questions": [
+  {
+   "header": "Book byline",
+   "question": "Text [3]'s composition carries four identifier lines from its source, the author's name and the ORCID at its head and its end (edition :9, :10, :2278, :2279; source :17, :18, :2184, :2185), which its :27 orders 'carried as they stand ... confirmed by digest alone'. (R385)(11) reads 'No author identifier, host folder or account name stands in anything the act writes; the author places identifiers by the author's own hand', (S)(2) reads the same of the gated repository, and the act's scan, which reads (R385)'s N5 as holding no byline exception, refuses any commit carrying either (tools/standing/commit.py :467). The book's edition is not yet written. How is it written?",
+   "multiSelect": false,
+   "options": [
+    {
+     "label": "Markers, rest as composed (Recommended)",
+     "description": "The composition is compared whole with its expected digest as (4)(a) has it; in the written edition the name reads ‹AUTHOR› and the ORCID reads ‹ORCID› on the four lines, every other byte as composed, as a field stands as its marker; the author places them by hand, in PLACE-papers and in the gated repository; the closing lists the four lines. :27 holds of the composition."
+    },
+    {
+     "label": "Carried, excepted by line",
+     "description": "The edition is written as composed, the four lines as they stand; the act's scan takes those four lines alone as excepted, each by file and line, counted apart and printed; any other occurrence refuses as now; the gated repository takes the book only with the byline as the author rules it ((S)(2))."
+    },
+    {
+     "label": "Held to the next ruling",
+     "description": "The book's edition is not written at this act; the closing names it as carried with its price and this question; the other editions go on."
+    }
+   ]
+  },
+  {
+   "header": "Self-cites",
+   "question": "Texts [4] to [9] carry from their sources ten reference entries crediting a companion paper to the author by name (text [4] :243, :245; [5] :178, :180; [6] :180; [7] :287; [8] :217, :221; [9] :268, :270, by the edition's lines), none in a NEW block. Each text's head paragraph reads 'No author identifier stands in any NEW block and none is added by the act; the author places identifiers by the author's own hand'. (R385)(11) and the act's scan read as in the question on the book's byline. None of the six editions is yet written. How are they written?",
+   "multiSelect": false,
+   "options": [
+    {
+     "label": "Markers, rest as composed (Recommended)",
+     "description": "Each composition is compared whole with its expected digest as (4)(a) has it; in the written edition the name in each of the ten entries reads ‹AUTHOR›, every other byte as composed; the author places them by hand; the closing lists the ten lines."
+    },
+    {
+     "label": "Carried, excepted by line",
+     "description": "The six editions are written as composed; the act's scan takes the ten lines alone as excepted, each by file and line, counted apart and printed; any other occurrence refuses as now; the gated repository takes each only by the author's word ((S)(2))."
+    },
+    {
+     "label": "Held to the next ruling",
+     "description": "The six editions are not written at this act; the closing names each as carried with its price and this question; the other editions go on."
+    }
+   ]
+  }
+ ]
+}

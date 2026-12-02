@@ -10,8 +10,14 @@ committed before any run of it (N2).
 
 THE ANSWERS: a JSON file of the author's answers, each value one of the options the composer put (data/b775_put_1.json to _put_4.json):
 versions major|minor ; l189 digest|held ; ax_unreached note|marker|held ; ax_narrower none|note ; limap_deposit none|marker ;
-this_edition file|date|marker. The write route takes it from the relay alone (data/b775_fill_answers.json, each value with the line of
+this_edition file|date|marker ; p2_pins follow|stay|held (data/b775_put_5.json) ; p3_ids and selfcites marker|excepted|held
+(data/b775_put_6.json). The write route takes it from the relay alone (data/b775_fill_answers.json, each value with the line of
 the bank the author's answer stands in); the dry route takes any file, for a run before the answers.
+
+THE IDENTIFIERS ((R385)(11), (S)(2); data/b775_put_6.json): the author's name, the ORCID, the previous address and the previous name, each
+read as the act's committed scan reads it (tools/b775_address_scan.py); never printed. An edition carrying any of them at a line
+ID_LINES does not name for its text refuses; at the named lines the answer governs: marker writes ‹AUTHOR› and ‹ORCID› in place of the
+name and the ORCID, every other byte as composed; held and excepted refuse (the scan takes no exception at this act).
 
 THE FIELDS (the texts' paragraphs of fields, read 2026-12-02T12:27Z and 12:57Z):
   VERSION   the version table of the answer (data/b775_put_1.json's options); the book's v6.0 stands in its text.
@@ -70,7 +76,54 @@ VERSIONS = {
                   P11='v0.6', P12='v0.20', P13='v1.3', P14='v0.10.0', P15='v1.2.0', P16='v0.3.0', P17='v0.3', P18='v1.5'),
 }
 OPTIONS = dict(versions=('major', 'minor'), l189=('digest', 'held'), ax_unreached=('note', 'marker', 'held'), ax_narrower=('none', 'note'),
-               limap_deposit=('none', 'marker'), this_edition=('file', 'date', 'marker'), p2_pins=('follow', 'stay', 'held'))
+               limap_deposit=('none', 'marker'), this_edition=('file', 'date', 'marker'), p2_pins=('follow', 'stay', 'held'),
+               p3_ids=('marker', 'excepted', 'held'), selfcites=('marker', 'excepted', 'held'))
+# ### data/b775_put_6.json: the lines of each edition (as composed and filled) that carry an identifier from the source, named in the
+# ### questions; read 2026-12-02T13:44:22Z by a scratch reader over the dry editions, counts and numbers alone. No other line may carry one.
+PUT6 = 'data/b775_put_6.json'
+ID_LINES = dict(P3=(9, 10, 2278, 2279), P4=(243, 245), P5=(178, 180), P6=(180,), P7=(287,), P8=(217, 221), P9=(268, 270))
+_IDS = {}
+
+
+def live_ids():
+    """the four needles as the act's committed scan reads them, read once per run; never printed."""
+    if not _IDS:
+        import b775_address_scan as AS
+        _IDS.update(name=AS.author_name(), orcid=AS.author_orcid(), address=AS.previous_address(), previous=AS.previous_username())
+    return _IDS
+
+
+def ids_apply(key, t, ans, ids, lines=None):
+    """(text, the lines carrying an identifier, the markers written) by the answer; raises ValueError on any refusal. `ids` the needles,
+    `lines` a stand-in for ID_LINES (controls alone)."""
+    lines = ID_LINES if lines is None else lines
+    low = dict((k, v.lower()) for k, v in ids.items())
+    hit, bad = [], []
+    for i, l in enumerate(t.split(NL), 1):
+        ll = l.lower()
+        kinds = [k for k in ('name', 'orcid', 'address', 'previous') if low[k] and low[k] in ll]
+        if kinds:
+            hit.append(i)
+            if 'address' in kinds or 'previous' in kinds:
+                bad.append(i)
+    if bad:
+        raise ValueError('the previous address or the previous name at %d line(s): no answer covers them' % len(bad))
+    if not hit:
+        return t, [], []
+    if tuple(hit) != tuple(lines.get(key, ())):
+        raise ValueError('an identifier at %d line(s), the question naming %d for this text: the lines differ' % (len(hit), len(lines.get(key, ()))))
+    a = ans['p3_ids'] if key == 'P3' else ans['selfcites']
+    if a == 'held':
+        raise ValueError('HELD: %d line(s) carrying an identifier, held by the answer on %s' % (len(hit), PUT6))
+    if a == 'excepted':
+        raise ValueError('%d line(s) carrying an identifier and the act`s scan takes no exception at this act' % len(hit))
+    out = re.sub(re.escape(ids['name']), '‹AUTHOR›', t, flags=re.I)
+    out = out.replace(ids['orcid'], '‹ORCID›')
+    left = [i for i, l in enumerate(out.split(NL), 1) if low['name'] in l.lower() or low['orcid'] in l.lower()]
+    if left:
+        raise ValueError('an identifier left after its marker at %d line(s)' % len(left))
+    kept = [m for m in ('AUTHOR', 'ORCID') if '‹%s›' % m in out and '‹%s›' % m not in t]
+    return out, hit, kept
 # ### data/b775_put_5.json, its first option, taken by the author's word of 2026-12-02 (data/b775_author_words_preseal.txt): text [2]'s
 # ### pins rows and its table's opening line, each OLD standing once in the composition and each pair read in the bank before it is applied
 PUT5 = 'data/b775_put_5.json'
@@ -398,10 +451,11 @@ def reg_line(n, words, show):
     return True
 
 
-def fill(key, comp, text_bytes, ans, date, reach, show, p7rows=None, npath=None, rows=None, pins_bank=None):
+def fill(key, comp, text_bytes, ans, date, reach, show, p7rows=None, npath=None, rows=None, pins_bank=None, ids=None, id_lines=None):
     """(edition text, report) for one composition; raises ValueError on any refusal. npath: the edition's own file, for THIS-EDITION;
-    rows: data/b775_rows.json's rows, for a text whose cells follow the row tool; pins_bank: a stand-in for the bank, controls alone."""
-    rep = dict(fields=collections.Counter(), kept=[], notes=[], block_f=[], p7=[], ax_form=[], followed=0, pins=[])
+    rows: data/b775_rows.json's rows, for a text whose cells follow the row tool; pins_bank: a stand-in for the bank, controls alone;
+    ids, id_lines: stand-ins for the needles and ID_LINES, controls alone."""
+    rep = dict(fields=collections.Counter(), kept=[], notes=[], block_f=[], p7=[], ax_form=[], followed=0, pins=[], ids=[])
     t = comp
     ver = VERSIONS[ans['versions']][key]
     # ### BLOCK F first: its keys are on the composition as composed, the marker BANK inside F-2's OLD
@@ -518,6 +572,8 @@ def fill(key, comp, text_bytes, ans, date, reach, show, p7rows=None, npath=None,
         rows = p7rows if p7rows is not None else p7_read()[0]
         t, ch = p7_apply(t, rows)
         rep['p7'] = ch
+    t, rep['ids'], idk = ids_apply(key, t, ans, live_ids() if ids is None else ids, id_lines)
+    rep['kept'] += idk
     left = sorted(set(E.FIELD_RX.findall(t)))
     unexpected = [f for f in left if f not in rep['kept']]
     if unexpected:
@@ -571,7 +627,8 @@ def one(key, got, show, ans, date, reach, writing, rows=None):
         row['verdict'] = 'NOT WRITTEN: class_scheme reads %s for the edition, STAGE wanted' % (sc_ed[0],)
         return row, None
     row.update(edition=dict(lines=text.count(NL), bytes=len(eb), sha256=sha(eb)), fields=dict(rep['fields']), kept=rep['kept'],
-               notes=rep['notes'], block_f=rep['block_f'], p7=rep['p7'], ax_form=rep['ax_form'], followed=rep['followed'], pins=rep['pins'])
+               notes=rep['notes'], block_f=rep['block_f'], p7=rep['p7'], ax_form=rep['ax_form'], followed=rep['followed'], pins=rep['pins'],
+               ids=rep['ids'])
     if show(row['new_path']) is not None or os.path.exists(os.path.join(K.PP, *row['new_path'].split('/'))):
         row['verdict'] = 'NOT WRITTEN: the new file already stands'
         return row, None
@@ -582,11 +639,11 @@ def one(key, got, show, ans, date, reach, writing, rows=None):
 def row_line(r):
     e, c = r.get('edition') or {}, r.get('composition') or {}
     return ('%-4s %s -> %s %s | composition %s | edition %s lines, %s B, %s | fields %s | kept %s | notes %d | cells followed %s | pins at '
-            '%s | F %s | p7 %s | scheme %s | %s'
+            '%s | identifier markers at %s | F %s | p7 %s | scheme %s | %s'
             % (r['key'], r.get('source'), r.get('new_path', '-'), r.get('version'), (c.get('sha256') or '-')[:16], e.get('lines', '-'),
                e.get('bytes', '-'), (e.get('sha256') or '-')[:16], r.get('fields', {}), r.get('kept', []), len(r.get('notes', [])),
-               r.get('followed', 0), r.get('pins', []), r.get('block_f', []), r.get('p7', []), (r.get('scheme') or {}).get('edition', '-'),
-               r['verdict']))
+               r.get('followed', 0), r.get('pins', []), r.get('ids', []), r.get('block_f', []), r.get('p7', []),
+               (r.get('scheme') or {}).get('edition', '-'), r['verdict']))
 
 
 def route_run(which, indir, ans_path, writing):
@@ -690,6 +747,10 @@ def route_p7(bank):
 # ================================================================================ THE PLANTED CONTROLS
 def route_controls():
     cases = []
+    # ### synthetic needles in place of the live ones: the controls read no identifier and call no remote
+    _IDS.clear()
+    _IDS.update(name='Planted Author Name', orcid='0000-0002-1825-0097', address='planted.address@example.invalid',
+                previous='Planted Previous Name')
 
     def case(w, f):
         try:
@@ -797,6 +858,35 @@ def route_controls():
          lambda: raises(lambda: fill('P5', comp + '‹THIS-EDITION›\n', b'', base, 'd', reach, None), 'no file named'))
     case('THIS-EDITION kept by the marker answer', lambda: fill('P5', comp + '‹THIS-EDITION›\n', b'', dict(base, this_edition='marker'), 'd', reach,
                                                                None)[1]['kept'] == ['THIS-EDITION'])
+    # ### the identifiers, by data/b775_put_6.json: synthetic needles and lines
+    ia = dict(base, p3_ids='marker', selfcites='marker')
+    sc = NL.join(['# T', '- Planted Author Name. A companion paper. 2026.', 'body', '- planted author name. Another. 2026.', ''])
+    case('self-citations by the marker answer: the name at its two named lines reads ‹AUTHOR›, every other byte kept',
+         lambda: ids_apply('P5', sc, ia, _IDS, dict(P5=(2, 4))) ==
+         (sc.replace('Planted Author Name', '‹AUTHOR›').replace('planted author name', '‹AUTHOR›'), [2, 4], ['AUTHOR']))
+    bk = NL.join(['Planted Author Name', 'ORCID 0000-0002-1825-0097', 'x', ''])
+    case('the book`s lines by the marker answer: ‹AUTHOR› and ‹ORCID›',
+         lambda: ids_apply('P3', bk, ia, _IDS, dict(P3=(1, 2))) == (NL.join(['‹AUTHOR›', 'ORCID ‹ORCID›', 'x', '']), [1, 2], ['AUTHOR', 'ORCID']))
+    case('the held answer refuses', lambda: raises(lambda: ids_apply('P5', sc, dict(ia, selfcites='held'), _IDS, dict(P5=(2, 4))), 'HELD'))
+    case('the excepted answer refuses while the scan takes no exception',
+         lambda: raises(lambda: ids_apply('P3', bk, dict(ia, p3_ids='excepted'), _IDS, dict(P3=(1, 2))), 'takes no exception'))
+    case('an identifier at a line the question does not name refuses',
+         lambda: raises(lambda: ids_apply('P5', sc, ia, _IDS, dict(P5=(2,))), 'the lines differ'))
+    case('an identifier in a text the question names no line of refuses',
+         lambda: raises(lambda: ids_apply('P1', sc, ia, _IDS, dict(P5=(2, 4))), 'the lines differ'))
+    case('the previous address refuses, no answer covering it',
+         lambda: raises(lambda: ids_apply('P5', sc + 'mail planted.address@example.invalid\n', ia, _IDS, dict(P5=(2, 4))), 'no answer covers'))
+    case('the previous name refuses, no answer covering it',
+         lambda: raises(lambda: ids_apply('P5', sc + 'by Planted Previous Name\n', ia, _IDS, dict(P5=(2, 4))), 'no answer covers'))
+    case('a text with no identifier passes unchanged', lambda: ids_apply('P5', 'a\nb\n', ia, _IDS, dict()) == ('a\nb\n', [], []))
+    case('through fill: the ‹AUTHOR› marker kept, not refused as a marker left',
+         lambda: (lambda r: r[1]['kept'] == ['AUTHOR'] and r[1]['ids'] == [9])(
+             fill('P5', comp + '- Planted Author Name. A paper.\n', b'', ia, 'd', reach, None, id_lines=dict(P5=(9,)))))
+    case('the live table: fourteen lines over texts [3] to [9]',
+         lambda: sum(len(v) for v in ID_LINES.values()) == 14 and sorted(ID_LINES) == ['P3', 'P4', 'P5', 'P6', 'P7', 'P8', 'P9'])
+    case('the banked questions name every line of the live table',
+         lambda: (lambda q: all(re.search(r':%d\b' % n, q[0 if k == 'P3' else 1]['question']) for k, v in ID_LINES.items() for n in v))(
+             json.loads(io.open(rel(PUT6), encoding='utf-8').read())['questions']))
     ok = 0
     for i, (w, v) in enumerate(cases, 1):
         ok += v
