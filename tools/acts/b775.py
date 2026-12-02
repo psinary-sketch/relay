@@ -1686,7 +1686,8 @@ def rebuild_wf_ok(S):
     # ### data/b775_amendments.json row 1 in b774's row's form (scratch amendrow775.py, 10:59:53Z, its time the ratifying word's record
     # ### :90770); b773's mirror the last built, none at b774 or at this act, the folder that holds the export never read or printed
     mi_ = lines_of(p('data', 'b773_mirror.txt'))
-    am_ = (_jl('b775_amendments.json').get('rows') or [{}])[-1]
+    # ### row 1 by its place: row 2 (the author's word of 11:00:37Z replacing text [3]) carries no moves, legacy.py reading the last row that does
+    am_ = (_jl('b775_amendments.json').get('rows') or [{}])[0]
     add('ruling (8)(d), (11), Component 4', 'data/b775_amendments.json row 1, (8)(d) as the author`s word of 2026-12-02 ratifies it (transcript :90770): deposits false; the pass in the previous act`s mode, the post-push suite, the mirror and the Project set stay moved to the deposit act; data/b775_remote_heads.txt, one read of each remote`s head after the pushes compared with each push`s read-back, standing in the post-push suite`s place; b773`s mirror the last built (data/b773_mirror.txt :3, MANIFEST md5 4b31e6c7d61376652131c8bf506779d9 with 84 files; :6, the root line b773 74f285c2), none at b774; no mirror and no Project set built at this act, the standing rule to mirror after the last push taking this exception',
         am_.get('deposits') is False and am_.get('moves') == ['prev', 'postpush', 'mirror', 'project_set'] and am_.get('stands_in') == {'postpush': 'data/b775_remote_heads.txt'}
         and am_.get('transcript_line') == 90770 and 'md5 4b31e6c7d61376652131c8bf506779d9' in at(mi_, 3) and 'files 84 + MANIFEST' in at(mi_, 3) and 'Act root: b773 74f285c2' in at(mi_, 6)
@@ -1708,7 +1709,7 @@ def rebuild_wf_ok(S):
     ax4_ = rr0_('data/b774_axiom_prints.txt')
     add('ruling (1), (4)(b), ferry (read first)', 'the banks the ruling and the ferry cite, at the act`s start: data/b774_report.txt :9, the tags v0.47 at f1bb361f, v1.9 at 4705c562 and v0.15.0 at 803b29d6, and :22, 12 lines in footing order; data/b774_axiom_prints.txt (128 lines), the prints of the statements b774 landed ((4)(b)); data/b774_middle_cut.txt (136 lines); data/b774_price.txt (55 lines); data/b774_author_answers.txt :15, the author`s answer at b774`s root (2)',
         'SIDE-explicit-formula v0.47 at f1bb361f' in at(rp4_, 9) and 'SIDE-kernel v1.9 at 4705c562' in at(rp4_, 9) and 'SIDE-lv-conservation v0.15.0 at 803b29d' in at(rp4_, 9)
-        and 'THE STANDING REPORT: 12 LINES IN FOOTING ORDER' in at(rp4_, 22) and len(ax4_) == 129 and len(mc4_) == 137 and len(rr0_('data/b774_price.txt')) == 56
+        and 'THE STANDING REPORT: 12 LINES IN FOOTING ORDER' in at(rp4_, 22) and len(ax4_) == 128 and len(mc4_) == 136 and len(rr0_('data/b774_price.txt')) == 55
         and at(rr0_('data/b774_author_answers.txt'), 15).startswith('RESULT (transcript line 87282, 2026-12-02T06:07:22.350Z)'),
         'read at their lines', '1')
     lnb_ = lambda L_: max([k_ for k_, l_ in enumerate(L_, 1) if l_.strip()] or [0])   # noqa: E731
