@@ -1,0 +1,52 @@
+{
+ "act": "b775",
+ "at": "2026-12-02T14:32:22Z",
+ "composed": "check_hand over each question, entry_unbacked over each option",
+ "questions": [
+  {
+   "header": "Rows unnamed",
+   "question": "Four editions have no REGISTRY row named for them: texts [1], [3], [12] and [15] carry no paragraph headed WHAT THE EDITION CHANGES IN OTHER DOCUMENTS, which (R385)(4)(e) orders (data/b775_ferry.txt :16), and text [1]'s :9 says that the ruling entering its edition gives the file's new name and the REGISTRY row, where (R385) names none. The registry's form for an edition written beside its file is a block appended at its end, no row above edited: b618's table of editions beside their rows (REGISTRY :976-:1000) and b762's line for d1-8 (REGISTRY :1336). The four rows are d1-8 (text [1]), d1-1 (text [3]), 1.5a-7 (text [12]) and 1.5b-6 (text [15]). Do the four rows take a line at this act?",
+   "multiSelect": false,
+   "options": [
+    {
+     "label": "Appended, as the rest (Recommended)",
+     "description": "When each of the four editions is written, a block appended at REGISTRY's end names its row by ID, the File and Version cells as they stand, and the edition's new file and version beside them, in the form the rows the texts name take; no row above is edited."
+    },
+    {
+     "label": "No line at this act",
+     "description": "No REGISTRY line is written for the four; the closing names each row with its edition's file and version, and the rows take them at the next ruling."
+    }
+   ]
+  },
+  {
+   "header": "Widths entry",
+   "question": "Text [2]'s :19 orders an erratum for the sentence 'for widths from 34 to 60' at the source's :242, 'which the banks read as the widths 34, 35 and 39 to 60 with 36 to 38 positive (relay data/b522_report.txt :54-:90; FINDINGS :5533)', and a dated line at phase2/method/THE_FINDINGS_AS_THEY_STAND.md :493, which is not rewritten; (R385)(6) takes the erratum 'as the control paper's text words it' (data/b775_ferry.txt :20). The bank reads the quantity negative beyond its bound at 34, 35 and 39 to 60 (data/b522_report.txt :89). ERRATA's entries carry a heading, Filed, What the lines say, What is true, The correction, Scope and Status (ERRATA :1219-:1229); the text's sentence gives no words for The correction or the Status, nor the dated line's. How is the erratum entered?",
+   "multiSelect": false,
+   "options": [
+    {
+     "label": "These words (Recommended)",
+     "description": "Heading: '## E-<date>-<n> -- The Epstein Control Object v0.2 :242 gives the widths as 34 to 60; the banks read the widths 34, 35 and 39 to 60, with 36 to 38 positive'. Filed: '<date>, by b775, under (R385)(6), as the control paper's text words it.' What the lines say: 'phase1.5/spectral/THE_EPSTEIN_CONTROL_OBJECT_v0_2.md :242: \"for widths from 34 to 60\". The same words stand as a quotation at phase2/method/THE_FINDINGS_AS_THEY_STAND.md :493.' What is true: 'The banks read the widths 34, 35 and 39 to 60, with 36 to 38 positive (relay data/b522_report.txt :54-:90; FINDINGS :5533).' The correction: 'The edition of The Epstein Control Object at Discriminant -23.' Scope: 'phase2/method/THE_FINDINGS_AS_THEY_STAND.md :493 takes a dated line and is not rewritten.' Status: 'Corrected by the edition; the files stand unedited.' The dated line beneath :493: 'Dated line, <date>, b775, under (R385)(4)(e): the banks read the widths 34, 35 and 39 to 60, with 36 to 38 positive; ERRATA E-<date>-<n>.'"
+    },
+    {
+     "label": "The navigator words it",
+     "description": "The erratum and the dated line wait for the navigator's words; text [2]'s edition is written meanwhile, and the closing names the erratum if none come."
+    }
+   ]
+  },
+  {
+   "header": "Entry form",
+   "question": "(T)(2), (T)(7) and (T)(9) give their ERRATA entries as labelled lines, 'Heading:', 'Filed:', 'What the lines say:', 'What is true:', 'The correction:', 'Scope:' and 'Status:', each hard-wrapped (data/b775_clauses.txt :92-:106, :159-:175, :212-:227); ERRATA's entries open '## E-<date>-<n> -- ' with the heading and set each field's name in bold (ERRATA :1219-:1229), as the delivered erratum for Theorem 8.5 does. By (R385)(6) the act sets the number and the date, every other word entered as written (data/b775_ferry.txt :20). Which form do the three take?",
+   "multiSelect": false,
+   "options": [
+    {
+     "label": "ERRATA's form (Recommended)",
+     "description": "Each erratum's heading follows its number on the '## ' line and each field's name is set in bold with a full stop, as ERRATA's entries and the Theorem 8.5 erratum stand; each field's words as written, joined across their wraps; no word added or removed."
+    },
+    {
+     "label": "As part 2 gives them",
+     "description": "Each erratum entered with its labels and its line breaks as part 2 writes them, beneath the number the act sets."
+    }
+   ]
+  }
+ ]
+}
