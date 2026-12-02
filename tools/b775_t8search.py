@@ -20,7 +20,9 @@ of a text kind is read (one over the cap of 4 MB by stream, a megabyte at a time
 is each text member of a zip archive or an office document (an archive of another kind is counted and not opened); each is a CONTENT
 hit of one or more kinds: SCRIPT (a program's text naming a correlation and the
 database or a conductor), LIST (fifty or more labels of the database's L-functions), FIGURES (the study's figures beside a correlation:
-0.42 and 0.34, or 879), ZEROS (a file whose name carries zero, a thousand or more lines of numbers). Each hit is printed by its number, its
+0.42 and 0.34, or 879), ZEROS (a file whose name carries zero, a thousand or more lines of numbers), CODE (a text not a program's, an
+export of conversations or a document, holding code: a correlation's call, a mark of code and the database or a conductor; at its third
+form a script kept as code inside such a text was classed by nothing). Each hit is printed by its number, its
 part, its kinds, its extension, its size, the opening of its sha256 and its date; never its name, its folder or its path. THE BOUND is
 printed with the hits: the part, the folders entered and pruned by rule, the files seen, read and over the cap, the bytes read, the time,
 and whether the time cap stopped the walk.
@@ -69,6 +71,9 @@ LABEL_RX = re.compile(r'(?<![\w.-])\d-\d+-\d+\.\d+-[cr]\d+(?:\.\d+)?(?:-\d+)+(?!
 LABEL2_RX = re.compile(r'\b(?:EllipticCurve/Q|ModularForm/GL2|Character/Dirichlet|Genus2Curve/Q|ArtinRepresentation|NumberField)/[\w.]+')
 NUMLINE_RX = re.compile(r'^\s*[-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?(?:[\s,;]+[-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?)*\s*$')
 CORR_RX = re.compile(r'correlation|corrcoef|pearsonr|spearmanr|\bcorr\(', re.I)
+CORRCALL_RX = re.compile(r'corrcoef\s*\(|pearsonr\s*\(|spearmanr\s*\(|kendalltau\s*\(|\.corr\s*\(')
+CODE_RX = re.compile(r'\bimport\s+(?:numpy|scipy|pandas|mpmath|requests|json|math|csv)\b|\bfrom\s+(?:scipy|numpy|lmfdb|mpmath|sage)\b'
+                     r'|\bnp\.\w+\(|\bdef\s+\w+\s*\(')
 
 
 def utc():
@@ -92,12 +97,16 @@ def classify_stream(name, ext, fh):
     a file over the cap and an archive's member alike."""
     h = hashlib.sha256()
     nbytes = 0
-    f = dict(corr=False, lmfdb=False, cond=False, f042=False, f034=False, f879=False, labels=0, nums=0)
+    f = dict(corr=False, corrcall=False, code=False, lmfdb=False, cond=False, f042=False, f034=False, f879=False, labels=0, nums=0)
     zero_name = 'zero' in name.lower()
 
     def scan(seg, count):
         if not f['corr'] and CORR_RX.search(seg):
             f['corr'] = True
+        if not f['corrcall'] and CORRCALL_RX.search(seg):
+            f['corrcall'] = True
+        if not f['code'] and CODE_RX.search(seg):
+            f['code'] = True
         low = seg.lower()
         f['lmfdb'] = f['lmfdb'] or 'lmfdb' in low
         f['cond'] = f['cond'] or 'conductor' in low
@@ -138,6 +147,8 @@ def classify_stream(name, ext, fh):
         kinds.append('FIGURES')
     if zero_name and f['nums'] >= 1000:
         kinds.append('ZEROS')
+    if ext not in PROG_EXT and f['corrcall'] and f['code'] and (f['lmfdb'] or f['cond']):
+        kinds.append('CODE')
     return kinds, f['labels'], f['nums'], h.hexdigest(), nbytes
 
 
@@ -293,7 +304,8 @@ def render_part(name, P):
     for h in P['hits']:
         for k in h['kinds']:
             byk[k] = byk.get(k, 0) + 1
-    W.append('  HITS %d ; %s' % (len(P['hits']), ' ; '.join('%s %d' % (k, byk.get(k, 0)) for k in ('NAME', 'SCRIPT', 'LIST', 'FIGURES', 'ZEROS'))))
+    W.append('  HITS %d ; %s' % (len(P['hits']), ' ; '.join('%s %d' % (k, byk.get(k, 0)) for k in ('NAME', 'SCRIPT', 'LIST', 'FIGURES', 'ZEROS',
+                                                                                                 'CODE'))))
     content = [h for h in P['hits'] if set(h['kinds']) - {'NAME'}]
     for h in content:
         W.append('  #%d %s | %s | %d bytes | sha256 %s | %s | labels %d ; number lines %d%s' % (
@@ -315,11 +327,12 @@ def render(J):
     parts = J['parts']
     for name in sorted(parts):
         W += render_part(name, parts[name]) + ['']
-    found = {k: sum(1 for p in parts.values() for h in p['hits'] if k in h['kinds']) for k in ('SCRIPT', 'LIST', 'FIGURES', 'ZEROS')}
+    found = {k: sum(1 for p in parts.values() for h in p['hits'] if k in h['kinds']) for k in ('SCRIPT', 'LIST', 'FIGURES', 'ZEROS',
+                                                                                             'CODE')}
     whole = all(not p['bound']['stopped'] for p in parts.values())
-    W.append('### ### **THE (T)(8) SEARCH: PARTS %d (%s), %s ; LIST %d ; ZEROS %d ; SCRIPT %d ; FIGURES %d ; NAME HITS %d.**' % (
+    W.append('### ### **THE (T)(8) SEARCH: PARTS %d (%s), %s ; LIST %d ; ZEROS %d ; SCRIPT %d ; CODE %d ; FIGURES %d ; NAME HITS %d.**' % (
         len(parts), ', '.join(sorted(parts)), 'EACH WALKED WHOLE' if whole else 'ONE OR MORE STOPPED AT THE TIME CAP',
-        found['LIST'], found['ZEROS'], found['SCRIPT'], found['FIGURES'],
+        found['LIST'], found['ZEROS'], found['SCRIPT'], found['CODE'], found['FIGURES'],
         sum(1 for p in parts.values() for h in p['hits'] if 'NAME' in h['kinds'])))
     return NL.join(W) + NL
 
@@ -402,16 +415,19 @@ def controls():
             z.writestr('inner/lfunctions.png', b'\x89PNG binary')
             z.writestr('inner/plain.txt', 'nothing of the study\n')
         put('w/other.7z', b'7z binary')
+        put('w/chat_export.txt', '{"text": "import numpy as np\\nr = np.corrcoef(d, k)  # conductor q from the LMFDB\\n"}\n')
+        put('w/prose.md', 'the correlation with the conductor in the LMFDB data was studied with np.corrcoef in a script\n')
         hits, st = walk(os.path.join(base, 'w'), {real(os.path.join(base, 'w', 'relaylike')): 'the relay'}, 60)
         kinds = sorted((os.path.basename(h['place']), '+'.join(h['kinds'])) for h in hits)
         want('the hits by kind: a name alone (a PDF, not read; one beneath a folder named as the system`s, below the root and so walked), '
              'a script (one inside a Lean project beside its build tree, one a member of a zip), a list of labels in each of the two forms, '
              'the figures (one in a folder named build where no lean-toolchain stands beside it, one in a file over the cap read by stream), '
-             'a file of zeros, a member of a zip by its name',
+             'a file of zeros, a member of a zip by its name, code kept inside a text of conversations (and not prose naming a call '
+             'with no mark of code)',
              kinds, sorted([('lmfdb_names.pdf', 'NAME'), ('lmfdb_deep.pdf', 'NAME'), ('study.py', 'SCRIPT'), ('corr.py', 'SCRIPT'),
                             ('labels.txt', 'LIST'), ('urls.txt', 'LIST'), ('notes.md', 'FIGURES'), ('kept.md', 'FIGURES'),
                             ('zeros_list.dat', 'NAME+ZEROS'), ('big.txt', 'FIGURES'), ('study_corr.py', 'SCRIPT'),
-                            ('lfunctions.png', 'NAME')]))
+                            ('lfunctions.png', 'NAME'), ('chat_export.txt', 'CODE')]))
         want('the prunes by rule: version control, the profile`s application data, a Lean build tree and not its project, the relay by what '
              'it is', st['pruned'], {'version control': 1, 'the profile`s application data': 1, 'a Lean build tree': 1, 'the relay': 1})
         want('a text file over the cap read by stream and counted; no file unreadable', (st['over_cap'], st['over_cap_streamed'],
@@ -425,10 +441,10 @@ def controls():
         out = NL.join(render_part('control', P))
         leaked = [s for s in ('t8ctl_', 'lmfdb_names', 'lmfdb_deep', 'study.py', 'corr.py', 'labels.txt', 'urls.txt', 'notes.md', 'kept.md',
                               'zeros_list', base, 'leanproj', 'relaylike', 'aside', 'elsewhere', 'arch.zip', 'study_corr', 'lfunctions',
-                              'inner', 'other.7z', 'big.txt') if s in out]
+                              'inner', 'other.7z', 'big.txt', 'chat_export', 'prose.md') if s in out]
         want('the print carries no name, folder or path of a hit or of the walk', leaked, [])
         want('the print counts each kind', [l for l in out.split(NL) if l.startswith('  HITS')],
-             ['  HITS 12 ; NAME 4 ; SCRIPT 3 ; LIST 2 ; FIGURES 3 ; ZEROS 1'])
+             ['  HITS 13 ; NAME 4 ; SCRIPT 3 ; LIST 2 ; FIGURES 3 ; ZEROS 1 ; CODE 1'])
         want('the print says which hits are members of an archive', sum(1 for l in out.split(NL) if l.endswith('a member of an archive')), 1)
         clock = iter([0.0, 0.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0])
         _h2, st2 = walk(os.path.join(base, 'w'), {}, 1, now=lambda: next(clock, 9.0))
@@ -444,6 +460,13 @@ def controls():
         one = ('correlation ' + 'x' * (CAP_BYTES + 5) + ' 0.42 and 0.34').encode()
         want('a line longer than the cap read in segments, a figure beyond the first segment found', classify('one.txt', '.txt', one)[0],
              ['FIGURES'])
+        code = b'import numpy as np\nr = np.corrcoef(a, b)  # LMFDB\n'
+        want('code: in a text it is CODE, in a program SCRIPT and not CODE, without a mark of code or a call nothing, and the call '
+             'beyond the stream`s first chunk found',
+             [classify('e.txt', '.txt', code)[0], classify('e.py', '.py', code)[0],
+              classify('f.md', '.md', b'r = corrcoef(a, b) over the LMFDB')[0], classify('g.md', '.md', b'import numpy  # LMFDB')[0],
+              classify('h.txt', '.txt', b'import numpy  # LMFDB\n' + b'x\n' * (STREAM_CHUNK // 2 + 10) + b'np.corrcoef(a, b)\n')[0]],
+             [['CODE'], ['SCRIPT'], [], [], ['CODE']])
     finally:
         if os.path.basename(base).startswith('t8ctl_') and os.path.dirname(os.path.realpath(base)) == os.path.realpath(tempfile.gettempdir()):
             shutil.rmtree(base)
