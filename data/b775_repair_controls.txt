@@ -1,0 +1,18 @@
+b775 -- tools/standing/v1402.py, THE PLANTED CONTROLS OF (R385)(1)(g) AT v1.40.3 (2026-12-02T10:49:21Z)
+
+## (g1) THE PRE-LOCK DRY READS THE RULING`S MOVES (tools/standing/prevdry.py moved_prev and gate, read by prelock.py)
+  a row moving prev for an act that deposits nothing   gate CLEAR ; parts set aside 2 ; the verdict line '### THE PREV-MODE DRY : CLEAR BY THE MOVE (parts 2 set aside ; not cle' ; AS WANTED
+  no amendments bank                                   gate NOT CLEAR ; parts set aside 0 ; the verdict line "### THE PREV-MODE DRY : NOT CLEAR (parts 2 ; not clear ['standing-a', " ; AS WANTED
+  a row moving prev for an act that deposits           gate NOT CLEAR ; parts set aside 0 ; the verdict line "### THE PREV-MODE DRY : NOT CLEAR (parts 2 ; not clear ['standing-a', " ; AS WANTED
+  b774`s own bank (data/b774_amendments.json)          moved_prev reads row 1 ; AS WANTED
+
+## (g2) THE CLOSING`S FIGURE COUNTS A WITHHELD ARM APART (tools/standing/fold/closing.tpl claim_figure; the before-text at 0ecb54798, the parent of the repair`s commit; the after-text the working file)
+  b774`s combined bank (data/b774_checks.txt):
+    before  107 OF 116 RUN ; FAILING 9 ['G-ACT-CURRENT', 'G-ACTROOT-VERIFY', 'G-AXIOM-CLAIM', 'G-LISTINGS-BEFORE-CLAUSES', 'G-NO-SORRY-MAIN', 'G-PUSHOUT-COMMITTED
+    working 106 OF 116 RUN ; FAILING 9 ['G-ACT-CURRENT', 'G-ACTROOT-VERIFY', 'G-AXIOM-CLAIM', 'G-LISTINGS-BEFORE-CLAUSES', 'G-NO-SORRY-MAIN', 'G-PUSHOUT-COMMITTED
+    the withheld arm counted passing before the repair, apart in the working figure: AS WANTED
+  b756`s combined bank (v1355`s case)        equal but for "WITHHELD 0 []": True ; 110 OF 116 RUN ; FAILING 5 ['G-AXIOM-CLAIM', 'G-COUNT-ROUTE-PRICED', 'G-DELETES-ONE-BRANCH
+  a planted bank, no row withheld            equal but for "WITHHELD 0 []": True ; 1 OF 3 RUN ; FAILING 1 ['G-B'] ; VACUOUS 1 ['G-C'] ; WITHHELD 0 [] ; THE CLAIM ARMS PASSIN
+  a planted bank, the third row withheld     1 OF 3 RUN ; FAILING 1 ['G-B'] ; VACUOUS 0 [] ; WITHHELD 1 ['G-C'] ; THE CLAIM ARMS PASSIN ; AS WANTED
+
+### ### **(R385)(1)(g): THE PRE-LOCK DRY`S MOVES AS WANTED ; THE CLOSING`S FIGURE AS WANTED ; BOTH AS WANTED**

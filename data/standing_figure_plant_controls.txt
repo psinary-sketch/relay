@@ -1,0 +1,29 @@
+standing/figplant.py v1.40.2 -- THE PLANTED CONTROL OF THE FOUR STANDING FIGURE ARMS` PLANT ((R385)(1)(e), the author`s word at b774`s seal) (2026-12-02T10:46:45Z)
+
+## (a) THE TEMPLATE READ (tools/standing/fold/checks.tpl, the working file)
+  G-CORRESPONDENCE-CURRENCY    found True ; its plant _raise_fig on its key True ; its predicate as named True
+  G-README-CURRENCY            found True ; its plant _raise_fig on its key True ; its predicate as named True
+  G-PARTNER-COPIES             found True ; its plant _raise_fig on its key True ; its predicate as named True
+  G-SISTER-PINS                found True ; its plant _raise_fig on its key True ; its predicate as named True
+  _raise_fig bound to standing/figplant.py raise_fig after b703`s binding: True
+
+## (b) EACH ARM`S COPY: unplanted ; with b703`s plant (the figure + 1) ; with this plant (the previous act`s figure + 1)
+  ### b774`s figures against b773`s (the state of b774`s suite)
+    G-CORRESPONDENCE-CURRENCY    figure 0 against 1 ; unplanted PASS ; b703`s copy (1) PASS ; this copy (2) FAIL AS WANTED
+    G-README-CURRENCY            figure 1 against 1 ; unplanted PASS ; b703`s copy (2) FAIL ; this copy (2) FAIL AS WANTED
+    G-PARTNER-COPIES             figure 0 against 0 ; unplanted PASS ; b703`s copy (1) FAIL ; this copy (1) FAIL AS WANTED
+    G-SISTER-PINS                figure 1 against 0 ; unplanted FAIL ; b703`s copy (2) FAIL ; this copy (1) FAIL AS WANTED
+  ### a planted fallen figure, 1 against 3
+    G-CORRESPONDENCE-CURRENCY    figure 1 against 3 ; unplanted PASS ; b703`s copy (2) PASS ; this copy (4) FAIL AS WANTED
+    G-README-CURRENCY            figure 1 against 3 ; unplanted PASS ; b703`s copy (2) PASS ; this copy (4) FAIL AS WANTED
+    G-PARTNER-COPIES             figure 1 against 3 ; unplanted PASS ; b703`s copy (2) PASS ; this copy (4) FAIL AS WANTED
+    G-SISTER-PINS                figure 0 against 3 ; unplanted PASS ; b703`s copy (1) FAIL ; this copy (4) FAIL AS WANTED
+  ### a planted equal figure, 1 against 1
+    G-CORRESPONDENCE-CURRENCY    figure 1 against 1 ; unplanted PASS ; b703`s copy (2) FAIL ; this copy (2) FAIL AS WANTED
+    G-README-CURRENCY            figure 1 against 1 ; unplanted PASS ; b703`s copy (2) FAIL ; this copy (2) FAIL AS WANTED
+    G-PARTNER-COPIES             figure 1 against 1 ; unplanted PASS ; b703`s copy (2) FAIL ; this copy (2) FAIL AS WANTED
+    G-SISTER-PINS                figure 0 against 1 ; unplanted PASS ; b703`s copy (1) FAIL ; this copy (2) FAIL AS WANTED
+
+  b703`s copy passing where the figure had fallen (the defect reproduced, b774`s withheld arm): 4 ['G-CORRESPONDENCE-CURRENCY (b774`s figures against b773`s)', 'G-CORRESPONDENCE-CURRENCY (a planted fallen figure, 1 against 3)', 'G-README-CURRENCY (a planted fallen figure, 1 against 3)', 'G-PARTNER-COPIES (a planted fallen figure, 1 against 3)']
+
+### ### **THE FIGURE ARMS` PLANT: THE TEMPLATE READ AS WANTED ; THIS PLANT`S COPIES FAILING 12 OF 12 ; AS WANTED**
