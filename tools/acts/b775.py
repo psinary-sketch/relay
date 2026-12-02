@@ -1140,23 +1140,34 @@ ENTRY_NEEDLES_B770 = ('**b774 at its weight and the corrigendum**', '**The price
                  '**The report of (10)**', '**Read in mutual light**', '**Carried to:**', '**Next.**')   # ### b770's headings as carried, read by nothing
 #⟪END⟫
 #⟪SECTION checks 31⟫
-    """(R385) N4, N5 (the name the frozen run list carries): PLACE-papers written before the record by the act's ledger lines alone, one
-    commit, the worklist's PP_CHAIN ledgerspp d77d1bf3 (tools/b775_ledgers.py, step 41); no group of the rulings tool, LEDGER_GROUPS none;
-    its files exactly those PP_WRITES names for it, OPEN_TRAILS.md alone, FINDINGS.md by none before the record (the entry and the
-    corrigendum owed with it, data/b775_corrigendum.json `findings`); the act's base PRE_PP e4cdccab, b774's record at its remote
-    (data/b775_readfirst.txt), the base an ancestor of the commit and the commit of HEAD; the changed files since the base within
-    PP_WRITTEN (FINDINGS.md and OPEN_TRAILS.md); the earlier acts' registrations at HEAD their blobs. (b775, Component 4, the Edit tool,
-    2026-12-01, after the act part's probe at 20:16:54Z failed the arm on b774's eight groups and its base c1ac0b9f carried under b775's
-    name; b774's form stands in git at tools/acts/b774.py.)"""
+    """(R385) N3, N5 (the name the frozen run list carries, G-REGISTRATIONS-FIRST): PLACE-papers written before the record by the act's
+    twenty commits of PP_CHAIN alone -- the corrigendum's lines of (1)(i) and (j) (c1pp 81445149, tools/b775_ledgers.py, step 11), the
+    eighteen editions each with its ledger lines (p1pp to p18pp, tools/b775_write.py and tools/b775_lines.py) and the literature bank's
+    marks (markspp 4e397230, tools/b775_litbank.py); no group of the rulings tool, LEDGER_GROUPS none; each commit's files exactly those
+    PP_WRITES names for it, FINDINGS.md by c1pp alone before the record (the entry owed with it); the act's base PRE_PP b8a61c56, b774's
+    record at its remote (data/b775_readfirst.txt), the base an ancestor of the first commit, each commit of the next and the last of
+    HEAD; the changed files since the base within PP_WRITTEN; the earlier acts' registrations at HEAD their blobs. (b775, Component 4,
+    the Edit tool, 2026-12-02, where b774's one ledger commit d77d1bf3 and its base e4cdccab stood under b775's name; b774's form stands
+    in git at tools/acts/b774.py.)"""
+    # ### b775, Component 4 (the Edit tool, 2026-12-02, data/b775_events.txt (143)): (R385) N3, N5 over this act's twenty papers commits --
+    # ### the corrigendum's lines of (1)(i) and (j) (c1pp: FINDINGS.md and OPEN_TRAILS.md), each edition with its ledger lines (p1pp to
+    # ### p18pp) and the literature bank's marks (markspp, three of PP_NEW modified); each commit's files exactly those PP_WRITES names for
+    # ### it; FINDINGS.md by c1pp alone before the record; each of PP_NEW added once, by its own edition's commit; the base b8a61c56; the
+    # ### changed files since the base within PP_WRITTEN (PP_EDITED, PP_NAMED and PP_NEW). b774's lines (one ledger commit d77d1bf3, OPEN_TRAILS
+    # ### alone, its base e4cdccab, under b775's name) stand in git at tools/acts/b774.py
     pf_ = S['pp_files'] or {}
     ch_ = dict((k_, h_[:8]) for k_, h_ in K.PP_CHAIN)
     wr_ = {}
     for _k, p_, h_ in K.PP_WRITES:
         wr_.setdefault(h_[:8], set()).add(p_)
+    keys_ = ['c1pp'] + ['p%dpp' % i_ for i_ in range(1, 18)] + ['markspp', 'p18pp']
     fok_ = bool(pf_) and sorted(pf_) == sorted(ch_) and all(set(pf_[k_] or []) == wr_.get(ch_[k_], set()) for k_ in ch_) \
-        and sorted(wr_) == sorted(ch_.values()) and not any('FINDINGS.md' in v_ for v_ in wr_.values()) and wr_ == {'d77d1bf3': {'OPEN_TRAILS.md'}}
-    return [k_ for k_, _h in K.PP_CHAIN] == ['ledgerspp'] and LEDGER_GROUPS == () and fok_ \
-        and K.PRE_PP.startswith('e4cdccab') \
+        and sorted(wr_) == sorted(ch_.values()) and [h_ for h_, v_ in wr_.items() if 'FINDINGS.md' in v_] == [ch_.get('c1pp')]
+    new_ = [p_ for k_, p_, _h in K.PP_WRITES if p_ in K.PP_NEW and k_ != 'markspp']
+    nok_ = len(K.PP_NEW) == 18 and sorted(new_) == sorted(K.PP_NEW) and 0 < len(wr_.get(ch_.get('markspp'), set())) \
+        and wr_.get(ch_.get('markspp'), set()) <= set(K.PP_NEW)
+    return [k_ for k_, _h in K.PP_CHAIN] == keys_ and LEDGER_GROUPS == () and fok_ and nok_ \
+        and K.PRE_PP.startswith('b8a61c56') \
         and set(S['pp_head_files']) <= set(K.PP_WRITTEN) \
         and bool(S['ancpp']) and all(v is True for v in S['ancpp'].values()) \
         and bool(S['reg_blobs']) and all(a is not None and a == b for a, b in S['reg_blobs'].values())
@@ -1464,7 +1475,7 @@ def research_reproduces_ok(S):
 #⟪END⟫
 #⟪SECTION checks 52⟫
     # ### the act arms' names frozen with the run list; each description, predicate and plant over b775's objects
-    ('G-REGISTRATIONS-FIRST', '(R385) N4, N5: the papers written before the record by the act`s ledger lines alone -- the worklist`s chain ledgerspp d77d1bf3, by tools/b775_ledgers.py, no group of the rulings tool; its files those PP_WRITES names for it, OPEN_TRAILS.md alone, FINDINGS in none before the record (the entry and the corrigendum owed with it); the act`s base e4cdccab, b774`s record at its remote, the base an ancestor of the commit and the commit of HEAD; the changed files since the base within PP_WRITTEN, FINDINGS.md and OPEN_TRAILS.md; the earlier registrations their blobs',
+    ('G-REGISTRATIONS-FIRST', '(R385) N3, N5: the papers written before the record by the act`s twenty commits alone -- the corrigendum`s lines of (1)(i) and (j) (c1pp 81445149, FINDINGS.md and OPEN_TRAILS.md), each of the eighteen editions as a new file with its ledger lines (p1pp to p18pp) and the literature bank`s marks on three of the new files (markspp 4e397230), no group of the rulings tool; each commit`s files those PP_WRITES names for it, FINDINGS.md by c1pp alone before the record (the entry owed with it), each new file added once by its own edition`s commit; the act`s base b8a61c56, b774`s record at its remote, the base an ancestor of the first commit, each of the next and the last of HEAD; the changed files since the base within PP_WRITTEN, the five ledgers, the two named files and the eighteen new files; the earlier registrations their blobs',   # ### b775, Component 4 (the Edit tool, 2026-12-02): checks 31 in this act's form, where b774's one ledger commit stood under b775's name
      lambda S: registrations_first_ok(S), lambda S: _mut(S, 'pp_head_files', lambda d: d.append('phase1.5/method/INSTRUMENTS.md'))),   # ### b775: a file outside the list (b775's PP_WRITTEN holds the two files the ledger lines and the record write, checks 31; the description set at Component 4, the Edit tool, 2026-12-01, where b774's eight groups stood)
     ('G-PREDICTION-FIRST', 'N5, the scan arm: tools/b775_address_scan.py run live over every commit of the act in the relay, PLACE-papers and SIDE-explicit-formula, the working trees` added lines and the untracked banks -- PREVIOUS ADDRESS 0, the author`s name 0, the previous name 0, the ORCID 0, no byline excepted, (R385)`s N5 writing none (the exception read from this act`s ferry at step zero, [K2]), eight controls as wanted; none printed',
      lambda S: prediction_first_ok(S), lambda S: _mut(S, 'addr_live', lambda d: d.update(addr=1))),

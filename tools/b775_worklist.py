@@ -430,8 +430,16 @@ PP_EDITED = ('FINDINGS.md', 'OPEN_TRAILS.md', 'ERRATA.md', 'REGISTRY.md', 'BIBLI
 #   ### SPIRAL_MAP.md, THE_KEYSTONE_CENSUS_v0_8_3.md, the new file of (8) and the eight other documents of (9) (C1-C10 of the text
 #   ### block's BLOCK D), each by its path at PLACE-papers 4ea41948 (git ls-files, 2026-11-17T18:2xZ; the ruling names most by file name alone);
 #   ### v0.1 of the Epstein document is not in the list: (8) orders it unedited, N4 its bytes equal before and after
-PP_WRITTEN = PP_EDITED
-PP_NEW = ()   # ### (R385)(4)(a), N3: each edition a new versioned file beside its source, which is not edited; each named here as it is written, set as made
+PP_NEW = ('day1/ONE_PAGE_PROOF_v3_0.md', 'phase1.5/spectral/THE_EPSTEIN_CONTROL_OBJECT_v1_0.md', 'day1/A_Place_to_Stand_v6_0.md',
+          'day1/Which_Structure_Confines_v3_0_0.md', 'day1/Exhaustive_Enumeration_v3_0.md', 'day1/Spectral_Inertness_v3_0.md',
+          'day1/Seven_Mechanism_Classes_v4_0.md', 'day1/Silence_of_Foundations_v3_0.md', 'day1/Third_Identity_Element_v3_0.md',
+          'phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE_v1_0.md', 'phase1.5/proofs/THE_UNCONDITIONAL_SURROUND_v1_0.md',
+          'phase1.5/proofs/INDEX_ARITY_AT_THE_CRITICAL_LINE_v1_0.md', 'phase1.5/proofs/THE_RESIDUE_OF_RH_v2_0.md',
+          'phase1.5/spectral/BALANCE_AND_POSITIVITY_v1_0_0.md', 'phase1.5/simplicity/SIMPLICITY_OF_RIEMANN_ZEROS_v2_0_0.md',
+          'phase1.5/rcurve/R_CURVE_CRITERION_v1_0_0.md', 'phase1.5/deep-structure/THE_TWO_THREE_SUBSTRATE_AND_THE_TRIVIUM_v1_0.md',
+          'phase1.5/method/INVARIANCE_BARRIERS_v2_0.md')   # ### (R385)(4)(a), N3: each edition a new versioned file beside its source, which is not edited, texts [1] to [18] in their order; set at Component 4 (the Edit tool, 2026-12-02) from git show --name-status of the eighteen edition commits (scratch ppfiles775.py, 21:4xZ: each A once, by its own commit), equal to data/b775_editions.json's new paths
+PP_NAMED = ('internal/CATALOGOS.md', 'phase2/method/THE_FINDINGS_AS_THEY_STAND.md')   # ### (R385)(4)(e), (6): the two files the texts' lines name beyond PP_EDITED, each a dated line beneath a named line (record 25's named5_)
+PP_WRITTEN = PP_EDITED + PP_NAMED + PP_NEW   # ### b775, Component 4 (the Edit tool, 2026-12-02): the papers' paths this act may change from its base -- the ledgers, the two named files and the eighteen new files; b774's PP_WRITTEN = PP_EDITED (two ledgers alone) left the eighteen editions outside checks 28's and checks 31's allowance
 # ### (R364) amendment row 3 (6): THE (W) ENTRIES (R364)(8) GIVES IN WORDS, each with the clause that gives it, read by tools/standing/wlist.py
 # ### (word_rows) into the (W) bank and by tools/standing/cites.py's ferry_paths for a name in no tree. The entries (8) gives "on its item's
 # ### pass and not otherwise" are not rows here: each enters by its item's route ((R364)(3)(xvi), `amend.py pass`) on the pass.
@@ -971,7 +979,31 @@ GENS_WITH_BANK_B764 = (('the repairs` planted controls', 'tools/b770_repair_cont
 # ### order, read by git log --reverse baf3e34e..HEAD (19:25:23Z: 38 commits, the step-rows commits among them, each writing no row of its
 # ### own, the kernels' and the papers' steps apart); read by the act module's arms by time and by ancestry (_chain, _anc_pairs), no arm
 # ### reading a parent; later commits appended as made; b773's stands in git at tools/b773_worklist.py
-CHAIN = ()   # ### b775: the act's relay commits after step zero's banks, in their order, appended as made; b774's stands in git at tools/b774_worklist.py
+# ### b775, Component 4 (the Edit tool, 2026-12-02, data/b775_events.txt (143)): the act's relay commits after step zero's banks (38082c81,
+# ### step 7), every one, in their order, read by git log --reverse 38082c81..HEAD and equal to the step bank's relay rows (scratch
+# ### chainrows775.py, 21:41:59Z: rows 94, git log 94, EQUAL IN ORDER, the times ascending); step 8 keyed sz_set, step 9 keyed handoff (it is
+# ### HANDOFF_COMMIT, the corrigendum's commit, so record 11's tail key stands at its own place in time), the rest by their steps; later
+# ### commits appended as made; b774's stands in git at tools/b774_worklist.py
+CHAIN = (
+    ('sz_set', '5d5882c6'),   # ### step 8
+    ('handoff', '2d2a7f63'),   # ### step 9
+    ('st010', 'a3a6cda5'), ('st012', 'd61dd5d1'), ('st013', '4b2ff813'), ('st014', '1d6c5cd1'), ('st015', '67e0a196'), ('st016', '00822c07'),
+    ('st017', '123891d8'), ('st018', '355576c3'), ('st019', '71caa732'), ('st020', '18eb405b'), ('st021', '2add3c4b'), ('st022', 'fce0fd80'),
+    ('st023', '25c41bfb'), ('st024', '411b1e5b'), ('st025', '549ac0f4'), ('st026', '7a132065'), ('st027', '98f8d2d1'), ('st028', '8a35de49'),
+    ('st029', '4aab6f75'), ('st030', 'a683b6db'), ('st031', 'cebc166b'), ('st032', '7ab7d554'), ('st033', 'd00e6519'), ('st034', '292063e2'),
+    ('st035', '3105dc2b'), ('st036', '898145c9'), ('st037', '9fb42535'), ('st038', '2007b268'), ('st039', 'aa6d698d'), ('st040', '2273c02b'),
+    ('st041', '64de45f7'), ('st042', '86e72e26'), ('st043', 'bf4a7213'), ('st044', 'dd067b50'), ('st045', 'e0035801'), ('st046', 'd607be42'),
+    ('st047', 'c86b7a0a'), ('st048', '568f456d'), ('st049', '7cc32b0d'), ('st050', 'cc3083ca'), ('st051', 'c21bf203'), ('st052', '6430b693'),
+    ('st053', '12ad3320'), ('st054', '3201becc'), ('st055', 'ac39cf6a'), ('st057', 'f989e7bb'), ('st059', 'b5e883b3'), ('st060', '4f156bf6'),
+    ('st061', '8a7d53b7'), ('st063', '25647611'), ('st066', 'a77781dc'), ('st069', '4a71229d'), ('st072', '6a6fdb57'), ('st074', 'c0096ba0'),
+    ('st077', '2ba69895'), ('st080', 'f3e4ffd7'), ('st083', '1998ec76'), ('st085', 'e30bc19b'), ('st086', '92a88778'), ('st087', '12cf836e'),
+    ('st088', '106c6851'), ('st089', '69d515f5'), ('st090', '129f41a1'), ('st091', '74a70932'), ('st092', 'b0f6163d'), ('st093', '802fcc1b'),
+    ('st094', '6dc38991'), ('st096', '065e2121'), ('st098', 'ff416d6e'), ('st099', '6f0a1a65'), ('st100', 'd15b829f'), ('st101', '58bcec7a'),
+    ('st102', '3cc4a89d'), ('st103', 'd54d5580'), ('st104', 'ff936bcc'), ('st105', '75a9d04d'), ('st106', '93c81a34'), ('st107', 'd32bed2b'),
+    ('st108', 'c98ca0ed'), ('st109', 'c774d915'), ('st110', '982274df'), ('st111', 'c59767f6'), ('st112', 'f09feab7'), ('st113', '7d2e936d'),
+    ('st114', 'f200544e'), ('st115', 'c5de1259'), ('st116', 'df27dbf3'), ('st117', '992b91c6'), ('st118', 'fdde8629'), ('st119', '34d30f96'),
+    ('st120', '5a6c2b91'), ('st121', '2232568f'),
+)
 # ### b774, before the lock (the Edit tool, 2026-12-02, data/b774_events.txt (73)): the eleven relay commits after 3f6fa3ec appended by
 # ### git log --reverse 3f6fa3ec..HEAD, each key worded from its subject in the step bank
 # ### b774, Component 4 (the Edit tool, 2026-12-01, after the act part's probe of 23:40:05Z): the five relay commits after 7a1b406b
@@ -1004,7 +1036,10 @@ CHAIN_B759 = ()   # ### b759's sixty-odd keys stand in git at tools/b759_worklis
 # ### that cut it and before its relay banks (steps 25 and 63); the entry and the trail at the close appended as made
 # ### b768: the corrigendum for b767 (FINDINGS, step 6); the lines of (7), [R2] and [A3], and the outcome's text in OPEN_TRAILS, each after
 # ### the tool's commit that cut it and before its relay banks; the entry and the trail at the close appended as made
-PP_CHAIN = (('c1pp', '81445149'),)   # ### b775: the act's PLACE-papers commits in their order, appended as made (step 11, the corrigendum's (1)(i) at FINDINGS :16671 and (1)(j) at OPEN_TRAILS :20143, by tools/b775_ledgers.py c1)
+PP_CHAIN = (('c1pp', '81445149'), ('p1pp', 'c57f4be7'), ('p2pp', '64f1f697'), ('p3pp', '6c95535b'), ('p4pp', 'bc457a50'), ('p5pp', 'fa017d2a'),
+            ('p6pp', 'dfa9ad47'), ('p7pp', 'ddac8e43'), ('p8pp', 'a0ef658d'), ('p9pp', '6c54cbca'), ('p10pp', 'd3fc0d32'), ('p11pp', '49801a6b'),
+            ('p12pp', 'aa4e728d'), ('p13pp', '5a956ec3'), ('p14pp', '62b3f529'), ('p15pp', '4ca9926d'), ('p16pp', 'b1ccf741'), ('p17pp', '47609eee'),
+            ('markspp', '4e397230'), ('p18pp', '80a948c9'))   # ### b775: the act's PLACE-papers commits in their order (steps 11, 56, 58, 62, 64, 65, 67, 68, 70, 71, 73, 75, 76, 78, 79, 81, 82, 84, 95 and 97: the corrigendum's (1)(i) and (j); each edition with its ledger lines; the literature bank's marks on texts [10], [11] and [13]), read by git log --reverse --first-parent PRE_PP..HEAD in the papers' clone and equal to the step bank's papers rows (scratch chainrows775.py, 21:41:59Z: 20 and 20, EQUAL IN ORDER); appended as made
 PP_CHAIN_B770 = (('c1pp', '11fe9707'), ('c2pp', 'f945cbd9'), ('c2ipp', 'c599930d'), ('c2spp', 'a0ac08c9'), ('c3pp', 'c0146cf4'), ('c4pp', '423a6b78'))   # ### b770: the act's PLACE-papers commits in their order, appended as made (step 12, the corrigendum at FINDINGS :16329; step 29, [A5] at OPEN_TRAILS :19595; step 38, [I1] at :19597; step 44, [S5] at :19599; step 55, [Z1] to [L1] at :19603-:19609 under their head at :19601; step 58, [C11] at :19611)
 PP_CHAIN_B769 = (('c1pp', 'b382b95e'), ('c2pp', '5cfb9577'), ('c2pp_map', '9aab5f65'), ('c2pp_ot', 'd4808187'), ('c2pp_arc', '4570c462'), ('c2pp_c2b', '41170e41'), ('c3pp', '5111e451'), ('c4pp', '3deb3dca'))   # ### b769: the act's PLACE-papers commits in their order, appended as made (steps 6, 15, 18, 25, 29, 32, 35 and 42: the corrigendum, the registry's block, the map's merge, [X4] and [M5] in OPEN_TRAILS, the cluster's source record, [B1] and [A4] with [C9], the four entries of ERRATA with [F2]-[F5] and [R3], [V1]), b768's keys
 PP_CHAIN_B768 = (('c1pp', '9c43f4bb'), ('c2pp', 'eea70a2d'), ('c5pp', '45f187d1'))   # ### b768: the act's PLACE-papers commits in their order, appended as made (steps 6, 22 and 66)
@@ -1029,8 +1064,13 @@ _KEYS = tuple(k_ for k_, _h in CHAIN)
 # ### 14:26:31Z, 16:16:28Z, 16:32:23Z and 17:50:14Z, each before its group's relay commit and after its tool's last)
 # ### b774, Component 4 (the Edit tool, 2026-12-01): the papers' one commit placed before the relay commit that follows it in time, its
 # ### tool's second form (db915f28, 19:20:36Z) before it and its relay banks (cce6bc6a, 19:24:00Z) after it (step rows 40 to 42)
-_PP_BEFORE = {}   # ### b775: each PLACE-papers write's key beside the chain key before it, set as made
-TIME_ORDER = ('actcur', 'stepzero') + tuple(x_ for k_ in _KEYS for x_ in ((_PP_BEFORE[k_], k_) if k_ in _PP_BEFORE else (k_,)))
+# ### b775, Component 4 (the Edit tool, 2026-12-02): each relay key beside the papers' keys that stand between it and the relay commit before
+# ### it, in time (scratch chainrows775.py, 21:41:59Z: 14 groups, six of them of two commits, none after the last relay commit), as a tuple;
+# ### b774's form held one papers key to a relay key (_PP_BEFORE[k_] read as one key), which six of this act's groups overrun
+_PP_BEFORE = {'st012': ('c1pp',), 'st057': ('p1pp',), 'st059': ('p2pp',), 'st063': ('p3pp',), 'st066': ('p4pp', 'p5pp'), 'st069': ('p6pp', 'p7pp'),
+              'st072': ('p8pp', 'p9pp'), 'st074': ('p10pp',), 'st077': ('p11pp', 'p12pp'), 'st080': ('p13pp', 'p14pp'), 'st083': ('p15pp', 'p16pp'),
+              'st085': ('p17pp',), 'st096': ('markspp',), 'st098': ('p18pp',)}
+TIME_ORDER = ('actcur', 'stepzero') + tuple(x_ for k_ in _KEYS for x_ in (tuple(_PP_BEFORE.get(k_, ())) + (k_,)))
 # ### b766, Component 5 (the Edit tool, before any run): each key's words, from its commit's subject and files (scratch steps766r.py,
 # ### 18:38:32Z); later keys given words as made. b765's kept below under its own name, read by nothing
 # ### b767, Component 4 (the Edit tool, before any run): each key's words, from its commit's subject and files (scratch steps767r.py,
@@ -1050,7 +1090,127 @@ TIME_ORDER = ('actcur', 'stepzero') + tuple(x_ for k_ in _KEYS for x_ in ((_PP_B
 # ### b774, Component 4 (the Edit tool, 2026-12-01): each key's words from its commit's subject (git log --reverse baf3e34e..HEAD,
 # ### 19:25:23Z), no semicolon, no apostrophe and no backtick in them, the papers' key from its tool's bank; later keys given words as made;
 # ### b773's kept below as CHAIN_WORDS_B773 (the carry having left them under b774's name), read by nothing
-CHAIN_WORDS.update({'sz_set': 'the worklist given STEPZERO_BANKS and STEPZERO_SCAN at the step-zero commit, before Component 1',
+# ### b775, Component 4 (the Edit tool, 2026-12-02): each key's words from its commit's subject (scratch chainsrc775.py, 21:44:00Z, the
+# ### act and phase prefix removed, the ruling's marks given their brackets, cut near 140 characters and each cut read by hand and closed),
+# ### no semicolon, no apostrophe and no backtick in them; later keys given words as made; b774's kept below as CHAIN_WORDS_B774 (the carry
+# ### having left them under b775's name), read by nothing
+CHAIN_WORDS.update({
+    'sz_set': 'the worklist STEPZERO, STEPZERO_BANKS and STEPZERO_SCAN set to 38082c81 and EF_BASE to the explicit-formula main entering the act',
+    'handoff': 'b774 at its weight and the corrigendum by (R385)(1), one line each for (a) to (j), with the handoff page of (1)(f) written once by its tool',
+    'st010': 'the ledger tool for (R385)(1)(i) and (j) committed before any run of it',
+    'c1pp': 'the corrigendum lines of (R385)(1)(i) and (j) at the end of FINDINGS and OPEN_TRAILS by tools/b775_ledgers.py',
+    'st012': 'the ledger banks of (R385)(1)(i) and (j) after the papers commit 81445149, READ 23 AGREE 23 and CONTROLS 18 OF 18',
+    'st013': 'the composer of (R385)(4)(a) committed before any run of it, tools/b775_edition.py composing each of the eighteen texts by its keys',
+    'st014': 'the composer control corrected before it runs again, the synthetic PART keys given their OLD and NEW by name',
+    'st015': 'the eighteen compositions of (R385)(4)(a) at the papers HEAD 81445149',
+    'st016': 'the row tool of (R385)(4)(c) committed before any run of it, tools/b775_rows.py reading each Correspondence row of the eighteen',
+    'st017': 'the row tool ref pattern corrected before it runs again, a tag of one figure read',
+    'st018': 'the row tool widened by the hand read of its first residue before it runs again, a table stated path prefix read',
+    'st019': 'the rows of (R385)(4)(c) read again, 426 rows of the eighteen compositions AT their stated lines',
+    'st020': 'the fields tool of (R385)(4)(b) committed before any run of it',
+    'st021': 'the prints at the tags of (R385)(4)(b), 491 principal names, 345 found, 113 unreached at the three tags, 33 at other kernels read apart',
+    'st022': 'the fields tool second form committed before any run of it, the eleven other kernels prints read from their relay banks and tied',
+    'st023': 'the prints at the tags of (R385)(4)(b) read again with the other kernels, 491 principal names, 370 found',
+    'st024': 'the write tool of (R385)(4)(a), (b) and (d) committed before any run of it',
+    'st025': 'the write tool reading the lakefile globs into each text 7 cell and naming the vacuous terminal arm in its verdict sentence',
+    'st026': 'the write tool moving the cells of a text whose rule says so to the row tool later read, text 2 at v0.47 and v1.9',
+    'st027': 'the second dry of the write tool, READY 17 and text 2 halted by its own guard on its pins rows and opening line',
+    'st028': 'the author word on the fifth question banked verbatim, option 1 with the pins following in the words banked and one closing line',
+    'st029': 'the third dry of the write tool, READY 18 with the pins answer, text 2 read by hand at its cells, pins rows and opening line',
+    'st030': 'the two builders of (S)(4) written to stand alone and committed before any run of either',
+    'st031': 'the two builders corrected by the hand read of their first check before they run again',
+    'st032': 'the sixth question banked on fourteen identifier lines of texts 3 to 9 and the write tool guard reading the needles as the scan reads them',
+    'st033': 'the identifier guard corrected by its fourth dry before it runs again',
+    'st034': 'the paper map reading of a pointer corrected from the hand read of its outward residue before it runs again, short forms marked',
+    'st035': 'the gate tool of (S)(3)(a) to (c) written and committed before any run of it, the order and columns and stems by the scan',
+    'st036': 'the gate tool line (c) reading the programme bibliography for an entry the paper leaves silent, the paper line governing',
+    'st037': 'the gate tool saying the bibliography is silent only where it was read and printing a reading in a translation as that',
+    'st038': 'the gate tool line (c) corrected from the hand read of its residue over the eighteen before it runs again, a rule ending the references',
+    'st039': 'the gate tool line (a) reading each back matter section in the words the papers use and holding only with none absent',
+    'st040': 'the sweep tool of (S)(5) written and committed before any run of it',
+    'st041': 'the sweep tool reading the section beneath from the pointer own clause and a near name at five letters before it runs again',
+    'st042': 'the sweep tool needles narrowed to each claim predicate with a second matcher counting each claim subject before it runs again',
+    'st043': 'the sweep third dry over the book against texts 1 and 2 read by hand, 22 of 2808 sentences over 8 claims',
+    'st044': 'the summary of 14:24:43Z with its chain read and whole reads before the statement, event (68)',
+    'st045': 'the seventh question banked on the rows texts 1, 3, 12 and 15 do not name, the widths erratum words and the form of the (T) errata',
+    'st046': 'the summary of 14:40:23Z with its chain read and whole reads before the statement, event (70)',
+    'st047': 'the lines tool reading the papers two standing untracked files by path and digest before it runs again',
+    'st048': 'the lines tool dries over texts 1 to 9 read by hand, controls 12 of 12 each and 37 named lines agreeing, event (73) and defect (o)',
+    'st049': 'the summary of 14:55:59Z with its chain read and whole reads before the statement, event (74)',
+    'st050': 'the lines tool second form for texts 10 to 18 and part 2 (T)(1) to (7) committed before any run of it',
+    'st051': 'the author words on question 8 and on questions 1 to 4 banked verbatim',
+    'st052': 'the lines tool naming each of text 18 three orders by its latest line in the archive and its own row there and checking both',
+    'st053': 'the corrected lines tool controls 28 of 28 and the dries of texts 10, 17 and 18 as wanted',
+    'st054': 'the author word on questions 6, 7 and 9 banked verbatim, the lines tool taking the word on 7b by its own form with control 6b',
+    'st055': 'the lines tool controls 29 of 29 and text 2 dry with the author sentence of 7b in the widths erratum',
+    'p1pp': 'the edition of Weil Positivity Is Equivalent to the Riemann Hypothesis at v3.0 written beside its source, its composition at the expected digest',
+    'st057': 'text 1 edition written beside its source at v3.0 with its composition equal to the expected digest and its REGISTRY block for d1-8',
+    'p2pp': 'the edition of The Epstein Control Object at Discriminant -23 at v1.0 written beside its source, its composition at the expected digest',
+    'st059': 'text 2 edition written beside its source at v1.0 with its composition equal to the expected digest, its REGISTRY block',
+    'st060': 'the gated repository Leveled Foundations Safe created private, cloned beside the relay',
+    'st061': 'the gated repository pushed to its main by the gated push and read back private at 7775b634 with each blob equal',
+    'p3pp': 'the edition of A Place to Stand at v6.0 written beside its source from the revised text, its composition at the expected digest',
+    'st063': 'the eleventh question on the gate for texts 1 and 2 banked, the sweep of text 1 banked vacuous on (i) to (iii)',
+    'p4pp': 'the edition of Which Structure Confines the Zeros at v3.0.0 written beside its source, its composition at the expected digest',
+    'p5pp': 'the edition of Exhaustive Enumeration as a Mathematical Method at v3.0 written beside its source, its composition at the expected digest',
+    'st066': 'texts 4 and 5 editions written beside their sources at v3.0.0 and v3.0, their compositions at the expected digests, and their relay banks',
+    'p6pp': 'the edition of Spectral Inertness of the Product Formula at v3.0 written beside its source, its composition at the expected digest',
+    'p7pp': 'the edition of The Seven Mechanism Classes at v4.0 written beside its source, its composition at the expected digest',
+    'st069': 'texts 6 and 7 editions written beside their sources at v3.0 and v4.0, their compositions at the expected digests, and their relay banks',
+    'p8pp': 'the edition of The Silence of Foundations at v3.0 written beside its source, its composition at the expected digest',
+    'p9pp': 'the edition of The Third Identity Element of Arithmetic at v3.0 written beside its source, its composition at the expected digest',
+    'st072': 'texts 8 and 9 editions written beside their sources at v3.0 with their compositions equal to the expected digests, text 9 read STAGE',
+    'p10pp': 'the edition of Paths to the Critical Line at v1.0 written beside its source, its composition at the expected digest',
+    'st074': 'text 10 edition written beside its source at v1.0 with its composition equal to the expected digest, its REGISTRY block',
+    'p11pp': 'the edition of The Unconditional Surround of xi at v1.0 written beside its source, its composition at the expected digest',
+    'p12pp': 'the edition of Index Arity at the Critical Line at v1.0 written beside its source, its composition at the expected digest',
+    'st077': 'texts 11 and 12 editions written beside their sources at v1.0, their compositions at the expected digests, and their relay banks',
+    'p13pp': 'the edition of The Residue of the Riemann Hypothesis at v2.0 written beside its source, its composition at the expected digest',
+    'p14pp': 'the edition of Balance and Positivity at v1.0.0 written beside its source, its composition at the expected digest',
+    'st080': 'texts 13 and 14 editions written beside their sources at v2.0 and v1.0.0, their compositions at the expected digests, and their relay banks',
+    'p15pp': 'the edition of Simplicity of Riemann Zeros at v2.0.0 written beside its source, its composition at the expected digest',
+    'p16pp': 'the edition of The Level Curves of the Real Part of xi at v1.0.0 written beside its source, its composition at the expected digest',
+    'st083': 'texts 15 and 16 editions written beside their sources at v2.0.0 and v1.0.0, their compositions at the expected digests, and their relay banks',
+    'p17pp': 'the edition of The Pair 2 and 3 and the Seven Quadratic Fields of Conductor Dividing 24 at v1.0 written beside its source',
+    'st085': 'text 17 edition written beside its source at v1.0 with its composition equal to the expected digest and its ledger lines at the papers',
+    'st086': 'the literature bank of (4)(f) found owed to the three written editions of texts 10, 11 and 13 whose texts order it before composing',
+    'st087': 'the twelfth question on the literature bank for the editions of texts 10, 11 and 13 composed and banked by the composer, event (110)',
+    'st088': 'the author word on the twelfth question appended verbatim, bank then marks, and the restatement after the summary of 16:53Z, event (111)',
+    'st089': 'the search for pinned reads for the literature bank, two forms stopped past their limit and no process left',
+    'st090': 'the literature bank tool of (4)(f) written with its planted controls and committed before any run of it',
+    'st091': 'the literature bank first dry read by hand with two readings wrong and the restatement after the summary of 17:37:22Z',
+    'st092': 'the literature bank tool second form with the marks route and its controls committed before any run of it',
+    'st093': 'the literature bank second dry read by hand and a path carrying a program name printed by its folder alone',
+    'st094': 'the literature bank of (4)(f) written for texts 10, 11 and 13, 51 references, 39 printed NOT READ, pins verified 6 of 6',
+    'markspp': 'the literature bank marks on the editions of texts 10, 11 and 13, 39 references and 12 statements rows marked not read at their sources',
+    'st096': 'the marks of the literature bank written and their digests banked beside the first',
+    'p18pp': 'the edition of Invariance Barriers in Analytic Number Theory at v2.0 written beside its source, its composition at the expected digest',
+    'st098': 'text 18 edition written beside its source at v2.0 with its composition equal to the expected digest, eighteen of eighteen written',
+    'st099': 'the (T)(8) search tool written and committed before any run of it, and the restatement after the summary of 17:58Z',
+    'st100': 'the (T)(8) search tool corrected to walk a Lean project and prune its build tree alone, committed before it runs again, and defect (t)',
+    'st101': 'the (T)(8) search tool third form reading a file over the cap by stream and the text members of a zip, committed before any run of it',
+    'st102': 'the (T)(8) search tool fourth form classing code kept inside a text not a program, committed before any run of it',
+    'st103': 'the gate (a) to (c) banked for texts 3 to 18, (a) and (b) holding over 320 rows, and their sweeps banked against the gated repository',
+    'st104': 'the (T)(8) search fourth form over drive D banked with its code hits read by hand and none a list or zeros of the study',
+    'st105': 'the (T)(8) found bank written with the script in fourteen copies and no list or zeros of the study, the second branch read for the author',
+    'st106': 'the author word on question 13 appended with texts 3 to 18 held as texts 1 and 2',
+    'st107': 'the restatement after the summary of 19:34Z and the act module read for its carried sections',
+    'st108': 'the restatement after the summary of 19:41Z with defect (w), the corrigendum foot in its reader form and the address scan bank',
+    'st109': 'the restatement after the summary of 19:47Z with the record port reads begun',
+    'st110': 'the restatement after the summary of 19:57Z and the ceiling read before the lock written within the ceiling at 22.07 h',
+    'st111': 'the restatement after the summary of 20:05Z with record 4 price and ceiling feet edited in its own form',
+    'st112': 'the restatement after the summary of 20:17Z with the finding composer rewritten for the objects of this act',
+    'st113': 'the restatement after the summary of 20:28Z with the runner, checks 26 and 40, closing 8 and N1 ported in the no-dispatch form',
+    'st114': 'the restatement after the summary of 20:38Z with N2 and N3 ported to the wording of (R385)',
+    'st115': 'the restatement after the summary of 20:49Z with N4, N5 and the kernel refs ported and defect (x) entered',
+    'st116': 'the restatement after the summary of 20:59Z with the regspec port compiled clean',
+    'st117': 'the restatement after the summary of 21:09Z with defect (y) entered',
+    'st118': 'the restatement after the summary of 21:20Z with closings 7 to 13 ported',
+    'st119': 'the record port of the act file and worklist compiled clean',
+    'st120': 'the roster and reproduction banked and text 2 sweep banked with record 4 reading eighteen',
+    'st121': 'event (142) with the summary of 21:38:12Z and INTEG_NAMES set to the eight names the entry title carries',
+})
+CHAIN_WORDS_B774 = ({'sz_set': 'the worklist given STEPZERO_BANKS and STEPZERO_SCAN at the step-zero commit, before Component 1',
                     'corr': 'b774 at its weight and the corrigendum by (R385)(1), one line each for (a) to (n), b774 rows (161) to (176) and its defects z, a prime and b prime carried whole, the corrigenda row (94) and events rows (23) and (24)',
                     'route_ctl': 'the planted control of the kernel route committed before its first run, events row (25) and defect (g)',
                     'rec_foot': 'the record section reading the price table foot in the form of this act, committed before the standing dry ran it',
@@ -1754,7 +1914,32 @@ HANDOFF_COMMIT_B760 = '8d99ac80'   # ### (R370)(5): b760's, built and written by
 # ### b762, Component 6: PLACE-papers' writes before the record, each (item, the file, the PLACE-papers commit), read by the act module's N3
 # ### arms against the banks' sha256 (data/b762_page.json's page and REGISTRY digests; data/b762_ledgers.json's file)
 # ### b763, Component 6: (1)'s corrigendum with [I1]; the ledgers of (9) appended when written
-PP_WRITES = ()   # ### b775 (R385)(4), (6), N3: each write of this act in PLACE-papers, an edition as a new file or a line in the files of PP_EDITED, no source file of a paper edited, (key, file, commit), appended as made
+PP_WRITES = (('c1pp', 'FINDINGS.md', '81445149'), ('c1pp', 'OPEN_TRAILS.md', '81445149'),
+             ('p1pp', 'REGISTRY.md', 'c57f4be7'), ('p1pp', 'day1/ONE_PAGE_PROOF_v3_0.md', 'c57f4be7'),
+             ('p2pp', 'ERRATA.md', '64f1f697'), ('p2pp', 'REGISTRY.md', '64f1f697'), ('p2pp', 'phase1.5/spectral/THE_EPSTEIN_CONTROL_OBJECT_v1_0.md', '64f1f697'),
+             ('p2pp', 'phase2/method/THE_FINDINGS_AS_THEY_STAND.md', '64f1f697'),
+             ('p3pp', 'ERRATA.md', '6c95535b'), ('p3pp', 'OPEN_TRAILS.md', '6c95535b'), ('p3pp', 'REGISTRY.md', '6c95535b'), ('p3pp', 'day1/A_Place_to_Stand_v6_0.md', '6c95535b'),
+             ('p4pp', 'REGISTRY.md', 'bc457a50'), ('p4pp', 'day1/Which_Structure_Confines_v3_0_0.md', 'bc457a50'),
+             ('p5pp', 'REGISTRY.md', 'fa017d2a'), ('p5pp', 'day1/Exhaustive_Enumeration_v3_0.md', 'fa017d2a'),
+             ('p6pp', 'REGISTRY.md', 'dfa9ad47'), ('p6pp', 'day1/Spectral_Inertness_v3_0.md', 'dfa9ad47'),
+             ('p7pp', 'REGISTRY.md', 'ddac8e43'), ('p7pp', 'day1/Seven_Mechanism_Classes_v4_0.md', 'ddac8e43'),
+             ('p8pp', 'REGISTRY.md', 'a0ef658d'), ('p8pp', 'day1/Silence_of_Foundations_v3_0.md', 'a0ef658d'),
+             ('p9pp', 'REGISTRY.md', '6c54cbca'), ('p9pp', 'day1/Third_Identity_Element_v3_0.md', '6c54cbca'),
+             ('p10pp', 'ERRATA.md', 'd3fc0d32'), ('p10pp', 'OPEN_TRAILS.md', 'd3fc0d32'), ('p10pp', 'REGISTRY.md', 'd3fc0d32'), ('p10pp', 'internal/CATALOGOS.md', 'd3fc0d32'),
+             ('p10pp', 'phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE_v1_0.md', 'd3fc0d32'),
+             ('p11pp', 'REGISTRY.md', '49801a6b'), ('p11pp', 'phase1.5/proofs/THE_UNCONDITIONAL_SURROUND_v1_0.md', '49801a6b'),
+             ('p12pp', 'REGISTRY.md', 'aa4e728d'), ('p12pp', 'phase1.5/proofs/INDEX_ARITY_AT_THE_CRITICAL_LINE_v1_0.md', 'aa4e728d'),
+             ('p13pp', 'OPEN_TRAILS.md', '5a956ec3'), ('p13pp', 'REGISTRY.md', '5a956ec3'), ('p13pp', 'phase1.5/proofs/THE_RESIDUE_OF_RH_v2_0.md', '5a956ec3'),
+             ('p14pp', 'ERRATA.md', '62b3f529'), ('p14pp', 'OPEN_TRAILS.md', '62b3f529'), ('p14pp', 'REGISTRY.md', '62b3f529'),
+             ('p14pp', 'phase1.5/spectral/BALANCE_AND_POSITIVITY_v1_0_0.md', '62b3f529'),
+             ('p15pp', 'REGISTRY.md', '4ca9926d'), ('p15pp', 'phase1.5/simplicity/SIMPLICITY_OF_RIEMANN_ZEROS_v2_0_0.md', '4ca9926d'),
+             ('p16pp', 'OPEN_TRAILS.md', 'b1ccf741'), ('p16pp', 'REGISTRY.md', 'b1ccf741'), ('p16pp', 'phase1.5/rcurve/R_CURVE_CRITERION_v1_0_0.md', 'b1ccf741'),
+             ('p17pp', 'OPEN_TRAILS.md', '47609eee'), ('p17pp', 'REGISTRY.md', '47609eee'),
+             ('p17pp', 'phase1.5/deep-structure/THE_TWO_THREE_SUBSTRATE_AND_THE_TRIVIUM_v1_0.md', '47609eee'),
+             ('markspp', 'phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE_v1_0.md', '4e397230'), ('markspp', 'phase1.5/proofs/THE_RESIDUE_OF_RH_v2_0.md', '4e397230'),
+             ('markspp', 'phase1.5/proofs/THE_UNCONDITIONAL_SURROUND_v1_0.md', '4e397230'),
+             ('p18pp', 'ERRATA.md', '80a948c9'), ('p18pp', 'OPEN_TRAILS.md', '80a948c9'), ('p18pp', 'REGISTRY.md', '80a948c9'),
+             ('p18pp', 'phase1.5/method/INVARIANCE_BARRIERS_v2_0.md', '80a948c9'))   # ### b775 (R385)(4), (6), N3: each write of this act in PLACE-papers, (key, file, commit), the key PP_CHAIN's: the corrigendum's lines, each edition as a new file with its ledger lines, and the literature bank's marks on three of the new files; 55 rows from git show --name-status of the twenty commits (scratch ppfiles775.py, 21:4xZ), no source file of a paper among them; appended as made
 PP_WRITES_B770 = (('corr', 'FINDINGS.md', '11fe9707'), ('trails_c2', 'OPEN_TRAILS.md', 'f945cbd9'), ('trails_c2i', 'OPEN_TRAILS.md', 'c599930d'),
              ('trails_c2s', 'OPEN_TRAILS.md', 'a0ac08c9'), ('trails_c3', 'OPEN_TRAILS.md', 'c0146cf4'), ('trails_c4', 'OPEN_TRAILS.md', '423a6b78'))   # ### b770 (R380)(9): each write of this act in the papers` repository, OPEN_TRAILS and FINDINGS and no other file, (key, file, commit), from the step rows (steps 12, 29, 38, 44, 55 and 58), appended as made
 PP_WRITES_B769 = (('corr', 'FINDINGS.md', 'b382b95e'), ('registry_block', 'REGISTRY.md', '5cfb9577'), ('map_merge', 'SPIRAL_MAP.md', '9aab5f65'),
