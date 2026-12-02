@@ -882,20 +882,21 @@ CLOSING_SECTIONS = ('CORRIGENDUM ((R385)(1)-(2))',   # ### the template's headin
  'NAME AND ADDRESS ((R385)(11))', 'TOUCH READ (standing clauses v9)')   # ### b775, Component 4 (the Edit tool, 2026-12-02, where b774's headings stood under b775's name): closing 7's headings as written over b775's banks, in its order   # ### b774, Component 4 (the Edit tool, 2026-12-01, where b773's headings stood under b774's name): closing 7's headings as written over b774's banks, in its order   # ### b773, Component 4 (the Edit tool, 2026-11-30, where b772's headings stood under b773's name): closing 7's headings as written over b773's banks (this module's closing 7, written at 18:4xZ), in its order, each without the "THE " the arms prefix; b772's five slices and replay of b771's close -- none this act's
 #⟪END⟫
 #⟪SECTION checks 12⟫
-    """b775, Component 4 (the Edit tool, 2026-12-01, the act part's probe at 20:16:54Z failing the arm on b774's figures, times and lines
-    carried under b775's names; the bank's feet read by scratch grep774.py, data/b775_citation_check.txt :107-:109, and the step-zero bank
-    read whole after the summary of 20:13:22Z): the citation check's bank: every cite checked, OK and misses summing (66 = 66 + 0), no
-    miss; the ferry's paths 25, OK 24, NONE 0, the act's own one; the check CLEAN (halts 0: Lean paths and nouns 0, comparatives 0) after
-    LEAN_TREES was given the two branch pins (defect (c)), banked at 14:27:56Z, the read-first bank written at 14:24:33Z, as the step-zero
-    bank enters them (data/b775_stepzero.txt :15, :16); the bank written before the step-zero banks' commit (baf3e34e) and that commit
-    before Component 1's (bd296e1b)."""
+    """b775, Component 4 (the Edit tool, 2026-12-02, the act part's probe at 21:56:28Z failing the arm on b774's figures, times and lines
+    carried under b775's names (66 cites, 25 paths, 14:27:56Z, baf3e34e, bd296e1b); the bank's feet read by the Grep tool,
+    data/b775_citation_check.txt :111-:113, and the step-zero bank read whole after the summary of 21:52:34Z): the citation check's bank:
+    every cite checked, OK and misses summing (65 = 65 + 0), no miss; the ferry's paths 30, OK 29, NONE 0, the act's own one; the check
+    CLEAN (halts 0: Lean paths and nouns 0, comparatives 0) after two of the seat's rows were repaired and committed at relay 9b911ecf
+    before its second run (defect (e)), banked at 11:14:28Z, the read-first bank written at 11:11:46Z, as the step-zero bank enters them
+    (data/b775_stepzero.txt :14, :15); the bank written before the step-zero banks' commit (38082c81) and that commit before Component 1's
+    (2d2a7f63)."""
 #⟪END⟫
 #⟪SECTION checks 13⟫
-        and int(m.group(3)) == len(S['cit_misses']) == 0 and int(m.group(1)) == 66 \
-        and '### ### **THE FERRY`S PATHS 25 ; OK 24 ; NONE 0.**' in c \
+        and int(m.group(3)) == len(S['cit_misses']) == 0 and int(m.group(1)) == 65 \
+        and '### ### **THE FERRY`S PATHS 30 ; OK 29 ; NONE 0.**' in c \
         and '### ### **THE CHECK CLEAN** (halts 0: Lean paths and nouns 0, comparatives 0)' in c \
-        and "banked: CITES 66, OK 66 ; THE FERRY'S PATHS 25, OK 24, THE ACT'S OWN 1 ; THE LEAN ROWS 16, DIFFERING 0 ; THE CHECK CLEAN (14:27:56Z) (events (15); defect (c))" in (S['stepz'] or '') \
-        and 'THE READ-FIRST BANK (14:24:33Z; data/b775_readfirst.txt from data/b775_readfirst_rows.json, written 14:24:25Z) (events (14))' in (S['stepz'] or '') \
+        and "banked: CITES CHECKED 65, OK 65 ; THE FERRY'S PATHS 30, OK 29, OWN 1 ; THE CHECK CLEAN (events (12); defect (e))" in (S['stepz'] or '') \
+        and 'THE READ-FIRST BANK (11:11:46Z; data/b775_readfirst.txt from data/b775_readfirst_rows.json, written 11:11:43Z) (events (12))' in (S['stepz'] or '') \
 #⟪END⟫
 # ### b754, defect (a'): the bank's foot read, not its first match -- the seat's row :34 quotes b753's foot "CITES CHECKED 91 ; OK 90 ; MISSES 1"
 # ### b754, defect (a'), its fifth to seventh readers (found sweeping the templates after the closing's dry run): the record tool's two entry
@@ -956,13 +957,19 @@ CLOSING_SECTIONS = ('CORRIGENDUM ((R385)(1)-(2))',   # ### the template's headin
 # ### b774, Component 4 (the Edit tool, 2026-12-01, where b773's needles stood under b774's names): set to record 31's b774 title, read
 # ### in the entry's dry on the committed act file (scratch record_findings_dry.txt, 20:30:27Z, its line 3), each needle a fixed part of it
 # ### (the ferry's ACT line, data/b774_ferry.txt :68), the figures the banks give left out
-TITLE_NEEDLES = ('## The Lean act of the middle cut, under (R385): b774 at its weight and the corrigendum, ',
-                 ' items of its banks read (b775_corrigendum); b770’s thirteen statements brought to the main of SIDE-explicit-formula and '
-                 'rows 1, 4, 2, 3 and 5 and the ceiling witness compiled, ', ' statements and definitions, ', ' as drafted and ',
-                 ' with a change, each read at its text before its axioms (b775_middle_cut); the axioms printed at two kernels’ mains, ',
-                 ' names at SIDE-kernel and ', ' at SIDE-lv-conservation (b775_axiom_prints); each of fifteen files building at the toolchain '
-                 'of v0.14.0 (b775_lv_tag); the library read, ', ' (b775_library); the tags v0.47 of SIDE-explicit-formula, v1.9 of SIDE-kernel, '
-                 'v0.15.0 of SIDE-lv-conservation; ', ' open (b775_orders); ', ' dispatches')
+# ### b775, Component 4 (the Edit tool, 2026-12-02, after the act part's probe at 21:56:28Z, where b774's needles of the middle cut stood
+# ### under b775's names): set to record 31's b775 title, read in the entry's dry on the committed act file (scratch
+# ### record_findings_dry.txt, 21:35Z, on 5a6c2b91, its line 3), each needle a fixed part of it (the ferry's ACT line, data/b775_ferry.txt
+# ### :48), the figures the banks give left out (the corrigendum's items, the editions written and their count, the errata, the orders, the
+# ### rows, the references not read, the roster's open count and the dispatches). b774's needles stand in git at tools/acts/b774.py
+TITLE_NEEDLES = ('## The act of the papers’ texts, under (R385): b774 at its weight and the corrigendum, ',
+                 ' items of its banks read (b775_corrigendum); ', ' editions of ',
+                 ' written beside their sources, each composition at its text’s expected digest (b775_editions); the lines of other documents '
+                 'for each, ', ' errata and ', ' orders entered (b775_lines); the gated repository of keystones created private, its head read '
+                 'back, no edition entering it at this act by the author’s word (b775_safe); each edition put to the gate’s (a) to (c), ',
+                 ' rows read at their tags (b775_rows); the literature bank, ',
+                 ' references not read at their sources and marked (b775_litbank); (T)(8)’s search at its second branch (b775_t8_found); ',
+                 ' open (b775_orders); ', ' dispatches')
 _TITLE_NEEDLES_B773 = ('## The record’s upkeep, under (R384): b772 at its weight and the corrigendum, ',
                  ' items of its banks read (b774_corrigendum); the author’s rulings of 26 to 29 November and the errata entered in nine groups, '
                  'each committed before the next, ', ' named lines read, ', ' agreeing, ', ' not as named and ',
@@ -1190,18 +1197,20 @@ ENTRY_NEEDLES_B770 = ('**b774 at its weight and the corrigendum**', '**The price
     act_current commit, step zero's banks, then the chain in its order: the corrigendum, each group's tool and the fixes set before its
     run, the papers' commit of the group before its relay side, then Component 4's commits), then the handoff page and the lock gate
     where made, each placed by its time ([K21]); by ancestry within the relay through each commit of _chain; the act's commits under
-    tools/standing/ the two of its repairs and no other, oldest first -- (10)(d) as the author's word amends it at relay ab982967, VERSION
-    v1.40.0, and the kernel route at 108f6dbe, VERSION v1.40.1 -- the worklist's C1_STANDING those two and STANDING_REPAIRS their rows,
-    each its version at its commit; tools/standing/VERSION at the act's base K.STANDING_VERSION_ENTERING, v1.39.21, and at HEAD
-    K.STANDING_VERSION, v1.40.1. (b775, Component 4, the Edit tool, 2026-12-01, after the act part's probe at 20:16:54Z failed the arm on
-    b774's no-standing-commit form carried under b775's name; b774's form stands in git at tools/acts/b774.py.)"""
+    tools/standing/ the two of its repairs and no other, oldest first -- (1)(e) and (g) at relay 0ecb5479, VERSION v1.40.2, and the
+    control's correction at ff7650e6, VERSION v1.40.3 (step zero, each priced at one hour or less) -- the worklist's C1_STANDING those two
+    and STANDING_REPAIRS their rows, each its version at its commit; tools/standing/VERSION at the act's base
+    K.STANDING_VERSION_ENTERING, v1.40.1, and at HEAD K.STANDING_VERSION, v1.40.3. (b775, Component 4, the Edit tool, 2026-12-02, after
+    the act part's probe at 21:56:28Z failed the arm on b774's two commits ab982967 and 108f6dbe at v1.40.0 and v1.40.1 carried under
+    b775's name, scratch srep775.py reading the relay's two standing commits and VERSION at each; b774's form stands in git at
+    tools/acts/b774.py.)"""
     t_ = S['t']
     ks_ = STANDING_ACT.keys_in_time(K.TIME_ORDER, [k_ for k_, _h in S['r366_chain'] if k_ in ('passed', 'handoff', 'lockgate')], t_)   # ### b765, [K21] (v1.38.20): the tail keys by their times
     sc_ = [h_[:8] for h_ in S['st_commits'] or []]
     sv_ = [(_s(blob(ROOT, '%s:tools/standing/VERSION' % h_)) or '').strip() for h_ in S['st_commits'] or []]
-    st_ = sc_ == ['ab982967', '108f6dbe'] and tuple(c_[:8] for c_ in (K.C1_STANDING or ())) == tuple(sc_) \
-        and [(r_[1], r_[2][:8]) for r_ in K.STANDING_REPAIRS] == [('v1.40.0', 'ab982967'), ('v1.40.1', '108f6dbe')] and sv_ == ['v1.40.0', 'v1.40.1'] \
-        and K.STANDING_VERSION_ENTERING == 'v1.39.21' and K.STANDING_VERSION == 'v1.40.1' \
+    st_ = sc_ == ['0ecb5479', 'ff7650e6'] and tuple(c_[:8] for c_ in (K.C1_STANDING or ())) == tuple(sc_) \
+        and [(r_[1], r_[2][:8]) for r_ in K.STANDING_REPAIRS] == [('v1.40.2', '0ecb5479'), ('v1.40.3', 'ff7650e6')] and sv_ == ['v1.40.2', 'v1.40.3'] \
+        and K.STANDING_VERSION_ENTERING == 'v1.40.1' and K.STANDING_VERSION == 'v1.40.3' \
         and (_s(blob(ROOT, '%s:tools/standing/VERSION' % K.PRE_RELAY)) or '').strip() == K.STANDING_VERSION_ENTERING \
         and (_s(blob(ROOT, 'HEAD:tools/standing/VERSION')) or '').strip() == K.STANDING_VERSION
     return all(t_.get(k_) for k_ in ks_) and [t_[k_] for k_ in ks_] == sorted(t_[k_] for k_ in ks_) \
@@ -1462,13 +1471,13 @@ def research_reproduces_ok(S):
      lambda S: research_reproduces_ok(S), lambda S: _mut(S, 'reproducej', lambda d: (d.get('rows') or [{}])[0].update(planted_as_wanted='False'))),
 #⟪END⟫
 #⟪SECTION checks 47⟫
-    ('G-CITATION-CHECKED', 'the citation bank: every cite checked at step zero, 66 = 66 OK + 0 misses; the ferry`s paths 25, OK 24, the act`s own 1; the check CLEAN (halts 0) after LEAN_TREES took the two branch pins, banked at 14:27:56Z, the read-first bank written at 14:24:33Z, as the step-zero bank enters them; the bank before the step-zero banks` commit baf3e34e and that before Component 1`s bd296e1b',   # ### b775, Component 4 (the Edit tool, 2026-12-01, after the act part's probe at 20:16:54Z): b775's figures (data/b775_stepzero.txt :15, :16), where b774's description stood under b775's name
+    ('G-CITATION-CHECKED', 'the citation bank: every cite checked at step zero, 65 = 65 OK + 0 misses; the ferry`s paths 30, OK 29, the act`s own 1; the check CLEAN (halts 0) after two of the seat`s rows were repaired and committed at relay 9b911ecf before its second run, banked at 11:14:28Z, the read-first bank written at 11:11:46Z, as the step-zero bank enters them; the bank before the step-zero banks` commit 38082c81 and that before Component 1`s 2d2a7f63',   # ### b775, Component 4 (the Edit tool, 2026-12-02, after the act part's probe at 21:56:28Z): b775's figures (data/b775_citation_check.txt :111-:113; data/b775_stepzero.txt :14, :15), where b774's description (66 cites, 25 paths, baf3e34e, bd296e1b) stood under b775's name
 #⟪END⟫
 #⟪SECTION checks 48⟫
      lambda S: branches_banked_ok(S), lambda S: put(S, 'first_delete_ts', iso_epoch('2026-12-01T14:20:00Z'))),   # ### b775, Component 4 (the Edit tool, 2026-12-01): a delete's time planted within b775's step zero (13:49:04Z-14:46:53Z), before its citation check (14:27:56Z), where b774's step-zero day stood under b775's name
 #⟪END⟫
 #⟪SECTION checks 49⟫
-    ('G-ENTRY-TITLE-FORM', 'the landed entry`s title by its objects, the ferry`s ACT line (:68) adjusted to what the act did: the Lean act of the middle cut, under (R385); b774 at its weight and the corrigendum, its banks` items by count; b770`s thirteen statements brought to the main of SIDE-explicit-formula and rows 1, 4, 2, 3 and 5 and the ceiling witness compiled, the statements and definitions as drafted and with a change, each read at its text before its axioms; the axioms printed at two kernels` mains, the names at each; each of fifteen files building at the toolchain of v0.14.0; the library read; the tags v0.47, v1.9 and v0.15.0; the roster at the close; the dispatches; each object`s bank in the heading for the line reader',   # ### b775, Component 4 (the Edit tool, 2026-12-01): record 31's b775 title by its parts (checks 15's TITLE_NEEDLES), where b774's description stood under b775's name
+    ('G-ENTRY-TITLE-FORM', 'the landed entry`s title by its objects, the ferry`s ACT line (:48) adjusted to what the act did: the act of the papers` texts, under (R385); b774 at its weight and the corrigendum, its banks` items by count; the editions written beside their sources out of eighteen, each at its text`s expected digest; the lines of other documents, the errata and orders entered; the gated repository created private, its head read back, no edition entering it by the author`s word; each edition put to the gate`s (a) to (c), its rows read at their tags; the literature bank, the references not read and marked; (T)(8)`s search at its second branch; the roster at the close; the dispatches; each object`s bank in the heading for the line reader',   # ### b775, Component 4 (the Edit tool, 2026-12-02, after the act part's probe at 21:56:28Z): record 31's b775 title by its parts (TITLE_NEEDLES, the findings dry's line 3 on 5a6c2b91), where b774's description of the middle cut stood under b775's name
 #⟪END⟫
 #⟪SECTION checks 50⟫
     ('G-CORRIGENDUM-ENTERED', '(R385)(1): b774 at its weight and the corrigendum, banked in Component 1 (C1_CORR bd296e1b): b774`s events 132, its post-seal rows 28 and its defects 25 by count, with the nineteen rows after its append carried whole ((161) to (176), (z), (a`) and (b`)), 204 items, CLAIM 7 CLOSE 197, REPEAT 151; b774 at its weight in six items, closed at 99fb5b2c, its root 74f285c2 chained from e92cf306, its close 14.80 hours; the corrigendum`s fourteen items (a) to (n); no claim of (R385)(1) a bank reads otherwise; the corrigenda bank appended at row (94); the orders` lines of (a), (b) and (k) at this act`s record; the entry at FINDINGS owed with this act`s record, so no entry line before the suite; no weight line',   # ### b775, Component 4 (the Edit tool, 2026-12-01): the corrigendum's figures as its foot and json give them (scratch corrj774.py, 20:29Z; data/b775_events.txt (24)), where b774's for b772 stood under b775's name
@@ -1479,7 +1488,7 @@ def research_reproduces_ok(S):
      lambda S: registrations_first_ok(S), lambda S: _mut(S, 'pp_head_files', lambda d: d.append('phase1.5/method/INSTRUMENTS.md'))),   # ### b775: a file outside the list (b775's PP_WRITTEN holds the two files the ledger lines and the record write, checks 31; the description set at Component 4, the Edit tool, 2026-12-01, where b774's eight groups stood)
     ('G-PREDICTION-FIRST', 'N5, the scan arm: tools/b775_address_scan.py run live over every commit of the act in the relay, PLACE-papers and SIDE-explicit-formula, the working trees` added lines and the untracked banks -- PREVIOUS ADDRESS 0, the author`s name 0, the previous name 0, the ORCID 0, no byline excepted, (R385)`s N5 writing none (the exception read from this act`s ferry at step zero, [K2]), eight controls as wanted; none printed',
      lambda S: prediction_first_ok(S), lambda S: _mut(S, 'addr_live', lambda d: d.update(addr=1))),
-    ('G-COEFFS-LAW', '(R385)(3)-(8), (10)(d), N2, N3: the act`s order by time in the relay -- the act_current commit and step zero`s banks, then the chain: the corrigendum, each tool and the fixes set before its run, the papers` commit of the ledger lines before its relay side, Component 4`s commits; then the handoff page and the lock gate, each placed by its time ([K21]) -- and by ancestry within the relay; the act`s commits under tools/standing/ the two repairs alone, ab982967 at v1.40.0 ((10)(d) as amended) and 108f6dbe at v1.40.1 (the kernel route), C1_STANDING and STANDING_REPAIRS those two; VERSION v1.39.21 at the act`s base and v1.40.1 at HEAD',   # ### b775, Component 4 (the Edit tool, 2026-12-01): the two standing commits (checks 33), where b774's none stood under b775's name
+    ('G-COEFFS-LAW', '(R385)(1)(e), (g), (3)-(8), N2, N3: the act`s order by time in the relay -- the act_current commit and step zero`s banks, then the chain: the corrigendum, each tool and the fixes set before its run, the papers` commits of the corrigendum`s lines, each edition with its lines and the literature bank`s marks each before its relay side, Component 4`s commits; then the handoff page and the lock gate, each placed by its time ([K21]) -- and by ancestry within the relay; the act`s commits under tools/standing/ the two repairs alone, 0ecb5479 at v1.40.2 ((1)(e) and (g)) and ff7650e6 at v1.40.3 (the control corrected), C1_STANDING and STANDING_REPAIRS those two; VERSION v1.40.1 at the act`s base and v1.40.3 at HEAD',   # ### b775, Component 4 (the Edit tool, 2026-12-02, after the act part's probe at 21:56:28Z): the two standing commits of step zero (checks 33, scratch srep775.py), where b774's ab982967 and 108f6dbe at v1.40.0 and v1.40.1 stood under b775's name
      lambda S: coeffs_law_ok(S), lambda S: _mut(S, 'anc', lambda d: d.update({next(iter(d), 'none'): False}))),   # ### b775: the first pair of the chain's ancestry set False (b774's planted key stood in no state of b775's)
     ('G-DERIVATION-GRADED', '(R385)(3)-(8), N2: the act`s three generator rows (the kernel route`s planted control, the dispatch tool`s controls and the ledger lines, each tool with its bank; the address scan and the probe-path copy step-zero carries, no row, as b768 to b774 kept theirs), each tool first added by a commit of its own, every one of its commits up to its bank without the bank and the bank`s without it, the bank at HEAD its blob there; the one row of K.GENS_WITH_BANK, the dispatch rows riding with the dispatch tool`s repair 932c2cf0; the ceiling bank before the lock at its commit, in the record`s form, 36 hours by (3), the amendment row moving no ceiling; the feet of the price and the corrigendum; no plan bank, the price table committed before the first dispatch; no group of the rulings tool and no data file`s bank; the roster at 240, OPEN 73, from b774`s 239, OPEN 75; the reproduction run`s foot',
      lambda S: derivation_graded_ok(S), lambda S: put(S, 'reproduce', (S['reproduce'] or '') + '\n### ### **ROWS 68 ; REPRODUCES 60 ; DIFFERS 0 ; NOT RUN 7 ; PLANTED CONTROLS AS WANTED 60 OF 60 ; 1 s.**')),   # ### b775, Component 4 (the Edit tool, 07:53Z): a last reproduction foot planted whose rows do not sum (68 against 60 and 7), where b774's plant (group c2's foot) would mutate nothing in b775's state, which holds no group
