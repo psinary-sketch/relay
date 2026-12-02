@@ -1,0 +1,187 @@
+b775 -- (S)(3) THE GATE, LINES (a) TO (c), FOR TEXT P1 (day1/ONE_PAGE_PROOF_v3_0.md) at 2026-12-02T15:59:13Z, by tools/b775_gate.py
+
+## (a) STANDARD
+  the title: Weil positivity is equivalent to the Riemann Hypothesis: the criterion compiled in Lean, with a control it detects
+  the head, for the read:
+    :1 # Weil positivity is equivalent to the Riemann Hypothesis: the criterion compiled in Lean, with a control it detects
+    :3 SIDE Door research laboratory
+    :5 v3.0, 2026-12-02
+    :7 **The statement.** Let h be a twice continuously differentiable function on the real line with compact support. Let k = h ∗ h̃ be its autocorrelation, where h̃(x) is the complex conjugate of h(−x), and suppose k is even.
+    :9 W(k) = k̂(i/2) + k̂(−i/2) − 2 Σ_{n ≥ 1} Λ(n) n^{−1/2} k(log n) + (1/2π) ∫ k̂(r) [Re ψ(1/4 + ir/2) − log π] dr.
+    :11 By the explicit formula, W(k) is the sum of k̂(γ) over the nontrivial zeros 1/2 + iγ of the Riemann zeta function, counted with multiplicity. The number γ is real exactly when the zero is on the critical line.
+    :13 **Theorem.** The Riemann Hypothesis is equivalent to the statement that W(k) ≥ 0 for every such k.
+    :15 This is Weil's criterion. Both directions are proved in Lean 4 against Mathlib's own statement of the Riemann Hypothesis, with no hypothesis and no axiom beyond the three that Lean's classical mathematics uses (`h2_sign_
+    :17 Each compiled statement below has a row in the Correspondence, under the label given in brackets, with its kernel, file and line.
+    :19 **The same theorem at Dirichlet L-functions.** For every primitive Dirichlet character χ other than the trivial one, the corresponding inequality, with χ's prime sum and archimedean term and no pole term, holds for every
+    :21 **Other forms of the inequality.** Each is compiled as equivalent to the Hypothesis. Li's criterion: the Li coefficients λ_n of ζ are nonnegative for every n (C7). The Bombieri–Lagarias form: for every n, the limit of th
+    :23 **The control.** Let Z be the Epstein zeta function of the quadratic form x² + xy + 6y², of discriminant −23. Z has a functional equation and no Euler product. For Z the kernel compiles the explicit formula on the same t
+    :25 **What holds with no premise.** The explicit formula itself, for ζ (C3) and for every primitive character; λ₁ > 0 and λ₂ > 0, each from a closed form in classical constants (C22, C23); and a zero of ζ on the critical lin
+    :27 **How the inequality was located.** The programme reached it by exhaustive enumeration. The specification of the completed zeta function, n² → θ → ξ, decomposes into seven mechanism classes, a closed list (C25). For each
+    :29 **What it opens.** A test for any proposed proof of positivity: run at Z, the proof must stop at a named step, since positivity does not hold there. An effective form of the criterion: at Z, test functions of support log
+    :31 ---
+  the back matter`s headings: :33 Correspondence ; :69 For readers of the deposited edition ; :73 Glossary ; :87 References
+  canon XXIV`s order: HOLDS ; present CORRESPONDENCE :33, ERRATA :69, GLOSSARY :73, REFERENCES :87 ; absent none
+  the back matter`s sections in other words than the canon`s, for the read: none
+  appendices none (before the Correspondence) ; Placement none (in the back matter) ; the contribution statement LAST
+  tables in the seven fixed columns 1 ; tables naming a Declaration in another form 0 []
+  banned stems outside the references 0
+  headings with a numeral or a number word, for the read: 0
+
+## (b) STATEMENTS
+  :39 C1 | claim: the class of test functions | grade: definition | status: definition; its axioms are not in the print of the build at its tag
+    principal `SIDEExplicitFormula.B321.classK` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/H2Sign.lean :24 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | def classK (k : ℝ → ℂ) : Prop :=
+  :40 C2 | claim: the inequality, Weil positivity on the class | grade: definition | status: definition; the located statement; its axioms are not in the print of the build at its tag
+    principal `SIDEExplicitFormula.B321.h2_sign` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/H2Sign.lean :29 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | def h2_sign : Prop :=
+  :41 C3 | claim: the explicit formula for ζ | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.OnePage.b321_identity` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/OnePageStatement.lean :60 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem b321_identity (k : ℝ → ℂ) (hk : ContDiff ℝ 2 k) (hs : HasCompactSupport k) (he : ∀ x : ℝ, k (-x) = k x) :
+      |     B321.zeroSide k = B321.b321Norm * (B321.poleTerm k - B321.primeSum k + B321.archTerm k) :=
+  :42 T | claim: the inequality is equivalent to the Riemann Hypothesis | grade: DERIVES | status: derived; the statement it concerns is equivalent to the Hypothesis
+    principal `SIDEExplicitFormula.OnePage.h2_sign_iff_rh` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/OnePageStatement.lean :65 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem h2_sign_iff_rh : B321.h2_sign ↔ RiemannHypothesis :=
+  :43 C4 | claim: the same at a primitive character χ ≠ 1 | grade: DERIVES | status: derived; equivalent to the Generalized Hypothesis at χ
+    principal `SIDEExplicitFormula.OnePage.h2_sign_chi_iff_grh_chi` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/OnePageStatement.lean :69 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem h2_sign_chi_iff_grh_chi {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (hχ : χ.IsPrimitive) (h1 : χ ≠ 1) :
+      |     GRHWeil.h2_sign_chi χ ↔ GRHWeil.GRH_chi χ :=
+  :44 C5 | claim: the same over a configuration | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.OnePage.h2_sign_cfg_iff_target` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/OnePageStatement.lean :74 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem h2_sign_cfg_iff_target (C : Schema.WeilConfig) : Schema.h2_sign_cfg C ↔ C.target :=
+  :45 C6 | claim: the same over the characters of a modulus | grade: DERIVES | status: derived; its axioms are not in the print of the build at its tag
+    principal `SIDEExplicitFormula.Schema.Family.family_theorem` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/Family.lean :213 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem family_theorem : h2_sign_cfg (familyConfig q) ↔ ∀ χ ∈ family q, GRH_chi χ.primitiveCharacter :=
+  :46 C7 | claim: Li's criterion | grade: DERIVES | status: derived; equivalent to the Hypothesis; the converse rests on a vendored proof
+    principal `SIDEExplicitFormula.OnePage.li_nonneg_iff_rh` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/OnePageStatement.lean :78 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem li_nonneg_iff_rh : (∀ n : ℕ, 0 ≤ LiWeil.LiCoeff n) ↔ RiemannHypothesis :=
+  :47 C8 | claim: the Bombieri–Lagarias form | grade: DERIVES | status: derived; equivalent to the Hypothesis
+    principal `SIDEExplicitFormula.OnePage.arith_limit_nonneg_iff_rh` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/OnePageStatement.lean :82 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem arith_limit_nonneg_iff_rh :
+      |     (∀ (n : ℕ) (L : ℂ), Filter.Tendsto (fun δ => Zeta23.EF.literatureRHS (LiWeil.symMember n δ)) (𝓝[>] 0) (𝓝 L) → 0 ≤ L.re) ↔
+      |       RiemannHypothesis :=
+  :48 C9 | claim: bounded support | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.OnePage.h2_sign_iff_forall_upto` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/OnePageStatement.lean :88 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem h2_sign_iff_forall_upto : B321.h2_sign ↔ ∀ L₀ : ℝ, B321.h2_sign_upto L₀ :=
+  :49 C10 | claim: the inequality, on the two named premises | grade: INTERFACES on two named premises: the Riemann Hypothesis and the same for every Dirichlet L-function | status: holds on the premises named; follows from the Hypothesis
+    principal `SIDEExplicitFormula.positivity_of_premises` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Composition.lean :41 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem positivity_of_premises (H0 : RiemannHypothesis) (H : DirichletHypothesis) :
+      |     B321.h2_sign ∧ ∀ (q : ℕ) [NeZero q], Schema.h2_sign_cfg (Schema.Family.familyConfig q) :=
+  :50 C11 | claim: the explicit formula for Z | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.OnePage.zq_explicit_formula_instance` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/OnePageStatement.lean :104 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_explicit_formula_instance (k : ℝ → ℂ) (hk : ContDiff ℝ 2 k) (hs : HasCompactSupport k)
+      |     (he : ∀ x : ℝ, k (-x) = k x) :
+      |     Schema.zeroSideQ Schema.ZQ.zqZeroConfig k =
+      |       B321.poleTerm k - Schema.primeTermQ (fun n => Schema.ZQ.cQ n) k + Schema.archTermQ k :=
+  :51 C12 | claim: the criterion detects at Z: the inequality does not hold | grade: DERIVES | status: derived; detected at the control
+    principal `SIDEExplicitFormula.OnePage.zq_weil_positivity_fails` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/OnePageStatement.lean :115 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_weil_positivity_fails :
+      |     ¬ ∀ k : ℝ → ℂ, B321.classK k → 0 ≤ B321.poleTerm k - Schema.primeTermQ (fun n => Schema.ZQ.cQ n) k + Schema.archTermQ k :=
+  :52 C13 | claim: the detecting test function at Z, vanishing outside [−log 1024, log 1024] | grade: DERIVES | status: derived; detected at the control from its coefficients
+    principal `SIDEExplicitFormula.Window.controlFailureExists` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Window/ArithNeg.lean :31 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem controlFailureExists : B321.ControlFailureExists :=
+  :53 C14 | claim: at Z positivity does not hold at support log 1024 or more | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.control_not_positiveUpto_of_le` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/SupportPositivity.lean :70 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem control_not_positiveUpto_of_le {L : ℝ} (h : Real.log 1024 ≤ L) : ¬ positiveUpto controlSide L :=
+  :54 C15 | claim: a zero of Z off the line, from its coefficients below 1024 | grade: DERIVES | status: derived; no zero is located in the proof
+    principal `SIDEExplicitFormula.Schema.ZQ.zq_offline_from_coefficients` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/FromCoefficients.lean :57 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_offline_from_coefficients : ∃ ρ ∈ zqZeroConfig.carrier, ρ.re ≠ 1 / 2 :=
+  :55 C16 | claim: a zero of Z off the line, located | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.OnePage.zq_offline_zero` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/OnePageStatement.lean :111 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_offline_zero : ∃ ρ ∈ (Schema.ZQ.zqZeroConfig).carrier, ρ.re ≠ 1 / 2 :=
+  :56 C17 | claim: Li's nonnegativity does not hold for Z | grade: DERIVES | status: derived; detected at the control; no index is named
+    principal `SIDEExplicitFormula.OnePage.zq_li_nonneg_fails` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/OnePageStatement.lean :120 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_li_nonneg_fails : ¬ (∀ n : ℕ, 0 ≤ Schema.Wide.liCoeff Schema.ZQ.zqZeroConfig n) :=
+  :57 C18 | claim: the coefficients of Z are not multiplicative | grade: DERIVES | status: derived, at 2 and 3
+    principal `SIDEExplicitFormula.OnePage.zq_coeff_not_multiplicative` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/OnePageStatement.lean :124 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_coeff_not_multiplicative :
+      |     ¬ ArithmeticFunction.IsMultiplicative
+      |       (⟨fun n => (Schema.rQ n : ℝ) / 2, by simp [Schema.rQ_zero]⟩ : ArithmeticFunction ℝ) :=
+  :58 C19 | claim: the coefficients of ζ are multiplicative | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.OnePage.zeta_isMultiplicative_control` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/OnePageStatement.lean :130 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zeta_isMultiplicative_control : ArithmeticFunction.IsMultiplicative ArithmeticFunction.zeta :=
+  :59 C20 | claim: the log-derivative coefficients of Z: nonnegative below 48, negative at 48 | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Window.cQ_least_negative` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Window/CQLeast.lean :30 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem cQ_least_negative : Schema.ZQ.cQ 48 < 0 ∧ ∀ n : ℕ, n < 48 → 0 ≤ Schema.ZQ.cQ n :=
+  :60 C21 | claim: Λ is nonnegative | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.OnePage.vonMangoldt_nonneg_control` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/OnePageStatement.lean :138 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem vonMangoldt_nonneg_control (n : ℕ) : 0 ≤ ArithmeticFunction.vonMangoldt n :=
+  :61 C22 | claim: λ₁ > 0 | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.OnePage.liCoeff_one_pos` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/OnePageStatement.lean :94 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem liCoeff_one_pos : 0 < LiWeil.LiCoeff 1 :=
+  :62 C23 | claim: λ₂ > 0 | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.KeiperTwo.liCoeff_two_pos` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/KeiperGammaBound.lean :438 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem liCoeff_two_pos : 0 < LiWeil.LiCoeff 2 :=
+  :63 C24 | claim: a zero of ζ on the line between heights 12 and 16 | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.OnePage.zeta_box` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/OnePageStatement.lean :98 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zeta_box : ∃ ρ : ℂ, riemannZeta ρ = 0 ∧ ρ.re = 1 / 2 ∧ (12 : ℝ) < ρ.im ∧ ρ.im < 16 :=
+  :64 C25 | claim: the mechanism classes | grade: definition | status: a defined type; its axioms are not in the print of the build at its tag
+    principal `MechanismClass` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Bridge/TheBridgeComplete.lean :20 ; the reach: UNREACHED 
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | inductive MechanismClass where
+  :65 C26 | claim: each class's condition on a real σ | grade: definition | status: definition; six conditions hold at 1/2 alone and the seventh is a constant; its axioms are not in the print of the build at its tag
+    principal `produces_offline` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Bridge/TheBridgeComplete.lean :157 ; the reach: UNREACHED 
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | noncomputable def produces_offline : MechanismClass -> Prop
+      |   | .C1_schwarz => ∃ σ : Real, σ ≠ 1 / 2 ∧ σ = 1 - σ
+      |   | .C2_euler => ∃ σ : Real, σ ≠ 1 / 2 ∧ -σ = -(1 - σ)
+      |   | .C3_functional_eq => ∃ σ : Real, σ ≠ 1 / 2 ∧ (1 - σ) = σ
+      |   | .C4_modular => ∃ σ : Real, σ ≠ 1 / 2 ∧ 1 - σ = σ
+      |   | .C5_spectral => ∃ σ : Real, σ ≠ 1 / 2 ∧ σ - 1 / 2 = 0
+      |   | .C6_cauchy_riemann =>
+      |       ∃ σ : Real, σ ≠ 1 / 2 ∧ techne_kernel_voice3b.zero_codimension σ = 1
+      |   | .C7_hadamard => ∃ σ : Real, hadamard_contrib σ ≠ hadamard_contrib (1 / 2)
+      | 
+  :66 C27 | claim: no class's condition holds | grade: DERIVES of a model statement | status: derived for the conditions as defined; a statement about σ and about no function
+    principal `none_produce` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Bridge/TheBridgeComplete.lean :198 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem none_produce :
+      |     forall c : MechanismClass, ¬(produces_offline c) :=
+  :67 C28 | claim: the premise that a zero off the line would be produced by some class is equivalent to the Riemann Hypothesis | grade: DERIVES | status: derived; shows the premise is the Hypothesis restated; its axioms are not in the print of the build at its tag
+    principal `SIDEExplicitFormula.B321.ch_iff_rh` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/H2Bridge.lean :71 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem ch_iff_rh : conservationHypothesis ↔ RiemannHypothesis :=
+
+## (c) SOURCES, for the read
+  :89 NOT READ AT CONTENT, BY THE BIBLIOGRAPHY | E. Bombieri, J. C. Lagarias. Complements to Li's criterion for the Riemann hypothesis. *J. Number Theory* 77 (1999), 274–287.
+      BIBLIOGRAPHY.md: | `BombieriLagarias1999` | Bombieri and Lagarias, *Complements to Li’s Criterion for the Riemann Hypothesis*, J. Number Theory **77** (1999), 274–287 | `NAVIGATOR-SUPPLIED` — title, venue, volume, year and pages as `(R383)` entry (al) gives them, by the author’s fetch of 2026-11-29; NOT READ AT CONT
+  :90 STANDARD AT TEXT, BY THE BIBLIOGRAPHY | H. Davenport, H. Heilbronn. On the zeros of certain Dirichlet series. *J. London Math. Soc.* 11 (1936), 181–185.
+      BIBLIOGRAPHY.md: | `Ostrowski1916` · `Tate1950` · `Størmer1897` · `ArtinWhaples1945` · `Cartan1951` · `DavenportHeilbronn1936` · `Voronin1976` | the classical component theorems | ### **`STANDARD-AT-TEXT`**, all named in `A_Place_to_Stand` |
+  :91 READ AT CONTENT, BY THE BIBLIOGRAPHY | Y. Lee. On the zeros of Epstein zeta functions. arXiv:1204.6297 (2012).
+      BIBLIOGRAPHY.md: | `1204.6297` | Y. Lee, *On the Zeros of Epstein Zeta Functions*, arXiv:1204.6297v1 [math.NT] (2012) | `READ-AT-CONTENT` — read in full at b751 (relay `data/b751_literature.txt`, S1, its sha256 there); the Epstein document’s §5 states the classical theorems in its statements |
+  :92 NOT READ AT CONTENT, BY THE BIBLIOGRAPHY | X.-J. Li. The positivity of a sequence of numbers and the Riemann hypothesis. *J. Number Theory* 65 (1997), 325–333.
+      BIBLIOGRAPHY.md: | `Li1997` | X.-J. Li, *The positivity of a sequence of numbers and the Riemann hypothesis*, J. Number Theory **65** (1997), 325–333 | `POINTER-ONLY` — named in the corpus, not read; its title, venue and pages as the pinned source math/0404394 prints them at its reference [35] (relay `data/b358_sour
+  :93 READ AT CONTENT IN A TRANSLATION, BY THE BIBLIOGRAPHY | A. Weil. Sur les « formules explicites » de la théorie des nombres premiers. *Meddelanden Från Lunds Univ. Mat. Sem.* (dédié à M. Riesz) (1952), 252–265.
+      BIBLIOGRAPHY.md: | ### **Weil (1952)** | ### **A. Weil, *Sur les “formules explicites” de la théorie des nombres premiers*, Meddelanden Fran Lunds Univ. Mat. (dédié à M. Riesz), (1952), 252–265; *Oeuvres Scientifiques / Collected Papers*, corrected 2nd printing, Springer-Verlag, New York-Berlin 1980, Vol. II, 48–61*
+      BIBLIOGRAPHY.md: | `Weil1952` | A. Weil, *Sur les "formules explicites" de la théorie des nombres premiers* — **Œuvres is the citation-of-record** | ### **`TRANSLATION-AT-CONTENT`, author-transcribed from the Balsam translation (2012, "without permission"); the dropped-conjugation-bar caveat rides every quote** |
+  :94 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY | Lean sources: Mathlib, for ζ, Dirichlet L-functions and the statement of the Riemann Hypothesis; the Zeta23 development (anthropics/formal-math), vendored, for the explicit formula; N. Bulka, li-criterion-rh-equivalence-lean (Apache 2.0), v
+
+## (d) THE FRAME: owed, one paragraph banked with the entry and not printed in the paper
+## (e) MUTUAL LIGHT: owed, the sweep of tools/b775_sweep.py read by the navigator
+## (f) THE AUTHOR`S WORD: owed, after (a) to (e) are printed
+
+### ### **THE GATE FOR TEXT P1: (a) HOLDS BY THE SCAN -- ORDER HOLDS, ABSENT NONE, IN OTHER WORDS 0, SEVEN COLUMNS 1, OTHER FORMS 0, STEMS 0, CONTRIBUTION LAST ; (b) HOLDS -- ROWS 29, REFUSED 0, NOT ON MAIN 0, A COMMIT WITH NO TAG 0 ; (c) FOR THE READ -- NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY 1, NOT READ AT CONTENT, BY THE BIBLIOGRAPHY 2, READ AT CONTENT IN A TRANSLATION, BY THE BIBLIOGRAPHY 1, READ AT CONTENT, BY THE BIBLIOGRAPHY 1, STANDARD AT TEXT, BY THE BIBLIOGRAPHY 1 ; (d) TO (f) OWED.**
