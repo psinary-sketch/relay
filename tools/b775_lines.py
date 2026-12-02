@@ -187,11 +187,15 @@ READS = dict(
          ('k', ('SIDE-kernel', 'v1.8', 'Kernel/Cascade/SieveCeiling.lean'), 298, 'theorem e_difficulty'),
          ('k', ('SIDE-kernel', 'v1.8', 'Kernel/Cascade/InvarianceBarrier.lean'), 39, 'theorem invariance_barrier'),
          ('k', ('SIDE-kernel', 'v1.8', 'Kernel/Cascade/InvarianceBarrier.lean'), 60, 'theorem derivability_barrier'),
-         ('pp', ARCH_OT2, 2307, 'W-ORD-FACE-E-INDISTINGUISHABILITY'), ('pp', ARCH_OT2, 1987, 'W-ORD-KAPPA-DISTRIBUTIVE'),
+         ('pp', ARCH_OT2, 2307, 'W-ORD-FACE-E-INDISTINGUISHABILITY'), ('pp', ARCH_OT2, 1989, 'W-ORD-FACE-E-INDISTINGUISHABILITY'),
+         ('pp', ARCH_OT2, 2325, 'W-ORD-KAPPA-DISTRIBUTIVE'), ('pp', ARCH_OT2, 1987, 'W-ORD-KAPPA-DISTRIBUTIVE'),
          ('pp', ARCH_OT2, 1988, 'W-ORD-E-DIFFICULTY-DICHOTOMY'), ('file', 'phase2/method/THE_EULER_SPECIFICATION.md', None, None)],
 )
-# ### text [18]'s three orders the v1.4 edition names: each one's latest line in the archive of 24 August (read 2026-12-02 by git grep)
-ARCHIVED = (('W-ORD-FACE-E-INDISTINGUISHABILITY', 2307), ('W-ORD-KAPPA-DISTRIBUTIVE', 1987), ('W-ORD-E-DIFFICULTY-DICHOTOMY', 1988))
+# ### text [18]'s three orders the v1.4 edition names: (name, its latest line in the archive of 24 August, its own row there -- the last line
+# ### opening with its name in bold); read 2026-12-02T15:36:11Z over every tracked file at HEAD (scratch ppgrep775.py): :2307 a cross-link
+# ### and :1989 its status line; :2325 another order's line naming it and :1987 its row; :1988 its row alone
+ARCHIVED = (('W-ORD-FACE-E-INDISTINGUISHABILITY', 2307, 1989), ('W-ORD-KAPPA-DISTRIBUTIVE', 2325, 1987), ('W-ORD-E-DIFFICULTY-DICHOTOMY', 1988, 1988))
+ARCH_NAMES = tuple(a[0] for a in ARCHIVED)
 # ### items each text names that take no line here, for the closing (served by the edition, or another route's)
 CLOSING = dict(
     P10=['ERRATA E-2026-09-27-1 is served by the edition (text [10] :22); no line is ordered for it.',
@@ -210,9 +214,10 @@ CLOSING = dict(
          'BIBLIOGRAPHY: Mazur and Wiles, Stark, Connes, Consani and Moscovici, Garunkstis (2019), by the bibliography`s own route.'],
     P16=['The fact items of OPEN_TRAILS :19513, :19515, :19821 and :19825 are served by the edition (text [16] :23).',
          'BIBLIOGRAPHY: Lagarias (1999), by the bibliography`s own route.'],
-    P17=['SIDE-fano-darkness has no tag: the tag waits on the author`s word (data/b775_put_1.json), or the closing says the rows cite the '
-         'commit 0f6ce5b ((T)(5)).'],
-    P18=['(T)(7): the three orders the v1.4 edition names have their latest lines printed here for the author, who gives each a condition '
+    P17=['SIDE-fano-darkness has no tag: by the author`s word on data/b775_put_1.json (no tag, the commit cited), the rows cite the commit '
+         '0f6ce5b ((T)(5)), and the act writes nothing to SIDE-fano-darkness.'],
+    P18=['(T)(7): the three orders the v1.4 edition names have their latest lines printed here for the author, each with its own row beside '
+         'it where that is another line (the archive :2307 and :1989; :2325 and :1987; :1988), and the author gives each a condition '
          'or retires it.'],
 )
 # ### PART 2'S [T] LINES (data/b775_clauses.txt, its lines; each read, its first and last words checked, each once)
@@ -549,8 +554,9 @@ def insert_beneath(text, ln, dated):
 
 def doors_line(date, ed, sec4):
     return ('Dated line, %s, b775 under `(R385)`(4)(g), with the edition of Paths to the Critical Line: the five-door table that %s :43-:51 '
-            'keeps at a fixed address (its block "THE FIVE-DOOR STATE", section I-bis) stands as section 4 of the edition, `%s` (%s), headed '
-            '"%s"; the source is not edited. The index of doors (%s :1278, not edited) and the session-start list point to the earlier place.' % (
+            'keeps at a fixed address (its block "THE FIVE-DOOR STATE", section I-bis) is section 4 of the edition, `%s` (%s), headed '
+            '"%s" (text [10] :22); the source is not edited. This line is the new address: the index of doors (%s :1278) points to the '
+            'earlier place and is not edited, and the session-start list it names (LAYER 0-bis) stands in no file the papers track.' % (
                 date, PATHS_SRC, ed['new_path'], ed['version'], sec4, ARCH_OT2))
 
 
@@ -727,7 +733,7 @@ def compose_key(key, ans, date, base, CL, X, ed):
         pieces['err'].append(('E-%s-%d' % (date, n), '(T)(7)`s erratum', erratum_by(CL, T7_ERRATUM, ans, date, n)))
         n += 1
         f7 = t_items(CL, T7_FACTS)
-        three = sorted(nm for nm, _l in ARCHIVED)
+        three = sorted(ARCH_NAMES)
         pieces['checks'].append(('(T)(7)`s second fact item names the three orders of the archive of 24 August, its first none',
                                  len(f7) == 2 and all(nm in f7[1] and nm not in f7[0] for nm in three)))
         if ans.get('archived') == 'as_written':
@@ -862,12 +868,16 @@ def extras(key, ans, indir):
 
 
 def archived_latest(base):
-    """text [18]'s three orders: (name, the line named, the archive's last line naming it, named in the live ledger, the line's text)"""
+    """text [18]'s three orders: for each, the latest line and own row named beside the archive's last line naming it and its last line
+    opening with its name in bold, whether the live ledger names it, and the two lines' texts."""
     A = base[ARCH_OT2].split(NL)
     out = []
-    for nm, ln in ARCHIVED:
+    for nm, latest, own in ARCHIVED:
         hits = [i + 1 for i, l in enumerate(A) if nm in l]
-        out.append((nm, ln, hits[-1] if hits else None, nm in base[OT], A[ln - 1] if 1 <= ln <= len(A) else ''))
+        rows = [i + 1 for i, l in enumerate(A) if l.startswith('- **`%s`' % nm)]
+        txt = lambda n: A[n - 1] if 1 <= n <= len(A) else ''  # noqa: E731
+        out.append(dict(name=nm, latest=latest, own=own, last_hit=hits[-1] if hits else None, last_row=rows[-1] if rows else None,
+                        live=nm in base[OT], latest_text=txt(latest), own_text=txt(own)))
     return out
 
 
@@ -935,8 +945,9 @@ def run(mode, key, indir, ans_path, edition_file=None):
     ctl += pieces['checks']
     arch = archived_latest(base) if key == 'P18' else []
     if arch:
-        ctl.append(('text [18]`s three orders: each one`s latest line in the archive of 24 August at %s, none named in the live ledger' % (
-            ', '.join(':%s' % h for _n, _l, h, _v, _t in arch)), all(h == ln and not live for _n, ln, h, live, _t in arch)))
+        ctl.append(('text [18]`s three orders: each one`s latest line in the archive of 24 August at %s and its own row at %s, none named in '
+                    'the live ledger' % (', '.join(':%s' % a['last_hit'] for a in arch), ', '.join(':%s' % a['last_row'] for a in arch)),
+                    all(a['last_hit'] == a['latest'] and a['last_row'] == a['own'] and not a['live'] for a in arch)))
     bad = [r for r in rows if r['verdict'] != 'AGREES']
     ok = all(o for _w, o in ctl) and not bad
     nothing = not new
@@ -954,10 +965,14 @@ def run(mode, key, indir, ans_path, edition_file=None):
             nn, _w = E.screened(r['line_text'])
             Wl.append('     THE LINE AS IT STANDS: %s' % ('<withheld: the screens flag it>' if nn or E.idcount(r['line_text'], I) else r['line_text'][:300]))
     if arch:
-        Wl += ['', '## TEXT [18]`S THREE ORDERS, EACH ONE`S LATEST LINE IN THE ARCHIVE, PRINTED FOR THE AUTHOR ((T)(7)`s second fact item)']
-        for nm, ln, _h, _v, t in arch:
-            nn, _w = E.screened(t)
-            Wl.append('  %s, %s :%d: %s' % (nm, ARCH_OT2, ln, '<withheld: the screens flag it>' if nn or E.idcount(t, I) else t))
+        Wl += ['', '## TEXT [18]`S THREE ORDERS, EACH ONE`S LATEST LINE IN THE ARCHIVE AND ITS OWN ROW THERE WHERE THAT IS ANOTHER LINE, '
+                   'PRINTED FOR THE AUTHOR ((T)(7)`s second fact item)']
+        for a in arch:
+            for lab, ln, t in (('its latest line', a['latest'], a['latest_text']), ('its own row', a['own'], a['own_text'])):
+                if lab == 'its own row' and ln == a['latest']:
+                    continue
+                nn, _w = E.screened(t)
+                Wl.append('  %s, %s, %s :%d: %s' % (a['name'], lab, ARCH_OT2, ln, '<withheld: the screens flag it>' if nn or E.idcount(t, I) else t))
     if pieces['skipped']:
         Wl += ['', '## NOT WRITTEN BY AN ANSWER'] + ['  ' + s for s in pieces['skipped']]
     if pieces['closing']:
@@ -987,7 +1002,8 @@ def run(mode, key, indir, ans_path, edition_file=None):
                errata=[n for n, _w, _e in pieces['err']], orders=want_moved, dated=['%s :%d' % (p, l) for p, l, _d in pieces['dated']],
                pieces_sha256=E.sha(text), reads=rows,
                controls=[[w, o] for w, o in ctl], skipped=pieces['skipped'], closing=pieces['closing'],
-               printed=[dict(order=nm, line=ln, sha256=E.sha(t)[:16]) for nm, ln, _h, _v, t in arch])
+               printed=[dict(order=a['name'], latest=a['latest'], own=a['own'], latest_sha256=E.sha(a['latest_text'])[:16],
+                             own_sha256=E.sha(a['own_text'])[:16]) for a in arch])
     J = json.load(io.open(rel(LJSON), encoding='utf-8')) if os.path.isfile(rel(LJSON)) else dict(act=ACT, rows={})
     if key in J['rows']:
         E.die('TEXT %s`S LINES STAND IN %s ALREADY (THE PAPERS` FILES WRITTEN; READ THEM)' % (key, LJSON))
@@ -1131,7 +1147,7 @@ def controls():
          and w_cat.startswith('Dated line, <date>, b775') and 'ERRATA E-<date>-<n>' in w_cat and w_cat.endswith('not rewritten.'))
     trail2 = ['# trail', '', '`W-ORD-PREMISE-NONTRIVIALZEROEXISTSINSTRIP` ENTERED at b1.', '']
     f7c = t_items(CL, T7_FACTS)
-    three = sorted(nm for nm, _l in ARCHIVED)
+    three = sorted(ARCH_NAMES)
     lines2 = [t_span(CL, T3_ORDER), t_span(CL, T6_ORDER), t_span(CL, T6_PIECE),
               w_prem.replace('<date>', '2026-12-02').replace('<its file>', 'x.md'), held_line('2026-12-02', dict(new_path='x.md')),
               fact_line(None, 'part 2\'s (T)(7) as written', f7c[0])] + [
@@ -1199,7 +1215,7 @@ def controls():
          'erratum`s number, the erratum as written, the head, two fact items and section 5`s, the three archived orders wanted, the subtitle '
          'read with xi for ξ; with archived=held, the second fact item not written, no order wanted, the item named for the closing',
          lambda: p18['reg'] and 'ERRATA E-2026-12-02-2.' in p18['reg'] and p18['err'][0][2].startswith('## E-2026-12-02-2\n\nHeading: ')
-         and len(p18['ot']) == 4 and p18['orders'] == sorted(nm for nm, _l in ARCHIVED) and all(o for _w, o in p18['checks'])
+         and len(p18['ot']) == 4 and p18['orders'] == sorted(ARCH_NAMES) and all(o for _w, o in p18['checks'])
          and 'THE_EULER_SPECIFICATION.md' in p18['ot'][3] and len(p18h['ot']) == 3 and p18h['orders'] == []
          and 'archived=held' in p18h['skipped'][0] and all(o for _w, o in p18h['checks']) and 'THE_EULER_SPECIFICATION.md' in p18h['ot'][2])
     b10 = plant_base({503: ('1.5a-5', '`phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE.md`')})
