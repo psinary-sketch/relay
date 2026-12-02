@@ -19,14 +19,15 @@ commit that takes both:
              Subspace with text [10], as written, the act setting its date, number, act and ruling.
   OPEN_TRAILS one dated head and the lines at the end: (T)(3), (T)(6) with its further piece, (T)(8) and (T)(9)'s orders as written;
              (T)(4), (T)(5) and (T)(7)'s fact items, one line each; the delivered fact item for Theorem 8.5; text [10]'s line of (4)(g)
-             by the answer doors; text [13]'s line on the held residue file by the answer held_residue and its line on the premise order
-             by the answer premise; text [16]'s fact item by the answer display172 (data/b775_put_8.json). The roster
-             (tools/standing/orders.py) read before and after: exactly the orders the key enters move, each absent before and OPEN after.
+             by the answer doors; text [13]'s line on the held residue file, which stays where it is and unedited (the author's word on
+             data/b775_put_8.json, 8.2: no route of the one-call tool moves a file, and this tool has none), and its line on the premise
+             order by the answer premise; text [16]'s fact item by the answer display172; (T)(7)'s second fact item, naming three orders the
+             live ledger does not hold, by the answer archived (data/b775_put_10.json). The roster (tools/standing/orders.py) read before
+             and after: exactly the orders the key enters move, each absent before and OPEN after (the roster enters an order at its first
+             mention outside a quotation, so a fact item naming an order the ledger does not hold enters it).
   A DATED LINE beneath a named line, no line of the file rewritten: text [2]'s beneath THE_FINDINGS_AS_THEY_STAND.md :493 (widths);
              text [10]'s beneath internal/CATALOGOS.md :442 (catalogos, data/b775_put_9.json) and, by the answer doors=beneath, beneath
              the archived index of doors.
-  A MOVE     text [13]'s held residue file, by the answer held_residue=moved: its bytes, equal to HEAD's and to the digest named,
-             copied to archive/<date>-b775-held/ at its own path, read back equal, and the old path removed; the commit stages both.
 THE READ: every line the key's lines name, at the papers' HEAD, a kernel's clone at the ref named, the relay at its HEAD, or the delivered
 text's keys by the composer's parse (tools/b775_edition.py), each with an anchor (exact, normalised, or across the line's wrap, by
 tools/b773_errata.py's read_row); an erratum named by its number, read as one heading of ERRATA; a file named, read at HEAD by its
@@ -78,11 +79,11 @@ PATHS_SRC = 'phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE.md'
 HELD, HELD_SHA16 = 'phase1.5/proofs/HELD_RESIDUE_v1_1.md', '39135028c2d8011c'
 E85_SIZE, E85_SHA16 = 3752, '9d753e32d70e5e51'
 OPTIONS = dict(versions=('major', 'minor'), rows_unnamed=('appended', 'none'), widths=('words', 'held'), errata_form=('errata', 'as_written'),
-               doors=('end', 'beneath', 'held'), held_residue=('moved', 'stays'), display172=('words', 'navigator'), premise=('line', 'none'),
-               catalogos=('words', 'held'))
+               doors=('end', 'beneath', 'held'), held_residue=('stays',), display172=('words', 'navigator'), premise=('line', 'none'),
+               catalogos=('words', 'held'), archived=('as_written', 'held'))
 # ### the answers each key reads beside the versions (a key's write waits on its own answers alone)
 NEEDS = dict(P1=('rows_unnamed',), P2=('widths',), P3=('rows_unnamed', 'errata_form'), P10=('doors', 'catalogos'), P12=('rows_unnamed',),
-             P13=('held_residue', 'premise'), P14=('errata_form',), P15=('rows_unnamed',), P16=('display172',), P18=('errata_form',))
+             P13=('held_residue', 'premise'), P14=('errata_form',), P15=('rows_unnamed',), P16=('display172',), P18=('errata_form', 'archived'))
 VERSIONS = {
     'major': dict(P1='v3.0', P2='v1.0', P3='v6.0', P4='v3.0.0', P5='v3.0', P6='v3.0', P7='v4.0', P8='v3.0', P9='v3.0', P10='v1.0',
                   P11='v1.0', P12='v1.0', P13='v2.0', P14='v1.0.0', P15='v2.0.0', P16='v1.0.0', P17='v1.0', P18='v2.0'),
@@ -514,7 +515,7 @@ def reg_block(key, date, parts, notes, ed):
     if parts:
         what.append('the edition written beside its file')
     if notes:
-        what.append('the text`s and part 2`s words on its rows' if key != 'P3' else '(T)(9)\'s dated note')
+        what.append('the text\'s and part 2\'s words on its rows' if key != 'P3' else '(T)(9)\'s dated note')
     six = ' and (6)' if key in ('P3', 'P14', 'P17', 'P18') else ''
     L = [tag, '', '## Row update — %s (%s; b775, under the author\'s ruling `(R385)`(4)(e)%s: %s; fold into %s table at next hand edit)' % (
         date, ids, six, ' and '.join(what), 'their' if len(set(named + [n[0] for n in notes])) > 1 else 'its'),
@@ -558,33 +559,12 @@ def doors_beneath(date, ed, sec4):
             'the edition of Paths to the Critical Line; the source is not edited.' % (date, ed['new_path'], ed['version'], sec4))
 
 
-def held_line(date, ed, hr, newp):
-    if hr == 'moved':
-        return ('Dated line, %s, b775 under `(R385)`(4)(e), text [13]\'s paragraph on other documents and the author\'s answer (moved): %s, '
-                'whose five changes all stand in the source, is moved byte for byte to %s (sha256 opening %s), with the edition of The Residue '
-                'of the Riemann Hypothesis, `%s`; phase1.5/method/THE_LOAD_BEARING_MAP.md :71 is not edited.' % (
-                    date, HELD, newp, HELD_SHA16, ed['new_path']))
-    return ('Dated line, %s, b775 under `(R385)`(4)(e), text [13]\'s paragraph on other documents and the author\'s answer (stays): %s, whose '
-            'five changes all stand in the source, stays where it is and unedited; its move to the archive waits for the author\'s word.' % (
-                date, HELD))
-
-
-def move_file(root, old, newp, sha16, head):
-    """copy <old>'s bytes to <newp> under <root>, read them back, remove <old>; refused where the bytes are not HEAD's or the digest named,
-    or where <newp> stands already."""
-    po, pn = os.path.join(root, *old.split('/')), os.path.join(root, *newp.split('/'))
-    ob = open(po, 'rb').read()
-    if E.sha(ob)[:16] != sha16 or ob != head:
-        E.die('THE MOVE OF %s: ITS BYTES ARE NOT HEAD`S OR NOT sha256 %s; NOTHING MOVED' % (old, sha16))
-    if os.path.exists(pn):
-        E.die('THE MOVE OF %s: %s STANDS ALREADY; NOTHING MOVED' % (old, newp))
-    os.makedirs(os.path.dirname(pn), exist_ok=True)
-    with open(pn, 'wb') as f:
-        f.write(ob)
-    if open(pn, 'rb').read() != ob:
-        E.die('THE MOVE OF %s: THE COPY READ BACK UNEQUAL (THE COPY WRITTEN, THE OLD PATH KEPT; READ BOTH)' % old)
-    os.remove(po)
-    return True
+def held_line(date, ed):
+    """the author's word on data/b775_put_8.json, 8.2: the file neither moved nor edited; one dated line at OPEN_TRAILS' end."""
+    return ('Dated line, %s, b775 under `(R385)`(4)(e), with the edition of The Residue of the Riemann Hypothesis (`%s`), on the author\'s '
+            'word of %s (8.2): %s (sha256 opening %s) is neither moved nor edited at this act. Its five changes stand in the source, and its '
+            'move to the archive waits for an act whose tool has a route for a move, committed and tested before it runs.' % (
+                date, ed['new_path'], date, HELD, HELD_SHA16))
 
 
 # ================================================================================ THE READ
@@ -638,7 +618,7 @@ def read_named(src, rows, texts, base, ed):
 # ================================================================================ THE COMPOSITION OF ONE KEY
 def compose_key(key, ans, date, base, CL, X, ed):
     """the pieces for one key: dict(reg, err, ot, dated, orders, skipped, move, closing, checks); base: {path: text at HEAD}."""
-    pieces = dict(reg=None, err=[], ot=None, dated=[], orders=[], skipped=[], move=None, closing=list(CLOSING.get(key, [])), checks=[])
+    pieces = dict(reg=None, err=[], ot=None, dated=[], orders=[], skipped=[], closing=list(CLOSING.get(key, [])), checks=[])
     parts, notes = [], []
     text = (ed or {}).get('text') or ''
     for pid, ln, anchor, gate, words in ROWS.get(key, []):
@@ -683,7 +663,7 @@ def compose_key(key, ans, date, base, CL, X, ed):
         sec4 = section4(text)
         if ans.get('doors') in ('end', 'beneath'):
             ot_lines.append(doors_line(date, ed, sec4))
-            ot_items.append(('the line of (4)(g), the five-door table`s new place', 'data/b775_put_8.json question 1, the answer %s' % ans['doors']))
+            ot_items.append(('the line of (4)(g), the five-door table\'s new place', 'data/b775_put_8.json question 1, the answer %s' % ans['doors']))
             if ans['doors'] == 'beneath':
                 pieces['dated'].append((ARCH_OT2, 1278, doors_beneath(date, ed, sec4)))
             pieces['checks'].append(('section 4 of the edition, which the line of (4)(g) names: "%s"' % (sec4 or 'NOT FOUND'), bool(sec4)))
@@ -702,12 +682,9 @@ def compose_key(key, ans, date, base, CL, X, ed):
         notes.append((pid, s))
         pieces['checks'].append(('the edition`s words counted: %d' % w, w > 0))
     if key == 'P13':
-        hr = ans.get('held_residue')
-        newp = 'archive/%s-b775-held/%s' % (date, HELD)
-        if hr == 'moved':
-            pieces['move'] = (HELD, newp, HELD_SHA16)
-        ot_lines.append(held_line(date, ed, hr, newp))
-        ot_items.append(('the line on the held residue file', 'text [13] :29 and data/b775_put_8.json question 2, the answer %s' % hr))
+        ot_lines.append(held_line(date, ed))
+        ot_items.append(('the line on the held residue file, which stays where it is', 'text [13] :29 and the author\'s word on '
+                                                                                         'data/b775_put_8.json question 2'))
         if ans.get('premise') == 'line':
             ot_lines.append(X['premise'].replace('<date>', date).replace('<its file>', ed['new_path']))
             ot_items.append(('the line on W-ORD-PREMISE-NONTRIVIALZEROEXISTSINSTRIP', 'text [13] :29 and data/b775_put_8.json question 4, the answer line'))
@@ -732,7 +709,7 @@ def compose_key(key, ans, date, base, CL, X, ed):
                                 'Title cell as it stands at `REGISTRY.md:218`).' % (ed['title'], c[1])))
         if ans.get('display172') == 'words':
             ot_lines.append(X['display172'])
-            ot_items.append(('the fact item for the display at the source`s :172', 'text [16] :15, :23 and data/b775_put_8.json question 3, the answer words'))
+            ot_items.append(('the fact item for the display at the source\'s :172', 'text [16] :15, :23 and data/b775_put_8.json question 3, the answer words'))
         else:
             pieces['skipped'].append('P16: the fact item for the display at :172 not written, by the answer display172=navigator')
             pieces['closing'].append('The fact item for the display at phase1.5/rcurve/R_CURVE_CRITERION.md :172 waits for the navigator`s words.')
@@ -749,10 +726,24 @@ def compose_key(key, ans, date, base, CL, X, ed):
                                     t_span(CL, T7_REG), date, n)))
         pieces['err'].append(('E-%s-%d' % (date, n), '(T)(7)`s erratum', erratum_by(CL, T7_ERRATUM, ans, date, n)))
         n += 1
-        ot_lines += [fact_line(None, 'part 2\'s (T)(7) as written', w) for w in t_items(CL, T7_FACTS)]
+        f7 = t_items(CL, T7_FACTS)
+        three = sorted(nm for nm, _l in ARCHIVED)
+        pieces['checks'].append(('(T)(7)`s second fact item names the three orders of the archive of 24 August, its first none',
+                                 len(f7) == 2 and all(nm in f7[1] and nm not in f7[0] for nm in three)))
+        if ans.get('archived') == 'as_written':
+            ot_lines += [fact_line(None, 'part 2\'s (T)(7) as written', w) for w in f7]
+            pieces['orders'] = three
+            what7 = ('(T)(7)\'s two fact items, one line each, the second entering by the roster\'s rule the three orders it names, and the fact '
+                     'item of the edition\'s section 5')
+        else:
+            ot_lines.append(fact_line(None, 'part 2\'s (T)(7) as written', f7[0]))
+            pieces['skipped'].append('P18: (T)(7)`s second fact item, naming the three orders, not written, by the answer archived=held')
+            pieces['closing'].append('(T)(7)`s second fact item is owed: the author`s word gives each of the three orders a condition or retires '
+                                     'it, their latest lines printed here (the answer archived=held).')
+            what7 = '(T)(7)\'s first fact item and the fact item of the edition\'s section 5'
         ot_lines.append(fact_line('THE NEXT EDITION OF phase2/method/THE_EULER_SPECIFICATION.md', 'part 2\'s (T)(7), the edition\'s section 5, as written',
                                   t_span(CL, T7_EULER)))
-        ot_items.append(('(T)(7)\'s fact items, one line each, and the fact item of the edition\'s section 5', 'relay data/b775_clauses.txt :176-:187'))
+        ot_items.append((what7, 'relay data/b775_clauses.txt :176-:187 and data/b775_put_10.json'))
         sub = subtitle_of(text)
         pieces['checks'].append(('the edition`s subtitle is (T)(7)`s, xi read for ξ: "%s"' % (sub or 'NOT READ'),
                                  bool(sub) and sub.replace('ξ', 'xi') == T7_SUBTITLE))
@@ -906,7 +897,7 @@ def run(mode, key, indir, ans_path, edition_file=None):
     fields_left = sorted(set(re.findall(r'<(?:date|n|act|ruling|tail|its file)>|‹[^›]+›', text)))
     ticks = [l[:40] for l in text.split(NL) if l.count('`') % 2]
     srcs = sources_of(texts)
-    touched = sorted(set(new) | (set(pieces['move'][:2]) if pieces['move'] else set()))
+    touched = sorted(new)
     from standing import orders as O
     ob = dict(O.read(base[OT].split(NL)))
     oa = dict(O.read(new.get(OT, base[OT]).split(NL)))
@@ -948,7 +939,7 @@ def run(mode, key, indir, ans_path, edition_file=None):
             ', '.join(':%s' % h for _n, _l, h, _v, _t in arch)), all(h == ln and not live for _n, ln, h, live, _t in arch)))
     bad = [r for r in rows if r['verdict'] != 'AGREES']
     ok = all(o for _w, o in ctl) and not bad
-    nothing = not new and not pieces['move']
+    nothing = not new
     need = ('versions',) + NEEDS.get(key, ())
     Wl = ['%s -- (R385)(4)(e), (4)(g) AND (6): THE LINES OF TEXT %s, %s by tools/b775_lines.py %s; the papers` repository at HEAD %s' % (
         ACT, key, E.utc(), mode, pp_head[:8]), '',
@@ -967,16 +958,14 @@ def run(mode, key, indir, ans_path, edition_file=None):
         for nm, ln, _h, _v, t in arch:
             nn, _w = E.screened(t)
             Wl.append('  %s, %s :%d: %s' % (nm, ARCH_OT2, ln, '<withheld: the screens flag it>' if nn or E.idcount(t, I) else t))
-    if pieces['move']:
-        Wl += ['', '## THE MOVE: %s -> %s (sha256 opening %s)%s' % (pieces['move'] + ('' if mode == 'write' else '; composed, not made in the dry',))]
     if pieces['skipped']:
         Wl += ['', '## NOT WRITTEN BY AN ANSWER'] + ['  ' + s for s in pieces['skipped']]
     if pieces['closing']:
         Wl += ['', '## FOR THE CLOSING'] + ['  ' + s for s in pieces['closing']]
-    Wl += ['', '### ### **THE LINES OF TEXT %s: REGISTRY %s ; ERRATA %s ; OPEN_TRAILS %s ; DATED LINES %d ; MOVE %s ; THE NAMED LINES READ %d, AGREE %d ; '
+    Wl += ['', '### ### **THE LINES OF TEXT %s: REGISTRY %s ; ERRATA %s ; OPEN_TRAILS %s ; DATED LINES %d ; THE NAMED LINES READ %d, AGREE %d ; '
            'CONTROLS %d OF %d AS WANTED ; %s.**' % (
                key, 'ONE BLOCK' if pieces['reg'] else 'NONE', ', '.join(n for n, _w, _e in pieces['err']) or 'NONE',
-               '%d LINES' % len(pieces['ot']) if pieces['ot'] else 'NONE', len(pieces['dated']), 'ONE' if pieces['move'] else 'NONE', len(rows),
+               '%d LINES' % len(pieces['ot']) if pieces['ot'] else 'NONE', len(pieces['dated']), len(rows),
                sum(1 for r in rows if r['verdict'] == 'AGREES'), sum(1 for _w, o in ctl if o), len(ctl),
                ('NOTHING TO WRITE' if nothing else ('WRITTEN' if mode == 'write' else 'DRY, NOTHING WRITTEN')) if ok else 'HELD')]
     print(NL.join(Wl))
@@ -993,13 +982,10 @@ def run(mode, key, indir, ans_path, edition_file=None):
         with open(os.path.join(PP, *p.split('/')), 'rb') as f:
             if f.read().decode('utf-8') != t:
                 E.die('%s: THE WRITTEN FILE IS NOT THE COMPOSED BYTES (THE PAPERS` FILE WRITTEN; READ IT)' % p)
-    if pieces['move']:
-        old, newp, sha16 = pieces['move']
-        move_file(PP, old, newp, sha16, E.git(PP, 'show', 'HEAD:' + old, raw=True))
     row = dict(key=key, at=E.utc(), pp_head=pp_head, answers=dict((k, ans[k]) for k in need), edition=ed['new_path'],
                files=dict((p, dict(lines_before=len(base[p].split(NL)) - 1, lines_after=len(t.split(NL)) - 1, sha256=E.sha(t))) for p, t in new.items()),
                errata=[n for n, _w, _e in pieces['err']], orders=want_moved, dated=['%s :%d' % (p, l) for p, l, _d in pieces['dated']],
-               moved=list(pieces['move'][:2]) if pieces['move'] else None, pieces_sha256=E.sha(text), reads=rows,
+               pieces_sha256=E.sha(text), reads=rows,
                controls=[[w, o] for w, o in ctl], skipped=pieces['skipped'], closing=pieces['closing'],
                printed=[dict(order=nm, line=ln, sha256=E.sha(t)[:16]) for nm, ln, _h, _v, t in arch])
     J = json.load(io.open(rel(LJSON), encoding='utf-8')) if os.path.isfile(rel(LJSON)) else dict(act=ACT, rows={})
@@ -1012,15 +998,13 @@ def run(mode, key, indir, ans_path, edition_file=None):
          'lines themselves stand in the papers` repository at the commit that takes each edition' % J['at'], '']
     for k in sorted(J['rows'], key=lambda x: int(x[1:])):
         r = J['rows'][k]
-        B.append('  %-4s %s | %s | errata %s | orders %s | dated %s | moved %s | reads %d, agree %d | %s' % (
+        B.append('  %-4s %s | %s | errata %s | orders %s | dated %s | reads %d, agree %d | %s' % (
             k, r['at'], ' ; '.join('%s %d -> %d (%s)' % (p, f['lines_before'], f['lines_after'], f['sha256'][:16]) for p, f in r['files'].items()),
-            ', '.join(r['errata']) or 'none', ', '.join(r['orders']) or 'none', ', '.join(r['dated']) or 'none',
-            ' -> '.join(r.get('moved') or []) or 'none', len(r['reads']), sum(1 for x in r['reads'] if x['verdict'] == 'AGREES'), r['edition']))
+            ', '.join(r['errata']) or 'none', ', '.join(r['orders']) or 'none', ', '.join(r['dated']) or 'none', len(r['reads']), sum(1 for x in r['reads'] if x['verdict'] == 'AGREES'), r['edition']))
     B += ['', '### ### **THE LINES WRITTEN FOR %d TEXT(S).**' % len(J['rows'])]
     E.put(rel(LBANK), NL.join(B) + NL)
     print('')
-    print('written %s in the papers` repository%s; %s and %s' % (', '.join(sorted(new)), (' ; moved %s -> %s' % pieces['move'][:2]) if pieces['move'] else '',
-                                                               LBANK, LJSON))
+    print('written %s in the papers` repository; %s and %s' % (', '.join(sorted(new)), LBANK, LJSON))
     return 0
 
 
@@ -1146,16 +1130,25 @@ def controls():
          and w_172.startswith('FACT ITEM, THE LEVEL CURVES OF THE REAL PART OF XI') and w_172.endswith(':15 and :23.') and "Re(ξ'/ξ)" in w_172
          and w_cat.startswith('Dated line, <date>, b775') and 'ERRATA E-<date>-<n>' in w_cat and w_cat.endswith('not rewritten.'))
     trail2 = ['# trail', '', '`W-ORD-PREMISE-NONTRIVIALZEROEXISTSINSTRIP` ENTERED at b1.', '']
+    f7c = t_items(CL, T7_FACTS)
+    three = sorted(nm for nm, _l in ARCHIVED)
     lines2 = [t_span(CL, T3_ORDER), t_span(CL, T6_ORDER), t_span(CL, T6_PIECE),
-              w_prem.replace('<date>', '2026-12-02').replace('<its file>', 'x.md')] + [
-        fact_line(None, 'part 2\'s (T)(7) as written', w) for w in t_items(CL, T7_FACTS)] + [
+              w_prem.replace('<date>', '2026-12-02').replace('<its file>', 'x.md'), held_line('2026-12-02', dict(new_path='x.md')),
+              fact_line(None, 'part 2\'s (T)(7) as written', f7c[0])] + [
         fact_line(None, 'part 2\'s (T)(4) as written', w) for w in t_items(CL, T4_FACTS)]
-    ob2, oa2 = dict(O.read(trail2)), dict(O.read(trail2 + [x for l in lines2 for x in (l, '')]))
-    mv2 = sorted(x for x in set(ob2) | set(oa2) if (ob2.get(x) or {}).get('status') != (oa2.get(x) or {}).get('status'))
-    case('(19) the roster over a planted trail holding the premise order, with (T)(3), (T)(6), its further piece, the premise line and the '
-         'fact items of (T)(4) and (T)(7) appended: exactly W-ORD-FINITE-RANGE-PREMISE and W-ORD-PAIR-TWO-THREE-REACH moved, each OPEN; '
-         'moved read %s' % (', '.join(mv2) or 'none'),
-         lambda: mv2 == ['W-ORD-FINITE-RANGE-PREMISE', 'W-ORD-PAIR-TWO-THREE-REACH'] and all(oa2[x]['status'] == 'OPEN' for x in mv2))
+
+    def mvd(lines):
+        ob, oa = dict(O.read(trail2)), dict(O.read(trail2 + [x for l in lines for x in (l, '')]))
+        return sorted(x for x in set(ob) | set(oa) if (ob.get(x) or {}).get('status') != (oa.get(x) or {}).get('status')), oa
+    mv2, oa2 = mvd(lines2)
+    mv3, oa3 = mvd(lines2 + [fact_line(None, 'part 2\'s (T)(7) as written', f7c[1])])
+    two = ['W-ORD-FINITE-RANGE-PREMISE', 'W-ORD-PAIR-TWO-THREE-REACH']
+    case('(19) the roster over a planted trail holding the premise order, with (T)(3), (T)(6), its further piece, the premise line, the held '
+         'residue line and the fact items of (T)(4) and (T)(7)`s first appended: exactly the two orders (T)(3) and (T)(6) enter, each OPEN; with '
+         '(T)(7)`s second fact item, the three orders it names besides, each OPEN (the roster`s first mention outside a quotation); moved read '
+         '%s / %s' % (', '.join(mv2) or 'none', ', '.join(mv3) or 'none'),
+         lambda: mv2 == two and all(oa2[x]['status'] == 'OPEN' for x in mv2) and mv3 == sorted(two + three)
+         and all(oa3[x]['status'] == 'OPEN' for x in mv3))
     breg = plant_base({90: ('d1-8', '`day1/ONE_PAGE_PROOF.md`')})[REG]
     a_app = dict(a_none, rows_unnamed='appended')
     pr = compose_key('P1', a_app, '2026-12-02', plant_base({90: ('d1-8', '`day1/ONE_PAGE_PROOF.md`')}), CL, {}, ed)
@@ -1175,22 +1168,18 @@ def controls():
          and _exits(lambda: parse_e85(e85t.replace('---- [F]', '---- [G]'))))
     tmp = tempfile.mkdtemp(prefix='b775lines_')
     try:
-        os.makedirs(os.path.join(tmp, 'p'))
-        hb = b'held bytes\n'
-        open(os.path.join(tmp, 'p', 'h.md'), 'wb').write(hb)
-        okm = move_file(tmp, 'p/h.md', 'archive/d-b775-held/p/h.md', E.sha(hb)[:16], hb)
-        moved_ok = okm and not os.path.exists(os.path.join(tmp, 'p', 'h.md')) and open(os.path.join(tmp, 'archive', 'd-b775-held', 'p', 'h.md'), 'rb').read() == hb
-        open(os.path.join(tmp, 'p', 'g.md'), 'wb').write(hb)
-        refused = _exits(lambda: move_file(tmp, 'p/g.md', 'archive/x/g.md', '0' * 16, hb)) and os.path.exists(os.path.join(tmp, 'p', 'g.md')) \
-            and not os.path.exists(os.path.join(tmp, 'archive', 'x', 'g.md'))
+        os.makedirs(os.path.join(tmp, 'e85'))
+        with open(os.path.join(tmp, 'e85', 'x.md'), 'wb') as f:
+            f.write(b'x' * E85_SIZE)
         e85_none = find_e85(tmp) is None
     finally:
         # ### only the folder this control made: directly under the temp folder, by its own prefix
         if os.path.normcase(os.path.dirname(tmp)) == os.path.normcase(os.path.abspath(tempfile.gettempdir())) and \
                 os.path.basename(tmp).startswith('b775lines_'):
             shutil.rmtree(tmp, ignore_errors=True)
-    case('(22) a move in a planted folder: the bytes copied, read back equal, the old path removed; PLANTED: a wrong digest refused, nothing '
-         'moved; the delivered erratum not found where it is not', lambda: moved_ok and refused and e85_none)
+    case('(22) PLANTED: a file of the delivered erratum`s size and another digest not taken for it; the held residue`s one answer stays, the '
+         'tool holding no route that moves a file (the author`s word on data/b775_put_8.json, 8.2)',
+         lambda: e85_none and OPTIONS['held_residue'] == ('stays',) and 'move_file' not in globals())
     a14 = dict(versions='major', errata_form='errata')
     b14 = plant_base({483: ('1.5c-16', '`phase1.5/spectral/BALANCE_AND_POSITIVITY.md`'), 189: ('1.5d-4', '`phase1.5/spectral/GRH_CASCADE.md`'),
                       1092: ('1.5c-18', '`THE_CLAUSE_AND_ITS_COMPILED_FACES.md`'), 1093: ('1.5c-19', '`THE_CLAUSE_AT_THE_DIRICHLET_INSTANCE.md`')})
@@ -1201,14 +1190,18 @@ def controls():
          lambda: p14['reg'] and '| `REGISTRY.md:483` | 1.5c-16 |' in p14['reg'] and 'No file of the four is removed.' in p14['reg']
          and [n for n, _w, _e in p14['err']] == ['E-2026-12-02-2'] and len(p14['ot']) == 5 and p14['orders'] == ['W-ORD-FINITE-RANGE-PREMISE']
          and all(o for _w, o in p14['checks']) and not RID.refusals(b14[REG], apply_pieces(p14, b14)[REG]))
-    a18 = dict(versions='major', errata_form='as_written')
+    a18 = dict(versions='major', errata_form='as_written', archived='as_written')
     b18 = plant_base({230: ('1.5h-8', '`phase1.5/method/INVARIANCE_BARRIERS.md`'), 264: ('p2-4', '`phase2/method/E_DIFFICULTY_THEOREM.md`')})
     e18 = dict(ed, text='# Invariance Barriers in Analytic Number Theory\n\n## Six Tools on Which ξ and an Epstein Zeta Function Agree\n')
     p18 = compose_key('P18', a18, '2026-12-02', b18, CL, {}, e18)
-    case('(24) text [18] with errata_form=as_written: the block carrying (T)(7)`s REGISTRY sentences and the erratum`s number, the erratum '
-         'as written, the head and three fact items, no order moved, the subtitle read with xi for ξ',
+    p18h = compose_key('P18', dict(a18, archived='held'), '2026-12-02', b18, CL, {}, e18)
+    case('(24) text [18] with errata_form=as_written and archived=as_written: the block carrying (T)(7)`s REGISTRY sentences and the '
+         'erratum`s number, the erratum as written, the head, two fact items and section 5`s, the three archived orders wanted, the subtitle '
+         'read with xi for ξ; with archived=held, the second fact item not written, no order wanted, the item named for the closing',
          lambda: p18['reg'] and 'ERRATA E-2026-12-02-2.' in p18['reg'] and p18['err'][0][2].startswith('## E-2026-12-02-2\n\nHeading: ')
-         and len(p18['ot']) == 4 and p18['orders'] == [] and all(o for _w, o in p18['checks']) and 'THE_EULER_SPECIFICATION.md' in p18['ot'][3])
+         and len(p18['ot']) == 4 and p18['orders'] == sorted(nm for nm, _l in ARCHIVED) and all(o for _w, o in p18['checks'])
+         and 'THE_EULER_SPECIFICATION.md' in p18['ot'][3] and len(p18h['ot']) == 3 and p18h['orders'] == []
+         and 'archived=held' in p18h['skipped'][0] and all(o for _w, o in p18h['checks']) and 'THE_EULER_SPECIFICATION.md' in p18h['ot'][2])
     b10 = plant_base({503: ('1.5a-5', '`phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE.md`')})
     e10 = dict(ed, text='# Paths\n\n## 4. The five doors\n', new_path='phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE_v1_0.md', version='v1.0')
     p10h = compose_key('P10', dict(versions='major', doors='held', catalogos='held'), '2026-12-02', b10, CL, dict(e85=(eE, eF)), e10)
@@ -1222,13 +1215,15 @@ def controls():
          and 'ERRATA E-2026-12-02-2:' in n10[CATALOGOS].split(NL)[443] and n10[ARCH_OT2].split(NL)[1279].startswith('Dated line, 2026-12-02'))
     b13 = plant_base({905: ('1.5a-8', '`phase1.5/proofs/THE_RESIDUE_OF_RH.md`')})
     e13 = dict(ed, text='# R\n\n| T4 | a |\n| T6 | b |\n| T8 | c |\n| R1 | d |\n', new_path='phase1.5/proofs/THE_RESIDUE_OF_RH_v2_0.md')
-    p13m = compose_key('P13', dict(versions='major', held_residue='moved', premise='line'), '2026-12-02', b13, CL, dict(premise=w_prem), e13)
-    p13s = compose_key('P13', dict(versions='major', held_residue='stays', premise='none'), '2026-12-02', b13, CL, {}, e13)
-    case('(26) text [13]: moved and line, the move composed to the archive folder of the date, the held line and the premise line with the '
-         'file filled, the word count noted; stays and none, no move, the held line alone, the premise line named as not written',
-         lambda: p13m['move'] == (HELD, 'archive/2026-12-02-b775-held/' + HELD, HELD_SHA16) and len(p13m['ot']) == 3
-         and 'THE_RESIDUE_OF_RH_v2_0.md' in p13m['ot'][2] and '<' not in p13m['ot'][2] and 'its word count' in p13m['reg']
-         and p13s['move'] is None and len(p13s['ot']) == 2 and 'stays where it is' in p13s['ot'][1] and 'premise=none' in p13s['skipped'][0])
+    p13l = compose_key('P13', dict(versions='major', held_residue='stays', premise='line'), '2026-12-02', b13, CL, dict(premise=w_prem), e13)
+    p13n = compose_key('P13', dict(versions='major', held_residue='stays', premise='none'), '2026-12-02', b13, CL, {}, e13)
+    case('(26) text [13]: the held residue line in the author`s words of 8.2 (neither moved nor edited, its move waiting for a tool with a '
+         'route for one), naming the edition; with premise=line, the premise line with its date and file filled; with premise=none, the held '
+         'line alone and the premise line named as not written; the word count noted; no order wanted',
+         lambda: len(p13l['ot']) == 3 and 'is neither moved nor edited at this act' in p13l['ot'][1]
+         and p13l['ot'][1].endswith('a route for a move, committed and tested before it runs.') and 'THE_RESIDUE_OF_RH_v2_0.md' in p13l['ot'][1]
+         and 'THE_RESIDUE_OF_RH_v2_0.md' in p13l['ot'][2] and '<' not in p13l['ot'][2] and 'its word count' in p13l['reg']
+         and len(p13n['ot']) == 2 and 'premise=none' in p13n['skipped'][0] and p13l['orders'] == [] and 'move' not in p13l)
     b16 = plant_base({218: ('1.5g-4', '`phase1.5/rcurve/R_CURVE_CRITERION.md`')})
     p16 = compose_key('P16', dict(versions='major', display172='words'), '2026-12-02', b16, CL, dict(display172=w_172), dict(ed, title='New'))
     b11 = plant_base({509: ('1.5a-6', '`phase1.5/proofs/THE_UNCONDITIONAL_SURROUND.md`')})
