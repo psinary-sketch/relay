@@ -236,8 +236,19 @@ def build_terminals(lines):
     return out
 
 
+def lake_libs(text):
+    """the libraries a lakefile builds: (the module prefixes its `.submodules` globs take, the roots it names)."""
+    return set(re.findall(r'\.submodules\s+`([\w.]+)', text)), set(re.findall(r'roots\s*:=\s*#\[\s*`([\w.]+)', text))
+
+
+def built_by(path, subs, roots):
+    mod = path[:-len('.lean')].replace('/', '.')
+    return mod in roots or any(mod.startswith(s + '.') for s in subs)
+
+
 def p7_read():
-    """[(cell, files, sorry, axioms, terminals printed, all DERIVES within the three, verdict)] and the build's facts."""
+    """[(cell, files, sorry, axioms, terminals printed, all DERIVES within the three, built, vacuous, verdict)] and the build's facts.
+    A cell whose files declare no terminal of the print is VACUOUS on that arm: its 0/0 rests on the source read and the build's exit."""
     k, c = SK18
     bank, a, z, run = SK18_BUILD
     L = io.open(rel(bank), encoding='utf-8').read().split(NL)
@@ -248,6 +259,8 @@ def p7_read():
     if tree.returncode:
         raise ValueError('SIDE-kernel v1.8`s commit not in the clone')
     paths = [p for p in tree.stdout.decode('utf-8', 'replace').split('\n') if p.endswith('.lean')]
+    lake = subprocess.run(['git', '-C', 'D:/' + k, 'show', '%s:lakefile.lean' % c], capture_output=True).stdout.decode('utf-8', 'replace')
+    subs, roots = lake_libs(lake)
     rows = []
     for cell, pats in P7_CELLS:
         fs = [p for p in paths if any((os.path.basename(p) == q) or (q.endswith('*') and os.path.basename(p).startswith(q[:-1])) for q in pats)]
@@ -267,9 +280,21 @@ def p7_read():
                         declared.add(fn)
         tp = [n for n in term if n in declared]
         within = all(term[n][0] == 'DERIVES' and all(x in STANDARD for x in term[n][1]) for n in tp)
-        verdict = 'CONFIRMED 0/0' if fs and ok_build and s_n == 0 and a_n == 0 and within else ('READ %d/%d' % (s_n, a_n) if fs else 'NO FILE')
-        rows.append(dict(cell=cell, files=fs, sorry=s_n, axioms=a_n, terminals=len(tp), within=within, verdict=verdict))
-    return rows, dict(run=run, bank=bank, lines='%d-%d' % (a, z), build_ok=ok_build, terminals=len(term), commit=c[:8])
+        built = bool(fs) and all(built_by(p, subs, roots) for p in fs)
+        if not fs:
+            verdict = 'NO FILE'
+        elif not built:
+            verdict = 'NOT IN THE BUILD'
+        elif not ok_build:
+            verdict = 'NO BUILD RECORD'
+        elif s_n == 0 and a_n == 0 and within:
+            verdict = 'CONFIRMED 0/0'
+        else:
+            verdict = 'READ %d/%d' % (s_n, a_n)
+        rows.append(dict(cell=cell, files=fs, sorry=s_n, axioms=a_n, terminals=len(tp), within=within, built=built, vacuous=len(tp) == 0,
+                         verdict=verdict))
+    return rows, dict(run=run, bank=bank, lines='%d-%d' % (a, z), build_ok=ok_build, terminals=len(term), commit=c[:8],
+                      subs=sorted(subs), roots=sorted(roots))
 
 
 def p7_apply(text, rows):
@@ -279,8 +304,8 @@ def p7_apply(text, rows):
     for r in rows:
         if r['verdict'] == 'CONFIRMED 0/0':
             continue
-        if r['verdict'] == 'NO FILE':
-            raise ValueError('text [7]`s cell %s names no file at v1.8' % r['cell'])
+        if not r['verdict'].startswith('READ '):
+            raise ValueError('text [7]`s cell %s reads %s at v1.8' % (r['cell'], r['verdict']))
         hit = [i for i, l in enumerate(L) if l.startswith('| %s |' % r['cell']) and l.rstrip().endswith('| 0/0 |')]
         if len(hit) != 1:
             raise ValueError('text [7]`s cell %s found %d times' % (r['cell'], len(hit)))
@@ -548,11 +573,18 @@ def route_p7(bank):
          '### the build record: run %d, relay %s :%s (build exit 0 and gate DERIVES read from its verdict: %s ; terminals printed %d) ; the '
          'files at %s by git show in the clone, comments stripped, `sorry` in code and axiom declarations counted' % (
              facts['run'], facts['bank'], facts['lines'], facts['build_ok'], facts['terminals'], facts['commit']), '',
-         '## cell | files at v1.8 | sorry | axiom declarations | the build`s terminals declared in them, each DERIVES within the three | verdict']
+         '### the lakefile at %s builds the submodules of %s and the roots %s; a cell`s files are read as built where each falls under them' % (
+             facts['commit'], ', '.join(facts['subs']) or 'none', ', '.join(facts['roots']) or 'none'), '',
+         '## cell | files at v1.8 | sorry | axiom declarations | the build`s terminals declared in them, each DERIVES within the three | built '
+         'by the lakefile`s globs | verdict']
     for r in rows:
-        L.append('  %s | %s | %d | %d | %d, %s | %s' % (r['cell'], ', '.join(r['files']) or 'none', r['sorry'], r['axioms'], r['terminals'],
-                                                     'WITHIN' if r['within'] else 'NOT WITHIN', r['verdict']))
-    v = '### ### **TEXT [7]`S CELLS: CONFIRMED %d OF %d.**' % (sum(1 for r in rows if r['verdict'] == 'CONFIRMED 0/0'), len(rows))
+        L.append('  %s | %s | %d | %d | %s | %s | %s' % (
+            r['cell'], ', '.join(r['files']) or 'none', r['sorry'], r['axioms'],
+            ('0, VACUOUS ON THIS ARM' if r['vacuous'] else '%d, %s' % (r['terminals'], 'WITHIN' if r['within'] else 'NOT WITHIN')),
+            'yes' if r['built'] else 'no', r['verdict']))
+    ok = [r for r in rows if r['verdict'] == 'CONFIRMED 0/0']
+    v = ('### ### **TEXT [7]`S CELLS: CONFIRMED %d OF %d, %d OF THEM VACUOUS ON THE TERMINAL ARM (no terminal of the print declared in the '
+         'cell`s files, its 0/0 resting on the source read and the build`s exit alone).**' % (len(ok), len(rows), sum(1 for r in ok if r['vacuous'])))
     L += ['', v]
     print(NL.join(L))
     if bank:
@@ -633,6 +665,14 @@ def route_controls():
          lambda: p7_apply('| `Layer1.lean` | x | 0/0 |', [dict(cell='`Layer1.lean`', verdict='READ 1/0', sorry=1, axioms=0)]) ==
          ('| `Layer1.lean` | x | 1/0 |', ['`Layer1.lean`']))
     case('class_scheme`s own fixtures hold, both polarities', lambda: CS.self_test(verbose=False) is True)
+    lk = 'lean_lib Kernel where\n  globs := #[.submodules `Kernel]\nlean_lib Bridge where\n  globs := #[.submodules `Bridge]\nlean_lib M where\n  roots := #[`MetaKernel]\n'
+    case('the lakefile`s libraries read: two submodule globs and one root', lambda: lake_libs(lk) == ({'Kernel', 'Bridge'}, {'MetaKernel'}))
+    case('a file under a glob built, a root built, a file under none not built',
+         lambda: built_by('Kernel/Layer1.lean', *lake_libs(lk)) and built_by('MetaKernel.lean', *lake_libs(lk))
+         and not built_by('legacy/Layer1.lean', *lake_libs(lk)) and not built_by('KernelX/A.lean', *lake_libs(lk)))
+    case('p7 cells: a cell not in the build refused, not rewritten',
+         lambda: raises(lambda: p7_apply('| `Layer1.lean` | x | 0/0 |', [dict(cell='`Layer1.lean`', verdict='NOT IN THE BUILD', sorry=0, axioms=0)]),
+                        'reads NOT IN THE BUILD'))
     case('THIS-EDITION by its file names the file', lambda: 'in the file `day1/X_v6_0.md`, and is not deposited.' in
          fill('P5', comp + '‹THIS-EDITION›\n', b'', base, '2026-12-02', reach, None, npath='day1/X_v6_0.md')[0])
     case('THIS-EDITION by its file with no file named refused',
