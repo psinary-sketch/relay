@@ -1,0 +1,93 @@
+{
+ "act": "b775",
+ "repository": "<account>/Leveled-Foundations-Safe",
+ "clone": {
+  "at": "2026-12-02T15:57:20Z",
+  "place": "../Leveled-Foundations-Safe (beside the relay)",
+  "remote": "https://github.com/<account>/Leveled-Foundations-Safe.git",
+  "clone_rc": 0,
+  "clone_print": "Cloning into '../Leveled-Foundations-Safe (beside the relay)'...\nwarning: You appear to have cloned an empty repository.",
+  "head": "push-b775-safe",
+  "unborn": true,
+  "autocrlf": "false",
+  "files": [],
+  "as_wanted": true
+ },
+ "create": {
+  "at": "2026-12-02T15:57:14Z",
+  "absent_before": true,
+  "absent_read": "GraphQL: Could not resolve to a Repository with the name '<account>/Leveled-Foundations-Safe'. (repository)",
+  "create_rc": 0,
+  "create_print": "https://github.com/<account>/Leveled-Foundations-Safe",
+  "view": {
+   "isPrivate": true,
+   "name": "Leveled-Foundations-Safe",
+   "visibility": "PRIVATE"
+  },
+  "view_rc": 0,
+  "as_wanted": true
+ },
+ "at": "2026-12-02T15:57:36Z",
+ "seed": {
+  "at": "2026-12-02T15:57:24Z",
+  "rc": 0,
+  "staged_equal": true,
+  "items": [
+   {
+    "name": "GATE.md",
+    "bytes": 1841,
+    "sha256": "901471f297c442a4b3adef242c6226eb461d2cc090e868b54902cb98b4926be3",
+    "blob": "98f0230e40f158f982c4e80ea8b7fbaf53dd05cb",
+    "source": "data/b775_clauses.txt :23-:41, (S)(3) as ruled"
+   },
+   {
+    "name": "build_lean_map.py",
+    "bytes": 20976,
+    "sha256": "3c87287e15c93b5d9d32c38c5fc127dc62b7b8b92e526a0cf26bd4e13242d72a",
+    "blob": "d0a784046e05f56a48ff471ed768325c679c7269",
+    "source": "tools/b775_safe_leanmap.py at the relay`s HEAD"
+   },
+   {
+    "name": "build_paper_map.py",
+    "bytes": 21778,
+    "sha256": "6ea232dee5fd195ea420a6ffe3b1beae5e8efbe6638d516272317e34e4ffcd6a",
+    "blob": "ec6ed3f91189afd8f6917876684cac92ca7d38b5",
+    "source": "tools/b775_safe_papermap.py at the relay`s HEAD"
+   }
+  ]
+ },
+ "commit": {
+  "at": "2026-12-02T15:57:31Z",
+  "rc": 0,
+  "sha": "7775b63492e246b2196eda761daeee08b2fc0c7e",
+  "subject": "Leveled Foundations Safe created: the gate as ruled (GATE.md) and the two builders of the generated files (build_lean_map.py, build_paper_map.py), each committed before its run; no paper inside yet",
+  "subject_equal": true,
+  "noreply": true,
+  "branch": "push-b775-safe"
+ },
+ "controls": {
+  "at": "2026-12-02T15:57:36Z",
+  "runs": [
+   {
+    "builder": "build_lean_map.py",
+    "run_from": "Leveled-Foundations-Safe/build_lean_map.py at 7775b634",
+    "rc": 0,
+    "verdict": "### ### **THE LEAN MAP BUILDER`S CONTROLS: 12 OF 12 AS WANTED.**",
+    "not_as_wanted": [],
+    "lines": 17,
+    "as_wanted": true
+   },
+   {
+    "builder": "build_paper_map.py",
+    "run_from": "Leveled-Foundations-Safe/build_paper_map.py at 7775b634",
+    "rc": 0,
+    "verdict": "### ### **THE PAPER MAP BUILDER`S CONTROLS: 21 OF 21 AS WANTED.**",
+    "not_as_wanted": [],
+    "lines": 26,
+    "as_wanted": true
+   }
+  ],
+  "clone_clean_after": true,
+  "as_wanted": true
+ }
+}
