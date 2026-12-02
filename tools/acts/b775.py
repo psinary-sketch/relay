@@ -9736,15 +9736,30 @@ def _trail_text_b775():
                   f['figs']['correspondence'], f['figs']['readme'], f['figs']['partners'], f['figs']['pins'],
                   f['figs10']['correspondence'], f['figs10']['readme'], f['figs10']['partners'], f['figs10']['pins']), '',
               '**The sealed tools at the record:** %s.' % ', '.join('%s %s' % (t_, v) for t_, v in sh), '',
-              '**Resolved by the seat, for the author’s strike:** %s.' % ap_(_for_author()), '',
+              '**Resolved by the seat, for the author’s strike:** %s.' % ap_(_for_author()).replace(T7_HELD_NAMES, T7_HELD_WORDS), '',
               '**Defects** (relay data/b775_defects.txt): %s.' % ('; '.join(_letters_now()) or 'none'), '',
               '**' + ' · '.join('%s %s' % (k2, _sv(S, k2)) for k2 in NK + SK) + '.** (the scores bank; the readings that waited, at the close)', '',
               '**Next:** %s.' % ap_(K.next_line()), '']
+    # ### b775, Component 4 (the Edit tool, 2026-12-02, event (149)): the Resolved line carried data/b775_misses.txt item (4) whole, which
+    # ### names (T)(7)'s three orders; the trail stands at OPEN_TRAILS' end, where tools/standing/orders.py would enter each by its first
+    # ### mention, and the author's word on question 10 keeps all three out of the live roster (data/b775_author_words_preseal.txt :73).
+    # ### The names given in words above, as b773 gave [G3]'s left-out order (the kept composer's line, record 35), and the composition
+    # ### refusing any trail that still carries one of them, before the roster's own guard
     tt_ = NL.join(rows_)
+    for o_ in T7_HELD:
+        if o_ in tt_:
+            sys.exit('### THE TRAIL NAMES %s, HELD OUT OF THE LIVE ROSTER BY THE AUTHOR`S WORD ON QUESTION 10, WHICH tools/standing/orders.py '
+                     'WOULD ENTER BY ITS FIRST MENTION -- NOTHING COMPOSED' % o_)
     rb_ = ORD.read(list(tl_) + tt_.split(NL))
     if [(n_, o_['status']) for n_, o_ in ra_] != [(n_, o_['status']) for n_, o_ in rb_]:
         sys.exit('### THE TRAIL WOULD MOVE THE ROSTER OF tools/standing/orders.py (%d orders before, %d with it) -- NOTHING COMPOSED' % (len(ra_), len(rb_)))
     return tt_
+
+
+T7_HELD = ('W-ORD-FACE-E-INDISTINGUISHABILITY', 'W-ORD-KAPPA-DISTRIBUTIVE', 'W-ORD-E-DIFFICULTY-DICHOTOMY')   # ### (T)(7)'s second fact item, held
+T7_HELD_NAMES = '%s, %s and %s' % T7_HELD   # ### as data/b775_misses.txt item (4) names them
+T7_HELD_WORDS = ('The three orders of its second fact item, each named in the closing and in no line of this trail, held out of the live '
+                 'roster by the author\'s word on question 10')
 
 
 def _trail_text_b775_b774mc():
