@@ -1,0 +1,81 @@
+b775 -- (T)(8): WHAT THE SEARCH FOUND, READ BY HAND, AND THE DIFFERENCE (part 2's (T)(8), data/b775_clauses.txt :188-:202; data/b775_misses.txt (5)) (2026-12-02)
+
+### every file is named by its sha256's opening, its size and its kind, never by its name, folder or path; each was read through the whole
+### mask (the home folder and the account name masked whole), a line carrying an identifier refused whole; the lines cited are the file's
+### own; nothing of the study is run, fetched, built or entered in any deposit.
+
+## THE ORDER
+  (T)(8) orders the search of the author's machine for three things, the list of the 100 functions, their zeros and a script, by file name
+    and by content, with paths masked; and three branches: all three found and the script reproducing the figures from them (banked, the
+    author ruling whether the tests return); some found and the figures not reproduced (what was found banked, the difference printed,
+    the tests out); none found (the closing says so with the bound, the order closing on the author's word). A script found is read whole
+    before it runs; a script needing a build, a fetch or a dispatch is not run (data/b775_misses.txt (5)).
+
+## THE SEARCH AND ITS BOUND (tools/b775_t8search.py, fourth form at relay 3cc4a89d; data/b775_t8_search.txt)
+  Three parts, each walked whole: the profile (:4205), drive C (:4) and drive D (:8), each with its folders entered and pruned by rule,
+    files seen and read, files over the cap read by stream, zip archives opened and their text members read, other archives counted as
+    not opened, bytes read and the unreadable; the verdict at :4214: LIST 0 ; ZEROS 1 ; SCRIPT 0 ; CODE 23 ; FIGURES 4,196 ; NAME HITS 721.
+  Pruned by what they are, and walked apart below: the relay and the papers' repository. Pruned by rule: version control, build trees,
+    caches, toolchains, an editor's extensions, the system's folders, and the profile's application data.
+  The unreadable, read by kind (scratch t8unread775.py): the profile 1, a file of 9,437,184 bytes at depth 1 refusing its opening; drive C
+    2, a log of 12,288 bytes at its root and a folder at depth 1 refusing its listing; drive D 2, two folders at its root refusing their
+    listing (Windows code 5).
+  The kinds as the tool reads them: LIST, fifty or more labels of the database's L-functions; ZEROS, a file whose name says zeros with a
+    thousand or more lines of numbers; SCRIPT, a program carrying a correlation and the database's or a conductor's mark; CODE, a text that
+    is not a program carrying a call of a correlation, a mark of code and the database's or a conductor's mark; FIGURES, a correlation
+    beside the study's figures.
+
+## THE TWO FOLDERS PRUNED BY WHAT THEY ARE, NOT WALKED
+  The relay and the papers' repository are pruned from every part by what they are; their tracked files are the record whose lack of the
+    study's data the order names, and each hit of the three parts was set beside both histories by its blob. A walk of the two by the
+    tool's own walker (scratch t8repos775.py, sent in the background at 19:02Z) was stopped by the host for low memory while the session
+    was idle, before it printed anything; no process of it stood after (19:11:5xZ), no capture was written, and the free memory read
+    4,694 MB after it. It is not sent again without the author's word, so the bound of this search leaves the two folders unwalked.
+
+## WHAT WAS FOUND
+  (a) A SCRIPT, IN FOURTEEN COPIES. Fourteen distinct files carry one appendix, "E.4 DCL ANALYSIS SCRIPTS", headed "DCL (Dirichlet
+    Convergence and L-functions) Analysis / Reproduce Chapter 10 computational validation": exported conversations and drafts of the
+    monograph, December 2025 to April 2026, each a text that is not a program (.md, one .html):
+      e002cd22840eda05 3,816,937 B a file ; 81b46da1139f73d3 1,673,219 B a member of an archive ; ec0841648d5e1302 1,014,018 B a member ;
+      fac856dd9a84d855 1,683,289 B a member, IN THE PAPERS' HISTORY ; a52c7c6c9e47b316 2,462,783 B .html, a member ;
+      17a83b74d4f92755 1,841,248 B a file ; 2a7eae09f89dec79 1,016,795 B a file ; a8ddc03342b295fa 1,674,006 B a file ;
+      c8014879de13b17d 1,682,993 B a file ; 910119afd2c46e06 1,687,441 B a file, IN THE PAPERS' HISTORY ; eb66152ba545ab5a 1,873,049 B a
+      member ; d65b4655e8d04add 1,894,035 B a member ; bfa2097e4805a844 1,553,188 B a member ; e3aaa9d704315485 1,700,333 B a member.
+    The script as one copy carries it (17a83b74d4f92755 :51541-:51660, read whole): generate_synthetic_L_function_data(n_functions=879,
+    true_convergence=True) fixes the seed (np.random.seed(42), :51562) and, for each of 879 rows, draws a score s ~ N(45, 15) and a zero
+    correlation 0.42 + N(0, 0.15) + (s - 45) x 0.01 (:51568-:51571), its docstring "Generates data with r ≈ +0.42" (:51559); with
+    true_convergence=False the zero correlation is N(0, 0.3) (:51575). dcl_phase1_analysis takes Pearson's r between the score and the
+    zero correlation (:51593). synthetic_control_test draws its "real data" and its control from the same generator (:51623, :51627).
+    The script reads no file, no list of functions and no zeros, and fetches nothing.
+  (b) THE FIGURES AS THE RECORD STATES THEM (17a83b74d4f92755): real L-functions, all n = 100, r = +0.3385, p = 0.0007; the "Goldilocks"
+    n = 56, r = +0.4183; synthetic, n = 879, r = -0.2127; synthetic "Goldilocks" n = 402, r = -0.1953 (:11628-:11638). The data's source:
+    the database, 100 L-functions with verified zeros, conductor 1 to 500, at least ten zeros (:11656-:11668). The method (:12125-:12139):
+    zeros = get_lmfdb_zeros(conductor=N) and r = pearson(...) over the spacings, with the eigenvalues of an operator built by modular_grid
+    and L_theta (:12105-:12111); a search of the file's definitions (18:58:19Z) found get_lmfdb_zeros at its one call (:12131) and no
+    definition of it, of modular_grid, of L_theta or of pearson. The same file states "879 L-functions from LMFDB, r=+0.42" (:36914).
+  (c) REPORTS OF THE STUDY WITHOUT ITS DATA (data/b775_events.txt (121)): a paper of 40,950 bytes (fa8b8f4110d45c08), a report of 24,056
+    bytes (5a09e8220fb42674, "Five Empirical Patterns from 879 L-Functions", naming PARI/GP, SageMath, Python and Odlyzko's tables and
+    the first 1,000 zeros of each function, and no list, file or script) and a summary of 6,325 bytes (1e21f1fd9d1b00b2).
+  (d) ZEROS OF ζ ALONE: the first 100 and the first 3,200 zeros of the Riemann zeta function (14.1347... to 3731.0751...; the second
+    39fce8df...), not of the study's functions (data/b775_events.txt (121)).
+  (e) FIVE OTHER CODE TEXTS, NOT THE STUDY'S: texts of November 2025 in no history (6879355b716a9a7d 250,031 B; 336d6d5ff9e5bf28
+    717,406 B; ceb8cf9d9e627ad6 1,634,787 B; 54d84094953d8553 1,845,958 B; 3cc24c07d41d81e4 1,566,828 B), fitting the eigenvalues of an
+    operator to the zeros of ζ taken from mpmath's zetazero (6879355b716a9a7d :1862-:1874, the first 100) and to the zeros of the
+    L-functions of χ3 and χ4 computed by the same library (:2316-:2342, :2400), with a planned file of GL(3) zeros "if available" and ζ's
+    first zeros typed in its place (ceb8cf9d9e627ad6 :35873-:35876, :37877); one further call in e002cd22840eda05 :95105 correlates the
+    programme's own intersection counts with a significance score, no L-function in it.
+  (f) NO LIST of the study's functions in any file the search read (LIST 0), and no zeros of them (ZEROS 1, ζ's).
+
+## THE BRANCH, THE SEAT'S READING FOR THE AUTHOR'S STRIKE
+  The second branch: some are found -- a script -- and the figures are not reproduced. The list and the zeros are not found, so no figure
+  can be reproduced "from them"; the script found draws its rows from a random generator with the target correlation written into it,
+  and its real-data method calls a fetch from the database defined nowhere in the file. Nothing of it is run (data/b775_misses.txt (5)).
+  What was found is banked here by digest and line; THE TESTS STAY OUT; nothing of the study enters the deposit.
+
+## THE DIFFERENCE
+  The record's figure for the study's real functions is r = +0.3385 over 100 functions (+0.4183 over 56), which no list, zeros or script
+    found reproduces: the one script found measures no function. Its "real" rows are the generator's, so a run of it would print the
+    generator's own correlation, which the code sets: by the seat's arithmetic from the code's constants, NOT A RUN, the score's term
+    (standard deviation 15 x 0.01 = 0.15) beside the noise (0.15) gives an expected r near 0.15 / (0.15 x √2) ≈ 0.71 for its "real" rows
+    and near 0 for its control, against the docstring's 0.42 and the record's -0.2127 for the control. The record's 879 stands for the
+    synthetic control at :11612 and for the real functions at :36914.
