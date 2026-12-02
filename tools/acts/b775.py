@@ -872,8 +872,24 @@ def _gwb_ok(S):
 # ### one needle for each item of the ferry's read-first list (data/b774_ferry.txt :72), in its order, as data/b774_readfirst.txt
 # ### :19-:30 holds them (read by the Read tool at :1-:42 at 21:59Z, counted first), each row by its opening up to its first bar (b766's
 # ### form); the act's own rows (:33-:41) read by the heading the arm reads beside them
-# ### CARRIED STUB (tools/standing/carry.py v1.34.0): statement READFIRST_NEEDLES; it carried an act ordinal or the read-first needles
-READFIRST_NEEDLES = __import__('standing.carry', fromlist=['Carried']).Carried('b775`s READFIRST_NEEDLES')
+# ### b775, Component 4 (the Edit tool, 2026-12-02T23:5xZ, the carried stub found by the probe of standing-a2, which stopped on it at
+# ### 23:36:49Z, data/b775_events.txt (154)): the stub replaced, one needle for each item of the ferry's read-first list
+# ### (data/b775_ferry.txt :52), in its order, as data/b775_readfirst.txt :20-:31 holds them (read by the Read tool at :1-:44, counted
+# ### first), each row by its opening up to its first bar (b766's form); the act's own rows (:34-:43) read by the heading the arm reads
+# ### beside them. The carried stub's line was: READFIRST_NEEDLES = __import__('standing.carry', ...).Carried('b775`s READFIRST_NEEDLES')
+READFIRST_NEEDLES = (
+    'relay data/b774_closing.txt |',
+    'relay data/b774_author_answers.txt |',
+    'relay data/b774_events.txt |',
+    'relay data/b774_misses.txt |',
+    'relay data/b774_defects.txt |',
+    'relay data/b774_price.txt |',
+    'relay data/b774_steps.json |',
+    'relay data/b774_middle_cut.txt |',
+    'relay data/b774_axiom_prints.txt |',
+    'relay data/b774_ferry.txt at its clause (9) |',
+    'PLACE-papers OPEN_TRAILS.md, REGISTRY.md and ERRATA.md at each line (R385), part 2 or a text names |',
+    'the source files of the eighteen editions, by their digests |')
 #⟪END⟫
 #⟪SECTION checks 11⟫
 CLOSING_SECTIONS = ('CORRIGENDUM ((R385)(1)-(2))',   # ### the template's heading (closing.tpl :389), not the ferry's numbering
