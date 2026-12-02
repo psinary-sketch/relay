@@ -1121,7 +1121,33 @@ REPORT_KEYS = ('KERNEL -- THE MIDDLE CUT COMPILED, EACH STATEMENT READ AT ITS TE
 # ### 20:30:27Z) by scratch heads774.py (20:31:37Z), "**The scores.**" left out, its line printed after the root as b773's was; each bank
 # ### its paragraphs cite, read there the same way, in order of first citation, the hook's own refusals bank left out (untracked, never
 # ### staged); the counter line and the INTEGRATION line, bare, as _integ_line reads it from the ferry's :4
-ENTRY_NEEDLES = ('**b774 at its weight and the corrigendum**', '**The price and the ceiling**', '**The seal and the close order**', '**The rows**',
+# ### b775, Component 4 (the Edit tool, 2026-12-02T23:1xZ, where b774's headings and banks stood under b775's names): each heading as the
+# ### live _finding_text_b775 (record 34) writes it, read in the entry's dry on the committed act file 771590af (scratch
+# ### record_findings_dry.txt, 22:39:40Z) by scratch needles775.py, "**The scores.**" left out, its line printed after the root as b774's
+# ### was; each of this act's banks its paragraphs cite, in order of first citation, the hook's own refusals bank left out (untracked,
+# ### never staged); the counter line and the INTEGRATION line, bare, as _integ_line reads it from the ferry's :4. b774's kept beside as
+# ### ENTRY_NEEDLES_B774, read by nothing
+ENTRY_NEEDLES = ('**b774 at its weight and the corrigendum**', '**The price and the ceiling**', '**Step zero’s repairs**',
+                 '**The eighteen editions**', '**The rows and the prints**', '**The lines of other documents**',
+                 '**The gated repository of keystones**', '**The literature bank and its marks**',
+                 '**(T)(8), the correlation study’s data**', '**The ledger lines of (1)(i) and (j)**',
+                 '**What this act leaves to the acts after**', '**The defaults**',
+                 '**This act’s own close**', '**The order of the act**', '**What this act is not**', '**The author’s name and address**',
+                 '**The touch read**', '**The standing arms**', '**The citation check**', '**The hours by the step rows**',
+                 '**Read in mutual light**', '**Carried to:**', '**Next.**',
+                 'data/b775_author_words_preseal.txt', 'data/b775_misses.txt', 'data/b775_price.txt', 'data/b775_ceiling.txt',
+                 'data/b775_intake.txt', 'data/b775_amendments.json', 'data/b775_corrigendum.txt', 'data/b775_compositions.txt',
+                 'data/b775_editions.txt', 'data/b775_rows.txt', 'data/b775_reach.txt', 'data/b775_p7cells.txt', 'data/b775_lines.txt',
+                 'data/b775_safe.txt', 'data/b775_gate_P1.txt', 'data/b775_gate_P18.txt', 'data/b775_sweep_P1.txt',
+                 'data/b775_sweep_P18.txt', 'data/b775_litbank.txt', 'data/b775_litbank_marks.txt', 'data/b775_t8_search.txt',
+                 'data/b775_t8_found.txt', 'data/b775_ledgers.txt', 'data/b775_orders.txt', 'data/b775_events.txt',
+                 'data/b775_defects.txt', 'data/b775_prelock.txt', 'data/b775_pathrefusal.txt', 'data/b775_address_scan.txt',
+                 'data/b775_touch.txt', 'data/b775_standing_figures.txt', 'data/b775_remote_heads.txt',
+                 'data/b775_repair_controls.txt', 'data/b775_citation_check.txt', 'data/b775_steps.json',
+                 'data/b775_author_answers.txt',
+                 'The act’s counter CLAIM ',
+                 'INTEGRATION: cluster The Epstein instance ; keystone phase1.5/spectral/THE_EPSTEIN_CONTROL_OBJECT_v0_2.md ; stage CLUSTERED')
+ENTRY_NEEDLES_B774 = ('**b774 at its weight and the corrigendum**', '**The price and the ceiling**', '**The seal and the close order**', '**The rows**',
                  '**Row 6, Part 6, the ceiling witness and the rows added**', '**(4)(e) and (L)(m)**',
                  '**The tag of SIDE-lv-conservation and the library**', '**The prints**', '**The tags and the dispatches**',
                  '**The ledger lines and the orders**', '**What this act leaves to the acts after**', '**The defaults**',
