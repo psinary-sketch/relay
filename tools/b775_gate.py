@@ -205,6 +205,8 @@ def bib_standing(bib, sur, year):
         k = 'READ AT AN ABSTRACT, BY THE BIBLIOGRAPHY: DOES NOT PASS'
     elif re.search(r'NOT READ AT CONTENT|not read', w, re.I):
         k = 'NOT READ AT CONTENT, BY THE BIBLIOGRAPHY'
+    elif re.search(r'TRANSLATION.AT.CONTENT', w, re.I):
+        k = 'READ AT CONTENT IN A TRANSLATION, BY THE BIBLIOGRAPHY'
     elif re.search(r'read.at.content', w, re.I):
         k = 'READ AT CONTENT, BY THE BIBLIOGRAPHY'
     elif re.search(r'STANDARD-AT-TEXT', w):
@@ -244,7 +246,7 @@ def line_c(text, bib=None):
         else:
             kind = 'NO LINE SAYS WHERE IT WAS READ'
         bk, brows = (None, [])
-        if kind == 'NO LINE SAYS WHERE IT WAS READ':
+        if kind == 'NO LINE SAYS WHERE IT WAS READ' and bib is not None:
             ym = re.search(r'\b(1[5-9]\d\d|20\d\d)\b', e)
             bk, brows = bib_standing(bib, sur, ym.group(1) if ym else None)
             kind = bk or 'NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY'
@@ -392,6 +394,11 @@ def controls():
     case('(c) an entry the paper leaves silent takes the bibliography`s standing, with its row',
          lambda: cb['entries'][1]['kind'] == 'STANDARD AT TEXT, BY THE BIBLIOGRAPHY' and len(cb['entries'][1]['bib']) == 1)
     case('(c) the paper`s own line governs over the bibliography`s', lambda: cb['entries'][4]['kind'] == 'CITED THROUGH A PAPER READ')
+    case('(c) a bibliography row read at content in a translation printed as that',
+         lambda: bib_standing('| `Weil1952` | A. Weil (1952) | `TRANSLATION-AT-CONTENT`, transcribed |', 'Weil', '1952')[0] ==
+         'READ AT CONTENT IN A TRANSLATION, BY THE BIBLIOGRAPHY')
+    case('(c) the bibliography not read: a silent entry printed as silent in the paper alone',
+         lambda: line_c(paper)['entries'][1]['kind'] == 'NO LINE SAYS WHERE IT WAS READ')
     case('(c) silent in both: printed as silent in both',
          lambda: line_c(paper.replace('H. Davenport, H. Heilbronn', 'H. Nobody'), bib)['entries'][1]['kind'].endswith('THE PAPER OR THE BIBLIOGRAPHY'))
     ids = dict(name='Planted Author Name', orcid='0000-0002-1825-0097', address='planted.address@example.invalid', previous='Planted Previous Name')
