@@ -1,0 +1,86 @@
+b775 -- THE INTAKE OF THE RULING`S BLOCK, (R382)(4) [S2], ONE DRY RUN OVER data/b775_ferry.txt (tools/standing/intake.py, 2026-12-02T11:20:56Z)
+
+### each mismatch between the ruling and what the tools match: the block`s keys, the holds clause (handoff.py`s HOLD), the place
+### clause (handoff.py`s PLACE), the title against the act`s TITLE_NEEDLES, each cited path and line; nothing written but this bank.
+
+
+## BLOCK
+  OK        act : block 'b775' ; asked 'b775' ; the ACT line 'b775'
+  OK        ceiling_hours : block '40' ; (3)`s THE CEILING '40'
+  OK        last_slice_begun_by_hour : block '20' ; (3)`s begun by hour '20'
+  OK        paper_served : block 'A Place to Stand' ; THE PAPER THIS ACT SERVES 'A Place to Stand'
+  OK        clause (1) corrigendum : (1) b774 AT ITS WEIGHT, AND THE CORRIGENDUM. By its standing report (d
+  OK        clause (2) place : (2) THE ACT'S PLACE. By the author's answer at b774's root, "The paper
+  OK        clause (3) price : (3) STEP ZERO, THE PRICE AND THE CEILING. The standing step-zero reads
+  OK        clause (4) the eighteen editions : (4) THE EIGHTEEN EDITIONS, in the order the delivery lists them. (a) F
+  OK        clause (5) the gated repository : (5) THE GATED REPOSITORY OF KEYSTONES, by the clauses (S)(1) to (S)(8)
+  OK        clause (6) the lines of T and what R384 carries : (6) THE LINES OF PART 2'S BLOCK [T] AND WHAT (R384)(9) CARRIES. (T)(1)
+  OK        clause (7) left to the acts after : (7) WHAT THIS ACT LEAVES TO THE ACTS AFTER, each named by one line of 
+  OK        clause (8) defaults : (8) THE DEFAULTS THIS RULING CARRIES, each the author's, each entered 
+  OK        clause (9) block : (9) THE BLOCK, for the intake of (R382)[S2]; its keys are the seat's t
+  OK        clause (10) root : (10) THIS ACT'S ROOT. One question at the root: the Lean act's second 
+  OK        clause (11) holds : (11) THE DRAFT stands at no version: the draft 23228113 was discarded 
+  OK        expectations : block N1 N2 N3 N4 N5 ; the ferry N1 N2 N3 N4 N5
+  READ      default root_not_ready : root_not_ready=recommended
+  READ      default papers_captures : papers_captures=stage_after_masked_read
+  READ      default price_over_ceiling : price_over_ceiling=drop_from_the_end
+  MISMATCH  texts : a part "P1 to P18 -> each edition's new file beside its source" is no "<K> -> <file>"
+  MISMATCH  text [E85] : its head '' ; closed False ; the file ERRATA.md named in it False
+  OK        root_question : the root clause (10) ; parts 4 ; not in it NONE
+  READ      kind : PAPERS AND NO LEAN
+
+## HOLDS
+  OK        the holds clause : :42 (11) THE DRAFT stands at no version: the draft 23228113 was  ; the second shape 0
+
+## PLACE
+  OK        the place clause : :12 (handoff.py`s PLACE, :61)
+
+## TITLE
+  VACUOUS   the title : no composed title (data/b775_findings.json not written before the record): the act`s 10 needles read against nothing
+
+## PATHS
+  OK        day1/A_Place_to_Stand.md : PLACE-papers ; OK
+  OK        CLAUDE.md : relay ; OK
+  OK        data/b775_ferry.txt : relay ; OK
+  OK        data/b775_clauses.txt : relay ; OK
+  OK        tools/b760_edition.py : relay ; OK
+  OK        data/b775_claims.txt : relay ; OK
+  OK        data/b774_report.txt : relay ; OK
+  OK        data/b774_closing.txt : relay ; OK
+  OK        data/b774_checks.txt : relay ; OK
+  OK        tools/standing/v1400.py : relay ; OK
+  OK        data/b774_middle_cut.txt : relay ; OK
+  OK        data/standing_figure_plant_controls.txt : relay ; OK
+  OK        data/b774_misses.txt : relay ; OK
+  OK        tools/standing/prevdry.py : relay ; OK
+  OK        FINDINGS.md : PLACE-papers ; OK
+  OK        data/b775_address_scan_commits.txt : relay ; THE ACT`S OWN, TO BE WRITTEN
+  OK        data/b774_axiom_prints.txt : relay ; OK
+  OK        tools/class_scheme.py : relay ; OK
+  OK        ERRATA.md : PLACE-papers ; OK
+  OK        data/standing_clauses_v9.txt : relay ; OK
+  OK        tools/ferry_scan.py : relay ; OK
+  OK        tools/registration_gate.py : relay ; OK
+  OK        data/b774_author_answers.txt : relay ; OK
+  OK        data/b774_events.txt : relay ; OK
+  OK        data/b774_defects.txt : relay ; OK
+  OK        data/b774_price.txt : relay ; OK
+  OK        data/b774_steps.json : relay ; OK
+  OK        data/b774_ferry.txt : relay ; OK
+  OK        OPEN_TRAILS.md : PLACE-papers ; OK
+  OK        REGISTRY.md : PLACE-papers ; OK
+
+## LINES
+  OK        data/b774_closing.txt :1 : the file`s lines 2335
+  OK        data/b774_closing.txt :283 : the file`s lines 2335
+  OK        data/b774_checks.txt :15 : the file`s lines 410
+  OK        data/b774_middle_cut.txt :44 : the file`s lines 135
+  OK        FINDINGS.md :4225 : the file`s lines 16669
+  OK        REGISTRY :1247 : the file REGISTRY.md`s lines 1573
+
+## THE MISMATCHES, NAMED
+  (1) BLOCK / texts: a part "P1 to P18 -> each edition's new file beside its source" is no "<K> -> <file>"
+  (2) BLOCK / text [E85]: its head '' ; closed False ; the file ERRATA.md named in it False
+  VACUOUS: TITLE / the title
+
+### ### **THE INTAKE OF b775`S RULING: MISMATCHES 2 ; THE BLOCK 10 KEYS, 17 OK, 4 READ, 2 MISMATCHED ; THE HOLDS 1 OK ; THE PLACE 1 OK ; THE TITLE VACUOUS ; THE PATHS 30 OK ; THE LINES 6 OK.**
