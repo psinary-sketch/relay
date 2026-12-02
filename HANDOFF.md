@@ -1,14 +1,34 @@
 # HANDOFF
 
-*Written whole by `tools/standing/handoff.py` (tools/standing/ v1.39.21) at relay `a4874724` and PLACE-papers `f7d3d4ed`, 2026-12-01T01:42:58Z, from the banks: the closings and ferries of b760 to b772 (data/<act>_closing.txt :1, data/<act>_ferry.txt), data/b773_ferry.txt (the holds), PLACE-papers OPEN_TRAILS.md (the Next and the open orders), REGISTRY.md, FINDINGS.md, phase1.5/method/INSTRUMENTS.md and the census, and the relay`s standing clauses, rules banks and registrations banks; edited by no hand ((R364)(5)[H1]). Its earlier pages stand in this file`s history.*
+*Written whole by `tools/standing/handoff.py` (tools/standing/ v1.40.3) at relay `5d5882c6` and PLACE-papers `b8a61c56`, 2026-12-02T11:44:52Z, from the banks: the closings and ferries of b762 to b774 (data/<act>_closing.txt :1, data/<act>_ferry.txt), data/b775_ferry.txt (the holds), PLACE-papers OPEN_TRAILS.md (the Next and the open orders), REGISTRY.md, FINDINGS.md, phase1.5/method/INSTRUMENTS.md and the census, and the relay`s standing clauses, rules banks and registrations banks; edited by no hand ((R364)(5)[H1]). Its earlier pages stand in this file`s history.*
 
 ## The holds in force
 
-The last ruling`s clause on them, data/b773_ferry.txt :53:
+The last ruling`s clause on them, data/b775_ferry.txt :42:
 
-> (11) THE DRAFT stands at no version: the draft 23228113 was discarded at b749 (REGISTRY :1247), and none is made at this act. Nothing deposits and nothing is written to Zenodo. Nothing is built and no dispatch is sent. No tag is cut or moved, no kernel branch is removed, no push is forced. No author identifier, host folder or account name stands in anything the act writes.
+> (11) THE DRAFT stands at no version: the draft 23228113 was discarded at b749 (REGISTRY :1247), and none is made at this act. Nothing deposits and nothing is written to Zenodo. Nothing is built and no dispatch is sent. The gated repository is private and stays so until the author's word. No tag is moved, no kernel takes a commit, no kernel branch is removed and no push is forced. No source file of a paper is edited or removed: each edition is a new file. The method documents the author keeps private do not enter the gated repository. No author identifier, host folder or account name stands in anything the act writes; the author places identifiers by the author's own hand.
 
 ## The last twelve acts, newest first
+
+### b774
+
+data/b774_closing.txt :1:
+
+> b774 closed: relay 33f6e068, PLACE-papers b8a61c5; suite ### NOT READ; root 9335a1cb94ec32b5…; 2 prompts answered; scores 6 of 8 HELD; 25 defects
+
+data/b774_ferry.txt :12, THE ACT`S PLACE:
+
+> (2) THE ACT'S PLACE. By the author's answer at b773's root, "The middle cut (Recommended)" (data/b773_author_answers.txt, its second prompt), this act is the Lean act of the middle cut with the prints. By the author's word of 2026-12-01 it is cut in two by what the Day 1 papers and the control paper cite: this ruling carries that cut, and (9) names the second, in which no row is dropped.
+
+### b773
+
+data/b773_closing.txt :1:
+
+> b773 closed: relay 08c6fd80, PLACE-papers e4cdcca; suite 107 of 116; root 74f285c243197846…; 2 prompts answered; scores 8 of 8 HELD; 25 defects
+
+data/b773_ferry.txt :13, THE ACT`S PLACE:
+
+> (2) THE ACT'S PLACE. By the author's answer at b772's root (data/b772_author_answers.txt :26), this act is the tip's part one. Its purpose is one: the author's rulings of 2026-11-26 to 2026-11-29 and the errata reach the ledgers, each text entered one time. Beside it stand two groups that are the navigator's addition, for the author's strike: the reads that need no build, and the rerun of one computation. With them done here, the act after this one is the Lean act of the middle cut with the prints, and the papers' texts follow it under a ruling of their own.
 
 ### b772
 
@@ -110,37 +130,17 @@ data/b762_ferry.txt :11, THE ACT`S PLACE:
 
 > (2) THE ACT'S PLACE. The sitting gave each finding its stage, and the author ruled that a keystone carries its results and not the record of its editions, with One Page re-cut ahead of the rest as the exemplar. The page as deposited sets out an argument by enumeration and calls it a proof; the kernel since compiles the inequality it rests on as equivalent to the Riemann Hypothesis, in both directions, with instances at the Dirichlet characters and a control at which it fails. This act writes the page that says so, from the navigator's text, with the map of the documents that share its objects made before the writing. It also names an act for each order whose trigger is met, gives a trigger to the four that carry none, and enters what the reflection of the two days reached, as orders and one registration, so that each waits on an event and not on a further word. It changes no standing tool and edits no other paper. The proof that the control fails from the arithmetic side follows it, by the author's word.
 
-### b761
-
-data/b761_closing.txt :1:
-
-> b761 closed: relay 5839cf91, PLACE-papers da82a9d; suite 112 of 116; root 0c9f74a9e2bd61fb…; 2 prompts answered; scores 7 of 8 HELD; 14 defects
-
-data/b761_ferry.txt :11, THE ACT`S PLACE:
-
-> (2) THE ACT'S PLACE. The control's arc closed at b760 with its two papers entered. Since b755 the rulings wrote the integration line as a tally, so no finding of six acts carries a stage; the sitting the canon sets at each tenth act fell due at b760 and was not ordered; and the registry's subject cells stand unread for the rows of Phases 1.2 and 1.5. This act holds the sitting, gives each finding its stage, reads those cells, and enters the author's rulings of 2026-11-18 on the phases, on what a keystone carries and on the order of the re-cuts. It writes no paper and changes no standing tool. The re-cut of One Page follows it.
-
-### b760
-
-data/b760_closing.txt :1:
-
-> b760 closed: relay 824cce67, PLACE-papers 91b69bf; suite 112 of 116; root 3740a5d785003ac7…; 1 prompt answered; scores 7 of 8 HELD; 15 defects
-
-data/b760_ferry.txt :11, THE ACT`S PLACE:
-
-> (2) THE ACT'S PLACE. The Epstein document stands at v0.2 and the corpus's sentences about the control agree with it. This act carries the same re-cut to the paper that asks the question the control answers in part, Which Structure Confines: its opening states its results by their terminals and their status, its table names what is compiled at discriminant -23, and its claim about the seven classes says what the record's finding says. The Residue of RH follows it.
-
 ## The Next
 
-PLACE-papers OPEN_TRAILS.md :19725, the trail of b772 headed at :19671:
+PLACE-papers OPEN_TRAILS.md :20141, the trail of b774 headed at :20091:
 
-> **Next:** the act after this one, as the author answers at the root (the answers bank) ((R382)(10)): relay data/b772_author_answers.txt :26, the author chose: The tip's part one (Recommended); as put: THE TIP’S PART ONE, THE RECORD’S UPKEEP, under a ruling the navigator delivers after this act’s closing; or another the author names; the open orders whose status names b773 (OPEN_TRAILS, read at closing time): NONE.
+> **Next:** the act after this one, as the author answers at the root (the answers bank) ((R384)(12)): relay data/b774_author_answers.txt :15, the author chose: The author's word on the act after b774, 2 December 2026.(1) The act after b774 is the act of the papers' texts, under a ruling of its own, which the navigator delivers after reading b774's closing at the relay's remote.(2) It takes what (R384)(9) carries to it. The reads keep their own ruling and follow it; the Lean act's second cut runs after the papers' texts, as ruled.(3) Push b774's closing as the order has it, so the ruling can be completed from the banks.; as put: the act of the papers’ texts, under a ruling of its own; or the reads; or another the author names; the open orders whose status names b775 (OPEN_TRAILS, read at closing time): NONE.
 
 ## The open orders
 
-75 open of 239 orders, read by `tools/standing/orders.py` from PLACE-papers OPEN_TRAILS.md at `f7d3d4ed`:
+73 open of 240 orders, read by `tools/standing/orders.py` from PLACE-papers OPEN_TRAILS.md at `b8a61c56`:
 
-`W-ORD-ROUTE-DE-EQUIV`, `W-ORD-P2-9-RESYNC`, `W-ORD-IMP2-TAU`, `W-ORD-LI-WEIL-BRIDGE`, `W-ORD-LI-FAMILY-CONTROL`, `W-ORD-MATCHER-SHAPE`, `W-ORD-EXACT-SUPPORT`, `W-ORD-STRICT-BOUND`, `W-ORD-SEAM-UPSTREAM`, `W-ORD-DETECTION-REGION`, `W-ORD-POWER-SWEEP`, `W-ORD-STORMER-CLASH`, `W-ORD-DEPRECATIONS`, `W-ORD-KEIPER-FACE`, `W-ORD-PNT-CHI`, `W-ORD-VENDOR-FINALMULT`, `W-ORD-ZETA23-SERIAL-BUILD`, `W-ORD-PREMISE-BOUNDPREMISES`, `W-ORD-PREMISE-NONTRIVIALZEROEXISTSINSTRIP`, `W-ORD-PREMISE-PERCLASSEXCLUDES`, `W-ORD-PREMISE-REGISTER4-CHANNELINEQUALITY`, `W-ORD-PREMISE-REGISTER4-POSITIVITY`, `W-ORD-PREMISE-ZEROACTINGPAIRING`, `W-ORD-STATEMENT-PIN`, `W-ORD-H2-PI1`, `W-ORD-LATE-BANKS`, `W-ORD-READER-COMPREHENSION`, `W-ORD-TESTS-WITH-THE-LISTS-IN-FORCE`, `W-ORD-CLOSE-PAIR-BENCH`, `W-ORD-E2-SEPARATION`, `W-ORD-ROOT-BINARY-BANK`, `W-ORD-BESSEL-BOUND-TIGHTEN`, `W-ORD-GRADE-MOVED`, `W-ORD-PRINT-TARGETS`, `W-ORD-ABSENT-DECLARATIONS`, `W-ORD-PROSE-PINS`, `W-ORD-CHAIN-PAGE-B638-CASES`, `W-ORD-CORRESPONDENCE-BEHIND-SCOPE`, `W-ORD-B518-FLOAT`, `W-ORD-EXPLICIT-FORMULA-C1`, `W-ORD-KEYSTONE-HEADS`, `W-ORD-QUASI-RH-FIELD-WATCH`, `W-ORD-MOVES-BY-LOCUS`, `W-ORD-MECHANISM-TABLE`, `W-ORD-VISIBILITY`, `W-ORD-ADMISSIBLE-CONE`, `W-ORD-DETECTION-DUAL`, `W-ORD-SIDE-DIAGNOSTIC`, `W-ORD-CHAIN-PAGE-LLM-LINE`, `W-ORD-ZQ-FAMILY`, `W-ORD-CAPACITY-ATTRIBUTION`, `W-ORD-EPSTEIN-SECTIONS-3-4`, `W-ORD-WSC-TITCHMARSH`, `W-ORD-RECUT-QUOTE-W4`, `W-ORD-RECUT-QUOTE-W8`, `W-ORD-RECUT-QUOTE-W9`, `W-ORD-RECUT-QUOTE-C4`, `W-ORD-SIGN-SECTORS`, `W-ORD-EPSTEIN-CLASSICAL`, `W-ORD-ONSET-DENSITY`, `W-ORD-STATEMENT-FILE`, `W-ORD-ONEPAGE-REFERENCES`, `W-ORD-ONEPAGE-POINTERS`, `W-ORD-SOURCE-BUILD`, `W-ORD-NOVEMBER-RIDERS`, `W-ORD-MIDDLE-CUT-PAPER-ROWS`, `W-ORD-ANNEX-D-UNIFORMITY`, `W-ORD-CEILING-WITNESS-COMPILED-MEMBERS`, `W-ORD-STANDING-IN-ONE-PLACE`, `W-ORD-SEPARATING-FUNCTIONS`, `W-ORD-T3-GENERAL-STATEMENT`, `W-ORD-ROOT-BUILD`, `W-ORD-PANEL-TARGET-ROW`, `W-ORD-RANDOM-DIRICHLET-RUN`, `W-ORD-RCURVE-RERUN`
+`W-ORD-P2-9-RESYNC`, `W-ORD-IMP2-TAU`, `W-ORD-LI-WEIL-BRIDGE`, `W-ORD-LI-FAMILY-CONTROL`, `W-ORD-MATCHER-SHAPE`, `W-ORD-EXACT-SUPPORT`, `W-ORD-STRICT-BOUND`, `W-ORD-SEAM-UPSTREAM`, `W-ORD-DETECTION-REGION`, `W-ORD-POWER-SWEEP`, `W-ORD-STORMER-CLASH`, `W-ORD-DEPRECATIONS`, `W-ORD-KEIPER-FACE`, `W-ORD-PNT-CHI`, `W-ORD-VENDOR-FINALMULT`, `W-ORD-ZETA23-SERIAL-BUILD`, `W-ORD-PREMISE-BOUNDPREMISES`, `W-ORD-PREMISE-NONTRIVIALZEROEXISTSINSTRIP`, `W-ORD-PREMISE-PERCLASSEXCLUDES`, `W-ORD-PREMISE-REGISTER4-CHANNELINEQUALITY`, `W-ORD-PREMISE-REGISTER4-POSITIVITY`, `W-ORD-PREMISE-ZEROACTINGPAIRING`, `W-ORD-STATEMENT-PIN`, `W-ORD-H2-PI1`, `W-ORD-LATE-BANKS`, `W-ORD-READER-COMPREHENSION`, `W-ORD-TESTS-WITH-THE-LISTS-IN-FORCE`, `W-ORD-CLOSE-PAIR-BENCH`, `W-ORD-E2-SEPARATION`, `W-ORD-ROOT-BINARY-BANK`, `W-ORD-BESSEL-BOUND-TIGHTEN`, `W-ORD-GRADE-MOVED`, `W-ORD-PRINT-TARGETS`, `W-ORD-ABSENT-DECLARATIONS`, `W-ORD-PROSE-PINS`, `W-ORD-CHAIN-PAGE-B638-CASES`, `W-ORD-CORRESPONDENCE-BEHIND-SCOPE`, `W-ORD-B518-FLOAT`, `W-ORD-EXPLICIT-FORMULA-C1`, `W-ORD-KEYSTONE-HEADS`, `W-ORD-QUASI-RH-FIELD-WATCH`, `W-ORD-MOVES-BY-LOCUS`, `W-ORD-MECHANISM-TABLE`, `W-ORD-VISIBILITY`, `W-ORD-ADMISSIBLE-CONE`, `W-ORD-DETECTION-DUAL`, `W-ORD-SIDE-DIAGNOSTIC`, `W-ORD-CHAIN-PAGE-LLM-LINE`, `W-ORD-ZQ-FAMILY`, `W-ORD-CAPACITY-ATTRIBUTION`, `W-ORD-EPSTEIN-SECTIONS-3-4`, `W-ORD-WSC-TITCHMARSH`, `W-ORD-RECUT-QUOTE-W4`, `W-ORD-RECUT-QUOTE-W8`, `W-ORD-RECUT-QUOTE-W9`, `W-ORD-RECUT-QUOTE-C4`, `W-ORD-SIGN-SECTORS`, `W-ORD-EPSTEIN-CLASSICAL`, `W-ORD-ONSET-DENSITY`, `W-ORD-STATEMENT-FILE`, `W-ORD-ONEPAGE-REFERENCES`, `W-ORD-ONEPAGE-POINTERS`, `W-ORD-SOURCE-BUILD`, `W-ORD-NOVEMBER-RIDERS`, `W-ORD-MIDDLE-CUT-PAPER-ROWS`, `W-ORD-ANNEX-D-UNIFORMITY`, `W-ORD-STANDING-IN-ONE-PLACE`, `W-ORD-SEPARATING-FUNCTIONS`, `W-ORD-ROOT-BUILD`, `W-ORD-PANEL-TARGET-ROW`, `W-ORD-RANDOM-DIRICHLET-RUN`, `W-ORD-RCURVE-RERUN`, `W-ORD-ANNEX-D-SINGLE-ZERO`
 
 ## Where each kind of state is held
 
