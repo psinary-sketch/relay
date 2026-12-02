@@ -1,0 +1,24 @@
+b774 -- THE REMOTE HEADS AFTER THE PUSHES, IN THE POST-PUSH SUITE`S PLACE ((R384) as the author`s word of 2026-12-01 amends it, (2); data/b774_amendments.json row 1) (read at 2026-12-02T07:36:00Z; one `git ls-remote --heads --tags origin` per repository; each repository by its role)
+
+## relay: the remote read, 7 refs
+  refs/heads/main: remote 33f6e068 ; pushed 07c61c7f ; local 33f6e068 ; NOT EQUAL
+## papers: the remote read, 12 refs
+  refs/heads/main: remote b8a61c56 ; pushed b8a61c56 ; local b8a61c56 ; EQUAL
+## SIDE-explicit-formula: the remote read, 140 refs
+  refs/heads/main: remote f1bb361f ; pushed f1bb361f ; local f1bb361f ; EQUAL
+  refs/tags/v0.47: remote f1bb361f ; pushed f1bb361f ; local f1bb361f ; EQUAL
+## SIDE-kernel: the remote read, 28 refs
+  refs/heads/main: remote 4705c562 ; pushed 4705c562 ; local 4705c562 ; EQUAL
+  refs/tags/v1.9: remote 4705c562 ; pushed 4705c562 ; local 4705c562 ; EQUAL
+  refs/heads/phase-1.5: remote 968b311e ; pushed 968b311e ; local 968b311e ; EQUAL
+## SIDE-lv-conservation: the remote read, 43 refs
+  refs/heads/main: remote 803b29d6 ; pushed 803b29d6 ; local 803b29d6 ; EQUAL
+  refs/tags/v0.15.0: remote 803b29d6 ; pushed 803b29d6 ; local 803b29d6 ; EQUAL
+
+## THE PLANTED CONTROLS (the comparison itself, in memory)
+  an equal head: EQUAL (wanted EQUAL) AS WANTED
+  a moved head: NOT EQUAL (wanted NOT EQUAL) AS WANTED
+  a head absent at the remote: ABSENT (wanted ABSENT) AS WANTED
+  a tag read by its peeled commit: EQUAL (wanted EQUAL) AS WANTED
+
+### ### **THE REMOTE HEADS: REPOSITORIES 5, READ 5 ; REFS 9 ; EQUAL 8 ; NOT EQUAL 1 ; ABSENT 0 ; UNREAD 0 ; CONTROLS 4 OF 4 AS WANTED ; NOT EACH REMOTE AT THE COMMITS PUSHED**
