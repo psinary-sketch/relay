@@ -1,0 +1,14 @@
+b775 -- (R385)(4)(b), TEXT [7]`S FIVE CELLS OF 0/0 UNDER FORMAL VERIFICATION, READ AGAINST SIDE-kernel v1.8 (2026-12-02T13:09:35Z)
+
+### the build record: run 38197671140, relay data/b653_runner_SIDE-kernel.txt :186-241 (build exit 0 and gate DERIVES read from its verdict: True ; terminals printed 54) ; the files at 70aba3cd by git show in the clone, comments stripped, `sorry` in code and axiom declarations counted
+
+### the lakefile at 70aba3cd builds the submodules of Bridge, Kernel and the roots MetaKernel; a cell`s files are read as built where each falls under them
+
+## cell | files at v1.8 | sorry | axiom declarations | the build`s terminals declared in them, each DERIVES within the three | built by the lakefile`s globs | verdict
+  `StructuralCount.lean` | Kernel/StructuralCount.lean | 0 | 0 | 0, VACUOUS ON THIS ARM | yes | CONFIRMED 0/0
+  `PoissonExhaustion.lean` | Kernel/PoissonExhaustion.lean | 0 | 0 | 0, VACUOUS ON THIS ARM | yes | CONFIRMED 0/0
+  `ProductFormula` chain | Kernel/ProductFormula_Clean.lean, Kernel/ProductFormula_Rat.lean, Kernel/ProductFormula_v2.lean | 0 | 0 | 2, WITHIN | yes | CONFIRMED 0/0
+  `Layer1.lean` | Kernel/Layer1.lean | 0 | 0 | 1, WITHIN | yes | CONFIRMED 0/0
+  `TheBridgeComplete.lean` | Bridge/TheBridgeComplete.lean | 0 | 0 | 4, WITHIN | yes | CONFIRMED 0/0
+
+### ### **TEXT [7]`S CELLS: CONFIRMED 5 OF 5, 2 OF THEM VACUOUS ON THE TERMINAL ARM (no terminal of the print declared in the cell`s files, its 0/0 resting on the source read and the build`s exit alone).**

@@ -52,6 +52,7 @@ import b775_worklist as K      # noqa: E402
 import b775_edition as E       # noqa: E402
 import b775_fields as FLD      # noqa: E402
 import class_scheme as CS      # noqa: E402
+import b775_rows as RW         # noqa: E402
 
 NL = '\n'
 ANSWERS_RELAY = 'data/b775_fill_answers.json'
@@ -82,6 +83,41 @@ P7_CELLS = (('`StructuralCount.lean`', ('StructuralCount.lean',)), ('`PoissonExh
             ('`ProductFormula` chain', ('ProductFormula*',)), ('`Layer1.lean`', ('Layer1.lean',)),
             ('`TheBridgeComplete.lean`', ('TheBridgeComplete.lean',)))
 SCHEME_GATED = ('P7', 'P9')
+# ### text [2]'s :13: "each row's tag and line are read again by the act's row tool and the cells follow the tool; a declaration the tool
+# ### does not find at the later tag stops the edition" -- the row tool's 'later' read of each row (data/b775_rows.json), AT, the tag moved
+FOLLOW = ('P2',)
+
+
+def follow_later(key, L, rows):
+    """each row of `key` carrying a later read: its kernel cell's stated tag moved to the tag the row tool read it at; returns
+    [(kernel, old tag, new tag)] moved. Any later read not AT, any row not at its line, any old tag not named once in its cell refuses."""
+    moved = []
+    mine = [r for r in rows if r['key'] == key]
+    for r in mine:
+        lt = r.get('later')
+        if not lt:
+            continue
+        if lt.get('verdict') != 'AT':
+            raise ValueError('the row %s at :%d reads %s at the later tag: the edition stops' % (r['label'], r['line'], lt.get('verdict')))
+        parts = cells_of(L[r['line'] - 1])
+        if parts is None or parts[1].strip() != r['label']:
+            raise ValueError('the row at :%d is not the row of label %s' % (r['line'], r['label']))
+        kc = parts[4]
+        for k, new in sorted(lt['refs'].items()):
+            olds = [x[1] for x in r['kernels'] if x[0] == k]
+            if len(olds) != 1:
+                raise ValueError('the row at :%d names %s %d times in its read' % (r['line'], k, len(olds)))
+            old = '%s %s' % (k, olds[0])
+            if kc.count(old) != 1:
+                raise ValueError('the kernel cell at :%d names %s %d times' % (r['line'], old, kc.count(old)))
+            kc = kc.replace(old, '%s %s' % (k, new))
+            moved.append((k, olds[0], new))
+        parts[4] = kc
+        L[r['line'] - 1] = '|'.join(parts)
+    stale = [r for r in mine if not r.get('later') and any(x[0] in RW.ACT_TAGS and x[1] != RW.ACT_TAGS[x[0]][0] for x in r['kernels'])]
+    if stale:
+        raise ValueError('%d rows of the text state an earlier tag and carry no later read (the first :%d)' % (len(stale), stale[0]['line']))
+    return moved
 
 
 def die(w):
@@ -332,9 +368,10 @@ def reg_line(n, words, show):
     return True
 
 
-def fill(key, comp, text_bytes, ans, date, reach, show, p7rows=None, npath=None):
-    """(edition text, report) for one composition; raises ValueError on any refusal. npath: the edition's own file, for THIS-EDITION."""
-    rep = dict(fields=collections.Counter(), kept=[], notes=[], block_f=[], p7=[], ax_form=[])
+def fill(key, comp, text_bytes, ans, date, reach, show, p7rows=None, npath=None, rows=None):
+    """(edition text, report) for one composition; raises ValueError on any refusal. npath: the edition's own file, for THIS-EDITION;
+    rows: data/b775_rows.json's rows, for a text whose cells follow the row tool."""
+    rep = dict(fields=collections.Counter(), kept=[], notes=[], block_f=[], p7=[], ax_form=[], followed=0)
     t = comp
     ver = VERSIONS[ans['versions']][key]
     # ### BLOCK F first: its keys are on the composition as composed, the marker BANK inside F-2's OLD
@@ -345,8 +382,19 @@ def fill(key, comp, text_bytes, ans, date, reach, show, p7rows=None, npath=None)
         if len(rep['block_f']) != 2:
             raise ValueError('text [2]`s BLOCK F read %d keys, not two' % len(rep['block_f']))
     L = t.split(NL)
+    moved = []
+    if key in FOLLOW:
+        if rows is None:
+            raise ValueError('the rows bank not given for a text whose cells follow the row tool')
+        moved = follow_later(key, L, rows)
+        rep['followed'] = len(moved)
+    elif rows is not None and any(r['key'] == key and r.get('later') for r in rows):
+        raise ValueError('a later read for a text with no sentence that its cells follow the tool')
     names = [x for x in reach if x['key'] == key]
     found = [x['profile'] for x in names if x['outcome'] == 'FOUND']
+    outside = sorted(set(a for p in found for a in p if a not in STANDARD))
+    if outside:
+        raise ValueError('a profile outside the three (%s): the edition stops' % ', '.join(outside))
     unreached = [x for x in names if x['outcome'] != 'FOUND']
     if unreached and ans['ax_unreached'] == 'held':
         raise ValueError('HELD: %d names not printed at their tags, the answer holding such an edition' % len(unreached))
@@ -425,6 +473,9 @@ def fill(key, comp, text_bytes, ans, date, reach, show, p7rows=None, npath=None)
                 rep['fields']['THIS-EDITION'] += 1
         L[i] = l
     t = NL.join(L)
+    for k, old, new in sorted(set(moved)):
+        if ('%s %s' % (k, old)) in t:
+            raise ValueError('%s %s still named after the cells followed the tool' % (k, old))
     if key == 'P7':
         rows = p7rows if p7rows is not None else p7_read()[0]
         t, ch = p7_apply(t, rows)
@@ -452,8 +503,9 @@ def load_answers(path, relay_only):
     return vals
 
 
-def one(key, got, show, ans, date, reach, writing):
+def one(key, got, show, ans, date, reach, writing, rows=None):
     """compose, compare, fill and check one text; returns a row for the bank and the edition bytes (None where refused)."""
+    rows = rows if rows is not None else jload(ROWS)['rows']
     r, cb = E.compose_one(key, got[key], show)
     s = r.get('source') or {}
     row = dict(key=key, title=E.wanted()[key][2], source=s.get('path'), verdict=None, composition=r.get('composition'),
@@ -466,7 +518,7 @@ def one(key, got, show, ans, date, reach, writing):
         return row, None
     row['new_path'] = new_path(s['path'], row['version'])
     try:
-        text, rep = fill(key, cb.decode('utf-8'), got[key], ans, date, reach, show, npath=row['new_path'])
+        text, rep = fill(key, cb.decode('utf-8'), got[key], ans, date, reach, show, npath=row['new_path'], rows=rows)
     except ValueError as e:
         row['verdict'] = 'NOT WRITTEN: %s' % e
         return row, None
@@ -481,7 +533,7 @@ def one(key, got, show, ans, date, reach, writing):
         row['verdict'] = 'NOT WRITTEN: class_scheme reads %s for the edition, STAGE wanted' % (sc_ed[0],)
         return row, None
     row.update(edition=dict(lines=text.count(NL), bytes=len(eb), sha256=sha(eb)), fields=dict(rep['fields']), kept=rep['kept'],
-               notes=rep['notes'], block_f=rep['block_f'], p7=rep['p7'], ax_form=rep['ax_form'])
+               notes=rep['notes'], block_f=rep['block_f'], p7=rep['p7'], ax_form=rep['ax_form'], followed=rep['followed'])
     if show(row['new_path']) is not None or os.path.exists(os.path.join(K.PP, *row['new_path'].split('/'))):
         row['verdict'] = 'NOT WRITTEN: the new file already stands'
         return row, None
@@ -491,10 +543,11 @@ def one(key, got, show, ans, date, reach, writing):
 
 def row_line(r):
     e, c = r.get('edition') or {}, r.get('composition') or {}
-    return ('%-4s %s -> %s %s | composition %s | edition %s lines, %s B, %s | fields %s | kept %s | notes %d | F %s | p7 %s | scheme %s | %s'
+    return ('%-4s %s -> %s %s | composition %s | edition %s lines, %s B, %s | fields %s | kept %s | notes %d | cells followed %s | F %s | '
+            'p7 %s | scheme %s | %s'
             % (r['key'], r.get('source'), r.get('new_path', '-'), r.get('version'), (c.get('sha256') or '-')[:16], e.get('lines', '-'),
                e.get('bytes', '-'), (e.get('sha256') or '-')[:16], r.get('fields', {}), r.get('kept', []), len(r.get('notes', [])),
-               r.get('block_f', []), r.get('p7', []), (r.get('scheme') or {}).get('edition', '-'), r['verdict']))
+               r.get('followed', 0), r.get('block_f', []), r.get('p7', []), (r.get('scheme') or {}).get('edition', '-'), r['verdict']))
 
 
 def route_run(which, indir, ans_path, writing):
@@ -670,6 +723,24 @@ def route_controls():
     case('a file under a glob built, a root built, a file under none not built',
          lambda: built_by('Kernel/Layer1.lean', *lake_libs(lk)) and built_by('MetaKernel.lean', *lake_libs(lk))
          and not built_by('legacy/Layer1.lean', *lake_libs(lk)) and not built_by('KernelX/A.lean', *lake_libs(lk)))
+    # ### the cells following the row tool (text [2]'s rule), on a synthetic row
+    fl = ['| §1 | a claim | `A.x` | SIDE-explicit-formula v0.46 | `F.lean` :3 | DERIVES | derived |']
+    frow = dict(key='P2', label='§1', line=1, kernels=[['SIDE-explicit-formula', 'v0.46', 'ffefddc0']],
+                later=dict(refs={'SIDE-explicit-formula': 'v0.47'}, verdict='AT', why=[]))
+    case('a row with a later read AT: its cell moves to the later tag, the rest of the row as it stood',
+         lambda: follow_later('P2', list(fl), [frow]) == [('SIDE-explicit-formula', 'v0.46', 'v0.47')])
+    case('the moved row`s text', lambda: (lambda L: (follow_later('P2', L, [frow]), L[0])[1])(list(fl)) ==
+         '| §1 | a claim | `A.x` | SIDE-explicit-formula v0.47 | `F.lean` :3 | DERIVES | derived |')
+    case('a later read not AT stops the edition',
+         lambda: raises(lambda: follow_later('P2', list(fl), [dict(frow, later=dict(frow['later'], verdict='MISS'))]), 'the edition stops'))
+    case('an old tag named twice in its cell refused',
+         lambda: raises(lambda: follow_later('P2', [fl[0].replace('v0.46 |', 'v0.46, SIDE-explicit-formula v0.46 |')], [frow]), 'names SIDE-explicit-formula v0.46 2 times'))
+    case('a row stating an earlier tag with no later read refused',
+         lambda: raises(lambda: follow_later('P2', list(fl), [dict(frow, later=None)]), 'carry no later read'))
+    case('a later read on a text with no following sentence refused',
+         lambda: raises(lambda: fill('P5', comp, b'', base, 'd', reach, None, rows=[dict(frow, key='P5')]), 'no sentence'))
+    case('a profile outside the three stops the edition',
+         lambda: raises(lambda: fill('P5', comp, b'', base, 'd', [dict(reach[0], profile=['propext', 'sorryAx'])], None), 'outside the three'))
     case('p7 cells: a cell not in the build refused, not rewritten',
          lambda: raises(lambda: p7_apply('| `Layer1.lean` | x | 0/0 |', [dict(cell='`Layer1.lean`', verdict='NOT IN THE BUILD', sorry=0, axioms=0)]),
                         'reads NOT IN THE BUILD'))
