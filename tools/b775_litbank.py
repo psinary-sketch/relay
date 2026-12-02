@@ -7,6 +7,13 @@ committed before any run of it (N2).
   python -X utf8 -I -u tools/b775_litbank.py bank [--write]    each edition read at the papers' HEAD by its bank's path and digest, each
                                                                reference entry read against the record; --write banks
                                                                data/b775_litbank.txt and .json
+  python -X utf8 -I -u tools/b775_litbank.py marks [--write]   the committed bank's NOT READ entries marked in the three editions as
+                                                               (4)(f) and the author's word on question 12 order: the reference's line
+                                                               takes MARK_TAIL (text [10]'s line kept), each row of texts [11] and [13]'s
+                                                               statements table naming the work one clause; every other byte as written,
+                                                               read by line; --write writes the three editions in the papers' working
+                                                               tree, reads each back and banks data/b775_litbank_marks.txt and .json,
+                                                               each edition's marked digest beside its first
 
 THE RULE, as data/b775_put_12.json's question states it and the author's word takes it: the bank reads each reference against the rows of
 BIBLIOGRAPHY.md at the papers' HEAD and the sources the record pins by their digests, and fetches nothing; a reference with neither a read
@@ -45,7 +52,13 @@ NL = '\n'
 KEYS = ('P10', 'P11', 'P13')
 EJSON = 'data/b775_editions.json'
 OUT_TXT, OUT_JSON = 'data/b775_litbank.txt', 'data/b775_litbank.json'
-SKIP = ('data/b774_dispatch_rows.json', 'data/terminal_table.md', 'tools/b775_worklist.py', 'tools/acts/b775.py')
+SKIP = ('data/b774_dispatch_rows.json', 'data/terminal_table.md', 'tools/b775_worklist.py', 'tools/acts/b775.py', 'tools/b775_litbank.py',
+        'data/b775_litbank.txt', 'data/b775_litbank.json', 'data/b775_litbank_marks.txt', 'data/b775_litbank_marks.json')
+MARKS_TXT, MARKS_JSON = 'data/b775_litbank_marks.txt', 'data/b775_litbank_marks.json'
+MARK_TAIL = ' Not read at its source for this edition.'
+MARK_TAIL2 = ' Not read at their sources for this edition.'
+ROWS_MARKED = ('P11', 'P13')
+STMT_RX = re.compile(r'^#{1,6}\s+Statements with no Lean statement\b', re.I)
 TAGS = (('SIDE-kernel', 'v1.9'), ('SIDE-explicit-formula', 'v0.47'), ('SIDE-lv-conservation', 'v0.15.0'))
 ID_RX = re.compile(r'(?:arXiv:)?((?:math|hep-th|math-ph|nlin)/\d{7}|\d{4}\.\d{4,5})(v\d+)?')
 TITLE_RX = re.compile(r'\*([^*]+)\*')
@@ -300,6 +313,45 @@ def outcome_of(ent, B, pins_ok, revs):
     return oc, works
 
 
+def id_year(i):
+    """the year an arXiv id carries: YYMM.NNNNN, or math/YYMMNNN, YY from 90 read as 19YY."""
+    m = re.match(r'^(?:[a-z\-]+/)?(\d\d)(\d\d)', i or '')
+    if not m:
+        return None
+    return ('19' if int(m.group(1)) >= 90 else '20') + m.group(1)
+
+
+def said_of(line_no, e, p, lines, all_last):
+    """the edition's lines on where a source was read, kept to the entry's own work: a sentence naming a year names the entry's year (its
+    id's year where the entry gives none), and a sentence naming a surname of another entry names one the entry carries; the entry's own
+    line kept whole. The kind read again from what is kept, in the gate's order."""
+    y = p['year'] or next((id_year(i) for i in p['ids'] if id_year(i)), None)
+    keep = []
+    for i, s in lines:
+        if i != line_no:
+            ys = G.YEAR_RX.findall(ID_RX.sub(' ', s))
+            if ys and (not y or y not in ys):
+                continue
+            if any(re.search(r'(?<!\w)%s(?!\w)' % re.escape(x), s) and not re.search(r'(?<!\w)%s(?!\w)' % re.escape(x), e)
+                   for x in all_last if x):
+                continue
+        keep.append((i, s))
+    words = ' '.join(s for _i, s in keep)
+    if not keep:
+        kind = 'NO LINE SAYS WHERE IT WAS READ'
+    elif re.search(r'\babstract\b', words, re.I) and not G.PART_RX.search(words):
+        kind = 'READ AT AN ABSTRACT: DOES NOT PASS'
+    elif re.search(r'\babstract\b', words, re.I):
+        kind = 'READ AT AN ABSTRACT AND A PART NAMED BESIDE IT: FOR THE READ'
+    elif re.search(r'cited through|through [A-Z]', words):
+        kind = 'CITED THROUGH A PAPER READ'
+    elif re.search(r'not read', words, re.I):
+        kind = 'NOT READ'
+    else:
+        kind = 'A LINE SAYS WHERE IT WAS READ'
+    return kind, keep
+
+
 def two_counts(L):
     refs = G.ref_lines(L)
     first = [i for i in sorted(refs) if PM.is_entry(L[i - 1])]
@@ -370,6 +422,7 @@ def bank(write):
         if first != second:
             refused.append('%s: entries %d, by the second count %d, DIFFER' % (key, len(first), len(second)))
         said = {x['line']: x for x in G.line_c(text)['entries']}
+        all_last = sorted(set(x for i in first for x in parse_entry(entry_text(L[i - 1]))['last']))
         ents = []
         for i in first:
             e = entry_text(L[i - 1])
@@ -381,9 +434,10 @@ def bank(write):
                 if pin and w['outcome'] == 'READ AT ITS SOURCE':
                     dets += details_of(pin, e)
             s = said.get(i, {})
+            skind, slines = said_of(i, e, p, s.get('lines', []), all_last)
             ents.append(dict(line=i, entry=e, names=p['names'], last=p['last'], year=p['year'], ids=p['ids'], outcome=oc, works=works,
-                             details=dets, edition_says=s.get('kind'), edition_lines=[(a, b) for a, b in s.get('lines', [])][:3],
-                             mark_wanted=(oc == 'NOT READ')))
+                             details=dets, edition_says=skind if s else None, edition_lines=slines[:3],
+                             gate_says=s.get('kind'), mark_wanted=(oc == 'NOT READ')))
         eds.append(dict(key=key, path=row['new_path'], sha256=h, bytes=n, bank_sha256=row['edition']['sha256'], first=len(first),
                         second=len(second), entries=ents))
         allents += ents
@@ -489,6 +543,226 @@ def report(eds, pin_why, revs, gstat, refused):
     return NL.join(W) + NL
 
 
+# ================================================================================ THE MARKS, (4)(f) AND THE AUTHOR'S WORD ON QUESTION 12
+def stmt_rows(L):
+    """the rows of each table under a heading 'Statements with no Lean statement', its header row apart."""
+    out, at = [], False
+    for i, l in enumerate(L, 1):
+        if PM.HEAD_RX.match(l):
+            at = bool(STMT_RX.match(l))
+            continue
+        if at and l.startswith('|') and not re.match(r'^\|\s*:?-', l):
+            parts = re.split(r'(?<!\\)\|', l)
+            if len(parts) == 4 and not (parts[1].strip() == 'Claim' and parts[2].strip() == 'Where it stands'):
+                out.append(i)
+    return out
+
+
+def display(p):
+    n = p['names']
+    s = n[0] if len(n) == 1 else (' and '.join(n) if len(n) == 2 else ', '.join(n[:-1]) + ' and ' + n[-1])
+    return s + (' ' + p['year'] if p['year'] else '')
+
+
+def join_works(ds):
+    """works named in one clause: two by 'and' where neither carries an 'and' of its own, else by commas with ', and' before the last."""
+    if len(ds) == 1:
+        return ds[0]
+    if len(ds) == 2 and not any(' and ' in d for d in ds):
+        return ds[0] + ' and ' + ds[1]
+    return ', '.join(ds[:-1]) + ', and ' + ds[-1]
+
+
+def row_match(cell, p, uniq):
+    """how a row's second cell names an entry's work: BY NAME AND YEAR; BY NAME, THE ONLY ENTRY OF THAT NAME (the cell naming no year);
+    AMBIGUOUS (the names, no year, another entry of the name); None."""
+    if not p['last'] or not all(re.search(r'(?<!\w)%s(?!\w)' % re.escape(x), cell) for x in p['last']):
+        return None
+    ys = G.YEAR_RX.findall(ID_RX.sub(' ', cell))
+    if p['year'] and p['year'] in ys:
+        return 'BY NAME AND YEAR'
+    if not ys:
+        return 'BY NAME, THE ONLY ENTRY OF THAT NAME' if uniq else 'AMBIGUOUS'
+    return None
+
+
+def plan_marks(L, nr, everyone, rows_on):
+    """the changes for one edition: each NOT READ entry's line takes MARK_TAIL; where rows_on, each statements row whose second cell names
+    one or more NOT READ works takes one clause naming them, a cell that already says 'not read' standing as it is. nr: (line, parsed) of
+    the NOT READ entries; everyone: the parsed entries of the edition, for a name's uniqueness."""
+    changes, stands, amb, refused = [], [], [], []
+    for i, p in nr:
+        old = L[i - 1]
+        if old != old.rstrip():
+            refused.append(':%d the entry carries trailing whitespace, which the mark would move' % i)
+            continue
+        if not old.endswith('.'):
+            refused.append(':%d the entry does not end with a full stop' % i)
+            continue
+        tail = MARK_TAIL2 if len(p['works']) > 1 else MARK_TAIL
+        changes.append(dict(line=i, kind='REFERENCE', old=old, new=old + tail, insert=tail))
+    if rows_on:
+        for i in stmt_rows(L):
+            parts = re.split(r'(?<!\\)\|', L[i - 1])
+            cell = parts[2]
+            hits = []
+            for _j, p in nr:
+                uniq = sum(1 for q in everyone if p['last'] and q['last'] and q['last'][0] == p['last'][0]) == 1
+                m = row_match(cell, p, uniq)
+                if m == 'AMBIGUOUS':
+                    amb.append(dict(line=i, work=display(p), cell=cell.strip()))
+                elif m:
+                    hits.append((p, m))
+            if not hits:
+                continue
+            if re.search(r'not read', cell, re.I):
+                stands.append(dict(line=i, works=[display(p) for p, _m in hits], cell=cell.strip()))
+                continue
+            names = join_works([display(p) for p, _m in hits])
+            ins = '; %s not read at %s for this edition' % (names, 'its source' if len(hits) == 1 else 'their sources')
+            new = '|'.join([parts[0], parts[1], parts[2].rstrip() + ins + ' ', parts[3]])
+            changes.append(dict(line=i, kind='ROW', old=L[i - 1], new=new, insert=ins, how=[m for _p, m in hits]))
+    return changes, stands, amb, refused
+
+
+def check_only(L, L2, changes):
+    """every other byte as written: the same count of lines, each line not changed equal, each changed line its old with its insert and
+    nothing else."""
+    why = []
+    if len(L) != len(L2):
+        why.append('lines %d against %d' % (len(L2), len(L)))
+        return why
+    at = {c['line']: c for c in changes}
+    for i, (a, b) in enumerate(zip(L, L2), 1):
+        if i in at:
+            ins = at[i]['insert']
+            k = next((j for j in range(len(a)) if j >= len(b) or a[j] != b[j]), len(a))
+            if not (len(b) == len(a) + len(ins) and b[k:k + len(ins)] == ins and b[k + len(ins):] == a[k:]):
+                why.append(':%d changed beyond its insert' % i)
+        elif a != b:
+            why.append(':%d changed and not named' % i)
+    return why
+
+
+def papers_status(PP):
+    import b775_lines as LN
+    r = subprocess.run(['git', '-C', PP, 'status', '--porcelain', '--untracked-files=all'], capture_output=True)
+    dirty = [l for l in r.stdout.decode('utf-8', 'replace').split(NL) if l.strip()]
+    standing = [l for l in dirty if l.startswith('?? ') and LN.STANDING_UNTRACKED.get(l[3:].strip()) == LN.standing_sha(l[3:].strip())]
+    return [l for l in dirty if l not in standing], len(standing), len(LN.STANDING_UNTRACKED)
+
+
+def marks(write):
+    import b775_worklist as W
+    PP = W.PP
+    lbj = os.path.join(RELAY, *OUT_JSON.split('/'))
+    LB = json.load(io.open(lbj, encoding='utf-8'))
+    refused = []
+    if relay_show(OUT_JSON) != io.open(lbj, encoding='utf-8').read():
+        refused.append('the bank %s is not committed as it stands' % OUT_JSON)
+    E = json.load(io.open(os.path.join(RELAY, *EJSON.split('/')), encoding='utf-8'))['rows']
+    rest, nst, want = papers_status(PP)
+    if nst != want or rest:
+        refused.append('the papers` tree: the standing files %d of %d, other entries %d' % (nst, want, len(rest)))
+    plans = []
+    for d in LB['editions']:
+        key, path = d['key'], d['path']
+        row = E[key]
+        f = os.path.join(PP, *path.split('/'))
+        if not os.path.isfile(f):
+            refused.append('%s: %s not in the papers` working tree' % (key, path))
+            continue
+        raw = open(f, 'rb').read()
+        h = hashlib.sha256(raw).hexdigest()
+        hr = subprocess.run(['git', '-C', PP, 'show', 'HEAD:' + path], capture_output=True).stdout
+        if h != row['edition']['sha256'] or h != d['sha256'] or hashlib.sha256(hr).hexdigest() != h:
+            refused.append('%s: the working file %s, HEAD %s, its bank %s' % (key, h[:16], hashlib.sha256(hr).hexdigest()[:16],
+                                                                              row['edition']['sha256'][:16]))
+            continue
+        text = raw.decode('utf-8')
+        L = text.split(NL)
+        if any(l.endswith('\r') for l in L):
+            refused.append('%s: carriage returns in the file' % key)
+            continue
+        everyone = [parse_entry(e['entry']) for e in d['entries']]
+        nr = []
+        for e in d['entries']:
+            if e['outcome'] == 'NOT READ':
+                if entry_text(L[e['line'] - 1]) != e['entry']:
+                    refused.append('%s :%d the line is not the banked entry' % (key, e['line']))
+                    continue
+                nr.append((e['line'], parse_entry(e['entry'])))
+        changes, stands, amb, ref = plan_marks(L, nr, everyone, key in ROWS_MARKED)
+        refused += ['%s %s' % (key, x) for x in ref]
+        L2 = list(L)
+        for c in changes:
+            L2[c['line'] - 1] = c['new']
+        why = check_only(L, L2, changes)
+        refused += ['%s %s' % (key, x) for x in why]
+        text2 = NL.join(L2)
+        ids = G.live_ids()
+        if sorted(G.needles_in(text2, ids)) != sorted(G.needles_in(text, ids)):
+            refused.append('%s: a needle the edition did not carry' % key)
+        b2 = text2.encode('utf-8')
+        plans.append(dict(key=key, path=path, f=f, first=dict(lines=len(L) - (1 if text.endswith(NL) else 0), bytes=len(raw), sha256=h),
+                          marked=dict(lines=len(L2) - (1 if text2.endswith(NL) else 0), bytes=len(b2), sha256=hashlib.sha256(b2).hexdigest()),
+                          changes=changes, stands=stands, ambiguous=amb, b2=b2))
+    W2 = ['b775 -- (R385)(4)(f) THE MARKS ON TEXTS [10], [11] AND [13] FROM THE LITERATURE BANK, by tools/b775_litbank.py marks at %s' % utc(),
+          '### the author`s word on question 12 (data/b775_author_words_preseal.txt :63-:69): each reference printed NOT READ marked so as the '
+          'texts order, text [10]`s line kept with its mark, texts [11] and [13] each statements row naming it saying so too; every other '
+          'byte as written; the bank read: %s (committed)' % OUT_JSON,
+          '### the reference`s mark: "%s" ; a row`s: "; <the work> not read at its source for this edition"' % MARK_TAIL.strip()]
+    for p in plans:
+        W2 += ['', '## %s %s: the first %d lines, %d bytes, %s ; marked %d lines, %d bytes, %s ; REFERENCES %d, ROWS %d, ROWS STANDING %d, '
+               'AMBIGUOUS %d' % (p['key'], p['path'], p['first']['lines'], p['first']['bytes'], p['first']['sha256'][:16],
+                                 p['marked']['lines'], p['marked']['bytes'], p['marked']['sha256'][:16],
+                                 sum(1 for c in p['changes'] if c['kind'] == 'REFERENCE'), sum(1 for c in p['changes'] if c['kind'] == 'ROW'),
+                                 len(p['stands']), len(p['ambiguous']))]
+        for c in p['changes']:
+            W2.append('  :%d %s%s | %s' % (c['line'], c['kind'], (' ' + ', '.join(c['how'])) if c.get('how') else '', c['new'][-230:]))
+        for s in p['stands']:
+            W2.append('  :%d ROW STANDS, IT SAYS NOT READ ALREADY: %s | %s' % (s['line'], ', '.join(s['works']), s['cell'][:200]))
+        for a in p['ambiguous']:
+            W2.append('  :%d AMBIGUOUS, NOT MARKED, FOR THE CLOSING: %s | %s' % (a['line'], a['work'], a['cell'][:200]))
+    for x in refused:
+        W2.append('REFUSED: %s' % x)
+    nref = sum(1 for p in plans for c in p['changes'] if c['kind'] == 'REFERENCE')
+    nrow = sum(1 for p in plans for c in p['changes'] if c['kind'] == 'ROW')
+    verdict = '### ### **THE MARKS: EDITIONS %d OF 3 ; REFERENCES MARKED %d ; ROWS MARKED %d ; ROWS STANDING %d ; AMBIGUOUS %d ; EVERY OTHER BYTE AS WRITTEN %s ; %s.**' % (
+        len(plans), nref, nrow, sum(len(p['stands']) for p in plans), sum(len(p['ambiguous']) for p in plans),
+        'HOLDS' if not any('changed' in x for x in refused) else 'DOES NOT HOLD', 'REFUSED' if refused else ('WRITTEN' if write else 'DRY, NOTHING WRITTEN'))
+    if refused or not write:
+        print(NL.join(W2 + ['', verdict]))
+        return 1 if refused else 0
+    for p in plans:
+        with open(p['f'], 'wb') as fh:
+            fh.write(p['b2'])
+        back = hashlib.sha256(open(p['f'], 'rb').read()).hexdigest()
+        p['read_back'] = back == p['marked']['sha256']
+        W2.append('  %s READ BACK %s' % (p['key'], 'EQUAL' if p['read_back'] else 'DIFFERS: ' + back[:16]))
+    rest, nst, want = papers_status(PP)
+    ok_tree = nst == want and sorted(rest) == sorted(' M ' + p['path'] for p in plans)
+    W2.append('  the papers` tree after: the standing files %d of %d ; the three editions modified and nothing else: %s' % (nst, want, ok_tree))
+    verdict = verdict.replace('WRITTEN.**', 'WRITTEN, READ BACK %s, THE TREE %s.**' % (
+        'EQUAL' if all(p['read_back'] for p in plans) else 'DIFFERS', 'AS WANTED' if ok_tree else 'NOT AS WANTED'))
+    rep = NL.join(W2 + ['', verdict]) + NL
+    js = json.dumps(dict(act='b775', at=utc(), bank=OUT_JSON, mark=MARK_TAIL.strip(), editions=[
+        dict(key=p['key'], path=p['path'], first=p['first'], marked=p['marked'], read_back=p['read_back'],
+             changes=[dict(line=c['line'], kind=c['kind'], insert=c['insert'], how=c.get('how')) for c in p['changes']],
+             stands=p['stands'], ambiguous=p['ambiguous']) for p in plans], tree_after=ok_tree), ensure_ascii=False, indent=1) + NL
+    ids = G.live_ids()
+    if G.needles_in(rep, ids) or G.needles_in(js, ids):
+        print(rep)
+        print('REFUSED: a needle stands in the marks` bank; the editions are written, the bank is not')
+        return 1
+    for pth, s in ((MARKS_TXT, rep), (MARKS_JSON, js)):
+        with io.open(os.path.join(RELAY, *pth.split('/')), 'w', encoding='utf-8', newline='\n') as fh:
+            fh.write(s)
+    print(rep)
+    print('WRITTEN: %s, %s' % (MARKS_TXT, MARKS_JSON))
+    return 0 if all(p['read_back'] for p in plans) and ok_tree else 1
+
+
 # ================================================================================ THE CONTROLS
 def controls():
     res = []
@@ -577,6 +851,78 @@ def controls():
     want('the two counts agree on dash entries, the italic contribution line no entry', (f, s), ([5, 6], [5, 6]))
     ids = dict(name='Planted Name', orcid='0000-0000-0000-0000', address=None, previous=None)
     want('a planted needle in a bank refuses its write', G.needles_in('a line naming Planted Name', ids), ['name'])
+
+    # ---- the edition's own lines kept to the entry's work (the first dry's two readings wrong, data/b775_events.txt (114))
+    want('the year an arXiv id carries, old and new forms', [id_year(i) for i in ('math/0204111', '0906.3146', 'math/9812166', 'x')],
+         ['2002', '2009', '1998', None])
+    pd = parse_entry('C. Deninger, *Some analogies*, Doc. Math., Extra Volume ICM 1998, I, 163–186.')
+    pd2 = parse_entry('C. Deninger, *Analogies*, arXiv:0709.2801.')
+    lines = [(304, 'Deninger 2007, the Introduction, read at its text'), (305, 'Deninger and Singhof, 4.4, read at its text')]
+    lastall = ['Deninger', 'Singhof', 'Weil']
+    want('a sentence of another year and one naming another entry`s surname dropped: no line',
+         said_of(380, 'C. Deninger, *Some analogies*, Doc. Math. 1998.', pd, lines, lastall), ('NO LINE SAYS WHERE IT WAS READ', []))
+    want('the sentence of the id`s year kept, the other entry`s surname dropped', said_of(383, 'C. Deninger, *Analogies*, arXiv:0709.2801.', pd2,
+                                                                                         lines, lastall),
+         ('A LINE SAYS WHERE IT WAS READ', [lines[0]]))
+    want('the entry`s own line kept whole, whatever it names', said_of(305, 'C. Deninger, *Analogies*, arXiv:0709.2801.', pd2, lines, lastall)[1],
+         [lines[0], lines[1]])
+
+    # ---- the marks
+    TX = ['# Paper', '', '## Correspondence', '', '| Label | Claim | Where it stands |', '|:--|:--|:--|',
+          '| A1 | a claim | Selberg 1942; cited |', '',
+          '### Statements with no Lean statement', '', '| Claim | Where it stands |', '|:--|:--|',
+          '| One | Selberg 1942; cited |',
+          '| Two | Lagarias, his introduction, read at its text |',
+          '| Three | Gonek 1984; cited and not read for this edition |',
+          '| Four | Li 1997; Bombieri and Lagarias 1999; compiled |',
+          '| Five | Selberg 1956, Lemma 2 |',
+          '| Six: Selberg 1942 | the Riemann–von Mangoldt formula; classical (Titchmarsh, Theorem 9.4) |',
+          '| Seven | Tate’s thesis, in a paper |', '',
+          '### The reach of each statement', '', '| Claim | Where it stands |', '|:--|:--|', '| Eight | Selberg 1942 |', '',
+          '## References', '',
+          '- A. Selberg, *On the zeros*, Skr. (1942), 1–59.',
+          '- J. C. Lagarias, *Zero spacing*, arXiv:math/0601653 (2006).',
+          '- J. C. Lagarias, *Li coefficients*, arXiv:math/0404394 (version of May 2005).',
+          '- S. M. Gonek, *Mean values*, Invent. Math. 75 (1984), 123–141.',
+          '- E. Bombieri and J. C. Lagarias, *Complements*, J. Number Theory 77 (1999), 274–287.',
+          '- X.-J. Li, *The positivity*, J. Number Theory 65 (1997), 325–333.',
+          '- E. C. Titchmarsh, *The Theory*, Oxford, 1986.',
+          '- J. T. Tate, *Fourier analysis*, thesis, Princeton, 1950.',
+          '- M. Suzuki, *First*, arXiv:2606.09096 (2026); *Second*, arXiv:2610.32704 (2026).']
+    want('the planted paper`s references at :29-:37', (TX[26], TX[28][:10], TX[36][:10]), ('## References', '- A. Selbe', '- M. Suzuk'))
+    ev = [parse_entry(entry_text(l)) for l in TX[28:37]]
+    nrl = [(29, ev[0]), (30, ev[1]), (32, ev[3]), (33, ev[4]), (34, ev[5]), (35, ev[6]), (36, ev[7]), (37, ev[8])]
+    ch, st, am, rf = plan_marks(TX, nrl, ev, True)
+    refs = dict((c['line'], c['insert']) for c in ch if c['kind'] == 'REFERENCE')
+    rows = dict((c['line'], (c['insert'], c['how'])) for c in ch if c['kind'] == 'ROW')
+    want('each NOT READ reference takes its tail, the entry of two works the plural; the read entry :31 untouched',
+         (sorted(refs), refs[29], refs[37], rf), ([29, 30, 32, 33, 34, 35, 36, 37], MARK_TAIL, MARK_TAIL2, []))
+    want('rows marked: by name and year, by a name no other entry carries, two works in one clause; the Correspondence, the reach, a claim '
+         'cell and a row of another year not marked', sorted(rows), [13, 16, 18, 19])
+    want('the row by name and year, its clause', rows[13], ('; Selberg 1942 not read at its source for this edition', ['BY NAME AND YEAR']))
+    want('two works in one clause, the first carrying its own "and"', rows[16][0],
+         '; Bombieri and Lagarias 1999, and Li 1997 not read at their sources for this edition')
+    want('a name no other entry carries, the cell naming no year', (rows[18][1], rows[19][1]),
+         (['BY NAME, THE ONLY ENTRY OF THAT NAME'], ['BY NAME, THE ONLY ENTRY OF THAT NAME']))
+    want('a cell already saying "not read" stands; a name two entries carry with no year printed AMBIGUOUS and not marked',
+         ([s['line'] for s in st], [(a['line'], a['work']) for a in am]), ([15], [(14, 'Lagarias 2006')]))
+    TX2 = list(TX)
+    for c in ch:
+        TX2[c['line'] - 1] = c['new']
+    want('every other byte as written, by line', check_only(TX, TX2, ch), [])
+    TX3 = list(TX2)
+    TX3[1] = ' '
+    TX3[12] = TX2[12].replace('cited', 'Cited')
+    want('a line changed and not named, and a named line changed beyond its insert, each refused', check_only(TX, TX3, ch),
+         [':2 changed and not named', ':13 changed beyond its insert'])
+    want('a line one shorter refused', check_only(TX, TX2[:-1], ch), ['lines %d against %d' % (len(TX) - 1, len(TX))])
+    TX4 = list(TX)
+    TX4[28] = TX[28] + ' '
+    TX4[29] = TX[29][:-1]
+    _c, _s, _a, rf4 = plan_marks(TX4, nrl[:2], ev, False)
+    want('an entry with trailing whitespace and one without a full stop refused, each by its own reason', rf4,
+         [':29 the entry carries trailing whitespace, which the mark would move', ':30 the entry does not end with a full stop'])
+    want('the statements table read under its heading alone, its header apart', stmt_rows(TX), [13, 14, 15, 16, 17, 18, 19])
     n = len(res)
     print('### ### **THE LITERATURE BANK`S CONTROLS: %d OF %d AS WANTED.**' % (sum(res), n))
     return 0 if all(res) else 1
@@ -587,6 +933,8 @@ def main(a):
         return controls()
     if a[:1] == ['bank']:
         return bank('--write' in a)
+    if a[:1] == ['marks']:
+        return marks('--write' in a)
     print(__doc__)
     return 2
 
