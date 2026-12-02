@@ -50,7 +50,17 @@ BACK = (('CORRESPONDENCE', re.compile(r'^correspondence\b', re.I)),
         ('REFERENCES', re.compile(r'^(?:references|bibliography)\b', re.I)))
 CONTRIB_RX = re.compile(r'Computational workflow assisted by', re.I)
 READ_RX = re.compile(r'read at|not read|cited through|read by|read for|\babstract\b|own fetch|read on \d|read in full', re.I)
-SURNAME_RX = re.compile(r"^(?:[A-Z]\.(?:\s*-?\s*[A-Z]\.)*\s*)*([A-Z][^\s,.;:()]*[a-z\u00e0-\u00ff][^\s,.;:()]*)")
+SURNAME_RX = re.compile(r"^(?:[A-Z]\.(?:\s*-?\s*[A-Z]\.)*\s*)*((?:(?:von|van|der|den|de|la|le|du|di|da)\s+)*"
+                        r"[A-Z][^\s,.;:()]*[a-z\u00e0-\u00ff][^\s,.;:()]*)")
+RULE_RX = re.compile(r'^\s*(?:-{3,}|\*{3,}|_{3,})\s*$')
+YEAR_RX = re.compile(r'\b(1[5-9]\d\d|20\d\d)\b')
+PART_RX = re.compile(r'introduction|theorem|lemma|proposition|corollary|\u00a7|section|pages?\b|chapter|equation|read at content|'
+                     r'read at (?:its|the) text|read in full', re.I)
+
+
+def last_name(sur):
+    """the last word of a surname with its particles, a hyphened name's last part: the needle for the text and the bibliography."""
+    return re.split(r'[\s\-]+', sur)[-1] if sur else None
 
 
 def rel(p):
@@ -74,9 +84,12 @@ def headings(L):
 
 
 def ref_lines(L):
-    """the line numbers inside a section of references, its deeper headings within it."""
+    """the line numbers inside a section of references, its deeper headings within it, a horizontal rule ending it."""
     out, at = set(), 0
     for i, l in enumerate(L, 1):
+        if at and RULE_RX.match(l):
+            at = 0
+            continue
         if PM.HEAD_RX.match(l):
             if PM.REF_RX.match(l):
                 at = PM.level(l)
@@ -182,13 +195,17 @@ def line_b(key, text, K, reach):
 
 
 # ================================================================================ (c) SOURCES
-def sentences_with(L, words, skip):
+def sentences_with(L, word, year, skip):
+    """the sentences outside the references naming the word whole and saying how a source was read; a sentence naming a year and not
+    the entry's year is another work's."""
+    rx = re.compile(r'(?<!\w)' + re.escape(word) + r'(?!\w)')
     out = []
     for i, l in enumerate(L, 1):
-        if i in skip or not any(w in l for w in words):
+        if i in skip or not rx.search(l):
             continue
         for s in re.split(r'(?<=[.;])\s+|\s\|\s', l):
-            if any(w in s for w in words) and READ_RX.search(s):
+            ys = YEAR_RX.findall(s)
+            if rx.search(s) and READ_RX.search(s) and (not year or not ys or year in ys):
                 out.append((i, s.strip()))
     return out
 
@@ -230,13 +247,17 @@ def line_c(text, bib=None):
             continue
         m = SURNAME_RX.match(e)
         sur = m.group(1) if m else None
+        ym = YEAR_RX.search(e)
+        year = ym.group(1) if ym else None
         lines = ([(i, s) for s in re.split(r'(?<=[.;])\s+', e) if READ_RX.search(s)] +
-                 (sentences_with(L, [sur], refs) if sur else []))
+                 (sentences_with(L, last_name(sur), year, refs) if sur else []))
         words = ' '.join(s for _i, s in lines)
         if not sur:
-            kind = 'NO AUTHOR READ IN THE ENTRY'
-        elif re.search(r'\babstract\b', words, re.I) and not re.search(r'read at content|read at (?:its|the) text|read in full', words, re.I):
+            kind = 'TITLES IN ITALICS, NO AUTHOR NAMED' if e.startswith('*') else 'NO AUTHOR READ IN THE ENTRY'
+        elif re.search(r'\babstract\b', words, re.I) and not PART_RX.search(words):
             kind = 'READ AT AN ABSTRACT: DOES NOT PASS'
+        elif re.search(r'\babstract\b', words, re.I):
+            kind = 'READ AT AN ABSTRACT AND A PART NAMED BESIDE IT: FOR THE READ'
         elif re.search(r'cited through|through [A-Z]', words):
             kind = 'CITED THROUGH A PAPER READ'
         elif re.search(r'not read', words, re.I):
@@ -247,8 +268,7 @@ def line_c(text, bib=None):
             kind = 'NO LINE SAYS WHERE IT WAS READ'
         bk, brows = (None, [])
         if kind == 'NO LINE SAYS WHERE IT WAS READ' and bib is not None:
-            ym = re.search(r'\b(1[5-9]\d\d|20\d\d)\b', e)
-            bk, brows = bib_standing(bib, sur, ym.group(1) if ym else None)
+            bk, brows = bib_standing(bib, last_name(sur), year)
             kind = bk or 'NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY'
         entries.append(dict(line=i, entry=e, surname=sur, kind=kind, lines=lines[:4], bib=brows))
     kinds = {}
@@ -401,6 +421,20 @@ def controls():
          lambda: line_c(paper)['entries'][1]['kind'] == 'NO LINE SAYS WHERE IT WAS READ')
     case('(c) silent in both: printed as silent in both',
          lambda: line_c(paper.replace('H. Davenport, H. Heilbronn', 'H. Nobody'), bib)['entries'][1]['kind'].endswith('THE PAPER OR THE BIBLIOGRAPHY'))
+    more = paper.replace('- B. Third. A work. 1990.\n',
+                         '- B. Third. A work. 1990.\n- von Neumann, J. and Wigner, E. P. (1929). A title.\n'
+                         '- C.-J. de la Vallée Poussin, *Recherches*, Ann. 20 (1896).\n- X.-J. Li. The positivity. 1997.\n'
+                         '- T. D. Lee and C. N. Yang. Statistical theory. 1952.\n- *A Paper*; *Another Paper*: the papers of this repository.\n'
+                         '\n---\n\nORCID: none\n').replace(
+        'Body text. ', 'Body text. Conrey and Li 2000, read at its abstract. Lee and Yang 1952, read at its pages: the abstract and Theorem 3. ')
+    cm = line_c(more)
+    case('(c) a horizontal rule ends the references: the line after it no entry', lambda: len(cm['entries']) == 10)
+    case('(c) a surname read with its particles', lambda: [e.get('surname') for e in cm['entries'][5:9]] == ['von Neumann', 'de la Vallée', 'Li', 'Lee'])
+    case('(c) a sentence naming the surname at another year is another work`s (Li at 2000; Lee at 1990)',
+         lambda: cm['entries'][7]['kind'] == 'NO LINE SAYS WHERE IT WAS READ' and len(cm['entries'][8]['lines']) == 1)
+    case('(c) an abstract read with a part named beside it printed for the read, not as not passing',
+         lambda: cm['entries'][8]['kind'] == 'READ AT AN ABSTRACT AND A PART NAMED BESIDE IT: FOR THE READ')
+    case('(c) a list of titles with no author printed as that', lambda: cm['entries'][9]['kind'] == 'TITLES IN ITALICS, NO AUTHOR NAMED')
     ids = dict(name='Planted Author Name', orcid='0000-0002-1825-0097', address='planted.address@example.invalid', previous='Planted Previous Name')
     case('a report carrying a planted name refused by the needles', lambda: needles_in(report('PX', 'x', a, b, c) + 'by Planted Author Name', ids) == ['name'])
     case('the report on the synthetic paper carries none', lambda: needles_in(report('PX', 'x', a, b, c), ids) == [])
