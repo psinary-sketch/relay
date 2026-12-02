@@ -5128,6 +5128,23 @@ def _n4g_controls(t, gr, rows):
 #⟪OVERRIDE record MARK 68d2d745304d 1⟫
             'rebuild`s SIDE-frobenius commits on its main: %s; SIDE-explicit-formula`s main against b773`s face moved by (R384)(5)(a) and (L)(j) alone, forward to push-b770-proof at cc2f3ba8 and then to the act`s closing Lean commit f1bb361f, v0.47 cut there, its other tags as b773`s face read them, and SIDE-kernel`s and SIDE-lv-conservation`s mains each at the commit of its one tag, v1.9 and v0.15.0, their other tags as that face read them (read in full in N5`s kernel clause below), the challenge branch %s at %s with no tag and '
 #⟪END⟫
+#⟪OVERRIDE record MARK 6cf06c8422b1 3⟫
+    # ### b774, Component 4 (the Edit tool, 2026-12-02, data/b774_events.txt (72), defect (u)): (R384)(6), N5 -- SIDE-lv-conservation's
+    # ### main moved by (6) alone, by fast-forward from the entering main (K.LV_MAIN, 305a87c9) to the commit of the tag v0.15.0 this act
+    # ### cut (K.ORDER_TAGS, read and not typed), the entering main its ancestor and not equal; the deposit v0.10.0 and port-b707 with its
+    # ### one tag v0.14.0 and that tag's object unmoved. The template's reading, main equal to the entering main (b714's (R324)(3)(i),
+    # ### "lv's main and the deposit untouched", carried), read (6)'s ordered move as a move of the kernel at the score routes' dry
+    _lv5 = [x_ for x_ in K.ORDER_TAGS if x_[0] == 'SIDE-lv-conservation']
+    lv_ok = len(_lv5) == 1 and lv_main == _lv5[0][3] and lv_main != K.LV_MAIN \
+        and grc(LV, 'merge-base', '--is-ancestor', K.LV_MAIN, lv_main) == 0 \
+        and lv_dep == K.LV_V0100 and lv_port == K.PORT_NEW_TIP \
+        and [t for t in g(LV, 'tag', '--points-at', K.PORT_NEW_TIP).split(NL) if t.strip()] == [K.LV_TAG] \
+        and g(LV, 'rev-parse', '--verify', '--quiet', 'refs/tags/' + K.LV_TAG).strip() == K.LV_TAG_OBJECT
+#⟪END⟫
+#⟪OVERRIDE record MARK 4298305ddb46 2⟫
+            'off main (%s): %s; SIDE-lv-conservation`s main moved by (R384)(6) alone, by fast-forward from the entering main to the commit of the tag v0.15.0 this act cut, its deposit v0.10.0 '
+            'untouched, port-b707 at %s, the one tag %s at it, unmoved: %s; the join kernel`s main at %s with the one tag %s: %s; the re-cut`s merge %s on '
+#⟪END⟫
 #⟪SECTION record 24⟫
         # ### b774, Component 4 (the Edit tool, 2026-12-01): (R384)'s N4 in its words; b773's text of this slot stands in git at
         # ### tools/acts/b773.py, its record 24, not carried
