@@ -193,7 +193,28 @@ def sentences_with(L, words, skip):
     return out
 
 
-def line_c(text):
+def bib_standing(bib, sur, year):
+    """the rows of the programme's BIBLIOGRAPHY.md naming the surname and the year, and the standing they give: (kind, rows)."""
+    if not bib or not sur or not year:
+        return None, []
+    rows = [l for l in bib.split(NL) if l.lstrip().startswith('|') and sur in l and year in l]
+    w = ' '.join(rows)
+    if not rows:
+        return None, []
+    if re.search(r'\babstract\b', w, re.I) and not re.search(r'read.at.content', w, re.I):
+        k = 'READ AT AN ABSTRACT, BY THE BIBLIOGRAPHY: DOES NOT PASS'
+    elif re.search(r'NOT READ AT CONTENT|not read', w, re.I):
+        k = 'NOT READ AT CONTENT, BY THE BIBLIOGRAPHY'
+    elif re.search(r'read.at.content', w, re.I):
+        k = 'READ AT CONTENT, BY THE BIBLIOGRAPHY'
+    elif re.search(r'STANDARD-AT-TEXT', w):
+        k = 'STANDARD AT TEXT, BY THE BIBLIOGRAPHY'
+    else:
+        k = 'IN THE BIBLIOGRAPHY, ITS STANDING OTHERWISE'
+    return k, rows[:2]
+
+
+def line_c(text, bib=None):
     L = text.split(NL)
     refs = ref_lines(L)
     entries = []
@@ -222,7 +243,12 @@ def line_c(text):
             kind = 'A LINE SAYS WHERE IT WAS READ'
         else:
             kind = 'NO LINE SAYS WHERE IT WAS READ'
-        entries.append(dict(line=i, entry=e, surname=sur, kind=kind, lines=lines[:4]))
+        bk, brows = (None, [])
+        if kind == 'NO LINE SAYS WHERE IT WAS READ':
+            ym = re.search(r'\b(1[5-9]\d\d|20\d\d)\b', e)
+            bk, brows = bib_standing(bib, sur, ym.group(1) if ym else None)
+            kind = bk or 'NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY'
+        entries.append(dict(line=i, entry=e, surname=sur, kind=kind, lines=lines[:4], bib=brows))
     kinds = {}
     for e in entries:
         kinds[e['kind']] = kinds.get(e['kind'], 0) + 1
@@ -263,6 +289,7 @@ def report(key, label, a, b, c, sweep=None):
     for e in c['entries']:
         W.append('  :%d %s | %s' % (e['line'], e['kind'], e['entry'][:240]))
         W += ['      :%d %s' % (i, s[:260]) for i, s in e['lines']]
+        W += ['      BIBLIOGRAPHY.md: %s' % r.strip()[:300] for r in e.get('bib') or []]
     vb = 'ROWS %d, REFUSED %d, NOT ON MAIN %d, A COMMIT WITH NO TAG %d' % (b['n'], b['refused'], b['notmain'], b['notag'])
     vc = ', '.join('%s %d' % kv for kv in sorted(c['kinds'].items())) or 'NO ENTRY'
     W += ['', '## (d) THE FRAME: owed, one paragraph banked with the entry and not printed in the paper',
@@ -285,11 +312,20 @@ def live_ids():
     return dict(name=AS.author_name(), orcid=AS.author_orcid(), address=AS.previous_address(), previous=AS.previous_username())
 
 
+def pp_bibliography():
+    import b775_worklist as W
+    r = subprocess.run(['git', '-C', W.PP, 'show', 'HEAD:BIBLIOGRAPHY.md'], capture_output=True)
+    return r.stdout.decode('utf-8', 'replace').replace('\r', '') if r.returncode == 0 else None
+
+
 def check(key, path, shown, bank):
     text = io.open(path, encoding='utf-8').read()
     K = Kern(ROOT)
     reach = jload(REACH)
-    out = report(key, shown, line_a(text), line_b(key, text, K, reach), line_c(text))
+    bib = pp_bibliography()
+    if bib is None:
+        print('### THE PROGRAMME`S BIBLIOGRAPHY NOT READ AT THE PAPERS` HEAD: (c) READS THE PAPER ALONE')
+    out = report(key, shown, line_a(text), line_b(key, text, K, reach), line_c(text, bib))
     hit = needles_in(out, live_ids())
     if hit:
         print('### THE GATE`S REPORT CARRIES AN IDENTIFIER (%d kind(s)): NOTHING PRINTED AND NOTHING BANKED' % len(hit))
@@ -350,6 +386,14 @@ def controls():
          lambda: kinds == ['A LINE SAYS WHERE IT WAS READ', 'NO LINE SAYS WHERE IT WAS READ', 'READ AT AN ABSTRACT: DOES NOT PASS',
                            'THE PROGRAMME`S OWN', 'CITED THROUGH A PAPER READ'])
     case('(c) the surname read past the initials', lambda: [e.get('surname') for e in c['entries']][:2] == ['Bombieri', 'Davenport'])
+    bib = ('| `DavenportHeilbronn1936` | the classical theorems | `STANDARD-AT-TEXT` |\n'
+           '| `Third1990` | B. Third, A work (1990) | NOT READ AT CONTENT HERE |\n')
+    cb = line_c(paper, bib)
+    case('(c) an entry the paper leaves silent takes the bibliography`s standing, with its row',
+         lambda: cb['entries'][1]['kind'] == 'STANDARD AT TEXT, BY THE BIBLIOGRAPHY' and len(cb['entries'][1]['bib']) == 1)
+    case('(c) the paper`s own line governs over the bibliography`s', lambda: cb['entries'][4]['kind'] == 'CITED THROUGH A PAPER READ')
+    case('(c) silent in both: printed as silent in both',
+         lambda: line_c(paper.replace('H. Davenport, H. Heilbronn', 'H. Nobody'), bib)['entries'][1]['kind'].endswith('THE PAPER OR THE BIBLIOGRAPHY'))
     ids = dict(name='Planted Author Name', orcid='0000-0002-1825-0097', address='planted.address@example.invalid', previous='Planted Previous Name')
     case('a report carrying a planted name refused by the needles', lambda: needles_in(report('PX', 'x', a, b, c) + 'by Planted Author Name', ids) == ['name'])
     case('the report on the synthetic paper carries none', lambda: needles_in(report('PX', 'x', a, b, c), ids) == [])
