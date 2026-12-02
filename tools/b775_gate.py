@@ -44,10 +44,12 @@ STEM_RX = re.compile(r'\b(gap|blind)\w*', re.I)
 STEM_EXEMPT = re.compile(r'\bmass gap', re.I)
 NUM_RX = re.compile(r'\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|first|second|third|fourth|fifth|sixth|'
                     r'seventh|eighth|ninth|tenth|single|double|triple)\b', re.I)
-BACK = (('CORRESPONDENCE', re.compile(r'^correspondence\b', re.I)),
-        ('ERRATA', re.compile(r'^for readers of the deposited edition', re.I)),
-        ('GLOSSARY', re.compile(r'^glossary\b', re.I)),
+BACK = (('CORRESPONDENCE', re.compile(r'^(?:the\s+|lean\s+)?correspondence\b', re.I)),
+        ('ERRATA', re.compile(r'^(?:for readers of\b|errata\b)', re.I)),
+        ('GLOSSARY', re.compile(r'^(?:glossary|symbols)\b', re.I)),
         ('REFERENCES', re.compile(r'^(?:references|bibliography)\b', re.I)))
+CANON_WORDS = dict(CORRESPONDENCE='correspondence', ERRATA='for readers of the deposited edition', GLOSSARY='glossary', REFERENCES='references')
+BACKMATTER_RX = re.compile(r'^back matter\b', re.I)
 CONTRIB_RX = re.compile(r'Computational workflow assisted by', re.I)
 READ_RX = re.compile(r'read at|not read|cited through|read by|read for|\babstract\b|own fetch|read on \d|read in full', re.I)
 SURNAME_RX = re.compile(r"^(?:[A-Z]\.(?:\s*-?\s*[A-Z]\.)*\s*)*((?:(?:von|van|der|den|de|la|le|du|di|da)\s+)*"
@@ -105,14 +107,17 @@ def ref_lines(L):
 def line_a(text):
     L = text.split(NL)
     H = headings(L)
-    first = {}
+    first, words = {}, {}
     for i, lv, h in H:
         for name, rx in BACK:
             if rx.match(h) and name not in first:
-                first[name] = i
+                first[name], words[name] = i, h
     present = [(n, first[n]) for n, _rx in BACK if n in first]
+    absent = [n for n, _rx in BACK if n not in first]
     order = all(present[k][1] < present[k + 1][1] for k in range(len(present) - 1))
+    other_words = [(first[n], words[n]) for n, _p in present if words[n].strip().lower() != CANON_WORDS[n]]
     corr = first.get('CORRESPONDENCE')
+    bstart = min([i for i, lv, h in H if BACKMATTER_RX.match(h)] + ([corr] if corr else []) or [0])
     apps = [i for i, lv, h in H if h.lower().startswith('appendix')]
     places = [i for i, lv, h in H if h.lower().startswith('placement')]
     app_ok = corr is None or all(i < corr for i in apps)
@@ -140,10 +145,10 @@ def line_a(text):
     nums = [(i, h) for i, lv, h in H if NUM_RX.search(h)]
     head_end = next((i for i, lv, h in H if lv >= 2), len(L))
     head = [(i, L[i - 1]) for i in range(1, min(head_end, 40)) if L[i - 1].strip()]
-    ok = order and app_ok and place_ok and contrib_v == 'LAST' and not bad and not stems and good > 0
-    return dict(present=present, absent=[n for n, _rx in BACK if n not in first], order=order, apps=apps, app_ok=app_ok, places=places,
+    ok = order and not absent and app_ok and place_ok and contrib_v == 'LAST' and not bad and not stems and good > 0
+    return dict(present=present, absent=absent, other_words=other_words, order=order, apps=apps, app_ok=app_ok, places=places,
                 place_ok=place_ok, contrib=contrib_v, tables=good, bad_tables=bad, stems=stems, title=title, nums=nums, head=head,
-                back=[(i, h) for i, lv, h in H if corr and i >= corr], holds=ok)
+                back=[(i, h) for i, lv, h in H if bstart and i >= bstart], holds=ok)
 
 
 # ================================================================================ (b) STATEMENTS
@@ -285,6 +290,7 @@ def report(key, label, a, b, c, sweep=None):
     W += ['  the back matter`s headings: %s' % ' ; '.join(':%d %s' % x for x in a['back']),
           '  canon XXIV`s order: %s ; present %s ; absent %s' % ('HOLDS' if a['order'] else 'DOES NOT HOLD',
                                                                ', '.join('%s :%d' % x for x in a['present']) or 'none', ', '.join(a['absent']) or 'none'),
+          '  the back matter`s sections in other words than the canon`s, for the read: %s' % (' ; '.join(':%d %s' % x for x in a['other_words']) or 'none'),
           '  appendices %s (%s) ; Placement %s (%s) ; the contribution statement %s' % (
               a['apps'] or 'none', 'before the Correspondence' if a['app_ok'] else 'NOT BEFORE IT', a['places'] or 'none',
               'in the back matter' if a['place_ok'] else 'NOT IN THE BACK MATTER', a['contrib']),
@@ -317,10 +323,10 @@ def report(key, label, a, b, c, sweep=None):
     W += ['', '## (d) THE FRAME: owed, one paragraph banked with the entry and not printed in the paper',
           '## (e) MUTUAL LIGHT: %s' % (sweep or 'owed, the sweep of tools/b775_sweep.py read by the navigator'),
           '## (f) THE AUTHOR`S WORD: owed, after (a) to (e) are printed', '',
-          '### ### **THE GATE FOR TEXT %s: (a) %s -- ORDER %s, SEVEN COLUMNS %d, OTHER FORMS %d, STEMS %d, CONTRIBUTION %s ; (b) %s -- %s ; '
-          '(c) FOR THE READ -- %s ; (d) TO (f) OWED.**' % (
+          '### ### **THE GATE FOR TEXT %s: (a) %s -- ORDER %s, ABSENT %s, IN OTHER WORDS %d, SEVEN COLUMNS %d, OTHER FORMS %d, STEMS %d, '
+          'CONTRIBUTION %s ; (b) %s -- %s ; (c) FOR THE READ -- %s ; (d) TO (f) OWED.**' % (
               key, 'HOLDS BY THE SCAN' if a['holds'] else 'DOES NOT HOLD BY THE SCAN', 'HOLDS' if a['order'] else 'DOES NOT HOLD',
-              a['tables'], len(a['bad_tables']), len(a['stems']), a['contrib'].split(' (')[0], 'HOLDS' if b['holds'] else 'DOES NOT HOLD', vb, vc)]
+              ', '.join(a['absent']) or 'NONE', len(a['other_words']), a['tables'], len(a['bad_tables']), len(a['stems']), a['contrib'].split(' (')[0], 'HOLDS' if b['holds'] else 'DOES NOT HOLD', vb, vc)]
     return NL.join(W) + NL
 
 
@@ -378,12 +384,20 @@ def controls():
     contrib = '*Computational workflow assisted by various LLM instances. Mathematical content, strategies of argument, and editorial decisions are the author\'s.*\n'
     paper = ('# A Paper\n\nThe head line.\n\n## 1. The Result\n\nBody text. As Third (1990) states, cited through Lee, who states it.\n\n'
              '## Appendix A. A Table\n\nx\n\n## Correspondence\n\n' + head + good +
-             '\n## Glossary\n\nterm.\n\n## References\n\n- E. Bombieri, J. C. Lagarias. Complements. *J. Number Theory* 77 (1999). Read at content.\n'
+             '\n## For readers of the deposited edition\n\nnone.\n\n## Glossary\n\nterm.\n\n## References\n\n- E. Bombieri, J. C. Lagarias. Complements. *J. Number Theory* 77 (1999). Read at content.\n'
              '- H. Davenport, H. Heilbronn. On the zeros. *J. London Math. Soc.* 11 (1936).\n'
              '- A. Other. A gap in a title. 2000. Read at its abstract.\n- \u2039AUTHOR\u203a. A companion paper. 2026.\n'
              '- B. Third. A work. 1990.\n\n' + contrib)
     a = line_a(paper)
     case('a paper in canon XXIV`s order holds (a) by the scan', lambda: a['holds'] and a['order'] and a['contrib'] == 'LAST' and a['tables'] == 1)
+    bm = (paper.replace('## Correspondence', '## Back matter\n\n### Lean correspondence').replace('## For readers of the deposited edition',
+          '### Errata').replace('## Glossary', '### Symbols').replace('## References', '### References'))
+    abm = line_a(bm)
+    case('(a) the back matter under its own heading, three sections in other words: each present, in order, the three listed, (a) holds',
+         lambda: abm['absent'] == [] and abm['order'] and len(abm['other_words']) == 3 and abm['holds'] and abm['back'][0][1] == 'Back matter')
+    noerr = line_a(paper.replace('## For readers of the deposited edition\n\nnone.\n\n', ''))
+    case('(a) the errata planted absent: named absent, (a) does not hold though the order holds',
+         lambda: noerr['absent'] == ['ERRATA'] and noerr['order'] and not noerr['holds'])
     swapped = paper.replace('## Glossary\n\nterm.\n\n', '').replace('## Correspondence', '## Glossary\n\nterm.\n\n## Correspondence')
     case('the Glossary planted before the Correspondence: the order does not hold', lambda: not line_a(swapped)['order'])
     case('the contribution statement planted before the references: NOT LAST', lambda: line_a(paper.replace(contrib, '') + '\n' + contrib + 'tail\n')['contrib'].startswith('NOT LAST'))
