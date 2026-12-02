@@ -53,20 +53,31 @@ NEEDLES = {
     'C3': [r'monoton\w*[^.]{0,120}\bequivalent', r'\bequivalent[^.]{0,120}monoton\w*'],
     'C4': [r'seven (?:mechanism )?classes[^.]{0,160}(?:seven )?(?:quadratic )?fields', r'quadratic fields[^.]{0,160}seven (?:mechanism )?classes',
            r'\bone object\b', r'\bpair(?:ed|ing)\b[^.]{0,80}\b(?:classes|fields)\b'],
-    'C5': [r'conservation of spectra', r'spectral(?:ly)? inert\w*[^.]{0,120}\b(?:lean|compiled|verified|formali[sz]ed)'],
-    'C6': [r'\bZFC\b', r'formal system', r'cannot be proved', r'unprovab\w*', r'\bindependen\w* of\b'],
+    'C5': [r'(?:conservation of spectra|spectral(?:ly)? inert\w*)[^.]{0,160}\b(?:lean|compiled|verified|formali[sz]ed)\b',
+           r'\b(?:lean|compiled|verified|formali[sz]ed)\b[^.]{0,160}(?:conservation of spectra|spectral(?:ly)? inert\w*)'],
+    'C6': [r'barrier[^.]{0,120}(?:\bZFC\b|formal system|unprovab|cannot be proved|independen)', r'(?:\bZFC\b|formal system)[^.]{0,120}barrier',
+           r'formal system', r'cannot be proved', r'unprovab\w*'],
     'C7': [r'criterion[^.]{0,120}\b(?:prov\w*|refut\w*|fails?)\b[^.]{0,80}\bcontrol', r'control[^.]{0,80}\brefut\w*'],
     'C8': [r'\b34\s*(?:to|\u2013|-)\s*60\b', r'widths?[^.]{0,60}\b34\b'],
     'C9': [r'li coefficients?[^.]{0,160}\b(?:lean|compiled|derived|finite range|first \d)', r'\u03bb_n\s*(?:>|\u2265)\s*0[^.]{0,100}(?:n\s*\u2264|up to|lean)'],
-    'C10': [r'\b(?:every|all|each) (?:nontrivial )?zeros?[^.]{0,40}\b(?:is|are) simple', r'simplicity of (?:the )?(?:riemann )?zeros'],
+    'C10': [r'\b(?:every|all|each) (?:nontrivial )?zeros?[^.]{0,40}\b(?:is|are) (?:proved )?simple',
+            r'simplicity[^.]{0,60}\b(?:is proved|proved|established|a theorem|derived)\b'],
     'C11': [r'conductor (?:of|is) 24', r'\bmodulus 24', r'conductor[^.]{0,60}\ball seven'],
-    'C12': [r'braid group', r'universal central extension'],
+    'C12': [r'braid group[^.]{0,120}universal', r'universal central extension'],
     'C13': [r'five times', r'\bfive tests?\b', r'correlation study', r'tested[^.]{0,60}known answers'],
-    'C14': [r'\bone identification', r'single identification', r'count of (?:the )?classes', r'exhaustive catalogue'],
+    'C14': [r'\bone identification', r'single identification', r'count of (?:the )?classes[^.]{0,80}\b(?:finding|result|theorem)',
+            r'\b(?:finding|result)[^.]{0,80}count of (?:the )?classes', r'exhaustive catalogue[^.]{0,120}identification'],
     'C15': [r'finite euler product', r'\bno (?:analytic |meromorphic )?continuation'],
     'C16': [r'fix(?:es|ed)? (?:each|every) point', r'\bpointwise\b', r'fixes the (?:critical )?line'],
 }
 NEEDLES_RX = {k: [re.compile(n, re.I) for n in v] for k, v in NEEDLES.items()}
+# the second matcher: each claim's subject alone, counted and not printed, so that the needles' narrowing shows its yield beside them
+SUBJECT = dict(C1=r'\bprov\w*|\bproof\b', C2=r'\broutes?\b|\bpaths?\b|\bregisters?\b', C3=r'monoton', C4=r'quadratic fields?|mechanism class',
+               C5=r'conservation of spectra|spectral(?:ly)? inert', C6=r'barrier|\bZFC\b|formal system', C7=r'\bcontrol\b', C8=r'\bwidths?\b',
+               C9=r'li coefficient|λ_n', C10=r'simpl(?:e|icity)', C11=r'conductor|modulus', C12=r'braid|central extension',
+               C13=r'\btests?\b|\btested\b|correlation', C14=r'catalogue|identification|count of (?:the )?classes', C15=r'euler product',
+               C16=r'\bfix(?:es|ed)?\b')
+SUBJECT_RX = {k: re.compile(v, re.I) for k, v in SUBJECT.items()}
 
 
 def rel(p):
@@ -243,11 +254,14 @@ def sentences(text):
 def claim_matches(text):
     S = sentences(text)
     hits = collections.OrderedDict((k, []) for k in NEEDLES)
+    subj = collections.Counter()
     for i, s in S:
         for k, rxs in NEEDLES_RX.items():
             if any(r.search(s) for r in rxs):
                 hits[k].append((i, s))
-    return S, hits
+            if SUBJECT_RX[k].search(s):
+                subj[k] += 1
+    return S, hits, subj
 
 
 # ================================================================================ THE REPORT
@@ -291,13 +305,15 @@ def report(key, et, E, inside, K, claims, same):
         for e, p in near:
             W.append('  NEAR: E :%d %s  |  P :%d %s' % (e[0], ' / '.join(e[1]), p[0], ' / '.join(p[1])))
         tot.update(shared=len(shared), pointers=len(ep) + len(pe), terms=len(both), near=len(near))
-    S, hits = claim_matches(E)
+    S, hits, subj = claim_matches(E)
     met = sum(1 for k in hits if hits[k])
     matched = len(set(x for v in hits.values() for x in v))
-    W += ['', '## (iv) THE CORRECTED CLAIMS (data/b775_claims.txt, %d claims): the entering paper`s sentences %d, matched %d, claims met %d' % (
-        len(claims), len(S), matched, met)]
+    W += ['', '## (iv) THE CORRECTED CLAIMS (data/b775_claims.txt, %d claims): the entering paper`s sentences %d, matched %d, claims met %d ; '
+              'the needles are the seat`s reading of each claim`s left-hand side, and a second matcher counts the sentences naming its '
+              'subject alone, not printed' % (len(claims), len(S), matched, met)]
     for k, v in hits.items():
-        W.append('  (%s) the needles: %s ; matched %d' % (k, ' ; '.join(NEEDLES[k]), len(v)))
+        W.append('  (%s) the needles: %s ; matched %d ; the subject (%s) named in %d sentence(s)' % (
+            k, ' ; '.join(NEEDLES[k]), len(v), SUBJECT[k], subj[k]))
         for i, s in v:
             W.append('      :%d %s' % (i, cut(s, 400)))
         if v and k in claims:
@@ -383,9 +399,12 @@ def controls():
          lambda: sorted(' / '.join(e[1]) for e, _p in both) == ['Configuration / schema', 'Control'])
     case('(iii) a name within another printed apart as near (Mechanism classes / Class)', lambda: [(e[1], p[1]) for e, p in near] == [(['Mechanism classes'], ['Class'])])
     case('(iii) a name of four letters within another not near (Zero side / SIDE)', lambda: terms([(1, ['Zero side'], 'd')], [(2, ['SIDE'], 'd')]) == ([], []))
-    S, hits = claim_matches(E)
+    S, hits, subj = claim_matches(E)
     case('(iv) the planted sentence on widths matched by C8 and the criterion`s by C7; the head line by none',
          lambda: [i for i, _s in hits['C8']] == [7] and len(hits['C7']) == 1 and not any(s.startswith('Head line') for v in hits.values() for _i, s in v))
+    _S2, h2, s2 = claim_matches('# X\n\nConservation of Spectra is a theorem of the page. Conservation of Spectra is compiled in Lean.\n')
+    case('(iv) a sentence naming the subject alone counted by the second matcher and not printed; the claim`s predicate printed',
+         lambda: s2['C5'] == 2 and [s for _i, s in h2['C5']] == ['Conservation of Spectra is compiled in Lean.'])
     claims = read_claims()
     case('(iv) the claims file read: sixteen claims, each in three parts, every claim with its needles',
          lambda: list(claims) == ['C%d' % n for n in range(1, 17)] and all(len(v) == 3 for v in claims.values()) and set(claims) == set(NEEDLES))
