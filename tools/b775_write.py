@@ -70,7 +70,37 @@ VERSIONS = {
                   P11='v0.6', P12='v0.20', P13='v1.3', P14='v0.10.0', P15='v1.2.0', P16='v0.3.0', P17='v0.3', P18='v1.5'),
 }
 OPTIONS = dict(versions=('major', 'minor'), l189=('digest', 'held'), ax_unreached=('note', 'marker', 'held'), ax_narrower=('none', 'note'),
-               limap_deposit=('none', 'marker'), this_edition=('file', 'date', 'marker'))
+               limap_deposit=('none', 'marker'), this_edition=('file', 'date', 'marker'), p2_pins=('follow', 'stay', 'held'))
+# ### data/b775_put_5.json, its first option, taken by the author's word of 2026-12-02 (data/b775_author_words_preseal.txt): text [2]'s
+# ### pins rows and its table's opening line, each OLD standing once in the composition and each pair read in the bank before it is applied
+PUT5 = 'data/b775_put_5.json'
+P2_PINS = (
+    ("| SIDE-explicit-formula v0.46 | `ffefddc6`; closing build from source, run 45521560784 |",
+     "| SIDE-explicit-formula v0.47 | `f1bb361f`; the tag's build, run 46696087455, its cache restored |"),
+    ("| SIDE-kernel v1.8 | `70aba3c`; one statement, the barrier of §1 |",
+     "| SIDE-kernel v1.9 | `4705c56`; one statement, the barrier of §1 |"),
+    ("by the tag's closing build from source", "by the build at the tag"),
+)
+
+
+def pins_in_bank(bank_text):
+    """each pair of P2_PINS read in the bank: the OLD in the question, the NEW once in the first option; raises otherwise."""
+    q = json.loads(bank_text)['questions'][0]
+    opt = q['options'][0]['description']
+    for old, new in P2_PINS:
+        if old not in q['question'] or opt.count(new) != 1:
+            raise ValueError('a line of the pins not read in the bank as the first option gives it')
+    return True
+
+
+def apply_pins(t):
+    """the three lines of P2_PINS applied, each OLD standing once; returns (text, the line each stood at)."""
+    at = []
+    for old, new in P2_PINS:
+        hit = [i for i, l in enumerate(t.split(NL), 1) if old in l]
+        t = apply_part(t, old, new)
+        at.append(hit[0])
+    return t, at
 # ### the registry lines the book's DEPOSIT cells rest on, each confirmed by its words at the papers' HEAD before it is cited
 REG_EF = (925, ('SIDE-explicit-formula', 'NONE'))
 REG_LI = (567, ('| SIDE-li-map |',))
@@ -368,10 +398,10 @@ def reg_line(n, words, show):
     return True
 
 
-def fill(key, comp, text_bytes, ans, date, reach, show, p7rows=None, npath=None, rows=None):
+def fill(key, comp, text_bytes, ans, date, reach, show, p7rows=None, npath=None, rows=None, pins_bank=None):
     """(edition text, report) for one composition; raises ValueError on any refusal. npath: the edition's own file, for THIS-EDITION;
-    rows: data/b775_rows.json's rows, for a text whose cells follow the row tool."""
-    rep = dict(fields=collections.Counter(), kept=[], notes=[], block_f=[], p7=[], ax_form=[], followed=0)
+    rows: data/b775_rows.json's rows, for a text whose cells follow the row tool; pins_bank: a stand-in for the bank, controls alone."""
+    rep = dict(fields=collections.Counter(), kept=[], notes=[], block_f=[], p7=[], ax_form=[], followed=0, pins=[])
     t = comp
     ver = VERSIONS[ans['versions']][key]
     # ### BLOCK F first: its keys are on the composition as composed, the marker BANK inside F-2's OLD
@@ -381,13 +411,21 @@ def fill(key, comp, text_bytes, ans, date, reach, show, p7rows=None, npath=None,
             rep['block_f'].append(kid)
         if len(rep['block_f']) != 2:
             raise ValueError('text [2]`s BLOCK F read %d keys, not two' % len(rep['block_f']))
+        if ans['p2_pins'] == 'held':
+            raise ValueError('HELD: text [2]`s edition held to the next ruling by the answer on its pins')
+        if ans['p2_pins'] == 'follow':
+            pins_in_bank(io.open(rel(PUT5), encoding='utf-8').read() if pins_bank is None else pins_bank)
+            t, rep['pins'] = apply_pins(t)
     L = t.split(NL)
     moved = []
     if key in FOLLOW:
-        if rows is None:
+        if key == 'P2' and ans.get('p2_pins') == 'stay':
+            pass    # ### the answer: the cells, the pins and the opening line stand as composed; the closing says so
+        elif rows is None:
             raise ValueError('the rows bank not given for a text whose cells follow the row tool')
-        moved = follow_later(key, L, rows)
-        rep['followed'] = len(moved)
+        else:
+            moved = follow_later(key, L, rows)
+            rep['followed'] = len(moved)
     elif rows is not None and any(r['key'] == key and r.get('later') for r in rows):
         raise ValueError('a later read for a text with no sentence that its cells follow the tool')
     names = [x for x in reach if x['key'] == key]
@@ -533,7 +571,7 @@ def one(key, got, show, ans, date, reach, writing, rows=None):
         row['verdict'] = 'NOT WRITTEN: class_scheme reads %s for the edition, STAGE wanted' % (sc_ed[0],)
         return row, None
     row.update(edition=dict(lines=text.count(NL), bytes=len(eb), sha256=sha(eb)), fields=dict(rep['fields']), kept=rep['kept'],
-               notes=rep['notes'], block_f=rep['block_f'], p7=rep['p7'], ax_form=rep['ax_form'], followed=rep['followed'])
+               notes=rep['notes'], block_f=rep['block_f'], p7=rep['p7'], ax_form=rep['ax_form'], followed=rep['followed'], pins=rep['pins'])
     if show(row['new_path']) is not None or os.path.exists(os.path.join(K.PP, *row['new_path'].split('/'))):
         row['verdict'] = 'NOT WRITTEN: the new file already stands'
         return row, None
@@ -543,11 +581,12 @@ def one(key, got, show, ans, date, reach, writing, rows=None):
 
 def row_line(r):
     e, c = r.get('edition') or {}, r.get('composition') or {}
-    return ('%-4s %s -> %s %s | composition %s | edition %s lines, %s B, %s | fields %s | kept %s | notes %d | cells followed %s | F %s | '
-            'p7 %s | scheme %s | %s'
+    return ('%-4s %s -> %s %s | composition %s | edition %s lines, %s B, %s | fields %s | kept %s | notes %d | cells followed %s | pins at '
+            '%s | F %s | p7 %s | scheme %s | %s'
             % (r['key'], r.get('source'), r.get('new_path', '-'), r.get('version'), (c.get('sha256') or '-')[:16], e.get('lines', '-'),
                e.get('bytes', '-'), (e.get('sha256') or '-')[:16], r.get('fields', {}), r.get('kept', []), len(r.get('notes', [])),
-               r.get('followed', 0), r.get('block_f', []), r.get('p7', []), (r.get('scheme') or {}).get('edition', '-'), r['verdict']))
+               r.get('followed', 0), r.get('pins', []), r.get('block_f', []), r.get('p7', []), (r.get('scheme') or {}).get('edition', '-'),
+               r['verdict']))
 
 
 def route_run(which, indir, ans_path, writing):
@@ -741,6 +780,14 @@ def route_controls():
          lambda: raises(lambda: fill('P5', comp, b'', base, 'd', reach, None, rows=[dict(frow, key='P5')]), 'no sentence'))
     case('a profile outside the three stops the edition',
          lambda: raises(lambda: fill('P5', comp, b'', base, 'd', [dict(reach[0], profile=['propext', 'sorryAx'])], None), 'outside the three'))
+    # ### text [2]'s pins, by the author's word on data/b775_put_5.json
+    syn = NL.join(['x', 'the profile, by the tag`s closing build from source.'.replace('`', "'"), P2_PINS[0][0], P2_PINS[1][0], ''])
+    case('the pins applied: three lines, each at its line, every other byte kept',
+         lambda: apply_pins(syn) == (NL.join(['x', 'the profile, by the build at the tag.', P2_PINS[0][1], P2_PINS[1][1], '']), [3, 4, 2]))
+    case('a pins OLD absent refused', lambda: raises(lambda: apply_pins(syn.replace('v1.8', 'v1.7')), 'standing 0 times'))
+    case('the live bank carries the three pairs as its first option gives them', lambda: pins_in_bank(io.open(rel(PUT5), encoding='utf-8').read()))
+    case('a bank whose first option lacks a NEW refused',
+         lambda: raises(lambda: pins_in_bank(io.open(rel(PUT5), encoding='utf-8').read().replace('its cache restored', 'restored')), 'not read in the bank'))
     case('p7 cells: a cell not in the build refused, not rewritten',
          lambda: raises(lambda: p7_apply('| `Layer1.lean` | x | 0/0 |', [dict(cell='`Layer1.lean`', verdict='NOT IN THE BUILD', sorry=0, axioms=0)]),
                         'reads NOT IN THE BUILD'))
