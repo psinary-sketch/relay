@@ -606,19 +606,19 @@ def runner_ok(S):
 FLOORS = dict(prompts=1, calls=1, checks=1, defects=tuple((c, 'SEAT') for c in 'abcdefghijklmnopqrstuvwxyz'))   # ### b772, Component 4 (the Edit tool, 2026-11-29): the rows of data/b772_defects.txt, (a) to (z), each THE SEAT'S, within the floor's letters, and (a') to (f'), each THE SEAT'S, in the standing primed form past (z), outside defects_ok's one-letter reader (checks.tpl :1448) and read by the counter (tools/standing/counter.py :20; defect (f'): first lettered (aa) to (ae)); set again at the seal where a row is added; no navigator's row. b768, Component 4 (the Edit tool): the rows of data/b768_defects.txt, (a) to (p), each THE SEAT'S ((a)-(f) at step zero, (g)-(h) at Component 1, (i)-(o) at Component 3, (p) at Component 4), within the floor's letters; set again at the seal where a row is added; no navigator's row. b767, Component 5 (the Edit tool, after the score routes' dry, before the prev-mode dries): (p) to (x) added as found, each THE SEAT'S ((p), (q) at Component 4; (r) at the ceiling read; (s) at the touch read; (t), (u) at its count; (v) at the act part's probe; (w) at the standing-b2a probe; (x) at the handoff's dry), (y) and (z) at the score routes' dry; the primed rows (a') to (c'), each THE SEAT'S, read by the counter, not by this floor, as b754's. b767, Component 4 (the Edit tool, before any run): the rows of data/b767_defects.txt as the template's reader takes them, (a) to (o), each THE SEAT'S ((a)-(d) at step zero, (e)-(h) at Component 2, (i)-(n) at Component 3, (o) at Component 4), where the carry left b766's (a) to (u); set again at the seal where a row is added; no navigator's row
 #⟪END⟫
 #⟪SECTION checks 2⟫
-REQUIRED_BANKS = ('data/b774_misses.txt', 'data/b774_price.txt', 'data/b774_price.json', 'data/b774_ceiling.txt',          # ### step zero, (3); the ceiling read before the lock
-                  'data/b774_intake.txt', 'data/b774_intake.json', 'data/b774_entries.txt', 'data/b774_texts.txt',      # ### step zero, (3) and (4): the intake and the delivery's parts 2 and 3
+# ### b774, Component 4 (the Edit tool, 2026-12-02, after the score routes' dry refused at 01:22:32Z on data/b774_ledgers_g1.txt, events (71)):
+# ### this act's banks by its components, in b770's form for a Lean act with dispatches (tools/acts/b770.py :705-:718), where b773's nine
+# ### groups, its read bank, its texts and its entries stood under b774's names, none of them a bank of this act; each path tracked at relay
+# ### bb44cf12 (git ls-files), each named data/b774_* and none of an excluded kind (EXCLUDE_KINDS, the record's :69)
+REQUIRED_BANKS = ('data/b774_misses.txt', 'data/b774_price.txt', 'data/b774_price.json', 'data/b774_ceiling.txt',          # ### step zero, (3); the ceiling read again before the lock
+                  'data/b774_intake.txt', 'data/b774_intake.json',                                                       # ### step zero, (R382)[S2]: the intake of (11)'s block
                   'data/b774_author_words_preseal.txt',                                                                  # ### the author's words, step zero to the close
                   'data/b774_corrigendum.txt', 'data/b774_corrigendum.json',                                             # ### Component 1, (1)
-                  'data/b774_fact_items_read.txt', 'data/b774_fact_items_read.json',                                     # ### (5): the named lines of each group, read before its write (N4)
-                  'data/b774_ledgers_g1.txt', 'data/b774_ledgers_g1.json', 'data/b774_ledgers_g2.txt', 'data/b774_ledgers_g2.json',   # ### Component 1, [G1] and [G2]
-                  'data/b774_orders_g3.txt', 'data/b774_orders_g3.json', 'data/b774_facts_g4.txt', 'data/b774_facts_g4.json',   # ### Component 2, [G3] and [G4]
-                  'data/b774_biblio_g5.txt', 'data/b774_biblio_g5.json', 'data/b774_spira_reading.txt',                # ### Component 2, [G5]
-                  'data/b774_banks_g6.txt', 'data/b774_banks_g6.json', 'data/b774_standing_sentences.txt',              # ### Component 3, [G6]: its three banks
-                  'data/b774_alpoge_tasks_price.txt', 'data/b774_mechanism_rows.txt',
-                  'data/b774_lines_g7.txt', 'data/b774_lines_g7.json', 'data/b774_annotations.txt',                    # ### Component 3, [G7]
-                  'data/b774_lines_g8.txt', 'data/b774_lines_g8.json', 'data/b774_reads.txt', 'data/b774_li_weil_reading.txt',   # ### Component 3, [G8]
-                  'data/b774_rcurve_rerun.txt',                                                                          # ### Component 3, [G9]: its bank committed alone
+                  'data/b774_repair_controls.txt', 'data/b774_standing_dry.txt', 'data/b774_kernel_bases.json',          # ### Component 1, the kernel route at v1.40.1 (misses (2))
+                  'data/b774_controls_control.txt', 'data/b774_dispatch_rows.json',                                      # ### Components 1 to 3: the dispatch tool's controls and its nine rows
+                  'data/b774_middle_cut.txt', 'data/b774_n1_order.txt',                                                  # ### Components 1 and 2, (4), (5) and (L)(h): rows 1 to 7 graded, N1's order
+                  'data/b774_lv_tag.txt', 'data/b774_library.txt', 'data/b774_axiom_prints.txt',                        # ### Component 3, (6), (7) and (8)
+                  'data/b774_ledgers.txt', 'data/b774_ledgers.json',                                                     # ### Component 4, N4: the ledger lines
                   'data/b774_orders.txt',
                   'data/b774_address_scan.txt', 'data/b774_touch.txt',   # ### the template's standing banks follow the slot (checks.tpl :226-:227), the tuple closed there; b773, Component 4 (the Edit tool, 2026-11-30, where b772's slices, replay and two puts stood under b773's name): the act's banks by its components (data/b773_* listed by the Glob tool at 18:32Z, and the banks owed before the lock); no question put before the lock, so no put bank and no answers pair among them; no rules bank this act; the template's standing banks follow
 #⟪END⟫
@@ -3457,23 +3457,27 @@ def _n3_feet(commit, slice_):
 # ### figures left free: the corrigendum :104, the price :36, the ceiling (written again before the lock), the intake :83, the citation
 # ### check :127, the nine groups' banks, the read bank's last foot (:912), the three banks of [G6], the annotations of [G7], the reads and
 # ### the Li-Weil reading of [G8], and the address scan the gate writes; [S1]'s reading is the ruling's text banked whole and has no foot
-N3_GRADED = (('b774_corrigendum.txt', ('ITEMS 167: EVENTS 118, DEFECTS 49', 'CLAIMS OF (R384)(1) A BANK READS OTHERWISE 0')),
-             ('b774_price.txt', ('THE PRICE TABLE: STEP ZERO', 'THE UPPER SUM', 'THE LAST GROUP TAKEN BEGUN BY 2026-11-30T22:03:06Z')),
-             ('b774_ceiling.txt', ('THE CEILING READ BEFORE THE LOCK', 'THE LAST GROUP TAKEN, [G9], BEGUN AT ', ' OF 30 h ')),
-             ('b774_intake.txt', ('THE INTAKE OF b774`S RULING: MISMATCHES 0',)),
+# ### b774, Component 4 (the Edit tool, 2026-12-02, where b773's feet stood under b774's names; the score routes' dry refused at 01:22:32Z
+# ### on data/b774_ledgers_g1.txt, read by this list through b772's carried record sections 16 to 19, events (71)): the feet b774's banks
+# ### close on (scratch feet774.py, 01:30:39Z, each bank's last line, the counter run first), each its words fixed where the bank stands
+# ### written and its figures left free where it is written again before the lock (the ceiling) or read again at the record (the touch);
+# ### printed and graded by no clause of (R384), as at b773
+N3_GRADED = (('b774_corrigendum.txt', ('ITEMS 204: EVENTS 176, DEFECTS 28', 'CLAIMS OF (R384)(1) A BANK READS OTHERWISE 0')),
+             ('b774_price.txt', ('THE PRICE TABLE: STEP ZERO', 'THE UPPER SUM', 'THE LAST ROW BEGUN BY 2026-12-02T05:49:04Z')),
+             ('b774_ceiling.txt', ('THE CEILING READ BEFORE THE LOCK', 'THE LAST ROW BEGUN, ', ' OF 36 h ')),
+             ('b774_intake.txt', ('THE INTAKE OF b774`S RULING: MISMATCHES 6',)),
              ('b774_citation_check.txt', ('### ### **THE CHECK ', '** (halts ')),
-             ('b774_ledgers_g1.txt', ('[G1]: ERRATA', 'TEXTS ENTERED 13, COMPOSED 5, LEFT OUT 0, NOT FOUND 0')),
-             ('b774_ledgers_g2.txt', ('[G2]: OPEN_TRAILS', 'TEXTS ENTERED 4, LEFT OUT 0, NOT FOUND 0')),
-             ('b774_orders_g3.txt', ('[G3]: OPEN_TRAILS', 'LEFT OUT 1 (k1), NOT FOUND 0')),
-             ('b774_facts_g4.txt', ('[G4]: OPEN_TRAILS', 'LEFT OUT 1 (t2), NOT FOUND 1 (t4)')),
-             ('b774_biblio_g5.txt', ('[G5]: BIBLIOGRAPHY', '[S1] BANKED')), ('b774_banks_g6.txt', ('[G6]: OPEN_TRAILS', 'BANKS 3')),
-             ('b774_lines_g7.txt', ('[G7]: OPEN_TRAILS', 'THE HELD DOCUMENT')), ('b774_lines_g8.txt', ('[G8]: OPEN_TRAILS',)),
-             ('b774_rcurve_rerun.txt', ('[G9] RERUN HELD', 'CONTROLS 13 OF 13 AS WANTED')),
-             ('b774_fact_items_read.txt', ('[G9] THE NAMED LINES', 'CONTROLS 14 OF 14 AS WANTED ; WRITTEN')),
-             ('b774_standing_sentences.txt', ('(af): REGISTRY ROWS', 'LISTED, NOT CLASSED')), ('b774_alpoge_tasks_price.txt', ('(u): [a]', 'NONE BUILT')),
-             ('b774_mechanism_rows.txt', ('(ae): ROWS AT AN INSTANCE',)), ('b774_annotations.txt', ('(h): THE TWO FILES AS NAMED', 'NO ERRATA ENTRY')),
-             ('b774_reads.txt', ('[G8] THE READS:',)), ('b774_li_weil_reading.txt', ('W-ORD-LI-WEIL-BRIDGE:', 'THE ORDER STANDS WITH ITS LINE')),
+             ('b774_repair_controls.txt', ('[ROUTE] THE CONTROL AS WANTED', 'CLEAN AFTER: True')),
+             ('b774_controls_control.txt', ('THE CONTROLS: CASES 18 ; AS WANTED 18',)),
+             ('b774_n1_order.txt', ('N1: SECTIONS 5 ; GRADED BEFORE THEIR AXIOMS WERE PRINTED 5 ; AFTER 0',)),
+             ('b774_ledgers.txt', ('THE LEDGER: OPEN_TRAILS', 'THE ORDERS 239, OPEN 75, TO 240, OPEN 73')),
+             ('b774_reproduce.txt', ('ROWS 68 ; REPRODUCES 64 ; DIFFERS 0',)),
+             ('b774_rowgen_stepzero.txt', ('CONSTELLATION EXIT 0 ; ROWGEN DIFF EXIT 0',)),
+             ('b774_pathrefusal.txt', ('THE PROBE-PATH REFUSAL : CLEAR',)),
+             ('b774_standing_figures.txt', ('FIGURES AT b774:',)),
+             ('b774_touch.txt', ('ROWS ', ' ; AGREES ', ' ; DIFFERS 0')),
              ('b774_address_scan.txt', ('PREVIOUS ADDRESS',)))
+N3_GRADED_B773 = (('b773_corrigendum.txt', ('ITEMS 167: EVENTS 118, DEFECTS 49', 'CLAIMS OF (R383)(1) A BANK READS OTHERWISE 0')),)   # ### b773's first, kept beside; its others stand in git at tools/acts/b773.py :3036
 N3_GRADED_B772 = (('b773_s1_controls.txt', ('[S1]`S CONTROLS : 7 OF 7 AS WANTED',)), ('b773_carried_controls.txt', ('THE CARRY`S CONTROLS : 9 OF 9 AS WANTED',)))   # ### b772's slices' feet, two of them kept beside; the others stand in git at tools/acts/b772.py
 N3_GRADED_B771 = (('b773_corrigendum.txt', ('ITEMS 215: EVENTS 179, DEFECTS 36', 'THE ENTRY AT FINDINGS OWED WITH THIS ACT')),)   # ### b771's first, kept beside; its others stand in git at tools/acts/b771.py
 N3_GRADED_B770 = (('b773_corrigendum.txt', ('ITEMS 194', 'NO WEIGHT LINE', 'FINDINGS :16329')),)   # ### b770's first, kept beside; its other sixteen stand in git at tools/acts/b770.py
