@@ -2276,8 +2276,8 @@ _K8_B773_TAIL = [
     # ### its write; (4)(c) the rows read again (data/b775_rows.txt :108) and the prints at the tags (data/b775_reach.txt :188); text [7]'s
     # ### cells (data/b775_p7cells.txt :14); (4)(e) and (6) the lines bank's rows and foot (data/b775_lines.txt :22); (5) the gated
     # ### repository by its bank (data/b775_safe.json; data/b775_safe.txt :9), each text's gate by its bank's last line (data/b775_gate_P1.txt
-    # ### to _P18.txt) and each sweep by its foot (data/b775_sweep_P1.txt and _P3.txt to _P18.txt; text [2]'s swept in scratch against text
-    # ### [1] as if inside and banked in no file, data/b775_events.txt (92)); (4)(f) the literature bank and its marks (data/b775_litbank.txt
+    # ### to _P18.txt) and each sweep by its foot (data/b775_sweep_P1.txt to _P18.txt; text [2]'s banked at 21:32:00Z, after its scratch
+    # ### sweep against text [1] as if inside, data/b775_events.txt (92)); (4)(f) the literature bank and its marks (data/b775_litbank.txt
     # ### :373; data/b775_litbank_marks.txt :68); (T)(8) by its search's foot and the found bank's branch (data/b775_t8_search.txt :4214;
     # ### data/b775_t8_found.txt :70-:71); (1)(i), (j) by the ledger bank's two feet (data/b775_ledgers.txt :50, :56). Each refuses by name
     # ### where its bank does not carry its figure.
@@ -2330,14 +2330,12 @@ _K8_B773_TAIL = [
     if sum(v_['rows'] for v_ in gt_.values()) != int(rwf_[0]) or any(v_['refused'] or v_['off_main'] or v_['stems'] for v_ in gt_.values()):
         sys.exit('### THE EIGHTEEN GATES DO NOT HOLD (a) AND (b) OVER THE ROW TOOL`S ROWS -- NOTHING COMPOSED')
     sw_ = {}
-    for k_ in tx_:
-        if k_ == 'P2':   # ### text [2]'s sweep made in scratch against text [1] as if inside, banked in no file (data/b775_events.txt (92))
-            continue
+    for k_ in tx_:   # ### b775, Component 4 (the Edit tool, 2026-12-02): text [2]'s sweep banked against the repository (data/b775_sweep_P2.txt, 21:32:00Z), where its skip stood (its scratch sweep against text [1], data/b775_events.txt (92))
         s_ = _bfig('%s_sweep_%s.txt' % (ACT, k_), r'\*\*THE SWEEP FOR TEXT %s: PAPERS INSIDE (\d+), SO \(i\) TO \(iii\) ARE VACUOUS ; .*? ; \(iv\) SENTENCES MATCHED '
                    r'(\d+) OF (\d+), CLAIMS MET (\d+) OF (\d+) ; THE ENTERING PAPER`S ROWS REFUSED (\d+) ; IT DECIDES NOTHING\.\*\*' % k_, 'text %s`s sweep' % k_)
         sw_[k_] = dict(inside=int(s_[0]), matched=int(s_[1]), sentences=int(s_[2]), met=int(s_[3]), claims=int(s_[4]), refused=int(s_[5]))
-    if len(sw_) != len(tx_) - 1 or any(v_['inside'] or v_['refused'] for v_ in sw_.values()):
-        sys.exit('### THE SEVENTEEN SWEEPS DO NOT READ NO PAPER INSIDE AND NO ROW REFUSED -- NOTHING COMPOSED')
+    if len(sw_) != len(tx_) or any(v_['inside'] or v_['refused'] for v_ in sw_.values()):
+        sys.exit('### THE EIGHTEEN SWEEPS DO NOT READ NO PAPER INSIDE AND NO ROW REFUSED -- NOTHING COMPOSED')
     lbf_ = _bfig('%s_litbank.txt' % ACT, r'\*\*THE LITERATURE BANK: EDITIONS (\d+) OF (\d+) EQUAL TO THEIR BANK ; ENTRIES (\d+) \(P10 (\d+), P11 (\d+), P13 (\d+)\), '
                  r'BY THE SECOND COUNT EQUAL ; READ AT ITS SOURCE (\d+) ; PINNED BY ITS REVISION (\d+) ; READ AT CONTENT, BY THE BIBLIOGRAPHY (\d+) ; '
                  r'READ IN A TRANSLATION, BY THE BIBLIOGRAPHY (\d+) ; NOT READ (\d+) ; PINS VERIFIED (\d+) OF (\d+) ; MATHLIB PINNED AT THE THREE TAGS ; '
@@ -5887,7 +5885,7 @@ def _guard(f):
     (never on a verdict) -- VERSION at HEAD the worklist's closing version; no dispatch, no run and no cap at an act that sends none
     ((R385)(11)), the worklist's runs of every kernel none (defect (v)); the eighteen editions each with a row, each written one with its
     papers' commit, the compositions, the price and the ceiling counting the same texts; each text's gate read, its rows summing to the
-    row tool's; seventeen sweeps, no paper inside; the gated repository private with its two builders' controls each n of n; the
+    row tool's; eighteen sweeps, no paper inside; the gated repository private with its two builders' controls each n of n; the
     literature bank's NOT READ equal to the marks' references; the roster's counts summing at HEAD. A verdict otherwise than wanted is
     printed, never refused here."""
     if f['ver'] != K.STANDING_VERSION or f['st_version'] != K.STANDING_VERSION:
@@ -5900,7 +5898,7 @@ def _guard(f):
             or tuple(f['ce_eds']) != (f['ed_written'], f['ed_texts']) or f['pr_editions'] != f['ed_texts']:
         sys.exit('### THE EDITIONS, THE COMPOSITIONS, THE PRICE AND THE CEILING DO NOT COUNT THE SAME TEXTS -- NOTHING COMPOSED')
     if sorted(f['gates']) != sorted(f['eds']) or sum(g_['rows'] for g_ in f['gates'].values()) != f['rowsread']['n'] \
-            or len(f['sweeps']) != f['ed_texts'] - 1 or any(s_['inside'] for s_ in f['sweeps'].values()):
+            or len(f['sweeps']) != f['ed_texts'] or any(s_['inside'] for s_ in f['sweeps'].values()):   # ### text [2]'s sweep banked at 21:32:00Z, eighteen where seventeen stood
         sys.exit('### THE GATES DO NOT SUM TO THE ROW TOOL`S ROWS, OR A SWEEP READS A PAPER INSIDE -- NOTHING COMPOSED')
     if f['safe']['private'] != 'PRIVATE' or len(f['safe']['ctl']) != 2 or any(a_ != b_ for a_, b_ in f['safe']['ctl']):
         sys.exit('### THE GATED REPOSITORY IS NOT READ PRIVATE WITH ITS TWO BUILDERS` CONTROLS EACH N OF N -- NOTHING COMPOSED')
@@ -6724,7 +6722,7 @@ def _finding_text_b775(f, S, rep, tot):
          'Banks: relay `data/b775_misses.txt`, `data/b775_price.txt`, `data/b775_ceiling.txt`, `data/b775_intake.txt`, '
          '`data/b775_author_words_preseal.txt`, `data/b775_amendments.json`, `data/b775_corrigendum.txt`, `data/b775_compositions.txt`, '
          '`data/b775_editions.txt`, `data/b775_rows.txt`, `data/b775_reach.txt`, `data/b775_p7cells.txt`, `data/b775_lines.txt`, '
-         '`data/b775_safe.txt`, `%s`, `data/b775_sweep_P1.txt` and `data/b775_sweep_P3.txt` to `data/b775_sweep_P18.txt`, '
+         '`data/b775_safe.txt`, `%s`, `data/b775_sweep_P1.txt` to `data/b775_sweep_P18.txt`, '
          '`data/b775_litbank.txt`, `data/b775_litbank_marks.txt`, `data/b775_t8_search.txt`, `data/b775_t8_found.txt`, `data/b775_ledgers.txt`, '
          '`data/b775_orders.txt`, `data/b775_events.txt`, `data/b775_defects.txt`, `data/b775_prelock.txt`, `data/b775_pathrefusal.txt`, '
          '`data/b775_address_scan.txt`, `data/b775_touch.txt`, `data/b775_standing_figures.txt`, `data/b775_remote_heads.txt`.*' % (
@@ -6801,9 +6799,9 @@ def _finding_text_b775(f, S, rep, tot):
          'closing prints each paper’s gate lines as they stand, and the next act puts each to the gate again once its reference lines say how each '
          'source was read. The repository holds its seed alone at the close: none of the editions entered, its two generated files not built, no '
          'entry made (N5). The sweep ((S)(5)) of each edition against the papers inside, none, so (i) to (iii) are vacuous: %d banked, %d of %d '
-         'sentences matched over the claims of part 4, each for the navigator’s read and decided by no tool; text [2]’s swept in scratch against '
-         'text [1] as if inside and banked in no file (relay data/b775_sweep_P1.txt, data/b775_sweep_P3.txt to data/b775_sweep_P18.txt; '
-         'data/b775_events.txt (92), (123)).' % (
+         'sentences matched over the claims of part 4, each for the navigator’s read and decided by no tool; text [2]’s swept besides in scratch '
+         'against text [1] as if inside, banked in no file (relay data/b775_sweep_P1.txt to data/b775_sweep_P18.txt; '
+         'data/b775_events.txt (92), (123), (141)).' % (
              str(sf_['repo']).split('/')[-1], sf_['head'], sf_['branch'], sf_['files'], sf_['private'], sf_['ctl'][0][0], sf_['ctl'][0][1],
              sf_['ctl'][1][0], sf_['ctl'][1][1], len(gt_), sum(g_['rows'] for g_ in gt_.values()), ntg_, gk_[0], len(sw_),
              sum(s_['matched'] for s_ in sw_.values()), sum(s_['sentences'] for s_ in sw_.values())), '',
