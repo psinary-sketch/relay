@@ -521,7 +521,8 @@ def synthetic():
     def k(i, a, z, kind, new=None, old=None, s16=True):
         return dict(id=i, a=a, z=z, kind=kind, new=new, old=old, at=0,
                     sha16=(sha(src[a - 1])[:16] if kind in ('WHOLE', 'PARA-AFTER') else h16(src[a - 1:z])) if s16 and kind != 'PART' else None)
-    keys = [k('W', 1, 1, 'WHOLE', ['# New title']), k('P1', 3, 3, 'PART', ['three'], ['3']), k('P2', 3, 3, 'PART', ['line '], ['']),
+    keys = [k('W', 1, 1, 'WHOLE', ['# New title']), k('P1', 3, 3, 'PART', new=['3'], old=['three']),
+            k('P2', 3, 3, 'PART', new=[''], old=['line ']),
             k('A1', 3, 3, 'PARA-AFTER', ['para one']), k('A2', 3, 3, 'PARA-AFTER', ['para two']), k('R', 6, 7, 'REMOVE'),
             k('B', 9, 9, 'BREAK-AFTER'), k('X', 10, 11, 'REPLACE', ['new block'])]
     want = ['# New title', '', '3', '', 'para one', '', 'para two', 'a b a', '', 'keep', '', 'new block', 'last']
@@ -533,8 +534,8 @@ def route_controls():
     src, keys, want = synthetic()
     frag, held = apply_keys(src, [dict(x) for x in keys])
     got = span(frag, [(1, len(src))])
-    out.append(('a synthetic source with a key of each kind composes to the hand-computed lines (REMOVE taking line 8 by the blank rule)',
-                got == want and not held))
+    out.append(('a synthetic source with a key of each kind composes to the hand-computed lines (REMOVE taking line 8 by the blank rule) '
+                '(held %d)' % len(held), got == want and not held))
     for name, mut in (('a WHOLE key`s digest mutated', lambda ks: ks[0].update(sha16='0' * 16)),
                       ('a REMOVE key`s digest mutated', lambda ks: ks[5].update(sha16='0' * 16)),
                       ('a PART key whose OLD stands twice (a)', lambda ks: ks.append(dict(id='P3', a=4, z=4, kind='PART', old=['a'], new=['c'],
@@ -546,7 +547,7 @@ def route_controls():
         ks = [dict(x) for x in keys]
         mut(ks)
         _f, h = apply_keys(src, ks)
-        out.append(('PLANTED: %s is HELD (%d held)' % (name, len(h)), len(h) >= 1))
+        out.append(('PLANTED: %s is HELD (%d held)' % (name, len(h)), len(h) == 1))
     # ### a rule's count and a section's digest, through the book's assembly on a synthetic frag
     frag = dict((i, ['x%d' % i]) for i in range(1, 2244))
     frag[5] = ['one locus here', 'locus again']
