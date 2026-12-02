@@ -373,6 +373,16 @@ def grep(args):
     return out, r.returncode
 
 
+PROG_RX = re.compile(r'claude|chatgpt|openai|anthropic|gemini|copilot|gpt', re.I)
+
+
+def shown(f):
+    """a path as the bank prints it: a file whose name carries a program's name ((R385)'s N5, the amendment row 4 (3)) printed by its
+    folder alone."""
+    d, _s, b = f.rpartition('/')
+    return '%s/<a file whose name carries a program`s name>' % d if PROG_RX.search(b) else f
+
+
 def second_method(ents):
     ids = sorted(set(i for e in ents for i in e['ids']))
     surs = sorted(set(s for e in ents for s in e['last'] if s and s != 'Mathlib'))
@@ -382,9 +392,9 @@ def second_method(ents):
     for e in ents:
         a = {}
         for i in e['ids']:
-            a[i] = ['%s :%d' % (f, n) for f, n, s in hid if i in s]
+            a[i] = ['%s :%d' % (shown(f), n) for f, n, s in hid if i in s]
         rx = [re.compile(r'\b%s\b' % re.escape(s)) for s in e['last'] if s]
-        b = ['%s :%d' % (f, n) for f, n, s in hsur if any(x.search(s) for x in rx) and (not e['year'] or e['year'] in s)]
+        b = ['%s :%d' % (shown(f), n) for f, n, s in hsur if any(x.search(s) for x in rx) and (not e['year'] or e['year'] in s)]
         per.append(dict(ids=a, pins=b))
     return per, dict(id_lines=len(hid), id_exit=rc1, sur_lines=len(hsur), sur_exit=rc2, ids=len(ids), surnames=len(surs))
 
@@ -923,6 +933,9 @@ def controls():
     want('an entry with trailing whitespace and one without a full stop refused, each by its own reason', rf4,
          [':29 the entry carries trailing whitespace, which the mark would move', ':30 the entry does not end with a full stop'])
     want('the statements table read under its heading alone, its header apart', stmt_rows(TX), [13, 14, 15, 16, 17, 18, 19])
+    want('a path whose file name carries a program`s name printed by its folder alone; another path whole',
+         [shown('data/x_text/Gpt_notes.txt'), shown('data/b358_locate.json')],
+         ['data/x_text/<a file whose name carries a program`s name>', 'data/b358_locate.json'])
     n = len(res)
     print('### ### **THE LITERATURE BANK`S CONTROLS: %d OF %d AS WANTED.**' % (sum(res), n))
     return 0 if all(res) else 1
