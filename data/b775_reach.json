@@ -1,6 +1,6 @@
 {
  "act": "b775",
- "at": "2026-12-02T12:42:31Z",
+ "at": "2026-12-02T12:53:02Z",
  "facts": {
   "SIDE-explicit-formula": {
    "run": 46696087455,
@@ -25,6 +25,106 @@
    "prints": 46,
    "tag": "v0.15.0",
    "commit": "803b29d6"
+  },
+  "SIDE-archimedean": {
+   "tag": "v0.1.1",
+   "commit": "fcecc454",
+   "printed_at": "2bd9cc8",
+   "bank": "data/b693_axioms_SIDE-archimedean_after.txt",
+   "lines": "whole",
+   "sha256": "802f58a74fce7c5445c72409d3ee4918537107edd4a847bf934785bff1d38b8b",
+   "tie": "b693: data/b693_cut.txt :6-:7, data/b693_closing.txt :231-:232, data/b693_registration_2026-10-19.txt :47",
+   "prints": 5
+  },
+  "SIDE-class-number-anomaly": {
+   "tag": "v0.2.1",
+   "commit": "68df58d4",
+   "printed_at": "328a06b",
+   "bank": "data/b684_axioms_SIDE-class-number-anomaly_after.txt",
+   "lines": "whole",
+   "sha256": "043769b0a697be0540aa903f1ebedf0d0d3967cccb6d55b1f4601bdbbef35abc",
+   "tie": "b684: data/b684_cut.txt :24, data/b684_registration_2026-10-18.txt :33",
+   "prints": 25
+  },
+  "SIDE-dirichlet-mod-24": {
+   "tag": "v0.2.0",
+   "commit": "e5ebdd15",
+   "printed_at": "e5ebdd15",
+   "bank": "data/b757_outcomes.txt",
+   "lines": "84-91",
+   "sha256": "8660eadded199056b762ac2181ff46e0114ca73454deed292d17bb5edfbcff16",
+   "tie": "b757: data/b757_outcomes.txt :81-:83, data/b757_touch.txt :10",
+   "prints": 8
+  },
+  "SIDE-frobenius": {
+   "tag": "v0.1.0",
+   "commit": "2efe9f2f",
+   "printed_at": "b4ef3958",
+   "bank": "data/b723_axiom.txt",
+   "lines": "124-131",
+   "sha256": "86de0f8238b623c012ddd6f905e08e6788ea5e64077e9860ac76ed9efdf7ce70",
+   "tie": "b723: data/b723_axiom.txt :120, :122-:123",
+   "prints": 8
+  },
+  "SIDE-grh-transfer": {
+   "tag": "v0.5.1",
+   "commit": "6e149db3",
+   "printed_at": "d487072",
+   "bank": "data/b668_prints_SIDE-grh-transfer.txt",
+   "lines": "whole",
+   "sha256": "19d9f15b4bc13a51a4fe27bdf02f33be8b17b88f4ada0c476fbda8f6890e2577",
+   "tie": "b668: data/b668_prints_SIDE-grh-transfer.txt :1, data/b668_closing.txt :32",
+   "prints": 53
+  },
+  "SIDE-li-map": {
+   "tag": "v0.1.1",
+   "commit": "9e02bc00",
+   "printed_at": "e8bd373",
+   "bank": "data/b688_axioms_SIDE-li-map_after.txt",
+   "lines": "whole",
+   "sha256": "1424ae9f3b2b6974f1b5f283198ad5389cc4ee5088c35f02bce0d063d46852d3",
+   "tie": "b688: data/b688_cut.txt :26-:27; data/b774_axiom_prints.txt :46-:47",
+   "prints": 14
+  },
+  "SIDE-rcurve": {
+   "tag": "v0.1.1",
+   "commit": "54c90407",
+   "printed_at": "e3df866",
+   "bank": "data/b691_axioms_SIDE-rcurve_after.txt",
+   "lines": "whole",
+   "sha256": "6783a1b927d086220ec0f27b19de79115bfc2909913bf98fb12ea61bab64cf91",
+   "tie": "b691: data/b691_registration_2026-10-19.txt :39, data/b691_closing.txt :215",
+   "prints": 8
+  },
+  "SIDE-simplicity": {
+   "tag": "v0.1.1",
+   "commit": "53df27fb",
+   "printed_at": "b491ac5",
+   "bank": "data/b697_axioms_SIDE-simplicity_after.txt",
+   "lines": "whole",
+   "sha256": "ff20546885c1e9ab6a03b17932b8bb2c4aa8c52a4f04ec0d82aac379f4c54929",
+   "tie": "b697: data/b697_cut.txt :5, :8-:9",
+   "prints": 5
+  },
+  "SIDE-spinor": {
+   "tag": "v0.1.2",
+   "commit": "7e570eed",
+   "printed_at": "20d6392",
+   "bank": "data/b688_axioms_SIDE-spinor_after.txt",
+   "lines": "whole",
+   "sha256": "cb4cf484358bfa3a83c5a2032916711cd9212b100330683403fe7ac58295d089",
+   "tie": "b688: data/b688_registration_2026-10-19.txt :45, data/b688_residue_actions.txt :45, data/b688_closing.txt :31",
+   "prints": 15
+  },
+  "SIDE-trivium": {
+   "tag": "v0.1.2",
+   "commit": "6ede9af6",
+   "printed_at": "fd42d96",
+   "bank": "data/b684_axioms_SIDE-trivium_after.txt",
+   "lines": "whole",
+   "sha256": "de9ad466d8c42c7a3b31c39f423191ac0360fecf7ab559b248dbcb940f1f880c",
+   "tie": "b684: data/b684_cut.txt :66, data/b684_cut_diff_SIDE-trivium.txt :3",
+   "prints": 22
   }
  },
  "names": [
@@ -2365,9 +2465,12 @@
    "kernel": "SIDE-li-map",
    "tag": "v0.1.1",
    "written": "LiLinearMap.lam_add",
-   "outcome": "NOT READ BY THIS ROUTE",
-   "full": null,
-   "profile": null
+   "outcome": "FOUND",
+   "full": "LiLinearMap.lam_add",
+   "profile": [
+    "propext",
+    "Quot.sound"
+   ]
   },
   {
    "key": "P3",
@@ -2376,9 +2479,12 @@
    "kernel": "SIDE-li-map",
    "tag": "v0.1.1",
    "written": "LiLinearMap.lam_nonneg_of_nonneg",
-   "outcome": "NOT READ BY THIS ROUTE",
-   "full": null,
-   "profile": null
+   "outcome": "FOUND",
+   "full": "LiLinearMap.lam_nonneg_of_nonneg",
+   "profile": [
+    "propext",
+    "Quot.sound"
+   ]
   },
   {
    "key": "P3",
@@ -3108,9 +3214,13 @@
    "kernel": "SIDE-trivium",
    "tag": "v0.1.2",
    "written": "Trivium.trivium_theorem",
-   "outcome": "NOT READ BY THIS ROUTE",
-   "full": null,
-   "profile": null
+   "outcome": "FOUND",
+   "full": "Trivium.trivium_theorem",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "key": "P7",
@@ -3372,9 +3482,13 @@
    "kernel": "SIDE-frobenius",
    "tag": "v0.1.0",
    "written": "SIDEFrobenius.g_two_three_minimal",
-   "outcome": "NOT READ BY THIS ROUTE",
-   "full": null,
-   "profile": null
+   "outcome": "FOUND",
+   "full": "SIDEFrobenius.g_two_three_minimal",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "key": "P9",
@@ -3416,9 +3530,11 @@
    "kernel": "SIDE-dirichlet-mod-24",
    "tag": "v0.2.0",
    "written": "SIDEDirichletMod24.units24_iso_signs",
-   "outcome": "NOT READ BY THIS ROUTE",
-   "full": null,
-   "profile": null
+   "outcome": "FOUND",
+   "full": "SIDEDirichletMod24.units24_iso_signs",
+   "profile": [
+    "propext"
+   ]
   },
   {
    "key": "P9",
@@ -3427,8 +3543,8 @@
    "kernel": "SIDE-dirichlet-mod-24",
    "tag": "v0.2.0",
    "written": "SIDEDirichletMod24.disc_divides_24",
-   "outcome": "NOT READ BY THIS ROUTE",
-   "full": null,
+   "outcome": "UNREACHED",
+   "full": "SIDEDirichletMod24.disc_divides_24",
    "profile": null
   },
   {
@@ -3438,9 +3554,13 @@
    "kernel": "SIDE-trivium",
    "tag": "v0.1.2",
    "written": "Trivium.trivium_theorem",
-   "outcome": "NOT READ BY THIS ROUTE",
-   "full": null,
-   "profile": null
+   "outcome": "FOUND",
+   "full": "Trivium.trivium_theorem",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "key": "P9",
@@ -3538,9 +3658,13 @@
    "kernel": "SIDE-archimedean",
    "tag": "v0.1.1",
    "written": "archimedean_forces_half",
-   "outcome": "NOT READ BY THIS ROUTE",
-   "full": null,
-   "profile": null
+   "outcome": "FOUND",
+   "full": "SIDEArchimedean.archimedean_forces_half",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "key": "P10",
@@ -3579,9 +3703,13 @@
    "kernel": "SIDE-frobenius",
    "tag": "v0.1.0",
    "written": "indicial_forces_half",
-   "outcome": "NOT READ BY THIS ROUTE",
-   "full": null,
-   "profile": null
+   "outcome": "FOUND",
+   "full": "SIDEFrobenius.indicial_forces_half",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "key": "P10",
@@ -3590,9 +3718,13 @@
    "kernel": "SIDE-rcurve",
    "tag": "v0.1.1",
    "written": "monotone_unique_zero",
-   "outcome": "NOT READ BY THIS ROUTE",
-   "full": null,
-   "profile": null
+   "outcome": "FOUND",
+   "full": "SIDERCurve.monotone_unique_zero",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "key": "P10",
@@ -3616,9 +3748,13 @@
    "kernel": "SIDE-spinor",
    "tag": "v0.1.2",
    "written": "spinor_forces_half",
-   "outcome": "NOT READ BY THIS ROUTE",
-   "full": null,
-   "profile": null
+   "outcome": "FOUND",
+   "full": "SIDESpinor.spinor_forces_half",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "key": "P10",
@@ -5069,9 +5205,12 @@
    "kernel": "SIDE-li-map",
    "tag": "v0.1.1",
    "written": "LiLinearMap.lam_add",
-   "outcome": "NOT READ BY THIS ROUTE",
-   "full": null,
-   "profile": null
+   "outcome": "FOUND",
+   "full": "LiLinearMap.lam_add",
+   "profile": [
+    "propext",
+    "Quot.sound"
+   ]
   },
   {
    "key": "P13",
@@ -5581,9 +5720,12 @@
    "kernel": "SIDE-li-map",
    "tag": "v0.1.1",
    "written": "lam_add",
-   "outcome": "NOT READ BY THIS ROUTE",
-   "full": null,
-   "profile": null
+   "outcome": "FOUND",
+   "full": "LiLinearMap.lam_add",
+   "profile": [
+    "propext",
+    "Quot.sound"
+   ]
   },
   {
    "key": "P14",
@@ -5648,9 +5790,13 @@
    "kernel": "SIDE-grh-transfer",
    "tag": "v0.5.1",
    "written": "SIDEGRHTransfer.grh_structural_exhaustiveness_proved",
-   "outcome": "NOT READ BY THIS ROUTE",
-   "full": null,
-   "profile": null
+   "outcome": "FOUND",
+   "full": "SIDEGRHTransfer.grh_structural_exhaustiveness_proved",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "key": "P15",
@@ -6044,9 +6190,12 @@
    "kernel": "SIDE-simplicity",
    "tag": "v0.1.1",
    "written": "transversal_generic_empty",
-   "outcome": "NOT READ BY THIS ROUTE",
-   "full": null,
-   "profile": null
+   "outcome": "FOUND",
+   "full": "SIDESimplicity.transversal_generic_empty",
+   "profile": [
+    "propext",
+    "Quot.sound"
+   ]
   },
   {
    "key": "P15",
@@ -6126,9 +6275,13 @@
    "kernel": "SIDE-rcurve",
    "tag": "v0.1.1",
    "written": "SIDERCurve.monotonicity_formula",
-   "outcome": "NOT READ BY THIS ROUTE",
-   "full": null,
-   "profile": null
+   "outcome": "FOUND",
+   "full": "SIDERCurve.monotonicity_formula",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "key": "P16",
@@ -6137,9 +6290,13 @@
    "kernel": "SIDE-rcurve",
    "tag": "v0.1.1",
    "written": "SIDERCurve.beta_V_re",
-   "outcome": "NOT READ BY THIS ROUTE",
-   "full": null,
-   "profile": null
+   "outcome": "FOUND",
+   "full": "SIDERCurve.beta_V_re",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "key": "P16",
@@ -6234,9 +6391,11 @@
    "kernel": "SIDE-frobenius",
    "tag": "v0.1.0",
    "written": "SIDEFrobenius.g_two_three",
-   "outcome": "NOT READ BY THIS ROUTE",
-   "full": null,
-   "profile": null
+   "outcome": "FOUND",
+   "full": "SIDEFrobenius.g_two_three",
+   "profile": [
+    "propext"
+   ]
   },
   {
    "key": "P17",
@@ -6245,9 +6404,13 @@
    "kernel": "SIDE-frobenius",
    "tag": "v0.1.0",
    "written": "SIDEFrobenius.g_two_three_minimal",
-   "outcome": "NOT READ BY THIS ROUTE",
-   "full": null,
-   "profile": null
+   "outcome": "FOUND",
+   "full": "SIDEFrobenius.g_two_three_minimal",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "key": "P17",
@@ -6289,9 +6452,13 @@
    "kernel": "SIDE-frobenius",
    "tag": "v0.1.0",
    "written": "SIDEFrobenius.S_squared",
-   "outcome": "NOT READ BY THIS ROUTE",
-   "full": null,
-   "profile": null
+   "outcome": "FOUND",
+   "full": "SIDEFrobenius.S_squared",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "key": "P17",
@@ -6300,9 +6467,13 @@
    "kernel": "SIDE-frobenius",
    "tag": "v0.1.0",
    "written": "SIDEFrobenius.ST_cubed",
-   "outcome": "NOT READ BY THIS ROUTE",
-   "full": null,
-   "profile": null
+   "outcome": "FOUND",
+   "full": "SIDEFrobenius.ST_cubed",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "key": "P17",
@@ -6311,8 +6482,8 @@
    "kernel": "SIDE-dirichlet-mod-24",
    "tag": "v0.2.0",
    "written": "phi_24_eq_eight",
-   "outcome": "NOT READ BY THIS ROUTE",
-   "full": null,
+   "outcome": "UNREACHED",
+   "full": "SIDEDirichletMod24.phi_24_eq_eight",
    "profile": null
   },
   {
@@ -6322,8 +6493,8 @@
    "kernel": "SIDE-dirichlet-mod-24",
    "tag": "v0.2.0",
    "written": "all_units_order_two_or_one",
-   "outcome": "NOT READ BY THIS ROUTE",
-   "full": null,
+   "outcome": "UNREACHED",
+   "full": "SIDEDirichletMod24.all_units_order_two_or_one",
    "profile": null
   },
   {
@@ -6333,7 +6504,7 @@
    "kernel": "SIDE-fano-darkness",
    "tag": "0f6ce5b",
    "written": "FanoTwoDarkness.counts",
-   "outcome": "NOT READ BY THIS ROUTE",
+   "outcome": "NO PRINT RECORD AT THE TAG",
    "full": null,
    "profile": null
   },
@@ -6344,7 +6515,7 @@
    "kernel": "SIDE-fano-darkness",
    "tag": "0f6ce5b",
    "written": "FanoTwoDarkness.point_line_count",
-   "outcome": "NOT READ BY THIS ROUTE",
+   "outcome": "NO PRINT RECORD AT THE TAG",
    "full": null,
    "profile": null
   },
@@ -6355,7 +6526,7 @@
    "kernel": "SIDE-fano-darkness",
    "tag": "0f6ce5b",
    "written": "FanoTwoDarkness.pair_line_count",
-   "outcome": "NOT READ BY THIS ROUTE",
+   "outcome": "NO PRINT RECORD AT THE TAG",
    "full": null,
    "profile": null
   },
@@ -6366,7 +6537,7 @@
    "kernel": "SIDE-fano-darkness",
    "tag": "0f6ce5b",
    "written": "FanoTwoDarkness.first_moment",
-   "outcome": "NOT READ BY THIS ROUTE",
+   "outcome": "NO PRINT RECORD AT THE TAG",
    "full": null,
    "profile": null
   },
@@ -6377,7 +6548,7 @@
    "kernel": "SIDE-fano-darkness",
    "tag": "0f6ce5b",
    "written": "FanoTwoDarkness.second_moment",
-   "outcome": "NOT READ BY THIS ROUTE",
+   "outcome": "NO PRINT RECORD AT THE TAG",
    "full": null,
    "profile": null
   },
@@ -6388,9 +6559,9 @@
    "kernel": "SIDE-class-number-anomaly",
    "tag": "v0.2.1",
    "written": "three_weight_1",
-   "outcome": "NOT READ BY THIS ROUTE",
-   "full": null,
-   "profile": null
+   "outcome": "FOUND",
+   "full": "SIDEClassNumberAnomaly.three_weight_1",
+   "profile": []
   },
   {
    "key": "P17",
@@ -6399,9 +6570,9 @@
    "kernel": "SIDE-class-number-anomaly",
    "tag": "v0.2.1",
    "written": "three_weight_2",
-   "outcome": "NOT READ BY THIS ROUTE",
-   "full": null,
-   "profile": null
+   "outcome": "FOUND",
+   "full": "SIDEClassNumberAnomaly.three_weight_2",
+   "profile": []
   },
   {
    "key": "P17",
@@ -6410,9 +6581,9 @@
    "kernel": "SIDE-class-number-anomaly",
    "tag": "v0.2.1",
    "written": "unique_diagonal",
-   "outcome": "NOT READ BY THIS ROUTE",
-   "full": null,
-   "profile": null
+   "outcome": "FOUND",
+   "full": "SIDEClassNumberAnomaly.unique_diagonal",
+   "profile": []
   },
   {
    "key": "P17",
@@ -6421,9 +6592,9 @@
    "kernel": "SIDE-class-number-anomaly",
    "tag": "v0.2.1",
    "written": "triple_identification_diagonal",
-   "outcome": "NOT READ BY THIS ROUTE",
-   "full": null,
-   "profile": null
+   "outcome": "FOUND",
+   "full": "SIDEClassNumberAnomaly.triple_identification_diagonal",
+   "profile": []
   },
   {
    "key": "P17",
@@ -6432,9 +6603,13 @@
    "kernel": "SIDE-trivium",
    "tag": "v0.1.2",
    "written": "Trivium.trivium_theorem",
-   "outcome": "NOT READ BY THIS ROUTE",
-   "full": null,
-   "profile": null
+   "outcome": "FOUND",
+   "full": "Trivium.trivium_theorem",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "key": "P18",
@@ -6713,5 +6888,5 @@
    ]
   }
  ],
- "verdict": "### ### **THE PRINTS AT THE TAGS: NAMES 491 ; FOUND 345 ; UNREACHED 113 ; AT OTHER KERNELS, NOT READ BY THIS ROUTE 33 ; OUTSIDE THE STANDARD THREE 0 ; FILES CONFIRMED 3 OF 3 ; 3 s.**"
+ "verdict": "### ### **THE PRINTS AT THE TAGS: NAMES 491 ; FOUND 370 ; NOT PRINTED AT THE TAG 121, OF THEM WITH NO PRINT RECORD 5 ; OUTSIDE THE STANDARD THREE 0 ; THE TAG RUNS CONFIRMED 3 OF 3 ; THE OTHER KERNELS TIED 10 OF 10 ; 4 s.**"
 }

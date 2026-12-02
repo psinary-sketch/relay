@@ -1,39 +1,64 @@
-b775 -- (R385)(4)(b): EACH ROW`S PRINCIPAL NAME READ AGAINST THE AXIOM PRINT AT ITS TAG (2026-12-02T12:42:31Z)
+b775 -- (R385)(4)(b): EACH ROW`S PRINCIPAL NAME READ AGAINST THE AXIOM PRINT AT ITS TAG (2026-12-02T12:53:02Z)
 
 ### written by tools/b775_fields.py reach, committed before its run (N2). Read: data/b775_rows.json (the row tool`s bank), each tag run`s axioms file
 ### confirmed whole by the sha256 data/b774_dispatch_rows.json records for its run; the kernels` files at the tags` commits by git show in their clones, read
-### only. A row at v0.46 or v1.8 is read at v0.47 or v1.9 (text [2]`s cells follow the row tool). No clone or download path written.
+### only. A row at v0.46 or v1.8 is read at v0.47 or v1.9 (text [2]`s cells follow the row tool). The other kernels` prints from
+### the relay banks of their table below, each the tag`s where no source file differs between the commit printed and the tag`s.
+### No clone or download path written.
 
 ## THE PRINTS AT THE TAGS: kernel | tag | commit | run | the axioms file`s lines and sha256 | prints
   SIDE-explicit-formula | v0.47 | f1bb361f | run 46696087455 | 2262 lines, sha256 d4628d97cc4965ef, equal to the record | 2146 prints
   SIDE-kernel | v1.9 | 4705c562 | run 46701732874 | 71 lines, sha256 c949f7850fc4aa16, equal to the record | 71 prints
   SIDE-lv-conservation | v0.15.0 | 803b29d6 | run 46710880513 | 81 lines, sha256 ff0e5660ba5ad351, equal to the record | 46 prints
 
-## BY KERNEL: outcome counts over the principal names
-  SIDE-explicit-formula    FOUND 208 ; UNREACHED 39
-  SIDE-kernel              FOUND 78 ; UNREACHED 49
-  SIDE-lv-conservation     FOUND 59 ; UNREACHED 25
-  OTHER                    NOT READ BY THIS ROUTE 33
+## THE OTHER KERNELS` RECORDS: kernel | tag | commit | printed at | the relay bank, its lines and sha256 | the source diff to the tag | prints | the act`s lines tying it
+  SIDE-archimedean | v0.1.1 | fcecc454 | 2bd9cc8 | data/b693_axioms_SIDE-archimedean_after.txt whole, sha256 802f58a74fce7c54 | EMPTY, the print the tag`s | 5 | b693: data/b693_cut.txt :6-:7, data/b693_closing.txt :231-:232, data/b693_registration_2026-10-19.txt :47
+  SIDE-class-number-anomaly | v0.2.1 | 68df58d4 | 328a06b | data/b684_axioms_SIDE-class-number-anomaly_after.txt whole, sha256 043769b0a697be05 | EMPTY, the print the tag`s | 25 | b684: data/b684_cut.txt :24, data/b684_registration_2026-10-18.txt :33
+  SIDE-dirichlet-mod-24 | v0.2.0 | e5ebdd15 | e5ebdd15 | data/b757_outcomes.txt 84-91, sha256 8660eadded199056 | EMPTY, the print the tag`s | 8 | b757: data/b757_outcomes.txt :81-:83, data/b757_touch.txt :10
+  SIDE-frobenius | v0.1.0 | 2efe9f2f | b4ef3958 | data/b723_axiom.txt 124-131, sha256 86de0f8238b623c0 | EMPTY, the print the tag`s | 8 | b723: data/b723_axiom.txt :120, :122-:123
+  SIDE-grh-transfer | v0.5.1 | 6e149db3 | d487072 | data/b668_prints_SIDE-grh-transfer.txt whole, sha256 19d9f15b4bc13a51 | EMPTY, the print the tag`s | 53 | b668: data/b668_prints_SIDE-grh-transfer.txt :1, data/b668_closing.txt :32
+  SIDE-li-map | v0.1.1 | 9e02bc00 | e8bd373 | data/b688_axioms_SIDE-li-map_after.txt whole, sha256 1424ae9f3b2b6974 | EMPTY, the print the tag`s | 14 | b688: data/b688_cut.txt :26-:27; data/b774_axiom_prints.txt :46-:47
+  SIDE-rcurve | v0.1.1 | 54c90407 | e3df866 | data/b691_axioms_SIDE-rcurve_after.txt whole, sha256 6783a1b927d08622 | EMPTY, the print the tag`s | 8 | b691: data/b691_registration_2026-10-19.txt :39, data/b691_closing.txt :215
+  SIDE-simplicity | v0.1.1 | 53df27fb | b491ac5 | data/b697_axioms_SIDE-simplicity_after.txt whole, sha256 ff20546885c1e9ab | EMPTY, the print the tag`s | 5 | b697: data/b697_cut.txt :5, :8-:9
+  SIDE-spinor | v0.1.2 | 7e570eed | 20d6392 | data/b688_axioms_SIDE-spinor_after.txt whole, sha256 cb4cf484358bfa3a | EMPTY, the print the tag`s | 15 | b688: data/b688_registration_2026-10-19.txt :45, data/b688_residue_actions.txt :45, data/b688_closing.txt :31
+  SIDE-trivium | v0.1.2 | 6ede9af6 | fd42d96 | data/b684_axioms_SIDE-trivium_after.txt whole, sha256 de9ad466d8c42c7a | EMPTY, the print the tag`s | 22 | b684: data/b684_cut.txt :66, data/b684_cut_diff_SIDE-trivium.txt :3
+  SIDE-fano-darkness | none | 0f6ce5b1 | no print bank found among the relay`s banks naming it (its claim banks b649, b651, b654 read docstrings against prints, and print none of its own)
 
-## BY PAPER: names | the profiles found | unreached | at kernels this route does not read | each found within the standard three
-  P1   names  29 | [propext, Classical.choice, Quot.sound] x23 | unreached 6 | other kernels 0 | WITHIN
-  P2   names  77 | [propext, Classical.choice, Quot.sound] x71; [propext] x2; none x1 | unreached 3 | other kernels 0 | WITHIN
-  P3   names  70 | [propext, Classical.choice, Quot.sound] x36; [propext, Quot.sound] x2; none x3 | unreached 27 | other kernels 2 | WITHIN
-  P4   names  16 | [propext, Classical.choice, Quot.sound] x16 | unreached 0 | other kernels 0 | WITHIN
-  P5   names   9 | [propext, Classical.choice, Quot.sound] x5; [propext, Quot.sound] x2; none x1 | unreached 1 | other kernels 0 | WITHIN
-  P6   names   9 | [propext, Classical.choice, Quot.sound] x7 | unreached 2 | other kernels 0 | WITHIN
-  P7   names  12 | [propext, Classical.choice, Quot.sound] x5; none x3 | unreached 3 | other kernels 1 | WITHIN
-  P8   names  15 | [propext, Classical.choice, Quot.sound] x9; none x1 | unreached 5 | other kernels 0 | WITHIN
-  P9   names  14 | [propext, Classical.choice, Quot.sound] x3; none x1 | unreached 6 | other kernels 4 | WITHIN
-  P10  names  41 | [propext, Classical.choice, Quot.sound] x26; none x3 | unreached 8 | other kernels 4 | WITHIN
-  P11  names  52 | [propext, Classical.choice, Quot.sound] x38; none x2 | unreached 12 | other kernels 0 | WITHIN
-  P12  names  18 | [propext, Classical.choice, Quot.sound] x9; [propext, Quot.sound] x1; none x2 | unreached 6 | other kernels 0 | WITHIN
-  P13  names  34 | [propext, Classical.choice, Quot.sound] x15 | unreached 18 | other kernels 1 | WITHIN
-  P14  names  15 | [propext, Classical.choice, Quot.sound] x8 | unreached 5 | other kernels 2 | WITHIN
-  P15  names  29 | [propext, Classical.choice, Quot.sound] x22; none x1 | unreached 5 | other kernels 1 | WITHIN
-  P16  names  12 | [propext, Classical.choice, Quot.sound] x9; none x1 | unreached 0 | other kernels 2 | WITHIN
-  P17  names  19 | none found | unreached 3 | other kernels 16 | WITHIN
-  P18  names  20 | [propext, Classical.choice, Quot.sound] x14; none x3 | unreached 3 | other kernels 0 | WITHIN
+## BY KERNEL: outcome counts over the principal names
+  SIDE-explicit-formula      FOUND 208 ; UNREACHED 39
+  SIDE-kernel                FOUND 78 ; UNREACHED 49
+  SIDE-lv-conservation       FOUND 59 ; UNREACHED 25
+  SIDE-li-map                FOUND 4
+  SIDE-trivium               FOUND 3
+  SIDE-frobenius             FOUND 6
+  SIDE-dirichlet-mod-24      FOUND 1 ; UNREACHED 3
+  SIDE-archimedean           FOUND 1
+  SIDE-rcurve                FOUND 3
+  SIDE-spinor                FOUND 1
+  SIDE-grh-transfer          FOUND 1
+  SIDE-simplicity            FOUND 1
+  SIDE-fano-darkness         NO PRINT RECORD AT THE TAG 5
+  SIDE-class-number-anomaly  FOUND 4
+
+## BY PAPER: names | the profiles found | not printed at the tag | each found within the standard three
+  P1   names  29 | [propext, Classical.choice, Quot.sound] x23 | unreached 6 | WITHIN
+  P2   names  77 | [propext, Classical.choice, Quot.sound] x71; [propext] x2; none x1 | unreached 3 | WITHIN
+  P3   names  70 | [propext, Classical.choice, Quot.sound] x36; [propext, Quot.sound] x4; none x3 | unreached 27 | WITHIN
+  P4   names  16 | [propext, Classical.choice, Quot.sound] x16 | unreached 0 | WITHIN
+  P5   names   9 | [propext, Classical.choice, Quot.sound] x5; [propext, Quot.sound] x2; none x1 | unreached 1 | WITHIN
+  P6   names   9 | [propext, Classical.choice, Quot.sound] x7 | unreached 2 | WITHIN
+  P7   names  12 | [propext, Classical.choice, Quot.sound] x6; none x3 | unreached 3 | WITHIN
+  P8   names  15 | [propext, Classical.choice, Quot.sound] x9; none x1 | unreached 5 | WITHIN
+  P9   names  14 | [propext, Classical.choice, Quot.sound] x5; [propext] x1; none x1 | unreached 7 | WITHIN
+  P10  names  41 | [propext, Classical.choice, Quot.sound] x30; none x3 | unreached 8 | WITHIN
+  P11  names  52 | [propext, Classical.choice, Quot.sound] x38; none x2 | unreached 12 | WITHIN
+  P12  names  18 | [propext, Classical.choice, Quot.sound] x9; [propext, Quot.sound] x1; none x2 | unreached 6 | WITHIN
+  P13  names  34 | [propext, Classical.choice, Quot.sound] x15; [propext, Quot.sound] x1 | unreached 18 | WITHIN
+  P14  names  15 | [propext, Classical.choice, Quot.sound] x9; [propext, Quot.sound] x1 | unreached 5 | WITHIN
+  P15  names  29 | [propext, Classical.choice, Quot.sound] x22; [propext, Quot.sound] x1; none x1 | unreached 5 | WITHIN
+  P16  names  12 | [propext, Classical.choice, Quot.sound] x11; none x1 | unreached 0 | WITHIN
+  P17  names  19 | [propext, Classical.choice, Quot.sound] x4; [propext] x1; none x4 | unreached 10 | WITHIN
+  P18  names  20 | [propext, Classical.choice, Quot.sound] x14; none x3 | unreached 3 | WITHIN
 
 ## THE NAMES UNREACHED, EACH WITH ITS PAPER AND LABEL: paper | label | full name | kernel tag | outcome
   P1   C1 SIDEExplicitFormula.B321.classK (SIDE-explicit-formula v0.47) UNREACHED
@@ -87,6 +112,7 @@ b775 -- (R385)(4)(b): EACH ROW`S PRINCIPAL NAME READ AGAINST THE AXIOM PRINT AT 
   P9   I3 Enumera.F3_stormer_1 (SIDE-kernel v1.9) UNREACHED
   P9   I3 Enumera.F3_stormer_4 (SIDE-kernel v1.9) UNREACHED
   P9   I3b Trivium.stormer_bound (SIDE-kernel v1.9) UNREACHED
+  P9   I4 SIDEDirichletMod24.disc_divides_24 (SIDE-dirichlet-mod-24 v0.2.0) UNREACHED
   P9   I5b Enumera.F12_bij (SIDE-kernel v1.9) UNREACHED
   P9   I6 Enumera.F4_norm (SIDE-kernel v1.9) UNREACHED
   P10  §1 SIDEExplicitFormula.B321.ch_iff_rh (SIDE-explicit-formula v0.47) UNREACHED
@@ -146,10 +172,17 @@ b775 -- (R385)(4)(b): EACH ROW`S PRINCIPAL NAME READ AGAINST THE AXIOM PRINT AT 
   P17  S3 Enumera.F3_stormer_1 (SIDE-kernel v1.9) UNREACHED
   P17  S3 Enumera.F3_stormer_4 (SIDE-kernel v1.9) UNREACHED
   P17  S4 Trivium.stormer_bound (SIDE-kernel v1.9) UNREACHED
+  P17  K1 SIDEDirichletMod24.phi_24_eq_eight (SIDE-dirichlet-mod-24 v0.2.0) UNREACHED
+  P17  K2 SIDEDirichletMod24.all_units_order_two_or_one (SIDE-dirichlet-mod-24 v0.2.0) UNREACHED
+  P17  F1 FanoTwoDarkness.counts (SIDE-fano-darkness 0f6ce5b) NO PRINT RECORD AT THE TAG
+  P17  F1 FanoTwoDarkness.point_line_count (SIDE-fano-darkness 0f6ce5b) NO PRINT RECORD AT THE TAG
+  P17  F1 FanoTwoDarkness.pair_line_count (SIDE-fano-darkness 0f6ce5b) NO PRINT RECORD AT THE TAG
+  P17  F2 FanoTwoDarkness.first_moment (SIDE-fano-darkness 0f6ce5b) NO PRINT RECORD AT THE TAG
+  P17  F3 FanoTwoDarkness.second_moment (SIDE-fano-darkness 0f6ce5b) NO PRINT RECORD AT THE TAG
   P18  A4 Zeta23.RvM.zetaZeroConfig_local_count (SIDE-explicit-formula v0.47) UNREACHED
   P18  A5 LiCriterion.xi_order_le_one (SIDE-explicit-formula v0.47) UNREACHED
   P18  A5 LiCriterion.XiGrowth.riemannXi_order_le_one (SIDE-explicit-formula v0.47) UNREACHED
 
 ## A PRINT OUTSIDE THE STANDARD THREE: NONE
 
-### ### **THE PRINTS AT THE TAGS: NAMES 491 ; FOUND 345 ; UNREACHED 113 ; AT OTHER KERNELS, NOT READ BY THIS ROUTE 33 ; OUTSIDE THE STANDARD THREE 0 ; FILES CONFIRMED 3 OF 3 ; 3 s.**
+### ### **THE PRINTS AT THE TAGS: NAMES 491 ; FOUND 370 ; NOT PRINTED AT THE TAG 121, OF THEM WITH NO PRINT RECORD 5 ; OUTSIDE THE STANDARD THREE 0 ; THE TAG RUNS CONFIRMED 3 OF 3 ; THE OTHER KERNELS TIED 10 OF 10 ; 4 s.**
