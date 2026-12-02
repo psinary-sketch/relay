@@ -16,13 +16,16 @@ holds online only is not read (reading it would fetch it), or a folder is pruned
 beside a lean-toolchain file; the relay; the papers' repository; the profile when a drive is walked), each prune counted by its rule. A
 Lean project is walked: its build tree alone is pruned, since a folder holding a lean-toolchain file can hold other things (at its first
 search the papers' tree stood inside one and was pruned with it). A file is a NAME hit where its name carries a word of the study (lmfdb, L-function, correlation, conductor, synthetic, zeros). A file
-of a text kind under the size cap is read and is a CONTENT hit of one or more kinds: SCRIPT (a program's text naming a correlation and the
+of a text kind is read (one over the cap of 4 MB by stream, a megabyte at a time, so that nothing is left unread for its size), and so
+is each text member of a zip archive or an office document (an archive of another kind is counted and not opened); each is a CONTENT
+hit of one or more kinds: SCRIPT (a program's text naming a correlation and the
 database or a conductor), LIST (fifty or more labels of the database's L-functions), FIGURES (the study's figures beside a correlation:
 0.42 and 0.34, or 879), ZEROS (a file whose name carries zero, a thousand or more lines of numbers). Each hit is printed by its number, its
 part, its kinds, its extension, its size, the opening of its sha256 and its date; never its name, its folder or its path. THE BOUND is
 printed with the hits: the part, the folders entered and pruned by rule, the files seen, read and over the cap, the bytes read, the time,
 and whether the time cap stopped the walk.
 """
+import codecs
 import hashlib
 import io
 import json
@@ -32,6 +35,8 @@ import shutil
 import sys
 import tempfile
 import time
+import zipfile
+import zlib
 
 T = os.path.dirname(os.path.abspath(__file__))
 RELAY = os.path.dirname(T)
@@ -56,6 +61,9 @@ PRUNE_ROOT = {'system volume information': 'the system', 'windows': 'the system'
               '$windows.~bt': 'the system', '$windows.~ws': 'the system', 'msocache': 'the system', 'config.msi': 'the system',
               'appdata': 'the profile`s application data', 'users': 'the user folders (the profile is its own part)'}
 ONLINE_ONLY = 0x400000 | 0x40000 | 0x1000
+STREAM_CHUNK = 1 << 20
+ZIP_EXT = {'.zip', '.docx', '.xlsx', '.pptx', '.odt', '.ods'}
+OTHER_ARCHIVES = {'.7z', '.rar', '.tar', '.gz', '.tgz', '.bz2', '.xz'}
 NAME_RX = re.compile(r'lmfdb|l[-_ ]?functions?(?![a-z])|lfunc|correlat|conductor|synthetic|zeros', re.I)
 LABEL_RX = re.compile(r'(?<![\w.-])\d-\d+-\d+\.\d+-[cr]\d+(?:\.\d+)?(?:-\d+)+(?![\w.])')
 LABEL2_RX = re.compile(r'\b(?:EllipticCurve/Q|ModularForm/GL2|Character/Dirichlet|Genus2Curve/Q|ArtinRepresentation|NumberField)/[\w.]+')
@@ -78,31 +86,72 @@ def is_lean_project(d):
         return False
 
 
-def classify(name, ext, data):
-    """the content kinds of one text file's bytes."""
-    t = data.decode('utf-8', 'replace')
-    low = t.lower()
+def classify_stream(name, ext, fh):
+    """the content kinds of a text stream read in chunks of a megabyte, whole lines at a time (a line longer than the cap read in
+    segments, the last 256 characters kept for the next), and its sha256 and byte count beside them: one reader for a file in memory,
+    a file over the cap and an archive's member alike."""
+    h = hashlib.sha256()
+    nbytes = 0
+    f = dict(corr=False, lmfdb=False, cond=False, f042=False, f034=False, f879=False, labels=0, nums=0)
+    zero_name = 'zero' in name.lower()
+
+    def scan(seg, count):
+        if not f['corr'] and CORR_RX.search(seg):
+            f['corr'] = True
+        low = seg.lower()
+        f['lmfdb'] = f['lmfdb'] or 'lmfdb' in low
+        f['cond'] = f['cond'] or 'conductor' in low
+        f['f042'] = f['f042'] or '0.42' in seg
+        f['f034'] = f['f034'] or '0.34' in seg
+        f['f879'] = f['f879'] or '879' in seg
+        if count:
+            f['labels'] += len(LABEL_RX.findall(count)) + len(LABEL2_RX.findall(count))
+            if zero_name:
+                f['nums'] += sum(1 for l in count.split('\n') if NUMLINE_RX.match(l))
+    dec = codecs.getincrementaldecoder('utf-8')('replace')
+    carry = ''
+    while True:
+        b = fh.read(STREAM_CHUNK)
+        if not b:
+            break
+        h.update(b)
+        nbytes += len(b)
+        s = carry + dec.decode(b)
+        cut = s.rfind('\n')
+        if cut >= 0:
+            done, carry = s[:cut], s[cut + 1:]
+            scan(done, done)
+        else:
+            carry = s
+        if len(carry) > CAP_BYTES:
+            scan(carry, carry[:-256])
+            carry = carry[-256:]
+    s = carry + dec.decode(b'', final=True)
+    if s:
+        scan(s, s)
     kinds = []
-    corr = bool(CORR_RX.search(t))
-    if ext in PROG_EXT and corr and ('lmfdb' in low or 'conductor' in low):
+    if ext in PROG_EXT and f['corr'] and (f['lmfdb'] or f['cond']):
         kinds.append('SCRIPT')
-    labels = len(LABEL_RX.findall(t)) + len(LABEL2_RX.findall(t))
-    if labels >= 50:
+    if f['labels'] >= 50:
         kinds.append('LIST')
-    if corr and (('0.42' in t and '0.34' in t) or '879' in t):
+    if f['corr'] and ((f['f042'] and f['f034']) or f['f879']):
         kinds.append('FIGURES')
-    nums = 0
-    if 'zero' in name.lower():
-        nums = sum(1 for l in t.split('\n') if NUMLINE_RX.match(l))
-        if nums >= 1000:
-            kinds.append('ZEROS')
+    if zero_name and f['nums'] >= 1000:
+        kinds.append('ZEROS')
+    return kinds, f['labels'], f['nums'], h.hexdigest(), nbytes
+
+
+def classify(name, ext, data):
+    """the content kinds of one text file's bytes, by the stream reader."""
+    kinds, labels, nums, _sha, _n = classify_stream(name, ext, io.BytesIO(data))
     return kinds, labels, nums
 
 
 def walk(root, prune_real, seconds, now=time.time):
     """the walk of one part: the hits (with their places, kept apart from the print) and the bound."""
     t0 = now()
-    st = dict(entered=0, pruned={}, files=0, read=0, bytes_read=0, over_cap=0, unreadable=0, links=0, online_only=0, stopped=False)
+    st = dict(entered=0, pruned={}, files=0, read=0, bytes_read=0, over_cap=0, over_cap_streamed=0, zips=0, zip_members_read=0,
+              archives_not_opened=0, unreadable=0, links=0, online_only=0, stopped=False)
     hits = []
     stack = [root]
     while stack:
@@ -151,12 +200,20 @@ def walk(root, prune_real, seconds, now=time.time):
             except OSError:
                 st['unreadable'] += 1
                 continue
-            data = None
+            data = sha = None
             if online:
                 st['online_only'] += 1
             elif ext in TEXT_EXT:
                 if size > CAP_BYTES:
                     st['over_cap'] += 1
+                    try:
+                        with open(e.path, 'rb') as fh:
+                            ck, labels, nums, sha, nb = classify_stream(e.name, ext, fh)
+                        st['over_cap_streamed'] += 1
+                        st['bytes_read'] += nb
+                        kinds += ck
+                    except OSError:
+                        st['unreadable'] += 1
                 else:
                     try:
                         with open(e.path, 'rb') as fh:
@@ -167,14 +224,41 @@ def walk(root, prune_real, seconds, now=time.time):
                         kinds += ck
                     except OSError:
                         st['unreadable'] += 1
+            elif ext in ZIP_EXT:
+                try:
+                    with zipfile.ZipFile(e.path) as z:
+                        st['zips'] += 1
+                        for zi in z.infolist():
+                            if zi.is_dir():
+                                continue
+                            mname = zi.filename.rsplit('/', 1)[-1]
+                            mext = os.path.splitext(mname)[1].lower()
+                            mk = ['NAME'] if NAME_RX.search(mname) else []
+                            ml = mn = 0
+                            msha = None
+                            if mext in TEXT_EXT:
+                                with z.open(zi) as fh:
+                                    ck, ml, mn, msha, nb = classify_stream(mname, mext, fh)
+                                st['zip_members_read'] += 1
+                                st['bytes_read'] += nb
+                                mk += ck
+                            if mk:
+                                hits.append(dict(kinds=mk, ext=mext or '(none)', bytes=zi.file_size, sha256=msha,
+                                                 date='%04d-%02d-%02d' % zi.date_time[:3], labels=ml, number_lines=mn,
+                                                 place=e.path + '::' + zi.filename, in_archive=True))
+                except (OSError, zipfile.BadZipFile, RuntimeError, NotImplementedError, EOFError, ValueError, zlib.error):
+                    st['unreadable'] += 1
+            elif ext in OTHER_ARCHIVES:
+                st['archives_not_opened'] += 1
             if kinds:
-                if data is None and size <= CAP_BYTES and not online:
+                if sha is None and data is None and size <= CAP_BYTES and not online:
                     try:
                         with open(e.path, 'rb') as fh:
                             data = fh.read()
                     except OSError:
                         data = None
-                sha = hashlib.sha256(data).hexdigest() if data is not None else None
+                if sha is None and data is not None:
+                    sha = hashlib.sha256(data).hexdigest()
                 hits.append(dict(kinds=kinds, ext=ext or '(none)', bytes=size, sha256=sha,
                                  date=time.strftime('%Y-%m-%d', time.gmtime(mtime)), labels=labels, number_lines=nums, place=e.path))
     st['seconds'] = round(now() - t0, 1)
@@ -197,10 +281,12 @@ def roots_of(part):
 
 def render_part(name, P):
     st = P['bound']
-    W = ['## THE PART %s (searched %s): FOLDERS ENTERED %d ; PRUNED %s ; FILES SEEN %d ; TEXT FILES READ %d (%d bytes) ; OVER THE CAP OF %d '
-         'BYTES %d ; ONLINE ONLY, NOT READ %d ; LINKS AND JUNCTIONS NOT FOLLOWED %d ; UNREADABLE %d ; %.1f s%s' % (
+    W = ['## THE PART %s (searched %s): FOLDERS ENTERED %d ; PRUNED %s ; FILES SEEN %d ; TEXT FILES READ %d ; OVER THE CAP OF %d '
+         'BYTES %d, READ BY STREAM %d ; ARCHIVES OPENED %d, TEXT MEMBERS READ %d ; ARCHIVES OF OTHER KINDS NOT OPENED %d ; BYTES READ %d ; '
+         'ONLINE ONLY, NOT READ %d ; LINKS AND JUNCTIONS NOT FOLLOWED %d ; UNREADABLE %d ; %.1f s%s' % (
              name, P['at'], st['entered'], ', '.join('%s %d' % (k, v) for k, v in sorted(st['pruned'].items())) or 'none', st['files'],
-             st['read'], st['bytes_read'], CAP_BYTES, st['over_cap'], st.get('online_only', 0), st.get('links', 0), st['unreadable'],
+             st['read'], CAP_BYTES, st['over_cap'], st.get('over_cap_streamed', 0), st.get('zips', 0), st.get('zip_members_read', 0),
+             st.get('archives_not_opened', 0), st['bytes_read'], st.get('online_only', 0), st.get('links', 0), st['unreadable'],
              st['seconds'],
              ' ; STOPPED AT THE TIME CAP OF %d s, %d FOLDERS NOT ENTERED' % (P['cap'], st.get('left', 0)) if st['stopped'] else ' ; WALKED WHOLE')]
     byk = {}
@@ -210,8 +296,9 @@ def render_part(name, P):
     W.append('  HITS %d ; %s' % (len(P['hits']), ' ; '.join('%s %d' % (k, byk.get(k, 0)) for k in ('NAME', 'SCRIPT', 'LIST', 'FIGURES', 'ZEROS'))))
     content = [h for h in P['hits'] if set(h['kinds']) - {'NAME'}]
     for h in content:
-        W.append('  #%d %s | %s | %d bytes | sha256 %s | %s | labels %d ; number lines %d' % (
-            h['n'], '+'.join(h['kinds']), h['ext'], h['bytes'], (h['sha256'] or 'NOT READ')[:16], h['date'], h['labels'], h['number_lines']))
+        W.append('  #%d %s | %s | %d bytes | sha256 %s | %s | labels %d ; number lines %d%s' % (
+            h['n'], '+'.join(h['kinds']), h['ext'], h['bytes'], (h['sha256'] or 'NOT READ')[:16], h['date'], h['labels'], h['number_lines'],
+            ' | a member of an archive' if h.get('in_archive') else ''))
     names = [h for h in P['hits'] if set(h['kinds']) == {'NAME'}]
     ext = {}
     for h in names:
@@ -310,27 +397,39 @@ def controls():
         put('w/deep/Windows/lmfdb_deep.pdf', b'%PDF binary')
         put('w/sub/urls.txt', NL.join('EllipticCurve/Q/%d.a' % (50 + i) for i in range(60)))
         put('w/elsewhere/build/kept.md', 'the correlation was 0.42 on 56 and 0.34 on 100\n')
+        with zipfile.ZipFile(os.path.join(base, 'w', 'arch.zip'), 'w', zipfile.ZIP_DEFLATED) as z:
+            z.writestr('inner/study_corr.py', 'import numpy\nnumpy.corrcoef(a, b)  # LMFDB\n')
+            z.writestr('inner/lfunctions.png', b'\x89PNG binary')
+            z.writestr('inner/plain.txt', 'nothing of the study\n')
+        put('w/other.7z', b'7z binary')
         hits, st = walk(os.path.join(base, 'w'), {real(os.path.join(base, 'w', 'relaylike')): 'the relay'}, 60)
         kinds = sorted((os.path.basename(h['place']), '+'.join(h['kinds'])) for h in hits)
         want('the hits by kind: a name alone (a PDF, not read; one beneath a folder named as the system`s, below the root and so walked), '
-             'a script (one inside a Lean project beside its build tree), a list of labels in each of the two forms, the figures (one in a '
-             'folder named build where no lean-toolchain stands beside it), a file of zeros',
+             'a script (one inside a Lean project beside its build tree, one a member of a zip), a list of labels in each of the two forms, '
+             'the figures (one in a folder named build where no lean-toolchain stands beside it, one in a file over the cap read by stream), '
+             'a file of zeros, a member of a zip by its name',
              kinds, sorted([('lmfdb_names.pdf', 'NAME'), ('lmfdb_deep.pdf', 'NAME'), ('study.py', 'SCRIPT'), ('corr.py', 'SCRIPT'),
                             ('labels.txt', 'LIST'), ('urls.txt', 'LIST'), ('notes.md', 'FIGURES'), ('kept.md', 'FIGURES'),
-                            ('zeros_list.dat', 'NAME+ZEROS')]))
+                            ('zeros_list.dat', 'NAME+ZEROS'), ('big.txt', 'FIGURES'), ('study_corr.py', 'SCRIPT'),
+                            ('lfunctions.png', 'NAME')]))
         want('the prunes by rule: version control, the profile`s application data, a Lean build tree and not its project, the relay by what '
              'it is', st['pruned'], {'version control': 1, 'the profile`s application data': 1, 'a Lean build tree': 1, 'the relay': 1})
-        want('a text file over the cap not read and counted; no other file unreadable', (st['over_cap'], st['unreadable']), (1, 0))
+        want('a text file over the cap read by stream and counted; no file unreadable', (st['over_cap'], st['over_cap_streamed'],
+                                                                                       st['unreadable']), (1, 1, 0))
+        want('the archives: one zip opened and its two text members read, a 7z counted and not opened',
+             (st['zips'], st['zip_members_read'], st['archives_not_opened']), (1, 2, 1))
         want('the walk whole within its time', st['stopped'], False)
         for i, h in enumerate(hits, 1):
             h['n'] = i
         P = dict(at='T', cap=60, bound=st, hits=[{k: v for k, v in h.items() if k != 'place'} for h in hits])
         out = NL.join(render_part('control', P))
         leaked = [s for s in ('t8ctl_', 'lmfdb_names', 'lmfdb_deep', 'study.py', 'corr.py', 'labels.txt', 'urls.txt', 'notes.md', 'kept.md',
-                              'zeros_list', base, 'leanproj', 'relaylike', 'aside', 'elsewhere') if s in out]
+                              'zeros_list', base, 'leanproj', 'relaylike', 'aside', 'elsewhere', 'arch.zip', 'study_corr', 'lfunctions',
+                              'inner', 'other.7z', 'big.txt') if s in out]
         want('the print carries no name, folder or path of a hit or of the walk', leaked, [])
         want('the print counts each kind', [l for l in out.split(NL) if l.startswith('  HITS')],
-             ['  HITS 9 ; NAME 3 ; SCRIPT 2 ; LIST 2 ; FIGURES 2 ; ZEROS 1'])
+             ['  HITS 12 ; NAME 4 ; SCRIPT 3 ; LIST 2 ; FIGURES 3 ; ZEROS 1'])
+        want('the print says which hits are members of an archive', sum(1 for l in out.split(NL) if l.endswith('a member of an archive')), 1)
         clock = iter([0.0, 0.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0])
         _h2, st2 = walk(os.path.join(base, 'w'), {}, 1, now=lambda: next(clock, 9.0))
         want('a walk past its time cap stopped and said so, folders left counted', (st2['stopped'], st2.get('left', 0) > 0), (True, True))
@@ -338,6 +437,13 @@ def controls():
              [classify('a.txt', '.txt', ('2-11-1.1-c1-0-0\n' * 10).encode())[0], classify('b.py', '.py', b'corrcoef(x, y)')[0]], [[], []])
         want('the figures need a correlation beside them', classify('c.txt', '.txt', b'0.42 and 0.34')[0], [])
         want('a part not of the two forms refused', roots_of('elsewhere'), (None, None))
+        many = ('\n'.join('2-%d-1.1-c1-0-%d' % (11 + i, i % 3) for i in range(60000)) + '\n').encode()
+        cs = classify_stream('m.txt', '.txt', io.BytesIO(many))
+        want('labels counted exactly across the stream`s chunk boundaries (a list of %d bytes), the sha256 and the bytes of the whole' % len(many),
+             (cs[1], cs[3], cs[4]), (60000, hashlib.sha256(many).hexdigest(), len(many)))
+        one = ('correlation ' + 'x' * (CAP_BYTES + 5) + ' 0.42 and 0.34').encode()
+        want('a line longer than the cap read in segments, a figure beyond the first segment found', classify('one.txt', '.txt', one)[0],
+             ['FIGURES'])
     finally:
         if os.path.basename(base).startswith('t8ctl_') and os.path.dirname(os.path.realpath(base)) == os.path.realpath(tempfile.gettempdir()):
             shutil.rmtree(base)
