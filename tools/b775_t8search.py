@@ -12,9 +12,10 @@ scratch file of the hits' places, which is outside the relay and never banked or
 
 THE SEARCH. A folder is pruned by its name (the system's folders and the profile's application data at the part's root alone; version
 control, build trees, caches, toolchains and an editor's extensions at any depth), a link or junction is not followed, a file the host
-holds online only is not read (reading it would fetch it), or a folder is pruned by what it is (a Lean project,
-a folder holding a lean-toolchain file; the relay; the papers' repository; the profile when a drive is walked), each prune counted by its
-rule. A file is a NAME hit where its name carries a word of the study (lmfdb, L-function, correlation, conductor, synthetic, zeros). A file
+holds online only is not read (reading it would fetch it), or a folder is pruned by what it is (a Lean build tree, a folder named build
+beside a lean-toolchain file; the relay; the papers' repository; the profile when a drive is walked), each prune counted by its rule. A
+Lean project is walked: its build tree alone is pruned, since a folder holding a lean-toolchain file can hold other things (at its first
+search the papers' tree stood inside one and was pruned with it). A file is a NAME hit where its name carries a word of the study (lmfdb, L-function, correlation, conductor, synthetic, zeros). A file
 of a text kind under the size cap is read and is a CONTENT hit of one or more kinds: SCRIPT (a program's text naming a correlation and the
 database or a conductor), LIST (fifty or more labels of the database's L-functions), FIGURES (the study's figures beside a correlation:
 0.42 and 0.34, or 879), ZEROS (a file whose name carries zero, a thousand or more lines of numbers). Each hit is printed by its number, its
@@ -127,8 +128,8 @@ def walk(root, prune_real, seconds, now=time.time):
                     rule = PRUNE_ANY.get(nm) or (PRUNE_ROOT.get(nm) if at_root else None)
                     if rule is None and real(e.path) in prune_real:
                         rule = prune_real[real(e.path)]
-                    if rule is None and is_lean_project(e.path):
-                        rule = 'a Lean project'
+                    if rule is None and nm == 'build' and is_lean_project(d):
+                        rule = 'a Lean build tree'
                     if rule:
                         st['pruned'][rule] = st['pruned'].get(rule, 0) + 1
                     else:
@@ -302,30 +303,34 @@ def controls():
         put('w/.git/objects/study.py', 'corrcoef lmfdb conductor\n')
         put('w/AppData/study.py', 'corrcoef lmfdb conductor\n')
         put('w/leanproj/lean-toolchain', 'leanprover/lean4:v4\n')
-        put('w/leanproj/study.py', 'corrcoef lmfdb conductor\n')
+        put('w/leanproj/build/study.py', 'corrcoef lmfdb conductor\n')
+        put('w/leanproj/aside/corr.py', 'corrcoef lmfdb conductor\n')
         put('w/relaylike/study.py', 'corrcoef lmfdb conductor\n')
         put('w/big.txt', 'correlation 0.42 0.34 ' + 'x' * (CAP_BYTES + 10))
         put('w/deep/Windows/lmfdb_deep.pdf', b'%PDF binary')
         put('w/sub/urls.txt', NL.join('EllipticCurve/Q/%d.a' % (50 + i) for i in range(60)))
+        put('w/elsewhere/build/kept.md', 'the correlation was 0.42 on 56 and 0.34 on 100\n')
         hits, st = walk(os.path.join(base, 'w'), {real(os.path.join(base, 'w', 'relaylike')): 'the relay'}, 60)
         kinds = sorted((os.path.basename(h['place']), '+'.join(h['kinds'])) for h in hits)
         want('the hits by kind: a name alone (a PDF, not read; one beneath a folder named as the system`s, below the root and so walked), '
-             'a script, a list of labels in each of the two forms, the figures, a file of zeros',
-             kinds, sorted([('lmfdb_names.pdf', 'NAME'), ('lmfdb_deep.pdf', 'NAME'), ('study.py', 'SCRIPT'), ('labels.txt', 'LIST'),
-                            ('urls.txt', 'LIST'), ('notes.md', 'FIGURES'), ('zeros_list.dat', 'NAME+ZEROS')]))
-        want('the prunes by rule: version control, the profile`s application data, a Lean project, the relay by what it is',
-             st['pruned'], {'version control': 1, 'the profile`s application data': 1, 'a Lean project': 1, 'the relay': 1})
+             'a script (one inside a Lean project beside its build tree), a list of labels in each of the two forms, the figures (one in a '
+             'folder named build where no lean-toolchain stands beside it), a file of zeros',
+             kinds, sorted([('lmfdb_names.pdf', 'NAME'), ('lmfdb_deep.pdf', 'NAME'), ('study.py', 'SCRIPT'), ('corr.py', 'SCRIPT'),
+                            ('labels.txt', 'LIST'), ('urls.txt', 'LIST'), ('notes.md', 'FIGURES'), ('kept.md', 'FIGURES'),
+                            ('zeros_list.dat', 'NAME+ZEROS')]))
+        want('the prunes by rule: version control, the profile`s application data, a Lean build tree and not its project, the relay by what '
+             'it is', st['pruned'], {'version control': 1, 'the profile`s application data': 1, 'a Lean build tree': 1, 'the relay': 1})
         want('a text file over the cap not read and counted; no other file unreadable', (st['over_cap'], st['unreadable']), (1, 0))
         want('the walk whole within its time', st['stopped'], False)
         for i, h in enumerate(hits, 1):
             h['n'] = i
         P = dict(at='T', cap=60, bound=st, hits=[{k: v for k, v in h.items() if k != 'place'} for h in hits])
         out = NL.join(render_part('control', P))
-        leaked = [s for s in ('t8ctl_', 'lmfdb_names', 'lmfdb_deep', 'study.py', 'labels.txt', 'urls.txt', 'notes.md', 'zeros_list', base,
-                              'leanproj', 'relaylike') if s in out]
+        leaked = [s for s in ('t8ctl_', 'lmfdb_names', 'lmfdb_deep', 'study.py', 'corr.py', 'labels.txt', 'urls.txt', 'notes.md', 'kept.md',
+                              'zeros_list', base, 'leanproj', 'relaylike', 'aside', 'elsewhere') if s in out]
         want('the print carries no name, folder or path of a hit or of the walk', leaked, [])
         want('the print counts each kind', [l for l in out.split(NL) if l.startswith('  HITS')],
-             ['  HITS 7 ; NAME 3 ; SCRIPT 1 ; LIST 2 ; FIGURES 1 ; ZEROS 1'])
+             ['  HITS 9 ; NAME 3 ; SCRIPT 2 ; LIST 2 ; FIGURES 2 ; ZEROS 1'])
         clock = iter([0.0, 0.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0])
         _h2, st2 = walk(os.path.join(base, 'w'), {}, 1, now=lambda: next(clock, 9.0))
         want('a walk past its time cap stopped and said so, folders left counted', (st2['stopped'], st2.get('left', 0) > 0), (True, True))
