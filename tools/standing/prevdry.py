@@ -20,6 +20,13 @@ and no defect. A second send that ends at 900 s is printed to be lettered and pu
 at a time: its mark, data/<act>_prevdry_<part>.running, is made before the send and removed after it, and a run that finds it sends
 nothing (where the harness moves the call to the background at its 600 s, no second copy is sent).
 
+v1.40.2, (R385)(1)(g), b775 (b774 misses (18)): THE RULING'S MOVES. v1.40.0 had the seal (tools/standing/close.py prev_missing) and the
+close order (tools/act_close.py) read the author's moves through tools/standing/legacy.py; this dry did not, and at b774 the lock gate read
+it NOT CLEAR, six parts unbanked, though the pass in the previous act's mode was moved to the deposit act. Where the ruling's moves name
+`prev` for an act that deposits nothing, `run` sends nothing and banks nothing, and the gate prints every part SET ASIDE and reads CLEAR BY
+THE MOVE (moved_prev, gate's `dd`); an act that deposits, or whose bank moves nothing, reads as before. tools/standing/prelock.py reads
+this gate, so the lock gate reads the move with it.
+
   python -X utf8 -u tools/standing/prevdry.py run <part>      one part, banked (a part held at the act's kind: nothing sent, nothing banked)
   python -X utf8 -u tools/standing/prevdry.py print           every part's bank read, nothing written
   exercise(act, part, module_text=None)                      the child's verdict, dict(ok, part, err, line, secs)
@@ -188,10 +195,31 @@ def held_parts(act, kind=None):
     return (tuple(CD.CHAIN_QUARTERS) if kd['kind'] in CD.HOLD_KINDS else ()), kd
 
 
-def gate(act, parts=None, kind=None):
+def moved_prev(act, dd=None):
+    """v1.40.2, (R385)(1)(g), b775 (b774 misses (18)): THE RULING'S MOVES READ AS v1.40.0 GAVE THEM TO THE SEAL AND THE CLOSE ORDER. Where
+    data/<act>_amendments.json (in `dd`, the relay's data folder by default) moves `prev` for an act that deposits nothing
+    (tools/standing/legacy.py moves()), the pass in the previous act's mode is moved to the deposit act and this dry is set aside with it, as
+    tools/standing/close.py prev_missing sets aside the seal's runs. Returns the moves' row number, or None where `prev` is not moved."""
+    if S not in sys.path:
+        sys.path.insert(0, S)
+    import legacy as LG
+    mv = LG.moves(act, dd or D)
+    return mv['row'] if 'prev' in mv['moves'] else None
+
+
+def gate(act, parts=None, kind=None, dd=None):
     """(clear, lines): every part of the act banked, its sources() OK in prev mode, at the act module's present blob; v1.38.27 [K27]: a part
-    held at the act's kind printed HELD and asked no bank."""
+    held at the act's kind printed HELD and asked no bank. v1.40.2, (R385)(1)(g): where the ruling's moves name `prev` for an act that
+    deposits nothing (moved_prev above; `dd` a planted data folder for the control, tools/standing/v1402.py), every part is printed SET ASIDE
+    and the dry reads CLEAR BY THE MOVE, no bank asked."""
     parts = tuple(parts or _cur().get('parts') or ())
+    row = moved_prev(act, dd)
+    if row is not None:
+        L = ['  THE PRE-LOCK DRY IN PREV MODE ((R354)(2)(i)): the pass in the previous act`s mode MOVED TO THE DEPOSIT ACT by data/%s_amendments.json '
+             'row %d, the act depositing nothing (v1.40.2, (R385)(1)(g), read through tools/standing/legacy.py as the seal and the close order read it)' % (act, row)]
+        L += ['    %-14s SET ASIDE, NOT RUN: MOVED WITH THE PASS IN THE PREVIOUS ACT`S MODE' % q for q in parts]
+        L.append('  ### THE PREV-MODE DRY : CLEAR BY THE MOVE (parts %d set aside ; not clear NONE)' % len(parts))
+        return bool(parts), L
     hp, kd = held_parts(act, kind)
     blob = module_blob(act)
     L = ['  THE PRE-LOCK DRY IN PREV MODE ((R354)(2)(i)): every part`s sources() on the previous act`s banks, the act module at %s' % (blob or 'ABSENT')[:8]]
@@ -231,6 +259,11 @@ def main(argv):
         hp, kd = held_parts(act)
         if argv[1] in hp:   # ### v1.38.27, (R378)(8) [K27]: nothing sent, nothing banked
             print('  %s %s: HELD, NOT RUN AT THIS ACT`S KIND (%s, %s) -- nothing sent, nothing banked: %s' % (act, argv[1], kd.get('rule'), kd.get('kind'), kd.get('why')))
+            return 0
+        row = moved_prev(act)
+        if row is not None:   # ### v1.40.2, (R385)(1)(g): the pass in the previous act's mode moved to the deposit act -- nothing sent, nothing banked
+            print('  %s %s: SET ASIDE, NOT RUN -- the pass in the previous act`s mode MOVED TO THE DEPOSIT ACT by data/%s_amendments.json row %d, '
+                  'the act depositing nothing (v1.40.2, (R385)(1)(g)); nothing sent, nothing banked' % (act, argv[1], act, row))
             return 0
         import b703_checks as C3
         fm = C3.free_mb()

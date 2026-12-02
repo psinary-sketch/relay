@@ -108,6 +108,8 @@ def gate(act, face):
     dry = os.path.exists(os.path.join(D, '%s_scores_dry.txt' % act))   # ### v1.16.0, (R346)(3)(vi), b735 event (1): the score routes' dry form before the gate clears, the face's order the tool's
     L.append('  the score routes` dry form, data/%s_scores_dry.txt: %s' % (act, 'STANDS' if dry else '### ABSENT: `record scores dry` runs before the gate'))
     # ### v1.24.0, (R354)(2)(i), b743 events (3), (7): every part's sources() exercised in prev mode at the act module's present blob
+    # ### v1.40.2, (R385)(1)(g), b775 (b774 misses (18)): the gate below reads the ruling's moves (prevdry.moved_prev, through legacy.py, as
+    # ### the seal and the close order read them): the pass in the previous act's mode moved to the deposit act reads CLEAR BY THE MOVE
     S_ = os.path.dirname(os.path.abspath(__file__))
     if S_ not in sys.path:
         sys.path.insert(0, S_)

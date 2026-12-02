@@ -99,6 +99,8 @@ def kernels_untouched(S):   # ### v1.24.0, (R354)(2)(v), b743 events (11): the a
     from standing import facebranches as FBR
     return C3.kernels_untouched(dict(S, kern_now=FBR.strip(S['kern_now'], FBR.listed(ACTN))))
 _rl, _mut, _live, _planted, _raise_fig, fig_ok, sister_pins_ok = C3._rl, C3._mut, C3._live, C3._planted, C3._raise_fig, C3.fig_ok, C3.sister_pins_ok
+from standing import figplant as FIGP   # noqa: E402  ### v1.40.2, (R385)(1)(e), b775: the four figure arms' plant raises the figure to one more than the previous act's
+_raise_fig = FIGP.raise_fig             # ### (tools/standing/figplant.py; its control data/standing_figure_plant_controls.txt); b703's helper not edited
 import act_close as AC        # noqa: E402  ### (⟪RUL⟫)(4): the close's shared functions, one form for every tool (a repair at ⟪ACT⟫)
 import act_letters as AL      # noqa: E402  ### (⟪RUL⟫)(6)(v), v5 row (78): the one lettering, the corrigendum tool's and this suite's
 from standing import arms as STA    # noqa: E402  ### (⟪RUL⟫)(4)(i): the previous act's longest phase from its root-named part banks

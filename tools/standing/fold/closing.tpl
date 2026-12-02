@@ -351,20 +351,32 @@ def counter_line():
 
 
 ARM_LIVE = re.compile(r'^  (G-[\w-]+)\s+(PASS|FAIL)\s+(PASS|FAIL|VAC)\s+(PASS|FAIL|VAC)\s+[\d.]+\s', re.M)
+NL_ = chr(10)   # ### v1.40.2, (R385)(1)(g): a row's own line end, so a row ending at its seconds reads no word of the row after it
 
 
 def claim_figure(text):
     """(⟪RUL⟫)(2); v1.35.5, b757 (R367)(8)(ii): ONE COUNT IN ONE FORM -- every arm row of a combined suite bank read, a vacuous arm (VAC in a
     control column) named and counted neither passing nor failing, as "<p> OF <n> RUN ; FAILING <f> ; VACUOUS <v>", the bank's head line's
-    figure; beside it the CLAIM arms (data/arm_tags.json) passing of those run live, and the arms with no tag named apart."""
-    tags, rows = jl('arm_tags.json').get('tags') or {}, dict((m.group(1), m.group(2, 3, 4)) for m in ARM_LIVE.finditer(text or ''))
-    vac = sorted(n for n, c in rows.items() if 'VAC' in c)
-    live = dict((n, c[0]) for n, c in rows.items() if n not in vac)
+    figure; beside it the CLAIM arms (data/arm_tags.json) passing of those run live, and the arms with no tag named apart.
+    v1.40.2, (R385)(1)(g), b774 defect (e'): an arm row the suite marks WITHHELD (its line carrying the word after the seconds) is named and
+    counted apart from the passing and the failing, as the combine counts it -- "... ; VACUOUS <v> ; WITHHELD <w> [...]"; b774's pre-push
+    figure read 107 OF 116 with G-CORRESPONDENCE-CURRENCY withheld counted passing, its combine 106 and 1 withheld."""
+    t_ = text or ''
+    tags, rows, held = jl('arm_tags.json').get('tags') or {}, {}, set()
+    for m in ARM_LIVE.finditer(t_):
+        rows[m.group(1)] = m.group(2, 3, 4)
+        e_ = t_.find(NL_, m.start())
+        held.discard(m.group(1))
+        if 'WITHHELD' in t_[m.start():e_ if e_ >= 0 else len(t_)]:
+            held.add(m.group(1))
+    held = sorted(held)
+    vac = sorted(n for n, c in rows.items() if 'VAC' in c and n not in held)
+    live = dict((n, c[0]) for n, c in rows.items() if n not in vac and n not in held)
     cl, fl = [n for n in live if tags.get(n) == 'CLAIM'], sorted(n for n, v in live.items() if v != 'PASS')
     if not rows:
         return 'NOT YET RUN'
-    return '%d OF %d RUN ; FAILING %d %s ; VACUOUS %d %s ; THE CLAIM ARMS PASSING %d OF %d ; UNTAGGED %s' % (
-        sum(1 for v in live.values() if v == 'PASS'), len(rows), len(fl), fl or '[]', len(vac), vac or '[]',
+    return '%d OF %d RUN ; FAILING %d %s ; VACUOUS %d %s ; WITHHELD %d %s ; THE CLAIM ARMS PASSING %d OF %d ; UNTAGGED %s' % (
+        sum(1 for v in live.values() if v == 'PASS'), len(rows), len(fl), fl or '[]', len(vac), vac or '[]', len(held), held or '[]',
         sum(1 for n in cl if live[n] == 'PASS'), len(cl), sorted(n for n in rows if n not in tags) or 'NONE')
 # ### the banks below carry no verdict line BY THEIR FORM; the closing prints "### NO VERDICT LINE" for them, and the suite`s G-CLOSING-DRY-STEP
 # ### reads each such bank itself ((⟪RUL⟫)(2)(iii): the line passes where the bank exists and carries no verdict line by this tool`s own reader,
