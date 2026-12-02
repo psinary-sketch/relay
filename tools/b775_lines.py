@@ -66,6 +66,11 @@ REG, ERR, OT = 'REGISTRY.md', 'ERRATA.md', 'OPEN_TRAILS.md'
 CLAUSES, CLAUSES_SHA16 = 'data/b775_clauses.txt', '802aa2224ace59b4'
 PUT7, PUT8, PUT9 = 'data/b775_put_7.json', 'data/b775_put_8.json', 'data/b775_put_9.json'
 ANSWERS = 'data/b775_fill_answers.json'
+# ### the author's word on 7b (data/b775_author_words_preseal.txt, appended 2026-12-02T15:43:19Z): the widths option's words with one
+# ### sentence of What the lines say replaced (the answer widths=changed), both sentences read whole between the word's own quotation marks
+PRESEAL = 'data/b775_author_words_preseal.txt'
+W7B_OPEN = ('7b, the widths erratum: the option "These words", with one sentence changed. In the field What the lines say, the sentence "')
+W7B_MID, W7B_END = '" is replaced by: "', '" Every other word of the option stands'
 EJSON = 'data/b775_editions.json'
 RJSON = 'data/b775_rows.json'
 LBANK, LJSON = 'data/b775_lines.txt', 'data/b775_lines.json'
@@ -78,7 +83,7 @@ RCC = 'phase1.5/rcurve/R_CURVE_CRITERION.md'
 PATHS_SRC = 'phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE.md'
 HELD, HELD_SHA16 = 'phase1.5/proofs/HELD_RESIDUE_v1_1.md', '39135028c2d8011c'
 E85_SIZE, E85_SHA16 = 3752, '9d753e32d70e5e51'
-OPTIONS = dict(versions=('major', 'minor'), rows_unnamed=('appended', 'none'), widths=('words', 'held'), errata_form=('errata', 'as_written'),
+OPTIONS = dict(versions=('major', 'minor'), rows_unnamed=('appended', 'none'), widths=('words', 'changed', 'held'), errata_form=('errata', 'as_written'),
                doors=('end', 'beneath', 'held'), held_residue=('stays',), display172=('words', 'navigator'), premise=('line', 'none'),
                catalogos=('words', 'held'), archived=('as_written', 'held'))
 # ### the answers each key reads beside the versions (a key's write waits on its own answers alone)
@@ -128,7 +133,7 @@ READS = dict(
     P1=[('pp', REG, 90, '| d1-8 |'), ('pp', REG, 1336, 'd1-8, its next edition')],
     P2=[('pp', REG, 180, '| 1.5c-24 |'),
         ('pp', 'phase1.5/spectral/THE_EPSTEIN_CONTROL_OBJECT_v0_2.md', 242, 'for widths from 34 to 60'),
-        ('pp', FINDS, 493, 'from width 34 to 60'),
+        ('pp', FINDS, 493, 'negative beyond its bound from width 34 to 60'),
         ('pp', 'FINDINGS.md', 5533, 'negative beyond its bound at widths 34-35, 39-60'),
         ('relay', 'data/b522_report.txt', (54, 90), 'negative beyond B : [34.0, 35.0, 39.0')],
     P3=[('pp', REG, 83, '| d1-1 |'), ('pp', REG, 209, '| 1.5f-4 |'),
@@ -368,6 +373,26 @@ def parse_widths(desc):
         v = v[:-2] if v.endswith("'.") else (v[:-1] if v.endswith("'") else v)
         out.append((lab, v))
     return out
+
+
+def word_7b(text=None):
+    """the author's word on 7b: (the option's sentence, the sentence that replaces it), each read whole between the word's own quotation
+    marks in the preseal bank, the word's line found once in its form."""
+    t = text if text is not None else io.open(rel(PRESEAL), encoding='utf-8').read()
+    L = [x for x in t.split(NL) if x.startswith(W7B_OPEN)]
+    if len(L) != 1 or L[0].count(W7B_MID) != 1 or L[0].count(W7B_END) != 1:
+        E.die('%s: THE WORD ON 7b NOT READ ONCE IN ITS FORM' % PRESEAL)
+    old, rest = L[0][len(W7B_OPEN):].split(W7B_MID)
+    return old, rest[:rest.index(W7B_END)]
+
+
+def change_widths(W, old, new):
+    """the widths option with the sentence of the word on 7b replaced in What the lines say alone, every other word standing."""
+    lab = 'What the lines say'
+    d = dict(W)
+    if not old or not new or sum(v.count(old) for _l, v in W) != 1 or d.get(lab, '').count(old) != 1 or any(new in v for _l, v in W):
+        E.die('THE WIDTHS OPTION: THE SENTENCE OF THE WORD ON 7b NOT ONCE IN ITS FIELD, OR ITS REPLACEMENT ALREADY STANDING')
+    return [(l, v.replace(old, new) if l == lab else v) for l, v in W]
 
 
 def find_e85(indir):
@@ -623,7 +648,7 @@ def read_named(src, rows, texts, base, ed):
 
 # ================================================================================ THE COMPOSITION OF ONE KEY
 def compose_key(key, ans, date, base, CL, X, ed):
-    """the pieces for one key: dict(reg, err, ot, dated, orders, skipped, move, closing, checks); base: {path: text at HEAD}."""
+    """the pieces for one key: dict(reg, err, ot, dated, orders, skipped, closing, checks); base: {path: text at HEAD}."""
     pieces = dict(reg=None, err=[], ot=None, dated=[], orders=[], skipped=[], closing=list(CLOSING.get(key, [])), checks=[])
     parts, notes = [], []
     text = (ed or {}).get('text') or ''
@@ -638,8 +663,12 @@ def compose_key(key, ans, date, base, CL, X, ed):
         row_at(base[REG], ln, pid, anchor)
     n = errata_number(base[ERR], date)
     ot_lines, ot_items = [], []
-    if key == 'P2' and ans.get('widths') == 'words':
+    if key == 'P2' and ans.get('widths') in ('words', 'changed'):
         ent, dated = widths_erratum(X['W7'], date, n)
+        if ans.get('widths') == 'changed':
+            o7, n7 = X['W7B']
+            pieces['checks'].append(('the widths erratum`s What the lines say with the sentence of the author`s word on 7b in place of the '
+                                     'option`s, every other word as the option gives it', o7 not in ent and ent.count(n7) == 1))
         pieces['err'].append(('E-%s-%d' % (date, n), 'text [2]`s widths erratum', ent))
         pieces['dated'].append((FINDS, 493, dated))
         n += 1
@@ -848,8 +877,11 @@ def edition_info(key, ans, texts, mode, edition_file):
 
 def extras(key, ans, indir):
     X = {}
-    if key == 'P2' and ans.get('widths') == 'words':
+    if key == 'P2' and ans.get('widths') in ('words', 'changed'):
         X['W7'] = put7_widths()
+        if ans.get('widths') == 'changed':
+            X['W7B'] = word_7b()
+            X['W7'] = change_widths(X['W7'], *X['W7B'])
     if key == 'P10':
         t = find_e85(indir)
         if t is None:
@@ -1080,6 +1112,18 @@ def controls():
          lambda: len(Wd) == 8 and went.startswith('## E-2026-12-02-5 -- The Epstein Control Object v0.2 :242') and '**Status.** Corrected by the '
          'edition; the files stand unedited.' in went and dated.startswith('Dated line, 2026-12-02, b775') and dated.endswith('ERRATA E-2026-12-02-5.')
          and '"for widths from 34 to 60"' in went)
+
+    def c6b():
+        o7, n7 = word_7b()
+        Wc = change_widths(Wd, o7, n7)
+        went_c, dated_c = widths_erratum(Wc, '2026-12-02', 5)
+        rest = lambda W: [x for x in W if x[0] != 'What the lines say']  # noqa: E731
+        return (o7.endswith(' :493.') and n7.endswith(' "negative beyond its bound from width 34 to 60".') and o7 not in went_c
+                and went_c.count(n7) == 1 and rest(Wc) == rest(Wd) and went_c.replace(n7, o7) == went and dated_c == dated
+                and _exits(lambda: change_widths(Wc, o7, n7)) and _exits(lambda: word_7b('no word of that form\n')))
+    case('(6b) the author`s word on 7b read whole from the preseal bank: its sentence in place of the option`s in What the lines say alone, '
+         'every other field and the dated line as the option gives them; PLANTED: the change sent again where the sentence no longer '
+         'stands, and a bank without the word, each refused', c6b)
     txt = 'l1\nl2\nl3\n'
     new = insert_beneath(txt, 2, 'D')
     case('(7) a dated line inserted beneath line 2: the lines above and below kept in order, the file`s closing newline kept',
