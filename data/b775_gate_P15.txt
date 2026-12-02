@@ -1,0 +1,192 @@
+b775 -- (S)(3) THE GATE, LINES (a) TO (c), FOR TEXT P15 (phase1.5/simplicity/SIMPLICITY_OF_RIEMANN_ZEROS_v2_0_0.md) at 2026-12-02T18:43:26Z, by tools/b775_gate.py
+
+## (a) STANDARD
+  the title: Simplicity of Riemann Zeros
+  the head, for the read:
+    :1 # Simplicity of Riemann Zeros
+    :3 SIDE Door research laboratory
+    :5 v2.0.0, 2026-12-02
+    :7 *Simplicity of the zeros as a statement of its own: what it says about ζ′, what is compiled at a single zero on the critical line, what it gives in families, and where it stops.*
+    :9 ---
+    :11 **Summary.** The simplicity statement is that every nontrivial zero of ζ has multiplicity one. It is a different statement from the Riemann Hypothesis, and this paper keeps the two apart. On the critical line it has a pl
+    :13 At a single zero on the line the geometry is compiled, for ξ itself: the derivative is purely imaginary there, and a simple zero is a right-angle crossing of two level curves (§3). In a family of functions with the line'
+  the back matter`s headings: :101 Correspondence ; :134 Statements with no Lean statement ; :144 For readers of the edition of 2 October 2026 ; :156 Glossary ; :168 References
+  canon XXIV`s order: HOLDS ; present CORRESPONDENCE :101, ERRATA :144, GLOSSARY :156, REFERENCES :168 ; absent none
+  the back matter`s sections in other words than the canon`s, for the read: :144 For readers of the edition of 2 October 2026
+  appendices none (before the Correspondence) ; Placement none (in the back matter) ; the contribution statement LAST
+  tables in the seven fixed columns 1 ; tables naming a Declaration in another form 0 []
+  banned stems outside the references 0
+  headings with a numeral or a number word, for the read: 3
+    :21 Simplicity as one statement about ζ′
+    :41 At a single zero on the line
+    :144 For readers of the edition of 2 October 2026
+
+## (b) STATEMENTS
+  :107 M1 | claim: The simplicity statement is every nontrivial zero of ζ having order one | grade: DERIVES, by unfolding its definition | status: definition; a hypothesis by design, neither concluded nor negated by a compiled statement; its axioms are not in the print of the build at its tag
+    principal `SIDEExplicitFormula.Simplicity.simplicity_iff` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Simplicity.lean :34 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem simplicity_iff : simplicity ↔ ∀ ρ : ℂ, Zeta23.IsNontrivialZero ρ → Zeta23.zeroMult ρ = 1 :=
+  :108 D1 | claim: Spira's statement on the line at each height outside 6.28 to 6.30 | grade: DERIVES | status: proved on a range
+    principal `SIDEExplicitFormula.DerivativeWall.spira_off_stretch` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/DerivativeWall.lean :392 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem spira_off_stretch (t : ℝ) (ht : |t| ∉ Set.Icc (6.28 : ℝ) 6.30)
+      |     (hd : deriv riemannZeta (linePt t) = 0) : riemannZeta (linePt t) = 0 :=
+  :109 D2 | claim: Spira's statement on the line at every height | grade: INTERFACES on the named premise `DerivNonzeroNearThetaMin` | status: holds on the premise
+    principal `SIDEExplicitFormula.DerivativeWall.spira_on_line` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/DerivativeWall.lean :405 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem spira_on_line (hnum : DerivNonzeroNearThetaMin) : SpiraStatement :=
+  :110 D3 | claim: On the line, where ζ ≠ 0, Re(ζ′/ζ) = −θ′ | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.DerivativeWall.re_logDeriv_zeta_linePt` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/DerivativeWall.lean :143 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem re_logDeriv_zeta_linePt (t : ℝ) (h : riemannZeta (linePt t) ≠ 0) :
+      |     (deriv riemannZeta (linePt t) / riemannZeta (linePt t)).re = -thetaDeriv t :=
+  :111 D4 | claim: The named premise: ζ′ has no zero on the line at heights 6.28 to 6.30 | grade: definition | status: a hypothesis by design, for a certified enclosure
+    principal `SIDEExplicitFormula.DerivativeWall.DerivNonzeroNearThetaMin` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/DerivativeWall.lean :401 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | def DerivNonzeroNearThetaMin : Prop :=
+  :112 X1 | claim: ξ has both symmetries; ξ is real on the line | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Crossing.riemannXi_lineSymmetric` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Crossing.lean :186 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem riemannXi_lineSymmetric : LineSymmetric LiCriterion.riemannXi :=
+    principal `SIDEExplicitFormula.Crossing.riemannXi_im_eq_zero` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Crossing.lean :190 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem riemannXi_im_eq_zero (t : ℝ) : (LiCriterion.riemannXi (linePt t)).im = 0 :=
+  :113 X2 | claim: ξ′ has real part zero on the line | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Crossing.riemannXi_deriv_re_eq_zero` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Crossing.lean :194 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem riemannXi_deriv_re_eq_zero (t : ℝ) : (deriv LiCriterion.riemannXi (linePt t)).re = 0 :=
+  :114 X3 | claim: Where ξ′ ≠ 0 on the line the gradients are nonzero and perpendicular | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Crossing.riemannXi_crossing` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Crossing.lean :202 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem riemannXi_crossing {t : ℝ} (hs : deriv LiCriterion.riemannXi (linePt t) ≠ 0) :
+      |     gradRe (deriv LiCriterion.riemannXi (linePt t)) ≠ (0, 0) ∧
+      |     gradIm (deriv LiCriterion.riemannXi (linePt t)) ≠ (0, 0) ∧
+      |     (gradRe (deriv LiCriterion.riemannXi (linePt t))).1 * (gradIm (deriv LiCriterion.riemannXi (linePt t))).1 +
+      |       (gradRe (deriv LiCriterion.riemannXi (linePt t))).2 * (gradIm (deriv LiCriterion.riemannXi (linePt t))).2 = 0 :=
+  :115 X4 | claim: Where ξ′ = 0 on the line both gradients vanish | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Crossing.riemannXi_degenerate` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Crossing.lean :211 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem riemannXi_degenerate {t : ℝ} (hm : deriv LiCriterion.riemannXi (linePt t) = 0) :
+      |     gradRe (deriv LiCriterion.riemannXi (linePt t)) = (0, 0) ∧
+      |     gradIm (deriv LiCriterion.riemannXi (linePt t)) = (0, 0) :=
+  :116 X5 | claim: F² + F′² > 0 at every height exactly when no zero on the line is a zero of the derivative | grade: DERIVES, of a restatement of the definition | status: derived
+    principal `SIDEExplicitFormula.Crossing.riemannXi_routeE` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Crossing.lean :463 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem riemannXi_routeE :
+      |     (∀ t : ℝ, 0 < lineVal LiCriterion.riemannXi t ^ 2 + deriv (lineVal LiCriterion.riemannXi) t ^ 2) ↔
+      |       ∀ t : ℝ, LiCriterion.riemannXi (linePt t) = 0 → deriv LiCriterion.riemannXi (linePt t) ≠ 0 :=
+  :117 X6 | claim: At a simple zero on the line F changes sign | grade: DERIVES, of the implication | status: derived; the converse is false
+    principal `SIDEExplicitFormula.Crossing.riemannXi_routeD_of_simple` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Crossing.lean :469 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem riemannXi_routeD_of_simple {t₀ : ℝ} (hz : LiCriterion.riemannXi (linePt t₀) = 0)
+      |     (hs : deriv LiCriterion.riemannXi (linePt t₀) ≠ 0) :
+      |     ∀ δ > 0, ∃ ε : ℝ, 0 < ε ∧ ε < δ ∧
+      |       lineVal LiCriterion.riemannXi (t₀ - ε) * lineVal LiCriterion.riemannXi (t₀ + ε) < 0 :=
+  :118 E1 | claim: A number with real part zero is nonzero exactly when its imaginary part is | grade: DERIVES, of the arithmetic | status: derived
+    principal `SIDEDerivative.no_onLine_double_iff_transversal` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Kernel/DerivativeEngine.lean :81 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem no_onLine_double_iff_transversal {z : ℂ} (hRe : z.re = 0) : z ≠ 0 ↔ z.im ≠ 0 :=
+    principal `SIDEDerivative.onLine_doubleZero_iff_imDeriv_zero` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Kernel/DerivativeEngine.lean :68 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem onLine_doubleZero_iff_imDeriv_zero {z : ℂ} (hRe : z.re = 0) :
+      |     z = 0 ↔ z.im = 0 :=
+  :119 C1 | claim: The control's entire completed function has both symmetries, and Theorem 3 holds for it | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Crossing.xiQ_lineSymmetric` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Crossing.lean :323 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem xiQ_lineSymmetric : LineSymmetric xiQ :=
+    principal `SIDEExplicitFormula.Crossing.xiQ_crossing` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Crossing.lean :335 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem xiQ_crossing {t : ℝ} (hs : deriv xiQ (linePt t) ≠ 0) :
+      |     gradRe (deriv xiQ (linePt t)) ≠ (0, 0) ∧ gradIm (deriv xiQ (linePt t)) ≠ (0, 0) ∧
+      |     (gradRe (deriv xiQ (linePt t))).1 * (gradIm (deriv xiQ (linePt t))).1 +
+      |       (gradRe (deriv xiQ (linePt t))).2 * (gradIm (deriv xiQ (linePt t))).2 = 0 :=
+  :120 C2 | claim: The control has a zero off the line, in a stated box | grade: DERIVES | status: detected at the control
+    principal `SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero_located` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/OffZero/Located.lean :25 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_offline_zero_located :
+      |     ∃ ρ ∈ zqZeroConfig.carrier, x0 ≤ ρ.re ∧ ρ.re ≤ x1 ∧ y0 ≤ ρ.im ∧ ρ.im ≤ y1 :=
+  :121 S1 | claim: A zero off the line has a distinct mirror partner | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Crossing.LineSymmetric.off_line_pair` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/CrossingStability.lean :75 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem LineSymmetric.off_line_pair (h : LineSymmetric f) {s : ℂ} (hs : f s = 0) (hoff : s.re ≠ 1 / 2) :
+      |     reflectLine s ≠ s ∧ f (reflectLine s) = 0 :=
+  :122 S2 | claim: Near a simple zero on the line, each zero of each nearby member is on the line | grade: DERIVES, on its stated hypotheses on the family | status: derived; a statement about families
+    principal `SIDEExplicitFormula.Crossing.zeros_near_simple_zero_on_line` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/CrossingStability.lean :145 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zeros_near_simple_zero_on_line {G : ℝ × ℂ → ℂ}
+      |     (hsym : ∀ lam, LineSymmetric (fun s => G (lam, s))) {lam0 t : ℝ}
+      |     (hG : ContDiffAt ℝ 1 G (lam0, linePt t)) (hzero : G (lam0, linePt t) = 0)
+      |     (hinv : (fderiv ℝ G (lam0, linePt t) ∘L ContinuousLinearMap.inr ℝ ℝ ℂ).IsInvertible) :
+      |     ∀ᶠ v in 𝓝 (lam0, linePt t), G v = 0 → v.2.re = 1 / 2 :=
+  :123 S3 | claim: Each nearby member has such a zero | grade: DERIVES, on its stated hypotheses on the family | status: derived
+    principal `SIDEExplicitFormula.Crossing.simple_zero_stays_on_line_of_contDiff` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/CrossingStability.lean :166 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem simple_zero_stays_on_line_of_contDiff {G : ℝ × ℂ → ℂ}
+      |     (hsym : ∀ lam, LineSymmetric (fun s => G (lam, s))) {lam0 t : ℝ}
+      |     (hG : ContDiffAt ℝ 1 G (lam0, linePt t)) (hzero : G (lam0, linePt t) = 0)
+      |     (hinv : (fderiv ℝ G (lam0, linePt t) ∘L ContinuousLinearMap.inr ℝ ℝ ℂ).IsInvertible) :
+      |     ∀ᶠ lam in 𝓝 lam0, ∃ ρ : ℂ, G (lam, ρ) = 0 ∧ ρ.re = 1 / 2 :=
+  :124 S4 | claim: Stability, and the exit through a double zero with multiplicity | grade: INTERFACES on the named premise `HurwitzLocal` | status: holds on the premise
+    principal `SIDEExplicitFormula.Crossing.simple_zero_stays_on_line` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/CrossingStability.lean :106 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem simple_zero_stays_on_line {F : ℝ → ℂ → ℂ} (hF : ∀ lam, LineSymmetric (F lam)) (hH : HurwitzLocal F)
+      |     {lam0 t : ℝ} (h0 : F lam0 (linePt t) = 0) (hs : deriv (F lam0) (linePt t) ≠ 0) :
+      |     ∃ r > 0, ∃ δ > 0, ∀ lam, |lam - lam0| < δ →
+      |       ∃ ρ ∈ Metric.ball (linePt t) r, F lam ρ = 0 ∧ ρ.re = 1 / 2 :=
+  :125 W1 | claim: A member A + λB has a double zero at a point with B ≠ 0 exactly when the Wronskian vanishes there and λ = −A/B | grade: DERIVES, of real arithmetic at one point | status: derived
+    principal `SIDEExplicitFormula.DerivativeWall.pencil_double_zero_iff` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/DerivativeWall.lean :70 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem pencil_double_zero_iff (a a' b b' lam : ℝ) (hb : b ≠ 0) :
+      |     (a + lam * b = 0 ∧ a' + lam * b' = 0) ↔ (wronskianAt a a' b b' = 0 ∧ lam = -a / b) :=
+  :126 W2 | claim: A zero of A is simple exactly when the Wronskian does not vanish there | grade: DERIVES, of real arithmetic at one point | status: derived
+    principal `SIDEExplicitFormula.DerivativeWall.simple_zero_iff_wronskian_ne` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/DerivativeWall.lean :88 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem simple_zero_iff_wronskian_ne (a' b b' : ℝ) (hb : b ≠ 0) :
+      |     a' ≠ 0 ↔ wronskianAt 0 a' b b' ≠ 0 :=
+  :127 M2 | claim: Within the schema, Weil positivity does not imply simplicity | grade: DERIVES, of a statement about configurations of the schema | status: derived, by a configuration with a doubled point; its axioms are not in the print of the build at its tag
+    principal `SIDEExplicitFormula.Doubling.positivity_not_imp_simplicity` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Doubling.lean :73 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem positivity_not_imp_simplicity : ¬ PositivityImpliesSimplicity :=
+  :128 M6 | claim: Doubling a configuration doubles every multiplicity and leaves Weil positivity on classK unchanged | grade: DERIVES, of a statement about configurations of the schema | status: derived; its axioms are not in the print of the build at its tag
+    principal `SIDEExplicitFormula.Doubling.doubling_holds` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Doubling.lean :47 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem doubling_holds : DoublingCorollary :=
+  :129 M3 | claim: A configuration with its target held and Weil-positive can have a point that is not simple | grade: DERIVES, of a statement about configurations of the schema | status: derived; its axioms are not in the print of the build at its tag
+    principal `SIDEExplicitFormula.Simplicity.SaltCheck.allSimple_not_forced` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/SaltCheckSimplicity.lean :107 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem allSimple_not_forced :
+      |     ∃ C : WeilConfig, C.target ∧ h2_sign_cfg C ∧ ¬ allSimple C :=
+  :130 M4 | claim: A family delivering simplicity for every member but one need not deliver it at that one | grade: DERIVES, of a statement about a model of a family | status: derived in the model
+    principal `SIDELvConservation.RegisterPentagon.simplicityFamily_generic_not_universal` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/ZeroActingPairing.lean :401 ; the reach: FOUND 
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem simplicityFamily_generic_not_universal :
+      |     ∃ simpleAt : ℕ → Prop, SimplicityFamilySpec simpleAt ∧ ¬ (∀ n, simpleAt n) :=
+  :131 M5 | claim: A curve of dimension 1 against a condition of codimension at least 2 has negative expected dimension | grade: DERIVES, of integer arithmetic | status: derived; a count, not a statement about ξ
+    principal `SIDESimplicity.transversal_generic_empty` at SIDE-simplicity v0.1.1 (53df27fb), A TAG, ON MAIN ; SIDESimplicity/Codimension.lean :34 ; the reach: FOUND propext, Quot.sound
+      the record: the axiom print at b491ac5, relay data/b697_axioms_SIDE-simplicity_after.txt whole, tied to v0.1.1 (53df27fb) by b697: data/b697_cut.txt :5, :8-:9
+      | theorem transversal_generic_empty (curveDim obstrCodim : ℤ)
+      |     (hcurve : curveDim = 1) (hcodim : 2 ≤ obstrCodim) :
+      |     curveDim - obstrCodim < 0 :=
+  :132 P1 | claim: At least two thirds of the zeros, with multiplicity, are simple and on the line | grade: a named premise, citing its source kernel | status: carried from a source; compiled at that source, not in this kernel; its axioms are not in the print of the build at its tag
+    principal `SIDEExplicitFormula.Simplicity.SimpleProportion` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Simplicity.lean :40 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | structure SimpleProportion : Prop where
+
+## (c) SOURCES, for the read
+  :170 NOT READ AT CONTENT, BY THE BIBLIOGRAPHY | A. Connes, C. Consani and H. Moscovici, *Zeta spectral triples*, arXiv:2511.22755 (2025).
+      BIBLIOGRAPHY.md: | ### **`crmath.780` (2025)** | ### **J.-P. Ramis, F. Richard-Jung, J. Thomann, *New eigenfunctions for the negative part of the Connes–Moscovici prolate spectrum*, Comptes Rendus Mathématique **363** (2025), 1065–1081; online 29 September 2025; DOI [10.5802/crmath.780](https://doi.org/10.5802/crmat
+  :171 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY | S. M. Gonek, *Mean values of the Riemann zeta-function and its derivatives*, Inventiones Mathematicae 75 (1984); the formula used is his equation (6), p. 124.
+  :172 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY | B. Mazur and A. Wiles, *Class fields of abelian extensions of ℚ*, Inventiones Mathematicae 76 (1984), 179–330.
+  :173 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY | A. Speiser, *Geometrisches zur Riemannschen Zetafunktion*, Mathematische Annalen 110 (1934), 514–521.
+  :174 NOT READ | R. Garunkštis, *Zeros of the extended Selberg class zeta-functions and of their derivatives*, Turkish Journal of Mathematics 43 (2019), 2921–2930; arXiv:1904.03123.
+      :138 cited as Garunkštis (2019) states it, with his reference to Corollary 3 of Spira's paper, which is itself not read |
+  :175 CITED THROUGH A PAPER READ | R. Spira, *On the Riemann zeta function*, Journal of the London Mathematical Society 44 (1969), 325–328; cited through Garunkštis's paper.
+      :175 cited through Garunkštis's paper.
+  :176 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY | H. M. Stark, *On the zeros of Epstein's zeta function*, Mathematika 14 (1967), 47–55.
+  :177 TITLES IN ITALICS, NO AUTHOR NAMED | *A Place to Stand*; *Weil Positivity Is Equivalent to the Riemann Hypothesis*; *The Epstein Control Object*; *Spectral Inertness*; *The Level Curves of the Real Part of ξ*: the programme's papers, cited by title.
+
+## (d) THE FRAME: owed, one paragraph banked with the entry and not printed in the paper
+## (e) MUTUAL LIGHT: owed, the sweep of tools/b775_sweep.py read by the navigator
+## (f) THE AUTHOR`S WORD: owed, after (a) to (e) are printed
+
+### ### **THE GATE FOR TEXT P15: (a) HOLDS BY THE SCAN -- ORDER HOLDS, ABSENT NONE, IN OTHER WORDS 1, SEVEN COLUMNS 1, OTHER FORMS 0, STEMS 0, CONTRIBUTION LAST ; (b) HOLDS -- ROWS 26, REFUSED 0, NOT ON MAIN 0, A COMMIT WITH NO TAG 0 ; (c) FOR THE READ -- CITED THROUGH A PAPER READ 1, NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY 4, NOT READ 1, NOT READ AT CONTENT, BY THE BIBLIOGRAPHY 1, TITLES IN ITALICS, NO AUTHOR NAMED 1 ; (d) TO (f) OWED.**

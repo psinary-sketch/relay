@@ -1,0 +1,140 @@
+b775 -- (S)(3) THE GATE, LINES (a) TO (c), FOR TEXT P18 (phase1.5/method/INVARIANCE_BARRIERS_v2_0.md) at 2026-12-02T18:43:33Z, by tools/b775_gate.py
+
+## (a) STANDARD
+  the title: Invariance Barriers in Analytic Number Theory
+  the head, for the read:
+    :1 # Invariance Barriers in Analytic Number Theory
+  the back matter`s headings: :133 Correspondence ; :155 Statements with no Lean statement ; :175 For readers of the edition v1.4 ; :187 Glossary ; :201 References
+  canon XXIV`s order: HOLDS ; present CORRESPONDENCE :133, ERRATA :175, GLOSSARY :187, REFERENCES :201 ; absent none
+  the back matter`s sections in other words than the canon`s, for the read: :175 For readers of the edition v1.4
+  appendices none (before the Correspondence) ; Placement none (in the back matter) ; the contribution statement LAST
+  tables in the seven fixed columns 1 ; tables naming a Declaration in another form 0 []
+  banned stems outside the references 0
+  headings with a numeral or a number word, for the read: 4
+    :3 Six Tools on Which ξ and an Epstein Zeta Function Agree
+    :36 The six properties at the two functions
+    :63 Where the two functions part
+    :175 For readers of the edition v1.4
+
+## (b) STATEMENTS
+  :139 B1 | claim: Agreement with a difference on P shows that P is not determined by the relation | grade: DERIVES | status: derived, for any type, relation and property; not usable at ζ and Z without the Hypothesis (§6)
+    principal `InvarianceBarrier.invariance_barrier` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Kernel/Cascade/InvarianceBarrier.lean :39 ; the reach: FOUND 
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem invariance_barrier
+      |     {agree : α → α → Prop} {P : α → Prop} {x y : α}
+      |     (h_agree : agree x y) (h_diverge : ¬ (P x ↔ P y)) :
+      |     ¬ DeterminedBy agree P :=
+  :140 B2 | claim: One agreeing object without P shows that the relation does not derive P | grade: DERIVES | status: derived, for any type, relation and property; its instance at ζ and Z is the written argument of §2
+    principal `InvarianceBarrier.derivability_barrier` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Kernel/Cascade/InvarianceBarrier.lean :60 ; the reach: FOUND 
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem derivability_barrier
+      |     {agree : α → α → Prop} {P : α → Prop} {x y : α}
+      |     (h_agree : agree x y) (h_fail : ¬ P y) :
+      |     ¬ Derives agree P x :=
+    principal `InvarianceBarrier.Derives` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Kernel/Cascade/InvarianceBarrier.lean :50 ; the reach: FOUND 
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | def Derives (agree : α → α → Prop) (P : α → Prop) (x : α) : Prop :=
+  :141 B3 | claim: For any relation holding between a two-point control on the line and the zeros of Z, no rule respecting it decides whether every member is on the line | grade: DERIVES, with the relation as a hypothesis | status: derived
+    principal `SIDEExplicitFormula.CeilingWitness.ceiling_of_related` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/CeilingWitness.lean :46 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem ceiling_of_related (r : WideConfig → WideConfig → Prop) (h : r pcConfig zqZeroConfig) :
+      |     ¬ ∃ D : WideConfig → Prop, (∀ x y, r x y → (D x ↔ D y)) ∧ ∀ Z, D Z ↔ AllOnLine Z :=
+    principal `SIDEExplicitFormula.CeilingWitness.allOnLine_separates` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/CeilingWitness.lean :41 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem allOnLine_separates : AllOnLine pcConfig ∧ ¬ AllOnLine zqZeroConfig :=
+  :142 A1 | claim: Z: the series converges on Re s > 1, continues holomorphically away from 1, satisfies the functional equation with (2π/√23)^(−s) Γ(s), and is real on the real axis | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Schema.ZQ.zq_continuation` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/Continuation.lean :221 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_continuation : ZQContinuation zqFn where
+    principal `SIDEExplicitFormula.Schema.ZQContinuation` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/EpsteinZQ.lean :80 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | structure ZQContinuation (zq : ℂ → ℂ) : Prop where
+  :143 A2 | claim: Z: the zeros with their orders lie in −1/2 < Re s < 3/2, are closed under ρ ↦ 1 − ρ̄ and are finite in each window | grade: DERIVES | status: derived
+    NOTE: zqZeroConfig declared at SIDEExplicitFormula/Schema/ZQ/Zeros.lean :319, a line the row does not state
+    principal `SIDEExplicitFormula.Schema.ZQ.zq_zeros` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/Zeros.lean :329 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_zeros : ZQZeros zqFn zqZeroConfig where
+    principal `SIDEExplicitFormula.Schema.ZQ.zqZeroConfig` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/Zeros.lean :319 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | def zqZeroConfig : WideConfig where
+  :144 A3 | claim: Z: at most A log(\|t\| + 3) zeros with ordinate in (t, t + 1] | grade: DERIVES | status: derived; A exists and no value is claimed
+    principal `SIDEExplicitFormula.Schema.ZQ.zq_count_holds` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/Count.lean :338 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_count_holds : ∃ A₀ : ℝ, Wide.HCount zqZeroConfig A₀ :=
+  :145 A4 | claim: ζ: the same count | grade: DERIVES | status: derived; its axioms are not in the print of the build at its tag
+    principal `Zeta23.RvM.zetaZeroConfig_local_count` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; Zeta23/RvM/LocalCount.lean :310 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zetaZeroConfig_local_count : ∃ A₀ : ℝ, 1 ≤ A₀ ∧ ∀ t : ℝ,
+      |     (zetaZeroConfig.N t (t + 1) : ℝ) ≤ A₀ * Real.log (|t| + 3) :=
+  :146 A5 | claim: ξ is entire of order at most 1 | grade: DERIVES | status: derived; the work of N. Bulka, vendored unaltered under its licence; its axioms are not in the print of the build at its tag
+    principal `LiCriterion.xi_order_le_one` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; Vendored/Bulka/Lc/LiCriterion/XiOrderBridge.lean :74 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem xi_order_le_one : Hadamard.order riemannXi ≤ 1 :=
+    principal `LiCriterion.XiGrowth.riemannXi_order_le_one` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; Vendored/Bulka/Lc/LiCriterion/XiGrowth.lean :617 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem riemannXi_order_le_one : Hadamard.order riemannXi ≤ 1 :=
+  :147 D1 | claim: Z has a zero in its configuration with real part different from 1/2 | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/OffZero/SP4.lean :32 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_offline_zero : ∃ ρ ∈ zqZeroConfig.carrier, ρ.re ≠ 1 / 2 :=
+  :148 D2 | claim: Some Li coefficient of Z is negative | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Schema.ZQ.OffZero.zq_li_nonneg_fails` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/OffZero/SP4.lean :36 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_li_nonneg_fails : ¬ (∀ n : ℕ, 0 ≤ Wide.liCoeff zqZeroConfig n) :=
+  :149 D3 | claim: The arithmetic side of Weil's formula at Z is negative at some test function | grade: DERIVES | status: derived; the criterion detects at the control
+    principal `SIDEExplicitFormula.Schema.ZQ.zq_arith_side_re_neg` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/Wide/HalfScaleControl.lean :26 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_arith_side_re_neg :
+      |     ∃ k : ℝ → ℂ, B321.classK k ∧
+      |       (B321.poleTerm k - primeTermQ (fun n => cQ n) k + archTermQ k).re < 0 :=
+  :150 D4 | claim: r(n)/2 is not multiplicative | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Schema.ZQ.zq_coeff_not_multiplicative` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/Mechanism/NoEuler.lean :99 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_coeff_not_multiplicative :
+      |     ¬ ArithmeticFunction.IsMultiplicative (⟨fun n => (rQ n : ℝ) / 2, by simp [rQ_zero]⟩ : ArithmeticFunction ℝ) :=
+  :151 D5 | claim: The coefficients of ζ are multiplicative | grade: DERIVES | status: derived; Mathlib's statement
+    principal `SIDEExplicitFormula.Schema.ZQ.zeta_isMultiplicative_control` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/Mechanism/NoEuler.lean :112 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zeta_isMultiplicative_control : ArithmeticFunction.IsMultiplicative ArithmeticFunction.zeta :=
+  :152 D6 | claim: The coefficient of −Z′/Z at 6 is 2 log 6 | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Schema.ZQ.cQ_six` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/Mechanism/CoeffSign.lean :247 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem cQ_six : cQ 6 = 2 * Real.log 6 :=
+  :153 E1 | claim: Z has an explicit formula for every even, twice differentiable, compactly supported test function | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Schema.ZQ.EF.zq_explicitFormula` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/EF/Main.lean :25 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_explicitFormula : ZQExplicitFormula zqZeroConfig (fun n => cQ n) :=
+
+## (c) SOURCES, for the read
+  :203 NOT READ | T. Baker, J. Gill and R. Solovay, *Relativizations of the P =? NP question*, SIAM J. Comput. 4 (1975), 431–442. Named for the pattern; not read.
+      :203 not read.
+      :129 The form of argument, in which two objects agree on everything a class of methods can use, is that of the oracle results of Baker, Gill and Solovay in complexity theory, which is named here for the pattern and was not read for this edition.
+  :204 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY | E. Bombieri and D. A. Hejhal, *Sur les zéros des fonctions zêta d'Epstein*, C. R. Acad. Sci. Paris Sér. I Math. 304 (1987), 213–217.
+  :205 A LINE SAYS WHERE IT WAS READ | T. M. Apostol, *Introduction to Analytic Number Theory*, Springer, 1976.
+      :169 that multiplicative coefficients give a product is Apostol's Theorem 11.7 (§11.5, page 231), from his Theorem 11.6 (page 230), read at the text;
+  :206 STANDARD AT TEXT, BY THE BIBLIOGRAPHY | H. Davenport and H. Heilbronn, *On the zeros of certain Dirichlet series*, J. London Math. Soc. 11 (1936), 181–185 and 307–312.
+      BIBLIOGRAPHY.md: | `Ostrowski1916` · `Tate1950` · `Størmer1897` · `ArtinWhaples1945` · `Cartan1951` · `DavenportHeilbronn1936` · `Voronin1976` | the classical component theorems | ### **`STANDARD-AT-TEXT`**, all named in `A_Place_to_Stand` |
+  :207 A LINE SAYS WHERE IT WAS READ | H. G. Diamond, H. L. Montgomery and U. M. A. Vorhauer, *Beurling primes with large oscillation*, Math. Ann. 334 (2006), 1–36.
+      :168 Diamond, Montgomery and Vorhauer, Theorem 1, read at its text: for 1/2 < θ < 1 and a > (4/e)(1 − θ) there is a system of Beurling primes whose zeta function is analytic for σ ≥ θ apart from a simple pole at 1, with infinitely many zeros on the curve and none t
+  :208 NOT READ AT CONTENT, BY THE BIBLIOGRAPHY | P. Epstein, *Zur Theorie allgemeiner Zetafunctionen*, Math. Ann. 56 (1903), 615–644.
+      BIBLIOGRAPHY.md: | `Epstein1903` | P. Epstein (1903) | `TITLE-UNVERIFIED` — named in the Epstein document’s §2 for the continuation and the functional equation, not read; no bank of the record gives its title |
+  :209 A LINE SAYS WHERE IT WAS READ | S. Lang, *Algebraic Number Theory*, 2nd ed., Graduate Texts in Mathematics 110, Springer, 1994.
+      :163 Lang, *Algebraic Number Theory*, Chapter VIII, §2 (page 160) and §3 (pages 162–163), read at its text |
+  :210 READ AT CONTENT, BY THE BIBLIOGRAPHY | Y. Lee, *On the Zeros of Epstein Zeta Functions*, arXiv:1204.6297v1 (2012).
+      BIBLIOGRAPHY.md: | `1204.6297` | Y. Lee, *On the Zeros of Epstein Zeta Functions*, arXiv:1204.6297v1 [math.NT] (2012) | `READ-AT-CONTENT` — read in full at b751 (relay `data/b751_literature.txt`, S1, its sha256 there); the Epstein document’s §5 states the classical theorems in its statements |
+  :211 A LINE SAYS WHERE IT WAS READ | J.-M. Couveignes and B. Edixhoven (eds.), *Computational Aspects of Modular Forms and Galois Representations*, arXiv:math/0605244v3.
+      :166 Mordell 1917, as stated in Couveignes and Edixhoven (eds.), *Computational Aspects of Modular Forms and Galois Representations*, Chapter 1, §1.5, displays (1.5.4) and (1.5.5), read at its text in the arXiv edition: the product over primes of (1 − τ(p)p^(−s) + 
+  :212 A LINE SAYS WHERE IT WAS READ | L. J. Mordell, *On Mr. Ramanujan's empirical expansions of modular functions*, Proc. Cambridge Philos. Soc. 19 (1917). Cited through the preceding.
+      :212 Cited through the preceding.
+      :166 Mordell 1917, as stated in Couveignes and Edixhoven (eds.), *Computational Aspects of Modular Forms and Galois Representations*, Chapter 1, §1.5, displays (1.5.4) and (1.5.5), read at its text in the arXiv edition: the product over primes of (1 − τ(p)p^(−s) + 
+  :213 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY | H. S. A. Potter and E. C. Titchmarsh, *The zeros of Epstein's zeta-functions*, Proc. London Math. Soc. (2) 39 (1935), 372–384.
+  :214 STANDARD AT TEXT, BY THE BIBLIOGRAPHY | S. M. Voronin, *The zeros of zeta-functions of quadratic forms* (Russian), Trudy Mat. Inst. Steklov. 142 (1976), 135–147.
+      BIBLIOGRAPHY.md: | `Ostrowski1916` · `Tate1950` · `Størmer1897` · `ArtinWhaples1945` · `Cartan1951` · `DavenportHeilbronn1936` · `Voronin1976` | the classical component theorems | ### **`STANDARD-AT-TEXT`**, all named in `A_Place_to_Stand` |
+  :215 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY | N. Bulka, *li-criterion-rh-equivalence-lean* (Apache 2.0), a Lean library, vendored in SIDE-explicit-formula; for the order of ξ.
+  :216 TITLES IN ITALICS, NO AUTHOR NAMED | *A Place to Stand*; *The Epstein Control Object*; *Index Arity at the Critical Line*; *The Unconditional Surround of ξ*; *The Residue of the Riemann Hypothesis*.
+
+## (d) THE FRAME: owed, one paragraph banked with the entry and not printed in the paper
+## (e) MUTUAL LIGHT: owed, the sweep of tools/b775_sweep.py read by the navigator
+## (f) THE AUTHOR`S WORD: owed, after (a) to (e) are printed
+
+### ### **THE GATE FOR TEXT P18: (a) HOLDS BY THE SCAN -- ORDER HOLDS, ABSENT NONE, IN OTHER WORDS 1, SEVEN COLUMNS 1, OTHER FORMS 0, STEMS 0, CONTRIBUTION LAST ; (b) HOLDS -- ROWS 15, REFUSED 0, NOT ON MAIN 0, A COMMIT WITH NO TAG 0 ; (c) FOR THE READ -- A LINE SAYS WHERE IT WAS READ 5, NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY 3, NOT READ 1, NOT READ AT CONTENT, BY THE BIBLIOGRAPHY 1, READ AT CONTENT, BY THE BIBLIOGRAPHY 1, STANDARD AT TEXT, BY THE BIBLIOGRAPHY 2, TITLES IN ITALICS, NO AUTHOR NAMED 1 ; (d) TO (f) OWED.**

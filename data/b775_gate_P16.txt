@@ -1,0 +1,104 @@
+b775 -- (S)(3) THE GATE, LINES (a) TO (c), FOR TEXT P16 (phase1.5/rcurve/R_CURVE_CRITERION_v1_0_0.md) at 2026-12-02T18:43:28Z, by tools/b775_gate.py
+
+## (a) STANDARD
+  the title: The Level Curves of the Real Part of ξ: the Geometric Path to the Line, One Zero on Each Arc, and Where the Hadamard Sum Stops
+  the head, for the read:
+    :1 # The Level Curves of the Real Part of ξ: the Geometric Path to the Line, One Zero on Each Arc, and Where the Hadamard Sum Stops
+    :3 SIDE Door research laboratory
+    :5 v1.0.0, 2026-12-02
+    :7 *What the level curves of Re ξ say about the zeros with no premise, what they say under the Riemann Hypothesis, and the exact place at which this path to the critical line stops.*
+    :9 ---
+    :11 **Summary.** Write ξ(s) = ½ s(s − 1) π^(−s/2) Γ(s/2) ζ(s). The set where Re ξ vanishes is a family of curves in the plane. Three facts about them hold with no premise. Along any smooth arc of such a curve, Im ξ is strict
+    :13 The path stops at a place that can be named. The logarithmic derivative ξ′/ξ is the sum over the zeros of 1/(s − ρ) and contains nothing else; its real part is positive throughout σ > 1/2 exactly when every zero is on th
+  the back matter`s headings: :116 Correspondence ; :134 Statements with no Lean statement ; :145 For readers of the edition of 1 October 2026 ; :159 Glossary ; :171 References
+  canon XXIV`s order: HOLDS ; present CORRESPONDENCE :116, ERRATA :145, GLOSSARY :159, REFERENCES :171 ; absent none
+  the back matter`s sections in other words than the canon`s, for the read: :145 For readers of the edition of 1 October 2026
+  appendices none (before the Correspondence) ; Placement none (in the back matter) ; the contribution statement LAST
+  tables in the seven fixed columns 1 ; tables naming a Declaration in another form 0 []
+  banned stems outside the references 0
+  headings with a numeral or a number word, for the read: 4
+    :1 The Level Curves of the Real Part of ξ: the Geometric Path to the Line, One Zero on Each Arc, and Where the Hadamard Sum Stops
+    :25 One zero on each smooth arc
+    :50 Two formulas along an arc
+    :145 For readers of the edition of 1 October 2026
+
+## (b) STATEMENTS
+  :122 X1 | claim: ξ is real on the critical line | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Crossing.riemannXi_im_eq_zero` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Crossing.lean :190 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem riemannXi_im_eq_zero (t : ℝ) : (LiCriterion.riemannXi (linePt t)).im = 0 :=
+  :123 X2 | claim: ξ′ has real part zero at every point of the line | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Crossing.riemannXi_deriv_re_eq_zero` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Crossing.lean :194 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem riemannXi_deriv_re_eq_zero (t : ℝ) : (deriv LiCriterion.riemannXi (linePt t)).re = 0 :=
+  :124 X3 | claim: Where ξ′ ≠ 0 on the line, the two gradients are nonzero and perpendicular | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Crossing.riemannXi_crossing` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Crossing.lean :202 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem riemannXi_crossing {t : ℝ} (hs : deriv LiCriterion.riemannXi (linePt t) ≠ 0) :
+      |     gradRe (deriv LiCriterion.riemannXi (linePt t)) ≠ (0, 0) ∧
+      |     gradIm (deriv LiCriterion.riemannXi (linePt t)) ≠ (0, 0) ∧
+      |     (gradRe (deriv LiCriterion.riemannXi (linePt t))).1 * (gradIm (deriv LiCriterion.riemannXi (linePt t))).1 +
+      |       (gradRe (deriv LiCriterion.riemannXi (linePt t))).2 * (gradIm (deriv LiCriterion.riemannXi (linePt t))).2 = 0 :=
+  :125 X4 | claim: Where ξ′ = 0 on the line, both gradients vanish | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Crossing.riemannXi_degenerate` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Crossing.lean :211 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem riemannXi_degenerate {t : ℝ} (hm : deriv LiCriterion.riemannXi (linePt t) = 0) :
+      |     gradRe (deriv LiCriterion.riemannXi (linePt t)) = (0, 0) ∧
+      |     gradIm (deriv LiCriterion.riemannXi (linePt t)) = (0, 0) :=
+  :126 R1 | claim: α²/β + β = (α² + β²)/β for β ≠ 0 | grade: DERIVES, of the algebraic step | status: derived; an identity of real numbers
+    principal `SIDERCurve.monotonicity_formula` at SIDE-rcurve v0.1.1 (54c90407), A TAG, ON MAIN ; SIDERCurve/Criterion.lean :32 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the axiom print at e3df866, relay data/b691_axioms_SIDE-rcurve_after.txt whole, tied to v0.1.1 (54c90407) by b691: data/b691_registration_2026-10-19.txt :39, data/b691_closing.txt :215
+      | theorem monotonicity_formula (α β : ℝ) (hβ : β ≠ 0) :
+      |     α ^ 2 / β + β = (α ^ 2 + β ^ 2) / β :=
+  :127 R2 | claim: The real part of (α + iβ)/(iV) is β/V | grade: DERIVES, of the algebraic step | status: derived; an identity of complex numbers
+    principal `SIDERCurve.beta_V_re` at SIDE-rcurve v0.1.1 (54c90407), A TAG, ON MAIN ; SIDERCurve/Criterion.lean :37 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the axiom print at e3df866, relay data/b691_axioms_SIDE-rcurve_after.txt whole, tied to v0.1.1 (54c90407) by b691: data/b691_registration_2026-10-19.txt :39, data/b691_closing.txt :215
+      | theorem beta_V_re (α β V : ℝ) (hV : V ≠ 0) :
+      |     ((↑α + ↑β * Complex.I) / (↑V * Complex.I)).re = β / V :=
+  :128 H1 | claim: No rule respecting what the Hadamard product shows decides whether every zero is on the line | grade: DERIVES, of a statement about a model of two configurations | status: derived in the model; that the model is the Hadamard class's is on the page
+    principal `Voice7Witness.hadamard_does_not_enforce_online` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Kernel/Voice7Witness.lean :136 ; the reach: FOUND 
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem hadamard_does_not_enforce_online :
+      |     ¬ ∃ D : Config → Prop, RespectsI hadIndist D ∧ ∀ z, D z ↔ allOnLine z :=
+  :129 C1 | claim: The control's entire completed function has both symmetries, and Theorems 2 and 3 hold for it | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Crossing.xiQ_lineSymmetric` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Crossing.lean :323 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem xiQ_lineSymmetric : LineSymmetric xiQ :=
+    principal `SIDEExplicitFormula.Crossing.xiQ_crossing` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Crossing.lean :335 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem xiQ_crossing {t : ℝ} (hs : deriv xiQ (linePt t) ≠ 0) :
+      |     gradRe (deriv xiQ (linePt t)) ≠ (0, 0) ∧ gradIm (deriv xiQ (linePt t)) ≠ (0, 0) ∧
+      |     (gradRe (deriv xiQ (linePt t))).1 * (gradIm (deriv xiQ (linePt t))).1 +
+      |       (gradRe (deriv xiQ (linePt t))).2 * (gradIm (deriv xiQ (linePt t))).2 = 0 :=
+  :130 C2 | claim: The control has a zero off the line, in a stated box | grade: DERIVES | status: detected at the control
+    principal `SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero_located` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/OffZero/Located.lean :25 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_offline_zero_located :
+      |     ∃ ρ ∈ zqZeroConfig.carrier, x0 ≤ ρ.re ∧ ρ.re ≤ x1 ∧ y0 ≤ ρ.im ∧ ρ.im ≤ y1 :=
+  :131 S1 | claim: A zero off the line of a function with both symmetries has a mirror partner distinct from it | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Crossing.LineSymmetric.off_line_pair` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/CrossingStability.lean :75 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem LineSymmetric.off_line_pair (h : LineSymmetric f) {s : ℂ} (hs : f s = 0) (hoff : s.re ≠ 1 / 2) :
+      |     reflectLine s ≠ s ∧ f (reflectLine s) = 0 :=
+  :132 S2 | claim: In a family with both symmetries, each zero near a simple zero on the line is on the line | grade: DERIVES, on its stated hypotheses: the family continuously differentiable near the point, and the derivative in s invertible there | status: derived; a statement about families, none about ζ
+    principal `SIDEExplicitFormula.Crossing.zeros_near_simple_zero_on_line` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/CrossingStability.lean :145 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zeros_near_simple_zero_on_line {G : ℝ × ℂ → ℂ}
+      |     (hsym : ∀ lam, LineSymmetric (fun s => G (lam, s))) {lam0 t : ℝ}
+      |     (hG : ContDiffAt ℝ 1 G (lam0, linePt t)) (hzero : G (lam0, linePt t) = 0)
+      |     (hinv : (fderiv ℝ G (lam0, linePt t) ∘L ContinuousLinearMap.inr ℝ ℝ ℂ).IsInvertible) :
+      |     ∀ᶠ v in 𝓝 (lam0, linePt t), G v = 0 → v.2.re = 1 / 2 :=
+
+## (c) SOURCES, for the read
+  :173 CITED THROUGH A PAPER READ | A. Hinkkanen, *On functions of bounded type*, Complex Variables Theory Appl. 34 (1997); cited through Lagarias's paper and not read.
+      :173 cited through Lagarias's paper and not read.
+  :174 A LINE SAYS WHERE IT WAS READ | J. C. Lagarias, *On a positivity property of the Riemann ξ-function*, Acta Arithmetica 89 (1999), 217–234.
+      :140 known and cited (Lagarias 1999, Theorem 1.1, read at the revision of 5 October 1998 of his paper);
+  :175 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY | A. Speiser, *Geometrisches zur Riemannschen Zetafunktion*, Mathematische Annalen 110 (1934), 514–521.
+  :176 TITLES IN ITALICS, NO AUTHOR NAMED | *A Place to Stand*; *Weil Positivity Is Equivalent to the Riemann Hypothesis*; *The Epstein Control Object*; *Simplicity of Riemann Zeros*; *The Unconditional Surround of ξ*: the programme's papers, cited by title.
+
+## (d) THE FRAME: owed, one paragraph banked with the entry and not printed in the paper
+## (e) MUTUAL LIGHT: owed, the sweep of tools/b775_sweep.py read by the navigator
+## (f) THE AUTHOR`S WORD: owed, after (a) to (e) are printed
+
+### ### **THE GATE FOR TEXT P16: (a) HOLDS BY THE SCAN -- ORDER HOLDS, ABSENT NONE, IN OTHER WORDS 1, SEVEN COLUMNS 1, OTHER FORMS 0, STEMS 0, CONTRIBUTION LAST ; (b) HOLDS -- ROWS 11, REFUSED 0, NOT ON MAIN 0, A COMMIT WITH NO TAG 0 ; (c) FOR THE READ -- A LINE SAYS WHERE IT WAS READ 1, CITED THROUGH A PAPER READ 1, NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY 1, TITLES IN ITALICS, NO AUTHOR NAMED 1 ; (d) TO (f) OWED.**

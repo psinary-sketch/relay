@@ -1,0 +1,125 @@
+b775 -- (S)(3) THE GATE, LINES (a) TO (c), FOR TEXT P8 (day1/Silence_of_Foundations_v3_0.md) at 2026-12-02T18:43:01Z, by tools/b775_gate.py
+
+## (a) STANDARD
+  the title: The Silence of Foundations
+  the head, for the read:
+    :1 # The Silence of Foundations
+    :3 SIDE Door research laboratory
+    :5 v3.0, 2026-12-02
+    :7 ---
+    :9 **Framing.** Conservation of Spectra (proved from Tate's thesis within ZFC) establishes that the product formula ∏_v |x|_v = 1 is spectrally inert: it builds the integration domain for ξ(s) but contributes no information
+    :11 **Notation.** κ(P, I) for the transmission coefficient of parameter P across interface I; κ = 0 denotes a P-dark interface.
+    :13 ---
+    :15 We identify an inverse relationship between structural essentiality and behavioral informativeness in coupled systems: the more essential a component is to a system's existence, the less it constrains the system's behavi
+    :18 *"Wer von uns wuerde nicht gern den Schleier lueften,
+    :19 unter dem die Zukunft verborgen liegt"*
+    :20 — David Hilbert, Paris (1900)
+  the back matter`s headings: :156 Correspondence ; :177 Statements with no Lean statement ; :186 For readers of the deposited edition ; :200 Symbols ; :214 References
+  canon XXIV`s order: HOLDS ; present CORRESPONDENCE :156, ERRATA :186, GLOSSARY :200, REFERENCES :214 ; absent none
+  the back matter`s sections in other words than the canon`s, for the read: :200 Symbols
+  appendices none (before the Correspondence) ; Placement none (in the back matter) ; the contribution statement LAST
+  tables in the seven fixed columns 1 ; tables naming a Declaration in another form 0 []
+  banned stems outside the references 0
+  headings with a numeral or a number word, for the read: 0
+
+## (b) STATEMENTS
+  :162 S1 | claim: An interface that acts identically on every configuration lets no measurement that factors through it tell two configurations apart | grade: DERIVES | status: derived
+    principal `SilenceTheorem.silence_universal` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Kernel/SilenceTheorem.lean :74 ; the reach: FOUND 
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem silence_universal
+      |     {C : ConfigurationSpace} {R : Type}
+      |     (I : Interface C R)
+      |     (h_univ : I.is_universal) :
+      |     I.kappa_zero :=
+  :163 S2 | claim: An interface through which some measurement tells two configurations apart is not universal | grade: DERIVES | status: derived; its axioms are not in the print of the build at its tag
+    principal `SilenceTheorem.not_universal_of_kappa_positive` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Kernel/SilenceTheorem.lean :88 ; the reach: UNREACHED 
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem not_universal_of_kappa_positive
+      |     {C : ConfigurationSpace} {R : Type}
+      |     (I : Interface C R)
+      |     (h_transmits : ∃ V : Type, ∃ M : C.α → V, factors_through M I ∧
+      |       ∃ c₁ c₂ : C.α, M c₁ ≠ M c₂) :
+      |     ¬ I.is_universal :=
+  :164 S3 | claim: The interface that passes its configuration through unchanged is not universal: the nearest case where the theorem does not apply | grade: DERIVES | status: derived; its axioms are not in the print of the build at its tag
+    principal `SilenceTheorem.Instances.distinguishing_not_universal` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Kernel/SilenceTheorem.lean :152 ; the reach: UNREACHED 
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem distinguishing_not_universal :
+      |     ¬ distinguishing_interface.is_universal :=
+  :165 S4 | claim: The product formula and the distributive law are silent interfaces of ξ(s) | grade: SHELL: both are stated on a configuration space of one point | status: not compiled at ξ(s); for the product formula the claim is classical (Tate 1950; *Spectral Inertness of the Product Formula*), and the distributive law does not involve s; its axioms are not in the print of the build at its tag
+    principal `SilenceTheorem.Instances.product_formula_kappa_zero` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Kernel/SilenceTheorem.lean :120 ; the reach: UNREACHED 
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem product_formula_kappa_zero :
+      |     product_formula_interface.kappa_zero :=
+    principal `SilenceTheorem.Instances.distributive_kappa_zero` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Kernel/SilenceTheorem.lean :134 ; the reach: UNREACHED 
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem distributive_kappa_zero :
+      |     distributive_interface.kappa_zero :=
+  :166 S5 | claim: For a nonzero rational number q, \|q\|·∏ \|q\|_p = 1 over the primes dividing its numerator or its denominator | grade: DERIVES | status: derived
+    principal `ProductFormula.product_formula_rat` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Kernel/ProductFormula_Clean.lean :132 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem product_formula_rat (q : Rat) (hq : q ≠ 0) :
+      |     |q| * (q.num.natAbs.factorization.support ∪ q.den.factorization.support).prod
+      |             (fun p => padicNorm p q) = 1 :=
+  :167 S6 | claim: For a prime p, a nonzero rational q and an integer s, (p^(v_p(q))·\|q\|_p)^s = 1 | grade: DERIVES | status: derived
+    principal `ProductFormula.s_darkness_from_product` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Kernel/ProductFormula_Rat.lean :59 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem s_darkness_from_product (p : Nat) [hp : Fact p.Prime]
+      |     (q : Rat) (hq : q ≠ 0) (s : Int) :
+      |     ((p : Rat) ^ (padicValRat p q) * padicNorm p q) ^ s = 1 :=
+  :168 S6b | claim: For a nonzero rational number q and a complex number s, (\|q\|·∏ \|q\|_p)^s = 1 | grade: DERIVES | status: derived; the statement on the idele classes at the principal ideles
+    principal `ProductFormula.adelic_norm_cpow_eq_one` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Kernel/ProductFormula_Cpow.lean :19 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem adelic_norm_cpow_eq_one (q : ℚ) (hq : q ≠ 0) (s : ℂ) :
+      |     (((|q| * (q.num.natAbs.factorization.support ∪ q.den.factorization.support).prod
+      |         (fun p => padicNorm p q) : ℚ) : ℂ)) ^ s = 1 :=
+  :169 S7 | claim: On the norm-one idele classes \|x\|_A^s = 1 for every complex s | grade: NOT THE CLAIM: the declaration states 1^s = 1 in ℚ for every integer s | status: not compiled; classical (Tate 1950) and cited
+    principal `ProductFormula.conservation_of_spectra` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Kernel/ProductFormula_Rat.lean :71 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem conservation_of_spectra :
+      |     ∀ (s : Int), (1 : Rat) ^ s = 1 :=
+  :170 S8 | claim: The bare implication from essential to universal is false in the compiled model, where essentiality carries no content | grade: DERIVES | status: derived; that an essential interface is universal is this paper's argument, made for each interface; its axioms are not in the print of the build at its tag
+    principal `SIDEExplicitFormula.RegisterDepth.not_register1` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/RegisterDepth.lean :60 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem not_register1 : ¬ Register1_universalityHypothesis :=
+  :171 S9 | claim: For a prime p and real σ, p^(−σ) = p^(−(1−σ)) exactly when σ = 1/2 | grade: DERIVES | status: derived
+    principal `techne_kernel_voice1.balance_theorem` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Kernel/Voice1.lean :22 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem balance_theorem (p : Nat) (hp : Nat.Prime p) (s : Real) :
+      |     (prime_as_real p hp) ^ (-s) = (prime_as_real p hp) ^ (-(1 - s))
+      |     <-> s = 1 / 2 :=
+  :172 S10 | claim: For the classes C₁ to C₅, the class's condition holds at σ = 1/2 and at no other real σ | grade: DERIVES for C₁ to C₅; for C₆, at the level of its count of constraints; ENCODES-CONCLUSION for C₇ | status: derived as stated
+    principal `none_produce` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Bridge/TheBridgeComplete.lean :198 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem none_produce :
+      |     forall c : MechanismClass, ¬(produces_offline c) :=
+  :173 S11 | claim: The Epstein zeta function of x² + xy + 6y² has a zero off the line | grade: DERIVES | status: derived; the control
+    principal `SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/OffZero/SP4.lean :32 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_offline_zero : ∃ ρ ∈ zqZeroConfig.carrier, ρ.re ≠ 1 / 2 :=
+  :174 S12 | claim: The coefficients of that function are not multiplicative | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Schema.ZQ.zq_coeff_not_multiplicative` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/Mechanism/NoEuler.lean :99 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_coeff_not_multiplicative :
+      |     ¬ ArithmeticFunction.IsMultiplicative (⟨fun n => (rQ n : ℝ) / 2, by simp [rQ_zero]⟩ : ArithmeticFunction ℝ) :=
+  :175 S13 | claim: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+    principal `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Seam.lean :101 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem h2_sign_iff_rh : h2_sign ↔ RiemannHypothesis :=
+
+## (c) SOURCES, for the read
+  :217 THE PROGRAMME`S OWN | ‹AUTHOR›. Spectral inertness of the product formula in Tate's construction of ξ(s). 2026.
+  :219 STANDARD AT TEXT, BY THE BIBLIOGRAPHY | J. Tate. Fourier analysis in number fields and Hecke's zeta-functions. Thesis, Princeton (1950). Reprinted in Cassels–Froehlich, *Algebraic Number Theory*, 1967.
+      BIBLIOGRAPHY.md: | `Ostrowski1916` · `Tate1950` · `Størmer1897` · `ArtinWhaples1945` · `Cartan1951` · `DavenportHeilbronn1936` · `Voronin1976` | the classical component theorems | ### **`STANDARD-AT-TEXT`**, all named in `A_Place_to_Stand` |
+  :221 THE PROGRAMME`S OWN | ‹AUTHOR›. Split conservation in determined systems. 2026.
+  :223 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY | P. M. Sharp, W.-H. Li. The codon adaptation index — a measure of directional synonymous codon usage bias, and its potential applications. *Nucleic Acids Res.* 15 (1987), 1281–1295.
+  :225 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY | J. C. Maxwell. A dynamical theory of the electromagnetic field. *Phil. Trans. Roy. Soc.* 155 (1865), 459–512.
+  :227 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY | A. Einstein. Die Feldgleichungen der Gravitation. *Sitz. Preuss. Akad. Wiss.* (1915), 844–847.
+  :229 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY | A. M. Turing. On computable numbers, with an application to the Entscheidungsproblem. *Proc. London Math. Soc.* 42 (1937), 230–265.
+  :232 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY | J. Kim. Making sense of emergence. *Philosophical Studies* 95 (1999), 3–36.
+  :234 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY | D. Chalmers. Strong and weak emergence. In *The Re-Emergence of Emergence*, Oxford University Press, 2006.
+
+## (d) THE FRAME: owed, one paragraph banked with the entry and not printed in the paper
+## (e) MUTUAL LIGHT: owed, the sweep of tools/b775_sweep.py read by the navigator
+## (f) THE AUTHOR`S WORD: owed, after (a) to (e) are printed
+
+### ### **THE GATE FOR TEXT P8: (a) HOLDS BY THE SCAN -- ORDER HOLDS, ABSENT NONE, IN OTHER WORDS 1, SEVEN COLUMNS 1, OTHER FORMS 0, STEMS 0, CONTRIBUTION LAST ; (b) HOLDS -- ROWS 14, REFUSED 0, NOT ON MAIN 0, A COMMIT WITH NO TAG 0 ; (c) FOR THE READ -- NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY 6, STANDARD AT TEXT, BY THE BIBLIOGRAPHY 1, THE PROGRAMME`S OWN 2 ; (d) TO (f) OWED.**

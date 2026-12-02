@@ -1,0 +1,118 @@
+b775 -- (S)(3) THE GATE, LINES (a) TO (c), FOR TEXT P14 (phase1.5/spectral/BALANCE_AND_POSITIVITY_v1_0_0.md) at 2026-12-02T18:43:23Z, by tools/b775_gate.py
+
+## (a) STANDARD
+  the title: Balance and Positivity: What the Euler Product's Symmetry Gives and What the Explicit Formula Asks
+  the head, for the read:
+    :1 # Balance and Positivity: What the Euler Product's Symmetry Gives and What the Explicit Formula Asks
+    :3 SIDE Door research laboratory
+    :5 v1.0.0, 2026-12-02
+    :7 *Each Euler factor is symmetric about the line Re s = 1/2. The Riemann Hypothesis asks for more: that the primes, assembled, stay under the pole and archimedean terms of the explicit formula for every test function.*
+    :9 ---
+    :11 **Summary.** Two statements about the primes are set side by side. *Balance* is the symmetry of one Euler factor under s ↦ 1 − s: p^(−σ) = p^(−(1−σ)) exactly when σ = 1/2. It is elementary, and it places no zero. *Positi
+  the back matter`s headings: :116 Correspondence ; :137 Statements with no Lean statement ; :153 An order entered by this edition ; :157 For readers of the edition of 2 October 2026, and of *Transfer to Dirichlet L-Functions* ; :170 Glossary ; :182 References
+  canon XXIV`s order: HOLDS ; present CORRESPONDENCE :116, ERRATA :157, GLOSSARY :170, REFERENCES :182 ; absent none
+  the back matter`s sections in other words than the canon`s, for the read: :157 For readers of the edition of 2 October 2026, and of *Transfer to Dirichlet L-Functions*
+  appendices none (before the Correspondence) ; Placement none (in the back matter) ; the contribution statement LAST
+  tables in the seven fixed columns 1 ; tables naming a Declaration in another form 0 []
+  banned stems outside the references 0
+  headings with a numeral or a number word, for the read: 3
+    :17 Two statements about the primes
+    :47 The two channels
+    :157 For readers of the edition of 2 October 2026, and of *Transfer to Dirichlet L-Functions*
+
+## (b) STATEMENTS
+  :122 B1 | claim: −σ = −(1 − σ) exactly when σ = 1/2 | grade: DERIVES, of a statement about a real number | status: derived; that it is the Euler factor's symmetry is the reading on the page; its axioms are not in the print of the build at its tag
+    principal `voice1_balance` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Bridge/TheBridgeComplete.lean :32 ; the reach: UNREACHED 
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem voice1_balance (sigma : Real) :
+      |     -sigma = -(1 - sigma) ↔ sigma = 1 / 2 :=
+    principal `c2_exclusion` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Bridge/TheBridgeComplete.lean :171 ; the reach: UNREACHED 
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem c2_exclusion : ¬ produces_offline .C2_euler :=
+  :123 P1 | claim: Weil positivity on classK is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+    principal `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Seam.lean :101 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem h2_sign_iff_rh : h2_sign ↔ RiemannHypothesis :=
+  :124 P2 | claim: Li's criterion | grade: DERIVES | status: equivalent to the Hypothesis
+    principal `SIDEExplicitFormula.LiCriterionBridge.li_nonneg_iff_rh` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/LiCriterionBridge.lean :179 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem li_nonneg_iff_rh : (∀ n : ℕ, 0 ≤ LiCoeff n) ↔ RiemannHypothesis :=
+  :125 P3 | claim: The arithmetic side tends to λ_n on the symmetric family | grade: DERIVES | status: derived; its axioms are not in the print of the build at its tag
+    principal `SIDEExplicitFormula.LiWeil.li_identity_sym` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/LiWeilSym.lean :1218 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem li_identity_sym (n : ℕ) :
+      |     Tendsto (fun δ => EF.literatureRHS (symMember n δ)) (𝓝[>] 0) (𝓝 (LiCoeff n : ℂ)) :=
+  :126 P4 | claim: Every such limit is non-negative exactly when the Hypothesis holds | grade: DERIVES | status: equivalent to the Hypothesis
+    principal `SIDEExplicitFormula.LiCriterionBridge.arith_limit_nonneg_iff_rh` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/LiCriterionBridge.lean :191 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem arith_limit_nonneg_iff_rh :
+      |     (∀ (n : ℕ) (L : ℂ), Tendsto (fun δ => EF.literatureRHS (symMember n δ)) (𝓝[>] 0) (𝓝 L) → 0 ≤ L.re) ↔
+      |       RiemannHypothesis :=
+  :127 L1 | claim: The term of a zero on the line is non-negative | grade: DERIVES | status: derived
+    principal `SIDELvConservation.PartialPositivity.blTerm_nonneg_of_onLine` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/PartialPositivity.lean :51 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | lemma blTerm_nonneg_of_onLine (z : NontrivialZero) (n : ℕ) (h : z.1.re = 1 / 2) :
+      |     0 ≤ blTerm z n :=
+  :128 L2 | claim: λ₁ > 0 | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.KeiperSign.liCoeff_one_pos` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/KeiperSign.lean :82 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem liCoeff_one_pos : 0 < LiWeil.LiCoeff 1 :=
+  :129 L3 | claim: γ + 2 ≥ log 4π | grade: DERIVES, of the constants inequality | status: derived; that it is the case n = 1 of the channel inequality is on the page; its axioms are not in the print of the build at its tag
+    principal `SIDELvConservation.n_one_binding_instance` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/CouplingsAtPhi.lean :332 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem n_one_binding_instance :
+      |     Real.eulerMascheroniConstant + 2 ≥ Real.log (4 * Real.pi) :=
+  :130 L4 | claim: The Li map is additive on integer sequences | grade: DERIVES, for integer sequences | status: derived; the instance at ζ's real sequences is not compiled
+    principal `LiLinearMap.lam_add` at SIDE-li-map v0.1.1 (9e02bc00), A TAG, ON MAIN ; LiLinearMap.lean :55 ; the reach: FOUND propext, Quot.sound
+      the record: the axiom print at e8bd373, relay data/b688_axioms_SIDE-li-map_after.txt whole, tied to v0.1.1 (9e02bc00) by b688: data/b688_cut.txt :26-:27; data/b774_axiom_prints.txt :46-:47
+      | theorem lam_add (η η' : Nat → Int) (n : Nat) :
+      |     lam (fun j => η j + η' j) n = lam η n + lam η' n :=
+  :131 F1 | claim: λ_n ≥ 0 for n ≤ 2T² | grade: ENCODES-CONCLUSION: its third premise is the conclusion given its second | status: not a derivation; an order is entered
+    principal `SIDELvConservation.PartialPositivity.partialPositivity_finiteRange` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/PartialPositivity.lean :140 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem partialPositivity_finiteRange
+      |     (T : ℝ) (lam : ℕ → ℝ) (low : Finset NontrivialZero) (tail : ℕ → ℝ)
+      |     (hV : VerifiedZerosTo T) (hEF : ExplicitFormulaDecomp lam low tail T)
+      |     (hTail : TailBoundPremise low tail T) :
+      |     ∀ n : ℕ, 1 ≤ n → n ≤ N₀ T → 0 ≤ lam n :=
+  :132 D1 | claim: The criterion at a primitive character χ ≠ 1 | grade: DERIVES | status: equivalent to the Generalized Hypothesis at χ
+    principal `SIDEExplicitFormula.GRHWeil.h2_sign_chi_iff_grh_chi` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Chi/CriterionConverse.lean :270 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem h2_sign_chi_iff_grh_chi (χ : DirichletCharacter ℂ N) (hχ : χ.IsPrimitive) (h1 : χ ≠ 1) :
+      |     h2_sign_chi χ ↔ GRH_chi χ :=
+  :133 D2 | claim: The same over the characters of a modulus | grade: DERIVES | status: derived; its axioms are not in the print of the build at its tag
+    principal `SIDEExplicitFormula.Schema.Family.family_theorem` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/Family.lean :213 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem family_theorem : h2_sign_cfg (familyConfig q) ↔ ∀ χ ∈ family q, GRH_chi χ.primitiveCharacter :=
+  :134 D3 | claim: Order at most 1 for the completed L-function of a non-trivial character | grade: DERIVES | status: derived
+    principal `SIDELvConservation.exists_norm_completedLFunction_le_exp` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/DirichletC7Order.lean :772 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem exists_norm_completedLFunction_le_exp {N : ℕ} [NeZero N]
+      |     (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) :
+      |     ∃ A C : ℝ, ∀ s : ℂ,
+      |       ‖DirichletCharacter.completedLFunction χ s‖
+      |         ≤ C * Real.exp (A * (‖s‖ * Real.log (‖s‖ + 2))) :=
+  :135 T1 | claim: Seven conditions on σ fail away from 1/2, with two characters as unused parameters | grade: NOT THE CLAIM of a transfer to L(s, χ) | status: derived as a statement about σ; says nothing of L(s, χ)
+    principal `SIDEGRHTransfer.grh_structural_exhaustiveness_proved` at SIDE-grh-transfer v0.5.1 (6e149db3), A TAG, ON MAIN ; SIDEGRHTransfer/GRHBridge.lean :139 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the axiom print at d487072, relay data/b668_prints_SIDE-grh-transfer.txt whole, tied to v0.5.1 (6e149db3) by b668: data/b668_prints_SIDE-grh-transfer.txt :1, data/b668_closing.txt :32
+      | theorem grh_structural_exhaustiveness_proved
+      |     {n : ℕ} [NeZero n] (χ χbar : DirichletCharacter ℂ n) :
+      |     GRHStructuralExhaustiveness χ χbar :=
+
+## (c) SOURCES, for the read
+  :184 NOT READ AT CONTENT, BY THE BIBLIOGRAPHY | E. Bombieri and J. C. Lagarias, *Complements to Li's criterion for the Riemann Hypothesis*, J. Number Theory 77 (1999), 274–287.
+      BIBLIOGRAPHY.md: | `BombieriLagarias1999` | Bombieri and Lagarias, *Complements to Li’s Criterion for the Riemann Hypothesis*, J. Number Theory **77** (1999), 274–287 | `NAVIGATOR-SUPPLIED` — title, venue, volume, year and pages as `(R383)` entry (al) gives them, by the author’s fetch of 2026-11-29; NOT READ AT CONT
+  :185 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY | J. B. Conrey and A. Ghosh, *On the Selberg class of Dirichlet series: small degrees*, arXiv:math/9204217.
+  :186 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY | D. J. Platt and T. S. Trudgian, *The Riemann hypothesis is true up to 3·10¹²*, Bull. London Math. Soc. 53 (2021), 792–797.
+  :187 CITED THROUGH A PAPER READ | A. Voros, *Sharpenings of Li's criterion for the Riemann Hypothesis*, Math. Phys. Anal. Geom. 9 (2006), 53–63; arXiv:math/0506326.
+      :143 Voros, read at its text: the programme's bank of the paper (relay data/b358_source_voros0506326.txt;
+      :144 cited through Voros, who states it;
+  :188 A LINE SAYS WHERE IT WAS READ | A. Weil, *Sur les courbes algébriques et les variétés qui s'en déduisent*, Publ. Inst. Math. Univ. Strasbourg 7 (1948).
+      :150 Weil 1948, read at its text |
+  :189 TITLES IN ITALICS, NO AUTHOR NAMED | *A Place to Stand*; *Weil Positivity Is Equivalent to the Riemann Hypothesis*; *The Epstein Control Object*; *The Unconditional Surround of ξ*; *Index Arity at the Critical Line*; *The Pair {2, 3} and the Seven Quadratic Fields of Conductor
+
+## (d) THE FRAME: owed, one paragraph banked with the entry and not printed in the paper
+## (e) MUTUAL LIGHT: owed, the sweep of tools/b775_sweep.py read by the navigator
+## (f) THE AUTHOR`S WORD: owed, after (a) to (e) are printed
+
+### ### **THE GATE FOR TEXT P14: (a) HOLDS BY THE SCAN -- ORDER HOLDS, ABSENT NONE, IN OTHER WORDS 1, SEVEN COLUMNS 1, OTHER FORMS 0, STEMS 0, CONTRIBUTION LAST ; (b) HOLDS -- ROWS 14, REFUSED 0, NOT ON MAIN 0, A COMMIT WITH NO TAG 0 ; (c) FOR THE READ -- A LINE SAYS WHERE IT WAS READ 1, CITED THROUGH A PAPER READ 1, NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY 2, NOT READ AT CONTENT, BY THE BIBLIOGRAPHY 1, TITLES IN ITALICS, NO AUTHOR NAMED 1 ; (d) TO (f) OWED.**

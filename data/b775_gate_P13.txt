@@ -1,0 +1,272 @@
+b775 -- (S)(3) THE GATE, LINES (a) TO (c), FOR TEXT P13 (phase1.5/proofs/THE_RESIDUE_OF_RH_v2_0.md) at 2026-12-02T18:43:20Z, by tools/b775_gate.py
+
+## (a) STANDARD
+  the title: The Residue of the Riemann Hypothesis
+  the head, for the read:
+    :1 # The Residue of the Riemann Hypothesis
+    :3 SIDE Door research laboratory
+    :5 v2.0, 2026-12-02
+    :7 *The type of the object that would fulfil Weil positivity, what each part supplies alone, and the test at the control.*
+    :9 ---
+    :11 **Summary.** Weil positivity on the class of test functions classK is equivalent to the Riemann Hypothesis, and the equivalence is compiled in Lean (A1). This paper takes that statement in the form Li gave it, a sequence
+    :13 The answers are five.
+    :15 1. Each λ_n is a sum of two computable parts, one from the gamma factor and one from the arithmetic side, and the Hypothesis is the inequality between them at every n (section 2).
+    :16 2. A nonnegative prime side gives the edge of the critical strip and no more. This was tested where it could come out otherwise, at a function whose coefficients are nonnegative and whose zeros are not all on the line; t
+    :17 3. The object that would close the inequality has a type, compiled as a structure of four fields. Over a function field every field is supplied, by Weil. Over ℚ two are supplied and two are not (section 6).
+    :18 4. Each of the two that are not supplied exists apart from the other: a positive pairing with a self-adjoint operator exists without the zeros, and the inequality holds for n up to T² when the zeros to height T are on th
+    :19 5. One compiled statement sets these facts side by side on named premises (section 8).
+    :21 No instance of the type is asserted, here or in the Lean.
+    :23 ---
+  the back matter`s headings: :205 Correspondence ; :237 Statements with no Lean statement ; :260 The reach of each statement ; :272 For readers of the edition of 2 October 2026 ; :291 Glossary ; :305 References
+  canon XXIV`s order: HOLDS ; present CORRESPONDENCE :205, ERRATA :272, GLOSSARY :291, REFERENCES :305 ; absent none
+  the back matter`s sections in other words than the canon`s, for the read: :272 For readers of the edition of 2 October 2026
+  appendices [162] (before the Correspondence) ; Placement none (in the back matter) ; the contribution statement LAST
+  tables in the seven fixed columns 1 ; tables naming a Declaration in another form 0 []
+  banned stems outside the references 0
+  headings with a numeral or a number word, for the read: 3
+    :35 The two channels
+    :140 The three facts, side by side
+    :272 For readers of the edition of 2 October 2026
+
+## (b) STATEMENTS
+  :211 A1 | claim: Weil positivity on classK is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+    principal `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Seam.lean :101 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem h2_sign_iff_rh : h2_sign ↔ RiemannHypothesis :=
+  :212 A2 | claim: Every Li coefficient is nonnegative exactly when the Hypothesis holds | grade: DERIVES | status: equivalent to the Hypothesis
+    principal `SIDEExplicitFormula.LiCriterionBridge.li_nonneg_iff_rh` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/LiCriterionBridge.lean :179 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem li_nonneg_iff_rh : (∀ n : ℕ, 0 ≤ LiCoeff n) ↔ RiemannHypothesis :=
+  :213 A3 | claim: The same, from n = 1, in the form the conservation kernel names | grade: DERIVES | status: equivalent to the Hypothesis; its axioms are not in the print of the build at its tag
+    principal `SIDEExplicitFormula.PageConverses.register4_positivity_liCoeff_iff_rh` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/PageConverses.lean :32 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem register4_positivity_liCoeff_iff_rh : Register4_positivity LiCoeff ↔ RiemannHypothesis :=
+  :214 A4 | claim: The map from a coefficient stream to its Li coefficients is additive | grade: DERIVES, for streams of integers | status: derived; that the stream is the Taylor expansion of log ξ is classical
+    principal `LiLinearMap.lam_add` at SIDE-li-map v0.1.1 (9e02bc00), A TAG, ON MAIN ; LiLinearMap.lean :55 ; the reach: FOUND propext, Quot.sound
+      the record: the axiom print at e8bd373, relay data/b688_axioms_SIDE-li-map_after.txt whole, tied to v0.1.1 (9e02bc00) by b688: data/b688_cut.txt :26-:27; data/b774_axiom_prints.txt :46-:47
+      | theorem lam_add (η η' : Nat → Int) (n : Nat) :
+      |     lam (fun j => η j + η' j) n = lam η n + lam η' n :=
+  :215 A5 | claim: A zero on the line contributes a nonnegative term to each Li coefficient | grade: DERIVES | status: derived
+    principal `SIDELvConservation.PartialPositivity.blTerm_nonneg_of_onLine` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/PartialPositivity.lean :51 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | lemma blTerm_nonneg_of_onLine (z : NontrivialZero) (n : ℕ) (h : z.1.re = 1 / 2) :
+      |     0 ≤ blTerm z n :=
+  :216 B1 | claim: A nonnegative sequence against a nonnegative weight sums to a nonnegative number | grade: DERIVES for the sum | status: derived; its reading as the edge of the strip is classical and cited
+    principal `SIDELvConservation.RegisterPentagon.edge_drift_nonneg` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/ZeroActingPairing.lean :160 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem edge_drift_nonneg {ledger : ℕ → ℝ} {w : ℕ → ℕ → ℝ} {N n : ℕ}
+      |     (hL : ∀ m, 0 ≤ ledger m) (hw : ∀ m, 0 ≤ w m n) :
+      |     0 ≤ driftSum ledger w N n :=
+  :217 B2 | claim: For the model sequence (0, 1, 1, −1, −1) a nonnegative weight exists against which the sum is negative | grade: DERIVES, for the model sequence | status: derived; its axioms are not in the print of the build at its tag
+    principal `SIDELvConservation.RegisterPentagon.edge_drift_neg_for_signNeutral` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/ZeroActingPairing.lean :170 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem edge_drift_neg_for_signNeutral :
+      |     ∃ (w : ℕ → ℕ → ℝ) (N n : ℕ), (∀ m, 0 ≤ w m n) ∧ driftSum dhModelLedger w N n < 0 :=
+  :218 B3 | claim: A sequence whose values over a period sum to zero and are not all zero is not nonnegative | grade: DERIVES | status: derived; its axioms are not in the print of the build at its tag
+    principal `SIDELvConservation.RegisterPentagon.signNeutral_not_eulerConsuming` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/ZeroActingPairing.lean :99 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem signNeutral_not_eulerConsuming {ledger : ℕ → ℝ} {p : ℕ}
+      |     (h : SignNeutralLedger ledger p) : ¬ (∀ m, 0 ≤ ledger m) :=
+  :219 B4 | claim: No zero-acting pairing has such a sequence as its prime side; the model sequence has none | grade: DERIVES, for the model sequence | status: derived; no statement here is about the Davenport–Heilbronn function; its axioms are not in the print of the build at its tag
+    principal `SIDELvConservation.RegisterPentagon.zeroActingPairing_ledger_not_signNeutral` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/ZeroActingPairing.lean :108 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem zeroActingPairing_ledger_not_signNeutral
+      |     {lam_A lam_Z ledger : ℕ → ℝ} {p : ℕ}
+      |     (P : ZeroActingPairing lam_A lam_Z ledger) : ¬ SignNeutralLedger ledger p :=
+    principal `SIDELvConservation.RegisterPentagon.dhModelLedger_no_pairing` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/ZeroActingPairing.lean :132 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem dhModelLedger_no_pairing {lam_A lam_Z : ℕ → ℝ}
+      |     (P : ZeroActingPairing lam_A lam_Z dhModelLedger) : False :=
+  :220 C1 | claim: The control has a zero off the line | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/OffZero/SP4.lean :32 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_offline_zero : ∃ ρ ∈ zqZeroConfig.carrier, ρ.re ≠ 1 / 2 :=
+  :221 C2 | claim: The coefficients of the control's logarithmic derivative are not all nonnegative; the von Mangoldt function is nonnegative | grade: DERIVES; the second restates Mathlib's statement | status: derived
+    principal `SIDEExplicitFormula.Schema.ZQ.cQ_not_nonneg` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/Mechanism/CoeffSign.lean :291 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem cQ_not_nonneg : ¬ (∀ n : ℕ, 0 ≤ cQ n) :=
+    principal `SIDEExplicitFormula.Schema.ZQ.vonMangoldt_nonneg_control` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/Mechanism/CoeffSign.lean :301 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem vonMangoldt_nonneg_control (n : ℕ) : 0 ≤ ArithmeticFunction.vonMangoldt n :=
+  :222 T1 | claim: The type of a zero-acting pairing | grade: definition | status: definition; no instance is asserted; its field 1 is stated on real parts; its axioms are not in the print of the build at its tag
+    principal `SIDELvConservation.RegisterPentagon.ZeroActingPairing` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/ZeroActingPairing.lean :37 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | structure ZeroActingPairing (lam_A lam_Z ledger : ℕ → ℝ) : Prop where
+  :223 T2 | claim: An object of the type gives the Hypothesis | grade: INTERFACES on two premises: the inequality gives the nonnegativity of λ; Li's criterion | status: holds on the two premises; the second is compiled at the Li coefficients (T3)
+    principal `SIDELvConservation.RegisterPentagon.zeroActingPairing_to_RH` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/ZeroActingPairing.lean :65 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem zeroActingPairing_to_RH {lam_A lam_Z ledger lam : ℕ → ℝ}
+      |     (inequalityToPositivity :
+      |       Register4_channelInequality lam_A lam_Z → Register4_positivity lam)
+      |     (liCriterion : Register4_positivity lam → RiemannHypothesis)
+      |     (P : ZeroActingPairing lam_A lam_Z ledger) :
+      |     RiemannHypothesis :=
+  :224 T3 | claim: Li's criterion at the Li coefficients, in the form T2 takes | grade: DERIVES | status: derived; the definition is restated from the conservation kernel, the two kernels sharing no toolchain; its axioms are not in the print of the build at its tag
+    principal `SIDEExplicitFormula.ResidueDischarge.register4_positivity_liCoeff_imp_rh` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/ResidueDischarge.lean :41 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem register4_positivity_liCoeff_imp_rh : Register4_positivity LiCoeff → RiemannHypothesis :=
+  :225 T4 | claim: The squares do not contain the real part of every zero | grade: INTERFACES on the premise that ζ has a zero strictly inside the strip | status: holds on the premise, which is compiled in the criterion's kernel (Z1)
+    principal `SIDELvConservation.RegisterPentagon.certifiedInput_not_zeroRealizing` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/RegisterPentagon.lean :341 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem certifiedInput_not_zeroRealizing
+      |     (nontrivialZeroInStrip : NontrivialZeroExistsInStrip) :
+      |     ¬ RealizesXiZeros certifiedInputSpectrum :=
+    principal `SIDELvConservation.RegisterPentagon.distinctFromInput_discharged` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/ZeroActingPairing.lean :76 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem distinctFromInput_discharged
+      |     (nontrivialZeroInStrip : NontrivialZeroExistsInStrip) :
+      |     ¬ RealizesXiZeros certifiedInputSpectrum :=
+  :226 Z1 | claim: ζ has a zero on the line with ordinate between 12 and 16 | grade: DERIVES | status: derived; the premise of T4 in the conservation kernel's own form is not yet restated beside it
+    principal `SIDEExplicitFormula.Schema.ZetaBox.zeta_box` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZetaBox/Box.lean :21 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zeta_box : ∃ ρ : ℂ, riemannZeta ρ = 0 ∧ ρ.re = 1 / 2 ∧ (12 : ℝ) < ρ.im ∧ ρ.im < 16 :=
+  :227 T5 | claim: Which fields are supplied over ℚ | grade: ENCODES-CONCLUSION: a table defined in the file is read back | status: not compiled as a consequence; the account is section 6's, with Weil (1948) cited; its axioms are not in the print of the build at its tag
+    principal `SIDELvConservation.RegisterPentagon.transfer_obstruction_is_the_two_geometric_clauses` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/ZeroActingPairing.lean :243 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem transfer_obstruction_is_the_two_geometric_clauses :
+      |     transfersToRationals PairingClause.zeroActing = false
+      |     ∧ transfersToRationals PairingClause.yieldsInequality = false
+      |     ∧ transfersToRationals PairingClause.eulerConsuming = true
+      |     ∧ transfersToRationals PairingClause.distinctFromInput = true :=
+    principal `SIDELvConservation.RegisterPentagon.exactly_two_clauses_obstruct` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/ZeroActingPairing.lean :251 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem exactly_two_clauses_obstruct :
+      |     (List.filter (fun c => ! transfersToRationals c)
+      |       [PairingClause.zeroActing, PairingClause.yieldsInequality,
+      |        PairingClause.eulerConsuming, PairingClause.distinctFromInput]).length = 2 :=
+  :228 T6 | claim: The type of the object X; an instance gives a zero-acting pairing and the Hypothesis | grade: definition; INTERFACES on the premises of T2 and T4 | status: no instance is asserted; the axioms of `SIDELvConservation.RegisterPentagon.XRealization`, `SIDELvConservation.RegisterPentagon.xRealization_to_zeroActingPairing` are not in the print of the build at its tag
+    principal `SIDELvConservation.RegisterPentagon.XRealization` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/ZeroActingPairing.lean :354 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | structure XRealization (lam_A lam_Z ledger : ℕ → ℝ) : Prop where
+    principal `SIDELvConservation.RegisterPentagon.xRealization_to_zeroActingPairing` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/ZeroActingPairing.lean :366 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem xRealization_to_zeroActingPairing {lam_A lam_Z ledger : ℕ → ℝ}
+      |     (nontrivialZeroInStrip : NontrivialZeroExistsInStrip)
+      |     (X : XRealization lam_A lam_Z ledger) :
+      |     ZeroActingPairing lam_A lam_Z ledger :=
+    principal `SIDELvConservation.RegisterPentagon.xRealization_to_RH` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/ZeroActingPairing.lean :376 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem xRealization_to_RH {lam_A lam_Z ledger lam : ℕ → ℝ}
+      |     (nontrivialZeroInStrip : NontrivialZeroExistsInStrip)
+      |     (inequalityToPositivity :
+      |       Register4_channelInequality lam_A lam_Z → Register4_positivity lam)
+      |     (liCriterion : Register4_positivity lam → RiemannHypothesis)
+      |     (X : XRealization lam_A lam_Z ledger) :
+      |     RiemannHypothesis :=
+  :229 T7 | claim: The theta function's kernel is the heat trace of the squares, a nonnegative sequence | grade: DERIVES | status: derived
+    principal `SIDELvConservation.C5_input_at_Phi` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/CouplingsAtPhi.lean :237 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem C5_input_at_Phi : C5_input Phi :=
+  :230 T8 | claim: The identity pairing and the diagonal of squares meet every condition of field 1 but the last | grade: DERIVES on the premise of T4 | status: holds on the premise, which is compiled in the criterion's kernel (Z1); its axioms are not in the print of the build at its tag
+    principal `SIDELvConservation.RegisterPentagon.positivity_free_obstruction_is_zeroRealization` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/ZeroActingPairing.lean :267 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem positivity_free_obstruction_is_zeroRealization
+      |     (nontrivialZeroInStrip : NontrivialZeroExistsInStrip) :
+      |     (∃ pairing T : ℕ → ℕ → ℝ,
+      |         (∀ i j, pairing i j = pairing j i)
+      |       ∧ (∀ i, 0 < pairing i i)
+      |       ∧ (∀ i j, pairing i i * T i j = pairing j j * T j i)
+      |       ∧ (∀ n, T n n = certifiedInputSpectrum n))
+      |     ∧ ¬ RealizesXiZeros certifiedInputSpectrum :=
+  :231 F1 | claim: λ_n ≥ 0 for 1 ≤ n ≤ ⌊2T²⌋ | grade: ENCODES-CONCLUSION: its third premise is the conclusion given its second | status: not a derivation; an order is entered in *Balance and Positivity*
+    principal `SIDELvConservation.PartialPositivity.partialPositivity_finiteRange` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/PartialPositivity.lean :140 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem partialPositivity_finiteRange
+      |     (T : ℝ) (lam : ℕ → ℝ) (low : Finset NontrivialZero) (tail : ℕ → ℝ)
+      |     (hV : VerifiedZerosTo T) (hEF : ExplicitFormulaDecomp lam low tail T)
+      |     (hTail : TailBoundPremise low tail T) :
+      |     ∀ n : ℕ, 1 ≤ n → n ≤ N₀ T → 0 ≤ lam n :=
+  :232 F2 | claim: F1 carried to the channel inequality; a wider range gives a narrower | grade: the first inherits F1's grade: ENCODES-CONCLUSION; the second DERIVES | status: not a derivation; derived; its axioms are not in the print of the build at its tag
+    principal `SIDELvConservation.RegisterPentagon.certifiedPartialInhabitant` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/ZeroActingPartial.lean :66 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem certifiedPartialInhabitant
+      |     (T : ℝ) (lam_A lam_Z lam : ℕ → ℝ)
+      |     (low : Finset NontrivialZero) (tail : ℕ → ℝ)
+      |     (hdecomp : ∀ n, lam n = lam_A n + lam_Z n)
+      |     (hV : VerifiedZerosTo T)
+      |     (hEF : ExplicitFormulaDecomp lam low tail T)
+      |     (hTail : TailBoundPremise low tail T) :
+      |     PartialChannelInequality lam_A lam_Z (N₀ T) :=
+    principal `SIDELvConservation.RegisterPentagon.partial_mono` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/ZeroActingPartial.lean :39 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem partial_mono {lam_A lam_Z : ℕ → ℝ} {N M : ℕ} (hMN : M ≤ N)
+      |     (h : PartialChannelInequality lam_A lam_Z N) :
+      |     PartialChannelInequality lam_A lam_Z M :=
+  :233 F3 | claim: The bound is ⌊2T²⌋, and it is monotone in T | grade: the bound is the definition; the monotonicity DERIVES | status: definition; derived; its axioms are not in the print of the build at its tag
+    principal `SIDELvConservation.RegisterPentagon.coverage_boundary_exact` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/ZeroActingPartial.lean :79 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem coverage_boundary_exact (T : ℝ) : N₀ T = ⌊2 * T ^ 2⌋₊ :=
+    principal `SIDELvConservation.RegisterPentagon.detection_threshold_mono` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/ZeroActingPartial.lean :95 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem detection_threshold_mono {T₁ T₂ : ℝ} (h0 : 0 ≤ T₁) (h : T₁ ≤ T₂) : N₀ T₁ ≤ N₀ T₂ :=
+  :234 R1 | claim: The three facts, side by side | grade: INTERFACES on the seven premises of section 8; its middle conclusion ENCODES-CONCLUSION through F1 | status: the first and third conclusions hold on their premises; the middle is assumed; that neither part alone gives the Hypothesis is this paper's reading
+    principal `SIDELvConservation.RegisterPentagon.residue_irreducible` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/ZeroActingPartial.lean :111 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem residue_irreducible
+      |     {lam_A lam_Z lam : ℕ → ℝ} {low : Finset NontrivialZero} {tail : ℕ → ℝ} {T : ℝ}
+      |     (hZero : NontrivialZeroExistsInStrip)
+      |     (hdecomp : ∀ n, lam n = lam_A n + lam_Z n)
+      |     (hV : VerifiedZerosTo T) (hEF : ExplicitFormulaDecomp lam low tail T)
+      |     (hTail : TailBoundPremise low tail T)
+      |     (inequalityToPositivity : Register4_channelInequality lam_A lam_Z → Register4_positivity lam)
+      |     (liCriterion : Register4_positivity lam → RiemannHypothesis) :
+      |     (¬ RealizesXiZeros certifiedInputSpectrum)
+      |     ∧ PartialChannelInequality lam_A lam_Z (N₀ T)
+      |     ∧ (∀ ledger : ℕ → ℝ, ZeroActingPairing lam_A lam_Z ledger → RiemannHypothesis) :=
+  :235 T9 | claim: What each of four assets of the programme realizes | grade: ENCODES-CONCLUSION: a classification defined in the file is read back | status: a record of the programme's assets; not cited in the body as a result; its axioms are not in the print of the build at its tag
+    principal `SIDELvConservation.RegisterPentagon.no_asset_realizes_zeroSpectrum` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/ZeroActingPairing.lean :327 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem no_asset_realizes_zeroSpectrum (a : RealizationAsset) :
+      |     assetRealizes a ≠ RealizesWhat.zeroSpectrum :=
+    principal `SIDELvConservation.RegisterPentagon.location_owned_spectrum_not` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/ZeroActingPairing.lean :333 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem location_owned_spectrum_not :
+      |     assetRealizes RealizationAsset.berryKeatingIndicial = RealizesWhat.location
+      |     ∧ ∀ a, assetRealizes a ≠ RealizesWhat.zeroSpectrum :=
+
+## (c) SOURCES, for the read
+  :307 NOT READ | E. Bombieri and J. C. Lagarias, *Complements to Li's criterion for the Riemann hypothesis*, J. Number Theory 77 (1999), 274–287. Not read at its source for this edition.
+      :307 Not read at its source for this edition.
+      :241 Bombieri and Lagarias 1999, and Li 1997 not read at their sources for this edition |
+  :308 READ AT AN ABSTRACT AND A PART NAMED BESIDE IT: FOR THE READ | J. B. Conrey and X.-J. Li, *A note on some positivity conditions related to zeta and L-functions*, Internat. Math. Res. Notices 2000, no. 18; arXiv:math/9812166. Not read at its source for this edition.
+      :308 Not read at its source for this edition.
+      :252 Conrey and Li 2000, read at its abstract and introduction;
+      :252 Conrey and Li 2000 not read at its source for this edition |
+  :309 NOT READ | H. Davenport and H. Heilbronn, *On the zeros of certain Dirichlet series*, J. London Math. Soc. 11 (1936), 181–185 and 307–312. Not read at its source for this edition.
+      :309 Not read at its source for this edition.
+  :310 NOT READ | L. de Branges, *Hilbert Spaces of Entire Functions*, Prentice-Hall, 1968. Not read at its source for this edition.
+      :310 Not read at its source for this edition.
+  :311 NOT READ | C.-J. de la Vallée Poussin, *Recherches analytiques sur la théorie des nombres premiers*, Ann. Soc. Sci. Bruxelles 20 (1896), 183–256. Not read at its source for this edition.
+      :311 Not read at its source for this edition.
+      :243 de la Vallée Poussin 1896 not read at its source for this edition |
+  :312 NOT READ | J. C. Lagarias, *Zero spacing distributions for differenced L-functions*, arXiv:math/0601653 (2006). Not read at its source for this edition.
+      :312 Not read at its source for this edition.
+      :251 Lagarias 2006 not read at its source for this edition |
+      :257 Lagarias, his introduction, the sentence after (1.16), read at its text;
+  :313 NOT READ | X.-J. Li, *The positivity of a sequence of numbers and the Riemann hypothesis*, J. Number Theory 65 (1997), 325–333. Not read at its source for this edition.
+      :313 Not read at its source for this edition.
+      :241 Bombieri and Lagarias 1999, and Li 1997 not read at their sources for this edition |
+  :314 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY | D. J. Platt and T. S. Trudgian, *The Riemann hypothesis is true up to 3·10¹²*, Bull. London Math. Soc. 53 (2021), 792–797.
+  :315 NOT READ | A. Selberg, *Harmonic analysis and discontinuous groups in weakly symmetric Riemannian spaces with applications to Dirichlet series*, J. Indian Math. Soc. 20 (1956), 47–87. Not read at its source for this edition.
+      :315 Not read at its source for this edition.
+  :316 A LINE SAYS WHERE IT WAS READ | J. C. Lagarias, *Li coefficients for automorphic L-functions*, arXiv:math/0404394 (version of May 2005).
+      :257 Lagarias, his introduction, the sentence after (1.16), read at its text;
+  :317 NOT READ | S. Omar, R. Ouni and K. Mazhouda, *On the zeros of Dirichlet L-functions*, arXiv:1507.03431. Not read at its source for this edition.
+      :317 Not read at its source for this edition.
+      :257 Omar, Ouni and Mazhouda, their Proposition 1 and its proof, read at its text.
+      :257 Omar, Ouni and Mazhouda not read at its source for this edition |
+  :318 A LINE SAYS WHERE IT WAS READ | T. S. Trudgian, *An improved upper bound for the argument of the Riemann zeta-function on the critical line II*, arXiv:1208.5846.
+      :255 Trudgian, Corollary 1, read at its text: for T ≥ T₀ ≥ e, \|N(T) − (T/2π) log(T/2πe) − 7/8\| ≤ 0.111 log T + 0.275 log log T + 2.450 + 0.2/T₀, which gives more than is used |
+  :319 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY | A. Voros, *Sharpenings of Li's criterion for the Riemann hypothesis*, Math. Phys. Anal. Geom. 9 (2006), 53–63; arXiv:math/0506326.
+  :320 NOT READ | A. Weil, *Sur les courbes algébriques et les variétés qui s'en déduisent*, Hermann, 1948. Not read at its source for this edition.
+      :320 Not read at its source for this edition.
+      :249 Weil 1948 not read at its source for this edition |
+  :321 READ AT CONTENT IN A TRANSLATION, BY THE BIBLIOGRAPHY | A. Weil, *Sur les « formules explicites » de la théorie des nombres premiers*, Meddelanden Fran Lunds Univ. Mat. (dédié à M. Riesz) (1952), 252–265.
+      BIBLIOGRAPHY.md: | ### **Weil (1952)** | ### **A. Weil, *Sur les “formules explicites” de la théorie des nombres premiers*, Meddelanden Fran Lunds Univ. Mat. (dédié à M. Riesz), (1952), 252–265; *Oeuvres Scientifiques / Collected Papers*, corrected 2nd printing, Springer-Verlag, New York-Berlin 1980, Vol. II, 48–61*
+      BIBLIOGRAPHY.md: | `Weil1952` | A. Weil, *Sur les "formules explicites" de la théorie des nombres premiers* — **Œuvres is the citation-of-record** | ### **`TRANSLATION-AT-CONTENT`, author-transcribed from the Balsam translation (2012, "without permission"); the dropped-conjugation-bar caveat rides every quote** |
+
+## (d) THE FRAME: owed, one paragraph banked with the entry and not printed in the paper
+## (e) MUTUAL LIGHT: owed, the sweep of tools/b775_sweep.py read by the navigator
+## (f) THE AUTHOR`S WORD: owed, after (a) to (e) are printed
+
+### ### **THE GATE FOR TEXT P13: (a) HOLDS BY THE SCAN -- ORDER HOLDS, ABSENT NONE, IN OTHER WORDS 1, SEVEN COLUMNS 1, OTHER FORMS 0, STEMS 0, CONTRIBUTION LAST ; (b) HOLDS -- ROWS 25, REFUSED 0, NOT ON MAIN 0, A COMMIT WITH NO TAG 0 ; (c) FOR THE READ -- A LINE SAYS WHERE IT WAS READ 2, NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY 2, NOT READ 9, READ AT AN ABSTRACT AND A PART NAMED BESIDE IT: FOR THE READ 1, READ AT CONTENT IN A TRANSLATION, BY THE BIBLIOGRAPHY 1 ; (d) TO (f) OWED.**

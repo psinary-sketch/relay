@@ -1,0 +1,146 @@
+b775 -- (S)(3) THE GATE, LINES (a) TO (c), FOR TEXT P17 (phase1.5/deep-structure/THE_TWO_THREE_SUBSTRATE_AND_THE_TRIVIUM_v1_0.md) at 2026-12-02T18:43:31Z, by tools/b775_gate.py
+
+## (a) STANDARD
+  the title: The Pair {2, 3} and the Seven Quadratic Fields of Conductor Dividing 24
+  the head, for the read:
+    :1 # The Pair {2, 3} and the Seven Quadratic Fields of Conductor Dividing 24
+    :3 SIDE Door research laboratory
+    :5 v1.0, 2026-12-02
+    :7 *What the programme means when it speaks of the pair {2, 3}: a small body of classical arithmetic, stated in one place, with what is compiled, what is classical and what is read from tables kept apart.*
+    :9 ---
+    :11 **Summary.** The primes 2 and 3, with the sign −1, generate seven quadratic fields. Their characters are the seven nontrivial characters modulo 24, and their products in threes are the seven lines of the Fano plane. This
+  the back matter`s headings: :96 Correspondence ; :116 Statements with no Lean statement ; :132 For readers of *The {2, 3} Substrate and the Trivium* and the six papers it graded ; :144 Glossary ; :156 References
+  canon XXIV`s order: HOLDS ; present CORRESPONDENCE :96, ERRATA :132, GLOSSARY :144, REFERENCES :156 ; absent none
+  the back matter`s sections in other words than the canon`s, for the read: :132 For readers of *The {2, 3} Substrate and the Trivium* and the six papers it graded
+  appendices none (before the Correspondence) ; Placement none (in the back matter) ; the contribution statement LAST
+  tables in the seven fixed columns 1 ; tables naming a Declaration in another form 0 []
+  banned stems outside the references 0
+  headings with a numeral or a number word, for the read: 6
+    :1 The Pair {2, 3} and the Seven Quadratic Fields of Conductor Dividing 24
+    :25 The seven fields
+    :53 How a prime splits across the seven
+    :61 The field in which all three generators appear
+    :75 Second-order statistics do not see the lines
+    :132 For readers of *The {2, 3} Substrate and the Trivium* and the six papers it graded
+
+## (b) STATEMENTS
+  :102 S1 | claim: ab − a − b = 1 at (2, 3) | grade: DERIVES, of the expression | status: derived; that the expression is the Frobenius number is Sylvester's theorem, cited
+    principal `SIDEFrobenius.g_two_three` at SIDE-frobenius v0.1.0 (2efe9f2f), A TAG, ON MAIN ; SIDEFrobenius/Indicial.lean :65 ; the reach: FOUND propext
+      the record: the axiom print at b4ef3958, relay data/b723_axiom.txt 124-131, tied to v0.1.0 (2efe9f2f) by b723: data/b723_axiom.txt :120, :122-:123
+      | theorem g_two_three : frobenius_number 2 3 = 1 :=
+  :103 S2 | claim: ab − a − b ≥ 2 at every other pair 2 ≤ a < b | grade: DERIVES, of the expression | status: derived
+    principal `SIDEFrobenius.g_two_three_minimal` at SIDE-frobenius v0.1.0 (2efe9f2f), A TAG, ON MAIN ; SIDEFrobenius/Indicial.lean :68 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the axiom print at b4ef3958, relay data/b723_axiom.txt 124-131, tied to v0.1.0 (2efe9f2f) by b723: data/b723_axiom.txt :120, :122-:123
+      | theorem g_two_three_minimal (a b : ℤ)
+      |     (ha : 2 ≤ a) (hb : a < b) (hne : ¬ (a = 2 ∧ b = 3)) :
+      |     2 ≤ frobenius_number a b :=
+  :104 S3 | claim: (1, 2), (2, 3), (3, 4), (8, 9) are consecutive with no prime factor beyond 3 | grade: DERIVES | status: derived; its axioms are not in the print of the build at its tag
+    principal `Enumera.F3_stormer_1` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Kernel/Enumera.lean :22 ; the reach: UNREACHED 
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem F3_stormer_1 : Stormer.consecSmooth 1 = true :=
+    principal `Enumera.F3_stormer_4` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Kernel/Enumera.lean :25 ; the reach: UNREACHED 
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem F3_stormer_4 : Stormer.consecSmooth 8 = true :=
+  :105 S4 | claim: No such pair lies beyond (8, 9) | grade: DERIVES | status: derived; its axioms are not in the print of the build at its tag
+    principal `Trivium.stormer_bound` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Kernel/Trivium.lean :254 ; the reach: UNREACHED 
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem stormer_bound : ∀ n : Nat,
+      |     is_two_three_smooth n → is_two_three_smooth (n + 1) → n ≤ 8 :=
+  :106 S5 | claim: S² = −1 and (ST)³ = −1 in SL₂(ℤ) | grade: DERIVES | status: derived; that the two generate PSL₂(ℤ) freely is classical and not compiled
+    principal `SIDEFrobenius.S_squared` at SIDE-frobenius v0.1.0 (2efe9f2f), A TAG, ON MAIN ; SIDEFrobenius/Indicial.lean :95 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the axiom print at b4ef3958, relay data/b723_axiom.txt 124-131, tied to v0.1.0 (2efe9f2f) by b723: data/b723_axiom.txt :120, :122-:123
+      | theorem S_squared : Smat * Smat = -1 :=
+    principal `SIDEFrobenius.ST_cubed` at SIDE-frobenius v0.1.0 (2efe9f2f), A TAG, ON MAIN ; SIDEFrobenius/Indicial.lean :98 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the axiom print at b4ef3958, relay data/b723_axiom.txt 124-131, tied to v0.1.0 (2efe9f2f) by b723: data/b723_axiom.txt :120, :122-:123
+      | theorem ST_cubed : (Smat * Tmat) ^ 3 = -1 :=
+  :107 K1 | claim: There are eight units modulo 24 | grade: DERIVES | status: derived; its axioms are not in the print of the build at its tag
+    principal `SIDEDirichletMod24.phi_24_eq_eight` at SIDE-dirichlet-mod-24 v0.2.0 (e5ebdd15), A TAG, ON MAIN ; SIDEDirichletMod24/Basic.lean :62 ; the reach: UNREACHED 
+      the record: the axiom print at e5ebdd15, relay data/b757_outcomes.txt 84-91, tied to v0.2.0 (e5ebdd15) by b757: data/b757_outcomes.txt :81-:83, data/b757_touch.txt :10
+      | theorem phi_24_eq_eight :
+      |     8 = (Nat.gcd 1 24 == 1).toNat + (Nat.gcd 5 24 == 1).toNat +
+      |         (Nat.gcd 7 24 == 1).toNat + (Nat.gcd 11 24 == 1).toNat +
+      |         (Nat.gcd 13 24 == 1).toNat + (Nat.gcd 17 24 == 1).toNat +
+      |         (Nat.gcd 19 24 == 1).toNat + (Nat.gcd 23 24 == 1).toNat :=
+  :108 K2 | claim: Each unit modulo 24 squares to 1 | grade: DERIVES | status: derived; the group structure and the characters follow classically and are not compiled; its axioms are not in the print of the build at its tag
+    principal `SIDEDirichletMod24.all_units_order_two_or_one` at SIDE-dirichlet-mod-24 v0.2.0 (e5ebdd15), A TAG, ON MAIN ; SIDEDirichletMod24/Basic.lean :82 ; the reach: UNREACHED 
+      the record: the axiom print at e5ebdd15, relay data/b757_outcomes.txt 84-91, tied to v0.2.0 (e5ebdd15) by b757: data/b757_outcomes.txt :81-:83, data/b757_touch.txt :10
+      | theorem all_units_order_two_or_one :
+      |     (unit1 * unit1) % 24 = 1 ∧
+      |     (unit5 * unit5) % 24 = 1 ∧
+      |     (unit7 * unit7) % 24 = 1 ∧
+      |     (unit11 * unit11) % 24 = 1 ∧
+      |     (unit13 * unit13) % 24 = 1 ∧
+      |     (unit17 * unit17) % 24 = 1 ∧
+      |     (unit19 * unit19) % 24 = 1 ∧
+      |     (unit23 * unit23) % 24 = 1 :=
+  :109 F1 | claim: Seven lines among 35 triples; each point on 3 lines, each pair on 1 | grade: DERIVES | status: derived; its axioms are not in any banked print at its commit
+    principal `FanoTwoDarkness.counts` at SIDE-fano-darkness 0f6ce5b (0f6ce5b1), A COMMIT WITH NO TAG, ON MAIN ; FanoTwoDarkness.lean :61 ; the reach: NO PRINT RECORD AT THE TAG 
+      the record: NO PRINT RECORD FOR THIS KERNEL IN data/b775_reach.json
+      | theorem counts : lines.length = 7 ∧ triples.length = 35 :=
+    principal `FanoTwoDarkness.point_line_count` at SIDE-fano-darkness 0f6ce5b (0f6ce5b1), A COMMIT WITH NO TAG, ON MAIN ; FanoTwoDarkness.lean :67 ; the reach: NO PRINT RECORD AT THE TAG 
+      the record: NO PRINT RECORD FOR THIS KERNEL IN data/b775_reach.json
+      | theorem point_line_count :
+      |     ∀ p : Point, (lines.filter (mem p)).length = 3 :=
+    principal `FanoTwoDarkness.pair_line_count` at SIDE-fano-darkness 0f6ce5b (0f6ce5b1), A COMMIT WITH NO TAG, ON MAIN ; FanoTwoDarkness.lean :72 ; the reach: NO PRINT RECORD AT THE TAG 
+      the record: NO PRINT RECORD FOR THIS KERNEL IN data/b775_reach.json
+      | theorem pair_line_count :
+      |     ∀ p q : Point, p ≠ q → (lines.filter (mem2 p q)).length = 1 :=
+  :110 F2 | claim: N = 4L for the sums | grade: DERIVES | status: derived; its axioms are not in any banked print at its commit
+    principal `FanoTwoDarkness.first_moment` at SIDE-fano-darkness 0f6ce5b (0f6ce5b1), A COMMIT WITH NO TAG, ON MAIN ; FanoTwoDarkness.lean :101 ; the reach: NO PRINT RECORD AT THE TAG 
+      the record: NO PRINT RECORD FOR THIS KERNEL IN data/b775_reach.json
+      | theorem first_moment (x0 x1 x2 x3 x4 x5 x6 : Int) :
+      |     4 * ( (x1+x2+x3) + (x0+x2+x4) + (x2+x5+x6) + (x0+x1+x5) + (x1+x4+x6) + (x0+x3+x6) + (x3+x4+x5) )
+      |     = ( (x0+x1+x2) + (x0+x1+x3) + (x0+x1+x4) + (x0+x1+x6) + (x0+x2+x3) + (x0+x2+x5) + (x0+x2+x6) + (x0+x3+x4) + (x0+x3+x5) + (x0+x4+x5) + (x0+x4+x6) + (x0+x5+x6) + (x1+x2+x4) + (x1+x2+x5) + (x1+x2+x6) + (x1+x3+x4) + (x1+x3+x5) + (x1+x3+x6) + (x1+x4+x5) + (x1+x5+x6) + (x2+x3+x4) + (x2+x3+x5) + (x2+x3+x6) + (x2+x4+x5) + (x2+x4+x6) + (x3+x4+x6) + (x3+x5+x6) + (x4+x5+x6) ) :=
+  :111 F3 | claim: N = 4L for the squared sums | grade: DERIVES | status: derived; its axioms are not in any banked print at its commit
+    principal `FanoTwoDarkness.second_moment` at SIDE-fano-darkness 0f6ce5b (0f6ce5b1), A COMMIT WITH NO TAG, ON MAIN ; FanoTwoDarkness.lean :110 ; the reach: NO PRINT RECORD AT THE TAG 
+      the record: NO PRINT RECORD FOR THIS KERNEL IN data/b775_reach.json
+      | theorem second_moment (x0 x1 x2 x3 x4 x5 x6 : Int) :
+      |     4 * ( sq (x1+x2+x3) + sq (x0+x2+x4) + sq (x2+x5+x6) + sq (x0+x1+x5) + sq (x1+x4+x6) + sq (x0+x3+x6) + sq (x3+x4+x5) )
+      |     = ( sq (x0+x1+x2) + sq (x0+x1+x3) + sq (x0+x1+x4) + sq (x0+x1+x6) + sq (x0+x2+x3) + sq (x0+x2+x5) + sq (x0+x2+x6) + sq (x0+x3+x4) + sq (x0+x3+x5) + sq (x0+x4+x5) + sq (x0+x4+x6) + sq (x0+x5+x6) + sq (x1+x2+x4) + sq (x1+x2+x5) + sq (x1+x2+x6) + sq (x1+x3+x4) + sq (x1+x3+x5) + sq (x1+x3+x6) + sq (x1+x4+x5) + sq (x1+x5+x6) + sq (x2+x3+x4) + sq (x2+x3+x5) + sq (x2+x3+x6) + sq (x2+x4+x5) + sq (x2+x4+x6) + sq (x3+x4+x6) + sq (x3+x5+x6) + sq (x4+x5+x6) ) :=
+  :112 C1 | claim: Three d use one generator, three use two, −6 uses three | grade: DERIVES, of a function defined by listing its values | status: derived as a statement about the listed values
+    principal `SIDEClassNumberAnomaly.three_weight_1` at SIDE-class-number-anomaly v0.2.1 (68df58d4), A TAG, ON MAIN ; SIDEClassNumberAnomaly/Basic.lean :95 ; the reach: FOUND 
+      the record: the axiom print at 328a06b, relay data/b684_axioms_SIDE-class-number-anomaly_after.txt whole, tied to v0.2.1 (68df58d4) by b684: data/b684_cut.txt :24, data/b684_registration_2026-10-18.txt :33
+      | theorem three_weight_1 :
+      |     hammingWeight (-1) = 1 ∧ hammingWeight 2 = 1 ∧ hammingWeight 3 = 1 :=
+    principal `SIDEClassNumberAnomaly.three_weight_2` at SIDE-class-number-anomaly v0.2.1 (68df58d4), A TAG, ON MAIN ; SIDEClassNumberAnomaly/Basic.lean :99 ; the reach: FOUND 
+      the record: the axiom print at 328a06b, relay data/b684_axioms_SIDE-class-number-anomaly_after.txt whole, tied to v0.2.1 (68df58d4) by b684: data/b684_cut.txt :24, data/b684_registration_2026-10-18.txt :33
+      | theorem three_weight_2 :
+      |     hammingWeight (-2) = 2 ∧ hammingWeight (-3) = 2 ∧ hammingWeight 6 = 2 :=
+    principal `SIDEClassNumberAnomaly.unique_diagonal` at SIDE-class-number-anomaly v0.2.1 (68df58d4), A TAG, ON MAIN ; SIDEClassNumberAnomaly/Basic.lean :103 ; the reach: FOUND 
+      the record: the axiom print at 328a06b, relay data/b684_axioms_SIDE-class-number-anomaly_after.txt whole, tied to v0.2.1 (68df58d4) by b684: data/b684_cut.txt :24, data/b684_registration_2026-10-18.txt :33
+      | theorem unique_diagonal : hammingWeight (-6) = 3 :=
+  :113 C2 | claim: −6 is the one d of the seven with class number 2, three generators and discriminant of size 24 | grade: ENCODES-CONCLUSION as to the class numbers: they are a table in the kernel | status: certifies the table; the class numbers are classical and not derived
+    principal `SIDEClassNumberAnomaly.triple_identification_diagonal` at SIDE-class-number-anomaly v0.2.1 (68df58d4), A TAG, ON MAIN ; SIDEClassNumberAnomaly/Basic.lean :196 ; the reach: FOUND 
+      the record: the axiom print at 328a06b, relay data/b684_axioms_SIDE-class-number-anomaly_after.txt whole, tied to v0.2.1 (68df58d4) by b684: data/b684_cut.txt :24, data/b684_registration_2026-10-18.txt :33
+      | theorem triple_identification_diagonal :
+      |     ∀ d ∈ triviumDiscs,
+      |       (classNumber d = 2 ∧ hammingWeight d = 3 ∧ discMagnitude d = 24) ↔ d = -6 :=
+  :114 X1 | claim: Two types of seven elements are in bijection | grade: NOT THE CLAIM that the fields are the catalogue's entries | status: derived as a statement about counts; not carried as a result
+    principal `Trivium.trivium_theorem` at SIDE-trivium v0.1.2 (6ede9af6), A TAG, ON MAIN ; Trivium/Bijection.lean :264 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the axiom print at fd42d96, relay data/b684_axioms_SIDE-trivium_after.txt whole, tied to v0.1.2 (6ede9af6) by b684: data/b684_cut.txt :66, data/b684_cut_diff_SIDE-trivium.txt :3
+      | theorem trivium_theorem :
+      |     Nonempty (MechanismClass ≃ QuadraticDiscriminant) ∧
+      |     Fintype.card MechanismClass = 7 ∧
+      |     Fintype.card QuadraticDiscriminant = 7 :=
+
+## (c) SOURCES, for the read
+  :158 A LINE SAYS WHERE IT WAS READ | D. A. Cox, *Primes of the Form x² + ny²: Fermat, Class Field Theory, and Complex Multiplication*, Wiley.
+      :125 Cox, Proposition 3.11 (page 52) and Theorem 3.15 (page 54), read at the page;
+  :159 A LINE SAYS WHERE IT WAS READ | S. Lang, *Algebraic Number Theory*, 2nd ed., Graduate Texts in Mathematics 110, Springer, 1994.
+      :124 proved on the page (§6) from Minkowski's bound, read at its text in Lang (Chapter V, §4, Theorem 4);
+      :128 Lang, Chapter XII, §1, Theorem 1, read at its text: for an abelian extension the zeta function is the product of the base field's and the L-series of the nontrivial characters |
+  :160 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY | M. B. Nathanson, *Commutative algebra and the linear diophantine problem of Frobenius*, arXiv:1611.07415.
+  :161 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY | V. Ovsienko, *Partitions of unity in SL(2, ℤ), negative continued fractions, and dissections of polygons*, Research in the Mathematical Sciences (2018), DOI 10.1007/s40687-018-0139-z; arXiv:1710.02996.
+  :162 A LINE SAYS WHERE IT WAS READ | J. J. Sylvester, Question 7382, *Mathematical Questions … from the Educational Times* 41 (1884), 21, as indexed in his *Collected Mathematical Papers*, vol. IV, Cambridge, 1912.
+      :120 Nathanson states and proves the formula as his Theorem 3, read at its text, and credits it to Sylvester and to Sharp, 1884 |
+  :163 A LINE SAYS WHERE IT WAS READ | P. Yuan, J. Luo and A. Togbé, *On the Störmer theorem and its applications*, arXiv:2210.12576.
+      :121 Its form for Pell's equation is stated as Theorem 3.1 of Yuan, Luo and Togbé, read at its text |
+  :164 STANDARD AT TEXT, BY THE BIBLIOGRAPHY | C. Størmer, *Quelques théorèmes sur l'équation de Pell x² − Dy² = ±1 et leurs applications*, Christiania Videnskabs-Selskabs Skrifter, 1897.
+      BIBLIOGRAPHY.md: | `Ostrowski1916` · `Tate1950` · `Størmer1897` · `ArtinWhaples1945` · `Cartan1951` · `DavenportHeilbronn1936` · `Voronin1976` | the classical component theorems | ### **`STANDARD-AT-TEXT`**, all named in `A_Place_to_Stand` |
+  :165 TITLES IN ITALICS, NO AUTHOR NAMED | *A Place to Stand*; *Balance and Positivity*; *The Third Identity Element*; *Seven Quadratic Discriminants and the Trivium*; *The Level Curves of the Real Part of ξ*; *Simplicity of Riemann Zeros*.
+
+## (d) THE FRAME: owed, one paragraph banked with the entry and not printed in the paper
+## (e) MUTUAL LIGHT: owed, the sweep of tools/b775_sweep.py read by the navigator
+## (f) THE AUTHOR`S WORD: owed, after (a) to (e) are printed
+
+### ### **THE GATE FOR TEXT P17: (a) HOLDS BY THE SCAN -- ORDER HOLDS, ABSENT NONE, IN OTHER WORDS 1, SEVEN COLUMNS 1, OTHER FORMS 0, STEMS 0, CONTRIBUTION LAST ; (b) HOLDS -- ROWS 13, REFUSED 0, NOT ON MAIN 0, A COMMIT WITH NO TAG 5 ; (c) FOR THE READ -- A LINE SAYS WHERE IT WAS READ 4, NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY 2, STANDARD AT TEXT, BY THE BIBLIOGRAPHY 1, TITLES IN ITALICS, NO AUTHOR NAMED 1 ; (d) TO (f) OWED.**
