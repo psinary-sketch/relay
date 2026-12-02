@@ -122,10 +122,18 @@ T9_NOTE = ((206, 211), 'REGISTRY: row 1.5f-4 takes a dated note and no new file:
 T9_ERRATUM = (213, 227)
 T9_ORDER = ((228, 234), 'W-ORD-SILENCE-ACROSS-FIELDS ENTERED', 'deposit of Phases 1.1 to 1.5.')
 T9_NOTE_ROW = ('1.5f-4', 209, '`phase1.5/structural/FOUNDATIONS_OF_THE_SIDE_PROGRAMME.md`')
+# ### the papers' untracked files standing before this act's editions, each by its path and the opening of its sha256 (scratch
+# ### ppstatus775.py, 2026-12-02T14:47:24Z); any other entry of the working tree but the edition's new file holds the write
+STANDING_UNTRACKED = {'.githooks/pre-push.b304-backup': 'bf112af62a679bef', 'internal/BLOB_SENSITIVITY_2026-08-29.md': '8078d26feabf637d'}
 
 
 def rel(p):
     return os.path.join(RELAY, *p.split('/'))
+
+
+def standing_sha(p):
+    f = os.path.join(PP, *p.split('/'))
+    return E.sha(open(f, 'rb').read())[:16] if os.path.isfile(f) else None
 
 
 def relay_committed(p):
@@ -273,8 +281,8 @@ def reg_block(key, date, parts, notes, ed):
         what.append('(T)(9)\'s dated note')
     L = [tag, '', '## Row update — %s (%s; b775, under the author\'s ruling `(R385)`(4)(e)%s: %s; fold into %s table at next hand edit)' % (
         date, ids, ' and (6)' if any(n[0] == T9_NOTE_ROW[0] for n in notes) else '', ' and '.join(what), 'their' if len(parts) + len(notes) > 1 else 'its'),
-        '', 'Appended; **no row above is edited.** The edition stands beside the file the row\'s File cell names, which is unedited; the new '
-        'cells are read from the edition\'s own head. Bank: relay `data/b775_lines.json`.' if parts else
+        '', 'Appended; **no row above is edited.** The edition is a new file beside its source; neither the source nor the file the row\'s '
+        'File cell names is edited; the new cells are read from the edition\'s own head. Bank: relay `data/b775_lines.json`.' if parts else
         'Appended; **no row above is edited.** Bank: relay `data/b775_lines.json`.']
     if parts:
         L += ['', '| ID | row | File and Version cells as they stand | the source the edition is written from | the edition: version and file '
@@ -282,7 +290,7 @@ def reg_block(key, date, parts, notes, ed):
               '|:--|:--|:--|:--|:--|:--|:--|']
         for pid, ln, c in parts:
             L.append('| %s | `REGISTRY.md:%d` | %s, %s | `%s` | %s (`%s`) | %s | `%s:%d` |' % (
-                pid, ln, c[2], c[3], ed['source'], ed['version'], ed['new_path'], ed['title'], ed['new_path'], ed['vline']))
+                pid, ln, c[2], c[3], ed['source'], ed['version'], ed['new_path'], ed['title'].replace('|', '\\|'), ed['new_path'], ed['vline']))
     for nid, words in notes:
         L += ['', words if nid is None else words]
     L += ['', tag, '', '*Appended by b775. No row above is edited. Nothing deposits.*']
@@ -490,8 +498,10 @@ def run(mode, key, indir, ans_path, edition_file=None):
     oa = dict(O.read(new.get(OT, base[OT]).split(NL)))
     moved = sorted(x for x in set(ob) | set(oa) if (ob.get(x) or {}).get('status') != (oa.get(x) or {}).get('status'))
     want_moved = sorted(pieces['orders'])
-    dirty = [l for l in E.git(PP, 'status', '--porcelain').split(NL) if l.strip()]
-    ed_dirty_ok = (mode == 'dry') or (len(dirty) == 1 and dirty[0][3:].strip() == ed['new_path'] and dirty[0].startswith('??'))
+    dirty = [l for l in E.git(PP, 'status', '--porcelain', '--untracked-files=all').split(NL) if l.strip()]
+    standing = [l for l in dirty if l.startswith('?? ') and STANDING_UNTRACKED.get(l[3:].strip()) == standing_sha(l[3:].strip())]
+    rest = [l for l in dirty if l not in standing]
+    ed_dirty_ok = len(standing) == len(STANDING_UNTRACKED) and (rest == [] if mode == 'dry' else rest == ['?? ' + ed['new_path']])
     ctl = [('the papers` path the worklist`s and b773_errata`s alike', E.PP == K.PP),
            ('each file the key writes is at HEAD in its working bytes (tools/b773_errata.py at_head): %s' % ', '.join(paths), True),
            ('no file the key writes is one of the eighteen sources (%d read from the delivered texts): %s' % (
@@ -511,8 +521,9 @@ def run(mode, key, indir, ans_path, edition_file=None):
            ('the card`s screens over the composed text: %d ; the [Q] word %s' % (scr, wr), scr == 0 and wr == 'READ'),
            ('the edition`s title and version line read: "%s" at :%d' % (ed['title'], ed['vline']),
             bool(ed['title']) and (ed['vline'] > 0 or not pieces['reg'] or mode == 'dry')),
-           ('the papers` working tree clean but for the edition`s new file %s (%d entries)' % (
-               'in the write' if mode == 'write' else '(not read in the dry)', len(dirty)), ed_dirty_ok)]
+           ('the papers` working tree: the %d standing untracked files by their digests (%d found) and %s (other entries %d)' % (
+               len(STANDING_UNTRACKED), len(standing), 'the edition`s new file alone' if mode == 'write' else 'nothing else in the dry', len(rest)),
+            ed_dirty_ok)]
     bad = [r for r in rows if r['verdict'] != 'AGREES']
     ok = all(o for _w, o in ctl) and not bad
     nothing = not new
