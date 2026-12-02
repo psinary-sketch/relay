@@ -654,7 +654,7 @@ NEW_TOOLS = tuple('standing/' + f for f in STANDING_FILES)   # ### the standing 
 FOLD_FILES = tuple(sorted('standing/fold/' + f for f in os.listdir(os.path.join(ROOT, 'tools', 'standing', 'fold')) if f.endswith('.tpl')
                           and f != 'report.tpl')) + ('acts/b775.py',)
 NEW_TOOLS = NEW_TOOLS + FOLD_FILES
-STANDING_VERSION = 'v1.40.1'            # ### entering; (R385)(1)(e) and (g) move VERSION where the plant's repair and the readers' are priced at one hour or less and made at step zero; set at the close
+STANDING_VERSION = 'v1.40.3'            # ### (R385)(1)(e) and (g) moved VERSION at step zero: v1.40.2 (relay 0ecb5479, step 2) and v1.40.3 (relay ff7650e6, step 3), each priced at one hour or less; set at Component 4 by the Edit tool from v1.40.1, the entering version beside it
 STANDING_VERSION_ENTERING = 'v1.40.1'
 LEAN_TREES = (('D:/SIDE-explicit-formula', 'f1bb361f'), ('D:/SIDE-kernel', '4705c562'), ('D:/SIDE-lv-conservation', '803b29d6'))   # ### (R385) SCOPE READ's Lean pins, each main equal to its tracking ref at step zero (scratch wlfacts775.py, 10:23:21Z): SIDE-explicit-formula at v0.47 (f1bb361f), SIDE-kernel at v1.9 (4705c562), SIDE-lv-conservation at v0.15.0 (803b29d6); the other kernels' stated tags added where a Correspondence names them ((4)(c))
 # ### b764 step zero (17:3xZ, after the citation check's dry halted on two Lean paths): the trees are the pins (R374)'s SCOPE READ names for
@@ -725,7 +725,7 @@ C1_RELAY = None              # ### the corrigendum banks ((R385)(1))
 C1_RELAY_B770 = '767a8641'   # ### b770's: the c1 route, events rows (31)-(50) and the worklist's STEPZERO_BANKS (step 11, 23:03:51Z)
 C1_CEILING_TOOL = ()         # ### b765: no ceiling tool -- the ceiling read at step zero in the price table and after Component 2 by a read-only scratch (events (52), 14:13:35Z), banked in no file
 C1_CEILING_TOOL_B764 = ('542354bf',)   # ### b764's, kept beside
-C1_CORR = ''         # ### b775: the corrigendum banks for b774 (Component 1, (R385)(1)), set when made
+C1_CORR = '2d2a7f63'         # ### b775: the corrigendum banks for b774 (Component 1, (R385)(1)), data/b775_corrigendum.txt and .json and the corrigenda bank's row (95), committed at relay 2d2a7f63 (step 9, 11:49:59Z); set at Component 4 by the Edit tool
 C1_CORR_B770 = '4d274231'         # ### b770: the corrigendum banks for b769, data/b770_corrigendum.txt, .json, the landing bank and the corrigenda bank's row (90), with events rows (51)-(52) and the worklist (step 13, 23:09:58Z); its readers checks 8 and the record's composers
 C1_CORR_B769 = '1c4e6109'         # ### b769: the corrigendum banks, data/b769_corrigendum.txt, .json, the landing bank and the corrigenda bank's row (89) (step 7, 19:10:21Z, git show --name-only); b769, before the lock (the Edit tool, 2026-11-26): set where Component 1 left it empty, its readers checks 8 and the record's composers
 C1_CORR_B768 = '1ddea88d'         # ### b768: the corrigendum banks, data/b768_corrigendum.txt, .json, the landing bank and the corrigenda bank's row (88) (step 7, 14:24:20Z)
@@ -762,7 +762,7 @@ CHAIN_WORDS = {}             # ### b758: each CHAIN and PP_CHAIN key's words in 
 C1_RULES = None        # ### LEFT EMPTY BY (R382)(2): the act's one purpose the close rebuilt, no rules bank of this act, data/b756_rules.txt's rows (a)-(c) in force (b772, Component 4: where b771's clause stood). b771's words: LEFT EMPTY BY (R381)(2): b771 writes nothing else of substance; the two keys standing in the repairs bank and its tool, so no rules bank of this act; data/b756_rules.txt's rows (a)-(c) in force (b771, Component 4: where b770's clause (R380)(11) stood, "The standing clauses' bank is not rewritten."; b769's clause (R379)(11) set to b770's before its lock)
 B756_RULES = ('data/b756_rules.txt', '0a151012')   # ### the rule this act works by ((R366)(2)), its bank and b756's commit carrying it; b758: the carry had shifted the path to b757's name, which no commit holds (defect (e))
 RULES_COMMITS = ()
-C1_CEILING = ''      # ### b775 (R385)(3): the ceiling read, 40 hours from the opening row and the hour-20 rule, set when banked
+C1_CEILING = '982274df'      # ### b775 (R385)(3): the ceiling read before the lock, 40 hours from the opening row and the hour-20 rule, data/b775_ceiling.txt by scratch ceil775.py (19:55:20Z, controls 11 of 11), WITHIN THE CEILING, committed at relay 982274df (step 110); set at Component 4 by the Edit tool, and set again where the read is banked again before the lock
 C1_CEILING_B774A = '5d0ed931'      # ### b774 (R384)(3): the ceiling read before the lock, 36 hours from the opening row and the hour-16 rule, data/b774_ceiling.txt by scratch ceil774.py (18:29:32Z, controls 9 of 9), WITHIN THE CEILING, committed at relay 5d0ed931 (step 50); set at Component 4 by the Edit tool after the act part's probe at 20:16:54Z withheld G-DERIVATION-GRADED on it, and set again where the read is banked again before the lock
 C1_CEILING_B770 = '7bdb8198'      # ### b770 (R380)(3), Component 5 (the Edit tool): the ceiling read before the lock, data/b770_ceiling.txt, WITHIN THE CEILING, the close read at 22.69 h from the opening row at b768's 4.85 h from its lock (step 62, 06:27:06Z; scratch ceil770.py, its controls 7 of 7); its readers read first (scratch grep770.py, 06:21:40Z): checks 34 :1333-:1337 (the bank's blob at this commit and its last commit, its foot), record 4 :2318-:2320, the entry :5340 and the report :8568, the four set to b768 at this commit where the carried form read b769
 C1_CEILING_B769 = '2285c3f7'      # ### b769 (R379)(3), Component 5 (the Edit tool): the ceiling read before the lock, data/b769_ceiling.txt, WITHIN THE CEILING, the close read at 20.26 h from the opening row (step 45, 00:54:19Z, events (79)); its readers searched first (Grep with -o, 00:58Z): checks 34 :1300-:1301 (the bank's blob at this commit and its last commit), and a kept b755 text at :6300 and :6303 that record 34's return for b769 passes by
@@ -1553,22 +1553,24 @@ KERNEL_REFS_LEFT = (('SIDE-kernel', 'refs/heads/main', '4705c56214e4635eddd0387c
                     ('SIDE-kernel', 'refs/heads/derivative-engine', '01e5633a12bf08afe8ed79e5b59f3f0350f5274e', ''),
                     ('SIDE-kernel', 'refs/remotes/origin/derivative-engine', '01e5633a12bf08afe8ed79e5b59f3f0350f5274e', ''),
                     ('SIDE-kernel', 'refs/remotes/origin/phase-1.5', '968b311e6a9d19050c8b39496876789a006bd7fe', ''),
-                    ('SIDE-kernel', 'refs/heads/push-b775-lines', '4705c56214e4635eddd0387c86b989fb54def457', ''),
-                    ('SIDE-kernel', 'refs/remotes/origin/push-b775-lines', '4705c56214e4635eddd0387c86b989fb54def457', ''),
-                    ('SIDE-kernel', 'refs/heads/push-b775-row1', '91c599e22f5cf47b6a75ade95e8d6dd0401cdd6c', ''),
-                    ('SIDE-kernel', 'refs/remotes/origin/push-b775-row1', '91c599e22f5cf47b6a75ade95e8d6dd0401cdd6c', ''),
-                    ('SIDE-kernel', 'refs/heads/push-b775-phase', '968b311e6a9d19050c8b39496876789a006bd7fe', ''),
+                    ('SIDE-kernel', 'refs/heads/push-b774-lines', '4705c56214e4635eddd0387c86b989fb54def457', ''),
+                    ('SIDE-kernel', 'refs/remotes/origin/push-b774-lines', '4705c56214e4635eddd0387c86b989fb54def457', ''),
+                    ('SIDE-kernel', 'refs/heads/push-b774-row1', '91c599e22f5cf47b6a75ade95e8d6dd0401cdd6c', ''),
+                    ('SIDE-kernel', 'refs/remotes/origin/push-b774-row1', '91c599e22f5cf47b6a75ade95e8d6dd0401cdd6c', ''),
+                    ('SIDE-kernel', 'refs/heads/push-b774-phase', '968b311e6a9d19050c8b39496876789a006bd7fe', ''),
                     ('SIDE-lv-conservation', 'refs/heads/main', '803b29d6b930cd27e0cee58dc852da79fdf4c92a', ''),
                     ('SIDE-lv-conservation', 'refs/remotes/origin/main', '803b29d6b930cd27e0cee58dc852da79fdf4c92a', ''),
                     ('SIDE-lv-conservation', 'refs/tags/v0.13.0', '23189d060b46394a3996ad20800eb32be51fa614', '8e3bc76cbb326739deaf3e034d9069d82d2407ec'),
                     ('SIDE-lv-conservation', 'refs/tags/v0.14.0', '0e7c3527c8ff693c34126b57d1b1587149e5371c', 'cb0aea56354abb3abda3fdaef28429c6605605d5'),
                     ('SIDE-lv-conservation', 'refs/heads/port-b707', 'cb0aea56354abb3abda3fdaef28429c6605605d5', ''),
                     ('SIDE-lv-conservation', 'refs/remotes/origin/port-b707', 'cb0aea56354abb3abda3fdaef28429c6605605d5', ''),
-                    ('SIDE-lv-conservation', 'refs/heads/push-b775-port', '803b29d6b930cd27e0cee58dc852da79fdf4c92a', ''),
-                    ('SIDE-lv-conservation', 'refs/remotes/origin/push-b775-port', '803b29d6b930cd27e0cee58dc852da79fdf4c92a', ''),
-                    ('SIDE-lv-conservation', 'refs/heads/push-b775-tag', 'cb0aea56354abb3abda3fdaef28429c6605605d5', ''),
-                    ('SIDE-explicit-formula', 'refs/heads/push-b775-rows', 'f1bb361f701d65d871628f93dc972f607d9bd839', ''),
-                    ('SIDE-explicit-formula', 'refs/remotes/origin/push-b775-rows', 'f1bb361f701d65d871628f93dc972f607d9bd839', ''))
+                    ('SIDE-lv-conservation', 'refs/heads/push-b774-port', '803b29d6b930cd27e0cee58dc852da79fdf4c92a', ''),
+                    ('SIDE-lv-conservation', 'refs/remotes/origin/push-b774-port', '803b29d6b930cd27e0cee58dc852da79fdf4c92a', ''),
+                    ('SIDE-lv-conservation', 'refs/heads/push-b774-tag', 'cb0aea56354abb3abda3fdaef28429c6605605d5', ''),
+                    ('SIDE-explicit-formula', 'refs/heads/push-b774-rows', 'f1bb361f701d65d871628f93dc972f607d9bd839', ''),
+                    ('SIDE-explicit-formula', 'refs/remotes/origin/push-b774-rows', 'f1bb361f701d65d871628f93dc972f607d9bd839', ''))
+# ### b775, Component 4 (the Edit tool, 2026-12-02, defect (x)): the carry had shifted b774's ten branch refs above to push-b775-*; set
+# ### back to the names the clones hold (git for-each-ref in each clone, 20:47Z: push-b774-lines, -row1, -phase, -port, -tag, -rows)
 KERNEL_COMMITS_B770 = (('b', 'SIDE-explicit-formula', '1b413384', 'push-b770-proof'),       # ### (4)(b) FromCoefficients.lean (step 33, 01:11:50Z), dispatch 1 KERNEL
                   ('c', 'SIDE-explicit-formula', 'f5e2cec9', 'push-b770-proof'),       # ### (4)(c) SupportPositivity.lean (step 45, 02:01:30Z), refused ahead of a send by the Lean text check
                   ('c_fix', 'SIDE-explicit-formula', 'c8913190', 'push-b770-proof'),   # ### the compact support by an obtain pattern (step 47, 02:09:48Z), dispatch 2 KERNEL
@@ -1733,7 +1735,7 @@ SITTING_GH = ()
 SITTING_SETTINGS = ()
 SITTING_ITEMS = None          # ### no sitting at this act
 SITTING_STATES = {}
-HANDOFF_COMMIT = ''   # ### b775's, written once by tools/standing/handoff.py ((R385)(1)(f), Component 4, its holds from (11)), set when made
+HANDOFF_COMMIT = '2d2a7f63'   # ### b775's, written once by tools/standing/handoff.py ((R385)(1)(f), its holds from (11)) at Component 1 (data/b775_events.txt (23), 11:44:49Z), committed with the corrigendum at relay 2d2a7f63 (step 9); set at Component 4 by the Edit tool
 HANDOFF_COMMIT_B770 = '53a0a2e6'   # ### b770's, written once by tools/standing/handoff.py before the gate ((R380)(13)'s (W) list names HANDOFF.md), 154 lines, 19121 bytes, sha256 73d9d6b02772d9e8 (step 77, 2026-11-27T12:23:56Z), committed alone
 HANDOFF_COMMIT_B769 = 'fdd92da2'   # ### b769's, written once by tools/standing/handoff.py before the gate ((R379)(13)'s (W) list names HANDOFF.md), 154 lines, 18809 bytes, sha256 2b2d99148e589d4f (step 60, 2026-11-26T05:24:07Z), committed alone
 HANDOFF_COMMIT_B768 = '5588d3b5'   # ### b768's, written once by tools/standing/handoff.py before the gate ((R378)(13)'s (W) list names HANDOFF.md), 154 lines, 17037 bytes, sha256 11ee46e64f20f244 (step 89, 2026-11-25T08:15:13Z), committed alone
@@ -1919,8 +1921,10 @@ EF_BRANCHES_ENTERING = ('01fd33c2d7dc62d4702b075de3dda9253c5c2f87', '0395f15d3b2
 # ### small size (item a), 3-9 L9c (item b), 10 L11c (item c), 11-12 L11d and L12 (item d), 13 the closing build from source at ffefddc6
 # ### (restore off, route (i)); a repeat appended where the closing build stops under the hold (set at Component 4, events (106))
 EF_RUNS = ()   # ### LEFT EMPTY BY (R385)(11): nothing built and no dispatch, so no run of SIDE-explicit-formula
-SK_RUNS = (46682886113, 46700088466, 46701732874)   # ### b774 (L)(b), (4)(e), (L)(m), (8): SIDE-kernel's dispatches by run id, in their order: 2 row 1 and the engine at 91c599e2 KERNEL; 5 the statement file at 4705c562 KERNEL; 6 the prints at main 4705c562 KERNEL
-LV_RUNS = (46706604161, 46709233442, 46710880513)   # ### b774 (6), (5)(e), (8): SIDE-lv-conservation's dispatches by run id, in their order: 7 the port at 30adba6c KERNEL; 8 the root files at 803b29d6 KERNEL; 9 the prints at main 803b29d6 KERNEL
+SK_RUNS = ()   # ### LEFT EMPTY BY (R385)(11): nothing built and no dispatch, so no run of SIDE-kernel (b775, Component 4, the Edit tool, defect (v): b774's three runs stood here, kept as SK_RUNS_B774)
+LV_RUNS = ()   # ### LEFT EMPTY BY (R385)(11): nothing built and no dispatch, so no run of SIDE-lv-conservation (b775, Component 4, the Edit tool, defect (v): b774's three runs stood here, kept as LV_RUNS_B774)
+SK_RUNS_B774 = (46682886113, 46700088466, 46701732874)   # ### b774 (L)(b), (4)(e), (L)(m), (8): SIDE-kernel's dispatches by run id, in their order: 2 row 1 and the engine at 91c599e2 KERNEL; 5 the statement file at 4705c562 KERNEL; 6 the prints at main 4705c562 KERNEL
+LV_RUNS_B774 = (46706604161, 46709233442, 46710880513)   # ### b774 (6), (5)(e), (8): SIDE-lv-conservation's dispatches by run id, in their order: 7 the port at 30adba6c KERNEL; 8 the root files at 803b29d6 KERNEL; 9 the prints at main 803b29d6 KERNEL
 EF_RUNS_B770 = (45922049731, 45927530723, 45929106349, 45930524580, 45931997405, 45933086394, 45933637198, 45935483550)   # ### b770 (R380)(4), N1: the act's dispatches of SIDE-explicit-formula by run id, in their order, as rowed in data/b770_dispatch_rows.json (8 rows of kind dispatch, read by scratch ceilfacts770.py 06:22:40Z): 1-6 the steps (b) to (g) with the restore on at 1b413384, c8913190, 5e1c7b72, 97d7285b, b34fdb2e and cc2f3ba8, each COMPILED; 7 the closing build from source at cc2f3ba8 (restore off, route (i)) and 8 its one repeat, each STOPPED UNDER THE HOLD, [C11] (events (72)-(90)); set at Component 5 by the Edit tool, where the carry left it empty
 EF_RUNS_B769 = ()   # ### LEFT EMPTY BY (R379)(9): the dispatch cap 0, no dispatch of SIDE-explicit-formula at this act, so no run id
 EF_RUNS_B768 = (45439584241, 45447787162, 45454217113, 45459715839, 45463999522, 45469187228, 45474141600, 45478679725, 45489301040, 45494658063,
