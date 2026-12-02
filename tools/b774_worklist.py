@@ -995,7 +995,8 @@ CHAIN = (('sz_set', '5657afbd'), ('corr', 'bd296e1b'), ('route_ctl', '3ac187be')
          ('rowgen', '7a1b406b'), ('trail_split', '79da715e'), ('touch', '2b1af23e'), ('score_port', 'b751b73e'), ('heads_tool', '1a6943f1'),
          ('arms_a2', '3f6fa3ec'), ('chain_a2', 'deb94bba'), ('face_tool', '007c3fde'), ('face', '8c17efa1'), ('needles', 'cee53490'),
          ('face2', '1b3483e5'), ('guard', '59b0dc94'), ('face3', 'bb44cf12'), ('req_port', '666bbcf2'), ('n5_port', 'f333d854'),
-         ('face4', '8bc26d96'), ('ceiling', 'b081ee93'))
+         ('face4', '8bc26d96'), ('ceiling', 'b081ee93'), ('chain_ceil', 'b5a25a4e'), ('prevdry', '88ed4ca9'), ('face5', '0b88b209'),
+         ('counts', '8b91c65a'), ('face6', '075c6f46'), ('gate', 'a42acda0'))
 # ### b774, before the lock (the Edit tool, 2026-12-02, data/b774_events.txt (73)): the eleven relay commits after 3f6fa3ec appended by
 # ### git log --reverse 3f6fa3ec..HEAD, each key worded from its subject in the step bank
 # ### b774, Component 4 (the Edit tool, 2026-12-01, after the act part's probe of 23:40:05Z): the five relay commits after 7a1b406b
@@ -1139,7 +1140,13 @@ CHAIN_WORDS.update({'sz_set': 'the worklist given STEPZERO_BANKS and STEPZERO_SC
                     'req_port': 'the required banks and the graded feet of the act module ported from the carried lists of b773 to the banks of this act, events row (71), defect (u) and the guard dry bank',
                     'n5_port': 'the N5 clause on SIDE-lv-conservation read at the commit of v0.15.0 by (6) in two overrides and the face row given the controls of v1.40.0, events row (72), defects (u) and (v) and the scores dry bank',
                     'face4': 'the face written again by its tool from the committed blocks, its write row naming the controls of v1.40.0, the refusals 17 and the defects (a) to (v)',
-                    'ceiling': 'the ceiling read again before the lock by (R384)(3), 12.12 h spent and 23.88 h left of 36, within the ceiling, controls 9 of 9'})
+                    'ceiling': 'the ceiling read again before the lock by (R384)(3), 12.12 h spent and 23.88 h left of 36, within the ceiling, controls 9 of 9',
+                    'chain_ceil': 'the worklist CHAIN given the eleven relay commits after 3f6fa3ec with their words and C1_CEILING set to b081ee93, events rows (73) and (74)',
+                    'prevdry': 'the six prev-mode banks each SOURCES OK and the prev-mode dry CLEAR after the gate first run, the misses second printing with items (18) and (19), events row (75)',
+                    'face5': 'the face written again by its tool from the committed blocks, its paragraph to events row (75)',
+                    'counts': 'events row (76) with the gate clear at its third run, defects (w) and (x), the three count phrases of the face blocks set with no numeral before the noun',
+                    'face6': 'the face written again by its tool from the committed blocks, its three count phrases set and its defects line to (x)',
+                    'gate': 'the gate set, the gate clear at its fourth run and its banks jointly satisfiable, the screens over the fourteen files clean'})
 CHAIN_WORDS_B773 =({'sz_set': 'the worklist given STEPZERO_BANKS and STEPZERO_SCAN at the step-zero commit, before Component 1',
                     'corr': 'b773 at its weight and the corrigendum by (R384)(1), one line each for (a) to (e), the ten rows b773 printed after its append carried whole, the corrigenda row (93) and events rows (19) to (21)',
                     'g1_tool': 'the errata tool for [G1] committed before its run, its rows the lines each text names, its controls planted',
