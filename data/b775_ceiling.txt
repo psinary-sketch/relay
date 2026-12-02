@@ -1,0 +1,66 @@
+b775 -- THE CEILING READ BEFORE THE LOCK, (R385)(3): 40 HOURS FROM THE OPENING ROW, AN EDITION NOT BEGUN BY HOUR 20 NOT BEGUN, READ-ONLY (2026-12-02T19:55:20Z)
+
+## THE CONTROLS
+  (1) the table read whole by its own sum (data/b775_price.txt :49): step zero 0.76 h plus its 28 summed rows at their lower figures, against its lower sum 25.71: 25.71 -> AS WANTED
+  (2) the opening row read from the step rows (step 1, relay 054a13be, 10:35:00) against the table`s opening row 10:35:00 -> AS WANTED
+  (3) (3)`s ceiling and its hour read from the ruling (data/b775_ferry.txt :14): 40 hours from the opening row, an edition not begun by hour 20 not begun; the bar 2026-12-03T06:35:00Z and the end 2026-12-04T02:35:00Z against the table`s line (data/b775_price.txt :52) -> AS WANTED
+  (4) the author`s words read from the preseal bank: 9 appended, 8 after the opening row (11:02:14, 13:26:41, 15:30:08, 15:30:16, 15:43:19, 16:53:03, 17:50:04, 19:31:25) -> AS WANTED
+  (5) the stretches the seat stood idle after a turn`s end until a record came from outside, after the opening row, read from the transcript by their lines: 8, [96348, 98995, 103261, 103262, 103306, 106609, 111460, 111542], against the 8 set at 19:52:39Z: equal -> AS WANTED
+  (6) the eighteen editions read from data/b775_editions.json: WRITTEN 18 of 18, each before the bar of hour 20 (2026-12-03T06:35:00Z), the last P18 at 2026-12-02T17:53:48Z; each one`s papers commit the first papers step row after its write: as the events bank names them -> AS WANTED
+  (7) each row named done is a row of the table and each commit it names a step row: done 27, absent 0 [], unstepped 0 [] ; left 1 (close) ; not summed 0 () -> AS WANTED
+  (8) the close row, b774`s close from its first Component 4 row to its closing row (data/b775_price.txt :48): 12.73 h; this act`s first Component 4 row d32bed2b at 2026-12-02T19:35:49Z -> AS WANTED
+  (9) PLANTED: a read 6.00 h later moves the spent hours and the close by 6.00 h each (9.34 -> 15.34 ; 22.07 -> 28.07), and a read at 30.00 h prints "THE ACT WOULD PASS 40 h AT ITS CLOSE" (the close at 42.73 h) -> AS WANTED
+  (10) PLANTED: an edition written 57 s past the bar read as past it: True -> AS WANTED
+  (11) PLANTED: the finder over six planted records (a record from outside after a tool call, one 360 s after a turn`s end, one before the opening row) finds one stretch of 0.10 h: [(4, 0.1)] -> AS WANTED
+
+## THE ROWS DONE, BY NAME (each row of the table but the close ended; the hours they took stand in the spent hours)
+  step zero    the step-zero banks, relay 38082c81 (step 7) and relay 5d5882c6 (step 8) (events (20))
+  (1)          the corrigendum relay 2d2a7f63 (step 9), the ledger tool relay a3a6cda5 (step 10), its two lines pp 81445149 (step 11) (events (22), (24))
+  composer     tools/b775_edition.py relay 4b2ff813 (step 13), its control relay 1d6c5cd1 (step 14), the eighteen composed (events (26), (27))
+  rows         tools/b775_rows.py relay 00822c07 (step 16), relay 123891d8 (step 17), relay 355576c3 (step 18), the rows banked relay 71caa732 (step 19) (events (28), (29))
+  repository   tools/b775_safe.py relay b5e883b3 (step 59), created, seeded and committed 7775b634, pushed after relay 4f156bf6 (step 60), its read-back banks relay 8a7d53b7 (step 61) (events (88) to (90), (92))
+  sweep        tools/b775_sweep.py relay 2273c02b (step 40), relay 64de45f7 (step 41), relay 86e72e26 (step 42); the sweeps banked relay 8a7d53b7 (step 61) and relay d54d5580 (step 103) (events (64) to (67), (92), (123))
+  P1           written 2026-12-02T15:48:12Z, 5.22 h, day1/ONE_PAGE_PROOF_v2_0.md -> day1/ONE_PAGE_PROOF_v3_0.md v3.0, committed pp c57f4be7 (step 56)
+  P2           written 2026-12-02T15:50:28Z, 5.26 h, phase1.5/spectral/THE_EPSTEIN_CONTROL_OBJECT_v0_2.md -> phase1.5/spectral/THE_EPSTEIN_CONTROL_OBJECT_v1_0.md v1.0, committed pp 64f1f697 (step 58)
+  P3           written 2026-12-02T16:06:52Z, 5.53 h, day1/A_Place_to_Stand.md -> day1/A_Place_to_Stand_v6_0.md v6.0, committed pp 6c95535b (step 62)
+  P4           written 2026-12-02T16:10:30Z, 5.59 h, day1/Which_Structure_Confines_v2_5_0.md -> day1/Which_Structure_Confines_v3_0_0.md v3.0.0, committed pp bc457a50 (step 64)
+  P5           written 2026-12-02T16:11:36Z, 5.61 h, day1/Exhaustive_Enumeration.md -> day1/Exhaustive_Enumeration_v3_0.md v3.0, committed pp fa017d2a (step 65)
+  P6           written 2026-12-02T16:13:46Z, 5.65 h, day1/Spectral_Inertness.md -> day1/Spectral_Inertness_v3_0.md v3.0, committed pp dfa9ad47 (step 67)
+  P7           written 2026-12-02T16:14:49Z, 5.66 h, day1/Seven_Mechanism_Classes.md -> day1/Seven_Mechanism_Classes_v4_0.md v4.0, committed pp ddac8e43 (step 68)
+  P8           written 2026-12-02T16:16:41Z, 5.69 h, day1/Silence_of_Foundations.md -> day1/Silence_of_Foundations_v3_0.md v3.0, committed pp a0ef658d (step 70)
+  P9           written 2026-12-02T16:17:42Z, 5.71 h, day1/Third_Identity_Element.md -> day1/Third_Identity_Element_v3_0.md v3.0, committed pp 6c54cbca (step 71)
+  P10          written 2026-12-02T16:19:37Z, 5.74 h, phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE.md -> phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE_v1_0.md v1.0, committed pp d3fc0d32 (step 73)
+  P11          written 2026-12-02T16:20:44Z, 5.76 h, phase1.5/proofs/THE_UNCONDITIONAL_SURROUND.md -> phase1.5/proofs/THE_UNCONDITIONAL_SURROUND_v1_0.md v1.0, committed pp 49801a6b (step 75)
+  P12          written 2026-12-02T16:24:07Z, 5.82 h, phase1.5/proofs/INDEX_ARITY_AT_THE_CRITICAL_LINE.md -> phase1.5/proofs/INDEX_ARITY_AT_THE_CRITICAL_LINE_v1_0.md v1.0, committed pp aa4e728d (step 76)
+  P13          written 2026-12-02T16:26:00Z, 5.85 h, phase1.5/proofs/THE_RESIDUE_OF_RH.md -> phase1.5/proofs/THE_RESIDUE_OF_RH_v2_0.md v2.0, committed pp 5a956ec3 (step 78)
+  P14          written 2026-12-02T16:28:42Z, 5.89 h, phase1.5/spectral/BALANCE_AND_POSITIVITY.md -> phase1.5/spectral/BALANCE_AND_POSITIVITY_v1_0_0.md v1.0.0, committed pp 62b3f529 (step 79)
+  P15          written 2026-12-02T16:30:49Z, 5.93 h, phase1.5/simplicity/SIMPLICITY_OF_RIEMANN_ZEROS.md -> phase1.5/simplicity/SIMPLICITY_OF_RIEMANN_ZEROS_v2_0_0.md v2.0.0, committed pp 4ca9926d (step 81)
+  P16          written 2026-12-02T16:31:55Z, 5.95 h, phase1.5/rcurve/R_CURVE_CRITERION.md -> phase1.5/rcurve/R_CURVE_CRITERION_v1_0_0.md v1.0.0, committed pp b1ccf741 (step 82)
+  P17          written 2026-12-02T16:33:54Z, 5.98 h, phase1.5/deep-structure/THE_TWO_THREE_SUBSTRATE_AND_THE_TRIVIUM_v0_2.md -> phase1.5/deep-structure/THE_TWO_THREE_SUBSTRATE_AND_THE_TRIVIUM_v1_0.md v1.0, committed pp 47609eee (step 84)
+  P18          written 2026-12-02T17:53:48Z, 7.31 h, phase1.5/method/INVARIANCE_BARRIERS.md -> phase1.5/method/INVARIANCE_BARRIERS_v2_0.md v2.0, committed pp 80a948c9 (step 97)
+  (6)          tools/b775_lines.py relay d607be42 (step 46), relay c86b7a0a (step 47), relay cc3083ca (step 50), relay c21bf203 (step 51), relay 6430b693 (step 52), relay 3201becc (step 54); each text`s lines in its edition`s papers commit (data/b775_lines.txt)
+  (4)(f)       tools/b775_litbank.py relay 129f41a1 (step 90), relay b0f6163d (step 92), relay 802fcc1b (step 93); the bank relay 6dc38991 (step 94); the marks pp 4e397230 (step 95) (events (113) to (118))
+  (T)(8)       tools/b775_t8search.py relay 6f0a1a65 (step 99), relay d15b829f (step 100), relay 58bcec7a (step 101), relay 3cc4a89d (step 102); the search relay d54d5580 (step 103) and its fourth form over drive D relay ff936bcc (step 104); the found bank relay 75a9d04d (step 105); the word relay 93c81a34 (step 106) (events (120) to (128))
+
+## THE ROWS LEFT, AT THE TABLE`S FIGURES (data/b775_price.json)
+  close        12.73 h (upper 12.73 h ; no dispatch)
+
+## THE WAITS, APART FROM THE HOURS: THE SEAT IDLE AFTER A TURN`S END UNTIL A RECORD CAME FROM OUTSIDE (the transcript of session 3ef8998a, by line)
+  :96348 at 12:21:17Z, the author`s "continue", after the seat`s turn ended at 12:18:42Z (:96345): 0.04 h
+  :98995 at 13:26:08Z, the author`s word, pasted, after the seat`s turn ended at 13:18:26Z (:98993): 0.13 h
+  :103261 at 15:24:53Z, the author`s word, pasted, after the seat`s turn ended at 15:24:53Z (:103259): 0.00 h
+  :103262 at 15:24:53Z, the author`s message, after the seat`s turn ended at 15:24:53Z (:103259): 0.00 h
+  :103306 at 15:29:05Z, the author`s word, pasted, after the seat`s turn ended at 15:26:22Z (:103299): 0.05 h
+  :106609 at 16:52:17Z, the author`s word, pasted, after the seat`s turn ended at 16:40:48Z (:106607): 0.19 h
+  :111460 at 19:11:41Z, the host`s notice of a background task, after the seat`s turn ended at 19:08:08Z (:111456): 0.06 h
+  :111542 at 19:31:10Z, the author`s word, pasted, after the seat`s turn ended at 19:13:24Z (:111540): 0.30 h
+  the seat idle in all: 0.76 h over 8 stretches; each word of the author that came within a turn (queued) left no stretch
+
+## THE READING
+  spent from the opening row (2026-12-02T10:35:00Z, step 1) to 2026-12-02T19:55:20Z: 9.34 h
+  the last edition begun: P18, written at 2026-12-02T17:53:48Z, 7.31 h from the opening row, before the bar of (3) at 2026-12-03T06:35:00Z (hour 20); editions written 18 of 18, none carried by the bar, none dropped by (3)`s default; no dispatch and no build ((11))
+  the ceiling: 40 h from the opening row, to 2026-12-04T02:35:00Z ((3); the amendment rows move no hour)
+  left: 30.66 h of 40 h (no reserve named by (R385)(3))
+  the close at the table`s close row from this read (data/b775_price.txt :48: b774`s close, 12.73 h): the close at 22.07 h from the opening row: within the ceiling
+
+### ### **THE CEILING READ BEFORE THE LOCK ((R385)(3), read-only, 19:55:20Z): SPENT 9.34 h FROM THE OPENING ROW ; THE LAST EDITION BEGUN, P18, WRITTEN AT 17:53:48Z, 7.31 h FROM THE OPENING ROW ; EDITIONS 18 OF 18, NONE CARRIED BY THE BAR ; LEFT 30.66 h OF 40 h ; IDLE 0.76 h IN 8 STRETCHES ; THE CLOSE AT THE TABLE`S 12.73 h, 22.07 h FROM THE OPENING ROW ; WITHIN THE CEILING.**
