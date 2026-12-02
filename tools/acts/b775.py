@@ -2875,7 +2875,7 @@ _K8_B773_TAIL = [
 #⟪END⟫
 #⟪SECTION record 5⟫
                 corr_repeat=ci[5], corr_row=co.get('row', co.get('corrigenda_row')),   # ### b771 (08:59Z): b771's json names it corrigenda_row (data/b771_corrigendum.json :17, row (91)), b770's row (:202)
-                corr_postseal=0,   # ### b771 (the Edit tool, 04:53Z): b770 wrote no post-seal events bank at its halt; (6) appended data/b770_events_postseal.txt at this act (p6 below)
+                corr_postseal=int((re.search(r'EVENTS \d+, POST-SEAL (\d+), DEFECTS', rdn('%s_corrigendum.txt' % ACT) or '') or [0, 0])[1]),   # ### b775, Component 4 (the Edit tool, 2026-12-02, the touch read): b774's post-seal events read from the foot (data/b775_corrigendum.txt :46, POST-SEAL 17), where b771's 0 stood (b771 (04:53Z): b770 wrote no post-seal events bank at its halt), a foot without the group reading 0
                 # ### b771, Component 4 (the Edit tool, 08:50Z; the entry's first dry, 08:47:56Z, stopped here on 'str' object has no attribute
                 # ### 'get'): b771's corrigendum json gives `findings` as the owed word ("owed with b771's record"), where b770's gave a dict of
                 # ### three figures; so the figures are summed from its two banks' rows (events and defects: claim 10, close 205, repeat 190, the
@@ -6753,7 +6753,7 @@ def _finding_text_b775(f, S, rep, tot):
          'from its lock to its close, %.2f of them waiting, its close %.2f hours from its opening Component 4 row; its ceiling read before the lock at '
          '%.2f hours; its suite ahead of the push %s of %s, %s failing, %s withheld by the author’s word; the remote heads %s of %s; its scores %s of '
          '%s, %s refuted; the middle cut %s statements and definitions, %s as drafted, %s with a change and %s not compiled; %s prints. Its banks by '
-         'count, each item CLAIM or CLOSE and NEW or REPEAT: %s items -- events %s, defects %s; CLAIM %s, CLOSE %s, %s repeats. THE CORRIGENDUM, ten '
+         'count, each item CLAIM or CLOSE and NEW or REPEAT: %s items -- events %s, post-seal %s, defects %s; CLAIM %s, CLOSE %s, %s repeats. THE CORRIGENDUM, ten '
          'items (a) to (j), one line each in the corrigendum bank, each read as (1) gives it, (e) and (g) made at step zero and (i) and (j) by the '
          'ledger tool. Claims of (R385)(1) a bank reads otherwise: none. The corrigenda bank appended at row (%s) (relay data/b775_corrigendum.txt, '
          'relay %s).' % (
@@ -6762,8 +6762,10 @@ def _finding_text_b775(f, S, rep, tot):
              float(w_['ceiling_read_before_lock_hours']), w_['suites'][0][0], w_['suites'][0][1], w_['suite_failing'], ', '.join(w_['suite_withheld']),
              w_['remote_heads'][0], w_['remote_heads'][1], w_['scores'][0], w_['scores'][1], ' and '.join(w_['refuted']),
              w_['middle_cut']['statements'], w_['middle_cut']['as_drafted'], w_['middle_cut']['with_a_change'], w_['middle_cut']['not_compiled'],
-             w_['prints'], f['corr_items'], f['corr_events'], f['corr_defects'], f['corr_claim'], f['corr_close'], f['corr_repeat'],
-             co_.get('corrigenda_row'), (K.C1_CORR or '-')[:8]), '',
+             w_['prints'], f['corr_items'], f['corr_events'], f['corr_postseal'], f['corr_defects'], f['corr_claim'], f['corr_close'], f['corr_repeat'],
+             co_.get('corrigenda_row'), (K.C1_CORR or '-')[:8]) if int(f['corr_items']) == int(f['corr_events']) + int(f['corr_postseal']) + int(f['corr_defects'])
+         else sys.exit('### THE CORRIGENDUM`S FOOT DOES NOT SUM: ITEMS %s AGAINST EVENTS %s, POST-SEAL %s AND DEFECTS %s -- NOTHING COMPOSED' % (
+             f['corr_items'], f['corr_events'], f['corr_postseal'], f['corr_defects'])), '',
          '**The price and the ceiling** ((R385)(3)): the price table banked at step zero before Component 1 from the banked rates, each edition of '
          '(4), the repository and its two generated files of (5), the sweep by the count of pairs and the lines of (6), with this act’s close at '
          'b774’s %.2f hours: step zero %s h; the lower sum %s h against the ceiling of %d h, within; the upper sum %s h; %d editions, none dropped; no '
@@ -9633,6 +9635,7 @@ def _trail_text_b775():
     _rf_ = [b for b in re.split(r'(?m)^(?=### CALL )', _aa_) if b.startswith('### CALL ') and re.search(r'(?m)^RESULT [^\n]*hook error: REFUSED', b)]
     n_ref = sum(_qc_(b)['prompts'] for b in _rf_)
     n_ans = _qc_(_aa_)['prompts'] - n_ref
+    n_put_ = sum(1 for i_ in range(1, 41) if rdn('%s_put_%d.json' % (ACT, i_), optional=True))   # ### the composer's banks, as the entry counts them (record 34)
     _r, _n, sh = seal_hashes()
     f = _figs()
     _guard(f)
@@ -9698,7 +9701,8 @@ def _trail_text_b775():
              'references and %d rows marked, every other byte as written, nothing fetched; each reference not read listed in the closing for the '
              'author’s fetch (relay data/b775_litbank.txt, data/b775_litbank_marks.txt).' % (lb_['entries'], lb_['not_read'], mk_['refs'], mk_['rows']), '',
              '**(T)(8)**, the correlation study’s data: %s, as the seat reads it and the author’s word holds -- a script found, no list and no zeros '
-             'of the study’s functions, the figures not reproduced, nothing run (relay data/b775_t8_search.txt, data/b775_t8_found.txt).' % ap_(t8_['branch']), '',
+             'of the study’s functions, the figures not reproduced, nothing run (relay data/b775_t8_search.txt, data/b775_t8_found.txt).' % (
+                 lambda s_: s_[:1].lower() + s_[1:])(ap_(t8_['branch'])), '',   # ### b775 (the Edit tool, the touch read): the bank's sentence opens with a capital, carried here into a sentence
              '**The ceiling:** the lower sum %s h against the ruled %d h at step zero, within. Read before the lock at %s, %s h spent, the last edition '
              'begun, text [%s], at %s, %s h left of %d, the seat idle %s h, %s (relay data/b775_price.txt, data/b775_ceiling.txt).' % (
                  f['pr_lower'], f['pr_ceiling'], f['ce_at'], f['ce_spent'], str(f['ce_row'])[1:], f['ce_last'], f['ce_left'], f['ce_ceiling'], f['ce_idle'],
@@ -9721,9 +9725,12 @@ def _trail_text_b775():
                                                                                                   __import__('standing.counter', fromlist=['refusals_line']).refusals_line(ACT)), '',
              '**Act root:** b775 `%s` (previous `%s`, b774’s; relay data/act_roots.txt), computed after the last bank it names, every one of them LF and committed and '
              'pushed at the commit it records (G-ROOT-BANKS-COMMITTED).' % ((J or {}).get('root'), (J or {}).get('previous')), '',
-             '**Prompts to the author:** %d question%s in %d call%s before the root%s (relay data/b775_author_answers.txt).' % (
+             '**Prompts to the author:** %d question%s in %d call%s before the root%s (relay data/b775_author_answers.txt); beside them, %d question%s put '
+             'through the composer before the seal, each banked by tools/standing/rootprompt.py put, printed to the author in text and answered in the '
+             'author’s words (relay data/b775_put_1.json to data/b775_put_%d.json; data/b775_author_words_preseal.txt).' % (
                  n_ans, '' if n_ans == 1 else 's', len(_calls()) - len(_rf_), '' if len(_calls()) - len(_rf_) == 1 else 's', (
-                     ' (and %d refused at the hook before it was shown, put again through the composer)' % n_ref) if n_ref else ''), '',
+                     ' (and %d refused at the hook before it was shown, put again through the composer)' % n_ref) if n_ref else '',
+                 n_put_, '' if n_put_ == 1 else 's', n_put_), '',   # ### b775 (the Edit tool, the touch read): the composer's thirteen, which the answers bank does not hold
              '**The standing clauses:** relay data/standing_clauses_v9.txt; tools/standing/ at %s.' % f['ver'], '']
     aw = AC.author_words_section(ACT)   # ### the author's word after the seal, from its bank, verbatim
     rows_ += ['**' + aw[0][4:].rstrip(':') + ':**'] + ['> ' + l[4:] if l.startswith('    ') else '> ' + l for l in aw[1:]] + ['']

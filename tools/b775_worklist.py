@@ -1003,8 +1003,10 @@ CHAIN = (
     ('st108', 'c98ca0ed'), ('st109', 'c774d915'), ('st110', '982274df'), ('st111', 'c59767f6'), ('st112', 'f09feab7'), ('st113', '7d2e936d'),
     ('st114', 'f200544e'), ('st115', 'c5de1259'), ('st116', 'df27dbf3'), ('st117', '992b91c6'), ('st118', 'fdde8629'), ('st119', '34d30f96'),
     ('st120', '5a6c2b91'), ('st121', '2232568f'), ('st122', '259ae732'), ('st123', 'cfee9704'), ('st124', '4b07a582'),
-    ('st125', '3e5c2152'),
+    ('st125', '3e5c2152'), ('st126', '65b1d0f3'), ('st127', '18208c81'), ('st128', 'ac36020e'),
 )
+# ### b775, Component 4 (the Edit tool, 2026-12-02, the touch read, data/b775_touch.txt (17)): the three relay commits after 3e5c2152 from the
+# ### step bank's rows 126 to 128, their words from their subjects
 # ### b775, Component 4 (the Edit tool, 2026-12-02, before the touch read, data/b775_events.txt (148)): the four relay commits after
 # ### 2232568f appended from the step bank's rows 122 to 125 (git log --reverse 2232568f..HEAD read by scratch chainchk775.py), each key
 # ### worded from its subject
@@ -1217,6 +1219,9 @@ CHAIN_WORDS.update({
     'st123': 'event (144) and defect (z) with C1_RELAY and C1_PP set for the act part of the suite',
     'st124': 'events (145) and (146) and defect a prime with four arms ported and the step-zero deletes line',
     'st125': 'event (147) and defect b prime with the rowgen bank, its hashes and the late step-zero line',
+    'st126': 'event (148) with CHAIN given steps 122 to 125 before the touch read',
+    'st127': 'event (149) with the summary of 22:27:19Z and the trail dry refused by its roster guard on the Resolved line',
+    'st128': 'the trail composer giving the three held orders of T7 in words with its own refusal before the roster guard',
 })
 CHAIN_WORDS_B774 = ({'sz_set': 'the worklist given STEPZERO_BANKS and STEPZERO_SCAN at the step-zero commit, before Component 1',
                     'corr': 'b774 at its weight and the corrigendum by (R385)(1), one line each for (a) to (n), b774 rows (161) to (176) and its defects z, a prime and b prime carried whole, the corrigenda row (94) and events rows (23) and (24)',
