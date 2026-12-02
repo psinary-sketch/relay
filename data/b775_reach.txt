@@ -1,0 +1,155 @@
+b775 -- (R385)(4)(b): EACH ROW`S PRINCIPAL NAME READ AGAINST THE AXIOM PRINT AT ITS TAG (2026-12-02T12:42:31Z)
+
+### written by tools/b775_fields.py reach, committed before its run (N2). Read: data/b775_rows.json (the row tool`s bank), each tag run`s axioms file
+### confirmed whole by the sha256 data/b774_dispatch_rows.json records for its run; the kernels` files at the tags` commits by git show in their clones, read
+### only. A row at v0.46 or v1.8 is read at v0.47 or v1.9 (text [2]`s cells follow the row tool). No clone or download path written.
+
+## THE PRINTS AT THE TAGS: kernel | tag | commit | run | the axioms file`s lines and sha256 | prints
+  SIDE-explicit-formula | v0.47 | f1bb361f | run 46696087455 | 2262 lines, sha256 d4628d97cc4965ef, equal to the record | 2146 prints
+  SIDE-kernel | v1.9 | 4705c562 | run 46701732874 | 71 lines, sha256 c949f7850fc4aa16, equal to the record | 71 prints
+  SIDE-lv-conservation | v0.15.0 | 803b29d6 | run 46710880513 | 81 lines, sha256 ff0e5660ba5ad351, equal to the record | 46 prints
+
+## BY KERNEL: outcome counts over the principal names
+  SIDE-explicit-formula    FOUND 208 ; UNREACHED 39
+  SIDE-kernel              FOUND 78 ; UNREACHED 49
+  SIDE-lv-conservation     FOUND 59 ; UNREACHED 25
+  OTHER                    NOT READ BY THIS ROUTE 33
+
+## BY PAPER: names | the profiles found | unreached | at kernels this route does not read | each found within the standard three
+  P1   names  29 | [propext, Classical.choice, Quot.sound] x23 | unreached 6 | other kernels 0 | WITHIN
+  P2   names  77 | [propext, Classical.choice, Quot.sound] x71; [propext] x2; none x1 | unreached 3 | other kernels 0 | WITHIN
+  P3   names  70 | [propext, Classical.choice, Quot.sound] x36; [propext, Quot.sound] x2; none x3 | unreached 27 | other kernels 2 | WITHIN
+  P4   names  16 | [propext, Classical.choice, Quot.sound] x16 | unreached 0 | other kernels 0 | WITHIN
+  P5   names   9 | [propext, Classical.choice, Quot.sound] x5; [propext, Quot.sound] x2; none x1 | unreached 1 | other kernels 0 | WITHIN
+  P6   names   9 | [propext, Classical.choice, Quot.sound] x7 | unreached 2 | other kernels 0 | WITHIN
+  P7   names  12 | [propext, Classical.choice, Quot.sound] x5; none x3 | unreached 3 | other kernels 1 | WITHIN
+  P8   names  15 | [propext, Classical.choice, Quot.sound] x9; none x1 | unreached 5 | other kernels 0 | WITHIN
+  P9   names  14 | [propext, Classical.choice, Quot.sound] x3; none x1 | unreached 6 | other kernels 4 | WITHIN
+  P10  names  41 | [propext, Classical.choice, Quot.sound] x26; none x3 | unreached 8 | other kernels 4 | WITHIN
+  P11  names  52 | [propext, Classical.choice, Quot.sound] x38; none x2 | unreached 12 | other kernels 0 | WITHIN
+  P12  names  18 | [propext, Classical.choice, Quot.sound] x9; [propext, Quot.sound] x1; none x2 | unreached 6 | other kernels 0 | WITHIN
+  P13  names  34 | [propext, Classical.choice, Quot.sound] x15 | unreached 18 | other kernels 1 | WITHIN
+  P14  names  15 | [propext, Classical.choice, Quot.sound] x8 | unreached 5 | other kernels 2 | WITHIN
+  P15  names  29 | [propext, Classical.choice, Quot.sound] x22; none x1 | unreached 5 | other kernels 1 | WITHIN
+  P16  names  12 | [propext, Classical.choice, Quot.sound] x9; none x1 | unreached 0 | other kernels 2 | WITHIN
+  P17  names  19 | none found | unreached 3 | other kernels 16 | WITHIN
+  P18  names  20 | [propext, Classical.choice, Quot.sound] x14; none x3 | unreached 3 | other kernels 0 | WITHIN
+
+## THE NAMES UNREACHED, EACH WITH ITS PAPER AND LABEL: paper | label | full name | kernel tag | outcome
+  P1   C1 SIDEExplicitFormula.B321.classK (SIDE-explicit-formula v0.47) UNREACHED
+  P1   C2 SIDEExplicitFormula.B321.h2_sign (SIDE-explicit-formula v0.47) UNREACHED
+  P1   C6 SIDEExplicitFormula.Schema.Family.family_theorem (SIDE-explicit-formula v0.47) UNREACHED
+  P1   C25 MechanismClass (SIDE-kernel v1.9) UNREACHED
+  P1   C26 produces_offline (SIDE-kernel v1.9) UNREACHED
+  P1   C28 SIDEExplicitFormula.B321.ch_iff_rh (SIDE-explicit-formula v0.47) UNREACHED
+  P2   §2 SIDEExplicitFormula.B321.classK (SIDE-explicit-formula v0.47) UNREACHED
+  P2   §2 SIDEExplicitFormula.B321.h2_sign (SIDE-explicit-formula v0.47) UNREACHED
+  P2   §3 SIDEExplicitFormula.Window.windowK (SIDE-explicit-formula v0.47) UNREACHED
+  P3   K1 SIDEExplicitFormula.B321.h2_sign (SIDE-explicit-formula v0.47) UNREACHED
+  P3   K4 SIDEExplicitFormula.B321.ch_iff_rh (SIDE-explicit-formula v0.47) UNREACHED
+  P3   T3 seven_classes (SIDE-kernel v1.9) UNREACHED
+  P3   T6 CartanBridge.output_stage_exhaustiveness_proved (SIDE-kernel v1.9) UNREACHED
+  P3   T8 techne_kernel_voice2.c2_forces_half (SIDE-kernel v1.9) UNREACHED
+  P3   T8 techne_kernel_voice3.reflect_fixed_iff (SIDE-kernel v1.9) UNREACHED
+  P3   T8 techne_kernel_voice5.modular_forces_half (SIDE-kernel v1.9) UNREACHED
+  P3   T8 techne_kernel_voice6.self_adjoint_forces_half (SIDE-kernel v1.9) UNREACHED
+  P3   T8 voice1_balance (SIDE-kernel v1.9) UNREACHED
+  P3   T8 voice2_conjugation (SIDE-kernel v1.9) UNREACHED
+  P3   T8 voice3_reflect_fixed (SIDE-kernel v1.9) UNREACHED
+  P3   T8 voice4_S_fixed (SIDE-kernel v1.9) UNREACHED
+  P3   T8 voice5_spectral_offset (SIDE-kernel v1.9) UNREACHED
+  P3   T9 structural_exhaustiveness_proved (SIDE-kernel v1.9) UNREACHED
+  P3   T10 Trivium.stormer_bound (SIDE-kernel v1.9) UNREACHED
+  P3   T11 Trivium.card_seven (SIDE-kernel v1.9) UNREACHED
+  P3   I2 SIDEExplicitFormula.RegisterDepth.not_register1 (SIDE-explicit-formula v0.47) UNREACHED
+  P3   I5 techne_kernel_cross_exclusion.coupling_strength_zero (SIDE-kernel v1.9) UNREACHED
+  P3   I5 techne_kernel_cross_exclusion.cross_class_exclusion (SIDE-kernel v1.9) UNREACHED
+  P3   L1 PerpendicularCrossing.proved_infrastructure (SIDE-kernel v1.9) UNREACHED
+  P3   L1 SpectralCannon.deriv_fe (SIDE-kernel v1.9) UNREACHED
+  P3   L1 SpectralCannonFull.schwarz_deriv (SIDE-kernel v1.9) UNREACHED
+  P3   S9 SIDEExplicitFormula.Keiper.liCoeff_succ_eq_keiperSum (SIDE-explicit-formula v0.47) UNREACHED
+  P3   P1 SIDEExplicitFormula.Simplicity.simplicity (SIDE-explicit-formula v0.47) UNREACHED
+  P3   P1 SIDEExplicitFormula.Simplicity.simplicity_iff (SIDE-explicit-formula v0.47) UNREACHED
+  P3   P2 SIDEExplicitFormula.Doubling.positivity_not_imp_simplicity (SIDE-explicit-formula v0.47) UNREACHED
+  P3   P3 SIDEExplicitFormula.Simplicity.exceptional_mass_le_third (SIDE-explicit-formula v0.47) UNREACHED
+  P5   M5 structural_exhaustiveness_proved (SIDE-kernel v1.9) UNREACHED
+  P6   P1 ProductFormula.product_formula_prime_pow (SIDE-kernel v1.9) UNREACHED
+  P6   P2 ProductFormula.product_formula_global (SIDE-kernel v1.9) UNREACHED
+  P7   C2 seven_classes (SIDE-kernel v1.9) UNREACHED
+  P7   C5 structural_exhaustiveness_proved (SIDE-kernel v1.9) UNREACHED
+  P7   C11 SIDEExplicitFormula.B321.ch_iff_rh (SIDE-explicit-formula v0.47) UNREACHED
+  P8   S2 SilenceTheorem.not_universal_of_kappa_positive (SIDE-kernel v1.9) UNREACHED
+  P8   S3 SilenceTheorem.Instances.distinguishing_not_universal (SIDE-kernel v1.9) UNREACHED
+  P8   S4 SilenceTheorem.Instances.product_formula_kappa_zero (SIDE-kernel v1.9) UNREACHED
+  P8   S4 SilenceTheorem.Instances.distributive_kappa_zero (SIDE-kernel v1.9) UNREACHED
+  P8   S8 SIDEExplicitFormula.RegisterDepth.not_register1 (SIDE-explicit-formula v0.47) UNREACHED
+  P9   I2 Enumera.F2_gap_free (SIDE-kernel v1.9) UNREACHED
+  P9   I3 Enumera.F3_stormer_1 (SIDE-kernel v1.9) UNREACHED
+  P9   I3 Enumera.F3_stormer_4 (SIDE-kernel v1.9) UNREACHED
+  P9   I3b Trivium.stormer_bound (SIDE-kernel v1.9) UNREACHED
+  P9   I5b Enumera.F12_bij (SIDE-kernel v1.9) UNREACHED
+  P9   I6 Enumera.F4_norm (SIDE-kernel v1.9) UNREACHED
+  P10  §1 SIDEExplicitFormula.B321.ch_iff_rh (SIDE-explicit-formula v0.47) UNREACHED
+  P10  R9 structural_exhaustiveness_proved (SIDE-kernel v1.9) UNREACHED
+  P10  S1 SIDEExplicitFormula.RegisterDepth.not_register1 (SIDE-explicit-formula v0.47) UNREACHED
+  P10  S3 SIDEExplicitFormula.RegisterDepth.register5_output_holds (SIDE-explicit-formula v0.47) UNREACHED
+  P10  S4 SIDEExplicitFormula.RegisterDepth.mellin_Phi_eq_zero_of_re_le_one (SIDE-explicit-formula v0.47) UNREACHED
+  P10  T1 SIDELvConservation.RegisterPentagon.ZeroActingPairing (SIDE-lv-conservation v0.15.0) UNREACHED
+  P10  T2 SIDELvConservation.RegisterPentagon.XRealization (SIDE-lv-conservation v0.15.0) UNREACHED
+  P10  D2 SIDELvConservation.RegisterPentagon.SimplicityFamilySpec (SIDE-lv-conservation v0.15.0) UNREACHED
+  P11  A2 SIDEExplicitFormula.B321.ch_iff_rh (SIDE-explicit-formula v0.47) UNREACHED
+  P11  F4 techne_kernel_voice2.symmetries_agree_iff (SIDE-kernel v1.9) UNREACHED
+  P11  F4 techne_kernel_voice3.reflect_fixed_iff (SIDE-kernel v1.9) UNREACHED
+  P11  F4 techne_kernel_voice5.modular_forces_half (SIDE-kernel v1.9) UNREACHED
+  P11  F5 techne_kernel_voice6.self_adjoint_forces_half (SIDE-kernel v1.9) UNREACHED
+  P11  F7 produces_offline (SIDE-kernel v1.9) UNREACHED
+  P11  J3 SIDEExplicitFormula.RegisterDepth.mellin_Phi_eq_zero_of_re_le_one (SIDE-explicit-formula v0.47) UNREACHED
+  P11  J4 SIDEExplicitFormula.RegisterDepth.lvh2_corrected_iff (SIDE-explicit-formula v0.47) UNREACHED
+  P11  X1 techne_kernel.ExhaustiveCatalogue (SIDE-kernel v1.9) UNREACHED
+  P11  X2 SIDEBridge.xi_catalogue (SIDE-kernel v1.9) UNREACHED
+  P11  H4 ZetaZeroFree (SIDE-explicit-formula v0.47) UNREACHED
+  P11  S2 SIDEExplicitFormula.transversalityWidth (SIDE-explicit-formula v0.47) UNREACHED
+  P12  E2 SIDELvConservation.RegisterPentagon.edge_drift_neg_for_signNeutral (SIDE-lv-conservation v0.15.0) UNREACHED
+  P12  C2 SIDELvConservation.Genus5Confinement.e8_confined (SIDE-lv-conservation v0.15.0) UNREACHED
+  P12  C2 SIDELvConservation.Genus5Confinement.w16_confined (SIDE-lv-conservation v0.15.0) UNREACHED
+  P12  C2 SIDELvConservation.Genus5Confinement.golay_confined (SIDE-lv-conservation v0.15.0) UNREACHED
+  P12  B1 SIDELvConservation.CompositionBarrier.barrier_witnesses (SIDE-lv-conservation v0.15.0) UNREACHED
+  P12  D1 SIDEExplicitFormula.Doubling.doubling_holds (SIDE-explicit-formula v0.47) UNREACHED
+  P13  A3 SIDEExplicitFormula.PageConverses.register4_positivity_liCoeff_iff_rh (SIDE-explicit-formula v0.47) UNREACHED
+  P13  B2 SIDELvConservation.RegisterPentagon.edge_drift_neg_for_signNeutral (SIDE-lv-conservation v0.15.0) UNREACHED
+  P13  B3 SIDELvConservation.RegisterPentagon.signNeutral_not_eulerConsuming (SIDE-lv-conservation v0.15.0) UNREACHED
+  P13  B4 SIDELvConservation.RegisterPentagon.zeroActingPairing_ledger_not_signNeutral (SIDE-lv-conservation v0.15.0) UNREACHED
+  P13  B4 SIDELvConservation.RegisterPentagon.dhModelLedger_no_pairing (SIDE-lv-conservation v0.15.0) UNREACHED
+  P13  T1 SIDELvConservation.RegisterPentagon.ZeroActingPairing (SIDE-lv-conservation v0.15.0) UNREACHED
+  P13  T3 SIDEExplicitFormula.ResidueDischarge.register4_positivity_liCoeff_imp_rh (SIDE-explicit-formula v0.47) UNREACHED
+  P13  T5 SIDELvConservation.RegisterPentagon.transfer_obstruction_is_the_two_geometric_clauses (SIDE-lv-conservation v0.15.0) UNREACHED
+  P13  T5 SIDELvConservation.RegisterPentagon.exactly_two_clauses_obstruct (SIDE-lv-conservation v0.15.0) UNREACHED
+  P13  T6 SIDELvConservation.RegisterPentagon.XRealization (SIDE-lv-conservation v0.15.0) UNREACHED
+  P13  T6 SIDELvConservation.RegisterPentagon.xRealization_to_zeroActingPairing (SIDE-lv-conservation v0.15.0) UNREACHED
+  P13  T8 SIDELvConservation.RegisterPentagon.positivity_free_obstruction_is_zeroRealization (SIDE-lv-conservation v0.15.0) UNREACHED
+  P13  F2 SIDELvConservation.RegisterPentagon.certifiedPartialInhabitant (SIDE-lv-conservation v0.15.0) UNREACHED
+  P13  F2 SIDELvConservation.RegisterPentagon.partial_mono (SIDE-lv-conservation v0.15.0) UNREACHED
+  P13  F3 SIDELvConservation.RegisterPentagon.coverage_boundary_exact (SIDE-lv-conservation v0.15.0) UNREACHED
+  P13  F3 SIDELvConservation.RegisterPentagon.detection_threshold_mono (SIDE-lv-conservation v0.15.0) UNREACHED
+  P13  T9 SIDELvConservation.RegisterPentagon.no_asset_realizes_zeroSpectrum (SIDE-lv-conservation v0.15.0) UNREACHED
+  P13  T9 SIDELvConservation.RegisterPentagon.location_owned_spectrum_not (SIDE-lv-conservation v0.15.0) UNREACHED
+  P14  B1 voice1_balance (SIDE-kernel v1.9) UNREACHED
+  P14  B1 c2_exclusion (SIDE-kernel v1.9) UNREACHED
+  P14  P3 SIDEExplicitFormula.LiWeil.li_identity_sym (SIDE-explicit-formula v0.47) UNREACHED
+  P14  L3 SIDELvConservation.n_one_binding_instance (SIDE-lv-conservation v0.15.0) UNREACHED
+  P14  D2 SIDEExplicitFormula.Schema.Family.family_theorem (SIDE-explicit-formula v0.47) UNREACHED
+  P15  M1 SIDEExplicitFormula.Simplicity.simplicity_iff (SIDE-explicit-formula v0.47) UNREACHED
+  P15  M2 SIDEExplicitFormula.Doubling.positivity_not_imp_simplicity (SIDE-explicit-formula v0.47) UNREACHED
+  P15  M6 SIDEExplicitFormula.Doubling.doubling_holds (SIDE-explicit-formula v0.47) UNREACHED
+  P15  M3 SIDEExplicitFormula.Simplicity.SaltCheck.allSimple_not_forced (SIDE-explicit-formula v0.47) UNREACHED
+  P15  P1 SIDEExplicitFormula.Simplicity.SimpleProportion (SIDE-explicit-formula v0.47) UNREACHED
+  P17  S3 Enumera.F3_stormer_1 (SIDE-kernel v1.9) UNREACHED
+  P17  S3 Enumera.F3_stormer_4 (SIDE-kernel v1.9) UNREACHED
+  P17  S4 Trivium.stormer_bound (SIDE-kernel v1.9) UNREACHED
+  P18  A4 Zeta23.RvM.zetaZeroConfig_local_count (SIDE-explicit-formula v0.47) UNREACHED
+  P18  A5 LiCriterion.xi_order_le_one (SIDE-explicit-formula v0.47) UNREACHED
+  P18  A5 LiCriterion.XiGrowth.riemannXi_order_le_one (SIDE-explicit-formula v0.47) UNREACHED
+
+## A PRINT OUTSIDE THE STANDARD THREE: NONE
+
+### ### **THE PRINTS AT THE TAGS: NAMES 491 ; FOUND 345 ; UNREACHED 113 ; AT OTHER KERNELS, NOT READ BY THIS ROUTE 33 ; OUTSIDE THE STANDARD THREE 0 ; FILES CONFIRMED 3 OF 3 ; 3 s.**

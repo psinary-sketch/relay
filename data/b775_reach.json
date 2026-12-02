@@ -1,0 +1,6717 @@
+{
+ "act": "b775",
+ "at": "2026-12-02T12:42:31Z",
+ "facts": {
+  "SIDE-explicit-formula": {
+   "run": 46696087455,
+   "sha256": "d4628d97cc4965ef6de395cb226ccc26b96d15e6c3a1d786d9f7bc6ab3b4ce44",
+   "lines": 2262,
+   "prints": 2146,
+   "tag": "v0.47",
+   "commit": "f1bb361f"
+  },
+  "SIDE-kernel": {
+   "run": 46701732874,
+   "sha256": "c949f7850fc4aa165fbbae30b2ce9a6da47b98be1bd511b505bca5dcf7157aae",
+   "lines": 71,
+   "prints": 71,
+   "tag": "v1.9",
+   "commit": "4705c562"
+  },
+  "SIDE-lv-conservation": {
+   "run": 46710880513,
+   "sha256": "ff0e5660ba5ad351502839677cd44c260f1b42fd5d895a3ba2b0994939d86cd4",
+   "lines": 81,
+   "prints": 46,
+   "tag": "v0.15.0",
+   "commit": "803b29d6"
+  }
+ },
+ "names": [
+  {
+   "key": "P1",
+   "label": "C1",
+   "line": 39,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "B321.classK",
+   "outcome": "UNREACHED",
+   "full": "SIDEExplicitFormula.B321.classK",
+   "profile": null
+  },
+  {
+   "key": "P1",
+   "label": "C2",
+   "line": 40,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "B321.h2_sign",
+   "outcome": "UNREACHED",
+   "full": "SIDEExplicitFormula.B321.h2_sign",
+   "profile": null
+  },
+  {
+   "key": "P1",
+   "label": "C3",
+   "line": 41,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "B321.b321_identity",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.OnePage.b321_identity",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P1",
+   "label": "T",
+   "line": 42,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "B321.h2_sign_iff_rh",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.OnePage.h2_sign_iff_rh",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P1",
+   "label": "C4",
+   "line": 43,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "GRHWeil.h2_sign_chi_iff_grh_chi",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.OnePage.h2_sign_chi_iff_grh_chi",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P1",
+   "label": "C5",
+   "line": 44,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "Schema.h2_sign_cfg_iff_target",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.OnePage.h2_sign_cfg_iff_target",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P1",
+   "label": "C6",
+   "line": 45,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "Schema.Family.family_theorem",
+   "outcome": "UNREACHED",
+   "full": "SIDEExplicitFormula.Schema.Family.family_theorem",
+   "profile": null
+  },
+  {
+   "key": "P1",
+   "label": "C7",
+   "line": 46,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "LiCriterionBridge.li_nonneg_iff_rh",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.OnePage.li_nonneg_iff_rh",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P1",
+   "label": "C8",
+   "line": 47,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "LiCriterionBridge.arith_limit_nonneg_iff_rh",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.OnePage.arith_limit_nonneg_iff_rh",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P1",
+   "label": "C9",
+   "line": 48,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "B321.h2_sign_iff_forall_upto",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.OnePage.h2_sign_iff_forall_upto",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P1",
+   "label": "C10",
+   "line": 49,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "positivity_of_premises",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.positivity_of_premises",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P1",
+   "label": "C11",
+   "line": 50,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "ZQ.EF.zq_explicit_formula_instance",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.OnePage.zq_explicit_formula_instance",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P1",
+   "label": "C12",
+   "line": 51,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "ZQ.zq_weil_positivity_fails",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.OnePage.zq_weil_positivity_fails",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P1",
+   "label": "C13",
+   "line": 52,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "Window.controlFailureExists",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Window.controlFailureExists",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P1",
+   "label": "C14",
+   "line": 53,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "control_not_positiveUpto_of_le",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.control_not_positiveUpto_of_le",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P1",
+   "label": "C15",
+   "line": 54,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "Schema.ZQ.zq_offline_from_coefficients",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.zq_offline_from_coefficients",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P1",
+   "label": "C16",
+   "line": 55,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "ZQ.OffZero.zq_offline_zero",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.OnePage.zq_offline_zero",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P1",
+   "label": "C17",
+   "line": 56,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "ZQ.OffZero.zq_li_nonneg_fails",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.OnePage.zq_li_nonneg_fails",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P1",
+   "label": "C18",
+   "line": 57,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "ZQ.zq_coeff_not_multiplicative",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.OnePage.zq_coeff_not_multiplicative",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P1",
+   "label": "C19",
+   "line": 58,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "ZQ.zeta_isMultiplicative_control",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.OnePage.zeta_isMultiplicative_control",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P1",
+   "label": "C20",
+   "line": 59,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "Window.cQ_least_negative",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Window.cQ_least_negative",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P1",
+   "label": "C21",
+   "line": 60,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "ZQ.vonMangoldt_nonneg_control",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.OnePage.vonMangoldt_nonneg_control",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P1",
+   "label": "C22",
+   "line": 61,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "KeiperSign.liCoeff_one_pos",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.OnePage.liCoeff_one_pos",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P1",
+   "label": "C23",
+   "line": 62,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "KeiperTwo.liCoeff_two_pos",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.KeiperTwo.liCoeff_two_pos",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P1",
+   "label": "C24",
+   "line": 63,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "ZetaBox.zeta_box",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.OnePage.zeta_box",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P1",
+   "label": "C25",
+   "line": 64,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "MechanismClass",
+   "outcome": "UNREACHED",
+   "full": "MechanismClass",
+   "profile": null
+  },
+  {
+   "key": "P1",
+   "label": "C26",
+   "line": 65,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "produces_offline",
+   "outcome": "UNREACHED",
+   "full": "produces_offline",
+   "profile": null
+  },
+  {
+   "key": "P1",
+   "label": "C27",
+   "line": 66,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "none_produce",
+   "outcome": "FOUND",
+   "full": "none_produce",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P1",
+   "label": "C28",
+   "line": 67,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "B321.ch_iff_rh",
+   "outcome": "UNREACHED",
+   "full": "SIDEExplicitFormula.B321.ch_iff_rh",
+   "profile": null
+  },
+  {
+   "key": "P2",
+   "label": "§1",
+   "line": 354,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "Q0form",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.Q0form",
+   "profile": [
+    "propext"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§1",
+   "line": 355,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "four_mul_Q0form",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.four_mul_Q0form",
+   "profile": [
+    "propext"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§1",
+   "line": 356,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "rQ",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.rQ",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§1",
+   "line": 357,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "ZQ",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§1",
+   "line": 358,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "li_nonneg_iff_rh",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.LiCriterionBridge.li_nonneg_iff_rh",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§1",
+   "line": 359,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "InvarianceBarrier.derivability_barrier",
+   "outcome": "FOUND",
+   "full": "InvarianceBarrier.derivability_barrier",
+   "profile": []
+  },
+  {
+   "key": "P2",
+   "label": "§2",
+   "line": 360,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "B321.classK",
+   "outcome": "UNREACHED",
+   "full": "SIDEExplicitFormula.B321.classK",
+   "profile": null
+  },
+  {
+   "key": "P2",
+   "label": "§2",
+   "line": 361,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "B321.h2_sign",
+   "outcome": "UNREACHED",
+   "full": "SIDEExplicitFormula.B321.h2_sign",
+   "profile": null
+  },
+  {
+   "key": "P2",
+   "label": "§2",
+   "line": 362,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "h2_sign_iff_rh",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.B321.h2_sign_iff_rh",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "T1",
+   "line": 363,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "zq_weil_positivity_fails",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.zq_weil_positivity_fails",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§2",
+   "line": 364,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "pc_li_nonneg",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.Wide.pc_li_nonneg",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§2",
+   "line": 365,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "pc_online",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.Wide.pc_online",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§2, §7",
+   "line": 366,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "zeta_box",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZetaBox.zeta_box",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "T2",
+   "line": 367,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "B321.ControlFailureExists",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.B321.ControlFailureExists",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "T2",
+   "line": 368,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "Window.controlFailureExists",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Window.controlFailureExists",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§3",
+   "line": 369,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "contDiff_splineH",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Window.contDiff_splineH",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§3",
+   "line": 370,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "splineH_eq_zero",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Window.splineH_eq_zero",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§3",
+   "line": 371,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "windowKOf_classK",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Window.windowKOf_classK",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§3",
+   "line": 372,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "windowKOf_eq_zero",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Window.windowKOf_eq_zero",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§3",
+   "line": 373,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "windowK",
+   "outcome": "UNREACHED",
+   "full": "SIDEExplicitFormula.Window.windowK",
+   "profile": null
+  },
+  {
+   "key": "P2",
+   "label": "§3",
+   "line": 374,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "windowK_classK",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Window.windowK_classK",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§3",
+   "line": 375,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "windowK_eq_zero",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Window.windowK_eq_zero",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§3",
+   "line": 376,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "primeTermQ_cQ_eq_finite_sum",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Window.primeTermQ_cQ_eq_finite_sum",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§3",
+   "line": 377,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "windowK_log",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Window.windowK_log",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§3",
+   "line": 378,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "windowK_log_eq_Kt",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Window.windowK_log_eq_Kt",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§3",
+   "line": 379,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "cQ_eq_comb",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Window.cQ_eq_comb",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§3",
+   "line": 380,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "poleTerm_windowK_intH",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Window.poleTerm_windowK_intH",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§3",
+   "line": 381,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "poleSum_comb",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Window.poleSum_comb",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§3",
+   "line": 382,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "gaussArchQ",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.B321.GaussArchQSteps.gaussArchQ",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§3",
+   "line": 383,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "archTermQ_windowK",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Window.archTermQ_windowK",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§3",
+   "line": 384,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "windowK_zero",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Window.windowK_zero",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§3",
+   "line": 385,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "archJ_comb",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Window.archJ_comb",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§3",
+   "line": 386,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "arith_eq_comb",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Window.arith_eq_comb",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§3",
+   "line": 387,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "logNat_bounds",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Window.logNat_bounds",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§3",
+   "line": 388,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "logPrime_bounds",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Window.logPrime_bounds",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§3",
+   "line": 389,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "gamma_bounds",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Window.gamma_bounds",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§3",
+   "line": 390,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "logPi_bounds",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Window.logPi_bounds",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§3",
+   "line": 391,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "arith_num",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Window.arith_num",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§3",
+   "line": 392,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "window_arith_neg",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Window.window_arith_neg",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "T3",
+   "line": 393,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "zq_offline_zero",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§4",
+   "line": 394,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "min_modulus_zero",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.OffZero.min_modulus_zero",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§4",
+   "line": 395,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "lamM_centre_encl",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.OffZero.lamM_centre_encl",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§4",
+   "line": 396,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "lamF_frontier_ge",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.OffZero.lamF_frontier_ge",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "T4",
+   "line": 397,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "Wide.wide_detector",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.Wide.wide_detector",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "T4",
+   "line": 398,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "detector",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.detector",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§4",
+   "line": 399,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "Wide.half_count",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.Wide.half_count",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§4",
+   "line": 400,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "Wide.dil_classK",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.Wide.dil_classK",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§4",
+   "line": 401,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "Wide.halfConfig_sum",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.Wide.halfConfig_sum",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§4",
+   "line": 402,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "zq_arith_side_re_neg",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.zq_arith_side_re_neg",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§4",
+   "line": 403,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "zq_li_nonneg_fails",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.OffZero.zq_li_nonneg_fails",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§5",
+   "line": 404,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "rQ_one",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.rQ_one",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§5",
+   "line": 405,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "rQ_two",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.rQ_two",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§5",
+   "line": 406,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "rQ_three",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.rQ_three",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§5",
+   "line": 407,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "rQ_six",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.rQ_six",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§5",
+   "line": 408,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "zq_coeff_not_multiplicative",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.zq_coeff_not_multiplicative",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§5",
+   "line": 409,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "zeta_isMultiplicative_control",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.zeta_isMultiplicative_control",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§5",
+   "line": 410,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "cQ_eq",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.cQ_eq",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§5",
+   "line": 411,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "cQ_four",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.cQ_four",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§5",
+   "line": 412,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "cQ_six",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.cQ_six",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§5",
+   "line": 413,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "cQ_eight",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.cQ_eight",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§5",
+   "line": 414,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "cQ_twelve",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.cQ_twelve",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§5",
+   "line": 415,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "cQ_sixteen",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.cQ_sixteen",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§5",
+   "line": 416,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "cQ_twenty_four",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.cQ_twenty_four",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§5",
+   "line": 417,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "cQ_forty_eight",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.cQ_forty_eight",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§5",
+   "line": 418,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "cQ_not_nonneg",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.cQ_not_nonneg",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§5",
+   "line": 419,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "vonMangoldt_nonneg_control",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.vonMangoldt_nonneg_control",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§5",
+   "line": 420,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "C2Walk.c2_least_negative",
+   "outcome": "FOUND",
+   "full": "C2Walk.c2_least_negative",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§6",
+   "line": 421,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "zq_continuation",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.zq_continuation",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§6",
+   "line": 422,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "zq_zeros",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.zq_zeros",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§6",
+   "line": 423,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "zq_logDeriv",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.zq_logDeriv",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§6",
+   "line": 424,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "zq_explicitFormula",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.EF.zq_explicitFormula",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§6",
+   "line": 425,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "zq_count_holds",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.zq_count_holds",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§6",
+   "line": 426,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "zq_premises",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.EF.zq_premises",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§6",
+   "line": 427,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "zq_count_instance",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.EF.zq_count_instance",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§6",
+   "line": 428,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "zq_explicit_formula_instance",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.EF.zq_explicit_formula_instance",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§6",
+   "line": 429,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "zq_li_nonneg_imp_online_instance",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.EF.zq_li_nonneg_imp_online_instance",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P2",
+   "label": "§6",
+   "line": 430,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "Wide.li_nonneg_cfg_imp_online_ne_zero",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.Wide.li_nonneg_cfg_imp_online_ne_zero",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P3",
+   "label": "K1",
+   "line": 1900,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.B321.h2_sign",
+   "outcome": "UNREACHED",
+   "full": "SIDEExplicitFormula.B321.h2_sign",
+   "profile": null
+  },
+  {
+   "key": "P3",
+   "label": "K2",
+   "line": 1901,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.OnePage.h2_sign_iff_rh",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.OnePage.h2_sign_iff_rh",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P3",
+   "label": "K2",
+   "line": 1901,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "B321.h2_sign_iff_rh",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.OnePage.h2_sign_iff_rh",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P3",
+   "label": "K3",
+   "line": 1902,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.OnePage.h2_sign_chi_iff_grh_chi",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.GRHWeil.h2_sign_chi_iff_grh_chi",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P3",
+   "label": "K4",
+   "line": 1903,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.B321.ch_iff_rh",
+   "outcome": "UNREACHED",
+   "full": "SIDEExplicitFormula.B321.ch_iff_rh",
+   "profile": null
+  },
+  {
+   "key": "P3",
+   "label": "K5",
+   "line": 1904,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "ConservationBridge.riemann_hypothesis",
+   "outcome": "FOUND",
+   "full": "ConservationBridge.riemann_hypothesis",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P3",
+   "label": "K5a",
+   "line": 1905,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "techne_kernel_integration.structural_exhaustiveness_iff_rh",
+   "outcome": "FOUND",
+   "full": "techne_kernel_integration.structural_exhaustiveness_iff_rh",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P3",
+   "label": "K5a",
+   "line": 1905,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "techne_kernel_integration.rh_from_structural_exhaustiveness",
+   "outcome": "FOUND",
+   "full": "techne_kernel_integration.rh_from_structural_exhaustiveness",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P3",
+   "label": "K6",
+   "line": 1906,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Schema.ZQ.zq_continuation",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.zq_continuation",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P3",
+   "label": "K7",
+   "line": 1907,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.OnePage.zq_explicit_formula_instance",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.OnePage.zq_explicit_formula_instance",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P3",
+   "label": "K8",
+   "line": 1908,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.OnePage.zq_offline_zero",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.OnePage.zq_offline_zero",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P3",
+   "label": "K9",
+   "line": 1909,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Window.controlFailureExists",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Window.controlFailureExists",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P3",
+   "label": "K10",
+   "line": 1910,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.OnePage.zq_coeff_not_multiplicative",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.OnePage.zq_coeff_not_multiplicative",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P3",
+   "label": "K11",
+   "line": 1911,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.OnePage.cQ_not_nonneg",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.OnePage.cQ_not_nonneg",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P3",
+   "label": "T1",
+   "line": 1917,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "techne_kernel.SIDE_exclusion",
+   "outcome": "FOUND",
+   "full": "techne_kernel.SIDE_exclusion",
+   "profile": []
+  },
+  {
+   "key": "P3",
+   "label": "T2",
+   "line": 1918,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "ECondition.type_I_has_ostrowski",
+   "outcome": "FOUND",
+   "full": "ECondition.type_I_has_ostrowski",
+   "profile": [
+    "propext",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P3",
+   "label": "T3",
+   "line": 1919,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "seven_classes",
+   "outcome": "UNREACHED",
+   "full": "seven_classes",
+   "profile": null
+  },
+  {
+   "key": "P3",
+   "label": "T4",
+   "line": 1920,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "SIDEKernel.formation",
+   "outcome": "FOUND",
+   "full": "SIDEKernel.formation",
+   "profile": []
+  },
+  {
+   "key": "P3",
+   "label": "T5",
+   "line": 1921,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "ostrowski_exhaustive",
+   "outcome": "FOUND",
+   "full": "ostrowski_exhaustive",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P3",
+   "label": "T6",
+   "line": 1922,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "CartanBridge.output_stage_exhaustiveness_proved",
+   "outcome": "UNREACHED",
+   "full": "CartanBridge.output_stage_exhaustiveness_proved",
+   "profile": null
+  },
+  {
+   "key": "P3",
+   "label": "T6",
+   "line": 1922,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "CartanBridge.output_stage_card",
+   "outcome": "FOUND",
+   "full": "CartanBridge.output_stage_card",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P3",
+   "label": "T7",
+   "line": 1923,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "techne_kernel_voice1.balance_theorem",
+   "outcome": "FOUND",
+   "full": "techne_kernel_voice1.balance_theorem",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P3",
+   "label": "T8",
+   "line": 1924,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "none_produce",
+   "outcome": "FOUND",
+   "full": "none_produce",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P3",
+   "label": "T8",
+   "line": 1925,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "techne_kernel_voice2.c2_forces_half",
+   "outcome": "UNREACHED",
+   "full": "techne_kernel_voice2.c2_forces_half",
+   "profile": null
+  },
+  {
+   "key": "P3",
+   "label": "T8",
+   "line": 1926,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "techne_kernel_voice3.reflect_fixed_iff",
+   "outcome": "UNREACHED",
+   "full": "techne_kernel_voice3.reflect_fixed_iff",
+   "profile": null
+  },
+  {
+   "key": "P3",
+   "label": "T8",
+   "line": 1927,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "techne_kernel_voice5.modular_forces_half",
+   "outcome": "UNREACHED",
+   "full": "techne_kernel_voice5.modular_forces_half",
+   "profile": null
+  },
+  {
+   "key": "P3",
+   "label": "T8",
+   "line": 1928,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "techne_kernel_voice6.self_adjoint_forces_half",
+   "outcome": "UNREACHED",
+   "full": "techne_kernel_voice6.self_adjoint_forces_half",
+   "profile": null
+  },
+  {
+   "key": "P3",
+   "label": "T8",
+   "line": 1929,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "techne_kernel_voice3b.cr_forces_half",
+   "outcome": "FOUND",
+   "full": "techne_kernel_voice3b.cr_forces_half",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P3",
+   "label": "T8",
+   "line": 1929,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "techne_kernel_voice3b.offLine_of_codim_two",
+   "outcome": "FOUND",
+   "full": "techne_kernel_voice3b.offLine_of_codim_two",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P3",
+   "label": "T8",
+   "line": 1930,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "techne_kernel_voice7.topological_no_sigma_preference",
+   "outcome": "FOUND",
+   "full": "techne_kernel_voice7.topological_no_sigma_preference",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P3",
+   "label": "T8",
+   "line": 1931,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "voice1_balance",
+   "outcome": "UNREACHED",
+   "full": "voice1_balance",
+   "profile": null
+  },
+  {
+   "key": "P3",
+   "label": "T8",
+   "line": 1931,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "voice2_conjugation",
+   "outcome": "UNREACHED",
+   "full": "voice2_conjugation",
+   "profile": null
+  },
+  {
+   "key": "P3",
+   "label": "T8",
+   "line": 1931,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "voice3_reflect_fixed",
+   "outcome": "UNREACHED",
+   "full": "voice3_reflect_fixed",
+   "profile": null
+  },
+  {
+   "key": "P3",
+   "label": "T8",
+   "line": 1931,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "voice4_S_fixed",
+   "outcome": "UNREACHED",
+   "full": "voice4_S_fixed",
+   "profile": null
+  },
+  {
+   "key": "P3",
+   "label": "T8",
+   "line": 1931,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "voice5_spectral_offset",
+   "outcome": "UNREACHED",
+   "full": "voice5_spectral_offset",
+   "profile": null
+  },
+  {
+   "key": "P3",
+   "label": "T8",
+   "line": 1931,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "c6_exclusion",
+   "outcome": "FOUND",
+   "full": "c6_exclusion",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P3",
+   "label": "T8",
+   "line": 1931,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "voice7_sigma_neutral",
+   "outcome": "FOUND",
+   "full": "voice7_sigma_neutral",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P3",
+   "label": "T9",
+   "line": 1932,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "structural_exhaustiveness_proved",
+   "outcome": "UNREACHED",
+   "full": "structural_exhaustiveness_proved",
+   "profile": null
+  },
+  {
+   "key": "P3",
+   "label": "T10",
+   "line": 1933,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "Trivium.stormer_bound",
+   "outcome": "UNREACHED",
+   "full": "Trivium.stormer_bound",
+   "profile": null
+  },
+  {
+   "key": "P3",
+   "label": "T11",
+   "line": 1934,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "Trivium.card_seven",
+   "outcome": "UNREACHED",
+   "full": "Trivium.card_seven",
+   "profile": null
+  },
+  {
+   "key": "P3",
+   "label": "I1",
+   "line": 1940,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "SilenceTheorem.silence_universal",
+   "outcome": "FOUND",
+   "full": "SilenceTheorem.silence_universal",
+   "profile": []
+  },
+  {
+   "key": "P3",
+   "label": "I2",
+   "line": 1941,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.RegisterDepth.not_register1",
+   "outcome": "UNREACHED",
+   "full": "SIDEExplicitFormula.RegisterDepth.not_register1",
+   "profile": null
+  },
+  {
+   "key": "P3",
+   "label": "I3",
+   "line": 1942,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "ProductFormula.product_formula_rat",
+   "outcome": "FOUND",
+   "full": "ProductFormula.product_formula_rat",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P3",
+   "label": "I4",
+   "line": 1943,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "ProductFormula.s_darkness_from_product",
+   "outcome": "FOUND",
+   "full": "ProductFormula.s_darkness_from_product",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P3",
+   "label": "I4b",
+   "line": 1944,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "ProductFormula.adelic_norm_cpow_eq_one",
+   "outcome": "FOUND",
+   "full": "ProductFormula.adelic_norm_cpow_eq_one",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P3",
+   "label": "I5",
+   "line": 1945,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "techne_kernel_cross_exclusion.all_pairs_excluded",
+   "outcome": "FOUND",
+   "full": "techne_kernel_cross_exclusion.all_pairs_excluded",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P3",
+   "label": "I5",
+   "line": 1946,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "techne_kernel_cross_exclusion.coupling_strength_zero",
+   "outcome": "UNREACHED",
+   "full": "techne_kernel_cross_exclusion.coupling_strength_zero",
+   "profile": null
+  },
+  {
+   "key": "P3",
+   "label": "I5",
+   "line": 1946,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "techne_kernel_cross_exclusion.cross_class_exclusion",
+   "outcome": "UNREACHED",
+   "full": "techne_kernel_cross_exclusion.cross_class_exclusion",
+   "profile": null
+  },
+  {
+   "key": "P3",
+   "label": "L1",
+   "line": 1952,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "PerpendicularCrossing.proved_infrastructure",
+   "outcome": "UNREACHED",
+   "full": "PerpendicularCrossing.proved_infrastructure",
+   "profile": null
+  },
+  {
+   "key": "P3",
+   "label": "L1",
+   "line": 1953,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "SpectralCannon.deriv_fe",
+   "outcome": "UNREACHED",
+   "full": "SpectralCannon.deriv_fe",
+   "profile": null
+  },
+  {
+   "key": "P3",
+   "label": "L1",
+   "line": 1953,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "SpectralCannonFull.schwarz_deriv",
+   "outcome": "UNREACHED",
+   "full": "SpectralCannonFull.schwarz_deriv",
+   "profile": null
+  },
+  {
+   "key": "P3",
+   "label": "L2",
+   "line": 1954,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "SpectralCannonFull.spectral_cannon",
+   "outcome": "FOUND",
+   "full": "SpectralCannonFull.spectral_cannon",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P3",
+   "label": "S1",
+   "line": 1960,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SIDELvConservation.completedRiemannZeta_eq_mellinPhi",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.completedRiemannZeta_eq_mellinPhi",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P3",
+   "label": "S2",
+   "line": 1961,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SIDELvConservation.h1_complete_at_Phi",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.h1_complete_at_Phi",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P3",
+   "label": "S3",
+   "line": 1962,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SIDELvConservation.C5_input_at_Phi",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.C5_input_at_Phi",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P3",
+   "label": "S3a",
+   "line": 1963,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SIDELvConservation.RegisterPentagon.certifiedInput_not_zeroRealizing",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.RegisterPentagon.certifiedInput_not_zeroRealizing",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P3",
+   "label": "S4",
+   "line": 1964,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SIDELvConservation.T3.T3doubleprime_general_commutation_fails",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.T3.T3doubleprime_general_commutation_fails",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P3",
+   "label": "S5",
+   "line": 1965,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SIDELvConservation.T3.T3prime_shared_witness",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.T3.T3prime_shared_witness",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P3",
+   "label": "S6",
+   "line": 1966,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SIDELvConservation.PartialPositivity.partialPositivity_finiteRange",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.PartialPositivity.partialPositivity_finiteRange",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P3",
+   "label": "S7",
+   "line": 1967,
+   "kernel": "SIDE-li-map",
+   "tag": "v0.1.1",
+   "written": "LiLinearMap.lam_add",
+   "outcome": "NOT READ BY THIS ROUTE",
+   "full": null,
+   "profile": null
+  },
+  {
+   "key": "P3",
+   "label": "S8",
+   "line": 1968,
+   "kernel": "SIDE-li-map",
+   "tag": "v0.1.1",
+   "written": "LiLinearMap.lam_nonneg_of_nonneg",
+   "outcome": "NOT READ BY THIS ROUTE",
+   "full": null,
+   "profile": null
+  },
+  {
+   "key": "P3",
+   "label": "S9",
+   "line": 1969,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Keiper.liCoeff_succ_eq_keiperSum",
+   "outcome": "UNREACHED",
+   "full": "SIDEExplicitFormula.Keiper.liCoeff_succ_eq_keiperSum",
+   "profile": null
+  },
+  {
+   "key": "P3",
+   "label": "S10",
+   "line": 1970,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SIDELvConservation.PartialPositivity.blTerm_nonneg_of_onLine",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.PartialPositivity.blTerm_nonneg_of_onLine",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P3",
+   "label": "S11",
+   "line": 1971,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.LiCriterionBridge.li_nonneg_iff_rh",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.LiCriterionBridge.li_nonneg_iff_rh",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P3",
+   "label": "S12",
+   "line": 1972,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.LiCriterionBridge.arith_limit_nonneg_iff_rh",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.LiCriterionBridge.arith_limit_nonneg_iff_rh",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P3",
+   "label": "P1",
+   "line": 1978,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Simplicity.simplicity",
+   "outcome": "UNREACHED",
+   "full": "SIDEExplicitFormula.Simplicity.simplicity",
+   "profile": null
+  },
+  {
+   "key": "P3",
+   "label": "P1",
+   "line": 1978,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "Simplicity.simplicity_iff",
+   "outcome": "UNREACHED",
+   "full": "SIDEExplicitFormula.Simplicity.simplicity_iff",
+   "profile": null
+  },
+  {
+   "key": "P3",
+   "label": "P2",
+   "line": 1979,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Doubling.positivity_not_imp_simplicity",
+   "outcome": "UNREACHED",
+   "full": "SIDEExplicitFormula.Doubling.positivity_not_imp_simplicity",
+   "profile": null
+  },
+  {
+   "key": "P3",
+   "label": "P3",
+   "line": 1980,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Simplicity.exceptional_mass_le_third",
+   "outcome": "UNREACHED",
+   "full": "SIDEExplicitFormula.Simplicity.exceptional_mass_le_third",
+   "profile": null
+  },
+  {
+   "key": "P3",
+   "label": "M1",
+   "line": 1986,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "e_difficulty",
+   "outcome": "FOUND",
+   "full": "e_difficulty",
+   "profile": [
+    "propext",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P4",
+   "label": "E1",
+   "line": 160,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Schema.ZQ.zq_continuation",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.zq_continuation",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P4",
+   "label": "E2",
+   "line": 161,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Schema.ZQ.EF.zq_explicit_formula_instance",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.EF.zq_explicit_formula_instance",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P4",
+   "label": "E3",
+   "line": 162,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Schema.ZQ.EF.zq_count_instance",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.EF.zq_count_instance",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P4",
+   "label": "E4",
+   "line": 163,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Schema.ZQ.zq_coeff_not_multiplicative",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.zq_coeff_not_multiplicative",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P4",
+   "label": "E4",
+   "line": 163,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Schema.ZQ.zeta_isMultiplicative_control",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.zeta_isMultiplicative_control",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P4",
+   "label": "E5",
+   "line": 164,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Schema.ZQ.cQ_not_nonneg",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.cQ_not_nonneg",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P4",
+   "label": "E5",
+   "line": 164,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Schema.ZQ.vonMangoldt_nonneg_control",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.vonMangoldt_nonneg_control",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P4",
+   "label": "E6",
+   "line": 165,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P4",
+   "label": "E7",
+   "line": 166,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Schema.ZQ.zq_weil_positivity_fails",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.zq_weil_positivity_fails",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P4",
+   "label": "E7",
+   "line": 166,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Window.controlFailureExists",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Window.controlFailureExists",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P4",
+   "label": "E8",
+   "line": 167,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.B321.h2_sign_iff_rh",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.B321.h2_sign_iff_rh",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P4",
+   "label": "E9",
+   "line": 168,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Schema.Wide.pc_online",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.Wide.pc_online",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P4",
+   "label": "E9",
+   "line": 168,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Schema.ZetaBox.zeta_box",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZetaBox.zeta_box",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P4",
+   "label": "E10",
+   "line": 169,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "C2Walk.c2_least_negative",
+   "outcome": "FOUND",
+   "full": "C2Walk.c2_least_negative",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P4",
+   "label": "E11",
+   "line": 170,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "techne_kernel_voice1.balance_theorem",
+   "outcome": "FOUND",
+   "full": "techne_kernel_voice1.balance_theorem",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P4",
+   "label": "E12",
+   "line": 171,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "none_produce",
+   "outcome": "FOUND",
+   "full": "none_produce",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P5",
+   "label": "M1",
+   "line": 121,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "techne_kernel.SIDE_exclusion",
+   "outcome": "FOUND",
+   "full": "techne_kernel.SIDE_exclusion",
+   "profile": []
+  },
+  {
+   "key": "P5",
+   "label": "M1b",
+   "line": 122,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "ECondition.type_I_has_ostrowski",
+   "outcome": "FOUND",
+   "full": "ECondition.type_I_has_ostrowski",
+   "profile": [
+    "propext",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P5",
+   "label": "M2",
+   "line": 123,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "ostrowski_exhaustive",
+   "outcome": "FOUND",
+   "full": "ostrowski_exhaustive",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P5",
+   "label": "M3",
+   "line": 124,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "techne_kernel_voice1.balance_theorem",
+   "outcome": "FOUND",
+   "full": "techne_kernel_voice1.balance_theorem",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P5",
+   "label": "M4",
+   "line": 125,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "ProductFormula.product_formula_rat",
+   "outcome": "FOUND",
+   "full": "ProductFormula.product_formula_rat",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P5",
+   "label": "M5",
+   "line": 126,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "structural_exhaustiveness_proved",
+   "outcome": "UNREACHED",
+   "full": "structural_exhaustiveness_proved",
+   "profile": null
+  },
+  {
+   "key": "P5",
+   "label": "M6",
+   "line": 127,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "e_difficulty",
+   "outcome": "FOUND",
+   "full": "e_difficulty",
+   "profile": [
+    "propext",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P5",
+   "label": "M7",
+   "line": 128,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.B321.h2_sign_iff_rh",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.B321.h2_sign_iff_rh",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P5",
+   "label": "M8",
+   "line": 129,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P6",
+   "label": "P1",
+   "line": 128,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "ProductFormula.product_formula_prime_pow",
+   "outcome": "UNREACHED",
+   "full": "ProductFormula.product_formula_prime_pow",
+   "profile": null
+  },
+  {
+   "key": "P6",
+   "label": "P2",
+   "line": 129,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "ProductFormula.product_formula_global",
+   "outcome": "UNREACHED",
+   "full": "ProductFormula.product_formula_global",
+   "profile": null
+  },
+  {
+   "key": "P6",
+   "label": "P3",
+   "line": 130,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "ProductFormula.product_formula_rat",
+   "outcome": "FOUND",
+   "full": "ProductFormula.product_formula_rat",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P6",
+   "label": "P4",
+   "line": 131,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "ProductFormula.s_darkness_from_product",
+   "outcome": "FOUND",
+   "full": "ProductFormula.s_darkness_from_product",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P6",
+   "label": "P4b",
+   "line": 132,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "ProductFormula.adelic_norm_cpow_eq_one",
+   "outcome": "FOUND",
+   "full": "ProductFormula.adelic_norm_cpow_eq_one",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P6",
+   "label": "P5",
+   "line": 133,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "ProductFormula.conservation_of_spectra",
+   "outcome": "FOUND",
+   "full": "ProductFormula.conservation_of_spectra",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P6",
+   "label": "P6",
+   "line": 134,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P6",
+   "label": "P7",
+   "line": 135,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Schema.ZQ.zq_coeff_not_multiplicative",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.zq_coeff_not_multiplicative",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P6",
+   "label": "P8",
+   "line": 136,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.B321.h2_sign_iff_rh",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.B321.h2_sign_iff_rh",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P7",
+   "label": "C1",
+   "line": 230,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "SIDEKernel.formation",
+   "outcome": "FOUND",
+   "full": "SIDEKernel.formation",
+   "profile": []
+  },
+  {
+   "key": "P7",
+   "label": "C2",
+   "line": 231,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "seven_classes",
+   "outcome": "UNREACHED",
+   "full": "seven_classes",
+   "profile": null
+  },
+  {
+   "key": "P7",
+   "label": "C3",
+   "line": 232,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "ostrowski_exhaustive",
+   "outcome": "FOUND",
+   "full": "ostrowski_exhaustive",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P7",
+   "label": "C4",
+   "line": 233,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "none_produce",
+   "outcome": "FOUND",
+   "full": "none_produce",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P7",
+   "label": "C5",
+   "line": 234,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "structural_exhaustiveness_proved",
+   "outcome": "UNREACHED",
+   "full": "structural_exhaustiveness_proved",
+   "profile": null
+  },
+  {
+   "key": "P7",
+   "label": "C6",
+   "line": 235,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "techne_kernel.SIDE_exclusion",
+   "outcome": "FOUND",
+   "full": "techne_kernel.SIDE_exclusion",
+   "profile": []
+  },
+  {
+   "key": "P7",
+   "label": "C7",
+   "line": 236,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "techne_kernel_cross_exclusion.all_pairs_excluded",
+   "outcome": "FOUND",
+   "full": "techne_kernel_cross_exclusion.all_pairs_excluded",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P7",
+   "label": "C8",
+   "line": 237,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "SilenceTheorem.silence_universal",
+   "outcome": "FOUND",
+   "full": "SilenceTheorem.silence_universal",
+   "profile": []
+  },
+  {
+   "key": "P7",
+   "label": "C9",
+   "line": 238,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "ProductFormula.product_formula_rat",
+   "outcome": "FOUND",
+   "full": "ProductFormula.product_formula_rat",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P7",
+   "label": "C10",
+   "line": 239,
+   "kernel": "SIDE-trivium",
+   "tag": "v0.1.2",
+   "written": "Trivium.trivium_theorem",
+   "outcome": "NOT READ BY THIS ROUTE",
+   "full": null,
+   "profile": null
+  },
+  {
+   "key": "P7",
+   "label": "C11",
+   "line": 240,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.B321.ch_iff_rh",
+   "outcome": "UNREACHED",
+   "full": "SIDEExplicitFormula.B321.ch_iff_rh",
+   "profile": null
+  },
+  {
+   "key": "P7",
+   "label": "C12",
+   "line": 241,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.B321.h2_sign_iff_rh",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.B321.h2_sign_iff_rh",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P8",
+   "label": "S1",
+   "line": 162,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "SilenceTheorem.silence_universal",
+   "outcome": "FOUND",
+   "full": "SilenceTheorem.silence_universal",
+   "profile": []
+  },
+  {
+   "key": "P8",
+   "label": "S2",
+   "line": 163,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "SilenceTheorem.not_universal_of_kappa_positive",
+   "outcome": "UNREACHED",
+   "full": "SilenceTheorem.not_universal_of_kappa_positive",
+   "profile": null
+  },
+  {
+   "key": "P8",
+   "label": "S3",
+   "line": 164,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "SilenceTheorem.Instances.distinguishing_not_universal",
+   "outcome": "UNREACHED",
+   "full": "SilenceTheorem.Instances.distinguishing_not_universal",
+   "profile": null
+  },
+  {
+   "key": "P8",
+   "label": "S4",
+   "line": 165,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "SilenceTheorem.Instances.product_formula_kappa_zero",
+   "outcome": "UNREACHED",
+   "full": "SilenceTheorem.Instances.product_formula_kappa_zero",
+   "profile": null
+  },
+  {
+   "key": "P8",
+   "label": "S4",
+   "line": 165,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "SilenceTheorem.Instances.distributive_kappa_zero",
+   "outcome": "UNREACHED",
+   "full": "SilenceTheorem.Instances.distributive_kappa_zero",
+   "profile": null
+  },
+  {
+   "key": "P8",
+   "label": "S5",
+   "line": 166,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "ProductFormula.product_formula_rat",
+   "outcome": "FOUND",
+   "full": "ProductFormula.product_formula_rat",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P8",
+   "label": "S6",
+   "line": 167,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "ProductFormula.s_darkness_from_product",
+   "outcome": "FOUND",
+   "full": "ProductFormula.s_darkness_from_product",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P8",
+   "label": "S6b",
+   "line": 168,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "ProductFormula.adelic_norm_cpow_eq_one",
+   "outcome": "FOUND",
+   "full": "ProductFormula.adelic_norm_cpow_eq_one",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P8",
+   "label": "S7",
+   "line": 169,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "ProductFormula.conservation_of_spectra",
+   "outcome": "FOUND",
+   "full": "ProductFormula.conservation_of_spectra",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P8",
+   "label": "S8",
+   "line": 170,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.RegisterDepth.not_register1",
+   "outcome": "UNREACHED",
+   "full": "SIDEExplicitFormula.RegisterDepth.not_register1",
+   "profile": null
+  },
+  {
+   "key": "P8",
+   "label": "S9",
+   "line": 171,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "techne_kernel_voice1.balance_theorem",
+   "outcome": "FOUND",
+   "full": "techne_kernel_voice1.balance_theorem",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P8",
+   "label": "S10",
+   "line": 172,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "none_produce",
+   "outcome": "FOUND",
+   "full": "none_produce",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P8",
+   "label": "S11",
+   "line": 173,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P8",
+   "label": "S12",
+   "line": 174,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Schema.ZQ.zq_coeff_not_multiplicative",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.zq_coeff_not_multiplicative",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P8",
+   "label": "S13",
+   "line": 175,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.B321.h2_sign_iff_rh",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.B321.h2_sign_iff_rh",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P9",
+   "label": "I1",
+   "line": 211,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "techne_kernel_voice1.balance_theorem",
+   "outcome": "FOUND",
+   "full": "techne_kernel_voice1.balance_theorem",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P9",
+   "label": "I2",
+   "line": 212,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "Enumera.F2_gap_free",
+   "outcome": "UNREACHED",
+   "full": "Enumera.F2_gap_free",
+   "profile": null
+  },
+  {
+   "key": "P9",
+   "label": "I2",
+   "line": 212,
+   "kernel": "SIDE-frobenius",
+   "tag": "v0.1.0",
+   "written": "SIDEFrobenius.g_two_three_minimal",
+   "outcome": "NOT READ BY THIS ROUTE",
+   "full": null,
+   "profile": null
+  },
+  {
+   "key": "P9",
+   "label": "I3",
+   "line": 213,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "Enumera.F3_stormer_1",
+   "outcome": "UNREACHED",
+   "full": "Enumera.F3_stormer_1",
+   "profile": null
+  },
+  {
+   "key": "P9",
+   "label": "I3",
+   "line": 213,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "Enumera.F3_stormer_4",
+   "outcome": "UNREACHED",
+   "full": "Enumera.F3_stormer_4",
+   "profile": null
+  },
+  {
+   "key": "P9",
+   "label": "I3b",
+   "line": 214,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "Trivium.stormer_bound",
+   "outcome": "UNREACHED",
+   "full": "Trivium.stormer_bound",
+   "profile": null
+  },
+  {
+   "key": "P9",
+   "label": "I4",
+   "line": 215,
+   "kernel": "SIDE-dirichlet-mod-24",
+   "tag": "v0.2.0",
+   "written": "SIDEDirichletMod24.units24_iso_signs",
+   "outcome": "NOT READ BY THIS ROUTE",
+   "full": null,
+   "profile": null
+  },
+  {
+   "key": "P9",
+   "label": "I4",
+   "line": 215,
+   "kernel": "SIDE-dirichlet-mod-24",
+   "tag": "v0.2.0",
+   "written": "SIDEDirichletMod24.disc_divides_24",
+   "outcome": "NOT READ BY THIS ROUTE",
+   "full": null,
+   "profile": null
+  },
+  {
+   "key": "P9",
+   "label": "I5",
+   "line": 216,
+   "kernel": "SIDE-trivium",
+   "tag": "v0.1.2",
+   "written": "Trivium.trivium_theorem",
+   "outcome": "NOT READ BY THIS ROUTE",
+   "full": null,
+   "profile": null
+  },
+  {
+   "key": "P9",
+   "label": "I5b",
+   "line": 217,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "Enumera.F12_bij",
+   "outcome": "UNREACHED",
+   "full": "Enumera.F12_bij",
+   "profile": null
+  },
+  {
+   "key": "P9",
+   "label": "I6",
+   "line": 218,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "SIDEKernel.formation",
+   "outcome": "FOUND",
+   "full": "SIDEKernel.formation",
+   "profile": []
+  },
+  {
+   "key": "P9",
+   "label": "I6",
+   "line": 218,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "Enumera.F4_norm",
+   "outcome": "UNREACHED",
+   "full": "Enumera.F4_norm",
+   "profile": null
+  },
+  {
+   "key": "P9",
+   "label": "I7",
+   "line": 219,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "SpectralCannonFull.spectral_cannon",
+   "outcome": "FOUND",
+   "full": "SpectralCannonFull.spectral_cannon",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P9",
+   "label": "I8",
+   "line": 220,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.B321.h2_sign_iff_rh",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.B321.h2_sign_iff_rh",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P10",
+   "label": "§1",
+   "line": 239,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "ch_iff_rh",
+   "outcome": "UNREACHED",
+   "full": "SIDEExplicitFormula.B321.ch_iff_rh",
+   "profile": null
+  },
+  {
+   "key": "P10",
+   "label": "§1, §2",
+   "line": 240,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "h2_sign_iff_rh",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.B321.h2_sign_iff_rh",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P10",
+   "label": "R1",
+   "line": 241,
+   "kernel": "SIDE-archimedean",
+   "tag": "v0.1.1",
+   "written": "archimedean_forces_half",
+   "outcome": "NOT READ BY THIS ROUTE",
+   "full": null,
+   "profile": null
+  },
+  {
+   "key": "P10",
+   "label": "R2",
+   "line": 242,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "balance_theorem",
+   "outcome": "FOUND",
+   "full": "techne_kernel_voice1.balance_theorem",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P10",
+   "label": "§2, §3",
+   "line": 243,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "zq_coeff_not_multiplicative",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.zq_coeff_not_multiplicative",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P10",
+   "label": "R3",
+   "line": 244,
+   "kernel": "SIDE-frobenius",
+   "tag": "v0.1.0",
+   "written": "indicial_forces_half",
+   "outcome": "NOT READ BY THIS ROUTE",
+   "full": null,
+   "profile": null
+  },
+  {
+   "key": "P10",
+   "label": "R4",
+   "line": 245,
+   "kernel": "SIDE-rcurve",
+   "tag": "v0.1.1",
+   "written": "monotone_unique_zero",
+   "outcome": "NOT READ BY THIS ROUTE",
+   "full": null,
+   "profile": null
+  },
+  {
+   "key": "P10",
+   "label": "R5",
+   "line": 246,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "exists_norm_completedRiemannZeta₀_le_exp",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.exists_norm_completedRiemannZeta₀_le_exp",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P10",
+   "label": "R6",
+   "line": 247,
+   "kernel": "SIDE-spinor",
+   "tag": "v0.1.2",
+   "written": "spinor_forces_half",
+   "outcome": "NOT READ BY THIS ROUTE",
+   "full": null,
+   "profile": null
+  },
+  {
+   "key": "P10",
+   "label": "§2",
+   "line": 248,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "h2_sign_chi_iff_grh_chi",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.GRHWeil.h2_sign_chi_iff_grh_chi",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P10",
+   "label": "§2, §3",
+   "line": 249,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "zq_weil_positivity_fails",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.zq_weil_positivity_fails",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P10",
+   "label": "§2",
+   "line": 250,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "li_nonneg_iff_rh",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.LiCriterionBridge.li_nonneg_iff_rh",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P10",
+   "label": "§2",
+   "line": 251,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "arith_limit_nonneg_iff_rh",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.LiCriterionBridge.arith_limit_nonneg_iff_rh",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P10",
+   "label": "§2",
+   "line": 252,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "zq_li_nonneg_fails",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.OffZero.zq_li_nonneg_fails",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P10",
+   "label": "R7",
+   "line": 253,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "partialPositivity_finiteRange",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.PartialPositivity.partialPositivity_finiteRange",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P10",
+   "label": "R8",
+   "line": 254,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "blTerm_nonneg_of_onLine",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.PartialPositivity.blTerm_nonneg_of_onLine",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P10",
+   "label": "R9",
+   "line": 255,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "structural_exhaustiveness_proved",
+   "outcome": "UNREACHED",
+   "full": "structural_exhaustiveness_proved",
+   "profile": null
+  },
+  {
+   "key": "P10",
+   "label": "R10",
+   "line": 256,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "none_produce",
+   "outcome": "FOUND",
+   "full": "none_produce",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P10",
+   "label": "R11",
+   "line": 257,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "conservation_of_spectra",
+   "outcome": "FOUND",
+   "full": "ProductFormula.conservation_of_spectra",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P10",
+   "label": "R12",
+   "line": 258,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "ConservationBridge.riemann_hypothesis",
+   "outcome": "FOUND",
+   "full": "ConservationBridge.riemann_hypothesis",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P10",
+   "label": "N1",
+   "line": 259,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "T3doubleprime_general_commutation_fails",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.T3.T3doubleprime_general_commutation_fails",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P10",
+   "label": "N2",
+   "line": 260,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "T3prime_shared_witness",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.T3.T3prime_shared_witness",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P10",
+   "label": "N3",
+   "line": 261,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "C7_finite_type_false",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.C7_finite_type_false",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P10",
+   "label": "N4",
+   "line": 262,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "certifiedInput_not_zeroRealizing",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.RegisterPentagon.certifiedInput_not_zeroRealizing",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P10",
+   "label": "S1",
+   "line": 263,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "not_register1",
+   "outcome": "UNREACHED",
+   "full": "SIDEExplicitFormula.RegisterDepth.not_register1",
+   "profile": null
+  },
+  {
+   "key": "P10",
+   "label": "S2",
+   "line": 264,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "C5_input_at_Phi",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.C5_input_at_Phi",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P10",
+   "label": "S3",
+   "line": 265,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "register5_output_holds",
+   "outcome": "UNREACHED",
+   "full": "SIDEExplicitFormula.RegisterDepth.register5_output_holds",
+   "profile": null
+  },
+  {
+   "key": "P10",
+   "label": "S4",
+   "line": 266,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "mellin_Phi_eq_zero_of_re_le_one",
+   "outcome": "UNREACHED",
+   "full": "SIDEExplicitFormula.RegisterDepth.mellin_Phi_eq_zero_of_re_le_one",
+   "profile": null
+  },
+  {
+   "key": "P10",
+   "label": "S5",
+   "line": 267,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "h1_complete_at_Phi",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.h1_complete_at_Phi",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P10",
+   "label": "§5, §6",
+   "line": 268,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "cQ_not_nonneg",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.cQ_not_nonneg",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P10",
+   "label": "§6",
+   "line": 269,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "derivability_barrier",
+   "outcome": "FOUND",
+   "full": "InvarianceBarrier.derivability_barrier",
+   "profile": []
+  },
+  {
+   "key": "P10",
+   "label": "C1",
+   "line": 270,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "sieve_ceiling_semantic",
+   "outcome": "FOUND",
+   "full": "SieveCeilingSemantic.sieve_ceiling_semantic",
+   "profile": []
+  },
+  {
+   "key": "P10",
+   "label": "C2",
+   "line": 271,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "h2_sign_iff_forall_upto",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.B321.h2_sign_iff_forall_upto",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P10",
+   "label": "T1",
+   "line": 272,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "ZeroActingPairing",
+   "outcome": "UNREACHED",
+   "full": "SIDELvConservation.RegisterPentagon.ZeroActingPairing",
+   "profile": null
+  },
+  {
+   "key": "P10",
+   "label": "T2",
+   "line": 273,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "XRealization",
+   "outcome": "UNREACHED",
+   "full": "SIDELvConservation.RegisterPentagon.XRealization",
+   "profile": null
+  },
+  {
+   "key": "P10",
+   "label": "T3",
+   "line": 274,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "xRealization_to_RH",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.RegisterPentagon.xRealization_to_RH",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P10",
+   "label": "T4",
+   "line": 275,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "residue_irreducible",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.RegisterPentagon.residue_irreducible",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P10",
+   "label": "D1",
+   "line": 276,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "spectral_cannon",
+   "outcome": "FOUND",
+   "full": "SpectralCannonFull.spectral_cannon",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P10",
+   "label": "D2",
+   "line": 277,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SimplicityFamilySpec",
+   "outcome": "UNREACHED",
+   "full": "SIDELvConservation.RegisterPentagon.SimplicityFamilySpec",
+   "profile": null
+  },
+  {
+   "key": "P10",
+   "label": "D3",
+   "line": 278,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "simplicityFamily_generic_not_universal",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.RegisterPentagon.simplicityFamily_generic_not_universal",
+   "profile": []
+  },
+  {
+   "key": "P10",
+   "label": "A1",
+   "line": 279,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "lowFinset_mem_iff",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.PartialPositivity.lowFinset_mem_iff",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P11",
+   "label": "A1",
+   "line": 155,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.B321.h2_sign_iff_rh",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.B321.h2_sign_iff_rh",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P11",
+   "label": "A2",
+   "line": 156,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.B321.ch_iff_rh",
+   "outcome": "UNREACHED",
+   "full": "SIDEExplicitFormula.B321.ch_iff_rh",
+   "profile": null
+  },
+  {
+   "key": "P11",
+   "label": "P1",
+   "line": 157,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SIDELvConservation.completedRiemannZeta_eq_mellinPhi",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.completedRiemannZeta_eq_mellinPhi",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P11",
+   "label": "P2",
+   "line": 158,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SIDELvConservation.T2d_zero_iff_mellinPhi_zero",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.T2d_zero_iff_mellinPhi_zero",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P11",
+   "label": "P3",
+   "line": 159,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SIDELvConservation.h1_complete_at_Phi",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.h1_complete_at_Phi",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P11",
+   "label": "P3",
+   "line": 159,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "C1_realness_at_Phi",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.C1_realness_at_Phi",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P11",
+   "label": "P3",
+   "line": 159,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "C2_halfplane_nonvanishing_at_Phi",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.C2_halfplane_nonvanishing_at_Phi",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P11",
+   "label": "P3",
+   "line": 159,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "C6_holomorphic_extension_at_Phi",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.C6_holomorphic_extension_at_Phi",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P11",
+   "label": "P3",
+   "line": 159,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "C3_theta_transformation_at_Phi",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.C3_theta_transformation_at_Phi",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P11",
+   "label": "P3",
+   "line": 159,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "C5_input_at_Phi",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.C5_input_at_Phi",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P11",
+   "label": "P3",
+   "line": 159,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "C7_entirety_at_Phi",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.C7_entirety_at_Phi",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P11",
+   "label": "P3",
+   "line": 159,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "C7_order_at_Phi",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.C7_order_at_Phi",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P11",
+   "label": "P3",
+   "line": 159,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "C4_modularity_at_Phi",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.C4_modularity_at_Phi",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P11",
+   "label": "G1",
+   "line": 160,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SIDELvConservation.exists_norm_completedRiemannZeta₀_le_exp",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.exists_norm_completedRiemannZeta₀_le_exp",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P11",
+   "label": "G2",
+   "line": 161,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SIDELvConservation.C7_finite_type_false",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.C7_finite_type_false",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P11",
+   "label": "G3",
+   "line": 162,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SIDELvConservation.exists_norm_completedLFunction_le_exp",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.exists_norm_completedLFunction_le_exp",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P11",
+   "label": "F1",
+   "line": 163,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "ProductFormula.product_formula_rat",
+   "outcome": "FOUND",
+   "full": "ProductFormula.product_formula_rat",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P11",
+   "label": "F2",
+   "line": 164,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "ProductFormula.conservation_of_spectra",
+   "outcome": "FOUND",
+   "full": "ProductFormula.conservation_of_spectra",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P11",
+   "label": "F3",
+   "line": 165,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "techne_kernel_voice1.balance_theorem",
+   "outcome": "FOUND",
+   "full": "techne_kernel_voice1.balance_theorem",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P11",
+   "label": "F4",
+   "line": 166,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "techne_kernel_voice2.symmetries_agree_iff",
+   "outcome": "UNREACHED",
+   "full": "techne_kernel_voice2.symmetries_agree_iff",
+   "profile": null
+  },
+  {
+   "key": "P11",
+   "label": "F4",
+   "line": 166,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "techne_kernel_voice3.reflect_fixed_iff",
+   "outcome": "UNREACHED",
+   "full": "techne_kernel_voice3.reflect_fixed_iff",
+   "profile": null
+  },
+  {
+   "key": "P11",
+   "label": "F4",
+   "line": 166,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "techne_kernel_voice5.modular_forces_half",
+   "outcome": "UNREACHED",
+   "full": "techne_kernel_voice5.modular_forces_half",
+   "profile": null
+  },
+  {
+   "key": "P11",
+   "label": "F5",
+   "line": 167,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "techne_kernel_voice6.self_adjoint_forces_half",
+   "outcome": "UNREACHED",
+   "full": "techne_kernel_voice6.self_adjoint_forces_half",
+   "profile": null
+  },
+  {
+   "key": "P11",
+   "label": "F5",
+   "line": 167,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "techne_kernel_voice3b.cr_minimal_iff",
+   "outcome": "FOUND",
+   "full": "techne_kernel_voice3b.cr_minimal_iff",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P11",
+   "label": "F6",
+   "line": 168,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "voice7_sigma_neutral",
+   "outcome": "FOUND",
+   "full": "voice7_sigma_neutral",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P11",
+   "label": "F6",
+   "line": 168,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "Voice7Witness.hadamard_does_not_enforce_online",
+   "outcome": "FOUND",
+   "full": "Voice7Witness.hadamard_does_not_enforce_online",
+   "profile": []
+  },
+  {
+   "key": "P11",
+   "label": "F7",
+   "line": 169,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "none_produce",
+   "outcome": "FOUND",
+   "full": "none_produce",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P11",
+   "label": "F7",
+   "line": 169,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "produces_offline",
+   "outcome": "UNREACHED",
+   "full": "produces_offline",
+   "profile": null
+  },
+  {
+   "key": "P11",
+   "label": "J1",
+   "line": 170,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SIDELvConservation.T3.T3doubleprime_general_commutation_fails",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.T3.T3doubleprime_general_commutation_fails",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P11",
+   "label": "J2",
+   "line": 171,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SIDELvConservation.T3.T3prime_shared_witness",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.T3.T3prime_shared_witness",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P11",
+   "label": "J3",
+   "line": 172,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.RegisterDepth.mellin_Phi_eq_zero_of_re_le_one",
+   "outcome": "UNREACHED",
+   "full": "SIDEExplicitFormula.RegisterDepth.mellin_Phi_eq_zero_of_re_le_one",
+   "profile": null
+  },
+  {
+   "key": "P11",
+   "label": "J4",
+   "line": 173,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.RegisterDepth.lvh2_corrected_iff",
+   "outcome": "UNREACHED",
+   "full": "SIDEExplicitFormula.RegisterDepth.lvh2_corrected_iff",
+   "profile": null
+  },
+  {
+   "key": "P11",
+   "label": "X1",
+   "line": 174,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "techne_kernel.SIDE_exclusion",
+   "outcome": "FOUND",
+   "full": "techne_kernel.SIDE_exclusion",
+   "profile": []
+  },
+  {
+   "key": "P11",
+   "label": "X1",
+   "line": 174,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "techne_kernel.ExhaustiveCatalogue",
+   "outcome": "UNREACHED",
+   "full": "techne_kernel.ExhaustiveCatalogue",
+   "profile": null
+  },
+  {
+   "key": "P11",
+   "label": "X2",
+   "line": 175,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "SIDEBridge.xi_catalogue",
+   "outcome": "UNREACHED",
+   "full": "SIDEBridge.xi_catalogue",
+   "profile": null
+  },
+  {
+   "key": "P11",
+   "label": "X3",
+   "line": 176,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "SIDEBridge.xi_none_produces",
+   "outcome": "FOUND",
+   "full": "SIDEBridge.xi_none_produces",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P11",
+   "label": "X4",
+   "line": 177,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "SIDEBridge.side_exclusion_bridge",
+   "outcome": "FOUND",
+   "full": "SIDEBridge.side_exclusion_bridge",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P11",
+   "label": "H1",
+   "line": 178,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.OnePage.b321_identity",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.OnePage.b321_identity",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P11",
+   "label": "H2",
+   "line": 179,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.OnePage.liCoeff_one_pos",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.OnePage.liCoeff_one_pos",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P11",
+   "label": "H3",
+   "line": 180,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.OnePage.zeta_box",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.OnePage.zeta_box",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P11",
+   "label": "H4",
+   "line": 181,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "ZetaZeroFree",
+   "outcome": "UNREACHED",
+   "full": "ZetaZeroFree",
+   "profile": null
+  },
+  {
+   "key": "P11",
+   "label": "H5",
+   "line": 182,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SIDELvConservation.PartialPositivity.blTerm_nonneg_of_onLine",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.PartialPositivity.blTerm_nonneg_of_onLine",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P11",
+   "label": "H6",
+   "line": 183,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SIDELvConservation.PartialPositivity.partialPositivity_finiteRange",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.PartialPositivity.partialPositivity_finiteRange",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P11",
+   "label": "Z1",
+   "line": 184,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.OnePage.zq_explicit_formula_instance",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.OnePage.zq_explicit_formula_instance",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P11",
+   "label": "Z2",
+   "line": 185,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.OnePage.zq_weil_positivity_fails",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.OnePage.zq_weil_positivity_fails",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P11",
+   "label": "Z3",
+   "line": 186,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.OnePage.zq_offline_zero",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.OnePage.zq_offline_zero",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P11",
+   "label": "Z4",
+   "line": 187,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.OnePage.zq_coeff_not_multiplicative",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.OnePage.zq_coeff_not_multiplicative",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P11",
+   "label": "Z4",
+   "line": 187,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.OnePage.zeta_isMultiplicative_control",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.OnePage.zeta_isMultiplicative_control",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P11",
+   "label": "Z5",
+   "line": 188,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.OnePage.cQ_not_nonneg",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.OnePage.cQ_not_nonneg",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P11",
+   "label": "Z5",
+   "line": 188,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.OnePage.vonMangoldt_nonneg_control",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.OnePage.vonMangoldt_nonneg_control",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P11",
+   "label": "S1",
+   "line": 189,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "SpectralCannonFull.spectral_cannon",
+   "outcome": "FOUND",
+   "full": "SpectralCannonFull.spectral_cannon",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P11",
+   "label": "S2",
+   "line": 190,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.transversalityWidth",
+   "outcome": "UNREACHED",
+   "full": "SIDEExplicitFormula.transversalityWidth",
+   "profile": null
+  },
+  {
+   "key": "P12",
+   "label": "A1",
+   "line": 91,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.B321.h2_sign_iff_rh",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.B321.h2_sign_iff_rh",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P12",
+   "label": "A2",
+   "line": 92,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero_located",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero_located",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P12",
+   "label": "E1",
+   "line": 93,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "edge_drift_nonneg",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.RegisterPentagon.edge_drift_nonneg",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P12",
+   "label": "E2",
+   "line": 94,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "edge_drift_neg_for_signNeutral",
+   "outcome": "UNREACHED",
+   "full": "SIDELvConservation.RegisterPentagon.edge_drift_neg_for_signNeutral",
+   "profile": null
+  },
+  {
+   "key": "P12",
+   "label": "C1",
+   "line": 95,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "Genus5.classification",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.Genus5.classification",
+   "profile": [
+    "propext",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P12",
+   "label": "C2",
+   "line": 96,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "e8_confined",
+   "outcome": "UNREACHED",
+   "full": "SIDELvConservation.Genus5Confinement.e8_confined",
+   "profile": null
+  },
+  {
+   "key": "P12",
+   "label": "C2",
+   "line": 96,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "w16_confined",
+   "outcome": "UNREACHED",
+   "full": "SIDELvConservation.Genus5Confinement.w16_confined",
+   "profile": null
+  },
+  {
+   "key": "P12",
+   "label": "C2",
+   "line": 96,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "golay_confined",
+   "outcome": "UNREACHED",
+   "full": "SIDELvConservation.Genus5Confinement.golay_confined",
+   "profile": null
+  },
+  {
+   "key": "P12",
+   "label": "N1",
+   "line": 97,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SIDELvConservation.C7_finite_type_false",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.C7_finite_type_false",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P12",
+   "label": "N2",
+   "line": 98,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SIDELvConservation.T3.T3doubleprime_general_commutation_fails",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.T3.T3doubleprime_general_commutation_fails",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P12",
+   "label": "N3",
+   "line": 99,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SIDELvConservation.T3.T3prime_shared_witness",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.T3.T3prime_shared_witness",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P12",
+   "label": "N4",
+   "line": 100,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SIDELvConservation.RegisterPentagon.certifiedInput_not_zeroRealizing",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.RegisterPentagon.certifiedInput_not_zeroRealizing",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P12",
+   "label": "N5",
+   "line": 101,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "InvarianceBarrier.derivability_barrier",
+   "outcome": "FOUND",
+   "full": "InvarianceBarrier.derivability_barrier",
+   "profile": []
+  },
+  {
+   "key": "P12",
+   "label": "N6",
+   "line": 102,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "allOnLine_separates",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.CeilingWitness.allOnLine_separates",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P12",
+   "label": "N7",
+   "line": 103,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "ceiling_of_related",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.CeilingWitness.ceiling_of_related",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P12",
+   "label": "B1",
+   "line": 104,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "CompositionBarrier.barrier_witnesses",
+   "outcome": "UNREACHED",
+   "full": "SIDELvConservation.CompositionBarrier.barrier_witnesses",
+   "profile": null
+  },
+  {
+   "key": "P12",
+   "label": "B2",
+   "line": 105,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "CompositionBarrier.composition_barrier",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.CompositionBarrier.composition_barrier",
+   "profile": []
+  },
+  {
+   "key": "P12",
+   "label": "D1",
+   "line": 106,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Doubling.doubling_holds",
+   "outcome": "UNREACHED",
+   "full": "SIDEExplicitFormula.Doubling.doubling_holds",
+   "profile": null
+  },
+  {
+   "key": "P13",
+   "label": "A1",
+   "line": 211,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.B321.h2_sign_iff_rh",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.B321.h2_sign_iff_rh",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P13",
+   "label": "A2",
+   "line": 212,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.LiCriterionBridge.li_nonneg_iff_rh",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.LiCriterionBridge.li_nonneg_iff_rh",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P13",
+   "label": "A3",
+   "line": 213,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.PageConverses.register4_positivity_liCoeff_iff_rh",
+   "outcome": "UNREACHED",
+   "full": "SIDEExplicitFormula.PageConverses.register4_positivity_liCoeff_iff_rh",
+   "profile": null
+  },
+  {
+   "key": "P13",
+   "label": "A4",
+   "line": 214,
+   "kernel": "SIDE-li-map",
+   "tag": "v0.1.1",
+   "written": "LiLinearMap.lam_add",
+   "outcome": "NOT READ BY THIS ROUTE",
+   "full": null,
+   "profile": null
+  },
+  {
+   "key": "P13",
+   "label": "A5",
+   "line": 215,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SIDELvConservation.PartialPositivity.blTerm_nonneg_of_onLine",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.PartialPositivity.blTerm_nonneg_of_onLine",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P13",
+   "label": "B1",
+   "line": 216,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SIDELvConservation.RegisterPentagon.edge_drift_nonneg",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.RegisterPentagon.edge_drift_nonneg",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P13",
+   "label": "B2",
+   "line": 217,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SIDELvConservation.RegisterPentagon.edge_drift_neg_for_signNeutral",
+   "outcome": "UNREACHED",
+   "full": "SIDELvConservation.RegisterPentagon.edge_drift_neg_for_signNeutral",
+   "profile": null
+  },
+  {
+   "key": "P13",
+   "label": "B3",
+   "line": 218,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SIDELvConservation.RegisterPentagon.signNeutral_not_eulerConsuming",
+   "outcome": "UNREACHED",
+   "full": "SIDELvConservation.RegisterPentagon.signNeutral_not_eulerConsuming",
+   "profile": null
+  },
+  {
+   "key": "P13",
+   "label": "B4",
+   "line": 219,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SIDELvConservation.RegisterPentagon.zeroActingPairing_ledger_not_signNeutral",
+   "outcome": "UNREACHED",
+   "full": "SIDELvConservation.RegisterPentagon.zeroActingPairing_ledger_not_signNeutral",
+   "profile": null
+  },
+  {
+   "key": "P13",
+   "label": "B4",
+   "line": 219,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SIDELvConservation.RegisterPentagon.dhModelLedger_no_pairing",
+   "outcome": "UNREACHED",
+   "full": "SIDELvConservation.RegisterPentagon.dhModelLedger_no_pairing",
+   "profile": null
+  },
+  {
+   "key": "P13",
+   "label": "C1",
+   "line": 220,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P13",
+   "label": "C2",
+   "line": 221,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Schema.ZQ.cQ_not_nonneg",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.cQ_not_nonneg",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P13",
+   "label": "C2",
+   "line": 221,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Schema.ZQ.vonMangoldt_nonneg_control",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.vonMangoldt_nonneg_control",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P13",
+   "label": "T1",
+   "line": 222,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SIDELvConservation.RegisterPentagon.ZeroActingPairing",
+   "outcome": "UNREACHED",
+   "full": "SIDELvConservation.RegisterPentagon.ZeroActingPairing",
+   "profile": null
+  },
+  {
+   "key": "P13",
+   "label": "T2",
+   "line": 223,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SIDELvConservation.RegisterPentagon.zeroActingPairing_to_RH",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.RegisterPentagon.zeroActingPairing_to_RH",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P13",
+   "label": "T3",
+   "line": 224,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.ResidueDischarge.register4_positivity_liCoeff_imp_rh",
+   "outcome": "UNREACHED",
+   "full": "SIDEExplicitFormula.ResidueDischarge.register4_positivity_liCoeff_imp_rh",
+   "profile": null
+  },
+  {
+   "key": "P13",
+   "label": "T4",
+   "line": 225,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SIDELvConservation.RegisterPentagon.certifiedInput_not_zeroRealizing",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.RegisterPentagon.certifiedInput_not_zeroRealizing",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P13",
+   "label": "T4",
+   "line": 225,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SIDELvConservation.RegisterPentagon.distinctFromInput_discharged",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.RegisterPentagon.distinctFromInput_discharged",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P13",
+   "label": "Z1",
+   "line": 226,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Schema.ZetaBox.zeta_box",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZetaBox.zeta_box",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P13",
+   "label": "T5",
+   "line": 227,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SIDELvConservation.RegisterPentagon.transfer_obstruction_is_the_two_geometric_clauses",
+   "outcome": "UNREACHED",
+   "full": "SIDELvConservation.RegisterPentagon.transfer_obstruction_is_the_two_geometric_clauses",
+   "profile": null
+  },
+  {
+   "key": "P13",
+   "label": "T5",
+   "line": 227,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SIDELvConservation.RegisterPentagon.exactly_two_clauses_obstruct",
+   "outcome": "UNREACHED",
+   "full": "SIDELvConservation.RegisterPentagon.exactly_two_clauses_obstruct",
+   "profile": null
+  },
+  {
+   "key": "P13",
+   "label": "T6",
+   "line": 228,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SIDELvConservation.RegisterPentagon.XRealization",
+   "outcome": "UNREACHED",
+   "full": "SIDELvConservation.RegisterPentagon.XRealization",
+   "profile": null
+  },
+  {
+   "key": "P13",
+   "label": "T6",
+   "line": 228,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SIDELvConservation.RegisterPentagon.xRealization_to_zeroActingPairing",
+   "outcome": "UNREACHED",
+   "full": "SIDELvConservation.RegisterPentagon.xRealization_to_zeroActingPairing",
+   "profile": null
+  },
+  {
+   "key": "P13",
+   "label": "T6",
+   "line": 228,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SIDELvConservation.RegisterPentagon.xRealization_to_RH",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.RegisterPentagon.xRealization_to_RH",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P13",
+   "label": "T7",
+   "line": 229,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SIDELvConservation.C5_input_at_Phi",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.C5_input_at_Phi",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P13",
+   "label": "T8",
+   "line": 230,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SIDELvConservation.RegisterPentagon.positivity_free_obstruction_is_zeroRealization",
+   "outcome": "UNREACHED",
+   "full": "SIDELvConservation.RegisterPentagon.positivity_free_obstruction_is_zeroRealization",
+   "profile": null
+  },
+  {
+   "key": "P13",
+   "label": "F1",
+   "line": 231,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SIDELvConservation.PartialPositivity.partialPositivity_finiteRange",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.PartialPositivity.partialPositivity_finiteRange",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P13",
+   "label": "F2",
+   "line": 232,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SIDELvConservation.RegisterPentagon.certifiedPartialInhabitant",
+   "outcome": "UNREACHED",
+   "full": "SIDELvConservation.RegisterPentagon.certifiedPartialInhabitant",
+   "profile": null
+  },
+  {
+   "key": "P13",
+   "label": "F2",
+   "line": 232,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SIDELvConservation.RegisterPentagon.partial_mono",
+   "outcome": "UNREACHED",
+   "full": "SIDELvConservation.RegisterPentagon.partial_mono",
+   "profile": null
+  },
+  {
+   "key": "P13",
+   "label": "F3",
+   "line": 233,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SIDELvConservation.RegisterPentagon.coverage_boundary_exact",
+   "outcome": "UNREACHED",
+   "full": "SIDELvConservation.RegisterPentagon.coverage_boundary_exact",
+   "profile": null
+  },
+  {
+   "key": "P13",
+   "label": "F3",
+   "line": 233,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SIDELvConservation.RegisterPentagon.detection_threshold_mono",
+   "outcome": "UNREACHED",
+   "full": "SIDELvConservation.RegisterPentagon.detection_threshold_mono",
+   "profile": null
+  },
+  {
+   "key": "P13",
+   "label": "R1",
+   "line": 234,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SIDELvConservation.RegisterPentagon.residue_irreducible",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.RegisterPentagon.residue_irreducible",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P13",
+   "label": "T9",
+   "line": 235,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SIDELvConservation.RegisterPentagon.no_asset_realizes_zeroSpectrum",
+   "outcome": "UNREACHED",
+   "full": "SIDELvConservation.RegisterPentagon.no_asset_realizes_zeroSpectrum",
+   "profile": null
+  },
+  {
+   "key": "P13",
+   "label": "T9",
+   "line": 235,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SIDELvConservation.RegisterPentagon.location_owned_spectrum_not",
+   "outcome": "UNREACHED",
+   "full": "SIDELvConservation.RegisterPentagon.location_owned_spectrum_not",
+   "profile": null
+  },
+  {
+   "key": "P14",
+   "label": "B1",
+   "line": 122,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "voice1_balance",
+   "outcome": "UNREACHED",
+   "full": "voice1_balance",
+   "profile": null
+  },
+  {
+   "key": "P14",
+   "label": "B1",
+   "line": 122,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "c2_exclusion",
+   "outcome": "UNREACHED",
+   "full": "c2_exclusion",
+   "profile": null
+  },
+  {
+   "key": "P14",
+   "label": "P1",
+   "line": 123,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.B321.h2_sign_iff_rh",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.B321.h2_sign_iff_rh",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P14",
+   "label": "P2",
+   "line": 124,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.LiCriterionBridge.li_nonneg_iff_rh",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.LiCriterionBridge.li_nonneg_iff_rh",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P14",
+   "label": "P3",
+   "line": 125,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.LiWeil.li_identity_sym",
+   "outcome": "UNREACHED",
+   "full": "SIDEExplicitFormula.LiWeil.li_identity_sym",
+   "profile": null
+  },
+  {
+   "key": "P14",
+   "label": "P4",
+   "line": 126,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.LiCriterionBridge.arith_limit_nonneg_iff_rh",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.LiCriterionBridge.arith_limit_nonneg_iff_rh",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P14",
+   "label": "L1",
+   "line": 127,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SIDELvConservation.PartialPositivity.blTerm_nonneg_of_onLine",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.PartialPositivity.blTerm_nonneg_of_onLine",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P14",
+   "label": "L2",
+   "line": 128,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.KeiperSign.liCoeff_one_pos",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.KeiperSign.liCoeff_one_pos",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P14",
+   "label": "L3",
+   "line": 129,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SIDELvConservation.n_one_binding_instance",
+   "outcome": "UNREACHED",
+   "full": "SIDELvConservation.n_one_binding_instance",
+   "profile": null
+  },
+  {
+   "key": "P14",
+   "label": "L4",
+   "line": 130,
+   "kernel": "SIDE-li-map",
+   "tag": "v0.1.1",
+   "written": "lam_add",
+   "outcome": "NOT READ BY THIS ROUTE",
+   "full": null,
+   "profile": null
+  },
+  {
+   "key": "P14",
+   "label": "F1",
+   "line": 131,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SIDELvConservation.PartialPositivity.partialPositivity_finiteRange",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.PartialPositivity.partialPositivity_finiteRange",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P14",
+   "label": "D1",
+   "line": 132,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.GRHWeil.h2_sign_chi_iff_grh_chi",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.GRHWeil.h2_sign_chi_iff_grh_chi",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P14",
+   "label": "D2",
+   "line": 133,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Schema.Family.family_theorem",
+   "outcome": "UNREACHED",
+   "full": "SIDEExplicitFormula.Schema.Family.family_theorem",
+   "profile": null
+  },
+  {
+   "key": "P14",
+   "label": "D3",
+   "line": 134,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "SIDELvConservation.exists_norm_completedLFunction_le_exp",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.exists_norm_completedLFunction_le_exp",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P14",
+   "label": "T1",
+   "line": 135,
+   "kernel": "SIDE-grh-transfer",
+   "tag": "v0.5.1",
+   "written": "SIDEGRHTransfer.grh_structural_exhaustiveness_proved",
+   "outcome": "NOT READ BY THIS ROUTE",
+   "full": null,
+   "profile": null
+  },
+  {
+   "key": "P15",
+   "label": "M1",
+   "line": 107,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Simplicity.simplicity_iff",
+   "outcome": "UNREACHED",
+   "full": "SIDEExplicitFormula.Simplicity.simplicity_iff",
+   "profile": null
+  },
+  {
+   "key": "P15",
+   "label": "D1",
+   "line": 108,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.DerivativeWall.spira_off_stretch",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.DerivativeWall.spira_off_stretch",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P15",
+   "label": "D2",
+   "line": 109,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.DerivativeWall.spira_on_line",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.DerivativeWall.spira_on_line",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P15",
+   "label": "D3",
+   "line": 110,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.DerivativeWall.re_logDeriv_zeta_linePt",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.DerivativeWall.re_logDeriv_zeta_linePt",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P15",
+   "label": "D4",
+   "line": 111,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.DerivativeWall.DerivNonzeroNearThetaMin",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.DerivativeWall.DerivNonzeroNearThetaMin",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P15",
+   "label": "X1",
+   "line": 112,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Crossing.riemannXi_lineSymmetric",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Crossing.riemannXi_lineSymmetric",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P15",
+   "label": "X1",
+   "line": 112,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "riemannXi_im_eq_zero",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Crossing.riemannXi_im_eq_zero",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P15",
+   "label": "X2",
+   "line": 113,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Crossing.riemannXi_deriv_re_eq_zero",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Crossing.riemannXi_deriv_re_eq_zero",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P15",
+   "label": "X3",
+   "line": 114,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Crossing.riemannXi_crossing",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Crossing.riemannXi_crossing",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P15",
+   "label": "X4",
+   "line": 115,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Crossing.riemannXi_degenerate",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Crossing.riemannXi_degenerate",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P15",
+   "label": "X5",
+   "line": 116,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Crossing.riemannXi_routeE",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Crossing.riemannXi_routeE",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P15",
+   "label": "X6",
+   "line": 117,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Crossing.riemannXi_routeD_of_simple",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Crossing.riemannXi_routeD_of_simple",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P15",
+   "label": "E1",
+   "line": 118,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "no_onLine_double_iff_transversal",
+   "outcome": "FOUND",
+   "full": "SIDEDerivative.no_onLine_double_iff_transversal",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P15",
+   "label": "E1",
+   "line": 118,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "onLine_doubleZero_iff_imDeriv_zero",
+   "outcome": "FOUND",
+   "full": "SIDEDerivative.onLine_doubleZero_iff_imDeriv_zero",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P15",
+   "label": "C1",
+   "line": 119,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Crossing.xiQ_lineSymmetric",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Crossing.xiQ_lineSymmetric",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P15",
+   "label": "C1",
+   "line": 119,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "xiQ_crossing",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Crossing.xiQ_crossing",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P15",
+   "label": "C2",
+   "line": 120,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero_located",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero_located",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P15",
+   "label": "S1",
+   "line": 121,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Crossing.LineSymmetric.off_line_pair",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Crossing.LineSymmetric.off_line_pair",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P15",
+   "label": "S2",
+   "line": 122,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Crossing.zeros_near_simple_zero_on_line",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Crossing.zeros_near_simple_zero_on_line",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P15",
+   "label": "S3",
+   "line": 123,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Crossing.simple_zero_stays_on_line_of_contDiff",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Crossing.simple_zero_stays_on_line_of_contDiff",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P15",
+   "label": "S4",
+   "line": 124,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Crossing.simple_zero_stays_on_line",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Crossing.simple_zero_stays_on_line",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P15",
+   "label": "W1",
+   "line": 125,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.DerivativeWall.pencil_double_zero_iff",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.DerivativeWall.pencil_double_zero_iff",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P15",
+   "label": "W2",
+   "line": 126,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.DerivativeWall.simple_zero_iff_wronskian_ne",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.DerivativeWall.simple_zero_iff_wronskian_ne",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P15",
+   "label": "M2",
+   "line": 127,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Doubling.positivity_not_imp_simplicity",
+   "outcome": "UNREACHED",
+   "full": "SIDEExplicitFormula.Doubling.positivity_not_imp_simplicity",
+   "profile": null
+  },
+  {
+   "key": "P15",
+   "label": "M6",
+   "line": 128,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Doubling.doubling_holds",
+   "outcome": "UNREACHED",
+   "full": "SIDEExplicitFormula.Doubling.doubling_holds",
+   "profile": null
+  },
+  {
+   "key": "P15",
+   "label": "M3",
+   "line": 129,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "allSimple_not_forced",
+   "outcome": "UNREACHED",
+   "full": "SIDEExplicitFormula.Simplicity.SaltCheck.allSimple_not_forced",
+   "profile": null
+  },
+  {
+   "key": "P15",
+   "label": "M4",
+   "line": 130,
+   "kernel": "SIDE-lv-conservation",
+   "tag": "v0.15.0",
+   "written": "simplicityFamily_generic_not_universal",
+   "outcome": "FOUND",
+   "full": "SIDELvConservation.RegisterPentagon.simplicityFamily_generic_not_universal",
+   "profile": []
+  },
+  {
+   "key": "P15",
+   "label": "M5",
+   "line": 131,
+   "kernel": "SIDE-simplicity",
+   "tag": "v0.1.1",
+   "written": "transversal_generic_empty",
+   "outcome": "NOT READ BY THIS ROUTE",
+   "full": null,
+   "profile": null
+  },
+  {
+   "key": "P15",
+   "label": "P1",
+   "line": 132,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Simplicity.SimpleProportion",
+   "outcome": "UNREACHED",
+   "full": "SIDEExplicitFormula.Simplicity.SimpleProportion",
+   "profile": null
+  },
+  {
+   "key": "P16",
+   "label": "X1",
+   "line": 122,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Crossing.riemannXi_im_eq_zero",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Crossing.riemannXi_im_eq_zero",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P16",
+   "label": "X2",
+   "line": 123,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Crossing.riemannXi_deriv_re_eq_zero",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Crossing.riemannXi_deriv_re_eq_zero",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P16",
+   "label": "X3",
+   "line": 124,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Crossing.riemannXi_crossing",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Crossing.riemannXi_crossing",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P16",
+   "label": "X4",
+   "line": 125,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Crossing.riemannXi_degenerate",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Crossing.riemannXi_degenerate",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P16",
+   "label": "R1",
+   "line": 126,
+   "kernel": "SIDE-rcurve",
+   "tag": "v0.1.1",
+   "written": "SIDERCurve.monotonicity_formula",
+   "outcome": "NOT READ BY THIS ROUTE",
+   "full": null,
+   "profile": null
+  },
+  {
+   "key": "P16",
+   "label": "R2",
+   "line": 127,
+   "kernel": "SIDE-rcurve",
+   "tag": "v0.1.1",
+   "written": "SIDERCurve.beta_V_re",
+   "outcome": "NOT READ BY THIS ROUTE",
+   "full": null,
+   "profile": null
+  },
+  {
+   "key": "P16",
+   "label": "H1",
+   "line": 128,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "hadamard_does_not_enforce_online",
+   "outcome": "FOUND",
+   "full": "Voice7Witness.hadamard_does_not_enforce_online",
+   "profile": []
+  },
+  {
+   "key": "P16",
+   "label": "C1",
+   "line": 129,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Crossing.xiQ_lineSymmetric",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Crossing.xiQ_lineSymmetric",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P16",
+   "label": "C1",
+   "line": 129,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "xiQ_crossing",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Crossing.xiQ_crossing",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P16",
+   "label": "C2",
+   "line": 130,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero_located",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero_located",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P16",
+   "label": "S1",
+   "line": 131,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Crossing.LineSymmetric.off_line_pair",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Crossing.LineSymmetric.off_line_pair",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P16",
+   "label": "S2",
+   "line": 132,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "SIDEExplicitFormula.Crossing.zeros_near_simple_zero_on_line",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Crossing.zeros_near_simple_zero_on_line",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P17",
+   "label": "S1",
+   "line": 102,
+   "kernel": "SIDE-frobenius",
+   "tag": "v0.1.0",
+   "written": "SIDEFrobenius.g_two_three",
+   "outcome": "NOT READ BY THIS ROUTE",
+   "full": null,
+   "profile": null
+  },
+  {
+   "key": "P17",
+   "label": "S2",
+   "line": 103,
+   "kernel": "SIDE-frobenius",
+   "tag": "v0.1.0",
+   "written": "SIDEFrobenius.g_two_three_minimal",
+   "outcome": "NOT READ BY THIS ROUTE",
+   "full": null,
+   "profile": null
+  },
+  {
+   "key": "P17",
+   "label": "S3",
+   "line": 104,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "Enumera.F3_stormer_1",
+   "outcome": "UNREACHED",
+   "full": "Enumera.F3_stormer_1",
+   "profile": null
+  },
+  {
+   "key": "P17",
+   "label": "S3",
+   "line": 104,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "Enumera.F3_stormer_4",
+   "outcome": "UNREACHED",
+   "full": "Enumera.F3_stormer_4",
+   "profile": null
+  },
+  {
+   "key": "P17",
+   "label": "S4",
+   "line": 105,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "Trivium.stormer_bound",
+   "outcome": "UNREACHED",
+   "full": "Trivium.stormer_bound",
+   "profile": null
+  },
+  {
+   "key": "P17",
+   "label": "S5",
+   "line": 106,
+   "kernel": "SIDE-frobenius",
+   "tag": "v0.1.0",
+   "written": "SIDEFrobenius.S_squared",
+   "outcome": "NOT READ BY THIS ROUTE",
+   "full": null,
+   "profile": null
+  },
+  {
+   "key": "P17",
+   "label": "S5",
+   "line": 106,
+   "kernel": "SIDE-frobenius",
+   "tag": "v0.1.0",
+   "written": "SIDEFrobenius.ST_cubed",
+   "outcome": "NOT READ BY THIS ROUTE",
+   "full": null,
+   "profile": null
+  },
+  {
+   "key": "P17",
+   "label": "K1",
+   "line": 107,
+   "kernel": "SIDE-dirichlet-mod-24",
+   "tag": "v0.2.0",
+   "written": "phi_24_eq_eight",
+   "outcome": "NOT READ BY THIS ROUTE",
+   "full": null,
+   "profile": null
+  },
+  {
+   "key": "P17",
+   "label": "K2",
+   "line": 108,
+   "kernel": "SIDE-dirichlet-mod-24",
+   "tag": "v0.2.0",
+   "written": "all_units_order_two_or_one",
+   "outcome": "NOT READ BY THIS ROUTE",
+   "full": null,
+   "profile": null
+  },
+  {
+   "key": "P17",
+   "label": "F1",
+   "line": 109,
+   "kernel": "SIDE-fano-darkness",
+   "tag": "0f6ce5b",
+   "written": "FanoTwoDarkness.counts",
+   "outcome": "NOT READ BY THIS ROUTE",
+   "full": null,
+   "profile": null
+  },
+  {
+   "key": "P17",
+   "label": "F1",
+   "line": 109,
+   "kernel": "SIDE-fano-darkness",
+   "tag": "0f6ce5b",
+   "written": "FanoTwoDarkness.point_line_count",
+   "outcome": "NOT READ BY THIS ROUTE",
+   "full": null,
+   "profile": null
+  },
+  {
+   "key": "P17",
+   "label": "F1",
+   "line": 109,
+   "kernel": "SIDE-fano-darkness",
+   "tag": "0f6ce5b",
+   "written": "FanoTwoDarkness.pair_line_count",
+   "outcome": "NOT READ BY THIS ROUTE",
+   "full": null,
+   "profile": null
+  },
+  {
+   "key": "P17",
+   "label": "F2",
+   "line": 110,
+   "kernel": "SIDE-fano-darkness",
+   "tag": "0f6ce5b",
+   "written": "FanoTwoDarkness.first_moment",
+   "outcome": "NOT READ BY THIS ROUTE",
+   "full": null,
+   "profile": null
+  },
+  {
+   "key": "P17",
+   "label": "F3",
+   "line": 111,
+   "kernel": "SIDE-fano-darkness",
+   "tag": "0f6ce5b",
+   "written": "FanoTwoDarkness.second_moment",
+   "outcome": "NOT READ BY THIS ROUTE",
+   "full": null,
+   "profile": null
+  },
+  {
+   "key": "P17",
+   "label": "C1",
+   "line": 112,
+   "kernel": "SIDE-class-number-anomaly",
+   "tag": "v0.2.1",
+   "written": "three_weight_1",
+   "outcome": "NOT READ BY THIS ROUTE",
+   "full": null,
+   "profile": null
+  },
+  {
+   "key": "P17",
+   "label": "C1",
+   "line": 112,
+   "kernel": "SIDE-class-number-anomaly",
+   "tag": "v0.2.1",
+   "written": "three_weight_2",
+   "outcome": "NOT READ BY THIS ROUTE",
+   "full": null,
+   "profile": null
+  },
+  {
+   "key": "P17",
+   "label": "C1",
+   "line": 112,
+   "kernel": "SIDE-class-number-anomaly",
+   "tag": "v0.2.1",
+   "written": "unique_diagonal",
+   "outcome": "NOT READ BY THIS ROUTE",
+   "full": null,
+   "profile": null
+  },
+  {
+   "key": "P17",
+   "label": "C2",
+   "line": 113,
+   "kernel": "SIDE-class-number-anomaly",
+   "tag": "v0.2.1",
+   "written": "triple_identification_diagonal",
+   "outcome": "NOT READ BY THIS ROUTE",
+   "full": null,
+   "profile": null
+  },
+  {
+   "key": "P17",
+   "label": "X1",
+   "line": 114,
+   "kernel": "SIDE-trivium",
+   "tag": "v0.1.2",
+   "written": "Trivium.trivium_theorem",
+   "outcome": "NOT READ BY THIS ROUTE",
+   "full": null,
+   "profile": null
+  },
+  {
+   "key": "P18",
+   "label": "B1",
+   "line": 139,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "InvarianceBarrier.invariance_barrier",
+   "outcome": "FOUND",
+   "full": "InvarianceBarrier.invariance_barrier",
+   "profile": []
+  },
+  {
+   "key": "P18",
+   "label": "B2",
+   "line": 140,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "InvarianceBarrier.derivability_barrier",
+   "outcome": "FOUND",
+   "full": "InvarianceBarrier.derivability_barrier",
+   "profile": []
+  },
+  {
+   "key": "P18",
+   "label": "B2",
+   "line": 140,
+   "kernel": "SIDE-kernel",
+   "tag": "v1.9",
+   "written": "InvarianceBarrier.Derives",
+   "outcome": "FOUND",
+   "full": "InvarianceBarrier.Derives",
+   "profile": []
+  },
+  {
+   "key": "P18",
+   "label": "B3",
+   "line": 141,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "CeilingWitness.ceiling_of_related",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.CeilingWitness.ceiling_of_related",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P18",
+   "label": "B3",
+   "line": 141,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "allOnLine_separates",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.CeilingWitness.allOnLine_separates",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P18",
+   "label": "A1",
+   "line": 142,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "zq_continuation",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.zq_continuation",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P18",
+   "label": "A1",
+   "line": 142,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "ZQContinuation",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQContinuation",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P18",
+   "label": "A2",
+   "line": 143,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "zq_zeros",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.zq_zeros",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P18",
+   "label": "A2",
+   "line": 143,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "zqZeroConfig",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.zqZeroConfig",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P18",
+   "label": "A3",
+   "line": 144,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "zq_count_holds",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.zq_count_holds",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P18",
+   "label": "A4",
+   "line": 145,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "Zeta23.RvM.zetaZeroConfig_local_count",
+   "outcome": "UNREACHED",
+   "full": "Zeta23.RvM.zetaZeroConfig_local_count",
+   "profile": null
+  },
+  {
+   "key": "P18",
+   "label": "A5",
+   "line": 146,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "LiCriterion.xi_order_le_one",
+   "outcome": "UNREACHED",
+   "full": "LiCriterion.xi_order_le_one",
+   "profile": null
+  },
+  {
+   "key": "P18",
+   "label": "A5",
+   "line": 146,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "XiGrowth.riemannXi_order_le_one",
+   "outcome": "UNREACHED",
+   "full": "LiCriterion.XiGrowth.riemannXi_order_le_one",
+   "profile": null
+  },
+  {
+   "key": "P18",
+   "label": "D1",
+   "line": 147,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "zq_offline_zero",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P18",
+   "label": "D2",
+   "line": 148,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "zq_li_nonneg_fails",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.OffZero.zq_li_nonneg_fails",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P18",
+   "label": "D3",
+   "line": 149,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "zq_arith_side_re_neg",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.zq_arith_side_re_neg",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P18",
+   "label": "D4",
+   "line": 150,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "zq_coeff_not_multiplicative",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.zq_coeff_not_multiplicative",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P18",
+   "label": "D5",
+   "line": 151,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "zeta_isMultiplicative_control",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.zeta_isMultiplicative_control",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P18",
+   "label": "D6",
+   "line": 152,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "cQ_six",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.cQ_six",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "key": "P18",
+   "label": "E1",
+   "line": 153,
+   "kernel": "SIDE-explicit-formula",
+   "tag": "v0.47",
+   "written": "zq_explicitFormula",
+   "outcome": "FOUND",
+   "full": "SIDEExplicitFormula.Schema.ZQ.EF.zq_explicitFormula",
+   "profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  }
+ ],
+ "verdict": "### ### **THE PRINTS AT THE TAGS: NAMES 491 ; FOUND 345 ; UNREACHED 113 ; AT OTHER KERNELS, NOT READ BY THIS ROUTE 33 ; OUTSIDE THE STANDARD THREE 0 ; FILES CONFIRMED 3 OF 3 ; 3 s.**"
+}
