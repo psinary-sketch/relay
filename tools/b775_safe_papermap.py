@@ -44,6 +44,12 @@ def title_like(span):
     return all(x[:1].isupper() or not x[:1].isalpha() or len(re.sub(r'\W', '', x)) < 4 for x in w)
 
 
+def prep(line):
+    """the line as both methods read it: a title in bold italics (***X***) read as italics, and an asterisk standing alone between
+    spaces (a product, f * g) read as no mark."""
+    return re.sub(r'\*\*\*([^*\n]+?)\*\*\*', r'*\1*', line).replace(' * ', ' ∗ ')
+
+
 def spans_regex(line):
     return [m.group(1) for m in ITAL_RX.finditer(line)]
 
@@ -95,7 +101,8 @@ def build(papers):
             if re.match(r'^#{1,6} ', l):
                 sec = l.lstrip('#').strip()
                 continue
-            sp = spans_regex(l)
+            p = prep(l)
+            sp = spans_regex(p)
             n_ital += len(sp)
             for s in sp:
                 if not title_like(s):
@@ -105,7 +112,7 @@ def build(papers):
                 if to == title:
                     continue
                 rows.append((title, sec, to, s, sentence_of(l, s)))
-            second += sum(1 for s in spans_split(l) if title_like(s) and keys.get(norm(s)) != title)
+            second += sum(1 for s in spans_split(p) if title_like(s) and keys.get(norm(s)) != title)
     counts = dict(papers=len(papers), italics=n_ital, title_like=n_like, rows=len(rows), inward=sum(1 for r in rows if r[2]),
                   outward=sum(1 for r in rows if not r[2]), second=second)
     return rows, counts
@@ -172,6 +179,14 @@ def controls():
     case('bold text is not read as italics by either method',
          lambda: spans_regex('a **Bold Title Here** b') == [] and spans_split('a **Bold Title Here** b') == [])
     case('a cell`s pipe escaped in the rendered row', lambda: cell('a | b') == 'a \\| b' and cell('a \\| b') == 'a \\| b')
+    c3 = '# Paper Gamma\n\n- ***Paper Beta of the Line*** compares two things.\n\nnon-negative on every f * g, and (*Paper Beta of the Line*, §2).\n'
+    r3, k3 = build([('a.md', title_of(a), a), ('b.md', title_of(b), b), ('c.md', 'Paper Gamma', c3)])
+    g3 = [r for r in r3 if r[0] == 'Paper Gamma']
+    case('a title in bold italics is a pointer, read by both methods',
+         lambda: [r[2] for r in g3].count('Paper Beta of the Line') == 2 and k3['rows'] == k3['second'])
+    case('a product`s asterisk between spaces is no mark for either method',
+         lambda: spans_split(prep('every f * g, and (*Paper Beta of the Line*, §2).')) == ['Paper Beta of the Line'] and
+         spans_regex(prep('every f * g, and (*Paper Beta of the Line*, §2).')) == ['Paper Beta of the Line'])
     ok = 0
     for i, (w, v) in enumerate(cases, 1):
         ok += v

@@ -381,8 +381,20 @@ def controls(kernels):
     case('two papers citing one declaration: one row, two citations',
          lambda: two[3]['declarations'] == 1 and [x[:2] for x in list(two[0].values())[0]['cites']] == [('Paper A', 'C1'), ('Paper B', 'K2')])
     case('the count by a second method equals the citations', lambda: two[3]['citations'] == two[3]['second'] == 2)
-    case('a second method that differs is printed as differing',
-         lambda: 'DIFFER' in ('EQUAL' if two[3]['citations'] == two[3]['second'] + 1 else 'DIFFER'))
+    d0 = tempfile.mkdtemp(prefix='leanmap_ctl_')
+    g = globals()
+    keep = g['names_second_method']
+    try:
+        io.open(os.path.join(d0, 'a.md'), 'w', encoding='utf-8', newline='\n').write('# Paper A\n\n' + head + good + '\n')
+        g['names_second_method'] = lambda line: keep(line) + ['Planted.extraName']
+        rc0 = run(d0, kernels, os.path.join(d0, OUT), True)
+    finally:
+        g['names_second_method'] = keep
+    case('a second method planted to count one more: the build reads DIFFER and writes no map',
+         lambda: rc0 == 1 and not os.path.exists(os.path.join(d0, OUT)))
+    for f in os.listdir(d0):
+        os.remove(os.path.join(d0, f))
+    os.rmdir(d0)
     case('a secondary name in parentheses read as a named premise',
          lambda: parse_row(cells('| X | c | `A.b` (premise `C.d`, :3) | SIDE-kernel v1.9 | `F.lean` :1 | DERIVES | derived |'))[2:4] ==
          (['A.b'], ['C.d']))
