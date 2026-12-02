@@ -75,8 +75,12 @@ def cells(l):
     return [c.strip() for c in re.split(r'(?<!\\)\|', s)]
 
 
+PREFIX_RX = re.compile(r'Paths are under `([^`\s]+/)`')
+
+
 def tables(text):
-    """[(line of the header, [(line, cells)])] for each table whose header is HEADER."""
+    """[(line of the header, [(line, cells)], prefix)] for each table whose header is HEADER; the prefix the one the lines above the
+    header (back to the nearest heading) state by 'Paths are under `X/`' (text [2]'s table), else None."""
     L = text.split(NL)
     out, i = [], 0
     while i < len(L):
@@ -85,26 +89,43 @@ def tables(text):
             while j < len(L) and L[j].lstrip().startswith('|'):
                 rows.append((j + 1, cells(L[j])))
                 j += 1
-            out.append((i + 1, rows))
+            above, x = [], i - 1
+            while x >= 0 and not L[x].startswith('#'):
+                above.append(L[x])
+                x -= 1
+            m = PREFIX_RX.findall(NL.join(above))
+            out.append((i + 1, rows, m[0] if len(set(m)) == 1 else None))
             i = j
         else:
             i += 1
     return out
 
 
-def parse_row(c):
-    """(kernels [(kernel, ref)], files [(path, [(a, b)])], principal [names], secondary [names], dlines [n]) or None."""
-    if len(c) != 7:
-        return None
-    kr = [(m.group(1), m.group(2)) for m in (KREF_RX.search(p) for p in c[3].split(';')) if m]
-    files, cur = [], None
-    for m in FTOK_RX.finditer(c[4]):
+def path_lines(cell):
+    """(paths [(path, [(a, b)])], lines before any path [n]) read from a cell in order."""
+    files, cur, before = [], None, []
+    for m in FTOK_RX.finditer(cell):
         if m.group(1):
             cur = (m.group(1), [])
             files.append(cur)
-        elif cur is not None:
+        else:
             a = int(m.group(2))
-            cur[1].append((a, int(m.group(3)) if m.group(3) else a))
+            if cur is not None:
+                cur[1].append((a, int(m.group(3)) if m.group(3) else a))
+            else:
+                before.append(a)
+    return files, before
+
+
+def parse_row(c):
+    """(kernels [(kernel, ref)], files [(path, [(a, b)])], principal [names], secondary [names], dlines [n], dfiles [(path, [(a, b)])])
+    or None. A path in the Declaration cell, with the lines after it, is a place of its own (text [3]'s K6 and K9); a line of the
+    Declaration cell before any path there belongs to every path of the File and line cell."""
+    if len(c) != 7:
+        return None
+    kr = [(m.group(1), m.group(2)) for m in (KREF_RX.search(p) for p in c[3].split(';')) if m]
+    files, _b = path_lines(c[4])
+    dfiles, dl = path_lines(c[2])
     depth, prin, sec = 0, [], []
     k = 0
     s = c[2]
@@ -123,8 +144,7 @@ def parse_row(c):
                 (sec if depth else prin).append(nm)
             k = e
         k += 1
-    dl = [int(x) for x in re.findall(r':(\d+)', re.sub(r'`[^`]*`', '', c[2]))]
-    return kr, files, prin, sec, dl
+    return kr, files, prin, sec, dl, dfiles
 
 
 class Kernels(object):
@@ -162,12 +182,16 @@ class Kernels(object):
         return self.files[(c, path)]
 
 
-def resolve(K, kr, path):
-    """[(kernel, ref, full path)] where the path stands exactly, else by a unique ending, in each kernel of the row at its ref."""
+def resolve(K, kr, path, prefix=None):
+    """[(kernel, ref, full path)] where the path stands under the table's stated prefix, else exactly, else by a unique ending, in each
+    kernel of the row at its ref."""
     out = []
     for k, ref in kr:
         t = K.tree(k, ref)
         if t is None:
+            continue
+        if prefix and prefix + path in t:
+            out.append((k, ref, prefix + path))
             continue
         if path in t:
             out.append((k, ref, path))
@@ -178,12 +202,14 @@ def resolve(K, kr, path):
     return out
 
 
-def check_row(K, c, refs=None):
-    """the row's verdict dict; refs maps a kernel to the ref read in place of the cell's (the later read)."""
+def check_row(K, c, refs=None, prefix=None):
+    """the row's verdict dict; refs maps a kernel to the ref read in place of the cell's (the later read); prefix the table's stated one.
+    A principal name at no stated line is a MISS where the File and line cell states at least as many lines as the row has principal
+    names, and otherwise UNLINED (a name the cell joins to another's line, text [18]'s "`zq_zeros`, with `zqZeroConfig`")."""
     p = parse_row(c)
     if p is None:
         return dict(verdict='MISS', why=['a row of %d cells' % len(c)])
-    kr, files, prin, sec, dl = p
+    kr, files, prin, sec, dl, dfiles = p
     if refs:
         kr = [(k, refs.get(k, r)) for k, r in kr]
     why, notes = [], []
@@ -196,24 +222,27 @@ def check_row(K, c, refs=None):
     for k, r in kr:
         if K.commit(k, r) is None:
             why.append('%s %s: no such ref in the clone' % (k, r))
-    places = []        # ### (kernel, ref, full path, [(a, b)] stated in the File and line cell)
-    for path, lines in files:
-        rs = resolve(K, kr, path)
-        if not rs:
-            why.append('%s: in no kernel of the row at its ref' % path)
-            continue
-        if len(rs) > 1:
-            notes.append('%s: stands in %d kernels of the row, the first taken' % (path, len(rs)))
-        places.append(rs[0] + (lines,))
+    places = []        # ### (kernel, ref, full path, [(a, b)] stated, the cell it is stated in)
+    for cell, fl in (('file', files), ('declaration', dfiles)):
+        for path, lines in fl:
+            rs = resolve(K, kr, path, prefix)
+            if not rs:
+                why.append('%s: in no kernel of the row at its ref' % path)
+                continue
+            if len(rs) > 1:
+                notes.append('%s: stands in %d kernels of the row, the first taken' % (path, len(rs)))
+            places.append(rs[0] + (lines, cell))
     found = {}
     for nm in prin + sec:
         rx = decl_rx(nm)
         hits = []
-        for k, r, full, _l in places:
+        for k, r, full, _l, _c in places:
             L = K.lines(k, r, full) or []
             hits += [(full, i) for i, l in enumerate(L, 1) if rx.match(l)]
-        found[nm] = hits
-    stated = [(full, a, b) for _k, _r, full, lines in places for a, b in lines] + [(full, n, n) for _k, _r, full, _l in places for n in dl]
+        found[nm] = sorted(set(hits))
+    stated = ([(full, a, b) for _k, _r, full, lines, _c in places for a, b in lines] +
+              [(full, n, n) for _k, _r, full, _l, cell in places if cell == 'file' for n in dl])
+    n_file_lines = sum(len(lines) for _k, _r, _f, lines, cell in places if cell == 'file') + len(dl)
 
     def at(nm):
         return [(f, i) for f, i in found[nm] if any(f == sf and a <= i <= b for sf, a, b in stated)]
@@ -222,19 +251,23 @@ def check_row(K, c, refs=None):
         a = at(nm)
         names.append(dict(name=nm, role='principal', at=a, declared=found[nm]))
         if not a:
-            why.append('%s: %s' % (nm, 'declared at %s, no stated line' % ', '.join('%s :%d' % h for h in found[nm][:3])
-                                   if found[nm] else 'declared in none of the row`s files'))
+            if found[nm] and len(prin) > n_file_lines:
+                notes.append('UNLINED %s (declared at %s ; %d principal names, %d stated lines)' % (
+                    nm, ', '.join('%s :%d' % h for h in found[nm][:3]), len(prin), n_file_lines))
+            else:
+                why.append('%s: %s' % (nm, 'declared at %s, no stated line' % ', '.join('%s :%d' % h for h in found[nm][:3])
+                                       if found[nm] else 'declared in none of the row`s files'))
     for nm in sec:
         a = at(nm)
         names.append(dict(name=nm, role='secondary', at=a, declared=found[nm]))
         if not a:
             notes.append('%s %s' % ('UNLINED' if found[nm] else 'UNPLACED', nm))
-    for _k, _r, full, lines in places:
+    for _k, _r, full, lines, _c in places:
         for a, b in lines:
             if not any(f == full and a <= i <= b for nm in prin + sec for f, i in found[nm]):
                 why.append('%s :%d%s holds none of the row`s names' % (full, a, '-:%d' % b if b != a else ''))
     return dict(verdict='MISS' if why else 'AT', why=why, notes=notes, kernels=[(k, r, (K.commit(k, r) or '-')[:8]) for k, r in kr],
-                places=[(k, r, f, l) for k, r, f, l in places], names=names)
+                places=[(k, r, f, l, cl) for k, r, f, l, cl in places], names=names)
 
 
 def compositions(indir, which):
@@ -274,13 +307,13 @@ def route_read(which, indir, bank):
         tabs = tables(v[1])
         n = at_ = miss = later_n = later_at = 0
         notes_n = 0
-        for hl, rows in tabs:
+        for hl, rows, pre in tabs:
             for ln, c in rows:
-                r = check_row(K, c)
-                r.update(key=key, table=hl, line=ln, label=c[0] if c else '')
+                r = check_row(K, c, prefix=pre)
+                r.update(key=key, table=hl, line=ln, label=c[0] if c else '', prefix=pre)
                 later = dict((k, ACT_TAGS[k][0]) for k, ref, _c in (r.get('kernels') or []) if k in ACT_TAGS and ref != ACT_TAGS[k][0])
                 if later:
-                    r2 = check_row(K, c, later)
+                    r2 = check_row(K, c, later, pre)
                     r['later'] = dict(refs=later, verdict=r2['verdict'], why=r2['why'], kernels=r2.get('kernels'))
                     later_n += 1
                     later_at += r2['verdict'] == 'AT'
@@ -358,7 +391,9 @@ class Fake(Kernels):
 
 def route_controls(indir):
     F = Fake({'Pkg/A.lean': ['namespace N', '', '@[simp] theorem foo : True := trivial', 'def bar : Nat := 1', '', 'lemma baz : True := trivial',
-                             '/-- doc -/ noncomputable def qux : Nat := 2', 'end N']})
+                             '/-- doc -/ noncomputable def qux : Nat := 2', 'end N'],
+              'Pkg/S.lean': ['theorem sfoo : True := trivial'], 'Zed/S.lean': ['def other : Nat := 0'],
+              'Pkg/C.lean': ['', 'structure Cfg where', '  x : Nat']})
     row = lambda d, f, k='SIDE-x v1': ['L', 'claim', d, k, f, 'DERIVES', 'derived']   # noqa: E731
     out = []
     # ### each planted MISS names the one reason it plants, and the row must give that reason alone: a MISS for another reason is NOT AS
@@ -375,9 +410,21 @@ def route_controls(indir):
              ('PLANTED: a path in no kernel of the row', row('`N.foo`', '`Pkg/B.lean` :3'), 'MISS', None, ('in no kernel', 'declared in none')),
              ('PLANTED: a ref not in the clone', row('`N.foo`', '`Pkg/A.lean` :3', 'SIDE-x v2'), 'MISS', None,
               ('no such ref', 'in no kernel', 'declared in none')),
-             ('PLANTED: a row of six cells', ['L', 'c', '`N.foo`', 'SIDE-x v1', 'Pkg/A.lean :3', 'DERIVES'], 'MISS', None, ('a row of 6 cells',))]
-    for w, c, want, nn, reasons in cases:
-        r = check_row(F, c)
+             ('PLANTED: a row of six cells', ['L', 'c', '`N.foo`', 'SIDE-x v1', 'Pkg/A.lean :3', 'DERIVES'], 'MISS', None, ('a row of 6 cells',)),
+             # ### the readings the hand read of the first run's residue asked for (b775 events (29))
+             ('an ending two paths share, read under the table`s stated prefix Pkg/', row('`sfoo`', '`S.lean` :1'), 'AT', 0, None, 'Pkg/'),
+             ('PLANTED: the same ending with no prefix stated', row('`sfoo`', '`S.lean` :1'), 'MISS', None, ('in no kernel', 'declared in none')),
+             ('a secondary placed by its own path and line in the Declaration cell', row('`N.foo` (the structure: `Cfg`, `Pkg/C.lean` :2)',
+                                                                                       '`Pkg/A.lean` :3'), 'AT', 0, None),
+             ('PLANTED: that path`s line one off', row('`N.foo` (the structure: `Cfg`, `Pkg/C.lean` :3)', '`Pkg/A.lean` :3'), 'MISS', None,
+              ('holds none',)),
+             ('two principals and one stated line, the second declared in the file: AT with one note UNLINED',
+              row('`N.foo`, with `N.bar`', 'Pkg/A.lean :3'), 'AT', 1, None),
+             ('PLANTED: two principals and two stated lines, the second line off', row('`N.foo`; `N.baz`', 'Pkg/A.lean :3, :5'), 'MISS', None,
+              ('no stated line', 'holds none'))]
+    for case in cases:
+        w, c, want, nn, reasons = case[:5]
+        r = check_row(F, c, prefix=case[5] if len(case) > 5 else None)
         ok = r['verdict'] == want and (nn is None or len(r.get('notes') or []) == nn)
         if reasons is not None:
             # ### every reason given is one of those planted, and each planted reason is given
