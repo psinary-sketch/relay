@@ -130,9 +130,20 @@ def first_lines(sec, n=3):
     return [(i, l) for i, l in sec[3] if l.strip() and not PM.HEAD_RX.match(l)][:n]
 
 
+def clause_of(sentence, span):
+    """the part of the sentence between the semicolons round the span: a list of papers gives each its own clause."""
+    k = sentence.find(span) if span else -1
+    if k < 0:
+        return sentence
+    a, b = sentence.rfind(';', 0, k), sentence.find(';', k)
+    return sentence[a + 1 if a >= 0 else 0:b if b >= 0 else len(sentence)]
+
+
 def locate(text, sentence, span=None):
-    """(how, section) for the paper pointed to: the place the sentence names, else the most words shared (three or more), else the head."""
+    """(how, section) for the paper pointed to, read from the pointer's own clause: the place it names, else the most words shared
+    (three or more), else the head."""
     S = sections(text)
+    sentence = clause_of(sentence, span)
     for m in LOC_RX.finditer(sentence):
         num = m.group(1) or m.group(2) or m.group(3)
         if num:
@@ -205,8 +216,8 @@ def terms(gE, gP):
             fp = set(tfold(x) for x in p[1])
             if fe & fp:
                 both.append((e, p))
-            elif any(re.search(r'(?<!\w)%s(?!\w)' % re.escape(a), b) for a in fe for b in fp if len(a) >= 4 and a != b) or \
-                    any(re.search(r'(?<!\w)%s(?!\w)' % re.escape(b), a) for a in fe for b in fp if len(b) >= 4 and a != b):
+            elif any(re.search(r'(?<!\w)%s(?!\w)' % re.escape(a), b) for a in fe for b in fp if len(a) >= 5 and a != b) or \
+                    any(re.search(r'(?<!\w)%s(?!\w)' % re.escape(b), a) for a in fe for b in fp if len(b) >= 5 and a != b):
                 near.append((e, p))
     return both, near
 
@@ -361,6 +372,9 @@ def controls():
     case('(ii) no place named and fewer than three words shared: THE HEAD',
          lambda: locate(P, 'xyzzy plugh quux.', None)[0].startswith('THE HEAD'))
     case('(ii) a section number the paper pointed to lacks (\u00a79): not NAMED', lambda: not locate(P, 'its \u00a79 xyzzy', None)[0].startswith('NAMED'))
+    case('(ii) a pointer in a list read at its own clause: the words of another paper`s clause not taken, THE HEAD',
+         lambda: locate(P, '*Gamma Paper*, the detection at control widths where the criterion fails, its \u00a72; *Beta Paper on Others*, the whole.',
+                        'Beta Paper on Others')[0].startswith('THE HEAD'))
     gE, gP = glossary(E), glossary(P)
     both, near = terms(gE, gP)
     case('(iii) the glossaries read in three shapes: four terms and four, a heading row and a rule row left out',
@@ -368,6 +382,7 @@ def controls():
     case('(iii) terms in both by folded name (Control / The control; Configuration, schema / Schema), the lone term not',
          lambda: sorted(' / '.join(e[1]) for e, _p in both) == ['Configuration / schema', 'Control'])
     case('(iii) a name within another printed apart as near (Mechanism classes / Class)', lambda: [(e[1], p[1]) for e, p in near] == [(['Mechanism classes'], ['Class'])])
+    case('(iii) a name of four letters within another not near (Zero side / SIDE)', lambda: terms([(1, ['Zero side'], 'd')], [(2, ['SIDE'], 'd')]) == ([], []))
     S, hits = claim_matches(E)
     case('(iv) the planted sentence on widths matched by C8 and the criterion`s by C7; the head line by none',
          lambda: [i for i, _s in hits['C8']] == [7] and len(hits['C7']) == 1 and not any(s.startswith('Head line') for v in hits.values() for _i, s in v))
