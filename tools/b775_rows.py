@@ -48,7 +48,7 @@ RBANK, RJSON = os.path.join(D, 'b775_rows.txt'), os.path.join(D, 'b775_rows.json
 HEADER = ['Label', 'Claim', 'Declaration', 'Kernel and tag', 'File and line', 'Grade', 'Status']
 # ### the act's tags, as the ruling's SCOPE READ names them (data/b775_ferry.txt :3), each asserted against the clone
 ACT_TAGS = {'SIDE-explicit-formula': ('v0.47', 'f1bb361f'), 'SIDE-kernel': ('v1.9', '4705c562'), 'SIDE-lv-conservation': ('v0.15.0', '803b29d6')}
-KREF_RX = re.compile(r'(SIDE-[A-Za-z0-9-]+)\s+`?([0-9a-f]{7,40}|v[0-9][0-9A-Za-z.\-]*[0-9A-Za-z])`?')
+KREF_RX = re.compile(r'(SIDE-[A-Za-z0-9-]+)\s+`?([0-9a-f]{7,40}|v[0-9](?:[0-9A-Za-z.\-]*[0-9A-Za-z])?)`?')
 FTOK_RX = re.compile(r'([A-Za-z0-9_./\-]+\.lean)|:(\d+)(?:\s*[\u2013\-]\s*:?(\d+))?')
 KW =r'(?:theorem|lemma|def|abbrev|instance|structure|class|inductive|opaque|axiom)'
 MOD = r'(?:(?:private|protected|noncomputable|unsafe|partial|nonrec)\s+)*'
@@ -361,21 +361,27 @@ def route_controls(indir):
                              '/-- doc -/ noncomputable def qux : Nat := 2', 'end N']})
     row = lambda d, f, k='SIDE-x v1': ['L', 'claim', d, k, f, 'DERIVES', 'derived']   # noqa: E731
     out = []
-    cases = [('a principal at its line and a secondary at its own (:4) read AT', row('`N.foo` (the def: `N.bar`, :4)', '`Pkg/A.lean` :3'), 'AT', 0),
-             ('a path given by its ending (A.lean) resolved and read AT', row('`N.foo`', '`A.lean` :3'), 'AT', 0),
-             ('a principal within a stated range read AT', row('`N.baz`', 'Pkg/A.lean :5\u2013:6'), 'AT', 0),
-             ('a doc comment and modifier before the keyword read AT', row('`qux`', 'Pkg/A.lean :7'), 'AT', 0),
-             ('two files of one cell, each with its line, two principals', row('`N.foo`; `N.baz`', 'Pkg/A.lean :3, :6'), 'AT', 0),
-             ('a secondary with no line, declared in the file: AT with one note UNLINED', row('`N.foo` (with `N.bar`)', 'Pkg/A.lean :3'), 'AT', 1),
-             ('PLANTED: the principal`s line one off', row('`N.foo`', '`Pkg/A.lean` :4'), 'MISS', None),
-             ('PLANTED: the principal`s name mutated', row('`N.fooo`', '`Pkg/A.lean` :3'), 'MISS', None),
-             ('PLANTED: a stated line holding none of the row`s names', row('`N.foo`', '`Pkg/A.lean` :3, :2'), 'MISS', None),
-             ('PLANTED: a path in no kernel of the row', row('`N.foo`', '`Pkg/B.lean` :3'), 'MISS', None),
-             ('PLANTED: a ref not in the clone', row('`N.foo`', '`Pkg/A.lean` :3', 'SIDE-x v2'), 'MISS', None),
-             ('PLANTED: a row of six cells', ['L', 'c', '`N.foo`', 'SIDE-x v1', 'Pkg/A.lean :3', 'DERIVES'], 'MISS', None)]
-    for w, c, want, nn in cases:
+    # ### each planted MISS names the one reason it plants, and the row must give that reason alone: a MISS for another reason is NOT AS
+    # ### WANTED (b775 defect (j): the first run's plants passed on a ref the pattern could not read)
+    cases = [('a principal at its line and a secondary at its own (:4) read AT', row('`N.foo` (the def: `N.bar`, :4)', '`Pkg/A.lean` :3'), 'AT', 0, None),
+             ('a path given by its ending (A.lean) resolved and read AT', row('`N.foo`', '`A.lean` :3'), 'AT', 0, None),
+             ('a principal within a stated range read AT', row('`N.baz`', 'Pkg/A.lean :5\u2013:6'), 'AT', 0, None),
+             ('a doc comment and modifier before the keyword read AT', row('`qux`', 'Pkg/A.lean :7'), 'AT', 0, None),
+             ('two lines of one path, two principals', row('`N.foo`; `N.baz`', 'Pkg/A.lean :3, :6'), 'AT', 0, None),
+             ('a secondary with no line, declared in the file: AT with one note UNLINED', row('`N.foo` (with `N.bar`)', 'Pkg/A.lean :3'), 'AT', 1, None),
+             ('PLANTED: the principal`s line one off', row('`N.foo`', '`Pkg/A.lean` :4'), 'MISS', None, ('no stated line', 'holds none')),
+             ('PLANTED: the principal`s name mutated', row('`N.fooo`', '`Pkg/A.lean` :3'), 'MISS', None, ('declared in none', 'holds none')),
+             ('PLANTED: a stated line holding none of the row`s names', row('`N.foo`', '`Pkg/A.lean` :3, :2'), 'MISS', None, ('holds none',)),
+             ('PLANTED: a path in no kernel of the row', row('`N.foo`', '`Pkg/B.lean` :3'), 'MISS', None, ('in no kernel', 'declared in none')),
+             ('PLANTED: a ref not in the clone', row('`N.foo`', '`Pkg/A.lean` :3', 'SIDE-x v2'), 'MISS', None,
+              ('no such ref', 'in no kernel', 'declared in none')),
+             ('PLANTED: a row of six cells', ['L', 'c', '`N.foo`', 'SIDE-x v1', 'Pkg/A.lean :3', 'DERIVES'], 'MISS', None, ('a row of 6 cells',))]
+    for w, c, want, nn, reasons in cases:
         r = check_row(F, c)
         ok = r['verdict'] == want and (nn is None or len(r.get('notes') or []) == nn)
+        if reasons is not None:
+            # ### every reason given is one of those planted, and each planted reason is given
+            ok = ok and all(any(x in y for x in reasons) for y in r['why']) and all(any(x in y for y in r['why']) for x in reasons)
         out.append(('%s -> %s%s' % (w, r['verdict'], (' (%s)' % '; '.join(r['why'])[:90]) if r['why'] else ''), ok))
     # ### the later read: a row whose cell names v0 read again at v1 (the ref map), the cell's own ref absent
     r = check_row(F, row('`N.foo`', 'Pkg/A.lean :3', 'SIDE-x v0'), {'SIDE-x': 'v1'})
