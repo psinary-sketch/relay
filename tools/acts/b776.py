@@ -624,21 +624,28 @@ def runner_ok(S):
 FLOORS = dict(prompts=1, calls=1, checks=1, defects=tuple((c, 'SEAT') for c in 'abcdefghijklmnopqrstuvwxyz'))   # ### b772, Component 4 (the Edit tool, 2026-11-29): the rows of data/b772_defects.txt, (a) to (z), each THE SEAT'S, within the floor's letters, and (a') to (f'), each THE SEAT'S, in the standing primed form past (z), outside defects_ok's one-letter reader (checks.tpl :1448) and read by the counter (tools/standing/counter.py :20; defect (f'): first lettered (aa) to (ae)); set again at the seal where a row is added; no navigator's row. b768, Component 4 (the Edit tool): the rows of data/b768_defects.txt, (a) to (p), each THE SEAT'S ((a)-(f) at step zero, (g)-(h) at Component 1, (i)-(o) at Component 3, (p) at Component 4), within the floor's letters; set again at the seal where a row is added; no navigator's row. b767, Component 5 (the Edit tool, after the score routes' dry, before the prev-mode dries): (p) to (x) added as found, each THE SEAT'S ((p), (q) at Component 4; (r) at the ceiling read; (s) at the touch read; (t), (u) at its count; (v) at the act part's probe; (w) at the standing-b2a probe; (x) at the handoff's dry), (y) and (z) at the score routes' dry; the primed rows (a') to (c'), each THE SEAT'S, read by the counter, not by this floor, as b754's. b767, Component 4 (the Edit tool, before any run): the rows of data/b767_defects.txt as the template's reader takes them, (a) to (o), each THE SEAT'S ((a)-(d) at step zero, (e)-(h) at Component 2, (i)-(n) at Component 3, (o) at Component 4), where the carry left b766's (a) to (u); set again at the seal where a row is added; no navigator's row
 #⟪END⟫
 #⟪SECTION checks 2⟫
+# ### b776 step zero (the Edit tool, 2026-12-03, (R386)(2): "G-ACTROOT-BANKED's list of required banks names this act's own banks"): b774's
+# ### names, carried under b776's (its ceiling read again before a lock, its kernel route, its dispatch rows, its middle cut and N1 order, its
+# ### lv tag, library and axiom prints, its touch read; none a bank of this act), replaced by this act's banks by its components: those of
+# ### step zero, tracked at relay a73ee1ef; those owed by Components 1 to 3 by the names their tools will write, each set again where its
+# ### tool fixes another name. The closing (written after the root) and the excluded kinds (events, steps, the address scan's commits bank)
+# ### are no root items. data/b776_stepzero.txt, data/b776_citation_check.txt and data/b776_readfirst.txt stand in the template's tail
+# ### (checks.tpl :228-:229) and are not named twice here.
 # ### b774, Component 4 (the Edit tool, 2026-12-02, after the score routes' dry refused at 01:22:32Z on data/b774_ledgers_g1.txt, events (71)):
 # ### this act's banks by its components, in b770's form for a Lean act with dispatches (tools/acts/b770.py :705-:718), where b773's nine
 # ### groups, its read bank, its texts and its entries stood under b774's names, none of them a bank of this act; each path tracked at relay
 # ### bb44cf12 (git ls-files), each named data/b774_* and none of an excluded kind (EXCLUDE_KINDS, the record's :69)
-REQUIRED_BANKS = ('data/b776_misses.txt', 'data/b776_price.txt', 'data/b776_price.json', 'data/b776_ceiling.txt',          # ### step zero, (3); the ceiling read again before the lock
-                  'data/b776_intake.txt', 'data/b776_intake.json',                                                       # ### step zero, (R382)[S2]: the intake of (11)'s block
+REQUIRED_BANKS = ('data/b776_misses.txt', 'data/b776_price.txt', 'data/b776_price.json',                                  # ### step zero, (3): the price and the ceiling
+                  'data/b776_intake.txt', 'data/b776_intake.json',                                                       # ### step zero, (R382)[S2]: the intake of (10)'s block
+                  'data/b776_sources_find.txt', 'data/b776_sources_find_2.txt', 'data/b776_put_1.json',                  # ### step zero, (3) and (5): the source files found, the wait on two
+                  'data/b776_ferry_scan.txt', 'data/b776_readfirst_rows.json', 'data/b776_citation_check.json',          # ### step zero: the ferry scan, the read-first rows, the check's json
                   'data/b776_author_words_preseal.txt',                                                                  # ### the author's words, step zero to the close
                   'data/b776_corrigendum.txt', 'data/b776_corrigendum.json',                                             # ### Component 1, (1)
-                  'data/b776_repair_controls.txt', 'data/b776_standing_dry.txt', 'data/b776_kernel_bases.json',          # ### Component 1, the kernel route at v1.40.1 (misses (2))
-                  'data/b776_controls_control.txt', 'data/b776_dispatch_rows.json',                                      # ### Components 1 to 3: the dispatch tool's controls and its nine rows
-                  'data/b776_middle_cut.txt', 'data/b776_n1_order.txt',                                                  # ### Components 1 and 2, (4), (5) and (L)(h): rows 1 to 7 graded, N1's order
-                  'data/b776_lv_tag.txt', 'data/b776_library.txt', 'data/b776_axiom_prints.txt',                        # ### Component 3, (6), (7) and (8)
-                  'data/b776_ledgers.txt', 'data/b776_ledgers.json',                                                     # ### Component 4, N4: the ledger lines
-                  'data/b776_orders.txt',
-                  'data/b776_address_scan.txt', 'data/b776_touch.txt',   # ### the template's standing banks follow the slot (checks.tpl :226-:227), the tuple closed there; b773, Component 4 (the Edit tool, 2026-11-30, where b772's slices, replay and two puts stood under b773's name): the act's banks by its components (data/b773_* listed by the Glob tool at 18:32Z, and the banks owed before the lock); no question put before the lock, so no put bank and no answers pair among them; no rules bank this act; the template's standing banks follow
+                  'data/b776_sources.txt', 'data/b776_frame.txt',                                                        # ### Component 1, (5)(a) and (6)(a)
+                  'data/b776_editions.txt', 'data/b776_editions.json',                                                   # ### Component 2, (4)(a) to (d): tools/b776_keys.py's bank
+                  'data/b776_ledgers.txt', 'data/b776_ledgers.json',                                                     # ### Component 2, (4)(e) to (h) and (7): the ledger lines
+                  'data/b776_gate_P1.txt', 'data/b776_gate_P2.txt', 'data/b776_gate_P3.txt',                             # ### Component 3, (6)(b) and (c), in the gate's order
+                  'data/b776_address_scan.txt',   # ### Component 4, (2): the address scan's bank; the template's standing banks follow the slot (checks.tpl :226-:227), the tuple closed there; b773, Component 4 (the Edit tool, 2026-11-30, where b772's slices, replay and two puts stood under b773's name): the act's banks by its components (data/b773_* listed by the Glob tool at 18:32Z, and the banks owed before the lock); no question put before the lock, so no put bank and no answers pair among them; no rules bank this act; the template's standing banks follow
 #⟪END⟫
 #⟪SECTION checks 4⟫
 def _addr_live():

@@ -581,7 +581,7 @@ ACT_CURRENT = 'data/act_current.json'
 STANDING_DIR = 'tools/standing'         # ### the standing close toolset, versioned by tools/standing/VERSION, at v1.5.0 entering this act
 STANDING_COMMIT = 'd973955897'          # ### standing clauses v9 (b723's Component 1), binding this act whole (carried name)
 ACT_CURRENT_COMMIT = '88e37e90'   # ### data/act_current.json for b776 committed through the one-call tool ((R386)(3)), the scan in the call (8 of 8 controls, every count 0); its row step 1 (2026-12-03T12:40:07Z), the act's opening row, written by `fold.py record step` after the phase reader's refusal (data/b776_events.txt)
-STEPZERO = None             # ### b775's closing push capture (data/b775_relay_push-b775-closing_push_out.txt) and data/b776_address_scan_commits.txt begun by b775's closing route, untracked at step zero, committed with step zero's banks ((R386)(3)); set when committed
+STEPZERO = 'a73ee1ef'       # ### b775's closing push capture (data/b775_relay_push-b775-closing_push_out.txt) and data/b776_address_scan_commits.txt begun by b775's closing route, untracked at step zero, committed with step zero's banks ((R386)(3)); set when committed
 # ### b766: b765's carried files, each committed alone through the one-call tool ((R376)(3)), in the order made: (commit, step, the files);
 # ### tools/mirror_prevbuild.json NOT CARRIED: its working bytes equal HEAD's (git status, 06:56Z), so no add and no commit; b765's eight
 # ### push captures wait on [K23] in Component 1, each holding the account; data/b764_hook_refusals.txt and data/b765_hook_refusals.txt stay
@@ -622,7 +622,7 @@ STEPZERO_LATE = None
 STEPZERO_HASHES = None
 STEPZERO_PREVBUILD = None   # ### set from git status at step zero: tools/mirror_prevbuild.json read against HEAD
 STEPZERO_REFUSALS = ()   # ### b776: data/b776_hook_refusals.txt, begun by this act's hook (one row at step zero, PIPE 1, 12:33:02Z), never staged; the refusals banks of earlier acts stay as they were left, (R386) naming none of them
-STEPZERO_SCAN = ''   # ### b776: data/b776_address_scan_commits.txt, begun by b775's closing route and appended by this act's commits, set when committed
+STEPZERO_SCAN = 'a73ee1ef'   # ### b776: data/b776_address_scan_commits.txt, begun by b775's closing route and appended by this act's commits, set when committed
 STEPZERO_SCAN_B770 = '8cea6031'   # ### b770: data/b770_address_scan_commits.txt as b769's closing step-row commit began it, with this act's step-zero runs, committed alone, step 5 (21:04:01Z)
 STEPZERO_SCAN_B769 = 'aea820a4'   # ### b769: data/b769_address_scan_commits.txt as b768's closing step-row commit began it, with this act's step-zero runs, committed alone, step 3 (17:56:12Z)
 STEPZERO_SCAN_B768 = 'a300b357'   # ### b768: data/b768_address_scan_commits.txt as b767's closing step-row commit began it, with this act's step-zero runs, committed alone, step 3 (13:07:20Z)
@@ -631,7 +631,7 @@ STEPZERO_SCAN_B766 = 'c323bf50'   # ### data/b766_address_scan_commits.txt as b7
 STEPZERO_SCAN_B765 = '2a237834'   # ### b765's, kept beside
 STEPZERO_SCAN_B764 = '8f4c353d'   # ### b764's, kept beside
 STEPZERO_SCAN_B763 = 'dc063f7d'   # ### b763's, kept beside
-STEPZERO_BANKS = None      # ### step zero's banks, one commit (data/b776_stepzero.txt among them); set at this act's step zero
+STEPZERO_BANKS = 'a73ee1ef'      # ### step zero's banks, one commit (data/b776_stepzero.txt among them); set at this act's step zero
 STEPZERO_AFTER = STEPZERO_BANKS      # ### b756: no restart and no stop at step zero; step zero's banks the last step-zero commit; the name kept for the carried arms (b754's 65972bf1), each rewritten at Component 6
 STEPZERO_BANK_COMMIT = STEPZERO_BANKS
 STEPZERO_ANSWERS = None
@@ -766,7 +766,7 @@ CHAIN_WORDS = {}             # ### b758: each CHAIN and PP_CHAIN key's words in 
 C1_RULES = None        # ### LEFT EMPTY BY (R382)(2): the act's one purpose the close rebuilt, no rules bank of this act, data/b756_rules.txt's rows (a)-(c) in force (b772, Component 4: where b771's clause stood). b771's words: LEFT EMPTY BY (R381)(2): b771 writes nothing else of substance; the two keys standing in the repairs bank and its tool, so no rules bank of this act; data/b756_rules.txt's rows (a)-(c) in force (b771, Component 4: where b770's clause (R380)(11) stood, "The standing clauses' bank is not rewritten."; b769's clause (R379)(11) set to b770's before its lock)
 B756_RULES = ('data/b756_rules.txt', '0a151012')   # ### the rule this act works by ((R366)(2)), its bank and b756's commit carrying it; b758: the carry had shifted the path to b757's name, which no commit holds (defect (e))
 RULES_COMMITS = ()
-C1_CEILING = ''      # ### b776 (R386)(3): the ceiling read, 14 hours from the opening row, the last edition begun by hour 9, set when banked
+C1_CEILING = 'a73ee1ef'      # ### b776 (R386)(3): the ceiling read, 14 hours from the opening row, the last edition begun by hour 9, set when banked
 C1_CEILING_B775A = '982274df'      # ### b775 (R385)(3): the ceiling read before the lock, 40 hours from the opening row and the hour-20 rule, data/b775_ceiling.txt by scratch ceil775.py (19:55:20Z, controls 11 of 11), WITHIN THE CEILING, committed at relay 982274df (step 110); set at Component 4 by the Edit tool, and set again where the read is banked again before the lock
 C1_CEILING_B774A = '5d0ed931'      # ### b774 (R384)(3): the ceiling read before the lock, 36 hours from the opening row and the hour-16 rule, data/b774_ceiling.txt by scratch ceil774.py (18:29:32Z, controls 9 of 9), WITHIN THE CEILING, committed at relay 5d0ed931 (step 50); set at Component 4 by the Edit tool after the act part's probe at 20:16:54Z withheld G-DERIVATION-GRADED on it, and set again where the read is banked again before the lock
 C1_CEILING_B770 = '7bdb8198'      # ### b770 (R380)(3), Component 5 (the Edit tool): the ceiling read before the lock, data/b770_ceiling.txt, WITHIN THE CEILING, the close read at 22.69 h from the opening row at b768's 4.85 h from its lock (step 62, 06:27:06Z; scratch ceil770.py, its controls 7 of 7); its readers read first (scratch grep770.py, 06:21:40Z): checks 34 :1333-:1337 (the bank's blob at this commit and its last commit, its foot), record 4 :2318-:2320, the entry :5340 and the report :8568, the four set to b768 at this commit where the carried form read b769
