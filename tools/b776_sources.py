@@ -10,6 +10,12 @@ Usage:
                                                    (one distinct digest opening as given) or NOT ENTERED with its reason; each row whose
                                                    source is a relay bank read at HEAD by its path and lines. Writes
                                                    data/b776_sources_find.txt, refused where that bank stands.
+  python -X utf8 -u tools/b776_sources.py find2   THE SECOND FORM, by the author's word of 2026-12-03 on question 1 (data/b776_author_words_preseal.txt
+                                                   :7-:9, data/b776_put_1.json): the two files the first form read NOT ENTERED (data/b776_sources_find.txt
+                                                   :18-:19; Watkins 2004 by T8's digest and Davenport and Heilbronn 1936's opening page) asked alone,
+                                                   each still NOT ENTERED in the first bank or nothing is asked; the same place, the same controls; the
+                                                   walk by os.scandir, each size read from the folder's listing. Writes data/b776_sources_find_2.txt,
+                                                   refused where that bank stands.
   python -X utf8 -u tools/b776_sources.py bank    Component 1 ((5)(a)): NOT WRITTEN AT STEP ZERO -- refuses.
 
 Controls (each run, before any verdict is trusted): the delivery's four parts asked by their sizes and digests (part 1 21787 bytes,
@@ -198,11 +204,113 @@ def find():
     return 0 if not ne else 2
 
 
+BANK2 = os.path.join(D, 'b776_sources_find_2.txt')
+ASK2 = (('SRC-7', 1, WATKINS[0], WATKINS[1]), ('SRC-9', 1, 183866, 'f775601c'))   # data/b776_sources_find.txt :18-:19
+
+
+def walk_sizes(root, sizes):
+    """every file below root at every depth by os.scandir, the size from the folder's listing; {size: [paths]} for the asked sizes, the count."""
+    bysize, n, stack = {}, 0, [root]
+    while stack:
+        d = stack.pop()
+        try:
+            it = os.scandir(d)
+        except OSError:
+            continue
+        with it:
+            for e in it:
+                try:
+                    if e.is_dir(follow_symlinks=False):
+                        stack.append(e.path)
+                        continue
+                    if not e.is_file(follow_symlinks=False):
+                        continue
+                    n += 1
+                    z = e.stat(follow_symlinks=False).st_size
+                except OSError:
+                    continue
+                if z in sizes:
+                    bysize.setdefault(z, []).append(e.path)
+    return bysize, n
+
+
+def find2():
+    rel2 = os.path.relpath(BANK2, ROOT).replace(os.sep, '/')
+    if os.path.exists(BANK2):
+        sys.exit('### %s STANDS -- NOTHING WRITTEN (refused where the bank stands)' % rel2)
+    first = io.open(BANK, encoding='utf-8').read() if os.path.exists(BANK) else ''
+    for lab, k, z, w in ASK2:
+        needle = '  %-6s | file %d | %s bytes | %s | NOT ENTERED' % (lab, k, format(z, ','), w)
+        if needle not in first:
+            sys.exit('### %s file %d DOES NOT READ NOT ENTERED IN THE FIRST BANK -- NOTHING ASKED, NOTHING WRITTEN' % (lab, k))
+    t0 = time.time()
+    ctl = [(n, 0, z, w) for n, z, w in PARTS] + [(PLANT[0], 0, PLANT[1], PLANT[2])]
+    root, how = root_folder()
+    if root is None:
+        sys.exit('### THE DOWNLOADS FOLDER IS NOT FOUND (neither the known-folder entry nor the profile default) -- NOTHING WRITTEN')
+    bysize, nfiles = walk_sizes(root, set(z for _l, _k, z, _w in list(ASK2) + ctl))
+    digests = {}
+
+    def verdict(z, w):
+        cands = []
+        for p in bysize.get(z, []):
+            try:
+                h = digests.get(p) or digests.setdefault(p, sha(p))
+                mt = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(os.path.getmtime(p)))
+            except OSError:
+                continue
+            cands.append((os.path.relpath(p, root).count(os.sep), mt, h))
+        good = [c for c in cands if c[2].startswith(w)]
+        hs = sorted(set(c[2] for c in good))
+        if len(hs) == 1:
+            g = sorted(good)[0]
+            return 'FOUND', hs[0], 'candidates of the size %d, opening as given %d (one digest) ; the first at depth %d, modified %s' % (
+                len(cands), len(good), g[0], g[1])
+        if not cands:
+            return 'NOT ENTERED', '', 'no file of that size at the place'
+        if not good:
+            return 'NOT ENTERED', '', 'files of that size %d, none opening as given (%s)' % (len(cands), ', '.join(sorted(set(c[2][:16] for c in cands))))
+        return 'NOT ENTERED', '', 'files of that size opening as given with %d distinct digests' % len(hs)
+
+    out = ['b776 -- (R386)(5) AND THE AUTHOR`S WORD ON QUESTION 1: THE SECOND FORM OF THE FINDER, THE TWO FILES NOT ENTERED AT data/b776_sources_find.txt :18-:19 ASKED ALONE (%s)' % time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+           '### written by tools/b776_sources.py find2, committed before its run, after the author`s word that both files are placed (data/b776_author_words_preseal.txt :7-:9).',
+           '### The place: the account`s downloads folder, resolved by %s, walked once at every depth by os.scandir (%d files; the first form walked' % (how, nfiles),
+           '### the same place by os.walk). No folder name, file name or path printed: a candidate by its depth, its modification time (UTC) and its sha256.',
+           '### rows: the row | the file`s number in the row | size | the opening given | VERDICT | the full sha256 | how', '',
+           '## THE CONTROLS (the delivery`s four parts, each wanted FOUND; one planted ask, part 1`s size with a digest opening 00000000, wanted NOT ENTERED)']
+    ctl_ok = 0
+    for n, _k, z, w in ctl:
+        v, h, how_ = verdict(z, w)
+        want = 'NOT ENTERED' if n == 'planted' else 'FOUND'
+        ctl_ok += (v == want)
+        out.append('  %-8s | %s bytes | %s | %s, wanted %s -- %s | %s | %s' % (n, format(z, ','), w, v, want, 'AS WANTED' if v == want else 'OTHERWISE', h or '-', how_))
+    out += ['', '## THE TWO FILES ASKED']
+    found = 0
+    for lab, k, z, w in ASK2:
+        v, h, how_ = verdict(z, w)
+        found += (v == 'FOUND')
+        out.append('  %-6s | file %d | %s bytes | %s | %s | %s | %s' % (lab, k, format(z, ','), w, v, h or '-', how_))
+    void = ctl_ok != len(ctl)
+    out += ['', '### ### **SOURCES, THE SECOND FORM: FILES ASKED %d ; FOUND %d ; NOT ENTERED %d ; CONTROLS %d OF %d AS WANTED%s ; WALKED %d FILES ; %d s.**' % (
+        len(ASK2), found, len(ASK2) - found, ctl_ok, len(ctl), ' -- EVERY VERDICT VOID' if void else '', nfiles, round(time.time() - t0))]
+    text = '\n'.join(out) + '\n'
+    print(text, end='')
+    if void:
+        sys.exit('### A CONTROL OTHERWISE THAN WANTED -- THE BANK NOT WRITTEN')
+    with io.open(BANK2, 'x', encoding='utf-8', newline='\n') as f:
+        f.write(text)
+    back = io.open(BANK2, encoding='utf-8').read()
+    print('  written %s: %d lines, read back %s' % (rel2, back.count('\n'), 'EQUAL' if back == text else 'DIFFERS'))
+    return 0 if found == len(ASK2) else 2
+
+
 def main(argv):
-    if len(argv) != 2 or argv[1] not in ('find', 'bank'):
-        sys.exit('### usage: python -X utf8 -u tools/b776_sources.py find|bank')
+    if len(argv) != 2 or argv[1] not in ('find', 'find2', 'bank'):
+        sys.exit('### usage: python -X utf8 -u tools/b776_sources.py find|find2|bank')
     if argv[1] == 'bank':
         sys.exit('### bank: Component 1`s route ((R386)(5)(a)), not written at step zero -- NOTHING WRITTEN')
+    if argv[1] == 'find2':
+        return find2()
     return find()
 
 
