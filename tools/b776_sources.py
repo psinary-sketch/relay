@@ -471,7 +471,10 @@ def bank(mode):
             b = BR.get(lab)
             if k and not f:
                 missing.append('%s file %d' % (lab, k))
-            srows.append(dict(row=lab, file=k, line=ln, key=key, held=key in HELD, work=work, read=read, dates=_dates(read),
+            dates = _dates(read)
+            if lab == 'SRC-7':   # part 4 gives no date: b755's bank (data/b755_literature.txt :1) and this act's read (data/b776_watkins_read.txt :1)
+                dates = ['2026-11-14 (b755`s bank, T8)', '2026-12-03 (b776, data/b776_watkins_read.txt)']
+            srows.append(dict(row=lab, file=k, line=ln, key=key, held=key in HELD, work=work, read=read, dates=dates,
                               size=f[0] if f else None, sha256=f[1] if f else None, modified=f[2] if f else None,
                               reread=reread.get((lab, k)) if f else None, bank=list(b) if b else None))
     # ### the BIBLIOGRAPHY's rows
@@ -486,8 +489,9 @@ def bank(mode):
             bk, _l, wab, gab = bmap[r['row']]
             work = re.sub(r'\.\s*Read whole at text\.$', '', _cell(_texts_lines(TL, wab)))
             words = _cell(_texts_lines(TL, gab)) if gab else ''
-            if r['row'] == 'SRC-38':
-                words = 'Read whole at text; %s' % _cell(r['read'])
+            if r['row'] == 'SRC-38':   # [B2] "Read whole at text." with part 4's "Read whole from its scan, 2 Dec: ...", both words kept
+                words = 'Read whole at text, %s' % _cell(r['read'])[len('Read whole '):] if r['read'].startswith('Read whole from') else \
+                    'Read whole at text; %s' % _cell(r['read'])
             grade = '`READ-AT-CONTENT (NAVIGATOR-SIDE)` — %s (part 3 of `(R386)`, %s; %s); %s' % (
                 words, '[B2]' if r['row'] == 'SRC-38' else '[B]', cite, fl)
         elif r['bank'] and r['size']:
@@ -589,7 +593,9 @@ def bank(mode):
     P += ['', '## (5)(b) WATKINS 2004 (SRC-7): its introduction read (data/b776_watkins_read.txt); by the author`s word on question 2 '
           '(data/b776_author_words_preseal.txt :10-:13): S1.1 STANDS ; S13.1 RETURNED UNDER (4)(d)',
           '  the introduction`s sentence, its opening words: "%s"' % ((intro.group(1)[:160] + ' ...') if intro else 'NOT READ'),
-          '', '## (5)(c) S21: data/b755_cand_j.txt :14, "%s" ; S21 %s' % (cj[13].strip()[:110] if len(cj) > 14 else '', 'STANDS' if s21 else 'RETURNED')]
+          '', '## (5)(c) S21: data/b755_cand_j.txt :14, "%s ... %s", from the primes to 10^8 (:6) ; S21 %s' % (
+              cj[13].strip()[:3] if len(cj) > 14 else '', cj[13][cj[13].find('sigma'):cj[13].find(')', cj[13].find('sigma')) + 1] if len(cj) > 14 else '',
+              'STANDS' if s21 else 'RETURNED')]
     nh = sum(1 for r in srows if r.get('held'))
     nn = sum(1 for r in srows if r.get('bib_row') and not r.get('held'))
     P += ['', '### ### **SOURCES BANKED: [SRC] ROWS %d ; FILES %d, EACH READ AGAIN %d ; RELAY BANK ROWS %d ; NO FILE 1 ; BIBLIOGRAPHY.md %d TO %d '
