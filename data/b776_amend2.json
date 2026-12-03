@@ -1,0 +1,94 @@
+{
+ "act": "b776",
+ "at": "2026-12-03T18:17:42Z",
+ "edition": "day1/A_Place_to_Stand_v6_1.md",
+ "source": "day1/A_Place_to_Stand_v6_0.md",
+ "keys": [
+  {
+   "id": "A2.1",
+   "kind": "REPLACE-PART",
+   "item": "[C12]",
+   "ref": "amendment 2",
+   "anchor": "The modular group PSL₂(ℤ) ≃ ℤ/2 ∗ ℤ/3 has a universal central extension: the braid group B₃ on three strands — simultaneously the knot group",
+   "new": "The modular group PSL₂(ℤ) ≃ ℤ/2 ∗ ℤ/3 is the quotient of the braid group B₃ on three strands by its centre, which is infinite cyclic, so B₃ is a central extension of the modular group by the integers. B₃ is simultaneously the knot group",
+   "paper": "day1/A_Place_to_Stand_v6_0.md",
+   "at": null
+  },
+  {
+   "id": "A2.2",
+   "kind": "REPLACE-PART",
+   "item": "W-ORD-STANDING-IN-ONE-PLACE",
+   "ref": "amendment 2",
+   "anchor": "The Riemann Hypothesis — posed in 1859 and open for 167 years — asserts",
+   "new": "The Riemann Hypothesis, posed in 1859, asserts",
+   "paper": "day1/A_Place_to_Stand_v6_0.md",
+   "at": null
+  }
+ ],
+ "applied": [
+  {
+   "id": "A2.1",
+   "kind": "REPLACE-PART",
+   "item": "[C12]",
+   "count": 1,
+   "line": 284,
+   "how": "run"
+  },
+  {
+   "id": "A2.2",
+   "kind": "REPLACE-PART",
+   "item": "W-ORD-STANDING-IN-ONE-PLACE",
+   "count": 1,
+   "line": 155,
+   "how": "run"
+  }
+ ],
+ "comp_bytes": 274613,
+ "comp_sha": "7f6773f395fdf2c48a3e02b54bbc699d999730f4cecf9f5cc8797258502dbad6",
+ "expected_bytes": 274613,
+ "expected_sha": "7f6773f395fdf2c48a3e02b54bbc699d999730f4cecf9f5cc8797258502dbad6",
+ "equal": true,
+ "written": true,
+ "previous_sha": "95784a6aae3ccfd584c203db13b4d539a62ee1a6aa3c1c59b6730398d0147b17",
+ "part2_sha": "95784a6aae3ccfd584c203db13b4d539a62ee1a6aa3c1c59b6730398d0147b17",
+ "part2_keys": 110,
+ "source_unchanged": true,
+ "controls": [
+  {
+   "what": "part 2 at its delivered bytes (53502, sha256 f6b0302aa9103b14)",
+   "ok": true
+  },
+  {
+   "what": "the amendment`s keys read once each from its own block of the words bank: A2.1 REPLACE-PART [C12], A2.2 REPLACE-PART W-ORD-STANDING-IN-ONE-PLACE",
+   "ok": true
+  },
+  {
+   "what": "v6.0 at the papers` HEAD at part 2`s size and sha256, no CR, clean in the tree",
+   "ok": true
+  },
+  {
+   "what": "the composition by part 2`s 110 keys for the book at part 2`s size and sha256 (95784a6aae3ccfd5), every key applied",
+   "ok": true
+  },
+  {
+   "what": "v6.1 as (4) wrote it: its blob at HEAD, its working file and that composition, equal, opening 95784a6aae3ccfd5",
+   "ok": true
+  },
+  {
+   "what": "each of the amendment`s anchors found once in that composition, at the line the word names (A2.1 :284, A2.2 :155)",
+   "ok": true
+  },
+  {
+   "what": "the composition differs from v6.1 at the two lines alone ([155, 284]), the line count unchanged",
+   "ok": true
+  },
+  {
+   "what": "the author`s identifiers, the account and a host`s address not risen (v6.1 3, the composition 3)",
+   "ok": true
+  },
+  {
+   "what": "PLANTED: an anchor found twice is not applied (a REPLACE-PART on a text of the seat`s own)",
+   "ok": true
+  }
+ ]
+}
