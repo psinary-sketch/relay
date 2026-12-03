@@ -101,7 +101,15 @@ C4_REST = (
     '8f95a8cf -- events (164) and (165); relay 807c1387 -- this face`s tool written by the Write tool from b774`s, its six carried sentences, '
     'its five fills and its declared arms set from the probes and the print, committed before its first run (events (166)); its dry and its '
     'composed face read by hand, two sentences of the gate arms` run paragraph set to the probes of events (160), the hook`s second WLIST '
-    'refusal, and the refusals line naming each kind above b774`s count by its event row, committed before the next run (events (167), (168)).')
+    'refusal, and the refusals line naming each kind above b774`s count by its event row, committed before the next run (events (167), (168)); '
+    'relay 9c59dee8 -- those rows; relay fc558108 -- this face written, its hunks against the hand read capture each read (events (169)); the '
+    'entry`s 61 needles and the trail`s 26 called, each STANDING, the touch bank`s foot and G-TOUCH-READ standing, the guard HELD, the command '
+    'bank written (DISPATCHES 0, BRANCH DELETES 0 OF 0, DETACHED RUNS 3, each a scratch run read at its line), [K5]`s bar call clean, the close '
+    'order`s step [2] asked, and the score routes` dry refused on a bank b774`s N3 feet named (events (170)); relay 2d1fdf01 -- N3`s feet set to '
+    'this act`s banks, b774`s kept beside (events (171); defect (g`)); relay b6125898 -- N2`s step-zero reader read from each bank by its own '
+    'form (events (172); defect (h`)); the score routes` dry again, N1 and N3 HELD, N2 REFUTED on defect (a), N5 REFUTED on the sealed tools` '
+    'hashes alone, which wait for the seal, as at b774; the ceiling read again before the lock, SPENT 17.89 h, LEFT 22.11 h OF 40 h, WITHIN '
+    'THE CEILING; the misses printed again; CHAIN to step 145; relay c071d0dd -- those (events (173)), and the worklist`s C1_CEILING set to it.')
 # ### b775 (the Write tool, 2026-12-03T03:3xZ, before the face's first run; data/b775_events.txt (166)): the arms failing at the pre-run on
 # ### real state, declared by name before the lock, each with its reason, set by hand from b775's probes and `tools/standing/prelock.py
 # ### print b775` (02:00Z, scratch prelock775a.txt: NEWLY FAILING 13; data/b775_events.txt (157)), every part the cadence runs at this act's
