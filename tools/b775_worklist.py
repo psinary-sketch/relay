@@ -1039,6 +1039,7 @@ CHAIN = (
     ('st129', '771590af'), ('st130', '327f0ec6'), ('st131', '24df73b4'), ('st132', '1dea92c3'), ('st133', '6e8e20a2'), ('st134', 'a1f04236'),
     ('st135', '27108de6'), ('st136', 'ae3ad67e'), ('st137', '7f46d50d'), ('st138', '5f506c5b'), ('st139', '9cc8166d'), ('st140', '8f95a8cf'),
     ('st141', '807c1387'), ('st142', '9c59dee8'), ('st143', 'fc558108'), ('st144', '2d1fdf01'), ('st145', 'b6125898'),
+    ('st146', 'c071d0dd'), ('st147', 'ba055610'), ('st148', '79e37bef'),   # ### events (174): steps 146 to 148, before the gate's first run
 )
 # ### b775, Component 4 (the Edit tool, 2026-12-02, the touch read, data/b775_touch.txt (17)): the three relay commits after 3e5c2152 from the
 # ### step bank's rows 126 to 128, their words from their subjects
@@ -1274,6 +1275,9 @@ CHAIN_WORDS.update({
     'st143': 'the face written by its committed tool, 365 lines, set beside the hand read capture with 7 hunks each read, event 169',
     'st144': 'the N3 feet list set to this act banks, b774 feet kept beside, defect g prime, the summary of 04:06:11Z and the detached runs read',
     'st145': 'the step-zero reader of N2 read from each bank by its own form, defect h prime, the scores dry bank, the summary of 04:18:46Z, event 172',
+    'st146': 'event 173 with the scores dry operands read, the ceiling read again before the lock within the ceiling',
+    'st147': 'C1_CEILING set to the ceiling read again at c071d0dd and the face tool C4_REST given the steps after its first commit',
+    'st148': 'the face again by its committed tool, three hunks each read, the summaries 59 and the defects to h prime and Component 4 to ba055610',
 })
 CHAIN_WORDS_B774 = ({'sz_set': 'the worklist given STEPZERO_BANKS and STEPZERO_SCAN at the step-zero commit, before Component 1',
                     'corr': 'b774 at its weight and the corrigendum by (R385)(1), one line each for (a) to (n), b774 rows (161) to (176) and its defects z, a prime and b prime carried whole, the corrigenda row (94) and events rows (23) and (24)',
