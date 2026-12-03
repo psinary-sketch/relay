@@ -16,7 +16,10 @@ Usage:
                                                    each still NOT ENTERED in the first bank or nothing is asked; the same place, the same controls; the
                                                    walk by os.scandir, each size read from the folder's listing. Writes data/b776_sources_find_2.txt,
                                                    refused where that bank stands.
-  python -X utf8 -u tools/b776_sources.py bank    Component 1 ((5)(a)): NOT WRITTEN AT STEP ZERO -- refuses.
+  python -X utf8 -u tools/b776_sources.py bank dry|write    Component 1 ((5)(a)-(d)), written at Component 1 and committed before its
+                                                   run: data/b776_sources.txt and .json, and BIBLIOGRAPHY.md's section 8 (see the
+                                                   route's head below); dry prints and writes nothing.
+  python -X utf8 -u tools/b776_sources.py frame dry|write   Component 1 ((6)(a)): data/b776_frame.txt, part 4's [FRAME] byte for byte.
 
 Controls (each run, before any verdict is trusted): the delivery's four parts asked by their sizes and digests (part 1 21787 bytes,
 ac40efa91ddb6e34; part 2 53502, f6b0302aa9103b14; part 3 68334, 684c82a2eb135d05; part 4 19431, 8ccfc70bfba80bf7), found at the same
@@ -28,6 +31,7 @@ NEVER a folder name, a file name or a path is printed or written: a candidate is
 time (UTC) and its full sha256. Nothing is copied, moved or changed at the folder. No network read."""
 import hashlib
 import io
+import json
 import os
 import re
 import subprocess
@@ -304,11 +308,355 @@ def find2():
     return 0 if found == len(ASK2) else 2
 
 
+# ================================================================================ COMPONENT 1: (5)(a)-(d) THE BANK, AND (6)(a) THE FRAME
+# ### Written by the Edit tool at Component 1 (2026-12-03, after the author's word on question 2, data/b776_author_words_preseal.txt
+# ### :10-:13) and committed before its run (N2). THE BANK: data/b776_sources.txt and .json, each [SRC] row with its size, its sha256 (each
+# ### FOUND file's digest read again at the top level of the place, where both finders read every FOUND file at depth 0), the lines the row
+# ### says were read and the dates; BIBLIOGRAPHY.md a section 8 at its end in the form of b773's section 7 (BIBLIOGRAPHY.md :263-:273 at the
+# ### papers' cb89d930), one row a work: the [SRC] rows' works, SRC-8 excepted (its row Weil1952 at :199 stands, data/b776_misses.txt (3)),
+# ### SRC-9 and SRC-13 a row for each of their two files (two documents, the file's name-identity law at :5), and part 3's [B] and [B2]
+# ### (data/b776_texts.txt :26-:46, :280-:286) as written there; a work the file already holds by its key takes a second row under that key,
+# ### as the file's sections do (`2511.22755` at :29 and :48), no line above the section changed. (5)(b) by the author's word on question 2;
+# ### (5)(c) read at data/b755_cand_j.txt :14. THE FRAME: part 4's block [FRAME], its five lines (data/b776_sources_frame.txt :66-:70)
+# ### byte for byte, nothing else in the file.
+NL = '\n'
+TEXTS = os.path.join(D, 'b776_texts.txt')
+SBANK, SJSON = os.path.join(D, 'b776_sources.txt'), os.path.join(D, 'b776_sources.json')
+FRAME = os.path.join(D, 'b776_frame.txt')
+WREAD = os.path.join(D, 'b776_watkins_read.txt')
+CANDJ = os.path.join(D, 'b755_cand_j.txt')
+WORDS = os.path.join(D, 'b776_author_words_preseal.txt')
+BIB = 'BIBLIOGRAPHY.md'
+PART4_SHA, TEXTS_SHA = '8ccfc70bfba80bf7', '684c82a2eb135d05'
+FRAME_LINES = (66, 70)
+# ### the key of each work, by the file's cite-key rule (BIBLIOGRAPHY.md :7): the arXiv ID where the row gives one, else author and year,
+# ### else author and work; HELD: the keys BIBLIOGRAPHY.md holds at HEAD (read 15:18Z, scratch bib776c.txt), each read again by the route
+KEYS = {('SRC-1', 1): 'BombieriLagarias1999', ('SRC-2', 1): 'Omar2017', ('SRC-3', 1): 'Stark1967', ('SRC-4', 0): '1204.6297',
+        ('SRC-5', 0): 'Hejhal1986', ('SRC-6', 0): 'BombieriGhosh2011', ('SRC-7', 1): 'Watkins2004',
+        ('SRC-9', 1): 'DavenportHeilbronn1936', ('SRC-9', 2): 'Heilbronn-CollectedPapers', ('SRC-10', 1): 'ArtinWhaples1945',
+        ('SRC-11', 1): '2302.00616', ('SRC-12', 1): 'Cohen1963', ('SRC-13', 1): 'math/9811068', ('SRC-13', 2): 'Connes-Selecta-1999',
+        ('SRC-14', 1): '2511.22755', ('SRC-15', 1): 'math/9204217', ('SRC-16', 1): 'BerryKeating1999', ('SRC-17', 1): '1807.10810',
+        ('SRC-18', 1): '2204.02714', ('SRC-19', 1): '1003.0059', ('SRC-20', 1): 'Gonek1984', ('SRC-21', 1): 'HughesKeatingOConnell2000',
+        ('SRC-22', 1): 'KatzSarnak1999', ('SRC-23', 1): 'Lagarias1998', ('SRC-24', 1): 'math/0404394', ('SRC-25', 1): 'MazurWiles1984',
+        ('SRC-26', 1): 'Montgomery1973', ('SRC-27', 1): 'Odlyzko1987', ('SRC-28', 1): 'Ostrowski1916', ('SRC-29', 0): '2004.09765',
+        ('SRC-30', 1): 'Riemann1859', ('SRC-31', 1): 'Selberg1942', ('SRC-32', 1): 'Tate1950', ('SRC-33', 1): 'Thom1956',
+        ('SRC-34', 1): 'math/0506326', ('SRC-35', 1): 'Weil1948', ('SRC-36', 1): 'Wiles1995', ('SRC-37', 1): '2503.15449',
+        ('SRC-38', 1): 'Grothendieck1958', ('SRC-39', 1): 'Apostol1976', ('SRC-40', 1): '2410.18068', ('SRC-41', 1): 'Lehmer1964',
+        ('SRC-42', 1): 'LMS-SelbergObituary2010', ('SRC-43', 1): '1509.00797', ('SRC-44', 1): 'Titchmarsh1986', ('SRC-45', 1): '2607.00332',
+        ('SRC-46', 1): 'Keiper1992', ('SRC-47', 1): 'Spigler2025', ('SRC-48', 1): 'Hartshorne-AG', ('SRC-49', 1): 'Davenport-MNT',
+        ('SRC-50', 1): '1506.00856'}
+HELD = {'BombieriLagarias1999', '1204.6297', 'DavenportHeilbronn1936', 'ArtinWhaples1945', 'math/9811068', 'Connes-Selecta-1999',
+        '2511.22755', '2204.02714', 'Ostrowski1916', 'Tate1950', 'math/0506326', 'Apostol1976'}
+# ### the rows whose work or read part 4 gives in one row for two files, or which part 3 writes: (row, file) -> (work, read)
+OVERRIDE = {('SRC-9', 1): ('Davenport and Heilbronn, On the zeros of certain Dirichlet series, J. London Math. Soc. 11 (1936), p. 181.',
+                           'The opening page, from the author`s image, read at text 2 Dec.'),
+            ('SRC-9', 2): ('The front matter of Heilbronn`s Collected Papers.',
+                           'Contents only, which give the later note as pp. 307-312 (part 4`s SRC-9 gives no date for this file).'),
+            ('SRC-13', 1): ('Connes, Trace formula in noncommutative geometry (1999), arXiv:math/9811068v1.',
+                            'Read at text, 1 Dec: the introduction and Theorem 5.'),
+            ('SRC-13', 2): ('Connes, Trace formula in noncommutative geometry (1999), the Selecta printing.',
+                            'Read at text, 1 Dec: the introduction and Theorem 5.')}
+B_ROWS = (('Keiper1992', 'SRC-46', (28, 28), (29, 35)), ('Spigler2025', 'SRC-47', (37, 38), (39, 46)),
+          ('Grothendieck1958', 'SRC-38', (282, 282), None), ('MattuckTate1958', None, (283, 283), (284, 284)))
+SPLIT = re.compile(r'(?<=[.)]) (?=Read |Bank: |Theorem 1\. |The opening page)')
+FILE_SENT = re.compile(r'\s*\bFiles?:? [^;]*?\d+ bytes, [0-9a-f]{8}(?:; [^;]*?\d+ bytes, [0-9a-f]{8})*\.')
+DATE = re.compile(r'\b(\d{1,2}) (Nov|Dec)\b')
+HEAD8 = '## §8 — THE SOURCES READ AT THE NAVIGATOR’S SEAT, ENTERED BY THEIR BYTES *(added %s, b776)*'
+PARA8 = ('*Entered under `(R386)`(5) (relay `data/b776_sources.txt`), in the form of the section above: the works part 4 of the delivery '
+         'of `(R386)` names in its block [SRC], each read at the navigator’s seat and entered here by the sha256 of the author’s file as b776 '
+         'found it where the author’s fetches land, or by the relay bank that holds its reading; and the four works of part 3’s rows [B] and '
+         '[B2] as written there. A work this file already holds under its key takes a second row under that key, as the sections above do; '
+         '`Weil1952` (§4) stands as it is, its source entering no file. No entry above this section is edited.*')
+TABLE8 = ['| key | work | grade in this corpus |', '|:--|:--|:--|']
+
+
+def _imports():
+    sys.path.insert(0, os.path.join(ROOT, 'tools'))
+    sys.path.insert(0, os.path.join(ROOT, 'tools', 'standing'))
+    import b776_worklist as K   # noqa: E402
+    import b776_address_scan as SC   # noqa: E402
+    import project_set as PS   # noqa: E402
+    import card as C   # noqa: E402
+    return K, SC, PS, C
+
+
+def _sha_b(b):
+    return hashlib.sha256(b if isinstance(b, bytes) else b.encode('utf-8')).hexdigest()
+
+
+def _found(path):
+    """the FOUND lines of a finder's bank: {(row, file): (size, sha256, modified)} and its controls' count."""
+    out = {}
+    t = io.open(path, encoding='utf-8').read()
+    for m in re.finditer(r'^  (SRC-\d+)\s*\| file (\d+) \| ([\d,]+) bytes \| [0-9a-f]+ \| FOUND \| ([0-9a-f]{64}) \| .*?modified (\S+)$', t, re.M):
+        out[(m.group(1), int(m.group(2)))] = (int(m.group(3).replace(',', '')), m.group(4), m.group(5))
+    c = re.search(r'CONTROLS (\d+) OF (\d+) AS WANTED', t)
+    return out, (int(c.group(1)), int(c.group(2))) if c else (0, -1)
+
+
+def _bankrows(path):
+    out = {}
+    for m in re.finditer(r'^  (SRC-\d+)\s*\| (data/\S+) \| ([^|]+) \| (PRESENT AT HEAD, \d+ lines)$', io.open(path, encoding='utf-8').read(), re.M):
+        out[m.group(1)] = (m.group(2), m.group(3).strip(), m.group(4))
+    return out
+
+
+def _parse(txt):
+    m = SPLIT.search(txt)
+    work, rest = (txt[:m.start()].strip(), txt[m.end():].strip()) if m else (txt.strip(), '')
+    return work, FILE_SENT.sub('', rest).strip()
+
+
+def _dates(s):
+    return ['2026-%s-%02d' % ('11' if mo == 'Nov' else '12', int(d)) for d, mo in DATE.findall(s)]
+
+
+def _cell(s):
+    return s.replace('`', "'").strip()
+
+
+def _texts_lines(L, ab):
+    return ' '.join(L[i - 1].strip() for i in range(ab[0], ab[1] + 1))
+
+
+def bank(mode):
+    K, SC, PS, C = _imports()
+    t0 = time.time()
+    day, utc = time.strftime('%Y-%m-%d', time.gmtime()), time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+    p4b = open(PART4, 'rb').read()
+    txb = open(TEXTS, 'rb').read()
+    TL = txb.decode('utf-8').split(NL)
+    R = rows()
+    F1, c1 = _found(BANK)
+    F2, c2 = _found(BANK2)
+    FOUND = dict(F1)
+    FOUND.update(F2)
+    BR = _bankrows(BANK)
+    pp = K.PP
+    pp_head = subprocess.run(['git', '-C', pp, 'rev-parse', 'HEAD'], capture_output=True).stdout.decode().strip()
+    base_b = subprocess.run(['git', '-C', pp, 'show', 'HEAD:' + BIB], capture_output=True).stdout
+    work_b = open(os.path.join(pp, BIB), 'rb').read()
+    base = base_b.decode('utf-8')
+    # ### each FOUND file read again at the place's top level
+    root, how = root_folder()
+    sizes = set(v[0] for v in FOUND.values())
+    tops = {}
+    with os.scandir(root) as it:
+        for e in it:
+            try:
+                if e.is_file(follow_symlinks=False):
+                    z = e.stat(follow_symlinks=False).st_size
+                    if z in sizes:
+                        tops.setdefault(z, []).append(e.path)
+            except OSError:
+                continue
+    reread = {}
+    for k, (z, h, _mt) in FOUND.items():
+        hs = [sha(p) for p in tops.get(z, [])]
+        reread[k] = h in hs
+    planted_reread = ('0' * 64) in [sha(p) for p in tops.get(FOUND[('SRC-1', 1)][0], [])]
+    # ### THE ROWS
+    entries, srows, missing = [], [], []
+    for lab, txt, ln in R:
+        if lab == 'SRC-8':
+            srows.append(dict(row=lab, kind='no file', line=ln, text=txt))
+            continue
+        fk = sorted(k for (l, k) in KEYS if l == lab)
+        for k in fk:
+            work, read = OVERRIDE.get((lab, k)) or _parse(txt)
+            key = KEYS[(lab, k)]
+            f = FOUND.get((lab, k)) if k else None
+            b = BR.get(lab)
+            if k and not f:
+                missing.append('%s file %d' % (lab, k))
+            srows.append(dict(row=lab, file=k, line=ln, key=key, held=key in HELD, work=work, read=read, dates=_dates(read),
+                              size=f[0] if f else None, sha256=f[1] if f else None, modified=f[2] if f else None,
+                              reread=reread.get((lab, k)) if f else None, bank=list(b) if b else None))
+    # ### the BIBLIOGRAPHY's rows
+    bmap = {b[1]: b for b in B_ROWS if b[1]}
+    lines = []
+    for r in srows:
+        if r.get('kind') == 'no file':
+            continue
+        fl = ('the author’s file as b776 found it: %s bytes, sha256 `%s`' % (format(r['size'], ','), r['sha256'])) if r['size'] else None
+        cite = 'relay `data/b776_sources.txt`, %s%s' % (r['row'], (' file %d' % r['file']) if r['file'] and r['row'] in ('SRC-9', 'SRC-13') else '')
+        if r['row'] in bmap:
+            bk, _l, wab, gab = bmap[r['row']]
+            work = re.sub(r'\.\s*Read whole at text\.$', '', _cell(_texts_lines(TL, wab)))
+            words = _cell(_texts_lines(TL, gab)) if gab else ''
+            if r['row'] == 'SRC-38':
+                words = 'Read whole at text; %s' % _cell(r['read'])
+            grade = '`READ-AT-CONTENT (NAVIGATOR-SIDE)` — %s (part 3 of `(R386)`, %s; %s); %s' % (
+                words, '[B2]' if r['row'] == 'SRC-38' else '[B]', cite, fl)
+        elif r['bank'] and r['size']:
+            grade = ('`READ-AT-CONTENT` — %s; its introduction, Table 4’s row for class number 2 and its references read at b776 (relay '
+                     '`data/b776_watkins_read.txt`) (%s); %s' % (_cell(r['read'].split(' The row for class number 2')[0]).rstrip('.'), cite, fl))
+        elif r['bank']:
+            grade = '`READ-AT-CONTENT` — %s (%s)' % (_cell(r['read']).rstrip('.'), cite)
+        else:
+            grade = '`READ-AT-CONTENT (NAVIGATOR-SIDE)` — %s (%s); %s' % (_cell(r['read']).rstrip('.'), cite, fl)
+        work = _cell(r['work']).rstrip('.') if r['row'] not in bmap else work.rstrip('.')
+        r['bib_row'] = '| `%s` | %s | %s |' % (r['key'], work, grade)
+        lines.append(r['bib_row'])
+    mt = B_ROWS[3]
+    mt_row = '| `%s` | %s | `POINTER-ONLY` — %s (part 3 of `(R386)`, [B2]) |' % (mt[0], _cell(_texts_lines(TL, mt[2])).rstrip('.'),
+                                                                               _cell(_texts_lines(TL, mt[3])).rstrip('.'))
+    lines.append(mt_row)
+    app = ['---', '', HEAD8 % day, '', PARA8, ''] + TABLE8 + lines
+    text = NL.join(app)
+    new = base + NL + text + NL
+    # ### (5)(b) and (5)(c)
+    words = io.open(WORDS, encoding='utf-8').read()
+    w2 = '"S1 and S13" = "S1.1 stands, S13.1 returned"' in words
+    wr = io.open(WREAD, encoding='utf-8').read() if os.path.exists(WREAD) else ''
+    intro = re.search(r'p1:26-p1:31: "([^"]+)"', wr)
+    cj = io.open(CANDJ, encoding='utf-8').read().split(NL)
+    s21 = len(cj) > 14 and cj[13].lstrip().startswith('-20 ') and 'sigma 1.1339063522 ' in cj[13] and 'primes to 100000000' in cj[5]
+    # ### THE CONTROLS
+    I = [x for x in (SC.author_name(), SC.author_orcid(), SC.previous_address(), SC.previous_username(), PS.owner()) if x]
+    low = (text + NL).lower()
+    idn = sum(low.count(x.lower()) for x in I) + low.count('github.com/')
+    sc = C.screens()
+    scr = sum(len(v) for v in C.screen_lines(text.split(NL), sc).values())
+    held_read = {k: ('`%s`' % k) in base for k in set(KEYS.values()) | {'MattuckTate1958'}}
+    keys_ok = all(held_read[k] == (k in HELD) for k in held_read)
+    planted_key = ('`Spira1994`' in base) and 'Spira1994' not in HELD
+    pipes = [i + 1 for i, l in enumerate(lines) if l.count('|') != 4]
+    ticks = [i + 1 for i, l in enumerate(app) if l.count('`') % 2]
+    once = all(base.count(l) == 0 and new.count(l) == 1 for l in lines)
+    ctl = [('part 4 at its delivered bytes (sha256 %s, wanted %s)' % (_sha_b(p4b)[:16], PART4_SHA), _sha_b(p4b)[:16] == PART4_SHA),
+           ('part 3 at its delivered bytes (sha256 %s, wanted %s)' % (_sha_b(txb)[:16], TEXTS_SHA), _sha_b(txb)[:16] == TEXTS_SHA),
+           ('the finders` controls: the first %d of %d, the second %d of %d' % (c1 + c2), c1[0] == c1[1] == 5 and c2[0] == c2[1] == 5),
+           ('[SRC] rows SRC-1 to SRC-50 in order', [int(l[4:]) for l, _t, _i in R] == list(range(1, 51))),
+           ('each file the keys name FOUND by a finder (missing: %s)' % (', '.join(missing) or 'none'), not missing),
+           ('each FOUND file read again at the place`s top level, its digest equal: %d of %d' % (sum(reread.values()), len(reread)),
+            all(reread.values()) and len(reread) == 47),
+           ('PLANTED: a digest of zeros asked at SRC-1`s size reads absent', not planted_reread),
+           ('the relay bank rows SRC-4, -5, -6, -7, -29 PRESENT AT HEAD by the first finder (%s)' % ', '.join(sorted(BR)),
+            set(BR) == {'SRC-4', 'SRC-5', 'SRC-6', 'SRC-7', 'SRC-29'}),
+           ('BIBLIOGRAPHY.md`s working file its bytes at HEAD %s, no carriage return, a final line end' % pp_head[:8],
+            bool(base_b) and base_b == work_b and b'\r' not in base_b and base_b.endswith(b'\n')),
+           ('each key held at HEAD as the tool names it (held %d, new %d; otherwise: %s)' % (
+               sum(1 for k in held_read if held_read[k]), sum(1 for k in held_read if not held_read[k]),
+               ', '.join(k for k in held_read if held_read[k] != (k in HELD)) or 'none'), keys_ok),
+           ('PLANTED: a key the file holds (Spira1994) read as held where the tool names it new', planted_key),
+           ('each row four pipes, three cells (otherwise: %s)' % (pipes or 'none'), not pipes),
+           ('each appended line`s backticks paired (otherwise: %s)' % (ticks or 'none'), not ticks),
+           ('each row entered one time, absent at HEAD', once),
+           ('BIBLIOGRAPHY`s bytes at HEAD a prefix of the new bytes', new.startswith(base)),
+           ('the author`s identifiers, the account and a host`s address in the appended text: %d (%d read, never printed)' % (idn, len(I)),
+            idn == 0 and len(I) >= 4),
+           ('the card`s screens over the appended text: %d ; the [Q] word %s' % (scr, sc['word_read']), scr == 0),
+           ('(5)(b): the author`s word on question 2 banked, "S1.1 stands, S13.1 returned" (data/b776_author_words_preseal.txt)', w2),
+           ('(5)(b): the introduction`s sentence read at data/b776_watkins_read.txt', bool(intro)),
+           ('(5)(c): data/b755_cand_j.txt :14 reads -20 with sigma 1.1339063522, from the primes below 10^8 (:6)', s21)]
+    ok = all(o for _w, o in ctl)
+    P = ['b776 -- (R386)(5): THE SOURCES OF PART 4`S BLOCK [SRC] ENTERED BY THEIR BYTES, EACH WITH ITS SIZE, ITS sha256, THE LINES READ AND THE '
+         'DATE, AND ITS ROW IN BIBLIOGRAPHY.md`S SECTION 8 (%s; the papers` HEAD %s before the write)' % (utc, pp_head[:8]),
+         '### written by tools/b776_sources.py bank write, committed before its run. No folder name, file name or path of the author`s printed:',
+         '### a file by its size, its sha256 and its modification time (UTC); each read again at the place`s top level at this run.',
+         '### rows: the row | the file | size | sha256 | modified | read again | the lines read, as part 4 gives them | the dates | the key | its line',
+         '', '## THE CONTROLS']
+    P += ['  %-150s %s' % (w, 'AS WANTED' if o else 'NOT AS WANTED') for w, o in ctl]
+    NLs = new.split(NL)
+    nb = len(base.split(NL)) - 1
+    for r in srows:
+        if r.get('bib_row'):
+            r['bib_line'] = NLs.index(r['bib_row'], nb) + 1
+    mt_line = NLs.index(mt_row, nb) + 1
+    P += ['', '## THE ROWS FOUND BY THEIR FILES']
+    for r in srows:
+        if r.get('size'):
+            P.append('  %-6s | file %d | %s bytes | %s | modified %s | %s | %s | %s | `%s` %s | BIBLIOGRAPHY.md :%d' % (
+                r['row'], r['file'], format(r['size'], ','), r['sha256'], r['modified'], 'READ AGAIN EQUAL' if r['reread'] else 'NOT READ AGAIN',
+                r['read'], ', '.join(r['dates']) or 'no date given', r['key'], 'held above' if r['held'] else 'new', r['bib_line']))
+    P += ['', '## THE ROWS WHOSE SOURCE IS A RELAY BANK, each by its bank line (SRC-7 also by its file, above)']
+    for r in srows:
+        if r.get('bank'):
+            P.append('  %-6s | %s %s | %s | %s | `%s` %s | BIBLIOGRAPHY.md :%d' % (
+                r['row'], r['bank'][0], r['bank'][1], r['bank'][2], r['read'], r['key'], 'held above' if r['held'] else 'new', r['bib_line']))
+    P += ['', '## THE ROW THAT ENTERS NO FILE', '  SRC-8  | %s | BIBLIOGRAPHY.md`s row `Weil1952` (:199) stands; no new row (data/b776_misses.txt (3))' % (
+        next(r['text'] for r in srows if r.get('kind') == 'no file'))]
+    P += ['', '## [B] AND [B2] AS WRITTEN THERE (part 3, data/b776_texts.txt :26-:46, :280-:286)']
+    for bk, lab, wab, gab in B_ROWS:
+        ln = next((r['bib_line'] for r in srows if r.get('key') == bk), mt_line)
+        P.append('  `%s` | %s | part 3 :%d-:%d%s | BIBLIOGRAPHY.md :%d' % (bk, lab or 'no file: cited through Grothendieck`s note', wab[0],
+                                                                         (gab or wab)[1], '' if lab else ', POINTER-ONLY', ln))
+    P += ['', '## (5)(b) WATKINS 2004 (SRC-7): its introduction read (data/b776_watkins_read.txt); by the author`s word on question 2 '
+          '(data/b776_author_words_preseal.txt :10-:13): S1.1 STANDS ; S13.1 RETURNED UNDER (4)(d)',
+          '  the introduction`s sentence, its opening words: "%s"' % ((intro.group(1)[:160] + ' ...') if intro else 'NOT READ'),
+          '', '## (5)(c) S21: data/b755_cand_j.txt :14, "%s" ; S21 %s' % (cj[13].strip()[:110] if len(cj) > 14 else '', 'STANDS' if s21 else 'RETURNED')]
+    nh = sum(1 for r in srows if r.get('held'))
+    nn = sum(1 for r in srows if r.get('bib_row') and not r.get('held'))
+    P += ['', '### ### **SOURCES BANKED: [SRC] ROWS %d ; FILES %d, EACH READ AGAIN %d ; RELAY BANK ROWS %d ; NO FILE 1 ; BIBLIOGRAPHY.md %d TO %d '
+          'LINES, SECTION 8 ROWS %d (KEYS HELD ABOVE %d, NEW %d, [B2]`S POINTER-ONLY 1) ; (5)(b) S1.1 STANDS, S13.1 RETURNED ; (5)(c) S21 %s ; '
+          'CONTROLS %d OF %d AS WANTED ; %d s ; %s.**' % (
+              len(R), len(FOUND), sum(reread.values()), len(BR), nb, len(NLs) - 1, len(lines), nh, nn + 1, 'STANDS' if s21 else 'RETURNED',
+              sum(1 for _w, o in ctl if o), len(ctl), round(time.time() - t0),
+              ('WRITTEN' if mode == 'write' else 'DRY, NOTHING WRITTEN') if ok else 'HELD, NOTHING WRITTEN')]
+    out = NL.join(P) + NL
+    print(out, end='')
+    print('')
+    print('## THE APPENDED TEXT (BIBLIOGRAPHY.md, section 8)')
+    for x in app:
+        print('    ' + x)
+    if mode == 'dry' or not ok:
+        return 0 if ok else 1
+    for p in (SBANK, SJSON):
+        if os.path.exists(p):
+            sys.exit('### %s STANDS -- NOTHING WRITTEN' % os.path.basename(p))
+    o_idn = sum(out.lower().count(x.lower()) for x in I)
+    if o_idn or sum(len(v) for v in C.screen_lines(out.split(NL), sc).values()):
+        sys.exit('### AN IDENTIFIER OR A SCREENED LINE IN THE BANK -- NOTHING WRITTEN')
+    tmp = os.path.join(pp, BIB) + '.tmp'
+    with open(tmp, 'wb') as f:
+        f.write(new.encode('utf-8'))
+    os.replace(tmp, os.path.join(pp, BIB))
+    back = open(os.path.join(pp, BIB), 'rb').read()
+    print('  BIBLIOGRAPHY.md written in the papers` repository: %d bytes, sha256 %s, read back %s' % (
+        len(back), _sha_b(back)[:16], 'EQUAL' if back == new.encode('utf-8') else 'DIFFERS'))
+    with io.open(SBANK, 'x', encoding='utf-8', newline='\n') as f:
+        f.write(out)
+    js = dict(act='b776', at=utc, pp_head=pp_head, bib_sha256=_sha_b(new), bib_lines=[nb, len(NLs) - 1], rows=srows,
+              mattuck_tate=dict(key=mt[0], line=mt_line, row=mt_row), controls=[[w, o] for w, o in ctl],
+              watkins=dict(s1='STANDS', s13='RETURNED', word='data/b776_author_words_preseal.txt :10-:13'), s21='STANDS' if s21 else 'RETURNED')
+    with io.open(SJSON, 'x', encoding='utf-8', newline='\n') as f:
+        f.write(json.dumps(js, ensure_ascii=False, indent=1) + NL)
+    for p in (SBANK, SJSON):
+        print('  written %s: %d bytes' % (os.path.relpath(p, ROOT).replace(os.sep, '/'), os.path.getsize(p)))
+    return 0
+
+
+def frame(mode):
+    b = open(PART4, 'rb').read()
+    if _sha_b(b)[:16] != PART4_SHA:
+        sys.exit('### PART 4 IS NOT ITS DELIVERED BYTES -- NOTHING WRITTEN')
+    L = b.split(b'\n')
+    five = L[FRAME_LINES[0] - 1:FRAME_LINES[1]]
+    lead = L[FRAME_LINES[0] - 2].decode('utf-8')
+    ok = lead.startswith('---- [FRAME]') and [x[:6] for x in five] == [b'  (%d) ' % i for i in range(1, 6)] and L[FRAME_LINES[1]] == b''
+    out = b'\n'.join(five) + b'\n'
+    print('## (6)(a) THE FRAME: part 4 :%d-:%d under "%s ..." ; five lines (1) to (5) ; the line after blank ; %s' % (
+        FRAME_LINES[0], FRAME_LINES[1], lead[:40], 'AS WANTED' if ok else 'NOT AS WANTED'))
+    for x in five:
+        print('    ' + x.decode('utf-8'))
+    print('### ### **THE FRAME: 5 LINES, %d BYTES, sha256 %s ; %s.**' % (len(out), _sha_b(out)[:16],
+                                                                        ('WRITTEN' if mode == 'write' else 'DRY, NOTHING WRITTEN') if ok else 'HELD'))
+    if mode == 'dry' or not ok:
+        return 0 if ok else 1
+    with open(FRAME, 'xb') as f:
+        f.write(out)
+    back = open(FRAME, 'rb').read()
+    print('  written data/b776_frame.txt: %d bytes, read back %s ; each line equal to part 4`s: %s' % (
+        len(back), 'EQUAL' if back == out else 'DIFFERS', all(back.split(b'\n')[i] == L[FRAME_LINES[0] - 1 + i] for i in range(5))))
+    return 0
+
+
 def main(argv):
-    if len(argv) != 2 or argv[1] not in ('find', 'find2', 'bank'):
-        sys.exit('### usage: python -X utf8 -u tools/b776_sources.py find|find2|bank')
-    if argv[1] == 'bank':
-        sys.exit('### bank: Component 1`s route ((R386)(5)(a)), not written at step zero -- NOTHING WRITTEN')
+    if len(argv) == 3 and argv[1] in ('bank', 'frame') and argv[2] in ('dry', 'write'):
+        return bank(argv[2]) if argv[1] == 'bank' else frame(argv[2])
+    if len(argv) != 2 or argv[1] not in ('find', 'find2'):
+        sys.exit('### usage: python -X utf8 -u tools/b776_sources.py find|find2|bank dry|bank write|frame dry|frame write')
     if argv[1] == 'find2':
         return find2()
     return find()
