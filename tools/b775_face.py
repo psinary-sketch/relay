@@ -109,7 +109,12 @@ C4_REST = (
     'this act`s banks, b774`s kept beside (events (171); defect (g`)); relay b6125898 -- N2`s step-zero reader read from each bank by its own '
     'form (events (172); defect (h`)); the score routes` dry again, N1 and N3 HELD, N2 REFUTED on defect (a), N5 REFUTED on the sealed tools` '
     'hashes alone, which wait for the seal, as at b774; the ceiling read again before the lock, SPENT 17.89 h, LEFT 22.11 h OF 40 h, WITHIN '
-    'THE CEILING; the misses printed again; CHAIN to step 145; relay c071d0dd -- those (events (173)), and the worklist`s C1_CEILING set to it.')
+    'THE CEILING; the misses printed again; CHAIN to step 145; relay c071d0dd -- those (events (173)), and the worklist`s C1_CEILING set to it; '
+    'relay ba055610 -- that constant and this paragraph; relay 79e37bef -- this face again, its three hunks each read, and [K5]`s bar call '
+    'clean; relay c4409b8e -- CHAIN to step 148 (events (174)); the gate`s first run NOT CLEAR on three lines, THE PREV-MODE DRY CLEAR BY THE '
+    'MOVE and THE PRE-LOCK COMPARISON`s thirteen each ON THE FACE: the closing`s tags reader in b774`s form over constants this act leaves '
+    'empty, two event heads in a form the standing counter does not read, and a defect row citing a line of the refusals bank, each read '
+    'at its reader and set; relay eee7ab00 -- those (events (175); defects (i`) to (k`)).')
 # ### b775 (the Write tool, 2026-12-03T03:3xZ, before the face's first run; data/b775_events.txt (166)): the arms failing at the pre-run on
 # ### real state, declared by name before the lock, each with its reason, set by hand from b775's probes and `tools/standing/prelock.py
 # ### print b775` (02:00Z, scratch prelock775a.txt: NEWLY FAILING 13; data/b775_events.txt (157)), every part the cadence runs at this act's
