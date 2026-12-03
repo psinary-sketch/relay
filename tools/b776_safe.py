@@ -51,7 +51,9 @@ BRANCH = 'push-%s-safe' % ACT
 NOREPLY = '@users.noreply.github.com'
 BANK, TXT = 'data/b776_safe.json', 'data/b776_safe.txt'
 WORDS_BANK = 'data/b776_author_words_preseal.txt'
-WORDS = {'CRIT': ('data/b776_put_3.json', '"Criterion" = "1. Enter. The criterion paper\'s v3.1 enters Leveled Foundations Safe as one file under its edition\'s name')}
+WORDS = {'CRIT': ('data/b776_put_3.json', '"Criterion" = "1. Enter. The criterion paper\'s v3.1 enters Leveled Foundations Safe as one file under its edition\'s name'),
+         # ### the author's word on question 4 (data/b776_author_words_preseal.txt :30-:36, appended 17:24:40Z), set by the Edit tool before the route's run
+         'CTRL': ('data/b776_put_4.json', '"Control" = "Enter (option 1), with three things banked beside the word.')}
 BUILDERS = (('tools/b775_safe_leanmap.py', 'build_lean_map.py'), ('tools/b775_safe_papermap.py', 'build_paper_map.py'))
 MAPS = ('MAP_OF_LEAN.md', 'MAP_BETWEEN_PAPERS.md')
 KERNELS = os.path.dirname(RELAY)   # ### the kernels' clones stand beside the relay, each by its name (tools/b775_gate.py ROOT)
@@ -382,8 +384,9 @@ def selftest(*a):
     case('(3) the clone stands beside the relay under the repository`s name, no folder typed in this file; the branch push-* (Rule 4.10)',
          lambda: os.path.dirname(CLONE) == os.path.dirname(RELAY) and os.path.basename(CLONE) == NAME and BRANCH.startswith('push-'))
     case('(4) the author`s word for CRIT read once in the words bank, its question banked', lambda: word_ok('CRIT'))
-    case('(5) PLANTED: no word for CTRL or APTS until it stands in WORDS, and a words bank without the needle refused',
-         lambda: not word_ok('CTRL') and not word_ok('APTS') and not word_ok('CRIT', text='"Criterion" = "2. Withhold."'))
+    case('(5) PLANTED: no word for APTS until it stands in WORDS; CTRL`s read once; a words bank without the needle refused, for either',
+         lambda: not word_ok('APTS') and word_ok('CTRL') and not word_ok('CRIT', text='"Criterion" = "2. Withhold."')
+         and not word_ok('CTRL', text='"Control" = "Withhold"'))
     path, n, s16 = gate_edition('CRIT')
     ed = edition('CRIT')[1]
     case('(6) CRIT`s edition read from its gate bank`s line 2, at the papers` HEAD, equal to its working file, its size and digest the gate`s',
