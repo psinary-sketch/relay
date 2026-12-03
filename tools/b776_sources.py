@@ -412,7 +412,9 @@ def _dates(s):
 
 
 def _cell(s):
-    return s.replace('`', "'").strip()
+    """a table cell: a backtick read as an apostrophe; a pipe inside the text escaped (\\|), as a markdown table needs (part 3 [B]'s
+    Spigler row writes |rho|^2, its pipes escaped and no other character changed)."""
+    return s.replace('`', "'").replace('|', '\\|').strip()
 
 
 def _texts_lines(L, ab):
@@ -521,7 +523,8 @@ def bank(mode):
     held_read = {k: ('`%s`' % k) in base for k in set(KEYS.values()) | {'MattuckTate1958'}}
     keys_ok = all(held_read[k] == (k in HELD) for k in held_read)
     planted_key = ('`Spira1994`' in base) and 'Spira1994' not in HELD
-    pipes = [i + 1 for i, l in enumerate(lines) if l.count('|') != 4]
+    pipes = [i + 1 for i, l in enumerate(lines) if len(re.findall(r'(?<!\\)\|', l)) != 4]
+    escaped = [i + 1 for i, l in enumerate(lines) if '\\|' in l]
     ticks = [i + 1 for i, l in enumerate(app) if l.count('`') % 2]
     once = all(base.count(l) == 0 and new.count(l) == 1 for l in lines)
     ctl = [('part 4 at its delivered bytes (sha256 %s, wanted %s)' % (_sha_b(p4b)[:16], PART4_SHA), _sha_b(p4b)[:16] == PART4_SHA),
@@ -540,7 +543,8 @@ def bank(mode):
                sum(1 for k in held_read if held_read[k]), sum(1 for k in held_read if not held_read[k]),
                ', '.join(k for k in held_read if held_read[k] != (k in HELD)) or 'none'), keys_ok),
            ('PLANTED: a key the file holds (Spira1994) read as held where the tool names it new', planted_key),
-           ('each row four pipes, three cells (otherwise: %s)' % (pipes or 'none'), not pipes),
+           ('each row four pipes unescaped, three cells (otherwise: %s ; rows with a pipe escaped inside a cell: %s)' % (
+               pipes or 'none', escaped or 'none'), not pipes),
            ('each appended line`s backticks paired (otherwise: %s)' % (ticks or 'none'), not ticks),
            ('each row entered one time, absent at HEAD', once),
            ('BIBLIOGRAPHY`s bytes at HEAD a prefix of the new bytes', new.startswith(base)),
