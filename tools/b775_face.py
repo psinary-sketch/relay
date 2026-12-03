@@ -98,8 +98,10 @@ C4_REST = (
     'named LEFT EMPTY by their clauses and six arms ported from b774`s form, relay 5f506c5b (02:40:04Z; events (158), (159); defect (e`)); '
     'the act part and standing-a2 probed after the port, passing 19 and 52, failing 12 and 26, none withheld, [K1] NONE in every part '
     '(events (160)); relay 9cc8166d -- those rows and the two summaries entered late (03:12:47Z; events (162); defect (f`)); relay '
-    '8f95a8cf -- events (164) and (165); this face`s tool written by the Write tool from b774`s, its six carried sentences, its five fills '
-    'and its declared arms set from the probes and the print, committed before its first run (events (166)).')
+    '8f95a8cf -- events (164) and (165); relay 807c1387 -- this face`s tool written by the Write tool from b774`s, its six carried sentences, '
+    'its five fills and its declared arms set from the probes and the print, committed before its first run (events (166)); its dry and its '
+    'composed face read by hand, two sentences of the gate arms` run paragraph set to the probes of events (160), the hook`s second WLIST '
+    'refusal, and the refusals line naming each kind above b774`s count by its event row, committed before the next run (events (167), (168)).')
 # ### b775 (the Write tool, 2026-12-03T03:3xZ, before the face's first run; data/b775_events.txt (166)): the arms failing at the pre-run on
 # ### real state, declared by name before the lock, each with its reason, set by hand from b775's probes and `tools/standing/prelock.py
 # ### print b775` (02:00Z, scratch prelock775a.txt: NEWLY FAILING 13; data/b775_events.txt (157)), every part the cadence runs at this act's
@@ -197,6 +199,9 @@ def _kinds(rows):
     return k
 
 
+ABOVE_EVENTS = {'WLIST': '168'}   # ### [U3]: each refusal kind above b774's count, the row of data/b775_events.txt that enters it
+
+
 def refusals():
     """### b775, from the bank (no count kept by hand): the hook's refusals before this lock counted by kind, against b774's bank, and the kinds
     above b774's count, each one event by [U3] (data/b754_rules.txt (12)). Returns (n, kinds, sentence). Each row read by its time and kind
@@ -209,7 +214,17 @@ def refusals():
         return '0', 'NONE', ('The hook refused nothing before this lock (data/b775_hook_refusals.txt absent), so by [U3] no kind stands above '
                              'b774`s count (data/b774_hook_refusals.txt: %s).' % pk)
     rows = '; '.join('%s :%d %s' % (kind, n, t[11:]) for n, t, kind in own)
-    above = ', '.join('%s %d against %d' % (k, ko[k], kp.get(k, 0)) for k in sorted(ko) if ko[k] > kp.get(k, 0))
+    above_k = [k for k in sorted(ko) if ko[k] > kp.get(k, 0)]
+    # ### b775 events (168): each kind above b774's count named by its event row, the row read in the events bank and refused where it is
+    # ### absent or does not name the kind beside a refusal
+    ev_t = open(os.path.join(D, 'b775_events.txt'), encoding='utf-8').read().replace(chr(13), '')
+    bodies = dict((m.group(1), m.group(2)) for m in EVENT_ROW.finditer(ev_t))
+    for k in above_k:
+        e = ABOVE_EVENTS.get(k)
+        if not e or k not in bodies.get(e, '') or 'REFUS' not in bodies.get(e, '').upper():
+            sys.exit('REFUSED: the kind %s stands above b774`s count (%d against %d) with no event row of data/b775_events.txt naming it '
+                     '(ABOVE_EVENTS %r) -- NOTHING WRITTEN' % (k, ko[k], kp.get(k, 0), e))
+    above = ', '.join('%s %d against %d (events (%s))' % (k, ko[k], kp.get(k, 0), ABOVE_EVENTS[k]) for k in above_k)
     s = ('The hook refused %d call%s before this lock, each before it ran (data/b775_hook_refusals.txt: %s), counted by kind %s against b774`s '
          'bank`s %s; by [U3] each kind above b774`s count is one event of data/b775_events.txt and takes no letter: %s.'
          % (len(own), '' if len(own) == 1 else 's', rows, kinds, pk, above or 'none above it'))
@@ -231,7 +246,8 @@ def summaries():
     summary its head names (a head naming "<WORD> SUMMARIES" by its number word; a row of BODY_COUNTS by the boundaries its body lists, the
     count refused where the body lists another number; otherwise one, and one more for each " AND A " in the clause naming it). The count
     read against the chain read's boundaries after the delivery's first word (:90302) by hand before the face is composed: 56 at its
-    commit, :90448 to :128155 (scratch chain775_s44.txt), each with its row (events (166) the last).
+    commit, :90448 to :128155 (scratch chain775_s44.txt), each with its row (events (166) the last); 57 at events (168), to :128540
+    (scratch chain775_s45.txt), events (167) the last.
     Returns (the phrase "<n words> summaries within it (events (a), ..., (z))", n, the rows with their counts)."""
     t = open(os.path.join(D, 'b775_events.txt'), encoding='utf-8').read().replace(chr(13), '')
     hits = []
