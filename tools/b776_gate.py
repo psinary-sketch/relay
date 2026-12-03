@@ -8,6 +8,9 @@ run of it.
                                                                      the lines printed; --bank writes data/b776_gate_<key>.txt and
                                                                      data/b776_sweep_<key>.txt (mode x), refused where an earlier
                                                                      paper of (6)(b)'s order has no gate bank
+  python -X utf8 -I -u tools/b776_gate.py reach <CRIT|CTRL|APTS> [--bank]
+                                                                     line (b)'s reach column by this act's reading (kernel, tag, full
+                                                                     name); --bank writes data/b776_gate_reach_<key>.txt (mode x)
 
 (a) to (c): b775's gate tool's own readers (tools/b775_gate.py line_a, line_b, line_c and report), its lines unchanged; the report's head
     and its lines (d) to (f) replaced, each marker found once or nothing is printed.
@@ -55,6 +58,14 @@ TITLES = {'CRIT': 'Weil Positivity Is Equivalent to the Riemann Hypothesis', 'CT
 PART4, FP_LINES, FP3_ORDER_LINE = 'data/b776_sources_frame.txt', (73, 74, 75), 76
 FP_RX = re.compile(r'^\s*(FP-\d), (.+?): "(.*)"\s*$')
 FP3_READ, FP3_JSON = 'data/b776_fp3_read.txt', 'data/b776_fp3_read.json'
+# ### line (b)'s reach column, two readings (the Edit tool, after A Place to Stand's first dry, 17:45:17Z, before its bank): b775's line_b
+# ### (tools/b775_gate.py :180, :194) reads b775's reach bank by b775's text key (P1 to P18) and the row's line in b775's edition, so with this
+# ### act's keys every row read NOT IN THE REACH BANK, for the criterion paper (29) and the control paper (77) as for this one (82); this act's
+# ### reading takes each placed declaration's outcome by its kernel, its tag and its full name from any text's entry, the outcome being the
+# ### declaration's at its tag; b775's tool not edited, both yields printed. B775_KEY names b775's texts of these papers (data/b775_gate_P1.txt
+# ### to _P3.txt :1), printed beside and not read by either reading.
+REACH_NONE = 'NOT IN THE REACH BANK'
+B775_KEY = {'CRIT': 'P1', 'CTRL': 'P2', 'APTS': 'P3'}
 AMEND1 = 'data/b776_amend1.json'   # ### amendment 1 to (R386) (iii): the control paper's v1.1 composed again, its size and digest
 ORDER_NAME, ORDER_LINE = 'W-ORD-STANDING-IN-ONE-PLACE', 19781
 COND_RX = re.compile(r'its condition: (.*)$')
@@ -166,6 +177,71 @@ def clone_state():
     return gd, st.decode().strip(), h.decode().strip(), om.decode().strip()
 
 
+def reach_index(reach):
+    idx = {}
+    for x in reach.get('names', []):
+        idx.setdefault((x['kernel'], x['tag'], x['full']), set()).add('%s %s' % (x['outcome'], ', '.join(x.get('profile') or [])))
+    return idx
+
+
+def reach_by_name(b, idx):
+    """this act's reading of line (b)'s reach column, set in place on line_b's rows; returns the two yields, b775's as line_b read it and
+    this act's, each by its first word."""
+    y1, y2 = {}, {}
+    for r in b['rows']:
+        for p in r['placed']:
+            w1 = REACH_NONE if p['reach'] == REACH_NONE else p['reach'].split()[0]
+            y1[w1] = y1.get(w1, 0) + 1
+            vs = idx.get((p['kernel'], p['ref'], p['full']))
+            if vs and len(vs) == 1:
+                p['reach'] = next(iter(vs))
+            elif vs:
+                p['reach'] = 'IN THE REACH BANK, ITS READINGS DIFFER (%d)' % len(vs)
+            w2 = REACH_NONE if p['reach'] == REACH_NONE else ('DIFFER' if p['reach'].startswith('IN THE REACH BANK, ITS READINGS DIFFER') else p['reach'].split()[0])
+            y2[w2] = y2.get(w2, 0) + 1
+    return y1, y2
+
+
+def reach_lineage(key, y1, y2):
+    f = lambda y: ', '.join('%s %d' % (k, v) for k, v in sorted(y.items())) or 'none'   # noqa: E731
+    return ('### line (b)`s reach column, two readings, each yield printed: b775`s, by its text`s key and the row`s line in its edition '
+            '(tools/b775_gate.py :180, :194), %s ; this act`s, by the declaration`s kernel, tag and full name in b775`s reach bank (relay '
+            'data/b775_reach.json, any text`s entry), %s ; b775`s text of this paper %s' % (f(y1), f(y2), B775_KEY[key]))
+
+
+def reach_route(key, bank):
+    """line (b)'s reach column by this act's reading, for a paper whose gate bank stands (the criterion and control papers were banked with
+    b775's reading alone): printed, and with --bank written to data/b776_gate_reach_<key>.txt (mode x); the gate bank is not touched."""
+    if key not in ORDER:
+        die('THE KEY %s IS NOT ONE OF %s' % (key, ', '.join(ORDER)))
+    eds = json.load(io.open(rel('data/b776_editions.json'), encoding='utf-8'))['papers']
+    path = eds[IDX[key]]['edition']
+    rc, blob = git(K.PP, 'show', 'HEAD:%s' % path)
+    if rc != 0:
+        die('%s NOT AT THE PAPERS` HEAD' % path)
+    reach = G.jload(G.REACH)
+    b = G.line_b(key, blob.decode('utf-8'), G.Kern(ROOT), reach)
+    y1, y2 = reach_by_name(b, reach_index(reach))
+    out = ['b776 -- LINE (b)`S REACH COLUMN BY THIS ACT`S READING, FOR %s (%s, %s), at %s, by tools/b776_gate.py reach; its gate bank, relay '
+           'data/b776_gate_%s.txt, printed b775`s reading alone and is not touched' % (key, TITLES[key], path, utc(), key),
+           '### the edition: %s, %d bytes, sha256 %s' % (path, len(blob), sha(blob)[:16]), reach_lineage(key, y1, y2), '']
+    for r in b['rows']:
+        for p in r['placed']:
+            out.append('  :%d %s | `%s` at %s %s | %s' % (r['line'], r['label'], p['full'], p['kernel'], p['ref'], p['reach']))
+    out.append('### ### **THE REACH COLUMN FOR %s BY THIS ACT`S READING: DECLARATIONS PLACED %d ; %s.**' % (
+        key, sum(y2.values()), ' ; '.join('%s %d' % (k, v) for k, v in sorted(y2.items()))))
+    s = NL.join(out) + NL
+    if ids_hit(s):
+        die('THE REACH REPORT CARRIES AN IDENTIFIER')
+    print(s, end='')
+    if bank:
+        nm = 'data/b776_gate_reach_%s.txt' % key
+        with open(rel(nm), 'x', encoding='utf-8', newline='\n') as f:
+            f.write(s)
+        print('written %s' % nm)
+    return 0
+
+
 def fp3_frame(fj, para, path, blob):
     """FP-3 after its chapter read: the read must be of this paragraph as part 4 writes it and of this edition by its digest, its controls all
     holding and its quotes all at their lines; the line (d) head names each pointer struck."""
@@ -252,11 +328,14 @@ def check(key, bank):
             '(f) THE AUTHOR`S WORD AWAITED.**' % (FP[key], len(inside), ', (i) TO (iii) VACUOUS' if not inside else '', ORDER_NAME,
                                                    ('NOT ITS OBJECT, %d LINES BY ITS MATCHER' % len(sl)) if key == 'CRIT' else ('LINES LISTED %d, NOT CLASSED' % len(sl))))
     c1, c2 = line_c_both(text, G.pp_bibliography())
-    rep = G.report(key, path, G.line_a(text), G.line_b(key, text, G.Kern(ROOT), G.jload(G.REACH)), c2, sweep='<<E>>')
+    reach = G.jload(G.REACH)
+    lb = G.line_b(key, text, G.Kern(ROOT), reach)
+    y1, y2 = reach_by_name(lb, reach_index(reach))
+    rep = G.report(key, path, G.line_a(text), lb, c2, sweep='<<E>>')
     out = splice(rep, key, TITLES[key], frame, sweep_line, order_lines, tail)
     hdr = ('### the edition: %s, %d bytes, sha256 %s, at the papers` HEAD %s, equal to its working file and to the editions bank`s composition'
            % (path, len(blob), sha(blob)[:16], git(K.PP, 'rev-parse', '--short=8', 'HEAD')[1].decode().strip()))
-    out = out.split(NL, 1)[0] + NL + hdr + NL + lineage(c1, c2) + NL + out.split(NL, 1)[1]
+    out = out.split(NL, 1)[0] + NL + hdr + NL + lineage(c1, c2) + NL + reach_lineage(key, y1, y2) + NL + out.split(NL, 1)[1]
     for s in (out, srep):
         if ids_hit(s):
             die('A REPORT CARRIES AN IDENTIFIER (%d kind(s))' % len(ids_hit(s)))
@@ -341,6 +420,17 @@ def controls():
          and _refused(lambda: fp3_frame(fpj, fps['FP-3'][2], 'x.md', b'another'))
          and _refused(lambda: fp3_frame(dict(fpj, controls=dict(as_wanted=11, of=12)), fps['FP-3'][2], 'x.md', b'planted'))
          and _refused(lambda: fp3_frame(dict(fpj, pointers=[dict(places=[dict(quotes=[dict(ok=False)])])]), fps['FP-3'][2], 'x.md', b'planted')))
+    pr = dict(names=[dict(key='P9', line=99, kernel='K', tag='v1', full='A.b', written='b', outcome='FOUND', profile=['propext']),
+                     dict(key='P8', line=7, kernel='K', tag='v1', full='A.c', written='c', outcome='FOUND', profile=None),
+                     dict(key='P7', line=8, kernel='K', tag='v1', full='A.c', written='c', outcome='UNREACHED', profile=None)])
+    pb = dict(rows=[dict(line=1, placed=[dict(kernel='K', ref='v1', full='A.b', name='b', reach=REACH_NONE),
+                                         dict(kernel='K', ref='v2', full='A.b', name='b', reach=REACH_NONE),
+                                         dict(kernel='K', ref='v1', full='A.c', name='c', reach=REACH_NONE)])])
+    py = reach_by_name(pb, reach_index(pr))
+    case('(b) PLANTED: the reach by kernel, tag and full name -- a name at its tag read FOUND with its profile though its text`s key and line '
+         'differ ; the same name at another tag NOT IN THE REACH BANK ; a name read two ways printed as differing ; both yields counted',
+         lambda: [p['reach'] for p in pb['rows'][0]['placed']] == ['FOUND propext', REACH_NONE, 'IN THE REACH BANK, ITS READINGS DIFFER (2)']
+         and py == ({REACH_NONE: 3}, {'FOUND': 1, REACH_NONE: 1, 'DIFFER': 1}))
     ok = 0
     for i, (w, v) in enumerate(cases, 1):
         ok += v
@@ -362,6 +452,8 @@ def main(argv):
         return controls()
     if argv[:1] == ['check'] and len(argv) >= 2:
         return check(argv[1], '--bank' in argv)
+    if argv[:1] == ['reach'] and len(argv) >= 2:
+        return reach_route(argv[1], '--bank' in argv)
     sys.exit(__doc__)
 
 
