@@ -159,12 +159,13 @@ def apply_key(text, k):
         else:
             del L[i]
     elif kd == 'INSERT-AFTER':
-        if blank(L, i + 1) and paragraph(L, i):
+        after_blank = blank(L, i + 1)
+        if after_blank and paragraph(L, i):
             L[i + 1:i + 1] = [''] + NEWL
             ctx += '; a paragraph line: after a blank line'
         else:
             L[i + 1:i + 1] = NEWL
-            ctx += '; %s: straight after' % ('a table row, list item or heading' if blank(L, i + 1) else 'a line run on')
+            ctx += '; %s: straight after' % ('a table row, list item or heading' if after_blank else 'a line run on')
     elif kd == 'INSERT-BEFORE':
         L[i:i] = NEWL
         ctx += '; directly before (the seat`s reading)'
