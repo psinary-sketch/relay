@@ -373,7 +373,7 @@ def runner_ok(S):
 # ### b774, Component 4 (the Edit tool, 2026-12-01, the standing-a2 probe of 23:14:26Z failing the arm on b772's carried clause; scratch
 # ### evalarms774.py, read only, 23:33:43Z, the one operand False): (R384)'s kept row, data/b774_citation_check.txt :32, where (R382)(11)'s stood
 #⟪OVERRIDE checks MARK 3feae0b5e0b8 1⟫
-        and '| ruling (13), N5 | port-b707 kept on SIDE-lv-conservation | local |' in (S['citation'] or '') and S['kept_tips'].get(K.PORT_BRANCH) == K.PORT_TIP   # ### b767: data/b767_citation_check.txt :68; b771 (the Edit tool): (R381)(10)'s row, data/b771_citation_check.txt :45; b772 (the Edit tool): (R382)(11)'s row, data/b772_citation_check.txt :43; b774 (the Edit tool): (R384)(13)'s row, data/b774_citation_check.txt :32
+        and '| ruling (11), N4 | port-b707 kept on SIDE-lv-conservation | local |' in (S['citation'] or '') and S['kept_tips'].get(K.PORT_BRANCH) == K.PORT_TIP   # ### b767: data/b767_citation_check.txt :68; b771 (the Edit tool): (R381)(10)'s row, data/b771_citation_check.txt :45; b772 (the Edit tool): (R382)(11)'s row, data/b772_citation_check.txt :43; b774 (the Edit tool): (R384)(13)'s row, data/b774_citation_check.txt :32; b775 (the Edit tool, 2026-12-03, the standing-a2 probe of 23:52:01Z failing the arm on this operand alone, scratch evalarms775.py over its cached state): (R385)(11)'s row, data/b775_citation_check.txt :30
 #⟪END⟫
 # ### b759, before the lock (the Edit tool): G-DELETES-ONE-BRANCH over b759's deletes -- the five step-zero refs, each by the one-call tool's
 # ### delete route, and (3)'s five kernel branches, each removed at its kernel's remote by (4)(i)'s route `<repo> rdelete <branch>`
@@ -397,7 +397,7 @@ def runner_ok(S):
 #⟪OVERRIDE checks MARK 62939d8f0ddd 4⟫
     return not shapes and not got and _rdeletes(S) == [] and not K.DELETE and not K.KERNEL_DELETES and not K.KERNEL_DELETES_REFUSED \
         and rd_['ok'] and NAMED_PUSH == [] and K.PORT_BRANCH not in got and S['kept_tips'].get(K.PORT_BRANCH) == K.PORT_TIP \
-        and (K.PORT_BRANCH in rd_['kept'] or bool(STW.kept_clause(S['ferry'])) or '| ruling (13), N5 | port-b707 kept on SIDE-lv-conservation | local |' in (S['citation'] or '')) \
+        and (K.PORT_BRANCH in rd_['kept'] or bool(STW.kept_clause(S['ferry'])) or '| ruling (11), N4 | port-b707 kept on SIDE-lv-conservation | local |' in (S['citation'] or '')) \
         and ('BRANCH DELETES OF ONE BRANCH, NO GLOB, NO VARIABLE AND NOTHING CHAINED AFTER %d OF %d' % (len(shapes), len(shapes))) in S['cmdt']
 #⟪END⟫
 #⟪OVERRIDE checks MARK 23e17a97edcc 1⟫
@@ -1054,13 +1054,12 @@ REPORT_KEYS = ('KERNEL -- THE MIDDLE CUT COMPILED, EACH STATEMENT READ AT ITS TE
      lambda S: report_unsealed_ok(S, n=12), lambda S: put(S, 'reportj', dict(S['reportj'], lines=(S['reportj'].get('lines') or [])[:1]))),
 #⟪END⟫
 #⟪SECTION checks 24⟫
-    """N1, b775 ((R385)(3), (8), N1; b770's form, set at b775's Component 4 by the Edit tool, 2026-12-01, where b771's no-dispatch form
-    stood under b775's name): every runner dispatch of the act sent by tools/b775_controls.py's dispatch route, each command of that route
-    in the capture a dispatch row's or a refused send's -- refused at the network and rowed dispatch_refused with its number, or refused by
-    the tool before any send and pinned by its time and number (dispatch 4 at 16:43:59Z, its targets file read at 4bb1d515 against
-    f1bb361f, NOT DISPATCHED; data/b775_events.txt (59)) -- one to MAX_DISPATCHES, 32, across SIDE-explicit-formula, SIDE-kernel and
-    SIDE-lv-conservation, none in SIDE-dirichlet-mod-24 and no kind; each read once after it by its run id, every dispatch and read row's
-    free memory at or above the hold; no earlier act's rebuild, axiom or lv route at all."""
+    """N4, b775 ((R385)(11): "Nothing is built and no dispatch is sent"): no runner dispatch at this act -- no command of the dispatch
+    route (tools/b775_controls.py dispatch, or gh workflow run) in the capture, no dispatch, refused send or read row in the dispatch bank,
+    no send refused by the tool and pinned (TOOL_REFUSED_ none), the caps MAX_DISPATCHES and MAX_DISPATCHES_M24 at 0 and no kind, no run
+    of any kernel; no earlier act's rebuild, axiom or lv route at all. (b775, Component 4, the Edit tool, 2026-12-03, after the standing-a2
+    probe of 23:52:01Z failed G-RUNNER-GATE on b774's pin of its dispatch 4: the no-dispatch reading, where b774's dispatches across three
+    kernels within its cap of 32 and its refused send stood under b775's name, the carry's shift, defect (x)'s class.)"""
 #⟪END⟫
 #⟪SECTION checks 25⟫
     seq_ = [r for r in rows if r.get('kind') in ('dispatch', 'read')]   # ### b770: the act's own rows, each dispatch and its read; the order read by the loop above, by run id
@@ -1076,7 +1075,11 @@ REPORT_KEYS = ('KERNEL -- THE MIDDLE CUT COMPILED, EACH STATEMENT READ AT ITS TE
     # ### number stands third (b770's `dispatch <item> <n>` read none of b774's ten commands: scratch disprows774.py, 22:42:01Z); dispatch 4
     # ### at 16:43:59Z refused by the tool before any send, NOT DISPATCHED (scratch tres774.py, 22:42:38Z, the result at transcript :63597),
     # ### and sent again at 16:50:13Z; entered as an event at Component 4 (data/b774_events.txt (59)), not at its refusal
-    TOOL_REFUSED_ = (('2026-12-01T16:43:59', 4),)
+    # ### b775, Component 4 (the Edit tool, 2026-12-03, the standing-a2 probe of 23:52:01Z failing G-RUNNER-GATE; scratch evalarms775.py,
+    # ### read only, over the probe's cached state of 23:53:43Z: sends_ok_ False in both branches, every other operand True): (R385)(11)
+    # ### sends no dispatch and the tool refused none, so no send is pinned; b774's pin of its dispatch 4 (16:43:59Z) stood here under
+    # ### b775's name, the carry's shift (defect (x)'s class)
+    TOOL_REFUSED_ = ()
     dnum_ = lambda c_: (re.search(r'b775_controls\.py"? dispatch \S+ \S+ (\d+)\b', c_['cmd']) or [None, None])[1]
     refused_ = [r for r in rows if r.get('kind') == 'dispatch_refused']
     sends_ok_ = len(cmds) == len([r for r in rows if r.get('kind') == 'dispatch']) + len(refused_) + len(TOOL_REFUSED_) \
@@ -1579,10 +1582,10 @@ def research_reproduces_ok(S):
     ('G-ARM-TAGS', 'the tags read: data/arm_tags.json tagging every arm of the suite CLAIM or CLOSE but the act shift (G-R385-ENTERED in the suite, G-R329-ENTERED CLOSE in the file) and the standing G-RESEARCH-REPRODUCES, untagged; G-READFIRST-DIFF-BANKED CLOSE in the file, out of the list; the claim arms thirty-eight; the file byte-equal to its blob at the act`s base 33403fde, last committed at 0c39fb06 (git log and git diff at 2026-12-01T22:38:14Z; outside the (W) list)',
 #⟪END⟫
 #⟪SECTION checks 56⟫
-    ('G-RUNNER-READ', 'N1, (R385)(3), (8): the act`s nine dispatches across its three kernels -- each row of the dispatch bank read by its run id, the worklist`s EF_RUNS, SK_RUNS and LV_RUNS three each, within MAX_DISPATCHES 32 from the price table; the plant a dispatch row with no kernel and no read refused',
+    ('G-RUNNER-READ', 'N4, (R385)(11): no dispatch at this act -- the dispatch bank holding no row of the kinds dispatch, dispatch_refused or read, of any kernel; the worklist`s EF_RUNS, SK_RUNS, LV_RUNS and M24_RUNS empty, no kind, MAX_DISPATCHES and MAX_DISPATCHES_M24 at 0; the plant a dispatch row with no kernel and no read refused',   # ### b775, Component 4 (the Edit tool, 2026-12-03): the predicate's no-dispatch reading (runner override aed8852d751b), where b774's nine dispatches stood in this text under b775's name
 #⟪END⟫
 #⟪SECTION checks 57⟫
-    ('G-RUNNER-GATE', 'N1, (R385)(3), (8): each dispatch sent by tools/b775_controls.py`s dispatch route, each command of that route in the capture a dispatch row`s or a refused send`s (dispatch 4 at 16:43:59Z refused by the tool before any send and pinned by its time and number, data/b775_events.txt (59)), each read once after it by its run id, every dispatch and read row`s free memory at or above the hold, the runs of the three kernels within the act`s cap of 32 with no kind and none in SIDE-dirichlet-mod-24 (b770`s form); no b721-b724 rebuild or axiom route this act; the plant every row`s free memory set below the hold refused',
+    ('G-RUNNER-GATE', 'N4, (R385)(11): no dispatch sent -- no command of the dispatch route (tools/b775_controls.py dispatch, or gh workflow run) in the capture, no dispatch, read or refused row, no send refused by the tool and pinned, no run of any kernel, the caps 0 and no kind; no b721-b724 rebuild or axiom route this act; the plant a dispatch row below the hold refused',   # ### b775, Component 4 (the Edit tool, 2026-12-03): checks 24 and 25's no-dispatch reading, where b774's dispatches and its refused send stood in this text under b775's name
 #⟪END⟫
 # ### b769, Component 5 (the Edit tool, b769's defect (q); the carry wrote b774's name over these words, set back at b774's Component 5
 # ### before the lock): the template's plant (checks.tpl :1779) sets the free memory of the dispatch rows, and b769 had none, so it would
@@ -1595,7 +1598,7 @@ def research_reproduces_ok(S):
 # ### to the relay beyond the manifest's sha256 and its counts"; each archive printed by its folder and its role, the manifest by its
 # ### name, the list's length and every other path as before. b774 writes no path under that folder, so its print is the template's; kept
 #⟪SECTION checks 58⟫
-    ('G-MERGES-ON-GATE', 'the three kernels the act writes ((R385)(4) to (8), N5; SIDE-explicit-formula`s main and tags read by G-OFFSET-POST-HOC), each main moved by fast-forward alone, no merge commit: each repaired wave 1 kernel`s rebuild-b721 as b774 left it, beyond its pin by b723`s axiom seat`s commits (one each; SIDE-frobenius three, its first two b721`s rebuild seat`s), off main and untagged, each equal to its remote; SIDE-explicit-formula`s main at the worklist`s EF_MAIN, f1bb361f, v0.47 there by (L)(j), and v0.37 unmoved; SIDE-lv-conservation`s main at v0.15.0`s commit by (6) (the worklist`s ORDER_TAGS), its entering main an ancestor of it, v0.15.0 the one tag beside v0.14.0 above v0.13.0, its deposit, port-b707 and v0.14.0 unmoved; the join kernel`s main and its one tag v0.1.0',
+    ('G-MERGES-ON-GATE', 'the kernels b774 wrote, none moved at this act ((R385)(11), N4; SIDE-explicit-formula`s main and tags read by G-OFFSET-POST-HOC), no merge commit: each repaired wave 1 kernel`s rebuild-b721 as b774 left it, beyond its pin by b723`s axiom seat`s commits (one each; SIDE-frobenius three, its first two b721`s rebuild seat`s), off main and untagged, each equal to its remote; SIDE-explicit-formula`s main at the worklist`s EF_MAIN, f1bb361f, with v0.47 there as b774 cut it, and v0.37 unmoved; SIDE-lv-conservation`s main at v0.15.0`s commit 803b29d as b774 left it (data/b774_kernels_face.json), b774`s entering main its ancestor, v0.14.0 and v0.15.0 the tags above v0.13.0, its deposit, port-b707 and v0.14.0 unmoved; the join kernel`s main and its one tag v0.1.0',   # ### b775, Component 4 (the Edit tool, 2026-12-03): b775's reading, where b774's (6) moving SIDE-lv-conservation stood in this text under b775's name
 #⟪END⟫
 # ### b775, Component 4 (the Edit tool, 2026-12-01, the standing-a2 probe of 23:14:26Z failing G-MERGES-ON-GATE; scratch evalarms774.py,
 # ### read only, 23:33:43Z: S['lv_main'] == K.LV_MAIN and the tags above v0.13.0 == [K.LV_TAG] the two operands False): (6) moved
@@ -1603,11 +1606,18 @@ def research_reproduces_ok(S):
 # ### clauses read its main at the act's entering commit and v0.14.0 alone above v0.13.0. K.LV_MAIN stays the entering main (the citation
 # ### check's and the other arms' reading of it, unchanged); the main read at v0.15.0's commit from ORDER_TAGS, the entering main its
 # ### ancestor, and the tags above v0.13.0 v0.14.0 and v0.15.0. Template lines 1275-1276 (scratch mark774.py, 23:36:30Z, found once)
+# ### b775, Component 4 (the Edit tool, 2026-12-03): the six lines above are b774's, its act number moved to b775's by the carry
+# ### (b774's events and probe at 2026-12-01; defect (x)'s class); at this act they raised KeyError 'SIDE-lv-conservation' (the standing-a2
+# ### probe of 23:52:01Z; scratch evalarms775.py, read only, over its cached state), ORDER_TAGS LEFT EMPTY BY (R385)(11). (R385)(11)
+# ### moves no tag and no kernel takes a commit: SIDE-lv-conservation's main read at the main and v0.15.0's commit b774's face records
+# ### (data/b774_kernels_face.json, 803b29d, the tags above v0.13.0 v0.14.0 and v0.15.0), not typed; K.LV_MAIN, b774's entering main,
+# ### its ancestor as at b774; every other clause as b774's override held it
 #⟪OVERRIDE checks MARK 670c4fd1a1c6 2⟫
-        and S['lv_main'] == dict((k_, c_) for k_, _t, _o, c_ in K.ORDER_TAGS)['SIDE-lv-conservation'] \
+        and (lambda f_: bool(S['lv_main']) and S['lv_main'].startswith(f_[0]) and [t_ for t_, c_ in sorted(f_[1].items()) if c_ == f_[0]] == ['v0.15.0']
+             and sorted(t for t in S['lv_tags'] if t.startswith('v0.1') and t > 'v0.13.0') == [K.LV_TAG, 'v0.15.0'])(
+            json.load(open(os.path.join(ROOT, 'data', 'b774_kernels_face.json'), encoding='utf-8'))['kernels']['SIDE-lv-conservation']) \
         and subprocess.run(['git', '-C', LV, 'merge-base', '--is-ancestor', K.LV_MAIN, S['lv_main'] or K.LV_MAIN]).returncode == 0 and S['lv_main'] != K.LV_MAIN \
         and S['lv_v0100'] == K.LV_V0100 and S['lv_port'] == K.PORT_NEW_TIP and not S['lv_tip_on_main'] \
-        and [t for t in S['lv_tags'] if t.startswith('v0.1') and t > 'v0.13.0'] == [K.LV_TAG, dict((k_, t_) for k_, t_, _o, _c in K.ORDER_TAGS)['SIDE-lv-conservation']] \
 #⟪END⟫
 # ### b775, Component 4 (the Edit tool, 2026-12-01, the standing-a2 probe of 23:14:26Z failing G-WORKFLOW-FILES; scratch evalarms774.py,
 # ### read only, 23:33:43Z: rebuild_wf_ok's `kd == want` the one operand False): the standing arm (tools/standing/fold/arms.py :6-:28)
@@ -1620,7 +1630,7 @@ def rebuild_wf_ok(S):
     """(R363)(7), as b753 left the branches: the workflow at each rebuild branch's tip -- the five kernels other than SIDE-frobenius
     carrying build-module.yml on main; SIDE-frobenius none on main, its tip's workflow SIDE-explicit-formula's at the act's entering main
     with b721's two lines (the push trigger to the branch, the target fixed) and nothing else, the hold kept; SIDE-kernel's tip carrying
-    the build-module.yml of SIDE-kernel's main as this act entered it (data/b775_kernel_bases.json; (8) changed main's at 4705c562)
+    the build-module.yml of SIDE-kernel's main as b774 entered it (data/b774_kernel_bases.json, f8534ef2; b774 changed main's at 4705c562)
     changed in the four places of b723's kdraft4_clear row (data/b723_axiom_rows.json) and nothing else; no identifier of the author and
     no secret at either tip."""
     import difflib
@@ -1629,7 +1639,7 @@ def rebuild_wf_ok(S):
     src = read_blob(EF, K.EF_BASE_B765 + ':.github/workflows/build-module.yml') or ''   # ### b766: b721's base by its name, the worklist's EF_BASE_B765 (the note above; defect (q))
     tip = fr.get('wf_tip') or ''
     d = [x for x in difflib.unified_diff(src.split(NL), tip.split(NL), lineterm='', n=0) if x[:1] in '+-' and x[:3] not in ('+++', '---')]
-    kb_ = json.load(open(os.path.join(ROOT, K.KERNEL_BASES), encoding='utf-8')).get('SIDE-kernel') or ''   # ### b775: SIDE-kernel's main as the act entered it
+    kb_ = json.load(open(os.path.join(ROOT, 'data', 'b774_kernel_bases.json'), encoding='utf-8')).get('SIDE-kernel') or ''   # ### b775, Component 4 (the Edit tool, 2026-12-03, the standing-a2 probe of 23:52:01Z raising FileNotFoundError here; scratch evalarms775.py over its cached state): SIDE-kernel's main as b774 entered it, f8534ef2, the main whose workflow b723's kdraft4_clear diff was taken against; this act writes no kernel and no data/b775_kernel_bases.json (K.KERNEL_BASES, the carry's shift, defect (x)'s class), and main's workflow at 4705c562 carries b774's second print step
     km = read_blob('D:/SIDE-kernel', kb_ + ':.github/workflows/build-module.yml') if kb_ else ''
     km = km or ''
     kt = kn.get('wf_tip') or ''
@@ -1649,7 +1659,13 @@ def rebuild_wf_ok(S):
     # ### tools/acts/b774.py :1344-:1348): b774 CLOSED at relay 99fb5b2c with its root 74f285c2 in data/act_roots.txt ((R385)(1)); its
     # ### trail head as OPEN_TRAILS :19863 carries it (scratch ppgrep774.py, 20:10:03Z, one hit), the dash typographic as the landed file
     # ### holds it; the template's continuation asks b774's root line once
-    ('G-PRIOR-CLOSED-PUSHED', 'b774`s trail record on OPEN_TRAILS (:19863) and its root in the chain', lambda S: '### b774 — lane two, act two hundred, The record’s upkeep, under (R384)' in S['ot']
+    # ### b775, Component 4 (the Edit tool, 2026-12-03, the standing-a2 probe of 23:52:01Z failing the arm; scratch evalarms775.py, read
+    # ### only, over its cached state: the needle absent from S['ot'], b774's root rows in the chain 1): the four lines above carry b774's
+    # ### reading of b773 (99fb5b2c and 74f285c2 are b773's closing and root; :19863 is b773's trail head) with the act's number moved by
+    # ### the carry (defect (x)'s class). b774 CLOSED at relay 7dde8b1e with its closing step row 32599351 and its root 9335a1cb chained
+    # ### from 74f285c2 ((R385)(1)); its trail head stands at OPEN_TRAILS :20091, "act two hundred and one, The Lean act of the middle
+    # ### cut, under (R384)" (the same cached state's ot, read through the whole mask), the dash typographic as the landed file holds it
+    ('G-PRIOR-CLOSED-PUSHED', 'b774`s trail record on OPEN_TRAILS (:20091) and its root in the chain', lambda S: '### b774 — lane two, act two hundred and one, The Lean act of the middle cut, under (R384)' in S['ot']
 #⟪END⟫
 # ### (carried; b760 moves no main): a main at a sitting tip, its tags unmoved, is not a move against b758's face
 # ### b774, Component 5 (the Edit tool, defect (t)): the command bank's json kept every command whole (record.tpl :612, its mark read by
@@ -2241,14 +2257,22 @@ _K8_B773_TAIL = [
     # ### main and tag from the carried EF_MAIN and WEIL_TAG_B768): each of the act's three kernels read from the face just written, its
     # ### main and each tag peeling to it ((L)(j), (6)), its entering main from data/b774_kernel_bases.json; b773's print below, kept as a
     # ### string, not run
+    # ### b775, Component 4 (the Edit tool, 2026-12-03, before the route's first run at this act): (R385)(11), N4 -- no kernel takes a
+    # ### commit and no tag moves. Each of the three kernels b774 wrote read from the face just written beside b774's face
+    # ### (data/b774_kernels_face.json, stamped 2026-12-01T20:01:09Z: SIDE-kernel at 4705c56 with v1.9, SIDE-lv-conservation at 803b29d
+    # ### with v0.15.0), its main and its tags printed unmoved where both equal that face's and MOVED otherwise, where b774's reading of
+    # ### its entering mains from data/b774_kernel_bases.json stood under this act's name (data/b775_kernel_bases.json, which no route of
+    # ### this act writes: the carry's shift, defect (x)'s class); the branch kept read in the face's own list; b774's print otherwise
     kf_ = (jl('%s_kernels_face.json' % ACT) or {}).get('kernels') or {}
-    kb_ = jl('%s_kernel_bases.json' % ACT) or {}
+    kb_ = (jl('b774_kernels_face.json') or {}).get('kernels') or {}
     cut_ = lambda k_: ', '.join(t_ for t_, c_ in sorted(kf_[k_][1].items()) if c_ == kf_[k_][0]) or 'no tag at it'   # noqa: E731
-    print('  kernels read: %d (%s; no tag moved and no kernel branch removed; %s at %s kept; derivative-engine and phase-1.5 kept at '
-          'SIDE-kernel`s remote; SIDE-dirichlet-mod-24 at main %s, untouched)' % (
-              len(ks), '; '.join('%s at main %s, entering at %s, %s at it' % (k_, kf_[k_][0], kb_[k_][:7], cut_(k_))
+    mv_ = lambda k_: 'unmoved' if k_ in kb_ and kf_[k_][0] == kb_[k_][0] and kf_[k_][1] == kb_[k_][1] else 'MOVED AGAINST b774`s FACE'   # noqa: E731
+    print('  kernels read: %d (%s; no kernel takes a commit, no tag moved and no kernel branch removed at this act ((R385)(11)); %s %s; '
+          'SIDE-dirichlet-mod-24 at main %s, %s)' % (
+              len(ks), '; '.join('%s at main %s, %s, %s at it' % (k_, kf_[k_][0], mv_(k_), cut_(k_))
                                  for k_ in ('SIDE-explicit-formula', 'SIDE-kernel', 'SIDE-lv-conservation')),
-              K.WEIL_BRANCH[0], K.WEIL_BRANCH[1][:8], kf_['SIDE-dirichlet-mod-24'][0]))
+              K.WEIL_BRANCH[0], 'kept' if K.WEIL_BRANCH[0] in (kf_['SIDE-explicit-formula'][2] or []) else 'NOT IN THE FACE`s BRANCHES',
+              kf_['SIDE-dirichlet-mod-24'][0], mv_('SIDE-dirichlet-mod-24')))
     _B773_KERNELS_PRINT = r"""   # ### b774's print, kept as a string, not run (b775, Component 4)
     print('  kernels read: %d (SIDE-explicit-formula at main %s with %s peeling to %s, unmoved, no tag cut by this act ((R385)(11)); %s at %s '
           'holding b770`s thirteen statements, cited by commit; no branch cut and no kernel branch removed; the earlier branches kept: %s; '
