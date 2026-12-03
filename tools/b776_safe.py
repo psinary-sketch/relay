@@ -21,6 +21,11 @@ the clone beside the relay, written by its name alone; no identifier of the auth
                                                           other, the repository read private; data/b776_safe.txt appended
 A KEY enters only where the author's word for it stands in data/b776_author_words_preseal.txt (WORDS); each route records itself in
 data/b776_safe.json. Nothing deposits; the repository stays private ((12)).
+
+A Place to Stand, by amendment 2 to (R386) and the author's words on questions 5 and 6: its edition is read from the gate's second run,
+data/b776_gate_APTS_2.txt (tools/b776_gate.py sfx); and the refusal of an edition carrying an identifier is lifted for its line :64 and the
+account's kind alone (PLACED), the author's own placing of the address for this private repository. Any other kind, that kind at any other
+line, or any other kind at :64 beside it, still refuses; each map is screened with no lift.
 """
 import hashlib
 import io
@@ -53,7 +58,15 @@ BANK, TXT = 'data/b776_safe.json', 'data/b776_safe.txt'
 WORDS_BANK = 'data/b776_author_words_preseal.txt'
 WORDS = {'CRIT': ('data/b776_put_3.json', '"Criterion" = "1. Enter. The criterion paper\'s v3.1 enters Leveled Foundations Safe as one file under its edition\'s name'),
          # ### the author's word on question 4 (data/b776_author_words_preseal.txt :30-:36, appended 17:24:40Z), set by the Edit tool before the route's run
-         'CTRL': ('data/b776_put_4.json', '"Control" = "Enter (option 1), with three things banked beside the word.')}
+         'CTRL': ('data/b776_put_4.json', '"Control" = "Enter (option 1), with three things banked beside the word.'),
+         # ### the author's word on question 6 (data/b776_author_words_preseal.txt :54-:56, appended 18:55:27Z), set by the Edit tool before the route's run
+         'APTS': ('data/b776_put_6.json', '"Book again" = "Enter, :64 as your placing"')}
+# ### the author's word on question 5, its 6. (data/b776_author_words_preseal.txt :52): "On :64: when the book is put again, the address stands
+# ### as my own placing, as option 1 words it, for this private repository"; and on question 6, "Enter, :64 as your placing". Option 1's words
+# ### (data/b776_put_5.json): "The tool's refusal is lifted for that line and that kind alone, by a change committed before the stage with a
+# ### planted control that still refuses any other identifier." The line and the kind, by the keys tool's identifier vector (tools/b776_keys.py
+# ### ids(), its fifth, the account name), read by scratch stagepred776.py at the first composition (data/b776_events.txt (40)).
+PLACED = {'APTS': (64, ['id4'])}
 BUILDERS = (('tools/b775_safe_leanmap.py', 'build_lean_map.py'), ('tools/b775_safe_papermap.py', 'build_paper_map.py'))
 MAPS = ('MAP_OF_LEAN.md', 'MAP_BETWEEN_PAPERS.md')
 KERNELS = os.path.dirname(RELAY)   # ### the kernels' clones stand beside the relay, each by its name (tools/b775_gate.py ROOT)
@@ -154,8 +167,28 @@ def word_ok(key, text=None):
     return os.path.isfile(os.path.join(RELAY, pb)) and text.count(needle) == 1
 
 
+def ids_screen(key, text, placed=None):
+    """the identifier kinds the text carries that the author has not placed, by name ([] where it may enter): with no placing for KEY,
+    every kind the gate's scan reads; with one, every kind outside its line, and at its line any set of kinds but the placed one."""
+    pl = PLACED.get(key) if placed is None else placed
+    if not pl:
+        return list(GT.ids_hit(text))
+    n, kinds = pl
+    L = text.split(NL)
+    if len(L) < n:
+        return ['NO LINE :%d' % n]
+    rest = GT.ids_hit(NL.join(L[:n - 1] + [''] + L[n:]))
+    at = sorted(set(GT.ids_hit(L[n - 1])))
+    return ['%s outside :%d' % (k, n) for k in rest] + ([] if at == sorted(kinds) else ['at :%d the kinds %s, not %s' % (n, at, sorted(kinds))])
+
+
+def gate_bank(key):
+    """the gate's bank the edition is read from: the second run's for the book once amendment 2's bank stands (tools/b776_gate.py sfx)"""
+    return 'data/b776_gate_%s%s.txt' % (key, GT.sfx(key)) if key in GT.ORDER else 'data/b776_gate_%s.txt' % key
+
+
 def gate_edition(key):
-    p = os.path.join(RELAY, 'data', 'b776_gate_%s.txt' % key)
+    p = os.path.join(RELAY, *gate_bank(key).split('/'))
     if not os.path.isfile(p):
         die('THE GATE BANK OF %s NOT WRITTEN' % key)
     L = io.open(p, encoding='utf-8').read().split(NL)
@@ -234,8 +267,12 @@ def stage(key):
     name = path.split('/')[-1]
     if not name.endswith('.md') or name in MAPS or name in ('GATE.md', 'README.md') or os.path.exists(os.path.join(CLONE, name)):
         die('%s STANDS IN THE CLONE ALREADY, OR IS NO PAPER`S NAME' % name)
-    if GT.ids_hit(blob.decode('utf-8')):
-        die('THE EDITION CARRIES AN IDENTIFIER (%d kind(s)), NOT WRITTEN' % len(GT.ids_hit(blob.decode('utf-8'))))
+    scr = ids_screen(key, blob.decode('utf-8'))
+    if scr:
+        die('THE EDITION CARRIES AN IDENTIFIER THE AUTHOR HAS NOT PLACED (%d: %s), NOT WRITTEN' % (len(scr), '; '.join(scr)))
+    if key in PLACED:
+        print('  the identifier the author placed (questions 5 and 6): %s :%d, the kind %s alone, no other kind in the edition'
+              % (name, PLACED[key][0], ', '.join(PLACED[key][1])))
     with open(os.path.join(CLONE, name), 'xb') as f:
         f.write(blob)
     runs = []
@@ -255,7 +292,8 @@ def stage(key):
         die('A BUILDER DID NOT WRITE ITS MAP -- %s AND ANY MAP WRITTEN STAND IN THE CLONE, UNSTAGED' % name)
     names = sorted([name] + list(MAPS))
     files = dict((nm, open(os.path.join(CLONE, nm), 'rb').read()) for nm in names)
-    hit = dict((nm, len(GT.ids_hit(b.decode('utf-8')))) for nm, b in files.items() if GT.ids_hit(b.decode('utf-8')))
+    hit = dict((nm, len(ids_screen(key, b.decode('utf-8')) if nm == name else GT.ids_hit(b.decode('utf-8')))) for nm, b in files.items())
+    hit = dict((nm, v) for nm, v in hit.items() if v)
     if hit:
         die('A FILE CARRIES AN IDENTIFIER (%s) -- THE FILES STAND IN THE CLONE, UNSTAGED' % hit)
     head, dirty, h, om, crlf = state()
@@ -267,6 +305,7 @@ def stage(key):
     before = tree('HEAD')
     equal = sorted(ix) == sorted(set(before) | set(names)) and all(ix.get(nm) == gitblob(b) for nm, b in files.items())
     R['entries'][key] = dict(stage=dict(at=utc(), rc=rc, edition=path, name=name, from_head=h, staged_equal=equal, builders=runs,
+                                        placed=(dict(line=PLACED[key][0], kinds=PLACED[key][1]) if key in PLACED else None), gate_bank=gate_bank(key),
                                         items=[dict(name=nm, bytes=len(b), sha256=sha(b), blob=gitblob(b)) for nm, b in sorted(files.items())]))
     put(R)
     for nm, b in sorted(files.items()):
@@ -334,8 +373,10 @@ def readback(key):
                          tree=names, blobs=dict(blobs), extra=extra, papers_inside=inside, as_wanted=ok)
     put(R)
     L = ['', '## %s, %s, ENTERED BY (R386)(6)(c), by tools/b776_safe.py (%s)' % (key, GT.TITLES[key], utc()),
-         '### THE EDITION: %s, entered as %s ; the gate`s bank data/b776_gate_%s.txt and the author`s word (%s)' % (
-             s['edition'], s['name'], key, WORDS[key][0]),
+         '### THE EDITION: %s, entered as %s ; the gate`s bank %s and the author`s word (%s)%s' % (
+             s['edition'], s['name'], s.get('gate_bank') or gate_bank(key), WORDS[key][0],
+             (' ; the identifier the author placed: :%d, the kind %s alone' % (s['placed']['line'], ', '.join(s['placed']['kinds'])))
+             if s.get('placed') else ''),
          '### THE FILES: ' + ' ; '.join('%s, %d bytes, sha256 %s' % (it['name'], it['bytes'], it['sha256'][:16]) for it in s['items']),
          '### THE BUILDERS, the clone`s committed copies: ' + ' ; '.join('%s exit %d, %s' % (x['builder'], x['rc'], x['verdict'].strip('#* '))
                                                                       for x in s['builders']),
@@ -384,9 +425,9 @@ def selftest(*a):
     case('(3) the clone stands beside the relay under the repository`s name, no folder typed in this file; the branch push-* (Rule 4.10)',
          lambda: os.path.dirname(CLONE) == os.path.dirname(RELAY) and os.path.basename(CLONE) == NAME and BRANCH.startswith('push-'))
     case('(4) the author`s word for CRIT read once in the words bank, its question banked', lambda: word_ok('CRIT'))
-    case('(5) PLANTED: no word for APTS until it stands in WORDS; CTRL`s read once; a words bank without the needle refused, for either',
-         lambda: not word_ok('APTS') and word_ok('CTRL') and not word_ok('CRIT', text='"Criterion" = "2. Withhold."')
-         and not word_ok('CTRL', text='"Control" = "Withhold"'))
+    case('(5) PLANTED: CTRL`s and APTS`s words read once each; a words bank without the needle refused, for each of the three; no word for a key '
+         'not in WORDS', lambda: word_ok('CTRL') and word_ok('APTS') and not word_ok('CRIT', text='"Criterion" = "2. Withhold."')
+         and not word_ok('CTRL', text='"Control" = "Withhold"') and not word_ok('APTS', text='"Book again" = "Withhold"') and not word_ok('NONE'))
     path, n, s16 = gate_edition('CRIT')
     ed = edition('CRIT')[1]
     case('(6) CRIT`s edition read from its gate bank`s line 2, at the papers` HEAD, equal to its working file, its size and digest the gate`s',
@@ -399,6 +440,29 @@ def selftest(*a):
     case('(11) the blob id computed here equal to git`s own for a committed file', lambda: gitblob(
         open(os.path.join(CLONE, 'GATE.md'), 'rb').read()) == git(CLONE, 'rev-parse', 'HEAD:GATE.md')[1].strip())
     case('(12) PLANTED: a gate bank with no edition line refused', lambda: refused(lambda: gate_edition('NONE'), 'NOT WRITTEN'))
+    # ### A Place to Stand, by amendment 2 and the author's words on questions 5 and 6
+    ab = edition('APTS')[1]
+    at = ab.decode('utf-8')
+    AL = at.split(NL)
+    I = GT.KT.ids()
+    acct = I[int(PLACED['APTS'][1][0][2:])]
+    other = [x for i, x in enumerate(I) if x and 'id%d' % i not in PLACED['APTS'][1]][0]
+
+    def plant(n, s):
+        M = list(AL)
+        M[n - 1] = M[n - 1] + ' ' + s
+        return NL.join(M)
+    case('(13) APTS`s edition read from the gate`s second run (data/b776_gate_APTS_2.txt) at the papers` HEAD: 274613 bytes, sha256 7f6773f395fdf2c4, '
+         'amendment 2`s ; CRIT`s and CTRL`s banks their first', lambda: gate_bank('APTS') == 'data/b776_gate_APTS_2.txt' and len(ab) == 274613
+         and sha(ab).startswith('7f6773f395fdf2c4') and gate_bank('CRIT') == 'data/b776_gate_CRIT.txt' and gate_bank('CTRL') == 'data/b776_gate_CTRL.txt')
+    case('(14) the placing: the book carries the account`s kind at :64 alone, which the unlifted scan refuses and the screen with the placing passes',
+         lambda: sorted(set(GT.ids_hit(at))) == PLACED['APTS'][1] and sorted(set(GT.ids_hit(AL[63]))) == PLACED['APTS'][1]
+         and ids_screen('APTS', at) == [] and ids_screen('APTS', at, placed=False) != [])
+    case('(15) PLANTED: the account`s kind at another line, another kind at :64 beside it, another kind at another line, and :64 emptied, each '
+         'refused ; the placing the book`s alone, CRIT and CTRL screened with no lift',
+         lambda: ids_screen('APTS', plant(100, acct)) != [] and ids_screen('APTS', plant(64, other)) != [] and ids_screen('APTS', plant(100, other)) != []
+         and ids_screen('APTS', NL.join(AL[:63] + [''] + AL[64:])) != [] and sorted(PLACED) == ['APTS']
+         and ids_screen('CRIT', 'x %s y' % acct) != [] and ids_screen('CTRL', 'x %s y' % acct) != [])
     n_ok = sum(1 for _c, ok in cases if ok)
     print('### ### **THE ENTRY TOOL`S CONTROLS: %d OF %d AS WANTED.**' % (n_ok, len(cases)))
     return 0 if n_ok == len(cases) else 1
