@@ -54,7 +54,7 @@ TITLES = {'CRIT': 'Weil Positivity Is Equivalent to the Riemann Hypothesis', 'CT
           'APTS': 'A Place to Stand'}                                # ### (R386)'s head, ferry :5
 PART4, FP_LINES, FP3_ORDER_LINE = 'data/b776_sources_frame.txt', (73, 74, 75), 76
 FP_RX = re.compile(r'^\s*(FP-\d), (.+?): "(.*)"\s*$')
-FP3_READ = 'data/b776_fp3_read.txt'
+FP3_READ, FP3_JSON = 'data/b776_fp3_read.txt', 'data/b776_fp3_read.json'
 AMEND1 = 'data/b776_amend1.json'   # ### amendment 1 to (R386) (iii): the control paper's v1.1 composed again, its size and digest
 ORDER_NAME, ORDER_LINE = 'W-ORD-STANDING-IN-ONE-PLACE', 19781
 COND_RX = re.compile(r'its condition: (.*)$')
@@ -166,6 +166,18 @@ def clone_state():
     return gd, st.decode().strip(), h.decode().strip(), om.decode().strip()
 
 
+def fp3_frame(fj, para, path, blob):
+    """FP-3 after its chapter read: the read must be of this paragraph as part 4 writes it and of this edition by its digest, its controls all
+    holding and its quotes all at their lines; the line (d) head names each pointer struck."""
+    c = fj.get('controls') or {}
+    if not (fj.get('fp3') == para and fj.get('edition') == path and fj.get('sha256') == sha(blob) and c.get('of') and c.get('as_wanted') == c.get('of')
+            and fj.get('fp3_after') and all(q['ok'] for p in fj.get('pointers', []) for pl in p['places'] for q in pl['quotes'])):
+        die('THE FP-3 READ (%s) IS NOT OF THIS PARAGRAPH AND THIS EDITION, OR ITS CONTROLS OR QUOTES DID NOT ALL HOLD' % FP3_JSON)
+    struck = ' ; '.join('Chapter %s from pointer %d' % (s['place'], s['pointer']) for s in fj.get('struck', [])) or 'none'
+    return ('## (d) THE FRAME: FP-3 after its chapter read (part 4 :%d ; relay %s), struck: %s ; banked here with the entry and printed in no paper'
+            % (FP3_ORDER_LINE, FP3_READ, struck)), fj['fp3_after']
+
+
 def check(key, bank):
     if key not in ORDER:
         die('THE KEY %s IS NOT ONE OF %s' % (key, ', '.join(ORDER)))
@@ -193,11 +205,13 @@ def check(key, bank):
     n, ftitle, para = fps[FP[key]]
     if ftitle != TITLES[key]:
         die('PART 4 :%d NAMES %r, NOT %r' % (n, ftitle, TITLES[key]))
+    frame_head = '## (d) THE FRAME: %s, part 4 :%d (relay %s), banked here with the entry and printed in no paper' % (FP[key], n, PART4)
     if key == 'APTS':
-        if not os.path.exists(rel(FP3_READ)):
+        # ### part 4 :76: FP-3 after its chapter read, banked by tools/b776_fp3.py (committed before its run), each pointer struck printed
+        if not (os.path.exists(rel(FP3_READ)) and os.path.exists(rel(FP3_JSON))):
             die('FP-3`S CHAPTER READ OWED (part 4 :%d): %s NOT BANKED' % (FP3_ORDER_LINE, FP3_READ))
-        die('FP-3`S STRIKING NOT YET IN THIS TOOL: THE TOOL IS EDITED AND COMMITTED WITH THE READ BEFORE A PLACE TO STAND IS PUT')
-    frame = ['## (d) THE FRAME: %s, part 4 :%d (relay %s), banked here with the entry and printed in no paper' % (FP[key], n, PART4), '  ' + para]
+        frame_head, para = fp3_frame(json.load(io.open(rel(FP3_JSON), encoding='utf-8')), para, path, blob)
+    frame = [frame_head, '  ' + para]
     # ### (e)
     gd, st, h, om = clone_state()
     if st or h != om:
@@ -316,6 +330,17 @@ def controls():
     k1, k2 = line_c_both(crit, G.pp_bibliography())
     case('(c) the criterion paper`s edition, entered under b775`s matcher: its kinds equal under both, no entry moved',
          lambda: k1['kinds'] == k2['kinds'] and len(k1['entries']) == len(k2['entries']) > 0 and 'entries whose kind moves 0' in lineage(k1, k2))
+    fpj = dict(fp3=fps['FP-3'][2], edition='x.md', sha256=sha(b'planted'), controls=dict(as_wanted=12, of=12), fp3_after='after',
+               struck=[dict(pointer=2, place='3')], pointers=[dict(places=[dict(quotes=[dict(ok=True)])])])
+    case('(d) FP-3 after its read: a read of this paragraph and this edition gives the struck paragraph, its head naming each pointer struck',
+         lambda: fp3_frame(fpj, fps['FP-3'][2], 'x.md', b'planted') == (
+             '## (d) THE FRAME: FP-3 after its chapter read (part 4 :76 ; relay data/b776_fp3_read.txt), struck: Chapter 3 from pointer 2 ; '
+             'banked here with the entry and printed in no paper', 'after'))
+    case('(d) PLANTED: a read of another paragraph, of another edition`s digest, with a control not holding, or with a quote not at its line, refused',
+         lambda: _refused(lambda: fp3_frame(dict(fpj, fp3='other'), fps['FP-3'][2], 'x.md', b'planted'))
+         and _refused(lambda: fp3_frame(fpj, fps['FP-3'][2], 'x.md', b'another'))
+         and _refused(lambda: fp3_frame(dict(fpj, controls=dict(as_wanted=11, of=12)), fps['FP-3'][2], 'x.md', b'planted'))
+         and _refused(lambda: fp3_frame(dict(fpj, pointers=[dict(places=[dict(quotes=[dict(ok=False)])])]), fps['FP-3'][2], 'x.md', b'planted')))
     ok = 0
     for i, (w, v) in enumerate(cases, 1):
         ok += v
