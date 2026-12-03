@@ -1,0 +1,547 @@
+{
+ "at": "2026-12-03T13:19:51Z",
+ "ceiling_h": 14.0,
+ "begin_by_h": 9.0,
+ "opening_row": "2026-12-03T12:40:07Z",
+ "spent_h": 0.66,
+ "lo_sum_h": 8.11,
+ "hi_sum_h": 22.44,
+ "begin_lo": {
+  "step zero": 0.66,
+  "(1)": 0.91,
+  "(5)": 1.21,
+  "[O]": 1.81,
+  "(6)(a)": 2.01,
+  "keys": 2.06,
+  "E1": 2.56,
+  "E2": 2.86,
+  "E3": 2.96,
+  "E4": 3.11,
+  "E5": 3.21,
+  "E6": 3.31,
+  "E7": 3.41,
+  "E8": 3.51,
+  "lines": 3.61,
+  "(4)(g)": 4.61,
+  "gate tools": 5.01,
+  "G1": 5.51,
+  "G2": 5.71,
+  "G3": 5.91,
+  "close": 6.11
+ },
+ "begin_hi": {
+  "step zero": 0.66,
+  "(1)": 1.41,
+  "(5)": 2.41,
+  "[O]": 4.41,
+  "(6)(a)": 5.01,
+  "keys": 5.21,
+  "E1": 6.71,
+  "E2": 7.71,
+  "E3": 8.11,
+  "E4": 8.61,
+  "E5": 8.91,
+  "E6": 9.21,
+  "E7": 9.51,
+  "E8": 9.81,
+  "lines": 10.11,
+  "(4)(g)": 13.11,
+  "gate tools": 14.61,
+  "G1": 16.11,
+  "G2": 16.71,
+  "G3": 17.31,
+  "close": 17.91
+ },
+ "end_lo_h": 8.11,
+ "end_hi_h": 22.44,
+ "late_lo": [],
+ "late_hi": [
+  "E6",
+  "E7",
+  "E8"
+ ],
+ "dropped": [],
+ "dispatches": [
+  0,
+  0
+ ],
+ "rows": [
+  {
+   "key": "step zero",
+   "component": "0",
+   "what": "the rest of step zero: the source files found by tools/b776_sources.py, the misses, the intake, the step-zero, events and defects banks and the step-zero commit",
+   "lines": "four banks by hand",
+   "lo_h": 0.25,
+   "hi_h": 0.75,
+   "kind": "flat",
+   "summed": true,
+   "like": {
+    "act": "b775",
+    "rows": [
+     6,
+     7
+    ],
+    "commits": [
+     "9b911ecf",
+     "38082c81"
+    ],
+    "hours": 0.35,
+    "span": "b775 rows 6 to 7, 11:13:49 to 11:34:32"
+   }
+  },
+  {
+   "key": "(1)",
+   "component": "1",
+   "what": "b775 at its weight and the corrigendum (a) to (y), one line each in this act`s corrigendum bank",
+   "lines": "25 lines",
+   "lo_h": 0.3,
+   "hi_h": 1.0,
+   "kind": "flat",
+   "summed": true,
+   "like": {
+    "act": "b775",
+    "rows": [
+     8,
+     9
+    ],
+    "commits": [
+     "5d5882c6",
+     "2d2a7f63"
+    ],
+    "hours": 0.24,
+    "span": "b775 rows 8 to 9, 11:35:51 to 11:49:59"
+   }
+  },
+  {
+   "key": "(5)",
+   "component": "1",
+   "what": "THE SOURCES: the bank data/b776_sources.txt, a BIBLIOGRAPHY row for each row FOUND, Watkins 2004 read at its introduction ((5)(b)), S21`s figure read at data/b755_cand_j.txt :14 ((5)(c)), the rows [B] and [B2] ((5)(d))",
+   "lines": "50 rows ; about 46 BIBLIOGRAPHY rows",
+   "lo_h": 0.6,
+   "hi_h": 2.0,
+   "kind": "flat",
+   "summed": true,
+   "like": {
+    "act": "b775",
+    "rows": [
+     89,
+     94
+    ],
+    "commits": [
+     "69d515f5",
+     "6dc38991"
+    ],
+    "hours": 0.46,
+    "span": "b775 rows 89 to 94, 17:21:29 to 17:49:19"
+   }
+  },
+  {
+   "key": "[O]",
+   "component": "1",
+   "what": "THE THREE ORDERS of part 4`s block [O]: tools/standing/orders.py read for the line it takes a status from, a dry read on the three lines, then the lines",
+   "lines": "3 lines",
+   "lo_h": 0.2,
+   "hi_h": 0.6,
+   "kind": "flat",
+   "summed": true,
+   "like": {
+    "act": "b775",
+    "rows": [
+     51,
+     53
+    ],
+    "commits": [
+     "c21bf203",
+     "12ad3320"
+    ],
+    "hours": 0.13,
+    "span": "b775 rows 51 to 53, 15:34:45 to 15:42:25"
+   }
+  },
+  {
+   "key": "(6)(a)",
+   "component": "1",
+   "what": "THE FRAME banked as data/b776_frame.txt, its five lines byte for byte",
+   "lines": "5 lines",
+   "lo_h": 0.05,
+   "hi_h": 0.2,
+   "kind": "flat",
+   "summed": true,
+   "like": {
+    "act": "-",
+    "rows": [],
+    "commits": [],
+    "hours": null,
+    "span": "no banked rate; the seat`s estimate, printed so"
+   }
+  },
+  {
+   "key": "keys",
+   "component": "2",
+   "what": "THE KEYS TOOL tools/b776_keys.py: part 2`s keys applied in its order by its seven kinds, each anchor found once or the key returned, the composition against the expected size and sha256, the edition written beside its source and read back; its controls; committed before its run",
+   "lines": "200-400 python",
+   "lo_h": 0.5,
+   "hi_h": 1.5,
+   "kind": "flat",
+   "summed": true,
+   "like": {
+    "act": "b775",
+    "rows": [
+     12,
+     15
+    ],
+    "commits": [
+     "d61dd5d1",
+     "67e0a196"
+    ],
+    "hours": 0.26,
+    "span": "b775 rows 12 to 15, 11:55:40 to 12:11:32"
+   }
+  },
+  {
+   "key": "E1",
+   "component": "2",
+   "what": "A Place to Stand, v6.0 to v6.1: the source confirmed by its digest, 110 keys, the composition`s digest, the new file written and read back, the papers` commit",
+   "lines": "keys 110",
+   "lo_h": 0.3,
+   "hi_h": 1.0,
+   "kind": "edition",
+   "summed": true,
+   "like": {
+    "act": "b775",
+    "rows": [
+     62,
+     72
+    ],
+    "commits": [
+     "6c95535b",
+     "6a6fdb57"
+    ],
+    "hours": 0.17,
+    "span": "b775 rows 62 to 72, 16:08:41 to 16:19:08"
+   }
+  },
+  {
+   "key": "E2",
+   "component": "2",
+   "what": "Weil Positivity Is Equivalent to the Riemann Hypothesis, v3.0 to v3.1: the source confirmed by its digest, 7 keys, the composition`s digest, the new file written and read back, the papers` commit",
+   "lines": "keys 7",
+   "lo_h": 0.1,
+   "hi_h": 0.4,
+   "kind": "edition",
+   "summed": true,
+   "like": {
+    "act": "b775",
+    "rows": [
+     62,
+     72
+    ],
+    "commits": [
+     "6c95535b",
+     "6a6fdb57"
+    ],
+    "hours": 0.17,
+    "span": "b775 rows 62 to 72, 16:08:41 to 16:19:08"
+   }
+  },
+  {
+   "key": "E3",
+   "component": "2",
+   "what": "The Epstein Control Object at Discriminant -23, v1.0 to v1.1: the source confirmed by its digest, 24 keys, the composition`s digest, the new file written and read back, the papers` commit",
+   "lines": "keys 24",
+   "lo_h": 0.15,
+   "hi_h": 0.5,
+   "kind": "edition",
+   "summed": true,
+   "like": {
+    "act": "b775",
+    "rows": [
+     62,
+     72
+    ],
+    "commits": [
+     "6c95535b",
+     "6a6fdb57"
+    ],
+    "hours": 0.17,
+    "span": "b775 rows 62 to 72, 16:08:41 to 16:19:08"
+   }
+  },
+  {
+   "key": "E4",
+   "component": "2",
+   "what": "The Residue of the Riemann Hypothesis, v2.0 to v2.1: the source confirmed by its digest, 4 keys, the composition`s digest, the new file written and read back, the papers` commit",
+   "lines": "keys 4",
+   "lo_h": 0.1,
+   "hi_h": 0.3,
+   "kind": "edition",
+   "summed": true,
+   "like": {
+    "act": "b775",
+    "rows": [
+     62,
+     72
+    ],
+    "commits": [
+     "6c95535b",
+     "6a6fdb57"
+    ],
+    "hours": 0.17,
+    "span": "b775 rows 62 to 72, 16:08:41 to 16:19:08"
+   }
+  },
+  {
+   "key": "E5",
+   "component": "2",
+   "what": "Paths to the Critical Line, v1.0 to v1.1: the source confirmed by its digest, 3 keys, the composition`s digest, the new file written and read back, the papers` commit",
+   "lines": "keys 3",
+   "lo_h": 0.1,
+   "hi_h": 0.3,
+   "kind": "edition",
+   "summed": true,
+   "like": {
+    "act": "b775",
+    "rows": [
+     62,
+     72
+    ],
+    "commits": [
+     "6c95535b",
+     "6a6fdb57"
+    ],
+    "hours": 0.17,
+    "span": "b775 rows 62 to 72, 16:08:41 to 16:19:08"
+   }
+  },
+  {
+   "key": "E6",
+   "component": "2",
+   "what": "The Unconditional Surround of xi, v1.0 to v1.1: the source confirmed by its digest, 5 keys, the composition`s digest, the new file written and read back, the papers` commit",
+   "lines": "keys 5",
+   "lo_h": 0.1,
+   "hi_h": 0.3,
+   "kind": "edition",
+   "summed": true,
+   "like": {
+    "act": "b775",
+    "rows": [
+     62,
+     72
+    ],
+    "commits": [
+     "6c95535b",
+     "6a6fdb57"
+    ],
+    "hours": 0.17,
+    "span": "b775 rows 62 to 72, 16:08:41 to 16:19:08"
+   }
+  },
+  {
+   "key": "E7",
+   "component": "2",
+   "what": "Index Arity at the Critical Line, v1.0 to v1.1: the source confirmed by its digest, 6 keys, the composition`s digest, the new file written and read back, the papers` commit",
+   "lines": "keys 6",
+   "lo_h": 0.1,
+   "hi_h": 0.3,
+   "kind": "edition",
+   "summed": true,
+   "like": {
+    "act": "b775",
+    "rows": [
+     62,
+     72
+    ],
+    "commits": [
+     "6c95535b",
+     "6a6fdb57"
+    ],
+    "hours": 0.17,
+    "span": "b775 rows 62 to 72, 16:08:41 to 16:19:08"
+   }
+  },
+  {
+   "key": "E8",
+   "component": "2",
+   "what": "Invariance Barriers in Analytic Number Theory, v2.0 to v2.1: the source confirmed by its digest, 4 keys, the composition`s digest, the new file written and read back, the papers` commit",
+   "lines": "keys 4",
+   "lo_h": 0.1,
+   "hi_h": 0.3,
+   "kind": "edition",
+   "summed": true,
+   "like": {
+    "act": "b775",
+    "rows": [
+     62,
+     72
+    ],
+    "commits": [
+     "6c95535b",
+     "6a6fdb57"
+    ],
+    "hours": 0.17,
+    "span": "b775 rows 62 to 72, 16:08:41 to 16:19:08"
+   }
+  },
+  {
+   "key": "lines",
+   "component": "2",
+   "what": "THE LEDGER LINES: each edition`s REGISTRY block ((4)(e)), its orders and fact items at its next edition served or carried ((4)(f)), the ERRATA entries [E1] and [E2] with their searches ((4)(h)), the items with no key ((7)), each line after its ledger`s last line not blank",
+   "lines": "about 50 ledger lines",
+   "lo_h": 1.0,
+   "hi_h": 3.0,
+   "kind": "flat",
+   "summed": true,
+   "like": {
+    "act": "b775",
+    "rows": [
+     47,
+     55
+    ],
+    "commits": [
+     "c86b7a0a",
+     "ac39cf6a"
+    ],
+    "hours": 0.98,
+    "span": "b775 rows 47 to 55, 14:48:16 to 15:47:13"
+   }
+  },
+  {
+   "key": "(4)(g)",
+   "component": "2",
+   "what": "THE CONTROL PAPER`S EDITION IN THE ENTRY: the dated line at FINDINGS`s end and check 29 reading REGISTRY`s row, its planted control committed before the command that uses it",
+   "lines": "1 line ; 1 check",
+   "lo_h": 0.4,
+   "hi_h": 1.5,
+   "kind": "flat",
+   "summed": true,
+   "like": {
+    "act": "b775",
+    "rows": [
+     16,
+     19
+    ],
+    "commits": [
+     "00822c07",
+     "71caa732"
+    ],
+    "hours": 0.14,
+    "span": "b775 rows 16 to 19, 12:18:19 to 12:26:42"
+   }
+  },
+  {
+   "key": "gate tools",
+   "component": "3",
+   "what": "THE GATE of (S)(3) (a) to (e) and THE SWEEP of (S)(5) for this act, each with its controls, committed before its run",
+   "lines": "200-400 python",
+   "lo_h": 0.5,
+   "hi_h": 1.5,
+   "kind": "flat",
+   "summed": true,
+   "like": {
+    "act": "b775",
+    "rows": [
+     35,
+     43
+    ],
+    "commits": [
+     "3105dc2b",
+     "bf4a7213"
+    ],
+    "hours": 0.4,
+    "span": "b775 rows 35 to 43, 13:59:20 to 14:23:12"
+   }
+  },
+  {
+   "key": "G1",
+   "component": "3",
+   "what": "Weil Positivity Is Equivalent to the Riemann Hypothesis to the gate: lines (a) to (e) printed; on the author`s word the paper enters, the two generated files rebuilt whole, committed, pushed by the gated push and read back",
+   "lines": "one gate ; one entry",
+   "lo_h": 0.2,
+   "hi_h": 0.6,
+   "kind": "gate",
+   "summed": true,
+   "like": {
+    "act": "b775",
+    "rows": [
+     60,
+     61
+    ],
+    "commits": [
+     "4f156bf6",
+     "8a7d53b7"
+    ],
+    "hours": 0.05,
+    "span": "b775 rows 60 to 61, 15:58:14 to 16:01:21"
+   }
+  },
+  {
+   "key": "G2",
+   "component": "3",
+   "what": "The Epstein Control Object at Discriminant -23 to the gate: lines (a) to (e) printed; on the author`s word the paper enters, the two generated files rebuilt whole, committed, pushed by the gated push and read back",
+   "lines": "one gate ; one entry",
+   "lo_h": 0.2,
+   "hi_h": 0.6,
+   "kind": "gate",
+   "summed": true,
+   "like": {
+    "act": "b775",
+    "rows": [
+     60,
+     61
+    ],
+    "commits": [
+     "4f156bf6",
+     "8a7d53b7"
+    ],
+    "hours": 0.05,
+    "span": "b775 rows 60 to 61, 15:58:14 to 16:01:21"
+   }
+  },
+  {
+   "key": "G3",
+   "component": "3",
+   "what": "A Place to Stand to the gate: lines (a) to (e) printed; on the author`s word the paper enters, the two generated files rebuilt whole, committed, pushed by the gated push and read back",
+   "lines": "one gate ; one entry",
+   "lo_h": 0.2,
+   "hi_h": 0.6,
+   "kind": "gate",
+   "summed": true,
+   "like": {
+    "act": "b775",
+    "rows": [
+     60,
+     61
+    ],
+    "commits": [
+     "4f156bf6",
+     "8a7d53b7"
+    ],
+    "hours": 0.05,
+    "span": "b775 rows 60 to 61, 15:58:14 to 16:01:21"
+   }
+  },
+  {
+   "key": "close",
+   "component": "4",
+   "what": "THE RECORD CLOSE of (2): each commit read back at its remote; each edition`s digest beside part 2`s and each ledger`s old bytes a prefix of its new; the address scan, the ferry scan and the identifier scan; data/b776_closing.txt with (9)`s count, the hours by step with the waits apart, and the root`s answer",
+   "lines": "one page ; the scans",
+   "lo_h": 2.0,
+   "hi_h": 4.53,
+   "kind": "flat",
+   "summed": true,
+   "like": {
+    "act": "b775",
+    "rows": [
+     167,
+     175
+    ],
+    "commits": [
+     "ab02118e",
+     "63ff985f"
+    ],
+    "hours": 5.53,
+    "span": "b775 rows 167 to 175, 05:40:22 to 11:12:27"
+   }
+  }
+ ]
+}

@@ -1,0 +1,478 @@
+{
+ "act": "b776",
+ "block_keys": [
+  "act",
+  "kind",
+  "close",
+  "ceiling_hours",
+  "last_slice_begun_by_hour",
+  "paper_served",
+  "clauses",
+  "expectations",
+  "defaults",
+  "texts",
+  "root_question"
+ ],
+ "rows": [
+  {
+   "arm": "BLOCK",
+   "item": "act",
+   "state": "OK",
+   "detail": "block 'b776' ; asked 'b776' ; the ACT line 'b776'"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "ceiling_hours",
+   "state": "OK",
+   "detail": "block '14' ; (3)`s THE CEILING '14'"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "last_slice_begun_by_hour",
+   "state": "OK",
+   "detail": "block '9' ; (3)`s begun by hour '9'"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "paper_served",
+   "state": "MISMATCH",
+   "detail": "block 'A Place to Stand' ; THE PAPER THIS ACT SERVES None"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (1) corrigendum",
+   "state": "OK",
+   "detail": "(1) b775 AT ITS WEIGHT, AND THE CORRIGENDUM. By its closing (data/b775"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (2) place and close",
+   "state": "OK",
+   "detail": "(2) THE ACT'S PLACE AND ITS CLOSE. By the author's answer at b775's ro"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (3) price",
+   "state": "OK",
+   "detail": "(3) STEP ZERO, THE PRICE AND THE CEILING. The step-zero reads and the "
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (4) the keys and the eight editions",
+   "state": "OK",
+   "detail": "(4) THE KEYS AND THE EIGHT EDITIONS, by part 2, in its order: A Place "
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (5) the sources",
+   "state": "OK",
+   "detail": "(5) THE SOURCES, by part 4's block [SRC]. (a) Each row FOUND enters th"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (6) the frame and three papers to the gate",
+   "state": "OK",
+   "detail": "(6) THE FRAME BANKED, AND THREE PAPERS TO THE GATE IN ORDER, by the au"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (7) items with no key",
+   "state": "OK",
+   "detail": "(7) THE ITEMS WITH NO KEY, one disposition each, with words from part "
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (8) left to the acts after",
+   "state": "OK",
+   "detail": "(8) WHAT THIS ACT LEAVES TO THE ACTS AFTER, each named by one line of "
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (9) count",
+   "state": "OK",
+   "detail": "(9) THE COUNT, printed by the closing, one disposition for each, none "
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (10) block",
+   "state": "OK",
+   "detail": "(10) THE BLOCK, for the intake; its keys are the seat's to rename."
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (11) root",
+   "state": "OK",
+   "detail": "(11) THIS ACT'S ROOT. One question at the root: the ruling of the read"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (12) holds",
+   "state": "MISMATCH",
+   "detail": "clause (12) is not the line handoff.py`s HOLD reads"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "expectations",
+   "state": "OK",
+   "detail": "block N1 N2 N3 N4 N5 ; the ferry N1 N2 N3 N4 N5"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "default root_not_ready",
+   "state": "READ",
+   "detail": "root_not_ready=recommended"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "default papers_captures",
+   "state": "READ",
+   "detail": "papers_captures=stage_after_masked_read"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "default price_over_ceiling",
+   "state": "READ",
+   "detail": "price_over_ceiling=drop_from_the_end"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "texts",
+   "state": "MISMATCH",
+   "detail": "a part 'PART4 -> data/b776_sources_frame.txt' is no \"<K> -> <file>\""
+  },
+  {
+   "arm": "BLOCK",
+   "item": "root_question",
+   "state": "OK",
+   "detail": "the root clause (11) ; parts 4 ; not in it NONE"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "close",
+   "state": "READ",
+   "detail": "a key no tool of this intake matches: 'RECORD'"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "kind",
+   "state": "READ",
+   "detail": "PAPERS AND NO LEAN"
+  },
+  {
+   "arm": "HOLDS",
+   "item": "the holds clause",
+   "state": "MISMATCH",
+   "detail": "ABSENT: no line opening \"(n) THE DRAFT stands at\" (handoff.py`s HOLD, :65) ; the second shape 0"
+  },
+  {
+   "arm": "PLACE",
+   "item": "the place clause",
+   "state": "MISMATCH",
+   "detail": "ABSENT: no line carrying THE ACT`S PLACE (handoff.py`s PLACE, :61) and 0 places bank rows"
+  },
+  {
+   "arm": "TITLE",
+   "item": "the title",
+   "state": "VACUOUS",
+   "detail": "no composed title (data/b776_findings.json not written before the record): the act`s 10 needles read against nothing"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b775_closing.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "day1/A_Place_to_Stand_v6_0.md",
+   "state": "OK",
+   "detail": "PLACE-papers ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "day1/ONE_PAGE_PROOF_v3_0.md",
+   "state": "OK",
+   "detail": "PLACE-papers ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "phase1.5/spectral/THE_EPSTEIN_CONTROL_OBJECT_v1_0.md",
+   "state": "OK",
+   "detail": "PLACE-papers ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "phase1.5/proofs/THE_RESIDUE_OF_RH_v2_0.md",
+   "state": "OK",
+   "detail": "PLACE-papers ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE_v1_0.md",
+   "state": "OK",
+   "detail": "PLACE-papers ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "phase1.5/proofs/THE_UNCONDITIONAL_SURROUND_v1_0.md",
+   "state": "OK",
+   "detail": "PLACE-papers ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "phase1.5/proofs/INDEX_ARITY_AT_THE_CRITICAL_LINE_v1_0.md",
+   "state": "OK",
+   "detail": "PLACE-papers ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "phase1.5/method/INVARIANCE_BARRIERS_v2_0.md",
+   "state": "OK",
+   "detail": "PLACE-papers ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "CLAUDE.md",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b776_ferry.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b776_keys.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b776_texts.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b776_sources_frame.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b775_steps.json",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "BIBLIOGRAPHY.md",
+   "state": "OK",
+   "detail": "PLACE-papers ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b774_closing.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b775_misses.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b775_author_answers.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b776_closing.txt",
+   "state": "OK",
+   "detail": "relay ; THE ACT`S OWN, TO BE WRITTEN"
+  },
+  {
+   "arm": "PATHS",
+   "item": "tools/b776_keys.py",
+   "state": "OK",
+   "detail": "relay ; THE ACT`S OWN, TO BE WRITTEN"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b775_lines.json",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "FINDINGS.md",
+   "state": "OK",
+   "detail": "PLACE-papers ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b776_sources.txt",
+   "state": "OK",
+   "detail": "relay ; THE ACT`S OWN, TO BE WRITTEN"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b755_literature.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b755_cand_j.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b776_frame.txt",
+   "state": "OK",
+   "detail": "relay ; THE ACT`S OWN, TO BE WRITTEN"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b775_reach.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/standing_clauses_v9.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "tools/ferry_scan.py",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "tools/registration_gate.py",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b775_defects.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b775_events.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b775_gate_P1.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b775_gate_P2.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b775_gate_P3.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b775_litbank.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "OPEN_TRAILS.md",
+   "state": "OK",
+   "detail": "PLACE-papers ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "REGISTRY.md",
+   "state": "OK",
+   "detail": "PLACE-papers ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "ERRATA.md",
+   "state": "OK",
+   "detail": "PLACE-papers ; OK"
+  },
+  {
+   "arm": "LINES",
+   "item": "data/b774_closing.txt :279-:283",
+   "state": "OK",
+   "detail": "the file`s lines 2335"
+  },
+  {
+   "arm": "LINES",
+   "item": "data/b775_author_answers.txt :9",
+   "state": "OK",
+   "detail": "the file`s lines 11"
+  },
+  {
+   "arm": "LINES",
+   "item": "data/b755_cand_j.txt :14",
+   "state": "OK",
+   "detail": "the file`s lines 34"
+  }
+ ],
+ "mismatches": [
+  {
+   "arm": "BLOCK",
+   "item": "paper_served",
+   "state": "MISMATCH",
+   "detail": "block 'A Place to Stand' ; THE PAPER THIS ACT SERVES None"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (12) holds",
+   "state": "MISMATCH",
+   "detail": "clause (12) is not the line handoff.py`s HOLD reads"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "texts",
+   "state": "MISMATCH",
+   "detail": "a part 'PART4 -> data/b776_sources_frame.txt' is no \"<K> -> <file>\""
+  },
+  {
+   "arm": "HOLDS",
+   "item": "the holds clause",
+   "state": "MISMATCH",
+   "detail": "ABSENT: no line opening \"(n) THE DRAFT stands at\" (handoff.py`s HOLD, :65) ; the second shape 0"
+  },
+  {
+   "arm": "PLACE",
+   "item": "the place clause",
+   "state": "MISMATCH",
+   "detail": "ABSENT: no line carrying THE ACT`S PLACE (handoff.py`s PLACE, :61) and 0 places bank rows"
+  }
+ ],
+ "vacuous": [
+  {
+   "arm": "TITLE",
+   "item": "the title",
+   "state": "VACUOUS",
+   "detail": "no composed title (data/b776_findings.json not written before the record): the act`s 10 needles read against nothing"
+  }
+ ]
+}

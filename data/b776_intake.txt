@@ -1,0 +1,97 @@
+b776 -- THE INTAKE OF THE RULING`S BLOCK, (R382)(4) [S2], ONE DRY RUN OVER data/b776_ferry.txt (tools/standing/intake.py, 2026-12-03T13:20:16Z)
+
+### each mismatch between the ruling and what the tools match: the block`s keys, the holds clause (handoff.py`s HOLD), the place
+### clause (handoff.py`s PLACE), the title against the act`s TITLE_NEEDLES, each cited path and line; nothing written but this bank.
+
+
+## BLOCK
+  OK        act : block 'b776' ; asked 'b776' ; the ACT line 'b776'
+  OK        ceiling_hours : block '14' ; (3)`s THE CEILING '14'
+  OK        last_slice_begun_by_hour : block '9' ; (3)`s begun by hour '9'
+  MISMATCH  paper_served : block 'A Place to Stand' ; THE PAPER THIS ACT SERVES None
+  OK        clause (1) corrigendum : (1) b775 AT ITS WEIGHT, AND THE CORRIGENDUM. By its closing (data/b775
+  OK        clause (2) place and close : (2) THE ACT'S PLACE AND ITS CLOSE. By the author's answer at b775's ro
+  OK        clause (3) price : (3) STEP ZERO, THE PRICE AND THE CEILING. The step-zero reads and the 
+  OK        clause (4) the keys and the eight editions : (4) THE KEYS AND THE EIGHT EDITIONS, by part 2, in its order: A Place 
+  OK        clause (5) the sources : (5) THE SOURCES, by part 4's block [SRC]. (a) Each row FOUND enters th
+  OK        clause (6) the frame and three papers to the gate : (6) THE FRAME BANKED, AND THREE PAPERS TO THE GATE IN ORDER, by the au
+  OK        clause (7) items with no key : (7) THE ITEMS WITH NO KEY, one disposition each, with words from part 
+  OK        clause (8) left to the acts after : (8) WHAT THIS ACT LEAVES TO THE ACTS AFTER, each named by one line of 
+  OK        clause (9) count : (9) THE COUNT, printed by the closing, one disposition for each, none 
+  OK        clause (10) block : (10) THE BLOCK, for the intake; its keys are the seat's to rename.
+  OK        clause (11) root : (11) THIS ACT'S ROOT. One question at the root: the ruling of the read
+  MISMATCH  clause (12) holds : clause (12) is not the line handoff.py`s HOLD reads
+  OK        expectations : block N1 N2 N3 N4 N5 ; the ferry N1 N2 N3 N4 N5
+  READ      default root_not_ready : root_not_ready=recommended
+  READ      default papers_captures : papers_captures=stage_after_masked_read
+  READ      default price_over_ceiling : price_over_ceiling=drop_from_the_end
+  MISMATCH  texts : a part 'PART4 -> data/b776_sources_frame.txt' is no "<K> -> <file>"
+  OK        root_question : the root clause (11) ; parts 4 ; not in it NONE
+  READ      close : a key no tool of this intake matches: 'RECORD'
+  READ      kind : PAPERS AND NO LEAN
+
+## HOLDS
+  MISMATCH  the holds clause : ABSENT: no line opening "(n) THE DRAFT stands at" (handoff.py`s HOLD, :65) ; the second shape 0
+
+## PLACE
+  MISMATCH  the place clause : ABSENT: no line carrying THE ACT`S PLACE (handoff.py`s PLACE, :61) and 0 places bank rows
+
+## TITLE
+  VACUOUS   the title : no composed title (data/b776_findings.json not written before the record): the act`s 10 needles read against nothing
+
+## PATHS
+  OK        data/b775_closing.txt : relay ; OK
+  OK        day1/A_Place_to_Stand_v6_0.md : PLACE-papers ; OK
+  OK        day1/ONE_PAGE_PROOF_v3_0.md : PLACE-papers ; OK
+  OK        phase1.5/spectral/THE_EPSTEIN_CONTROL_OBJECT_v1_0.md : PLACE-papers ; OK
+  OK        phase1.5/proofs/THE_RESIDUE_OF_RH_v2_0.md : PLACE-papers ; OK
+  OK        phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE_v1_0.md : PLACE-papers ; OK
+  OK        phase1.5/proofs/THE_UNCONDITIONAL_SURROUND_v1_0.md : PLACE-papers ; OK
+  OK        phase1.5/proofs/INDEX_ARITY_AT_THE_CRITICAL_LINE_v1_0.md : PLACE-papers ; OK
+  OK        phase1.5/method/INVARIANCE_BARRIERS_v2_0.md : PLACE-papers ; OK
+  OK        CLAUDE.md : relay ; OK
+  OK        data/b776_ferry.txt : relay ; OK
+  OK        data/b776_keys.txt : relay ; OK
+  OK        data/b776_texts.txt : relay ; OK
+  OK        data/b776_sources_frame.txt : relay ; OK
+  OK        data/b775_steps.json : relay ; OK
+  OK        BIBLIOGRAPHY.md : PLACE-papers ; OK
+  OK        data/b774_closing.txt : relay ; OK
+  OK        data/b775_misses.txt : relay ; OK
+  OK        data/b775_author_answers.txt : relay ; OK
+  OK        data/b776_closing.txt : relay ; THE ACT`S OWN, TO BE WRITTEN
+  OK        tools/b776_keys.py : relay ; THE ACT`S OWN, TO BE WRITTEN
+  OK        data/b775_lines.json : relay ; OK
+  OK        FINDINGS.md : PLACE-papers ; OK
+  OK        data/b776_sources.txt : relay ; THE ACT`S OWN, TO BE WRITTEN
+  OK        data/b755_literature.txt : relay ; OK
+  OK        data/b755_cand_j.txt : relay ; OK
+  OK        data/b776_frame.txt : relay ; THE ACT`S OWN, TO BE WRITTEN
+  OK        data/b775_reach.txt : relay ; OK
+  OK        data/standing_clauses_v9.txt : relay ; OK
+  OK        tools/ferry_scan.py : relay ; OK
+  OK        tools/registration_gate.py : relay ; OK
+  OK        data/b775_defects.txt : relay ; OK
+  OK        data/b775_events.txt : relay ; OK
+  OK        data/b775_gate_P1.txt : relay ; OK
+  OK        data/b775_gate_P2.txt : relay ; OK
+  OK        data/b775_gate_P3.txt : relay ; OK
+  OK        data/b775_litbank.txt : relay ; OK
+  OK        OPEN_TRAILS.md : PLACE-papers ; OK
+  OK        REGISTRY.md : PLACE-papers ; OK
+  OK        ERRATA.md : PLACE-papers ; OK
+
+## LINES
+  OK        data/b774_closing.txt :279-:283 : the file`s lines 2335
+  OK        data/b775_author_answers.txt :9 : the file`s lines 11
+  OK        data/b755_cand_j.txt :14 : the file`s lines 34
+
+## THE MISMATCHES, NAMED
+  (1) BLOCK / paper_served: block 'A Place to Stand' ; THE PAPER THIS ACT SERVES None
+  (2) BLOCK / clause (12) holds: clause (12) is not the line handoff.py`s HOLD reads
+  (3) BLOCK / texts: a part 'PART4 -> data/b776_sources_frame.txt' is no "<K> -> <file>"
+  (4) HOLDS / the holds clause: ABSENT: no line opening "(n) THE DRAFT stands at" (handoff.py`s HOLD, :65) ; the second shape 0
+  (5) PLACE / the place clause: ABSENT: no line carrying THE ACT`S PLACE (handoff.py`s PLACE, :61) and 0 places bank rows
+  VACUOUS: TITLE / the title
+
+### ### **THE INTAKE OF b776`S RULING: MISMATCHES 5 ; THE BLOCK 11 KEYS, 16 OK, 5 READ, 3 MISMATCHED ; THE HOLDS 1 MISMATCHED ; THE PLACE 1 MISMATCHED ; THE TITLE VACUOUS ; THE PATHS 40 OK ; THE LINES 3 OK.**
