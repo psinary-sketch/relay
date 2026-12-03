@@ -66,9 +66,9 @@ CARRIED = (
     ('the Lean act`s second cut', 'rows 8 and 10 to 14 as (R384)(9) lists them; the pointer in SIDE-kernel, (L)(o) and (p); the proposed row on the barrier at zeta and the Epstein zeta function; a print at their tags of the cited names b775`s reach bank found not printed there (data/b775_reach.txt, 121 names, 5 with no print record), among them B321.h2_sign and classK; the tag for SIDE-fano-darkness`s commit 0f6ce5b; W-ORD-FINITE-RANGE-PREMISE; the docstring line [D] ((R386)(8), ferry :25)'),
     ('the act that computes and banks', 'the three quantities and the search (R384)(9) names; the certified enclosure for the short stretch of heights; the priced re-run of W-ORD-B518-FLOAT; [F6], a figure to compute and no figure to enter ((R386)(8), ferry :25)'),
     ('the ruling of the reads', 'the reads as (R384)(9) lists them, and the references b775`s literature bank printed NOT READ that no key of part 2 settles ((R386)(8), ferry :25)'),
-    ('the next act that edits tools', 'the masking tool`s role; the concordance by result generated at each close; the word reader taking every record the host writes a word into (b775 defect (h)); widening G-DELETE-FREE; b775`s defects (h) and (k`); the three rows of the terminal table (T)(3) names ((R386)(8), ferry :25); the intake`s and handoff`s needles of data/b776_misses.txt (1); the reach reader of data/b776_defects.txt (g) and line (c)`s matcher of data/b776_misses.txt (17); the fold`s carry route to write a carried tool`s diff through the host mask (data/b776_defects.txt (i))'),
-    ('the deposit act', 'the pre-push suite, check 29`s run by the suite (data/b776_misses.txt (5), (8)) and G-ACTROOT-BANKED with it; the four runs the author`s word of 2026-12-01 moved there (the pass in the previous act`s mode, the post-push suite, the mirror and the Project set); A Place to Stand v6.1 :64 looked at again before any deposit (the author`s word on question 5, its 6., data/b776_author_words_preseal.txt :52)'),
-    ('the author`s hand', 'the identifier lines at their markers, as b775`s closing lists them ((R386)(8), ferry :25); A Place to Stand v6.1 :64 stands as the author`s own placing for the private repository (data/b776_author_words_preseal.txt :52, :56); the host folder in the carry banks b774 to b776 wrote, committed and pushed (data/b776_defects.txt (i)), which no act rewrites and no push forces'),
+    ('the next act that edits tools', 'the masking tool`s role; the concordance by result generated at each close; the word reader taking every record the host writes a word into (b775 defect (h)); widening G-DELETE-FREE; b775`s defects (h) and (k`); the three rows of the terminal table (T)(3) names ((R386)(8), ferry :25); the intake`s and handoff`s needles of data/b776_misses.txt (1); the reach reader of data/b776_defects.txt (g) and line (c)`s matcher of data/b776_misses.txt (17); the fold`s carry route to write a carried tool`s diff through the host mask (data/b776_defects.txt (i)); the root tool to write its json through the host mask`s shared writer, as b770 set the other writers (data/b776_defects.txt (j))'),
+    ('the deposit act', 'the pre-push suite, check 29`s run by the suite (data/b776_misses.txt (5), (8)) and G-ACTROOT-BANKED with it, this act`s root json untracked (data/b776_defects.txt (j)); the four runs the author`s word of 2026-12-01 moved there (the pass in the previous act`s mode, the post-push suite, the mirror and the Project set); A Place to Stand v6.1 :64 looked at again before any deposit (the author`s word on question 5, its 6., data/b776_author_words_preseal.txt :52)'),
+    ('the author`s hand', 'the identifier lines at their markers, as b775`s closing lists them ((R386)(8), ferry :25); A Place to Stand v6.1 :64 stands as the author`s own placing for the private repository (data/b776_author_words_preseal.txt :52, :56); the host folder in the carry banks b774 to b776 wrote, committed and pushed (data/b776_defects.txt (i)), which no act rewrites and no push forces; the papers` repository`s path as a key of the map lsr in the root jsons of b768, b769 and b771 to b775, tracked and pushed, and in this act`s, untracked, its commit the author`s word (data/b776_defects.txt (j))'),
     ('each paper at its next edition', 'W-ORD-STANDING-IN-ONE-PLACE for the seven papers outside One Page (data/b776_ledgers.txt, C13; data/b776_misses.txt (11)); the five fact items of the author`s words on questions 4 and 5 (OPEN_TRAILS :20407-:20415); the Lean map builder`s note on A Place to Stand`s row :1900 (data/b776_events.txt (49))'),
 )
 CONTROL_WAITS = 6   # ### questions 1 to 6, each wait banked in the events bank ((9), (17), (29), (35), (43), (48))
@@ -466,7 +466,12 @@ def closing(mode):
           '  each read by hand (data/b776_events.txt (57)): the stem hit at data/b776_watkins_read.txt :25 a title in a bibliography (Watkins`s reference [41], Stark 1969), no fault; the host form at data/b776_carry_worklist.txt :210 defect (i), carried',
           '  the same scans over the %d banks written or changed since that bank: ferry hits %d ; identifier kinds %d banks ; host forms %d ; profile name %d%s' % (
               len(arows), len(ahits), sum(1 for r in arows if r['kinds']), sum(r['host'] for r in arows), sum(r['profile'] for r in arows),
-              (' -- ' + '; '.join('%s :%d col %d %s' % h for h in ahits)) if ahits else ''), '']
+              (' -- ' + '; '.join('%s :%d col %d %s' % h for h in ahits)) if ahits else '')]
+    hb_ = [r for r in arows if r['host']]
+    L += ['  the host forms among them, by bank: %s' % ('; '.join('%s %d' % (r['bank'], r['host']) for r in hb_) if hb_ else 'NONE')]
+    if any(r['bank'] == 'data/%s_act_root.json' % ACT for r in hb_):
+        L += ['  read by hand (data/b776_events.txt (63)): the form in data/%s_act_root.json is the key of its map lsr naming the papers` repository by its path, as tools/act_root.py writes it; defect (j), the json withheld from every commit' % ACT]
+    L += ['']
     # ### the count of (9)
     c = dict(keys=len(C['keys']), items=sum(1 for i, _d in C['items'] if i not in ('[K1]', '[K2]')), src=len(C['src']), orders=3, errata=len(C['errata']),
              corrigendum=len(C['corr']), papers=len(C['papers']))
@@ -542,6 +547,10 @@ def closing(mode):
         last = [l for l in rd('act_roots.txt').split(NL) if l.strip()][-1].split()
         L += ['  the act root %s, chained from %s (%s) over %d items ; data/act_roots.txt`s last line names %s %s ; at %s' % (
             root['root'], root['previous'][:8], root.get('previous_act'), len(root['items']), last[0], last[1][:8], root.get('at'))]
+        jt_ = git(RELAY, 'ls-files', '--error-unmatch', 'data/%s_act_root.json' % ACT)[0] == 0
+        rc_ = gout(RELAY, 'log', '-n', '1', '--format=%h', '--', 'data/%s_act_root.txt' % ACT)[:8]
+        L += ['  the root committed in data/act_roots.txt and data/%s_act_root.txt at relay %s ; its json data/%s_act_root.json %s' % (
+            ACT, rc_ or 'NONE', ACT, 'TRACKED' if jt_ else 'UNTRACKED, withheld by (R386)(12), the papers` repository`s path a key of its map lsr (data/b776_defects.txt (j))')]
     else:
         L += ['  ### NO ACT ROOT BANKED (data/b776_act_root.json absent)']
     if rootq and rootw:
