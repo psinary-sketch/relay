@@ -116,7 +116,10 @@ C4_REST = (
     'empty, two event heads in a form the standing counter does not read, and a defect row citing a line of the refusals bank, each read '
     'at its reader and set; relay eee7ab00 -- those (events (175); defects (i`) to (k`)); relay d5c84000 -- this face again, the bar call '
     'clean; the gate`s second run CLEAR, its banks NOT SATISFIABLE on one phrase of this paragraph, a numeral before its noun, set after '
-    'it (events (176); defect (l`)).')
+    'it (events (176); defect (l`)); relay 9ba92094 to 6ac9718c -- the summary of 04:56:50Z, the face`s number words and an event head '
+    'read off the summaries reader (events (177), (178); defects (m`), (n`)), and this face again with no count prediction; the gate`s '
+    'third run CLEAR and its banks JOINTLY SATISFIABLE, the screens clean; relay 410944a9 -- the gate commit; relay c31480eb -- CHAIN to '
+    'it, the guard`s dry and the probe-path refusal, the root`s dry READY True after it (events (179)).')
 # ### b775 (the Write tool, 2026-12-03T03:3xZ, before the face's first run; data/b775_events.txt (166)): the arms failing at the pre-run on
 # ### real state, declared by name before the lock, each with its reason, set by hand from b775's probes and `tools/standing/prelock.py
 # ### print b775` (02:00Z, scratch prelock775a.txt: NEWLY FAILING 13; data/b775_events.txt (157)), every part the cadence runs at this act's
