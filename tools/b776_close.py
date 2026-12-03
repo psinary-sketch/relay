@@ -222,22 +222,26 @@ def remote_main(repo):
 
 
 def read_backs():
+    # ### every commit of the act in each repository: git rev-list from the act's start (the relay's 4c2afd3d, the papers' cb89d930, the gated
+    # ### repository's seed, the first entry's parent) to HEAD -- the step rows' commits and the rows commits alike; each step row's commit checked among them
     steps = jl('%s_steps.json' % ACT)['rows']
     safe = jl('%s_safe.json' % ACT)['entries']
-    repos = (('relay', RELAY), ('PLACE-papers', PP), ('Leveled-Foundations-Safe', GATED))
-    commits = dict(relay=[r['commit'] for r in steps if r['repo'] == 'relay'], **{'PLACE-papers': [r['commit'] for r in steps if r['repo'] == 'pp']})
-    commits['Leveled-Foundations-Safe'] = [safe[k]['commit']['sha'] for k, _t in ORDER6]
+    repos = (('relay', RELAY, K.PRE_RELAY, 'relay'), ('PLACE-papers', PP, K.PRE_PP, 'pp'),
+             ('Leveled-Foundations-Safe', GATED, safe[ORDER6[0][0]]['commit']['parent'], None))
     out = []
-    for name, repo in repos:
+    for name, repo, base, key in repos:
+        commits = gout(repo, 'rev-list', '--reverse', '%s..HEAD' % base).split()
+        rowc = [r['commit'] for r in steps if r['repo'] == key] if key else [safe[k]['commit']['sha'] for k, _t in ORDER6]
         rm, how = remote_main(repo)
         rows = []
-        for c in commits[name]:
+        for c in commits:
             if rm is None:
                 rows.append((c, 'UNREAD'))
                 continue
             rc = subprocess.run(['git', '-C', repo, 'merge-base', '--is-ancestor', c, rm], capture_output=True).returncode
             rows.append((c, 'AT THE REMOTE MAIN' if c == rm else ('AN ANCESTOR OF THE REMOTE MAIN' if rc == 0 else 'NOT AT THE REMOTE')))
-        out.append(dict(repo=name, remote=rm, how=how, head=gout(repo, 'rev-parse', 'HEAD'), rows=rows))
+        out.append(dict(repo=name, remote=rm, how=how, head=gout(repo, 'rev-parse', 'HEAD'), rows=rows, base=base,
+                        step_rows=len(rowc), step_rows_in=all(any(c.startswith(x[:8]) or x.startswith(c[:8]) for c in commits) for x in rowc)))
     return out
 
 
@@ -357,7 +361,7 @@ def count9():
         if all(r.get('file') is None and r.get('bank') is None for r in rs):
             d_ = 'NO FILE: entered by its BIBLIOGRAPHY row, no new row (data/b776_misses.txt (3))'
         else:
-            d_ = '; '.join(('bank row %s' % r['bank']) if r.get('bank') else ('FOUND, %s bytes, sha256 %s, BIBLIOGRAPHY :%s under %s%s' % (
+            d_ = '; '.join(('bank row %s' % (', '.join(r['bank']) if isinstance(r['bank'], list) else r['bank'])) if r.get('bank') else ('FOUND, %s bytes, sha256 %s, BIBLIOGRAPHY :%s under %s%s' % (
                 r['size'], (r.get('sha256') or '')[:16], r['bib_line'], r['key'], ', a key held above' if str(r.get('held')) == 'True' else '')) for r in rs)
         srcl.append((row, d_))
     srcl.append((a1s['row'], 'FOUND by amendment 1, %s bytes, sha256 %s, BIBLIOGRAPHY :%s under %s, a key held above at :%s' % (
@@ -427,8 +431,9 @@ def closing(mode):
     L += ['## (2) THE COMMITS, READ BACK AT EACH REMOTE (one ls-remote per repository, each commit an ancestor of or equal to the remote`s main)']
     for r in rb:
         nat = [c for c, v in r['rows'] if v not in ('AT THE REMOTE MAIN', 'AN ANCESTOR OF THE REMOTE MAIN')]
-        L.append('  %s: the remote main %s (%s), HEAD %s ; commits %d ; read back at the remote %d ; not at the remote %s' % (
-            r['repo'], (r['remote'] or 'NONE')[:8], r['how'], r['head'][:8], len(r['rows']), len(r['rows']) - len(nat), ', '.join(c[:8] for c in nat) or 'NONE'))
+        L.append('  %s: the remote main %s (%s), HEAD %s ; commits from %s %d (the step rows` %d among them: %s) ; read back at the remote %d ; not at the remote %s' % (
+            r['repo'], (r['remote'] or 'NONE')[:8], r['how'], r['head'][:8], r['base'][:8], len(r['rows']), r['step_rows'], 'ALL' if r['step_rows_in'] else 'NOT ALL',
+            len(r['rows']) - len(nat), ', '.join(c[:8] for c in nat) or 'NONE'))
         L += ['      %s %s' % (c[:8], v) for c, v in r['rows']]
     L += ['  the commits after this page (the closing commit and its step row) are pushed after it and read back in the closing message', '']
     # ### editions
