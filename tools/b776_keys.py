@@ -7,7 +7,8 @@ anchor a run of characters that may span lines; every other kind's anchor the op
 inside one line; found once, applied; found not at all or more than once, returned with its id and count, and that paper takes no edition.
 The kinds as :3 words them: REPLACE-PART the anchor replaced by NEW; REPLACE-LINE the line replaced by NEW (NEW's lines); APPEND-TO-LINE a
 space and NEW at the line's end; REMOVE-LINE the line removed, with the blank line after it where the line stands between two blank lines;
-INSERT-AFTER NEW as a new line after the line, after a blank line where the anchor line is followed by a blank line; INSERT-BEFORE NEW as a
+INSERT-AFTER NEW as a new line after the line, after a blank line where the anchor line is a paragraph line (not a table row, list item or
+heading) followed by a blank line (reading 2, the lineage at READING); INSERT-BEFORE NEW as a
 new line before the line; PARAGRAPH-AFTER a blank line and NEW after the line. The seat's reading of INSERT-BEFORE (the blank-line clause
 read as INSERT-AFTER's) is printed with every key of that kind and its context.
 
@@ -110,6 +111,19 @@ def blank(L, j):
     return 0 <= j < len(L) and L[j].strip() == ''
 
 
+# ### THE READING'S LINEAGE (feedback: print every matcher version's yield). Reading 1 (relay 347a2309, dry 15:54Z): INSERT-AFTER went after
+# ### a blank line wherever the anchor line was followed by one: compositions at part 2's digest 6 of 8, A Place to Stand and the control
+# ### paper one byte over, each at an INSERT-AFTER on a table row ending its table (BOOK-F10.7, S21.1). Reading 2: part 2 :3's "a paragraph
+# ### line followed by a blank line" read as its words say, a table row not a paragraph line; a list item and a heading taken with the table
+# ### row, a reading no key of part 2 tests (no INSERT-AFTER anchors a list item or a heading followed by a blank line).
+READING = 2
+NOT_PARAGRAPH = ('|', '- ', '* ', '+ ', '#')
+
+
+def paragraph(L, j):
+    return 0 <= j < len(L) and L[j].strip() != '' and not L[j].lstrip().startswith(NOT_PARAGRAPH)
+
+
 def apply_key(text, k):
     """(the text after the key or None, the count, the line found (1-based) or None, how found, the context flags)"""
     a = k['anchor']
@@ -145,11 +159,12 @@ def apply_key(text, k):
         else:
             del L[i]
     elif kd == 'INSERT-AFTER':
-        if blank(L, i + 1):
+        if blank(L, i + 1) and paragraph(L, i):
             L[i + 1:i + 1] = [''] + NEWL
-            ctx += '; after a blank line'
+            ctx += '; a paragraph line: after a blank line'
         else:
             L[i + 1:i + 1] = NEWL
+            ctx += '; %s: straight after' % ('a table row, list item or heading' if blank(L, i + 1) else 'a line run on')
     elif kd == 'INSERT-BEFORE':
         L[i:i] = NEWL
         ctx += '; directly before (the seat`s reading)'
@@ -188,6 +203,8 @@ def synthetic():
              'para a\n\nnew\n\npara b\n\npara c\n'),
             ('INSERT-AFTER a table row goes straight after it', T2, k('INSERT-AFTER', '| 1 |', '| 1b | z |'),
              '| 1 | x |\n| 1b | z |\n| 2 | y |\n\nafter\n'),
+            ('INSERT-AFTER the last row of a table, a blank line after it, goes straight after it', T2,
+             k('INSERT-AFTER', '| 2 |', '| 3 | z |'), '| 1 | x |\n| 2 | y |\n| 3 | z |\n\nafter\n'),
             ('INSERT-BEFORE goes straight before', T2, k('INSERT-BEFORE', '| 2 |', '| 1b | z |'), '| 1 | x |\n| 1b | z |\n| 2 | y |\n\nafter\n'),
             ('PARAGRAPH-AFTER adds a blank line and NEW', T1, k('PARAGRAPH-AFTER', 'para c', 'new'), 'para a\n\npara b\n\npara c\n\nnew\n'),
             ('APPEND-TO-LINE adds a space and NEW', T1, k('APPEND-TO-LINE', 'para a', 'more'), 'para a more\n\npara b\n\npara c\n'),
@@ -197,7 +214,7 @@ def synthetic():
         got = apply_key(text, key)[0]
         out.append((words, got == want))
     for words, text, key, n in (('an anchor not in the text is returned with count 0', T1, k('REPLACE-PART', 'absent', 'x'), 0),
-                                ('an anchor found twice is returned with count 2', T1, k('REPLACE-PART', 'para ', 'x'), 3),
+                                ('an anchor found more than once is returned with its count', T1, k('REPLACE-PART', 'para ', 'x'), 3),
                                 ('a line kind opening two lines is returned', T1, k('APPEND-TO-LINE', 'para', 'x'), 3)):
         r = apply_key(text, key)
         out.append(('%s (count %d, wanted %d)' % (words, r[1], n), r[0] is None and r[1] == n))
@@ -334,7 +351,10 @@ def run(mode):
         ACT, t0, mode, pp_head[:8]), '',
         '### each paper in (4)`s order: the source at HEAD by its blob, its size and sha256; the composition`s beside part 2`s expected; the',
         '### keys returned; no line of a paper printed. (N1): each edition`s digest equal to part 2`s, or differing by keys returned under',
-        '### (4)(d) alone, each printed.', '']
+        '### (4)(d) alone, each printed.',
+        '### THE READING`S LINEAGE: reading 1 (relay 347a2309, the dry of 15:54Z) put INSERT-AFTER after a blank line wherever its anchor line',
+        '### was followed by one, 6 of 8 compositions at part 2`s digest, two one byte over at a table row ending its table; reading %d (this' % READING,
+        '### run) takes part 2 :3`s "paragraph line" as its words say, a table row not one.', '']
     for r, _cb, _s in papers:
         W.append('## %s -> %s' % (r['source'], r['edition']))
         W.append('  the source: %s bytes, sha256 %s, %s lines ; confirmed %s, clean %s ; the edition`s name absent %s' % (
