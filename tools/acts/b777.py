@@ -923,9 +923,26 @@ def _gwb_ok(S):
 # ### (data/b775_ferry.txt :52), in its order, as data/b775_readfirst.txt :20-:31 holds them (read by the Read tool at :1-:44, counted
 # ### first), each row by its opening up to its first bar (b766's form); the act's own rows (:34-:43) read by the heading the arm reads
 # ### beside them. The carried stub's line was: READFIRST_NEEDLES = __import__('standing.carry', ...).Carried('b775`s READFIRST_NEEDLES')
-# ### CARRIED STUB (tools/standing/carry.py v1.34.0): statement READFIRST_NEEDLES; it carried an act ordinal or the read-first needles
-# ### CARRIED STUB (tools/standing/carry.py v1.34.0): statement READFIRST_NEEDLES; it carried an act ordinal or the read-first needles
-READFIRST_NEEDLES = __import__('standing.carry', fromlist=['Carried']).Carried('b777`s READFIRST_NEEDLES')
+# ### b777, step zero (the Edit tool, 2026-12-03, the carried stub the ruled read listed at :926; b776 left its own stub unwritten, its
+# ### close a record close running no arm): the stub replaced, one needle for each item of the ferry's read-first list (data/b777_ferry.txt
+# ### :61), in its order, as data/b777_readfirst.txt holds them (written by tools/standing/readfirst.py at step zero from
+# ### data/b777_readfirst_rows.json), each row by its opening up to its first bar (b766's form); the act's own rows read by the heading the
+# ### arm reads beside them. The carried stub's line was: READFIRST_NEEDLES = __import__('standing.carry', ...).Carried('b777`s READFIRST_NEEDLES')
+READFIRST_NEEDLES = (
+    'relay data/b776_closing.txt |',
+    'relay data/b776_author_words_preseal.txt |',
+    'relay data/b776_defects.txt |',
+    'relay data/b776_events.txt |',
+    'relay data/b776_steps.json |',
+    'relay data/b776_sources.txt |',
+    'relay data/b776_safe.txt |',
+    'relay data/b776_frame.txt |',
+    'relay data/b776_gate_CRIT.txt |',
+    'relay data/b776_gate_CTRL.txt |',
+    'relay data/b776_gate_APTS.txt, with data/b776_gate_APTS_2.txt beside it |',
+    'PLACE-papers OPEN_TRAILS.md, REGISTRY.md, ERRATA.md, FINDINGS.md and BIBLIOGRAPHY.md at each line (R387) or a part names |',
+    'the source files of the three editions, by their digests |',
+)
 #⟪END⟫
 #⟪SECTION checks 11⟫
 CLOSING_SECTIONS = ('CORRIGENDUM ((R387)(1)-(2))',   # ### the template's heading (closing.tpl :389), not the ferry's numbering
