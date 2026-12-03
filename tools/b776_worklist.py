@@ -580,7 +580,7 @@ def next_line(pp=PP, act=NEXT_ACT, text=None):
 ACT_CURRENT = 'data/act_current.json'
 STANDING_DIR = 'tools/standing'         # ### the standing close toolset, versioned by tools/standing/VERSION, at v1.5.0 entering this act
 STANDING_COMMIT = 'd973955897'          # ### standing clauses v9 (b723's Component 1), binding this act whole (carried name)
-ACT_CURRENT_COMMIT = None         # ### data/act_current.json for b776 committed through the one-call tool ((R386)(3)), the scan in the call; its row step 1, the act's opening row
+ACT_CURRENT_COMMIT = '88e37e90'   # ### data/act_current.json for b776 committed through the one-call tool ((R386)(3)), the scan in the call (8 of 8 controls, every count 0); its row step 1 (2026-12-03T12:40:07Z), the act's opening row, written by `fold.py record step` after the phase reader's refusal (data/b776_events.txt)
 STEPZERO = None             # ### b775's closing push capture (data/b775_relay_push-b775-closing_push_out.txt) and data/b776_address_scan_commits.txt begun by b775's closing route, untracked at step zero, committed with step zero's banks ((R386)(3)); set when committed
 # ### b766: b765's carried files, each committed alone through the one-call tool ((R376)(3)), in the order made: (commit, step, the files);
 # ### tools/mirror_prevbuild.json NOT CARRIED: its working bytes equal HEAD's (git status, 06:56Z), so no add and no commit; b765's eight
