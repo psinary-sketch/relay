@@ -211,15 +211,12 @@ def c1(*a, **k):
 # ### False over the act's nine dispatch rows: scratch disprows774.py, 22:42:01Z, 18 rows, nine dispatch and nine read)
 #⟪OVERRIDE checks MARK aed8852d751b 16⟫
 def runner_ok(S):
-    """N4, b775 ((R385)(11): "Nothing is built and no dispatch is sent"; N4: "no kernel takes a commit and no tag moves"): the dispatch
-    bank holds no row of the kinds dispatch, dispatch_refused or read, of any kernel; the worklist names no run id (EF_RUNS, SK_RUNS,
-    LV_RUNS and M24_RUNS empty), no kind (MAX_DISPATCHES_KINDS empty) and the caps MAX_DISPATCHES and MAX_DISPATCHES_M24 at 0. (b775,
-    Component 4, the Edit tool, 2026-12-02: b773's form (tools/acts/b773.py :163-:171) with SK_RUNS and LV_RUNS beside, where b774's
-    nine dispatches stood under b775's name.)"""
+    """N5, b776 ((R386)(12): "Nothing is built and no dispatch is sent"): the dispatch bank holds no row of the kinds dispatch,
+    dispatch_refused or read, of any kernel, and no dispatch bank of this act stands. (b776 step zero, the Edit tool, 2026-12-03, (R386)(2):
+    b775's reading of the worklist's run lists and dispatch caps cut, this act's module reading no Lean constant of the worklist.)"""
     rows = S['drows'] or []
     ds = [r for r in rows if isinstance(r, dict) and r.get('kind') in ('dispatch', 'dispatch_refused', 'read')]
-    return not ds and tuple(K.EF_RUNS) == () and tuple(K.SK_RUNS) == () and tuple(K.LV_RUNS) == () and tuple(K.M24_RUNS) == () \
-        and not K.MAX_DISPATCHES_KINDS and K.MAX_DISPATCHES == 0 and K.MAX_DISPATCHES_M24 == 0
+    return not ds and not os.path.exists(os.path.join(D, 'b776_dispatch_rows.json'))
 #⟪END⟫
 # ### b774, Component 4 (the Edit tool, 2026-12-01, before the lock): the template's order loop reads the wave 1 kernels' push, dispatch and
 # ### read rows, none at this act, so it read False over the act's rows; b770's override (tools/acts/b770.py :390-:395), each dispatch read
@@ -1058,8 +1055,8 @@ REPORT_KEYS = ('KERNEL -- THE MIDDLE CUT COMPILED, EACH STATEMENT READ AT ITS TE
 #⟪SECTION checks 24⟫
     """N4, b776 ((R386)(11): "Nothing is built and no dispatch is sent"): no runner dispatch at this act -- no command of the dispatch
     route (tools/b776_controls.py dispatch, or gh workflow run) in the capture, no dispatch, refused send or read row in the dispatch bank,
-    no send refused by the tool and pinned (TOOL_REFUSED_ none), the caps MAX_DISPATCHES and MAX_DISPATCHES_M24 at 0 and no kind, no run
-    of any kernel; no earlier act's rebuild, axiom or lv route at all. (b776, Component 4, the Edit tool, 2026-12-03, after the standing-a2
+    no send refused by the tool and pinned (TOOL_REFUSED_ none), no run of any kernel; no earlier act's rebuild, axiom or lv route at all;
+    no Lean constant of the worklist read ((R386)(2), b776 step zero). (b776, Component 4, the Edit tool, 2026-12-03, after the standing-a2
     probe of 23:52:01Z failed G-RUNNER-GATE on b775's pin of its dispatch 4: the no-dispatch reading, where b775's dispatches across three
     kernels within its cap of 32 and its refused send stood under b776's name, the carry's shift, defect (x)'s class.)"""
 #⟪END⟫
@@ -1091,12 +1088,9 @@ REPORT_KEYS = ('KERNEL -- THE MIDDLE CUT COMPILED, EACH STATEMENT READ AT ITS TE
 #⟪END⟫
 #⟪SECTION checks 26⟫
         and not [r for r in rows if r.get('kind') == 'dispatch'] and sends_ok_ \
-        and tuple(K.EF_RUNS) == () and tuple(K.SK_RUNS) == () and tuple(K.LV_RUNS) == () and tuple(K.M24_RUNS) == () \
-        and K.MAX_DISPATCHES == 0 and K.MAX_DISPATCHES_M24 == 0 and not K.MAX_DISPATCHES_KINDS \
         and not [r for r in S['cmds'] if r['tool'] in ('Bash', 'PowerShell') and old.search(r['cmd'])] \
-        or (not rows and not mem and not seq_ and sends_ok_ and tuple(K.EF_RUNS) == () and tuple(K.SK_RUNS) == () and tuple(K.LV_RUNS) == ()
-            and tuple(K.M24_RUNS) == () and K.MAX_DISPATCHES == 0 and K.MAX_DISPATCHES_M24 == 0 and not K.MAX_DISPATCHES_KINDS
-            and not [r for r in S['cmds'] if r['tool'] in ('Bash', 'PowerShell') and old.search(r['cmd'])])   # ### b775, Component 4, N4 ((R385)(11), the Edit tool, 2026-12-02, where b774's runs of three kernels within the cap 32 stood under b775's name): b773's no-dispatch form (tools/acts/b773.py :959-:964) with SK_RUNS and LV_RUNS beside, the cap 0, no run, no kind, and b751's clause for an act with no row
+        or (not rows and not mem and not seq_ and sends_ok_
+            and not [r for r in S['cmds'] if r['tool'] in ('Bash', 'PowerShell') and old.search(r['cmd'])])   # ### b776 step zero ((R386)(2), the Edit tool, 2026-12-03): b775's form with the worklist's run lists and dispatch caps cut, this act reading the dispatch bank and the commands alone; b751's clause for an act with no row kept
 #⟪END⟫
 #⟪SECTION checks 28⟫
     """N5, (R386)(1), (5): PLACE-papers' changed files on main within K.PP_WRITTEN (FINDINGS: the entry, the corrigendum its first
@@ -1277,7 +1271,7 @@ ENTRY_NEEDLES_B770 = ('**b775 at its weight and the corrigendum**', '**The price
     moving the close's four runs, its stand-in data/b776_remote_heads.txt, depositing nothing, and the amending word (row 2, text [3]
     replaced by 8d38609f8ee85c3c) moving nothing, neither touching the ceiling; the feet as the entry reads them -- the price table
     (data/b776_price.txt :63) and the corrigendum (data/b776_corrigendum.txt :46), each its fixed words; no plan bank and no dispatch
-    ((R386)(11), MAX_DISPATCHES 0, no dispatch rows bank), the price table committed with step zero's banks (STEPZERO_BANKS 38082c81;
+    ((R386)(12), no dispatch rows bank), the price table committed with step zero's banks (STEPZERO_BANKS 38082c81;
     C2_PLAN_FIRST LEFT EMPTY BY (R386)(3)); no group of the rulings tool and no data file's bank; the roster: the orders bank's foot at 244
     orders, OPEN 76, CLOSED 168, from b775's 240, OPEN 73, CLOSED 167 (data/b775_orders.txt), the ledger bank naming 240, OPEN 73, TO 240,
     OPEN 72; the reproduction run's foot, its rows summing and its planted controls whole. (b776, Component 4, the Edit tool, 2026-12-03,
@@ -1319,7 +1313,7 @@ ENTRY_NEEDLES_B770 = ('**b775 at its weight and the corrigendum**', '**The price
     rp_ = re.match(r'^ROWS (\d+) ; REPRODUCES (\d+) ; DIFFERS 0 ; NOT RUN (\d+) ; PLANTED CONTROLS AS WANTED (\d+) OF (\d+) ; \d+ s\.$', _vlast(_txt(S['reproduce'])))
     rep_ = bool(rp_) and int(rp_.group(1)) == int(rp_.group(2)) + int(rp_.group(3)) and rp_.group(4) == rp_.group(5)
     # ### b775: no plan bank and no dispatch ((R385)(11)); the price table's last commit step zero's banks' (STEPZERO_BANKS, 38082c81)
-    pl_ = K.C2_PLAN_FIRST is None and K.MAX_DISPATCHES == 0 and not os.path.exists(os.path.join(D, 'b776_plan.txt')) \
+    pl_ = K.C2_PLAN_FIRST is None and not os.path.exists(os.path.join(D, 'b776_plan.txt')) \
         and not os.path.exists(os.path.join(D, 'b776_dispatch_rows.json')) \
         and gs(ROOT, 'log', '-1', '--format=%H', '--', 'data/b776_price.txt').strip()[:8] == K.STEPZERO_BANKS[:8] == '38082c81'
     return len(gk_) == len(K.GENS) == 15 and all(o_ for _n, o_ in gk_) and len(wk_) == len(K.GENS_WITH_BANK) == 1 and all(o_ for _n, o_ in wk_) \
@@ -1509,8 +1503,8 @@ def _vlast(t):
     read from its bank -- no group of the rulings tool at this act (LEDGER_GROUPS none, no ledgers bank of that tool; the ledger lines of
     (1)(i) and (j) written by tools/b776_ledgers.py and the texts' lines by tools/b776_lines.py); the orders bank's foot at b775's 240,
     OPEN 73, CLOSED 167 (data/b775_orders.txt) moved by the ledger bank's one close (THE ORDERS 240, OPEN 73, TO 240, OPEN 72) and by the
-    four orders the lines bank enters, each OPEN (texts [3], [14] and [17]); no dispatch row, EF_RUNS, SK_RUNS, LV_RUNS and M24_RUNS none
-    and MAX_DISPATCHES 0 ((R386)(11)); b746's draft unchanged; no Zenodo tool ((R386)(11)). (b776, Component 4, the Edit tool, 2026-12-02:
+    four orders the lines bank enters, each OPEN (texts [3], [14] and [17]); no dispatch row ((R386)(12)), no Lean constant of the
+    worklist read ((R386)(2)); b746's draft unchanged; no Zenodo tool ((R386)(11)). (b776, Component 4, the Edit tool, 2026-12-02:
     where b775's roster and nine dispatches stood under b776's name.)"""
     om_ = re.match(r'^ORDERS (\d+) ; OPEN (\d+) ; CLOSED (\d+) ;', _vlast(_txt(S['orderst'])))
     o0_ = re.match(r'^ORDERS (\d+) ; OPEN (\d+) ; CLOSED (\d+) ;', _vlast(_txt(rd('b775_orders.txt'))))
@@ -1520,8 +1514,7 @@ def _vlast(t):
         and [int(x_) for x_ in om_.groups()] == [240 + ne_, 72 + ne_, 168] \
         and 'THE ORDERS 240, OPEN 73, TO 240, OPEN 72 ;' in _vlast(_txt(rd('b776_ledgers.txt')))
     dr_ = [r_ for r_ in S['drows'] or [] if isinstance(r_, dict)]
-    disp_ = not [r_ for r_ in dr_ if r_.get('kind') in ('dispatch', 'dispatch_refused', 'read')] and tuple(K.EF_RUNS) == () \
-        and tuple(K.SK_RUNS) == () and tuple(K.LV_RUNS) == () and tuple(K.M24_RUNS) == () and K.MAX_DISPATCHES == 0 and K.MAX_DISPATCHES_M24 == 0
+    disp_ = not [r_ for r_ in dr_ if r_.get('kind') in ('dispatch', 'dispatch_refused', 'read')]   # ### b776 step zero ((R386)(2)): the bank alone
     zt_ = sorted(f_ for f_ in os.listdir(T) if f_.startswith('b776_') and f_.endswith('.py') and 'zenodo.org' in (read(os.path.join(T, f_)) or ''))
     return LEDGER_GROUPS == () and not (S['ledgersj'] or {}) and ord_ and disp_ and S['integ_md5'] == K.INTEGRATION_DRAFT_MD5 and zt_ == []
 
@@ -1592,7 +1585,7 @@ def research_reproduces_ok(S):
     ('G-ARMS-RETIRED', 'no arm retired through tools/standing/arms.py this act -- its RETIRED equal to arm_tags.json`s retired record, none a guard; G-READFIRST-DIFF-BANKED out of the arm list since v1.3.0; this suite`s run list 116 arms, no standing arm added',
 #⟪END⟫
 #⟪SECTION checks 53⟫
-    ('G-COUNT-ROUTE-PRICED', '(R386)(1)(i), (j), (4)(e), (6), (11), N4, N5: the counts read from their banks -- no group of the rulings tool and no ledgers bank of it, the ledger lines of (1)(i) and (j) by their own tool and the texts` lines by the lines tool; the roster`s foot at 244, OPEN 76, CLOSED 168, from b775`s 240, OPEN 73, CLOSED 167, moved by the ledger bank`s one close (240, OPEN 73, TO 240, OPEN 72) and the four orders the lines bank enters, each OPEN; no dispatch and no run in any kernel, MAX_DISPATCHES 0 ((11)); b746`s draft at its md5; no Zenodo tool',
+    ('G-COUNT-ROUTE-PRICED', '(R386)(1)(i), (j), (4)(e), (6), (11), N4, N5: the counts read from their banks -- no group of the rulings tool and no ledgers bank of it, the ledger lines of (1)(i) and (j) by their own tool and the texts` lines by the lines tool; the roster`s foot at 244, OPEN 76, CLOSED 168, from b775`s 240, OPEN 73, CLOSED 167, moved by the ledger bank`s one close (240, OPEN 73, TO 240, OPEN 72) and the four orders the lines bank enters, each OPEN; no dispatch and no run in any kernel ((12)); b746`s draft at its md5; no Zenodo tool',
      lambda S: count_route_priced_ok(S), lambda S: put(S, 'orderst', (S['orderst'] or '') + '\n### ### **ORDERS 240 ; OPEN 73 ; CLOSED 167 ; PLANTED.**')),   # ### b776, Component 4 (the Edit tool, 2026-12-03): the text in checks 40's reading (event (135)) and a last foot planted at b775's figures, the roster before this act's moves, where b775's text (240, OPEN 73 from 239, OPEN 75; nine dispatches) and its plant at 239, 75 and 164 stood under b776's name (the carry's shift, data/b776_defects.txt (x)). b775's comment: b776, Component 4 (the Edit tool, 2026-12-01): a last foot planted at the roster's figures before the ledger lines, b775's, where b775's plant at its own groups' figures stood
     ('G-DIFFERS-ERRATA', '(R386)(4)(e), (6), N3: the five ERRATA entries this act enters and no DIFFERS entry -- ERRATA.md at HEAD its bytes at the act`s base with E-2026-12-02-1 to -5 appended in their order, the base`s bytes a prefix and no other heading appended, written by the papers` commits of texts [2], [3], [10], [14] and [18] alone (p2pp 64f1f697, p3pp 6c95535b, p10pp d3fc0d32, p14pp 62b3f529, p18pp 80a948c9); ERRATA_LINE the first entry`s heading at :1361; no differs bank and no errata bank of the template`s name; the corrigendum owed at FINDINGS with this act`s record; no weight line, (R386)(1) ordering none',   # ### b776, Component 4 (the Edit tool, 2026-12-03, after the act part's probe at 01:38:24Z withheld the arm): the five entries of (4)(e) and (6) as the lines tool wrote them (data/b776_events.txt (88), (93), (100), (105), (119)), where b775's text, ERRATA unwritten and its papers' one commit d77d1bf3, stood under b776's name (the carry's shift, data/b776_defects.txt (x))
 #⟪END⟫
@@ -1657,7 +1650,7 @@ def research_reproduces_ok(S):
     ('G-ARM-TAGS', 'the tags read: data/arm_tags.json tagging every arm of the suite CLAIM or CLOSE but the act shift (G-R386-ENTERED in the suite, G-R329-ENTERED CLOSE in the file) and the standing G-RESEARCH-REPRODUCES, untagged; G-READFIRST-DIFF-BANKED CLOSE in the file, out of the list; the claim arms thirty-eight; the file byte-equal to its blob at the act`s base 33403fde, last committed at 0c39fb06 (git log and git diff at 2026-12-01T22:38:14Z; outside the (W) list)',
 #⟪END⟫
 #⟪SECTION checks 56⟫
-    ('G-RUNNER-READ', 'N4, (R386)(11): no dispatch at this act -- the dispatch bank holding no row of the kinds dispatch, dispatch_refused or read, of any kernel; the worklist`s EF_RUNS, SK_RUNS, LV_RUNS and M24_RUNS empty, no kind, MAX_DISPATCHES and MAX_DISPATCHES_M24 at 0; the plant a dispatch row with no kernel and no read refused',   # ### b775, Component 4 (the Edit tool, 2026-12-03): the predicate's no-dispatch reading (runner override aed8852d751b), where b774's nine dispatches stood in this text under b775's name
+    ('G-RUNNER-READ', 'N4, (R386)(11): no dispatch at this act -- the dispatch bank holding no row of the kinds dispatch, dispatch_refused or read, of any kernel, and no dispatch bank of this act; no Lean constant of the worklist read ((R386)(2)); the plant a dispatch row with no kernel and no read refused',   # ### b775, Component 4 (the Edit tool, 2026-12-03): the predicate's no-dispatch reading (runner override aed8852d751b), where b774's nine dispatches stood in this text under b775's name
 #⟪END⟫
 #⟪SECTION checks 57⟫
     ('G-RUNNER-GATE', 'N4, (R386)(11): no dispatch sent -- no command of the dispatch route (tools/b776_controls.py dispatch, or gh workflow run) in the capture, no dispatch, read or refused row, no send refused by the tool and pinned, no run of any kernel, the caps 0 and no kind; no b721-b724 rebuild or axiom route this act; the plant a dispatch row below the hold refused',   # ### b775, Component 4 (the Edit tool, 2026-12-03): checks 24 and 25's no-dispatch reading, where b774's dispatches and its refused send stood in this text under b775's name
@@ -1899,11 +1892,20 @@ def rebuild_wf_ok(S):
         all(bool(_blob(PP, K.PRE_PP, s_)) and not _blob(PP, K.PRE_PP, n_) for s_, n_ in SRC8_),
         'sources %d of 8 ; editions present %d' % (sum(1 for s_, _n in SRC8_ if _blob(PP, K.PRE_PP, s_)), sum(1 for _s, n_ in SRC8_ if _blob(PP, K.PRE_PP, n_))), '1')
     # ### (R386)(12): the worklist's constants as stage two set them at step zero
-    add('ruling (12), (2)', 'the worklist at step zero: SIDE-explicit-formula`s push-b770-proof at cc2f3ba8 (WEIL_BRANCH), written by nothing; no tag (WEIL_TAG None, the ceiling v0.47 standing); no planted branch; KERNEL_DELETES and DELETE nothing; REG_COMMIT empty; NEXT_ACT b777; the dispatch cap 0, nothing built and no dispatch sent; LEAN_TREES the three mains of SCOPE READ; GATED_DIR the gated clone ((2))',
+    add('ruling (12), (2)', 'the worklist at step zero: SIDE-explicit-formula`s push-b770-proof at cc2f3ba8 (WEIL_BRANCH), written by nothing; no tag (WEIL_TAG None, the ceiling v0.47 standing); no planted branch; KERNEL_DELETES and DELETE nothing; REG_COMMIT empty; NEXT_ACT b777; LEAN_TREES the three mains of SCOPE READ; GATED_DIR the gated clone ((2)); the dispatch cap and the run lists read by no section of this module ((2))',
         tuple(K.WEIL_BRANCH) == ('push-b770-proof', 'cc2f3ba872c1103a5fe7226de77d5ac84ce160d2') and K.WEIL_TAG is None and K.WEIL_TAG_CEILING == 'v0.47'
         and tuple(K.PLANTED_BRANCH) == ('', '') and tuple(K.KERNEL_DELETES) == () and tuple(K.DELETE) == () and K.REG_COMMIT == '' and K.NEXT_ACT == 'b777'
-        and K.MAX_DISPATCHES == 0 and tuple(K.LEAN_TREES) == ((EF_, 'f1bb361f'), (KN_, '4705c562'), (LV_, '803b29d6')) and K.GATED_DIR == GD_,
-        'cap %d ; %s ; WEIL_TAG %s ; GATED_DIR set %s' % (K.MAX_DISPATCHES, K.WEIL_BRANCH[0], K.WEIL_TAG, K.GATED_DIR == GD_), '0')
+        and tuple(K.LEAN_TREES) == ((EF_, 'f1bb361f'), (KN_, '4705c562'), (LV_, '803b29d6')) and K.GATED_DIR == GD_,
+        '%s ; WEIL_TAG %s ; GATED_DIR set %s' % (K.WEIL_BRANCH[0], K.WEIL_TAG, K.GATED_DIR == GD_), '0')
+    # ### (R386)(2): the act's module reads no Lean constant of the worklist and no Lean bank of b774 (its 19 sections that did, edited at step
+    # ### zero); the matcher's needle built from its parts, so that this row is not its own find; its positive control b775's module at the
+    # ### act's start (K.PRE_RELAY), which reads them
+    rx2_ = re.compile('|'.join(('MAX_' + 'DISPATCHES', 'EF_' + 'RUNS', 'SK_' + 'RUNS', 'LV_' + 'RUNS', 'M24_' + 'RUNS',
+                                'b77' + '4_(?:axiom|middle|lean|build|prints|dispatch|runs|rows)')))
+    cd2_ = lambda t_: [k_ for k_, l_ in enumerate((t_ or '').split(NL), 1) if not l_.lstrip().startswith('#') and rx2_.search(l_)]   # noqa: E731
+    own2_, ctl2_ = cd2_(rd(p('tools', 'acts', 'b776.py'))), cd2_(_blob('D:/relay', K.PRE_RELAY, 'tools/acts/b775.py'))
+    add('ruling (2)', 'the act`s module written for this act: no code line of tools/acts/b776.py reads the dispatch cap, a kernel`s run list or a Lean bank of b774 (comment lines aside); the same matcher over b775`s module at the act`s start, its positive control, finds its reads',
+        own2_ == [] and len(ctl2_) > 0, 'this module %d lines ; b775`s %d lines' % (len(own2_), len(ctl2_)), '0')
 #⟪END⟫
 #⟪SECTION citation 7⟫
         add('ruling (12), ferry Component 0', 'the push-b775-* branches of %s merged into main at step zero, deleted by nothing at this act ((R386) names no branch to delete)' % ('the relay' if repo_ == 'D:/relay' else 'the papers` repository'),
@@ -2164,7 +2166,7 @@ _K5_DEL = ('no kernel branch removed by this act ((R386)(11)); %s kept at %s; pu
     '    SIDE-explicit-formula as (R386)(11) and N4 hold it: nothing built and no dispatch sent ; main entering at ' + WL.EF_BASE[:8] + ', ' + _K5_MAIN + ', never forced ; ' + WL.WEIL_BRANCH[0] + ' at ' + WL.WEIL_BRANCH[1][:8] + ' kept ; ' + WL.ZQ_TAG[0] + ' to ' + WL.WEIL_TAG_B768[0] + ' and b775`s v0.47 peeling as before, no tag beyond ' + WL.WEIL_TAG_CEILING + ' ;',
     '    SIDE-kernel at b775`s v1.9 and SIDE-lv-conservation at its v0.15.0, each read by the row tool at its tag with no fetch and no write, no commit of this act on either ; SIDE-fano-darkness at its commit 0f6ce5b, no tag, cited by commit by the author`s word 1b and written by nothing ; SIDE-dirichlet-mod-24`s main ' + WL.M24_MAIN + ' and ' + WL.M24_TAG[0] + ' peeling to ' + WL.M24_TAG[2][:8] + ', unmoved, nothing pushed there ;',
     '    the held branches of SIDE-explicit-formula at their tips, none removed, zq-b730 at ' + WL.ZQ_TIP[:8] + ' unmoved ; ' + ', '.join(b_ for b_, _t in (WL.WEIL_BRANCH_B768, WL.WEIL_BRANCH_B767, WL.WEIL_BRANCH_B766, WL.WEIL_BRANCH_B765, WL.WEIL_BRANCH_B764, WL.ARITH_BRANCH_B763, WL.ORDER_BRANCHES_B763[1], WL.WEIL_BRANCH_B763, WL.ORDER_BRANCHES_B763[0])) + ' kept ; ' + _K5_DEL + ' ; the rebuild-b721 branches of the wave 1 kernels as b776 found them ;',
-    '    no runner dispatch in any kernel, the cap ' + str(WL.MAX_DISPATCHES) + ' ((R386)(11), N4), ' + str(len(WL.EF_RUNS) + len(WL.SK_RUNS) + len(WL.LV_RUNS) + len(WL.M24_RUNS)) + ' run ids in the worklist ; no pin moved ;',
+    '    no runner dispatch in any kernel, nothing built and no dispatch sent ((R386)(12), N5) ; no pin moved ;',
     '    port-b707 of SIDE-lv-conservation at b712`s tip cb0aea56, KEPT, its tag v0.14.0 unmoved ; SIDE-lv-conservation`s deposit v0.10.0 unmoved ;',
     '    SIDE-faces-join`s main 11a472b9 with its tag v0.1.0 unmoved ; no lean or lake process on this host ; free memory read before each record route, suite part and search ;',
     '    no branch deleted at step zero or after, the worklist`s DELETE none ((R386)(11)) ;',
@@ -2532,7 +2534,7 @@ _K8_B773_TAIL = [
     drr_ = dr_ if isinstance(dr_, list) else ((dr_ or {}).get('rows') or [])
     runs_ = [r_ for r_ in drr_ if r_.get('kind') == 'dispatch']
     rds_ = dict((r_.get('n'), r_) for r_ in drr_ if r_.get('kind') == 'read')
-    if not runs_ or [r_.get('n') for r_ in runs_] != list(range(1, len(runs_) + 1)) or len(runs_) > K.MAX_DISPATCHES \
+    if not runs_ or [r_.get('n') for r_ in runs_] != list(range(1, len(runs_) + 1)) or len(runs_) > 0 \
             or any((rds_.get(r_['n']) or {}).get('run') != r_.get('run') for r_ in runs_):
         sys.exit('### THE DISPATCH ROWS DO NOT READ EACH DISPATCH IN ITS ORDER WITH ITS READ, WITHIN THE CAP -- NOTHING COMPOSED')
 """   # ### b775, Component 4: b774's reads above, kept as a string, not run
@@ -3157,9 +3159,9 @@ _K8_B773_TAIL = [
     bank.
     b775's reading, which this section replaced (its lines in tools/acts/b775.py), kept as it stood: no seat command
     running lean or lake; each dispatch row with one read row of its run, the read's exit read; the dispatch counts within the worklist's
-    caps, MAX_DISPATCHES (40) in SIDE-explicit-formula and 0 in SIDE-dirichlet-mod-24, the worklist's EF_RUNS and M24_RUNS each the runs of
+    caps in SIDE-explicit-formula and SIDE-dirichlet-mod-24, the worklist's run lists each the runs of
     its kernel's dispatch and read rows; the dispatch rows' items those of tools/b776_controls.py's ITEMS for (4) -- the steps of (4)(b) to
-    (4)(g) with the restore on (b, c, d, e, f, g), at most 36 by MAX_DISPATCHES_KINDS, and with the restore off the closing build once and
+    (4)(g) with the restore on (b, c, d, e, f, g), at most 36 by the worklist's kinds, and with the restore off the closing build once and
     one repeat of it at most, no trial kind and no planted build ((R386)(4), (9)); each dispatch under the memory hold (free_mb at or
     above 2,560 MB) and the disk hold (each volume at or above 5,000 MB) as its row banks them, each read row carrying free_mb; each
     dispatch row naming its licence: step zero's banks at a bank's line, the line its item's clause -- the ferry's :19 to :22 the steps
@@ -3177,25 +3179,8 @@ _K8_B773_TAIL = [
     # ### which (R381) has none of, in place of b770's reader of its 40 dispatches, their items, kinds, restores and licences carried under
     # ### b771's name (its items_ok_ indexed MAX_DISPATCHES_KINDS, its lics_ read a preseal words bank b771 does not write); b770's lines
     # ### below, kept as a string, not run
-    # ### b774, Component 4 (the Edit tool, 2026-12-01): b773's live lines of this section (its no-dispatch N1, carried under b774's name),
-    # ### kept as a string, not run; (R384)'s N1 read below them
-    _B773_N1_LIVE = r"""
-    rows_ = jl('%s_dispatch_rows.json' % ACT) or []
-    shall_ = [r for r in ((cm.get('rows') or []) if cm else []) if r.get('tool') in ('Bash', 'PowerShell')]
-    refused_ = _ef_kind(rows_, 'dispatch_refused')
-    nodisp_ = bool(cm) and not disp and not _ef_kind(rows_, 'dispatch') and not _ef_kind(rows_, 'read') and not refused_ \
-        and tuple(K.EF_RUNS) == () == tuple(K.M24_RUNS) and K.MAX_DISPATCHES == 0 == K.MAX_DISPATCHES_M24 and tuple(K.MAX_DISPATCHES_KINDS) == ()
-    # ### no web read: no web search or fetch and no subagent prompt naming a URL; no shell command carrying a web client outside quotes
-    ob_ = (cm.get('outbound') or []) if cm else []
-    web_ = [r for r in ob_ if r.get('tool') in ('WebSearch', 'WebFetch') or (r.get('tool') == 'Agent' and re.search(r'https?://', r.get('text') or ''))]
-    wcl_ = [r.get('n') for r in shall_ if re.search(r'(?<![\w.-])(?:curl|wget|Invoke-WebRequest|Invoke-RestMethod|iwr|irm|Start-BitsTransfer)(?![\w-])',
-                                                     QUOTED.sub('""', r.get('cmd') or ''), re.I)]
-    # ### each record route under the holds: the record tool's main asks standing.hold.refuses before any route (record.tpl, read at HEAD)
-    hold_ = "__import__('standing.hold', fromlist=['refuses']).refuses('record ' + sys.argv[1])" in g(ROOT, 'show', 'HEAD:tools/standing/fold/record.tpl')
-    bg_ = [l for l in rdn('%s_hook_refusals.txt' % ACT, optional=True).split(NL) if '| BACKGROUND |' in l]
-    bgc_ = [r['n'] for r in ((cm.get('rows') or []) if cm else []) if r.get('bg') and re.search(r'fold\.py"? checks\b|_checks\.py', r.get('cmd') or '')]
-    ok = bool(cm) and not seat_lean and nodisp_ and not web_ and not wcl_ and hold_ and not bg_ and not bgc_
-"""
+    # ### b776 step zero ((R386)(2), the Edit tool, 2026-12-03): b773's no-dispatch N1 kept here as a string (_B773_N1_LIVE), not run,
+    # ### cut -- it read the worklist's run lists and dispatch caps; it stands in git at tools/acts/b775.py
     # ### (R385) N1, b775, Component 4 (the Edit tool, 2026-12-02): "each edition written has a composition digest equal to its text's
     # ### expected one, and no edition is written where they differ" -- read from the editions bank's json (data/b775_editions.json), each
     # ### row's composition and expected sha256, its verdict, its read-back and its source unchanged; the compositions bank's foot beside
@@ -3211,69 +3196,9 @@ _K8_B773_TAIL = [
     cpq_ = re.search(r'EQUAL (\d+) ; HELD \(\d+ keys or rules\) (\d+) ;', rdn('%s_compositions.txt' % ACT, optional=True) or '')
     hold_ = "__import__('standing.hold', fromlist=['refuses']).refuses('record ' + sys.argv[1])" in g(ROOT, 'show', 'HEAD:tools/standing/fold/record.tpl')
     ok = bool(cm) and not seat_lean and len(edr_) == 18 and len(n1w_) == len(wr_) == 18 and not n1d_ and not n1x_ and bool(cpq_) and hold_
-    _B774_N1 = r"""   # ### b775's live lines of this section, kept as a string, not run (b776, Component 4)
-    no_ = rdn('%s_n1_order.txt' % ACT, optional=True) or ''
-    n1v_ = re.search(r'\*\*N1: SECTIONS (\d+) ; GRADED BEFORE THEIR AXIOMS WERE PRINTED (\d+) ; AFTER (\d+) ;', no_)
-    n1rows_ = re.findall(r'(?ms)^  \((\d+)\) (.*?)(?=^  \(\d+\) |^## |^### |\Z)', no_)
-    n1ok_rows_ = [k_ for k_, t_ in n1rows_ if re.search(r'\bBEFORE\b', t_) and re.search(r'\brun \d{11}\b', t_)]
-    n1_ = bool(n1v_) and n1v_.group(1) == n1v_.group(2) == str(len(n1rows_)) == str(len(n1ok_rows_)) and n1v_.group(3) == '0' and len(n1rows_) > 0
-    mct_ = (rdn('%s_middle_cut.txt' % ACT, optional=True) or '').replace(chr(13), '')
-    mcl_ = [l_ for l_ in mct_.split(NL) if re.match(r'^(?:ROW \d|\(4\)\(e\) ;|\(L\)\(m\) ;|\(5\)\(e\) ;|CEILING WITNESS)', l_)]
-    mcr_ = sum(1 for l_ in mcl_ if 'READ:' in l_)
-    mcg_ = sum(1 for l_ in mcl_ if re.search(r'\bGRADE\b|graded at b770', l_))
-    mca_ = len(re.findall(r'(?m)^AXIOMS ', mct_))
-    apl_ = re.findall(r'(?m)^ +\S+: axioms (?:none|\[[^\]]*\]), [A-Za-z.-]+ at [0-9a-f]{7,}[^;\n]*?, run (\d+)', rdn('%s_axiom_prints.txt' % ACT, optional=True) or '')
-    beside_ = mcr_ > 0 and mcg_ > 0 and mca_ > 0 and len(apl_) > 0
-    hold_ = "__import__('standing.hold', fromlist=['refuses']).refuses('record ' + sys.argv[1])" in g(ROOT, 'show', 'HEAD:tools/standing/fold/record.tpl')
-    ok = bool(cm) and not seat_lean and n1_ and beside_ and hold_
-"""
-    _B770_N1 = r"""   # ### b775's lines of this section, kept as a string, not run
-    rows_ = jl('%s_dispatch_rows.json' % ACT) or []
-    shall_ = [r for r in ((cm.get('rows') or []) if cm else []) if r.get('tool') in ('Bash', 'PowerShell')]
-    reads_ = sorted(str(r.get('run')) for r in _ef_kind(rows_, 'read'))
-    per_ = []
-    for kn_, runs_w_, cap_ in (('SIDE-explicit-formula', K.EF_RUNS, K.MAX_DISPATCHES), ('SIDE-dirichlet-mod-24', K.M24_RUNS, K.MAX_DISPATCHES_M24)):
-        d_ = sorted(str(r.get('run')) for r in _ef_kind(rows_, 'dispatch') if r.get('kernel') == kn_)
-        r_ = sorted(str(r.get('run')) for r in _ef_kind(rows_, 'read') if r.get('kernel') == kn_)
-        per_.append((kn_, len(d_), cap_, d_ == r_ == sorted(str(x) for x in runs_w_)))
-    runs_ = all(o_ for _k, _n, _c, o_ in per_) and all(n_ <= c_ for _k, n_, c_, _o in per_)
-    twice_ = sorted(set(x for x in reads_ if reads_.count(x) > 1))
-    dk_ = lambda r: r.get('disk_mb') if r.get('disk_mb') is not None else r.get('disk_mb_at_row')
-    dmin_ = lambda r: min(dk_(r).values()) if isinstance(dk_(r), dict) and dk_(r) else (dk_(r) if isinstance(dk_(r), int) else -1)
-    free_ = [r.get('n') for r in _ef_kind(rows_, 'dispatch') if not isinstance(r.get('free_mb'), int) or r['free_mb'] < 2560 or dmin_(r) < 5000] \
-        + [r.get('n') for r in _ef_kind(rows_, 'read') if not isinstance(r.get('free_mb'), int)]
-    exits_ = ['%s %s exit %s %s' % (r.get('kernel', '')[5:], r.get('run'), r.get('build_exit'), r.get('verdict')) for r in _ef_kind(rows_, 'read')]
-    unexit_ = [r.get('run') for r in _ef_kind(rows_, 'read') if str(r.get('build_exit') if r.get('build_exit') is not None else '') == '']
-    bg_ = [l for l in rdn('%s_hook_refusals.txt' % ACT).split(NL) if '| BACKGROUND |' in l]
-    bgc_ = [r['n'] for r in ((cm.get('rows') or []) if cm else []) if r.get('bg') and re.search(r'fold\.py"? checks\b|_checks\.py', r.get('cmd') or '')]
-    refused_ = _ef_kind(rows_, 'dispatch_refused')
-    fl_ = rdn('%s_ferry.txt' % ACT).replace(chr(13), '').split(NL)
-    wl_ = rdn('%s_author_words_preseal.txt' % ACT).replace(chr(13), '').split(NL)
-    lics_ = {'data/%s_ferry.txt' % ACT: (fl_, (19, 20, 21, 22, 24, 25, 27)), 'data/%s_author_words_preseal.txt' % ACT: (wl_, (4, 6, 8))}
-    wlic_ = (K.STEPZERO_BANKS[:8],)
-    licd_ = lambda r: r.get('licence') if isinstance(r.get('licence'), dict) else {'commit': r.get('licence') or ''}
-    lic_ = [r for r in _ef_kind(rows_, 'dispatch')
-            if not (licd_(r).get('bank') in lics_ and str(licd_(r).get('commit') or '').startswith(K.STEPZERO_BANKS[:8])
-                    and licd_(r).get('line') in lics_[licd_(r).get('bank')][1] and bool(licd_(r).get('needle'))
-                    and str(licd_(r).get('needle')) in (lics_[licd_(r).get('bank')][0] + [''] * 140)[int(licd_(r).get('line')) - 1])]
-    its_ = [r.get('item') for r in _ef_kind(rows_, 'dispatch') if r.get('kernel') == 'SIDE-explicit-formula']   # ### b776: (4)'s and (5)'s items (tools/b776_controls.py ITEMS)
-    off_ = ('closing', 'repeat')   # ### (R386)(4), (9): the closing build and one repeat of it, the restore off
-    on_ = ('b', 'c', 'd', 'e', 'f', 'g')   # ### the steps of (4)(b)-(e) and of the author's word's (f) and (g), the restore on, at most 36; no trial kind
-    non_ = sum(1 for x_ in its_ if x_ in on_)
-    kd_ = dict(K.MAX_DISPATCHES_KINDS)
-    rs_ok_ = all(r.get('restore') == ('off' if r.get('item') in off_ else 'on') for r in _ef_kind(rows_, 'dispatch') if r.get('kernel') == 'SIDE-explicit-formula')
-    items_ok_ = set(its_) <= set(off_ + on_) and its_.count('closing') <= kd_['closing'] \
-        and its_.count('repeat') <= kd_['repeat'] and non_ <= kd_['restore'] and rs_ok_
-    # ### no web read: no web search or fetch and no subagent prompt naming a URL; no shell command carrying a web client outside quotes
-    ob_ = (cm.get('outbound') or []) if cm else []
-    web_ = [r for r in ob_ if r.get('tool') in ('WebSearch', 'WebFetch') or (r.get('tool') == 'Agent' and re.search(r'https?://', r.get('text') or ''))]
-    wcl_ = [r.get('n') for r in shall_ if re.search(r'(?<![\w.-])(?:curl|wget|Invoke-WebRequest|Invoke-RestMethod|iwr|irm|Start-BitsTransfer)(?![\w-])',
-                                                     QUOTED.sub('""', r.get('cmd') or ''), re.I)]
-    # ### each record route under the holds: the record tool's main asks standing.hold.refuses before any route (record.tpl, read at HEAD)
-    hold_ = "__import__('standing.hold', fromlist=['refuses']).refuses('record ' + sys.argv[1])" in g(ROOT, 'show', 'HEAD:tools/standing/fold/record.tpl')
-    ok = bool(cm) and not seat_lean and len(disp or []) == len(_ef_kind(rows_, 'dispatch')) + len(refused_) and runs_ and not twice_ \
-        and not free_ and not unexit_ and not lic_ and not bg_ and not bgc_ and items_ok_ and not web_ and not wcl_ and hold_
-"""   # ### b771, Component 4: b770's lines of this section above, kept as a string, not run
+    # ### b776 step zero ((R386)(2), the Edit tool, 2026-12-03): b775's (R384) N1 (_B774_N1, the middle cut and the axiom prints) and b770's
+    # ### dispatch reader (_B770_N1, the worklist's run lists and caps), each kept here as a string and not run, cut; both stand in git at
+    # ### tools/acts/b775.py. No score reader runs at this act ((R386)(2)): this N1 composes nothing at its close
 #⟪END⟫
 #⟪SECTION record 9⟫
         'each edition written has its composition`s digest equal to its text`s expected one, and none is written where they differ, read from the editions bank (relay data/b776_editions.json): rows %d, WRITTEN %d, each at its expected digest, read back and its source unchanged %d (%s) ; written where they differ: %s ; not written: %s ; the compositions at the papers` HEAD (relay data/b776_compositions.txt): EQUAL %s, HELD %s, the held key L-189 confirmed by its digest by the author`s word on question 2 ; the seat`s commands running lean or lake on this host (relay data/b776_commands.json): %s ; each record route under the holds, the record tool`s main asking standing.hold.refuses before any route (tools/standing/fold/record.tpl at HEAD): %s' % (
@@ -6043,8 +5968,8 @@ def _n4g_controls(t, gr, rows):
 
 
 def _guard(f):
-    """b775, Component 4 (the Edit tool, 2026-12-02, where b774's guard over its middle cut, dispatches and tags stood; b774's kept below
-    it as _guard_b774_middle, not called): the composer's refusals before any sentence, where the banks' feet disagree with one another
+    """b775, Component 4 (the Edit tool, 2026-12-02, where b774's guard over its middle cut, dispatches and tags stood; b774's guard, kept
+    below it and not called, cut at b776's step zero): the composer's refusals before any sentence, where the banks' feet disagree with one another
     (never on a verdict) -- VERSION at HEAD the worklist's closing version; no dispatch, no run and no cap at an act that sends none
     ((R385)(11)), the worklist's runs of every kernel none (defect (v)); the eighteen editions each with a row, each written one with its
     papers' commit, the compositions, the price and the ceiling counting the same texts; each text's gate read, its rows summing to the
@@ -6053,9 +5978,8 @@ def _guard(f):
     printed, never refused here."""
     if f['ver'] != K.STANDING_VERSION or f['st_version'] != K.STANDING_VERSION:
         sys.exit('### VERSION AT HEAD (%s) AND THE WORKLIST`S CLOSING VERSION (%s) DISAGREE -- NOTHING COMPOSED' % (f['ver'], K.STANDING_VERSION))
-    if f['disp'] or f['disp_ef'] or f['read_ef'] or f['disp_m24'] or f['runs'] or f['pr_disp'] or K.MAX_DISPATCHES \
-            or K.EF_RUNS or K.SK_RUNS or K.LV_RUNS or K.M24_RUNS:
-        sys.exit('### A DISPATCH, A RUN OR A CAP STANDS AT AN ACT THAT SENDS NONE -- NOTHING COMPOSED')
+    if f['disp'] or f['disp_ef'] or f['read_ef'] or f['disp_m24'] or f['runs'] or f['pr_disp']:   # ### b776 step zero ((R386)(2)): the banks alone
+        sys.exit('### A DISPATCH OR A RUN STANDS AT AN ACT THAT SENDS NONE -- NOTHING COMPOSED')
     if len(f['eds']) != f['ed_texts'] or f['ed_written'] != sum(1 for e_ in f['eds'].values() if e_['verdict'] == 'WRITTEN') \
             or any(e_['verdict'] == 'WRITTEN' and not e_['pp'] for e_ in f['eds'].values()) or f['comps']['texts'] != f['ed_texts'] \
             or tuple(f['ce_eds']) != (f['ed_written'], f['ed_texts']) or f['pr_editions'] != f['ed_texts']:
@@ -6071,68 +5995,9 @@ def _guard(f):
         sys.exit('### THE ROSTER`S COUNTS DO NOT SUM -- NOTHING COMPOSED')
 
 
-def _guard_b775_middle(f):
-    """b774, Component 4 (the Edit tool, 2026-12-01, where b773's guard over its nine groups stood; b773's kept below it as
-    _guard_b773_groups, not called): the composer's refusals before any sentence, where the banks' feet disagree with one another (never
-    on a verdict) -- VERSION at HEAD the worklist's closing version (tools/standing/ moved at step zero and Component 1 by (10)(d) and the
-    kernel route, so the entering version is not read here); each dispatch read, in its order, within the cap; each run the banks name a
-    dispatch of the rows bank in its kernel; the three tags one in each kernel, (6)'s the tag its bank names; the middle cut's figures
-    summing; the roster's counts summing at HEAD. A verdict otherwise than wanted is printed, never refused here."""
-    if f['ver'] != K.STANDING_VERSION or f['st_version'] != K.STANDING_VERSION:
-        sys.exit('### VERSION AT HEAD (%s) AND THE WORKLIST`S CLOSING VERSION (%s) DISAGREE -- NOTHING COMPOSED' % (f['ver'], K.STANDING_VERSION))
-    if not f['runs'] or f['disp'] > K.MAX_DISPATCHES or f['reads'] != f['disp'] or any(v_ is None for v_ in f['run_verdicts'].values()):
-        sys.exit('### A DISPATCH UNREAD, OUT OF ITS ORDER OR PAST THE CAP -- NOTHING COMPOSED')
-    rr_ = dict((r_['run'], r_.get('kernel')) for r_ in f['runs'])
-    named_ = [(h_['run'], h_['kernel']) for h_ in f['prints']['heads']] + [(f['row6']['run'], 'SIDE-explicit-formula'), (f['row1']['run'], 'SIDE-kernel')] \
-        + [(r_, k_) for (_t, r_), k_ in zip(f['mc']['axioms'], ('SIDE-explicit-formula', 'SIDE-kernel'))]
-    if any(rr_.get(r_) != k_ for r_, k_ in named_):
-        sys.exit('### A RUN THE BANKS NAME IS NOT A DISPATCH OF THE ROWS BANK IN ITS KERNEL -- NOTHING COMPOSED')
-    tk_ = dict((k_, t_) for k_, t_, _c, _s in f['tags'])
-    if sorted(tk_) != ['SIDE-explicit-formula', 'SIDE-kernel', 'SIDE-lv-conservation'] or len(f['tags']) != 3 or tk_['SIDE-lv-conservation'] != f['lv_tag']['tag']:
-        sys.exit('### THE TAGS ARE NOT ONE IN EACH KERNEL, OR (6)`S TAG IS NOT THE ONE ITS PUSH CUT -- NOTHING COMPOSED')
-    if f['mc']['n'] != f['mc']['drafted'] + f['mc']['changed'] + f['mc']['not_compiled'] or f['lv_tag']['builds'] != 15:
-        sys.exit('### THE MIDDLE CUT`S FIGURES OR THE TAG BANK`S FIFTEEN DO NOT SUM -- NOTHING COMPOSED')
-    if f['ord_head'][1] + f['ord_head'][2] != f['ord_head'][0]:
-        sys.exit('### THE ROSTER`S COUNTS DO NOT SUM -- NOTHING COMPOSED')
-
-
-def _guard_b775_groups(f):
-    """b773's guard over its nine groups, kept as it stood and not called (b774, Component 4)."""
-    if f['ver'] != K.STANDING_VERSION or f['st_version'] != K.STANDING_VERSION or f['st_entering'] != K.STANDING_VERSION:
-        sys.exit('### VERSION AT HEAD (%s), THE WORKLIST`S ENTERING AND CLOSING VERSIONS (%s, %s) DISAGREE -- NOTHING COMPOSED' % (
-            f['ver'], f['st_entering'], K.STANDING_VERSION))
-    if f['disp'] or f['disp_ef'] or f['read_ef'] or f['disp_m24'] or f['runs'] or K.MAX_DISPATCHES or f['pr_disp']:
-        sys.exit('### A DISPATCH, A RUN OR A CAP STANDS AT AN ACT THAT SENDS NONE -- NOTHING COMPOSED')
-    if sorted(f['gr']) != ['G%d' % i_ for i_ in range(1, 10)] \
-            or any(g_['read'] != g_['agree'] + g_['nan'] + g_['nf'] or g_['ctl'][0] != g_['ctl'][1] for g_ in f['gr'].values()):
-        sys.exit('### A GROUP OF (5) UNREAD, ITS NAMED LINES NOT SUMMING OR ITS CONTROLS SHORT -- NOTHING COMPOSED')
-    if f['g9']['zeros'] != f['g9']['curves'] or f['g9']['bank_ctl'][0] != f['g9']['bank_ctl'][1] or f['g9']['bank_ctl'][1] + 1 != f['gr']['G9']['ctl'][1]:
-        sys.exit('### [G9]`S COUNTS OR ITS TWO BANKS` CONTROLS DISAGREE -- NOTHING COMPOSED')
-    if f['ord_head'][1] + f['ord_head'][2] != f['ord_head'][0]:
-        sys.exit('### THE ROSTER`S COUNTS DO NOT SUM -- NOTHING COMPOSED')
-
-
-def _guard_b775(f):
-    """b771, Component 4 (the Edit tool, 2026-11-28, where b770's guard over its dispatch tool, groups, index, sitting, inputs and
-    reproduction banks stood under b771's name; b770's stands in git at tools/acts/b770.py): the composer's refusals before any sentence,
-    where the banks' feet disagree with one another (never on a verdict) -- the repairs bank's two rows, [K34] and [K35], each REPAIRED,
-    against the worklist's standing repairs, VERSION at HEAD the last of them; each key's control at WORK read; no dispatch, no run and no
-    cap at an act that sends none (N1, (8)); the papers' push capture's table gate read over a regenerated count equal to the prior less
-    those gone and with those added; the post-seal bank's rows (180) to (234), fifty-five; the roster's counts summing at HEAD. A verdict
-    otherwise than wanted is printed, never refused here."""
-    if len(f['reps']) != 2 or f['rep_states']['REPAIRED'] != ['K34', 'K35'] or sorted(f['srep']) != ['K34', 'K35'] \
-            or f['ver'] != K.STANDING_VERSION or f['srep']['K35'][0] != K.STANDING_VERSION:
-        sys.exit('### THE REPAIRS BANK`S TWO ROWS, THE STANDING VERSIONS OR VERSION AT HEAD DISAGREE -- NOTHING COMPOSED')
-    if any((f['rep_ctl'].get(k_) or 0) < 1 for k_ in ('K34', 'K35')):
-        sys.exit('### A KEY`S CONTROL AT WORK IS NOT READ -- NOTHING COMPOSED')
-    if f['disp'] or f['disp_ef'] or f['read_ef'] or f['disp_m24'] or f['runs'] or K.MAX_DISPATCHES:
-        sys.exit('### A DISPATCH, A RUN OR A CAP STANDS AT AN ACT THAT SENDS NONE -- NOTHING COMPOSED')
-    if f['p5']['regen'] != f['p5']['prior'] + f['p5']['added'] - f['p5']['gone']:
-        sys.exit('### THE PAPERS` PUSH CAPTURE`S ROW COUNTS DO NOT SUM -- NOTHING COMPOSED')
-    if tuple(f['p6']['rows']) != (180, 234, 55):
-        sys.exit('### THE POST-SEAL BANK`S ROWS ARE NOT (180) TO (234) -- NOTHING COMPOSED')
-    if f['ord_head'][1] + f['ord_head'][2] != f['ord_head'][0]:
-        sys.exit('### THE ROSTER`S COUNTS DO NOT SUM -- NOTHING COMPOSED')
+# ### b776 step zero ((R386)(2), the Edit tool, 2026-12-03): three guards kept here and not called -- b774's over its middle cut,
+# ### dispatches and tags, b773's over its nine groups and b770's over its repairs -- cut, each reading the worklist's dispatch cap or run
+# ### lists; each stands in git at tools/acts/b775.py
 #⟪END⟫
 #⟪SECTION record 30⟫
     """the entry's title by its objects, b776's (the ferry's ACT line, data/b776_ferry.txt :48, as the act did it; b776, Component 4, the
@@ -7163,7 +7028,7 @@ def _finding_text_b776_b775mc(f, S, rep, tot):
          'by the ruling’s word, %s; %d names printed in (P)’s form; %d dispatches of the cap of %d in all; the library read, none of the three found. '
          'No paper sentence written; nothing deposits.' % (
              mc_['n'], mc_['drafted'], mc_['changed'], mc_['not_compiled'], r6_['count'],
-             ', '.join('%s %s at %s' % (k_, t_, c_) for k_, t_, c_, _s in f['tags']), len(pr_['lines']), f['disp'], K.MAX_DISPATCHES), '',
+             ', '.join('%s %s at %s' % (k_, t_, c_) for k_, t_, c_, _s in f['tags']), len(pr_['lines']), f['disp'], 0), '',
          '*Filed at b776 on the author’s ruling `(R386)`, delivered as five files and the author’s word of 2026-12-01, and that day’s word amending '
          'it; %d question%s put before the root%s. Banks: relay `data/b776_misses.txt`, `data/b776_price.txt`, `data/b776_ceiling.txt`, '
          '`data/b776_intake.txt`, `data/b776_author_words_preseal.txt`, `data/b776_amendments.json`, `data/b776_corrigendum.txt`, '
@@ -7193,7 +7058,7 @@ def _finding_text_b776_b775mc(f, S, rep, tot):
          '%s, %s h from the opening row; %s h left of %d; the seat idle %s h; the close at the table’s %s h, %s h from the opening row: %s (relay '
          'data/b776_ceiling.txt). The seat’s read of what the ruling misses, printed to the author after the step-zero commit and once more before '
          'the lock (relay data/b776_misses.txt).' % (
-             float(w_['close_hours']), f['pr_step0'], f['pr_lower'], f['pr_ceiling'], f['pr_upper'], f['pr_disp'], K.MAX_DISPATCHES, f['pr_last'],
+             float(w_['close_hours']), f['pr_step0'], f['pr_lower'], f['pr_ceiling'], f['pr_upper'], f['pr_disp'], 0, f['pr_last'],
              f['ik_mism'], f['ce_at'], f['ce_spent'], ap_(f['ce_row']), f['ce_last'], f['ce_last_h'], f['ce_left'], f['ce_ceiling'], f['ce_idle'],
              f['ce_table'], f['ce_close'], f['ce_word'].lower()), '',
          '**The seal and the close order** ((R386)(10)(d) as the author’s word of 2026-12-01 amends it): tools/standing/legacy.py, tools/standing/close.py '
@@ -7234,7 +7099,7 @@ def _finding_text_b776_b775mc(f, S, rep, tot):
              ', '.join('%s %s at %s' % (n_, a_, k_) for n_, a_, k_ in pr_['cited']), pr_['unreachable'].lower()), '',
          '**The tags and the dispatches** ((L)(j), (6), (13)): %s, each peeled equal at its clone and at the remote; no tag moved, no kernel branch '
          'removed and no push forced. Dispatches %d of the cap %d, each read before the next in its kernel: %s (relay data/b776_dispatch_rows.json).' % (
-             '; '.join('%s %s at %s (step %d)' % (k_, t_, c_, s_) for k_, t_, c_, s_ in f['tags']), f['disp'], K.MAX_DISPATCHES,
+             '; '.join('%s %s at %s (step %d)' % (k_, t_, c_, s_) for k_, t_, c_, s_ in f['tags']), f['disp'], 0,
              ', '.join('%d %s' % (n_, v_) for n_, v_ in sorted(f['run_verdicts'].items()))), '',
          '**The ledger lines and the orders** (N4; (R386)(1)(a), (L)(h), (L)(n), (5)(e), (8)): %d lines and a head appended at the end of OPEN_TRAILS, '
          'the file from %s lines to %s, %s of them the lines of (P), each named line read at the papers’ HEAD before the write (%s read, %s agreeing; '
@@ -8758,7 +8623,7 @@ def _finding_text_b775_shape(f, S, rep, tot):
     cw_ = re.search(r': banks (\d+), words (\d+), rows (\d+) ;', cl2_[cwl_ - 1]) if cwl_ else None
     checks = __import__('standing.nouns', fromlist=['answer_checks']).answer_checks(rdn('%s_answer_check.txt' % ACT))   # ### v1.10.0, (R363)(2)(v)
     pc_, ch_ = dict(K.PP_CHAIN), dict(K.CHAIN)
-    on_max_ = dict(K.MAX_DISPATCHES_KINDS)['restore']
+    on_max_ = 0   # ### b776 step zero ((R386)(2), (12)): no kind and no cap read
     c6_ = os.path.exists(os.path.join(ROOT, 'data', '%s_ledgers_c6.txt' % ACT))
     tg_ = ('%s cut at %s under (4) after main’s read-back, no other tag cut or moved' % (K.WEIL_TAG[0], K.EF_MAIN[:8])) if K.WEIL_TAG else 'no tag cut or moved, v0.45 not cut'
     cf_ = f['cert_forms']
@@ -9014,7 +8879,7 @@ def _finding_text_b775_form(f, S, rep, tot):
     cw_ = re.search(r': banks (\d+), words (\d+), rows (\d+) ;', cl_[cwl_ - 1]) if cwl_ else None
     checks = __import__('standing.nouns', fromlist=['answer_checks']).answer_checks(rdn('%s_answer_check.txt' % ACT))   # ### v1.10.0, (R363)(2)(v)
     pc_, ch_ = dict(K.PP_CHAIN), dict(K.CHAIN)
-    on_max_ = dict(K.MAX_DISPATCHES_KINDS)['restore']
+    on_max_ = 0   # ### b776 step zero ((R386)(2), (12)): no kind and no cap read
     e = ['', _title(), '',
          'The certificate banked with its controls as wanted, [%s]; the prime side as a finite sum compiled, [F1]; the data file and the three theorems of the window in Lean compiled, [F2]; '
          'the proof in part, [P2]: of the plan’s %s lemmas, compiled at %s on %s: %s; not sent: %s (%s). The closing build from source at %s and its one repeat each stopped under the hold, '
@@ -9048,7 +8913,7 @@ def _finding_text_b775_form(f, S, rep, tot):
          'delivery and %s h of the rows left at their lower figures, %s h against %d h, under by %s h, %s (relay data/b776_ceiling.txt). The seat’s read of what the ruling misses printed '
          'to the author before Component 1 and once more before the lock (relay data/b776_misses.txt).' % (
              *[(lambda m_: ('%s to %s' % (m_[0], m_[1]) if m_[0] != m_[1] else '%s' % m_[0]) if isinstance(m_, (list, tuple)) else '%s' % m_)(f['pr_minutes'][i_]) for i_ in (1, 0)],
-             f['pr_step0'], f['pr_lower'], f['pr_ceiling'], f['pr_carried'].lower(), f['pr_upper'], rg_(*f['pr_disp'], 'dispatches').rsplit(' ', 1)[0], K.MAX_DISPATCHES,
+             f['pr_step0'], f['pr_lower'], f['pr_ceiling'], f['pr_carried'].lower(), f['pr_upper'], rg_(*f['pr_disp'], 'dispatches').rsplit(' ', 1)[0], 0,
              rg_(*f['pr_on'], 'dispatches').rsplit(' ', 1)[0], on_max_, rg_(cm_(f['pr_lean'][0]), cm_(f['pr_lean'][1]), 'lines').rsplit(' ', 1)[0],
              f['ce_at'], f['ce_spent'], f['ce_left'], f['ce_sum'], f['ce_ceiling'], f['ce_under'], f['ce_word'].lower()), '',
          '**The three repairs** ((R386)(7)), in Component 1 before the opening pass, each with its planted control read at the commit before the repair and at the repair’s commit, both printed '
@@ -9980,7 +9845,7 @@ def _trail_text_b776_b775mc():
              'data/b776_lv_tag.txt, data/b776_library.txt, data/b776_dispatch_rows.json).' % (
                  len(f['prints']['lines']), sum(1 for x_ in f['prints']['lines'] if x_['kernel'] != 'SIDE-explicit-formula'),
                  sum(1 for x_ in f['prints']['lines'] if x_['kernel'] == 'SIDE-explicit-formula'), ', '.join('%s %s at %s' % (k_, t_, c_) for k_, t_, c_, _s in f['tags']), f['library']['word'].lower(),
-                 f['disp'], K.MAX_DISPATCHES), '',
+                 f['disp'], 0), '',
              '**The ceiling:** the lower sum %s h against the ruled %d h at step zero, within. Read before the lock at %s, %s h spent, the last row '
              'begun, %s, at %s, %s h left of %d, the seat idle %s h, %s (relay data/b776_price.txt, data/b776_ceiling.txt).' % (
                  f['pr_lower'], f['pr_ceiling'], f['ce_at'], f['ce_spent'], ap_(f['ce_row']), f['ce_last'], f['ce_left'], f['ce_ceiling'], f['ce_idle'],
@@ -10395,7 +10260,7 @@ def _trail_text_b776_b775c5():
     st_ = [r_ for r_ in runs_ if r_['item'] in ('b', 'c', 'd', 'e', 'f', 'g')]
     cnt_, repl_, cc_, all_ = _measure_r378()
     gs_, ge_ = _guard_sends(), _guard_events()
-    on_max_ = dict(K.MAX_DISPATCHES_KINDS)['restore']
+    on_max_ = 0   # ### b776 step zero ((R386)(2), (12)): no kind and no cap read
     moved_ = bool(K.WEIL_TAG) and K.EF_MAIN[:8] == (K.RUNNER_COMMIT or '-')[:8]
     mw_ = ('main moved to %s by the gated push and %s cut there after main’s read-back' % (K.EF_MAIN[:8], K.WEIL_TAG[0])) if moved_ else (
         'main not moved and no tag cut, %s' % ('[C11] at %s' % ln_('C11') if 'C11' in le_ else 'by the dispatch tool’s reading'))
@@ -10448,7 +10313,7 @@ def _trail_text_b776_b775c5():
              '[25]; printed in the closing message.', '',
              '**The dispatches:** SIDE-explicit-formula %d of at most %d, %d with the restore on of at most %d, each read by its run id, the exit file governing: %s; none elsewhere (relay '
              'data/b776_dispatch_rows.json).' % (
-                 f['disp_ef'], K.MAX_DISPATCHES, f['tr_on'][0], on_max_, '; '.join('dispatch %d, item %s, the restore %s%s, run %s at %s, %s, %s min' % (
+                 f['disp_ef'], 0, f['tr_on'][0], on_max_, '; '.join('dispatch %d, item %s, the restore %s%s, run %s at %s, %s, %s min' % (
                      r_['n'], r_['item'], r_['restore'], (' (%s)' % r_['kind']) if r_['restore'] == 'on' and r_['kind'] else '', r_['run'], r_['sha'], vs_(r_),
                      '-' if r_['run_min'] is None else r_['run_min']) for r_ in runs_) or 'none'), '',
              '**The reproduction run** ((R386)(12)): rows %d, reproducing %d, differing %d, not run %d, controls %d of %d (relay data/b776_reproduce.txt).' % (
@@ -10545,7 +10410,7 @@ def _trail_text_b776_b775live():
     m10_ = re.search(r"beside b775's ([\d.]+) and b767's ([\d.]+);.*?beside b775's ([\d.]+);.*?beside b775's (\w+);.*?beside b775's (\w+)\.", l42_)
     if not m10_:
         sys.exit('### THE FERRY`S :%d DOES NOT CARRY THE MEASURE`S FIGURES -- NOTHING COMPOSED' % INTEG_FERRY_LINE)
-    if K.EF_MAIN[:8] != K.EF_BASE[:8] or K.WEIL_TAG or K.KERNEL_COMMITS or K.KERNEL_DELETES or K.MAX_DISPATCHES:
+    if K.EF_MAIN[:8] != K.EF_BASE[:8] or K.WEIL_TAG or K.KERNEL_COMMITS or K.KERNEL_DELETES:
         sys.exit('### THE WORKLIST READS A KERNEL MOVED, A TAG, A KERNEL COMMIT, A DELETE OR A DISPATCH, WHERE (R386)(9) AND (12) RULE NONE -- NOTHING COMPOSED')
     gj_ = dict((x_['group'], x_) for x_ in f['led_groups'])
     fm_ = dict((k_, v_) for x_ in f['led_groups'] for k_, v_ in (x_.get('forms') or {}).items())
@@ -10698,7 +10563,7 @@ def _trail_text_b776_b775form():
     tri_ = [r_ for r_ in runs_ if r_['item'] == 'a']
     cnt_, repl_, cc_, all_ = _measure_r378()
     gs_ = _guard_sends()
-    on_max_ = dict(K.MAX_DISPATCHES_KINDS)['restore']
+    on_max_ = 0   # ### b776 step zero ((R386)(2), (12)): no kind and no cap read
     moved_ = bool(K.WEIL_TAG) and K.EF_MAIN[:8] == (K.RUNNER_COMMIT or '-')[:8]
     mw_ = ('main moved to %s by the gated push and %s cut there after main’s read-back' % (K.EF_MAIN[:8], K.WEIL_TAG[0])) if moved_ else (
         'main not moved and no tag cut, %s' % ('[C7] at %s' % ln_('C7') if 'C7' in le_ else '[C8] at %s' % ln_('C8') if 'C8' in le_ else 'by the dispatch tool’s reading'))
@@ -10741,7 +10606,7 @@ def _trail_text_b776_b775form():
              '[25]; printed in the closing message.', '',
              '**The dispatches:** SIDE-explicit-formula %d of at most %d, %d with the restore on of at most %d, each read by its run id, the exit file governing: %s; none elsewhere (relay '
              'data/b776_dispatch_rows.json).' % (
-                 f['disp_ef'], K.MAX_DISPATCHES, f['tr_on'][0], on_max_, '; '.join('dispatch %d, item %s, the restore %s%s, run %s at %s, %s, %s min' % (
+                 f['disp_ef'], 0, f['tr_on'][0], on_max_, '; '.join('dispatch %d, item %s, the restore %s%s, run %s at %s, %s, %s min' % (
                      r_['n'], r_['item'], r_['restore'], (' (%s)' % r_['kind']) if r_['restore'] == 'on' and r_['kind'] else '', r_['run'], r_['sha'], vs_(r_),
                      '-' if r_['run_min'] is None else r_['run_min']) for r_ in runs_) or 'none'), '',
              '**The reproduction run** ((R386)(12)): rows %d, reproducing %d, differing %d, not run %d, controls %d of %d (relay data/b776_reproduce.txt).' % (
@@ -10837,7 +10702,7 @@ def _trail_text_b775_shape():
     cl_ = [r_ for r_ in runs_ if r_['item'] in ('closing', 'repeat')]
     tr2_ = [r_ for r_ in runs_ if r_['item'] in ('trial-on', 'trial-off')]
     cnt_, repl_, cc_, all_ = _measure_r377()
-    on_max_ = dict(K.MAX_DISPATCHES_KINDS)['restore']
+    on_max_ = 0   # ### b776 step zero ((R386)(2), (12)): no kind and no cap read
     moved_ = bool(K.WEIL_TAG) and K.EF_MAIN[:8] == (K.RUNNER_COMMIT or '-')[:8]
     mw_ = ('main moved to %s by the gated push and %s cut there after main’s read-back' % (K.EF_MAIN[:8], K.WEIL_TAG[0])) if moved_ else (
         'main not moved and no tag cut, %s' % ('[C7] at %s' % ln_('C7') if 'C7' in le_ else '[C8] at %s' % ln_('C8') if 'C8' in le_ else 'by the dispatch tool’s reading'))
@@ -10878,7 +10743,7 @@ def _trail_text_b775_shape():
              '[25]; printed in the closing message.', '',
              '**The dispatches:** SIDE-explicit-formula %d of at most %d, %d with the restore on of at most %d, each read by its run id, the exit file governing: %s; none elsewhere (relay '
              'data/b776_dispatch_rows.json).' % (
-                 f['disp_ef'], K.MAX_DISPATCHES, f['tr_on'][0], on_max_, '; '.join('dispatch %d, item %s, the restore %s%s, run %s at %s, %s, %s min' % (
+                 f['disp_ef'], 0, f['tr_on'][0], on_max_, '; '.join('dispatch %d, item %s, the restore %s%s, run %s at %s, %s, %s min' % (
                      r_['n'], r_['item'], r_['restore'], (' (%s)' % r_['kind']) if r_['restore'] == 'on' and r_['kind'] else '', r_['run'], r_['sha'], r_['verdict'] or 'not read',
                      '-' if r_['run_min'] is None else r_['run_min']) for r_ in runs_) or 'none'), '',
              '**The reproduction run** ((R386)(12)): rows %d, reproducing %d, differing %d, not run %d, controls %d of %d (relay data/b776_reproduce.txt).' % (
@@ -10975,7 +10840,7 @@ def _trail_text_b775_form():
     st_ = _stops()
     off_ = [r_ for r_ in sorted(f['runs'], key=lambda r2_: r2_['n']) if r_['item'] in ('closing', 'repeat')]
     cnt_, repl_, c1_, all_ = _measure_b776()
-    on_max_ = dict(K.MAX_DISPATCHES_KINDS)['restore']
+    on_max_ = 0   # ### b776 step zero ((R386)(2), (12)): no kind and no cap read
     rows_ = ['', TRAIL_HEAD(), '',
              '**(R386) ratified.** Its components as the ferry orders them (relay data/b776_ferry.txt), each read below from its bank; the author’s three words of 2026-11-22 and word of '
              '2026-11-21 on the deposits and the keystones banked at step zero, and the author’s four words during the act (relay data/b776_author_words_preseal.txt :23, :26, :29, :32).', '',
@@ -11011,7 +10876,7 @@ def _trail_text_b775_form():
              '[25]; printed in the closing message.', '',
              '**The dispatches:** SIDE-explicit-formula %d of at most %d, %d with the restore on of at most %d, the build from source and its repeat one each, each read by its run id, the exit '
              'file governing: %s; none elsewhere (relay data/b776_dispatch_rows.json).' % (
-                 f['disp_ef'], K.MAX_DISPATCHES, f['tr_on'][0], on_max_, '; '.join('dispatch %d, item %s, the restore %s (%s), run %s at %s, %s, %s min' % (
+                 f['disp_ef'], 0, f['tr_on'][0], on_max_, '; '.join('dispatch %d, item %s, the restore %s (%s), run %s at %s, %s, %s min' % (
                      r_['n'], r_['item'], r_['restore'], r_['kind'] or 'unread', r_['run'], r_['sha'], r_['verdict'] or 'not read', '-' if r_['run_min'] is None else r_['run_min'])
                      for r_ in sorted(f['runs'], key=lambda r2_: r2_['n'])) or 'none'), '',
              '**The reproduction run** ((R386)(11)): rows %d, reproducing %d, differing %d, not run %d, controls %d of %d (relay data/b776_reproduce.txt).' % (
@@ -11122,7 +10987,7 @@ def _trail_text_b776_carried():
               '**The author`s word of 2026-11-20 placed** ((R386)(9)): [T1] at %s, [T2] at %s, [T3] at %s, its upstream field present at its pin, its clause on W-ORD-H2-PI1 the word of 2026-11-21`s (relay data/b776_ledgers.txt).' % (
                   ln_('T1'), ln_('T2'), ln_('T3')), '',
               '**The dispatches:** SIDE-explicit-formula %d of at most %d, %d with the restore on of at most 10, each read by its run id, the exit file governing: %s; none elsewhere (relay data/b776_dispatch_rows.json).' % (
-                  f['disp_ef'], K.MAX_DISPATCHES, f['tr_on'][0], '; '.join('the %s, restore %s, run %s at %s, %s, %s min' % (r_['item'], r_['restore'], r_['run'], r_['sha'], r_['verdict'] or 'not read',
+                  f['disp_ef'], 0, f['tr_on'][0], '; '.join('the %s, restore %s, run %s at %s, %s, %s min' % (r_['item'], r_['restore'], r_['run'], r_['sha'], r_['verdict'] or 'not read',
                                                                                                                           '-' if r_['run_min'] is None else r_['run_min']) for r_ in f['runs']) or 'none'), '',
               '**The reproduction run** ((R386)(12)): rows %d, reproducing %d, differing %d, not run %d, controls %d of %d (relay data/b776_reproduce.txt).' % (
                   f['rp_rows'], f['rp_repro'], f['rp_differs'], f['rp_notrun'], f['rp_ctl'][0], f['rp_ctl'][1]), '',
@@ -11272,8 +11137,9 @@ def _trail_text_b775_kept():
     # ### three kernels (EF_RUNS, SK_RUNS, LV_RUNS), each read by its id, where b773's none stood under b774's name
     # ### b775, Component 4 (the Edit tool, 2026-12-02): (R385)(11)'s none, "Nothing is built and no dispatch is sent", MAX_DISPATCHES 0
     # ### and the four kernels' runs (), where b774's cap of 32 and nine runs stood under b775's name (data/b775_defects.txt (v))
-    ('runner dispatch commands made', K.MAX_DISPATCHES, 'DISPATCHES', 'dispatches', '### (R386)(11): none -- nothing built and no dispatch sent, the worklist`s MAX_DISPATCHES %d and %d runs; MEASURED off the command bank (each dispatch command at a command`s head).' % (K.MAX_DISPATCHES, len(K.EF_RUNS) + len(K.SK_RUNS) + len(K.LV_RUNS) + len(K.M24_RUNS))),
-    ('runner runs read by their ids', K.MAX_DISPATCHES, 'EFRUNS', 'runs', '### (R386)(11): none; MEASURED off the worklist`s EF_RUNS, SK_RUNS, LV_RUNS and M24_RUNS, each ().'),
+    # ### b776 step zero ((R386)(2), the Edit tool, 2026-12-03): the expected figure (R386)(12)'s none, no Lean constant of the worklist read
+    ('runner dispatch commands made', 0, 'DISPATCHES', 'dispatches', '### (R386)(12): none -- nothing built and no dispatch sent; MEASURED off the command bank (each dispatch command at a command`s head).'),
+    ('runner runs read by their ids', 0, 'EFRUNS', 'runs', '### (R386)(12): none; MEASURED off the dispatch bank, none written.'),
 #⟪END⟫
 #⟪SECTION regspec 2⟫
     # ### b771, Component 4 (the Edit tool, 2026-11-28): no branch cut on a kernel ((R381)(8)); b770's push-b770-proof at cc2f3ba8 among the
@@ -11493,7 +11359,7 @@ def _trail_text_b775_kept():
                     REGS=len([p for p in fig_banks if after_reg(first_add(p))]),
                     # ### the runs' count read against the worklist's caps (none at b771, (R381)(8); EF_RUNS and M24_RUNS empty; b771,
                     # ### Component 4, the Edit tool, where b770's eight dispatches stood under b771's name)
-                    EFRUNS=len(K.EF_RUNS) + len(K.SK_RUNS) + len(K.LV_RUNS) + len(K.M24_RUNS),   # ### b774: the three kernels' runs
+                    EFRUNS=0 if not os.path.exists(os.path.join(ROOT, 'data', 'b776_dispatch_rows.json')) else -1,   # ### b776 step zero ((R386)(2)): no run, the dispatch bank absent; -1 where one stands
                     **_b776k(),   # ### b774, Component 4 (the Edit tool, 2026-12-01): the three kernels' figures (regspec section 16)
                     # ### b769, before the lock (the Edit tool, where b768's readers stood under b769's name): main's Lean and commits past the
                     # ### entering main ffefddc6 (EF_BASE); the tags past v0.46 (b768's v0.46 stands at ffefddc6; the carried pattern from v0.46
@@ -11644,7 +11510,7 @@ b775 at its weight and the corrigendum, the price and the ceiling read before th
                     'remote; (6): each of the %d files v0.14.0 lacks building at its toolchain, a tag holding all %d cut, %s, v0.14.0 not moved; no tag '
                     'moved, no kernel branch removed and no push forced; dispatches %d of the cap %d, each read before the next in its kernel: %s. '
                     'SOURCE %s.' % (
-                        ', '.join('%s %s at %s (step %d)' % tuple(t_) for t_ in f['tags']), lt_['builds'], lt_['all'], lt_['tag'], f['disp'], K.MAX_DISPATCHES,
+                        ', '.join('%s %s at %s (step %d)' % tuple(t_) for t_ in f['tags']), lt_['builds'], lt_['all'], lt_['tag'], f['disp'], 0,
                         ', '.join('%s %s' % (n_, v_) for n_, v_ in sorted(f['run_verdicts'].items())), stg_['text']))
     seats.append(stg_)
     # ------------------------------------------------------------------ REGISTERED: (R385)(1), b773 at its weight and the corrigendum (the seat the template appends)
@@ -11912,7 +11778,7 @@ b775 at its weight and the corrigendum, the price and the ceiling read before th
     sw = seat('%s_controls_control.txt' % ACT, '**THE CONTROLS: CASES ')
     keys['CONTROLS'] = ('CERTIFIED -- tools/b776_controls.py BY ITS OWN CONTROLS: %s of %s as wanted, committed before its opening dispatch; %d dispatches of '
                         'the cap %d across SIDE-explicit-formula, SIDE-kernel and SIDE-lv-conservation, each with its read row, one run read before the next '
-                        'in its kernel. SOURCE %s.' % (cc_[1], cc_[0], f['disp'], K.MAX_DISPATCHES, sw['text']))
+                        'in its kernel. SOURCE %s.' % (cc_[1], cc_[0], f['disp'], 0, sw['text']))
 """   # ### b775, Component 4: b774's lines above, kept as a string, not run
     _B771_REPORT_3 = r'''   # ### b775's lines of this section, kept as a string, not run (b776, Component 4)
     rs_ = f['rep_states']
@@ -11968,7 +11834,7 @@ b775 at its weight and the corrigendum, the price and the ceiling read before th
     keys['CONTROLS'] = ('CERTIFIED -- tools/b776_controls.py BY ITS OWN CONTROLS: %d of %d as wanted, committed before its opening dispatch; every run read by its id '
                         'from the downloaded artifact, the exit file governing; %d dispatches of SIDE-explicit-formula of at most %d, %d with the restore on of at '
                         'most %d, with the restore off the closing build %d and its repeat %d; %d in SIDE-dirichlet-mod-24. SOURCE %s.' % (
-                            f['cc_ctl'][0], f['cc_ctl'][1], f['disp_ef'], K.MAX_DISPATCHES, f['tr_on'][0], f['tr_on'][1], len(cl_), len(rr_), f['disp_m24'],
+                            f['cc_ctl'][0], f['cc_ctl'][1], f['disp_ef'], 0, f['tr_on'][0], f['tr_on'][1], len(cl_), len(rr_), f['disp_m24'],
                             sw['text']))
 '''   # ### b771, Component 4: b770's lines of this section above, kept as a string, not run
     _B769_REPORT_3 = r'''
@@ -12039,7 +11905,7 @@ b775 at its weight and the corrigendum, the price and the ceiling read before th
     keys['CONTROLS'] = ('CERTIFIED -- tools/b776_controls.py BY ITS OWN CONTROLS: %d of %d as wanted, committed before its opening dispatch; every run read by its id '
                         'from the downloaded artifact, the exit file governing; %d dispatches of SIDE-explicit-formula of at most %d, %d with the restore on of at '
                         'most %d, with the restore off the closing build %d and its repeat %d; %d in SIDE-dirichlet-mod-24. SOURCE %s.' % (
-                            f['cc_ctl'][0], f['cc_ctl'][1], f['disp_ef'], K.MAX_DISPATCHES, f['tr_on'][0], f['tr_on'][1], len(cl_), len(rr_), f['disp_m24'],
+                            f['cc_ctl'][0], f['cc_ctl'][1], f['disp_ef'], 0, f['tr_on'][0], f['tr_on'][1], len(cl_), len(rr_), f['disp_m24'],
                             sw['text']))
     # ------------------------------------------------------------------ CERTIFIED: (R385)(12), the reproduction run
     sr_ = seat('%s_reproduce.txt' % ACT, '**ROWS ')
@@ -12086,7 +11952,7 @@ b775 at its weight and the corrigendum, the price and the ceiling read before th
     keys['CONTROLS'] = ('CERTIFIED -- tools/b776_controls.py BY ITS OWN CONTROLS: %d of %d as wanted, committed before its opening dispatch; every run read by its id '
                         'from the downloaded artifact, the exit file governing; %d dispatches of SIDE-explicit-formula of at most %d, %d with the restore on of at '
                         'most %d, with the restore off the trial %d, the closing build %d and repeats %d; %d in SIDE-dirichlet-mod-24. SOURCE %s.' % (
-                            f['cc_ctl'][0], f['cc_ctl'][1], f['disp_ef'], K.MAX_DISPATCHES, f['tr_on'][0], f['tr_on'][1], len(tf_), len(cl_), len(rr_),
+                            f['cc_ctl'][0], f['cc_ctl'][1], f['disp_ef'], 0, f['tr_on'][0], f['tr_on'][1], len(tf_), len(cl_), len(rr_),
                             f['disp_m24'], sw['text']))
     # ------------------------------------------------------------------ CERTIFIED: (R385)(12), the reproduction run
     sr_ = seat('%s_reproduce.txt' % ACT, '**ROWS ')
@@ -12125,7 +11991,7 @@ b775 at its weight and the corrigendum, the price and the ceiling read before th
     keys['CONTROLS'] = ('CERTIFIED -- tools/b776_controls.py BY ITS OWN CONTROLS: %d of %d as wanted, committed before its opening dispatch; every run read by its id from the downloaded '
                         'artifact, the exit file governing, %d dispatches in SIDE-explicit-formula of at most %d, %d with the restore on of at most %d, the build from source and its '
                         'repeat one each, and none elsewhere. SOURCE %s.' % (
-                            f['cc_ctl'][0], f['cc_ctl'][1], f['disp_ef'], K.MAX_DISPATCHES, f['tr_on'][0], f['tr_on'][1], sw['text']))
+                            f['cc_ctl'][0], f['cc_ctl'][1], f['disp_ef'], 0, f['tr_on'][0], f['tr_on'][1], sw['text']))
     # ------------------------------------------------------------------ CERTIFIED: (R385)(11), the reproduction run
     sr_ = seat('%s_reproduce.txt' % ACT, '**ROWS ')
     keys['REPRO'] = ('CERTIFIED -- THE RESEARCH INSTRUMENTS REPRODUCED: tools/research/reproduce.py’s full run in the foreground, rows %d, reproducing %d, differing %d, not run %d (%s), '
@@ -12246,7 +12112,7 @@ b775 at its weight and the corrigendum, the price and the ceiling read before th
                      'the upper sum %s h, dispatches from %d to the cap %d, the last row begun by %s; the ceiling read before the lock at %s: %s h spent from '
                      'the opening row, the last row begun, %s, at %s, %s h from the opening row, %s h left of %d, idle %s h, the close at the table’s %s h, '
                      '%s h from the opening row: %s. SOURCE %s ; %s.' % (
-                         f['pr_step0'], f['pr_lower'], f['pr_ceiling'], f['pr_upper'], f['pr_disp'], K.MAX_DISPATCHES, f['pr_last'], f['ce_at'], f['ce_spent'],
+                         f['pr_step0'], f['pr_lower'], f['pr_ceiling'], f['pr_upper'], f['pr_disp'], 0, f['pr_last'], f['ce_at'], f['ce_spent'],
                          f['ce_row'], f['ce_last'], f['ce_last_h'], f['ce_left'], f['ce_ceiling'], f['ce_idle'], f['ce_table'], f['ce_close'],
                          f['ce_word'].lower(), sq['text'], sce['text']))
     seats.extend([sq, sce])
@@ -12378,7 +12244,7 @@ b775 at its weight and the corrigendum, the price and the ceiling read before th
                      'against the ceiling %d h with %s h in reserve, the upper sum %s h, no dispatch, the cap %d; no item of (4) to (6) begun after %s; the ceiling '
                      'read before the lock at %s: %s h spent from the opening row, the last item of (4) to (6) entered at %s, %s h from the opening row, %s h left '
                      'of %d with the reserve %d h, the close at b775’s %s h from its lock, %s h from the opening row: %s. SOURCE %s ; %s.' % (
-                         f['pr_step0'], f['pr_lower'], f['pr_ceiling'], f['pr_reserve'], f['pr_upper'], K.MAX_DISPATCHES, f['pr_last'],
+                         f['pr_step0'], f['pr_lower'], f['pr_ceiling'], f['pr_reserve'], f['pr_upper'], 0, f['pr_last'],
                          f['ce_at'], f['ce_spent'], f['ce_last'], f['ce_last_h'], f['ce_left'], f['ce_ceiling'], f['ce_reserve'], f['ce_b775'], f['ce_close'],
                          f['ce_word'].lower(), sq['text'], sce['text']))
     seats.extend([sq, sce])
