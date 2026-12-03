@@ -1,0 +1,297 @@
+# -*- coding: utf-8 -*-
+"""tools/b776_gate.py -- b776, (R386)(6)(b) AND b775's PART 2 (S)(3): THE GATE, LINES (a) TO (e), FOR THE CRITERION PAPER, THE CONTROL
+PAPER AND A PLACE TO STAND, IN THAT ORDER, EACH IN THE EDITION WRITTEN UNDER (R386)(4). Written by the Write tool and committed before any
+run of it.
+
+  python -X utf8 -I -u tools/b776_gate.py controls                  the planted controls, each naming what it plants
+  python -X utf8 -I -u tools/b776_gate.py check <CRIT|CTRL|APTS> [--bank]
+                                                                     the lines printed; --bank writes data/b776_gate_<key>.txt and
+                                                                     data/b776_sweep_<key>.txt (mode x), refused where an earlier
+                                                                     paper of (6)(b)'s order has no gate bank
+
+(a) to (c): b775's gate tool's own readers (tools/b775_gate.py line_a, line_b, line_c and report), its lines unchanged; the report's head
+    and its lines (d) to (f) replaced, each marker found once or nothing is printed.
+(d) THE FRAME: the paper's paragraph of part 4's block [FP] (data/b776_sources_frame.txt :73-:75) as written; FP-3 after the read :76
+    orders, each chapter pointer read at its chapter in the edition (A Place to Stand is refused here until that read is banked).
+(e) MUTUAL LIGHT: b775's sweep (tools/b775_sweep.py report) of the edition against each paper then inside the gated repository's clone
+    (the worklist's GATED_DIR, clean and at its remote's main), banked for the navigator's read; it decides nothing.
+BESIDE THE GATE, by data/b776_misses.txt (11): the order W-ORD-STANDING-IN-ONE-PLACE (OPEN_TRAILS :19781), its condition quoted from the
+    ledger at HEAD, and the paper's own list by the order's bank's matcher (tools/b773_standing.py A_LIT and B_LIT, the WORD reading
+    beside), listed and not classed; the criterion paper, One Page itself, is not the order's object and its count alone is printed.
+(f) THE AUTHOR'S WORD: awaited after (a) to (e) are printed; the tool enters nothing.
+No identifier stands in a bank: the needles of b775's gate (live) and this act's address scan are read before it is written.
+"""
+import hashlib
+import io
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+
+T = os.path.dirname(os.path.abspath(__file__))
+RELAY = os.path.dirname(T)
+sys.path.insert(0, T)
+sys.path.insert(0, os.path.join(T, 'standing'))
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+import b775_gate as G             # noqa: E402
+import b775_sweep as SW           # noqa: E402
+import b775_safe_leanmap as LM    # noqa: E402
+import b775_safe_papermap as PM   # noqa: E402
+import b773_standing as STD       # noqa: E402
+import b776_worklist as K         # noqa: E402
+import b776_keys as KT            # noqa: E402
+import orders as O                # noqa: E402
+
+NL = '\n'
+ROOT = 'D:/'
+ORDER = ('CRIT', 'CTRL', 'APTS')                                  # ### (R386)(6)(b)
+IDX = {'APTS': 0, 'CRIT': 1, 'CTRL': 2}                            # ### data/b776_editions.json papers, (4)'s order
+FP = {'CRIT': 'FP-1', 'CTRL': 'FP-2', 'APTS': 'FP-3'}
+TITLES = {'CRIT': 'Weil Positivity Is Equivalent to the Riemann Hypothesis', 'CTRL': 'The Epstein Control Object at Discriminant −23',
+          'APTS': 'A Place to Stand'}                                # ### (R386)'s head, ferry :5
+PART4, FP_LINES, FP3_ORDER_LINE = 'data/b776_sources_frame.txt', (73, 74, 75), 76
+FP_RX = re.compile(r'^\s*(FP-\d), (.+?): "(.*)"\s*$')
+FP3_READ = 'data/b776_fp3_read.txt'
+ORDER_NAME, ORDER_LINE = 'W-ORD-STANDING-IN-ONE-PLACE', 19781
+COND_RX = re.compile(r'its condition: (.*)$')
+GATE_HEAD = 'b775 -- (S)(3) THE GATE, LINES (a) TO (c), FOR TEXT '
+SWEEP_HEAD = 'b775 -- (S)(5) THE SWEEP FOR MUTUAL LIGHT, FOR THE ENTERING TEXT '
+D_MARK = '## (d) THE FRAME: owed, one paragraph banked with the entry and not printed in the paper'
+E_MARK = '## (e) MUTUAL LIGHT: <<E>>'
+F_MARK = '## (f) THE AUTHOR`S WORD: owed, after (a) to (e) are printed'
+V_MARK = ' ; (d) TO (f) OWED.**'
+
+
+def die(m):
+    sys.exit('### ' + m + ' -- NOTHING PRINTED AND NOTHING BANKED')
+
+
+def utc():
+    return time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+
+
+def sha(b):
+    return hashlib.sha256(b if isinstance(b, bytes) else b.encode('utf-8')).hexdigest()
+
+
+def rel(p):
+    return os.path.join(RELAY, *p.split('/'))
+
+
+def git(repo, *a):
+    r = subprocess.run(['git', '-C', repo] + list(a), capture_output=True)
+    return r.returncode, r.stdout
+
+
+def frame_paragraphs(lines):
+    out = {}
+    for n in FP_LINES:
+        m = FP_RX.match(lines[n - 1])
+        if m:
+            out[m.group(1)] = (n, m.group(2), m.group(3))
+    return out
+
+
+def standing_list(text):
+    """the order's bank's matcher, b773's own: a line listed by the LITERAL reading, tagged WORD where the word reading also holds"""
+    out = []
+    for i, l in enumerate(text.split(NL), 1):
+        a, b = STD.terms(l, STD.A_LIT, STD.B_LIT)
+        if a and b:
+            aw, bw = STD.terms(l, STD.A_WORD, STD.B_WORD)
+            out.append((i, a, b, bool(aw and bw), l))
+    return out
+
+
+def splice(rep, key, title, frame, sweep_line, order_lines, tail):
+    L = rep.rstrip(NL).split(NL)
+    if not L[0].startswith(GATE_HEAD):
+        die('THE GATE REPORT`S HEAD NOT FOUND')
+    L[0] = 'b776 -- (S)(3) THE GATE, LINES (a) TO (e), FOR %s (%s, %s) at %s, by tools/b776_gate.py through tools/b775_gate.py`s readers' % (
+        key, title, L[0][len(GATE_HEAD):].split(' (', 1)[1].split(') at ')[0] if ' (' in L[0] else '', utc())
+    for mk in (D_MARK, E_MARK, F_MARK):
+        if L.count(mk) != 1:
+            die('THE MARKER %r FOUND %d TIMES' % (mk[:30], L.count(mk)))
+    i = L.index(D_MARK)
+    L[i:i + 3] = frame + [sweep_line] + order_lines + ['## (f) THE AUTHOR`S WORD: awaited, after (a) to (e) are printed ((R386)(6)(c)); this tool enters nothing']
+    if not L[-1].endswith(V_MARK) or L[-1].count(V_MARK) != 1:
+        die('THE GATE REPORT`S VERDICT NOT IN ITS FORM')
+    L[-1] = L[-1][:-len(V_MARK)] + tail
+    L[-1] = L[-1].replace('THE GATE FOR TEXT %s:' % key, 'THE GATE FOR %s (%s):' % (title, key), 1)
+    return NL.join(L) + NL
+
+
+def ids_hit(s):
+    hit = G.needles_in(s, G.live_ids())
+    low = s.lower()
+    return hit + [('id%d' % n) for n, x in enumerate(KT.ids()) if x and x.lower() in low]
+
+
+def clone_state():
+    gd = K.GATED_DIR
+    _r, st = git(gd, 'status', '--porcelain', '--untracked-files=all')
+    _r, h = git(gd, 'rev-parse', 'HEAD')
+    _r, om = git(gd, 'rev-parse', 'origin/main')
+    return gd, st.decode().strip(), h.decode().strip(), om.decode().strip()
+
+
+def check(key, bank):
+    if key not in ORDER:
+        die('THE KEY %s IS NOT ONE OF %s' % (key, ', '.join(ORDER)))
+    earlier = [k for k in ORDER[:ORDER.index(key)] if not os.path.exists(rel('data/b776_gate_%s.txt' % k))]
+    if bank and earlier:
+        die('(R386)(6)(b)`S ORDER: %s PUT TO THE GATE BEFORE %s' % (', '.join(earlier), key))
+    eds = json.load(io.open(rel('data/b776_editions.json'), encoding='utf-8'))['papers']
+    pb = eds[IDX[key]]
+    path = pb['edition']
+    rc, blob = git(K.PP, 'show', 'HEAD:%s' % path)
+    if rc != 0:
+        die('%s NOT AT THE PAPERS` HEAD' % path)
+    work = open(os.path.join(K.PP, *path.split('/')), 'rb').read()
+    if work != blob or not sha(blob).startswith(pb['comp_sha'][:16]):
+        die('%s: THE WORKING FILE, THE BLOB AT HEAD AND THE EDITIONS BANK DO NOT AGREE' % path)
+    text = blob.decode('utf-8')
+    P4 = io.open(rel(PART4), encoding='utf-8').read().split(NL)
+    fps = frame_paragraphs(P4)
+    n, ftitle, para = fps[FP[key]]
+    if ftitle != TITLES[key]:
+        die('PART 4 :%d NAMES %r, NOT %r' % (n, ftitle, TITLES[key]))
+    if key == 'APTS':
+        if not os.path.exists(rel(FP3_READ)):
+            die('FP-3`S CHAPTER READ OWED (part 4 :%d): %s NOT BANKED' % (FP3_ORDER_LINE, FP3_READ))
+        die('FP-3`S STRIKING NOT YET IN THIS TOOL: THE TOOL IS EDITED AND COMMITTED WITH THE READ BEFORE A PLACE TO STAND IS PUT')
+    frame = ['## (d) THE FRAME: %s, part 4 :%d (relay %s), banked here with the entry and printed in no paper' % (FP[key], n, PART4), '  ' + para]
+    # ### (e)
+    gd, st, h, om = clone_state()
+    if st or h != om:
+        die('THE GATED CLONE NOT CLEAN AT ITS REMOTE`S MAIN (status %s ; HEAD %s ; origin/main %s)' % (bool(st), h[:8], om[:8]))
+    inside = PM.papers_in(gd)
+    et = PM.title_of(text) or key
+    same = [p for p in inside if PM.fold(p[1]) == PM.fold(et)]
+    inside = [p for p in inside if p not in same]
+    srep = SW.report(key, et, text, inside, LM.Kernels(ROOT), SW.read_claims(), same)
+    SL = srep.rstrip(NL).split(NL)
+    if not SL[0].startswith(SWEEP_HEAD):
+        die('THE SWEEP REPORT`S HEAD NOT FOUND')
+    SL[0] = 'b776 -- (S)(5) THE SWEEP FOR MUTUAL LIGHT, FOR %s (%s) AGAINST THE %d PAPER(S) INSIDE THE GATED REPOSITORY`S CLONE AT %s, at %s, by ' \
+            'tools/b776_gate.py through tools/b775_sweep.py`s report (the claims of (S)(5)(iv): relay data/b775_claims.txt). It prints; it decides nothing.' % (
+                key, et, len(inside), h[:8], utc())
+    srep = NL.join(SL) + NL
+    sverdict = SL[-1].strip('#* ').rstrip('.')
+    sweep_line = '## (e) MUTUAL LIGHT: banked for the navigator`s read, relay data/b776_sweep_%s.txt; the papers inside at the clone`s %s: %s ; its verdict: %s' % (
+        key, h[:8], ' ; '.join('*%s*' % p[1] for p in inside) or 'NONE', sverdict)
+    # ### beside the gate: the order and the paper's own list
+    OT = O.trail('HEAD')
+    ol = OT[ORDER_LINE - 1]
+    m = COND_RX.search(ol)
+    ro = dict(O.read(OT)).get(ORDER_NAME)
+    if not (ol.startswith('`%s`' % ORDER_NAME) and m and ro and ro['entry'] == ORDER_LINE):
+        die('THE ORDER %s NOT READ AT OPEN_TRAILS :%d' % (ORDER_NAME, ORDER_LINE))
+    sl = standing_list(text)
+    order_lines = ['## BESIDE THE GATE (relay data/b776_misses.txt (11)): THE ORDER %s (OPEN_TRAILS :%d, %s), its condition as the ledger writes it: "%s"' % (
+        ORDER_NAME, ORDER_LINE, ro['status'], m.group(1))]
+    if key == 'CRIT':
+        order_lines.append('  the criterion paper is One Page itself, the place the order names and not its object: its lines by the order`s matcher %d '
+                           '(WORD %d), not listed' % (len(sl), sum(1 for x in sl if x[3])))
+    else:
+        order_lines.append('  the paper`s own list by the order`s bank`s matcher (tools/b773_standing.py, LITERAL; WORD beside), listed and not classed: '
+                           'LINES %d, WORD %d' % (len(sl), sum(1 for x in sl if x[3])))
+        order_lines += ['    :%d | %s | %s | %s | %s' % (i, ' + '.join(a), ' + '.join(b), 'WORD' if w else 'LITERAL ONLY', l.strip()[:320]) for i, a, b, w, l in sl]
+    tail = (' ; (d) THE FRAME %s BANKED HERE ; (e) THE SWEEP AGAINST %d PAPER(S) INSIDE BANKED FOR THE NAVIGATOR`S READ%s ; THE ORDER %s: %s ; '
+            '(f) THE AUTHOR`S WORD AWAITED.**' % (FP[key], len(inside), ', (i) TO (iii) VACUOUS' if not inside else '', ORDER_NAME,
+                                                   ('NOT ITS OBJECT, %d LINES BY ITS MATCHER' % len(sl)) if key == 'CRIT' else ('LINES LISTED %d, NOT CLASSED' % len(sl))))
+    rep = G.report(key, path, G.line_a(text), G.line_b(key, text, G.Kern(ROOT), G.jload(G.REACH)), G.line_c(text, G.pp_bibliography()), sweep='<<E>>')
+    out = splice(rep, key, TITLES[key], frame, sweep_line, order_lines, tail)
+    hdr = ('### the edition: %s, %d bytes, sha256 %s, at the papers` HEAD %s, equal to its working file and to the editions bank`s composition'
+           % (path, len(blob), sha(blob)[:16], git(K.PP, 'rev-parse', '--short=8', 'HEAD')[1].decode().strip()))
+    out = out.split(NL, 1)[0] + NL + hdr + NL + out.split(NL, 1)[1]
+    for s in (out, srep):
+        if ids_hit(s):
+            die('A REPORT CARRIES AN IDENTIFIER (%d kind(s))' % len(ids_hit(s)))
+    print(out, end='')
+    print('### the sweep, its verdict: %s' % sverdict)
+    if bank:
+        for nm, s in (('data/b776_gate_%s.txt' % key, out), ('data/b776_sweep_%s.txt' % key, srep)):
+            with open(rel(nm), 'x', encoding='utf-8', newline='\n') as f:
+                f.write(s)
+            print('written %s' % nm)
+    return 0
+
+
+# ================================================================================ THE PLANTED CONTROLS
+def controls():
+    cases = []
+
+    def case(w, f):
+        try:
+            v = bool(f())
+        except SystemExit as e:
+            v, w = False, w + ' [exit %s]' % str(e)[:80]
+        except Exception as e:      # noqa: BLE001 -- a control that raises reads NOT AS WANTED with its reason
+            v, w = False, w + ' [raised %s]' % type(e).__name__
+        cases.append((w, v))
+    P4 = io.open(rel(PART4), encoding='utf-8').read().split(NL)
+    fps = frame_paragraphs(P4)
+    case('part 4`s three frame paragraphs read, each titled as (R386)`s head names its paper',
+         lambda: sorted(fps) == ['FP-1', 'FP-2', 'FP-3'] and all(fps[FP[k]][1] == TITLES[k] for k in ORDER))
+    case('part 4 :76 is FP-3`s ordered read', lambda: P4[FP3_ORDER_LINE - 1].strip().startswith('For FP-3, each chapter pointer is read at its chapter'))
+    case('the order`s matcher lists b773`s positive control and leaves its plain sentence',
+         lambda: [x[0] for x in standing_list('The Riemann Hypothesis is equivalent to h2_sign\nThe Riemann Hypothesis.\nWeil positivity holds on classK.')] == [1, 3])
+    case('the order`s matcher tags WORD where the word reading holds, LITERAL ONLY where a term stands inside a word',
+         lambda: [x[3] for x in standing_list('The RH is proved.\nOVERHEAD theorem')] == [True, False])
+    head = '| Label | Claim | Declaration | Kernel and tag | File and line | Grade | Status |\n|---|---|---|---|---|---|---|\n'
+    good = '| C1 | the class | `B321.classK` | SIDE-explicit-formula v0.47 | `SIDEExplicitFormula/H2Sign.lean` :24 | definition | definition |\n'
+    contrib = '*Computational workflow assisted by various LLM instances. Mathematical content, strategies of argument, and editorial decisions are the author\'s.*\n'
+    paper = ('# A Paper\n\nThe head line.\n\n## 1. The Result\n\nBody text.\n\n## Correspondence\n\n' + head + good +
+             '\n## For readers of the deposited edition\n\nnone.\n\n## Glossary\n\nterm.\n\n## References\n\n- B. Third. A work. 1990. Read at content.\n\n' + contrib)
+    a, c = G.line_a(paper), G.line_c(paper)
+    b = G.line_b('PX', paper, G.Kern(ROOT), dict(facts=dict(G.jload(G.REACH)['facts']), names=[]))
+    rep = G.report('PX', 'x.md', a, b, c, sweep='<<E>>')
+    sp = splice(rep, 'PX', 'A Paper', ['## (d) THE FRAME: planted'], '## (e) MUTUAL LIGHT: planted', ['## BESIDE THE GATE: planted'], ' ; PLANTED TAIL.**')
+    case('the gate report`s head and its lines (d) to (f) spliced, each marker once, the verdict`s tail replaced',
+         lambda: sp.split(NL)[0].startswith('b776 -- (S)(3) THE GATE, LINES (a) TO (e), FOR PX (A Paper') and '## (d) THE FRAME: planted' in sp
+         and '## (e) MUTUAL LIGHT: planted' in sp and 'owed' not in sp.split('## (d)')[1] and sp.rstrip().endswith('; PLANTED TAIL.**')
+         and 'THE GATE FOR A Paper (PX):' in sp)
+    case('PLANTED: a report missing its (e) marker refused', lambda: _refused(lambda: splice(rep.replace(E_MARK, '## (e) x'), 'PX', 'A', [], '', [], ' .**')))
+    srep = SW.report('PX', 'A Paper', paper, [], LM.Kernels(ROOT), SW.read_claims(), [])
+    case('the sweep with no paper inside: (i) to (iii) vacuous, its head in b775`s form',
+         lambda: srep.startswith(SWEEP_HEAD) and 'PAPERS INSIDE 0, SO (i) TO (iii) ARE VACUOUS' in srep)
+    case('PLANTED: a report carrying a planted identifier of the live needles refused',
+         lambda: G.needles_in('by Planted Author Name', dict(name='Planted Author Name')) == ['name'])
+    case('the order of (6)(b): CRIT first, then CTRL, then APTS', lambda: ORDER == ('CRIT', 'CTRL', 'APTS'))
+    case('the order`s line at OPEN_TRAILS :19781 read, its condition found, OPEN at its entry',
+         lambda: COND_RX.search(O.trail('HEAD')[ORDER_LINE - 1]) and dict(O.read(O.trail('HEAD')))[ORDER_NAME]['entry'] == ORDER_LINE)
+    gd, st, h, om = clone_state()
+    case('the gated clone clean and at its remote`s main', lambda: st == '' and h == om and len(h) == 40)
+    eds = json.load(io.open(rel('data/b776_editions.json'), encoding='utf-8'))['papers']
+    case('the editions bank`s papers for CRIT, CTRL and APTS', lambda: [eds[IDX[k]]['edition'] for k in ORDER] == [
+        'day1/ONE_PAGE_PROOF_v3_1.md', 'phase1.5/spectral/THE_EPSTEIN_CONTROL_OBJECT_v1_1.md', 'day1/A_Place_to_Stand_v6_1.md'])
+    ok = 0
+    for i, (w, v) in enumerate(cases, 1):
+        ok += v
+        print('  (%d) %-120s %s' % (i, w, 'AS WANTED' if v else 'NOT AS WANTED'))
+    print('### ### **THE GATE TOOL`S CONTROLS: %d OF %d AS WANTED.**' % (ok, len(cases)))
+    return 0 if ok == len(cases) else 1
+
+
+def _refused(f):
+    try:
+        f()
+    except SystemExit:
+        return True
+    return False
+
+
+def main(argv):
+    if argv[:1] == ['controls']:
+        return controls()
+    if argv[:1] == ['check'] and len(argv) >= 2:
+        return check(argv[1], '--bank' in argv)
+    sys.exit(__doc__)
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))
