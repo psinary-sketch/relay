@@ -55,6 +55,7 @@ TITLES = {'CRIT': 'Weil Positivity Is Equivalent to the Riemann Hypothesis', 'CT
 PART4, FP_LINES, FP3_ORDER_LINE = 'data/b776_sources_frame.txt', (73, 74, 75), 76
 FP_RX = re.compile(r'^\s*(FP-\d), (.+?): "(.*)"\s*$')
 FP3_READ = 'data/b776_fp3_read.txt'
+AMEND1 = 'data/b776_amend1.json'   # ### amendment 1 to (R386) (iii): the control paper's v1.1 composed again, its size and digest
 ORDER_NAME, ORDER_LINE = 'W-ORD-STANDING-IN-ONE-PLACE', 19781
 COND_RX = re.compile(r'its condition: (.*)$')
 GATE_HEAD = 'b775 -- (S)(3) THE GATE, LINES (a) TO (c), FOR TEXT '
@@ -146,6 +147,12 @@ def check(key, bank):
         die('(R386)(6)(b)`S ORDER: %s PUT TO THE GATE BEFORE %s' % (', '.join(earlier), key))
     eds = json.load(io.open(rel('data/b776_editions.json'), encoding='utf-8'))['papers']
     pb = eds[IDX[key]]
+    if key == 'CTRL' and os.path.exists(rel(AMEND1)):
+        # ### amendment 1 (iii), by the author's word on question 3: v1.1 composed again with S13.2 in S13.1's place, its digest in its own bank
+        am = json.load(io.open(rel(AMEND1), encoding='utf-8'))
+        if not (am.get('written') and am.get('equal') and am.get('edition') == pb['edition']):
+            die('THE AMENDMENT`S BANK %s DOES NOT READ v1.1 WRITTEN AT ITS EXPECTED COMPOSITION' % AMEND1)
+        pb = dict(pb, comp_sha=am['comp_sha'])
     path = pb['edition']
     rc, blob = git(K.PP, 'show', 'HEAD:%s' % path)
     if rc != 0:

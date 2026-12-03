@@ -662,11 +662,186 @@ def frame(mode):
     return 0
 
 
+# ================================================================================ AMENDMENT 1 TO (R386): SRC-51
+# ### Written by the Edit tool after the author's word on question 3 (data/b776_author_words_preseal.txt :15-:28, amendment 1 (i)) and
+# ### committed before its run. find3: SRC-51 alone, by the size and the digest opening the amendment gives, at the same place with the same
+# ### controls as find2; data/b776_sources_find_3.txt. amend1: the row FOUND enters the bank of (5) as part 4's rows did (data/b776_sources.txt,
+# ### a section appended after its verdict, nothing above it changed; .json a key added) and BIBLIOGRAPHY.md a row in section 8's form,
+# ### appended after the table's last row (:334), the key `Stark1975`, which the file holds at :259 (TITLE-UNVERIFIED, not read), taking a
+# ### second row under that key as section 8 does for a key held above. Not FOUND, or found with another digest: nothing written, and the
+# ### closing says (ii) does not apply and S13.1 stays returned.
+BANK3 = os.path.join(D, 'b776_sources_find_3.txt')
+ASK3 = (('SRC-51', 1, 892352, '94378db3bba5d58f'),)
+AMEND_NEEDLE = ('(i) SRC-51: H. M. Stark, On complex quadratic fields with class-number two, Math. Comp. 29 (1975), 289-302. Read at text by the '
+                'navigator on 3 December: the abstract, and §1 with Theorem 1 (if h(d) = 2, d is one of eighteen discriminants, the largest -427) '
+                'and Theorem 2. The author\'s file, 892352 bytes, sha256 opening 94378db3bba5d58f')
+S51_KEY = 'Stark1975'
+S51_WORK = 'Stark, On complex quadratic fields with class-number two, Math. Comp. 29 (1975)'
+S51_READ = 'Read at text, 3 Dec: the abstract, and §1 with Theorem 1 (if h(d) = 2, d is one of eighteen discriminants, the largest -427) and Theorem 2'
+MATTUCK_ROW = '| `MattuckTate1958` |'
+
+
+def _words_has_amendment():
+    return io.open(WORDS, encoding='utf-8').read().count(AMEND_NEEDLE) == 1
+
+
+def find3():
+    rel3 = os.path.relpath(BANK3, ROOT).replace(os.sep, '/')
+    if os.path.exists(BANK3):
+        sys.exit('### %s STANDS -- NOTHING WRITTEN (refused where the bank stands)' % rel3)
+    if not _words_has_amendment():
+        sys.exit('### AMENDMENT 1 (i) NOT READ ONCE IN THE WORDS BANK -- NOTHING ASKED, NOTHING WRITTEN')
+    t0 = time.time()
+    ctl = [(n, 0, z, w) for n, z, w in PARTS] + [(PLANT[0], 0, PLANT[1], PLANT[2])]
+    root, how = root_folder()
+    if root is None:
+        sys.exit('### THE DOWNLOADS FOLDER IS NOT FOUND (neither the known-folder entry nor the profile default) -- NOTHING WRITTEN')
+    bysize, nfiles = walk_sizes(root, set(z for _l, _k, z, _w in list(ASK3) + ctl))
+    digests = {}
+
+    def verdict(z, w):
+        cands = []
+        for p in bysize.get(z, []):
+            try:
+                h = digests.get(p) or digests.setdefault(p, sha(p))
+                mt = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(os.path.getmtime(p)))
+            except OSError:
+                continue
+            cands.append((os.path.relpath(p, root).count(os.sep), mt, h))
+        good = [c for c in cands if c[2].startswith(w)]
+        hs = sorted(set(c[2] for c in good))
+        if len(hs) == 1:
+            g = sorted(good)[0]
+            return 'FOUND', hs[0], 'candidates of the size %d, opening as given %d (one digest) ; the first at depth %d, modified %s' % (
+                len(cands), len(good), g[0], g[1])
+        if not cands:
+            return 'NOT ENTERED', '', 'no file of that size at the place'
+        if not good:
+            return 'NOT ENTERED', '', 'files of that size %d, none opening as given (%s)' % (len(cands), ', '.join(sorted(set(c[2][:16] for c in cands))))
+        return 'NOT ENTERED', '', 'files of that size opening as given with %d distinct digests' % len(hs)
+
+    out = ['b776 -- AMENDMENT 1 TO (R386), (i): THE THIRD FORM OF THE FINDER, SRC-51 ASKED ALONE BY THE SIZE AND THE DIGEST OPENING THE AMENDMENT GIVES (%s)' % time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+           '### written by tools/b776_sources.py find3, committed before its run, after the author`s word on question 3 (data/b776_author_words_preseal.txt :21-:28).',
+           '### The place: the account`s downloads folder, resolved by %s, walked once at every depth by os.scandir (%d files), as the second form walked it.' % (how, nfiles),
+           '### No folder name, file name or path printed: a candidate by its depth, its modification time (UTC) and its sha256.',
+           '### rows: the row | the file`s number in the row | size | the opening given | VERDICT | the full sha256 | how', '',
+           '## THE CONTROLS (the delivery`s four parts, each wanted FOUND; one planted ask, part 1`s size with a digest opening 00000000, wanted NOT ENTERED)']
+    ctl_ok = 0
+    for n, _k, z, w in ctl:
+        v, h, how_ = verdict(z, w)
+        want = 'NOT ENTERED' if n == 'planted' else 'FOUND'
+        ctl_ok += (v == want)
+        out.append('  %-8s | %s bytes | %s | %s, wanted %s -- %s | %s | %s' % (n, format(z, ','), w, v, want, 'AS WANTED' if v == want else 'OTHERWISE', h or '-', how_))
+    out += ['', '## THE FILE ASKED']
+    found = 0
+    for lab, k, z, w in ASK3:
+        v, h, how_ = verdict(z, w)
+        found += (v == 'FOUND')
+        out.append('  %-6s | file %d | %s bytes | %s | %s | %s | %s' % (lab, k, format(z, ','), w, v, h or '-', how_))
+    void = ctl_ok != len(ctl)
+    out += ['', '### ### **SOURCES, THE THIRD FORM: FILES ASKED %d ; FOUND %d ; NOT ENTERED %d ; CONTROLS %d OF %d AS WANTED%s ; WALKED %d FILES ; %d s.**' % (
+        len(ASK3), found, len(ASK3) - found, ctl_ok, len(ctl), ' -- EVERY VERDICT VOID' if void else '', nfiles, round(time.time() - t0))]
+    text = '\n'.join(out) + '\n'
+    print(text, end='')
+    if void:
+        sys.exit('### A CONTROL OTHERWISE THAN WANTED -- THE BANK NOT WRITTEN')
+    with io.open(BANK3, 'x', encoding='utf-8', newline='\n') as f:
+        f.write(text)
+    back = io.open(BANK3, encoding='utf-8').read()
+    print('  written %s: %d lines, read back %s' % (rel3, back.count('\n'), 'EQUAL' if back == text else 'DIFFERS'))
+    return 0 if found == len(ASK3) else 2
+
+
+def s51_row(h):
+    return ('| `%s` | %s | `READ-AT-CONTENT (NAVIGATOR-SIDE)` — %s (relay `data/b776_sources.txt`, SRC-51, amendment 1 to `(R386)`); the author’s file as '
+            'b776 found it: %s bytes, sha256 `%s` |' % (S51_KEY, _cell(S51_WORK), _cell(S51_READ), format(ASK3[0][2], ','), h))
+
+
+def amend1(mode):
+    K, _SC, _PS, _C = _imports()
+    utc = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+    F3, c3 = _found(BANK3) if os.path.exists(BANK3) else ({}, (0, -1))
+    f = F3.get(('SRC-51', 1))
+    pp = K.PP
+    pp_head = subprocess.run(['git', '-C', pp, 'rev-parse', 'HEAD'], capture_output=True).stdout.decode().strip()
+    base_b = subprocess.run(['git', '-C', pp, 'show', 'HEAD:' + BIB], capture_output=True).stdout
+    work_b = open(os.path.join(pp, BIB), 'rb').read()
+    base = base_b.decode('utf-8')
+    BL = base.split(NL)
+    last = [l for l in BL if l.strip()][-1]
+    held = [i for i, l in enumerate(BL, 1) if l.startswith('| `%s` |' % S51_KEY)]
+    # ### the file read again at the place's top level, or at its depth by the walk where it is not at the top
+    again = None
+    if f:
+        root, _how = root_folder()
+        cands = []
+        with os.scandir(root) as it:
+            for e in it:
+                try:
+                    if e.is_file(follow_symlinks=False) and e.stat(follow_symlinks=False).st_size == f[0]:
+                        cands.append(e.path)
+                except OSError:
+                    continue
+        if not cands:
+            cands = walk_sizes(root, {f[0]})[0].get(f[0], [])
+        again = any(sha(p) == f[1] for p in cands)
+    row = s51_row(f[1]) if f else None
+    new_b = (base + row + NL).encode('utf-8') if row else None
+    sb = io.open(SBANK, encoding='utf-8').read()
+    ctl = [('amendment 1 (i) read once in the words bank (data/b776_author_words_preseal.txt)', _words_has_amendment()),
+           ('the third form`s controls %d of %d' % c3, c3[0] == c3[1] == 5),
+           ('SRC-51 FOUND at 892,352 bytes, its sha256 opening 94378db3bba5d58f (data/b776_sources_find_3.txt)',
+            bool(f) and f[0] == ASK3[0][2] and f[1].startswith(ASK3[0][3])),
+           ('the file read again, its digest equal', again is True),
+           ('BIBLIOGRAPHY.md`s working file equal to its blob at the papers` HEAD %s' % pp_head[:8], work_b == base_b and b'\r' not in base_b),
+           ('its last row section 8`s last, `MattuckTate1958` ([B2]), the file ending in a newline', last.startswith(MATTUCK_ROW) and base.endswith(NL)),
+           ('`Stark1975` held once above, at :%s, TITLE-UNVERIFIED' % (held[0] if held else '-'),
+            len(held) == 1 and 'TITLE-UNVERIFIED' in BL[held[0] - 1]),
+           ('the new row: three cells, its backticks paired, no unescaped pipe inside a cell',
+            bool(row) and row.count('`') % 2 == 0 and len(re.findall(r'(?<!\\)\|', row)) == 4),
+           ('the new file the old with one row appended, nothing above it changed', bool(new_b) and new_b.startswith(base_b) and new_b[len(base_b):].count(b'\n') == 1),
+           ('the sources bank`s last line its verdict, no amendment section yet', sb.rstrip(NL).split(NL)[-1].startswith('### ### **SOURCES BANKED:') and 'AMENDMENT 1' not in sb)]
+    ok = all(v for _w, v in ctl)
+    out = ['', '## AMENDMENT 1 TO (R386), (i), BY THE AUTHOR`S WORD ON QUESTION 3 (data/b776_author_words_preseal.txt :21-:28): SRC-51 ENTERED BY ITS BYTES (%s; the papers` HEAD %s before the write)' % (utc, pp_head[:8]),
+           '### written by tools/b776_sources.py amend1, committed before its run; the controls:']
+    out += ['  %-150s %s' % (w, 'AS WANTED' if v else 'NOT AS WANTED') for w, v in ctl]
+    if f:
+        out.append('  SRC-51 | file 1 | %s bytes | %s | modified %s | %s | %s | 2026-12-03 | `%s` held above (:%d, TITLE-UNVERIFIED) | BIBLIOGRAPHY.md :%d' % (
+            format(f[0], ','), f[1], f[2], 'READ AGAIN EQUAL' if again else 'READ AGAIN OTHERWISE', S51_READ + '.', S51_KEY, held[0] if held else 0,
+            base.count(NL) + 1))
+    v = ('### ### **AMENDMENT 1 (i): SRC-51 %s ; BIBLIOGRAPHY.md %d TO %d LINES, SECTION 8 ROWS 53 (`Stark1975` A SECOND ROW) ; (ii) %s ; CONTROLS %d OF %d AS WANTED ; %s.**' % (
+        'FOUND AND ENTERED' if f else 'NOT FOUND', base.count(NL), base.count(NL) + 1, 'APPLIES: KEY S13.2 IN S13.1`S PLACE' if f else 'DOES NOT APPLY: S13.1 STAYS RETURNED',
+        sum(1 for _w, x in ctl if x), len(ctl), ('WRITTEN' if mode == 'write' else 'DRY, NOTHING WRITTEN') if ok else 'HELD, NOTHING WRITTEN'))
+    out.append(v)
+    print(NL.join(out))
+    if row:
+        print('  the row, for the read:')
+        print('    ' + row)
+    if mode == 'dry' or not ok:
+        return 0 if ok else 1
+    with open(os.path.join(pp, BIB), 'wb') as fh:
+        fh.write(new_b)
+    back = open(os.path.join(pp, BIB), 'rb').read()
+    with io.open(SBANK, 'a', encoding='utf-8', newline='\n') as fh:
+        fh.write(NL.join(out) + NL)
+    j = json.load(io.open(SJSON, encoding='utf-8'))
+    j['amendment_1'] = dict(at=utc, row='SRC-51', file=1, bytes=f[0], sha256=f[1], modified=f[2], read_again=again, read=S51_READ + '.',
+                            key=S51_KEY, held_at=held[0], bib_line=base.count(NL) + 1, bib_bytes=len(new_b), bib_sha256=_sha_b(new_b))
+    with open(SJSON + '.tmp', 'w', encoding='utf-8', newline='\n') as fh:
+        fh.write(json.dumps(j, indent=1, ensure_ascii=False) + NL)
+    os.replace(SJSON + '.tmp', SJSON)
+    print('  written BIBLIOGRAPHY.md: %d bytes, sha256 %s, read back %s ; appended data/b776_sources.txt ; data/b776_sources.json its key amendment_1' % (
+        len(back), _sha_b(back)[:16], 'EQUAL' if back == new_b else 'DIFFERS'))
+    return 0 if back == new_b else 1
+
+
 def main(argv):
-    if len(argv) == 3 and argv[1] in ('bank', 'frame') and argv[2] in ('dry', 'write'):
-        return bank(argv[2]) if argv[1] == 'bank' else frame(argv[2])
-    if len(argv) != 2 or argv[1] not in ('find', 'find2'):
-        sys.exit('### usage: python -X utf8 -u tools/b776_sources.py find|find2|bank dry|bank write|frame dry|frame write')
+    if len(argv) == 3 and argv[1] in ('bank', 'frame', 'amend1') and argv[2] in ('dry', 'write'):
+        return bank(argv[2]) if argv[1] == 'bank' else (frame(argv[2]) if argv[1] == 'frame' else amend1(argv[2]))
+    if len(argv) != 2 or argv[1] not in ('find', 'find2', 'find3'):
+        sys.exit('### usage: python -X utf8 -u tools/b776_sources.py find|find2|find3|bank dry|bank write|frame dry|frame write|amend1 dry|amend1 write')
+    if argv[1] == 'find3':
+        return find3()
     if argv[1] == 'find2':
         return find2()
     return find()

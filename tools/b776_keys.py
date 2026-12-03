@@ -431,9 +431,127 @@ def run(mode):
     return 0 if all(r['read_back'] and r['source_unchanged'] for r in wrote) else 1
 
 
+# ================================================================================ AMENDMENT 1 TO (R386): KEY S13.2 IN S13.1'S PLACE
+# ### Written by the Edit tool after the author's word on question 3 (data/b776_author_words_preseal.txt :15-:28) and committed before its
+# ### run. (ii): the key S13.2, read from the words bank in part 2's own key form (KEY_RX), taken at S13.1's place in part 2's order for the
+# ### control paper. (iii): the control paper composed again from v1.0 at the papers' HEAD (part 2's size and sha256), every other key of
+# ### part 2 standing, and set beside the amendment's expected composition, 66,923 bytes, sha256 1813eba5...; the v1.1 that (4) wrote read
+# ### at HEAD first, equal to the composition with S13.1 returned. Equal, with SRC-51 FOUND by the third form of the finder (amendment 1 (i),
+# ### data/b776_sources_find_3.txt): v1.1 written in its place (`write`, the one file the route writes in the papers), read back, v1.0 unchanged;
+# ### data/b776_amend1.txt and .json. SRC-51 not FOUND: nothing written ((i): "(ii) does not apply"). No line of a paper printed or banked.
+AWORDS = os.path.join(D, 'b776_author_words_preseal.txt')
+AMEND_HEAD = 'AMENDMENT 1 TO (R386), the author\'s word of 2026-12-03'
+A_ID, A_FOR = 'S13.2', 'S13.1'
+A_BYTES, A_SHA = 66923, '1813eba54bcc13940336c7b24d33ec87fe8c69eea38b0cb0f55c093f22856ade'
+ABANK, AJSON = os.path.join(D, 'b776_amend1.txt'), os.path.join(D, 'b776_amend1.json')
+FIND3 = os.path.join(D, 'b776_sources_find_3.txt')
+FIND3_RX = re.compile(r'^  SRC-51 \| file 1 \| 892,352 bytes \| 94378db3bba5d58f \| FOUND \| (94378db3bba5d58f[0-9a-f]{48}) \|', re.M)
+OLD_V11 = 'ff5ac830d8a69d1f'   # ### data/b776_editions.txt: the control paper's v1.1 as (4) wrote it, S13.1 returned
+
+
+def amend_key(words=None):
+    w = open(AWORDS, encoding='utf-8').read() if words is None else words
+    if w.count(AMEND_HEAD) != 1:
+        return None, 'the amendment`s head read %d times in the words bank' % w.count(AMEND_HEAD)
+    ms = list(KEY_RX.finditer(w[w.find(AMEND_HEAD):]))
+    if len(ms) != 1:
+        return None, '%d keys read in the amendment' % len(ms)
+    m = ms[0]
+    return dict(id=m.group('id').strip(), kind=m.group('kind'), item=m.group('item').strip(), ref=m.group('ref').strip(),
+                anchor=m.group('anchor'), new=m.group('new'), paper=CONTROL, at=None, span=None), None
+
+
+def amend1(mode):
+    t0 = E.utc()
+    pb = open(PART2, 'rb').read()
+    eds, _heads, keys, _left = parse(pb.decode('utf-8'))
+    e = [x for x in eds if x['src'] == CONTROL][0]
+    ks = [k for k in keys if k['paper'] == CONTROL]
+    ak, why = amend_key()
+    pos = [i for i, k in enumerate(ks) if k['id'] == A_FOR]
+    sb = blob(CONTROL)
+    st_ = sb.decode('utf-8')
+    full, _r0 = compose(st_, ks)
+    old, _r1 = compose(st_, ks, (A_FOR,))
+    ks2 = list(ks)
+    if ak and len(pos) == 1:
+        ks2[pos[0]] = ak
+    comp, rows = compose(st_, ks2)
+    cb = comp.encode('utf-8')
+    cur = blob(e['new'])
+    wp = os.path.join(PP, *e['new'].split('/'))
+    work = open(wp, 'rb').read() if os.path.isfile(wp) else None
+    OL, CL = old.split(NL), comp.split(NL)
+    diff = [i for i in range(max(len(OL), len(CL))) if i >= len(OL) or i >= len(CL) or OL[i] != CL[i]]
+    f3 = open(FIND3, encoding='utf-8').read() if os.path.isfile(FIND3) else ''
+    m3 = FIND3_RX.search(f3)
+    c3 = re.search(r'CONTROLS (\d+) OF (\d+) AS WANTED', f3)
+    I = ids()
+    iv_o, iv_c = idvec(old, I), idvec(comp, I)
+    s13 = [k for k in ks if k['id'] == A_FOR]
+    ctl = [('part 2 at its delivered bytes (%d, sha256 %s)' % (len(pb), E.sha(pb)[:16]), len(pb) == PART2_BYTES and E.sha(pb)[:16] == PART2_SHA),
+           ('the amendment`s key read once from the words bank: %s, %s, %s' % ((ak or {}).get('id'), (ak or {}).get('kind'), (ak or {}).get('item')) if ak else
+            'the amendment`s key: %s' % why, bool(ak) and ak['id'] == A_ID and ak['kind'] == 'REPLACE-LINE' and ak['item'] == '[S13]' and ak['new']),
+           ('S13.1 read once among part 2`s %d keys for the control paper, at place %s ; S13.2`s anchor S13.1`s, or the opening of it' % (
+               len(ks), pos[0] + 1 if pos else '-'), len(pos) == 1 and bool(ak) and s13[0]['anchor'].startswith(ak['anchor'])),
+           ('v1.0 at the papers` HEAD at part 2`s size and sha256, no CR, clean in the tree',
+            len(sb) == e['src_bytes'] and E.sha(sb) == e['src_sha'] and b'\r' not in sb and E.git(PP, 'status', '--porcelain', '--', CONTROL).strip() == ''),
+           ('the composition with every key of part 2 at part 2`s size and sha256 (%s)' % e['new_sha'][:16],
+            len(full.encode('utf-8')) == e['new_bytes'] and E.sha(full) == e['new_sha']),
+           ('v1.1 as (4) wrote it: its blob at HEAD, its working file and the composition with S13.1 returned, equal, opening %s' % OLD_V11,
+            cur is not None and cur == work and cur == old.encode('utf-8') and E.sha(cur).startswith(OLD_V11)),
+           ('every key applied in the composition with S13.2: %d of %d' % (sum(1 for r in rows if r['verdict'] == 'APPLIED'), len(rows)),
+            all(r['verdict'] == 'APPLIED' for r in rows) and len(rows) == len(ks)),
+           ('the composition differs from v1.1 at one line, S13`s, alone (lines %s)' % ([i + 1 for i in diff][:4]),
+            len(diff) == 1 and len(OL) == len(CL) and bool(ak) and OL[diff[0]].startswith(ak['anchor']) and CL[diff[0]] == ak['new']),
+           ('the author`s identifiers, the account and a host`s address not risen (v1.1 %d, the composition %d)' % (sum(iv_o), sum(iv_c)),
+            all(b <= a for a, b in zip(iv_o, iv_c))),
+           ('SRC-51 FOUND by the third form, its controls %s' % ('%s of %s' % c3.groups() if c3 else '-'), bool(m3) and bool(c3) and c3.group(1) == c3.group(2) == '5')]
+    ok = all(v for _w, v in ctl)
+    equal = len(cb) == A_BYTES and E.sha(cb) == A_SHA
+    out = ['b776 -- AMENDMENT 1 TO (R386), (ii) AND (iii): KEY S13.2 IN S13.1`S PLACE; THE CONTROL PAPER`S v1.1 COMPOSED AGAIN FROM v1.0 BY PART 2 (%s)' % t0,
+           '### written by tools/b776_keys.py amend1, committed before its run, after the author`s word on question 3 (data/b776_author_words_preseal.txt :15-:28).',
+           '### No line of a paper printed: keys by id and kind, texts by size and sha256.', '', '## THE CONTROLS']
+    out += ['  %-150s %s' % (w, 'AS WANTED' if v else 'NOT AS WANTED') for w, v in ctl]
+    out += ['', '## THE COMPOSITION',
+            '  %s from %s (%d bytes, %s) by part 2`s %d keys for the control paper, S13.2 at S13.1`s place %d: %d bytes, sha256 %s' % (
+                e['new'], CONTROL, len(sb), E.sha(sb)[:16], len(ks), pos[0] + 1 if pos else 0, len(cb), E.sha(cb)),
+            '  the amendment`s expected composition: %d bytes, sha256 %s -- %s' % (A_BYTES, A_SHA, 'EQUAL' if equal else '### DIFFERS'),
+            '  beside: part 2`s composition with S13.1, %d bytes, %s ; v1.1 as (4) wrote it, S13.1 returned, %d bytes, %s' % (
+                e['new_bytes'], e['new_sha'][:16], len(cur or b''), E.sha(cur or b'')[:16]),
+            '  no other key of the control paper returned under (4)(d): the closing prints no second digest beside this one']
+    v = '### ### **AMENDMENT 1 (ii) AND (iii): KEY S13.2 APPLIED IN S13.1`S PLACE ; THE COMPOSITION %d BYTES, sha256 %s, %s THE AMENDMENT`S ; CONTROLS %d OF %d AS WANTED ; %s.**' % (
+        len(cb), E.sha(cb)[:16], 'EQUAL TO' if equal else 'DIFFERS FROM', sum(1 for _w, x in ctl if x), len(ctl),
+        ('WRITTEN' if mode == 'write' else 'DRY, NOTHING WRITTEN') if ok and equal else 'HELD, NOTHING WRITTEN')
+    out += ['', v]
+    print(NL.join(out))
+    if mode == 'dry' or not (ok and equal):
+        return 0 if ok and equal else 1
+    if os.path.exists(ABANK) or os.path.exists(AJSON):
+        sys.exit('### data/b776_amend1.txt OR .json STANDS -- NOTHING WRITTEN')
+    with open(wp, 'wb') as fh:
+        fh.write(cb)
+    back = open(wp, 'rb').read()
+    src_same = blob(CONTROL) == sb and open(os.path.join(PP, *CONTROL.split('/')), 'rb').read() == sb
+    tail = '  written %s in its place: %d bytes, read back %s ; v1.0 unchanged at HEAD and in the tree %s' % (
+        e['new'], len(back), 'EQUAL' if back == cb else 'DIFFERS', src_same)
+    with open(ABANK, 'x', encoding='utf-8', newline='\n') as fh:
+        fh.write(NL.join(out + [tail]) + NL)
+    J = dict(act=ACT, at=t0, edition=e['new'], source=CONTROL, key=dict((k, v) for k, v in ak.items() if k not in ('span',)), at_place=pos[0] + 1,
+             comp_bytes=len(cb), comp_sha=E.sha(cb), expected_bytes=A_BYTES, expected_sha=A_SHA, equal=equal, written=back == cb,
+             previous_sha=E.sha(cur), part2_sha=e['new_sha'], source_unchanged=src_same, controls=[dict(what=w, ok=x) for w, x in ctl])
+    with open(AJSON, 'x', encoding='utf-8', newline='\n') as fh:
+        fh.write(json.dumps(J, ensure_ascii=False, indent=1) + NL)
+    print(tail)
+    print('written data/b776_amend1.txt and .json')
+    return 0 if back == cb and src_same else 1
+
+
 def main(argv):
     if len(argv) == 1 and argv[0] in ('dry', 'write'):
         return run(argv[0])
+    if len(argv) == 2 and argv[0] == 'amend1' and argv[1] in ('dry', 'write'):
+        return amend1(argv[1])
     sys.exit(__doc__)
 
 
