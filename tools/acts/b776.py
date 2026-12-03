@@ -644,7 +644,20 @@ REQUIRED_BANKS = ('data/b776_misses.txt', 'data/b776_price.txt', 'data/b776_pric
                   'data/b776_sources.txt', 'data/b776_frame.txt',                                                        # ### Component 1, (5)(a) and (6)(a)
                   'data/b776_editions.txt', 'data/b776_editions.json',                                                   # ### Component 2, (4)(a) to (d): tools/b776_keys.py's bank
                   'data/b776_ledgers.txt', 'data/b776_ledgers.json',                                                     # ### Component 2, (4)(e) to (h) and (7): the ledger lines
-                  'data/b776_gate_P1.txt', 'data/b776_gate_P2.txt', 'data/b776_gate_P3.txt',                             # ### Component 3, (6)(b) and (c), in the gate's order
+                  'data/b776_watkins_read.txt', 'data/b776_sources.json', 'data/b776_block_o.txt', 'data/b776_block_o.json',   # ### Component 1, (5)(b) and part 4's block [O]
+                  'data/b776_check29.txt', 'data/b776_put_2.json',                                                       # ### Component 2, (4)(g)'s control; question 2
+                  'data/b776_gate_CRIT.txt', 'data/b776_sweep_CRIT.txt', 'data/b776_put_3.json',                         # ### Component 3, (6)(b) and (c), in the gate's order: the criterion paper
+                  'data/b776_safe.txt', 'data/b776_safe.json',                                                           # ### Component 3, (6)(c): the three entries and their read-backs
+                  'data/b776_sources_find_3.txt', 'data/b776_amend1.txt', 'data/b776_amend1.json',                       # ### Component 3, amendment 1
+                  'data/b776_gate_CTRL.txt', 'data/b776_sweep_CTRL.txt', 'data/b776_put_4.json',                         # ### Component 3: the control paper
+                  'data/b776_gate_reach_CRIT.txt', 'data/b776_gate_reach_CTRL.txt',                                      # ### Component 3: line (b)'s reach column by this act's reading (defect (g))
+                  'data/b776_fp3_read.txt', 'data/b776_fp3_read.json', 'data/b776_gate_APTS.txt', 'data/b776_sweep_APTS.txt', 'data/b776_put_5.json',   # ### Component 3: A Place to Stand
+                  'data/b776_amend2.txt', 'data/b776_amend2.json', 'data/b776_fp3_read_2.txt', 'data/b776_fp3_read_2.json',   # ### Component 3, amendment 2
+                  'data/b776_gate_APTS_2.txt', 'data/b776_sweep_APTS_2.txt', 'data/b776_put_6.json',                     # ### Component 3: A Place to Stand put again
+                  'data/b776_close_scans.txt', 'data/b776_close_scans.json', 'data/b776_put_7.json',                     # ### Component 4, (2): the ferry and identifier scans (tools/b776_close.py scans); the root question of (11)
+                  # ### b776, Component 4 (the Edit tool, 2026-12-03, data/b776_misses.txt (22)): the gate's names as first set at step zero
+                  # ### ('data/b776_gate_P1.txt' to '_P3.txt', b775's text keys) replaced by the names this act's tools wrote, each a bank of no
+                  # ### excluded kind and committed before the root; the closing (written after the root) and the push captures are no root items
                   'data/b776_address_scan.txt',   # ### Component 4, (2): the address scan's bank; the template's standing banks follow the slot (checks.tpl :226-:227), the tuple closed there; b773, Component 4 (the Edit tool, 2026-11-30, where b772's slices, replay and two puts stood under b773's name): the act's banks by its components (data/b773_* listed by the Glob tool at 18:32Z, and the banks owed before the lock); no question put before the lock, so no put bank and no answers pair among them; no rules bank this act; the template's standing banks follow
 #⟪END⟫
 #⟪SECTION checks 4⟫
