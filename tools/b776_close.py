@@ -367,7 +367,7 @@ def count9():
     srcl.append((a1s['row'], 'FOUND by amendment 1, %s bytes, sha256 %s, BIBLIOGRAPHY :%s under %s, a key held above at :%s' % (
         a1s['bytes'], a1s['sha256'][:16], a1s['bib_line'], a1s['key'], a1s['held_at'])))
     bo = rd('%s_block_o.txt' % ACT).split(NL)
-    orders = [l.strip() for l in bo if re.match(r'^  \[O\d', l)]
+    orders = [l.strip() for l in bo if re.match(r'^  \[O\d[^\]]*\] \| :\d+ \| [0-9a-f]{16}$', l)]   # ### the ledger's four lines (O1, O2's entry, O2, O3)
     over = [l for l in bo if l.startswith('### ### **[O]')]
     lj = jl('%s_ledgers.json' % ACT)
     errata = [('[E1]', lj['errata'][0], 'the control paper, part 4 :86-:92'), ('[E2]', lj['errata'][1], 'A Place to Stand, part 4 :96-:102')]
@@ -380,6 +380,11 @@ def count9():
 
 
 # ### ------------------------------------------------------------------ THE PAGE
+def fmt9(d):
+    return ', '.join('%s %d' % (w, d[k]) for k, w in (('keys', 'keys'), ('items', 'queued items'), ('src', 'source rows'), ('orders', 'orders'),
+                                                      ('errata', 'ERRATA entries'), ('corrigendum', 'corrigendum lines'), ('papers', 'papers')))
+
+
 def counts_of(bank, rx):
     return re.findall(rx, rd(bank), re.M)
 
@@ -555,15 +560,20 @@ def closing(mode):
     n3 = c == COUNT9_AMENDED
     gate_keys = [g_ for g_ in gates if re.match(r'^b776_gate_(CRIT|CTRL|APTS|APTS_2)\.txt$', g_)]
     other = [g_ for g_ in gates if g_ not in gate_keys and not g_.startswith('b776_gate_reach_')]
-    times = [rd(g_).split(NL)[0] for g_ in ('%s_gate_CRIT.txt' % ACT, '%s_gate_CTRL.txt' % ACT, '%s_gate_APTS.txt' % ACT)]
+    times = []
+    for g_ in ('%s_gate_CRIT.txt' % ACT, '%s_gate_CTRL.txt' % ACT, '%s_gate_APTS.txt' % ACT, '%s_gate_APTS_2.txt' % ACT):
+        m_ = re.search(r', FOR (\w+) \(.*?\) at (\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ)', rd(g_).split(NL)[0])
+        times.append('%s at %s (data/%s)' % (m_.group(1), m_.group(2)[11:19], g_) if m_ else 'NOT READ (data/%s)' % g_)
+    in_order = [t_.split(' ')[0] for t_ in times] == ['CRIT', 'CTRL', 'APTS', 'APTS'] and sorted(t_.split(' ')[2] for t_ in times) == [t_.split(' ')[2] for t_ in times]
     rb_ok = all(v in ('AT THE REMOTE MAIN', 'AN ANCESTOR OF THE REMOTE MAIN') for r in rb for _c, v in r['rows'])
     L += ['## THE NAVIGATOR`S EXPECTATIONS (ferry :66), EACH BY ITS PRINTED LINE',
           '  (N1) %s -- each edition`s composition at part 2`s digest, the control paper`s at (4)`s writing apart by S13.1 alone, returned under (4)(d); the control paper and A Place to Stand composed again by amendments 1 and 2, each equal to its amendment`s digest; every edition`s blob at the papers` HEAD the last composition' % ('HOLDS' if n1 else 'DOES NOT HOLD'),
-          '  (N2) HOLDS, VACUOUS: no row of part 4`s block [SRC] reads NOT ENTERED (the first find`s two NOT ENTERED found by the second, data/b776_sources_find_2.txt: NOT ENTERED 0 ; %s), so no reference line of the three papers can say "read" or "cited through" of such a source, and the expectation tests nothing at this act' % ('read' if no_ne else 'NOT READ'),
-          '  (N3) %s -- the count printed above, %s, beside (9) as written, %s, and as the amendments have it, %s; the difference from (9) as written is the amendments` items alone: S13.2, A2.1, A2.2, SRC-51 and corrigendum (z)' % (
-              'HOLDS' if n3 else 'DOES NOT HOLD', c, COUNT9, COUNT9_AMENDED),
-          '  (N4) %s -- the three papers put to the gate in (6)(b)`s order (the gate banks` heads: %s), A Place to Stand again under amendment 2 (data/b776_gate_APTS_2.txt); no other paper put to it (other gate banks: %s)' % (
-              'HOLDS' if not other else 'DOES NOT HOLD', ' ; '.join(t_[:60] for t_ in times), ', '.join(other) or 'NONE'),
+          '  (N2) %s: no row of part 4`s block [SRC] reads NOT ENTERED (the first find`s foot NOT ENTERED 2, data/b776_sources_find.txt; the second find`s, on those two files, NOT ENTERED 0, data/b776_sources_find_2.txt), so no reference line of the three papers can say "read" or "cited through" of such a source, and the expectation tests nothing at this act' % (
+              'HOLDS, VACUOUS' if no_ne else 'NOT SETTLED BY THE TWO FEET AS READ'),
+          '  (N3) %s -- the count printed above, %s ; (9) as written, %s ; as the amendments have it, %s ; the difference from (9) as written is the amendments` items alone: S13.2, A2.1, A2.2, SRC-51 and corrigendum (z)' % (
+              'HOLDS' if n3 else 'DOES NOT HOLD', fmt9(c), fmt9(COUNT9), fmt9(COUNT9_AMENDED)),
+          '  (N4) %s -- the gate banks` heads in their order and times: %s ; A Place to Stand put again under amendment 2 its fourth; no other paper put to it (other gate banks: %s)' % (
+              'HOLDS' if (not other and in_order) else 'DOES NOT HOLD', ' ; '.join(times), ', '.join(other) or 'NONE'),
           '  (N5) %s -- no face composed (%s), no pass in the previous act`s mode run (%s), no score reader run (%s); every commit before this page read back at its remote (%s); the closing commit and its row read back in the closing message' % (
               'HOLDS TO THIS PAGE' if (not face and not scores and not prev and rb_ok) else 'DOES NOT HOLD', 'no face bank' if not face else ', '.join(os.path.basename(x) for x in face),
               'no such bank' if not prev else ', '.join(os.path.basename(x) for x in prev), 'no scores bank' if not scores else ', '.join(os.path.basename(x) for x in scores),
