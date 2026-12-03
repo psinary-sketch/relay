@@ -1,0 +1,596 @@
+PART 3 OF THE DELIVERY OF (R386): THE TEXTS QUEUED ON 2 AND 3 DECEMBER, as the navigator's seat queued them, delivered whole. Where an item here is keyed in part 2, part 2 governs and this part gives the item's grounds; where an item is entered as a line of OPEN_TRAILS, BIBLIOGRAPHY.md or ERRATA.md, its words are taken from here as (R386)(7) orders. Sentences below addressed to the author's marks are the record of how each item was settled and order nothing. The navigator's seat, 2026-12-03.
+
+THE ITEMS BY PAPER, as of 2026-12-02 07:20 (one disposition for each in the ruling that carries them; 40 items with [F28] to [F36], and two sets of keys [K1] [K2])
+  A Place to Stand, 22: [F2] [F4] [F5] [F7] [F8] [F9] [F10] [F11] [F12] [F13] [F18] [F19] [F20] [F21] [F29] [F30] [F31] [F32] [F33] [F34] [F35] [F36]
+  The Residue of the Riemann Hypothesis, 2: [F] [F15]
+  Paths to the Critical Line, 2: [F14] [F17]
+  Balance and Positivity, 1: [F6]
+  The Epstein Control Object at Discriminant -23, 1: [F3]
+  Several papers, 5: [F24] [F25] [F26] [F27] [F28]
+  The Unconditional Surround of xi, 1: [F16]
+  Index Arity at the Critical Line, 1: [F22]
+  Invariance Barriers in Analytic Number Theory, 1: [F23]
+  Bibliography rows, 2: [B] [B2]
+  A docstring line for the Lean act, 1: [D]
+  A ledger line, 1: [L1]
+  The author's marks of 2026-12-02 07:17, each confirmed by paste of its option A: [F8] the Davenport-Heilbronn
+  function named; [F9] the cell "Hecke 1917 to 1920 (...)", and option B's search for the nineteenth-century credit
+  pasted beside it, so the search is owed; [F12] both counts dropped, the rows' wording for the two thirds, one
+  sentence on Spira's statement with a pointer; [F15] the two sentences as queued, field names kept, a note on the sign.
+  [F22] and [F23]: returned unstruck 07:41 and marked "yeah lets follow thru" 08:13; they stand, and are set as keys [K1] [K2]
+  [F25]: option A, confirmed by paste 08:33
+
+TEXTS QUEUED FOR THE NEXT RULING, written at the navigator's seat on 2026-12-02 from two sources read at text from the
+author's files. Workspace grade until an act enters them. For the author's marks; not for the executor as it stands.
+
+---- [B] TWO ROWS FOR BIBLIOGRAPHY.md, each read at text ----
+
+J. B. Keiper, Power series expansions of Riemann's xi function, Mathematics of Computation 58 (1992), no. 198, 765-773.
+  Read whole, at the page images of the author's file. What the programme takes from it: the coefficients later named
+  for Keiper and Li, in Keiper's normalization, which is Li's divided by the index (equations (20), (27), (29), (34));
+  that the Hypothesis implies they are positive (p. 769), the converse not stated there; the remark that a failure of the
+  Hypothesis would be hard to see in the computed coefficients, the index needing to be very large (p. 769); the
+  expansion of log[s Gamma(s/2)] at s = 1 from Abramowitz and Stegun 6.1.33 (equation (41)) and its use for the
+  Stieltjes constants (equations (46), (47)); the functional equation as linear relations among the power sums of the
+  zeros (equations (16) to (18)).
+
+R. Spigler, Another proof of the validity of Keiper-Li's criterion to prove the Riemann hypothesis, Integral Transforms
+  and Special Functions (2025), DOI 10.1080/10652469.2025.2517721.
+  Read whole, at the text of the author's file. What the programme takes from it: the split of the Li coefficient at n
+  into the part from zeros on the line, 2 times the sum of 1 - cos(n phi_k), which is non-negative and below
+  0.09241996 n^2 (equations (2.6), (2.7)), and the part from a zero rho = sigma + it off the line with its three
+  reflections, 2[2 - (R^n + R^(-n)) cos(n phi)] with R^2 = 1 - (2 sigma - 1)/|rho|^2 (equations (2.9), (2.19)). It
+  cites Oesterle's typescript of 2000 and 2001 as uncirculated, and Maslanka (Opuscula Math. 24 (2004)) for the lowest
+  zero moved off the line leaving the coefficients positive to n above 7000. The navigator's reading, 2026-12-02: the
+  step for several zeros off the line (Remark 2.1) does not bound the cosine factor for each of them, so the paper is
+  cited for the formulas for one zero, and Bombieri and Lagarias (1999) stay the reference for the criterion.
+
+---- [F] A FACT ITEM, one line of OPEN_TRAILS, for The Residue of the Riemann Hypothesis at its edition after the one b775 writes ----
+
+FACT ITEM, The Residue of the Riemann Hypothesis, sections 5 and 7, on how late the Li coefficients can show a zero off
+the line (as amended on 2026-12-02 after the paper was read whole: its section 5 already gives the modulus
+|w|^2 = 1 - 2 delta/|rho|^2, the growth exp(n delta/|rho|^2) and the threshold of size gamma^2/delta, at least 2 gamma^2,
+so nothing of substance is added): (i) the remark that such a zero would be hard to see is in print in Keiper 1992,
+p. 769, ahead of Oesterle and Voros, and section 7's paragraph on the statement's history credits it; (ii) Spigler
+2025, equations (2.9) and (2.19), is cited beside section 5 as a published derivation of the same modulus and growth.
+Sources read at text, 2026-12-02. (A closing sentence of this item on the words "at least" was withdrawn the same day
+after Balance and Positivity was read whole: that paper gives the threshold through Voros's height sqrt(n/2) and writes
+no "about 2T^2", and the book's section 27.3 already writes it as a lower bound.)
+
+---- [D] A DOCSTRING LINE, for the act that next writes SIDEExplicitFormula/Keiper.lean ----
+
+At GammaRZetaValues (:107 at v0.47), after the line on the polygamma values: "Source: Keiper, Math. Comp. 58 (1992),
+equation (41), from Abramowitz and Stegun 6.1.33; equivalently DLMF 5.15.3." No statement changes.
+
+---- [F2] A FACT ITEM for A Place to Stand, from the line-by-line read of The Epstein Control Object against the book (2026-12-02) ----
+
+FACT ITEM, A Place to Stand, Chapter 24, the table of evidence, the row headed "The Epstein control": the zero "near
+height 176.70" with derivative modulus 1.207 is a zero of the Davenport-Heilbronn function, the fourth of the four the
+record located there (the archived log VERIFICATION_LOOM-archive-1, :2519; The Residue of the Riemann Hypothesis, the
+paragraph on two coincidences, which gives the four moduli at that function and 3.91 at the control). The control's
+census of that date reached height 150 and holds no zero at 176.70 (OPEN_TRAILS :8269, where b476 asked which bank
+holds the figure). At its next edition the row names both functions, gives the control's located zero with its modulus
+3.91 and the four zeros of the Davenport-Heilbronn function with theirs, and says "each of the five is simple,
+numerically" where it says every located zero off the line is simple; the sixty-eight further zeros of the control
+certified to height 445 have no derivative on record. The same wording for the sentence of Chapter 24 that every zero
+off the line located in the families without an Euler product is simple.
+
+---- [F3] A FACT ITEM for The Epstein Control Object, wording beside Invariance Barriers ----
+
+FACT ITEM, The Epstein Control Object at Discriminant -23, section 5, the sentence "The reason is that the integers of K
+do not factor uniquely": Invariance Barriers in Analytic Number Theory, section 5, says that unique factorisation in the
+ring is not the property, since the field's zeta function has an Euler product in the same ring. The two agree in
+substance, the control paper going on to say that Z counts by elements and the field's zeta function by ideals. At its
+next edition the sentence opens with that: Z is the series of one ideal class, and a class is not closed under
+multiplication.
+
+---- [F4] A FACT ITEM for A Place to Stand, from the line-by-line read of The Residue of the Riemann Hypothesis against the book (2026-12-02) ----
+
+FACT ITEM, A Place to Stand, the back matter's table of computations, the row "The Li coefficients by channel, to
+n = 300": it says classical computations reach n near 10^5 and credits Keiper 1992. Keiper's paper, read whole from the
+author's file, tabulates his coefficients to index 4000 and plots them to 7000. The computation to n = 100,000 is
+Johansson's (Numer. Algorithms 69 (2015), 253-270), as Spigler 2025 states it on its page 3; Johansson's paper has not
+been read at this seat. At its next edition the row reads: Keiper 1992 to index 7000; Johansson 2015 to 100,000, as
+Spigler 2025 reports.
+
+---- [F5] A FACT ITEM for A Place to Stand, section 27.3 (the paragraph on the ancestry of the channel inequality) ----
+
+FACT ITEM, A Place to Stand, section 27.3: the sentence that the measured channels "reproduce the unconditional
+archimedean asymptotic to hundreds of digits" names the wrong pair. What agrees to hundreds of digits is one quantity
+computed twice (two radii of the Cauchy integral, between 323 and 412 digits, Balance and Positivity section 4;
+PLACE-papers internal/bench/li_bench300.py :52-:69 prints that agreement), and the identity measured by two routes at
+b327 (relay data/b358_read_run.txt :121). The asymptotic is followed to a few figures at the indices computed
+(Balance and Positivity section 4 gives the pair at n = 60). The sentence at the next edition: the two computations
+of each channel agree to hundreds of digits, and the archimedean channel follows Voros's unconditional asymptotic.
+
+---- [F6] A FACT ITEM for Balance and Positivity, section 4, to be settled by a computation in an act ----
+
+FACT ITEM, Balance and Positivity, section 4, the line "by n = 60 the archimedean part is 55.76 against 55.80": the
+second figure is carried from the edition of 2 October (relay data/b341_extract_notes.txt :46, where it is called the
+asymptotic under the Hypothesis) and the paper does not say which formula gives it. A workspace computation at this
+seat on 2026-12-02 (the closed form of section 4 at 80 digits) gives the archimedean part 55.760 at n = 60 and
+Voros's formula (24) through its term 3/4 gives 55.760; it did not give 55.80. Workspace grade. The act that next
+computes for this paper prints both figures with the formula each comes from; the sentence then names the formula or
+drops the second figure.
+
+---- [F7] A FACT ITEM for A Place to Stand, Correspondence row S7 and section 27.3 ----
+
+FACT ITEM, A Place to Stand, row S7 and the words "the linearity of the decomposition, compiled" in section 27.3:
+the statement lam_add (SIDE-li-map v0.1.1, LiLinearMap.lean :55) is additivity of the Li map on integer sequences,
+and its own docstring (:50-:53) says the split at zeta, whose coefficients are real, is not an instance compiled
+there. The row at the next edition reads as row L4 of Balance and Positivity does: claim "the Li map is additive on
+integer sequences"; grade DERIVES, for integer sequences; status "derived; the instance at the two real sequences of
+zeta is ordinary analysis and is not compiled". Section 27.3 says "the additivity of the map, compiled for integer
+sequences".
+
+---- [F8] A FACT ITEM for A Place to Stand, Chapter 20 (sections 20.1 and 20.2), for the author's marks ----
+
+FACT ITEM, A Place to Stand, section 20.1 (Independence) and the last row of the table of section 20.2: the sentence
+that "twisted Epstein zeta functions" with the functional equation of L(s, chi) and no Euler product "exist and have
+off-line zeros" carries no source, and none was found for that name (searched 2026-12-02: relay data/ for "twisted"
+with "Epstein", the Project by sentence; the hits are the book's own lines). A function of that description is in the
+record under its own name: the Davenport-Heilbronn function, a combination of the two complex characters of modulus
+5, with a functional equation, no Euler product and zeros off the line (The Residue of the Riemann Hypothesis,
+section 5; OPEN_TRAILS :8269). It is at the modulus of the chapter's worked example. Proposed wording: name that
+function and cite Davenport and Heilbronn 1936, in place of the unnamed family.
+THE SENTENCES, on the author's mark of 2026-12-02 (option A, confirmed by paste; the framing by family is the
+programme's own). Section 20.1, Independence, in place of the sentence on twisted Epstein zeta functions: "The
+control transfers as well. The Davenport-Heilbronn function is a combination of the L-functions of the two complex
+characters of modulus 5; it has their functional equation, no Euler product, and zeros off the line (Davenport and
+Heilbronn 1936). It stands to those two characters as the Epstein control stands to the zeta function of its field
+and the L-function of its class character: in each case a sum of functions with Euler products, sharing one
+functional equation, with a zero that belongs to the sum (The Epstein Control Object, section 5)." Section 20.2,
+the table's last row, first cell: "The Davenport-Heilbronn function has the Gamma factor and no Euler product, and
+has zeros off the line".
+A LEAD TO READ BEFORE THESE SENTENCES ENTER A RULING: G. Hiary and A. Saraeb, Functional Equations Characterize
+Dirichlet Characters, arXiv:2607.00332 (found in the same search; its abstract says that, under mild assumptions,
+the functional equations of Dirichlet L-functions force the coefficients to be a primitive character and so force
+an Euler product). The Davenport-Heilbronn function has a functional equation and no Euler product, so the paper's
+assumptions must exclude it; which assumption does so decides whether "it has their functional equation" is the
+right wording or "a functional equation of the same form". The same reading bears on the list T of Invariance
+Barriers in Analytic Number Theory, section 2.
+READ WHOLE 2026-12-02 08:00 (the author's file, 10 pages). Their Theorem 1.1: f is a function on the residues modulo
+N whose values are m-th roots of unity on the units and 0 elsewhere, with f(1) = 1 and a parity; if the completed
+series of f^c satisfies a functional equation of the form of a primitive character's for each c in a stated set of
+exponents, then f is a primitive character, and so has an Euler product (Corollary 1.4). Where m and N are coprime
+one functional equation is enough (Remark 1.2). Their section 2 gives a function modulo 9 with values cube roots of
+unity that meets the corresponding Fourier identity and is not multiplicative, so the set of exponents is needed
+when m and N share a factor. WHAT IT SETTLES HERE: the theorem is about series whose coefficients are roots of
+unity. The Davenport-Heilbronn function is outside it if its coefficients are not all roots of unity; that they
+are not is recalled at this seat from the classical definition and is not read (Titchmarsh's book is still owed).
+On that reading the sentences above stand with one change: "it has a functional equation of the same form as
+theirs" in place of "it has their functional equation", since the theorem says exactly that having the form, with
+coefficients that are roots of unity, would make it a character.
+CLOSED 2026-12-02 08:35, and a correction of the seat's own. The definition was not "recalled and not read": the
+record has held it since 27 November (relay data/b773_spira_reading.txt; OPEN_TRAILS :19795), read from Spira 1994,
+and the seat did not search the record before saying so. It is now read in the treatise as well: Titchmarsh, The
+Theory of the Riemann Zeta-Function, second edition revised by Heath-Brown (Oxford 1986; the author's file, title
+page read), section 10.25, pp. 282-286, read whole. What the pages say: f(s) = (1/2) sec(theta) {e^(-i theta)
+L_1(s) + e^(i theta) L_2(s)} with L_1, L_2 the series of the two complex characters modulo 5; its coefficients are
+1, tan(theta), -tan(theta), -1, 0 with period 5 (p. 282); tan(theta) = (sqrt(10 - 2 sqrt 5) - 2)/(sqrt 5 - 1), a
+real number near 0.284 (p. 283; the equation printed above it reads sin 2 theta where Spira's correction has
+tan 2 theta); f satisfies a functional equation which the page rewrites in the completed form of an odd character
+of modulus 5 (p. 283); it "has no Euler product"; it has infinitely many zeros to the right of 1 and infinitely
+many on the line (pp. 283-285); and "the method is due to Davenport and Heilbronn" (p. 286), whose own class of
+examples is the Epstein zeta functions. So two coefficients are not roots of unity, and the function is outside
+the theorem of Hiary and Saraeb by that hypothesis and by no other: at modulus 5 with values of order 4 their
+theorem needs one functional equation alone.
+THE SENTENCES AS THEY NOW STAND, superseding those above. Section 20.1: "The control transfers as well. Titchmarsh
+builds, by the method of Davenport and Heilbronn, a combination of the L-functions of the two complex characters of
+modulus 5 with a functional equation of the same form as theirs, no Euler product, and zeros off the line (his
+section 10.25; the zeros inside the strip are Voronin's theorem, and four are computed by Spira). The programme's
+papers call it the Davenport-Heilbronn function. It stands to those two characters as the Epstein control stands
+to the zeta function of its field and the L-function of its class character: in each case a sum of functions with
+Euler products, sharing one form of functional equation, with a zero that belongs to the sum (The Epstein Control
+Object, section 5)." Section 20.2, the table's last row, first cell: "Titchmarsh's function has the Gamma factor
+and no Euler product, and has zeros off the line".
+
+---- [F9] A FACT ITEM for A Place to Stand, section 20.2, the table's row "Historical development", for the author's marks ----
+
+FACT ITEM, A Place to Stand, section 20.2: the cell "Hecke 1920" stands under the Gamma factor of a Dirichlet
+L-function. The source in hand (the LMFDB's reviewed page "A history of L-functions", by Conrey, Bucur and Farmer,
+the author's paste of 2026-12-02, read at text) gives Hecke's papers of 1917 for the functional equation of the
+Dedekind zeta function and of the L-functions of finite characters of a number field, and the two papers of 1918 and
+1920 for characters of infinite order. It does not say who proved the functional equation of L(s, chi) for a
+Dirichlet character over the rationals, and no source read at this seat does. Proposed cell: "Hecke 1917 to 1920
+(functional equations for the L-functions of characters of number fields)", cited through that page. The credit for
+Dirichlet characters over the rationals in the nineteenth century is left unstated until a source for it is read; a
+search assistant's reply of the same date names several authors for it and is a lead.
+THE SEARCH OWED BY THE AUTHOR'S PASTE OF OPTION B, run 2026-12-02 07:45 (one web search; excerpts, so still leads):
+the publisher's abstract of Davenport, Multiplicative Number Theory, chapter 9, says the functional equation of
+Dirichlet's L functions was given by Hurwitz in 1882 (Werke I, pp. 72-88), for real characters, deduced from the
+functional equation of his zeta function zeta(s, w); an excerpt of Oswald and Steuding, arXiv:1506.00856, says the
+same of Hurwitz and that primitive characters enter with Landau's book of 1909. An abstract does not pass the gated
+repository's rule. The cell names Hurwitz when Davenport's chapter 9, or the Oswald-Steuding paper, is read at
+text; until then the cell of option A stands.
+SETTLED 2026-12-02 08:00, the sources read at text from the author's files. Davenport, Multiplicative Number
+Theory, chapter 9, its opening two pages (pp. 65-66): the functional equation for Dirichlet's L functions "was first
+given by Hurwitz in 1882 (Werke I, pp. 72-88)", for real characters, deduced from that of his function zeta(s, w);
+it is valid for primitive characters alone. Oswald and Steuding, Aspects of Zeta-Function Theory in the
+Mathematical Works of Adolf Hurwitz, arXiv:1506.00856v1 (32 pages; sections 1.1 and 1.2 read, pp. 5-10): Malmsten
+published in 1849 a proof of a functional equation for one Dirichlet L-function, Schloemilch announcing one the
+same year; Hurwitz proves it for the series of the Jacobi symbol; primitive characters as a notion come with
+Landau's book of 1909. THE CELL, in place of option A (the author's paste of option B asked for the credit to be
+found and named): "Hurwitz 1882, for real characters; a single case by Malmsten in 1849 (Davenport, chapter 9;
+Oswald and Steuding 2015)". Both rows go to the book's bibliography with what was read of each.
+
+---- [F10] A FACT ITEM for A Place to Stand: the perpendicular crossing is compiled for xi itself ----
+
+FACT ITEM, A Place to Stand, the sentences that give the perpendicular crossing as compiled for Mathlib's completed
+function alone and "for xi on the page" (composed text :1315, :1357, :1407, :1513, :1681, the Correspondence row L2
+at :1954 and the glossary entry at :2135): at SIDE-explicit-formula v0.47 (f1bb361) the derivative of xi has real
+part zero at every point of the line (riemannXi_deriv_re_eq_zero, SIDEExplicitFormula/Crossing.lean :194), and where
+it does not vanish the two gradients are nonzero and perpendicular (riemannXi_crossing, :202), with the failing case
+at :211; statements read at the tag on 2026-12-02. Simplicity of Riemann Zeros carries them as its rows X2 to X4.
+At the next edition each of the seven places says "compiled for xi", row L2 keeps spectral_cannon for the completed
+function, and a row is added for xi with grade DERIVES.
+
+---- [F11] A FACT ITEM for A Place to Stand: the statement at the first class is at a tag ----
+
+FACT ITEM, A Place to Stand, section 22.5 (composed text :1403) and the row N18 (:2012), which give the equivalence
+"on the line a zero is double exactly when the imaginary part of the derivative vanishes" as compiled on a branch of
+SIDE-kernel and at no tag: it is on main at SIDE-kernel v1.9 (4705c56), Kernel/DerivativeEngine.lean :68
+(onLine_doubleZero_iff_imDeriv_zero) and :81 (no_onLine_double_iff_transversal), read at the tag on 2026-12-02;
+Simplicity of Riemann Zeros carries it as row E1. Both statements are about a complex number with real part zero,
+and the grade stays "DERIVES, of the arithmetic".
+A third place found by the pass over the book for the words "branch", "at no tag" and "not compiled" on 2026-12-02:
+section 25.7 (:1599) lists "the statements at the derivative level" as in progress on branches. At the next edition it
+says that the statement at the first class is at the tag and that the statements at the other classes are not
+compiled. The pass read every such sentence of the composed text against the tags of record; the others stand
+(Cartan's Theorem B: Bridge/CartanBBridge.lean at v1.9 :92-:108 sets it aside; the theorem on the idele classes;
+Theorem A of the Residue paper; the notes on rows T-level at :1928 and :1929).
+
+---- [F12] THREE SMALLER ITEMS for A Place to Stand, Part IV, for the author's marks ----
+
+(i) Chapter 24 opens with "Three traditions" (:1471) and closes its table with "Five convergent lines" (:1511); one
+count, or neither, at the next edition. (ii) Section 21.1 (:1333) says the two thirds stands in the kernel as a
+named premise, "not a compiled fact"; rows P3 and N20 say it is compiled at its source and carried here as a premise.
+The sentence takes the rows' wording. (iii) The book nowhere names Spira's statement on the line, which Simplicity
+of Riemann Zeros gives as compiled at every height outside a short stretch and, on one named numerical premise, at
+every height (its rows D1 to D4). Part IV may carry it in a sentence with a pointer to that paper.
+
+---- [F13] A FACT ITEM for A Place to Stand, section 27.3 (the spectral reading), as rewritten after the source was read ----
+
+FACT ITEM, A Place to Stand, section 27.3: the parenthesis "(the Castelnuovo inequality; read cohomologically by
+Mattuck and Tate a decade later)" misdescribes the paper it names. Grothendieck, "Sur une note de Mattuck-Tate",
+J. reine angew. Math. 200 (1958), 208-215 (the author's file, read whole at text on 2026-12-02, eight pages), opens
+by saying that Mattuck and Tate deduce Weil's inequality from the Riemann-Roch theorem for surfaces (his section 1,
+p. 208), and then derives it himself from the signature of the intersection form on the group of Neron and Severi,
+of type (1, n - 1), which he credits to Hodge, Segre and Bronowski (his Theorem 1.1 and inequality (1.8), pp. 208
+and 209). Hartshorne, Algebraic Geometry, Chapter V section 1 (the author's file, pp. 363-368 read) names that
+signature statement the Hodge index theorem (Theorem 1.9), credits its proof there to Grothendieck, and gives the
+inequality of Castelnuovo and Severi and Weil's bound on the number of points as its Exercises 1.9 and 1.10.
+The parenthesis at the next edition: "(the inequality of Castelnuovo and Severi; deduced from the Riemann-Roch
+theorem for surfaces by Mattuck and Tate in 1958, and from the signature of the intersection form, the Hodge index
+theorem, by Grothendieck in the same year)". Mattuck and Tate's paper is cited through Grothendieck's, and its
+reference says so; the paper itself is not read.
+The words before the parenthesis, "through the positivity of the intersection pairing on correspondences", carry the
+sign the other way, as in [F15]: at the next edition they read "through the positivity of the trace on classes of
+correspondences" (Weil's Theorem 10), found on 2026-12-02 when Index Arity at the Critical Line, whose first row of
+section 3 states it so, was read against the book.
+
+---- [F14] A FACT ITEM for Paths to the Critical Line, row P8 ----
+
+FACT ITEM, Paths to the Critical Line, row P8, "Weil 1948, by the Hodge index theorem on C x C": the proof by the
+Hodge index theorem is Grothendieck's of 1958 (source and places as in [F13]); Weil's own statement is the positivity
+of the trace on classes of correspondences, his Theorem 10, as Balance and Positivity section 7 gives it from his
+text. The cell at the next edition: "Weil 1948 (positivity of the trace on correspondences); by the Hodge index
+theorem on C x C in Grothendieck's derivation of 1958".
+
+---- [B2] TWO BIBLIOGRAPHY ROWS, for the papers that take [F13] or [F14] ----
+
+A. Grothendieck, Sur une note de Mattuck-Tate, J. reine angew. Math. 200 (1958), 208-215. Read whole at text.
+A. Mattuck and J. Tate, On the inequality of Castelnuovo-Severi, Abh. Math. Sem. Univ. Hamburg 22 (1958), 295-299.
+Cited through Grothendieck's note, which states its result and method; not read.
+(Hartshorne's book is cited by chapter, section and page from the author's file; its title page was not among the
+pages read, so its year and series are not written here.)
+
+---- [F15] A FACT ITEM for The Residue of the Riemann Hypothesis, section 6, on the sign of the intersection form (the author's word of 2026-12-02: tighten it) ----
+
+FACT ITEM, The Residue of the Riemann Hypothesis, section 6, "Over a function field" and "Over Q": the sentence "The
+intersection form on C x C is positive on the relevant part, by the inequality of Castelnuovo and Severi" has the
+sign the other way. The inequality is D.D <= 2ab for a divisor of type (a, b) (Grothendieck 1958, inequality (1.8);
+Hartshorne, Chapter V, Exercise 1.9(b)), so the intersection form is negative on the classes orthogonal to the two
+fibres, and the form has one positive square (Grothendieck's Theorem 1.1). The positive quantity is Weil's: the
+trace of a correspondence composed with its transpose (his Theorem 10, as Balance and Positivity section 7 gives
+it). The sentences at the next edition: "The intersection form on C x C has one positive square and is negative on
+the classes orthogonal to the two fibres, which is the inequality of Castelnuovo and Severi; in Weil's terms the
+trace of a correspondence with its transpose is positive." and, under "Over Q", "there is no form of that definite
+sign" in place of "there is no positive intersection form". The paper's table that the kernel reads back (T5) keeps
+its field names; the note beside it says which sign is meant.
+
+---- [F16] A FACT ITEM for The Unconditional Surround of xi: the crossing is compiled for xi ----
+
+FACT ITEM, The Unconditional Surround of xi, the paragraph "From the line" (packet text :131), row S1 (:189) and the
+row of "Statements with no Lean statement" at :200, which give the derivative's real part zero on the line as
+compiled for Mathlib's completed function and "proved on the page" for xi: it is compiled for xi at
+SIDE-explicit-formula v0.47, SIDEExplicitFormula/Crossing.lean :194 (places as in [F10]). The paragraph and the row
+say so, a row is added for xi, and the row at :200 leaves the table.
+
+---- [F17] A FACT ITEM for Paths to the Critical Line, the sentence on the certified input (row N4) ----
+
+FACT ITEM, Paths to the Critical Line, body :100: "on the premise that a nontrivial zero exists in the strip, a
+classical theorem not yet in the library". Such a zero is compiled in the criterion's kernel: zeta_box,
+SIDE-explicit-formula v0.47, SIDEExplicitFormula/Schema/ZetaBox/Box.lean :21, a zero of Mathlib's zeta on the line
+with height between 12 and 16 (read at the tag, 2026-12-02), as The Residue of the Riemann Hypothesis says at its
+row Z1. The sentence at the next edition: "on the premise that a nontrivial zero exists in the strip; one is
+compiled in the criterion's kernel (zeta_box), and the premise is not yet restated beside it in the kernel that
+holds N4".
+
+---- [F18] A FACT ITEM for A Place to Stand, sections 22.6, 23.2 and 23.3: the sign of V' ----
+
+FACT ITEM, A Place to Stand: section 22.6 says "V'_k(sigma) > 0 for all sigma > 1/2 in every case", section 23.2
+says beta "stays positive" and V "is monotonically increasing", and section 23.3 lists "V(sigma) is monotonically
+increasing". The rerun's bank (relay data/b773_rcurve_rerun.txt :47-:77) prints the sign of beta at sigma 0.51 for
+each curve: positive on 15 of the 30 and negative on 15, and the conditions it checks are that beta and V' keep the
+sign they start with (:43); the positive form holds under the criterion document's convention that a curve whose
+beta starts negative is read with V and beta negated (:44), which the book does not state. The Level Curves of the
+Real Part of xi, section 9, has it as the bank does. At the next edition the three places say "V' keeps its sign
+along each curve (beta does not vanish), positive on 15 of the 30 curves and negative on 15", or state the
+convention once in section 23.2.
+
+---- [F19] A FACT ITEM for A Place to Stand, section 22.5: a fold is not a double zero ----
+
+FACT ITEM, A Place to Stand, section 22.5 (composed text :1393, :1403, :1407): the passage treats two events as one.
+(a) At a zero on the line, u_t equals minus the imaginary part of xi', so its vanishing there is a multiple zero;
+excluding that at every zero is the simplicity statement. (b) At a point of an R-curve that is not a zero, u_t = 0
+with xi' not zero is a vertical tangent, a fold; it is not "a degenerate critical point" of Re xi, which would need
+xi' = 0. The absence of (b) to the right of the line follows from the Hypothesis (the Corollary of section 7 of The
+Level Curves of the Real Part of xi, and the book's own next paragraph), and is not the simplicity statement. So
+"the joint step, that no class produces the vanishing of u_t, hence no fold, is the simplicity statement" (:1403,
+repeated at :1407) does not stand as written. At the next edition: the class-by-class statements of section 22.5
+are about (a), the vanishing of xi' at a zero on the line; their joint step is the simplicity statement; folds are
+named apart, with the sentence that their absence follows from the Hypothesis.
+
+---- [F20] A FACT ITEM for A Place to Stand, Chapter 4 (the list of properties on the line), composed text :304 ----
+
+FACT ITEM, A Place to Stand, :304: "the second derivative of |xi|^2 in sigma is positive at all zeros and extrema on
+the critical line". The book's own entry for readers of the deposited edition (:2062) says the positivity holds at
+each simple zero and at an extremum follows from the Hypothesis. The line at :304 takes that wording, as :306
+already does.
+
+---- [F21] A FACT ITEM for A Place to Stand, Chapter 24, the paragraph after the table (composed text :1507) ----
+
+FACT ITEM, A Place to Stand, :1507: the paragraph asks two things of each line of the table (does the conclusion
+carry each zero's real part or an average; does the account use what the control lacks) and says the companion
+Invariance Barriers in Analytic Number Theory "gives the theorems behind the two questions (the theorem of its
+section 2 and the general form in its section 6)". That paper's body, read whole on 2026-12-02, holds the theorem
+behind the second question and none on averages. The sentence at the next edition: the companion gives the theorem
+behind the second question (its section 2, and the general form in its section 6); the first is the remark made
+here, and Index Arity at the Critical Line, section 3, says the same of the statistics of the zeros. (The pointer
+was written at this seat on 2 December; the correction is the seat's own.)
+
+---- [F22] A FACT ITEM for Index Arity at the Critical Line, Summary and sections 2 and 3, for the author's marks; its source read at text ----
+
+THE CLAIM AT STAKE. The Summary says: "In each setting where an analogue of the Hypothesis is a theorem, what proves
+it is a positivity in pairs."
+
+THE RULE OF CLASSIFICATION, written at 07:30 before the source was opened (the seat had recalled the proof's outline,
+so this is a control on a recalled lead and not a test on unseen data): a sign held term by term in one running
+index is one index; a sign of a form evaluated on a pair of independent arguments is pairs.
+
+THE SOURCE. P. Deligne, La conjecture de Weil I, Publ. Math. IHES 43 (1974), 273-307, read in the English
+translation arXiv:1807.10810v2 (the author's file, 31 pages; read at text on 2026-12-02: section 3 whole, the
+statements (1.6) and (1.7), and (7.1) to (7.3)); and J. S. Milne, The Riemann Hypothesis over Finite Fields,
+arXiv:1509.00797v1 (the author's file, 67 pages; read: the opening of section 5 and the paragraph "Landau's
+theorem"; the rest not read).
+
+WHAT THE SOURCE SAYS.
+  (a) The sign. For an even tensor power of the sheaf, the logarithmic derivative of each local factor has positive
+      rational coefficients, since the trace of Frobenius on the 2k-th tensor power is the 2k-th power of a
+      rational number (Lemma 3.3); so the local factors have positive coefficients (3.4), and a factor of a product
+      of such series converges where the product does (3.5, 3.6).
+  (b) The pole. The L-function of the tensor power is rational with poles of one known modulus, read from a
+      cohomology group computed through the coinvariants of the symplectic group, the monodromy being dense in it
+      by hypothesis (ii) of Theorem 3.2 (paragraph 3.7).
+  (c) The limit. (a) and (b) give |alpha| <= q_x^(beta/2 + 1/2k) for every k, and "letting k go to infinity" the
+      bound beta/2 (3.7). A second limit of the same kind, over the powers X^k of the variety, removes the last
+      1/2 (7.3).
+  (d) The reflection. The skew form psi makes q_x^beta / alpha an eigenvalue too, which turns the upper bound into
+      an equality (end of 3.7); Poincare duality does the same for the cohomology of the variety (3.9, 7.3 b).
+  (e) The lineage. Deligne credits Rankin (opening of section 3); Milne gives the principle as Landau's theorem,
+      that a Dirichlet series with nonnegative coefficients is singular at its abscissa of convergence, and quotes
+      Deligne that the poles "were given in various cases quite easily by Grothendieck's theory" (Milne, section 5).
+  (f) Milne, same section: Deligne looked for other approaches because he took the standard conjectures to be
+      intractable.
+
+THE OUTCOME, by the rule: the first of the three registered. The sign the proof uses is in one index. It is the
+same principle as the edge theorem of section 2 (nonnegative coefficients and a known pole), applied to every even
+tensor power at once and then to every power of the variety, with a family supplying the pole and a duality
+supplying the reflection. No form on pairs of independent arguments is used; the form psi is used for the
+reflection and carries no sign.
+
+THE TEXTS, for the author's marks.
+  Summary, in place of the sentence at stake: "In the settings of section 3's table where an analogue of the
+  Hypothesis is a theorem, what proves it is a positivity in pairs. One proof is of another kind and is set beside
+  them: Deligne's, for varieties of any dimension over a finite field, reaches the centre with a positivity in one
+  index, by means zeta is not known to have."
+  Section 3, a row after the first: "Varieties over a finite field, any dimension | the eigenvalues of Frobenius on
+  the i-th cohomology have absolute value q^(i/2) | a positivity in one index: for each even tensor power of a
+  sheaf, the coefficients of its L-function are nonnegative, so each local factor converges where the whole does,
+  and the whole has a pole whose place is known from the monodromy of a family. The bound so obtained is off by
+  1/2k; the limit over k removes the loss, and a duality turns the bound into an equality. The form on pairs that
+  would give the same theorem, Grothendieck's standard conjecture of Hodge type, is not proved. (Deligne 1974,
+  section 3 and (7.3); Milne 2015, section 5.)"
+  Section 2, after the paragraph on Hadamard: "The same principle reaches the centre in one setting. Over a finite
+  field Deligne applies it to every even tensor power of a sheaf at once. What that takes, beside the positivity,
+  is a supply of new functions made from the old one whose poles are known beforehand, and a family in which the
+  function moves. For zeta neither is known: its powers have the zeros it has, and it is one function with no
+  parameter."
+  Section 6, a third item in its list of conditional readings is not needed; the row carries it.
+  Bibliography: the two sources above, each with what was read.
+
+---- [F23] A PARAGRAPH for Invariance Barriers in Analytic Number Theory, section 8 (prior work), for the author's marks ----
+
+After the paragraph on Potter and Titchmarsh, Davenport and Heilbronn, Voronin, and Bombieri and Hejhal:
+
+"From the other side, there are theorems on how much a functional equation forces. Hiary and Saraeb (2026) prove
+that a Dirichlet series whose coefficients are periodic, vanish exactly at the residues not prime to the modulus,
+and are roots of unity elsewhere, and whose completed form (with those of a stated set of its powers) satisfies a
+functional equation of the form a primitive character's has, is the L-function of a primitive character; so it has
+an Euler product. Where the order of the values is prime to the modulus one functional equation suffices. The
+theorem of section 2 is not in tension with this: the coefficients r(n) of Z are counts and are not roots of unity,
+and Z is not periodic. Read together, the two say where the line falls. Among series with unimodular periodic
+coefficients the functional equation forces multiplicativity; among series with the six properties of the list T
+it does not, and the control is the witness."
+
+Source: G. Hiary and A. Saraeb, Functional Equations Characterize Dirichlet Characters, arXiv:2607.00332v1 (1 July
+2026), read whole at text on 2026-12-02. A second lead met in the same reading and not read: Hamburger's theorem,
+cited by Oswald and Steuding (their footnote 8) for the equivalence of a functional equation of Riemann's type with
+the Poisson summation formula; it is the classical statement of this kind for zeta itself and belongs in the same
+paragraph once read.
+READ 2026-12-02 08:35, in Titchmarsh's treatise (edition as in [F8]), section 2.13, pp. 31-32: if f = G/P with G
+entire of finite order and P a polynomial, f a Dirichlet series absolutely convergent for sigma > 1, and
+f(s) Gamma(s/2) pi^(-s/2) = g(1-s) Gamma((1-s)/2) pi^(-(1-s)/2) with g(1-s) a Dirichlet series in n^(-(1-s))
+absolutely convergent in a left half-plane, then f = C zeta. The page credits Hamburger and Siegel. The author's
+mark of 08:13 on this paragraph: "yeah lets follow thru". THE SENTENCE ADDED to the paragraph, before "The theorem
+of section 2 is not in tension": "For zeta itself the statement is older and complete: a Dirichlet series with
+zeta's own functional equation, its gamma factor and its constant, and a growth condition, is a constant multiple
+of zeta (Hamburger; in Titchmarsh's treatise, section 2.13). The list T leaves the gamma factor and the constant q
+to each function, and the control has its own." And the paragraph's last sentence gains a clause: "at zeta's own
+gamma factor and constant it forces the function itself;".
+
+---- [F24] A FACT ITEM for the papers that cite Davenport and Heilbronn (1936) and Voronin (1976) through another author ----
+
+FACT ITEM, Invariance Barriers in Analytic Number Theory section 8 ("cited here as Lee states them"), The Epstein
+Control Object, Which Structure Confines the Zeros (the order W-ORD-WSC-TITCHMARSH, OPEN_TRAILS :18701 and :19795),
+and each paper whose row cites these two theorems: the treatise is now read at content. Titchmarsh, second edition
+(1986), note 10.27, p. 286: Davenport and Heilbronn showed that for a positive definite integral quadratic form
+whose class number exceeds 1 the Epstein zeta function has zeros to the right of 1, their number to height T of
+exact order T; Voronin extended this to the strip, with at least order T zeros in any strip 1/2 < sigma_1 <=
+Re s <= sigma_2 < 1. Section 10.25, p. 286: that the particular function of the form m^2 + 5 n^2 has a zero in the
+strip off the line was shown by calculation, credited there to Potter and Titchmarsh. The citation at the next
+edition of each paper may name the treatise by section and page beside, or in place of, the present intermediary.
+For Which Structure Confines the Zeros: the question the order left for a read of the treatise, which edition and
+pages, is answered: section 10.25, pp. 282-286 of the second edition (pp. 240-244 of the first, as Spira cites it);
+the treatise computes no zero of the function of section 10.25, and the four computed zeros are Spira's.
+
+---- [L1] A LEDGER LINE, one line of OPEN_TRAILS, on the author's decision of 2026-12-02 08:23 ----
+
+A WOUND UP ENOUGH CRANK, ITS NEXT FORM, entered on the author's word of 2026-12-02 ("decided ... make it so, such that
+its noted when A WOUND UP ENOUGH CRANK work continues"): when that work is taken up again it is extended, reworked
+and updated into an homage and retrospective of the mathematics, the programmes and the people who have worked on
+the Hypothesis, together and against each other, over a century and a half and its earlier forms, with the
+programme's instruments applied in parallel. Two rules decided with it: the instruments are run on each episode
+(position; independence; the control each author carried; what the completed case had that zeta lacks), and each
+credit is kept at the grade at which its source was read. Inputs in hand from the sittings of 2 December, each read
+at text from the author's files: Keiper 1992; Spigler 2025; Grothendieck 1958; Hartshorne, Chapter V section 1;
+Deligne 1974 in translation, section 3; Milne 2015, section 5; Davenport, chapter 9, its opening; Oswald and
+Steuding 2015, sections 1.1 and 1.2; Hiary and Saraeb 2026; Titchmarsh, second edition, sections 2.13 and 10.25.
+Trigger: the act or sitting that next opens A WOUND UP ENOUGH CRANK (REGISTRY :370). It is the one paper that takes
+the documentary voice. Nothing of it enters the Riemann papers of the deposit now being prepared.
+
+---- [F25] A FACT ITEM for the five papers that use the name "Davenport-Heilbronn function", on the author's mark of 2026-12-02 08:33 (option A, confirmed by paste) ----
+
+FACT ITEM, The Residue of the Riemann Hypothesis (8 uses), Paths to the Critical Line (4), A Place to Stand (2), The
+Epstein Control Object at Discriminant -23 (1), Which Structure Confines the Zeros (1): the name is kept, with one
+note. At the name's earliest use in each paper, and once in each glossary: "the function Titchmarsh builds by the
+method of Davenport and Heilbronn (his section 10.25); called the Davenport-Heilbronn function here". Source:
+Titchmarsh's treatise, second edition, section 10.25, pp. 282-286, read at text on 2026-12-02, where the function is
+built and the method is credited (p. 286). No Lean name changes. The counts are of the packets as delivered to
+b775 and are read again from the editions as written.
+
+---- [K1] THE KEYS for Index Arity at the Critical Line, on [F22], against the packet text the act b775 writes (workspace copy sha256 opening cc9a38442c191442; the line numbers are that copy's and are re-read against the edition as written before any act uses them) ----
+
+:13 PART. OLD: In each setting where an analogue of the Hypothesis is a theorem, what proves it is a positivity in pairs (§3).
+NEW>>In four of the settings of §3 where an analogue of the Hypothesis is a theorem, in whole or on a part, what proves it is a positivity in pairs. One proof is of another kind and is set beside them: Deligne's, for varieties of any dimension over a finite field, reaches the centre with a positivity in one index, by means ζ is not known to have (§3).<<NEW
+
+:28 PARAGRAPH AFTER.
+NEW>>The same principle reaches the centre in one setting. Over a finite field Deligne applies it to every even tensor power of a sheaf at once: the coefficients are non-negative, so each local factor converges where the whole L-function does, and the place of the whole function's pole is known beforehand from the monodromy of a family. What that takes, beside the positivity, is a supply of new functions made from the old one whose poles are known, and a family in which the function moves. For ζ neither is known: its powers have the zeros it has, and it is one function with no parameter.<<NEW
+
+:40 WHOLE LINE BEFORE (a row of the table, placed ahead of the row for ζ so that the rows named by number in :42 keep their numbers).
+NEW>>| Varieties over a finite field, any dimension | the eigenvalues of Frobenius on the i-th cohomology have absolute value q^(i/2) | a positivity in one index: for each even tensor power of a sheaf the coefficients of its L-function are non-negative, so each local factor converges where the whole does, and the whole has a pole whose place is known from the monodromy of a family. The bound so obtained is off by 1/2k; the limit over k removes the loss, and a duality turns the bound into an equality. The form on pairs that would give the same theorem, Grothendieck's standard conjecture of Hodge type, is not proved. (Deligne 1974, §3 and (7.3), read in the translation arXiv:1807.10810; Milne 2015, §5) |<<NEW
+
+:42 SENTENCE AFTER, at the paragraph's end.
+NEW>>In the fifth the theorem is unconditional across its setting and the positivity is in one index.<<NEW
+
+References, two rows added: P. Deligne, La conjecture de Weil I, Publ. Math. IHES 43 (1974), 273-307; read in the English translation arXiv:1807.10810v2, section 3, (1.6), (1.7) and (7.1) to (7.3). J. S. Milne, The Riemann Hypothesis over Finite Fields: From Weil to the Present Day, arXiv:1509.00797v1; read at the opening of section 5 and the paragraph on Landau's theorem.
+
+---- [K2] THE KEYS for Invariance Barriers in Analytic Number Theory, on [F23] and [F24], against the packet text the act b775 writes (workspace copy sha256 opening 053481e5f3676156; line numbers as for [K1]) ----
+
+:127 PART. OLD: are cited here as Lee states them.
+NEW>>are cited here as Titchmarsh's treatise states them (second edition, note 10.27).<<NEW
+
+:127 PARAGRAPH AFTER.
+NEW>>From the other side, there are theorems on how much a functional equation forces. For ζ itself the statement is classical and complete: a Dirichlet series with ζ's own functional equation, its gamma factor and its constant, and a growth condition, is a constant multiple of ζ (Hamburger; in Titchmarsh's treatise, §2.13). Hiary and Saraeb (2026) prove that a Dirichlet series whose coefficients are periodic, vanish exactly at the residues not prime to the modulus and are roots of unity elsewhere, and whose completed form, with those of a stated set of its powers, satisfies a functional equation of the form a primitive character's has, is the L-function of a primitive character, and so has an Euler product; where the order of the values is prime to the modulus, one functional equation suffices. The theorem of §2 is not in tension with either. The list T leaves the gamma factor and the constant q to each function, and the control has its own; its coefficients r(n) are counts, are not roots of unity and are not periodic. Read together, the three say where the line falls: at ζ's own gamma factor and constant the functional equation forces the function itself; among periodic series with coefficients that are roots of unity it forces a character; among series with the six properties of T it forces neither, and the control is the witness.<<NEW
+
+References, three rows added: H. Hamburger, cited through Titchmarsh's treatise, §2.13, which states the theorem and credits it; the papers themselves not read. G. Hiary and A. Saraeb, Functional Equations Characterize Dirichlet Characters, arXiv:2607.00332v1 (2026); read whole. E. C. Titchmarsh, The Theory of the Riemann Zeta-Function, second edition revised by D. R. Heath-Brown, Oxford 1986; read at §2.13, §10.25 and note 10.27.
+
+---- [F26] A FACT ITEM for the papers that cite Davenport and Heilbronn (1936) for the control's zeros to the right of 1 ----
+
+FACT ITEM, from the opening page of the paper itself (H. Davenport and H. Heilbronn, On the zeros of certain Dirichlet
+series, J. London Math. Soc. 11 (1936), p. 181; the author's image of that page, read at text on 2026-12-02; pages
+182 to 185 and the second note not read). The page says: for a positive definite form with integer coefficients and
+fundamental discriminant d, the note proves infinitely many zeros of the Epstein zeta function to the right of 1
+when the class number h(d) is even; h(d) is even unless d is -4, -8 or -p with p prime; when h(d) is odd and
+greater than 1 the same holds, "but the proof is more complicated and will be given in a second note"; when
+h(d) = 1 the function is a constant times a product with an Euler product and has no such zero. A footnote credits
+Potter and Titchmarsh with the discovery, at the form x^2 + 5y^2, that not every zero is on the line. The contents
+list of Heilbronn's Collected Papers (the author's file, front matter read) gives the second note as J. London
+Math. Soc. 11 (1936), 307-312.
+WHAT FOLLOWS FOR THE PROGRAMME'S CONTROL. Its discriminant is -23, a prime taken negative, and its class number is
+3, which is odd. So the theorem that covers the control is the second note's, pp. 307-312, and not the first's.
+(1) The two bibliography lines that give pages 181-185 alone take both ranges, as the other four papers have them:
+Weil Positivity Is Equivalent to the Riemann Hypothesis (packet text :90) and A Place to Stand (composed text
+:2186). (2) Where a paper cites the theorem for the control itself (The Epstein Control Object, rows at :67 and
+:441 and the paragraph at :277; Invariance Barriers, :127 and :172; The Unconditional Surround, :118 and :209;
+Paths to the Critical Line, back matter :20), the citation may say "the second note" or give its pages; with [F24]
+it may stand on Titchmarsh's note 10.27, which states the general theorem for class number above 1. (3) A lead
+from the same contents list, not read: Heilbronn, On Dirichlet Series which Satisfy a Certain Functional Equation,
+Quart. J. Math. 9 (1938), 194-195, which by its title belongs beside Hamburger's theorem in [F23]; and H. Stark's
+commentary on the two notes at p. 588 of the Collected Papers.
+ADDED 2026-12-02 09:50. The second note itself was not to be had (paywall); the author's pastes of a search
+assistant's accounts of it are leads, and two of them contradict the page read above (they place the function of
+modulus 5 in the first note and give the second note to the Hurwitz zeta function at transcendental argument, where
+page 181 puts the Hurwitz zeta function and the even class numbers in the first note and announces the odd class
+numbers for the second). A second refereed statement of the theorem is in hand from the author's file: H. M. Stark,
+On the zeros of Epstein's zeta function, Mathematika 14 (1967), 47-55, its section 1 (p. 47) and reference list
+read at text: for integer coefficients, a fundamental discriminant and class number above 1, Davenport and
+Heilbronn "had previously shown" infinitely many zeros to the right of 1, arbitrarily close to that line; his
+reference [3] is both notes, 181-185 and 307-312. THE CITATION, then, for the control: "Davenport and Heilbronn
+(1936, the two notes; the control's class number is odd, which is the case of the second), as Titchmarsh's
+treatise (note 10.27) and Stark (1967, section 1) state the theorem; of the notes themselves the opening page of
+the first is read". It passes the gated repository's rule by the two refereed statements.
+
+---- [C] THE CORRIGENDUM LINES for (R385), one line each, for the ruling after b775; read from the executor's questions and events as the author pasted them on 2026-12-02, and to be read again in b775's closing before they are entered ----
+
+(a) (R385)(4)(g) named an index of doors and a session-start list in OPEN_TRAILS; the index stands in the archive of the ledger split of 2026-08-24 and the list stands in no tracked file (b775 question 8.1).
+(b) The text for The Residue of the Riemann Hypothesis ordered a held file "to the archive" with no folder named and with no route in the commit tool for a move (question 8.2); the author's word let the file stand.
+(c) The text for The Level Curves of the Real Part of xi owed a fact item for the display at its source's :172 without the item's words (question 8.3).
+(d) The same Residue text named the rows resting on the order W-ORD-PREMISE-NONTRIVIALZEROEXISTSINSTRIP without the words of the line to enter (question 8.4).
+(e) The text for the control paper left its two pins rows and its table's opening line at the earlier tags while its cells were ordered to follow the row tool (question 5).
+(f) The book's key L-189 gave its range one past the source's last line (question 2).
+(g) (R385)(4)(b) left unsaid what an axiom field reads where a row is not printed at its tag, three texts saying it and fifteen not (question 3a), and whether a row printing fewer than the three standard axioms differs (question 3b).
+(h) The texts set the book's version and no other paper's (question 1a), and left the tag of SIDE-fano-darkness to a word at the prompt against the ruling's own line that the act writes to no kernel (question 1b).
+(i) The book's field for a kernel's deposit had no rule for a kernel on which the registry is silent, and its field for the edition's identifier no rule where nothing deposits (questions 4a, 4b).
+(j) The ERRATA text for Theorem 8.5 named a dated line beneath CATALOGOS :442 without its words (question 9, as the executor's message describes it; its banked text not yet read at this seat).
+(k) (T)(7)'s second fact item names three archived orders in words the roster reads as entering them (the executor's control (19); to be its tenth question).
+(l) The book's text ordered its four identifier lines "carried as they stand" against (R385)(11), which admits no identifier in what the act writes (question 6a); six Day 1 texts carried ten reference entries naming the author with no rule for them (question 6b).
+(m) Four texts (the criterion paper, the book, Index Arity at the Critical Line, Simplicity of Riemann Zeros) carried no paragraph on what the edition changes in other documents, which (R385)(4)(e) orders, and no REGISTRY row was named for them (question 7a).
+(n) The control paper's text ordered an erratum on the widths without words for its correction, its status or its dated line (question 7b); part 2 gave three ERRATA entries as labelled lines where the ledger's entries stand under a heading with bold field names (question 7c).
+
+---- [F27] A FACT ITEM for the six Day 1 companions, on their reference entries for companion papers ----
+
+FACT ITEM, Which Structure Confines the Zeros, Exhaustive Enumeration as a Mathematical Method, Spectral Inertness
+of the Product Formula, The Seven Mechanism Classes, The Silence of Foundations, The Third Identity Element of
+Arithmetic: ten reference entries credit a companion paper by the author's name (b775 question 6b; the editions
+b775 writes carry a marker there, which the author places by hand). At the edition after, each companion is cited
+by its title alone, as the papers written whole in this wave cite one another, so that no entry carries a name
+for an act to hold.
+
+---- [F28] A FACT ITEM for two papers that still cite the correlation study, added 2026-12-02 14:30 from b775's (T)(8) result as the author relayed it ----
+(T)(8) found, on the author's machine, a generator of 879 synthetic rows with the figure 0.42 written into it, and no list of the 100 functions, no zeros of them and no script that reproduces the figures; the tests leave A Place to Stand by keys L-392 to L-396. At the papers' remote (b8a61c56) two other papers, neither of them in the wave, cite the same study as a result: Exhaustive Enumeration as a Proof Method (REGISTRY row 1.5h-3, phase1.5/method/ENUMERA.md :523, "DCL L-function tests | 879 functions, p < 10^{-1000}", and :1026, "+ 879" in the count of empirical validations) and The Case for Simplicity (REGISTRY row 1.5b-2, phase1.5/simplicity/CASE_FOR_SIMPLICITY.md :546, "879 L-functions tested, p < 10^{-1000}"). The wave's own Exhaustive Enumeration as a Mathematical Method (day1/Exhaustive_Enumeration.md) and Simplicity of Riemann Zeros (phase1.5/simplicity/SIMPLICITY_OF_RIEMANN_ZEROS.md) carry no such line at b8a61c56, which is read again in b775's editions. Since b775 wrote no edition of the two papers outside the wave, the item enters OPEN_TRAILS as a fact item for each at its next edition, in these terms. At that edition: the row leaves at the paper's next edition, the count at :1026 is read again without the 879, and the paper's section for readers of the deposited edition takes this line: "The deposited edition cited a correlation study as 879 L-functions tested with p < 10^(-1000). By the study's own account of December 2025 it ran over 100 L-functions from a public database (r = +0.34; +0.42 on the 56 of conductor between 50 and 180; p < 0.01), with 879 synthetic functions as a control (r = -0.21). The row misstated it, and the study's data and script were not kept, so the row is withdrawn." Where the study's own account stands: past conversations of this Project, read at the navigator's seat on 2026-12-02 15:15 ("CONVERGENCE manuscript status and next steps", January 2026, its Experiments 5 and 6, dated 18-19 December 2025; "Brainstorming session ideas", January 2026, where the misstated row first appears with "scripts available on request"); a past conversation is a lead and no bank; it is read by the act only as the author's own account. Status: a fact item, entered by the next act; the two papers take no edition there.
+
+---- [F29] to [F32] FOUR FACT ITEMS for A Place to Stand, from the author's files of 2026-12-02 16:01 read at text at the navigator's seat (copies under the seat's workspace by the opening of each file's sha256) ----
+[F29] THE EPIGRAPH CREDITED TO A LETTER. The composition :700 to :704 quotes "diese Eigenschaften der Funktion" as "Bernhard Riemann, letter to Karl Weierstrass (1859)". In the 1859 paper, read in Wilkins's translation (sha256 6b24341e, p. 2), the words are "known properties of the function Π" (the gamma function, through which the relation between ζ(s) and ζ(1 − s) is written). No source read at this seat holds a letter to Weierstrass with these words. Key: the epigraph is either credited to the 1859 paper with the words as they stand there, or cut; for the author's mark.
+[F30] THE REFERENCE FOR VON NEUMANN AND WIGNER NAMES THE OTHER PAPER OF 1929. The composition :1336 cites von Neumann and Wigner for self-adjoint operators having generically simple eigenvalues; the reference list gives "Über merkwürdige diskrete Eigenwerte", Phys. Z. 30, 465-467, which treats discrete eigenvalues embedded in the continuum. The statement on the crossing of eigenvalues is in "Über das Verhalten von Eigenwerten bei adiabatischen Prozessen", Phys. Z. 30 (1929), 467-470, as Turaev (arXiv:1601.02105v1, sha256 dfcd66a5, reference [4]) cites it for level crossing. Neither paper is read. Rawlinson, "Eigenvalue crossings in equivariant families of matrices", arXiv:2410.18068v1 (2024; sha256 03b842a2, abstract and §§1-2 read at text from the author's file), states the result from the 1929 paper on p. 467: real symmetric matrices with a doubly degenerate lowest eigenvalue form a submanifold of codimension 2, so a generic one-parameter family has none. Key: the reference is replaced by "Über das Verhalten von Eigenwerten bei adiabatischen Prozessen", Phys. Z. 30 (1929), 467-470, cited through Rawlinson (2024) with "preprint" said, and the sentence at :1336 reads: "A generic one-parameter family of self-adjoint matrices has no repeated eigenvalue (von Neumann and Wigner 1929)."
+[F31] MONTGOMERY'S TWO THIRDS. The composition :1340 says Montgomery (1973) "showed, assuming RH, that it [the pair correlation conjecture] implies at least two-thirds of zeros are simple". Montgomery's paper (sha256 78f0e341, Corollary 2 and the lines after it) proves, assuming the Riemann Hypothesis alone, that at least two thirds of the zeros are simple; the conjecture, it says, gives that almost all are simple. Key: "Montgomery (1973) introduced the pair correlation conjecture; assuming the Hypothesis alone he proved that at least two thirds of the zeros are simple, and the conjecture gives almost all."
+[F32] ODLYZKO'S TEST. The composition :1481 says Montgomery's conjecture was "computationally confirmed" by Odlyzko (1987), and :2117 that the GUE statistics match the spacings "to extraordinary precision". Odlyzko's abstract (sha256 efe68f0f, p. 273) says the study tests the pair correlation conjecture and further random-matrix conjectures, and the agreement is generally good and improves at larger heights, with initially unexpected phenomena explained by the primes. Key: "tested numerically by Odlyzko (1987), who found the agreement generally good and improving with height" at both lines.
+
+---- [F33] [F34] TWO MORE FACT ITEMS for A Place to Stand, from the author's files of 2026-12-02 16:10 read at text ----
+[F33] THE SENTENCE ON THE PAIR CORRELATION CONJECTURE, :1340, its last two clauses (re-read 2026-12-02 16:21 with the author's paste of Goldston, Lee, Schettler and Suriajaya). The book says Gallagher and Mueller (1978) "proved PCC implies the simple multiplicity conjecture" and credits Baluyot, Goldston, Suriajaya and Turnage-Butterbaugh (2025) with proving that "PCC implies asymptotically 100% of zeros are on the critical line, without assuming RH", under the reference "The pair correlation conjecture and the Riemann Hypothesis. Preprint." That result is Theorem 1 of Goldston, Lee, Schettler and Suriajaya, "Pair Correlation Conjecture for the zeros of the Riemann zeta-function I: simple and critical zeros", arXiv:2503.15449v4 (30 Mar 2026), read at text from the author's paste (abstract, §§1 to 8): assuming the pair correlation conjecture, asymptotically 100 percent of the zeros are simple and on the critical line, without the Hypothesis, by Gallagher and Mueller's method and the horizontal multiplicity. Its abstract states that Gallagher and Mueller proved in 1978 that the conjecture under the Hypothesis implies that 100 percent of the zeros are simple. The paper of Baluyot et al. received (arXiv:2501.14545v3) proves another result, two thirds simple and on the line under a box assumption. Key, with [F31]: "Montgomery (1973) introduced the pair correlation conjecture; assuming the Hypothesis alone he proved that at least two thirds of the zeros are simple. Gallagher and Mueller (1978) proved that the conjecture, with the Hypothesis, gives almost all zeros simple. Goldston, Lee, Schettler and Suriajaya (2026) proved that the conjecture alone, without the Hypothesis, gives almost all zeros simple and on the critical line." The reference to Baluyot et al. is replaced by Goldston, Lee, Schettler and Suriajaya, arXiv:2503.15449v4; Gallagher and Mueller is read at its open scan (EuDML) before the act, or cited through Goldston, Lee, Schettler and Suriajaya with "preprint" said.
+[F34] THOM'S THEOREM, :1111 and :1133. The book states as "Theorem (Thom, 1956)" that zero sets of smooth constraint functions are transverse for a generic choice of parameters. Thom's paper of 1956 (Numdam AIF_1956__6__43_0, sha256 bd54f897, read at Théorème 1 and the paragraph before it) proves the transversality of the derivative to the Schubert cycles for a dense set of maps, and takes the general-position property from théorème I.5 of his reference [8], his paper of 1954. Key: the theorem is credited "(Thom 1956, Théorème 1, with the general-position property of his 1954 paper)", or stays as it is with the reference line saying where it was read; for the author's mark.
+
+---- [F35] [F36] TWO FACT ITEMS for A Place to Stand, from the seat's searches of 2026-12-03 (composition at sha256 opening eb85ff44, the copy whose :1340 [F33] cites); READ AT TEXT in the author's files of 2026-12-03 03:49 (Artin and Whaples f724716e; Tate's thesis 0c40f263) ----
+[F35] THE PRODUCT FORMULA CREDITED TO ARTIN AND WHAPLES. The composition :521 says the product formula was "proved by Artin and Whaples (1945)", and :789 that it was proved by them "as a characterization of global fields". By their introduction (Bull. Amer. Math. Soc. 51 (1945), 469), the product formula for number fields and function fields is easy to prove, and in the body it is their Theorem 2 with Lemmas 4 to 6 (§2); their theorem is the converse, Theorem 3 (§3): a field with a product formula, one of whose valuations is of a suitable type, is a number field or a function field. :31 states their result rightly. Proposed, :521, the dash clause: "— classical for ℚ, and given an adelic proof by Tate (1950, Theorem 4.3.1) —". Proposed, :789, the second sentence: "It is a property of ℚ itself, and Artin and Whaples (1945) showed that a field with such a formula, one of whose valuations is of a suitable type, is a number field or a function field." Status: confirmed at text; to apply.
+[F36] WHAT TATE'S THESIS IS CREDITED WITH. Three places. (i) :576 says the functional equation and the conjugate symmetry were "proved by Riemann, made rigorous by Hecke and Tate". Riemann's paper of 1859 proves the functional equation; Hecke extended it to the zeta functions of number fields and to his characters, and Tate reproved Hecke's results by Fourier analysis on adeles and ideles (the thesis, Chapter 1.1, the Main Theorem 4.4.1 and §4.5, which ends by saying the equation obtained is the one Hecke proved). Proposed: "These are theorems: Riemann proved the functional equation in 1859, Hecke extended it to number fields and their characters, and Tate (1950) reproved Hecke's results by Fourier analysis on the adeles." (ii) :103 credits the row "n₄ = 0 interfaces | Conservation of Spectra" to "Tate 1950, proved". The thesis proves analytic continuation and functional equations; a count of interfaces and the name Conservation of Spectra are the programme's. Proposed: the row's third cell reads "the programme's count, read through Tate's adelic construction (1950); in Lean the product formula is compiled for every nonzero rational number (`product_formula_rat`)". (iii) :94 ("zero from the interfaces (spectrally inert, Tate 1950)") and :235 ("Ostrowski's classification + Tate's thesis") name Tate as the source of a step of the count; the same re-cut as (ii), Tate named for the construction and the count named as the programme's. Status: confirmed at text; the thesis was read whole and states no count of interfaces and nothing named Conservation of Spectra; to apply.

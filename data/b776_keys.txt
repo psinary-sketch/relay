@@ -1,0 +1,683 @@
+PART 2 OF THE DELIVERY OF (R386): THE KEYS, ONE FILE, IN THE FORM tools/b776_keys.py READS. Written at the navigator's seat on 2026-12-03 against the editions b775 wrote, at PLACE-papers cb89d930.
+
+HOW A KEY IS APPLIED. Keys are applied in the order of this file, paper by paper, each to the text as the keys before it have left it. Each key's ANCHOR is searched in that text. For REPLACE-PART the anchor is a run of characters, which may span lines; for every other kind it is the opening of a line, and where no line opens with it, a run inside one line. Found once: the key is applied. Found not at all or more than once: the key is returned unapplied, with its id and the count, and the paper takes no edition at this act (the closing prints it; the papers after go on). The kinds: REPLACE-PART, the anchor replaced by NEW; REPLACE-LINE, the line holding the anchor replaced by NEW; APPEND-TO-LINE, a space and NEW added at the end of that line; REMOVE-LINE, that line removed, with the blank line after it where the line stands between two blank lines; INSERT-AFTER and INSERT-BEFORE, NEW entered as a new line after or before that line, after a blank line where the anchor line is a paragraph line followed by a blank line; PARAGRAPH-AFTER, a blank line and NEW entered after that line. NEW may hold more than one line. Text between ANCHOR>> and <<ANCHOR, and between NEW>> and <<NEW, is taken byte for byte.
+
+EACH EDITION: the source, its size and sha256; the new file written beside it; the composition's expected size and sha256. The composition is the source with this file's keys for it applied. Where the seat's composition and the expected digest agree, the new file is written and read back, and the source is not edited; where they differ, nothing is written for that paper and the closing prints both digests.
+  day1/A_Place_to_Stand_v6_0.md : 269173 bytes, sha256 31e78db9ef1dfdf5a2fa278f9c01a4fda07f5e9d9937958586475d913cce1e02 -> day1/A_Place_to_Stand_v6_1.md : 274544 bytes, sha256 95784a6aae3ccfd584c203db13b4d539a62ee1a6aa3c1c59b6730398d0147b17 ; keys 110
+  day1/ONE_PAGE_PROOF_v3_0.md : 16718 bytes, sha256 2a76cd840893b189e49bedbe7f42bfb95ab7c60e96fe3d98623a16565c5a4de2 -> day1/ONE_PAGE_PROOF_v3_1.md : 17200 bytes, sha256 8c932e00bb20516ac8884c34c7aa33be9d6c330e521e4ad0c3ae3a9e0b092f1c ; keys 7
+  phase1.5/spectral/THE_EPSTEIN_CONTROL_OBJECT_v1_0.md : 64869 bytes, sha256 cea6e54af5741f36404c8207aa497d0426c4648d53de924296342f116690c26b -> phase1.5/spectral/THE_EPSTEIN_CONTROL_OBJECT_v1_1.md : 66862 bytes, sha256 8e06dec3860385ff02446ce29f323e8b2eb6d4b8d64d246d6f7885bd91079bbc ; keys 24
+  phase1.5/proofs/THE_RESIDUE_OF_RH_v2_0.md : 44337 bytes, sha256 785f3d744c461a1038237ab81cdafe3c12e722c8c545c133d5b01e69396eba33 -> phase1.5/proofs/THE_RESIDUE_OF_RH_v2_1.md : 44596 bytes, sha256 37287464d08c5c097404ca84bc6b0b3b9eb54d1f705b81d57bd7b1bb198fd5eb ; keys 4
+  phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE_v1_0.md : 62177 bytes, sha256 0b262feaa8abed8d594c3405b311da98d3afef1cd6e92a403afe7abf0e7d26c9 -> phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE_v1_1.md : 62346 bytes, sha256 9cb3425347746d8c1f4bcdaf7ab9f7fdc1ed629972a28b4e5342697d5852cbe0 ; keys 3
+  phase1.5/proofs/THE_UNCONDITIONAL_SURROUND_v1_0.md : 37013 bytes, sha256 0cae7ba666ed3b7b7b87c7ab76cc11597d97e6480e99cc7890fcb9e88cebe4a6 -> phase1.5/proofs/THE_UNCONDITIONAL_SURROUND_v1_1.md : 37017 bytes, sha256 debc1af4f095fbfca8ce480492427f696ca4a7725e014cedd5ce8a0efcfe7137 ; keys 5
+  phase1.5/proofs/INDEX_ARITY_AT_THE_CRITICAL_LINE_v1_0.md : 23586 bytes, sha256 058713067480b7fe8dea1a2973b522a0ea0ab91de952401ced5cbe40ce4f7240 -> phase1.5/proofs/INDEX_ARITY_AT_THE_CRITICAL_LINE_v1_1.md : 25570 bytes, sha256 4195a1bc6abba058a127782950d23b87368970bba086f159c8740e77a6b52c57 ; keys 6
+  phase1.5/method/INVARIANCE_BARRIERS_v2_0.md : 28410 bytes, sha256 14b5bebed97f6697568aa5fb606c2b593279d5e9a720ebdbbd53b30d29f355cb -> phase1.5/method/INVARIANCE_BARRIERS_v2_1.md : 30383 bytes, sha256 56c0b9223a0a4b95c0354ff9a0138cc2367e0fc3ffec313e854e63be8822501b ; keys 4
+
+THE COUNT: 163 keys in 8 papers.
+
+==== day1/A_Place_to_Stand_v6_0.md ====
+KEY BOOK-F20.1 | REPLACE-PART | [F20] | A_PLACE_TO_STAND_KEYS_QUEUED_F :304
+ANCHOR>>∂²|ξ|²/∂σ² > 0 at all zeros and extrema on the critical line.<<ANCHOR
+NEW>>∂²|ξ|²/∂σ² > 0 at each simple zero on the critical line; at an extremum its positivity follows from the Hypothesis.<<NEW
+
+KEY BOOK-F8.1 | REPLACE-PART | [F8] | A_PLACE_TO_STAND_KEYS_QUEUED_F :1247
+ANCHOR>>The Epstein experiment transfers: twisted Epstein zeta functions (with the functional equation of L(s,χ) but without the Euler product) exist and have off-line zeros, confirming that the multiplicative structure is the discriminating variable for each L-function individually.<<ANCHOR
+NEW>>The control transfers as well. Titchmarsh builds, by the method of Davenport and Heilbronn, a combination of the L-functions of the two complex characters of modulus 5 with a functional equation of the same form as theirs, no Euler product, and zeros off the line (his §10.25; the zeros inside the strip are Voronin's theorem, and four are computed by Spira). It is called the Davenport–Heilbronn function here. It stands to those two characters as the Epstein control stands to the zeta function of its field and the L-function of its class character: in each case a sum of functions with Euler products, sharing one form of functional equation, with a zero that belongs to the sum (*The Epstein Control Object*, §5).<<NEW
+
+KEY BOOK-F9.1 | REPLACE-PART | [F9] | A_PLACE_TO_STAND_KEYS_QUEUED_F :1262
+ANCHOR>>| Hecke 1920 |<<ANCHOR
+NEW>>| Hurwitz 1882, for real characters; a single case by Malmstén in 1849 |<<NEW
+
+KEY BOOK-F8.2 | REPLACE-PART | [F8] | A_PLACE_TO_STAND_KEYS_QUEUED_F :1264
+ANCHOR>>Twisted Epstein has Gamma, no Euler → off-line zeros<<ANCHOR
+NEW>>Titchmarsh's function has the Gamma factor and no Euler product, and has zeros off the line<<NEW
+
+KEY BOOK-F12(iii).1 | APPEND-TO-LINE | [F12(iii)] | A_PLACE_TO_STAND_KEYS_QUEUED_F :1294
+ANCHOR>>so the line can lose zeros only where two of them first meet on it as a double zero<<ANCHOR
+NEW>>On the line itself a zero of ζ′ is a zero of ζ (Spira); this is compiled at every height outside a short stretch, and at every height on one named numerical premise (*Simplicity of Riemann Zeros*, §2).<<NEW
+
+KEY BOOK-F10.1 | REPLACE-PART | [F10] | A_PLACE_TO_STAND_KEYS_QUEUED_F :1315
+ANCHOR>>(compiled in Lean 4 for completedRiemannZeta₀ as spectral_cannon, §25.8; for ξ′ the same fact stands on the page (§22.1))<<ANCHOR
+NEW>>(compiled in Lean 4 for ξ itself, `riemannXi_deriv_re_eq_zero` and `riemannXi_crossing`, and for completedRiemannZeta₀ as spectral_cannon, §25.8)<<NEW
+
+KEY BOOK-F12(ii).1 | REPLACE-PART | [F12(ii)] | A_PLACE_TO_STAND_KEYS_QUEUED_F :1333
+ANCHOR>>The unconditional two thirds stands in the kernel as the named premise SimpleProportion, not a compiled fact.<<ANCHOR
+NEW>>The unconditional two thirds is compiled at its source and carried in this kernel as the named premise SimpleProportion.<<NEW
+
+KEY BOOK-F2.1 | REPLACE-PART | [F2] | A_PLACE_TO_STAND_KEYS_QUEUED_F :1344
+ANCHOR>>Every off-line zero located in the families without an Euler product, the Davenport–Heilbronn function and the Epstein control among them, is a simple zero.<<ANCHOR
+NEW>>Each of the five zeros off the line whose derivative is on record, four at the Davenport–Heilbronn function and one at the Epstein control, is a simple zero, numerically.<<NEW
+
+KEY BOOK-F10.2 | REPLACE-PART | [F10] | A_PLACE_TO_STAND_KEYS_QUEUED_F :1357
+ANCHOR>>compiled against Mathlib; for ξ′ the same fact stands on the page (§22.1).<<ANCHOR
+NEW>>compiled against Mathlib. For ξ itself the same fact is compiled (`riemannXi_deriv_re_eq_zero`), with the crossing where ξ′ does not vanish (`riemannXi_crossing`).<<NEW
+
+KEY BOOK-F19.1 | REPLACE-PART | [F19] | A_PLACE_TO_STAND_KEYS_QUEUED_F :1393
+ANCHOR>>The vanishing of u_t along an R-curve — equivalently, Re(ξ) having a degenerate critical point on the level set Re(ξ) = 0 — is a structural event.<<ANCHOR
+NEW>>Two events are kept apart here. At a zero on the line u_t equals minus the imaginary part of ξ′, so its vanishing there is a multiple zero. At a point of an R-curve that is not a zero, u_t = 0 with ξ′ ≠ 0 is a vertical tangent, a fold; its absence to the right of the line follows from the Hypothesis (Chapter 23). The search below concerns the first.<<NEW
+
+KEY BOOK-F19-bullets.1 | REPLACE-PART | [F19, bullets] | A_PLACE_TO_STAND_KEYS_QUEUED_F :1395
+ANCHOR>>Conjugation symmetry ξ'(s̄) = $\overline{ξ'(s)}$ couples derivatives at conjugate points. No constraint on u_t along a level set.<<ANCHOR
+NEW>>Conjugation gives ξ'(s̄) = $\overline{ξ'(s)}$, and with the reflection it makes ξ′ purely imaginary on the line (compiled for ξ). So at a zero on the line ξ′ vanishes exactly when its imaginary part does (compiled). This brings the event down to one real condition and does not decide it.<<NEW
+
+KEY BOOK-F19-bullets.2 | REPLACE-PART | [F19, bullets] | A_PLACE_TO_STAND_KEYS_QUEUED_F :1396
+ANCHOR>>is nonzero. No degeneracy.<<ANCHOR
+NEW>>is nonzero. This is a statement about the balance condition in σ; it says nothing of ξ′ at a zero.<<NEW
+
+KEY BOOK-F19-bullets.3 | REPLACE-PART | [F19, bullets] | A_PLACE_TO_STAND_KEYS_QUEUED_F :1397
+ANCHOR>>constrains the derivative at reflected points, not at points along the R-curve. It does not force u_t = 0.<<ANCHOR
+NEW>>relates the derivative at reflected points. At a zero on the line it is part of what makes ξ′ purely imaginary there; it does not decide whether ξ′ vanishes.<<NEW
+
+KEY BOOK-F19-bullets.4 | REPLACE-PART | [F19, bullets] | A_PLACE_TO_STAND_KEYS_QUEUED_F :1398
+ANCHOR>>constrains spectral parameters toward σ = 1/2; no mechanism exists for u_t degeneracy.<<ANCHOR
+NEW>>concerns spectral parameters; no statement of it bears on ξ′ at a zero.<<NEW
+
+KEY BOOK-F19-bullets.5 | REPLACE-PART | [F19, bullets] | A_PLACE_TO_STAND_KEYS_QUEUED_F :1399
+ANCHOR>>Forces real eigenvalues, which concentrate spectral data at σ = 1/2. Does not produce u_t = 0 along R-curves.<<ANCHOR
+NEW>>Gives real eigenvalues. It is a statement about where a spectrum lies and does not make a spectrum simple.<<NEW
+
+KEY BOOK-F19-bullets.6 | REPLACE-PART | [F19, bullets] | A_PLACE_TO_STAND_KEYS_QUEUED_F :1400
+ANCHOR>>Second-order coupling between partial derivatives. Does not force value-level degeneracy of u_t.<<ANCHOR
+NEW>>The Cauchy–Riemann equations make the two gradients equal in length and perpendicular where ξ′ ≠ 0, and both zero where ξ′ = 0 (compiled for ξ). They describe each case and do not choose between them.<<NEW
+
+KEY BOOK-F19-bullets.7 | REPLACE-PART | [F19, bullets] | A_PLACE_TO_STAND_KEYS_QUEUED_F :1401
+ANCHOR>>Encodes the zero set globally but does not force local degeneracy of u_t.<<ANCHOR
+NEW>>Records each zero with its multiplicity and does not bound the multiplicity.<<NEW
+
+KEY BOOK-F11.1 | REPLACE-PART | [F11] | A_PLACE_TO_STAND_KEYS_QUEUED_F :1403
+ANCHOR>>this equivalence is compiled on a branch of SIDE-kernel that is not yet on its main line (`Kernel/DerivativeEngine.lean`)<<ANCHOR
+NEW>>this equivalence is compiled in SIDE-kernel at v1.9 (`Kernel/DerivativeEngine.lean`)<<NEW
+
+KEY BOOK-F19.2 | REPLACE-PART | [F19] | A_PLACE_TO_STAND_KEYS_QUEUED_F :1403
+ANCHOR>>The joint step — that no class produces the vanishing of u_t, hence no fold — is the *simplicity statement*<<ANCHOR
+NEW>>The joint step — that no class produces the vanishing of ξ′ at a zero on the line — is the *simplicity statement*<<NEW
+
+KEY BOOK-F10.3 | REPLACE-PART | [F10] | A_PLACE_TO_STAND_KEYS_QUEUED_F :1407
+ANCHOR>>the perpendicular crossing compiled for completedRiemannZeta₀ alone (spectral_cannon, §25.8)<<ANCHOR
+NEW>>the perpendicular crossing compiled for ξ (`riemannXi_crossing`) and for completedRiemannZeta₀ (spectral_cannon, §25.8)<<NEW
+
+KEY BOOK-F19.3 | REPLACE-PART | [F19] | A_PLACE_TO_STAND_KEYS_QUEUED_F :1407
+ANCHOR>>That no class produces the vanishing of u_t is the joint step of §22.5<<ANCHOR
+NEW>>That no class produces the vanishing of ξ′ at a zero on the line is the joint step of §22.5<<NEW
+
+KEY BOOK-F18.1 | REPLACE-PART | [F18] | A_PLACE_TO_STAND_KEYS_QUEUED_F :1411
+ANCHOR>>V'_k(σ) > 0 for all σ > 1/2 in every case.<<ANCHOR
+NEW>>V'_k(σ) keeps its sign for all σ > 1/2 on every curve, positive on 15 of the 30 and negative on 15, by the sign of β at the zero.<<NEW
+
+KEY BOOK-F18.2 | REPLACE-PART | [F18] | A_PLACE_TO_STAND_KEYS_QUEUED_F :1443
+ANCHOR>>That β stays positive along the R-curves<<ANCHOR
+NEW>>That β keeps its sign along the R-curves<<NEW
+
+KEY BOOK-F18.3 | REPLACE-PART | [F18] | A_PLACE_TO_STAND_KEYS_QUEUED_F :1445
+ANCHOR>>When β > 0 and |ξ'|² > 0, the derivative V' > 0. The function V is monotonically increasing along R-curves as σ increases from 1/2 toward 1.<<ANCHOR
+NEW>>Where β does not vanish, V' has the sign of β, so V is strictly monotone in σ along the curve: increasing on the curves where β is positive at the zero, decreasing on the others.<<NEW
+
+KEY BOOK-F18.4 | REPLACE-PART | [F18] | A_PLACE_TO_STAND_KEYS_QUEUED_F :1453
+ANCHOR>>- V(σ) is monotonically increasing for σ > 1/2<<ANCHOR
+NEW>>- V(σ) is strictly monotone for σ > 1/2 (increasing on 15 curves, decreasing on 15)<<NEW
+
+KEY BOOK-F12(i).1 | REPLACE-PART | [F12(i)] | A_PLACE_TO_STAND_KEYS_QUEUED_F :1471
+ANCHOR>>Three traditions — sharing no tools, no assumptions, and no practitioners — bear<<ANCHOR
+NEW>>Traditions sharing no tools, no assumptions, and no practitioners bear<<NEW
+
+KEY BOOK-F2.2 | REPLACE-PART | [F2] | A_PLACE_TO_STAND_KEYS_QUEUED_F :1504
+ANCHOR>>every located zero off the line is simple, among them the one near height 176.70 (‖D′‖ = 1.207, from two sources)<<ANCHOR
+NEW>>the control's located zero (‖D′‖ = 3.91) and the four zeros located at the Davenport–Heilbronn function (the one near height 176.70 at ‖D′‖ = 1.207, from two sources) are each simple, numerically; the control's sixty-eight further zeros have no derivative on record<<NEW
+
+KEY BOOK-F21.1 | REPLACE-PART | [F21] | A_PLACE_TO_STAND_KEYS_QUEUED_F :1507
+ANCHOR>>gives the theorems behind the two questions (the theorem of its §2 and the general form in its §6).<<ANCHOR
+NEW>>gives the theorem behind the second question (its §2, and the general form in its §6); the first is the remark made here, which *Index Arity at the Critical Line* (§3) makes of the statistics of the zeros.<<NEW
+
+KEY BOOK-F12(i).2 | REPLACE-PART | [F12(i)] | A_PLACE_TO_STAND_KEYS_QUEUED_F :1511
+ANCHOR>>Five convergent lines. Disjoint tools.<<ANCHOR
+NEW>>Convergent lines. Disjoint tools.<<NEW
+
+KEY BOOK-F10.4 | REPLACE-PART | [F10] | A_PLACE_TO_STAND_KEYS_QUEUED_F :1513
+ANCHOR>>compiled for Mathlib's completed zeta function Λ₀ as `spectral_cannon`; for ξ it follows in one line<<ANCHOR
+NEW>>compiled for ξ as `riemannXi_deriv_re_eq_zero`, and for Mathlib's completed zeta function Λ₀ as `spectral_cannon`<<NEW
+
+KEY BOOK-F11.2 | REPLACE-PART | [F11] | A_PLACE_TO_STAND_KEYS_QUEUED_F :1599
+ANCHOR>>The statements at the derivative level that Part IV takes up, which are in progress on branches of SIDE-kernel.<<ANCHOR
+NEW>>The statements at the derivative level that Part IV takes up, other than the one at C₁, which is at the tag.<<NEW
+
+KEY BOOK-F10.5 | REPLACE-PART | [F10] | A_PLACE_TO_STAND_KEYS_QUEUED_F :1681
+ANCHOR>>The perpendicular crossing remains compiled for completedRiemannZeta₀ (spectral_cannon).<<ANCHOR
+NEW>>The perpendicular crossing remains compiled, for ξ (riemannXi_crossing) and for completedRiemannZeta₀ (spectral_cannon).<<NEW
+
+KEY BOOK-F5.1 | REPLACE-PART | [F5] | A_PLACE_TO_STAND_KEYS_QUEUED_F :1691
+ANCHOR>>reproduce the unconditional archimedean asymptotic to hundreds of digits, which calibrates<<ANCHOR
+NEW>>agree between two computations of each channel to hundreds of digits, and the archimedean channel follows Voros's unconditional asymptotic, which calibrates<<NEW
+
+KEY BOOK-F7.1 | REPLACE-PART | [F7] | A_PLACE_TO_STAND_KEYS_QUEUED_F :1691
+ANCHOR>>the linearity of the decomposition, compiled (`lam_add`)<<ANCHOR
+NEW>>the additivity of the map, compiled for integer sequences (`lam_add`)<<NEW
+
+KEY BOOK-F13.1 | REPLACE-PART | [F13] | A_PLACE_TO_STAND_KEYS_QUEUED_F :1702
+ANCHOR>>through the positivity of the intersection pairing on correspondences (the Castelnuovo inequality; read cohomologically by Mattuck and Tate a decade later)<<ANCHOR
+NEW>>through the positivity of the trace on classes of correspondences (the inequality of Castelnuovo and Severi; deduced from the Riemann–Roch theorem for surfaces by Mattuck and Tate in 1958, and from the signature of the intersection form, the Hodge index theorem, by Grothendieck in the same year)<<NEW
+
+KEY BOOK-F10.6 | REPLACE-PART | [F10] | A_PLACE_TO_STAND_KEYS_QUEUED_F :1954
+ANCHOR>>derived for Λ₀; for ξ it follows in one line on the page and is not compiled. A fact on the line; it places no zero |<<ANCHOR
+NEW>>derived for Λ₀; for ξ, row L2b. A fact on the line; it places no zero |<<NEW
+
+KEY BOOK-F10.7 | INSERT-AFTER | [F10] | A_PLACE_TO_STAND_KEYS_QUEUED_F :1954
+ANCHOR>>| L2 | The perpendicular crossing<<ANCHOR
+NEW>>| L2b | The same for ξ: ξ′ has real part zero at every point of the critical line, and where it does not vanish the gradients of Re ξ and Im ξ are nonzero and perpendicular | `SIDEExplicitFormula.Crossing.riemannXi_deriv_re_eq_zero`; `riemannXi_crossing` | SIDE-explicit-formula v0.47 | `SIDEExplicitFormula/Crossing.lean` :194; :202 | DERIVES | derived. A fact on the line; it places no zero |<<NEW
+
+KEY BOOK-F7.2 | REPLACE-PART | [F7] | A_PLACE_TO_STAND_KEYS_QUEUED_F :1967
+ANCHOR>>`LiLinearMap.lean` :55 | DERIVES | derived |<<ANCHOR
+NEW>>`LiLinearMap.lean` :55 | DERIVES, for integer sequences | derived; the instance at the two real sequences of ζ is ordinary analysis and is not compiled |<<NEW
+
+KEY BOOK-F7.3 | REPLACE-PART | [F7] | A_PLACE_TO_STAND_KEYS_QUEUED_F :1967
+ANCHOR>>| S7 | The Li coefficients are linear in the channel |<<ANCHOR
+NEW>>| S7 | The Li map is additive on integer sequences |<<NEW
+
+KEY BOOK-F11.3 | REPLACE-PART | [F11] | A_PLACE_TO_STAND_KEYS_QUEUED_F :2012
+ANCHOR>>the one at C₁ is compiled on the branch `derivative-engine` of SIDE-kernel and at no tag (<<ANCHOR
+NEW>>the one at C₁ is compiled in SIDE-kernel at v1.9 (<<NEW
+
+KEY BOOK-F4.1 | REPLACE-PART | [F4] | A_PLACE_TO_STAND_KEYS_QUEUED_F :2041
+ANCHOR>>classical computations reach n near 10⁵ (Keiper 1992)<<ANCHOR
+NEW>>classical computations reach index 7000 (Keiper 1992) and 100,000 (Johansson 2015, as Spigler 2025 reports)<<NEW
+
+KEY BOOK-F10.8 | REPLACE-PART | [F10] | A_PLACE_TO_STAND_KEYS_QUEUED_F :2135
+ANCHOR>>Compiled in Lean 4 for Mathlib's completed zeta function Λ₀ (`spectral_cannon`, §25.5); for ξ it follows in one line.<<ANCHOR
+NEW>>Compiled in Lean 4 for ξ (`riemannXi_deriv_re_eq_zero`) and for Mathlib's completed zeta function Λ₀ (`spectral_cannon`, §25.5).<<NEW
+
+KEY B-REF-01 | APPEND-TO-LINE | gate (c) | navigator 2026-12-03
+ANCHOR>>Artin, E. and Whaples, G. (1945).<<ANCHOR
+NEW>>Read at text: the introduction, Theorem 2 (§2) and Theorem 3 (§3).<<NEW
+
+KEY B-REF-02 | APPEND-TO-LINE | gate (c) | navigator 2026-12-03
+ANCHOR>>Aymone, M., Frómeta, S., and Misturini, R. (2023).<<ANCHOR
+NEW>>Read at text, arXiv:2302.00616v3.<<NEW
+
+KEY B-REF-03 | APPEND-TO-LINE | gate (c) | navigator 2026-12-03
+ANCHOR>>Bombieri, E. and Lagarias, J.C. (1999).<<ANCHOR
+NEW>>Read at text.<<NEW
+
+KEY B-REF-04 | APPEND-TO-LINE | gate (c) | navigator 2026-12-03
+ANCHOR>>Cohen, P. (1963).<<ANCHOR
+NEW>>Read at text: Theorem 1, part (3), and the opening paragraph.<<NEW
+
+KEY B-REF-05 | APPEND-TO-LINE | gate (c) | navigator 2026-12-03
+ANCHOR>>Connes, A. (1999).<<ANCHOR
+NEW>>Read at text: the introduction and Theorem 5.<<NEW
+
+KEY B-REF-06 | APPEND-TO-LINE | gate (c) | navigator 2026-12-03
+ANCHOR>>Connes, A., Consani, C., and Moscovici, H. (2025).<<ANCHOR
+NEW>>Read at text, arXiv:2511.22755v1: the abstract, Corollary 3.8, Theorem 5.10 and §8.<<NEW
+
+KEY B-REF-07 | APPEND-TO-LINE | gate (c) | navigator 2026-12-03
+ANCHOR>>Conrey, J.B. (1989).<<ANCHOR
+NEW>>Cited through Feng (2011), §1 and his reference [6], which states the result.<<NEW
+
+KEY B-REF-08 | APPEND-TO-LINE | gate (c) | navigator 2026-12-03
+ANCHOR>>Conrey, J.B. and Ghosh, A. (1992).<<ANCHOR
+NEW>>Read at text, arXiv:math/9204217v1: §1, the four conditions of the class and Selberg's conjecture for it, and §5.<<NEW
+
+KEY B-REF-09 | APPEND-TO-LINE | gate (c) | navigator 2026-12-03
+ANCHOR>>Berry, M.V. and Keating, J.P. (1999).<<ANCHOR
+NEW>>Read at text: the abstract and §6.<<NEW
+
+KEY B-REF-10 | APPEND-TO-LINE | gate (c) | navigator 2026-12-03
+ANCHOR>>Deligne, P. (1974).<<ANCHOR
+NEW>>Read in the English translation arXiv:1807.10810v2: §3, (1.6), (1.7) and (7.1) to (7.3).<<NEW
+
+KEY B-REF-11 | APPEND-TO-LINE | gate (c) | navigator 2026-12-03
+ANCHOR>>Deninger, C. (2022).<<ANCHOR
+NEW>>Read at text, arXiv:2204.02714v2: §1 and Theorem 2.13.<<NEW
+
+KEY B-REF-12 | APPEND-TO-LINE | gate (c) | navigator 2026-12-03
+ANCHOR>>Euler, L. (1737).<<ANCHOR
+NEW>>Cited through T. M. Apostol, Introduction to Analytic Number Theory (Springer, 1976), Theorem 11.6, p. 230, a textbook, which states the product.<<NEW
+
+KEY B-REF-13 | APPEND-TO-LINE | gate (c) | navigator 2026-12-03
+ANCHOR>>Gallagher, P.X. and Mueller, J.H. (1978).<<ANCHOR
+NEW>>Cited through Goldston, Lee, Schettler and Suriajaya (2026, arXiv:2503.15449v4, a preprint), whose abstract states the theorem.<<NEW
+
+KEY B-REF-14 | APPEND-TO-LINE | gate (c) | navigator 2026-12-03
+ANCHOR>>Feng, S. (2011).<<ANCHOR
+NEW>>Read at text, arXiv:1003.0059v2.<<NEW
+
+KEY B-REF-15 | APPEND-TO-LINE | gate (c) | navigator 2026-12-03
+ANCHOR>>Gödel, K. (1940).<<ANCHOR
+NEW>>Cited through Cohen (1963), whose opening paragraph and footnote 3 state the result.<<NEW
+
+KEY B-REF-16 | APPEND-TO-LINE | gate (c) | navigator 2026-12-03
+ANCHOR>>Gonek, S.M. (1984).<<ANCHOR
+NEW>>Read at text: the Theorem and Corollary 1.<<NEW
+
+KEY B-REF-17 | APPEND-TO-LINE | gate (c) | navigator 2026-12-03
+ANCHOR>>Hardy, G.H. and Littlewood, J.E. (1921).<<ANCHOR
+NEW>>Cited through Selberg (1942b) and Feng (2011, §1 and his reference [12]), which state the theorem.<<NEW
+
+KEY B-REF-18 | APPEND-TO-LINE | gate (c) | navigator 2026-12-03
+ANCHOR>>Hughes, C.P., Keating, J.P. and O'Connell, N. (2000).<<ANCHOR
+NEW>>Read at text: the abstract and §1.<<NEW
+
+KEY B-REF-19 | APPEND-TO-LINE | gate (c) | navigator 2026-12-03
+ANCHOR>>Katz, N.M. and Sarnak, P. (1999).<<ANCHOR
+NEW>>Read at text: the introduction and p. 180.<<NEW
+
+KEY B-REF-20 | APPEND-TO-LINE | gate (c) | navigator 2026-12-03
+ANCHOR>>Lagarias, J.C. (1999).<<ANCHOR
+NEW>>Read at text in its revision of 5 October 1998; the journal printing not read.<<NEW
+
+KEY B-REF-21 | APPEND-TO-LINE | gate (c) | navigator 2026-12-03
+ANCHOR>>Lagarias, J.C. (2007).<<ANCHOR
+NEW>>Read at text in its arXiv form math/0404394v4; the journal printing not read.<<NEW
+
+KEY B-REF-22 | APPEND-TO-LINE | gate (c) | navigator 2026-12-03
+ANCHOR>>Li, X.-J. (1997).<<ANCHOR
+NEW>>Cited through Bombieri and Lagarias (1999), who state the criterion in their §1 and derive it in their §2.<<NEW
+
+KEY B-REF-23 | APPEND-TO-LINE | gate (c) | navigator 2026-12-03
+ANCHOR>>Mathlib Community (2024).<<ANCHOR
+NEW>>Pinned at each kernel's tag (e960b841 at SIDE-kernel v1.9; de5ce8a9 at SIDE-explicit-formula v0.47 and SIDE-lv-conservation v0.15.0) and read at the declarations the Correspondence cites.<<NEW
+
+KEY B-REF-24 | APPEND-TO-LINE | gate (c) | navigator 2026-12-03
+ANCHOR>>Mattuck, A. and Tate, J. (1958).<<ANCHOR
+NEW>>Cited through A. Grothendieck, Sur une note de Mattuck-Tate (1958), §1 and his reference [4], which states the result; read whole.<<NEW
+
+KEY B-REF-25 | APPEND-TO-LINE | gate (c) | navigator 2026-12-03
+ANCHOR>>Mazur, B. and Wiles, A. (1984).<<ANCHOR
+NEW>>Read at text: pp. 179 to 181.<<NEW
+
+KEY B-REF-26 | APPEND-TO-LINE | gate (c) | navigator 2026-12-03
+ANCHOR>>Montgomery, H.L. (1973).<<ANCHOR
+NEW>>Read at text: Corollary 2 and the lines after it.<<NEW
+
+KEY B-REF-27 | APPEND-TO-LINE | gate (c) | navigator 2026-12-03
+ANCHOR>>Odlyzko, A.M. (1987).<<ANCHOR
+NEW>>Read at text: the abstract and §1.<<NEW
+
+KEY B-REF-28 | APPEND-TO-LINE | gate (c) | navigator 2026-12-03
+ANCHOR>>Ostrowski, A. (1916).<<ANCHOR
+NEW>>Read at text: the theorem on ℚ that closes §4, pp. 276–277.<<NEW
+
+KEY B-REF-29 | APPEND-TO-LINE | gate (c) | navigator 2026-12-03
+ANCHOR>>Platt, D.J. and Trudgian, T.S. (2021).<<ANCHOR
+NEW>>Read at text, arXiv:2004.09765v1: Theorem 1.<<NEW
+
+KEY B-REF-30 | APPEND-TO-LINE | gate (c) | navigator 2026-12-03
+ANCHOR>>Potter, H.S.A. and Titchmarsh, E.C. (1935).<<ANCHOR
+NEW>>Cited through Stark (1967, §1), which states the result.<<NEW
+
+KEY B-REF-31 | APPEND-TO-LINE | gate (c) | navigator 2026-12-03
+ANCHOR>>Riemann, B. (1859).<<ANCHOR
+NEW>>Read whole, in Wilkins's English translation.<<NEW
+
+KEY B-REF-32 | APPEND-TO-LINE | gate (c) | navigator 2026-12-03
+ANCHOR>>Selberg, A. (1942). On the zeros of Riemann's zeta-function. *Skr.<<ANCHOR
+NEW>>Cited through that obituary and Feng (2011, §1 and his reference [21]).<<NEW
+
+KEY B-REF-33 | APPEND-TO-LINE | gate (c) | navigator 2026-12-03
+ANCHOR>>Selberg, A. (1942b).<<ANCHOR
+NEW>>Read at text.<<NEW
+
+KEY B-REF-34 | APPEND-TO-LINE | gate (c) | navigator 2026-12-03
+ANCHOR>>Stark, H.M. (1967).<<ANCHOR
+NEW>>Read whole.<<NEW
+
+KEY B-REF-35 | APPEND-TO-LINE | gate (c) | navigator 2026-12-03
+ANCHOR>>Størmer, C. (1897).<<ANCHOR
+NEW>>Cited through D. H. Lehmer, On a problem of Størmer, Illinois J. Math. 8 (1964), 57–79, §1, which states the theorem.<<NEW
+
+KEY B-REF-36 | APPEND-TO-LINE | gate (c) | navigator 2026-12-03
+ANCHOR>>Tate, J. (1950).<<ANCHOR
+NEW>>Read at text: the abstract, Chapter 1, Theorem 4.3.1, the Main Theorem 4.4.1 and §4.5.<<NEW
+
+KEY B-REF-37 | APPEND-TO-LINE | gate (c) | navigator 2026-12-03
+ANCHOR>>Thom, R. (1956).<<ANCHOR
+NEW>>Read at text: Théorème 1 and the paragraph before it; the general-position property the book's statement uses is théorème I.5 of his paper of 1954, his reference [8], not read.<<NEW
+
+KEY B-REF-38 | APPEND-TO-LINE | gate (c) | navigator 2026-12-03
+ANCHOR>>Voros, A. (2006).<<ANCHOR
+NEW>>Read at text, arXiv:math/0506326v2.<<NEW
+
+KEY B-REF-39 | APPEND-TO-LINE | gate (c) | navigator 2026-12-03
+ANCHOR>>Weil, A. (1948).<<ANCHOR
+NEW>>Read at text: Théorème 10 and §IV, no. 22.<<NEW
+
+KEY B-REF-40 | APPEND-TO-LINE | gate (c) | navigator 2026-12-03
+ANCHOR>>Weil, A. (1952).<<ANCHOR
+NEW>>Read in the English translation of Balsam (2012), as the author transcribed it.<<NEW
+
+KEY B-REF-41 | APPEND-TO-LINE | gate (c) | navigator 2026-12-03
+ANCHOR>>Wiles, A. (1995).<<ANCHOR
+NEW>>Read at text: the introduction and Theorem 0.1.<<NEW
+
+KEY B-REF-42 | REMOVE-LINE | gate (c), [F33] | navigator 2026-12-03
+ANCHOR>>Baluyot, S., Goldston, D., Suriajaya, A., and Turnage-Butterbaugh, C. (2025).<<ANCHOR
+NEW>><<NEW
+
+KEY B-REF-43 | INSERT-AFTER | gate (c), [F33] | navigator 2026-12-03
+ANCHOR>>Gödel, K. (1940).<<ANCHOR
+NEW>>Goldston, D.A., Lee, J., Schettler, J., and Suriajaya, A.I. (2026). Pair correlation conjecture for the zeros of the Riemann zeta-function I: simple and critical zeros. arXiv:2503.15449v4, a preprint. Read at text: the abstract and §§1 to 8.<<NEW
+
+KEY B-REF-44 | REPLACE-LINE | gate (c), [F30] | navigator 2026-12-03
+ANCHOR>>von Neumann, J. and Wigner, E.P. (1929).<<ANCHOR
+NEW>>von Neumann, J. and Wigner, E.P. (1929). Über das Verhalten von Eigenwerten bei adiabatischen Prozessen. *Physikalische Zeitschrift* 30, 467–470. Cited through J. Rawlinson, Eigenvalue crossings in equivariant families of matrices, arXiv:2410.18068v1 (2024), a preprint, whose abstract and §1 state the result.<<NEW
+
+KEY B-REF-45 | REPLACE-LINE | gate (c), [F26] | navigator 2026-12-03
+ANCHOR>>Davenport, H. and Heilbronn, H. (1936).<<ANCHOR
+NEW>>Davenport, H. and Heilbronn, H. (1936). On the zeros of certain Dirichlet series. *J. London Math. Soc.* 11, 181–185 and 307–312. Cited through Stark (1967, §1), which states the theorem; of the two notes, the opening page of the earlier was read.<<NEW
+
+KEY B-REF-46 | REPLACE-PART | gate (c), Oesterlé | navigator 2026-12-03
+ANCHOR>>Cited in Voros (2006).<<ANCHOR
+NEW>>Cited through Voros (2006), which states it.<<NEW
+
+KEY B-REF-47 | REMOVE-LINE | gate (c), cut | navigator 2026-12-03
+ANCHOR>>Connes, A. (2026).<<ANCHOR
+NEW>><<NEW
+
+KEY B-REF-48 | REMOVE-LINE | gate (c), cut | navigator 2026-12-03
+ANCHOR>>Conrey, J.B., Ghosh, A., and Gonek, S.M. (1998).<<ANCHOR
+NEW>><<NEW
+
+KEY B-REF-49 | REMOVE-LINE | gate (c), cut | navigator 2026-12-03
+ANCHOR>>Epstein, P. (1903).<<ANCHOR
+NEW>><<NEW
+
+KEY B-REF-50 | REMOVE-LINE | gate (c), cut | navigator 2026-12-03
+ANCHOR>>Hales, T. (2005).<<ANCHOR
+NEW>><<NEW
+
+KEY B-REF-51 | REMOVE-LINE | gate (c), cut | navigator 2026-12-03
+ANCHOR>>Kahane, J.-P. (1985).<<ANCHOR
+NEW>><<NEW
+
+KEY B-REF-52 | REMOVE-LINE | gate (c), cut | navigator 2026-12-03
+ANCHOR>>Selberg, A. (1991).<<ANCHOR
+NEW>><<NEW
+
+KEY B-F29 | REPLACE-PART | [F29], option B, for the author's mark | navigator 2026-12-03
+ANCHOR>>> *"diese Eigenschaften der Funktion"*  
+> — Bernhard Riemann, letter to Karl Weierstrass (1859)  
+> *"these properties of the function"*
+
+<<ANCHOR
+NEW>><<NEW
+
+KEY B-F30 | REPLACE-PART | [F30] | navigator 2026-12-03
+ANCHOR>>Self-adjoint operators have generically simple eigenvalues by von Neumann-Wigner.<<ANCHOR
+NEW>>A generic one-parameter family of self-adjoint matrices has no repeated eigenvalue (von Neumann and Wigner 1929).<<NEW
+
+KEY B-F33 | REPLACE-PART | [F31] [F33] | navigator 2026-12-03
+ANCHOR>>Montgomery (1973) introduced PCC and showed, assuming RH, that it implies at least two-thirds of zeros are simple. Gallagher and Mueller (1978) proved PCC implies the simple multiplicity conjecture. Baluyot, Goldston, Suriajaya, and Turnage-Butterbaugh (2025) proved that PCC implies asymptotically 100% of zeros are on the critical line, without assuming RH.<<ANCHOR
+NEW>>Montgomery (1973) introduced the pair correlation conjecture; assuming the Hypothesis alone he proved that at least two thirds of the zeros are simple. Gallagher and Mueller (1978) proved that the conjecture, with the Hypothesis, gives almost all zeros simple. Goldston, Lee, Schettler and Suriajaya (2026) proved that the conjecture alone, without the Hypothesis, gives almost all zeros simple and on the critical line.<<NEW
+
+KEY B-F32 | REPLACE-PART | [F32] | navigator 2026-12-03
+ANCHOR>>Montgomery (1973) conjectured, and Odlyzko (1987) computationally confirmed, that the local statistics of zeta zeros match the eigenvalue spacing distribution of the Gaussian Unitary Ensemble — random Hermitian matrices drawn from the GUE.<<ANCHOR
+NEW>>Montgomery (1973) conjectured that the local statistics of zeta zeros match the eigenvalue spacing distribution of the Gaussian Unitary Ensemble, the random Hermitian matrices drawn from the GUE; Odlyzko (1987) tested this numerically and found the agreement generally good and improving with height.<<NEW
+
+KEY B-F32b | REPLACE-PART | [F32] | navigator 2026-12-03
+ANCHOR>>whose eigenvalue statistics match the spacing of zeta zeros to extraordinary precision (Montgomery 1973, Odlyzko 1987).<<ANCHOR
+NEW>>whose eigenvalue statistics are conjectured to match the spacing of zeta zeros (Montgomery 1973); tested numerically by Odlyzko (1987), who found the agreement generally good and improving with height.<<NEW
+
+KEY B-F35 | REPLACE-PART | [F35] | navigator 2026-12-03
+ANCHOR>>— proved by Artin and Whaples (1945), given adelic formulation by Tate (1950) —<<ANCHOR
+NEW>>— classical for ℚ, and given an adelic proof by Tate (1950, Theorem 4.3.1) —<<NEW
+
+KEY B-F35b | REPLACE-PART | [F35] | navigator 2026-12-03
+ANCHOR>>It is a property of ℚ itself, proved by Artin and Whaples (1945) as a characterization of global fields.<<ANCHOR
+NEW>>It is a property of ℚ itself, and Artin and Whaples (1945) showed that a field with such a formula, one of whose valuations is of a suitable type, is a number field or a function field.<<NEW
+
+KEY B-F36 | REPLACE-PART | [F36] (i) | navigator 2026-12-03
+ANCHOR>>These are theorems — proved by Riemann, made rigorous by Hecke and Tate.<<ANCHOR
+NEW>>These are theorems: Riemann proved the functional equation in 1859, Hecke extended it to number fields and their characters, and Tate (1950) reproved Hecke's results by Fourier analysis on the adeles.<<NEW
+
+KEY B-F36b | REPLACE-PART | [F36] (ii) | navigator 2026-12-03
+ANCHOR>>| Tate 1950, proved; in Lean<<ANCHOR
+NEW>>| the programme's count, read through Tate's adelic construction (1950); in Lean<<NEW
+
+KEY B-F36c | REPLACE-PART | [F36] (iii) | navigator 2026-12-03
+ANCHOR>>zero from the interfaces (spectrally inert, Tate 1950)<<ANCHOR
+NEW>>zero from the interfaces (the programme's count, read through Tate's adelic construction of 1950)<<NEW
+
+KEY B-F36d | REPLACE-PART | [F36] (iii) | navigator 2026-12-03
+ANCHOR>>(Ostrowski's classification + Tate's thesis)<<ANCHOR
+NEW>>(Ostrowski's classification, and the programme's count of interfaces read through Tate's adelic construction)<<NEW
+
+KEY B-CUT-1 | REPLACE-PART | gate (c), Connes 2026 cut | navigator 2026-12-03
+ANCHOR>> (A parallel resolution of the same measure-theoretic obstacle appears in Connes' semilocal framework [Connes 2026], where the semilocal adele class space resolves the singularity between additive and multiplicative Haar measures. The Connes framework is cited as informational — it arrives at the same structural fact through noncommutative geometry; the present account does not depend on it, and its consistency with the programme's framework has not been independently verified here.)<<ANCHOR
+NEW>><<NEW
+
+KEY B-CUT-2 | REPLACE-PART | gate (c), Kahane 1985 cut | navigator 2026-12-03
+ANCHOR>>; on random series in general, Kahane 1985)<<ANCHOR
+NEW>><<NEW
+
+KEY B-WILES | REPLACE-PART | gate (c), Wiles 1995 | navigator 2026-12-03
+ANCHOR>>Fermat's Last Theorem, the classification<<ANCHOR
+NEW>>Fermat's Last Theorem (Wiles 1995), the classification<<NEW
+
+KEY V-A-Place-to-S.1 | REPLACE-PART | version, option A of 2026-12-02 14:45 | navigator 2026-12-03
+ANCHOR>>**v6.0, 2026-12-02**<<ANCHOR
+NEW>>**v6.1, 2026-12-03**<<NEW
+
+KEY V-A-Place-to-S.2 | REPLACE-PART | version, option A of 2026-12-02 14:45 | navigator 2026-12-03
+ANCHOR>>*v6.0, 2026-12-02*<<ANCHOR
+NEW>>*v6.1, 2026-12-03*<<NEW
+
+==== day1/ONE_PAGE_PROOF_v3_0.md ====
+KEY R1.1 | REPLACE-LINE | [R1] | THE_REFERENCE_LISTS_OF_THE_CRI :89
+ANCHOR>>- E. Bombieri, J. C. Lagarias.<<ANCHOR
+NEW>>- E. Bombieri, J. C. Lagarias. Complements to Li's criterion for the Riemann hypothesis. *J. Number Theory* 77 (1999), 274–287. Read at text.<<NEW
+
+KEY R2.1 | REPLACE-LINE | [R2] | THE_REFERENCE_LISTS_OF_THE_CRI :90
+ANCHOR>>- H. Davenport, H. Heilbronn.<<ANCHOR
+NEW>>- H. Davenport, H. Heilbronn. On the zeros of certain Dirichlet series. *J. London Math. Soc.* 11 (1936), 181–185 and 307–312. Cited through Lee (2012), who states the theorem; of the two notes, the opening page of the earlier was read.<<NEW
+
+KEY R3.1 | REPLACE-LINE | [R3] | THE_REFERENCE_LISTS_OF_THE_CRI :91
+ANCHOR>>- Y. Lee.<<ANCHOR
+NEW>>- Y. Lee. On the zeros of Epstein zeta functions. arXiv:1204.6297v1 (2012). Read whole.<<NEW
+
+KEY R4.1 | REPLACE-LINE | [R4] | THE_REFERENCE_LISTS_OF_THE_CRI :92
+ANCHOR>>- X.-J. Li.<<ANCHOR
+NEW>>- X.-J. Li. The positivity of a sequence of numbers and the Riemann hypothesis. *J. Number Theory* 65 (1997), 325–333. Cited through Bombieri and Lagarias (1999), who state the criterion in their §1 and derive it in their §2.<<NEW
+
+KEY R5.1 | REPLACE-LINE | [R5] | THE_REFERENCE_LISTS_OF_THE_CRI :93
+ANCHOR>>- A. Weil.<<ANCHOR
+NEW>>- A. Weil. Sur les « formules explicites » de la théorie des nombres premiers. *Meddelanden Från Lunds Univ. Mat. Sem.* (dédié à M. Riesz) (1952), 252–265. Read in the English translation of Balsam (2012), as the author transcribed it.<<NEW
+
+KEY R6 | APPEND-TO-LINE | gate (c) | navigator 2026-12-03
+ANCHOR>>- Lean sources: Mathlib,<<ANCHOR
+NEW>>Each is read at the declarations the Correspondence cites, in the kernel at its tag, where it is vendored or pinned (Mathlib at `de5ce8a9`).<<NEW
+
+KEY V-ONE-PAGE-PRO.1 | REPLACE-PART | version, option A of 2026-12-02 14:45 | navigator 2026-12-03
+ANCHOR>>v3.0, 2026-12-02<<ANCHOR
+NEW>>v3.1, 2026-12-03<<NEW
+
+==== phase1.5/spectral/THE_EPSTEIN_CONTROL_OBJECT_v1_0.md ====
+KEY F3.1 | REPLACE-PART | [F3] | KEYS_QUEUED_FOR_THE_RULING_AFT :201
+ANCHOR>>The reason is that the integers of K do not factor uniquely. Z counts by elements:<<ANCHOR
+NEW>>The reason is that Z is the series of one ideal class, and a class is not closed under multiplication. The ideals of K factor uniquely and its zeta function has an Euler product; the integers of K do not. Z counts by elements:<<NEW
+
+KEY S1.1 | REPLACE-LINE | [S1] | THE_REFERENCE_LISTS_OF_THE_CRI :514
+ANCHOR>>- A. Baker,<<ANCHOR
+NEW>>- A. Baker, *Imaginary quadratic fields with class number 2*, Ann. of Math. (2) 94 (1971), 139–152. Cited through Watkins (2004), who states the classification.<<NEW
+
+KEY S2.1 | REPLACE-LINE | [S2] | THE_REFERENCE_LISTS_OF_THE_CRI :515
+ANCHOR>>- P. T. Bateman and E. Grosswald,<<ANCHOR
+NEW>>- P. T. Bateman and E. Grosswald, *On Epstein's zeta function*, Acta Arith. 9 (1964), 365–373. Cited through Stark (1967, §1), who states the result.<<NEW
+
+KEY S3.1 | REPLACE-LINE | [S3] | THE_REFERENCE_LISTS_OF_THE_CRI :516
+ANCHOR>>- E. Bombieri and D. A. Hejhal,<<ANCHOR
+NEW>>- E. Bombieri and D. A. Hejhal, *Sur les zéros des fonctions zêta d'Epstein*, C. R. Acad. Sci. Paris Sér. I Math. 304 (1987), 213–217. Cited through Hejhal (1987, §IX), who states the theorem.<<NEW
+
+KEY S4.1 | REPLACE-LINE | [S4] | THE_REFERENCE_LISTS_OF_THE_CRI :517
+ANCHOR>>- E. Bombieri and J. C. Lagarias,<<ANCHOR
+NEW>>- E. Bombieri and J. C. Lagarias, *Complements to Li's criterion for the Riemann hypothesis*, J. Number Theory 77 (1999), 274–287. Read at text.<<NEW
+
+KEY S5.1 | REPLACE-LINE | [S5] | THE_REFERENCE_LISTS_OF_THE_CRI :518
+ANCHOR>>- E. Bombieri and J. Mueller,<<ANCHOR
+NEW>>- E. Bombieri and J. Mueller, *On the zeros of certain Epstein zeta functions*, Forum Math. 20 (2008), 359–385. Cited through Lee (2012, p. 3) and Bombieri and Ghosh (2011, p. 229), who state its results.<<NEW
+
+KEY S6.1 | REPLACE-LINE | [S6] | THE_REFERENCE_LISTS_OF_THE_CRI :519
+ANCHOR>>- H. Davenport and H. Heilbronn,<<ANCHOR
+NEW>>- H. Davenport and H. Heilbronn, *On the zeros of certain Dirichlet series*, J. London Math. Soc. 11 (1936), 181–185 and 307–312. Cited through Stark (1967, §1) and Lee (2012), who state the theorem; of the two notes, the opening page of the earlier was read. The control, of class number 3, falls under the later note.<<NEW
+
+KEY S7.1 | REPLACE-LINE | [S7] | THE_REFERENCE_LISTS_OF_THE_CRI :520
+ANCHOR>>- P. Epstein,<<ANCHOR
+NEW>><<NEW
+
+KEY S8.1 | REPLACE-LINE | [S8] | THE_REFERENCE_LISTS_OF_THE_CRI :521
+ANCHOR>>- D. A. Hejhal,<<ANCHOR
+NEW>>- D. A. Hejhal, *Zeros of Epstein zeta functions and supercomputers*, Proc. Internat. Congress Math. (Berkeley, 1986), vol. 2, Amer. Math. Soc. (1987), 1362–1384. Read at text.<<NEW
+
+KEY S9.1 | REPLACE-LINE | [S9] | THE_REFERENCE_LISTS_OF_THE_CRI :522
+ANCHOR>>- Y. Lee,<<ANCHOR
+NEW>>- Y. Lee, *On the Zeros of Epstein Zeta Functions*, arXiv:1204.6297v1 (2012). Read whole.<<NEW
+
+KEY S10.1 | REPLACE-LINE | [S10] | THE_REFERENCE_LISTS_OF_THE_CRI :523
+ANCHOR>>- X.-J. Li,<<ANCHOR
+NEW>>- X.-J. Li, *The positivity of a sequence of numbers and the Riemann hypothesis*, J. Number Theory 65 (1997), 325–333. Cited through Bombieri and Lagarias (1999), who state the criterion in their §1 and derive it in their §2.<<NEW
+
+KEY S11.1 | REPLACE-LINE | [S11] | THE_REFERENCE_LISTS_OF_THE_CRI :524
+ANCHOR>>- S. Omar,<<ANCHOR
+NEW>>- S. Omar, *On a class of Epstein zeta functions*, Tokyo J. Math. 40 (2017), 339–351. Read whole.<<NEW
+
+KEY S12.1 | REPLACE-LINE | [S12] | THE_REFERENCE_LISTS_OF_THE_CRI :525
+ANCHOR>>- H. S. A. Potter and E. C. Titchmarsh,<<ANCHOR
+NEW>>- H. S. A. Potter and E. C. Titchmarsh, *The zeros of Epstein's zeta-functions*, Proc. London Math. Soc. (2) 39 (1935), 372–384. Cited through Stark (1967, §1), who states the result.<<NEW
+
+KEY S13.1 | REPLACE-LINE | [S13] | THE_REFERENCE_LISTS_OF_THE_CRI :526
+ANCHOR>>- H. M. Stark, *On complex quadratic fields with class-number two*<<ANCHOR
+NEW>>- H. M. Stark, *On complex quadratic fields with class-number two*, Math. Comp. 29 (1975), 289–302. Cited through Watkins (2004), who states the classification.<<NEW
+
+KEY S14.1 | REPLACE-LINE | [S14] | THE_REFERENCE_LISTS_OF_THE_CRI :527
+ANCHOR>>- H. M. Stark, *On the zeros of Epstein's zeta function*<<ANCHOR
+NEW>>- H. M. Stark, *On the zeros of Epstein's zeta function*, Mathematika 14 (1967), 47–55. Read whole.<<NEW
+
+KEY S15.1 | REPLACE-LINE | [S15] | THE_REFERENCE_LISTS_OF_THE_CRI :528
+ANCHOR>>- S. M. Voronin,<<ANCHOR
+NEW>>- S. M. Voronin, *The zeros of zeta-functions of quadratic forms* (Russian), Trudy Mat. Inst. Steklov. 142 (1976), 135–147. Cited through Lee (2012, Theorem 1.1), who states the theorem.<<NEW
+
+KEY S16.1 | REPLACE-LINE | [S16] | THE_REFERENCE_LISTS_OF_THE_CRI :529
+ANCHOR>>- A. Weil,<<ANCHOR
+NEW>>- A. Weil, *Sur les “formules explicites” de la théorie des nombres premiers*, Meddelanden Från Lunds Univ. Mat. Sem., volume dedicated to M. Riesz (1952), 252–265. Read in the English translation of Balsam (2012), as the author transcribed it.<<NEW
+
+KEY S17.1 | INSERT-AFTER | [S17] | THE_REFERENCE_LISTS_OF_THE_CRI :515
+ANCHOR>>- P. T. Bateman and E. Grosswald,<<ANCHOR
+NEW>>- E. Bombieri and A. Ghosh, *Around the Davenport–Heilbronn function*, Russian Math. Surveys 66:2 (2011), 221–270. Read at §5, §6, §9, §10 and the bibliography.<<NEW
+
+KEY S18.1 | INSERT-AFTER | [S18] | THE_REFERENCE_LISTS_OF_THE_CRI :528
+ANCHOR>>- S. M. Voronin,<<ANCHOR
+NEW>>- M. Watkins, *Class numbers of imaginary quadratic fields*, Math. Comp. 73 (2004), 907–938. Read at its abstract, Table 4 and references.<<NEW
+
+KEY S19.1 | REPLACE-PART | [S19] | THE_REFERENCE_LISTS_OF_THE_CRI :275
+ANCHOR>>**The object.** Epstein introduced the zeta function of a positive definite quadratic form.<<ANCHOR
+NEW>>**The object.** The zeta function of a positive definite quadratic form carries Epstein's name.<<NEW
+
+KEY S20.1 | REPLACE-LINE | [S20] | THE_REFERENCE_LISTS_OF_THE_CRI :281
+ANCHOR>>**Zeros to the right of 1.**<<ANCHOR
+NEW>>**Zeros to the right of 1.** Bombieri and Mueller (2008), as Lee (2012) and Bombieri and Ghosh (2011) state their results, studied the two forms of discriminant −20: they evaluated numerically the least upper bound σ(Q) of the real parts of the zeros, bounded the rate at which zeros approach the line Re s = σ(Q), and showed that the number of zeros with σ₁ < Re s < σ₂ and height up to T has exact order T whenever 1 < σ₁ < σ₂ < σ(Q). Bombieri and Ghosh (Theorem 7) give the least upper bound for the Davenport–Heilbronn function as the root of an equation in the arctangents of p^(−σ) over the primes in two residue classes. The equation of the same kind for x² + 5y² has root 1.1339…, a computation of the programme's from the primes below 10⁸; no source read here prints the figure. The equation at the control's class number is not used here.<<NEW
+
+KEY S21.1 | INSERT-AFTER | [S21] | THE_REFERENCE_LISTS_OF_THE_CRI :458
+ANCHOR>>| 8 | Omar's second inequality holds at the control |<<ANCHOR
+NEW>>| 8 | the root 1.1339… of the equation over the primes for x² + 5y² | numerical (relay data/b755_cand_j.txt :14, which reads 1.1339063522 from the primes below 10⁸ and 1.1339063370 from those below 10⁷) |<<NEW
+
+KEY S22 | APPEND-TO-LINE | gate (c) | navigator 2026-12-03
+ANCHOR>>- Mathlib, the mathematical library of Lean 4, at commit `de5ce8a9`.<<ANCHOR
+NEW>>Read at the declarations the Correspondence cites, at that commit.<<NEW
+
+KEY V-THE-EPSTEIN-.1 | REPLACE-PART | version, option A of 2026-12-02 14:45 | navigator 2026-12-03
+ANCHOR>>v1.0, 2026-12-02<<ANCHOR
+NEW>>v1.1, 2026-12-03<<NEW
+
+==== phase1.5/proofs/THE_RESIDUE_OF_RH_v2_0.md ====
+KEY F15.1 | REPLACE-PART | [F15] | KEYS_QUEUED_FOR_THE_RULING_AFT :114
+ANCHOR>>The intersection form on C × C is positive on the relevant part, by the inequality of Castelnuovo and Severi.<<ANCHOR
+NEW>>The intersection form on C × C has one positive square and is negative on the classes orthogonal to the two fibres, which is the inequality of Castelnuovo and Severi; in Weil's terms the trace of a correspondence with its transpose is positive.<<NEW
+
+KEY F15.2 | REPLACE-PART | [F15] | KEYS_QUEUED_FOR_THE_RULING_AFT :116
+ANCHOR>>and there is no positive intersection form.<<ANCHOR
+NEW>>and there is no form of that definite sign.<<NEW
+
+KEY F.1 | REPLACE-PART | [F] | KEYS_QUEUED_FOR_THE_RULING_AFT :132
+ANCHOR>>The statement is not new as a statement. Oesterlé observed it,<<ANCHOR
+NEW>>The statement is not new as a statement. That a zero off the line would be hard to see in these coefficients is remarked by Keiper (1992, p. 769). Oesterlé observed the statement itself,<<NEW
+
+KEY V-THE-RESIDUE-.1 | REPLACE-PART | version, option A of 2026-12-02 14:45 | navigator 2026-12-03
+ANCHOR>>v2.0, 2026-12-02<<ANCHOR
+NEW>>v2.1, 2026-12-03<<NEW
+
+==== phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE_v1_0.md ====
+KEY F14.1 | REPLACE-PART | [F14] | KEYS_QUEUED_FOR_THE_RULING_AFT :127
+ANCHOR>>Weil 1948, by the Hodge index theorem on C × C<<ANCHOR
+NEW>>Weil 1948 (positivity of the trace on correspondences); by the Hodge index theorem on C × C in Grothendieck's derivation of 1958<<NEW
+
+KEY F17.1 | REPLACE-PART | [F17] | KEYS_QUEUED_FOR_THE_RULING_AFT :100
+ANCHOR>>on the premise that a nontrivial zero exists in the strip, a classical theorem not yet in the library<<ANCHOR
+NEW>>on the premise that a nontrivial zero exists in the strip; one is compiled in the criterion's kernel (`zeta_box`), and the premise is not yet restated beside it in the kernel that holds N4<<NEW
+
+KEY V-PATHS-TO-THE.1 | REPLACE-PART | version, option A of 2026-12-02 14:45 | navigator 2026-12-03
+ANCHOR>>v1.0, 2026-12-02<<ANCHOR
+NEW>>v1.1, 2026-12-03<<NEW
+
+==== phase1.5/proofs/THE_UNCONDITIONAL_SURROUND_v1_0.md ====
+KEY F16.1 | REPLACE-PART | [F16] | KEYS_QUEUED_FOR_THE_RULING_AFT :131
+ANCHOR>>the same fact for ξ is proved on the page in the monograph *A Place to Stand* (§22.1).<<ANCHOR
+NEW>>the same fact is compiled for ξ itself (S1b).<<NEW
+
+KEY F16.2 | REPLACE-PART | [F16] | KEYS_QUEUED_FOR_THE_RULING_AFT :189
+ANCHOR>>derived for Λ₀; for ξ the fact is proved on the page in the monograph |<<ANCHOR
+NEW>>derived for Λ₀; for ξ, row S1b |<<NEW
+
+KEY F16.3 | INSERT-AFTER | [F16] | KEYS_QUEUED_FOR_THE_RULING_AFT :189
+ANCHOR>>| S1 | On the critical line the derivative of Λ₀ has real part zero |<<ANCHOR
+NEW>>| S1b | On the critical line the derivative of ξ has real part zero | `SIDEExplicitFormula.Crossing.riemannXi_deriv_re_eq_zero` | SIDE-explicit-formula `v0.47` | SIDEExplicitFormula/Crossing.lean :194 | DERIVES | derived |<<NEW
+
+KEY F16.4 | REMOVE-LINE | [F16] | KEYS_QUEUED_FOR_THE_RULING_AFT :200
+ANCHOR>>| On the critical line the derivative of ξ has real part zero | proved on the page, *A Place to Stand* §22.1; compiled for Λ₀ as S1 |<<ANCHOR
+NEW>><<NEW
+
+KEY V-THE-UNCONDIT.1 | REPLACE-PART | version, option A of 2026-12-02 14:45 | navigator 2026-12-03
+ANCHOR>>v1.0, 2026-12-02<<ANCHOR
+NEW>>v1.1, 2026-12-03<<NEW
+
+==== phase1.5/proofs/INDEX_ARITY_AT_THE_CRITICAL_LINE_v1_0.md ====
+KEY L13.1 | REPLACE-PART | - | TEXTS_QUEUED_FOR_THE_NEXT_RULI :13
+ANCHOR>>In each setting where an analogue of the Hypothesis is a theorem, what proves it is a positivity in pairs (§3).<<ANCHOR
+NEW>>In four of the settings of §3 where an analogue of the Hypothesis is a theorem, in whole or on a part, what proves it is a positivity in pairs. One proof is of another kind and is set beside them: Deligne's, for varieties of any dimension over a finite field, reaches the centre with a positivity in one index, by means ζ is not known to have (§3).<<NEW
+
+KEY L28.1 | PARAGRAPH-AFTER | - | TEXTS_QUEUED_FOR_THE_NEXT_RULI :28
+ANCHOR>>Each is a statement about one index or one variable. What the first proves is cl<<ANCHOR
+NEW>>The same principle reaches the centre in one setting. Over a finite field Deligne applies it to every even tensor power of a sheaf at once: the coefficients are non-negative, so each local factor converges where the whole L-function does, and the place of the whole function's pole is known beforehand from the monodromy of a family. What that takes, beside the positivity, is a supply of new functions made from the old one whose poles are known, and a family in which the function moves. For ζ neither is known: its powers have the zeros it has, and it is one function with no parameter.<<NEW
+
+KEY L40.1 | INSERT-BEFORE | - | TEXTS_QUEUED_FOR_THE_NEXT_RULI :40
+ANCHOR>>| ζ | the Riemann Hypothesis | not proved. The equivalent positivity is Weil's,<<ANCHOR
+NEW>>| Varieties over a finite field, any dimension | the eigenvalues of Frobenius on the i-th cohomology have absolute value q^(i/2) | a positivity in one index: for each even tensor power of a sheaf the coefficients of its L-function are non-negative, so each local factor converges where the whole does, and the whole has a pole whose place is known from the monodromy of a family. The bound so obtained is off by 1/2k; the limit over k removes the loss, and a duality turns the bound into an equality. The form on pairs that would give the same theorem, Grothendieck's standard conjecture of Hodge type, is not proved. (Deligne 1974, §3 and (7.3), read in the translation arXiv:1807.10810; Milne 2015, §5) |<<NEW
+
+KEY L42.1 | APPEND-TO-LINE | - | TEXTS_QUEUED_FOR_THE_NEXT_RULI :42
+ANCHOR>>In the first two rows the theorem is unconditional across its setting and the po<<ANCHOR
+NEW>>In the fifth the theorem is unconditional across its setting and the positivity is in one index.<<NEW
+
+KEY K1-REF | INSERT-BEFORE | [K1] | navigator 2026-12-03
+ANCHOR>>- *A Place to Stand*; *Weil Positivity<<ANCHOR
+NEW>>- P. Deligne, *La conjecture de Weil, I*, Publ. Math. IHES 43 (1974), 273–307. Read in the English translation arXiv:1807.10810v2: §3, (1.6), (1.7) and (7.1) to (7.3).
+- J. S. Milne, *The Riemann Hypothesis over Finite Fields: From Weil to the Present Day*, arXiv:1509.00797v1. Read at the opening of §5 and the paragraph on Landau's theorem.<<NEW
+
+KEY V-INDEX-ARITY-.1 | REPLACE-PART | version, option A of 2026-12-02 14:45 | navigator 2026-12-03
+ANCHOR>>v1.0, 2026-12-02<<ANCHOR
+NEW>>v1.1, 2026-12-03<<NEW
+
+==== phase1.5/method/INVARIANCE_BARRIERS_v2_0.md ====
+KEY L127.1 | REPLACE-PART | - | TEXTS_QUEUED_FOR_THE_NEXT_RULI :127
+ANCHOR>>are cited here as Lee states them.<<ANCHOR
+NEW>>are cited here as Titchmarsh's treatise states them (second edition, note 10.27).<<NEW
+
+KEY L127.2 | PARAGRAPH-AFTER | - | TEXTS_QUEUED_FOR_THE_NEXT_RULI :127
+ANCHOR>>That the functional equation does not suffice for the Hypothesis, and that the E<<ANCHOR
+NEW>>From the other side, there are theorems on how much a functional equation forces. For ζ itself the statement is classical and complete: a Dirichlet series with ζ's own functional equation, its gamma factor and its constant, and a growth condition, is a constant multiple of ζ (Hamburger; in Titchmarsh's treatise, §2.13). Hiary and Saraeb (2026) prove that a Dirichlet series whose coefficients are periodic, vanish exactly at the residues not prime to the modulus and are roots of unity elsewhere, and whose completed form, with those of a stated set of its powers, satisfies a functional equation of the form a primitive character's has, is the L-function of a primitive character, and so has an Euler product; where the order of the values is prime to the modulus, one functional equation suffices. The theorem of §2 is not in tension with either. The list T leaves the gamma factor and the constant q to each function, and the control has its own; its coefficients r(n) are counts, are not roots of unity and are not periodic. Read together, the three say where the line falls: at ζ's own gamma factor and constant the functional equation forces the function itself; among periodic series with coefficients that are roots of unity it forces a character; among series with the six properties of T it forces neither, and the control is the witness.<<NEW
+
+KEY K2-REF | INSERT-BEFORE | [K2] | navigator 2026-12-03
+ANCHOR>>- *A Place to Stand*; *The Epstein Control Object*; *Index Arity<<ANCHOR
+NEW>>- H. Hamburger, *Über die Riemannsche Funktionalgleichung der ζ-Funktion*, Math. Z. 10 (1921), 240–254; 11 (1922), 224–245; 13 (1922), 283–311. Cited through Titchmarsh's treatise, §2.13 and its bibliography, which state the theorem and credit it; the papers themselves not read.
+- G. Hiary and A. Saraeb, *Functional Equations Characterize Dirichlet Characters*, arXiv:2607.00332v1 (2026). Read whole.
+- E. C. Titchmarsh, *The Theory of the Riemann Zeta-Function*, 2nd ed., revised by D. R. Heath-Brown, Oxford, 1986. Read at §2.13, §10.25 and note 10.27.<<NEW
+
+KEY V-INVARIANCE-B.1 | REPLACE-PART | version, option A of 2026-12-02 14:45 | navigator 2026-12-03
+ANCHOR>>v2.0, 2026-12-02<<ANCHOR
+NEW>>v2.1, 2026-12-03<<NEW
+

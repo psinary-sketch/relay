@@ -1,0 +1,75 @@
+{
+ "act": "b776",
+ "at": "2026-12-03T12:39:43Z",
+ "source": "kinds",
+ "patterns": [
+  "relay/data/b776_*",
+  "relay/tools/b776_*",
+  "relay/tools/acts/b776.py",
+  "relay/tools/standing/*",
+  "relay/data/act_current.json",
+  "relay/data/act_roots.txt",
+  "relay/data/b675_corrigenda.txt",
+  "relay/data/b777_rules.txt",
+  "relay/tools/mirror_prevbuild.json",
+  "relay/data/b775_*_push_out.txt",
+  "PLACE-papers/FINDINGS.md",
+  "PLACE-papers/OPEN_TRAILS.md",
+  "PLACE-papers/ERRATA.md",
+  "PLACE-papers/REGISTRY.md",
+  "PLACE-papers/BIBLIOGRAPHY.md",
+  "relay/data/b776_author_answers.txt",
+  "relay/data/b776_author_answers.json",
+  "relay/data/b776_answer_check.txt",
+  "relay/data/b776_author_words.txt",
+  "relay/data/b776_author_words_preseal.txt",
+  "relay/data/b776_address_scan_postlock.txt",
+  "relay/data/b776_address_scan_commits.txt",
+  "relay/data/b776_events_postseal.txt",
+  "relay/data/b775_relay_push-b775-closing_push_out.txt",
+  "relay/tools/standing/fold/*",
+  "Leveled-Foundations-Safe/*"
+ ],
+ "sources": {
+  "data/b776_ferry.txt": "ac40efa91ddb6e34f438bf5073ea806d3925b59b532c340c9959a873a16ecfae",
+  "data/b776_amendments.json": "ABSENT",
+  "tools/b776_worklist.py#PP_EDITED": "3b276f8f6fedfbf6d7e511bfc1f57aee3d5eeb0f2942f64861eab17f01ca6088",
+  "data/b776_face.txt": "ABSENT",
+  "tools/b776_face_blocks.txt": "ABSENT",
+  "tools/b776_worklist.py#W_WORDS": "199c8823d70a3771381aaafc0b0374e3d921881a2feff813a218746a79042446"
+ },
+ "word_rows": [
+  {
+   "pattern": "relay/data/b776_address_scan_commits.txt",
+   "clause": "(R386)(3), Component 4: data/b776_address_scan_commits.txt, begun by b775`s closing route and appended by this act`s commits; the next act`s begun by this act`s closing route (the one-call tool`s scan after the closing commit, b764 [K19])"
+  },
+  {
+   "pattern": "relay/data/b775_relay_push-b775-closing_push_out.txt",
+   "clause": "(R386)(3): b775`s closing push capture, one of the two files b775 left for this step, taken in as the standing clauses have them"
+  },
+  {
+   "pattern": "relay/tools/acts/b776.py",
+   "clause": "(R386)(2): tools/acts/b776.py, the act`s module written for this act, carrying no section of b775`s module that reads MAX_DISPATCHES, EF_RUNS or the Lean banks of b774, G-ACTROOT-BANKED`s list of required banks naming this act`s own banks"
+  },
+  {
+   "pattern": "relay/data/act_current.json",
+   "clause": "(R386)(3): data/act_current.json, from which the standing tools read the act"
+  },
+  {
+   "pattern": "relay/data/b675_corrigenda.txt",
+   "clause": "(R386)(1): the corrigenda bank, one row for b775 appended (shared, additive)"
+  },
+  {
+   "pattern": "relay/tools/standing/*",
+   "clause": "(R386)(4)(g): the standing suite`s check 29 taking its expected edition from REGISTRY`s row for the control paper, with a planted control, committed before the command that uses it, VERSION with it"
+  },
+  {
+   "pattern": "relay/tools/standing/fold/*",
+   "clause": "(R386)(4)(g): check 29 where a standing template holds it, as above"
+  },
+  {
+   "pattern": "Leveled-Foundations-Safe/*",
+   "clause": "(R386)(6): the gated repository, private: each of the three papers that passes the gate with the author`s word entered, and the two generated files of (S)(4) rebuilt whole, committed, pushed by the gated push and read back at the remote; nothing else; no author identifier, nothing of the method documents"
+  }
+ ]
+}
