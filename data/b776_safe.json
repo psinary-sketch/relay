@@ -87,6 +87,94 @@
     ],
     "as_wanted": true
    }
+  },
+  "CTRL": {
+   "stage": {
+    "at": "2026-12-03T17:26:17Z",
+    "rc": 0,
+    "edition": "phase1.5/spectral/THE_EPSTEIN_CONTROL_OBJECT_v1_1.md",
+    "name": "THE_EPSTEIN_CONTROL_OBJECT_v1_1.md",
+    "from_head": "9865082c9c7fafafbf4c908c60726289294ba4f0",
+    "staged_equal": true,
+    "builders": [
+     {
+      "builder": "build_lean_map.py",
+      "rc": 0,
+      "verdict": "### ### **THE MAP OF LEAN: PAPERS 2 ; TABLES 2 ; ROWS 106 ; DECLARATIONS 103 ; CITATIONS 106, BY A SECOND METHOD 106, EQUAL ; REFUSED 0 ; WRITTEN.**",
+      "lines": [
+       "### ### **THE MAP OF LEAN: PAPERS 2 ; TABLES 2 ; ROWS 106 ; DECLARATIONS 103 ; CITATIONS 106, BY A SECOND METHOD 106, EQUAL ; REFUSED 0 ; WRITTEN.**"
+      ],
+      "as_wanted": true
+     },
+     {
+      "builder": "build_paper_map.py",
+      "rc": 0,
+      "verdict": "### ### **THE MAP BETWEEN PAPERS: PAPERS 2 ; POINTERS 41, INWARD 1, OUTWARD 40 ; BY A SECOND METHOD 41, EQUAL ; WRITTEN.**",
+      "lines": [
+       "  the yield: italic spans 30 ; title-like 17, and whole titles in another case 0 ; heads, lines of their own and steps 0 ; reference entries 24 (inward 0, outward 24, to the paper itself 0) ; short forms 0 ; ambiguous 0 ; rows 41 (inward 1, outward 40) ; by a second method 41",
+       "### ### **THE MAP BETWEEN PAPERS: PAPERS 2 ; POINTERS 41, INWARD 1, OUTWARD 40 ; BY A SECOND METHOD 41, EQUAL ; WRITTEN.**"
+      ],
+      "as_wanted": true
+     }
+    ],
+    "items": [
+     {
+      "name": "MAP_BETWEEN_PAPERS.md",
+      "bytes": 14269,
+      "sha256": "e52484aef2f1a9fb7e36bb59806b21bc63f3dfcca9dd94f077b4abf4d6f6f955",
+      "blob": "c0047705ebbb773103839c432a28ff05de86a264"
+     },
+     {
+      "name": "MAP_OF_LEAN.md",
+      "bytes": 27793,
+      "sha256": "91277b62f03fab5df7de69b8f293f83485edee82467f4241a2cd52d49ba2db56",
+      "blob": "cee29274ac3e7c8b696cfdbb7954639b95a5bf24"
+     },
+     {
+      "name": "THE_EPSTEIN_CONTROL_OBJECT_v1_1.md",
+      "bytes": 66923,
+      "sha256": "1813eba54bcc13940336c7b24d33ec87fe8c69eea38b0cb0f55c093f22856ade",
+      "blob": "973f1dd7d9dd548ae442bdb69db628302c1a62e7"
+     }
+    ]
+   },
+   "commit": {
+    "at": "2026-12-03T17:26:21Z",
+    "rc": 0,
+    "sha": "7ba227e40f0cee3ec1470445a2cd488a83b69876",
+    "parent": "9865082c9c7fafafbf4c908c60726289294ba4f0",
+    "subject": "Entered by the gate: The Epstein Control Object at Discriminant −23 (THE_EPSTEIN_CONTROL_OBJECT_v1_1.md); MAP_OF_LEAN.md and MAP_BETWEEN_PAPERS.md rebuilt whole by the builders committed here",
+    "subject_equal": true,
+    "noreply": true,
+    "branch": "push-b776-safe"
+   },
+   "readback": {
+    "at": "2026-12-03T17:26:56Z",
+    "remote_main": "7ba227e40f0cee3ec1470445a2cd488a83b69876",
+    "equal": true,
+    "visibility": "PRIVATE",
+    "private": true,
+    "tree": [
+     "GATE.md",
+     "MAP_BETWEEN_PAPERS.md",
+     "MAP_OF_LEAN.md",
+     "ONE_PAGE_PROOF_v3_1.md",
+     "THE_EPSTEIN_CONTROL_OBJECT_v1_1.md",
+     "build_lean_map.py",
+     "build_paper_map.py"
+    ],
+    "blobs": {
+     "MAP_BETWEEN_PAPERS.md": "EQUAL",
+     "MAP_OF_LEAN.md": "EQUAL",
+     "THE_EPSTEIN_CONTROL_OBJECT_v1_1.md": "EQUAL"
+    },
+    "extra": [],
+    "papers_inside": [
+     "ONE_PAGE_PROOF_v3_1.md",
+     "THE_EPSTEIN_CONTROL_OBJECT_v1_1.md"
+    ],
+    "as_wanted": true
+   }
   }
  },
  "branch": {
@@ -97,5 +185,5 @@
   "branch": "push-b776-safe",
   "as_wanted": true
  },
- "at": "2026-12-03T16:48:57Z"
+ "at": "2026-12-03T17:26:56Z"
 }
