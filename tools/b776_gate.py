@@ -64,6 +64,33 @@ D_MARK = '## (d) THE FRAME: owed, one paragraph banked with the entry and not pr
 E_MARK = '## (e) MUTUAL LIGHT: <<E>>'
 F_MARK = '## (f) THE AUTHOR`S WORD: owed, after (a) to (e) are printed'
 V_MARK = ' ; (d) TO (f) OWED.**'
+# ### line (c)'s matcher, two versions (the Edit tool, after the control paper's first dry, 17:05:31Z, before its bank): b775's PART_RX
+# ### (tools/b775_gate.py :59) names no table, so "Read at its abstract, Table 4 and references" (the control paper's Watkins line, :531)
+# ### read DOES NOT PASS, where the standard's own words (tools/b775_gate.py :20) print as not passing "an entry whose only read is at an
+# ### abstract"; this act's version adds a numbered table as a part named beside the abstract, and no other word. Each version's yield is
+# ### printed in the gate bank; b775's tool is not edited.
+PART_RX_B775 = G.PART_RX
+PART_RX_B776 = re.compile(PART_RX_B775.pattern + r'|\btables?\s+\d+', re.I)
+NOPASS = 'READ AT AN ABSTRACT: DOES NOT PASS'
+
+
+def line_c_both(text, bib=None):
+    """line (c) under b775's matcher and under this act's; G.PART_RX left at this act's"""
+    G.PART_RX = PART_RX_B775
+    try:
+        c1 = G.line_c(text, bib)
+    finally:
+        G.PART_RX = PART_RX_B776
+    return c1, G.line_c(text, bib)
+
+
+def lineage(c1, c2):
+    moved = [(a['line'], a['kind'], b['kind']) for a, b in zip(c1['entries'], c2['entries']) if a['kind'] != b['kind']]
+    return ('### line (c)`s matcher, two versions, each yield printed: b775`s PART_RX (tools/b775_gate.py :59), %s %d ; this act`s, a numbered '
+            'table added as a part named beside an abstract (the standard`s words, tools/b775_gate.py :20: "an entry whose only read is at an '
+            'abstract"), %s %d ; entries %d and %d ; entries whose kind moves %d%s' % (
+                NOPASS, c1['kinds'].get(NOPASS, 0), NOPASS, c2['kinds'].get(NOPASS, 0), len(c1['entries']), len(c2['entries']), len(moved),
+                ''.join(' ; :%d from %s to %s' % m for m in moved)))
 
 
 def die(m):
@@ -210,11 +237,12 @@ def check(key, bank):
     tail = (' ; (d) THE FRAME %s BANKED HERE ; (e) THE SWEEP AGAINST %d PAPER(S) INSIDE BANKED FOR THE NAVIGATOR`S READ%s ; THE ORDER %s: %s ; '
             '(f) THE AUTHOR`S WORD AWAITED.**' % (FP[key], len(inside), ', (i) TO (iii) VACUOUS' if not inside else '', ORDER_NAME,
                                                    ('NOT ITS OBJECT, %d LINES BY ITS MATCHER' % len(sl)) if key == 'CRIT' else ('LINES LISTED %d, NOT CLASSED' % len(sl))))
-    rep = G.report(key, path, G.line_a(text), G.line_b(key, text, G.Kern(ROOT), G.jload(G.REACH)), G.line_c(text, G.pp_bibliography()), sweep='<<E>>')
+    c1, c2 = line_c_both(text, G.pp_bibliography())
+    rep = G.report(key, path, G.line_a(text), G.line_b(key, text, G.Kern(ROOT), G.jload(G.REACH)), c2, sweep='<<E>>')
     out = splice(rep, key, TITLES[key], frame, sweep_line, order_lines, tail)
     hdr = ('### the edition: %s, %d bytes, sha256 %s, at the papers` HEAD %s, equal to its working file and to the editions bank`s composition'
            % (path, len(blob), sha(blob)[:16], git(K.PP, 'rev-parse', '--short=8', 'HEAD')[1].decode().strip()))
-    out = out.split(NL, 1)[0] + NL + hdr + NL + out.split(NL, 1)[1]
+    out = out.split(NL, 1)[0] + NL + hdr + NL + lineage(c1, c2) + NL + out.split(NL, 1)[1]
     for s in (out, srep):
         if ids_hit(s):
             die('A REPORT CARRIES AN IDENTIFIER (%d kind(s))' % len(ids_hit(s)))
@@ -276,6 +304,18 @@ def controls():
     eds = json.load(io.open(rel('data/b776_editions.json'), encoding='utf-8'))['papers']
     case('the editions bank`s papers for CRIT, CTRL and APTS', lambda: [eds[IDX[k]]['edition'] for k in ORDER] == [
         'day1/ONE_PAGE_PROOF_v3_1.md', 'phase1.5/spectral/THE_EPSTEIN_CONTROL_OBJECT_v1_1.md', 'day1/A_Place_to_Stand_v6_1.md'])
+    pt = paper.replace('- B. Third. A work. 1990. Read at content.\n',
+                       '- A. Watkins. A planted title. 2004. Read at its abstract, Table 4 and references.\n'
+                       '- C. Other. A planted title. 2000. Read at its abstract.\n- D. Fourth. A planted title. 1999. Read at its abstract and its tables.\n')
+    t1, t2 = line_c_both(pt)
+    case('(c) PLANTED: an abstract with a numbered table beside it -- b775`s matcher not passing, this act`s for the read; an abstract alone, '
+         'and an abstract with tables unnumbered, not passing under both',
+         lambda: [e['kind'] for e in t1['entries']] == [NOPASS] * 3 and [e['kind'] for e in t2['entries']] == [
+             'READ AT AN ABSTRACT AND A PART NAMED BESIDE IT: FOR THE READ', NOPASS, NOPASS])
+    crit = git(K.PP, 'show', 'HEAD:%s' % eds[IDX['CRIT']]['edition'])[1].decode('utf-8')
+    k1, k2 = line_c_both(crit, G.pp_bibliography())
+    case('(c) the criterion paper`s edition, entered under b775`s matcher: its kinds equal under both, no entry moved',
+         lambda: k1['kinds'] == k2['kinds'] and len(k1['entries']) == len(k2['entries']) > 0 and 'entries whose kind moves 0' in lineage(k1, k2))
     ok = 0
     for i, (w, v) in enumerate(cases, 1):
         ok += v
