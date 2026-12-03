@@ -1034,6 +1034,10 @@ CHAIN = (
     ('st114', 'f200544e'), ('st115', 'c5de1259'), ('st116', 'df27dbf3'), ('st117', '992b91c6'), ('st118', 'fdde8629'), ('st119', '34d30f96'),
     ('st120', '5a6c2b91'), ('st121', '2232568f'), ('st122', '259ae732'), ('st123', 'cfee9704'), ('st124', '4b07a582'),
     ('st125', '3e5c2152'), ('st126', '65b1d0f3'), ('st127', '18208c81'), ('st128', 'ac36020e'),
+    # ### b775, Component 4 (the Edit tool, 2026-12-03, events (173)): steps 129 to 145 from the step bank's rows, CHAIN to HEAD before the gate
+    ('st129', '771590af'), ('st130', '327f0ec6'), ('st131', '24df73b4'), ('st132', '1dea92c3'), ('st133', '6e8e20a2'), ('st134', 'a1f04236'),
+    ('st135', '27108de6'), ('st136', 'ae3ad67e'), ('st137', '7f46d50d'), ('st138', '5f506c5b'), ('st139', '9cc8166d'), ('st140', '8f95a8cf'),
+    ('st141', '807c1387'), ('st142', '9c59dee8'), ('st143', 'fc558108'), ('st144', '2d1fdf01'), ('st145', 'b6125898'),
 )
 # ### b775, Component 4 (the Edit tool, 2026-12-02, the touch read, data/b775_touch.txt (17)): the three relay commits after 3e5c2152 from the
 # ### step bank's rows 126 to 128, their words from their subjects
@@ -1252,6 +1256,23 @@ CHAIN_WORDS.update({
     'st126': 'event (148) with CHAIN given steps 122 to 125 before the touch read',
     'st127': 'event (149) with the summary of 22:27:19Z and the trail dry refused by its roster guard on the Resolved line',
     'st128': 'the trail composer giving the three held orders of T7 in words with its own refusal before the roster guard',
+    'st129': 'the touch read sets with the post-seal count in the entry and two trail lines and CHAIN given steps 126 to 128',
+    'st130': 'event 150 with the touch read banked at 56 rows after five sets',
+    'st131': 'event 151 with the act part probe after the touch read and the summary of 22:55:56Z',
+    'st132': 'event 152 with the summary of 23:07:21Z and the cadence kind read before the face',
+    'st133': 'event 153 with the summary of 23:23:46Z and checks 29 entry needles ported and the face block file and the write list read from it',
+    'st134': 'event 154 with the cadence read paper and standing-a1 probed and checks 10 read-first needles set from the stub standing-a2 stopped on',
+    'st135': 'event 155 with standing-a2 probed again and the summary of 00:03:50Z restated',
+    'st136': 'event 156 with six carried arms and record 1 ported to this act and the summary of 00:13:45Z restated',
+    'st137': 'event 157 with the kernels face and every part probed and the pre-lock print and step one figures and defects c-prime and d-prime',
+    'st138': 'events 158 and 159 with the worklist withheld constants set and six arms ported to the form of this act and defect e-prime',
+    'st139': 'events 160 to 163 with every part probed after the port and K1 none and three summaries entered and defect f-prime',
+    'st140': 'events 164 and 165 for the two summaries of 03:17Z and 03:24Z each restated before its row',
+    'st141': 'event 166 for the summary of 03:34Z restated before its row and the face tool written from b774s with its six carried sentences set',
+    'st142': 'events 167 and 168 for the summary of 03:42Z and the face dry hand read, two gate arm sentences set to the probes of event 160',
+    'st143': 'the face written by its committed tool, 365 lines, set beside the hand read capture with 7 hunks each read, event 169',
+    'st144': 'the N3 feet list set to this act banks, b774 feet kept beside, defect g prime, the summary of 04:06:11Z and the detached runs read',
+    'st145': 'the step-zero reader of N2 read from each bank by its own form, defect h prime, the scores dry bank, the summary of 04:18:46Z, event 172',
 })
 CHAIN_WORDS_B774 = ({'sz_set': 'the worklist given STEPZERO_BANKS and STEPZERO_SCAN at the step-zero commit, before Component 1',
                     'corr': 'b774 at its weight and the corrigendum by (R385)(1), one line each for (a) to (n), b774 rows (161) to (176) and its defects z, a prime and b prime carried whole, the corrigenda row (94) and events rows (23) and (24)',
