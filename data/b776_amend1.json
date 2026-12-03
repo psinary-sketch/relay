@@ -1,0 +1,68 @@
+{
+ "act": "b776",
+ "at": "2026-12-03T16:58:27Z",
+ "edition": "phase1.5/spectral/THE_EPSTEIN_CONTROL_OBJECT_v1_1.md",
+ "source": "phase1.5/spectral/THE_EPSTEIN_CONTROL_OBJECT_v1_0.md",
+ "key": {
+  "id": "S13.2",
+  "kind": "REPLACE-LINE",
+  "item": "[S13]",
+  "ref": "amendment 1",
+  "anchor": "- H. M. Stark, *On complex quadratic fields with class-number two*",
+  "new": "- H. M. Stark, *On complex quadratic fields with class-number two*, Math. Comp. 29 (1975), 289–302. Read at text: the abstract and Theorem 1, which lists the eighteen discriminants of class number two, the largest −427.",
+  "paper": "phase1.5/spectral/THE_EPSTEIN_CONTROL_OBJECT_v1_0.md",
+  "at": null
+ },
+ "at_place": 14,
+ "comp_bytes": 66923,
+ "comp_sha": "1813eba54bcc13940336c7b24d33ec87fe8c69eea38b0cb0f55c093f22856ade",
+ "expected_bytes": 66923,
+ "expected_sha": "1813eba54bcc13940336c7b24d33ec87fe8c69eea38b0cb0f55c093f22856ade",
+ "equal": true,
+ "written": true,
+ "previous_sha": "ff5ac830d8a69d1f12d359edd1cd71d051b02ec76fb87fd632278d0bf4409fde",
+ "part2_sha": "8e06dec3860385ff02446ce29f323e8b2eb6d4b8d64d246d6f7885bd91079bbc",
+ "source_unchanged": true,
+ "controls": [
+  {
+   "what": "part 2 at its delivered bytes (53502, sha256 f6b0302aa9103b14)",
+   "ok": true
+  },
+  {
+   "what": "the amendment`s key read once from the words bank: S13.2, REPLACE-LINE, [S13]",
+   "ok": "- H. M. Stark, *On complex quadratic fields with class-number two*, Math. Comp. 29 (1975), 289–302. Read at text: the abstract and Theorem 1, which lists the eighteen discriminants of class number two, the largest −427."
+  },
+  {
+   "what": "S13.1 read once among part 2`s 24 keys for the control paper, at place 14 ; S13.2`s anchor S13.1`s, or the opening of it",
+   "ok": true
+  },
+  {
+   "what": "v1.0 at the papers` HEAD at part 2`s size and sha256, no CR, clean in the tree",
+   "ok": true
+  },
+  {
+   "what": "the composition with every key of part 2 at part 2`s size and sha256 (8e06dec3860385ff)",
+   "ok": true
+  },
+  {
+   "what": "v1.1 as (4) wrote it: its blob at HEAD, its working file and the composition with S13.1 returned, equal, opening ff5ac830d8a69d1f",
+   "ok": true
+  },
+  {
+   "what": "every key applied in the composition with S13.2: 24 of 24",
+   "ok": true
+  },
+  {
+   "what": "the composition differs from v1.1 at one line, S13`s, alone (lines [528])",
+   "ok": true
+  },
+  {
+   "what": "the author`s identifiers, the account and a host`s address not risen (v1.1 0, the composition 0)",
+   "ok": true
+  },
+  {
+   "what": "SRC-51 FOUND by the third form, its controls 5 of 5",
+   "ok": true
+  }
+ ]
+}
