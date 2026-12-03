@@ -1169,6 +1169,13 @@ ENTRY_NEEDLES = ('**b775 at its weight and the corrigendum**', '**The price and 
                  'data/b776_author_answers.txt',
                  'The act’s counter CLAIM ',
                  'INTEGRATION: cluster The Epstein instance ; keystone phase1.5/spectral/THE_EPSTEIN_CONTROL_OBJECT_v0_2.md ; stage CLUSTERED')
+# ### b776, Component 2 (the Edit tool, 2026-12-03), (R386)(4)(g): the last needle, the entry's INTEGRATION line, takes the control
+# ### paper's edition from REGISTRY's row 1.5c-24 and its row updates (tools/b776_control_edition.py, its planted control banked at
+# ### data/b776_check29.txt), in place of b770's constant naming v0_2; read not strictly, so that a REGISTRY naming no edition fails the
+# ### check and leaves the suite running. The needles with the constant kept as ENTRY_NEEDLES_V02, read by nothing.
+import b776_control_edition as CE29   # noqa: E402
+ENTRY_NEEDLES_V02 = ENTRY_NEEDLES
+ENTRY_NEEDLES = ENTRY_NEEDLES_V02[:-1] + (CE29.integration_line(strict=False),)
 ENTRY_NEEDLES_B774 = ('**b775 at its weight and the corrigendum**', '**The price and the ceiling**', '**The seal and the close order**', '**The rows**',
                  '**Row 6, Part 6, the ceiling witness and the rows added**', '**(4)(e) and (L)(m)**',
                  '**The tag of SIDE-lv-conservation and the library**', '**The prints**', '**The tags and the dispatches**',
@@ -4115,11 +4122,18 @@ def _integ_line(f):
         rows_ = [(n_, m_.group(1).strip()) for n_, m_ in rows_ if m_]
         form_ = g(PP, 'show', 'HEAD:phase1.5/method/THE_METHOD_CANON.md').replace(chr(13), '').split(NL)
         form_ok_ = len(form_) > 351 and all(w_ in form_[350] for w_ in ('INTEGRATION: cluster <', ' ; keystone <', ' ; stage <'))
-        _INTEG.update(line=ms_[0][0], cluster=ms_[0][1], cluster_line=rows_[0][0] if len(rows_) == 1 else None, stage=ms_[0][3], form=form_ok_,
-                      table=[n_ for _l, n_ in rows_],
-                      why='b770`s ruling`s line for the keystone (data/%s :%d), (R386) giving none and serving that keystone by its title beside A Place to Stand (data/%s_ferry.txt :%d); SPIRAL_MAP`s cluster table`s rows naming %s: %d%s' % (
+        # ### b776, Component 2 (the Edit tool, 2026-12-03), (R386)(4)(g): the entry names the control paper at its edition current at the
+        # ### record, read from REGISTRY's row 1.5c-24 and its row updates (tools/b776_control_edition.py); b770's line read as before for
+        # ### its cluster and stage, which the composed line keeps
+        import b776_control_edition as CE29   # noqa: E402
+        li_ = CE29.integration_line()
+        if ms_[0][1] != CE29.CLUSTER or ms_[0][3] != CE29.STAGE:
+            sys.exit('### b770`S LINE`S CLUSTER OR STAGE IS NOT THE ONE (R386)(4)(g)`S LINE KEEPS -- NOTHING COMPOSED')
+        _INTEG.update(line=li_, cluster=ms_[0][1], cluster_line=rows_[0][0] if len(rows_) == 1 else None, stage=ms_[0][3], form=form_ok_,
+                      table=[n_ for _l, n_ in rows_], keystone_read=CE29.edition(),
+                      why='b770`s ruling`s line for the keystone (data/%s :%d), (R386) giving none and serving that keystone by its title beside A Place to Stand (data/%s_ferry.txt :%d); SPIRAL_MAP`s cluster table`s rows naming %s: %d%s; the keystone`s edition read from REGISTRY`s row %s and its row updates by (R386)(4)(g): %s' % (
                           INTEG_FERRY, INTEG_FERRY_LINE, ACT, INTEG_SERVES_LINE, INTEG_TABLE_NAME, len(rows_), (', its cluster %s' % ('the ruling`s' if [n_ for _l, n_ in rows_] == [ms_[0][1]] else 'another'))
-                          if rows_ else ''), names=list(INTEG_NAMES))
+                          if rows_ else '', CE29.ROW_ID, CE29.edition()), names=list(INTEG_NAMES))
     if not _INTEG['form']:
         sys.exit('### THE CANON`S FORM AT :351 IS NOT THE INTEGRATION LINE`S -- NOTHING COMPOSED')
     return _INTEG['line']
