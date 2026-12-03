@@ -153,7 +153,7 @@ CARRY = (
     ('C6', (('OT', 19513),), ('APTS',), None,
      'b769`s fact item on the theorem of the monograph`s section 22.4, with ERRATA E-2026-11-25-1'),
     ('C7', (('OT', 19517),), ('APTS',), None,
-     'b769`s fact item on the size of ζ` at the zeros, with ERRATA E-2026-11-25-3 (the monograph`s :694, :1420, :1422 and :1792 as that item numbers them)'),
+     'b769`s fact item on the size of ζ′ at the zeros, with ERRATA E-2026-11-25-3 (the monograph`s :694, :1420, :1422 and :1792 as that item numbers them)'),
     ('C8', (('OT', 19595),), tuple(CODES), None,
      'the author`s ruling (c) of 2026-11-26, entered at b770: the plain file name holds a paper`s current edition and an earlier edition takes a name carrying its version, applied to each paper at the act that enters its next edition. This act writes each edition at the name part 2 gives (`(R386)`(4)(a)) and edits and removes no source file (`(R386)`(12)), so (c) is not applied here; it is carried, for the author, to the act that next sets the names of the editions'),
     ('C9', (('OT', 19731),), ('APTS',), None,
@@ -175,7 +175,7 @@ CARRY = (
     ('C20', (('OT', 19849),), ('SURR',), None, 'b773`s fact item, entry (ar): the paper`s standing for the count of the output'),
     ('C21', (('OT', 19921),), ('PATHS',), None, 'b774`s fact item, entry (t)(iv): Annex D :488 and :492 as it numbers them, beside the order W-ORD-ANNEX-D-SINGLE-ZERO'),
     ('C22', (('OT', 19925),), ('APTS', 'CTRL', 'SURR'), ('W-ORD-MIDDLE-CUT-PAPER-ROWS', 19743),
-     'the paper rows of the middle cut, each waiting for the act after the tag that holds its row (OPEN_TRAILS :19925)'),
+     'the paper rows of the middle cut, each waiting for the act after the tag that holds its row'),
     ('C23', (('OT', 20187),), ('CTRL',), None, 'b775`s fact item, part 2`s (T)(7): the six properties` standing at the control'),
     ('C24', (('ER', 1313),), ('APTS',), None, 'ERRATA E-2026-11-30-7 (ERRATA.md :1303, its scope :1313): the monograph`s paragraph "Why 2 and 3?"'),
     ('C25', (('ER', 1327),), ('APTS',), None, 'ERRATA E-2026-11-30-8 (ERRATA.md :1317, its scope :1327): simplicity of the zeros said to be proved for function fields'),
@@ -359,8 +359,21 @@ def matched(OT, ER):
     return h1, h2, he
 
 
+# ### the papers' ledgers take an apostrophe where the relay's banks write a backtick: a backtick possessive left in a ledger line pairs with
+# ### the line's code spans (the lesson of act`s, an odd count of backticks); the two shapes, a word's `s and a plural's s` before a space
+APOS = (re.compile(r'(?<=[a-z0-9])`(?=s\b)'), re.compile(r'(?<=s)`(?= [a-z])'))
+POSSESSIVE = re.compile(r'[a-z0-9]`s\b|[a-z]s` [a-z]')
+
+
+def apos(s):
+    for rx in APOS:
+        s = rx.sub("'", s)
+    return s
+
+
 def carry_line(c):
     cid, srcs, papers, order, what = c
+    what = apos(what)
     files = ['`%s`' % ED[p]['new'] for p in papers]
     fl = files[0] if len(files) == 1 else ', '.join(files[:-1]) + ' and ' + files[-1]
     where = '; '.join('%s :%d' % ('OPEN_TRAILS' if s == 'OT' else 'ERRATA.md', ln) for s, ln in srcs)
@@ -558,6 +571,14 @@ def run(mode):
     case(sp != s1, 'PLANTED: a line with a capital entry word beside an order moves its deciding line, and the control reads it')
     plant2 = ot_new + NL + 'A planted line naming `W-ORD-B776-PLANTED-NAME`.' + NL
     case(len(dict(O.read(plant2.split(NL)))) == 249, 'PLANTED: a new order name in an added line raises the roster to 249')
+    for c in CARRY:
+        if c[3]:
+            o = r0.get(c[3][0])
+            case(o is not None and o['status'] == 'OPEN' and o['entry'] == c[3][1], 'the carried order %s OPEN at its entry :%s in the roster (the hand gives :%d)' % (
+                c[3][0], o['entry'] if o else 'ABSENT', c[3][1]))
+    plant3 = 'A planted line: b613`s item, in `(R386)`(4)(f).'
+    case(plant3.count('`') % 2 == 1 and apos(plant3).count('`') % 2 == 0 and not POSSESSIVE.search(apos(plant3)),
+         'PLANTED: a backtick possessive beside a code span reads odd, and the repair reads it even')
 
     # ### the ledgers: prefix, identifiers, rows
     new = {'REGISTRY.md': reg_new, 'OPEN_TRAILS.md': ot_new, 'ERRATA.md': er_new, 'FINDINGS.md': fi_new}
@@ -567,6 +588,10 @@ def run(mode):
             f, len(head[f].encode('utf-8')), len(new[f].encode('utf-8'))))
         a0, a1 = KT.idvec(head[f], I), KT.idvec(new[f], I)
         case(a0 == a1, '%s: identifiers not risen %s -> %s' % (f, a0, a1))
+        odd = [i for i, l in enumerate(new[f][len(head[f]):].split(NL), 1) if l.count('`') % 2]
+        case(not odd, '%s: every added line carries its backticks in pairs%s' % (f, (' ; ODD AT ADDED LINES ' + str(odd)) if odd else ''))
+        pz = POSSESSIVE.findall(new[f][len(head[f]):])
+        case(not pz, '%s: no backtick possessive in the added lines%s' % (f, (' ; ' + str(pz[:6])) if pz else ''))
         rf = RI.refusals(head[f], new[f])
         case(not rf, '%s: no ledger row whose ID the file already holds (tools/standing/rowid.py)%s' % (f, (' ; ' + str(rf)) if rf else ''))
     named = set(re.findall(r'`((?:day1|phase1\.5|phase2)/[^`\s]+\.md)`', '\n'.join(new[f][len(head[f]):] for f in LEDGERS)))
