@@ -1040,6 +1040,9 @@ CHAIN = (
     ('st135', '27108de6'), ('st136', 'ae3ad67e'), ('st137', '7f46d50d'), ('st138', '5f506c5b'), ('st139', '9cc8166d'), ('st140', '8f95a8cf'),
     ('st141', '807c1387'), ('st142', '9c59dee8'), ('st143', 'fc558108'), ('st144', '2d1fdf01'), ('st145', 'b6125898'),
     ('st146', 'c071d0dd'), ('st147', 'ba055610'), ('st148', '79e37bef'),   # ### events (174): steps 146 to 148, before the gate's first run
+    # ### events (179): steps 149 to 158 from the step bank's rows, the gate commit last
+    ('st149', 'c4409b8e'), ('st150', 'eee7ab00'), ('st151', 'b7fb7998'), ('st152', 'd5c84000'), ('st153', '38225a37'), ('st154', '9ba92094'),
+    ('st155', 'f2d335c3'), ('st156', 'e66991ba'), ('st157', '6ac9718c'), ('st158', '410944a9'),
 )
 # ### b775, Component 4 (the Edit tool, 2026-12-02, the touch read, data/b775_touch.txt (17)): the three relay commits after 3e5c2152 from the
 # ### step bank's rows 126 to 128, their words from their subjects
@@ -1278,6 +1281,16 @@ CHAIN_WORDS.update({
     'st146': 'event 173 with the scores dry operands read, the ceiling read again before the lock within the ceiling',
     'st147': 'C1_CEILING set to the ceiling read again at c071d0dd and the face tool C4_REST given the steps after its first commit',
     'st148': 'the face again by its committed tool, three hunks each read, the summaries 59 and the defects to h prime and Component 4 to ba055610',
+    'st149': 'event 174 for the summary of 04:36:34Z with the face again and the bar call before it and CHAIN to step 148',
+    'st150': 'event 175 with the gate first run read on three lines, the closing tags reader set to the three tags',
+    'st151': 'the face tool C4_REST given the gate first run and its three repairs before the face is written again',
+    'st152': 'the face again by its committed tool, three hunks each read, sixty summaries and the defects to k prime and Component 4 to b7fb7998',
+    'st153': 'event 176 with the gate clear at its second run and its banks not satisfiable on one phrase of the face, set after its noun, defect l prime',
+    'st154': 'event 177 with the summary of 04:56:50Z and its restatement before the face is written again',
+    'st155': 'event 178 with the face read at no count prediction and the face tool number words extended to ninety nine, defect m prime',
+    'st156': 'event 178 head reworded off the summaries reader and defect n prime before the face is written again',
+    'st157': 'the face again by its committed tool with no count prediction, sixty one summaries and the defects to n prime',
+    'st158': 'the gate commit, fourteen files staged, the gate banks and the needle calls among them, scan 0 and controls 8 of 8',
 })
 CHAIN_WORDS_B774 = ({'sz_set': 'the worklist given STEPZERO_BANKS and STEPZERO_SCAN at the step-zero commit, before Component 1',
                     'corr': 'b774 at its weight and the corrigendum by (R385)(1), one line each for (a) to (n), b774 rows (161) to (176) and its defects z, a prime and b prime carried whole, the corrigenda row (94) and events rows (23) and (24)',
