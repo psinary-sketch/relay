@@ -175,6 +175,104 @@
     ],
     "as_wanted": true
    }
+  },
+  "APTS": {
+   "stage": {
+    "at": "2026-12-03T18:59:23Z",
+    "rc": 0,
+    "edition": "day1/A_Place_to_Stand_v6_1.md",
+    "name": "A_Place_to_Stand_v6_1.md",
+    "from_head": "7ba227e40f0cee3ec1470445a2cd488a83b69876",
+    "staged_equal": true,
+    "builders": [
+     {
+      "builder": "build_lean_map.py",
+      "rc": 0,
+      "verdict": "### ### **THE MAP OF LEAN: PAPERS 3 ; TABLES 9 ; ROWS 164 ; DECLARATIONS 171 ; CITATIONS 188, BY A SECOND METHOD 188, EQUAL ; REFUSED 0 ; WRITTEN.**",
+      "lines": [
+       "  NOTE A_Place_to_Stand_v6_1.md :1900 K5: ConservationBridge.ConservationHypothesis declared at Bridge/ConservationBridge.lean :21, a line the row does not state",
+       "### ### **THE MAP OF LEAN: PAPERS 3 ; TABLES 9 ; ROWS 164 ; DECLARATIONS 171 ; CITATIONS 188, BY A SECOND METHOD 188, EQUAL ; REFUSED 0 ; WRITTEN.**"
+      ],
+      "as_wanted": true
+     },
+     {
+      "builder": "build_paper_map.py",
+      "rc": 0,
+      "verdict": "### ### **THE MAP BETWEEN PAPERS: PAPERS 3 ; POINTERS 144, INWARD 5, OUTWARD 139 ; BY A SECOND METHOD 144, EQUAL ; WRITTEN.**",
+      "lines": [
+       "  the yield: italic spans 215 ; title-like 82, and whole titles in another case 0 ; heads, lines of their own and steps 11 ; reference entries 74 (inward 0, outward 74, to the paper itself 0) ; short forms 1 ; ambiguous 0 ; rows 144 (inward 5, outward 139) ; by a second method 144",
+       "### ### **THE MAP BETWEEN PAPERS: PAPERS 3 ; POINTERS 144, INWARD 5, OUTWARD 139 ; BY A SECOND METHOD 144, EQUAL ; WRITTEN.**"
+      ],
+      "as_wanted": true
+     }
+    ],
+    "placed": {
+     "line": 64,
+     "kinds": [
+      "id4"
+     ]
+    },
+    "gate_bank": "data/b776_gate_APTS_2.txt",
+    "items": [
+     {
+      "name": "A_Place_to_Stand_v6_1.md",
+      "bytes": 274613,
+      "sha256": "7f6773f395fdf2c48a3e02b54bbc699d999730f4cecf9f5cc8797258502dbad6",
+      "blob": "052b0873b87bb81edf943e24584f6337351259d9"
+     },
+     {
+      "name": "MAP_BETWEEN_PAPERS.md",
+      "bytes": 40392,
+      "sha256": "ca361cd702eee178b27eb86d81bc92e0df9919955c77861a9b483ef81efd33cb",
+      "blob": "28cabe179c6c07b67d89407766a23660ec8cab36"
+     },
+     {
+      "name": "MAP_OF_LEAN.md",
+      "bytes": 53380,
+      "sha256": "cee4d657cd5c093595fd6f4c193929e122ed92f3b586877f7b4c824d30dbb5d9",
+      "blob": "3bea0eac39c376260d40a5f6a5b645155f520e85"
+     }
+    ]
+   },
+   "commit": {
+    "at": "2026-12-03T18:59:29Z",
+    "rc": 0,
+    "sha": "f8201ff7d1bb735e4ce886358e1ef9afe0d4a1fd",
+    "parent": "7ba227e40f0cee3ec1470445a2cd488a83b69876",
+    "subject": "Entered by the gate: A Place to Stand (A_Place_to_Stand_v6_1.md); MAP_OF_LEAN.md and MAP_BETWEEN_PAPERS.md rebuilt whole by the builders committed here",
+    "subject_equal": true,
+    "noreply": true,
+    "branch": "push-b776-safe"
+   },
+   "readback": {
+    "at": "2026-12-03T19:00:03Z",
+    "remote_main": "f8201ff7d1bb735e4ce886358e1ef9afe0d4a1fd",
+    "equal": true,
+    "visibility": "PRIVATE",
+    "private": true,
+    "tree": [
+     "A_Place_to_Stand_v6_1.md",
+     "GATE.md",
+     "MAP_BETWEEN_PAPERS.md",
+     "MAP_OF_LEAN.md",
+     "ONE_PAGE_PROOF_v3_1.md",
+     "THE_EPSTEIN_CONTROL_OBJECT_v1_1.md",
+     "build_lean_map.py",
+     "build_paper_map.py"
+    ],
+    "blobs": {
+     "A_Place_to_Stand_v6_1.md": "EQUAL",
+     "MAP_BETWEEN_PAPERS.md": "EQUAL",
+     "MAP_OF_LEAN.md": "EQUAL"
+    },
+    "extra": [],
+    "papers_inside": [
+     "A_Place_to_Stand_v6_1.md",
+     "ONE_PAGE_PROOF_v3_1.md",
+     "THE_EPSTEIN_CONTROL_OBJECT_v1_1.md"
+    ],
+    "as_wanted": true
+   }
   }
  },
  "branch": {
@@ -185,5 +283,5 @@
   "branch": "push-b776-safe",
   "as_wanted": true
  },
- "at": "2026-12-03T17:26:56Z"
+ "at": "2026-12-03T19:00:03Z"
 }
