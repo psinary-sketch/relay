@@ -180,7 +180,17 @@ def edition():
     if rc != 0:
         die('%s NOT AT THE PAPERS` HEAD' % e['edition'])
     work = open(os.path.join(K.PP, *e['edition'].split('/')), 'rb').read()
+    # ### amendment 2 to (R386), the author's word on question 5: the book composed again with A2.1 and A2.2; its digest from its own bank
+    am2 = GT.book_amend2(e['edition'])
+    if am2:
+        e = dict(e, comp_sha=am2['comp_sha'], amend2=am2)
     return e, blob, work
+
+
+def banks():
+    """the first read's banks, or, once amendment 2's bank stands, the read made again on the composition: data/b776_fp3_read_2.txt, .json"""
+    s = GT.sfx('APTS')
+    return BANK.replace('.txt', s + '.txt'), JBANK.replace('.json', s + '.json')
 
 
 def fp3():
@@ -270,7 +280,13 @@ def render(e, blob, para, order, rows, nq, nb, ns, struck, ctl):
            '### the order, part 4 :%d (relay %s), as written: %s' % (ORDER_LINE, PART4, order),
            '### FP-3 as part 4 :%d writes it: "%s"' % (FP3_LINE, para),
            '### the reads: the seat`s, through masked readers of the edition at the papers` HEAD (scratch fp3read776.py and idctx776.py), their '
-           'times in relay data/b776_events.txt; this tool checks every quoted line at its number inside its place', '']
+           'times in relay data/b776_events.txt; this tool checks every quoted line at its number inside its place']
+    if e.get('amend2'):
+        out.append('### the read made again on the edition composed under amendment 2 to (R386) (relay data/b776_amend2.txt; the author`s word, relay '
+                   'data/b776_author_words_preseal.txt :38-:52, its 5.: "The four strikes of misses (18) stand, and FP-3 is banked with Chapters 3, 13, '
+                   '14 and 24 struck"): the places, the classes and the quotes carried unchanged from the first read (relay %s, of the composition '
+                   'opening %s, standing as written), each quote checked again at its line in this composition' % (BANK, e['amend2']['previous_sha'][:16]))
+    out.append('')
     for r in rows:
         out.append('## POINTER %d, %s: %s' % (r['n'], r['span'], r['says']))
         for p in r['places']:
@@ -354,16 +370,17 @@ def main():
             print('### ' + b)
         die('%d READ(S) NOT AS CARRIED ; CONTROLS %d OF %d' % (len(bad), ctl[0], ctl[1]))
     if a[0] == 'write':
-        if os.path.exists(rel(BANK)) or os.path.exists(rel(JBANK)):
-            die('%s OR %s STANDS ALREADY' % (BANK, JBANK))
-        with open(rel(BANK), 'x', encoding='utf-8', newline='\n') as f:
+        bk, jb = banks()
+        if os.path.exists(rel(bk)) or os.path.exists(rel(jb)):
+            die('%s OR %s STANDS ALREADY' % (bk, jb))
+        with open(rel(bk), 'x', encoding='utf-8', newline='\n') as f:
             f.write(txt)
         j = dict(at=utc(), edition=e['edition'], bytes=len(blob), sha256=sha(blob), fp3=para, fp3_after=fa, order=order,
                  struck=[dict(pointer=n, place=pl) for n, pl in struck], pointers=rows, quotes=nq, borne=nb, struck_n=ns,
                  controls=dict(as_wanted=ctl[0], of=ctl[1]), readings=READINGS)
-        with open(rel(JBANK), 'x', encoding='utf-8', newline='\n') as f:
+        with open(rel(jb), 'x', encoding='utf-8', newline='\n') as f:
             f.write(json.dumps(j, ensure_ascii=False, indent=1) + NL)
-        print('written %s ; written %s' % (BANK, JBANK))
+        print('written %s ; written %s' % (bk, jb))
     return 0
 
 

@@ -67,6 +67,11 @@ FP3_READ, FP3_JSON = 'data/b776_fp3_read.txt', 'data/b776_fp3_read.json'
 REACH_NONE = 'NOT IN THE REACH BANK'
 B775_KEY = {'CRIT': 'P1', 'CTRL': 'P2', 'APTS': 'P3'}
 AMEND1 = 'data/b776_amend1.json'   # ### amendment 1 to (R386) (iii): the control paper's v1.1 composed again, its size and digest
+# ### amendment 2 to (R386), the author's word on question 5 (data/b776_author_words_preseal.txt :38-:52): the book's v6.1 composed again with
+# ### A2.1 and A2.2, its size and digest in its own bank (tools/b776_keys.py amend2); "the gate's lines (a) to (e) and the sweep are run again
+# ### on the composition". The second run banks beside the first, each first bank standing as written: data/b776_gate_APTS_2.txt,
+# ### data/b776_sweep_APTS_2.txt, and FP-3's read made again on the composition, data/b776_fp3_read_2.txt and .json (tools/b776_fp3.py).
+AMEND2 = 'data/b776_amend2.json'
 ORDER_NAME, ORDER_LINE = 'W-ORD-STANDING-IN-ONE-PLACE', 19781
 COND_RX = re.compile(r'its condition: (.*)$')
 GATE_HEAD = 'b775 -- (S)(3) THE GATE, LINES (a) TO (c), FOR TEXT '
@@ -242,16 +247,38 @@ def reach_route(key, bank):
     return 0
 
 
-def fp3_frame(fj, para, path, blob):
+def book_amend2(path, am=None):
+    """amendment 2's bank for the book, or None before it is written; a bank that does not read v6.1 written at its expected composition
+    refuses. `am` given (a control), read in place of the file."""
+    if am is None:
+        if not os.path.exists(rel(AMEND2)):
+            return None
+        am = json.load(io.open(rel(AMEND2), encoding='utf-8'))
+    if not (am.get('written') is True and am.get('equal') is True and am.get('edition') == path and am.get('comp_sha')):
+        die('THE AMENDMENT`S BANK %s DOES NOT READ v6.1 WRITTEN AT ITS EXPECTED COMPOSITION' % AMEND2)
+    return am
+
+
+def sfx(key):
+    """'_2' for the book once amendment 2's bank stands (the second run of its gate, FP-3's read and its sweep), else ''."""
+    return '_2' if key == 'APTS' and os.path.exists(rel(AMEND2)) else ''
+
+
+def fp3_paths(key):
+    s = sfx(key)
+    return FP3_READ.replace('.txt', s + '.txt'), FP3_JSON.replace('.json', s + '.json')
+
+
+def fp3_frame(fj, para, path, blob, rd=FP3_READ, jp=FP3_JSON):
     """FP-3 after its chapter read: the read must be of this paragraph as part 4 writes it and of this edition by its digest, its controls all
     holding and its quotes all at their lines; the line (d) head names each pointer struck."""
     c = fj.get('controls') or {}
     if not (fj.get('fp3') == para and fj.get('edition') == path and fj.get('sha256') == sha(blob) and c.get('of') and c.get('as_wanted') == c.get('of')
             and fj.get('fp3_after') and all(q['ok'] for p in fj.get('pointers', []) for pl in p['places'] for q in pl['quotes'])):
-        die('THE FP-3 READ (%s) IS NOT OF THIS PARAGRAPH AND THIS EDITION, OR ITS CONTROLS OR QUOTES DID NOT ALL HOLD' % FP3_JSON)
+        die('THE FP-3 READ (%s) IS NOT OF THIS PARAGRAPH AND THIS EDITION, OR ITS CONTROLS OR QUOTES DID NOT ALL HOLD' % jp)
     struck = ' ; '.join('Chapter %s from pointer %d' % (s['place'], s['pointer']) for s in fj.get('struck', [])) or 'none'
     return ('## (d) THE FRAME: FP-3 after its chapter read (part 4 :%d ; relay %s), struck: %s ; banked here with the entry and printed in no paper'
-            % (FP3_ORDER_LINE, FP3_READ, struck)), fj['fp3_after']
+            % (FP3_ORDER_LINE, rd, struck)), fj['fp3_after']
 
 
 def check(key, bank):
@@ -268,6 +295,9 @@ def check(key, bank):
         if not (am.get('written') and am.get('equal') and am.get('edition') == pb['edition']):
             die('THE AMENDMENT`S BANK %s DOES NOT READ v1.1 WRITTEN AT ITS EXPECTED COMPOSITION' % AMEND1)
         pb = dict(pb, comp_sha=am['comp_sha'])
+    am2 = book_amend2(pb['edition']) if key == 'APTS' else None
+    if am2:
+        pb = dict(pb, comp_sha=am2['comp_sha'])
     path = pb['edition']
     rc, blob = git(K.PP, 'show', 'HEAD:%s' % path)
     if rc != 0:
@@ -284,9 +314,10 @@ def check(key, bank):
     frame_head = '## (d) THE FRAME: %s, part 4 :%d (relay %s), banked here with the entry and printed in no paper' % (FP[key], n, PART4)
     if key == 'APTS':
         # ### part 4 :76: FP-3 after its chapter read, banked by tools/b776_fp3.py (committed before its run), each pointer struck printed
-        if not (os.path.exists(rel(FP3_READ)) and os.path.exists(rel(FP3_JSON))):
-            die('FP-3`S CHAPTER READ OWED (part 4 :%d): %s NOT BANKED' % (FP3_ORDER_LINE, FP3_READ))
-        frame_head, para = fp3_frame(json.load(io.open(rel(FP3_JSON), encoding='utf-8')), para, path, blob)
+        rd, jp = fp3_paths(key)
+        if not (os.path.exists(rel(rd)) and os.path.exists(rel(jp))):
+            die('FP-3`S CHAPTER READ OWED (part 4 :%d): %s NOT BANKED' % (FP3_ORDER_LINE, rd))
+        frame_head, para = fp3_frame(json.load(io.open(rel(jp), encoding='utf-8')), para, path, blob, rd, jp)
     frame = [frame_head, '  ' + para]
     # ### (e)
     gd, st, h, om = clone_state()
@@ -305,8 +336,8 @@ def check(key, bank):
                 key, et, len(inside), h[:8], utc())
     srep = NL.join(SL) + NL
     sverdict = SL[-1].strip('#* ').rstrip('.')
-    sweep_line = '## (e) MUTUAL LIGHT: banked for the navigator`s read, relay data/b776_sweep_%s.txt; the papers inside at the clone`s %s: %s ; its verdict: %s' % (
-        key, h[:8], ' ; '.join('*%s*' % p[1] for p in inside) or 'NONE', sverdict)
+    sweep_line = '## (e) MUTUAL LIGHT: banked for the navigator`s read, relay data/b776_sweep_%s%s.txt; the papers inside at the clone`s %s: %s ; its verdict: %s' % (
+        key, sfx(key), h[:8], ' ; '.join('*%s*' % p[1] for p in inside) or 'NONE', sverdict)
     # ### beside the gate: the order and the paper's own list
     OT = O.trail('HEAD')
     ol = OT[ORDER_LINE - 1]
@@ -335,6 +366,11 @@ def check(key, bank):
     out = splice(rep, key, TITLES[key], frame, sweep_line, order_lines, tail)
     hdr = ('### the edition: %s, %d bytes, sha256 %s, at the papers` HEAD %s, equal to its working file and to the editions bank`s composition'
            % (path, len(blob), sha(blob)[:16], git(K.PP, 'rev-parse', '--short=8', 'HEAD')[1].decode().strip()))
+    if am2:
+        hdr += ('\n### the gate run again under amendment 2 to (R386), its 4. (relay data/b776_author_words_preseal.txt :38-:52): the edition composed '
+                'again with A2.1 and A2.2 (relay data/b776_amend2.txt), %d bytes, sha256 %s, beside the first composition`s %s ; the first run`s '
+                'banks, relay data/b776_gate_APTS.txt and data/b776_sweep_APTS.txt, stand as written' % (am2['comp_bytes'], am2['comp_sha'][:16],
+                                                                                                         am2['previous_sha'][:16]))
     out = out.split(NL, 1)[0] + NL + hdr + NL + lineage(c1, c2) + NL + reach_lineage(key, y1, y2) + NL + out.split(NL, 1)[1]
     for s in (out, srep):
         if ids_hit(s):
@@ -342,7 +378,7 @@ def check(key, bank):
     print(out, end='')
     print('### the sweep, its verdict: %s' % sverdict)
     if bank:
-        for nm, s in (('data/b776_gate_%s.txt' % key, out), ('data/b776_sweep_%s.txt' % key, srep)):
+        for nm, s in (('data/b776_gate_%s%s.txt' % (key, sfx(key)), out), ('data/b776_sweep_%s%s.txt' % (key, sfx(key)), srep)):
             with open(rel(nm), 'x', encoding='utf-8', newline='\n') as f:
                 f.write(s)
             print('written %s' % nm)
@@ -431,6 +467,22 @@ def controls():
          'differ ; the same name at another tag NOT IN THE REACH BANK ; a name read two ways printed as differing ; both yields counted',
          lambda: [p['reach'] for p in pb['rows'][0]['placed']] == ['FOUND propext', REACH_NONE, 'IN THE REACH BANK, ITS READINGS DIFFER (2)']
          and py == ({REACH_NONE: 3}, {'FOUND': 1, REACH_NONE: 1, 'DIFFER': 1}))
+    good = dict(written=True, equal=True, edition='day1/A_Place_to_Stand_v6_1.md', comp_sha='7f6773f3' + '0' * 56, comp_bytes=274613,
+                previous_sha='95784a6a' + '0' * 56)
+
+    def refused(am):
+        try:
+            book_amend2('day1/A_Place_to_Stand_v6_1.md', am)
+        except SystemExit:
+            return True
+        return False
+    case('(18) PLANTED: amendment 2`s bank read for the book -- one at its expected composition taken ; one not equal, one not written, '
+         'one of another edition refused ; the second run`s banks named _2 for the book alone, once the bank stands',
+         lambda: book_amend2('day1/A_Place_to_Stand_v6_1.md', good) is good and refused(dict(good, equal=False))
+         and refused(dict(good, written=False)) and refused(dict(good, edition='day1/A_Place_to_Stand_v6_0.md'))
+         and sfx('CRIT') == '' and sfx('CTRL') == '' and sfx('APTS') == ('_2' if os.path.exists(rel(AMEND2)) else '')
+         and fp3_paths('APTS') == ((FP3_READ.replace('.txt', '_2.txt'), FP3_JSON.replace('.json', '_2.json')) if os.path.exists(rel(AMEND2))
+                                   else (FP3_READ, FP3_JSON)))
     ok = 0
     for i, (w, v) in enumerate(cases, 1):
         ok += v
