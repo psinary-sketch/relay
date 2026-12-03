@@ -3500,6 +3500,18 @@ def _execs_tool(cmd, tool):
                      r'[^,]+, (\d\d:\d\d:\d\d)Z; the first route writing the relay, (\d\d:\d\d:\d\d)Z\); the hold and harness controls at (\d\d:\d\d:\d\d)Z', sz_)
     szt_ = [(n_, szm_.group(g_) if szm_ else None) for n_, g_ in (('the chain read and its control', 1), ('the hold and harness controls', 4),
                                                                   ('the first write', 2), ('the first route writing the relay', 3))]
+    # ### b775, Component 4 (the Edit tool, 2026-12-03, the score routes' dry of 04:15:48Z printing all four times unread, data/b775_defects.txt
+    # ### (h')): the form above is events (2)'s sentence (data/b775_events.txt (2)), not the step-zero bank's :5, which carries the chain read
+    # ### and its control and the hold and harness controls alone ("... at 09:56:51Z, before any write; the hold and harness controls at
+    # ### 10:11:55Z; ..."); the two reads' times read from :5 and the first write and the first route writing the relay from events (2), each
+    # ### by its own form, the regex above kept and its reading replaced
+    szm5_ = re.search(r'THE STEP-ZERO READS AND THE CHAIN READ: the chain read and its control at (\d\d:\d\d:\d\d)Z, before any write; '
+                      r'the hold and harness controls at (\d\d:\d\d:\d\d)Z', sz_)
+    ev2_ = re.search(r'(?ms)^    \(2\) THE SEAT.S \[[^\]]*\]: THE STEP-ZERO READS AND THE CHAIN READ\.(.*?)(?=^    \(3\) )', rdn('%s_events.txt' % ACT))
+    szm2_ = re.search(r'before any write \(the first, [^,]+, (\d\d:\d\d:\d\d)Z; the first route writing the relay, (\d\d:\d\d:\d\d)Z\)',
+                      ' '.join(ev2_.group(1).split()) if ev2_ else '')
+    szt_ = [('the chain read and its control', szm5_.group(1) if szm5_ else None), ('the hold and harness controls', szm5_.group(2) if szm5_ else None),
+            ('the first write', szm2_.group(1) if szm2_ else None), ('the first route writing the relay', szm2_.group(2) if szm2_ else None)]
     sze_ = [_hms_epoch(t_) if t_ else None for _n, t_ in szt_]
     actcur_ct_ = ct_(ROOT, K.ACT_CURRENT_COMMIT)
     stepzero_ = all(sze_) and max(sze_[:2]) < sze_[3] < actcur_ct_   # ### (R385) N2: before the route that writes the relay
@@ -3675,7 +3687,7 @@ def _execs_tool(cmd, tool):
 #⟪SECTION record 13⟫
         # ### b772, Component 4 (the Edit tool, 2026-11-29): (R382)'s N2 in its two clauses, b771's text of this slot (its standing moves,
         # ### kernel, keys, plan and registration) not carried, its arms not in (R382)'s N2
-        'the step-zero reads and the chain read before the route that writes the relay (relay data/b775_stepzero.txt :5, read from the transcript at step zero: %s; the first route writing the relay before the act_current commit %s at %s), graded as (R385) N2 words it: %s; on b774`s reading, the first write of any kind, printed and not graded: %s; each tool this act adds committed before the command that executes it, a count, a read, a search, a compile check or the one-call tool`s command naming its path no run and the Edits between a commit and a later run not read by this arm (tool, its first commit at this act and its time, its first run read from the command bank, runs): %s: %s%s; the standing tools b774`s close left committed and this act changed, their runs before the change b774`s committed bytes, not graded: %s; the (W) regeneration printed in the face: %s; the pre-lock comparison banked with the prev-mode dry: %s; the probe-path refusal banked and clear: %s; the act`s %d commits in the worklist`s order by time, the relay and the papers` repository together: %s (%s); the tools` controls before their figures: %s' % (
+        'the step-zero reads and the chain read before the route that writes the relay (relay data/b775_stepzero.txt :5 and data/b775_events.txt (2), read from the transcript at step zero: %s; the first route writing the relay before the act_current commit %s at %s), graded as (R385) N2 words it: %s; on b774`s reading, the first write of any kind, printed and not graded: %s; each tool this act adds committed before the command that executes it, a count, a read, a search, a compile check or the one-call tool`s command naming its path no run and the Edits between a commit and a later run not read by this arm (tool, its first commit at this act and its time, its first run read from the command bank, runs): %s: %s%s; the standing tools b774`s close left committed and this act changed, their runs before the change b774`s committed bytes, not graded: %s; the (W) regeneration printed in the face: %s; the pre-lock comparison banked with the prev-mode dry: %s; the probe-path refusal banked and clear: %s; the act`s %d commits in the worklist`s order by time, the relay and the papers` repository together: %s (%s); the tools` controls before their figures: %s' % (
             ', '.join('%s %s' % (n_, ('%sZ' % t_) if t_ else 'unread') for n_, t_ in szt_), (K.ACT_CURRENT_COMMIT or '-')[:8],
             time.strftime('%H:%M:%SZ', time.gmtime(actcur_ct_)) if actcur_ct_ else 'unread', stepzero_, stepzero_any_,
             '; '.join('%s %s@%s first run %s (%d)' % (t_, f_, time.strftime('%H:%M:%SZ', time.gmtime(c_)) if c_ else '-',
