@@ -1,0 +1,343 @@
+PART 2 OF THE DELIVERY OF (R387): THE KEYS, ONE FILE, IN THE FORM tools/b776_keys.py READS. Written at the navigator's seat on 2026-12-03 against the editions b776 wrote, at PLACE-papers 034df3d4.
+
+HOW A KEY IS APPLIED. As part 2 of the delivery of (R386) says it (data/b776_keys.txt, its second paragraph), which this file takes whole: keys in the order of this file, paper by paper, each to the text as the keys before it have left it; REPLACE-PART on a run of characters; REPLACE-LINE and REMOVE-LINE on the line that opens with the anchor, or holds it where no line opens with it; NEW may hold more than one line; found once, applied; found not once, returned with its id and its count. The kinds used here are REPLACE-PART, REPLACE-LINE and REMOVE-LINE.
+
+EACH EDITION: the source, its size and sha256; the new file written beside it; the composition's expected size and sha256.
+  phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE_v1_1.md : 62346 bytes, sha256 9cb3425347746d8c1f4bcdaf7ab9f7fdc1ed629972a28b4e5342697d5852cbe0 -> phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE_v1_2.md : 67824 bytes, sha256 e16396f4c4e1ac41a31ad7c4e1b73d5165c818fa4fab7d338e98452dc4cce1a1 ; keys 42
+  phase1.5/proofs/THE_RESIDUE_OF_RH_v2_1.md : 44596 bytes, sha256 37287464d08c5c097404ca84bc6b0b3b9eb54d1f705b81d57bd7b1bb198fd5eb -> phase1.5/proofs/THE_RESIDUE_OF_RH_v2_2.md : 47622 bytes, sha256 0492377950668fb51251a4528c7150082ff3c5ed3f5eefd7a66a88825d99cd99 ; keys 25
+  phase1.5/proofs/THE_UNCONDITIONAL_SURROUND_v1_1.md : 37017 bytes, sha256 debc1af4f095fbfca8ce480492427f696ca4a7725e014cedd5ce8a0efcfe7137 -> phase1.5/proofs/THE_UNCONDITIONAL_SURROUND_v1_2.md : 38643 bytes, sha256 8fcaccbaffe3aeefc8e266e777548d2364affbd1fee37a888b2f863ce4e68cae ; keys 17
+
+THE KEYS: 84 in three papers. Each id opens RD (a key from a read) or V (a version key). The label of each key names the source row, the author's word or the question it rests on.
+
+==== phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE_v1_1.md ====
+KEY RD-P1 | REPLACE-LINE | Groskin 2607.02828v3 608ea9a9 | navigator 2026-12-03
+ANCHOR>>- A. Groskin, *A finite Guinand–Weil dictionary<<ANCHOR
+NEW>>- A. Groskin, *A finite Guinand–Weil dictionary and archimedean tail order for the truncated Weil quadratic form*, arXiv:2607.02828v3 (2026), a preprint. Read at text: the abstract, Theorem 2.5 (each value of the truncated form an exact sum over the zeros of ζ), Theorem 3.2 (the omitted archimedean tail positive definite) and Corollary 3.3 (the two-sided certification rule and its budget). Its proofs were not checked.<<NEW
+KEY RD-P2 | REPLACE-LINE | Deninger 0709.2801v1 877f6e69 | navigator 2026-12-03
+ANCHOR>>- C. Deninger, *Analogies between analysis on foliated spaces<<ANCHOR
+NEW>>- C. Deninger, *Analogies between analysis on foliated spaces and arithmetic geometry*, arXiv:0709.2801v1 (2007), a preprint. Read at text: the Introduction, which says that the conjectured cohomology has not been constructed and that a foliation with a dense leaf corresponds to a scheme flat over Spec ℤ, such as Spec ℤ itself.<<NEW
+KEY RD-P3 | REPLACE-LINE | Deninger and Singhof math/0204111v1 fdb783d8 | navigator 2026-12-03
+ANCHOR>>- C. Deninger and W. Singhof, *Real polarizable Hodge structures<<ANCHOR
+NEW>>- C. Deninger and W. Singhof, *Real polarizable Hodge structures arising from foliations*, arXiv:math/0204111v1 (2002), a preprint. Read at text: the Introduction and 4.4, where, for a Riemannian foliation whose leaves carry a Kähler structure, the form Q polarizes the real Hodge structure on the primitive reduced leafwise cohomology, the spaces not being required to be finite dimensional.<<NEW
+KEY RD-P4 | REPLACE-LINE | Connes and Consani 2602.15941v1 f40eb90d | navigator 2026-12-03
+ANCHOR>>- A. Connes and C. Consani, *On the Jacobian of Spec ℤ*<<ANCHOR
+NEW>>- A. Connes and C. Consani, *On the Jacobian of Spec ℤ*, arXiv:2602.15941v1 (2026), a preprint. Read at text: the Introduction's account of §9.1, where the explicit formula is read as a Lefschetz trace formula for the idele class group acting by translations, which the authors set against the function-field case, where the spectral theory comes from the Frobenius endomorphism of the Jacobian.<<NEW
+KEY RD-P5 | REPLACE-LINE | Weil 1972 transcription b8f04fc1 | navigator 2026-12-03
+ANCHOR>>- A. Weil, *Sur les formules explicites de la théorie des nombres*, Izv.<<ANCHOR
+NEW>>- A. Weil, *Sur les formules explicites de la théorie des nombres*, Izv. Akad. Nauk SSSR Ser. Mat. 36 (1972). Read at text in the LaTeX transcription of D. Vella-Chemla (2025): the closing paragraph, where positivity of the distribution of the explicit formula is equivalent to the Riemann Hypothesis together with Artin's conjecture for the L-functions concerned, and the distribution is positive in characteristic p > 1. The printing of 1972 was not read.<<NEW
+KEY RD-P6 | REPLACE-LINE | Borger 0906.3146v1 acf748e4 | navigator 2026-12-03
+ANCHOR>>- J. Borger, *Λ-rings and the field with one element*<<ANCHOR
+NEW>>- J. Borger, *Λ-rings and the field with one element*, arXiv:0906.3146v1 (2009), a preprint. Read at text: the Introduction, which states the aim of a surface Spec ℤ ⊗ ℤ over a deeper base bearing an intersection theory on which Weil's proof could be imitated, that ℤ is the initial object among rings, that a Λ-structure on a scheme flat over ℤ is a commuting family of lifts of Frobenius, one for each prime, and that the theory as it stands says nothing about the archimedean place.<<NEW
+KEY RD-P7 | REPLACE-LINE | Deninger ICM 1998 ed3a2171 | navigator 2026-12-03
+ANCHOR>>- C. Deninger, *Some analogies between number theory<<ANCHOR
+NEW>>- C. Deninger, *Some analogies between number theory and dynamical systems on foliated spaces*, Doc. Math., Extra Volume ICM 1998, I, 163–186. Read at text: §3, where a cohomology of a space attached to Spec ℤ is postulated, with an endomorphism Θ whose spectrum on H¹ would be the nontrivial zeros of ζ, a flow inducing exp(tΘ), and a positive pairing from a Hodge star operator from which the Riemann Hypothesis would follow.<<NEW
+KEY RD-P8 | REPLACE-LINE | Suzuki 2606.09096v4 d6b8a9e5 and 2610.32704v1 c4d7ae67 | navigator 2026-12-03
+ANCHOR>>- M. Suzuki, *Weil's quadratic form via the screw function*<<ANCHOR
+NEW>>- M. Suzuki, *Weil's quadratic form via the screw function*, arXiv:2606.09096v4 (2026); *Spectral convergence associated with Weil's quadratic form*, arXiv:2610.32704v1 (2026); preprints. Read at text: of the paper on the screw function, the abstract and §1, where the operator attached to each window has discrete spectrum bounded below and the operator in the limit is conjectured; of the paper on spectral convergence, the abstract and Theorem 1.1, where on the Hypothesis the positive eigenvalues decrease to the distinct positive ordinates of the zeros as the window widens.<<NEW
+KEY RD-P9 | REPLACE-PART | Suzuki, row of the statements table | navigator 2026-12-03
+ANCHOR>>Suzuki's two papers read at their abstracts and opening theorems<<ANCHOR
+NEW>>Suzuki's two papers read at text, at the places their reference line names<<NEW
+KEY RD-P10 | REPLACE-PART | Weil 1952 per SRC-8 | navigator 2026-12-03
+ANCHOR>>The paper of 1952 itself was not read.<<ANCHOR
+NEW>>The paper of 1952 was read in the English translation of Balsam (2012), as the author transcribed it.<<NEW
+
+KEY RD-P11 | REPLACE-PART | the spinor route names a paper inside the set; question 3 of 2026-12-03 | navigator 2026-12-03
+ANCHOR>>the companion *The Trivium Identity Subspace*. *Machinery.*<<ANCHOR
+NEW>>the companion *The Third Identity Element of Arithmetic*. *Machinery.*<<NEW
+
+KEY RD-P12 | REPLACE-PART | §6, one further way; question 3 | navigator 2026-12-03
+ANCHOR>>The programme states this boundary in two further ways, each recorded here at its size. The first is a ceiling for methods.<<ANCHOR
+NEW>>The programme states this boundary in one further way, recorded here at its size: a ceiling for methods.<<NEW
+
+KEY RD-P13 | REPLACE-PART | §6, the sentences on the bundle and the weight leave; question 3 | navigator 2026-12-03
+ANCHOR>> The second concerns the model of the spinor route. For its vector, two quarter turns carry the real line it spans to its negative, while the complex line keeps its orientation (*The Trivium Identity Subspace*, Theorem 7.5). The classical fact beside it is that the theta function has weight ½, so that the square root in its transformation has no consistent sign on the modular group and the function lives on a double cover. These are a statement about methods and a statement about a model; neither is about the zeros of ζ or about Weil's form, and their bearing on the boundary is a written reading.<<ANCHOR
+NEW>> This is a statement about methods; it is not about the zeros of ζ or about Weil's form, and its bearing on the boundary is a written reading.<<NEW
+
+KEY RD-P14 | REMOVE-LINE | statement row on the quarter turns; question 3 | navigator 2026-12-03
+ANCHOR>>| 6 | two quarter turns carry the real line<<ANCHOR
+
+KEY RD-P15 | REMOVE-LINE | statement row on the weight ½; question 3 | navigator 2026-12-03
+ANCHOR>>| 6 | the theta function has weight ½<<ANCHOR
+
+KEY RD-P16 | REPLACE-LINE | Berry and Keating, the paper read (SRC-16) | navigator 2026-12-03
+ANCHOR>>- M. V. Berry and J. P. Keating<<ANCHOR
+NEW>>- M. V. Berry and J. P. Keating, *The Riemann zeros and eigenvalue asymptotics*, SIAM Review 41 (1999), 236–266. Read at text: the abstract, which names the classical Hamiltonian XP, and §6, which says that the conjectured operator is not known.<<NEW
+
+KEY RD-P17 | REPLACE-LINE | Bombieri 1965 through Maynard; the author's word of 2026-12-03 17:39 | navigator 2026-12-03
+ANCHOR>>- E. Bombieri, *On the large sieve*<<ANCHOR
+NEW>>- E. Bombieri, *On the large sieve*, Mathematika 12 (1965), 201–225. Not read; cited through Maynard, whose §1 states the theorem with this reference.
+- J. Maynard, *Primes in arithmetic progressions to large moduli II: well-factorable estimates*, arXiv:2006.07088v1 (2020), a preprint. Read at text: the abstract and the opening of §1, which states the theorem of Bombieri and Vinogradov for moduli up to x^(1/2)/(log x)^B, with Bombieri 1965 and A. I. Vinogradov 1965 as its references, and says that the Generalized Riemann Hypothesis would imply a similar statement for each progression.<<NEW
+
+KEY RD-P18 | REPLACE-LINE | Bombieri and Lagarias (SRC-1) | navigator 2026-12-03
+ANCHOR>>- E. Bombieri and J. C. Lagarias<<ANCHOR
+NEW>>- E. Bombieri and J. C. Lagarias, *Complements to Li's criterion for the Riemann hypothesis*, J. Number Theory 77 (1999), 274–287. Read at text: §1, where Li's criterion is stated, §2, where it is derived, §3, which restates Weil's explicit formula, and §4, Weil's criterion.<<NEW
+
+KEY RD-P19 | REPLACE-LINE | Bost and Connes, the preprint read | navigator 2026-12-03
+ANCHOR>>- J.-B. Bost and A. Connes<<ANCHOR
+NEW>>- J.-B. Bost and A. Connes, *Hecke algebras, type III factors and phase transitions with spontaneous symmetry breaking in number theory*, Selecta Math. 1 (1995), 411–457. Read at text in the preprint IHES/M/95/38 (April 1995): the opening, the statement of Theorem 5, where the normalizing factor is the inverse of ζ(β), and the Hamiltonian H εₙ = (log n) εₙ. The printing in Selecta was not read.<<NEW
+
+KEY RD-P20 | REPLACE-LINE | Connes and Consani 2006.13771, read 2026-12-03 | navigator 2026-12-03
+ANCHOR>>- A. Connes and C. Consani, *Weil positivity and trace formula<<ANCHOR
+NEW>>- A. Connes and C. Consani, *Weil positivity and trace formula, the archimedean place*, arXiv:2006.13771v1, a preprint. Read at text: the abstract and Theorem 1 of its introduction, where for a smooth function g supported in the interval [2^(−1/2), 2^(1/2)] whose Fourier transform vanishes at i/2 and at 0, the archimedean Weil functional of g ∗ g* is at least the trace of a positive operator.<<NEW
+
+KEY RD-P41 | REPLACE-PART | §7, the theorem of Connes and Consani as read 2026-12-03 | navigator 2026-12-03
+ANCHOR>>proves Weil positivity at the archimedean place for test functions of bounded support.<<ANCHOR
+NEW>>proves Weil positivity at the archimedean place for test functions supported in the interval [2^(−1/2), 2^(1/2)] whose Fourier transform vanishes at two named points.<<NEW
+
+KEY RD-P21 | REPLACE-LINE | Davenport and Heilbronn (SRC-9), with Stark as the carrier (SRC-3) | navigator 2026-12-03
+ANCHOR>>- H. Davenport and H. Heilbronn<<ANCHOR
+NEW>>- H. Davenport and H. Heilbronn, *On the zeros of certain Dirichlet series*, J. London Math. Soc. 11 (1936), 181–185 and 307–312. Read at text: the opening page of the earlier note (p. 181), from the author's image. The rest of the two notes was not read; their theorem for class number greater than 1 is cited through Stark.
+- H. M. Stark, *On the zeros of Epstein's zeta function*, Mathematika 14 (1967), 47–55. Read whole; its §1 states the theorem of Davenport and Heilbronn for class number greater than 1.<<NEW
+
+KEY RD-P22 | REPLACE-LINE | Jacquet and Shalika, the paper read | navigator 2026-12-03
+ANCHOR>>- H. Jacquet and J. A. Shalika<<ANCHOR
+NEW>>- H. Jacquet and J. A. Shalika, *On Euler products and the classification of automorphic representations I*, Amer. J. Math. 103 (1981), 499–558. Read at text: the Introduction, pp. 499–501, which says that an earlier paper of the authors proved that L(s, π) does not vanish on Re s = 1, that its §5 proves the Euler product of L(s, π × π′) absolutely convergent for Re s > 1, and that Shahidi has shown L(s, π × π′) to be nonzero on Re s = 1. The earlier paper was not read.<<NEW
+
+KEY RD-P23 | REPLACE-LINE | Katz and Sarnak (SRC-22) | navigator 2026-12-03
+ANCHOR>>- N. M. Katz and P. Sarnak<<ANCHOR
+NEW>>- N. M. Katz and P. Sarnak, *Random Matrices, Frobenius Eigenvalues, and Monodromy*, AMS Colloquium Publications 45 (1999). Read at text: the Introduction and p. 180.<<NEW
+
+KEY RD-P24 | REPLACE-LINE | Keiper (SRC-46) | navigator 2026-12-03
+ANCHOR>>- J. B. Keiper<<ANCHOR
+NEW>>- J. B. Keiper, *Power series expansions of Riemann's ξ function*, Math. Comp. 58 (1992), 765–773. Read whole, at the page images of the author's file.<<NEW
+
+KEY RD-P25 | REPLACE-LINE | Lagarias on the positivity property (SRC-23) | navigator 2026-12-03
+ANCHOR>>- J. C. Lagarias, *On a positivity property<<ANCHOR
+NEW>>- J. C. Lagarias, *On a positivity property of the Riemann ξ-function*, Acta Arith. 89 (1999), 217–234; correction, Acta Arith. 116 (2005), 293–294. Read at text in the author's revision of 5 October 1998; the printing and its correction were not read.<<NEW
+
+KEY RD-P26 | REPLACE-LINE | Li 1997, read 2026-12-03 | navigator 2026-12-03
+ANCHOR>>- X.-J. Li<<ANCHOR
+NEW>>- X.-J. Li, *The positivity of a sequence of numbers and the Riemann hypothesis*, J. Number Theory 65 (1997), 325–333. Read at text: the abstract and Theorem 1.<<NEW
+
+KEY RD-P27 | REPLACE-LINE | Selberg 1956, read in translation 2026-12-03 | navigator 2026-12-03
+ANCHOR>>- A. Selberg, *Harmonic analysis<<ANCHOR
+NEW>>- A. Selberg, *Harmonic analysis and discontinuous groups in weakly symmetric Riemannian spaces with applications to Dirichlet series*, J. Indian Math. Soc. 20 (1956), 47–87. Read at text in a Russian translation: the opening, where the trace formula is presented as a generalization of Poisson's summation formula, and the list of properties of the zeta function Z(s; χ), whose item IV places its zeros on the line with real part 1/2 apart from finitely many real zeros. The English printing was not read.<<NEW
+
+KEY RD-P28 | REPLACE-LINE | de la Vallée Poussin, read 2026-12-03, with Titchmarsh (SRC-44) | navigator 2026-12-03
+ANCHOR>>- C.-J. de la Vallée Poussin<<ANCHOR
+NEW>>- C.-J. de la Vallée Poussin, *Recherches analytiques sur la théorie des nombres premiers*, Ann. Soc. Sci. Bruxelles 20 (1896), 183–256. Read at text in the offprint of 1897, from page images: its Première Partie, §§1 to 11, where its object is stated, that ζ(s) has no root of the form 1 + βi. The chapter that holds the proof was not read.
+- E. C. Titchmarsh, *The Theory of the Riemann Zeta-function*, 2nd ed., revised by D. R. Heath-Brown, Oxford University Press, 1986. Read at text: §§3.1 to 3.3, where Hadamard and de la Vallée Poussin are credited, independently and in 1896, with the theorem that ζ has no zero on the line σ = 1, and de la Vallée Poussin's argument is given in the form now deduced from 3 + 4 cos φ + cos 2φ ≥ 0; and the chapter's region σ > 1 − A/log t.<<NEW
+
+KEY RD-P29 | REPLACE-LINE | Voronin through Lee (SRC-4); carried as recommended | navigator 2026-12-03
+ANCHOR>>- S. M. Voronin<<ANCHOR
+NEW>>- S. M. Voronin, *The zeros of zeta-functions of quadratic forms* (Russian), Trudy Mat. Inst. Steklov. 142 (1976), 135–147. Not read; cited through Lee.
+- Y. Lee, *On the zeros of Epstein zeta functions*, arXiv:1204.6297v1 (2012), a preprint. Read whole; its Theorem 1.1 states Voronin's result, with the paper of 1976 as its reference.<<NEW
+
+KEY RD-P30 | REPLACE-LINE | Voros (SRC-34) | navigator 2026-12-03
+ANCHOR>>- A. Voros<<ANCHOR
+NEW>>- A. Voros, *Sharpenings of Li's criterion for the Riemann Hypothesis*, Math. Phys. Anal. Geom. 9 (2006), 53; arXiv:math/0506326. Read at text in the arXiv version, v2.<<NEW
+
+KEY RD-P31 | REPLACE-LINE | Waldspurger, read 2026-12-03 | navigator 2026-12-03
+ANCHOR>>- J.-L. Waldspurger<<ANCHOR
+NEW>>- J.-L. Waldspurger, *Sur les coefficients de Fourier des formes modulaires de poids demi-entier*, J. Math. Pures Appl. 60 (1981), 375–484. Read at text: the Introduction, where the square of a Fourier coefficient of a form of half-integral weight is expressed through the central value of the L-function of its Shimura lift twisted by a quadratic character.<<NEW
+
+KEY RD-P32 | REPLACE-LINE | Weil 1948 (SRC-35) | navigator 2026-12-03
+ANCHOR>>- A. Weil, *Sur les courbes algébriques<<ANCHOR
+NEW>>- A. Weil, *Sur les courbes algébriques et les variétés qui s'en déduisent*, Hermann (1948). Read at text: Théorème 10 and §IV, no. 22.<<NEW
+
+KEY RD-P33 | REPLACE-LINE | Weil 1952 in translation; question 1 of 2026-12-03 | navigator 2026-12-03
+ANCHOR>>- A. Weil, *Sur les “formules explicites”<<ANCHOR
+NEW>>- A. Weil, *Sur les “formules explicites” de la théorie des nombres premiers*, Meddelanden Från Lunds Univ. Mat. Sem., volume dedicated to M. Riesz (1952), 252–265. Read in the English translation of Balsam (2012), as the author transcribed it; the printing of 1952 was not read.<<NEW
+
+KEY RD-P34 | REPLACE-LINE | §6, the family sentence re-cut to what was read; the author's paste of 17:22 | navigator 2026-12-03
+ANCHOR>>**Positive coefficients reach the edge in every family.**<<ANCHOR
+NEW>>**The edge is what is proved in every family.** For ζ the logarithmic derivative has nonnegative coefficients, and the classical argument gives the edge Re s = 1 and no more. For automorphic L-functions the same edge is what is proved: L(s, π) does not vanish on Re s = 1 (Jacquet and Shalika), and the Rankin–Selberg L-function L(s, π × π′) does not vanish there (Shahidi, as Jacquet and Shalika report).<<NEW
+
+KEY RD-P35 | REPLACE-LINE | P9, the line and the region; the author's paste of 17:22 | navigator 2026-12-03
+ANCHOR>>| P9 | Λ(n) ≥ 0 gives<<ANCHOR
+NEW>>| P9 | Λ(n) ≥ 0 gives no zero on Re s = 1, and a region free of zeros to its left | proved | Hadamard and de la Vallée Poussin 1896 for the line; the argument in the form now given, from 3 + 4 cos θ + cos 2θ ≥ 0, and the region: Titchmarsh, Chapter III |<<NEW
+
+KEY RD-P36 | REPLACE-PART | §10, the same | navigator 2026-12-03
+ANCHOR>>The zero-free region is de la Vallée Poussin's.<<ANCHOR
+NEW>>That ζ has no zero on Re s = 1 is Hadamard's and de la Vallée Poussin's (1896).<<NEW
+
+KEY RD-P37 | REPLACE-PART | §7, Selberg's statement as read | navigator 2026-12-03
+ANCHOR>>the analogue of the Hypothesis holds because the geometry supplies<<ANCHOR
+NEW>>the analogue of the Hypothesis holds, apart from finitely many real zeros, because the geometry supplies<<NEW
+
+KEY RD-P38 | REPLACE-PART | §7, Waldspurger's row as read | navigator 2026-12-03
+ANCHOR>>| Central values (Waldspurger) | nonnegative values in a family of twists |<<ANCHOR
+NEW>>| Central values (Waldspurger) | central values of quadratic twists, expressed through squares of Fourier coefficients of a form of half-integral weight |<<NEW
+
+KEY RD-P39 | REPLACE-PART | statement row, the sieve | navigator 2026-12-03
+ANCHOR>>Bombieri 1965, Vinogradov 1965; cited |<<ANCHOR
+NEW>>Bombieri 1965 and A. I. Vinogradov 1965, as §1 of Maynard's preprint states the theorem, read at text |<<NEW
+
+KEY RD-P40 | REPLACE-PART | statement row, Weil 1948 | navigator 2026-12-03
+ANCHOR>>| Weil 1948, cited; Katz and Sarnak 1999<<ANCHOR
+NEW>>| Weil 1948, read at its text; Katz and Sarnak 1999<<NEW
+
+KEY V-PATHS-TO-THE.1 | REPLACE-PART | version | navigator 2026-12-03
+ANCHOR>>v1.1, 2026-12-03<<ANCHOR
+NEW>>v1.2, 2026-12-03<<NEW
+
+==== phase1.5/proofs/THE_RESIDUE_OF_RH_v2_1.md ====
+KEY RD-R1 | REPLACE-LINE | Omar, Ouni and Mazhouda 1507.03431v1 64bfbcd8 | navigator 2026-12-03
+ANCHOR>>- S. Omar, R. Ouni and K. Mazhouda<<ANCHOR
+NEW>>- S. Omar, R. Ouni and K. Mazhouda, *On the zeros of Dirichlet L-functions*, arXiv:1507.03431v1 (2015), a preprint. Read at text: Proposition 1, its proof and the remark after it.<<NEW
+KEY RD-R2 | REPLACE-PART | Omar, Ouni and Mazhouda | navigator 2026-12-03
+ANCHOR>>The reading of that proof is this paper's; Omar, Ouni and Mazhouda not read at its source for this edition<<ANCHOR
+NEW>>The reading of that proof is this paper's<<NEW
+KEY RD-R3 | REPLACE-LINE | Conrey and Li math/9812166v1 bdb68ede | navigator 2026-12-03
+ANCHOR>>- J. B. Conrey and X.-J. Li<<ANCHOR
+NEW>>- J. B. Conrey and X.-J. Li, *A note on some positivity conditions related to zeta and L-functions*, Internat. Math. Res. Notices 2000, no. 18; arXiv:math/9812166v1. Read at text in the arXiv version: the Introduction, Theorems 1 and 2, and §3, where values computed numerically show that de Branges's positivity conditions fail for the spaces attached to ξ and to L(s, χ₄). The printing of 2000 was not read.<<NEW
+KEY RD-R4 | REPLACE-PART | Conrey and Li | navigator 2026-12-03
+ANCHOR>>Conrey and Li 2000, read at its abstract and introduction; Conrey and Li 2000 not read at its source for this edition<<ANCHOR
+NEW>>Conrey and Li, read at text in the arXiv version: §3, by values computed numerically<<NEW
+KEY RD-R5 | REPLACE-LINE | Lagarias math/0601653v2 a4d02322 | navigator 2026-12-03
+ANCHOR>>- J. C. Lagarias, *Zero spacing distributions<<ANCHOR
+NEW>>- J. C. Lagarias, *Zero spacing distributions for differenced L-functions*, arXiv:math/0601653v2 (2006), a preprint. Read at text: Lemma 6.1, which states that E_h(z) = ξ(1/2 + h − iz) is a de Branges structure function for h ≥ 1/2, and for every h ≠ 0 if the Riemann Hypothesis holds.<<NEW
+KEY RD-R6 | REPLACE-PART | Lagarias 2006 | navigator 2026-12-03
+ANCHOR>>Lagarias 2006, Lemma 6.1; Lagarias 2006 not read at its source for this edition<<ANCHOR
+NEW>>Lagarias 2006, Lemma 6.1, read at text<<NEW
+
+KEY RD-R7 | REPLACE-LINE | Bombieri and Lagarias (SRC-1) | navigator 2026-12-03
+ANCHOR>>- E. Bombieri and J. C. Lagarias<<ANCHOR
+NEW>>- E. Bombieri and J. C. Lagarias, *Complements to Li's criterion for the Riemann hypothesis*, J. Number Theory 77 (1999), 274–287. Read at text: §1, where Li's criterion is stated, §2, where it is derived, §3, which restates Weil's explicit formula, and §4, Weil's criterion.<<NEW
+
+KEY RD-R8 | REPLACE-LINE | Davenport and Heilbronn (SRC-9) | navigator 2026-12-03
+ANCHOR>>- H. Davenport and H. Heilbronn<<ANCHOR
+NEW>>- H. Davenport and H. Heilbronn, *On the zeros of certain Dirichlet series*, J. London Math. Soc. 11 (1936), 181–185 and 307–312. Read at text: the opening page of the earlier note (p. 181), from the author's image. The rest of the two notes was not read; its zeros to the right of Re s = 1 are as the survey of Bombieri and Ghosh treats them (its §5 and Theorem 7).
+- E. Bombieri and A. Ghosh, *Around the Davenport–Heilbronn function*, Russian Math. Surveys 66:2 (2011). Read at content in the programme's bank of its sentences (relay data/b755_literature.txt :77–:127): §5.1, Theorem 7, Table 1 and §9.<<NEW
+
+KEY RD-R9 | REPLACE-LINE | de Branges through Lagarias; read 2026-12-03 | navigator 2026-12-03
+ANCHOR>>- L. de Branges<<ANCHOR
+NEW>>- L. de Branges, *Hilbert Spaces of Entire Functions*, Prentice-Hall, 1968. Not read; cited through Lagarias, whose §2 reviews the theory and gives this book for the precise statements.
+- J. C. Lagarias, *Hilbert spaces of entire functions and Dirichlet L-functions*, in *Frontiers in Number Theory, Physics, and Geometry I*, Springer, 2006, 365–377 (the volume and pages as the author's own list of his papers gives them). Read at text in the author's file of 13 pages, from page images: the Summary, §1 and the opening of §2, where a de Branges space comes with the operator of multiplication by the variable, symmetric and closed, with a family of self-adjoint extensions when its domain is dense. The printed volume was not read.<<NEW
+
+KEY RD-R10 | REPLACE-LINE | de la Vallée Poussin, read 2026-12-03, with Titchmarsh (SRC-44) | navigator 2026-12-03
+ANCHOR>>- C.-J. de la Vallée Poussin<<ANCHOR
+NEW>>- C.-J. de la Vallée Poussin, *Recherches analytiques sur la théorie des nombres premiers*, Ann. Soc. Sci. Bruxelles 20 (1896), 183–256. Read at text in the offprint of 1897, from page images: its Première Partie, §§1 to 11, where its object is stated, that ζ(s) has no root of the form 1 + βi. The chapter that holds the proof was not read.
+- E. C. Titchmarsh, *The Theory of the Riemann Zeta-function*, 2nd ed., revised by D. R. Heath-Brown, Oxford University Press, 1986. Read at text: §§3.1 to 3.3, where Hadamard and de la Vallée Poussin are credited, independently and in 1896, with the theorem that ζ has no zero on the line σ = 1, and de la Vallée Poussin's argument is given in the form now deduced from 3 + 4 cos φ + cos 2φ ≥ 0; and the chapter's region σ > 1 − A/log t.<<NEW
+
+KEY RD-R11 | REPLACE-LINE | Li 1997, read 2026-12-03 | navigator 2026-12-03
+ANCHOR>>- X.-J. Li<<ANCHOR
+NEW>>- X.-J. Li, *The positivity of a sequence of numbers and the Riemann hypothesis*, J. Number Theory 65 (1997), 325–333. Read at text: the abstract and Theorem 1.<<NEW
+
+KEY RD-R12 | REPLACE-LINE | Platt and Trudgian (SRC-29) | navigator 2026-12-03
+ANCHOR>>- D. J. Platt and T. S. Trudgian<<ANCHOR
+NEW>>- D. J. Platt and T. S. Trudgian, *The Riemann hypothesis is true up to 3·10¹²*, Bull. London Math. Soc. 53 (2021), 792–797. Read at text in the arXiv version, arXiv:2004.09765v1, whole: its Theorem 1 states that the lowest 12 363 153 437 138 nontrivial zeros have real part 1/2. The printing was not read.<<NEW
+
+KEY RD-R13 | REPLACE-LINE | Selberg 1956, read in translation 2026-12-03 | navigator 2026-12-03
+ANCHOR>>- A. Selberg<<ANCHOR
+NEW>>- A. Selberg, *Harmonic analysis and discontinuous groups in weakly symmetric Riemannian spaces with applications to Dirichlet series*, J. Indian Math. Soc. 20 (1956), 47–87. Read at text in a Russian translation: the opening, where the trace formula is presented as a generalization of Poisson's summation formula, and the list of properties of the zeta function Z(s; χ), whose item IV places its zeros on the line with real part 1/2 apart from finitely many real zeros. The English printing was not read.<<NEW
+
+KEY RD-R14 | REPLACE-LINE | Lagarias on Li coefficients (SRC-24) | navigator 2026-12-03
+ANCHOR>>- J. C. Lagarias, *Li coefficients<<ANCHOR
+NEW>>- J. C. Lagarias, *Li coefficients for automorphic L-functions*, arXiv:math/0404394v4 (version of May 2005), a preprint. Read at text: the introduction, with the sentence after (1.16).<<NEW
+
+KEY RD-R15 | REPLACE-LINE | Trudgian, read 2026-12-03 | navigator 2026-12-03
+ANCHOR>>- T. S. Trudgian<<ANCHOR
+NEW>>- T. S. Trudgian, *An improved upper bound for the argument of the Riemann zeta-function on the critical line II*, arXiv:1208.5846v2 (2012), a preprint. Read at text: the abstract and Corollary 1.<<NEW
+
+KEY RD-R16 | REPLACE-LINE | Voros (SRC-34) | navigator 2026-12-03
+ANCHOR>>- A. Voros<<ANCHOR
+NEW>>- A. Voros, *Sharpenings of Li's criterion for the Riemann hypothesis*, Math. Phys. Anal. Geom. 9 (2006), 53–63; arXiv:math/0506326. Read at text in the arXiv version, v2.<<NEW
+
+KEY RD-R17 | REPLACE-LINE | Weil 1948 (SRC-35) | navigator 2026-12-03
+ANCHOR>>- A. Weil, *Sur les courbes algébriques<<ANCHOR
+NEW>>- A. Weil, *Sur les courbes algébriques et les variétés qui s'en déduisent*, Hermann, 1948. Read at text: Théorème 10 and §IV, no. 22.<<NEW
+
+KEY RD-R18 | REPLACE-LINE | Weil 1952 in translation; question 1 | navigator 2026-12-03
+ANCHOR>>- A. Weil, *Sur les « formules explicites »<<ANCHOR
+NEW>>- A. Weil, *Sur les « formules explicites » de la théorie des nombres premiers*, Meddelanden Fran Lunds Univ. Mat. (dédié à M. Riesz) (1952), 252–265. Read in the English translation of Balsam (2012), as the author transcribed it; the printing of 1952 was not read.<<NEW
+
+KEY RD-R19 | REPLACE-PART | §3, the line and the region | navigator 2026-12-03
+ANCHOR>>This is the positivity behind the classical zero-free region at the edge Re s = 1 (de la Vallée Poussin 1896).<<ANCHOR
+NEW>>This is the positivity behind the classical theorem that ζ has no zero on the edge Re s = 1 (Hadamard and de la Vallée Poussin, 1896) and behind the region free of zeros to its left.<<NEW
+
+KEY RD-R20 | REPLACE-PART | §7, the operator as Lagarias states it | navigator 2026-12-03
+ANCHOR>>De Branges's theory supplies a self-adjoint operator, multiplication by the variable, on the space attached to an entire function E that is larger in the upper half-plane than at the conjugate point.<<ANCHOR
+NEW>>De Branges's theory attaches a Hilbert space to an entire function E that is larger in the upper half-plane than at the conjugate point, and on that space multiplication by the variable is a symmetric operator with a family of self-adjoint extensions (Lagarias, in his account of the theory).<<NEW
+
+KEY RD-R21 | REPLACE-PART | statement row, Li's criterion | navigator 2026-12-03
+ANCHOR>>| Li 1997; Bombieri and Lagarias 1999; compiled as A2; Bombieri and Lagarias 1999, and Li 1997 not read at their sources for this edition |<<ANCHOR
+NEW>>| Li 1997, Theorem 1, and Bombieri and Lagarias 1999, §§1 and 2, each read at text; compiled as A2 |<<NEW
+
+KEY RD-R22 | REPLACE-PART | statement row, the edge | navigator 2026-12-03
+ANCHOR>>| de la Vallée Poussin 1896; de la Vallée Poussin 1896 not read at its source for this edition |<<ANCHOR
+NEW>>| no zero on Re s = 1: Hadamard and de la Vallée Poussin 1896, the latter read at the statement of its object; the region: Titchmarsh, Chapter III, read at text |<<NEW
+
+KEY RD-R23 | REPLACE-PART | statement row, Weil 1948 | navigator 2026-12-03
+ANCHOR>>| Weil 1948; Weil 1948 not read at its source for this edition |<<ANCHOR
+NEW>>| Weil 1948, Théorème 10 and §IV, no. 22, read at text |<<NEW
+
+KEY RD-R24 | REPLACE-PART | statement row, Selberg | navigator 2026-12-03
+ANCHOR>>| Selberg 1956; cited and not read for this edition |<<ANCHOR
+NEW>>| Selberg 1956, read at text in a Russian translation |<<NEW
+
+KEY V-THE-RESIDUE-.1 | REPLACE-PART | version | navigator 2026-12-03
+ANCHOR>>v2.1, 2026-12-03<<ANCHOR
+NEW>>v2.2, 2026-12-03<<NEW
+
+==== phase1.5/proofs/THE_UNCONDITIONAL_SURROUND_v1_1.md ====
+KEY RD-S1 | REPLACE-LINE | Lehmer 1956 a72093ca | navigator 2026-12-03
+ANCHOR>>- D. H. Lehmer, *On the roots of the Riemann zeta-function*<<ANCHOR
+NEW>>- D. H. Lehmer, *On the roots of the Riemann zeta-function*, Acta Math. 95 (1956), 291–298. Read at text: the opening paragraph and pp. 296–298 with Figures 1 and 2, where the Gram interval I₆₇₀₇ holds two roots between which the function on the line has its lowest maximum among the 10,000 roots computed.<<NEW
+KEY RD-S2 | REPLACE-PART | Lehmer 1956 | navigator 2026-12-03
+ANCHOR>>Lehmer 1956; cited; Lehmer 1956 not read at its source for this edition<<ANCHOR
+NEW>>Lehmer 1956, pp. 296–298 and Figure 2, read at text<<NEW
+
+KEY RD-S3 | REPLACE-LINE | Davenport and Heilbronn (SRC-9), with Stark as the carrier (SRC-3) | navigator 2026-12-03
+ANCHOR>>- H. Davenport and H. Heilbronn<<ANCHOR
+NEW>>- H. Davenport and H. Heilbronn, *On the zeros of certain Dirichlet series*, J. London Math. Soc. 11 (1936), 181–185 and 307–312. Read at text: the opening page of the earlier note (p. 181), from the author's image. The rest of the two notes was not read; their theorem for class number greater than 1 is cited through Stark.
+- H. M. Stark, *On the zeros of Epstein's zeta function*, Mathematika 14 (1967), 47–55. Read whole; its §1 states the theorem of Davenport and Heilbronn for class number greater than 1.<<NEW
+
+KEY RD-S4 | REPLACE-LINE | de la Vallée Poussin, read 2026-12-03 | navigator 2026-12-03
+ANCHOR>>- C.-J. de la Vallée Poussin<<ANCHOR
+NEW>>- C.-J. de la Vallée Poussin, *Recherches analytiques sur la théorie des nombres premiers*, Ann. Soc. Sci. Bruxelles 20 (1896), 183–256. Read at text in the offprint of 1897, from page images: its Première Partie, §§1 to 11, where its object is stated, that ζ(s) has no root of the form 1 + βi. The chapter that holds the proof was not read.<<NEW
+
+KEY RD-S5 | REPLACE-LINE | Gonek (SRC-20) | navigator 2026-12-03
+ANCHOR>>- S. M. Gonek<<ANCHOR
+NEW>>- S. M. Gonek, *Mean values of the Riemann zeta-function and its derivatives*, Invent. Math. 75 (1984), 123–141. Read at text: the Theorem and Corollary 1, with its equation (6).<<NEW
+
+KEY RD-S6 | REPLACE-LINE | Platt and Trudgian (SRC-29) | navigator 2026-12-03
+ANCHOR>>- D. J. Platt and T. S. Trudgian<<ANCHOR
+NEW>>- D. J. Platt and T. S. Trudgian, *The Riemann hypothesis is true up to 3·10¹²*, Bull. London Math. Soc. 53 (2021), 792–797. Read at text in the arXiv version, arXiv:2004.09765v1, whole: its Theorem 1 states that the lowest 12 363 153 437 138 nontrivial zeros have real part 1/2. The printing was not read.<<NEW
+
+KEY RD-S7 | REPLACE-LINE | Selberg 1942 through the obituary and Feng (SRC-42, SRC-19) | navigator 2026-12-03
+ANCHOR>>- A. Selberg<<ANCHOR
+NEW>>- A. Selberg, *On the zeros of Riemann's zeta-function*, Skr. Norske Vid.-Akad. Oslo I (1942), no. 10, 1–59. Not read; cited through the two entries that follow.
+- *Atle Selberg* (obituary), Bull. London Math. Soc. 42 (2010), 949–955. Read at text: its account of the theorem that a positive proportion of the zeros are on the line, with the paper of 1942 as its reference.
+- S. Feng, *Zeros of the Riemann zeta function on the critical line*, arXiv:1003.0059v2 (2011), a preprint. Read at text: §1, its history of the proportion of zeros on the line.<<NEW
+
+KEY RD-S8 | REPLACE-LINE | Tate (SRC-32) | navigator 2026-12-03
+ANCHOR>>- J. T. Tate<<ANCHOR
+NEW>>- J. T. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, thesis, Princeton, 1950; in *Algebraic Number Theory* (ed. Cassels and Fröhlich), Academic Press, 1967, 305–364. Read whole.<<NEW
+
+KEY RD-S9 | REPLACE-LINE | Titchmarsh (SRC-44), with the places read 2026-12-03 | navigator 2026-12-03
+ANCHOR>>- E. C. Titchmarsh<<ANCHOR
+NEW>>- E. C. Titchmarsh, *The Theory of the Riemann Zeta-function*, 2nd ed., revised by D. R. Heath-Brown, Oxford University Press, 1986. Read at text: §§3.1 to 3.3, where Hadamard and de la Vallée Poussin are credited, independently and in 1896, with the theorem that ζ has no zero on the line σ = 1, and de la Vallée Poussin's argument is given in the form now deduced from 3 + 4 cos φ + cos 2φ ≥ 0; and the chapter's region σ > 1 − A/log t, and Theorem 9.4, the formula for N(T).<<NEW
+
+KEY RD-S10 | REPLACE-LINE | Weil 1952 in translation; question 1 | navigator 2026-12-03
+ANCHOR>>- A. Weil<<ANCHOR
+NEW>>- A. Weil, *Sur les « formules explicites » de la théorie des nombres premiers*, Meddelanden Fran Lunds Univ. Mat. (dédié à M. Riesz) (1952), 252–265. Read in the English translation of Balsam (2012), as the author transcribed it; the printing of 1952 was not read.<<NEW
+
+KEY RD-S11 | REPLACE-PART | statement row, the count of zeros | navigator 2026-12-03
+ANCHOR>>classical, cited (Titchmarsh, Theorem 9.4); Titchmarsh 1986 not read at its source for this edition |<<ANCHOR
+NEW>>classical (Titchmarsh, Theorem 9.4, read at text) |<<NEW
+
+KEY RD-S12 | REPLACE-PART | statement row, Selberg | navigator 2026-12-03
+ANCHOR>>| Selberg 1942; cited; Selberg 1942 not read at its source for this edition |<<ANCHOR
+NEW>>| Selberg 1942, as the London Mathematical Society's obituary and Feng state it, both read at text; the paper itself not read |<<NEW
+
+KEY RD-S13 | REPLACE-PART | statement row, Gonek | navigator 2026-12-03
+ANCHOR>>| Gonek 1984, p. 124, equation (6); cited; Gonek 1984 not read at its source for this edition |<<ANCHOR
+NEW>>| Gonek 1984, Corollary 1, equation (6), read at text |<<NEW
+
+KEY RD-S14 | REPLACE-PART | statement row, the control's zeros to the right of 1 | navigator 2026-12-03
+ANCHOR>>| Davenport and Heilbronn 1936; cited; Davenport and Heilbronn 1936 not read at its source for this edition |<<ANCHOR
+NEW>>| Davenport and Heilbronn 1936, as §1 of Stark 1967 states the theorem, read at text; the second note itself not read |<<NEW
+
+KEY RD-S15 | REPLACE-PART | statement row, Tate | navigator 2026-12-03
+ANCHOR>>Tate 1950 not read at its source for this edition |<<ANCHOR
+NEW>>Tate 1950, read whole |<<NEW
+
+KEY RD-S16 | REPLACE-PART | statement row, Platt and Trudgian as read 2026-12-03 | navigator 2026-12-03
+ANCHOR>>| Every zero to height 3 × 10¹² is on the line and simple |<<ANCHOR
+NEW>>| Every zero to height 3 × 10¹² is on the line |<<NEW
+
+KEY V-THE-UNCONDIT.1 | REPLACE-PART | version | navigator 2026-12-03
+ANCHOR>>v1.1, 2026-12-03<<ANCHOR
+NEW>>v1.2, 2026-12-03<<NEW
+

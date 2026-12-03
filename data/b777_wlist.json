@@ -1,0 +1,90 @@
+{
+ "act": "b777",
+ "at": "2026-12-03T23:22:45Z",
+ "source": "kinds",
+ "patterns": [
+  "relay/data/b777_*",
+  "relay/tools/b777_*",
+  "relay/tools/acts/b777.py",
+  "relay/tools/standing/*",
+  "relay/data/act_current.json",
+  "relay/data/act_roots.txt",
+  "relay/data/b675_corrigenda.txt",
+  "relay/data/b778_rules.txt",
+  "relay/tools/mirror_prevbuild.json",
+  "relay/data/b776_*_push_out.txt",
+  "PLACE-papers/FINDINGS.md",
+  "PLACE-papers/OPEN_TRAILS.md",
+  "PLACE-papers/ERRATA.md",
+  "PLACE-papers/REGISTRY.md",
+  "PLACE-papers/BIBLIOGRAPHY.md",
+  "relay/data/b777_author_answers.txt",
+  "relay/data/b777_author_answers.json",
+  "relay/data/b777_answer_check.txt",
+  "relay/data/b777_author_words.txt",
+  "relay/data/b777_author_words_preseal.txt",
+  "relay/data/b777_address_scan_postlock.txt",
+  "relay/data/b777_address_scan_commits.txt",
+  "relay/data/b777_events_postseal.txt",
+  "relay/data/b776_relay_push-b776-closing_push_out.txt",
+  "relay/tools/act_root.py",
+  "relay/tools/standing/fold/*",
+  "relay/data/b776_act_root.json",
+  "relay/tools/refcompare.py",
+  "Leveled-Foundations-Safe/*"
+ ],
+ "sources": {
+  "data/b777_ferry.txt": "7862c6282e09e3555278b746275f141ed4247e46b5ab637a869cbbd49e8494de",
+  "data/b777_amendments.json": "ABSENT",
+  "tools/b777_worklist.py#PP_EDITED": "3b276f8f6fedfbf6d7e511bfc1f57aee3d5eeb0f2942f64861eab17f01ca6088",
+  "data/b777_face.txt": "ABSENT",
+  "tools/b777_face_blocks.txt": "ABSENT",
+  "tools/b777_worklist.py#W_WORDS": "16e1cb2c43f4bae4a20361bdc27802ae1f90d2a8195511685ba6bba2ed67a54a"
+ },
+ "word_rows": [
+  {
+   "pattern": "relay/data/b777_address_scan_commits.txt",
+   "clause": "(R387)(3), (2): data/b777_address_scan_commits.txt, begun by b776`s closing route and appended by this act`s commits; the next act`s begun by this act`s closing route (the one-call tool`s scan after the closing commit, b764 [K19])"
+  },
+  {
+   "pattern": "relay/data/b776_relay_push-b776-closing_push_out.txt",
+   "clause": "(R387)(3): b776`s closing push capture, one of the two files b776 left for this step, taken in as the standing clauses have them"
+  },
+  {
+   "pattern": "relay/tools/acts/b777.py",
+   "clause": "(R387)(2): tools/acts/b777.py, the act`s module, b776`s renamed for this act, G-ACTROOT-BANKED`s list naming this act`s own banks"
+  },
+  {
+   "pattern": "relay/data/act_current.json",
+   "clause": "(R387)(3): data/act_current.json, from which the standing tools read the act"
+  },
+  {
+   "pattern": "relay/data/b675_corrigenda.txt",
+   "clause": "(R387)(1): the corrigenda bank, one row for b776 appended (shared, additive)"
+  },
+  {
+   "pattern": "relay/tools/act_root.py",
+   "clause": "(R387)(8)(a): the key of the root tool`s map for the papers` repository the repository`s name and not its path on the host, with a planted line showing the old form refused, committed before the tool`s next run"
+  },
+  {
+   "pattern": "relay/tools/standing/*",
+   "clause": "(R387)(8)(a): the tool that writes the carry banks edited so that no folder of the host stands in what it writes, with a planted line showing the old form refused, committed before its next run, VERSION with it"
+  },
+  {
+   "pattern": "relay/tools/standing/fold/*",
+   "clause": "(R387)(8)(a): the carry template, where the carry bank`s writer stands, as above"
+  },
+  {
+   "pattern": "relay/data/b776_act_root.json",
+   "clause": "(R387)(8)(b): written with the papers` repository`s name in place of its path where b776`s root 572fbb82 reads unchanged, and committed; else left untracked and named in the closing"
+  },
+  {
+   "pattern": "relay/tools/refcompare.py",
+   "clause": "(R387)(7): the reference tool kept under a name without the act`s number if it ran clean, for the acts after"
+  },
+  {
+   "pattern": "Leveled-Foundations-Safe/*",
+   "clause": "(R387)(6): the gated repository, private: each of the three papers that passes the gate on the author`s word entered, and the two generated files of (S)(4) rebuilt whole, committed, pushed by the gated push and read back at the remote; nothing else; no author identifier, nothing of the method documents"
+  }
+ ]
+}
