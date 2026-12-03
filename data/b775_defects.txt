@@ -239,3 +239,21 @@ b775 -- THE ACT'S DEFECTS, LETTERED AS FOUND, EACH TAGGED CLAIM OR CLOSE ((R332)
      reader's list (events (147)). No history is rewritten and no push is forced ((11)). FOR THE MEASURE: REPEAT b774 (d); N2 and the
      gate's one-file opening row do not both hold at an opening row that carries the act's tools, the class owed to the next act that edits
      the standing tools.
+
+    (c') THE SEAT'S [CLOSE ; REPEAT b775 (k)]: A SEARCH TOOK THE WORKLIST AGAIN AND PRINTED ITS FLAGGED LINE. Between the standing-a2
+     re-probe's end and the pre-lock print (01:5xZ), the Grep tool was sent on tools/b775_worklist.py with a pattern for four of its
+     constants, one of them PP, so it printed the worklist's flagged :52 (the papers' place) raw to the terminal. Nothing was written with
+     it, and no bank or message carries it. Defect (k) asked that no search name a file with flagged lines; this search named that file by
+     its own path and not by a glob. The other three constants were read again through scratch agrep775.py, which masks a hit and names
+     its block. FOR THE MEASURE: the worklist and the act file are searched through scratch agrep775.py alone, by any pattern, never by the
+     Grep tool.
+
+    (d') THE SEAT'S [CLOSE ; NEW]: A RECORD ROUTE SENT THROUGH THE RUNNER UNDER ITS LIMIT AND WITHOUT ITS OWN FLAG READ. `fold.py record
+     closeorder 1 --act b775` was sent through scratch runcap775.py (02:00Z) with a timeout of 300000 ms, where tools/standing/limits.py
+     gives a record route 600000 (its :18). The hook did not refuse it (data/b775_hook_refusals.txt holds four rows): the limit reader reads
+     the route from the program each interpreter runs (tools/standing/limits.py :80-:85, "the match opens in the program, not in its
+     arguments"), and the runner is that program, with the route among its arguments. The route printed in seconds, within either limit.
+     The flags were read once (01:59:53Z), before the pre-lock print, and not again before the closeorder route or before `fold.py record
+     figures --act b775` (02:01:23Z). The figures route was sent at its 600000 ms limit after limits.py was read. FOR THE MEASURE: a route
+     wrapped by a scratch runner takes the timeout limits.py prints for the route inside it, read before the call, since the hook cannot
+     see through the runner; the flags are read before each route, two routes in a row included.
