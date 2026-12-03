@@ -66,9 +66,9 @@ CARRIED = (
     ('the Lean act`s second cut', 'rows 8 and 10 to 14 as (R384)(9) lists them; the pointer in SIDE-kernel, (L)(o) and (p); the proposed row on the barrier at zeta and the Epstein zeta function; a print at their tags of the cited names b775`s reach bank found not printed there (data/b775_reach.txt, 121 names, 5 with no print record), among them B321.h2_sign and classK; the tag for SIDE-fano-darkness`s commit 0f6ce5b; W-ORD-FINITE-RANGE-PREMISE; the docstring line [D] ((R386)(8), ferry :25)'),
     ('the act that computes and banks', 'the three quantities and the search (R384)(9) names; the certified enclosure for the short stretch of heights; the priced re-run of W-ORD-B518-FLOAT; [F6], a figure to compute and no figure to enter ((R386)(8), ferry :25)'),
     ('the ruling of the reads', 'the reads as (R384)(9) lists them, and the references b775`s literature bank printed NOT READ that no key of part 2 settles ((R386)(8), ferry :25)'),
-    ('the next act that edits tools', 'the masking tool`s role; the concordance by result generated at each close; the word reader taking every record the host writes a word into (b775 defect (h)); widening G-DELETE-FREE; b775`s defects (h) and (k`); the three rows of the terminal table (T)(3) names ((R386)(8), ferry :25); the intake`s and handoff`s needles of data/b776_misses.txt (1); the reach reader of data/b776_defects.txt (g) and line (c)`s matcher of data/b776_misses.txt (17)'),
+    ('the next act that edits tools', 'the masking tool`s role; the concordance by result generated at each close; the word reader taking every record the host writes a word into (b775 defect (h)); widening G-DELETE-FREE; b775`s defects (h) and (k`); the three rows of the terminal table (T)(3) names ((R386)(8), ferry :25); the intake`s and handoff`s needles of data/b776_misses.txt (1); the reach reader of data/b776_defects.txt (g) and line (c)`s matcher of data/b776_misses.txt (17); the fold`s carry route to write a carried tool`s diff through the host mask (data/b776_defects.txt (i))'),
     ('the deposit act', 'the pre-push suite, check 29`s run by the suite (data/b776_misses.txt (5), (8)) and G-ACTROOT-BANKED with it; the four runs the author`s word of 2026-12-01 moved there (the pass in the previous act`s mode, the post-push suite, the mirror and the Project set); A Place to Stand v6.1 :64 looked at again before any deposit (the author`s word on question 5, its 6., data/b776_author_words_preseal.txt :52)'),
-    ('the author`s hand', 'the identifier lines at their markers, as b775`s closing lists them ((R386)(8), ferry :25); A Place to Stand v6.1 :64 stands as the author`s own placing for the private repository (data/b776_author_words_preseal.txt :52, :56)'),
+    ('the author`s hand', 'the identifier lines at their markers, as b775`s closing lists them ((R386)(8), ferry :25); A Place to Stand v6.1 :64 stands as the author`s own placing for the private repository (data/b776_author_words_preseal.txt :52, :56); the host folder in the carry banks b774 to b776 wrote, committed and pushed (data/b776_defects.txt (i)), which no act rewrites and no push forces'),
     ('each paper at its next edition', 'W-ORD-STANDING-IN-ONE-PLACE for the seven papers outside One Page (data/b776_ledgers.txt, C13; data/b776_misses.txt (11)); the five fact items of the author`s words on questions 4 and 5 (OPEN_TRAILS :20407-:20415); the Lean map builder`s note on A Place to Stand`s row :1900 (data/b776_events.txt (49))'),
 )
 CONTROL_WAITS = 6   # ### questions 1 to 6, each wait banked in the events bank ((9), (17), (29), (35), (43), (48))
@@ -451,7 +451,9 @@ def closing(mode):
           '  the address scan over the act`s commits and banks (data/b776_address_scan.txt, its foot): %s' % addr,
           '  the per-commit scans (data/b776_address_scan_commits.txt): %d commits scanned, %d with a count above 0' % (
               len(percommit), sum(1 for x in percommit if any(int(v) for v in x))),
+          '  the gated repository`s three commits: not among the address scan`s places; each screened at its stage by the entry tool`s identifier kinds, A Place to Stand v6.1 :64 alone placed by the author`s word (data/b776_safe.txt)',
           '  the ferry and identifier scans over every bank (data/b776_close_scans.txt, its foot): %s' % (sc['verdict'] if sc else 'ABSENT'),
+          '  each read by hand (data/b776_events.txt (57)): the stem hit at data/b776_watkins_read.txt :25 a title in a bibliography (Watkins`s reference [41], Stark 1969), no fault; the host form at data/b776_carry_worklist.txt :210 defect (i), carried',
           '  the same scans over the %d banks written or changed since that bank: ferry hits %d ; identifier kinds %d banks ; host forms %d ; profile name %d%s' % (
               len(arows), len(ahits), sum(1 for r in arows if r['kinds']), sum(r['host'] for r in arows), sum(r['profile'] for r in arows),
               (' -- ' + '; '.join('%s :%d col %d %s' % h for h in ahits)) if ahits else ''), '']
@@ -495,18 +497,18 @@ def closing(mode):
     # ### hours
     L += ['## THE HOURS BY STEP, FROM THE STEP ROWS (data/b776_steps.json), THE WAITS APART']
     L += ['### row | repository | commit | at | phase | hours since the row before | of which a wait']
-    gaps = []
+    spans = []
     prev_at = OPENING
     for n, r in enumerate(steps, 1):
         a_, b_ = prev_at, r['at']
         wv = sum(max(0.0, (min(ts(b_), ts(w['end'])) - max(ts(a_), ts(w['start']))).total_seconds()) for w in W if w['end']) / 3600.0
         h_ = hours(a_, b_) if n > 1 else 0.0
-        gaps.append((r['phase'], h_, wv if n > 1 else 0.0))
+        spans.append((r['phase'], h_, wv if n > 1 else 0.0))
         L.append('  %3d %-6s %s %s %-12s %5.2f %5.2f' % (n, r['repo'], r['commit'][:8], r['at'][11:19], r['phase'], h_, wv if n > 1 else 0.0))
         prev_at = r['at']
     ph = []
     for p_ in ('step zero', 'component 1', 'component 2', 'component 3', 'component 4', 'pre-root', 'root', 'record', 'closing'):
-        g_ = [(h_, w_) for q_, h_, w_ in gaps if q_ == p_]
+        g_ = [(h_, w_) for q_, h_, w_ in spans if q_ == p_]
         if g_:
             ph.append((p_, len(g_), sum(h_ for h_, _w in g_), sum(w_ for _h, w_ in g_)))
     L += ['### by phase: phase | rows | hours | of which waits | hours less the waits']
