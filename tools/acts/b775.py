@@ -3848,7 +3848,40 @@ def _n3_feet(commit, slice_):
 # ### close on (scratch feet774.py, 01:30:39Z, each bank's last line, the counter run first), each its words fixed where the bank stands
 # ### written and its figures left free where it is written again before the lock (the ceiling) or read again at the record (the touch);
 # ### printed and graded by no clause of (R384), as at b773
-N3_GRADED = (('b775_corrigendum.txt', ('ITEMS 204: EVENTS 176, DEFECTS 28', 'CLAIMS OF (R385)(1) A BANK READS OTHERWISE 0')),
+# ### b775, Component 4 (the Edit tool, 2026-12-03, where b774's feet stood under b775's names, the carry's shift, data/b775_defects.txt
+# ### (g'); the score routes' dry refused at 04:05:36Z on data/b775_controls_control.txt, read by the template's _n3 through this list,
+# ### data/b775_events.txt (171)): the feet b775's banks close on, each bank's last verdict line read by scratch feet775b.py (04:1xZ, the
+# ### counter run first, each the bank's last non-empty line), its words fixed where the bank stands written and its figures left free
+# ### where it is written again before the lock (the ceiling) or read again at the record (the touch); the standing banks b774's list
+# ### named that this act writes, and the banks of this act's own tools that carry a foot (the compositions, the rows, the reach, text
+# ### [7]'s cells, the editions, the lines, the gated repository, the literature bank and its marks, (T)(8)'s search); no dispatch tool's
+# ### control bank and no N1 order bank, this act writing neither; the roster's bank left out, its foot not its last line, and (T)(8)'s
+# ### found bank, which carries no foot; printed and graded by no clause of (R385), as at b773 and b774; b774's list kept beside it as
+# ### N3_GRADED_B774 and read by nothing
+N3_GRADED = (('b775_corrigendum.txt', ('ITEMS 124: EVENTS 81, POST-SEAL 17, DEFECTS 26', 'CLAIMS OF (R385)(1) A BANK READS OTHERWISE 0')),
+             ('b775_price.txt', ('THE PRICE TABLE: STEP ZERO 0.76 h', 'THE UPPER SUM 55.69 h', 'THE LAST EDITION BEGUN BY 2026-12-03T06:35:00Z')),
+             ('b775_ceiling.txt', ('THE CEILING READ BEFORE THE LOCK ((R385)(3)', 'THE LAST EDITION BEGUN, ', ' OF 40 h ')),
+             ('b775_intake.txt', ('THE INTAKE OF b775`S RULING: MISMATCHES 2',)),
+             ('b775_citation_check.txt', ('### ### **THE CHECK ', '** (halts ')),
+             ('b775_repair_controls.txt', ('(R385)(1)(g): THE PRE-LOCK DRY`S MOVES AS WANTED', 'BOTH AS WANTED')),
+             ('b775_ledgers.txt', ('THE LEDGER: FINDINGS', 'THE ORDERS 240, OPEN 73, TO 240, OPEN 72')),
+             ('b775_reproduce.txt', ('ROWS 68 ; REPRODUCES 64 ; DIFFERS 0',)),
+             ('b775_rowgen_stepzero.txt', ('CONSTELLATION EXIT 0 ; ROWGEN DIFF EXIT 0',)),
+             ('b775_pathrefusal.txt', ('THE PROBE-PATH REFUSAL : CLEAR',)),
+             ('b775_standing_figures.txt', ('FIGURES AT b775:',)),
+             ('b775_touch.txt', ('ROWS ', ' ; AGREES ', ' ; DIFFERS 0')),
+             ('b775_address_scan.txt', ('PREVIOUS ADDRESS',)),
+             ('b775_compositions.txt', ('THE COMPOSITIONS AT THE PAPERS` HEAD 81445149: EQUAL 17 ; HELD (1 keys or rules) 1 ; TEXTS 18',)),
+             ('b775_rows.txt', ('THE ROWS READ AGAIN: 426 ; AT 426 ; MISS 0',)),
+             ('b775_reach.txt', ('THE PRINTS AT THE TAGS: NAMES 491 ; FOUND 370',)),
+             ('b775_p7cells.txt', ('TEXT [7]`S CELLS: CONFIRMED 5 OF 5, 2 OF THEM VACUOUS ON THE TERMINAL ARM',)),
+             ('b775_editions.txt', ('EDITIONS WRITTEN 18 OF 18',)),
+             ('b775_lines.txt', ('THE LINES WRITTEN FOR 18 TEXT(S)',)),
+             ('b775_safe.txt', ('THE GATED REPOSITORY CREATED, PRIVATE, ITS HEAD READ BACK FROM THE REMOTE, AS WANTED',)),
+             ('b775_litbank.txt', ('THE LITERATURE BANK: EDITIONS 3 OF 3 EQUAL TO THEIR BANK', 'NOT READ 39', 'AS READ.')),
+             ('b775_litbank_marks.txt', ('THE MARKS: EDITIONS 3 OF 3', 'EVERY OTHER BYTE AS WRITTEN HOLDS')),
+             ('b775_t8_search.txt', ('THE (T)(8) SEARCH: PARTS 3', 'EACH WALKED WHOLE', 'SCRIPT 0', 'CODE 23')))
+N3_GRADED_B774 = (('b775_corrigendum.txt', ('ITEMS 204: EVENTS 176, DEFECTS 28', 'CLAIMS OF (R385)(1) A BANK READS OTHERWISE 0')),   # ### b774's, under b775's names by the carry, kept beside and read by nothing
              ('b775_price.txt', ('THE PRICE TABLE: STEP ZERO', 'THE UPPER SUM', 'THE LAST ROW BEGUN BY 2026-12-02T05:49:04Z')),
              ('b775_ceiling.txt', ('THE CEILING READ BEFORE THE LOCK', 'THE LAST ROW BEGUN, ', ' OF 36 h ')),
              ('b775_intake.txt', ('THE INTAKE OF b775`S RULING: MISMATCHES 6',)),
