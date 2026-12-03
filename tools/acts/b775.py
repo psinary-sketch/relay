@@ -493,7 +493,11 @@ def runner_ok(S):
 # ### heads read each beside the fixed list, peeled locally and at the remote, from the worklist's WEIL_TAG and ORDER_TAGS
 #⟪OVERRIDE closing MARK 20295fba560a 2⟫
     """the fixed list, and the three tags b774 cut by (R384)(L)(j) and (6) -- SIDE-explicit-formula v0.47, SIDE-kernel v1.9 and SIDE-lv-conservation v0.15.0 -- read as they stand; b775 cuts no tag and moves none ((R385)(11), N4) (b775, Component 4, the Edit tool, 2026-12-02: b774's three, which its form read as cut at its act, read here as standing beside the fixed list)."""
-    return TAGS_FIXED + [('SIDE-explicit-formula', WL.WEIL_TAG[0])] + [(k_, t_) for k_, t_, _o, _c in WL.ORDER_TAGS]
+    # ### b775, Component 4 (the Edit tool, 2026-12-03, the gate's first run at 04:40:59Z; defect (i`)): b774's line read WL.WEIL_TAG[0] and
+    # ### WL.ORDER_TAGS, which this act's worklist leaves None and () by (R385)(11), so the closing's dry stopped on a TypeError; the three
+    # ### tags (R385)'s SCOPE READ names, b774's cut, written here as they stand, each read local and at the remote by the closing's heads.
+    # ### b774's line, kept: return TAGS_FIXED + [('SIDE-explicit-formula', WL.WEIL_TAG[0])] + [(k_, t_) for k_, t_, _o, _c in WL.ORDER_TAGS]
+    return TAGS_FIXED + [('SIDE-explicit-formula', 'v0.47'), ('SIDE-kernel', 'v1.9'), ('SIDE-lv-conservation', 'v0.15.0')]
 #⟪END⟫
 # ### b754, Component 4's probe: G-LISTINGS-BEFORE-CLAUSES read no listing -- step zero ran `git -C D:/relay branch -v --merged main --list`
 # ### (12:2xZ, before the first delete), and the needle `branch\s+--merged` takes no flag between the two words; widened to flags before --merged
