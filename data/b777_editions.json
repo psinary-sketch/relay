@@ -1,0 +1,1076 @@
+{
+ "act": "b777",
+ "at": "2026-12-04T01:23:53Z",
+ "pp_head": "4af288bda6c8513be5968d883b9061fd35c48802",
+ "part2_sha256": "78d64456ca029311e77edf46e15d9d2488b67a9c0c412375ee124edb6e5bcedd",
+ "controls": [
+  [
+   "part 2 at its delivered bytes (38000 bytes, sha256 78d64456ca029311; wanted 38000, 78d64456ca029311)",
+   true
+  ],
+  [
+   "part 2 parsed: 3 edition lines, 3 heads, 84 keys, 3 kinds, ids unique True, text outside the keys and heads 0 characters",
+   true
+  ],
+  [
+   "the papers in (4)`s order (part 2`s): the edition lines IN ORDER, the heads IN ORDER",
+   true
+  ],
+  [
+   "each paper`s keys as its edition line counts them (42/42, 25/25, 17/17)",
+   true
+  ],
+  [
+   "each source at the papers` HEAD 4af288bd at part 2`s size and sha256, no CR, clean in the tree: 3 of 3",
+   true
+  ],
+  [
+   "each edition`s name absent at HEAD and in the tree: 3 of 3",
+   true
+  ],
+  [
+   "each key found once but those returned under (4)(d): returned under (4)(b) none",
+   true
+  ],
+  [
+   "THE COMPOSITIONS WITH EVERY KEY at part 2`s size and sha256: 3 of 3",
+   true
+  ],
+  [
+   "(4)(d): the finder`s foot reads FOUND 26 ; NOT ENTERED 0 (data/b777_sources_find.txt), so no key returned on that ground: FOUND 26 ; NOT ENTERED 0 ;",
+   true
+  ],
+  [
+   "the version keys: next minor, dated 2026-12-03, as each edition`s name (OK 1, OK 1, OK 1)",
+   true
+  ],
+  [
+   "the author`s identifiers, the account and a host`s address: no count risen from source to edition (5 read, never printed; risen 0)",
+   true
+  ],
+  [
+   "the card`s screens: no edition flags more lines than its source (0/0, 0/0, 0/0)",
+   true
+  ],
+  [
+   "PLANTED: one character added to a NEW of the Residue`s first key moves the composition off part 2`s digest (True)",
+   true
+  ],
+  [
+   "PLANTED: the Residue`s second key with its anchor lengthened is returned with count 0 (True)",
+   true
+  ],
+  [
+   "SYNTHETIC: REMOVE-LINE between two blank lines takes the blank after it",
+   true
+  ],
+  [
+   "SYNTHETIC: REMOVE-LINE in a run of lines takes its line alone",
+   true
+  ],
+  [
+   "SYNTHETIC: INSERT-AFTER a line followed by a blank line goes after a blank line",
+   true
+  ],
+  [
+   "SYNTHETIC: INSERT-AFTER a table row goes straight after it",
+   true
+  ],
+  [
+   "SYNTHETIC: INSERT-AFTER the last row of a table, a blank line after it, goes straight after it",
+   true
+  ],
+  [
+   "SYNTHETIC: INSERT-BEFORE goes straight before",
+   true
+  ],
+  [
+   "SYNTHETIC: PARAGRAPH-AFTER adds a blank line and NEW",
+   true
+  ],
+  [
+   "SYNTHETIC: APPEND-TO-LINE adds a space and NEW",
+   true
+  ],
+  [
+   "SYNTHETIC: REPLACE-LINE with two lines of NEW",
+   true
+  ],
+  [
+   "SYNTHETIC: a line kind falls back to a run inside one line",
+   true
+  ],
+  [
+   "SYNTHETIC: REPLACE-PART across lines",
+   true
+  ],
+  [
+   "SYNTHETIC: an anchor not in the text is returned with count 0 (count 0, wanted 0)",
+   true
+  ],
+  [
+   "SYNTHETIC: an anchor found more than once is returned with its count (count 3, wanted 3)",
+   true
+  ],
+  [
+   "SYNTHETIC: a line kind opening two lines is returned (count 3, wanted 3)",
+   true
+  ]
+ ],
+ "papers": [
+  {
+   "source": "phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE_v1_1.md",
+   "edition": "phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE_v1_2.md",
+   "keys": 42,
+   "named_keys": 42,
+   "src_bytes": 62346,
+   "src_sha": "9cb3425347746d8c1f4bcdaf7ab9f7fdc1ed629972a28b4e5342697d5852cbe0",
+   "src_confirmed": true,
+   "src_clean": true,
+   "edition_absent": true,
+   "want_bytes": 67824,
+   "want_sha": "e16396f4c4e1ac41a31ad7c4e1b73d5165c818fa4fab7d338e98452dc4cce1a1",
+   "full_bytes": 67824,
+   "full_sha": "e16396f4c4e1ac41a31ad7c4e1b73d5165c818fa4fab7d338e98452dc4cce1a1",
+   "full_returned": [],
+   "full_equal": true,
+   "returned_only": null,
+   "comp_bytes": 67824,
+   "comp_sha": "e16396f4c4e1ac41a31ad7c4e1b73d5165c818fa4fab7d338e98452dc4cce1a1",
+   "comp_lines": 402,
+   "src_lines": 400,
+   "rows": [
+    {
+     "id": "RD-P1",
+     "kind": "REPLACE-LINE",
+     "at": 13,
+     "count": 1,
+     "line": 381,
+     "how": "opens a line",
+     "ctx": "before text, after text",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-P2",
+     "kind": "REPLACE-LINE",
+     "at": 16,
+     "count": 1,
+     "line": 383,
+     "how": "opens a line",
+     "ctx": "before text, after text",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-P3",
+     "kind": "REPLACE-LINE",
+     "at": 19,
+     "count": 1,
+     "line": 384,
+     "how": "opens a line",
+     "ctx": "before text, after text",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-P4",
+     "kind": "REPLACE-LINE",
+     "at": 22,
+     "count": 1,
+     "line": 378,
+     "how": "opens a line",
+     "ctx": "before text, after text",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-P5",
+     "kind": "REPLACE-LINE",
+     "at": 25,
+     "count": 1,
+     "line": 397,
+     "how": "opens a line",
+     "ctx": "before text, after text",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-P6",
+     "kind": "REPLACE-LINE",
+     "at": 28,
+     "count": 1,
+     "line": 377,
+     "how": "opens a line",
+     "ctx": "before text, after text",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-P7",
+     "kind": "REPLACE-LINE",
+     "at": 31,
+     "count": 1,
+     "line": 380,
+     "how": "opens a line",
+     "ctx": "before text, after text",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-P8",
+     "kind": "REPLACE-LINE",
+     "at": 34,
+     "count": 1,
+     "line": 392,
+     "how": "opens a line",
+     "ctx": "before text, after text",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-P9",
+     "kind": "REPLACE-PART",
+     "at": 37,
+     "count": 1,
+     "line": 298,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-P10",
+     "kind": "REPLACE-PART",
+     "at": 40,
+     "count": 1,
+     "line": 300,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-P11",
+     "kind": "REPLACE-PART",
+     "at": 44,
+     "count": 1,
+     "line": 57,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-P12",
+     "kind": "REPLACE-PART",
+     "at": 48,
+     "count": 1,
+     "line": 157,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-P13",
+     "kind": "REPLACE-PART",
+     "at": 52,
+     "count": 1,
+     "line": 157,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-P14",
+     "kind": "REMOVE-LINE",
+     "at": 56,
+     "count": 1,
+     "line": 296,
+     "how": "opens a line",
+     "ctx": "before text, after text",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-P15",
+     "kind": "REMOVE-LINE",
+     "at": 59,
+     "count": 1,
+     "line": 296,
+     "how": "opens a line",
+     "ctx": "before text, after text",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-P16",
+     "kind": "REPLACE-LINE",
+     "at": 62,
+     "count": 1,
+     "line": 370,
+     "how": "opens a line",
+     "ctx": "before blank, after text",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-P17",
+     "kind": "REPLACE-LINE",
+     "at": 66,
+     "count": 1,
+     "line": 371,
+     "how": "opens a line",
+     "ctx": "before text, after text",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-P18",
+     "kind": "REPLACE-LINE",
+     "at": 71,
+     "count": 1,
+     "line": 373,
+     "how": "opens a line",
+     "ctx": "before text, after text",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-P19",
+     "kind": "REPLACE-LINE",
+     "at": 75,
+     "count": 1,
+     "line": 374,
+     "how": "opens a line",
+     "ctx": "before text, after text",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-P20",
+     "kind": "REPLACE-LINE",
+     "at": 79,
+     "count": 1,
+     "line": 375,
+     "how": "opens a line",
+     "ctx": "before text, after text",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-P41",
+     "kind": "REPLACE-PART",
+     "at": 83,
+     "count": 1,
+     "line": 179,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-P21",
+     "kind": "REPLACE-LINE",
+     "at": 87,
+     "count": 1,
+     "line": 378,
+     "how": "opens a line",
+     "ctx": "before text, after text",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-P22",
+     "kind": "REPLACE-LINE",
+     "at": 92,
+     "count": 1,
+     "line": 382,
+     "how": "opens a line",
+     "ctx": "before text, after text",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-P23",
+     "kind": "REPLACE-LINE",
+     "at": 96,
+     "count": 1,
+     "line": 385,
+     "how": "opens a line",
+     "ctx": "before text, after text",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-P24",
+     "kind": "REPLACE-LINE",
+     "at": 100,
+     "count": 1,
+     "line": 386,
+     "how": "opens a line",
+     "ctx": "before text, after text",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-P25",
+     "kind": "REPLACE-LINE",
+     "at": 104,
+     "count": 1,
+     "line": 387,
+     "how": "opens a line",
+     "ctx": "before text, after text",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-P26",
+     "kind": "REPLACE-LINE",
+     "at": 108,
+     "count": 1,
+     "line": 388,
+     "how": "opens a line",
+     "ctx": "before text, after text",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-P27",
+     "kind": "REPLACE-LINE",
+     "at": 112,
+     "count": 1,
+     "line": 389,
+     "how": "opens a line",
+     "ctx": "before text, after text",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-P28",
+     "kind": "REPLACE-LINE",
+     "at": 116,
+     "count": 1,
+     "line": 390,
+     "how": "opens a line",
+     "ctx": "before text, after text",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-P29",
+     "kind": "REPLACE-LINE",
+     "at": 121,
+     "count": 1,
+     "line": 392,
+     "how": "opens a line",
+     "ctx": "before text, after text",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-P30",
+     "kind": "REPLACE-LINE",
+     "at": 126,
+     "count": 1,
+     "line": 395,
+     "how": "opens a line",
+     "ctx": "before text, after text",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-P31",
+     "kind": "REPLACE-LINE",
+     "at": 130,
+     "count": 1,
+     "line": 396,
+     "how": "opens a line",
+     "ctx": "before text, after text",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-P32",
+     "kind": "REPLACE-LINE",
+     "at": 134,
+     "count": 1,
+     "line": 397,
+     "how": "opens a line",
+     "ctx": "before text, after text",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-P33",
+     "kind": "REPLACE-LINE",
+     "at": 138,
+     "count": 1,
+     "line": 398,
+     "how": "opens a line",
+     "ctx": "before text, after text",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-P34",
+     "kind": "REPLACE-LINE",
+     "at": 142,
+     "count": 1,
+     "line": 149,
+     "how": "opens a line",
+     "ctx": "before blank, after blank",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-P35",
+     "kind": "REPLACE-LINE",
+     "at": 146,
+     "count": 1,
+     "line": 128,
+     "how": "opens a line",
+     "ctx": "before text, after text",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-P36",
+     "kind": "REPLACE-PART",
+     "at": 150,
+     "count": 1,
+     "line": 227,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-P37",
+     "kind": "REPLACE-PART",
+     "at": 154,
+     "count": 1,
+     "line": 175,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-P38",
+     "kind": "REPLACE-PART",
+     "at": 158,
+     "count": 1,
+     "line": 172,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-P39",
+     "kind": "REPLACE-PART",
+     "at": 162,
+     "count": 1,
+     "line": 290,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-P40",
+     "kind": "REPLACE-PART",
+     "at": 166,
+     "count": 1,
+     "line": 306,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "V-PATHS-TO-THE.1",
+     "kind": "REPLACE-PART",
+     "at": 170,
+     "count": 1,
+     "line": 5,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    }
+   ],
+   "returned": [],
+   "returned_d": [],
+   "returned_b": [],
+   "ids_src": 0,
+   "ids_comp": 0,
+   "ids_risen": 0,
+   "screens_src": 0,
+   "screens_comp": 0,
+   "version_ok": true,
+   "version_keys": 1,
+   "verdict": "EQUAL",
+   "read_back": true,
+   "source_unchanged": true,
+   "written_at": "2026-12-04T01:23:53Z"
+  },
+  {
+   "source": "phase1.5/proofs/THE_RESIDUE_OF_RH_v2_1.md",
+   "edition": "phase1.5/proofs/THE_RESIDUE_OF_RH_v2_2.md",
+   "keys": 25,
+   "named_keys": 25,
+   "src_bytes": 44596,
+   "src_sha": "37287464d08c5c097404ca84bc6b0b3b9eb54d1f705b81d57bd7b1bb198fd5eb",
+   "src_confirmed": true,
+   "src_clean": true,
+   "edition_absent": true,
+   "want_bytes": 47622,
+   "want_sha": "0492377950668fb51251a4528c7150082ff3c5ed3f5eefd7a66a88825d99cd99",
+   "full_bytes": 47622,
+   "full_sha": "0492377950668fb51251a4528c7150082ff3c5ed3f5eefd7a66a88825d99cd99",
+   "full_returned": [],
+   "full_equal": true,
+   "returned_only": null,
+   "comp_bytes": 47622,
+   "comp_sha": "0492377950668fb51251a4528c7150082ff3c5ed3f5eefd7a66a88825d99cd99",
+   "comp_lines": 326,
+   "src_lines": 323,
+   "rows": [
+    {
+     "id": "RD-R1",
+     "kind": "REPLACE-LINE",
+     "at": 175,
+     "count": 1,
+     "line": 317,
+     "how": "opens a line",
+     "ctx": "before text, after text",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-R2",
+     "kind": "REPLACE-PART",
+     "at": 178,
+     "count": 1,
+     "line": 257,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-R3",
+     "kind": "REPLACE-LINE",
+     "at": 181,
+     "count": 1,
+     "line": 308,
+     "how": "opens a line",
+     "ctx": "before text, after text",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-R4",
+     "kind": "REPLACE-PART",
+     "at": 184,
+     "count": 1,
+     "line": 252,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-R5",
+     "kind": "REPLACE-LINE",
+     "at": 187,
+     "count": 1,
+     "line": 312,
+     "how": "opens a line",
+     "ctx": "before text, after text",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-R6",
+     "kind": "REPLACE-PART",
+     "at": 190,
+     "count": 1,
+     "line": 251,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-R7",
+     "kind": "REPLACE-LINE",
+     "at": 194,
+     "count": 1,
+     "line": 307,
+     "how": "opens a line",
+     "ctx": "before blank, after text",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-R8",
+     "kind": "REPLACE-LINE",
+     "at": 198,
+     "count": 1,
+     "line": 309,
+     "how": "opens a line",
+     "ctx": "before text, after text",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-R9",
+     "kind": "REPLACE-LINE",
+     "at": 203,
+     "count": 1,
+     "line": 311,
+     "how": "opens a line",
+     "ctx": "before text, after text",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-R10",
+     "kind": "REPLACE-LINE",
+     "at": 208,
+     "count": 1,
+     "line": 313,
+     "how": "opens a line",
+     "ctx": "before text, after text",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-R11",
+     "kind": "REPLACE-LINE",
+     "at": 213,
+     "count": 1,
+     "line": 316,
+     "how": "opens a line",
+     "ctx": "before text, after text",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-R12",
+     "kind": "REPLACE-LINE",
+     "at": 217,
+     "count": 1,
+     "line": 317,
+     "how": "opens a line",
+     "ctx": "before text, after text",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-R13",
+     "kind": "REPLACE-LINE",
+     "at": 221,
+     "count": 1,
+     "line": 318,
+     "how": "opens a line",
+     "ctx": "before text, after text",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-R14",
+     "kind": "REPLACE-LINE",
+     "at": 225,
+     "count": 1,
+     "line": 319,
+     "how": "opens a line",
+     "ctx": "before text, after text",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-R15",
+     "kind": "REPLACE-LINE",
+     "at": 229,
+     "count": 1,
+     "line": 321,
+     "how": "opens a line",
+     "ctx": "before text, after text",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-R16",
+     "kind": "REPLACE-LINE",
+     "at": 233,
+     "count": 1,
+     "line": 322,
+     "how": "opens a line",
+     "ctx": "before text, after text",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-R17",
+     "kind": "REPLACE-LINE",
+     "at": 237,
+     "count": 1,
+     "line": 323,
+     "how": "opens a line",
+     "ctx": "before text, after text",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-R18",
+     "kind": "REPLACE-LINE",
+     "at": 241,
+     "count": 1,
+     "line": 324,
+     "how": "opens a line",
+     "ctx": "before text, after blank",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-R19",
+     "kind": "REPLACE-PART",
+     "at": 245,
+     "count": 1,
+     "line": 57,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-R20",
+     "kind": "REPLACE-PART",
+     "at": 249,
+     "count": 1,
+     "line": 136,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-R21",
+     "kind": "REPLACE-PART",
+     "at": 253,
+     "count": 1,
+     "line": 241,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-R22",
+     "kind": "REPLACE-PART",
+     "at": 257,
+     "count": 1,
+     "line": 243,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-R23",
+     "kind": "REPLACE-PART",
+     "at": 261,
+     "count": 1,
+     "line": 249,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-R24",
+     "kind": "REPLACE-PART",
+     "at": 265,
+     "count": 1,
+     "line": 250,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "V-THE-RESIDUE-.1",
+     "kind": "REPLACE-PART",
+     "at": 269,
+     "count": 1,
+     "line": 5,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    }
+   ],
+   "returned": [],
+   "returned_d": [],
+   "returned_b": [],
+   "ids_src": 0,
+   "ids_comp": 0,
+   "ids_risen": 0,
+   "screens_src": 0,
+   "screens_comp": 0,
+   "version_ok": true,
+   "version_keys": 1,
+   "verdict": "EQUAL",
+   "read_back": true,
+   "source_unchanged": true,
+   "written_at": "2026-12-04T01:23:53Z"
+  },
+  {
+   "source": "phase1.5/proofs/THE_UNCONDITIONAL_SURROUND_v1_1.md",
+   "edition": "phase1.5/proofs/THE_UNCONDITIONAL_SURROUND_v1_2.md",
+   "keys": 17,
+   "named_keys": 17,
+   "src_bytes": 37017,
+   "src_sha": "debc1af4f095fbfca8ce480492427f696ca4a7725e014cedd5ce8a0efcfe7137",
+   "src_confirmed": true,
+   "src_clean": true,
+   "edition_absent": true,
+   "want_bytes": 38643,
+   "want_sha": "8fcaccbaffe3aeefc8e266e777548d2364affbd1fee37a888b2f863ce4e68cae",
+   "full_bytes": 38643,
+   "full_sha": "8fcaccbaffe3aeefc8e266e777548d2364affbd1fee37a888b2f863ce4e68cae",
+   "full_returned": [],
+   "full_equal": true,
+   "returned_only": null,
+   "comp_bytes": 38643,
+   "comp_sha": "8fcaccbaffe3aeefc8e266e777548d2364affbd1fee37a888b2f863ce4e68cae",
+   "comp_lines": 275,
+   "src_lines": 272,
+   "rows": [
+    {
+     "id": "RD-S1",
+     "kind": "REPLACE-LINE",
+     "at": 274,
+     "count": 1,
+     "line": 265,
+     "how": "opens a line",
+     "ctx": "before text, after text",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-S2",
+     "kind": "REPLACE-PART",
+     "at": 277,
+     "count": 1,
+     "line": 208,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-S3",
+     "kind": "REPLACE-LINE",
+     "at": 281,
+     "count": 1,
+     "line": 262,
+     "how": "opens a line",
+     "ctx": "before blank, after text",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-S4",
+     "kind": "REPLACE-LINE",
+     "at": 286,
+     "count": 1,
+     "line": 264,
+     "how": "opens a line",
+     "ctx": "before text, after text",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-S5",
+     "kind": "REPLACE-LINE",
+     "at": 290,
+     "count": 1,
+     "line": 265,
+     "how": "opens a line",
+     "ctx": "before text, after text",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-S6",
+     "kind": "REPLACE-LINE",
+     "at": 294,
+     "count": 1,
+     "line": 267,
+     "how": "opens a line",
+     "ctx": "before text, after text",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-S7",
+     "kind": "REPLACE-LINE",
+     "at": 298,
+     "count": 1,
+     "line": 268,
+     "how": "opens a line",
+     "ctx": "before text, after text",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-S8",
+     "kind": "REPLACE-LINE",
+     "at": 304,
+     "count": 1,
+     "line": 271,
+     "how": "opens a line",
+     "ctx": "before text, after text",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-S9",
+     "kind": "REPLACE-LINE",
+     "at": 308,
+     "count": 1,
+     "line": 272,
+     "how": "opens a line",
+     "ctx": "before text, after text",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-S10",
+     "kind": "REPLACE-LINE",
+     "at": 312,
+     "count": 1,
+     "line": 273,
+     "how": "opens a line",
+     "ctx": "before text, after blank",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-S11",
+     "kind": "REPLACE-PART",
+     "at": 316,
+     "count": 1,
+     "line": 203,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-S12",
+     "kind": "REPLACE-PART",
+     "at": 320,
+     "count": 1,
+     "line": 205,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-S13",
+     "kind": "REPLACE-PART",
+     "at": 324,
+     "count": 1,
+     "line": 206,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-S14",
+     "kind": "REPLACE-PART",
+     "at": 328,
+     "count": 1,
+     "line": 209,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-S15",
+     "kind": "REPLACE-PART",
+     "at": 332,
+     "count": 1,
+     "line": 197,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RD-S16",
+     "kind": "REPLACE-PART",
+     "at": 336,
+     "count": 1,
+     "line": 204,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "V-THE-UNCONDIT.1",
+     "kind": "REPLACE-PART",
+     "at": 340,
+     "count": 1,
+     "line": 5,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    }
+   ],
+   "returned": [],
+   "returned_d": [],
+   "returned_b": [],
+   "ids_src": 0,
+   "ids_comp": 0,
+   "ids_risen": 0,
+   "screens_src": 0,
+   "screens_comp": 0,
+   "version_ok": true,
+   "version_keys": 1,
+   "verdict": "EQUAL",
+   "read_back": true,
+   "source_unchanged": true,
+   "written_at": "2026-12-04T01:23:53Z"
+  }
+ ]
+}

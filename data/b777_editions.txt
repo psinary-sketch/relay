@@ -1,0 +1,72 @@
+b777 -- (R387)(4)(a) TO (d): PART 2`S KEYS APPLIED, READ 2026-12-04T01:23:52Z by tools/b777_keys.py write; the papers` repository at HEAD 4af288bd
+
+### each paper in (4)`s order: the source at HEAD by its blob, its size and sha256; the composition`s beside part 2`s expected; the
+### keys returned; no line of a paper printed. (N1): each edition`s digest equal to part 2`s, or differing by keys returned under
+### (4)(d) alone, each printed.
+### THE READING: b776`s reading 2 carried (its lineage at tools/b776_keys.py); part 2 of (R387) uses no INSERT-AFTER, so it is not
+### tested here. (4)(d): no key returned on that ground, every row of [SRC] FOUND.
+
+## phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE_v1_1.md -> phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE_v1_2.md
+  the source: 62346 bytes, sha256 9cb3425347746d8c, 400 lines ; confirmed True, clean True ; the edition`s name absent True
+  keys 42 (part 2 names 42) ; applied 42 ; returned under (4)(b) none ; returned under (4)(d) none
+  THE COMPOSITION WITH EVERY KEY: 67824 bytes, sha256 e16396f4c4e1ac41 ; part 2`s 67824 bytes, e16396f4c4e1ac41 ; EQUAL
+  THE EDITION: 67824 bytes, 402 lines, sha256 e16396f4c4e1ac41
+  identifiers 0 in the source, 0 in the edition, risen 0 ; screens 0/0 ; version keys 1 OK
+    RD-P14               REMOVE-LINE     part 2 :56   count 1 ; line 296 ; opens a line ; before text, after text ; APPLIED
+    RD-P15               REMOVE-LINE     part 2 :59   count 1 ; line 296 ; opens a line ; before text, after text ; APPLIED
+  VERDICT: EQUAL
+
+## phase1.5/proofs/THE_RESIDUE_OF_RH_v2_1.md -> phase1.5/proofs/THE_RESIDUE_OF_RH_v2_2.md
+  the source: 44596 bytes, sha256 37287464d08c5c09, 323 lines ; confirmed True, clean True ; the edition`s name absent True
+  keys 25 (part 2 names 25) ; applied 25 ; returned under (4)(b) none ; returned under (4)(d) none
+  THE COMPOSITION WITH EVERY KEY: 47622 bytes, sha256 0492377950668fb5 ; part 2`s 47622 bytes, 0492377950668fb5 ; EQUAL
+  THE EDITION: 47622 bytes, 326 lines, sha256 0492377950668fb5
+  identifiers 0 in the source, 0 in the edition, risen 0 ; screens 0/0 ; version keys 1 OK
+  VERDICT: EQUAL
+
+## phase1.5/proofs/THE_UNCONDITIONAL_SURROUND_v1_1.md -> phase1.5/proofs/THE_UNCONDITIONAL_SURROUND_v1_2.md
+  the source: 37017 bytes, sha256 debc1af4f095fbfc, 272 lines ; confirmed True, clean True ; the edition`s name absent True
+  keys 17 (part 2 names 17) ; applied 17 ; returned under (4)(b) none ; returned under (4)(d) none
+  THE COMPOSITION WITH EVERY KEY: 38643 bytes, sha256 8fcaccbaffe3aeef ; part 2`s 38643 bytes, 8fcaccbaffe3aeef ; EQUAL
+  THE EDITION: 38643 bytes, 275 lines, sha256 8fcaccbaffe3aeef
+  identifiers 0 in the source, 0 in the edition, risen 0 ; screens 0/0 ; version keys 1 OK
+  VERDICT: EQUAL
+
+## THE CONTROLS
+  part 2 at its delivered bytes (38000 bytes, sha256 78d64456ca029311; wanted 38000, 78d64456ca029311)                                                             AS WANTED
+  part 2 parsed: 3 edition lines, 3 heads, 84 keys, 3 kinds, ids unique True, text outside the keys and heads 0 characters                                         AS WANTED
+  the papers in (4)`s order (part 2`s): the edition lines IN ORDER, the heads IN ORDER                                                                             AS WANTED
+  each paper`s keys as its edition line counts them (42/42, 25/25, 17/17)                                                                                          AS WANTED
+  each source at the papers` HEAD 4af288bd at part 2`s size and sha256, no CR, clean in the tree: 3 of 3                                                           AS WANTED
+  each edition`s name absent at HEAD and in the tree: 3 of 3                                                                                                       AS WANTED
+  each key found once but those returned under (4)(d): returned under (4)(b) none                                                                                  AS WANTED
+  THE COMPOSITIONS WITH EVERY KEY at part 2`s size and sha256: 3 of 3                                                                                              AS WANTED
+  (4)(d): the finder`s foot reads FOUND 26 ; NOT ENTERED 0 (data/b777_sources_find.txt), so no key returned on that ground: FOUND 26 ; NOT ENTERED 0 ;             AS WANTED
+  the version keys: next minor, dated 2026-12-03, as each edition`s name (OK 1, OK 1, OK 1)                                                                        AS WANTED
+  the author`s identifiers, the account and a host`s address: no count risen from source to edition (5 read, never printed; risen 0)                               AS WANTED
+  the card`s screens: no edition flags more lines than its source (0/0, 0/0, 0/0)                                                                                  AS WANTED
+  PLANTED: one character added to a NEW of the Residue`s first key moves the composition off part 2`s digest (True)                                                AS WANTED
+  PLANTED: the Residue`s second key with its anchor lengthened is returned with count 0 (True)                                                                     AS WANTED
+  SYNTHETIC: REMOVE-LINE between two blank lines takes the blank after it                                                                                          AS WANTED
+  SYNTHETIC: REMOVE-LINE in a run of lines takes its line alone                                                                                                    AS WANTED
+  SYNTHETIC: INSERT-AFTER a line followed by a blank line goes after a blank line                                                                                  AS WANTED
+  SYNTHETIC: INSERT-AFTER a table row goes straight after it                                                                                                       AS WANTED
+  SYNTHETIC: INSERT-AFTER the last row of a table, a blank line after it, goes straight after it                                                                   AS WANTED
+  SYNTHETIC: INSERT-BEFORE goes straight before                                                                                                                    AS WANTED
+  SYNTHETIC: PARAGRAPH-AFTER adds a blank line and NEW                                                                                                             AS WANTED
+  SYNTHETIC: APPEND-TO-LINE adds a space and NEW                                                                                                                   AS WANTED
+  SYNTHETIC: REPLACE-LINE with two lines of NEW                                                                                                                    AS WANTED
+  SYNTHETIC: a line kind falls back to a run inside one line                                                                                                       AS WANTED
+  SYNTHETIC: REPLACE-PART across lines                                                                                                                             AS WANTED
+  SYNTHETIC: an anchor not in the text is returned with count 0 (count 0, wanted 0)                                                                                AS WANTED
+  SYNTHETIC: an anchor found more than once is returned with its count (count 3, wanted 3)                                                                         AS WANTED
+  SYNTHETIC: a line kind opening two lines is returned (count 3, wanted 3)                                                                                         AS WANTED
+
+### ### **KEYS 84 IN 3 PAPERS ; APPLIED 84 ; RETURNED UNDER (4)(b) 0 ; RETURNED UNDER (4)(d) 0 ; EDITIONS EQUAL TO PART 2 3, COMPOSED UNDER (4)(d) 0 ; CONTROLS 28 OF 28 AS WANTED ; WRITTEN.**
+
+## THE WRITE: edition | bytes | sha256 | read back | the source unchanged | at
+  phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE_v1_2.md | 67824 | e16396f4c4e1ac41 | EQUAL | True | 2026-12-04T01:23:53Z
+  phase1.5/proofs/THE_RESIDUE_OF_RH_v2_2.md | 47622 | 0492377950668fb5 | EQUAL | True | 2026-12-04T01:23:53Z
+  phase1.5/proofs/THE_UNCONDITIONAL_SURROUND_v1_2.md | 38643 | 8fcaccbaffe3aeef | EQUAL | True | 2026-12-04T01:23:53Z
+
+### ### **EDITIONS WRITTEN 3 OF 3, EACH A NEW FILE BESIDE ITS SOURCE ; READ BACK EQUAL 3 ; SOURCES UNCHANGED 3.**
