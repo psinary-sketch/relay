@@ -236,14 +236,20 @@ BIB = 'BIBLIOGRAPHY.md'
 PART3_SHA = 'f4b60423cd1bab91'
 # ### the key of each new work by the file's cite-key rule (BIBLIOGRAPHY.md :7): the arXiv ID where the row gives one, else author and year
 # ### where the row gives the year, else author and work
-KEYS = {'SRC-R1': '2607.02828', 'SRC-R2': '0709.2801', 'SRC-R3': 'math/0204111', 'SRC-R4': '2602.15941', 'SRC-R5': 'Weil1972',
-        'SRC-R6': '1507.03431', 'SRC-R7': '0906.3146', 'SRC-R8': 'Deninger1998', 'SRC-R9': '2606.09096', 'SRC-R10': '2610.32704',
+KEYS = {'SRC-R1': '2607.02828', 'SRC-R5': 'Weil1972',
+        'SRC-R6': '1507.03431', 'SRC-R8': 'Deninger1998', 'SRC-R9': '2606.09096', 'SRC-R10': '2610.32704',
         'SRC-R11': 'math/9812166', 'SRC-R12': 'math/0601653', 'SRC-R13': 'Lehmer1956', 'SRC-R14': 'ValleePoussin1896',
         'SRC-R16': '1208.5846', 'SRC-R17': 'BostConnes1995', 'SRC-R18': 'Waldspurger1981', 'SRC-R19': 'JacquetShalika1981',
         'SRC-R20': 'Lagarias2006', 'SRC-R21': 'Selberg-HarmonicAnalysis', 'SRC-R23': '2006.07088'}
-# ### the works BIBLIOGRAPHY.md holds at 034df3d4: row -> (its key, the lines of its entry); each read again by the route
-HELD = {'SRC-R15': ('Li1997', (256,)), 'SRC-R22': ('1204.6297', (255, 286)), 'SRC-R24': ('2006.13771', (59,)),
-        'SRC-R25': ('2004.09765', (312,)), 'SRC-R26': ('Titchmarsh1986', (327,))}
+# ### the works BIBLIOGRAPHY.md holds at 034df3d4: row -> (its key, the lines holding it, what holds it there); each read again by the
+# ### route: a table row's key cell, or the list at :40 under the head at :38 (the works cited in the corpus whose title is not
+# ### established at content, each held by its arXiv ID, the file's identity for a work by its cite-key rule, :7). The four of :40 were
+# ### found by this route's own control at its first dry run, the seat's search having read table rows alone (scratch bibheld777b.py)
+L40 = 'the list under the head at :38, works cited in the corpus with the title not established at content'
+HELD = {'SRC-R2': ('0709.2801', (40,), L40), 'SRC-R3': ('math/0204111', (40,), L40), 'SRC-R4': ('2602.15941', (40,), L40),
+        'SRC-R7': ('0906.3146', (40,), L40), 'SRC-R15': ('Li1997', (256,), 'its entry'),
+        'SRC-R22': ('1204.6297', (255, 286), 'its entries'), 'SRC-R24': ('2006.13771', (59,), 'its entry'),
+        'SRC-R25': ('2004.09765', (312,), 'its entry'), 'SRC-R26': ('Titchmarsh1986', (327,), 'its entry')}
 DATE = re.compile(r'\b(\d{1,2}) Dec\b')
 HEAD9 = '## §9 — THE SOURCES READ AT THE NAVIGATOR’S SEAT FOR THE RULING OF THE READS, ENTERED BY THEIR BYTES *(added %s, b777)*'
 PARA9 = ('*Entered under `(R387)`(5) (relay `data/b777_sources.txt`), in the form of §8: each work part 3 of the delivery of `(R387)` names in its '
@@ -336,8 +342,9 @@ def bank(mode):
         fl = 'the author’s file as b777 found it: %s bytes, sha256 `%s`' % (format(r['size'] or 0, ','), r['sha256'])
         cite = 'part 3 of `(R387)`, [SRC] %s; relay `data/b777_sources.txt`, %s' % (r['row'], r['row'])
         if r['held']:
-            r['bib_text'] = '- **%s, b777, `(R387)`(5)** — `%s` (%s): read at the navigator’s seat, %s: %s (%s); %s.' % (
-                day, r['key'], ', '.join(':%d' % x for x in r['held_lines']), ', '.join(r['dates']), _cell(r['read']).rstrip('.'), cite, fl)
+            r['bib_text'] = '- **%s, b777, `(R387)`(5)** — `%s` (%s, %s), %s: read at the navigator’s seat, %s: %s (%s); %s.' % (
+                day, r['key'], HELD[r['row']][2], ', '.join(':%d' % x for x in r['held_lines']), _cell(r['work']), ', '.join(r['dates']),
+                _cell(r['read']).rstrip('.'), cite, fl)
             dated.append(r['bib_text'])
         else:
             r['bib_text'] = '| `%s` | %s | `READ-AT-CONTENT (NAVIGATOR-SIDE)` — %s (%s); %s |' % (
@@ -358,7 +365,12 @@ def bank(mode):
     scr = sum(len(v) for v in C.screen_lines(text.split(NL), sc).values())
 
     def cell1(i):
-        c = BL[i - 1].split('|') if 0 < i <= len(BL) else []
+        """a table row's key cell; a line of the list at :40 whole."""
+        if not 0 < i <= len(BL):
+            return ''
+        if not BL[i - 1].startswith('|'):
+            return BL[i - 1] if i == 40 else ''
+        c = BL[i - 1].split('|')
         return c[1] if len(c) > 2 else ''
     new_held = [r['key'] for r in rows if not r['held'] and ('`%s`' % r['key']) in base]
     held_bad = ['%s :%d' % (r['key'], x) for r in rows if r['held'] for x in r['held_lines'] if ('`%s`' % r['key']) not in cell1(x)]
@@ -408,7 +420,10 @@ def bank(mode):
             ('held at %s, a dated line' % ', '.join(':%d' % x for x in r['held_lines'])) if r['held'] else 'new, section 9', r['bib_line']))
     P += ['', '## THE WORKS BIBLIOGRAPHY.md HOLDS ALREADY ((5): SRC-R22, SRC-R24, SRC-R25, SRC-R26 "among them"), BY THE SEAT`S SEARCH AT 034df3d4 '
           '(arXiv number, else author and year; data/b777_misses.txt (6), whose arm by DOI is VACUOUS, no row of part 3 giving a DOI): %d' % len(dated)]
-    P += ['  %-7s `%s` at %s' % (r['row'], r['key'], ', '.join(':%d' % x for x in r['held_lines'])) for r in rows if r['held']]
+    P += ['  %-7s `%s` at %s, %s' % (r['row'], r['key'], ', '.join(':%d' % x for x in r['held_lines']), HELD[r['row']][2])
+          for r in rows if r['held']]
+    P += ['  the seat`s first search (scratch bibheld777.py) read table rows alone and found five; this route`s control at its first dry run',
+          '  (2026-12-04T01:14:55Z) read four keys of section 9 present at HEAD, each at :40 alone (scratch bibheld777b.py, every line): nine']
     P += ['', '## WHAT ENTERS NO ROW HERE',
           '  the files of part 3`s block [SRC-N] (data/b777_texts.txt :32-:39): %d files on %d lines, received (data/b777_sources_find.txt), '
           'entering neither this bank nor BIBLIOGRAPHY.md; the closing names them once ((5))' % (len(nsha), len(srcn)),
