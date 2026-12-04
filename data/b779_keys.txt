@@ -1,0 +1,869 @@
+PART 2 OF THE DELIVERY OF (R389): THE KEYS, ONE FILE, IN THE FORM tools/b777_keys.py READS. Written at the navigator's seat on 2026-12-04 against the editions of record at PLACE-papers dc2053ec.
+
+HOW A KEY IS APPLIED. As part 2 of the delivery of (R386) says it (data/b776_keys.txt, its second paragraph), which this file takes whole: keys in the order of this file, paper by paper, each to the text as the keys before it have left it; REPLACE-PART on a run of characters, which may cross lines; NEW may hold more than one line; a key with no NEW line removes its anchor; found once, applied; found not once, returned with its id and its count. REPLACE-LINE on the line that opens with the anchor, or holds it where no line opens with it. The kinds used here are REPLACE-PART and REPLACE-LINE.
+
+EACH EDITION: the source, its size and sha256; the new file written beside it; the composition's expected size and sha256. 161 keys in 8 papers.
+  phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE_v1_3.md : 70715 bytes, sha256 61ced7ca7851b752202965650c68880e1687918148973e90946ab52774bbe55b -> phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE_v1_4.md : 72596 bytes, sha256 357f5cf1d4f801e3efc04fb7b016569da6d8352d08a4270ce95449f6b5239e7c ; keys 13
+  phase1.5/proofs/THE_RESIDUE_OF_RH_v2_3.md : 48684 bytes, sha256 18f714d2aeffd23b23f509dd79770f840136b7e5e04cb13ab9949d2109fd857e -> phase1.5/proofs/THE_RESIDUE_OF_RH_v2_4.md : 48735 bytes, sha256 34ae75cc851b4c3370e11f02dd7fc6e6ea761839e4bafb27769bec05bf65aa2d ; keys 5
+  day1/Third_Identity_Element_v3_0.md : 25088 bytes, sha256 1e0d54f4cc8af4d1295c65bd1ec079b2480d48ec0e0db525c569727f02fd45ed -> day1/Third_Identity_Element_v4_0.md : 29592 bytes, sha256 db9c2adf1e177405991f45115c7591eb10d585ba6c61ca40624cfecdcd270d65 ; keys 29
+  day1/Seven_Mechanism_Classes_v4_0.md : 30286 bytes, sha256 3eb2c1fe1370e74e450c31d2d47334224cd99e6673a9e9ce46006f0b3cb9ca62 -> day1/Seven_Mechanism_Classes_v5_0.md : 32105 bytes, sha256 3e30a5b7652173785ca2c49f60237bcb4050406a56d55dd12239101e90985678 ; keys 27
+  day1/Spectral_Inertness_v3_0.md : 18534 bytes, sha256 48990181cc3fb57930d3cc2a5fb6b645468458dd1a88b10db8c6fb2e9d89ad70 -> day1/Spectral_Inertness_v3_1.md : 19415 bytes, sha256 c84ad49b8a944874c7b46602d8a5aba1cec97c481a82ccd2cf6e4cecf12375f6 ; keys 16
+  day1/Which_Structure_Confines_v3_0_0.md : 30887 bytes, sha256 0d756362d41f188d58026021f8b0b3cab7f2a83debe08aab347249010be50ee7 -> day1/Which_Structure_Confines_v3_1_0.md : 32158 bytes, sha256 82b17988566c3422b0aea87c03cab0b1adf931765bc8182d1fd75023cd7fc3be ; keys 20
+  day1/Exhaustive_Enumeration_v3_0.md : 21058 bytes, sha256 810ca4c6074fb8d87f7e6164d8ec1497498aa9d788bad81260711a2ae1f1320e -> day1/Exhaustive_Enumeration_v3_1.md : 23650 bytes, sha256 e1b6b3755035ba7480614f266e97c93e40479a3b5a3ce2c689399468fc1f995c ; keys 20
+  day1/Silence_of_Foundations_v3_0.md : 28867 bytes, sha256 dc2e30a3bb83ffe8518560f39caa2b217d900bbe58c850d8539477eeaa1cc49d -> day1/Silence_of_Foundations_v3_1.md : 31374 bytes, sha256 6e700b6a4eef50bcd98da3e9f8b8f414c93c440dfba20252af25cd19cce20c2a ; keys 31
+
+The file day1/Seven_Mechanism_Classes_v5_0.md keeps its paper's earlier file name under the paper's new title, so that the forty files citing the paper by its path of record find its next edition beside it; the author may strike the name.
+
+==== phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE_v1_3.md ====
+KEY P14-01 | REPLACE-PART | version | navigator 2026-12-04
+ANCHOR>>v1.3, 2026-12-04<<ANCHOR
+NEW>>v1.4, 2026-12-04<<NEW
+KEY P14-02 | REPLACE-PART | heading of section 1, by the ruling on headings; b778 gate item | navigator 2026-12-04
+ANCHOR>>## 1. Three lists, kept apart<<ANCHOR
+NEW>>## 1. The mechanism classes, the derivation paths and the compiled statements, kept apart<<NEW
+KEY P14-03 | REPLACE-PART | row T4, the claim read against residue_irreducible at v0.15.0 (data/b778_gate_RES.txt :207-:217); b778 defect (j) | navigator 2026-12-04
+ANCHOR>>| T4 | a pairing on the squares, the inequality on a range and the Hypothesis from a zero-acting pairing, in one statement |<<ANCHOR
+NEW>>| T4 | the spectrum of the squares, the inequality on a range and the Hypothesis from a zero-acting pairing, in one statement |<<NEW
+KEY P14-04 | REPLACE-PART | both years, the presentation by Pollack (2015) and the printing by the scan | navigator 2026-12-04
+ANCHOR>>*Tradition.* Euler, 1737.<<ANCHOR
+NEW>>*Tradition.* Euler, in a paper presented in 1737 and printed in 1744.<<NEW
+KEY P14-05 | REPLACE-LINE | reference line for the year of presentation, read 4 December | navigator 2026-12-04
+ANCHOR>>- L. Euler,<<ANCHOR
+NEW>>- L. Euler, *Variae observationes circa series infinitas*, Commentarii academiae scientiarum Petropolitanae 9 (1744), Eneström number 72. Read at text in the Euler Archive's scan: Theorem 8 and its proof, pages 174 and 175, the product over the primes of pⁿ/(pⁿ − 1) equal to the sum of the reciprocals of the n-th powers.
+- P. Pollack, *Euler and the partial sums of the prime harmonic series*, Elem. Math. 70 (2015), 13–20. Read whole: its §1 says that Euler presented *Variae observationes circa series infinitas* to the St. Petersburg Academy on 25 April 1737, and its reference gives the printing as Commentarii 9 (1744), 160–188; its §2 names Theorem 8 of that paper as the factorization of ζ over the primes.<<NEW
+KEY P14-06 | REPLACE-PART | the sieve route, its tradition read against Apostol and Friedlander and Iwaniec | navigator 2026-12-04
+ANCHOR>>*Tradition.* Dirichlet, Selberg, Bombieri.<<ANCHOR
+NEW>>*Tradition.* Dirichlet, Linnik, Bombieri and A. I. Vinogradov.<<NEW
+KEY P14-07 | REPLACE-PART | prior work, the large sieve credited as Friedlander and Iwaniec credit it | navigator 2026-12-04
+ANCHOR>>The large sieve and the theorem on averages are Bombieri's and Vinogradov's.<<ANCHOR
+NEW>>The large sieve is Linnik's, and the theorem on averages is Bombieri's and A. I. Vinogradov's.<<NEW
+KEY P14-08 | REPLACE-LINE | reference line, read 4 December | navigator 2026-12-04
+ANCHOR>>- M. V. Berry<<ANCHOR
+NEW>>- T. M. Apostol, *Introduction to Analytic Number Theory*, Springer, 1976. Read at text: the opening of Chapter 7, which says that Dirichlet proved in a memoir published in 1837 that a progression nk + h with (h, k) = 1 contains infinitely many primes, and Theorem 7.9, which states it.
+- M. V. Berry and J. P. Keating, *The Riemann zeros and eigenvalue asymptotics*, SIAM Review 41 (1999), 236–266. Read at text: the abstract, which names the classical Hamiltonian XP, and §6, which says that the conjectured operator is not known.<<NEW
+KEY P14-09 | REPLACE-LINE | reference line, a carrier named | navigator 2026-12-04
+ANCHOR>>- C. Deninger, *Some analogies<<ANCHOR
+NEW>>- C. Deninger, *Some analogies between number theory and dynamical systems on foliated spaces*, Doc. Math., Extra Volume ICM 1998, I, 163–186. Read at text: §3, where a cohomology of a space attached to Spec ℤ is postulated, with an endomorphism Θ whose spectrum on H¹ would be the nontrivial zeros of ζ, a flow inducing exp(tΘ), and a positive pairing from a Hodge star operator from which the Riemann Hypothesis would follow.
+- P. G. L. Dirichlet, the memoir of 1837 on primes in arithmetic progressions. Not read; cited through Apostol, Chapter 7.<<NEW
+KEY P14-10 | REPLACE-LINE | reference line, read 4 December | navigator 2026-12-04
+ANCHOR>>- P. Pollack,<<ANCHOR
+NEW>>- P. Pollack, *Euler and the partial sums of the prime harmonic series*, Elem. Math. 70 (2015), 13–20. Read whole: its §1 says that Euler presented *Variae observationes circa series infinitas* to the St. Petersburg Academy on 25 April 1737, and its reference gives the printing as Commentarii 9 (1744), 160–188; its §2 names Theorem 8 of that paper as the factorization of ζ over the primes.
+- J. Friedlander and H. Iwaniec, *Opera de Cribro*, Amer. Math. Soc. Colloquium Publications 57, 2010. Read at text: the Preface, which says that Linnik originated the large sieve and that the large sieve inequalities for multiplicative characters lead to the theorem of Bombieri and Vinogradov. The chapters were not read.<<NEW
+KEY P14-11 | REPLACE-LINE | reference line, a carrier named | navigator 2026-12-04
+ANCHOR>>- H. Jacquet<<ANCHOR
+NEW>>- C. G. J. Jacobi, the work Riemann cites as "Fund.", at its page 184, for the transformation of the sum of e^(−n²πx). Not read; cited through Riemann.
+- H. Jacquet and J. A. Shalika, *On Euler products and the classification of automorphic representations I*, Amer. J. Math. 103 (1981), 499–558. Read at text: the Introduction, pp. 499–501, which says that an earlier paper of the authors proved that L(s, π) does not vanish on Re s = 1, that its §5 proves the Euler product of L(s, π × π′) absolutely convergent for Re s > 1, and that Shahidi has shown L(s, π × π′) to be nonzero on Re s = 1. The earlier paper was not read.<<NEW
+KEY P14-12 | REPLACE-LINE | reference line, a carrier named | navigator 2026-12-04
+ANCHOR>>- X.-J. Li,<<ANCHOR
+NEW>>- X.-J. Li, *The positivity of a sequence of numbers and the Riemann hypothesis*, J. Number Theory 65 (1997), 325–333. Read at text: the abstract and Theorem 1.
+- Yu. V. Linnik, the origin of the large sieve. Not read; cited through Friedlander and Iwaniec, whose Preface credits him.<<NEW
+KEY P14-13 | REPLACE-LINE | reference line, read whole 2 December, b776 SRC-30 | navigator 2026-12-04
+ANCHOR>>- A. Selberg,<<ANCHOR
+NEW>>- B. Riemann, *Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse*, Monatsberichte der Berliner Akademie, November 1859. Read whole in the English translation of D. R. Wilkins (1998): the functional equation is proved there a second time from the sum of e^(−n²πx), with Jacobi cited for its transformation.
+- A. Selberg, *Harmonic analysis and discontinuous groups in weakly symmetric Riemannian spaces with applications to Dirichlet series*, J. Indian Math. Soc. 20 (1956), 47–87. Read at text in a Russian translation: the opening, where the trace formula is presented as a generalization of Poisson's summation formula, and the list of properties of the zeta function Z(s; χ), whose item IV places its zeros on the line with real part 1/2 apart from finitely many real zeros. The English printing was not read.<<NEW
+==== phase1.5/proofs/THE_RESIDUE_OF_RH_v2_3.md ====
+KEY R24-01 | REPLACE-PART | version | navigator 2026-12-04
+ANCHOR>>v2.3, 2026-12-04<<ANCHOR
+NEW>>v2.4, 2026-12-04<<NEW
+KEY R24-02 | REPLACE-PART | summary lead-in; b778 gate item (b)-1 | navigator 2026-12-04
+ANCHOR>>**The pairing, the inequality on a range and the Hypothesis in one statement.**<<ANCHOR
+NEW>>**The spectrum of the squares, the inequality on a range and the Hypothesis in one statement.**<<NEW
+KEY R24-03 | REPLACE-PART | heading of section 8; b778 gate item (b)-1 | navigator 2026-12-04
+ANCHOR>>## 8. The pairing, the inequality on a range and the Hypothesis in one compiled statement<<ANCHOR
+NEW>>## 8. The spectrum of the squares, the inequality on a range and the Hypothesis in one compiled statement<<NEW
+KEY R24-04 | REPLACE-PART | row R1, the claim read against residue_irreducible at v0.15.0; b778 gate item (b)-1 | navigator 2026-12-04
+ANCHOR>>| R1 | A pairing on the squares, the inequality on a range and the Hypothesis from a zero-acting pairing, in one statement |<<ANCHOR
+NEW>>| R1 | The spectrum of the squares, the inequality on a range and the Hypothesis from a zero-acting pairing, in one statement |<<NEW
+KEY R24-05 | REPLACE-PART | the pointer to the heading of section 8 of Paths as v1.3 has it; b778 gate item | navigator 2026-12-04
+ANCHOR>>treats simplicity as a second boundary,<<ANCHOR
+NEW>>treats simplicity as a statement beside the Hypothesis,<<NEW
+==== day1/Third_Identity_Element_v3_0.md ====
+KEY T40-01 | REPLACE-PART | version | navigator 2026-12-04
+ANCHOR>>v3.0, 2026-12-02<<ANCHOR
+NEW>>v4.0, 2026-12-04<<NEW
+KEY T40-02 | REPLACE-PART | the framing, in One Page's wording | navigator 2026-12-04
+ANCHOR>>**Framing.** The mechanism classes are the seven distinct structural pathways through which ξ(s)'s specification constrains its zeros. Each pathway has exactly one rest state at σ = 1/2. This paper sets the rest states beside the identity elements of the seven quadratic fields: the two counts agree, and a pairing of one with the other is a labelling.<<ANCHOR
+NEW>>**Framing.** The specification of ξ(s) is read in the companion papers as seven mechanism classes. Six carry a condition that holds at σ = 1/2 alone, the spectral one by its definition, and the seventh contributes a constant. This paper is about the value 1/2 itself and about the pair of primes {2, 3}: what is proved of each, and what this work constructs on them.<<NEW
+KEY T40-03 | REPLACE-PART | notation, the operator no longer named in the body | navigator 2026-12-04
+ANCHOR>>, T for the quarter-twist operator.<<ANCHOR
+NEW>>.<<NEW
+KEY T40-04 | REPLACE-PART | the summary, each claim at its grade | navigator 2026-12-04
+ANCHOR>>The integers carry three binary operations. Addition has identity 0: the number where adding does nothing. Multiplication has identity 1: the number where multiplying does nothing. Exponentiation — the operation underlying the Euler product ζ(s) = ∏_p (1 − p⁻ˢ)⁻¹ — has identity σ = 1/2: the value where the exponential weight p⁻σ equals its reflection p⁻⁽¹⁻σ⁾, simultaneously for every prime. The local structure at this identity is governed by the primes 2 and 3, which generate PSL₂(ℤ) ≅ ℤ/2 ∗ ℤ/3 and have Frobenius number 1. Størmer's theorem (1897) forces the local dimension to 7. The resulting algebraic object — the *Trivium* — has norm 12 (matching n₁ × n₂ × n₃ = 2 × 3 × 2, verified by computation), a cyclic quarter-twist symmetry with T² = −I, a valence dichotomy sorting all primes p > 3 into exactly two classes, and structural redundancy: corrupting any single formation stage does not change the conclusion (formally, a [[7,1,3]] code with distance 3).<<ANCHOR
+NEW>>The integers carry three operations, and each has a natural involution with one fixed point. For addition, n ↦ −n fixes 0. For multiplication, n ↦ 1/n fixes 1. For the weight p^(−σ) that builds the Euler product ζ(s) = ∏_p (1 − p^(−s))^(−1), the reflection σ ↦ 1 − σ fixes 1/2, and there p^(−σ) = p^(−(1−σ)) for every prime at once. In that sense 1/2 is a third identity element. The primes 2 and 3 are the orders of the generators of the modular group, and the pair is the one pair with Frobenius number 1. Størmer's theorem for the pair gives one chain of consecutive integers, 1, 2, 3, 4, and one pair standing alone, (8, 9). The pair generates seven quadratic fields. On the chain this work constructs a vector in ℂ⁷, the *Trivium vector*, of squared norm 12. Every prime above 3 splits in three of the seven fields or in all seven.<<NEW
+KEY T40-05 | REPLACE-PART | the Definition, the author's mark of 4 December (a) | navigator 2026-12-04
+ANCHOR>>**Definition.**
+The *Trivium* (from Latin *tri* + *via*: three roads) is the locus σ = 1/2 where three arithmetic operations simultaneously achieve identity behavior.<<ANCHOR
+NEW>>**Definition.**
+The *Trivium* (Latin *tri* + *via*, three roads) is the value σ = 1/2 taken as the third of three fixed points: 0 for n ↦ −n, 1 for n ↦ 1/n, 1/2 for σ ↦ 1 − σ. In the coordinate w = σ − 1/2 the three sit at −1/2, 0 and +1/2, the first and last exchanged by the reflection.<<NEW
+KEY T40-06 | REPLACE-PART | the pair, what singles it out | navigator 2026-12-04
+ANCHOR>>The local structure at σ = 1/2 is governed by the two smallest primes.
+
+**Proposition.**
+The pair {2, 3} is distinguished by three independent properties:
+ **Frobenius completeness.** The Frobenius number g(2,3) = 2·3 − 2 − 3 = 1. Every integer ≥ 2 is a non-negative integer combination of 2 and 3. No other coprime pair achieves this.
+ **Modular generation.** PSL₂(ℤ) ≅ ℤ/2 ∗ ℤ/3. The modular group is generated by elements of orders 2 and 3.
+ **Størmer finiteness.** The consecutive {2,3}-smooth pairs are finite and explicitly enumerable (Størmer's theorem).
+
+
+*Proof.*
+(1) is the Sylvester–Frobenius formula. (2) is a standard presentation of PSL₂(ℤ). (3) is Størmer's theorem.<<ANCHOR
+NEW>>**Proposition.** Three properties single out the pair {2, 3}.
+
+1. *Frobenius number 1.* ab − a − b equals 1 at (2, 3) and is at least 2 at every other pair 2 ≤ a < b (I2). Every integer from 2 on is a sum of 2s and 3s.
+2. *The modular group.* PSL₂(ℤ) ≅ ℤ/2 ∗ ℤ/3: it is generated by an element of order 2 and an element of order 3.
+3. *Three consecutive integers.* Among three consecutive positive integers one is a multiple of 3 and one is even. So a pair of primes whose products include three consecutive integers is {2, 3}; every other pair builds two in a row at most. For {2, 3} the runs are 1, 2, 3 and 2, 3, 4.
+
+*Proof.* (1) is compiled. (2) is classical. (3) is the sentence that states it.<<NEW
+KEY T40-07 | REPLACE-PART | Størmer's theorem and the index set, by the author's word of 4 December 00:55 | navigator 2026-12-04
+ANCHOR>>## Størmer's Theorem and Dimension Seven
+
+**Theorem (Størmer 1897).**
+For any finite set of primes P, there are only finitely many pairs of consecutive integers (n, n+1) such that both are P-smooth. For P = {2,3}, the complete list is:
+(1,2),  (2,3),  (3,4),  (8,9).
+
+
+No consecutive {2,3}-smooth pair exists beyond (8,9).
+
+**Corollary.**
+The {2,3}-smooth integers appearing in consecutive pairs are {1,2,3,4,8,9}. The maximal symmetric index set within Størmer range is {−3, −2, −1, 0, +1, +2, +3}, with cardinality 7.
+
+
+**Remark.**
+The index set |n| ≤ 3 is determined by the consecutive-pair structure: the pairs (1,2), (2,3), (3,4) contribute the indices 1 through 4. The pair (8,9) is isolated — the missing indices 5 through 7 break the consecutive chain. The symmetric set {−3, ..., +3} captures the maximal range of unbroken consecutive coverage. Including |n| = 8 or 9 would require skipping indices 5 through 7, destroying the symmetry that the construction requires.
+
+
+**Theorem (Dimension).**
+The natural dimension of the Trivium's local structure is 7, forced by two independent counts:
+ The primes 2 and 3 generate exactly 7 nontrivial quadratic extensions of ℚ: the fields ℚ(√d) for d ∈ {−3, −2, −1, 2, 3, 6, −6}, corresponding to the 2³ − 1 = 7 nontrivial elements of ⟨−1, 2, 3⟩ in ℚ*/ℚ*² ≅ (ℤ/2)³.
+ Størmer's theorem gives the range |n| ≤ 3, yielding 7 indices.
+
+
+*Proof.*
+(1): The group generated by {−1, 2, 3} in ℚ*/ℚ*² is (ℤ/2)³, with 2³ − 1 = 7 nontrivial elements. Each corresponds to a distinct quadratic field. (2): From Størmer's theorem.
+
+
+The two counts employ disjoint mathematics — quadratic reciprocity and Diophantine approximation — and both yield 7.
+
+> **Connection.** The seven fields of the Trivium are the seven points
+> of the Fano plane PG(2,𝔽₂). The incidence structure (each point
+> lies on exactly three lines) produces the Hamming
+> code, whose CSS construction yields the [[7,1,3]] Steane code. The
+> "third identity element" is thus the identity element of a code whose
+> error-correction distance derives from arithmetic structure.
+
+**Remark (Størmer–Formation connection).**
+The Størmer dimension and the formation count are connected through the {2,3}-smooth structure of ℚ: both are controlled by the generating primes {2,3} of the Jacobi theta function's specification. The Identity-Formation Bijection (proved in the companion monograph) establishes that the mechanism count and the identity-element count must agree — each class has exactly one rest state at σ = 1/2, each rest state belongs to exactly one class. That two independent calculations — one from specification architecture (formation), one from Diophantine analysis (Størmer) — yield the same number is structural evidence that the count is natural, not accidental.<<ANCHOR
+NEW>>## Størmer's Theorem for the Pair {2, 3}: One Chain and One Pair Standing Alone
+
+**Theorem (Størmer 1897).** For any finite set of primes P there are finitely many pairs of consecutive integers all of whose prime factors lie in P.
+
+For P = {2, 3} the pairs are (1, 2), (2, 3), (3, 4) and (8, 9). There are no others: if n and n + 1 have no prime factor beyond 3, then n ≤ 8 (I3, I3b). This case is compiled, and it is the form of the theorem this paper uses.
+
+What the theorem gives is closure. The consecutive structure of the pair is finite and complete: one chain, 1, 2, 3, 4, and one pair standing alone, (8, 9). The chain ends at 4 because 5 is the next prime. That no other chain exists anywhere is the theorem. Without it, 1, 2, 3, 4 would be an opening cluster with nothing to say that others do not follow, and no range would be determined.
+
+**The index set.** Index each consecutive pair (n, n + 1) by its lower member. The pairs of the chain have indices 1, 2 and 3, and by the theorem that range is unique and complete. The vector of this paper is indexed by the integers from −3 to 3. The range is the theorem's; making it symmetric about a centre is the construction's.
+
+**The seven fields.** The classes of −1, 2 and 3 in ℚ^×/(ℚ^×)² generate a group of order 8, and its seven elements other than the identity give the quadratic fields ℚ(√d) for d = −1, 2, 3, −2, −3, 6, −6. Seven is forced here: it is 2³ − 1. The seven are the points of the Fano plane, three of them forming a line when the product of two is the third up to a square (*The Pair {2, 3} and the Seven Quadratic Fields of Conductor Dividing 24*, §4).
+
+**Why the two counts agree.** For the primes up to the k-th, the chain's indices run to the next prime less 2, so the index set has twice the next prime less 3 members, and there are 2^(k+1) − 1 fields. The two are equal exactly when the next prime is 2^k + 1. That holds for {2}, where 3 = 2 + 1, and for {2, 3}, where 5 = 4 + 1, and for no larger set: for {2, 3, 5} the counts are 11 and 15. The agreement of these two sevens is a fact about the pair {2, 3}. It is not two independent confirmations of one number.
+
+**The pair's own reflection.** Two consecutive integers n and n + 1 are both built from 2 and 3 exactly when their product is, and that product is s(s − 1) at s = n + 1: the factor that turns the completed zeta function into ξ. The integers s at which s(s − 1) is built from 2 and 3 are −8, −3, −2, −1, 2, 3, 4 and 9. Each mirrored pair sums to 1, so the set is carried to itself by s ↦ 1 − s, the reflection of the functional equation, whose fixed point is 1/2. The two integers between, 0 and 1, are where the factor vanishes, and they are the additive and the multiplicative identity. The centre this reflection gives is 1/2, and no integer sits there; the centre at 0 of the seven-member index set is the construction's.<<NEW
+KEY T40-08 | REPLACE-PART | the two counts of the section on classes and fields | navigator 2026-12-04
+ANCHOR>>*Both counts.* Størmer's theorem (1897) gives the index range |n| ≤ 3, producing seven nontrivial values. Ring classification plus Ostrowski plus Cartan B plus Conservation give the formation (2, 3, 2, 0) = 7. The count of fields is arithmetic of the pair {2, 3}. The count of classes is the number of entries in the programme's catalogue, which is not itself a finding of the account (*The Pair {2, 3} and the Seven Quadratic Fields of Conductor Dividing 24*, §8).<<ANCHOR
+NEW>>*The two counts of this section.* The count of fields is arithmetic of the pair {2, 3}. The count of classes is the number of entries in the programme's catalogue; the account's conclusion holds for any parsing of the specification into classes, so that number is not itself a finding of the account (*The Pair {2, 3} and the Seven Quadratic Fields of Conductor Dividing 24*, §8).<<NEW
+KEY T40-09 | REPLACE-PART | the vector as a construction | navigator 2026-12-04
+ANCHOR>>The preceding sections establish that the identity subspace at σ = 1/2 has dimension 7, forced by Størmer's theorem and the generating pair {2,3}. The remainder of this paper constructs an explicit algebraic object in this seven-dimensional space and studies its properties.<<ANCHOR
+NEW>>The vector of this section is a construction of this work on the index set above.<<NEW
+KEY T40-10 | REPLACE-PART | what suggests the vector's three choices | navigator 2026-12-04
+ANCHOR>>The magnitude √|n| comes from the quadratic exponent in the Jacobi theta function: the n² in θ(τ) = Σ exp(πin²τ) produces √ through the Gaussian self-duality. The phase ε(n) comes from the functional equation's conjugation symmetry. The range |n| ≤ 3 comes from Størmer.<<ANCHOR
+NEW>>In one line: vₙ is the principal square root of n. The square root is suggested by the n² of the theta function, the phase by the conjugation in the functional equation, and the range by the index set; none of the three is forced by a theorem.<<NEW
+KEY T40-11 | REPLACE-PART | the norm in general, by the author's word of 4 December 14:32 | navigator 2026-12-04
+ANCHOR>> **Component sum:** Σ vₙ = (1 + √2 + √3)(1+i), with argument π/4.<<ANCHOR
+NEW>> **Component sum:** Σ vₙ = (1 + √2 + √3)(1+i), with argument π/4.
+
+Indexed from −N to N in the same way, the vector has squared norm N(N + 1), since the squares of its entries are the indices. For N = 3 that is 12 = 3 · 4, the product of the chain's last consecutive pair and the value of s(s − 1) at s = 4.<<NEW
+KEY T40-12 | REPLACE-PART | the quarter turn, its readings pointed to Appendix R by the author's mark | navigator 2026-12-04
+ANCHOR>>### The quarter-twist
+
+**Theorem.**
+The phase symmetry generates a cyclic group of order 4:
+v → iv → −v → −iv → v.
+In particular, T² = −I: a 360° rotation produces the negative. The identity is recovered after 720°.
+
+
+**Remark.**
+The property T² = −I holds for any nonzero complex vector under multiplication by i. What is specific to the Trivium is: (a) the component sum has argument π/4, matching the metaplectic phase e^(iπ/4); (b) the Hermitian matrix M = vv† is invariant under the quarter-twist: (iv)(iv)† = vv†; and (c) the braid group B₃, a central extension of PSL₂(ℤ) by ℤ and also the knot group of the trefoil, mediates the covering tower connecting ℤ/4 to continuous spin structure.<<ANCHOR
+NEW>>### The quarter turn
+
+v₋ₙ = i · vₙ for every n, so multiplication by i carries v through v, iv, −v, −iv in a cycle of order 4. A cycle of order 4 under multiplication by i is shared by every nonzero complex vector. The matrix v v† is unchanged along the cycle.
+
+*Readings.* Three comparisons are suggestive and are not results: the likeness of the cycle to a spinor's return after two turns; the agreement of the argument π/4 of the component sum with the phase e^(iπ/4) of the metaplectic representation, which no statement connects; and the braid group B₃, a central extension of PSL₂(ℤ) by ℤ and the group of the trefoil, as a bridge from the cycle to spin. The monograph's Appendix R sets these out.<<NEW
+KEY T40-13 | REPLACE-PART | the matrix and the code on the seven fields, by the author's word of 4 December 14:06 | navigator 2026-12-04
+ANCHOR>>## Spectral Structure and the Error-Correcting Code
+
+The rank-1 Hermitian matrix M = vv† ∈ Mat₇ₓ₇(ℂ) has eigenvalue spectrum {0⁶, 12}: a one-dimensional bright subspace (the direction of v) and a six-dimensional kernel. Six-sevenths of the structure is dark — invisible to any measurement that depends only on M. The information about σ = 1/2 concentrates in a single direction. The remaining six dimensions hold the structure in place without speaking.
+
+The seven mechanism classes provide structural redundancy. Under the formation-block error model — where an error acts by perturbing the contribution of one formation stage while leaving the others intact — corrupting any single stage does not change the conclusion: the remaining components still identify σ = 1/2. Formally, this is a [[7,1,3]] code: seven components encoding one binary answer with distance 3. The Knill–Laflamme conditions are verified by explicit matrix computation: the weight-1 Gram matrix is positive definite (4 × 4, rank 4), while the weight-2 matrix is rank-deficient (7 × 7, rank 4), giving distance exactly 3. Full computation is available in the programme repository. The identity subspace protects itself.<<ANCHOR
+NEW>>## The Rank-One Matrix of the Vector, and the Code on the Seven Fields
+
+M = v v† has rank one: six eigenvalues are 0 and one is ‖v‖² = 12. This holds for v v† of any vector of squared norm 12 in ℂ⁷.
+
+**The entries.** The entries of v are the principal square roots of the integers from −3 to 3. Every nonzero entry of M is therefore a rational multiple of 1 or of √d for one of d = −1, 2, 3, −2, −3, 6, −6, and each of the seven occurs. So the entries of M span ℚ(i, √2, √3), the field whose quadratic subfields are the seven fields. Five of the seven are present in the vector itself; √6 and √−6 arise as products of two entries, which is the rule by which three of the seven form a line. This is where the vector meets the seven fields: in the entries of M, and not in its index set.
+
+**The code on the seven fields.** For a class u of units modulo 24, write at each of the seven fields a 0 if the field's character is 1 at u and a 1 if it is −1. For a prime p above 3 in the class u, the 0s mark the fields in which p splits and the 1s the fields in which it is inert. This gives eight words of seven bits, one for each class, and the word of a product of two classes is the sum of their words modulo 2. The eight words are the simplex code of length 7. Its dual is the Hamming code, whose check matrix has as its columns the seven nonzero triples of bits, which are the seven fields written by their exponents of −1, 2 and 3. Every nonzero word of the simplex code has four 1s, and that is the proposition of the next section: a prime above 3 splits in three of the fields or in all seven. Three fields form a line exactly when their columns sum to zero, which is what gives the Hamming code its distance 3. The code is a property of the group of order 8 that the pair generates. It does not depend on the vector of this paper, and nothing is claimed here about what it protects.
+
+**A second code-like computation, as a reading.** *Trivium [[7, 1, 3]] Code Verification* splits the seven coordinates of the vector into three blocks and a centre and takes as errors the unitary maps that act inside the blocks. What it computes holds for any vector with a nonzero part in each of three blocks: each error state is the vector plus one difference for each block touched, so all of them lie in a space of dimension four, and the 3 is the number of blocks. The name [[7, 1, 3]] is given by likeness to the Steane code, which is built from the Hamming code and its dual. *The Arithmetic Origin of the Steane Code* develops both.<<NEW
+KEY T40-14 | REPLACE-PART | heading, by the ruling on headings | navigator 2026-12-04
+ANCHOR>>## The Valence Dichotomy<<ANCHOR
+NEW>>## Each Prime Above 3 Splits in Three of the Seven Fields or in All Seven<<NEW
+KEY T40-15 | REPLACE-PART | the splitting pointed to its home | navigator 2026-12-04
+ANCHOR>>The intermediate valences 1, 2, 4, 5, 6 cannot occur because the character-kernel structure of (ℤ/2)³ forces exactly two orbits under the valence count: {identity → 7} and {all other elements → 3}.<<ANCHOR
+NEW>>The intermediate valences 1, 2, 4, 5, 6 cannot occur because the character-kernel structure of (ℤ/2)³ forces exactly two orbits under the valence count: {identity → 7} and {all other elements → 3}.
+
+A prime splits in all seven exactly when it is 1 modulo 24. In the other case the three fields in which it splits form a line. *The Pair {2, 3} and the Seven Quadratic Fields of Conductor Dividing 24*, §5, gives a shorter proof and a check for every prime below 200,000.<<NEW
+KEY T40-16 | REPLACE-PART | the critical line; the definition of ξ (OPEN_TRAILS :20449) | navigator 2026-12-04
+ANCHOR>>## The Critical Line
+
+The Riemann zeta function ζ(s) = Σ n⁻ˢ encodes all of arithmetic. Its completed form ξ(s) = π⁻ˢ/²Γ(s/2)ζ(s) satisfies ξ(s) = ξ(1−s), with symmetry axis σ = 1/2: the Trivium.
+
+The Riemann Hypothesis asserts that all nontrivial zeros of ζ lie at σ = 1/2 — at the identity subspace of arithmetic.
+
+What this paper establishes is that the critical line is not an arbitrary coordinate. It is the locus where three arithmetic operations simultaneously return identity. The perpendicular crossing is compiled for Mathlib's completed zeta function Λ₀: its derivative has zero real part at every point of the critical line (`spectral_cannon`, SIDE-kernel v1.8). For ξ(s) = ½ s(s − 1) Λ₀(s) + ½ the same follows in one line, since Λ₀ is real on the line (`proved_infrastructure`). The monograph's two routes, the enumeration of mechanisms and the simplicity of the zeros, both concern this subspace. The routes to σ = 1/2, each with what it establishes, its premise and its standing, are set out in the companion census *Paths to the Critical Line*.
+
+The companion papers (*The Seven Mechanism Classes* and *Spectral Inertness*, this collection) check each class of the catalogue for a mechanism that could move a zero off this subspace, and find none in any class. The step from the classes to the zeros of ξ is the located statement of the companion monograph, Weil positivity on classK (`h2_sign`). Read together: the line is where arithmetic is at rest, and no class of the catalogue disturbs that rest.
+
+This paper develops the three identity elements and the identity subspace, Part I of the account of the companion monograph *A Place to Stand* (2026), whose criterion is compiled: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis.<<ANCHOR
+NEW>>## The Critical Line
+
+The completed zeta function is Λ(s) = π^(−s/2) Γ(s/2) ζ(s), and ξ(s) = ½ s(s − 1) Λ(s) is entire, with ξ(s) = ξ(1 − s). The reflection carries the line Re s = 1/2 to itself and fixes the one point s = 1/2. The factor s(s − 1) vanishes at 0 and 1, the two points the reflection exchanges.
+
+The Riemann Hypothesis says that the zeros of ξ lie on that line.
+
+What this paper shows of the line is this. It is the fixed set of the reflection in σ, and 1/2 is the fixed point of that involution as 0 and 1 are the fixed points of the involutions of addition and multiplication. On the line ξ is real, and its derivative has zero real part at every point (I7). None of this places a zero.
+
+The companion papers *The Instructions in the Specification of ξ(s), Stage by Stage* and *Spectral Inertness of the Product Formula* check each class of the catalogue for a mechanism that could move a zero off the line, and find none in any class. The step from the classes to the zeros of ξ is the located statement of the monograph, Weil positivity on classK (`h2_sign`), which is compiled as equivalent to the Riemann Hypothesis (I8). The routes to σ = 1/2, each with what it establishes and its premise, are set out in *Paths to the Critical Line*.
+
+This paper develops Part I of *A Place to Stand*: the value 1/2, the pair {2, 3}, and the constructions on them.<<NEW
+KEY T40-17 | REPLACE-PART | row I5b | navigator 2026-12-04
+ANCHOR>>| I5b | The Identity-Formation Bijection: each class has one rest state at σ = 1/2, and each rest state belongs to one class | `Enumera.F12_bij` | SIDE-kernel `v1.9` | Kernel/Enumera.lean :58, from Kernel/Bijection.lean | SHELL: two enumerated types of seven members with the diagonal map between them | the theorem is the monograph's, Chapter 7, for a system with the three conditions of Independence, Determination and Symmetry; its axioms are not in the print of the build at its tag |<<ANCHOR
+NEW>>| I5b | Two enumerated types of seven members with the diagonal map between them | `Enumera.F12_bij` | SIDE-kernel `v1.9` | Kernel/Enumera.lean :58, from Kernel/Bijection.lean | SHELL | not used by this paper; an earlier edition cited it as the Identity-Formation Bijection; its axioms are not in the print of the build at its tag |<<NEW
+KEY T40-18 | REPLACE-PART | row I7, the statement about ξ, read at its tag by the seat before the edition is written | navigator 2026-12-04
+ANCHOR>>| I7 | The derivative of the completed zeta function is purely imaginary at every point of the critical line | `SpectralCannonFull.spectral_cannon` | SIDE-kernel `v1.9` | Kernel/SpectralCannonFull.lean :65 | DERIVES, for Mathlib's `completedRiemannZeta₀` | derived |<<ANCHOR
+NEW>>| I7 | The derivative of ξ has zero real part at every point of the critical line | `riemannXi_deriv_re_eq_zero` | SIDE-explicit-formula `v0.47` | SIDEExplicitFormula/Crossing.lean :194 | DERIVES | derived |<<NEW
+KEY T40-19 | REPLACE-PART | the source for the classical groups | navigator 2026-12-04
+ANCHOR>>| PSL₂(ℤ) ≅ ℤ/2 ∗ ℤ/3; the braid group B₃ is a central extension of PSL₂(ℤ) by ℤ and the knot group of the trefoil | classical: Birman 1974 |<<ANCHOR
+NEW>>| PSL₂(ℤ) ≅ ℤ/2 ∗ ℤ/3; the braid group B₃ is a central extension of PSL₂(ℤ) by ℤ and the knot group of the trefoil | classical: Farb and Margalit 2012; the quotient by the centre as Wilson's notes state it |<<NEW
+KEY T40-20 | REPLACE-PART | the index set's row | navigator 2026-12-04
+ANCHOR>>| The index set \|n\| ≤ 3 as the range of the construction, and the Trivium vector's properties | this paper's construction and computation |<<ANCHOR
+NEW>>| The index set from −3 to 3, and the Trivium vector's properties | this paper's construction; the range by Størmer's theorem for {2, 3} (I3b), the symmetry about a centre by the construction |<<NEW
+KEY T40-21 | REPLACE-PART | the code's rows | navigator 2026-12-04
+ANCHOR>>| The seven components as a [[7,1,3]] code under the formation-block error model | computed in the programme's repository; developed in *The Arithmetic Origin of the Steane Code* |<<ANCHOR
+NEW>>| The eight split patterns of the classes modulo 24 are the simplex code of length 7, dual to the Hamming code | follows from the proposition on splitting and I4; the Hamming code's columns and a line among them are compiled in SIDE-cosmo; the codes themselves are classical |
+| The seven components read as a [[7, 1, 3]] code | a reading; what *Trivium [[7, 1, 3]] Code Verification* computes holds for any vector with a nonzero part in each of three blocks; not compiled |
+| A pair of primes that builds three consecutive integers is {2, 3} | proved in this paper, in one sentence |
+| The integers s with s(s − 1) built from 2 and 3 are −8, −3, −2, −1, 2, 3, 4, 9 | follows from I3 and I3b |<<NEW
+KEY T40-22 | REPLACE-PART | errata, its opening sentence | navigator 2026-12-04
+ANCHOR>>The edition deposited as v2.3 on 24 July 2026 said five things that this edition replaces.<<ANCHOR
+NEW>>The edition deposited as v2.3 on 24 July 2026 said the following, which this edition replaces.<<NEW
+KEY T40-23 | REPLACE-PART | errata, the row for the theorem that leaves | navigator 2026-12-04
+ANCHOR>>| "resting on the one certified premise, the inter-class conservation step (named in five equivalent registers…)", and the closing line's "a proof of Theorem (RH)" | The monograph's criterion is compiled (I8). Where the Hypothesis stands is stated in *Weil Positivity Is Equivalent to the Riemann Hypothesis*. |<<ANCHOR
+NEW>>| "resting on the one certified premise, the inter-class conservation step (named in five equivalent registers…)", and the closing line's "a proof of Theorem (RH)" | The monograph's criterion is compiled (I8). Where the Hypothesis stands is stated in *Weil Positivity Is Equivalent to the Riemann Hypothesis*. |
+| "The natural dimension of the Trivium's local structure is 7, forced by two independent counts", and that their agreement is "structural evidence" | The seven fields are forced (2³ − 1). The index set's range is fixed by Størmer's theorem for {2, 3} and its symmetry is the construction's. The two counts agree because 5 = 2² + 1, a fact about the pair. |<<NEW
+KEY T40-24 | REPLACE-PART | Glossary in place of Symbols | navigator 2026-12-04
+ANCHOR>>## Symbols<<ANCHOR
+NEW>>## Glossary<<NEW
+KEY T40-25 | REPLACE-PART | glossary, a symbol the body does not use | navigator 2026-12-04
+ANCHOR>>| T | Quarter-twist operator |
+| κ | Conservation rank |
+<<ANCHOR
+NEW>><<NEW
+KEY T40-26 | REPLACE-PART | glossary, its column named for what it holds | navigator 2026-12-04
+ANCHOR>>| Symbol | Meaning |<<ANCHOR
+NEW>>| Term | Meaning |<<NEW
+KEY T40-27 | REPLACE-PART | glossary, ξ as the body now defines it | navigator 2026-12-04
+ANCHOR>>| ξ(s) | Completed zeta function |<<ANCHOR
+NEW>>| ξ(s) | ½ s(s − 1) Λ(s), where Λ(s) = π^(−s/2) Γ(s/2) ζ(s) is the completed zeta function |<<NEW
+KEY T40-28 | REPLACE-PART | glossary, the terms a reader needs | navigator 2026-12-04
+ANCHOR>>| [[7,1,3]] | Steane quantum error-correcting code parameters |<<ANCHOR
+NEW>>| [[7,1,3]] | Steane quantum error-correcting code parameters |
+| Trivium vector | the vector in ℂ⁷ with entries the principal square roots of the integers from −3 to 3; a construction of this work |
+| Mechanism class | one of the seven kinds of structure in the specification of ξ, each with its condition on σ |
+| Consecutive pair | two consecutive positive integers with no prime factor beyond 3 |
+| Reading | a construction or comparison of this work that is suggestive and is not a result |<<NEW
+KEY T40-29 | REPLACE-PART | references, each saying how it was read; companions by title alone (OPEN_TRAILS :20343) | navigator 2026-12-04
+ANCHOR>>‹AUTHOR›. The Seven Mechanism Classes of ξ(s). 2026.
+
+‹AUTHOR›. Spectral inertness of the product formula in Tate's construction of ξ(s). 2026.
+
+C. Størmer. Quelques theoremes sur l'equation de Pell x² − Dy² = ±1 et leurs applications. *Christiania Videnskabs-Selskabs Skrifter*, 1897.
+J. S. Birman. *Braids, Links, and Mapping Class Groups.* Annals of Mathematics Studies 82, Princeton, 1974.<<ANCHOR
+NEW>>- *The Instructions in the Specification of ξ(s), Stage by Stage*, a companion paper, formerly *The Seven Mechanism Classes of ξ(s)*.
+- *Spectral Inertness of the Product Formula*, a companion paper.
+- E. Artin and G. Whaples, Axiomatic characterization of fields by the product formula for valuations, Bull. Amer. Math. Soc. 51 (1945). Read whole.
+- A. R. Calderbank and P. W. Shor, *Good quantum error-correcting codes exist*, Phys. Rev. A 54 (1996), 1098. Read at text: the passage that takes the [7, 4, 3] Hamming code as its example and builds a quantum code from a code and its dual. Page numbers from the first page's footer (54, 1098).
+- B. Farb and D. Margalit, *A Primer on Mapping Class Groups*, Princeton Mathematical Series 49, Princeton University Press, 2012. Read at text and from two page images: p. 88, where the central extension of SL(2, ℤ) by ℤ is said to be isomorphic to the braid group on three strands and to the fundamental group of the complement of the trefoil knot; §9.2 and p. 247, where (σ₁σ₂)³ generates the centre of B₃; and the passage of Chapter 12 that recovers "the classical isomorphism" PSL(2, ℤ) ≈ ℤ/2ℤ ∗ ℤ/3ℤ.
+- V. Guruswami, A. Rudra and M. Sudan, *Essential Coding Theory*, the authors' web draft of 26 August 2025. Read at text: §1.5 and §2.2, the check matrix of the [7, 4, 3] Hamming code, whose columns are the seven nonzero triples of bits; Definition 2.6.2, the simplex code as the dual of the Hamming code; and the proof after it that every nonzero word of the simplex code has weight 2^(r−1).
+- D. H. Lehmer, On a problem of Størmer, Illinois J. Math. 8 (1964). Read at text: §§1, 4, 5 and Table A.
+- A. M. Steane, *Multiple particle interference and quantum error correction*, arXiv:quant-ph/9601029v3 (1996), a preprint. Read at text: §2.2, the eight words of the simplex code, and the passage on encoding, where the [7, 3, 4] simplex code and its dual, the [7, 4, 3] Hamming code, give the seven-bit encoding.
+- C. Størmer, Quelques théorèmes sur l'équation de Pell x² − Dy² = ±1 et leurs applications, Christiania Videnskabs-Selskabs Skrifter (1897). Not read; cited through Lehmer. The case {2, 3} is compiled (I3b).
+- J. Wilson, *Five definitions of the (pure) braid group*, lecture notes of a summer school. Read at text: the exercise stating 1 → ℤ → B₃ → PSL₂(ℤ) → 1 and PSL₂(ℤ) ≅ B₃/Z(B₃). Lecture notes; the statement is set there as an exercise.<<NEW
+==== day1/Seven_Mechanism_Classes_v4_0.md ====
+KEY M50-01 | REPLACE-PART | the title, by the author's word of 4 December 15:15 (by paste) | navigator 2026-12-04
+ANCHOR>># The Seven Mechanism Classes of ξ(s)
+<<ANCHOR
+NEW>># The Instructions in the Specification of ξ(s), Stage by Stage: Which Structures Bear on the Zeros and the Condition Each Carries
+
+*Formerly* The Seven Mechanism Classes of ξ(s).
+<<NEW
+KEY M50-02 | REPLACE-PART | version | navigator 2026-12-04
+ANCHOR>>v4.0, 2026-12-02<<ANCHOR
+NEW>>v5.0, 2026-12-04<<NEW
+KEY M50-03 | REPLACE-PART | the framing: a class as the Definition has it; the covering premise named | navigator 2026-12-04
+ANCHOR>>**Framing.** A mechanism class is a derivable chain S → C₁ → ... → P from the specification S to a structural property P. The claim is that if no mechanism class produces a property, the property does not hold. This claim (the Mechanism Theorem) is derived from three principles — Independence, Determination, Symmetry — in the companion monograph. The principle is compiled: from a catalogue whose classes cover every instance of a property, and the fact that no class produces it at a point, the property does not hold there (`SIDE_exclusion`, SIDE-kernel, Kernel/Layer1.lean :30).<<ANCHOR
+NEW>>**Framing.** A mechanism class is one of the seven kinds of structure in the specification of ξ, each with its condition on σ; the Definition below says when two derivation chains from the specification belong to the same class. The exclusion principle is compiled: from a catalogue whose classes cover every instance of a property, and the fact that no class produces it at a point, the property does not hold there (`SIDE_exclusion`, SIDE-kernel, Kernel/Layer1.lean :30). The companion monograph derives its use from three conditions, Independence, Determination and Symmetry. That the catalogue covers, at ξ, is the monograph's located statement, equivalent to the Riemann Hypothesis.<<NEW
+KEY M50-04 | REPLACE-PART | the summary: ξ named as the body defines it | navigator 2026-12-04
+ANCHOR>>The completed Riemann zeta function ξ(s) is built from the specification<<ANCHOR
+NEW>>The function ξ(s) is built from the specification<<NEW
+KEY M50-05 | REPLACE-PART | the summary: the count under its rule, by the author's word of 4 December 14:43 | navigator 2026-12-04
+ANCHOR>>into exactly seven mechanism classes, with formation (n₁, n₂, n₃, n₄) = (2, 3, 2, 0). *(The pair<<ANCHOR
+NEW>>into seven mechanism classes, counted by the rule of the Definition below, with formation (n₁, n₂, n₃, n₄) = (2, 3, 2, 0). *(The pair<<NEW
+KEY M50-06 | REPLACE-PART | the tag the Correspondence gives | navigator 2026-12-04
+ANCHOR>>SIDE-kernel v1.8 = `70aba3c`, Kernel/Co<<ANCHOR
+NEW>>SIDE-kernel `v1.9`, Kernel/Co<<NEW
+KEY M50-07 | REPLACE-PART | the opening: what the classification theorems force, and what the count depends on | navigator 2026-12-04
+ANCHOR>>How many independent structural sources contribute to the zero locations of the Riemann zeta function? The answer is seven — not approximately, not "at least," but exactly. The count is forced by four classification theorems, each closing one stage of the construction. No eighth force exists because each possibility for an eighth contradicts a proved theorem.<<ANCHOR
+NEW>>How many independent structural sources bear on where the zeros of the Riemann zeta function lie? Counted by the rule of the Definition below, in which two derivation chains are the same when they enter the specification at the same stage and through the same structural type, the answer is seven. What the four classification results force is that no source at any stage is left out. A finer or a coarser rule gives another number and the same conclusion (Theorem, Parsing Invariance).<<NEW
+KEY M50-08 | REPLACE-PART | the definition of ξ (OPEN_TRAILS :20449) | navigator 2026-12-04
+ANCHOR>>The completed zeta function ξ(s) = π⁻ˢ/²Γ(s/2)ζ(s) is built from a three-stage specification:<<ANCHOR
+NEW>>The function ξ(s) = ½ s(s − 1) π^(−s/2) Γ(s/2) ζ(s) is built from a three-stage specification:<<NEW
+KEY M50-09 | REPLACE-PART | the main result under its rule | navigator 2026-12-04
+ANCHOR>>is that the specification produces exactly seven mechanism classes, with formation<<ANCHOR
+NEW>>is that, under this relation, the specification has seven mechanism classes, with formation<<NEW
+KEY M50-10 | REPLACE-PART | Step 1, its source | navigator 2026-12-04
+ANCHOR>>*Step 1 (Elliptic regularity, Weyl 1940).*<<ANCHOR
+NEW>>*Step 1 (Elliptic regularity; Weyl's lemma, Forster, Theorem 24.9).*<<NEW
+KEY M50-11 | REPLACE-PART | Step 2, its source | navigator 2026-12-04
+ANCHOR>>*Step 2 (Identity Theorem, Cauchy/Weierstrass).*<<ANCHOR
+NEW>>*Step 2 (Identity Theorem; Forster, Theorem 1.11).*<<NEW
+KEY M50-12 | REPLACE-PART | Step 3, its source in place of a sentence of protest | navigator 2026-12-04
+ANCHOR>> This vanishing has been known since 1876; the result is 150 years old and not in dispute.<<ANCHOR
+NEW>> For the plane this is Forster, Theorem 13.4.<<NEW
+KEY M50-13 | REPLACE-PART | the note on the Fano plane, pointed to where the code is stated | navigator 2026-12-04
+ANCHOR>>> **Structural observation.** The seven mechanism classes are equal in number to
+> the seven points of the Fano plane PG(2,𝔽₂); which class is set against which point is a choice of labelling (*The Pair {2, 3} and the Seven Quadratic Fields of Conductor Dividing 24*, §8). The incidence structure
+> (each point on exactly 3 lines, each line through exactly 3 points)
+> mirrors the Trivium's valence {3,7}. The [[7,1,3]] Steane quantum
+> error-correcting code arises from the same Fano/Hamming duality.
+> The two interfaces are not classes, so they are not points of the plane and lie on no line of it.
+> See *The Fano Plane of Arithmetic* and *Arithmetic Origin of the
+> Steane Code* (forthcoming).<<ANCHOR
+NEW>>> **Structural observation.** The seven mechanism classes are equal in number to
+> the seven points of the Fano plane PG(2,𝔽₂); which class is set against which point is a choice of labelling (*The Pair {2, 3} and the Seven Quadratic Fields of Conductor Dividing 24*, §8).
+> The seven points are the seven quadratic fields that the pair {2, 3} generates, and the code they carry is stated in *The Third Identity Element of Arithmetic*.
+> The two interfaces are not classes, so they are not points of the plane and lie on no line of it.<<NEW
+KEY M50-14 | REPLACE-PART | the theorem under its rule | navigator 2026-12-04
+ANCHOR>>The specification n² → θ → ξ produces exactly seven mechanism classes, with formation (n₁, n₂, n₃, n₄) = (2, 3, 2, 0).<<ANCHOR
+NEW>>Under the relation of the Definition, the specification n² → θ → ξ has seven mechanism classes, with formation (n₁, n₂, n₃, n₄) = (2, 3, 2, 0).<<NEW
+KEY M50-15 | REPLACE-PART | the spectral class, by its definition (OPEN_TRAILS :20495) | navigator 2026-12-04
+ANCHOR>>for C₁ to C₅ the condition holds at σ = 1/2 and at no other σ; C₆<<ANCHOR
+NEW>>for C₁ to C₄ the condition is the equation σ = 1 − σ on a real number, which holds at σ = 1/2 and at no other σ; for C₅ the condition is defined as σ − 1/2 = 0; C₆<<NEW
+KEY M50-16 | REPLACE-PART | the eleven programmes, as a reading | navigator 2026-12-04
+ANCHOR>>Eleven major research programmes in analytic number theory (listed in the companion monograph, §15.6) — including the Selberg trace formula, random matrix theory, the Langlands programme, and Connes' spectral triples (Connes 2026) — have been tested as potential sources of an eighth class; each decomposes into combinations of C₁–C₇. This search is independent empirical evidence for exhaustiveness, complementing the deductive certification by Ostrowski.<<ANCHOR
+NEW>>The companion monograph (§15.6) sets eleven research programmes in analytic number theory beside the catalogue, among them the Selberg trace formula, random matrix theory, the Langlands programme and spectral triples, and reads each as a combination of C₁–C₇. That is a reading of those programmes. It is not a proof that the catalogue covers.<<NEW
+KEY M50-17 | REPLACE-PART | two senses of exhaustive; the premise as the paper's own errata has it | navigator 2026-12-04
+ANCHOR>>In the five classical cases the completeness theorem certifies that the catalogue is exhaustive, and here the four classification theorems do so for the specification of ξ(s). The account has the form of a syllogism: all structural consequences catalogued, each checked individually, none producing the excluded property. The syllogism's one premise is the inter-class conservation step — that the couplings between classes (product formula, distributive law) carry no s-dependent information, so per-class exclusion reflects to all-combinations exclusion (the n₄ = 0 material above). In the form the kernel carries it, that premise is compiled as equivalent to the Riemann Hypothesis (`ch_iff_rh`, SIDE-explicit-formula, H2Bridge.lean :71); in its Weil form it is the located statement (`h2_sign_iff_rh`; *A Place to Stand* §27.3).<<ANCHOR
+NEW>>In the five classical cases a completeness theorem certifies that the list is complete. Here the four results close the specification stage by stage: no source at any stage is left out of the catalogue. That is one sense of exhaustive, and it is what this paper establishes. A second sense is that the catalogue covers every way a zero of ξ could be placed. The account has the form of a syllogism: every structural consequence catalogued, each checked, none producing a zero off the line. Its one premise is the second sense, that the catalogue covers. In the form the kernel carries it, that premise is compiled as equivalent to the Riemann Hypothesis (`ch_iff_rh`, SIDE-explicit-formula, H2Bridge.lean :71); in its Weil form it is the located statement (`h2_sign_iff_rh`). The silence of the two interfaces, the n₄ = 0 material above, is established and is not that premise.<<NEW
+KEY M50-18 | REPLACE-PART | what the kernel compiles, said as the row C5 says it | navigator 2026-12-04
+ANCHOR>>`TheBridgeComplete.lean` proves `StructuralExhaustiveness` unconditionally by composing Ostrowski (from Mathlib), seven mechanism classes (`Fintype.card = 7`, by `decide`), and per-class exclusion — `structural_exhaustiveness_proved` at SIDE-kernel v1.8 = `70aba3c` (Bridge/TheBridgeComplete.lean :249)<<ANCHOR
+NEW>>`TheBridgeComplete.lean` compiles `StructuralExhaustiveness`, the conjunction of Ostrowski's classification (from Mathlib), the count of the seven classes as a defined type (`Fintype.card = 7`, by `decide`) and the per-class conditions: `structural_exhaustiveness_proved` at SIDE-kernel `v1.9` (Bridge/TheBridgeComplete.lean :249)<<NEW
+KEY M50-19 | REPLACE-PART | row C4, graded from the definitions at Bridge/TheBridgeComplete.lean :158 to :166 | navigator 2026-12-04
+ANCHOR>>| DERIVES for C₁ to C₅; for C₆, at the level of its count of constraints; ENCODES-CONCLUSION for C₇, whose contribution is defined constant in σ |<<ANCHOR
+NEW>>| DERIVES for C₁ to C₄, each the equation σ = 1 − σ on a real σ; ENCODES-CONCLUSION for C₅, whose condition is defined as σ − 1/2 = 0; for C₆, at the level of its count of constraints; ENCODES-CONCLUSION for C₇, whose contribution is defined constant in σ |<<NEW
+KEY M50-20 | REPLACE-PART | the two-scales row, its source | navigator 2026-12-04
+ANCHOR>>| classical and cited: elliptic regularity, the Identity Theorem, Cartan's Theorem B |<<ANCHOR
+NEW>>| classical and cited: Weyl's lemma, the Identity Theorem and the vanishing of H¹(ℂ, 𝒪), each in Forster (Theorems 24.9, 1.11 and 13.4) |<<NEW
+KEY M50-21 | REPLACE-PART | errata, its opening sentence | navigator 2026-12-04
+ANCHOR>>said three things that this edition replaces.<<ANCHOR
+NEW>>said the following, which this edition replaces.<<NEW
+KEY M50-22 | REPLACE-PART | errata, the row for the opening's claim | navigator 2026-12-04
+ANCHOR>>| "The formation count (2,3,2,0) = 7 for ξ(s) is the catalogue on which the proof of Theorem (RH) rests", and the closing line's "a proof of Theorem (RH)" | The monograph's criterion is compiled: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis (C12). Where the Hypothesis stands is stated in *Weil Positivity Is Equivalent to the Riemann Hypothesis*. |<<ANCHOR
+NEW>>| "The formation count (2,3,2,0) = 7 for ξ(s) is the catalogue on which the proof of Theorem (RH) rests", and the closing line's "a proof of Theorem (RH)" | The monograph's criterion is compiled: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis (C12). Where the Hypothesis stands is stated in *Weil Positivity Is Equivalent to the Riemann Hypothesis*. |
+| "The answer is seven — not approximately, not 'at least,' but exactly … No eighth force exists" | The classes are seven under the rule of the Definition, which is a choice; the conclusion holds for any parsing (Theorem, Parsing Invariance). What the classification results force is that no source at any stage is left out. That the catalogue covers every way a zero could be placed is the located statement, equivalent to the Hypothesis. |<<NEW
+KEY M50-23 | REPLACE-PART | Glossary in place of Symbols | navigator 2026-12-04
+ANCHOR>>## Symbols<<ANCHOR
+NEW>>## Glossary<<NEW
+KEY M50-24 | REPLACE-PART | glossary, its column | navigator 2026-12-04
+ANCHOR>>| Symbol | Meaning |<<ANCHOR
+NEW>>| Term | Meaning |<<NEW
+KEY M50-25 | REPLACE-PART | glossary, ξ as the body defines it | navigator 2026-12-04
+ANCHOR>>| ξ(s) | Completed zeta function |<<ANCHOR
+NEW>>| ξ(s) | ½ s(s − 1) π^(−s/2) Γ(s/2) ζ(s) |<<NEW
+KEY M50-26 | REPLACE-PART | glossary, the terms a reader needs | navigator 2026-12-04
+ANCHOR>>| PSL₂(ℤ) | Modular group |<<ANCHOR
+NEW>>| PSL₂(ℤ) | Modular group |
+| Mechanism class | one of the seven kinds of structure in the specification of ξ, each with its condition on σ; a kind of instruction of the specification. The word class is used here for a class of derivation chains, and not for an ideal class, a residue class or the test class of the criterion |
+| Exhaustive | in this paper, in two senses kept apart: no source at any stage of the specification is left out (established here); the catalogue covers every way a zero could be placed (the located statement) |<<NEW
+KEY M50-27 | REPLACE-PART | references, each saying how it was read; the companion by title alone (OPEN_TRAILS :20343) | navigator 2026-12-04
+ANCHOR>>H. Cartan. *Seminaire Henri Cartan*, vol. 4 (1951–52). École Normale Superieure.
+A. Connes. The Riemann Hypothesis: Past, Present and a Letter Through Time. arXiv:2602.04022, 2026.
+
+R. Gunning, H. Rossi. *Analytic Functions of Several Complex Variables.* Prentice-Hall, 1965.
+
+‹AUTHOR›. Spectral inertness of the product formula in Tate's construction of ξ(s). 2026.
+
+The Mathlib Community. *Mathlib: The Lean Mathematical Library.* https://github.com/leanprover-community/mathlib4, 2024.
+
+G. Mittag-Leffler. Sur la representation analytique des fonctions monogenes uniformes. *Acta Math.* 4 (1884), 1–79.
+
+A. Ostrowski. Über einige Loesungen der Funktionalgleichung φ(x)·φ(y) = φ(xy). *Acta Math.* 41 (1916), 271–284.
+
+J. Tate. Fourier analysis in number fields and Hecke's zeta-functions. Thesis, Princeton (1950). Reprinted in Cassels–Froehlich, *Algebraic Number Theory*, 1967.
+
+K. Weierstrass. Zur Theorie der eindeutigen analytischen Functionen. *Abh. Koenigl. Akad. Wiss. Berlin* (1876), 11–60.<<ANCHOR
+NEW>>- *Spectral Inertness of the Product Formula*, a companion paper.
+- E. Artin and G. Whaples, Axiomatic characterization of fields by the product formula for valuations, Bull. Amer. Math. Soc. 51 (1945). Read whole.
+- H. Cartan, *Séminaire Henri Cartan*, vol. 4 (1951–52), École Normale Supérieure. Not read; the case of the plane used here is Forster's Theorem 13.4.
+- O. Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981. Read at text: Theorem 1.11 (the Identity Theorem), Theorem 13.4 (H¹(X, 𝒪) = 0 for X a disc or the plane), Theorem 24.9 (Weyl's lemma) and Theorem 26.3 (Mittag-Leffler).
+- The Mathlib Community, *Mathlib: The Lean Mathematical Library.* https://github.com/leanprover-community/mathlib4, 2024.
+- G. Mittag-Leffler, Sur la représentation analytique des fonctions monogènes uniformes, Acta Math. 4 (1884), 1–79. Not read; named for the history, the theorem being Forster's 26.3.
+- A. Ostrowski, Über einige Lösungen der Funktionalgleichung φ(x)·φ(y) = φ(xy), Acta Math. 41 (1916), 271–284. Read whole.
+- J. Tate, Fourier analysis in number fields and Hecke's zeta-functions, thesis, Princeton (1950); in Cassels and Fröhlich, *Algebraic Number Theory*, 1967. Read whole.
+- K. Weierstrass, Zur Theorie der eindeutigen analytischen Functionen, Abh. Königl. Akad. Wiss. Berlin (1876), 11–60. Not read; named for the history.<<NEW
+==== day1/Spectral_Inertness_v3_0.md ====
+KEY I31-01 | REPLACE-PART | version | navigator 2026-12-04
+ANCHOR>>v3.0, 2026-12-02<<ANCHOR
+NEW>>v3.1, 2026-12-04<<NEW
+KEY I31-02 | REPLACE-PART | the opening, said as the Closure corollary states it | navigator 2026-12-04
+ANCHOR>>We prove that no structural force outside ℚ's field structure acts on the zeros of ξ(s) (Closure Theorem). The proof rests on a lemma:<<ANCHOR
+NEW>>We prove that, in Tate's construction of ξ(s), nothing outside ℚ's field structure carries a condition on the parameter s (the Closure corollary). The proof rests on a lemma:<<NEW
+KEY I31-03 | REPLACE-PART | the tag the Correspondence gives | navigator 2026-12-04
+ANCHOR>>(`product_formula_rat`, SIDE-kernel v1.8, Kernel/ProductFormula_Clean.lean :132)<<ANCHOR
+NEW>>(`product_formula_rat`, SIDE-kernel `v1.9`, Kernel/ProductFormula_Clean.lean :132)<<NEW
+KEY I31-04 | REPLACE-PART | the Tate integral over the positive reals, as the body has it | navigator 2026-12-04
+ANCHOR>>in the Tate integral ξ(s) = ∫_{C¹_ℚ} φ(t) · t^s d×t is its dependence<<ANCHOR
+NEW>>in the Tate integral Λ(s) = ∫₀^∞ Φ(t) · t^s d×t is its dependence<<NEW
+KEY I31-05 | REPLACE-PART | the definition of ξ (OPEN_TRAILS :20449) | navigator 2026-12-04
+ANCHOR>>The completed zeta function ξ(s) = π^{−s/2} Γ(s/2) ζ(s) admits a realization through Tate's thesis (Tate 1950) as a Mellin transform on the idele class group of ℚ:<<ANCHOR
+NEW>>The completed zeta function Λ(s) = π^(−s/2) Γ(s/2) ζ(s), from which Riemann's entire function is ξ(s) = ½ s(s − 1) Λ(s), is realized in Tate's thesis (Tate 1950) as a Mellin transform on the idele class group of ℚ. For Re s > 1:<<NEW
+KEY I31-06 | REPLACE-PART | the integral, with its function written out | navigator 2026-12-04
+ANCHOR>>ξ(s) = ∫₀^∞ Φ(t) · t^s d×t,<<ANCHOR
+NEW>>Λ(s) = ∫₀^∞ Φ(t) · t^s d×t,  Φ(t) = 2 Σ_{n ≥ 1} exp(−π n² t²),<<NEW
+KEY I31-07 | REPLACE-PART | the remark on the catalogue, with the two senses of exhaustive kept apart | navigator 2026-12-04
+ANCHOR>>The Closure Corollary seals the catalogue: any proof by exhaustion requires that no external mechanism exists outside the enumerated classes. Spectral inertness of the product formula provides this seal for ξ(s).<<ANCHOR
+NEW>>The Closure corollary bears on the catalogue of the companion paper in one of two senses of exhaustive. It shows that no source outside ℚ's field structure enters the construction, so that the catalogue leaves out no source. It does not show that the catalogue covers every way a zero could be placed. That second statement is the monograph's located statement, equivalent to the Riemann Hypothesis.<<NEW
+KEY I31-08 | REPLACE-PART | related work, said from the sources read | navigator 2026-12-04
+ANCHOR>>Weil (1967) developed the adelic framework in full generality. Connes (1999) reinterpreted the construction in operator-algebraic language; spectral inertness translates to a statement about the trace of a specific operator being s-independent. Connes' 2026 survey (Connes 2026) develops a parallel framework through the semilocal adele class space, where the resolution of the measure-theoretic singularity between additive and multiplicative Haar measures addresses the same structural fact from a geometric perspective.<<ANCHOR
+NEW>>Weil's *Basic Number Theory* (1967) develops the adelic framework. Connes (1999) set the construction on the adele class space and gave a trace formula there; Andrews, Connes and La Gatta (2026) use its semilocal form to write the Weil quadratic form, restricted to a window, as a trace.<<NEW
+KEY I31-09 | REPLACE-PART | the Mathlib sentence leaves the argument, by the author's word of 4 December 15:32 | navigator 2026-12-04
+ANCHOR>> Two theorems from this programme have been merged into the Mathlib standard library (PRs \#36881 and \#36865).<<ANCHOR
+NEW>><<NEW
+KEY I31-10 | REPLACE-PART | the Mathlib contributions, all four, in the back matter | navigator 2026-12-04
+ANCHOR>>| Zeros of Epstein zeta functions of class number above 1, in Re s > 1 and inside the strip | classical: Davenport–Heilbronn 1936 and Voronin 1976, as stated in Lee 2012 |<<ANCHOR
+NEW>>| Zeros of Epstein zeta functions of class number above 1, in Re s > 1 and inside the strip | classical: Davenport–Heilbronn 1936 and Voronin 1976, as stated in Lee 2012 |
+
+### Contributions to Mathlib
+
+Four contributions were submitted to Mathlib from this work. Two were merged (\#36881, \#36865) and two were closed (\#36871, \#36324).<<NEW
+KEY I31-11 | REPLACE-PART | errata, its opening sentence | navigator 2026-12-04
+ANCHOR>>said six things that this edition replaces.<<ANCHOR
+NEW>>said the following, which this edition replaces.<<NEW
+KEY I31-12 | REPLACE-PART | Glossary in place of Symbols | navigator 2026-12-04
+ANCHOR>>## Symbols<<ANCHOR
+NEW>>## Glossary<<NEW
+KEY I31-13 | REPLACE-PART | glossary, its column | navigator 2026-12-04
+ANCHOR>>| Symbol | Meaning |<<ANCHOR
+NEW>>| Term | Meaning |<<NEW
+KEY I31-14 | REPLACE-PART | glossary, ξ and Λ as the body defines them | navigator 2026-12-04
+ANCHOR>>| ξ(s) | Completed zeta function |<<ANCHOR
+NEW>>| Λ(s) | π^(−s/2) Γ(s/2) ζ(s), the completed zeta function |
+| ξ(s) | ½ s(s − 1) Λ(s), Riemann's entire function |<<NEW
+KEY I31-15 | REPLACE-PART | glossary, the paper's own term | navigator 2026-12-04
+ANCHOR>>| Γ(s) | Gamma function |<<ANCHOR
+NEW>>| Γ(s) | Gamma function |
+| Spectrally inert | said of a constraint that fixes the domain of the integral and contributes nothing that depends on s |<<NEW
+KEY I31-16 | REPLACE-PART | references, each saying how it was read; the companion by title alone (OPEN_TRAILS :20343) | navigator 2026-12-04
+ANCHOR>>E. Artin, G. Whaples. Axiomatic characterization of fields by the product formula. *Bull. Amer. Math. Soc.* 51 (1945), 469–492.
+
+‹AUTHOR›. The Silence of Foundations. 2026.
+
+A. Connes. Trace formula in noncommutative geometry and the zeros of the Riemann zeta function. *Selecta Math.* 5 (1999), 29–106.
+
+A. Connes. The Riemann Hypothesis: Past, Present and a Letter Through Time. arXiv:2602.04022, 2026.
+
+H. Davenport, H. Heilbronn. On the zeros of certain Dirichlet series. *J. London Math. Soc.* 11 (1936), 181–185.
+Y. Lee. On the zeros of Epstein zeta functions. arXiv:1204.6297 (2012).
+
+The Mathlib Community. *Mathlib: The Lean Mathematical Library.* https://github.com/leanprover-community/mathlib4, 2024.
+
+A. Ostrowski. Über einige Loesungen der Funktionalgleichung φ(x)·φ(y) = φ(xy). *Acta Math.* 41 (1916), 271–284.
+
+J. Tate. Fourier analysis in number fields and Hecke's zeta-functions. Thesis, Princeton (1950). Reprinted in Cassels–Froehlich, *Algebraic Number Theory*, 1967.
+S. M. Voronin. The zeros of zeta-functions of quadratic forms (Russian). *Trudy Mat. Inst. Steklov.* 142 (1976), 135–147.
+
+A. Weil. *Basic Number Theory.* Springer, 1967.<<ANCHOR
+NEW>>- *The Silence of Foundations*, a companion paper.
+- R. Andrews, A. Connes and A. La Gatta, *The uncertainty operator, the Weil ground state and the zeros of zeta: a numerical study and conditional positivity of the Weil quadratic form*, arXiv:2611.13129v1 (2026), a preprint. Read whole; its §8.1 and §8.2 give the semilocal framework and the trace formula.
+- E. Artin and G. Whaples, Axiomatic characterization of fields by the product formula for valuations, Bull. Amer. Math. Soc. 51 (1945), 469–492. Read whole.
+- A. Connes, Trace formula in noncommutative geometry and the zeros of the Riemann zeta function, Selecta Math. 5 (1999), 29–106. Read at text: the introduction and Theorem 5.
+- H. Davenport and H. Heilbronn, On the zeros of certain Dirichlet series, J. London Math. Soc. 11 (1936), 181–185. Read at text: the opening page. Their theorem for class number above 1 is cited as Lee states it.
+- Y. Lee, *On the zeros of Epstein zeta functions*, arXiv:1204.6297v1 (2012), a preprint. Read whole.
+- The Mathlib Community, *Mathlib: The Lean Mathematical Library.* https://github.com/leanprover-community/mathlib4, 2024.
+- A. Ostrowski, Über einige Lösungen der Funktionalgleichung φ(x)·φ(y) = φ(xy), Acta Math. 41 (1916), 271–284. Read whole.
+- J. Tate, Fourier analysis in number fields and Hecke's zeta-functions, thesis, Princeton (1950); in Cassels and Fröhlich, *Algebraic Number Theory*, 1967. Read whole.
+- S. M. Voronin, The zeros of zeta-functions of quadratic forms (Russian), Trudy Mat. Inst. Steklov. 142 (1976), 135–147. Not read; cited as Lee states it.
+- A. Weil, *Basic Number Theory*, Springer, 1967. Not read; named for the history.<<NEW
+==== day1/Which_Structure_Confines_v3_0_0.md ====
+KEY W31-01 | REPLACE-PART | version | navigator 2026-12-04
+ANCHOR>>v3.0.0, 2026-12-02<<ANCHOR
+NEW>>v3.1.0, 2026-12-04<<NEW
+KEY W31-02 | REPLACE-PART | the tag the Correspondence gives, in the summary | navigator 2026-12-04
+ANCHOR>>is a theorem in Lean (SIDE-explicit-formula v0.46):<<ANCHOR
+NEW>>is a theorem in Lean (SIDE-explicit-formula `v0.47`):<<NEW
+KEY W31-03 | REPLACE-PART | the definition of ξ (OPEN_TRAILS :20449) | navigator 2026-12-04
+ANCHOR>>The completed zeta function ξ(s) = π^{−s/2} Γ(s/2) ζ(s) is built from the specification<<ANCHOR
+NEW>>The function ξ(s) = ½ s(s − 1) π^(−s/2) Γ(s/2) ζ(s) is built from the specification<<NEW
+KEY W31-04 | REPLACE-PART | Voronin's theorem on this function, by its year as Spira cites it (OPEN_TRAILS :20497) | navigator 2026-12-04
+ANCHOR>>inside the strip by a theorem of Voronin, and four of those computed by Spira<<ANCHOR
+NEW>>inside the strip by a theorem of Voronin of 1985, as Spira cites it, and four of those computed by Spira<<NEW
+KEY W31-05 | REPLACE-PART | the tag the Correspondence gives, at the list of compiled lines | navigator 2026-12-04
+ANCHOR>>at SIDE-explicit-formula v0.46 (`ffefddc6`);<<ANCHOR
+NEW>>at SIDE-explicit-formula `v0.47` (`f1bb361`);<<NEW
+KEY W31-06 | REPLACE-PART | how the two symmetries constrain zeros, said as what is proved | navigator 2026-12-04
+ANCHOR>>The functional equation ξ(s) = ξ(1−s) constrains the zero set to be symmetric about σ = 1/2: if ρ is a zero, so is 1−ρ. Combined with Schwarz reflection, zeros on the critical line require only ξ(1/2+it) = 0, a codimension-1 condition on a real-valued function. Off-line zeros require Re(ξ) = 0 and Im(ξ) = 0 simultaneously — codimension 2.
+
+This obstruction is genuine: off-line zeros are non-generic. But codimension-2 events are not impossible. The Epstein functions demonstrate that the obstruction can be overcome when the Euler product is absent. The functional equation illuminates the critical line; it does not confine zeros to it.<<ANCHOR
+NEW>>The functional equation ξ(s) = ξ(1−s) makes the zero set symmetric about σ = 1/2: if ρ is a zero, so is 1−ρ. With Schwarz reflection, ξ is real on the critical line. A simple zero on the line is then a sign change of a real function of one real variable, and it stays on the line under any small change of the function that keeps the two symmetries. Zeros can leave the line only two at a time, through a double zero.
+
+That constrains how zeros can move. It does not bar zeros off the line: the Epstein functions have the same two symmetries, and zeros off it. The functional equation names the line; it does not confine zeros to it.<<NEW
+KEY W31-07 | REPLACE-PART | the edge of the strip, credited as corrigendum (ag) of b777 has it | navigator 2026-12-04
+ANCHOR>>Classical estimates (de la Vallée-Poussin 1896) extend this to a zero-free region σ > 1 − c/log|t|.<<ANCHOR
+NEW>>That ζ has no zero on the line σ = 1 is the theorem of Hadamard and de la Vallée Poussin (1896), and classical estimates extend it to a region σ > 1 − c/log|t| (Titchmarsh, Chapter III).<<NEW
+KEY W31-08 | REPLACE-PART | the balance and the reflection as two statements of one involution | navigator 2026-12-04
+ANCHOR>>This is the Euler product's identification of the critical line — independent of the functional equation's identification through s ↦ 1−s. Two structural components, using disjoint mathematical machinery, both identify σ = 1/2.<<ANCHOR
+NEW>>This is the Euler product's own statement of the value 1/2. It uses the reflection σ ↦ 1 − σ, as the functional equation does, applied to each local weight where the functional equation applies it to the whole function. The two are two statements and not two independent routes.<<NEW
+KEY W31-09 | REPLACE-PART | the companion under its title of this act | navigator 2026-12-04
+ANCHOR>>(*The Seven Mechanism Classes of ξ(s)*, this collection)<<ANCHOR
+NEW>>(*The Instructions in the Specification of ξ(s), Stage by Stage*, this collection)<<NEW
+KEY W31-10 | REPLACE-PART | the tag the Correspondence gives, at the per-class statement | navigator 2026-12-04
+ANCHOR>>(`none_produce`, SIDE-kernel v1.8)<<ANCHOR
+NEW>>(`none_produce`, SIDE-kernel `v1.9`)<<NEW
+KEY W31-11 | REPLACE-PART | row E12, graded from the definitions at Bridge/TheBridgeComplete.lean :158 to :166 (OPEN_TRAILS :20495) | navigator 2026-12-04
+ANCHOR>>| DERIVES for C₁ to C₅; for C₆, at the level of its count of constraints; ENCODES-CONCLUSION for C₇ | derived as stated |<<ANCHOR
+NEW>>| DERIVES for C₁ to C₄, each the equation σ = 1 − σ on a real σ; ENCODES-CONCLUSION for C₅, whose condition is defined as σ − 1/2 = 0; for C₆, at the level of its count of constraints; ENCODES-CONCLUSION for C₇ | derived as stated |<<NEW
+KEY W31-12 | REPLACE-PART | the row on the edge of the strip | navigator 2026-12-04
+ANCHOR>>| A zero-free region near σ = 1 from the Euler product | classical: de la Vallée-Poussin 1896 |<<ANCHOR
+NEW>>| No zero of ζ on σ = 1, and a zero-free region to its left | classical: Hadamard 1896 and de la Vallée Poussin 1896 for the line; Titchmarsh, Chapter III, for the region |<<NEW
+KEY W31-13 | REPLACE-PART | a row for a result not banked leaves the table | navigator 2026-12-04
+ANCHOR>>| A series of independent signs with a real zero to the right of 1, by a sign change with the tail bounded | to be banked by the act that runs the seeded script; left out of this table if it does not reproduce |
+<<ANCHOR
+NEW>><<NEW
+KEY W31-14 | REPLACE-PART | errata, its opening sentence | navigator 2026-12-04
+ANCHOR>>said seven things that this edition replaces.<<ANCHOR
+NEW>>said the following, which this edition replaces.<<NEW
+KEY W31-15 | REPLACE-PART | Glossary in place of Symbols | navigator 2026-12-04
+ANCHOR>>## Symbols<<ANCHOR
+NEW>>## Glossary<<NEW
+KEY W31-16 | REPLACE-PART | glossary, its column | navigator 2026-12-04
+ANCHOR>>| Symbol | Meaning |<<ANCHOR
+NEW>>| Term | Meaning |<<NEW
+KEY W31-17 | REPLACE-PART | glossary, ξ as the body defines it | navigator 2026-12-04
+ANCHOR>>| ξ(s) | Completed zeta function |<<ANCHOR
+NEW>>| ξ(s) | ½ s(s − 1) π^(−s/2) Γ(s/2) ζ(s) |<<NEW
+KEY W31-18 | REPLACE-PART | glossary, one letter used for two things | navigator 2026-12-04
+ANCHOR>>| S | Selberg class |<<ANCHOR
+NEW>>| S | the Selberg class, in the section Extensions; the non-principal prime sum, in the section The mechanism |<<NEW
+KEY W31-19 | REPLACE-PART | the table of sources: Platt and Tollis now read at text | navigator 2026-12-04
+ANCHOR>>Platt 2016 and Tollis 1997, read at their abstracts;<<ANCHOR
+NEW>>Platt 2016, Theorem 10.1, and Tollis 1997, the introduction, both read at text;<<NEW
+KEY W31-20 | REPLACE-PART | references, each saying how it was read; companions by title alone (OPEN_TRAILS :20343) | navigator 2026-12-04
+ANCHOR>>‹AUTHOR›. Spectral inertness of the product formula in Tate's construction of ξ(s). 2026.
+
+‹AUTHOR›. The Seven Mechanism Classes of ξ(s). 2026.
+
+H. Davenport, H. Heilbronn. On the zeros of certain Dirichlet series. *J. London Math. Soc.* 11 (1936), 181–185.
+M. Aymone, S. Frómeta, R. Misturini. How many real zeros does a random Dirichlet series have? arXiv:2302.00616 (2023).
+
+C.-J. de la Vallée-Poussin. Recherches analytiques sur la theorie des nombres premiers. *Ann. Soc. Sci. Bruxelles* 20 (1896), 183–256.
+
+P. Epstein. Zur Theorie allgemeiner Zetafunctionen. *Math. Ann.* 56 (1903), 615–644.
+J.-P. Kahane. *Some Random Series of Functions.* 2nd ed., Cambridge University Press, 1985.
+
+A. R. Booker, H. Then. Rapid computation of L-functions attached to Maass forms. arXiv:1703.08863 (2017).
+
+Y. Lee. On the zeros of Epstein zeta functions. arXiv:1204.6297 (2012).
+
+D. J. Platt, T. S. Trudgian. The Riemann hypothesis is true up to 3·10¹². *Bull. London Math. Soc.* 53 (2021), 792–797.
+
+D. J. Platt. Numerical computations concerning the GRH. *Math. Comp.* 85 (2016), 3009–3027.
+
+E. Tollis. Zeros of Dedekind zeta functions in the critical strip. *Math. Comp.* 66 (1997), 1295–1321.
+
+A. Selberg. Old and new conjectures and results about a class of Dirichlet series. In *Collected Papers*, vol. II, Springer, 1991, pp. 47–63.
+R. Spira. Some zeros of the Titchmarsh counterexample. *Math. Comp.* 63 (1994), 747–748.
+
+J. Tate. Fourier analysis in number fields and Hecke's zeta-functions. Thesis, Princeton (1950). Reprinted in Cassels–Froehlich, *Algebraic Number Theory*, 1967.
+
+E. C. Titchmarsh. *The Theory of the Riemann Zeta-Function.* 2nd ed., revised by D. R. Heath-Brown, Oxford, 1986.
+
+S. M. Voronin. The zeros of zeta-functions of quadratic forms (Russian). *Trudy Mat. Inst. Steklov.* 142 (1976), 135–147.<<ANCHOR
+NEW>>- *Spectral Inertness of the Product Formula*, a companion paper.
+- *The Instructions in the Specification of ξ(s), Stage by Stage: Which Structures Bear on the Zeros and the Condition Each Carries*, a companion paper, formerly *The Seven Mechanism Classes of ξ(s)*.
+- M. Aymone, S. Frómeta and R. Misturini, *How many real zeros does a random Dirichlet series have?*, arXiv:2302.00616v3 (2023), a preprint. Read at text.
+- A. R. Booker and H. Then, *Rapid computation of L-functions attached to Maass forms*, arXiv:1703.08863 (2017), a preprint. Read at text: Theorem 8.2.
+- H. Davenport and H. Heilbronn, On the zeros of certain Dirichlet series, J. London Math. Soc. 11 (1936), 181–185. Read at text: the opening page. Their theorem for class number above 1 is cited as Lee states it.
+- C.-J. de la Vallée Poussin, Recherches analytiques sur la théorie des nombres premiers, Ann. Soc. Sci. Bruxelles 20 (1896). Read at text in the offprint of 1897: the Première Partie, §§1 to 11 and pp. 16 to 23.
+- J. Hadamard, Sur la distribution des zéros de la fonction ζ(s) et ses conséquences arithmétiques, Bull. Soc. Math. France 24 (1896), 199–220. Read at text: §§4 and 5.
+- J.-P. Kahane, *Some Random Series of Functions*, 2nd ed., Cambridge University Press, 1985. Not read; named for random series in general.
+- Y. Lee, *On the zeros of Epstein zeta functions*, arXiv:1204.6297v1 (2012), a preprint. Read whole.
+- D. J. Platt, Numerical computations concerning the GRH, Math. Comp. 85 (2016), 3009–3027. Read at text: the abstract and Theorem 10.1.
+- D. J. Platt and T. S. Trudgian, The Riemann hypothesis is true up to 3·10¹², Bull. London Math. Soc. 53 (2021), 792–797. Read whole in the preprint arXiv:2004.09765v1: Theorem 1.
+- A. Selberg, Old and new conjectures and results about a class of Dirichlet series, in *Collected Papers*, vol. II, Springer, 1991, 47–63. Not read.
+- R. Spira, Some zeros of the Titchmarsh counterexample, Math. Comp. 63 (1994), 747–748. Read whole.
+- E. C. Titchmarsh, *The Theory of the Riemann Zeta-function*, 2nd ed., revised by D. R. Heath-Brown, Oxford University Press, 1986. Read at text: §§3.1 to 3.3 and the region of Chapter III. Its pages on the function of the section Corroboration are cited as Spira cites them.
+- E. Tollis, Zeros of Dedekind zeta functions in the critical strip, Math. Comp. 66 (1997), 1295–1321. Read at text: the abstract, the introduction and the summary of results before Section 6 (50 cubic fields to height 92, 30 quartic fields to height 40).
+- S. M. Voronin, The zeros of zeta-functions of quadratic forms (Russian), Trudy Mat. Inst. Steklov. 142 (1976), 135–147. Not read; cited as Lee states it. His theorem on the function of the section Corroboration is cited through Spira, whose reference for it is of 1985.<<NEW
+==== day1/Exhaustive_Enumeration_v3_0.md ====
+KEY E31-01 | REPLACE-PART | version | navigator 2026-12-04
+ANCHOR>>v3.0, 2026-12-02<<ANCHOR
+NEW>>v3.1, 2026-12-04<<NEW
+KEY E31-02 | REPLACE-PART | the product formula places no condition on s; the reflection and the archimedean place stay in the account | navigator 2026-12-04
+ANCHOR>>says nothing about where the zeros sit. The filters are everything.<<ANCHOR
+NEW>>says nothing about where the zeros sit.<<NEW
+KEY E31-03 | REPLACE-PART | both years of Euler's paper, as Pollack (2015) gives them | navigator 2026-12-04
+ANCHOR>>| 1737 | Euler |<<ANCHOR
+NEW>>| 1737 (printed 1744) | Euler |<<NEW
+KEY E31-04 | REPLACE-PART | the Tate integral over the positive reals, as Spectral Inertness states it; ξ defined (OPEN_TRAILS :20449) | navigator 2026-12-04
+ANCHOR>>ξ(s) = ∫_{C¹_ℚ} Φ(t) · t^s d×t.<<ANCHOR
+NEW>>Λ(s) = ∫₀^∞ Φ(t) · t^s d×t,  Φ(t) = 2 Σ_{n ≥ 1} exp(−π n² t²),  for Re s > 1,
+
+where Λ(s) = π^(−s/2) Γ(s/2) ζ(s) and ξ(s) = ½ s(s − 1) Λ(s).<<NEW
+KEY E31-05 | REPLACE-PART | Möbius inversion beside the product, as the section The Euler Product states it | navigator 2026-12-04
+ANCHOR>>Moebius inversion becomes the algebraic structure of the idele class group.<<ANCHOR
+NEW>>Moebius inversion is the reciprocal of the product, ζ(s)⁻¹ = Σ_n μ(n) n⁻ˢ.<<NEW
+KEY E31-06 | REPLACE-PART | the classification of finite simple groups, as Aschbacher (2004) states it | navigator 2026-12-04
+ANCHOR>>missing cases were discovered and filled over the following two decades, the most serious of them in 2004 (Aschbacher 2004). The CFSG's vulnerability was in the *size* of the enumeration (10,000+ pages across hundreds of papers), not<<ANCHOR
+NEW>>missing cases were discovered and filled over the following two decades, the most serious of them, on the quasithin groups, by Aschbacher and Smith in a proof of about 1,200 pages (Aschbacher 2004). The CFSG's vulnerability was in the *size* of the proof, not<<NEW
+KEY E31-07 | REPLACE-PART | the count under its rule; the length of Ostrowski's paper is not a claim of this paper | navigator 2026-12-04
+ANCHOR>>the enumeration is small (seven classes, checkable in pages) and the completeness theorem is a single result (Ostrowski 1916, 4 pages, verified for over a century and not in dispute)<<ANCHOR
+NEW>>the enumeration is small (seven classes under the companion paper's rule for counting, checkable in pages) and the completeness theorem is a single result (Ostrowski 1916, not in dispute for over a century)<<NEW
+KEY E31-08 | REPLACE-PART | the output stage by the theorem the companion cites | navigator 2026-12-04
+ANCHOR>>Cartan B for the output stage<<ANCHOR
+NEW>>the vanishing of H¹(ℂ, 𝒪) for the output stage (Cartan's Theorem B in the case of the plane)<<NEW
+KEY E31-09 | REPLACE-PART | the companion under its title of this act, in the remark | navigator 2026-12-04
+ANCHOR>>(see *The Seven Mechanism Classes of ξ(s)*, this collection<<ANCHOR
+NEW>>(see *The Instructions in the Specification of ξ(s), Stage by Stage*, this collection<<NEW
+KEY E31-10 | REPLACE-PART | what this paper names: the certifying theorem, beside the names the condition already has (author 4 December 16:20) | navigator 2026-12-04
+ANCHOR>>What has not been named is the completeness condition — the theorem certifying that the enumeration covers all cases. We call this the *domain Ostrowski*. Unnamed methods cannot be taught, transferred, or recognized when they appear in new domains. The act of naming is the act of making the method available.<<ANCHOR
+NEW>>The condition itself has names where it has been met. The cases of a proof by cases are required to be exhaustive; in the proof of the Four Colour Theorem the condition is unavoidability; in type theory it is the coverage check, or exhaustiveness check, of a definition by cases, which is undecidable in general for dependent types (Garrigue and Le Normand 2017, Sections 1 and 5). What this paper names is the theorem that certifies the condition in a given domain: the *domain Ostrowski*, after Ostrowski's classification of the places of ℚ. The name separates two questions that the names of the condition run together: whether a list is complete, and which theorem proves that it is. Of any proof by enumeration one can then ask what its domain Ostrowski is.<<NEW
+KEY E31-11 | REPLACE-PART | the count under its rule, at the list of compiled parts | navigator 2026-12-04
+ANCHOR>>the exclusion principle, the count of seven, the per-class conditions on σ, and Ostrowski's theorem.<<ANCHOR
+NEW>>the exclusion principle, the count of seven under the companion paper's rule, the per-class conditions on σ, and Ostrowski's theorem.<<NEW
+KEY E31-12 | REPLACE-PART | row M5, graded from the definitions at Bridge/TheBridgeComplete.lean :158 to :166 (OPEN_TRAILS :20495) | navigator 2026-12-04
+ANCHOR>>DERIVES as a conjunction; of the per-class conditions, C₁ to C₅ by real algebra, C₆ at the level of its count of constraints, C₇ by definition<<ANCHOR
+NEW>>DERIVES as a conjunction; of the per-class conditions, C₁ to C₄ are each the equation σ = 1 − σ on a real σ, C₅ is defined as σ − 1/2 = 0 (ENCODES-CONCLUSION), C₆ is at the level of its count of constraints, and C₇ is by definition (ENCODES-CONCLUSION)<<NEW
+KEY E31-13 | REPLACE-PART | the companion under its title of this act, in the table of statements with no Lean statement | navigator 2026-12-04
+ANCHOR>>| *The Seven Mechanism Classes of ξ(s)*, this collection |<<ANCHOR
+NEW>>| *The Instructions in the Specification of ξ(s), Stage by Stage*, this collection |<<NEW
+KEY E31-14 | REPLACE-PART | errata, its opening sentence | navigator 2026-12-04
+ANCHOR>>said three things that this edition replaces.<<ANCHOR
+NEW>>said the following, which this edition replaces.<<NEW
+KEY E31-15 | REPLACE-PART | Glossary in place of Symbols | navigator 2026-12-04
+ANCHOR>>## Symbols<<ANCHOR
+NEW>>## Glossary<<NEW
+KEY E31-16 | REPLACE-PART | glossary, its column | navigator 2026-12-04
+ANCHOR>>| Symbol | Meaning |<<ANCHOR
+NEW>>| Term | Meaning |<<NEW
+KEY E31-17 | REPLACE-PART | glossary, ξ as the body defines it | navigator 2026-12-04
+ANCHOR>>| ξ(s) | Completed zeta function |<<ANCHOR
+NEW>>| ξ(s) | ½ s(s − 1) π^(−s/2) Γ(s/2) ζ(s) |<<NEW
+KEY E31-18 | REPLACE-PART | glossary, Φ as the body defines it | navigator 2026-12-04
+ANCHOR>>| Φ | Test function in the Tate integral |<<ANCHOR
+NEW>>| Φ | Φ(t) = 2 Σ_{n ≥ 1} exp(−π n² t²), the function integrated in the Tate integral |<<NEW
+KEY E31-19 | REPLACE-PART | glossary, the paper's own terms | navigator 2026-12-04
+ANCHOR>>| Γ(s) | Gamma function |<<ANCHOR
+NEW>>| Γ(s) | Gamma function |
+| domain Ostrowski | the completeness theorem for an enumeration: the theorem that the list of classes is the whole list |
+| classK | the class of test functions of the criterion: even, twice continuously differentiable, of compact support |
+| `h2_sign` | Weil positivity on classK: the Weil form is nonnegative on every function of classK |<<NEW
+KEY E31-20 | REPLACE-PART | references, each saying how it was read; companions by title alone (OPEN_TRAILS :20343); the line for a book not cited in the body leaves | navigator 2026-12-04
+ANCHOR>>## References
+
+
+‹AUTHOR›. Spectral inertness of the product formula in Tate's construction of ξ(s). Companion paper.
+
+‹AUTHOR›. The Seven Mechanism Classes of ξ(s). 2026.
+
+D. Gorenstein. *Finite Simple Groups: An Introduction to Their Classification.* Plenum Press, 1982.
+M. Aschbacher. The status of the classification of the finite simple groups. *Notices Amer. Math. Soc.* 51 (7) (2004), 736–740.
+K. Appel, W. Haken. Every planar map is four colorable. *Bull. Amer. Math. Soc.* 82 (5) (1976), 711–712. In full: Part I: Discharging. *Illinois J. Math.* 21 (3) (1977), 429–490; Part II (with J. Koch): Reducibility. *Illinois J. Math.* 21 (3) (1977), 491–567.
+G. Gonthier. Formal proof: the Four-Color Theorem. *Notices Amer. Math. Soc.* 55 (11) (2008), 1382–1393.
+N. Robertson, D. Sanders, P. Seymour, R. Thomas. The four-colour theorem. *J. Combin. Theory Ser. B* 70 (1) (1997), 2–44.
+
+P. Cohen. The independence of the continuum hypothesis. *Proc. Nat. Acad. Sci.* 50 (1963), 1143–1148.
+
+Euclid. *Elements*, Book XIII. c. 300 BCE.
+
+L. Euler. Variae observationes circa series infinitas. *Comment. Acad. Sci. Petropol.* 9 (1737), 160–188.
+
+A. Ostrowski. Über einige Loesungen der Funktionalgleichung φ(x)·φ(y) = φ(xy). *Acta Math.* 41 (1916), 271–284.
+
+J. Tate. Fourier analysis in number fields and Hecke's zeta-functions. Thesis, Princeton (1950). Reprinted in Cassels–Froehlich, *Algebraic Number Theory*, 1967.<<ANCHOR
+NEW>>## References
+
+- *A Place to Stand*, the companion monograph.
+- *Spectral Inertness of the Product Formula*, a companion paper.
+- *The Instructions in the Specification of ξ(s), Stage by Stage: Which Structures Bear on the Zeros and the Condition Each Carries*, a companion paper, formerly *The Seven Mechanism Classes of ξ(s)*.
+- *Which Structure Confines the Zeros?*, a companion paper.
+- *Weil Positivity Is Equivalent to the Riemann Hypothesis*, the criterion paper.
+- *The Global Section*, a paper of the programme.
+- K. Appel and W. Haken, Every planar map is four colorable, Bull. Amer. Math. Soc. 82 (5) (1976), 711–712. Read whole. In full: Part I: Discharging, Illinois J. Math. 21 (3) (1977), 429–490, not read; Part II (with J. Koch): Reducibility, Illinois J. Math. 21 (3) (1977), 491–567, read at its opening pages.
+- M. Aschbacher, The status of the classification of the finite simple groups, Notices Amer. Math. Soc. 51 (7) (2004), 736–740. Read whole.
+- P. Cohen, The independence of the continuum hypothesis, Proc. Nat. Acad. Sci. 50 (1963), 1143–1148. Read at text: Theorem 1 and the opening paragraph.
+- Euclid, *Elements*, Book XIII, c. 300 BCE. Not read; named for the classical theorem.
+- L. Euler, *Variae observationes circa series infinitas*, Commentarii academiae scientiarum Petropolitanae 9 (1744), 160–188, presented in 1737. Read at text in the Euler Archive's scan: Theorem 8 and its proof.
+- J. Garrigue and J. Le Normand, *GADTs and Exhaustiveness: Looking for the Impossible*, arXiv:1702.02281v1 (2017), a preprint. Read at text: Sections 1, 2 and 5.
+- K. Gödel, *The Consistency of the Continuum Hypothesis*, Annals of Mathematics Studies 3, Princeton University Press, 1940. Not read.
+- G. Gonthier, Formal proof: the Four-Color Theorem, Notices Amer. Math. Soc. 55 (11) (2008), 1382–1393. Read at text: the sections on the original proof, on reducibility and on unavoidability.
+- A. F. Möbius, Über eine besondere Art von Umkehrung der Reihen, J. reine angew. Math. 9 (1832), 105–123. Not read; named for the history.
+- A. Ostrowski, Über einige Lösungen der Funktionalgleichung φ(x)·φ(y) = φ(xy), Acta Math. 41 (1916), 271–284. Read whole.
+- P. Pollack, *Euler and the partial sums of the prime harmonic series*, Elem. Math. 70 (2015), 13–20. Read whole: the presentation of Euler's paper in 1737 and its printing in 1744.
+- N. Robertson, D. Sanders, P. Seymour and R. Thomas, The four-colour theorem, J. Combin. Theory Ser. B 70 (1) (1997), 2–44. Not read; cited as Gonthier states it.
+- J. Tate, Fourier analysis in number fields and Hecke's zeta-functions, thesis, Princeton (1950); in Cassels and Fröhlich, *Algebraic Number Theory*, 1967. Read whole.<<NEW
+==== day1/Silence_of_Foundations_v3_0.md ====
+KEY F31-01 | REPLACE-PART | version | navigator 2026-12-04
+ANCHOR>>v3.0, 2026-12-02<<ANCHOR
+NEW>>v3.1, 2026-12-04<<NEW
+KEY F31-02 | REPLACE-PART | the framing, by the classical statement the Correspondence names (row S7) | navigator 2026-12-04
+ANCHOR>>**Framing.** Conservation of Spectra (proved from Tate's thesis within ZFC) establishes that the product formula ∏_v |x|_v = 1 is spectrally inert: it builds the integration domain for ξ(s) but contributes no information about zero locations.<<ANCHOR
+NEW>>**Framing.** The product formula ∏_v |x|_v = 1 is spectrally inert: on the norm-one idele classes |x|_A^s = 1 for every complex s (Tate 1950), so the formula builds the integration domain for ξ(s) = ½ s(s − 1) π^(−s/2) Γ(s/2) ζ(s) and places no condition on s.<<NEW
+KEY F31-03 | REPLACE-PART | the notation in the paper's own word | navigator 2026-12-04
+ANCHOR>>κ = 0 denotes a P-dark interface.<<ANCHOR
+NEW>>κ = 0 says that the interface is silent about P.<<NEW
+KEY F31-04 | REPLACE-PART | the epigraph in the spelling of the printing of 1900 | navigator 2026-12-04
+ANCHOR>>*"Wer von uns wuerde nicht gern den Schleier lueften,
+unter dem die Zukunft verborgen liegt"*<<ANCHOR
+NEW>>*"Wer von uns würde nicht gern den Schleier lüften,
+unter dem die Zukunft verborgen liegt"*<<NEW
+KEY F31-05 | REPLACE-PART | tag, in the summary | navigator 2026-12-04
+ANCHOR>>(`silence_universal`, SIDE-kernel v1.8, Kernel/SilenceTheorem.lean :74)<<ANCHOR
+NEW>>(`silence_universal`, SIDE-kernel `v1.9`, Kernel/SilenceTheorem.lean :74)<<NEW
+KEY F31-06 | REPLACE-PART | what zero-density theorems say, from the text read | navigator 2026-12-04
+ANCHOR>>Classical sieve methods operate through this coupling. They prove density theorems — that zeros are dense near the critical line — but not the Riemann Hypothesis.<<ANCHOR
+NEW>>Classical methods operate through this coupling. Estimates for Dirichlet polynomials with characters give zero-density theorems: bounds for the number of zeros in a region, smaller the further the region lies from the critical line (Iwaniec and Kowalski 2004, §§9.5, 10.1 and 10.4). They do not give the Riemann Hypothesis.<<NEW
+KEY F31-07 | REPLACE-PART | the figure 60/64 said as what it counts, from a computation on Translation Table 1 | navigator 2026-12-04
+ANCHOR>>(κ = 0.94 for amino acid identity under single-nucleotide mutations at the third codon position, computed from the standard genetic code (NCBI Translation Table 1): of 64 codons, 60 single-nucleotide mutations at position 3 are synonymous (preserve amino acid identity), giving κ = 60/64 = 0.9375 — the same 20 amino acids across all domains of life)<<ANCHOR
+NEW>>(κ = 60/64 = 0.9375, computed from the standard genetic code, NCBI Translation Table 1: for 60 of the 64 codons the transition at the third position, U with C or A with G, leaves the amino acid or the stop signal unchanged, the exceptions being AUA, AUG, UGA and UGG; over all single-nucleotide changes at the third position the fraction is 128/192)<<NEW
+KEY F31-08 | REPLACE-PART | tags, at the Euler product | navigator 2026-12-04
+ANCHOR>>(`balance_theorem`, SIDE-kernel v1.8, Kernel/Voice1.lean :22)<<ANCHOR
+NEW>>(`balance_theorem`, SIDE-kernel `v1.9`, Kernel/Voice1.lean :22)<<NEW
+KEY F31-09 | REPLACE-PART | tags, at the control | navigator 2026-12-04
+ANCHOR>>(`zq_offline_zero`, SIDE-explicit-formula v0.46, Schema/ZQ/OffZero/SP4.lean :32)<<ANCHOR
+NEW>>(`zq_offline_zero`, SIDE-explicit-formula `v0.47`, Schema/ZQ/OffZero/SP4.lean :32)<<NEW
+KEY F31-10 | REPLACE-PART | κ for frequency as the score the programme's study assigns; the two proteome percentages have no source in the paper | navigator 2026-12-04
+ANCHOR>>The genetic code's κ = 0.08 for frequency is measured from proteome frequency data across species (Interfacets study, this programme): leucine constitutes 9.5% of human proteomes but 5.2% of *E. coli* proteomes.<<ANCHOR
+NEW>>The genetic code's κ = 0.08 for frequency is the score that the programme's Interfacets study assigns under its protocol; this paper does not recompute it.<<NEW
+KEY F31-11 | REPLACE-PART | the remark on the deviation, without a claim its source does not make (Sharp and Li 1987 read at text) | navigator 2026-12-04
+ANCHOR>>The deviation from zero reflects the slight codon-usage bias inherited from the code's redundancy structure: multiple codons map to the same amino acid, and some redundancy patterns are more mutation-robust than others (Sharp et al.). The deviation measures the interface's internal structure, not its behavioral informativeness — the code's form constrains which synonymous substitutions are possible, without constraining how often each codon is used.<<ANCHOR
+NEW>>The code's form fixes which substitutions are synonymous; it does not fix how often each codon is used.<<NEW
+KEY F31-12 | REPLACE-PART | codon usage bias, with the source that reports it | navigator 2026-12-04
+ANCHOR>>Codon usage bias emerges from non-essential features: mutation rates, selection pressures, genetic drift.<<ANCHOR
+NEW>>Codon usage bias emerges from non-essential features: the pattern of codon usage in a gene is largely determined by natural selection and mutation (Sharp and Li 1987).<<NEW
+KEY F31-13 | REPLACE-PART | the two accounts of emergence as their texts state them (Kim 1999 and Chalmers 2006 read at text) | navigator 2026-12-04
+ANCHOR>>This characterization of emergence differs from standard philosophical definitions (Kim 1999, Chalmers 2006). Neither identifies a *mechanism* for why reduction fails. The Silence Principle supplies one: essential components are universal, universality implies non-discrimination, and non-discrimination implies silence about behavioral parameters.<<ANCHOR
+NEW>>Two standard accounts stand beside this one. Kim (1999) identifies the emergent properties with those that cannot be given a functional definition over the base domain, and explains by that why they are neither predictable nor explainable from it. Chalmers (2006) separates strong emergence, where the high-level truths are not deducible even in principle from the low-level truths, from weak emergence, where they are deducible and unexpected. The emergence described here is of the weak kind: codon usage is deducible from the low-level facts and is not deducible from the code alone. What the Silence Principle adds is a structural reason why the laws alone do not give it: essential components are universal, universality implies non-discrimination, and non-discrimination implies silence about behavioral parameters.<<NEW
+KEY F31-14 | REPLACE-PART | how κ is determined, for the genetic code | navigator 2026-12-04
+ANCHOR>>for the genetic code κ = 0.08 is measured from frequency data;<<ANCHOR
+NEW>>for the genetic code κ = 0.9375 for identity is computed from the code and κ = 0.08 for frequency is the Interfacets study's score;<<NEW
+KEY F31-15 | REPLACE-PART | the companion under its title of this act | navigator 2026-12-04
+ANCHOR>>(*The Seven Mechanism Classes of ξ(s)*, this collection)<<ANCHOR
+NEW>>(*The Instructions in the Specification of ξ(s), Stage by Stage*, this collection)<<NEW
+KEY F31-16 | REPLACE-PART | tag, at the product formula | navigator 2026-12-04
+ANCHOR>>(`product_formula_rat`, SIDE-kernel v1.8, Kernel/ProductFormula_Clean.lean :132)<<ANCHOR
+NEW>>(`product_formula_rat`, SIDE-kernel `v1.9`, Kernel/ProductFormula_Clean.lean :132)<<NEW
+KEY F31-17 | REPLACE-PART | the methodology, for the genetic code | navigator 2026-12-04
+ANCHOR>>For the genetic code, the conservation scores reflect the fraction of codon-to-amino-acid mappings that are preserved under synonymous substitution: identity is highly conserved (κ = 0.94) while frequency varies freely (κ = 0.08).<<ANCHOR
+NEW>>For the genetic code, κ for identity is the fraction of codons whose transition at the third position leaves the amino acid unchanged (60/64), and κ for frequency is the Interfacets study's score (0.08).<<NEW
+KEY F31-18 | REPLACE-PART | the chain in the order the section Why gives it | navigator 2026-12-04
+ANCHOR>>and they don't discriminate *because* they are spectrally silent.<<ANCHOR
+NEW>>and they are silent *because* they do not discriminate.<<NEW
+KEY F31-19 | REPLACE-PART | what the classes are, beside the control; the per-class statement as the kernel defines it (OPEN_TRAILS :20495) | navigator 2026-12-04
+ANCHOR>>For ξ: the structural classes C₁–C₇ are non-essential in the sense that ξ would still be definable without any individual class. The essential component (the product formula) says nothing about zeros. The classes are what carry conditions on σ. For the classes C₁ to C₅ the kernel compiles that the class's condition holds at σ = 1/2 and at no other real σ (`none_produce`, SIDE-kernel v1.8, Bridge/TheBridgeComplete.lean :198).<<ANCHOR
+NEW>>For ξ: the structural classes C₁–C₇ are non-essential in the sense that a function of the same kind is still definable without a given class, as the Epstein zeta function of x² + xy + 6y² is without the Euler product. The essential component (the product formula) says nothing about zeros. The classes are what carry conditions on σ. For the classes C₁ to C₄ the kernel compiles the class's condition as the equation σ = 1 − σ on a real σ, which holds at σ = 1/2 alone, and it defines the condition of C₅ as σ − 1/2 = 0 (`none_produce`, SIDE-kernel `v1.9`, Bridge/TheBridgeComplete.lean :198).<<NEW
+KEY F31-20 | REPLACE-PART | a paper not yet written is not promised | navigator 2026-12-04
+ANCHOR>> A fuller development of this connection is deferred to a forthcoming paper targeting the philosophy of science literature.<<ANCHOR
+NEW>><<NEW
+KEY F31-21 | REPLACE-PART | row S10, graded from the definitions at Bridge/TheBridgeComplete.lean :158 to :166 (OPEN_TRAILS :20495) | navigator 2026-12-04
+ANCHOR>>| DERIVES for C₁ to C₅; for C₆, at the level of its count of constraints; ENCODES-CONCLUSION for C₇ | derived as stated |<<ANCHOR
+NEW>>| DERIVES for C₁ to C₄, each the equation σ = 1 − σ on a real σ; ENCODES-CONCLUSION for C₅, whose condition is defined as σ − 1/2 = 0; for C₆, at the level of its count of constraints; ENCODES-CONCLUSION for C₇ | derived as stated |<<NEW
+KEY F31-22 | REPLACE-PART | row S10, its claim | navigator 2026-12-04
+ANCHOR>>| S10 | For the classes C₁ to C₅, the class's condition holds at σ = 1/2 and at no other real σ |<<ANCHOR
+NEW>>| S10 | For the classes C₁ to C₄, the class's condition is the equation σ = 1 − σ on a real σ; for C₅ it is defined as σ − 1/2 = 0 |<<NEW
+KEY F31-23 | REPLACE-PART | the table of statements with no Lean statement: 60/64 as what it counts | navigator 2026-12-04
+ANCHOR>>| κ = 60/64 = 0.9375 for amino-acid identity at the third codon position | computed in the paper from the standard genetic code (NCBI Translation Table 1) |<<ANCHOR
+NEW>>| κ = 60/64 = 0.9375: the codons whose transition at the third position leaves the amino acid unchanged; 128/192 over all changes at that position | computed from the standard genetic code (NCBI Translation Table 1) |
+| Zero-density theorems: the further a region lies from the critical line, the fewer zeros it holds | classical: Iwaniec and Kowalski 2004, Chapter 10 |<<NEW
+KEY F31-24 | REPLACE-PART | the table of statements with no Lean statement: 0.08 as a score | navigator 2026-12-04
+ANCHOR>>| κ = 0.08 for amino-acid frequency | measured: the Interfacets study, this programme |<<ANCHOR
+NEW>>| κ = 0.08 for amino-acid frequency | a score assigned under the protocol of the Interfacets study, this programme; not recomputed here |<<NEW
+KEY F31-25 | REPLACE-PART | errata, its opening sentence | navigator 2026-12-04
+ANCHOR>>said four things that this edition replaces, and three sentences that it retires.<<ANCHOR
+NEW>>said the following, which this edition replaces or retires.<<NEW
+KEY F31-26 | REPLACE-PART | Glossary in place of Symbols | navigator 2026-12-04
+ANCHOR>>## Symbols<<ANCHOR
+NEW>>## Glossary<<NEW
+KEY F31-27 | REPLACE-PART | glossary, its column | navigator 2026-12-04
+ANCHOR>>| Symbol | Meaning |<<ANCHOR
+NEW>>| Term | Meaning |<<NEW
+KEY F31-28 | REPLACE-PART | glossary, ξ as the framing defines it | navigator 2026-12-04
+ANCHOR>>| ξ(s) | Completed zeta function |<<ANCHOR
+NEW>>| ξ(s) | ½ s(s − 1) π^(−s/2) Γ(s/2) ζ(s) |<<NEW
+KEY F31-29 | REPLACE-PART | glossary, the classes by the companion that defines them | navigator 2026-12-04
+ANCHOR>>| C₁–C₇ | The seven mechanism classes |<<ANCHOR
+NEW>>| C₁–C₇ | the mechanism classes of the companion paper *The Instructions in the Specification of ξ(s), Stage by Stage* |<<NEW
+KEY F31-30 | REPLACE-PART | glossary, the paper's own terms | navigator 2026-12-04
+ANCHOR>>| n₄ | Interface component of the formation tuple |<<ANCHOR
+NEW>>| n₄ | the number of mechanism classes that arise from an interface, in the companion paper's count |
+| interface | a component of a specification that couples two of its structures |
+| essential | without the component the system cannot be defined |
+| universal | the component acts identically on every configuration |
+| silent | κ = 0: no measurement that factors through the component tells two configurations apart |
+| classK | the class of test functions of the criterion: even, twice continuously differentiable, of compact support |
+| `h2_sign` | Weil positivity on classK: the Weil form is nonnegative on every function of classK |<<NEW
+KEY F31-31 | REPLACE-PART | references, each saying how it was read; companions by title alone (OPEN_TRAILS :20343); a paper not cited in the body leaves | navigator 2026-12-04
+ANCHOR>>## References
+
+
+‹AUTHOR›. Spectral inertness of the product formula in Tate's construction of ξ(s). 2026.
+
+J. Tate. Fourier analysis in number fields and Hecke's zeta-functions. Thesis, Princeton (1950). Reprinted in Cassels–Froehlich, *Algebraic Number Theory*, 1967.
+
+‹AUTHOR›. Split conservation in determined systems. 2026.
+
+P. M. Sharp, W.-H. Li. The codon adaptation index — a measure of directional synonymous codon usage bias, and its potential applications. *Nucleic Acids Res.* 15 (1987), 1281–1295.
+
+J. C. Maxwell. A dynamical theory of the electromagnetic field. *Phil. Trans. Roy. Soc.* 155 (1865), 459–512.
+
+A. Einstein. Die Feldgleichungen der Gravitation. *Sitz. Preuss. Akad. Wiss.* (1915), 844–847.
+
+A. M. Turing. On computable numbers, with an application to the Entscheidungsproblem. *Proc. London Math. Soc.* 42 (1937), 230–265.
+
+
+J. Kim. Making sense of emergence. *Philosophical Studies* 95 (1999), 3–36.
+
+D. Chalmers. Strong and weak emergence. In *The Re-Emergence of Emergence*, Oxford University Press, 2006.<<ANCHOR
+NEW>>## References
+
+- *A Place to Stand*, the companion monograph.
+- *Spectral Inertness of the Product Formula*, a companion paper.
+- *The Instructions in the Specification of ξ(s), Stage by Stage: Which Structures Bear on the Zeros and the Condition Each Carries*, a companion paper, formerly *The Seven Mechanism Classes of ξ(s)*.
+- *Weil Positivity Is Equivalent to the Riemann Hypothesis*, the criterion paper.
+- The Interfacets study, a study of the programme.
+- D. Chalmers, Strong and weak emergence, in *The Re-Emergence of Emergence*, Oxford University Press, 2006. Read whole.
+- A. Einstein, Die Feldgleichungen der Gravitation, Sitz. Preuss. Akad. Wiss. (1915), 844–847. Not read; named for the history.
+- D. Hilbert, Mathematische Probleme, Nachr. Ges. Wiss. Göttingen, Math.-Phys. Kl. (1900), 253–297. Read at text: the opening sentence, whose first clause is the epigraph.
+- H. Iwaniec and E. Kowalski, *Analytic Number Theory*, American Mathematical Society Colloquium Publications 53, 2004. Read at text: §10.1 and the openings of §§9.5 and 10.4.
+- J. Kim, Making sense of emergence, Philosophical Studies 95 (1999), 3–36. Read at text: Section I, the functional model of reduction with its three questions, the doctrines of emergentism on prediction and explanation, and the closing pages.
+- J. C. Maxwell, A dynamical theory of the electromagnetic field, Phil. Trans. Roy. Soc. 155 (1865), 459–512. Not read; named for the history.
+- P. M. Sharp and W.-H. Li, The codon adaptation index: a measure of directional synonymous codon usage bias, and its potential applications, Nucleic Acids Res. 15 (1987), 1281–1295. Read at text: the abstract and the introduction.
+- J. Tate, Fourier analysis in number fields and Hecke's zeta-functions, thesis, Princeton (1950); in Cassels and Fröhlich, *Algebraic Number Theory*, 1967. Read whole.
+- A. M. Turing, On computable numbers, with an application to the Entscheidungsproblem, Proc. London Math. Soc. 42 (1937), 230–265. Not read; named for the history.<<NEW

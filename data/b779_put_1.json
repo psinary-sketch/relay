@@ -1,0 +1,22 @@
+{
+ "act": "b779",
+ "at": "2026-12-04T22:15:33Z",
+ "composed": "check_hand over each question, entry_unbacked over each option",
+ "questions": [
+  {
+   "header": "Register",
+   "multiSelect": false,
+   "question": "Your word and (R389)(4) put the registration of part 3's block [REG] in a commit of its own, pushed and read back at the remote, before any bank of this act that names its object is written. The registration stands written as data/b779_registrations.txt, the registration gate reads PASS over it, it is staged alone, and nothing of this act is committed yet. The commit was refused before anything was written: the one-call tool runs the act's address scan before every commit, and the scan reads the ruling's N5 from the ferry's bank, data/b779_ferry.txt, at run time. That bank is not yet written, so one of the scan's eight controls reads NOT AS WANTED and every commit of this act is refused. The same control in b778's scan, whose ferry bank stands, reads 8 of 8 as wanted. The ferry names the registration's object in (4) and in N2, so a bank naming its object must stand on disk before any commit of this act can run. How is the registration to be committed?",
+   "options": [
+    {
+     "label": "Ferry on disk first (Recommended)",
+     "description": "data/b779_ferry.txt is written now, byte for byte from part 1, and left uncommitted so that the scan can run. The registration is then committed alone, pushed through the relay's push branch and read back at the remote; only after that are the ferry, the keys and the texts committed together in the opening row. The registration's commit precedes every commit of a bank naming its object, but the ferry's bank stands on disk before it, and the closing prints that as this act's departure from the word written in (4)."
+    },
+    {
+     "label": "Parts first",
+     "description": "The three parts are banked and committed in the opening row first, as at b778, and the registration is committed alone in the commit after them, pushed and read back at the remote, before any figure on its object exists (this act computes none). The closing prints that order as this act's departure from (4)."
+    }
+   ]
+  }
+ ]
+}
