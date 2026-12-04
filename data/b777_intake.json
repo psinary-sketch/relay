@@ -1,0 +1,430 @@
+{
+ "act": "b777",
+ "block_keys": [
+  "act",
+  "kind",
+  "close",
+  "ceiling_hours",
+  "last_slice_begun_by_hour",
+  "paper_served",
+  "clauses",
+  "expectations",
+  "defaults",
+  "texts",
+  "root_question"
+ ],
+ "rows": [
+  {
+   "arm": "BLOCK",
+   "item": "act",
+   "state": "OK",
+   "detail": "block 'b777' ; asked 'b777' ; the ACT line 'b777'"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "ceiling_hours",
+   "state": "OK",
+   "detail": "block '12' ; (3)`s THE CEILING '12'"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "last_slice_begun_by_hour",
+   "state": "OK",
+   "detail": "block '6' ; (3)`s begun by hour '6'"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "paper_served",
+   "state": "MISMATCH",
+   "detail": "block 'Paths to the Critical Line' ; THE PAPER THIS ACT SERVES None"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (1) corrigendum",
+   "state": "OK",
+   "detail": "(1) b776 AT ITS WEIGHT, AND THE CORRIGENDUM. By its closing b776 wrote"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (2) place and close",
+   "state": "OK",
+   "detail": "(2) THE ACT'S PLACE AND ITS CLOSE. By the author's answer at b776's ro"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (3) price",
+   "state": "OK",
+   "detail": "(3) STEP ZERO, THE PRICE AND THE CEILING. The step-zero reads and the "
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (4) the keys and the three editions",
+   "state": "OK",
+   "detail": "(4) THE KEYS AND THE THREE EDITIONS, by part 2, in its order. (a) tool"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (5) the sources",
+   "state": "OK",
+   "detail": "(5) THE SOURCES, by part 3's block [SRC]. Each row FOUND enters data/b"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (6) three papers to the gate",
+   "state": "OK",
+   "detail": "(6) THE THREE PAPERS TO THE GATE, in this order: Paths to the Critical"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (7) the reference tool",
+   "state": "OK",
+   "detail": "(7) THE TOOL THAT SETS REFERENCE LINES BESIDE THE SOURCE BANK, by the "
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (8) the machine path",
+   "state": "OK",
+   "detail": "(8) THE MACHINE PATH, FIXED FORWARD, by the author's paste of 16:21. ("
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (9) orders, fact items, one registry line",
+   "state": "OK",
+   "detail": "(9) THE ORDERS, THE FACT ITEMS AND ONE REGISTRY LINE. The orders of pa"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (10) count",
+   "state": "OK",
+   "detail": "(10) THE COUNT, printed by the closing, one disposition for each, none"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (11) left to the acts after",
+   "state": "OK",
+   "detail": "(11) WHAT THIS ACT LEAVES TO THE ACTS AFTER, each named by one line of"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (12) block",
+   "state": "OK",
+   "detail": "(12) THE BLOCK, for the intake; its keys are the seat's to rename."
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (13) root",
+   "state": "OK",
+   "detail": "(13) THIS ACT'S ROOT. One question at the root: the act for the six Da"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (14) holds",
+   "state": "MISMATCH",
+   "detail": "clause (14) is not the line handoff.py`s HOLD reads"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "expectations",
+   "state": "OK",
+   "detail": "block N1 N2 N3 N4 N5 N6 ; the ferry N1 N2 N3 N4 N5 N6"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "default root_not_ready",
+   "state": "READ",
+   "detail": "root_not_ready=recommended"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "default papers_captures",
+   "state": "READ",
+   "detail": "papers_captures=stage_after_masked_read"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "default price_over_ceiling",
+   "state": "READ",
+   "detail": "price_over_ceiling=drop_7_then_9"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "texts",
+   "state": "MISMATCH",
+   "detail": "a part 'PART3 -> data/b777_texts.txt' is no \"<K> -> <file>\""
+  },
+  {
+   "arm": "BLOCK",
+   "item": "root_question",
+   "state": "OK",
+   "detail": "the root clause (13) ; parts 4 ; not in it NONE"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "close",
+   "state": "READ",
+   "detail": "a key no tool of this intake matches: 'RECORD'"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "kind",
+   "state": "READ",
+   "detail": "PAPERS AND TOOLS, NO LEAN"
+  },
+  {
+   "arm": "HOLDS",
+   "item": "the holds clause",
+   "state": "MISMATCH",
+   "detail": "ABSENT: no line opening \"(n) THE DRAFT stands at\" (handoff.py`s HOLD, :65) ; the second shape 0"
+  },
+  {
+   "arm": "PLACE",
+   "item": "the place clause",
+   "state": "MISMATCH",
+   "detail": "ABSENT: no line carrying THE ACT`S PLACE (handoff.py`s PLACE, :61) and 0 places bank rows"
+  },
+  {
+   "arm": "TITLE",
+   "item": "the title",
+   "state": "VACUOUS",
+   "detail": "no composed title (data/b777_findings.json not written before the record): the act`s 10 needles read against nothing"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b776_closing.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE_v1_1.md",
+   "state": "OK",
+   "detail": "PLACE-papers ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "phase1.5/proofs/THE_RESIDUE_OF_RH_v2_1.md",
+   "state": "OK",
+   "detail": "PLACE-papers ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "phase1.5/proofs/THE_UNCONDITIONAL_SURROUND_v1_1.md",
+   "state": "OK",
+   "detail": "PLACE-papers ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "CLAUDE.md",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b777_ferry.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b777_keys.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b777_texts.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b777_closing.txt",
+   "state": "OK",
+   "detail": "relay ; THE ACT`S OWN, TO BE WRITTEN"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b776_relay_push-b776-closing_push_out.txt",
+   "state": "OK",
+   "detail": "relay ; TO BE WRITTEN, (R387)(3): b776`s closing push capture, one of the two files b776 left for this step, taken in as the standing clauses have them"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b777_address_scan_commits.txt",
+   "state": "OK",
+   "detail": "relay ; THE ACT`S OWN, TO BE WRITTEN"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b776_act_root.json",
+   "state": "OK",
+   "detail": "relay ; TO BE WRITTEN, (R387)(8)(b): written with the papers` repository`s name in place of its path where b776`s root 572fbb82 reads unchanged, and committed; else left untracked and named in the closing"
+  },
+  {
+   "arm": "PATHS",
+   "item": "tools/b776_keys.py",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b777_sources.txt",
+   "state": "OK",
+   "detail": "relay ; THE ACT`S OWN, TO BE WRITTEN"
+  },
+  {
+   "arm": "PATHS",
+   "item": "BIBLIOGRAPHY.md",
+   "state": "OK",
+   "detail": "PLACE-papers ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "tools/b777_refcompare.py",
+   "state": "OK",
+   "detail": "relay ; THE ACT`S OWN, TO BE WRITTEN"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b776_sources.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b777_refcompare.txt",
+   "state": "OK",
+   "detail": "relay ; THE ACT`S OWN, TO BE WRITTEN"
+  },
+  {
+   "arm": "PATHS",
+   "item": "tools/act_root.py",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b777_author_words.txt",
+   "state": "OK",
+   "detail": "relay ; THE ACT`S OWN, TO BE WRITTEN"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/standing_clauses_v9.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "tools/ferry_scan.py",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "tools/registration_gate.py",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b776_author_words_preseal.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b776_defects.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b776_events.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b776_steps.json",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b776_safe.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b776_frame.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "OPEN_TRAILS.md",
+   "state": "OK",
+   "detail": "PLACE-papers ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "REGISTRY.md",
+   "state": "OK",
+   "detail": "PLACE-papers ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "ERRATA.md",
+   "state": "OK",
+   "detail": "PLACE-papers ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "FINDINGS.md",
+   "state": "OK",
+   "detail": "PLACE-papers ; OK"
+  }
+ ],
+ "mismatches": [
+  {
+   "arm": "BLOCK",
+   "item": "paper_served",
+   "state": "MISMATCH",
+   "detail": "block 'Paths to the Critical Line' ; THE PAPER THIS ACT SERVES None"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (14) holds",
+   "state": "MISMATCH",
+   "detail": "clause (14) is not the line handoff.py`s HOLD reads"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "texts",
+   "state": "MISMATCH",
+   "detail": "a part 'PART3 -> data/b777_texts.txt' is no \"<K> -> <file>\""
+  },
+  {
+   "arm": "HOLDS",
+   "item": "the holds clause",
+   "state": "MISMATCH",
+   "detail": "ABSENT: no line opening \"(n) THE DRAFT stands at\" (handoff.py`s HOLD, :65) ; the second shape 0"
+  },
+  {
+   "arm": "PLACE",
+   "item": "the place clause",
+   "state": "MISMATCH",
+   "detail": "ABSENT: no line carrying THE ACT`S PLACE (handoff.py`s PLACE, :61) and 0 places bank rows"
+  }
+ ],
+ "vacuous": [
+  {
+   "arm": "TITLE",
+   "item": "the title",
+   "state": "VACUOUS",
+   "detail": "no composed title (data/b777_findings.json not written before the record): the act`s 10 needles read against nothing"
+  }
+ ]
+}
