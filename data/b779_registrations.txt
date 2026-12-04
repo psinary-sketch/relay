@@ -1,0 +1,79 @@
+b779 -- (R389)(4): THE REGISTRATION OF PART 3'S BLOCK [REG] -- H-LADDER AND H-ONSET-FULL, THE WEIL FORM OF THE EPSTEIN CONTROL ON THE
+LOG-FOURIER FAMILY OF A WINDOW -- COMMITTED ALONE BEFORE ANY BANK THAT NAMES ITS OBJECT; NOTHING OF IT COMPUTED (2026-12-04)
+
+### Written by the seat's script (scratch reg779.py) from part 3 of the delivery of (R389), 28,497 bytes, sha256 842931165ca6dcec, the file
+### the author's word at transcript line 7920 of session 52f2a1fa (2026-12-04T21:53:26Z) names by its size and digest, found by those two and
+### read from the seat's scratch copy by its full sha256: the block's lines, part 3 :69 to :132, copied below this head byte for byte, its
+### own head line (:68) not copied. Committed alone, pushed and read back at the remote before any other bank of this act that names its
+### object is written ((R389)(4), (N2); the author's word beginning the act); the three parts are banked as data/b779_ferry.txt,
+### data/b779_keys.txt and data/b779_texts.txt after the read-back. tools/registration_gate.py is run over this bank before its commit and
+### its verdict printed. No component of this act computes any figure of it: no figure of Q0 or of zeta_K on the family the block names has
+### been worked at this act by hand or by tool, and the act that computes and banks computes it (the block's last paragraph). The figures
+### the block quotes stand where it cites them (data/b709_grid.txt, data/b723_zetak.txt) or are the navigator's, workspace grade.
+
+## THE BLOCK, part 3 :69 to :132, as delivered
+
+## (i) H-LADDER AND H-ONSET-FULL: THE WEIL FORM OF THE EPSTEIN CONTROL ON THE LOG-FOURIER FAMILY OF A WINDOW
+
+WHAT THE RECORD HOLDS ON THIS OBJECT (index query run: relay data/ at f9cfaa73, the words onset, window, ladder, prolate, eigenvalue).
+(a) data/b709_grid.txt :441 and :4501: on the two-function family F_a = span{C, N} the form of Q0 turns negative at a = 6.838396011
+(between log 929 and log 937) and at a = 10.38532711, least eigenvalues -0.0037191321 and -3.5300862e-5.
+(b) data/b723_zetak.txt: with zeta_K's prime weights and Q0's pole and archimedean terms the form is positive definite at both windows.
+(c) Compiled: ControlFailureExists (window log 1024); h2_sign_iff_forall_upto (positivity on every window is the Hypothesis).
+(d) No bank holds the form of Q0 or of zeta_K on a family of more than two functions. No bank holds a count of small eigenvalues.
+
+THE OBJECT. For lambda^2 > 1 and L = log lambda^2: the Weil form S = P - PR + A (data/b709_grid.txt :3) on functions h supported in
+[-L/2, L/2], in the orthonormal family b_0 ... b_N (cosines, the even sector) and b_-1 ... b_-N (sines, the odd sector) of frequency
+2 pi j / L, as Andrews, Connes and La Gatta define it (arXiv:2611.13129v1, Appendix D, a preprint, read whole at the seat). Three
+objects on one family: zeta; Q0 (x^2 + xy + 6y^2); zeta_K for K = Q(sqrt -23) with Q0's P and A, as data/b723_registrations.txt (ii).
+The reading per eigenvalue, in balls: NEGATIVE BEYOND ITS BOUND, POSITIVE BEYOND ITS BOUND, or UNDECIDED. A count below a threshold t
+counts eigenvalues read positive beyond their bound and below t.
+
+THE WINDOWS. lambda^2 = 5, 9, 13, 22, 24, 28, 32, 36, 40, 50 (the source's Table 3) at N = 240 and N = 480, both sectors. For the sign
+alone, at N = 240: lambda^2 = 100, 150, 200, 300, 500, 700, 900, 1024.
+
+H-LADDER, THE HYPOTHESIS. At Q0, at each of the ten windows, the number of eigenvalues below 10^-2 in the two sectors together lies
+within 3 of (4 / sqrt 23) lambda^2 (4.2 at 5; 7.5 at 9; 10.8 at 13; 18.3 at 22; 20.0 at 24; 23.4 at 28; 26.7 at 32; 30.0 at 36; 33.4 at 40;
+41.7 at 50). At zeta_K the same count holds within 3.
+GROUNDS (a model step, the navigator's, workspace grade). At zeta the count is the time and band product of the pair (f, its Fourier
+transform) behind a function on the window: 2 lambda^2 for even f. At a binary form of discriminant -23 the pair is a radial function on
+the plane and its Hankel transform, the lattice and its dual each of least norm (2 / sqrt 23)^(1/2) in the normalised variable, which
+gives (4 / sqrt 23) lambda^2. zeta_K is a sum over the three classes, and the principal class has the least norm, so the same product.
+The count law for the Hankel pair is carried from the one-variable law and was not read at a source.
+FALSIFIERS. (F1) at Q0 at lambda^2 = 50, a count within 3 of zeta's (96 in the source's Table 3): the count does not see the lattice.
+(F2) at Q0 at lambda^2 = 50, a count of 5 or fewer: no ladder at the control. (F3) at any of the ten windows a count more than 3 from
+the hypothesis and outside F1 and F2: a ladder with another law. (F4) zeta_K's count more than 3 from Q0's at lambda^2 = 50.
+
+H-ONSET-FULL, THE HYPOTHESIS. At Q0 some window of the list at or below lambda^2 = 700 has an eigenvalue NEGATIVE BEYOND ITS BOUND.
+GROUNDS: weak. The family of two functions is inside the closure of this family, so a negative direction at 937 is forced there in the
+limit of N; how far below 929 the larger family reaches is the datum.
+FALSIFIER. No eigenvalue negative beyond its bound at any listed window through 700.
+FORCED, PRINTED AND NOT A TEST. zeta positive at every window. The difference of the forms of Q0 and zeta_K equals minus the prime-side
+term of the weights Lambda_Q0 - Lambda_zetaK.
+
+CONTROLS, BEFORE ANY FIGURE OF Q0 OR zeta_K ON THIS FAMILY.
+(C1) zeta through the new tool at N = 240: -log of the lowest eigenvalue 39.219 (even) and 32.214 (odd) at lambda^2 = 5, 86.488 (even)
+at 9, and the counts 4/3 and 8/7 below 10^-2 (the source's Tables 1 and 3). SEEN AT THE SEAT: the navigator reproduced these in a
+workspace build on 4 December (39.218558, 32.21379, 86.487794; counts 4, 3, 8).
+(C2) Q0's three terms through the new tool on b709's two functions reproduce the banked units at mid929_937 (data/b723_zetak.txt (C1)).
+(C3) Q0 at lambda^2 = 1024, N = 240: an eigenvalue NEGATIVE BEYOND ITS BOUND (the compiled window). If C3 reads otherwise the family at
+N = 240 does not reach the banked direction, and H-ONSET-FULL is read at N = 480 or NOT DECIDED.
+WHAT EACH SEAT HAS SEEN. Both seats: (a) and (b) above. The navigator: zeta on this family at lambda^2 = 5 and 9. Neither seat: any
+figure of Q0 or zeta_K on this family.
+BEYOND REACH. Positivity on the whole window: a finite family gives an upper bound for the least eigenvalue and decides negativity alone.
+Windows above 50 for the count (precision in thousands of digits).
+
+THE SENTENCE FOR EACH OUTCOME.
+H-LADDER HELD at Q0 and zeta_K: "At the control and at the Dedekind zeta function of its field the Weil form on a window has a run of
+very small eigenvalues, about (4 / sqrt 23) lambda^2 of them, the same for both; the two functions differ in the sign of the form and not
+in this run." To FINDINGS and to The Epstein Control Object at its next edition, as observed.
+F1: "The run of very small eigenvalues at the control has zeta's count; it does not depend on the lattice." F2: "The control shows no
+run of very small eigenvalues; the run is a mark of the Euler product." Each to FINDINGS, and a fact item for the criterion paper.
+F3 or F4: the counts are banked as a table and the count law is entered as not found; no sentence for a paper.
+H-ONSET-FULL HELD: "On the full window the control's form is negative from lambda^2 = [the least listed window read negative], against
+933 on two functions." NOT HELD: "On the family computed, the control's form shows no negative direction through lambda^2 = 700; the
+banked onset on two functions stands as the record's figure." Either to the section The figure of Which Structure Confines the Zeros?
+at its next edition.
+CANNOT RUN (the tool does not pass C1 or C2): nothing of Q0 or zeta_K is computed; the registration stands for a later act.
+
+THE ACT THAT COMPUTES IT. The act that computes and banks, after b779, on the author's word. b779 commits this registration alone and computes nothing of it. The navigator's figures are workspace grade until that act banks its own.
