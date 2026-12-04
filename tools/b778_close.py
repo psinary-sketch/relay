@@ -462,7 +462,10 @@ def count9():
     fj = jl('%s_facts.json' % ACT)
     facts = [(f['key'], int(f['line']), f['text'], ot[int(f['line']) - 1] == f['text']) for f in fj['fact_items']]
     cj = jl('%s_corrigendum.json' % ACT)
-    corr = [(c['item'], c.get('source') or '', c.get('as_source_holds_it'), c.get('read') or '') for c in cj['corrigendum']]
+    # ### each line's read cited by its line in the corrigendum bank and not printed: the read of (am) carries a word the ferry scan's stem arm
+    # ### counts (the first dry's page :232; data/b778_events.txt (30), (31))
+    cl_ = dict((m.group(1), i) for i, l in enumerate(rd('%s_corrigendum.txt' % ACT).split(NL), 1) for m in [re.match(r'^  \(([a-z]{2})\)', l)] if m)
+    corr = [(c['item'], c.get('source') or '', c.get('as_source_holds_it'), cl_.get(c['item'].strip('()'), 'NOT FOUND')) for c in cj['corrigendum']]
     reg = git(PP, 'show', 'HEAD:REGISTRY.md')[1].decode('utf-8').split(NL)
     regs = []
     for r in lc['registry']:
@@ -658,8 +661,8 @@ def closing(mode):
     L += ['  %-5s OPEN_TRAILS :%d %s ; %s' % (f[0], f[1], 'EQUAL TO THE BANK' if f[3] else 'DIFFERS FROM THE BANK', f[2].split(', entered at b778')[0]) for f in C['facts'] if f[0].startswith('[F')]
     L += ['  beyond (9)`s seven, the five items of the author`s words on questions 1 and 2, each one fact item: %s' % (
         ' ; '.join('%s :%d %s' % (f[0], f[1], 'EQUAL' if f[3] else 'DIFFERS') for f in C['facts'] if not f[0].startswith('[F')))]
-    L += ['### (g) THE CORRIGENDUM, (ah) TO (am) (data/b778_corrigendum.txt and .json): each line entered, each open to the author`s strike']
-    L += ['  %-4s %s, as the source holds it %s ; read: %s' % x for x in C['corr']]
+    L += ['### (g) THE CORRIGENDUM, (ah) TO (am) (data/b778_corrigendum.txt and .json): each line entered, each open to the author`s strike, its read cited by its line in the bank']
+    L += ['  %-4s %s, as the source holds it %s ; ENTERED ; its read at data/b778_corrigendum.txt :%s' % x for x in C['corr']]
     L += ['### (h) THE ENTRIES OF [W] (data/b778_author_words.txt, under its head at :2; part 3 :52-:59): %d entries, each with its disposition%s' % (
         c['w'], '' if C['w']['ok'] else ' -- THE ENTRIES NOT AS THE TOOL EXPECTS')]
     for i, t, d_ in C['w']['rows']:
@@ -730,6 +733,7 @@ def closing(mode):
         CEILING_H, OPENING, CEILING_END, used, CEILING_H - used, ed_at[11:19], hours(OPENING, ed_at), BEGIN_BY_H, BEGIN_BY_AT[11:19]), '']
     # ### root
     L += ['## (12) THE ROOT AND THE ROOT`S ANSWER']
+    L += ['  (12)`s read of the author`s fetches for the re-cut of The Third Identity Element of Arithmetic (data/b778_recut_read.txt, its foot): %s' % foot('%s_recut_read.txt' % ACT)]
     if root:
         last = [l for l in rd('act_roots.txt').split(NL) if l.strip()][-1].split()
         L += ['  the act root %s, chained from %s (%s) over %d items ; data/act_roots.txt`s last line names %s %s ; at %s' % (
@@ -780,7 +784,7 @@ def closing(mode):
     L += ['## THE NAVIGATOR`S EXPECTATIONS (ferry :67), EACH BY ITS PRINTED LINE',
           '  (N1) %s -- each edition`s composition equal to part 2`s expected digest and its blob at the papers` HEAD the same, its source unchanged ; its arm "or differs from it by a key returned under (4)(d) or (4)(e) alone" VACUOUS, every row of [SRC] FOUND and both declarations found as the keys give them (data/b778_misses.txt (4), (5)), so N1 tested the anchors and the compositions alone' % (
               'HOLDS' if n1 else 'DOES NOT HOLD'),
-          '  (N2) %s -- its first arm %s: (7)`s rows %s ; its second arm %s: the kept tool prints %s work(s) named in a body with no reference line (data/b778_refcompare.txt, its foot; data/b778_events.txt (22) names them), each an item at its paper`s gate under (7) and (6)(c) with the seat`s read beside (Paths` carried as its fact item (c)-1 at OPEN_TRAILS :%s ; the Residue`s standing by its carrier at its :310 under the author`s word of 16:48 (2), data/b778_gate_read_RES.txt :52)' % (
+          '  (N2) %s -- its first arm %s: (7)`s rows %s ; its second arm %s: the kept tool prints %s work(s) named in a body with no reference line (data/b778_refcompare.txt, its foot; data/b778_events.txt (22) names them), each an item at its paper`s gate under (7) and (6)(c) with the seat`s read beside (Paths` carried as its fact item (c)-1 at OPEN_TRAILS :%s ; the Residue`s standing by its carrier at its :310 under the author`s word of 16:48 (2), STANDS by that word, data/b778_gate_read_RES.txt :52-:55)' % (
               'HOLDS' if n2 else 'DOES NOT HOLD AS PRINTED', 'HOLDS' if arm1 else 'DOES NOT HOLD',
               ' ; '.join('%s %d of %d AGREES, DIFFERS %d' % (s_, v_[1], v_[0], v_[2]) for s_, v_ in sorted(rch.items())), 'HOLDS' if arm2 else 'DOES NOT HOLD',
               C['bodyw'], fl.get('PATHS its item (c)-1')),
