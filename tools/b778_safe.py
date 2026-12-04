@@ -68,7 +68,8 @@ PRESEAL = 'data/b778_author_words_preseal.txt'
 WORDS = {
     # ### the author's word on question 1 (data/b778_author_words_preseal.txt :8-:10, appended 17:37:35Z), the answer at transcript :4107
     'PATHS': (PRESEAL, 'data/b778_put_1.json', '"Paths" = "Enter, items carried (Recommended)"', '(6)(c)'),
-    # ### the author's word on question 2 (data/b778_author_words_preseal.txt :12-:14, appended 18:05:04Z), the answer at transcript :4904
+    # ### the author's word on question 2 (data/b778_author_words_preseal.txt :12-:14, appended 18:05:04Z), the answer at transcript :4904; the author's
+    # ### later word, typed in place of the option (the same bank :16-:17), enters it too and gives the fact items their wording; the needle reads the first
     'RES': (PRESEAL, 'data/b778_put_2.json', '"Residue" = "Enter, items carried (Recommended)"', '(6)(c)'),
 }
 CLEAN_WORD = 'My word of 3 December 16:48 for a clean gate stands for this act'   # ### the author's word beginning b778 (PRESEAL :6), for (6)(b)
@@ -524,7 +525,9 @@ def selftest(*a):
          'refused; six papers from a parent of six', lambda: tree_want(['GATE.md', 'E.md', 'P.md'] + list(MAPS), 'E.md', ['N.md'] + list(MAPS))
          == sorted(['GATE.md', 'P.md', 'N.md'] + list(MAPS))
          and sorted(['GATE.md', 'E.md', 'P.md', 'N.md'] + list(MAPS)) != tree_want(['GATE.md', 'E.md', 'P.md'] + list(MAPS), 'E.md', ['N.md'] + list(MAPS))
-         and len(papers_of(tree_want(tree('HEAD'), EARLIER['PATHS'], ['X.md'] + list(MAPS)))) == len(papers_of(tree('HEAD'))) == 6)
+         # ### b778 defect (k): the live arm read EARLIER['PATHS'], which left HEAD's tree when Paths entered (28f0f4f3); it reads each paper not yet entered
+         and len(papers_of(tree('HEAD'))) == 6
+         and all(len(papers_of(tree_want(tree('HEAD'), EARLIER[k], ['X.md'] + list(MAPS)))) == 6 for k in GT.ORDER if k not in done))
     n_ok = sum(1 for _c, ok in cases if ok)
     print('### ### **THE ENTRY TOOL`S CONTROLS: %d OF %d AS WANTED.**' % (n_ok, len(cases)))
     return 0 if n_ok == len(cases) else 1
