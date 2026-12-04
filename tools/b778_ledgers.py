@@ -255,7 +255,7 @@ def run(mode):
         return f[0] if len(f) == 1 else ', '.join(f[:-1]) + ' and ' + f[-1]
 
     def oline(x):
-        cs = [c for c in x['papers'] if c in (x['keys_papers'] or x['papers'])] or x['papers']
+        cs = x['papers']   # ### every paper the item names: :20471 names the Residue and Paths, served in Paths by keys and standing in the Residue's own wording
         kw = ('each key it names applied once (relay `data/b778_editions.txt`)' if x['keys'] else 'no key named')
         return ('THE FACT ITEM AT OPEN_TRAILS :%d CLOSED at b778 under `(R388)`(4)(f), in the words of part 3\'s block [O] (relay '
                 '`data/b778_texts.txt` :%d): %s The %s: %s (%s, the papers\' %s); %s.' % (
@@ -286,7 +286,7 @@ def run(mode):
 
     # ### ERRATA: one line for each edition
     els = [errata_line(c) for c in CODES]
-    er_new = head['ERRATA.md'] + NL + NL.join(els) + NL
+    er_new = head['ERRATA.md'] + NL + (NL + NL).join(els) + NL   # ### each line its own paragraph (the dry of 16:59:49Z joined them, one paragraph in the rendering)
     case(all(NL not in el and not re.search(r'(?m)^##+ ', el) for el in els) and len(els) == 3,
          'the ERRATA additions one line for each edition, no heading of an entry')
 
