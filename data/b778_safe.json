@@ -120,6 +120,128 @@
     ],
     "as_wanted": true
    }
+  },
+  "RES": {
+   "stage": {
+    "at": "2026-12-04T18:15:46Z",
+    "rc": 0,
+    "edition": "phase1.5/proofs/THE_RESIDUE_OF_RH_v2_3.md",
+    "name": "THE_RESIDUE_OF_RH_v2_3.md",
+    "from_head": "28f0f4f303addf3b1cd18aa8634e5cba3888a7f1",
+    "staged_equal": true,
+    "builders": [
+     {
+      "builder": "build_lean_map.py",
+      "rc": 0,
+      "verdict": "### ### **THE MAP OF LEAN: PAPERS 6 ; TABLES 12 ; ROWS 267 ; DECLARATIONS 227 ; CITATIONS 316, BY A SECOND METHOD 316, EQUAL ; REFUSED 0 ; WRITTEN.**",
+      "lines": [
+       "  NOTE A_Place_to_Stand_v6_1.md :1900 K5: ConservationBridge.ConservationHypothesis declared at Bridge/ConservationBridge.lean :21, a line the row does not state",
+       "### ### **THE MAP OF LEAN: PAPERS 6 ; TABLES 12 ; ROWS 267 ; DECLARATIONS 227 ; CITATIONS 316, BY A SECOND METHOD 316, EQUAL ; REFUSED 0 ; WRITTEN.**"
+      ],
+      "as_wanted": true
+     },
+     {
+      "builder": "build_paper_map.py",
+      "rc": 0,
+      "verdict": "### ### **THE MAP BETWEEN PAPERS: PAPERS 6 ; POINTERS 269, INWARD 48, OUTWARD 221 ; BY A SECOND METHOD 269, EQUAL ; WRITTEN.**",
+      "lines": [
+       "  the yield: italic spans 327 ; title-like 138, and whole titles in another case 0 ; heads, lines of their own and steps 12 ; reference entries 144 (inward 0, outward 144, to the paper itself 0) ; short forms 1 ; ambiguous 0 ; rows 269 (inward 48, outward 221) ; by a second method 269",
+       "### ### **THE MAP BETWEEN PAPERS: PAPERS 6 ; POINTERS 269, INWARD 48, OUTWARD 221 ; BY A SECOND METHOD 269, EQUAL ; WRITTEN.**"
+      ],
+      "as_wanted": true
+     }
+    ],
+    "removed": {
+     "name": "THE_RESIDUE_OF_RH_v2_2.md",
+     "bytes": 47622,
+     "sha256": "0492377950668fb51251a4528c7150082ff3c5ed3f5eefd7a66a88825d99cd99",
+     "blob": "cb374d520820359d856a9442c0086cfb0ef9ae85"
+    },
+    "word": {
+     "bank": "data/b778_author_words_preseal.txt",
+     "carrier": "data/b778_put_2.json",
+     "clause": "(6)(c)"
+    },
+    "gate_bank": "data/b778_gate_RES.txt",
+    "papers_in_index": [
+     "A_Place_to_Stand_v6_1.md",
+     "ONE_PAGE_PROOF_v3_1.md",
+     "PATHS_TO_THE_CRITICAL_LINE_v1_3.md",
+     "THE_EPSTEIN_CONTROL_OBJECT_v1_1.md",
+     "THE_RESIDUE_OF_RH_v2_3.md",
+     "THE_UNCONDITIONAL_SURROUND_v1_2.md"
+    ],
+    "maps_rebuilt_to_their_blobs": [
+     "MAP_OF_LEAN.md"
+    ],
+    "items": [
+     {
+      "name": "MAP_BETWEEN_PAPERS.md",
+      "bytes": 81847,
+      "sha256": "8848d69048342c13054923d9ed81421fdcd33fb19ea2d371b531dabe39dc3ba7",
+      "blob": "cddb032218047a10b348cde5371d69975ddd9d20"
+     },
+     {
+      "name": "MAP_OF_LEAN.md",
+      "bytes": 83268,
+      "sha256": "17c585f8aa74239e489c8168e3bfa63d251151b5815d547fed7dd6ac9faefe89",
+      "blob": "90bb78e7b582cd2aeb83920b4be7c0ac5d2a29c6"
+     },
+     {
+      "name": "THE_RESIDUE_OF_RH_v2_3.md",
+      "bytes": 48684,
+      "sha256": "18f714d2aeffd23b23f509dd79770f840136b7e5e04cb13ab9949d2109fd857e",
+      "blob": "53d3eb5c9ac21dd44899c54109e5038e16331f96"
+     }
+    ]
+   },
+   "commit": {
+    "at": "2026-12-04T18:15:56Z",
+    "rc": 0,
+    "sha": "134de1f0b5b0534f3435a29f598cbe6ca7708dff",
+    "parent": "28f0f4f303addf3b1cd18aa8634e5cba3888a7f1",
+    "subject": "Entered by the gate: The Residue of the Riemann Hypothesis (THE_RESIDUE_OF_RH_v2_3.md), in place of THE_RESIDUE_OF_RH_v2_2.md, removed; MAP_OF_LEAN.md and MAP_BETWEEN_PAPERS.md rebuilt whole by the builders committed here",
+    "subject_equal": true,
+    "noreply": true,
+    "branch": "push-b778-safe"
+   },
+   "readback": {
+    "at": "2026-12-04T18:16:26Z",
+    "remote_main": "134de1f0b5b0534f3435a29f598cbe6ca7708dff",
+    "equal": true,
+    "visibility": "PRIVATE",
+    "private": true,
+    "tree": [
+     "A_Place_to_Stand_v6_1.md",
+     "GATE.md",
+     "MAP_BETWEEN_PAPERS.md",
+     "MAP_OF_LEAN.md",
+     "ONE_PAGE_PROOF_v3_1.md",
+     "PATHS_TO_THE_CRITICAL_LINE_v1_3.md",
+     "THE_EPSTEIN_CONTROL_OBJECT_v1_1.md",
+     "THE_RESIDUE_OF_RH_v2_3.md",
+     "THE_UNCONDITIONAL_SURROUND_v1_2.md",
+     "build_lean_map.py",
+     "build_paper_map.py"
+    ],
+    "blobs": {
+     "MAP_BETWEEN_PAPERS.md": "EQUAL",
+     "MAP_OF_LEAN.md": "EQUAL",
+     "THE_RESIDUE_OF_RH_v2_3.md": "EQUAL"
+    },
+    "extra": [],
+    "removed": "THE_RESIDUE_OF_RH_v2_2.md",
+    "removed_absent": true,
+    "papers_inside": [
+     "A_Place_to_Stand_v6_1.md",
+     "ONE_PAGE_PROOF_v3_1.md",
+     "PATHS_TO_THE_CRITICAL_LINE_v1_3.md",
+     "THE_EPSTEIN_CONTROL_OBJECT_v1_1.md",
+     "THE_RESIDUE_OF_RH_v2_3.md",
+     "THE_UNCONDITIONAL_SURROUND_v1_2.md"
+    ],
+    "as_wanted": true
+   }
   }
  },
  "branch": {
@@ -130,5 +252,21 @@
   "branch": "push-b778-safe",
   "as_wanted": true
  },
- "at": "2026-12-04T17:42:55Z"
+ "at": "2026-12-04T18:16:26Z",
+ "restores": [
+  {
+   "at": "2026-12-04T18:14:56Z",
+   "key": "RES",
+   "removed_new": "THE_RESIDUE_OF_RH_v2_3.md",
+   "checked_out": [
+    "THE_RESIDUE_OF_RH_v2_2.md",
+    "MAP_BETWEEN_PAPERS.md"
+   ],
+   "rc": 0,
+   "at_commit": "28f0f4f303addf3b1cd18aa8634e5cba3888a7f1",
+   "clean": true,
+   "earlier_equal": true,
+   "as_wanted": true
+  }
+ ]
 }
