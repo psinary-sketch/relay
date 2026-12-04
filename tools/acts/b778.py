@@ -695,6 +695,10 @@ REQUIRED_BANKS = ('data/b778_misses.txt', 'data/b778_price.txt', 'data/b778_pric
                   'data/b778_refcompare.txt',                                                                            # ### Component 2, (7): the kept reference tool read over part 3 of (R387)'s map by tools/b778_refcompare.py (relay 27e1722a)
                   'data/b778_gate_PATHS.txt', 'data/b778_sweep_PATHS.txt', 'data/b778_gate_read_PATHS.txt',               # ### Component 3, (6): Paths' gate and sweep by tools/b778_gate.py (relay 87496b89), and the seat's read
                   'data/b778_put_1.json',                                                                                # ### Component 3, (6)(c): the question on Paths, by tools/standing/rootprompt.py put
+                  'data/b778_safe.json', 'data/b778_safe.txt',                                                           # ### Component 3, (6)(d): the editions entered by tools/b778_safe.py (relay 1dca41dd), the gated 28f0f4f3
+                  'data/b778_Leveled-Foundations-Safe_push-b778-safe_push_out.txt',                                      # ### Component 3, (6)(d): the gated push's capture by tools/push_gated.sh
+                  'data/b778_gate_RES.txt', 'data/b778_sweep_RES.txt', 'data/b778_gate_read_RES.txt',                   # ### Component 3, (6): the Residue's gate and sweep by tools/b778_gate.py (relay 87496b89), and the seat's read
+                  'data/b778_put_2.json',                                                                                # ### Component 3, (6)(c): the question on the Residue, by tools/standing/rootprompt.py put
                   # ### the template's standing banks follow the slot (checks.tpl :226-:227), the tuple closed there; b773, Component 4 (the Edit tool, 2026-11-30, where b772's slices, replay and two puts stood under b773's name): the act's banks by its components (data/b773_* listed by the Glob tool at 18:32Z, and the banks owed before the lock); no question put before the lock, so no put bank and no answers pair among them; no rules bank this act; the template's standing banks follow
 #⟪END⟫
 #⟪SECTION checks 4⟫

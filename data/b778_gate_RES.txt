@@ -1,0 +1,422 @@
+b778 -- (S)(3) THE GATE, LINES (a) TO (e), FOR RES (The Residue of the Riemann Hypothesis, phase1.5/proofs/THE_RESIDUE_OF_RH_v2_3.md) at 2026-12-04T17:43:14Z, by tools/b778_gate.py through tools/b775_gate.py`s readers
+### the edition: phase1.5/proofs/THE_RESIDUE_OF_RH_v2_3.md, 48684 bytes, sha256 18f714d2aeffd23b, at the papers` HEAD 826eecc7, equal to its working file and to the editions bank`s composition
+### line (c)`s matcher, two versions, each yield printed: b775`s PART_RX (tools/b775_gate.py :59), READ AT AN ABSTRACT: DOES NOT PASS 0 ; b776`s, a numbered table added as a part named beside an abstract, READ AT AN ABSTRACT: DOES NOT PASS 0 ; entries 21 and 21 ; entries whose kind moves 0
+### line (b)`s reach column, two readings, each yield printed: b775`s, by its text`s key and the row`s line in its edition (tools/b775_gate.py :180, :194), NOT IN THE REACH BANK 34 ; b776`s, by the declaration`s kernel, tag and full name in b775`s reach bank (relay data/b775_reach.json, any text`s entry), FOUND 16, UNREACHED 18 ; b775`s text of this paper P13
+
+## (a) STANDARD
+  the title: The Residue of the Riemann Hypothesis
+  the head, for the read:
+    :1 # The Residue of the Riemann Hypothesis
+    :3 SIDE Door research laboratory
+    :5 v2.3, 2026-12-04
+    :7 *The type of the object that would fulfil Weil positivity, what each part supplies alone, and the test at the control.*
+    :9 ---
+    :11 **Summary.** Weil positivity on the class of test functions classK is equivalent to the Riemann Hypothesis, and the equivalence is compiled in Lean (A1). This paper takes that statement in the form Li gave it, a sequence
+    :13 The answers are five.
+    :15 1. Each λ_n is a sum of two computable parts, one from the gamma factor and one from the arithmetic side, and the Hypothesis is the inequality between them at every n (section 2).
+    :16 2. A nonnegative prime side gives the edge of the critical strip and no more. This was tested where it could come out otherwise, at a function whose coefficients are nonnegative and whose zeros are not all on the line; t
+    :17 3. The object that would close the inequality has a type, compiled as a structure of four fields. Over a function field every field is supplied, by Weil. Over ℚ two are supplied and two are not (section 6).
+    :18 4. Each of the two that are not supplied exists apart from the other: a positive pairing with a self-adjoint operator exists without the zeros, and the inequality holds for n up to T² when the zeros to height T are on th
+    :19 5. One compiled statement sets these facts side by side on named premises (section 8).
+    :21 No instance of the type is asserted, here or in the Lean.
+    :23 ---
+  the back matter`s headings: :205 Correspondence ; :237 Statements with no Lean statement ; :260 The reach of each statement ; :272 For readers of the edition of 2 October 2026 ; :291 Glossary ; :305 References
+  canon XXIV`s order: HOLDS ; present CORRESPONDENCE :205, ERRATA :272, GLOSSARY :291, REFERENCES :305 ; absent none
+  the back matter`s sections in other words than the canon`s, for the read: :272 For readers of the edition of 2 October 2026
+  appendices [162] (before the Correspondence) ; Placement none (in the back matter) ; the contribution statement LAST
+  tables in the seven fixed columns 1 ; tables naming a Declaration in another form 0 []
+  banned stems outside the references 0
+  headings with a numeral or a number word, for the read: 2
+    :140 The pairing, the inequality on a range and the Hypothesis in one compiled statement
+    :272 For readers of the edition of 2 October 2026
+
+## (b) STATEMENTS
+  :211 A1 | claim: Weil positivity on classK is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+    principal `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Seam.lean :101 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem h2_sign_iff_rh : h2_sign ↔ RiemannHypothesis :=
+  :212 A2 | claim: Every Li coefficient is nonnegative exactly when the Hypothesis holds | grade: DERIVES | status: equivalent to the Hypothesis
+    principal `SIDEExplicitFormula.LiCriterionBridge.li_nonneg_iff_rh` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/LiCriterionBridge.lean :179 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem li_nonneg_iff_rh : (∀ n : ℕ, 0 ≤ LiCoeff n) ↔ RiemannHypothesis :=
+  :213 A3 | claim: The same, from n = 1, in the form the conservation kernel names | grade: DERIVES | status: equivalent to the Hypothesis; its axioms are not in the print of the build at its tag
+    principal `SIDEExplicitFormula.PageConverses.register4_positivity_liCoeff_iff_rh` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/PageConverses.lean :32 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem register4_positivity_liCoeff_iff_rh : Register4_positivity LiCoeff ↔ RiemannHypothesis :=
+  :214 A4 | claim: The map from a coefficient stream to its Li coefficients is additive | grade: DERIVES, for streams of integers | status: derived; that the stream is the Taylor expansion of log ξ is classical
+    principal `LiLinearMap.lam_add` at SIDE-li-map v0.1.1 (9e02bc00), A TAG, ON MAIN ; LiLinearMap.lean :55 ; the reach: FOUND propext, Quot.sound
+      the record: the axiom print at e8bd373, relay data/b688_axioms_SIDE-li-map_after.txt whole, tied to v0.1.1 (9e02bc00) by b688: data/b688_cut.txt :26-:27; data/b774_axiom_prints.txt :46-:47
+      | theorem lam_add (η η' : Nat → Int) (n : Nat) :
+      |     lam (fun j => η j + η' j) n = lam η n + lam η' n :=
+  :215 A5 | claim: A zero on the line contributes a nonnegative term to each Li coefficient | grade: DERIVES | status: derived
+    principal `SIDELvConservation.PartialPositivity.blTerm_nonneg_of_onLine` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/PartialPositivity.lean :51 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | lemma blTerm_nonneg_of_onLine (z : NontrivialZero) (n : ℕ) (h : z.1.re = 1 / 2) :
+      |     0 ≤ blTerm z n :=
+  :216 B1 | claim: A nonnegative sequence against a nonnegative weight sums to a nonnegative number | grade: DERIVES for the sum | status: derived; its reading as the edge of the strip is classical and cited
+    principal `SIDELvConservation.RegisterPentagon.edge_drift_nonneg` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/ZeroActingPairing.lean :160 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem edge_drift_nonneg {ledger : ℕ → ℝ} {w : ℕ → ℕ → ℝ} {N n : ℕ}
+      |     (hL : ∀ m, 0 ≤ ledger m) (hw : ∀ m, 0 ≤ w m n) :
+      |     0 ≤ driftSum ledger w N n :=
+  :217 B2 | claim: For the model sequence (0, 1, 1, −1, −1) a nonnegative weight exists against which the sum is negative | grade: DERIVES, for the model sequence | status: derived; its axioms are not in the print of the build at its tag
+    principal `SIDELvConservation.RegisterPentagon.edge_drift_neg_for_signNeutral` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/ZeroActingPairing.lean :170 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem edge_drift_neg_for_signNeutral :
+      |     ∃ (w : ℕ → ℕ → ℝ) (N n : ℕ), (∀ m, 0 ≤ w m n) ∧ driftSum dhModelLedger w N n < 0 :=
+  :218 B3 | claim: A sequence whose values over a period sum to zero and are not all zero is not nonnegative | grade: DERIVES | status: derived; its axioms are not in the print of the build at its tag
+    principal `SIDELvConservation.RegisterPentagon.signNeutral_not_eulerConsuming` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/ZeroActingPairing.lean :99 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem signNeutral_not_eulerConsuming {ledger : ℕ → ℝ} {p : ℕ}
+      |     (h : SignNeutralLedger ledger p) : ¬ (∀ m, 0 ≤ ledger m) :=
+  :219 B4 | claim: No zero-acting pairing has such a sequence as its prime side; the model sequence has none | grade: DERIVES, for the model sequence | status: derived; no statement here is about the Davenport–Heilbronn function; its axioms are not in the print of the build at its tag
+    principal `SIDELvConservation.RegisterPentagon.zeroActingPairing_ledger_not_signNeutral` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/ZeroActingPairing.lean :108 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem zeroActingPairing_ledger_not_signNeutral
+      |     {lam_A lam_Z ledger : ℕ → ℝ} {p : ℕ}
+      |     (P : ZeroActingPairing lam_A lam_Z ledger) : ¬ SignNeutralLedger ledger p :=
+    principal `SIDELvConservation.RegisterPentagon.dhModelLedger_no_pairing` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/ZeroActingPairing.lean :132 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem dhModelLedger_no_pairing {lam_A lam_Z : ℕ → ℝ}
+      |     (P : ZeroActingPairing lam_A lam_Z dhModelLedger) : False :=
+  :220 C1 | claim: The control has a zero off the line | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/OffZero/SP4.lean :32 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_offline_zero : ∃ ρ ∈ zqZeroConfig.carrier, ρ.re ≠ 1 / 2 :=
+  :221 C2 | claim: The coefficients of the control's logarithmic derivative are not all nonnegative; the von Mangoldt function is nonnegative | grade: DERIVES; the second restates Mathlib's statement | status: derived
+    principal `SIDEExplicitFormula.Schema.ZQ.cQ_not_nonneg` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/Mechanism/CoeffSign.lean :291 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem cQ_not_nonneg : ¬ (∀ n : ℕ, 0 ≤ cQ n) :=
+    principal `SIDEExplicitFormula.Schema.ZQ.vonMangoldt_nonneg_control` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/Mechanism/CoeffSign.lean :301 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem vonMangoldt_nonneg_control (n : ℕ) : 0 ≤ ArithmeticFunction.vonMangoldt n :=
+  :222 T1 | claim: The type of a zero-acting pairing | grade: definition | status: definition; no instance is asserted; its field 1 is stated on real parts; its axioms are not in the print of the build at its tag
+    principal `SIDELvConservation.RegisterPentagon.ZeroActingPairing` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/ZeroActingPairing.lean :37 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | structure ZeroActingPairing (lam_A lam_Z ledger : ℕ → ℝ) : Prop where
+  :223 T2 | claim: An object of the type gives the Hypothesis | grade: INTERFACES on two premises: the inequality gives the nonnegativity of λ; Li's criterion | status: holds on the two premises; the second is compiled at the Li coefficients (T3)
+    principal `SIDELvConservation.RegisterPentagon.zeroActingPairing_to_RH` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/ZeroActingPairing.lean :65 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem zeroActingPairing_to_RH {lam_A lam_Z ledger lam : ℕ → ℝ}
+      |     (inequalityToPositivity :
+      |       Register4_channelInequality lam_A lam_Z → Register4_positivity lam)
+      |     (liCriterion : Register4_positivity lam → RiemannHypothesis)
+      |     (P : ZeroActingPairing lam_A lam_Z ledger) :
+      |     RiemannHypothesis :=
+  :224 T3 | claim: Li's criterion at the Li coefficients, in the form T2 takes | grade: DERIVES | status: derived; the definition is restated from the conservation kernel, the two kernels sharing no toolchain; its axioms are not in the print of the build at its tag
+    principal `SIDEExplicitFormula.ResidueDischarge.register4_positivity_liCoeff_imp_rh` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/ResidueDischarge.lean :41 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem register4_positivity_liCoeff_imp_rh : Register4_positivity LiCoeff → RiemannHypothesis :=
+  :225 T4 | claim: The squares do not contain the real part of every zero | grade: INTERFACES on the premise that ζ has a zero strictly inside the strip | status: holds on the premise, which is compiled in the criterion's kernel (Z1)
+    principal `SIDELvConservation.RegisterPentagon.certifiedInput_not_zeroRealizing` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/RegisterPentagon.lean :341 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem certifiedInput_not_zeroRealizing
+      |     (nontrivialZeroInStrip : NontrivialZeroExistsInStrip) :
+      |     ¬ RealizesXiZeros certifiedInputSpectrum :=
+    principal `SIDELvConservation.RegisterPentagon.distinctFromInput_discharged` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/ZeroActingPairing.lean :76 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem distinctFromInput_discharged
+      |     (nontrivialZeroInStrip : NontrivialZeroExistsInStrip) :
+      |     ¬ RealizesXiZeros certifiedInputSpectrum :=
+  :226 Z1 | claim: ζ has a zero on the line with ordinate between 12 and 16 | grade: DERIVES | status: derived; the premise of T4 in the conservation kernel's own form is not yet restated beside it
+    principal `SIDEExplicitFormula.Schema.ZetaBox.zeta_box` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZetaBox/Box.lean :21 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zeta_box : ∃ ρ : ℂ, riemannZeta ρ = 0 ∧ ρ.re = 1 / 2 ∧ (12 : ℝ) < ρ.im ∧ ρ.im < 16 :=
+  :227 T5 | claim: Which fields are supplied over ℚ | grade: ENCODES-CONCLUSION: a table defined in the file is read back | status: not compiled as a consequence; the account is section 6's, with Weil (1948) cited; its axioms are not in the print of the build at its tag
+    principal `SIDELvConservation.RegisterPentagon.transfer_obstruction_is_the_two_geometric_clauses` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/ZeroActingPairing.lean :243 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem transfer_obstruction_is_the_two_geometric_clauses :
+      |     transfersToRationals PairingClause.zeroActing = false
+      |     ∧ transfersToRationals PairingClause.yieldsInequality = false
+      |     ∧ transfersToRationals PairingClause.eulerConsuming = true
+      |     ∧ transfersToRationals PairingClause.distinctFromInput = true :=
+    principal `SIDELvConservation.RegisterPentagon.exactly_two_clauses_obstruct` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/ZeroActingPairing.lean :251 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem exactly_two_clauses_obstruct :
+      |     (List.filter (fun c => ! transfersToRationals c)
+      |       [PairingClause.zeroActing, PairingClause.yieldsInequality,
+      |        PairingClause.eulerConsuming, PairingClause.distinctFromInput]).length = 2 :=
+  :228 T6 | claim: The type of the object X; an instance gives a zero-acting pairing and the Hypothesis | grade: definition; INTERFACES on the premises of T2 and T4 | status: no instance is asserted; the axioms of `SIDELvConservation.RegisterPentagon.XRealization`, `SIDELvConservation.RegisterPentagon.xRealization_to_zeroActingPairing` are not in the print of the build at its tag
+    principal `SIDELvConservation.RegisterPentagon.XRealization` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/ZeroActingPairing.lean :354 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | structure XRealization (lam_A lam_Z ledger : ℕ → ℝ) : Prop where
+    principal `SIDELvConservation.RegisterPentagon.xRealization_to_zeroActingPairing` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/ZeroActingPairing.lean :366 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem xRealization_to_zeroActingPairing {lam_A lam_Z ledger : ℕ → ℝ}
+      |     (nontrivialZeroInStrip : NontrivialZeroExistsInStrip)
+      |     (X : XRealization lam_A lam_Z ledger) :
+      |     ZeroActingPairing lam_A lam_Z ledger :=
+    principal `SIDELvConservation.RegisterPentagon.xRealization_to_RH` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/ZeroActingPairing.lean :376 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem xRealization_to_RH {lam_A lam_Z ledger lam : ℕ → ℝ}
+      |     (nontrivialZeroInStrip : NontrivialZeroExistsInStrip)
+      |     (inequalityToPositivity :
+      |       Register4_channelInequality lam_A lam_Z → Register4_positivity lam)
+      |     (liCriterion : Register4_positivity lam → RiemannHypothesis)
+      |     (X : XRealization lam_A lam_Z ledger) :
+      |     RiemannHypothesis :=
+  :229 T7 | claim: The theta function's kernel is the heat trace of the squares, a nonnegative sequence | grade: DERIVES | status: derived
+    principal `SIDELvConservation.C5_input_at_Phi` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/CouplingsAtPhi.lean :237 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem C5_input_at_Phi : C5_input Phi :=
+  :230 T8 | claim: The identity pairing and the diagonal of squares meet every condition of field 1 but the last | grade: DERIVES on the premise of T4 | status: holds on the premise, which is compiled in the criterion's kernel (Z1); its axioms are not in the print of the build at its tag
+    principal `SIDELvConservation.RegisterPentagon.positivity_free_obstruction_is_zeroRealization` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/ZeroActingPairing.lean :267 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem positivity_free_obstruction_is_zeroRealization
+      |     (nontrivialZeroInStrip : NontrivialZeroExistsInStrip) :
+      |     (∃ pairing T : ℕ → ℕ → ℝ,
+      |         (∀ i j, pairing i j = pairing j i)
+      |       ∧ (∀ i, 0 < pairing i i)
+      |       ∧ (∀ i j, pairing i i * T i j = pairing j j * T j i)
+      |       ∧ (∀ n, T n n = certifiedInputSpectrum n))
+      |     ∧ ¬ RealizesXiZeros certifiedInputSpectrum :=
+  :231 F1 | claim: λ_n ≥ 0 for 1 ≤ n ≤ ⌊2T²⌋ | grade: ENCODES-CONCLUSION: its third premise is the conclusion given its second | status: not a derivation; an order is entered in *Balance and Positivity*
+    principal `SIDELvConservation.PartialPositivity.partialPositivity_finiteRange` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/PartialPositivity.lean :140 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem partialPositivity_finiteRange
+      |     (T : ℝ) (lam : ℕ → ℝ) (low : Finset NontrivialZero) (tail : ℕ → ℝ)
+      |     (hV : VerifiedZerosTo T) (hEF : ExplicitFormulaDecomp lam low tail T)
+      |     (hTail : TailBoundPremise low tail T) :
+      |     ∀ n : ℕ, 1 ≤ n → n ≤ N₀ T → 0 ≤ lam n :=
+  :232 F2 | claim: F1 carried to the channel inequality; a wider range gives a narrower | grade: the first inherits F1's grade: ENCODES-CONCLUSION; the second DERIVES | status: not a derivation; derived; its axioms are not in the print of the build at its tag
+    principal `SIDELvConservation.RegisterPentagon.certifiedPartialInhabitant` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/ZeroActingPartial.lean :66 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem certifiedPartialInhabitant
+      |     (T : ℝ) (lam_A lam_Z lam : ℕ → ℝ)
+      |     (low : Finset NontrivialZero) (tail : ℕ → ℝ)
+      |     (hdecomp : ∀ n, lam n = lam_A n + lam_Z n)
+      |     (hV : VerifiedZerosTo T)
+      |     (hEF : ExplicitFormulaDecomp lam low tail T)
+      |     (hTail : TailBoundPremise low tail T) :
+      |     PartialChannelInequality lam_A lam_Z (N₀ T) :=
+    principal `SIDELvConservation.RegisterPentagon.partial_mono` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/ZeroActingPartial.lean :39 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem partial_mono {lam_A lam_Z : ℕ → ℝ} {N M : ℕ} (hMN : M ≤ N)
+      |     (h : PartialChannelInequality lam_A lam_Z N) :
+      |     PartialChannelInequality lam_A lam_Z M :=
+  :233 F3 | claim: The bound is ⌊2T²⌋, and it is monotone in T | grade: the bound is the definition; the monotonicity DERIVES | status: definition; derived; its axioms are not in the print of the build at its tag
+    principal `SIDELvConservation.RegisterPentagon.coverage_boundary_exact` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/ZeroActingPartial.lean :79 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem coverage_boundary_exact (T : ℝ) : N₀ T = ⌊2 * T ^ 2⌋₊ :=
+    principal `SIDELvConservation.RegisterPentagon.detection_threshold_mono` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/ZeroActingPartial.lean :95 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem detection_threshold_mono {T₁ T₂ : ℝ} (h0 : 0 ≤ T₁) (h : T₁ ≤ T₂) : N₀ T₁ ≤ N₀ T₂ :=
+  :234 R1 | claim: A pairing on the squares, the inequality on a range and the Hypothesis from a zero-acting pairing, in one statement | grade: INTERFACES on the seven premises of section 8; its middle conclusion ENCODES-CONCLUSION through F1 | status: the first and third conclusions hold on their premises; the middle is assumed; that neither part alone gives the Hypothesis is this paper's reading
+    principal `SIDELvConservation.RegisterPentagon.residue_irreducible` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/ZeroActingPartial.lean :111 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem residue_irreducible
+      |     {lam_A lam_Z lam : ℕ → ℝ} {low : Finset NontrivialZero} {tail : ℕ → ℝ} {T : ℝ}
+      |     (hZero : NontrivialZeroExistsInStrip)
+      |     (hdecomp : ∀ n, lam n = lam_A n + lam_Z n)
+      |     (hV : VerifiedZerosTo T) (hEF : ExplicitFormulaDecomp lam low tail T)
+      |     (hTail : TailBoundPremise low tail T)
+      |     (inequalityToPositivity : Register4_channelInequality lam_A lam_Z → Register4_positivity lam)
+      |     (liCriterion : Register4_positivity lam → RiemannHypothesis) :
+      |     (¬ RealizesXiZeros certifiedInputSpectrum)
+      |     ∧ PartialChannelInequality lam_A lam_Z (N₀ T)
+      |     ∧ (∀ ledger : ℕ → ℝ, ZeroActingPairing lam_A lam_Z ledger → RiemannHypothesis) :=
+  :235 T9 | claim: What each of four assets of the programme realizes | grade: ENCODES-CONCLUSION: a classification defined in the file is read back | status: a record of the programme's assets; not cited in the body as a result; its axioms are not in the print of the build at its tag
+    principal `SIDELvConservation.RegisterPentagon.no_asset_realizes_zeroSpectrum` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/ZeroActingPairing.lean :327 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem no_asset_realizes_zeroSpectrum (a : RealizationAsset) :
+      |     assetRealizes a ≠ RealizesWhat.zeroSpectrum :=
+    principal `SIDELvConservation.RegisterPentagon.location_owned_spectrum_not` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/ZeroActingPairing.lean :333 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem location_owned_spectrum_not :
+      |     assetRealizes RealizationAsset.berryKeatingIndicial = RealizesWhat.location
+      |     ∧ ∀ a, assetRealizes a ≠ RealizesWhat.zeroSpectrum :=
+
+## (c) SOURCES, for the read
+  :307 A LINE SAYS WHERE IT WAS READ | E. Bombieri and J. C. Lagarias, *Complements to Li's criterion for the Riemann hypothesis*, J. Number Theory 77 (1999), 274–287. Read at text: §1, where Li's criterion is stated, §2, where it is derived, §3, which restates Weil's explicit f
+      :307 Read at text: §1, where Li's criterion is stated, §2, where it is derived, §3, which restates Weil's explicit formula, and §4, Weil's criterion.
+      :241 Li 1997, Theorem 1, and Bombieri and Lagarias 1999, §§1 and 2, each read at text;
+  :308 NOT READ | J. B. Conrey and X.-J. Li, *A note on some positivity conditions related to zeta and L-functions*, Internat. Math. Res. Notices 2000, no. 18; arXiv:math/9812166v1. Read at text in the arXiv version: the Introduction, Theorems 1 and 2, and §
+      :308 Read at text in the arXiv version: the Introduction, Theorems 1 and 2, and §3, where values computed numerically show that de Branges's positivity conditions fail for the spaces attached to ξ and to L(s, χ₄).
+      :308 The printing of 2000 was not read.
+      :252 Conrey and Li, read at text in the arXiv version: §3, by values computed numerically |
+  :309 NOT READ | H. Davenport and H. Heilbronn, *On the zeros of certain Dirichlet series*, J. London Math. Soc. 11 (1936), 181–185 and 307–312. Read at text: the opening page of the earlier note (p. 181), from the author's image. The rest of the two notes 
+      :309 Read at text: the opening page of the earlier note (p.
+      :309 The rest of the two notes was not read;
+  :310 CITED THROUGH A PAPER READ | A. Grothendieck, *Sur une note de Mattuck–Tate*, J. Reine Angew. Math. 200 (1958), 208–215. Read whole from its scan: §1 says that Mattuck and Tate derive Weil's inequality from the Riemann–Roch theorem for surfaces, and its Theorem 1.1 giv
+      :310 The inequality of Castelnuovo and Severi is cited through it.
+  :311 A LINE SAYS WHERE IT WAS READ | J. Hadamard, *Sur la distribution des zéros de la fonction ζ(s) et ses conséquences arithmétiques*, Bull. Soc. Math. France 24 (1896), 199–220. Read at text: §§4 and 5.
+      :311 Read at text: §§4 and 5.
+      :243 no zero on Re s = 1: Hadamard and de la Vallée Poussin 1896, the latter read at the statement of its object;
+  :312 A LINE SAYS WHERE IT WAS READ | E. Bombieri and A. Ghosh, *Around the Davenport–Heilbronn function*, Russian Math. Surveys 66:2 (2011). Read at content in the programme's bank of its sentences (relay data/b755_literature.txt :77–:127): §5.1, Theorem 7, Table 1 and §9.
+      :312 Read at content in the programme's bank of its sentences (relay data/b755_literature.txt :77–:127): §5.1, Theorem 7, Table 1 and §9.
+  :313 CITED THROUGH A PAPER READ | L. de Branges, *Hilbert Spaces of Entire Functions*, Prentice-Hall, 1968. Not read; cited through Lagarias, whose §2 reviews the theory and gives this book for the precise statements.
+      :313 Not read;
+      :313 cited through Lagarias, whose §2 reviews the theory and gives this book for the precise statements.
+  :314 NOT READ | J. C. Lagarias, *Hilbert spaces of entire functions and Dirichlet L-functions*, in *Frontiers in Number Theory, Physics, and Geometry I*, Springer, 2006, 365–377 (the volume and pages as the author's own list of his papers gives them). Read
+      :314 Read at text in the author's file of 13 pages, from page images: the Summary, §1 and the opening of §2, where a de Branges space comes with the operator of multiplication by the variable, symmetric and closed, with a family of self-adjoint extensions when its 
+      :314 The printed volume was not read.
+      :251 Lagarias 2006, Lemma 6.1, read at text |
+      :257 Lagarias, his introduction, the sentence after (1.16), read at its text;
+  :315 READ AT CONTENT, BY THE BIBLIOGRAPHY | J. B. Keiper, *Power series expansions of Riemann's ξ function*, Math. Comp. 58 (1992), 765–773. Read whole, at the page images of the author's file.
+      BIBLIOGRAPHY.md: | `Keiper1992` | J. B. Keiper, Power series expansions of Riemann's xi function, Mathematics of Computation 58 (1992), no. 198, 765-773 | `READ-AT-CONTENT (NAVIGATOR-SIDE)` — Read whole, at the page images of the author's file. What the programme takes from it: the coefficients later named for Keipe
+  :316 NOT READ | C.-J. de la Vallée Poussin, *Recherches analytiques sur la théorie des nombres premiers*, Ann. Soc. Sci. Bruxelles 20 (1896), 183–256. Read at text in the offprint of 1897, from page images: its Première Partie, §§1 to 11, where its object 
+      :316 Read at text in the offprint of 1897, from page images: its Première Partie, §§1 to 11, where its object is stated, that ζ(s) has no root of the form 1 + βi.
+      :316 The chapter that holds the proof was not read.
+      :243 no zero on Re s = 1: Hadamard and de la Vallée Poussin 1896, the latter read at the statement of its object;
+  :317 A LINE SAYS WHERE IT WAS READ | E. C. Titchmarsh, *The Theory of the Riemann Zeta-function*, 2nd ed., revised by D. R. Heath-Brown, Oxford University Press, 1986. Read at text: §§3.1 to 3.3, where Hadamard and de la Vallée Poussin are credited, independently and in 1896, 
+      :317 Read at text: §§3.1 to 3.3, where Hadamard and de la Vallée Poussin are credited, independently and in 1896, with the theorem that ζ has no zero on the line σ = 1, and de la Vallée Poussin's argument is given in the form now deduced from 3 + 4 cos φ + cos 2φ ≥
+      :243 the region: Titchmarsh, Chapter III, read at text |
+  :318 A LINE SAYS WHERE IT WAS READ | J. C. Lagarias, *Zero spacing distributions for differenced L-functions*, arXiv:math/0601653v2 (2006), a preprint. Read at text: Lemma 6.1, which states that E_h(z) = ξ(1/2 + h − iz) is a de Branges structure function for h ≥ 1/2, and for e
+      :318 Read at text: Lemma 6.1, which states that E_h(z) = ξ(1/2 + h − iz) is a de Branges structure function for h ≥ 1/2, and for every h ≠ 0 if the Riemann Hypothesis holds.
+      :251 Lagarias 2006, Lemma 6.1, read at text |
+      :257 Lagarias, his introduction, the sentence after (1.16), read at its text;
+  :319 READ AT AN ABSTRACT AND A PART NAMED BESIDE IT: FOR THE READ | X.-J. Li, *The positivity of a sequence of numbers and the Riemann hypothesis*, J. Number Theory 65 (1997), 325–333. Read at text: the abstract and Theorem 1.
+      :319 Read at text: the abstract and Theorem 1.
+      :241 Li 1997, Theorem 1, and Bombieri and Lagarias 1999, §§1 and 2, each read at text;
+      :252 Conrey and Li, read at text in the arXiv version: §3, by values computed numerically |
+  :320 NOT READ | D. J. Platt and T. S. Trudgian, *The Riemann hypothesis is true up to 3·10¹²*, Bull. London Math. Soc. 53 (2021), 792–797. Read at text in the arXiv version, arXiv:2004.09765v1, whole: its Theorem 1 states that the lowest 12 363 153 437 138
+      :320 Read at text in the arXiv version, arXiv:2004.09765v1, whole: its Theorem 1 states that the lowest 12 363 153 437 138 nontrivial zeros have real part 1/2.
+      :320 The printing was not read.
+  :321 NOT READ | A. Selberg, *Harmonic analysis and discontinuous groups in weakly symmetric Riemannian spaces with applications to Dirichlet series*, J. Indian Math. Soc. 20 (1956), 47–87. Read at text in a Russian translation: the opening, where the trace
+      :321 Read at text in a Russian translation: the opening, where the trace formula is presented as a generalization of Poisson's summation formula, and the list of properties of the zeta function Z(s;
+      :321 The English printing was not read.
+      :250 Selberg 1956, read at text in a Russian translation |
+  :322 A LINE SAYS WHERE IT WAS READ | J. C. Lagarias, *Li coefficients for automorphic L-functions*, arXiv:math/0404394v4 (version of May 2005), a preprint. Read at text: the introduction, with the sentence after (1.16).
+      :322 Read at text: the introduction, with the sentence after (1.16).
+      :257 Lagarias, his introduction, the sentence after (1.16), read at its text;
+  :323 A LINE SAYS WHERE IT WAS READ | S. Omar, R. Ouni and K. Mazhouda, *On the zeros of Dirichlet L-functions*, arXiv:1507.03431v1 (2015), a preprint. Read at text: Proposition 1, its proof and the remark after it.
+      :323 Read at text: Proposition 1, its proof and the remark after it.
+      :257 Omar, Ouni and Mazhouda, their Proposition 1 and its proof, read at its text.
+  :324 READ AT AN ABSTRACT AND A PART NAMED BESIDE IT: FOR THE READ | T. S. Trudgian, *An improved upper bound for the argument of the Riemann zeta-function on the critical line II*, arXiv:1208.5846v2 (2012), a preprint. Read at text: the abstract and Corollary 1.
+      :324 Read at text: the abstract and Corollary 1.
+      :255 Trudgian, Corollary 1, read at its text: for T ≥ T₀ ≥ e, \|N(T) − (T/2π) log(T/2πe) − 7/8\| ≤ 0.111 log T + 0.275 log log T + 2.450 + 0.2/T₀, which gives more than is used |
+  :325 A LINE SAYS WHERE IT WAS READ | A. Voros, *Sharpenings of Li's criterion for the Riemann hypothesis*, Math. Phys. Anal. Geom. 9 (2006), 53–63; arXiv:math/0506326. Read at text in the arXiv version, v2.
+      :325 Read at text in the arXiv version, v2.
+  :326 A LINE SAYS WHERE IT WAS READ | A. Weil, *Sur les courbes algébriques et les variétés qui s'en déduisent*, Hermann, 1948. Read at text: Théorème 10 and §IV, no. 22.
+      :326 Read at text: Théorème 10 and §IV, no.
+  :327 NOT READ | A. Weil, *Sur les « formules explicites » de la théorie des nombres premiers*, Meddelanden Fran Lunds Univ. Mat. (dédié à M. Riesz) (1952), 252–265. Read in the English translation of Balsam (2012), as the author transcribed it; the printin
+      :327 the printing of 1952 was not read.
+
+## (c) BESIDE IT ((R388)(6)(a)): THE PAPER`S SECTION OF (7)`S BANK, relay data/b778_refcompare.txt (26165 bytes, sha256 16a67eae9d93bea4), whole
+  | ## RESIDUE v2.3 (phase1.5/proofs/THE_RESIDUE_OF_RH_v2_3.md, its References from :305, the body to :204): ROWS 21 ; AGREES 21 ; DIFFERS 0 ; NOT IN THE MAP 0
+  |   :307 E. Bombieri and J. C. Lagarias, *Complements to | MAP Bombieri and Lagarias = b776:SRC-1 | SRC-1 FOUND in data/b776_sources.json (153,458 bytes, 7c7113308ba8a12f) | THE LINE: READ AT TEXT | AGREES
+  |   :308 J. B. Conrey and X.-J. Li, *A note | MAP Conrey and Li = b777:SRC-R11 | SRC-R11 FOUND in data/b777_sources.json (133,850 bytes, bdb68ede69e41939) | THE LINE: READ IN ANOTHER PRINTING | AGREES
+  |   :309 H. Davenport and H. Heilbronn, *On the zeros | MAP Davenport and Heilbronn = b776:SRC-9, carrier Bombieri and Ghosh (the carrier the paper's line names, which part 3 of (R387) left out) | SRC-9 FOUND in data/b776_sources.json (183,866 bytes, f775601c7db3d1a0, 3,532,693 bytes, 00818b7337e3e10d) | THE LINE: READ AT TEXT, IN PART ; ITS CARRIER :312 | AGREES
+  |   :310 A. Grothendieck, *Sur une note de Mattuck–Tate*, J. | MAP Grothendieck = b776:SRC-38 | SRC-38 FOUND in data/b776_sources.json (1,026,599 bytes, fa9e25ed1a4589b4) | THE LINE: READ WHOLE | AGREES
+  |   :311 J. Hadamard, *Sur la distribution des zéros de | MAP Hadamard = T3 | SRC-T3 FOUND in data/b778_sources.json (1,505,641 bytes, 7620c7875b938e80) | THE LINE: READ AT TEXT | AGREES
+  |   :312 E. Bombieri and A. Ghosh, *Around the Davenport–Heilbronn | MAP Bombieri and Ghosh = bank: data/b755_literature.txt :77-:127 | relay data/b755_literature.txt :77-:127, tracked, 310 lines, the line names it | THE LINE: READ AT CONTENT IN A BANK OF ITS SENTENCES | AGREES
+  |   :313 L. de Branges, *Hilbert Spaces of Entire Functions*, | MAP de Branges = none, carrier Lagarias | NO ROW (THE MAP`S WORDS) | THE LINE: NOT READ ; ITS CARRIER :314, :318, :322 | AGREES
+  |   :314 J. C. Lagarias, *Hilbert spaces of entire functions | MAP Lagarias, Hilbert spaces = b777:SRC-R20 | SRC-R20 FOUND in data/b777_sources.json (214,776 bytes, 5e0cef3b22b4bce0) | THE LINE: READ IN ANOTHER PRINTING, IN PART | AGREES
+  |   :315 J. B. Keiper, *Power series expansions of Riemann's | MAP Keiper = b776:SRC-46 | SRC-46 FOUND in data/b776_sources.json (755,216 bytes, c822ec710fe0967e) | THE LINE: READ WHOLE | AGREES
+  |   :316 C.-J. de la Vallée Poussin, *Recherches analytiques sur | MAP de la Vallée Poussin = b777:SRC-R14 | SRC-R14 FOUND in data/b777_sources.json (9,366,319 bytes, bde50176b20a2a5a) | THE LINE: READ IN ANOTHER PRINTING, IN PART | AGREES
+  |   :317 E. C. Titchmarsh, *The Theory of the Riemann | MAP Titchmarsh = b777:SRC-R26 | SRC-R26 FOUND in data/b777_sources.json (8,240,663 bytes, ee495ba7e6b7af47) | THE LINE: READ AT TEXT | AGREES
+  |   :318 J. C. Lagarias, *Zero spacing distributions for differenced | MAP Lagarias, Zero spacing = b777:SRC-R12 | SRC-R12 FOUND in data/b777_sources.json (242,101 bytes, a4d023226c182745) | THE LINE: READ AT TEXT | AGREES
+  |   :319 X.-J. Li, *The positivity of a sequence of | MAP Li = b777:SRC-R15 | SRC-R15 FOUND in data/b777_sources.json (729,247 bytes, 0b0adf938da8a773) | THE LINE: READ AT TEXT | AGREES
+  |   :320 D. J. Platt and T. S. Trudgian, *The | MAP Platt and Trudgian = b777:SRC-R25 | SRC-R25 FOUND in data/b777_sources.json (133,056 bytes, 3362f66af9fa9373) | THE LINE: READ IN ANOTHER PRINTING | AGREES
+  |   :321 A. Selberg, *Harmonic analysis and discontinuous groups in | MAP Selberg = b777:SRC-R21 | SRC-R21 FOUND in data/b777_sources.json (1,511,493 bytes, ae262fdbe4949b25) | THE LINE: READ IN A TRANSLATION | AGREES
+  |   :322 J. C. Lagarias, *Li coefficients for automorphic L-functions*, | MAP Lagarias, Li coefficients = b776:SRC-24 | SRC-24 FOUND in data/b776_sources.json (423,379 bytes, 86f3d3c49f5a889f) | THE LINE: READ AT TEXT | AGREES
+  |   :323 S. Omar, R. Ouni and K. Mazhouda, *On | MAP Omar, Ouni and Mazhouda = b777:SRC-R6 | SRC-R6 FOUND in data/b777_sources.json (440,106 bytes, 64bfbcd89c5dce1f) | THE LINE: READ AT TEXT | AGREES
+  |   :324 T. S. Trudgian, *An improved upper bound for | MAP Trudgian = b777:SRC-R16 | SRC-R16 FOUND in data/b777_sources.json (185,142 bytes, 274b3a0a14d79400) | THE LINE: READ AT TEXT | AGREES
+  |   :325 A. Voros, *Sharpenings of Li's criterion for the | MAP Voros = b776:SRC-34 | SRC-34 FOUND in data/b776_sources.json (178,832 bytes, dd360dab4379590e) | THE LINE: READ IN ANOTHER PRINTING | AGREES
+  |   :326 A. Weil, *Sur les courbes algébriques et les | MAP Weil, Sur les courbes = b776:SRC-35 | SRC-35 FOUND in data/b776_sources.json (586,463 bytes, f68899a91a569a41) | THE LINE: READ AT TEXT | AGREES
+  |   :327 A. Weil, *Sur les « formules explicites » | MAP Weil 1952 = BIBLIOGRAPHY Weil1952 | BIBLIOGRAPHY.md key `Weil1952` at :199 (the papers` HEAD) | THE LINE: READ IN A TRANSLATION | AGREES
+  |   THE MAP`S ENTRIES WITH NO LINE: none
+  |   THE WORKS THE BODY NAMES (11; with no reference line 1) ; THE MATCHERS` YIELD: version 1 (one or two names beside a year, a possessive with a year, an arXiv number) 9, with no reference line 0 ; version 2 (and lists with particles, each name alone, works by a possessive, lists with no year) 11, with no reference line 1:
+  |     :41 Li 1997 -- HAS A LINE AT :319 [v1]
+  |     :41 Bombieri and Lagarias 1999 -- HAS A LINE AT :307 [v1]
+  |     :47 Voros 2006 -- HAS A LINE AT :325 [v1]
+  |     :57 Hadamard and Poussin 1896 -- EACH NAME HAS ITS OWN LINE: Hadamard at :311 ; Poussin at :316 [v2]
+  |     :114 Weil 1948 -- HAS A LINE AT :326 [v1]
+  |     :114 Castelnuovo and Severi (no year) -- NO LINE HOLDS THEM ALL: Castelnuovo NO REFERENCE LINE ; Severi NO REFERENCE LINE [v2]
+  |     :130 Platt and Trudgian 2021 -- HAS A LINE AT :320 [v1]
+  |     :132 Keiper 1992 -- HAS A LINE AT :315 [v1]
+  |     :132 Omar and Ouni and Mazhouda (no year) -- HAS A LINE AT :323 [v2]
+  |     :136 Lagarias 2006 -- HAS A LINE AT :314, :318 [v1]
+  |     :136 Conrey and Li 2000 -- HAS A LINE AT :308 [v1]
+  |   THE REFERENCE LINES NONE OF WHOSE BODY LINES NAMES ALL THEIR AUTHORS (3):
+  |     :310 A. Grothendieck, *Sur une note de
+  |     :312 E. Bombieri and A. Ghosh, *Around -- THE CARRIER OF :309
+  |     :317 E. C. Titchmarsh, *The Theory of
+  line (c)`s entries of a kind that says neither where it was read nor the paper read, for the read: 7 ; :308 NOT READ ; :309 NOT READ ; :314 NOT READ ; :316 NOT READ ; :320 NOT READ ; :321 NOT READ ; :327 NOT READ
+## (d) THE FRAME: FP-13, part 3 of (R387) :51 (relay data/b777_texts.txt), standing by part 3 of (R388)`s block [FP] (relay data/b778_texts.txt :21), banked here with the entry and printed in no paper
+  This paper serves the fourth step in Li's form and tests it at the fifth. It splits each Li coefficient into a part from the gamma factor and a part from the arithmetic side, so that the Hypothesis is the inequality between them at every n (§2); it shows that a nonnegative prime side reaches the edge of the strip and no further, and tests that at the control, with the outcome predicted before the computation (§§3 and 4). It gives the type of the object that would carry the located statement, four fields of which a function field supplies all and ℚ supplies two (§6), and what each missing part supplies alone, among them the Li coefficients positive for n up to T² when the zeros to height T are on the line, by a written proof (§7 and Appendix A). It leaves the three opening steps to A Place to Stand and the compiled equivalence to Weil Positivity Is Equivalent to the Riemann Hypothesis.
+## (e) MUTUAL LIGHT: banked for the read, relay data/b778_sweep_RES.txt; the papers inside at the clone`s 28f0f4f3, its own earlier edition (THE_RESIDUE_OF_RH_v2_2.md) set apart: *A Place to Stand* ; *Weil positivity is equivalent to the Riemann Hypothesis: the criterion compiled in Lean, with a control it detects* ; *Paths to the critical line* ; *The Epstein control object at discriminant −23* ; *The Unconditional Surround of ξ* ; its verdict: THE SWEEP FOR TEXT RES: PAPERS INSIDE 5 ; (i) DECLARATIONS BOTH CITE 27 ; (ii) POINTERS 24 (THE SECTION BENEATH NAMED 12, BY WORDS SHARED 10, THE HEAD 2) ; (iii) TERMS IN BOTH 14, NEAR 1 ; (iv) SENTENCES MATCHED 8 OF 493, CLAIMS MET 2 OF 16 ; THE ENTERING PAPER`S ROWS REFUSED 0 ; IT DECIDES NOTHING
+  (6)(a): THE SWEEP`S SECTION AGAINST A PLACE TO STAND, v6.1 (A_Place_to_Stand_v6_1.md), whole, 56 lines, for the read of each line that sets a sentence of this paper beside one of the monograph`s: where the two differ and this paper`s sentence is the one a compiled statement or a read source carries, the line does not hold the paper back and is listed by the closing for v7.0
+  | ## AGAINST *A Place to Stand*
+  | ### (i) declarations cited by both: 6 (the entering cites 34, this paper 81)
+  |   `SIDEExplicitFormula.LiCriterionBridge.li_nonneg_iff_rh` at SIDE-explicit-formula
+  |     E :212 A2 at v0.47 | claim: Every Li coefficient is nonnegative exactly when the Hypothesis holds | grade: DERIVES | status: equivalent to the Hypothesis
+  |     P :1968 S11 at v0.47 | claim: λ_n ≥ 0 for every n if and only if the Riemann Hypothesis | grade: DERIVES | status: derived; equivalent to the Hypothesis, in Li's form, against Mathlib's `RiemannHypothesis`
+  |   `LiLinearMap.lam_add` at SIDE-li-map
+  |     E :214 A4 at v0.1.1 | claim: The map from a coefficient stream to its Li coefficients is additive | grade: DERIVES, for streams of integers | status: derived; that the stream is the Taylor expansion of log ξ is classical
+  |     P :1964 S7 at v0.1.1 | claim: The Li map is additive on integer sequences | grade: DERIVES, for integer sequences | status: derived; the instance at the two real sequences of ζ is ordinary analysis and is not compiled
+  |   `SIDELvConservation.C5_input_at_Phi` at SIDE-lv-conservation
+  |     E :229 T7 at v0.15.0 | claim: The theta function's kernel is the heat trace of the squares, a nonnegative sequence | grade: DERIVES | status: derived
+  |     P :1959 S3 at v0.15.0 | claim: Φ is the heat trace of a nonnegative sequence | grade: DERIVES | status: derived; the input side of the spectral reading. The realization of the zeros as a spectrum is not asserted
+  |   `SIDELvConservation.PartialPositivity.blTerm_nonneg_of_onLine` at SIDE-lv-conservation
+  |     E :215 A5 at v0.15.0 | claim: A zero on the line contributes a nonnegative term to each Li coefficient | grade: DERIVES | status: derived
+  |     P :1967 S10 at v0.15.0 | claim: A zero on the line contributes a nonnegative term to each Li coefficient | grade: DERIVES | status: derived; its hypothesis is that the zero's real part is 1/2
+  |   `SIDELvConservation.PartialPositivity.partialPositivity_finiteRange` at SIDE-lv-conservation
+  |     E :231 F1 at v0.15.0 | claim: λ_n ≥ 0 for 1 ≤ n ≤ ⌊2T²⌋ | grade: ENCODES-CONCLUSION: its third premise is the conclusion given its second | status: not a derivation; an order is entered in *Balance and Positivity*
+  |     P :1963 S6 at v0.15.0 | claim: λ_n ≥ 0 for 1 ≤ n ≤ ⌊2T²⌋ | grade: ENCODES-CONCLUSION: its third premise, that the tail is at least minus the sum over the low zeros, is the conclusion given its second | status: not a derivation; an order is entered in *Balance and Positivity*
+  |   `SIDELvConservation.RegisterPentagon.certifiedInput_not_zeroRealizing` at SIDE-lv-conservation
+  |     E :225 T4 at v0.15.0 | claim: The squares do not contain the real part of every zero | grade: INTERFACES on the premise that ζ has a zero strictly inside the strip | status: holds on the premise, which is compiled in the criterion's kernel (Z1)
+  |     P :1960 S3a at v0.15.0 | claim: The input spectrum is not itself a spectrum that realizes the zeros: no n² is the real part of a zero inside the strip | grade: INTERFACES on the classical premise named: a nontrivial zero exists with real part strictly between 0 and 1 | status: follows from the premise by elementary arithmetic; it marks exactly how far the input side stands from the spectrum sought
+  | ### (ii) pointers: the entering to this paper 3 ; this paper to the entering 1
+  |   E -> P, at 5. The zeros' own term, and simplicity: *Paths to the Critical Line* treats simplicity as a second boundary, and *A Place to Stand* develops the route from simplicity in its Chapter 22.
+  |       beneath, the section of the paper pointed to, NAMED (Chapter 22): 22.1 Perpendicular Crossing
+  |       | :1349 **Theorem.** At every zero ρ = 1/2 + iγ of ξ on the critical line, ξ'(ρ) is purely imaginary: Re(ξ'(ρ)) = 0.
+  |       | :1351 *Proof.* The functional equation ξ(s) = ξ(1−s) differentiates to ξ'(s) = −ξ'(1−s). At s = ρ on the critical line, 1 − ρ = ρ̄. Schwarz reflection gives ξ'(ρ̄) = $\overline{ξ'(ρ)}$. Combining: ξ'(ρ) = −$\overline{ξ'(ρ)}$. A complex number equal to minus its conjugate is purely imaginary.
+  |       | :1353 This result is formally verified in Lean 4 as `spectral_cannon`: (deriv completedRiemannZeta₀ ⟨1/2, t⟩).re = 0 for all real t — the derivative of Mathlib's completedRiemannZeta₀, the entire part of the completed zeta — compiled against Mathlib. For ξ itself the same fact is compiled (`riemannXi_deri...
+  |   E -> P, at 7. What each part supplies alone: In the words of *A Place to Stand*, §27.3: over ℚ a positive pairing stands on one space, the input side, and the zeros stand on another, in Weil's form, which is a sum over them; the located statement says that the second space is positive as well, so that one space carries both.
+  |       beneath, the section of the paper pointed to, NAMED (§27.3): 27.3 The Located Statement
+  |       | :1681 The account of this monograph is carried to one statement. This section says what the statement is, where the account meets it, whose work it rests on, what is compiled beside it, and what stands without it.
+  |       | :1683 **The statement.** Weil positivity on classK (`h2_sign`): for every test function k of the class, the arithmetic side of the explicit formula is nonnegative. It is equivalent to the Riemann Hypothesis, and the equivalence is compiled in both directions (`h2_sign_iff_rh`). In the account's own terms ...
+  |       | :1685 **Where the account meets it.** The catalogue is exhaustive (Chapter 15), and no class of it couples Re ξ to Im ξ at a point off the line (the per-class exclusion). The zeros themselves belong to the whole specification: no class alone produces one, on the line or off it, because the classes are a c...
+  |   E -> P, at 9. What the statement opens: Two further subjects that earlier editions of this paper opened are now developed elsewhere: the constructions of the literature set against the type (*Paths to the Critical Line*, its section on what a realization would have to supply), and the same shape one derivative down (the same paper's section on simplicity; *A Place to Stand*, Chapter 22).
+  |       beneath, the section of the paper pointed to, NAMED (Chapter 22): 22.1 Perpendicular Crossing
+  |       | :1349 **Theorem.** At every zero ρ = 1/2 + iγ of ξ on the critical line, ξ'(ρ) is purely imaginary: Re(ξ'(ρ)) = 0.
+  |       | :1351 *Proof.* The functional equation ξ(s) = ξ(1−s) differentiates to ξ'(s) = −ξ'(1−s). At s = ρ on the critical line, 1 − ρ = ρ̄. Schwarz reflection gives ξ'(ρ̄) = $\overline{ξ'(ρ)}$. Combining: ξ'(ρ) = −$\overline{ξ'(ρ)}$. A complex number equal to minus its conjugate is purely imaginary.
+  |       | :1353 This result is formally verified in Lean 4 as `spectral_cannon`: (deriv completedRiemannZeta₀ ⟨1/2, t⟩).re = 0 for all real t — the derivative of Mathlib's completedRiemannZeta₀, the entire part of the completed zeta — compiled against Mathlib. For ξ itself the same fact is compiled (`riemannXi_deri...
+  |   P -> E, at 27.3 The Located Statement: A finite range follows in writing: for T ≥ 14, if every zero to height T is on the line then λ_n > 0 for every n up to T², by a written proof on an explicit count of zeros (*The Residue of the Riemann Hypothesis*, Theorem A).
+  |       beneath, the section of the paper pointed to, BY WORDS SHARED (10: explicit, finite, height, line, proof, range, theorem, written): 7. What each part supplies alone
+  |       | :122 **A positive pairing, without the zeros.** The squares n² are the spectrum of the theta function's heat trace (T7), which is the input of the whole construction. The identity pairing with the diagonal operator of the squares is symmetric, positive and self-adjoint, and its spectrum is the squares (T...
+  |       | :124 The nearest classical case makes the same point. Selberg's trace formula comes with a self-adjoint operator and a positive pairing, and its spectrum is that of a Laplacian and not the zeros of ζ.
+  |       | :126 **The inequality, on a finite range.** Each zero on the line contributes a nonnegative term to every λ_n (A5).
+  | ### (iii) terms defined in both glossaries: 4 (the entering defines 9, this paper 45) ; near, for the read: 1
+  |   classK  |  classK
+  |     E :295 the class of test functions on which the criterion is stated
+  |     P :2080 The class of test functions of the located statement: even, twice continuously differentiable and compactly supported, and of the form h ∗ h̃ with h twice continuously differentiable and compactly supported.
+  |   The located statement  |  Located statement
+  |     E :296 Weil positivity on classK, the statement at which the Hypothesis is located
+  |     P :2120 The one statement to which the account of this monograph is carried: Weil positivity on classK. It is the step from the mechanism classes to the zeros of ξ, and it is compiled as equivalent to the Riemann Hypothesis (§27.3).
+  |   The simplicity statement  |  Simplicity statement
+  |     E :297 that every zero of ζ is simple
+  |     P :2152 Every nontrivial zero of ζ is simple; on the critical line, ξ′(ρ) ≠ 0 at every zero. A named premise of Part IV's strategy (§24.4). Its Lean name is `simplicity`.
+  |   The control  |  Control
+  |     E :298 the Epstein zeta function of x² + xy + 6y², which has the functional equation and a zero off the line
+  |     P :2090 A function at which the statement under test is known to be false, used to see whether a criterion or an argument tells it apart. This monograph's control is the Epstein zeta function of the form x² + xy + 6y², of discriminant −23: it has a functional equation, no Euler product, and a zero off the critical line (Chapter 17).
+  |   NEAR: E :295 classK  |  P :2164 Weil positivity on classK
+  | 
+## BESIDE THE GATE ((R388)(6)(e)): THE ORDER W-ORD-STANDING-IN-ONE-PLACE (OPEN_TRAILS :19781, OPEN), its condition as the ledger writes it: "each paper's lines are classed and re-cut at that paper's next edition, and an edition is not entered while its own list holds a line that states a standing apart from One Page's."
+  the paper`s own list by the order`s bank`s matcher (tools/b773_standing.py, LITERAL; WORD beside), listed for the seat`s read, a line stating a standing apart from the criterion paper`s being an item under (6)(c): LINES 11, WORD 11
+    :11 | Riemann Hypothesis + Weil positivity | equivalent + holds | WORD | **Summary.** Weil positivity on the class of test functions classK is equivalent to the Riemann Hypothesis, and the equivalence is compiled in Lean (A1). This paper takes that statement in the form Li gave it, a sequence of real numbers λ_n that are all nonnegative exactly when the Hypothesis holds (A2), and asks two q
+    :29 | Riemann Hypothesis + Weil positivity | equivalent + premise | WORD | **The criterion.** Weil positivity on classK is equivalent to the Riemann Hypothesis (A1). So is the nonnegativity of every Li coefficient (A2). Both are compiled against Mathlib's statement of the Hypothesis, with no premise.
+    :116 | Weil positivity | holds | WORD | **Over ℚ.** Two fields are supplied. The von Mangoldt function is nonnegative. And the squares do not realize the zeros (T4), given that ζ has a zero strictly inside the strip; such a zero is compiled in the criterion's kernel, on the line between heights 12 and 16 (Z1). Two fields are not supplied: there is no Frobeni
+    :150 | RH | theorem | WORD | The statement is a conjunction, and the kernel's own comment says what it does not contain: "That neither clause alone yields RH is the reading, not compiled." The reading is this paper's. Each part is met on its own ground: a positive pairing on the squares, and the inequality for n up to T² by Theorem A, in writing. 
+    :211 | Riemann Hypothesis + h2_sign + Weil positivity | equivalent | WORD | | A1 | Weil positivity on classK is equivalent to the Riemann Hypothesis | `SIDEExplicitFormula.B321.h2_sign_iff_rh` | SIDE-explicit-formula `v0.47` | SIDEExplicitFormula/Seam.lean :101 | DERIVES | equivalent to the Hypothesis |
+    :223 | RH | premise + holds | WORD | | T2 | An object of the type gives the Hypothesis | `SIDELvConservation.RegisterPentagon.zeroActingPairing_to_RH` | SIDE-lv-conservation `v0.15.0` | SIDELvConservation/ZeroActingPairing.lean :65 | INTERFACES on two premises: the inequality gives the nonnegativity of λ; Li's criterion | holds on the two premises; the se
+    :228 | RH | premise | WORD | | T6 | The type of the object X; an instance gives a zero-acting pairing and the Hypothesis | `SIDELvConservation.RegisterPentagon.XRealization`; `SIDELvConservation.RegisterPentagon.xRealization_to_zeroActingPairing`; `SIDELvConservation.RegisterPentagon.xRealization_to_RH` | SIDE-lv-conservation `v0.15.0` | SIDELvCon
+    :278 | RH + Weil positivity | equivalent + true | WORD | | Three Dirichlet L-functions are "RH-true" | For each the Generalized Hypothesis is equivalent to Weil positivity at its character, compiled in both directions. Their computed zeros are on the line; they read near 0 with the Davenport–Heilbronn function. |
+    :318 | Riemann Hypothesis | holds | WORD | - J. C. Lagarias, *Zero spacing distributions for differenced L-functions*, arXiv:math/0601653v2 (2006), a preprint. Read at text: Lemma 6.1, which states that E_h(z) = ξ(1/2 + h − iz) is a de Branges structure function for h ≥ 1/2, and for every h ≠ 0 if the Riemann Hypothesis holds.
+    :319 | Riemann Hypothesis | theorem | WORD | - X.-J. Li, *The positivity of a sequence of numbers and the Riemann hypothesis*, J. Number Theory 65 (1997), 325–333. Read at text: the abstract and Theorem 1.
+    :320 | Riemann Hypothesis | theorem + true | WORD | - D. J. Platt and T. S. Trudgian, *The Riemann hypothesis is true up to 3·10¹²*, Bull. London Math. Soc. 53 (2021), 792–797. Read at text in the arXiv version, arXiv:2004.09765v1, whole: its Theorem 1 states that the lowest 12 363 153 437 138 nontrivial zeros have real part 1/2. The printing was not read.
+## (6)(f) THE HEADINGS AND BOLD LEAD-INS, EACH READ FOR A COUNT THAT NAMES NOTHING ((R388)(6)(f)): HEADINGS 17, BOLD LEAD-INS 28 ; WITH A COUNT WORD 10, listed for the seat`s read; one whose count names nothing is an item under (6)(c)
+    :31 | LEAD-IN | one | The pairing, the inequality on a range and the Hypothesis in one statement.
+    :140 | HEADING | one | The pairing, the inequality on a range and the Hypothesis in one compiled statement
+    :172 | LEAD-IN | 1 | Step 1 (the angle).
+    :175 | LEAD-IN | 2 | Step 2 (the modulus).
+    :177 | LEAD-IN | 3 | Step 3 (pairs).
+    :183 | LEAD-IN | 4 | Step 4 (E is small).
+    :186 | LEAD-IN | 5 | Step 5 (H is large).
+    :190 | LEAD-IN | 6 | Step 6 (the sums over the ordinates, by partial summation with (I2)).
+    :199 | LEAD-IN | 7 | Step 7 (comparison).
+    :272 | HEADING | 2 | For readers of the edition of 2 October 2026
+## (f) THE AUTHOR`S WORD: the word of 2026-12-03 16:48 for a clean gate ((R388)(6)(b)), any other item put to the author ((6)(c)); this tool enters nothing and decides nothing
+
+### ### **THE GATE FOR The Residue of the Riemann Hypothesis (RES): (a) HOLDS BY THE SCAN -- ORDER HOLDS, ABSENT NONE, IN OTHER WORDS 1, SEVEN COLUMNS 1, OTHER FORMS 0, STEMS 0, CONTRIBUTION LAST ; (b) HOLDS -- ROWS 25, REFUSED 0, NOT ON MAIN 0, A COMMIT WITH NO TAG 0 ; (c) FOR THE READ -- A LINE SAYS WHERE IT WAS READ 9, CITED THROUGH A PAPER READ 2, NOT READ 7, READ AT AN ABSTRACT AND A PART NAMED BESIDE IT: FOR THE READ 2, READ AT CONTENT, BY THE BIBLIOGRAPHY 1 ; (c) BESIDE IT, (7)`S BANK: ROWS 21, AGREES 21, DIFFERS 0, NOT IN THE MAP 0, READ BOTH WAYS BESIDE 0, BODY WORKS 11 WITH NO REFERENCE LINE 1 ; LINE (c)`S ENTRIES OF ANOTHER KIND 7 ; (d) THE FRAME FP-13 BANKED HERE ; (e) THE SWEEP AGAINST 5 PAPER(S) INSIDE BANKED, ITS OWN EARLIER EDITION SET APART, ITS SECTION AGAINST A PLACE TO STAND QUOTED, 56 LINES ; THE ORDER W-ORD-STANDING-IN-ONE-PLACE: LINES LISTED 11 FOR THE SEAT`S READ ; (6)(f) HEADINGS AND BOLD LEAD-INS WITH A COUNT WORD 10 FOR THE SEAT`S READ ; (f) THE WORD OF 16:48 FOR A CLEAN GATE, ANY OTHER ITEM PUT TO THE AUTHOR.**

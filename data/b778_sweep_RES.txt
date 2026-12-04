@@ -1,0 +1,301 @@
+b778 -- (S)(5) THE SWEEP FOR MUTUAL LIGHT, FOR RES (The Residue of the Riemann Hypothesis) AGAINST THE 5 PAPER(S) INSIDE THE GATED REPOSITORY`S CLONE AT 28f0f4f3 OTHER THAN ITS OWN EARLIER EDITION (THE_RESIDUE_OF_RH_v2_2.md, set apart), at 2026-12-04T17:43:11Z, by tools/b778_gate.py through tools/b775_sweep.py`s report (the claims of (S)(5)(iv): relay data/b775_claims.txt). It prints; it decides nothing.
+  a paper inside carrying the entering title, left out of the sweep: 1
+
+## AGAINST *A Place to Stand*
+### (i) declarations cited by both: 6 (the entering cites 34, this paper 81)
+  `SIDEExplicitFormula.LiCriterionBridge.li_nonneg_iff_rh` at SIDE-explicit-formula
+    E :212 A2 at v0.47 | claim: Every Li coefficient is nonnegative exactly when the Hypothesis holds | grade: DERIVES | status: equivalent to the Hypothesis
+    P :1968 S11 at v0.47 | claim: λ_n ≥ 0 for every n if and only if the Riemann Hypothesis | grade: DERIVES | status: derived; equivalent to the Hypothesis, in Li's form, against Mathlib's `RiemannHypothesis`
+  `LiLinearMap.lam_add` at SIDE-li-map
+    E :214 A4 at v0.1.1 | claim: The map from a coefficient stream to its Li coefficients is additive | grade: DERIVES, for streams of integers | status: derived; that the stream is the Taylor expansion of log ξ is classical
+    P :1964 S7 at v0.1.1 | claim: The Li map is additive on integer sequences | grade: DERIVES, for integer sequences | status: derived; the instance at the two real sequences of ζ is ordinary analysis and is not compiled
+  `SIDELvConservation.C5_input_at_Phi` at SIDE-lv-conservation
+    E :229 T7 at v0.15.0 | claim: The theta function's kernel is the heat trace of the squares, a nonnegative sequence | grade: DERIVES | status: derived
+    P :1959 S3 at v0.15.0 | claim: Φ is the heat trace of a nonnegative sequence | grade: DERIVES | status: derived; the input side of the spectral reading. The realization of the zeros as a spectrum is not asserted
+  `SIDELvConservation.PartialPositivity.blTerm_nonneg_of_onLine` at SIDE-lv-conservation
+    E :215 A5 at v0.15.0 | claim: A zero on the line contributes a nonnegative term to each Li coefficient | grade: DERIVES | status: derived
+    P :1967 S10 at v0.15.0 | claim: A zero on the line contributes a nonnegative term to each Li coefficient | grade: DERIVES | status: derived; its hypothesis is that the zero's real part is 1/2
+  `SIDELvConservation.PartialPositivity.partialPositivity_finiteRange` at SIDE-lv-conservation
+    E :231 F1 at v0.15.0 | claim: λ_n ≥ 0 for 1 ≤ n ≤ ⌊2T²⌋ | grade: ENCODES-CONCLUSION: its third premise is the conclusion given its second | status: not a derivation; an order is entered in *Balance and Positivity*
+    P :1963 S6 at v0.15.0 | claim: λ_n ≥ 0 for 1 ≤ n ≤ ⌊2T²⌋ | grade: ENCODES-CONCLUSION: its third premise, that the tail is at least minus the sum over the low zeros, is the conclusion given its second | status: not a derivation; an order is entered in *Balance and Positivity*
+  `SIDELvConservation.RegisterPentagon.certifiedInput_not_zeroRealizing` at SIDE-lv-conservation
+    E :225 T4 at v0.15.0 | claim: The squares do not contain the real part of every zero | grade: INTERFACES on the premise that ζ has a zero strictly inside the strip | status: holds on the premise, which is compiled in the criterion's kernel (Z1)
+    P :1960 S3a at v0.15.0 | claim: The input spectrum is not itself a spectrum that realizes the zeros: no n² is the real part of a zero inside the strip | grade: INTERFACES on the classical premise named: a nontrivial zero exists with real part strictly between 0 and 1 | status: follows from the premise by elementary arithmetic; it marks exactly how far the input side stands from the spectrum sought
+### (ii) pointers: the entering to this paper 3 ; this paper to the entering 1
+  E -> P, at 5. The zeros' own term, and simplicity: *Paths to the Critical Line* treats simplicity as a second boundary, and *A Place to Stand* develops the route from simplicity in its Chapter 22.
+      beneath, the section of the paper pointed to, NAMED (Chapter 22): 22.1 Perpendicular Crossing
+      | :1349 **Theorem.** At every zero ρ = 1/2 + iγ of ξ on the critical line, ξ'(ρ) is purely imaginary: Re(ξ'(ρ)) = 0.
+      | :1351 *Proof.* The functional equation ξ(s) = ξ(1−s) differentiates to ξ'(s) = −ξ'(1−s). At s = ρ on the critical line, 1 − ρ = ρ̄. Schwarz reflection gives ξ'(ρ̄) = $\overline{ξ'(ρ)}$. Combining: ξ'(ρ) = −$\overline{ξ'(ρ)}$. A complex number equal to minus its conjugate is purely imaginary.
+      | :1353 This result is formally verified in Lean 4 as `spectral_cannon`: (deriv completedRiemannZeta₀ ⟨1/2, t⟩).re = 0 for all real t — the derivative of Mathlib's completedRiemannZeta₀, the entire part of the completed zeta — compiled against Mathlib. For ξ itself the same fact is compiled (`riemannXi_deri...
+  E -> P, at 7. What each part supplies alone: In the words of *A Place to Stand*, §27.3: over ℚ a positive pairing stands on one space, the input side, and the zeros stand on another, in Weil's form, which is a sum over them; the located statement says that the second space is positive as well, so that one space carries both.
+      beneath, the section of the paper pointed to, NAMED (§27.3): 27.3 The Located Statement
+      | :1681 The account of this monograph is carried to one statement. This section says what the statement is, where the account meets it, whose work it rests on, what is compiled beside it, and what stands without it.
+      | :1683 **The statement.** Weil positivity on classK (`h2_sign`): for every test function k of the class, the arithmetic side of the explicit formula is nonnegative. It is equivalent to the Riemann Hypothesis, and the equivalence is compiled in both directions (`h2_sign_iff_rh`). In the account's own terms ...
+      | :1685 **Where the account meets it.** The catalogue is exhaustive (Chapter 15), and no class of it couples Re ξ to Im ξ at a point off the line (the per-class exclusion). The zeros themselves belong to the whole specification: no class alone produces one, on the line or off it, because the classes are a c...
+  E -> P, at 9. What the statement opens: Two further subjects that earlier editions of this paper opened are now developed elsewhere: the constructions of the literature set against the type (*Paths to the Critical Line*, its section on what a realization would have to supply), and the same shape one derivative down (the same paper's section on simplicity; *A Place to Stand*, Chapter 22).
+      beneath, the section of the paper pointed to, NAMED (Chapter 22): 22.1 Perpendicular Crossing
+      | :1349 **Theorem.** At every zero ρ = 1/2 + iγ of ξ on the critical line, ξ'(ρ) is purely imaginary: Re(ξ'(ρ)) = 0.
+      | :1351 *Proof.* The functional equation ξ(s) = ξ(1−s) differentiates to ξ'(s) = −ξ'(1−s). At s = ρ on the critical line, 1 − ρ = ρ̄. Schwarz reflection gives ξ'(ρ̄) = $\overline{ξ'(ρ)}$. Combining: ξ'(ρ) = −$\overline{ξ'(ρ)}$. A complex number equal to minus its conjugate is purely imaginary.
+      | :1353 This result is formally verified in Lean 4 as `spectral_cannon`: (deriv completedRiemannZeta₀ ⟨1/2, t⟩).re = 0 for all real t — the derivative of Mathlib's completedRiemannZeta₀, the entire part of the completed zeta — compiled against Mathlib. For ξ itself the same fact is compiled (`riemannXi_deri...
+  P -> E, at 27.3 The Located Statement: A finite range follows in writing: for T ≥ 14, if every zero to height T is on the line then λ_n > 0 for every n up to T², by a written proof on an explicit count of zeros (*The Residue of the Riemann Hypothesis*, Theorem A).
+      beneath, the section of the paper pointed to, BY WORDS SHARED (10: explicit, finite, height, line, proof, range, theorem, written): 7. What each part supplies alone
+      | :122 **A positive pairing, without the zeros.** The squares n² are the spectrum of the theta function's heat trace (T7), which is the input of the whole construction. The identity pairing with the diagonal operator of the squares is symmetric, positive and self-adjoint, and its spectrum is the squares (T...
+      | :124 The nearest classical case makes the same point. Selberg's trace formula comes with a self-adjoint operator and a positive pairing, and its spectrum is that of a Laplacian and not the zeros of ζ.
+      | :126 **The inequality, on a finite range.** Each zero on the line contributes a nonnegative term to every λ_n (A5).
+### (iii) terms defined in both glossaries: 4 (the entering defines 9, this paper 45) ; near, for the read: 1
+  classK  |  classK
+    E :295 the class of test functions on which the criterion is stated
+    P :2080 The class of test functions of the located statement: even, twice continuously differentiable and compactly supported, and of the form h ∗ h̃ with h twice continuously differentiable and compactly supported.
+  The located statement  |  Located statement
+    E :296 Weil positivity on classK, the statement at which the Hypothesis is located
+    P :2120 The one statement to which the account of this monograph is carried: Weil positivity on classK. It is the step from the mechanism classes to the zeros of ξ, and it is compiled as equivalent to the Riemann Hypothesis (§27.3).
+  The simplicity statement  |  Simplicity statement
+    E :297 that every zero of ζ is simple
+    P :2152 Every nontrivial zero of ζ is simple; on the critical line, ξ′(ρ) ≠ 0 at every zero. A named premise of Part IV's strategy (§24.4). Its Lean name is `simplicity`.
+  The control  |  Control
+    E :298 the Epstein zeta function of x² + xy + 6y², which has the functional equation and a zero off the line
+    P :2090 A function at which the statement under test is known to be false, used to see whether a criterion or an argument tells it apart. This monograph's control is the Epstein zeta function of the form x² + xy + 6y², of discriminant −23: it has a functional equation, no Euler product, and a zero off the critical line (Chapter 17).
+  NEAR: E :295 classK  |  P :2164 Weil positivity on classK
+
+## AGAINST *Weil positivity is equivalent to the Riemann Hypothesis: the criterion compiled in Lean, with a control it detects*
+### (i) declarations cited by both: 0 (the entering cites 34, this paper 29)
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 0
+### (iii) terms defined in both glossaries: 2 (the entering defines 9, this paper 11) ; near, for the read: 0
+  The located statement  |  Located statement
+    E :296 Weil positivity on classK, the statement at which the Hypothesis is located
+    P :82 The inequality W(k) ≥ 0 for every test function k of the class above, also called Weil positivity on that class: the statement that the kernel proves equivalent to the Riemann Hypothesis.
+  The control  |  Control
+    E :298 the Epstein zeta function of x² + xy + 6y², which has the functional equation and a zero off the line
+    P :77 A function that shares the properties a method uses and for which the conclusion is known to be false. Here Z.
+
+## AGAINST *Paths to the critical line*
+### (i) declarations cited by both: 11 (the entering cites 34, this paper 41)
+  `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula
+    E :211 A1 at v0.47 | claim: Weil positivity on classK is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+    P :242 §1, §2 at v0.47 | claim: Weil positivity on the named class is equivalent to the Riemann Hypothesis | grade: DERIVES | status: derived; the statement it concerns is equivalent to the Hypothesis
+  `SIDEExplicitFormula.LiCriterionBridge.li_nonneg_iff_rh` at SIDE-explicit-formula
+    E :212 A2 at v0.47 | claim: Every Li coefficient is nonnegative exactly when the Hypothesis holds | grade: DERIVES | status: equivalent to the Hypothesis
+    P :252 §2 at v0.47 | claim: λ_n ≥ 0 for every n is equivalent to the Riemann Hypothesis | grade: DERIVES | status: derived; equivalent to the Hypothesis
+  `SIDEExplicitFormula.Schema.ZQ.cQ_not_nonneg` at SIDE-explicit-formula
+    E :221 C2 at v0.47 | claim: The coefficients of the control's logarithmic derivative are not all nonnegative; the von Mangoldt function is nonnegative | grade: DERIVES; the second restates Mathlib's statement | status: derived
+    P :270 §5, §6 at v0.47 | claim: the coefficients of −Z′/Z at the control are not all nonnegative | grade: DERIVES | status: derived
+  `SIDELvConservation.C5_input_at_Phi` at SIDE-lv-conservation
+    E :229 T7 at v0.15.0 | claim: The theta function's kernel is the heat trace of the squares, a nonnegative sequence | grade: DERIVES | status: derived
+    P :266 S2 at v0.15.0 | claim: the spectral input at the theta kernel | grade: DERIVES | status: derived
+  `SIDELvConservation.PartialPositivity.blTerm_nonneg_of_onLine` at SIDE-lv-conservation
+    E :215 A5 at v0.15.0 | claim: A zero on the line contributes a nonnegative term to each Li coefficient | grade: DERIVES | status: derived
+    P :256 R8 at v0.15.0 | claim: a zero on the line contributes a nonnegative term | grade: DERIVES | status: derived
+  `SIDELvConservation.PartialPositivity.partialPositivity_finiteRange` at SIDE-lv-conservation
+    E :231 F1 at v0.15.0 | claim: λ_n ≥ 0 for 1 ≤ n ≤ ⌊2T²⌋ | grade: ENCODES-CONCLUSION: its third premise is the conclusion given its second | status: not a derivation; an order is entered in *Balance and Positivity*
+    P :255 R7 at v0.15.0 | claim: λ_n ≥ 0 for 1 ≤ n ≤ ⌊2T²⌋ | grade: ENCODES-CONCLUSION: its third premise is the conclusion given its second | status: not a derivation; an order is entered in *Balance and Positivity*
+  `SIDELvConservation.RegisterPentagon.XRealization` at SIDE-lv-conservation
+    E :228 T6 at v0.15.0 | claim: The type of the object X; an instance gives a zero-acting pairing and the Hypothesis | grade: definition; INTERFACES on the premises of T2 and T4 | status: no instance is asserted; the axioms of `SIDELvConservation.RegisterPentagon.XRealization`, `SIDELvConservation.RegisterPentagon.xRealization_to_zeroActingPairing` are not in the print of the build at ...
+    P :275 T2 at v0.15.0 | claim: the type of a realization X | grade: definition | status: definition; no instance is asserted; its axioms are not in the print of the build at its tag
+  `SIDELvConservation.RegisterPentagon.ZeroActingPairing` at SIDE-lv-conservation
+    E :222 T1 at v0.15.0 | claim: The type of a zero-acting pairing | grade: definition | status: definition; no instance is asserted; its field 1 is stated on real parts; its axioms are not in the print of the build at its tag
+    P :274 T1 at v0.15.0 | claim: the type of a zero-acting pairing | grade: definition | status: definition; no instance is asserted; its axioms are not in the print of the build at its tag
+  `SIDELvConservation.RegisterPentagon.certifiedInput_not_zeroRealizing` at SIDE-lv-conservation
+    E :225 T4 at v0.15.0 | claim: The squares do not contain the real part of every zero | grade: INTERFACES on the premise that ζ has a zero strictly inside the strip | status: holds on the premise, which is compiled in the criterion's kernel (Z1)
+    P :264 N4 at v0.15.0 | claim: the spectrum of squares does not realize the zeros | grade: INTERFACES on the premise that a nontrivial zero exists in the strip | status: holds on the premise, which is compiled in the criterion's kernel (`zeta_box`, SIDE-explicit-formula v0.47, `SIDEExplicitFormula/Schema/ZetaBox/Box.lean` :21); the two statements, in different kernels...
+  `SIDELvConservation.RegisterPentagon.residue_irreducible` at SIDE-lv-conservation
+    E :234 R1 at v0.15.0 | claim: A pairing on the squares, the inequality on a range and the Hypothesis from a zero-acting pairing, in one statement | grade: INTERFACES on the seven premises of section 8; its middle conclusion ENCODES-CONCLUSION through F1 | status: the first and third conclusions hold on their premises; the middle is assumed; that neither part alone gives the Hypothesis is this paper's reading
+    P :277 T4 at v0.15.0 | claim: a pairing on the squares, the inequality on a range and the Hypothesis from a zero-acting pairing, in one statement | grade: INTERFACES on its seven premises; its middle conclusion ENCODES-CONCLUSION through the finite-range statement | status: the first and third conclusions hold on their premises; the middle is assumed; that neither part alone gives the Hypothesis is a written reading
+  `SIDELvConservation.RegisterPentagon.xRealization_to_RH` at SIDE-lv-conservation
+    E :228 T6 at v0.15.0 | claim: The type of the object X; an instance gives a zero-acting pairing and the Hypothesis | grade: definition; INTERFACES on the premises of T2 and T4 | status: no instance is asserted; the axioms of `SIDELvConservation.RegisterPentagon.XRealization`, `SIDELvConservation.RegisterPentagon.xRealization_to_zeroActingPairing` are not in the print of the build at ...
+    P :276 T3 at v0.15.0 | claim: a realization would give the Riemann Hypothesis | grade: INTERFACES on three named premises: a zero in the strip, the channel inequality giving positivity, Li's criterion | status: a hypothesis by design
+### (ii) pointers: the entering to this paper 4 ; this paper to the entering 9
+  E -> P, at 3. What a nonnegative prime side gives: Whether a positivity of this kind reaches further in some other family is surveyed in *Paths to the Critical Line*, in its sections on what positivity is proved and on the same boundary across families: where the logarithmic derivative has nonnegative coefficients the same argument gives the edge and no more, and the one positive pairing that reaches the centre is Weil's, over a function field.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (22: across, argument, boundary, centre, coefficients, derivative, edge, families): 6. The same boundary across families
+      | :147 The boundary of section 5 is not special to ζ.
+      | :149 **The edge is what is proved in every family.** For ζ the logarithmic derivative has nonnegative coefficients, and the classical argument gives the edge Re s = 1 and no more. For automorphic L-functions the same edge is what is proved: L(s, π) does not vanish on Re s = 1 (Jacquet and Shalika), and t...
+      | :151 **The one positive pairing that reaches the centre lives over a function field.** Weil's pairing on C × C proves the Hypothesis for curves. Over ℚ no surface C × C has been constructed, so the proof does not transfer as it stands.
+  E -> P, at 5. The zeros' own term, and simplicity: *Paths to the Critical Line* treats simplicity as a second boundary, and *A Place to Stand* develops the route from simplicity in its Chapter 22.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (4: place, route, second, stand): 1. Three lists, kept apart
+      | :19 The question of how many ways lead to the critical line has no single answer, because three different lists are in use, and a count that mixes them drifts.
+      | :21 **The mechanism classes.** These are the seven kinds of structure in the specification of the completed zeta function, each with its condition on σ: Schwarz reflection from the real coefficients, the Euler product, the functional equation, the modular symmetry, spectral self-adjointness, the Cauchy–...
+      | :23 **The derivation paths.** These are independent lines of work, each reaching the value 1/2 or a statement equivalent to the Hypothesis through its own machinery. This list is not closed: the spinor path of section 2 was found after the others. What bounds it is coverage and not a count, since each p...
+  E -> P, at 6. The type of the object: Constructions in the literature are set against this type, field by field, in *Paths to the Critical Line*.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (4: against, field, literature, type): 7. What a realization would have to supply
+      | :161 The step that would carry positivity to the line has been given a type. A *zero-acting pairing* is compiled as an interface (T1): a structure whose fields say that a pairing acts on the zeros, is positive on the functions even under the functional equation, consumes the Euler product, and is distinc...
+      | :163 Against that type, the candidates of the literature stand as follows.
+      | :165 | Candidate | What it supplies | Where it stops | The field of the type not met |
+  E -> P, at 9. What the statement opens: Two further subjects that earlier editions of this paper opened are now developed elsewhere: the constructions of the literature set against the type (*Paths to the Critical Line*, its section on what a realization would have to supply), and the same shape one derivative down (the same paper's section on simplicity; *A Place to Stand*, Chapter 22).
+      beneath, the section of the paper pointed to, BY WORDS SHARED (12: against, developed, down, earlier, further, have, literature, realization): 7. What a realization would have to supply
+      | :161 The step that would carry positivity to the line has been given a type. A *zero-acting pairing* is compiled as an interface (T1): a structure whose fields say that a pairing acts on the zeros, is positive on the functions even under the functional equation, consumes the Euler product, and is distinc...
+      | :163 Against that type, the candidates of the literature stand as follows.
+      | :165 | Candidate | What it supplies | Where it stops | The field of the type not met |
+  P -> E, at The routes by positivity: A finite range follows in writing: for T ≥ 14, if every zero to height T is on the line then λ_n > 0 for every n up to T², by a written proof on an explicit count of zeros (*The Residue of the Riemann Hypothesis*, Theorem A).
+      beneath, the section of the paper pointed to, BY WORDS SHARED (10: explicit, finite, height, line, proof, range, theorem, written): 7. What each part supplies alone
+      | :122 **A positive pairing, without the zeros.** The squares n² are the spectrum of the theta function's heat trace (T7), which is the input of the whole construction. The identity pairing with the diagonal operator of the squares is symmetric, positive and self-adjoint, and its spectrum is the squares (T...
+      | :124 The nearest classical case makes the same point. Selberg's trace formula comes with a self-adjoint operator and a positive pairing, and its spectrum is that of a Laplacian and not the zeros of ζ.
+      | :126 **The inequality, on a finite range.** Each zero on the line contributes a nonnegative term to every λ_n (A5).
+  P -> E, at 5. What positivity is proved, and where it stops: *The Residue of the Riemann Hypothesis*, Theorem A
+      beneath, the section of the paper pointed to, THE HEAD (no place named, fewer than three words shared): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v2.3, 2026-12-04
+      | :7 *The type of the object that would fulfil Weil positivity, what each part supplies alone, and the test at the control.*
+  P -> E, at 5. What positivity is proved, and where it stops: So that average sees the sign of the coefficients and not the place of the zeros (*The Residue of the Riemann Hypothesis*, §4; the control paper, §5).
+      beneath, the section of the paper pointed to, NAMED (§4): 4. The test at the control
+      | :65 If the drift is what a nonnegative prime side gives, it should not depend on where the zeros lie. This can be measured. Let
+      | :67 C(N) = (1/N) Σ_{n ≤ N} λ_Z(n),
+      | :69 the average of the arithmetic channel.
+  P -> E, at 7. What a realization would have to supply: That neither part alone gives the Hypothesis is the written reading, developed in *The Residue of the Riemann Hypothesis*.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (4: alone, gives, neither, written): 7. What each part supplies alone
+      | :122 **A positive pairing, without the zeros.** The squares n² are the spectrum of the theta function's heat trace (T7), which is the input of the whole construction. The identity pairing with the diagonal operator of the squares is symmetric, positive and self-adjoint, and its spectrum is the squares (T...
+      | :124 The nearest classical case makes the same point. Selberg's trace formula comes with a self-adjoint operator and a positive pairing, and its spectrum is that of a Laplacian and not the zeros of ζ.
+      | :126 **The inequality, on a finite range.** Each zero on the line contributes a nonnegative term to every λ_n (A5).
+  P -> E, at 8. Simplicity of the zeros as a statement beside the Hypothesis: The zeros of the Davenport–Heilbronn function located off the line are simple, and so is the located zero of the Epstein control, numerically (*The Residue of the Riemann Hypothesis*, §5; the control paper, §4).
+      beneath, the section of the paper pointed to, NAMED (§5): 5. The zeros' own term, and simplicity
+      | :89 What the drift does not decide is decided by the oscillation. Write w = 1 − 1/ρ. A zero on the line has |w| = 1 and contributes a term between 0 and 2 (A5). A zero off the line comes with three companions under conjugation and the functional equation, and the four contribute
+      | :91 4 − 2 Re(wⁿ + w⁻ⁿ).
+      | :93 With δ = Re ρ − 1/2 one has |w|² = 1 − 2δ/|ρ|², so for δ > 0 the term w⁻ⁿ grows like exp(nδ/|ρ|²) and the contribution becomes large and negative. A zero at height γ is therefore not felt until n is of the size of γ²/δ, which is at least 2γ². This is Voros's threshold, and it is why a computation of...
+  P -> E, at 9. What one addition would advance each route: **The finite-range positivity.** Theorem A of *The Residue of the Riemann Hypothesis* is a written proof.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (6: finite, positivity, proof, range, theorem, written): 7. What each part supplies alone
+      | :122 **A positive pairing, without the zeros.** The squares n² are the spectrum of the theta function's heat trace (T7), which is the input of the whole construction. The identity pairing with the diagonal operator of the squares is symmetric, positive and self-adjoint, and its spectrum is the squares (T...
+      | :124 The nearest classical case makes the same point. Selberg's trace formula comes with a self-adjoint operator and a positive pairing, and its spectrum is that of a Laplacian and not the zeros of ζ.
+      | :126 **The inequality, on a finite range.** Each zero on the line contributes a nonnegative term to every λ_n (A5).
+  P -> E, at Statements with no Lean statement: numerical (*The Residue of the Riemann Hypothesis*, §5; the control paper, §4)
+      beneath, the section of the paper pointed to, NAMED (§5): 5. The zeros' own term, and simplicity
+      | :89 What the drift does not decide is decided by the oscillation. Write w = 1 − 1/ρ. A zero on the line has |w| = 1 and contributes a term between 0 and 2 (A5). A zero off the line comes with three companions under conjugation and the functional equation, and the four contribute
+      | :91 4 − 2 Re(wⁿ + w⁻ⁿ).
+      | :93 With δ = Re ρ − 1/2 one has |w|² = 1 − 2δ/|ρ|², so for δ > 0 the term w⁻ⁿ grows like exp(nδ/|ρ|²) and the contribution becomes large and negative. A zero at height γ is therefore not felt until n is of the size of γ²/δ, which is at least 2γ². This is Voros's threshold, and it is why a computation of...
+  P -> E, at The reach of each statement: n up to T², in writing (*The Residue of the Riemann Hypothesis*, Theorem A); the compiled statement R7 has its conclusion among its premises
+      beneath, the section of the paper pointed to, THE HEAD (no place named, fewer than three words shared): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v2.3, 2026-12-04
+      | :7 *The type of the object that would fulfil Weil positivity, what each part supplies alone, and the test at the control.*
+  P -> E, at Placement: *The Residue of the Riemann Hypothesis*, *Index Arity at the Critical Line*, *The Unconditional Surround of ξ* and *The Level Curves of the Real Part of ξ* develop, respectively, the anatomy of the positivity statement, the reading by number of indices, the facts that hold with no premise, and the level curves.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (8: hold, line, number, positivity, premise, reading, real, statement): Correspondence
+      | :207 The Lean for each statement is in SIDE-explicit-formula at tag `v0.47` (`f1bb361`), SIDE-lv-conservation at tag `v0.15.0` (`803b29d`) and SIDE-li-map at tag `v0.1.1` (`9e02bc0`). To check a row, open the file at the tag and print the axioms of the name. The axiom profile of the rows is read from the...
+      | :209 | Label | Claim | Declaration | Kernel and tag | File and line | Grade | Status |
+      | :210 |:--|:--|:--|:--|:--|:--|:--|
+### (iii) terms defined in both glossaries: 3 (the entering defines 9, this paper 10) ; near, for the read: 0
+  The located statement  |  Located statement
+    E :296 Weil positivity on classK, the statement at which the Hypothesis is located
+    P :364 Weil positivity on the named class of test functions, the statement at which the monograph's account locates the Hypothesis.
+  The control  |  Control
+    E :298 the Epstein zeta function of x² + xy + 6y², which has the functional equation and a zero off the line
+    P :360 A function that shares the properties a method uses and for which the conclusion is known to be false. Here the Epstein zeta function of x² + xy + 6y², of discriminant −23.
+  Li coefficient  |  Li coefficients
+    E :299 λ_n = Σ_ρ [1 − (1 − 1/ρ)ⁿ]
+    P :363 λ_n = Σ_ρ [1 − (1 − 1/ρ)^n], the sum over nontrivial zeros.
+
+## AGAINST *The Epstein control object at discriminant −23*
+### (i) declarations cited by both: 6 (the entering cites 34, this paper 77)
+  `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula
+    E :211 A1 at v0.47 | claim: Weil positivity on classK is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+    P :362 §2 at v0.47 | claim: it is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+  `SIDEExplicitFormula.LiCriterionBridge.li_nonneg_iff_rh` at SIDE-explicit-formula
+    E :212 A2 at v0.47 | claim: Every Li coefficient is nonnegative exactly when the Hypothesis holds | grade: DERIVES | status: equivalent to the Hypothesis
+    P :358 §1 at v0.47 | claim: Li's criterion for ζ | grade: DERIVES | status: equivalent to the Hypothesis
+  `SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero` at SIDE-explicit-formula
+    E :220 C1 at v0.47 | claim: The control has a zero off the line | grade: DERIVES | status: derived
+    P :393 T3 at v0.47 | claim: a zero of Z off the line | grade: DERIVES | status: derived
+  `SIDEExplicitFormula.Schema.ZQ.cQ_not_nonneg` at SIDE-explicit-formula
+    E :221 C2 at v0.47 | claim: The coefficients of the control's logarithmic derivative are not all nonnegative; the von Mangoldt function is nonnegative | grade: DERIVES; the second restates Mathlib's statement | status: derived
+    P :418 §5 at v0.47 | claim: the c(n) are not all nonnegative | grade: DERIVES | status: derived
+  `SIDEExplicitFormula.Schema.ZQ.vonMangoldt_nonneg_control` at SIDE-explicit-formula
+    E :221 C2 at v0.47 | claim: The coefficients of the control's logarithmic derivative are not all nonnegative; the von Mangoldt function is nonnegative | grade: DERIVES; the second restates Mathlib's statement | status: derived
+    P :419 §5 at v0.47 | claim: Λ(n) ≥ 0 | grade: DERIVES | status: derived; Mathlib's statement
+  `SIDEExplicitFormula.Schema.ZetaBox.zeta_box` at SIDE-explicit-formula
+    E :226 Z1 at v0.47 | claim: ζ has a zero on the line with ordinate between 12 and 16 | grade: DERIVES | status: derived; the premise of T4 in the conservation kernel's own form is not yet restated beside it
+    P :366 §2, §7 at v0.47 | claim: a zero of ζ on the line, 12 < Im < 16 | grade: DERIVES | status: derived
+### (ii) pointers: the entering to this paper 1 ; this paper to the entering 5
+  E -> P, at Statements with no Lean statement: numerical; the same log :2896–:2899; *The Epstein Control Object at Discriminant −23*, §4
+      beneath, the section of the paper pointed to, NAMED (§4): 4. Detection from a zero
+      | :168 **Theorem 3 (the located zero).** Among the zeros of Z there is one whose real part is not 1/2 (`zq_offline_zero`).
+      | :170 The zero the proof gives lies in the closed square of half-side 1/10 about 0.95326 + 16.290216 i, that is, 0.85326 ≤ Re ρ ≤ 1.05326 and 16.190216 ≤ Im ρ ≤ 16.390216. Numerically the zero is at 0.9532604748 + 16.2902157204 i. The enclosure contains points of the line Re s = 1, so what Lean proves is ...
+      | :172 **How the zero is certified.** A holomorphic function that is small at a point and larger on the boundary of a region around it has a zero in the region: this is the maximum modulus principle applied to the reciprocal. It is applied to the completed function, written F(s) = Λ₀(s) − 1/(s(1 − s)) with...
+  P -> E, at 4. Detection from a zero: Numerically the zero is simple: the modulus of Z′ there is 3.91, by two evaluations that agree to 1.7 × 10⁻¹⁶ (*The Residue of the Riemann Hypothesis*, §5).
+      beneath, the section of the paper pointed to, NAMED (§5): 5. The zeros' own term, and simplicity
+      | :89 What the drift does not decide is decided by the oscillation. Write w = 1 − 1/ρ. A zero on the line has |w| = 1 and contributes a term between 0 and 2 (A5). A zero off the line comes with three companions under conjugation and the functional equation, and the four contribute
+      | :91 4 − 2 Re(wⁿ + w⁻ⁿ).
+      | :93 With δ = Re ρ − 1/2 one has |w|² = 1 − 2δ/|ρ|², so for δ > 0 the term w⁻ⁿ grows like exp(nδ/|ρ|²) and the contribution becomes large and negative. A zero at height γ is therefore not felt until n is of the size of γ²/δ, which is at least 2γ². This is Voros's threshold, and it is why a computation of...
+  P -> E, at 5. What the control lacks: So that average sees the sign of the coefficients and not the place of the zeros (*The Residue of the Riemann Hypothesis*, §4).
+      beneath, the section of the paper pointed to, NAMED (§4): 4. The test at the control
+      | :65 If the drift is what a nonnegative prime side gives, it should not depend on where the zeros lie. This can be measured. Let
+      | :67 C(N) = (1/N) Σ_{n ≤ N} λ_Z(n),
+      | :69 the average of the arithmetic channel.
+  P -> E, at Statements with no Lean statement: numerical, from the programme's dated log of 27 July 2026 (PLACE-papers archive/2026-08-24-ledger-split/VERIFICATION_LOOM-archive-1-dated-log-through-nineteenth-seam.md :2896–:2899; FINDINGS-archive-1-entries-through-2026-08-20c.md :122 of the same folder), as *The Residue of the Riemann Hypothesis* §5 states it; the script is not in the repositories
+      beneath, the section of the paper pointed to, NAMED (§5): 5. The zeros' own term, and simplicity
+      | :89 What the drift does not decide is decided by the oscillation. Write w = 1 − 1/ρ. A zero on the line has |w| = 1 and contributes a term between 0 and 2 (A5). A zero off the line comes with three companions under conjugation and the functional equation, and the four contribute
+      | :91 4 − 2 Re(wⁿ + w⁻ⁿ).
+      | :93 With δ = Re ρ − 1/2 one has |w|² = 1 − 2δ/|ρ|², so for δ > 0 the term w⁻ⁿ grows like exp(nδ/|ρ|²) and the contribution becomes large and negative. A zero at height γ is therefore not felt until n is of the size of γ²/δ, which is at least 2γ². This is Voros's threshold, and it is why a computation of...
+  P -> E, at Statements with no Lean statement: numerical; the prediction and then the table are in the programme's dated log of 26 July 2026 (PLACE-papers archive/2026-08-24-ledger-split/VERIFICATION_LOOM-archive-1-dated-log-through-nineteenth-seam.md :2288–:2302), and the figures of *The Residue of the Riemann Hypothesis* §4 were read against that table at relay data/b549_residue_reads.txt :5–:10; the scripts are not in the repositories
+      beneath, the section of the paper pointed to, NAMED (§4): 4. The test at the control
+      | :65 If the drift is what a nonnegative prime side gives, it should not depend on where the zeros lie. This can be measured. Let
+      | :67 C(N) = (1/N) Σ_{n ≤ N} λ_Z(n),
+      | :69 the average of the arithmetic channel.
+  P -> E, at Placement: - ***The Residue of the Riemann Hypothesis*** holds the test of the coefficients' sign at this function (its §4) and the simplicity of the zeros found off the line here and at Davenport and Heilbronn's function (its §5).
+      beneath, the section of the paper pointed to, NAMED (§4): 4. The test at the control
+      | :65 If the drift is what a nonnegative prime side gives, it should not depend on where the zeros lie. This can be measured. Let
+      | :67 C(N) = (1/N) Σ_{n ≤ N} λ_Z(n),
+      | :69 the average of the arithmetic channel.
+### (iii) terms defined in both glossaries: 1 (the entering defines 9, this paper 7) ; near, for the read: 0
+  Li coefficient  |  Li coefficient
+    E :299 λ_n = Σ_ρ [1 − (1 − 1/ρ)ⁿ]
+    P :508 Classically λ_n = Σ_ρ [1 − (1 − 1/ρ)^n] over the zeros; the kernel uses the paired form over a configuration.
+
+## AGAINST *The Unconditional Surround of ξ*
+### (i) declarations cited by both: 4 (the entering cites 34, this paper 53)
+  `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula
+    E :211 A1 at v0.47 | claim: Weil positivity on classK is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+    P :155 A1 at v0.47 | claim: Weil positivity on classK is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+  `SIDELvConservation.C5_input_at_Phi` at SIDE-lv-conservation
+    E :229 T7 at v0.15.0 | claim: The theta function's kernel is the heat trace of the squares, a nonnegative sequence | grade: DERIVES | status: derived
+    P :159 P3 at v0.15.0 | claim: The eight facts at Φ, as one conjunction and singly | grade: DERIVES | status: derived; facts about Φ
+  `SIDELvConservation.PartialPositivity.blTerm_nonneg_of_onLine` at SIDE-lv-conservation
+    E :215 A5 at v0.15.0 | claim: A zero on the line contributes a nonnegative term to each Li coefficient | grade: DERIVES | status: derived
+    P :182 H5 at v0.15.0 | claim: A zero on the line contributes a nonnegative term to each Li coefficient | grade: DERIVES | status: derived
+  `SIDELvConservation.PartialPositivity.partialPositivity_finiteRange` at SIDE-lv-conservation
+    E :231 F1 at v0.15.0 | claim: λ_n ≥ 0 for 1 ≤ n ≤ ⌊2T²⌋ | grade: ENCODES-CONCLUSION: its third premise is the conclusion given its second | status: not a derivation; an order is entered in *Balance and Positivity*
+    P :183 H6 at v0.15.0 | claim: λ_n ≥ 0 for 1 ≤ n ≤ ⌊2T²⌋ | grade: ENCODES-CONCLUSION: its third premise is the conclusion given its second | status: not a derivation; an order is entered in *Balance and Positivity*
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 1
+  P -> E, at 9. What else holds with no premise: What holds with no premise is that each zero on the line contributes a nonnegative term to every λ_n; and for T ≥ 14, if every zero to height T is on the line then λ_n > 0 for every n up to T², by a written proof on an explicit count of zeros (*The Residue of the Riemann Hypothesis*, Theorem A).
+      beneath, the section of the paper pointed to, BY WORDS SHARED (8: explicit, height, line, proof, theorem, written, zero, zeros): 7. What each part supplies alone
+      | :122 **A positive pairing, without the zeros.** The squares n² are the spectrum of the theta function's heat trace (T7), which is the input of the whole construction. The identity pairing with the diagonal operator of the squares is symmetric, positive and self-adjoint, and its spectrum is the squares (T...
+      | :124 The nearest classical case makes the same point. Selberg's trace formula comes with a self-adjoint operator and a positive pairing, and its spectrum is that of a Laplacian and not the zeros of ζ.
+      | :126 **The inequality, on a finite range.** Each zero on the line contributes a nonnegative term to every λ_n (A5).
+### (iii) terms defined in both glossaries: 4 (the entering defines 9, this paper 11) ; near, for the read: 0
+  classK  |  classK
+    E :295 the class of test functions on which the criterion is stated
+    P :248 the class of test functions on which the criterion is stated
+  The located statement  |  The located statement
+    E :296 Weil positivity on classK, the statement at which the Hypothesis is located
+    P :249 Weil positivity on classK, equivalent to the Riemann Hypothesis
+  The control  |  The control
+    E :298 the Epstein zeta function of x² + xy + 6y², which has the functional equation and a zero off the line
+    P :256 the Epstein zeta function of x² + xy + 6y², discriminant −23
+  Li coefficient  |  Li coefficient
+    E :299 λ_n = Σ_ρ [1 − (1 − 1/ρ)ⁿ]
+    P :257 λ_n, the n-th number of Li's sequence; all are nonnegative exactly when the Hypothesis holds
+
+## (iv) THE CORRECTED CLAIMS (data/b775_claims.txt, 16 claims): the entering paper`s sentences 493, matched 8, claims met 2 ; the needles are the seat`s reading of each claim`s left-hand side, and a second matcher counts the sentences naming its subject alone, not printed
+  (C1) the needles: proof of the riemann hypothesis ; \bproves? the (?:riemann )?hypothesis ; certified premise ; rests on (?:a|one) (?:single )?(?:certified )?premise ; matched 0 ; the subject (\bprov\w*|\bproof\b) named in 15 sentence(s)
+  (C2) the needles: \b(?:route|path|register)s?\b[^.]{0,80}\b(?:closes|closed|reach(?:es)? the (?:critical )?line|places? the zeros) ; matched 0 ; the subject (\broutes?\b|\bpaths?\b|\bregisters?\b) named in 4 sentence(s)
+  (C3) the needles: monoton\w*[^.]{0,120}\bequivalent ; \bequivalent[^.]{0,120}monoton\w* ; matched 0 ; the subject (monoton) named in 2 sentence(s)
+  (C4) the needles: seven (?:mechanism )?classes[^.]{0,160}(?:seven )?(?:quadratic )?fields ; quadratic fields[^.]{0,160}seven (?:mechanism )?classes ; \bone object\b ; \bpair(?:ed|ing)\b[^.]{0,80}\b(?:classes|fields)\b ; matched 0 ; the subject (quadratic fields?|mechanism class) named in 0 sentence(s)
+  (C5) the needles: (?:conservation of spectra|spectral(?:ly)? inert\w*)[^.]{0,160}\b(?:lean|compiled|verified|formali[sz]ed)\b ; \b(?:lean|compiled|verified|formali[sz]ed)\b[^.]{0,160}(?:conservation of spectra|spectral(?:ly)? inert\w*) ; matched 0 ; the subject (conservation of spectra|spectral(?:ly)? inert) named in 0 sentence(s)
+  (C6) the needles: barrier[^.]{0,120}(?:\bZFC\b|formal system|unprovab|cannot be proved|independen) ; (?:\bZFC\b|formal system)[^.]{0,120}barrier ; formal system ; cannot be proved ; unprovab\w* ; matched 0 ; the subject (barrier|\bZFC\b|formal system) named in 0 sentence(s)
+  (C7) the needles: criterion[^.]{0,120}\b(?:prov\w*|refut\w*|fails?)\b[^.]{0,80}\bcontrol ; control[^.]{0,80}\brefut\w* ; matched 0 ; the subject (\bcontrol\b) named in 16 sentence(s)
+  (C8) the needles: \b34\s*(?:to|\u2013|-)\s*60\b ; widths?[^.]{0,60}\b34\b ; matched 0 ; the subject (\bwidths?\b) named in 1 sentence(s)
+  (C9) the needles: li coefficients?[^.]{0,160}\b(?:lean|compiled|derived|finite range|first \d) ; \u03bb_n\s*(?:>|\u2265)\s*0[^.]{0,100}(?:n\s*\u2264|up to|lean) ; matched 6 ; the subject (li coefficient|λ_n) named in 29 sentence(s)
+      :47 The additivity of the map from a coefficient stream to its Li coefficients is compiled (A4); that the stream in question is the Taylor expansion of log ξ is classical.
+      :128 Then λ_n > 0 for every 1 ≤ n ≤ T².
+      :130 With the zeros on the line to height 3·10¹² (Platt and Trudgian 2021) it gives λ_n > 0 for n ≤ 9·10²⁴.
+      :148 Of the seven premises, the zero inside the strip and Li's criterion at the Li coefficients are compiled in the criterion's kernel (Z1, T3), and the sixth follows from the second by one line.
+      :164 Then λ_n > 0 for every integer n with 1 ≤ n ≤ T², where λ_n = Σ_ρ [1 − (1 − 1/ρ)^n], the sum over the zeros in the strip, with multiplicity, taken as the limit of the sums over |Im ρ| < X as X → ∞.
+      :231 λ_n ≥ 0 for 1 ≤ n ≤ ⌊2T²⌋
+      THE CLAIM AS MADE: Positivity of the Li coefficients on a finite range is derived in Lean | WHAT STANDS: The compiled statement takes its conclusion among its premises; the range is proved on the page from an explicit count of zeros | ITS HOME: The Residue of the Riemann Hypothesis
+  (C10) the needles: \b(?:every|all|each) (?:nontrivial )?zeros?[^.]{0,40}\b(?:is|are) (?:proved )?simple ; simplicity[^.]{0,60}\b(?:is proved|proved|established|a theorem|derived)\b ; matched 2 ; the subject (simpl(?:e|icity)) named in 6 sentence(s)
+      :97 **A zero off the line and a double zero, under different statements.** A zero off the line and a double zero are different coincidences, and the programme carries them under different statements: the located statement, Weil positivity on classK, and the simplicity statement, that every zero is simple.
+      :297 that every zero of ζ is simple
+      THE CLAIM AS MADE: Every zero is simple, as a result | WHAT STANDS: Simplicity is a statement with its own standing: compiled facts on the line, a stability statement on a named premise, and the rest not derived | ITS HOME: Simplicity of Riemann Zeros
+  (C11) the needles: conductor (?:of|is) 24 ; \bmodulus 24 ; conductor[^.]{0,60}\ball seven ; matched 0 ; the subject (conductor|modulus) named in 5 sentence(s)
+  (C12) the needles: braid group[^.]{0,120}universal ; universal central extension ; matched 0 ; the subject (braid|central extension) named in 0 sentence(s)
+  (C13) the needles: five times ; \bfive tests?\b ; correlation study ; tested[^.]{0,60}known answers ; matched 0 ; the subject (\btests?\b|\btested\b|correlation) named in 4 sentence(s)
+  (C14) the needles: \bone identification ; single identification ; count of (?:the )?classes[^.]{0,80}\b(?:finding|result|theorem) ; \b(?:finding|result)[^.]{0,80}count of (?:the )?classes ; exhaustive catalogue[^.]{0,120}identification ; matched 0 ; the subject (catalogue|identification|count of (?:the )?classes) named in 0 sentence(s)
+  (C15) the needles: finite euler product ; \bno (?:analytic |meromorphic )?continuation ; matched 0 ; the subject (euler product) named in 6 sentence(s)
+  (C16) the needles: fix(?:es|ed)? (?:each|every) point ; \bpointwise\b ; fixes the (?:critical )?line ; matched 0 ; the subject (\bfix(?:es|ed)?\b) named in 0 sentence(s)
+
+### ### **THE SWEEP FOR TEXT RES: PAPERS INSIDE 5 ; (i) DECLARATIONS BOTH CITE 27 ; (ii) POINTERS 24 (THE SECTION BENEATH NAMED 12, BY WORDS SHARED 10, THE HEAD 2) ; (iii) TERMS IN BOTH 14, NEAR 1 ; (iv) SENTENCES MATCHED 8 OF 493, CLAIMS MET 2 OF 16 ; THE ENTERING PAPER`S ROWS REFUSED 0 ; IT DECIDES NOTHING.**
