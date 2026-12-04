@@ -87,12 +87,12 @@ OPT2 = ('Each of the two items becomes one fact item for this paper\'s next edit
 # ### THE FIVE ITEMS: (key, question, words-bank cite, the item as named, read-bank line, its needle there, target, files, title, words,
 # ### anchors). An anchor: (path, line, phrase) the phrase in that line; ('row', path, label, token, line) the one table row of that label
 # ### holding the token, at that line; ('bank', key, line, phrase) the phrase at that line of the seat's read bank
-W_PC = ("a reference line or a named carrier for each name the body gives a tradition by with none: Jacobi and Riemann (:37, and :229 in the "
-        "prior-work paragraph) and Dirichlet (:49), Selberg and Bombieri beside him having their lines; the tool of (7) prints the first by its "
-        "matcher version 2, and the seat's read gives the other two")
-W_PF = ("the heading of section 1 (:17), Three lists, kept apart, is re-cut to name what its lists are: the mechanism classes, the derivation "
-        "paths and the compiled statements, the section's three lead-ins (:21, :23 and :25), by the author's ruling on headings (relay "
-        "`data/b778_author_words.txt` :4) and part 3's [F5]")
+W_PC = ("the body names a tradition with no reference line: Jacobi and Riemann at :37 and in the prior-work paragraph at :229, and Dirichlet "
+        "at :49, where Selberg and Bombieri beside him have their lines; the tool of (7) prints the first by its matcher version 2, and the "
+        "seat's read gives the other two. At the next edition each takes a reference line or a named carrier")
+W_PF = ("the heading of section 1 (:17), Three lists, kept apart, is a count that does not say what the lists are, the shape the author's "
+        "ruling on headings bars (relay `data/b778_author_words.txt` :4; part 3's [F5]). At the next edition it names them: the mechanism "
+        "classes, the derivation paths and the compiled statements, the section's three lead-ins (:21, :23 and :25)")
 W_RB = ("row R1's claim (:234) names the statement's first member a pairing on the squares, and the summary's lead-in (:31) and the heading "
         "of section 8 (:140) name it the pairing, where the first conclusion of `residue_irreducible` is that the spectrum of the squares does "
         "not contain the real part of every zero, as the paper itself says at :31 and :144. At the next edition, in the author's wording, the "
@@ -282,8 +282,9 @@ def run(mode):
     case(sn == 0 and wr == 'READ', '%s: the card`s screens over the added lines %d ; the [Q] word %s' % (OT, sn, wr))
     twice = [l for l in add.split(NL) if len(l) > 40 and (ot_new.count(l) != 1 or head.count(l) != 0)]
     case(not twice, '%s: each added line entered one time and absent at HEAD%s' % (OT, (' ; NOT ' + str(len(twice))) if twice else ''))
-    named = set(re.findall(r'`((?:day1|phase1\.5|phase2)/[^`\s]+\.md)`', add))
-    case(all(LG.at_head(p) is not None for p in named), 'every paper file the added lines name in backticks stands at HEAD: %d' % len(named))
+    named = set(re.findall(r'(?<![\w/])((?:day1|phase1\.5|phase2)/[^\s`(),]+\.md)', add))
+    case(named and all(LG.at_head(p) is not None for p in named) and named <= set(RECORD.values()), 'every paper file the added lines name, '
+         'bare or in backticks, stands at HEAD and is a copy of record the controls read: %d (none named would refuse)' % len(named))
     case(I and len(I) >= 4, 'the identifiers read: %d (never printed)' % len(I))
 
     # ### the record
