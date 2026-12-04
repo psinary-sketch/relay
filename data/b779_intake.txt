@@ -1,0 +1,95 @@
+b779 -- THE INTAKE OF THE RULING`S BLOCK, (R382)(4) [S2], ONE DRY RUN OVER data/b779_ferry.txt (tools/standing/intake.py, 2026-12-04T23:00:00Z)
+
+### each mismatch between the ruling and what the tools match: the block`s keys, the holds clause (handoff.py`s HOLD), the place
+### clause (handoff.py`s PLACE), the title against the act`s TITLE_NEEDLES, each cited path and line; nothing written but this bank.
+
+
+## BLOCK
+  OK        act : block 'b779' ; asked 'b779' ; the ACT line 'b779'
+  OK        ceiling_hours : block '12' ; (3)`s THE CEILING '12'
+  OK        last_slice_begun_by_hour : block '4' ; (3)`s begun by hour '4'
+  MISMATCH  paper_served : block 'The Instructions in the Specification of ξ(s), Stage by Stage' ; THE PAPER THIS ACT SERVES None
+  OK        clause (1) corrigendum : (1) b778 AT ITS WEIGHT, AND THE CORRIGENDUM. By its closing b778 wrote
+  OK        clause (2) place and close : (2) THE ACT'S PLACE AND ITS CLOSE. By the author's answer at b778's ro
+  OK        clause (3) price : (3) STEP ZERO, THE PRICE AND THE CEILING. The step-zero reads and the 
+  OK        clause (4) the registration : (4) THE REGISTRATION, by part 3's block [REG]. The seat commits the bl
+  OK        clause (5) the keys and the eight editions : (5) THE KEYS AND THE EIGHT EDITIONS, by part 2, in its order. (a) tool
+  OK        clause (6) the sources : (6) THE SOURCES, by part 3's block [SRC]. Each row FOUND enters data/b
+  OK        clause (7) eight editions to the gate : (7) THE EIGHT EDITIONS TO THE GATE, in this order: Paths to the Critic
+  OK        clause (8) the reference tool : (8) THE REFERENCE TOOL. tools/refcompare.py, as b778 kept it, run for 
+  OK        clause (9) two reads on Mathlib : (9) TWO READS FOR THE AUTHOR'S QUESTION ON MATHLIB. The author asked o
+  OK        clause (10) the fact items : (10) THE FACT ITEMS. The fact items [G1] to [G8] of part 3's block [F]
+  OK        clause (11) count : (11) THE COUNT, printed by the closing, one disposition for each, none
+  OK        clause (12) left to the acts after : (12) WHAT THIS ACT LEAVES TO THE ACTS AFTER, each named by one line of
+  OK        clause (13) block : (13) THE BLOCK, for the intake; its keys are the seat's to rename.
+  OK        clause (14) root : (14) THIS ACT'S ROOT. One question at the root: the act that computes 
+  MISMATCH  clause (15) holds : clause (15) is not the line handoff.py`s HOLD reads
+  OK        expectations : block N1 N2 N3 N4 N5 ; the ferry N1 N2 N3 N4 N5
+  READ      default root_not_ready : root_not_ready=recommended
+  READ      default papers_captures : papers_captures=stage_after_masked_read
+  READ      default price_over_ceiling : price_over_ceiling=drop_G1_to_G8_then_clause_9
+  MISMATCH  texts : a part 'PART3 -> data/b779_texts.txt' is no "<K> -> <file>"
+  OK        root_question : the root clause (14) ; parts 4 ; not in it NONE
+  READ      close : a key no tool of this intake matches: 'RECORD'
+  READ      kind : PAPERS, NO LEAN
+
+## HOLDS
+  MISMATCH  the holds clause : ABSENT: no line opening "(n) THE DRAFT stands at" (handoff.py`s HOLD, :65) ; the second shape 0
+
+## PLACE
+  MISMATCH  the place clause : ABSENT: no line carrying THE ACT`S PLACE (handoff.py`s PLACE, :61) and 0 places bank rows
+
+## TITLE
+  VACUOUS   the title : no composed title (data/b779_findings.json not written before the record): the act`s 10 needles read against nothing
+
+## PATHS
+  OK        data/b778_closing.txt : relay ; OK
+  OK        phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE_v1_3.md : PLACE-papers ; OK
+  OK        phase1.5/proofs/THE_RESIDUE_OF_RH_v2_3.md : PLACE-papers ; OK
+  OK        day1/Third_Identity_Element_v3_0.md : PLACE-papers ; OK
+  OK        day1/Seven_Mechanism_Classes_v4_0.md : PLACE-papers ; OK
+  OK        day1/Spectral_Inertness_v3_0.md : PLACE-papers ; OK
+  OK        day1/Which_Structure_Confines_v3_0_0.md : PLACE-papers ; OK
+  OK        day1/Exhaustive_Enumeration_v3_0.md : PLACE-papers ; OK
+  OK        day1/Silence_of_Foundations_v3_0.md : PLACE-papers ; OK
+  OK        CLAUDE.md : relay ; OK
+  OK        data/b779_ferry.txt : relay ; OK
+  OK        data/b779_keys.txt : relay ; OK
+  OK        data/b779_texts.txt : relay ; OK
+  OK        data/b779_closing.txt : relay ; THE ACT`S OWN, TO BE WRITTEN
+  OK        data/b779_registrations.txt : relay ; OK
+  OK        tools/registration_gate.py : relay ; OK
+  OK        tools/b777_keys.py : relay ; OK
+  OK        data/b779_sources.txt : relay ; THE ACT`S OWN, TO BE WRITTEN
+  OK        BIBLIOGRAPHY.md : PLACE-papers ; OK
+  OK        tools/refcompare.py : relay ; OK
+  OK        data/b779_refcompare.txt : relay ; THE ACT`S OWN, TO BE WRITTEN
+  OK        data/b779_mathlib.txt : relay ; THE ACT`S OWN, TO BE WRITTEN
+  OK        data/b779_author_words.txt : relay ; THE ACT`S OWN, TO BE WRITTEN
+  OK        data/standing_clauses_v9.txt : relay ; OK
+  OK        tools/ferry_scan.py : relay ; OK
+  OK        data/b778_author_words_preseal.txt : relay ; OK
+  OK        data/b778_defects.txt : relay ; OK
+  OK        data/b778_events.txt : relay ; OK
+  OK        data/b778_steps.json : relay ; OK
+  OK        data/b778_sources.txt : relay ; OK
+  OK        data/b778_safe.txt : relay ; OK
+  OK        OPEN_TRAILS.md : PLACE-papers ; OK
+  OK        REGISTRY.md : PLACE-papers ; OK
+  OK        ERRATA.md : PLACE-papers ; OK
+  OK        data/b709_grid.txt : relay ; OK
+  OK        data/b723_registrations.txt : relay ; OK
+
+## LINES
+  OK        data/b709_grid.txt :441 : the file`s lines 4507
+  OK        REGISTRY :108 : the file REGISTRY.md`s lines 2109
+
+## THE MISMATCHES, NAMED
+  (1) BLOCK / paper_served: block 'The Instructions in the Specification of ξ(s), Stage by Stage' ; THE PAPER THIS ACT SERVES None
+  (2) BLOCK / clause (15) holds: clause (15) is not the line handoff.py`s HOLD reads
+  (3) BLOCK / texts: a part 'PART3 -> data/b779_texts.txt' is no "<K> -> <file>"
+  (4) HOLDS / the holds clause: ABSENT: no line opening "(n) THE DRAFT stands at" (handoff.py`s HOLD, :65) ; the second shape 0
+  (5) PLACE / the place clause: ABSENT: no line carrying THE ACT`S PLACE (handoff.py`s PLACE, :61) and 0 places bank rows
+  VACUOUS: TITLE / the title
+
+### ### **THE INTAKE OF b779`S RULING: MISMATCHES 5 ; THE BLOCK 11 KEYS, 19 OK, 5 READ, 3 MISMATCHED ; THE HOLDS 1 MISMATCHED ; THE PLACE 1 MISMATCHED ; THE TITLE VACUOUS ; THE PATHS 36 OK ; THE LINES 2 OK.**
