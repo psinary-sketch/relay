@@ -69,9 +69,9 @@ CARRIED = (
     ('the act for the six Day 1 companions', '[F3] (its fact item at OPEN_TRAILS :%(F3)s); the frame paragraphs for those six; and their gates ((R387)(11); the author`s paste of 16:48, its (5))'),
     ('the Lean act`s second cut, under its own ruling', 'what (R386)(8) left it (b776`s closing: %(lean)s); the plan act for the family of Epstein zeta functions under W-ORD-ZQ-FAMILY, by the author`s word of 3 December 14:29; W-ORD-PNT-CHI, W-ORD-KEIPER-FACE, W-ORD-DETECTION-DUAL, W-ORD-LI-WEIL-BRIDGE, W-ORD-MOVES-BY-LOCUS; and the premise that a nontrivial zero exists in the strip, to be joined with the compiled zero ((R387)(11))'),
     ('the act that computes and banks', 'what (R386)(8) left it (b776`s closing: %(comp)s); and the run W-ORD-RANDOM-DIRICHLET-RUN names, whose condition has passed ((R387)(11))'),
-    ('the monograph`s next edition, v7.0', '[F6] (its fact item at OPEN_TRAILS :%(F6)s) and the lines of (6)(a), listed below by paper ((R387)(11); the author`s paste of 16:40)'),
+    ('the monograph`s next edition, v7.0', '[F6] (its fact item at OPEN_TRAILS :%(F6)s) and the lines of (6)(a), listed above by paper ((R387)(11); the author`s paste of 16:40)'),
     ('the deposit act', 'the pre-push suite; the kernel named in each paper by its title, tag and DOI once the cited tags are deposited, by the author`s word of 16:12; the identifier lines ((R387)(11))'),
-    ('the author`s hand (HELD)', 'the identifier lines at their markers; whether anything is done about the pushed history of (8)(c), listed below by bank and commit ((R387)(11))'),
+    ('the author`s hand (HELD)', 'the identifier lines at their markers; whether anything is done about the pushed history of (8)(c), listed above by bank and commit ((R387)(11))'),
 )
 # ### beyond (11), from this act's own banks, one line each
 CARRIED_OWN = (
@@ -424,7 +424,12 @@ def count10():
     corr = [(c['item'], c.get('source') or '', c.get('as_source_holds_it'), c.get('read') or '') for c in cj['corrigendum']]
     reg = git(PP, 'show', 'HEAD:REGISTRY.md')[1].decode('utf-8').split(NL)
     tag = [i for i, l in enumerate(reg, 1) if l.startswith('<!-- b777 (R387)(9) ROW UPDATE, 2026-12-03, [G]')]
-    registry = dict(row=lc['registry']['row'], note=lc['registry']['note'], block=lc['registry']['block_sha256'], tag=tag,
+    # ### b775's form opens and closes its block with the same tag (REGISTRY :2051 and :2059 at the papers' 55fb0177), the block's last line
+    # ### the "*Appended by b777." line after the closing tag: a pair of tags is one block
+    blocks = (len(tag) // 2) if (tag and len(tag) % 2 == 0) else len(tag)
+    end = next((i for i in range(tag[-1] + 1, len(reg) + 1) if reg[i - 1].startswith('*Appended by b777.')), None) if tag else None
+    registry = dict(row=lc['registry']['row'], note=lc['registry']['note'], block=lc['registry']['block_sha256'], tag=tag, blocks=blocks,
+                    span=('REGISTRY :%d-:%d (its tag at :%s, b775`s form)' % (tag[0], end or tag[-1], ' and :'.join(str(x) for x in tag))) if tag else 'NOT FOUND',
                     cascade_same=git(PP, 'show', '%s:phase1.5/spectral/GRH_CASCADE.md' % K.PRE_PP)[1] == git(PP, 'show', 'HEAD:phase1.5/spectral/GRH_CASCADE.md')[1])
     sf = jl('%s_safe.json' % ACT)['entries']
     pre = rd('%s_author_words_preseal.txt' % ACT)
@@ -445,8 +450,8 @@ def w_entries(lc, registry):
     q1, q3 = keys_naming(r'question 1\b'), keys_naming(r'question 3\b')
     k1722, k1739, kvor = keys_naming(r'17:22'), keys_naming(r'17:39'), keys_naming(r'^Voronin')
     disp = [
-        'APPLIED by [G]: the dated note of row 1.5d-4 (REGISTRY :%s) at REGISTRY :%s at the papers` HEAD; phase1.5/spectral/GRH_CASCADE.md not edited (its bytes at HEAD the act`s start`s: %s)' % (
-            registry['row'], ', :'.join(str(x) for x in registry['tag']) or 'NOT FOUND', registry['cascade_same']),
+        'APPLIED by [G]: the dated note of row 1.5d-4 (REGISTRY :%s), its block at %s at the papers` HEAD; phase1.5/spectral/GRH_CASCADE.md not edited (its bytes at HEAD the act`s start`s: %s)' % (
+            registry['row'], registry['span'], registry['cascade_same']),
         'APPLIED by [O] (part 3 :59, :61): W-ORD-ANNEX-D-UNIFORMITY CLOSED at OPEN_TRAILS :%s, and W-ORD-NOVEMBER-RIDERS` line at :%s, the order standing for its note 2' % (
             ol.get('W-ORD-ANNEX-D-UNIFORMITY'), ol.get('W-ORD-NOVEMBER-RIDERS')),
         'APPLIED by (8): tools/act_root.py at relay a0371505 and the carry template at abb29bdc, each committed before its next run; the pushed history not rewritten and no push forced; its list under (8)(c) below, held to the author`s hand by (11)',
@@ -567,7 +572,7 @@ def closing(mode):
     # ### the count of (10)
     c = dict(keys=len(C['keys']), src=len(C['src']), srcn=len(C['srcn']), map=len(C['maprows']), frame=len(C['frames']), orders=len(C['orders']),
              carried=len(C['carried']), facts=sum(1 for f in C['facts'] if f[0].startswith('[F')), corrigendum=len(C['corr']),
-             registry=len(C['registry']['tag']), w=len(C['w']['rows']), papers=len(C['papers']))
+             registry=C['registry']['blocks'], w=len(C['w']['rows']), papers=len(C['papers']))
     mapn = dict((s_, len(v_)) for s_, v_ in C['mapblk'].items())
     L += ['## (10) THE COUNT, ONE DISPOSITION EACH, NONE SILENT: keys %d ; [SRC] rows %d and [SRC-N] files %d ; reference lines of [MAP] %d ; frame paragraphs %d ; orders of [O] %d with %d carried ; fact items %d ; corrigendum lines %d ; the REGISTRY line %d ; entries of [W] %d ; papers of (6) %d' % (
         c['keys'], c['src'], c['srcn'], c['map'], c['frame'], c['orders'], c['carried'], c['facts'], c['corrigendum'], c['registry'], c['w'], c['papers'])]
@@ -588,19 +593,19 @@ def closing(mode):
     L += ['### (e`) THE FOUR [O] CARRIES, ONE LINE EACH, BY part 3 :62 (in the bank, none in OPEN_TRAILS)']
     L += ['  ' + x[2] for x in C['carried']]
     L += ['### (f) THE SEVEN FACT ITEMS [F1] TO [F7], EACH ONE LINE OF OPEN_TRAILS AT THE EDITION IT NAMES (the papers` HEAD)']
-    L += ['  %-5s OPEN_TRAILS :%d %s ; %s' % (f[0], f[1], 'EQUAL TO THE BANK' if f[3] else 'DIFFERS FROM THE BANK', f[2][:150]) for f in C['facts'] if f[0].startswith('[F')]
+    L += ['  %-5s OPEN_TRAILS :%d %s ; %s' % (f[0], f[1], 'EQUAL TO THE BANK' if f[3] else 'DIFFERS FROM THE BANK', f[2].split(', entered at b777')[0]) for f in C['facts'] if f[0].startswith('[F')]
     L += ['  beyond (10)`s seven, the items of the author`s words on questions 1 to 3, each one fact item: %s' % (
         ' ; '.join('%s :%d %s' % (f[0], f[1], 'EQUAL' if f[3] else 'DIFFERS') for f in C['facts'] if not f[0].startswith('[F')))]
     L += ['### (g) THE CORRIGENDUM, (aa) TO (ag) (data/b777_corrigendum.txt and .json): each line entered, each open to the author`s strike']
     L += ['  %-4s %s, as the source holds it %s ; read: %s' % x for x in C['corr']]
     rg = C['registry']
-    L += ['### (h) THE REGISTRY LINE [G]: the dated note of row 1.5d-4 (REGISTRY :%s), its block at REGISTRY :%s at the papers` HEAD, sha256 %s ; no row rewritten ; phase1.5/spectral/GRH_CASCADE.md its bytes at the act`s start %s' % (
-        rg['row'], ', :'.join(str(x) for x in rg['tag']) or 'NOT FOUND', rg['block'][:16], rg['cascade_same'])]
+    L += ['### (h) THE REGISTRY LINE [G]: the dated note of row 1.5d-4 (REGISTRY :%s), one block, at %s at the papers` HEAD, sha256 %s ; no row rewritten ; phase1.5/spectral/GRH_CASCADE.md its bytes at the act`s start %s' % (
+        rg['row'], rg['span'], rg['block'][:16], rg['cascade_same'])]
     L += ['  ' + rg['note'][:400]]
     L += ['### (i) THE ENTRIES OF [W] (data/b777_author_words.txt, under its head at :2; part 3 :84-:93): %d entries, each with its disposition%s' % (
         c['w'], '' if C['w']['ok'] else ' -- THE ENTRIES NOT AS THE TOOL EXPECTS')]
     for i, t, d_ in C['w']['rows']:
-        L += ['  :%d %s' % (i, t[:150]), '      %s' % d_]
+        L += ['  :%d %s' % (i, t), '      %s' % d_]
     L += ['### (j) THE THREE PAPERS OF (6), IN ITS ORDER: each put to the gate, none clean, each entered on the author`s word to its question (data/b777_safe.txt and .json)']
     L += ['  %s %s: the gated repository`s commit %s on %s, the remote main read back %s, private %s, as wanted %s ; question %d, the author`s answer "%s"' % p_ for p_ in C['papers']]
     L += ['']
@@ -620,7 +625,9 @@ def closing(mode):
     L += mrows
     L += ['  the census beside it (data/b777_misses.txt (2)): a host form in 1,785 of the relay`s 4,500 tracked tool files, on 2,698 lines; the worklists among them, carried', '']
     lean_, comp_ = b776_carried('the Lean act`s second cut'), b776_carried('the act that computes and banks')
-    sub = {'F3': fl.get('[F3]'), 'F6': fl.get('[F6]'), 'lean': (lean_[0][4:] if len(lean_) == 1 else 'NOT FOUND ONCE'), 'comp': (comp_[0][4:] if len(comp_) == 1 else 'NOT FOUND ONCE')}
+    sub = {'F3': fl.get('[F3]'), 'F6': fl.get('[F6]'),
+           'lean': (lean_[0][len('  TO the Lean act`s second cut: '):] if len(lean_) == 1 else 'NOT FOUND ONCE'),
+           'comp': (comp_[0][len('  TO the act that computes and banks: '):] if len(comp_) == 1 else 'NOT FOUND ONCE')}
     L += ['## (11) CARRIED TO THE ACTS AFTER, ONE LINE EACH']
     L += ['  TO %s: %s' % (a, b % sub) for a, b in CARRIED]
     L += ['### beyond (11), from this act`s own banks']
