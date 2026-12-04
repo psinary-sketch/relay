@@ -29,6 +29,9 @@ scan reads refuses the stage.
                                                           remote's main read against the commit, each blob of its tree against its want and no
                                                           other, the earlier edition absent, the repository read private; data/b778_safe.txt
                                                           appended
+  python -X utf8 -I -u tools/b778_safe.py restore <KEY>   after a stage refused past its writes (b778 defect (l)): the new file removed at its
+                                                          verified path and the earlier file and the moved maps checked out from HEAD, the
+                                                          clone read clean (one git write); the bank holding no entry for KEY
 A KEY enters only where the author's word for it stands once in its words bank (WORDS: the answer to a question banked by the composer,
 (6)(c), in data/b778_author_words_preseal.txt; or the word of 16:48 for a clean gate, (6)(b), standing for this act in the same bank, with the
 seat's read of the gate naming it clean); each route records itself in data/b778_safe.json. Nothing deposits; the repository stays private ((13)).
@@ -69,7 +72,8 @@ WORDS = {
     # ### the author's word on question 1 (data/b778_author_words_preseal.txt :8-:10, appended 17:37:35Z), the answer at transcript :4107
     'PATHS': (PRESEAL, 'data/b778_put_1.json', '"Paths" = "Enter, items carried (Recommended)"', '(6)(c)'),
     # ### the author's word on question 2 (data/b778_author_words_preseal.txt :12-:14, appended 18:05:04Z), the answer at transcript :4904; the author's
-    # ### later word, typed in place of the option (the same bank :16-:17), enters it too and gives the fact items their wording; the needle reads the first
+    # ### later word, typed in place of the option (the same bank :16-:17), enters it too and names the fact items' wording, given in full beside it
+    # ### (the same bank :19-:24); the needle reads the first
     'RES': (PRESEAL, 'data/b778_put_2.json', '"Residue" = "Enter, items carried (Recommended)"', '(6)(c)'),
 }
 CLEAN_WORD = 'My word of 3 December 16:48 for a clean gate stands for this act'   # ### the author's word beginning b778 (PRESEAL :6), for (6)(b)
@@ -179,6 +183,20 @@ def changed_want(name, earlier):
 
 def tree_want(parent_tree, earlier, item_names):
     return sorted((set(parent_tree) - {earlier}) | set(item_names))
+
+
+def changed_ok(changed, name, earlier):
+    """(R388)(6)(d), pure: the clone's changes hold the new file and the earlier file's removal, and beside them each map its rebuild moved and no
+    other name; a map rebuilt whole to the bytes of its blob is rebuilt and not changed (b778 defect (l): the Residue's maps, 18:10Z)"""
+    c = set(changed)
+    return len(c) == len(changed) and {name, earlier} <= c and c <= {name, earlier} | set(MAPS)
+
+
+def restore_set_ok(dirty, name, earlier):
+    """b778 defect (l), pure: the clone's porcelain lines are a refused stage's alone: the new file untracked, the earlier file removed and
+    unstaged, and the maps the rebuild moved modified and unstaged, nothing in the index"""
+    moved = [x[3:] for x in dirty if x[:3] == ' M ']
+    return set(moved) <= set(MAPS) and sorted(dirty) == sorted(['?? ' + name, ' D ' + earlier] + [' M ' + m for m in moved])
 
 
 def word_ok(key, text=None):
@@ -334,8 +352,11 @@ def stage(key):
         die('A FILE CARRIES AN IDENTIFIER (%s) -- THE FILES AND THE REMOVAL STAND IN THE CLONE, UNSTAGED' % hit)
     head, dirty, h, om, crlf = state()
     changed = sorted(x[3:] for x in dirty)
-    if changed != changed_want(name, earlier):
-        die('THE CLONE`S CHANGES ARE NOT THE NEW FILE, THE EARLIER FILE`S REMOVAL AND THE TWO MAPS (%s) -- NOTHING STAGED' % changed)
+    if not changed_ok(changed, name, earlier):
+        die('THE CLONE`S CHANGES ARE NOT THE NEW FILE, THE EARLIER FILE`S REMOVAL AND THE MAPS THE REBUILD MOVED (%s) -- NOTHING STAGED' % changed)
+    unmoved = [m for m in MAPS if m not in changed]
+    print('  the maps the rebuild moved: %s ; rebuilt whole to the bytes of their blobs at %s: %s' % (
+        ', '.join(m for m in MAPS if m in changed) or 'none', h[:8], ', '.join(unmoved) or 'none'))
     rc, _o, _e = git(CLONE, 'add', '--', *(names + [earlier]))
     ix = index_blobs()
     want = tree_want(before, earlier, names)
@@ -344,7 +365,7 @@ def stage(key):
     R['entries'][key] = dict(stage=dict(at=utc(), rc=rc, edition=path, name=name, from_head=h, staged_equal=equal, builders=runs,
                                         removed=dict(name=earlier, bytes=len(eb), sha256=sha(eb), blob=eblob),
                                         word=dict(bank=WORDS[key][0], carrier=WORDS[key][1], clause=WORDS[key][3]), gate_bank=gate_bank(key),
-                                        papers_in_index=papers,
+                                        papers_in_index=papers, maps_rebuilt_to_their_blobs=unmoved,
                                         items=[dict(name=nm, bytes=len(b), sha256=sha(b), blob=gitblob(b)) for nm, b in sorted(files.items())]))
     put(R)
     for nm, b in sorted(files.items()):
@@ -528,16 +549,64 @@ def selftest(*a):
          # ### b778 defect (k): the live arm read EARLIER['PATHS'], which left HEAD's tree when Paths entered (28f0f4f3); it reads each paper not yet entered
          and len(papers_of(tree('HEAD'))) == 6
          and all(len(papers_of(tree_want(tree('HEAD'), EARLIER[k], ['X.md'] + list(MAPS)))) == 6 for k in GT.ORDER if k not in done))
+    M0, M1 = list(MAPS)[0], list(MAPS)[1]
+    case('(18) b778 defect (l) PLANTED: the changes a stage takes are the new file and the removal with the maps the rebuild moved, both, one or '
+         'none; a set missing the removal, missing the new file, or with another name refused; a refused stage`s lines read for restore, and lines '
+         'with a name staged, another file modified, or the removal missing refused',
+         lambda: changed_ok(['N.md', 'E.md', M0, M1], 'N.md', 'E.md') and changed_ok(['N.md', 'E.md', M1], 'N.md', 'E.md')
+         and changed_ok(['N.md', 'E.md'], 'N.md', 'E.md') and not changed_ok(['N.md', M0, M1], 'N.md', 'E.md')
+         and not changed_ok(['E.md', M0, M1], 'N.md', 'E.md') and not changed_ok(['N.md', 'E.md', 'Z.md'], 'N.md', 'E.md')
+         and restore_set_ok(['?? N.md', ' D E.md', ' M ' + M0], 'N.md', 'E.md') and restore_set_ok(['?? N.md', ' D E.md'], 'N.md', 'E.md')
+         and not restore_set_ok(['A  N.md', ' D E.md', ' M ' + M0], 'N.md', 'E.md') and not restore_set_ok(['?? N.md', ' D E.md', ' M Z.md'], 'N.md', 'E.md')
+         and not restore_set_ok(['?? N.md', ' M ' + M0], 'N.md', 'E.md'))
     n_ok = sum(1 for _c, ok in cases if ok)
     print('### ### **THE ENTRY TOOL`S CONTROLS: %d OF %d AS WANTED.**' % (n_ok, len(cases)))
     return 0 if n_ok == len(cases) else 1
 
 
-ROUTES = dict(selftest=selftest, branch=branch, stage=stage, commit=commit, readback=readback)
+def restore(key):
+    """b778 defect (l): a stage refused after its writes leaves the new file written, the earlier file removed and the maps rebuilt, all unstaged.
+    This route sets the clone back to its HEAD and does nothing else: the bank holds no entry for KEY; the clone is on the branch at its
+    remote's main; its porcelain lines are the refused stage's alone (restore_set_ok); the new file's bytes are the edition's; the new file is
+    removed at that verified path and the earlier file and the moved maps checked out from HEAD (one git write); the clone is then read clean,
+    the earlier file's working bytes its blob's."""
+    committed()
+    R = jl()
+    if key in (R.get('entries') or {}):
+        die('THE BANK RECORDS %s -- NOTHING RESTORED' % key)
+    head, dirty, h, om, _crlf = state()
+    if head != BRANCH or h != om:
+        die('THE CLONE NOT ON %s AT ITS REMOTE`S MAIN (HEAD %s ; at %s ; origin/main %s) -- NOTHING RESTORED' % (BRANCH, head, h[:8], om[:8]))
+    path, blob = edition(key)
+    name = path.split('/')[-1]
+    earlier, eblob, _ew = earlier_state(key, 'HEAD')
+    if earlier not in tree('HEAD') or eblob is None or name in tree('HEAD'):
+        die('THE EARLIER EDITION %s NOT IN THE CLONE`S TREE AT HEAD, OR %s IN IT -- NOTHING RESTORED' % (earlier, name))
+    if not restore_set_ok(dirty, name, earlier):
+        die('THE CLONE`S CHANGES ARE NOT A REFUSED STAGE`S (%s) -- NOTHING RESTORED' % dirty)
+    p = os.path.join(CLONE, name)
+    if open(p, 'rb').read() != blob:
+        die('%s IN THE CLONE IS NOT THE EDITION`S BYTES -- NOTHING RESTORED' % name)
+    moved = sorted(x[3:] for x in dirty if x[:3] == ' M ')
+    os.remove(p)
+    rc, _o, _e = git(CLONE, 'checkout', '--', earlier, *moved)
+    head2, dirty2, h2, _om2, _c2 = state()
+    _n, eb2, ew2 = earlier_state(key, 'HEAD')
+    ok = rc == 0 and head2 == BRANCH and not dirty2 and h2 == h and eb2 is not None and ew2 == eb2 and not os.path.exists(p)
+    R.setdefault('restores', []).append(dict(at=utc(), key=key, removed_new=name, checked_out=[earlier] + moved, rc=rc, at_commit=h,
+                                             clean=not dirty2, earlier_equal=(ew2 == eb2), as_wanted=ok))
+    put(R)
+    print('  %s removed (the edition`s bytes) ; checked out from %s: %s ; exit %d ; the clone clean %s ; %s`s working file its blob %s ; %s' % (
+        name, h[:8], ', '.join([earlier] + moved), rc, not dirty2, earlier, ew2 == eb2, 'AS WANTED' if ok else '### NOT AS WANTED'))
+    print('written', BANK)
+    return 0 if ok else 1
+
+
+ROUTES = dict(selftest=selftest, branch=branch, stage=stage, commit=commit, readback=readback, restore=restore)
 
 
 def main(argv):
-    if not argv or argv[0] not in ROUTES or (argv[0] in ('stage', 'commit', 'readback')) != (len(argv) == 2) or (len(argv) == 2 and argv[1] not in GT.ORDER):
+    if not argv or argv[0] not in ROUTES or (argv[0] in ('stage', 'commit', 'readback', 'restore')) != (len(argv) == 2) or (len(argv) == 2 and argv[1] not in GT.ORDER):
         sys.exit(__doc__)
     return ROUTES[argv[0]](*argv[1:]) or 0
 
