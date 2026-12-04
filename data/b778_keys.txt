@@ -1,0 +1,150 @@
+PART 2 OF THE DELIVERY OF (R388): THE KEYS, ONE FILE, IN THE FORM tools/b777_keys.py READS. Written at the navigator's seat on 2026-12-04 against the editions b777 wrote, at PLACE-papers 55fb0177.
+
+HOW A KEY IS APPLIED. As part 2 of the delivery of (R386) says it (data/b776_keys.txt, its second paragraph), which this file takes whole: keys in the order of this file, paper by paper, each to the text as the keys before it have left it; REPLACE-PART on a run of characters; REPLACE-LINE on the line that opens with the anchor, or holds it where no line opens with it; NEW may hold more than one line; found once, applied; found not once, returned with its id and its count. The kinds used here are REPLACE-PART and REPLACE-LINE.
+
+EACH EDITION: the source, its size and sha256; the new file written beside it; the composition's expected size and sha256.
+  phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE_v1_2.md : 67824 bytes, sha256 e16396f4c4e1ac41a31ad7c4e1b73d5165c818fa4fab7d338e98452dc4cce1a1 -> phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE_v1_3.md : 70715 bytes, sha256 61ced7ca7851b752202965650c68880e1687918148973e90946ab52774bbe55b ; keys 16
+  phase1.5/proofs/THE_RESIDUE_OF_RH_v2_2.md : 47622 bytes, sha256 0492377950668fb51251a4528c7150082ff3c5ed3f5eefd7a66a88825d99cd99 -> phase1.5/proofs/THE_RESIDUE_OF_RH_v2_3.md : 48684 bytes, sha256 18f714d2aeffd23b23f509dd79770f840136b7e5e04cb13ab9949d2109fd857e ; keys 11
+  phase1.5/proofs/THE_UNCONDITIONAL_SURROUND_v1_2.md : 38643 bytes, sha256 8fcaccbaffe3aeefc8e266e777548d2364affbd1fee37a888b2f863ce4e68cae -> phase1.5/proofs/THE_UNCONDITIONAL_SURROUND_v1_3.md : 39009 bytes, sha256 7caa2b482444ba0cb3337107f6c4fb6da5bb271a88360f642bc2c9ce51cbb44d ; keys 4
+
+THE KEYS: 31 in three papers. Each id opens P13 (Paths to the Critical Line, v1.3), R23 (The Residue of the Riemann Hypothesis, v2.3) or S13 (The Unconditional Surround of ξ, v1.3). The label of each key names the fact item, the author's word or the read it rests on.
+
+==== phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE_v1_2.md ====
+KEY P13-01 | REPLACE-LINE | version | navigator 2026-12-04
+ANCHOR>>v1.2, 2026-12-03<<ANCHOR
+NEW>>v1.3, 2026-12-04<<NEW
+
+KEY P13-02 | REPLACE-LINE | heading of section 8, the author's ruling on headings of 4 December | navigator 2026-12-04
+ANCHOR>>## 8. Simplicity of the zeros, a second boundary<<ANCHOR
+NEW>>## 8. Simplicity of the zeros as a statement beside the Hypothesis<<NEW
+
+KEY P13-03 | REPLACE-PART | row D1, the declaration for ξ; b777 gate read (b)-1 | navigator 2026-12-04
+ANCHOR>>| `spectral_cannon` | SIDE-kernel v1.9 | `Kernel/SpectralCannonFull.lean` :65 | DERIVES | derived; a fact about the line |<<ANCHOR
+NEW>>| `riemannXi_deriv_re_eq_zero` | SIDE-explicit-formula v0.47 | `SIDEExplicitFormula/Crossing.lean` :194 | DERIVES | derived; a fact about the line. For Mathlib's completed function Λ₀ the same is `spectral_cannon` (SIDE-kernel v1.9, `Kernel/SpectralCannonFull.lean` :65) |<<NEW
+
+KEY P13-04 | REPLACE-PART | row N4, the premise compiled; the Residue's gate read (e)-1 | navigator 2026-12-04
+ANCHOR>>| holds on a premise carried from the literature |<<ANCHOR
+NEW>>| holds on the premise, which is compiled in the criterion's kernel (`zeta_box`, SIDE-explicit-formula v0.47, `SIDEExplicitFormula/Schema/ZetaBox/Box.lean` :21); the two statements, in different kernels, are not joined in Lean |<<NEW
+
+KEY P13-05 | REPLACE-PART | row T4, the Residue's standing for the same declaration | navigator 2026-12-04
+ANCHOR>>| T4 | three facts side by side | `residue_irreducible` | SIDE-lv-conservation v0.15.0 | `SIDELvConservation/ZeroActingPartial.lean` :111 | INTERFACES on named premises | holds on the premises named; that neither part alone gives the Hypothesis is a written reading |<<ANCHOR
+NEW>>| T4 | a pairing on the squares, the inequality on a range and the Hypothesis from a zero-acting pairing, in one statement | `residue_irreducible` | SIDE-lv-conservation v0.15.0 | `SIDELvConservation/ZeroActingPartial.lean` :111 | INTERFACES on its seven premises; its middle conclusion ENCODES-CONCLUSION through the finite-range statement | the first and third conclusions hold on their premises; the middle is assumed; that neither part alone gives the Hypothesis is a written reading |<<NEW
+
+KEY P13-06 | REPLACE-PART | row R9, the monograph's wording for the same declaration | navigator 2026-12-04
+ANCHOR>>| R9 | the catalogue of classes is exhaustive | `structural_exhaustiveness_proved` | SIDE-kernel v1.9 | `Bridge/TheBridgeComplete.lean` :249 | DERIVES of a model statement | a finite check on a model of the catalogue; the seventh class enters as a declared stand-in;<<ANCHOR
+NEW>>| R9 | the count, the per-class conditions and Ostrowski's theorem, as one conjunction | `structural_exhaustiveness_proved` | SIDE-kernel v1.9 | `Bridge/TheBridgeComplete.lean` :249 | DERIVES for what it states, with R10's grades for its middle part | derived as a conjunction; the seventh class enters as a declared stand-in;<<NEW
+
+KEY P13-07 | REPLACE-LINE | the row on Weil's form restricted to a window, each statement with its source | navigator 2026-12-04
+ANCHOR>>| Weil's form restricted to a window (Connes, Consani and Moscovici; Suzuki 2026)<<ANCHOR
+NEW>>| Weil's form restricted to a window (Connes, Consani and Moscovici 2025; Suzuki 2026) | for each window a self-adjoint operator with discrete spectrum bounded below (both). Suzuki: on the Hypothesis, eigenvalues of the attached operators decrease to the ordinates of the zeros as the window widens. Connes, Consani and Moscovici: on the assumption that the least eigenvalue of the truncated form is simple with an even eigenvector, a self-adjoint operator whose spectrum is the zero set of an entire function with every zero real | Suzuki's operator in the limit is conjectured, and his convergence is proved on the Hypothesis. For Connes, Consani and Moscovici the convergence to the zeros of ζ is numerical, a proof of it would give the Hypothesis, and they name two steps as missing: the assumption above for the full form, and an approximation | positivity, at every window |<<NEW
+
+KEY P13-08 | REPLACE-LINE | glossary, the common definition by the author's word of 4 December | navigator 2026-12-04
+ANCHOR>>- **Mechanism class.**<<ANCHOR
+NEW>>- **Mechanism class.** One of the seven kinds of structure in the specification of ξ, each with its condition on σ.<<NEW
+
+KEY P13-09 | REPLACE-PART | section 1, the same | navigator 2026-12-04
+ANCHOR>>These are the structures of the completed zeta function from which a zero off the line would have to arise:<<ANCHOR
+NEW>>These are the seven kinds of structure in the specification of the completed zeta function, each with its condition on σ:<<NEW
+
+KEY P13-10 | REPLACE-PART | statements with no Lean statement, row for section 7 | navigator 2026-12-04
+ANCHOR>>Connes and Consani read at source; Suzuki's two papers read at text,<<ANCHOR
+NEW>>Connes and Consani read at source; Connes, Consani and Moscovici read at text; Suzuki's two papers read at text,<<NEW
+
+KEY P13-11 | REPLACE-LINE | reference line, read at text 3 December | navigator 2026-12-04
+ANCHOR>>- A. Connes and C. Consani, *On the Jacobian of Spec ℤ*<<ANCHOR
+NEW>>- A. Connes and C. Consani, *On the Jacobian of Spec ℤ*, arXiv:2602.15941v1 (2026), a preprint. Read at text: the Introduction's account of §9.1, where the explicit formula is read as a Lefschetz trace formula for the idele class group acting by translations, which the authors set against the function-field case, where the spectral theory comes from the Frobenius endomorphism of the Jacobian.
+- A. Connes, C. Consani and H. Moscovici, *Zeta Spectral Triples*, arXiv:2511.22755v1 (2025), a preprint. Read at text: the abstract, the Introduction with Theorem 1.1, Theorem 3.6 and §8.<<NEW
+
+KEY P13-12 | REPLACE-LINE | reference line, read at text 3 December | navigator 2026-12-04
+ANCHOR>>- C. Deninger, *Some analogies between number theory<<ANCHOR
+NEW>>- C. Deninger, *Some analogies between number theory and dynamical systems on foliated spaces*, Doc. Math., Extra Volume ICM 1998, I, 163–186. Read at text: §3, where a cohomology of a space attached to Spec ℤ is postulated, with an endomorphism Θ whose spectrum on H¹ would be the nontrivial zeros of ζ, a flow inducing exp(tΘ), and a positive pairing from a Hodge star operator from which the Riemann Hypothesis would follow.
+- L. Euler, *Variae observationes circa series infinitas*, Commentarii academiae scientiarum Petropolitanae 9 (1744), Eneström number 72. Read at text in the Euler Archive's scan: Theorem 8 and its proof, pages 174 and 175, the product over the primes of pⁿ/(pⁿ − 1) equal to the sum of the reciprocals of the n-th powers.<<NEW
+
+KEY P13-13 | REPLACE-LINE | reference lines, read 1 and 2 December | navigator 2026-12-04
+ANCHOR>>- A. Groskin,<<ANCHOR
+NEW>>- A. Groskin, *A finite Guinand–Weil dictionary and archimedean tail order for the truncated Weil quadratic form*, arXiv:2607.02828v3 (2026), a preprint. Read at text: the abstract, Theorem 2.5 (each value of the truncated form an exact sum over the zeros of ζ), Theorem 3.2 (the omitted archimedean tail positive definite) and Corollary 3.3 (the two-sided certification rule and its budget). Its proofs were not checked.
+- A. Grothendieck, *Sur une note de Mattuck–Tate*, J. Reine Angew. Math. 200 (1958), 208–215. Read whole from its scan: §1 says that Mattuck and Tate derive Weil's inequality from the Riemann–Roch theorem for surfaces, and its Theorem 1.1 gives the signature of the intersection form.
+- J. Hadamard, *Sur la distribution des zéros de la fonction ζ(s) et ses conséquences arithmétiques*, Bull. Soc. Math. France 24 (1896), 199–220. Read at text: §§4 and 5.<<NEW
+
+KEY P13-14 | REPLACE-LINE | reference line, read whole 3 December | navigator 2026-12-04
+ANCHOR>>- M. Suzuki,<<ANCHOR
+NEW>>- M. Suzuki, *Weil's quadratic form via the screw function*, arXiv:2606.09096v4 (2026); *Spectral convergence associated with Weil's quadratic form*, arXiv:2610.32704v1 (2026); preprints. Read at text: of the paper on the screw function, the abstract and §1, where the operator attached to each window has discrete spectrum bounded below and the operator in the limit is conjectured; of the paper on spectral convergence, the abstract and Theorem 1.1, where on the Hypothesis the positive eigenvalues decrease to the distinct positive ordinates of the zeros as the window widens.
+- J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, thesis, Princeton (1950); in Cassels and Fröhlich, *Algebraic Number Theory* (1967). Read whole.<<NEW
+
+KEY P13-15 | REPLACE-LINE | reference line, cited through a preprint read at text | navigator 2026-12-04
+ANCHOR>>- E. C. Titchmarsh,<<ANCHOR
+NEW>>- E. C. Titchmarsh, *The Theory of the Riemann Zeta-function*, 2nd ed., revised by D. R. Heath-Brown, Oxford University Press, 1986. Read at text: §§3.1 to 3.3, where Hadamard and de la Vallée Poussin are credited, independently and in 1896, with the theorem that ζ has no zero on the line σ = 1, and de la Vallée Poussin's argument is given in the form now deduced from 3 + 4 cos φ + cos 2φ ≥ 0; and the chapter's region σ > 1 − A/log t.
+- A. I. Vinogradov, *The density hypothesis for Dirichlet L-series*, Izv. Akad. Nauk SSSR Ser. Mat. 29 (1965), 903–934. Not read; cited through Maynard, whose §1 names the theorem with this reference.<<NEW
+
+KEY P13-16 | REPLACE-LINE | section 8, a pointer to a simplicity condition of another kind; read at text 3 December | navigator 2026-12-04
+ANCHOR>>The last row is observed.<<ANCHOR
+NEW>>The last row is observed. The zeros of the Davenport–Heilbronn function located off the line are simple, and so is the located zero of the Epstein control, numerically (*The Residue of the Riemann Hypothesis*, §5; the control paper, §4). The Euler product bears on where zeros lie and, on this evidence, not on whether they are simple.
+
+One candidate of section 7 carries a simplicity condition of another kind. The construction of Connes, Consani and Moscovici assumes that the least eigenvalue of the truncated Weil form is simple, with an even eigenvector, and names the proof of that as a missing step. That is simplicity of an eigenvalue of a form, not of a zero of ζ.<<NEW
+
+==== phase1.5/proofs/THE_RESIDUE_OF_RH_v2_2.md ====
+KEY R23-01 | REPLACE-LINE | version | navigator 2026-12-04
+ANCHOR>>v2.2, 2026-12-03<<ANCHOR
+NEW>>v2.3, 2026-12-04<<NEW
+
+KEY R23-02 | REPLACE-LINE | heading of section 2, the author's ruling of 4 December | navigator 2026-12-04
+ANCHOR>>## 2. The two channels<<ANCHOR
+NEW>>## 2. Each Li coefficient as an archimedean part and an arithmetic part<<NEW
+
+KEY R23-03 | REPLACE-LINE | heading of section 8; b777 gate read (a)-1 | navigator 2026-12-04
+ANCHOR>>## 8. The three facts, side by side<<ANCHOR
+NEW>>## 8. The pairing, the inequality on a range and the Hypothesis in one compiled statement<<NEW
+
+KEY R23-04 | REPLACE-PART | row R1, the claim in the heading's words | navigator 2026-12-04
+ANCHOR>>| R1 | The three facts, side by side |<<ANCHOR
+NEW>>| R1 | A pairing on the squares, the inequality on a range and the Hypothesis from a zero-acting pairing, in one statement |<<NEW
+
+KEY R23-05 | REPLACE-PART | the table for readers of the earlier edition, the wording settled for a character | navigator 2026-12-04
+ANCHOR>>| The Hypothesis is not proved for them. Their computed zeros are on the line;<<ANCHOR
+NEW>>| For each the Generalized Hypothesis is equivalent to Weil positivity at its character, compiled in both directions. Their computed zeros are on the line;<<NEW
+
+KEY R23-06 | REPLACE-LINE | reference lines, read 1 and 2 December | navigator 2026-12-04
+ANCHOR>>- H. Davenport and H. Heilbronn,<<ANCHOR
+NEW>>- H. Davenport and H. Heilbronn, *On the zeros of certain Dirichlet series*, J. London Math. Soc. 11 (1936), 181–185 and 307–312. Read at text: the opening page of the earlier note (p. 181), from the author's image. The rest of the two notes was not read; its zeros to the right of Re s = 1 are as the survey of Bombieri and Ghosh treats them (its §5 and Theorem 7).
+- A. Grothendieck, *Sur une note de Mattuck–Tate*, J. Reine Angew. Math. 200 (1958), 208–215. Read whole from its scan: §1 says that Mattuck and Tate derive Weil's inequality from the Riemann–Roch theorem for surfaces, and its Theorem 1.1 gives the signature of the intersection form. The inequality of Castelnuovo and Severi is cited through it.
+- J. Hadamard, *Sur la distribution des zéros de la fonction ζ(s) et ses conséquences arithmétiques*, Bull. Soc. Math. France 24 (1896), 199–220. Read at text: §§4 and 5.<<NEW
+
+KEY R23-07 | REPLACE-LINE | reference line, read whole 2 December | navigator 2026-12-04
+ANCHOR>>- J. C. Lagarias, *Hilbert spaces of entire functions<<ANCHOR
+NEW>>- J. C. Lagarias, *Hilbert spaces of entire functions and Dirichlet L-functions*, in *Frontiers in Number Theory, Physics, and Geometry I*, Springer, 2006, 365–377 (the volume and pages as the author's own list of his papers gives them). Read at text in the author's file of 13 pages, from page images: the Summary, §1 and the opening of §2, where a de Branges space comes with the operator of multiplication by the variable, symmetric and closed, with a family of self-adjoint extensions when its domain is dense. The printed volume was not read.
+- J. B. Keiper, *Power series expansions of Riemann's ξ function*, Math. Comp. 58 (1992), 765–773. Read whole, at the page images of the author's file.<<NEW
+
+KEY R23-08 | REPLACE-PART | summary lead-in, the author's word of 4 December 01:25 | navigator 2026-12-04
+ANCHOR>>**The three facts.** One compiled statement (R1) sets three things side by side on named premises:<<ANCHOR
+NEW>>**The pairing, the inequality on a range and the Hypothesis in one statement.** One compiled statement (R1) sets these side by side on named premises:<<NEW
+
+KEY R23-09 | REPLACE-PART | lead-in, the same word | navigator 2026-12-04
+ANCHOR>>**Two coincidences, two statements.**<<ANCHOR
+NEW>>**A zero off the line and a double zero, under different statements.**<<NEW
+
+KEY R23-10 | REPLACE-PART | lead-in, the same word | navigator 2026-12-04
+ANCHOR>>**Where the two meet.** These are two results that cross.<<ANCHOR
+NEW>>**Where the pairing and the operator meet.** These results cross.<<NEW
+
+KEY R23-11 | REPLACE-PART | a step's label, the same word | navigator 2026-12-04
+ANCHOR>>**Step 6 (the two sums, by partial summation with (I2)).**<<ANCHOR
+NEW>>**Step 6 (the sums over the ordinates, by partial summation with (I2)).**<<NEW
+
+==== phase1.5/proofs/THE_UNCONDITIONAL_SURROUND_v1_2.md ====
+KEY S13-01 | REPLACE-LINE | version | navigator 2026-12-04
+ANCHOR>>v1.2, 2026-12-03<<ANCHOR
+NEW>>v1.3, 2026-12-04<<NEW
+
+KEY S13-02 | REPLACE-PART | section 11, the sentence its reference to de la Vallée Poussin lacked; fact item [F7] of b777 | navigator 2026-12-04
+ANCHOR>>The Euler product gives a region free of zeros along σ = 1 (H4).<<ANCHOR
+NEW>>The Euler product gives a region free of zeros along σ = 1 (H4). That ζ has no zero on the line σ = 1 itself is the theorem of Hadamard and de la Vallée Poussin (1896); the region to its left, in its classical form, is in Titchmarsh's Chapter III.<<NEW
+
+KEY S13-03 | REPLACE-PART | row H4, the region credited as corrigendum (ag) of b777 has it | navigator 2026-12-04
+ANCHOR>>a weaker form of the classical region of de la Vallée Poussin, with the exponent 9<<ANCHOR
+NEW>>a weaker form of the classical region (Titchmarsh, Chapter III), with the exponent 9<<NEW
+
+KEY S13-04 | REPLACE-LINE | reference line, read 1 December | navigator 2026-12-04
+ANCHOR>>- C.-J. de la Vallée Poussin,<<ANCHOR
+NEW>>- C.-J. de la Vallée Poussin, *Recherches analytiques sur la théorie des nombres premiers*, Ann. Soc. Sci. Bruxelles 20 (1896), 183–256. Read at text in the offprint of 1897, from page images: its Première Partie, §§1 to 11, where its object is stated, that ζ(s) has no root of the form 1 + βi. The chapter that holds the proof was not read.
+- J. Hadamard, *Sur la distribution des zéros de la fonction ζ(s) et ses conséquences arithmétiques*, Bull. Soc. Math. France 24 (1896), 199–220. Read at text: §§4 and 5.<<NEW
+
