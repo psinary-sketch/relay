@@ -979,8 +979,26 @@ def _gwb_ok(S):
 # ### in (6)'s order, as data/b778_readfirst.txt holds them (written by tools/standing/readfirst.py at step zero from
 # ### data/b778_readfirst_rows.json), each row by its opening up to its first bar (b766's form); the act's own rows read by the heading the
 # ### arm reads beside them. The carried stub's line was: READFIRST_NEEDLES = __import__('standing.carry', ...).Carried('b778`s READFIRST_NEEDLES')
-# ### CARRIED STUB (tools/standing/carry.py v1.34.0): statement READFIRST_NEEDLES; it carried an act ordinal or the read-first needles
-READFIRST_NEEDLES = __import__('standing.carry', fromlist=['Carried']).Carried('b779`s READFIRST_NEEDLES')
+# ### b779, step zero (the Edit tool, 2026-12-04, the carried stub the ruled read listed at :982): the stub replaced, one needle for each
+# ### item of the ferry's read-first list (data/b779_ferry.txt :63), in its order, the three gate banks of b778 each with its gate read beside
+# ### it, as data/b779_readfirst.txt holds them (written by tools/standing/readfirst.py at step zero from data/b779_readfirst_rows.json), each
+# ### row by its opening up to its first bar (b766's form); the act's own rows read by the heading the arm reads beside them. The carried
+# ### stub's line was: READFIRST_NEEDLES = __import__('standing.carry', ...).Carried('b779`s READFIRST_NEEDLES')
+READFIRST_NEEDLES = (
+    'relay data/b778_closing.txt |',
+    'relay data/b778_author_words_preseal.txt |',
+    'relay data/b778_defects.txt |',
+    'relay data/b778_events.txt |',
+    'relay data/b778_steps.json |',
+    'relay data/b778_sources.txt |',
+    'relay data/b778_safe.txt |',
+    'relay data/b778_gate_PATHS.txt, with data/b778_gate_read_PATHS.txt beside it |',
+    'relay data/b778_gate_RES.txt, with data/b778_gate_read_RES.txt beside it |',
+    'relay data/b778_gate_SURR.txt, with data/b778_gate_read_SURR.txt beside it |',
+    'PLACE-papers OPEN_TRAILS.md, REGISTRY.md, ERRATA.md and BIBLIOGRAPHY.md at each line (R389) or a part names |',
+    'relay data/b709_grid.txt :441 and data/b723_registrations.txt (ii) at :36 |',
+    'the source files of the eight editions, by their digests |',
+)
 #⟪END⟫
 #⟪SECTION checks 11⟫
 CLOSING_SECTIONS = ('CORRIGENDUM ((R389)(1)-(2))',   # ### the template's heading (closing.tpl :389), not the ferry's numbering
