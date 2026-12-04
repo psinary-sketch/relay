@@ -73,7 +73,7 @@ MAP_LNS = (17, 18, 19)                            # ### part 3's [MAP], the line
 PATH_RX = re.compile(r'(?i:[A-Z]:[\\/]+Users[\\/]+)|(?i:/[a-z]/Users/)')   # ### scratch acct778.py's pattern, less the name
 # ### (R388)(10), ferry :29, one line each as the ruling names them; what b777's closing carries is quoted from it (:610, :611, :613, :614, :617)
 CARRIED = (
-    ('the act for the six Day 1 companions', 'b777`s [F3] (its fact item at OPEN_TRAILS :%(b777F3)s); the frame paragraphs for those six and their gates; and this act`s [F2], [F3] and [F4] (OPEN_TRAILS :%(F2)s, :%(F3)s and :%(F4)s) ((R388)(10))'),
+    ('the act for the six Day 1 companions', 'b777`s [F3] (its fact item at OPEN_TRAILS :%(b777F3)s); the frame paragraphs for those six and their gates; and this act`s [F2], [F3] and [F4] (OPEN_TRAILS :%(F2)s, :%(F3)s and :%(F4)s) ((R388)(10)) ; and, by the author`s answer at this act`s root (data/b778_author_words_preseal.txt :28), in the same act the next editions of Paths to the Critical Line and The Residue of the Riemann Hypothesis from the items carried at this act`s gates (OPEN_TRAILS :%(g)s), the re-cut of The Third Identity Element of Arithmetic being with the navigator, its keys coming with the ruling'),
     ('the Lean act`s second cut, under its own ruling', 'what b777`s closing carries to it, as its :610 words it: "%(lean)s"'),
     ('the act that computes and banks', 'what b777`s closing carries to it, as its :611 words it: "%(comp)s" ; and this act`s [F6] (OPEN_TRAILS :%(F6)s) ((R388)(10))'),
     ('the monograph`s next edition, v7.0', '[F7] (OPEN_TRAILS :%(F7)s; b777`s fact item at :20455 standing until v7.0 is delivered) and the lines of (6)(a), listed above by paper ((R388)(10))'),
@@ -500,7 +500,7 @@ def w_entries(fl, surr_commit):
             ', '.join(kh) or 'NONE', fl.get('PATHS its item (f)-1'), fl.get('[F5]')),
         'APPLIED by keys %s in Paths v1.3 (part 3`s [O] for OPEN_TRAILS :20463, closed), the Surround`s own definition standing as the common one ([O] for :20465, closed) ; at the gates the criterion paper`s definition listed for the author`s read and the monograph`s for v7.0 (data/b778_gate_read_PATHS.txt, data/b778_gate_read_SURR.txt)' % (
             ', '.join(km) or 'NONE'),
-        'THIS ACT, (R388): the next editions of Paths and the Residue and [F1] ; the six Day 1 companions and v7.0 carried by (10) below ; the root question of (12)',
+        'THIS ACT, (R388): the next editions of Paths and the Residue and [F1] ; the six Day 1 companions and v7.0 carried by (10) below ; the root question of (12), whose answer puts the next editions of Paths and the Residue from the items carried at this act`s gates in the act for the six Day 1 companions (data/b778_author_words_preseal.txt :28)',
         'THIS ACT, (R388), by the author`s answer at b777`s root (data/b777_author_words_preseal.txt :18)',
         'ENTERED by [F4] at OPEN_TRAILS :%s ; carried to the act for the six Day 1 companions by (10)' % fl.get('[F4]'),
         'APPLIED by key %s (the summary`s lead-in) ; INFERRED, PRINTED AS INFERRED ((8)): the navigator`s extension to the paper`s other places carrying a count, by keys %s, each naming "the same word"' % (
