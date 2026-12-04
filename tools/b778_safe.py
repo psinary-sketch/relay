@@ -68,6 +68,8 @@ PRESEAL = 'data/b778_author_words_preseal.txt'
 WORDS = {
     # ### the author's word on question 1 (data/b778_author_words_preseal.txt :8-:10, appended 17:37:35Z), the answer at transcript :4107
     'PATHS': (PRESEAL, 'data/b778_put_1.json', '"Paths" = "Enter, items carried (Recommended)"', '(6)(c)'),
+    # ### the author's word on question 2 (data/b778_author_words_preseal.txt :12-:14, appended 18:05:04Z), the answer at transcript :4904
+    'RES': (PRESEAL, 'data/b778_put_2.json', '"Residue" = "Enter, items carried (Recommended)"', '(6)(c)'),
 }
 CLEAN_WORD = 'My word of 3 December 16:48 for a clean gate stands for this act'   # ### the author's word beginning b778 (PRESEAL :6), for (6)(b)
 PLACED = {}
