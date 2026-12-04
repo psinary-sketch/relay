@@ -691,6 +691,7 @@ REQUIRED_BANKS = ('data/b778_misses.txt', 'data/b778_price.txt', 'data/b778_pric
                   'data/b778_declarations.txt',                                                                          # ### Component 1, (4)(e): the two declarations read at their tags, relay 5638bb55
                   'data/b778_sources.txt', 'data/b778_sources.json',                                                     # ### Component 1, (5): the sources banked by tools/b778_sources.py bank (relay 9e58915c), the papers' 9bf6556d
                   'data/b778_editions.txt', 'data/b778_editions.json',                                                   # ### Component 2, (4): the three editions by tools/b778_keys.py (relay 6283aa3a), the papers' 0f75ac7c
+                  'data/b778_ledgers.txt', 'data/b778_ledgers.json',                                                     # ### Component 2, (4)(f): the ledgers' lines by tools/b778_ledgers.py (relay a2c50790), the papers' 826eecc7
                   # ### the template's standing banks follow the slot (checks.tpl :226-:227), the tuple closed there; b773, Component 4 (the Edit tool, 2026-11-30, where b772's slices, replay and two puts stood under b773's name): the act's banks by its components (data/b773_* listed by the Glob tool at 18:32Z, and the banks owed before the lock); no question put before the lock, so no put bank and no answers pair among them; no rules bank this act; the template's standing banks follow
 #⟪END⟫
 #⟪SECTION checks 4⟫
