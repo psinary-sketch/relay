@@ -23,6 +23,7 @@ NEVER a folder name, a file name or a path is printed or written: a candidate is
 time (UTC) and its full sha256. Nothing is copied, moved or changed at the folder. No network read."""
 import hashlib
 import io
+import json
 import os
 import re
 import subprocess
@@ -222,7 +223,237 @@ def find():
     return 0 if not ne else 2
 
 
+# ### (R387)(5), b777 Component 1: THE BANK ROUTE, from b776's (tools/b776_sources.py bank), its rows read from part 3's [SRC].
+# ###   python -X utf8 -u tools/b777_sources.py bank dry|write
+# ### Each FOUND row (data/b777_sources_find.txt) enters data/b777_sources.txt and .json with its size, its sha256, the places part 3 says were
+# ### read and the dates; a work BIBLIOGRAPHY.md does not hold takes a row of a new section 9 at the file's end in section 8's form (key | work
+# ### | grade); a work it holds (the seat's search at 034df3d4 by arXiv number, else author and year, scratch bibheld777.py, data/b777_misses.txt
+# ### (6)) takes a dated line below that table naming its entry by key and line, no earlier line rewritten, the ledger's old bytes a prefix of
+# ### its new ((2)). The files of [SRC-N] enter neither bank. Each FOUND file is read again at the place's top level. Refused, nothing written,
+# ### where a control reads otherwise or a bank stands.
+SBANK, SJSON = os.path.join(D, 'b777_sources.txt'), os.path.join(D, 'b777_sources.json')
+BIB = 'BIBLIOGRAPHY.md'
+PART3_SHA = 'f4b60423cd1bab91'
+# ### the key of each new work by the file's cite-key rule (BIBLIOGRAPHY.md :7): the arXiv ID where the row gives one, else author and year
+# ### where the row gives the year, else author and work
+KEYS = {'SRC-R1': '2607.02828', 'SRC-R2': '0709.2801', 'SRC-R3': 'math/0204111', 'SRC-R4': '2602.15941', 'SRC-R5': 'Weil1972',
+        'SRC-R6': '1507.03431', 'SRC-R7': '0906.3146', 'SRC-R8': 'Deninger1998', 'SRC-R9': '2606.09096', 'SRC-R10': '2610.32704',
+        'SRC-R11': 'math/9812166', 'SRC-R12': 'math/0601653', 'SRC-R13': 'Lehmer1956', 'SRC-R14': 'ValleePoussin1896',
+        'SRC-R16': '1208.5846', 'SRC-R17': 'BostConnes1995', 'SRC-R18': 'Waldspurger1981', 'SRC-R19': 'JacquetShalika1981',
+        'SRC-R20': 'Lagarias2006', 'SRC-R21': 'Selberg-HarmonicAnalysis', 'SRC-R23': '2006.07088'}
+# ### the works BIBLIOGRAPHY.md holds at 034df3d4: row -> (its key, the lines of its entry); each read again by the route
+HELD = {'SRC-R15': ('Li1997', (256,)), 'SRC-R22': ('1204.6297', (255, 286)), 'SRC-R24': ('2006.13771', (59,)),
+        'SRC-R25': ('2004.09765', (312,)), 'SRC-R26': ('Titchmarsh1986', (327,))}
+DATE = re.compile(r'\b(\d{1,2}) Dec\b')
+HEAD9 = '## §9 — THE SOURCES READ AT THE NAVIGATOR’S SEAT FOR THE RULING OF THE READS, ENTERED BY THEIR BYTES *(added %s, b777)*'
+PARA9 = ('*Entered under `(R387)`(5) (relay `data/b777_sources.txt`), in the form of §8: each work part 3 of the delivery of `(R387)` names in its '
+         'block [SRC] that this file does not hold, read at the navigator’s seat and entered here by the sha256 of the author’s file as b777 found '
+         'it where the author’s fetches land. A work this file holds already takes a dated line below the table, naming its entry by key and line; '
+         'no line above is rewritten. The files of part 3’s block [SRC-N] enter no row. No entry above this section is edited.*')
+TABLE9 = ['| key | work | grade in this corpus |', '|:--|:--|:--|']
+DATED9 = '*The reads of works this file holds already, one dated line each, under `(R387)`(5):*'
+
+
+def _found():
+    """the finder's bank: {row: (size, sha256, depth, modified)}, its controls, the [SRC-N] files' sha256s."""
+    t = io.open(BANK, encoding='utf-8').read()
+    out = {}
+    for m in re.finditer(r'^  (SRC-R\d+)\s*\| file 1 \| ([\d,]+) bytes \| [0-9a-f]+ \| FOUND \| ([0-9a-f]{64}) \| .*?depth (\d+), modified (\S+)$', t, re.M):
+        out[m.group(1)] = (int(m.group(2).replace(',', '')), m.group(3), int(m.group(4)), m.group(5))
+    c = re.search(r'CONTROLS (\d+) OF (\d+) AS WANTED', t)
+    n = re.findall(r'^  N\d+\s*\| file \d+ \| [\d,]+ bytes \| [0-9a-f]+ \| RECEIVED \| ([0-9a-f]{64})', t, re.M)
+    return out, ((int(c.group(1)), int(c.group(2))) if c else (0, -1)), n
+
+
+def _cell(s):
+    """a table cell: a backtick read as an apostrophe, a pipe escaped (b776's form)."""
+    return s.replace('`', "'").replace('|', '\\|').strip()
+
+
+def _split(txt):
+    """a row's text: (the work, the places read, (size, opening)) about its file's sentence."""
+    m = FILE_RX.search(txt)
+    if not m:
+        return txt.strip(), '', None
+    return txt[:m.start()].strip().rstrip('.').strip(), txt[m.end():].strip().lstrip('.').strip(), (int(m.group(1)), m.group(2))
+
+
+def _dates(label, read):
+    """the dates a row gives ('n Dec', 'today' the delivery's 3 December); none given: part 3 :3, SRC-R14 to SRC-R26 read on 3 December."""
+    ds = ['2026-12-%02d' % int(d) for d in DATE.findall(read)]
+    if re.search(r'\btoday\b', read):
+        ds.append('2026-12-03')
+    if not ds and int(label[5:]) >= 14:
+        return ['2026-12-03'], 'part 3 :3'
+    return sorted(set(ds)), 'the row'
+
+
+def bank(mode):
+    sys.path.insert(0, os.path.join(ROOT, 'tools'))
+    sys.path.insert(0, os.path.join(ROOT, 'tools', 'standing'))
+    import b777_worklist as K   # noqa: E402
+    import b777_address_scan as SC   # noqa: E402
+    import project_set as PS   # noqa: E402
+    import card as C   # noqa: E402
+    import hostmask as HM   # noqa: E402
+    t0 = time.time()
+    day, utc = time.strftime('%Y-%m-%d', time.gmtime()), time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+    txb = open(PART3, 'rb').read()
+    src, srcn = blocks()
+    F, cf, nsha = _found()
+    pp = K.PP
+    pp_head = subprocess.run(['git', '-C', pp, 'rev-parse', 'HEAD'], capture_output=True).stdout.decode().strip()
+    base_b = subprocess.run(['git', '-C', pp, 'show', 'HEAD:' + BIB], capture_output=True).stdout
+    work_b = open(os.path.join(pp, BIB), 'rb').read()
+    base = base_b.decode('utf-8')
+    BL = base.split(NL)
+    # ### each FOUND file read again at the place's top level
+    root, _how = root_folder()
+    sizes = set(v[0] for v in F.values())
+    tops = {}
+    with os.scandir(root) as it:
+        for e in it:
+            try:
+                if e.is_file(follow_symlinks=False) and e.stat(follow_symlinks=False).st_size in sizes:
+                    tops.setdefault(e.stat(follow_symlinks=False).st_size, []).append(e.path)
+            except OSError:
+                continue
+    shas = dict((z, [sha(p) for p in ps]) for z, ps in tops.items())
+    reread = dict((lab, v[1] in shas.get(v[0], [])) for lab, v in F.items())
+    planted_reread = ('0' * 64) in shas.get(F['SRC-R1'][0], []) if 'SRC-R1' in F else True
+    # ### THE ROWS
+    rows = []
+    for lab, txt, ln in src:
+        work, read, asked = _split(txt)
+        f = F.get(lab)
+        ds, dhow = _dates(lab, read)
+        rows.append(dict(row=lab, line=ln, key=HELD[lab][0] if lab in HELD else KEYS.get(lab), held=lab in HELD,
+                         held_lines=list(HELD[lab][1]) if lab in HELD else [], work=work, read=read, dates=ds, dates_from=dhow,
+                         asked=list(asked) if asked else None, size=f[0] if f else None, sha256=f[1] if f else None,
+                         depth=f[2] if f else None, modified=f[3] if f else None, reread=reread.get(lab)))
+    lines, dated = [], []
+    for r in rows:
+        fl = 'the author’s file as b777 found it: %s bytes, sha256 `%s`' % (format(r['size'] or 0, ','), r['sha256'])
+        cite = 'part 3 of `(R387)`, [SRC] %s; relay `data/b777_sources.txt`, %s' % (r['row'], r['row'])
+        if r['held']:
+            r['bib_text'] = '- **%s, b777, `(R387)`(5)** — `%s` (%s): read at the navigator’s seat, %s: %s (%s); %s.' % (
+                day, r['key'], ', '.join(':%d' % x for x in r['held_lines']), ', '.join(r['dates']), _cell(r['read']).rstrip('.'), cite, fl)
+            dated.append(r['bib_text'])
+        else:
+            r['bib_text'] = '| `%s` | %s | `READ-AT-CONTENT (NAVIGATOR-SIDE)` — %s (%s); %s |' % (
+                r['key'], _cell(r['work']), _cell(r['read']).rstrip('.'), cite, fl)
+            lines.append(r['bib_text'])
+    app = ['---', '', HEAD9 % day, '', PARA9, ''] + TABLE9 + lines + ['', DATED9, ''] + dated
+    text = NL.join(app)
+    new = base + NL + text + NL
+    NLs = new.split(NL)
+    nb = len(BL) - 1
+    for r in rows:
+        r['bib_line'] = NLs.index(r['bib_text'], nb) + 1 if r['bib_text'] in NLs[nb:] else None
+    # ### THE CONTROLS
+    I = [x for x in (SC.author_name(), SC.author_orcid(), SC.previous_address(), SC.previous_username(), PS.owner()) if x]
+    low = (text + NL).lower()
+    idn = sum(low.count(x.lower()) for x in I) + low.count('github.com/')
+    sc = C.screens()
+    scr = sum(len(v) for v in C.screen_lines(text.split(NL), sc).values())
+
+    def cell1(i):
+        c = BL[i - 1].split('|') if 0 < i <= len(BL) else []
+        return c[1] if len(c) > 2 else ''
+    new_held = [r['key'] for r in rows if not r['held'] and ('`%s`' % r['key']) in base]
+    held_bad = ['%s :%d' % (r['key'], x) for r in rows if r['held'] for x in r['held_lines'] if ('`%s`' % r['key']) not in cell1(x)]
+    missing = [r['row'] for r in rows if not r['size']]
+    asked_bad = [r['row'] for r in rows if r['size'] and not (r['asked'] and r['asked'][0] == r['size'] and r['sha256'].startswith(r['asked'][1]))]
+    pipes = [i + 1 for i, l in enumerate(lines) if len(re.findall(r'(?<!\\)\|', l)) != 4]
+    ticks = [i + 1 for i, l in enumerate(app) if l.count('`') % 2]
+    once = all(base.count(l) == 0 and new.count(l) == 1 for l in lines + dated)
+    srcn_in = [h[:16] for h in nsha if h[:16] in text]
+    ctl = [('part 3 at its delivered bytes (sha256 %s, wanted %s)' % (hashlib.sha256(txb).hexdigest()[:16], PART3_SHA),
+            hashlib.sha256(txb).hexdigest()[:16] == PART3_SHA),
+           ('the finder`s controls %d of %d' % cf, cf[0] == cf[1] == 4),
+           ('[SRC] rows SRC-R1 to SRC-R26 in order', [int(l[5:]) for l, _t, _i in src] == list(range(1, 27))),
+           ('each row FOUND by the finder (missing: %s)' % (', '.join(missing) or 'none'), not missing),
+           ('each FOUND file at the size and digest opening its row gives (otherwise: %s)' % (', '.join(asked_bad) or 'none'), not asked_bad),
+           ('each FOUND file read again at the place`s top level, its digest equal: %d of %d' % (sum(reread.values()), len(reread)),
+            all(reread.values()) and len(reread) == 26),
+           ('PLANTED: a digest of zeros asked at SRC-R1`s size reads absent', not planted_reread),
+           ('BIBLIOGRAPHY.md`s working file its bytes at HEAD %s, no carriage return, a final line end' % pp_head[:8],
+            bool(base_b) and base_b == work_b and b'\r' not in base_b and base_b.endswith(b'\n')),
+           ('each new key absent at HEAD (held: %s)' % (', '.join(new_held) or 'none'), not new_held),
+           ('each held key at its entry`s lines (otherwise: %s)' % (', '.join(held_bad) or 'none'), not held_bad),
+           ('PLANTED: a key the file holds (Spira1994) read as held', '`Spira1994`' in base),
+           ('the rows: section 9 %d and dated lines %d, together the 26 rows' % (len(lines), len(dated)), len(lines) + len(dated) == 26 == len(rows)),
+           ('each row four pipes unescaped, three cells (otherwise: %s)' % (pipes or 'none'), not pipes),
+           ('each appended line`s backticks paired (otherwise: %s)' % (ticks or 'none'), not ticks),
+           ('each row and dated line entered one time, absent at HEAD', once),
+           ('BIBLIOGRAPHY`s bytes at HEAD a prefix of the new bytes', new.startswith(base)),
+           ('the author`s identifiers, the account and a host`s address in the appended text: %d (%d read, never printed)' % (idn, len(I)),
+            idn == 0 and len(I) >= 4),
+           ('the card`s screens over the appended text: %d ; the [Q] word %s' % (scr, sc['word_read']), scr == 0),
+           ('the host forms in the appended text: %d' % HM.count(text), HM.count(text) == 0),
+           ('the [SRC-N] files (%d) in the appended text: %s' % (len(nsha), srcn_in or 'none'), not srcn_in and len(nsha) == 8)]
+    ok = all(o for _w, o in ctl)
+    P = ['b777 -- (R387)(5): THE SOURCES OF PART 3`S BLOCK [SRC] ENTERED BY THEIR BYTES, EACH WITH ITS SIZE, ITS sha256, THE PLACES READ AND THE '
+         'DATE, AND ITS ROW IN BIBLIOGRAPHY.md`S SECTION 9 OR A DATED LINE ON ITS ENTRY (%s; the papers` HEAD %s before the write)' % (utc, pp_head[:8]),
+         '### written by tools/b777_sources.py bank write, committed before its run. No folder name, file name or path of the author`s printed:',
+         '### a file by its size, its sha256, its depth and its modification time (UTC); each read again at the place`s top level at this run.',
+         '### rows: the row | size | sha256 | depth, modified | read again | the places read, as part 3 gives them | the dates | the key | its line',
+         '', '## THE CONTROLS']
+    P += ['  %-150s %s' % (w, 'AS WANTED' if o else 'NOT AS WANTED') for w, o in ctl]
+    P += ['', '## THE ROWS, EACH FOUND BY ITS FILE (part 3, data/b777_texts.txt :4-:29)']
+    for r in rows:
+        P.append('  %-7s | %s bytes | %s | depth %s, modified %s | %s | %s | %s (%s) | `%s` %s | BIBLIOGRAPHY.md :%s' % (
+            r['row'], format(r['size'] or 0, ','), r['sha256'], r['depth'], r['modified'], 'READ AGAIN EQUAL' if r['reread'] else 'NOT READ AGAIN',
+            r['read'], ', '.join(r['dates']), r['dates_from'], r['key'],
+            ('held at %s, a dated line' % ', '.join(':%d' % x for x in r['held_lines'])) if r['held'] else 'new, section 9', r['bib_line']))
+    P += ['', '## THE WORKS BIBLIOGRAPHY.md HOLDS ALREADY ((5): SRC-R22, SRC-R24, SRC-R25, SRC-R26 "among them"), BY THE SEAT`S SEARCH AT 034df3d4 '
+          '(arXiv number, else author and year; data/b777_misses.txt (6), whose arm by DOI is VACUOUS, no row of part 3 giving a DOI): %d' % len(dated)]
+    P += ['  %-7s `%s` at %s' % (r['row'], r['key'], ', '.join(':%d' % x for x in r['held_lines'])) for r in rows if r['held']]
+    P += ['', '## WHAT ENTERS NO ROW HERE',
+          '  the files of part 3`s block [SRC-N] (data/b777_texts.txt :32-:39): %d files on %d lines, received (data/b777_sources_find.txt), '
+          'entering neither this bank nor BIBLIOGRAPHY.md; the closing names them once ((5))' % (len(nsha), len(srcn)),
+          '  the rows of b776`s bank part 3 :30 names, and data/b755_literature.txt :77-:127: standing in their banks (data/b777_sources_find.txt '
+          ':53-:68), entered at b776 and not again']
+    P += ['', '### ### **SOURCES BANKED: [SRC] ROWS %d ; FILES %d, EACH READ AGAIN %d ; BIBLIOGRAPHY.md %d TO %d LINES, SECTION 9 ROWS %d, DATED LINES '
+          'ON ENTRIES HELD %d ; [SRC-N] FILES %d IN NEITHER BANK ; CONTROLS %d OF %d AS WANTED ; %d s ; %s.**' % (
+              len(rows), len(F), sum(reread.values()), nb, len(NLs) - 1, len(lines), len(dated), len(nsha),
+              sum(1 for _w, o in ctl if o), len(ctl), round(time.time() - t0),
+              ('WRITTEN' if mode == 'write' else 'DRY, NOTHING WRITTEN') if ok else 'HELD, NOTHING WRITTEN')]
+    out = NL.join(P) + NL
+    print(out, end='')
+    print('')
+    print('## THE APPENDED TEXT (BIBLIOGRAPHY.md, section 9 and the dated lines)')
+    for x in app:
+        print('    ' + x)
+    if mode == 'dry' or not ok:
+        return 0 if ok else 1
+    for p in (SBANK, SJSON):
+        if os.path.exists(p):
+            sys.exit('### %s STANDS -- NOTHING WRITTEN' % os.path.basename(p))
+    if sum(out.lower().count(x.lower()) for x in I) or HM.count(out) or [h for h in nsha if h[:16] in out] \
+            or sum(len(v) for v in C.screen_lines(out.split(NL), sc).values()):
+        sys.exit('### AN IDENTIFIER, A HOST FORM, AN [SRC-N] DIGEST OR A SCREENED LINE IN THE BANK -- NOTHING WRITTEN')
+    tmp = os.path.join(pp, BIB) + '.tmp'
+    with open(tmp, 'wb') as f:
+        f.write(new.encode('utf-8'))
+    os.replace(tmp, os.path.join(pp, BIB))
+    back = open(os.path.join(pp, BIB), 'rb').read()
+    print('  BIBLIOGRAPHY.md written in the papers` repository: %d bytes, sha256 %s, read back %s' % (
+        len(back), hashlib.sha256(back).hexdigest()[:16], 'EQUAL' if back == new.encode('utf-8') else 'DIFFERS'))
+    with io.open(SBANK, 'x', encoding='utf-8', newline='\n') as f:
+        f.write(out)
+    js = dict(act='b777', at=utc, pp_head=pp_head, bib_sha256=hashlib.sha256(new.encode('utf-8')).hexdigest(), bib_lines=[nb, len(NLs) - 1],
+              rows=rows, held=[r['row'] for r in rows if r['held']], srcn_files=len(nsha), controls=[[w, o] for w, o in ctl])
+    with io.open(SJSON, 'x', encoding='utf-8', newline='\n') as f:
+        f.write(json.dumps(js, ensure_ascii=False, indent=1) + NL)
+    for p in (SBANK, SJSON):
+        print('  written %s: %d bytes' % (os.path.relpath(p, ROOT).replace(os.sep, '/'), os.path.getsize(p)))
+    return 0
+
+
 def main(argv):
+    if len(argv) == 3 and argv[1] == 'bank' and argv[2] in ('dry', 'write'):
+        return bank(argv[2])
     if len(argv) != 2 or argv[1] != 'find':
         sys.exit(__doc__)
     return find()
