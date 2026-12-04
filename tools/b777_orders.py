@@ -112,8 +112,8 @@ def and_list(xs):
 # ### [F]: the edition each names, and the files the control reads at HEAD
 F_FOR = {1: ('THE NEXT EDITION OF %s' % PA, [PA]),
          2: ('%s AT THE NEXT EDITION OF %s' % (RS, BK), [RS, BK]),
-         3: ('THE ACT AFTER b777, THE ACT FOR THE SIX DAY 1 COMPANIONS (%s the four it names, each at its edition of record)' % (
-             ', '.join(COMP) + ','), list(COMP)),
+         3: ('THE ACT AFTER b777, THE ACT FOR THE SIX DAY 1 COMPANIONS (the four papers [F3] names, at their editions of record: %s)' % (
+             and_list(COMP)), list(COMP)),
          4: ('THE NEXT EDITIONS OF %s AND %s' % (IA, IB), [IA, IB]),
          5: ('THE THREE EDITIONS OF b777 (%s, the edition of part 2\'s key RD-P11, %s and %s), ERRATA\'S TWO ENTRIES ON THE PAPER (ERRATA.md '
              ':1233 and :1389) STANDING AS ENTERED' % (PA, RS, SU), [PA, RS, SU]),
@@ -349,10 +349,10 @@ def head_read(text):
 def place_heads(E18):
     rd = {e['key']: head_read(e['text']) for e in E18}
     ok = all(e['by_b775'] for e in E18) and all(rd[k][0] for k in rd)
-    under = [(e['key'], (e['text'] or '').split(NL)[rd[e['key']][2] - 1][3:]) for e in E18 if rd[e['key']][2]]
+    under = [(e['key'], e['path'], (e['text'] or '').split(NL)[rd[e['key']][2] - 1][3:]) for e in E18 if rd[e['key']][2]]
     place = ('the eighteen editions of b775 (relay `data/b775_editions.json`, P1 to P18), %s, each with its head, its version line and an '
-             'opening paragraph ahead of its second section%s' % (as_left(E18), (' (%s under its first section, %s)' % (
-                 and_list([k for k, _h in under]), and_list([h for _k, h in under]))) if under else ''))
+             'opening paragraph ahead of its second section%s' % (as_left(E18), (' (%s)' % '; '.join(
+                 '%s, `%s`, under its first section, %s' % u for u in under)) if under else ''))
     det = []
     for e in E18:
         op, vl, hd = rd[e['key']]
