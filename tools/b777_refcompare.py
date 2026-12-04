@@ -58,13 +58,60 @@ WORD = re.compile(r"[^\W\d_][\w'’\-]*|\d{4}")
 STMT = re.compile(r'(?<=\. )(Not read|Read)\b')
 NAME = r"[A-ZÀ-Ý][^\W\d_A-Z]+(?:[-'’][A-ZÀ-Ý]?[^\W\d_A-Z]+)*"
 YEAR = r'(1[5-9]\d\d|20[0-2]\d)'
-CITE_A = re.compile(r"(?<![\w.])(%s(?: and %s)?)(?:['’]s)?,? \(?%s\b" % (NAME, NAME, YEAR))
+# ### THE BODY'S MATCHERS. Version 1 (CITE_V1 and CITE_B): one or two names beside a year, a possessive with "of <year>". Version 2, read
+# ### after version 1 missed "Hadamard and de la Vallee Poussin 1896" and "Connes, Consani and Moscovici" (scratch years777.py and
+# ### namewin777.py, read by hand): lists of names with particles, each name resolved alone (CITE_A); works by a possessive (CITE_W); lists
+# ### of two names or more with no year (CITE_L). Both versions' yields printed.
+PARTICLES = {'de', 'la', 'van', 'der', 'von', 'le'}
+NM = r"(?:(?:de la|de|van der|van|von|le) )?%s(?: %s)?(?:['’]s)?" % (NAME, NAME)
+CITE_V1 = re.compile(r"(?<![\w.])(%s(?: and %s)?)(?:['’]s)?,? \(?%s\b" % (NAME, NAME, YEAR))
+CITE_A = re.compile(r"(?<![\w.])(%s(?:(?:, | and )%s)*),? \(?%s\b" % (NM, NM, YEAR))
 CITE_B = re.compile(r"(?<![\w.])(%s)['’]s (?:[a-z]+ ){1,3}of %s\b" % (NAME, YEAR))
+CITE_W = re.compile(r"(?<![\w.])(%s)['’]s (?:thesis|memoir|paper|note|notes|book|survey|preprint|derivation|letter|lectures|monograph)\b" % NAME)
+CITE_L = re.compile(r"(?<![\w.])(%s(?:, %s)*,? and %s)(?![\w'’])" % (NM, NM, NM))
 ARXIV = re.compile(r'arXiv:\s?((?:\d{4}\.\d{4,5})|(?:[a-z\-]+/\d{7}))')
 NOT_NAMES = {'In', 'On', 'By', 'Of', 'The', 'See', 'From', 'Since', 'Until', 'After', 'Before', 'Up', 'To', 'And', 'For', 'At', 'As', 'Version',
              'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December', 'Theorem',
              'Lemma', 'Table', 'Figure', 'Section', 'Chapter', 'Appendix', 'Corollary', 'Proposition', 'Definition', 'Remark', 'Example', 'Step',
-             'Part', 'Annex', 'Mathlib', 'Lean', 'Edition', 'Volume', 'Here', 'This', 'That', 'Its', 'With', 'Until'}
+             'Part', 'Annex', 'Mathlib', 'Lean', 'Edition', 'Volume', 'Here', 'This', 'That', 'Its', 'With', 'Until', 'Hypothesis',
+             'Conjecture', 'Formula', 'Criterion', 'Product', 'Function', 'Zeta', 'Programme', 'Paths', 'Residue', 'Surround', 'Place', 'Stand',
+             'Page', 'One', 'Both', 'Neither', 'Each', 'Every', 'All', 'Over', 'Under', 'Where', 'When', 'Then', 'Thus', 'So', 'But', 'If',
+             'Is', 'Are', 'Was', 'Were', 'Their', 'His', 'These', 'Those', 'Such', 'Not', 'Only', 'Also', 'Unconditional', 'Critical', 'Line',
+             'Positivity', 'Equivalent', 'Control', 'Object', 'Tradition', 'Machinery', 'Establishes'}
+
+
+def name_items(nm):
+    """the surnames of a matched list of names, leading words that are not names dropped; None where a word that is not a name stays"""
+    out = []
+    for it in [x.strip() for x in re.split(r',\s*(?:and\s+)?|\s+and\s+', nm) if x.strip()]:
+        tk = [norm(t) for t in it.split() if t not in PARTICLES]
+        while tk and tk[0] in NOT_NAMES:
+            tk = tk[1:]
+        if not tk or any(t in NOT_NAMES for t in tk):
+            return None
+        out.append(tk[-1])
+    return out
+
+
+def resolve_names(names, yr, R):
+    def lines_of(n, need_year):
+        return [r['ln'] for r in R if n in r['authors'] and (not need_year or yr in r['head'])]
+    joint = [r['ln'] for r in R if set(names) <= set(r['authors']) and (not yr or yr in r['head'])]
+    if joint:
+        return 'HAS A LINE AT ' + ', '.join(':%d' % x for x in joint), False
+    per, missing = [], False
+    for n in names:
+        h = lines_of(n, bool(yr))
+        if h:
+            per.append('%s at %s' % (n, ', '.join(':%d' % x for x in h)))
+        elif lines_of(n, False):
+            per.append('%s HAS A LINE, NOT AT THIS YEAR' % n)
+        else:
+            per.append('%s NO REFERENCE LINE' % n)
+            missing = True
+    if len(names) == 1:
+        return ('NO REFERENCE LINE' if missing else 'ITS AUTHOR HAS A LINE, NOT AT THIS YEAR'), missing
+    return ('NO LINE HOLDS THEM ALL: ' if missing else 'EACH NAME HAS ITS OWN LINE: ') + ' ; '.join(per), missing
 
 
 def sha(b):
@@ -380,37 +427,50 @@ def compare(text, mp, banks):
     btext = NL.join(l for _i, l in body)
     surn = set(a for r in R for a in r['authors'])
     reftext = NL.join(r['line'] for r in R)
-    works, seen = [], set()
+    found, v1 = [], set()
     for i, l in body:
-        for rx in (CITE_A, CITE_B):
+        for rx, kind in ((CITE_A, 'Y'), (CITE_B, 'Y'), (CITE_W, 'W'), (CITE_L, 'L')):
             for m in rx.finditer(l):
-                nm, yr = m.group(1), m.group(2)
-                names = [norm(x) for x in re.split(r' and ', nm)]
-                nm = ' and '.join(names)
-                if any(x in NOT_NAMES or x.isupper() for x in names):
-                    continue
-                key = (nm, yr)
-                if key in seen:
-                    continue
-                seen.add(key)
-                have = [r['ln'] for r in R if set(names) <= set(r['authors']) and yr in r['head']]
-                if have:
-                    works.append((i, nm, yr, 'HAS A LINE AT ' + ', '.join(':%d' % x for x in have)))
-                elif set(names) <= surn:
-                    works.append((i, nm, yr, 'ITS AUTHOR HAS A LINE, NOT AT THIS YEAR'))
-                else:
-                    works.append((i, nm, yr, 'NO REFERENCE LINE'))
+                names = name_items(m.group(1))
+                if names:
+                    found.append((i, tuple(names), m.group(2) if kind == 'Y' else '', kind))
+        for rx in (CITE_V1, CITE_B):
+            for m in rx.finditer(l):
+                names = name_items(m.group(1))
+                if names:
+                    v1.add((frozenset(names), m.group(2)))
         for m in ARXIV.finditer(l):
-            if ('arXiv', m.group(1)) in seen:
-                continue
-            seen.add(('arXiv', m.group(1)))
-            works.append((i, 'arXiv', m.group(1), 'HAS A LINE' if m.group(1) in reftext else 'NO REFERENCE LINE'))
+            found.append((i, ('arXiv',), m.group(1), 'X'))
+            v1.add((frozenset(('arXiv',)), m.group(1)))
+    dated = set(frozenset(n) for _i, n, y, k in found if y and k == 'Y')
+    works, seen = [], set()
+    for i, names, yr, kind in found:
+        if kind in ('W', 'L') and frozenset(names) in dated:
+            continue
+        key = (frozenset(names), yr)
+        if key in seen:
+            continue
+        seen.add(key)
+        if kind == 'X':
+            works.append((i, 'arXiv', yr, 'HAS A LINE' if yr in reftext else 'NO REFERENCE LINE', yr not in reftext, 'v1'))
+            continue
+        st, miss = resolve_names(list(names), yr, R)
+        works.append((i, ' and '.join(names), yr, st, miss, 'v1' if key in v1 else 'v2'))
+    v1miss = 0
+    for names, yr in v1:
+        if names == frozenset(('arXiv',)):
+            v1miss += yr not in reftext
+        else:
+            v1miss += resolve_names(sorted(names), yr, R)[1]
+    yld = ('version 1 (one or two names beside a year, a possessive with a year, an arXiv number) %d, with no reference line %d ; '
+           'version 2 (and lists with particles, each name alone, works by a possessive, lists with no year) %d, with no reference line %d'
+           % (len(v1), v1miss, len(works), sum(1 for w in works if w[4])))
     unnamed = []
     for r in R:
         hit = [i for i, l in body if r['authors'] and all(re.search(r'(?<![\w])%s(?![\w])' % re.escape(a), l) for a in r['authors'])]
         if not hit:
             unnamed.append((r['ln'], opening(r['line'], 6), carriers_of.get(r['ln'], [])))
-    return dict(i0=i0, R=R, rows=rows, unused=unused, amb=amb, cand=cand, works=works, unnamed=unnamed, body_end=bend)
+    return dict(i0=i0, R=R, rows=rows, unused=unused, amb=amb, cand=cand, works=works, unnamed=unnamed, body_end=bend, yld=yld)
 
 
 def run(act, mode):
@@ -472,8 +532,19 @@ def run(act, mode):
             L = t0.split(NL)
             L.insert(2, 'As Zzyzx 1901 showed, a planted work.')
             pr = compare(NL.join(L), mp0, banks)
-            case(any(w[1] == 'Zzyzx' and w[3] == 'NO REFERENCE LINE' for w in pr['works']),
+            case(any(w[1] == 'Zzyzx' and w[4] for w in pr['works']),
                  'PLANTED: a work the body names by author and year with no reference line is printed as such')
+            L = t0.split(NL)
+            L.insert(2, 'As Qadamard and de la Vallée Poussin (1896) showed, and as Zzyquux, Blorfa and Quuxe note, and Blorfa`s thesis.')
+            pr = compare(NL.join(L), mp0, banks)
+            wq = [w for w in pr['works'] if 'Qadamard' in w[1]]
+            wl = [w for w in pr['works'] if 'Zzyquux' in w[1]]
+            wt = [w for w in pr['works'] if w[1] == 'Blorfa' and not w[2]]
+            case(wq and wq[0][4] and 'Poussin at' in wq[0][3] and wl and wl[0][4] and wl[0][5] == 'v2',
+                 'PLANTED: two names with a particle and a year, one with a line and one without, read name by name (%s) ; a list of three '
+                 'names with no year, none with a line (%s)' % (wq[0][3] if wq else 'NOT FOUND', wl[0][3] if wl else 'NOT FOUND'))
+            case(not wt, 'PLANTED: a possessive closed by a backtick is no possessive (the apostrophe forms alone are read): %s' % (
+                'none read' if not wt else 'READ'))
             other = next((r for r in res0['R'] if r['ln'] != rd['ln'] and len(r['authors']) == 1), None)
             if other:
                 L = t0.split(NL)
@@ -510,7 +581,7 @@ def run(act, mode):
         ag = sum(1 for r in res['rows'] if r['verdict'] == 'AGREES')
         df = [r for r in res['rows'] if r['verdict'] == 'DIFFERS']
         nm = [r for r in res['rows'] if r['verdict'] == 'NOT IN THE MAP']
-        wn = [w for w in res['works'] if w[3] == 'NO REFERENCE LINE']
+        wn = [w for w in res['works'] if w[4]]
         notes = [r for r in res['rows'] if r['note']]
         per.append('%s %d OF %d AGREES' % (mp['label'], ag, len(res['rows'])))
         for k_, n_ in (('rows', len(res['rows'])), ('agrees', ag), ('differs', len(df)), ('notmap', len(nm)), ('unused', len(res['unused'])),
@@ -526,9 +597,9 @@ def run(act, mode):
             if r['note']:
                 out.append('      BESIDE: ' + r['note'])
         out.append('  THE MAP`S ENTRIES WITH NO LINE: %s' % (', '.join(res['unused']) or 'none'))
-        out.append('  THE WORKS THE BODY NAMES (%d; with no reference line %d):' % (len(res['works']), len(wn)))
+        out.append('  THE WORKS THE BODY NAMES (%d; with no reference line %d) ; THE MATCHERS` YIELD: %s:' % (len(res['works']), len(wn), res['yld']))
         for w in res['works']:
-            out.append('    :%d %s %s -- %s' % w)
+            out.append('    :%d %s %s -- %s [%s]' % (w[0], w[1], w[2] or '(no year)', w[3], w[5]))
         out.append('  THE REFERENCE LINES NONE OF WHOSE BODY LINES NAMES ALL THEIR AUTHORS (%d):' % len(res['unnamed']))
         for ln, op, cof in res['unnamed']:
             out.append('    :%d %s%s' % (ln, op, (' -- THE CARRIER OF ' + ', '.join(':%d' % x for x in cof)) if cof else ''))
