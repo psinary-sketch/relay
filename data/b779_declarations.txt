@@ -1,0 +1,36 @@
+b779 -- THE DECLARATIONS OF (R389)(5)(e), READ AT THEIR TAGS BEFORE THE KEYS TOOL (2026-12-04, Component 1; scratch decl779.py, read only)
+
+### each declaration read at its tag in its kernel's clone by git show of the tag's blob, no checkout, no fetch, nothing written to a kernel
+### ((15)); the tag resolved to its commit; the key's lines read in part 2 (data/b779_keys.txt); the line the key cites and the statement at it,
+### the namespaces above it, and the definitions the statement's function rests on. FOUND AS THE KEY GIVES IT: the name declared at the line
+### cited, at the tag named, as a statement about the function the key names. Otherwise the key is returned under (5)(e) and the edition is
+### written without it. The declarations were found by git grep at each tag (SIDE-explicit-formula v0.47; SIDE-lv-conservation v0.15.0).
+
+## T40-18, row I7 of The Third Identity Element of Arithmetic (data/b779_keys.txt :250-:252), "the statement about ξ"
+  the key's new row: | I7 | The derivative of ξ has zero real part at every point of the critical line | `riemannXi_deriv_re_eq_zero` | SIDE-explicit-formula `v0.47` | SIDEExplicitFormula/Crossing.lean :194 | DERIVES | derived |
+  the row it replaces cited `SpectralCannonFull.spectral_cannon` at SIDE-kernel v1.9, Kernel/SpectralCannonFull.lean :65, "DERIVES, for Mathlib's `completedRiemannZeta₀`" (:251)
+  SIDE-explicit-formula at tag v0.47: the tag resolves f1bb361f ; the file SIDEExplicitFormula/Crossing.lean READ (479 lines)
+  the line cited :194 reads: theorem riemannXi_deriv_re_eq_zero (t : ℝ) : (deriv LiCriterion.riemannXi (linePt t)).re = 0 :=
+  its docstring :193: "**THEOREM (1) AT XI.** The derivative of xi is purely imaginary at every point of the critical line."
+  its proof :195: riemannXi_lineSymmetric.deriv_re_eq_zero Keiper.differentiable_riemannXi t
+  the namespaces opened above it, in order: namespace SIDEExplicitFormula (:34) / namespace Crossing (:35) ; ends above it: NONE
+  the point: :41 def linePt (t : ℝ) : ℂ := (1 / 2 : ℂ) + (t : ℂ) * I, "The point `1/2 + i t` of the critical line." (:40)
+  the function: Vendored/Bulka/Lc/LiCriterion/Basic.lean :1252-:1253 at v0.47, in namespace LiCriterion (:111): noncomputable def riemannXi (s : ℂ) : ℂ := (1 / 2 : ℂ) * s * (s - 1) * completedRiemannZeta₀ s + (1 / 2 : ℂ), its docstring (:1251) "The Riemann xi function in an entire form: ξ(s) = 1 / 2 · s(s-1) · Λ₀(s) + 1 / 2."
+  the full name: SIDEExplicitFormula.Crossing.riemannXi_deriv_re_eq_zero ; a statement about LiCriterion.riemannXi, the function its definition names ξ
+  VERDICT: FOUND AS THE KEY GIVES IT -- the key stands (b778's read of the same line at the same tag, data/b778_declarations.txt :8-:15, agrees)
+
+## P14-03, row T4 of Paths to the Critical Line (data/b779_keys.txt :24-:26), and R24-04, row R1 of The Residue of the Riemann Hypothesis (:74-:76)
+  the keys' new cells: | T4 | the spectrum of the squares, the inequality on a range and the Hypothesis from a zero-acting pairing, in one statement | ; | R1 | The spectrum of the squares, the inequality on a range and the Hypothesis from a zero-acting pairing, in one statement |
+  the cells they replace: "a pairing on the squares, ..." (:25, :75), the member b778's gate found its statement does not hold (data/b778_defects.txt (j); corrigendum line (an))
+  SIDE-lv-conservation at tag v0.15.0: the tag resolves 803b29d6 ; the file SIDELvConservation/ZeroActingPartial.lean READ (128 lines)
+  the declaration :111 reads: theorem residue_irreducible, its premises :112-:118 (hZero : NontrivialZeroExistsInStrip ; hdecomp ; hV : VerifiedZerosTo T ; hEF : ExplicitFormulaDecomp ; hTail : TailBoundPremise ; inequalityToPositivity ; liCriterion), its conclusion :119-:121:
+    (¬ RealizesXiZeros certifiedInputSpectrum) ∧ PartialChannelInequality lam_A lam_Z (N₀ T) ∧ (∀ ledger : ℕ → ℝ, ZeroActingPairing lam_A lam_Z ledger → RiemannHypothesis)
+  its docstring :107-:110: "the certified {n²} spectrum does not realize the zeros; the channel inequality holds to N₀(T); and any ZeroActingPairing gives RH. That neither clause alone yields RH is the reading, not compiled."
+  the namespaces opened above it, in order: namespace SIDELvConservation (:24) / namespace RegisterPentagon (:25) ; ends after it :126-:127
+  the full name: SIDELvConservation.RegisterPentagon.residue_irreducible
+  the cells' three members beside the conclusion's three conjuncts: "the spectrum of the squares" -- the first conjunct, on certifiedInputSpectrum, the {n²} spectrum by the docstring, that it does not realize the zeros ; "the inequality on a range" -- the second, PartialChannelInequality to N₀(T) ; "the Hypothesis from a zero-acting pairing" -- the third ; "in one statement" -- the three conjoined in one theorem. Each member names a conjunct the statement holds; no member names one it does not.
+  VERDICT: FOUND AS THE KEYS GIVE IT -- P14-03 and R24-04 stand
+
+## THE CONTROL: the reader asked for riemannXi_im_eq_zero at Crossing.lean :194 at v0.47 (the name the file declares at :190) reads OTHERWISE, AS WANTED: :194 declares riemannXi_deriv_re_eq_zero
+
+### ### **THE DECLARATIONS OF (5)(e): T40-18 FOUND AS THE KEY GIVES IT, A STATEMENT ABOUT ξ ; P14-03 AND R24-04 FOUND AS THE KEYS GIVE IT ; RETURNED UNDER (5)(e) NONE ; THE CONTROL AS WANTED ; NOTHING WRITTEN TO A KERNEL.**
