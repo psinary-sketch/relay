@@ -201,6 +201,109 @@
     ],
     "as_wanted": true
    }
+  },
+  "RES": {
+   "stage": {
+    "at": "2026-12-04T04:29:50Z",
+    "rc": 0,
+    "edition": "phase1.5/proofs/THE_RESIDUE_OF_RH_v2_2.md",
+    "name": "THE_RESIDUE_OF_RH_v2_2.md",
+    "from_head": "aa328e1c7afec65309ee0402d549fda9666c08ae",
+    "staged_equal": true,
+    "builders": [
+     {
+      "builder": "build_lean_map.py",
+      "rc": 0,
+      "verdict": "### ### **THE MAP OF LEAN: PAPERS 6 ; TABLES 12 ; ROWS 267 ; DECLARATIONS 227 ; CITATIONS 316, BY A SECOND METHOD 316, EQUAL ; REFUSED 0 ; WRITTEN.**",
+      "lines": [
+       "  NOTE A_Place_to_Stand_v6_1.md :1900 K5: ConservationBridge.ConservationHypothesis declared at Bridge/ConservationBridge.lean :21, a line the row does not state",
+       "### ### **THE MAP OF LEAN: PAPERS 6 ; TABLES 12 ; ROWS 267 ; DECLARATIONS 227 ; CITATIONS 316, BY A SECOND METHOD 316, EQUAL ; REFUSED 0 ; WRITTEN.**"
+      ],
+      "as_wanted": true
+     },
+     {
+      "builder": "build_paper_map.py",
+      "rc": 0,
+      "verdict": "### ### **THE MAP BETWEEN PAPERS: PAPERS 6 ; POINTERS 260, INWARD 48, OUTWARD 212 ; BY A SECOND METHOD 260, EQUAL ; WRITTEN.**",
+      "lines": [
+       "  the yield: italic spans 327 ; title-like 138, and whole titles in another case 0 ; heads, lines of their own and steps 12 ; reference entries 135 (inward 0, outward 135, to the paper itself 0) ; short forms 1 ; ambiguous 0 ; rows 260 (inward 48, outward 212) ; by a second method 260",
+       "### ### **THE MAP BETWEEN PAPERS: PAPERS 6 ; POINTERS 260, INWARD 48, OUTWARD 212 ; BY A SECOND METHOD 260, EQUAL ; WRITTEN.**"
+      ],
+      "as_wanted": true
+     }
+    ],
+    "word": {
+     "bank": "data/b777_author_words_preseal.txt",
+     "carrier": "data/b777_put_3.json",
+     "clause": "(6)(c)"
+    },
+    "gate_bank": "data/b777_gate_RES.txt",
+    "items": [
+     {
+      "name": "MAP_BETWEEN_PAPERS.md",
+      "bytes": 78980,
+      "sha256": "d23c4d439a44995d940e6ea887890843982abfd0b8e6f650d3a2523d23429521",
+      "blob": "b8a64e15e3d0974be811de24bbad137f4e990c9b"
+     },
+     {
+      "name": "MAP_OF_LEAN.md",
+      "bytes": 82855,
+      "sha256": "0cadad1aa637a5a6b9010c9a2e928751ba9f50963d5456c17b19355ea972a8b6",
+      "blob": "9101232e78a28328b80a62b6b373966709030f9f"
+     },
+     {
+      "name": "THE_RESIDUE_OF_RH_v2_2.md",
+      "bytes": 47622,
+      "sha256": "0492377950668fb51251a4528c7150082ff3c5ed3f5eefd7a66a88825d99cd99",
+      "blob": "cb374d520820359d856a9442c0086cfb0ef9ae85"
+     }
+    ]
+   },
+   "commit": {
+    "at": "2026-12-04T04:29:56Z",
+    "rc": 0,
+    "sha": "42383bc1d37c19314c9776c676facc6b77d47f04",
+    "parent": "aa328e1c7afec65309ee0402d549fda9666c08ae",
+    "subject": "Entered by the gate: The Residue of the Riemann Hypothesis (THE_RESIDUE_OF_RH_v2_2.md); MAP_OF_LEAN.md and MAP_BETWEEN_PAPERS.md rebuilt whole by the builders committed here",
+    "subject_equal": true,
+    "noreply": true,
+    "branch": "push-b777-safe"
+   },
+   "readback": {
+    "at": "2026-12-04T04:30:14Z",
+    "remote_main": "42383bc1d37c19314c9776c676facc6b77d47f04",
+    "equal": true,
+    "visibility": "PRIVATE",
+    "private": true,
+    "tree": [
+     "A_Place_to_Stand_v6_1.md",
+     "GATE.md",
+     "MAP_BETWEEN_PAPERS.md",
+     "MAP_OF_LEAN.md",
+     "ONE_PAGE_PROOF_v3_1.md",
+     "PATHS_TO_THE_CRITICAL_LINE_v1_2.md",
+     "THE_EPSTEIN_CONTROL_OBJECT_v1_1.md",
+     "THE_RESIDUE_OF_RH_v2_2.md",
+     "THE_UNCONDITIONAL_SURROUND_v1_2.md",
+     "build_lean_map.py",
+     "build_paper_map.py"
+    ],
+    "blobs": {
+     "MAP_BETWEEN_PAPERS.md": "EQUAL",
+     "MAP_OF_LEAN.md": "EQUAL",
+     "THE_RESIDUE_OF_RH_v2_2.md": "EQUAL"
+    },
+    "extra": [],
+    "papers_inside": [
+     "A_Place_to_Stand_v6_1.md",
+     "ONE_PAGE_PROOF_v3_1.md",
+     "PATHS_TO_THE_CRITICAL_LINE_v1_2.md",
+     "THE_EPSTEIN_CONTROL_OBJECT_v1_1.md",
+     "THE_RESIDUE_OF_RH_v2_2.md",
+     "THE_UNCONDITIONAL_SURROUND_v1_2.md"
+    ],
+    "as_wanted": true
+   }
   }
  },
  "branch": {
@@ -211,5 +314,5 @@
   "branch": "push-b777-safe",
   "as_wanted": true
  },
- "at": "2026-12-04T03:58:19Z"
+ "at": "2026-12-04T04:30:14Z"
 }
