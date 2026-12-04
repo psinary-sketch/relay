@@ -198,7 +198,7 @@ def order_line(o):
     if name == 'W-ORD-ANNEX-D-SINGLE-ZERO':
         return head + ('%s re-cuts the paper by part 2\'s keys alone, none of which keys a line of Annex D, so the order is not served by it. '
                        'The order stands as the roster reads it and is carried to the paper\'s edition after this one; the closing of b777 '
-                       'names it for the navigator.' % (eds[0].upper() + eds[1:]))
+                       'names it for the navigator.' % eds)
     return head + ('no key of part 2 cites it, and %s does not take it. The order stands as the roster reads it, its trigger unchanged, and is '
                    'carried to the paper\'s edition after this one.' % eds)
 
@@ -211,6 +211,9 @@ def errata_line():
                 DATE, files_of(CODES), EDS_COMMIT))
 
 
+DEP_ID = re.compile(r'\b(?:1\.5a-5|1\.5a-6|1\.5a-8)\b')
+DEP_WORD = re.compile(r'(?i)zenodo|10\.5281|\bDOI\b')
+QUOTED = re.compile(r'“[^”]*”|"[^"]*"')
 APOS = (re.compile(r'(?<=[a-z0-9])`(?=s\b)'), re.compile(r'(?<=s)`(?= [a-z])'))
 POSSESSIVE = re.compile(r'[a-z0-9]`s\b|[a-z]s` [a-z]')
 
@@ -341,8 +344,24 @@ def run(mode):
     el = errata_line()
     er_new = head['ERRATA.md'] + NL + el + NL
     case(NL not in el and not re.search(r'(?m)^##+ ', el), 'the ERRATA addition one line, no heading of an entry')
-    case(not re.search(r'(?im)^\|.*\b(?:1\.5a-5|1\.5a-6|1\.5a-8)\b.*(?:zenodo|10\.5281|\bDOI\b)', reg),
-         'no REGISTRY table row of 1.5a-5, 1.5a-6 or 1.5a-8 names Zenodo, 10.5281 or a DOI')
+    # ### the deposit read: a table row naming one of the three IDs and a deposit word OUTSIDE a quotation. The first predicate (any deposit
+    # ### word on the row) read one row, REGISTRY :1272 (1.5a-6), whose DOI is A Place to Stand's concept DOI inside the Surround's own
+    # ### opening sentence as the row quotes it (scratch regdep777.py): not a deposit of the Surround. Both readings printed.
+    def dep_rows(text):
+        out1, out2 = [], []
+        for i, l in enumerate(text.split(NL), 1):
+            if l.startswith('|') and DEP_ID.search(l):
+                if DEP_WORD.search(l):
+                    out1.append(i)
+                if DEP_WORD.search(QUOTED.sub('', l)):
+                    out2.append(i)
+        return out1, out2
+    d1, d2 = dep_rows(reg)
+    case(d1 == [1272] and not d2, 'the deposit read: no REGISTRY table row of 1.5a-5, 1.5a-6 or 1.5a-8 names Zenodo, 10.5281 or a DOI outside a '
+         'quotation (rows %s) ; any deposit word on such a row: %s, the row 1.5a-6 quoting the paper`s opening sentence, which names A Place '
+         'to Stand`s concept DOI' % (d2 or 'none', ', '.join(':%d' % x for x in d1) or 'none'))
+    case(dep_rows(reg + '| `1.5a-6` | planted | deposited at 10.5281/zenodo.1 |' + NL)[1], 'PLANTED: a row of 1.5a-6 naming a record outside '
+         'a quotation is read as a deposit')
 
     # ### the ledgers: prefix, identifiers, rows, host forms
     new = {'REGISTRY.md': reg_new, 'OPEN_TRAILS.md': ot_new, 'ERRATA.md': er_new}
