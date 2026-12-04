@@ -693,6 +693,8 @@ REQUIRED_BANKS = ('data/b778_misses.txt', 'data/b778_price.txt', 'data/b778_pric
                   'data/b778_editions.txt', 'data/b778_editions.json',                                                   # ### Component 2, (4): the three editions by tools/b778_keys.py (relay 6283aa3a), the papers' 0f75ac7c
                   'data/b778_ledgers.txt', 'data/b778_ledgers.json',                                                     # ### Component 2, (4)(f): the ledgers' lines by tools/b778_ledgers.py (relay a2c50790), the papers' 826eecc7
                   'data/b778_refcompare.txt',                                                                            # ### Component 2, (7): the kept reference tool read over part 3 of (R387)'s map by tools/b778_refcompare.py (relay 27e1722a)
+                  'data/b778_gate_PATHS.txt', 'data/b778_sweep_PATHS.txt', 'data/b778_gate_read_PATHS.txt',               # ### Component 3, (6): Paths' gate and sweep by tools/b778_gate.py (relay 87496b89), and the seat's read
+                  'data/b778_put_1.json',                                                                                # ### Component 3, (6)(c): the question on Paths, by tools/standing/rootprompt.py put
                   # ### the template's standing banks follow the slot (checks.tpl :226-:227), the tuple closed there; b773, Component 4 (the Edit tool, 2026-11-30, where b772's slices, replay and two puts stood under b773's name): the act's banks by its components (data/b773_* listed by the Glob tool at 18:32Z, and the banks owed before the lock); no question put before the lock, so no put bank and no answers pair among them; no rules bank this act; the template's standing banks follow
 #⟪END⟫
 #⟪SECTION checks 4⟫
