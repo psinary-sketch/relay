@@ -100,6 +100,107 @@
     ],
     "as_wanted": true
    }
+  },
+  "SURR": {
+   "stage": {
+    "at": "2026-12-04T03:57:56Z",
+    "rc": 0,
+    "edition": "phase1.5/proofs/THE_UNCONDITIONAL_SURROUND_v1_2.md",
+    "name": "THE_UNCONDITIONAL_SURROUND_v1_2.md",
+    "from_head": "a0aeb15182719998c9e3f5d163cb6835acd33f65",
+    "staged_equal": true,
+    "builders": [
+     {
+      "builder": "build_lean_map.py",
+      "rc": 0,
+      "verdict": "### ### **THE MAP OF LEAN: PAPERS 5 ; TABLES 11 ; ROWS 242 ; DECLARATIONS 208 ; CITATIONS 282, BY A SECOND METHOD 282, EQUAL ; REFUSED 0 ; WRITTEN.**",
+      "lines": [
+       "  NOTE A_Place_to_Stand_v6_1.md :1900 K5: ConservationBridge.ConservationHypothesis declared at Bridge/ConservationBridge.lean :21, a line the row does not state",
+       "### ### **THE MAP OF LEAN: PAPERS 5 ; TABLES 11 ; ROWS 242 ; DECLARATIONS 208 ; CITATIONS 282, BY A SECOND METHOD 282, EQUAL ; REFUSED 0 ; WRITTEN.**"
+      ],
+      "as_wanted": true
+     },
+     {
+      "builder": "build_paper_map.py",
+      "rc": 0,
+      "verdict": "### ### **THE MAP BETWEEN PAPERS: PAPERS 5 ; POINTERS 231, INWARD 24, OUTWARD 207 ; BY A SECOND METHOD 231, EQUAL ; WRITTEN.**",
+      "lines": [
+       "  the yield: italic spans 310 ; title-like 126, and whole titles in another case 0 ; heads, lines of their own and steps 11 ; reference entries 117 (inward 0, outward 117, to the paper itself 0) ; short forms 1 ; ambiguous 0 ; rows 231 (inward 24, outward 207) ; by a second method 231",
+       "### ### **THE MAP BETWEEN PAPERS: PAPERS 5 ; POINTERS 231, INWARD 24, OUTWARD 207 ; BY A SECOND METHOD 231, EQUAL ; WRITTEN.**"
+      ],
+      "as_wanted": true
+     }
+    ],
+    "word": {
+     "bank": "data/b777_author_words_preseal.txt",
+     "carrier": "data/b777_put_2.json",
+     "clause": "(6)(c)"
+    },
+    "gate_bank": "data/b777_gate_SURR.txt",
+    "items": [
+     {
+      "name": "MAP_BETWEEN_PAPERS.md",
+      "bytes": 68962,
+      "sha256": "b303464e606543fd99eff2af68d40bc0fa57fc3c6a68df50a8d24eec83e6642d",
+      "blob": "9d3bfaf48fa718b91cc6aeb40f599c1ec7acffc8"
+     },
+     {
+      "name": "MAP_OF_LEAN.md",
+      "bytes": 72169,
+      "sha256": "8ff02ac56792a583cc920c1259848c7e7d3a75bc96147f7a1d8f2e3d8a716a6a",
+      "blob": "f00c939da38f0b0e45c143d83cfd3d10d6300191"
+     },
+     {
+      "name": "THE_UNCONDITIONAL_SURROUND_v1_2.md",
+      "bytes": 38643,
+      "sha256": "8fcaccbaffe3aeefc8e266e777548d2364affbd1fee37a888b2f863ce4e68cae",
+      "blob": "eeb30178e159ea0382e11535e7a3ef4a06080dbd"
+     }
+    ]
+   },
+   "commit": {
+    "at": "2026-12-04T03:58:01Z",
+    "rc": 0,
+    "sha": "aa328e1c7afec65309ee0402d549fda9666c08ae",
+    "parent": "a0aeb15182719998c9e3f5d163cb6835acd33f65",
+    "subject": "Entered by the gate: The Unconditional Surround of ξ (THE_UNCONDITIONAL_SURROUND_v1_2.md); MAP_OF_LEAN.md and MAP_BETWEEN_PAPERS.md rebuilt whole by the builders committed here",
+    "subject_equal": true,
+    "noreply": true,
+    "branch": "push-b777-safe"
+   },
+   "readback": {
+    "at": "2026-12-04T03:58:19Z",
+    "remote_main": "aa328e1c7afec65309ee0402d549fda9666c08ae",
+    "equal": true,
+    "visibility": "PRIVATE",
+    "private": true,
+    "tree": [
+     "A_Place_to_Stand_v6_1.md",
+     "GATE.md",
+     "MAP_BETWEEN_PAPERS.md",
+     "MAP_OF_LEAN.md",
+     "ONE_PAGE_PROOF_v3_1.md",
+     "PATHS_TO_THE_CRITICAL_LINE_v1_2.md",
+     "THE_EPSTEIN_CONTROL_OBJECT_v1_1.md",
+     "THE_UNCONDITIONAL_SURROUND_v1_2.md",
+     "build_lean_map.py",
+     "build_paper_map.py"
+    ],
+    "blobs": {
+     "MAP_BETWEEN_PAPERS.md": "EQUAL",
+     "MAP_OF_LEAN.md": "EQUAL",
+     "THE_UNCONDITIONAL_SURROUND_v1_2.md": "EQUAL"
+    },
+    "extra": [],
+    "papers_inside": [
+     "A_Place_to_Stand_v6_1.md",
+     "ONE_PAGE_PROOF_v3_1.md",
+     "PATHS_TO_THE_CRITICAL_LINE_v1_2.md",
+     "THE_EPSTEIN_CONTROL_OBJECT_v1_1.md",
+     "THE_UNCONDITIONAL_SURROUND_v1_2.md"
+    ],
+    "as_wanted": true
+   }
   }
  },
  "branch": {
@@ -110,5 +211,5 @@
   "branch": "push-b777-safe",
   "as_wanted": true
  },
- "at": "2026-12-04T03:40:23Z"
+ "at": "2026-12-04T03:58:19Z"
 }
