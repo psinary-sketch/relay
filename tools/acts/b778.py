@@ -686,6 +686,10 @@ REQUIRED_BANKS = ('data/b778_misses.txt', 'data/b778_price.txt', 'data/b778_pric
                   'data/b778_sources_find.txt',                                                                          # ### step zero, (3) and (5): the source files found, 3 of 3
                   'data/b778_ferry_scan.txt', 'data/b778_readfirst_rows.json', 'data/b778_citation_check.json',          # ### step zero: the ferry scan, the read-first rows, the check's json
                   'data/b778_author_words_preseal.txt',                                                                  # ### the author's word beginning the act
+                  'data/b778_author_words.txt',                                                                          # ### step zero, (8): the author's words of part 3's [W], banked before any clause resting on one
+                  'data/b778_corrigendum.txt', 'data/b778_corrigendum.json',                                             # ### Component 1, (1): b777 at its weight and the corrigendum (ah) to (am), relay 4f78edca
+                  'data/b778_declarations.txt',                                                                          # ### Component 1, (4)(e): the two declarations read at their tags, relay 5638bb55
+                  'data/b778_sources.txt', 'data/b778_sources.json',                                                     # ### Component 1, (5): the sources banked by tools/b778_sources.py bank (relay 9e58915c), the papers' 9bf6556d
                   # ### the template's standing banks follow the slot (checks.tpl :226-:227), the tuple closed there; b773, Component 4 (the Edit tool, 2026-11-30, where b772's slices, replay and two puts stood under b773's name): the act's banks by its components (data/b773_* listed by the Glob tool at 18:32Z, and the banks owed before the lock); no question put before the lock, so no put bank and no answers pair among them; no rules bank this act; the template's standing banks follow
 #⟪END⟫
 #⟪SECTION checks 4⟫
