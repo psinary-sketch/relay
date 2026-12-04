@@ -196,9 +196,10 @@ def order_line(o):
                        'reads it, its trigger unchanged; part 3\'s block [O] carries it with its reason under `(R387)`(9), and it is carried '
                        'to each paper\'s edition after this one.' % eds)
     if name == 'W-ORD-ANNEX-D-SINGLE-ZERO':
-        return head + ('%s re-cuts the paper by part 2\'s keys alone, none of which keys a line of Annex D, so the order is not served by it. '
-                       'The order stands as the roster reads it and is carried to the paper\'s edition after this one; the closing of b777 '
-                       'names it for the navigator.' % eds)
+        return head + ('the place it names is Annex D of `%s` (%s, its heading at :%d), the file the row\'s File cell names; the editions from '
+                       'v1.0 carry no annex, and %s, written by part 2\'s keys alone, holds no Annex D, so the order is not served by it. The '
+                       'order stands as the roster reads it and is carried to the paper\'s edition after this one; where its passage enters an '
+                       'edition with no annex, the closing of b777 names for the navigator.' % (ANNEX_FILE, ANNEX_VER, ANNEX_LN, eds))
     return head + ('no key of part 2 cites it, and %s does not take it. The order stands as the roster reads it, its trigger unchanged, and is '
                    'carried to the paper\'s edition after this one.' % eds)
 
@@ -211,6 +212,10 @@ def errata_line():
                 DATE, files_of(CODES), EDS_COMMIT))
 
 
+# ### the place W-ORD-ANNEX-D-SINGLE-ZERO names (OPEN_TRAILS :19919): Annex D of the file with no version in its name, v0.7; the editions
+# ### from v1.0 carry no annex (scratch annexd777b.py and annexd777c.py, read only, masked; data/b777_defects.txt (i))
+ANNEX_FILE, ANNEX_VER, ANNEX_LN = 'phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE.md', 'v0.7', 464
+ANX = re.compile(r'(?im)^#{1,6}\s.*\b(?:annex|appendix)\b')
 DEP_ID = re.compile(r'\b(?:1\.5a-5|1\.5a-6|1\.5a-8)\b')
 DEP_WORD = re.compile(r'(?i)zenodo|10\.5281|\bDOI\b')
 QUOTED = re.compile(r'“[^”]*”|"[^"]*"')
@@ -314,6 +319,16 @@ def run(mode):
             o[0], x['entry'] if x else 'ABSENT', o[1]))
         case(all(o[0] in OT[i - 1] for i in o[4]),
              'the order %s named on each line the hand read (%s)' % (o[0], ', '.join(':%d' % i for i in o[4])))
+    old = at_head(ANNEX_FILE)
+    ol_ = old.split(NL) if old else []
+    case(old is not None and len(ol_) >= ANNEX_LN and re.match(r'^## ANNEX D\b', ol_[ANNEX_LN - 1])
+         and re.search(r'(?m)^Version \*\*%s\b' % re.escape(ANNEX_VER), old),
+         'the place W-ORD-ANNEX-D-SINGLE-ZERO names: %s at HEAD, its version %s, its heading ANNEX D at :%d' % (ANNEX_FILE, ANNEX_VER, ANNEX_LN))
+    v1s = ['phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE_v1_%d.md' % k for k in (0, 1, 2)]
+    na = [len(ANX.findall(at_head(p) or '# annex')) for p in v1s]
+    case(na == [0, 0, 0], 'the editions v1.0, v1.1 and v1.2 at HEAD hold no heading naming an annex or an appendix: %s' % na)
+    case(len(ANX.findall(old or '')) >= 4, 'PLANTED: the same reader over the file the order names finds its annex headings: %d' % len(
+        ANX.findall(old or '')))
     items = [('OPEN_TRAILS', i) for i in sorted(set(h1) | set(h2)) if not (set(O.NAME.findall(OT[i - 1])) & set(o[0] for o in ORDERS))]
     items += [('ERRATA', i) for i in sorted(he)]
     n_ot = len(OT) - 1
