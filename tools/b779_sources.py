@@ -216,7 +216,9 @@ def find():
             held += bool(ks)
             out.append('  %-7s | %s | %s' % (lab, bank_, ('ROW AT %s' % ', '.join(':%d' % k for k in ks)) if ks else 'NOT IN THE BANK'))
     void = ctl_ok != len(ctl)
-    out += ['', '### ### **SOURCES: [SRC] ROWS %d ; FILES ASKED %d ; FOUND %d ; NOT ENTERED %d ; ROWS NAMING NO FILE %d ; [SRC-N] FILES %d, RECEIVED %d, NAMED WITH NO SIZE ' + str(len(nosize)) + ' ; EARLIER ROWS %d OF %d IN THEIR BANKS ; CONTROLS %d OF %d AS WANTED%s ; WALKED %d FILES ; %d s.**' % (
+    # ### b779 step zero (the Edit tool): the foot's count of the [SRC-N] files named with no size joined inside the format, its first
+    # ### run at relay 77b0fbf3 having stopped here (the format applied to the string's last piece alone), the bank not written
+    out += ['', ('### ### **SOURCES: [SRC] ROWS %d ; FILES ASKED %d ; FOUND %d ; NOT ENTERED %d ; ROWS NAMING NO FILE %d ; [SRC-N] FILES %d, RECEIVED %d, NAMED WITH NO SIZE ' + str(len(nosize)) + ' ; EARLIER ROWS %d OF %d IN THEIR BANKS ; CONTROLS %d OF %d AS WANTED%s ; WALKED %d FILES ; %d s.**') % (
         len(src), len(asks), found, ne, len(nofile), len(asksn), foundn, held, asked, ctl_ok, len(ctl),
         ' -- EVERY VERDICT VOID' if void else '', nfiles, round(time.time() - t0))]
     text = NL.join(out) + NL
