@@ -2419,9 +2419,12 @@ _K8_B773_TAIL = [
     # ### upper sum, the editions and the hour the last edition is begun by; no dispatch and no build ((R385)(11)), so no dispatch figure.
     # ### b774's middle reads "DISPATCHES n-n, THE CAP n ; THE LEAN n LINES DRAFTED BESIDE ROW 1 ; (10)(d) AS AMENDED MADE WITHIN 2 HOURS ;
     # ### THE LAST ROW BEGUN BY <time> ; NO QUESTION PUT"
+    # ### b777, Component 1 (the Edit tool, 2026-12-04, the standing dry of v1.40.4 at 00:36:36Z reading NOT CLEAN at this reader on b775's
+    # ### form, data/b777_events.txt (19)): the foot read in b777's own form (data/b777_price.txt :53), its six figures in the same order;
+    # ### b775's middle read "EDITIONS n, NONE DROPPED ; NO DISPATCH, NO BUILD ; ... ; THE AUTHOR`S WORD ASKED ON THE VERSIONS"
     prf_ = _bfig('%s_price.txt' % ACT, r'\*\*THE PRICE TABLE: STEP ZERO ([\d.]+) h ; THE LOWER SUM ([\d.]+) h AGAINST THE CEILING (\d+) h, WITHIN BY [\d.]+ h ; '
-                 r'THE UPPER SUM ([\d.]+) h ; EDITIONS (\d+), NONE DROPPED ; NO DISPATCH, NO BUILD ; THE LAST EDITION BEGUN BY '
-                 r'(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ) ; THE AUTHOR`S WORD ASKED ON THE VERSIONS\*\*',
+                 r'THE UPPER SUM ([\d.]+) h ; EDITIONS (\d+), NOTHING DROPPED ; NOTHING BUILT, NO DISPATCH ; THE LAST EDITION BEGUN BY '
+                 r'(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ)\*\*',
                  'the price table`s foot')
     # ### b774, Component 4 (the Edit tool, 2026-12-01, where b773's ceiling needle and its nine groups' reads stood; b773's group reads
     # ### kept below as a string, not run): the ceiling read before the lock in b774's form (data/b774_ceiling.txt :47, scratch

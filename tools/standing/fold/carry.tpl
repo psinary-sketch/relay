@@ -11,7 +11,14 @@ before's own pair of each, read by fold.names); the notes of the act-numbered co
 ### (data/<act>_prune_<name>.txt); `repairdiff` banks the carry-time repairs as a diff against the carried form; `spans` summarises in
 ### data/<act>_carry_spans.txt; `acts` carries the act's sections file, tools/acts/<prev>.py -> tools/acts/<act>.py (data/<act>_carry_acts.txt).
 
-  python -X utf8 -u tools/standing/fold.py carry <carry|acts|prune|repairdiff|spans|spanlist> ... [--act bNNN]
+  python -X utf8 -u tools/standing/fold.py carry <carry|acts|prune|repairdiff|spans|spanlist|control> ... [--act bNNN]
+
+v1.40.4, (R387)(8)(a), b777: THE CARRY BANKS WRITTEN THROUGH THE SHARED MASK. The carry banks of b774 to b776 held the papers` repository's
+folder, carried in a removed line of the worklist's diff (b776's defect (i)). Every bank this template writes (the carry, prune, repairdiff and
+spans banks) goes through `_bank`: the text masked by tools/standing/hostmask.py (each host form written as its role) and refused, nothing
+written, while a form the mask reads stands after it (`_refuse`). The carried tool itself is the act before's tool under the substitution and
+is written as it stands. `control` plants the old form, a carried line holding the folder, and reads it refused by `_refuse`, written by
+`_bank` as its role with no form, and a clean line unchanged; counts alone printed.
 """
 import difflib
 import io
@@ -55,6 +62,57 @@ def _membrane(p):
     except Exception:
         ex = None
     MEM.guard_path(ACT, p, ex)
+
+
+def _refuse(text, p=''):
+    """v1.40.4, (R387)(8)(a): raises, nothing written, while a host form the shared mask reads stands in a bank's text."""
+    import hostmask as HM
+    n = HM.count(text)
+    if n:
+        raise SystemExit('### %s: %d HOST FORM(S) STAND IN THE BANK`S TEXT -- (R387)(8)(a): NOTHING WRITTEN' % (os.path.basename(p) or 'the bank', n))
+
+
+def _bank(p, text):
+    """v1.40.4, (R387)(8)(a): a carry bank's text masked by the shared mask, refused while a form stands after it, written to p.tmp and moved."""
+    import hostmask as HM
+    body = HM.mask(text)
+    _refuse(body, p)
+    with open(p + '.tmp', 'wb') as fh:
+        fh.write(body.encode('utf-8'))
+    os.replace(p + '.tmp', p)
+    return p
+
+
+def control(*a):
+    """`control`: the old form planted, a carried line holding the papers` repository's folder, read refused by _refuse and written by _bank
+    as its role with no form, and a clean line unchanged; a temporary folder outside the relay, removed after; counts alone printed."""
+    import tempfile
+    import hostmask as HM
+    pp, par = HM.paths()
+    if not par:
+        print('### carry control ((R387)(8)(a)): the parent of the papers` repository is a volume`s root, no folder to mask -> NOT RUN')
+        sys.exit(1)
+    planted = "-MIRROR_ZIP = '%s'   # a planted carried line" % (par.replace('/', '\\').replace('\\', '\\\\') + '\\\\planted.zip')
+    clean = '+B711_TRAIL = 20191   # a clean carried line'
+    raw = NL.join(['  ' + planted, '  ' + clean]) + NL
+    try:
+        _refuse(raw, 'planted.txt')
+        refused = False
+    except SystemExit:
+        refused = True
+    d = tempfile.mkdtemp(prefix='carry_control_')
+    try:
+        back = io.open(_bank(os.path.join(d, 'planted.txt'), raw), encoding='utf-8').read()
+    finally:
+        for f in os.listdir(d):
+            os.remove(os.path.join(d, f))
+        os.rmdir(d)
+    lines = back.split(NL)
+    ok = (HM.count(raw) >= 1 and refused and HM.count(back) == 0 and HM.FOLDER_ROLE in lines[0] and lines[1] == '  ' + clean)
+    print('### carry control ((R387)(8)(a)): the old form planted (%d host form(s)): %s by _refuse ; written by _bank: %d form(s) after, its role '
+          '%s ; the clean line unchanged %s -> %s' % (HM.count(raw), 'REFUSED' if refused else 'NOT REFUSED', HM.count(back),
+                                                      HM.FOLDER_ROLE in lines[0], lines[1] == '  ' + clean, 'AS WANTED' if ok else 'NOT AS WANTED'))
+    sys.exit(0 if ok else 1)
 
 
 def substitute(text):
@@ -160,9 +218,7 @@ def _carry(name, src_rel, dst_rel, *a):
         dst_rel, len(nl_), changed, PREV, len(spans))]
     p = os.path.join(D, '%s_carry_%s.txt' % (ACT, name))
     _membrane(p)
-    with open(p + '.tmp', 'wb') as fh:
-        fh.write((NL.join(L) + NL).encode('utf-8'))
-    os.replace(p + '.tmp', p)
+    _bank(p, NL.join(L) + NL)   # ### v1.40.4, (R387)(8)(a): through the shared mask
     print(NL.join(L[:6] + CR.absent_lines(absent) + (CR.cite_lines(moved) if hasattr(CR, 'cite_lines') else []) + L[-1:]))
 
 
@@ -185,9 +241,7 @@ def prune(name, start, end, *a):
     _membrane(p)
     prev = rd(p)
     head = '' if prev else ('%s -- THE PRUNES OF THE CARRIED tools/%s_%s.py: the previous act`s routes over its own objects, removed at carry time (data/b709_rules.txt row (1)); rows are hunks.' % (ACT, ACT, name) + NL + NL)
-    with open(p + '.tmp', 'wb') as fh:
-        fh.write((prev + head + NL.join(hunk) + NL + NL).encode('utf-8'))
-    os.replace(p + '.tmp', p)
+    _bank(p, prev + head + NL.join(hunk) + NL + NL)   # ### v1.40.4, (R387)(8)(a): through the shared mask
     print('  pruned tools/%s_%s.py :%d-:%d (%d lines, %r .. %r) ; banked in data/%s_prune_%s.txt' % (ACT, name, s + 1, e, e - s, start[:40], end[:40], ACT, name))
 
 
@@ -218,9 +272,7 @@ def repairdiff(name, *a):
     L += ['', '### ### **HUNKS %d ; LINES REMOVED %d ; LINES ADDED %d.**' % (n_hunks, n_del, n_ins)]
     p = os.path.join(D, '%s_repairdiff_%s.txt' % (ACT, name))
     _membrane(p)
-    with open(p + '.tmp', 'wb') as fh:
-        fh.write((NL.join(L) + NL).encode('utf-8'))
-    os.replace(p + '.tmp', p)
+    _bank(p, NL.join(L) + NL)   # ### v1.40.4, (R387)(8)(a): through the shared mask
     print(NL.join(L[-1:]))
 
 
@@ -238,9 +290,7 @@ def spans(*a):
     L += ['', '### ### **CARRIED TOOLS %d ; SPANS NAMED %d ; EACH CARRIED BY THE SUBSTITUTION AND BANKED BY ITS DIFF.**' % (len(names), tot)]
     p = os.path.join(D, '%s_carry_spans.txt' % ACT)
     _membrane(p)
-    with open(p + '.tmp', 'wb') as fh:
-        fh.write((NL.join(L) + NL).encode('utf-8'))
-    os.replace(p + '.tmp', p)
+    _bank(p, NL.join(L) + NL)   # ### v1.40.4, (R387)(8)(a): through the shared mask
     print(NL.join(L))
 
 
@@ -264,8 +314,9 @@ def spanlist(name, *a):
 
 
 if __name__ == '__main__':
-    fn = {'carry': carry, 'acts': acts, 'spans': spans, 'prune': prune, 'repairdiff': repairdiff, 'spanlist': spanlist}.get(sys.argv[1] if len(sys.argv) > 1 else '')
+    fn = {'carry': carry, 'acts': acts, 'spans': spans, 'prune': prune, 'repairdiff': repairdiff, 'spanlist': spanlist,
+          'control': control}.get(sys.argv[1] if len(sys.argv) > 1 else '')
     if fn is None:
-        print('usage: ⟪ACT⟫_carry.py carry <name> [again] | acts [again] | prune <name> <start prefix> <end prefix> | repairdiff <name> | spans')
+        print('usage: ⟪ACT⟫_carry.py carry <name> [again] | acts [again] | prune <name> <start prefix> <end prefix> | repairdiff <name> | spans | control')
         sys.exit(2)
     fn(*sys.argv[2:])
