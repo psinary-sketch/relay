@@ -75,8 +75,12 @@ WORDS = {
     # ### later word, typed in place of the option (the same bank :16-:17), enters it too and names the fact items' wording, given in full beside it
     # ### (the same bank :19-:24); the needle reads the first
     'RES': (PRESEAL, 'data/b778_put_2.json', '"Residue" = "Enter, items carried (Recommended)"', '(6)(c)'),
+    # ### the clean gate's word (R388)(6)(b): the author's word of 3 December 16:48, standing for this act by the word beginning it (PRESEAL :6),
+    # ### carried by the seat's read of the gate, whose verdict reads the gate clean (CLEAN_VERDICT, once); no question put
+    'SURR': (PRESEAL, 'data/b778_gate_read_SURR.txt', 'My word of 3 December 16:48 for a clean gate stands for this act', '(6)(b)'),
 }
 CLEAN_WORD = 'My word of 3 December 16:48 for a clean gate stands for this act'   # ### the author's word beginning b778 (PRESEAL :6), for (6)(b)
+CLEAN_VERDICT = 'So the gate is clean by (6)(b)'   # ### the verdict a clean gate's carrier, the seat's read, holds once
 PLACED = {}
 EARLIER = GT.EARLIER     # ### (R388)(6)(d): each paper's earlier edition inside the gated repository, by its file name
 BUILDERS = (('tools/b775_safe_leanmap.py', 'build_lean_map.py'), ('tools/b775_safe_papermap.py', 'build_paper_map.py'))
@@ -199,13 +203,20 @@ def restore_set_ok(dirty, name, earlier):
     return set(moved) <= set(MAPS) and sorted(dirty) == sorted(['?? ' + name, ' D ' + earlier] + [' M ' + m for m in moved])
 
 
-def word_ok(key, text=None):
-    """True where KEY's needle stands once in its words bank (or in TEXT, a planted bank) and the bank that carries the word stands"""
+def word_ok(key, text=None, carrier_text=None):
+    """True where KEY's needle stands once in its words bank (or in TEXT, a planted bank) and the bank that carries the word stands; for a clean
+    gate's word (clause (6)(b)) the carrier, the seat's read of the gate (or CARRIER_TEXT, a planted one), holds CLEAN_VERDICT once"""
     if key not in WORDS:
         return False
-    wb, carrier, needle, _cl = WORDS[key]
+    wb, carrier, needle, cl = WORDS[key]
     text = io.open(os.path.join(RELAY, *wb.split('/')), encoding='utf-8').read() if text is None else text
-    return os.path.isfile(os.path.join(RELAY, *carrier.split('/'))) and text.count(needle) == 1
+    cp = os.path.join(RELAY, *carrier.split('/'))
+    if not (os.path.isfile(cp) and text.count(needle) == 1):
+        return False
+    if cl == '(6)(b)':
+        ct = io.open(cp, encoding='utf-8').read() if carrier_text is None else carrier_text
+        return ct.count(CLEAN_VERDICT) == 1
+    return True
 
 
 def ids_screen(key, text, placed=None):
@@ -504,7 +515,9 @@ def selftest(*a):
          and not word_ok('PATHS', text=WORDS['PATHS'][2] + NL + WORDS['PATHS'][2]) and not word_ok('NONE')
          and [k for k in GT.ORDER if k in WORDS] == list(GT.ORDER[:len(WORDS)]) and set(WORDS) <= set(GT.ORDER)
          and all(word_ok(k) and WORDS[k][3] in ('(6)(b)', '(6)(c)') for k in WORDS)
-         and all(not word_ok(k, text=WORDS[k][2].split(' = ')[0] + ' = "Withhold"') for k in WORDS))
+         and all(not word_ok(k, text=WORDS[k][2].split(' = ')[0] + ' = "Withhold"') for k in WORDS if WORDS[k][3] == '(6)(c)')
+         # ### a clean gate's word has no answer to withhold: its plant is a carrier whose verdict does not read the gate clean
+         and all(not word_ok(k, carrier_text='So the gate is not clean') for k in WORDS if WORDS[k][3] == '(6)(b)'))
     path, n, s16 = gate_edition('PATHS')
     ed = edition('PATHS')[1]
     case('(6) PATHS`s edition read from its gate bank`s line 2, at the papers` HEAD, equal to its working file, its size and digest the gate`s '
@@ -559,6 +572,13 @@ def selftest(*a):
          and restore_set_ok(['?? N.md', ' D E.md', ' M ' + M0], 'N.md', 'E.md') and restore_set_ok(['?? N.md', ' D E.md'], 'N.md', 'E.md')
          and not restore_set_ok(['A  N.md', ' D E.md', ' M ' + M0], 'N.md', 'E.md') and not restore_set_ok(['?? N.md', ' D E.md', ' M Z.md'], 'N.md', 'E.md')
          and not restore_set_ok(['?? N.md', ' M ' + M0], 'N.md', 'E.md'))
+    case('(19) (R388)(6)(b): the clean gate`s word for SURR, its needle the word of 16:48 read once in the pre-seal bank, its carrier the seat`s '
+         'read holding the clean verdict once, the clause (6)(b); PLANTED: a read whose verdict is absent, and one holding it twice, refused; '
+         'the words bank without the needle refused',
+         lambda: 'SURR' in WORDS and word_ok('SURR') and WORDS['SURR'] == (PRESEAL, 'data/b778_gate_read_SURR.txt', CLEAN_WORD, '(6)(b)')
+         and not word_ok('SURR', carrier_text='So the gate is not clean')
+         and not word_ok('SURR', carrier_text=CLEAN_VERDICT + NL + CLEAN_VERDICT)
+         and not word_ok('SURR', text='My word of 3 December 16:48 for a clean gate'))
     n_ok = sum(1 for _c, ok in cases if ok)
     print('### ### **THE ENTRY TOOL`S CONTROLS: %d OF %d AS WANTED.**' % (n_ok, len(cases)))
     return 0 if n_ok == len(cases) else 1
