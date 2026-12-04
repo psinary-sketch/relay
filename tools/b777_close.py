@@ -664,7 +664,10 @@ def closing(mode):
         L.append('  q%d %-10s %s to %s %5s h ; %s ; events: %s' % (w['k'], w['header'], w['start'][11:19], (w['end'] or 'UNANSWERED')[11:19],
                                                                   ('%.2f' % w['hours']) if w['hours'] is not None else '-', w['how'],
                                                                   ('%s to %s, %s h, %s' % (e_[0], e_[1], e_[2], 'AGREES' if (e_[0] == w['start'][11:19] + 'Z' and w['end'] and e_[1] == w['end'][11:19] + 'Z') else 'DIFFERS')) if e_ else 'NONE'))
-    L += ['  all waits %.2f h' % sum(w['hours'] or 0 for w in W)]
+    # ### the total from the times themselves (the hours table's figure); the sum of the four figures as printed, each rounded, beside it
+    secs_ = sum((ts(w['end']) - ts(w['start'])).total_seconds() for w in W if w['end'])
+    L += ['  all waits %.2f h (%d s, from the times) ; the figures as printed, each rounded to the hundredth, sum to %.2f h' % (
+        secs_ / 3600.0, secs_, sum(w['hours'] or 0 for w in W))]
     used = hours(OPENING, now)
     ed_at = jl('%s_editions.json' % ACT)['at']
     L += ['## THE CEILING ((R387)(3)): %d hours from the opening row %s, ending 2026-12-04T11:23:48Z ; at this page %.2f h, within by %.2f h ; (4)`s three editions written in one run at %s (data/b777_editions.json), hour %.2f, before hour %d (05:23:48Z) ; nothing dropped by (3)`s default (data/b777_price.txt)' % (
