@@ -60,6 +60,9 @@ PRESEAL, WORDS_W = 'data/b777_author_words_preseal.txt', 'data/b777_author_words
 WORDS = {
     # ### the author's word on question 1 (data/b777_author_words_preseal.txt :4-:7, appended 03:34Z), the answer at transcript :158011
     'PATHS': (PRESEAL, 'data/b777_put_1.json', '"Paths" = "Enter, items carried (Recommended)"', '(6)(c)'),
+    # ### the author's word on question 2 (data/b777_author_words_preseal.txt :8-:10, appended 03:55:11Z), the answer at transcript :158549,
+    # ### set by the Edit tool before the route's run
+    'SURR': (PRESEAL, 'data/b777_put_2.json', '"Surround" = "Enter, item carried (Recommended)"', '(6)(c)'),
 }
 CLEAN_WORD = ('(4) a paper whose six gate lines all pass with no item enters the gated repository on the author\'s word given then, and '
               'anything else is put to the author')   # ### [W] 16:48 (data/b777_author_words.txt :7), for (6)(b)
@@ -419,10 +422,12 @@ def selftest(*a):
          lambda: os.path.dirname(CLONE) == os.path.dirname(RELAY) and os.path.basename(CLONE) == NAME and BRANCH.startswith('push-'))
     case('(4) the author`s word for PATHS read once in the pre-seal words bank, its question banked by the composer, the clause (6)(c)',
          lambda: word_ok('PATHS') and WORDS['PATHS'][3] == '(6)(c)' and WORDS['PATHS'][0] == PRESEAL)
-    case('(5) PLANTED: a words bank without the needle refused, and one holding it twice; no word for a key not in WORDS (SURR and RES before '
-         'their gates are read)', lambda: not word_ok('PATHS', text='"Paths" = "Withhold"')
+    case('(5) PLANTED: a words bank without the needle refused, and one holding it twice; no word for a key not in WORDS (RES before its gate '
+         'is read); SURR`s word on question 2 read once, (6)(c), and a bank with the Withhold answer refused for it',
+         lambda: not word_ok('PATHS', text='"Paths" = "Withhold"')
          and not word_ok('PATHS', text=WORDS['PATHS'][2] + NL + WORDS['PATHS'][2]) and not word_ok('NONE')
-         and all(not word_ok(k) for k in GT.ORDER if k not in WORDS))
+         and all(not word_ok(k) for k in GT.ORDER if k not in WORDS) and 'RES' not in WORDS
+         and word_ok('SURR') and WORDS['SURR'][3] == '(6)(c)' and not word_ok('SURR', text='"Surround" = "Withhold"'))
     path, n, s16 = gate_edition('PATHS')
     ed = edition('PATHS')[1]
     case('(6) PATHS`s edition read from its gate bank`s line 2, at the papers` HEAD, equal to its working file, its size and digest the gate`s '
