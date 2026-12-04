@@ -1,0 +1,396 @@
+{
+ "act": "b777",
+ "at": "2026-12-04T01:43:25Z",
+ "pp_head": "981355efdc0d8c3dc835728d4f042b4a91e8a1f5",
+ "ledgers": {
+  "REGISTRY.md": {
+   "old_bytes": 318637,
+   "new_bytes": 322713,
+   "sha": "2c728e48e7f9c1e14dfdda3a4001e7321ad7c953dd379f870f62bb91249f33b9"
+  },
+  "OPEN_TRAILS.md": {
+   "old_bytes": 3593522,
+   "new_bytes": 3597720,
+   "sha": "395d0ea149698c9c142df1c63a5d2e3c6cbac8e8685252ca3d58068093aab1b8"
+  },
+  "ERRATA.md": {
+   "old_bytes": 250325,
+   "new_bytes": 250990,
+   "sha": "1e93c13a7f0e8d064c0e5978a04eecbcf0118148a3356e67a61815baebf29705"
+  }
+ },
+ "registry": [
+  {
+   "code": "PATHS",
+   "row": 503,
+   "id": "1.5a-5",
+   "edition": "phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE_v1_2.md"
+  },
+  {
+   "code": "RES",
+   "row": 905,
+   "id": "1.5a-8",
+   "edition": "phase1.5/proofs/THE_RESIDUE_OF_RH_v2_2.md"
+  },
+  {
+   "code": "SURR",
+   "row": 509,
+   "id": "1.5a-6",
+   "edition": "phase1.5/proofs/THE_UNCONDITIONAL_SURROUND_v1_2.md"
+  }
+ ],
+ "orders": [
+  {
+   "name": "W-ORD-SIGN-SECTORS",
+   "entry": 18883,
+   "papers": [
+    "RES",
+    "SURR"
+   ],
+   "kind": "CARRIED",
+   "lines": [
+    18883,
+    20357
+   ]
+  },
+  {
+   "name": "W-ORD-MIDDLE-CUT-PAPER-ROWS",
+   "entry": 19743,
+   "papers": [
+    "SURR"
+   ],
+   "kind": "CARRIED",
+   "lines": [
+    19925,
+    20393
+   ]
+  },
+  {
+   "name": "W-ORD-STANDING-IN-ONE-PLACE",
+   "entry": 19781,
+   "papers": [
+    "PATHS",
+    "RES",
+    "SURR"
+   ],
+   "kind": "GATE",
+   "lines": [
+    19781,
+    20375
+   ]
+  },
+  {
+   "name": "W-ORD-ANNEX-D-SINGLE-ZERO",
+   "entry": 19919,
+   "papers": [
+    "PATHS"
+   ],
+   "kind": "CARRIED",
+   "lines": [
+    19919,
+    19921,
+    20391
+   ]
+  }
+ ],
+ "set_apart": [
+  {
+   "name": "W-ORD-SOURCE-BUILD",
+   "why": "named on :19743 in its entry (aa) on the larger runner`s rate, not at a paper`s edition"
+  },
+  {
+   "name": "W-ORD-POWER-SWEEP",
+   "why": "its line :11219 names THE_RESIDUE_OF_RH.md :247, the tag line, as a place entered"
+  },
+  {
+   "name": "W-ORD-DEPRECATIONS",
+   "why": "its line :11678 names THE_RESIDUE_OF_RH.md :253, the discharge line, as a place entered"
+  },
+  {
+   "name": "W-ORD-PREMISE-NONTRIVIALZEROEXISTSINSTRIP",
+   "why": "its line :20161 names the rows of the Residue`s v2_0 resting on the premise; carried to the Lean act`s second cut by (R387)(11)"
+  },
+  {
+   "name": "W-ORD-PRINT-TARGETS",
+   "why": "its entry :14446 names cells of Paths and the Surround by line, their profiles not printed"
+  },
+  {
+   "name": "W-ORD-PROSE-PINS",
+   "why": "its entry :14452 names rows of Paths and the Surround by line and commit"
+  },
+  {
+   "name": "W-ORD-NOVEMBER-RIDERS",
+   "why": "its lines :19805 and :19807 name scope notes on Paths and the Surround waiting on the author`s word; part 3`s block [O] disposes of it under (R387)(9)"
+  },
+  {
+   "name": "W-ORD-FINITE-RANGE-PREMISE",
+   "why": "its entry :20165 names Theorem A of the Residue for a compiled statement"
+  }
+ ],
+ "items": [
+  "OPEN_TRAILS:12851",
+  "OPEN_TRAILS:18693",
+  "OPEN_TRAILS:19517",
+  "OPEN_TRAILS:19733",
+  "OPEN_TRAILS:19817",
+  "OPEN_TRAILS:19833",
+  "OPEN_TRAILS:19849",
+  "OPEN_TRAILS:20327",
+  "OPEN_TRAILS:20329",
+  "OPEN_TRAILS:20331",
+  "OPEN_TRAILS:20333",
+  "OPEN_TRAILS:20335",
+  "OPEN_TRAILS:20337",
+  "OPEN_TRAILS:20339",
+  "OPEN_TRAILS:20341",
+  "OPEN_TRAILS:20353",
+  "OPEN_TRAILS:20365",
+  "OPEN_TRAILS:20369",
+  "OPEN_TRAILS:20373",
+  "OPEN_TRAILS:20379",
+  "OPEN_TRAILS:20383",
+  "OPEN_TRAILS:20389",
+  "ERRATA:1399"
+ ],
+ "yield_": {
+  "m1": [
+   12851,
+   18693,
+   18883,
+   19517,
+   19733,
+   19743,
+   19817,
+   19833,
+   19849,
+   19921,
+   19925,
+   20327,
+   20329,
+   20331,
+   20333,
+   20335,
+   20337,
+   20339,
+   20341,
+   20353,
+   20357,
+   20365,
+   20369,
+   20373,
+   20375,
+   20379,
+   20383,
+   20389,
+   20391,
+   20393
+  ],
+  "m2": [],
+  "errata": [
+   1399
+  ]
+ },
+ "roster": {
+  "orders": 248,
+  "open": 78
+ },
+ "controls": [
+  {
+   "ok": true,
+   "words": "the part data/b777_keys.txt at sha256 opening 78d64456ca029311"
+  },
+  {
+   "ok": true,
+   "words": "the part data/b777_texts.txt at sha256 opening f4b60423cd1bab91"
+  },
+  {
+   "ok": true,
+   "words": "the editions` commit 981355ef an ancestor of the papers` HEAD"
+  },
+  {
+   "ok": true,
+   "words": "phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE_v1_2.md at HEAD, its sha256 the editions bank`s composition, EQUAL to part 2`s"
+  },
+  {
+   "ok": true,
+   "words": "phase1.5/proofs/THE_RESIDUE_OF_RH_v2_2.md at HEAD, its sha256 the editions bank`s composition, EQUAL to part 2`s"
+  },
+  {
+   "ok": true,
+   "words": "phase1.5/proofs/THE_UNCONDITIONAL_SURROUND_v1_2.md at HEAD, its sha256 the editions bank`s composition, EQUAL to part 2`s"
+  },
+  {
+   "ok": true,
+   "words": "the row-update reader on the composed REGISTRY names each edition at its row (1.5a-5 :503, 1.5a-8 :905, 1.5a-6 :509)"
+  },
+  {
+   "ok": true,
+   "words": "PLANTED: the composed REGISTRY without Paths` block: the reader names no Paths v1.2"
+  },
+  {
+   "ok": true,
+   "words": "each edition`s title and version line read from its own head"
+  },
+  {
+   "ok": true,
+   "words": "THE OPEN ORDERS ON THE MATCHERS` LINES equal to the hand reading: read 5, hand 5"
+  },
+  {
+   "ok": true,
+   "words": "THE ROSTER`S OPEN ORDERS ON ANY LINE NAMING ONE OF THE THREE equal to the hand reading (orders 4, set apart 8): read 12"
+  },
+  {
+   "ok": true,
+   "words": "the order W-ORD-SIGN-SECTORS OPEN at its entry :18883 in the roster (the hand gives :18883)"
+  },
+  {
+   "ok": true,
+   "words": "the order W-ORD-SIGN-SECTORS named on each line the hand read (:18883, :20357)"
+  },
+  {
+   "ok": true,
+   "words": "the order W-ORD-MIDDLE-CUT-PAPER-ROWS OPEN at its entry :19743 in the roster (the hand gives :19743)"
+  },
+  {
+   "ok": true,
+   "words": "the order W-ORD-MIDDLE-CUT-PAPER-ROWS named on each line the hand read (:19925, :20393)"
+  },
+  {
+   "ok": true,
+   "words": "the order W-ORD-STANDING-IN-ONE-PLACE OPEN at its entry :19781 in the roster (the hand gives :19781)"
+  },
+  {
+   "ok": true,
+   "words": "the order W-ORD-STANDING-IN-ONE-PLACE named on each line the hand read (:19781, :20375)"
+  },
+  {
+   "ok": true,
+   "words": "the order W-ORD-ANNEX-D-SINGLE-ZERO OPEN at its entry :19919 in the roster (the hand gives :19919)"
+  },
+  {
+   "ok": true,
+   "words": "the order W-ORD-ANNEX-D-SINGLE-ZERO named on each line the hand read (:19919, :19921, :20391)"
+  },
+  {
+   "ok": true,
+   "words": "the place W-ORD-ANNEX-D-SINGLE-ZERO names: phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE.md at HEAD, its version v0.7, its heading ANNEX D at :464"
+  },
+  {
+   "ok": true,
+   "words": "the editions v1.0, v1.1 and v1.2 at HEAD hold no heading naming an annex or an appendix: [0, 0, 0]"
+  },
+  {
+   "ok": true,
+   "words": "PLANTED: the same reader over the file the order names finds its annex headings: 6"
+  },
+  {
+   "ok": true,
+   "words": "no order name new to OPEN_TRAILS in the added lines"
+  },
+  {
+   "ok": true,
+   "words": "THE ROSTER: 248 orders, 78 open at HEAD ; 248, 78 on the composed file, each status and deciding line unchanged"
+  },
+  {
+   "ok": true,
+   "words": "PLANTED: a line with a capital entry word beside an order moves its deciding line, and the control reads it"
+  },
+  {
+   "ok": true,
+   "words": "PLANTED: a new order name in an added line raises the roster to 249"
+  },
+  {
+   "ok": true,
+   "words": "the ERRATA addition one line, no heading of an entry"
+  },
+  {
+   "ok": true,
+   "words": "the deposit read: no REGISTRY table row of 1.5a-5, 1.5a-6 or 1.5a-8 names Zenodo, 10.5281 or a DOI outside a quotation (rows none) ; any deposit word on such a row: :1272, the row 1.5a-6 quoting the paper`s opening sentence, which names A Place to Stand`s concept DOI"
+  },
+  {
+   "ok": true,
+   "words": "PLANTED: a row of 1.5a-6 naming a record outside a quotation is read as a deposit"
+  },
+  {
+   "ok": true,
+   "words": "REGISTRY.md: its HEAD bytes a prefix of the composed bytes (318637 -> 322713)"
+  },
+  {
+   "ok": true,
+   "words": "REGISTRY.md: identifiers not risen [0, 0, 0, 0, 7, 4] -> [0, 0, 0, 0, 7, 4]"
+  },
+  {
+   "ok": true,
+   "words": "REGISTRY.md: every added line carries its backticks in pairs"
+  },
+  {
+   "ok": true,
+   "words": "REGISTRY.md: no backtick possessive in the added lines"
+  },
+  {
+   "ok": true,
+   "words": "REGISTRY.md: no ledger row whose ID the file already holds (tools/standing/rowid.py)"
+  },
+  {
+   "ok": true,
+   "words": "REGISTRY.md: host forms in the added lines 0"
+  },
+  {
+   "ok": true,
+   "words": "OPEN_TRAILS.md: its HEAD bytes a prefix of the composed bytes (3593522 -> 3597720)"
+  },
+  {
+   "ok": true,
+   "words": "OPEN_TRAILS.md: identifiers not risen [3, 1, 0, 3, 6, 5] -> [3, 1, 0, 3, 6, 5]"
+  },
+  {
+   "ok": true,
+   "words": "OPEN_TRAILS.md: every added line carries its backticks in pairs"
+  },
+  {
+   "ok": true,
+   "words": "OPEN_TRAILS.md: no backtick possessive in the added lines"
+  },
+  {
+   "ok": true,
+   "words": "OPEN_TRAILS.md: no ledger row whose ID the file already holds (tools/standing/rowid.py)"
+  },
+  {
+   "ok": true,
+   "words": "OPEN_TRAILS.md: host forms in the added lines 0"
+  },
+  {
+   "ok": true,
+   "words": "ERRATA.md: its HEAD bytes a prefix of the composed bytes (250325 -> 250990)"
+  },
+  {
+   "ok": true,
+   "words": "ERRATA.md: identifiers not risen [0, 0, 0, 0, 0, 0] -> [0, 0, 0, 0, 0, 0]"
+  },
+  {
+   "ok": true,
+   "words": "ERRATA.md: every added line carries its backticks in pairs"
+  },
+  {
+   "ok": true,
+   "words": "ERRATA.md: no backtick possessive in the added lines"
+  },
+  {
+   "ok": true,
+   "words": "ERRATA.md: no ledger row whose ID the file already holds (tools/standing/rowid.py)"
+  },
+  {
+   "ok": true,
+   "words": "ERRATA.md: host forms in the added lines 0"
+  },
+  {
+   "ok": true,
+   "words": "every paper file the added lines name stands at HEAD: 9"
+  },
+  {
+   "ok": true,
+   "words": "the identifiers read: 5 (never printed)"
+  }
+ ],
+ "verdict": "### ### **LEDGERS: REGISTRY BLOCKS 3, EACH NAMING ITS EDITION THE COPY OF RECORD ; OPEN_TRAILS LINES 5 (THE HEAD 1, ORDERS 4: CARRIED 3, AT THE GATE 1) ; ORDERS SET APART 8 ; ITEMS LISTED 23 ; ERRATA 1 LINE ; THE ROSTER 248, OPEN 78, UNCHANGED ; CONTROLS 49 OF 49 AS WANTED ; WRITTEN.**"
+}
