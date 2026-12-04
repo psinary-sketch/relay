@@ -47,6 +47,15 @@
 ### corrected commit in place of the recorded one, and only when the row's act has a chain row, the row's recorded commit is that act's
 ### recorded relay commit, the row's root is that act's root, the corrected commit descends from the recorded one, and every bank the row
 ### names is a bank the act's root names; a row failing any of these is read as DISAGREE with its reason.
+### ### **(R387)(8)(a) AND (b), b777: THE MAP lsr KEYED BY THE REPOSITORY'S NAME.** The json's map lsr (one count of remote reads per
+### repository) was keyed by each clone's path on the host, so the papers' repository's path stood as a key in the root jsons of b768,
+### b769 and b771 to b776 (b776's defect (j)). From b777 `compute --write` keys it by the repository's name (`lsr_by_name`: relay,
+### PLACE-papers, a kernel by its own name), and refuses the root, nothing written, while either file it writes holds a host form the
+### shared mask reads (tools/standing/hostmask.py count) or a key of lsr holds a path (`refuse_host_forms`). `control-names` plants the old
+### form, the papers' path a key of lsr, and reads it refused, a drive path as a key refused, and the names written. `rename <act>
+### [--write]` writes data/<act>_act_root.json again with the names in place of the paths, every other byte as the tool wrote it, where the
+### root over its own items and previous reads equal to its `root` and to data/act_roots.txt's line for the act; otherwise nothing
+### written. Each prints counts and roots and no key's old text. No root is recomputed and no line of data/act_roots.txt is written by it.
 """
 import hashlib
 import io
@@ -91,6 +100,48 @@ def ls_remote(path):
 
 def path_of(repo):
     return {'relay': ROOT.replace('\\', '/'), 'PLACE-papers': PP}.get(repo, 'D:/' + repo)
+
+
+def name_of(path):
+    """### (R387)(8)(a), b777: the repository's name for a clone's path, path_of's inverse: relay, PLACE-papers, else the folder's own name."""
+    p = str(path).replace('\\', '/').rstrip('/')
+    if p.lower() == ROOT.replace('\\', '/').rstrip('/').lower():
+        return 'relay'
+    if p.lower() == PP.replace('\\', '/').rstrip('/').lower():
+        return 'PLACE-papers'
+    return p.split('/')[-1]
+
+
+def lsr_by_name(lsr):
+    """### (R387)(8)(a), b777: the map lsr with each key its repository's name, in the map's own order; two paths of one repository summed."""
+    out = {}
+    for k, v in lsr.items():
+        out[name_of(k)] = out.get(name_of(k), 0) + v
+    return out
+
+
+def _hostmask():
+    """### the shared mask, loaded by its path (no entry made on sys.path), as tools/standing/hostmask.py loads act.py."""
+    import importlib.util
+    sp = importlib.util.spec_from_file_location('_act_root_hostmask', os.path.join(ROOT, 'tools', 'standing', 'hostmask.py'))
+    m = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(m)
+    return m
+
+
+PATH_KEY = re.compile(r'[/\\]|^[A-Za-z]:')
+
+
+def refuse_host_forms(bodies, lsr=None):
+    """### (R387)(8)(a), b777: raises, nothing written, when a body to be written holds a host form the shared mask reads, or a key of lsr holds
+    ### a path: bodies [(name, text)]. The refusal prints each name with its count and no form."""
+    hm = _hostmask()
+    bad = ['%s holds %d host form(s)' % (n, hm.count(b)) for n, b in bodies if hm.count(b)]
+    keys = [k for k in (lsr or {}) if PATH_KEY.search(str(k))]
+    if keys:
+        bad.append('%d key(s) of lsr hold a path' % len(keys))
+    if bad:
+        raise SystemExit('### %s -- (R387)(8)(a): THE MAP lsr IS KEYED BY THE REPOSITORY`S NAME: NOTHING WRITTEN' % '; '.join(bad))
 
 
 def census_kernels(rev='HEAD'):
@@ -278,12 +329,14 @@ def compute(act, banks, write=False):
     if write:
         if os.path.exists(ROOTS) and re.search(r'^%s ' % re.escape(act), io.open(ROOTS, encoding='utf-8').read(), re.M):
             raise SystemExit('### %s ALREADY IN data/act_roots.txt -- NOTHING WRITTEN' % act)
-        j = dict(act=act, root=root, previous=prev, previous_act=prev_act, items=lines, reads=reads, lsr=LSR,
+        j = dict(act=act, root=root, previous=prev, previous_act=prev_act, items=lines, reads=reads, lsr=lsr_by_name(LSR),
                  at=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(at_epoch)), at_epoch=at_epoch,
                  commit={'relay': g(ROOT, 'rev-parse', 'HEAD').strip(), 'PLACE-papers': g(PP, 'rev-parse', 'HEAD').strip()})
-        for name, body in (('%s_act_root.json' % act, json.dumps(j, indent=1, ensure_ascii=False) + NL),
-                           ('%s_act_root.txt' % act, NL.join(['%s -- THE ACT ROOT (tools/act_root.py)' % act, ''] + ['  ' + l for l in lines] +
-                                                           ['', 'previous %s' % prev, 'root %s' % root]) + NL)):
+        bodies = (('%s_act_root.json' % act, json.dumps(j, indent=1, ensure_ascii=False) + NL),
+                  ('%s_act_root.txt' % act, NL.join(['%s -- THE ACT ROOT (tools/act_root.py)' % act, ''] + ['  ' + l for l in lines] +
+                                                  ['', 'previous %s' % prev, 'root %s' % root]) + NL))
+        refuse_host_forms(bodies, j['lsr'])   # ### (R387)(8)(a), b777: before any write, the act_roots.txt line included
+        for name, body in bodies:
             p = os.path.join(D, name)
             open(p + '.tmp', 'wb').write(body.encode('utf-8'))
             os.replace(p + '.tmp', p)
@@ -486,7 +539,73 @@ def _verify(remote=ls_remote, worktree=None, acts=None):
     return out
 
 
+def control_names():
+    """### (R387)(8)(a), b777: the planted old form refused and the names written, through the guard compute --write calls: (ok, words)."""
+    def refused(bodies, lsr):
+        try:
+            refuse_host_forms(bodies, lsr)
+            return False
+        except SystemExit:
+            return True
+    old_lsr = {ROOT.replace('\\', '/'): 1, PP: 2}
+    old = ('planted_act_root.json', json.dumps(dict(act='b000', lsr=old_lsr), indent=1, ensure_ascii=False) + NL)
+    drive_lsr = {'D:/SIDE-kernel': 1}
+    drive = ('planted_drive.json', json.dumps(dict(act='b000', lsr=drive_lsr), indent=1, ensure_ascii=False) + NL)
+    new_lsr = lsr_by_name({ROOT.replace('\\', '/'): 1, PP: 2, 'D:/SIDE-kernel': 1})
+    new = ('planted_names.json', json.dumps(dict(act='b000', lsr=new_lsr), indent=1, ensure_ascii=False) + NL)
+    hm = _hostmask()
+    r_old, r_drive, r_new = refused([old], old_lsr), refused([drive], drive_lsr), refused([new], new_lsr)
+    ok = (hm.count(old[1]) >= 1 and r_old and r_drive and not r_new and hm.count(new[1]) == 0
+          and sorted(new_lsr) == ['PLACE-papers', 'SIDE-kernel', 'relay'] and new_lsr['PLACE-papers'] == 2)
+    return ok, ('the old form planted (the papers` path a key of lsr, %d host form(s) in the body): %s ; a drive path a key: %s ; the names '
+                '(%s): %s, host forms %d' % (hm.count(old[1]), 'REFUSED' if r_old else 'WRITTEN', 'REFUSED' if r_drive else 'WRITTEN',
+                                             ', '.join(sorted(new_lsr)), 'REFUSED' if r_new else 'WRITTEN', hm.count(new[1])))
+
+
+def rename(act, write=False):
+    """### (R387)(8)(b), b777: data/<act>_act_root.json with its map lsr keyed by the repository's name, every other byte as the tool wrote
+    ### it, written where its root over its own items and previous reads equal to its `root` and to data/act_roots.txt's line for the act."""
+    p = os.path.join(D, '%s_act_root.json' % act)
+    if not os.path.exists(p):
+        print('### data/%s_act_root.json IS NOT THERE -- NOTHING WRITTEN' % act)
+        return 1
+    raw = open(p, 'rb').read()
+    j = json.loads(raw.decode('utf-8'))
+    same_form = (json.dumps(j, indent=1, ensure_ascii=False) + NL).encode('utf-8') == raw
+    again = root_of(j['items'], j['previous'])
+    line = [l.split() for l in _lines() if l.split()[0] == act]
+    chain = line[-1][1] if line else None
+    j2 = dict((k, (lsr_by_name(v) if k == 'lsr' else v)) for k, v in j.items())
+    body = json.dumps(j2, indent=1, ensure_ascii=False) + NL
+    hm = _hostmask()
+    ok = same_form and again == j['root'] == chain and root_of(j2['items'], j2['previous']) == chain
+    changed = [k for k in j if j[k] != j2[k]]
+    print('  data/%s_act_root.json: %d bytes, written in the tool`s form %s ; its root %s ; over its items and previous %s ; data/act_roots.txt %s'
+          % (act, len(raw), same_form, j['root'][:8], again[:8], (chain or 'NO LINE')[:8]))
+    print('  the map lsr: keys %d -> %d (%s) ; host forms in the file %d -> %d ; fields changed %s'
+          % (len(j.get('lsr', {})), len(j2['lsr']), ', '.join(sorted(j2['lsr'])), hm.count(raw.decode('utf-8')), hm.count(body), changed))
+    if not ok:
+        print('### THE ROOT DOES NOT READ UNCHANGED, OR THE FILE IS NOT IN THE TOOL`S FORM -- NOTHING WRITTEN (R387)(8)(b)')
+        return 1
+    refuse_host_forms([('%s_act_root.json' % act, body)], j2['lsr'])
+    if not write:
+        print('### DRY: the root reads %s unchanged ; NOTHING WRITTEN' % chain[:8])
+        return 0
+    open(p + '.tmp', 'wb').write(body.encode('utf-8'))
+    os.replace(p + '.tmp', p)
+    back = json.loads(open(p, 'rb').read().decode('utf-8'))
+    print('### WRITTEN data/%s_act_root.json ; read back: root %s, over its items and previous %s, host forms %d'
+          % (act, back['root'][:8], root_of(back['items'], back['previous'])[:8], hm.count(open(p, 'rb').read().decode('utf-8'))))
+    return 0
+
+
 def main(argv):
+    if argv[:1] == ['control-names']:
+        ok_, why_ = control_names()
+        print('### act_root.py control-names ((R387)(8)(a)): %s -> %s' % (why_, 'AS WANTED' if ok_ else 'NOT AS WANTED'))
+        return 0 if ok_ else 1
+    if len(argv) >= 2 and argv[0] == 'rename':
+        return rename(argv[1], write='--write' in argv)
     if len(argv) >= 2 and argv[0] == 'compute':
         compute(argv[1], [a for a in argv[2:] if a != '--write'], write='--write' in argv)
         return 0
@@ -499,7 +618,7 @@ def main(argv):
             print('  %s %s%s %s' % (act, v, at, '; '.join(why)))
         print('### ### **ACTS %d ; AGREE %d ; DISAGREE %d.**' % (len(res), sum(v == 'AGREE' for _a, v, _w in res), sum(v != 'AGREE' for _a, v, _w in res)))
         return 0 if res and all(v == 'AGREE' for _a, v, _w in res) else 1
-    print('usage: act_root.py compute <act> <bank> ... [--write] | verify [--worktree]')
+    print('usage: act_root.py compute <act> <bank> ... [--write] | verify [--worktree] | control-names | rename <act> [--write]')
     return 2
 
 
