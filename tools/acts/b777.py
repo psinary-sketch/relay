@@ -669,12 +669,16 @@ REQUIRED_BANKS = ('data/b777_misses.txt', 'data/b777_price.txt', 'data/b777_pric
                   'data/b777_editions.txt', 'data/b777_editions.json',                                                   # ### Component 2, (4)(a) to (d): tools/b777_keys.py's bank
                   'data/b777_ledgers.txt', 'data/b777_ledgers.json',                                                     # ### Component 2, (4)(e): the REGISTRY blocks, the orders served or carried, the ERRATA line
                   'data/b777_refcompare.txt',                                                                            # ### Component 2, (7)
-                  'data/b777_gate_PATHS.txt', 'data/b777_sweep_PATHS.txt',                                               # ### Component 3, (6), in its order: Paths to the Critical Line
-                  'data/b777_gate_SURROUND.txt', 'data/b777_sweep_SURROUND.txt',                                         # ### Component 3: The Unconditional Surround
-                  'data/b777_gate_RESIDUE.txt', 'data/b777_sweep_RESIDUE.txt',                                           # ### Component 3: The Residue of the Riemann Hypothesis
-                  'data/b777_safe.txt', 'data/b777_safe.json',                                                           # ### Component 3, (6)(b): the entries and their read-backs
-                  'data/b777_block_o.txt', 'data/b777_block_o.json',                                                     # ### Component 4, (9): the orders, the fact items and the REGISTRY line
-                  'data/b777_close_scans.txt', 'data/b777_close_scans.json', 'data/b777_put_1.json',                     # ### Component 4, (2): the ferry and identifier scans; the root question of (13)
+                  'data/b777_gate_PATHS.txt', 'data/b777_sweep_PATHS.txt', 'data/b777_gate_read_PATHS.txt',              # ### Component 3, (6), in its order: Paths to the Critical Line
+                  'data/b777_gate_SURR.txt', 'data/b777_sweep_SURR.txt', 'data/b777_gate_read_SURR.txt',                 # ### Component 3: The Unconditional Surround (the gate tool's key SURR)
+                  'data/b777_gate_RES.txt', 'data/b777_sweep_RES.txt', 'data/b777_gate_read_RES.txt',                    # ### Component 3: The Residue of the Riemann Hypothesis (the gate tool's key RES)
+                  'data/b777_put_1.json', 'data/b777_put_2.json', 'data/b777_put_3.json',                                # ### Component 3, (6)(c): questions 1 to 3
+                  'data/b777_safe.txt', 'data/b777_safe.json',                                                           # ### Component 3, (6)(b) and (c): the entries and their read-backs
+                  'data/b777_ledgers_c4.txt', 'data/b777_ledgers_c4.json',                                               # ### Component 4, (9): the orders, the fact items and the REGISTRY line (tools/b777_orders.py's bank)
+                  'data/b777_close_scans.txt', 'data/b777_close_scans.json',                                             # ### Component 4, (2): the ferry and identifier scans
+                  'data/b777_put_4.json', 'data/b777_author_answers.txt', 'data/b777_author_answers.json',               # ### Component 4, (13): the root question and the record's answers pair
+                  # ### b777 events (51): six names set at step zero before their banks were written (gate_SURROUND, sweep_SURROUND, gate_RESIDUE,
+                  # ### sweep_RESIDUE, block_o.txt and .json) read 0 of 6 among the root's items (data/b777_act_root.json); set to the banks as written
                   'data/b777_address_scan.txt',   # ### Component 4, (2): the address scan's bank; the template's standing banks follow the slot (checks.tpl :226-:227), the tuple closed there; b773, Component 4 (the Edit tool, 2026-11-30, where b772's slices, replay and two puts stood under b773's name): the act's banks by its components (data/b773_* listed by the Glob tool at 18:32Z, and the banks owed before the lock); no question put before the lock, so no put bank and no answers pair among them; no rules bank this act; the template's standing banks follow
 #⟪END⟫
 #⟪SECTION checks 4⟫
