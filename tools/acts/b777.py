@@ -640,6 +640,13 @@ def runner_ok(S):
 FLOORS = dict(prompts=1, calls=1, checks=1, defects=tuple((c, 'SEAT') for c in 'abcdefghijklmnopqrstuvwxyz'))   # ### b772, Component 4 (the Edit tool, 2026-11-29): the rows of data/b772_defects.txt, (a) to (z), each THE SEAT'S, within the floor's letters, and (a') to (f'), each THE SEAT'S, in the standing primed form past (z), outside defects_ok's one-letter reader (checks.tpl :1448) and read by the counter (tools/standing/counter.py :20; defect (f'): first lettered (aa) to (ae)); set again at the seal where a row is added; no navigator's row. b768, Component 4 (the Edit tool): the rows of data/b768_defects.txt, (a) to (p), each THE SEAT'S ((a)-(f) at step zero, (g)-(h) at Component 1, (i)-(o) at Component 3, (p) at Component 4), within the floor's letters; set again at the seal where a row is added; no navigator's row. b767, Component 5 (the Edit tool, after the score routes' dry, before the prev-mode dries): (p) to (x) added as found, each THE SEAT'S ((p), (q) at Component 4; (r) at the ceiling read; (s) at the touch read; (t), (u) at its count; (v) at the act part's probe; (w) at the standing-b2a probe; (x) at the handoff's dry), (y) and (z) at the score routes' dry; the primed rows (a') to (c'), each THE SEAT'S, read by the counter, not by this floor, as b754's. b767, Component 4 (the Edit tool, before any run): the rows of data/b767_defects.txt as the template's reader takes them, (a) to (o), each THE SEAT'S ((a)-(d) at step zero, (e)-(h) at Component 2, (i)-(n) at Component 3, (o) at Component 4), where the carry left b766's (a) to (u); set again at the seal where a row is added; no navigator's row
 #⟪END⟫
 #⟪SECTION checks 2⟫
+# ### b777 step zero (the Edit tool, 2026-12-04, (R387)(2): "The act's module is b776's, renamed for this act, with G-ACTROOT-BANKED's list
+# ### naming this act's own banks"): b776's names, carried under b777's by the act file's making (its Watkins read, block O of part 4, check 29,
+# ### the criterion, control and monograph gates, amendments 1 and 2 and the seven puts; none a bank of this act), replaced by this act's
+# ### banks by its components: those of step zero, tracked at relay 5d9c1b3f; those owed by Components 1 to 4 by the names their tools will
+# ### write, each set again where its tool fixes another name. The closing (written after the root), the push captures and the excluded
+# ### kinds (events, steps, the address scan's commits bank, data/b777_author_words.txt by `author_words`, record.tpl :68) are no root items.
+# ### data/b777_stepzero.txt, data/b777_citation_check.txt and data/b777_readfirst.txt stand in the template's tail (checks.tpl :228-:229).
 # ### b776 step zero (the Edit tool, 2026-12-03, (R386)(2): "G-ACTROOT-BANKED's list of required banks names this act's own banks"): b774's
 # ### names, carried under b776's (its ceiling read again before a lock, its kernel route, its dispatch rows, its middle cut and N1 order, its
 # ### lv tag, library and axiom prints, its touch read; none a bank of this act), replaced by this act's banks by its components: those of
@@ -652,28 +659,22 @@ FLOORS = dict(prompts=1, calls=1, checks=1, defects=tuple((c, 'SEAT') for c in '
 # ### groups, its read bank, its texts and its entries stood under b774's names, none of them a bank of this act; each path tracked at relay
 # ### bb44cf12 (git ls-files), each named data/b774_* and none of an excluded kind (EXCLUDE_KINDS, the record's :69)
 REQUIRED_BANKS = ('data/b777_misses.txt', 'data/b777_price.txt', 'data/b777_price.json',                                  # ### step zero, (3): the price and the ceiling
-                  'data/b777_intake.txt', 'data/b777_intake.json',                                                       # ### step zero, (R382)[S2]: the intake of (10)'s block
-                  'data/b777_sources_find.txt', 'data/b777_sources_find_2.txt', 'data/b777_put_1.json',                  # ### step zero, (3) and (5): the source files found, the wait on two
+                  'data/b777_intake.txt', 'data/b777_intake.json',                                                       # ### step zero, (R382)[S2]: the intake of (12)'s block
+                  'data/b777_sources_find.txt',                                                                          # ### step zero, (3) and (5): the source files found, 26 of 26
                   'data/b777_ferry_scan.txt', 'data/b777_readfirst_rows.json', 'data/b777_citation_check.json',          # ### step zero: the ferry scan, the read-first rows, the check's json
-                  'data/b777_author_words_preseal.txt',                                                                  # ### the author's words, step zero to the close
+                  'data/b777_author_words_preseal.txt',                                                                  # ### the author's word beginning the act
                   'data/b777_corrigendum.txt', 'data/b777_corrigendum.json',                                             # ### Component 1, (1)
-                  'data/b777_sources.txt', 'data/b777_frame.txt',                                                        # ### Component 1, (5)(a) and (6)(a)
-                  'data/b777_editions.txt', 'data/b777_editions.json',                                                   # ### Component 2, (4)(a) to (d): tools/b776_keys.py's bank
-                  'data/b777_ledgers.txt', 'data/b777_ledgers.json',                                                     # ### Component 2, (4)(e) to (h) and (7): the ledger lines
-                  'data/b777_watkins_read.txt', 'data/b777_sources.json', 'data/b777_block_o.txt', 'data/b777_block_o.json',   # ### Component 1, (5)(b) and part 4's block [O]
-                  'data/b777_check29.txt', 'data/b777_put_2.json',                                                       # ### Component 2, (4)(g)'s control; question 2
-                  'data/b777_gate_CRIT.txt', 'data/b777_sweep_CRIT.txt', 'data/b777_put_3.json',                         # ### Component 3, (6)(b) and (c), in the gate's order: the criterion paper
-                  'data/b777_safe.txt', 'data/b777_safe.json',                                                           # ### Component 3, (6)(c): the three entries and their read-backs
-                  'data/b777_sources_find_3.txt', 'data/b777_amend1.txt', 'data/b777_amend1.json',                       # ### Component 3, amendment 1
-                  'data/b777_gate_CTRL.txt', 'data/b777_sweep_CTRL.txt', 'data/b777_put_4.json',                         # ### Component 3: the control paper
-                  'data/b777_gate_reach_CRIT.txt', 'data/b777_gate_reach_CTRL.txt',                                      # ### Component 3: line (b)'s reach column by this act's reading (defect (g))
-                  'data/b777_fp3_read.txt', 'data/b777_fp3_read.json', 'data/b777_gate_APTS.txt', 'data/b777_sweep_APTS.txt', 'data/b777_put_5.json',   # ### Component 3: A Place to Stand
-                  'data/b777_amend2.txt', 'data/b777_amend2.json', 'data/b777_fp3_read_2.txt', 'data/b777_fp3_read_2.json',   # ### Component 3, amendment 2
-                  'data/b777_gate_APTS_2.txt', 'data/b777_sweep_APTS_2.txt', 'data/b777_put_6.json',                     # ### Component 3: A Place to Stand put again
-                  'data/b777_close_scans.txt', 'data/b777_close_scans.json', 'data/b777_put_7.json',                     # ### Component 4, (2): the ferry and identifier scans (tools/b776_close.py scans); the root question of (11)
-                  # ### b776, Component 4 (the Edit tool, 2026-12-03, data/b776_misses.txt (22)): the gate's names as first set at step zero
-                  # ### ('data/b776_gate_P1.txt' to '_P3.txt', b775's text keys) replaced by the names this act's tools wrote, each a bank of no
-                  # ### excluded kind and committed before the root; the closing (written after the root) and the push captures are no root items
+                  'data/b777_machine_path.txt',                                                                          # ### Component 1, (8)(a) and (b): the two edits' planted lines and b776's root json read
+                  'data/b777_sources.txt', 'data/b777_sources.json',                                                     # ### Component 1, (5)
+                  'data/b777_editions.txt', 'data/b777_editions.json',                                                   # ### Component 2, (4)(a) to (d): tools/b777_keys.py's bank
+                  'data/b777_ledgers.txt', 'data/b777_ledgers.json',                                                     # ### Component 2, (4)(e): the REGISTRY blocks, the orders served or carried, the ERRATA line
+                  'data/b777_refcompare.txt',                                                                            # ### Component 2, (7)
+                  'data/b777_gate_PATHS.txt', 'data/b777_sweep_PATHS.txt',                                               # ### Component 3, (6), in its order: Paths to the Critical Line
+                  'data/b777_gate_SURROUND.txt', 'data/b777_sweep_SURROUND.txt',                                         # ### Component 3: The Unconditional Surround
+                  'data/b777_gate_RESIDUE.txt', 'data/b777_sweep_RESIDUE.txt',                                           # ### Component 3: The Residue of the Riemann Hypothesis
+                  'data/b777_safe.txt', 'data/b777_safe.json',                                                           # ### Component 3, (6)(b): the entries and their read-backs
+                  'data/b777_block_o.txt', 'data/b777_block_o.json',                                                     # ### Component 4, (9): the orders, the fact items and the REGISTRY line
+                  'data/b777_close_scans.txt', 'data/b777_close_scans.json', 'data/b777_put_1.json',                     # ### Component 4, (2): the ferry and identifier scans; the root question of (13)
                   'data/b777_address_scan.txt',   # ### Component 4, (2): the address scan's bank; the template's standing banks follow the slot (checks.tpl :226-:227), the tuple closed there; b773, Component 4 (the Edit tool, 2026-11-30, where b772's slices, replay and two puts stood under b773's name): the act's banks by its components (data/b773_* listed by the Glob tool at 18:32Z, and the banks owed before the lock); no question put before the lock, so no put bank and no answers pair among them; no rules bank this act; the template's standing banks follow
 #⟪END⟫
 #⟪SECTION checks 4⟫
