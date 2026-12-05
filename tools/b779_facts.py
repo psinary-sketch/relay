@@ -72,7 +72,8 @@ F_FOR = {1: ('THE NEXT EDITION OF EVERY PAPER THAT CITES BY ITS EARLIER TITLE TH
 # ### anchors read at HEAD: (path, line, phrase)
 ANCHORS = ((8, SIL, 227, 'The Interfacets study, a study of the programme'), (8, SIL, 102, '(60/64)'), (8, SIL, 184, 'Interfacets study'),
            (6, 'REGISTRY.md', 475, 'Held set `day1/HELD_F7_two_clause_reframe.md`'), (6, 'REGISTRY.md', 475, 'Monograph **v5.12'),
-           (1, SMC, None, '# The Instructions in the Specification of ξ(s), Stage by Stage'))
+           (1, SMC, None, '# The Instructions in the Specification of ξ(s), Stage by Stage: Which Structures Bear on the Zeros and the Condition '
+            'Each Carries'))
 # ### the relay's reads [G5] and [G7] rest on: (item, relay file, line, phrase)
 RELAY_READS = ((7, 'data/b778_closing.txt', 374, '(data/b778_carry_worklist.txt :256)'),
                (7, 'data/b778_closing.txt', 86, 'data/b778_carry_worklist.txt (host 0 ; profile 0 ; paths 1)'))
@@ -158,10 +159,12 @@ def run(mode):
     named = set(p for k in F_FOR for p in F_FOR[k][1])
     case(named <= set(RECORD.values()), 'every edition named is a copy of record the controls read')
     ttl = {k: LG.title_of(texts[F_FOR[k][1][0]]) or '' for k in F_FOR if F_FOR[k][1]}
-    case(all(F_FOR[k][3] in ttl[k] for k in ttl), 'each named edition`s title holds its words: %s' % ' ; '.join(
+    case(all(F_FOR[k][3].lower() in ttl[k].lower() for k in ttl), 'each named edition`s title holds its words, read without case: %s' % ' ; '.join(
         '[G%d] %s' % (k, ttl[k][:70]) for k in sorted(ttl)))
-    case(FW[1] and F_FOR[1][3] in FW[1] and 'The Seven Mechanism Classes of ξ(s)' in FW[1], '[G1] carries both titles, the title of record '
-         'from the edition`s head')
+    case(FW[1] and ttl[1] in FW[1] and 'formerly The Seven Mechanism Classes of ξ(s)' in FW[1], '[G1] carries both titles, the title of '
+         'record whole as the edition`s head gives it, and the earlier after "formerly"')
+    case(not any(x.lower() in ttl[2].lower() for x in ('Code Verification', 'Sieve to SIDE')), 'PLANTED: another paper`s title words not '
+         'found in A Place to Stand`s title')
     an = []
     for k, p, ln, ph in ANCHORS:
         L = texts[p].split(NL)
