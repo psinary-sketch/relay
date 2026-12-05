@@ -735,6 +735,7 @@ REQUIRED_BANKS = ('data/b780_misses.txt', 'data/b780_price.txt', 'data/b780_pric
                   'data/b780_ledgers.txt', 'data/b780_ledgers.json',                                        # ### Component 2, (4)(f), (9): by tools/b780_ledgers.py (relay 275de581)
                   'data/b780_sources.txt', 'data/b780_sources.json',                                        # ### Component 1, (5): by tools/b780_sources.py (relay d87148c7)
                   'data/b780_close_scans.txt', 'data/b780_close_scans.json', 'data/b780_address_scan.txt',  # ### Component 4, (2): the scans by tools/b780_close.py and tools/b780_address_scan.py, 10:16Z
+                  'data/b780_put_3.json', 'data/b780_author_answers.txt', 'data/b780_author_answers.json',  # ### Component 4, (13): the root question by the composer (10:21:40Z) and the answers pair, as b779's list named its own
                   # ### each later bank of step zero and Components 1 to 4 is named here by the Edit tool after its tool has written it, never before ((R390)(2); b780, 2026-12-05)
                   # ### the template's standing banks follow the slot (checks.tpl :226-:227), the tuple closed there
 #⟪END⟫
