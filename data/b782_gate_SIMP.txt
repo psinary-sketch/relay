@@ -1,0 +1,305 @@
+b782 -- (S)(3) THE GATE, LINES (a) TO (e), FOR SIMP (Simplicity of Riemann Zeros, phase1.5/simplicity/SIMPLICITY_OF_RIEMANN_ZEROS_v2_0_1.md) at 2026-12-05T18:30:21Z, by tools/b782_gate.py through tools/b775_gate.py`s readers
+### the edition: phase1.5/simplicity/SIMPLICITY_OF_RIEMANN_ZEROS_v2_0_1.md, 23709 bytes, sha256 3e09d62a020a9f9e, at the papers` HEAD 7df5c94c, equal to its working file and to the editions bank`s composition
+### line (c)`s matcher, two versions, each yield printed: b775`s PART_RX (tools/b775_gate.py :59), READ AT AN ABSTRACT: DOES NOT PASS 0 ; b776`s, a numbered table added as a part named beside an abstract, READ AT AN ABSTRACT: DOES NOT PASS 0 ; entries 8 and 8 ; entries whose kind moves 0
+### line (b)`s reach column, two readings, each yield printed: b775`s, by its text`s key and the row`s line in its edition (tools/b775_gate.py :180, :194), NOT IN THE REACH BANK 29 ; b776`s, by the declaration`s kernel, tag and full name in b775`s reach bank (relay data/b775_reach.json, any text`s entry), FOUND 24, UNREACHED 5 ; b775`s text of this paper P15
+
+## (a) STANDARD
+  the title: Simplicity of Riemann Zeros
+  the head, for the read:
+    :1 # Simplicity of Riemann Zeros
+    :3 SIDE Door research laboratory
+    :5 v2.0.1, 2026-12-05
+    :7 *Simplicity of the zeros as a statement of its own: what it says about ζ′, what is compiled at a single zero on the critical line, what it gives in families, and where it stops.*
+    :9 ---
+    :11 **Summary.** The simplicity statement is that every nontrivial zero of ζ has multiplicity one. It is a different statement from the Riemann Hypothesis, and this paper keeps the two apart. On the critical line it has a pl
+    :13 At a single zero on the line the geometry is compiled, for ξ itself: the derivative is purely imaginary there, and a simple zero is a right-angle crossing of two level curves (§3). In a family of functions with the line'
+  the back matter`s headings: :101 Correspondence ; :134 Statements with no Lean statement ; :144 For readers of the edition of 2 October 2026 ; :156 Glossary ; :168 References
+  canon XXIV`s order: HOLDS ; present CORRESPONDENCE :101, ERRATA :144, GLOSSARY :156, REFERENCES :168 ; absent none
+  the back matter`s sections in other words than the canon`s, for the read: :144 For readers of the edition of 2 October 2026
+  appendices none (before the Correspondence) ; Placement none (in the back matter) ; the contribution statement LAST
+  tables in the seven fixed columns 1 ; tables naming a Declaration in another form 0 []
+  banned stems outside the references 0
+  headings with a numeral or a number word, for the read: 3
+    :21 Simplicity as one statement about ζ′
+    :41 At a single zero on the line
+    :144 For readers of the edition of 2 October 2026
+
+## (b) STATEMENTS
+  :107 M1 | claim: The simplicity statement is every nontrivial zero of ζ having order one | grade: DERIVES, by unfolding its definition | status: definition; a hypothesis by design, neither concluded nor negated by a compiled statement; its axioms are not in the print of the build at its tag
+    principal `SIDEExplicitFormula.Simplicity.simplicity_iff` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Simplicity.lean :34 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem simplicity_iff : simplicity ↔ ∀ ρ : ℂ, Zeta23.IsNontrivialZero ρ → Zeta23.zeroMult ρ = 1 :=
+  :108 D1 | claim: Spira's statement on the line at each height outside 6.28 to 6.30 | grade: DERIVES | status: proved on a range
+    principal `SIDEExplicitFormula.DerivativeWall.spira_off_stretch` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/DerivativeWall.lean :392 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem spira_off_stretch (t : ℝ) (ht : |t| ∉ Set.Icc (6.28 : ℝ) 6.30)
+      |     (hd : deriv riemannZeta (linePt t) = 0) : riemannZeta (linePt t) = 0 :=
+  :109 D2 | claim: Spira's statement on the line at every height | grade: INTERFACES on the named premise `DerivNonzeroNearThetaMin` | status: holds on the premise
+    principal `SIDEExplicitFormula.DerivativeWall.spira_on_line` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/DerivativeWall.lean :405 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem spira_on_line (hnum : DerivNonzeroNearThetaMin) : SpiraStatement :=
+  :110 D3 | claim: On the line, where ζ ≠ 0, Re(ζ′/ζ) = −θ′ | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.DerivativeWall.re_logDeriv_zeta_linePt` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/DerivativeWall.lean :143 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem re_logDeriv_zeta_linePt (t : ℝ) (h : riemannZeta (linePt t) ≠ 0) :
+      |     (deriv riemannZeta (linePt t) / riemannZeta (linePt t)).re = -thetaDeriv t :=
+  :111 D4 | claim: The named premise: ζ′ has no zero on the line at heights 6.28 to 6.30 | grade: definition | status: a hypothesis by design, for a certified enclosure
+    principal `SIDEExplicitFormula.DerivativeWall.DerivNonzeroNearThetaMin` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/DerivativeWall.lean :401 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | def DerivNonzeroNearThetaMin : Prop :=
+  :112 X1 | claim: ξ has both symmetries; ξ is real on the line | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Crossing.riemannXi_lineSymmetric` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Crossing.lean :186 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem riemannXi_lineSymmetric : LineSymmetric LiCriterion.riemannXi :=
+    principal `SIDEExplicitFormula.Crossing.riemannXi_im_eq_zero` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Crossing.lean :190 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem riemannXi_im_eq_zero (t : ℝ) : (LiCriterion.riemannXi (linePt t)).im = 0 :=
+  :113 X2 | claim: ξ′ has real part zero on the line | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Crossing.riemannXi_deriv_re_eq_zero` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Crossing.lean :194 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem riemannXi_deriv_re_eq_zero (t : ℝ) : (deriv LiCriterion.riemannXi (linePt t)).re = 0 :=
+  :114 X3 | claim: Where ξ′ ≠ 0 on the line the gradients are nonzero and perpendicular | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Crossing.riemannXi_crossing` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Crossing.lean :202 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem riemannXi_crossing {t : ℝ} (hs : deriv LiCriterion.riemannXi (linePt t) ≠ 0) :
+      |     gradRe (deriv LiCriterion.riemannXi (linePt t)) ≠ (0, 0) ∧
+      |     gradIm (deriv LiCriterion.riemannXi (linePt t)) ≠ (0, 0) ∧
+      |     (gradRe (deriv LiCriterion.riemannXi (linePt t))).1 * (gradIm (deriv LiCriterion.riemannXi (linePt t))).1 +
+      |       (gradRe (deriv LiCriterion.riemannXi (linePt t))).2 * (gradIm (deriv LiCriterion.riemannXi (linePt t))).2 = 0 :=
+  :115 X4 | claim: Where ξ′ = 0 on the line both gradients vanish | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Crossing.riemannXi_degenerate` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Crossing.lean :211 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem riemannXi_degenerate {t : ℝ} (hm : deriv LiCriterion.riemannXi (linePt t) = 0) :
+      |     gradRe (deriv LiCriterion.riemannXi (linePt t)) = (0, 0) ∧
+      |     gradIm (deriv LiCriterion.riemannXi (linePt t)) = (0, 0) :=
+  :116 X5 | claim: F² + F′² > 0 at every height exactly when no zero on the line is a zero of the derivative | grade: DERIVES, of a restatement of the definition | status: derived
+    principal `SIDEExplicitFormula.Crossing.riemannXi_routeE` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Crossing.lean :463 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem riemannXi_routeE :
+      |     (∀ t : ℝ, 0 < lineVal LiCriterion.riemannXi t ^ 2 + deriv (lineVal LiCriterion.riemannXi) t ^ 2) ↔
+      |       ∀ t : ℝ, LiCriterion.riemannXi (linePt t) = 0 → deriv LiCriterion.riemannXi (linePt t) ≠ 0 :=
+  :117 X6 | claim: At a simple zero on the line F changes sign | grade: DERIVES, of the implication | status: derived; the converse is false
+    principal `SIDEExplicitFormula.Crossing.riemannXi_routeD_of_simple` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Crossing.lean :469 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem riemannXi_routeD_of_simple {t₀ : ℝ} (hz : LiCriterion.riemannXi (linePt t₀) = 0)
+      |     (hs : deriv LiCriterion.riemannXi (linePt t₀) ≠ 0) :
+      |     ∀ δ > 0, ∃ ε : ℝ, 0 < ε ∧ ε < δ ∧
+      |       lineVal LiCriterion.riemannXi (t₀ - ε) * lineVal LiCriterion.riemannXi (t₀ + ε) < 0 :=
+  :118 E1 | claim: A number with real part zero is nonzero exactly when its imaginary part is | grade: DERIVES, of the arithmetic | status: derived
+    principal `SIDEDerivative.no_onLine_double_iff_transversal` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Kernel/DerivativeEngine.lean :81 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem no_onLine_double_iff_transversal {z : ℂ} (hRe : z.re = 0) : z ≠ 0 ↔ z.im ≠ 0 :=
+    principal `SIDEDerivative.onLine_doubleZero_iff_imDeriv_zero` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Kernel/DerivativeEngine.lean :68 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem onLine_doubleZero_iff_imDeriv_zero {z : ℂ} (hRe : z.re = 0) :
+      |     z = 0 ↔ z.im = 0 :=
+  :119 C1 | claim: The control's entire completed function has both symmetries, and Theorem 3 holds for it | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Crossing.xiQ_lineSymmetric` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Crossing.lean :323 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem xiQ_lineSymmetric : LineSymmetric xiQ :=
+    principal `SIDEExplicitFormula.Crossing.xiQ_crossing` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Crossing.lean :335 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem xiQ_crossing {t : ℝ} (hs : deriv xiQ (linePt t) ≠ 0) :
+      |     gradRe (deriv xiQ (linePt t)) ≠ (0, 0) ∧ gradIm (deriv xiQ (linePt t)) ≠ (0, 0) ∧
+      |     (gradRe (deriv xiQ (linePt t))).1 * (gradIm (deriv xiQ (linePt t))).1 +
+      |       (gradRe (deriv xiQ (linePt t))).2 * (gradIm (deriv xiQ (linePt t))).2 = 0 :=
+  :120 C2 | claim: The control has a zero off the line, in a stated box | grade: DERIVES | status: detected at the control
+    principal `SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero_located` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/OffZero/Located.lean :25 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_offline_zero_located :
+      |     ∃ ρ ∈ zqZeroConfig.carrier, x0 ≤ ρ.re ∧ ρ.re ≤ x1 ∧ y0 ≤ ρ.im ∧ ρ.im ≤ y1 :=
+  :121 S1 | claim: A zero off the line has a distinct mirror partner | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Crossing.LineSymmetric.off_line_pair` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/CrossingStability.lean :75 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem LineSymmetric.off_line_pair (h : LineSymmetric f) {s : ℂ} (hs : f s = 0) (hoff : s.re ≠ 1 / 2) :
+      |     reflectLine s ≠ s ∧ f (reflectLine s) = 0 :=
+  :122 S2 | claim: Near a simple zero on the line, each zero of each nearby member is on the line | grade: DERIVES, on its stated hypotheses on the family | status: derived; a statement about families
+    principal `SIDEExplicitFormula.Crossing.zeros_near_simple_zero_on_line` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/CrossingStability.lean :145 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zeros_near_simple_zero_on_line {G : ℝ × ℂ → ℂ}
+      |     (hsym : ∀ lam, LineSymmetric (fun s => G (lam, s))) {lam0 t : ℝ}
+      |     (hG : ContDiffAt ℝ 1 G (lam0, linePt t)) (hzero : G (lam0, linePt t) = 0)
+      |     (hinv : (fderiv ℝ G (lam0, linePt t) ∘L ContinuousLinearMap.inr ℝ ℝ ℂ).IsInvertible) :
+      |     ∀ᶠ v in 𝓝 (lam0, linePt t), G v = 0 → v.2.re = 1 / 2 :=
+  :123 S3 | claim: Each nearby member has such a zero | grade: DERIVES, on its stated hypotheses on the family | status: derived
+    principal `SIDEExplicitFormula.Crossing.simple_zero_stays_on_line_of_contDiff` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/CrossingStability.lean :166 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem simple_zero_stays_on_line_of_contDiff {G : ℝ × ℂ → ℂ}
+      |     (hsym : ∀ lam, LineSymmetric (fun s => G (lam, s))) {lam0 t : ℝ}
+      |     (hG : ContDiffAt ℝ 1 G (lam0, linePt t)) (hzero : G (lam0, linePt t) = 0)
+      |     (hinv : (fderiv ℝ G (lam0, linePt t) ∘L ContinuousLinearMap.inr ℝ ℝ ℂ).IsInvertible) :
+      |     ∀ᶠ lam in 𝓝 lam0, ∃ ρ : ℂ, G (lam, ρ) = 0 ∧ ρ.re = 1 / 2 :=
+  :124 S4 | claim: Stability, and the exit through a double zero with multiplicity | grade: INTERFACES on the named premise `HurwitzLocal` | status: holds on the premise
+    principal `SIDEExplicitFormula.Crossing.simple_zero_stays_on_line` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/CrossingStability.lean :106 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem simple_zero_stays_on_line {F : ℝ → ℂ → ℂ} (hF : ∀ lam, LineSymmetric (F lam)) (hH : HurwitzLocal F)
+      |     {lam0 t : ℝ} (h0 : F lam0 (linePt t) = 0) (hs : deriv (F lam0) (linePt t) ≠ 0) :
+      |     ∃ r > 0, ∃ δ > 0, ∀ lam, |lam - lam0| < δ →
+      |       ∃ ρ ∈ Metric.ball (linePt t) r, F lam ρ = 0 ∧ ρ.re = 1 / 2 :=
+  :125 W1 | claim: A member A + λB has a double zero at a point with B ≠ 0 exactly when the Wronskian vanishes there and λ = −A/B | grade: DERIVES, of real arithmetic at one point | status: derived
+    principal `SIDEExplicitFormula.DerivativeWall.pencil_double_zero_iff` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/DerivativeWall.lean :70 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem pencil_double_zero_iff (a a' b b' lam : ℝ) (hb : b ≠ 0) :
+      |     (a + lam * b = 0 ∧ a' + lam * b' = 0) ↔ (wronskianAt a a' b b' = 0 ∧ lam = -a / b) :=
+  :126 W2 | claim: A zero of A is simple exactly when the Wronskian does not vanish there | grade: DERIVES, of real arithmetic at one point | status: derived
+    principal `SIDEExplicitFormula.DerivativeWall.simple_zero_iff_wronskian_ne` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/DerivativeWall.lean :88 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem simple_zero_iff_wronskian_ne (a' b b' : ℝ) (hb : b ≠ 0) :
+      |     a' ≠ 0 ↔ wronskianAt 0 a' b b' ≠ 0 :=
+  :127 M2 | claim: Within the schema, Weil positivity does not imply simplicity | grade: DERIVES, of a statement about configurations of the schema | status: derived, by a configuration with a doubled point; its axioms are not in the print of the build at its tag
+    principal `SIDEExplicitFormula.Doubling.positivity_not_imp_simplicity` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Doubling.lean :73 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem positivity_not_imp_simplicity : ¬ PositivityImpliesSimplicity :=
+  :128 M6 | claim: Doubling a configuration doubles every multiplicity and leaves Weil positivity on classK unchanged | grade: DERIVES, of a statement about configurations of the schema | status: derived; its axioms are not in the print of the build at its tag
+    principal `SIDEExplicitFormula.Doubling.doubling_holds` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Doubling.lean :47 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem doubling_holds : DoublingCorollary :=
+  :129 M3 | claim: A configuration with its target held and Weil-positive can have a point that is not simple | grade: DERIVES, of a statement about configurations of the schema | status: derived; its axioms are not in the print of the build at its tag
+    principal `SIDEExplicitFormula.Simplicity.SaltCheck.allSimple_not_forced` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/SaltCheckSimplicity.lean :107 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem allSimple_not_forced :
+      |     ∃ C : WeilConfig, C.target ∧ h2_sign_cfg C ∧ ¬ allSimple C :=
+  :130 M4 | claim: A family delivering simplicity for every member but one need not deliver it at that one | grade: DERIVES, of a statement about a model of a family | status: derived in the model
+    principal `SIDELvConservation.RegisterPentagon.simplicityFamily_generic_not_universal` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/ZeroActingPairing.lean :401 ; the reach: FOUND 
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem simplicityFamily_generic_not_universal :
+      |     ∃ simpleAt : ℕ → Prop, SimplicityFamilySpec simpleAt ∧ ¬ (∀ n, simpleAt n) :=
+  :131 M5 | claim: A curve of dimension 1 against a condition of codimension at least 2 has negative expected dimension | grade: DERIVES, of integer arithmetic | status: derived; a count, not a statement about ξ
+    principal `SIDESimplicity.transversal_generic_empty` at SIDE-simplicity v0.1.1 (53df27fb), A TAG, ON MAIN ; SIDESimplicity/Codimension.lean :34 ; the reach: FOUND propext, Quot.sound
+      the record: the axiom print at b491ac5, relay data/b697_axioms_SIDE-simplicity_after.txt whole, tied to v0.1.1 (53df27fb) by b697: data/b697_cut.txt :5, :8-:9
+      | theorem transversal_generic_empty (curveDim obstrCodim : ℤ)
+      |     (hcurve : curveDim = 1) (hcodim : 2 ≤ obstrCodim) :
+      |     curveDim - obstrCodim < 0 :=
+  :132 P1 | claim: At least two thirds of the zeros, with multiplicity, are simple and on the line | grade: a named premise, citing its source kernel | status: carried from a source; compiled at that source, not in this kernel; its axioms are not in the print of the build at its tag
+    principal `SIDEExplicitFormula.Simplicity.SimpleProportion` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Simplicity.lean :40 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | structure SimpleProportion : Prop where
+
+## (b) BESIDE IT ((R392)(6)(a)): THE BUILDER IN ITS CHECK MODE BEFORE ANY QUESTION, relay data/b782_builder_check_SIMP.txt, its foot: ### ### **THE BUILDER IN ITS CHECK MODE FOR SIMP: THE POSITIVE CONTROL AS WANTED ; THE FIRING CONTROL AS WANTED ; THE EDITION REFUSED 0, THE GATE GOES ON ; NOTHING WRITTEN BUT THIS BANK.**
+## (c) SOURCES, for the read
+  :170 NOT READ AT CONTENT, BY THE BIBLIOGRAPHY | A. Connes, C. Consani and H. Moscovici, *Zeta spectral triples*, arXiv:2511.22755 (2025).
+      BIBLIOGRAPHY.md: | ### **`crmath.780` (2025)** | ### **J.-P. Ramis, F. Richard-Jung, J. Thomann, *New eigenfunctions for the negative part of the Connes–Moscovici prolate spectrum*, Comptes Rendus Mathématique **363** (2025), 1065–1081; online 29 September 2025; DOI [10.5802/crmath.780](https://doi.org/10.5802/crmat
+  :171 READ AT CONTENT, BY THE BIBLIOGRAPHY | S. M. Gonek, *Mean values of the Riemann zeta-function and its derivatives*, Inventiones Mathematicae 75 (1984); the formula used is his equation (6), p. 124.
+      BIBLIOGRAPHY.md: | `Gonek1984` | Gonek, Invent. Math. 75 (1984) | `READ-AT-CONTENT (NAVIGATOR-SIDE)` — Read at text, 2 Dec: the Theorem and Corollary 1 (relay `data/b776_sources.txt`, SRC-20); the author’s file as b776 found it: 588,630 bytes, sha256 `dfdd2444a2f62f1947c897e87101080225714dbf1f21db8ca19096d2a6e80fc3`
+  :172 READ AT CONTENT, BY THE BIBLIOGRAPHY | B. Mazur and A. Wiles, *Class fields of abelian extensions of ℚ*, Inventiones Mathematicae 76 (1984), 179–330.
+      BIBLIOGRAPHY.md: | `MazurWiles1984` | Mazur and Wiles, Invent. Math. 76 (1984), in the volume's scan | `READ-AT-CONTENT (NAVIGATOR-SIDE)` — Read at text, 1 Dec: pp. 179-181 (relay `data/b776_sources.txt`, SRC-25); the author’s file as b776 found it: 54,003,676 bytes, sha256 `1bd76cab43eb4f304733a64f44c596ff299212567
+  :173 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY | A. Speiser, *Geometrisches zur Riemannschen Zetafunktion*, Mathematische Annalen 110 (1934), 514–521.
+  :174 NOT READ | R. Garunkštis, *Zeros of the extended Selberg class zeta-functions and of their derivatives*, Turkish Journal of Mathematics 43 (2019), 2921–2930; arXiv:1904.03123.
+      :138 cited as Garunkštis (2019) states it, with his reference to Corollary 3 of Spira's paper, which is itself not read |
+  :175 CITED THROUGH A PAPER READ | R. Spira, *On the Riemann zeta function*, Journal of the London Mathematical Society 44 (1969), 325–328; cited through Garunkštis's paper.
+      :175 cited through Garunkštis's paper.
+  :176 READ AT CONTENT, BY THE BIBLIOGRAPHY | H. M. Stark, *On the zeros of Epstein's zeta function*, Mathematika 14 (1967), 47–55.
+      BIBLIOGRAPHY.md: | `Stark1967` | Stark, On the zeros of Epstein's zeta function, Mathematika 14 (1967) | `READ-AT-CONTENT (NAVIGATOR-SIDE)` — Read whole, 26 Nov; §1 again, 2 Dec: it states the results of Potter and Titchmarsh, of Bateman and Grosswald, and of Davenport and Heilbronn (relay `data/b776_sources.txt`, S
+  :177 TITLES IN ITALICS, NO AUTHOR NAMED | *A Place to Stand*; *Weil Positivity Is Equivalent to the Riemann Hypothesis*; *The Epstein Control Object*; *Spectral Inertness*; *The Level Curves of the Real Part of ξ*: companion papers, cited by title.
+
+## (c) BESIDE IT ((R392)(6)(b), (7)): THE PAPER`S SECTION OF tools/b782_refcompare.py`S BANK, relay data/b782_refcompare.txt (18625 bytes, sha256 743e463b7362fa60), whole; no map of (R387), (R388) or (R390) holds a line for this paper, so each line reads NOT IN THE MAP and is read by the seat`s hand against BIBLIOGRAPHY.md and the source banks; [W10]`s lines are not items; [W11]`s are printed once
+  | ## SIMPLICITY_OF_RIEMANN_ZEROS v2.0.1 (phase1.5/simplicity/SIMPLICITY_OF_RIEMANN_ZEROS_v2_0_1.md, its References from :168, the body to :100): ROWS 8 ; AGREES 0 ; DIFFERS 0 ; NOT IN THE MAP 8
+  |   :170 A. Connes, C. Consani and H. Moscovici, *Zeta | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :171 S. M. Gonek, *Mean values of the Riemann | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :172 B. Mazur and A. Wiles, *Class fields of | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :173 A. Speiser, *Geometrisches zur Riemannschen Zetafunktion*, Mathematische Annalen | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :174 R. Garunkštis, *Zeros of the extended Selberg class | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :175 R. Spira, *On the Riemann zeta function*, Journal | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :176 H. M. Stark, *On the zeros of Epstein's | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :177 *A Place to Stand*; *Weil Positivity Is Equivalent | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   THE WORKS THE BODY NAMES (7; with no reference line 1) ; THE MATCHERS` YIELD: version 1 (one or two names beside a year, a possessive with a year, an arXiv number) 6, with no reference line 0 ; version 2 (and lists with particles, each name alone, works by a possessive, lists with no year) 7, with no reference line 1:
+  |     :25 Spira 1969 -- HAS A LINE AT :175 [v1]
+  |     :37 Speiser 1934 -- HAS A LINE AT :173 [v1]
+  |     :91 Mazur and Wiles 1984 -- HAS A LINE AT :172 [v1]
+  |     :91 Kubota and Leopoldt (no year) -- NO LINE HOLDS THEM ALL: Kubota NO REFERENCE LINE ; Leopoldt NO REFERENCE LINE [v2]
+  |     :92 Stark 1967 -- HAS A LINE AT :176 [v1]
+  |     :93 Connes and Consani and Moscovici 2025 -- HAS A LINE AT :170 [v2]
+  |     :97 Gonek 1984 -- HAS A LINE AT :171 [v1]
+  |   [W10] THE REFERENCE LINES NONE OF WHOSE BODY LINES NAMES ALL THEIR AUTHORS (1), each line existing, NOT ITEMS:
+  |     :174 R. Garunkštis, *Zeros of the extended
+  |   [W11] THE LINES "Not read; named for the history" (0)
+  line (c)`s entries of a kind that says neither where it was read nor the paper read, for the read: 4 ; :170 NOT READ AT CONTENT, BY THE BIBLIOGRAPHY ; :173 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY ; :174 NOT READ ; :177 TITLES IN ITALICS, NO AUTHOR NAMED
+## (d) THE SUMMARY ((R392)(6)(b)): :11-:13, POINTERS 4, each beside the edition`s heading of that number and its span, for the seat`s read of whether the text bears each out (a pointer struck is printed by the seat)
+    :11 §2 | §2 -> :21 Simplicity as one statement about ζ′ (to :40) | On the critical line it has a plain form: every zero of ζ on the line is simple exactly when the derivative ζ′ has no zero on the line (§2).
+    :13 §3 | §3 -> :41 At a single zero on the line (to :54) | At a single zero on the line the geometry is compiled, for ξ itself: the derivative is purely imaginary there, and a simple zero is a right-angle crossing of two level curves (§3).
+    :13 §4 | §4 -> :55 What simplicity gives: families (to :68) | In a family of functions with the line's two symmetries, zeros near a simple zero on the line stay on the line, and the line can lose zeros only where two of them first meet as a double zero (§4).
+    :13 §5 | §5 -> :69 Where it stops (to :79) | The step it does not give is from families to ξ, which has no parameter; and the kernels hold three compiled statements that say, each in its own terms, that simplicity is not forced by what else is known (§5).
+## (e) MUTUAL LIGHT: banked for the read, relay data/b782_sweep_SIMP.txt; the papers inside at the clone`s 01acbd98, none an earlier edition of this paper: *A Place to Stand* ; *Exhaustive Enumeration as a Mathematical Method* ; *Weil positivity is equivalent to the Riemann Hypothesis: the criterion compiled in Lean, with a control it detects* ; *Paths to the critical line* ; *The Instructions in the Specification of ξ(s), Stage by Stage: Which Structures Bear on the Zeros and the Condition Each Carries* ; *The Silence of Foundations* ; *Spectral Inertness of the Product Formula* ; *The Epstein control object at discriminant −23* ; *The Residue of the Riemann Hypothesis* ; *The Unconditional Surround of ξ* ; *The Third Identity Element of Arithmetic* ; *Which Structure Confines the Zeros? The Euler Product, the Epstein Family at Class Numbers 2 and 3, and the Weil Form Beside the Dedekind Zeta* ; its verdict: THE SWEEP FOR TEXT SIMP: PAPERS INSIDE 12 ; (i) DECLARATIONS BOTH CITE 9 ; (ii) POINTERS 9 (THE SECTION BENEATH NAMED 3, BY WORDS SHARED 6, THE HEAD 0) ; (iii) TERMS IN BOTH 10, NEAR 5 ; (iv) SENTENCES MATCHED 11 OF 278, CLAIMS MET 2 OF 16 ; THE ENTERING PAPER`S ROWS REFUSED 0 ; IT DECIDES NOTHING
+  (6)(b): THE SWEEP`S SECTION AGAINST A PLACE TO STAND v7.1 (A_Place_to_Stand_v7_1.md), whole, 53 lines, for the read of each line that sets a sentence of this edition beside one of the monograph`s: where the two differ it is printed with both sentences, and it does not hold the edition back if the edition`s sentence is the one a compiled statement or a read source carries; the closing lists each such line for the monograph`s next edition
+  | ## AGAINST *A Place to Stand*
+  | ### (i) declarations cited by both: 5 (the entering cites 29, this paper 88)
+  |   `SIDEExplicitFormula.Crossing.riemannXi_crossing` at SIDE-explicit-formula
+  |     E :114 X3 at v0.47 | claim: Where ξ′ ≠ 0 on the line the gradients are nonzero and perpendicular | grade: DERIVES | status: derived
+  |     P :1937 L2b at v0.47 | claim: The same for ξ: ξ′ has real part zero at every point of the critical line, and where it does not vanish the gradients of Re ξ and Im ξ are nonzero and perpendicular | grade: DERIVES | status: derived. A fact on the line; it places no zero
+  |   `SIDEExplicitFormula.Crossing.riemannXi_deriv_re_eq_zero` at SIDE-explicit-formula
+  |     E :113 X2 at v0.47 | claim: ξ′ has real part zero on the line | grade: DERIVES | status: derived
+  |     P :1937 L2b at v0.47 | claim: The same for ξ: ξ′ has real part zero at every point of the critical line, and where it does not vanish the gradients of Re ξ and Im ξ are nonzero and perpendicular | grade: DERIVES | status: derived. A fact on the line; it places no zero
+  |   `SIDEExplicitFormula.Doubling.positivity_not_imp_simplicity` at SIDE-explicit-formula
+  |     E :127 M2 at v0.47 | claim: Within the schema, Weil positivity does not imply simplicity | grade: DERIVES, of a statement about configurations of the schema | status: derived, by a configuration with a doubled point; its axioms are not in the print of the build at its tag
+  |     P :1962 P2 at v0.47 | claim: Within the schema, Weil positivity does not imply simplicity | grade: DERIVES | status: derived, by a configuration with a doubled point; simplicity is a statement apart from location; its axioms are not in the print of the build at its tag
+  |   `SIDEExplicitFormula.Simplicity.SimpleProportion` at SIDE-explicit-formula
+  |     E :132 P1 at v0.47 | claim: At least two thirds of the zeros, with multiplicity, are simple and on the line | grade: a named premise, citing its source kernel | status: carried from a source; compiled at that source, not in this kernel; its axioms are not in the print of the build at its tag
+  |     P :1963 P3 at v0.47 | claim: At most a third of the zeros, with multiplicity, fall outside the simple zeros on the line | grade: INTERFACES on the premise named, the two-thirds theorem | status: follows from the premise, which is carried from its source and discharged there, not in this kernel. The record names the source's theorem as `thmB₀_mult` (relay `data/b596_lemmas.txt` :140 to :146); ...
+  |   `SIDEExplicitFormula.Simplicity.simplicity_iff` at SIDE-explicit-formula
+  |     E :107 M1 at v0.47 | claim: The simplicity statement is every nontrivial zero of ζ having order one | grade: DERIVES, by unfolding its definition | status: definition; a hypothesis by design, neither concluded nor negated by a compiled statement; its axioms are not in the print of the build at its tag
+  |     P :1961 P1 at v0.47 | claim: The simplicity statement: every nontrivial zero of ζ has multiplicity one | grade: definition, with its unfolding derived | status: a named premise of Part IV's strategy; not proved; its axioms are not in the print of the build at its tag
+  | ### (ii) pointers: the entering to this paper 4 ; this paper to the entering 1
+  |   E -> P, at 5. Where it stops: So the statement to which the account of location in *A Place to Stand* is carried does not see multiplicity, and does not imply simplicity.
+  |       beneath, the section of the paper pointed to, BY WORDS SHARED (7: carried, does, imply, location, multiplicity, simplicity, statement): Simplicity (Part IV)
+  |       | :1959 | Label | Claim | Declaration | Kernel and tag | File and line | Grade | Status |
+  |       | :1960 |:---|:---|:---|:---|:---|:---|:---|
+  |       | :1961 | P1 | The simplicity statement: every nontrivial zero of ζ has multiplicity one | `SIDEExplicitFormula.Simplicity.simplicity` (:31); its unfolding: `Simplicity.simplicity_iff` | SIDE-explicit-formula v0.47 | `SIDEExplicitFormula/Simplicity.lean` :34 | definition, with its unfolding derived | a name...
+  |   E -> P, at 6. How many zeros are known to be simple: In the kernel this stands as a named premise citing its source kernel, where it is compiled (P1); the statement and its sources are as *A Place to Stand* gives them in its Chapter 24.
+  |       beneath, the section of the paper pointed to, NAMED (Chapter 24): 24.1 The Mollifier Proof (Analytic Number Theory)
+  |       | :1343 Conrey (1989) proved that more than two fifths of the nontrivial zeros are simple and on the critical line, using mollified mean-value estimates of ζ' on the critical line. The method compares ζ' against a mollifier — a short Dirichlet polynomial designed to cancel the erratic behavior of ζ. The siz...
+  |       | :1345 This approach uses only classical analytic number theory: mean-value theorems, approximate functional equations, and combinatorial sums. It knows nothing of mechanism enumeration, identity subspaces, or formation counts.
+  |   E -> P, at 6. How many zeros are known to be simple: - Every zero in the ranges computed is simple (*A Place to Stand*, Chapter 24).
+  |       beneath, the section of the paper pointed to, NAMED (Chapter 24): 24.1 The Mollifier Proof (Analytic Number Theory)
+  |       | :1343 Conrey (1989) proved that more than two fifths of the nontrivial zeros are simple and on the critical line, using mollified mean-value estimates of ζ' on the critical line. The method compares ζ' against a mollifier — a short Dirichlet polynomial designed to cancel the erratic behavior of ζ. The siz...
+  |       | :1345 This approach uses only classical analytic number theory: mean-value theorems, approximate functional equations, and combinatorial sums. It knows nothing of mechanism enumeration, identity subspaces, or formation counts.
+  |   E -> P, at References (a reference entry): *A Place to Stand*; *Weil Positivity Is Equivalent to the Riemann Hypothesis*; *The Epstein Control Object*; *Spectral Inertness*; *The Level Curves of the Real Part of ξ*: companion papers, cited by title.
+  |       beneath, the section of the paper pointed to, BY WORDS SHARED (15: cited, companion, control, curves, epstein, equivalent, hypothesis, level): For readers of the deposited edition
+  |       | :2046 This section is for a reader of the edition deposited in July 2026 (v5.10.2). It says what that edition stated that does not stand, and what is true. Nothing here changes a compiled statement; each item is a correction of the monograph's wording to what its mathematics and its Lean support.
+  |       | :2048 **The edition called the account a proof; the account locates the Hypothesis at one statement.** The deposited edition headed its central statement "Theorem (Riemann's Theorem)", spoke throughout of "the proof", and in the same pages named one premise on which the syllogism rests (its §27.3). That p...
+  |       | :2050 **The five paths converge; they are not independent.** The edition said five traditions identify σ = 1/2 "through disjoint machinery". Each identifies σ = 1/2 inside its own machinery, and three of them obtain it from the same reflection σ ↦ 1 − σ. They are five convergent identifications of the lin...
+  |   P -> E, at 20.5 Scope: On the line itself a zero of ζ′ is a zero of ζ (Spira); this is compiled at every height outside a short stretch, and at every height on one named numerical premise (*Simplicity of Riemann Zeros*, §2).
+  |       beneath, the section of the paper pointed to, NAMED (§2): 2. Simplicity as one statement about ζ′
+  |       | :23 **The simplicity statement** (M1). Every nontrivial zero of ζ has multiplicity one.
+  |       | :25 A zero of ζ is simple exactly when ζ′ does not vanish at it. For zeros on the line this can be turned into a statement about ζ′ alone, by a theorem of Spira (1969).
+  |       | :27 **Spira's statement on the line.** If ζ′ vanishes at a point of the line, then ζ vanishes there.
+  | ### (iii) terms defined in both glossaries: 3 (the entering defines 5, this paper 47) ; near, for the read: 1
+  |   Control  |  Control
+  |     E :160 The Epstein zeta function at discriminant −23, compiled as a control in SIDE-explicit-formula (*The Epstein Control Object*): a functional equation, no Euler product, and a zero off the line.
+  |     P :2114 A function at which the statement under test is known to be false, used to see whether a criterion or an argument tells it apart. This monograph's control is the Epstein zeta function of the form x² + xy + 6y², of discriminant −23: it has a functional equation, no Euler product, and a zero off the critical line (Chapter 17).
+  |   Simplicity statement  |  Simplicity statement
+  |     E :164 Every nontrivial zero of ζ has multiplicity one.
+  |     P :2180 Every nontrivial zero of ζ is simple; on the critical line, ξ′(ρ) ≠ 0 at every zero. A named premise of Part IV's strategy (§24.4). Its Lean name is `simplicity`.
+  |   Weil positivity on classK  |  Weil positivity on classK
+  |     E :166 The inequality compiled in SIDE-explicit-formula as equivalent to the Riemann Hypothesis (*Weil Positivity Is Equivalent to the Riemann Hypothesis*).
+  |     P :2192 For every test function of classK, the arithmetic side of the explicit formula is nonnegative. This is the located statement by its proper name; its Lean name is `h2_sign`. Its equivalence with the Riemann Hypothesis is Weil's criterion, compiled in both directions (`h2_sign_iff_rh`).
+  |   NEAR: E :166 Weil positivity on classK  |  P :2104 classK
+  | 
+## (6)(c) THE HEADINGS AND BOLD LEAD-INS, EACH READ FOR A COUNT THAT NAMES NOTHING: HEADINGS 14, BOLD LEAD-INS 33 ; WITH A COUNT WORD 10, listed for the seat`s read; one whose count names nothing is an item
+    :21 | HEADING | one | Simplicity as one statement about ζ′
+    :29 | LEAD-IN | 1 | Theorem 1
+    :33 | LEAD-IN | 2 | Theorem 2.
+    :45 | LEAD-IN | 3 | Theorem 3
+    :49 | LEAD-IN | Two | Two restatements, each compiled at its strength.
+    :57 | LEAD-IN | 4 | Theorem 4
+    :59 | LEAD-IN | 5 | Theorem 5
+    :71 | LEAD-IN | one | From families to one function.
+    :73 | LEAD-IN | Three | Three compiled statements keep simplicity apart.
+    :144 | HEADING | 2 | For readers of the edition of 2 October 2026
+## (6)(c) EACH SENTENCE OF THE BODY NAMING THE AUTHORS OF A REFERENCE LINE, BESIDE WHAT THE LINE SAYS WAS READ, for the seat`s read (a sentence that says a source lacks something, where the line does not say it was read whole, is an item): REFERENCE LINES 8 ; SENTENCES NAMING A SOURCE 14 ; WITH A VERB OF SAYING OR SHOWING 5 ; WITH A NEGATION, THE LINE NOT SAYING READ WHOLE 6 ; the authors read as tools/b779_refcompare.py`s (6), a name followed by a noun it names by eponym set aside
+    :11 [SAYS ; NEGATION, NOT READ WHOLE] Speiser's theorem gives the Hypothesis the matching form: ζ′ has no zero in the strip to the left of the line. || THE LINE :173 A. Speiser, *Geometrisches zur Riemannschen Zetafunktion*, Mathematische | NO READ STATED | -
+    :25 [NAMES] For zeros on the line this can be turned into a statement about ζ′ alone, by a theorem of Spira (1969). || THE LINE :175 R. Spira, *On the Riemann zeta function*, | NO READ STATED | -
+    :27 [NAMES] **Spira's statement on the line.** If ζ′ vanishes at a point of the line, then ζ vanishes there. || THE LINE :175 R. Spira, *On the Riemann zeta function*, | NO READ STATED | -
+    :29 [NAMES ; NEGATION, NOT READ WHOLE] At every height t with |t| outside the stretch from 6.28 to 6.30, Spira's statement holds at 1/2 + it, with no premise. || THE LINE :175 R. Spira, *On the Riemann zeta function*, | NO READ STATED | -
+    :33 [NAMES ; NEGATION, NOT READ WHOLE] **Theorem 2.** Granting Spira's statement on the line: every zero of ζ on the line is simple exactly when ζ′ has no zero on the line. || THE LINE :175 R. Spira, *On the Riemann zeta function*, | NO READ STATED | -
+    :35 [NAMES ; NEGATION, NOT READ WHOLE] If every zero on the line is simple and ζ′ vanished at a point of the line, then ζ would vanish there by Spira's statement, at a zero that is not simple. || THE LINE :175 R. Spira, *On the Riemann zeta function*, | NO READ STATED | -
+    :37 [NAMES ; NEGATION, NOT READ WHOLE] **Beside it: Speiser's theorem.** The Riemann Hypothesis holds exactly when ζ′ has no zero in the strip 0 < σ < 1/2 (Speiser 1934). || THE LINE :173 A. Speiser, *Geometrisches zur Riemannschen Zetafunktion*, Mathematische | NO READ STATED | -
+    :75 [NAMES ; NEGATION, NOT READ WHOLE] So the statement to which the account of location in *A Place to Stand* is carried does not see multiplicity, and does not imply simplicity. || THE LINE :177 *A Place to Stand*; *Weil Positivity Is | NO READ STATED | -
+    :82 [SAYS] the statement and its sources are as *A Place to Stand* gives them in its Chapter 24. || THE LINE :177 *A Place to Stand*; *Weil Positivity Is | NO READ STATED | -
+    :83 [SAYS] - Every zero in the ranges computed is simple (*A Place to Stand*, Chapter 24). || THE LINE :177 *A Place to Stand*; *Weil Positivity Is | NO READ STATED | -
+    :91 [SAYS] - **Where zeros are proved to be a spectrum.** Mazur and Wiles (1984) prove that the zeros of the p-adic L-functions of Kubota and Leopoldt are the eigenvalues of operators defined from class groups of cyclotomic fields. || THE LINE :172 B. Mazur and A. Wiles, *Class fields | NO READ STATED | -
+    :92 [SAYS] - **At Epstein zeta functions.** Stark (1967) proves that for an Epstein zeta function whose parameter k is large, every zero in a stated region up to height 2k is simple and, apart from two real zeros, on the line. || THE LINE :176 H. M. Stark, *On the zeros of | NO READ STATED | -
+    :93 [NAMES] - **In a spectral construction for ζ.** Connes, Consani and Moscovici (2025) build operators that are self-adjoint for each cut-off provided the lowest eigenvalue of a truncated form is simple, and they list that condition among their unproved steps. || THE LINE :170 A. Connes, C. Consani and H. Moscovici, | NO READ STATED | -
+    :97 [NAMES] Under the Hypothesis the mean of |ζ′(ρ)|² over the zeros up to height T is asymptotic to (log T)³/12 (Gonek 1984), so the root-mean-square size at height γ is of order (log γ)^(3/2). || THE LINE :171 S. M. Gonek, *Mean values of the | NO READ STATED | -
+## (f) THE AUTHOR`S WORD: one question, enter or not ((R392)(6)(d)); none of the six is inside and none enters on the word of 3 December 16:48; this tool enters nothing and decides nothing
+
+### ### **THE GATE FOR Simplicity of Riemann Zeros (SIMP): (a) HOLDS BY THE SCAN -- ORDER HOLDS, ABSENT NONE, IN OTHER WORDS 1, SEVEN COLUMNS 1, OTHER FORMS 0, STEMS 0, CONTRIBUTION LAST ; (b) HOLDS -- ROWS 26, REFUSED 0, NOT ON MAIN 0, A COMMIT WITH NO TAG 0 ; (c) FOR THE READ -- CITED THROUGH A PAPER READ 1, NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY 1, NOT READ 1, NOT READ AT CONTENT, BY THE BIBLIOGRAPHY 1, READ AT CONTENT, BY THE BIBLIOGRAPHY 3, TITLES IN ITALICS, NO AUTHOR NAMED 1 ; (b) BESIDE IT, THE BUILDER: REFUSED 0 ; (c) BESIDE IT, THE REFCOMPARE BANK: ROWS 8, NOT IN THE MAP 8 (SAYING READ 0), BODY WORKS 7 WITH NO REFERENCE LINE 1, [W10] NOT ITEMS 1, [W11] 0 ; LINE (c)`S ENTRIES OF ANOTHER KIND 4 ; (d) THE SUMMARY POINTERS 4 FOR THE SEAT`S READ ; (e) THE SWEEP AGAINST 12 PAPER(S) INSIDE BANKED, ITS SECTION AGAINST A PLACE TO STAND v7.1 QUOTED, 53 LINES ; (6)(c) HEADINGS AND BOLD LEAD-INS WITH A COUNT WORD 10, SENTENCES NAMING A SOURCE 14, SAYING 5, WITH A NEGATION NOT READ WHOLE 6, FOR THE SEAT`S READ ; (f) ONE QUESTION TO THE AUTHOR, ENTER OR NOT.**

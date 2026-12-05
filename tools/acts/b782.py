@@ -786,6 +786,8 @@ REQUIRED_BANKS = ('data/b782_author_words_preseal.txt',                         
                   'data/b782_editions.txt', 'data/b782_editions.json',                                      # ### Component 2, (5): the six editions by tools/b782_keys.py write (18:06:32Z), PLACE-papers fa71f577
                   'data/b782_ledgers.txt', 'data/b782_ledgers.json',                                        # ### Component 2, (5)(f): six REGISTRY blocks by tools/b782_ledgers.py write (18:13:3xZ), PLACE-papers 7df5c94c
                   'data/b782_refcompare.txt',                                                               # ### Component 3, (6)(b) line (c) and (7): tools/b782_refcompare.py write (18:24:4xZ)
+                  'data/b782_builder_check_SIMP.txt', 'data/b782_gate_SIMP.txt', 'data/b782_sweep_SIMP.txt',  # ### Component 3, gate 1: scratch ctl782.py SIMP (18:29:47Z), tools/b782_gate.py check SIMP --bank (18:30:21Z)
+                  'data/b782_gate_read_SIMP.txt',                                                           # ### Component 3, gate 1: the seat's read, 5 items
                   # ### each later bank of step zero and Components 1 to 4 is named here by the Edit tool after its tool has written it, never before ((R392)(2); b782, 2026-12-05)
                   # ### the template's standing banks follow the slot (checks.tpl :226-:227), the tuple closed there
 #⟪END⟫
