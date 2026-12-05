@@ -639,8 +639,8 @@ def next_line(pp=PP, act=NEXT_ACT, text=None):
 ACT_CURRENT = 'data/act_current.json'
 STANDING_DIR = 'tools/standing'         # ### the standing close toolset, versioned by tools/standing/VERSION, at v1.5.0 entering this act
 STANDING_COMMIT = 'd973955897'          # ### standing clauses v9 (b723's Component 1), binding this act whole (carried name)
-ACT_CURRENT_COMMIT = None         # ### data/act_current.json for b783 committed through the one-call tool ((R393)(3)), the scan in the call; its row the act's opening row
-STEPZERO = None             # ### b782's push capture with its closing push appended (data/b782_relay_push-b782-preroot_push_out.txt) and data/b783_address_scan_commits.txt begun by b782's closing route, left for this step and placed by it on the author's word of step zero, committed with step zero's banks ((R393)(3)); set when committed
+ACT_CURRENT_COMMIT = 'e5064199'         # ### data/act_current.json for b783 committed through the one-call tool ((R393)(3)), the scan in the call; its row the act's opening row: step 1, 23:08:49Z
+STEPZERO = 'e5064199'             # ### b782's push capture with its closing push appended (data/b782_relay_push-b782-preroot_push_out.txt) and data/b783_address_scan_commits.txt begun by b782's closing route, left for this step and placed by it on the author's word of step zero, committed with step zero's banks ((R393)(3)); set when committed: both in the opening row, step 1 (23:08:49Z), each named by one line of data/b783_stepzero.txt
 # ### b766: b765's carried files, each committed alone through the one-call tool ((R376)(3)), in the order made: (commit, step, the files);
 # ### tools/mirror_prevbuild.json NOT CARRIED: its working bytes equal HEAD's (git status, 06:56Z), so no add and no commit; b765's eight
 # ### push captures wait on [K23] in Component 1, each holding the account; data/b764_hook_refusals.txt and data/b765_hook_refusals.txt stay
@@ -681,7 +681,7 @@ STEPZERO_LATE = None
 STEPZERO_HASHES = None
 STEPZERO_PREVBUILD = None   # ### set from git status at step zero: tools/mirror_prevbuild.json read against HEAD
 STEPZERO_REFUSALS = ()   # ### b783: data/b783_hook_refusals.txt, begun by this act's hook at its first refusal (none before the opening row), never staged; the refusals banks of earlier acts stay as they were left, (R393) naming none of them
-STEPZERO_SCAN = ''   # ### b783: data/b783_address_scan_commits.txt, begun by b782's closing route and appended by this act's commits, set to the opening row's commit when made
+STEPZERO_SCAN = 'e5064199'   # ### b783: data/b783_address_scan_commits.txt, begun by b782's closing route and appended by this act's commits, set to the opening row's commit when made (step 1, 23:08:49Z)
 STEPZERO_SCAN_B770 = '8cea6031'   # ### b770: data/b770_address_scan_commits.txt as b769's closing step-row commit began it, with this act's step-zero runs, committed alone, step 5 (21:04:01Z)
 STEPZERO_SCAN_B769 = 'aea820a4'   # ### b769: data/b769_address_scan_commits.txt as b768's closing step-row commit began it, with this act's step-zero runs, committed alone, step 3 (17:56:12Z)
 STEPZERO_SCAN_B768 = 'a300b357'   # ### b768: data/b768_address_scan_commits.txt as b767's closing step-row commit began it, with this act's step-zero runs, committed alone, step 3 (13:07:20Z)
@@ -767,7 +767,7 @@ B714_RECORD = 'ab7a8cf5'     # ### the last record commit (relay), b775's; b776 
 B714_ROOT = '8d421394f7737eed247119b34307f191b38498d9818b3ec13dd786dd7a7fc6f1'   # ### the last root, b782's, data/act_roots.txt's last row
 B723_ROOT_BANKS = '9edd6690'  # ### the last root commit, b782's, the banks its root rode with
 # ### later stages: the commits of the components, read from the logs after each was made (None until made)
-C1_STANDING = None           # ### (R393)(2): the kernel route for b783 at step zero, a standing repair with its control planted, before any kernel write; set when committed
+C1_STANDING = '72db4bf3'           # ### (R393)(2): the kernel route for b783 at step zero, a standing repair with its control planted, before any kernel write; set when committed: v1.40.5 at step 4, 23:29:14Z
 C2_CHECK29 = None   # ### b783: no check 29 at this act; b777's (its tool, its commit and its bank) stands in git at tools/b777_worklist.py
 # ### (R382)(4), (5): the act's 22 commits under tools/standing/, v1.39.0 to v1.39.21, oldest first, each carrying VERSION (scratch
 # ### facts772c4.py, 14:03:49Z); b772, Component 4 (the Edit tool, 2026-11-29): set where step zero left None
@@ -847,7 +847,7 @@ DIFFERS_LINE = None   # ### LEFT EMPTY BY (R385)(6): no DIFFERS entry, (6) namin
 ERRATA_LINE = None   # ### b783: (R393) orders no ERRATA line; the ledger lines of (10) go to BIBLIOGRAPHY, THE_METHOD_CANON.md and OPEN_TRAILS
 ERRATA_LINE_B769 = 1163   # ### b769's: E-2026-11-25-1 at ERRATA :1163 (group c3, PLACE-papers 5111e451), kept beside, read by nothing
 ERRATA_LINE_B764 = 1149   # ### b764 (R374)(9)(a): [E1], E-2026-11-21-1, at ERRATA's end from :1149, PLACE-papers 772d5cf0, kept beside
-C2_PLAN_FIRST = None   # ### (R393)(3): the price table at step zero, each part of (4) priced in lines and dispatches; set as made
+C2_PLAN_FIRST = '4c85f5b5'   # ### (R393)(3): the price table at step zero, each part of (4) priced in lines and dispatches; set as made: data/b783_price.txt and .json at step 3 (23:25:30Z), written by tools/b783_price.py committed at step 2 (2de1fd27) before its run
 C2_RELAY = None   # ### the last of Component 2's relay commits
 # ### (R366)(4): each tool of the map beside its banks -- (name, generator, the generator's commits before the bank, bank, the bank's commit)
 C2_MAP = (('the constellation rerun', 'tools/b783_constellation.py', ('3e112065', 'd2f78fab', '16ba8fbb', 'e4701c5f'),
@@ -1746,7 +1746,7 @@ CHAIN_WORDS_B765 = ({'c1': 'the c1 route with b770`s findings after its lock and
 # ### carrying its row and its control, the control's verdict line in data/b765_repair_controls.txt), read from data/b765_repairs.txt, the
 # ### controls bank's feet and the step rows (scratch steprows765.py, 15:3xZ); [R4] has no row in the repairs bank, its control alone, as
 # ### b764's [R7]
-STANDING_REPAIRS = ()   # ### b783 (R393)(2): the kernel route for the act at step zero, a standing repair with its control planted, before any kernel write; (key, version, commit, the commit carrying its control, the control's verdict line), set as made
+STANDING_REPAIRS = (('route', 'v1.40.5', '72db4bf3', None, 32),)   # ### b783 (R393)(2): the kernel route for the act at step zero, a standing repair with its control planted, before any kernel write; (key, version, commit, the commit carrying its control, the control's verdict line in data/b783_repair_controls.txt), set as made: the repair at step 4 (72db4bf3, 23:29:14Z), its control committed before its first run at step 3 (4c85f5b5), read at 23:29:49Z AS WANTED (BEFORE 4c85f5b5 THE FAULT READ, AFTER 72db4bf3 CLEAN); the commit carrying the bank set when made
 STANDING_REPAIRS_B770 = (('[K31]', 'v1.38.31', '60e769a5', '99a723a1', 26), ('[K32]', 'v1.38.32', '75a8c747', '4f318345', 49), ('[K33]', 'v1.38.33', '9432d7ce', '0e99a945', 70))   # ### b770 (R380)(8): [K31] (steps 16-17), [K32] (steps 20-21), [K33] (steps 24-25); [K32] and [K33] appended as made, three commits of tools/standing/, each (key, version, commit, the commit carrying its row and its control, the control's verdict line in data/b770_repair_controls.txt), set as made
 STANDING_REPAIRS_B769 = (('[K29]', 'v1.38.29', '48ccc5c7', '28be31c6', 32), ('[K30]', 'v1.38.30', '84333f27', 'b2982d66', 53))   # ### b769 (R379)(8): [K29] (steps 10-11, Component 1) and [K30] (steps 20-21, Component 2, after (4)(b)'s control read as wanted), two commits of tools/standing/; each (key, version, commit, the commit carrying its row and its control, the control's verdict line in data/b769_repair_controls.txt), b768's form
 STANDING_REPAIRS_B768 = (('[K26]', 'v1.38.26', '70aefe23', 'ec61c120', 31), ('[K27]', 'v1.38.27', '690c4238', 'b5e8b01c', 62),
@@ -2091,7 +2091,7 @@ PIN_BUILDS = ('SIDE-simplicity',)
 PIN_CARRIED = ('SIDE-archimedean', 'SIDE-grh-transfer', 'SIDE-interfaces', 'SIDE-kernel', 'SIDE-lv-conservation', 'SIDE-rcurve',
                'SIDE-simplicity', 'SIDE-spinor', 'SIDE-trivium')
 PIN_TO_NEXT = ()
-MAX_DISPATCHES = 0        # ### b783 step zero, (R393)(3), (15): the dispatch cap set at the price table, before any dispatch, from its upper count across SIDE-explicit-formula, SIDE-kernel and SIDE-lv-conservation (b774's form); before the table: 0, so that no dispatch runs before the table; SIDE-fano-darkness built at the seat, no dispatch
+MAX_DISPATCHES = 16        # ### b783 step zero, (R393)(3), (15): the dispatch cap set at the price table, before any dispatch, from its upper count across SIDE-explicit-formula, SIDE-kernel and SIDE-lv-conservation (b774's form): data/b783_price.txt DISPATCHES 7 to 16, CAP 16 (SIDE-explicit-formula 2 to 7, SIDE-lv-conservation 1 to 2, SIDE-kernel 1 to 4, the prints 3); SIDE-fano-darkness built at the seat, no dispatch
 MAX_DISPATCHES_B770 = 40        # ### b770 step zero, (R380)(4), (9), N1: at most 40 dispatches of SIDE-explicit-formula, as at b768 -- at most 36 with the restore on, and with the restore off the closing build and one repeat of it where it stopped under the hold; no cap by price row; no planted build
 MAX_DISPATCHES_B769 = 0        # ### b769 step zero, (R379)(9), N1: the dispatch cap 0, no dispatch of any kernel at this act; the kinds of b768's cap, its refused-send pins and its restore-off items not carried
 MAX_DISPATCHES_B768 = 40        # ### b768 step zero, (R378)(4), (9), N1: at most 40 dispatches of SIDE-explicit-formula -- at most 36 with the restore on, and with the restore off the closing build and one repeat of it where it stopped under the hold; the trial's kind of b767 not used; no cap by price row; no planted build
@@ -2172,7 +2172,7 @@ EF_BRANCHES_ENTERING = ('01fd33c2d7dc62d4702b075de3dda9253c5c2f87', '0395f15d3b2
 # ### (restore off, route (i)); a repeat appended where the closing build stops under the hold (set at Component 4, events (106))
 EF_RUNS = ()   # ### b783 (R393)(4)(a), (c), (h), (j)(ii), (6): SIDE-explicit-formula's dispatches by run id, in their order, set as dispatched
 SK_RUNS = ()   # ### b783 (R393)(4)(d), (e), (f), (i), (j)(i), (6): SIDE-kernel's dispatches by run id, in their order, set as dispatched; b774's three stand in git at tools/b774_worklist.py
-LV_RUNS = ()   # ### LEFT EMPTY BY (R385)(11): nothing built and no dispatch, so no run of SIDE-lv-conservation (b775, Component 4, the Edit tool, defect (v): b774's three runs stood here, kept as LV_RUNS_B774)
+LV_RUNS = ()   # ### b783 (R393)(4)(b), (g), (6): SIDE-lv-conservation's dispatches by run id, in their order, set as dispatched (step zero, the Edit tool: where b775's words stood). b775's words: LEFT EMPTY BY (R385)(11): nothing built and no dispatch, so no run of SIDE-lv-conservation (b775, Component 4, the Edit tool, defect (v): b774's three runs stood here, kept as LV_RUNS_B774)
 SK_RUNS_B774 = (46682886113, 46700088466, 46701732874)   # ### b774 (L)(b), (4)(e), (L)(m), (8): SIDE-kernel's dispatches by run id, in their order: 2 row 1 and the engine at 91c599e2 KERNEL; 5 the statement file at 4705c562 KERNEL; 6 the prints at main 4705c562 KERNEL
 LV_RUNS_B774 = (46706604161, 46709233442, 46710880513)   # ### b774 (6), (5)(e), (8): SIDE-lv-conservation's dispatches by run id, in their order: 7 the port at 30adba6c KERNEL; 8 the root files at 803b29d6 KERNEL; 9 the prints at main 803b29d6 KERNEL
 EF_RUNS_B770 = (45922049731, 45927530723, 45929106349, 45930524580, 45931997405, 45933086394, 45933637198, 45935483550)   # ### b770 (R380)(4), N1: the act's dispatches of SIDE-explicit-formula by run id, in their order, as rowed in data/b770_dispatch_rows.json (8 rows of kind dispatch, read by scratch ceilfacts770.py 06:22:40Z): 1-6 the steps (b) to (g) with the restore on at 1b413384, c8913190, 5e1c7b72, 97d7285b, b34fdb2e and cc2f3ba8, each COMPILED; 7 the closing build from source at cc2f3ba8 (restore off, route (i)) and 8 its one repeat, each STOPPED UNDER THE HOLD, [C11] (events (72)-(90)); set at Component 5 by the Edit tool, where the carry left it empty
