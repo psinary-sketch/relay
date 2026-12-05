@@ -139,6 +139,147 @@
     ],
     "as_wanted": true
    }
+  },
+  "BAL": {
+   "stage": {
+    "at": "2026-12-05T19:05:58Z",
+    "rc": 0,
+    "edition": "phase1.5/spectral/BALANCE_AND_POSITIVITY_v1_0_1.md",
+    "name": "BALANCE_AND_POSITIVITY_v1_0_1.md",
+    "from_head": "6adf906b1736af76b00aacc5128a68784f8545dd",
+    "staged_equal": true,
+    "builders": [
+     {
+      "builder": "build_lean_map.py",
+      "rc": 0,
+      "verdict": "### ### **THE MAP OF LEAN: PAPERS 14 ; TABLES 21 ; ROWS 380 ; DECLARATIONS 274 ; CITATIONS 442, BY A SECOND METHOD 442, EQUAL ; REFUSED 0 ; WRITTEN.**",
+      "lines": [
+       "### ### **THE MAP OF LEAN: PAPERS 14 ; TABLES 21 ; ROWS 380 ; DECLARATIONS 274 ; CITATIONS 442, BY A SECOND METHOD 442, EQUAL ; REFUSED 0 ; WRITTEN.**"
+      ],
+      "as_wanted": true
+     },
+     {
+      "builder": "build_paper_map.py",
+      "rc": 0,
+      "verdict": "### ### **THE MAP BETWEEN PAPERS: PAPERS 14 ; POINTERS 483, INWARD 168, OUTWARD 315 ; BY A SECOND METHOD 483, EQUAL ; WRITTEN.**",
+      "lines": [
+       "  the yield: italic spans 511 ; title-like 237, and whole titles in another case 0 ; heads, lines of their own and steps 14 ; reference entries 261 (inward 18, outward 243, to the paper itself 0) ; short forms 13 ; ambiguous 0 ; rows 483 (inward 168, outward 315) ; by a second method 483",
+       "### ### **THE MAP BETWEEN PAPERS: PAPERS 14 ; POINTERS 483, INWARD 168, OUTWARD 315 ; BY A SECOND METHOD 483, EQUAL ; WRITTEN.**"
+      ],
+      "as_wanted": true
+     }
+    ],
+    "kind": "addition",
+    "removed": null,
+    "word": {
+     "bank": "data/b782_author_answers.txt",
+     "carrier": "data/b782_put_2.json",
+     "clause": "(6)(d)"
+    },
+    "gate_bank": "data/b782_gate_BAL.txt",
+    "placed": null,
+    "papers_in_index": [
+     "A_Place_to_Stand_v7_1.md",
+     "BALANCE_AND_POSITIVITY_v1_0_1.md",
+     "Exhaustive_Enumeration_v3_1.md",
+     "ONE_PAGE_PROOF_v3_1.md",
+     "PATHS_TO_THE_CRITICAL_LINE_v1_4.md",
+     "SIMPLICITY_OF_RIEMANN_ZEROS_v2_0_1.md",
+     "Seven_Mechanism_Classes_v5_0.md",
+     "Silence_of_Foundations_v3_1.md",
+     "Spectral_Inertness_v3_1.md",
+     "THE_EPSTEIN_CONTROL_OBJECT_v1_1.md",
+     "THE_RESIDUE_OF_RH_v2_4.md",
+     "THE_UNCONDITIONAL_SURROUND_v1_3.md",
+     "Third_Identity_Element_v4_0.md",
+     "Which_Structure_Confines_v3_1_0.md"
+    ],
+    "papers_want": 14,
+    "maps_rebuilt_to_their_blobs": [],
+    "items": [
+     {
+      "name": "BALANCE_AND_POSITIVITY_v1_0_1.md",
+      "bytes": 24904,
+      "sha256": "503b31792b4e4e077d02524723f2b26c15800a1358330a5a47e4aa843c0228eb",
+      "blob": "edd4db281e9394e079b61f6d22bfaffa24bcca5e"
+     },
+     {
+      "name": "MAP_BETWEEN_PAPERS.md",
+      "bytes": 150754,
+      "sha256": "1c6cc2734cb09cb8b74490bbbc13a848a9b695b1bbac0c65b531497b5cb898b3",
+      "blob": "dc835b67256caad93763015312f3aa9296ccf2a4"
+     },
+     {
+      "name": "MAP_OF_LEAN.md",
+      "bytes": 119548,
+      "sha256": "be46b511d7819b44b8fbabf42ccf5cd44acbb723be213675da5bab221cdbb5c8",
+      "blob": "c6d7e288d6a5fae39c89cd560dbc1b2dfafbf544"
+     }
+    ]
+   },
+   "commit": {
+    "at": "2026-12-05T19:06:05Z",
+    "rc": 0,
+    "sha": "b1c1a03d69f5bc4c5b9118f55d071abe4e9851ba",
+    "parent": "6adf906b1736af76b00aacc5128a68784f8545dd",
+    "subject": "Entered by the gate: Balance and Positivity (BALANCE_AND_POSITIVITY_v1_0_1.md), added; MAP_OF_LEAN.md and MAP_BETWEEN_PAPERS.md rebuilt whole by the builders committed here",
+    "subject_equal": true,
+    "noreply": true,
+    "branch": "push-b782-safe"
+   },
+   "readback": {
+    "at": "2026-12-05T19:06:28Z",
+    "remote_main": "b1c1a03d69f5bc4c5b9118f55d071abe4e9851ba",
+    "equal": true,
+    "visibility": "PRIVATE",
+    "private": true,
+    "tree": [
+     "A_Place_to_Stand_v7_1.md",
+     "BALANCE_AND_POSITIVITY_v1_0_1.md",
+     "Exhaustive_Enumeration_v3_1.md",
+     "GATE.md",
+     "MAP_BETWEEN_PAPERS.md",
+     "MAP_OF_LEAN.md",
+     "ONE_PAGE_PROOF_v3_1.md",
+     "PATHS_TO_THE_CRITICAL_LINE_v1_4.md",
+     "SIMPLICITY_OF_RIEMANN_ZEROS_v2_0_1.md",
+     "Seven_Mechanism_Classes_v5_0.md",
+     "Silence_of_Foundations_v3_1.md",
+     "Spectral_Inertness_v3_1.md",
+     "THE_EPSTEIN_CONTROL_OBJECT_v1_1.md",
+     "THE_RESIDUE_OF_RH_v2_4.md",
+     "THE_UNCONDITIONAL_SURROUND_v1_3.md",
+     "Third_Identity_Element_v4_0.md",
+     "Which_Structure_Confines_v3_1_0.md",
+     "build_lean_map.py",
+     "build_paper_map.py"
+    ],
+    "blobs": {
+     "BALANCE_AND_POSITIVITY_v1_0_1.md": "EQUAL",
+     "MAP_BETWEEN_PAPERS.md": "EQUAL",
+     "MAP_OF_LEAN.md": "EQUAL"
+    },
+    "extra": [],
+    "removed": null,
+    "removed_absent": true,
+    "papers_inside": [
+     "A_Place_to_Stand_v7_1.md",
+     "BALANCE_AND_POSITIVITY_v1_0_1.md",
+     "Exhaustive_Enumeration_v3_1.md",
+     "ONE_PAGE_PROOF_v3_1.md",
+     "PATHS_TO_THE_CRITICAL_LINE_v1_4.md",
+     "SIMPLICITY_OF_RIEMANN_ZEROS_v2_0_1.md",
+     "Seven_Mechanism_Classes_v5_0.md",
+     "Silence_of_Foundations_v3_1.md",
+     "Spectral_Inertness_v3_1.md",
+     "THE_EPSTEIN_CONTROL_OBJECT_v1_1.md",
+     "THE_RESIDUE_OF_RH_v2_4.md",
+     "THE_UNCONDITIONAL_SURROUND_v1_3.md",
+     "Third_Identity_Element_v4_0.md",
+     "Which_Structure_Confines_v3_1_0.md"
+    ],
+    "as_wanted": true
+   }
   }
  },
  "branch": {
@@ -149,5 +290,5 @@
   "branch": "push-b782-safe",
   "as_wanted": true
  },
- "at": "2026-12-05T18:51:04Z"
+ "at": "2026-12-05T19:06:28Z"
 }
