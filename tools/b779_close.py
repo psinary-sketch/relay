@@ -469,8 +469,8 @@ def waits():
         ans = list(h['answers'].values())[0] if h and h['answers'] else None
         out.append(dict(k=k, header=q['header'], put=j['at'], ask=ask, push=push, start=start, end=end,
                         from_push=secs(push, end) if (push and end) else None, from_q=secs(ask, end) if (ask and end) else None,
-                        cut_push=int((ts(end) - ts(push)).total_seconds()) if (push and end) else None,
-                        cut_q=int((ts(end) - ts(ask)).total_seconds()) if (ask and end) else None,
+                        prec_push=(tsf(end) - tsf(push)).total_seconds() if (push and end) else None,
+                        prec_q=(tsf(end) - tsf(ask)).total_seconds() if (ask and end) else None,
                         hours=round(hours(start, end), 2) if end else None, answer=ans, asked=len(hits), events=evs.get(k)))
     return out
 
@@ -955,13 +955,13 @@ def closing(mode):
     L += ['### THE WAITS FOR THE AUTHOR`S WORD: question | header | the push`s capture | asked | answered | from the push | from the question | the events bank`s two figures']
     for w in W:
         e_ = w['events']
-        # ### the events bank took some waits from the times cut to the second and some from the whole times (the second dry): a figure
-        # ### equal to either is read as the bank's, and the label says which
+        # ### the events bank took its waits to the second, some cut and some rounded (the second and third dries): a figure within one
+        # ### second of the wait from the whole times is the bank's, and the label says where the bank cut where this page rounds
         if e_ and e_[0] == w['from_push'] and e_[1] == w['from_q']:
             agree = 'AGREES'
-        elif e_ and e_[0] in (w['from_push'], w['cut_push']) and e_[1] in (w['from_q'], w['cut_q']):
-            agree = 'AGREES, THE BANK`S %s FROM THE TIMES CUT TO THE SECOND' % ' AND '.join(
-                x for x, y, z in (('FIRST', e_[0] != w['from_push'], 0), ('SECOND', e_[1] != w['from_q'], 1)) if y)
+        elif e_ and w['prec_push'] is not None and abs(e_[0] - w['prec_push']) < 1.0 and abs(e_[1] - w['prec_q']) < 1.0:
+            agree = 'AGREES WITHIN THE SECOND, THE BANK CUTTING %s WHERE THIS PAGE ROUNDS' % ' AND '.join(
+                x for x, y in (('THE FIRST', e_[0] != w['from_push']), ('THE SECOND', e_[1] != w['from_q'])) if y)
         else:
             agree = 'DIFFERS'
         L.append('  q%d %-12s %s %s %s %-14s %-14s ; events: %s' % (w['k'], w['header'], (w['push'] or 'none before it')[11:19] if w['push'] else 'none before it',
