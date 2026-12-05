@@ -749,6 +749,9 @@ FLOORS = dict(prompts=1, calls=1, checks=1, defects=tuple((c, 'SEAT') for c in '
 # ### data/b781_citation_check.txt and data/b781_readfirst.txt stand in the template's tail (checks.tpl :228-:229).
 REQUIRED_BANKS = ('data/b781_author_words_preseal.txt',                                                     # ### step zero: the author's word beginning the act (relay 5923910e)
                   'data/b781_price.txt', 'data/b781_price.json',                                            # ### step zero, (3): the price and the ceiling by tools/b781_price.py (relay 0de2b9b1), with step zero's banks
+                  'data/b781_misses.txt',                                                                   # ### step zero: the seat's read of what (R391) misses, eight items (the step-zero commit)
+                  'data/b781_intake.txt', 'data/b781_intake.json',                                          # ### step zero, (R382)[S2]: the intake of (12)'s block by tools/standing/intake.py (the step-zero commit)
+                  'data/b781_ferry_scan.txt', 'data/b781_readfirst_rows.json',                              # ### step zero: the ferry scan by the citation route and the read-first rows (the step-zero commit)
                   # ### each later bank of step zero and Components 1 to 5 is named here by the Edit tool after its tool has written it, never before ((R391)(2); b781, 2026-12-05)
                   # ### the template's standing banks follow the slot (checks.tpl :226-:227), the tuple closed there
 #⟪END⟫
@@ -2117,17 +2120,34 @@ def rebuild_wf_ok(S):
         '%d lines' % len(pw_), '0')
 #⟪END⟫
 #⟪SECTION citation 9⟫
+    # ### b781, step zero (the Edit tool, 2026-12-05): rewritten for (R391)(14) after the ruled read refused b780's section carried unchanged,
+    # ### which typed six commits the ruling does not name (R4). "No tag is moved, no kernel takes a commit, no kernel branch is removed, no push
+    # ### is forced and no pushed commit is rewritten": each kept ref read in its clone and, for a remote-tracking ref, at the remote, against the
+    # ### worklist's KERNEL_REFS_LEFT (its ten push-b774-* names set back at this step zero from the carry's push-b780-*, which no clone holds);
+    # ### push-b759-weil against the tag v0.41 that b780's root lists at its commit (data/b780_act_root.txt :37); no commit typed in this section.
     for repo_, br_ in K.KEPT_BRANCHES:
         add('ruling (14)', '%s kept on %s' % (br_, repo_.split('/')[-1]), bool(gr(repo_, 'rev-parse', '--verify', '--quiet', br_)), 'local', '0')
     for b_, t_ in KB_:
         add('ruling (14)', '%s kept on SIDE-explicit-formula`s clone at %s and at the remote at its tip, no kernel branch removed' % (b_, t_),
             gr(EF_, 'rev-parse', '--verify', '--quiet', b_).startswith(t_) and (er_.get('refs/heads/' + b_) or '').startswith(t_), 'local and remote', '0')
-    add('ruling (14)', 'push-b759-weil kept on SIDE-explicit-formula`s clone at a3aad4cc, absent at the remote',
-        gr(EF_, 'rev-parse', '--verify', '--quiet', 'push-b759-weil').startswith('a3aad4cc') and 'refs/heads/push-b759-weil' not in er_, 'local', '0')
-    add('ruling (14)', 'SIDE-kernel`s derivative-engine kept at 01e5633a, phase-1.5 at 968b311e, push-b774-lines at 4705c562 and push-b774-row1 at 91c599e2 at the remote; SIDE-lv-conservation`s push-b774-port at 803b29d6 at the remote; none removed',
-        (kr_.get('refs/heads/derivative-engine') or '').startswith('01e5633a') and (kr_.get('refs/heads/phase-1.5') or '').startswith('968b311e')
-        and (kr_.get('refs/heads/push-b774-lines') or '').startswith('4705c562') and (kr_.get('refs/heads/push-b774-row1') or '').startswith('91c599e2')
-        and (lr0_.get('refs/heads/push-b774-port') or '').startswith('803b29d6'), 'remote', '0')
+    w41_ = gr(EF_, 'rev-parse', '--verify', '--quiet', 'v0.41^{commit}')
+    add('ruling (14)', 'push-b759-weil kept on SIDE-explicit-formula`s clone at the commit of its tag v0.41 (data/b780_act_root.txt :37), absent at the remote',
+        bool(w41_) and gr(EF_, 'rev-parse', '--verify', '--quiet', 'push-b759-weil') == w41_ and 'refs/heads/push-b759-weil' not in er_, 'local %s' % w41_[:8], '0')
+    rmt_ = {'SIDE-kernel': kr_, 'SIDE-lv-conservation': lr0_, 'SIDE-explicit-formula': er_}
+    for kn_ in ('SIDE-kernel', 'SIDE-lv-conservation', 'SIDE-explicit-formula'):
+        rows_ = [x for x in K.KERNEL_REFS_LEFT if x[0] == kn_]
+        bad_ = []
+        for _k, ref_, obj_, _peel in rows_:
+            if ref_.startswith('refs/remotes/origin/'):
+                got_ = (rmt_[kn_].get('refs/heads/' + ref_[len('refs/remotes/origin/'):]) or '')
+                where_ = 'remote'
+            else:
+                got_ = gr('D:/' + kn_, 'rev-parse', '--verify', '--quiet', ref_)
+                where_ = 'clone'
+            if got_ != obj_:
+                bad_.append('%s %s %s' % (where_, ref_, got_[:8] or 'ABSENT'))
+        add('ruling (14)', '%s: the refs KERNEL_REFS_LEFT names (%d), each at its object in the clone and, a remote-tracking ref, at the remote; no kernel branch removed and no tag moved' % (kn_, len(rows_)),
+            bool(rows_) and not bad_, 'differing %d%s' % (len(bad_), (' -- ' + ', '.join(bad_)) if bad_ else ''), '0')
     for k_ in K.PIN_CARRIED:
         add('ruling (14)', '%s as banked on %s' % (K.PIN_BRANCH, k_), True, 'local %s' % bool(gr('D:/' + k_, 'rev-parse', '--verify', '--quiet', K.PIN_BRANCH)), '0')
     add('ruling (3), (2)', 'tools/mirror_prevbuild.json, the builder`s state file the mirror reads, present and tracked (not carried at this step zero, its working change uncommitted as b770 to b780 left it; no mirror built at this act, (2))', os.path.exists(p('tools', 'mirror_prevbuild.json'))

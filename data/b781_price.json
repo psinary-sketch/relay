@@ -1,0 +1,314 @@
+{
+ "at": "2026-12-05T14:36:42Z",
+ "ceiling_h": 10.0,
+ "tool_by_h": 2.0,
+ "controls_by_h": 3.0,
+ "edition_by_h": 3.0,
+ "gate_begin_by_h": 8.0,
+ "opening_row": "2026-12-05T14:01:53Z",
+ "opening_row_reading": "the act`s first step row, relay 5923910e (data/act_current.json`s commit); the registration committed at b779 and not again",
+ "tool_committed": "relay cd04944d at 2026-12-05T14:30:05Z (step row 2), its print repaired at 4a7da01f 14:32:09Z (step row 3)",
+ "controls_read": "C1 14:31:20Z, C2 14:32:47Z (again after the print repair), C3 14:33:31Z, each AS WANTED (data/b781_ladder_units.jsonl)",
+ "own_units": {
+  "q0 1024 N 240 prec 1628": 24,
+  "zeta 5 N 240 prec 278": 9,
+  "zeta 9 N 240 prec 398": 10
+ },
+ "spent_h": 0.58,
+ "lo_sum_h": 3.5,
+ "hi_sum_h": 11.64,
+ "begin_lo": {
+  "step zero": 0.58,
+  "(1)": 0.88,
+  "(5)": 0.98,
+  "(6)(a)": 1.13,
+  "(4)(e) N240": 1.21,
+  "(4)(e) sign": 1.28,
+  "(4)(e) N480": 1.3,
+  "(4)(f)-(h)": 1.6,
+  "(6)": 1.9,
+  "(6)(e)": 2.3,
+  "(8)": 2.4,
+  "close": 2.5
+ },
+ "begin_hi": {
+  "step zero": 0.58,
+  "(1)": 1.38,
+  "(5)": 1.78,
+  "(6)(a)": 2.38,
+  "(4)(e) N240": 2.78,
+  "(4)(e) sign": 3.15,
+  "(4)(e) N480": 3.24,
+  "(4)(f)-(h)": 6.44,
+  "(6)": 7.24,
+  "(6)(e)": 8.74,
+  "(8)": 9.24,
+  "close": 9.64
+ },
+ "end_lo_h": 3.5,
+ "end_hi_h": 11.64,
+ "late_lo": [],
+ "late_hi": [],
+ "dropped": [],
+ "waits_inside": true,
+ "margin_for_waits_lo_h": 6.5,
+ "dispatches": [
+  0,
+  0
+ ],
+ "rows": [
+  {
+   "key": "step zero",
+   "component": "0",
+   "what": "the rest of step zero: the act module`s citation sections and REQUIRED_BANKS, the readfirst bank, the citation check and the ferry scan, the intake, this table, the misses, events, defects and step-zero banks and their commit",
+   "lines": "about seven banks",
+   "lo_h": 0.3,
+   "hi_h": 0.8,
+   "kind": "flat",
+   "summed": true,
+   "like": {
+    "act": "b780",
+    "rows": [
+     2,
+     5
+    ],
+    "commits": [
+     "c827da87",
+     "2f03de87"
+    ],
+    "hours": 0.41,
+    "span": "b780 rows 2 to 5, 08:00:43 to 08:25:06"
+   }
+  },
+  {
+   "key": "(1)",
+   "component": "1",
+   "what": "b780 at its weight and the corrigendum (bi) to (bn), one line each in the corrigendum bank, and the corrigenda row for b780",
+   "lines": "6 lines ; 1 row",
+   "lo_h": 0.1,
+   "hi_h": 0.4,
+   "kind": "flat",
+   "summed": true,
+   "like": {
+    "act": "b780",
+    "rows": [
+     13,
+     14
+    ],
+    "commits": [
+     "c828811b",
+     "aa2de789"
+    ],
+    "hours": 0.39,
+    "span": "b780 rows 13 to 14, 09:11:30 to 09:35:01"
+   }
+  },
+  {
+   "key": "(5)",
+   "component": "2",
+   "what": "THE KEYS TOOL tools/b781_keys.py, b779`s under this act`s name, committed before its run: part 2`s 9 keys in one paper, each anchor found once or the key returned, the composition against 293,739 bytes, 57cfe0e0, the edition written beside v7_0 and read back, the papers` commit; one REGISTRY block and one ERRATA line",
+   "lines": "keys 9 ; one edition ; 2 ledger entries",
+   "lo_h": 0.15,
+   "hi_h": 0.6,
+   "kind": "edition",
+   "summed": true,
+   "like": {
+    "act": "b780",
+    "rows": [
+     6,
+     9
+    ],
+    "commits": [
+     "0aef7d7d",
+     "a0738808"
+    ],
+    "hours": 0.13,
+    "span": "b780 rows 6 to 9, 08:26:16 to 08:34:10"
+   }
+  },
+  {
+   "key": "(6)(a)",
+   "component": "2",
+   "what": "THE LEAN MAP BUILDER in its check mode over the gated clone with v7.1 in v6.1`s place, as the controls of data/b780_halt.txt ran it, before any question; nothing written",
+   "lines": "one check",
+   "lo_h": 0.08,
+   "hi_h": 0.4,
+   "kind": "flat",
+   "summed": true,
+   "like": {
+    "act": "b780",
+    "rows": [
+     12,
+     13
+    ],
+    "commits": [
+     "6f550a4d",
+     "c828811b"
+    ],
+    "hours": 0.08,
+    "span": "b780 rows 12 to 13, 09:06:55 to 09:11:30"
+   }
+  },
+  {
+   "key": "(4)(e) N240",
+   "component": "3",
+   "what": "THE RUNS AT N = 240, the ten count windows at Q0, zeta_K and zeta (28 units left), both sectors, each unit priced at this act`s own units, 9 to 24 s",
+   "lines": "28 units",
+   "lo_h": 0.07,
+   "hi_h": 0.37,
+   "kind": "run240",
+   "summed": true,
+   "like": {
+    "act": "-",
+    "rows": [],
+    "commits": [],
+    "hours": null,
+    "span": "no banked rate; the seat`s estimate, printed so"
+   }
+  },
+  {
+   "key": "(4)(e) sign",
+   "component": "3",
+   "what": "THE SIGN WINDOWS AT N = 240 at Q0: 100, 150, 200, 300, 500, 700, 900 (1024 run as C3), both sectors, priced at Q0`s 1024 unit of 24 s",
+   "lines": "7 units",
+   "lo_h": 0.02,
+   "hi_h": 0.09,
+   "kind": "sign",
+   "summed": true,
+   "like": {
+    "act": "-",
+    "rows": [],
+    "commits": [],
+    "hours": null,
+    "span": "no banked rate; the seat`s estimate, printed so"
+   }
+  },
+  {
+   "key": "(4)(e) N480",
+   "component": "3",
+   "what": "THE RUNS AT N = 480, the ten count windows at Q0, zeta_K and zeta, both sectors: the LDL^T eight times the work of N = 240 (the size doubled), the build twice; priced at 4 to 16 times this act`s units",
+   "lines": "30 units",
+   "lo_h": 0.3,
+   "hi_h": 3.2,
+   "kind": "n480",
+   "summed": true,
+   "like": {
+    "act": "-",
+    "rows": [],
+    "commits": [],
+    "hours": null,
+    "span": "no banked rate; the seat`s estimate, printed so"
+   }
+  },
+  {
+   "key": "(4)(f)-(h)",
+   "component": "3",
+   "what": "THE READING by the tool and by the seat`s hand from the bank, the sentence the registration gives for the outcome to FINDINGS as one dated line, the fact items of (4)(g), the three banks of (4)(h)",
+   "lines": "three banks ; up to 3 ledger lines",
+   "lo_h": 0.3,
+   "hi_h": 0.8,
+   "kind": "flat",
+   "summed": true,
+   "like": {
+    "act": "-",
+    "rows": [],
+    "commits": [],
+    "hours": null,
+    "span": "no banked rate; the seat`s estimate, printed so"
+   }
+  },
+  {
+   "key": "(6)",
+   "component": "4",
+   "what": "A PLACE TO STAND v7.1 TO THE GATE: lines (a) to (e) printed whole with each item against the eleven papers inside other than v6.1, the grade words of ITEM 4`s pairs printed, one question put to the author, enter or not, the wait printed with its times",
+   "lines": "one gate ; one question",
+   "lo_h": 0.4,
+   "hi_h": 1.5,
+   "kind": "gate",
+   "summed": true,
+   "like": {
+    "act": "b780",
+    "rows": [
+     9,
+     11
+    ],
+    "commits": [
+     "a0738808",
+     "119b780d"
+    ],
+    "hours": 0.32,
+    "span": "b780 rows 9 to 11, 08:34:10 to 08:53:14"
+   }
+  },
+  {
+   "key": "(6)(e)",
+   "component": "4",
+   "what": "THE ENTRY where the author`s word is to enter: v7.1 in place of v6.1, the two generated files rebuilt whole, committed, pushed by the gated push and read back; the fact item at OPEN_TRAILS :20545 read again",
+   "lines": "one entry or none",
+   "lo_h": 0.1,
+   "hi_h": 0.5,
+   "kind": "entry",
+   "summed": true,
+   "like": {
+    "act": "-",
+    "rows": [],
+    "commits": [],
+    "hours": null,
+    "span": "no banked rate; the seat`s estimate, printed so"
+   }
+  },
+  {
+   "key": "(8)",
+   "component": "5",
+   "what": "THE FACT ITEMS [J1] to [J3] of part 3`s block [F] as OPEN_TRAILS lines",
+   "lines": "3 ledger lines",
+   "lo_h": 0.1,
+   "hi_h": 0.4,
+   "kind": "flat",
+   "summed": true,
+   "like": {
+    "act": "b780",
+    "rows": [
+     14,
+     16
+    ],
+    "commits": [
+     "aa2de789",
+     "654bbe68"
+    ],
+    "hours": 0.22,
+    "span": "b780 rows 14 to 16, 09:35:01 to 09:48:01"
+   }
+  },
+  {
+   "key": "close",
+   "component": "5",
+   "what": "THE RECORD CLOSE of (2): each commit read back at its remote; the scans; data/b781_closing.txt with (9)`s count, the controls and the reading printed whole, the hours by step with the waits apart, and the root`s answer",
+   "lines": "one page ; the scans",
+   "lo_h": 1.0,
+   "hi_h": 2.0,
+   "kind": "flat",
+   "summed": true,
+   "like": {
+    "act": "b780",
+    "rows": [
+     23,
+     29
+    ],
+    "commits": [
+     "9a478ab7",
+     "4dd34f9e"
+    ],
+    "hours": 1.31,
+    "span": "b780 rows 23 to 29, 10:13:25 to 11:32:00"
+   }
+  }
+ ],
+ "clock": {
+  "tool_by": "2026-12-05T16:01:53Z",
+  "controls_by": "2026-12-05T17:01:53Z",
+  "edition_by": "2026-12-05T17:01:53Z",
+  "gate_by": "2026-12-05T22:01:53Z",
+  "ceiling_ends": "2026-12-06T00:01:53Z"
+ }
+}

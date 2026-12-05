@@ -1,0 +1,448 @@
+{
+ "act": "b781",
+ "block_keys": [
+  "act",
+  "kind",
+  "close",
+  "ceiling_hours",
+  "last_slice_begun_by_hour",
+  "paper_served",
+  "clauses",
+  "expectations",
+  "defaults",
+  "texts",
+  "root_question"
+ ],
+ "rows": [
+  {
+   "arm": "BLOCK",
+   "item": "act",
+   "state": "OK",
+   "detail": "block 'b781' ; asked 'b781' ; the ACT line 'b781'"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "ceiling_hours",
+   "state": "OK",
+   "detail": "block '10' ; (3)`s THE CEILING '10'"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "last_slice_begun_by_hour",
+   "state": "OK",
+   "detail": "block '8' ; (3)`s begun by hour '8'"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "paper_served",
+   "state": "MISMATCH",
+   "detail": "block 'A Place to Stand' ; THE PAPER THIS ACT SERVES None"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (1) corrigendum",
+   "state": "OK",
+   "detail": "(1) b780 AT ITS WEIGHT, AND THE CORRIGENDUM. By its closing b780 wrote"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (2) place and close",
+   "state": "OK",
+   "detail": "(2) THE ACT'S PLACE AND ITS CLOSE. By the author's answer at b780's ro"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (3) price",
+   "state": "OK",
+   "detail": "(3) STEP ZERO, THE PRICE AND THE CEILING. The step-zero reads and the "
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (4) the registration computed",
+   "state": "OK",
+   "detail": "(4) THE REGISTRATION COMPUTED. (a) THE TEXT THAT GOVERNS is the regist"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (5) the keys and the edition",
+   "state": "OK",
+   "detail": "(5) THE KEYS AND THE EDITION, by part 2. (a) tools/b779_keys.py, under"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (6) the edition to the gate",
+   "state": "OK",
+   "detail": "(6) THE EDITION TO THE GATE. (a) BEFORE ANY QUESTION, the Lean map bui"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (7) the reference tool",
+   "state": "OK",
+   "detail": "(7) THE REFERENCE TOOL is not run at this act; [H11] stands."
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (8) the fact items",
+   "state": "OK",
+   "detail": "(8) THE FACT ITEMS AND THE AUTHOR'S WORDS. The fact items [J1] to [J3]"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (9) count",
+   "state": "OK",
+   "detail": "(9) THE COUNT, printed by the closing, one disposition for each, none "
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (10) left to the acts after",
+   "state": "OK",
+   "detail": "(10) WHAT THIS ACT LEAVES TO THE ACTS AFTER, each named by one line of"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (11) defaults",
+   "state": "OK",
+   "detail": "(11) THE DEFAULTS. Where the root's answer is not ready at the closing"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (12) block",
+   "state": "OK",
+   "detail": "(12) THE BLOCK, for the intake; its keys are the seat's to rename."
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (13) root",
+   "state": "OK",
+   "detail": "(13) THIS ACT'S ROOT. One question at the root: the Lean act's second "
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (14) holds",
+   "state": "OK",
+   "detail": "(14) THE DRAFT stands at no version: the draft 23228113 was discarded "
+  },
+  {
+   "arm": "BLOCK",
+   "item": "expectations",
+   "state": "OK",
+   "detail": "block N1 N2 N3 N4 N5 ; the ferry N1 N2 N3 N4 N5"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "default root_not_ready",
+   "state": "READ",
+   "detail": "root_not_ready=recommended"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "default papers_captures",
+   "state": "READ",
+   "detail": "papers_captures=stage_after_masked_read"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "default price_over_ceiling",
+   "state": "READ",
+   "detail": "price_over_ceiling=drop_N480_then_sign_windows_above_700_then_counts_at_40_and_50"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "texts",
+   "state": "MISMATCH",
+   "detail": "a part 'PART3 -> data/b781_texts.txt' is no \"<K> -> <file>\""
+  },
+  {
+   "arm": "BLOCK",
+   "item": "root_question",
+   "state": "MISMATCH",
+   "detail": "the root clause (13) ; parts 3 ; not in it ['an act of re-cut papers for the gated repository']"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "close",
+   "state": "READ",
+   "detail": "a key no tool of this intake matches: 'RECORD'"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "kind",
+   "state": "READ",
+   "detail": "COMPUTES AND BANKS, ONE EDITION, NO LEAN"
+  },
+  {
+   "arm": "HOLDS",
+   "item": "the holds clause",
+   "state": "OK",
+   "detail": ":51 (14) THE DRAFT stands at no version: the draft 23228113 was  ; the second shape 0"
+  },
+  {
+   "arm": "PLACE",
+   "item": "the place clause",
+   "state": "MISMATCH",
+   "detail": "ABSENT: no line carrying THE ACT`S PLACE (handoff.py`s PLACE, :61) and 0 places bank rows"
+  },
+  {
+   "arm": "TITLE",
+   "item": "the title",
+   "state": "VACUOUS",
+   "detail": "no composed title (data/b781_findings.json not written before the record): the act`s 10 needles read against nothing"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b780_closing.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "day1/A_Place_to_Stand_v7_0.md",
+   "state": "OK",
+   "detail": "PLACE-papers ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b779_registrations.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "CLAUDE.md",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b781_ferry.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b781_keys.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b781_texts.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b780_author_answers.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b781_closing.txt",
+   "state": "OK",
+   "detail": "relay ; THE ACT`S OWN, TO BE WRITTEN"
+  },
+  {
+   "arm": "PATHS",
+   "item": "tools/b781_ladder.py",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "tools/b707_onset.py",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b723_zetak.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b781_ladder_controls.txt",
+   "state": "OK",
+   "detail": "relay ; THE ACT`S OWN, TO BE WRITTEN"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b781_ladder.txt",
+   "state": "OK",
+   "detail": "relay ; THE ACT`S OWN, TO BE WRITTEN"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b781_ladder_reading.txt",
+   "state": "OK",
+   "detail": "relay ; THE ACT`S OWN, TO BE WRITTEN"
+  },
+  {
+   "arm": "PATHS",
+   "item": "tools/b779_keys.py",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b780_halt.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "tools/refcompare.py",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b780_pins.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b780_texts.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b781_author_words.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/standing_clauses_v9.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "tools/ferry_scan.py",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "tools/registration_gate.py",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b780_defects.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b780_events.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b780_misses.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b780_gate_read_APTS.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b709_grid.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "tools/b709_grid.py",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "tools/b723_zetak.py",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "OPEN_TRAILS.md",
+   "state": "OK",
+   "detail": "PLACE-papers ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "REGISTRY.md",
+   "state": "OK",
+   "detail": "PLACE-papers ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "ERRATA.md",
+   "state": "OK",
+   "detail": "PLACE-papers ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "FINDINGS.md",
+   "state": "OK",
+   "detail": "PLACE-papers ; OK"
+  },
+  {
+   "arm": "LINES",
+   "item": "OPEN_TRAILS :20545",
+   "state": "OK",
+   "detail": "the file OPEN_TRAILS.md`s lines 20593"
+  },
+  {
+   "arm": "LINES",
+   "item": "REGISTRY :1247",
+   "state": "OK",
+   "detail": "the file REGISTRY.md`s lines 2255"
+  }
+ ],
+ "mismatches": [
+  {
+   "arm": "BLOCK",
+   "item": "paper_served",
+   "state": "MISMATCH",
+   "detail": "block 'A Place to Stand' ; THE PAPER THIS ACT SERVES None"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "texts",
+   "state": "MISMATCH",
+   "detail": "a part 'PART3 -> data/b781_texts.txt' is no \"<K> -> <file>\""
+  },
+  {
+   "arm": "BLOCK",
+   "item": "root_question",
+   "state": "MISMATCH",
+   "detail": "the root clause (13) ; parts 3 ; not in it ['an act of re-cut papers for the gated repository']"
+  },
+  {
+   "arm": "PLACE",
+   "item": "the place clause",
+   "state": "MISMATCH",
+   "detail": "ABSENT: no line carrying THE ACT`S PLACE (handoff.py`s PLACE, :61) and 0 places bank rows"
+  }
+ ],
+ "vacuous": [
+  {
+   "arm": "TITLE",
+   "item": "the title",
+   "state": "VACUOUS",
+   "detail": "no composed title (data/b781_findings.json not written before the record): the act`s 10 needles read against nothing"
+  }
+ ]
+}

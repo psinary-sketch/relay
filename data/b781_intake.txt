@@ -1,0 +1,92 @@
+b781 -- THE INTAKE OF THE RULING`S BLOCK, (R382)(4) [S2], ONE DRY RUN OVER data/b781_ferry.txt (tools/standing/intake.py, 2026-12-05T15:08:24Z)
+
+### each mismatch between the ruling and what the tools match: the block`s keys, the holds clause (handoff.py`s HOLD), the place
+### clause (handoff.py`s PLACE), the title against the act`s TITLE_NEEDLES, each cited path and line; nothing written but this bank.
+
+
+## BLOCK
+  OK        act : block 'b781' ; asked 'b781' ; the ACT line 'b781'
+  OK        ceiling_hours : block '10' ; (3)`s THE CEILING '10'
+  OK        last_slice_begun_by_hour : block '8' ; (3)`s begun by hour '8'
+  MISMATCH  paper_served : block 'A Place to Stand' ; THE PAPER THIS ACT SERVES None
+  OK        clause (1) corrigendum : (1) b780 AT ITS WEIGHT, AND THE CORRIGENDUM. By its closing b780 wrote
+  OK        clause (2) place and close : (2) THE ACT'S PLACE AND ITS CLOSE. By the author's answer at b780's ro
+  OK        clause (3) price : (3) STEP ZERO, THE PRICE AND THE CEILING. The step-zero reads and the 
+  OK        clause (4) the registration computed : (4) THE REGISTRATION COMPUTED. (a) THE TEXT THAT GOVERNS is the regist
+  OK        clause (5) the keys and the edition : (5) THE KEYS AND THE EDITION, by part 2. (a) tools/b779_keys.py, under
+  OK        clause (6) the edition to the gate : (6) THE EDITION TO THE GATE. (a) BEFORE ANY QUESTION, the Lean map bui
+  OK        clause (7) the reference tool : (7) THE REFERENCE TOOL is not run at this act; [H11] stands.
+  OK        clause (8) the fact items : (8) THE FACT ITEMS AND THE AUTHOR'S WORDS. The fact items [J1] to [J3]
+  OK        clause (9) count : (9) THE COUNT, printed by the closing, one disposition for each, none 
+  OK        clause (10) left to the acts after : (10) WHAT THIS ACT LEAVES TO THE ACTS AFTER, each named by one line of
+  OK        clause (11) defaults : (11) THE DEFAULTS. Where the root's answer is not ready at the closing
+  OK        clause (12) block : (12) THE BLOCK, for the intake; its keys are the seat's to rename.
+  OK        clause (13) root : (13) THIS ACT'S ROOT. One question at the root: the Lean act's second 
+  OK        clause (14) holds : (14) THE DRAFT stands at no version: the draft 23228113 was discarded 
+  OK        expectations : block N1 N2 N3 N4 N5 ; the ferry N1 N2 N3 N4 N5
+  READ      default root_not_ready : root_not_ready=recommended
+  READ      default papers_captures : papers_captures=stage_after_masked_read
+  READ      default price_over_ceiling : price_over_ceiling=drop_N480_then_sign_windows_above_700_then_counts_at_40_and_50
+  MISMATCH  texts : a part 'PART3 -> data/b781_texts.txt' is no "<K> -> <file>"
+  MISMATCH  root_question : the root clause (13) ; parts 3 ; not in it ['an act of re-cut papers for the gated repository']
+  READ      close : a key no tool of this intake matches: 'RECORD'
+  READ      kind : COMPUTES AND BANKS, ONE EDITION, NO LEAN
+
+## HOLDS
+  OK        the holds clause : :51 (14) THE DRAFT stands at no version: the draft 23228113 was  ; the second shape 0
+
+## PLACE
+  MISMATCH  the place clause : ABSENT: no line carrying THE ACT`S PLACE (handoff.py`s PLACE, :61) and 0 places bank rows
+
+## TITLE
+  VACUOUS   the title : no composed title (data/b781_findings.json not written before the record): the act`s 10 needles read against nothing
+
+## PATHS
+  OK        data/b780_closing.txt : relay ; OK
+  OK        day1/A_Place_to_Stand_v7_0.md : PLACE-papers ; OK
+  OK        data/b779_registrations.txt : relay ; OK
+  OK        CLAUDE.md : relay ; OK
+  OK        data/b781_ferry.txt : relay ; OK
+  OK        data/b781_keys.txt : relay ; OK
+  OK        data/b781_texts.txt : relay ; OK
+  OK        data/b780_author_answers.txt : relay ; OK
+  OK        data/b781_closing.txt : relay ; THE ACT`S OWN, TO BE WRITTEN
+  OK        tools/b781_ladder.py : relay ; OK
+  OK        tools/b707_onset.py : relay ; OK
+  OK        data/b723_zetak.txt : relay ; OK
+  OK        data/b781_ladder_controls.txt : relay ; THE ACT`S OWN, TO BE WRITTEN
+  OK        data/b781_ladder.txt : relay ; THE ACT`S OWN, TO BE WRITTEN
+  OK        data/b781_ladder_reading.txt : relay ; THE ACT`S OWN, TO BE WRITTEN
+  OK        tools/b779_keys.py : relay ; OK
+  OK        data/b780_halt.txt : relay ; OK
+  OK        tools/refcompare.py : relay ; OK
+  OK        data/b780_pins.txt : relay ; OK
+  OK        data/b780_texts.txt : relay ; OK
+  OK        data/b781_author_words.txt : relay ; OK
+  OK        data/standing_clauses_v9.txt : relay ; OK
+  OK        tools/ferry_scan.py : relay ; OK
+  OK        tools/registration_gate.py : relay ; OK
+  OK        data/b780_defects.txt : relay ; OK
+  OK        data/b780_events.txt : relay ; OK
+  OK        data/b780_misses.txt : relay ; OK
+  OK        data/b780_gate_read_APTS.txt : relay ; OK
+  OK        data/b709_grid.txt : relay ; OK
+  OK        tools/b709_grid.py : relay ; OK
+  OK        tools/b723_zetak.py : relay ; OK
+  OK        OPEN_TRAILS.md : PLACE-papers ; OK
+  OK        REGISTRY.md : PLACE-papers ; OK
+  OK        ERRATA.md : PLACE-papers ; OK
+  OK        FINDINGS.md : PLACE-papers ; OK
+
+## LINES
+  OK        OPEN_TRAILS :20545 : the file OPEN_TRAILS.md`s lines 20593
+  OK        REGISTRY :1247 : the file REGISTRY.md`s lines 2255
+
+## THE MISMATCHES, NAMED
+  (1) BLOCK / paper_served: block 'A Place to Stand' ; THE PAPER THIS ACT SERVES None
+  (2) BLOCK / texts: a part 'PART3 -> data/b781_texts.txt' is no "<K> -> <file>"
+  (3) BLOCK / root_question: the root clause (13) ; parts 3 ; not in it ['an act of re-cut papers for the gated repository']
+  (4) PLACE / the place clause: ABSENT: no line carrying THE ACT`S PLACE (handoff.py`s PLACE, :61) and 0 places bank rows
+  VACUOUS: TITLE / the title
+
+### ### **THE INTAKE OF b781`S RULING: MISMATCHES 4 ; THE BLOCK 11 KEYS, 18 OK, 5 READ, 3 MISMATCHED ; THE HOLDS 1 OK ; THE PLACE 1 MISMATCHED ; THE TITLE VACUOUS ; THE PATHS 35 OK ; THE LINES 2 OK.**

@@ -620,7 +620,7 @@ ACT_CURRENT = 'data/act_current.json'
 STANDING_DIR = 'tools/standing'         # ### the standing close toolset, versioned by tools/standing/VERSION, at v1.5.0 entering this act
 STANDING_COMMIT = 'd973955897'          # ### standing clauses v9 (b723's Component 1), binding this act whole (carried name)
 ACT_CURRENT_COMMIT = '5923910ec2dd8bcb29b789682e2b68c887110179'         # ### data/act_current.json for b781 committed through the one-call tool ((R391)(3)), the scan in the call; its row the act's opening row, step 1 at 14:01:53Z (set by the Edit tool at step zero)
-STEPZERO = None             # ### b780's push capture with its closing push appended (data/b780_relay_push-b780-preroot_push_out.txt) and data/b781_address_scan_commits.txt begun by b780's closing route, left for this step, committed with step zero's banks ((R391)(2), (3)); set when committed
+STEPZERO = '5923910e'       # ### b781 step zero (the Edit tool, 2026-12-05): both files committed at the opening row 5923910e (14:01:53Z; data/b781_address_scan_commits.txt appended by every commit since). b780's push capture with its closing push appended (data/b780_relay_push-b780-preroot_push_out.txt) and data/b781_address_scan_commits.txt begun by b780's closing route, left for this step, committed with step zero's banks ((R391)(2), (3)); set when committed
 # ### b766: b765's carried files, each committed alone through the one-call tool ((R376)(3)), in the order made: (commit, step, the files);
 # ### tools/mirror_prevbuild.json NOT CARRIED: its working bytes equal HEAD's (git status, 06:56Z), so no add and no commit; b765's eight
 # ### push captures wait on [K23] in Component 1, each holding the account; data/b764_hook_refusals.txt and data/b765_hook_refusals.txt stay
@@ -1780,22 +1780,25 @@ KERNEL_REFS_LEFT = (('SIDE-kernel', 'refs/heads/main', '4705c56214e4635eddd0387c
                     ('SIDE-kernel', 'refs/heads/derivative-engine', '01e5633a12bf08afe8ed79e5b59f3f0350f5274e', ''),
                     ('SIDE-kernel', 'refs/remotes/origin/derivative-engine', '01e5633a12bf08afe8ed79e5b59f3f0350f5274e', ''),
                     ('SIDE-kernel', 'refs/remotes/origin/phase-1.5', '968b311e6a9d19050c8b39496876789a006bd7fe', ''),
-                    ('SIDE-kernel', 'refs/heads/push-b780-lines', '4705c56214e4635eddd0387c86b989fb54def457', ''),
-                    ('SIDE-kernel', 'refs/remotes/origin/push-b780-lines', '4705c56214e4635eddd0387c86b989fb54def457', ''),
-                    ('SIDE-kernel', 'refs/heads/push-b780-row1', '91c599e22f5cf47b6a75ade95e8d6dd0401cdd6c', ''),
-                    ('SIDE-kernel', 'refs/remotes/origin/push-b780-row1', '91c599e22f5cf47b6a75ade95e8d6dd0401cdd6c', ''),
-                    ('SIDE-kernel', 'refs/heads/push-b780-phase', '968b311e6a9d19050c8b39496876789a006bd7fe', ''),
+                    ('SIDE-kernel', 'refs/heads/push-b774-lines', '4705c56214e4635eddd0387c86b989fb54def457', ''),
+                    ('SIDE-kernel', 'refs/remotes/origin/push-b774-lines', '4705c56214e4635eddd0387c86b989fb54def457', ''),
+                    ('SIDE-kernel', 'refs/heads/push-b774-row1', '91c599e22f5cf47b6a75ade95e8d6dd0401cdd6c', ''),
+                    ('SIDE-kernel', 'refs/remotes/origin/push-b774-row1', '91c599e22f5cf47b6a75ade95e8d6dd0401cdd6c', ''),
+                    ('SIDE-kernel', 'refs/heads/push-b774-phase', '968b311e6a9d19050c8b39496876789a006bd7fe', ''),
                     ('SIDE-lv-conservation', 'refs/heads/main', '803b29d6b930cd27e0cee58dc852da79fdf4c92a', ''),
                     ('SIDE-lv-conservation', 'refs/remotes/origin/main', '803b29d6b930cd27e0cee58dc852da79fdf4c92a', ''),
                     ('SIDE-lv-conservation', 'refs/tags/v0.13.0', '23189d060b46394a3996ad20800eb32be51fa614', '8e3bc76cbb326739deaf3e034d9069d82d2407ec'),
                     ('SIDE-lv-conservation', 'refs/tags/v0.14.0', '0e7c3527c8ff693c34126b57d1b1587149e5371c', 'cb0aea56354abb3abda3fdaef28429c6605605d5'),
                     ('SIDE-lv-conservation', 'refs/heads/port-b707', 'cb0aea56354abb3abda3fdaef28429c6605605d5', ''),
                     ('SIDE-lv-conservation', 'refs/remotes/origin/port-b707', 'cb0aea56354abb3abda3fdaef28429c6605605d5', ''),
-                    ('SIDE-lv-conservation', 'refs/heads/push-b780-port', '803b29d6b930cd27e0cee58dc852da79fdf4c92a', ''),
-                    ('SIDE-lv-conservation', 'refs/remotes/origin/push-b780-port', '803b29d6b930cd27e0cee58dc852da79fdf4c92a', ''),
-                    ('SIDE-lv-conservation', 'refs/heads/push-b780-tag', 'cb0aea56354abb3abda3fdaef28429c6605605d5', ''),
-                    ('SIDE-explicit-formula', 'refs/heads/push-b780-rows', 'f1bb361f701d65d871628f93dc972f607d9bd839', ''),
-                    ('SIDE-explicit-formula', 'refs/remotes/origin/push-b780-rows', 'f1bb361f701d65d871628f93dc972f607d9bd839', ''))
+                    ('SIDE-lv-conservation', 'refs/heads/push-b774-port', '803b29d6b930cd27e0cee58dc852da79fdf4c92a', ''),
+                    ('SIDE-lv-conservation', 'refs/remotes/origin/push-b774-port', '803b29d6b930cd27e0cee58dc852da79fdf4c92a', ''),
+                    ('SIDE-lv-conservation', 'refs/heads/push-b774-tag', 'cb0aea56354abb3abda3fdaef28429c6605605d5', ''),
+                    ('SIDE-explicit-formula', 'refs/heads/push-b774-rows', 'f1bb361f701d65d871628f93dc972f607d9bd839', ''),
+                    ('SIDE-explicit-formula', 'refs/remotes/origin/push-b774-rows', 'f1bb361f701d65d871628f93dc972f607d9bd839', ''))
+# ### b781, step zero (the Edit tool, 2026-12-05, after the ruled read refused citation section 9 carried unchanged (R4)): the ten branch refs
+# ### above set back to the push-b774-* names the clones hold (git for-each-ref in each clone, read just before this edit); the carry's substitution had shifted
+# ### them one act at each carry since b775's repair (b775 defect (x)), to push-b780-* in this worklist, names no clone holds
 # ### b775, Component 4 (the Edit tool, 2026-12-02, defect (x)): the carry had shifted b774's ten branch refs above to push-b775-*; set
 # ### back to the names the clones hold (git for-each-ref in each clone, 20:47Z: push-b774-lines, -row1, -phase, -port, -tag, -rows)
 KERNEL_COMMITS_B770 = (('b', 'SIDE-explicit-formula', '1b413384', 'push-b770-proof'),       # ### (4)(b) FromCoefficients.lean (step 33, 01:11:50Z), dispatch 1 KERNEL
