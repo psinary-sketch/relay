@@ -7,9 +7,9 @@ Carried from tools/b781_safe.py under this act's name by scratch mksafe782.py (e
 committed before any run of it; every route refuses where this file differs from its blob at the relay's HEAD. What b782 changes: the six keys
 of tools/b782_gate.py (ORDER, TITLES, EDITIONS), each a companion added and none replacing an earlier edition (EARLIER empty). The author's
 word: for SIMP, the answer to the composer's question data/b782_put_1.json, banked by fold.py record answers in data/b782_author_answers.txt;
-for BAL, PAIR and LEVEL, the answers to data/b782_put_2.json, data/b782_put_4.json and data/b782_put_5.json in the same bank (each edited
-in after its answer and committed before its stage); for ARITY, kept out by the answer to data/b782_put_3.json, and for INV (STANDING_KEYS), the
-author's word for gates 2 to 6 (data/b782_author_words.txt :9-:12) with gate 2's answer beside it (a
+for BAL, PAIR, LEVEL and INV, the answers to data/b782_put_2.json, data/b782_put_4.json, data/b782_put_5.json and data/b782_put_6.json in
+the same bank (each edited in after its answer and committed before its stage); for ARITY, kept out by the answer to data/b782_put_3.json
+(STANDING_KEYS), the author's word for gates 2 to 6 (data/b782_author_words.txt :9-:12) with gate 2's answer beside it (a
 differing sentence of the frame's wording carried, not holding a paper out), which holds for a key where the seat's read of its gate
 (data/b782_gate_read_<KEY>.txt) states its conditions held, by one line the tool reads there once (STANDING_LINE). The word
 of 3 December 16:48 for a clean gate is not used ((6)(d)), and a word in that shape or under another clause is refused. The account read from
@@ -86,10 +86,14 @@ WORDS = {
     # ### LEVEL: the author's answer to gate 5's question, put at 20:07:48Z by data/b782_put_5.json and answered at 20:25:24Z, the same bank
     'LEVEL': (ANSWERS, 'data/b782_put_5.json',
               'Does The Level Curves of the Real Part of ξ v1.0.1 enter the gated repository?"="Enter v1.0.1 (Recommended)"', '(6)(d)'),
+    # ### INV: the author's answer to gate 6's question, put at 20:49:12Z by data/b782_put_6.json and answered at 20:56:46Z, the same bank; its
+    # ### read (data/b782_gate_read_INV.txt) printed four items outside the word for gates 2 to 6, so it was put as gates 1 to 5 were
+    'INV': (ANSWERS, 'data/b782_put_6.json',
+            'Does Invariance Barriers in Analytic Number Theory v2.2 enter the gated repository?"="Enter v2.2 (Recommended)"', '(6)(d)'),
 }
 # ### the keys whose word is the author's word for gates 2 to 6, with gate 2's answer beside it: ARITY, kept out by the answer to
-# ### data/b782_put_3.json (Do not enter), stays here, so that its read, which carries no standing line, refuses it; and INV
-STANDING_KEYS = ('ARITY', 'INV')
+# ### data/b782_put_3.json (Do not enter), stays here, so that its read, which carries no standing line, refuses it
+STANDING_KEYS = ('ARITY',)
 # ### the author's word for gates 2 to 6, typed after gate 1's answer and banked by tools/standing/append.py (data/b782_author_words.txt :9-:12).
 # ### It holds for a key where the seat's read of its gate states the word's conditions held, by the line STANDING_LINE % key standing once there:
 # ### a fifth member of the key's word, the line its carrier must hold once (word_ok)
@@ -659,12 +663,12 @@ def selftest(*a):
                                                                   for k, b in zip(ORDER, blobs6)))
     case('(22) PLANTED: each identifier the keys tool reads, set at SIMP`s :64 and at its last line, refused',
          lambda: all(ids_screen('SIMP', plant(64, x)) != [] and ids_screen('SIMP', plant(len(SL), x)) != [] for x in I if x))
-    case('(23) the author`s word for gates 2 to 6 read once in the words bank; each of the two standing keys (ARITY, INV), the order`s '
-         'keys with SIMP, BAL, PAIR and LEVEL, carries it with the seat`s read of its gate as carrier and its own line; a key whose read is not written '
+    case('(23) the author`s word for gates 2 to 6 read once in the words bank; the one standing key (ARITY), the order`s keys with SIMP, BAL, '
+         'PAIR, LEVEL and INV, carries it with the seat`s read of its gate as carrier and its own line; a key whose read is not written '
          'does not enter; PLANTED: a carrier holding the key`s line once '
          'enters, and one without it, with another key`s line, or with it twice, is refused',
          lambda: io.open(os.path.join(RELAY, *WORDSBANK.split('/')), encoding='utf-8').read().count(STANDING_NEEDLE) == 1
-         and STANDING_KEYS == ('ARITY', 'INV') and set(STANDING_KEYS) | {'SIMP', 'BAL', 'PAIR', 'LEVEL'} == set(ORDER)
+         and STANDING_KEYS == ('ARITY',) and set(STANDING_KEYS) | {'SIMP', 'BAL', 'PAIR', 'LEVEL', 'INV'} == set(ORDER)
          and all(WORDS[k][0] == WORDSBANK and WORDS[k][1] == 'data/b782_gate_read_%s.txt' % k and WORDS[k][4] == STANDING_LINE % k
                  for k in STANDING_KEYS)
          and not any(word_ok(k) for k in STANDING_KEYS if not os.path.isfile(os.path.join(RELAY, *WORDS[k][1].split('/'))))
@@ -683,6 +687,11 @@ def selftest(*a):
          and not any('Do not enter' in WORDS[k][2] for k in ORDER))
     case('(27) the author`s answer for LEVEL read once in the answers bank, its question banked by the composer, the clause (6)(d)',
          lambda: word_ok('LEVEL') and WORDS['LEVEL'][0] == ANSWERS and WORDS['LEVEL'][1] == 'data/b782_put_5.json' and WORDS['LEVEL'][3] == '(6)(d)')
+    case('(28) the author`s answer for INV read once in the answers bank, its question banked by the composer, the clause (6)(d); its read '
+         'holds no standing line, so the word for gates 2 to 6 is not its carrier',
+         lambda: word_ok('INV') and WORDS['INV'][0] == ANSWERS and WORDS['INV'][1] == 'data/b782_put_6.json' and WORDS['INV'][3] == '(6)(d)'
+         and 'INV' not in STANDING_KEYS and io.open(os.path.join(RELAY, 'data', 'b782_gate_read_INV.txt'), encoding='utf-8').read().count(
+             STANDING_LINE % 'INV') == 0)
     n_ok = sum(1 for _c, ok in cases if ok)
     print('### ### **THE ENTRY TOOL`S CONTROLS: %d OF %d AS WANTED.**' % (n_ok, len(cases)))
     return 0 if n_ok == len(cases) else 1

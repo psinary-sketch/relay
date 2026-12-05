@@ -1,0 +1,269 @@
+b782 -- (S)(3) THE GATE, LINES (a) TO (e), FOR INV (Invariance Barriers in Analytic Number Theory, phase1.5/method/INVARIANCE_BARRIERS_v2_2.md) at 2026-12-05T20:32:14Z, by tools/b782_gate.py through tools/b775_gate.py`s readers
+### the edition: phase1.5/method/INVARIANCE_BARRIERS_v2_2.md, 30370 bytes, sha256 046af81d95ee1359, at the papers` HEAD 7df5c94c, equal to its working file and to the editions bank`s composition
+### line (c)`s matcher, two versions, each yield printed: b775`s PART_RX (tools/b775_gate.py :59), READ AT AN ABSTRACT: DOES NOT PASS 0 ; b776`s, a numbered table added as a part named beside an abstract, READ AT AN ABSTRACT: DOES NOT PASS 0 ; entries 17 and 17 ; entries whose kind moves 0
+### line (b)`s reach column, two readings, each yield printed: b775`s, by its text`s key and the row`s line in its edition (tools/b775_gate.py :180, :194), NOT IN THE REACH BANK 20 ; b776`s, by the declaration`s kernel, tag and full name in b775`s reach bank (relay data/b775_reach.json, any text`s entry), FOUND 17, UNREACHED 3 ; b775`s text of this paper P18
+
+## (a) STANDARD
+  the title: Invariance Barriers in Analytic Number Theory
+  the head, for the read:
+    :1 # Invariance Barriers in Analytic Number Theory
+  the back matter`s headings: :135 Correspondence ; :157 Statements with no Lean statement ; :177 For readers of the edition v1.4 ; :189 Glossary ; :203 References
+  canon XXIV`s order: HOLDS ; present CORRESPONDENCE :135, ERRATA :177, GLOSSARY :189, REFERENCES :203 ; absent none
+  the back matter`s sections in other words than the canon`s, for the read: :177 For readers of the edition v1.4
+  appendices none (before the Correspondence) ; Placement none (in the back matter) ; the contribution statement LAST
+  tables in the seven fixed columns 1 ; tables naming a Declaration in another form 0 []
+  banned stems outside the references 0
+  headings with a numeral or a number word, for the read: 4
+    :3 Six Tools on Which ξ and an Epstein Zeta Function Agree
+    :36 The six properties at the two functions
+    :63 Where the two functions part
+    :177 For readers of the edition v1.4
+
+## (b) STATEMENTS
+  :141 B1 | claim: Agreement with a difference on P shows that P is not determined by the relation | grade: DERIVES | status: derived, for any type, relation and property; not usable at ζ and Z without the Hypothesis (§6)
+    principal `InvarianceBarrier.invariance_barrier` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Kernel/Cascade/InvarianceBarrier.lean :39 ; the reach: FOUND 
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem invariance_barrier
+      |     {agree : α → α → Prop} {P : α → Prop} {x y : α}
+      |     (h_agree : agree x y) (h_diverge : ¬ (P x ↔ P y)) :
+      |     ¬ DeterminedBy agree P :=
+  :142 B2 | claim: One agreeing object without P shows that the relation does not derive P | grade: DERIVES | status: derived, for any type, relation and property; its instance at ζ and Z is the written argument of §2
+    principal `InvarianceBarrier.derivability_barrier` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Kernel/Cascade/InvarianceBarrier.lean :60 ; the reach: FOUND 
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem derivability_barrier
+      |     {agree : α → α → Prop} {P : α → Prop} {x y : α}
+      |     (h_agree : agree x y) (h_fail : ¬ P y) :
+      |     ¬ Derives agree P x :=
+    principal `InvarianceBarrier.Derives` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Kernel/Cascade/InvarianceBarrier.lean :50 ; the reach: FOUND 
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | def Derives (agree : α → α → Prop) (P : α → Prop) (x : α) : Prop :=
+  :143 B3 | claim: For any relation holding between a two-point control on the line and the zeros of Z, no rule respecting it decides whether every member is on the line | grade: DERIVES, with the relation as a hypothesis | status: derived
+    principal `SIDEExplicitFormula.CeilingWitness.ceiling_of_related` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/CeilingWitness.lean :46 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem ceiling_of_related (r : WideConfig → WideConfig → Prop) (h : r pcConfig zqZeroConfig) :
+      |     ¬ ∃ D : WideConfig → Prop, (∀ x y, r x y → (D x ↔ D y)) ∧ ∀ Z, D Z ↔ AllOnLine Z :=
+    principal `SIDEExplicitFormula.CeilingWitness.allOnLine_separates` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/CeilingWitness.lean :41 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem allOnLine_separates : AllOnLine pcConfig ∧ ¬ AllOnLine zqZeroConfig :=
+  :144 A1 | claim: Z: the series converges on Re s > 1, continues holomorphically away from 1, satisfies the functional equation with (2π/√23)^(−s) Γ(s), and is real on the real axis | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Schema.ZQ.zq_continuation` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/Continuation.lean :221 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_continuation : ZQContinuation zqFn where
+    principal `SIDEExplicitFormula.Schema.ZQContinuation` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/EpsteinZQ.lean :80 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | structure ZQContinuation (zq : ℂ → ℂ) : Prop where
+  :145 A2 | claim: Z: the zeros with their orders lie in −1/2 < Re s < 3/2, are closed under ρ ↦ 1 − ρ̄ and are finite in each window | grade: DERIVES | status: derived
+    NOTE: zqZeroConfig declared at SIDEExplicitFormula/Schema/ZQ/Zeros.lean :319, a line the row does not state
+    principal `SIDEExplicitFormula.Schema.ZQ.zq_zeros` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/Zeros.lean :329 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_zeros : ZQZeros zqFn zqZeroConfig where
+    principal `SIDEExplicitFormula.Schema.ZQ.zqZeroConfig` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/Zeros.lean :319 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | def zqZeroConfig : WideConfig where
+  :146 A3 | claim: Z: at most A log(\|t\| + 3) zeros with ordinate in (t, t + 1] | grade: DERIVES | status: derived; A exists and no value is claimed
+    principal `SIDEExplicitFormula.Schema.ZQ.zq_count_holds` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/Count.lean :338 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_count_holds : ∃ A₀ : ℝ, Wide.HCount zqZeroConfig A₀ :=
+  :147 A4 | claim: ζ: the same count | grade: DERIVES | status: derived; its axioms are not in the print of the build at its tag
+    principal `Zeta23.RvM.zetaZeroConfig_local_count` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; Zeta23/RvM/LocalCount.lean :310 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zetaZeroConfig_local_count : ∃ A₀ : ℝ, 1 ≤ A₀ ∧ ∀ t : ℝ,
+      |     (zetaZeroConfig.N t (t + 1) : ℝ) ≤ A₀ * Real.log (|t| + 3) :=
+  :148 A5 | claim: ξ is entire of order at most 1 | grade: DERIVES | status: derived; the work of N. Bulka, vendored unaltered under its licence; its axioms are not in the print of the build at its tag
+    principal `LiCriterion.xi_order_le_one` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; Vendored/Bulka/Lc/LiCriterion/XiOrderBridge.lean :74 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem xi_order_le_one : Hadamard.order riemannXi ≤ 1 :=
+    principal `LiCriterion.XiGrowth.riemannXi_order_le_one` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; Vendored/Bulka/Lc/LiCriterion/XiGrowth.lean :617 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem riemannXi_order_le_one : Hadamard.order riemannXi ≤ 1 :=
+  :149 D1 | claim: Z has a zero in its configuration with real part different from 1/2 | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/OffZero/SP4.lean :32 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_offline_zero : ∃ ρ ∈ zqZeroConfig.carrier, ρ.re ≠ 1 / 2 :=
+  :150 D2 | claim: Some Li coefficient of Z is negative | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Schema.ZQ.OffZero.zq_li_nonneg_fails` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/OffZero/SP4.lean :36 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_li_nonneg_fails : ¬ (∀ n : ℕ, 0 ≤ Wide.liCoeff zqZeroConfig n) :=
+  :151 D3 | claim: The arithmetic side of Weil's formula at Z is negative at some test function | grade: DERIVES | status: derived; the criterion detects at the control
+    principal `SIDEExplicitFormula.Schema.ZQ.zq_arith_side_re_neg` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/Wide/HalfScaleControl.lean :26 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_arith_side_re_neg :
+      |     ∃ k : ℝ → ℂ, B321.classK k ∧
+      |       (B321.poleTerm k - primeTermQ (fun n => cQ n) k + archTermQ k).re < 0 :=
+  :152 D4 | claim: r(n)/2 is not multiplicative | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Schema.ZQ.zq_coeff_not_multiplicative` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/Mechanism/NoEuler.lean :99 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_coeff_not_multiplicative :
+      |     ¬ ArithmeticFunction.IsMultiplicative (⟨fun n => (rQ n : ℝ) / 2, by simp [rQ_zero]⟩ : ArithmeticFunction ℝ) :=
+  :153 D5 | claim: The coefficients of ζ are multiplicative | grade: DERIVES | status: derived; Mathlib's statement
+    principal `SIDEExplicitFormula.Schema.ZQ.zeta_isMultiplicative_control` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/Mechanism/NoEuler.lean :112 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zeta_isMultiplicative_control : ArithmeticFunction.IsMultiplicative ArithmeticFunction.zeta :=
+  :154 D6 | claim: The coefficient of −Z′/Z at 6 is 2 log 6 | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Schema.ZQ.cQ_six` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/Mechanism/CoeffSign.lean :247 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem cQ_six : cQ 6 = 2 * Real.log 6 :=
+  :155 E1 | claim: Z has an explicit formula for every even, twice differentiable, compactly supported test function | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Schema.ZQ.EF.zq_explicitFormula` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/EF/Main.lean :25 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_explicitFormula : ZQExplicitFormula zqZeroConfig (fun n => cQ n) :=
+
+## (b) BESIDE IT ((R392)(6)(a)): THE BUILDER IN ITS CHECK MODE BEFORE ANY QUESTION, relay data/b782_builder_check_INV.txt, its foot: ### ### **THE BUILDER IN ITS CHECK MODE FOR INV: THE POSITIVE CONTROL AS WANTED ; THE FIRING CONTROL AS WANTED ; THE EDITION REFUSED 0, THE GATE GOES ON ; NOTHING WRITTEN BUT THIS BANK.**
+## (c) SOURCES, for the read
+  :205 NOT READ | T. Baker, J. Gill and R. Solovay, *Relativizations of the P =? NP question*, SIAM J. Comput. 4 (1975), 431–442. Named for the pattern; not read.
+      :205 not read.
+      :131 The form of argument, in which two objects agree on everything a class of methods can use, is that of the oracle results of Baker, Gill and Solovay in complexity theory, which is named here for the pattern and was not read for this edition.
+  :206 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY | E. Bombieri and D. A. Hejhal, *Sur les zéros des fonctions zêta d'Epstein*, C. R. Acad. Sci. Paris Sér. I Math. 304 (1987), 213–217.
+  :207 A LINE SAYS WHERE IT WAS READ | T. M. Apostol, *Introduction to Analytic Number Theory*, Springer, 1976.
+      :171 that multiplicative coefficients give a product is Apostol's Theorem 11.7 (§11.5, page 231), from his Theorem 11.6 (page 230), read at the text;
+  :208 READ AT CONTENT, BY THE BIBLIOGRAPHY | H. Davenport and H. Heilbronn, *On the zeros of certain Dirichlet series*, J. London Math. Soc. 11 (1936), 181–185 and 307–312.
+      BIBLIOGRAPHY.md: | `Ostrowski1916` · `Tate1950` · `Størmer1897` · `ArtinWhaples1945` · `Cartan1951` · `DavenportHeilbronn1936` · `Voronin1976` | the classical component theorems | ### **`STANDARD-AT-TEXT`**, all named in `A_Place_to_Stand` |
+      BIBLIOGRAPHY.md: | `DavenportHeilbronn1936` | Davenport and Heilbronn, On the zeros of certain Dirichlet series, J. London Math. Soc. 11 (1936), p. 181 | `READ-AT-CONTENT (NAVIGATOR-SIDE)` — The opening page, from the author's image, read at text 2 Dec (relay `data/b776_sources.txt`, SRC-9 file 1); the author’s file
+  :209 A LINE SAYS WHERE IT WAS READ | H. G. Diamond, H. L. Montgomery and U. M. A. Vorhauer, *Beurling primes with large oscillation*, Math. Ann. 334 (2006), 1–36.
+      :170 Diamond, Montgomery and Vorhauer, Theorem 1, read at its text: for 1/2 < θ < 1 and a > (4/e)(1 − θ) there is a system of Beurling primes whose zeta function is analytic for σ ≥ θ apart from a simple pole at 1, with infinitely many zeros on the curve and none t
+  :210 NOT READ AT CONTENT, BY THE BIBLIOGRAPHY | P. Epstein, *Zur Theorie allgemeiner Zetafunctionen*, Math. Ann. 56 (1903), 615–644.
+      BIBLIOGRAPHY.md: | `Epstein1903` | P. Epstein (1903) | `TITLE-UNVERIFIED` — named in the Epstein document’s §2 for the continuation and the functional equation, not read; no bank of the record gives its title |
+  :211 A LINE SAYS WHERE IT WAS READ | S. Lang, *Algebraic Number Theory*, 2nd ed., Graduate Texts in Mathematics 110, Springer, 1994.
+      :165 Lang, *Algebraic Number Theory*, Chapter VIII, §2 (page 160) and §3 (pages 162–163), read at its text |
+  :212 READ AT CONTENT, BY THE BIBLIOGRAPHY | Y. Lee, *On the Zeros of Epstein Zeta Functions*, arXiv:1204.6297v1 (2012).
+      BIBLIOGRAPHY.md: | `1204.6297` | Y. Lee, *On the Zeros of Epstein Zeta Functions*, arXiv:1204.6297v1 [math.NT] (2012) | `READ-AT-CONTENT` — read in full at b751 (relay `data/b751_literature.txt`, S1, its sha256 there); the Epstein document’s §5 states the classical theorems in its statements |
+      BIBLIOGRAPHY.md: | `1204.6297` | Lee, On the zeros of Epstein zeta functions, arXiv:1204.6297v1 (2012) | `READ-AT-CONTENT` — Bank: relay data/b751_literature.txt :22-:24 (read in full at b751); data/b755_literature.txt T2 (relay `data/b776_sources.txt`, SRC-4) |
+  :213 A LINE SAYS WHERE IT WAS READ | J.-M. Couveignes and B. Edixhoven (eds.), *Computational Aspects of Modular Forms and Galois Representations*, arXiv:math/0605244v3.
+      :168 Mordell 1917, as stated in Couveignes and Edixhoven (eds.), *Computational Aspects of Modular Forms and Galois Representations*, Chapter 1, §1.5, displays (1.5.4) and (1.5.5), read at its text in the arXiv edition: the product over primes of (1 − τ(p)p^(−s) + 
+  :214 A LINE SAYS WHERE IT WAS READ | L. J. Mordell, *On Mr. Ramanujan's empirical expansions of modular functions*, Proc. Cambridge Philos. Soc. 19 (1917). Cited through the preceding.
+      :214 Cited through the preceding.
+      :168 Mordell 1917, as stated in Couveignes and Edixhoven (eds.), *Computational Aspects of Modular Forms and Galois Representations*, Chapter 1, §1.5, displays (1.5.4) and (1.5.5), read at its text in the arXiv edition: the product over primes of (1 − τ(p)p^(−s) + 
+  :215 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY | H. S. A. Potter and E. C. Titchmarsh, *The zeros of Epstein's zeta-functions*, Proc. London Math. Soc. (2) 39 (1935), 372–384.
+  :216 STANDARD AT TEXT, BY THE BIBLIOGRAPHY | S. M. Voronin, *The zeros of zeta-functions of quadratic forms* (Russian), Trudy Mat. Inst. Steklov. 142 (1976), 135–147.
+      BIBLIOGRAPHY.md: | `Ostrowski1916` · `Tate1950` · `Størmer1897` · `ArtinWhaples1945` · `Cartan1951` · `DavenportHeilbronn1936` · `Voronin1976` | the classical component theorems | ### **`STANDARD-AT-TEXT`**, all named in `A_Place_to_Stand` |
+  :217 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY | N. Bulka, *li-criterion-rh-equivalence-lean* (Apache 2.0), a Lean library, vendored in SIDE-explicit-formula; for the order of ξ.
+  :218 CITED THROUGH A PAPER READ | H. Hamburger, *Über die Riemannsche Funktionalgleichung der ζ-Funktion*, Math. Z. 10 (1921), 240–254; 11 (1922), 224–245; 13 (1922), 283–311. Cited through Titchmarsh's treatise, §2.13 and its bibliography, which state the theorem and credi
+      :218 Cited through Titchmarsh's treatise, §2.13 and its bibliography, which state the theorem and credit it;
+      :218 the papers themselves not read.
+  :219 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY | G. Hiary and A. Saraeb, *Functional Equations Characterize Dirichlet Characters*, arXiv:2607.00332v1 (2026). Read whole.
+  :220 A LINE SAYS WHERE IT WAS READ | E. C. Titchmarsh, *The Theory of the Riemann Zeta-Function*, 2nd ed., revised by D. R. Heath-Brown, Oxford, 1986. Read at §2.13, §10.25 and note 10.27.
+      :220 Read at §2.13, §10.25 and note 10.27.
+  :221 TITLES IN ITALICS, NO AUTHOR NAMED | *A Place to Stand*; *The Epstein Control Object*; *Index Arity at the Critical Line*; *The Unconditional Surround of ξ*; *The Residue of the Riemann Hypothesis*.
+
+## (c) BESIDE IT ((R392)(6)(b), (7)): THE PAPER`S SECTION OF tools/b782_refcompare.py`S BANK, relay data/b782_refcompare.txt (18625 bytes, sha256 743e463b7362fa60), whole; no map of (R387), (R388) or (R390) holds a line for this paper, so each line reads NOT IN THE MAP and is read by the seat`s hand against BIBLIOGRAPHY.md and the source banks; [W10]`s lines are not items; [W11]`s are printed once
+  | ## INVARIANCE_BARRIERS v2.2 (phase1.5/method/INVARIANCE_BARRIERS_v2_2.md, its References from :203, the body to :134): ROWS 17 ; AGREES 0 ; DIFFERS 0 ; NOT IN THE MAP 17
+  |   :205 T. Baker, J. Gill and R. Solovay, *Relativizations | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :206 E. Bombieri and D. A. Hejhal, *Sur les | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :207 T. M. Apostol, *Introduction to Analytic Number Theory*, | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :208 H. Davenport and H. Heilbronn, *On the zeros | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :209 H. G. Diamond, H. L. Montgomery and U. | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :210 P. Epstein, *Zur Theorie allgemeiner Zetafunctionen*, Math. Ann. | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :211 S. Lang, *Algebraic Number Theory*, 2nd ed., Graduate | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :212 Y. Lee, *On the Zeros of Epstein Zeta | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :213 J.-M. Couveignes and B. Edixhoven (eds.), *Computational Aspects | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :214 L. J. Mordell, *On Mr. Ramanujan's empirical expansions | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :215 H. S. A. Potter and E. C. Titchmarsh, | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :216 S. M. Voronin, *The zeros of zeta-functions of | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :217 N. Bulka, *li-criterion-rh-equivalence-lean* (Apache 2.0), a Lean library, | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :218 H. Hamburger, *Über die Riemannsche Funktionalgleichung der ζ-Funktion*, | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :219 G. Hiary and A. Saraeb, *Functional Equations Characterize | MAP - = - | THE LINE: READ WHOLE | NOT IN THE MAP
+  |       BESIDE, FOR THE HAND READ: authors Hiary, Saraeb ; source rows b776:SRC-45 BY ITS arXiv NUMBER ; BIBLIOGRAPHY.md lines :328
+  |   :220 E. C. Titchmarsh, *The Theory of the Riemann | MAP - = - | THE LINE: READ | NOT IN THE MAP
+  |       BESIDE, FOR THE HAND READ: authors Titchmarsh ; source rows b776:SRC-44 BY ITS AUTHORS AND YEAR ; b777:SRC-R26 BY ITS AUTHORS ALONE, THE ROW`S WORK NAMING NO YEAR ; BIBLIOGRAPHY.md lines :188, :269, :285, :327, :373
+  |   :221 *A Place to Stand*; *The Epstein Control Object*; | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   THE WORKS THE BODY NAMES (7; with no reference line 0) ; THE MATCHERS` YIELD: version 1 (one or two names beside a year, a possessive with a year, an arXiv number) 5, with no reference line 0 ; version 2 (and lists with particles, each name alone, works by a possessive, lists with no year) 7, with no reference line 0:
+  |     :84 Diamond and Montgomery and Vorhauer (no year) -- HAS A LINE AT :209 [v2]
+  |     :127 Potter and Titchmarsh 1935 -- HAS A LINE AT :215 [v1]
+  |     :127 Davenport and Heilbronn 1936 -- HAS A LINE AT :208 [v1]
+  |     :127 Voronin 1976 -- HAS A LINE AT :216 [v1]
+  |     :127 Bombieri and Hejhal 1987 -- HAS A LINE AT :206 [v1]
+  |     :129 Hiary and Saraeb 2026 -- HAS A LINE AT :219 [v1]
+  |     :131 Baker and Gill and Solovay (no year) -- HAS A LINE AT :205 [v2]
+  |   [W10] THE REFERENCE LINES NONE OF WHOSE BODY LINES NAMES ALL THEIR AUTHORS (4), each line existing, NOT ITEMS:
+  |     :211 S. Lang, *Algebraic Number Theory*, 2nd
+  |     :212 Y. Lee, *On the Zeros of
+  |     :213 J.-M. Couveignes and B. Edixhoven (eds.),
+  |     :214 L. J. Mordell, *On Mr. Ramanujan's
+  |   [W11] THE LINES "Not read; named for the history" (0)
+  line (c)`s entries of a kind that says neither where it was read nor the paper read, for the read: 8 ; :205 NOT READ ; :206 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY ; :210 NOT READ AT CONTENT, BY THE BIBLIOGRAPHY ; :215 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY ; :216 STANDARD AT TEXT, BY THE BIBLIOGRAPHY ; :217 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY ; :219 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY ; :221 TITLES IN ITALICS, NO AUTHOR NAMED
+## (d) THE SUMMARY ((R392)(6)(b)): THE EDITION HOLDS NO LINE OPENING "**Summary" -- LINE (d) VACUOUS, NO POINTER TO READ; the head`s lines are printed under (a) for the read
+## (e) MUTUAL LIGHT: banked for the read, relay data/b782_sweep_INV.txt; the papers inside at the clone`s 2a7fc224, none an earlier edition of this paper: *A Place to Stand* ; *Balance and Positivity: What the Euler Product's Symmetry Gives and What the Explicit Formula Asks* ; *Exhaustive Enumeration as a Mathematical Method* ; *Weil positivity is equivalent to the Riemann Hypothesis: the criterion compiled in Lean, with a control it detects* ; *Paths to the critical line* ; *The Level Curves of the Real Part of ξ: the Geometric Path to the Line, One Zero on Each Arc, and Where the Hadamard Sum Stops* ; *Simplicity of Riemann Zeros* ; *The Instructions in the Specification of ξ(s), Stage by Stage: Which Structures Bear on the Zeros and the Condition Each Carries* ; *The Silence of Foundations* ; *Spectral Inertness of the Product Formula* ; *The Epstein control object at discriminant −23* ; *The Residue of the Riemann Hypothesis* ; *The Pair {2, 3} and the Seven Quadratic Fields of Conductor Dividing 24* ; *The Unconditional Surround of ξ* ; *The Third Identity Element of Arithmetic* ; *Which Structure Confines the Zeros? The Euler Product, the Epstein Family at Class Numbers 2 and 3, and the Weil Form Beside the Dedekind Zeta* ; its verdict: THE SWEEP FOR TEXT INV: PAPERS INSIDE 16 ; (i) DECLARATIONS BOTH CITE 26 ; (ii) POINTERS 22 (THE SECTION BENEATH NAMED 12, BY WORDS SHARED 8, THE HEAD 2) ; (iii) TERMS IN BOTH 15, NEAR 0 ; (iv) SENTENCES MATCHED 2 OF 305, CLAIMS MET 2 OF 16 ; THE ENTERING PAPER`S ROWS REFUSED 0 ; IT DECIDES NOTHING
+  (6)(b): THE SWEEP`S SECTION AGAINST A PLACE TO STAND v7.1 (A_Place_to_Stand_v7_1.md), whole, 47 lines, for the read of each line that sets a sentence of this edition beside one of the monograph`s: where the two differ it is printed with both sentences, and it does not hold the edition back if the edition`s sentence is the one a compiled statement or a read source carries; the closing lists each such line for the monograph`s next edition
+  | ## AGAINST *A Place to Stand*
+  | ### (i) declarations cited by both: 2 (the entering cites 20, this paper 88)
+  |   `SIDEExplicitFormula.Schema.ZQ.zq_continuation` at SIDE-explicit-formula
+  |     E :144 A1 at v0.47 | claim: Z: the series converges on Re s > 1, continues holomorphically away from 1, satisfies the functional equation with (2π/√23)^(−s) Γ(s), and is real on the real axis | grade: DERIVES | status: derived
+  |     P :1887 K6 at v0.47 | claim: The control, the Epstein zeta function of x² + xy + 6y², continues to the plane away from s = 1, with its functional equation | grade: DERIVES | status: derived: convergence for Re s > 1, agreement with the series, holomorphy off s = 1, the functional equation in the strip, real values on the real axis
+  |   `SIDEExplicitFormula.Schema.ZQContinuation` at SIDE-explicit-formula
+  |     E :144 A1 at v0.47 | claim: Z: the series converges on Re s > 1, continues holomorphically away from 1, satisfies the functional equation with (2π/√23)^(−s) Γ(s), and is real on the real axis | grade: DERIVES | status: derived
+  |     P :1887 K6 at v0.47 | claim: The control, the Epstein zeta function of x² + xy + 6y², continues to the plane away from s = 1, with its functional equation | grade: DERIVES | status: derived: convergence for Re s > 1, agreement with the series, holomorphy off s = 1, the functional equation in the strip, real values on the real axis
+  | ### (ii) pointers: the entering to this paper 3 ; this paper to the entering 3
+  |   E -> P, at 7. What the theorem reaches: **Where it sits in the account of ξ.** *A Place to Stand* reads the specification of ξ as several instructions, each of which singles out σ = 1/2, with the zeros placed by all of them together.
+  |       beneath, the section of the paper pointed to, BY WORDS SHARED (7: account, instructions, reads, specification, them, together, zeros): 27.3 The Located Statement
+  |       | :1547 The account of this monograph is carried to one statement. This section says what the statement is, where the account meets it, whose work it rests on, what is compiled beside it, and what stands without it.
+  |       | :1549 **The statement.** Weil positivity on classK (`h2_sign`): for every test function k of the class, the arithmetic side of the explicit formula is nonnegative. It is equivalent to the Riemann Hypothesis, and the equivalence is compiled in both directions (`h2_sign_iff_rh`). In the account's own terms ...
+  |       | :1551 **Where the account meets it.** The catalogue is exhaustive (Chapter 15), and no class of it couples Re ξ to Im ξ at a point off the line (the per-class exclusion). The zeros themselves belong to the whole specification: no class alone produces one, on the line or off it, because the classes are a c...
+  |   E -> P, at For readers of the edition v1.4: - **The introduction** said that agreement with Weil's picture showed the account of *A Place to Stand* to be faithful.
+  |       beneath, the section of the paper pointed to, BY WORDS SHARED (4: account, agreement, said, weil's): For readers of the deposited edition
+  |       | :2046 This section is for a reader of the edition deposited in July 2026 (v5.10.2). It says what that edition stated that does not stand, and what is true. Nothing here changes a compiled statement; each item is a correction of the monograph's wording to what its mathematics and its Lean support.
+  |       | :2048 **The edition called the account a proof; the account locates the Hypothesis at one statement.** The deposited edition headed its central statement "Theorem (Riemann's Theorem)", spoke throughout of "the proof", and in the same pages named one premise on which the syllogism rests (its §27.3). That p...
+  |       | :2050 **The five paths converge; they are not independent.** The edition said five traditions identify σ = 1/2 "through disjoint machinery". Each identifies σ = 1/2 inside its own machinery, and three of them obtain it from the same reflection σ ↦ 1 − σ. They are five convergent identifications of the lin...
+  |   E -> P, at References (a reference entry): *A Place to Stand*; *The Epstein Control Object*; *Index Arity at the Critical Line*; *The Unconditional Surround of ξ*; *The Residue of the Riemann Hypothesis*.
+  |       beneath, the section of the paper pointed to, BY WORDS SHARED (12: arity, control, critical, epstein, hypothesis, index, line, place): 27.3 The Located Statement
+  |       | :1547 The account of this monograph is carried to one statement. This section says what the statement is, where the account meets it, whose work it rests on, what is compiled beside it, and what stands without it.
+  |       | :1549 **The statement.** Weil positivity on classK (`h2_sign`): for every test function k of the class, the arithmetic side of the explicit formula is nonnegative. It is equivalent to the Riemann Hypothesis, and the equivalence is compiled in both directions (`h2_sign_iff_rh`). In the account's own terms ...
+  |       | :1551 **Where the account meets it.** The catalogue is exhaustive (Chapter 15), and no class of it couples Re ξ to Im ξ at a point off the line (the per-class exclusion). The zeros themselves belong to the whole specification: no class alone produces one, on the line or off it, because the classes are a c...
+  |   P -> E, at 13.3 Sealing Spectra: It does not show that the product confines by itself: a product without a functional equation can have zeros far from any line (*Invariance Barriers in Analytic Number Theory*, §5), and the zeros of ζ are placed, if they are, by the whole specification in concert.
+  |       beneath, the section of the paper pointed to, NAMED (§5): 5. The Euler product taken apart
+  |       | :73 "The Euler product" names more than one property, and the control does not lack all of them. This section sets ζ and Z among five other functions to show which part is absent at Z and what each part does when it stands without the others.
+  |       | :75 **Multiplicative coefficients and a product are one property.** For an absolutely convergent series Σ a(n) n^(−s) with a(1) = 1, the coefficients are multiplicative exactly when the series is a product over the primes of series in p^(−s). That multiplicative coefficients give a product is a theorem ...
+  |       | :77 | Function | Multiplicative coefficients | Functional equation | Zeros |
+  |   P -> E, at 19.2 The Account's Architecture: The test is read as the Euler product being necessary to the confinement, in concert with the rest of the specification: a product without a functional equation does not confine either (*Invariance Barriers in Analytic Number Theory*, §5).
+  |       beneath, the section of the paper pointed to, NAMED (§5): 5. The Euler product taken apart
+  |       | :73 "The Euler product" names more than one property, and the control does not lack all of them. This section sets ζ and Z among five other functions to show which part is absent at Z and what each part does when it stands without the others.
+  |       | :75 **Multiplicative coefficients and a product are one property.** For an absolutely convergent series Σ a(n) n^(−s) with a(1) = 1, the coefficients are multiplicative exactly when the series is a product over the primes of series in p^(−s). That multiplicative coefficients give a product is a theorem ...
+  |       | :77 | Function | Multiplicative coefficients | Functional equation | Zeros |
+  |   P -> E, at 24.4 The Convergence: The companion *Invariance Barriers in Analytic Number Theory* gives the theorem behind the second question (its §2, and the general form in its §6); the first is the remark made here, which *Index Arity at the Critical Line* (§3) makes of the statistics of the zeros.
+  |       beneath, the section of the paper pointed to, NAMED (§2): 2. The statement
+  |       | :17 Let Z(s) = Σ (x² + xy + 6y²)^(−s), summed over the integer pairs (x, y) other than (0, 0). This is the Epstein zeta function of the principal quadratic form of discriminant −23. It equals Σ r(n) n^(−s), where r(n) counts the representations of n by the form.
+  |       | :19 Call the following list **T**. For a function F given on Re s > 1:
+  |       | :21 - **T1, a Dirichlet series with real coefficients.** F(s) = Σ a(n) n^(−s), absolutely convergent on Re s > 1, with every a(n) real.
+  | ### (iii) terms defined in both glossaries: 2 (the entering defines 6, this paper 47) ; near, for the read: 0
+  |   Epstein zeta function  |  Epstein zeta function
+  |     E :195 The Dirichlet series Σ Q(x, y)^(−s) of a positive definite quadratic form Q, summed over the integer pairs other than (0, 0).
+  |     P :2130 Z_Q(s) = Σ' Q(m)⁻ˢ for a positive definite quadratic form Q. Satisfies a functional equation but generally lacks an Euler product. When the discriminant of Q is that of an imaginary quadratic field of class number above 1, it has zeros off the critical line (Davenport–Heilbronn 1936; Voronin 1976).
+  |   The control  |  Control
+  |     E :197 The name used here for Z: an object as close to ζ as can be arranged at which the Hypothesis is known to be false.
+  |     P :2114 A function at which the statement under test is known to be false, used to see whether a criterion or an argument tells it apart. This monograph's control is the Epstein zeta function of the form x² + xy + 6y², of discriminant −23: it has a functional equation, no Euler product, and a zero off the critical line (Chapter 17).
+  | 
+## (6)(c) THE HEADINGS AND BOLD LEAD-INS, EACH READ FOR A COUNT THAT NAMES NOTHING: HEADINGS 15, BOLD LEAD-INS 39 ; WITH A COUNT WORD 10, listed for the seat`s read; one whose count names nothing is an item
+    :3 | HEADING | Six | Six Tools on Which ξ and an Epstein Zeta Function Agree
+    :24 | LEAD-IN | 1 | T4, growth of order at most 1.
+    :36 | HEADING | six, two | The six properties at the two functions
+    :63 | HEADING | two | Where the two functions part
+    :75 | LEAD-IN | one | Multiplicative coefficients and a product are one property.
+    :95 | LEAD-IN | One, two | One field, combined two ways.
+    :181 | LEAD-IN | 5 | The applications of §5
+    :182 | LEAD-IN | 10 | The relativised form of §10
+    :185 | LEAD-IN | 1, 2 | "Tier 1" and "Tier 2"
+    :186 | LEAD-IN | 5 | The table of §5
+## (6)(c) EACH SENTENCE OF THE BODY NAMING THE AUTHORS OF A REFERENCE LINE, BESIDE WHAT THE LINE SAYS WAS READ, for the seat`s read (a sentence that says a source lacks something, where the line does not say it was read whole, is an item): REFERENCE LINES 17 ; SENTENCES NAMING A SOURCE 21 ; WITH A VERB OF SAYING OR SHOWING 13 ; WITH A NEGATION, THE LINE NOT SAYING READ WHOLE 2 ; the authors read as tools/b779_refcompare.py`s (6), a name followed by a noun it names by eponym set aside
+    :43 [NAMES] Bulka's library as vendored in the kernel; || THE LINE :217 N. Bulka, *li-criterion-rh-equivalence-lean* (Apache 2.0), a Lean | NO READ STATED | -
+    :65 [SAYS] Davenport and Heilbronn proved in 1936 that such a function has infinitely many zeros with Re s > 1; || THE LINE :208 H. Davenport and H. Heilbronn, *On the | NO READ STATED | -
+    :65 [SAYS] *The Epstein Control Object* gives the construction and the function's other properties. || THE LINE :210 P. Epstein, *Zur Theorie allgemeiner Zetafunctionen*, Math. | NO READ STATED | -
+    :75 [SAYS] That multiplicative coefficients give a product is a theorem of Euler's, in Apostol's text as Theorem 11.7. || THE LINE :207 T. M. Apostol, *Introduction to Analytic Number | NO READ STATED | -
+    :84 [NAMES ; NEGATION, NOT READ WHOLE] | The zeta function of a system of Beurling primes built by Diamond, Montgomery and Vorhauer | yes | no; || THE LINE :209 H. G. Diamond, H. L. Montgomery and | NO READ STATED | -
+    :101 [NAMES] **What the Epstein family cannot tell apart.** For the principal form of a fundamental discriminant, three things hold together at class number 1 and fail together above it: the ring has unique factorisation, the form's zeta function is a constant multiple of the field's, and the coefficients are multiplicative. || THE LINE :210 P. Epstein, *Zur Theorie allgemeiner Zetafunctionen*, Math. | NO READ STATED | -
+    :119 [NAMES] *The Epstein Control Object* tabulates two more that are compiled at Z: an explicit formula of Weil's kind for every even, twice differentiable, compactly supported test function (E1), and nonnegative coefficients. || THE LINE :210 P. Epstein, *Zur Theorie allgemeiner Zetafunctionen*, Math. | NO READ STATED | -
+    :123 [SAYS] **Where it sits in the account of ξ.** *A Place to Stand* reads the specification of ξ as several instructions, each of which singles out σ = 1/2, with the zeros placed by all of them together. || THE LINE :221 *A Place to Stand*; *The Epstein Control | NO READ STATED | -
+    :127 [NAMES] Potter and Titchmarsh (1935) studied the zeros of Epstein zeta functions on the line. || THE LINE :215 H. S. A. Potter and E. C. | NO READ STATED | -
+    :127 [NAMES] Potter and Titchmarsh (1935) studied the zeros of Epstein zeta functions on the line. || THE LINE :220 E. C. Titchmarsh, *The Theory of the | READ | Read at §2.13, §10.25 and note 10.27.
+    :127 [SAYS] Davenport and Heilbronn (1936) proved zeros to the right of 1 when the class number exceeds 1. || THE LINE :208 H. Davenport and H. Heilbronn, *On the | NO READ STATED | -
+    :127 [SAYS] Voronin (1976) proved zeros inside the strip and off the line, and Bombieri and Hejhal (1987) showed that the share of zeros on the line tends to 1 under the Generalized Riemann Hypothesis and a hypothesis on the spacing of zeros, as *The Epstein Control Object* reports it. || THE LINE :206 E. Bombieri and D. A. Hejhal, *Sur | NO READ STATED | -
+    :127 [SAYS] Voronin (1976) proved zeros inside the strip and off the line, and Bombieri and Hejhal (1987) showed that the share of zeros on the line tends to 1 under the Generalized Riemann Hypothesis and a hypothesis on the spacing of zeros, as *The Epstein Control Object* reports it. || THE LINE :210 P. Epstein, *Zur Theorie allgemeiner Zetafunctionen*, Math. | NO READ STATED | -
+    :127 [SAYS] Voronin (1976) proved zeros inside the strip and off the line, and Bombieri and Hejhal (1987) showed that the share of zeros on the line tends to 1 under the Generalized Riemann Hypothesis and a hypothesis on the spacing of zeros, as *The Epstein Control Object* reports it. || THE LINE :216 S. M. Voronin, *The zeros of zeta-functions | NO READ STATED | -
+    :127 [SAYS] The theorems of Davenport and Heilbronn and of Voronin are cited here as Titchmarsh's treatise states them (second edition, note 10.27). || THE LINE :208 H. Davenport and H. Heilbronn, *On the | NO READ STATED | -
+    :127 [SAYS] The theorems of Davenport and Heilbronn and of Voronin are cited here as Titchmarsh's treatise states them (second edition, note 10.27). || THE LINE :216 S. M. Voronin, *The zeros of zeta-functions | NO READ STATED | -
+    :127 [SAYS] The theorems of Davenport and Heilbronn and of Voronin are cited here as Titchmarsh's treatise states them (second edition, note 10.27). || THE LINE :220 E. C. Titchmarsh, *The Theory of the | READ | Read at §2.13, §10.25 and note 10.27.
+    :129 [NAMES] For ζ itself the statement is classical and complete: a Dirichlet series with ζ's own functional equation, its gamma factor and its constant, and a growth condition, is a constant multiple of ζ (Hamburger; || THE LINE :218 H. Hamburger, *Über die Riemannsche Funktionalgleichung der | NO READ STATED | -
+    :129 [NAMES] in Titchmarsh's treatise, §2.13). || THE LINE :220 E. C. Titchmarsh, *The Theory of the | READ | Read at §2.13, §10.25 and note 10.27.
+    :129 [SAYS ; NEGATION] Hiary and Saraeb (2026) prove that a Dirichlet series whose coefficients are periodic, vanish exactly at the residues not prime to the modulus and are roots of unity elsewhere, and whose completed form, with those of a stated set of its powers, satisfies a functional equation of the form a primitive character's has, is the L-function of a primitive character, and so has an Euler product; || THE LINE :219 G. Hiary and A. Saraeb, *Functional Equations | READ WHOLE | Read whole.
+    :131 [SAYS ; NEGATION, NOT READ WHOLE] The form of argument, in which two objects agree on everything a class of methods can use, is that of the oracle results of Baker, Gill and Solovay in complexity theory, which is named here for the pattern and was not read for this edition. || THE LINE :205 T. Baker, J. Gill and R. Solovay, | NO READ STATED | -
+## (f) THE AUTHOR`S WORD: one question, enter or not ((R392)(6)(d)); none of the six is inside and none enters on the word of 3 December 16:48; this tool enters nothing and decides nothing
+
+### ### **THE GATE FOR Invariance Barriers in Analytic Number Theory (INV): (a) HOLDS BY THE SCAN -- ORDER HOLDS, ABSENT NONE, IN OTHER WORDS 1, SEVEN COLUMNS 1, OTHER FORMS 0, STEMS 0, CONTRIBUTION LAST ; (b) HOLDS -- ROWS 15, REFUSED 0, NOT ON MAIN 0, A COMMIT WITH NO TAG 0 ; (c) FOR THE READ -- A LINE SAYS WHERE IT WAS READ 6, CITED THROUGH A PAPER READ 1, NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY 4, NOT READ 1, NOT READ AT CONTENT, BY THE BIBLIOGRAPHY 1, READ AT CONTENT, BY THE BIBLIOGRAPHY 2, STANDARD AT TEXT, BY THE BIBLIOGRAPHY 1, TITLES IN ITALICS, NO AUTHOR NAMED 1 ; (b) BESIDE IT, THE BUILDER: REFUSED 0 ; (c) BESIDE IT, THE REFCOMPARE BANK: ROWS 17, NOT IN THE MAP 17 (SAYING READ 2), BODY WORKS 7 WITH NO REFERENCE LINE 0, [W10] NOT ITEMS 4, [W11] 0 ; LINE (c)`S ENTRIES OF ANOTHER KIND 8 ; (d) THE SUMMARY VACUOUS, NONE IN THE EDITION ; (e) THE SWEEP AGAINST 16 PAPER(S) INSIDE BANKED, ITS SECTION AGAINST A PLACE TO STAND v7.1 QUOTED, 47 LINES ; (6)(c) HEADINGS AND BOLD LEAD-INS WITH A COUNT WORD 10, SENTENCES NAMING A SOURCE 21, SAYING 13, WITH A NEGATION NOT READ WHOLE 2, FOR THE SEAT`S READ ; (f) ONE QUESTION TO THE AUTHOR, ENTER OR NOT.**
