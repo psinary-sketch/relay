@@ -73,6 +73,9 @@ WORDSBANK = 'data/b779_author_words.txt'
 WORDS = {
     # ### the author's word on question 2 (data/b779_author_words_preseal.txt :8-:10, appended 2026-12-05T00:38:01Z), the answer to data/b779_put_2.json
     'PATHS': (PRESEAL, 'data/b779_put_2.json', '"Paths" = "Enter, items carried (Recommended)"', '(7)(c)'),
+    # ### the author's word on question 3 (data/b779_author_words_preseal.txt :12-:14), the answer to data/b779_put_3.json; the gate not clean, so
+    # ### the word of 16:48 does not carry it ((7)(b)) and the composer's question does ((7)(c))
+    'RES': (PRESEAL, 'data/b779_put_3.json', '"Residue" = "Enter, items carried (Recommended)"', '(7)(c)'),
 }
 CLEAN_WORD = "The author's word for a clean gate, of 3 December 16:48, stands for this act."   # ### data/b779_author_words.txt :17, part 3's [W]
 CLEAN_VERDICT = 'So the gate is clean by (7)(b)'   # ### the verdict a clean gate's carrier, the seat's read, holds once
