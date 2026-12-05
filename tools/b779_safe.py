@@ -91,6 +91,14 @@ WORDS = {
     'SPEC': (PRESEAL, 'data/b779_put_5.json', '"Spectral" = "Enter, :61 placed (Recommended)"', '(7)(c)'),
     # ### the author's word on question 6 (data/b779_author_words_preseal.txt :24-:26), the answer to data/b779_put_6.json: enter, items carried
     'WHICH': (PRESEAL, 'data/b779_put_6.json', '"Which" = "Enter, items carried (Recommended)"', '(7)(c)'),
+    # ### the author's word on question 7 (data/b779_author_words_preseal.txt :28-:40), typed at option 3, the answer to data/b779_put_7.json: v3.1
+    # ### after one amendment of the classK row at :177, or, where the tools cannot take an amendment at the gate, v3.1 as it stands with the item
+    # ### carried. The tools cannot, as at question 4: the gate tool reads each edition at the editions bank's path and refuses another digest
+    # ### (tools/b779_gate.py :418-:428), its banks written in mode x; the reference tool reads the editions bank's eight (tools/b779_refcompare.py
+    # ### :150, :401); this tool takes the edition a gate bank names at its size and digest (:270-:292); and the holds edit no paper's file in
+    # ### place. So the word's second branch is taken, and v3.1 enters as it stands. The amendment composed in memory by scratch amend7_779.py,
+    # ### nothing written: 23,815 bytes, sha256 19dc161a6d007ea1, the row found once at :177. The needle is the answer's opening in the composer's shape
+    'EXH': (PRESEAL, 'data/b779_put_7.json', '"Exhaustive" = "The author\'s word at the Exhaustive Enumeration gate, typed at option 3. Enter v3.1 after one amendment', '(7)(c)'),
 }
 CLEAN_WORD = "The author's word for a clean gate, of 3 December 16:48, stands for this act."   # ### data/b779_author_words.txt :17, part 3's [W]
 CLEAN_VERDICT = 'So the gate is clean by (7)(b)'   # ### the verdict a clean gate's carrier, the seat's read, holds once
