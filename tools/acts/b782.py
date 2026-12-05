@@ -792,6 +792,7 @@ REQUIRED_BANKS = ('data/b782_author_words_preseal.txt',                         
                   'data/b782_safe.json', 'data/b782_safe.txt',                                              # ### Component 3, (6)(e): the entries by tools/b782_safe.py (SIMP at gated 6adf906b)
                   'data/b782_builder_check_BAL.txt', 'data/b782_gate_BAL.txt', 'data/b782_sweep_BAL.txt',   # ### Component 3, gate 2: scratch ctl782.py BAL (18:51:15Z), tools/b782_gate.py check BAL --bank (18:51:44Z)
                   'data/b782_gate_read_BAL.txt',                                                            # ### Component 3, gate 2: the seat's read, 4 items, one a differing sentence beside v7.1
+                  'data/b782_put_2.json',                                                                   # ### Component 3, (6)(d): gate 2's question (18:56:09Z), answered Enter v1.0.1 (19:00:59Z), in the answers pair
                   # ### each later bank of step zero and Components 1 to 4 is named here by the Edit tool after its tool has written it, never before ((R392)(2); b782, 2026-12-05)
                   # ### the template's standing banks follow the slot (checks.tpl :226-:227), the tuple closed there
 #⟪END⟫

@@ -7,8 +7,10 @@ Carried from tools/b781_safe.py under this act's name by scratch mksafe782.py (e
 committed before any run of it; every route refuses where this file differs from its blob at the relay's HEAD. What b782 changes: the six keys
 of tools/b782_gate.py (ORDER, TITLES, EDITIONS), each a companion added and none replacing an earlier edition (EARLIER empty). The author's
 word: for SIMP, the answer to the composer's question data/b782_put_1.json, banked by fold.py record answers in data/b782_author_answers.txt;
-for each of the other five, the author's word for gates 2 to 6 (data/b782_author_words.txt :9-:12), which holds for a key where the seat's
-read of its gate (data/b782_gate_read_<KEY>.txt) states its conditions held, by one line the tool reads there once (STANDING_LINE). The word
+for BAL, the answer to data/b782_put_2.json in the same bank (edited in after that answer, committed before the stage of BAL); for each of
+the other four (STANDING_KEYS), the author's word for gates 2 to 6 (data/b782_author_words.txt :9-:12) with gate 2's answer beside it (a
+differing sentence of the frame's wording carried, not holding a paper out), which holds for a key where the seat's read of its gate
+(data/b782_gate_read_<KEY>.txt) states its conditions held, by one line the tool reads there once (STANDING_LINE). The word
 of 3 December 16:48 for a clean gate is not used ((6)(d)), and a word in that shape or under another clause is refused. The account read from
 the relay's own remote at run time and written <account>; the clone beside the relay, written by its name alone; no identifier of the author
 and no folder of the host typed into any string here.
@@ -72,7 +74,12 @@ WORDS = {
     # ### 18:41:46Z, banked by fold.py record answers in data/b782_author_answers.txt; the needle is the question's last words and the answer, in
     # ### the composer's shape ('<question>"="<answer>"')
     'SIMP': (ANSWERS, 'data/b782_put_1.json', 'Does it enter the gated repository?"="Enter v2.0.1 (Recommended)"', '(6)(d)'),
+    # ### BAL: the author's answer to gate 2's question, put at 18:56:09Z by data/b782_put_2.json and answered at 19:00:59Z, the same bank: a
+    # ### differing sentence of the frame's wording (its :31) is carried to the next editions and, at gates 3 to 6, does not hold a paper out
+    'BAL': (ANSWERS, 'data/b782_put_2.json', 'Does Balance and Positivity v1.0.1 enter the gated repository?"="Enter v1.0.1, as your option 2 states it.',
+            '(6)(d)'),
 }
+STANDING_KEYS = GT.ORDER[2:]   # ### the keys whose word is the author's word for gates 2 to 6, with gate 2's answer beside it
 # ### the author's word for gates 2 to 6, typed after gate 1's answer and banked by tools/standing/append.py (data/b782_author_words.txt :9-:12).
 # ### It holds for a key where the seat's read of its gate states the word's conditions held, by the line STANDING_LINE % key standing once there:
 # ### a fifth member of the key's word, the line its carrier must hold once (word_ok)
@@ -80,9 +87,10 @@ STANDING_NEEDLE = ("For gates 2 to 6 the same word holds ahead: where the builde
                    "pointer, line (e) sets no differing sentence beside a paper inside, and each item of the seat's read is a reference line's "
                    "wording or a sentence reporting what a read source says, the paper enters")
 STANDING_LINE = ("## THE AUTHOR'S WORD FOR GATES 2 TO 6 (data/b782_author_words.txt :9-:12) HOLDS FOR %s: THE BUILDER REFUSES NO ROW, LINE (d) "
-                 "IS BORNE OUT AT EACH POINTER, LINE (e) SETS NO DIFFERING SENTENCE BESIDE A PAPER INSIDE, AND EACH ITEM IS A REFERENCE "
-                 "LINE'S WORDING OR A SENTENCE REPORTING WHAT A READ SOURCE SAYS")
-for _k in GT.ORDER[1:]:
+                 "IS BORNE OUT AT EACH POINTER, LINE (e) SETS NO DIFFERING SENTENCE BESIDE A PAPER INSIDE BUT ONE OF THE FRAME'S WORDING, WHICH "
+                 "THE AUTHOR'S ANSWER TO GATE 2 CARRIES (data/b782_author_answers.txt), AND EACH ITEM IS A REFERENCE LINE'S WORDING OR A "
+                 "SENTENCE REPORTING WHAT A READ SOURCE SAYS")
+for _k in STANDING_KEYS:
     WORDS[_k] = (WORDSBANK, 'data/b782_gate_read_%s.txt' % _k, STANDING_NEEDLE, '(6)(d)', STANDING_LINE % _k)
 STALE_WORD = "The author's word for a clean gate"   # ### (R392)(6)(d): the word of 3 December 16:48 is not used for any of the six
 PLACED = {}   # ### no placing: each of the six editions is screened at its stage with no lift, as every paper is (selftest (21))
@@ -641,16 +649,19 @@ def selftest(*a):
                                                                   for k, b in zip(ORDER, blobs6)))
     case('(22) PLANTED: each identifier the keys tool reads, set at SIMP`s :64 and at its last line, refused',
          lambda: all(ids_screen('SIMP', plant(64, x)) != [] and ids_screen('SIMP', plant(len(SL), x)) != [] for x in I if x))
-    case('(23) the author`s word for gates 2 to 6 read once in the words bank; each of the five keys carries it with the seat`s read of its gate '
-         'as carrier and its own line; a key whose read is not written does not enter; PLANTED: a carrier holding the key`s line once enters, '
-         'and one without it, with another key`s line, or with it twice, is refused',
+    case('(23) the author`s word for gates 2 to 6 read once in the words bank; each of the four keys after BAL carries it with the seat`s read of '
+         'its gate as carrier and its own line; a key whose read is not written does not enter; PLANTED: a carrier holding the key`s line once '
+         'enters, and one without it, with another key`s line, or with it twice, is refused',
          lambda: io.open(os.path.join(RELAY, *WORDSBANK.split('/')), encoding='utf-8').read().count(STANDING_NEEDLE) == 1
+         and STANDING_KEYS == ('ARITY', 'PAIR', 'LEVEL', 'INV')
          and all(WORDS[k][0] == WORDSBANK and WORDS[k][1] == 'data/b782_gate_read_%s.txt' % k and WORDS[k][4] == STANDING_LINE % k
-                 for k in ORDER[1:])
-         and not any(word_ok(k) for k in ORDER[1:] if not os.path.isfile(os.path.join(RELAY, *WORDS[k][1].split('/'))))
-         and word_ok('BAL', carrier_text='x' + NL + STANDING_LINE % 'BAL' + NL)
-         and not word_ok('BAL', carrier_text='x' + NL) and not word_ok('BAL', carrier_text=STANDING_LINE % 'ARITY' + NL)
-         and not word_ok('BAL', carrier_text=STANDING_LINE % 'BAL' + NL + STANDING_LINE % 'BAL' + NL))
+                 for k in STANDING_KEYS)
+         and not any(word_ok(k) for k in STANDING_KEYS if not os.path.isfile(os.path.join(RELAY, *WORDS[k][1].split('/'))))
+         and word_ok('ARITY', carrier_text='x' + NL + STANDING_LINE % 'ARITY' + NL)
+         and not word_ok('ARITY', carrier_text='x' + NL) and not word_ok('ARITY', carrier_text=STANDING_LINE % 'PAIR' + NL)
+         and not word_ok('ARITY', carrier_text=STANDING_LINE % 'ARITY' + NL + STANDING_LINE % 'ARITY' + NL))
+    case('(24) the author`s answer for BAL read once in the answers bank, its question banked by the composer, the clause (6)(d)',
+         lambda: word_ok('BAL') and WORDS['BAL'][0] == ANSWERS and WORDS['BAL'][1] == 'data/b782_put_2.json' and WORDS['BAL'][3] == '(6)(d)')
     n_ok = sum(1 for _c, ok in cases if ok)
     print('### ### **THE ENTRY TOOL`S CONTROLS: %d OF %d AS WANTED.**' % (n_ok, len(cases)))
     return 0 if n_ok == len(cases) else 1
