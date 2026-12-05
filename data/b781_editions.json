@@ -1,0 +1,274 @@
+{
+ "act": "b781",
+ "at": "2026-12-05T14:59:46Z",
+ "pp_head": "4f20461b20e90073c48029425cb4f72fce67a31d",
+ "part2_sha256": "a89a0ce1ce0cac01bb86baf5b0ba8f0a46f26185dbe91bd3cd3bea5377513ef4",
+ "controls": [
+  [
+   "part 2 at its delivered bytes (4855 bytes, sha256 a89a0ce1ce0cac01; wanted 4855, a89a0ce1ce0cac01)",
+   true
+  ],
+  [
+   "part 2 parsed: 1 edition lines, 1 heads, 9 keys, 1 kinds, ids unique True, text outside the keys and heads 0 characters",
+   true
+  ],
+  [
+   "the papers in (5)`s order (part 2`s): the edition lines IN ORDER, the heads IN ORDER",
+   true
+  ],
+  [
+   "each paper`s keys as its edition line counts them (9/9)",
+   true
+  ],
+  [
+   "each source at the papers` HEAD 4f20461b at part 2`s size and sha256, no CR, clean in the tree: 1 of 1",
+   true
+  ],
+  [
+   "the edition`s name absent at HEAD and in the tree: 1 of 1",
+   true
+  ],
+  [
+   "day1/A_Place_to_Stand.md, the file with no version in its name, and day1/A_Place_to_Stand_v6_1.md, each at the papers` HEAD and clean in the tree, not edited ((5)(a)): CLEAN",
+   true
+  ],
+  [
+   "each key found once but those returned under (5)(d): returned under (5)(b) none",
+   true
+  ],
+  [
+   "THE COMPOSITION WITH EVERY KEY at part 2`s size and sha256: 1 of 1",
+   true
+  ],
+  [
+   "the version keys: dated 2026-12-05, the new as each edition`s name and above the source`s, the old as the source`s name (OK 2)",
+   true
+  ],
+  [
+   "the author`s identifiers, the account and a host`s address: no count risen from source to edition (5 read, never printed; risen 0)",
+   true
+  ],
+  [
+   "the card`s screens: no edition flags more lines than its source (0/0)",
+   true
+  ],
+  [
+   "PLANTED: one character added to a NEW of the paper`s first key moves the composition off part 2`s digest (True)",
+   true
+  ],
+  [
+   "PLANTED: the paper`s second key with its anchor lengthened is returned with count 0 (True)",
+   true
+  ],
+  [
+   "SYNTHETIC: REMOVE-LINE between two blank lines takes the blank after it",
+   true
+  ],
+  [
+   "SYNTHETIC: REMOVE-LINE in a run of lines takes its line alone",
+   true
+  ],
+  [
+   "SYNTHETIC: INSERT-AFTER a line followed by a blank line goes after a blank line",
+   true
+  ],
+  [
+   "SYNTHETIC: INSERT-AFTER a table row goes straight after it",
+   true
+  ],
+  [
+   "SYNTHETIC: INSERT-AFTER the last row of a table, a blank line after it, goes straight after it",
+   true
+  ],
+  [
+   "SYNTHETIC: INSERT-BEFORE goes straight before",
+   true
+  ],
+  [
+   "SYNTHETIC: PARAGRAPH-AFTER adds a blank line and NEW",
+   true
+  ],
+  [
+   "SYNTHETIC: APPEND-TO-LINE adds a space and NEW",
+   true
+  ],
+  [
+   "SYNTHETIC: REPLACE-LINE with two lines of NEW",
+   true
+  ],
+  [
+   "SYNTHETIC: a line kind falls back to a run inside one line",
+   true
+  ],
+  [
+   "SYNTHETIC: REPLACE-PART across lines",
+   true
+  ],
+  [
+   "SYNTHETIC: an anchor not in the text is returned with count 0 (count 0, wanted 0)",
+   true
+  ],
+  [
+   "SYNTHETIC: an anchor found more than once is returned with its count (count 3, wanted 3)",
+   true
+  ],
+  [
+   "SYNTHETIC: a line kind opening two lines is returned (count 3, wanted 3)",
+   true
+  ],
+  [
+   "PLANTED VERSION: three parts, the new above the old, dated 2026-12-05, read OK (True)",
+   true
+  ],
+  [
+   "PLANTED VERSION: a major step in two parts (v3.0 to v4.0) read OK (True)",
+   true
+  ],
+  [
+   "PLANTED VERSION: a NEW dated the day before read NOT OK (False)",
+   true
+  ],
+  [
+   "PLANTED VERSION: a new version not above the old read NOT OK (False)",
+   true
+  ],
+  [
+   "PLANTED VERSION: a NEW not the edition`s name read NOT OK (False)",
+   true
+  ],
+  [
+   "PLANTED VERSION: no version key read NOT OK (False)",
+   true
+  ]
+ ],
+ "papers": [
+  {
+   "source": "day1/A_Place_to_Stand_v7_0.md",
+   "edition": "day1/A_Place_to_Stand_v7_1.md",
+   "keys": 9,
+   "named_keys": 9,
+   "src_bytes": 293054,
+   "src_sha": "b695347e7a4a9d76df39efffe70e1b3c7ca40ee4800e9f09608e013a0b019519",
+   "src_confirmed": true,
+   "src_clean": true,
+   "edition_absent": true,
+   "want_bytes": 293739,
+   "want_sha": "57cfe0e0f727646a5981bbc6eda5866be9b3fcb3c029212a52d51d64e6b398eb",
+   "full_bytes": 293739,
+   "full_sha": "57cfe0e0f727646a5981bbc6eda5866be9b3fcb3c029212a52d51d64e6b398eb",
+   "full_returned": [],
+   "full_equal": true,
+   "returned_only": null,
+   "comp_bytes": 293739,
+   "comp_sha": "57cfe0e0f727646a5981bbc6eda5866be9b3fcb3c029212a52d51d64e6b398eb",
+   "comp_lines": 2335,
+   "src_lines": 2334,
+   "rows": [
+    {
+     "id": "B71-V1",
+     "kind": "REPLACE-PART",
+     "at": 9,
+     "count": 1,
+     "line": 11,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B71-V2",
+     "kind": "REPLACE-PART",
+     "at": 12,
+     "count": 1,
+     "line": 2324,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B71-001",
+     "kind": "REPLACE-PART",
+     "at": 15,
+     "count": 1,
+     "line": 1130,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B71-002",
+     "kind": "REPLACE-PART",
+     "at": 22,
+     "count": 1,
+     "line": 1873,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B71-003",
+     "kind": "REPLACE-PART",
+     "at": 25,
+     "count": 1,
+     "line": 1883,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B71-004",
+     "kind": "REPLACE-PART",
+     "at": 28,
+     "count": 1,
+     "line": 1905,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B71-005",
+     "kind": "REPLACE-PART",
+     "at": 31,
+     "count": 1,
+     "line": 1911,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B71-006",
+     "kind": "REPLACE-PART",
+     "at": 37,
+     "count": 1,
+     "line": 1927,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B71-007",
+     "kind": "REPLACE-PART",
+     "at": 42,
+     "count": 1,
+     "line": 2263,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    }
+   ],
+   "returned": [],
+   "returned_d": [],
+   "returned_b": [],
+   "ids_src": 1,
+   "ids_comp": 1,
+   "ids_risen": 0,
+   "screens_src": 0,
+   "screens_comp": 0,
+   "version_ok": true,
+   "version_keys": 2,
+   "verdict": "EQUAL",
+   "read_back": true,
+   "source_unchanged": true,
+   "written_at": "2026-12-05T14:59:46Z"
+  }
+ ]
+}
