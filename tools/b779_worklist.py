@@ -11,7 +11,12 @@
 ### the reference tool ((8)); two reads on Mathlib ((9)); the fact items ((10)). No kernel takes a commit, no tag moved, nothing deposits,
 ### nothing built, no dispatch, no source file of a paper edited, no pushed commit rewritten, no credential asked ((15)). Carried by diff
 ### from b778_worklist.py by the standing carry template (data/b779_carry_worklist.txt); its stage one set at step zero with this act's
-### figures by the seat's script (scratch wl779.py, each stub replaced whole by its name); later stages by the Edit tool. (R389) was
+### figures by the seat's script (scratch wl779.py, each stub replaced whole by its name); later stages by the Edit tool.
+### UNTRACKED WRITE: data/b779_carry_worklist.txt -- written by the standing carry route at step zero, not by this tool: the diff of this
+### tool against b778_worklist.py, which quotes b778's SP line, a folder of the profile, and so was left untracked at step zero (data/b779_defects.txt
+### (h)). The root route names every bank of the act it does not exclude and refused READY on this one (rootpart 1, 06:09:00Z); declared here,
+### the root route's own form (tools/standing/fold/record.tpl :64-:92), so that the root leaves out a bank the act does not commit to the public
+### relay ((R389)(15)); the bank stays on disk, untracked, named in N5's verdict (data/b779_events.txt (40), data/b779_defects.txt (q)). (R389) was
 ### delivered in session 52f2a1fa as three files by the author's hand, named in the author's word at transcript line 7920 (2026-12-04T21:53:26Z)
 ### by their sizes and the openings of their sha256 (part 1, the ruling and ferry, at 20,033 bytes, 77b8a7ab7b29d7a7), which began the
 ### act; the three parts (data/b779_ferry.txt, data/b779_keys.txt, data/b779_texts.txt) each found by its size and digest and banked
