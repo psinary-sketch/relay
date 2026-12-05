@@ -721,7 +721,11 @@ FLOORS = dict(prompts=1, calls=1, checks=1, defects=tuple((c, 'SEAT') for c in '
 # ### card, the hook's control, the (W) bank and the carry banks stand as b779's did, unnamed here. The closing, the push captures and the
 # ### excluded kinds (events, steps, the address scan's commits bank, data/b780_author_words.txt by `author_words`) are no root items;
 # ### data/b780_stepzero.txt, data/b780_citation_check.txt and data/b780_readfirst.txt stand in the template's tail (checks.tpl :228-:229).
-REQUIRED_BANKS = ('data/b780_author_words_preseal.txt',                                                     # ### step zero: the author's word beginning the act and the word on the memory hold (relay 48ce3c6d)
+REQUIRED_BANKS = ('data/b780_misses.txt', 'data/b780_price.txt', 'data/b780_price.json',                    # ### step zero, (3): the misses, the price and the ceiling (the step-zero commit)
+                  'data/b780_intake.txt', 'data/b780_intake.json',                                          # ### step zero, (R382)[S2]: the intake of (12)'s block (the step-zero commit)
+                  'data/b780_sources_find.txt',                                                             # ### step zero, (3) and (5): the source files found, 10 of 10 (the step-zero commit)
+                  'data/b780_ferry_scan.txt', 'data/b780_readfirst_rows.json',                              # ### step zero: the ferry scan (the step-zero commit), the read-first rows (relay 94346398)
+                  'data/b780_author_words_preseal.txt',                                                   # ### step zero: the author's word beginning the act and the word on the memory hold (relay 48ce3c6d)
                   # ### each later bank of step zero and Components 1 to 4 is named here by the Edit tool after its tool has written it, never before ((R390)(2); b780, 2026-12-05)
                   # ### the template's standing banks follow the slot (checks.tpl :226-:227), the tuple closed there
 #⟪END⟫
