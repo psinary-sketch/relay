@@ -99,6 +99,9 @@ WORDS = {
     # ### place. So the word's second branch is taken, and v3.1 enters as it stands. The amendment composed in memory by scratch amend7_779.py,
     # ### nothing written: 23,815 bytes, sha256 19dc161a6d007ea1, the row found once at :177. The needle is the answer's opening in the composer's shape
     'EXH': (PRESEAL, 'data/b779_put_7.json', '"Exhaustive" = "The author\'s word at the Exhaustive Enumeration gate, typed at option 3. Enter v3.1 after one amendment', '(7)(c)'),
+    # ### the author's word on question 8 (data/b779_author_words_preseal.txt :42-:44), the answer to data/b779_put_8.json: enter, items carried,
+    # ### the classK row at :218 carried under question 7's (2) with its replacement composed in memory (31,539 bytes, sha256 cf357eb4dda3b33b)
+    'SIL': (PRESEAL, 'data/b779_put_8.json', '"Silence" = "Enter, items carried (Recommended)"', '(7)(c)'),
 }
 CLEAN_WORD = "The author's word for a clean gate, of 3 December 16:48, stands for this act."   # ### data/b779_author_words.txt :17, part 3's [W]
 CLEAN_VERDICT = 'So the gate is clean by (7)(b)'   # ### the verdict a clean gate's carrier, the seat's read, holds once
