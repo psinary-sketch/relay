@@ -80,8 +80,10 @@ WORDS = {
     # ### after one amendment, or, where the tools cannot take an amendment at the gate, v5.0 as it stands with the item carried. The tools cannot:
     # ### the gate tool reads each edition at the editions bank's path and refuses another digest (tools/b779_gate.py :418-:428), the reference
     # ### tool reads the editions bank's eight (tools/b779_refcompare.py :150, :401), this tool takes the edition a gate bank names (:250-:272),
-    # ### and the holds edit no paper's file in place; so the needle is the word's second branch, and v5.0 enters as it stands
-    'INSTR': (PRESEAL, 'data/b779_put_4.json', 'or the tools cannot take an amendment at the gate, enter v5.0 as it stands with this item carried beside the others', '(7)(c)'),
+    # ### and the holds edit no paper's file in place; so the word's second branch is taken, and v5.0 enters as it stands. The needle is the
+    # ### answer's opening in the composer's shape ('"<header>" = "<answer>', control (5) planting a Withhold answer against it); the first form
+    # ### set here, the second branch's clause alone, was refused by control (5) before any route (data/b779_defects.txt (n))
+    'INSTR': (PRESEAL, 'data/b779_put_4.json', '"Instructions" = "The author\'s word at the Instructions gate, typed at option 3. Enter v5.0 after one amendment', '(7)(c)'),
 }
 CLEAN_WORD = "The author's word for a clean gate, of 3 December 16:48, stands for this act."   # ### data/b779_author_words.txt :17, part 3's [W]
 CLEAN_VERDICT = 'So the gate is clean by (7)(b)'   # ### the verdict a clean gate's carrier, the seat's read, holds once
