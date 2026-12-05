@@ -611,8 +611,8 @@ def next_line(pp=PP, act=NEXT_ACT, text=None):
 ACT_CURRENT = 'data/act_current.json'
 STANDING_DIR = 'tools/standing'         # ### the standing close toolset, versioned by tools/standing/VERSION, at v1.5.0 entering this act
 STANDING_COMMIT = 'd973955897'          # ### standing clauses v9 (b723's Component 1), binding this act whole (carried name)
-ACT_CURRENT_COMMIT = None         # ### data/act_current.json for b780 committed through the one-call tool ((R390)(3)), the scan in the call; its row the act's opening row
-STEPZERO = None             # ### b779's push capture with its closing push appended (data/b779_relay_push-b779-preroot_push_out.txt) and data/b780_address_scan_commits.txt begun by b779's closing route, left for this step, committed with step zero's banks ((R390)(2), (3)); set when committed
+ACT_CURRENT_COMMIT = '48ce3c6d'   # ### b780 step zero: the opening row, step 1 (2026-12-05T07:21:19Z), sixteen files beside it, the three carry banks among them (b779's SP line a reader at import, so data/b780_carry_worklist.txt holds no folder of the profile); its step row written by the record tool's step route after the author's word of 07:46:35Z, the hold having refused it at 07:21:58Z, and committed at de535685. data/act_current.json for b780 committed through the one-call tool ((R390)(3)), the scan in the call; its row the act's opening row
+STEPZERO = '48ce3c6d'       # ### b780 step zero: both files committed at the opening row 48ce3c6d (data/b780_address_scan_commits.txt appended by every commit since). b779's push capture with its closing push appended (data/b779_relay_push-b779-preroot_push_out.txt) and data/b780_address_scan_commits.txt begun by b779's closing route, left for this step, committed with step zero's banks ((R390)(2), (3)); set when committed
 # ### b766: b765's carried files, each committed alone through the one-call tool ((R376)(3)), in the order made: (commit, step, the files);
 # ### tools/mirror_prevbuild.json NOT CARRIED: its working bytes equal HEAD's (git status, 06:56Z), so no add and no commit; b765's eight
 # ### push captures wait on [K23] in Component 1, each holding the account; data/b764_hook_refusals.txt and data/b765_hook_refusals.txt stay
@@ -653,7 +653,7 @@ STEPZERO_LATE = None
 STEPZERO_HASHES = None
 STEPZERO_PREVBUILD = None   # ### set from git status at step zero: tools/mirror_prevbuild.json read against HEAD
 STEPZERO_REFUSALS = ()   # ### b780: data/b780_hook_refusals.txt, begun by this act's hook at its first refusal (none before the opening row), never staged; the refusals banks of earlier acts stay as they were left, (R390) naming none of them
-STEPZERO_SCAN = ''   # ### b780: data/b780_address_scan_commits.txt, begun by b779's closing route and appended by this act's commits, set to the opening row's commit when made
+STEPZERO_SCAN = '48ce3c6d'   # ### b780 step zero: the opening row's commit. b780: data/b780_address_scan_commits.txt, begun by b779's closing route and appended by this act's commits, set to the opening row's commit when made
 STEPZERO_SCAN_B770 = '8cea6031'   # ### b770: data/b770_address_scan_commits.txt as b769's closing step-row commit began it, with this act's step-zero runs, committed alone, step 5 (21:04:01Z)
 STEPZERO_SCAN_B769 = 'aea820a4'   # ### b769: data/b769_address_scan_commits.txt as b768's closing step-row commit began it, with this act's step-zero runs, committed alone, step 3 (17:56:12Z)
 STEPZERO_SCAN_B768 = 'a300b357'   # ### b768: data/b768_address_scan_commits.txt as b767's closing step-row commit began it, with this act's step-zero runs, committed alone, step 3 (13:07:20Z)
