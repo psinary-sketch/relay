@@ -147,8 +147,24 @@ def run(mode):
     case(HM.count(add) == 0, 'REGISTRY.md: host forms in the added lines %d' % HM.count(add))
     sn, wr = screened(add)
     case(sn == 0 and wr == 'READ', 'REGISTRY.md: the card`s screens over the added lines %d ; the [Q] word %s' % (sn, wr))
-    twice = [l for l in add.split(NL) if len(l) > 60 and not l.startswith('| row | ID |') and (reg.count(l) or add.count(l) != 1)]
-    case(not twice, 'REGISTRY.md: no added line already at HEAD or added twice%s' % ((' ; ' + str(len(twice))) if twice else ''))
+    # ### b782 defect (b): the first form of this control counted the form's own repeats (each block's tag opening and closing it, the foot
+    # ### line in every block), 18 lines, and refused the dry run of 18:11:19Z; b781's control read only "already at HEAD". The form's lines
+    # ### are now read by their own counts, every other added line once, and a planted copy of a line into another block is refused.
+    tags = ['<!-- b782 (R392)(5)(f) ROW UPDATE, %s, EDITION [%d] -->' % (DATE, r['n']) for r in recs]
+    foot = '*Appended by b782. No row above is edited. Nothing deposits.*'
+    AL = add.split(NL)
+    case(all(AL.count(t) == 2 for t in tags) and AL.count(foot) == len(recs), 'REGISTRY.md: the form`s own lines by their counts: each block`s '
+         'tag twice (%s), the foot line once in each block (%d of %d)' % (', '.join(str(AL.count(t)) for t in tags), AL.count(foot), len(recs)))
+
+    def dup(lines):
+        return [i for i, l in enumerate(lines, 1) if len(l) > 60 and not l.startswith('| row | ID |') and l not in tags and l != foot
+                and (reg.count(l) or lines.count(l) != 1)]
+    twice = dup(AL)
+    case(not twice, 'REGISTRY.md: no other added line already at HEAD or added twice%s' % ((' ; lines ' + str(twice[:12])) if twice else ''))
+    kl = [i for i, l in enumerate(AL) if l.startswith('**Keys of part 2 applied:**')]
+    pl = list(AL)
+    pl.insert(kl[2] + 1, AL[kl[1]]) if len(kl) > 2 else None
+    case(len(kl) == len(recs) and len(dup(pl)) == 2, 'PLANTED: block [2]`s keys line copied into block [3] is refused (lines %s)' % dup(pl))
     named = set(re.findall(r'`((?:day1|phase1\.5|phase2)/[^`\s:]+\.md)', add))
     allowed = set(s for s, _n, _r in EDS) | set(n for _s, n, _r in EDS) | set(KEEP)
     case(set(n for _s, n, _r in EDS) <= named <= allowed, 'the paper files the added lines name: %d, each an edition, its source or the file its '
