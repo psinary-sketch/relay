@@ -469,6 +469,8 @@ def waits():
         ans = list(h['answers'].values())[0] if h and h['answers'] else None
         out.append(dict(k=k, header=q['header'], put=j['at'], ask=ask, push=push, start=start, end=end,
                         from_push=secs(push, end) if (push and end) else None, from_q=secs(ask, end) if (ask and end) else None,
+                        cut_push=int((ts(end) - ts(push)).total_seconds()) if (push and end) else None,
+                        cut_q=int((ts(end) - ts(ask)).total_seconds()) if (ask and end) else None,
                         hours=round(hours(start, end), 2) if end else None, answer=ans, asked=len(hits), events=evs.get(k)))
     return out
 
@@ -953,10 +955,18 @@ def closing(mode):
     L += ['### THE WAITS FOR THE AUTHOR`S WORD: question | header | the push`s capture | asked | answered | from the push | from the question | the events bank`s two figures']
     for w in W:
         e_ = w['events']
-        agree = e_ and e_[0] == w['from_push'] and e_[1] == w['from_q']
+        # ### the events bank took some waits from the times cut to the second and some from the whole times (the second dry): a figure
+        # ### equal to either is read as the bank's, and the label says which
+        if e_ and e_[0] == w['from_push'] and e_[1] == w['from_q']:
+            agree = 'AGREES'
+        elif e_ and e_[0] in (w['from_push'], w['cut_push']) and e_[1] in (w['from_q'], w['cut_q']):
+            agree = 'AGREES, THE BANK`S %s FROM THE TIMES CUT TO THE SECOND' % ' AND '.join(
+                x for x, y, z in (('FIRST', e_[0] != w['from_push'], 0), ('SECOND', e_[1] != w['from_q'], 1)) if y)
+        else:
+            agree = 'DIFFERS'
         L.append('  q%d %-12s %s %s %s %-14s %-14s ; events: %s' % (w['k'], w['header'], (w['push'] or 'none before it')[11:19] if w['push'] else 'none before it',
                                                                   (w['ask'] or '?')[11:19], (w['end'] or 'UNANSWERED')[11:19], ms(w['from_push']), ms(w['from_q']),
-                                                                  ('%s, %s, %s' % (ms(e_[0]), ms(e_[1]), 'AGREES' if agree else 'DIFFERS')) if e_ else 'NO FIGURE IN THE BANK'))
+                                                                  ('%s, %s, %s' % (ms(e_[0]), ms(e_[1]), agree)) if e_ else 'NO FIGURE IN THE BANK'))
     secs_ = sum((tsf(w['end']) - tsf(w['start'])).total_seconds() for w in W if w['end'])
     span_a, span_b = tsf(OPENING), tsf(steps[-1]['at'])
     inside = sum(max(0.0, (min(span_b, tsf(w['end'])) - max(span_a, tsf(w['start']))).total_seconds()) for w in W if w['end'])
@@ -977,7 +987,7 @@ def closing(mode):
         else:
             runs.append([r['phase'], n, n])
     L += ['## THE ORDER TAKEN ((3) ; data/b779_misses.txt (3)), by the step rows` phases in their order: %s ; the declarations of (5)(e) (Component 1`s first part), the keys tool with the eight editions and the ledgers of (5)(f) and (g) came directly after step zero, and the corrigendum of (1) and the sources of (6) after them' % (
-        ' ; '.join('%s, rows %s' % (p, ('%d' % a) if a == b else '%d-%d' % (a, b)) for p, a, b in runs)), '']
+        ' ; '.join('%s, %s' % (p, ('row %d' % a) if a == b else 'rows %d-%d' % (a, b)) for p, a, b in runs)), '']
     # ### root
     L += ['## (14) THE ROOT AND THE ROOT`S ANSWER']
     if root:
