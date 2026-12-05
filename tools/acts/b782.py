@@ -815,6 +815,8 @@ REQUIRED_BANKS = ('data/b782_author_words_preseal.txt',                         
                   'data/b782_put_6.json',                                                                   # ### Component 3, (6)(d): gate 6's question (20:49:12Z), answered Enter v2.2 (Recommended) (20:56:46Z), in the answers pair
                   'data/b782_facts.txt',                                                                    # ### Component 4, (8): the fact items K1 to K3 at OPEN_TRAILS :20609, :20611, :20613, tools/b782_facts.py facts write, 35 of 35
                   'data/b782_facts.json',                                                                   # ### Component 4, (8): the same, its json
+                  'data/b782_facts_readback.txt',                                                           # ### Component 4, (8): K1 to K3 read back at the papers' remote main 5570925e, each equal
+                  'data/b782_close_scans.txt', 'data/b782_close_scans.json', 'data/b782_address_scan.txt',  # ### Component 4, (2): the close scans by tools/b782_close.py (relay 4f8bb3f8) and the address scan
                   # ### each later bank of step zero and Components 1 to 4 is named here by the Edit tool after its tool has written it, never before ((R392)(2); b782, 2026-12-05)
                   # ### the template's standing banks follow the slot (checks.tpl :226-:227), the tuple closed there
 #⟪END⟫
