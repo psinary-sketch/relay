@@ -987,8 +987,25 @@ def _gwb_ok(S):
 # ### it, as data/b779_readfirst.txt holds them (written by tools/standing/readfirst.py at step zero from data/b779_readfirst_rows.json), each
 # ### row by its opening up to its first bar (b766's form); the act's own rows read by the heading the arm reads beside them. The carried
 # ### stub's line was: READFIRST_NEEDLES = __import__('standing.carry', ...).Carried('b779`s READFIRST_NEEDLES')
-# ### CARRIED STUB (tools/standing/carry.py v1.34.0): statement READFIRST_NEEDLES; it carried an act ordinal or the read-first needles
-READFIRST_NEEDLES = __import__('standing.carry', fromlist=['Carried']).Carried('b780`s READFIRST_NEEDLES')
+# ### b780, step zero (the Edit tool, 2026-12-05, the carried stub the ruled read listed at :990): the stub replaced, one needle for each
+# ### item of the ferry's read-first list (data/b780_ferry.txt :61), in its order, b779's gate, read and sweep banks as one row and b776's
+# ### two banks on the monograph each its own, as data/b780_readfirst.txt holds them (written by tools/standing/readfirst.py at step zero
+# ### from data/b780_readfirst_rows.json), each row by its opening up to its first bar (b766's form); the act's own rows read by the
+# ### heading the arm reads beside them. The carried stub's line was: READFIRST_NEEDLES = __import__('standing.carry', ...).Carried('b780`s READFIRST_NEEDLES')
+READFIRST_NEEDLES = (
+    'relay data/b779_closing.txt |',
+    'relay data/b779_author_words_preseal.txt |',
+    'relay data/b779_defects.txt |',
+    'relay data/b779_events.txt |',
+    'relay data/b779_steps.json |',
+    'relay data/b779_sources.txt |',
+    'relay data/b779_safe.txt |',
+    'relay data/b779_gate_<KEY>.txt, data/b779_gate_read_<KEY>.txt and data/b779_sweep_<KEY>.txt for the eight keys PATHS, RES, INSTR, SPEC, WHICH, EXH, SIL and THIRD |',
+    'relay data/b776_fp3_read_2.txt |',
+    'relay data/b776_gate_APTS_2.txt |',
+    'PLACE-papers OPEN_TRAILS.md, REGISTRY.md, ERRATA.md and BIBLIOGRAPHY.md at each line (R390) or a part names |',
+    "the source of the edition and the source files of part 3's [SRC], by their digests |",
+)
 #⟪END⟫
 #⟪SECTION checks 11⟫
 CLOSING_SECTIONS = ('CORRIGENDUM ((R390)(1)-(2))',   # ### the template's heading (closing.tpl :389), not the ferry's numbering
