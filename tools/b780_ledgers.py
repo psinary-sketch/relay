@@ -210,7 +210,7 @@ def run(mode):
                     (at(G, 201, 'ConservationBridge.ConservationHypothesis') and at(G, 201, 'Bridge/ConservationBridge.lean :21'),
                      'the gate`s report :201 reads the premise at Bridge/ConservationBridge.lean :21'),
                     (sum(l.count('NOTE') for l in G) == 0, 'the gate`s report prints no NOTE')]
-    I5['read'] = ('v7.0 :1885, row K5, gives its premise at :21, and the gate\'s report reads the premise `ConservationBridge.ConservationHypothesis` '
+    I5['read'] = ('v7.0 :1885, row K5, gives its premise at :21, and the gate\'s report reads the premise (`ConservationBridge.ConservationHypothesis`) '
                   'at that line (relay `data/b780_gate_APTS.txt` :201), printing no NOTE')
     # [O] :28, b779's closing :532
     I6['checks'] = [(at(C9, 532, 'Appendix R sets these out'), 'b779`s closing :532, the Third`s :128'),
