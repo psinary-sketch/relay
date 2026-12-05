@@ -625,6 +625,136 @@
     ],
     "as_wanted": true
    }
+  },
+  "EXH": {
+   "stage": {
+    "at": "2026-12-05T03:46:19Z",
+    "rc": 0,
+    "edition": "day1/Exhaustive_Enumeration_v3_1.md",
+    "name": "Exhaustive_Enumeration_v3_1.md",
+    "from_head": "590d5876b389da5487f3de8503f2de591db6a313",
+    "staged_equal": true,
+    "builders": [
+     {
+      "builder": "build_lean_map.py",
+      "rc": 0,
+      "verdict": "### ### **THE MAP OF LEAN: PAPERS 10 ; TABLES 16 ; ROWS 309 ; DECLARATIONS 230 ; CITATIONS 362, BY A SECOND METHOD 362, EQUAL ; REFUSED 0 ; WRITTEN.**",
+      "lines": [
+       "  NOTE A_Place_to_Stand_v6_1.md :1900 K5: ConservationBridge.ConservationHypothesis declared at Bridge/ConservationBridge.lean :21, a line the row does not state",
+       "### ### **THE MAP OF LEAN: PAPERS 10 ; TABLES 16 ; ROWS 309 ; DECLARATIONS 230 ; CITATIONS 362, BY A SECOND METHOD 362, EQUAL ; REFUSED 0 ; WRITTEN.**"
+      ],
+      "as_wanted": true
+     },
+     {
+      "builder": "build_paper_map.py",
+      "rc": 0,
+      "verdict": "### ### **THE MAP BETWEEN PAPERS: PAPERS 10 ; POINTERS 365, INWARD 89, OUTWARD 276 ; BY A SECOND METHOD 365, EQUAL ; WRITTEN.**",
+      "lines": [
+       "  the yield: italic spans 390 ; title-like 173, and whole titles in another case 0 ; heads, lines of their own and steps 14 ; reference entries 207 (inward 8, outward 199, to the paper itself 0) ; short forms 8 ; ambiguous 0 ; rows 365 (inward 89, outward 276) ; by a second method 365",
+       "### ### **THE MAP BETWEEN PAPERS: PAPERS 10 ; POINTERS 365, INWARD 89, OUTWARD 276 ; BY A SECOND METHOD 365, EQUAL ; WRITTEN.**"
+      ],
+      "as_wanted": true
+     }
+    ],
+    "kind": "addition",
+    "removed": null,
+    "word": {
+     "bank": "data/b779_author_words_preseal.txt",
+     "carrier": "data/b779_put_7.json",
+     "clause": "(7)(c)"
+    },
+    "gate_bank": "data/b779_gate_EXH.txt",
+    "placed": null,
+    "papers_in_index": [
+     "A_Place_to_Stand_v6_1.md",
+     "Exhaustive_Enumeration_v3_1.md",
+     "ONE_PAGE_PROOF_v3_1.md",
+     "PATHS_TO_THE_CRITICAL_LINE_v1_4.md",
+     "Seven_Mechanism_Classes_v5_0.md",
+     "Spectral_Inertness_v3_1.md",
+     "THE_EPSTEIN_CONTROL_OBJECT_v1_1.md",
+     "THE_RESIDUE_OF_RH_v2_4.md",
+     "THE_UNCONDITIONAL_SURROUND_v1_3.md",
+     "Which_Structure_Confines_v3_1_0.md"
+    ],
+    "papers_want": 10,
+    "maps_rebuilt_to_their_blobs": [],
+    "items": [
+     {
+      "name": "Exhaustive_Enumeration_v3_1.md",
+      "bytes": 23650,
+      "sha256": "e1b6b3755035ba7480614f266e97c93e40479a3b5a3ce2c689399468fc1f995c",
+      "blob": "2ef523a77b770653abbf244fdeedc9fb81b45eb6"
+     },
+     {
+      "name": "MAP_BETWEEN_PAPERS.md",
+      "bytes": 113779,
+      "sha256": "4fdb1d89a62fad9a759931cee0e5c2a8a51f1286466f2e3ca5bd1e8bf1e7dda9",
+      "blob": "b6835ff76f0235e51fb2e9e13dbd62f36767bd3e"
+     },
+     {
+      "name": "MAP_OF_LEAN.md",
+      "bytes": 98741,
+      "sha256": "b5a70b760adb74535b8cab8f1a25428c6f16d44fb977eaed0a2593f052b54f97",
+      "blob": "3d402acb2f4d2a5e4db45a34004b235af1ff2cea"
+     }
+    ]
+   },
+   "commit": {
+    "at": "2026-12-05T03:46:26Z",
+    "rc": 0,
+    "sha": "a99c0d45d42817e1dd522c0c8b3b28c02cc2990d",
+    "parent": "590d5876b389da5487f3de8503f2de591db6a313",
+    "subject": "Entered by the gate: Exhaustive Enumeration as a Mathematical Method (Exhaustive_Enumeration_v3_1.md), added; MAP_OF_LEAN.md and MAP_BETWEEN_PAPERS.md rebuilt whole by the builders committed here",
+    "subject_equal": true,
+    "noreply": true,
+    "branch": "push-b779-safe"
+   },
+   "readback": {
+    "at": "2026-12-05T03:47:08Z",
+    "remote_main": "a99c0d45d42817e1dd522c0c8b3b28c02cc2990d",
+    "equal": true,
+    "visibility": "PRIVATE",
+    "private": true,
+    "tree": [
+     "A_Place_to_Stand_v6_1.md",
+     "Exhaustive_Enumeration_v3_1.md",
+     "GATE.md",
+     "MAP_BETWEEN_PAPERS.md",
+     "MAP_OF_LEAN.md",
+     "ONE_PAGE_PROOF_v3_1.md",
+     "PATHS_TO_THE_CRITICAL_LINE_v1_4.md",
+     "Seven_Mechanism_Classes_v5_0.md",
+     "Spectral_Inertness_v3_1.md",
+     "THE_EPSTEIN_CONTROL_OBJECT_v1_1.md",
+     "THE_RESIDUE_OF_RH_v2_4.md",
+     "THE_UNCONDITIONAL_SURROUND_v1_3.md",
+     "Which_Structure_Confines_v3_1_0.md",
+     "build_lean_map.py",
+     "build_paper_map.py"
+    ],
+    "blobs": {
+     "Exhaustive_Enumeration_v3_1.md": "EQUAL",
+     "MAP_BETWEEN_PAPERS.md": "EQUAL",
+     "MAP_OF_LEAN.md": "EQUAL"
+    },
+    "extra": [],
+    "removed": null,
+    "removed_absent": true,
+    "papers_inside": [
+     "A_Place_to_Stand_v6_1.md",
+     "Exhaustive_Enumeration_v3_1.md",
+     "ONE_PAGE_PROOF_v3_1.md",
+     "PATHS_TO_THE_CRITICAL_LINE_v1_4.md",
+     "Seven_Mechanism_Classes_v5_0.md",
+     "Spectral_Inertness_v3_1.md",
+     "THE_EPSTEIN_CONTROL_OBJECT_v1_1.md",
+     "THE_RESIDUE_OF_RH_v2_4.md",
+     "THE_UNCONDITIONAL_SURROUND_v1_3.md",
+     "Which_Structure_Confines_v3_1_0.md"
+    ],
+    "as_wanted": true
+   }
   }
  },
  "branch": {
@@ -635,5 +765,5 @@
   "branch": "push-b779-safe",
   "as_wanted": true
  },
- "at": "2026-12-05T02:33:14Z"
+ "at": "2026-12-05T03:47:08Z"
 }

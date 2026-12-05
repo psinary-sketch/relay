@@ -1,0 +1,288 @@
+b779 -- (S)(3) THE GATE, LINES (a) TO (e), FOR SIL (The Silence of Foundations, day1/Silence_of_Foundations_v3_1.md) at 2026-12-05T02:49:41Z, by tools/b779_gate.py through tools/b775_gate.py`s readers
+### the edition: day1/Silence_of_Foundations_v3_1.md, 31374 bytes, sha256 6e700b6a4eef50bc, at the papers` HEAD 9133776b, equal to its working file and to the editions bank`s composition
+### line (c)`s matcher, two versions, each yield printed: b775`s PART_RX (tools/b775_gate.py :59), READ AT AN ABSTRACT: DOES NOT PASS 0 ; b776`s, a numbered table added as a part named beside an abstract, READ AT AN ABSTRACT: DOES NOT PASS 0 ; entries 14 and 14 ; entries whose kind moves 0
+### line (b)`s reach column, two readings, each yield printed: b775`s, by its text`s key and the row`s line in its edition (tools/b775_gate.py :180, :194), NOT IN THE REACH BANK 15 ; b776`s, by the declaration`s kernel, tag and full name in b775`s reach bank (relay data/b775_reach.json, any text`s entry), FOUND 10, UNREACHED 5 ; b775`s text of this paper P8
+
+## (a) STANDARD
+  the title: The Silence of Foundations
+  the head, for the read:
+    :1 # The Silence of Foundations
+    :3 SIDE Door research laboratory
+    :5 v3.1, 2026-12-04
+    :7 ---
+    :9 **Framing.** The product formula ∏_v |x|_v = 1 is spectrally inert: on the norm-one idele classes |x|_A^s = 1 for every complex s (Tate 1950), so the formula builds the integration domain for ξ(s) = ½ s(s − 1) π^(−s/2) Γ
+    :11 **Notation.** κ(P, I) for the transmission coefficient of parameter P across interface I; κ = 0 says that the interface is silent about P.
+    :13 ---
+    :15 We identify an inverse relationship between structural essentiality and behavioral informativeness in coupled systems: the more essential a component is to a system's existence, the less it constrains the system's behavi
+    :18 *"Wer von uns würde nicht gern den Schleier lüften,
+    :19 unter dem die Zukunft verborgen liegt"*
+    :20 — David Hilbert, Paris (1900)
+  the back matter`s headings: :156 Correspondence ; :177 Statements with no Lean statement ; :187 For readers of the deposited edition ; :201 Glossary ; :221 References
+  canon XXIV`s order: HOLDS ; present CORRESPONDENCE :156, ERRATA :187, GLOSSARY :201, REFERENCES :221 ; absent none
+  the back matter`s sections in other words than the canon`s, for the read: none
+  appendices none (before the Correspondence) ; Placement none (in the back matter) ; the contribution statement LAST
+  tables in the seven fixed columns 1 ; tables naming a Declaration in another form 0 []
+  banned stems outside the references 0
+  headings with a numeral or a number word, for the read: 0
+
+## (b) STATEMENTS
+  :162 S1 | claim: An interface that acts identically on every configuration lets no measurement that factors through it tell two configurations apart | grade: DERIVES | status: derived
+    principal `SilenceTheorem.silence_universal` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Kernel/SilenceTheorem.lean :74 ; the reach: FOUND 
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem silence_universal
+      |     {C : ConfigurationSpace} {R : Type}
+      |     (I : Interface C R)
+      |     (h_univ : I.is_universal) :
+      |     I.kappa_zero :=
+  :163 S2 | claim: An interface through which some measurement tells two configurations apart is not universal | grade: DERIVES | status: derived; its axioms are not in the print of the build at its tag
+    principal `SilenceTheorem.not_universal_of_kappa_positive` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Kernel/SilenceTheorem.lean :88 ; the reach: UNREACHED 
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem not_universal_of_kappa_positive
+      |     {C : ConfigurationSpace} {R : Type}
+      |     (I : Interface C R)
+      |     (h_transmits : ∃ V : Type, ∃ M : C.α → V, factors_through M I ∧
+      |       ∃ c₁ c₂ : C.α, M c₁ ≠ M c₂) :
+      |     ¬ I.is_universal :=
+  :164 S3 | claim: The interface that passes its configuration through unchanged is not universal: the nearest case where the theorem does not apply | grade: DERIVES | status: derived; its axioms are not in the print of the build at its tag
+    principal `SilenceTheorem.Instances.distinguishing_not_universal` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Kernel/SilenceTheorem.lean :152 ; the reach: UNREACHED 
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem distinguishing_not_universal :
+      |     ¬ distinguishing_interface.is_universal :=
+  :165 S4 | claim: The product formula and the distributive law are silent interfaces of ξ(s) | grade: SHELL: both are stated on a configuration space of one point | status: not compiled at ξ(s); for the product formula the claim is classical (Tate 1950; *Spectral Inertness of the Product Formula*), and the distributive law does not involve s; its axioms are not in the print of the build at its tag
+    principal `SilenceTheorem.Instances.product_formula_kappa_zero` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Kernel/SilenceTheorem.lean :120 ; the reach: UNREACHED 
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem product_formula_kappa_zero :
+      |     product_formula_interface.kappa_zero :=
+    principal `SilenceTheorem.Instances.distributive_kappa_zero` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Kernel/SilenceTheorem.lean :134 ; the reach: UNREACHED 
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem distributive_kappa_zero :
+      |     distributive_interface.kappa_zero :=
+  :166 S5 | claim: For a nonzero rational number q, \|q\|·∏ \|q\|_p = 1 over the primes dividing its numerator or its denominator | grade: DERIVES | status: derived
+    principal `ProductFormula.product_formula_rat` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Kernel/ProductFormula_Clean.lean :132 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem product_formula_rat (q : Rat) (hq : q ≠ 0) :
+      |     |q| * (q.num.natAbs.factorization.support ∪ q.den.factorization.support).prod
+      |             (fun p => padicNorm p q) = 1 :=
+  :167 S6 | claim: For a prime p, a nonzero rational q and an integer s, (p^(v_p(q))·\|q\|_p)^s = 1 | grade: DERIVES | status: derived
+    principal `ProductFormula.s_darkness_from_product` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Kernel/ProductFormula_Rat.lean :59 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem s_darkness_from_product (p : Nat) [hp : Fact p.Prime]
+      |     (q : Rat) (hq : q ≠ 0) (s : Int) :
+      |     ((p : Rat) ^ (padicValRat p q) * padicNorm p q) ^ s = 1 :=
+  :168 S6b | claim: For a nonzero rational number q and a complex number s, (\|q\|·∏ \|q\|_p)^s = 1 | grade: DERIVES | status: derived; the statement on the idele classes at the principal ideles
+    principal `ProductFormula.adelic_norm_cpow_eq_one` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Kernel/ProductFormula_Cpow.lean :19 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem adelic_norm_cpow_eq_one (q : ℚ) (hq : q ≠ 0) (s : ℂ) :
+      |     (((|q| * (q.num.natAbs.factorization.support ∪ q.den.factorization.support).prod
+      |         (fun p => padicNorm p q) : ℚ) : ℂ)) ^ s = 1 :=
+  :169 S7 | claim: On the norm-one idele classes \|x\|_A^s = 1 for every complex s | grade: NOT THE CLAIM: the declaration states 1^s = 1 in ℚ for every integer s | status: not compiled; classical (Tate 1950) and cited
+    principal `ProductFormula.conservation_of_spectra` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Kernel/ProductFormula_Rat.lean :71 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem conservation_of_spectra :
+      |     ∀ (s : Int), (1 : Rat) ^ s = 1 :=
+  :170 S8 | claim: The bare implication from essential to universal is false in the compiled model, where essentiality carries no content | grade: DERIVES | status: derived; that an essential interface is universal is this paper's argument, made for each interface; its axioms are not in the print of the build at its tag
+    principal `SIDEExplicitFormula.RegisterDepth.not_register1` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/RegisterDepth.lean :60 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem not_register1 : ¬ Register1_universalityHypothesis :=
+  :171 S9 | claim: For a prime p and real σ, p^(−σ) = p^(−(1−σ)) exactly when σ = 1/2 | grade: DERIVES | status: derived
+    principal `techne_kernel_voice1.balance_theorem` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Kernel/Voice1.lean :22 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem balance_theorem (p : Nat) (hp : Nat.Prime p) (s : Real) :
+      |     (prime_as_real p hp) ^ (-s) = (prime_as_real p hp) ^ (-(1 - s))
+      |     <-> s = 1 / 2 :=
+  :172 S10 | claim: For the classes C₁ to C₄, the class's condition is the equation σ = 1 − σ on a real σ; for C₅ it is defined as σ − 1/2 = 0 | grade: DERIVES for C₁ to C₄, each the equation σ = 1 − σ on a real σ; ENCODES-CONCLUSION for C₅, whose condition is defined as σ − 1/2 = 0; for C₆, at the level of its count of constraints; ENCODES-CONCLUSION for C₇ | status: derived as stated
+    principal `none_produce` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Bridge/TheBridgeComplete.lean :198 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem none_produce :
+      |     forall c : MechanismClass, ¬(produces_offline c) :=
+  :173 S11 | claim: The Epstein zeta function of x² + xy + 6y² has a zero off the line | grade: DERIVES | status: derived; the control
+    principal `SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/OffZero/SP4.lean :32 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_offline_zero : ∃ ρ ∈ zqZeroConfig.carrier, ρ.re ≠ 1 / 2 :=
+  :174 S12 | claim: The coefficients of that function are not multiplicative | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Schema.ZQ.zq_coeff_not_multiplicative` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/Mechanism/NoEuler.lean :99 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_coeff_not_multiplicative :
+      |     ¬ ArithmeticFunction.IsMultiplicative (⟨fun n => (rQ n : ℝ) / 2, by simp [rQ_zero]⟩ : ArithmeticFunction ℝ) :=
+  :175 S13 | claim: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+    principal `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Seam.lean :101 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem h2_sign_iff_rh : h2_sign ↔ RiemannHypothesis :=
+
+## (c) SOURCES, for the read
+  :223 TITLES IN ITALICS, NO AUTHOR NAMED | *A Place to Stand*, the companion monograph.
+  :224 TITLES IN ITALICS, NO AUTHOR NAMED | *Spectral Inertness of the Product Formula*, a companion paper.
+  :225 TITLES IN ITALICS, NO AUTHOR NAMED | *The Instructions in the Specification of ξ(s), Stage by Stage: Which Structures Bear on the Zeros and the Condition Each Carries*, a companion paper, formerly *The Seven Mechanism Classes of ξ(s)*.
+  :226 TITLES IN ITALICS, NO AUTHOR NAMED | *Weil Positivity Is Equivalent to the Riemann Hypothesis*, the criterion paper.
+  :227 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY | The Interfacets study, a study of the programme.
+  :228 READ AT CONTENT, BY THE BIBLIOGRAPHY | D. Chalmers, Strong and weak emergence, in *The Re-Emergence of Emergence*, Oxford University Press, 2006. Read whole.
+      BIBLIOGRAPHY.md: | `Chalmers2006` | Chalmers, Strong and weak emergence, in The Re-Emergence of Emergence, Oxford University Press, 2006; the writer's own copy | `READ-AT-CONTENT (NAVIGATOR-SIDE)` — Read whole. The Silence of Foundations (part 3 of `(R389)`, [SRC] SRC-U15; relay `data/b779_sources.txt`, SRC-U15); th
+  :229 NOT READ | A. Einstein, Die Feldgleichungen der Gravitation, Sitz. Preuss. Akad. Wiss. (1915), 844–847. Not read; named for the history.
+      :229 Not read;
+  :230 A LINE SAYS WHERE IT WAS READ | D. Hilbert, Mathematische Probleme, Nachr. Ges. Wiss. Göttingen, Math.-Phys. Kl. (1900), 253–297. Read at text: the opening sentence, whose first clause is the epigraph.
+      :230 Read at text: the opening sentence, whose first clause is the epigraph.
+  :231 A LINE SAYS WHERE IT WAS READ | H. Iwaniec and E. Kowalski, *Analytic Number Theory*, American Mathematical Society Colloquium Publications 53, 2004. Read at text: §10.1 and the openings of §§9.5 and 10.4.
+      :231 Read at text: §10.1 and the openings of §§9.5 and 10.4.
+  :232 A LINE SAYS WHERE IT WAS READ | J. Kim, Making sense of emergence, Philosophical Studies 95 (1999), 3–36. Read at text: Section I, the functional model of reduction with its three questions, the doctrines of emergentism on prediction and explanation, and the closing pages
+      :232 Read at text: Section I, the functional model of reduction with its three questions, the doctrines of emergentism on prediction and explanation, and the closing pages.
+  :233 NOT READ | J. C. Maxwell, A dynamical theory of the electromagnetic field, Phil. Trans. Roy. Soc. 155 (1865), 459–512. Not read; named for the history.
+      :233 Not read;
+  :234 READ AT AN ABSTRACT AND A PART NAMED BESIDE IT: FOR THE READ | P. M. Sharp and W.-H. Li, The codon adaptation index: a measure of directional synonymous codon usage bias, and its potential applications, Nucleic Acids Res. 15 (1987), 1281–1295. Read at text: the abstract and the introduction.
+      :234 Read at text: the abstract and the introduction.
+  :235 READ AT CONTENT, BY THE BIBLIOGRAPHY | J. Tate, Fourier analysis in number fields and Hecke's zeta-functions, thesis, Princeton (1950); in Cassels and Fröhlich, *Algebraic Number Theory*, 1967. Read whole.
+      BIBLIOGRAPHY.md: | `Ostrowski1916` · `Tate1950` · `Størmer1897` · `ArtinWhaples1945` · `Cartan1951` · `DavenportHeilbronn1936` · `Voronin1976` | the classical component theorems | ### **`STANDARD-AT-TEXT`**, all named in `A_Place_to_Stand` |
+      BIBLIOGRAPHY.md: | `Tate1950` | Tate, the thesis (Princeton, 1950) | `READ-AT-CONTENT (NAVIGATOR-SIDE)` — Read whole, 3 Dec (relay `data/b776_sources.txt`, SRC-32); the author’s file as b776 found it: 5,196,775 bytes, sha256 `0c40f263e8ab7924d1f0a8c7e40d81d464aec6620b8ec14101f21f7b07e6f0c8` |
+  :236 NOT READ | A. M. Turing, On computable numbers, with an application to the Entscheidungsproblem, Proc. London Math. Soc. 42 (1937), 230–265. Not read; named for the history.
+      :236 Not read;
+
+## (c) BESIDE IT ((R389)(7)(a), (8)): THE PAPER`S SECTION OF THE KEPT PRINT IN (8)`S BANK, relay data/b779_refcompare.txt (63693 bytes, sha256 440e127594e55969), whole
+  | ## Silence_of_Foundations v3.1 (day1/Silence_of_Foundations_v3_1.md, its References from :221, the body to :155): ROWS 14 ; AGREES 6 ; DIFFERS 3 ; NOT IN THE MAP 5
+  |   :223 *A Place to Stand*, the companion monograph. | MAP - = - | - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :224 *Spectral Inertness of the Product Formula*, a companion | MAP - = - | - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :225 *The Instructions in the Specification of ξ(s), Stage | MAP - = - | - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :226 *Weil Positivity Is Equivalent to the Riemann Hypothesis*, | MAP - = - | - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :227 The Interfacets study, a study of the programme. | MAP - = - | - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :228 D. Chalmers, Strong and weak emergence, in *The | MAP Chalmers = U15 | SRC-U15 FOUND in data/b779_sources.json (116,985 bytes, 001d982e73e50ebb) | THE LINE: READ WHOLE | AGREES
+  |   :229 A. Einstein, Die Feldgleichungen der Gravitation, Sitz. Preuss. | MAP Einstein = none | NO ROW (THE MAP`S WORDS) | THE LINE: NOT READ | DIFFERS -- THE LINE IS NOT READ AND NAMES NO CARRIER AMONG THE REFERENCE LINES ; THE CARRIER: THE MAP`S NONE (no line), THE LINE`S no line
+  |   :230 D. Hilbert, Mathematische Probleme, Nachr. Ges. Wiss. Göttingen, | MAP Hilbert = U18 | SRC-U18 FOUND in data/b779_sources.json (3,908,933 bytes, a713f5c99fa1342f) | THE LINE: READ AT TEXT | AGREES
+  |   :231 H. Iwaniec and E. Kowalski, *Analytic Number Theory*, | MAP Iwaniec and Kowalski = U17 | SRC-U17 FOUND in data/b779_sources.json (18,446,781 bytes, 34f64a38f23eb973) | THE LINE: READ AT TEXT | AGREES
+  |   :232 J. Kim, Making sense of emergence, Philosophical Studies | MAP Kim = U16 | SRC-U16 FOUND in data/b779_sources.json (128,493 bytes, 5ea813f7289b1ff0) | THE LINE: READ AT TEXT | AGREES
+  |   :233 J. C. Maxwell, A dynamical theory of the | MAP Maxwell = none | NO ROW (THE MAP`S WORDS) | THE LINE: NOT READ | DIFFERS -- THE LINE IS NOT READ AND NAMES NO CARRIER AMONG THE REFERENCE LINES ; THE CARRIER: THE MAP`S NONE (no line), THE LINE`S no line
+  |   :234 P. M. Sharp and W.-H. Li, The codon | MAP Sharp and Li = U14 | SRC-U14 FOUND in data/b779_sources.json (1,113,355 bytes, ae5a8e575046381b) | THE LINE: READ AT TEXT | AGREES
+  |   :235 J. Tate, Fourier analysis in number fields and | MAP Tate = b776:SRC-32 | SRC-32 FOUND in data/b776_sources.json (5,196,775 bytes, 0c40f263e8ab7924) | THE LINE: READ WHOLE | AGREES
+  |   :236 A. M. Turing, On computable numbers, with an | MAP Turing = none | NO ROW (THE MAP`S WORDS) | THE LINE: NOT READ | DIFFERS -- THE LINE IS NOT READ AND NAMES NO CARRIER AMONG THE REFERENCE LINES ; THE CARRIER: THE MAP`S NONE (no line), THE LINE`S no line
+  |   THE MAP`S ENTRIES WITH NO LINE: none
+  |   THE WORKS THE BODY NAMES (8; with no reference line 5) ; THE MATCHERS` YIELD: version 1 (one or two names beside a year, a possessive with a year, an arXiv number) 6, with no reference line 3 ; version 2 (and lists with particles, each name alone, works by a possessive, lists with no year) 8, with no reference line 5:
+  |     :9 Tate 1950 -- HAS A LINE AT :235 [v1]
+  |     :20 Hilbert and Paris 1900 -- NO LINE HOLDS THEM ALL: Hilbert NO REFERENCE LINE ; Paris NO REFERENCE LINE [v2]
+  |     :39 Iwaniec and Kowalski 2004 -- HAS A LINE AT :231 [v1]
+  |     :95 S₁ and S₂ (no year) -- NO LINE HOLDS THEM ALL: S₁ NO REFERENCE LINE ; S₂ NO REFERENCE LINE [v2]
+  |     :132 Sharp and Li 1987 -- NO LINE HOLDS THEM ALL: Sharp NO REFERENCE LINE ; Li NO REFERENCE LINE [v1]
+  |     :134 Kim 1999 -- NO REFERENCE LINE [v1]
+  |     :134 Chalmers 2006 -- HAS A LINE AT :228 [v1]
+  |     :136 Scope and Falsification (no year) -- NO LINE HOLDS THEM ALL: Scope NO REFERENCE LINE ; Falsification NO REFERENCE LINE [v2]
+  |   THE REFERENCE LINES NONE OF WHOSE BODY LINES NAMES ALL THEIR AUTHORS (6):
+  |     :225 *The Instructions in the Specification of
+  |     :228 D. Chalmers, Strong and weak emergence,
+  |     :230 D. Hilbert, Mathematische Probleme, Nachr. Ges.
+  |     :232 J. Kim, Making sense of emergence,
+  |     :233 J. C. Maxwell, A dynamical theory
+  |     :235 J. Tate, Fourier analysis in number
+  THE WRAPPER`S LINES FOR THIS PAPER (tools/b779_refcompare.py), each under its section`s head:
+  | ## (5) THE CARRIERS NO MAP ENTRY HOLDS, READ AMONG THE PAPER`S LINES WITH THE AUTHORS AS KEPT (5): paper | the carrier | the lines its words name
+  |   (none for this paper)
+  | ## (6) THE RUN BESIDE, WITH THE AUTHORS OF A LINE WITH NO ITALIC TITLE READ BY (6): its verdict line, then each row whose verdict or reasons it change
+  |   Silence_of_Foundations: BODY WORKS WITH NO REFERENCE LINE 5, BESIDE 3 ; LINES THE BODY DOES NOT NAME 6, BESIDE 3
+  | ## BESIDE, OUTSIDE EVERY VERDICT: THE MAP ENTRIES GIVEN A LINE WHOSE AUTHORS, READ BY (6), HOLD NONE OF THE ENTRY`S CAPITALISED WORDS (1)
+  |   (none for this paper)
+  | ## (7) BY PART 3 :22: THE LINES NO LAID MAP HOLDS 37 ; SAYING THEY WERE READ 17 ; A ROW FOUND 13 (A ROW STANDING BY THE KEPT RULE 13) ; NO ROW FOUND 4
+  |   Silence_of_Foundations (day1/Silence_of_Foundations_v3_1.md): lines no laid map holds 5
+  |   :223 *A Place to Stand*, the companion monograph. | NO READ STATED | NO ROW OWED BY :22
+  |   :224 *Spectral Inertness of the Product Formula*, a companion paper. | NO READ STATED | NO ROW OWED BY :22
+  |   :225 *The Instructions in the Specification of ξ(s), Stage by Stage: | NO READ STATED | NO ROW OWED BY :22
+  |   :226 *Weil Positivity Is Equivalent to the Riemann Hypothesis*, the criterion | NO READ STATED | NO ROW OWED BY :22
+  |   :227 The Interfacets study, a study of the programme. | NO READ STATED | NO ROW OWED BY :22
+  line (c)`s entries of a kind that says neither where it was read nor the paper read, for the read: 8 ; :223 TITLES IN ITALICS, NO AUTHOR NAMED ; :224 TITLES IN ITALICS, NO AUTHOR NAMED ; :225 TITLES IN ITALICS, NO AUTHOR NAMED ; :226 TITLES IN ITALICS, NO AUTHOR NAMED ; :227 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY ; :229 NOT READ ; :233 NOT READ ; :236 NOT READ
+## (d) THE FRAME: FP-9, relay data/b779_texts.txt :46, banked here with the entry and printed in no paper
+  This paper serves the opening step by a general principle and one compiled form of it. An interface that acts identically on every configuration lets no measurement through it tell two configurations apart (Why), and the two interfaces in the specification of ξ, the product formula and the distributive law, are of that kind (Cases Where the Pattern Is Exact), which is why no mechanism class arises from an interface. The paper surveys the pattern in other fields as observation (The Pattern) and states where it does not apply (Scope and Falsification). It places no zero: the conditions on σ are carried by the classes (What Does Predict Behavior).
+  THE SECTIONS IT NAMES, EACH BESIDE THE EDITION`S HEADINGS, for the seat`s read of whether the text bears each out (a pointer struck is printed by the seat, the paragraph standing without it): POINTERS 5 ; GROUPS IN PARENTHESES SET ASIDE 0
+    (Why) | A HEADING OF THESE WORDS | :88 Why
+    (Cases Where the Pattern Is Exact) | A HEADING OF THESE WORDS | :23 Cases Where the Pattern Is Exact
+    (The Pattern) | A HEADING OF THESE WORDS | :51 The Pattern
+    (Scope and Falsification) | A HEADING OF THESE WORDS | :136 Scope and Falsification
+    (What Does Predict Behavior) | A HEADING OF THESE WORDS | :120 What Does Predict Behavior
+## (e) MUTUAL LIGHT: banked for the read, relay data/b779_sweep_SIL.txt; the papers inside at the clone`s 590d5876, no earlier edition inside: *A Place to Stand* ; *Weil positivity is equivalent to the Riemann Hypothesis: the criterion compiled in Lean, with a control it detects* ; *Paths to the critical line* ; *The Instructions in the Specification of ξ(s), Stage by Stage: Which Structures Bear on the Zeros and the Condition Each Carries* ; *Spectral Inertness of the Product Formula* ; *The Epstein control object at discriminant −23* ; *The Residue of the Riemann Hypothesis* ; *The Unconditional Surround of ξ* ; *Which Structure Confines the Zeros? The Euler Product, the Epstein Family at Class Numbers 2 and 3, and the Weil Form Beside the Dedekind Zeta* ; its verdict: THE SWEEP FOR TEXT SIL: PAPERS INSIDE 9 ; (i) DECLARATIONS BOTH CITE 40 ; (ii) POINTERS 23 (THE SECTION BENEATH NAMED 0, BY WORDS SHARED 18, THE HEAD 5) ; (iii) TERMS IN BOTH 16, NEAR 1 ; (iv) SENTENCES MATCHED 2 OF 321, CLAIMS MET 2 OF 16 ; THE ENTERING PAPER`S ROWS REFUSED 0 ; IT DECIDES NOTHING
+  (7)(a): THE SWEEP`S SECTION AGAINST A PLACE TO STAND, v6.1 (A_Place_to_Stand_v6_1.md), whole, 65 lines, for the read of each line that sets a sentence of this paper beside one of the monograph`s: where the two differ and this paper`s sentence is the one a compiled statement or a read source carries, the line does not hold the paper back and is listed by the closing for v7.0
+  | ## AGAINST *A Place to Stand*
+  | ### (i) declarations cited by both: 7 (the entering cites 15, this paper 81)
+  |   `SIDEExplicitFormula.RegisterDepth.not_register1` at SIDE-explicit-formula
+  |     E :170 S8 at v0.47 | claim: The bare implication from essential to universal is false in the compiled model, where essentiality carries no content | grade: DERIVES | status: derived; that an essential interface is universal is this paper's argument, made for each interface; its axioms are not in the print of the build at its tag
+  |     P :1937 I2 at v0.47 | claim: In the compiled model, "essential" alone does not give "universal" | grade: DERIVES | status: derived, by a two-point countermodel; essentiality is an uninterpreted field of the model. That each of the two interfaces of ξ is universal is shown interface by interface in Chapter 14; its axioms a...
+  |   `ProductFormula.adelic_norm_cpow_eq_one` at SIDE-kernel
+  |     E :168 S6b at v1.9 | claim: For a nonzero rational number q and a complex number s, (\|q\|·∏ \|q\|_p)^s = 1 | grade: DERIVES | status: derived; the statement on the idele classes at the principal ideles
+  |     P :1940 I4b at v1.9 | claim: For a nonzero rational number q and a complex number s, (\|q\|·∏ \|q\|_p)^s = 1 | grade: DERIVES | status: derived: the theorem of Chapter 13 at the principal ideles. On all the norm-one idele classes that theorem is proved on the page from Tate's construction and is not compiled
+  |   `ProductFormula.product_formula_rat` at SIDE-kernel
+  |     E :166 S5 at v1.9 | claim: For a nonzero rational number q, \|q\|·∏ \|q\|_p = 1 over the primes dividing its numerator or its denominator | grade: DERIVES | status: derived
+  |     P :1938 I3 at v1.9 | claim: The product formula for every nonzero rational number | grade: DERIVES | status: derived
+  |   `ProductFormula.s_darkness_from_product` at SIDE-kernel
+  |     E :167 S6 at v1.9 | claim: For a prime p, a nonzero rational q and an integer s, (p^(v_p(q))·\|q\|_p)^s = 1 | grade: DERIVES | status: derived
+  |     P :1939 I4 at v1.9 | claim: Each local factor of the product formula, raised to any integer power, is 1 | grade: DERIVES for integer exponents | status: derived for integer s
+  |   `SilenceTheorem.silence_universal` at SIDE-kernel
+  |     E :162 S1 at v1.9 | claim: An interface that acts identically on every configuration lets no measurement that factors through it tell two configurations apart | grade: DERIVES | status: derived
+  |     P :1936 I1 at v1.9 | claim: The Silence Principle, general form: an interface that acts identically on every configuration lets no measurement that factors through it tell two configurations apart | grade: DERIVES | status: derived, with its converse beside it
+  |   `none_produce` at SIDE-kernel
+  |     E :172 S10 at v1.9 | claim: For the classes C₁ to C₄, the class's condition is the equation σ = 1 − σ on a real σ; for C₅ it is defined as σ − 1/2 = 0 | grade: DERIVES for C₁ to C₄, each the equation σ = 1 − σ on a real σ; ENCODES-CONCLUSION for C₅, whose condition is defined as σ − 1/2 = 0; for C₆, at the level of its count of constraints; ENCODES-CONCLUSION for C₇ | status: derived as stated
+  |     P :1920 T8 at v1.9 | claim: No class's signature holds at a real σ ≠ 1/2 | grade: DERIVES for C₁ to C₅; DERIVES at the level of the model for C₆; ENCODES for C₇ | status: derived as real algebra for five classes; for C₆ from a count of active real constraints, the identification with the two conditions of a zero of ξ standing on the page (§18.2); for C₇ the class's con...
+  |   `techne_kernel_voice1.balance_theorem` at SIDE-kernel
+  |     E :171 S9 at v1.9 | claim: For a prime p and real σ, p^(−σ) = p^(−(1−σ)) exactly when σ = 1/2 | grade: DERIVES | status: derived
+  |     P :1919 T7 at v1.9 | claim: The balance theorem: for a prime p and real s, p^(−s) = p^(−(1−s)) if and only if s = 1/2 | grade: DERIVES | status: derived
+  | ### (ii) pointers: the entering to this paper 2 ; this paper to the entering 5
+  |   E -> P, at Scope and Falsification: This paper develops the silence of the two interfaces, the count n₄ = 0, of the account of the companion monograph *A Place to Stand* (2026), whose criterion is compiled: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis.
+  |       beneath, the section of the paper pointed to, BY WORDS SHARED (15: account, classk, companion, compiled, count, criterion, equivalent, hypothesis): For readers of the deposited edition
+  |       | :2043 This section is for a reader of the edition deposited in July 2026 (v5.10.2). It says what that edition stated that does not stand, and what is true. Nothing here changes a compiled statement; each item is a correction of the monograph's wording to what its mathematics and its Lean support.
+  |       | :2045 **The edition called the account a proof; the account locates the Hypothesis at one statement.** The deposited edition headed its central statement "Theorem (Riemann's Theorem)", spoke throughout of "the proof", and in the same pages named one premise on which the syllogism rests (its §27.3). That p...
+  |       | :2047 **The five paths converge; they are not independent.** The edition said five traditions identify σ = 1/2 "through disjoint machinery". Each of the five supplies the same involution σ ↦ 1 − σ from its own premises. They are five convergent identifications of the line.
+  |   E -> P, at References (a reference entry): *A Place to Stand*, the companion monograph.
+  |       beneath, the section of the paper pointed to, BY WORDS SHARED (4: companion, monograph, place, stand): 27.3 The Located Statement
+  |       | :1681 The account of this monograph is carried to one statement. This section says what the statement is, where the account meets it, whose work it rests on, what is compiled beside it, and what stands without it.
+  |       | :1683 **The statement.** Weil positivity on classK (`h2_sign`): for every test function k of the class, the arithmetic side of the explicit formula is nonnegative. It is equivalent to the Riemann Hypothesis, and the equivalence is compiled in both directions (`h2_sign_iff_rh`). In the account's own terms ...
+  |       | :1685 **Where the account meets it.** The catalogue is exhaustive (Chapter 15), and no class of it couples Re ξ to Im ξ at a point off the line (the per-class exclusion). The zeros themselves belong to the whole specification: no class alone produces one, on the line or off it, because the classes are a c...
+  |   P -> E, at How to Read This Work: *Third Identity Element* + *Silence of Foundations*
+  |       beneath, the section of the paper pointed to, THE HEAD (no place named, fewer than three words shared): (the head)
+  |       | :3 SIDE Door research laboratory
+  |       | :5 v3.1, 2026-12-04
+  |       | :7 ---
+  |   P -> E, at 13.4 Terminology Note: (3) Further instances across coupled systems are surveyed in the companion paper *The Silence of Foundations*, and their κ values are its measurements.
+  |       beneath, the section of the paper pointed to, BY WORDS SHARED (6: across, coupled, instances, measurements, systems, values): (the head)
+  |       | :3 SIDE Door research laboratory
+  |       | :5 v3.1, 2026-12-04
+  |       | :7 ---
+  |   P -> E, at 13.4 Terminology Note: The full development, with cross-domain applications, appears in the companion paper *The Silence of Foundations*.
+  |       beneath, the section of the paper pointed to, THE HEAD (no place named, fewer than three words shared): (the head)
+  |       | :3 SIDE Door research laboratory
+  |       | :5 v3.1, 2026-12-04
+  |       | :7 ---
+  |   P -> E, at 28.3 The Method Applied Elsewhere: Its instances in coupled systems are surveyed in the companion paper *The Silence of Foundations*, and within this programme the analysis was tested against 34 predictions across 9 systems (Chapter 11).
+  |       beneath, the section of the paper pointed to, BY WORDS SHARED (4: across, coupled, instances, systems): (the head)
+  |       | :3 SIDE Door research laboratory
+  |       | :5 v3.1, 2026-12-04
+  |       | :7 ---
+  |   P -> E, at For readers of the deposited edition: The further instances in the kernel are records whose values are entered, and the survey of them is the companion *The Silence of Foundations*.
+  |       beneath, the section of the paper pointed to, BY WORDS SHARED (5: further, records, survey, them, values): Statements with no Lean statement
+  |       | :179 | Claim | Where it stands |
+  |       | :180 |:--|:--|
+  |       | :181 | On the norm-one idele classes \|x\|_A^s = 1 for every complex s, so the product formula builds the domain of integration and places no condition on s | classical: Tate 1950; *Spectral Inertness of the Product Formula*, this collection |
+  | ### (iii) terms defined in both glossaries: 1 (the entering defines 15, this paper 45) ; near, for the read: 1
+  |   classK  |  classK
+  |     E :218 the class of test functions of the criterion: even, twice continuously differentiable, of compact support
+  |     P :2080 The class of test functions of the located statement: even, twice continuously differentiable and compactly supported, and of the form h ∗ h̃ with h twice continuously differentiable and compactly supported.
+  |   NEAR: E :218 classK  |  P :2164 Weil positivity on classK
+  | 
+## BESIDE THE GATE ((R389)(7)(e)): THE ORDER W-ORD-STANDING-IN-ONE-PLACE (OPEN_TRAILS :19781, OPEN), its condition as the ledger writes it: "each paper's lines are classed and re-cut at that paper's next edition, and an edition is not entered while its own list holds a line that states a standing apart from One Page's."
+  the paper`s own list by the order`s bank`s matcher (tools/b773_standing.py, LITERAL; WORD beside), listed for the seat`s read, a line stating a standing apart from the criterion paper`s being an item under (7)(c): LINES 5, WORD 5
+    :39 | Riemann Hypothesis | theorem | WORD | Classical methods operate through this coupling. Estimates for Dirichlet polynomials with characters give zero-density theorems: bounds for the number of zeros in a region, smaller the further the region lies from the critical line (Iwaniec and Kowalski 2004, §§9.5, 10.1 and 10.4). They do not give the Riemann Hypothes
+    :150 | Riemann Hypothesis + h2_sign + Weil positivity | equivalent | WORD | This paper develops the silence of the two interfaces, the count n₄ = 0, of the account of the companion monograph *A Place to Stand* (2026), whose criterion is compiled: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis.
+    :175 | Riemann Hypothesis + h2_sign + Weil positivity | equivalent | WORD | | S13 | Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis | `SIDEExplicitFormula.B321.h2_sign_iff_rh` | SIDE-explicit-formula `v0.47` | SIDEExplicitFormula/Seam.lean :101 | DERIVES | equivalent to the Hypothesis |
+    :196 | Riemann Hypothesis + RH + h2_sign + Weil positivity | proof + theorem + equivalent + premise | WORD | | "This inter-class conservation is the proof of RH's one certified premise", and the closing line's "a proof of Theorem (RH)" | The monograph's criterion is compiled: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis (S13). Where the Hypothesis stands is stated in *Weil Positivity Is Equiva
+    :226 | Riemann Hypothesis + Weil positivity | equivalent | WORD | - *Weil Positivity Is Equivalent to the Riemann Hypothesis*, the criterion paper.
+## (7)(f) THE HEADINGS AND BOLD LEAD-INS, EACH READ FOR A COUNT THAT NAMES NOTHING: HEADINGS 18, BOLD LEAD-INS 11 ; WITH A COUNT WORD 0, listed for the seat`s read; one whose count names nothing is an item under (7)(c)
+## (7)(g) EACH SENTENCE OF THE BODY NAMING THE AUTHORS OF A REFERENCE LINE, BESIDE WHAT THE LINE SAYS WAS READ, for the seat`s read (a sentence that says a source lacks something, where the line does not say it was read whole, is an item): REFERENCE LINES 14 ; SENTENCES NAMING A SOURCE 16 ; WITH A VERB OF SAYING OR SHOWING 5 ; WITH A NEGATION, THE LINE NOT SAYING READ WHOLE 3 ; the authors read as tools/b779_refcompare.py`s (6), a name followed by a noun it names by eponym set aside
+    :15 [NAMES ; NEGATION, NOT READ WHOLE] *Spectral Inertness of the Product Formula*, this collection), and the distributive law a(b+c) = ab+ac holds for all integers and does not involve s. || THE LINE :224 *Spectral Inertness of the Product Formula*, a | NO READ STATED | -
+    :20 [NAMES] — David Hilbert, Paris (1900) || THE LINE :230 D. Hilbert, Mathematische Probleme, Nachr. Ges. Wiss. | READ AT TEXT | Read at text: the opening sentence, whose first clause is the epigraph.
+    :31 [NAMES] The product formula is spectrally inert (*Spectral Inertness of the Product Formula*, this collection): the parameter s = σ + it is invisible to it. || THE LINE :224 *Spectral Inertness of the Product Formula*, a | NO READ STATED | -
+    :39 [SAYS] Estimates for Dirichlet polynomials with characters give zero-density theorems: bounds for the number of zeros in a region, smaller the further the region lies from the critical line (Iwaniec and Kowalski 2004, §§9.5, 10.1 and 10.4). || THE LINE :231 H. Iwaniec and E. Kowalski, *Analytic Number | READ AT TEXT | Read at text: §10.1 and the openings of §§9.5 and 10.4.
+    :39 [SAYS ; NEGATION, NOT READ WHOLE] They do not give the Riemann Hypothesis. || THE LINE :226 *Weil Positivity Is Equivalent to the Riemann | NO READ STATED | -
+    :62 [NAMES] | Computation | Turing completeness | Nothing about specific programs | 0 | || THE LINE :236 A. M. Turing, On computable numbers, with | NOT READ | Not read; named for the history.
+    :68 [NAMES] The genetic code's κ = 0.08 for frequency is the score that the programme's Interfacets study assigns under its protocol; || THE LINE :227 The Interfacets study, a study of the | NO READ STATED | -
+    :70 [SAYS] for the genetic code κ = 0.9375 for identity is computed from the code and κ = 0.08 for frequency is the Interfacets study's score; || THE LINE :227 The Interfacets study, a study of the | NO READ STATED | -
+    :70 [SAYS ; NEGATION, NOT READ WHOLE] for Turing completeness and the second law κ = 0 is stated from what the component asserts, with no derivation in this paper. || THE LINE :236 A. M. Turing, On computable numbers, with | NOT READ | Not read; named for the history.
+    :70 [NAMES] For the product formula the silence is Tate's: on the norm-one idele classes |x|_A^s = 1 for every s (*Spectral Inertness of the Product Formula*, this collection). || THE LINE :224 *Spectral Inertness of the Product Formula*, a | NO READ STATED | -
+    :102 [NAMES] For the genetic code, κ for identity is the fraction of codons whose transition at the third position leaves the amino acid unchanged (60/64), and κ for frequency is the Interfacets study's score (0.08). || THE LINE :227 The Interfacets study, a study of the | NO READ STATED | -
+    :108 [NAMES] The spectral inertness of the product formula (*Spectral Inertness of the Product Formula*, this collection) is the Silence Principle applied to a specific system. || THE LINE :224 *Spectral Inertness of the Product Formula*, a | NO READ STATED | -
+    :132 [NAMES] Codon usage bias emerges from non-essential features: the pattern of codon usage in a gene is largely determined by natural selection and mutation (Sharp and Li 1987). || THE LINE :234 P. M. Sharp and W.-H. Li, The | READ AT TEXT | Read at text: the abstract and the introduction.
+    :134 [SAYS] Kim (1999) identifies the emergent properties with those that cannot be given a functional definition over the base domain, and explains by that why they are neither predictable nor explainable from it. || THE LINE :232 J. Kim, Making sense of emergence, Philosophical | READ AT TEXT | Read at text: Section I, the functional model of reduction with its three questions, the doctrines of emergentism on prediction and explanation, and the closing pages.
+    :150 [NAMES] This paper develops the silence of the two interfaces, the count n₄ = 0, of the account of the companion monograph *A Place to Stand* (2026), whose criterion is compiled: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis. || THE LINE :223 *A Place to Stand*, the companion monograph. | NO READ STATED | -
+    :150 [NAMES] This paper develops the silence of the two interfaces, the count n₄ = 0, of the account of the companion monograph *A Place to Stand* (2026), whose criterion is compiled: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis. || THE LINE :226 *Weil Positivity Is Equivalent to the Riemann | NO READ STATED | -
+## (f) THE AUTHOR`S WORD: one question, enter or not ((R389)(7)(c)); this companion is not inside and does not enter on the word of 16:48; this tool enters nothing and decides nothing
+
+### ### **THE GATE FOR The Silence of Foundations (SIL): (a) HOLDS BY THE SCAN -- ORDER HOLDS, ABSENT NONE, IN OTHER WORDS 0, SEVEN COLUMNS 1, OTHER FORMS 0, STEMS 0, CONTRIBUTION LAST ; (b) HOLDS -- ROWS 14, REFUSED 0, NOT ON MAIN 0, A COMMIT WITH NO TAG 0 ; (c) FOR THE READ -- A LINE SAYS WHERE IT WAS READ 3, NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY 1, NOT READ 3, READ AT AN ABSTRACT AND A PART NAMED BESIDE IT: FOR THE READ 1, READ AT CONTENT, BY THE BIBLIOGRAPHY 2, TITLES IN ITALICS, NO AUTHOR NAMED 4 ; (c) BESIDE IT, (8)`S BANK: ROWS 14, AGREES 6, DIFFERS 3, NOT IN THE MAP 5 (BY :22, NO ROW FOUND 0), READ BOTH WAYS BESIDE 0, BODY WORKS 8 WITH NO REFERENCE LINE 5 ; LINE (c)`S ENTRIES OF ANOTHER KIND 8 ; (d) THE FRAME FP-9 BANKED HERE, POINTERS 5 FOR THE SEAT`S READ ; (e) THE SWEEP AGAINST 9 PAPER(S) INSIDE BANKED, NO EARLIER EDITION INSIDE, ITS SECTION AGAINST A PLACE TO STAND QUOTED, 65 LINES ; THE ORDER W-ORD-STANDING-IN-ONE-PLACE: LINES LISTED 5 FOR THE SEAT`S READ ; (7)(f) HEADINGS AND BOLD LEAD-INS WITH A COUNT WORD 0 FOR THE SEAT`S READ ; (7)(g) SENTENCES NAMING A SOURCE 16, SAYING 5, WITH A NEGATION NOT READ WHOLE 3, FOR THE SEAT`S READ ; (f) ONE QUESTION TO THE AUTHOR, ENTER OR NOT.**
