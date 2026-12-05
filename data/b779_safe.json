@@ -755,6 +755,139 @@
     ],
     "as_wanted": true
    }
+  },
+  "SIL": {
+   "stage": {
+    "at": "2026-12-05T04:16:00Z",
+    "rc": 0,
+    "edition": "day1/Silence_of_Foundations_v3_1.md",
+    "name": "Silence_of_Foundations_v3_1.md",
+    "from_head": "a99c0d45d42817e1dd522c0c8b3b28c02cc2990d",
+    "staged_equal": true,
+    "builders": [
+     {
+      "builder": "build_lean_map.py",
+      "rc": 0,
+      "verdict": "### ### **THE MAP OF LEAN: PAPERS 11 ; TABLES 17 ; ROWS 323 ; DECLARATIONS 234 ; CITATIONS 377, BY A SECOND METHOD 377, EQUAL ; REFUSED 0 ; WRITTEN.**",
+      "lines": [
+       "  NOTE A_Place_to_Stand_v6_1.md :1900 K5: ConservationBridge.ConservationHypothesis declared at Bridge/ConservationBridge.lean :21, a line the row does not state",
+       "### ### **THE MAP OF LEAN: PAPERS 11 ; TABLES 17 ; ROWS 323 ; DECLARATIONS 234 ; CITATIONS 377, BY A SECOND METHOD 377, EQUAL ; REFUSED 0 ; WRITTEN.**"
+      ],
+      "as_wanted": true
+     },
+     {
+      "builder": "build_paper_map.py",
+      "rc": 0,
+      "verdict": "### ### **THE MAP BETWEEN PAPERS: PAPERS 11 ; POINTERS 389, INWARD 112, OUTWARD 277 ; BY A SECOND METHOD 389, EQUAL ; WRITTEN.**",
+      "lines": [
+       "  the yield: italic spans 417 ; title-like 183, and whole titles in another case 0 ; heads, lines of their own and steps 14 ; reference entries 221 (inward 13, outward 208, to the paper itself 0) ; short forms 8 ; ambiguous 0 ; rows 389 (inward 112, outward 277) ; by a second method 389",
+       "### ### **THE MAP BETWEEN PAPERS: PAPERS 11 ; POINTERS 389, INWARD 112, OUTWARD 277 ; BY A SECOND METHOD 389, EQUAL ; WRITTEN.**"
+      ],
+      "as_wanted": true
+     }
+    ],
+    "kind": "addition",
+    "removed": null,
+    "word": {
+     "bank": "data/b779_author_words_preseal.txt",
+     "carrier": "data/b779_put_8.json",
+     "clause": "(7)(c)"
+    },
+    "gate_bank": "data/b779_gate_SIL.txt",
+    "placed": null,
+    "papers_in_index": [
+     "A_Place_to_Stand_v6_1.md",
+     "Exhaustive_Enumeration_v3_1.md",
+     "ONE_PAGE_PROOF_v3_1.md",
+     "PATHS_TO_THE_CRITICAL_LINE_v1_4.md",
+     "Seven_Mechanism_Classes_v5_0.md",
+     "Silence_of_Foundations_v3_1.md",
+     "Spectral_Inertness_v3_1.md",
+     "THE_EPSTEIN_CONTROL_OBJECT_v1_1.md",
+     "THE_RESIDUE_OF_RH_v2_4.md",
+     "THE_UNCONDITIONAL_SURROUND_v1_3.md",
+     "Which_Structure_Confines_v3_1_0.md"
+    ],
+    "papers_want": 11,
+    "maps_rebuilt_to_their_blobs": [],
+    "items": [
+     {
+      "name": "MAP_BETWEEN_PAPERS.md",
+      "bytes": 120058,
+      "sha256": "4069972d7904223c354294fae9dddf4d9ea21117681147521594cf124951d052",
+      "blob": "e8458fade51bd116d1abb4abe91e346440c8444b"
+     },
+     {
+      "name": "MAP_OF_LEAN.md",
+      "bytes": 101673,
+      "sha256": "34f1846729e7f4d79908b0e99e68fc209ee7f4962624d8aa9acff58f78b1b11e",
+      "blob": "27d0486f76b79855ac79265f79beb34214a93d76"
+     },
+     {
+      "name": "Silence_of_Foundations_v3_1.md",
+      "bytes": 31374,
+      "sha256": "6e700b6a4eef50bcd98da3e9f8b8f414c93c440dfba20252af25cd19cce20c2a",
+      "blob": "84df0ead37d6772156c05b4a47cb0a7552919a20"
+     }
+    ]
+   },
+   "commit": {
+    "at": "2026-12-05T04:16:09Z",
+    "rc": 0,
+    "sha": "82bc99274e9e4d6cdb4839e82b6050904a65d94b",
+    "parent": "a99c0d45d42817e1dd522c0c8b3b28c02cc2990d",
+    "subject": "Entered by the gate: The Silence of Foundations (Silence_of_Foundations_v3_1.md), added; MAP_OF_LEAN.md and MAP_BETWEEN_PAPERS.md rebuilt whole by the builders committed here",
+    "subject_equal": true,
+    "noreply": true,
+    "branch": "push-b779-safe"
+   },
+   "readback": {
+    "at": "2026-12-05T04:16:51Z",
+    "remote_main": "82bc99274e9e4d6cdb4839e82b6050904a65d94b",
+    "equal": true,
+    "visibility": "PRIVATE",
+    "private": true,
+    "tree": [
+     "A_Place_to_Stand_v6_1.md",
+     "Exhaustive_Enumeration_v3_1.md",
+     "GATE.md",
+     "MAP_BETWEEN_PAPERS.md",
+     "MAP_OF_LEAN.md",
+     "ONE_PAGE_PROOF_v3_1.md",
+     "PATHS_TO_THE_CRITICAL_LINE_v1_4.md",
+     "Seven_Mechanism_Classes_v5_0.md",
+     "Silence_of_Foundations_v3_1.md",
+     "Spectral_Inertness_v3_1.md",
+     "THE_EPSTEIN_CONTROL_OBJECT_v1_1.md",
+     "THE_RESIDUE_OF_RH_v2_4.md",
+     "THE_UNCONDITIONAL_SURROUND_v1_3.md",
+     "Which_Structure_Confines_v3_1_0.md",
+     "build_lean_map.py",
+     "build_paper_map.py"
+    ],
+    "blobs": {
+     "MAP_BETWEEN_PAPERS.md": "EQUAL",
+     "MAP_OF_LEAN.md": "EQUAL",
+     "Silence_of_Foundations_v3_1.md": "EQUAL"
+    },
+    "extra": [],
+    "removed": null,
+    "removed_absent": true,
+    "papers_inside": [
+     "A_Place_to_Stand_v6_1.md",
+     "Exhaustive_Enumeration_v3_1.md",
+     "ONE_PAGE_PROOF_v3_1.md",
+     "PATHS_TO_THE_CRITICAL_LINE_v1_4.md",
+     "Seven_Mechanism_Classes_v5_0.md",
+     "Silence_of_Foundations_v3_1.md",
+     "Spectral_Inertness_v3_1.md",
+     "THE_EPSTEIN_CONTROL_OBJECT_v1_1.md",
+     "THE_RESIDUE_OF_RH_v2_4.md",
+     "THE_UNCONDITIONAL_SURROUND_v1_3.md",
+     "Which_Structure_Confines_v3_1_0.md"
+    ],
+    "as_wanted": true
+   }
   }
  },
  "branch": {
@@ -765,5 +898,5 @@
   "branch": "push-b779-safe",
   "as_wanted": true
  },
- "at": "2026-12-05T03:47:08Z"
+ "at": "2026-12-05T04:16:51Z"
 }

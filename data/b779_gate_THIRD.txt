@@ -1,0 +1,224 @@
+b779 -- (S)(3) THE GATE, LINES (a) TO (e), FOR THIRD (The Third Identity Element of Arithmetic, day1/Third_Identity_Element_v4_0.md) at 2026-12-05T04:04:30Z, by tools/b779_gate.py through tools/b775_gate.py`s readers
+### the edition: day1/Third_Identity_Element_v4_0.md, 29592 bytes, sha256 db9c2adf1e177405, at the papers` HEAD 9133776b, equal to its working file and to the editions bank`s composition
+### line (c)`s matcher, two versions, each yield printed: b775`s PART_RX (tools/b775_gate.py :59), READ AT AN ABSTRACT: DOES NOT PASS 0 ; b776`s, a numbered table added as a part named beside an abstract, READ AT AN ABSTRACT: DOES NOT PASS 0 ; entries 10 and 10 ; entries whose kind moves 0
+### line (b)`s reach column, two readings, each yield printed: b775`s, by its text`s key and the row`s line in its edition (tools/b775_gate.py :180, :194), NOT IN THE REACH BANK 14 ; b776`s, by the declaration`s kernel, tag and full name in b775`s reach bank (relay data/b775_reach.json, any text`s entry), FOUND 7, UNREACHED 7 ; b775`s text of this paper P9
+
+## (a) STANDARD
+  the title: The Third Identity Element of Arithmetic
+  the head, for the read:
+    :1 # The Third Identity Element of Arithmetic
+    :3 SIDE Door research laboratory
+    :5 v4.0, 2026-12-04
+    :7 ---
+    :9 **Framing.** The specification of ξ(s) is read in the companion papers as seven mechanism classes. Six carry a condition that holds at σ = 1/2 alone, the spectral one by its definition, and the seventh contributes a cons
+    :11 **Notation.** PSL₂(ℤ) for the modular group, Q(√d) for the quadratic field of discriminant d.
+    :13 ---
+    :15 The integers carry three operations, and each has a natural involution with one fixed point. For addition, n ↦ −n fixes 0. For multiplication, n ↦ 1/n fixes 1. For the weight p^(−σ) that builds the Euler product ζ(s) = ∏
+  the back matter`s headings: :181 Correspondence ; :198 Statements with no Lean statement ; :211 Related results, developed elsewhere ; :218 For readers of the deposited edition ; :231 Glossary ; :247 References
+  canon XXIV`s order: HOLDS ; present CORRESPONDENCE :181, ERRATA :218, GLOSSARY :231, REFERENCES :247 ; absent none
+  the back matter`s sections in other words than the canon`s, for the read: none
+  appendices none (before the Correspondence) ; Placement none (in the back matter) ; the contribution statement LAST
+  tables in the seven fixed columns 1 ; tables naming a Declaration in another form 0 []
+  banned stems outside the references 0
+  headings with a numeral or a number word, for the read: 4
+    :1 The Third Identity Element of Arithmetic
+    :58 Størmer's Theorem for the Pair {2, 3}: One Chain and One Pair Standing Alone
+    :131 The Rank-One Matrix of the Vector, and the Code on the Seven Fields
+    :141 Each Prime Above 3 Splits in Three of the Seven Fields or in All Seven
+
+## (b) STATEMENTS
+  :187 I1 | claim: For a prime p and real σ, p^(−σ) = p^(−(1−σ)) exactly when σ = 1/2 | grade: DERIVES | status: derived
+    principal `techne_kernel_voice1.balance_theorem` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Kernel/Voice1.lean :22 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem balance_theorem (p : Nat) (hp : Nat.Prime p) (s : Real) :
+      |     (prime_as_real p hp) ^ (-s) = (prime_as_real p hp) ^ (-(1 - s))
+      |     <-> s = 1 / 2 :=
+  :188 I2 | claim: The Frobenius number of 2 and 3 is 1, and no other pair 2 ≤ a < b has Frobenius number below 2 | grade: DERIVES | status: derived; the axioms of `Enumera.F2_gap_free` are not in the print of the build at its tag
+    principal `Enumera.F2_gap_free` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Kernel/Enumera.lean :19 ; the reach: UNREACHED 
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem F2_gap_free : Frobenius.frobeniusNumber 2 3 = 1 :=
+    principal `SIDEFrobenius.g_two_three_minimal` at SIDE-frobenius v0.1.0 (2efe9f2f), A TAG, ON MAIN ; SIDEFrobenius/Indicial.lean :68 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the axiom print at b4ef3958, relay data/b723_axiom.txt 124-131, tied to v0.1.0 (2efe9f2f) by b723: data/b723_axiom.txt :120, :122-:123
+      | theorem g_two_three_minimal (a b : ℤ)
+      |     (ha : 2 ≤ a) (hb : a < b) (hne : ¬ (a = 2 ∧ b = 3)) :
+      |     2 ≤ frobenius_number a b :=
+  :189 I3 | claim: The pairs (1, 2), (2, 3), (3, 4) and (8, 9) are consecutive integers with no prime factor beyond 3 | grade: DERIVES for the four pairs | status: derived; its axioms are not in the print of the build at its tag
+    principal `Enumera.F3_stormer_1` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Kernel/Enumera.lean :22 ; the reach: UNREACHED 
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem F3_stormer_1 : Stormer.consecSmooth 1 = true :=
+    principal `Enumera.F3_stormer_4` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Kernel/Enumera.lean :25 ; the reach: UNREACHED 
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem F3_stormer_4 : Stormer.consecSmooth 8 = true :=
+  :190 I3b | claim: No pair of consecutive integers beyond (8, 9) has all its prime factors in {2, 3} | grade: DERIVES: for every natural number n, if n and n + 1 are both positive with no prime factor above 3, then n ≤ 8; proved for all n | status: derived; Størmer's theorem (1897) at the primes 2 and 3; its axioms are not in the print of the build at its tag
+    principal `Trivium.stormer_bound` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Kernel/Trivium.lean :254 ; the reach: UNREACHED 
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem stormer_bound : ∀ n : Nat,
+      |     is_two_three_smooth n → is_two_three_smooth (n + 1) → n ≤ 8 :=
+  :191 I4 | claim: The units modulo 24 form (ℤ/2)³, and each of the seven discriminants divides 24 | grade: DERIVES | status: derived; the axioms of `SIDEDirichletMod24.disc_divides_24` are not in the print of the build at its tag
+    principal `SIDEDirichletMod24.units24_iso_signs` at SIDE-dirichlet-mod-24 v0.2.0 (e5ebdd15), A TAG, ON MAIN ; SIDEDirichletMod24/Units.lean :61 ; the reach: FOUND propext
+      the record: the axiom print at e5ebdd15, relay data/b757_outcomes.txt 84-91, tied to v0.2.0 (e5ebdd15) by b757: data/b757_outcomes.txt :81-:83, data/b757_touch.txt :10
+      | theorem units24_iso_signs :
+      |     (∀ u ∈ units24, ∀ v ∈ units24, signs u = signs v → u = v) ∧
+      |     (∀ a b c : Bool, ∃ u ∈ units24, signs u = (a, b, c)) ∧
+      |     (∀ u ∈ units24, ∀ v ∈ units24, signs ((u * v) % 24) = signMul (signs u) (signs v)) :=
+    principal `SIDEDirichletMod24.disc_divides_24` at SIDE-dirichlet-mod-24 v0.2.0 (e5ebdd15), A TAG, ON MAIN ; SIDEDirichletMod24/Basic.lean :145 ; the reach: UNREACHED 
+      the record: the axiom print at e5ebdd15, relay data/b757_outcomes.txt 84-91, tied to v0.2.0 (e5ebdd15) by b757: data/b757_outcomes.txt :81-:83, data/b757_touch.txt :10
+      | theorem disc_divides_24 :
+      |     24 % (disc_neg1.natAbs) = 0 ∧
+      |     24 % (disc_2.natAbs)    = 0 ∧
+      |     24 % (disc_3.natAbs)    = 0 ∧
+      |     24 % (disc_neg2.natAbs) = 0 ∧
+      |     24 % (disc_neg3.natAbs) = 0 ∧
+      |     24 % (disc_6.natAbs)    = 0 ∧
+      |     24 % (disc_neg6.natAbs) = 0 :=
+  :192 I5 | claim: The type of the seven mechanism classes and the type of the seven quadratic fields each have seven elements and are in bijection | grade: DERIVES, as a statement about two enumerated types | status: derived; which class is paired with which field is a labelling, and the two sevens are not carried as one object
+    principal `Trivium.trivium_theorem` at SIDE-trivium v0.1.2 (6ede9af6), A TAG, ON MAIN ; Trivium/Bijection.lean :264 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the axiom print at fd42d96, relay data/b684_axioms_SIDE-trivium_after.txt whole, tied to v0.1.2 (6ede9af6) by b684: data/b684_cut.txt :66, data/b684_cut_diff_SIDE-trivium.txt :3
+      | theorem trivium_theorem :
+      |     Nonempty (MechanismClass ≃ QuadraticDiscriminant) ∧
+      |     Fintype.card MechanismClass = 7 ∧
+      |     Fintype.card QuadraticDiscriminant = 7 :=
+  :193 I5b | claim: Two enumerated types of seven members with the diagonal map between them | grade: SHELL | status: not used by this paper; an earlier edition cited it as the Identity-Formation Bijection; its axioms are not in the print of the build at its tag
+    principal `Enumera.F12_bij` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Kernel/Enumera.lean :58 ; the reach: UNREACHED 
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem F12_bij : Function.Bijective Bijection.bij :=
+  :194 I6 | claim: The formation count: 2 + 3 + 2 + 0 = 7; the norm 3 + 2 + 1 + 0 + 1 + 2 + 3 = 12 | grade: DERIVES | status: derived: arithmetic; the axioms of `Enumera.F4_norm` are not in the print of the build at its tag
+    principal `SIDEKernel.formation` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Kernel/Core.lean :53 ; the reach: FOUND 
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem formation : 2 + 3 + 2 + 0 = 7 :=
+    principal `Enumera.F4_norm` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Kernel/Enumera.lean :28 ; the reach: UNREACHED 
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem F4_norm : 3 + 2 + 1 + 0 + 1 + 2 + 3 = 12 :=
+  :195 I7 | claim: The derivative of ξ has zero real part at every point of the critical line | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Crossing.riemannXi_deriv_re_eq_zero` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Crossing.lean :194 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem riemannXi_deriv_re_eq_zero (t : ℝ) : (deriv LiCriterion.riemannXi (linePt t)).re = 0 :=
+  :196 I8 | claim: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+    principal `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Seam.lean :101 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem h2_sign_iff_rh : h2_sign ↔ RiemannHypothesis :=
+
+## (c) SOURCES, for the read
+  :250 TITLES IN ITALICS, NO AUTHOR NAMED | *The Instructions in the Specification of ξ(s), Stage by Stage*, a companion paper, formerly *The Seven Mechanism Classes of ξ(s)*.
+  :251 TITLES IN ITALICS, NO AUTHOR NAMED | *Spectral Inertness of the Product Formula*, a companion paper.
+  :252 READ AT CONTENT, BY THE BIBLIOGRAPHY | E. Artin and G. Whaples, Axiomatic characterization of fields by the product formula for valuations, Bull. Amer. Math. Soc. 51 (1945). Read whole.
+      BIBLIOGRAPHY.md: | `Ostrowski1916` · `Tate1950` · `Størmer1897` · `ArtinWhaples1945` · `Cartan1951` · `DavenportHeilbronn1936` · `Voronin1976` | the classical component theorems | ### **`STANDARD-AT-TEXT`**, all named in `A_Place_to_Stand` |
+      BIBLIOGRAPHY.md: | `ArtinWhaples1945` | Artin and Whaples, Bull. Amer. Math. Soc. 51 (1945) | `READ-AT-CONTENT (NAVIGATOR-SIDE)` — Read whole, 3 Dec (relay `data/b776_sources.txt`, SRC-10); the author’s file as b776 found it: 1,964,899 bytes, sha256 `f724716ea94a9a9b1dcdf13d0497980e917c7d52463865382854bc1ddbeeb228` 
+  :253 A LINE SAYS WHERE IT WAS READ | A. R. Calderbank and P. W. Shor, *Good quantum error-correcting codes exist*, Phys. Rev. A 54 (1996), 1098. Read at text: the passage that takes the [7, 4, 3] Hamming code as its example and builds a quantum code from a code and its dual. P
+      :253 Read at text: the passage that takes the [7, 4, 3] Hamming code as its example and builds a quantum code from a code and its dual.
+  :254 A LINE SAYS WHERE IT WAS READ | B. Farb and D. Margalit, *A Primer on Mapping Class Groups*, Princeton Mathematical Series 49, Princeton University Press, 2012. Read at text and from two page images: p. 88, where the central extension of SL(2, ℤ) by ℤ is said to be isomor
+      :254 Read at text and from two page images: p.
+  :255 A LINE SAYS WHERE IT WAS READ | V. Guruswami, A. Rudra and M. Sudan, *Essential Coding Theory*, the authors' web draft of 26 August 2025. Read at text: §1.5 and §2.2, the check matrix of the [7, 4, 3] Hamming code, whose columns are the seven nonzero triples of bits; Defi
+      :255 Read at text: §1.5 and §2.2, the check matrix of the [7, 4, 3] Hamming code, whose columns are the seven nonzero triples of bits;
+  :256 A LINE SAYS WHERE IT WAS READ | D. H. Lehmer, On a problem of Størmer, Illinois J. Math. 8 (1964). Read at text: §§1, 4, 5 and Table A.
+      :256 Read at text: §§1, 4, 5 and Table A.
+  :257 A LINE SAYS WHERE IT WAS READ | A. M. Steane, *Multiple particle interference and quantum error correction*, arXiv:quant-ph/9601029v3 (1996), a preprint. Read at text: §2.2, the eight words of the simplex code, and the passage on encoding, where the [7, 3, 4] simplex code
+      :257 Read at text: §2.2, the eight words of the simplex code, and the passage on encoding, where the [7, 3, 4] simplex code and its dual, the [7, 4, 3] Hamming code, give the seven-bit encoding.
+  :258 CITED THROUGH A PAPER READ | C. Størmer, Quelques théorèmes sur l'équation de Pell x² − Dy² = ±1 et leurs applications, Christiania Videnskabs-Selskabs Skrifter (1897). Not read; cited through Lehmer. The case {2, 3} is compiled (I3b).
+      :258 Not read;
+      :258 cited through Lehmer.
+  :259 A LINE SAYS WHERE IT WAS READ | J. Wilson, *Five definitions of the (pure) braid group*, lecture notes of a summer school. Read at text: the exercise stating 1 → ℤ → B₃ → PSL₂(ℤ) → 1 and PSL₂(ℤ) ≅ B₃/Z(B₃). Lecture notes; the statement is set there as an exercise.
+      :259 Read at text: the exercise stating 1 → ℤ → B₃ → PSL₂(ℤ) → 1 and PSL₂(ℤ) ≅ B₃/Z(B₃).
+
+## (c) BESIDE IT ((R389)(7)(a), (8)): THE PAPER`S SECTION OF THE KEPT PRINT IN (8)`S BANK, relay data/b779_refcompare.txt (63693 bytes, sha256 440e127594e55969), whole
+  | ## Third_Identity_Element v4.0 (day1/Third_Identity_Element_v4_0.md, its References from :247, the body to :180): ROWS 10 ; AGREES 5 ; DIFFERS 1 ; NOT IN THE MAP 4
+  |   :250 *The Instructions in the Specification of ξ(s), Stage | MAP - = - | - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :251 *Spectral Inertness of the Product Formula*, a companion | MAP - = - | - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :252 E. Artin and G. Whaples, Axiomatic characterization of | MAP - = - | - | THE LINE: READ WHOLE | NOT IN THE MAP
+  |   :253 A. R. Calderbank and P. W. Shor, *Good | MAP Calderbank and Shor = U5 | SRC-U5 FOUND in data/b779_sources.json (207,918 bytes, aa7ff333ba2a4ab7) | THE LINE: READ AT TEXT | AGREES
+  |   :254 B. Farb and D. Margalit, *A Primer on | MAP Farb and Margalit = U6 | SRC-U6 FOUND in data/b779_sources.json (2,799,621 bytes, c1d20309290cdcb3) | THE LINE: READ AT TEXT | AGREES
+  |   :255 V. Guruswami, A. Rudra and M. Sudan, *Essential | MAP Guruswami, Rudra and Sudan = U3 | SRC-U3 FOUND in data/b779_sources.json (5,022,547 bytes, 4777d44223362430) | THE LINE: READ AT TEXT | AGREES
+  |   :256 D. H. Lehmer, On a problem of Størmer, | MAP Størmer = none, carrier Lehmer | NO ROW (THE MAP`S WORDS) | THE LINE: READ AT TEXT | DIFFERS -- THE MAP GIVES NO ROW AND THE LINE SAYS READ AT TEXT ; THE CARRIER: THE MAP`S Lehmer (no line), THE LINE`S no line
+  |   :257 A. M. Steane, *Multiple particle interference and quantum | MAP Steane = U4 | SRC-U4 FOUND in data/b779_sources.json (310,610 bytes, f82b8d09cb628d24) | THE LINE: READ AT TEXT | AGREES
+  |   :258 C. Størmer, Quelques théorèmes sur l'équation de Pell | MAP - = - | - | THE LINE: NOT READ | NOT IN THE MAP
+  |   :259 J. Wilson, *Five definitions of the (pure) braid | MAP Wilson = U7 | SRC-U7 FOUND in data/b779_sources.json (641,485 bytes, 4fa95b8cafb38cbf) | THE LINE: READ AT TEXT | AGREES
+  |   THE MAP`S ENTRIES WITH NO LINE: none
+  |   THE WORKS THE BODY NAMES (3; with no reference line 3) ; THE MATCHERS` YIELD: version 1 (one or two names beside a year, a possessive with a year, an arXiv number) 1, with no reference line 1 ; version 2 (and lists with particles, each name alone, works by a possessive, lists with no year) 3, with no reference line 3:
+  |     :58 Chain and Pair (no year) -- NO LINE HOLDS THEM ALL: Chain NO REFERENCE LINE ; Pair NO REFERENCE LINE [v2]
+  |     :60 Størmer 1897 -- NO REFERENCE LINE [v1]
+  |     :100 Artin and Whaples (no year) -- NO LINE HOLDS THEM ALL: Artin NO REFERENCE LINE ; Whaples NO REFERENCE LINE [v2]
+  |   THE REFERENCE LINES NONE OF WHOSE BODY LINES NAMES ALL THEIR AUTHORS (7):
+  |     :252 E. Artin and G. Whaples, Axiomatic
+  |     :253 A. R. Calderbank and P. W.
+  |     :254 B. Farb and D. Margalit, *A
+  |     :255 V. Guruswami, A. Rudra and M.
+  |     :256 D. H. Lehmer, On a problem
+  |     :258 C. Størmer, Quelques théorèmes sur l'équation
+  |     :259 J. Wilson, *Five definitions of the
+  THE WRAPPER`S LINES FOR THIS PAPER (tools/b779_refcompare.py), each under its section`s head:
+  | ## (5) THE CARRIERS NO MAP ENTRY HOLDS, READ AMONG THE PAPER`S LINES WITH THE AUTHORS AS KEPT (5): paper | the carrier | the lines its words name
+  |   Third_Identity_Element | Lehmer | NONE
+  | ## (6) THE RUN BESIDE, WITH THE AUTHORS OF A LINE WITH NO ITALIC TITLE READ BY (6): its verdict line, then each row whose verdict or reasons it change
+  |   Third_Identity_Element :256 D. H. Lehmer, On a problem of Størmer, | GOVERNING DIFFERS -- THE MAP GIVES NO ROW AND THE LINE SAYS READ AT TEXT ; THE CARRIER: THE MAP`S Lehmer (no line), THE LINE`S no line | BESIDE DIFFERS -- THE MAP GIVES NO ROW AND THE LINE SAYS READ AT TEXT ; THE CARRIER: THE MAP`S Lehmer (:256), THE LINE`S no line
+  |   Third_Identity_Element: BODY WORKS WITH NO REFERENCE LINE 3, BESIDE 1 ; LINES THE BODY DOES NOT NAME 7, BESIDE 5
+  | ## BESIDE, OUTSIDE EVERY VERDICT: THE MAP ENTRIES GIVEN A LINE WHOSE AUTHORS, READ BY (6), HOLD NONE OF THE ENTRY`S CAPITALISED WORDS (1)
+  |   Third_Identity_Element :256 | THE ENTRY Størmer | THE LINE: D. H. Lehmer, On a problem of Størmer, Illinois J. | its authors read by (6): ['Lehmer']
+  | ## (7) BY PART 3 :22: THE LINES NO LAID MAP HOLDS 37 ; SAYING THEY WERE READ 17 ; A ROW FOUND 13 (A ROW STANDING BY THE KEPT RULE 13) ; NO ROW FOUND 4
+  |   Third_Identity_Element (day1/Third_Identity_Element_v4_0.md): lines no laid map holds 4
+  |   :250 *The Instructions in the Specification of ξ(s), Stage by Stage*, | NO READ STATED | NO ROW OWED BY :22
+  |   :251 *Spectral Inertness of the Product Formula*, a companion paper. | NO READ STATED | NO ROW OWED BY :22
+  |   :252 E. Artin and G. Whaples, Axiomatic characterization of fields by | READ WHOLE | authors ['Artin', 'Whaples'] | A ROW FOUND: b776:SRC-10 BY ITS AUTHORS AND YEAR, STANDS BY THE KEPT RULE
+  |   :258 C. Størmer, Quelques théorèmes sur l'équation de Pell x² − | NOT READ | NO ROW OWED BY :22
+  line (c)`s entries of a kind that says neither where it was read nor the paper read, for the read: 2 ; :250 TITLES IN ITALICS, NO AUTHOR NAMED ; :251 TITLES IN ITALICS, NO AUTHOR NAMED
+## (d) THE FRAME: FP-4, relay data/b779_texts.txt :41, banked here with the entry and printed in no paper
+  This paper serves the opening step at its ground. Before any zeta function is written it reads what the two operations of arithmetic fix: three involutions with one fixed point each, of which σ = 1/2 is the third (The Identity Elements of Arithmetic), the pair of primes {2, 3} with Størmer's theorem for that pair compiled (the section on Størmer's theorem), the seven quadratic fields the pair generates beside the classes of the catalogue (the section on the classes and the fields), and a vector this work constructs on them (The Trivium Vector, and the two sections after it). It places no zero and claims none placed; what it says of the critical line is the balance of each prime power at σ = 1/2 (The Critical Line).
+  THE SECTIONS IT NAMES, EACH BESIDE THE EDITION`S HEADINGS, for the seat`s read of whether the text bears each out (a pointer struck is printed by the seat, the paragraph standing without it): POINTERS 5 ; GROUPS IN PARENTHESES SET ASIDE 0
+    (The Identity Elements of Arithmetic) | A HEADING OF THESE WORDS | :17 The Identity Elements of Arithmetic
+    (the section on Størmer's theorem) | NO HEADING OF THESE WORDS ; HEADINGS SHARING HALF ITS WORDS, FOR THE READ | :58 Størmer's Theorem for the Pair {2, 3}: One Chain and One Pair Standing Alone
+    (the section on the classes and the fields) | NO HEADING OF THESE WORDS ; HEADINGS SHARING HALF ITS WORDS, FOR THE READ | :75 The Classes of the Catalogue and the Quadratic Fields: Equal Counts and a Labelling ; :131 The Rank-One Matrix of the Vector, and the Code on the Seven Fields ; :141 Each Prime Above 3 Splits in Three of the Seven Fields or in All Seven
+    (The Trivium Vector, and the two sections after it) | A HEADING HOLDING THESE WORDS, OR HELD IN THEM | :103 The Trivium Vector
+    (The Critical Line) | A HEADING OF THESE WORDS | :165 The Critical Line
+## (e) MUTUAL LIGHT: banked for the read, relay data/b779_sweep_THIRD.txt; the papers inside at the clone`s a99c0d45, no earlier edition inside: *A Place to Stand* ; *Exhaustive Enumeration as a Mathematical Method* ; *Weil positivity is equivalent to the Riemann Hypothesis: the criterion compiled in Lean, with a control it detects* ; *Paths to the critical line* ; *The Instructions in the Specification of ξ(s), Stage by Stage: Which Structures Bear on the Zeros and the Condition Each Carries* ; *Spectral Inertness of the Product Formula* ; *The Epstein control object at discriminant −23* ; *The Residue of the Riemann Hypothesis* ; *The Unconditional Surround of ξ* ; *Which Structure Confines the Zeros? The Euler Product, the Epstein Family at Class Numbers 2 and 3, and the Weil Form Beside the Dedekind Zeta* ; its verdict: THE SWEEP FOR TEXT THIRD: PAPERS INSIDE 10 ; (i) DECLARATIONS BOTH CITE 20 ; (ii) POINTERS 10 (THE SECTION BENEATH NAMED 0, BY WORDS SHARED 7, THE HEAD 3) ; (iii) TERMS IN BOTH 18, NEAR 1 ; (iv) SENTENCES MATCHED 13 OF 316, CLAIMS MET 4 OF 16 ; THE ENTERING PAPER`S ROWS REFUSED 0 ; IT DECIDES NOTHING
+  (7)(a): THE SWEEP`S SECTION AGAINST A PLACE TO STAND, v6.1 (A_Place_to_Stand_v6_1.md), whole, 31 lines, for the read of each line that sets a sentence of this paper beside one of the monograph`s: where the two differ and this paper`s sentence is the one a compiled statement or a read source carries, the line does not hold the paper back and is listed by the closing for v7.0
+  | ## AGAINST *A Place to Stand*
+  | ### (i) declarations cited by both: 4 (the entering cites 14, this paper 81)
+  |   `SIDEExplicitFormula.Crossing.riemannXi_deriv_re_eq_zero` at SIDE-explicit-formula
+  |     E :195 I7 at v0.47 | claim: The derivative of ξ has zero real part at every point of the critical line | grade: DERIVES | status: derived
+  |     P :1951 L2b at v0.47 | claim: The same for ξ: ξ′ has real part zero at every point of the critical line, and where it does not vanish the gradients of Re ξ and Im ξ are nonzero and perpendicular | grade: DERIVES | status: derived. A fact on the line; it places no zero
+  |   `SIDEKernel.formation` at SIDE-kernel
+  |     E :194 I6 at v1.9 | claim: The formation count: 2 + 3 + 2 + 0 = 7; the norm 3 + 2 + 1 + 0 + 1 + 2 + 3 = 12 | grade: DERIVES | status: derived: arithmetic; the axioms of `Enumera.F4_norm` are not in the print of the build at its tag
+  |     P :1916 T4 at v1.9 | claim: The formation sums to seven: 2 + 3 + 2 + 0 = 7 | grade: DERIVES | status: derived: arithmetic
+  |   `Trivium.stormer_bound` at SIDE-kernel
+  |     E :190 I3b at v1.9 | claim: No pair of consecutive integers beyond (8, 9) has all its prime factors in {2, 3} | grade: DERIVES: for every natural number n, if n and n + 1 are both positive with no prime factor above 3, then n ≤ 8; proved for all n | status: derived; Størmer's theorem (1897) at the primes 2 and 3; its axioms are not in the print of the build at its tag
+  |     P :1929 T10 at v1.9 | claim: Størmer's theorem at the primes 2 and 3: if n and n + 1 are both {2,3}-smooth, then n ≤ 8 | grade: DERIVES | status: derived; its axioms are not in the print of the build at its tag
+  |   `techne_kernel_voice1.balance_theorem` at SIDE-kernel
+  |     E :187 I1 at v1.9 | claim: For a prime p and real σ, p^(−σ) = p^(−(1−σ)) exactly when σ = 1/2 | grade: DERIVES | status: derived
+  |     P :1919 T7 at v1.9 | claim: The balance theorem: for a prime p and real s, p^(−s) = p^(−(1−s)) if and only if s = 1/2 | grade: DERIVES | status: derived
+  | ### (ii) pointers: the entering to this paper 1 ; this paper to the entering 1
+  |   E -> P, at The Critical Line: This paper develops Part I of *A Place to Stand*: the value 1/2, the pair {2, 3}, and the constructions on them.
+  |       beneath, the section of the paper pointed to, BY WORDS SHARED (4: constructions, develops, them, value): 28.5 The Domain Ostrowskis
+  |       | :1735 The formation count (2, 3, 2, 0) rests on four completeness claims. Each now has a domain Ostrowski — a classification theorem certifying exhaustiveness:
+  |       | :1737 **For n₂ = 3:** Ostrowski's theorem (1916) classifies all absolute values on ℚ. No place exists beyond {∞} ∪ {primes}. It is a theorem of 1916, it is in Mathlib, and the kernel compiles it from there (`ostrowski_exhaustive`).
+  |       | :1739 **For n₄ = 0:** Conservation of Spectra, proved from Tate's thesis within ZFC (Chapter 13): on the norm-one idele classes |x|^s = 1 for all s, so the product formula is s-dark. In Lean the product formula is compiled for every nonzero rational number (`product_formula_rat`). The second interface, th...
+  |   P -> E, at How to Read This Work: *Third Identity Element* + *Silence of Foundations*
+  |       beneath, the section of the paper pointed to, THE HEAD (no place named, fewer than three words shared): (the head)
+  |       | :3 SIDE Door research laboratory
+  |       | :5 v4.0, 2026-12-04
+  |       | :7 ---
+  | ### (iii) terms defined in both glossaries: 1 (the entering defines 11, this paper 45) ; near, for the read: 1
+  |   Mechanism class  |  Mechanism class
+  |     E :243 one of the seven kinds of structure in the specification of ξ, each with its condition on σ
+  |     P :2122 An equivalence class of derivation chains from the specification to a zero-location constraint, where two chains belong to the same class if they access the same component of the specification. The classes are numbered by the stage at which each enters, as in the kernel: C₁ (Schwarz reflection) and C₂ (Euler product) at the primitive stage; C₃ (functional equation), C₄ (modular) and C₅ (spectral) ...
+  |   NEAR: E :242 Trivium vector  |  P :2162 Trivium
+  | 
+## BESIDE THE GATE ((R389)(7)(e)): THE ORDER W-ORD-STANDING-IN-ONE-PLACE (OPEN_TRAILS :19781, OPEN), its condition as the ledger writes it: "each paper's lines are classed and re-cut at that paper's next edition, and an edition is not entered while its own list holds a line that states a standing apart from One Page's."
+  the paper`s own list by the order`s bank`s matcher (tools/b773_standing.py, LITERAL; WORD beside), listed for the seat`s read, a line stating a standing apart from the criterion paper`s being an item under (7)(c): LINES 3, WORD 3
+    :173 | Riemann Hypothesis + h2_sign + Weil positivity | equivalent + premise | WORD | The companion papers *The Instructions in the Specification of ξ(s), Stage by Stage* and *Spectral Inertness of the Product Formula* check each class of the catalogue for a mechanism that could move a zero off the line, and find none in any class. The step from the classes to the zeros of ξ is the located statement of 
+    :196 | Riemann Hypothesis + h2_sign + Weil positivity | equivalent | WORD | | I8 | Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis | `SIDEExplicitFormula.B321.h2_sign_iff_rh` | SIDE-explicit-formula `v0.47` | SIDEExplicitFormula/Seam.lean :101 | DERIVES | equivalent to the Hypothesis |
+    :228 | Riemann Hypothesis + RH + Weil positivity | proof + theorem + equivalent + premise | WORD | | "resting on the one certified premise, the inter-class conservation step (named in five equivalent registers…)", and the closing line's "a proof of Theorem (RH)" | The monograph's criterion is compiled (I8). Where the Hypothesis stands is stated in *Weil Positivity Is Equivalent to the Riemann Hypothesis*. |
+## (7)(f) THE HEADINGS AND BOLD LEAD-INS, EACH READ FOR A COUNT THAT NAMES NOTHING: HEADINGS 16, BOLD LEAD-INS 22 ; WITH A COUNT WORD 6, listed for the seat`s read; one whose count names nothing is an item under (7)(c)
+    :58 | HEADING | 3, One, One | Størmer's Theorem for the Pair {2, 3}: One Chain and One Pair Standing Alone
+    :68 | LEAD-IN | seven | The seven fields.
+    :70 | LEAD-IN | two | Why the two counts agree.
+    :131 | HEADING | Seven | The Rank-One Matrix of the Vector, and the Code on the Seven Fields
+    :137 | LEAD-IN | seven | The code on the seven fields.
+    :141 | HEADING | 3, Three, Seven, Seven | Each Prime Above 3 Splits in Three of the Seven Fields or in All Seven
+## (7)(g) EACH SENTENCE OF THE BODY NAMING THE AUTHORS OF A REFERENCE LINE, BESIDE WHAT THE LINE SAYS WAS READ, for the seat`s read (a sentence that says a source lacks something, where the line does not say it was read whole, is an item): REFERENCE LINES 10 ; SENTENCES NAMING A SOURCE 5 ; WITH A VERB OF SAYING OR SHOWING 4 ; WITH A NEGATION, THE LINE NOT SAYING READ WHOLE 2 ; the authors read as tools/b779_refcompare.py`s (6), a name followed by a noun it names by eponym set aside
+    :15 [SAYS] Størmer's theorem for the pair gives one chain of consecutive integers, 1, 2, 3, 4, and one pair standing alone, (8, 9). || THE LINE :258 C. Størmer, Quelques théorèmes sur l'équation de | NOT READ | Not read; cited through Lehmer. The case {2, 3} is compiled (I3b).
+    :60 [NAMES] **Theorem (Størmer 1897).** For any finite set of primes P there are finitely many pairs of consecutive integers all of whose prime factors lie in P. || THE LINE :258 C. Størmer, Quelques théorèmes sur l'équation de | NOT READ | Not read; cited through Lehmer. The case {2, 3} is compiled (I3b).
+    :100 [SAYS] On that class the product formula of Artin and Whaples gives norm 1, so that |x|^s = 1 there for every s. || THE LINE :252 E. Artin and G. Whaples, Axiomatic characterization | READ WHOLE | Read whole.
+    :173 [SAYS ; NEGATION, NOT READ WHOLE] The companion papers *The Instructions in the Specification of ξ(s), Stage by Stage* and *Spectral Inertness of the Product Formula* check each class of the catalogue for a mechanism that could move a zero off the line, and find none in any class. || THE LINE :250 *The Instructions in the Specification of ξ(s), | NO READ STATED | -
+    :173 [SAYS ; NEGATION, NOT READ WHOLE] The companion papers *The Instructions in the Specification of ξ(s), Stage by Stage* and *Spectral Inertness of the Product Formula* check each class of the catalogue for a mechanism that could move a zero off the line, and find none in any class. || THE LINE :251 *Spectral Inertness of the Product Formula*, a | NO READ STATED | -
+## (f) THE AUTHOR`S WORD: one question, enter or not ((R389)(7)(c)); this companion is not inside and does not enter on the word of 16:48; this tool enters nothing and decides nothing
+
+### ### **THE GATE FOR The Third Identity Element of Arithmetic (THIRD): (a) HOLDS BY THE SCAN -- ORDER HOLDS, ABSENT NONE, IN OTHER WORDS 0, SEVEN COLUMNS 1, OTHER FORMS 0, STEMS 0, CONTRIBUTION LAST ; (b) HOLDS -- ROWS 10, REFUSED 0, NOT ON MAIN 0, A COMMIT WITH NO TAG 0 ; (c) FOR THE READ -- A LINE SAYS WHERE IT WAS READ 6, CITED THROUGH A PAPER READ 1, READ AT CONTENT, BY THE BIBLIOGRAPHY 1, TITLES IN ITALICS, NO AUTHOR NAMED 2 ; (c) BESIDE IT, (8)`S BANK: ROWS 10, AGREES 5, DIFFERS 1, NOT IN THE MAP 4 (BY :22, NO ROW FOUND 0), READ BOTH WAYS BESIDE 0, BODY WORKS 3 WITH NO REFERENCE LINE 3 ; LINE (c)`S ENTRIES OF ANOTHER KIND 2 ; (d) THE FRAME FP-4 BANKED HERE, POINTERS 5 FOR THE SEAT`S READ ; (e) THE SWEEP AGAINST 10 PAPER(S) INSIDE BANKED, NO EARLIER EDITION INSIDE, ITS SECTION AGAINST A PLACE TO STAND QUOTED, 31 LINES ; THE ORDER W-ORD-STANDING-IN-ONE-PLACE: LINES LISTED 3 FOR THE SEAT`S READ ; (7)(f) HEADINGS AND BOLD LEAD-INS WITH A COUNT WORD 6 FOR THE SEAT`S READ ; (7)(g) SENTENCES NAMING A SOURCE 5, SAYING 4, WITH A NEGATION NOT READ WHOLE 2, FOR THE SEAT`S READ ; (f) ONE QUESTION TO THE AUTHOR, ENTER OR NOT.**
