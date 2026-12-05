@@ -756,6 +756,7 @@ REQUIRED_BANKS = ('data/b781_author_words_preseal.txt',                         
                   'data/b781_editions.txt', 'data/b781_editions.json',                                      # ### Component 2, (5): the edition by tools/b781_keys.py (relay d4dcdf01), the papers' 2e861899
                   'data/b781_ledgers.txt', 'data/b781_ledgers.json',                                        # ### Component 2, (5)(f): by tools/b781_ledgers.py (relay 453ba917), the papers' 786bb019
                   'data/b781_builder_check.txt',                                                            # ### Component 2, (6)(a): the builder in its check mode, scratch ctl781.py, v7.1 REFUSED 0 (N2)
+                  'data/b781_gate_APTS.txt', 'data/b781_sweep_APTS.txt', 'data/b781_gate_read_APTS.txt',  # ### Component 4, (6)(b): the gate by tools/b781_gate.py (relay 1a114774, repaired 0cf4f6ad) and the seat's read
                   # ### each later bank of step zero and Components 1 to 5 is named here by the Edit tool after its tool has written it, never before ((R391)(2); b781, 2026-12-05)
                   # ### the template's standing banks follow the slot (checks.tpl :226-:227), the tuple closed there
 #⟪END⟫
