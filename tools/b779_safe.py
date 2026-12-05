@@ -76,6 +76,12 @@ WORDS = {
     # ### the author's word on question 3 (data/b779_author_words_preseal.txt :12-:14), the answer to data/b779_put_3.json; the gate not clean, so
     # ### the word of 16:48 does not carry it ((7)(b)) and the composer's question does ((7)(c))
     'RES': (PRESEAL, 'data/b779_put_3.json', '"Residue" = "Enter, items carried (Recommended)"', '(7)(c)'),
+    # ### the author's word on question 4 (data/b779_author_words_preseal.txt :16-:18), typed at option 3, the answer to data/b779_put_4.json: v5.0
+    # ### after one amendment, or, where the tools cannot take an amendment at the gate, v5.0 as it stands with the item carried. The tools cannot:
+    # ### the gate tool reads each edition at the editions bank's path and refuses another digest (tools/b779_gate.py :418-:428), the reference
+    # ### tool reads the editions bank's eight (tools/b779_refcompare.py :150, :401), this tool takes the edition a gate bank names (:250-:272),
+    # ### and the holds edit no paper's file in place; so the needle is the word's second branch, and v5.0 enters as it stands
+    'INSTR': (PRESEAL, 'data/b779_put_4.json', 'or the tools cannot take an amendment at the gate, enter v5.0 as it stands with this item carried beside the others', '(7)(c)'),
 }
 CLEAN_WORD = "The author's word for a clean gate, of 3 December 16:48, stands for this act."   # ### data/b779_author_words.txt :17, part 3's [W]
 CLEAN_VERDICT = 'So the gate is clean by (7)(b)'   # ### the verdict a clean gate's carrier, the seat's read, holds once
