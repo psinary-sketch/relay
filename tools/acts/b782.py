@@ -781,6 +781,8 @@ REQUIRED_BANKS = ('data/b782_author_words_preseal.txt',                         
                   'data/b782_intake.txt', 'data/b782_intake.json',                                          # ### step zero, (12): the intake by tools/standing/intake.py bank (17:40:34Z)
                   'data/b782_misses.txt', 'data/b782_events.txt', 'data/b782_defects.txt', 'data/b782_stepzero.txt',   # ### step zero: the seat's banks, written by the Write tool (17:44Z-17:5xZ)
                   'data/b782_corrigendum.txt',                                                              # ### Component 1, (1): b781 at its weight and (bo) to (bq), each equal to part 3
+                  'data/b782_annotation.txt', 'data/b782_annotation.json',                                  # ### Component 1, (4): [A1] and [A2] by tools/b782_facts.py annot write (17:58:57Z), PLACE-papers d12796d6
+                  'data/b782_annotation_readback.txt',                                                      # ### Component 1, (4): each line read back at the papers' remote (18:01:48Z)
                   # ### each later bank of step zero and Components 1 to 4 is named here by the Edit tool after its tool has written it, never before ((R392)(2); b782, 2026-12-05)
                   # ### the template's standing banks follow the slot (checks.tpl :226-:227), the tuple closed there
 #⟪END⟫
