@@ -1,0 +1,216 @@
+b780 -- (R390)(6): THE SEAT'S READ OF THE GATE OF A PLACE TO STAND v7.0 (day1/A_Place_to_Stand_v7_0.md, 293,054 bytes, sha256 b695347e7a4a9d76, the papers' dd57a0f3), LINE BY LINE, WITH EACH ITEM (2026-12-05)
+
+### the gate bank: relay data/b780_gate_APTS.txt (893 lines, written 08:39:56Z by tools/b780_gate.py, committed before its run at relay 383d0633);
+### the sweep bank: relay data/b780_sweep_APTS.txt (748 lines). The gate was begun at 08:38Z, hour 0.9 of (R390)(3) (bound: hour 4, 11:44:56Z).
+### Read by the seat's hand, 08:41Z to 08:51Z, with scratch readers that print lines of v7.0, of the papers inside and of the relay's banks
+### at HEAD, read only, no page of a source printed. Places in v7.0 are its line numbers. "Item" means an item under (6)(c), carried to the
+### monograph's next edition by one line of the closing if the edition enters, or printed as withheld on if it does not.
+
+## (a) STANDARD: HOLDS BY THE SCAN (gate :7-:156) -- order holds, absent none, in other words 0, seven columns 8, other forms 0, stems 0,
+##     contribution last.
+
+## (b) STATEMENTS: DOES NOT HOLD BY THE BUILDER (gate :157-:604) -- rows 64, refused 1, not on main 0, a commit with no tag 0
+  THE ONE REFUSED ROW, ITEM 1: v7.0 :1883, K3 "Weil positivity summed over the characters of a modulus holds exactly when the Hypothesis holds
+    at each character's primitive inducer", declaration cell "`family_theorem` (in `SIDEExplicitFormula.Schema.Family`)". The builder reads
+    every name in backticks in the cell as a declaration, and refuses `SIDEExplicitFormula.Schema.Family`, a namespace, "absent at the tag"
+    (gate :185). The declaration itself, `SIDEExplicitFormula.Schema.Family.family_theorem`, is found at SIDE-explicit-formula v0.47 (f1bb361f),
+    on main, at SIDEExplicitFormula/Schema/Family.lean :213, the line the row states (gate :186-:188). A row the builder refuses is an item by
+    (6)(a): the cell to name the declaration by its full name alone, or the namespace outside backticks.
+  THE SIX DECLARATIONS THE EDITION ADDS ROWS FOR (gate :833-:851), each beside its row's stated file and line:
+    productLemma_holds   v7.0 :1882 K3, Product.lean :169 -- the builder: SIDEExplicitFormula.Product.productLemma_holds, v0.47, Product.lean :169 -- AS THE ROW STATES
+    family_theorem       v7.0 :1883 K3, Schema/Family.lean :213 -- the builder: :213 -- AS THE ROW STATES (the refusal above is the namespace's)
+    trivium_theorem      v7.0 :1975 B1, Trivium/Bijection.lean :264 -- the builder: Trivium.trivium_theorem, SIDE-trivium v0.1.2 (6ede9af6), :264 -- AS THE ROW STATES
+    identity_formation_bijection  v7.0 :1976 B2, SIDEBijection/Theorem.lean :137 -- the builder: SIDE-bijection v0.2.1 (b8005043), :137 -- AS THE ROW STATES
+    knill_laflamme_t1    v7.0 :1977 B3, SIDECosmo/SteaneExemplar.lean :69 -- the builder: SIDE-cosmo v0.3.1 (ca04c8cf), :69 -- AS THE ROW STATES
+    SIDESystem           v7.0 :1969 M2, SIDEMeta/Meta/SIDESystem.lean :99 -- the builder: SIDEMeta.SIDESystem, SIDE-meta v0.3 (6bb7b23b), :99 -- AS THE ROW STATES
+    Each tag and commit as the pins bank read them at their remotes (relay data/b780_pins.txt). The reach column reads NOT IN THE REACH BANK
+    for five of the six (b775's reach bank predates them) and FOUND for trivium_theorem; the reach is printed and decides nothing.
+
+## (c) SOURCES (gate :605-:832): tools/refcompare.py NOT RUN and none of its banks written ((R390)(6)(a), (7)); THE SEAT'S HAND READ
+  b775's reader over the 61 reference entries (v7.0 :2195-:2316; the tool's "72" at gate :736 counts also the 11 lines of the colophon after
+  :2318, none of which says it was read): a line says where it was read 25, cited through a paper read 12, no line says where it was read 2
+  (:2205 Claude (Anthropic), :2224 Deligne; each has its row below), not read 6 (three of them, :2254, :2256 and :2302, say "read at text"
+  and name a printing or a part not read), read at an abstract and a part named 10, read at content in a translation 1, at content 5.
+  PART 3'S [MAP], 21 ENTRIES (data/b780_texts.txt :17-:18), EACH LINE BESIDE THE ROW THE BLOCK NAMES (gate :737-:802):
+    Alpoge and Furman :2195 "Read at text in the programme's record: the title, the abstract, Theorems A and B and the Lean statements" --
+      data/b468r_the_proportion_result_at_address.txt (read at address, hash-verified) with its text bank data/b468r_text/ beside it, which
+      holds Theorems A and B, the Lean statements and the opening's two sentences the line reports (counted, not quoted) -- AGREES
+    Cartan :2203 "Not read; the case of the plane used here is Forster's Theorem 13.4" -- no row; carrier b779:SRC-U8, which names 13.4 -- AGREES
+    Claude (Anthropic) :2205 "Read whole at the author's file: Theorems A and B, ... (Lemma 3.2), ... (§1.4), and Appendix A" -- SRC-V2 FOUND,
+      its places the same -- AGREES
+    Forster :2230 Theorems 1.11, 13.4, 24.9, 26.3 -- b779:SRC-U8 (data/b779_sources.txt :39): 1.11, 13.4, 24.9, 26.1 and 26.3 -- AGREES
+    Iwaniec and Kowalski :2246 §10.1 and the openings of §§9.5 and 10.4 -- b779:SRC-U17 (:48), the same places -- AGREES
+    Johansson :2250 "Not read; cited through Spigler (2025)" -- no row; carrier b776:SRC-47 -- AGREES
+    Keiper :2252 "Read whole, at the page images of the author's file" -- b776:SRC-46 (data/b776_sources.txt :71) "Read whole" -- AGREES
+    Lagarias (2007) :2256 "Read whole in its arXiv form math/0404394v4" -- b776:SRC-24 (:50) and SRC-V7 FOUND ("Read whole at its text on
+      4 December, 42 pages") -- AGREES. (:2254, Lagarias 1999, read at text in its revision of 5 October 1998: b776:SRC-23 -- AGREES)
+    Lee :2258 "A preprint; read whole" -- b776:SRC-4 (bank data/b751_literature.txt :22-:24) and b777:SRC-R22 ("Read whole again") -- AGREES
+    Mittag-Leffler :2268 "Not read; named for the history, the theorem being Forster's 26.3" -- no row; carrier SRC-U8 -- AGREES
+    Riemann :2282 read whole in German in Wilkins's transcription and in his English translation; the epigraph's sentence also at p. 139 of a
+      collected printing -- b776:SRC-30 (:55), SRC-V5 and SRC-V6 FOUND -- AGREES
+    Rodgers and Tao :2284 arXiv:1801.05914v5, the abstract and §1 to Theorem 1 -- SRC-V3 FOUND, the same places -- AGREES
+    Selberg (1956) :2290 "Read at text in a Russian translation, as *Paths to the Critical Line* records" -- b777:SRC-R21 (data/b777_sources.txt
+      :49) and Paths v1.4 :402 -- AGREES. (:2286 Selberg 1942, cited through the obituary, b776:SRC-42, and Feng, SRC-19; :2288 Selberg 1942b,
+      read at text, b776:SRC-31 -- AGREE)
+    Spigler :2292 "Read whole, at the text of the author's file" -- b776:SRC-47 (:72) -- AGREES
+    Spira :2294 "Read at content" -- data/b773_spira_reading.txt (the file read, two pages) -- AGREES
+    Titchmarsh :2304 "Read at text: §10.25 and the note 10.27" -- the row [MAP] names, b777:SRC-R26 (:54), read §§3.1 to 3.3, the region of
+      Chapter III and Theorem 9.4; the places of the line are read in b776:SRC-44 (data/b776_sources.txt :69: §2.13, §10.25, note 10.27;
+      BIBLIOGRAPHY.md :327), the same file (sha256 ee495ba7...) -- AGREES WITH THE WORK'S ROWS; THE ROW [MAP] NAMES HOLDS OTHER PLACES. No item.
+    Voronin :2306 cited through Lee (2012, Theorem 1.1) and Spira (1994) -- no row; carriers as named -- AGREES
+    Weierstrass :2310 "Not read; named for the history" -- no row -- AGREES
+    EPIGRAPH Knuth :1394-:1396, the epigraph of Part V (:1390) -- SRC-V4 FOUND, "whose closing sentence the monograph's epigraph of Part V
+      takes" -- AGREES
+    EPIGRAPH Riemann :114 "...und es ist sehr wahrscheinlich, dass alle Wurzeln reell sind." -- Riemann, 1859 -- SRC-V5 and SRC-V6 FOUND. The
+      sentence agrees with :2282; the place differs from V5's words "the epigraph of Part VI": in v7.0 it stands in the opening pages, after
+      the syllogism's step (9) and before Part I (:130); Part VI (:1496) opens with Ibn al-Haytham (:1500-:1503). §29.3 (:1666) names the memoir
+      as V5 says -- AGREES IN ITS SENTENCE; THE ROW'S PLACE WORD DIFFERS. No item against the edition; the sources bank prints both.
+    EPIGRAPH Hilbert -- b779:SRC-U18 (data/b779_sources.txt :49), whose row reads "the epigraph is the opening clause of the opening sentence.
+      The Silence of Foundations." v7.0's one line naming Hilbert is :1564, "the Hilbert–Pólya realization" (the reader's control); its 18
+      epigraphs set as quotations (lines opening "> —", Knuth's among them) and Riemann's at :114 name no Hilbert; its Chapter 14, "The
+      Silence of Foundations" (:697), opens with Lao Tzu (:699-:701). -- NO LINE IN v7.0.
+      ITEM 2: the entry of part 3's [MAP] has no place in the edition; either the entry belongs to the companion paper of that title, or the
+      edition lacks the epigraph. For the author's read.
+    [MAP]: 21 entries -- AGREES 18 ; AGREES WITH A DIFFERENCE OF PLACE 2 (Titchmarsh's mapped row, Riemann's epigraph) ; NO LINE IN v7.0 1.
+  THE EDITION'S OTHER REFERENCE LINES THAT SAY THEY WERE READ, 29 (gate :803-:832), EACH BESIDE THE ROW THE EARLIER BANKS GIVE ITS WORK:
+    Artin-Whaples b776:SRC-10 ; Aymone et al. SRC-11 ; Bombieri-Lagarias SRC-1 ; Cohen SRC-12 ; Connes 1999 SRC-13 ; Connes-Consani-Moscovici
+    SRC-14 and b778:SRC-T2 ; Conrey-Ghosh SRC-15 ; Berry-Keating SRC-16 ; Deligne SRC-17 ; Deninger SRC-18 ; Feng SRC-19 ; Goldston et al.
+    SRC-37 ; Gonek SRC-20 ; Hughes-Keating-O'Connell SRC-21 ; Katz-Sarnak SRC-22 ; Mattuck-Tate through Grothendieck SRC-38 ; Mazur-Wiles SRC-25 ;
+    Montgomery SRC-26 ; Odlyzko SRC-27 ; Ostrowski SRC-28 ; Platt-Trudgian SRC-29 and b777:SRC-R25 ; Stark SRC-3 ; Tate SRC-32 ; Thom SRC-33 ;
+    Voros SRC-34 ; Weil 1948 SRC-35 ; Weil 1952 SRC-8 (the Balsam translation as the author transcribed it) ; Wiles SRC-36 -- each line's
+    places within its row's -- 28 AGREE.
+    Mathlib :2262 "Pinned at each kernel's tag (e960b841 at SIDE-kernel v1.9; de5ce8a9 at SIDE-explicit-formula v0.47 and SIDE-lv-conservation
+      v0.15.0) and read at the declarations the Correspondence cites" -- read, no row in a sources bank (the pins banks are its record). ITEM 3:
+      the edition's table of pins (:2013) now holds four more kernels, two of them with a manifest, whose Mathlib revisions (698d2b68b8 at
+      SIDE-trivium v0.1.2, 5450b53e5d at SIDE-cosmo v0.3.1; relay data/b780_pins.txt :12, :26) the line's parenthesis does not give.
+  THE LINES CITED THROUGH A PAPER READ, 12 (gate :623-:721), each carrier with its row: Conrey 1989 through Feng [6] (SRC-19) ; Davenport-
+    Heilbronn through Stark §1 (SRC-3) ; Euler through Apostol Theorem 11.6, p. 230 (SRC-39, BIBLIOGRAPHY.md :322) ; Godel through Cohen
+    (SRC-12) ; Hardy-Littlewood through Selberg 1942b and Feng [12] (SRC-31, SRC-19) ; Johansson through Spigler ; Li through Bombieri-Lagarias
+    (SRC-1) ; Mattuck-Tate through Grothendieck (SRC-38) ; Oesterle through Voros (SRC-34) ; Potter-Titchmarsh through Stark §1 (SRC-3) ;
+    Stormer through Lehmer §1 (SRC-41) ; Voronin through Lee and Spira ; and von Neumann-Wigner through Rawlinson (SRC-40) -- EACH CARRIER ROWED.
+
+## (d) THE FRAME: FP-3 (gate :852-:881; relay data/b776_fp3_read_2.txt :92), its four struck pointers staying struck -- STANDS, NO POINTER STRUCK
+  By the bank's reading (1), a chapter bears its pointer out when one of its own lines says what the sentence says. The 42 quotes b776's second
+  read banked from v6.1: 34 stand word for word in v7.0, each in the chapter b776 read it in. The places whose quotes did not stand, read again
+  in v7.0:
+    POINTER 1 Chapter 15: "The catalogue is exhaustive." :821 -- BORNE OUT
+    POINTER 2 Chapter 2 §2.3 "What singles out σ = 1/2" (:183): "p^(−σ) = p^(−(1−σ)) holds exactly when σ = 1/2. ... it is compiled" :187 --
+      BORNE OUT ; Chapter 4: "The critical line is where ξ is real-valued, a consequence of the functional equation composed with conjugate
+      symmetry" :255 -- BORNE OUT ; Chapter 5: "Each mechanism class of Chapter 15 carries its own condition, and each condition holds at σ = 1/2
+      alone or selects no value" :291 -- BORNE OUT ; Chapter 6, the table of what is proved at σ = 1/2 (:305-:308) -- BORNE OUT ; Chapter 16:
+      "each instruction of the specification has its own condition on σ, compiled class by class" :885 -- BORNE OUT
+    POINTER 3 Chapter 9: "each constraining the system through its own reasoning" :473 -- BORNE OUT
+  The 21 places: BORNE OUT 21 ; STRUCK 0. FP-3 is banked with the entry and printed in no paper.
+
+## (e) MUTUAL LIGHT (gate :882-:889; the sweep bank), against the eleven papers inside, v6.1 set apart
+  (i) DECLARATIONS BOTH CITE, 100 pairs: a reader of the grade cells finds 14 whose grade words differ (scratch sweep780.py, its yield printed:
+    PAIRS READ 100 ; GRADE WORDS DIFFERING 14). Read whole:
+    ITEM 4, (6)(b), FOR THE AUTHOR'S READ, UNSETTLED AT THIS SEAT: THE GRADE WORD OF C7 AND OF I5. The monograph:
+      v7.0 :1905 T8 "... ENCODES for C₇", :1911 T8 "C₇, the Hadamard product | ... | ENCODES | the class's contribution is defined as the
+      constant 0, so the statement holds of that stand-in; the kernel's own note says so"; :1926 I5 "No pair of classes couples | ENCODES | a
+      hypothesis by design: the coupling strength between two classes is defined as the sum of two constants entered as zero."
+    Five papers inside:
+      Exhaustive Enumeration :128 M5 "C₇ is by definition (ENCODES-CONCLUSION)" (sweep :20) ; the Instructions :231 C4 "ENCODES-CONCLUSION for
+      C₇, whose contribution is defined constant in σ" (sweep :298) and :234 C7 "ENCODES-CONCLUSION: the strength of each of the two couplings
+      is defined as 0 (Kernel/Kappa.lean :26, :35)" (sweep :313) ; the Silence of Foundations :172 S10 "ENCODES-CONCLUSION for C₇" (sweep :362) ;
+      Which Structure Confines :171 E12 "ENCODES-CONCLUSION for C₇" (sweep :684) ; the Surround :168 F6 "ENCODES-CONCLUSION for the constancy,
+      the contribution being defined as a constant" (sweep :594).
+    Both say the statement holds by a definition; the grade word differs. The words stood in v6.1 (:1920, :1926, :1941) and no gate of b779
+    listed them. Which word the grading standard carries for a constant entered by definition is not settled at this seat: carried to the
+    monograph's next edition as an item, the papers' rows standing.
+    The other 13 differing pairs, each read -- STAND:
+      T8 beside the criterion paper's C27, Paths' R10 and the Surround's F7, "DERIVES of a model statement" (sweep :89, :156, :573, :576): v7.0
+        grades the same statement class by class and its status cell says the step from the signatures to a zero of ξ stands on the page; the
+        line b779 listed for v7.0 is part 3's [L2], answered below -- STANDS.
+      T8 beside the criterion paper's C26 (sweep :92): C26 is `produces_offline`, the definition of the signatures; the monograph cites it beside
+        `none_produce` -- STANDS.
+      T8 :1909 (C₅) and :1912 beside the Surround's F5 and F6 (sweep :591, :594): the same grades for C₅, F6's ENCODES-CONCLUSION for C₇ under
+        ITEM 4 -- STANDS but for ITEM 4.
+      T9 beside Exhaustive's M5 (sweep :20): T9 takes T8's grades; M5 names them class by class -- STANDS but for ITEM 4.
+      T8 beside the Instructions' C4, Silence's S10 and Which's E12 (sweep :298, :362, :684): the same grades but for C₇ -- ITEM 4.
+      K5 beside Paths' R12 (sweep :153): Paths adds "ENCODES-CONCLUSION, since that premise is the Hypothesis restated"; the monograph's status
+        cell says "by K4 the premise is equivalent to the conclusion, so the row places no zero" -- the same in substance, as b779 read it -- STANDS.
+      K9 beside the Epstein paper's T2 (sweep :456-:457): K9's principal is the theorem `controlFailureExists` (gate :238 "theorem ..."), T2 the
+        definition `B321.ControlFailureExists` (gate :239); each grade belongs to its own declaration -- STANDS.
+    The other 86 pairs: the same grade and the same statement in other words -- STAND.
+  (ii) POINTERS, 53: the monograph into the papers 36, the papers into the monograph 17. Of the 36, 14 sentences stand word for word in v6.1 and
+    were read at b779; 22 are new or changed in v7.0, each read against the section named:
+    ITEM 5, A POINTER THE PAPER DOES NOT BEAR OUT AT THE SECTION NAMED: v7.0 §20.1 "It stands to those two characters as the Epstein control
+      stands to the zeta function of its field and the L-function of its class character: in each case a sum of functions with Euler products,
+      sharing one form of functional equation, with a zero that belongs to the sum (*The Epstein Control Object at Discriminant −23*, §5)."
+      (sweep :479). The paper's §5 (:193) is "What the control lacks" (the coefficients not multiplicative, the class-number-one comparison);
+      the sum of two Euler products is its §1 (:27 "A sum of two Euler products", :39 "Each of ζ_K and L(s, ψ) is an Euler product over the
+      primes. Z is a sum of the two") and the zero off the line its §4. The section number came with v7.0's keys (v6.1 holds the sentence
+      without it). The monograph's pointer is the one to change; the line does not hold the paper back.
+    BORNE OUT, 21: Paths §7 for "That spectrum is a Laplacian's and not the zeros of ζ" (Paths :171 "the spectrum is that of a Laplacian and not
+      the zeros of ζ") ; Paths §3 for the Frobenius path's compiled statement naming no function (:87 "a model statement (R3) | names no
+      function"; the quadratic itself at §2 :45 and R3 :246) and for the sieve path (:88 "proved on average | ... | no statement about one
+      function") ; §5 for the sign layer (its heading) ; §3 for the five identifications each at its standing (the table) ; §8 twice for
+      Katz-Sarnak and the absent family over ℚ (:204) and for the 𝔽_q anchor and the ℚ-obstruction of the simplicity statement (:204) ; §7 for
+      "what that proof has that the rationals lack" (:181, its bold lead-in in those words) ; Paths' references for Selberg 1956 (:402) ; the
+      Instructions' glossary for "a kind of instruction of the specification" (:277) ; Spectral Inertness's Closure corollary (:76-:77) ;
+      Spectral Inertness for the proof on the page from Tate's thesis ; the Silence of Foundations for the instances in coupled systems (:86) and
+      for the conservation analysis of interfaces (:15, :90; the name "INTERFACETS" is not in the paper and stood in v6.1) ; the Surround §6
+      (:64-:68) ; and the heads of Exhaustive Enumeration, the Instructions, the criterion paper, the Epstein paper and the Third Identity
+      Element from "How to Read This Work", each a pointer to the whole paper.
+    The 17 pointers of the papers into the monograph: each names a section or a part v7.0 holds (Appendix D at :1735, "On This Work", §27.3, §8.1,
+      "How to Read This Work") -- STAND, the numbering lines of the Instructions carried as b779's closing :511 had them.
+  (iii) TERMS IN BOTH GLOSSARIES, 25, and 6 near: each read. FOR THE PAPERS' NEXT EDITIONS ((6)(b), the monograph's sentence the one carried):
+    "classK": v7.0 :2103 "even, twice continuously differentiable and compactly supported, and of the form h ∗ h̃ with h twice continuously
+      differentiable and compactly supported" beside Exhaustive Enumeration :177 and the Silence of Foundations :218 "even, twice continuously
+      differentiable, of compact support" (sweep :50-:51, :409-:410). The criterion's statement (the criterion paper :7, "Let k = h ∗ h̃ be its
+      autocorrelation ... and suppose k is even") carries the monograph's; listed for those two papers' next editions.
+    "Mechanism class": the criterion paper :83 "One of the seven ways in which the specification of ξ constrains where a zero can sit" (sweep
+      :126), not the common definition v7.0 :2149 now opens with; carried for that paper's next edition as b779's closing listed it.
+    The other terms -- Control, Critical strip, Detects / discerns, Located statement, SIDE, Domain Ostrowski, Arithmetic side, Simplicity
+    statement, Coupling ledger at Φ, and "Mechanism class" against Paths, the Instructions, the Surround and the Third Identity Element (the
+    common definition word for word at the head of v7.0 :2149) -- the same in other words -- STAND. The near pairs (classK beside "Weil
+    positivity on classK", "Spectrally inert (s-dark)" beside "Spectrally inert", "Trivium" beside "Trivium vector") -- STAND.
+  (iv) THE CORRECTED CLAIMS, 21 sentences matched of 2873, 7 claims met (sweep :701-:747), each read: :2057, :2051, :2066 and :2070, errata
+    entries saying what the edition withdrew ; :400 "Two languages. One object." of ζ⁻¹ and the Möbius series, not of the classes and the
+    fields ; :523 and :1650 "no identification of them is claimed" ; :876, :1078 the product formula compiled for every nonzero rational,
+    Conservation proved on the page ; :1575 the Spectral Inertness Theorem for complex s listed as what comes next ; :1589 the Silence
+    Principle's general form compiled (`silence_universal`, I1 :1921) ; :1553, :1560 and :1948 the Li coefficients a compiled finite sum, the
+    range proved on the page, and S6 graded ENCODES-CONCLUSION ; :1179, :1259, :1339, :2002 (N17 "not proved") and :2179 simplicity a named
+    premise ; :1551 "balance ... which fixes the line", the balance condition singling out σ = 1/2, not the reflection fixing each point -- each
+    the corrected form, a withdrawal, or a needle's hit on another subject -- STAND.
+
+## PART 3'S [L], LINE BY LINE (data/b780_texts.txt :31-:36; gate :883-:889)
+  [L1] PATHS :67-:69, the pointers into an annex Paths does not hold -- v7.0 holds no line with "annex" (0; the same reader finds 3 in v6.1);
+       the four pointers now name Paths' sections (§19.1's to §5, sweep :205; §24.4's twice and §28.2's to §8, sweep :220, :225, :238),
+       each borne out under (e)(ii) above -- ANSWERS
+  [L2] PATHS :70-:71, INSTR :89-:94, WHICH :107-:110, EXH :100-:103 and :139, SIL :96-:99 and :150, the grade of the fifth class -- v7.0 :1905
+       T8 "DERIVES for C₁ to C₄; ENCODES-CONCLUSION for C₅, whose condition is defined as σ − 1/2 = 0", :1909 the class-by-class row for C₅
+       "ENCODES-CONCLUSION: the condition is defined as σ − 1/2 = 0", :1913 T9 "with T8's grades for its middle part" -- ANSWERS (C₇'s word is
+       ITEM 4, not a line [L2] names)
+  [L3] PATHS :72-:73 and THIRD :107-:109, mechanism class -- v7.0 :2149 opens "One of the seven kinds of structure in the specification of ξ,
+       each with its condition on σ", the sentence of Paths :365, the Surround :253 and the Third Identity Element :243 word for word -- ANSWERS
+  [L4] RES :65-:68, row S3a -- v7.0 :1945 S3a "INTERFACES on the premise named ... the premise is compiled in the criterion's kernel (`zeta_box`,
+       SIDE-explicit-formula v0.47), and the two statements, in different kernels, are not joined in Lean" -- ANSWERS
+  [L5] THIRD :110-:114, the Trivium -- v7.0 :2189 "The value σ = 1/2 taken as the third of three fixed points ... It is not a two-sided identity
+       of exponentiation"; §29.1 :1648 "the fixed point of σ ↦ 1 − σ, as 0 is the fixed point of n ↦ −n and 1 of n ↦ 1/n" -- ANSWERS
+  [L6] THIRD :123-:127, the readings of Chapter 4 -- Appendix R (:1753) "Each opens with what is proved in it and what is read" (:1755); R1
+       (:1757), R2 (:1767) and R3 (:1773) each open "*Proved:* ... *Read:* ..."; Chapter 4 points to R3 (:247) -- ANSWERS
+  [L]: 6 lines -- ANSWERS 6.
+
+## (9) THE THIRD IDENTITY ELEMENT'S POINTER (b779's closing :532)
+  v7.0 holds Appendix R (:1753), whose entries R1 "The quarter turn and spin" (:1757), R2 "The argument π/4" (:1767), the metaplectic phase,
+  and R3 "The Alexander polynomial beside the functional equation" (:1773), the trefoil, are the three readings the Third Identity Element's
+  :128 names ("The monograph's Appendix R sets these out"). The item b779's closing prints at :532 is closed by one line, by part 3's [O] (:28),
+  when the edition enters; it stands while v6.1, which holds no Appendix R, is the monograph inside.
+
+## THE ITEMS, 5
+  ITEM 1 (b): v7.0 :1883, the namespace in the declaration cell refused by the builder.
+  ITEM 2 (c): part 3's [MAP] entry "Hilbert = b779:SRC-U18" has no line in v7.0.
+  ITEM 3 (c): v7.0 :2262, the Mathlib line's revisions short of the table of pins by SIDE-trivium's and SIDE-cosmo's.
+  ITEM 4 (e)(i), (6)(b): C₇'s and I5's grade word ENCODES beside ENCODES-CONCLUSION in five papers inside; unsettled at this seat.
+  ITEM 5 (e)(ii): v7.0 §20.1's pointer to the Epstein paper's §5 for a passage that stands in its §1.
+  None of the five is in a sentence the keys of part 2 were asked to settle but ITEM 5's section number, which came with a key. No line of
+  (6)(b) holds a paper back; the closing lists "classK" for Exhaustive Enumeration's and the Silence of Foundations' next editions and
+  "Mechanism class" for the criterion paper's.
+
+## THE SEAT'S VERDICT
+  (a) holds; (b) does not hold by one refused row (ITEM 1); (c) read by hand, [MAP] 18 agree, 2 agree with a difference of place, 1 without a
+  line (ITEM 2), the other read lines with their rows but Mathlib's (ITEM 3); (d) FP-3 stands, no pointer struck; (e) banked and read, ITEMS 4
+  and 5; [L] answered 6 of 6; (9) Appendix R holds the three readings. The edition is put to the author whatever the gate prints, by one
+  question, enter or not ((6)(c)).
