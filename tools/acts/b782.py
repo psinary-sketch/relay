@@ -813,6 +813,8 @@ REQUIRED_BANKS = ('data/b782_author_words_preseal.txt',                         
                   'data/b782_sweep_INV.txt',                                                                # ### Component 3, gate 6: the sweep of (S)(5) against the 16 papers inside
                   'data/b782_gate_read_INV.txt',                                                            # ### Component 3, gate 6: the seat's read, 11 items, four outside the author's word for gates 2 to 6
                   'data/b782_put_6.json',                                                                   # ### Component 3, (6)(d): gate 6's question (20:49:12Z), answered Enter v2.2 (Recommended) (20:56:46Z), in the answers pair
+                  'data/b782_facts.txt',                                                                    # ### Component 4, (8): the fact items K1 to K3 at OPEN_TRAILS :20609, :20611, :20613, tools/b782_facts.py facts write, 35 of 35
+                  'data/b782_facts.json',                                                                   # ### Component 4, (8): the same, its json
                   # ### each later bank of step zero and Components 1 to 4 is named here by the Edit tool after its tool has written it, never before ((R392)(2); b782, 2026-12-05)
                   # ### the template's standing banks follow the slot (checks.tpl :226-:227), the tuple closed there
 #⟪END⟫
