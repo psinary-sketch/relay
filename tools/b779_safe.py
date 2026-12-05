@@ -89,6 +89,8 @@ WORDS = {
     'INSTR': (PRESEAL, 'data/b779_put_4.json', '"Instructions" = "The author\'s word at the Instructions gate, typed at option 3. Enter v5.0 after one amendment', '(7)(c)'),
     # ### the author's word on question 5 (data/b779_author_words_preseal.txt :20-:22), the answer to data/b779_put_5.json: enter, with :61 placed
     'SPEC': (PRESEAL, 'data/b779_put_5.json', '"Spectral" = "Enter, :61 placed (Recommended)"', '(7)(c)'),
+    # ### the author's word on question 6 (data/b779_author_words_preseal.txt :24-:26), the answer to data/b779_put_6.json: enter, items carried
+    'WHICH': (PRESEAL, 'data/b779_put_6.json', '"Which" = "Enter, items carried (Recommended)"', '(7)(c)'),
 }
 CLEAN_WORD = "The author's word for a clean gate, of 3 December 16:48, stands for this act."   # ### data/b779_author_words.txt :17, part 3's [W]
 CLEAN_VERDICT = 'So the gate is clean by (7)(b)'   # ### the verdict a clean gate's carrier, the seat's read, holds once
