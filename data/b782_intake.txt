@@ -1,0 +1,82 @@
+b782 -- THE INTAKE OF THE RULING`S BLOCK, (R382)(4) [S2], ONE DRY RUN OVER data/b782_ferry.txt (tools/standing/intake.py, 2026-12-05T17:40:34Z)
+
+### each mismatch between the ruling and what the tools match: the block`s keys, the holds clause (handoff.py`s HOLD), the place
+### clause (handoff.py`s PLACE), the title against the act`s TITLE_NEEDLES, each cited path and line; nothing written but this bank.
+
+
+## BLOCK
+  OK        act : block 'b782' ; asked 'b782' ; the ACT line 'b782'
+  OK        ceiling_hours : block '9' ; (3)`s THE CEILING '9'
+  OK        last_slice_begun_by_hour : block '7' ; (3)`s begun by hour '7'
+  MISMATCH  paper_served : block 'Simplicity of Riemann Zeros; Balance and Positivity; Index Arity at the Critical Line; The Pair {2, 3} and the Seven Quadratic Fields of Conductor Dividing 24; The Level Curves of the Real Part of xi; Invariance Barriers in Analytic Number Theory' ; THE PAPER THIS ACT SERVES None
+  OK        clause (1) corrigendum : (1) b781 AT ITS WEIGHT, AND THE CORRIGENDUM. By its closing b781 compu
+  OK        clause (2) place and close : (2) THE ACT'S PLACE AND ITS CLOSE. By the author's answer at b781's ro
+  OK        clause (3) price : (3) STEP ZERO, THE PRICE AND THE CEILING. The step-zero reads and the 
+  OK        clause (4) the annotation : (4) THE ANNOTATION TO THE READING OF F2, by part 3's block [A]: the li
+  OK        clause (5) the keys and the editions : (5) THE KEYS AND THE SIX EDITIONS, by part 2, in its order. (a) tools/
+  OK        clause (6) the editions to the gate : (6) THE SIX EDITIONS TO THE GATE, in this order: Simplicity of Riemann
+  OK        clause (7) the reference tool : (7) THE REFERENCE TOOL is run at each gate as (6)(b) says; [H11] stand
+  OK        clause (8) the fact items : (8) THE FACT ITEMS AND THE AUTHOR'S WORDS. The fact items [K1] to [K3]
+  OK        clause (9) count : (9) THE COUNT, printed by the closing, one disposition for each, none 
+  OK        clause (10) left to the acts after : (10) WHAT THIS ACT LEAVES TO THE ACTS AFTER, each named by one line of
+  OK        clause (11) defaults : (11) THE DEFAULTS. Where the root's answer is not ready at the closing
+  OK        clause (12) block : (12) THE BLOCK, for the intake; its keys are the seat's to rename.
+  OK        clause (13) root : (13) THIS ACT'S ROOT. One question at the root: the Lean act's second 
+  OK        clause (14) holds : (14) THE DRAFT stands at no version: the draft 23228113 was discarded 
+  OK        expectations : block N1 N2 N3 N4 N5 ; the ferry N1 N2 N3 N4 N5
+  READ      default root_not_ready : root_not_ready=recommended
+  READ      default papers_captures : papers_captures=stage_after_masked_read
+  READ      default price_over_ceiling : price_over_ceiling=carry_editions_whose_gate_is_not_begun_by_hour_7
+  MISMATCH  texts : a part 'PART3 -> data/b782_texts.txt' is no "<K> -> <file>"
+  OK        root_question : the root clause (13) ; parts 3 ; not in it NONE
+  READ      close : a key no tool of this intake matches: 'RECORD'
+  READ      kind : SIX EDITIONS TO THE GATE, ONE ANNOTATION, NO LEAN, NO COMPUTATION
+
+## HOLDS
+  OK        the holds clause : :51 (14) THE DRAFT stands at no version: the draft 23228113 was  ; the second shape 0
+
+## PLACE
+  MISMATCH  the place clause : ABSENT: no line carrying THE ACT`S PLACE (handoff.py`s PLACE, :61) and 0 places bank rows
+
+## TITLE
+  VACUOUS   the title : no composed title (data/b782_findings.json not written before the record): the act`s 10 needles read against nothing
+
+## PATHS
+  OK        data/b781_author_answers.txt : relay ; OK
+  OK        data/b781_safe.txt : relay ; OK
+  OK        CLAUDE.md : relay ; OK
+  OK        data/b782_ferry.txt : relay ; OK
+  OK        data/b782_keys.txt : relay ; OK
+  OK        data/b782_texts.txt : relay ; OK
+  OK        data/b782_closing.txt : relay ; THE ACT`S OWN, TO BE WRITTEN
+  OK        tools/b779_keys.py : relay ; OK
+  OK        tools/refcompare.py : relay ; OK
+  OK        BIBLIOGRAPHY.md : PLACE-papers ; OK
+  OK        data/b782_author_words.txt : relay ; THE ACT`S OWN, TO BE WRITTEN
+  OK        data/standing_clauses_v9.txt : relay ; OK
+  OK        tools/ferry_scan.py : relay ; OK
+  OK        tools/registration_gate.py : relay ; OK
+  OK        data/b781_defects.txt : relay ; OK
+  OK        data/b781_events.txt : relay ; OK
+  OK        data/b781_misses.txt : relay ; OK
+  OK        data/b781_gate_read_APTS.txt : relay ; OK
+  OK        data/b781_builder_check.txt : relay ; OK
+  OK        data/b781_facts.txt : relay ; OK
+  OK        data/b781_ladder_reading.txt : relay ; OK
+  OK        OPEN_TRAILS.md : PLACE-papers ; OK
+  OK        REGISTRY.md : PLACE-papers ; OK
+  OK        FINDINGS.md : PLACE-papers ; OK
+
+## LINES
+  OK        data/b781_author_answers.txt :16 : the file`s lines 16
+  OK        data/b781_safe.txt :10 : the file`s lines 10
+  OK        OPEN_TRAILS :20603 : the file OPEN_TRAILS.md`s lines 20605
+  OK        REGISTRY :1247 : the file REGISTRY.md`s lines 2271
+
+## THE MISMATCHES, NAMED
+  (1) BLOCK / paper_served: block 'Simplicity of Riemann Zeros; Balance and Positivity; Index Arity at the Critical Line; The Pair {2, 3} and the Seven Quadratic Fields of Conductor Dividing 24; The Level Curves of the Real Part of xi; Invariance Barriers in Analytic Number Theory' ; THE PAPER THIS ACT SERVES None
+  (2) BLOCK / texts: a part 'PART3 -> data/b782_texts.txt' is no "<K> -> <file>"
+  (3) PLACE / the place clause: ABSENT: no line carrying THE ACT`S PLACE (handoff.py`s PLACE, :61) and 0 places bank rows
+  VACUOUS: TITLE / the title
+
+### ### **THE INTAKE OF b782`S RULING: MISMATCHES 3 ; THE BLOCK 11 KEYS, 19 OK, 5 READ, 2 MISMATCHED ; THE HOLDS 1 OK ; THE PLACE 1 MISMATCHED ; THE TITLE VACUOUS ; THE PATHS 24 OK ; THE LINES 4 OK.**

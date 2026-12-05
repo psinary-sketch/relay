@@ -775,6 +775,11 @@ FLOORS = dict(prompts=1, calls=1, checks=1, defects=tuple((c, 'SEAT') for c in '
 # ### data/b782_citation_check.txt and data/b782_readfirst.txt stand in the template's tail (checks.tpl :228-:229).
 REQUIRED_BANKS = ('data/b782_author_words_preseal.txt',                                                     # ### step zero: the author's word beginning the act (relay cad2b579)
                   'data/b782_price.txt', 'data/b782_price.json',                                            # ### step zero, (3): the price and the ceiling by tools/b782_price.py (relay 8b332a0c), with step zero's banks
+                  'data/b782_author_words.txt',                                                             # ### step zero, (8): block [W] by tools/standing/append.py (17:24:18Z)
+                  'data/b782_readfirst.txt', 'data/b782_readfirst_rows.json',                               # ### step zero: the read-first bank by tools/standing/readfirst.py (17:38:36Z)
+                  'data/b782_ferry_scan.txt',                                                               # ### step zero: the ferry scan by the citation route (17:39:31Z)
+                  'data/b782_intake.txt', 'data/b782_intake.json',                                          # ### step zero, (12): the intake by tools/standing/intake.py bank (17:40:34Z)
+                  'data/b782_misses.txt', 'data/b782_events.txt', 'data/b782_defects.txt', 'data/b782_stepzero.txt',   # ### step zero: the seat's banks, written by the Write tool (17:44Z-17:5xZ)
                   # ### each later bank of step zero and Components 1 to 4 is named here by the Edit tool after its tool has written it, never before ((R392)(2); b782, 2026-12-05)
                   # ### the template's standing banks follow the slot (checks.tpl :226-:227), the tuple closed there
 #⟪END⟫
