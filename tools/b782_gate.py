@@ -1,0 +1,459 @@
+# -*- coding: utf-8 -*-
+"""tools/b782_gate.py -- b782, (R392)(6)(b) AND (c) AND b775's PART 2 (S)(3): THE GATE, LINES (a) TO (e), FOR THE SIX EDITIONS WRITTEN UNDER
+(R392)(5), IN (6)'s ORDER (Simplicity of Riemann Zeros v2.0.1; Balance and Positivity v1.0.1; Index Arity at the Critical Line v1.2; The
+Pair {2, 3} and the Seven Quadratic Fields of Conductor Dividing 24 v1.1; The Level Curves of the Real Part of ξ v1.0.1; Invariance Barriers
+in Analytic Number Theory v2.2), EACH AGAINST THE PAPERS THEN INSIDE, EACH EDITION OF THIS ACT ENTERED BEFORE IT AMONG THEM. b779's gate
+(tools/b779_gate.py) carried as b781's was: its readers taken by import and unchanged; its parts set to (R392)(6)(b) and (c) as the clauses
+word them. Committed before any run.
+
+  python -X utf8 -I -u tools/b782_gate.py controls              the planted controls, each naming what it plants
+  python -X utf8 -I -u tools/b782_gate.py check <KEY> [--bank]   KEY one of SIMP BAL ARITY PAIR LEVEL INV; the lines printed; --bank writes
+                                                                 data/b782_gate_<KEY>.txt and data/b782_sweep_<KEY>.txt (mode x), refused
+                                                                 where an earlier paper of (6)'s order is neither gated nor refused by the
+                                                                 builder, or where this paper's builder bank does not read REFUSED 0
+
+(a) to (c): b775's gate tool's own readers (tools/b775_gate.py line_a, line_b, line_c and report), through b776's two readings (line (c)'s
+    matcher with a numbered table as a part beside an abstract; line (b)'s reach by kernel, tag and full name), each yield printed, as
+    b779's, b780's and b781's gates ran them (tools/b779_gate.py line_c_both, lineage, reach_index, reach_by_name).
+(b) BESIDE IT ((6)(a)): the foot of this paper's builder bank (relay data/b782_builder_check_<KEY>.txt), the Lean map builder in its check
+    mode over the gated clone with the edition added, run before any question; the gate is refused where it does not read REFUSED 0.
+(c) BESIDE IT ((6)(b), (7)): the paper's section of tools/b782_refcompare.py's bank (relay data/b782_refcompare.txt), quoted whole with the
+    bank's size and digest: the maps of (R387), (R388) and (R390), no line of which pairs with any of the six, so that each reference line
+    reads NOT IN THE MAP and is read by the seat's hand against BIBLIOGRAPHY.md and the source banks; [W10]'s lines printed as not items;
+    [W11]'s lines printed once.
+(d) THE SUMMARY ((6)(b): "Its line (d) is the edition's Summary"): the paragraph opening "**Summary.**" to the next heading; each pointer in
+    it (a section sign with a number, or Section or Chapter with a number) with its sentence, set beside the edition's heading of that number
+    and the heading's span, for the seat's read of whether the text bears it out (a pointer struck is printed by the seat). An edition with
+    no Summary prints its line (d) VACUOUS.
+(e) MUTUAL LIGHT: b775's sweep (tools/b775_sweep.py report) of the edition against each paper then inside the gated repository's clone (the
+    worklist's GATED_DIR, clean and at its remote's main); banked; it decides nothing. By (6)(b), its section against A Place to Stand v7.1
+    is quoted whole in the gate bank, for the read of each line setting a sentence of the edition beside one of the monograph's.
+(6)(c): every heading and every bold lead-in carrying a count word (tools/b779_gate.py count_lines), and every sentence of the body naming
+    all the authors of a reference line with the line's own words on what was read (tools/b779_gate.py said_lines), listed for the seat's
+    read; a count that names nothing, and a sentence that says a source lacks something where the line does not say the source was read
+    whole, are items.
+(f) THE AUTHOR'S WORD: one question, enter or not, whatever the gate prints ((6)(d)); none of the six is inside and none enters on the word
+    of 3 December 16:48. The tool enters nothing and decides nothing. No identifier stands in a bank: the needles of b775's gate (live) and
+    the keys tool's identifiers are read before it is written.
+"""
+import io
+import json
+import os
+import re
+import sys
+
+T = os.path.dirname(os.path.abspath(__file__))
+RELAY = os.path.dirname(T)
+sys.path.insert(0, T)
+sys.path.insert(0, os.path.join(T, 'standing'))
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+import b775_gate as G             # noqa: E402
+import b775_sweep as SW           # noqa: E402
+import b775_safe_leanmap as LM    # noqa: E402
+import b775_safe_papermap as PM   # noqa: E402
+import b779_gate as BG            # noqa: E402
+import b782_worklist as K         # noqa: E402
+
+NL = '\n'
+ROOT = 'D:/'
+ACT = 'b782'
+ORDER = ('SIMP', 'BAL', 'ARITY', 'PAIR', 'LEVEL', 'INV')       # ### (R392)(6)'s order, which is part 2's (data/b782_editions.json)
+COMPANIONS = ORDER                                              # ### (6)(d): none of the six is inside; each put to the author
+IDX = dict((k, i) for i, k in enumerate(ORDER))
+TITLES = {'SIMP': 'Simplicity of Riemann Zeros', 'BAL': 'Balance and Positivity', 'ARITY': 'Index Arity at the Critical Line',
+          'PAIR': 'The Pair {2, 3} and the Seven Quadratic Fields of Conductor Dividing 24', 'LEVEL': 'The Level Curves of the Real Part of ξ',
+          'INV': 'Invariance Barriers in Analytic Number Theory'}                      # ### (R392)'s head, ferry :5
+EDITIONS = {'SIMP': 'phase1.5/simplicity/SIMPLICITY_OF_RIEMANN_ZEROS_v2_0_1.md', 'BAL': 'phase1.5/spectral/BALANCE_AND_POSITIVITY_v1_0_1.md',
+            'ARITY': 'phase1.5/proofs/INDEX_ARITY_AT_THE_CRITICAL_LINE_v1_2.md',
+            'PAIR': 'phase1.5/deep-structure/THE_TWO_THREE_SUBSTRATE_AND_THE_TRIVIUM_v1_1.md',
+            'LEVEL': 'phase1.5/rcurve/R_CURVE_CRITERION_v1_0_1.md', 'INV': 'phase1.5/method/INVARIANCE_BARRIERS_v2_2.md'}
+EARLIER = {}                                                    # ### none of the six has an edition inside ((6)(d))
+B775_KEY = {'ARITY': 'P12', 'BAL': 'P14', 'SIMP': 'P15', 'LEVEL': 'P16', 'PAIR': 'P17', 'INV': 'P18'}   # ### data/b775_ferry.txt :8
+APTS_FILE = 'A_Place_to_Stand_v7_1.md'                          # ### (6)(b): A Place to Stand v7.1, inside since b781 (data/b781_safe.txt :9)
+REFBANK = 'data/b782_refcompare.txt'
+REF_STEM = dict((k, os.path.basename(v).rsplit('_v', 1)[0]) for k, v in EDITIONS.items())
+REF_HEAD = re.compile(r'^## (\S+) (v[\d.]+|\?) \((\S+), its References from :(\d+), the body to :(\d+)\): ROWS (\d+) ; AGREES (\d+) ; '
+                      r'DIFFERS (\d+) ; NOT IN THE MAP (\d+)$')
+REF_WORKS = re.compile(r'^  THE WORKS THE BODY NAMES \((\d+); with no reference line (\d+)\)')
+REF_W10 = re.compile(r'^  \[W10\] THE REFERENCE LINES NONE OF WHOSE BODY LINES NAMES ALL THEIR AUTHORS \((\d+)\), each line existing, NOT ITEMS:$')
+REF_W11 = re.compile(r'^  \[W11\] THE LINES "Not read; named for the history" \((\d+)\)')
+REF_READ = re.compile(r'\| THE LINE: (READ[^|]*?) \| NOT IN THE MAP$')
+BUILDER = 'data/b782_builder_check_%s.txt'
+BUILDER_OK = 'REFUSED 0, THE GATE GOES ON'
+PTR_RX = re.compile(r'§{1,2}\s?(\d+(?:\.\d+)*)(?:\s?[–-]\s?(\d+(?:\.\d+)*))?|\bSections?\s+(\d+(?:\.\d+)*)|\b(Chapters?)\s+(\d+)')
+HEADNUM_RX = re.compile(r'^(#{1,6})\s+(\d+(?:\.\d+)*)\.?\s+(.*)$')
+GATE_HEAD, SWEEP_HEAD = BG.GATE_HEAD, BG.SWEEP_HEAD
+D_MARK, E_MARK, F_MARK, V_MARK = BG.D_MARK, BG.E_MARK, BG.F_MARK, BG.V_MARK
+die, utc, sha, rel, git = BG.die, BG.utc, BG.sha, BG.rel, BG.git
+
+
+def clone_state():
+    gd = K.GATED_DIR
+    _r, st = git(gd, 'status', '--porcelain', '--untracked-files=all')
+    _r, h = git(gd, 'rev-parse', 'HEAD')
+    _r, om = git(gd, 'rev-parse', 'origin/main')
+    return gd, st.decode().strip(), h.decode().strip(), om.decode().strip()
+
+
+def summary(text):
+    """(first line, last line, [lines]) of the paragraph opening '**Summary' to the next heading; None where the edition has none"""
+    L = text.split(NL)
+    s = [i for i, l in enumerate(L, 1) if l.startswith('**Summary')]
+    if len(s) != 1:
+        return None
+    H = [i for i, l in enumerate(L, 1) if re.match(r'^#{1,6}\s', l)]
+    e = next((i for i in H if i > s[0]), len(L) + 1)
+    while e - 1 > s[0] and not L[e - 2].strip():
+        e -= 1
+    return s[0], e - 1, L[s[0] - 1:e - 1]
+
+
+def numbered_heads(text):
+    """{number: (line, level, words, last line of its span)} for each heading opening with a number"""
+    L = text.split(NL)
+    H = [(i, len(m.group(1)), m.group(2), m.group(3)) for i, l in enumerate(L, 1) for m in [HEADNUM_RX.match(l)] if m]
+    allh = [(i, len(re.match(r'^(#{1,6})', l).group(1))) for i, l in enumerate(L, 1) if re.match(r'^#{1,6}\s', l)]
+    out = {}
+    for i, lv, num, words in H:
+        end = next((j for j, lv2 in allh if j > i and lv2 <= lv), len(L) + 1)
+        out[num] = (i, lv, words.strip(), end - 1)
+    return out
+
+
+def summary_pointers(text):
+    """each pointer of the Summary: (line, the pointer as written, [numbers], 'SECTION' or 'CHAPTER', the sentence, [(number, heading)])"""
+    sm = summary(text)
+    if sm is None:
+        return None
+    s0, _s1, SL = sm
+    NH = numbered_heads(text)
+    out = []
+    for k, l in enumerate(SL):
+        for sent in re.split(r'(?<=[.;!?])\s+(?=[A-Z*(])', l):
+            for m in PTR_RX.finditer(sent):
+                if m.group(4):
+                    out.append((s0 + k, m.group(0), [m.group(5)], 'CHAPTER', sent.strip(), []))
+                    continue
+                a, b = (m.group(1), m.group(2)) if m.group(1) else (m.group(3), None)
+                nums = [a]
+                if b and '.' not in a and '.' not in b and int(b) > int(a):
+                    nums = [str(x) for x in range(int(a), int(b) + 1)]
+                elif b:
+                    nums = [a, b]
+                out.append((s0 + k, m.group(0), nums, 'SECTION', sent.strip(), [(n, NH.get(n)) for n in nums]))
+    return out
+
+
+def apts_section(srep, inside):
+    """(6)(b): the sweep's section against A Place to Stand v7.1, whole, or None where it is not inside"""
+    t = [p[1] for p in inside if p[0] == APTS_FILE]
+    if not t:
+        return None
+    L = srep.split(NL)
+    hd = '## AGAINST *%s*' % t[0]
+    at = [i for i, l in enumerate(L) if l == hd]
+    if len(at) != 1:
+        die('THE SWEEP`S SECTION AGAINST A PLACE TO STAND FOUND %d TIMES' % len(at))
+    i1 = next((i for i in range(at[0] + 1, len(L)) if L[i].startswith('## ') or L[i].startswith('### ### ')), len(L))
+    return L[at[0]:i1]
+
+
+def ref_section(key, text=None, path=None):
+    """the paper's section of the refcompare bank, whole, with its counts"""
+    raw = open(rel(REFBANK), 'rb').read() if text is None else text.encode('utf-8')
+    L = raw.decode('utf-8').split(NL)
+    mine = [i for i, l in enumerate(L) if REF_HEAD.match(l) and REF_HEAD.match(l).group(1) == REF_STEM[key]]
+    if len(mine) != 1:
+        die('THE REFCOMPARE BANK HOLDS %d SECTIONS FOR %s' % (len(mine), REF_STEM[key]))
+    i0 = mine[0]
+    i1 = next((i for i in range(i0 + 1, len(L)) if L[i].startswith('## ')), len(L))
+    sec = [l for l in L[i0:i1] if l.strip()]
+    m = REF_HEAD.match(L[i0])
+    if path is not None and m.group(3) != path:
+        die('THE REFCOMPARE SECTION FOR %s NAMES %s, NOT %s' % (REF_STEM[key], m.group(3), path))
+    wk = [REF_WORKS.match(l) for l in sec if REF_WORKS.match(l)]
+    w10 = [REF_W10.match(l) for l in sec if REF_W10.match(l)]
+    w11 = [REF_W11.match(l) for l in sec if REF_W11.match(l)]
+    if len(wk) != 1 or len(w10) != 1 or len(w11) != 1:
+        die('THE REFCOMPARE SECTION FOR %s DOES NOT HOLD ONE LINE EACH OF BODY WORKS, [W10] AND [W11]' % REF_STEM[key])
+    return dict(lines=sec, rows=int(m.group(6)), agrees=int(m.group(7)), differs=int(m.group(8)), notmap=int(m.group(9)),
+                works=int(wk[0].group(1)), works_none=int(wk[0].group(2)), w10=int(w10[0].group(1)), w11=int(w11[0].group(1)),
+                said_read=sum(1 for l in sec if REF_READ.search(l)), bytes=len(raw), sha=sha(raw)[:16])
+
+
+def builder_foot(key, text=None):
+    p = rel(BUILDER % key)
+    if text is None and not os.path.exists(p):
+        return None, None
+    t = text if text is not None else io.open(p, encoding='utf-8').read()
+    ft = [l for l in t.split(NL) if l.startswith('### ### **')]
+    return (ft[-1] if ft else None), t
+
+
+def splice(rep, key, title, frame, sweep_lines, tail):
+    L = rep.rstrip(NL).split(NL)
+    if not L[0].startswith(GATE_HEAD):
+        die('THE GATE REPORT`S HEAD NOT FOUND')
+    L[0] = 'b782 -- (S)(3) THE GATE, LINES (a) TO (e), FOR %s (%s, %s) at %s, by tools/b782_gate.py through tools/b775_gate.py`s readers' % (
+        key, title, L[0][len(GATE_HEAD):].split(' (', 1)[1].split(') at ')[0] if ' (' in L[0] else '', utc())
+    for mk in (D_MARK, E_MARK, F_MARK):
+        if L.count(mk) != 1:
+            die('THE MARKER %r FOUND %d TIMES' % (mk[:30], L.count(mk)))
+    i = L.index(D_MARK)
+    if L[i + 1] != E_MARK or L[i + 2] != F_MARK:
+        die('THE MARKERS (d) TO (f) NOT ON THREE LINES IN ORDER')
+    fl = ('## (f) THE AUTHOR`S WORD: one question, enter or not ((R392)(6)(d)); none of the six is inside and none enters on the word of '
+          '3 December 16:48; this tool enters nothing and decides nothing')
+    L[i:i + 3] = frame + sweep_lines + [fl]
+    if not L[-1].endswith(V_MARK) or L[-1].count(V_MARK) != 1:
+        die('THE GATE REPORT`S VERDICT NOT IN ITS FORM')
+    L[-1] = L[-1][:-len(V_MARK)] + tail
+    L[-1] = L[-1].replace('THE GATE FOR TEXT %s:' % key, 'THE GATE FOR %s (%s):' % (title, key), 1)
+    return NL.join(L) + NL
+
+
+def reach_lineage(key, y1, y2):
+    f = lambda y: ', '.join('%s %d' % (k, v) for k, v in sorted(y.items())) or 'none'   # noqa: E731
+    return ('### line (b)`s reach column, two readings, each yield printed: b775`s, by its text`s key and the row`s line in its edition '
+            '(tools/b775_gate.py :180, :194), %s ; b776`s, by the declaration`s kernel, tag and full name in b775`s reach bank (relay '
+            'data/b775_reach.json, any text`s entry), %s ; b775`s text of this paper %s' % (f(y1), f(y2), B775_KEY[key]))
+
+
+def done_before(key):
+    """the papers of (6)'s order before KEY neither gated (a gate bank) nor refused by the builder (a builder bank not reading REFUSED 0)"""
+    out = []
+    for k in ORDER[:ORDER.index(key)]:
+        if os.path.exists(rel('data/b782_gate_%s.txt' % k)):
+            continue
+        ft, _t = builder_foot(k)
+        if ft is not None and BUILDER_OK not in ft:
+            continue
+        out.append(k)
+    return out
+
+
+def check(key, bank):
+    if key not in ORDER:
+        die('THE KEY %s IS NOT ONE OF %s' % (key, ', '.join(ORDER)))
+    earlier = done_before(key)
+    if bank and earlier:
+        die('(R392)(6)`S ORDER: %s PUT TO THE GATE BEFORE %s' % (', '.join(earlier), key))
+    bft, _bt = builder_foot(key)
+    if bank and (bft is None or BUILDER_OK not in bft):
+        die('(6)(a): THE BUILDER BANK %s ABSENT OR NOT READING %s: NO GATE' % (BUILDER % key, BUILDER_OK))
+    eds = json.load(io.open(rel('data/b782_editions.json'), encoding='utf-8'))['papers']
+    pb = eds[IDX[key]]
+    path = pb['edition']
+    if path != EDITIONS[key]:
+        die('THE EDITIONS BANK NAMES %s FOR %s, NOT %s' % (path, key, EDITIONS[key]))
+    rc, blob = git(K.PP, 'show', 'HEAD:%s' % path)
+    if rc != 0:
+        die('%s NOT AT THE PAPERS` HEAD' % path)
+    work = open(os.path.join(K.PP, *path.split('/')), 'rb').read()
+    if work != blob or not sha(blob).startswith(pb['comp_sha'][:16]):
+        die('%s: THE WORKING FILE, THE BLOB AT HEAD AND THE EDITIONS BANK DO NOT AGREE' % path)
+    text = blob.decode('utf-8')
+    sm, sp = summary(text), summary_pointers(text)
+    if sm is None:
+        frame = ['## (d) THE SUMMARY ((R392)(6)(b)): THE EDITION HOLDS NO LINE OPENING "**Summary" -- LINE (d) VACUOUS, NO POINTER TO READ; the '
+                 'head`s lines are printed under (a) for the read']
+    else:
+        frame = ['## (d) THE SUMMARY ((R392)(6)(b)): :%d-:%d, POINTERS %d, each beside the edition`s heading of that number and its span, for the '
+                 'seat`s read of whether the text bears each out (a pointer struck is printed by the seat)' % (sm[0], sm[1], len(sp))]
+        for ln, w, nums, kind, sent, hs in sp:
+            if kind == 'CHAPTER':
+                frame.append('    :%d %s | A CHAPTER, NOT A SECTION OF THIS EDITION: for the read of the work it names | %s' % (ln, w, sent[:400]))
+                continue
+            hh = ' ; '.join(('§%s -> :%d %s (to :%d)' % (n, h[0], h[2][:90], h[3])) if h else ('§%s -> NO HEADING OF THIS NUMBER' % n) for n, h in hs)
+            frame.append('    :%d %s | %s | %s' % (ln, w, hh, sent[:400]))
+    rs = ref_section(key, path=path)
+    gd, st, h, om = clone_state()
+    if st or h != om:
+        die('THE GATED CLONE NOT CLEAN AT ITS REMOTE`S MAIN (status %s ; HEAD %s ; origin/main %s)' % (bool(st), h[:8], om[:8]))
+    inside = PM.papers_in(gd)
+    et = PM.title_of(text) or key
+    same = [p for p in inside if PM.fold(p[1]) == PM.fold(et)]
+    if same:
+        die('A PAPER INSIDE BEARS THIS EDITION`S TITLE: %s' % [p[0] for p in same])
+    srep = SW.report(key, et, text, inside, LM.Kernels(ROOT), SW.read_claims(), same)
+    SL = srep.rstrip(NL).split(NL)
+    if not SL[0].startswith(SWEEP_HEAD):
+        die('THE SWEEP REPORT`S HEAD NOT FOUND')
+    SL[0] = ('b782 -- (S)(5) THE SWEEP FOR MUTUAL LIGHT, FOR %s (%s) AGAINST THE %d PAPER(S) INSIDE THE GATED REPOSITORY`S CLONE AT %s, at %s, by '
+             'tools/b782_gate.py through tools/b775_sweep.py`s report (the claims of (S)(5)(iv): relay data/b775_claims.txt). It prints; it decides '
+             'nothing.' % (key, et, len(inside), h[:8], utc()))
+    srep = NL.join(SL) + NL
+    sverdict = SL[-1].strip('#* ').rstrip('.')
+    ap = apts_section(srep, inside)
+    sweep_lines = ['## (e) MUTUAL LIGHT: banked for the read, relay data/b782_sweep_%s.txt; the papers inside at the clone`s %s, none an earlier '
+                   'edition of this paper: %s ; its verdict: %s' % (key, h[:8], ' ; '.join('*%s*' % p[1] for p in inside) or 'NONE', sverdict)]
+    if ap is None:
+        sweep_lines.append('  (6)(b): A Place to Stand v7.1 (%s) NOT INSIDE THE CLONE: no line of the sweep against it' % APTS_FILE)
+    else:
+        sweep_lines.append('  (6)(b): THE SWEEP`S SECTION AGAINST A PLACE TO STAND v7.1 (%s), whole, %d lines, for the read of each line that sets a '
+                           'sentence of this edition beside one of the monograph`s: where the two differ it is printed with both sentences, and it does '
+                           'not hold the edition back if the edition`s sentence is the one a compiled statement or a read source carries; the closing '
+                           'lists each such line for the monograph`s next edition' % (APTS_FILE, len(ap)))
+        sweep_lines += ['  | ' + l for l in ap]
+    cl = BG.count_lines(text)
+    cc = [x for x in cl if x[3]]
+    more = ['## (6)(c) THE HEADINGS AND BOLD LEAD-INS, EACH READ FOR A COUNT THAT NAMES NOTHING: HEADINGS %d, BOLD LEAD-INS %d ; WITH A COUNT WORD '
+            '%d, listed for the seat`s read; one whose count names nothing is an item' % (
+                sum(1 for x in cl if x[1] == 'HEADING'), sum(1 for x in cl if x[1] == 'LEAD-IN'), len(cc))]
+    more += ['    :%d | %s | %s | %s' % (i, kd, ', '.join(cw), w[:200]) for i, kd, w, cw in cc]
+    sd, nref = BG.said_lines(text)
+    sv = [x for x in sd if x[4]]
+    sn = [x for x in sd if x[5] and x[3] != 'READ WHOLE']
+    more += ['## (6)(c) EACH SENTENCE OF THE BODY NAMING THE AUTHORS OF A REFERENCE LINE, BESIDE WHAT THE LINE SAYS WAS READ, for the seat`s read (a '
+             'sentence that says a source lacks something, where the line does not say it was read whole, is an item): REFERENCE LINES %d ; SENTENCES '
+             'NAMING A SOURCE %d ; WITH A VERB OF SAYING OR SHOWING %d ; WITH A NEGATION, THE LINE NOT SAYING READ WHOLE %d ; the authors read as '
+             'tools/b779_refcompare.py`s (6), a name followed by a noun it names by eponym set aside' % (nref, len(sd), len(sv), len(sn))]
+    for i, s, r, kd, vb, ng in sd:
+        more.append('    :%d [%s%s] %s || THE LINE :%d %s | %s | %s' % (
+            i, 'SAYS' if vb else 'NAMES', ' ; NEGATION, NOT READ WHOLE' if (ng and kd != 'READ WHOLE') else (' ; NEGATION' if ng else ''), s[:400],
+            r['ln'], BG.RC.opening(r['line'], 7), kd, (r['stmt'] or '-')[:300]))
+    c1, c2 = BG.line_c_both(text, G.pp_bibliography())
+    notpass = [e for e in c2['entries'] if not BG.passing(e['kind'])]
+    cbes = ['## (c) BESIDE IT ((R392)(6)(b), (7)): THE PAPER`S SECTION OF tools/b782_refcompare.py`S BANK, relay %s (%d bytes, sha256 %s), whole; '
+            'no map of (R387), (R388) or (R390) holds a line for this paper, so each line reads NOT IN THE MAP and is read by the seat`s hand '
+            'against BIBLIOGRAPHY.md and the source banks; [W10]`s lines are not items; [W11]`s are printed once' % (REFBANK, rs['bytes'], rs['sha'])]
+    cbes += ['  | ' + l for l in rs['lines']]
+    cbes.append('  line (c)`s entries of a kind that says neither where it was read nor the paper read, for the read: %d%s' % (
+        len(notpass), ''.join(' ; :%d %s' % (e['line'], e['kind']) for e in notpass)))
+    bline = ['## (b) BESIDE IT ((R392)(6)(a)): THE BUILDER IN ITS CHECK MODE BEFORE ANY QUESTION, relay %s, its foot: %s' % (
+        BUILDER % key, bft or 'NO BUILDER BANK (A CHECK RUN WITHOUT --bank)')]
+    tail = (' ; (b) BESIDE IT, THE BUILDER: %s ; (c) BESIDE IT, THE REFCOMPARE BANK: ROWS %d, NOT IN THE MAP %d (SAYING READ %d), BODY WORKS %d WITH '
+            'NO REFERENCE LINE %d, [W10] NOT ITEMS %d, [W11] %d ; LINE (c)`S ENTRIES OF ANOTHER KIND %d ; (d) THE SUMMARY %s ; (e) THE SWEEP AGAINST '
+            '%d PAPER(S) INSIDE BANKED, %s ; (6)(c) HEADINGS AND BOLD LEAD-INS WITH A COUNT WORD %d, SENTENCES NAMING A SOURCE %d, SAYING %d, WITH '
+            'A NEGATION NOT READ WHOLE %d, FOR THE SEAT`S READ ; (f) ONE QUESTION TO THE AUTHOR, ENTER OR NOT.**' % (
+                'REFUSED 0' if (bft and BUILDER_OK in bft) else 'NOT READ', rs['rows'], rs['notmap'], rs['said_read'], rs['works'], rs['works_none'],
+                rs['w10'], rs['w11'], len(notpass), ('POINTERS %d FOR THE SEAT`S READ' % len(sp)) if sp is not None else 'VACUOUS, NONE IN THE EDITION',
+                len(inside), ('ITS SECTION AGAINST A PLACE TO STAND v7.1 QUOTED, %d LINES' % len(ap)) if ap else 'A PLACE TO STAND v7.1 NOT INSIDE',
+                len(cc), len(sd), len(sv), len(sn)))
+    reach = G.jload(G.REACH)
+    lb = G.line_b(key, text, G.Kern(ROOT), reach)
+    y1, y2 = BG.reach_by_name(lb, BG.reach_index(reach))
+    rep = G.report(key, path, G.line_a(text), lb, c2, sweep='<<E>>')
+    out = splice(rep, key, TITLES[key], frame, sweep_lines + more, tail)
+    L = out.split(NL)
+    di = L.index(frame[0])
+    ci = L.index('## (c) SOURCES, for the read')
+    out = NL.join(L[:ci] + bline + L[ci:di] + cbes + L[di:])
+    hdr = ('### the edition: %s, %d bytes, sha256 %s, at the papers` HEAD %s, equal to its working file and to the editions bank`s composition'
+           % (path, len(blob), sha(blob)[:16], git(K.PP, 'rev-parse', '--short=8', 'HEAD')[1].decode().strip()))
+    out = out.split(NL, 1)[0] + NL + hdr + NL + BG.lineage(c1, c2) + NL + reach_lineage(key, y1, y2) + NL + out.split(NL, 1)[1]
+    for s in (out, srep):
+        if BG.ids_hit(s):
+            die('A REPORT CARRIES AN IDENTIFIER (%d kind(s))' % len(BG.ids_hit(s)))
+    print(out, end='')
+    print('### the sweep, its verdict: %s' % sverdict)
+    if bank:
+        for nm, s in (('data/b782_gate_%s.txt' % key, out), ('data/b782_sweep_%s.txt' % key, srep)):
+            with open(rel(nm), 'x', encoding='utf-8', newline='\n') as f:
+                f.write(s)
+            print('written %s (%d bytes, sha256 %s)' % (nm, len(s.encode('utf-8')), sha(s)[:16]))
+    return 0
+
+
+# ================================================================================ THE PLANTED CONTROLS
+def controls():
+    cases = []
+
+    def case(w, f):
+        try:
+            v = bool(f())
+        except SystemExit as e:
+            v, w = False, w + ' [exit %s]' % str(e)[:80]
+        except Exception as e:      # noqa: BLE001 -- a control that raises reads NOT AS WANTED with its reason
+            v, w = False, w + ' [raised %s]' % type(e).__name__
+        cases.append((w, v))
+    head = '| Label | Claim | Declaration | Kernel and tag | File and line | Grade | Status |\n|---|---|---|---|---|---|---|\n'
+    good = '| C1 | the class | `B321.classK` | SIDE-explicit-formula v0.47 | `SIDEExplicitFormula/H2Sign.lean` :24 | definition | definition |\n'
+    contrib = '*Computational workflow assisted by various LLM instances. Mathematical content, strategies of argument, and editorial decisions are the author\'s.*\n'
+    paper = ('# A Paper\n\nThe head line.\n\n**Summary.** It states one thing (§1) and stops (§2–3); see Chapter 16.\n\n## 1. The Result\n\nBody text.\n\n'
+             '## 2. The Stop\n\nx\n\n## Correspondence\n\n' + head + good + '\n## For readers of the deposited edition\n\nnone.\n\n## Glossary\n\nterm.\n\n'
+             '## References\n\n- B. Third. A work. 1990. Read at content.\n\n' + contrib)
+    a, c = G.line_a(paper), G.line_c(paper)
+    b = G.line_b('PX', paper, G.Kern(ROOT), dict(facts=dict(G.jload(G.REACH)['facts']), names=[]))
+    rep = G.report('PX', 'x.md', a, b, c, sweep='<<E>>')
+    sp = splice(rep, 'PX', 'A Paper', ['## (d) THE SUMMARY: planted'], ['## (e) MUTUAL LIGHT: planted'], ' ; PLANTED TAIL.**')
+    case('the gate report`s head and its lines (d) to (f) spliced, each marker once and in order, the verdict`s tail replaced, line (f) one question',
+         lambda: sp.split(NL)[0].startswith('b782 -- (S)(3) THE GATE, LINES (a) TO (e), FOR PX (A Paper') and '## (d) THE SUMMARY: planted' in sp
+         and '## (e) MUTUAL LIGHT: planted' in sp and 'owed' not in sp.split('## (d)')[1] and sp.rstrip().endswith('; PLANTED TAIL.**')
+         and 'THE GATE FOR A Paper (PX):' in sp and 'one question, enter or not ((R392)(6)(d))' in sp)
+    case('PLANTED: a report missing its (e) marker refused', lambda: BG._refused(lambda: splice(rep.replace(E_MARK, '## (e) x'), 'PX', 'A', [], [], ' .**')))
+    spp = summary_pointers(paper)
+    case('(d) PLANTED: the Summary read to the next heading; §1 set beside heading 1, §2–3 read as 2 and 3 (3 with no heading), Chapter 16 read '
+         'as a chapter',
+         lambda: summary(paper)[0] == 5 and [(x[2], x[3], [n for n, hh in x[5] if hh]) for x in spp] == [
+             (['1'], 'SECTION', ['1']), (['2', '3'], 'SECTION', ['2']), (['16'], 'CHAPTER', [])])
+    case('(d) PLANTED: an edition with no Summary reads None (line (d) VACUOUS)', lambda: summary('# P\n\n*abstract.*\n\n## 1. A\n') is None
+         and summary_pointers('# P\n\n## 1. A\n') is None)
+    nh = numbered_heads('# P\n## 1. A\nx\n### 1.1 B\ny\n## 2. C\nz\n## Correspondence\n')
+    case('(d) PLANTED: a heading`s span runs to the line before the next heading of its level or above', lambda: nh['1'][0] == 2 and nh['1'][3] == 5
+         and nh['1.1'][3] == 5 and nh['2'][3] == 7)
+    srep = SW.report('PX', 'A Paper', paper, [], LM.Kernels(ROOT), SW.read_claims(), [])
+    case('the sweep with no paper inside: (i) to (iii) vacuous, its head in b775`s form',
+         lambda: srep.startswith(SWEEP_HEAD) and 'PAPERS INSIDE 0, SO (i) TO (iii) ARE VACUOUS' in srep)
+    case('PLANTED: a report carrying a planted identifier of the live needles refused',
+         lambda: G.needles_in('by Planted Author Name', dict(name='Planted Author Name')) == ['name'])
+    case('the order of (6): Simplicity, Balance, Index Arity, the Pair, the Level Curves, Invariance Barriers ; all six put to the author, none inside',
+         lambda: ORDER == ('SIMP', 'BAL', 'ARITY', 'PAIR', 'LEVEL', 'INV') and COMPANIONS == ORDER and EARLIER == {})
+    gd, st, h, om = clone_state()
+    ins = PM.papers_in(gd)
+    case('(6)(d): none of the six inside the gated clone by its title ; A Place to Stand v7.1 inside by its file name',
+         lambda: not [p for p in ins for k in ORDER if PM.fold(p[1]) == PM.fold(TITLES[k])] and APTS_FILE in [p[0] for p in ins])
+    case('the gated clone clean and at its remote`s main', lambda: st == '' and h == om and len(h) == 40)
+    eds = json.load(io.open(rel('data/b782_editions.json'), encoding='utf-8'))['papers']
+    case('the editions bank`s papers for the six keys, in (6)`s order', lambda: [eds[IDX[k]]['edition'] for k in ORDER] == [EDITIONS[k] for k in ORDER])
+    case('A Place to Stand v7.1`s section found in a planted sweep with another paper`s beside it ; not inside reads None',
+         lambda: apts_section('x\n\n## AGAINST *Other*\n  o\n## AGAINST *The Book*\n### (i) one\n  b\n\n## (iv) THE CORRECTED CLAIMS\n  c',
+                              [('O.md', 'Other', ''), (APTS_FILE, 'The Book', '')]) == ['## AGAINST *The Book*', '### (i) one', '  b', '']
+         and apts_section('## AGAINST *X*', [('O.md', 'X', '')]) is None)
+    secs = [ref_section(k, path=EDITIONS[k]) for k in ORDER]
+    case('the refcompare bank: one section for each paper, naming its edition, its rows each AGREES, DIFFERS or NOT IN THE MAP, its body works, '
+         '[W10] and [W11] read ; rows 8, 6, 16, 8, 4, 17 (59), every one NOT IN THE MAP',
+         lambda: all(s['rows'] == s['agrees'] + s['differs'] + s['notmap'] and s['rows'] > 0 and s['works'] >= s['works_none'] for s in secs)
+         and [s['rows'] for s in secs] == [8, 6, 16, 8, 4, 17] and all(s['notmap'] == s['rows'] for s in secs))
+    pt_bank = ('x\n## SIMPLICITY_OF_RIEMANN_ZEROS v2.0.1 (p/a.md, its References from :9, the body to :8): ROWS 2 ; AGREES 0 ; DIFFERS 0 ; NOT IN THE MAP 2\n'
+               '  :10 A. B | MAP - = - | THE LINE: READ WHOLE | NOT IN THE MAP\n      BESIDE, FOR THE HAND READ: x\n'
+               '  :11 C. D | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP\n'
+               '  THE WORKS THE BODY NAMES (3; with no reference line 1) ; yield:\n'
+               '  [W10] THE REFERENCE LINES NONE OF WHOSE BODY LINES NAMES ALL THEIR AUTHORS (1), each line existing, NOT ITEMS:\n    :11 C. D\n'
+               '  [W11] THE LINES "Not read; named for the history" (0)\n\n## BALANCE_AND_POSITIVITY v1.0.1 (p/b.md, x): ROWS 1\n')
+    case('the refcompare bank PLANTED: a section read with each count ; another edition`s name refused ; a paper with no section refused',
+         lambda: (lambda s: (s['rows'], s['notmap'], s['works'], s['works_none'], s['w10'], s['w11'], s['said_read']) == (2, 2, 3, 1, 1, 0, 1))(
+             ref_section('SIMP', pt_bank, 'p/a.md')) and BG._refused(lambda: ref_section('SIMP', pt_bank, 'p/z.md'))
+         and BG._refused(lambda: ref_section('INV', pt_bank)))
+    case('(6)(a) PLANTED: a builder foot reading REFUSED 0 lets the gate go on ; one reading REFUSED 1 does not',
+         lambda: BUILDER_OK in builder_foot('SIMP', '### ### **THE BUILDER: x ; THE EDITION REFUSED 0, THE GATE GOES ON ; y.**\n')[0]
+         and BUILDER_OK not in builder_foot('SIMP', '### ### **THE BUILDER: x ; THE EDITION REFUSED 1 ; y.**\n')[0])
+    pc = BG.count_lines('# The Paper\n\n## 4. The two channels\n\n**The three facts.** text\n\n## 5. Notation\n')
+    case('(6)(c) PLANTED: headings and bold lead-ins read, a section`s own number set aside, each count word listed',
+         lambda: [(x[0], x[1], x[3]) for x in pc if x[3]] == [(3, 'HEADING', ['two']), (5, 'LEAD-IN', ['three'])])
+    gt = ('# P\n\n## 1. One\n\nSpira shows that the zeros lie off the line. Lee does not treat the case.\n\n## References\n\n'
+          '- R. Spira, Some zeros, Math. Comp. 63 (1994). Read whole.\n- Y. Lee, *On the zeros*, arXiv:1204.6297 (2012). Read at text: §2.\n')
+    gs, gn = BG.said_lines(gt)
+    case('(6)(c) PLANTED: a sentence naming a source by its authors read, a verb of saying marked, a negation where the line is not read whole marked',
+         lambda: gn == 2 and [(x[0], x[2]['authors'], x[4], x[5] and x[3] != 'READ WHOLE') for x in gs] == [(5, ['Spira'], True, False), (5, ['Lee'], True, True)])
+    case('B775_KEY names the six texts of b775`s ferry :8 (P12, P14 to P18)', lambda: sorted(B775_KEY.values()) == ['P12', 'P14', 'P15', 'P16', 'P17', 'P18']
+         and sorted(B775_KEY) == sorted(ORDER))
+    ok = 0
+    for i, (w, v) in enumerate(cases, 1):
+        ok += v
+        print('  (%d) %-120s %s' % (i, w, 'AS WANTED' if v else 'NOT AS WANTED'))
+    print('### ### **THE GATE TOOL`S CONTROLS: %d OF %d AS WANTED.**' % (ok, len(cases)))
+    return 0 if ok == len(cases) else 1
+
+
+def main(argv):
+    if argv[:1] == ['controls']:
+        return controls()
+    if argv[:1] == ['check'] and len(argv) >= 2:
+        return check(argv[1], '--bank' in argv)
+    sys.exit(__doc__)
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))
