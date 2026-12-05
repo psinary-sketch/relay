@@ -538,7 +538,8 @@ def count9(E):
     # ### (g) the six corrigendum lines
     corr = [(m.group(1), i, l.strip()) for i, l in enumerate(rd('%s_corrigendum.txt' % ACT).split(NL), 1) for m in [re.match(r'^  \(([a-z]{2})\) ', l)] if m]
     p3c = dict((m.group(1), l) for l in p3 for m in [re.match(r'^\(([a-z]{2})\) ', l)] if m)
-    corr = [(a_, i_, t_, p3c.get(a_) == t_) for a_, i_, t_ in corr]
+    # ### the bank's line is part 3's line, then " -- READ: " and the seat's read (data/b781_corrigendum.txt :19): part 3's line compared with the part before
+    corr = [(a_, i_, t_, p3c.get(a_) == t_.split(' -- READ: ')[0] and ' -- READ: ' in t_) for a_, i_, t_ in corr]
     # ### (h) the seven entries of [W]
     aw = rd('%s_author_words.txt' % ACT).split(NL)
     w = []
@@ -677,7 +678,7 @@ def closing(mode):
           '  (5)(a)-(c), the keys tool`s verdicts (data/b781_editions.txt, its feet): %s' % ' '.join(l for l in rd('%s_editions.txt' % ACT).split(NL) if l.startswith('### ###')),
           '  (5)(f), the REGISTRY block (data/b781_ledgers.txt): row %s at REGISTRY :%s naming %s the copy of record (%s)' % (
               C['lc']['registry']['id'], C['lc']['registry']['row'], C['lc']['registry']['copy_of_record'], C['lc']['registry']['version']),
-          '  (5)(f), the ERRATA line: the grade word at the edition`s :%s (definition) and its rows %s, the row taken at :%s, the pointer at :%s' % (
+          '  (5)(f), the ERRATA line: the grade word at the edition`s :%s (definition) and its rows :%s, the row taken at :%s, the pointer at :%s' % (
               C['lc']['errata']['definition'], ', :'.join(str(x) for x in C['lc']['errata']['rows_v71']), C['lc']['errata']['row_taken'], C['lc']['errata']['pointer']),
           '  (5)(f), the ledgers tool`s foot: %s' % (C['lc'].get('verdict') or 'NONE'),
           '  (6)(a), the builder in its check mode (data/b781_builder_check.txt, its foot): %s' % foot('%s_builder_check.txt' % ACT),
@@ -725,7 +726,8 @@ def closing(mode):
         L += ['  %s part 3 :%s | %s | %s' % (k_, ln, kv, 'BORNE OUT IN v7.1' if ok else 'NOT BORNE OUT BY ITS NEEDLES'),
               '      %s' % ' ; '.join(fd), '      the gate read :%s %s' % an if an else '      the gate read: NO ANSWER LINE FOUND']
     L += ['### (g) THE SIX CORRIGENDUM LINES (bi) TO (bn) (data/b781_corrigendum.txt): each ENTERED and each open to the author`s strike']
-    L += ['  (%s) %s at data/b781_corrigendum.txt :%d, %s -- %s' % (a_, 'ENTERED', i_, 'EQUAL TO PART 3 BYTE FOR BYTE' if e_ else 'DIFFERS FROM PART 3', t_[5:200] + (' ...' if len(t_) > 200 else ''))
+    L += ['  (%s) %s at data/b781_corrigendum.txt :%d, %s -- %s' % (a_, 'ENTERED', i_, 'ITS TEXT BEFORE " -- READ:" EQUAL TO PART 3 BYTE FOR BYTE' if e_ else 'DIFFERS FROM PART 3',
+                                                                 t_.split(' -- READ: ')[0][5:200] + (' ...' if len(t_.split(' -- READ: ')[0]) > 200 else ''))
           for a_, i_, t_, e_ in C['corr']]
     L += ['### (h) THE THREE FACT ITEMS [J1] TO [J3] OF [F], EACH ONE LINE OF OPEN_TRAILS AT THE EDITION OR ACT IT NAMES (data/b781_facts.txt)']
     L += ['  %-5s OPEN_TRAILS :%d %s ; %s' % (f[0], f[1], 'ENTERED, EQUAL TO THE BANK' if f[3] else 'DIFFERS FROM THE BANK', f[2][:220]) for f in C['facts']]
@@ -862,7 +864,7 @@ def closing(mode):
               'HOLDS' if n1 else 'DOES NOT HOLD', E['comp'][:16], E['part2'][:16]),
           '  (N2) %s -- the builder in its check mode (data/b781_builder_check.txt, its foot): %s' % ('HOLDS' if n2 else 'DOES NOT HOLD', foot('%s_builder_check.txt' % ACT)),
           '  (N3) %s -- (C1) and (C2) read AS WANTED before any figure of Q0 or zeta_K on the family, at each revision of the tool: %s' % (
-              'HOLDS' if n3 else 'DOES NOT HOLD', ' ; '.join('(%s) %s' % (x[0], x[2]) for x in c1c2)),
+              'HOLDS' if n3 else 'DOES NOT HOLD', ' ; '.join(x[2] for x in c1c2)),
           '  (N4) %s -- (9)`s figures %s, the runs %d by (4)(e)`s list ; the count %s, the runs %d ; the edition enters on the author`s word "%s" at %s ; no other paper put to the gate (other gate banks: %s) ; the gated repository`s remote main %s, the entry`s commit %s, the clone clean %s' % (
               'HOLDS' if n4 else 'DOES NOT HOLD', ', '.join('%s %d' % kv for kv in sorted(COUNT9.items())), RUNS_WANT, ', '.join('%s %d' % kv for kv in sorted(c.items())), nruns,
               ew['answer'] if ew else 'NOT FOUND', ew['end'] if ew else 'NOT FOUND', ', '.join(other) or 'NONE', (gated['remote'] or 'NONE')[:8], sa['commit']['sha'][:8], gated['clean']),
