@@ -165,6 +165,20 @@ v1.40.1, (R384)(5)(a), (4), (6), (8), N5 and (13): THE KERNEL ROUTE FOR b774. KE
   file is named for a conflicted merge. fold/record.tpl's STEP_REPOS takes the same two kernels in its one line. Its control
   (tools/b774_repair_controls.py ROUTE) plants a fifth kernel's name and reads it refused.
 
+v1.40.5, (R393)(2), (4), (5), (15): THE KERNEL ROUTE FOR b783. KERNEL_ACTS and FF_ACTS named no b783, so each row of (4) was refused before
+  anything was read; and SIDE-fano-darkness, whose tag v0.1.0 (4)(k) and (5) cut at 0f6ce5b "by this ruling's word", stood in no table, so
+  no push-b783-* branch could be cut there for tools/push_gated.sh to make the tag after main reads back. (2): "It builds and prints in no
+  kernel beyond SIDE-explicit-formula, SIDE-kernel, SIDE-lv-conservation and SIDE-fano-darkness, with the kernel route for the act ordered
+  at step zero as a standing repair, its control planted, before any kernel write"; (15): "Builds are dispatched in SIDE-explicit-formula,
+  SIDE-kernel and SIDE-lv-conservation and in no other kernel; SIDE-fano-darkness is built at the seat and takes no commit". KERNELS takes
+  SIDE-fano-darkness; b783 opens the four kernels in KERNEL_ACTS and the three in FF_ACTS; NOCOMMIT_ACTS, a table of its own, names
+  SIDE-fano-darkness for b783, and nocommit_refusal refuses there the add, the restore, the merge and the commit (in write_route and in
+  run(), before anything is written), so that its branch is cut, switched and pushed with no commit on it. PUSHTO_ACTS, RDELETE_ACTS and
+  FORCED_DELETES name nothing for b783 ((15) "no kernel branch is removed, no push is forced"; (4)(d) "The file on the branches phase-1.5
+  and derivative-engine is not edited"); SIDE-dirichlet-mod-24 stays closed; no file is named for a conflicted merge. fold/record.tpl's
+  STEP_REPOS takes SIDE-fano-darkness in its one line, the kernels of the two read equal. Its control (tools/b783_repair_controls.py
+  ROUTE) plants a sixth kernel's name and reads it refused, and reads SIDE-fano-darkness open for its branch and refused for a commit.
+
   python -X utf8 -u tools/standing/commit.py <relay|pp> <gate|lock|seal>
   python -X utf8 -u tools/standing/commit.py <relay|pp> branch push-<act>-<preroot|record|closing>
   python -X utf8 -u tools/standing/commit.py <relay|pp> forward push-<act>-preroot
@@ -200,7 +214,8 @@ SETTINGS = 'D:/.claude/settings.json'   # ### the seat's project settings carryi
 # ### v1.35.4, (R367)(3): the kernels the tool writes; each opened by an act's ruling for that act alone; the one file each ruling names for a
 # ### conflicted merge. fold/record.tpl's STEP_REPOS carries the same kernels (the step route's rows), the controls reading the two equal.
 KERNELS = {'SIDE-explicit-formula': 'D:/SIDE-explicit-formula', 'SIDE-dirichlet-mod-24': 'D:/SIDE-dirichlet-mod-24',
-           'SIDE-kernel': 'D:/SIDE-kernel', 'SIDE-lv-conservation': 'D:/SIDE-lv-conservation'}   # ### v1.40.1, (R384) N5: the two kernels b774 writes beside SIDE-explicit-formula
+           'SIDE-kernel': 'D:/SIDE-kernel', 'SIDE-lv-conservation': 'D:/SIDE-lv-conservation',   # ### v1.40.1, (R384) N5: the two kernels b774 writes beside SIDE-explicit-formula
+           'SIDE-fano-darkness': 'D:/SIDE-fano-darkness'}   # ### v1.40.5, (R393)(4)(k), (5): its push branch and its tag v0.1.0 at 0f6ce5b, no commit (NOCOMMIT_ACTS)
 KERNEL_ACTS = {'b757': ('SIDE-explicit-formula', 'SIDE-dirichlet-mod-24'),   # ### (R367)(4): the holds lifted "in this act alone"
                'b758': ('SIDE-explicit-formula',),   # ### v1.35.9, (R368)(5), (10): "lifted for SIDE-explicit-formula in this act alone"; SIDE-dirichlet-mod-24's local main by (6)(i)'s route alone
                'b759': ('SIDE-explicit-formula',),   # ### v1.36.7, (R369)(5), (11): "lifted for SIDE-explicit-formula in this act alone"; "no kernel touched beyond SIDE-explicit-formula's tree and the five branches of (3)"
@@ -211,7 +226,8 @@ KERNEL_ACTS = {'b757': ('SIDE-explicit-formula', 'SIDE-dirichlet-mod-24'),   # #
                'b767': ('SIDE-explicit-formula',),   # ### v1.38.25, (R377)(8) [K25], (4), (12) "no kernel touched beyond SIDE-explicit-formula": push-b767-proof cut from push-b766-proof at 3c67b8b5, the files of (4) in the kernel's source folder, print_targets.txt and, under (5), the workflow's file
                'b768': ('SIDE-explicit-formula',),   # ### v1.38.26, (R378)(8) [K26], (4), (12) "no kernel touched beyond SIDE-explicit-formula": push-b768-proof cut from push-b767-proof at 89fd5b54, the files of (4) in the kernel's source folder and print_targets.txt
                'b770': ('SIDE-explicit-formula',),   # ### v1.38.31, (R380)(8) [K31], (4), (12) "no kernel touched beyond SIDE-explicit-formula": push-b770-proof cut from push-b768-proof at ffefddc6, the files of (4) in the kernel's source folder and print_targets.txt
-               'b774': ('SIDE-explicit-formula', 'SIDE-kernel', 'SIDE-lv-conservation')}   # ### v1.40.1, (R384)(5)(a), (4), (6), (8), N5 "each kernel takes the files this ruling and part 2 name and no other source file": SIDE-explicit-formula's main moved forward to push-b770-proof (cc2f3ba8), rows 2 to 5 and (L)(n); SIDE-kernel's row 1, Kernel/DerivativeEngine.lean, the docstrings of (L)(c) and (5)(d), (L)(m)'s rename and (P)(b)'s workflow; SIDE-lv-conservation's (6), (5)(e), print_targets.txt and (P)(a)'s workflow
+               'b774': ('SIDE-explicit-formula', 'SIDE-kernel', 'SIDE-lv-conservation'),   # ### v1.40.1, (R384)(5)(a), (4), (6), (8), N5 "each kernel takes the files this ruling and part 2 name and no other source file": SIDE-explicit-formula's main moved forward to push-b770-proof (cc2f3ba8), rows 2 to 5 and (L)(n); SIDE-kernel's row 1, Kernel/DerivativeEngine.lean, the docstrings of (L)(c) and (5)(d), (L)(m)'s rename and (P)(b)'s workflow; SIDE-lv-conservation's (6), (5)(e), print_targets.txt and (P)(a)'s workflow
+               'b783': ('SIDE-explicit-formula', 'SIDE-kernel', 'SIDE-lv-conservation', 'SIDE-fano-darkness')}   # ### v1.40.5, (R393)(2) "no kernel beyond SIDE-explicit-formula, SIDE-kernel, SIDE-lv-conservation and SIDE-fano-darkness": the rows of (4)(a) to (4)(j) and (4)(g), (4)(h), the print targets of (6) and (6)(a) in the three; SIDE-fano-darkness its push branch at 0f6ce5b alone, no commit ((4)(k), (15); NOCOMMIT_ACTS)
 NAMED_CONFLICTS = {'b757': {'SIDE-explicit-formula': ('print_targets.txt',)},   # ### (R367)(4): "the one file this ruling names for (3)'s conflicted merge"
                    'b758': {'SIDE-explicit-formula': ('print_targets.txt',)}}   # ### v1.35.9, (R368)(5): "One file is named for a conflicted merge: print_targets.txt"
 # ### v1.36.0, (R368)(6)(i): `ff main`, a kernel's local main fast-forwarded to its remote's main, opened act by act by its own table and
@@ -225,7 +241,8 @@ FF_ACTS = {'b758': ('SIDE-dirichlet-mod-24', 'SIDE-explicit-formula'),
            'b767': ('SIDE-explicit-formula',),   # ### v1.38.25, (R377)(8) [K25], (4): the local main following the remote's after the gated push moves main to the closing Lean commit on equal axioms files alone
            'b768': ('SIDE-explicit-formula',),   # ### v1.38.26, (R378)(8) [K26], (4): the local main following the remote's after the gated push moves main to the closing Lean commit on equal axioms files alone
            'b770': ('SIDE-explicit-formula',),   # ### v1.38.31, (R380)(8) [K31], (4): the local main following the remote's after the gated push moves main to the closing Lean commit on equal axioms files alone
-           'b774': ('SIDE-explicit-formula', 'SIDE-kernel', 'SIDE-lv-conservation')}   # ### v1.40.1, (R384)(5)(a), (4), (6), (8): the local main following the remote's after each gated push that moves a kernel's main -- SIDE-explicit-formula's to push-b770-proof's tip and after rows 2 to 5, SIDE-kernel's after row 1 and (4)(e), SIDE-lv-conservation's after (5)(e) and the prints
+           'b774': ('SIDE-explicit-formula', 'SIDE-kernel', 'SIDE-lv-conservation'),   # ### v1.40.1, (R384)(5)(a), (4), (6), (8): the local main following the remote's after each gated push that moves a kernel's main -- SIDE-explicit-formula's to push-b770-proof's tip and after rows 2 to 5, SIDE-kernel's after row 1 and (4)(e), SIDE-lv-conservation's after (5)(e) and the prints
+           'b783': ('SIDE-explicit-formula', 'SIDE-kernel', 'SIDE-lv-conservation')}   # ### v1.40.5, (R393)(4), (5), (6): the local main following the remote's after each gated push that moves a kernel's main; SIDE-fano-darkness's main does not move ((4)(k): the tag at 0f6ce5b, its main's tip)
 # ### v1.36.1, (R368)(6)(ii): `pushto <commit> <branch>`, a named commit pushed to a named non-main branch of a kernel, not forced, opened act by
 # ### act by its own table -- "It has no use in this act once (5) lands, zq-b730 staying at 1e658870; it is built for the acts after": none opened
 # ### v1.40.1, (R384)(4)(e): "the branch phase-1.5 takes one README line saying what it holds" -- SIDE-kernel alone, the line's commit made on
@@ -254,6 +271,13 @@ FORCED_DELETES = {'b766': {'SIDE-explicit-formula': ('push-b765-planted',)}}
 # ### local delete refuse every name for b770, push-b768-proof, push-b767-proof and push-b766-proof among them ((12) "no kernel branch removed")
 # ### v1.40.1, (R384)(13): "No kernel branch is removed and no push is forced" -- neither table is given b774, so the removal at a remote and the
 # ### forced local delete refuse every name for b774, push-b770-proof, derivative-engine and phase-1.5 among them
+# ### v1.40.5, (R393)(15): "no kernel branch is removed, no push is forced" -- neither table is given b783, nor PUSHTO_ACTS ((4)(d): "The file on
+# ### the branches phase-1.5 and derivative-engine is not edited"), so the removal at a remote, the forced local delete and the push to a named
+# ### branch refuse every name for b783
+# ### v1.40.5, (R393)(15): "SIDE-fano-darkness is built at the seat and takes no commit" -- a kernel opened for an act in KERNEL_ACTS and named
+# ### here takes the branch, the switch and the delete of the act's own push branch, and is refused the add, the restore, the merge and the
+# ### commit by nocommit_refusal, read in write_route and in run() before anything is written
+NOCOMMIT_ACTS = {'b783': ('SIDE-fano-darkness',)}
 NOREPLY ='@users.noreply.github.com'
 REPOS.update(KERNELS)
 if S not in sys.path:
@@ -838,6 +862,15 @@ def merge_branch_refusal(act, head):
     return 'A KERNEL`S MERGE OR COMMIT ON A BRANCH OUTSIDE THE push-%s-* FORM: %r checked out -- nothing written ((R367)(3))' % (act, head or 'a detached HEAD')
 
 
+def nocommit_refusal(key, act, verb):
+    """v1.40.5, (R393)(15): None, or the refusal, for `verb` (add, restore, merge, commit) in a kernel NOCOMMIT_ACTS names for the act -- opened
+    for its push branch and nothing that writes a commit. Pure."""
+    if key in NOCOMMIT_ACTS.get(act, ()) and verb in ('add', 'restore', 'merge', 'commit'):
+        return 'A KERNEL THAT TAKES NO COMMIT AT %s: %s refused in %s -- its push branch alone is cut, switched and pushed ((R393)(15) "takes no commit")' % (
+            act, verb.upper(), key)
+    return None
+
+
 def conflict_refusal(act, key, conflicted):
     """None, or the refusal, for a merge whose conflicted files are `conflicted`: each must be a file the act's ruling names for `key`. Pure."""
     named = (NAMED_CONFLICTS.get(act) or {}).get(key) or ()
@@ -1304,7 +1337,7 @@ def write_route(key, verb, args, act=None, repo=None, mark_path=MARK):
         if bad:
             raise Refused(bad)
     elif kern:
-        bad = repo_refusal(key, act)
+        bad = repo_refusal(key, act) or nocommit_refusal(key, act, verb)   # ### v1.40.5, (R393)(15)
         if bad:
             raise Refused(bad)
     elif verb in ('switch', 'merge'):
@@ -1370,7 +1403,7 @@ def run(key, phase, words, act=None, data=None, row_writer=None, after_seal=None
     lr = (lambda: lock_face(repo, act, read, data)) if (phase == 'lock' and key == 'relay') else None
     mh = None
     if kern:   # ### v1.35.4, (R367)(3): every condition read before the mark is taken and before anything is written
-        bad = repo_refusal(key, act)
+        bad = repo_refusal(key, act) or nocommit_refusal(key, act, 'commit')   # ### v1.40.5, (R393)(15)
         if not bad and phase not in ACT_PHASES:
             bad = 'NO %s IN A KERNEL: a kernel takes the act phases alone (%s) ((R367)(3))' % (phase.upper(), ' | '.join(ACT_PHASES))
         bad = bad or merge_branch_refusal(act, _head_branch(repo)) or identity_refusal(_identity(repo), _identity(RELAY))

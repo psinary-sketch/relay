@@ -292,7 +292,7 @@ def defects(*a):
 PRE_SEAL_PHASES, POST_SEAL_PHASES = __import__('standing.repeat', fromlist=['phases']).phases(ROOT)   # ### v1.4.0 (R334)(2)(iv): read from data/act_current.json's components, `lock` among them
 # ### before `seal` (a pre-seal phase of its own, the lock commit's), the record and the closing after; no literal tuple to keep by hand
 STEP_PHASES = PRE_SEAL_PHASES + POST_SEAL_PHASES
-STEP_REPOS = dict(relay=ROOT, pp=PP, **{'SIDE-explicit-formula': 'D:/SIDE-explicit-formula', 'SIDE-dirichlet-mod-24': 'D:/SIDE-dirichlet-mod-24', 'SIDE-kernel': 'D:/SIDE-kernel', 'SIDE-lv-conservation': 'D:/SIDE-lv-conservation'})   # ### v1.35.4, (R367)(3); v1.40.1, (R384) N5: the kernels of tools/standing/commit.py KERNELS, whose commits take a row (the controls read the two equal); in the one line, the template's line count kept for the act modules' overrides by number
+STEP_REPOS = dict(relay=ROOT, pp=PP, **{'SIDE-explicit-formula': 'D:/SIDE-explicit-formula', 'SIDE-dirichlet-mod-24': 'D:/SIDE-dirichlet-mod-24', 'SIDE-kernel': 'D:/SIDE-kernel', 'SIDE-lv-conservation': 'D:/SIDE-lv-conservation', 'SIDE-fano-darkness': 'D:/SIDE-fano-darkness'})   # ### v1.35.4, (R367)(3); v1.40.1, (R384) N5; v1.40.5, (R393)(4)(k): the kernels of tools/standing/commit.py KERNELS, whose commits take a row (the controls read the two equal); in the one line, the template's line count kept for the act modules' overrides by number
 
 
 def step(*a):
