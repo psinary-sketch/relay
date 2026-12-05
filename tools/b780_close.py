@@ -76,12 +76,12 @@ W_NEEDLES = {
     6: (('same reflection', '\u00a79.3'), 'APPLIED: the five paths, three by the same reflection ; \u00a79.3 names the compiled statements bearing on Independence'),
     7: (('**Enumeration**', 'claims no completeness'), 'APPLIED: the glossary`s new entry Enumeration'),
     8: (('Bruijn',), 'READ BY ITS NEEDLE ALONE: the lines naming the de Bruijn family are printed ; the paragraph`s place in the introduction of Part IV is not tested by this tool'),
-    9: (('Knuth',), 'APPLIED: the epigraph of Part V, read at the author`s file (SRC-V4) ; the two small corrections of Part V not tested by a needle'),
+    9: (('Knuth',), 'READ: the epigraph of Part V stands as in v6.1, its source read at the author`s file (SRC-V4, data/b780_sources.txt) ; the two small corrections of Part V not tested by a needle'),
     10: (('SIDESystem',), 'APPLIED: Appendix D names the structure ; the last sentence of \u00a727.2 not tested by a needle'),
     11: ((), 'NO NEEDLE: a word on the closing paragraph`s wording, read into the composition by the navigator ; the composition at part 2`s digest (N1)'),
     12: (('to that question', 'toward it', '11 August'), 'APPLIED: the sentence reads "to that question" ; the paper of 11 August cited ; "toward it" printed where it stands'),
     13: (("each open to the reader's own check",), 'APPLIED in the closing'),
-    14: (('| Sealing', 'dark.'), 'APPLIED: the row on Sealing Spectra set beside the paper'),
+    14: (('| Sealing', 'dark.'), 'READ BY ITS NEEDLE ALONE: the row on Sealing Spectra stands in v7.0 as in v6.1 ; what the entry set beside it is not isolated by a needle'),
     15: (('A verdict would be a single bit',), 'APPLIED in the closing'),
     16: (('Closure corollary',), 'APPLIED: the Closure corollary in its own statement'),
     17: (('ring structure of', 'ring classification'), 'READ BY ITS NEEDLE: the entry says four places ; the needles` counts are printed, "ring classification" gone from v7.0'),
@@ -669,8 +669,11 @@ def closing(mode):
         '; '.join(':%d %s' % x for x in C['frame']) or 'NOT FOUND', '; '.join(':%d %s' % x for x in C['frame_t']) or 'NOT FOUND')]
     L += ['### (e) THE SIX FACT ITEMS OF [O] (data/b780_ledgers.txt and .json), EACH READ AGAINST THE EDITION: part 3 | the item | disposition | the closing line']
     for p3, o_, lab, closed, cl, rd_ in C['orders']:
-        L.append('  part 3 :%d | %s | %s | %s' % (p3, lab, 'CLOSED' if closed else 'STANDS, READ OTHERWISE IN PART: ' + rd_[:400],
-                                                 ('OPEN_TRAILS :' + ', :'.join(str(x) for x in cl)) if cl else ('NO CLOSING LINE' if closed else 'NO LINE, AS (9)`S RULE GIVES')))
+        # ### (repaired after the first dry: the standing item's read printed whole, and its line named without a clause it does not rest on;
+        # ### the :532 item's closure printed with defect (f) beside it)
+        L.append('  part 3 :%d | %s | %s | %s%s' % (p3, lab, 'CLOSED' if closed else 'STANDS, READ OTHERWISE IN PART: ' + rd_,
+                                                   ('OPEN_TRAILS :' + ', :'.join(str(x) for x in cl)) if cl else ('NO CLOSING LINE' if closed else 'NO CLOSING LINE WRITTEN: the item stands, the seat`s read of the edition not bearing it out whole (data/b780_ledgers.txt, [O])'),
+                                                   (' ; closed by (9)`s letter, "where the edition is written", the edition staying out ; the gate read and the question of (6)(c) said "if v7.0 enters", a condition (9) does not give (data/b780_defects.txt (f))' if ':532' in lab else '')))
     L += ['### (f) THE SIX LINES OF [L] (data/b780_texts.txt :31-:36), EACH ANSWERED AT A NAMED PLACE OF v7.0 (data/b780_gate_read_APTS.txt)']
     L += ['  %s :%d-:%d %s -- %s' % (k_, a_, b_, v_, w_[:300] + (' ...' if len(w_) > 300 else '')) for k_, a_, b_, v_, w_ in C['lines_l']]
     L += ['### (g) THE ELEVEN FACT ITEMS [H1] TO [H11] OF [F], EACH ONE LINE OF OPEN_TRAILS AT THE EDITION OR ACT IT NAMES (data/b780_facts.txt)']
@@ -752,7 +755,11 @@ def closing(mode):
     L += ['### THE WAITS FOR THE AUTHOR`S WORD, AND THE STOP: question | header | the push`s capture | asked | answered | from the push | from the question | the events bank`s figure']
     for w in W:
         e_ = w['events']
-        agree = ('%s to %s, %s, %s' % (e_[0], e_[1], ms(e_[2]), 'AGREES' if e_[2] == w['from_push'] else 'DIFFERS')) if e_ else 'NO FIGURE IN THE BANK'
+        # ### the events bank took each wait from whole seconds, the answer's fraction cut; the page rounds from the transcript's time with its
+        # ### fraction: a figure within one second of the exact difference is the bank's, labelled so (repaired after the first dry)
+        prec = (tsf(w['end']) - tsf(w['push'])).total_seconds() if (w['push'] and w['end']) else None
+        agree = ('%s to %s, %s, %s' % (e_[0], e_[1], ms(e_[2]), 'AGREES' if e_[2] == w['from_push'] else (
+            'AGREES WITHIN THE SECOND, THE BANK CUTTING THE ANSWER`S FRACTION WHERE THIS PAGE ROUNDS' if prec is not None and abs(e_[2] - prec) < 1.0 else 'DIFFERS'))) if e_ else 'NO FIGURE IN THE BANK'
         L.append('  q%d %-9s %s %s %s %-14s %-14s ; events: %s' % (w['k'], w['header'], (w['push'] or 'none before it')[11:19] if w['push'] else 'none before it',
                                                                 (w['ask'] or '?')[11:19], (w['end'] or 'UNANSWERED')[11:19], ms(w['from_push']), ms(w['from_q']), agree))
     secs_ = sum((tsf(w['end']) - tsf(w['start'])).total_seconds() for w in W if w['end'])

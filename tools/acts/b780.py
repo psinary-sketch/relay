@@ -728,6 +728,13 @@ REQUIRED_BANKS = ('data/b780_misses.txt', 'data/b780_price.txt', 'data/b780_pric
                   'data/b780_pins.txt',                                                                     # ### Component 1, (4)(e): the four pins read at their remotes, scratch pins780.py read only (the Write tool, relay fa517455)
                   'data/b780_editions.txt', 'data/b780_editions.json',                                      # ### Component 2, (4): the edition by tools/b780_keys.py (relay fa517455), the papers' dd57a0f3
                   'data/b780_author_words_preseal.txt',                                                 # ### step zero: the author's word beginning the act and the word on the memory hold (relay 48ce3c6d)
+                  'data/b780_gate_APTS.txt', 'data/b780_sweep_APTS.txt', 'data/b780_gate_read_APTS.txt',  # ### Component 3, (6): the gate by tools/b780_gate.py and the seat's read (relay 119b780d)
+                  'data/b780_put_1.json', 'data/b780_safe.json', 'data/b780_halt.txt', 'data/b780_put_2.json',  # ### Component 3, (6)(c), (6)(d): the question, the entry tool's record, the halt and its question (relay 6f550a4d, c828811b)
+                  'data/b780_corrigendum.txt',                                                              # ### Component 1, (1): b779 at its weight and the twelve lines (relay aa2de789)
+                  'data/b780_facts.txt', 'data/b780_facts.json',                                            # ### Component 4, (8): [H1] to [H11] by tools/b780_facts.py (relay 654bbe68)
+                  'data/b780_ledgers.txt', 'data/b780_ledgers.json',                                        # ### Component 2, (4)(f), (9): by tools/b780_ledgers.py (relay 275de581)
+                  'data/b780_sources.txt', 'data/b780_sources.json',                                        # ### Component 1, (5): by tools/b780_sources.py (relay d87148c7)
+                  'data/b780_close_scans.txt', 'data/b780_close_scans.json', 'data/b780_address_scan.txt',  # ### Component 4, (2): the scans by tools/b780_close.py and tools/b780_address_scan.py, 10:16Z
                   # ### each later bank of step zero and Components 1 to 4 is named here by the Edit tool after its tool has written it, never before ((R390)(2); b780, 2026-12-05)
                   # ### the template's standing banks follow the slot (checks.tpl :226-:227), the tuple closed there
 #⟪END⟫
