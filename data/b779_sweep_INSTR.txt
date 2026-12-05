@@ -1,0 +1,153 @@
+b779 -- (S)(5) THE SWEEP FOR MUTUAL LIGHT, FOR INSTR (The Instructions in the Specification of ξ(s), Stage by Stage: Which Structures Bear on the Zeros and the Condition Each Carries) AGAINST THE 6 PAPER(S) INSIDE THE GATED REPOSITORY`S CLONE AT 1b2420f0 OTHER THAN ITS OWN EARLIER EDITION (none inside: a companion not inside), at 2026-12-05T01:11:53Z, by tools/b779_gate.py through tools/b775_sweep.py`s report (the claims of (S)(5)(iv): relay data/b775_claims.txt). It prints; it decides nothing.
+
+## AGAINST *A Place to Stand*
+### (i) declarations cited by both: 10 (the entering cites 12, this paper 81)
+  `SIDEExplicitFormula.B321.ch_iff_rh` at SIDE-explicit-formula
+    E :238 C11 at v0.47 | claim: The syllogism's one premise in the kernel's form (at the real part of every nontrivial zero of ζ the balance equation p^(−σ) = p^(−(1−σ)) holds at some prime p) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis; its axioms are not in the print of the build at its tag
+    P :1899 K4 at v0.47 | claim: The premise of the syllogism (at the real part of every nontrivial zero the balance p^(−σ) = p^(−(1−σ)) holds at some prime) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: derived; it shows the premise is the Hypothesis in the account's own terms; its axioms are not in the print of the build at its tag
+  `ProductFormula.product_formula_rat` at SIDE-kernel
+    E :236 C9 at v1.9 | claim: For a nonzero rational number q, \|q\|·∏ \|q\|_p = 1 over the primes dividing its numerator or its denominator | grade: DERIVES | status: derived
+    P :1938 I3 at v1.9 | claim: The product formula for every nonzero rational number | grade: DERIVES | status: derived
+  `SIDEKernel.formation` at SIDE-kernel
+    E :228 C1 at v1.9 | claim: The formation count: 2 + 3 + 2 + 0 = 7 | grade: DERIVES | status: derived
+    P :1916 T4 at v1.9 | claim: The formation sums to seven: 2 + 3 + 2 + 0 = 7 | grade: DERIVES | status: derived: arithmetic
+  `SilenceTheorem.silence_universal` at SIDE-kernel
+    E :235 C8 at v1.9 | claim: An interface that acts identically on every configuration lets no measurement that factors through it tell two configurations apart | grade: DERIVES | status: derived
+    P :1936 I1 at v1.9 | claim: The Silence Principle, general form: an interface that acts identically on every configuration lets no measurement that factors through it tell two configurations apart | grade: DERIVES | status: derived, with its converse beside it
+  `none_produce` at SIDE-kernel
+    E :231 C4 at v1.9 | claim: The per-class conditions on a real σ | grade: DERIVES for C₁ to C₄, each the equation σ = 1 − σ on a real σ; ENCODES-CONCLUSION for C₅, whose condition is defined as σ − 1/2 = 0; for C₆, at the level of its count of constraints; ENCODES-CONCLUSION for C₇, whose contribution is defined constant in σ | status: derived as stated; that C₆ and C₇ are these conditions at ξ(s) is on the page
+    P :1920 T8 at v1.9 | claim: No class's signature holds at a real σ ≠ 1/2 | grade: DERIVES for C₁ to C₅; DERIVES at the level of the model for C₆; ENCODES for C₇ | status: derived as real algebra for five classes; for C₆ from a count of active real constraints, the identification with the two conditions of a zero of ξ standing on the page (§18.2); for C₇ the class's con...
+  `ostrowski_exhaustive` at SIDE-kernel
+    E :230 C3 at v1.9 | claim: Every nontrivial absolute value on ℚ is equivalent to the real one or to the p-adic one for exactly one prime p | grade: DERIVES, from Mathlib's theorem | status: derived; classical (Ostrowski 1916)
+    P :1917 T5 at v1.9 | claim: Ostrowski's theorem: every nontrivial absolute value on ℚ is equivalent to the real one or to exactly one p-adic one | grade: DERIVES | status: carried from Mathlib and restated; the completeness of the list of places
+  `seven_classes` at SIDE-kernel
+    E :229 C2 at v1.9 | claim: The seven classes form a type of seven members | grade: DERIVES | status: derived: a count of a defined type; its axioms are not in the print of the build at its tag
+    P :1915 T3 at v1.9 | claim: The catalogue has seven classes | grade: DERIVES | status: derived: the count of the defined type. That the seven are all there are rests on T5 and T6 and on Chapter 15; its axioms are not in the print of the build at its tag
+  `structural_exhaustiveness_proved` at SIDE-kernel
+    E :232 C5 at v1.9 | claim: The catalogue's three parts together: the count, the per-class conditions, Ostrowski's classification | grade: DERIVES as the conjunction of C2, C4 and C3 | status: derived; its axioms are not in the print of the build at its tag
+    P :1928 T9 at v1.9 | claim: The count, the per-class conditions and Ostrowski's theorem, as one conjunction | grade: DERIVES for what it states, with T8's grades for its middle part | status: derived: T3, T8 and T5 conjoined. A second declaration with the same short name, `ConservationBridge.structural_exhaustiveness_proved` (`Bridge/ConservationBridge.lean` :40), takes the premise of K5 a...
+  `techne_kernel.SIDE_exclusion` at SIDE-kernel
+    E :233 C6 at v1.9 | claim: The exclusion principle: if a catalogue covers every instance of a property and no class of it produces the property at x, the property does not hold at x | grade: DERIVES | status: derived; at ξ(s) its hypothesis that the catalogue covers (`covers_all`, :23) is the syllogism's one premise, compiled in the kernel's form as equivalent to the Hypothesis (C11)
+    P :1913 T1 at v1.9 | claim: The method's template: a catalogue that covers every instance of a property, and no class producing it at a point, give that the property does not hold at the point | grade: DERIVES | status: derived, in general form; its two hypotheses are what an exhaustive enumeration supplies
+  `techne_kernel_cross_exclusion.all_pairs_excluded` at SIDE-kernel
+    E :234 C7 at v1.9 | claim: No pair of classes produces a zero off the line through a coupling between them | grade: ENCODES-CONCLUSION: the strength of each of the two couplings is defined as 0 (Kernel/Kappa.lean :26, :35) | status: not compiled as a consequence; the silence of the two interfaces is established on the page (C8, C9; *Spectral Inertness of the Product Formula*; *The Silence of Foundations*)
+    P :1941 I5 at v1.9 | claim: No pair of classes couples | grade: ENCODES | status: a hypothesis by design: the coupling strength between two classes is defined as the sum of two constants entered as zero. The statement records the shape of the inter-class step and does not derive it
+### (ii) pointers: the entering to this paper 2 ; this paper to the entering 0
+  E -> P, at (the head): The companion monograph *A Place to Stand* uses a path-based numbering.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (4: companion, monograph, path, uses): Appendix D: How This Monograph Is Organized
+      | :1870 The account has one architecture, applied through multiple layers. These layers serve different purposes and should not be confused with each other.
+      | :1872 **Seven mechanism classes** (Part III, Chapter 15). The specification n² → θ → ξ decomposes into seven structural sources of zero-location information, with formation (2, 3, 2, 0) = 7. Four classical theorems certify the decomposition is exhaustive. Each class is checked: none produces the codimensi...
+      | :1874 **Five identification paths** (Part III, Chapter 16). Five **convergent** mathematical derivations — the √ / Archimedean, Euler-product / multiplicative, Frobenius / differential, sieve / harmonic, and R-curve / geometric — each identify σ = 1/2, **each supplying the same involution `σ ↦ 1 − σ` from...
+  E -> P, at Formal Verification: This paper develops the catalogue of the account of the companion monograph *A Place to Stand* (2026), whose criterion is compiled: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (14: account, catalogue, classk, companion, compiled, criterion, develops, equivalent): 27.3 The Located Statement
+      | :1681 The account of this monograph is carried to one statement. This section says what the statement is, where the account meets it, whose work it rests on, what is compiled beside it, and what stands without it.
+      | :1683 **The statement.** Weil positivity on classK (`h2_sign`): for every test function k of the class, the arithmetic side of the explicit formula is nonnegative. It is equivalent to the Riemann Hypothesis, and the equivalence is compiled in both directions (`h2_sign_iff_rh`). In the account's own terms ...
+      | :1685 **Where the account meets it.** The catalogue is exhaustive (Chapter 15), and no class of it couples Re ξ to Im ξ at a point off the line (the per-class exclusion). The zeros themselves belong to the whole specification: no class alone produces one, on the line or off it, because the classes are a c...
+### (iii) terms defined in both glossaries: 1 (the entering defines 14, this paper 45) ; near, for the read: 0
+  Mechanism class  |  Mechanism class
+    E :277 one of the seven kinds of structure in the specification of ξ, each with its condition on σ; a kind of instruction of the specification. The word class is used here for a class of derivation chains, and not for an ideal class, a residue class or the test class of the criterion
+    P :2122 An equivalence class of derivation chains from the specification to a zero-location constraint, where two chains belong to the same class if they access the same component of the specification. The classes are numbered by the stage at which each enters, as in the kernel: C₁ (Schwarz reflection) and C₂ (Euler product) at the primitive stage; C₃ (functional equation), C₄ (modular) and C₅ (spectral) ...
+
+## AGAINST *Weil positivity is equivalent to the Riemann Hypothesis: the criterion compiled in Lean, with a control it detects*
+### (i) declarations cited by both: 2 (the entering cites 12, this paper 29)
+  `SIDEExplicitFormula.B321.ch_iff_rh` at SIDE-explicit-formula
+    E :238 C11 at v0.47 | claim: The syllogism's one premise in the kernel's form (at the real part of every nontrivial zero of ζ the balance equation p^(−σ) = p^(−(1−σ)) holds at some prime p) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis; its axioms are not in the print of the build at its tag
+    P :67 C28 at v0.47 | claim: the premise that a zero off the line would be produced by some class is equivalent to the Riemann Hypothesis | grade: DERIVES | status: derived; shows the premise is the Hypothesis restated; its axioms are not in the print of the build at its tag
+  `none_produce` at SIDE-kernel
+    E :231 C4 at v1.9 | claim: The per-class conditions on a real σ | grade: DERIVES for C₁ to C₄, each the equation σ = 1 − σ on a real σ; ENCODES-CONCLUSION for C₅, whose condition is defined as σ − 1/2 = 0; for C₆, at the level of its count of constraints; ENCODES-CONCLUSION for C₇, whose contribution is defined constant in σ | status: derived as stated; that C₆ and C₇ are these conditions at ξ(s) is on the page
+    P :66 C27 at v1.9 | claim: no class's condition holds | grade: DERIVES of a model statement | status: derived for the conditions as defined; a statement about σ and about no function
+### (ii) pointers: the entering to this paper 1 ; this paper to the entering 0
+  E -> P, at For readers of the deposited edition: The monograph's criterion is compiled: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis (C12). Where the Hypothesis stands is stated in *Weil Positivity Is Equivalent to the Riemann Hypothesis*.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (4: classk, criterion, sign, stated): Correspondence
+      | :35 Each row is checked by opening the file at the tag and running `#print axioms` on the name. The axiom profile of the rows is read from the build (propext, Classical.choice and Quot.sound for each row printed at its tag). Rows whose file is `OnePageStatement.lean` are stated together in that file, wh...
+      | :37 | Label | Claim | Declaration | Kernel and tag | File and line | Grade | Status |
+      | :38 |:--|:--|:--|:--|:--|:--|:--|
+### (iii) terms defined in both glossaries: 1 (the entering defines 14, this paper 11) ; near, for the read: 0
+  Mechanism class  |  Mechanism class
+    E :277 one of the seven kinds of structure in the specification of ξ, each with its condition on σ; a kind of instruction of the specification. The word class is used here for a class of derivation chains, and not for an ideal class, a residue class or the test class of the criterion
+    P :83 One of the seven ways in which the specification of ξ constrains where a zero can sit.
+
+## AGAINST *Paths to the critical line*
+### (i) declarations cited by both: 4 (the entering cites 12, this paper 41)
+  `SIDEExplicitFormula.B321.ch_iff_rh` at SIDE-explicit-formula
+    E :238 C11 at v0.47 | claim: The syllogism's one premise in the kernel's form (at the real part of every nontrivial zero of ζ the balance equation p^(−σ) = p^(−(1−σ)) holds at some prime p) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis; its axioms are not in the print of the build at its tag
+    P :241 §1 at v0.47 | claim: the conservation hypothesis is equivalent to the Riemann Hypothesis | grade: DERIVES | status: derived; shows that a route's premise is the Hypothesis restated; its axioms are not in the print of the build at its tag
+  `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula
+    E :239 C12 at v0.47 | claim: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+    P :242 §1, §2 at v0.47 | claim: Weil positivity on the named class is equivalent to the Riemann Hypothesis | grade: DERIVES | status: derived; the statement it concerns is equivalent to the Hypothesis
+  `none_produce` at SIDE-kernel
+    E :231 C4 at v1.9 | claim: The per-class conditions on a real σ | grade: DERIVES for C₁ to C₄, each the equation σ = 1 − σ on a real σ; ENCODES-CONCLUSION for C₅, whose condition is defined as σ − 1/2 = 0; for C₆, at the level of its count of constraints; ENCODES-CONCLUSION for C₇, whose contribution is defined constant in σ | status: derived as stated; that C₆ and C₇ are these conditions at ξ(s) is on the page
+    P :258 R10 at v1.9 | claim: no class produces a zero off the line | grade: DERIVES of a model statement | status: derived for the model: six classes carry a condition on a real σ that holds at 1/2 alone, the seventh a constant
+  `structural_exhaustiveness_proved` at SIDE-kernel
+    E :232 C5 at v1.9 | claim: The catalogue's three parts together: the count, the per-class conditions, Ostrowski's classification | grade: DERIVES as the conjunction of C2, C4 and C3 | status: derived; its axioms are not in the print of the build at its tag
+    P :257 R9 at v1.9 | claim: the count, the per-class conditions and Ostrowski's theorem, as one conjunction | grade: DERIVES for what it states, with R10's grades for its middle part | status: derived as a conjunction; the seventh class enters as a declared stand-in; its axioms are not in the print of the build at its tag
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 0
+### (iii) terms defined in both glossaries: 1 (the entering defines 14, this paper 10) ; near, for the read: 0
+  Mechanism class  |  Mechanism class
+    E :277 one of the seven kinds of structure in the specification of ξ, each with its condition on σ; a kind of instruction of the specification. The word class is used here for a class of derivation chains, and not for an ideal class, a residue class or the test class of the criterion
+    P :365 One of the seven kinds of structure in the specification of ξ, each with its condition on σ.
+
+## AGAINST *The Epstein control object at discriminant −23*
+### (i) declarations cited by both: 1 (the entering cites 12, this paper 77)
+  `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula
+    E :239 C12 at v0.47 | claim: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+    P :362 §2 at v0.47 | claim: it is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 0
+### (iii) terms defined in both glossaries: 0 (the entering defines 14, this paper 7) ; near, for the read: 0
+
+## AGAINST *The Residue of the Riemann Hypothesis*
+### (i) declarations cited by both: 1 (the entering cites 12, this paper 34)
+  `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula
+    E :239 C12 at v0.47 | claim: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+    P :211 A1 at v0.47 | claim: Weil positivity on classK is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 0
+### (iii) terms defined in both glossaries: 0 (the entering defines 14, this paper 9) ; near, for the read: 0
+
+## AGAINST *The Unconditional Surround of ξ*
+### (i) declarations cited by both: 5 (the entering cites 12, this paper 53)
+  `SIDEExplicitFormula.B321.ch_iff_rh` at SIDE-explicit-formula
+    E :238 C11 at v0.47 | claim: The syllogism's one premise in the kernel's form (at the real part of every nontrivial zero of ζ the balance equation p^(−σ) = p^(−(1−σ)) holds at some prime p) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis; its axioms are not in the print of the build at its tag
+    P :156 A2 at v0.47 | claim: The balance premise is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis; its axioms are not in the print of the build at its tag
+  `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula
+    E :239 C12 at v0.47 | claim: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+    P :155 A1 at v0.47 | claim: Weil positivity on classK is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+  `ProductFormula.product_formula_rat` at SIDE-kernel
+    E :236 C9 at v1.9 | claim: For a nonzero rational number q, \|q\|·∏ \|q\|_p = 1 over the primes dividing its numerator or its denominator | grade: DERIVES | status: derived
+    P :163 F1 at v1.9 | claim: The product formula for every nonzero rational number | grade: DERIVES | status: derived
+  `none_produce` at SIDE-kernel
+    E :231 C4 at v1.9 | claim: The per-class conditions on a real σ | grade: DERIVES for C₁ to C₄, each the equation σ = 1 − σ on a real σ; ENCODES-CONCLUSION for C₅, whose condition is defined as σ − 1/2 = 0; for C₆, at the level of its count of constraints; ENCODES-CONCLUSION for C₇, whose contribution is defined constant in σ | status: derived as stated; that C₆ and C₇ are these conditions at ξ(s) is on the page
+    P :169 F7 at v1.9 | claim: No class's condition holds at a σ other than 1/2 | grade: DERIVES of a model statement | status: derived for the conditions as defined; a statement about σ and about no function; the axioms of `produces_offline` are not in the print of the build at its tag
+  `techne_kernel.SIDE_exclusion` at SIDE-kernel
+    E :233 C6 at v1.9 | claim: The exclusion principle: if a catalogue covers every instance of a property and no class of it produces the property at x, the property does not hold at x | grade: DERIVES | status: derived; at ξ(s) its hypothesis that the catalogue covers (`covers_all`, :23) is the syllogism's one premise, compiled in the kernel's form as equivalent to the Hypothesis (C11)
+    P :174 X1 at v1.9 | claim: The exclusion template: coverage, and no class producing at x, give that the property does not hold at x | grade: DERIVES | status: derived, in general form; its two hypotheses are what an exhaustive enumeration supplies; the axioms of `techne_kernel.ExhaustiveCatalogue` are not in the print of the build at its tag
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 0
+### (iii) terms defined in both glossaries: 1 (the entering defines 14, this paper 11) ; near, for the read: 0
+  Mechanism class  |  Mechanism class
+    E :277 one of the seven kinds of structure in the specification of ξ, each with its condition on σ; a kind of instruction of the specification. The word class is used here for a class of derivation chains, and not for an ideal class, a residue class or the test class of the criterion
+    P :253 one of the seven kinds of structure in the specification of ξ, each with its condition on σ
+
+## (iv) THE CORRECTED CLAIMS (data/b775_claims.txt, 16 claims): the entering paper`s sentences 333, matched 4, claims met 2 ; the needles are the seat`s reading of each claim`s left-hand side, and a second matcher counts the sentences naming its subject alone, not printed
+  (C1) the needles: proof of the riemann hypothesis ; \bproves? the (?:riemann )?hypothesis ; certified premise ; rests on (?:a|one) (?:single )?(?:certified )?premise ; matched 0 ; the subject (\bprov\w*|\bproof\b) named in 18 sentence(s)
+  (C2) the needles: \b(?:route|path|register)s?\b[^.]{0,80}\b(?:closes|closed|reach(?:es)? the (?:critical )?line|places? the zeros) ; matched 0 ; the subject (\broutes?\b|\bpaths?\b|\bregisters?\b) named in 5 sentence(s)
+  (C3) the needles: monoton\w*[^.]{0,120}\bequivalent ; \bequivalent[^.]{0,120}monoton\w* ; matched 0 ; the subject (monoton) named in 0 sentence(s)
+  (C4) the needles: seven (?:mechanism )?classes[^.]{0,160}(?:seven )?(?:quadratic )?fields ; quadratic fields[^.]{0,160}seven (?:mechanism )?classes ; \bone object\b ; \bpair(?:ed|ing)\b[^.]{0,80}\b(?:classes|fields)\b ; matched 1 ; the subject (quadratic fields?|mechanism class) named in 23 sentence(s)
+      :237 The seven classes and the seven quadratic fields generated by −1, 2 and 3 are equal in number, and a pairing exists
+      THE CLAIM AS MADE: The seven mechanism classes and the seven quadratic fields are one object, or are paired by a theorem | WHAT STANDS: The two counts are equal; a pairing is a labelling and none is forced; the reading as one object is not carried | ITS HOME: The Pair {2, 3} and the Seven Quadratic Fields of Conductor Dividing 24
+  (C5) the needles: (?:conservation of spectra|spectral(?:ly)? inert\w*)[^.]{0,160}\b(?:lean|compiled|verified|formali[sz]ed)\b ; \b(?:lean|compiled|verified|formali[sz]ed)\b[^.]{0,160}(?:conservation of spectra|spectral(?:ly)? inert\w*) ; matched 3 ; the subject (conservation of spectra|spectral(?:ly)? inert) named in 11 sentence(s)
+      :152 The component n₄ = 0 rests on the spectral inertness of the two interfaces; for the product formula it is proved from Tate's thesis, and the product formula itself is compiled for every nonzero rational number.
+      :234 not compiled as a consequence; the silence of the two interfaces is established on the page (C8, C9; *Spectral Inertness of the Product Formula*; *The Silence of Foundations*)
+      :256 "The component n₄ = 0 (spectral inertness, proved from Tate's thesis and Lean-verified)"
+      THE CLAIM AS MADE: Conservation of Spectra, or spectral inertness, is verified in Lean | WHAT STANDS: Compiled: the product formula for a nonzero rational number, each local factor at an integer exponent, and the whole product at a complex exponent; the statement on the norm-one idele classes is proved on the page | ITS HOME: Spectral Inertness of the Product Formula
+  (C6) the needles: barrier[^.]{0,120}(?:\bZFC\b|formal system|unprovab|cannot be proved|independen) ; (?:\bZFC\b|formal system)[^.]{0,120}barrier ; formal system ; cannot be proved ; unprovab\w* ; matched 0 ; the subject (barrier|\bZFC\b|formal system) named in 0 sentence(s)
+  (C7) the needles: criterion[^.]{0,120}\b(?:prov\w*|refut\w*|fails?)\b[^.]{0,80}\bcontrol ; control[^.]{0,80}\brefut\w* ; matched 0 ; the subject (\bcontrol\b) named in 0 sentence(s)
+  (C8) the needles: \b34\s*(?:to|\u2013|-)\s*60\b ; widths?[^.]{0,60}\b34\b ; matched 0 ; the subject (\bwidths?\b) named in 0 sentence(s)
+  (C9) the needles: li coefficients?[^.]{0,160}\b(?:lean|compiled|derived|finite range|first \d) ; \u03bb_n\s*(?:>|\u2265)\s*0[^.]{0,100}(?:n\s*\u2264|up to|lean) ; matched 0 ; the subject (li coefficient|λ_n) named in 0 sentence(s)
+  (C10) the needles: \b(?:every|all|each) (?:nontrivial )?zeros?[^.]{0,40}\b(?:is|are) (?:proved )?simple ; simplicity[^.]{0,60}\b(?:is proved|proved|established|a theorem|derived)\b ; matched 0 ; the subject (simpl(?:e|icity)) named in 1 sentence(s)
+  (C11) the needles: conductor (?:of|is) 24 ; \bmodulus 24 ; conductor[^.]{0,60}\ball seven ; matched 0 ; the subject (conductor|modulus) named in 2 sentence(s)
+  (C12) the needles: braid group[^.]{0,120}universal ; universal central extension ; matched 0 ; the subject (braid|central extension) named in 0 sentence(s)
+  (C13) the needles: five times ; \bfive tests?\b ; correlation study ; tested[^.]{0,60}known answers ; matched 0 ; the subject (\btests?\b|\btested\b|correlation) named in 1 sentence(s)
+  (C14) the needles: \bone identification ; single identification ; count of (?:the )?classes[^.]{0,80}\b(?:finding|result|theorem) ; \b(?:finding|result)[^.]{0,80}count of (?:the )?classes ; exhaustive catalogue[^.]{0,120}identification ; matched 0 ; the subject (catalogue|identification|count of (?:the )?classes) named in 16 sentence(s)
+  (C15) the needles: finite euler product ; \bno (?:analytic |meromorphic )?continuation ; matched 0 ; the subject (euler product) named in 3 sentence(s)
+  (C16) the needles: fix(?:es|ed)? (?:each|every) point ; \bpointwise\b ; fixes the (?:critical )?line ; matched 0 ; the subject (\bfix(?:es|ed)?\b) named in 0 sentence(s)
+
+### ### **THE SWEEP FOR TEXT INSTR: PAPERS INSIDE 6 ; (i) DECLARATIONS BOTH CITE 23 ; (ii) POINTERS 3 (THE SECTION BENEATH NAMED 0, BY WORDS SHARED 3, THE HEAD 0) ; (iii) TERMS IN BOTH 4, NEAR 0 ; (iv) SENTENCES MATCHED 4 OF 333, CLAIMS MET 2 OF 16 ; THE ENTERING PAPER`S ROWS REFUSED 0 ; IT DECIDES NOTHING.**
