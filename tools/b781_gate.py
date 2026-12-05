@@ -73,6 +73,7 @@ ITEM4_MONO = ((1905, 'T8'), (1911, 'T8'), (1912, 'T8'), (1927, 'I5'), (1928, 'I5
 ITEM4_IN = (('Exhaustive_Enumeration_v3_1.md', 128, 'M5'), ('Seven_Mechanism_Classes_v5_0.md', 231, 'C4'),
             ('Seven_Mechanism_Classes_v5_0.md', 234, 'C7'), ('Silence_of_Foundations_v3_1.md', 172, 'S10'),
             ('Which_Structure_Confines_v3_1_0.md', 171, 'E12'), ('THE_UNCONDITIONAL_SURROUND_v1_3.md', 168, 'F6'))
+VER71, VER70 = '*v7.1, 2026-12-05*', '*v7.0, 2026-12-05*'
 GRADE_RX = re.compile(r'ENCODES(?:-CONCLUSION)?|DERIVES|INTERFACES|SHELL')
 SELF_RX = re.compile(r'(?<![\w.])v(?:6\.1|7\.0|7\.1)(?![\w]|\.\d)')
 SWEEP_HEAD = BG.SWEEP_HEAD
@@ -276,10 +277,17 @@ def check(bank):
     # ### (c) beside it: the reference lines against v7.0's, the Mathlib line against the pins, [MAP] as b780 read it
     R, R0 = references(text), references(src)
     diff = [(a, b) for a, b in zip(R, R0) if a[1] != b[1]]
-    ref_ok = len(R) == len(R0) and len(diff) == 1 and diff[0][0][1].startswith('Mathlib Community')
-    ctl.append(('the reference lines of v7.1 those of v7.0 but for the Mathlib line: %d against %d, differing %d%s' % (
-        len(R), len(R0), len(diff), (' (v7.1 :%d)' % diff[0][0][0]) if diff else ''), ref_ok))
-    ml = diff[0][0] if diff else (None, '')
+    # ### the lines after the heading run to the file's end, the edition's version line among them (key B71-V2): repair of 15:39Z, before any bank
+    dm = [d for d in diff if d[0][1].startswith('Mathlib Community')]
+    dv = [d for d in diff if VER71 in d[0][1] and d[1][1] == d[0][1].replace(VER71, VER70)]
+    ref_ok = len(R) == len(R0) and len(diff) == 2 and len(dm) == 1 and len(dv) == 1
+    ctl.append(('the lines after the heading References in v7.1 those of v7.0 but for the Mathlib line and the edition`s version line (key B71-V2): '
+                '%d against %d, differing %d (the Mathlib line %s ; the version line %s)' % (
+                    len(R), len(R0), len(diff), ':%d' % dm[0][0][0] if dm else 'NONE', ':%d' % dv[0][0][0] if dv else 'NONE'), ref_ok))
+    planted0 = [(R0[0][0], R0[0][1] + 'x')] + R0[1:]
+    pd = [1 for a, b in zip(R, planted0) if a[1] != b[1]]
+    ctl.append(('PLANTED: v7.0 with one more reference line changed refused (differing %d)' % len(pd), len(pd) != 2))
+    ml = dm[0][0] if dm else (None, '')
     revs = set(re.findall(r'\b([0-9a-f]{8})\b', ml[1]))
     PT = pin_table(text)
     trev = {k: re.findall(r'`([0-9a-f]{8,})`', v[1]) for k, v in PT.items()}
@@ -297,7 +305,8 @@ def check(bank):
         ' ; '.join('%s %s' % (k, man.get(k, 'NONE')[:10]) for k in ('SIDE-trivium', 'SIDE-cosmo'))), pin_ok))
     ME = map_entries()
     ft = io.open(rel(FINDBANK), encoding='utf-8').read()
-    cbes = ['## (c) BESIDE IT ((R391)(6)(b), (7)): tools/refcompare.py NOT RUN; THE REFERENCE LINES v7.0`S BUT FOR THE MATHLIB LINE (THE CONTROL ABOVE); '
+    cbes = ['## (c) BESIDE IT ((R391)(6)(b), (7)): tools/refcompare.py NOT RUN; THE REFERENCE LINES v7.0`S BUT FOR THE MATHLIB LINE, THE EDITION`S '
+            'VERSION LINE BENEATH THEM SET APART (THE CONTROL ABOVE); '
             'THE MATHLIB LINE BESIDE THE TABLE OF PINS AND data/b780_pins.txt; BLOCK [MAP] OF (R390) (data/b780_texts.txt :%d-:%d) AS b780 READ IT, EACH '
             'ENTRY BESIDE v7.1`S LINES NAMING ITS WORK AND THE ROW IT NAMES, for the seat`s hand read: ENTRIES %d (REFERENCE %d, EPIGRAPH %d, '
             'WITHDRAWN %d) ; REFERENCE LINES IN v7.1 %d' % (MAP_AT[0], MAP_AT[1], len(ME), sum(1 for e in ME if e[0] == 'REFERENCE'),
