@@ -784,6 +784,7 @@ REQUIRED_BANKS = ('data/b782_author_words_preseal.txt',                         
                   'data/b782_annotation.txt', 'data/b782_annotation.json',                                  # ### Component 1, (4): [A1] and [A2] by tools/b782_facts.py annot write (17:58:57Z), PLACE-papers d12796d6
                   'data/b782_annotation_readback.txt',                                                      # ### Component 1, (4): each line read back at the papers' remote (18:01:48Z)
                   'data/b782_editions.txt', 'data/b782_editions.json',                                      # ### Component 2, (5): the six editions by tools/b782_keys.py write (18:06:32Z), PLACE-papers fa71f577
+                  'data/b782_ledgers.txt', 'data/b782_ledgers.json',                                        # ### Component 2, (5)(f): six REGISTRY blocks by tools/b782_ledgers.py write (18:13:3xZ), PLACE-papers 7df5c94c
                   # ### each later bank of step zero and Components 1 to 4 is named here by the Edit tool after its tool has written it, never before ((R392)(2); b782, 2026-12-05)
                   # ### the template's standing banks follow the slot (checks.tpl :226-:227), the tuple closed there
 #⟪END⟫
