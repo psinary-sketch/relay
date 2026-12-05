@@ -802,6 +802,7 @@ REQUIRED_BANKS = ('data/b782_author_words_preseal.txt',                         
                   'data/b782_gate_PAIR.txt',                                                                # ### Component 3, gate 4, (6)(b): lines (a) to (e) whole
                   'data/b782_sweep_PAIR.txt',                                                               # ### Component 3, gate 4, (6)(b) line (e): the sweep against the 14 papers inside
                   'data/b782_gate_read_PAIR.txt',                                                           # ### Component 3, gate 4: the seat's read, 5 items, two outside the author's word for gates 2 to 6
+                  'data/b782_put_4.json',                                                                   # ### Component 3, (6)(d): gate 4's question (19:44:43Z), answered Enter v1.1 with one change (19:49:43Z), in the answers pair
                   # ### each later bank of step zero and Components 1 to 4 is named here by the Edit tool after its tool has written it, never before ((R392)(2); b782, 2026-12-05)
                   # ### the template's standing banks follow the slot (checks.tpl :226-:227), the tuple closed there
 #⟪END⟫
