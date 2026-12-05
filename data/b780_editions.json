@@ -1,0 +1,2892 @@
+{
+ "act": "b780",
+ "at": "2026-12-05T08:33:00Z",
+ "pp_head": "e74fd5bebbd91035c853dd7d1a2fd36162eeb502",
+ "part2_sha256": "f3ca01703a82fd4bb0c270476f4a33f1919d5b16962727bd610a5df057d0ff81",
+ "controls": [
+  [
+   "part 2 at its delivered bytes (173721 bytes, sha256 f3ca01703a82fd4b; wanted 173721, f3ca01703a82fd4b)",
+   true
+  ],
+  [
+   "part 2 parsed: 1 edition lines, 1 heads, 270 keys, 2 kinds, ids unique True, text outside the keys and heads 0 characters",
+   true
+  ],
+  [
+   "the papers in (5)`s order (part 2`s): the edition lines IN ORDER, the heads IN ORDER",
+   true
+  ],
+  [
+   "each paper`s keys as its edition line counts them (270/270)",
+   true
+  ],
+  [
+   "each source at the papers` HEAD e74fd5be at part 2`s size and sha256, no CR, clean in the tree: 1 of 1",
+   true
+  ],
+  [
+   "the edition`s name absent at HEAD and in the tree: 1 of 1",
+   true
+  ],
+  [
+   "day1/A_Place_to_Stand.md, the file with no version in its name, at the papers` HEAD and clean in the tree, not edited ((4)(a)): CLEAN",
+   true
+  ],
+  [
+   "each key found once but those returned under (5)(d): returned under (5)(b) none",
+   true
+  ],
+  [
+   "THE COMPOSITION WITH EVERY KEY at part 2`s size and sha256: 1 of 1",
+   true
+  ],
+  [
+   "(5): the finder`s foot reads FOUND 10 ; NOT ENTERED 0 (data/b780_sources_find.txt), so no reference line rests on a row not entered: FOUND 10 ; NOT ENTERED 0 ;",
+   true
+  ],
+  [
+   "(4)(e): the pins bank read before the edition is written (data/b780_pins.txt), its foot present; a differing row writes the edition all the same and is an item at the gate: READ",
+   true
+  ],
+  [
+   "the version keys: dated 2026-12-05, the new as each edition`s name and above the source`s, the old as the source`s name (OK 2)",
+   true
+  ],
+  [
+   "the author`s identifiers, the account and a host`s address: no count risen from source to edition (5 read, never printed; risen 0)",
+   true
+  ],
+  [
+   "the card`s screens: no edition flags more lines than its source (0/0)",
+   true
+  ],
+  [
+   "PLANTED: one character added to a NEW of the paper`s first key moves the composition off part 2`s digest (True)",
+   true
+  ],
+  [
+   "PLANTED: the paper`s second key with its anchor lengthened is returned with count 0 (True)",
+   true
+  ],
+  [
+   "SYNTHETIC: REMOVE-LINE between two blank lines takes the blank after it",
+   true
+  ],
+  [
+   "SYNTHETIC: REMOVE-LINE in a run of lines takes its line alone",
+   true
+  ],
+  [
+   "SYNTHETIC: INSERT-AFTER a line followed by a blank line goes after a blank line",
+   true
+  ],
+  [
+   "SYNTHETIC: INSERT-AFTER a table row goes straight after it",
+   true
+  ],
+  [
+   "SYNTHETIC: INSERT-AFTER the last row of a table, a blank line after it, goes straight after it",
+   true
+  ],
+  [
+   "SYNTHETIC: INSERT-BEFORE goes straight before",
+   true
+  ],
+  [
+   "SYNTHETIC: PARAGRAPH-AFTER adds a blank line and NEW",
+   true
+  ],
+  [
+   "SYNTHETIC: APPEND-TO-LINE adds a space and NEW",
+   true
+  ],
+  [
+   "SYNTHETIC: REPLACE-LINE with two lines of NEW",
+   true
+  ],
+  [
+   "SYNTHETIC: a line kind falls back to a run inside one line",
+   true
+  ],
+  [
+   "SYNTHETIC: REPLACE-PART across lines",
+   true
+  ],
+  [
+   "SYNTHETIC: an anchor not in the text is returned with count 0 (count 0, wanted 0)",
+   true
+  ],
+  [
+   "SYNTHETIC: an anchor found more than once is returned with its count (count 3, wanted 3)",
+   true
+  ],
+  [
+   "SYNTHETIC: a line kind opening two lines is returned (count 3, wanted 3)",
+   true
+  ],
+  [
+   "PLANTED VERSION: three parts, the new above the old, dated 2026-12-05, read OK (True)",
+   true
+  ],
+  [
+   "PLANTED VERSION: a major step in two parts (v3.0 to v4.0) read OK (True)",
+   true
+  ],
+  [
+   "PLANTED VERSION: a NEW dated the day before read NOT OK (False)",
+   true
+  ],
+  [
+   "PLANTED VERSION: a new version not above the old read NOT OK (False)",
+   true
+  ],
+  [
+   "PLANTED VERSION: a NEW not the edition`s name read NOT OK (False)",
+   true
+  ],
+  [
+   "PLANTED VERSION: no version key read NOT OK (False)",
+   true
+  ]
+ ],
+ "papers": [
+  {
+   "source": "day1/A_Place_to_Stand_v6_1.md",
+   "edition": "day1/A_Place_to_Stand_v7_0.md",
+   "keys": 270,
+   "named_keys": 270,
+   "src_bytes": 274613,
+   "src_sha": "7f6773f395fdf2c48a3e02b54bbc699d999730f4cecf9f5cc8797258502dbad6",
+   "src_confirmed": true,
+   "src_clean": true,
+   "edition_absent": true,
+   "want_bytes": 293054,
+   "want_sha": "b695347e7a4a9d76df39efffe70e1b3c7ca40ee4800e9f09608e013a0b019519",
+   "full_bytes": 293054,
+   "full_sha": "b695347e7a4a9d76df39efffe70e1b3c7ca40ee4800e9f09608e013a0b019519",
+   "full_returned": [],
+   "full_equal": true,
+   "returned_only": null,
+   "comp_bytes": 293054,
+   "comp_sha": "b695347e7a4a9d76df39efffe70e1b3c7ca40ee4800e9f09608e013a0b019519",
+   "comp_lines": 2334,
+   "src_lines": 2275,
+   "rows": [
+    {
+     "id": "B70-V1",
+     "kind": "REPLACE-PART",
+     "at": 9,
+     "count": 1,
+     "line": 11,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-V2",
+     "kind": "REPLACE-PART",
+     "at": 12,
+     "count": 1,
+     "line": 2265,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-001",
+     "kind": "REPLACE-PART",
+     "at": 15,
+     "count": 1,
+     "line": 16,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-002",
+     "kind": "REPLACE-PART",
+     "at": 28,
+     "count": 1,
+     "line": 25,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-003",
+     "kind": "REPLACE-PART",
+     "at": 35,
+     "count": 1,
+     "line": 27,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-004",
+     "kind": "REPLACE-PART",
+     "at": 38,
+     "count": 1,
+     "line": 29,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-005",
+     "kind": "REPLACE-PART",
+     "at": 45,
+     "count": 1,
+     "line": 31,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-006",
+     "kind": "REPLACE-PART",
+     "at": 52,
+     "count": 1,
+     "line": 33,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-007",
+     "kind": "REPLACE-PART",
+     "at": 55,
+     "count": 1,
+     "line": 41,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-008",
+     "kind": "REPLACE-PART",
+     "at": 62,
+     "count": 1,
+     "line": 43,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-009",
+     "kind": "REPLACE-PART",
+     "at": 69,
+     "count": 1,
+     "line": 46,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-010",
+     "kind": "REPLACE-PART",
+     "at": 76,
+     "count": 1,
+     "line": 48,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-011",
+     "kind": "REPLACE-PART",
+     "at": 81,
+     "count": 1,
+     "line": 49,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-012",
+     "kind": "REPLACE-PART",
+     "at": 94,
+     "count": 1,
+     "line": 52,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-013",
+     "kind": "REPLACE-LINE",
+     "at": 104,
+     "count": 1,
+     "line": 67,
+     "how": "opens a line",
+     "ctx": "before blank, after blank",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-014",
+     "kind": "REPLACE-PART",
+     "at": 107,
+     "count": 1,
+     "line": 69,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-015",
+     "kind": "REPLACE-PART",
+     "at": 118,
+     "count": 1,
+     "line": 69,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-016",
+     "kind": "REPLACE-PART",
+     "at": 141,
+     "count": 1,
+     "line": 97,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-017",
+     "kind": "REPLACE-PART",
+     "at": 148,
+     "count": 1,
+     "line": 99,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-018",
+     "kind": "REPLACE-PART",
+     "at": 155,
+     "count": 1,
+     "line": 105,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-019",
+     "kind": "REPLACE-PART",
+     "at": 158,
+     "count": 1,
+     "line": 110,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-020",
+     "kind": "REPLACE-PART",
+     "at": 161,
+     "count": 1,
+     "line": 171,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-021",
+     "kind": "REPLACE-PART",
+     "at": 179,
+     "count": 1,
+     "line": 177,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-022",
+     "kind": "REPLACE-PART",
+     "at": 190,
+     "count": 1,
+     "line": 179,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-023",
+     "kind": "REPLACE-PART",
+     "at": 201,
+     "count": 1,
+     "line": 181,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-024",
+     "kind": "REPLACE-PART",
+     "at": 214,
+     "count": 1,
+     "line": 183,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-025",
+     "kind": "REPLACE-PART",
+     "at": 225,
+     "count": 1,
+     "line": 185,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-026",
+     "kind": "REPLACE-PART",
+     "at": 236,
+     "count": 1,
+     "line": 187,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-027",
+     "kind": "REPLACE-PART",
+     "at": 247,
+     "count": 1,
+     "line": 189,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-028",
+     "kind": "REPLACE-PART",
+     "at": 258,
+     "count": 1,
+     "line": 191,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-029",
+     "kind": "REPLACE-PART",
+     "at": 281,
+     "count": 1,
+     "line": 197,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-030",
+     "kind": "REPLACE-PART",
+     "at": 288,
+     "count": 1,
+     "line": 200,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-031",
+     "kind": "REPLACE-PART",
+     "at": 295,
+     "count": 1,
+     "line": 202,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-032",
+     "kind": "REPLACE-PART",
+     "at": 302,
+     "count": 1,
+     "line": 204,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-033",
+     "kind": "REPLACE-PART",
+     "at": 309,
+     "count": 1,
+     "line": 204,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-034",
+     "kind": "REPLACE-PART",
+     "at": 325,
+     "count": 1,
+     "line": 206,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-035",
+     "kind": "REPLACE-PART",
+     "at": 336,
+     "count": 1,
+     "line": 208,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-036",
+     "kind": "REPLACE-PART",
+     "at": 347,
+     "count": 1,
+     "line": 210,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-037",
+     "kind": "REPLACE-PART",
+     "at": 358,
+     "count": 1,
+     "line": 212,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-038",
+     "kind": "REPLACE-PART",
+     "at": 371,
+     "count": 1,
+     "line": 216,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-039",
+     "kind": "REPLACE-PART",
+     "at": 382,
+     "count": 1,
+     "line": 218,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-040",
+     "kind": "REPLACE-PART",
+     "at": 399,
+     "count": 1,
+     "line": 226,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-041",
+     "kind": "REPLACE-PART",
+     "at": 408,
+     "count": 1,
+     "line": 231,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-042",
+     "kind": "REPLACE-PART",
+     "at": 415,
+     "count": 1,
+     "line": 233,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-043",
+     "kind": "REPLACE-PART",
+     "at": 422,
+     "count": 1,
+     "line": 233,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-044",
+     "kind": "REPLACE-PART",
+     "at": 433,
+     "count": 1,
+     "line": 235,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-045",
+     "kind": "REPLACE-PART",
+     "at": 444,
+     "count": 1,
+     "line": 237,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-046",
+     "kind": "REPLACE-PART",
+     "at": 473,
+     "count": 1,
+     "line": 241,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-047",
+     "kind": "REPLACE-PART",
+     "at": 484,
+     "count": 1,
+     "line": 243,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-048",
+     "kind": "REPLACE-PART",
+     "at": 495,
+     "count": 1,
+     "line": 245,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-049",
+     "kind": "REPLACE-PART",
+     "at": 506,
+     "count": 1,
+     "line": 247,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-050",
+     "kind": "REPLACE-PART",
+     "at": 521,
+     "count": 1,
+     "line": 253,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-051",
+     "kind": "REPLACE-PART",
+     "at": 532,
+     "count": 1,
+     "line": 257,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-052",
+     "kind": "REPLACE-PART",
+     "at": 539,
+     "count": 1,
+     "line": 263,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-053",
+     "kind": "REPLACE-PART",
+     "at": 546,
+     "count": 1,
+     "line": 269,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-054",
+     "kind": "REPLACE-PART",
+     "at": 553,
+     "count": 1,
+     "line": 269,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-055",
+     "kind": "REPLACE-PART",
+     "at": 570,
+     "count": 1,
+     "line": 281,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-056",
+     "kind": "REPLACE-PART",
+     "at": 573,
+     "count": 1,
+     "line": 281,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-057",
+     "kind": "REPLACE-PART",
+     "at": 584,
+     "count": 1,
+     "line": 283,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-058",
+     "kind": "REPLACE-PART",
+     "at": 595,
+     "count": 1,
+     "line": 285,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-059",
+     "kind": "REPLACE-PART",
+     "at": 606,
+     "count": 1,
+     "line": 287,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-060",
+     "kind": "REPLACE-PART",
+     "at": 617,
+     "count": 1,
+     "line": 289,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-061",
+     "kind": "REPLACE-PART",
+     "at": 628,
+     "count": 1,
+     "line": 291,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-062",
+     "kind": "REPLACE-PART",
+     "at": 684,
+     "count": 1,
+     "line": 297,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-063",
+     "kind": "REPLACE-PART",
+     "at": 689,
+     "count": 1,
+     "line": 301,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-064",
+     "kind": "REPLACE-PART",
+     "at": 706,
+     "count": 1,
+     "line": 309,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-065",
+     "kind": "REPLACE-PART",
+     "at": 721,
+     "count": 1,
+     "line": 311,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-066",
+     "kind": "REPLACE-PART",
+     "at": 734,
+     "count": 1,
+     "line": 317,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-067",
+     "kind": "REPLACE-PART",
+     "at": 741,
+     "count": 1,
+     "line": 319,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-068",
+     "kind": "REPLACE-PART",
+     "at": 748,
+     "count": 1,
+     "line": 319,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-069",
+     "kind": "REPLACE-PART",
+     "at": 759,
+     "count": 1,
+     "line": 321,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-070",
+     "kind": "REPLACE-PART",
+     "at": 770,
+     "count": 1,
+     "line": 323,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-071",
+     "kind": "REPLACE-PART",
+     "at": 781,
+     "count": 1,
+     "line": 325,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-072",
+     "kind": "REPLACE-PART",
+     "at": 792,
+     "count": 1,
+     "line": 327,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-073",
+     "kind": "REPLACE-PART",
+     "at": 806,
+     "count": 1,
+     "line": 329,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-074",
+     "kind": "REPLACE-PART",
+     "at": 841,
+     "count": 1,
+     "line": 339,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-075",
+     "kind": "REPLACE-PART",
+     "at": 848,
+     "count": 1,
+     "line": 354,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-076",
+     "kind": "REPLACE-PART",
+     "at": 855,
+     "count": 1,
+     "line": 364,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-077",
+     "kind": "REPLACE-PART",
+     "at": 860,
+     "count": 1,
+     "line": 414,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-078",
+     "kind": "REPLACE-PART",
+     "at": 863,
+     "count": 1,
+     "line": 416,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-079",
+     "kind": "REPLACE-PART",
+     "at": 870,
+     "count": 1,
+     "line": 420,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-080",
+     "kind": "REPLACE-PART",
+     "at": 877,
+     "count": 1,
+     "line": 424,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-081",
+     "kind": "REPLACE-PART",
+     "at": 882,
+     "count": 1,
+     "line": 440,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-082",
+     "kind": "REPLACE-PART",
+     "at": 885,
+     "count": 1,
+     "line": 443,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-083",
+     "kind": "REPLACE-PART",
+     "at": 888,
+     "count": 1,
+     "line": 449,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-084",
+     "kind": "REPLACE-PART",
+     "at": 895,
+     "count": 1,
+     "line": 461,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-085",
+     "kind": "REPLACE-PART",
+     "at": 898,
+     "count": 1,
+     "line": 475,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-086",
+     "kind": "REPLACE-PART",
+     "at": 901,
+     "count": 1,
+     "line": 475,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-087",
+     "kind": "REPLACE-PART",
+     "at": 912,
+     "count": 1,
+     "line": 477,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-088",
+     "kind": "REPLACE-PART",
+     "at": 930,
+     "count": 1,
+     "line": 479,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-089",
+     "kind": "REPLACE-PART",
+     "at": 947,
+     "count": 1,
+     "line": 491,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-090",
+     "kind": "REPLACE-PART",
+     "at": 954,
+     "count": 1,
+     "line": 498,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-091",
+     "kind": "REPLACE-PART",
+     "at": 959,
+     "count": 1,
+     "line": 503,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-092",
+     "kind": "REPLACE-PART",
+     "at": 962,
+     "count": 1,
+     "line": 523,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-093",
+     "kind": "REPLACE-PART",
+     "at": 969,
+     "count": 1,
+     "line": 523,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-094",
+     "kind": "REPLACE-PART",
+     "at": 980,
+     "count": 1,
+     "line": 525,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-095",
+     "kind": "REPLACE-PART",
+     "at": 991,
+     "count": 1,
+     "line": 527,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-096",
+     "kind": "REPLACE-PART",
+     "at": 1008,
+     "count": 1,
+     "line": 547,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-097",
+     "kind": "REPLACE-PART",
+     "at": 1015,
+     "count": 1,
+     "line": 547,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-098",
+     "kind": "REPLACE-PART",
+     "at": 1026,
+     "count": 1,
+     "line": 551,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-099",
+     "kind": "REPLACE-PART",
+     "at": 1033,
+     "count": 1,
+     "line": 551,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-100",
+     "kind": "REPLACE-PART",
+     "at": 1044,
+     "count": 1,
+     "line": 553,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-101",
+     "kind": "REPLACE-PART",
+     "at": 1055,
+     "count": 1,
+     "line": 555,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-102",
+     "kind": "REPLACE-PART",
+     "at": 1070,
+     "count": 1,
+     "line": 561,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-103",
+     "kind": "REPLACE-PART",
+     "at": 1077,
+     "count": 1,
+     "line": 563,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-104",
+     "kind": "REPLACE-PART",
+     "at": 1080,
+     "count": 1,
+     "line": 565,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-105",
+     "kind": "REPLACE-PART",
+     "at": 1087,
+     "count": 1,
+     "line": 577,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-106",
+     "kind": "REPLACE-PART",
+     "at": 1094,
+     "count": 1,
+     "line": 590,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-107",
+     "kind": "REPLACE-PART",
+     "at": 1101,
+     "count": 1,
+     "line": 596,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-108",
+     "kind": "REPLACE-PART",
+     "at": 1104,
+     "count": 1,
+     "line": 607,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-109",
+     "kind": "REPLACE-PART",
+     "at": 1115,
+     "count": 1,
+     "line": 615,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-110",
+     "kind": "REPLACE-PART",
+     "at": 1126,
+     "count": 1,
+     "line": 617,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-111",
+     "kind": "REPLACE-PART",
+     "at": 1137,
+     "count": 1,
+     "line": 631,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-112",
+     "kind": "REPLACE-PART",
+     "at": 1144,
+     "count": 1,
+     "line": 631,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-113",
+     "kind": "REPLACE-PART",
+     "at": 1159,
+     "count": 1,
+     "line": 639,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-114",
+     "kind": "REPLACE-PART",
+     "at": 1170,
+     "count": 1,
+     "line": 643,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-115",
+     "kind": "REPLACE-PART",
+     "at": 1177,
+     "count": 1,
+     "line": 649,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-116",
+     "kind": "REPLACE-LINE",
+     "at": 1184,
+     "count": 1,
+     "line": 671,
+     "how": "opens a line",
+     "ctx": "before blank, after blank",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-117",
+     "kind": "REPLACE-PART",
+     "at": 1187,
+     "count": 1,
+     "line": 697,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-118",
+     "kind": "REPLACE-PART",
+     "at": 1202,
+     "count": 1,
+     "line": 711,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-119",
+     "kind": "REPLACE-PART",
+     "at": 1209,
+     "count": 1,
+     "line": 711,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-120",
+     "kind": "REPLACE-PART",
+     "at": 1216,
+     "count": 1,
+     "line": 724,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-121",
+     "kind": "REPLACE-PART",
+     "at": 1219,
+     "count": 1,
+     "line": 731,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-122",
+     "kind": "REPLACE-PART",
+     "at": 1226,
+     "count": 1,
+     "line": 737,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-123",
+     "kind": "REPLACE-PART",
+     "at": 1229,
+     "count": 1,
+     "line": 747,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-124",
+     "kind": "REPLACE-PART",
+     "at": 1236,
+     "count": 1,
+     "line": 775,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-125",
+     "kind": "REPLACE-PART",
+     "at": 1239,
+     "count": 1,
+     "line": 785,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-126",
+     "kind": "REPLACE-PART",
+     "at": 1246,
+     "count": 1,
+     "line": 785,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-127",
+     "kind": "REPLACE-PART",
+     "at": 1257,
+     "count": 1,
+     "line": 787,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-128",
+     "kind": "REPLACE-PART",
+     "at": 1278,
+     "count": 1,
+     "line": 797,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-129",
+     "kind": "REPLACE-PART",
+     "at": 1285,
+     "count": 1,
+     "line": 806,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-130",
+     "kind": "REPLACE-PART",
+     "at": 1292,
+     "count": 1,
+     "line": 821,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-131",
+     "kind": "REPLACE-PART",
+     "at": 1303,
+     "count": 1,
+     "line": 845,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-132",
+     "kind": "REPLACE-PART",
+     "at": 1306,
+     "count": 1,
+     "line": 883,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-133",
+     "kind": "REPLACE-PART",
+     "at": 1313,
+     "count": 1,
+     "line": 885,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-134",
+     "kind": "REPLACE-PART",
+     "at": 1316,
+     "count": 1,
+     "line": 905,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-135",
+     "kind": "REPLACE-PART",
+     "at": 1323,
+     "count": 1,
+     "line": 912,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-136",
+     "kind": "REPLACE-PART",
+     "at": 1330,
+     "count": 1,
+     "line": 924,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-137",
+     "kind": "REPLACE-PART",
+     "at": 1341,
+     "count": 1,
+     "line": 932,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-138",
+     "kind": "REPLACE-PART",
+     "at": 1348,
+     "count": 1,
+     "line": 936,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-139",
+     "kind": "REPLACE-PART",
+     "at": 1359,
+     "count": 1,
+     "line": 956,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-140",
+     "kind": "REPLACE-PART",
+     "at": 1368,
+     "count": 1,
+     "line": 975,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-141",
+     "kind": "REPLACE-PART",
+     "at": 1379,
+     "count": 1,
+     "line": 985,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-142",
+     "kind": "REPLACE-PART",
+     "at": 1382,
+     "count": 1,
+     "line": 991,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-143",
+     "kind": "REPLACE-PART",
+     "at": 1385,
+     "count": 1,
+     "line": 1003,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-144",
+     "kind": "REPLACE-PART",
+     "at": 1392,
+     "count": 1,
+     "line": 1007,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-145",
+     "kind": "REPLACE-PART",
+     "at": 1399,
+     "count": 1,
+     "line": 1013,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-146",
+     "kind": "REPLACE-PART",
+     "at": 1410,
+     "count": 1,
+     "line": 1042,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-147",
+     "kind": "REPLACE-PART",
+     "at": 1413,
+     "count": 1,
+     "line": 1066,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-148",
+     "kind": "REPLACE-PART",
+     "at": 1416,
+     "count": 1,
+     "line": 1068,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-149",
+     "kind": "REPLACE-PART",
+     "at": 1419,
+     "count": 1,
+     "line": 1078,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-150",
+     "kind": "REPLACE-PART",
+     "at": 1424,
+     "count": 1,
+     "line": 1081,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-151",
+     "kind": "REPLACE-PART",
+     "at": 1429,
+     "count": 1,
+     "line": 1102,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-152",
+     "kind": "REPLACE-PART",
+     "at": 1432,
+     "count": 1,
+     "line": 1110,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-153",
+     "kind": "REPLACE-PART",
+     "at": 1439,
+     "count": 1,
+     "line": 1110,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-154",
+     "kind": "REPLACE-PART",
+     "at": 1455,
+     "count": 1,
+     "line": 1114,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-155",
+     "kind": "REPLACE-PART",
+     "at": 1466,
+     "count": 1,
+     "line": 1118,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-156",
+     "kind": "REPLACE-PART",
+     "at": 1469,
+     "count": 1,
+     "line": 1118,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-157",
+     "kind": "REPLACE-PART",
+     "at": 1480,
+     "count": 1,
+     "line": 1120,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-158",
+     "kind": "REPLACE-PART",
+     "at": 1491,
+     "count": 1,
+     "line": 1122,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-159",
+     "kind": "REPLACE-PART",
+     "at": 1502,
+     "count": 1,
+     "line": 1124,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-160",
+     "kind": "REPLACE-PART",
+     "at": 1513,
+     "count": 1,
+     "line": 1126,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-161",
+     "kind": "REPLACE-PART",
+     "at": 1524,
+     "count": 1,
+     "line": 1128,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-162",
+     "kind": "REPLACE-PART",
+     "at": 1535,
+     "count": 1,
+     "line": 1130,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-163",
+     "kind": "REPLACE-PART",
+     "at": 1546,
+     "count": 1,
+     "line": 1132,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-164",
+     "kind": "REPLACE-PART",
+     "at": 1566,
+     "count": 1,
+     "line": 1138,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-165",
+     "kind": "REPLACE-PART",
+     "at": 1573,
+     "count": 1,
+     "line": 1138,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-166",
+     "kind": "REPLACE-PART",
+     "at": 1584,
+     "count": 1,
+     "line": 1140,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-167",
+     "kind": "REPLACE-PART",
+     "at": 1595,
+     "count": 1,
+     "line": 1142,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-168",
+     "kind": "REPLACE-PART",
+     "at": 1604,
+     "count": 1,
+     "line": 1148,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-169",
+     "kind": "REPLACE-PART",
+     "at": 1607,
+     "count": 1,
+     "line": 1162,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-170",
+     "kind": "REPLACE-PART",
+     "at": 1620,
+     "count": 1,
+     "line": 1170,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-171",
+     "kind": "REPLACE-PART",
+     "at": 1623,
+     "count": 1,
+     "line": 1173,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-172",
+     "kind": "REPLACE-PART",
+     "at": 1634,
+     "count": 1,
+     "line": 1179,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-173",
+     "kind": "REPLACE-PART",
+     "at": 1637,
+     "count": 1,
+     "line": 1179,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-174",
+     "kind": "REPLACE-PART",
+     "at": 1644,
+     "count": 1,
+     "line": 1183,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-175",
+     "kind": "REPLACE-PART",
+     "at": 1647,
+     "count": 1,
+     "line": 1200,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-176",
+     "kind": "REPLACE-PART",
+     "at": 1652,
+     "count": 1,
+     "line": 1204,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-177",
+     "kind": "REPLACE-PART",
+     "at": 1655,
+     "count": 1,
+     "line": 1255,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-178",
+     "kind": "REPLACE-PART",
+     "at": 1662,
+     "count": 1,
+     "line": 1275,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-179",
+     "kind": "REPLACE-PART",
+     "at": 1665,
+     "count": 1,
+     "line": 1283,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-180",
+     "kind": "REPLACE-PART",
+     "at": 1668,
+     "count": 1,
+     "line": 1295,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-181",
+     "kind": "REPLACE-PART",
+     "at": 1675,
+     "count": 1,
+     "line": 1329,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-182",
+     "kind": "REPLACE-PART",
+     "at": 1682,
+     "count": 1,
+     "line": 1338,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-183",
+     "kind": "REPLACE-PART",
+     "at": 1687,
+     "count": 1,
+     "line": 1371,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-184",
+     "kind": "REPLACE-PART",
+     "at": 1690,
+     "count": 1,
+     "line": 1377,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-185",
+     "kind": "REPLACE-PART",
+     "at": 1693,
+     "count": 1,
+     "line": 1379,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-186",
+     "kind": "REPLACE-PART",
+     "at": 1696,
+     "count": 1,
+     "line": 1381,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-187",
+     "kind": "REPLACE-PART",
+     "at": 1707,
+     "count": 1,
+     "line": 1395,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-188",
+     "kind": "REPLACE-PART",
+     "at": 1720,
+     "count": 1,
+     "line": 1453,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-189",
+     "kind": "REPLACE-PART",
+     "at": 1723,
+     "count": 1,
+     "line": 1461,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-190",
+     "kind": "REPLACE-PART",
+     "at": 1732,
+     "count": 1,
+     "line": 1472,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-191",
+     "kind": "REPLACE-PART",
+     "at": 1739,
+     "count": 1,
+     "line": 1472,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-192",
+     "kind": "REPLACE-PART",
+     "at": 1746,
+     "count": 1,
+     "line": 1474,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-193",
+     "kind": "REPLACE-PART",
+     "at": 1753,
+     "count": 1,
+     "line": 1486,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-194",
+     "kind": "REPLACE-PART",
+     "at": 1756,
+     "count": 1,
+     "line": 1503,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-195",
+     "kind": "REPLACE-PART",
+     "at": 1767,
+     "count": 1,
+     "line": 1507,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-196",
+     "kind": "REPLACE-PART",
+     "at": 1778,
+     "count": 1,
+     "line": 1509,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-197",
+     "kind": "REPLACE-PART",
+     "at": 1789,
+     "count": 1,
+     "line": 1511,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-198",
+     "kind": "REPLACE-PART",
+     "at": 1800,
+     "count": 1,
+     "line": 1513,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-199",
+     "kind": "REPLACE-PART",
+     "at": 1811,
+     "count": 1,
+     "line": 1515,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-200",
+     "kind": "REPLACE-PART",
+     "at": 1822,
+     "count": 1,
+     "line": 1517,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-201",
+     "kind": "REPLACE-PART",
+     "at": 1833,
+     "count": 1,
+     "line": 1519,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-202",
+     "kind": "REPLACE-PART",
+     "at": 1844,
+     "count": 1,
+     "line": 1521,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-203",
+     "kind": "REPLACE-PART",
+     "at": 1855,
+     "count": 1,
+     "line": 1523,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-204",
+     "kind": "REPLACE-PART",
+     "at": 1866,
+     "count": 1,
+     "line": 1529,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-205",
+     "kind": "REPLACE-PART",
+     "at": 1877,
+     "count": 1,
+     "line": 1535,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-206",
+     "kind": "REPLACE-PART",
+     "at": 1880,
+     "count": 1,
+     "line": 1537,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-207",
+     "kind": "REPLACE-PART",
+     "at": 1887,
+     "count": 1,
+     "line": 1543,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-208",
+     "kind": "REPLACE-PART",
+     "at": 1894,
+     "count": 1,
+     "line": 1564,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-209",
+     "kind": "REPLACE-PART",
+     "at": 1897,
+     "count": 1,
+     "line": 1581,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-210",
+     "kind": "REPLACE-PART",
+     "at": 1904,
+     "count": 1,
+     "line": 1587,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-211",
+     "kind": "REPLACE-PART",
+     "at": 1907,
+     "count": 1,
+     "line": 1589,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-212",
+     "kind": "REPLACE-PART",
+     "at": 1914,
+     "count": 1,
+     "line": 1593,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-213",
+     "kind": "REPLACE-PART",
+     "at": 1917,
+     "count": 1,
+     "line": 1642,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-214",
+     "kind": "REPLACE-PART",
+     "at": 1928,
+     "count": 1,
+     "line": 1648,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-215",
+     "kind": "REPLACE-PART",
+     "at": 1935,
+     "count": 1,
+     "line": 1648,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-216",
+     "kind": "REPLACE-PART",
+     "at": 1946,
+     "count": 1,
+     "line": 1652,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-217",
+     "kind": "REPLACE-PART",
+     "at": 1949,
+     "count": 1,
+     "line": 1654,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-218",
+     "kind": "REPLACE-PART",
+     "at": 1956,
+     "count": 1,
+     "line": 1658,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-219",
+     "kind": "REPLACE-PART",
+     "at": 1959,
+     "count": 1,
+     "line": 1666,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-220",
+     "kind": "REPLACE-PART",
+     "at": 1968,
+     "count": 1,
+     "line": 1682,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-221",
+     "kind": "REPLACE-PART",
+     "at": 1980,
+     "count": 1,
+     "line": 1684,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-222",
+     "kind": "REPLACE-PART",
+     "at": 1991,
+     "count": 1,
+     "line": 1703,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-223",
+     "kind": "REPLACE-PART",
+     "at": 1998,
+     "count": 1,
+     "line": 1716,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-224",
+     "kind": "REPLACE-PART",
+     "at": 2005,
+     "count": 1,
+     "line": 1731,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-225",
+     "kind": "REPLACE-PART",
+     "at": 2012,
+     "count": 1,
+     "line": 1739,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-226",
+     "kind": "REPLACE-PART",
+     "at": 2015,
+     "count": 1,
+     "line": 1751,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-227",
+     "kind": "REPLACE-PART",
+     "at": 2140,
+     "count": 1,
+     "line": 1881,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-228",
+     "kind": "REPLACE-PART",
+     "at": 2147,
+     "count": 1,
+     "line": 1885,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-229",
+     "kind": "REPLACE-PART",
+     "at": 2150,
+     "count": 1,
+     "line": 1905,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-230",
+     "kind": "REPLACE-PART",
+     "at": 2153,
+     "count": 1,
+     "line": 1909,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-231",
+     "kind": "REPLACE-PART",
+     "at": 2156,
+     "count": 1,
+     "line": 1945,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-232",
+     "kind": "REPLACE-PART",
+     "at": 2159,
+     "count": 1,
+     "line": 1968,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-233",
+     "kind": "REPLACE-PART",
+     "at": 2175,
+     "count": 1,
+     "line": 1986,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-234",
+     "kind": "REPLACE-PART",
+     "at": 2178,
+     "count": 1,
+     "line": 1993,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-235",
+     "kind": "REPLACE-PART",
+     "at": 2185,
+     "count": 1,
+     "line": 1997,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-236",
+     "kind": "REPLACE-PART",
+     "at": 2190,
+     "count": 1,
+     "line": 2009,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-237",
+     "kind": "REPLACE-PART",
+     "at": 2195,
+     "count": 1,
+     "line": 2022,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-238",
+     "kind": "REPLACE-PART",
+     "at": 2206,
+     "count": 1,
+     "line": 2028,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-239",
+     "kind": "REPLACE-PART",
+     "at": 2209,
+     "count": 1,
+     "line": 2034,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-240",
+     "kind": "REPLACE-PART",
+     "at": 2214,
+     "count": 1,
+     "line": 2037,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-241",
+     "kind": "REPLACE-PART",
+     "at": 2225,
+     "count": 1,
+     "line": 2049,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-242",
+     "kind": "REPLACE-PART",
+     "at": 2228,
+     "count": 1,
+     "line": 2061,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-243",
+     "kind": "REPLACE-PART",
+     "at": 2235,
+     "count": 1,
+     "line": 2070,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-244",
+     "kind": "REPLACE-PART",
+     "at": 2243,
+     "count": 1,
+     "line": 2075,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-245",
+     "kind": "REPLACE-PART",
+     "at": 2270,
+     "count": 1,
+     "line": 2109,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-246",
+     "kind": "REPLACE-PART",
+     "at": 2273,
+     "count": 1,
+     "line": 2123,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-247",
+     "kind": "REPLACE-PART",
+     "at": 2280,
+     "count": 1,
+     "line": 2125,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-248",
+     "kind": "REPLACE-PART",
+     "at": 2289,
+     "count": 1,
+     "line": 2133,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-249",
+     "kind": "REPLACE-PART",
+     "at": 2296,
+     "count": 1,
+     "line": 2141,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-250",
+     "kind": "REPLACE-PART",
+     "at": 2303,
+     "count": 1,
+     "line": 2143,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-251",
+     "kind": "REPLACE-PART",
+     "at": 2312,
+     "count": 1,
+     "line": 2149,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-252",
+     "kind": "REPLACE-PART",
+     "at": 2315,
+     "count": 1,
+     "line": 2153,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-253",
+     "kind": "REPLACE-PART",
+     "at": 2318,
+     "count": 1,
+     "line": 2157,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-254",
+     "kind": "REPLACE-PART",
+     "at": 2321,
+     "count": 1,
+     "line": 2171,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-255",
+     "kind": "REPLACE-PART",
+     "at": 2328,
+     "count": 1,
+     "line": 2173,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-256",
+     "kind": "REPLACE-PART",
+     "at": 2335,
+     "count": 1,
+     "line": 2185,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-257",
+     "kind": "REPLACE-PART",
+     "at": 2342,
+     "count": 1,
+     "line": 2189,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-258",
+     "kind": "REPLACE-PART",
+     "at": 2349,
+     "count": 1,
+     "line": 2193,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-259",
+     "kind": "REPLACE-PART",
+     "at": 2358,
+     "count": 1,
+     "line": 2201,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-260",
+     "kind": "REPLACE-PART",
+     "at": 2369,
+     "count": 1,
+     "line": 2228,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-261",
+     "kind": "REPLACE-PART",
+     "at": 2378,
+     "count": 1,
+     "line": 2244,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-262",
+     "kind": "REPLACE-PART",
+     "at": 2387,
+     "count": 1,
+     "line": 2248,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-263",
+     "kind": "REPLACE-PART",
+     "at": 2398,
+     "count": 1,
+     "line": 2256,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-264",
+     "kind": "REPLACE-PART",
+     "at": 2407,
+     "count": 1,
+     "line": 2266,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-265",
+     "kind": "REPLACE-PART",
+     "at": 2416,
+     "count": 1,
+     "line": 2282,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-266",
+     "kind": "REPLACE-PART",
+     "at": 2425,
+     "count": 1,
+     "line": 2288,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-267",
+     "kind": "REPLACE-PART",
+     "at": 2438,
+     "count": 1,
+     "line": 2302,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "B70-268",
+     "kind": "REPLACE-PART",
+     "at": 2449,
+     "count": 1,
+     "line": 2308,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    }
+   ],
+   "returned": [],
+   "returned_d": [],
+   "returned_b": [],
+   "ids_src": 3,
+   "ids_comp": 1,
+   "ids_risen": 0,
+   "screens_src": 0,
+   "screens_comp": 0,
+   "version_ok": true,
+   "version_keys": 2,
+   "verdict": "EQUAL",
+   "read_back": true,
+   "source_unchanged": true,
+   "written_at": "2026-12-05T08:33:00Z"
+  }
+ ]
+}

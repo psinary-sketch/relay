@@ -725,7 +725,9 @@ REQUIRED_BANKS = ('data/b780_misses.txt', 'data/b780_price.txt', 'data/b780_pric
                   'data/b780_intake.txt', 'data/b780_intake.json',                                          # ### step zero, (R382)[S2]: the intake of (12)'s block (the step-zero commit)
                   'data/b780_sources_find.txt',                                                             # ### step zero, (3) and (5): the source files found, 10 of 10 (the step-zero commit)
                   'data/b780_ferry_scan.txt', 'data/b780_readfirst_rows.json',                              # ### step zero: the ferry scan (the step-zero commit), the read-first rows (relay 94346398)
-                  'data/b780_author_words_preseal.txt',                                                   # ### step zero: the author's word beginning the act and the word on the memory hold (relay 48ce3c6d)
+                  'data/b780_pins.txt',                                                                     # ### Component 1, (4)(e): the four pins read at their remotes, scratch pins780.py read only (the Write tool, relay fa517455)
+                  'data/b780_editions.txt', 'data/b780_editions.json',                                      # ### Component 2, (4): the edition by tools/b780_keys.py (relay fa517455), the papers' dd57a0f3
+                  'data/b780_author_words_preseal.txt',                                                 # ### step zero: the author's word beginning the act and the word on the memory hold (relay 48ce3c6d)
                   # ### each later bank of step zero and Components 1 to 4 is named here by the Edit tool after its tool has written it, never before ((R390)(2); b780, 2026-12-05)
                   # ### the template's standing banks follow the slot (checks.tpl :226-:227), the tuple closed there
 #⟪END⟫
