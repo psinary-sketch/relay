@@ -780,6 +780,7 @@ REQUIRED_BANKS = ('data/b782_author_words_preseal.txt',                         
                   'data/b782_ferry_scan.txt',                                                               # ### step zero: the ferry scan by the citation route (17:39:31Z)
                   'data/b782_intake.txt', 'data/b782_intake.json',                                          # ### step zero, (12): the intake by tools/standing/intake.py bank (17:40:34Z)
                   'data/b782_misses.txt', 'data/b782_events.txt', 'data/b782_defects.txt', 'data/b782_stepzero.txt',   # ### step zero: the seat's banks, written by the Write tool (17:44Z-17:5xZ)
+                  'data/b782_corrigendum.txt',                                                              # ### Component 1, (1): b781 at its weight and (bo) to (bq), each equal to part 3
                   # ### each later bank of step zero and Components 1 to 4 is named here by the Edit tool after its tool has written it, never before ((R392)(2); b782, 2026-12-05)
                   # ### the template's standing banks follow the slot (checks.tpl :226-:227), the tuple closed there
 #⟪END⟫
