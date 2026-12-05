@@ -108,12 +108,14 @@ CARRIED = (
 )
 # ### beyond (12), from this act's own banks and from what b778's closing carries that (12) does not name, one line each
 CARRIED_OWN = (
+    ('this act, as b778`s closing carries to it, and SERVED', 'its :%(s6_ln)s whole: "%(s6)s" -- served: the six companions and the next editions of Paths and the Residue entered ((11)(k)) ; b777`s [F3] (OPEN_TRAILS :20449) and b778`s [F2], [F3] and [F4] closed ((11)(e)) ; the six frames banked with their gates ((11)(d)) ; the re-cut of The Third Identity Element entered as v4.0 by its 29 keys'),
+    ('each paper at its next edition, as b778`s closing carries it', 'its :%(ep_ln)s whole: "%(ep)s" -- the five items SERVED at this act, their fact items closed (OPEN_TRAILS :20507-:20515, (11)(e)) ; the four orders CARRIED as b778`s closing carries them ((11)(e`))'),
     ('each paper at its next edition', 'the items printed at its gate above, each carried by the author`s answer to its question (data/b779_author_words_preseal.txt) ; the Instructions` four edits of the answer to question 4 and Exhaustive Enumeration`s replacement of the answer to question 7 (1), each printed whole above with the amended text`s size and digest ; The Silence of Foundations` classK row under question 7`s (2) ; the four-colour reads of Exhaustive Enumeration (:188, :195) under question 7`s (3), the next ruling bringing the rows ; The Third Identity Element`s pointer to the monograph`s Appendix R (:128, key T40-12) and its Lehmer row (:256)'),
     ('Spectral Inertness of the Product Formula and the monograph, the fact item of (9)', '"The two merged contributions are not used by a kernel of the programme at its newest tag" (data/b779_mathlib.txt :%(ml)s)'),
     ('the act that computes and banks, standing as b778`s closing carries it', 'its :%(comp_ln)s whole: "%(comp)s"'),
     ('the next act that edits tools, standing as b778`s closing carries it', '%(tools8)s'),
     ('the next act that edits tools, from this act', 'the hook`s mask, which writes a refused command with the profile`s folder in it to the refusals bank, and the carry route`s copy of b778`s SP line (data/b779_defects.txt (h)) ; the card`s needle for the holds (g) ; the finder`s no-size matcher (f) ; the comparative reader`s noun rule, whose halt the citation check banks (i) ; the gate tool`s mode x on a second check of one paper (data/b779_events.txt (32)) ; the intake`s five needle shapes (data/b779_misses.txt (1)) ; b778`s close tool`s clean-line control, which carries the profile`s short name (tools/b778_close.py :180, a pushed file, not rewritten)'),
-    ('the monograph`s next edition, v7.0, standing as b778`s closing carries it', 'its :%(k5_ln)s whole: "%(k5)s" ; the builder`s NOTE printed again at this act`s entries (data/b779_events.txt (33), (34), (36))'),
+    ('the monograph`s next edition, v7.0, standing as b778`s closing carries it', 'its :%(k5a_ln)s whole, [F7] being named by (12) above: "%(k5a)s" ; its :%(k5_ln)s whole: "%(k5)s" ; the builder`s NOTE printed again at this act`s entries (data/b779_events.txt (33), (34), (36))'),
     ('the author`s hand', 'the entries of [W] returned unstruck (data/b779_author_words.txt :5, :13, :14, :16), each printed above as carried by that route ((10)) ; the citation check standing HALTED on one comparative, its halt read at data/b779_defects.txt (i)'),
 )
 W_EXPECT = ('13:09, at b778', '13:43, returned unstruck', '14:06, by paste', '14:18, by paste', '14:32, typed', '14:43, by paste', "At b778's root",
@@ -142,8 +144,15 @@ def hours(a, b):
     return (ts(b) - ts(a)).total_seconds() / 3600.0
 
 
+def tsf(s):
+    # ### a time with its fraction of a second where it carries one (the transcript's), so a wait is rounded once from the whole times
+    # ### (repaired after the first dry, whose seconds were cut before the difference and stood a second off the events bank at five waits)
+    s = s.rstrip('Z')
+    return datetime.datetime.strptime(s, '%Y-%m-%dT%H:%M:%S.%f' if '.' in s else '%Y-%m-%dT%H:%M:%S').replace(tzinfo=datetime.timezone.utc)
+
+
 def secs(a, b):
-    return int(round((ts(b) - ts(a)).total_seconds()))
+    return int(round((tsf(b) - tsf(a)).total_seconds()))
 
 
 def ms(n):
@@ -416,7 +425,7 @@ def asks():
                     a_t, q, h = calls.pop(b['tool_use_id'])
                     tur = o.get('toolUseResult')
                     ans = tur.get('answers') if isinstance(tur, dict) else None
-                    out.append(dict(ask=a_t[:19] + 'Z', end=t_[:19] + 'Z', question=q, header=h, answers=ans if isinstance(ans, dict) else {}))
+                    out.append(dict(ask=a_t, end=t_, question=q, header=h, answers=ans if isinstance(ans, dict) else {}))
     return out
 
 
@@ -556,7 +565,7 @@ def count11():
         gb = rd('%s_gate_%s.txt' % (ACT, k)).split(NL)
         dl = [i for i, l in enumerate(gb, 1) if l.startswith('## (d) THE FRAME: %s, relay data/%s :%d' % (fp, tf, ln))]
         gv = [l for l in gb if l.startswith('### ###')]
-        pn = re.findall(r'\(d\) %s, POINTERS (\d+)' % fp, gv[-1]) if gv else []
+        pn = re.findall(r'\(d\) THE FRAME %s BANKED HERE, POINTERS (\d+)' % fp, gv[-1]) if gv else []   # ### the gate verdict's own wording (repaired after the first dry)
         gr = rd('%s_gate_read_%s.txt' % (ACT, k)).split(NL)
         di = [i for i, l in enumerate(gr) if l.startswith('## (d)')]
         sect = []
@@ -642,15 +651,25 @@ def w_entries(fl):
     return dict(rows=[(i, t, disp[n] if ok else 'NOT READ: the entry is not the one the tool expects') for n, (i, t) in enumerate(ent)], ok=ok)
 
 
+ITEM_MARK = re.compile(r"^(ITEM \(|FOR v7\.0|FOR THE AUTHOR'S READ|THE KEPT PRINT'S|\([ivx]+\) |\([a-z]\) |AGAINST |STAND|## )")
+
+
 def read_items(k, rx):
+    # ### an item's lines: every more indented line after it, and a line at its own indentation while the line before ends inside a sentence
+    # ### and the line opens with no marker (repaired after the first closing dry, which cut five items at their first line: scratch
+    # ### items779.py, 83 items, this rule wider than the first at those five alone)
     L = rd('%s_gate_read_%s.txt' % (ACT, k)).split(NL)
     out = []
     for i, l in enumerate(L):
         if re.match(rx, l):
             ind = len(l) - len(l.lstrip())
             j = i + 1
-            while j < len(L) and L[j].strip() and (len(L[j]) - len(L[j].lstrip())) > ind:
-                j += 1
+            while j < len(L) and L[j].strip():
+                lj = len(L[j]) - len(L[j].lstrip())
+                if lj > ind or (lj == ind and not L[j - 1].rstrip().endswith(('.', '."', '.)', '.**')) and not ITEM_MARK.match(L[j].lstrip())):
+                    j += 1
+                    continue
+                break
             out.append((i + 1, j, ' '.join(x.strip() for x in L[i:j])))
     return out
 
@@ -700,7 +719,7 @@ def gate_head(k):
     g = rd('%s_gate_%s.txt' % (ACT, k)).split(NL)
     m = re.search(r', FOR (\w+) \(.*?\) at (\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ)', g[0])
     v = [l for l in g if l.startswith('### ###')]
-    apts = re.findall(r'(\d+) LINES AGAINST A PLACE TO STAND', v[-1]) if v else []
+    apts = re.findall(r'AGAINST A PLACE TO STAND QUOTED, (\d+) LINES', v[-1]) if v else []   # ### the gate verdict's own wording (repaired after the first dry)
     return (m.group(1), m.group(2)) if m else (None, None), (v[-1] if v else 'NO VERDICT LINE'), (apts[0] if apts else '?')
 
 
@@ -779,7 +798,7 @@ def closing(mode):
               'EQUAL' if RG['sha'].startswith(REG_SHA) else 'DIFFERS', RG['same']),
           '  tools/registration_gate.py`s verdict over it: PASS, as data/b779_events.txt :%s and data/b779_stepzero.txt :20 bank it ; the order of its commit after the ferry`s bank on disk, uncommitted, a departure from (4)`s letter on the author`s word to question 1 (data/b779_author_words_preseal.txt :4-:6 ; data/b779_events.txt (4))' % (
               ', :'.join(str(x) for x in RG['pass_ln']) or 'NOT FOUND'),
-          '  no figure of Q0 or zeta_K on its family computed by this act: the act`s tools naming the registration`s bank %s (the facts tool reads its blob and its adding commit for [G5]) ; the act`s %d tools and its banks by name, none a computation of it: %s -- read by name and by what reads the bank, not by every line' % (
+          '  no figure of Q0 or zeta_K on its family computed by this act: the act`s tools naming the registration`s bank %s (the facts tool reads its blob and its adding commit for [G5] ; the worklist holds its commit as a constant) ; the act`s %d tools and its banks by name, none a computation of it: %s -- read by name and by what reads the bank, not by every line' % (
               ', '.join(RG['readers']) or 'NONE', RG['tools'], ', '.join(RG['comp']) or 'NONE'),
           '  [G5] carries it to the act that computes and banks (OPEN_TRAILS :%s)' % fl.get('[G5]'), '']
     # ### ledgers
@@ -808,9 +827,9 @@ def closing(mode):
              facts=sum(1 for f in C['facts'] if re.match(r'^\[G\d\]$', f[0])), registration=1 if RG['first'] and RG['files'] == [REG_FILE] else 0,
              corrigendum=len(C['corr']), w=len(C['w']['rows']), reads=2 if foot('%s_mathlib.txt' % ACT).startswith('### ### **THE READS ON MATHLIB') else 0,
              papers=len(C['papers']))
-    L += ['## (11) THE COUNT, ONE DISPOSITION EACH, NONE SILENT: keys %d ; [SRC] rows %d and [SRC-N] files %d received with %d named by a digest`s opening alone ; reference lines of [MAP] %d ; frame paragraphs of [FP] %d ; fact items of [O] served %d (closed %d) and items carried %d ; fact items of [F] %d ; the registration %d ; corrigendum lines %d ; entries of [W] %d ; reads of (9) %d ; editions of (7) %d' % (
-        c['keys'], c['src'], c['srcn'], len(C['nosize']), c['map'], c['frame'], c['orders'], c['closed'], c['carried'], c['facts'], c['registration'],
-        c['corrigendum'], c['w'], c['reads'], c['papers'])]
+    L += ['## (11) THE COUNT, ONE DISPOSITION EACH, NONE SILENT: keys %d ; [SRC] rows %d and [SRC-N] files %d (%d received, %d named by a digest`s opening alone and not asked) ; reference lines of [MAP] %d ; frame paragraphs of [FP] %d ; fact items of [O] served %d (closed %d) and items carried %d ; fact items of [F] %d ; the registration %d ; corrigendum lines %d ; entries of [W] %d ; reads of (9) %d ; editions of (7) %d' % (
+        c['keys'], c['src'], c['srcn'] + len(C['nosize']), c['srcn'], len(C['nosize']), c['map'], c['frame'], c['orders'], c['closed'], c['carried'], c['facts'],
+        c['registration'], c['corrigendum'], c['w'], c['reads'], c['papers'])]
     L += ['### (a) THE 161 KEYS OF PART 2 IN EIGHT PAPERS (data/b779_editions.json) -- edition | key | kind | disposition']
     L += ['  %-38s %-8s %-14s %s' % k for k in C['keys']]
     L += ['### (b) THE EIGHTEEN ROWS OF PART 3`S BLOCK [SRC] (data/b779_sources.txt and .json)']
@@ -861,10 +880,10 @@ def closing(mode):
         w = wq.get(p_['q'])
         a = p_['a'] or {}
         L.append('  %s %s: the gate begun %s (its bank :1), its verdict: %s' % (p_['k'], p_['title'], (gt or '?')[11:19], gv))
-        L.append('      the seat`s read, its verdict at :%s: %s' % (sv_ln or '?', sv[:600]))
+        L.append('      the seat`s read, its verdict at :%s: %s' % (sv_ln or '?', sv[:600] + (' ... (the verdict whole in the read bank)' if len(sv) > 600 else '')))
         L.append('      question %d (data/b779_put_%d.json) asked %s, answered %s ; the answer banked at data/b779_author_words_preseal.txt :%s (%s, sha256 %s): "%s"' % (
             p_['q'], p_['q'], (w['ask'] or '?')[11:19] if w else '?', (w['end'] or 'UNANSWERED')[11:19] if w else '?', a.get('lines', '?'), a.get('at', '?'), a.get('sha', '?'),
-            (a.get('text') or 'NOT FOUND')[:180] + ('...' if a.get('text') and len(a['text']) > 180 else '')))
+            (a.get('text') or 'NOT FOUND').replace(NL, ' / ')[:180] + ('...' if a.get('text') and len(a['text']) > 180 else '')))
         br = BRANCH.get(p_['k'])
         if br:
             okd = (not br[1]) or (br[1] in rd('%s_events.txt' % ACT))
@@ -894,11 +913,14 @@ def closing(mode):
     dep_ln, dep = quoted('the deposit act')
     hand_ln, hand = quoted('the author`s hand (HELD)')
     k5_ln, k5 = quoted('the monograph`s next edition, v7.0', 1)
+    k5a_ln, k5a = quoted('the monograph`s next edition, v7.0', 0)
+    s6_ln, s6 = quoted('the act for the six Day 1 companions')
+    ep_ln, ep = quoted('each paper at its next edition')
     tools8 = ' ; '.join('its :%s whole: "%s"' % (i, t) for i, t in b778_lines('the next act that edits tools')) or 'NOT FOUND'
     car = dict((n, e_) for n, e_ in C['carried'])
     sub = dict(regf=REG_FILE, regc=RG['full'][:8], regsha=RG['sha'][:16], G5=fl.get('[G5]'), F6=car.get('[F6]'), G2=fl.get('[G2]'), F7=car.get('[F7]'),
                G7=fl.get('[G7]'), g7r=C['fj'].get('reading_g7') or 'NONE', lean_ln=lean_ln, lean=lean, comp_ln=comp_ln, comp=comp, dep_ln=dep_ln, dep=dep,
-               hand_ln=hand_ln, hand=hand, k5_ln=k5_ln, k5=k5, tools8=tools8, ml=', :'.join(str(x) for x in ml) or 'NOT FOUND')
+               hand_ln=hand_ln, hand=hand, k5_ln=k5_ln, k5=k5, k5a_ln=k5a_ln, k5a=k5a, s6_ln=s6_ln, s6=s6, ep_ln=ep_ln, ep=ep, tools8=tools8, ml=', :'.join(str(x) for x in ml) or 'NOT FOUND')
     L += ['## (12) CARRIED TO THE ACTS AFTER, ONE LINE EACH']
     L += ['  TO %s: %s' % (a, b % sub) for a, b in CARRIED]
     L += ['### beyond (12), from this act`s own banks and from what b778`s closing carries that (12) does not name']
@@ -935,15 +957,27 @@ def closing(mode):
         L.append('  q%d %-12s %s %s %s %-14s %-14s ; events: %s' % (w['k'], w['header'], (w['push'] or 'none before it')[11:19] if w['push'] else 'none before it',
                                                                   (w['ask'] or '?')[11:19], (w['end'] or 'UNANSWERED')[11:19], ms(w['from_push']), ms(w['from_q']),
                                                                   ('%s, %s, %s' % (ms(e_[0]), ms(e_[1]), 'AGREES' if agree else 'DIFFERS')) if e_ else 'NO FIGURE IN THE BANK'))
-    secs_ = sum((ts(w['end']) - ts(w['start'])).total_seconds() for w in W if w['end'])
-    L += ['  all waits %.2f h (%d s, from the times, each from its start as above) ; the figures as rounded to the hundredth sum to %.2f h' % (
-        secs_ / 3600.0, secs_, sum(w['hours'] or 0 for w in W))]
+    secs_ = sum((tsf(w['end']) - tsf(w['start'])).total_seconds() for w in W if w['end'])
+    span_a, span_b = tsf(OPENING), tsf(steps[-1]['at'])
+    inside = sum(max(0.0, (min(span_b, tsf(w['end'])) - max(span_a, tsf(w['start']))).total_seconds()) for w in W if w['end'])
+    before = ['q%d (%s, %s to %s)' % (w['k'], w['header'], w['start'][11:19], w['end'][11:19]) for w in W if w['end'] and tsf(w['end']) <= span_a]
+    L += ['  all waits %.2f h (%d s, from the times, each from its start as above) ; inside the step rows` span from the opening row %s to the last row %.2f h (%d s), the figure of the hours by step ; before the opening row, outside that span: %s ; the figures as rounded to the hundredth sum to %.2f h' % (
+        secs_ / 3600.0, secs_, OPENING[11:19], inside / 3600.0, inside, ', '.join(before) or 'NONE', sum(w['hours'] or 0 for w in W))]
     used = hours(OPENING, now)
     ed_at = jl('%s_editions.json' % ACT)['at']
     last_gate = max(gate_head(k)[0][1] or OPENING for k, _t in ORDER7)
     L += ['## THE CEILING ((R389)(3)): %d hours from the opening row %s, ending %s, the waits inside them ; at this page %.2f h, within by %.2f h ; (5)`s eight editions written in one run at %s (data/b779_editions.json), hour %.2f, before hour %d (%s) ; the last of (7)`s gates begun at %s, hour %.2f, before hour %d (%s) ; nothing dropped by (3)`s default (data/b779_price.txt, its foot)' % (
         CEILING_H, OPENING, CEILING_END, used, CEILING_H - used, ed_at[11:19], hours(OPENING, ed_at), ED_BY_H, ED_BY_AT[11:19], last_gate[11:19],
         hours(OPENING, last_gate), GATE_BY_H, GATE_BY_AT[11:19]), '']
+    # ### the order taken, as data/b779_misses.txt (3) says the closing prints it (added after the first dry)
+    runs = []
+    for n, r in enumerate(steps, 1):
+        if runs and runs[-1][0] == r['phase']:
+            runs[-1][2] = n
+        else:
+            runs.append([r['phase'], n, n])
+    L += ['## THE ORDER TAKEN ((3) ; data/b779_misses.txt (3)), by the step rows` phases in their order: %s ; the declarations of (5)(e) (Component 1`s first part), the keys tool with the eight editions and the ledgers of (5)(f) and (g) came directly after step zero, and the corrigendum of (1) and the sources of (6) after them' % (
+        ' ; '.join('%s, rows %s' % (p, ('%d' % a) if a == b else '%d-%d' % (a, b)) for p, a, b in runs)), '']
     # ### root
     L += ['## (14) THE ROOT AND THE ROOT`S ANSWER']
     if root:
@@ -969,7 +1003,7 @@ def closing(mode):
     n1 = all(x['verdict'] == 'EQUAL' and not x['returned'] and x['head'] == x['comp'] == x['part2'] and x['src_same'] for x in eds)
     n2 = RG['first'] and RG['files'] == [REG_FILE] and RG['sha'].startswith(REG_SHA) and RG['same'] and bool(RG['pass_ln']) and not RG['comp']
     figs = dict(keys=c['keys'], src=c['src'], frame=c['frame'], facts=c['facts'], registration=c['registration'], corrigendum=c['corrigendum'], reads=c['reads'], papers=c['papers'])
-    n3 = figs == COUNT11 and c['w'] == len(W_EXPECT) and C['w']['ok'] and c['srcn'] == 7 and all(m_[3] for m_ in C['mapent'])
+    n3 = figs == COUNT11 and c['w'] == len(W_EXPECT) and C['w']['ok'] and c['srcn'] == 7 and len(C['nosize']) == 4 and all(m_[3] for m_ in C['mapent'])
     gate_keys = ['%s_gate_%s.txt' % (ACT, k) for k, _t in ORDER7]
     other = [g_ for g_ in gates if g_ not in gate_keys and not g_.startswith('%s_gate_read_' % ACT)]
     times = [gate_head(k)[0] for k, _t in ORDER7]
@@ -990,8 +1024,8 @@ def closing(mode):
     L += ['## THE NAVIGATOR`S EXPECTATIONS (ferry :71), EACH BY ITS PRINTED LINE',
           '  (N1) %s -- each edition`s composition equal to part 2`s expected digest and its blob at the papers` HEAD the same, its source unchanged ; its arm "or differs from it by a key returned under (5)(d) or (5)(e) alone" VACUOUS, every row of [SRC] FOUND and the three keys of (5)(e) found as they give it (data/b779_misses.txt (4), (5)), so N1 tested the anchors and the compositions alone' % (
               'HOLDS' if n1 else 'DOES NOT HOLD'),
-          '  (N2) %s -- the registration committed alone (%s), the act`s first commit (%s), its sha256 %s, the same bytes at HEAD and on disk (%s), read back at the relay`s remote (above), before every other bank of the act, the gate`s verdict PASS at its banking ; no figure of Q0 or zeta_K computed: no tool or bank of the act by name a computation of it, the one tool naming its bank reading its blob for [G5] -- a reading by name and by reader, not a proof that no line computes' % (
-              'HOLDS' if n2 else 'DOES NOT HOLD', ', '.join(RG['files']), RG['first'], RG['sha'][:16], RG['same']),
+          '  (N2) %s -- the registration committed alone (%s), the act`s first commit (%s), its sha256 %s, the same bytes at HEAD and on disk (%s), read back at the relay`s remote (above), before every other bank of the act, the gate`s verdict PASS at its banking ; no figure of Q0 or zeta_K computed: no tool or bank of the act by name a computation of it, the tools naming its bank (%s) reading its blob and its commit for [G5] or holding the commit -- a reading by name and by reader, not a proof that no line computes' % (
+              'HOLDS' if n2 else 'DOES NOT HOLD', ', '.join(RG['files']), RG['first'], RG['sha'][:16], RG['same'], ', '.join(RG['readers']) or 'NONE'),
           '  (N3) %s -- (11)`s figures %s ; the count %s ; with no figure in (11): the [SRC-N] files %d received (and %d named by a digest`s opening alone), the reference lines of [MAP] %d (each with its row: %s), the fact items of [O] served %d and carried %d, the entries of [W] %d' % (
               'HOLDS' if n3 else 'DOES NOT HOLD', ', '.join('%s %d' % kv for kv in sorted(COUNT11.items())), ', '.join('%s %d' % kv for kv in sorted(figs.items())),
               c['srcn'], len(C['nosize']), c['map'], 'ALL' if all(m_[3] for m_ in C['mapent']) else 'NOT ALL', c['orders'], c['carried'], c['w']),
@@ -1012,9 +1046,9 @@ def closing(mode):
     L += ['  ' + (re.match(r"^    (\([a-z]'?\) .*?\]: .*?\.)(?: |$)", l).group(1) if re.match(r"^    (\([a-z]'?\) .*?\]: .*?\.)(?: |$)", l) else l.strip()[:160]) for l in dfl]
     L += ['## THE EVENTS: (1) to (%s) (data/b779_events.txt) ; the hook`s refusals in its own bank, never staged, by kind: %s' % (
         ev[-1] if ev else '0', ', '.join('%s %d' % kv for kv in sorted(hk.items())) or 'NONE')]
-    v = '### ### **b779 CLOSED AS A RECORD ACT: COMMITS READ BACK %s ; EDITIONS 8, N1 %s ; N2 %s ; LEDGERS %d, EACH A PREFIX %s ; THE COUNT %s (KEYS %d, [SRC] %d, [SRC-N] %d, [MAP] %d, FRAMES %d, [O] %d WITH %d CARRIED, [F] %d, THE REGISTRATION %d, CORRIGENDUM %d, [W] %d, READS %d, EDITIONS OF (7) %d) ; N4 %s ; N5 %s ; ROOT %s ; THE ROOT`S ANSWER %s ; HOURS %.2f, WAITS %.2f ; %s.**' % (
+    v = '### ### **b779 CLOSED AS A RECORD ACT: COMMITS READ BACK %s ; EDITIONS 8, N1 %s ; N2 %s ; LEDGERS %d, EACH A PREFIX %s ; THE COUNT %s (KEYS %d, [SRC] %d, [SRC-N] %d (%d RECEIVED, %d NOT ASKED), [MAP] %d, FRAMES %d, [O] %d WITH %d CARRIED, [F] %d, THE REGISTRATION %d, CORRIGENDUM %d, [W] %d, READS %d, EDITIONS OF (7) %d) ; N4 %s ; N5 %s ; ROOT %s ; THE ROOT`S ANSWER %s ; HOURS %.2f, WAITS %.2f ; %s.**' % (
         'ALL' if rb_ok else 'NOT ALL', 'HOLDS' if n1 else 'DOES NOT HOLD', 'HOLDS' if n2 else 'DOES NOT HOLD', len(leds), 'ALL' if all(l[4] for l in leds) else 'NOT ALL',
-        'EQUALS (11)`S' if n3 else 'DIFFERS', c['keys'], c['src'], c['srcn'], c['map'], c['frame'], c['orders'], c['carried'], c['facts'], c['registration'], c['corrigendum'],
+        'EQUALS (11)`S' if n3 else 'DIFFERS', c['keys'], c['src'], c['srcn'] + len(C['nosize']), c['srcn'], len(C['nosize']), c['map'], c['frame'], c['orders'], c['carried'], c['facts'], c['registration'], c['corrigendum'],
         c['w'], c['reads'], c['papers'], 'HOLDS' if n4 else 'DOES NOT HOLD', 'HOLDS' if n5 else 'DOES NOT HOLD',
         root['root'][:8] if root else 'NONE', 'GIVEN' if rootw and rootw[-1]['answer'] else 'NONE', tot_h, tot_w, 'WRITTEN' if mode == 'write' else 'DRY, NOTHING WRITTEN')
     L += ['', v]
