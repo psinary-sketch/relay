@@ -1,0 +1,282 @@
+b779 -- (S)(3) THE GATE, LINES (a) TO (e), FOR WHICH (Which Structure Confines the Zeros?, day1/Which_Structure_Confines_v3_1_0.md) at 2026-12-05T02:04:21Z, by tools/b779_gate.py through tools/b775_gate.py`s readers
+### the edition: day1/Which_Structure_Confines_v3_1_0.md, 32158 bytes, sha256 82b17988566c3422, at the papers` HEAD 9133776b, equal to its working file and to the editions bank`s composition
+### line (c)`s matcher, two versions, each yield printed: b775`s PART_RX (tools/b775_gate.py :59), READ AT AN ABSTRACT: DOES NOT PASS 0 ; b776`s, a numbered table added as a part named beside an abstract, READ AT AN ABSTRACT: DOES NOT PASS 0 ; entries 16 and 16 ; entries whose kind moves 0
+### line (b)`s reach column, two readings, each yield printed: b775`s, by its text`s key and the row`s line in its edition (tools/b775_gate.py :180, :194), NOT IN THE REACH BANK 16 ; b776`s, by the declaration`s kernel, tag and full name in b775`s reach bank (relay data/b775_reach.json, any text`s entry), FOUND 16 ; b775`s text of this paper P4
+
+## (a) STANDARD
+  the title: Which Structure Confines the Zeros? The Euler Product, the Epstein Family at Class Numbers 2 and 3, and the Weil Form Beside the Dedekind Zeta
+  the head, for the read:
+    :1 # Which Structure Confines the Zeros? The Euler Product, the Epstein Family at Class Numbers 2 and 3, and the Weil Form Beside the Dedekind Zeta
+    :3 SIDE Door research laboratory
+    :5 v3.1.0, 2026-12-04
+    :7 ---
+    :9 This paper compares functions that share the functional equation of ζ and differ in one structure. An Epstein zeta function of class number above 1 has the functional equation and no Euler product, and it has infinitely 
+  the back matter`s headings: :154 Correspondence ; :173 Statements with no Lean statement ; :189 The reach of each statement ; :199 Numerical results and sources, with their banks ; :211 For readers of the deposited edition ; :225 Glossary ; :239 References
+  canon XXIV`s order: HOLDS ; present CORRESPONDENCE :154, ERRATA :211, GLOSSARY :225, REFERENCES :239 ; absent none
+  the back matter`s sections in other words than the canon`s, for the read: none
+  appendices none (before the Correspondence) ; Placement none (in the back matter) ; the contribution statement LAST
+  tables in the seven fixed columns 1 ; tables naming a Declaration in another form 0 []
+  banned stems outside the references 0
+  headings with a numeral or a number word, for the read: 2
+    :1 Which Structure Confines the Zeros? The Euler Product, the Epstein Family at Class Numbers 2 and 3, and the Weil Form Beside the Dedekind Zeta
+    :118 A zero-free region near σ = 1
+
+## (b) STATEMENTS
+  :160 E1 | claim: Z_Q0 continues to the plane and has the functional equation | grade: DERIVES | status: derived at this function; for the family, classical (Poisson summation on the lattice)
+    principal `SIDEExplicitFormula.Schema.ZQ.zq_continuation` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/Continuation.lean :221 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_continuation : ZQContinuation zqFn where
+  :161 E2 | claim: The explicit formula holds for Z_Q0 | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Schema.ZQ.EF.zq_explicit_formula_instance` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/EF/Main.lean :198 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_explicit_formula_instance (k : ℝ → ℂ) (hk : ContDiff ℝ 2 k) (hs : HasCompactSupport k)
+      |     (he : ∀ x : ℝ, k (-x) = k x) :
+      |     zeroSideQ zqZeroConfig k = B321.poleTerm k - primeTermQ (fun n => cQ n) k + archTermQ k :=
+  :162 E3 | claim: The local count of zeros holds for Z_Q0 | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Schema.ZQ.EF.zq_count_instance` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/EF/Main.lean :194 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_count_instance : ∃ A₀ : ℝ, Wide.HCount zqZeroConfig A₀ :=
+  :163 E4 | claim: The coefficients of Z_Q0 are not multiplicative; those of ζ are | grade: DERIVES; the second restates Mathlib's statement | status: derived
+    principal `SIDEExplicitFormula.Schema.ZQ.zq_coeff_not_multiplicative` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/Mechanism/NoEuler.lean :99 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_coeff_not_multiplicative :
+      |     ¬ ArithmeticFunction.IsMultiplicative (⟨fun n => (rQ n : ℝ) / 2, by simp [rQ_zero]⟩ : ArithmeticFunction ℝ) :=
+    principal `SIDEExplicitFormula.Schema.ZQ.zeta_isMultiplicative_control` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/Mechanism/NoEuler.lean :112 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zeta_isMultiplicative_control : ArithmeticFunction.IsMultiplicative ArithmeticFunction.zeta :=
+  :164 E5 | claim: The coefficients of the logarithmic derivative of Z_Q0 are not all nonnegative; the von Mangoldt function is nonnegative | grade: DERIVES; the second restates Mathlib's statement | status: derived
+    principal `SIDEExplicitFormula.Schema.ZQ.cQ_not_nonneg` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/Mechanism/CoeffSign.lean :291 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem cQ_not_nonneg : ¬ (∀ n : ℕ, 0 ≤ cQ n) :=
+    principal `SIDEExplicitFormula.Schema.ZQ.vonMangoldt_nonneg_control` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/Mechanism/CoeffSign.lean :301 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem vonMangoldt_nonneg_control (n : ℕ) : 0 ≤ ArithmeticFunction.vonMangoldt n :=
+  :165 E6 | claim: Z_Q0 has a zero off the line | grade: DERIVES | status: derived; for the family, classical (Davenport–Heilbronn 1936; Voronin 1976)
+    principal `SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/OffZero/SP4.lean :32 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_offline_zero : ∃ ρ ∈ zqZeroConfig.carrier, ρ.re ≠ 1 / 2 :=
+  :166 E7 | claim: The criterion detects Z_Q0: Weil positivity on classK does not hold on the arithmetic side of its explicit formula, at a named test function supported within log 1024 | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Schema.ZQ.zq_weil_positivity_fails` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/Wide/HalfScaleControl.lean :44 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_weil_positivity_fails :
+      |     ¬ ∀ k : ℝ → ℂ, B321.classK k →
+      |       0 ≤ B321.poleTerm k - primeTermQ (fun n => cQ n) k + archTermQ k :=
+    principal `SIDEExplicitFormula.Window.controlFailureExists` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Window/ArithNeg.lean :31 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem controlFailureExists : B321.ControlFailureExists :=
+  :167 E8 | claim: For ζ the same inequality is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+    principal `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Seam.lean :101 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem h2_sign_iff_rh : h2_sign ↔ RiemannHypothesis :=
+  :168 E9 | claim: The same schema where the conclusion is true: two points on the line; a zero of ζ on the line between heights 12 and 16 | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Schema.Wide.pc_online` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/Wide/PositiveControl.lean :124 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem pc_online : ∀ ρ ∈ pcConfig.carrier, ρ.re = 1 / 2 :=
+    principal `SIDEExplicitFormula.Schema.ZetaBox.zeta_box` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZetaBox/Box.lean :21 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zeta_box : ∃ ρ : ℂ, riemannZeta ρ = 0 ∧ ρ.re = 1 / 2 ∧ (12 : ℝ) < ρ.im ∧ ρ.im < 16 :=
+  :169 E10 | claim: At each of the eighteen imaginary quadratic fields of class number 2: the least n at which the coefficient of log(Z_Q/2) is negative, and its value there | grade: DERIVES for the table of coefficients as the kernel defines them from the form's representation numbers | status: derived; that the eighteen fields are all those of class number 2 is classical (Baker 1971; Stark 1975), cited in the kernel's file and not read
+    principal `C2Walk.c2_least_negative` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/C2Theorem.lean :76 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem c2_least_negative (D : Int) (n0 : Nat) (v : Int) (q : Nat) (hw : (D, n0, v, q) ∈ walk) :
+      |     ((q : Int) * bL D n0 = v * 360360) ∧ bL D n0 < 0 ∧ ∀ n, n < n0 → 0 ≤ bL D n :=
+  :170 E11 | claim: For a prime p and real σ, p^(−σ) = p^(−(1−σ)) exactly when σ = 1/2 | grade: DERIVES | status: derived
+    principal `techne_kernel_voice1.balance_theorem` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Kernel/Voice1.lean :22 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem balance_theorem (p : Nat) (hp : Nat.Prime p) (s : Real) :
+      |     (prime_as_real p hp) ^ (-s) = (prime_as_real p hp) ^ (-(1 - s))
+      |     <-> s = 1 / 2 :=
+  :171 E12 | claim: The per-class conditions on a real σ | grade: DERIVES for C₁ to C₄, each the equation σ = 1 − σ on a real σ; ENCODES-CONCLUSION for C₅, whose condition is defined as σ − 1/2 = 0; for C₆, at the level of its count of constraints; ENCODES-CONCLUSION for C₇ | status: derived as stated
+    principal `none_produce` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Bridge/TheBridgeComplete.lean :198 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem none_produce :
+      |     forall c : MechanismClass, ¬(produces_offline c) :=
+
+## (c) SOURCES, for the read
+  :242 TITLES IN ITALICS, NO AUTHOR NAMED | *Spectral Inertness of the Product Formula*, a companion paper.
+  :243 TITLES IN ITALICS, NO AUTHOR NAMED | *The Instructions in the Specification of ξ(s), Stage by Stage: Which Structures Bear on the Zeros and the Condition Each Carries*, a companion paper, formerly *The Seven Mechanism Classes of ξ(s)*.
+  :244 A LINE SAYS WHERE IT WAS READ | M. Aymone, S. Frómeta and R. Misturini, *How many real zeros does a random Dirichlet series have?*, arXiv:2302.00616v3 (2023), a preprint. Read at text.
+      :244 Read at text.
+      :184 Aymone, Frómeta and Misturini 2023, read at content;
+  :245 A LINE SAYS WHERE IT WAS READ | A. R. Booker and H. Then, *Rapid computation of L-functions attached to Maass forms*, arXiv:1703.08863 (2017), a preprint. Read at text: Theorem 8.2.
+      :245 Read at text: Theorem 8.2.
+  :246 A LINE SAYS WHERE IT WAS READ | H. Davenport and H. Heilbronn, On the zeros of certain Dirichlet series, J. London Math. Soc. 11 (1936), 181–185. Read at text: the opening page. Their theorem for class number above 1 is cited as Lee states it.
+      :246 Read at text: the opening page.
+  :247 A LINE SAYS WHERE IT WAS READ | C.-J. de la Vallée Poussin, Recherches analytiques sur la théorie des nombres premiers, Ann. Soc. Sci. Bruxelles 20 (1896). Read at text in the offprint of 1897: the Première Partie, §§1 to 11 and pp. 16 to 23.
+      :247 Read at text in the offprint of 1897: the Première Partie, §§1 to 11 and pp.
+  :248 A LINE SAYS WHERE IT WAS READ | J. Hadamard, Sur la distribution des zéros de la fonction ζ(s) et ses conséquences arithmétiques, Bull. Soc. Math. France 24 (1896), 199–220. Read at text: §§4 and 5.
+      :248 Read at text: §§4 and 5.
+  :249 NOT READ | J.-P. Kahane, *Some Random Series of Functions*, 2nd ed., Cambridge University Press, 1985. Not read; named for random series in general.
+      :249 Not read;
+      :184 Kahane 1985 is cited for random series in general and is not read |
+  :250 READ AT CONTENT, BY THE BIBLIOGRAPHY | Y. Lee, *On the zeros of Epstein zeta functions*, arXiv:1204.6297v1 (2012), a preprint. Read whole.
+      BIBLIOGRAPHY.md: | `1204.6297` | Y. Lee, *On the Zeros of Epstein Zeta Functions*, arXiv:1204.6297v1 [math.NT] (2012) | `READ-AT-CONTENT` — read in full at b751 (relay `data/b751_literature.txt`, S1, its sha256 there); the Epstein document’s §5 states the classical theorems in its statements |
+      BIBLIOGRAPHY.md: | `1204.6297` | Lee, On the zeros of Epstein zeta functions, arXiv:1204.6297v1 (2012) | `READ-AT-CONTENT` — Bank: relay data/b751_literature.txt :22-:24 (read in full at b751); data/b755_literature.txt T2 (relay `data/b776_sources.txt`, SRC-4) |
+  :251 READ AT AN ABSTRACT AND A PART NAMED BESIDE IT: FOR THE READ | D. J. Platt, Numerical computations concerning the GRH, Math. Comp. 85 (2016), 3009–3027. Read at text: the abstract and Theorem 10.1.
+      :251 Read at text: the abstract and Theorem 10.1.
+      :186 Platt 2016, Theorem 10.1, and Tollis 1997, the introduction, both read at text;
+  :252 A LINE SAYS WHERE IT WAS READ | D. J. Platt and T. S. Trudgian, The Riemann hypothesis is true up to 3·10¹², Bull. London Math. Soc. 53 (2021), 792–797. Read whole in the preprint arXiv:2004.09765v1: Theorem 1.
+      :185 Platt and Trudgian 2021, Theorem 1 (to height 3·10¹²), read at content |
+  :253 NOT READ | A. Selberg, Old and new conjectures and results about a class of Dirichlet series, in *Collected Papers*, vol. II, Springer, 1991, 47–63. Not read.
+      :253 Not read.
+  :254 READ AT CONTENT, BY THE BIBLIOGRAPHY | R. Spira, Some zeros of the Titchmarsh counterexample, Math. Comp. 63 (1994), 747–748. Read whole.
+      BIBLIOGRAPHY.md: | `Spira1994` | R. Spira, *Some zeros of the Titchmarsh counterexample*, Mathematics of Computation **63** (1994), number 208, 747–748 | `READ-AT-CONTENT (NAVIGATOR-SIDE)` — read at content at the navigator’s seat on 2026-11-27 from the author’s fetch of that date, its reading banked whole as relay 
+  :255 A LINE SAYS WHERE IT WAS READ | E. C. Titchmarsh, *The Theory of the Riemann Zeta-function*, 2nd ed., revised by D. R. Heath-Brown, Oxford University Press, 1986. Read at text: §§3.1 to 3.3 and the region of Chapter III. Its pages on the function of the section Corroborat
+      :255 Read at text: §§3.1 to 3.3 and the region of Chapter III.
+  :256 READ AT AN ABSTRACT AND A PART NAMED BESIDE IT: FOR THE READ | E. Tollis, Zeros of Dedekind zeta functions in the critical strip, Math. Comp. 66 (1997), 1295–1321. Read at text: the abstract, the introduction and the summary of results before Section 6 (50 cubic fields to height 92, 30 quartic fields t
+      :256 Read at text: the abstract, the introduction and the summary of results before Section 6 (50 cubic fields to height 92, 30 quartic fields to height 40).
+      :186 Platt 2016, Theorem 10.1, and Tollis 1997, the introduction, both read at text;
+  :257 CITED THROUGH A PAPER READ | S. M. Voronin, The zeros of zeta-functions of quadratic forms (Russian), Trudy Mat. Inst. Steklov. 142 (1976), 135–147. Not read; cited as Lee states it. His theorem on the function of the section Corroboration is cited through Spira, whose
+      :257 Not read;
+      :257 His theorem on the function of the section Corroboration is cited through Spira, whose reference for it is of 1985.
+
+## (c) BESIDE IT ((R389)(7)(a), (8)): THE PAPER`S SECTION OF THE KEPT PRINT IN (8)`S BANK, relay data/b779_refcompare.txt (63693 bytes, sha256 440e127594e55969), whole
+  | ## Which_Structure_Confines ? (day1/Which_Structure_Confines_v3_1_0.md, its References from :239, the body to :153): ROWS 16 ; AGREES 3 ; DIFFERS 2 ; NOT IN THE MAP 11
+  |   :242 *Spectral Inertness of the Product Formula*, a companion | MAP - = - | - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :243 *The Instructions in the Specification of ξ(s), Stage | MAP - = - | - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :244 M. Aymone, S. Frómeta and R. Misturini, *How | MAP - = - | - | THE LINE: READ AT TEXT | NOT IN THE MAP
+  |   :245 A. R. Booker and H. Then, *Rapid computation | MAP - = - | - | THE LINE: READ AT TEXT | NOT IN THE MAP
+  |   :246 H. Davenport and H. Heilbronn, On the zeros | MAP - = - | - | THE LINE: READ AT TEXT | NOT IN THE MAP
+  |   :247 C.-J. de la Vallée Poussin, Recherches analytiques sur | MAP - = - | - | THE LINE: READ IN ANOTHER PRINTING | NOT IN THE MAP
+  |   :248 J. Hadamard, Sur la distribution des zéros de | MAP - = - | - | THE LINE: READ AT TEXT | NOT IN THE MAP
+  |   :249 J.-P. Kahane, *Some Random Series of Functions*, 2nd | MAP Kahane = none | NO ROW (THE MAP`S WORDS) | THE LINE: NOT READ | DIFFERS -- THE LINE IS NOT READ AND NAMES NO CARRIER AMONG THE REFERENCE LINES ; THE CARRIER: THE MAP`S NONE (no line), THE LINE`S no line
+  |   :250 Y. Lee, *On the zeros of Epstein zeta | MAP - = - | - | THE LINE: READ WHOLE | NOT IN THE MAP
+  |   :251 D. J. Platt, Numerical computations concerning the GRH, | MAP Platt = U10 | SRC-U10 FOUND in data/b779_sources.json (255,916 bytes, 10e9476ecc5c5403) | THE LINE: READ AT TEXT | AGREES
+  |   :252 D. J. Platt and T. S. Trudgian, The | MAP - = - | - | THE LINE: READ IN ANOTHER PRINTING | NOT IN THE MAP
+  |   :253 A. Selberg, Old and new conjectures and results | MAP Selberg = none | NO ROW (THE MAP`S WORDS) | THE LINE: NOT READ | DIFFERS -- THE LINE IS NOT READ AND NAMES NO CARRIER AMONG THE REFERENCE LINES ; THE CARRIER: THE MAP`S NONE (no line), THE LINE`S no line
+  |   :254 R. Spira, Some zeros of the Titchmarsh counterexample, | MAP - = - | - | THE LINE: READ WHOLE | NOT IN THE MAP
+  |   :255 E. C. Titchmarsh, *The Theory of the Riemann | MAP - = - | - | THE LINE: READ AT TEXT | NOT IN THE MAP
+  |   :256 E. Tollis, Zeros of Dedekind zeta functions in | MAP Tollis = U11 | SRC-U11 FOUND in data/b779_sources.json (468,543 bytes, 862f12b81fa3110f) | THE LINE: READ AT TEXT | AGREES
+  |   :257 S. M. Voronin, The zeros of zeta-functions of | MAP Voronin = none, carrier Lee and, for the function of the section Corroboration, Spira | NO ROW (THE MAP`S WORDS) | THE LINE: NOT READ ; ITS CARRIER :250 | AGREES
+  |   THE MAP`S ENTRIES WITH NO LINE: none
+  |   THE WORKS THE BODY NAMES (14; with no reference line 10) ; THE MATCHERS` YIELD: version 1 (one or two names beside a year, a possessive with a year, an arXiv number) 11, with no reference line 7 ; version 2 (and lists with particles, each name alone, works by a possessive, lists with no year) 14, with no reference line 10:
+  |     :9 Heilbronn 1936 -- NO REFERENCE LINE [v1]
+  |     :9 Voronin 1976 -- NO REFERENCE LINE [v1]
+  |     :26 Platt and Trudgian 2021 -- NO LINE HOLDS THEM ALL: Platt NO REFERENCE LINE ; Trudgian NO REFERENCE LINE [v1]
+  |     :41 Lee 2012 -- HAS A LINE AT :250 [v1]
+  |     :61 Spira 1994 -- NO REFERENCE LINE [v1]
+  |     :70 Platt 2016 -- NO REFERENCE LINE [v1]
+  |     :71 Tollis 1997 -- NO REFERENCE LINE [v1]
+  |     :76 Misturini 2023 -- HAS A LINE AT :244 [v1]
+  |     :76 Kahane 1985 -- HAS A LINE AT :249 [v1]
+  |     :92 Baker and Stark (no year) -- NO LINE HOLDS THEM ALL: Baker NO REFERENCE LINE ; Stark NO REFERENCE LINE [v2]
+  |     :120 Hadamard and Poussin 1896 -- NO LINE HOLDS THEM ALL: Hadamard NO REFERENCE LINE ; Poussin NO REFERENCE LINE [v2]
+  |     :132 Scope and Limitations (no year) -- NO LINE HOLDS THEM ALL: Scope NO REFERENCE LINE ; Limitations NO REFERENCE LINE [v2]
+  |     :142 Selberg 1991 -- HAS A LINE AT :253 [v1]
+  |     :142 Epstein and Davenport (no year) -- NO LINE HOLDS THEM ALL: Epstein NO REFERENCE LINE ; Davenport NO REFERENCE LINE [v2]
+  |   THE REFERENCE LINES NONE OF WHOSE BODY LINES NAMES ALL THEIR AUTHORS (6):
+  |     :243 *The Instructions in the Specification of
+  |     :247 C.-J. de la Vallée Poussin, Recherches
+  |     :248 J. Hadamard, Sur la distribution des
+  |     :253 A. Selberg, Old and new conjectures
+  |     :254 R. Spira, Some zeros of the
+  |     :256 E. Tollis, Zeros of Dedekind zeta
+  THE WRAPPER`S LINES FOR THIS PAPER (tools/b779_refcompare.py), each under its section`s head:
+  | ## (5) THE CARRIERS NO MAP ENTRY HOLDS, READ AMONG THE PAPER`S LINES WITH THE AUTHORS AS KEPT (5): paper | the carrier | the lines its words name
+  |   Which_Structure_Confines | Lee | :250
+  |   Which_Structure_Confines | Spira | NONE
+  | ## (6) THE RUN BESIDE, WITH THE AUTHORS OF A LINE WITH NO ITALIC TITLE READ BY (6): its verdict line, then each row whose verdict or reasons it change
+  |   Which_Structure_Confines: BODY WORKS WITH NO REFERENCE LINE 10, BESIDE 3 ; LINES THE BODY DOES NOT NAME 6, BESIDE 2
+  | ## BESIDE, OUTSIDE EVERY VERDICT: THE MAP ENTRIES GIVEN A LINE WHOSE AUTHORS, READ BY (6), HOLD NONE OF THE ENTRY`S CAPITALISED WORDS (1)
+  |   (none for this paper)
+  | ## (7) BY PART 3 :22: THE LINES NO LAID MAP HOLDS 37 ; SAYING THEY WERE READ 17 ; A ROW FOUND 13 (A ROW STANDING BY THE KEPT RULE 13) ; NO ROW FOUND 4
+  |   Which_Structure_Confines (day1/Which_Structure_Confines_v3_1_0.md): lines no laid map holds 11
+  |   :242 *Spectral Inertness of the Product Formula*, a companion paper. | NO READ STATED | NO ROW OWED BY :22
+  |   :243 *The Instructions in the Specification of ξ(s), Stage by Stage: | NO READ STATED | NO ROW OWED BY :22
+  |   :244 M. Aymone, S. Frómeta and R. Misturini, *How many real | READ AT TEXT | authors ['Aymone', 'Frómeta', 'Misturini'] | A ROW FOUND: b776:SRC-11 BY ITS arXiv NUMBER, STANDS BY THE KEPT RULE
+  |   :245 A. R. Booker and H. Then, *Rapid computation of L-functions | READ AT TEXT | authors ['Booker', 'Then'] | NO ROW FOUND -- AN ITEM AT ITS PAPER`S GATE (:22) ; BESIDE: BIBLIOGRAPHY.md none
+  |   :246 H. Davenport and H. Heilbronn, On the zeros of certain | READ AT TEXT | authors ['Davenport', 'Heilbronn'] | A ROW FOUND: b776:SRC-9 BY ITS AUTHORS AND YEAR, STANDS BY THE KEPT RULE
+  |   :247 C.-J. de la Vallée Poussin, Recherches analytiques sur la théorie | READ IN ANOTHER PRINTING | authors ['Poussin'] | A ROW FOUND: b777:SRC-R14 BY ITS AUTHORS AND YEAR, STANDS BY THE KEPT RULE
+  |   :248 J. Hadamard, Sur la distribution des zéros de la fonction | READ AT TEXT | authors ['Hadamard'] | A ROW FOUND: b778:SRC-T3 BY ITS AUTHORS AND YEAR, STANDS BY THE KEPT RULE
+  |   :250 Y. Lee, *On the zeros of Epstein zeta functions*, arXiv:1204.6297v1 | READ WHOLE | authors ['Lee'] | A ROW FOUND: b776:SRC-4 BY ITS arXiv NUMBER, DOES NOT STAND BY THE KEPT RULE (SRC-4 in data/b776_sources.json, ITS FILE NOT READ AGAIN AT ITS DIGEST) ; b776:SRC-37 BY ITS AUTHORS ALONE, THE ROW`S WORK NAMING NO YEAR, STANDS BY THE KEPT RULE ; b777:SRC-R22 BY ITS arXiv NUMBER, STANDS BY THE KEPT RULE
+  |   :252 D. J. Platt and T. S. Trudgian, The Riemann hypothesis | READ IN ANOTHER PRINTING | authors ['Platt', 'Trudgian'] | A ROW FOUND: b776:SRC-29 BY ITS arXiv NUMBER, DOES NOT STAND BY THE KEPT RULE (SRC-29 in data/b776_sources.json, ITS FILE NOT READ AGAIN AT ITS DIGEST) ; b777:SRC-R25 BY ITS arXiv NUMBER, STANDS BY THE KEPT RULE
+  |   :254 R. Spira, Some zeros of the Titchmarsh counterexample, Math. Comp. | READ WHOLE | authors ['Spira'] | NO ROW FOUND -- AN ITEM AT ITS PAPER`S GATE (:22) ; BESIDE: BIBLIOGRAPHY.md :269
+  |   :255 E. C. Titchmarsh, *The Theory of the Riemann Zeta-function*, 2nd | READ AT TEXT | authors ['Titchmarsh'] | A ROW FOUND: b776:SRC-44 BY ITS AUTHORS AND YEAR, STANDS BY THE KEPT RULE ; b777:SRC-R26 BY ITS AUTHORS ALONE, THE ROW`S WORK NAMING NO YEAR, STANDS BY THE KEPT RULE
+  line (c)`s entries of a kind that says neither where it was read nor the paper read, for the read: 4 ; :242 TITLES IN ITALICS, NO AUTHOR NAMED ; :243 TITLES IN ITALICS, NO AUTHOR NAMED ; :249 NOT READ ; :253 NOT READ
+## (d) THE FRAME: FP-7, relay data/b779_texts.txt :44, banked here with the entry and printed in no paper
+  This paper serves the fifth step, the control, and reads the third from it. It sets the Riemann zeta function beside Epstein zeta functions that share its functional equation and lack an Euler product (The Experiment), gathers what is compiled and what is computed at them (The Complete Record; The Figure and the Mechanism), and shows that the functional equation alone does not hold the zeros on the line (Why the Functional Equation Is Insufficient) while the Euler product supplies a zero-free edge and the balance at σ = 1/2 (What the Euler Product Provides). It states its reach in its own section (Scope and Limitations).
+  THE SECTIONS IT NAMES, EACH BESIDE THE EDITION`S HEADINGS, for the seat`s read of whether the text bears each out (a pointer struck is printed by the seat, the paragraph standing without it): POINTERS 6 ; GROUPS IN PARENTHESES SET ASIDE 0
+    (The Experiment) | A HEADING OF THESE WORDS | :22 The Experiment
+    (The Complete Record) | A HEADING OF THESE WORDS | :65 The Complete Record
+    (The Figure and the Mechanism) | A HEADING OF THESE WORDS | :84 The Figure and the Mechanism
+    (Why the Functional Equation Is Insufficient) | A HEADING OF THESE WORDS | :108 Why the Functional Equation Is Insufficient
+    (What the Euler Product Provides) | A HEADING OF THESE WORDS | :114 What the Euler Product Provides
+    (Scope and Limitations) | A HEADING OF THESE WORDS | :132 Scope and Limitations
+## (e) MUTUAL LIGHT: banked for the read, relay data/b779_sweep_WHICH.txt; the papers inside at the clone`s d4e084b1, no earlier edition inside: *A Place to Stand* ; *Weil positivity is equivalent to the Riemann Hypothesis: the criterion compiled in Lean, with a control it detects* ; *Paths to the critical line* ; *The Instructions in the Specification of ξ(s), Stage by Stage: Which Structures Bear on the Zeros and the Condition Each Carries* ; *The Epstein control object at discriminant −23* ; *The Residue of the Riemann Hypothesis* ; *The Unconditional Surround of ξ* ; its verdict: THE SWEEP FOR TEXT WHICH: PAPERS INSIDE 7 ; (i) DECLARATIONS BOTH CITE 36 ; (ii) POINTERS 8 (THE SECTION BENEATH NAMED 0, BY WORDS SHARED 5, THE HEAD 3) ; (iii) TERMS IN BOTH 3, NEAR 0 ; (iv) SENTENCES MATCHED 1 OF 303, CLAIMS MET 1 OF 16 ; THE ENTERING PAPER`S ROWS REFUSED 0 ; IT DECIDES NOTHING
+  (7)(a): THE SWEEP`S SECTION AGAINST A PLACE TO STAND, v6.1 (A_Place_to_Stand_v6_1.md), whole, 27 lines, for the read of each line that sets a sentence of this paper beside one of the monograph`s: where the two differ and this paper`s sentence is the one a compiled statement or a read source carries, the line does not hold the paper back and is listed by the closing for v7.0
+  | ## AGAINST *A Place to Stand*
+  | ### (i) declarations cited by both: 4 (the entering cites 16, this paper 81)
+  |   `SIDEExplicitFormula.Schema.ZQ.zq_continuation` at SIDE-explicit-formula
+  |     E :160 E1 at v0.47 | claim: Z_Q0 continues to the plane and has the functional equation | grade: DERIVES | status: derived at this function; for the family, classical (Poisson summation on the lattice)
+  |     P :1902 K6 at v0.47 | claim: The control, the Epstein zeta function of x² + xy + 6y², continues to the plane away from s = 1, with its functional equation | grade: DERIVES | status: derived: convergence for Re s > 1, agreement with the series, holomorphy off s = 1, the functional equation in the strip, real values on the real axis
+  |   `SIDEExplicitFormula.Window.controlFailureExists` at SIDE-explicit-formula
+  |     E :166 E7 at v0.47 | claim: The criterion detects Z_Q0: Weil positivity on classK does not hold on the arithmetic side of its explicit formula, at a named test function supported within log 1024 | grade: DERIVES | status: derived
+  |     P :1905 K9 at v0.47 | claim: A named test function of the class makes the arithmetic side of the control's explicit formula negative: the criterion detects the control | grade: DERIVES | status: derived: a function of the class, supported in \|u\| ≤ log 1024, at which the arithmetic side has negative real part. The declaration's name is the kernel's own
+  |   `none_produce` at SIDE-kernel
+  |     E :171 E12 at v1.9 | claim: The per-class conditions on a real σ | grade: DERIVES for C₁ to C₄, each the equation σ = 1 − σ on a real σ; ENCODES-CONCLUSION for C₅, whose condition is defined as σ − 1/2 = 0; for C₆, at the level of its count of constraints; ENCODES-CONCLUSION for C₇ | status: derived as stated
+  |     P :1920 T8 at v1.9 | claim: No class's signature holds at a real σ ≠ 1/2 | grade: DERIVES for C₁ to C₅; DERIVES at the level of the model for C₆; ENCODES for C₇ | status: derived as real algebra for five classes; for C₆ from a count of active real constraints, the identification with the two conditions of a zero of ξ standing on the page (§18.2); for C₇ the class's con...
+  |   `techne_kernel_voice1.balance_theorem` at SIDE-kernel
+  |     E :170 E11 at v1.9 | claim: For a prime p and real σ, p^(−σ) = p^(−(1−σ)) exactly when σ = 1/2 | grade: DERIVES | status: derived
+  |     P :1919 T7 at v1.9 | claim: The balance theorem: for a prime p and real s, p^(−s) = p^(−(1−s)) if and only if s = 1/2 | grade: DERIVES | status: derived
+  | ### (ii) pointers: the entering to this paper 1 ; this paper to the entering 1
+  |   E -> P, at Spectral inertness: This paper develops the controlled comparison, the Epstein experiment, of the account of the companion monograph *A Place to Stand* (2026), whose criterion is compiled: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis.
+  |       beneath, the section of the paper pointed to, BY WORDS SHARED (16: account, classk, companion, comparison, compiled, controlled, criterion, epstein): For readers of the deposited edition
+  |       | :2043 This section is for a reader of the edition deposited in July 2026 (v5.10.2). It says what that edition stated that does not stand, and what is true. Nothing here changes a compiled statement; each item is a correction of the monograph's wording to what its mathematics and its Lean support.
+  |       | :2045 **The edition called the account a proof; the account locates the Hypothesis at one statement.** The deposited edition headed its central statement "Theorem (Riemann's Theorem)", spoke throughout of "the proof", and in the same pages named one premise on which the syllogism rests (its §27.3). That p...
+  |       | :2047 **The five paths converge; they are not independent.** The edition said five traditions identify σ = 1/2 "through disjoint machinery". Each of the five supplies the same involution σ ↦ 1 − σ from its own premises. They are five convergent identifications of the line.
+  |   P -> E, at How to Read This Work: *Spectral Inertness* + *Which Structure Confines*
+  |       beneath, the section of the paper pointed to, THE HEAD (no place named, fewer than three words shared): (the head)
+  |       | :3 SIDE Door research laboratory
+  |       | :5 v3.1.0, 2026-12-04
+  |       | :7 ---
+  | ### (iii) terms defined in both glossaries: 0 (the entering defines 9, this paper 45) ; near, for the read: 0
+  | 
+## BESIDE THE GATE ((R389)(7)(e)): THE ORDER W-ORD-STANDING-IN-ONE-PLACE (OPEN_TRAILS :19781, OPEN), its condition as the ledger writes it: "each paper's lines are classed and re-cut at that paper's next edition, and an edition is not entered while its own list holds a line that states a standing apart from One Page's."
+  the paper`s own list by the order`s bank`s matcher (tools/b773_standing.py, LITERAL; WORD beside), listed for the seat`s read, a line stating a standing apart from the criterion paper`s being an item under (7)(c): LINES 9, WORD 7
+    :9 | Riemann Hypothesis + h2_sign + Weil positivity | theorem + equivalent | WORD | This paper compares functions that share the functional equation of ζ and differ in one structure. An Epstein zeta function of class number above 1 has the functional equation and no Euler product, and it has infinitely many zeros off the critical line (Davenport–Heilbronn 1936 in Re s > 1, Voronin 1976 inside the stri
+    :92 | RH | theorem | LITERAL ONLY | For class number 2 and Re s > 1, log(Z_Q/2) = log ζ_K − S + log cosh S, where S is the non-principal prime sum; this is a written derivation of genus theory's identity, checked at 19 rows of 19 after it was written. One consequence is compiled at eighteen imaginary quadratic fields of class number 2, which by the theor
+    :100 | Riemann Hypothesis + h2_sign + Weil positivity | equivalent | WORD | - From that zero the criterion detects Z_Q0: Weil positivity on classK does not hold on the arithmetic side of its explicit formula (`zq_weil_positivity_fails`), at a test function supported within log 1024 (`controlFailureExists`); for ζ the same inequality is equivalent to the Riemann Hypothesis (`h2_sign_iff_rh`).
+    :148 | Riemann Hypothesis + h2_sign + Weil positivity | equivalent | WORD | This paper develops the controlled comparison, the Epstein experiment, of the account of the companion monograph *A Place to Stand* (2026), whose criterion is compiled: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis.
+    :167 | Riemann Hypothesis + h2_sign | equivalent | WORD | | E8 | For ζ the same inequality is equivalent to the Riemann Hypothesis | `SIDEExplicitFormula.B321.h2_sign_iff_rh` | SIDE-explicit-formula `v0.47` | SIDEExplicitFormula/Seam.lean :101 | DERIVES | equivalent to the Hypothesis |
+    :217 | Riemann Hypothesis + Weil positivity | equivalent | WORD | | "We identify the Euler product as the structural component responsible for confining zeros of L-functions to the critical line." | At one Epstein function the comparison is compiled (E1 to E7), and across the families tested it is observed. For ζ the criterion is compiled as equivalent to the Riemann Hypothesis (E8);
+    :223 | RH | proof + theorem + premise | WORD | | "the one certified premise", and the closing line's "a proof of Theorem (RH)" | The monograph's criterion is compiled (E8). |
+    :251 | RH | theorem | LITERAL ONLY | - D. J. Platt, Numerical computations concerning the GRH, Math. Comp. 85 (2016), 3009–3027. Read at text: the abstract and Theorem 10.1.
+    :252 | Riemann Hypothesis | theorem + true | WORD | - D. J. Platt and T. S. Trudgian, The Riemann hypothesis is true up to 3·10¹², Bull. London Math. Soc. 53 (2021), 792–797. Read whole in the preprint arXiv:2004.09765v1: Theorem 1.
+## (7)(f) THE HEADINGS AND BOLD LEAD-INS, EACH READ FOR A COUNT THAT NAMES NOTHING: HEADINGS 28, BOLD LEAD-INS 2 ; WITH A COUNT WORD 2, listed for the seat`s read; one whose count names nothing is an item under (7)(c)
+    :1 | HEADING | 2 | Which Structure Confines the Zeros? The Euler Product, the Epstein Family at Class Numbers 2 and 3, and the Weil Form Beside the Dedekind Zeta
+    :118 | HEADING | 1 | A zero-free region near σ = 1
+## (7)(g) EACH SENTENCE OF THE BODY NAMING THE AUTHORS OF A REFERENCE LINE, BESIDE WHAT THE LINE SAYS WAS READ, for the seat`s read (a sentence that says a source lacks something, where the line does not say it was read whole, is an item): REFERENCE LINES 16 ; SENTENCES NAMING A SOURCE 31 ; WITH A VERB OF SAYING OR SHOWING 13 ; WITH A NEGATION, THE LINE NOT SAYING READ WHOLE 14 ; the authors read as tools/b779_refcompare.py`s (6), a name followed by a noun it names by eponym set aside
+    :9 [NAMES ; NEGATION, NOT READ WHOLE] An Epstein zeta function of class number above 1 has the functional equation and no Euler product, and it has infinitely many zeros off the critical line (Davenport–Heilbronn 1936 in Re s > 1, Voronin 1976 inside the strip; || THE LINE :246 H. Davenport and H. Heilbronn, On the | READ AT TEXT | Read at text: the opening page. Their theorem for class number above 1 is cited as Lee states it.
+    :9 [NAMES ; NEGATION, NOT READ WHOLE] An Epstein zeta function of class number above 1 has the functional equation and no Euler product, and it has infinitely many zeros off the critical line (Davenport–Heilbronn 1936 in Re s > 1, Voronin 1976 inside the strip; || THE LINE :257 S. M. Voronin, The zeros of zeta-functions | NOT READ | Not read; cited as Lee states it. His theorem on the function of the section Corroboration is cited through Spira, whose reference for it is of 1985.
+    :9 [SAYS ; NEGATION, NOT READ WHOLE] Across the families tested — Riemann, Dirichlet, Hecke, automorphic, Epstein, Davenport–Heilbronn, random Dirichlet series — each function with a functional equation, an Euler product and the Ramanujan size bound has all its computed zeros on the line, and each function lacking the Euler product does not; || THE LINE :246 H. Davenport and H. Heilbronn, On the | READ AT TEXT | Read at text: the opening page. Their theorem for class number above 1 is cited as Lee states it.
+    :26 [NAMES] The lowest 1.2 × 10¹³ zeros lie on Re(s) = 1/2 (Platt and Trudgian 2021). || THE LINE :251 D. J. Platt, Numerical computations concerning the | READ AT TEXT | Read at text: the abstract and Theorem 10.1.
+    :26 [NAMES] The lowest 1.2 × 10¹³ zeros lie on Re(s) = 1/2 (Platt and Trudgian 2021). || THE LINE :252 D. J. Platt and T. S. Trudgian, | READ IN ANOTHER PRINTING | Read whole in the preprint arXiv:2004.09765v1: Theorem 1.
+    :40 [NAMES] **Theorem (Davenport–Heilbronn 1936; || THE LINE :246 H. Davenport and H. Heilbronn, On the | READ AT TEXT | Read at text: the opening page. Their theorem for class number above 1 is cited as Lee states it.
+    :40 [NAMES] Voronin 1976 for the Epstein case).** || THE LINE :257 S. M. Voronin, The zeros of zeta-functions | NOT READ | Not read; cited as Lee states it. His theorem on the function of the section Corroboration is cited through Spira, whose reference for it is of 1985.
+    :41 [NAMES] Then Z_Q(s) has infinitely many zeros in Re s > 1 (Davenport–Heilbronn), and for any 1/2 < σ1 < σ2 < 1 and T large it has at least cT zeros with σ1 < Re s < σ2 and |Im s| < T, where c > 0 depends on σ1, σ2 and Q (Voronin). || THE LINE :246 H. Davenport and H. Heilbronn, On the | READ AT TEXT | Read at text: the opening page. Their theorem for class number above 1 is cited as Lee states it.
+    :41 [NAMES] Then Z_Q(s) has infinitely many zeros in Re s > 1 (Davenport–Heilbronn), and for any 1/2 < σ1 < σ2 < 1 and T large it has at least cT zeros with σ1 < Re s < σ2 and |Im s| < T, where c > 0 depends on σ1, σ2 and Q (Voronin). || THE LINE :257 S. M. Voronin, The zeros of zeta-functions | NOT READ | Not read; cited as Lee states it. His theorem on the function of the section Corroboration is cited through Spira, whose reference for it is of 1985.
+    :41 [SAYS] Both are cited as Lee (2012) states them. || THE LINE :250 Y. Lee, *On the zeros of Epstein | READ WHOLE | Read whole.
+    :49 [NAMES ; NEGATION, NOT READ WHOLE] | Zeros on critical line | the lowest 1.2 × 10¹³ (Platt and Trudgian 2021) | **No** (theorem, class number above 1) | || THE LINE :251 D. J. Platt, Numerical computations concerning the | READ AT TEXT | Read at text: the abstract and Theorem 10.1.
+    :49 [NAMES ; NEGATION, NOT READ WHOLE] | Zeros on critical line | the lowest 1.2 × 10¹³ (Platt and Trudgian 2021) | **No** (theorem, class number above 1) | || THE LINE :252 D. J. Platt and T. S. Trudgian, | READ IN ANOTHER PRINTING | Read whole in the preprint arXiv:2004.09765v1: Theorem 1.
+    :61 [SAYS ; NEGATION, NOT READ WHOLE] This function satisfies a functional equation (by construction), lacks an Euler product (it is a linear combination of L-functions), and has zeros off the critical line: to the right of 1 by Titchmarsh's treatise (pp. || THE LINE :255 E. C. Titchmarsh, *The Theory of the | READ AT TEXT | Read at text: §§3.1 to 3.3 and the region of Chapter III. Its pages on the function of the section Corroboration are cited as Spira cites them.
+    :61 [SAYS] 240–244 of the 1951 edition, as Spira cites it), inside the strip by a theorem of Voronin of 1985, as Spira cites it, and four of those computed by Spira (1994, p. || THE LINE :254 R. Spira, Some zeros of the Titchmarsh | READ WHOLE | Read whole.
+    :61 [SAYS] 240–244 of the 1951 edition, as Spira cites it), inside the strip by a theorem of Voronin of 1985, as Spira cites it, and four of those computed by Spira (1994, p. || THE LINE :257 S. M. Voronin, The zeros of zeta-functions | NOT READ | Not read; cited as Lee states it. His theorem on the function of the section Corroboration is cited through Spira, whose reference for it is of 1985.
+    :61 [NAMES] With χ₁(2) = i and χ₂(2) = −i modulo 5, κ = (√(10 − 2√5) − 2)/(√5 − 1) = 0.28407904… (Spira 1994, p. || THE LINE :254 R. Spira, Some zeros of the Titchmarsh | READ WHOLE | Read whole.
+    :70 [SAYS] | Dirichlet L(s,χ) | ✓ | ✓ | Yes in the range computed: every primitive character of modulus up to 400,000, to a height that depends on the modulus (Platt 2016) | || THE LINE :251 D. J. Platt, Numerical computations concerning the | READ AT TEXT | Read at text: the abstract and Theorem 10.1.
+    :71 [SAYS] | Hecke L-functions | ✓ | ✓ | Yes in the ranges computed: the Dedekind zeta functions of cubic and quartic fields of small discriminant, to heights 92 and 40 (Tollis 1997) | || THE LINE :256 E. Tollis, Zeros of Dedekind zeta functions | READ AT TEXT | Read at text: the abstract, the introduction and the summary of results before Section 6 (50 cubic fields to height 92, 30 quartic fields to height 40).
+    :72 [SAYS] | Automorphic L-functions | ✓ | ✓ | Yes in the range computed: the L-functions of the lowest 2191 Maass cusp forms of level 1, to height 30000 (Booker and Then 2017) | || THE LINE :245 A. R. Booker and H. Then, *Rapid | READ AT TEXT | Read at text: Theorem 8.2.
+    :74 [NAMES ; NEGATION, NOT READ WHOLE] | Davenport–Heilbronn f(s) | ✓ | ✗ | **No** (theorem) | || THE LINE :246 H. Davenport and H. Heilbronn, On the | READ AT TEXT | Read at text: the opening page. Their theorem for class number above 1 is cited as Lee states it.
+    :76 [NAMES ; NEGATION, NOT READ WHOLE] | Random Dirichlet series (independent coefficients) | ✗ | ✗ | **No**: with independent Gaussian coefficients the series converges exactly to the right of σ = 1/2, where the point 1/2 is almost surely a singularity, and it almost surely has infinitely many real zeros accumulating at 1/2 from the right (Aymone–Frómeta–Misturini 2023; || THE LINE :244 M. Aymone, S. Frómeta and R. Misturini, | READ AT TEXT | Read at text.
+    :76 [NAMES] on random series in general, Kahane 1985) | || THE LINE :249 J.-P. Kahane, *Some Random Series of Functions*, | NOT READ | Not read; named for random series in general.
+    :120 [NAMES ; NEGATION, NOT READ WHOLE] That ζ has no zero on the line σ = 1 is the theorem of Hadamard and de la Vallée Poussin (1896), and classical estimates extend it to a region σ > 1 − c/log|t| (Titchmarsh, Chapter III). || THE LINE :247 C.-J. de la Vallée Poussin, Recherches analytiques | READ IN ANOTHER PRINTING | Read at text in the offprint of 1897: the Première Partie, §§1 to 11 and pp. 16 to 23.
+    :120 [NAMES ; NEGATION, NOT READ WHOLE] That ζ has no zero on the line σ = 1 is the theorem of Hadamard and de la Vallée Poussin (1896), and classical estimates extend it to a region σ > 1 − c/log|t| (Titchmarsh, Chapter III). || THE LINE :248 J. Hadamard, Sur la distribution des zéros | READ AT TEXT | Read at text: §§4 and 5.
+    :120 [NAMES ; NEGATION, NOT READ WHOLE] That ζ has no zero on the line σ = 1 is the theorem of Hadamard and de la Vallée Poussin (1896), and classical estimates extend it to a region σ > 1 − c/log|t| (Titchmarsh, Chapter III). || THE LINE :255 E. C. Titchmarsh, *The Theory of the | READ AT TEXT | Read at text: §§3.1 to 3.3 and the region of Chapter III. Its pages on the function of the section Corroboration are cited as Spira cites them.
+    :134 [NAMES] Across all tested function classes — Riemann, Dirichlet, Hecke, automorphic, Epstein, Davenport–Heilbronn, random Dirichlet series — the Euler product with the size bound is the only structural component whose presence correlates with zero confinement and whose absence correlates with zero escape. || THE LINE :246 H. Davenport and H. Heilbronn, On the | READ AT TEXT | Read at text: the opening page. Their theorem for class number above 1 is cited as Lee states it.
+    :134 [SAYS ; NEGATION, NOT READ WHOLE] The Davenport–Heilbronn theorem, as Lee states it, covers each binary form with integer coefficients whose discriminant is that of a field of class number above 1, with no exception: each has infinitely many zeros in Re s > 1; || THE LINE :246 H. Davenport and H. Heilbronn, On the | READ AT TEXT | Read at text: the opening page. Their theorem for class number above 1 is cited as Lee states it.
+    :134 [SAYS ; NEGATION] The Davenport–Heilbronn theorem, as Lee states it, covers each binary form with integer coefficients whose discriminant is that of a field of class number above 1, with no exception: each has infinitely many zeros in Re s > 1; || THE LINE :250 Y. Lee, *On the zeros of Epstein | READ WHOLE | Read whole.
+    :142 [SAYS] Their zeros lie on σ = 1/2 in the range computed (Platt 2016). || THE LINE :251 D. J. Platt, Numerical computations concerning the | READ AT TEXT | Read at text: the abstract and Theorem 10.1.
+    :142 [SAYS ; NEGATION, NOT READ WHOLE] Functions lacking the Euler product axiom are not expected to satisfy the Riemann Hypothesis, and the Epstein and Davenport–Heilbronn examples confirm this for specific cases. || THE LINE :246 H. Davenport and H. Heilbronn, On the | READ AT TEXT | Read at text: the opening page. Their theorem for class number above 1 is cited as Lee states it.
+    :146 [SAYS ; NEGATION, NOT READ WHOLE] The product formula ∏_v |x|_v = 1 is spectrally inert in the Tate construction (*Spectral Inertness of the Product Formula*, this collection): it builds the integration domain but introduces no constraint depending on the spectral parameter s. || THE LINE :242 *Spectral Inertness of the Product Formula*, a | NO READ STATED | -
+## (f) THE AUTHOR`S WORD: one question, enter or not ((R389)(7)(c)); this companion is not inside and does not enter on the word of 16:48; this tool enters nothing and decides nothing
+
+### ### **THE GATE FOR Which Structure Confines the Zeros? (WHICH): (a) HOLDS BY THE SCAN -- ORDER HOLDS, ABSENT NONE, IN OTHER WORDS 0, SEVEN COLUMNS 1, OTHER FORMS 0, STEMS 0, CONTRIBUTION LAST ; (b) HOLDS -- ROWS 12, REFUSED 0, NOT ON MAIN 0, A COMMIT WITH NO TAG 0 ; (c) FOR THE READ -- A LINE SAYS WHERE IT WAS READ 7, CITED THROUGH A PAPER READ 1, NOT READ 2, READ AT AN ABSTRACT AND A PART NAMED BESIDE IT: FOR THE READ 2, READ AT CONTENT, BY THE BIBLIOGRAPHY 2, TITLES IN ITALICS, NO AUTHOR NAMED 2 ; (c) BESIDE IT, (8)`S BANK: ROWS 16, AGREES 3, DIFFERS 2, NOT IN THE MAP 11 (BY :22, NO ROW FOUND 2), READ BOTH WAYS BESIDE 0, BODY WORKS 14 WITH NO REFERENCE LINE 10 ; LINE (c)`S ENTRIES OF ANOTHER KIND 4 ; (d) THE FRAME FP-7 BANKED HERE, POINTERS 6 FOR THE SEAT`S READ ; (e) THE SWEEP AGAINST 7 PAPER(S) INSIDE BANKED, NO EARLIER EDITION INSIDE, ITS SECTION AGAINST A PLACE TO STAND QUOTED, 27 LINES ; THE ORDER W-ORD-STANDING-IN-ONE-PLACE: LINES LISTED 9 FOR THE SEAT`S READ ; (7)(f) HEADINGS AND BOLD LEAD-INS WITH A COUNT WORD 2 FOR THE SEAT`S READ ; (7)(g) SENTENCES NAMING A SOURCE 31, SAYING 13, WITH A NEGATION NOT READ WHOLE 14, FOR THE SEAT`S READ ; (f) ONE QUESTION TO THE AUTHOR, ENTER OR NOT.**
