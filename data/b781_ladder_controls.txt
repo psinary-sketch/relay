@@ -1,0 +1,69 @@
+b781 -- (R391)(4)(c): THE CONTROLS OF THE REGISTRATION (data/b779_registrations.txt :54-:60), READ BY tools/b781_ladder.py (2026-12-05T16:23:53Z)
+
+## (C1), read at rev 2 of this tool at 2026-12-05T14:55:26Z
+  zeta lambda^2  5 N 240 even prec 278 | -log least 39.2185578282 +- 9.31e-10 | source 39.219 | count below 10^-2 4 (source 4) | negative 0 undecided 0 | AS WANTED
+  zeta lambda^2  5 N 240 odd  prec 278 | -log least 32.2137896965 +- 9.31e-10 | source 32.214 | count below 10^-2 3 (source 3) | negative 0 undecided 0 | AS WANTED
+  zeta lambda^2  9 N 240 even prec 398 | -log least 86.4877944584 +- 9.31e-10 | source 86.488 | count below 10^-2 8 (source 8) | negative 0 undecided 0 | AS WANTED
+  zeta lambda^2  9 N 240 odd  prec 398 | -log least 78.2839327287 +- 9.31e-10 | source - | count below 10^-2 7 (source 7) | negative 0 undecided 0 | AS WANTED
+  (C1) AS WANTED
+  ### read before at rev 1 at 2026-12-05T14:31:20Z, superseded: (C1) AS WANTED
+
+## (C2), read at rev 2 of this tool at 2026-12-05T14:55:37Z
+  rho0 mid929_937 C  | P 4.6464016483752e-18 +- 3.97e-53 vs 4.6464016483752e-18 +- 3.97e-53 ok ; PR -0.35698018081062 +- 5.53e-30 vs -0.35698018081062 +- 5.53e-30 ok ; A 0.87060399770772 +- 4.27e-32 vs 0.87060399770772 +- 4.27e-32 ok ; S 1.2275841785183 +- 5.58e-30 vs 1.2275841785183 +- 5.58e-30 ok | S vs data/b723_zetak.txt (C1) 1.2275841785183 ok | 0 s | AS WANTED
+  rho0 mid929_937 N  | P 3.2782493426056e-13 +- 2.81e-48 vs 3.2782493426056e-13 +- 2.81e-48 ok ; PR 668.30467388284 +- 2.23e-27 vs 668.30467388284 +- 2.23e-27 ok ; A 679.20779135467 +- 4.33e-23 vs 679.20779135467 +- 4.33e-23 ok ; S 10.903117471824 +- 4.33e-23 vs 10.903117471824 +- 4.33e-23 ok | S vs data/b723_zetak.txt (C1) 10.903117471824 ok | 1 s | AS WANTED
+  rho0 mid929_937 CN | P 3.3029794555819e-13 +- 2.83e-48 vs 3.3029794555819e-13 +- 2.83e-48 ok ; PR 658.17373962476 +- 2.45e-27 vs 658.17373962476 +- 2.45e-27 ok ; A 677.79031446473 +- 4.33e-23 vs 677.79031446473 +- 4.33e-23 ok ; S 19.616574839973 +- 4.33e-23 vs 19.616574839973 +- 4.33e-23 ok | S vs data/b723_zetak.txt (C1) 19.616574839973 ok | 1 s | AS WANTED
+  (C2) AS WANTED
+  ### read before at rev 1 at 2026-12-05T14:31:34Z, superseded: (C2) AS WANTED
+  ### read before at rev 1 at 2026-12-05T14:32:47Z, superseded: (C2) AS WANTED
+
+## (C3), read at rev 2 of this tool at 2026-12-05T14:56:07Z
+  q0 lambda^2 1024 N 240 prec 1628 | even: negative 21 undecided 0 least -17.58331611 +- 1.64e-8 ; odd: negative 21 undecided 0 least -17.35328516 +- 1.62e-8 | AS WANTED
+  (C3) AS WANTED
+  ### read before at rev 1 at 2026-12-05T14:33:31Z, superseded: (C3) AS WANTED
+
+## THE TOOL`S TESTS, RUN AGAIN AT THE BANK (T1-T8; no figure of Q0 or zeta_K on the family)
+  T1   PASS | lambda^2 5: K [0.432958147387935 +/- 4.21e-16] (quad diff 2.33e-61), K3 [-0.296769508839032 +/- 2.17e-16] (quad diff 2.72e-61)
+  T1   PASS | lambda^2 13: K [0.653688280594131 +/- 7.94e-17] (quad diff 3.11e-61), K3 [-0.376008520243620 +/- 7.66e-17] (quad diff 2.33e-61)
+  T2   PASS | lambda^2 5 k 1 a 1/4: WR_a[s_k] [0.734565143990681 +/- 4.64e-16] (quad diff 1.56e-61)
+  T3   PASS | lambda^2 5 n 1 a 1/4: WR_a[omega_nn] [0.465110656234541 +/- 4.37e-16] (quad diff 7.78e-62)
+  T2   PASS | lambda^2 5 k 1 a 3/4: WR_a[s_k] [0.699711646380967 +/- 9.01e-17] (quad diff 7.78e-62)
+  T3   PASS | lambda^2 5 n 1 a 3/4: WR_a[omega_nn] [0.452310155248537 +/- 9.62e-17] (quad diff 3.5e-61)
+  T2   PASS | lambda^2 5 k 1: W02[s_k] [-0.172197975699335 +/- 2.13e-16] (quad diff 4.67e-61)
+  T3   PASS | lambda^2 5 n 1: W02[omega_nn] [-0.0530431427534569 +/- 6.45e-18] (quad diff 2.43e-62)
+  T2   PASS | lambda^2 5 k 7 a 1/4: WR_a[s_k] [0.777514414951214 +/- 2.41e-16] (quad diff 3.11e-61)
+  T3   PASS | lambda^2 5 n 7 a 1/4: WR_a[omega_nn] [-1.47032651017320 +/- 1.44e-15] (quad diff 4.04e-60)
+  T2   PASS | lambda^2 5 k 7 a 3/4: WR_a[s_k] [0.772849706972442 +/- 3.80e-16] (quad diff 0.0)
+  T3   PASS | lambda^2 5 n 7 a 3/4: WR_a[omega_nn] [-1.47053914123088 +/- 2.44e-15] (quad diff 2.18e-60)
+  T2   PASS | lambda^2 5 k 7: W02[s_k] [-0.0249948576660097 +/- 1.18e-17] (quad diff 3.4e-62)
+  T3   PASS | lambda^2 5 n 7: W02[omega_nn] [-0.00113582647395095 +/- 1.55e-18] (quad diff 1.82e-63)
+  T2   PASS | lambda^2 5 k 40 a 1/4: WR_a[s_k] [0.784016009270872 +/- 2.38e-16] (quad diff 3.89e-61)
+  T3   PASS | lambda^2 5 n 40 a 1/4: WR_a[omega_nn] [-3.21300374767897 +/- 2.59e-15] (quad diff 3.11e-60)
+  T2   PASS | lambda^2 5 k 40 a 3/4: WR_a[s_k] [0.783200640881921 +/- 8.74e-17] (quad diff 2.33e-61)
+  T3   PASS | lambda^2 5 n 40 a 3/4: WR_a[omega_nn] [-3.21301023665369 +/- 8.84e-16] (quad diff 3.11e-60)
+  T2   PASS | lambda^2 5 k 40: W02[s_k] [-0.00437551950438139 +/- 4.67e-18] (quad diff 0.0)
+  T3   PASS | lambda^2 5 n 40: W02[omega_nn] [-3.48185639584690e-5 +/- 1.34e-20] (quad diff 3.32e-65)
+  T3   PASS | lambda^2 13 n 0 a 1/4: WR_a[omega_nn] [2.88506309771710 +/- 4.34e-15] (quad diff 4.67e-60)
+  T3   PASS | lambda^2 13 n 0 a 3/4: WR_a[omega_nn] [1.74248948959977 +/- 2.96e-15] (quad diff 2.02e-60)
+  T3   PASS | lambda^2 13 n 0: W02[omega_nn] [5.87271282561325 +/- 2.32e-16] (quad diff 0.0)
+  T2   PASS | lambda^2 13 k 3 a 1/4: WR_a[s_k] [0.781810637885526 +/- 1.67e-16] (quad diff 2.33e-61)
+  T3   PASS | lambda^2 13 n 3 a 1/4: WR_a[omega_nn] [-0.156203848919188 +/- 2.36e-16] (quad diff 1.36e-61)
+  T2   PASS | lambda^2 13 k 3 a 3/4: WR_a[s_k] [0.748417052207169 +/- 4.36e-16] (quad diff 2.33e-61)
+  T3   PASS | lambda^2 13 n 3 a 3/4: WR_a[omega_nn] [-0.159834243812495 +/- 5.08e-17] (quad diff 3.31e-61)
+  T2   PASS | lambda^2 13 k 3: W02[s_k] [-0.255034829944936 +/- 2.48e-16] (quad diff 4.28e-61)
+  T3   PASS | lambda^2 13 n 3: W02[omega_nn] [-0.0268106637370183 +/- 3.00e-17] (quad diff 2.92e-62)
+  T2   PASS | lambda^2 13 k 25 a 1/4: WR_a[s_k] [0.784925226459867 +/- 2.92e-16] (quad diff 4.67e-61)
+  T3   PASS | lambda^2 13 n 25 a 1/4: WR_a[omega_nn] [-2.27693198563692 +/- 8.58e-16] (quad diff 1.56e-60)
+  T2   PASS | lambda^2 13 k 25 a 3/4: WR_a[s_k] [0.780965417016952 +/- 3.04e-16] (quad diff 7.78e-62)
+  T3   PASS | lambda^2 13 n 25 a 3/4: WR_a[omega_nn] [-2.27698242071790 +/- 1.42e-15] (quad diff 0.0)
+  T2   PASS | lambda^2 13 k 25: W02[s_k] [-0.0307437996597784 +/- 4.22e-17] (quad diff 3.4e-62)
+  T3   PASS | lambda^2 13 n 25: W02[omega_nn] [-0.000391390032121852 +/- 2.10e-19] (quad diff 2.28e-64)
+  T4   PASS | zeta: A by b694`s bracket in r-space -2.5251491414076705853 ; -WR by this tool`s y-space form -2.5251491414076705853 ; diff 0.0
+  T4   PASS | q0: A by b694`s bracket in r-space -1.0769645988068497977 ; -WR by this tool`s y-space form -1.0769645988068497977 ; diff 4.59e-41
+  T5   PASS | Lambda vs own sieve 0.0e+00 ; Lambda_K vs Lambda (1 + chi) 0.0e+00 ; Lambda_Q radius at 512 bits 5.2e-153 ; Lambda_Q(2) = Lambda_Q(3) = 0 True
+  T6   PASS | zeta lambda^2 5 N 6: W02 sectors rank one (largest 2 x 2 minor even 3.0e-78, odd 3.4e-80) ; symmetric True
+  T7   PASS | congruent to diag(-1, 1e-30, 2, 3): below 0, 1/100, -2: [1, 2, 1] (wanted [1, 2, 1] ; numpy`s eigenvalues ['-10.1', '1.41e-15', '0.0688', '43.1']) ; a pivot holding 0 undecided True
+  T8   PASS | least eigenvalue -10.131019553476073636 +- 9.44e-9 ; numpy -10.1310195534761 ; the Rayleigh quotient -10.131019553476073636 +- 1.21e-58
+  T9   PASS | a positive matrix with eigenvalues 1, 1.001, ..., 1.029 under an exact reflection: negative 0 undecided 0 ; least 1.0000000000000000000 +- 9.31e-10 (wanted 1)
+  T10  PASS | the sign words ['POSITIVE', 'NEGATIVE', 'UNDECIDED', 'UNDECIDED', 'NOT RUN']
+  TESTS ALL PASS
+
