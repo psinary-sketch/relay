@@ -797,6 +797,11 @@ REQUIRED_BANKS = ('data/b782_author_words_preseal.txt',                         
                   'data/b782_gate_ARITY.txt',                                                               # ### Component 3, gate 3, (6)(b): lines (a) to (e) whole
                   'data/b782_sweep_ARITY.txt',                                                              # ### Component 3, gate 3, (6)(b) line (e): the sweep against the 14 papers inside
                   'data/b782_gate_read_ARITY.txt',                                                          # ### Component 3, gate 3: the seat's read, 7 items, three outside the author's word for gates 2 to 6
+                  'data/b782_put_3.json',                                                                   # ### Component 3, (6)(d): gate 3's question (19:18:55Z), answered Do not enter (19:36:01Z), in the answers pair
+                  'data/b782_builder_check_PAIR.txt',                                                       # ### Component 3, gate 4, (6)(a): the builder in its check mode, REFUSED 0, before any question
+                  'data/b782_gate_PAIR.txt',                                                                # ### Component 3, gate 4, (6)(b): lines (a) to (e) whole
+                  'data/b782_sweep_PAIR.txt',                                                               # ### Component 3, gate 4, (6)(b) line (e): the sweep against the 14 papers inside
+                  'data/b782_gate_read_PAIR.txt',                                                           # ### Component 3, gate 4: the seat's read, 5 items, two outside the author's word for gates 2 to 6
                   # ### each later bank of step zero and Components 1 to 4 is named here by the Edit tool after its tool has written it, never before ((R392)(2); b782, 2026-12-05)
                   # ### the template's standing banks follow the slot (checks.tpl :226-:227), the tuple closed there
 #⟪END⟫
