@@ -797,6 +797,7 @@ def closing(mode):
         L.append('  TO %s: %s' % (to, words))
     for i_, t_ in b781_lines('the next act that edits tools') + b781_lines('the next act that edits tools, from this act'):
         L.append('  TO the next act that edits tools: what b781`s closing carries to it, as its :%d words it: "%s"' % (i_, t_))
+    L.append('  TO the next act that edits tools, from this act: tools/standing/rootprompt.py`s reader (relay_reader, its :221-:235), which takes a cited bank from the working tree and reads no remote, so a question the composer puts may cite a bank its remote does not yet hold (data/b782_defects.txt (c))')
     for i_, t_ in b781_lines('the navigator`s seat'):
         L.append('  TO the navigator`s seat: what b781`s closing carries to it, as its :%d words it: "%s"' % (i_, t_))
     L.append('  TO the navigator`s seat: [K3] (OPEN_TRAILS :%s)' % fl.get('[K3]'))
