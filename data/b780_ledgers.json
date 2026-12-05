@@ -1,0 +1,360 @@
+{
+ "act": "b780",
+ "at": "2026-12-05T09:49:46Z",
+ "pp_head": "da8ab45404cee41c5d7b42a7be555e4f750ff09f",
+ "ledgers": {
+  "REGISTRY.md": {
+   "old_bytes": 338916,
+   "new_bytes": 340385,
+   "sha": "a271432e0e35934b51dfac406033aa370f721359a911e69a013144ac0a22a5e8"
+  },
+  "OPEN_TRAILS.md": {
+   "old_bytes": 3641276,
+   "new_bytes": 3646396,
+   "sha": "e8515c1a0b3d6907410c1585b7ddb0f1d3e33b9a749586516e293a74ba62c4f2"
+  },
+  "ERRATA.md": {
+   "old_bytes": 256629,
+   "new_bytes": 257337,
+   "sha": "695353939f1a960cae88dd024909288afe5d92cbe7b0d0e2c054be816771b5eb"
+  }
+ },
+ "registry": {
+  "row": 83,
+  "id": "d1-1",
+  "copy_of_record": "day1/A_Place_to_Stand_v7_0.md",
+  "version": "v7.0"
+ },
+ "o_items": [
+  {
+   "part3": 23,
+   "ot": 20455,
+   "label": null,
+   "closed": true,
+   "read": "the edition written at part 2's digest (relay `data/b780_editions.txt`); the map of 3 December is not set beside the edition at this act, and no read of the seat's at the gate finds otherwise",
+   "checks": [
+    {
+     "ok": true,
+     "words": "OPEN_TRAILS :20455 names the map of 3 December by its sha256 opening 9261578a"
+    }
+   ]
+  },
+  {
+   "part3": 24,
+   "ot": 20505,
+   "label": null,
+   "closed": true,
+   "read": "b777's closing :348 to :354, its seven lines for v7.0, each answered: :348, :350 and :351 by part 3's [L2] (v7.0 :1905 to :1913), :349 by [L1], :353 by [L3] (v7.0 :2149), :354 by [L4] (v7.0 :1945), each as the seat read it at the gate (relay `data/b780_gate_read_APTS.txt` :179 to :189), and :352, the pointer to the Surround's §6, by v7.0 :885; :355 is a line for the author's read",
+   "checks": [
+    {
+     "ok": true,
+     "words": "OPEN_TRAILS :20505 names b777`s closing :347 to :355"
+    },
+    {
+     "ok": true,
+     "words": "b777`s closing :347 heads the lines for v7.0"
+    },
+    {
+     "ok": true,
+     "words": "b777`s closing :348-:354 each a line for v7.0, :355 a line for the author`s read"
+    },
+    {
+     "ok": true,
+     "words": "the gate read`s [L1] to [L4] at :179, :182, :186, :188"
+    },
+    {
+     "ok": true,
+     "words": "v7.0 :885 gives the Hadamard class constant in σ beside the Surround`s §6"
+    }
+   ]
+  },
+  {
+   "part3": 25,
+   "ot": 20545,
+   "label": null,
+   "closed": false,
+   "read": "the Mathlib sentence borne out (v7.0 :2041 opens with Spectral Inertness v3.1 :149 whole); mechanism class borne out ([L3], v7.0 :2149); the rows on the per-class statement read otherwise: v7.0's T8 grades C₇ ENCODES (:1905, :1911) where the Instructions' row C4 (:231) reads ENCODES-CONCLUSION, the gate's ITEM 4, and v7.0 :1905 reads \"DERIVES at the level of the model for C₆\" where row C4 reads \"for C₆, at the level of its count of constraints\"",
+   "checks": [
+    {
+     "ok": true,
+     "words": "v7.0 :2041 opens with Spectral Inertness v3.1 :149 whole and ends with the sentence of b779`s (9)"
+    },
+    {
+     "ok": true,
+     "words": "mechanism class: the gate read`s [L3] (:186), v7.0 :2149"
+    },
+    {
+     "ok": true,
+     "words": "THE SEAT`S READ: v7.0 :1911 grades C₇ \"ENCODES\"; the Instructions` row C4 (:231) reads \"ENCODES-CONCLUSION for C₇, whose contribution is defined constant in σ\" (the gate`s ITEM 4)"
+    },
+    {
+     "ok": true,
+     "words": "THE SEAT`S READ: v7.0 :1905 reads \"DERIVES at the level of the model for C₆\"; row C4 reads \"for C₆, at the level of its count of constraints\""
+    }
+   ]
+  },
+  {
+   "part3": 26,
+   "ot": null,
+   "label": "THE FACT ITEM OF b779's (9)",
+   "closed": true,
+   "read": "v7.0 :2041 holds the sentence of (9) word for word; for Spectral Inertness the item is carried by [H4] (OPEN_TRAILS :20567)",
+   "checks": [
+    {
+     "ok": true,
+     "words": "b779`s closing :602 carries the fact item of (9)"
+    },
+    {
+     "ok": true,
+     "words": "v7.0 :2041 ends with the sentence of (9) word for word"
+    },
+    {
+     "ok": true,
+     "words": "OPEN_TRAILS :20567, [H4], at Spectral Inertness` next edition"
+    }
+   ]
+  },
+  {
+   "part3": 27,
+   "ot": null,
+   "label": "THE ITEM AT b778's CLOSING :290",
+   "closed": true,
+   "read": "v7.0 :1885, row K5, gives its premise at :21, and the gate's report reads the premise (`ConservationBridge.ConservationHypothesis`) at that line (relay `data/b780_gate_APTS.txt` :201), printing no NOTE",
+   "checks": [
+    {
+     "ok": true,
+     "words": "b778`s closing :290, the builder`s NOTE on row K5"
+    },
+    {
+     "ok": true,
+     "words": "v7.0 :1885, row K5, gives \"the premise at :21\""
+    },
+    {
+     "ok": true,
+     "words": "the gate`s report :201 reads the premise at Bridge/ConservationBridge.lean :21"
+    },
+    {
+     "ok": true,
+     "words": "the gate`s report prints no NOTE"
+    }
+   ]
+  },
+  {
+   "part3": 28,
+   "ot": null,
+   "label": "THE ITEM AT b779's CLOSING :532",
+   "closed": true,
+   "read": "v7.0 :1753 holds Appendix R, its entries R1 (the quarter turn and spin, :1757), R2 (the argument π/4, :1767) and R3 (the Alexander polynomial beside the functional equation, :1773), the three readings the Third's :128 names (relay `data/b780_gate_read_APTS.txt` :196 to :201)",
+   "checks": [
+    {
+     "ok": true,
+     "words": "b779`s closing :532, the Third`s :128"
+    },
+    {
+     "ok": true,
+     "words": "v7.0 :1753 Appendix R, R1 :1757, R2 :1767, R3 :1773"
+    },
+    {
+     "ok": true,
+     "words": "the gate read`s (9) at :196"
+    }
+   ]
+  }
+ ],
+ "errata": {
+  "deposited": "v5.10.2",
+  "line": 2045,
+  "registry_row": 83
+ },
+ "controls": [
+  {
+   "ok": true,
+   "words": "the papers` place this act`s worklist names is the one the carried helpers read"
+  },
+  {
+   "ok": true,
+   "words": "part 3 at its delivered bytes (sha256 opening 31e1b6015f28c91f)"
+  },
+  {
+   "ok": true,
+   "words": "the three ledgers: each working file its blob at the papers` HEAD da8ab454"
+  },
+  {
+   "ok": true,
+   "words": "the edition at the papers` HEAD equal to the editions bank`s composition (293054 bytes, sha256 b695347e7a4a9d76)"
+  },
+  {
+   "ok": true,
+   "words": "the source v6.1 at HEAD unchanged (sha256 7f6773f395fdf2c4)"
+  },
+  {
+   "ok": true,
+   "words": "the keys: 270 of 270 APPLIED, none returned"
+  },
+  {
+   "ok": true,
+   "words": "the row-update reader names v6.1 at REGISTRY :83, row d1-1"
+  },
+  {
+   "ok": true,
+   "words": "the row-update reader on the composed REGISTRY names v7.0 at its row (d1-1 :83)"
+  },
+  {
+   "ok": true,
+   "words": "PLANTED: REGISTRY at HEAD, without the block: the reader names no v7.0"
+  },
+  {
+   "ok": true,
+   "words": "the edition`s title and version line read from its own head (v7.0 at :11)"
+  },
+  {
+   "ok": true,
+   "words": "part 3 :22 is [O]`s head"
+  },
+  {
+   "ok": true,
+   "words": "part 3 :23-:28, the six items of [O] in order, three at their OPEN_TRAILS lines, each line at HEAD a fact item for the monograph`s next edition (:20455, :20505, :20545), three naming no line"
+  },
+  {
+   "ok": true,
+   "words": "PLANTED: Appendix R and the sentence of (9) a line off refused"
+  },
+  {
+   "ok": true,
+   "words": "EACH ITEM READ AGAINST THE EDITION AS THE BANK GIVES IT: 20 checks"
+  },
+  {
+   "ok": true,
+   "words": "[O]: FIVE CLOSED, ONE STANDING (:20545, read otherwise in part)"
+  },
+  {
+   "ok": true,
+   "words": "THE ROSTER UNCHANGED: 248 orders, 71 OPEN at HEAD and composed"
+  },
+  {
+   "ok": true,
+   "words": "no order named in the added OPEN_TRAILS lines"
+  },
+  {
+   "ok": true,
+   "words": "no line closes the item at :20545"
+  },
+  {
+   "ok": true,
+   "words": "v7.0`s own section \"For readers of the deposited edition\" once (:2043), its opening naming the deposited edition once (:2045)"
+  },
+  {
+   "ok": true,
+   "words": "REGISTRY row d1-1 (:83) gives the same version, \"ms v5.10.2\""
+  },
+  {
+   "ok": true,
+   "words": "PLANTED: an opening naming no version refused"
+  },
+  {
+   "ok": true,
+   "words": "REGISTRY.md: its HEAD bytes a prefix of the composed bytes (338916 -> 340385)"
+  },
+  {
+   "ok": true,
+   "words": "REGISTRY.md: identifiers not risen"
+  },
+  {
+   "ok": true,
+   "words": "REGISTRY.md: every added line carries its backticks in pairs"
+  },
+  {
+   "ok": true,
+   "words": "REGISTRY.md: no backtick possessive in the added lines"
+  },
+  {
+   "ok": true,
+   "words": "REGISTRY.md: no ledger row whose ID the file already holds"
+  },
+  {
+   "ok": true,
+   "words": "REGISTRY.md: host forms in the added lines 0"
+  },
+  {
+   "ok": true,
+   "words": "REGISTRY.md: the card`s screens over the added lines 0 ; the [Q] word READ"
+  },
+  {
+   "ok": true,
+   "words": "REGISTRY.md: no added line already at HEAD"
+  },
+  {
+   "ok": true,
+   "words": "OPEN_TRAILS.md: its HEAD bytes a prefix of the composed bytes (3641276 -> 3646396)"
+  },
+  {
+   "ok": true,
+   "words": "OPEN_TRAILS.md: identifiers not risen"
+  },
+  {
+   "ok": true,
+   "words": "OPEN_TRAILS.md: every added line carries its backticks in pairs"
+  },
+  {
+   "ok": true,
+   "words": "OPEN_TRAILS.md: no backtick possessive in the added lines"
+  },
+  {
+   "ok": true,
+   "words": "OPEN_TRAILS.md: no ledger row whose ID the file already holds"
+  },
+  {
+   "ok": true,
+   "words": "OPEN_TRAILS.md: host forms in the added lines 0"
+  },
+  {
+   "ok": true,
+   "words": "OPEN_TRAILS.md: the card`s screens over the added lines 0 ; the [Q] word READ"
+  },
+  {
+   "ok": true,
+   "words": "OPEN_TRAILS.md: no added line already at HEAD"
+  },
+  {
+   "ok": true,
+   "words": "ERRATA.md: its HEAD bytes a prefix of the composed bytes (256629 -> 257337)"
+  },
+  {
+   "ok": true,
+   "words": "ERRATA.md: identifiers not risen"
+  },
+  {
+   "ok": true,
+   "words": "ERRATA.md: every added line carries its backticks in pairs"
+  },
+  {
+   "ok": true,
+   "words": "ERRATA.md: no backtick possessive in the added lines"
+  },
+  {
+   "ok": true,
+   "words": "ERRATA.md: no ledger row whose ID the file already holds"
+  },
+  {
+   "ok": true,
+   "words": "ERRATA.md: host forms in the added lines 0"
+  },
+  {
+   "ok": true,
+   "words": "ERRATA.md: the card`s screens over the added lines 0 ; the [Q] word READ"
+  },
+  {
+   "ok": true,
+   "words": "ERRATA.md: no added line already at HEAD"
+  },
+  {
+   "ok": true,
+   "words": "the paper files the added lines name: day1/A_Place_to_Stand.md, day1/A_Place_to_Stand_v6_1.md, day1/A_Place_to_Stand_v7_0.md"
+  },
+  {
+   "ok": true,
+   "words": "the identifiers read: 5 (never printed)"
+  }
+ ],
+ "verdict": "### ### **LEDGERS: REGISTRY BLOCK 1, NAMING v7.0 THE COPY OF RECORD ; [O] 6: CLOSED 5, STANDING 1 (:20545, READ OTHERWISE IN PART) ; OPEN_TRAILS LINES 6 ; ERRATA 1, THE DEPOSITED EDITION v5.10.2 ; EACH LEDGER A PREFIX ; CONTROLS 47 OF 47 AS WANTED ; WRITTEN.**"
+}
