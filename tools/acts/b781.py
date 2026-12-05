@@ -762,6 +762,8 @@ REQUIRED_BANKS = ('data/b781_author_words_preseal.txt',                         
                   'data/b781_ladder_controls.txt', 'data/b781_ladder.txt', 'data/b781_ladder_reading.txt',  # ### Component 3, (4)(h): the three banks by tools/b781_ladder.py bank (rev 2, relay 67e53e0f)
                   'data/b781_ladder_units.jsonl', 'data/b781_ladder_hand.txt',                              # ### Component 3, (4)(e)-(f): the units the banks read and the seat's reading by hand
                   'data/b781_facts.txt', 'data/b781_facts.json',                                            # ### Component 5, (8) and (4)(g): by tools/b781_facts.py (relay 4ef2d2df), the papers' 518ab3ef
+                  'data/b781_close_scans.txt', 'data/b781_close_scans.json', 'data/b781_address_scan.txt',  # ### Component 5, (2): the close scans by tools/b781_close.py (relay 3b2864ab) and the address scan
+                  'data/b781_put_2.json',                                                                   # ### Component 5, (13): the root question by the composer
                   # ### each later bank of step zero and Components 1 to 5 is named here by the Edit tool after its tool has written it, never before ((R391)(2); b781, 2026-12-05)
                   # ### the template's standing banks follow the slot (checks.tpl :226-:227), the tuple closed there
 #⟪END⟫
