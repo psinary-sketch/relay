@@ -1,0 +1,210 @@
+b779 -- (S)(3) THE GATE, LINES (a) TO (e), FOR SPEC (Spectral Inertness of the Product Formula, day1/Spectral_Inertness_v3_1.md) at 2026-12-05T01:31:59Z, by tools/b779_gate.py through tools/b775_gate.py`s readers
+### the edition: day1/Spectral_Inertness_v3_1.md, 19415 bytes, sha256 c84ad49b8a944874, at the papers` HEAD 9133776b, equal to its working file and to the editions bank`s composition
+### line (c)`s matcher, two versions, each yield printed: b775`s PART_RX (tools/b775_gate.py :59), READ AT AN ABSTRACT: DOES NOT PASS 0 ; b776`s, a numbered table added as a part named beside an abstract, READ AT AN ABSTRACT: DOES NOT PASS 0 ; entries 11 and 11 ; entries whose kind moves 0
+### line (b)`s reach column, two readings, each yield printed: b775`s, by its text`s key and the row`s line in its edition (tools/b775_gate.py :180, :194), NOT IN THE REACH BANK 9 ; b776`s, by the declaration`s kernel, tag and full name in b775`s reach bank (relay data/b775_reach.json, any text`s entry), FOUND 7, UNREACHED 2 ; b775`s text of this paper P6
+
+## (a) STANDARD
+  the title: Spectral Inertness of the Product Formula
+  the head, for the read:
+    :1 # Spectral Inertness of the Product Formula
+    :3 SIDE Door research laboratory
+    :5 v3.1, 2026-12-04
+    :7 ---
+    :9 We prove that, in Tate's construction of ξ(s), nothing outside ℚ's field structure carries a condition on the parameter s (the Closure corollary). The proof rests on a lemma: the product formula ∏_v |x|_v = 1, which buil
+    :11 **Definition.** The *spectral content* of a component in the Tate integral Λ(s) = ∫₀^∞ Φ(t) · t^s d×t is its dependence on the spectral parameter s. A component is *spectrally inert* if its contribution to the integral i
+    :13 The product formula determines the integration domain C¹_ℚ (the elements with |x|_𝔸 = 1). The kernel t^s carries all s-dependence. Conservation proves the product formula's contribution is s-independent: it selects the d
+  the back matter`s headings: :122 Correspondence ; :138 Statements with no Lean statement ; :147 Contributions to Mathlib ; :151 For readers of the deposited edition ; :164 Glossary ; :181 References
+  canon XXIV`s order: HOLDS ; present CORRESPONDENCE :122, ERRATA :151, GLOSSARY :164, REFERENCES :181 ; absent none
+  the back matter`s sections in other words than the canon`s, for the read: none
+  appendices none (before the Correspondence) ; Placement none (in the back matter) ; the contribution statement LAST
+  tables in the seven fixed columns 1 ; tables naming a Declaration in another form 0 []
+  banned stems outside the references 0
+  headings with a numeral or a number word, for the read: 0
+
+## (b) STATEMENTS
+  :128 P1 | claim: For a prime p and an exponent k, \|p^k\|·\|p^k\|_p = 1 | grade: DERIVES | status: derived; its axioms are not in the print of the build at its tag
+    principal `ProductFormula.product_formula_prime_pow` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Kernel/ProductFormula_Clean.lean :86 ; the reach: UNREACHED 
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem product_formula_prime_pow (p : Nat) [hp : Fact p.Prime] (k : Nat) :
+      |     |(p : Rat) ^ k| * padicNorm p ((p : Rat) ^ k) = 1 :=
+  :129 P2 | claim: For a nonzero natural number n, n·∏ \|n\|_p = 1 over the primes dividing n | grade: DERIVES | status: derived; its axioms are not in the print of the build at its tag
+    principal `ProductFormula.product_formula_global` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Kernel/ProductFormula_Clean.lean :102 ; the reach: UNREACHED 
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem product_formula_global (n : Nat) (hn : Ne n 0) :
+      |     (n : Rat) * n.factorization.support.prod (fun p => padicNorm p (n : Rat)) = 1 :=
+  :130 P3 | claim: For a nonzero rational number q, \|q\|·∏ \|q\|_p = 1 over the primes dividing its numerator or its denominator | grade: DERIVES | status: derived
+    principal `ProductFormula.product_formula_rat` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Kernel/ProductFormula_Clean.lean :132 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem product_formula_rat (q : Rat) (hq : q ≠ 0) :
+      |     |q| * (q.num.natAbs.factorization.support ∪ q.den.factorization.support).prod
+      |             (fun p => padicNorm p q) = 1 :=
+  :131 P4 | claim: For a prime p, a nonzero rational q and an integer s, (p^(v_p(q))·\|q\|_p)^s = 1 | grade: DERIVES | status: derived
+    principal `ProductFormula.s_darkness_from_product` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Kernel/ProductFormula_Rat.lean :59 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem s_darkness_from_product (p : Nat) [hp : Fact p.Prime]
+      |     (q : Rat) (hq : q ≠ 0) (s : Int) :
+      |     ((p : Rat) ^ (padicValRat p q) * padicNorm p q) ^ s = 1 :=
+  :132 P4b | claim: For a nonzero rational number q and a complex number s, (\|q\|·∏ \|q\|_p)^s = 1 | grade: DERIVES | status: derived; the statement on the idele classes at the principal ideles
+    principal `ProductFormula.adelic_norm_cpow_eq_one` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Kernel/ProductFormula_Cpow.lean :19 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem adelic_norm_cpow_eq_one (q : ℚ) (hq : q ≠ 0) (s : ℂ) :
+      |     (((|q| * (q.num.natAbs.factorization.support ∪ q.den.factorization.support).prod
+      |         (fun p => padicNorm p q) : ℚ) : ℂ)) ^ s = 1 :=
+  :133 P5 | claim: The Spectral Inertness Theorem, part (i): on the norm-one idele classes \|x\|_𝔸^s = 1 for every complex s | grade: NOT THE CLAIM: the declaration states 1^s = 1 in ℚ for every integer s | status: not compiled; proved in this paper from Tate's construction
+    principal `ProductFormula.conservation_of_spectra` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Kernel/ProductFormula_Rat.lean :71 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem conservation_of_spectra :
+      |     ∀ (s : Int), (1 : Rat) ^ s = 1 :=
+  :134 P6 | claim: The Epstein zeta function of x² + xy + 6y² has a zero off the line | grade: DERIVES | status: derived; the control
+    principal `SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/OffZero/SP4.lean :32 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_offline_zero : ∃ ρ ∈ zqZeroConfig.carrier, ρ.re ≠ 1 / 2 :=
+  :135 P7 | claim: The coefficients of that function are not multiplicative | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Schema.ZQ.zq_coeff_not_multiplicative` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/Mechanism/NoEuler.lean :99 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_coeff_not_multiplicative :
+      |     ¬ ArithmeticFunction.IsMultiplicative (⟨fun n => (rQ n : ℝ) / 2, by simp [rQ_zero]⟩ : ArithmeticFunction ℝ) :=
+  :136 P8 | claim: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+    principal `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Seam.lean :101 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem h2_sign_iff_rh : h2_sign ↔ RiemannHypothesis :=
+
+## (c) SOURCES, for the read
+  :184 TITLES IN ITALICS, NO AUTHOR NAMED | *The Silence of Foundations*, a companion paper.
+  :185 READ AT CONTENT, BY THE BIBLIOGRAPHY | R. Andrews, A. Connes and A. La Gatta, *The uncertainty operator, the Weil ground state and the zeros of zeta: a numerical study and conditional positivity of the Weil quadratic form*, arXiv:2611.13129v1 (2026), a preprint. Read whole; its 
+      BIBLIOGRAPHY.md: | `2611.13129` | Andrews, Connes and La Gatta, arXiv:2611.13129v1 (9 November 2026), a preprint | `READ-AT-CONTENT (NAVIGATOR-SIDE)` — Read whole. Spectral Inertness; the registration of [REG]. Its last page carries its writers' contact details, which no bank of this act prints (part 3 of `(R389)`, 
+  :186 READ AT CONTENT, BY THE BIBLIOGRAPHY | E. Artin and G. Whaples, Axiomatic characterization of fields by the product formula for valuations, Bull. Amer. Math. Soc. 51 (1945), 469–492. Read whole.
+      BIBLIOGRAPHY.md: | `Ostrowski1916` · `Tate1950` · `Størmer1897` · `ArtinWhaples1945` · `Cartan1951` · `DavenportHeilbronn1936` · `Voronin1976` | the classical component theorems | ### **`STANDARD-AT-TEXT`**, all named in `A_Place_to_Stand` |
+      BIBLIOGRAPHY.md: | `ArtinWhaples1945` | Artin and Whaples, Bull. Amer. Math. Soc. 51 (1945) | `READ-AT-CONTENT (NAVIGATOR-SIDE)` — Read whole, 3 Dec (relay `data/b776_sources.txt`, SRC-10); the author’s file as b776 found it: 1,964,899 bytes, sha256 `f724716ea94a9a9b1dcdf13d0497980e917c7d52463865382854bc1ddbeeb228` 
+  :187 A LINE SAYS WHERE IT WAS READ | A. Connes, Trace formula in noncommutative geometry and the zeros of the Riemann zeta function, Selecta Math. 5 (1999), 29–106. Read at text: the introduction and Theorem 5.
+      :187 Read at text: the introduction and Theorem 5.
+  :188 A LINE SAYS WHERE IT WAS READ | H. Davenport and H. Heilbronn, On the zeros of certain Dirichlet series, J. London Math. Soc. 11 (1936), 181–185. Read at text: the opening page. Their theorem for class number above 1 is cited as Lee states it.
+      :188 Read at text: the opening page.
+  :189 READ AT CONTENT, BY THE BIBLIOGRAPHY | Y. Lee, *On the zeros of Epstein zeta functions*, arXiv:1204.6297v1 (2012), a preprint. Read whole.
+      BIBLIOGRAPHY.md: | `1204.6297` | Y. Lee, *On the Zeros of Epstein Zeta Functions*, arXiv:1204.6297v1 [math.NT] (2012) | `READ-AT-CONTENT` — read in full at b751 (relay `data/b751_literature.txt`, S1, its sha256 there); the Epstein document’s §5 states the classical theorems in its statements |
+      BIBLIOGRAPHY.md: | `1204.6297` | Lee, On the zeros of Epstein zeta functions, arXiv:1204.6297v1 (2012) | `READ-AT-CONTENT` — Bank: relay data/b751_literature.txt :22-:24 (read in full at b751); data/b755_literature.txt T2 (relay `data/b776_sources.txt`, SRC-4) |
+  :190 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY | The Mathlib Community, *Mathlib: The Lean Mathematical Library.* https://github.com/leanprover-community/mathlib4, 2024.
+  :191 READ AT CONTENT, BY THE BIBLIOGRAPHY | A. Ostrowski, Über einige Lösungen der Funktionalgleichung φ(x)·φ(y) = φ(xy), Acta Math. 41 (1916), 271–284. Read whole.
+      BIBLIOGRAPHY.md: | `Ostrowski1916` · `Tate1950` · `Størmer1897` · `ArtinWhaples1945` · `Cartan1951` · `DavenportHeilbronn1936` · `Voronin1976` | the classical component theorems | ### **`STANDARD-AT-TEXT`**, all named in `A_Place_to_Stand` |
+      BIBLIOGRAPHY.md: | `Ostrowski1916` | Ostrowski, Acta Math. 41 (1916) | `READ-AT-CONTENT (NAVIGATOR-SIDE)` — Read whole, 3 Dec: the theorem on ℚ that closes §4 (relay `data/b776_sources.txt`, SRC-28); the author’s file as b776 found it: 699,802 bytes, sha256 `af5d8166292fe0d064f76dafa6553a09c8c31eda4af0b116d4dfed8b92
+  :192 READ AT CONTENT, BY THE BIBLIOGRAPHY | J. Tate, Fourier analysis in number fields and Hecke's zeta-functions, thesis, Princeton (1950); in Cassels and Fröhlich, *Algebraic Number Theory*, 1967. Read whole.
+      BIBLIOGRAPHY.md: | `Ostrowski1916` · `Tate1950` · `Størmer1897` · `ArtinWhaples1945` · `Cartan1951` · `DavenportHeilbronn1936` · `Voronin1976` | the classical component theorems | ### **`STANDARD-AT-TEXT`**, all named in `A_Place_to_Stand` |
+      BIBLIOGRAPHY.md: | `Tate1950` | Tate, the thesis (Princeton, 1950) | `READ-AT-CONTENT (NAVIGATOR-SIDE)` — Read whole, 3 Dec (relay `data/b776_sources.txt`, SRC-32); the author’s file as b776 found it: 5,196,775 bytes, sha256 `0c40f263e8ab7924d1f0a8c7e40d81d464aec6620b8ec14101f21f7b07e6f0c8` |
+  :193 NOT READ | S. M. Voronin, The zeros of zeta-functions of quadratic forms (Russian), Trudy Mat. Inst. Steklov. 142 (1976), 135–147. Not read; cited as Lee states it.
+      :193 Not read;
+  :194 NOT READ | A. Weil, *Basic Number Theory*, Springer, 1967. Not read; named for the history.
+      :194 Not read;
+
+## (c) BESIDE IT ((R389)(7)(a), (8)): THE PAPER`S SECTION OF THE KEPT PRINT IN (8)`S BANK, relay data/b779_refcompare.txt (63693 bytes, sha256 440e127594e55969), whole
+  | ## Spectral_Inertness v3.1 (day1/Spectral_Inertness_v3_1.md, its References from :181, the body to :121): ROWS 11 ; AGREES 4 ; DIFFERS 1 ; NOT IN THE MAP 6
+  |   :184 *The Silence of Foundations*, a companion paper. | MAP - = - | - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :185 R. Andrews, A. Connes and A. La Gatta, | MAP Andrews, Connes and La Gatta = U9 | SRC-U9 FOUND in data/b779_sources.json (674,499 bytes, 6a48849465a22705) | THE LINE: READ WHOLE | AGREES
+  |   :186 E. Artin and G. Whaples, Axiomatic characterization of | MAP - = - | - | THE LINE: READ WHOLE | NOT IN THE MAP
+  |   :187 A. Connes, Trace formula in noncommutative geometry and | MAP - = - | - | THE LINE: READ AT TEXT | NOT IN THE MAP
+  |   :188 H. Davenport and H. Heilbronn, On the zeros | MAP - = - | - | THE LINE: READ AT TEXT | NOT IN THE MAP
+  |   :189 Y. Lee, *On the zeros of Epstein zeta | MAP - = - | - | THE LINE: READ WHOLE | NOT IN THE MAP
+  |   :190 The Mathlib Community, *Mathlib: The Lean Mathematical Library.* | MAP - = - | - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :191 A. Ostrowski, Über einige Lösungen der Funktionalgleichung φ(x)·φ(y) | MAP Ostrowski = b776:SRC-28 | SRC-28 FOUND in data/b776_sources.json (699,802 bytes, af5d8166292fe0d0) | THE LINE: READ WHOLE | AGREES
+  |   :192 J. Tate, Fourier analysis in number fields and | MAP Tate = b776:SRC-32 | SRC-32 FOUND in data/b776_sources.json (5,196,775 bytes, 0c40f263e8ab7924) | THE LINE: READ WHOLE | AGREES
+  |   :193 S. M. Voronin, The zeros of zeta-functions of | MAP Voronin = none, carrier Lee | NO ROW (THE MAP`S WORDS) | THE LINE: NOT READ ; ITS CARRIER :189 | AGREES
+  |   :194 A. Weil, *Basic Number Theory*, Springer, 1967. Not | MAP Weil = none | NO ROW (THE MAP`S WORDS) | THE LINE: NOT READ | DIFFERS -- THE LINE IS NOT READ AND NAMES NO CARRIER AMONG THE REFERENCE LINES ; THE CARRIER: THE MAP`S NONE (no line), THE LINE`S no line
+  |   THE MAP`S ENTRIES WITH NO LINE: none
+  |   THE WORKS THE BODY NAMES (8; with no reference line 4) ; THE MATCHERS` YIELD: version 1 (one or two names beside a year, a possessive with a year, an arXiv number) 8, with no reference line 4 ; version 2 (and lists with particles, each name alone, works by a possessive, lists with no year) 8, with no reference line 4:
+  |     :9 Heilbronn 1936 -- NO REFERENCE LINE [v1]
+  |     :9 Voronin 1976 -- NO REFERENCE LINE [v1]
+  |     :9 Whaples 1945 -- NO REFERENCE LINE [v1]
+  |     :20 Tate 1950 -- HAS A LINE AT :192 [v1]
+  |     :57 Community 2024 -- HAS A LINE AT :190 [v1]
+  |     :114 Ostrowski 1916 -- NO REFERENCE LINE [v1]
+  |     :114 Connes 1999 -- ITS AUTHOR HAS A LINE, NOT AT THIS YEAR [v1]
+  |     :114 Andrews and Connes and Gatta 2026 -- HAS A LINE AT :185 [v2]
+  |   THE REFERENCE LINES NONE OF WHOSE BODY LINES NAMES ALL THEIR AUTHORS (5):
+  |     :186 E. Artin and G. Whaples, Axiomatic
+  |     :188 H. Davenport and H. Heilbronn, On
+  |     :189 Y. Lee, *On the zeros of -- THE CARRIER OF :193
+  |     :192 J. Tate, Fourier analysis in number
+  |     :193 S. M. Voronin, The zeros of
+  THE WRAPPER`S LINES FOR THIS PAPER (tools/b779_refcompare.py), each under its section`s head:
+  | ## (5) THE CARRIERS NO MAP ENTRY HOLDS, READ AMONG THE PAPER`S LINES WITH THE AUTHORS AS KEPT (5): paper | the carrier | the lines its words name
+  |   Spectral_Inertness | Lee | :189
+  | ## (6) THE RUN BESIDE, WITH THE AUTHORS OF A LINE WITH NO ITALIC TITLE READ BY (6): its verdict line, then each row whose verdict or reasons it change
+  |   Spectral_Inertness: BODY WORKS WITH NO REFERENCE LINE 4, BESIDE 0 ; LINES THE BODY DOES NOT NAME 5, BESIDE 2
+  | ## BESIDE, OUTSIDE EVERY VERDICT: THE MAP ENTRIES GIVEN A LINE WHOSE AUTHORS, READ BY (6), HOLD NONE OF THE ENTRY`S CAPITALISED WORDS (1)
+  |   (none for this paper)
+  | ## (7) BY PART 3 :22: THE LINES NO LAID MAP HOLDS 37 ; SAYING THEY WERE READ 17 ; A ROW FOUND 13 (A ROW STANDING BY THE KEPT RULE 13) ; NO ROW FOUND 4
+  |   Spectral_Inertness (day1/Spectral_Inertness_v3_1.md): lines no laid map holds 6
+  |   :184 *The Silence of Foundations*, a companion paper. | NO READ STATED | NO ROW OWED BY :22
+  |   :186 E. Artin and G. Whaples, Axiomatic characterization of fields by | READ WHOLE | authors ['Artin', 'Whaples'] | A ROW FOUND: b776:SRC-10 BY ITS AUTHORS AND YEAR, STANDS BY THE KEPT RULE
+  |   :187 A. Connes, Trace formula in noncommutative geometry and the zeros | READ AT TEXT | authors ['Connes'] | A ROW FOUND: b776:SRC-13 BY ITS AUTHORS AND YEAR, STANDS BY THE KEPT RULE ; b776:SRC-14 BY ITS AUTHORS ALONE, THE ROW`S WORK NAMING NO YEAR, STANDS BY THE KEPT RULE ; b777:SRC-R4 BY ITS AUTHORS ALONE, THE ROW`S WORK NAMING NO YEAR, STANDS BY THE KEPT RULE ; b777:SRC-R24 BY ITS AUTHORS ALONE, THE ROW`S WORK NAMING NO YEAR, STANDS BY THE KEPT RULE
+  |   :188 H. Davenport and H. Heilbronn, On the zeros of certain | READ AT TEXT | authors ['Davenport', 'Heilbronn'] | A ROW FOUND: b776:SRC-9 BY ITS AUTHORS AND YEAR, STANDS BY THE KEPT RULE
+  |   :189 Y. Lee, *On the zeros of Epstein zeta functions*, arXiv:1204.6297v1 | READ WHOLE | authors ['Lee'] | A ROW FOUND: b776:SRC-4 BY ITS arXiv NUMBER, DOES NOT STAND BY THE KEPT RULE (SRC-4 in data/b776_sources.json, ITS FILE NOT READ AGAIN AT ITS DIGEST) ; b776:SRC-37 BY ITS AUTHORS ALONE, THE ROW`S WORK NAMING NO YEAR, STANDS BY THE KEPT RULE ; b777:SRC-R22 BY ITS arXiv NUMBER, STANDS BY THE KEPT RULE
+  |   :190 The Mathlib Community, *Mathlib: The Lean Mathematical Library.* https://github.com/leanprover-community/mathlib4, 2024. | NO READ STATED | NO ROW OWED BY :22
+  line (c)`s entries of a kind that says neither where it was read nor the paper read, for the read: 4 ; :184 TITLES IN ITALICS, NO AUTHOR NAMED ; :190 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY ; :193 NOT READ ; :194 NOT READ
+## (d) THE FRAME: FP-6, relay data/b779_texts.txt :43, banked here with the entry and printed in no paper
+  This paper serves the opening step at one point: it shows which part of the specification carries nothing in s. In Tate's construction the product formula builds the domain of integration and places no condition on s (The Tate Integral; The Spectral Inertness Theorem), so nothing outside the field structure of ℚ carries a condition on s (Consequences). It tests the reading at the fifth step: the Epstein zeta function keeps the reflection, lacks the Euler product, and has zeros off the line (The Epstein Experiment).
+  THE SECTIONS IT NAMES, EACH BESIDE THE EDITION`S HEADINGS, for the seat`s read of whether the text bears each out (a pointer struck is printed by the seat, the paragraph standing without it): POINTERS 4 ; GROUPS IN PARENTHESES SET ASIDE 0
+    (The Tate Integral) | A HEADING OF THESE WORDS | :15 The Tate Integral
+    (The Spectral Inertness Theorem) | A HEADING OF THESE WORDS | :33 The Spectral Inertness Theorem
+    (Consequences) | A HEADING OF THESE WORDS | :63 Consequences
+    (The Epstein Experiment) | A HEADING OF THESE WORDS | :92 The Epstein Experiment
+## (e) MUTUAL LIGHT: banked for the read, relay data/b779_sweep_SPEC.txt; the papers inside at the clone`s 1b2420f0, no earlier edition inside: *A Place to Stand* ; *Weil positivity is equivalent to the Riemann Hypothesis: the criterion compiled in Lean, with a control it detects* ; *Paths to the critical line* ; *The Epstein control object at discriminant −23* ; *The Residue of the Riemann Hypothesis* ; *The Unconditional Surround of ξ* ; its verdict: THE SWEEP FOR TEXT SPEC: PAPERS INSIDE 6 ; (i) DECLARATIONS BOTH CITE 14 ; (ii) POINTERS 7 (THE SECTION BENEATH NAMED 0, BY WORDS SHARED 4, THE HEAD 3) ; (iii) TERMS IN BOTH 1, NEAR 1 ; (iv) SENTENCES MATCHED 2 OF 210, CLAIMS MET 2 OF 16 ; THE ENTERING PAPER`S ROWS REFUSED 0 ; IT DECIDES NOTHING
+  (7)(a): THE SWEEP`S SECTION AGAINST A PLACE TO STAND, v6.1 (A_Place_to_Stand_v6_1.md), whole, 30 lines, for the read of each line that sets a sentence of this paper beside one of the monograph`s: where the two differ and this paper`s sentence is the one a compiled statement or a read source carries, the line does not hold the paper back and is listed by the closing for v7.0
+  | ## AGAINST *A Place to Stand*
+  | ### (i) declarations cited by both: 3 (the entering cites 9, this paper 81)
+  |   `ProductFormula.adelic_norm_cpow_eq_one` at SIDE-kernel
+  |     E :132 P4b at v1.9 | claim: For a nonzero rational number q and a complex number s, (\|q\|·∏ \|q\|_p)^s = 1 | grade: DERIVES | status: derived; the statement on the idele classes at the principal ideles
+  |     P :1940 I4b at v1.9 | claim: For a nonzero rational number q and a complex number s, (\|q\|·∏ \|q\|_p)^s = 1 | grade: DERIVES | status: derived: the theorem of Chapter 13 at the principal ideles. On all the norm-one idele classes that theorem is proved on the page from Tate's construction and is not compiled
+  |   `ProductFormula.product_formula_rat` at SIDE-kernel
+  |     E :130 P3 at v1.9 | claim: For a nonzero rational number q, \|q\|·∏ \|q\|_p = 1 over the primes dividing its numerator or its denominator | grade: DERIVES | status: derived
+  |     P :1938 I3 at v1.9 | claim: The product formula for every nonzero rational number | grade: DERIVES | status: derived
+  |   `ProductFormula.s_darkness_from_product` at SIDE-kernel
+  |     E :131 P4 at v1.9 | claim: For a prime p, a nonzero rational q and an integer s, (p^(v_p(q))·\|q\|_p)^s = 1 | grade: DERIVES | status: derived
+  |     P :1939 I4 at v1.9 | claim: Each local factor of the product formula, raised to any integer power, is 1 | grade: DERIVES for integer exponents | status: derived for integer s
+  | ### (ii) pointers: the entering to this paper 1 ; this paper to the entering 2
+  |   E -> P, at Related Work: This paper develops the spectral inertness of the product formula, and the closure that rests on it, of the account of the companion monograph *A Place to Stand* (2026), whose criterion is compiled: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis.
+  |       beneath, the section of the paper pointed to, BY WORDS SHARED (17: account, classk, companion, compiled, criterion, develops, equivalent, formula): 27.3 The Located Statement
+  |       | :1681 The account of this monograph is carried to one statement. This section says what the statement is, where the account meets it, whose work it rests on, what is compiled beside it, and what stands without it.
+  |       | :1683 **The statement.** Weil positivity on classK (`h2_sign`): for every test function k of the class, the arithmetic side of the explicit formula is nonnegative. It is equivalent to the Riemann Hypothesis, and the equivalence is compiled in both directions (`h2_sign_iff_rh`). In the account's own terms ...
+  |       | :1685 **Where the account meets it.** The catalogue is exhaustive (Chapter 15), and no class of it couples Re ξ to Im ξ at a point off the line (the per-class exclusion). The zeros themselves belong to the whole specification: no class alone produces one, on the line or off it, because the classes are a c...
+  |   P -> E, at How to Read This Work: *Spectral Inertness* + *Which Structure Confines*
+  |       beneath, the section of the paper pointed to, THE HEAD (no place named, fewer than three words shared): (the head)
+  |       | :3 SIDE Door research laboratory
+  |       | :5 v3.1, 2026-12-04
+  |       | :7 ---
+  |   P -> E, at 13.2 The s-Darkness Theorem: The product formula's spectral silence is a theorem, not a modeling choice: for complex s on the norm-one idele classes it is proved from Tate's construction (the companion paper *Spectral Inertness of the Product Formula*).
+  |       beneath, the section of the paper pointed to, BY WORDS SHARED (9: classes, complex, construction, formula's, idele, norm, proved, tate's): (the head)
+  |       | :3 SIDE Door research laboratory
+  |       | :5 v3.1, 2026-12-04
+  |       | :7 ---
+  | ### (iii) terms defined in both glossaries: 0 (the entering defines 12, this paper 45) ; near, for the read: 1
+  |   NEAR: E :179 Spectrally inert  |  P :2156 Spectrally inert (s-dark)
+  | 
+## BESIDE THE GATE ((R389)(7)(e)): THE ORDER W-ORD-STANDING-IN-ONE-PLACE (OPEN_TRAILS :19781, OPEN), its condition as the ledger writes it: "each paper's lines are classed and re-cut at that paper's next edition, and an edition is not entered while its own list holds a line that states a standing apart from One Page's."
+  the paper`s own list by the order`s bank`s matcher (tools/b773_standing.py, LITERAL; WORD beside), listed for the seat`s read, a line stating a standing apart from the criterion paper`s being an item under (7)(c): LINES 5, WORD 5
+    :85 | Riemann Hypothesis | equivalent | WORD | The Closure corollary bears on the catalogue of the companion paper in one of two senses of exhaustive. It shows that no source outside ℚ's field structure enters the construction, so that the catalogue leaves out no source. It does not show that the catalogue covers every way a zero could be placed. That second statem
+    :116 | Riemann Hypothesis + h2_sign + Weil positivity | equivalent | WORD | This paper develops the spectral inertness of the product formula, and the closure that rests on it, of the account of the companion monograph *A Place to Stand* (2026), whose criterion is compiled: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis.
+    :136 | Riemann Hypothesis + h2_sign + Weil positivity | equivalent | WORD | | P8 | Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis | `SIDEExplicitFormula.B321.h2_sign_iff_rh` | SIDE-explicit-formula `v0.47` | SIDEExplicitFormula/Seam.lean :101 | DERIVES | equivalent to the Hypothesis |
+    :159 | Riemann Hypothesis + RH + h2_sign + Weil positivity | proof + theorem + equivalent + premise | WORD | | "This seal is the proof of RH's one certified premise", and the closing line's "a proof of Theorem (RH)" | The monograph's criterion is compiled: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis (P8). Where the Hypothesis stands is stated in *Weil Positivity Is Equivalent to the Riemann H
+    :160 | Riemann Hypothesis | theorem | WORD | | The table's row "Zeros confined to critical line: Yes" for ζ(s) | That row stated the Riemann Hypothesis. The table now carries the outcome on the Epstein side, where it is a theorem. |
+## (7)(f) THE HEADINGS AND BOLD LEAD-INS, EACH READ FOR A COUNT THAT NAMES NOTHING: HEADINGS 13, BOLD LEAD-INS 13 ; WITH A COUNT WORD 1, listed for the seat`s read; one whose count names nothing is an item under (7)(c)
+    :65 | LEAD-IN | Three | Corollary (Three Sources).
+## (7)(g) EACH SENTENCE OF THE BODY NAMING THE AUTHORS OF A REFERENCE LINE, BESIDE WHAT THE LINE SAYS WAS READ, for the seat`s read (a sentence that says a source lacks something, where the line does not say it was read whole, is an item): REFERENCE LINES 11 ; SENTENCES NAMING A SOURCE 16 ; WITH A VERB OF SAYING OR SHOWING 6 ; WITH A NEGATION, THE LINE NOT SAYING READ WHOLE 2 ; the authors read as tools/b779_refcompare.py`s (6), a name followed by a noun it names by eponym set aside
+    :9 [SAYS ; NEGATION, NOT READ WHOLE] The Epstein zeta functions show what the Euler product carries: for class number above 1 they satisfy the functional equation, lack the Euler product, and have zeros off the critical line (Davenport–Heilbronn 1936; || THE LINE :188 H. Davenport and H. Heilbronn, On the | READ AT TEXT | Read at text: the opening page. Their theorem for class number above 1 is cited as Lee states it.
+    :9 [NAMES] Voronin 1976), and for the form x² + xy + 6y² a zero off the line is compiled. || THE LINE :193 S. M. Voronin, The zeros of zeta-functions | NOT READ | Not read; cited as Lee states it.
+    :9 [NAMES ; NEGATION] The product formula is a property of ℚ itself (Artin–Whaples 1945), not an artifact of the Tate construction. || THE LINE :186 E. Artin and G. Whaples, Axiomatic characterization | READ WHOLE | Read whole.
+    :31 [NAMES] The identity holds for every nonzero rational (Artin–Whaples 1945). || THE LINE :186 E. Artin and G. Whaples, Axiomatic characterization | READ WHOLE | Read whole.
+    :57 [NAMES] The product formula is compiled in Lean 4 against Mathlib (Mathlib Community 2024), in three statements of increasing reach. || THE LINE :190 The Mathlib Community, *Mathlib: The Lean Mathematical | NO READ STATED | -
+    :81 [NAMES ; NEGATION] The topology of the adele ring is determined by the absolute values on ℚ, which are classified by Ostrowski — no topological data beyond the field structure enters. || THE LINE :191 A. Ostrowski, Über einige Lösungen der Funktionalgleichung | READ WHOLE | Read whole.
+    :96 [NAMES] **Theorem (Davenport–Heilbronn 1936; || THE LINE :188 H. Davenport and H. Heilbronn, On the | READ AT TEXT | Read at text: the opening page. Their theorem for class number above 1 is cited as Lee states it.
+    :96 [NAMES] Voronin 1976).** || THE LINE :193 S. M. Voronin, The zeros of zeta-functions | NOT READ | Not read; cited as Lee states it.
+    :97 [SAYS] Then Z_Q(s) has infinitely many zeros in Re s > 1 (Davenport–Heilbronn), and for any 1/2 < σ₁ < σ₂ < 1 the region σ₁ < Re s < σ₂, |Im s| < T contains at least cT zeros for T large, with c > 0 (Voronin). || THE LINE :188 H. Davenport and H. Heilbronn, On the | READ AT TEXT | Read at text: the opening page. Their theorem for class number above 1 is cited as Lee states it.
+    :97 [SAYS] Then Z_Q(s) has infinitely many zeros in Re s > 1 (Davenport–Heilbronn), and for any 1/2 < σ₁ < σ₂ < 1 the region σ₁ < Re s < σ₂, |Im s| < T contains at least cT zeros for T large, with c > 0 (Voronin). || THE LINE :193 S. M. Voronin, The zeros of zeta-functions | NOT READ | Not read; cited as Lee states it.
+    :114 [NAMES] Ostrowski (1916) classified all absolute values on ℚ, establishing that the places appearing in the construction are exhaustive. || THE LINE :191 A. Ostrowski, Über einige Lösungen der Funktionalgleichung | READ WHOLE | Read whole.
+    :114 [NAMES] Weil's *Basic Number Theory* (1967) develops the adelic framework. || THE LINE :194 A. Weil, *Basic Number Theory*, Springer, 1967. | NOT READ | Not read; named for the history.
+    :114 [SAYS] Connes (1999) set the construction on the adele class space and gave a trace formula there; || THE LINE :187 A. Connes, Trace formula in noncommutative geometry | READ AT TEXT | Read at text: the introduction and Theorem 5.
+    :114 [SAYS] Andrews, Connes and La Gatta (2026) use its semilocal form to write the Weil quadratic form, restricted to a window, as a trace. || THE LINE :185 R. Andrews, A. Connes and A. La | READ WHOLE | Read whole; its §8.1 and §8.2 give the semilocal framework and the trace formula.
+    :114 [SAYS] Andrews, Connes and La Gatta (2026) use its semilocal form to write the Weil quadratic form, restricted to a window, as a trace. || THE LINE :187 A. Connes, Trace formula in noncommutative geometry | READ AT TEXT | Read at text: the introduction and Theorem 5.
+    :114 [NAMES ; NEGATION, NOT READ WHOLE] Within this programme the wider principle, that an interface a system cannot exist without is silent about its behaviour, is surveyed across nine coupled systems in number theory, physics, biology, linguistics, and computation (*The Silence of Foundations*, this collection). || THE LINE :184 *The Silence of Foundations*, a companion paper. | NO READ STATED | -
+## (f) THE AUTHOR`S WORD: one question, enter or not ((R389)(7)(c)); this companion is not inside and does not enter on the word of 16:48; this tool enters nothing and decides nothing
+
+### ### **THE GATE FOR Spectral Inertness of the Product Formula (SPEC): (a) HOLDS BY THE SCAN -- ORDER HOLDS, ABSENT NONE, IN OTHER WORDS 0, SEVEN COLUMNS 1, OTHER FORMS 0, STEMS 0, CONTRIBUTION LAST ; (b) HOLDS -- ROWS 9, REFUSED 0, NOT ON MAIN 0, A COMMIT WITH NO TAG 0 ; (c) FOR THE READ -- A LINE SAYS WHERE IT WAS READ 2, NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY 1, NOT READ 2, READ AT CONTENT, BY THE BIBLIOGRAPHY 5, TITLES IN ITALICS, NO AUTHOR NAMED 1 ; (c) BESIDE IT, (8)`S BANK: ROWS 11, AGREES 4, DIFFERS 1, NOT IN THE MAP 6 (BY :22, NO ROW FOUND 0), READ BOTH WAYS BESIDE 0, BODY WORKS 8 WITH NO REFERENCE LINE 4 ; LINE (c)`S ENTRIES OF ANOTHER KIND 4 ; (d) THE FRAME FP-6 BANKED HERE, POINTERS 4 FOR THE SEAT`S READ ; (e) THE SWEEP AGAINST 6 PAPER(S) INSIDE BANKED, NO EARLIER EDITION INSIDE, ITS SECTION AGAINST A PLACE TO STAND QUOTED, 30 LINES ; THE ORDER W-ORD-STANDING-IN-ONE-PLACE: LINES LISTED 5 FOR THE SEAT`S READ ; (7)(f) HEADINGS AND BOLD LEAD-INS WITH A COUNT WORD 1 FOR THE SEAT`S READ ; (7)(g) SENTENCES NAMING A SOURCE 16, SAYING 6, WITH A NEGATION NOT READ WHOLE 2, FOR THE SEAT`S READ ; (f) ONE QUESTION TO THE AUTHOR, ENTER OR NOT.**
