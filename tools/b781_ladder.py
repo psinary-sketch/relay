@@ -42,7 +42,13 @@ archimedean terms -- each eigenvalue read in balls as NEGATIVE BEYOND ITS BOUND,
 ###        read) within the sum of the two radii, and S against the figures data/b723_zetak.txt (C1) prints;
 ###   (C3) Q0 at lambda^2 = 1024, N = 240: an eigenvalue NEGATIVE BEYOND ITS BOUND.
 ### A route of Q0 or zeta_K on the family is refused until C1 and C2 stand AS WANTED in the units file. No zero of any object is computed.
-### Routes (each its own foreground call): test ; c1 ; c2 ; c3 ; run <obj> <N> <lambda^2 ...> ; sign <N> <lambda^2 ...> ; status ; bank.
+### Routes (each its own foreground call): test ; c1 ; c2 ; c3 ; run <obj> <N> [x2] <lambda^2 ...> ; sign <N> <lambda^2 ...> ; status ; bank.
+### REV 2 (b781, after the first runs at N = 240, committed before any run of it): the least eigenvalue from numpy's eigenvector of the
+### midpoints with 12 inverse iterations (rev 1 left close-clustered least eigenvalues NOT CERTIFIED); `run ... x2` the repeat of (4)(f) at
+### twice the precision (zeta read UNDECIDED from lambda^2 = 22 at rev 1, the LDL^T's radii outgrowing 788 bits by its 74th pivot); the
+### reading from the highest-precision current unit of each window, at N = 240 and N = 480, the forced line window by window (rev 1 counted
+### an undecided window among those with no negative read); a unit of rev 1 read as not run, the controls read again at rev 2, and the
+### bank printing rev 1's units beside rev 2's with their counts compared. Tests T9 and T10 added for the two repairs.
 ### Written by the Write tool at b781; it writes its units file and the three banks of (4)(h): data/b781_ladder_controls.txt,
 ### data/b781_ladder.txt and data/b781_ladder_reading.txt. Every figure a ball (python-flint). Nothing here proves RH or GRH.
 """
@@ -77,6 +83,7 @@ C1_LOG = {(5, 'even'): '39.219', (5, 'odd'): '32.214', (9, 'even'): '86.488'}   
 C1_COUNT = {(5, 'even'): 4, (5, 'odd'): 3, (9, 'even'): 8, (9, 'odd'): 7}         # ### the source's Table 3 (page 20), below 10^-2
 B723_C1 = (('C', '1.2275841785183', '5.58e-30'), ('N', '10.903117471824', '4.33e-23'), ('CN', '19.616574839973', '4.33e-23'))   # ### data/b723_zetak.txt :7-:9
 DQ = 23
+REV = 2   # ### b781, after the first runs at N = 240 (relay 0de2b9b1's tool, units at rev 1): the least eigenvalue's route and the reading repaired
 
 
 def utc():
@@ -108,17 +115,39 @@ def fmt(x, n=12):
         return str(x)
 
 
-def units():
-    U = {}
+def all_units():
+    """every unit of the units file in its order, superseded ones included."""
+    out = []
     if os.path.exists(UNITS):
         for l in io.open(UNITS, encoding='utf-8'):
             if l.strip():
-                u = json.loads(l)
-                U[tuple(u['key'])] = u
+                out.append(json.loads(l))
+    return out
+
+
+def units():
+    """the last unit of each key (a later line stands in place of an earlier one)."""
+    U = {}
+    for u in all_units():
+        U[tuple(u['key'])] = u
     return U
 
 
+def cur(U, key):
+    """### REV 2 (b781, after the first runs at N = 240): a unit of this revision, or None. A control or run unit of an earlier revision is
+    read as not run by every route and by the reading, so that each control is read again on the route its runs take ((R391)(4)(c))."""
+    u = U.get(tuple(key))
+    return u if (u is not None and u.get('rev', 1) == REV) else None
+
+
+def best(U, obj, l2, N):
+    """the current unit of (obj, lambda^2, N) at the highest precision run: the repeat at twice the precision of (4)(f) where it was run."""
+    ks = [k for k in U if k[0] == 'run' and k[1] == obj and k[2] == int(l2) and k[3] == int(N) and cur(U, k)]
+    return U[max(ks, key=lambda k: k[4])] if ks else None
+
+
 def put_unit(u):
+    u['rev'] = REV
     u['at'] = utc()
     with open(UNITS, 'ab') as fh:
         fh.write((json.dumps(u, ensure_ascii=False) + NL).encode('utf-8'))
@@ -361,17 +390,25 @@ def rayleigh(A, x):
 
 
 def numpy_least(A):
+    """numpy's least eigenvalue of the midpoints, the largest in modulus, and the least one's eigenvector (double precision, a start only)."""
     import numpy as np
     M = np.array([[float(A[i][j].mid()) for j in range(len(A))] for i in range(len(A))])
-    ev = np.linalg.eigvalsh(M)
-    return float(ev[0]), float(np.max(np.abs(ev)))
+    ev, V = np.linalg.eigh(M)
+    return float(ev[0]), float(np.max(np.abs(ev))), [float(v) for v in V[:, 0]]
 
 
 def least(A, prec, neg, und):
-    """(ball or None, mu, shift): the least eigenvalue certified in [mu - delta, mu + delta], mu the Rayleigh quotient (an upper bound)."""
+    """(ball or None, mu, shift): the least eigenvalue certified in [mu - delta, mu + delta], mu the Rayleigh quotient (an upper bound).
+    REV 2: the start vector numpy's eigenvector of the midpoints for the least eigenvalue (rev 1 started from the vector of ones); the shift
+    just below numpy's estimate where some eigenvalue is read negative or undecided (as at rev 1), and, where none is, just below that
+    estimate when it stands clear of double precision's noise (above 1e-8 of the largest), else 0 (as at rev 1); 12 inverse iterations in
+    place of 6. At rev 1 a positive matrix whose least eigenvalues lie close took the shift 0 and six steps from the vector of ones, which did
+    not reach the eigenvalue, and the certification refused (NOT CERTIFIED). The certification is unchanged: the inertia at both ends."""
+    e0, nrm, v0 = numpy_least(A)
     if neg or und is None or und:
-        e0, nrm = numpy_least(A)
         sigma = arb(e0 - 1e-9 * max(1.0, nrm))
+    elif e0 > 1e-8 * max(1.0, nrm):
+        sigma = arb(e0 - 1e-6 * e0)
     else:
         sigma = arb(0)
     d, Lw, k = ldl(A, sigma)
@@ -380,8 +417,8 @@ def least(A, prec, neg, und):
         d, Lw, k = ldl(A, sigma)
         if k is not None:
             return None, None, sigma
-    x = [arb(1)] * len(A)
-    for _ in range(6):
+    x = [arb(v) for v in v0] if any(v0) else [arb(1)] * len(A)
+    for _ in range(12):
         x = _solve_mid(d, Lw, x)
         m = max(abs(float(v.mid())) for v in x) or 1.0
         x = [arb((v / m).mid()) for v in x]
@@ -562,6 +599,23 @@ def tests():
     lb, mu, _s = least(A, 200, neg, und)
     rep('T8', lb is not None and abs(float(lb.mid()) - float(ev[0])) < 1e-12 * max(1.0, abs(float(ev[0]))) and bool(mu >= lb.lower()),
         'least eigenvalue %s ; numpy %.15g ; the Rayleigh quotient %s' % (fmt(lb, 20), ev[0], fmt(mu, 20)))
+    # T9 (rev 2): the least eigenvalue of a positive matrix whose least eigenvalues lie close (1, 1.001, 1.002, ...), under an exact
+    # orthogonal congruence (a Householder reflection by a rational vector), certified and equal to 1 -- the case rev 1's route left NOT CERTIFIED
+    n9 = 30
+    Dg9 = [1 + arb(j) / 1000 for j in range(n9)]
+    v9 = [arb((7 * j) % 11 - 5) for j in range(n9)]
+    vv9 = sum((x * x for x in v9), arb(0))
+    H9 = [[(arb(1) if i == j else arb(0)) - 2 * v9[i] * v9[j] / vv9 for j in range(n9)] for i in range(n9)]
+    A9 = [[sum((H9[i][k] * Dg9[k] * H9[j][k] for k in range(n9)), arb(0)) for j in range(n9)] for i in range(n9)]
+    neg9, und9, _e9 = sign_counts(A9, 200)
+    lb9, mu9, _s9 = least(A9, 200, neg9, und9)
+    rep('T9', neg9 == 0 and und9 == 0 and lb9 is not None and bool(lb9.contains(1)) and float(lb9.rad()) < 1e-8,
+        'a positive matrix with eigenvalues 1, 1.001, ..., 1.029 under an exact reflection: negative %s undecided %s ; least %s (wanted 1)' % (
+            neg9, und9, fmt(lb9, 20) if lb9 is not None else 'NOT CERTIFIED'))
+    # T10 (rev 2): the sign word of a unit -- a sector undecided reads UNDECIDED, not among the windows with no negative read
+    mk = lambda ns, us: dict(sectors={s: dict(neg=n_, und=u_) for s, n_, u_ in zip(SECTORS, ns, us)})   # noqa: E731
+    w10 = [_sign_word(mk((0, 0), (0, 0))), _sign_word(mk((0, 1), (0, 0))), _sign_word(mk((0, 0), (None, 0))), _sign_word(mk((0, 0), (0, 2))), _sign_word(None)]
+    rep('T10', w10 == ['POSITIVE', 'NEGATIVE', 'UNDECIDED', 'UNDECIDED', 'NOT RUN'], 'the sign words %s' % w10)
     return ok_all, out
 
 
@@ -573,7 +627,7 @@ def c1(*a):
     for l2 in (5, 9):
         prec = prec_of(l2)
         key = ('run', 'zeta', l2, 240, prec)
-        u = U.get(key)
+        u = cur(U, key)
         if u is None:
             u = unit('zeta', l2, 240, prec)
             put_unit(u)
@@ -607,7 +661,7 @@ def _bracket_q0(z):
 def c2(*a):
     """(C2) Q0's three terms on b709's windows C, N, CN at mid929_937 by this tool's own pole term, prime sum and archimedean integral."""
     U = units()
-    c1u = U.get(('control', 'C1'))
+    c1u = cur(U, ('control', 'C1'))
     if not (c1u and c1u['ok']):
         print('### REFUSED: (C1) NOT AS WANTED OR NOT RUN -- (C2) NOT BEGUN')
         return 1
@@ -668,7 +722,7 @@ def c2(*a):
 
 def _gate():
     U = units()
-    a, b = U.get(('control', 'C1')), U.get(('control', 'C2'))
+    a, b = cur(U, ('control', 'C1')), cur(U, ('control', 'C2'))
     return bool(a and a['ok'] and b and b['ok'])
 
 
@@ -680,7 +734,7 @@ def c3(*a):
     prec = prec_of(1024)
     U = units()
     key = ('run', 'q0', 1024, 240, prec)
-    u = U.get(key)
+    u = cur(U, key)
     if u is None:
         u = unit('q0', 1024, 240, prec)
         put_unit(u)
@@ -698,6 +752,7 @@ def c3(*a):
 
 # ================================================================================ THE RUNS
 def run(obj, N, *l2s):
+    """run <obj> <N> [x2] <lambda^2 ...>: x2 runs each window at twice the precision rule's figure, the repeat of (4)(f)."""
     if obj not in OBJS:
         print('### the object is one of %s' % (OBJS,))
         return 2
@@ -705,12 +760,15 @@ def run(obj, N, *l2s):
         print('### REFUSED: (C1) OR (C2) NOT AS WANTED OR NOT RUN -- NO FIGURE OF %s COMPUTED' % obj)
         return 1
     N = int(N)
+    mult = 1
+    if l2s and l2s[0] == 'x2':
+        mult, l2s = 2, l2s[1:]
     for l2 in l2s:
         l2 = int(l2)
-        prec = prec_of(l2)
+        prec = prec_of(l2, mult)
         key = ('run', obj, l2, N, prec)
         U = units()
-        if key in U:
+        if cur(U, key):
             print('  %s lambda^2 %d N %d prec %d: banked at %s' % (obj, l2, N, prec, U[key]['at']))
             continue
         u = unit(obj, l2, N, prec)
@@ -741,27 +799,45 @@ def _hyp(l2):
 
 
 def _tot(U, obj, l2, N=240):
-    u = U.get(('run', obj, l2, N, prec_of(l2)))
+    """the count below 10^-2 of both sectors together from the current unit at the highest precision run; None where not run or undecided."""
+    u = best(U, obj, l2, N)
     if u is None:
         return None
     cs = [u['sectors'][s]['count'] for s in SECTORS]
     return None if any(c is None for c in cs) else sum(cs)
 
 
-def reading(U):
-    L = []
-    # ### H-LADDER
-    rows, run_all = [], True
+def _sign_word(u):
+    """REV 2: a unit's sign in its two sectors -- NEGATIVE (some eigenvalue read negative beyond its bound), POSITIVE (none negative and none
+    undecided in either sector) or UNDECIDED (the inertia undecided in a sector, none read negative); rev 1's forced line counted a window
+    with undecided sectors among those with no negative read."""
+    if u is None:
+        return 'NOT RUN'
+    ns = [u['sectors'][s]['neg'] for s in SECTORS]
+    us = [u['sectors'][s]['und'] for s in SECTORS]
+    if any(x for x in ns):
+        return 'NEGATIVE'
+    if all(x == 0 for x in us):
+        return 'POSITIVE'
+    return 'UNDECIDED'
+
+
+def _ladder(U, N):
+    """H-LADDER at one N by the registration's bars (:35-:45): the rows and the verdict."""
+    L, rows, run_all = [], [], True
     for l2 in COUNT_WINDOWS:
-        q, k, z = _tot(U, 'q0', l2), _tot(U, 'zetak', l2), _tot(U, 'zeta', l2)
+        q, k, z = _tot(U, 'q0', l2, N), _tot(U, 'zetak', l2, N), _tot(U, 'zeta', l2, N)
         h = _hyp(l2)
         rows.append((l2, q, k, z, h))
         if q is None or k is None:
             run_all = False
-        L.append('  lambda^2 %2d | hypothesis (4/sqrt 23) lambda^2 %s | Q0 %s | zeta_K %s | zeta %s (forced line, no test)' % (
-            l2, h.str(3), q if q is not None else 'NOT RUN', k if k is not None else 'NOT RUN', z if z is not None else 'NOT RUN'))
+        pz = best(U, 'zeta', l2, N)
+        L.append('  N %d lambda^2 %2d | hypothesis (4/sqrt 23) lambda^2 %s | Q0 %s | zeta_K %s | zeta %s (forced line, no test%s)' % (
+            N, l2, h.str(3), q if q is not None else ('UNDECIDED' if best(U, 'q0', l2, N) else 'NOT RUN'),
+            k if k is not None else ('UNDECIDED' if best(U, 'zetak', l2, N) else 'NOT RUN'),
+            z if z is not None else ('UNDECIDED' if pz else 'NOT RUN'), ', prec %d' % pz['prec'] if pz else ''))
     within = lambda c, h: c is not None and bool(abs(arb(c) - h) <= 3)   # noqa: E731
-    q50, k50, z50 = _tot(U, 'q0', 50), _tot(U, 'zetak', 50), _tot(U, 'zeta', 50)
+    q50, k50, z50 = _tot(U, 'q0', 50, N), _tot(U, 'zetak', 50, N), _tot(U, 'zeta', 50, N)
     f1 = q50 is not None and z50 is not None and abs(q50 - z50) <= 3
     f2 = q50 is not None and q50 <= 5
     f4 = q50 is not None and k50 is not None and abs(k50 - q50) > 3
@@ -778,33 +854,56 @@ def reading(U):
         v = 'F4'
     elif held:
         v = 'H-LADDER HELD'
+    elif q50 is None and best(U, 'q0', 50, N):
+        v = 'H-LADDER NOT DECIDED AT THIS PRECISION (the count at 50 undecided)'
     else:
         v = 'H-LADDER NOT DECIDED ON THE WINDOWS RUN (windows NOT RUN or a count undecided); no bar crossed'
-    L.append('  H-LADDER, by the tool: %s ; the counts read at N = 240, their steadiness in N %s' % (
-        v, 'READ' if all(U.get(('run', 'q0', l2, 480, prec_of(l2))) for l2 in COUNT_WINDOWS) else 'NOT READ'))
-    # ### H-ONSET-FULL
-    neg_at, und_any, missing = None, False, []
-    for l2 in sorted(set(COUNT_WINDOWS + SIGN_WINDOWS)):
-        if l2 > 700:
-            continue
-        u = U.get(('run', 'q0', l2, 240, prec_of(l2)))
-        if u is None:
-            missing.append(l2)
-            continue
-        n = [u['sectors'][s]['neg'] for s in SECTORS]
-        if any(x for x in n) and neg_at is None:
-            neg_at = l2
+    return L, v, run_all
+
+
+def reading(U):
+    L = []
+    # ### H-LADDER, at N = 240 and, where run, at N = 480
+    l240, v, _a = _ladder(U, 240)
+    L += l240
+    r480 = any(best(U, 'q0', l2, 480) for l2 in COUNT_WINDOWS)
+    if r480:
+        l480, v480, all480 = _ladder(U, 480)
+        L += l480
+        steady = all480 and all(_tot(U, o, l2, 240) == _tot(U, o, l2, 480) for o in ('q0', 'zetak') for l2 in COUNT_WINDOWS)
+        L.append('  H-LADDER, by the tool, at N = 240: %s ; at N = 480: %s ; the counts at Q0 and zeta_K the same at both N: %s' % (
+            v, v480, 'YES' if steady else ('NO' if all480 else 'N = 480 NOT RUN AT EVERY WINDOW')))
+    else:
+        L.append('  H-LADDER, by the tool: %s ; the counts read at N = 240, their steadiness in N NOT READ' % v)
+    # ### H-ONSET-FULL: the least listed window through 700 read negative, at either N
+    first, missing = {}, []
+    for N in (240, 480):
+        for l2 in sorted(set(COUNT_WINDOWS + SIGN_WINDOWS)):
+            if l2 > 700:
+                continue
+            u = best(U, 'q0', l2, N)
+            if u is None:
+                if N == 240:
+                    missing.append(l2)
+                continue
+            if _sign_word(u) == 'NEGATIVE' and N not in first:
+                first[N] = l2
+    neg_at = min(first.values()) if first else None
     if neg_at is not None:
-        v2 = 'H-ONSET-FULL HELD: the least listed window read NEGATIVE BEYOND ITS BOUND lambda^2 = %d' % neg_at
+        v2 = 'H-ONSET-FULL HELD: the least listed window read NEGATIVE BEYOND ITS BOUND lambda^2 = %d (at N = 240: %s ; at N = 480: %s)' % (
+            neg_at, first.get(240, 'none'), first.get(480, 'none' if r480 else 'NOT RUN'))
     elif not missing:
         v2 = 'H-ONSET-FULL NOT HELD: no eigenvalue NEGATIVE BEYOND ITS BOUND at any listed window through 700'
     else:
         v2 = 'H-ONSET-FULL NOT DECIDED: no negative read on the windows run, windows NOT RUN %s' % missing
     L.append('  H-ONSET-FULL, by the tool: %s' % v2)
-    # ### forced lines
-    zpos = [l2 for l2 in COUNT_WINDOWS if U.get(('run', 'zeta', l2, 240, prec_of(l2)))]
-    zneg = [l2 for l2 in zpos if any(U[('run', 'zeta', l2, 240, prec_of(l2))]['sectors'][s]['neg'] for s in SECTORS)]
-    L.append('  FORCED, NO TEST: zeta positive at every window run (%s): %s' % (zpos, 'NO NEGATIVE READ' if not zneg else 'NEGATIVE AT %s' % zneg))
+    # ### forced lines, window by window, each with the precision of the unit read
+    for N in (240, 480):
+        fz = [(l2, best(U, 'zeta', l2, N)) for l2 in COUNT_WINDOWS]
+        if not any(u for _l, u in fz):
+            continue
+        L.append('  FORCED, NO TEST: zeta positive at every window, at N = %d: %s' % (N, ' ; '.join(
+            '%d %s%s' % (l2, _sign_word(u), (' (prec %d)' % u['prec']) if u else '') for l2, u in fz)))
     return L, v, v2
 
 
@@ -812,10 +911,13 @@ def bank(*a):
     U = units()
     stamp = utc()
     ctl = ['b781 -- (R391)(4)(c): THE CONTROLS OF THE REGISTRATION (data/b779_registrations.txt :54-:60), READ BY tools/b781_ladder.py (%s)' % stamp, '']
+    AU = all_units()
     for c in ('C1', 'C2', 'C3'):
-        u = U.get(('control', c))
-        ctl.append('## (%s)' % c)
+        u = cur(U, ('control', c))
+        ctl.append('## (%s), read at rev %d of this tool at %s' % (c, REV, u['at'] if u else '-'))
         ctl += (u['lines'] if u else ['  NOT RUN'])
+        for o in [x for x in AU if x['key'] == ['control', c] and x.get('rev', 1) != REV]:
+            ctl.append('  ### read before at rev %d at %s, superseded: %s' % (o.get('rev', 1), o['at'], o['lines'][-1].strip()))
         ctl.append('')
     ok_t, tl = tests()
     ctl += ['## THE TOOL`S TESTS, RUN AGAIN AT THE BANK (T1-T8; no figure of Q0 or zeta_K on the family)'] + tl + ['  TESTS %s' % ('ALL PASS' if ok_t else 'A TEST FAILS'), '']
@@ -823,14 +925,32 @@ def bank(*a):
            '### window | N | sector | precision (bits) | count below 10^-2 read positive beyond its bound | read negative beyond its bound | undecided |',
            '### undecided against the threshold | the least eigenvalue as a ball (or NOT CERTIFIED with the Rayleigh quotient, an upper bound) | seconds', '']
     for obj in OBJS:
-        lad.append('## %s' % obj)
-        for k in sorted((k for k in U if k[0] == 'run' and k[1] == obj), key=lambda x: (x[3], x[2])):
+        lad.append('## %s (rev %d of this tool)' % (obj, REV))
+        for k in sorted((k for k in U if k[0] == 'run' and k[1] == obj and cur(U, k)), key=lambda x: (x[3], x[2], x[4])):
             u = U[k]
             for s in SECTORS:
                 r = u['sectors'][s]
                 lad.append('  %s | lambda^2 %4d | N %d | %-4s | prec %d | count %s | negative %s | undecided %s | against t %s | least %s | %d s' % (
                     obj, u['l2'], u['N'], s, u['prec'], r['count'], r['neg'], r['und'], r['und_t'],
                     fmt(bl(r['least']), 15) if r['least'] else 'NOT CERTIFIED (mu %s)' % (fmt(bl(r['mu']), 15) if r['mu'] else '-'), r['seconds']))
+        lad.append('')
+    # ### the units of rev 1, superseded by rev 2's least-eigenvalue route: each beside the current unit of its key, the count, the negative
+    # ### and the undecided compared (the repair touched the least eigenvalue's route alone, so these three should read the same)
+    old = [x for x in AU if x['key'][0] == 'run' and x.get('rev', 1) != REV]
+    if old:
+        lad.append('## THE UNITS OF REV 1, SUPERSEDED (the least eigenvalue NOT CERTIFIED where rev 1`s route did not reach it); count, negative and undecided against rev %d`s' % REV)
+        same = 0
+        for o in old:
+            n = cur(U, o['key'])
+            for s in SECTORS:
+                r = o['sectors'][s]
+                rn = n['sectors'][s] if n else None
+                eq = rn is not None and (r['count'], r['neg'], r['und']) == (rn['count'], rn['neg'], rn['und'])
+                same += eq
+                lad.append('  rev 1 %s | lambda^2 %4d | N %d | %-4s | prec %d | count %s | negative %s | undecided %s | least %s | rev %d: %s' % (
+                    o['obj'], o['l2'], o['N'], s, o['prec'], r['count'], r['neg'], r['und'], 'a ball' if r['least'] else 'NOT CERTIFIED', REV,
+                    ('THE SAME' if eq else 'DIFFERS (count %s, negative %s, undecided %s)' % (rn['count'], rn['neg'], rn['und'])) if rn else 'NOT RUN AT REV %d' % REV))
+        lad.append('  ### rev 1 sector readings %d ; the same at rev %d %d' % (2 * len(old), REV, same))
         lad.append('')
     rl, v, v2 = reading(U)
     rd = ['b781 -- (R391)(4)(f): THE READING BY THE TOOL, IN THE REGISTRATION`S WORDS (%s); the seat`s reading by hand stands in the closing' % stamp, ''] + rl
