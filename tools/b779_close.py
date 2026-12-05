@@ -450,6 +450,9 @@ def events_waits():
         out[int(m.group(1))] = (int(m.group(3)) * 60 + int(m.group(4)), int(m.group(5)) * 60 + int(m.group(6)))
     for m in re.finditer(r"question (\d+) at (\d\d:\d\d:\d\dZ) \(:\d+\), answered at (\d\d:\d\d:\d\dZ) \(:\d+\), (\d+) min (\d+) s from the push's read-back \((\d\d:\d\d:\d\dZ)\) and (\d+) min (\d+) s from the question", t):
         out[int(m.group(1))] = (int(m.group(4)) * 60 + int(m.group(5)), int(m.group(7)) * 60 + int(m.group(8)))
+    # ### the root question's form in (39), which names the question by its bank and header, not by its number (the fifth dry, after the root)
+    for m in re.finditer(r'data/%s_put_(\d+)\.json, header "[^"]+"[^\n]*?THE WAIT (\d+) min (\d+) s from the push\'s (?:read-back|capture)(?: \(\d\d:\d\d:\d\dZ\))? to the answer, (\d+) min (\d+) s from the question' % ACT, t):
+        out.setdefault(int(m.group(1)), (int(m.group(2)) * 60 + int(m.group(3)), int(m.group(4)) * 60 + int(m.group(5))))
     return out
 
 
@@ -1043,7 +1046,7 @@ def closing(mode):
               'HOLDS' if n4 else 'DOES NOT HOLD', ' ; '.join('%s at %s' % (k_ or '?', (t_ or '?')[11:19]) for k_, t_ in times), entries_order,
               ' ; '.join('%s q%d answered %s, entered %s' % (p_['k'], p_['q'], ((w['end'] or '?')[11:19]) if w else '?', p_['at'][11:19]) for (k_, w), p_ in zip(words, C['papers'])),
               ', '.join(other) or 'NONE', last_p['inside'], last_p['commit'][:8], (gated_rm[0] or 'NONE')[:8] if gated_rm else 'NONE'),
-          '  (N5) %s -- every commit before this page read back at its remote (%s) ; the act`s banks holding an identifier kind, a host form, the profile name or a profile path: %s ; the hook`s own bank (%s, appended by the hook alone and never staged, data/b779_defects.txt (h)): host %s, profile %s, paths %s ; the act`s root json %s ; no face composed (%s) ; no score reader run (%s) ; no pass in an earlier act`s mode run (%s) ; the closing commit and its row read back in the closing message' % (
+          '  (N5) %s -- every commit before this page read back at its remote (%s) ; the act`s banks holding an identifier kind, a host form, the profile name or a profile path: %s (the carry worklist untracked, never staged, declared so in tools/b779_worklist.py`s head and out of the root`s items, data/b779_events.txt (40)) ; the hook`s own bank (%s, appended by the hook alone and never staged, data/b779_defects.txt (h)): host %s, profile %s, paths %s ; the act`s root json %s ; no face composed (%s) ; no score reader run (%s) ; no pass in an earlier act`s mode run (%s) ; the closing commit and its row read back in the closing message' % (
               'HOLDS TO THIS PAGE' if n5 else 'DOES NOT HOLD', 'ALL' if rb_ok else 'NOT ALL',
               '; '.join('%s (%s ; host %d, profile %d, paths %d)' % (r['bank'], ','.join(r['kinds']) or '-', r['host'], r['profile'], r['ppath']) for r in bad_act) or 'NONE',
               HOOK_BANK, hb['host'] if hb else '?', hb['profile'] if hb else '?', hb['ppath'] if hb else '?',
