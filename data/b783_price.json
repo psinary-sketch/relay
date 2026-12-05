@@ -1,0 +1,660 @@
+{
+ "at": "2026-12-05T23:20:23Z",
+ "ceiling_h": 14.0,
+ "begin_by_h": 9.0,
+ "opening_row": "2026-12-05T23:08:49Z",
+ "opening_row_reading": "the act`s first step row, relay e5064199 (the opening row, data/act_current.json committed there)",
+ "rates": {
+  "lean_lo": 330.0,
+  "lean_hi": 155.0,
+  "drafted_lo": 791.0,
+  "dispatch_min_lo": {
+   "EF": 4.0,
+   "SK": 1.9,
+   "LV": 3.4
+  },
+  "ef_first_min_hi": 45.6,
+  "dispatch_min_hi": 18.9
+ },
+ "spent_h": 0.19,
+ "lo_sum_h": 16.25,
+ "hi_sum_h": 35.38,
+ "begin_lo": {
+  "step zero": 0.19,
+  "(2) route": 0.67,
+  "tool": 0.85,
+  "(1)": 1.03,
+  "(4)(a)": 1.27,
+  "(4)(b)": 1.43,
+  "(4)(c)": 1.53,
+  "(4)(d)": 1.71,
+  "(4)(e)": 2.01,
+  "(4)(f)": 2.1,
+  "(4)(i)": 2.17,
+  "(4)(j)": 2.17,
+  "(4)(k)": 2.18,
+  "(9)": 2.28,
+  "(10)": 2.53,
+  "(4)(g)": 2.72,
+  "(4)(h)": 2.72,
+  "(5) (6)": 2.97,
+  "(7) (8a)": 3.27,
+  "close": 3.52
+ },
+ "begin_hi": {
+  "step zero": 0.19,
+  "(2) route": 1.44,
+  "tool": 2.44,
+  "(1)": 3.44,
+  "(4)(a)": 3.94,
+  "(4)(b)": 5.47,
+  "(4)(c)": 6.49,
+  "(4)(d)": 8.73,
+  "(4)(e)": 10.39,
+  "(4)(f)": 11.29,
+  "(4)(i)": 12.31,
+  "(4)(j)": 12.32,
+  "(4)(k)": 12.34,
+  "(9)": 12.94,
+  "(10)": 14.44,
+  "(4)(g)": 15.69,
+  "(4)(h)": 15.69,
+  "(5) (6)": 17.93,
+  "(7) (8a)": 19.02,
+  "close": 19.77
+ },
+ "end_lo_h": 16.25,
+ "end_hi_h": 35.38,
+ "late_lo": [],
+ "late_hi": [
+  "(4)(e)",
+  "(4)(f)",
+  "(4)(i)",
+  "(4)(j)",
+  "(4)(k)",
+  "(4)(h)"
+ ],
+ "room_for_g_and_h_h": 6.28,
+ "share_g_h": 4.04,
+ "share_h_h": 2.24,
+ "carried_by_share": [
+  "(4)(g)"
+ ],
+ "dispatches": [
+  7,
+  16
+ ],
+ "max_dispatches": 16,
+ "dispatches_by_kernel": {
+  "EF": [
+   2,
+   7
+  ],
+  "LV": [
+   1,
+   2
+  ],
+  "SK": [
+   1,
+   4
+  ],
+  "each": [
+   3,
+   3
+  ]
+ },
+ "lean_lines": [
+  346,
+  944
+ ],
+ "over_ceiling_lo_h": 2.25,
+ "rows": [
+  {
+   "key": "step zero",
+   "component": "0",
+   "what": "the rest of step zero: the citation sections, the read-first bank and citation check, the ferry scan and the ruled read, this table, the intake, the misses, the premises of Theorem A said and the import read for the barrier, the step-zero, events and defects banks and the step-zero commit",
+   "lines": "five banks by hand",
+   "lo_h": 0.48,
+   "hi_h": 1.25,
+   "kind": "flat",
+   "like": {
+    "act": "b774",
+    "rows": [
+     3,
+     6
+    ],
+    "commits": [
+     "7280fcdd",
+     "5657afbd"
+    ],
+    "hours": 0.48,
+    "span": "b774 rows 3 to 6, 12-01T14:18:02 to 12-01T14:46:53"
+   },
+   "dispatches": [
+    0,
+    0
+   ],
+   "kernel": "-",
+   "share_h": null,
+   "carried": false,
+   "summed": true
+  },
+  {
+   "key": "(2) route",
+   "component": "0",
+   "what": "THE KERNEL ROUTE FOR b783 as a standing repair before any kernel write: tools/standing/commit.py opening b783 at SIDE-explicit-formula, SIDE-kernel and SIDE-lv-conservation, and SIDE-fano-darkness at a push branch and its tag with no commit ((4)(k), (15)); VERSION moved; the control planted and banked",
+   "lines": "15-80 python",
+   "lo_h": 0.18,
+   "hi_h": 1.0,
+   "kind": "flat",
+   "like": {
+    "act": "b774",
+    "rows": [
+     8,
+     11
+    ],
+    "commits": [
+     "3ac187be",
+     "6a63d18e"
+    ],
+    "hours": 0.18,
+    "span": "b774 rows 8 to 11, 12-01T15:01:58 to 12-01T15:12:36"
+   },
+   "dispatches": [
+    0,
+    0
+   ],
+   "kernel": "-",
+   "share_h": null,
+   "carried": false,
+   "summed": true
+  },
+  {
+   "key": "tool",
+   "component": "0",
+   "what": "THE DISPATCH TOOL carried from b774`s for the three kernels, its controls first, committed before the first dispatch",
+   "lines": "20-120 python, carried",
+   "lo_h": 0.18,
+   "hi_h": 1.0,
+   "kind": "flat",
+   "like": {
+    "act": "b774",
+    "rows": [
+     12,
+     13
+    ],
+    "commits": [
+     "88b24836",
+     "2208a329"
+    ],
+    "hours": 0.18,
+    "span": "b774 rows 12 to 13, 12-01T15:18:33 to 12-01T15:29:32"
+   },
+   "dispatches": [
+    0,
+    0
+   ],
+   "kernel": "-",
+   "share_h": null,
+   "carried": false,
+   "summed": true
+  },
+  {
+   "key": "(1)",
+   "component": "0",
+   "what": "b782 at its weight from its closing and banks, and the corrigendum (br) to (bu), one line each in this act`s corrigendum bank, the corrigenda row for b782",
+   "lines": "4 lines ; 1 row",
+   "lo_h": 0.24,
+   "hi_h": 0.5,
+   "kind": "flat",
+   "like": {
+    "act": "b775",
+    "rows": [
+     8,
+     9
+    ],
+    "commits": [
+     "5d5882c6",
+     "2d2a7f63"
+    ],
+    "hours": 0.24,
+    "span": "b775 rows 8 to 9, 12-02T11:35:51 to 12-02T11:49:59"
+   },
+   "dispatches": [
+    0,
+    0
+   ],
+   "kernel": "-",
+   "share_h": null,
+   "carried": false,
+   "summed": true
+  },
+  {
+   "key": "(4)(a)",
+   "component": "1",
+   "what": "ROW 12, SIDE-explicit-formula: is_xi_zero and NontrivialZeroExistsInStrip restated, nontrivialZeroExistsInStrip from zeta_box at real part 1/2, in ResidueDischarge.lean`s form (49 lines)",
+   "lines": "30-70 lean",
+   "lo_h": 0.16,
+   "hi_h": 1.53,
+   "kind": "lean",
+   "like": {
+    "act": "-",
+    "rows": [],
+    "commits": [],
+    "hours": null,
+    "span": "no banked span; the rates above, the seat`s estimate of lines, printed so"
+   },
+   "dispatches": [
+    1,
+    2
+   ],
+   "kernel": "EF",
+   "share_h": null,
+   "carried": false,
+   "summed": true
+  },
+  {
+   "key": "(4)(b)",
+   "component": "1",
+   "what": "ROW 13, SIDE-lv-conservation: channelInequality_to_positivity_of_decomp and the three facts restated without that premise, added to ZeroActingPartial.lean (127 lines)",
+   "lines": "15-60 lean",
+   "lo_h": 0.1,
+   "hi_h": 1.02,
+   "kind": "lean",
+   "like": {
+    "act": "-",
+    "rows": [],
+    "commits": [],
+    "hours": null,
+    "span": "no banked span; the rates above, the seat`s estimate of lines, printed so"
+   },
+   "dispatches": [
+    1,
+    2
+   ],
+   "kernel": "LV",
+   "share_h": null,
+   "carried": false,
+   "summed": true
+  },
+  {
+   "key": "(4)(c)",
+   "component": "1",
+   "what": "ROW 8, SIDE-explicit-formula: Part A, a WideConfig with a point off the line and liCoeff at or above 0 to N = 1 (four points); Part B at the control, rQ natural and zq_offline_zero; riding row 12`s dispatch, its repairs apart",
+   "lines": "60-250 lean",
+   "lo_h": 0.18,
+   "hi_h": 2.24,
+   "kind": "lean",
+   "like": {
+    "act": "-",
+    "rows": [],
+    "commits": [],
+    "hours": null,
+    "span": "no banked span; the rates above, the seat`s estimate of lines, printed so"
+   },
+   "dispatches": [
+    0,
+    2
+   ],
+   "kernel": "EF",
+   "share_h": null,
+   "carried": false,
+   "summed": true
+  },
+  {
+   "key": "(4)(d)",
+   "component": "1",
+   "what": "ROW 14, SIDE-kernel: Bridge/SIDEBridgeAtZeta.lean, SIDEBridge.lean`s definitions and statements (98 lines) at completedRiemannZeta, the file`s case splits",
+   "lines": "90-160 lean",
+   "lo_h": 0.3,
+   "hi_h": 1.66,
+   "kind": "lean",
+   "like": {
+    "act": "-",
+    "rows": [],
+    "commits": [],
+    "hours": null,
+    "span": "no banked span; the rates above, the seat`s estimate of lines, printed so"
+   },
+   "dispatches": [
+    1,
+    2
+   ],
+   "kernel": "SK",
+   "share_h": null,
+   "carried": false,
+   "summed": true
+  },
+  {
+   "key": "(4)(e)",
+   "component": "1",
+   "what": "ROW 10, SIDE-kernel: the two couplings as universal interfaces on the spectral parameter, (i) by adelic_norm_cpow_eq_one and (ii) at integers, each silent by silence_universal; riding row 14`s dispatch",
+   "lines": "30-90 lean",
+   "lo_h": 0.09,
+   "hi_h": 0.9,
+   "kind": "lean",
+   "like": {
+    "act": "-",
+    "rows": [],
+    "commits": [],
+    "hours": null,
+    "span": "no banked span; the rates above, the seat`s estimate of lines, printed so"
+   },
+   "dispatches": [
+    0,
+    1
+   ],
+   "kernel": "SK",
+   "share_h": null,
+   "carried": false,
+   "summed": true
+  },
+  {
+   "key": "(4)(f)",
+   "component": "1",
+   "what": "ROW 11, SIDE-kernel: Kernel/EuclidSolids.lean from part 2`s draft, five statements kept as written, the proof repaired where it does not compile; riding row 14`s dispatch",
+   "lines": "57-110 lean (57 drafted)",
+   "lo_h": 0.07,
+   "hi_h": 1.02,
+   "kind": "lean",
+   "like": {
+    "act": "-",
+    "rows": [],
+    "commits": [],
+    "hours": null,
+    "span": "no banked span; the rates above, the seat`s estimate of lines, printed so"
+   },
+   "dispatches": [
+    0,
+    1
+   ],
+   "kernel": "SK",
+   "share_h": null,
+   "carried": false,
+   "summed": true
+  },
+  {
+   "key": "(4)(i)",
+   "component": "2",
+   "what": "THE POINTER: one comment line in Kernel/Cascade/SieveCeilingWitness.lean naming allOnLine_separates and ceiling_of_related; riding row 14`s dispatch",
+   "lines": "1-1 lean",
+   "lo_h": 0.0,
+   "hi_h": 0.01,
+   "kind": "lean",
+   "like": {
+    "act": "-",
+    "rows": [],
+    "commits": [],
+    "hours": null,
+    "span": "no banked span; the rates above, the seat`s estimate of lines, printed so"
+   },
+   "dispatches": [
+    0,
+    0
+   ],
+   "kernel": "SK",
+   "share_h": null,
+   "carried": false,
+   "summed": true
+  },
+  {
+   "key": "(4)(j)",
+   "component": "2",
+   "what": "THE DOCSTRING LINES: one line beneath Kernel/StructuralCount.lean :113-:120 and Bridge/CartanBBridge.lean :181, and Keiper`s source line at GammaRZetaValues; riding their kernels` dispatches",
+   "lines": "3-3 lean",
+   "lo_h": 0.01,
+   "hi_h": 0.02,
+   "kind": "lean",
+   "like": {
+    "act": "-",
+    "rows": [],
+    "commits": [],
+    "hours": null,
+    "span": "no banked span; the rates above, the seat`s estimate of lines, printed so"
+   },
+   "dispatches": [
+    0,
+    0
+   ],
+   "kernel": "SK",
+   "share_h": null,
+   "carried": false,
+   "summed": true
+  },
+  {
+   "key": "(4)(k)",
+   "component": "2",
+   "what": "SIDE-fano-darkness at the seat: FanoTwoDarkness.lean (116 lines, vanilla Lean, no Mathlib) built at 0f6ce5b with v4.29.0-rc8 (installed at the seat), the axioms of five statements printed from a check file kept in the relay, the tag v0.1.0 cut at 0f6ce5b; no commit, no dispatch",
+   "lines": "a check file of about 10 lines",
+   "lo_h": 0.1,
+   "hi_h": 0.6,
+   "kind": "flat",
+   "like": {
+    "act": "-",
+    "rows": [],
+    "commits": [],
+    "hours": null,
+    "span": "no banked span; the rates above, the seat`s estimate of lines, printed so"
+   },
+   "dispatches": [
+    0,
+    0
+   ],
+   "kernel": "FD",
+   "share_h": null,
+   "carried": false,
+   "summed": true
+  },
+  {
+   "key": "(9)",
+   "component": "2",
+   "what": "THE POLE VALUES: for each Lean statement a paper inside the gated repository cites in a Correspondence row from the three kernels, each use in its file of div_zero, inv_zero, Complex.Gamma_zero, riemannZeta_one or a like lemma, inside a proof or in a cited type; data/b783_pole_values.txt by a tool committed before its run",
+   "lines": "a tool ; one line a use",
+   "lo_h": 0.25,
+   "hi_h": 1.5,
+   "kind": "flat",
+   "like": {
+    "act": "b775",
+    "rows": [
+     20,
+     23
+    ],
+    "commits": [
+     "18eb405b",
+     "25c41bfb"
+    ],
+    "hours": 0.25,
+    "span": "b775 rows 20 to 23, 12-02T12:41:27 to 12-02T12:56:13"
+   },
+   "dispatches": [
+    0,
+    0
+   ],
+   "kernel": "-",
+   "share_h": null,
+   "carried": false,
+   "summed": true
+  },
+  {
+   "key": "(10)",
+   "component": "2",
+   "what": "THE LEDGER LINES: [S] six sources found by size and digest into data/b783_sources.txt and BIBLIOGRAPHY.md, [X] the canon`s line, [O] two orders and [F] two lines on OPEN_TRAILS, [C] in the corrigendum bank; by a tool committed before its run, each read back at the papers` remote",
+   "lines": "11 ledger lines ; 1 bank",
+   "lo_h": 0.19,
+   "hi_h": 1.25,
+   "kind": "flat",
+   "like": {
+    "act": "b774",
+    "rows": [
+     39,
+     42
+    ],
+    "commits": [
+     "5aaf7033",
+     "cce6bc6a"
+    ],
+    "hours": 0.19,
+    "span": "b774 rows 39 to 42, 12-01T19:12:39 to 12-01T19:24:00"
+   },
+   "dispatches": [
+    0,
+    0
+   ],
+   "kernel": "-",
+   "share_h": null,
+   "carried": false,
+   "summed": true
+  },
+  {
+   "key": "(4)(g)",
+   "component": "3",
+   "what": "THEOREM A, SIDE-lv-conservation, beside PartialPositivity.lean: from VerifiedZerosTo T and ZeroCountBound, every Li coefficient of index 1 to T^2 positive, the coefficient the limit of the symmetric sums over the zeros; Appendix A`s seven steps (the angle, the modulus, the pairs, E small, H large, partial summation with the zero count, the comparison) and the symmetries of (I1)",
+   "lines": "1500-4000 lean",
+   "lo_h": 4.66,
+   "hi_h": 27.7,
+   "kind": "lean",
+   "like": {
+    "act": "-",
+    "rows": [],
+    "commits": [],
+    "hours": null,
+    "span": "no banked span; the rates above, the seat`s estimate of lines, printed so"
+   },
+   "dispatches": [
+    2,
+    6
+   ],
+   "kernel": "LV",
+   "share_h": 4.04,
+   "carried": true,
+   "summed": false
+  },
+  {
+   "key": "(4)(h)",
+   "component": "3",
+   "what": "THE BARRIER, SIDE-explicit-formula beside Schema/EpsteinZQ.lean: a predicate Tools holding at riemannZeta and at the control, and the list not deriving that every zero has real part 1/2, by derivability_barrier restated (the two kernels sharing no toolchain) and zq_offline_zero",
+   "lines": "60-200 lean",
+   "lo_h": 0.25,
+   "hi_h": 2.24,
+   "kind": "lean",
+   "like": {
+    "act": "-",
+    "rows": [],
+    "commits": [],
+    "hours": null,
+    "span": "no banked span; the rates above, the seat`s estimate of lines, printed so"
+   },
+   "dispatches": [
+    1,
+    3
+   ],
+   "kernel": "EF",
+   "share_h": 2.24,
+   "carried": false,
+   "summed": true
+  },
+  {
+   "key": "(5) (6)",
+   "component": "4",
+   "what": "THE TAGS AND THE PRINTS: each statement that compiles on its kernel`s print targets with the names (6)(a) lists from the papers inside, printed at main, the tags v0.48, v1.10 and v0.16.0 cut after main reads back; one print dispatch in each kernel",
+   "lines": "the targets ; three tags",
+   "lo_h": 0.3,
+   "hi_h": 1.09,
+   "kind": "flat",
+   "like": {
+    "act": "b774",
+    "rows": [
+     25,
+     36
+    ],
+    "commits": [
+     "4705c562",
+     "a9cd8ddc"
+    ],
+    "hours": 1.09,
+    "span": "b774 rows 25 to 36, 12-01T17:07:42 to 12-01T18:12:57"
+   },
+   "dispatches": [
+    3,
+    3
+   ],
+   "kernel": "-",
+   "share_h": null,
+   "carried": false,
+   "summed": true
+  },
+  {
+   "key": "(7) (8a)",
+   "component": "4",
+   "what": "THE CELLS of (7) named in the closing, and THE FACT ITEMS [L1] to [L7] as OPEN_TRAILS lines by a tool committed before its run",
+   "lines": "7 ledger lines",
+   "lo_h": 0.25,
+   "hi_h": 0.75,
+   "kind": "flat",
+   "like": {
+    "act": "b779",
+    "rows": [
+     41,
+     44
+    ],
+    "commits": [
+     "bf26989e",
+     "599d01b2"
+    ],
+    "hours": 0.1,
+    "span": "b779 rows 41 to 44, 12-05T04:56:31 to 12-05T05:02:41"
+   },
+   "dispatches": [
+    0,
+    0
+   ],
+   "kernel": "-",
+   "share_h": null,
+   "carried": false,
+   "summed": true
+  },
+  {
+   "key": "close",
+   "component": "5",
+   "what": "THE LEAN CLOSE AS b774`s ((2)): the record port of the act file and the worklist to a Lean close, the face, the gates, the lock, the seal, the root and its question, the record, the remote heads in the post-push suite`s place, the closing with (11)`s count and (8)`s carried lines",
+   "lines": "the face ; the record ; the closing",
+   "lo_h": 12.73,
+   "hi_h": 15.61,
+   "kind": "flat",
+   "like": {
+    "act": "b774",
+    "rows": [
+     39,
+     91
+    ],
+    "commits": [
+     "5aaf7033",
+     "7dde8b1e"
+    ],
+    "hours": 12.73,
+    "span": "b774 rows 39 to 91, 12-01T19:12:39 to 12-02T07:56:17"
+   },
+   "dispatches": [
+    0,
+    0
+   ],
+   "kernel": "-",
+   "share_h": null,
+   "carried": false,
+   "summed": true,
+   "like_hi": {
+    "act": "b775",
+    "rows": [
+     107,
+     175
+    ],
+    "commits": [
+     "d32bed2b",
+     "63ff985f"
+    ],
+    "hours": 15.61,
+    "span": "b775 rows 107 to 175, 12-02T19:35:49 to 12-03T11:12:27"
+   }
+  }
+ ]
+}
