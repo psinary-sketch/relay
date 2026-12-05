@@ -99,10 +99,11 @@ def bl(p):
 
 
 def fmt(x, n=12):
+    """a ball as 'mid +- rad': the mid to n digits, the radius the ball's own (not the radius of the printed decimal)."""
     if x is None:
         return 'NONE'
     try:
-        return x.str(n, radius=True)
+        return '%s +- %s' % (x.mid().str(n, radius=False), x.rad().str(3, radius=False))
     except Exception:
         return str(x)
 
