@@ -754,6 +754,7 @@ REQUIRED_BANKS = ('data/b781_author_words_preseal.txt',                         
                   'data/b781_ferry_scan.txt', 'data/b781_readfirst_rows.json',                              # ### step zero: the ferry scan by the citation route and the read-first rows (the step-zero commit)
                   'data/b781_corrigendum.txt',                                                              # ### Component 1, (1): b780 at its weight and the six lines (bi) to (bn), each EQUAL to part 3 byte for byte (relay 879d901e)
                   'data/b781_editions.txt', 'data/b781_editions.json',                                      # ### Component 2, (5): the edition by tools/b781_keys.py (relay d4dcdf01), the papers' 2e861899
+                  'data/b781_ledgers.txt', 'data/b781_ledgers.json',                                        # ### Component 2, (5)(f): by tools/b781_ledgers.py (relay 453ba917), the papers' 786bb019
                   # ### each later bank of step zero and Components 1 to 5 is named here by the Edit tool after its tool has written it, never before ((R391)(2); b781, 2026-12-05)
                   # ### the template's standing banks follow the slot (checks.tpl :226-:227), the tuple closed there
 #⟪END⟫
