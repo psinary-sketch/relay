@@ -11,7 +11,10 @@ EARLIER names Paths and the Residue alone) is an addition: no file is removed, t
 the tree wanted is the parent's with the new file, and the papers inside are the parent's and one more; a key with an earlier edition is a
 replacement as at b778, the papers inside as many as the parent's. The account read from the relay's own remote at run time and written
 <account>; the clone beside the relay, written by its name alone; no identifier of the author and no folder of the host typed into any string
-here. No paper of this act carries a placing, and every identifier kind the gate's scan reads refuses the stage.
+here. One placing stands, on the author's word on question 5 (data/b779_author_words_preseal.txt :20-:22, carried by data/b779_put_5.json):
+Spectral Inertness's line :61 and the account's kind alone (PLACED), the URL of the kernel's repository as the author placed it in v3.0's :61,
+in b776's form for the monograph's :64 (tools/b776_safe.py :66-:69). Any other kind, that kind at any other line, or :61 without it refuses
+the stage, and every other paper is screened with no lift.
 
   python -X utf8 -I -u tools/b779_safe.py selftest        the planted controls, nothing written
   python -X utf8 -I -u tools/b779_safe.py branch          the act's branch push-b779-safe made at the clone's HEAD, read equal to its remote's
@@ -84,11 +87,18 @@ WORDS = {
     # ### answer's opening in the composer's shape ('"<header>" = "<answer>', control (5) planting a Withhold answer against it); the first form
     # ### set here, the second branch's clause alone, was refused by control (5) before any route (data/b779_defects.txt (n))
     'INSTR': (PRESEAL, 'data/b779_put_4.json', '"Instructions" = "The author\'s word at the Instructions gate, typed at option 3. Enter v5.0 after one amendment', '(7)(c)'),
+    # ### the author's word on question 5 (data/b779_author_words_preseal.txt :20-:22), the answer to data/b779_put_5.json: enter, with :61 placed
+    'SPEC': (PRESEAL, 'data/b779_put_5.json', '"Spectral" = "Enter, :61 placed (Recommended)"', '(7)(c)'),
 }
 CLEAN_WORD = "The author's word for a clean gate, of 3 December 16:48, stands for this act."   # ### data/b779_author_words.txt :17, part 3's [W]
 CLEAN_VERDICT = 'So the gate is clean by (7)(b)'   # ### the verdict a clean gate's carrier, the seat's read, holds once
 CLEAN_KEYS = ('PATHS', 'RES')                       # ### (7)(b): the word of 16:48 stands for the two papers already inside alone
-PLACED = {}
+# ### the author's word on question 5 (data/b779_author_words_preseal.txt :20-:22; data/b779_put_5.json): "By this word you place the account's
+# ### name at :61, that line and that kind alone. Before the stage the seat commits a change to the adding tool that lifts its refusal there and
+# ### nowhere else, with a planted control that still refuses any other identifier." The line and the kind by the gate's identifier check
+# ### (tools/b779_gate.py ids_hit, as committed), read over the edition by scratch idchk779.py: the kind id4, the keys tool's fifth, at :61 alone
+# ### (data/b779_gate_read_SPEC.txt, THE IDENTIFIER).
+PLACED = {'SPEC': (61, ['id4'])}
 EARLIER = GT.EARLIER     # ### (R388)(6)(d): each paper's earlier edition inside the gated repository, by its file name; a companion has none
 BUILDERS = (('tools/b775_safe_leanmap.py', 'build_lean_map.py'), ('tools/b775_safe_papermap.py', 'build_paper_map.py'))
 MAPS = ('MAP_OF_LEAN.md', 'MAP_BETWEEN_PAPERS.md')
@@ -357,6 +367,9 @@ def stage(key):
     scr = ids_screen(key, blob.decode('utf-8'))
     if scr:
         die('THE EDITION CARRIES AN IDENTIFIER THE AUTHOR HAS NOT PLACED (%d: %s), NOT WRITTEN' % (len(scr), '; '.join(scr)))
+    if key in PLACED:
+        print('  the identifier the author placed (question 5): %s :%d, the kind %s alone, no other kind in the edition'
+              % (name, PLACED[key][0], ', '.join(PLACED[key][1])))
     eb = open(os.path.join(CLONE, earlier), 'rb').read() if earlier else None
     with open(os.path.join(CLONE, name), 'xb') as f:
         f.write(blob)
@@ -404,6 +417,7 @@ def stage(key):
                                         kind='replacement' if earlier else 'addition',
                                         removed=(dict(name=earlier, bytes=len(eb), sha256=sha(eb), blob=eblob) if earlier else None),
                                         word=dict(bank=WORDS[key][0], carrier=WORDS[key][1], clause=WORDS[key][3]), gate_bank=gate_bank(key),
+                                        placed=(dict(line=PLACED[key][0], kinds=PLACED[key][1]) if key in PLACED else None),
                                         papers_in_index=papers, papers_want=pw, maps_rebuilt_to_their_blobs=unmoved,
                                         items=[dict(name=nm, bytes=len(b), sha256=sha(b), blob=gitblob(b)) for nm, b in sorted(files.items())]))
     put(R)
@@ -564,8 +578,9 @@ def selftest(*a):
     case('(12) PLANTED: a gate bank not written refused', lambda: refused(lambda: gate_edition('NONE'), 'NOT WRITTEN'))
     I = GT.KT.ids()
     acct = [x for x in I if x][0] if any(I) else None
-    case('(13) no placing in this act: PLACED empty, and each identifier the keys tool reads, planted in a line, refused for every paper',
-         lambda: PLACED == {} and acct is not None and all(ids_screen(k, 'x %s y' % x) != [] for k in GT.ORDER for x in I if x))
+    case('(13) one placing in this act, on the author`s word on question 5: PLACED SPEC`s :61 and the account`s kind alone; each identifier the '
+         'keys tool reads, planted in a one-line text, refused for every paper', lambda: PLACED == {'SPEC': (61, ['id4'])} and acct is not None
+         and all(ids_screen(k, 'x %s y' % x) != [] for k in GT.ORDER for x in I if x))
     case('(14) the word of 16:48 for a clean gate stands once in data/b779_author_words.txt, part 3`s [W], for (7)(b)',
          lambda: io.open(os.path.join(RELAY, *WORDSBANK.split('/')), encoding='utf-8').read().count(CLEAN_WORD) == 1)
     R = jl()
@@ -628,6 +643,27 @@ def selftest(*a):
          and papers_want(['GATE.md', 'P.md', 'Q.md'] + list(MAPS), None) == 3
          and restore_set_ok(['?? N.md', ' M ' + M1], 'N.md', None) and not restore_set_ok(['?? N.md', ' D E.md'], 'N.md', None)
          and all(earlier_state(k)[0] is None for k in GT.COMPANIONS) and all(earlier_state(k)[0] == EARLIER[k] for k in ('PATHS', 'RES')))
+    # ### the placing of question 5, in b776's form (tools/b776_safe.py :443-:465): SPEC's edition as its gate read it
+    sb = edition('SPEC')[1]
+    st = sb.decode('utf-8')
+    SL = st.split(NL)
+    pk = PLACED['SPEC'][1]
+    acct4 = I[int(pk[0][2:])]
+    other = [x for i, x in enumerate(I) if x and 'id%d' % i not in pk][0]
+
+    def plant(n, s):
+        M = list(SL)
+        M[n - 1] = M[n - 1] + ' ' + s
+        return NL.join(M)
+    case('(21) the placing: SPEC`s edition (19415 bytes, c84ad49b8a944874) carries the account`s kind at :61 alone, which the unlifted scan '
+         'refuses and the screen with the placing passes', lambda: len(sb) == 19415 and sha(sb).startswith('c84ad49b8a944874')
+         and sorted(set(GT.ids_hit(st))) == pk and sorted(set(GT.ids_hit(SL[60]))) == pk
+         and ids_screen('SPEC', st) == [] and ids_screen('SPEC', st, placed=False) != [])
+    case('(22) PLANTED: the account`s kind at another line, another kind at :61 beside it, another kind at another line, and :61 emptied, each '
+         'refused ; the placing SPEC`s alone, every other paper screened with no lift',
+         lambda: ids_screen('SPEC', plant(100, acct4)) != [] and ids_screen('SPEC', plant(61, other)) != [] and ids_screen('SPEC', plant(100, other)) != []
+         and ids_screen('SPEC', NL.join(SL[:60] + [''] + SL[61:])) != [] and sorted(PLACED) == ['SPEC']
+         and all(ids_screen(k, 'x %s y' % acct4) != [] for k in GT.ORDER if k != 'SPEC'))
     n_ok = sum(1 for _c, ok in cases if ok)
     print('### ### **THE ENTRY TOOL`S CONTROLS: %d OF %d AS WANTED.**' % (n_ok, len(cases)))
     return 0 if n_ok == len(cases) else 1
