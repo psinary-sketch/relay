@@ -13989,11 +13989,10 @@ its price (HELD).
 #⟪END⟫
 #⟪SECTION report 4⟫
     # ------------------------------------------------------------------ CERTIFIED: (R393)(9), (6)(a), (7), (8a), (10), (2)
-    def _ln(name, pat, needle):
-        m_ = re.search(pat, rd(name))
-        s_ = seat(name, needle)
-        seats.append(s_)
-        return (' '.join(m_.group(1).split()) if m_ else '### NOT READ'), s_['text']
+    # ### b783, Component 5 (the Edit tool, 2026-12-06, after the gate's report dry of 19:2xZ read the nested def's name as bound by
+    # ### nothing, reg_gate.tpl's step [5a]): each line's helper bound by assignment, a lambda over the match and the seat, the seat appended
+    _lnr = lambda m_, s_: (seats.append(s_), ((' '.join(m_.group(1).split()) if m_ else '### NOT READ'), s_['text']))[1]   # noqa: E731
+    _ln = lambda name, pat, needle: _lnr(re.search(pat, rd(name)), seat(name, needle))   # noqa: E731
     pv_ = _ln('%s_pole_values.txt' % ACT, r'(?m)^  (THE COUNT: uses [^\n]*)', '  THE COUNT: uses ')
     pt_ = re.search(r'(?m)^  IN THE TYPE OF A CITED STATEMENT: (\d+)', rd('%s_pole_values.txt' % ACT))
     keys['POLE'] = ('CERTIFIED -- THE VALUES MATHLIB ASSIGNS AT A POLE OR A ZERO DENOMINATOR ((R393)(9), N5): each use in the file of a statement a paper '
