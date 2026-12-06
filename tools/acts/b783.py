@@ -615,9 +615,21 @@ def runner_ok(S):
 #⟪END⟫
 # ### b754, Component 4 (the Edit tool): the closing's counter line with the repeat count beside it (Component 4 of (R364): the counter
 # ### line "CLAIM n, CLOSE m, REPEAT r of t"; v9 row (83): "the closing prints the count of repeats")
+# ### b783, Component 5 (the Edit tool, 2026-12-06, the closing's dry at 18:12Z raising "AN UNTAGGED EVENT ROW" at event (132); defect (p)):
+# ### events (132) and (133) name their actors as a list joined by a comma ("THE SEAT'S, THE HARNESS'S AND THE HOST'S"), each row tagged
+# ### [CLOSE ; REPEAT ...], and both were pushed at relay 9ae9b00a before the dry, so neither head is set back (tools/standing/pushcheck.py
+# ### rewritten(), (R354)(2)(iv)); tools/standing/counter.py ROW (:20) takes an actor of capitals, apostrophes and spaces alone, where
+# ### record.tpl's own reader (TAG_ROW, :2307) reads both rows as tagged. The composer read here with ROW widened for this act alone to allow
+# ### an actor list joined by ", THE ...", the pattern otherwise byte for byte the standing one, and restored after (scratch rowchk783.py, read
+# ### only: b783 157 items, CLAIM 8, CLOSE 149, equal to TAG_ROW's; of the earlier acts' banks the standing reads, 68, none read otherwise).
 #⟪OVERRIDE closing MARK 176194092462 2⟫
     from standing import counter as CNT   # ### v1.22.0, (R352)(2)(iii): the one composer, its set named
-    k_ = CNT.compose('b783')
+    row_b783_ = CNT.ROW
+    CNT.ROW = __import__('re').compile(r"^    \(((?:[a-z]'*)|\d+)\) (?:THE [A-Z' ]+?(?:, THE [A-Z' ]+?)*) \[(CLAIM|CLOSE) ; ([^\]]*)\]")   # ### b783 (defect (p)): the actor list joined by a comma
+    try:
+        k_ = CNT.compose('b783')
+    finally:
+        CNT.ROW = row_b783_
     return '### THE COUNTER ((R393), the act`s events and defects together; relay data/b783_defects.txt, data/b783_events.txt): CLAIM %d, CLOSE %d, REPEAT %d OF %d ; THE SET: DEFECTS %d, EVENTS %d, THE LAST %s%s' % (
         k_['claim'], k_['close'], k_['repeat'], k_['total'], k_['defects'], k_['events'], k_['last'], (' ; UNTAGGED %s' % c['untagged']) if c['untagged'] else '')
 #⟪END⟫
@@ -2027,6 +2039,9 @@ def research_reproduces_ok(S):
 #⟪OVERRIDE reg_gate MARK 56a7552c4396 1⟫
     PL_ = __import__('standing.prelock', fromlist=['gate'])
     PL_.prev_of = lambda a_: 'b775' if a_ == 'b783' else 'b%d' % (int(a_[1:]) - 1)   # ### b783: the last pre-run lists banked, b775's (b776 to b782 ran none)
+    sys.path.insert(0, os.path.join(ROOT, 'tools', 'standing'))   # ### b783 (defect (p)): prelock's tags read the counter by this name (tools/standing/prelock.py :137-:140)
+    CN_ = __import__('counter')
+    CN_.ROW = __import__('re').compile(r"^    \(((?:[a-z]'*)|\d+)\) (?:THE [A-Z' ]+?(?:, THE [A-Z' ]+?)*) \[(CLAIM|CLOSE) ; ([^\]]*)\]")   # ### b783 (defect (p)): the actor list joined by a comma, as the closing's counter line reads it
     prelock_clear, pl = PL_.gate('b783', txt)
 #⟪END⟫
 # ### b775, Component 4 (the Edit tool, 2026-12-01, the standing-a2 probe of 23:14:26Z failing G-WORKFLOW-FILES; scratch evalarms774.py,
