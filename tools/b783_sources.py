@@ -269,7 +269,9 @@ ROWS = ['SRC-W%d' % i for i in range(1, 7)]
 # ### Bellotti each 0 lines; Apostol at :204 and :322, both holding `Apostol1976`, the row block [S] marks "An appended line"
 KEYS = {'SRC-W2': 'DiamondMontgomeryVorhauer2006', 'SRC-W3': '1904.03123', 'SRC-W4': 'math/0412262', 'SRC-W5': '0801.3840', 'SRC-W6': '2610.10177'}
 ARXIV = {'SRC-W3': '1904.03123', 'SRC-W4': '0412262', 'SRC-W5': '0801.3840', 'SRC-W6': '2610.10177'}
-# ### the works BIBLIOGRAPHY.md holds at da8ab454: row -> (its key, the lines holding it, what holds it there); each read again by the route
+# ### the works BIBLIOGRAPHY.md holds at 5570925e (b783): row -> (its key, the lines holding it, what holds it there); each read again by the route
+# ### b783, (R393)(10): the finder bank's row reader at _found took SRC-W in place of SRC-V after the held run of 01:45:53Z, which read the six
+# ### FOUND rows as missing and wrote nothing (scratch gen783s.py had no replacement for that line)
 HELD = {'SRC-W1': ('Apostol1976', (204, 322), 'its entries')}
 READ_ON = re.compile(r'\bon (\d{1,2}) (December|November)\b')
 HEAD12 = '## §13 — THE SOURCES READ AT THE NAVIGATOR’S SEAT FOR THE RULING OF THE LEAN ACT’S SECOND CUT, ENTERED BY THEIR BYTES *(added %s, b783)*'
@@ -285,7 +287,7 @@ def _found():
     """the finder's bank: {row: (size, sha256, depth, modified)}, its controls, the [SRC-N] files' sha256s."""
     t = io.open(BANK, encoding='utf-8').read()
     out = {}
-    for m in re.finditer(r'^  (SRC-V\d+)\s*\| file 1 \| ([\d,]+) bytes \| [0-9a-f]+ \| FOUND \| ([0-9a-f]{64}) \| .*?depth (\d+), modified (\S+)$', t, re.M):
+    for m in re.finditer(r'^  (SRC-W\d+)\s*\| file 1 \| ([\d,]+) bytes \| [0-9a-f]+ \| FOUND \| ([0-9a-f]{64}) \| .*?depth (\d+), modified (\S+)$', t, re.M):
         out[m.group(1)] = (int(m.group(2).replace(',', '')), m.group(3), int(m.group(4)), m.group(5))
     c = re.search(r'CONTROLS (\d+) OF (\d+) AS WANTED', t)
     n = re.findall(r'^  N\d+\s*\| file \d+ \| [\d,]+ bytes \| [0-9a-f]+ \| RECEIVED \| ([0-9a-f]{64})', t, re.M)
@@ -429,7 +431,7 @@ def bank(mode):
         P.append('  %-7s | %s bytes | %s | depth %s, modified %s | %s | %s | %s (%s) | `%s` %s | BIBLIOGRAPHY.md :%s' % (
             r['row'], format(r['size'] or 0, ','), r['sha256'], r['depth'], r['modified'], 'READ AGAIN EQUAL' if r['reread'] else 'NOT READ AGAIN',
             r['read'].replace("'", '`'), ', '.join(r['dates']), r['dates_from'], r['key'],
-            ('held at %s, a dated line' % ', '.join(':%d' % x for x in r['held_lines'])) if r['held'] else 'new, section 12', r['bib_line']))
+            ('held at %s, a dated line' % ', '.join(':%d' % x for x in r['held_lines'])) if r['held'] else 'new, section 13', r['bib_line']))
     P += ['', '## THE WORKS BIBLIOGRAPHY.md HOLDS ALREADY, BY THE SEAT`S SEARCH AT 5570925e OVER EVERY LINE OF THE FILE (scratch bibheld783.py): '
           '1 -- SRC-W1, Apostol1976, at :204 (section 4, its Theorem 11.7 read as pending) and :322 (section 8, its Theorem 11.6), the row '
           'block [S] marks "An appended line"; both stand as written and the dated line gives the read. The terms of SRC-W2 to SRC-W6 (Vorhauer, '
@@ -438,7 +440,7 @@ def bank(mode):
           '', '## WHAT ENTERS NO ROW HERE',
           '  the ruling has no block [SRC-N] and names no row of an earlier bank; a row whose file is not found is named in the closing as waiting '
           'on the author`s hand and nothing is written from it ((10))']
-    P += ['', '### ### **SOURCES BANKED: [SRC] ROWS %d ; FILES %d, EACH READ AGAIN %d ; BIBLIOGRAPHY.md %d TO %d LINES, SECTION 12 ROWS %d, DATED LINES '
+    P += ['', '### ### **SOURCES BANKED: [SRC] ROWS %d ; FILES %d, EACH READ AGAIN %d ; BIBLIOGRAPHY.md %d TO %d LINES, SECTION 13 ROWS %d, DATED LINES '
           'ON ENTRIES HELD %d ; CONTROLS %d OF %d AS WANTED ; %d s ; %s.**' % (
               len(rows), len(F), sum(reread.values()), nb, len(NLs) - 1, len(lines), len(dated),
               sum(1 for _w, o in ctl if o), len(ctl), round(time.time() - t0),
@@ -446,7 +448,7 @@ def bank(mode):
     out = NL.join(P) + NL
     print(out, end='')
     print('')
-    print('## THE APPENDED TEXT (BIBLIOGRAPHY.md, section 12 and the dated lines)')
+    print('## THE APPENDED TEXT (BIBLIOGRAPHY.md, section 13 and the dated lines)')
     for x in app:
         print('    ' + x)
     if mode == 'dry' or not ok:
