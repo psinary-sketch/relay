@@ -622,7 +622,12 @@ def runner_ok(S):
     # ### WL.ORDER_TAGS, which this act's worklist leaves None and () by (R385)(11), so the closing's dry stopped on a TypeError; the three
     # ### tags (R385)'s SCOPE READ names, b774's cut, written here as they stand, each read local and at the remote by the closing's heads.
     # ### b774's line, kept: return TAGS_FIXED + [('SIDE-explicit-formula', WL.WEIL_TAG[0])] + [(k_, t_) for k_, t_, _o, _c in WL.ORDER_TAGS]
-    return TAGS_FIXED + [('SIDE-explicit-formula', 'v0.47'), ('SIDE-kernel', 'v1.9'), ('SIDE-lv-conservation', 'v0.15.0')]
+    # ### b783, Component 5 (the Edit tool, 2026-12-06, before any run of the closing): the docstring above, b775's with the act's number
+    # ### moved by the carries, says that b783 cuts no tag; b783 cut four by (R393)(5) and (4)(k), the worklist's ORDER_TAGS (each peeled
+    # ### equal at the clone and at the remote, data/b783_axiom_prints.txt). The three b774 cut read as they stand beside the fixed list, and
+    # ### b783's four after them, each read local and at the remote by the closing's heads. b775's line, kept:
+    # ### return TAGS_FIXED + [('SIDE-explicit-formula', 'v0.47'), ('SIDE-kernel', 'v1.9'), ('SIDE-lv-conservation', 'v0.15.0')]
+    return TAGS_FIXED + [('SIDE-explicit-formula', 'v0.47'), ('SIDE-kernel', 'v1.9'), ('SIDE-lv-conservation', 'v0.15.0')] + [(k_, t_) for k_, t_, _o, _c in WL.ORDER_TAGS]
 #⟪END⟫
 # ### b754, Component 4's probe: G-LISTINGS-BEFORE-CLAUSES read no listing -- step zero ran `git -C D:/relay branch -v --merged main --list`
 # ### (12:2xZ, before the first delete), and the needle `branch\s+--merged` takes no flag between the two words; widened to flags before --merged
@@ -642,9 +647,15 @@ def runner_ok(S):
 # ### session, 07:59Z-08:00Z, hits 0); its last suite step the seal (data/b770_steps.json :742-:746, relay 2c9d6e98 at 21:52:15Z). So where
 # ### no combine stands, the previous act's window opens at its step bank's last seal row, its pre-root steps and the halt among the commands
 # ### read (the transcript's ISO stamps against the row's `at`, edit_route.py :230); where a combine stands, the template's own reading
+# ### b783, Component 5 (the Edit tool, 2026-12-06, standing-a1's probe of 05:44:57Z refusing here, nothing read): b782 closed by its own
+# ### record close (tools/b782_close.py), with no lock, no seal and no suite -- its step bank's 34 rows: step zero 4, components 1 to 4 27,
+# ### pre-root 1 (22:02:27Z), root 1 (22:09:06Z) and closing 1 (22:12:51Z) -- so neither a combine nor a seal row stands. Where neither
+# ### stands, the previous act's window opens at its step bank's first pre-root row, so that its pre-root, root and closing steps are among
+# ### the commands read, as b771's reading of b770's halt kept its pre-root steps; where either stands, the reading above as before
 #⟪OVERRIDE record MARK 17b90f8ee955 3⟫
     first = [r['ts'] for r in rows if '%s_checks_postpush' % PREV in r['cmd'] and '--combine' in r['cmd']] \
-        or [s_['at'] for s_ in (json.loads(rdn('%s_steps.json' % PREV)).get('rows') or []) if s_.get('phase') == 'seal'][-1:]
+        or [s_['at'] for s_ in (json.loads(rdn('%s_steps.json' % PREV)).get('rows') or []) if s_.get('phase') == 'seal'][-1:] \
+        or [s_['at'] for s_ in (json.loads(rdn('%s_steps.json' % PREV)).get('rows') or []) if s_.get('phase') == 'pre-root'][:1]
     if not first:
         sys.exit('### THE PREVIOUS ACT`S POST-PUSH COMBINE IS NOT IN ITS SESSION`S CAPTURE AND ITS STEP BANK HOLDS NO SEAL ROW -- NOTHING READ')
 #⟪END⟫
