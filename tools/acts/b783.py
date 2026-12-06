@@ -13126,6 +13126,27 @@ def _b783_host_count(text):
     return n_ + len(re.findall(r'(?i)(?:\b[a-z]:|/[a-z])[\\/]{1,2}users[\\/]{1,2}[^\\/\s"\'<>|]+', text))
 
 
+# ### b783, Component 5 (the Edit tool, 2026-12-06T17:2xZ, after the scores dry of 17:15Z read N5 REFUTED on the command bank alone and
+# ### before any commit of that bank): the command bank keeps every command whole (tools/standing/fold/record.tpl :596-:612), and the
+# ### writers' hostmask pass (tools/standing/hostmask.py, [K32]) masks the papers' repository and its parent folder and not the profile's
+# ### folder, which the seat's scratch readers and one transcript read carry in their command lines; (R393)(15) keeps a host folder out of
+# ### anything the act writes. The profile's folder in its spellings, and any folder under a volume's Users folder, each written as one
+# ### role with no space, the same forms _b783_host_count counts; every other character as before (data/b783_defects.txt (o))
+_B783_PROFILE_ROLE = '<the-profile-folder>'
+
+
+def _b783_profile_mask(s):
+    """the profile's folder in its spellings (hostmask's forms of the home folder, the case not read) and any folder under a volume's
+    Users folder, each written _B783_PROFILE_ROLE; the papers' repository's forms are left to the writers' own hostmask pass; any value
+    not a text returned as it is."""
+    if not isinstance(s, str):
+        return s
+    for f_ in HMK.forms(os.path.expanduser('~')):
+        if len(f_) > 3:
+            s = re.sub(re.escape(f_), lambda _m: _B783_PROFILE_ROLE, s, flags=re.I)
+    return re.sub(r'(?i)(?:\b[a-z]:|/[a-z])[\\/]{1,2}users[\\/]{1,2}[^\\/\s"\'<>|]+', lambda _m: _B783_PROFILE_ROLE, s)
+
+
 def _b783_host_hits():
     """the act's banks (data/b783_*) holding a host folder, each with its count."""
     out = []
@@ -13523,6 +13544,18 @@ def _b783_entry(f, S, rep, tot):
 #⟪OVERRIDE record MARK 4298305ddb46 2⟫
             'off main (%s): %s; SIDE-lv-conservation`s main moved by (R393)(5) alone, by fast-forward from b775`s face`s 803b29d6 to the commit of its one tag v0.16.0, its deposit v0.10.0 '
             'untouched, port-b707 at %s, the one tag %s at it, unmoved: %s; the join kernel`s main at %s with the one tag %s: %s; the re-cut`s merge %s on '
+#⟪END⟫
+# ### b783, Component 5 (the Edit tool, 2026-12-06T17:3xZ, before the command bank's first commit; the mark of record.tpl :611 read by
+# ### scratch markof783.py, found once): the commands route's text write, each row's text fields and the text bank's lines through
+# ### _b783_profile_mask before the writer; :612 stays the standing arms' override ecfadf8a8582 (tools/standing/fold/arms.py :249-:251,
+# ### b769's defect (t), each archive's name masked in the json's rows), which now reads the rows this line masked; a two-line override
+# ### of :611-:612 first written here was refused by fold.py's render, "override(s) [612] not reached", the arms' override starting
+# ### inside its span (scratch ovat783.py, read only), and removed, nothing run on it. The readings (offences, lean, dispatches,
+# ### deletes, pipes, outbound) computed from the rows as the template reads them, before this line, and the rows' numbers unchanged
+# ### (data/b783_defects.txt (o))
+#⟪OVERRIDE record MARK 8b3eaaa1461c 1⟫
+    rows = [dict(r, **dict((k_, _b783_profile_mask(v_)) for k_, v_ in r.items() if isinstance(v_, str))) for r in rows]
+    put_txt('%s_commands.txt' % ACT, [_b783_profile_mask(l.replace('\r', '')) for l in L])
 #⟪END⟫
 #⟪SECTION record 25⟫
     # ### b783, Component 5 (the Edit tool, 2026-12-06): (R393)'s N5 (data/b783_ferry.txt :134), "every use (9) lists stands inside a
