@@ -16,6 +16,14 @@ OWN FACE BEFORE ITS LOCK. b783's face was pushed at 9ae9b00a before its lock and
 push (19:39:57Z). A face is written whole by its tool until the lock, and the lock appends its block (tools/reg_seal.py LOCKMARK); face_apart
 reads the act's own face (data/<act>_registration_<date>.txt) apart while neither its pushed form nor its new form carries the lock block. A
 locked face, a face whose pushed form was locked, a removed face, a suffixed face and every other bank are read as before.
+
+v1.40.7, (R393) as the author's answer of 2026-12-06T21:30:23.648Z amends it (relay data/b783_amendments.json row 3), b783 defects (x), (y):
+THE BANKS THE ACT'S OWN TOOLS WRITE WHOLE BEFORE THE LOCK. Seven of b783's gate banks, pushed at 96c09d22 before the lock, were written again
+whole by the gate's next run, and rewritten() refused the push (21:24:28Z). whole_listed reads the act's list of those banks, data/<act>_whole_banks.json
+at the head (its `whole`, taken from the tools' routes by the act's tool), each a data/<act>_*.txt; rewritten() reads a listed bank apart where it is
+modified and neither the base's nor the head's registration face carries the lock block (face_locked). The three append-only banks (events,
+defects, author answers) are never read apart, listed or not (never_apart). A removed bank, an unlisted bank, a listed bank once a face is locked,
+and every bank where the head holds no list are read as before.
 """
 import os
 import subprocess
@@ -60,6 +68,42 @@ def face_apart(act, path, old, new):
             and LOCKMARK not in (old or b'') and LOCKMARK not in (new or b''))
 
 
+NEVER_APART = ('events', 'defects', 'author_answers')   # ### v1.40.7: the append-only banks the author's word keeps under the rule
+
+
+def never_apart(act, path):
+    """v1.40.7: True where `path` is the act's events, defects or author answers bank. Pure."""
+    return path in tuple('data/%s_%s.txt' % (act, n) for n in NEVER_APART)
+
+
+def whole_listed(repo, act, rev):
+    """v1.40.7: the banks data/<act>_whole_banks.json at `rev` lists under `whole`, each a data/<act>_*.txt in data/ itself and none of the three
+    never read apart; an absent or unreadable list reads none."""
+    import json
+    import re
+    r = subprocess.run(['git', '-C', repo, 'show', '%s:data/%s_whole_banks.json' % (rev, act)], capture_output=True)
+    if r.returncode != 0:
+        return set()
+    try:
+        w = json.loads(r.stdout.decode('utf-8')).get('whole') or []
+    except (ValueError, AttributeError, UnicodeDecodeError):
+        return set()
+    rx = re.compile(r'^data/%s_[^/]+\.txt$' % re.escape(act))
+    return set(p for p in w if isinstance(p, str) and rx.match(p) and not never_apart(act, p))
+
+
+def face_locked(repo, act, rev):
+    """v1.40.7: True where a registration face of the act (data/<act>_registration_<date>*.txt) at `rev` carries the lock block."""
+    import re
+    rx = re.compile(r'^data/%s_registration_\d{4}-\d\d-\d\d[^/]*\.txt$' % re.escape(act))
+    for n in _git(repo, 'ls-tree', '-r', '--name-only', rev, '--', 'data/').stdout.split('\n'):
+        if rx.match(n.strip()):
+            b = subprocess.run(['git', '-C', repo, 'show', '%s:%s' % (rev, n.strip())], capture_output=True).stdout
+            if LOCKMARK in (b or b''):
+                return True
+    return False
+
+
 def rewritten(repo, act, base, head):
     """v1.24.0, (R354)(2)(iv), b743 events (15): the act's text banks (data/<act>_*.txt) present at `base` (the remote's main as last pushed) whose
     form at `head` is not the pushed form with lines appended -- a pushed bank is never rewritten. The banks appended by design after the lock
@@ -74,6 +118,8 @@ def rewritten(repo, act, base, head):
     except Exception:  # noqa: BLE001
         apart = set()
     out = []
+    whole = whole_listed(repo, act, head) if act else set()   # ### v1.40.7
+    locked = None
     for l in _git(repo, 'diff', '--name-status', base, head, '--', 'data/%s_*.txt' % act).stdout.split('\n'):
         x = l.split('\t')
         if len(x) < 2 or x[0][:1] not in ('M', 'D') or x[1] in apart:
@@ -82,6 +128,11 @@ def rewritten(repo, act, base, head):
         new = subprocess.run(['git', '-C', repo, 'show', '%s:%s' % (head, x[1])], capture_output=True).stdout.replace(b'\r', b'')
         if x[0][:1] == 'M' and face_apart(act, x[1], old, new):   # ### v1.40.6: the act's own face before its lock, read apart
             continue
+        if x[0][:1] == 'M' and x[1] in whole and not never_apart(act, x[1]):   # ### v1.40.7: a listed bank before the lock, read apart
+            if locked is None:
+                locked = face_locked(repo, act, base) or face_locked(repo, act, head)
+            if not locked:
+                continue
         if x[0][:1] == 'D' or not new.startswith(old):
             out.append(x[1])
     return out
