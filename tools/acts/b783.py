@@ -13197,7 +13197,7 @@ def _b783_figs():
                 led=dict(read=int(ld_[0]), agree=int(ld_[1]), nan=int(ld_[2]), nf=int(ld_[3]), texts=int(ld_[4]), names=ld_[5], of=int(ld_[6]), ctl=(int(ld_[7]), int(ld_[8]))),
                 ledw=lw_, src=sr_, cl=cl_, cll=cll_, cells=cells_, cells_n=(int(cn_[0]), int(cn_[1])), facts=(int(fn_[0]), int(fn_[1]), fp_),
                 disp=len(dsp_), dsp=dsp_, reads=rdg_, ord_head=(int(od_.group(1)), int(od_.group(2)), int(od_.group(3))) if od_ else None,
-                ord_open=od_.group(2) if od_ else 'the roster not yet read', ce_foot=ce_[-1][10:].rstrip('*') if ce_ else None,
+                ord_open=od_.group(2) if od_ else 'the roster not yet read', ce_foot=ce_[-1][10:].rstrip('*').rstrip('.') if ce_ else None,   # ### b783, Component 5 (the touch read): the foot's own stop cut, each sentence giving its own
                 addr=ad_.groups() if ad_ else None, tags=K.ORDER_TAGS, st_version=K.STANDING_VERSION)
 
 
@@ -13219,12 +13219,15 @@ def _b783_part_sentence(p_, f):
         fz_ = [r_ for r_ in f['prints'] if r_['sect'] == 'fano']
         tail_ = ' (FanoTwoDarkness.lean at %s, built in %s s at exit %d), %s' % (
             (fz_[0]['at'] if fz_ else '-'), f['fano_build'][1], f['fano_build'][0],
-            '; '.join('%s printing %s' % (', '.join(r_['name'].split('.')[-1] for r_ in fz_ if r_['prof'] == pf_), '[%s]' % ', '.join(pf_) if pf_ else 'no axioms')
+            '; '.join('%s printing %s' % (', '.join(r_['name'].split('.')[-1] for r_ in fz_ if tuple(r_['prof']) == pf_), '[%s]' % ', '.join(pf_) if pf_ else 'no axioms')   # ### b783, Component 5 (the Edit tool, 2026-12-06, the touch read): each print's profile a list, the group's key a tuple, so the names were compared list to tuple and none matched
                       for pf_ in sorted(set(tuple(r_['prof']) for r_ in fz_), key=len)))
     else:
         cm_ = kc_.get(B783_COMMIT_KEY[p_]) or ''
         if p_ in ('i', 'j'):
-            tail_ = ' (at %s, no dispatch, the files built at the tag’s build of (6))' % cm_[:8]
+            # ### b783, Component 5 (the touch read): (4)(j) written in two kernels, (j)(i)'s two lines in SIDE-kernel at docsk 21fe5eac beside
+            # ### (4)(i)'s and (j)(ii)'s line in SIDE-explicit-formula at docef 3c93acde (data/b783_events.txt (48), (49)); the sentence named the second alone
+            cms_ = [kc_.get('docsk') or '', cm_] if p_ == 'j' else [cm_]
+            tail_ = ' (at %s, no dispatch, the files built at the tag’s build of (6))' % ' and '.join(x_[:8] for x_ in cms_)
         else:
             k_, fl_ = B783_FILES[p_]
             rs_ = [r_ for r_ in f['prints'] if r_['sect'] == 'act' and r_['kernel'] == k_ and r_['file'] == fl_]
@@ -13233,7 +13236,7 @@ def _b783_part_sentence(p_, f):
                 fl_, cm_[:8], _b783_run_of(cm_, f), len(rs_), ' or '.join(('[%s]' % ', '.join(x_)) if x_ else 'no axioms' for x_ in pfs_) or 'nothing')
             if p_ == 'h':
                 tail_ += ', %s h of its share of %s h' % (f['bar'][2], f['bar'][3])
-    return '(4)(%s), %s, %s: %s%s.' % (p_, lab_, c_['disp'].lower(), lead_, tail_)
+    return '(4)(%s), %s, %s: %s%s.' % (p_, lab_, c_['disp'].lower().replace(' n = ', ' N = '), lead_, tail_)   # ### b783, Component 5 (the touch read): (4)(c)'s stated N kept as the clause and the bank give it, the lowering made it the index n
 
 
 def _b783_integ():
@@ -13682,7 +13685,7 @@ def _step_hours():
              'corrigendum, (br) to (bu), one line each in the corrigendum bank; claims of (R393)(1) a bank reads otherwise none (relay '
              'data/b783_corrigendum.txt).' % (w_['closing'], w_['root'], w_['root_chained_from'], float(w_['act_hours'])), '',
              '**The parts of (4)** in the order built: %s (relay data/b783_second_cut.txt).' % '; '.join(
-                 '(4)(%s) %s' % (p_, f['cut'][p_]['disp'].lower()) for p_ in B783_PARTS), '',
+                 '(4)(%s) %s' % (p_, f['cut'][p_]['disp'].lower().replace(' n = ', ' N = ')) for p_ in B783_PARTS), '',   # ### b783 (the touch read): the stated N kept
              '**The tags and the prints** ((R393)(5), (6)): %s; %d names printed at them, the act’s %d, (6)(a)’s %d and SIDE-fano-darkness’s %d (relay '
              'data/b783_axiom_prints.txt).' % (', '.join('%s at %s’s %s' % (t_, k_, c_[:8]) for k_, t_, _o, c_ in f['tags']), f['pc']['all'], f['pc']['act'],
                                                f['pc']['a6'], f['pc']['fano']), '',
