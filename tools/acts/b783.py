@@ -380,9 +380,17 @@ def runner_ok(S):
 # ### root_named reads from a root bank; where the root bank stands, the template's reading. Scratch plongest771b.txt (10:50:55Z): against
 # ### the root 0 of 10 read, the plant PASS; against part 2 10 of 10 EQUAL, 410 s, the plant FAIL AS WANTED; b769 against its own root,
 # ### the control, 10 of 10, 322 s, the plant FAIL AS WANTED
+# ### b783, Component 5 (the Edit tool, 2026-12-06, the standing-a2 probe of 15:38:02Z, data/b783_probe_standing-a2.txt :34, :124:
+# ### G-RULE-LONG-PHASE-SPLIT "POS PASSES -- DEFECTIVE", its reading NOT REACHED): b782's root stands (data/act_roots.txt :161), so b771's
+# ### reading took the template's, and b782's seven pre-run part banks, which b782 never wrote (it closed by its record close with no
+# ### pre-run, as b776 to b781 did), were each "not named by the root": the previous parts read 0 and the plant's one part exceeded them,
+# ### a pass no plant could turn (scratch prevlong783.py, read only: b782 0 parts, refused 7; b775 10 parts, longest 363 s, refused none).
+# ### The reference set to the last pre-run banked, b775's, each part bank read against b775's root as the standing reader reads it
+# ### (tools/standing/arms.py prev_longest), b771's route (ii) kept beside it, as the figure arms read b775's figures.
 #⟪OVERRIDE checks MARK 4115dec6ec1b 1⟫
-    _named_b783 = (None if os.path.exists(os.path.join(ROOT, 'data', '%s_act_root.json' % PREV_ACT)) else json.load(open(os.path.join(ROOT, 'data', '%s_root_banks_parts.json' % PREV_ACT), encoding='utf-8'))['parts']['2']['banks'])
-    pl = STA.prev_longest(PREV_ACT, __import__('standing.prelock', fromlist=['parts_of']).parts_of(PREV_ACT), named=_named_b783)   # ### b771: route (ii), the previous act's root route part 2 where its root bank is absent
+    _prev_b783 = 'b775'   # ### b783: the last pre-run banked (b776 to b782 ran none)
+    _named_b783 = (None if os.path.exists(os.path.join(ROOT, 'data', '%s_act_root.json' % _prev_b783)) else json.load(open(os.path.join(ROOT, 'data', '%s_root_banks_parts.json' % _prev_b783), encoding='utf-8'))['parts']['2']['banks'])
+    pl = STA.prev_longest(_prev_b783, __import__('standing.prelock', fromlist=['parts_of']).parts_of(_prev_b783), named=_named_b783)   # ### b771: route (ii), the previous act's root route part 2 where its root bank is absent; b783: b775's part banks against b775's root
 #⟪END⟫
 # ### b754, C4, defect (n) (the Edit tool), carried: the step-zero bank writes each deleted ref's tip as "(was 28255aea, 19:01:51Z)"
 # ### (data/b755_stepzero.txt :57-:59), b753's form "(d784fd66)"; the reader takes either, the tip the group as before
@@ -2009,6 +2017,17 @@ def research_reproduces_ok(S):
 #⟪END⟫
 #⟪OVERRIDE checks MARK 14ee6060c283 1⟫
     ('G-PARTNER-COPIES', 'the lines differing between the two copies of each roster paper`s Correspondence table by tools/b706_standing_figures.py: one copy per table from b706 on, the figure 0, no more than b775`s 0, the last banked (b776 to b782 banked none)',
+#⟪END⟫
+# ### b783, Component 5 (the Edit tool, 2026-12-06, tools/standing/prelock.py print b783 at 15:31Z: "banks absent" all seven of b782's
+# ### pre-run parts, NEWLY FAILING 51): the gate's pre-lock comparison reads the act's probes against the previous act's pre-run lists and
+# ### clears only where none is absent (tools/standing/prelock.py gate :104-:131); b782 ran no pre-run, closing by its record close as b776
+# ### to b781 did, so the gate would read NOT CLEAR on the reference alone. The reference ported to the last pre-run lists banked, b775's
+# ### (data/b775_arms_prerun_<part>.txt, ten parts), by the module's own prev_of for this act alone, every other reading of the gate as the
+# ### standing tool holds it; the bank's head names b775 (scratch prelockvs783.py, read only: NEWLY FAILING 24 against b775's 27).
+#⟪OVERRIDE reg_gate MARK 56a7552c4396 1⟫
+    PL_ = __import__('standing.prelock', fromlist=['gate'])
+    PL_.prev_of = lambda a_: 'b775' if a_ == 'b783' else 'b%d' % (int(a_[1:]) - 1)   # ### b783: the last pre-run lists banked, b775's (b776 to b782 ran none)
+    prelock_clear, pl = PL_.gate('b783', txt)
 #⟪END⟫
 # ### b775, Component 4 (the Edit tool, 2026-12-01, the standing-a2 probe of 23:14:26Z failing G-WORKFLOW-FILES; scratch evalarms774.py,
 # ### read only, 23:33:43Z: rebuild_wf_ok's `kd == want` the one operand False): the standing arm (tools/standing/fold/arms.py :6-:28)
