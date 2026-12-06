@@ -131,7 +131,7 @@ def closeline(mode):
            ('OPEN_TRAILS` working file its bytes at HEAD, no carriage return, a final line end', work == base.encode('utf-8') and b'\r' not in work
             and base.endswith(NL)),
            ('the order`s entry at :%d names the order and the premise' % ENTRY_LINE, ('**%s**' % ORDER) in entry and 'NontrivialZeroExistsInStrip' in entry),
-           ('(4)(a)`s line of the second cut: %s, %s' % cut, cut[0] == 'row 12' and cut[1] == 'COMPILED'),
+           ('(4)(a)`s line of the second cut: %s, %s' % cut, cut[0] == 'ROW 12, SIDE-explicit-formula' and cut[1] == 'COMPILED'),
            ('the print of %s at the tag: %s, %s at %s, run %s, read at %s :%s, within the three standard axioms' % ((NAME,) + pr),
             pr[1] == 'SIDE-explicit-formula' and pr[2] == '3ab82ec1' and pr[3] == '47598596941' and set(prof) <= set(THREE)),
            ('the order at HEAD by tools/standing/orders.py`s rule: %s' % (ob.get(ORDER) or {}).get('status'), (ob.get(ORDER) or {}).get('status') == 'OPEN'),
