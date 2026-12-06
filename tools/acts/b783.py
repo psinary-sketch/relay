@@ -1410,26 +1410,26 @@ REPORT_KEYS = ('KERNEL -- THE MIDDLE CUT COMPILED, EACH STATEMENT READ AT ITS TE
 # ### was; each of this act's banks its paragraphs cite, in order of first citation, the hook's own refusals bank left out (untracked,
 # ### never staged); the counter line and the INTEGRATION line, bare, as _integ_line reads it from the ferry's :4. b774's kept beside as
 # ### ENTRY_NEEDLES_B774, read by nothing
-ENTRY_NEEDLES = ('**b782 at its weight and the corrigendum**', '**The price and the ceiling**', '**Step zero’s repairs**',
-                 '**The eighteen editions**', '**The rows and the prints**', '**The lines of other documents**',
-                 '**The gated repository of keystones**', '**The literature bank and its marks**',
-                 '**(T)(8), the correlation study’s data**', '**The ledger lines of (1)(i) and (j)**',
-                 '**What this act leaves to the acts after**', '**The defaults**',
-                 '**This act’s own close**', '**The order of the act**', '**What this act is not**', '**The author’s name and address**',
-                 '**The touch read**', '**The standing arms**', '**The citation check**', '**The hours by the step rows**',
-                 '**Read in mutual light**', '**Carried to:**', '**Next.**',
-                 'data/b783_author_words_preseal.txt', 'data/b783_misses.txt', 'data/b783_price.txt', 'data/b783_ceiling.txt',
-                 'data/b783_intake.txt', 'data/b783_amendments.json', 'data/b783_corrigendum.txt', 'data/b783_compositions.txt',
-                 'data/b783_editions.txt', 'data/b783_rows.txt', 'data/b783_reach.txt', 'data/b783_p7cells.txt', 'data/b783_lines.txt',
-                 'data/b783_safe.txt', 'data/b783_gate_P1.txt', 'data/b783_gate_P18.txt', 'data/b783_sweep_P1.txt',
-                 'data/b783_sweep_P18.txt', 'data/b783_litbank.txt', 'data/b783_litbank_marks.txt', 'data/b783_t8_search.txt',
-                 'data/b783_t8_found.txt', 'data/b783_ledgers.txt', 'data/b783_orders.txt', 'data/b783_events.txt',
-                 'data/b783_defects.txt', 'data/b783_prelock.txt', 'data/b783_pathrefusal.txt', 'data/b783_address_scan.txt',
-                 'data/b783_touch.txt', 'data/b783_standing_figures.txt', 'data/b783_remote_heads.txt',
-                 'data/b783_repair_controls.txt', 'data/b783_citation_check.txt', 'data/b783_steps.json',
-                 'data/b783_author_answers.txt',
+# ### b783, Component 5 (the Edit tool, 2026-12-06T16:4xZ, where b775's headings and banks stood under b783's names): each heading as the
+# ### live _b783_entry (record 34) writes it, read in the entry's dry on relay 9dcc119f (scratch entrydry783d.txt, 16:30Z), "**The
+# ### scores.**" left out, its line printed after the root as b775's was; each of this act's banks its paragraphs and its filing line cite,
+# ### in order of first citation, the hook's own refusals bank left out (untracked, never staged); the counter line and the INTEGRATION
+# ### line, bare, as _b783_integ composes it from the served paper (data/b783_ferry.txt :5) at its edition at the papers' head. b775's
+# ### kept beside as ENTRY_NEEDLES_B775, read by nothing
+ENTRY_NEEDLES_B775 = ('**b775 at its weight and the corrigendum**', '**The price and the ceiling**', '**Step zero’s repairs**',
+                      '**The eighteen editions**', '**The rows and the prints**', '**The lines of other documents**')   # ### its first six, read by nothing
+ENTRY_NEEDLES = ('**b782 at its weight and the corrigendum**', '**The price and the ceiling**', '**The rows**', '**The tags and the prints**',
+                 '**The papers’ cells**', '**The fact items**', '**The values at a pole**', '**The ledger lines**', '**Carried**',
+                 '**The hours:**', '**This close**', '**Next.**',
+                 'data/b783_events.txt', 'data/b783_author_answers.txt', 'data/b783_amendments.json', 'data/b783_misses.txt',
+                 'data/b783_stepzero.txt', 'data/b783_price.txt', 'data/b783_corrigendum.txt', 'data/b783_repair_controls.txt',
+                 'data/b783_controls_control.txt', 'data/b783_dispatch_rows.json', 'data/b783_second_cut.txt', 'data/b783_fano_prints.txt',
+                 'data/b783_pole_values.txt', 'data/b783_sources.txt', 'data/b783_ledgers.txt', 'data/b783_closeline.txt',
+                 'data/b783_print_names.txt', 'data/b783_cells.txt', 'data/b783_axiom_prints.txt', 'data/b783_ceiling.txt',
+                 'data/b783_orders.txt', 'data/b783_defects.txt', 'data/b783_prelock.txt', 'data/b783_pathrefusal.txt',
+                 'data/b783_address_scan.txt', 'data/b783_touch.txt', 'data/b783_standing_figures.txt', 'data/b783_remote_heads.txt',
                  'The act’s counter CLAIM ',
-                 'INTEGRATION: cluster The Epstein instance ; keystone phase1.5/spectral/THE_EPSTEIN_CONTROL_OBJECT_v0_2.md ; stage CLUSTERED')
+                 'INTEGRATION: cluster Simplicity / RH cascade ; keystone phase1.5/proofs/THE_RESIDUE_OF_RH_v2_4.md ; stage BANKED')
 # ### b776, Component 2 (the Edit tool, 2026-12-03), (R386)(4)(g): the last needle, the entry's INTEGRATION line, takes the control
 # ### paper's edition from REGISTRY's row 1.5c-24 and its row updates (tools/b776_control_edition.py, its planted control banked at
 # ### data/b776_check29.txt), in place of b770's constant naming v0_2; read not strictly, so that a REGISTRY naming no edition fails the
@@ -1438,7 +1438,7 @@ ENTRY_NEEDLES = ('**b782 at its weight and the corrigendum**', '**The price and 
 # ### of that form under tools/; the carries of b777 to b783 had shifted the name to each carrying act's, which no file holds
 import b776_control_edition as CE29   # noqa: E402
 ENTRY_NEEDLES_V02 = ENTRY_NEEDLES
-ENTRY_NEEDLES = ENTRY_NEEDLES_V02[:-1] + (CE29.integration_line(strict=False),)
+ENTRY_NEEDLES = ENTRY_NEEDLES_V02   # ### b783 (the needles' read): the entry's own INTEGRATION line, the served paper's (_b783_integ, record 34), kept; b776's control edition (CE29.integration_line), which b783's entry does not name, not put in its place
 ENTRY_NEEDLES_B774 = ('**b782 at its weight and the corrigendum**', '**The price and the ceiling**', '**The seal and the close order**', '**The rows**',
                  '**Row 6, Part 6, the ceiling witness and the rows added**', '**(4)(e) and (L)(m)**',
                  '**The tag of SIDE-lv-conservation and the library**', '**The prints**', '**The tags and the dispatches**',
@@ -13216,7 +13216,7 @@ def _b783_figs():
                 led=dict(read=int(ld_[0]), agree=int(ld_[1]), nan=int(ld_[2]), nf=int(ld_[3]), texts=int(ld_[4]), names=ld_[5], of=int(ld_[6]), ctl=(int(ld_[7]), int(ld_[8]))),
                 ledw=lw_, src=sr_, cl=cl_, cll=cll_, cells=cells_, cells_n=(int(cn_[0]), int(cn_[1])), facts=(int(fn_[0]), int(fn_[1]), fp_),
                 disp=len(dsp_), dsp=dsp_, reads=rdg_, ord_head=(int(od_.group(1)), int(od_.group(2)), int(od_.group(3))) if od_ else None,
-                ord_open=od_.group(2) if od_ else 'the roster not yet read', ce_foot=ce_[-1][10:].rstrip('*').rstrip('.') if ce_ else None,   # ### b783, Component 5 (the touch read): the foot's own stop cut, each sentence giving its own
+                ord_open=od_.group(2) if od_ else 'the roster not yet read', ce_foot=ce_[-1][10:].rstrip('*').rstrip('.').replace('`', '’') if ce_ else None,   # ### b783, Component 5 (the touch read): the foot's own stop cut, each sentence giving its own; (the needles' read) the foot's backtick (AUTHOR`S, the ceiling's second reading) as the entry's apostrophe, the entry's screen counting odd backticks
                 addr=ad_.groups() if ad_ else None, tags=K.ORDER_TAGS, st_version=K.STANDING_VERSION)
 
 

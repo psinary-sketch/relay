@@ -53,16 +53,52 @@ W_ANCHOR = '### No Zeta23 or vendored byte;'
 # ### the cadence or the standing route reads otherwise; set before the face's first write
 FIXES = ()
 # ### b783: the block file's three places for the cadence's kind, read by `tools/standing/cadence.py show b783`; set before the first run
-KIND_HEAD = None
-KIND_PARTS = None
-KIND_SHORT = None
+# ### b783, Component 5 (the Edit tool, 2026-12-06T16:5xZ, before any run of this tool): the cadence's show of 16:25:07Z (data/b783_events.txt
+# ### (133)): THE KIND PAPER by [K29], the (W) list reaching phase1.5/method/THE_METHOD_CANON.md; the pre-run's ten parts each RUN, b782
+# ### having committed no pre-run bank of standing-c to standing-b3, standing-a1, standing-a2 and the act part keeping their place; in the
+# ### previous act's mode three RUN and seven NOT RUN, not a sitting, that pass moved to the deposit act by amendment row 1
+KIND_HEAD = ('PAPER by [K29], the (W) list reaching a paper`s path (PLACE-papers/phase1.5/method/THE_METHOD_CANON.md, the line of [X]), every '
+             'part run at the pre-run because b782 committed no pre-run bank of standing-c to standing-b3, standing-a1, standing-a2 and the act part '
+             'keeping their place, and in the previous act`s mode standing-a1, standing-a2 and the act part run and the seven others not, not a '
+             'sitting, that pass moved to the deposit act by amendment row 1')
+KIND_PARTS = ('standing-a1, standing-a2, standing-c, standing-b1, standing-b2a to standing-b2d, standing-b3 and the act part, all ten')
+KIND_SHORT = 'PAPER by [K29]'
 # ### b783: Component 5's commits from the record block to this face's tool, each with its step row and its events row; set before the first run
-C4_REST = None
+# ### b783, Component 5 (the Edit tool, before any run): the commits after this tool's block file to this face's writing, each in the face's
+# ### field and on its step row; set again with their hashes before the face is written where a later commit stands
+C4_REST = ('the (W) list banked again from the block file after one refusal of the hook (events (133)); the commit carrying this face`s tool, its '
+           'block file, the entry`s needles, the (W) bank and events (132) and (133), and each commit after it to this face`s writing, each in the '
+           'field above and on its step row (data/b783_steps.json) with its events row.')
 # ### b783: the arms failing at the pre-run on real state, declared by name before the lock, each with its reason, set by hand from b783's
 # ### probes and `tools/standing/prelock.py print b783`; NEWLY the print's list by name
-DECLARED = None
-DECLARED_LINES = None
-NEWLY = None
+# ### b783, Component 5 (the Edit tool, before any run): from the probes of standing-a1, standing-a2 (its run of 16:11:06Z), standing-b3 and
+# ### the act part (data/b783_events.txt (105), (118), (126), (132)), each predicate read at its line: standing-a2's eight on the record as it
+# ### stands, standing-b3's one and the act part's three that a step before the lock does not reach (G-ROWGEN-STEPZERO, its route barred by
+# ### (R393)(15); G-LISTINGS-BEFORE-CLAUSES and G-ACT-CURRENT, as b774 and b775 declared them). The act part's other ten read steps not yet
+# ### made before the lock (the gate's dry step, the closing dry, the rootdry, the guard, this face, the entry, the root, the trail), and
+# ### G-DELETES-ONE-BRANCH reads the command bank `record commands` writes before the lock, as at b773, b774 and b775: none declared.
+# ### NEWLY the fifteen of scratch prelockvs783.py's compare against b775's lists (events (132)), by name.
+DECLARED = ('G-AXIOM-CLAIM', 'G-RULE-RECUT-QUOTE', 'G-NO-SORRY-MAIN', 'G-PUSHOUT-COMMITTED', 'G-ACTROOT-VERIFY', 'G-LISTINGS-BEFORE-CLAUSES',
+            'G-ACT-CURRENT', 'G-DELETE-FREE', 'G-PP-SCOPE', 'G-ROWGEN-STEPZERO', 'G-PRIOR-CLOSED-PUSHED', 'G-RULE-CLOSING-DRY')
+DECLARED_LINES = (
+    "### `G-AXIOM-CLAIM` reads 0 claims (tools/axiom_claim.py at standing-a1: CONTRADICTED 0, UNVERIFIABLE 0, VERIFIED 0, UNBOUND 0, MENTION 0; the probe of standing-a1 :24); its predicate (tools/b649_checks.py :452-:454, carried; the arm at tools/standing/fold/checks.tpl :1803) asks at least one row as well as none CONTRADICTED, so it fails on the empty reading, not on a contradiction (the probe of standing-a2 :69); this act reads each new statement`s axioms from the prints at its tag (data/b783_axiom_prints.txt), a bank the tool does not read; tools/axiom_claim.py outside (W), no bank rewritten, carried as b774 and b775 declared it (tools/b775_face.py :144).",
+    "### `G-RULE-RECUT-QUOTE` counts every data/b<act>_*cut.txt as a cut bank of a paper`s re-cut (tools/rule_arms.py :389) and wants a quotation-search bank for each (:614-:620); b757`s data/b757_cut.txt and b774`s data/b774_middle_cut.txt, as b774 and b775 declared them, and this act`s data/b783_second_cut.txt, the name (R393)(4) gives its bank (data/b783_ferry.txt :17), none a paper`s re-cut and none with a search, so the arm reads \"acts with more cut banks than searches [757, 774, 783]\" (the probe of standing-a2 :39, :128). This act writes no paper ((R393)(15)) and banks no quotation search; neither the pattern nor a pushed bank is changed, and the bank keeps the name its clause gives it.",
+    "### `G-NO-SORRY-MAIN` wants each kernel`s remote main, its clone`s HEAD and its local main equal and no token `sorry` outside comments and strings in any file a lean_lib of its main reaches, any hit failing the arm (tools/no_sorry_main.py :4-:11; the arm at tools/standing/fold/checks.tpl :1799); it reads 23 kernels, pairs unequal 0, sorry in code 15 (the probe of standing-a1 :21, :23; standing-a2 :67), each a file of SIDE-explicit-formula`s SIDEExplicitFormula/C2Field/ folder (the probe of standing-a1 :23: 15 of 15), the fifteen b773, b774 and b775 declared on their faces (tools/b775_face.py :146). This act moved three kernels` mains by fast-forward to the tags of (5), each new file built with no sorry warning at each of the eight reads (data/b783_dispatch_rows.json), and wrote no file of the C2Field folder, so the count stands at 15; the counter counts the text.",
+    "### `G-PUSHOUT-COMMITTED` reads the step-zero commit`s files and ancestry and wants b782`s closing push capture, data/b782_relay_push-b782-closing_push_out.txt, as that commit`s one file (tools/standing/fold/checks.tpl :1694); b782 wrote its closing push into its pre-root capture, data/b782_relay_push-b782-preroot_push_out.txt, the old bytes a prefix of the new, and that capture rides in this act`s opening row e5064199 among seventeen files, the author`s word of step zero naming it one of the two items b782 left (data/b783_stepzero.txt :21; data/b783_author_words_preseal.txt :5), so the arm fails at the probe (the probe of standing-a2 :53) and at the pre-run, as b774 and b775 declared it (tools/b775_face.py :147); the opening row is not rewritten ((R393)(15)), the arm named as found and not loosened.",
+    "### `G-ACTROOT-VERIFY` wants the acts recomputed at commit equal to tools/act_close.py act_figures` range, every number from the chain`s first act through this act`s own row where it stands (tools/standing/fold/checks.tpl :1373-:1388, the arm at :1866); b770 halted before its root and was entered by route (ii), so data/act_roots.txt holds no b770 row, and this act`s root is close step [14], after the pre-run: the acts read b659 to b769 and b771 to b782, each AGREE, the boundary`s two lines equal (the probe of standing-b3 :15-:16), b783`s read None (:17), and the first half recomputed by standing-b2a to standing-b2d, b624 to b658, 35 of 35 AGREE (:18), against a range that asks b770 and b783, so the arm fails at the probe (:28), as b774 and b775 declared it for b770 (tools/b775_face.py :148); data/act_roots.txt is not rewritten and no row is entered for b770 at this act.",
+    "### `G-LISTINGS-BEFORE-CLAUSES` wants the `--merged` listing in the capture before the act`s opening row and the step-zero bank naming it (the act module`s override b9b9aa5e49ff, tools/acts/b783.py :567, its description naming an earlier act`s listing at 12:03:06Z); b783 lists no branch by --merged and deletes none ((R393) naming no branch to delete and (15) removing no kernel branch; the worklist`s DELETE and KERNEL_DELETES empty), and data/b783_stepzero.txt carries its deletes row (:18) and no listing row, so the clause reads that absence and the arm fails (the probe of the act part :31), as b773`s, b774`s and b775`s did (tools/b775_face.py :149); the step-zero bank is not given a listing row after the fact, the arm named as found and not loosened.",
+    "### `G-ACT-CURRENT` wants data/act_current.json naming this act, its neighbours and its ruling, the chain`s row and parts, the withheld field empty, committed alone at step zero, the files of the worklist`s ACT_CURRENT_COMMIT data/act_current.json alone (tools/standing/fold/checks.tpl :1509-:1527, the arm at :1769); b783`s opening row e5064199 carries seventeen files, data/act_current.json with the files laid beside it so that no tool of the act ran before its first commit (data/b783_events.txt (12); data/b783_defects.txt (b)), as b773`s, b774`s and b775`s opening rows did, so the arm fails at the probe (the probe of the act part :43) and at the pre-run, as b774 and b775 declared it (tools/b775_face.py :150); the opening row is not rewritten and no push is forced ((R393)(15)), the class owed to the next act that edits the standing tools.",
+    "### `G-DELETE-FREE` reads the act`s tools` code, prose stripped, for a delete word, setting apart a cleanup whose first argument is a name the same file bound from tempfile (tools/standing/deletefree.py :5-:7, :48-:85; the arm at tools/standing/fold/checks.tpl :1834); it reads one line of the act`s tools, tools/b783_fano.py :143, an os.remove of the olean the seat`s build of SIDE-fano-darkness writes into the act`s run folder outside the kernel`s tree, before the build writes it again ((R393)(4)(k)), a folder not bound from tempfile, so the arm fails (the probe of standing-a2 :81), failing at b775`s pre-run as well on b775`s own tools (tools/b775_face.py :151); the act deleted nothing of the record and no file of a kernel. The fano tool ran as committed at relay 1726a4b3 and its bank stands (data/b783_fano_prints.txt), so the line is not edited after its run; the reader`s widening is owed to the next act that edits the standing tools.",
+    "### `G-PP-SCOPE` wants the papers` changed files on main since the pre-act head 5570925e within the act`s list, FINDINGS.md and OPEN_TRAILS.md among them, and no rename (tools/standing/fold/checks.tpl :1408-:1412; its description the act module`s section 59, tools/acts/b783.py :2065); the changed files read BIBLIOGRAPHY.md, OPEN_TRAILS.md and phase1.5/method/THE_METHOD_CANON.md, 3 within the allowed 6 (the probe of the act part), and FINDINGS.md takes the entry at close step [12], after the pre-run, so the arm fails at the probe (the probe of standing-a2 :74) and at the pre-run, newly against b775`s pre-run, whose papers` commits had written FINDINGS before its lock, as b774 declared it on its face (tools/b774_face.py :106); it reads true at the closing`s pre-push suite, after the entry.",
+    "### `G-ROWGEN-STEPZERO` wants the rowgen route`s step-zero bank, data/b783_rowgen_stepzero.txt, printing CONSTELLATION EXIT 0 ; ROWGEN DIFF EXIT 0 ; TABLES 19 ; RE-POINTED 8 (tools/standing/fold/checks.tpl :915-:916, the arm at :1723); the route reads nineteen tables, one of them a file of phase1.5/method beyond THE_METHOD_CANON.md (data/b775_rowgen_stepzero.txt :12), which (R393)(15) opens none of, so the route is not run and no bank of it stands, and the arm fails (the probe of the act part :28), newly against b775`s pre-run, where the route ran (data/b783_events.txt (131)); the route is not narrowed to pass it and the file is not opened.",
+    "### `G-PRIOR-CLOSED-PUSHED` wants b782`s trail record on OPEN_TRAILS in the form every head takes, \"### b782 — lane two\", and b782`s root in the chain (the act module`s section 60, tools/acts/b783.py :2084); b782 closed at relay 9c19a0d2 with its root 8d421394 chained from 65c3da24 (data/act_roots.txt :161), and OPEN_TRAILS at the papers` 8d3dfa06 holds no trail head of b776 to b782, the last b775`s at :20191 (data/b783_events.txt (102)), so the arm reads the record as it stands and fails (the probe of standing-a2 :89), newly against b775`s pre-run; no trail head is written for an earlier act at this act, the arm not loosened.",
+    "### `G-RULE-CLOSING-DRY` reads the gate banks from b675 and wants each act`s closing dry-run step CLEAN (tools/rule_arms.py :524-:530, the arm at :672); it reads 108, failing 7, b776 to b782, each closing by its record close with no closing dry-run step (the probe of standing-a2 :33, :123), this act`s not yet required, its gate at step [5]; newly against b775`s pre-run, whose range ended at b775; the seven acts` pushed banks are not rewritten.",
+    "### The four figure arms and `G-SISTER-PINS` pass at this act`s probe (the probe of standing-c :30-:33, :43), each read against b775`s figures, the last banked, b776 to b782 having banked none (data/b783_standing_figures.txt; data/b783_events.txt (117)): CORRESPONDENCE 0, README 1, PARTNERS 0, PINS 0 at b775 and at b783, the pins rows 45 and 45 equal.",
+    "### An arm failing at step [7] on real state beyond these is printed with its time in the closing message and appended to the post-seal events bank at step [21] for the next corrigendum, not a letter ((R374)(5) [K10], standing).",
+)
+NEWLY = ('G-ARMS-DECLARED-EQ-RUN', 'G-CLOSING-DRY-STEP', 'G-DELETES-ONE-BRANCH', 'G-DRY-STEP-CLEAN', 'G-GUARD-HELD', 'G-LOCKGATE-EIGHT',
+         'G-NOTHING-RAN-AHEAD', 'G-PP-SCOPE', 'G-PRIOR-CLOSED-PUSHED', 'G-ROOTDRY-READY', 'G-ROWGEN-STEPZERO', 'G-RULE-CLOSING-DRY',
+         'G-SEAL-VERIFIES', 'G-SEALED-AFTER-COMPONENTS', 'G-WRITELIST-MIRROR-STATE')
 
 
 def shift(s):
@@ -128,7 +164,7 @@ def _kinds(rows):
 
 
 # ### [U3]: each refusal kind above b782's count (data/b782_hook_refusals.txt: LIMIT 1, PIPE 1), the rows of data/b783_events.txt that enter it
-ABOVE_EVENTS = {'READ': ('37', '84', '93'), 'PIPE': ('84',)}
+ABOVE_EVENTS = {'READ': ('37', '84', '93'), 'PIPE': ('84',), 'WLIST': ('133',)}   # ### b783, Component 5 (the Edit tool): WLIST 1 at 16:45:08Z, events (133)
 
 
 def refusals():
@@ -173,7 +209,8 @@ def summaries():
     small (the body's opening among them); each row counted for each summary its head names (a head naming "<WORD> SUMMARIES" by its number
     word; a row of BODY_COUNTS by the boundaries its body lists; otherwise one, and one more for each " AND A " in the clause naming it); a
     row of SKIP_ROWS not counted, the row it restates counting its summary. The count read against the chain read's boundaries after the
-    delivery's first word (:12595) by hand before the face is composed: 21 at events (106), :12642 to :26307 (the chain read of 06:00:17Z).
+    delivery's first word (:12595) by hand before the face is composed: 21 at events (106), :12642 to :26307 (the chain read of 06:00:17Z);
+    31 at events (133), :12642 to :33633 (the chain read of 16:42:34Z), (13) set apart.
     Returns (the phrase "<n words> summaries within it (events (a), ..., (z))", n, the rows with their counts)."""
     t = open(os.path.join(D, '%s_events.txt' % ACT), encoding='utf-8').read().replace(chr(13), '')
     hits = []
