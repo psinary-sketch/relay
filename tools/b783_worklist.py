@@ -716,7 +716,7 @@ NEW_TOOLS = tuple('standing/' + f for f in STANDING_FILES)   # ### the standing 
 FOLD_FILES = tuple(sorted('standing/fold/' + f for f in os.listdir(os.path.join(ROOT, 'tools', 'standing', 'fold')) if f.endswith('.tpl')
                           and f != 'report.tpl')) + ('acts/b783.py',)
 NEW_TOOLS = NEW_TOOLS + FOLD_FILES
-STANDING_VERSION = 'v1.40.4'            # ### entering; (R393)(2) orders the kernel route for the act at step zero as a standing repair, its control planted, before any kernel write; set at the close
+STANDING_VERSION = 'v1.40.5'            # ### b783, Component 5 (the Edit tool, 2026-12-06): the closing version, the kernel route's repair v1.40.5 at relay 72db4bf3 (step 4), (R393)(2); entering v1.40.4
 STANDING_VERSION_ENTERING = 'v1.40.4'
 LEAN_TREES = (('D:/SIDE-explicit-formula', 'f1bb361f'), ('D:/SIDE-kernel', '4705c562'), ('D:/SIDE-lv-conservation', '803b29d6'), ('D:/SIDE-fano-darkness', '0f6ce5b1'))   # ### (R393) SCOPE READ: no kernel moved by b782; each main equal to its tracking ref at step zero (scratch wlfacts783.py): SIDE-explicit-formula at v0.47 (f1bb361f), SIDE-kernel at v1.9 (4705c562), SIDE-lv-conservation at v0.15.0 (803b29d6), SIDE-fano-darkness at 0f6ce5b1 with no tag; the Lean places of (4) read at these pins
 GATED_DIR = 'D:/Leveled-Foundations-Safe'   # ### (R393)(15): the gated repository's clone beside the relay (Leveled-Foundations-Safe, private, at 05d4568e holding seventeen papers by b782's closing), taking no entry at this act, read at step zero so that the remote-heads read covers it
@@ -785,11 +785,11 @@ DOORS = ('tools/b783_doors.py', '2bc7eca8', 'data/b783_doors.txt', 'c98beed0')  
 C5_LANDED, C5_CARRIED = 5, 0   # ### the repairs of (8): (i) the cut, (ii) v1.35.5, (iii) the gh-call reader, (iv) REGISTRY's header, (v) the two descriptions; none carried
 C1_STANDING_REPAIR = None          # ### none in Component 1
 C4_STANDING = None                 # ### none
-C1_RELAY = None              # ### the corrigendum banks ((R393)(1), lines (br) to (bu)), set as made
+C1_RELAY = 'd87f6d0a'        # ### the corrigendum banks ((R393)(1), lines (br) to (bu)), relay d87f6d0a (step 8, 00:16:54Z); b783, Component 5 (the Edit tool)
 C1_RELAY_B770 = '767a8641'   # ### b770's: the c1 route, events rows (31)-(50) and the worklist's STEPZERO_BANKS (step 11, 23:03:51Z)
 C1_CEILING_TOOL = ()         # ### b765: no ceiling tool -- the ceiling read at step zero in the price table and after Component 2 by a read-only scratch (events (52), 14:13:35Z), banked in no file
 C1_CEILING_TOOL_B764 = ('542354bf',)   # ### b764's, kept beside
-C1_CORR = ''         # ### b783: the corrigendum banks for b782 (Component 0, (R393)(1), 4 lines (br) to (bu)), set when made
+C1_CORR = 'd87f6d0a'         # ### b783: the corrigendum banks for b782 (Component 0, (R393)(1), 4 lines (br) to (bu)), relay d87f6d0a (step 8); set at Component 5
 C1_CORR_B770 = '4d274231'         # ### b770: the corrigendum banks for b769, data/b770_corrigendum.txt, .json, the landing bank and the corrigenda bank's row (90), with events rows (51)-(52) and the worklist (step 13, 23:09:58Z); its readers checks 8 and the record's composers
 C1_CORR_B769 = '1c4e6109'         # ### b769: the corrigendum banks, data/b769_corrigendum.txt, .json, the landing bank and the corrigenda bank's row (89) (step 7, 19:10:21Z, git show --name-only); b769, before the lock (the Edit tool, 2026-11-26): set where Component 1 left it empty, its readers checks 8 and the record's composers
 C1_CORR_B768 = '1ddea88d'         # ### b768: the corrigendum banks, data/b768_corrigendum.txt, .json, the landing bank and the corrigenda bank's row (88) (step 7, 14:24:20Z)
@@ -836,7 +836,7 @@ C1_CEILING_B767 = '72861d88'      # ### b767 (R377)(3): the ceiling read before 
 C1_CEILING_B766 = '15008621'      # ### b766 (R376)(3): the ceiling read after (4)(c), data/b766_ceiling.txt, UNDER BY 4.58 h, NOTHING CARRIED (step 26, 10:16:16Z, events (52)); the carry had left b765's LEFT EMPTY marker by (R375)(3)
 C1_CEILING_B765 = None       # ### b765's: no ceiling bank
 C1_CEILING_B764 = 'f0ad4589'   # ### b764's, kept beside
-C1_PP = None                 # ### PLACE-papers: the ledger lines of (10) ([S], [X], [O], [F]) and the FINDINGS sentences of (4) under the act's heading; set as made
+C1_PP = '463e0802'           # ### PLACE-papers: the ledger lines of (10) ([S], [X], [O], [F]) at 463e0802 (step 23, 01:49:37Z); the FINDINGS sentences of (4) land with the entry; set at Component 5
 C1_TAG_PP = ()                     # ### (carried name) no tag note this act
 C1_DISCHARGE_PP = ()               # ### (carried name) no discharge this act
 C2_TOOL = None                     # ### (carried name) no driver this act
@@ -1791,6 +1791,19 @@ STANDING_BANKS_B758 = (('v1.35.6', 'ac6a0a77', 'data/b758_standing_v1356.txt', 1
 # ### and pushed alone, read back (data/b774_steps.json; the containing refs by scratch kfull774.py, 20:44:00Z): each on its kernel's
 # ### origin/main and under its kernel's tag but the README line of (4)(e), on phase-1.5 alone
 KERNEL_COMMITS = ()   # ### b783 (R393)(4), (6): the act's kernel commits, each (key, kernel, commit, branch), set as made; SIDE-fano-darkness takes none ((4)(k), (15))
+# ### b783, Component 5 (the Edit tool, 2026-12-06): the act's ten kernel commits in the step bank's order, each made by the one-call tool on
+# ### its push-b783-* branch and pushed alone, read back (data/b783_steps.json); each an ancestor of its kernel's origin/main and at the head
+# ### its branch names (scratch shas783.py, read only, 2026-12-06T03:5xZ); SIDE-fano-darkness took none
+KERNEL_COMMITS = (('row12', 'SIDE-explicit-formula', 'e98e4eb65a966bc01fa203367feb2098b7c12234', 'push-b783-row12'),
+                  ('row13', 'SIDE-lv-conservation', '44d3bde0d040989c52ceb0214d34702bc34ccc4f', 'push-b783-row13'),
+                  ('row8', 'SIDE-explicit-formula', '6cb0a95671f8bad9b96792ecc00ad98d94b37cee', 'push-b783-row8'),
+                  ('row14', 'SIDE-kernel', '2559f8a13d8d38211e8b3b4fe37ef91b6221baef', 'push-b783-row14'),
+                  ('docsk', 'SIDE-kernel', '21fe5eac642b0376d93e5c5b67e0f6b008e1b86b', 'push-b783-docsk'),
+                  ('docef', 'SIDE-explicit-formula', '3c93acde75b71f53211a28877222a6db528e3512', 'push-b783-docef'),
+                  ('barrier', 'SIDE-explicit-formula', '75d79b627d8164f2213919961ddb6b4b2312383b', 'push-b783-barrier'),
+                  ('printsef', 'SIDE-explicit-formula', '3ab82ec1e7b8c3e24effb855eb6e5a24b44f3a8e', 'push-b783-printsef'),
+                  ('printssk', 'SIDE-kernel', '96a474d5d824ed14b4dad35348b41d0ce1899e19', 'push-b783-printssk'),
+                  ('printslv', 'SIDE-lv-conservation', '836ec05028de3e9cc44b48ab3f877543ae0ba359', 'push-b783-printslv'))
 # ### b774, Component 4 (the Edit tool, 2026-12-01): the refs of SIDE-kernel and SIDE-lv-conservation the act leaves, (kernel, ref, object,
 # ### peel), read locally by scratch kfull774.py (20:44:00Z), the local branch of push-b774-phase and push-b774-tag never pushed, phase-1.5
 # ### at the remote alone; read by checks 35 against each clone's for-each-ref
@@ -1936,6 +1949,14 @@ WEIL_BRANCH_B759 = ('push-b759-weil', 'a3aad4cceb41705fe9929c9b5600976eaf7434b5'
 WEIL_TAG_B759 = ('v0.41', '390506fc8e1128976f68ca63219ac91d02ffa532', 'a3aad4cceb41705fe9929c9b5600976eaf7434b5')   # ### b759's, unmoved by b763 (N5)
 ORDER_BRANCHES = ()   # ### b764 (R374)(8): no order of (8) writes a kernel (each is a relay or PLACE-papers build), so no order branch is made
 ORDER_TAGS = ()   # ### b783 (R393)(5), (4)(k): SIDE-explicit-formula v0.48, SIDE-kernel v1.10 and SIDE-lv-conservation v0.16.0, each at its last commit of the act, and SIDE-fano-darkness v0.1.0 at 0f6ce5b; (kernel, tag, tag object, peeled commit), set as cut; no tag moved
+# ### b783, Component 5 (the Edit tool, 2026-12-06): the four tags as cut by tools/push_gated.sh after main's read-back, each peeled equal at
+# ### the clone and at the remote (data/b783_axiom_prints.txt :11, :66, :131, :159; the clones read by scratch shas783.py)
+ORDER_TAGS = (('SIDE-explicit-formula', 'v0.48', '6ed0070be3fac30ea085776cf3ea96e2d3df3ee0', '3ab82ec1e7b8c3e24effb855eb6e5a24b44f3a8e'),
+              ('SIDE-kernel', 'v1.10', '3b53469145f80e478af031e631156cefbfd5eb2c', '96a474d5d824ed14b4dad35348b41d0ce1899e19'),
+              ('SIDE-lv-conservation', 'v0.16.0', 'd97a074b7927e4b533bb604f21351bcb9b1135d9', '836ec05028de3e9cc44b48ab3f877543ae0ba359'),
+              ('SIDE-fano-darkness', 'v0.1.0', '448f120733ff9d4382d5c5956a66c3a8374669b2', '0f6ce5b131fe4e5c350989c2e9fb57cead09a7fb'))
+FANO_DIR = 'D:/SIDE-fano-darkness'
+SK_DIR = 'D:/SIDE-kernel'
 ORDER_BRANCHES_B763 = (('push-b763-squares', '819e4a832700038d103b4efc1e0ee0f1343f7c6e'),   # ### b763's (R373)(8), under the names the remote holds: SQUARES-AT-24 made at main 4964e957 (03:48:11Z), pushed alone and read back (03:52:35Z); kept by (R374)(4)
                        ('push-b763-keiper', 'a59632eb3e8f4164c491ced038130b583f4893df'))   # ### KEIPER-FACE made at main 4964e957 (04:22:20Z), pushed alone and read back (04:27:35Z); kept by (R374)(4)
 ORDER_TAGS_B763 = (('v0.43', 'bcd4d4818520fc7a477c98e2c79548b80295725f', '819e4a832700038d103b4efc1e0ee0f1343f7c6e'),)   # ### b763's (R373)(8): W-ORD-SQUARES-AT-24 at main's read-back (data/b763_SIDE-explicit-formula_push-b763-squares_push_out.txt, 05:34Z); peels as before ((R374) N5)
