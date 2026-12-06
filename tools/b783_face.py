@@ -94,8 +94,14 @@ KIND_SHORT = 'PAPER by [K29]'
 # ### field and on its step row; set again with their hashes before the face is written where a later commit stands
 C4_REST = ('the (W) list banked again from the block file after one refusal of the hook (events (133)); relay 358b866b -- this face`s tool with '
            'its constants, its block file, the entry`s needles, the (W) bank and events (132) and (133), committed before any run of the tool '
-           '(16:54:57Z; events (134)); and each commit after it to this face`s writing -- the tool`s carried sentences set after its first dry, '
-           'the step rows and the relay`s push -- each in the field above and on its step row (data/b783_steps.json) with its events row.')
+           '(16:54:57Z; events (134)); relay 16d38767 -- the tool`s carried sentences set after its first dry, nine FIXES (17:03:51Z; events '
+           '(135)); the face written, its needles 42 and 23 standing, the guard held, the command bank written and the scores dry reading N5 '
+           'REFUTED on the command bank`s host folders (events (135); defect (o)); relay 830293f3 and b2a155e5 -- the command bank`s profile mask '
+           'by an override of the commands route`s text write, widened to the cut stub of the Users folder and the folder`s name alone '
+           '(17:40:14Z, 17:44:53Z; events (137), (138); defect (o)); relay e4ffbc0a -- part 2`s bank backticked in the face`s (W) table and the '
+           'list banked again, the command banks clean, the guard pair and the needle calls (17:52:35Z; events (139)); and each commit after it '
+           'to this face`s writing -- this constant set again, the step rows, the gate`s commits and the relay`s push -- each in the field above '
+           'and on its step row (data/b783_steps.json) with its events row.')
 # ### b783: the arms failing at the pre-run on real state, declared by name before the lock, each with its reason, set by hand from b783's
 # ### probes and `tools/standing/prelock.py print b783`; NEWLY the print's list by name
 # ### b783, Component 5 (the Edit tool, before any run): from the probes of standing-a1, standing-a2 (its run of 16:11:06Z), standing-b3 and
