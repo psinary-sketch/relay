@@ -1,0 +1,48 @@
+b783 -- (R393)(9): THE VALUES MATHLIB ASSIGNS AT A POLE OR A ZERO DENOMINATOR, EACH USE IN THE FILE OF A CITED STATEMENT, ONE LINE A USE (2026-12-06)
+
+### by tools/b783_pole_values.py run at 2026-12-06T01:31:44Z. The cited statements: the rows of MAP_OF_LEAN.md in Leveled-Foundations-Safe at 05d4568e
+### (generated from the Correspondence tables of the papers inside) whose kernel is one of the three. The kernels read at SIDE-explicit-formula 3c93acde, SIDE-kernel 21fe5eac, SIDE-lv-conservation 44d3bde0.
+### The lemmas, matched as identifiers in any namespace: div_zero, inv_zero, Gamma_zero, Gamma_neg_nat_eq_zero, riemannZeta_one, inv_eq_zero, div_eq_zero_iff; the four the clause names and, as lemmas naming a value at a pole or a
+### zero denominator, Gamma_zero in Real, Gamma_neg_nat_eq_zero, inv_eq_zero and div_eq_zero_iff. Each line: the kernel, the file and
+### line, the identifier, the place (body: inside a declaration after its :=, a proof for a theorem; type: before its :=; comment), the
+### declaration, and for a use in the type of a cited statement its paper and row.
+
+  THE MAP: rows 298 ; in the three kernels 267 (SIDE-explicit-formula 151, SIDE-kernel 72, SIDE-lv-conservation 44) ; with no file read 0
+  THE FILES OF CITED STATEMENTS: 111
+
+  SIDE-explicit-formula SIDEExplicitFormula/GRHWeil.lean :123 col 63: div_eq_zero_iff ; body of theorem LFunction_zero_re_nonpos
+  SIDE-explicit-formula SIDEExplicitFormula/RegisterDepth.lean :162 col 12: div_eq_zero_iff ; body of theorem lvh2_corrected_iff
+  SIDE-explicit-formula SIDEExplicitFormula/Schema/ZQ/Zeros.lean :277 col 63: inv_zero ; body of theorem zq_order_eq_Lam
+  SIDE-explicit-formula Zeta23/FromPNTPlus/ZetaBounds.lean :626 col 74: div_zero ; body of lemma ZetaSum_aux1φderiv
+  SIDE-explicit-formula Zeta23/FromPNTPlus/ZetaBounds.lean :1247 col 38: inv_zero ; body of lemma ZetaBnd_aux2
+  SIDE-explicit-formula Zeta23/FromPNTPlus/ZetaBounds.lean :1468 col 58: inv_zero ; body of lemma harmonic_eq_sum_Icc0_aux
+  SIDE-explicit-formula Zeta23/FromPNTPlus/ZetaBounds.lean :2311 col 54: div_zero ; body of lemma ZetaInvBnd
+
+  THE COUNT: uses 7 ; inside a body (a proof, or a definition`s body) 7 ; in a type 0 ; in a comment 0 ; not placed 0 ; files absent 0
+  IN THE TYPE OF A CITED STATEMENT: 0
+
+  THE NAVIGATOR`S READ AS A CONTROL ((9): "fourteen lines in nine files, eight of them this laboratory`s own and each inside a proof, the
+  rest in the vendored files, not read"), at SIDE-explicit-formula f1bb361f over every .lean file. As plain strings the four names stand on 22
+  lines in 12 files, riemannZeta_one among them as the head of riemannZeta_one_sub; as identifiers, each use placed by this tool:
+  LINES 14 IN 9 FILES (the navigator: 14 in 9, EQUAL) ; IN SIDEExplicitFormula/ 8 LINES IN 6 FILES (the navigator`s own: 8, EQUAL), THEIR PLACES body ;
+  THE REST 6 LINES: Vendored/ 1, Zeta23/ 5 (Zeta23/FromPNTPlus and Zeta23/RvM, the navigator`s "vendored files").
+    SIDEExplicitFormula/Schema/LiConverseCfg.lean :81 inv_zero ; body of theorem dominant_finite
+    SIDEExplicitFormula/Schema/Wide/Converse.lean :118 inv_zero ; body of theorem dominant_finite
+    SIDEExplicitFormula/Schema/ZQ/Growth.lean :107 div_zero ; body of theorem zq_three_halves_eq
+    SIDEExplicitFormula/Schema/ZQ/Growth.lean :169 div_zero ; body of theorem norm_inv_Gamma_le
+    SIDEExplicitFormula/Schema/ZQ/Growth.lean :170 inv_zero ; body of theorem norm_inv_Gamma_le
+    SIDEExplicitFormula/Schema/ZQ/OffZero/Elem.lean :195 Complex.Gamma_zero ; body of theorem norm_inv_Gamma_le
+    SIDEExplicitFormula/Schema/ZQ/OffZero/Elem.lean :195 inv_zero ; body of theorem norm_inv_Gamma_le
+    SIDEExplicitFormula/Schema/ZQ/RealAxis.lean :34 div_zero ; body of theorem zq_ne_zero_of_real_one_lt
+    SIDEExplicitFormula/Schema/ZQ/Zeros.lean :277 inv_zero ; body of theorem zq_order_eq_Lam
+    Vendored/Bulka/Lc/LiCriterion/Basic.lean :2056 div_zero ; body of lemma xiPairedFactor_phi_ne_zero_of_separation
+    Zeta23/FromPNTPlus/ZetaBounds.lean :626 div_zero ; body of lemma ZetaSum_aux1φderiv
+    Zeta23/FromPNTPlus/ZetaBounds.lean :1247 inv_zero ; body of lemma ZetaBnd_aux2
+    Zeta23/FromPNTPlus/ZetaBounds.lean :1468 inv_zero ; body of lemma harmonic_eq_sum_Icc0_aux
+    Zeta23/FromPNTPlus/ZetaBounds.lean :2311 div_zero ; body of lemma ZetaInvBnd
+    Zeta23/RvM/ZetaGrowth.lean :80 div_zero ; body of theorem norm_riemannZeta_le_of_re_pos
+
+### FOOT: each use inside a body stands inside a proof or a definition`s body and not in a statement`s type, and the papers take no line
+### for it ((9)); a use in the type of a cited statement is named above with its paper and row; a use the read cannot place is named as
+### not placed. The read is textual: a type that consults such a value without naming one of these lemmas, and a lemma that simp or
+### another tactic uses without its name in the text, are not found by it.
