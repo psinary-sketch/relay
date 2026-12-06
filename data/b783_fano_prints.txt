@@ -1,0 +1,27 @@
+b783 -- SIDE-fano-darkness BUILT AT THE SEAT AND ITS FIVE CITED STATEMENTS PRINTED, (R393)(4)(k) (2026-12-06)
+
+### by tools/b783_fano.py run --write at 2026-12-06T01:24:30Z: the kernel read at its commit with its tree clean, its one file built with the toolchain
+### its lean-toolchain pins to an olean in the run folder, outside the tree, and the axioms printed from tools/b783_fano_check.lean
+### with the search path set to that folder. The kernel takes no commit ((R393)(15)); its tree is read clean after the run.
+
+  THE COMMIT: HEAD 0f6ce5b131fe4e5c350989c2e9fb57cead09a7fb ; WANTED 0f6ce5b131fe4e5c350989c2e9fb57cead09a7fb ; EQUAL
+  THE TREE BEFORE: CLEAN
+  THE TOOLCHAIN PIN: leanprover/lean4:v4.29.0-rc8 ; AS RULED
+  THE FILE: FanoTwoDarkness.lean at 0f6ce5b1, 5858 bytes, 116 lines, sha256 1d25383c184b129f ; the working file EQUAL
+  ITS IMPORTS: none (vanilla Lean 4, no Mathlib)
+  THE LEAN THE PIN RESOLVES: Lean (version 4.29.0-rc8, x86_64-w64-windows-gnu, commit 513160ea59dfd60defec325636bbc5215a8a6e7e, Release) ; AS RULED
+  THE BUILD: lean FanoTwoDarkness.lean -o <the run folder>/FanoTwoDarkness.olean ; exit 0 ; 49.4 s ; output lines 0 ; the olean 1383504 bytes
+  THE CHECK: lean tools/b783_fano_check.lean, the search path the run folder ; exit 0 ; 1.2 s ; output lines 5
+    | 'FanoTwoDarkness.counts' depends on axioms: [propext]
+    | 'FanoTwoDarkness.point_line_count' depends on axioms: [propext]
+    | 'FanoTwoDarkness.pair_line_count' depends on axioms: [propext]
+    | 'FanoTwoDarkness.first_moment' depends on axioms: [propext, Quot.sound]
+    | 'FanoTwoDarkness.second_moment' depends on axioms: [propext, Quot.sound]
+  THE FIVE, in (P)'s form:
+    FanoTwoDarkness.counts: axioms [propext], SIDE-fano-darkness at 0f6ce5b1, built at the seat; read at FanoTwoDarkness.lean :61
+    FanoTwoDarkness.point_line_count: axioms [propext], SIDE-fano-darkness at 0f6ce5b1, built at the seat; read at FanoTwoDarkness.lean :67
+    FanoTwoDarkness.pair_line_count: axioms [propext], SIDE-fano-darkness at 0f6ce5b1, built at the seat; read at FanoTwoDarkness.lean :72
+    FanoTwoDarkness.first_moment: axioms [propext, Quot.sound], SIDE-fano-darkness at 0f6ce5b1, built at the seat; read at FanoTwoDarkness.lean :101
+    FanoTwoDarkness.second_moment: axioms [propext, Quot.sound], SIDE-fano-darkness at 0f6ce5b1, built at the seat; read at FanoTwoDarkness.lean :110
+### VERDICT: BUILT, EXIT 0 ; PRINTED 5 OF 5 ; WITHIN THE THREE STANDARD AXIOMS 5 OF 5 ; ERROR OR sorryAx LINES 0 ; THE CHECK EXIT 0
+  THE TREE AFTER: CLEAN ; no commit, no file written in it
