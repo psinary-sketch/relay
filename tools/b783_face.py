@@ -60,7 +60,9 @@ W_ANCHOR = '### No Zeta23 or vendored byte;'
 # ### never wrote, where the freeze reads b775's (data/b783_events.txt (105)); the figure arms' reference, b775's figures by the act
 # ### module's six overrides (events (117)); the long-phase arm's banks, b775's ten against b775's root by override 4115dec6ec1b (events
 # ### (131)); tools/standing/'s version, v1.40.5 (allow.py, hook.py and arms.py unchanged since b782's close 9c19a0d2, VERSION alone
-# ### moved among the four, git diff --stat, read only). No text set here carries a token g2_names counts.
+# ### moved among the four, git diff --stat, read only). No text set here carries a token g2_names counts. b783, Component 5 (the Edit
+# ### tool, 2026-12-06): v1.40.6 at 1d53344b (amendment row 2: pushcheck.py, standingdry.py and VERSION; allow.py, hook.py and arms.py
+# ### still untouched).
 FIXES = (
     ('COMPONENTS 0-3 AND COMPONENT 4`S BANKS', 'COMPONENTS 0-4 AND COMPONENT 5`S BANKS'),
     ('by (R393)(8)(d), ratified by the author`s word of 2026-12-02 (data/b783_amendments.json row 1)',
@@ -74,7 +76,7 @@ FIXES = (
     ('each against the sha256 b782`s root names;',
      'each against the sha256 b775`s root names (the act module`s override 4115dec6ec1b, b782 having run no pre-run; data/b783_events.txt (131));'),
     ('tools/standing/ at v1.40.3 (allow.py written by no commit of this act)',
-     'tools/standing/ at v1.40.5 (allow.py written by no commit of this act, its blob unchanged since b782`s close)'),
+     'tools/standing/ at v1.40.6 (allow.py written by no commit of this act, its blob unchanged since b782`s close)'),
     ('((R393)(8)(d), RATIFIED BY THE AUTHOR`S WORD OF 2026-12-02; data/b783_amendments.json ROW 1; data/b783_remote_heads.txt)',
      '(AMENDMENT ROW 1, ON THE AUTHOR`S ANSWER OF 2026-12-06T03:14:11Z; data/b783_amendments.json ROW 1; data/b783_remote_heads.txt)'),
 )
@@ -105,9 +107,20 @@ C4_REST = ('the (W) list banked again from the block file after one refusal of t
            '(142)); relay 2754c1ee -- the closing`s counter line and the gate`s pre-lock override reading an actor list, its standing pattern '
            'carried (18:22:47Z; events (143); defect (p)); relay 6387ed3c -- the satisfiability spec, the closing, the report and the arms` '
            'constants ported to b783`s banks, the spec`s previous face read at b775`s, the face`s row of b782`s gates set with no numeral before '
-           'its noun (19:13:50Z; events (144) to (146); defects (q) to (s)); and each commit after it to this face`s writing -- this constant set '
-           'again, the step rows, the gate`s commits and the relay`s push -- each in the field above and on its step row (data/b783_steps.json) '
-           'with its events row.')   # ### b783, Component 5 (the Edit tool, 2026-12-06, after the gate's runs of 18:27Z-18:31Z): the commits 55c49115 to 6387ed3c named by their hashes
+           'its noun (19:13:50Z; events (144) to (146); defects (q) to (s)); relay 58df6e66 -- this constant set to the commits after its tool '
+           '(19:16:10Z; events (147)); relay 7d54c8ba -- the face written again on the ported module (19:18:32Z; events (148)); relay 1a26afb5 '
+           '-- the report`s helper bound by assignment after the gate`s report dry (19:23:25Z; events (149)); relay ad23470e -- the spec`s push '
+           'branches and tags caps set to b775`s face with SIDE-fano-darkness in it (19:32:58Z; events (150); defect (t)); relay ffbed07d -- the '
+           'gate`s commit, the gate`s banks jointly satisfiable (19:38:11Z; events (151)); the gated push refused on this face written again '
+           'after its push, nothing pushed (19:39:57Z; defect (u)); relay 9b1684ea and 835a18ed -- the refusal entered with its capture, and '
+           'the step rows (19:46:17Z, 19:47:24Z; events (151)); relay 898652be -- the question on this face`s form and the author`s answer, '
+           '"Repair the rule before the lock (Recommended)" (19:59:43Z; events (152); defect (v)); relay 317919ec -- the second answer, "Both '
+           'changes in v1.40.6 (Recommended)", amendment row 2 and the planted control of v1.40.6, committed before its first run (20:11:51Z; '
+           'events (153)); relay b44c5bd3 -- the worklist`s closing version (20:17:26Z; events (154)); relay 1d53344b -- the standing repair '
+           'v1.40.6 with its standing dry appended (20:21:46Z; events (155)); relay 5bf9d467 -- its control banked AS WANTED and the act '
+           'module`s rows set to two standing changes (20:26:25Z; events (155)); and each commit after it to this face`s writing -- this '
+           'constant set again, the step rows, the gate`s commits and the relay`s push -- each in the field above and on its step row '
+           '(data/b783_steps.json) with its events row.')   # ### b783, Component 5 (the Edit tool, 2026-12-06, after 5bf9d467): the commits 58df6e66 to 5bf9d467 named by their hashes; (after the gate's runs of 18:27Z-18:31Z): the commits 55c49115 to 6387ed3c
 # ### b783: the arms failing at the pre-run on real state, declared by name before the lock, each with its reason, set by hand from b783's
 # ### probes and `tools/standing/prelock.py print b783`; NEWLY the print's list by name
 # ### b783, Component 5 (the Edit tool, before any run): from the probes of standing-a1, standing-a2 (its run of 16:11:06Z), standing-b3 and
