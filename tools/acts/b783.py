@@ -13206,6 +13206,16 @@ def _b783_run_of(commit, f):
     return next((r_.get('run') for r_ in f['dsp'] if str(r_.get('sha') or '') == commit), None)
 
 
+def _b783_resume_word():
+    """b783, Component 5 (the Edit tool, 2026-12-06, the touch read): the author's word of 2026-12-06T12:05:42Z to resume after the login
+    stop, quoted whole in the events bank at (115) and not appended to the preseal bank (b773's form, data/b773_events.txt :995-:1001); the
+    entry's filing line and the trail's ratified line name it beside the delivery's two words, where they named those alone. Refused where
+    the events bank does not carry it."""
+    if "    (115) THE AUTHOR'S [CLOSE ; REPEAT b773 events (124)]: THE WORD TO RESUME, at :27820 (12:05:42Z)" not in rdn('%s_events.txt' % ACT):
+        sys.exit('### THE AUTHOR`S WORD TO RESUME NOT READ AT THE EVENTS BANK`S (115) -- NOTHING COMPOSED')
+    return 'the author’s word of 2026-12-06 to resume after the login stop, quoted whole in the events bank (relay data/b783_events.txt (115))'
+
+
 def _b783_part_sentence(p_, f):
     """one sentence for a part of (4): its label, its disposition as the second cut gives it, the composer's lead, and its figures read
     from the banks (the file and the commit, the dispatch's run, each new name's print at its tag)."""
@@ -13293,7 +13303,7 @@ def _b783_entry(f, S, rep, tot):
              f['n_done'], '; '.join('(4)(%s) %s' % (p_, cut_[p_]['disp'].lower()) for p_ in rest_) or 'no part otherwise', pc_['all'], pc_['act'], pc_['a6'],
              pv_[0], ins_), '',
          '*Filed at b783 on the author’s ruling `(R393)`, delivered by files and two words of 2026-12-05 and ratified by its delivery, no clause '
-         'struck; %d question%s put through the composer before the root, answered in the author’s words and entered as amendment row 1 (relay '
+         'struck; ' + _b783_resume_word() + '; %d question%s put through the composer before the root, answered in the author’s words and entered as amendment row 1 (relay '
          'data/b783_author_answers.txt, data/b783_amendments.json). Banks: relay `data/b783_misses.txt`, `data/b783_stepzero.txt`, '
          '`data/b783_price.txt`, `data/b783_corrigendum.txt`, `data/b783_repair_controls.txt`, `data/b783_controls_control.txt`, '
          '`data/b783_dispatch_rows.json`, `data/b783_second_cut.txt`, `data/b783_fano_prints.txt`, `data/b783_pole_values.txt`, '
@@ -13541,7 +13551,11 @@ def _b783_entry(f, S, rep, tot):
     f_ = _figs()
     rest_ = [p_ for p_ in B783_PARTS if f_['cut'][p_]['disp'] not in B783_DONE]
     tg_ = ', '.join('%s %s' % (t_, k_) for k_, t_, _o, _c in f_['tags'])
-    return ('### b783 — lane two, act two hundred and three, The Lean act’s second cut, under (R393): b782 at its weight and the corrigendum; %d '
+    # ### b783, Component 5 (the Edit tool, 2026-12-06, the touch read): the ordinal counts acts and not trail heads -- b752's ferry "LANE TWO,
+    # ### ACT ONE HUNDRED AND SEVENTY-NINE" (752 - 573), b774's "two hundred and one" and b775's "two hundred and two" each the act's number
+    # ### less 573 -- so b783 is act two hundred and ten, b776 to b782 being acts of the lane that wrote no trail head; "two hundred and three"
+    # ### counted the heads
+    return ('### b783 — lane two, act two hundred and ten, The Lean act’s second cut, under (R393): b782 at its weight and the corrigendum; %d '
             'of the eleven parts of (4) compiled, written or built as their clauses give them, %s; SIDE-fano-darkness built at the seat and its five '
             'statements printed; %d names printed at the tags %s; the uses of (9), the ledger lines of (10); %d dispatches; tools/standing/ at %s' % (
                 f_['n_done'], '; '.join('(4)(%s) %s' % (p_, f_['cut'][p_]['disp'].lower()) for p_ in rest_) or 'no part otherwise', f_['pc']['all'], tg_,
@@ -13674,8 +13688,8 @@ def _step_hours():
         sys.exit('### A KERNEL MOVED AGAINST b775`S FACE BUT BY ITS ONE TAG, OR A MAIN OR A TAG OF THE FOUR NOT AT ITS COMMIT -- NOTHING COMPOSED')
     rows_ = ['', TRAIL_HEAD(), '',
              '**(R393) ratified.** Its components as the ferry orders them (relay data/b783_ferry.txt, its texts data/b783_texts.txt), each read below '
-             'from its bank; beside the ruling, the author’s %d words banked verbatim before the seal and the answer on the close’s four runs entered as '
-             'amendment row 1 (relay data/b783_author_words_preseal.txt, data/b783_amendments.json).' % pw_, '',
+             'from its bank; beside the ruling, the author’s %d words banked verbatim before the seal, %s, and the answer on the close’s four runs '
+             'entered as amendment row 1 (relay data/b783_author_words_preseal.txt, data/b783_amendments.json).' % (pw_, _b783_resume_word()), '',   # ### b783 (the touch read): the word of 12:05:42Z named beside the two
              '**Entered:** BIBLIOGRAPHY.md, [S]’s rows and one dated line, from %s to %s lines; THE_METHOD_CANON.md, [X1] at its end; OPEN_TRAILS.md '
              'from %d lines to %d before this record, [O1], [O2], [M1], [M2] and (4)(a)’s closing line at its end; FINDINGS.md%s; this record; no other '
              'line of a ledger written and no dated line rewritten.' % (
@@ -13724,9 +13738,11 @@ def _step_hours():
                   '; '.join('%s’s main at %s with %s peeling to it' % (k_, m_, t_) for k_, t_, _c, m_, _p in k4_), len([k_ for k_ in fc_ if k_ not in ot_]), f['disp']), '',
               '**The mirror and the Project set:** moved to the deposit act by amendment row 1, neither run at this close; the closing says so in one '
               'line.', '',
-              '**The standing arms:** the four figures %s, %s, %s, %s against b782’s %s, %s, %s, %s (relay data/b783_standing_figures.txt).' % (
+              '**The standing arms:** the four figures %s, %s, %s, %s against b782’s %s, %s, %s, %s, b776 to b782 banking none; the arms compare '
+              'them with b775’s %s, %s, %s, %s, the last banked (relay data/b783_standing_figures.txt, data/b775_standing_figures.json).' % ((
                   f['figs']['correspondence'], f['figs']['readme'], f['figs']['partners'], f['figs']['pins'],
-                  f['figs10']['correspondence'], f['figs10']['readme'], f['figs10']['partners'], f['figs10']['pins']), '',
+                  f['figs10']['correspondence'], f['figs10']['readme'], f['figs10']['partners'], f['figs10']['pins']) + tuple(
+                  ((jl('b775_standing_figures.json') or {}).get(k_) or {}).get('figure', '-') for k_ in ('correspondence', 'readme', 'partners', 'pins'))), '',   # ### b783 (the touch read): the arms' reference named, ported to b775's at events (117)
               '**The sealed tools at the record:** %s.' % ', '.join('%s %s' % (t_, v) for t_, v in sh), '',
               '**Resolved by the seat, for the author’s strike:** %s.' % ap_(_for_author()), '',
               '**Defects** (relay data/b783_defects.txt): %s.' % ('; '.join(_letters_now()) or 'none'), '',
