@@ -99,9 +99,15 @@ C4_REST = ('the (W) list banked again from the block file after one refusal of t
            'REFUTED on the command bank`s host folders (events (135); defect (o)); relay 830293f3 and b2a155e5 -- the command bank`s profile mask '
            'by an override of the commands route`s text write, widened to the cut stub of the Users folder and the folder`s name alone '
            '(17:40:14Z, 17:44:53Z; events (137), (138); defect (o)); relay e4ffbc0a -- part 2`s bank backticked in the face`s (W) table and the '
-           'list banked again, the command banks clean, the guard pair and the needle calls (17:52:35Z; events (139)); and each commit after it '
-           'to this face`s writing -- this constant set again, the step rows, the gate`s commits and the relay`s push -- each in the field above '
-           'and on its step row (data/b783_steps.json) with its events row.')
+           'list banked again, the command banks clean, the guard pair and the needle calls (17:52:35Z; events (139)); relay 55c49115 -- this '
+           'constant set to the commits after its tool (17:54:46Z; events (140)); relay 6e8c669a -- the face written again and the scores dry on '
+           'it (18:02:55Z; events (141)); relay 9ae9b00a -- the step rows, the relay pushed and read back at its remote (18:04:17Z; events '
+           '(142)); relay 2754c1ee -- the closing`s counter line and the gate`s pre-lock override reading an actor list, its standing pattern '
+           'carried (18:22:47Z; events (143); defect (p)); relay 6387ed3c -- the satisfiability spec, the closing, the report and the arms` '
+           'constants ported to b783`s banks, the spec`s previous face read at b775`s, the face`s row of b782`s gates set with no numeral before '
+           'its noun (19:13:50Z; events (144) to (146); defects (q) to (s)); and each commit after it to this face`s writing -- this constant set '
+           'again, the step rows, the gate`s commits and the relay`s push -- each in the field above and on its step row (data/b783_steps.json) '
+           'with its events row.')   # ### b783, Component 5 (the Edit tool, 2026-12-06, after the gate's runs of 18:27Z-18:31Z): the commits 55c49115 to 6387ed3c named by their hashes
 # ### b783: the arms failing at the pre-run on real state, declared by name before the lock, each with its reason, set by hand from b783's
 # ### probes and `tools/standing/prelock.py print b783`; NEWLY the print's list by name
 # ### b783, Component 5 (the Edit tool, before any run): from the probes of standing-a1, standing-a2 (its run of 16:11:06Z), standing-b3 and
