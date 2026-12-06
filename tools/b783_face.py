@@ -51,7 +51,33 @@ LOGS = ((ROOT, K.PRE_RELAY), (K.PP, K.PRE_PP))
 W_ANCHOR = '### No Zeta23 or vendored byte;'
 # ### b783: the sentences of b775's face carried between its blocks, read against b783 in the dry and set where (R393), its amendment row,
 # ### the cadence or the standing route reads otherwise; set before the face's first write
-FIXES = ()
+# ### b783, Component 5 (the Edit tool, 2026-12-06T17:0xZ, after the dry of 16:56Z on 358b866b and before the face's first write): the
+# ### carried sentences the dry printed with b775's objects shifted to b783's names where b783's record reads otherwise, each target one
+# ### line of the shifted text and found once (scratch carriedof783.py, facedry783a.txt): (G1)'s components, b775's 0 to 4 with 4 its
+# ### close (data/b775_ferry.txt :54-:58), b783's 0 to 5 (data/b783_ferry.txt :127-:132); the post-push suite's move, (R385)(8)(d)
+# ### and b775's word of 2026-12-02 shifted to (R393), which has no (8)(d), where b783's is amendment row 1 on the author's answer of
+# ### 03:14:11Z (data/b783_author_answers.txt :7), in (G2)'s head and its foot; the freeze, b774's face shifted to b782's, which b782
+# ### never wrote, where the freeze reads b775's (data/b783_events.txt (105)); the figure arms' reference, b775's figures by the act
+# ### module's six overrides (events (117)); the long-phase arm's banks, b775's ten against b775's root by override 4115dec6ec1b (events
+# ### (131)); tools/standing/'s version, v1.40.5 (allow.py, hook.py and arms.py unchanged since b782's close 9c19a0d2, VERSION alone
+# ### moved among the four, git diff --stat, read only). No text set here carries a token g2_names counts.
+FIXES = (
+    ('COMPONENTS 0-3 AND COMPONENT 4`S BANKS', 'COMPONENTS 0-4 AND COMPONENT 5`S BANKS'),
+    ('by (R393)(8)(d), ratified by the author`s word of 2026-12-02 (data/b783_amendments.json row 1)',
+     'by amendment row 1, on the author`s answer of 2026-12-06T03:14:11Z to the question of data/b783_put_1.json (data/b783_amendments.json row 1)'),
+    ('is a standing arm -- carried from b782`s face, b782`s own arms',
+     'is a standing arm -- carried from b775`s face, the last face an act wrote, b776 to b782 having composed none, b775`s own arms'),
+    ('### over b782`s banks not carried but by name', '### over b775`s banks not carried but by name'),
+    ('against b782`s figures by b703`s predicate',
+     'against b775`s figures, the last banked, b776 to b782 having banked none (data/b783_events.txt (117)), by b703`s predicate'),
+    ('prev_longest over b782`s ten', 'prev_longest over b775`s ten'),
+    ('each against the sha256 b782`s root names;',
+     'each against the sha256 b775`s root names (the act module`s override 4115dec6ec1b, b782 having run no pre-run; data/b783_events.txt (131));'),
+    ('tools/standing/ at v1.40.3 (allow.py written by no commit of this act)',
+     'tools/standing/ at v1.40.5 (allow.py written by no commit of this act, its blob unchanged since b782`s close)'),
+    ('((R393)(8)(d), RATIFIED BY THE AUTHOR`S WORD OF 2026-12-02; data/b783_amendments.json ROW 1; data/b783_remote_heads.txt)',
+     '(AMENDMENT ROW 1, ON THE AUTHOR`S ANSWER OF 2026-12-06T03:14:11Z; data/b783_amendments.json ROW 1; data/b783_remote_heads.txt)'),
+)
 # ### b783: the block file's three places for the cadence's kind, read by `tools/standing/cadence.py show b783`; set before the first run
 # ### b783, Component 5 (the Edit tool, 2026-12-06T16:5xZ, before any run of this tool): the cadence's show of 16:25:07Z (data/b783_events.txt
 # ### (133)): THE KIND PAPER by [K29], the (W) list reaching phase1.5/method/THE_METHOD_CANON.md; the pre-run's ten parts each RUN, b782
@@ -66,9 +92,10 @@ KIND_SHORT = 'PAPER by [K29]'
 # ### b783: Component 5's commits from the record block to this face's tool, each with its step row and its events row; set before the first run
 # ### b783, Component 5 (the Edit tool, before any run): the commits after this tool's block file to this face's writing, each in the face's
 # ### field and on its step row; set again with their hashes before the face is written where a later commit stands
-C4_REST = ('the (W) list banked again from the block file after one refusal of the hook (events (133)); the commit carrying this face`s tool, its '
-           'block file, the entry`s needles, the (W) bank and events (132) and (133), and each commit after it to this face`s writing, each in the '
-           'field above and on its step row (data/b783_steps.json) with its events row.')
+C4_REST = ('the (W) list banked again from the block file after one refusal of the hook (events (133)); relay 358b866b -- this face`s tool with '
+           'its constants, its block file, the entry`s needles, the (W) bank and events (132) and (133), committed before any run of the tool '
+           '(16:54:57Z; events (134)); and each commit after it to this face`s writing -- the tool`s carried sentences set after its first dry, '
+           'the step rows and the relay`s push -- each in the field above and on its step row (data/b783_steps.json) with its events row.')
 # ### b783: the arms failing at the pre-run on real state, declared by name before the lock, each with its reason, set by hand from b783's
 # ### probes and `tools/standing/prelock.py print b783`; NEWLY the print's list by name
 # ### b783, Component 5 (the Edit tool, before any run): from the probes of standing-a1, standing-a2 (its run of 16:11:06Z), standing-b3 and
@@ -210,7 +237,8 @@ def summaries():
     word; a row of BODY_COUNTS by the boundaries its body lists; otherwise one, and one more for each " AND A " in the clause naming it); a
     row of SKIP_ROWS not counted, the row it restates counting its summary. The count read against the chain read's boundaries after the
     delivery's first word (:12595) by hand before the face is composed: 21 at events (106), :12642 to :26307 (the chain read of 06:00:17Z);
-    31 at events (133), :12642 to :33633 (the chain read of 16:42:34Z), (13) set apart.
+    31 at events (133), :12642 to :33633 (the chain read of 16:42:34Z), (13) set apart; 32 at events (134), :12642 to :34263 (the chain
+    read of 16:57Z).
     Returns (the phrase "<n words> summaries within it (events (a), ..., (z))", n, the rows with their counts)."""
     t = open(os.path.join(D, '%s_events.txt' % ACT), encoding='utf-8').read().replace(chr(13), '')
     hits = []
