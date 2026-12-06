@@ -1962,6 +1962,35 @@ def research_reproduces_ok(S):
         and S['ef_main'] != K.EF_MAIN and subprocess.run(['git', '-C', EF, 'merge-base', '--is-ancestor', K.EF_MAIN, S['ef_main']]).returncode == 0 \
         and S['ef_tags'].get('v0.37') == K.EF_V037 \
 #⟪END⟫
+# ### b783, Component 5 (the Edit tool, 2026-12-06, the standing-c probe of 12:12:3xZ, data/b783_probe_standing-c.txt :30-:32, failing
+# ### G-CORRESPONDENCE-CURRENCY, G-README-CURRENCY and G-PARTNER-COPIES on live, negative and positive alike): the four figures were read
+# ### against data/b782_standing_figures.json, the carry's shift of b775's b774 reference, a bank b782 never wrote (no act from b776 to b782
+# ### banked the four figures; data/b783_events.txt (76)), so b703's fig_ok read the previous figure None and each arm failed on its
+# ### reference alone, and G-SISTER-PINS read empty baseline rows, a pass that compared no pin. The reference ported to the last banked
+# ### figures, b775's (data/b775_standing_figures.json: correspondence 0, readme 1, partners 0, pins 0; its pins rows the baseline), b775's
+# ### own form against b774's; G-FIGURES-BANKED reads the same reference, the step-[1] bank's baseline field kept as written and pushed
+# ### (b782's), and the four descriptions name the reference.
+#⟪OVERRIDE checks MARK e7d947678469 4⟫
+        base = jl('b775_standing_figures.json')   # ### b783: the last banked figures (b776 to b782 banked none)
+        S['fig'] = SF6.all_figures(baseline=((base.get('pins') or {}).get('rows') or {}), remote=KC0.remote_refs)
+        S['fig_prev'] = base
+        S['fig_prev_name'] = 'b775_standing_figures.json (b775`s figures, the last banked: no act from b776 to b782 banked the four; the readers over b706`s roster, data/b706_roster_read.json)'
+#⟪END⟫
+#⟪OVERRIDE checks MARK 4210d28bd900 1⟫
+    j, f7 = S['figj'], jl('b775_standing_figures.json')   # ### b783: the last banked figures; the bank's own baseline field b782's as written, the clause beneath kept
+#⟪END⟫
+#⟪OVERRIDE checks MARK f82578f80d73 1⟫
+    ('G-FIGURES-BANKED', 'the four standing figures banked by b706`s tool over b706`s roster (the bank`s baseline field b782`s as written, b782 having banked none), each at or below b775`s, the last banked, the partners figure 0 with one copy per table',
+#⟪END⟫
+#⟪OVERRIDE checks MARK 9b5d4e9d99d2 1⟫
+    ('G-CORRESPONDENCE-CURRENCY', 'every roster paper`s Correspondence rows by tools/b706_standing_figures.py (b703`s reading over b706`s roster at the unversioned names) against the kernel`s current tag and the statement at the cited tag: the changed-statement rows no more than b775`s figure, the last banked (b776 to b782 banked none)',
+#⟪END⟫
+#⟪OVERRIDE checks MARK 70d2353213ad 1⟫
+    ('G-README-CURRENCY', 'the PLACE-papers README`s currency rows against ls-remote by tools/b705_standing_figures.py through b706`s (the dated appends and the deposited versions excluded by their text): the stale lines no more than b775`s figure, the last banked (b776 to b782 banked none)',
+#⟪END⟫
+#⟪OVERRIDE checks MARK 14ee6060c283 1⟫
+    ('G-PARTNER-COPIES', 'the lines differing between the two copies of each roster paper`s Correspondence table by tools/b706_standing_figures.py: one copy per table from b706 on, the figure 0, no more than b775`s 0, the last banked (b776 to b782 banked none)',
+#⟪END⟫
 # ### b775, Component 4 (the Edit tool, 2026-12-01, the standing-a2 probe of 23:14:26Z failing G-WORKFLOW-FILES; scratch evalarms774.py,
 # ### read only, 23:33:43Z: rebuild_wf_ok's `kd == want` the one operand False): the standing arm (tools/standing/fold/arms.py :6-:28)
 # ### reads SIDE-kernel's workflow on main, which (8) and (P)(b) changed at 4705c562 (a second print step, data/b775_events.txt (33));
