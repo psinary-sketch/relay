@@ -13136,15 +13136,19 @@ _B783_PROFILE_ROLE = '<the-profile-folder>'
 
 
 def _b783_profile_mask(s):
-    """the profile's folder in its spellings (hostmask's forms of the home folder, the case not read) and any folder under a volume's
-    Users folder, each written _B783_PROFILE_ROLE; the papers' repository's forms are left to the writers' own hostmask pass; any value
-    not a text returned as it is."""
+    """the profile's folder in its spellings (hostmask's forms of the home folder, the case not read), any folder under a volume's
+    Users folder, the Users folder's own path where a cut leaves no name after it (the text bank's first lines cut at 160 characters,
+    data/b783_events.txt (138)), and the profile folder's name standing alone, each written _B783_PROFILE_ROLE; the papers' repository's
+    forms are left to the writers' own hostmask pass; any value not a text returned as it is."""
     if not isinstance(s, str):
         return s
-    for f_ in HMK.forms(os.path.expanduser('~')):
+    home_ = os.path.expanduser('~')
+    for f_ in HMK.forms(home_):
         if len(f_) > 3:
             s = re.sub(re.escape(f_), lambda _m: _B783_PROFILE_ROLE, s, flags=re.I)
-    return re.sub(r'(?i)(?:\b[a-z]:|/[a-z])[\\/]{1,2}users[\\/]{1,2}[^\\/\s"\'<>|]+', lambda _m: _B783_PROFILE_ROLE, s)
+    s = re.sub(r'(?i)(?:\b[a-z]:|/[a-z])[\\/]{1,2}users[\\/]{1,2}[^\\/\s"\'<>|]*', lambda _m: _B783_PROFILE_ROLE, s)
+    nm_ = os.path.basename(home_.replace('\\', '/').rstrip('/'))
+    return re.sub(re.escape(nm_), lambda _m: _B783_PROFILE_ROLE, s, flags=re.I) if len(nm_) > 3 else s
 
 
 def _b783_host_hits():
