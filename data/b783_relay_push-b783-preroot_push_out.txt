@@ -82,3 +82,16 @@ To https://github.com/<account>/relay.git
    6659bf68c..32c371e0b  push-b783-preroot -> main
 push_gated: main read back at the remote: 32c371e0bbb29dd48b5c73286a4f87a99337168c
 push_gated: DONE -- main and 0 tag(s) pushed and read back
+push_gated: capture on -> /d/relay/tools/../data/b783_relay_push-b783-preroot_push_out.txt (2026-12-06T18:04:57Z)
+push_gated: visibility -> relay PUBLIC (relay data/repo_visibility.txt) ; the push date 2026-12-06
+push_gated: pushcheck CLEAR -- branch push-b783-preroot stands; data/b783_steps.json committed
+push_gated: repo D:/relay ; branch push-b783-preroot ; tip 9ae9b00ae6f407119d11ca11368b63c22228cdc3 ; checkout before main
+To https://github.com/<account>/relay.git
+   32c371e0b..9ae9b00ae  push-b783-preroot -> main
+push_gated: main read back at the remote: 9ae9b00ae6f407119d11ca11368b63c22228cdc3
+push_gated: DONE -- main and 0 tag(s) pushed and read back
+push_gated: capture on -> /d/relay/tools/../data/b783_relay_push-b783-preroot_push_out.txt (2026-12-06T19:39:57Z)
+push_gated: visibility -> relay PUBLIC (relay data/repo_visibility.txt) ; the push date 2026-12-06
+push_gated: REFUSED AT THE TOOL -- THE STEP BANK data/b783_steps.json CARRIES AN UNCOMMITTED ROW (commit the step rows before the push). NOTHING IS PUSHED
+push_gated: REFUSED AT THE TOOL -- A PUSHED BANK REWRITTEN: data/b783_registration_2026-12-05.txt differs from its pushed form other than by an append (write the corrected form to a new bank at a suffixed path, data/b783_registration_2026-12-05_2.txt, with a dated note naming the pushed one). NOTHING IS PUSHED
+push_gated: REFUSED AT THE TOOL (pushcheck exit 13). NOTHING IS PUSHED
