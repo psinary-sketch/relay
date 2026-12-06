@@ -62,6 +62,7 @@ W_ANCHOR = '### No Zeta23 or vendored byte;'
 # ### (131)); tools/standing/'s version, v1.40.5 (allow.py, hook.py and arms.py unchanged since b782's close 9c19a0d2, VERSION alone
 # ### moved among the four, git diff --stat, read only). No text set here carries a token g2_names counts. b783, Component 5 (the Edit
 # ### tool, 2026-12-06): v1.40.6 at 1d53344b (amendment row 2: pushcheck.py, standingdry.py and VERSION; allow.py, hook.py and arms.py
+# ### still untouched); (the Edit tool, 2026-12-06T22:1xZ) v1.40.7 at f7cf81bd (amendment row 3: pushcheck.py and VERSION; the same three
 # ### still untouched).
 FIXES = (
     ('COMPONENTS 0-3 AND COMPONENT 4`S BANKS', 'COMPONENTS 0-4 AND COMPONENT 5`S BANKS'),
@@ -76,7 +77,7 @@ FIXES = (
     ('each against the sha256 b782`s root names;',
      'each against the sha256 b775`s root names (the act module`s override 4115dec6ec1b, b782 having run no pre-run; data/b783_events.txt (131));'),
     ('tools/standing/ at v1.40.3 (allow.py written by no commit of this act)',
-     'tools/standing/ at v1.40.6 (allow.py written by no commit of this act, its blob unchanged since b782`s close)'),
+     'tools/standing/ at v1.40.7 (allow.py written by no commit of this act, its blob unchanged since b782`s close)'),
     ('((R393)(8)(d), RATIFIED BY THE AUTHOR`S WORD OF 2026-12-02; data/b783_amendments.json ROW 1; data/b783_remote_heads.txt)',
      '(AMENDMENT ROW 1, ON THE AUTHOR`S ANSWER OF 2026-12-06T03:14:11Z; data/b783_amendments.json ROW 1; data/b783_remote_heads.txt)'),
 )
@@ -118,7 +119,21 @@ C4_REST = ('the (W) list banked again from the block file after one refusal of t
            'changes in v1.40.6 (Recommended)", amendment row 2 and the planted control of v1.40.6, committed before its first run (20:11:51Z; '
            'events (153)); relay b44c5bd3 -- the worklist`s closing version (20:17:26Z; events (154)); relay 1d53344b -- the standing repair '
            'v1.40.6 with its standing dry appended (20:21:46Z; events (155)); relay 5bf9d467 -- its control banked AS WANTED and the act '
-           'module`s rows set to two standing changes (20:26:25Z; events (155)); and each commit after it to this face`s writing -- this '
+           'module`s rows set to two standing changes (20:26:25Z; events (155)); relay 5c43cd63, d9462bca and c60b0f85 -- the worklist`s '
+           'second standing row, this tool`s rows and the face written again at v1.40.6 (20:30:30Z-20:36:15Z; events (156) to (158)); relay '
+           '1e553afd, 0714c4f6 and 96c09d22 -- the gate`s commit and its step rows, the relay pushed at 96c09d22 (20:45:11Z-20:48:18Z; events '
+           '(159)); relay 0b15a431, 09634e85, 7c065b46 and 8b48dc26 -- the root`s dry, the limit kind entered and the face written again twice '
+           '(20:59:10Z-21:08:14Z; events (160) to (162); defect (w)); relay 11d7d6fb, fe94d9dc and ad8ccfa6 -- the gate`s two commits and the '
+           'root`s dry ready (21:14:30Z-21:18:16Z; events (163)); relay ee7b7cbd and 6dfc4bb5 -- the lock gate refusing the lock on the late '
+           'repair, nothing locked (21:22:53Z, 21:24:07Z; events (164); defect (x)); relay c6b77b92 -- the gated push refused on seven gate '
+           'banks written again whole, nothing pushed (21:26:42Z; events (165); defect (y)); the question of data/b783_put_4.json and the '
+           'author`s answer of 21:30:23Z, option 1 with two conditions; relay 9df18c3b and 5f31d006 -- amendment row 3, the list of the banks '
+           'written whole before the lock taken from the tools` routes and banked, thirty of sixty-eight, and the v1.40.7 control committed '
+           'before the repair (21:46:53Z, 21:49:43Z; events (166), (167)); relay 6f2abc78 -- the worklist`s closing version (21:54:27Z; events '
+           '(167)); relay f7cf81bd -- the standing repair v1.40.7 with its standing dry appended (21:57:43Z; events (168)); relay 63c1cbb9 -- '
+           'its control banked AS WANTED (21:59:35Z; events (168)); relay aeb8cb2c -- the worklist`s third standing row (22:03:28Z; events '
+           '(168)); the act module`s rows set to three standing changes and the lock gate`s lift of 1d53344b and f7cf81bd alone, with this '
+           'constant set again (events (168)); and each commit after it to this face`s writing -- this '
            'constant set again, the step rows, the gate`s commits and the relay`s push -- each in the field above and on its step row '
            '(data/b783_steps.json) with its events row.')   # ### b783, Component 5 (the Edit tool, 2026-12-06, after 5bf9d467): the commits 58df6e66 to 5bf9d467 named by their hashes; (after the gate's runs of 18:27Z-18:31Z): the commits 55c49115 to 6387ed3c
 # ### b783: the arms failing at the pre-run on real state, declared by name before the lock, each with its reason, set by hand from b783's
@@ -216,7 +231,8 @@ def _kinds(rows):
 
 
 # ### [U3]: each refusal kind above b782's count (data/b782_hook_refusals.txt: LIMIT 1, PIPE 1), the rows of data/b783_events.txt that enter it
-ABOVE_EVENTS = {'READ': ('37', '84', '93', '154'), 'PIPE': ('84',), 'WLIST': ('133', '156'), 'LIMIT': ('160', '161')}   # ### b783, Component 5 (the Edit tool): WLIST 1 at 16:45:08Z, events (133); (the Edit tool, 2026-12-06, after the face of 20:31Z cited neither): READ 1 at 20:06:34Z, events (154), and WLIST 7 at 20:27:44Z-20:27:45Z, events (156)
+ABOVE_EVENTS = {'READ': ('37', '84', '93', '154', '167'), 'PIPE': ('84',), 'WLIST': ('133', '156', '168'), 'LIMIT': ('160', '161'),
+                'LOCKED': ('164',)}   # ### b783, Component 5 (the Edit tool): WLIST 1 at 16:45:08Z, events (133); (the Edit tool, 2026-12-06, after the face of 20:31Z cited neither): READ 1 at 20:06:34Z, events (154), and WLIST 7 at 20:27:44Z-20:27:45Z, events (156); (the Edit tool, 2026-12-06T22:1xZ): LOCKED 1 at 21:21:33Z, events (164), READ 1 at 21:43:11Z, events (167), and WLIST 7 at 22:05:03Z-22:05:05Z, events (168)
 
 
 def refusals():

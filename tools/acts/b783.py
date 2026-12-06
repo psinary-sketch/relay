@@ -1542,11 +1542,13 @@ ENTRY_NEEDLES_B770 = ('**b782 at its weight and the corrigendum**', '**The price
     commit, step zero's banks, then the chain in its order: the corrigendum, each part's tool committed before its run, the papers'
     commits before their relay sides, then the close's commits), then the handoff page and the lock gate where made, each placed by its
     time ([K21]); by ancestry within the relay through each commit of _chain; the act's commits under tools/standing/ the repair of (2)
-    and the repair of amendment row 2 and no other -- the kernel route for b783 at relay 72db4bf3, VERSION v1.40.5 (step zero, before any
-    kernel write; data/b783_events.txt (15), (17)), and the pushed-bank rule with the standing dry at relay 1d53344b, VERSION v1.40.6 (the
-    author's answers of 2026-12-06, data/b783_amendments.json row 2) -- the worklist's C1_STANDING the first and STANDING_REPAIRS their
-    rows, each version at its commit; tools/standing/VERSION at the act's base K.STANDING_VERSION_ENTERING, v1.40.4, and at HEAD
-    K.STANDING_VERSION, v1.40.6 (b783, Component 5, the Edit tool, 2026-12-06, after the repair of 20:21:46Z). (b783,
+    and the repairs of amendment rows 2 and 3 and no other -- the kernel route for b783 at relay 72db4bf3, VERSION v1.40.5 (step zero, before
+    any kernel write; data/b783_events.txt (15), (17)), the pushed-bank rule with the standing dry at relay 1d53344b, VERSION v1.40.6 (the
+    author's answers of 2026-12-06, data/b783_amendments.json row 2), and the pushed-bank rule reading apart before the lock the banks the
+    act's tools write whole at relay f7cf81bd, VERSION v1.40.7 (the author's answer of 2026-12-06T21:30:23.648Z, row 3) -- the worklist's
+    C1_STANDING the first and STANDING_REPAIRS their rows, each version at its commit; tools/standing/VERSION at the act's base
+    K.STANDING_VERSION_ENTERING, v1.40.4, and at HEAD K.STANDING_VERSION, v1.40.7 (b783, Component 5, the Edit tool, 2026-12-06, after the
+    repairs of 20:21:46Z and 21:57:43Z). (b783,
     Component 5, the Edit tool, 2026-12-06, after the act part's probe of 13:22:25Z failed the arm on b775's two commits 0ecb5479 and
     ff7650e6 at v1.40.2 and v1.40.3 carried under b783's name; C1_STANDING a string of one commit, which the carried form read as a
     tuple; b775's form stands in git at tools/acts/b775.py.)"""
@@ -1554,9 +1556,10 @@ ENTRY_NEEDLES_B770 = ('**b782 at its weight and the corrigendum**', '**The price
     ks_ = STANDING_ACT.keys_in_time(K.TIME_ORDER, [k_ for k_, _h in S['r366_chain'] if k_ in ('passed', 'handoff', 'lockgate')], t_)   # ### b765, [K21] (v1.38.20): the tail keys by their times
     sc_ = [h_[:8] for h_ in S['st_commits'] or []]
     sv_ = [(_s(blob(ROOT, '%s:tools/standing/VERSION' % h_)) or '').strip() for h_ in S['st_commits'] or []]
-    st_ = sc_ == ['72db4bf3', '1d53344b'] and isinstance(K.C1_STANDING, str) and K.C1_STANDING[:8] == sc_[0] \
-        and [(r_[1], r_[2][:8]) for r_ in K.STANDING_REPAIRS] == [('v1.40.5', '72db4bf3'), ('v1.40.6', '1d53344b')] and sv_ == ['v1.40.5', 'v1.40.6'] \
-        and K.STANDING_VERSION_ENTERING == 'v1.40.4' and K.STANDING_VERSION == 'v1.40.6' \
+    st_ = sc_ == ['72db4bf3', '1d53344b', 'f7cf81bd'] and isinstance(K.C1_STANDING, str) and K.C1_STANDING[:8] == sc_[0] \
+        and [(r_[1], r_[2][:8]) for r_ in K.STANDING_REPAIRS] == [('v1.40.5', '72db4bf3'), ('v1.40.6', '1d53344b'), ('v1.40.7', 'f7cf81bd')] \
+        and sv_ == ['v1.40.5', 'v1.40.6', 'v1.40.7'] \
+        and K.STANDING_VERSION_ENTERING == 'v1.40.4' and K.STANDING_VERSION == 'v1.40.7' \
         and (_s(blob(ROOT, '%s:tools/standing/VERSION' % K.PRE_RELAY)) or '').strip() == K.STANDING_VERSION_ENTERING \
         and (_s(blob(ROOT, 'HEAD:tools/standing/VERSION')) or '').strip() == K.STANDING_VERSION
     return all(t_.get(k_) for k_ in ks_) and [t_[k_] for k_ in ks_] == sorted(t_[k_] for k_ in ks_) \
@@ -1913,7 +1916,7 @@ def research_reproduces_ok(S):
      lambda S: registrations_first_ok(S), lambda S: _mut(S, 'pp_head_files', lambda d: d.append('phase1.5/method/INSTRUMENTS.md'))),   # ### b783: a file outside the list (b783's PP_WRITTEN holds the two files the ledger lines and the record write, checks 31; the description set at Component 4, the Edit tool, 2026-12-01, where b782's eight groups stood)
     ('G-PREDICTION-FIRST', 'N5, the scan arm: tools/b783_address_scan.py run live over every commit of the act in the relay, PLACE-papers and SIDE-explicit-formula, the working trees` added lines and the untracked banks -- PREVIOUS ADDRESS 0, the author`s name 0, the previous name 0, the ORCID 0, no byline excepted, (R393)`s N5 writing none (the exception read from this act`s ferry at step zero, [K2]), eight controls as wanted; none printed',
      lambda S: prediction_first_ok(S), lambda S: _mut(S, 'addr_live', lambda d: d.update(addr=1))),
-    ('G-COEFFS-LAW', '(R393)(2), (3), N5: the act`s order by time in the relay -- the act_current commit and step zero`s banks, then the chain: the corrigendum, each part`s tool committed before its run, the papers` commits of (10) and of (4)(a)`s closing line each before its relay side, the close`s commits; then the handoff page and the lock gate, each placed by its time ([K21]) -- and by ancestry within the relay; the act`s commits under tools/standing/ the kernel route`s repair, 72db4bf3 at v1.40.5 ((2)), and the pushed-bank rule with the standing dry, 1d53344b at v1.40.6 (amendment row 2), and no other, C1_STANDING the first and STANDING_REPAIRS those two; VERSION v1.40.4 at the act`s base and v1.40.6 at HEAD',   # ### b783, Component 5 (the Edit tool, 2026-12-06, after the repair of 20:21:46Z): two standing commits (checks 33); (the Edit tool, after the act part's probe of 13:22:25Z): the one standing commit of step zero (checks 33), where b775's 0ecb5479 and ff7650e6 at v1.40.2 and v1.40.3 stood under b783's name
+    ('G-COEFFS-LAW', '(R393)(2), (3), N5: the act`s order by time in the relay -- the act_current commit and step zero`s banks, then the chain: the corrigendum, each part`s tool committed before its run, the papers` commits of (10) and of (4)(a)`s closing line each before its relay side, the close`s commits; then the handoff page and the lock gate, each placed by its time ([K21]) -- and by ancestry within the relay; the act`s commits under tools/standing/ the kernel route`s repair, 72db4bf3 at v1.40.5 ((2)), the pushed-bank rule with the standing dry, 1d53344b at v1.40.6 (amendment row 2), and the pushed-bank rule reading apart before the lock the banks the act`s tools write whole, f7cf81bd at v1.40.7 (amendment row 3), and no other, C1_STANDING the first and STANDING_REPAIRS those three; VERSION v1.40.4 at the act`s base and v1.40.7 at HEAD',   # ### b783, Component 5 (the Edit tool, 2026-12-06, after the repair of 21:57:43Z): three standing commits (checks 33); (after the repair of 20:21:46Z): two standing commits (checks 33); (the Edit tool, after the act part's probe of 13:22:25Z): the one standing commit of step zero (checks 33), where b775's 0ecb5479 and ff7650e6 at v1.40.2 and v1.40.3 stood under b783's name
      lambda S: coeffs_law_ok(S), lambda S: _mut(S, 'anc', lambda d: d.update({next(iter(d), 'none'): False}))),   # ### b783: the first pair of the chain's ancestry set False (b782's planted key stood in no state of b783's)
     ('G-DERIVATION-GRADED', '(R393)(2)-(4), (6), (9), (10), N5: the act`s twelve generator rows (the price table, the dispatch tool`s controls and its dispatch rows, the fano prints, the pole values, the ledger lines, the sources, the print names, the cells, the axiom prints, (4)(a)`s closing line and the ceiling read, each tool with its bank; the kernel route`s control read by STANDING_REPAIRS, the address scan and the probe-path copy step zero carries, no row, as b768 to b782 kept theirs), each tool first added by a commit of its own, every one of its commits up to its bank without the bank and the bank`s without it, the bank at HEAD its blob there; the one row of K.GENS_WITH_BANK, the finder`s bank riding with the sources tool`s repair at 5bb6a148; the ceiling bank before the lock at its commit, in the ceiling tool`s form, 14 hours by (3), the one amendment row not moving the ceiling; the feet of the price and the corrigendum; the price table the first plan at 4c85f5b5 before the first dispatch, no plan bank; no group of the rulings tool and no data file`s bank; the roster at 250, OPEN 72, CLOSED 178; the reproduction run`s foot',   # ### b783, Component 5 (the Edit tool, 2026-12-06, after the act part's probe of 13:22:25Z withheld the arm): checks 34 in this act's form, where b775's fifteen rows, 40 hours and roster at 244 stood under b783's name   # ### b783, Component 4 (the Edit tool, 2026-12-03, after the act part's probe at 01:38:24Z withheld the arm): checks 34 in this act's form, where b782's three rows, its dispatch rows riding with 932c2cf0, 36 hours and the roster at 240 from 239 stood under b783's name (the carry's shift, data/b783_defects.txt (x))
      lambda S: derivation_graded_ok(S), lambda S: put(S, 'reproduce', (S['reproduce'] or '') + '\n### ### **ROWS 68 ; REPRODUCES 60 ; DIFFERS 0 ; NOT RUN 7 ; PLANTED CONTROLS AS WANTED 60 OF 60 ; 1 s.**')),   # ### b783, Component 4 (the Edit tool, 07:53Z): a last reproduction foot planted whose rows do not sum (68 against 60 and 7), where b782's plant (group c2's foot) would mutate nothing in b783's state, which holds no group
@@ -2057,6 +2060,38 @@ def research_reproduces_ok(S):
     CN_ = __import__('counter')
     CN_.ROW = __import__('re').compile(r"^    \(((?:[a-z]'*)|\d+)\) (?:THE [A-Z' ]+?(?:, THE [A-Z' ]+?)*) \[(CLAIM|CLOSE) ; ([^\]]*)\]")   # ### b783 (defect (p)): the actor list joined by a comma, as the closing's counter line reads it
     prelock_clear, pl = PL_.gate('b783', txt)
+#⟪END⟫
+# ### b783, Component 5 (the Edit tool, 2026-12-06), amendment row 3 on the author's answer of 2026-12-06T21:30:23.648Z (data/b783_events.txt
+# ### (164); defect (x)): "the lock gate's late-repair reading is lifted, in the act module's override of the lock gate's template alone, for the
+# ### commits of v1.40.6 and v1.40.7, each named, every other late commit to tools/standing/ still refused and a planted one shown refused".
+# ### The template's call of b378's gate (lockgate.tpl :156, MARK b4f987753483, found once by scratch) takes before it: tools/standing/
+# ### repaircommits.py's late() over a planted log (the gate, the two named commits, a planted late commit to tools/standing/ and a commit
+# ### outside it), wanted the three standing commits late and, under the lift, the planted one alone; after_gate read over the act before and
+# ### under the lift, both recorded into the gate's notes; a control not as wanted refuses the run before the gate is called, nothing written.
+# ### The lift reads b783 alone and drops the two named commits alone; (R345)(2)(iv)'s outside() and every gate as b378 holds them.
+#⟪OVERRIDE lockgate MARK b4f987753483 1⟫
+    RC_ = __import__('repaircommits')
+    LIFT_ = ('1d53344b', 'f7cf81bd')   # ### v1.40.6 and v1.40.7, each named (amendment rows 2 and 3)
+    AG_ = RC_.after_gate
+
+    def lifted_(rows):
+        return [r_ for r_ in rows if r_[0][:8] not in LIFT_]
+    pl_ = RC_.late([('ffbed07d', 'the gate', False), ('1d53344b', 'v1.40.6', True), ('f7cf81bd', 'v1.40.7', True),
+                    ('feedc0de', 'a planted late commit to tools/standing/', True), ('0bad0bad', 'a planted commit outside tools/standing/', False)], 'ffbed07d')
+    lp_ = lifted_(pl_)
+    real_ = AG_(act)
+    ok_ = [r_[0] for r_ in pl_] == ['1d53344b', 'f7cf81bd', 'feedc0de'] and [r_[0] for r_ in lp_] == ['feedc0de']
+    LL_ = ['  ### THE LATE-REPAIR LIFT OF AMENDMENT ROW 3 (b783 alone): the commits lifted %s ; the planted log late %s, under the lift %s, wanted'
+           ' the planted commit alone refused: %s' % (', '.join(LIFT_), [r_[0] for r_ in pl_], [r_[0] for r_ in lp_], 'AS WANTED' if ok_ else '### NOT AS WANTED'),
+           '  ### after_gate over b783 before the lift %s ; under it %s' % ([r_[0] for r_ in real_] or 'NONE', [r_[0] for r_ in lifted_(real_)] or 'NONE')]
+    if not ok_:
+        print('\n'.join(LL_))
+        print('  ### THE LIFT`S CONTROL NOT AS WANTED -- THE GATE NOT RUN, NOTHING WRITTEN')
+        return 2
+    for ln_ in LL_ + ['']:
+        G.rec(ln_)
+    RC_.after_gate = lambda a_, tip='HEAD', _ag=AG_: lifted_(_ag(a_, tip)) if a_ == 'b783' else _ag(a_, tip)
+    return G.main(argv)
 #⟪END⟫
 # ### b775, Component 4 (the Edit tool, 2026-12-01, the standing-a2 probe of 23:14:26Z failing G-WORKFLOW-FILES; scratch evalarms774.py,
 # ### read only, 23:33:43Z: rebuild_wf_ok's `kd == want` the one operand False): the standing arm (tools/standing/fold/arms.py :6-:28)
@@ -2652,7 +2687,7 @@ _K5_DEL = ('no kernel branch removed by this act ((R393)(15)); %s kept at %s; pu
                 ('[X], [O], [F]: the lines written at the ends of OPEN_TRAILS and the canon, read back', 'b783_ledgers.txt'),
                 ('(4)(a): the closing line of W-ORD-PREMISE-NONTRIVIALZEROEXISTSINSTRIP', 'b783_closeline.txt', r'FOOT:(?m)(?<=^### ### \*\*)\(4\)\(a\)`S CLOSING LINE: [^\n]*')]),
             ('THE KERNEL ROUTE ((R393)(2))', [
-                ('the kernel route as a standing repair at v1.40.5, and the pushed-bank rule with the standing dry at v1.40.6 (amendment row 2), their planted controls', 'b783_repair_controls.txt'),
+                ('the kernel route as a standing repair at v1.40.5, the pushed-bank rule with the standing dry at v1.40.6 (amendment row 2), and the pushed-bank rule reading apart before the lock the banks written whole at v1.40.7 (amendment row 3), their planted controls', 'b783_repair_controls.txt'),
                 ('the research instruments reproduced, tools/research/reproduce.py`s full run', 'b783_reproduce.txt')]),
             ('THE ROSTER', [
                 ('the roster read by tools/standing/orders.py, its count at PLACE-papers HEAD', 'b783_orders.txt', r'(?m)(?<=^### ### \*\*)ORDERS \d+ ; OPEN \d+ ; CLOSED \d+')]),
@@ -2686,7 +2721,7 @@ _K5_DEL = ('no kernel branch removed by this act ((R393)(15)); %s kept at %s; pu
     '    (R393)(15): nothing deposited ; no Zenodo call ; no draft standing, the draft 23228113 discarded at b749 (REGISTRY :1247) and none made ; no anchor edited ; the gated repository written by nothing, private ; no file of phase1.5/method opened beyond THE_METHOD_CANON.md ; the orders entered and closed by the ledger and closing-line tools alone, W-ORD-PREMISE-NONTRIVIALZEROEXISTSINSTRIP closed and W-ORD-OUTPUT-STAGE-TWO and W-ORD-TRANSFORMATION-STAGE-THREE entered (relay data/b783_ledgers.txt, data/b783_closeline.txt, data/b783_orders.txt), no other ;',
     '    on PLACE-papers main, no paper written and no source file of a paper edited, moved or renamed ((R393)(15)) ; BIBLIOGRAPHY.md (the five rows of [S] in its section 13 and a dated line on Apostol1976), OPEN_TRAILS (the lines of [O] and [F], the closing line of (4)(a) and the trail), phase1.5/method/THE_METHOD_CANON.md (the line of [X]) and FINDINGS (the entry, the corrigendum for b782 in it), each appended, no dated line rewritten ; REGISTRY and ERRATA unwritten ;',
     '    no FOUNDATIONS or faces page byte ; data/act_roots.txt (b783`s root) and the corrigenda bank appended ; data/act_current.json written at step zero ; data/arm_tags.json unedited ; no rules bank written, data/b754_rules.txt not rewritten ; the standing clauses` bank not rewritten ;',
-    '    tools/standing/ at ' + WL.STANDING_VERSION + ', entering at ' + WL.STANDING_VERSION_ENTERING + ', its commits at this act relay 72db4bf3 (v1.40.5, the kernel route of (R393)(2), its control AS WANTED) and relay 1d53344b (v1.40.6, the pushed-bank rule reading the act`s own face apart before its lock and the standing dry appended, amendment row 2, its control AS WANTED) ; the act`s tools tools/b783_*.py, each committed before its run, the module`s render of defect (c) and the worklist`s imports of defect (i) apart ; ' + (('HANDOFF.md written once by tools/standing/handoff.py, at relay ' + WL.HANDOFF_COMMIT[:8]) if WL.HANDOFF_COMMIT else 'HANDOFF.md not written') + ' ; act_current`s shared_edits as standing/carry.py shared reads them ;',
+    '    tools/standing/ at ' + WL.STANDING_VERSION + ', entering at ' + WL.STANDING_VERSION_ENTERING + ', its commits at this act relay 72db4bf3 (v1.40.5, the kernel route of (R393)(2), its control AS WANTED), relay 1d53344b (v1.40.6, the pushed-bank rule reading the act`s own face apart before its lock and the standing dry appended, amendment row 2, its control AS WANTED) and relay f7cf81bd (v1.40.7, the pushed-bank rule reading apart before the lock the banks the act`s tools write whole, listed from their routes in relay data/b783_whole_banks.txt, events, defects and author answers never apart, amendment row 3, its control AS WANTED) ; the act`s tools tools/b783_*.py, each committed before its run, the module`s render of defect (c) and the worklist`s imports of defect (i) apart ; ' + (('HANDOFF.md written once by tools/standing/handoff.py, at relay ' + WL.HANDOFF_COMMIT[:8]) if WL.HANDOFF_COMMIT else 'HANDOFF.md not written') + ' ; act_current`s shared_edits as standing/carry.py shared reads them ;',
     '    the gated repository Leveled-Foundations-Safe written by nothing at this act and private ((R393)(15)), read for the map of (9) alone (MAP_OF_LEAN.md at 05d4568e, relay data/b783_pole_values.txt) ;',
     '    MOVED TO THE DEPOSIT ACT by the author`s answer at b783`s Component 5, "Move the four, as b774`s" (relay data/b783_author_answers.txt, data/b783_amendments.json row 1), this act depositing nothing: the pass in the previous act`s mode, the post-push suite, the mirror and the Project set ; no mirror zip or ledgers` cut built and the Project`s repository not written by this act ; one read of each remote`s head after the pushes, compared with the pushed commits, in the post-push suite`s place (relay data/b783_remote_heads.txt) ;',
 ]
@@ -11733,7 +11768,8 @@ def _trail_text_b782_kept():
     # ### b783, Component 5 (the Edit tool, 2026-12-06, where b775's rows stood under b783's name; data/b783_defects.txt (s)): the corrigenda
     # ### row (100); no ERRATA entry; the twelve texts of (10) and (4)(a) by the three ledger banks' feet; the order closed by the closing
     # ### line and the two of [O] entered; the kernel route the one standing change (b783, Component 5, the Edit tool, 2026-12-06: and the
-    # ### pushed-bank rule with the standing dry the second, v1.40.6 at 1d53344b, amendment row 2)
+    # ### pushed-bank rule with the standing dry the second, v1.40.6 at 1d53344b, amendment row 2; and the third, v1.40.7 at f7cf81bd,
+    # ### amendment row 3, the Edit tool, 2026-12-06, after the repair of 21:57:43Z)
     ('corrigenda bank rows appended', 1, 1, 'rows', '### (R393)(1): row (100) (relay data/b675_corrigenda.txt; data/b783_corrigendum.json`s corrigenda_row).'),
     ('ERRATA entries filed', 0, 'ERRATAN', 'entries', '### none ((R393)(10) names no ERRATA entry); MEASURED off the entry headings git diff adds to ERRATA.md from the act`s base to HEAD.'),
     ('the ruling`s texts entered, each equal to its text with its fields filled', 12, 'RULINGS', 'texts', '### (R393)(10), (4)(a): the five texts of [X], [O] and [F] by tools/b783_ledgers.py (relay data/b783_ledgers.txt), the six rows of [S] by tools/b783_sources.py (relay data/b783_sources.txt: five rows of section 13 and a dated line on Apostol1976) and the order`s closing line by tools/b783_closeline.py (relay data/b783_closeline.txt); MEASURED off the three banks` feet (texts_entered, regspec section 16).'),
@@ -11741,7 +11777,7 @@ def _trail_text_b782_kept():
     ('slices committed with their controls, each a slice of (4)', 0, 'SLICES', 'slices', '### none at this act: (R393) orders no slice; MEASURED off this act`s controls banks of a slice, none written.'),
     ('the runner`s line composed for OPEN_TRAILS from its runs', 0, 'TRIALLINE', 'lines', '### none: no runner line composed for OPEN_TRAILS at this act; MEASURED off the groups` ledgers banks, none.'),
     ('integration lines in the canon`s form', 1, 1, 'lines', '### the entry`s last line, bare, carried from b770`s ferry :41, the served papers read by their titles (data/b783_ferry.txt :5), written by no reader of the act`s banks.'),
-    ('standing changes landed', len(K.STANDING_REPAIRS), 'STANDINGV', 'changes', '### (R393)(2) and amendment row 2: two -- the kernel route at step zero, v1.40.5 at relay 72db4bf3 (commit.py, fold/record.tpl and VERSION), its control planted and banked AS WANTED (relay data/b783_repair_controls.txt :32); and the pushed-bank rule with the standing dry, v1.40.6 at relay 1d53344b (pushcheck.py, standingdry.py and VERSION), on the author`s answers of 2026-12-06, its control planted and banked AS WANTED (relay data/b783_repair_controls.txt :45); the cap the worklist`s STANDING_REPAIRS, MEASURED off git log of tools/standing/ from the act`s base.'),
+    ('standing changes landed', len(K.STANDING_REPAIRS), 'STANDINGV', 'changes', '### (R393)(2) and amendment rows 2 and 3: three -- the kernel route at step zero, v1.40.5 at relay 72db4bf3 (commit.py, fold/record.tpl and VERSION), its control planted and banked AS WANTED (relay data/b783_repair_controls.txt :32); the pushed-bank rule with the standing dry, v1.40.6 at relay 1d53344b (pushcheck.py, standingdry.py and VERSION), on the author`s answers of 2026-12-06, its control planted and banked AS WANTED (relay data/b783_repair_controls.txt :45); and the pushed-bank rule reading apart before the lock the banks the act`s tools write whole, v1.40.7 at relay f7cf81bd (pushcheck.py and VERSION), on the author`s answer of 2026-12-06T21:30:23.648Z, its control planted and banked AS WANTED (relay data/b783_repair_controls.txt :56); the cap the worklist`s STANDING_REPAIRS, MEASURED off git log of tools/standing/ from the act`s base.'),
     ('orders entered with the trail', 2, 'ORDADDED', 'orders', '### (R393)(10) [O]: W-ORD-OUTPUT-STAGE-TWO and W-ORD-TRANSFORMATION-STAGE-THREE, each OPEN, by tools/b783_ledgers.py (relay data/b783_ledgers.txt); MEASURED off that bank`s texts entered (roster_moves, regspec section 16).'),
     ('reproduction rows, one per instrument', 'REPROWS', 'REPROWS', 'rows', '### the standing arm G-RESEARCH-REPRODUCES reads its bank where the act runs tools/research/reproduce.py; no clause of (R393) orders the run; MEASURED off data/b783_reproduce.json (0 where it stands absent).'),
 #⟪END⟫
@@ -11756,7 +11792,7 @@ def _trail_text_b782_kept():
     ('Lean files edited by the act`s own commits', 'EFEDITW', 'EFEDIT', 'files', '### (R393)(4)(j)(ii): one -- Keiper.lean, its source line beneath GammaRZetaValues on push-b783-docef; MEASURED off refs/heads/push-b783* against f1bb361f.'),
 #⟪END⟫
 #⟪SECTION regspec 11⟫
-    ('shared tools written by ruling', 'STANDINGWRITTEN', 'STANDINGWRITTEN', 'tools', '### tools/standing/ moved at v1.40.5 (72db4bf3) by (R393)(2) and at v1.40.6 (1d53344b) by amendment row 2, each counted as a standing change in the row above; tools/project_set.py not written (moved to the deposit act, data/b783_amendments.json row 1); MEASURED off the worklist`s new and changed lists, both empty.'),   # ### b774, Component 4 (the Edit tool, 2026-12-01): where b773's none stood under b774's name; b775, Component 4 (the Edit tool, 2026-12-02): b775's two versions
+    ('shared tools written by ruling', 'STANDINGWRITTEN', 'STANDINGWRITTEN', 'tools', '### tools/standing/ moved at v1.40.5 (72db4bf3) by (R393)(2), at v1.40.6 (1d53344b) by amendment row 2 and at v1.40.7 (f7cf81bd) by amendment row 3, each counted as a standing change in the row above; tools/project_set.py not written (moved to the deposit act, data/b783_amendments.json row 1); MEASURED off the worklist`s new and changed lists, both empty.'),   # ### b774, Component 4 (the Edit tool, 2026-12-01): where b773's none stood under b774's name; b775, Component 4 (the Edit tool, 2026-12-02): b775's two versions
     ('arms out of the suite`s run list by retirement', 'RETIRED', 'RETIRED', 'arms', '### tools/standing/arms.py RETIRED, unchanged; MEASURED off it.'),
     ('arms left the arm list this act', 0, 0, 'arms', '### none: the run list 116.'),
 #⟪END⟫
@@ -14017,10 +14053,11 @@ its price (HELD).
                       'each read back at the papers` remote: [S] %s ; [X], [O], [F] %s ; %s. SOURCE %s ; %s ; %s.' % (so_[0], lg_[0], cl_[0], so_[1], lg_[1], cl_[1]))
     rc_ = _ln('%s_repair_controls.txt' % ACT, r'(?m)^### ### \*\*(\[ROUTE\] THE CONTROL AS WANTED: [^\n]*?)\.?\*\*', '**[ROUTE] THE CONTROL AS WANTED')
     pc_ = _ln('%s_repair_controls.txt' % ACT, r'(?m)^### ### \*\*(\[PUSH\] THE CONTROL AS WANTED: [^\n]*?)\.?\*\*', '**[PUSH] THE CONTROL AS WANTED')   # ### b783, Component 5 (the Edit tool, 2026-12-06): v1.40.6's control
+    p7_ = _ln('%s_repair_controls.txt' % ACT, r'(?m)^### ### \*\*(\[PUSH7\] THE CONTROL AS WANTED: [^\n]*?)\.?\*\*', '**[PUSH7] THE CONTROL AS WANTED')   # ### b783, Component 5 (the Edit tool, 2026-12-06): v1.40.7's control
     rp_ = _ln('%s_reproduce.txt' % ACT, r'(?m)^### ### \*\*(ROWS \d+ ; REPRODUCES [^\n]*?)\.?\*\*', '**ROWS ')
-    keys['ROUTE'] = ('CERTIFIED -- THE KERNEL ROUTE OF (2) AS A STANDING REPAIR, THE PUSHED-BANK RULE AND THE STANDING DRY OF AMENDMENT ROW 2, AND THE INSTRUMENTS REPRODUCED ((R393)(2)): tools/standing/ from %s to %s '
-                     'by two commits: the kernel route at relay 72db4bf3 (v1.40.5), before any kernel write, its control planted ; %s ; and the pushed-bank rule reading the act`s own face apart before its lock with the standing dry appended, at relay 1d53344b (v1.40.6), on the author`s answers of 2026-12-06, its control planted ; %s ; the research instruments` full run %s. SOURCE %s ; %s ; %s.' % (
-                         K.STANDING_VERSION_ENTERING, K.STANDING_VERSION, rc_[0], pc_[0], rp_[0], rc_[1], pc_[1], rp_[1]))
+    keys['ROUTE'] = ('CERTIFIED -- THE KERNEL ROUTE OF (2) AS A STANDING REPAIR, THE PUSHED-BANK RULE AND THE STANDING DRY OF AMENDMENT ROW 2, THE BANKS WRITTEN WHOLE BEFORE THE LOCK OF AMENDMENT ROW 3, AND THE INSTRUMENTS REPRODUCED ((R393)(2)): tools/standing/ from %s to %s '
+                     'by three commits: the kernel route at relay 72db4bf3 (v1.40.5), before any kernel write, its control planted ; %s ; the pushed-bank rule reading the act`s own face apart before its lock with the standing dry appended, at relay 1d53344b (v1.40.6), on the author`s answers of 2026-12-06, its control planted ; %s ; and the pushed-bank rule reading apart before the lock the banks the act`s tools write whole, listed from their routes (relay data/b783_whole_banks.txt), events, defects and author answers never apart, at relay f7cf81bd (v1.40.7), on the author`s answer of 2026-12-06T21:30:23.648Z, its control planted ; %s ; the research instruments` full run %s. SOURCE %s ; %s ; %s ; %s.' % (
+                         K.STANDING_VERSION_ENTERING, K.STANDING_VERSION, rc_[0], pc_[0], p7_[0], rp_[0], rc_[1], pc_[1], p7_[1], rp_[1]))
     # ------------------------------------------------------------------ REGISTERED: (R393)(3), the roster, the touch read, (15)
     pr_ = _ln('%s_price.txt' % ACT, r'(?m)^### ### \*\*(THE PRICE TABLE: [^\n]*?)\.?\*\*', '**THE PRICE TABLE: ')
     cg_ = re.findall(r'(?m)^### ### \*\*(THE CEILING READ BEFORE THE LOCK [^\n]*?)\.?\*\*', rd('%s_ceiling.txt' % ACT))
