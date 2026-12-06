@@ -442,8 +442,9 @@ PP_EDITED = ('FINDINGS.md', 'OPEN_TRAILS.md', 'ERRATA.md', 'REGISTRY.md', 'BIBLI
 #   ### SPIRAL_MAP.md, THE_KEYSTONE_CENSUS_v0_8_3.md, the new file of (8) and the eight other documents of (9) (C1-C10 of the text
 #   ### block's BLOCK D), each by its path at PLACE-papers 4ea41948 (git ls-files, 2026-11-17T18:2xZ; the ruling names most by file name alone);
 #   ### v0.1 of the Epstein document is not in the list: (8) orders it unedited, N4 its bytes equal before and after
-PP_NEW = ()   # ### (R393)(15): no paper written, so no new file in PLACE-papers beside the ledger lines of (10)
+PP_NEW = ()   # ### LEFT EMPTY BY (R393)(15): no paper written, so no new file in PLACE-papers beside the ledger lines of (10) (b783, Component 5, the Edit tool, 2026-12-06: the marker tools/standing/toset.py reads, after the act part's probe withheld G-REGISTRATIONS-FIRST on it)
 PP_NAMED = ('internal/CATALOGOS.md', 'phase2/method/THE_FINDINGS_AS_THEY_STAND.md')   # ### (R385)(4)(e), (6): the two files the texts' lines name beyond PP_EDITED, each a dated line beneath a named line (record 25's named5_)
+PP_NAMED = ()   # ### LEFT EMPTY BY (R393)(15): no file named beyond PP_EDITED -- the ledger lines of (10) go to BIBLIOGRAPHY.md, OPEN_TRAILS.md and THE_METHOD_CANON.md, (4)(a)'s closing line to OPEN_TRAILS.md (b783, Component 5, the Edit tool, 2026-12-06: b775's two named files, carried under b783's name, widened PP_WRITTEN, the checks' allowance, to 8 where (R393) allows 6; b775's line kept above, the last assignment governing)
 PP_WRITTEN = PP_EDITED + PP_NAMED + PP_NEW   # ### b775, Component 4 (the Edit tool, 2026-12-02): the papers' paths this act may change from its base -- the ledgers, the two named files and the eighteen new files; b774's PP_WRITTEN = PP_EDITED (two ledgers alone) left the eighteen editions outside checks 28's and checks 31's allowance
 # ### (R364) amendment row 3 (6): THE (W) ENTRIES (R364)(8) GIVES IN WORDS, each with the clause that gives it, read by tools/standing/wlist.py
 # ### (word_rows) into the (W) bank and by tools/standing/cites.py's ferry_paths for a name in no tree. The entries (8) gives "on its item's
@@ -690,7 +691,7 @@ STEPZERO_SCAN_B766 = 'c323bf50'   # ### data/b766_address_scan_commits.txt as b7
 STEPZERO_SCAN_B765 = '2a237834'   # ### b765's, kept beside
 STEPZERO_SCAN_B764 = '8f4c353d'   # ### b764's, kept beside
 STEPZERO_SCAN_B763 = 'dc063f7d'   # ### b763's, kept beside
-STEPZERO_BANKS = None      # ### step zero's banks, one commit (data/b783_stepzero.txt among them); set at this act's step zero
+STEPZERO_BANKS = 'e312122a'      # ### step zero's banks, one commit (data/b783_stepzero.txt among them): relay e312122a (00:09:35Z, step 7; data/b783_events.txt (32)) -- the citation check and its json, the ferry scan, the intake, the kernel bases, the misses, the step-zero bank, the events and defects and the act module with REQUIRED_BANKS; set at b783's Component 5 (the Edit tool, 2026-12-06, after the act part's probe of 13:22:25Z raised G-BRANCHES-BANKED's TypeError on it and withheld G-DERIVATION-GRADED)
 STEPZERO_AFTER = STEPZERO_BANKS      # ### b756: no restart and no stop at step zero; step zero's banks the last step-zero commit; the name kept for the carried arms (b754's 65972bf1), each rewritten at Component 6
 STEPZERO_BANK_COMMIT = STEPZERO_BANKS
 STEPZERO_ANSWERS = None
@@ -847,7 +848,7 @@ WEIGHT_LINE = None   # ### LEFT EMPTY BY (R393)(1): FINDINGS: no weight line of 
 CORR_LINE = None     # ### LEFT EMPTY BY (R393)(1): FINDINGS: the corrigendum for b782 within this act's entry, owed with this act's record, no line of its own (b783, Component 5, the Edit tool, 2026-12-06, as WEIGHT_LINE)
 NEXT_TRAIL_LINE = 18491      # ### OPEN_TRAILS: (R367)(1)'s dated line giving b756's answer, in (9)'s block (Component 6, PLACE-papers b14256c2)
 DIFFERS_LINE = None   # ### LEFT EMPTY BY (R385)(6): no DIFFERS entry, (6) naming the lines of [T], the ERRATA entries and the BIBLIOGRAPHY rows, none a DIFFERS entry (b775, Component 4, the Edit tool, 2026-12-03: where b773's clause stood under b775's name). b773's words: (R383)(4): no DIFFERS entry, the entries and texts of (R383) ordering none (b773, Component 4, the Edit tool, 2026-11-30: where b772's clause stood). b772's words: LEFT EMPTY BY (R382)(2): no DIFFERS entry, the papers taking the entry and the trail lines alone (N5) (b772, Component 4: where b771's clause stood). b771's words: LEFT EMPTY BY (R381)(2): no DIFFERS entry, no clause of (R381) ordering one, N3 "REGISTRY, ERRATA, the census, the register and SPIRAL_MAP.md are not written" (b771, Component 4: where b770's clause (R380)(12) stood); b770's words: "REGISTRY, ERRATA, the census, the register and SPIRAL_MAP.md not written" (v1.38.1 [K1]'s marker; b770, before the lock, the Edit tool: b769's (R379)(12), under which REGISTRY, ERRATA and SPIRAL_MAP.md were written, set to b770's)
-ERRATA_LINE = None   # ### b783: (R393) orders no ERRATA line; the ledger lines of (10) go to BIBLIOGRAPHY, THE_METHOD_CANON.md and OPEN_TRAILS
+ERRATA_LINE = None   # ### LEFT EMPTY BY (R393)(10): (R393) orders no ERRATA line; the ledger lines of (10) go to BIBLIOGRAPHY, THE_METHOD_CANON.md and OPEN_TRAILS (b783, Component 5, the Edit tool, 2026-12-06: the marker tools/standing/toset.py reads, after the act part's probe withheld G-DIFFERS-ERRATA on it)
 ERRATA_LINE_B769 = 1163   # ### b769's: E-2026-11-25-1 at ERRATA :1163 (group c3, PLACE-papers 5111e451), kept beside, read by nothing
 ERRATA_LINE_B764 = 1149   # ### b764 (R374)(9)(a): [E1], E-2026-11-21-1, at ERRATA's end from :1149, PLACE-papers 772d5cf0, kept beside
 C2_PLAN_FIRST = '4c85f5b5'   # ### (R393)(3): the price table at step zero, each part of (4) priced in lines and dispatches; set as made: data/b783_price.txt and .json at step 3 (23:25:30Z), written by tools/b783_price.py committed at step 2 (2de1fd27) before its run
@@ -980,7 +981,28 @@ GENS_B755 = ()   # ### b755's list (the walk, the candidates, the rules at -59, 
 # ### touch and (T)(8)'s found bank the seat's by the Write tool or a scratch writer, so no row; the remote-heads tool's bank not yet
 # ### written (the closing); the address scan and the probe-path copy step-zero carries, no row, as b768 to b774 kept theirs. The words
 # ### above, from :905, are b774's, its rows standing in git at tools/b774_worklist.py
-GENS = ()   # ### b783: every tool of the act committed before the bank it wrote, (name, tool, its commits before the bank, bank, the bank's commit), set as made; b782's stand in git at tools/b782_worklist.py
+# ### b783, Component 5 (the Edit tool, 2026-12-06, after the act part's probe of 13:22:25Z withheld G-DERIVATION-GRADED on GENS and
+# ### GENS_WITH_BANK; from git by scratch gens783.py, read only, over the act's commits 9c19a0d2..HEAD: each tool's commits against its
+# ### bank's, each commit's files, the bank in the working tree against its blob at its last commit and at HEAD, each EQUAL): each tool of
+# ### the act with a bank of its own, its commits up to the bank (the first its first add, none carrying the bank), the bank's last commit
+# ### (carrying the bank and not the tool) -- the price table, the dispatch tool's controls and its dispatch rows, the fano prints, the
+# ### pole values of (9), the ledger lines and the sources of (10), the print names of (6)(a), the cells of (7), (8a) and (9), the axiom
+# ### prints of (5) and (6), (4)(a)'s closing line and the ceiling read; the finder's bank, which rode with the sources tool's repair at
+# ### 5bb6a148 (defect (g)), in GENS_WITH_BANK; the kernel route's control (tools/b783_repair_controls.py, its bank at fbb00827) read by
+# ### STANDING_REPAIRS and no row, as b775 kept its standing tools; the corrigendum, the misses, the step-zero banks and the touch the
+# ### seat's by the Write tool, so no row; the address scan and the probe-path copy step zero carries, no row, as b768 to b782 kept theirs
+GENS = (('the price table', 'tools/b783_price.py', ('2de1fd27',), 'data/b783_price.txt', '4c85f5b5'),
+        ('the dispatch tool`s controls', 'tools/b783_controls.py', ('b5cbd157',), 'data/b783_controls_control.txt', 'fecf2d70'),
+        ('the dispatch rows', 'tools/b783_controls.py', ('b5cbd157',), 'data/b783_dispatch_rows.json', 'd0d3f5a1'),
+        ('the fano prints of (4)(k)', 'tools/b783_fano.py', ('1726a4b3',), 'data/b783_fano_prints.txt', 'f07e3166'),
+        ('the pole values of (9)', 'tools/b783_pole_values.py', ('f07e3166', '8097da9b'), 'data/b783_pole_values.txt', '1a54106b'),
+        ('the ledger lines of (10)', 'tools/b783_ledgers.py', ('1a54106b',), 'data/b783_ledgers.txt', '63269d56'),
+        ('the sources of [S]', 'tools/b783_sources.py', ('1a54106b', '5bb6a148'), 'data/b783_sources.txt', '63269d56'),
+        ('the print names of (6)(a)', 'tools/b783_printnames.py', ('55f0f677', '3af9e4f4'), 'data/b783_print_names.txt', '4ecf58d1'),
+        ('the cells of (7), (8a) and (9)', 'tools/b783_cells.py', ('4ecf58d1', 'd0d3f5a1'), 'data/b783_cells.txt', 'a3787492'),
+        ('the axiom prints of (5) and (6)', 'tools/b783_prints.py', ('a3787492',), 'data/b783_axiom_prints.txt', '7093a35a'),
+        ('(4)(a)`s closing line', 'tools/b783_closeline.py', ('c7cfdfdf', '93362738'), 'data/b783_closeline.txt', '99d17aa2'),
+        ('the ceiling read', 'tools/b783_ceiling.py', ('1eaf8b73',), 'data/b783_ceiling.txt', '03c0983a'))
 GENS_B774 = ()   # ### b774's three stand in git at tools/b774_worklist.py
 GENS_B771 = ()   # ### b771's one row stands in git at tools/b771_worklist.py
 GENS_B770 = ()   # ### b770's stand in git at tools/b770_worklist.py
@@ -998,7 +1020,7 @@ GENS_B758 = ()   # ### b758's ten stand in git at tools/b758_worklist.py
 PASSED_BANK = None   # ### (carried name) no passed writes this act
 # ### b761: two banks of the sitting tool rode in a commit with a later state of their tool, each written by the tool as last committed before
 # ### the write (the tool committed before each run, (N2)): (name, tool, bank, the commit carrying both, the bank's commit as it stands at HEAD)
-GENS_WITH_BANK = ()   # ### b783: none yet
+GENS_WITH_BANK = (('the finder of [S]', 'tools/b783_sources.py', 'data/b783_sources_find.txt', '5bb6a148', '5bb6a148'),)   # ### b783: written by the tool as committed at 1a54106b (01:39:28Z) and committed with the tool's repair of its reader at 5bb6a148 (01:47:48Z, step 22), its only commit (scratch gens783.py; data/b783_events.txt (54), (55); defect (g))
 GENS_WITH_BANK_B770 = (('the sitting`s agenda', 'tools/b770_sitting.py', 'data/b770_sitting_agenda.txt', 'a2a39a09', 'a2a39a09'),   # ### b770: written by the tool as committed at 2d4d28d7 and committed with the inputs route's commit a2a39a09, its only commit (scratch gens770.py, 04:19:58Z; events (69), (70))
                   ('the ledgers of group c3', 'tools/b770_rulings.py', 'data/b770_ledgers_c3.txt', 'ea1a9943', 'ea1a9943'))   # ### b770: written by the tool as committed at 4bfa29e4 and committed with the c4 group's commit ea1a9943, its only commit (events (86), (88))
 GENS_WITH_BANK_B769 = ()   # ### LEFT EMPTY BY (R379)(9): N2's run clause as (9) reads it, each tool committed before the command that executes it; b769: none, no bank rode with its own tool's commit (scratch gens769.py, 22:19:31Z), a reading the toset rule has no form for but this marker, checks 34 wanting none
@@ -1942,7 +1964,7 @@ PLANTED_BRANCH_B768 = ('', '')   # ### b768 step zero, (R378)(4): no planted bui
 PLANTED_BRANCH_B767 = ('', '')   # ### b767 step zero, (R377)(4): no planted build ordered at this act, so no planted branch
 PLANTED_BRANCH_B766 = ('push-b765-planted', '7d86a2459d167673252372a46185329b33f25970')   # ### b766 step zero, (R376)(7) [K22]: b765's planted branch, which this act removes at the kernel's remote and in its clone (the carry had shifted its name to push-b766-planted); (R376)(4) orders no planted build. b765 (R375)(4)(a): cut at d540bc98 (11:46:03Z), its one commit 7d86a245 (step 19), pushed alone and read back (11:47:22Z); the local branch deleted before the lock where the route allows, the remote kept and named in the closing message
 WEIL_BRANCH_B764 = ('push-b764-runner', '38a57e02074a22eebbf33c6ff9ce5c7e58335d4a')   # ### b764's (R374)(7), kept at its tip, local and remote (b766 step zero: the carry's push-b765-runner set back)
-WEIL_TAG = None   # ### b783 (R393)(5): SIDE-explicit-formula's tag v0.48 at its last commit of the act, set when cut
+WEIL_TAG = ('v0.48', '6ed0070be3fac30ea085776cf3ea96e2d3df3ee0', '3ab82ec1e7b8c3e24effb855eb6e5a24b44f3a8e')   # ### b783 (R393)(5): SIDE-explicit-formula's tag v0.48 at its last commit of the act, (name, object, peel), cut by the gated push after main's read-back at 3ab82ec1 and peeled equal at the clone and at the remote (data/b783_SIDE-explicit-formula_push-b783-printsef_push_out.txt :12-:23; data/b783_events.txt (62)); the same as ORDER_TAGS' row. Set at Component 5 (the Edit tool, 2026-12-06, after the act part's probe withheld G-OFFSET-POST-HOC on it)
 WEIL_TAG_B770 = None   # ### LEFT EMPTY BY (R380)(4): "Where the build and its repeat each stop under the hold, [C11] is entered, main is not moved and no tag is cut." Both stopped at cc2f3ba8 (runs 45933637198 and 45935483550), [C11] at OPEN_TRAILS :19611; v0.39 to v0.46 and v0.2.0 peeling as before at the close (N5)
 WEIL_TAG_B769 = None   # ### LEFT EMPTY BY (R379)(12): no tag cut or moved; b769 N5: v0.39 to v0.46 and v0.2.0 peeling as before at the close
 WEIL_TAG_B768 = ('v0.46', '56a00b6511e29d15c3440aa2ae47d9656bf7796a', 'ffefddc61b05fcca089ff20cc8cd2f103dd0a5f1')   # ### b768 (R378)(4), Component 4 (the Edit tool, 03:1xZ): v0.46 cut by the gated push after main`s read-back at ffefddc6, on run 45521560784 with the restore off and on no other; (name, object, peel), the peel read back at the remote equal (data/b768_SIDE-explicit-formula_push-b768-proof_push_out.txt, 03:10:3xZ); its readers the act module`s regspec override :627, checks 34 :1278, checks 35 :1344-:1348, the kernels line :2111 and the arm at :2641
@@ -1954,7 +1976,7 @@ WEIL_TAG_CEILING_B768 = 'v0.46'   # ### (R378)(9): in place of v0.45
 WEIL_TAG_CEILING_B767 = 'v0.45'   # ### (R376)(8): in place of v0.44
 WEIL_TAG_B765 = ('v0.44', 'bd0248375a7930985f6b18886b6af5a9b125fa27', '0ba9cd61e1a071446fd366896c710ae13356bf3e')   # ### b765's, kept beside. b765 (R375)(4): v0.44 cut under HELD by the gated push after main's read-back at 0ba9cd61, on run 44918855502 with the restore off and on no other; (name, object, peel), the peel read back at the remote equal
 WEIL_TAG_B764 = None   # ### b764 cut none
-RUNNER_COMMIT = ''   # ### b783: (R393) orders no change to a kernel's workflow; set where one is made
+RUNNER_COMMIT = '3ab82ec1e7b8c3e24effb855eb6e5a24b44f3a8e'   # ### b783, in b768's and b770's sense: SIDE-explicit-formula's closing Lean commit of the act, the last at which a restored build read exit 0 -- 3ab82ec1 (step 28), dispatch 6, run 47598596941, build exit 0, verdict KERNEL (data/b783_events.txt (61), (62)); main moved to it by fast-forward and v0.48 cut there. EF_MAIN stands at the entering main f1bb361f as the gate's port reads it (checks 1835-1836). Set at Component 5 (the Edit tool, 2026-12-06, after the act part's probe withheld G-OFFSET-POST-HOC on it), where b782's words said no workflow change was ordered
 RUNNER_COMMIT_B770 = 'cc2f3ba872c1103a5fe7226de77d5ac84ce160d2'   # ### b770 (R380)(4): the act's closing Lean commit, the last at which a restored build read exit 0 (dispatch 6, run 45933086394), set at Component 4
 RUNNER_COMMIT_B769 = ''   # ### LEFT EMPTY BY (R379)(12): no kernel touched and no dispatch sent, so no Lean written, no build and no runner commit
 RUNNER_COMMIT_B768 = 'ffefddc61b05fcca089ff20cc8cd2f103dd0a5f1'   # ### b768: the act's closing Lean commit, the last at which a restored build read exit 0 ((R378)(4)): ffefddc6 (step 63), dispatch 12, run 45514975816, axioms sha256 2a9e26774e7e0c96 (data/b768_events.txt (103)); built once from source by route (i) at dispatch 13, run 45518506879 (events (104)); set at Component 4 (events (106))
@@ -2043,7 +2065,8 @@ HANDOFF_COMMIT_B760 = '8d99ac80'   # ### (R370)(5): b760's, built and written by
 # ### b762, Component 6: PLACE-papers' writes before the record, each (item, the file, the PLACE-papers commit), read by the act module's N3
 # ### arms against the banks' sha256 (data/b762_page.json's page and REGISTRY digests; data/b762_ledgers.json's file)
 # ### b763, Component 6: (1)'s corrigendum with [I1]; the ledgers of (9) appended when written
-PP_WRITES = ()   # ### b783 (R393)(4), (10), (R393)(15): each write of this act in PLACE-papers, a FINDINGS sentence or a ledger line in the files of PP_EDITED, no paper written and no dated line rewritten, (key, file, commit), appended as made
+PP_WRITES = (('ledgerspp', 'BIBLIOGRAPHY.md', '463e0802'), ('ledgerspp', 'OPEN_TRAILS.md', '463e0802'),
+             ('ledgerspp', 'phase1.5/method/THE_METHOD_CANON.md', '463e0802'), ('closelinepp', 'OPEN_TRAILS.md', '8d3dfa06'))   # ### b783 (R393)(4), (10), (R393)(15): each write of this act in PLACE-papers before the record, (key, file, commit) -- the ledger lines of (10) at 463e0802 (step 23: [S]'s six rows in BIBLIOGRAPHY, [O1], [O2], [M1] and [M2] in OPEN_TRAILS, [X1] in the canon; data/b783_events.txt (57)) and (4)(a)'s closing line at 8d3dfa06 (step 40, OPEN_TRAILS :20623; events (88)); no paper written and no dated line rewritten; the FINDINGS sentences of (4) owed with the record. Set at Component 5 (the Edit tool, 2026-12-06, after the act part's probe withheld G-REGISTRATIONS-FIRST on it), the files of each commit read at the papers by the masked diffs of (57) and (88)
 PP_WRITES_B770 = (('corr', 'FINDINGS.md', '11fe9707'), ('trails_c2', 'OPEN_TRAILS.md', 'f945cbd9'), ('trails_c2i', 'OPEN_TRAILS.md', 'c599930d'),
              ('trails_c2s', 'OPEN_TRAILS.md', 'a0ac08c9'), ('trails_c3', 'OPEN_TRAILS.md', 'c0146cf4'), ('trails_c4', 'OPEN_TRAILS.md', '423a6b78'))   # ### b770 (R380)(9): each write of this act in the papers` repository, OPEN_TRAILS and FINDINGS and no other file, (key, file, commit), from the step rows (steps 12, 29, 38, 44, 55 and 58), appended as made
 PP_WRITES_B769 = (('corr', 'FINDINGS.md', 'b382b95e'), ('registry_block', 'REGISTRY.md', '5cfb9577'), ('map_merge', 'SPIRAL_MAP.md', '9aab5f65'),
