@@ -125,7 +125,7 @@ C4_REST = ('the (W) list banked again from the block file after one refusal of t
            '(159)); relay 0b15a431, 09634e85, 7c065b46 and 8b48dc26 -- the root`s dry, the limit kind entered and the face written again twice '
            '(20:59:10Z-21:08:14Z; events (160) to (162); defect (w)); relay 11d7d6fb, fe94d9dc and ad8ccfa6 -- the gate`s two commits and the '
            'root`s dry ready (21:14:30Z-21:18:16Z; events (163)); relay ee7b7cbd and 6dfc4bb5 -- the lock gate refusing the lock on the late '
-           'repair, nothing locked (21:22:53Z, 21:24:07Z; events (164); defect (x)); relay c6b77b92 -- the gated push refused on seven gate '
+           'repair, nothing locked (21:22:53Z, 21:24:07Z; events (164); defect (x)); relay c6b77b92 -- the gated push refused on the gate`s '
            'banks written again whole, nothing pushed (21:26:42Z; events (165); defect (y)); the question of data/b783_put_4.json and the '
            'author`s answer of 21:30:23Z, option 1 with two conditions; relay 9df18c3b and 5f31d006 -- amendment row 3, the list of the banks '
            'written whole before the lock taken from the tools` routes and banked, thirty of sixty-eight, and the v1.40.7 control committed '
