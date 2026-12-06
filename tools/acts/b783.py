@@ -805,6 +805,12 @@ REQUIRED_BANKS = ('data/b783_author_words_preseal.txt',                         
                   'data/b783_price.txt', 'data/b783_price.json',                                            # ### step zero, (3): the price and the ceiling by tools/b783_price.py (relay 2de1fd27), the banks at 4c85f5b5
                   'data/b783_standing_dry.txt',                                                             # ### step zero, (2): the record's dry over the kernel route repair, PENDING on the corrigendum (relay 72db4bf3)
                   'data/b783_repair_controls.txt',                                                          # ### step zero, (2): the route control AS WANTED, BEFORE 4c85f5b5 THE FAULT READ, AFTER 72db4bf3 CLEAN (23:29:49Z)
+                  'data/b783_readfirst_rows.json',                                                          # ### step zero: the read-first rows (the Write tool, 23:45:16Z), relay fbb00827; the bank itself in the template's tail
+                  'data/b783_ferry_scan.txt',                                                               # ### step zero: the ferry scan by the citation route, 0 hits (23:50:57Z)
+                  'data/b783_intake.txt', 'data/b783_intake.json',                                          # ### step zero: the intake by tools/standing/intake.py, MISMATCHES 0 (23:51:47Z)
+                  'data/b783_kernel_bases.json',                                                            # ### step zero: the four kernels' local mains, written by the ruled read's route (23:58:01Z)
+                  'data/b783_misses.txt',                                                                   # ### step zero: the seat's read of what (R393) misses, five items (the Write tool, 2026-12-06)
+                  # ### the stepzero bank, the citation check and the read-first bank stand in the template's tail (checks.tpl :228-:229), not named twice
                   # ### each later bank of step zero and Components 1 to 5 is named here by the Edit tool after its tool has written it, never before ((R393)(2); b783, 2026-12-05)
                   # ### the template's standing banks follow the slot (checks.tpl :226-:227), the tuple closed there
 #⟪END⟫

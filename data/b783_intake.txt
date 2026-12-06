@@ -1,0 +1,96 @@
+b783 -- THE INTAKE OF THE RULING`S BLOCK, (R382)(4) [S2], ONE DRY RUN OVER data/b783_ferry.txt (tools/standing/intake.py, 2026-12-05T23:51:48Z)
+
+### each mismatch between the ruling and what the tools match: the block`s keys, the holds clause (handoff.py`s HOLD), the place
+### clause (handoff.py`s PLACE), the title against the act`s TITLE_NEEDLES, each cited path and line; nothing written but this bank.
+
+
+## BLOCK
+  OK        act : block 'b783' ; asked 'b783' ; the ACT line 'b783'
+  OK        ceiling_hours : block '14' ; (3)`s THE CEILING '14'
+  OK        last_slice_begun_by_hour : block '9' ; (3)`s begun by hour '9'
+  OK        paper_served : block 'The Residue of the Riemann Hypothesis' ; THE PAPER THIS ACT SERVES 'The Residue of the Riemann Hypothesis'
+  OK        clause (1) corrigendum : (1) b782 AT ITS WEIGHT, AND THE CORRIGENDUM. By its closing b782 wrote
+  OK        clause (2) place : (2) THE ACT'S PLACE. By the author's answer at b782's root (data/b782_
+  OK        clause (3) price : (3) STEP ZERO, THE PRICE AND THE CEILING. The standing step-zero reads
+  OK        clause (4) the rows : (4) THE ROWS, each with one line in the bank data/<act>_second_cut.txt
+  OK        clause (5) tags : (5) THE TAGS. Each kernel this act writes takes one tag at its last co
+  OK        clause (6) prints : (6) THE PRINTS. Each statement of (4) that compiles is added to its ke
+  OK        clause (7) the papers' cells : (7) THE PAPERS' CELLS. For each row that compiles, the closing names t
+  OK        clause (8) left to the acts after : (8) WHAT THIS ACT LEAVES TO THE ACTS AFTER, each named by one line of 
+  OK        clause (9) pole values : (9) THE VALUES MATHLIB ASSIGNS AT A POLE OR A ZERO DENOMINATOR, LISTED
+  OK        clause (10) ledger lines : (10) THE LEDGER LINES, each a text of the blocks below, appended, no d
+  OK        clause (11) count : (11) THE COUNT, printed by the closing, one disposition for each, none
+  OK        clause (12) defaults : (12) THE DEFAULTS. Where the root's answer is not ready at the closing
+  OK        clause (13) block : (13) THE BLOCK, for the intake; its keys are the seat's to rename. The
+  OK        clause (14) root : (14) THIS ACT'S ROOT. One question at the root: the next act that writ
+  OK        clause (15) holds : (15) THE DRAFT stands at no version: the draft 23228113 was discarded 
+  OK        expectations : block N1 N2 N3 N4 N5 ; the ferry N1 N2 N3 N4 N5
+  READ      default root_not_ready : root_not_ready=recommended
+  READ      default papers_captures : papers_captures=stage_after_masked_read
+  READ      default price_over_ceiling : price_over_ceiling=carry_parts_not_begun_by_hour_9
+  READ      default dispatch_late : dispatch_late=stop_the_part_and_print_the_result
+  OK        text [C] : its head "THE CORRIGENDUM, for data/b783_texts.txt and the act's corri" ; closed True ; the file b783_texts.txt named in it True
+  OK        text [S] : its head "THE SOURCES, for data/b783_texts.txt: each the author's file" ; closed True ; the file b783_texts.txt named in it True
+  OK        text [X] : its head "THE CANON'S LINE, for data/b783_texts.txt: one dated line ap" ; closed True ; the file b783_texts.txt named in it True
+  OK        text [O] : its head 'THE ORDERS, for data/b783_texts.txt: each one line of OPEN_T' ; closed True ; the file b783_texts.txt named in it True
+  OK        text [F] : its head 'THE ANNOTATION AND THE COMPUTING ITEM, for data/b783_texts.t' ; closed True ; the file b783_texts.txt named in it True
+  OK        root_question : the root clause (14) ; parts 3 ; not in it NONE
+  READ      close : a key no tool of this intake matches: "LEAN, AS b774's"
+  READ      kind : LEAN IN THREE KERNELS, A BUILD AND PRINTS IN A FOURTH, LEDGER LINES, NO PAPER WRITTEN, NO COMPUTATION
+
+## HOLDS
+  OK        the holds clause : :85 (15) THE DRAFT stands at no version: the draft 23228113 was  ; the second shape 0
+
+## PLACE
+  OK        the place clause : :13 (handoff.py`s PLACE, :61)
+
+## TITLE
+  VACUOUS   the title : no composed title (data/b783_findings.json not written before the record): the act`s 10 needles read against nothing
+
+## PATHS
+  OK        data/b782_closing.txt : relay ; OK
+  OK        data/b782_safe.txt : relay ; OK
+  OK        CLAUDE.md : relay ; OK
+  OK        data/b783_ferry.txt : relay ; OK
+  OK        data/b783_texts.txt : relay ; OK
+  OK        FINDINGS.md : PLACE-papers ; OK
+  OK        data/b775_reach.txt : relay ; OK
+  OK        BIBLIOGRAPHY.md : PLACE-papers ; OK
+  OK        phase1.5/method/THE_METHOD_CANON.md : PLACE-papers ; OK
+  OK        tools/standing/intake.py : relay ; OK
+  OK        THE_METHOD_CANON.md : PLACE-papers ; OK
+  OK        data/b782_misses.txt : relay ; OK
+  OK        data/b782_gate_read_ARITY.txt : relay ; OK
+  OK        phase1.5/spectral/GRH_CASCADE.md : PLACE-papers ; OK
+  OK        data/b549_residue_reads.txt : relay ; OK
+  OK        data/standing_clauses_v9.txt : relay ; OK
+  OK        tools/ferry_scan.py : relay ; OK
+  OK        tools/registration_gate.py : relay ; OK
+  OK        data/b782_author_answers.txt : relay ; OK
+  OK        data/b782_defects.txt : relay ; OK
+  OK        data/b782_events.txt : relay ; OK
+  OK        OPEN_TRAILS.md : PLACE-papers ; OK
+  OK        REGISTRY.md : PLACE-papers ; OK
+  OK        ERRATA.md : PLACE-papers ; OK
+
+## LINES
+  OK        data/b775_reach.txt :25 : the file`s lines 188
+  OK        data/b775_reach.txt :40 : the file`s lines 188
+  OK        data/b782_gate_read_ARITY.txt :14 : the file`s lines 132
+  OK        data/b782_gate_read_ARITY.txt :71 : the file`s lines 132
+  OK        BIBLIOGRAPHY.md :322 : the file`s lines 437
+  OK        data/b549_residue_reads.txt :5-:10 : the file`s lines 19
+  OK        OPEN_TRAILS :13443 : the file OPEN_TRAILS.md`s lines 20613
+  OK        OPEN_TRAILS :20165 : the file OPEN_TRAILS.md`s lines 20613
+  OK        OPEN_TRAILS :20577 : the file OPEN_TRAILS.md`s lines 20613
+  OK        OPEN_TRAILS :14446 : the file OPEN_TRAILS.md`s lines 20613
+  OK        REGISTRY :1247 : the file REGISTRY.md`s lines 2367
+  OK        OPEN_TRAILS :19519 : the file OPEN_TRAILS.md`s lines 20613
+  OK        FINDINGS :939 : the file FINDINGS.md`s lines 16748
+  OK        OPEN_TRAILS :19519 : the file OPEN_TRAILS.md`s lines 20613
+
+## THE MISMATCHES, NAMED
+  NONE
+  VACUOUS: TITLE / the title
+
+### ### **THE INTAKE OF b783`S RULING: MISMATCHES 0 ; THE BLOCK 11 KEYS, 26 OK, 6 READ ; THE HOLDS 1 OK ; THE PLACE 1 OK ; THE TITLE VACUOUS ; THE PATHS 24 OK ; THE LINES 14 OK.**
