@@ -14,6 +14,11 @@ v1.31.0, (R361)(3)(vi), b750 defect (j): the dry also renders every act module t
 compile_reading), the earliest error printed with its line; a render that compiled at HEAD's templates and fails now is NOT CLEAN.
 
   python -X utf8 -u tools/standing/standingdry.py run          data/<act>_standing_dry.txt
+
+v1.40.6, (R393) as the author's answers of 2026-12-06 amend it (relay data/b783_amendments.json row 2), b783 defect (v): A DRY BANK
+APPENDED, NOT REWRITTEN. The bank was written whole at each run, and a bank pushed and run over again is a pushed bank rewritten, which
+tools/standing/pushcheck.py refuses. run() now appends its reading beneath a bank already written (appended), the standing bytes a prefix of
+the new, and check() reads the last reading alone (last_reading): its foot and its file rows.
 """
 import hashlib
 import os
@@ -32,6 +37,21 @@ CLOSE_LATE = ('events', 'author_answers', 'answer_check', 'prelock', 'scores', '
 HALT = re.compile(r'### REFUSED: (\S+) resolves to no file')
 FOOT = re.compile(r'^### ### \*\*THE STANDING DRY: (CLEAN|PENDING|NOT CLEAN)\b', re.M)
 FILEROW = re.compile(r'^  (tools/standing/\S+) sha256 ([0-9a-f]{64})$', re.M)
+READING = re.compile(r'^\S+ -- \(R358\)\(3\)\(viii\): THE RECORD`S DRY COMPOSITION RUN OVER THE STANDING REPAIR \(', re.M)   # ### v1.40.6: a reading's head
+
+
+def appended(prior, new):
+    """v1.40.6: the bank's bytes after a reading -- `new` alone where nothing stands, else the bank as it stands, one blank line and `new`
+    beneath it, the standing bytes a prefix of the result. Pure."""
+    if not prior:
+        return new
+    return prior + (b'' if prior.endswith(b'\n') else b'\n') + b'\n' + new
+
+
+def last_reading(text):
+    """v1.40.6: the last reading of a dry bank, from the head of its last reading to its end; the text whole where no head stands. Pure."""
+    ms = list(READING.finditer(text or ''))
+    return (text or '')[ms[-1].start():] if ms else (text or '')
 
 
 def classify(act, out, rc):
@@ -139,13 +159,14 @@ def run(act=None):
         L += ['', '## `fold.py %s`: exit %d -> %s' % (' '.join(args), r.returncode, v)] + ['  ' + w for w in why]
     final = 'NOT CLEAN' if 'NOT CLEAN' in verdicts else ('PENDING' if 'PENDING' in verdicts else 'CLEAN')
     L += ['', '### ### **THE STANDING DRY: %s ; FILES %d ; COMPOSITIONS %d (the compile of every render among them).**' % (final, len(files), len(verdicts))]
-    b = (NL.join(L) + NL).encode('utf-8')
     p = os.path.join(D, '%s_standing_dry.txt' % act)
+    prior = open(p, 'rb').read() if os.path.exists(p) else b''
+    b = appended(prior, (NL.join(L) + NL).encode('utf-8'))   # ### v1.40.6: appended beneath a bank already written, never rewritten
     with open(p + '.tmp', 'wb') as f:
         f.write(b)
     os.replace(p + '.tmp', p)
     print(NL.join(L))
-    print('written data/%s_standing_dry.txt' % act)
+    print('%s data/%s_standing_dry.txt' % ('appended to' if prior else 'written', act))
     return final
 
 
@@ -157,6 +178,7 @@ def check(names, dry_text, staged_sha):
         return None
     if not dry_text:
         return 'tools/standing/ staged (%s) without the record`s dry over it: data/<act>_standing_dry.txt not staged' % ', '.join(std[:4])
+    dry_text = last_reading(dry_text)   # ### v1.40.6: the last reading alone, its foot and its file rows
     m = FOOT.search(dry_text)
     if not m:
         return 'the standing dry bank carries no foot'

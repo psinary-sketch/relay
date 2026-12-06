@@ -10,6 +10,12 @@ reads any ref; a refusal exits 13 with nothing checked out and nothing pushed:
     before the push, b741's order: the steps committed, the branch made, then the push).
 
   python -X utf8 tools/standing/pushcheck.py <repo> <branch> [act]     exit 0 CLEAR, 13 REFUSED (one line naming each fault)
+
+v1.40.6, (R393) as the author's answers of 2026-12-06 amend it (relay data/b783_amendments.json row 2), b783 defects (u), (v): THE ACT'S
+OWN FACE BEFORE ITS LOCK. b783's face was pushed at 9ae9b00a before its lock and written again whole by its tool, and rewritten() refused the
+push (19:39:57Z). A face is written whole by its tool until the lock, and the lock appends its block (tools/reg_seal.py LOCKMARK); face_apart
+reads the act's own face (data/<act>_registration_<date>.txt) apart while neither its pushed form nor its new form carries the lock block. A
+locked face, a face whose pushed form was locked, a removed face, a suffixed face and every other bank are read as before.
 """
 import os
 import subprocess
@@ -43,6 +49,17 @@ def faults(repo, branch, act, relay=RELAY):
     return out
 
 
+LOCKMARK = b'### THE REGISTRATION LOCK (emitted by tools/reg_seal.py; do not retype).'   # ### v1.40.6: tools/reg_seal.py :52, as bytes
+
+
+def face_apart(act, path, old, new):
+    """v1.40.6, (R393) as amended by data/b783_amendments.json row 2: True where `path` is the act's own registration face and neither its
+    pushed form `old` nor its new form `new` (bytes) carries the lock block -- the face its tool writes whole until the lock. Pure."""
+    import re
+    return (bool(act) and re.match(r'^data/%s_registration_\d{4}-\d\d-\d\d\.txt$' % re.escape(act), path or '') is not None
+            and LOCKMARK not in (old or b'') and LOCKMARK not in (new or b''))
+
+
 def rewritten(repo, act, base, head):
     """v1.24.0, (R354)(2)(iv), b743 events (15): the act's text banks (data/<act>_*.txt) present at `base` (the remote's main as last pushed) whose
     form at `head` is not the pushed form with lines appended -- a pushed bank is never rewritten. The banks appended by design after the lock
@@ -63,6 +80,8 @@ def rewritten(repo, act, base, head):
             continue
         old = subprocess.run(['git', '-C', repo, 'show', '%s:%s' % (base, x[1])], capture_output=True).stdout.replace(b'\r', b'')
         new = subprocess.run(['git', '-C', repo, 'show', '%s:%s' % (head, x[1])], capture_output=True).stdout.replace(b'\r', b'')
+        if x[0][:1] == 'M' and face_apart(act, x[1], old, new):   # ### v1.40.6: the act's own face before its lock, read apart
+            continue
         if x[0][:1] == 'D' or not new.startswith(old):
             out.append(x[1])
     return out
