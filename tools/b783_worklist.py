@@ -827,6 +827,7 @@ C1_RULES = None        # ### LEFT EMPTY BY (R382)(2): the act's one purpose the 
 B756_RULES = ('data/b756_rules.txt', '0a151012')   # ### the rule this act works by ((R366)(2)), its bank and b756's commit carrying it; b758: the carry had shifted the path to b757's name, which no commit holds (defect (e))
 RULES_COMMITS = ()
 C1_CEILING = ''      # ### b783 (R393)(3): the ceiling read, 14 hours from the opening row, the last part of (4) begun by hour 9, Theorem A and the barrier built last each within the share the price table sets; set when banked
+C1_CEILING = '03c0983a'      # ### b783, Component 5 (the Edit tool, 2026-12-06): data/b783_ceiling.txt by tools/b783_ceiling.py (committed at 1eaf8b73 before its first run; banked 05:18:34Z, controls 11 of 11, SPENT 6.16 h, the close past the 14 h), committed at relay 03c0983a (step 45); set again where the read is banked again before the lock
 C1_CEILING_B775A = '982274df'      # ### b775 (R385)(3): the ceiling read before the lock, 40 hours from the opening row and the hour-20 rule, data/b775_ceiling.txt by scratch ceil775.py (19:55:20Z, controls 11 of 11), WITHIN THE CEILING, committed at relay 982274df (step 110); set at Component 4 by the Edit tool, and set again where the read is banked again before the lock
 C1_CEILING_B774A = '5d0ed931'      # ### b774 (R384)(3): the ceiling read before the lock, 36 hours from the opening row and the hour-16 rule, data/b774_ceiling.txt by scratch ceil774.py (18:29:32Z, controls 9 of 9), WITHIN THE CEILING, committed at relay 5d0ed931 (step 50); set at Component 4 by the Edit tool after the act part's probe at 20:16:54Z withheld G-DERIVATION-GRADED on it, and set again where the read is banked again before the lock
 C1_CEILING_B770 = '7bdb8198'      # ### b770 (R380)(3), Component 5 (the Edit tool): the ceiling read before the lock, data/b770_ceiling.txt, WITHIN THE CEILING, the close read at 22.69 h from the opening row at b768's 4.85 h from its lock (step 62, 06:27:06Z; scratch ceil770.py, its controls 7 of 7); its readers read first (scratch grep770.py, 06:21:40Z): checks 34 :1333-:1337 (the bank's blob at this commit and its last commit, its foot), record 4 :2318-:2320, the entry :5340 and the report :8568, the four set to b768 at this commit where the carried form read b769
@@ -1054,6 +1055,20 @@ GENS_WITH_BANK_B764 = (('the repairs` planted controls', 'tools/b770_repair_cont
 # ### HANDOFF_COMMIT, the corrigendum's commit, so record 11's tail key stands at its own place in time), the rest by their steps; later
 # ### commits appended as made; b774's stands in git at tools/b774_worklist.py
 CHAIN = ()   # ### b783: the act's relay commits after step zero's banks, in their order, appended as made; b782's stands in git at tools/b782_worklist.py
+# ### b783, Component 5 (the Edit tool, 2026-12-06, standing-a1's probe of 05:49:17Z stopping at _anc_pairs on the empty CHAIN): the act's
+# ### relay commits after step zero's banks (e312122a, step 7), every one, in their order, read by git log --reverse e312122a..HEAD
+# ### (scratch chainrows783.py, read only, 05:5xZ: 39 commits, each the child of the one before), the step-rows commits among them, each
+# ### writing no row of its own, the kernels' and the papers' steps apart; the corrigendum keyed corr (report 2 reads it by that key);
+# ### later commits appended as made
+CHAIN = (('rows_sz', '55815e8b'), ('corr', 'd87f6d0a'), ('rows_corr', '26f6056b'), ('ev_setback', '978f7abc'), ('rows_setback', '51143956'),
+         ('disp_tool', 'b5cbd157'), ('rows_disp', '19edc955'), ('c1_banks', 'fecf2d70'), ('rows_c1', 'f1362fea'), ('fano_tool', '1726a4b3'),
+         ('pole_tool', 'f07e3166'), ('pole_ctl', '8097da9b'), ('ledger_tools', '1a54106b'), ('finder_bank', '5bb6a148'),
+         ('rows_c2a', '8f09f9e6'), ('c2_banks', '63269d56'), ('rows_c2b', '47fbbc75'), ('names_tool', '55f0f677'), ('names_tool2', '3af9e4f4'),
+         ('cells_tool', '4ecf58d1'), ('cells_tool2', 'd0d3f5a1'), ('prints_tool', 'a3787492'), ('prints_bank', '7093a35a'),
+         ('rows_c4', '40f41033'), ('put_1', '2b1dd563'), ('rows_put', '99cfe2c1'), ('answers', '5b38662d'), ('figures', '7c576f37'),
+         ('closeline_tool', 'c7cfdfdf'), ('closeline_tool2', '93362738'), ('closeline_banks', '99d17aa2'), ('rows_closeline', '86b1b545'),
+         ('ev_85', 'c6a42fba'), ('rows_ev85', 'ab589d99'), ('record_block', '026df707'), ('ceiling_tool', '1eaf8b73'), ('ceiling', '03c0983a'),
+         ('kernels_rec', '5a2eff33'), ('kernels_face', 'e7d00a41'))
 # ### b775, Component 4 (the Edit tool, 2026-12-02, the touch read, data/b775_touch.txt (17)): the three relay commits after 3e5c2152 from the
 # ### step bank's rows 126 to 128, their words from their subjects
 # ### b775, Component 4 (the Edit tool, 2026-12-02, before the touch read, data/b775_events.txt (148)): the four relay commits after
@@ -1092,6 +1107,7 @@ CHAIN_B759 = ()   # ### b759's sixty-odd keys stand in git at tools/b759_worklis
 # ### b768: the corrigendum for b767 (FINDINGS, step 6); the lines of (7), [R2] and [A3], and the outcome's text in OPEN_TRAILS, each after
 # ### the tool's commit that cut it and before its relay banks; the entry and the trail at the close appended as made
 PP_CHAIN = ()   # ### b783: the act's PLACE-papers commits in their order, appended as made
+PP_CHAIN = (('ledgerspp', '463e0802'), ('closelinepp', '8d3dfa06'))   # ### b783, Component 5 (the Edit tool, 2026-12-06): the ledger lines of (10) (step 23, 01:49:37Z: BIBLIOGRAPHY.md, OPEN_TRAILS.md and THE_METHOD_CANON.md) and (4)(a)'s closing line (step 40, 04:09:12Z: OPEN_TRAILS.md), each pushed and read back at the papers' remote; the entry lands with the record
 PP_CHAIN_B770 = (('c1pp', '11fe9707'), ('c2pp', 'f945cbd9'), ('c2ipp', 'c599930d'), ('c2spp', 'a0ac08c9'), ('c3pp', 'c0146cf4'), ('c4pp', '423a6b78'))   # ### b770: the act's PLACE-papers commits in their order, appended as made (step 12, the corrigendum at FINDINGS :16329; step 29, [A5] at OPEN_TRAILS :19595; step 38, [I1] at :19597; step 44, [S5] at :19599; step 55, [Z1] to [L1] at :19603-:19609 under their head at :19601; step 58, [C11] at :19611)
 PP_CHAIN_B769 = (('c1pp', 'b382b95e'), ('c2pp', '5cfb9577'), ('c2pp_map', '9aab5f65'), ('c2pp_ot', 'd4808187'), ('c2pp_arc', '4570c462'), ('c2pp_c2b', '41170e41'), ('c3pp', '5111e451'), ('c4pp', '3deb3dca'))   # ### b769: the act's PLACE-papers commits in their order, appended as made (steps 6, 15, 18, 25, 29, 32, 35 and 42: the corrigendum, the registry's block, the map's merge, [X4] and [M5] in OPEN_TRAILS, the cluster's source record, [B1] and [A4] with [C9], the four entries of ERRATA with [F2]-[F5] and [R3], [V1]), b768's keys
 PP_CHAIN_B768 = (('c1pp', '9c43f4bb'), ('c2pp', 'eea70a2d'), ('c5pp', '45f187d1'))   # ### b768: the act's PLACE-papers commits in their order, appended as made (steps 6, 22 and 66)
