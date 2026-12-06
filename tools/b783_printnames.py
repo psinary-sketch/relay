@@ -82,10 +82,11 @@ def names_of_row(c):
         prin = list(p[2]) if p else []
         for r in RANGE.finditer(c[2]):
             if r.group(1) == r.group(3) and int(r.group(2)) < int(r.group(4)):
-                for i in range(int(r.group(2)), int(r.group(4)) + 1):
-                    nm = r.group(1) + str(i)
-                    if nm not in prin:
-                        prin.append(nm)
+                # ### the range opened in place, in its written order (the control of 02:19Z read 1, 4, 2, 3 when the members were appended)
+                seq = [r.group(1) + str(i) for i in range(int(r.group(2)), int(r.group(4)) + 1)]
+                at = prin.index(seq[0]) if seq[0] in prin else len(prin)
+                prin = [x for x in prin if x not in seq]
+                prin[at:at] = seq
         return prin, 'DECL'
     return [], 'UNREAD'
 
