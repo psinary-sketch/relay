@@ -570,13 +570,20 @@ def runner_ok(S):
             and not os.path.exists(os.path.join(D, 'b783_carry_acts.txt')) \
 #⟪END⟫
 #⟪OVERRIDE checks MARK 70c819b3e902 1 REPAIR (needle)⟫
-        and (_ for _ in ()).throw(SystemExit('### b783`s a probe`s needle (OVERRIDE checks MARK 70c819b3e902 1 REPAIR (needle)) IS A CARRIED STUB (tools/standing/carry.py v1.34.0): written for the act before use -- NOTHING COMPOSED'))   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the body carried, 1 code lines, stands in the carry`s diff bank
+        and not any('report' in t for t in K.SEALED if t != 'standing/reportdry.py') and 'b783_report.py' not in (S['sealj'].get('tools') or {})   # ### b783, Component 5 (the Edit tool, 2026-12-06, the checks render refusing to compile at 05:4xZ): the carried stub set for the act, b775's body (tools/acts/b775.py :448) with the act's name; no tool of b783 carries the word (tools/b783_*, sixteen files)
 #⟪END⟫
 # ### b754, Component 7 (the Edit tool): G-CONVERSION-ONE's needle `def conv(` read tools/b754_c2_check.py's Dirichlet convolution
 # ### conv(A, B, cut) as a second text conversion (the probe's LIVE FAIL); the needle tightened on content to the conversion's own shape, a
 # ### one-argument def conv (b652_record's conv(t)), which a planted `def conv(t):` still meets
 #⟪OVERRIDE checks MARK 02e1cbdc95b7 8 REPAIR (needle)⟫
-    raise SystemExit('### b783`s a probe`s needle (OVERRIDE checks MARK 02e1cbdc95b7 8 REPAIR (needle)) IS A CARRIED STUB (tools/standing/carry.py v1.34.0): written for the act before use -- NOTHING COMPOSED')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the body carried, 1 code lines, stands in the carry`s diff bank
+    toks = ['def _' + P, 'def ' + P, '._' + P, '.' + P, ' ' + P, '(' + P, '=' + P, 'Q.' + 'line_of', 'Q.' + 'guard_absent', 'Q.' + 'append_to']
+    one_arg = re.compile(r'(?m)^\s*def ' + r'conv\(\s*\w+\s*\)')
+    bad = []
+    for f in sorted(os.listdir(T)):
+        if (f.startswith('b783_') and f.endswith('.py')) or f in REPAIRED_TOOLS or f in NEW_TOOLS:   # ### b783, Component 5 (the Edit tool, 2026-12-06, the checks render refusing to compile at 05:4xZ): the carried stub set for the act, b775's body (tools/acts/b775.py :454-:461) with the act's name
+            t = strip_prose(read(os.path.join(T, f)))
+            if any(x in t for x in toks) or one_arg.search(t):
+                bad.append(f)
 #⟪END⟫
 # ### b754, Component 4 (the Edit tool): the closing's counter line with the repeat count beside it (Component 4 of (R364): the counter
 # ### line "CLAIM n, CLOSE m, REPEAT r of t"; v9 row (83): "the closing prints the count of repeats")
@@ -620,7 +627,7 @@ def runner_ok(S):
 # ### b754, Component 4's probe: G-LISTINGS-BEFORE-CLAUSES read no listing -- step zero ran `git -C D:/relay branch -v --merged main --list`
 # ### (12:2xZ, before the first delete), and the needle `branch\s+--merged` takes no flag between the two words; widened to flags before --merged
 #⟪OVERRIDE checks MARK 50e2a7dc436a 1 REPAIR (needle)⟫
-    raise SystemExit('### b783`s a probe`s needle (OVERRIDE checks MARK 50e2a7dc436a 1 REPAIR (needle)) IS A CARRIED STUB (tools/standing/carry.py v1.34.0): written for the act before use -- NOTHING COMPOSED')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the body carried, 1 code lines, stands in the carry`s diff bank
+    S['first_listing_ts'] = _first_ts(cmds, lambda c: re.search(r'branch(?:\s+-[\w-]+)*\s+--merged', c) is not None)   # ### b783, Component 5 (the Edit tool, 2026-12-06, the checks render refusing to compile at 05:4xZ): b775's widened needle (tools/acts/b775.py :505) -- b783 lists no branch by --merged and deletes none ((R393)(15) removes no kernel branch, the worklist's DELETE none), so the arm reads b783 as it stands
 #⟪END⟫
 # ### b754, Component 4's dry composition: v1.27.0's rdn (repair (7)) refuses a missing file, and the record reads three banks the root and the
 # ### close write -- the answers bank, the answer check and the events bank -- before they can exist (the entry's dry composition for the touch
@@ -714,7 +721,11 @@ def runner_ok(S):
 # ### removed; the ledger exclusion unchanged. The arm stands in tools/standing/arms.py's RETIRED and is not in the run list; read so, its
 # ### template line :971 would fire on N3's label of the landed entry (record.tpl :2444, a string naming FINDINGS.md), not edited here
 #⟪OVERRIDE checks MARK 295ca0b779b3 2 REPAIR (needle)⟫
-    raise SystemExit('### b783`s a probe`s needle (OVERRIDE checks MARK 295ca0b779b3 2 REPAIR (needle)) IS A CARRIED STUB (tools/standing/carry.py v1.34.0): written for the act before use -- NOTHING COMPOSED')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the body carried, 1 code lines, stands in the carry`s diff bank
+    # ### b764 to b773, each (the Edit tool): the carried stub's refusal taken out, b763's body kept as it stood (the arm RETIRED);
+    # ### b774 and b775, each (the Edit tool): again, the previous act's two lines as they stood (tools/acts/b774.py :586-:587);
+    # ### b783, Component 5 (the Edit tool, 2026-12-06): again, b775's two lines as they stood (tools/acts/b775.py :602-:603)
+    return bool(n) and '_commands.json' in n and "_dispatch_rows.json' % ACT" in n and 'N2_CONTROLS' in n and '_first_add(' in n \
+        and "_walk.txt' % ACT" in n and '_seal_hashes.json' in n and '_steps.json' in n and 'jl(HASHES)' in n \
 #⟪END⟫
 # ### b754, (R364)(2)(iii): b753's override of G-DELETES-ONE-BRANCH retired, the template's line reading the kept clause through standing.allow.kept_clause in either wording
 # ### b754, Component 7 (the Edit tool), step [5]: the gate banks' route ran the regspec as tools/b754_regspec.py, a file the fold does not
@@ -1939,7 +1950,13 @@ def rebuild_wf_ok(S):
     # ### the carry (defect (x)'s class). b774 CLOSED at relay 7dde8b1e with its closing step row 32599351 and its root 9335a1cb chained
     # ### from 74f285c2 ((R385)(1)); its trail head stands at OPEN_TRAILS :20091, "act two hundred and one, The Lean act of the middle
     # ### cut, under (R384)" (the same cached state's ot, read through the whole mask), the dash typographic as the landed file holds it
-    ('G-PRIOR-CLOSED-PUSHED', 'b782`s trail record on OPEN_TRAILS (:20091) and its root in the chain', lambda S: '### b782 — lane two, act two hundred and one, The Lean act of the middle cut, under (R392)' in S['ot']
+    # ### b783, Component 5 (the Edit tool, 2026-12-06, before any run of the arm): the line above carried b774's head with the act's number
+    # ### moved by each carry from b776 to b782 (defect (x)'s class), naming a head no act wrote. b782 CLOSED at relay 9c19a0d2 with its root
+    # ### 8d421394 chained from 65c3da24 in data/act_roots.txt (:161); OPEN_TRAILS at the papers' 8d3dfa06 holds no trail head of b776 to
+    # ### b782, the last b775's at :20191 (scratch ppgrep783.py, read only, 05:5xZ: the heads "^### b77[3-9]|b78[0-3]" three, b773's, b774's
+    # ### and b775's). The arm asks b782's own head in the form every head takes, "### b782 — lane two", and the template's continuation its
+    # ### root once; it reads the record as it stands and is not loosened: where no head of b782 stands it fails, and is declared on the face
+    ('G-PRIOR-CLOSED-PUSHED', 'b782`s trail record on OPEN_TRAILS (a head "### b782 — lane two"; none written by b776 to b782, the last b775`s at :20191) and its root in the chain (data/act_roots.txt :161)', lambda S: '### b782 — lane two' in S['ot']
 #⟪END⟫
 # ### (carried; b760 moves no main): a main at a sitting tip, its tags unmoved, is not a move against b758's face
 # ### b774, Component 5 (the Edit tool, defect (t)): the command bank's json kept every command whole (record.tpl :612, its mark read by
@@ -12714,6 +12731,38 @@ b782 at its weight and the corrigendum, the price and the ceiling read before th
 # ### below is a later section of its slot than the carried one above it, which fold.py's parse overwrites (its sections a dict); the four
 # ### carried overrides of N5 are retired by name (KEPT, above) and given again below. Every figure is read from a bank by its own lines,
 # ### the reader refusing where the bank does not carry its form; nothing typed but the composer's words
+#⟪SECTION record 1⟫
+    # ### b783, Component 5 (the Edit tool, 2026-12-06, before the route's first run at this act): (R393)(5), (15) -- each of the three
+    # ### kernels b783 built in read from the face just written, its main, its entering main from data/b783_kernel_bases.json (step zero's
+    # ### route) and each tag at its main; SIDE-fano-darkness at main with the tag of (4)(k), the kernel taking no commit; each against
+    # ### b775's face (data/b775_kernels_face.json, the last face: no act from b776 to b782 wrote one), MOVED or unmoved; the other kernels
+    # ### counted unmoved or moved in main and tags against the same face; push-b770-proof kept. The carried section 1 above read b782's
+    # ### face, which b782 never wrote, and said that no kernel took a commit; this section overwrites it in the parse, and it stands unedited
+    kf_ = (jl('%s_kernels_face.json' % ACT) or {}).get('kernels') or {}
+    kb_ = jl('%s_kernel_bases.json' % ACT) or {}
+    k5_ = (jl('b775_kernels_face.json') or {}).get('kernels') or {}
+    own_ = ('SIDE-explicit-formula', 'SIDE-kernel', 'SIDE-lv-conservation', 'SIDE-fano-darkness')
+    if not kf_ or not k5_ or any(k_ not in kf_ or k_ not in kb_ for k_ in own_):
+        raise SystemExit('REFUSED: the kernels face, b775`s face or the kernel bases does not carry the four kernels -- the route reads no '
+                         'kernel it cannot place')
+    cut_ = lambda k_: ', '.join(t_ for t_, c_ in sorted(kf_[k_][1].items()) if c_ == kf_[k_][0]) or 'no tag at it'   # noqa: E731
+    mv_ = lambda k_: ('unmoved' if k_ in k5_ and kf_[k_][0] == k5_[k_][0] else   # noqa: E731
+                      'MOVED from %s' % (k5_[k_][0] if k_ in k5_ else 'a kernel b775`s face does not hold'))
+    new_t_ = lambda k_: sorted(set(kf_[k_][1]) - set((k5_.get(k_) or [None, {}])[1]))   # noqa: E731
+    rest_ = [k_ for k_ in kf_ if k_ not in own_]
+    rest_mv_ = [k_ for k_ in rest_ if k_ not in k5_ or kf_[k_][0] != k5_[k_][0] or kf_[k_][1] != k5_[k_][1]]
+    print('  kernels read: %d (%s; SIDE-fano-darkness at main %s, entering at %s, %s, %s at it, the tags added %s, no commit taken ((15)); '
+          'the other %d kernels against b775`s face: main and tags unmoved %d, moved %s; no tag moved and no kernel branch removed ((15)); '
+          '%s at %s %s; SIDE-dirichlet-mod-24 at main %s, %s)' % (
+              len(ks), '; '.join('%s at main %s, entering at %s, %s, %s at it, the tags added %s' % (
+                  k_, kf_[k_][0], kb_[k_][:7], mv_(k_), cut_(k_), ', '.join(new_t_(k_)) or 'none')
+                  for k_ in own_[:3]),
+              kf_['SIDE-fano-darkness'][0], kb_['SIDE-fano-darkness'][:7], mv_('SIDE-fano-darkness'), cut_('SIDE-fano-darkness'),
+              ', '.join(new_t_('SIDE-fano-darkness')) or 'none',
+              len(rest_), len(rest_) - len(rest_mv_), ', '.join(rest_mv_) or 'none',
+              K.WEIL_BRANCH[0], K.WEIL_BRANCH[1][:8], 'kept' if K.WEIL_BRANCH[0] in (kf_['SIDE-explicit-formula'][2] or []) else 'NOT IN THE FACE`s BRANCHES',
+              kf_['SIDE-dirichlet-mod-24'][0], mv_('SIDE-dirichlet-mod-24')))
+#⟪END⟫
 #⟪SECTION record 3⟫
     b783's form over b783's objects ((R393)(1)-(14); b783, Component 5, the Edit tool, 2026-12-06, where b775's docstring stood): the
     corrigendum's foot and json (1); the price table's foot (3); the second cut's line for each part of (4), its disposition as the bank
