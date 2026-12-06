@@ -13282,7 +13282,7 @@ def _b783_entry(f, S, rep, tot):
         t_ = _b783_title_of(st_)
         if t_ not in by_.setdefault(p_, []):
             by_[p_].append(t_)
-    ex_ = '; '.join('%s’s %s' % (k_, v_.lower()) for k_, v_ in sorted((w_.get('expectations') or {}).items()))
+    ex_ = '; '.join('%s %s' % (k_, v_.lower()) for k_, v_ in sorted((w_.get('expectations') or {}).items()))   # ### b783, Component 5 (the touch read): "N1 holds" as b782's figures give it, where a possessive made "N1’s holds"
     rest_ = [p_ for p_ in B783_PARTS if cut_[p_]['disp'] not in B783_DONE]
     e = ['', _title(), '',
          'b783 took the rows that papers of the deposit set cite as waiting on Lean, in SIDE-explicit-formula, SIDE-kernel and SIDE-lv-conservation, '
