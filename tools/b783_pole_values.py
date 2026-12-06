@@ -196,13 +196,35 @@ def navigator_control():
     rc, out = git(repo, 'grep', '-n', '-F', '-e', 'div_zero', '-e', 'inv_zero', '-e', 'Complex.Gamma_zero', '-e', 'riemannZeta_one', EF_V047, '--', '*.lean')
     hits = [l for l in out.split('\n') if l.strip()]
     files = sorted(set(l.split(':')[1] for l in hits))
-    own = [l for l in hits if not l.split(':')[1].startswith('Vendored/')]
-    ownf = sorted(set(l.split(':')[1] for l in own))
-    exact = 0
-    for l in hits:
-        body = l.split(':', 3)[3] if l.count(':') >= 3 else ''
-        exact += bool(re.search(r'(?<![A-Za-z0-9_\'])(?:[A-Za-z_][A-Za-z0-9_]*\.)*(div_zero|inv_zero|Gamma_zero|riemannZeta_one)(?![A-Za-z0-9_\'])', body))
-    return hits, files, own, ownf, exact
+    four = re.compile(r'(?<![A-Za-z0-9_.\'])((?:[A-Za-z_][A-Za-z0-9_]*\.)*(div_zero|inv_zero|Complex\.Gamma_zero|Gamma_zero|riemannZeta_one))(?![A-Za-z0-9_\'])')
+    uses = []
+    for f in files:
+        rc, text = git(repo, 'show', '%s:%s' % (EF_V047, f))
+        for u in place_uses(text):
+            if u[3] in ('div_zero', 'inv_zero', 'riemannZeta_one') or (u[3] == 'Gamma_zero' and u[2].endswith('Complex.Gamma_zero')):
+                uses.append((f,) + u)
+    return hits, files, uses
+
+
+def navigator_lines(P):
+    hits, files, uses = navigator_control()
+    lines = sorted(set((u[0], u[1]) for u in uses))
+    lf = sorted(set(u[0] for u in uses))
+    own = [x for x in lines if x[0].startswith('SIDEExplicitFormula/')]
+    ownf = sorted(set(x[0] for x in own))
+    ownplaces = sorted(set(u[5] for u in uses if u[0].startswith('SIDEExplicitFormula/')))
+    vend = [x for x in lines if x[0].startswith('Vendored/')]
+    z23 = [x for x in lines if x[0].startswith('Zeta23/')]
+    P('  THE NAVIGATOR`S READ AS A CONTROL ((9): "fourteen lines in nine files, eight of them this laboratory`s own and each inside a proof, the')
+    P('  rest in the vendored files, not read"), at SIDE-explicit-formula %s over every .lean file. As plain strings the four names stand on %d' % (EF_V047, len(hits)))
+    P('  lines in %d files, riemannZeta_one among them as the head of riemannZeta_one_sub; as identifiers, each use placed by this tool:' % len(files))
+    P('  LINES %d IN %d FILES (the navigator: 14 in 9, %s) ; IN SIDEExplicitFormula/ %d LINES IN %d FILES (the navigator`s own: 8, %s), THEIR PLACES %s ;' % (
+        len(lines), len(lf), 'EQUAL' if (len(lines), len(lf)) == (14, 9) else 'NOT EQUAL', len(own), len(ownf),
+        'EQUAL' if len(own) == 8 else 'NOT EQUAL', ', '.join(ownplaces)))
+    P('  THE REST %d LINES: Vendored/ %d, Zeta23/ %d (Zeta23/FromPNTPlus and Zeta23/RvM, the navigator`s "vendored files").' % (
+        len(lines) - len(own), len(vend), len(z23)))
+    for u in uses:
+        P('    %s :%d %s ; %s%s' % (u[0], u[1], u[3], u[5], (' of %s %s' % (u[6], u[7])) if u[6] else ''))
 
 
 def run(revs, write):
@@ -260,15 +282,8 @@ def run(revs, write):
         nuse, counts['body'], counts['type'], counts['comment'], counts['not placed'], len(absent)))
     P('  IN THE TYPE OF A CITED STATEMENT: %d%s' % (len(typed_cited), '' if not typed_cited else ' -- ' + ' ; '.join(
         '%s %s :%d %s (%s)' % (t[0], t[1], t[2], t[3], t[5]['cited']) for t in typed_cited)))
-    hits, files, own, ownf, exact = navigator_control()
     P('')
-    P('  THE NAVIGATOR`S READ AS A CONTROL ((9): "fourteen lines in nine files, eight of them this laboratory`s own and each inside a proof, the')
-    P('  rest in the vendored files, not read"): the four names as plain strings over SIDE-explicit-formula at %s, every .lean file: lines %d in' % (EF_V047, len(hits)))
-    P('  %d files ; outside Vendored/ %d lines in %d files ; inside Vendored/ %d lines in %d files ; lines holding one as an identifier %d.' % (
-        len(files), len(own), len(ownf), len(hits) - len(own), len(files) - len(ownf), exact))
-    for l in hits:
-        parts = l.split(':', 3)
-        P('    %s :%s %s' % (parts[1], parts[2], parts[3].strip()[:110]))
+    navigator_lines(P)
     P('')
     P('### FOOT: each use inside a body stands inside a proof or a definition`s body and not in a statement`s type, and the papers take no line')
     P('### for it ((9)); a use in the type of a cited statement is named above with its paper and row; a use the read cannot place is named as')
