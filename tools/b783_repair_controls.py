@@ -13,6 +13,7 @@ commit must have the commit before it as its first parent, read and printed.
 
   python -X utf8 -u tools/b783_repair_controls.py ROUTE <before> <after|WORKTREE> [--bank]
   python -X utf8 -u tools/b783_repair_controls.py PUSH <before> <after|WORKTREE> [--bank]
+  python -X utf8 -u tools/b783_repair_controls.py PUSH7 <before> <after|WORKTREE> [--bank]
 
 (R393) names no repair key; the key is the row's name in the price table ((2) route). b783, Component 5 (the Edit tool, 2026-12-06): key PUSH,
 the second repair, v1.40.6, on the author's answers of 2026-12-06T19:55:19Z and 20:04:17Z (data/b783_amendments.json row 2; defects (u), (v)):
@@ -329,7 +330,115 @@ def control_push(before, after):
     return L, res.get('BEFORE') == 'FAULT' and res.get('AFTER') == 'CLEAN'
 
 
-CONTROLS = dict(ROUTE=control_route, PUSH=control_push)
+# ================================================================================ [PUSH7] THE BANKS WRITTEN WHOLE BEFORE THE LOCK, v1.40.7
+# ### b783, Component 5 (the Edit tool, 2026-12-06): the third repair, on the author's answer of 2026-12-06T21:30:23.648Z (data/b783_amendments.json
+# ### row 3, condition one): pushcheck reads apart, while the act's face carries no lock block, the banks data/b783_whole_banks.json lists (written
+# ### by tools/b783_wholebanks.py from the tools' routes); events, defects and author answers stay under the rule, a planted rewrite of each shown
+# ### refused. Committed before the repair is written.
+PUSH7_PATHS = ('tools/standing/pushcheck.py', 'tools/standing/VERSION')
+PUSH7_VERSION = 'v1.40.7'
+PUSH7_PROBE = r'''
+import json, os, sys
+snap = sys.argv[1]
+S = os.path.join(snap, 'tools', 'standing')
+p = os.path.join(S, 'pushcheck.py')
+pc = dict(__file__=p, __name__='probe_pushcheck')
+exec(compile(open(p, encoding='utf-8').read(), p, 'exec'), pc)
+class R(object):
+    def __init__(s, rc=0, out=''):
+        s.returncode, s.stdout = rc, out
+FIX = {}
+def fake_git(repo, *a):
+    if a and a[0] == 'rev-parse':
+        return R(0, 'x')
+    if a and a[0] == 'diff':
+        return R(0, '\n'.join('%s\t%s' % sp for sp in FIX['status']))
+    if a and a[0] == 'ls-tree':
+        rev = [x for x in a[1:] if not x.startswith('-') and x != 'data/'][0]
+        return R(0, '\n'.join(sorted(q for r_, q in FIX['blobs'] if r_ == rev)))
+    return R(1, '')
+class FakeSP(object):
+    @staticmethod
+    def run(cmd, **k):
+        rev, path = cmd[4].split(':', 1)
+        b = FIX['blobs'].get((rev, path))
+        return R(0 if b is not None else 128, b if b is not None else b'')
+pc['_git'] = fake_git
+pc['subprocess'] = FakeSP
+F = 'data/b783_registration_2026-12-05.txt'
+J = 'data/b783_whole_banks.json'
+W, U = 'data/b783_reg_gate.txt', 'data/b783_second_cut.txt'
+E, DF, AA = 'data/b783_events.txt', 'data/b783_defects.txt', 'data/b783_author_answers.txt'
+LOCK = b'\n=====\n### THE REGISTRATION LOCK (emitted by tools/reg_seal.py; do not retype).\n### bytes locked : 1\n=====\n'
+P1, P2 = b'the bank as pushed\nrow\n', b'the bank written again\nrow\n'
+LIST = json.dumps(dict(whole=[W, E, DF, AA, 'data/b784_reg_gate.txt', 'data/b783_x/y.txt'])).encode('utf-8')   # ### the three planted in the list
+def fx(st, extra, fb=P1, fh=P2, lst=LIST):
+    b = {('B', F): fb, ('H', F): fh}
+    if lst is not None:
+        b[('H', J)] = lst
+    b.update(extra)
+    return st, b
+CASES = [('listed_rewritten_unlocked', 'b783', fx([('M', W)], {('B', W): P1, ('H', W): P2})),
+         ('listed_appended_unlocked', 'b783', fx([('M', W)], {('B', W): P1, ('H', W): P1 + b'more\n'})),
+         ('listed_rewritten_head_locked', 'b783', fx([('M', W)], {('B', W): P1, ('H', W): P2}, fh=P2 + LOCK)),
+         ('listed_rewritten_base_locked', 'b783', fx([('M', W)], {('B', W): P1, ('H', W): P2}, fb=P1 + LOCK, fh=P1 + LOCK)),
+         ('listed_deleted', 'b783', fx([('D', W)], {('B', W): P1})),
+         ('listed_no_list_at_head', 'b783', fx([('M', W)], {('B', W): P1, ('H', W): P2}, lst=None)),
+         ('unlisted_rewritten', 'b783', fx([('M', U)], {('B', U): P1, ('H', U): P2})),
+         ('events_planted_rewritten', 'b783', fx([('M', E)], {('B', E): P1, ('H', E): P2})),
+         ('defects_planted_rewritten', 'b783', fx([('M', DF)], {('B', DF): P1, ('H', DF): P2})),
+         ('answers_planted_rewritten', 'b783', fx([('M', AA)], {('B', AA): P1, ('H', AA): P2})),
+         ('events_appended', 'b783', fx([('M', E)], {('B', E): P1, ('H', E): P1 + b'one more row\n'})),
+         ('another_acts_bank', 'b784', fx([('M', 'data/b784_reg_gate.txt')], {('B', 'data/b784_reg_gate.txt'): P1, ('H', 'data/b784_reg_gate.txt'): P2}))]
+push = {}
+for name, act, (st, blobs) in CASES:
+    FIX['status'], FIX['blobs'] = st, blobs
+    push[name] = st[0][1] in pc['rewritten']('R', act, 'B', 'H')
+OF = {('B', F): P1, ('H', F): P2}
+OLD = [('face_rewritten_unlocked', [('M', F)], {('B', F): P1, ('H', F): P2}),
+       ('face_locked_rewritten', [('M', F)], {('B', F): P1, ('H', F): P2 + LOCK}),
+       ('bank_rewritten', [('M', E)], {('B', E): P1, ('H', E): P2})]
+old = {}
+for name, st, blobs in OLD:
+    FIX['status'], FIX['blobs'] = st, blobs
+    old[name] = st[0][1] in pc['rewritten']('R', 'b783', 'B', 'H')
+print(json.dumps(dict(push=push, old=old, whole_listed='whole_listed' in pc, face_locked='face_locked' in pc, never_apart='never_apart' in pc)))
+'''
+PUSH7_WANT = dict(listed_rewritten_unlocked=False, listed_appended_unlocked=False, listed_rewritten_head_locked=True, listed_rewritten_base_locked=True,
+                  listed_deleted=True, listed_no_list_at_head=True, unlisted_rewritten=True, events_planted_rewritten=True, defects_planted_rewritten=True,
+                  answers_planted_rewritten=True, events_appended=False, another_acts_bank=True)
+PUSH7_OLD_WANT = dict(face_rewritten_unlocked=False, face_locked_rewritten=True, bank_rewritten=True)
+
+
+def control_push7(before, after):
+    """v1.40.7, the author's answer of 2026-12-06T21:30:23.648Z (data/b783_amendments.json row 3): tools/standing/pushcheck.py's rewritten() over
+    twelve fixture cases, its git calls served by the probe's fixtures, the act's list at the head holding a listed bank, the three banks under the
+    rule planted in it, another act's bank and a path outside data/<act>_*.txt: a listed bank rewritten while the face is unlocked, appended, rewritten
+    with the face locked at the head, with it locked at the base, removed, rewritten with no list at the head; an unlisted bank rewritten; the events,
+    the defects and the author answers each rewritten though planted in the list; the events appended; another act's bank. Beside them three of
+    v1.40.6's cases (the face rewritten while unlocked, the face locked over another pushed form, a bank rewritten). FAULT: the listed bank rewritten
+    while the face is unlocked refused. CLEAN: that bank and the appends read apart or passing, the ten others refused (PUSH7_WANT), v1.40.6's three as
+    they were (PUSH7_OLD_WANT), whole_listed, face_locked and never_apart present; VERSION v1.40.7."""
+    L, res = [], {}
+    for name, rev, got, j, ver in two_revisions(PUSH7_PATHS, before, after, PUSH7_PROBE, 'b783push7_'):
+        if 'error' in j:
+            L.append('  %s (%s): THE PROBE FAILED: %s' % (name, rev[:8], j['error']))
+            res[name] = None
+            continue
+        rr = lambda v: 'REFUSED' if v else 'CLEAR'
+        L.append('  %s (relay %s, VERSION %s): the files %s' % (name, rev[:8], ver, ', '.join('%s %s' % (p, 'present' if ok else 'ABSENT') for p, ok in got)))
+        L.append('    (push7)    pushcheck.rewritten: %s' % ' ; '.join('%s %s' % (k, rr(j['push'].get(k))) for k in PUSH7_WANT))
+        L.append('    (v1.40.6)  %s ; whole_listed %s, face_locked %s, never_apart %s' % (
+            ' ; '.join('%s %s' % (k, rr(j['old'].get(k))) for k in PUSH7_OLD_WANT), j['whole_listed'], j['face_locked'], j['never_apart']))
+        fault = j['push'].get('listed_rewritten_unlocked') is True
+        clean = (j['push'] == PUSH7_WANT and j['old'] == PUSH7_OLD_WANT and j['whole_listed'] and j['face_locked'] and j['never_apart']
+                 and ver == PUSH7_VERSION)
+        L.append('    %s: %s' % (name, 'THE FAULT READ' if fault else ('CLEAN' if clean else 'NEITHER: NOT CLEAN AND NO FAULT READ')))
+        res[name] = 'FAULT' if fault else ('CLEAN' if clean else 'NEITHER')
+    return L, res.get('BEFORE') == 'FAULT' and res.get('AFTER') == 'CLEAN'
+
+
+CONTROLS = dict(ROUTE=control_route, PUSH=control_push, PUSH7=control_push7)
 
 
 def main(argv):

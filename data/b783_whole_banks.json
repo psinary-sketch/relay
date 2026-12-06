@@ -1,0 +1,386 @@
+{
+ "act": "b783",
+ "at": "2026-12-06T21:48:01Z",
+ "head": "9df18c3b619a6f029a24d0028a347502e2588399",
+ "whole": [
+  "data/b783_address_scan.txt",
+  "data/b783_card.txt",
+  "data/b783_carry_address_scan.txt",
+  "data/b783_carry_prepaths.txt",
+  "data/b783_carry_worklist.txt",
+  "data/b783_census_stepzero.txt",
+  "data/b783_citation_check.txt",
+  "data/b783_closing_dry.txt",
+  "data/b783_commands.txt",
+  "data/b783_faces_census_stepzero.txt",
+  "data/b783_fano_prints.txt",
+  "data/b783_ferry_scan.txt",
+  "data/b783_guard_dry.txt",
+  "data/b783_hook_control.txt",
+  "data/b783_intake.txt",
+  "data/b783_orders.txt",
+  "data/b783_pathrefusal.txt",
+  "data/b783_pins_stepzero.txt",
+  "data/b783_pole_values.txt",
+  "data/b783_prelock.txt",
+  "data/b783_readfirst.txt",
+  "data/b783_reg_gate.txt",
+  "data/b783_reg_termscan.txt",
+  "data/b783_registration_2026-12-05.txt",
+  "data/b783_regspec_run.txt",
+  "data/b783_report_dry.txt",
+  "data/b783_reproduce.txt",
+  "data/b783_root_banks_dry.txt",
+  "data/b783_scores_dry.txt",
+  "data/b783_standing_figures.txt"
+ ],
+ "under_the_rule": [
+  "data/b783_events.txt",
+  "data/b783_defects.txt",
+  "data/b783_author_answers.txt"
+ ],
+ "rows": [
+  {
+   "bank": "data/b783_address_scan.txt",
+   "mode": "WHOLE",
+   "route": "tools/b783_address_scan.py",
+   "note": "before the lock the run written whole; after it, the post-lock bank appended"
+  },
+  {
+   "bank": "data/b783_card.txt",
+   "mode": "WHOLE",
+   "route": "tools/standing/card.py",
+   "note": ""
+  },
+  {
+   "bank": "data/b783_carry_address_scan.txt",
+   "mode": "WHOLE",
+   "route": "tools/standing/carry.py",
+   "note": ""
+  },
+  {
+   "bank": "data/b783_carry_prepaths.txt",
+   "mode": "WHOLE",
+   "route": "tools/standing/carry.py",
+   "note": ""
+  },
+  {
+   "bank": "data/b783_carry_worklist.txt",
+   "mode": "WHOLE",
+   "route": "tools/standing/carry.py",
+   "note": ""
+  },
+  {
+   "bank": "data/b783_census_stepzero.txt",
+   "mode": "WHOLE",
+   "route": "tools/standing/fold/record.tpl",
+   "note": "runb"
+  },
+  {
+   "bank": "data/b783_faces_census_stepzero.txt",
+   "mode": "WHOLE",
+   "route": "tools/standing/fold/record.tpl",
+   "note": "runb"
+  },
+  {
+   "bank": "data/b783_pins_stepzero.txt",
+   "mode": "WHOLE",
+   "route": "tools/standing/fold/record.tpl",
+   "note": "runb"
+  },
+  {
+   "bank": "data/b783_reg_termscan.txt",
+   "mode": "WHOLE",
+   "route": "tools/standing/fold/record.tpl",
+   "note": "runb"
+  },
+  {
+   "bank": "data/b783_regspec_run.txt",
+   "mode": "WHOLE",
+   "route": "tools/standing/fold/record.tpl",
+   "note": "runb"
+  },
+  {
+   "bank": "data/b783_root_banks_dry.txt",
+   "mode": "WHOLE",
+   "route": "tools/standing/fold/record.tpl",
+   "note": "put_txt"
+  },
+  {
+   "bank": "data/b783_scores_dry.txt",
+   "mode": "WHOLE",
+   "route": "tools/standing/fold/record.tpl",
+   "note": "put_txt"
+  },
+  {
+   "bank": "data/b783_guard_dry.txt",
+   "mode": "WHOLE",
+   "route": "tools/standing/fold/record.tpl",
+   "note": "put_txt"
+  },
+  {
+   "bank": "data/b783_standing_figures.txt",
+   "mode": "WHOLE",
+   "route": "tools/standing/fold/record.tpl",
+   "note": "put_txt"
+  },
+  {
+   "bank": "data/b783_commands.txt",
+   "mode": "WHOLE",
+   "route": "tools/acts/b783.py",
+   "note": "put_txt, the act module`s override"
+  },
+  {
+   "bank": "data/b783_citation_check.txt",
+   "mode": "WHOLE",
+   "route": "tools/standing/fold/citation.tpl",
+   "note": ""
+  },
+  {
+   "bank": "data/b783_ferry_scan.txt",
+   "mode": "WHOLE",
+   "route": "tools/standing/fold/citation.tpl",
+   "note": ""
+  },
+  {
+   "bank": "data/b783_closing_dry.txt",
+   "mode": "WHOLE",
+   "route": "tools/standing/fold/closing.tpl",
+   "note": ""
+  },
+  {
+   "bank": "data/b783_reg_gate.txt",
+   "mode": "WHOLE",
+   "route": "tools/standing/fold/reg_gate.tpl",
+   "note": ""
+  },
+  {
+   "bank": "data/b783_prelock.txt",
+   "mode": "WHOLE",
+   "route": "tools/standing/prelock.py",
+   "note": ""
+  },
+  {
+   "bank": "data/b783_report_dry.txt",
+   "mode": "WHOLE",
+   "route": "tools/standing/reportdry.py",
+   "note": ""
+  },
+  {
+   "bank": "data/b783_readfirst.txt",
+   "mode": "WHOLE",
+   "route": "tools/standing/readfirst.py",
+   "note": ""
+  },
+  {
+   "bank": "data/b783_intake.txt",
+   "mode": "WHOLE",
+   "route": "tools/standing/intake.py",
+   "note": ""
+  },
+  {
+   "bank": "data/b783_orders.txt",
+   "mode": "WHOLE",
+   "route": "tools/standing/orders.py",
+   "note": ""
+  },
+  {
+   "bank": "data/b783_hook_control.txt",
+   "mode": "WHOLE",
+   "route": "tools/standing/hook.py",
+   "note": ""
+  },
+  {
+   "bank": "data/b783_pathrefusal.txt",
+   "mode": "WHOLE",
+   "route": "tools/b783_prepaths.py",
+   "note": ""
+  },
+  {
+   "bank": "data/b783_fano_prints.txt",
+   "mode": "WHOLE",
+   "route": "tools/b783_fano.py",
+   "note": ""
+  },
+  {
+   "bank": "data/b783_pole_values.txt",
+   "mode": "WHOLE",
+   "route": "tools/b783_pole_values.py",
+   "note": ""
+  },
+  {
+   "bank": "data/b783_reproduce.txt",
+   "mode": "WHOLE",
+   "route": "tools/research/reproduce.py",
+   "note": "the bank named by the run`s argument"
+  },
+  {
+   "bank": "data/b783_registration_2026-12-05.txt",
+   "mode": "WHOLE",
+   "route": "tools/b783_face.py",
+   "note": "the face; read apart before its lock since v1.40.6 (face_apart)"
+  },
+  {
+   "bank": "data/b783_axiom_prints.txt",
+   "mode": "ONCE",
+   "route": "tools/b783_prints.py",
+   "note": ""
+  },
+  {
+   "bank": "data/b783_cells.txt",
+   "mode": "ONCE",
+   "route": "tools/b783_cells.py",
+   "note": ""
+  },
+  {
+   "bank": "data/b783_closeline.txt",
+   "mode": "ONCE",
+   "route": "tools/b783_closeline.py",
+   "note": ""
+  },
+  {
+   "bank": "data/b783_ledgers.txt",
+   "mode": "ONCE",
+   "route": "tools/b783_ledgers.py",
+   "note": ""
+  },
+  {
+   "bank": "data/b783_print_names.txt",
+   "mode": "ONCE",
+   "route": "tools/b783_printnames.py",
+   "note": ""
+  },
+  {
+   "bank": "data/b783_sources.txt",
+   "mode": "ONCE",
+   "route": "tools/b783_sources.py",
+   "note": ""
+  },
+  {
+   "bank": "data/b783_sources_find.txt",
+   "mode": "ONCE",
+   "route": "tools/b783_sources.py",
+   "note": ""
+  },
+  {
+   "bank": "data/b783_price.txt",
+   "mode": "ONCE",
+   "route": "tools/b783_price.py",
+   "note": ""
+  },
+  {
+   "bank": "data/b783_whole_banks.txt",
+   "mode": "ONCE",
+   "route": "tools/b783_wholebanks.py",
+   "note": "this tool`s own bank"
+  },
+  {
+   "bank": "data/b783_lockgate_notes.txt",
+   "mode": "ONCE",
+   "route": "tools/b378_lockgate.py",
+   "note": "untracked until the lock; run_clock takes the next number"
+  },
+  {
+   "bank": "data/b783_address_scan_commits.txt",
+   "mode": "APPEND",
+   "route": "tools/standing/act.py",
+   "note": "read apart already (post_lock_appended)"
+  },
+  {
+   "bank": "data/b783_author_words_preseal.txt",
+   "mode": "APPEND",
+   "route": "tools/standing/append.py",
+   "note": "read apart already (post_lock_appended)"
+  },
+  {
+   "bank": "data/b783_ceiling.txt",
+   "mode": "APPEND",
+   "route": "tools/b783_ceiling.py",
+   "note": "the first reading kept as pushed, or nothing written"
+  },
+  {
+   "bank": "data/b783_controls_control.txt",
+   "mode": "APPEND",
+   "route": "tools/b783_controls.py",
+   "note": ""
+  },
+  {
+   "bank": "data/b783_needle_calls.txt",
+   "mode": "APPEND",
+   "route": "tools/standing/needle.py",
+   "note": ""
+  },
+  {
+   "bank": "data/b783_repair_controls.txt",
+   "mode": "APPEND",
+   "route": "tools/b783_repair_controls.py",
+   "note": "the act`s own tool; the template`s three record routes writing the name whole (record.tpl put_txt) are other acts` controls, not run at this act"
+  },
+  {
+   "bank": "data/b783_standing_dry.txt",
+   "mode": "APPEND",
+   "route": "tools/standing/standingdry.py",
+   "note": "since v1.40.6"
+  },
+  {
+   "bank": "data/b783_ferry.txt",
+   "mode": "HAND",
+   "route": "data/b783_events.txt",
+   "note": ""
+  },
+  {
+   "bank": "data/b783_texts.txt",
+   "mode": "HAND",
+   "route": "data/b783_events.txt",
+   "note": ""
+  },
+  {
+   "bank": "data/b783_misses.txt",
+   "mode": "HAND",
+   "route": "data/b783_events.txt",
+   "note": ""
+  },
+  {
+   "bank": "data/b783_stepzero.txt",
+   "mode": "HAND",
+   "route": "data/b783_events.txt",
+   "note": ""
+  },
+  {
+   "bank": "data/b783_corrigendum.txt",
+   "mode": "HAND",
+   "route": "data/b783_events.txt",
+   "note": ""
+  },
+  {
+   "bank": "data/b783_touch.txt",
+   "mode": "HAND",
+   "route": "data/b783_events.txt",
+   "note": ""
+  },
+  {
+   "bank": "data/b783_second_cut.txt",
+   "mode": "HAND",
+   "route": "data/b783_events.txt",
+   "note": "its lines written by the seat at each part`s read"
+  },
+  {
+   "bank": "data/b783_events.txt",
+   "mode": "UNDER THE RULE",
+   "route": "data/b783_events.txt",
+   "note": "the author`s word"
+  },
+  {
+   "bank": "data/b783_defects.txt",
+   "mode": "UNDER THE RULE",
+   "route": "data/b783_defects.txt",
+   "note": "the author`s word"
+  },
+  {
+   "bank": "data/b783_author_answers.txt",
+   "mode": "UNDER THE RULE",
+   "route": "tools/standing/rootprompt.py",
+   "note": "the author`s word"
+  }
+ ]
+}
