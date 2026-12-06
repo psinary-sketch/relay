@@ -42,15 +42,15 @@ V047 = 'f1bb361f'
 
 # ### (7): the part, the paper's file at the gated root, the anchors of the clause, the change the clause gives (its words, cut short)
 CELLS = [
-    ('(4)(a) row 12', 'THE_RESIDUE_OF_RH_v2_4.md', [r'NontrivialZeroExistsInStrip'], '(4)(a): says the premise is compiled in SIDE-explicit-formula'),
-    ('(4)(a) row 12', 'PATHS_TO_THE_CRITICAL_LINE_v1_4.md', [r'NontrivialZeroExistsInStrip'], '(4)(a): says the premise is compiled in SIDE-explicit-formula'),
+    ('(4)(a) row 12', 'THE_RESIDUE_OF_RH_v2_4.md', [r'NontrivialZeroExistsInStrip', r'zero strictly inside the strip', r'zero inside the strip'], '(4)(a): says the premise is compiled in SIDE-explicit-formula'),
+    ('(4)(a) row 12', 'PATHS_TO_THE_CRITICAL_LINE_v1_4.md', [r'NontrivialZeroExistsInStrip', r'nontrivial zero exists in the strip', r'a zero in the strip'], '(4)(a): says the premise is compiled in SIDE-explicit-formula'),
     ('(4)(b) row 13', 'THE_RESIDUE_OF_RH_v2_4.md', [r'inequalityToPositivity', r'residue_irreducible'], '(4)(b): cites the restated form, resting on row 12, the three finite-range premises, the decomposition and Li`s criterion'),
     ('(4)(c) row 8', 'THE_RESIDUE_OF_RH_v2_4.md', [r'written reading', r'neither clause alone'], '(4)(c): says "compiled" of the reading'),
     ('(4)(c) row 8', 'PATHS_TO_THE_CRITICAL_LINE_v1_4.md', [r'written reading', r'neither clause alone'], '(4)(c): says "compiled" of the reading'),
     ('(4)(d) row 14', 'THE_UNCONDITIONAL_SURROUND_v1_3.md', [r'completedRiemannZeta₀', r'SIDEBridge\.', r'not compiled at the tag'], '(4)(d): cites SIDEBridgeAtZeta; its sentence that the form is not compiled at the tag leaves'),
     ('(4)(e) row 10', 'Seven_Mechanism_Classes_v5_0.md', [r'all_pairs_excluded', r'kappa_product_formula', r'kappa_distributive'], '(4)(e): names both beside all_pairs_excluded, the Status cell reading the silence derived for rationals and integers, the pairs statement taking it by definition'),
     ('(4)(e) row 10', 'A_Place_to_Stand_v7_1.md', [r'all_pairs_excluded', r'kappa_product_formula', r'kappa_distributive'], '(4)(e): as above'),
-    ('(4)(e) row 10', 'Spectral_Inertness_v3_1.md', [r'all_pairs_excluded', r'kappa_product_formula', r'kappa_distributive', r'product_formula_kappa_zero'], '(7): row 10'),
+    ('(4)(e) row 10', 'Spectral_Inertness_v3_1.md', [r'all_pairs_excluded', r'kappa_product_formula', r'kappa_distributive', r'product_formula_kappa_zero', r'adelic_norm_cpow_eq_one', r'\bP4b\b'], '(7): row 10, beside the complex exponent of the product formula'),
     ('(4)(f) row 11', 'Exhaustive_Enumeration_v3_1.md', [r'^## .*Method', r'Euclid', r'regular solid', r'Platonic'], '(4)(f): one sentence in The Method and one Correspondence row; arithmetic, no polyhedron constructed'),
     ('(4)(g) Theorem A', 'THE_RESIDUE_OF_RH_v2_4.md', [r'Appendix A', r'VerifiedZerosTo', r'finite-range', r'finite range'], '(4)(g) not begun: the written proof stands, the cell does not change'),
     ('(4)(g) Theorem A', 'BALANCE_AND_POSITIVITY_v1_0_1.md', [r'finite-range', r'finite range', r'VerifiedZerosTo', r'Theorem A'], '(4)(g) not begun: the cell does not change'),
@@ -104,11 +104,21 @@ def decl_at(repo, rev, path, last):
     return [i + 1 for i, l in enumerate(t.split(NL)) if rx.search(l)]
 
 
+def disp_of(sc, key):
+    """the part's disposition in data/b783_second_cut.txt: the capitals after the first colon of its line, to its first full stop."""
+    m = re.search(r'^  %s [^:]*: ([A-Z][A-Z ,=0-9]+?)[.:]' % re.escape(key), sc, re.M)
+    return m.group(1).strip() if m else 'NOT IN THE BANK'
+
+
 def prints_of(axioms_text, full):
     """the print line's axioms for full in the run's axioms file, or None."""
-    for l in axioms_text.split(NL):
+    ls = axioms_text.split(NL)
+    for i, l in enumerate(ls):
         if l.startswith("'%s' depends on axioms:" % full):
-            return l.split(':', 1)[1].strip()
+            s, j = l.split(' depends on axioms:', 1)[1].strip(), i + 1
+            while ']' not in s and j < len(ls):    # ### Lean wraps a long list onto the lines after
+                s, j = s + ' ' + ls[j].strip(), j + 1
+            return ' '.join(s.split())
         if l.startswith("'%s' does not depend on any axioms" % full):
             return '[] (none)'
     return None
@@ -131,9 +141,7 @@ def read(efr, skr, lvr, run, bank=False):
     out.append('## (7) THE CELLS: part | paper | read at | the part`s disposition (data/b783_second_cut.txt) | each anchor: its yield and its lines | the change, the clause`s')
     nf = 0
     for part, f, pats, change in CELLS:
-        key = part.split()[0]
-        m = re.search(r'^  %s [^:]*: ([A-Z][A-Z ,]+?)[.:]' % re.escape(key), sc, re.M)
-        disp = m.group(1).strip() if m else 'NOT IN THE BANK'
+        disp = disp_of(sc, part.split()[0])
         if f not in P:
             out.append('  %s | %s | NOT INSIDE THE GATED REPOSITORY | %s | - | %s' % (part, f, disp, change))
             nf += 1
@@ -152,11 +160,9 @@ def read(efr, skr, lvr, run, bank=False):
     # ### (8a)
     efrepo = PN.kdir(EF)
     files = tree(efrepo, revs[EF])
-    ax = ''
-    try:
-        ax = io.open(C._f(C._art('EF', run), 'axioms.txt'), encoding='utf-8', errors='replace').read()
-    except Exception as e:    # noqa: BLE001
-        out.append('### the run`s axioms file not read: %s' % type(e).__name__)
+    ax = C._f(C._art('EF', run), 'axioms.txt').replace('\r', '')    # ### _f returns the file's text ('' where it stands not)
+    if not ax:
+        out.append('### the run`s axioms file NOT READ: no print below is a reading')
     out.append('## (8a) THE FACT ITEMS: item | paper | name | full name | file | the clause`s line | the declaration`s line at %s | the file`s .lean diff from v0.47 | the print at run %s' % (revs[EF][:8], run))
     nitems, nread = 0, 0
     for item, paper, names in FACTS:
@@ -178,7 +184,7 @@ def read(efr, skr, lvr, run, bank=False):
             nread += 1 if ok else 0
             out.append('  %s | %s | %s | %s | %s | :%s | %s | %s | %s%s' % (
                 item, paper, last, ' ; '.join(fulls) or 'NO FULL NAME', fp, line, ', '.join(':%d' % x for x in dl) or 'NONE',
-                diff or 'NONE', pr or 'NOT A TARGET OF THE RUN', '' if ok else ' | NOT AT THE CLAUSE`S LINE, FOR THE HAND READ'))
+                diff or 'NONE', pr or ('NOT A TARGET OF THE RUN' if ax else 'THE AXIOMS FILE NOT READ'), '' if ok else ' | NOT AT THE CLAUSE`S LINE, FOR THE HAND READ'))
     out.append('  FACT NAMES %d ; READ AT THE CLAUSE`S LINE (or found where the clause gives none) %d ; each item carried to its paper`s next edition as one line of OPEN_TRAILS ((8a))' % (nitems, nread))
     out.append('')
     # ### (9)
@@ -215,6 +221,15 @@ def controls():
     case('anchor lines: two hits of a phrase, one of another', lambda: anchor_lines('a X\nb\nc X Y\n', [r'X', r'Y']) == [('X', 2, [1, 3]), ('Y', 1, [3])])
     case('prints_of: a depends line and a none line', lambda: prints_of("'A.b' depends on axioms: [propext]\n'C' does not depend on any axioms\n", 'A.b') == '[propext]'
          and prints_of("'C' does not depend on any axioms\n", 'C') == '[] (none)' and prints_of("'A.bc' depends on axioms: [x]\n", 'A.b') is None)
+    case('prints_of: a list wrapped onto the next line, joined', lambda: prints_of(
+        "'A.b' depends on axioms: [propext,\n  Classical.choice,\n  Quot.sound]\n'C' does not depend on any axioms\n", 'A.b') == '[propext, Classical.choice, Quot.sound]')
+    case('disp_of: a disposition holding "N = 1", a plain one, a part not in the bank', lambda: disp_of(
+        '  (4)(c) ROW 8, X-y: COMPILED, BOTH PARTS, AT N = 1. The file\n  (4)(a) ROW 12, X: COMPILED. The\n', '(4)(c)') == 'COMPILED, BOTH PARTS, AT N = 1'
+        and disp_of('  (4)(a) ROW 12, X: COMPILED. The\n', '(4)(a)') == 'COMPILED' and disp_of('  (4)(a) ROW 12, X: COMPILED.\n', '(4)(b)') == 'NOT IN THE BANK')
+    case('LIVE: every part of CELLS finds its disposition in data/b783_second_cut.txt', lambda: all(
+        disp_of(io.open(os.path.join(D, 'b783_second_cut.txt'), encoding='utf-8').read(), p.split()[0]) != 'NOT IN THE BANK' for p, _f, _a, _c in CELLS))
+    case('LIVE: the prints run 47598596941`s axioms read, barrier_at_zeta printed in it', lambda: prints_of(
+        C._f(C._art('EF', '47598596941'), 'axioms.txt').replace('\r', ''), 'SIDEExplicitFormula.Schema.Barrier.barrier_at_zeta') is not None)
     case('by_ending: a unique ending, not a part-word', lambda: by_ending(['X/Schema/Dedekind.lean', 'X/Schema/NotDedekind.lean'], 'Schema/Dedekind.lean') == ['X/Schema/Dedekind.lean'])
     case('LIVE: dedekind_instance declared in SIDE-explicit-formula at v0.47 at :50', lambda: 50 in decl_at(
         PN.kdir(EF), V047, [p for p in tree(PN.kdir(EF), V047) if p.endswith('/Schema/Dedekind.lean')][0], 'dedekind_instance'))
