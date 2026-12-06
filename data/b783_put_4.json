@@ -1,0 +1,22 @@
+{
+ "act": "b783",
+ "at": "2026-12-06T21:28:29Z",
+ "composed": "check_hand over each question, entry_unbacked over each option",
+ "questions": [
+  {
+   "header": "Lock route",
+   "multiSelect": false,
+   "question": "The lock gate refused b783's lock at 21:19Z on one reading alone: (R358)(3)(iii) has a standing repair land with its version before the act's first gate commit (tools/standing/repaircommits.py :38-:67), b783's being ffbed07d at 19:38Z, and v1.40.6 landed at 1d53344b at 20:21Z on your answers, whose options said 'before the lock' and did not name that rule (relay data/b783_events.txt (164)). The gated push then refused at 21:24Z and pushed nothing: seven of the gate's banks, pushed at 96c09d22, were written again whole by the gate's next run, and the lock gate reads them by the act's name alone, so a suffixed copy would be read by no gate (events (165)). The relay's remote stands at 96c09d22; the banks this question cites stand at the local relay, c6b77b92, not at the remote. The hook reads the act as locked while the refused lock gate's untracked bank stands, so the defects bank takes no row until it is removed. Nothing is locked. How should the close go on?",
+   "options": [
+    {
+     "label": "Lift for v1.40.6, repair v1.40.7 (Recommended)",
+     "description": "An amendment row 3 banks your word: the lock gate's late-repair reading is lifted, in the act module's override of the lock gate's template alone, for the commits of v1.40.6 and v1.40.7, each named, every other late commit to tools/standing/ still refused and a planted one shown refused; and v1.40.7, with its control, has pushcheck read apart, while the face carries no lock block, the seven gate banks the gate's routes write whole, as v1.40.6 reads the face. The refused lock gate's two untracked banks are removed, defects (x) and (y) lettered, the face, the gate and its banks run again, the relay pushed, then the lock."
+    },
+    {
+     "label": "Hold the close for a ruling",
+     "description": "Nothing is locked or pushed and no standing file is written. The act stands at its gate with the relay's remote at 96c09d22 and its later commits local, and events (164) and (165) go to the navigator for a ruling on (R358)(3)(iii) and on the pushed-bank rule against the gate's own banks before the lock."
+    }
+   ]
+  }
+ ]
+}
