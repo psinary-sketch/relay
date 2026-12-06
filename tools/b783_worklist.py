@@ -829,6 +829,7 @@ B756_RULES = ('data/b756_rules.txt', '0a151012')   # ### the rule this act works
 RULES_COMMITS = ()
 C1_CEILING = ''      # ### b783 (R393)(3): the ceiling read, 14 hours from the opening row, the last part of (4) begun by hour 9, Theorem A and the barrier built last each within the share the price table sets; set when banked
 C1_CEILING = '03c0983a'      # ### b783, Component 5 (the Edit tool, 2026-12-06): data/b783_ceiling.txt by tools/b783_ceiling.py (committed at 1eaf8b73 before its first run; banked 05:18:34Z, controls 11 of 11, SPENT 6.16 h, the close past the 14 h), committed at relay 03c0983a (step 45); set again where the read is banked again before the lock
+C1_CEILING = '56c4f008'      # ### b783, Component 5 (the Edit tool, 2026-12-06, after the touch read): the ceiling read again before the lock by tools/b783_ceiling.py --append (committed at db0c0455 before its run; 15:17:11Z, controls 15 of 15, SPENT 16.14 h, IDLE 4.95 h beside the ceiling as the author's word of 2026-12-06 orders), appended beneath the first reading of 03c0983a and committed at relay 56c4f008 (step 61), data/b783_events.txt (127)
 C1_CEILING_B775A = '982274df'      # ### b775 (R385)(3): the ceiling read before the lock, 40 hours from the opening row and the hour-20 rule, data/b775_ceiling.txt by scratch ceil775.py (19:55:20Z, controls 11 of 11), WITHIN THE CEILING, committed at relay 982274df (step 110); set at Component 4 by the Edit tool, and set again where the read is banked again before the lock
 C1_CEILING_B774A = '5d0ed931'      # ### b774 (R384)(3): the ceiling read before the lock, 36 hours from the opening row and the hour-16 rule, data/b774_ceiling.txt by scratch ceil774.py (18:29:32Z, controls 9 of 9), WITHIN THE CEILING, committed at relay 5d0ed931 (step 50); set at Component 4 by the Edit tool after the act part's probe at 20:16:54Z withheld G-DERIVATION-GRADED on it, and set again where the read is banked again before the lock
 C1_CEILING_B770 = '7bdb8198'      # ### b770 (R380)(3), Component 5 (the Edit tool): the ceiling read before the lock, data/b770_ceiling.txt, WITHIN THE CEILING, the close read at 22.69 h from the opening row at b768's 4.85 h from its lock (step 62, 06:27:06Z; scratch ceil770.py, its controls 7 of 7); its readers read first (scratch grep770.py, 06:21:40Z): checks 34 :1333-:1337 (the bank's blob at this commit and its last commit, its foot), record 4 :2318-:2320, the entry :5340 and the report :8568, the four set to b768 at this commit where the carried form read b769
@@ -1093,6 +1094,12 @@ CHAIN = (('rows_sz', '55815e8b'), ('corr', 'd87f6d0a'), ('rows_corr', '26f6056b'
          ('closeline_tool', 'c7cfdfdf'), ('closeline_tool2', '93362738'), ('closeline_banks', '99d17aa2'), ('rows_closeline', '86b1b545'),
          ('ev_85', 'c6a42fba'), ('rows_ev85', 'ab589d99'), ('record_block', '026df707'), ('ceiling_tool', '1eaf8b73'), ('ceiling', '03c0983a'),
          ('kernels_rec', '5a2eff33'), ('kernels_face', 'e7d00a41'))
+# ### b783, Component 5 (the Edit tool, 2026-12-06, after the ceiling read again): the sixteen relay commits after e7d00a41 appended from
+# ### git log --reverse e7d00a41..HEAD (15:2xZ, read only), each key worded from its subject, the step-rows commits among them
+CHAIN = CHAIN + (('chain', '37e21556'), ('needles_face_tool', 'cd7d8586'), ('ports_a2', '4371093e'), ('reproduce', 'a3d23fd0'),
+                 ('ports_c', '759b8942'), ('probes', '36a4230d'), ('rows_probes', '6659bf68'), ('ev_119', 'a4ec5307'), ('ports_act', 'bcd1abdf'),
+                 ('touch_set1', '1696ba41'), ('touch_set2', 'e3a7026e'), ('touch_set3', '3ef4ded7'), ('touch', '4adb3a08'),
+                 ('rows_touch', '32c371e0'), ('ceiling_tool2', 'db0c0455'), ('ceiling2', '56c4f008'))
 # ### b775, Component 4 (the Edit tool, 2026-12-02, the touch read, data/b775_touch.txt (17)): the three relay commits after 3e5c2152 from the
 # ### step bank's rows 126 to 128, their words from their subjects
 # ### b775, Component 4 (the Edit tool, 2026-12-02, before the touch read, data/b775_events.txt (148)): the four relay commits after
@@ -1160,6 +1167,11 @@ _KEYS = tuple(k_ for k_, _h in CHAIN)
 # ### it, in time (scratch chainrows775.py, 21:41:59Z: 14 groups, six of them of two commits, none after the last relay commit), as a tuple;
 # ### b774's form held one papers key to a relay key (_PP_BEFORE[k_] read as one key), which six of this act's groups overrun
 _PP_BEFORE = {}   # ### b783: each PLACE-papers write's key beside the chain key before it, set as made
+# ### b783, Component 5 (the Edit tool, 2026-12-06, after the ceiling read again): each papers commit placed before the relay commit that
+# ### follows it in time -- the ledger lines of (10) (463e0802, 01:49:37Z) after the finder's bank (5bb6a148, 01:47:48Z) and before their
+# ### step rows (8f09f9e6), (4)(a)'s closing line (8d3dfa06, 04:09:12Z) after its tool's second form (93362738, 04:07:49Z) and before its
+# ### relay banks (99d17aa2, 04:11:47Z) (data/b783_events.txt (57), (88)); the order arm reads TIME_ORDER against every key of CHAIN and PP_CHAIN
+_PP_BEFORE = {'rows_c2a': ('ledgerspp',), 'closeline_banks': ('closelinepp',)}
 TIME_ORDER = ('actcur', 'stepzero') + tuple(x_ for k_ in _KEYS for x_ in (tuple(_PP_BEFORE.get(k_, ())) + (k_,)))
 # ### b766, Component 5 (the Edit tool, before any run): each key's words, from its commit's subject and files (scratch steps766r.py,
 # ### 18:38:32Z); later keys given words as made. b765's kept below under its own name, read by nothing
