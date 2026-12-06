@@ -12,8 +12,12 @@ appends the reading to data/b783_repair_controls.txt beneath a head naming the k
 commit must have the commit before it as its first parent, read and printed.
 
   python -X utf8 -u tools/b783_repair_controls.py ROUTE <before> <after|WORKTREE> [--bank]
+  python -X utf8 -u tools/b783_repair_controls.py PUSH <before> <after|WORKTREE> [--bank]
 
-(R393) names no repair key; the key is the row's name in the price table ((2) route).
+(R393) names no repair key; the key is the row's name in the price table ((2) route). b783, Component 5 (the Edit tool, 2026-12-06): key PUSH,
+the second repair, v1.40.6, on the author's answers of 2026-12-06T19:55:19Z and 20:04:17Z (data/b783_amendments.json row 2; defects (u), (v)):
+tools/standing/pushcheck.py reading the act's own face apart before its lock, and tools/standing/standingdry.py appending its reading and its
+check reading the last reading, each probed in its own interpreter over fixtures alone (no git command, no bank read).
 """
 import ast
 import io
@@ -224,7 +228,108 @@ def control_route(before, after):
     return L, res.get('BEFORE') == 'FAULT' and res.get('AFTER') == 'CLEAN'
 
 
-CONTROLS = dict(ROUTE=control_route)
+# ================================================================================ [PUSH] THE PUSHED-BANK RULE AND THE STANDING DRY, v1.40.6
+PUSH_PATHS = ('tools/standing/pushcheck.py', 'tools/standing/standingdry.py', 'tools/standing/VERSION')
+PUSH_VERSION = 'v1.40.6'
+PUSH_PROBE = r'''
+import ast, json, os, sys
+snap = sys.argv[1]
+S = os.path.join(snap, 'tools', 'standing')
+def load(name):
+    p = os.path.join(S, name)
+    src = open(p, encoding='utf-8').read()
+    ns = dict(__file__=p, __name__='probe_' + name[:-3])
+    exec(compile(src, p, 'exec'), ns)
+    return ns, ast.parse(src)
+class R(object):
+    def __init__(s, rc=0, out=''):
+        s.returncode, s.stdout = rc, out
+FIX = {}
+def fake_git(repo, *a):
+    if a and a[0] == 'rev-parse':
+        return R(0, 'x')
+    if a and a[0] == 'diff':
+        return R(0, '\n'.join('%s\t%s' % sp for sp in FIX['status']))
+    return R(1, '')
+class FakeSP(object):
+    @staticmethod
+    def run(cmd, **k):
+        rev, path = cmd[4].split(':', 1)
+        return R(0, FIX['blobs'].get((rev, path), b''))
+pc, _pt = load('pushcheck.py')
+pc['_git'] = fake_git
+pc['subprocess'] = FakeSP
+F = 'data/b783_registration_2026-12-05.txt'
+LOCK = b'\n=====\n### THE REGISTRATION LOCK (emitted by tools/reg_seal.py; do not retype).\n### bytes locked : 1\n=====\n'
+P1, P2 = b'the face as pushed\nrow\n', b'the face written again\nrow\n'
+E = 'data/b783_events.txt'
+CASES = [('face_rewritten_unlocked', 'b783', [('M', F)], {('B', F): P1, ('H', F): P2}),
+         ('face_locked_appended', 'b783', [('M', F)], {('B', F): P2, ('H', F): P2 + LOCK}),
+         ('face_locked_rewritten', 'b783', [('M', F)], {('B', F): P1, ('H', F): P2 + LOCK}),
+         ('face_pushed_locked_unlocked_now', 'b783', [('M', F)], {('B', F): P1 + LOCK, ('H', F): P2}),
+         ('face_deleted', 'b783', [('D', F)], {('B', F): P1}),
+         ('suffixed_face_rewritten', 'b783', [('M', 'data/b783_registration_2026-12-05_2.txt')], {('B', 'data/b783_registration_2026-12-05_2.txt'): P1, ('H', 'data/b783_registration_2026-12-05_2.txt'): P2}),
+         ('another_acts_face', 'b784', [('M', F)], {('B', F): P1, ('H', F): P2}),
+         ('bank_rewritten', 'b783', [('M', E)], {('B', E): P1, ('H', E): P2}),
+         ('bank_appended', 'b783', [('M', E)], {('B', E): P1, ('H', E): P1 + b'one more row\n'})]
+push = {}
+for name, act, st, blobs in CASES:
+    FIX['status'], FIX['blobs'] = st, blobs
+    got = pc['rewritten']('R', act, 'B', 'H')
+    push[name] = st[0][1] in got
+sd, st_tree = load('standingdry.py')
+H = lambda t: 'b783 -- (R358)(3)(viii): THE RECORD`S DRY COMPOSITION RUN OVER THE STANDING REPAIR (%s)\n' % t
+def rd(t, rows, foot):
+    return (H(t) + '\n## THE STANDING FILES THE DRY RAN OVER (differing from HEAD or new), sha256 of the LF bytes\n' + ''.join('  %s sha256 %s\n' % r for r in rows)
+            + '\n### ### **THE STANDING DRY: %s ; FILES %d ; COMPOSITIONS 2 (the compile of every render among them).**\n' % (foot, len(rows)))
+X, Y, A, B, C = 'tools/standing/x.py', 'tools/standing/y.py', 'a' * 64, 'b' * 64, 'c' * 64
+DRY = 'data/b783_standing_dry.txt'
+SD_CASES = [('last_not_clean_under_clean', [X, DRY], rd('t1', [(X, A)], 'CLEAN') + '\n' + rd('t2', [(X, B)], 'NOT CLEAN'), {X: B}),
+            ('last_pending_at_staged', [X, DRY], rd('t1', [(X, A)], 'CLEAN') + '\n' + rd('t2', [(X, B)], 'PENDING'), {X: B}),
+            ('staged_sha_in_first_alone', [X, DRY], rd('t1', [(X, B)], 'CLEAN') + '\n' + rd('t2', [(X, C)], 'CLEAN'), {X: B}),
+            ('file_in_first_alone', [X, Y, DRY], rd('t1', [(X, A), (Y, A)], 'CLEAN') + '\n' + rd('t2', [(X, B)], 'CLEAN'), {X: B, Y: A}),
+            ('one_reading_clean', [X, DRY], rd('t1', [(X, B)], 'CLEAN'), {X: B}),
+            ('no_dry_staged', [X], '', {X: B})]
+dry = dict((n, sd['check'](names, txt, sha) is not None) for n, names, txt, sha in SD_CASES)
+ap = sd.get('appended')
+app = None if ap is None else [ap(b'', b'N\n') == b'N\n', ap(b'P\n', b'N\n') == b'P\n\nN\n', ap(b'P', b'N\n').startswith(b'P'), ap(b'P\n', b'N\n').startswith(b'P\n')]
+run_calls = any(isinstance(c, ast.Call) and getattr(c.func, 'id', '') == 'appended' for n in st_tree.body if isinstance(n, ast.FunctionDef) and n.name == 'run' for c in ast.walk(n))
+print(json.dumps(dict(push=push, dry=dry, appended=app, run_calls=run_calls, face_apart='face_apart' in pc, last_reading='last_reading' in sd)))
+'''
+PUSH_WANT = dict(face_rewritten_unlocked=False, face_locked_appended=False, face_locked_rewritten=True, face_pushed_locked_unlocked_now=True,
+                 face_deleted=True, suffixed_face_rewritten=True, another_acts_face=True, bank_rewritten=True, bank_appended=False)
+DRY_WANT = dict(last_not_clean_under_clean=True, last_pending_at_staged=False, staged_sha_in_first_alone=True, file_in_first_alone=True,
+                one_reading_clean=False, no_dry_staged=True)
+
+
+def control_push(before, after):
+    """v1.40.6, the author's answers of 2026-12-06 (data/b783_amendments.json row 2): tools/standing/pushcheck.py's rewritten() over nine fixture
+    cases, its git calls served by the probe's fixtures (a face rewritten while unlocked; a locked face appended to its pushed form; a locked
+    face over another pushed form; a pushed locked face now unlocked; the face removed; a suffixed face rewritten; another act's face; an act
+    bank rewritten; an act bank appended), and tools/standing/standingdry.py's check() over six fixture banks with appended() and run()'s call
+    of it read. FAULT: the face rewritten while unlocked refused, and a dry bank whose last reading is NOT CLEAN beneath a CLEAN one read
+    passing, no appended(). CLEAN: the face rewritten while unlocked and the locked face appended read apart, the five others refused and the
+    bank appended passing (PUSH_WANT); the dry's six as DRY_WANT, appended() leaving the bank a prefix, run() calling it; VERSION v1.40.6."""
+    L, res = [], {}
+    for name, rev, got, j, ver in two_revisions(PUSH_PATHS, before, after, PUSH_PROBE, 'b783push_'):
+        if 'error' in j:
+            L.append('  %s (%s): THE PROBE FAILED: %s' % (name, rev[:8], j['error']))
+            res[name] = None
+            continue
+        rr = lambda v: 'REFUSED' if v else 'CLEAR'
+        L.append('  %s (relay %s, VERSION %s): the files %s' % (name, rev[:8], ver, ', '.join('%s %s' % (p, 'present' if ok else 'ABSENT') for p, ok in got)))
+        L.append('    (push)     pushcheck.rewritten: %s ; face_apart %s' % (' ; '.join('%s %s' % (k, rr(j['push'].get(k))) for k in PUSH_WANT), j['face_apart']))
+        L.append('    (dry)      standingdry.check: %s ; last_reading %s' % (' ; '.join('%s %s' % (k, rr(j['dry'].get(k))) for k in DRY_WANT), j['last_reading']))
+        L.append('    (append)   appended(): %s ; run() calls it %s' % ('ABSENT' if j['appended'] is None else j['appended'], j['run_calls']))
+        fault = j['push'].get('face_rewritten_unlocked') is True and j['dry'].get('last_not_clean_under_clean') is False and j['appended'] is None
+        clean = (j['push'] == PUSH_WANT and j['dry'] == DRY_WANT and j['appended'] == [True, True, True, True] and j['run_calls']
+                 and j['face_apart'] and j['last_reading'] and ver == PUSH_VERSION)
+        L.append('    %s: %s' % (name, 'THE FAULT READ' if fault else ('CLEAN' if clean else 'NEITHER: NOT CLEAN AND NO FAULT READ')))
+        res[name] = 'FAULT' if fault else ('CLEAN' if clean else 'NEITHER')
+    return L, res.get('BEFORE') == 'FAULT' and res.get('AFTER') == 'CLEAN'
+
+
+CONTROLS = dict(ROUTE=control_route, PUSH=control_push)
 
 
 def main(argv):
