@@ -1,0 +1,51 @@
+{
+  "act": "b783",
+  "of": "b782",
+  "at": "2026-12-06T00:13:32Z",
+  "ruling": "(R393)(1)",
+  "reads": "data/b782_closing.txt by the Read and Grep tools 00:11Z-00:13Z; data/b782_events.txt and data/b782_defects.txt counted by tag by the Grep tool 00:13Z; data/b782_misses.txt :3-:4, data/b782_gate_read_ARITY.txt :14 and :71-:76, the push capture :68-:71 by the Read and Grep tools; ERRATA.md :1205 and OPEN_TRAILS.md :19509-:19519 at the papers' 5570925e by git grep 00:12:18Z; data/b783_intake.txt; scratch corrchk783.py 00:13:49Z, the four lines EQUAL to block [C] and the foot read",
+  "weight": {
+    "closing": "2a36c1cf",
+    "step_row": "9c19a0d2",
+    "root": "8d421394",
+    "root_commit": "9edd6690",
+    "root_chained_from": "65c3da24",
+    "root_items": 156,
+    "closing_page_at": "2026-12-05T22:12:06Z",
+    "act_hours": 4.77,
+    "act_hours_to_closing_row": 4.838,
+    "wait_hours": 1.17,
+    "outside_wait_hours": 3.6,
+    "ceiling_hours": 9,
+    "editions": 6,
+    "keys": 64,
+    "keys_returned": 0,
+    "builder_refused": 0,
+    "gates": 6,
+    "gate_items": 37,
+    "entered": ["6adf906b", "b1c1a03d", "045d90da", "2a7fc224", "05d4568e"],
+    "inside": 17,
+    "stays_out": "Index Arity at the Critical Line v1.2",
+    "annotation": ["FINDINGS.md :16748", "OPEN_TRAILS.md :20607"],
+    "expectations": {"N1": "HOLDS", "N2": "HOLDS", "N3": "HOLDS", "N4": "HOLDS", "N5": "HOLDS TO THE PAGE"},
+    "root_answer": "The Lean act's second cut (Recommended)",
+    "root_answer_at": "2026-12-05T21:59:10.209Z"
+  },
+  "banks": {
+    "events": {"rows": 73, "claim": 3, "close": 70, "new": 12, "repeat": 61},
+    "defects": {"rows": 5, "claim": 5, "close": 0, "new": 4, "repeat": 1},
+    "counter": {"items": 78, "claim": 8, "close": 70, "repeat": 62, "new": 16, "equal_to_banks": true}
+  },
+  "corrigendum": [
+    {"item": "(br)", "texts_line": 2, "ferry_line": 90, "equal": true, "read": "data/b782_misses.txt :4 ; data/b782_relay_push-b782-preroot_push_out.txt :70-:71"},
+    {"item": "(bs)", "texts_line": 3, "ferry_line": 91, "equal": true, "read": "data/b782_gate_read_ARITY.txt :14, :71-:76 ; data/b782_closing.txt :202, :204"},
+    {"item": "(bt)", "texts_line": 4, "ferry_line": 92, "equal": true, "read": "data/b782_misses.txt :3 ; data/b783_intake.txt :11, :13, :32-:36, :45, :96"},
+    {"item": "(bu)", "texts_line": 5, "ferry_line": 93, "equal": true, "read": "ERRATA.md :1205 and OPEN_TRAILS.md :19519 at 5570925e"}
+  ],
+  "claims_otherwise": [],
+  "read_narrower": ["the 4.77 hours run to the root row (row 33), as b782's closing :366 reads them ; 4.838 to the closing row (row 34)"],
+  "figures_not_in_postseal": [],
+  "defects_struck": [],
+  "corrigenda_row": 100,
+  "findings": "owed with b783`s record"
+}

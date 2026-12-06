@@ -810,6 +810,7 @@ REQUIRED_BANKS = ('data/b783_author_words_preseal.txt',                         
                   'data/b783_intake.txt', 'data/b783_intake.json',                                          # ### step zero: the intake by tools/standing/intake.py, MISMATCHES 0 (23:51:47Z)
                   'data/b783_kernel_bases.json',                                                            # ### step zero: the four kernels' local mains, written by the ruled read's route (23:58:01Z)
                   'data/b783_misses.txt',                                                                   # ### step zero: the seat's read of what (R393) misses, five items (the Write tool, 2026-12-06)
+                  'data/b783_corrigendum.txt', 'data/b783_corrigendum.json',                                # ### Component 0, (1): b782 at its weight and (br) to (bu), the corrigenda row (100) (the Write tool, 00:13:32Z)
                   # ### the stepzero bank, the citation check and the read-first bank stand in the template's tail (checks.tpl :228-:229), not named twice
                   # ### each later bank of step zero and Components 1 to 5 is named here by the Edit tool after its tool has written it, never before ((R393)(2); b783, 2026-12-05)
                   # ### the template's standing banks follow the slot (checks.tpl :226-:227), the tuple closed there
