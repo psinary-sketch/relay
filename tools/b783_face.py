@@ -216,7 +216,7 @@ def _kinds(rows):
 
 
 # ### [U3]: each refusal kind above b782's count (data/b782_hook_refusals.txt: LIMIT 1, PIPE 1), the rows of data/b783_events.txt that enter it
-ABOVE_EVENTS = {'READ': ('37', '84', '93'), 'PIPE': ('84',), 'WLIST': ('133',)}   # ### b783, Component 5 (the Edit tool): WLIST 1 at 16:45:08Z, events (133)
+ABOVE_EVENTS = {'READ': ('37', '84', '93', '154'), 'PIPE': ('84',), 'WLIST': ('133', '156')}   # ### b783, Component 5 (the Edit tool): WLIST 1 at 16:45:08Z, events (133); (the Edit tool, 2026-12-06, after the face of 20:31Z cited neither): READ 1 at 20:06:34Z, events (154), and WLIST 7 at 20:27:44Z-20:27:45Z, events (156)
 
 
 def refusals():
