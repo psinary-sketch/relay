@@ -14977,7 +14977,7 @@ def _b785_entry(f, S, rep, tot):
     f_ = _figs()
     tg_ = ', '.join('%s %s' % (t_, k_) for k_, t_, _o, _c in f_['tags'])
     return ('### b785 — lane two, act two hundred and twelve, The Lean act’s third cut, under (R395): b784 at its weight and the corrigendum; '
-            'Theorem A and %d of the six parts of (4) compiled, (4)(c) with seven rows not decided, (4)(g) found already brought, (4)(h)’s eleven '
+            'Theorem A and the other %d of the six parts of (4) compiled, (4)(c) with seven rows not decided, (4)(g) found already brought, (4)(h)’s eleven '   # ### b785 (the touch read, row (19)): "5 of the six" read as five of six, Theorem A being (4)(a)
             'carried; %d lines printed at the tags %s; four source rows, two entered; %d dispatches; tools/standing/ at %s' % (
                 f_['n_done'] - 1, f_['pc']['all_lines'], tg_, f_['disp'], f_['st_version']))
 #⟪END⟫
@@ -15130,8 +15130,23 @@ INTEG_NAMES = ('b785_corrigendum', 'b785_third_cut', 'b785_drops_table', 'b785_a
                  (' (and %d refused at the hook before it was shown, put again through the composer)' % n_ref) if n_ref else '',
                  n_put_, '' if n_put_ == 1 else 's', '' if n_put_ <= 1 else ' to data/b785_put_%d.json' % n_put_), '',
              '**The standing clauses:** relay data/standing_clauses_v9.txt; tools/standing/ at %s.' % f['ver'], '']
-    aw = AC.author_words_section(ACT)   # ### the author's word after the seal, from its bank, verbatim
-    rows_ += ['**' + aw[0][4:].rstrip(':') + ':**'] + ['> ' + l[4:] if l.startswith('    ') else '> ' + l for l in aw[1:]] + ['']
+    # ### b785 (the touch read, row (20)): data/b785_author_words.txt holds block [W], appended at step zero (15:49:16Z) before any clause
+    # ### resting on it, so the standing section (tools/act_close.py :261) would print the ruling's own block as the word after the seal:
+    # ### block [W] named by its head, the section after the seal reading the bank's later heads alone, verbatim, or NONE RECEIVED
+    awt_ = (AC.author_words(ACT) or '').rstrip(NL)
+    awb_ = [b_.rstrip(NL) for b_ in re.split(r'(?m)^(?=## APPENDED BY tools/standing/append\.py AT )', awt_) if b_.startswith('## APPENDED BY ')]
+    aww_ = [b_ for b_ in awb_ if ' FROM %s_block_W.txt ' % ACT in b_.split(NL)[0]]
+    awa_ = [b_ for b_ in awb_ if b_ not in aww_]
+    if len(aww_) != 1:
+        sys.exit('### data/%s_author_words.txt DOES NOT HOLD BLOCK [W] UNDER ONE HEAD (read %d) -- NOTHING COMPOSED' % (ACT, len(aww_)))
+    rows_ += ['**Block [W], the author’s words the ruling rests on:** [W1] to [W5], banked by tools/standing/append.py at step zero, before the seal '
+              'and before any clause resting on one ran (relay data/b785_author_words.txt, its first head; data/b785_texts.txt).', '']
+    if awa_:
+        abody_ = NL.join(awa_).split(NL)
+        rows_ += ['**THE AUTHOR’S WORD AFTER THE SEAL (data/%s_author_words.txt, its later heads, %d lines), verbatim:**' % (ACT, len(abody_))] + [
+            '> ' + l for l in abody_] + ['']
+    else:
+        rows_ += ['**THE AUTHOR’S WORD AFTER THE SEAL (data/%s_author_words.txt, beyond block [W]): NONE RECEIVED:**' % ACT, '']
     rows_ += ['**The kernels** ((R395)(5), (15)): %s; the other %d kernels at their mains and tags as b783’s face reads them, none moved (relay '
               'data/b783_kernels_face.json, b784 writing none); no kernel branch removed and no push forced; %d dispatches, in '
               'SIDE-explicit-formula, SIDE-kernel and SIDE-lv-conservation alone.' % (
