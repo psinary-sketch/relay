@@ -457,6 +457,7 @@ W_WORDS = (('relay/data/b784_address_scan_commits.txt', '(R394)(2), (3): data/b7
            ('relay/data/act_current.json', '(R394)(3): data/act_current.json, from which the standing tools read the act'),
            ('relay/data/b675_corrigenda.txt', '(R394)(1): the corrigenda bank, one row for b783 appended (shared, additive)'),
            ('relay/data/PART_4_THE_README_OF_PLACE_PAPERS_REWRITTEN_FOR_THE_LABORATORYS_OWN_WORKERS.md', '(R394) PATHS: part 4, the README, banked beside the ferry under the name it comes with, byte for byte'),
+           ('PLACE-papers/meta/README_through_2026-12-06.md', '(R394)(8): the README as it stands at the papers` HEAD, copied whole and unedited before part 4 is written as README.md; nothing of (8) written if meta/ holds a file of that name'),
            ('Leveled-Foundations-Safe/*', '(R394)(7)(b), (15): the gated repository, private: each edition that enters on the author`s word in its predecessor`s place, the generated files rebuilt whole after each entry, committed, pushed by the gated push and read back at the remote; nothing else; no author identifier, nothing of the method documents'))
 #   ### b784 step zero: (R394)'s (W) list, read from its clauses (the ruling gives no list in words of its own): the banks as
 #   ### data/b784_* and their generators as tools/b784_*.py; tools/acts/b784.py; data/act_current.json; b783's closing push capture
