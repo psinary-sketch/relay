@@ -536,10 +536,16 @@ def runner_ok(S):
 # ### b782, owed at FINDINGS with this act's record, read by its banks' counts (data/b783_corrigendum.json, read 13:5xZ: events 73,
 # ### defects 5, the counter's 78 items equal to the banks; b782 wrote no post-seal bank and carried no rows after its append), where
 # ### b775's 79, 17, 25 and three carried rows, its reading of b774, stood under b783's name
+# ### b785, Component 5 (the Edit tool, 2026-12-07, the act part's probe of 23:25:05Z failing the arm live and negative): (R395)(1)'s
+# ### corrigendum of b784, read by its banks' counts (data/b785_corrigendum.json, read by a one-line python read at 23:4xZ: events 43,
+# ### post-seal 0, defects 13, the counter's 56 items equal to the banks), where b783's 73, 5 and 78, its reading of b782, stood under
+# ### b785's name. The json is in b784's form, which carries no "findings" key (b784's and b785's alike; b775's and b783's carry
+# ### one), so the owed entry is read from the text bank's foot (the line after this one's needles) and the json's key read absent
 #⟪OVERRIDE checks MARK bcd4d281b141 1⟫
-    return e is None and K.CORR_LINE is None and j.get('of') == 'b784' and j.get('findings') == "owed with b785`s record" \
-        and ((j.get('banks') or {}).get('events') or {}).get('rows') == 73 and ((j.get('banks') or {}).get('defects') or {}).get('rows') == 5 \
-        and ((j.get('banks') or {}).get('counter') or {}).get('items') == 78 and ((j.get('banks') or {}).get('counter') or {}).get('equal_to_banks') is True \
+    return e is None and K.CORR_LINE is None and j.get('of') == 'b784' and 'findings' not in j \
+        and ((j.get('banks') or {}).get('events') or {}).get('rows') == 43 and ((j.get('banks') or {}).get('defects') or {}).get('rows') == 13 \
+        and ((j.get('banks') or {}).get('events_postseal') or {}).get('rows') == 0 \
+        and ((j.get('banks') or {}).get('counter') or {}).get('items') == 56 and ((j.get('banks') or {}).get('counter') or {}).get('equal_to_banks') is True \
         and evs == [] and dfs == [] \
 #⟪END⟫
 # ### b771, Component 4 (the Edit tool): the template's line formats the entry line into the foot's needle, which a None refuses; the
@@ -1287,7 +1293,9 @@ CLOSING_SECTIONS = ('CORRIGENDUM ((R395)(1)-(2))',   # ### the template's headin
         return landed(dict(S, rl=rl_), 0, ['b784'])
     # ### b774, Component 4 (the Edit tool, 2026-12-01): the json's own spelling, "owed with b774`s record" (data/b774_corrigendum.json,
     # ### read by scratch corrj774.py at 20:29:33Z), where the carried needle's apostrophe read no bank of b774's
-    return K.WEIGHT_LINE is None and K.CORR_LINE is None and (S['corrj'] or {}).get('findings') == "owed with b785`s record" \
+    # ### b785, Component 5 (the Edit tool, 2026-12-07): the json in b784's form carries no "findings" key, so it is read absent, and the
+    # ### owed entry read from the text bank's foot on the last line below (the override MARK bcd4d281b141's note)
+    return K.WEIGHT_LINE is None and K.CORR_LINE is None and 'findings' not in (S['corrj'] or {'findings': None}) \
         and not os.path.exists(os.path.join(D, 'b785_record_lines.json')) and not os.path.exists(os.path.join(D, 'b785_corrigendum_landing.json')) \
         and "THE ENTRY AT FINDINGS OWED WITH THIS ACT'S RECORD.**" in (S['corrt'] or '')
 #⟪END⟫
@@ -1607,8 +1615,10 @@ ENTRY_NEEDLES_B770 = ('**b784 at its weight and the corrigendum**', '**The price
     fok_ = bool(pf_) and sorted(pf_) == sorted(ch_) and all(set(pf_[k_] or []) == wr_.get(ch_[k_], set()) for k_ in ch_) \
         and sorted(wr_) == sorted(ch_.values()) and [h_ for h_, v_ in wr_.items() if 'FINDINGS.md' in v_] == []
     nok_ = K.PP_NEW == () and not [p_ for _k, p_, _h in K.PP_WRITES if p_ not in K.PP_EDITED]
+    # ### b785, Component 5 (the Edit tool, 2026-12-07, the act part's probe of 23:25:05Z failing the arm live and negative): the base read
+    # ### as b783's 5570925e; b785's base ab9296a0 (PRE_PP, b784's record at its remote), its two commits a31b3362 and 14c9f094 (PP_CHAIN)
     return [k_ for k_, _h in K.PP_CHAIN] == keys_ and LEDGER_GROUPS == () and fok_ and nok_ \
-        and K.PRE_PP.startswith('5570925e') \
+        and K.PRE_PP.startswith('ab9296a0') \
         and set(S['pp_head_files']) <= set(K.PP_WRITTEN) \
         and bool(S['ancpp']) and all(v is True for v in S['ancpp'].values()) \
         and bool(S['reg_blobs']) and all(a is not None and a == b for a, b in S['reg_blobs'].values())
@@ -1686,7 +1696,21 @@ ENTRY_NEEDLES_B770 = ('**b784 at its weight and the corrigendum**', '**The price
     # ### first plan at ba7b9b87; the roster at the papers' 14c9f094, ORDERS 255, OPEN 76, CLOSED 179, against 254, 76 and 178 at the
     # ### act's base ab9296a0 (data/b785_orders.txt, its foot and the foot beside it); no reproduction run at this act ((R395) orders none),
     # ### so no reproduction foot is read. b783's body stands below as a string, not run
-    gk_ = _gens_ok(S)
+    # ### b785, Component 5 (the Edit tool, 2026-12-07, the act part's probe of 23:25:05Z failing the arm live; scratch gensck785.py, read
+    # ### only, 23:5xZ): two rows' banks rode with their tool's repairs -- the dispatch tool's controls bank in d2ae2c82 and fcb56cd1, the
+    # ### dispatch rows in fcb56cd1 -- each bank committed again on its own after the last tool commit (9dfbaa8a, 7fdb9284) and at HEAD its
+    # ### blob there; the template's rule (no generator commit carrying its bank) read whole on every other commit, and these three
+    # ### named here as defect (q), each commit carrying the tool and the bank, no other ride allowed
+    rides_ = {'the dispatch tool`s controls': ('d2ae2c82', 'fcb56cd1'), 'the dispatch rows': ('fcb56cd1',)}
+    gc_ = dict((r_[0], r_[2]) for r_ in K.GENS)
+    gk_ = []
+    for n_, d_ in sorted((S['gens'] or {}).items()):
+        gf_, bf_, tg_ = d_.get('gen_files') or [[]], d_.get('bank_files') or [], d_.get('t_gen') or [None]
+        cs_ = gc_.get(n_) or ()
+        b_ = _txt(d_.get('bank'))
+        fok_ = len(gf_) == len(cs_) and all(d_['tool'] in f_ and ((d_['data'] in f_) == (c_[:8] in rides_.get(n_, ()))) for c_, f_ in zip(cs_, gf_))
+        gk_.append((n_, bool(b_) and b_ == _txt(d_.get('blob')) and bool(d_.get('gen_first')) and d_['gen_first'][0] == d_.get('gen_full')
+                    and fok_ and d_['data'] in bf_ and d_['tool'] not in bf_ and all(tg_) and bool(d_.get('t_bank')) and max(tg_) < d_['t_bank']))
     wk_ = _gwb_ok(S)
     feet_ = [('b785_price.txt', "THE PRICE TABLE: STEP ZERO 0.11 h ; THE CLOSE 5.01-19.55 h, BEGUN BY HOUR 10.99 (2026-12-08T02:51:23Z) ; THE LOWER SUM 13.83 h "
                                 "AGAINST THE CEILING 16 h, WITHIN BY 2.17 h ; THE UPPER SUM 72.07 h ; DISPATCHES 11-26, THE CAP 26 ; LEAN 1926-5768 LINES ; "
@@ -2059,10 +2083,12 @@ def _vlast(t):
     # ### as checks 34 reads it); [O]'s one order OPEN by the ledgers tool (data/b785_ledgers.txt :19, at HEAD 254 ; after the write 255);
     # ### (4)(a)'s closing line closing W-ORD-FINITE-RANGE-PREMISE (data/b785_closeline.txt :37); seventeen dispatches numbered 1 to 17
     # ### and seventeen reads, none refused, within the cap of 26 (the price table's foot, DISPATCHES 11-26, THE CAP 26)
-    om_ = re.search(r'(?m)^### ### \*\*ORDERS (\d+) ; OPEN (\d+) ; CLOSED (\d+) ;', _txt(S['orderst']))
+    # ### the foot read last, so that a foot planted after it is the one read (the probe of 23:25:05Z: the first foot read, the plant passed)
+    oms_ = re.findall(r'(?m)^### ### \*\*ORDERS (\d+) ; OPEN (\d+) ; CLOSED (\d+) ;', _txt(S['orderst']))
+    om_ = oms_[-1] if oms_ else None
     o0_ = re.search(r'(?m)^### ### \*\*AT ab9296a0: ORDERS (\d+) ; OPEN (\d+) ; CLOSED (\d+) ; STATUS MOVED FROM HEAD 1\.\*\*', _txt(S['orderst']))
-    ord_ = bool(om_) and bool(o0_) and om_.groups() == ('255', '76', '179') and o0_.groups() == ('254', '76', '178') \
-        and int(om_.group(1)) == int(om_.group(2)) + int(om_.group(3)) \
+    ord_ = bool(om_) and bool(o0_) and tuple(om_) == ('255', '76', '179') and o0_.groups() == ('254', '76', '178') \
+        and int(om_[0]) == int(om_[1]) + int(om_[2]) \
         and 'the orders by tools/standing/orders.py`s rule: at HEAD 254, OPEN 76 ; after the write 255, OPEN 77 ; moved [\'W-ORD-READ-KEYS-CARRY-SOURCE-ROWS\'] ;' in _txt(rd('b785_ledgers.txt')) \
         and '### ### **(4)(a)`S CLOSING LINE AND (4)(c)`S FACT ITEMS: THE ORDER W-ORD-FINITE-RANGE-PREMISE ; AT HEAD OPEN ; AFTER CLOSED ; MOVED 1 ;' in _txt(rd('b785_closeline.txt'))
     dr_ = [r_ for r_ in S['drows'] or [] if isinstance(r_, dict)]
@@ -2132,7 +2158,7 @@ def research_reproduces_ok(S):
     ('G-COEFFS-LAW', '(R395)(2), (3), N5: the act`s order by time in the relay -- the act_current commit and step zero`s banks, then the chain: the corrigendum, each part`s tool committed before its run, the papers` commits of (10) and of (4)(a)`s closing line each before its relay side, the close`s commits; then the handoff page and the lock gate, each placed by its time ([K21]) -- and by ancestry within the relay; the act`s commits under tools/standing/ the kernel route`s repair, 72db4bf3 at v1.40.5 ((2)), the pushed-bank rule with the standing dry, 1d53344b at v1.40.6 (amendment row 2), and the pushed-bank rule reading apart before the lock the banks the act`s tools write whole, f7cf81bd at v1.40.7 (amendment row 3), and no other, C1_STANDING the first and STANDING_REPAIRS those three; VERSION v1.40.4 at the act`s base and v1.40.7 at HEAD',   # ### b785, Component 5 (the Edit tool, 2026-12-06, after the repair of 21:57:43Z): three standing commits (checks 33); (after the repair of 20:21:46Z): two standing commits (checks 33); (the Edit tool, after the act part's probe of 13:22:25Z): the one standing commit of step zero (checks 33), where b775's 0ecb5479 and ff7650e6 at v1.40.2 and v1.40.3 stood under b785's name
      lambda S: coeffs_law_ok(S), lambda S: _mut(S, 'anc', lambda d: d.update({next(iter(d), 'none'): False}))),   # ### b785: the first pair of the chain's ancestry set False (b784's planted key stood in no state of b785's)
     ('G-DERIVATION-GRADED', '(R395)(2)-(4), (6), (9), (10), N5: the act`s twelve generator rows (the price table, the dispatch tool`s controls and its dispatch rows, the fano prints, the pole values, the ledger lines, the sources, the print names, the cells, the axiom prints, (4)(a)`s closing line and the ceiling read, each tool with its bank; the kernel route`s control read by STANDING_REPAIRS, the address scan and the probe-path copy step zero carries, no row, as b768 to b784 kept theirs), each tool first added by a commit of its own, every one of its commits up to its bank without the bank and the bank`s without it, the bank at HEAD its blob there; the one row of K.GENS_WITH_BANK, the finder`s bank riding with the sources tool`s repair at 5bb6a148; the ceiling bank before the lock at its commit, in the ceiling tool`s form, 14 hours by (3), the one amendment row not moving the ceiling; the feet of the price and the corrigendum; the price table the first plan at 4c85f5b5 before the first dispatch, no plan bank; no group of the rulings tool and no data file`s bank; the roster at 250, OPEN 72, CLOSED 178; the reproduction run`s foot',   # ### b785, Component 5 (the Edit tool, 2026-12-06, after the act part's probe of 13:22:25Z withheld the arm): checks 34 in this act's form, where b775's fifteen rows, 40 hours and roster at 244 stood under b785's name   # ### b785, Component 4 (the Edit tool, 2026-12-03, after the act part's probe at 01:38:24Z withheld the arm): checks 34 in this act's form, where b784's three rows, its dispatch rows riding with 932c2cf0, 36 hours and the roster at 240 from 239 stood under b785's name (the carry's shift, data/b785_defects.txt (x))
-     lambda S: derivation_graded_ok(S), lambda S: put(S, 'reproduce', (S['reproduce'] or '') + '\n### ### **ROWS 68 ; REPRODUCES 60 ; DIFFERS 0 ; NOT RUN 7 ; PLANTED CONTROLS AS WANTED 60 OF 60 ; 1 s.**')),   # ### b785, Component 4 (the Edit tool, 07:53Z): a last reproduction foot planted whose rows do not sum (68 against 60 and 7), where b784's plant (group c2's foot) would mutate nothing in b785's state, which holds no group
+     lambda S: derivation_graded_ok(S), lambda S: _mut(S, 'gens', lambda d: d['the price table'].update(gen_files=[list(f_) + ['data/b785_price.txt'] for f_ in d['the price table']['gen_files']]))),   # ### b785, Component 5 (the Edit tool, 2026-12-07): the price table's bank planted riding in its tool's commit, a ride the arm does not name, where a reproduction foot stood that b785's arm reads nothing of. The older note:   # ### b785, Component 4 (the Edit tool, 07:53Z): a last reproduction foot planted whose rows do not sum (68 against 60 and 7), where b784's plant (group c2's foot) would mutate nothing in b785's state, which holds no group
     ('G-OFFSET-POST-HOC', 'N5, (R395)(5), (15): the kernels as the act left them, read locally -- SIDE-explicit-formula`s main locally and at origin at the closing Lean commit 3ab82ec1 (RUNNER_COMMIT), v0.48 cut there, the entering main f1bb361f with v0.47 peeling to it, v0.39 to v0.46 each at its object and peel, v0.38 peeling to 14ca5725; its four held branches at their tips; push-b770-proof at cc2f3ba8, push-b768-proof at ffefddc6, push-b767-proof at 89fd5b54, push-b766-proof at 3c67b8b5, push-b765-centre, push-b764-runner and b763`s four push-b763-* branches at their tips locally and at origin; SIDE-kernel`s main at v1.10`s 96a474d5 and SIDE-lv-conservation`s at v0.16.0`s 836ec050, locally and at origin, v1.9 and v0.15.0 at the entering mains, v1.8, v0.14.0 and v0.13.0 unmoved, derivative-engine and port-b707 kept, b774`s branches at their tips; SIDE-fano-darkness`s main at 0f6ce5b1 with v0.1.0 there and no commit; no kernel branch removed; push-b759-weil absent at origin, its local branch kept; the act`s ten kernel commits each on its push branch locally and at origin, on origin/main and under its kernel`s tag of (5) alone; SIDE-dirichlet-mod-24`s main at e5ebdd15 at origin, push-b757-mod24 absent there, v0.2.0 peeling to main, v0.1.0 at 597b0869 and no other tag',   # ### b785, Component 5 (the Edit tool, 2026-12-06, after the act part's probe of 13:22:25Z withheld the arm): checks 35 in this act's moved form, where b768's description with b775's kernels stood under b785's name
      lambda S: offset_post_hoc_ok(S), lambda S: _mut(S, 'kst', lambda d: d['ef'].update({'refs/tags/v0.40': ('0' * 40, K.WEIL_TAG_B759[2])}))),   # ### b785: v0.40's peel planted at b759's main a3aad4cc, a tag moved
     ('G-SURGERY-CARRIED', 'standing clauses v9 binding the act whole as b723 landed it: the text its blob at d9739558 and at the act`s base, VERSION 9; v8 at HEAD its blob at the base; no v10; v9`s commit an ancestor of v1.34.0`s',
@@ -2140,7 +2166,7 @@ def research_reproduces_ok(S):
     ('G-ARMS-RETIRED', 'no arm retired through tools/standing/arms.py this act -- its RETIRED equal to arm_tags.json`s retired record, none a guard; G-READFIRST-DIFF-BANKED out of the arm list since v1.3.0; this suite`s run list 116 arms, no standing arm added',
 #⟪END⟫
 #⟪SECTION checks 53⟫
-    ('G-COUNT-ROUTE-PRICED', '(R395)(3), (4)(a), (10), (11), (15), N5: the counts read from their banks -- no group of the rulings tool and no ledgers bank of it, the ledger lines of (10) by their own tools and (4)(a)`s closing line by its tool; the roster`s foot at 250, OPEN 72, CLOSED 178, moved from the papers` base (248, OPEN 71) by the two orders of [O], each OPEN, and by (4)(a)`s closing line, its order CLOSED; eight dispatches numbered 1 to 8 and eight reads, none refused, within the cap of 16 the price table sets; b746`s draft at its md5; no Zenodo tool',   # ### b785, Component 5 (the Edit tool, 2026-12-06, after the act part's probe of 13:22:25Z): checks 40 in this act's form, where b775's roster (244 from 240) and no dispatch stood under b785's name
+    ('G-COUNT-ROUTE-PRICED', '(R395)(3), (4)(a), (10), (11), (15), N5: the counts read from their banks -- no group of the rulings tool and no ledgers bank of it, the ledger lines of (10) by their own tools and (4)(a)`s closing line by its tool; the roster`s foot at 255, OPEN 76, CLOSED 179, moved from the papers` base (254, OPEN 76, CLOSED 178) by the one order of [O], OPEN, and by (4)(a)`s closing line, its order CLOSED; seventeen dispatches numbered 1 to 17 and seventeen reads, none refused, within the cap of 26 the price table sets; b746`s draft at its md5; no Zenodo tool',   # ### b785, Component 5 (the Edit tool, 2026-12-06, after the act part's probe of 13:22:25Z): checks 40 in this act's form, where b775's roster (244 from 240) and no dispatch stood under b785's name
      lambda S: count_route_priced_ok(S), lambda S: put(S, 'orderst', (S['orderst'] or '') + '\n### ### **ORDERS 248 ; OPEN 71 ; CLOSED 177 ; PLANTED.**')),   # ### b785, Component 4 (the Edit tool, 2026-12-03): the text in checks 40's reading (event (135)) and a last foot planted at b784's figures, the roster before this act's moves, where b784's text (240, OPEN 73 from 239, OPEN 75; nine dispatches) and its plant at 239, 75 and 164 stood under b785's name (the carry's shift, data/b785_defects.txt (x)). b784's comment: b785, Component 4 (the Edit tool, 2026-12-01): a last foot planted at the roster's figures before the ledger lines, b784's, where b784's plant at its own groups' figures stood
     ('G-DIFFERS-ERRATA', '(R395)(10), (15), N5: no ERRATA entry and no DIFFERS entry at this act -- ERRATA.md at HEAD its bytes at the act`s base, written by neither papers` commit of the act (ledgerspp 463e0802, closelinepp 8d3dfa06); ERRATA_LINE none, LEFT EMPTY BY (R395)(10); no differs bank and no errata bank of the template`s name; the corrigendum owed at FINDINGS with this act`s record; no weight line, (R395)(1) ordering none',   # ### b785, Component 5 (the Edit tool, 2026-12-06, after the act part's probe of 13:22:25Z withheld the arm): b784's ERRATA-unwritten form made live, where b775's five entries stood under b785's name   # ### b785, Component 4 (the Edit tool, 2026-12-03, after the act part's probe at 01:38:24Z withheld the arm): the five entries of (4)(e) and (6) as the lines tool wrote them (data/b785_events.txt (88), (93), (100), (105), (119)), where b784's text, ERRATA unwritten and its papers' one commit d77d1bf3, stood under b785's name (the carry's shift, data/b785_defects.txt (x))
 #⟪END⟫
