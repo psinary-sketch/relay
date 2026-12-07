@@ -220,7 +220,11 @@ def stage(dst):
     dst = os.path.abspath(dst)
     if not os.path.isdir(dst) or os.listdir(dst):
         sys.exit('### THE STAGE FOLDER MUST EXIST AND BE EMPTY -- NOTHING COPIED')
-    if os.path.commonpath([dst, ROOT]) == ROOT:
+    try:
+        inside = os.path.commonpath([dst, ROOT]) == ROOT
+    except ValueError:   # ### b785 (the Edit tool, after the first stage run stopped here, nothing copied): another drive stands outside the relay
+        inside = False
+    if inside:
         sys.exit('### THE STAGE FOLDER STANDS INSIDE THE RELAY -- NOTHING COPIED')
     t = io.open(BANK, encoding='utf-8').read()
     want = [(m.group(1), int(m.group(2)), int(m.group(3).replace(',', '')), m.group(4)) for m in
