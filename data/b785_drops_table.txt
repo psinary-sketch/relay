@@ -1,0 +1,65 @@
+b785 -- (R395)(4)(c): EACH HYPOTHESIS OF THE CRITERION OVER CONFIGURATIONS DROPPED IN TURN; THE TABLE, ONE ROW EACH (2026-12-07)
+
+### SIDE-explicit-formula, SIDEExplicitFormula/Schema/DetectorDrops.lean (new, beside Schema/Detector.lean), on push-b785-barrier.
+### Built clean at dispatch 8 (run 47892418563, at d2dedde3: KERNEL, build exit 0, no sorry) and, with the row (K4), at dispatch 10
+### (run 47894755837, at d1120577: KERNEL, build exit 0, no sorry). The per-module axioms print stops at the library's first unbuilt
+### module, as at dispatches 2 and 5; each name's axioms are printed at the tag of (5).
+### The criterion: h2_sign_cfg_iff_online (Schema/Converse.lean :260). The hypotheses, as listed at step zero (data/b785_stepzero.txt
+### :33-:37). The salt checks: none answers a row by itself (data/b785_misses.txt (7)); no row is ANSWERED BY A NAMED STATEMENT.
+
+## THE ROWS
+  one_le_mult    NOT DECIDED WITHIN ITS SHARE. Step: the field count's type B321.HCount reads a whole Zeta23.ZeroConfig, so a structure
+                 with this field removed must restate the count over the smaller structure before either statement can be put.
+  strip          NOT DECIDED WITHIN ITS SHARE. Step: as one_le_mult (the count restated); a witness then needs a configuration with a zero
+                 off 0 ≤ Re ≤ 1 at which the converse's detector fails.
+  reflect_mem    NOT DECIDED WITHIN ITS SHARE. Step: as one_le_mult.
+  mult_reflect   NOT DECIDED WITHIN ITS SHARE. Step: as one_le_mult.
+  finite_window  NOT DECIDED WITHIN ITS SHARE. Step: as one_le_mult.
+  ef             WITNESS COMPILED: drop_ef_witness. The toy configuration's zero configuration, count and target with the arithmetic
+                 side −1 (efFails : WeilConfigNoEF); every other field holds, ef fails; the strip form holds and positivity on classK
+                 fails at the test 0 (classK_zero). The direction that fails: strip form ⟹ positivity.
+  count          NOT DECIDED WITHIN ITS SHARE. Step: the converse uses the count for summability (dominant_summable_cfg); a witness needs
+                 an infinite configuration with no count at which the converse fails, and none of the salt checks gives one.
+  target_iff     HOLDS WITHOUT IT, COMPILED: drop_target_iff_holds, the equivalence over WeilConfigNoTarget (no target, no target_iff),
+                 by h2_sign_cfg_iff_online at WeilConfigNoTarget.toWeilConfig. The target is an output of the structure, not an input.
+  (K1) evenness  NOT DECIDED WITHIN ITS SHARE. Step: a C², compactly supported complex h with weilTest h h not even, at which a
+                 configuration's arithmetic side is free: ef binds even tests only, so a WeilConfig that agrees with the toy one on even
+                 tests and is −1 elsewhere would be the witness; the non-even weilTest h h is the step not built.
+  (K2) C²        HOLDS WITHOUT IT, COMPILED: drop_K2_holds; (K4) gives (K2) by Zeta23.EF.weilTest_contDiff (classK_noK2_iff), so the
+                 class is unchanged.
+  (K3) support   HOLDS WITHOUT IT, COMPILED: drop_K3_holds; (K4) gives (K3) by weilTest_hasCompactSupport (classK_noK3_iff).
+  (K4) weilTest  WITNESS COMPILED: drop_K4_witness. At the toy configuration (one zero, 1/2 + 14i, on the line), the test −k₀, k₀ the
+                 detector's base test at the toy point (weilTest of phiC (detectorBase pt) with itself), is even, C² and compactly
+                 supported (classK_noK4) and is not of the form weilTest h h; its arithmetic side is −|ĝ(14)|² < 0 by
+                 base_nonzero_at_width. The direction that fails: strip form ⟹ positivity.
+
+## BESIDE EACH ROW, READ AND NOT BUILT: WHETHER zetaWeilConfig AND THE CONTROL'S CONFIGURATION MEET IT BY A COMPILED TERM
+  zetaWeilConfig (Schema/Instances.lean :25) is a WeilConfig: every field of the zero configuration by Zeta23.zetaZeroConfig, ef by
+    b321_identity, count by Zeta23.RvM.zetaZeroConfig_local_count, target RiemannHypothesis with its target_iff: MEETS every row of the
+    configuration (one_le_mult, strip, reflect_mem, mult_reflect, finite_window, ef, count, target_iff) by a compiled term.
+  The control's configuration zqZeroConfig (Schema/ZQ/Zeros.lean :319) is a WideConfig: one_le_mult (C_one_le_mult), reflect_mem
+    (C_one_sub (C_conj h)), mult_reflect (C_mult_reflect), finite_window (C_finite_window) MET by compiled terms; strip MET ONLY IN THE
+    WIDE FORM, −1/2 < Re < 3/2 (C_re_gt, C_re_lt), not as ZeroConfig's 0 ≤ Re ≤ 1; count MET IN THE WIDE FORM (zq_count_holds,
+    Schema/ZQ/Count.lean :338, ∃ A₀, Wide.HCount zqZeroConfig A₀); ef and target_iff MET at the half scale by halfWeil
+    (Wide/HalfScale.lean :185: ef by rfl, its own zero sum standing as the other side; target_iff by Iff.rfl).
+  The rows (K1) to (K4) are conditions on the test, not on a configuration: neither configuration meets or fails them.
+
+## THE TWO HALVES, CITED APART, AND THE FIELDS EACH PROOF TERM USES (read from the compiled source at v0.48)
+  online_imp_h2_sign_cfg (Schema/Config.lean :52-:74): classK opened into all four conjuncts; ef (through zeroSide_cfg_eq); the
+    configuration's carrier and mult in the zero sum. No count, no target.
+  not_h2_sign_cfg_of_offline (Schema/Detector.lean :120-:128): the detector over C.toZeroConfig (carrier, mult, one_le_mult, the
+    reflection fields through plateau_dominant), classK's first three conjuncts of the detector's test, and ef. The converse
+    h2_sign_cfg_imp_online (Schema/Converse.lean :238) adds count (dominant_summable_cfg), one_le_mult (hc0) and kWindow_classK.
+
+## THE CLOSING LIST: THE HYPOTHESES THE CONTROL MEETS AND THE ARGUMENT NEEDS
+  one_le_mult, reflect_mem, mult_reflect, finite_window by compiled terms; count and strip in the wide form only; ef and target_iff at
+  the half scale. No proof of positivity at ζ can rest on those alone.
+
+## WHAT EACH ROW OWES ((R395)(4)(c))
+  HOLDS WITHOUT IT (target_iff, (K2), (K3)): one fact item each in OPEN_TRAILS for the criterion paper's next edition, at the close.
+  WITNESS COMPILED (ef, (K4)): named under (7) for that paper's Correspondence (data/b785_cells.txt).
+  NOT DECIDED (one_le_mult, strip, reflect_mem, mult_reflect, finite_window, count, (K1)): carried by name with the step above.
+
+## EXPECTATION (N3), READ BY THIS TABLE
+  Its first half HOLDS: three rows read HOLDS WITHOUT IT. Its second half, that the control meets every hypothesis of the zero
+  configuration by a compiled term, DOES NOT HOLD as stated: the control's strip is the wide one, and its count is the wide count.
