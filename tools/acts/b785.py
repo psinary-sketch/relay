@@ -439,8 +439,17 @@ def runner_ok(S):
 # ### citation check banked, port-b707 at its tip
 # ### b772, Component 4 (the Edit tool, the act part's probe at 21:48:10Z failing the arm on b771's carried row): no branch deleted at step
 # ### zero or after (data/b772_events.txt (15)); the step-zero bank's row reads "THE DELETES: NONE NAMED, NONE MADE" (data/b772_stepzero.txt :21)
+# ### b785, Component 5 (the Edit tool, 2026-12-07, the act part's probe of 23:07:39Z failing the arm live and negative): the author's
+# ### answer to data/b785_put_1.json ("Delete and remake (Recommended)", banked at 20:42:43Z, data/b785_author_words_preseal.txt, its fifth
+# ### head) orders push-b785-record deleted by the one-call tool's delete and made again at HEAD before each relay push, each delete an
+# ### event with step zero's row "THE DELETES: NONE NAMED, NONE MADE" read beside it (data/b785_events.txt (71), (72)); the first delete
+# ### at 20:44:25Z. So a delete stands where every branch the capture deletes is push-b785-record, the first after the answer's bank head
+# ### and after the citation check; no other delete, none named in the worklist; the plant (a delete's time before the check) refused
 #⟪OVERRIDE checks MARK ced99521f52c 2⟫
-    return tips == [] and NAMED_PUSH == [] and not K.DELETE and not fd and 'THE DELETES: NONE NAMED, NONE MADE' in z \
+    dl_ = [x_ for r_ in S['cmds'] if r_['tool'] in ('Bash', 'PowerShell') for x_ in (S['REC'].delete_shape(r_['cmd'])[0] or [])]
+    aw_ = 'The author\'s answer to data/b785_put_1.json ("Relay push"), given in the question dialog at about 20:3xZ: "Delete and remake (Recommended)".' in _txt(rd('b785_author_words_preseal.txt'))
+    dok_ = not fd or (aw_ and bool(dl_) and set(dl_) == {'push-b785-record'} and fd > iso_epoch('2026-12-07T20:42:43Z') and bool(S['cit_at']) and S['cit_at'] < fd)
+    return tips == [] and NAMED_PUSH == [] and not K.DELETE and dok_ and 'THE DELETES: NONE NAMED, NONE MADE' in z \
         and 'data/b785_stepzero.txt' in files_of(ROOT, K.STEPZERO_BANK_COMMIT) and bool(S['cit_at']) and S['kept_tips'].get(K.PORT_BRANCH) == K.PORT_TIP
 #⟪END⟫
 # ### b754, Component 6 (the Edit tool), carried: the step-zero bank words the row "THE --MERGED LISTING, PRINTED BEFORE THE DELETES"
@@ -1234,15 +1243,21 @@ CLOSING_SECTIONS = ('CORRIGENDUM ((R395)(1)-(2))',   # ### the template's headin
     b785_stepzero.txt :38) with the deletes NONE NAMED, NONE MADE (:18) and the read-first bank (:13, events (22)); the bank written before
     the step-zero banks' commit (STEPZERO_BANKS e312122a) and that commit before Component 1's (C1_RELAY d87f6d0a). (b785, Component 5,
     the Edit tool, 2026-12-06, after the act part's probe of 13:22:25Z failed the arm on b784's figures carried under b785's name -- 65
-    cites, 30 paths, CLEAN, 11:11:46Z; the bank's feet read by the Grep tool, data/b785_citation_check.txt :117-:119.)"""
+    cites, 30 paths, CLEAN, 11:11:46Z; the bank's feet read by the Grep tool, data/b785_citation_check.txt :117-:119.)
+    b785, Component 5 (the Edit tool, 2026-12-07, the act part's probe of 23:07:39Z failing the arm live and negative): the lines above
+    and beneath were b783's (74 cites, HALTED on three paths, its step-zero line) under b785's name. b785's bank (16:18:53Z, read by a
+    one-line python read at 23:1xZ): CITES CHECKED 83 ; OK 83 ; MISSES 0 (:123) ; THE FERRY`S PATHS 24 ; OK 21 ; NONE 0 (:124), the act's
+    own three to be written beside them ; THE CHECK CLEAN, halts 0 (:125); the step-zero bank's line (data/b785_stepzero.txt :56), its
+    deletes NONE NAMED, NONE MADE (:16) and its read-first bank (:13, events (17)); the bank before the step-zero banks' commit
+    (STEPZERO_BANKS d49d347d, 16:29:11Z) and that before Component 1's (C1_RELAY 009d7381, 16:34:24Z)."""
 #⟪END⟫
 #⟪SECTION checks 13⟫
-        and int(m.group(3)) == len(S['cit_misses']) == 0 and int(m.group(1)) == 74 \
-        and '### ### **THE FERRY`S PATHS 24 ; OK 24 ; NONE 0.**' in c \
-        and '### ### **THE CHECK HALTED** (halts 3: Lean paths and nouns 3, comparatives 0)' in c \
-        and "data/b785_citation_check.txt: CITES CHECKED 74 ; OK 74 ; MISSES 0 ; THE FERRY'S PATHS 24 ; OK 24 ; NONE 0 ; THE CHECK HALTED, three Lean paths" in (S['stepz'] or '') \
+        and int(m.group(3)) == len(S['cit_misses']) == 0 and int(m.group(1)) == 83 \
+        and '### ### **THE FERRY`S PATHS 24 ; OK 21 ; NONE 0.**' in c \
+        and '### ### **THE CHECK CLEAN** (halts 0: Lean paths and nouns 0, comparatives 0)' in c \
+        and "data/b785_citation_check.txt: CITES CHECKED 83 ; OK 83 ; MISSES 0 ; THE FERRY'S PATHS 24 ; OK 21 ; NONE 0 ; the act's own to be written 3 ;" in (S['stepz'] or '') \
         and 'THE DELETES: NONE NAMED, NONE MADE' in (S['stepz'] or '') and K.DELETE == () and K.KERNEL_DELETES == () \
-        and 'THE READ-FIRST BANK (events (22))' in (S['stepz'] or '') \
+        and 'THE READ-FIRST BANK, committed at relay 167b4bf7' in (S['stepz'] or '') \
 #⟪END⟫
 # ### b754, defect (a'): the bank's foot read, not its first match -- the seat's row :34 quotes b753's foot "CITES CHECKED 91 ; OK 90 ; MISSES 1"
 # ### b754, defect (a'), its fifth to seventh readers (found sweeping the templates after the closing's dry run): the record tool's two entry
@@ -2038,15 +2053,23 @@ def _vlast(t):
     refused; b746's draft unchanged; no Zenodo tool ((R395)(15)). (b785, Component 5, the Edit tool, 2026-12-06, after the act part's
     probe of 13:22:25Z failed the arm on b775's roster (244 from 240, the lines bank's four orders) and b776's no-dispatch reading carried
     under b785's name; no orders bank of b776 to b784 stands, so the base is read from the ledger bank's own line.)"""
-    om_ = re.match(r'^ORDERS (\d+) ; OPEN (\d+) ; CLOSED (\d+) ;', _vlast(_txt(S['orderst'])))
-    ord_ = bool(om_) and om_.groups() == ('250', '72', '178') and int(om_.group(1)) == int(om_.group(2)) + int(om_.group(3)) \
-        and 'the orders by tools/standing/orders.py`s rule: at HEAD 248, OPEN 71 ; after the write 250, OPEN 73 ;' in _txt(rd('b785_ledgers.txt')) \
-        and '### ### **(4)(a)`S CLOSING LINE: THE ORDER W-ORD-PREMISE-NONTRIVIALZEROEXISTSINSTRIP ; AT HEAD OPEN ; AFTER CLOSED ; MOVED 1 ;' in _txt(rd('b785_closeline.txt'))
+    # ### b785, Component 5 (the Edit tool, 2026-12-07, the act part's probe of 23:07:39Z failing the arm live and negative): b783's
+    # ### figures stood (the roster at 250 from 248, its two orders of [O] and its closing line's order, eight dispatches within a cap of
+    # ### 16). b785's: the roster's foot 255, OPEN 76, CLOSED 179 with its line beside the act's base, 254, 76, 178 (data/b785_orders.txt, read
+    # ### as checks 34 reads it); [O]'s one order OPEN by the ledgers tool (data/b785_ledgers.txt :19, at HEAD 254 ; after the write 255);
+    # ### (4)(a)'s closing line closing W-ORD-FINITE-RANGE-PREMISE (data/b785_closeline.txt :37); seventeen dispatches numbered 1 to 17
+    # ### and seventeen reads, none refused, within the cap of 26 (the price table's foot, DISPATCHES 11-26, THE CAP 26)
+    om_ = re.search(r'(?m)^### ### \*\*ORDERS (\d+) ; OPEN (\d+) ; CLOSED (\d+) ;', _txt(S['orderst']))
+    o0_ = re.search(r'(?m)^### ### \*\*AT ab9296a0: ORDERS (\d+) ; OPEN (\d+) ; CLOSED (\d+) ; STATUS MOVED FROM HEAD 1\.\*\*', _txt(S['orderst']))
+    ord_ = bool(om_) and bool(o0_) and om_.groups() == ('255', '76', '179') and o0_.groups() == ('254', '76', '178') \
+        and int(om_.group(1)) == int(om_.group(2)) + int(om_.group(3)) \
+        and 'the orders by tools/standing/orders.py`s rule: at HEAD 254, OPEN 76 ; after the write 255, OPEN 77 ; moved [\'W-ORD-READ-KEYS-CARRY-SOURCE-ROWS\'] ;' in _txt(rd('b785_ledgers.txt')) \
+        and '### ### **(4)(a)`S CLOSING LINE AND (4)(c)`S FACT ITEMS: THE ORDER W-ORD-FINITE-RANGE-PREMISE ; AT HEAD OPEN ; AFTER CLOSED ; MOVED 1 ;' in _txt(rd('b785_closeline.txt'))
     dr_ = [r_ for r_ in S['drows'] or [] if isinstance(r_, dict)]
     dn_ = sorted(int(r_.get('n') or 0) for r_ in dr_ if r_.get('kind') == 'dispatch')
-    disp_ = dn_ == list(range(1, 9)) and len([r_ for r_ in dr_ if r_.get('kind') == 'read']) == 8 \
-        and not [r_ for r_ in dr_ if r_.get('kind') == 'dispatch_refused'] and len(dn_) <= K.MAX_DISPATCHES == 16 \
-        and 'DISPATCHES 7-16, THE CAP 16 ;' in _vlast(_txt(S['pricet']))   # ### b783: (R393)(3)'s price and the cap, the dispatch tool's rows (data/b783_events.txt (80))
+    disp_ = dn_ == list(range(1, 18)) and sorted(int(r_.get('n') or 0) for r_ in dr_ if r_.get('kind') == 'read') == list(range(1, 18)) \
+        and not [r_ for r_ in dr_ if r_.get('kind') == 'dispatch_refused'] and len(dn_) <= K.MAX_DISPATCHES == 26 \
+        and 'DISPATCHES 11-26, THE CAP 26 ;' in _txt(S['pricet'])
     zt_ = sorted(f_ for f_ in os.listdir(T) if f_.startswith('b785_') and f_.endswith('.py') and 'zenodo.org' in (read(os.path.join(T, f_)) or ''))
     return LEDGER_GROUPS == () and not (S['ledgersj'] or {}) and ord_ and disp_ and S['integ_md5'] == K.INTEGRATION_DRAFT_MD5 and zt_ == []
 
