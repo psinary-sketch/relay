@@ -1,0 +1,72 @@
+{
+ "act": "b784",
+ "at": "2026-12-07T04:31:36Z",
+ "source": "kinds",
+ "patterns": [
+  "relay/data/b784_*",
+  "relay/tools/b784_*",
+  "relay/tools/acts/b784.py",
+  "relay/tools/standing/*",
+  "relay/data/act_current.json",
+  "relay/data/act_roots.txt",
+  "relay/data/b675_corrigenda.txt",
+  "relay/data/b785_rules.txt",
+  "relay/tools/mirror_prevbuild.json",
+  "relay/data/b783_*_push_out.txt",
+  "PLACE-papers/FINDINGS.md",
+  "PLACE-papers/OPEN_TRAILS.md",
+  "PLACE-papers/ERRATA.md",
+  "PLACE-papers/REGISTRY.md",
+  "PLACE-papers/EMERGING_RESEARCH_PROGRAMMES.md",
+  "PLACE-papers/README.md",
+  "relay/data/b784_author_answers.txt",
+  "relay/data/b784_author_answers.json",
+  "relay/data/b784_answer_check.txt",
+  "relay/data/b784_author_words.txt",
+  "relay/data/b784_author_words_preseal.txt",
+  "relay/data/b784_address_scan_postlock.txt",
+  "relay/data/b784_address_scan_commits.txt",
+  "relay/data/b784_events_postseal.txt",
+  "relay/data/b783_relay_push-b783-closing_push_out.txt",
+  "relay/data/PART_4_THE_README_OF_PLACE_PAPERS_REWRITTEN_FOR_THE_LABORATORYS_OWN_WORKERS.md",
+  "Leveled-Foundations-Safe/*"
+ ],
+ "sources": {
+  "data/b784_ferry.txt": "3bbcab9fe7dbcf8e342432ba3b7c72fc6565fc455080a7945ab3408333e5e8b5",
+  "data/b784_amendments.json": "ABSENT",
+  "tools/b784_worklist.py#PP_EDITED": "f3c8a363fd6f747183075d58037967696e1df46b5a6d6068e1a81d363735eaa4",
+  "data/b784_face.txt": "ABSENT",
+  "tools/b784_face_blocks.txt": "ABSENT",
+  "tools/b784_worklist.py#W_WORDS": "60a5000e46d41392c6bdd8cb5e38d3de54a2771991387ebd5807baeec7952f2f"
+ },
+ "word_rows": [
+  {
+   "pattern": "relay/data/b784_address_scan_commits.txt",
+   "clause": "(R394)(2), (3): data/b784_address_scan_commits.txt, begun by b783`s closing route and appended by this act`s commits; the next act`s begun by this act`s closing route (the one-call tool`s scan after the closing commit, b764 [K19])"
+  },
+  {
+   "pattern": "relay/data/b783_relay_push-b783-closing_push_out.txt",
+   "clause": "(R394)(2): b783`s closing push capture, untracked at the act`s start, left for this step by b783`s closing (its CARRIED FORWARD (g)) and taken in as its closing words say"
+  },
+  {
+   "pattern": "relay/tools/acts/b784.py",
+   "clause": "(R394)(2): tools/acts/b784.py, the act`s module, written from (R394)`s block by tools/standing/actfile.py new, G-ACTROOT-BANKED`s list naming this act`s own banks and no bank not yet written"
+  },
+  {
+   "pattern": "relay/data/act_current.json",
+   "clause": "(R394)(3): data/act_current.json, from which the standing tools read the act"
+  },
+  {
+   "pattern": "relay/data/b675_corrigenda.txt",
+   "clause": "(R394)(1): the corrigenda bank, one row for b783 appended (shared, additive)"
+  },
+  {
+   "pattern": "relay/data/PART_4_THE_README_OF_PLACE_PAPERS_REWRITTEN_FOR_THE_LABORATORYS_OWN_WORKERS.md",
+   "clause": "(R394) PATHS: part 4, the README, banked beside the ferry under the name it comes with, byte for byte"
+  },
+  {
+   "pattern": "Leveled-Foundations-Safe/*",
+   "clause": "(R394)(7)(b), (15): the gated repository, private: each edition that enters on the author`s word in its predecessor`s place, the generated files rebuilt whole after each entry, committed, pushed by the gated push and read back at the remote; nothing else; no author identifier, nothing of the method documents"
+  }
+ ]
+}
