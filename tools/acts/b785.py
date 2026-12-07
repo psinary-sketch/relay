@@ -1638,8 +1638,49 @@ ENTRY_NEEDLES_B770 = ('**b784 at its weight and the corrigendum**', '**The price
     13:22:25Z withheld the arm on GENS, GENS_WITH_BANK and STEPZERO_BANKS: where b775's fifteen generator rows, its price and corrigendum
     feet, its 40 hours and two amendment rows, its P18 ceiling foot, no dispatch and its roster at 244 stood under b785's name; b775's body
     stands in git at tools/acts/b775.py, and b784's is kept below as a string, not run.)"""
+    # ### b785, Component 5 (the Edit tool, 2026-12-07, where b783's twelve generator rows, its feet, its 14 hours, its ceiling foot, its
+    # ### roster at 250 and its reproduction run stood under b785's name): nine generator rows (scratch gens785.py, read only: the price
+    # ### table, the dispatch tool's controls and dispatch rows, the sources, the ledger lines, the cells, the axiom prints, the closing line
+    # ### and the ceiling read), the finder's bank riding with the sources tool's repair at 601f54a4; the feet of the price table
+    # ### (data/b785_price.txt, its last line) and the corrigendum (data/b785_corrigendum.txt :31); the ceiling 16 hours by (R395)(3) itself,
+    # ### the one amendment row moving the four runs; the ceiling read before the lock in tools/b785_ceiling.py's foot; the price table the
+    # ### first plan at ba7b9b87; the roster at the papers' 14c9f094, ORDERS 255, OPEN 76, CLOSED 179, against 254, 76 and 178 at the
+    # ### act's base ab9296a0 (data/b785_orders.txt, its foot and the foot beside it); no reproduction run at this act ((R395) orders none),
+    # ### so no reproduction foot is read. b783's body stands below as a string, not run
     gk_ = _gens_ok(S)
     wk_ = _gwb_ok(S)
+    feet_ = [('b785_price.txt', "THE PRICE TABLE: STEP ZERO 0.11 h ; THE CLOSE 5.01-19.55 h, BEGUN BY HOUR 10.99 (2026-12-08T02:51:23Z) ; THE LOWER SUM 13.83 h "
+                                "AGAINST THE CEILING 16 h, WITHIN BY 2.17 h ; THE UPPER SUM 72.07 h ; DISPATCHES 11-26, THE CAP 26 ; LEAN 1926-5768 LINES ; "
+                                "SHARES (a) 5.72 h, (b) 0.33 h, (c) 0.87 h, (d) 0.18 h, (e) 0.61 h, (f)(i) 0.41 h, (f)(ii) 0.43 h ; NOTHING CARRIED BY (3)(d)"),
+             ('b785_corrigendum.txt', "ITEMS 56: EVENTS 43, DEFECTS 13 ; CLAIM 19, CLOSE 37 ; REPEAT 40 ; NEW 16 ; b784 AT ITS WEIGHT: 13 ITEMS READ FROM THEIR BANKS ; "
+                                      "THE EVENTS BANK 43, EQUAL TO THE COUNTER ; THE CORRIGENDUM: 3 LINES, (cd) TO (cf) AS BLOCK [C] GIVES THEM, EACH READ AS (R395)(1) GIVES IT ; "
+                                      "CLAIMS OF (R395)(1) A BANK READS OTHERWISE 0 ; READ NARROWER 1 (THE 5.74 HOURS, TO ROW 50) ; NO DEFECT OF b784 STRUCK ; "
+                                      "THE ENTRY AT FINDINGS OWED WITH THIS ACT'S RECORD.")]
+    ft_ = [_vlast(_txt(rd(n_))) == w_ for n_, w_ in feet_]
+    pj_ = __import__('json').loads(rd('b785_price.json') or '{}')
+    amr_ = (__import__('json').loads(rd('b785_amendments.json') or '{}').get('rows')) or []
+    cg_ = int(pj_.get('ceiling_amended_h') or pj_.get('ceiling_h') or 0)
+    amok_ = cg_ == 16 and pj_.get('ceiling_amended_h') is None and len(amr_) == 1 and amr_[0].get('deposits') is False \
+        and sorted(amr_[0].get('moves') or []) == ['mirror', 'postpush', 'prev', 'project_set'] and 'ceiling' not in amr_[0] \
+        and (amr_[0].get('stands_in') or {}).get('postpush') == 'data/b785_remote_heads.txt'
+    cer_ = re.match(r'^THE CEILING READ BEFORE THE LOCK \(\(R395\)\(3\), read-only, \d\d:\d\d:\d\dZ\): SPENT [\d.]+ h FROM THE OPENING ROW ; '
+                    r'THE LAST PART BEGUN, \(4\)\(f\)\(ii\), AT 19:12:54Z, 3\.35 h FROM THE OPENING ROW ; '
+                    r'PARTS 6 OF 6 DONE, \(4\)\(g\) FOUND ALREADY BROUGHT, NONE CARRIED BY THE HOUR ; THE LOCK BEFORE THE HOUR 02:51:23Z ; '
+                    r'WAITS [\d.]+ h INSIDE THE CEILING ; LEFT -?[\d.]+ h OF %d ; THE CLOSE AT [\d.]+-[\d.]+ h FROM THE OPENING ROW, [^;]+ ; '
+                    r'CONTROLS (\d+) OF \1 AS WANTED\.$' % cg_, _vlast(_txt(S['ceilt'])))
+    ce_ = bool(K.C1_CEILING) and bool(_txt(S['ceilt'])) and _txt(S['ceilt']) == _txt(blob(ROOT, '%s:data/b785_ceiling.txt' % K.C1_CEILING)) \
+        and gs(ROOT, 'log', '-1', '--format=%H', '--', 'data/b785_ceiling.txt').strip()[:8] == K.C1_CEILING[:8] and bool(cer_) and amok_
+    om_ = re.search(r'(?m)^### ### \*\*ORDERS (\d+) ; OPEN (\d+) ; CLOSED (\d+) ;', _txt(S['orderst']))
+    o0_ = re.search(r'(?m)^### ### \*\*AT ab9296a0: ORDERS (\d+) ; OPEN (\d+) ; CLOSED (\d+) ; STATUS MOVED FROM HEAD 1\.\*\*', _txt(S['orderst']))
+    ro_ = bool(om_) and bool(o0_) and om_.groups() == ('255', '76', '179') and o0_.groups() == ('254', '76', '178') \
+        and int(om_.group(1)) == int(om_.group(2)) + int(om_.group(3))
+    dr0_ = [r_ for r_ in (S['drows'] or []) if isinstance(r_, dict) and r_.get('kind') == 'dispatch']
+    pl_ = (K.C2_PLAN_FIRST or '')[:8] == 'ba7b9b87' and not os.path.exists(os.path.join(D, 'b785_plan.txt')) and bool(dr0_) \
+        and gs(ROOT, 'log', '-1', '--format=%H', '--', 'data/b785_price.txt').strip()[:8] == K.C2_PLAN_FIRST[:8] \
+        and _iso_epoch(dr0_[0].get('at') or '') is not None and _ct(ROOT, K.C2_PLAN_FIRST) < _iso_epoch(dr0_[0].get('at') or '')
+    return len(gk_) == len(K.GENS) == 9 and all(o_ for _n, o_ in gk_) and len(wk_) == len(K.GENS_WITH_BANK) == 1 and all(o_ for _n, o_ in wk_) \
+        and ce_ and all(ft_) and DATA_BANKS == () and LEDGER_GROUPS == () and pl_ and ro_ and not os.path.exists(os.path.join(D, 'b785_reproduce.txt'))
+    _B783_C34 = r"""
     feet_ = [('b785_price.txt', "THE PRICE TABLE: STEP ZERO 0.19 h ; THE LOWER SUM 16.25 h AGAINST THE CEILING 14 h, OVER BY 2.25 h ; THE UPPER SUM 35.38 h ; "
                                 "DISPATCHES 7-16, THE CAP 16 ; LEAN 346-944 LINES IN THE ROWS BUILT ; SHARES (g) 4.04 h, (h) 2.24 h ; CARRIED BY ITS SHARE (4)(g) ; "
                                 "THE LAST PART BEGUN BY 2026-12-06T08:08:49Z ; THE CLOSE AT 12.73-15.61 h PAST THE 14 HOURS, PRINTED, NO QUESTION PUT"),
@@ -1678,7 +1719,7 @@ ENTRY_NEEDLES_B770 = ('**b784 at its weight and the corrigendum**', '**The price
         and _iso_epoch(dr0_[0].get('at') or '') is not None and _ct(ROOT, K.C2_PLAN_FIRST) < _iso_epoch(dr0_[0].get('at') or '')
     return len(gk_) == len(K.GENS) == 12 and all(o_ for _n, o_ in gk_) and len(wk_) == len(K.GENS_WITH_BANK) == 1 and all(o_ for _n, o_ in wk_) \
         and ce_ and all(ft_) and DATA_BANKS == () and LEDGER_GROUPS == () and pl_ and ro_ and rep_
-    _B774_C34 = r"""
+    ### b784's body (_B774_C34), kept in the same string as b783's
     feet_ = [('b785_price.txt', "THE PRICE TABLE: STEP ZERO 0.74 h ; THE LOWER SUM 28.73 h AGAINST THE CEILING 36 h, WITHIN BY 7.27 h ; THE UPPER SUM 94.06 h ; "
                                 "DISPATCHES 12-32, THE CAP 32 ; THE LEAN 1,060 LINES DRAFTED BESIDE ROW 1 ; (10)(d) AS AMENDED MADE WITHIN 2 HOURS ; "
                                 "THE LAST ROW BEGUN BY 2026-12-02T05:49:04Z ; NO QUESTION PUT ((3)'s RULE IN PLACE OF A QUESTION)."),

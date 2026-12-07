@@ -1020,7 +1020,8 @@ GENS = (('the price table', 'tools/b785_price.py', ('35097cd7',), 'data/b785_pri
         ('the sources of [S]', 'tools/b785_sources.py', ('858168fc', '601f54a4'), 'data/b785_sources.txt', '5ff3042b'),
         ('the ledger lines of (10)', 'tools/b785_ledgers.py', ('ee3c6793', '4968322b'), 'data/b785_ledgers.txt', '5ff3042b'),
         ('the cells of (7)', 'tools/b785_cells.py', ('d5007352', '7fdb9284'), 'data/b785_cells.txt', '565ff9eb'),
-        ('the axiom prints of (5) and (6)', 'tools/b785_prints.py', ('2e913625',), 'data/b785_axiom_prints.txt', '33c88cbd'))
+        ('the axiom prints of (5) and (6)', 'tools/b785_prints.py', ('2e913625',), 'data/b785_axiom_prints.txt', '33c88cbd'),
+        ('(4)(a)`s closing line and (4)(c)`s fact items', 'tools/b785_closeline.py', ('85c3f8dc', 'b0ca9d0f', '8497468e'), 'data/b785_closeline.txt', 'cc2c4fe8'))
 GENS_B774 = ()   # ### b774's three stand in git at tools/b774_worklist.py
 GENS_B771 = ()   # ### b771's one row stands in git at tools/b771_worklist.py
 GENS_B770 = ()   # ### b770's stand in git at tools/b770_worklist.py
@@ -1108,6 +1109,8 @@ CHAIN = (('rows_sz', 'd85b4214'), ('rows_sz2', '1cc8198c'), ('corr', '009d7381')
          ('cells_tool', 'd5007352'), ('disp_tool2', 'c8202d2a'), ('c4_banks', 'bf414b41'), ('disp_tool3', '6d9f913b'), ('disp_tool4', 'd2ae2c82'),
          ('disp_tool5', 'fcb56cd1'), ('c4_banks2', '9dfbaa8a'), ('cells_tool2', '7fdb9284'), ('cells_bank', '565ff9eb'), ('rows_c4', '0f6af392'),
          ('figures', 'fcbaaf1e'), ('rows_fig', 'c6c199e1'), ('closedry', 'd258b658'), ('prints_tool', '2e913625'), ('prints_bank', '33c88cbd'))
+CHAIN = CHAIN + (('c5_tools', '85c3f8dc'), ('closeline_tool2', 'b0ca9d0f'), ('closeline_tool3', '8497468e'), ('closeline_bank', 'cc2c4fe8'),
+                 ('rows_c5', '4e16e698'), ('ceiling_tool2', '0a16c93c'))   # ### b785, Component 5: appended as made (22:00Z to 22:10Z)
 # ### b775, Component 4 (the Edit tool, 2026-12-02, the touch read, data/b775_touch.txt (17)): the three relay commits after 3e5c2152 from the
 # ### step bank's rows 126 to 128, their words from their subjects
 # ### b775, Component 4 (the Edit tool, 2026-12-02, before the touch read, data/b775_events.txt (148)): the four relay commits after
@@ -1146,7 +1149,7 @@ CHAIN_B759 = ()   # ### b759's sixty-odd keys stand in git at tools/b759_worklis
 # ### b768: the corrigendum for b767 (FINDINGS, step 6); the lines of (7), [R2] and [A3], and the outcome's text in OPEN_TRAILS, each after
 # ### the tool's commit that cut it and before its relay banks; the entry and the trail at the close appended as made
 PP_CHAIN = ()   # ### b785: the act's PLACE-papers commits in their order, appended as made
-PP_CHAIN = (('ledgerspp', 'a31b3362'),)   # ### b785, Component 5 (the Edit tool, 2026-12-07): the ledger lines of (10) (step 16, 16:47:32Z: BIBLIOGRAPHY.md and OPEN_TRAILS.md), pushed and read back at the papers' remote; (4)(a)'s closing line appended as made; the entry lands with the record
+PP_CHAIN = (('ledgerspp', 'a31b3362'), ('closelinepp', '14c9f094'))   # ### b785, Component 5: the closing line and fact items appended (14c9f094, 22:03:48Z); b785, Component 5 (the Edit tool, 2026-12-07): the ledger lines of (10) (step 16, 16:47:32Z: BIBLIOGRAPHY.md and OPEN_TRAILS.md), pushed and read back at the papers' remote; (4)(a)'s closing line appended as made; the entry lands with the record
 PP_CHAIN_B770 = (('c1pp', '11fe9707'), ('c2pp', 'f945cbd9'), ('c2ipp', 'c599930d'), ('c2spp', 'a0ac08c9'), ('c3pp', 'c0146cf4'), ('c4pp', '423a6b78'))   # ### b770: the act's PLACE-papers commits in their order, appended as made (step 12, the corrigendum at FINDINGS :16329; step 29, [A5] at OPEN_TRAILS :19595; step 38, [I1] at :19597; step 44, [S5] at :19599; step 55, [Z1] to [L1] at :19603-:19609 under their head at :19601; step 58, [C11] at :19611)
 PP_CHAIN_B769 = (('c1pp', 'b382b95e'), ('c2pp', '5cfb9577'), ('c2pp_map', '9aab5f65'), ('c2pp_ot', 'd4808187'), ('c2pp_arc', '4570c462'), ('c2pp_c2b', '41170e41'), ('c3pp', '5111e451'), ('c4pp', '3deb3dca'))   # ### b769: the act's PLACE-papers commits in their order, appended as made (steps 6, 15, 18, 25, 29, 32, 35 and 42: the corrigendum, the registry's block, the map's merge, [X4] and [M5] in OPEN_TRAILS, the cluster's source record, [B1] and [A4] with [C9], the four entries of ERRATA with [F2]-[F5] and [R3], [V1]), b768's keys
 PP_CHAIN_B768 = (('c1pp', '9c43f4bb'), ('c2pp', 'eea70a2d'), ('c5pp', '45f187d1'))   # ### b768: the act's PLACE-papers commits in their order, appended as made (steps 6, 22 and 66)
@@ -1193,8 +1196,13 @@ CHAIN_WORDS.update({   # ### b785, Component 5 (the Edit tool, 2026-12-07): each
     'cells_bank': 'the cells of (7) banked', 'rows_c4': 'the step rows for Component 4', 'figures': 'close step 1 with the question on the relay`s branches',
     'rows_fig': 'the step row for close step 1', 'closedry': 'close steps 2 and 3, the root dry and the closing dry',
     'prints_tool': 'the prints tool committed before any run', 'prints_bank': 'the prints at the three tags and the third cut banked',
-    'ledgerspp': 'the ledger lines of (10) at BIBLIOGRAPHY.md and OPEN_TRAILS.md'})
-_PP_BEFORE = {'ledgers_banks': ('ledgerspp',)}   # ### b785, Component 5: the ledger lines (a31b3362, 16:47:32Z) after the ledgers tool's second form (4968322b, 16:46:38Z) and before their relay banks (5ff3042b, 16:48:26Z); the closing line appended as made
+    'ledgerspp': 'the ledger lines of (10) at BIBLIOGRAPHY.md and OPEN_TRAILS.md',
+    'c5_tools': 'the closing-line and ceiling tools committed before any run, with the act module set to (R395)',
+    'closeline_tool2': 'the closing-line tool`s fact items cut to a carry line', 'closeline_tool3': 'the closing-line tool`s possessive set to the typographic apostrophe',
+    'closeline_bank': 'the closing-line bank, the order closed and three fact items', 'rows_c5': 'the step rows for the closing line',
+    'ceiling_tool2': 'the ceiling tool`s planted read set to a close the ceiling holds',
+    'closelinepp': 'the closing line of the finite-range order and three fact items at OPEN_TRAILS.md'})
+_PP_BEFORE = {'ledgers_banks': ('ledgerspp',), 'closeline_bank': ('closelinepp',)}   # ### b785, Component 5: the closing line at 14c9f094 (22:03:48Z) after the tool's third form (8497468e, 22:02:35Z) and before its relay bank (cc2c4fe8, 22:05:25Z): the ledger lines (a31b3362, 16:47:32Z) after the ledgers tool's second form (4968322b, 16:46:38Z) and before their relay banks (5ff3042b, 16:48:26Z); the closing line appended as made
 TIME_ORDER = ('actcur', 'stepzero') + tuple(x_ for k_ in _KEYS for x_ in (tuple(_PP_BEFORE.get(k_, ())) + (k_,)))
 # ### b766, Component 5 (the Edit tool, before any run): each key's words, from its commit's subject and files (scratch steps766r.py,
 # ### 18:38:32Z); later keys given words as made. b765's kept below under its own name, read by nothing
@@ -2107,7 +2115,7 @@ HANDOFF_COMMIT_B760 = '8d99ac80'   # ### (R370)(5): b760's, built and written by
 # ### arms against the banks' sha256 (data/b762_page.json's page and REGISTRY digests; data/b762_ledgers.json's file)
 # ### b763, Component 6: (1)'s corrigendum with [I1]; the ledgers of (9) appended when written
 PP_WRITES = ()   # ### b785 (R395)(10), (2), (R395)(15): each write of this act in PLACE-papers, a ledger line ([S], [O], the closing lines of the gate items each [S] row closes) or a FINDINGS sentence at the Lean close in the files of PP_EDITED, no paper written and no dated line rewritten, (key, file, commit), appended as made
-PP_WRITES = (('ledgerspp', 'BIBLIOGRAPHY.md', 'a31b3362'), ('ledgerspp', 'OPEN_TRAILS.md', 'a31b3362'))   # ### b785, Component 5: the ledger lines of (10) at step 16; the closing line appended as made
+PP_WRITES = (('ledgerspp', 'BIBLIOGRAPHY.md', 'a31b3362'), ('ledgerspp', 'OPEN_TRAILS.md', 'a31b3362'), ('closelinepp', 'OPEN_TRAILS.md', '14c9f094'))   # ### b785, Component 5: the ledger lines of (10) at step 16; the closing line appended as made
 PP_WRITES_B770 = (('corr', 'FINDINGS.md', '11fe9707'), ('trails_c2', 'OPEN_TRAILS.md', 'f945cbd9'), ('trails_c2i', 'OPEN_TRAILS.md', 'c599930d'),
              ('trails_c2s', 'OPEN_TRAILS.md', 'a0ac08c9'), ('trails_c3', 'OPEN_TRAILS.md', 'c0146cf4'), ('trails_c4', 'OPEN_TRAILS.md', '423a6b78'))   # ### b770 (R380)(9): each write of this act in the papers` repository, OPEN_TRAILS and FINDINGS and no other file, (key, file, commit), from the step rows (steps 12, 29, 38, 44, 55 and 58), appended as made
 PP_WRITES_B769 = (('corr', 'FINDINGS.md', 'b382b95e'), ('registry_block', 'REGISTRY.md', '5cfb9577'), ('map_merge', 'SPIRAL_MAP.md', '9aab5f65'),
