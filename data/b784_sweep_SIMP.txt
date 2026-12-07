@@ -1,0 +1,285 @@
+b784 -- (S)(5) THE SWEEP FOR MUTUAL LIGHT, FOR SIMP (Simplicity of Riemann Zeros) AGAINST THE 16 PAPER(S) INSIDE THE GATED REPOSITORY`S CLONE AT c3d4780b OTHER THAN ITS OWN EARLIER EDITION (SIMPLICITY_OF_RIEMANN_ZEROS_v2_0_1.md, set apart), at 2026-12-07T08:00:25Z, by tools/b784_gate.py through tools/b775_sweep.py`s report (the claims of (S)(5)(iv): relay data/b775_claims.txt). It prints; it decides nothing.
+  a paper inside carrying the entering title, left out of the sweep: 1
+
+## AGAINST *A Place to Stand*
+### (i) declarations cited by both: 5 (the entering cites 29, this paper 88)
+  `SIDEExplicitFormula.Crossing.riemannXi_crossing` at SIDE-explicit-formula
+    E :114 X3 at v0.47 | claim: Where ξ′ ≠ 0 on the line the gradients are nonzero and perpendicular | grade: DERIVES | status: derived
+    P :1937 L2b at v0.47 | claim: The same for ξ: ξ′ has real part zero at every point of the critical line, and where it does not vanish the gradients of Re ξ and Im ξ are nonzero and perpendicular | grade: DERIVES | status: derived. A fact on the line; it places no zero
+  `SIDEExplicitFormula.Crossing.riemannXi_deriv_re_eq_zero` at SIDE-explicit-formula
+    E :113 X2 at v0.47 | claim: ξ′ has real part zero on the line | grade: DERIVES | status: derived
+    P :1937 L2b at v0.47 | claim: The same for ξ: ξ′ has real part zero at every point of the critical line, and where it does not vanish the gradients of Re ξ and Im ξ are nonzero and perpendicular | grade: DERIVES | status: derived. A fact on the line; it places no zero
+  `SIDEExplicitFormula.Doubling.positivity_not_imp_simplicity` at SIDE-explicit-formula
+    E :127 M2 at v0.47 | claim: Within the schema, Weil positivity does not imply simplicity | grade: DERIVES, of a statement about configurations of the schema | status: derived, by a configuration with a doubled point; its axioms are in the print of the build at v0.48
+    P :1962 P2 at v0.47 | claim: Within the schema, Weil positivity does not imply simplicity | grade: DERIVES | status: derived, by a configuration with a doubled point; simplicity is a statement apart from location; its axioms are not in the print of the build at its tag
+  `SIDEExplicitFormula.Simplicity.SimpleProportion` at SIDE-explicit-formula
+    E :132 P1 at v0.47 | claim: At least two thirds of the zeros, with multiplicity, are simple and on the line | grade: a named premise, citing its source kernel | status: carried from a source; compiled at that source, not in this kernel; its axioms are in the print of the build at v0.48
+    P :1963 P3 at v0.47 | claim: At most a third of the zeros, with multiplicity, fall outside the simple zeros on the line | grade: INTERFACES on the premise named, the two-thirds theorem | status: follows from the premise, which is carried from its source and discharged there, not in this kernel. The record names the source's theorem as `thmB₀_mult` (relay `data/b596_lemmas.txt` :140 to :146); ...
+  `SIDEExplicitFormula.Simplicity.simplicity_iff` at SIDE-explicit-formula
+    E :107 M1 at v0.47 | claim: The simplicity statement is every nontrivial zero of ζ having order one | grade: DERIVES, by unfolding its definition | status: definition; a hypothesis by design, neither concluded nor negated by a compiled statement; its axioms are in the print of the build at v0.48
+    P :1961 P1 at v0.47 | claim: The simplicity statement: every nontrivial zero of ζ has multiplicity one | grade: definition, with its unfolding derived | status: a named premise of Part IV's strategy; not proved; its axioms are not in the print of the build at its tag
+### (ii) pointers: the entering to this paper 4 ; this paper to the entering 1
+  E -> P, at 5. Where it stops: So the statement to which the account of location in *A Place to Stand* is carried does not see multiplicity, and does not imply simplicity.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (7: carried, does, imply, location, multiplicity, simplicity, statement): Simplicity (Part IV)
+      | :1959 | Label | Claim | Declaration | Kernel and tag | File and line | Grade | Status |
+      | :1960 |:---|:---|:---|:---|:---|:---|:---|
+      | :1961 | P1 | The simplicity statement: every nontrivial zero of ζ has multiplicity one | `SIDEExplicitFormula.Simplicity.simplicity` (:31); its unfolding: `Simplicity.simplicity_iff` | SIDE-explicit-formula v0.47 | `SIDEExplicitFormula/Simplicity.lean` :34 | definition, with its unfolding derived | a name...
+  E -> P, at 6. How many zeros are known to be simple: In the kernel this stands as a named premise citing its source kernel, where it is compiled (P1); the statement and its sources are as *A Place to Stand* gives them in its Chapter 24.
+      beneath, the section of the paper pointed to, NAMED (Chapter 24): 24.1 The Mollifier Proof (Analytic Number Theory)
+      | :1343 Conrey (1989) proved that more than two fifths of the nontrivial zeros are simple and on the critical line, using mollified mean-value estimates of ζ' on the critical line. The method compares ζ' against a mollifier — a short Dirichlet polynomial designed to cancel the erratic behavior of ζ. The siz...
+      | :1345 This approach uses only classical analytic number theory: mean-value theorems, approximate functional equations, and combinatorial sums. It knows nothing of mechanism enumeration, identity subspaces, or formation counts.
+  E -> P, at 6. How many zeros are known to be simple: - Every zero in the ranges computed is simple (*A Place to Stand*, Chapter 24).
+      beneath, the section of the paper pointed to, NAMED (Chapter 24): 24.1 The Mollifier Proof (Analytic Number Theory)
+      | :1343 Conrey (1989) proved that more than two fifths of the nontrivial zeros are simple and on the critical line, using mollified mean-value estimates of ζ' on the critical line. The method compares ζ' against a mollifier — a short Dirichlet polynomial designed to cancel the erratic behavior of ζ. The siz...
+      | :1345 This approach uses only classical analytic number theory: mean-value theorems, approximate functional equations, and combinatorial sums. It knows nothing of mechanism enumeration, identity subspaces, or formation counts.
+  E -> P, at References (a reference entry): *A Place to Stand*; *Weil Positivity Is Equivalent to the Riemann Hypothesis*; *The Epstein Control Object*; *Spectral Inertness*; *The Residue of the Riemann Hypothesis*; *The Level Curves of the Real Part of ξ*: companion papers, cited by title.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (15: cited, companion, control, curves, epstein, equivalent, hypothesis, level): For readers of the deposited edition
+      | :2046 This section is for a reader of the edition deposited in July 2026 (v5.10.2). It says what that edition stated that does not stand, and what is true. Nothing here changes a compiled statement; each item is a correction of the monograph's wording to what its mathematics and its Lean support.
+      | :2048 **The edition called the account a proof; the account locates the Hypothesis at one statement.** The deposited edition headed its central statement "Theorem (Riemann's Theorem)", spoke throughout of "the proof", and in the same pages named one premise on which the syllogism rests (its §27.3). That p...
+      | :2050 **The five paths converge; they are not independent.** The edition said five traditions identify σ = 1/2 "through disjoint machinery". Each identifies σ = 1/2 inside its own machinery, and three of them obtain it from the same reflection σ ↦ 1 − σ. They are five convergent identifications of the lin...
+  P -> E, at 20.5 Scope: On the line itself a zero of ζ′ is a zero of ζ (Spira); this is compiled at every height outside a short stretch, and at every height on one named numerical premise (*Simplicity of Riemann Zeros*, §2).
+      beneath, the section of the paper pointed to, NAMED (§2): 2. Simplicity as one statement about ζ′
+      | :23 **The simplicity statement** (M1). Every nontrivial zero of ζ has multiplicity one.
+      | :25 A zero of ζ is simple exactly when ζ′ does not vanish at it. For zeros on the line this can be turned into a statement about ζ′ alone, by a theorem of Spira (1969).
+      | :27 **Spira's statement on the line.** If ζ′ vanishes at a point of the line, then ζ vanishes there.
+### (iii) terms defined in both glossaries: 3 (the entering defines 5, this paper 47) ; near, for the read: 1
+  Control  |  Control
+    E :160 The Epstein zeta function at discriminant −23, compiled as a control in SIDE-explicit-formula (*The Epstein Control Object*): a functional equation, no Euler product, and a zero off the line.
+    P :2114 A function at which the statement under test is known to be false, used to see whether a criterion or an argument tells it apart. This monograph's control is the Epstein zeta function of the form x² + xy + 6y², of discriminant −23: it has a functional equation, no Euler product, and a zero off the critical line (Chapter 17).
+  Simplicity statement  |  Simplicity statement
+    E :164 Every nontrivial zero of ζ has multiplicity one.
+    P :2180 Every nontrivial zero of ζ is simple; on the critical line, ξ′(ρ) ≠ 0 at every zero. A named premise of Part IV's strategy (§24.4). Its Lean name is `simplicity`.
+  Weil positivity on classK  |  Weil positivity on classK
+    E :166 The inequality compiled in SIDE-explicit-formula as equivalent to the Riemann Hypothesis (*Weil Positivity Is Equivalent to the Riemann Hypothesis*).
+    P :2192 For every test function of classK, the arithmetic side of the explicit formula is nonnegative. This is the located statement by its proper name; its Lean name is `h2_sign`. Its equivalence with the Riemann Hypothesis is Weil's criterion, compiled in both directions (`h2_sign_iff_rh`).
+  NEAR: E :166 Weil positivity on classK  |  P :2104 classK
+
+## AGAINST *Balance and Positivity: What the Euler Product's Symmetry Gives and What the Explicit Formula Asks*
+### (i) declarations cited by both: 0 (the entering cites 29, this paper 20)
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 0
+### (iii) terms defined in both glossaries: 1 (the entering defines 5, this paper 5) ; near, for the read: 1
+  Control  |  Control
+    E :160 The Epstein zeta function at discriminant −23, compiled as a control in SIDE-explicit-formula (*The Epstein Control Object*): a functional equation, no Euler product, and a zero off the line.
+    P :180 The Epstein zeta function at discriminant −23 (*The Epstein Control Object*): a functional equation, no Euler product, a zero off the line.
+  NEAR: E :166 Weil positivity on classK  |  P :178 classK
+
+## AGAINST *Exhaustive Enumeration as a Mathematical Method*
+### (i) declarations cited by both: 0 (the entering cites 29, this paper 9)
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 0
+### (iii) terms defined in both glossaries: 0 (the entering defines 5, this paper 13) ; near, for the read: 1
+  NEAR: E :166 Weil positivity on classK  |  P :177 classK
+
+## AGAINST *Invariance Barriers in Analytic Number Theory*
+### (i) declarations cited by both: 0 (the entering cites 29, this paper 23)
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 0
+### (iii) terms defined in both glossaries: 1 (the entering defines 5, this paper 6) ; near, for the read: 0
+  Control  |  The control
+    E :160 The Epstein zeta function at discriminant −23, compiled as a control in SIDE-explicit-formula (*The Epstein Control Object*): a functional equation, no Euler product, and a zero off the line.
+    P :198 The name used here for Z: an object as close to ζ as can be arranged at which the Hypothesis is known to be false.
+
+## AGAINST *Weil positivity is equivalent to the Riemann Hypothesis: the criterion compiled in Lean, with a control it detects*
+### (i) declarations cited by both: 0 (the entering cites 29, this paper 34)
+### (ii) pointers: the entering to this paper 1 ; this paper to the entering 1
+  E -> P, at Glossary: **Weil positivity on classK.** The inequality compiled in SIDE-explicit-formula as equivalent to the Riemann Hypothesis (*Weil Positivity Is Equivalent to the Riemann Hypothesis*).
+      beneath, the section of the paper pointed to, BY WORDS SHARED (5: compiled, explicit, formula, inequality, side): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v3.2, 2026-12-07
+      | :7 **The statement.** Let h be a twice continuously differentiable function on the real line with compact support. Let k = h ∗ h̃ be its autocorrelation, where h̃(x) is the complex conjugate of h(−x), and suppose k is even. Write k̂(z) = ∫ k(u) e^{izu} du, Λ for the von Mangoldt function and ψ = Γ′/Γ. ...
+  P -> E, at Placement: - ***Simplicity of Riemann Zeros*** shows that the inequality does not see multiplicity: doubling a configuration leaves it unchanged, so the located statement does not give simplicity.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (8: configuration, does, doubling, leaves, located, multiplicity, statement, unchanged): Correspondence
+      | :103 The Lean is in SIDE-explicit-formula at tag `v0.47` (`f1bb361`), SIDE-kernel at tag `v1.9` (`4705c56`), SIDE-lv-conservation at tag `v0.15.0` (`803b29d`), and SIDE-simplicity at tag `v0.1.1` (`53df27f`). To check a row, open the file at the tag and print the axioms of the name. The axiom profile of ...
+      | :105 | Label | Claim | Declaration | Kernel and tag | File and line | Grade | Status |
+      | :106 |:--|:--|:--|:--|:--|:--|:--|
+### (iii) terms defined in both glossaries: 2 (the entering defines 5, this paper 11) ; near, for the read: 0
+  Control  |  Control
+    E :160 The Epstein zeta function at discriminant −23, compiled as a control in SIDE-explicit-formula (*The Epstein Control Object*): a functional equation, no Euler product, and a zero off the line.
+    P :93 A function that shares the properties a method uses and for which the conclusion is known to be false. Here Z.
+  Schema / configuration  |  Configuration
+    E :162 The setting in SIDE-explicit-formula in which the criterion is stated: a set of points with multiplicities, a target, and a positivity condition on it.
+    P :92 A set of complex numbers with multiplicities, taken as the zeros of a function, with a statement of where they should lie.
+
+## AGAINST *Paths to the critical line*
+### (i) declarations cited by both: 2 (the entering cites 29, this paper 41)
+  `SIDEExplicitFormula.Crossing.riemannXi_deriv_re_eq_zero` at SIDE-explicit-formula
+    E :113 X2 at v0.47 | claim: ξ′ has real part zero on the line | grade: DERIVES | status: derived
+    P :278 D1 at v0.47 | claim: the real part of ξ′ vanishes on the line | grade: DERIVES | status: derived; a fact about the line. For Mathlib's completed function Λ₀ the same is `spectral_cannon` (SIDE-kernel v1.9, `Kernel/SpectralCannonFull.lean` :65)
+  `SIDELvConservation.RegisterPentagon.simplicityFamily_generic_not_universal` at SIDE-lv-conservation
+    E :130 M4 at v0.15.0 | claim: A family delivering simplicity for every member but one need not deliver it at that one | grade: DERIVES, of a statement about a model of a family | status: derived in the model
+    P :280 D3 at v0.15.0 | claim: generic is not universal | grade: DERIVES | status: derived, within the specification
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 0
+### (iii) terms defined in both glossaries: 1 (the entering defines 5, this paper 10) ; near, for the read: 0
+  Control  |  Control
+    E :160 The Epstein zeta function at discriminant −23, compiled as a control in SIDE-explicit-formula (*The Epstein Control Object*): a functional equation, no Euler product, and a zero off the line.
+    P :360 A function that shares the properties a method uses and for which the conclusion is known to be false. Here the Epstein zeta function of x² + xy + 6y², of discriminant −23.
+
+## AGAINST *The Level Curves of the Real Part of ξ: the Geometric Path to the Line, One Zero on Each Arc, and Where the Hadamard Sum Stops*
+### (i) declarations cited by both: 9 (the entering cites 29, this paper 12)
+  `SIDEExplicitFormula.Crossing.LineSymmetric.off_line_pair` at SIDE-explicit-formula
+    E :121 S1 at v0.47 | claim: A zero off the line has a distinct mirror partner | grade: DERIVES | status: derived
+    P :131 S1 at v0.47 | claim: A zero off the line of a function with both symmetries has a mirror partner distinct from it | grade: DERIVES | status: derived
+  `SIDEExplicitFormula.Crossing.riemannXi_crossing` at SIDE-explicit-formula
+    E :114 X3 at v0.47 | claim: Where ξ′ ≠ 0 on the line the gradients are nonzero and perpendicular | grade: DERIVES | status: derived
+    P :124 X3 at v0.47 | claim: Where ξ′ ≠ 0 on the line, the two gradients are nonzero and perpendicular | grade: DERIVES | status: derived
+  `SIDEExplicitFormula.Crossing.riemannXi_degenerate` at SIDE-explicit-formula
+    E :115 X4 at v0.47 | claim: Where ξ′ = 0 on the line both gradients vanish | grade: DERIVES | status: derived
+    P :125 X4 at v0.47 | claim: Where ξ′ = 0 on the line, both gradients vanish | grade: DERIVES | status: derived
+  `SIDEExplicitFormula.Crossing.riemannXi_deriv_re_eq_zero` at SIDE-explicit-formula
+    E :113 X2 at v0.47 | claim: ξ′ has real part zero on the line | grade: DERIVES | status: derived
+    P :123 X2 at v0.47 | claim: ξ′ has real part zero at every point of the line | grade: DERIVES | status: derived
+  `SIDEExplicitFormula.Crossing.riemannXi_im_eq_zero` at SIDE-explicit-formula
+    E :112 X1 at v0.47 | claim: ξ has both symmetries; ξ is real on the line | grade: DERIVES | status: derived
+    P :122 X1 at v0.47 | claim: ξ is real on the critical line | grade: DERIVES | status: derived
+  `SIDEExplicitFormula.Crossing.xiQ_crossing` at SIDE-explicit-formula
+    E :119 C1 at v0.47 | claim: The control's entire completed function has both symmetries, and Theorem 3 holds for it | grade: DERIVES | status: derived
+    P :129 C1 at v0.47 | claim: The control's entire completed function has both symmetries, and Theorems 2 and 3 hold for it | grade: DERIVES | status: derived
+  `SIDEExplicitFormula.Crossing.xiQ_lineSymmetric` at SIDE-explicit-formula
+    E :119 C1 at v0.47 | claim: The control's entire completed function has both symmetries, and Theorem 3 holds for it | grade: DERIVES | status: derived
+    P :129 C1 at v0.47 | claim: The control's entire completed function has both symmetries, and Theorems 2 and 3 hold for it | grade: DERIVES | status: derived
+  `SIDEExplicitFormula.Crossing.zeros_near_simple_zero_on_line` at SIDE-explicit-formula
+    E :122 S2 at v0.47 | claim: Near a simple zero on the line, each zero of each nearby member is on the line | grade: DERIVES, on its stated hypotheses on the family | status: derived; a statement about families
+    P :132 S2 at v0.47 | claim: In a family with both symmetries, each zero near a simple zero on the line is on the line | grade: DERIVES, on its stated hypotheses: the family continuously differentiable near the point, and the derivative in s invertible there | status: derived; a statement about families, none about ζ
+  `SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero_located` at SIDE-explicit-formula
+    E :120 C2 at v0.47 | claim: The control has a zero off the line, in a stated box | grade: DERIVES | status: detected at the control
+    P :130 C2 at v0.47 | claim: The control has a zero off the line, in a stated box | grade: DERIVES | status: detected at the control
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 2
+  P -> E, at 8. Where the path stops, and why: This is where the path meets the question of simplicity, which is the subject of the companion *Simplicity of Riemann Zeros*.
+      beneath, the section of the paper pointed to, THE HEAD (no place named, fewer than three words shared): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v2.0.2, 2026-12-07
+      | :7 *Simplicity of the zeros as a statement of its own: what it says about ζ′, what is compiled at a single zero on the critical line, what it gives in families, and where it stops.*
+  P -> E, at For readers of the edition of 1 October 2026: - **The size of ζ′ at the zeros** is not part of this paper; see *Simplicity of Riemann Zeros*.
+      beneath, the section of the paper pointed to, THE HEAD (no place named, fewer than three words shared): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v2.0.2, 2026-12-07
+      | :7 *Simplicity of the zeros as a statement of its own: what it says about ζ′, what is compiled at a single zero on the critical line, what it gives in families, and where it stops.*
+### (iii) terms defined in both glossaries: 1 (the entering defines 5, this paper 5) ; near, for the read: 0
+  Control  |  Control
+    E :160 The Epstein zeta function at discriminant −23, compiled as a control in SIDE-explicit-formula (*The Epstein Control Object*): a functional equation, no Euler product, and a zero off the line.
+    P :163 The Epstein zeta function at discriminant −23, compiled as a control in SIDE-explicit-formula (*The Epstein Control Object*). It has a functional equation and no Euler product, and a zero off the critical line.
+
+## AGAINST *The Instructions in the Specification of ξ(s), Stage by Stage: Which Structures Bear on the Zeros and the Condition Each Carries*
+### (i) declarations cited by both: 0 (the entering cites 29, this paper 12)
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 0
+### (iii) terms defined in both glossaries: 0 (the entering defines 5, this paper 14) ; near, for the read: 0
+
+## AGAINST *The Silence of Foundations*
+### (i) declarations cited by both: 0 (the entering cites 29, this paper 15)
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 0
+### (iii) terms defined in both glossaries: 0 (the entering defines 5, this paper 15) ; near, for the read: 1
+  NEAR: E :166 Weil positivity on classK  |  P :218 classK
+
+## AGAINST *Spectral Inertness of the Product Formula*
+### (i) declarations cited by both: 0 (the entering cites 29, this paper 9)
+### (ii) pointers: the entering to this paper 1 ; this paper to the entering 0
+  E -> P, at For readers of the edition of 2 October 2026: The product formula is compiled, for every nonzero rational and every complex power; the theorem at the idele classes is argued in *Spectral Inertness*.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (3: classes, idele, theorem): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v3.1, 2026-12-04
+      | :7 ---
+### (iii) terms defined in both glossaries: 0 (the entering defines 5, this paper 12) ; near, for the read: 0
+
+## AGAINST *The Epstein control object at discriminant −23*
+### (i) declarations cited by both: 1 (the entering cites 29, this paper 81)
+  `SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero_located` at SIDE-explicit-formula
+    E :120 C2 at v0.47 | claim: The control has a zero off the line, in a stated box | grade: DERIVES | status: detected at the control
+    P :398 T3 at v0.47 | claim: the zero lies in the closed box stated in §4 | grade: DERIVES | status: derived
+### (ii) pointers: the entering to this paper 1 ; this paper to the entering 0
+  E -> P, at Glossary: **Control.** The Epstein zeta function at discriminant −23, compiled as a control in SIDE-explicit-formula (*The Epstein Control Object*): a functional equation, no Euler product, and a zero off the line.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (13: compiled, discriminant, equation, euler, explicit, formula, function, functional): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v1.2, 2026-12-07
+      | :7 **Summary.** Weil's criterion says that the Riemann Hypothesis holds exactly when a certain quadratic form, built from the primes and from the gamma factor of ζ, is nonnegative on a class of test functions. To trust such a criterion one wants to see it tell a function whose zeros lie on the critical...
+### (iii) terms defined in both glossaries: 1 (the entering defines 5, this paper 7) ; near, for the read: 0
+  Schema / configuration  |  Configuration
+    E :162 The setting in SIDE-explicit-formula in which the criterion is stated: a set of points with multiplicities, a target, and a positivity condition on it.
+    P :513 A set of complex numbers with multiplicities, closed under ρ ↦ 1 − ρ̄, with finitely many in each window of ordinates. Here: the zeros of Z with their orders.
+
+## AGAINST *The Residue of the Riemann Hypothesis*
+### (i) declarations cited by both: 0 (the entering cites 29, this paper 34)
+### (ii) pointers: the entering to this paper 1 ; this paper to the entering 0
+  E -> P, at 3. At a single zero on the line: Off the line, the control's located zero is simple by computation, and so are four zeros of the Davenport–Heilbronn function (*The Residue of the Riemann Hypothesis*, §5): at these functions the absence of an Euler product moves zeros off the line and is not seen to make them multiple.
+      beneath, the section of the paper pointed to, NAMED (§5): 5. The zeros' own term, and simplicity
+      | :89 What the drift does not decide is decided by the oscillation. Write w = 1 − 1/ρ. A zero on the line has |w| = 1 and contributes a term between 0 and 2 (A5). A zero off the line comes with three companions under conjugation and the functional equation, and the four contribute
+      | :91 4 − 2 Re(wⁿ + w⁻ⁿ).
+      | :93 With δ = Re ρ − 1/2 one has |w|² = 1 − 2δ/|ρ|², so for δ > 0 the term w⁻ⁿ grows like exp(nδ/|ρ|²) and the contribution becomes large and negative. A zero at height γ is therefore not felt until n is of the size of γ²/δ, which is at least 2γ². This is Voros's threshold, and it is why a computation of...
+### (iii) terms defined in both glossaries: 2 (the entering defines 5, this paper 9) ; near, for the read: 1
+  Control  |  The control
+    E :160 The Epstein zeta function at discriminant −23, compiled as a control in SIDE-explicit-formula (*The Epstein Control Object*): a functional equation, no Euler product, and a zero off the line.
+    P :298 the Epstein zeta function of x² + xy + 6y², which has the functional equation and a zero off the line
+  Simplicity statement  |  The simplicity statement
+    E :164 Every nontrivial zero of ζ has multiplicity one.
+    P :297 that every zero of ζ is simple
+  NEAR: E :166 Weil positivity on classK  |  P :295 classK
+
+## AGAINST *The Pair {2, 3} and the Seven Quadratic Fields of Conductor Dividing 24*
+### (i) declarations cited by both: 0 (the entering cites 29, this paper 19)
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 1
+  P -> E, at 8. Where this touches the account of ξ, and what is not carried: The analysis of level curves that stood beside them is in *The Level Curves of the Real Part of ξ* and *Simplicity of Riemann Zeros*.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (4: curves, level, real, them): 3. At a single zero on the line
+      | :43 A function f has *both symmetries of the line* when f(1 − s) = f(s) and f of the conjugate of s is the conjugate of f(s). ξ has both (X1).
+      | :45 **Theorem 3** (compiled, X1 to X4). ξ is real at every point of the line. Its derivative has real part zero at every point of the line. Where ξ′ does not vanish on the line, the gradients of Re ξ and Im ξ are nonzero, of equal length and perpendicular; where ξ′ vanishes there, both gradients vanish.
+      | :47 At a zero on the line, then, there are two cases and no third. If the zero is simple, the level curves Re ξ = 0 and Im ξ = 0 cross at a right angle. If it is multiple, both gradients vanish and there is no crossing in that sense. On the line a zero is multiple exactly where the imaginary part of the...
+### (iii) terms defined in both glossaries: 0 (the entering defines 5, this paper 5) ; near, for the read: 0
+
+## AGAINST *The Unconditional Surround of ξ*
+### (i) declarations cited by both: 1 (the entering cites 29, this paper 53)
+  `SIDEExplicitFormula.Crossing.riemannXi_deriv_re_eq_zero` at SIDE-explicit-formula
+    E :113 X2 at v0.47 | claim: ξ′ has real part zero on the line | grade: DERIVES | status: derived
+    P :190 S1b at v0.47 | claim: On the critical line the derivative of ξ has real part zero | grade: DERIVES | status: derived
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 1
+  P -> E, at 11. The line and the edge of the strip: How small ξ′ can be at a zero, and how near two zeros can come, as Lehmer's pair near height 7005 shows they can, are questions about the simplicity of the zeros, and the companion *Simplicity of Riemann Zeros* takes them up.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (5: about, height, takes, them, zero): 3. At a single zero on the line
+      | :43 A function f has *both symmetries of the line* when f(1 − s) = f(s) and f of the conjugate of s is the conjugate of f(s). ξ has both (X1).
+      | :45 **Theorem 3** (compiled, X1 to X4). ξ is real at every point of the line. Its derivative has real part zero at every point of the line. Where ξ′ does not vanish on the line, the gradients of Re ξ and Im ξ are nonzero, of equal length and perpendicular; where ξ′ vanishes there, both gradients vanish.
+      | :47 At a zero on the line, then, there are two cases and no third. If the zero is simple, the level curves Re ξ = 0 and Im ξ = 0 cross at a right angle. If it is multiple, both gradients vanish and there is no crossing in that sense. On the line a zero is multiple exactly where the imaginary part of the...
+### (iii) terms defined in both glossaries: 1 (the entering defines 5, this paper 11) ; near, for the read: 1
+  Control  |  The control
+    E :160 The Epstein zeta function at discriminant −23, compiled as a control in SIDE-explicit-formula (*The Epstein Control Object*): a functional equation, no Euler product, and a zero off the line.
+    P :256 the Epstein zeta function of x² + xy + 6y², discriminant −23
+  NEAR: E :166 Weil positivity on classK  |  P :248 classK
+
+## AGAINST *The Third Identity Element of Arithmetic*
+### (i) declarations cited by both: 1 (the entering cites 29, this paper 14)
+  `SIDEExplicitFormula.Crossing.riemannXi_deriv_re_eq_zero` at SIDE-explicit-formula
+    E :113 X2 at v0.47 | claim: ξ′ has real part zero on the line | grade: DERIVES | status: derived
+    P :195 I7 at v0.47 | claim: The derivative of ξ has zero real part at every point of the critical line | grade: DERIVES | status: derived
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 0
+### (iii) terms defined in both glossaries: 0 (the entering defines 5, this paper 11) ; near, for the read: 0
+
+## AGAINST *Which Structure Confines the Zeros? The Euler Product, the Epstein Family at Class Numbers 2 and 3, and the Weil Form Beside the Dedekind Zeta*
+### (i) declarations cited by both: 0 (the entering cites 29, this paper 16)
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 0
+### (iii) terms defined in both glossaries: 0 (the entering defines 5, this paper 9) ; near, for the read: 0
+
+## (iv) THE CORRECTED CLAIMS (data/b775_claims.txt, 16 claims): the entering paper`s sentences 279, matched 11, claims met 2 ; the needles are the seat`s reading of each claim`s left-hand side, and a second matcher counts the sentences naming its subject alone, not printed
+  (C1) the needles: proof of the riemann hypothesis ; \bproves? the (?:riemann )?hypothesis ; certified premise ; rests on (?:a|one) (?:single )?(?:certified )?premise ; matched 0 ; the subject (\bprov\w*|\bproof\b) named in 8 sentence(s)
+  (C2) the needles: \b(?:route|path|register)s?\b[^.]{0,80}\b(?:closes|closed|reach(?:es)? the (?:critical )?line|places? the zeros) ; matched 0 ; the subject (\broutes?\b|\bpaths?\b|\bregisters?\b) named in 0 sentence(s)
+  (C3) the needles: monoton\w*[^.]{0,120}\bequivalent ; \bequivalent[^.]{0,120}monoton\w* ; matched 0 ; the subject (monoton) named in 1 sentence(s)
+  (C4) the needles: seven (?:mechanism )?classes[^.]{0,160}(?:seven )?(?:quadratic )?fields ; quadratic fields[^.]{0,160}seven (?:mechanism )?classes ; \bone object\b ; \bpair(?:ed|ing)\b[^.]{0,80}\b(?:classes|fields)\b ; matched 0 ; the subject (quadratic fields?|mechanism class) named in 0 sentence(s)
+  (C5) the needles: (?:conservation of spectra|spectral(?:ly)? inert\w*)[^.]{0,160}\b(?:lean|compiled|verified|formali[sz]ed)\b ; \b(?:lean|compiled|verified|formali[sz]ed)\b[^.]{0,160}(?:conservation of spectra|spectral(?:ly)? inert\w*) ; matched 2 ; the subject (conservation of spectra|spectral(?:ly)? inert) named in 2 sentence(s)
+      :154 - **Conservation of Spectra** was cited as compiled under a name that states 1 to an integer power is 1.
+      :154 The product formula is compiled, for every nonzero rational and every complex power; the theorem at the idele classes is argued in *Spectral Inertness*.
+      THE CLAIM AS MADE: Conservation of Spectra, or spectral inertness, is verified in Lean | WHAT STANDS: Compiled: the product formula for a nonzero rational number, each local factor at an integer exponent, and the whole product at a complex exponent; the statement on the norm-one idele classes is proved on the page | ITS HOME: Spectral Inertness of the Product Formula
+  (C6) the needles: barrier[^.]{0,120}(?:\bZFC\b|formal system|unprovab|cannot be proved|independen) ; (?:\bZFC\b|formal system)[^.]{0,120}barrier ; formal system ; cannot be proved ; unprovab\w* ; matched 0 ; the subject (barrier|\bZFC\b|formal system) named in 0 sentence(s)
+  (C7) the needles: criterion[^.]{0,120}\b(?:prov\w*|refut\w*|fails?)\b[^.]{0,80}\bcontrol ; control[^.]{0,80}\brefut\w* ; matched 0 ; the subject (\bcontrol\b) named in 8 sentence(s)
+  (C8) the needles: \b34\s*(?:to|\u2013|-)\s*60\b ; widths?[^.]{0,60}\b34\b ; matched 0 ; the subject (\bwidths?\b) named in 0 sentence(s)
+  (C9) the needles: li coefficients?[^.]{0,160}\b(?:lean|compiled|derived|finite range|first \d) ; \u03bb_n\s*(?:>|\u2265)\s*0[^.]{0,100}(?:n\s*\u2264|up to|lean) ; matched 0 ; the subject (li coefficient|λ_n) named in 0 sentence(s)
+  (C10) the needles: \b(?:every|all|each) (?:nontrivial )?zeros?[^.]{0,40}\b(?:is|are) (?:proved )?simple ; simplicity[^.]{0,60}\b(?:is proved|proved|established|a theorem|derived)\b ; matched 9 ; the subject (simpl(?:e|icity)) named in 65 sentence(s)
+      :11 On the critical line it has a plain form: every zero of ζ on the line is simple exactly when the derivative ζ′ has no zero on the line (§2).
+      :33 **Theorem 2.** Granting Spira's statement on the line: every zero of ζ on the line is simple exactly when ζ′ has no zero on the line.
+      :35 *Proof.* If ζ′ has no zero on the line, every zero of ζ there is simple.
+      :35 If every zero on the line is simple and ζ′ vanished at a point of the line, then ζ would vanish there by Spira's statement, at a zero that is not simple.
+      :67 This is what simplicity gives toward location: where every zero on the line is simple, no small change within a family takes a zero off the line.
+      :83 - Every zero in the ranges computed is simple (*A Place to Stand*, Chapter 24).
+      :92 - **At Epstein zeta functions.** Stark (1967) proves that for an Epstein zeta function whose parameter k is large, every zero in a stated region up to height 2k is simple and, apart from two real zeros, on the line.
+      :146 - **"Zero simplicity is established by convergent arguments"** (the Abstract), **"Therefore … all zeros are simple"** and **"no mechanism whatsoever produces double zeros"** do not stand.
+      :151 - **The function-field passages** said simplicity is established for generic curves because Frobenius acts semisimply.
+      THE CLAIM AS MADE: Every zero is simple, as a result | WHAT STANDS: Simplicity is a statement with its own standing: compiled facts on the line, a stability statement on a named premise, and the rest not derived | ITS HOME: Simplicity of Riemann Zeros
+  (C11) the needles: conductor (?:of|is) 24 ; \bmodulus 24 ; conductor[^.]{0,60}\ball seven ; matched 0 ; the subject (conductor|modulus) named in 0 sentence(s)
+  (C12) the needles: braid group[^.]{0,120}universal ; universal central extension ; matched 0 ; the subject (braid|central extension) named in 0 sentence(s)
+  (C13) the needles: five times ; \bfive tests?\b ; correlation study ; tested[^.]{0,60}known answers ; matched 0 ; the subject (\btests?\b|\btested\b|correlation) named in 1 sentence(s)
+  (C14) the needles: \bone identification ; single identification ; count of (?:the )?classes[^.]{0,80}\b(?:finding|result|theorem) ; \b(?:finding|result)[^.]{0,80}count of (?:the )?classes ; exhaustive catalogue[^.]{0,120}identification ; matched 0 ; the subject (catalogue|identification|count of (?:the )?classes) named in 0 sentence(s)
+  (C15) the needles: finite euler product ; \bno (?:analytic |meromorphic )?continuation ; matched 0 ; the subject (euler product) named in 2 sentence(s)
+  (C16) the needles: fix(?:es|ed)? (?:each|every) point ; \bpointwise\b ; fixes the (?:critical )?line ; matched 0 ; the subject (\bfix(?:es|ed)?\b) named in 0 sentence(s)
+
+### ### **THE SWEEP FOR TEXT SIMP: PAPERS INSIDE 16 ; (i) DECLARATIONS BOTH CITE 19 ; (ii) POINTERS 14 (THE SECTION BENEATH NAMED 4, BY WORDS SHARED 8, THE HEAD 2) ; (iii) TERMS IN BOTH 13, NEAR 6 ; (iv) SENTENCES MATCHED 11 OF 279, CLAIMS MET 2 OF 16 ; THE ENTERING PAPER`S ROWS REFUSED 0 ; IT DECIDES NOTHING.**
