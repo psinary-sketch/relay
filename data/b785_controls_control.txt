@@ -50,3 +50,30 @@ b785 -- THE CONTROLS OF tools/b785_controls.py, appended by its control --bank
   AS WANTED each item`s clause line read in its committed bank -- [('barrier', 21), ('drops', 23), ('field23', 27), ('fixedpoint', 25), ('multconv', 29), ('multfwd', 29), ('printsEF', 37), ('printsLV', 37), ('printsSK', 37), ('theoremA', 19)]
   AS WANTED a startup failure read NOT STARTED, and a run that succeeded or is queued not read so -- NOT STARTED
 ### ### **THE CONTROLS: CASES 23 ; AS WANTED 23.**
+
+## THE CONTROLS OF tools/b785_controls.py (2026-12-07T19:59:21Z)
+  AS WANTED clean: the first dispatch, barrier in EF with the restore on -- None
+  AS WANTED refused: an item not ordered -- an item (R395) does not order: 'row99' (barrier | drops | field23 | fixedpoint | multconv | multfwd | printsEF | printsLV | printsSK | theoremA)
+  AS WANTED refused: an item of another kernel -- the item barrier is SIDE-explicit-formula`s, not SIDE-kernel`s
+  AS WANTED refused: a joined item with a part of another kernel -- the item barrier is SIDE-explicit-formula`s, not SIDE-kernel`s
+  AS WANTED refused: a joined item naming a part twice -- a joined item naming a part twice: 'fixedpoint+fixedpoint'
+  AS WANTED refused: the restore missing in EF -- the input restore None where SIDE-explicit-formula`s workflow carries it
+  AS WANTED refused: the restore given in SK -- the input restore 'on' where SIDE-kernel`s workflow does not carry it
+  AS WANTED refused: free memory under the hold -- free 2000 MB under the hold 2560
+  AS WANTED refused: a volume under the floor -- the volume C:/ under the floor 5000 MB
+  AS WANTED refused: past the cap -- dispatch 27 past the act`s 26 ((R395)(3))
+  AS WANTED refused: a number rowed already -- dispatch 1 rowed already
+  AS WANTED refused: not the next in the series -- dispatch 3 is not the next in the series (1 rowed)
+  AS WANTED refused: the kernel`s last run unread -- dispatch 1 (run 101) in SIDE-explicit-formula not yet read: one run read before the next is sent in a kernel
+  AS WANTED refused: a first dispatch past the hour -- the first dispatch of drops at 2026-12-08T03:00:00Z, past the hour 2026-12-08T02:51:23Z by which a part is begun ((R395)(3)(b), (d))
+  AS WANTED refused: a joined item with a part not begun, past the hour -- the first dispatch of drops at 2026-12-08T03:00:00Z, past the hour 2026-12-08T02:51:23Z by which a part is begun ((R395)(3)(b), (d))
+  AS WANTED clean: another kernel`s lane while EF`s run is unread -- None
+  AS WANTED clean: a begun item after the hour -- None
+  AS WANTED clean: a joined item of one kernel, each part once -- None
+  AS WANTED the commit the remote tip of the branch: read clean, and refused at another branch`s tip -- the commit aaaaaaaa is not the remote tip of main (push it by tools/push_gated.sh --branch first)
+  AS WANTED the act`s names: those printed and not at the base -- ['A.x', 'C.z']
+  AS WANTED a target that is no module of the tree refused -- ['Kernel.Nope: no file Kernel/Nope.lean in the tree']
+  AS WANTED each item`s clause line read in its committed bank -- [('barrier', 21), ('drops', 23), ('field23', 27), ('fixedpoint', 25), ('multconv', 29), ('multfwd', 29), ('printsEF', 37), ('printsLV', 37), ('printsSK', 37), ('theoremA', 19)]
+  AS WANTED a startup failure read NOT STARTED, and a run that succeeded or is queued not read so -- NOT STARTED
+  AS WANTED a cancelled run with no artifact read CANCELLED, NO ARTIFACT, a failed one not -- CANCELLED, NO ARTIFACT
+### ### **THE CONTROLS: CASES 24 ; AS WANTED 24.**

@@ -351,7 +351,7 @@ def cmd_rowsent(k, sha, n, item, run, *rest):
 # ================================================================================ the reads
 def _view(k, run):
     slug, owner = remote(k)
-    v = subprocess.run(['gh', 'run', 'view', str(run), '--repo', slug, '--json', 'status,conclusion,createdAt,updatedAt,headSha,headBranch,event'],
+    v = subprocess.run(['gh', 'run', 'view', str(run), '--repo', slug, '--json', 'status,conclusion,createdAt,updatedAt,headSha,headBranch,event,jobs'],
                        capture_output=True, text=True, encoding='utf-8', errors='replace')
     if v.returncode != 0:
         sys.exit('### THE RUN NOT READ: %s' % B.mask(v.stderr, owner)[:300])
@@ -397,6 +397,25 @@ def cmd_download(k, run):
         sys.exit('### gh run download exit %d' % r.returncode)
 
 
+HELD_MIN = 30   # ### b785 dispatch 13: a run queued this long with no job is read HELD, the lane freed; read again if it returns
+
+
+def held_row(v, d, now):
+    """b785 dispatch 13: a run GitHub's view holds queued with no job for HELD_MIN minutes or more (its cancel and force-cancel refused,
+    HTTP 409), read HELD IN GITHUB'S QUEUE, NO JOB from its view and dispatch row alone; None for any other run. Pure."""
+    if v.get('status') != 'queued' or v.get('jobs') or B.run_minutes(v.get('createdAt'), now) < HELD_MIN:
+        return None
+    return dict(kernel=d.get('kernel'), n=d.get('n'), run=d.get('run'), item=d.get('item'), restore_input=d.get('restore'), at_ref=d.get('at_ref'),
+                status=v['status'], conclusion=v.get('conclusion') or None, workflow_branch=v.get('headBranch'), workflow_sha=v.get('headSha'),
+                workflow_at_ref=v.get('headBranch') == d.get('at_ref'), built_ref=None, built_equal=False, build_exit=None,
+                verdict='HELD IN GITHUB`S QUEUE, NO JOB', errors=[], sorry_warnings=0, targets=0, names=[], at=now)
+
+
+def _read_already(rows, run):
+    """a read row of run that is not a HELD one (a held run that returns is read once more, (R395)(12))."""
+    return any(r.get('kind') == 'read' and int(r.get('run', 0)) == int(run) and not str(r.get('verdict', '')).startswith('HELD') for r in rows)
+
+
 def startup_failure_row(v, d):
     """b785 dispatch 14: a run GitHub completed as startup_failure carries no artifact; its read row, NOT STARTED, from the run's view and its
     dispatch row alone, or None for any other run. b785 dispatch 13: a run held in GitHub's queue and cancelled, no artifact made, read
@@ -423,21 +442,22 @@ def cmd_read(k, n, run):
         d = [r for r in rows if r.get('kind') == 'dispatch' and r.get('kernel') == KEYS[k] and r.get('n') == int(n)]
         if not d or int(d[0]['run']) != int(run):
             sys.exit('### DISPATCH %s IS NOT RUN %s IN %s BY ITS ROW -- nothing written' % (n, run, KEYS[k]))
-        if any(r.get('kind') == 'read' and int(r.get('run', 0)) == int(run) for r in rows):
+        if any(r.get('kind') == 'read' and int(r.get('run', 0)) == int(run) for r in rows) and (
+                v.get('status') != 'completed' or _read_already(rows, run)):
             sys.exit('### RUN %s READ ALREADY -- nothing written' % run)
-        sf = startup_failure_row(v, d[0])
+        sf = startup_failure_row(v, d[0]) or held_row(v, d[0], _now())
         if sf is None:
             sys.exit('### NO build_exit.txt IN THE RUN`S FOLDER -- nothing written (download the run first)')
         rows.append(DR.row('read', DR.free(), **sf))
         DR.write(ROWS, rows)
-        print('  RUN %s IN %s: completed, %s -- %s, no artifact, nothing built ; the read row written' % (run, KEYS[k], v['conclusion'], sf['verdict']))
+        print('  RUN %s IN %s: %s, %s -- %s, no artifact, nothing built ; the read row written' % (run, KEYS[k], v['status'], v.get('conclusion') or '-', sf['verdict']))
         return
     v, _slug, _owner = _view(k, run)
     rows = _rows()
     d = [r for r in rows if r.get('kind') == 'dispatch' and r.get('kernel') == KEYS[k] and r.get('n') == int(n)]
     if not d or int(d[0]['run']) != int(run):
         sys.exit('### DISPATCH %s IS NOT RUN %s IN %s BY ITS ROW -- nothing written' % (n, run, KEYS[k]))
-    if any(r.get('kind') == 'read' and int(r.get('run', 0)) == int(run) for r in rows):
+    if _read_already(rows, run):
         sys.exit('### RUN %s READ ALREADY -- nothing written' % run)
     ex = _f(art, 'build_exit.txt').strip()
     log = _f(art, 'build.log')
@@ -578,6 +598,15 @@ def controls():
     sx = startup_failure_row(dict(status='completed', conclusion='failure', headBranch='push-b785-theorema', headSha='c' * 40, updatedAt=early), dv)
     put('a cancelled run with no artifact read CANCELLED, NO ARTIFACT, a failed one not', bool(sc) and sc['verdict'] == 'CANCELLED, NO ARTIFACT'
         and sx is None, (sc or {}).get('verdict'))
+    hq = dict(status='queued', conclusion='', jobs=[], headBranch='push-b785-barrier', headSha='c' * 40, createdAt='2026-12-07T17:00:00Z')
+    h1 = held_row(hq, dv, '2026-12-07T17:45:00Z')
+    h2 = held_row(hq, dv, '2026-12-07T17:10:00Z')
+    h3 = held_row(dict(hq, jobs=[{'name': 'build'}]), dv, '2026-12-07T17:45:00Z')
+    put('a run queued 45 minutes with no job read HELD, one queued 10 minutes or holding a job not', bool(h1) and h1['verdict'].startswith('HELD')
+        and h2 is None and h3 is None, (h1 or {}).get('verdict'))
+    rr = [dict(kind='read', run=303, verdict='HELD IN GITHUB`S QUEUE, NO JOB')]
+    put('a held read lets the run be read again, a plain read does not', not _read_already(rr, 303)
+        and _read_already([dict(kind='read', run=303, verdict='KERNEL')], 303), None)
     return out
 
 
