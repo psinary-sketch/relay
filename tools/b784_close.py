@@ -1019,8 +1019,9 @@ def closing(mode):
     L += ['## THE SEAT`S READ OF WHAT THE RULING MISSES, ONCE MORE (data/b784_misses.txt, each open to the author`s strike)']
     L += misses
     L += ['', '## THE DEFECTS (data/b784_defects.txt), EACH BY ITS HEAD']
-    # ### each head to its first full stop that a capital follows ("THE p. 307 READ ..." is not cut at "p.")
-    HEAD_RX = r"^    (\([a-z]'?\) .*?\]: .*?\.)(?=\s+[A-Z(]|\s*$)"
+    # ### each head to its first full stop that is not the abbreviation "p." ("THE p. 307 READ ..." is not cut at "p."; a head followed by a
+    # ### lowercase word, "... BANK. tools/...", is cut at its own stop: the second dry's reading)
+    HEAD_RX = r"^    (\([a-z]'?\) .*?\]: .*?(?<!\bp)\.)(?=\s|$)"
     L += ['  ' + (re.match(HEAD_RX, l).group(1) if re.match(HEAD_RX, l) else l.strip()[:160]) for l in dfl]
     L += ['## THE EVENTS: (1) to (%s) (data/b784_events.txt) ; the hook`s refusals in its own bank, never staged, %d rows, by kind: %s' % (
         ev[-1] if ev else '0', hk_rows, ', '.join('%s %d' % kv for kv in sorted(hk.items())) or 'NONE')]

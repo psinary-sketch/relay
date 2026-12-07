@@ -892,6 +892,28 @@ REQUIRED_BANKS = ('data/b784_author_words_preseal.txt',                         
                   'data/b784_ferry_scan.txt',                                                               # ### step zero: the ferry scan by the citation route, 0 hits (05:00:10Z)
                   'data/b784_intake.txt', 'data/b784_intake.json',                                          # ### step zero: the intake by tools/standing/intake.py, MISMATCHES 2 (05:01:07Z)
                   'data/b784_misses.txt',                                                                   # ### step zero: the seat's read of what (R394) misses, five items (the Write tool, 05:01:36Z)
+                  'data/b784_corrigendum.txt', 'data/b784_corrigendum.json',                                # ### Component 1, (1): b783 at its weight and (bv) to (cc), each equal to part 3 (relay d6a85d53)
+                  'data/b784_ledgers.txt', 'data/b784_ledgers.json', 'data/b784_ledgers_readback.txt',      # ### Component 1, (4): [S], [P], [F] by tools/b784_ledgers.py, PLACE-papers 0c40ffd1, read back 16 of 16 (relay ac641164)
+                  'data/b784_compositions.txt', 'data/b784_compositions.json',                              # ### Component 2, (5): the nine compositions by tools/b784_keys.py, 9 of 9 at part 2's digests
+                  'data/b784_editions.txt', 'data/b784_editions.json',                                      # ### Component 2, (6): the Status cells and the nine editions by tools/b784_status.py, PLACE-papers 6b09a723
+                  'data/b784_registry.txt', 'data/b784_registry.json',                                      # ### Component 2, (5)(d): nine REGISTRY blocks by tools/b784_registry.py, PLACE-papers 90b71f0d (relay 24beacfe)
+                  'data/b784_refcompare.txt',                                                               # ### Component 3, (7)(b): tools/b784_refcompare.py over the nine editions (relay f36bb00e's run)
+                  'data/b784_builder_check_OPP.txt', 'data/b784_gate_OPP.txt', 'data/b784_sweep_OPP.txt', 'data/b784_gate_read_OPP.txt',          # ### gate 1
+                  'data/b784_builder_check_EPS.txt', 'data/b784_gate_EPS.txt', 'data/b784_sweep_EPS.txt', 'data/b784_gate_read_EPS.txt',          # ### gate 2
+                  'data/b784_builder_check_INV.txt', 'data/b784_gate_INV.txt', 'data/b784_sweep_INV.txt', 'data/b784_gate_read_INV.txt',          # ### gate 3
+                  'data/b784_builder_check_BAL.txt', 'data/b784_gate_BAL.txt', 'data/b784_sweep_BAL.txt', 'data/b784_gate_read_BAL.txt',          # ### gate 4
+                  'data/b784_builder_check_WSC.txt', 'data/b784_gate_WSC.txt', 'data/b784_sweep_WSC.txt', 'data/b784_gate_read_WSC.txt',          # ### gate 5
+                  'data/b784_builder_check_SIMP.txt', 'data/b784_gate_SIMP.txt', 'data/b784_sweep_SIMP.txt', 'data/b784_gate_read_SIMP.txt',      # ### gate 6
+                  'data/b784_builder_check_RES.txt', 'data/b784_gate_RES.txt', 'data/b784_sweep_RES.txt', 'data/b784_gate_read_RES.txt',          # ### gate 7
+                  'data/b784_builder_check_TIE.txt', 'data/b784_gate_TIE.txt', 'data/b784_sweep_TIE.txt', 'data/b784_gate_read_TIE.txt',          # ### gate 8
+                  'data/b784_builder_check_PATHS.txt', 'data/b784_gate_PATHS.txt', 'data/b784_sweep_PATHS.txt', 'data/b784_gate_read_PATHS.txt',  # ### gate 9
+                  'data/b784_put_1.json', 'data/b784_put_2.json', 'data/b784_put_3.json', 'data/b784_put_4.json', 'data/b784_put_5.json',
+                  'data/b784_put_6.json', 'data/b784_put_7.json', 'data/b784_put_8.json', 'data/b784_put_9.json',                                   # ### Component 3, (7)(b): the nine questions by the composer
+                  'data/b784_author_answers.txt', 'data/b784_author_answers.json',                          # ### Component 3: the nine answers by `record answers`, each "Enter ... (Recommended)"
+                  'data/b784_safe.txt', 'data/b784_safe.json',                                              # ### Component 3: the nine entries by tools/b784_safe.py, the gated main at 2707d2fe
+                  'data/b784_readme.txt',                                                                   # ### Component 4, (8): tools/b784_readme.py, PLACE-papers ab9296a0, read back equal (relay 02e14d8c, aaf1a3ae)
+                  'data/b784_residue_read.txt',                                                             # ### Component 4, (3)(d): the hand read of the 61 residue lines (relay 84727c89)
+                  'data/b784_close_scans.txt', 'data/b784_close_scans.json',                                # ### Component 4, (2): the scans by tools/b784_close.py scans bank (relay c8f1002a)
                   # ### the stepzero bank, the citation check and the read-first bank stand in the template's tail (checks.tpl :228-:229), not named twice
                   # ### each later bank of step zero and Components 1 to 4 is named here by the Edit tool after its tool has written it, never before ((R394)(2); b784, 2026-12-07)
                   # ### the template's standing banks follow the slot (checks.tpl :226-:227), the tuple closed there
