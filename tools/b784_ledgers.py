@@ -159,7 +159,11 @@ def ledgers(mode):
     p_ord = sum(1 for l in OL if 'W-ORD-NO-SUCH-ORDER-PLANTED' in l)
     ob, oa = dict(O.read(base_o.split(NL))), dict(O.read(new_o.split(NL)))
     moved = sorted(n for n in set(ob) | set(oa) if (ob.get(n) or {}).get('status') != (oa.get(n) or {}).get('status'))
-    named = sorted(set(re.findall(r'W-ORD-[A-Z0-9]+(?:-[A-Z0-9]+)*', app)))
+    # ### the orders the OPEN_TRAILS texts name, and those the seeds file's texts name (a name there is no entry in OPEN_TRAILS: each must
+    # ### already stand in OPEN_TRAILS at HEAD, its status printed); mended at b784 after its first dry, which read the seeds file's texts as
+    # ### OPEN_TRAILS' and held on W-ORD-DEDEKIND-INSTANCE, cited by [S18-B] as the order its declaration was entered under
+    named = sorted(set(re.findall(r'W-ORD-[A-Z0-9]+(?:-[A-Z0-9]+)*', NL.join(X[k] for k in o_keys))))
+    s_named = sorted(set(re.findall(r'W-ORD-[A-Z0-9]+(?:-[A-Z0-9]+)*', NL.join(X[k] for k in S_LABELS))))
     I = ids()
     low = (app + NL).lower()
     idn = sum(low.count(x.lower()) for x in I) + low.count('github.com/')
@@ -184,8 +188,11 @@ def ledgers(mode):
             and len(new_e.split(NL)) == len(EL) + 4),
            ('the four orders [P] enters absent from OPEN_TRAILS at HEAD (%s)' % ', '.join('%s %d lines' % kv for kv in absent.items()),
             not any(absent.values())),
-           ('the orders the appended text names: %s ; wanted the four [P] enters and no other' % (', '.join(named) or 'none'),
+           ('the orders the OPEN_TRAILS texts name: %s ; wanted the four [P] enters and no other' % (', '.join(named) or 'none'),
             named == sorted(NEW_ORDERS)),
+           ('the orders the seeds file`s texts name: %s ; wanted each already in OPEN_TRAILS at HEAD, none of the four' % (
+               ', '.join('%s (entered :%s, %s)' % (n, (ob.get(n) or {}).get('entry'), (ob.get(n) or {}).get('status')) for n in s_named) or 'none'),
+            all(n in ob for n in s_named) and not set(s_named) & set(NEW_ORDERS)),
            ('PLANTED: an order no line names counts 0 in OPEN_TRAILS (%d)' % p_ord, p_ord == 0),
            ('each text entered one time, absent at HEAD: %s' % ' '.join('%s %s' % kv for kv in sorted(once.items())), all(once.values())),
            ('each text one line, its backticks paired (odd: %s)' % (ticks or 'none'), not ticks and all(NL not in v for v in X.values())),
