@@ -76,6 +76,8 @@ WORDS = {
     'EPS': (ANSWERS, 'data/b784_put_2.json', 'Does it enter the gated repository in the place of v1.1?"="Enter v1.2 (Recommended)"', '(7)(b)'),
     # ### INV: the author's answer to gate 3's question, put at 07:09:06Z by data/b784_put_3.json and answered at 07:11:48Z, the same bank
     'INV': (ANSWERS, 'data/b784_put_3.json', 'Does it enter the gated repository in the place of v2.2?"="Enter v2.3 (Recommended)"', '(7)(b)'),
+    # ### BAL: the author's answer to gate 4's question, put at 07:41:26Z by data/b784_put_4.json and answered at 07:43:07Z, the same bank
+    'BAL': (ANSWERS, 'data/b784_put_4.json', 'Does it enter the gated repository in the place of v1.0.1?"="Enter v1.0.2 (Recommended)"', '(7)(b)'),
 }
 STANDING_KEYS = ()   # ### no word for gates ahead stands at this act: each key enters on the answer to its own question
 STALE_WORD = "The author's word for a clean gate"   # ### carried from b782: the word of 3 December 16:48 is not used at this act either
