@@ -155,8 +155,13 @@ def controls():
     out.append(('PLANTED: (4)(e) not begun read not done', 'e' not in verdict(nb)['done']))
     pl = dict(base, now=base['op'] + 15.5 * 3600)
     out.append(('PLANTED: a read at 15.5 hours reads the close past the ceiling at both figures', verdict(pl)['cw'].startswith('PAST THE 16 HOURS')))
-    pe = dict(base, now=base['op'] + 1.0 * 3600)
-    out.append(('PLANTED: a read at 1 hour reads the close within the ceiling at both figures', verdict(pe)['cw'] == 'WITHIN THE CEILING'))
+    # ### the plant first written as a read at 1 hour with the table's close, which cannot read within at both figures (the upper close,
+    # ### 19.55 h, passes 16 alone); set at the first run (22:09:27Z, read-only, nothing banked) to a close of 5.01-9.0 h at 1 hour
+    pe = dict(base, now=base['op'] + 1.0 * 3600, close=(5.01, 9.0))
+    out.append(('PLANTED: a read at 1 hour with a close of 5.01-9.0 h reads the close within the ceiling at both figures', verdict(pe)['cw'] == 'WITHIN THE CEILING'))
+    pm = dict(base, now=base['op'] + 1.0 * 3600)
+    out.append(('PLANTED: a read at 1 hour with the table`s close reads within at its lower figure and past at its upper',
+                verdict(pm)['cw'].startswith('WITHIN THE CEILING AT ITS LOWER FIGURE BY 9.99 h, PAST THE 16 HOURS AT ITS UPPER BY 4.55 h')))
     out.append(('the reading`s own figures sum: spent plus left the ceiling', round(v['spent'] + v['left'], 2) == CEILING_H))
     return out
 
