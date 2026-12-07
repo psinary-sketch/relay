@@ -397,10 +397,35 @@ def cmd_download(k, run):
         sys.exit('### gh run download exit %d' % r.returncode)
 
 
+def startup_failure_row(v, d):
+    """b785 dispatch 14: a run GitHub completed as startup_failure carries no artifact; its read row, NOT STARTED, from the run's view and its
+    dispatch row alone, or None for any other run. Pure."""
+    if v.get('status') != 'completed' or v.get('conclusion') != 'startup_failure':
+        return None
+    return dict(kernel=d.get('kernel'), n=d.get('n'), run=d.get('run'), item=d.get('item'), restore_input=d.get('restore'), at_ref=d.get('at_ref'),
+                status=v['status'], conclusion=v['conclusion'], workflow_branch=v.get('headBranch'), workflow_sha=v.get('headSha'),
+                workflow_at_ref=v.get('headBranch') == d.get('at_ref'), built_ref=None, built_equal=False, build_exit=None, verdict='NOT STARTED',
+                errors=[], sorry_warnings=0, targets=0, names=[], at=v.get('updatedAt'))
+
+
 def cmd_read(k, n, run):
     art = _art(k, run)
     if not os.path.exists(os.path.join(art, 'build_exit.txt')):
-        sys.exit('### NO build_exit.txt IN THE RUN`S FOLDER -- nothing written (download the run first)')
+        # ### b785 dispatch 14: a startup failure, no artifact made, read from the run's view alone; any other run still refused
+        v, _slug, _owner = _view(k, run)
+        rows = _rows()
+        d = [r for r in rows if r.get('kind') == 'dispatch' and r.get('kernel') == KEYS[k] and r.get('n') == int(n)]
+        if not d or int(d[0]['run']) != int(run):
+            sys.exit('### DISPATCH %s IS NOT RUN %s IN %s BY ITS ROW -- nothing written' % (n, run, KEYS[k]))
+        if any(r.get('kind') == 'read' and int(r.get('run', 0)) == int(run) for r in rows):
+            sys.exit('### RUN %s READ ALREADY -- nothing written' % run)
+        sf = startup_failure_row(v, d[0])
+        if sf is None:
+            sys.exit('### NO build_exit.txt IN THE RUN`S FOLDER -- nothing written (download the run first)')
+        rows.append(DR.row('read', DR.free(), **sf))
+        DR.write(ROWS, rows)
+        print('  RUN %s IN %s: completed, startup_failure -- NOT STARTED, no artifact, nothing built ; the read row written' % (run, KEYS[k]))
+        return
     v, _slug, _owner = _view(k, run)
     rows = _rows()
     d = [r for r in rows if r.get('kind') == 'dispatch' and r.get('kernel') == KEYS[k] and r.get('n') == int(n)]
@@ -537,6 +562,12 @@ def controls():
         except DR.Refused as e:
             lic.append((item, 'REFUSED %s' % str(e)[:60]))
     put('each item`s clause line read in its committed bank', all(isinstance(x, int) for _i, x in lic), lic)
+    dv = dict(kind='dispatch', kernel=KEYS['LV'], item='printsLV', n=14, run=303, restore=None, at_ref='push-b785-theorema')
+    sf = startup_failure_row(dict(status='completed', conclusion='startup_failure', headBranch='push-b785-theorema', headSha='c' * 40, updatedAt=early), dv)
+    sn = [startup_failure_row(dict(status='completed', conclusion='success', headBranch='x', headSha='c' * 40, updatedAt=early), dv),
+          startup_failure_row(dict(status='queued', conclusion=None, headBranch='x', headSha='c' * 40, updatedAt=early), dv)]
+    put('a startup failure read NOT STARTED, and a run that succeeded or is queued not read so', bool(sf) and sf['verdict'] == 'NOT STARTED'
+        and sf['run'] == 303 and sn == [None, None], (sf or {}).get('verdict'))
     return out
 
 
