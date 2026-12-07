@@ -655,8 +655,8 @@ def next_line(pp=PP, act=NEXT_ACT, text=None):
 ACT_CURRENT = 'data/act_current.json'
 STANDING_DIR = 'tools/standing'         # ### the standing close toolset, versioned by tools/standing/VERSION, at v1.5.0 entering this act
 STANDING_COMMIT = 'd973955897'          # ### standing clauses v9 (b723's Component 1), binding this act whole (carried name)
-ACT_CURRENT_COMMIT = None         # ### data/act_current.json for b785 committed through the one-call tool ((R395)(3)), the scan in the call; its row the act's opening row
-STEPZERO = None             # ### b784's push capture with its closing push appended (data/b784_relay_push-b784-preroot_push_out.txt, tracked, modified) and data/b785_address_scan_commits.txt begun by b784's closing route (untracked), left for this step as b784's closing note names them, committed with the opening row; set when committed
+ACT_CURRENT_COMMIT = '822c607d'         # ### data/act_current.json for b785 committed through the one-call tool ((R395)(3)), the scan in the call; its row the act's opening row: step 1, 15:51:59Z
+STEPZERO = '822c607d'             # ### b784's push capture with its closing push appended (data/b784_relay_push-b784-preroot_push_out.txt, tracked, modified) and data/b785_address_scan_commits.txt begun by b784's closing route (untracked), left for this step as b784's closing note names them, committed with the opening row; set when committed
 # ### b766: b765's carried files, each committed alone through the one-call tool ((R376)(3)), in the order made: (commit, step, the files);
 # ### tools/mirror_prevbuild.json NOT CARRIED: its working bytes equal HEAD's (git status, 06:56Z), so no add and no commit; b765's eight
 # ### push captures wait on [K23] in Component 1, each holding the account; data/b764_hook_refusals.txt and data/b765_hook_refusals.txt stay

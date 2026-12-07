@@ -2270,11 +2270,11 @@ def rebuild_wf_ok(S):
     ar_ = [l_ for l_ in _blob('D:/relay', K.PRE_RELAY, 'data/act_roots.txt').split(NL) if l_.strip()]
     sj_ = (json.loads(_blob('D:/relay', K.PRE_RELAY, 'data/b784_steps.json') or '{}').get('rows') or [])
     h51_ = (sj_[50]['ct'] - sj_[0]['ct']) / 3600.0 if len(sj_) == 51 else -1
-    add('ruling (1), ferry (read first)', 'b784 at its weight: closed at relay a32c452f (2026-12-07T10:21:35Z), its closing step row 39e89c70 the act`s start; its root 0df0d44f chained from b783`s da533d6a, the last of data/act_roots.txt`s 163 lines; data/b784_steps.json at the act`s start: 51 rows, row 1 the opening b591004f at 2026-12-07T04:33:26Z, row 50 the root 8ea33f50 (10:18:05Z), row 51 the closing a32c452f -- 5.81 h from row 1 to the closing row',
+    add('ruling (1), ferry (read first)', 'b784 at its weight: closed at relay a32c452f (2026-12-07T10:21:35Z), its closing step row 39e89c70 the act`s start; its root 0df0d44f chained from b783`s da533d6a, the last of data/act_roots.txt`s 163 lines; data/b784_steps.json at the act`s start: 51 rows, row 1 the opening b591004f at 2026-12-07T04:33:26Z, row 50 the root 8ea33f50 (10:18:05Z), row 51 the closing a32c452f -- 5.80 h from row 1 to the closing row (5 h 48 min 9 s)',
         len(ar_) == 163 and ar_[-1].startswith('b784 0df0d44f') and len(ar_[-1].split()) > 2 and ar_[-1].split()[2].startswith('da533d6a') and ar_[-2].startswith('b783 da533d6a')
         and len(sj_) == 51 and sj_[0]['commit'].startswith('b591004f') and sj_[0]['at'] == '2026-12-07T04:33:26Z'
         and sj_[49]['commit'].startswith('8ea33f50') and sj_[49]['phase'] == 'root' and sj_[49]['at'] == '2026-12-07T10:18:05Z'
-        and sj_[50]['commit'].startswith('a32c452f') and sj_[50]['at'] == '2026-12-07T10:21:35Z' and sj_[50]['phase'] == 'closing' and abs(h51_ - 5.8136) < 0.001,
+        and sj_[50]['commit'].startswith('a32c452f') and sj_[50]['at'] == '2026-12-07T10:21:35Z' and sj_[50]['phase'] == 'closing' and abs(h51_ - 5.8025) < 0.0001,
         'roots %d ; rows %d ; %.4f h to the closing row' % (len(ar_), len(sj_), h51_), '1')
     cb0_ = raw_('D:/relay', K.PRE_RELAY, 'data/b784_closing.txt')
     cl0_ = cb0_.decode('utf-8', 'replace').split(NL)
