@@ -110,7 +110,7 @@ def run(mode):
     case([p['source'] for p in eds['papers']] == [s for s, _n, _r in EDS], 'the editions bank names the nine sources in (5)`s order')
     rows = LG.update_rows(reg)
     case(all(n not in rows for _s, n, _r in EDS), 'PLANTED: REGISTRY at HEAD, without the blocks: the reader names none of the nine editions')
-    blocks, recs, named_ok = [], [], True
+    blocks, recs, named_ok, rowfiles = [], [], True, set()
     for i, ((src, new, rid), ver, nk) in enumerate(zip(EDS, VERS, N_KEYS), 1):
         pb = byp.get(src) or {}
         text, stext = LG.at_head(new), LG.at_head(src)
@@ -124,6 +124,9 @@ def run(mode):
             LG.die('NO ROW UPDATE NAMES %s' % src)
         ln, rid0 = rows[src]
         rc_ = LG.cells(RL[ln - 1])
+        # ### b784: the file its row names is read from the row's own File and Version cells (b782 took it as KEEP; the Epstein row names
+        # ### its v0_2 file and it has no file with no version in its name; the held dry of 05:37:04Z, 27 named against 26 allowed)
+        rowfiles |= set(re.findall(r'`((?:day1|phase1\.5|phase2)/[^`\s:]+\.md)', (rc_[2] + ' ' + rc_[3]) if rc_ else ''))
         case(rc_ and rc_[0] == rid0 == rid, '[%d] the row-update reader names the source at REGISTRY :%d, row %s' % (i, ln, rid0))
         case(LG.version_of(new) == ver and text and LG.version_line(text, ver) and LG.title_of(text),
              '[%d] the edition`s title and version line read from its own head (%s at :%s)' % (i, LG.version_of(new), LG.version_line(text, ver) if text else '-'))
@@ -175,9 +178,12 @@ def run(mode):
     pl.insert(kl[2] + 1, AL[kl[1]]) if len(kl) > 2 else None
     case(len(kl) == len(recs) and len(dup(pl)) == 2, 'PLANTED: block [2]`s keys line copied into block [3] is refused (lines %s)' % dup(pl))
     named = set(re.findall(r'`((?:day1|phase1\.5|phase2)/[^`\s:]+\.md)', add))
-    allowed = set(s for s, _n, _r in EDS) | set(n for _s, n, _r in EDS) | set(KEEP)
+    allowed = set(s for s, _n, _r in EDS) | set(n for _s, n, _r in EDS) | rowfiles
     case(set(n for _s, n, _r in EDS) <= named <= allowed, 'the paper files the added lines name: %d, each an edition, its source or the file its '
-         'row names' % len(named))
+         'row names (%d read from the rows` own cells, %d of them outside the eight files with no version)%s' % (
+             len(named), len(rowfiles), len(rowfiles - set(KEEP)), (' ; OUTSIDE ' + str(sorted(named - allowed))) if named - allowed else ''))
+    case(set(KEEP) <= rowfiles and len(rowfiles - set(KEEP)) == 1, 'the eight files with no version among the files the rows name, and one beside '
+         'them (the Epstein row`s)')
     case(I and len(I) >= 4, 'the identifiers read: %d (never printed)' % len(I))
 
     good = sum(1 for ok, _w in ctl if ok)
