@@ -1,0 +1,55 @@
+b784 -- STEP ZERO, (R394)(3)(c): THE FILES WRITTEN AFTER THE LOCK, EACH WITH THE STEP THAT WRITES IT (2026-12-07T04:4xZ)
+
+### Written by the seat at step zero with the Write tool, before any score reads it. (3)(c): "every file a tool of the act or of
+### tools/standing writes between the lock and the closing commit, each with the step that writes it". A score that reads whether a
+### tracked file changed after the lock reads this list and counts a change outside it alone. An answer of the author's that orders a
+### repair to a standing tool amends this list by one row, entered with the answer's time, before the repair is committed.
+
+## THE LOCK AT A RECORD CLOSE, AS READ
+  (R394)(2) sets a record close in the words of (R390)(2) (data/b780_ferry.txt :13): "No face is composed, no pass in an earlier act's
+  mode runs, no score reader runs". The standing tools read the lock as data/<act>_lockgate.json standing with no closing written
+  (tools/standing/hook.py :444-:447); a record close writes no lock gate: b780, b781 and b782 tracked no lockgate, face, seal hashes,
+  standing dry bank or command bank (git ls-files, 04:4xZ), and b782's close ran pre-root, root, closing (data/b782_steps.json rows 32
+  to 34, its relay commits fbd944dd to 9c19a0d2 read by git log --name-status). THE POINT THIS LIST RUNS FROM is the root commit, at which
+  tools/standing's root route fixes the act's banks by their hashes (data/b784_bank_hashes.json), to the closing commit. Where this act
+  takes a lock after all (a lock gate written on an answer of the author's), the same list stands from that lock, and the rows below
+  marked LOCK ONLY engage.
+
+## THE LIST: path | the step and the tool that writes it | the evidence
+  data/act_roots.txt | the root: the act root appended by tools/standing's root route (one line, chained from b783's da533d6a) | b782 root 9edd6690
+  data/b784_act_root.json | the root: the root route | b782 root 9edd6690
+  data/b784_act_root.txt | the root: the root route | b782 root 9edd6690
+  data/b784_root_banks.json | the root: the root route, the banks it reads with their hashes | b782 root 9edd6690
+  data/b784_root_banks.txt | the root: the root route | b782 root 9edd6690
+  data/b784_root_banks_parts.json | the root: the root route computed in parts | b782 root 9edd6690
+  data/b784_bank_hashes.json | the root route; and `record answers`, which writes it beside the answers pair | b782 root 9edd6690 ; b783 events (73)
+  data/b784_steps.json | tools/standing/commit.py, a row after each commit of the act (a step-rows commit writes none of its own) | b782 f1e42b15, 9c19a0d2
+  data/b784_address_scan_commits.txt | tools/standing/commit.py, its scan appended at every commit; standing.act.by_design | b782 every close commit
+  data/b784_relay_push-b784-preroot_push_out.txt | tools/push_gated.sh, the capture of each relay push of push-b784-preroot (the pre-root and root pushes among them) | b782 root 9edd6690, closing 2a36c1cf
+  data/b784_relay_push-b784-record_push_out.txt | tools/push_gated.sh, the capture of a relay push on push-b784-record where the record is pushed on that branch (b783 trap: record pushes on push-<act>-record) | b783 closing
+  data/b784_PLACE-papers_push-b784-<word>_push_out.txt | tools/push_gated.sh, the capture of each papers push of the close (the record entry and trail record) | b783 record 4d9ef1d4
+  data/b784_author_answers.txt | `tools/standing/commit.py record answers` (the pre-root route), the root question's answer appended; standing.act.answer_banks | b782 pre-root 527ff3f1
+  data/b784_author_answers.json | the same | b782 pre-root 527ff3f1
+  data/b784_answer_check.txt | the same, the answer check's output | standing.act.answer_banks
+  data/b784_author_words.txt | tools/standing/append.py words, a word of the author's after the root; standing.act.by_design | (R360)(3)(ii)
+  data/b784_author_words_preseal.txt | tools/standing/append.py preseal; standing.act.by_design | (R360)(3)(ii)
+  data/b784_events_postseal.txt | tools/standing/append.py events, what is found after the root (STEP_21, standing.act :202); standing.act.by_design | (R374)(5) [K10]
+  data/b784_hook_refusals.txt | tools/standing/hook.py, a row at each refusal | standing.act.post_lock_appended
+  data/b784_card.txt | tools/standing/card.py write, the state card after a row | (R382)(4) [S4]
+  data/b784_wlist.json | tools/standing/wlist.py bank, after an amendment row or a change of W_WORDS | (R361)(3)(ii)
+  data/b784_amendments.json | an amendment row on an author's answer (this list's own amendment among them) | (R394)(3)(c)
+  data/b784_closing.txt | the close tool of this act (tools/b784_close.py, committed before its run), the one closing page ((2)) | b782 closing 2a36c1cf
+  data/b784_address_scan_postlock.txt | LOCK ONLY: the act's scan after a lock (`tools/b784_address_scan.py scan --bank`); standing.act.by_design | (R374)(5) [K11]
+  tools/mirror_prevbuild.json | LOCK ONLY: standing.act.post_lock_appended names it; the mirror is the deposit act's (b783 amendment row 1), so no write is foreseen | standing.act :190
+
+## WRITTEN AFTER THE CLOSING COMMIT, AND SO OUTSIDE THE SPAN (named so that no score reads them as changes inside it)
+  data/b784_relay_push-b784-closing_push_out.txt | tools/push_gated.sh, the closing push's capture, committed at b785's step zero | b783 closing (g)
+  data/b785_address_scan_commits.txt | tools/standing/commit.py, the closing route's scan after the closing commit, begun for b785 | b764 [K19]
+
+## NOT WRITTEN BY THIS CLOSE ((R390)(2) as (R394)(2) carries it; b780 to b782 wrote none of them)
+  the face; the standing dry bank; the gate commit's banks; the lock gate; the seal hashes; the command banks; the mirror's banks; the
+  Project set's banks; the pass in an earlier act's mode; the post-push suite. The events and defects banks (data/b784_events.txt,
+  data/b784_defects.txt) are edited by hand up to the root commit, which carries them, and not after it: an event after the root goes to
+  data/b784_events_postseal.txt by append.py (STEP_21).
+
+### ### **THE LIST OF (3)(c): 25 PATHS IN THE SPAN (2 OF THEM LOCK ONLY), 2 AFTER THE CLOSING COMMIT, THE SPAN FROM THE ROOT COMMIT TO THE CLOSING COMMIT, A RECORD CLOSE TAKING NO LOCK GATE ; NO AMENDMENT ROW**
