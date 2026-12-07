@@ -72,6 +72,8 @@ WORDS = {
     # ### OPP: the author's answer to gate 1's question, put at 2026-12-07T06:02:38Z by data/b784_put_1.json and answered at 06:39:14Z, banked
     # ### by fold.py record answers in data/b784_author_answers.txt; the needle is the question's last words and the answer, in the composer's shape
     'OPP': (ANSWERS, 'data/b784_put_1.json', 'Does it enter the gated repository in the place of v3.1?"="Enter v3.2 (Recommended)"', '(7)(b)'),
+    # ### EPS: the author's answer to gate 2's question, put at 06:53:13Z by data/b784_put_2.json and answered at 06:58:30Z, the same bank
+    'EPS': (ANSWERS, 'data/b784_put_2.json', 'Does it enter the gated repository in the place of v1.1?"="Enter v1.2 (Recommended)"', '(7)(b)'),
 }
 STANDING_KEYS = ()   # ### no word for gates ahead stands at this act: each key enters on the answer to its own question
 STALE_WORD = "The author's word for a clean gate"   # ### carried from b782: the word of 3 December 16:48 is not used at this act either
