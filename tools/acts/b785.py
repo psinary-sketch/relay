@@ -801,7 +801,7 @@ def runner_ok(S):
 # ### spec's previous face read at b775's, the last face banked (no act from b776 to b782 wrote one), as the record's reads of it are
 # ### ported (record 24); the template line's mark read by scratch markof783.py (found once at :379) (data/b783_defects.txt (r))
 #⟪OVERRIDE regspec MARK fa9a64787803 1⟫
-    prev_face = json.load(io.open(os.path.join(ROOT, 'data', 'b775_kernels_face.json'), encoding='utf-8')).get('kernels') or {}   # ### b783 (R393)(5): b775's face, the last a closing banked
+    prev_face = json.load(io.open(os.path.join(ROOT, 'data', 'b783_kernels_face.json'), encoding='utf-8')).get('kernels') or {}   # ### b785 (R395)(5), the Edit tool, 2026-12-07: b783's face, the last a closing banked (b784 wrote none), where b775's stood under b785's name
 #⟪END⟫
 # ### b754, Component 4 (the Edit tool): N1's dispatch commands are the seat's `gh workflow run build-module.yml` ((R364)(4)(iii)-(iv));
 # ### the carried pattern named the template's rebuild tool, which b754 does not have
@@ -1813,7 +1813,79 @@ def _iso_epoch(x):
     peel; no local phase-1.5, push-b774-phase and push-b774-tag never pushed; the act's ten kernel commits each on its push branch locally
     and at origin at its commit, on origin/main and under its kernel's tag of (5) alone; SIDE-fano-darkness, read at its clone, its main
     and tracking main at 0f6ce5b1 and v0.1.0 there and no other tag, no commit ((15)); no kernel branch removed; SIDE-dirichlet-mod-24 as
-    above. b784's lines of this section kept below as a string, not run; b775's live lines stand in git at tools/acts/b775.py."""
+    above. b784's lines of this section kept below as a string, not run; b775's live lines stand in git at tools/acts/b775.py.
+    b785, Component 5 (the Edit tool, 2026-12-07, after scratch k35_785.py read the three clones' refs and the act's fourteen commits'
+    containing refs at 22:2xZ, read only, where b783's lines above stood live under b785's name -- v0.48 the act's tag, ten commits each
+    its branch's tip, SIDE-fano-darkness tagged by the act): N5, (R395)(5), (15) -- SIDE-explicit-formula's main locally and at its
+    tracking ref at the closing Lean commit 6bd94cbf (RUNNER_COMMIT), v0.49 (WEIL_TAG, ORDER_TAGS' row) cut there, the entering main
+    3ab82ec1 (EF_BASE, EF_MAIN) with v0.48 peeling to it and v0.47 to f1bb361f, v0.39 to v0.46 and v0.38 at their objects and peels, the
+    held and earlier branches as before; SIDE-kernel's and SIDE-lv-conservation's mains at the commits of v1.11 and v0.17.0, the entering
+    tags v1.10 and v0.16.0 peeling to the entering mains 96a474d5 and 836ec050 (data/b785_kernel_bases.json), v1.9 and v0.15.0 as before;
+    KERNEL_REFS_LEFT's other refs at their objects and peels; SIDE-fano-darkness unmoved ((15): no build, no commit, no tag there): its
+    main and tracking main at v0.1.0's peel and no other tag; the act's fourteen kernel commits each on its push branch at origin, on
+    origin/main and under its own kernel's tag of (5) alone, and each push branch's tip locally and at origin its last commit of the act.
+    b784's lines kept below this body's return as a string, and b783's live lines after that string, each unreached."""
+    ks_ = S['kst'] or {}
+    ef_, m4_, ct_ = ks_.get('ef') or {}, ks_.get('m24') or {}, ks_.get('contains') or {}
+    sk_, lv_ = ks_.get('sk') or {}, ks_.get('lv') or {}
+    def h_(d_, r_):
+        return (d_.get(r_) or ('', ''))[0]
+    def p_(d_, r_):
+        return (d_.get(r_) or ('', ''))[1]
+    otd_ = dict((k_, (t_, o_, c_)) for k_, t_, o_, c_ in K.ORDER_TAGS)
+    mn_ = h_(ef_, 'refs/heads/main')
+    tags_ = [K.WEIL_TAG_B759, K.WEIL_TAG_B763] + list(K.ORDER_TAGS_B763) + [K.WEIL_TAG_B765, K.WEIL_TAG_B767, K.WEIL_TAG_B768] + ([K.WEIL_TAG] if K.WEIL_TAG else [])
+    tg_ = sorted(r for r in ef_ if re.match(r'^refs/tags/v0\.(39|[4-9]\d)', r))
+    ef_ok = bool(K.WEIL_TAG) and K.WEIL_TAG[0] == 'v0.49' and tuple(K.WEIL_TAG) == otd_.get('SIDE-explicit-formula') \
+        and K.WEIL_TAG[2] == K.RUNNER_COMMIT and mn_ == h_(ef_, 'refs/remotes/origin/main') == K.RUNNER_COMMIT \
+        and K.EF_MAIN == K.EF_BASE == '3ab82ec1e7b8c3e24effb855eb6e5a24b44f3a8e' != K.RUNNER_COMMIT \
+        and p_(ef_, 'refs/tags/v0.48') == K.EF_BASE and h_(ef_, 'refs/tags/v0.48').startswith('6ed0070b') \
+        and p_(ef_, 'refs/tags/v0.47') == 'f1bb361f701d65d871628f93dc972f607d9bd839' and h_(ef_, 'refs/tags/v0.47').startswith('68059e17') \
+        and all(h_(ef_, 'refs/heads/' + b) == t == h_(ef_, 'refs/remotes/origin/' + b) for b, t in K.EF_BRANCHES) and K.ZQ_TIP == K.ZQ_ENTERING \
+        and h_(ef_, 'refs/tags/' + K.ZQ_TAG[0]) == K.ZQ_TAG[1] and p_(ef_, 'refs/tags/' + K.ZQ_TAG[0]) == K.ZQ_TAG[2] \
+        and tg_ == sorted(['refs/tags/v0.39', 'refs/tags/v0.40', 'refs/tags/v0.47', 'refs/tags/v0.48'] + ['refs/tags/' + t_[0] for t_ in tags_]) \
+        and p_(ef_, 'refs/tags/v0.39') == K.LAND_BRANCH[1] and p_(ef_, 'refs/tags/v0.40') == K.COEFF_LAND_BRANCH[1] \
+        and all(h_(ef_, 'refs/tags/' + n_) == o_ and p_(ef_, 'refs/tags/' + n_) == pl_ for n_, o_, pl_ in tags_) \
+        and K.WEIL_BRANCH[0] == 'push-b770-proof' and tuple(K.WEIL_BRANCH) == tuple(K.WEIL_BRANCH_B770) \
+        and all(h_(ef_, 'refs/heads/' + b_) == t_ == h_(ef_, 'refs/remotes/origin/' + b_)
+                for b_, t_ in (K.WEIL_BRANCH, K.WEIL_BRANCH_B768, K.WEIL_BRANCH_B767, K.WEIL_BRANCH_B766, K.WEIL_BRANCH_B765, K.WEIL_BRANCH_B764,
+                               K.WEIL_BRANCH_B763, K.ARITH_BRANCH_B763) + tuple(K.ORDER_BRANCHES_B763)) \
+        and K.KERNEL_DELETES == () and K.KERNEL_REMOVED == () and K.KERNEL_DELETES_REFUSED == () \
+        and 'refs/remotes/origin/' + K.WEIL_BRANCH_B759[0] not in ef_ \
+        and h_(ef_, 'refs/heads/' + K.WEIL_BRANCH_B759[0]) == K.WEIL_BRANCH_B759[1]
+    kd_ = {'SIDE-explicit-formula': ef_, 'SIDE-kernel': sk_, 'SIDE-lv-conservation': lv_}
+    mains_ = ('refs/heads/main', 'refs/remotes/origin/main')
+    left_ = bool(sk_) and bool(lv_) and len(K.KERNEL_REFS_LEFT) == 22 \
+        and all(kd_[k_].get(r_) == (o_, pl_) for k_, r_, o_, pl_ in K.KERNEL_REFS_LEFT if r_ not in mains_)
+    ot_ = [k_ for k_, _t, _o, _p in K.ORDER_TAGS] == ['SIDE-explicit-formula', 'SIDE-kernel', 'SIDE-lv-conservation'] \
+        and all(kd_[k_].get('refs/tags/' + t_) == (o_, pl_) and h_(kd_[k_], 'refs/heads/main') == pl_ == h_(kd_[k_], 'refs/remotes/origin/main')
+                for k_, t_, o_, pl_ in K.ORDER_TAGS) \
+        and p_(sk_, 'refs/tags/v1.10') == '96a474d5d824ed14b4dad35348b41d0ce1899e19' \
+        and p_(lv_, 'refs/tags/v0.16.0') == '836ec05028de3e9cc44b48ab3f877543ae0ba359' \
+        and p_(sk_, 'refs/tags/v1.9') == '4705c56214e4635eddd0387c86b989fb54def457' \
+        and p_(lv_, 'refs/tags/v0.15.0') == '803b29d6b930cd27e0cee58dc852da79fdf4c92a'
+    fr_ = {}
+    for l_ in gs(K.FANO_DIR, 'for-each-ref', '--format=%(refname) %(objectname) %(*objectname)').split(NL):
+        q_ = l_.split()
+        if q_:
+            fr_[q_[0]] = (q_[1], q_[2] if len(q_) > 2 else '')
+    fano_ = h_(fr_, 'refs/tags/v0.1.0').startswith('448f1207') and p_(fr_, 'refs/tags/v0.1.0').startswith('0f6ce5b1') \
+        and h_(fr_, 'refs/heads/main') == p_(fr_, 'refs/tags/v0.1.0') == h_(fr_, 'refs/remotes/origin/main') \
+        and sorted(r_ for r_ in fr_ if r_.startswith('refs/tags/')) == ['refs/tags/v0.1.0']
+    gone_ = 'refs/heads/phase-1.5' not in sk_ and 'refs/remotes/origin/push-b774-phase' not in sk_ and 'refs/remotes/origin/push-b774-tag' not in lv_
+    tagof_ = dict((k_, 'refs/tags/' + t_) for k_, t_, _o, _p in K.ORDER_TAGS)
+    last_ = {}
+    for _k, kn, c, b in K.KERNEL_COMMITS:
+        last_[(kn, b)] = c
+    kc_ = len(K.KERNEL_COMMITS) == 14 and len(ct_) == 14 and len(last_) == 3 \
+        and all(h_(kd_[kn], 'refs/heads/' + b) == c == h_(kd_[kn], 'refs/remotes/origin/' + b) for (kn, b), c in last_.items()) \
+        and all(('refs/remotes/origin/' + b) in ct_.get(k, []) and 'refs/remotes/origin/main' in ct_.get(k, []) for k, _kn, _c, b in K.KERNEL_COMMITS) \
+        and all(sorted(r_ for r_ in ct_.get(k, []) if r_.startswith('refs/tags/')) == [tagof_[kn]] for k, kn, _c, _b in K.KERNEL_COMMITS)
+    m4_ok = h_(m4_, 'refs/remotes/origin/main').startswith(K.M24_MAIN) and h_(m4_, 'refs/heads/main')[:8] == K.M24_MAIN[:8] \
+        and h_(m4_, 'refs/tags/' + K.M24_TAG[0]).startswith(K.M24_TAG[1]) and p_(m4_, 'refs/tags/' + K.M24_TAG[0]).startswith(K.M24_TAG[2]) \
+        and p_(m4_, 'refs/tags/v0.1.0').startswith(K.M24_BASE) and sorted(r for r in m4_ if r.startswith('refs/tags/')) == ['refs/tags/v0.1.0', 'refs/tags/v0.2.0'] \
+        and 'refs/remotes/origin/push-b757-mod24' not in m4_
+    return ef_ok and left_ and ot_ and fano_ and gone_ and kc_ and m4_ok and not K.SITTING_TIPS
     _B774_C35 = r"""
     ks_ = S['kst'] or {}
     ef_, m4_, ct_ = ks_.get('ef') or {}, ks_.get('m24') or {}, ks_.get('contains') or {}
@@ -2098,17 +2170,21 @@ def research_reproduces_ok(S):
 # ### The main read at v0.16.0's commit from the worklist's ORDER_TAGS, the entering main from data/b785_kernel_bases.json its ancestor
 # ### and K.LV_MAIN (b774's entering main) with it, the tags above v0.13.0 v0.14.0, v0.15.0 and v0.16.0; every other clause as before.
 # ### SIDE-explicit-formula's line (template :1276, MARK 95a9dae2236c, found once by scratch markof783.py) read the same way below
+# ### b785, Component 5 (the Edit tool, 2026-12-07, read against the clone's tags by scratch k35_785.py at 22:2xZ): (R395)(5) moved
+# ### SIDE-lv-conservation's main again, 836ec05..385d1fb, and cut v0.17.0 there (data/b785_events.txt (63)), where the override read
+# ### b783's v0.16.0 under b785's name; the main read at v0.17.0's commit, the tags above v0.13.0 v0.14.0 to v0.17.0, the entering main
+# ### 836ec050 its ancestor as before. SIDE-explicit-formula's line below read at v0.49's commit 6bd94cbf the same way, where b783's v0.48
 #⟪OVERRIDE checks MARK 670c4fd1a1c6 2⟫
         and (lambda c_: bool(S['lv_main']) and bool(c_) and S['lv_main'] == c_
-             and sorted(t for t in S['lv_tags'] if t.startswith('v0.1') and t > 'v0.13.0') == [K.LV_TAG, 'v0.15.0', 'v0.16.0'])(
-            next((c_ for k_, t_, _o, c_ in K.ORDER_TAGS if k_ == 'SIDE-lv-conservation' and t_ == 'v0.16.0'), '')) \
+             and sorted(t for t in S['lv_tags'] if t.startswith('v0.1') and t > 'v0.13.0') == [K.LV_TAG, 'v0.15.0', 'v0.16.0', 'v0.17.0'])(
+            next((c_ for k_, t_, _o, c_ in K.ORDER_TAGS if k_ == 'SIDE-lv-conservation' and t_ == 'v0.17.0'), '')) \
         and all(subprocess.run(['git', '-C', LV, 'merge-base', '--is-ancestor', b_, S['lv_main'] or b_]).returncode == 0 for b_ in (
             K.LV_MAIN, json.load(open(os.path.join(ROOT, 'data', 'b785_kernel_bases.json'), encoding='utf-8')).get('SIDE-lv-conservation') or K.LV_MAIN)) \
         and S['lv_main'] != K.LV_MAIN \
         and S['lv_v0100'] == K.LV_V0100 and S['lv_port'] == K.PORT_NEW_TIP and not S['lv_tip_on_main'] \
 #⟪END⟫
 #⟪OVERRIDE checks MARK 95a9dae2236c 1⟫
-        and bool(S['ef_main']) and S['ef_main'] == next((c_ for k_, t_, _o, c_ in K.ORDER_TAGS if k_ == 'SIDE-explicit-formula' and t_ == 'v0.48'), '') \
+        and bool(S['ef_main']) and S['ef_main'] == next((c_ for k_, t_, _o, c_ in K.ORDER_TAGS if k_ == 'SIDE-explicit-formula' and t_ == 'v0.49'), '') \
         and S['ef_main'] != K.EF_MAIN and subprocess.run(['git', '-C', EF, 'merge-base', '--is-ancestor', K.EF_MAIN, S['ef_main']]).returncode == 0 \
         and S['ef_tags'].get('v0.37') == K.EF_V037 \
 #⟪END⟫
@@ -2532,25 +2608,24 @@ def rebuild_wf_ok(S):
 #⟪END⟫
 #⟪SECTION closing 1⟫
 tool at Component 4, 2026-12-01, where b784's sections over its objects stood under b785's name) are b784 at its weight and the
-corrigendum with the seat's read of what the ruling misses, the price table and the ceiling of (3) with [S2]'s intake, the eleven
-parts of (4) each by its line of the second cut, the tags and the prints of (5) and (6) with SIDE-fano-darkness's and the names of
-(6)(a), the cells of (7) with the fact items of (8a), the values at a pole of (9), the ledger lines of (10) by the sources', ledger and
-closing-line banks' feet, the kernel route of (2) by its control with the reproduction run, the roster at HEAD, the name and address
-scan, the touch read of v9 and the standing arms, each row by its bank's verdict line or by the line its pattern names
-(section_reading); (R395)'s counter line beneath the title, the repeat count beside it, and the claim arms' figure beside the suite's in
-the commits section; the author's word after the seal printed from its bank (tools/act_close.py author_words_section, v5 row (74)); the
-mirror line as the author's answer at b785's Component 5 moves it (amendment row 1), the remote heads in the post-push suite's place
-and this close's hours step by step with the act's hours from its opening row beside the ceiling of 14, the idle apart; the carried
-items for the next act ((R395)(8), (14)); the report (b785, Component 5, the Edit tool, 2026-12-06, where b775's words stood under
-b785's name, defect (s)). The standing report prints its lines in footing order (KERNEL,
+corrigendum with the seat's read of what the ruling misses, the price table and the ceiling of (3) with [S2]'s intake, the seven
+parts of (4) and the eleven items of (4)(h) each by its line of the third cut, (4)(c)'s table by its rows, the tags and the prints of
+(5), (6) and (6)(a), the cells of (7), the ledger lines of (10) by the sources', ledger and read-back banks' feet with (4)(a)'s closing
+line and (4)(c)'s fact items, the kernel route of (2) by its control, the roster at HEAD, the name and address scan, the touch read of
+v9 and the standing arms, each row by its bank's verdict line or by the line its pattern names (section_reading); (R395)'s counter
+line beneath the title, the repeat count beside it, and the claim arms' figure beside the suite's in the commits section; the author's
+word after the seal printed from its bank (tools/act_close.py author_words_section, v5 row (74)); the mirror line as the author's
+answer at b785's Component 5 moves it (amendment row 1), the remote heads in the post-push suite's place and this close's hours step
+by step with the act's hours from its opening row beside the ceiling of 16, the idle apart; the carried items for the next act
+((R395)(8), (14)); the report (b785, Component 5, the Edit tool, 2026-12-07, where b783's eleven parts, Fano prints, pole values and
+ceiling of 14 stood under b785's name). The standing report prints its lines in footing order (KERNEL,
 #⟪END⟫
 #⟪SECTION closing 2⟫
 tool's scores route and written nowhere. Kernels written this act as (R395)(4) to (6) name them (N1 to N4), each commit on its
-push-b785-* branch and each main moved onto it by fast-forward: SIDE-explicit-formula's main from f1bb361f to 3ab82ec1 by five
-commits, tagged v0.48; SIDE-kernel's from 4705c562 to 96a474d5 by three, tagged v1.10; SIDE-lv-conservation's from 803b29d6 to
-836ec050 by two, tagged v0.16.0; SIDE-fano-darkness built at the seat at 0f6ce5b1 and taking no commit, tagged v0.1.0 there by (4)(k);
-no tag moved, no kernel branch removed, no push forced, push-b774-tag of SIDE-lv-conservation local at cb0aea56 and not removed; no
-pin moved.
+push-b785-* branch and each main moved onto it by fast-forward: SIDE-explicit-formula's main from 3ab82ec1 to 6bd94cbf by seven
+commits, tagged v0.49; SIDE-kernel's from 96a474d5 to 49a3193f by two, tagged v1.11; SIDE-lv-conservation's from 836ec050 to
+385d1fbc by five, tagged v0.17.0; SIDE-fano-darkness neither built nor written, its v0.1.0 at 0f6ce5b1 unmoved ((15)); no tag moved,
+no kernel branch removed, no push forced, push-b774-tag of SIDE-lv-conservation local at cb0aea56 and not removed; no pin moved.
 #⟪END⟫
 #⟪SECTION closing 3⟫
     """the carried items for the act after b785 ((R395)(10)); the open orders by tools/standing/orders.py's output over the trail, not a hand list."""   # ### b768: as b767 worded it, the act names set by the carry; b775 (the Edit tool, 2026-11-29): (R385)'s root clause (10)
@@ -13756,7 +13831,7 @@ def _b785_entry(f, S, rep, tot):
             ', '.join(N4_APPENDED)) +
 #⟪END⟫
 #⟪OVERRIDE record MARK 0d3e7b818fc5 1⟫
-    prev = jl('b775_kernels_face.json').get('kernels') or {}   # ### b783 (R393)(5): b775's face, the last a closing banked (b776 to b782 wrote none)
+    prev = jl('b783_kernels_face.json').get('kernels') or {}   # ### b785 (R395)(5): b783's face, the last a closing banked (b784 wrote none; read 22:4xZ: SIDE-explicit-formula 3ab82ec with v0.48, SIDE-kernel 96a474d, SIDE-lv-conservation 836ec05), where b775's stood under b785's name
 #⟪END⟫
 #⟪OVERRIDE record MARK 8aa097f94edc 1⟫
     moved = [k for k, v in prev.items() if k in now and (now[k][0] != v[0] or now[k][1] != v[1]) and not (K.SITTING_TIPS.get(k, '').startswith(now[k][0]) and now[k][1] == v[1])]
@@ -13769,14 +13844,15 @@ def _b785_entry(f, S, rep, tot):
     moved = [k for k in moved if not _by5_.get(k)]
 #⟪END⟫
 #⟪OVERRIDE record MARK 82a559f5c96c 2⟫
-    # ### b783 (R393)(5), N5: SIDE-explicit-formula's main at the commit of its one tag v0.48 (K.ORDER_TAGS), read at the clone; the tags
-    # ### containing v0.37 b775's face's (v0.37 to v0.44, b767's v0.45, b768's v0.46, b774's v0.47) and v0.48, no other; v0.47 at the
-    # ### entering main f1bb361f (K.EF_BASE); the challenge branch as before; no kernel moved but by its one tag against b775's face
+    # ### b785 (R395)(5), N5 (the Edit tool, 2026-12-07, where b783's v0.48 and v0.47 stood under b785's name): SIDE-explicit-formula's
+    # ### main at the commit of its one tag v0.49 (K.ORDER_TAGS), read at the clone; the tags containing v0.37 b783's face's (v0.37 to
+    # ### v0.44, b767's v0.45, b768's v0.46, b774's v0.47, b783's v0.48) and v0.49, no other; v0.48 at the entering main 3ab82ec1
+    # ### (K.EF_BASE); the challenge branch as before; no kernel moved but by its one tag against b783's face
     _ef5_ = next((x_ for x_ in K.ORDER_TAGS if x_[0] == 'SIDE-explicit-formula'), None)
     ef_ok = bool(_ef5_) and ef_main == _ef5_[3] and g(K.EF_DIR, 'rev-parse', '--verify', '--quiet', '%s^{commit}' % _ef5_[1]).strip() == _ef5_[3] \
         and set(t_ for t_ in g(K.EF_DIR, 'tag', '--contains', K.EF_V037).split() if t_.strip()) \
-        == set(['v0.37', 'v0.38', 'v0.39', 'v0.40', 'v0.41', 'v0.42', 'v0.43', 'v0.44', K.WEIL_TAG_B767[0], K.WEIL_TAG_B768[0], 'v0.47', _ef5_[1]]) \
-        and g(K.EF_DIR, 'rev-parse', '--verify', '--quiet', 'v0.47^{commit}').strip() == K.EF_BASE and ch_ok \
+        == set(['v0.37', 'v0.38', 'v0.39', 'v0.40', 'v0.41', 'v0.42', 'v0.43', 'v0.44', K.WEIL_TAG_B767[0], K.WEIL_TAG_B768[0], 'v0.47', 'v0.48', _ef5_[1]]) \
+        and g(K.EF_DIR, 'rev-parse', '--verify', '--quiet', 'v0.48^{commit}').strip() == K.EF_BASE and ch_ok \
         and bool(prev) and not moved and not pins_on_main
 #⟪END⟫
 #⟪OVERRIDE record MARK 6cf06c8422b1 3⟫
@@ -13793,10 +13869,10 @@ def _b785_entry(f, S, rep, tot):
         and g(LV, 'rev-parse', '--verify', '--quiet', 'refs/tags/' + K.LV_TAG).strip() == K.LV_TAG_OBJECT
 #⟪END⟫
 #⟪OVERRIDE record MARK b0ce62c05a00 1⟫
-            'as the face read it: %s; every kernel`s main and tags as b775`s face read them (relay data/b775_kernels_face.json, the last a closing banked, b776 to b784 writing none), a kernel moved by its one tag of (R395)(5) alone not counted, moved: %s; the '
+            'as the face read it: %s; every kernel`s main and tags as b783`s face read them (relay data/b783_kernels_face.json, the last a closing banked, b784 writing none), a kernel moved by its one tag of (R395)(5) alone not counted, moved: %s; the '
 #⟪END⟫
 #⟪OVERRIDE record MARK 68d2d745304d 1⟫
-            'rebuild`s SIDE-frobenius commits on its main: %s; SIDE-explicit-formula`s main at the commit of its one tag v0.48 of (R395)(5), b775`s face`s tags and v0.48 containing v0.37 and no other, v0.47 at the entering main f1bb361f, the challenge branch %s at %s with no tag and '
+            'rebuild`s SIDE-frobenius commits on its main: %s; SIDE-explicit-formula`s main at the commit of its one tag v0.49 of (R395)(5), b783`s face`s tags and v0.49 containing v0.37 and no other, v0.48 at the entering main 3ab82ec1, the challenge branch %s at %s with no tag and '
 #⟪END⟫
 #⟪OVERRIDE record MARK 4298305ddb46 2⟫
             'off main (%s): %s; SIDE-lv-conservation`s main moved by (R395)(5) alone, by fast-forward from b775`s face`s 803b29d6 to the commit of its one tag v0.16.0, its deposit v0.10.0 '
