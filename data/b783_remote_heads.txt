@@ -1,0 +1,42 @@
+b783 -- THE REMOTE HEADS AFTER THE PUSHES, IN THE POST-PUSH SUITE`S PLACE (amendment row 1 of (R393), the author`s answer of 2026-12-06; b775`s reference) (read at 2026-12-07T03:10:08Z; one `git ls-remote --heads --tags origin` per repository; each repository by its role)
+
+## relay: the remote read, 7 refs
+  refs/heads/main: remote e3bb9abf ; wanted e3bb9abf (the read-back of b783_relay_push-b783-preroot_push_out.txt) ; local e3bb9abf ; EQUAL
+## papers: the remote read, 12 refs
+  refs/heads/main: remote 4d9ef1d4 ; wanted 4d9ef1d4 (the read-back of b783_PLACE-papers_push-b783-preroot_push_out.txt) ; local 4d9ef1d4 ; EQUAL
+## the gated repository: the remote read, 1 refs
+  refs/heads/main: remote 05d4568e ; wanted 05d4568e (the read-back of b782_Leveled-Foundations-Safe_push-b782-safe_push_out.txt, b783 pushing none) ; local refs/hea ; NOT EQUAL
+## SIDE-explicit-formula: the remote read, 147 refs
+  refs/heads/main: remote 3ab82ec1 ; wanted 3ab82ec1 (the read-back of b783_SIDE-explicit-formula_push-b783-printsef_push_out.txt) ; local 3ab82ec1 ; EQUAL
+  refs/heads/main: remote 3ab82ec1 ; wanted 3ab82ec1 (the commit v0.48 peels to) ; local 3ab82ec1 ; EQUAL
+  refs/tags/v0.48: remote 3ab82ec1 ; wanted 3ab82ec1 (its commit, (5)) ; local 3ab82ec1 ; EQUAL
+  refs/tags/v0.48 (object): remote 6ed0070b ; wanted 6ed0070b (its object, (5)) ; local 6ed0070b ; EQUAL
+  refs/tags/v0.47: remote f1bb361f ; wanted f1bb361f (the step-zero head, unmoved) ; local f1bb361f ; EQUAL
+## SIDE-kernel: the remote read, 33 refs
+  refs/heads/main: remote 96a474d5 ; wanted 96a474d5 (the read-back of b783_SIDE-kernel_push-b783-printssk_push_out.txt) ; local 96a474d5 ; EQUAL
+  refs/heads/main: remote 96a474d5 ; wanted 96a474d5 (the commit v1.10 peels to) ; local 96a474d5 ; EQUAL
+  refs/tags/v1.10: remote 96a474d5 ; wanted 96a474d5 (its commit, (5)) ; local 96a474d5 ; EQUAL
+  refs/tags/v1.10 (object): remote 3b534691 ; wanted 3b534691 (its object, (5)) ; local 3b534691 ; EQUAL
+  refs/tags/v1.9: remote 4705c562 ; wanted 4705c562 (the step-zero head, unmoved) ; local 4705c562 ; EQUAL
+## SIDE-lv-conservation: the remote read, 47 refs
+  refs/heads/main: remote 836ec050 ; wanted 836ec050 (the read-back of b783_SIDE-lv-conservation_push-b783-printslv_push_out.txt) ; local 836ec050 ; EQUAL
+  refs/heads/main: remote 836ec050 ; wanted 836ec050 (the commit v0.16.0 peels to) ; local 836ec050 ; EQUAL
+  refs/tags/v0.16.0: remote 836ec050 ; wanted 836ec050 (its commit, (5)) ; local 836ec050 ; EQUAL
+  refs/tags/v0.16.0 (object): remote d97a074b ; wanted d97a074b (its object, (5)) ; local d97a074b ; EQUAL
+  refs/tags/v0.15.0: remote 803b29d6 ; wanted 803b29d6 (the step-zero head, unmoved) ; local 803b29d6 ; EQUAL
+## SIDE-fano-darkness: the remote read, 3 refs
+  refs/heads/main: remote 0f6ce5b1 ; wanted 0f6ce5b1 (the read-back of b783_SIDE-fano-darkness_push-b783-fanotag_push_out.txt) ; local 0f6ce5b1 ; EQUAL
+  refs/heads/main: remote 0f6ce5b1 ; wanted 0f6ce5b1 (the commit v0.1.0 peels to) ; local 0f6ce5b1 ; EQUAL
+  refs/tags/v0.1.0: remote 0f6ce5b1 ; wanted 0f6ce5b1 (its commit, (5)) ; local 0f6ce5b1 ; EQUAL
+  refs/tags/v0.1.0 (object): remote 448f1207 ; wanted 448f1207 (its object, (5)) ; local 448f1207 ; EQUAL
+
+## THE PLANTED CONTROLS (the comparison and the reference, in memory and on b774`s banks)
+  an equal head: EQUAL (wanted EQUAL) AS WANTED
+  a moved head: NOT EQUAL (wanted NOT EQUAL) AS WANTED
+  a head absent at the remote: ABSENT (wanted ABSENT) AS WANTED
+  a tag read by its peeled commit: EQUAL (wanted EQUAL) AS WANTED
+  (d`) b774`s relay: the read-back 33f6e068, the last step row 7dde8b1e, the remote read 33f6e068: EQUAL ; NOT EQUAL (wanted EQUAL ; NOT EQUAL) AS WANTED
+  a capture file of two captures read by the later: 2026-01-01T01:00:00Z ; bbbbbbbb (wanted 2026-01-01T01:00:00Z ; bbbbbbbb) AS WANTED
+  a tag object moved, its peeled commit the same: EQUAL ; NOT EQUAL (wanted EQUAL ; NOT EQUAL) AS WANTED
+
+### ### **THE REMOTE HEADS: REPOSITORIES 7, READ 7 ; REFS 22 ; EQUAL 21 ; NOT EQUAL 1 ; ABSENT 0 ; UNREAD 0 ; CONTROLS 7 OF 7 AS WANTED ; NOT EACH REMOTE AT THE COMMITS WANTED**
