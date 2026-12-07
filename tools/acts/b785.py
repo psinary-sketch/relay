@@ -2215,26 +2215,30 @@ def research_reproduces_ok(S):
 # ### figures, b775's (data/b775_standing_figures.json: correspondence 0, readme 1, partners 0, pins 0; its pins rows the baseline), b775's
 # ### own form against b774's; G-FIGURES-BANKED reads the same reference, the step-[1] bank's baseline field kept as written and pushed
 # ### (b784's), and the four descriptions name the reference.
+# ### b785, Component 5 (the Edit tool, 2026-12-07, where b783's lines above stood with the act names shifted by the carry, reading
+# ### b775's figures as the last banked "b776 to b784 banking none"): b783 banked the four at its step [1] (data/b783_standing_figures.json:
+# ### correspondence 0, readme 1, partners 0, pins 0, read by the Glob tool and b783's events (76)) and b784 none, so the reference is
+# ### b783's, the last banked; b785's step [1] read 0, 0, 0, 0 (data/b785_events.txt (71))
 #⟪OVERRIDE checks MARK e7d947678469 4⟫
-        base = jl('b775_standing_figures.json')   # ### b785: the last banked figures (b776 to b784 banked none)
+        base = jl('b783_standing_figures.json')   # ### b785: the last banked figures, b783's (b784 banked none)
         S['fig'] = SF6.all_figures(baseline=((base.get('pins') or {}).get('rows') or {}), remote=KC0.remote_refs)
         S['fig_prev'] = base
-        S['fig_prev_name'] = 'b775_standing_figures.json (b775`s figures, the last banked: no act from b776 to b784 banked the four; the readers over b706`s roster, data/b706_roster_read.json)'
+        S['fig_prev_name'] = 'b783_standing_figures.json (b783`s figures, the last banked: b784 banked none; the readers over b706`s roster, data/b706_roster_read.json)'
 #⟪END⟫
 #⟪OVERRIDE checks MARK 4210d28bd900 1⟫
-    j, f7 = S['figj'], jl('b775_standing_figures.json')   # ### b785: the last banked figures; the bank's own baseline field b784's as written, the clause beneath kept
+    j, f7 = S['figj'], jl('b783_standing_figures.json')   # ### b785: the last banked figures, b783's; the bank's own baseline field b784's as written, the clause beneath kept
 #⟪END⟫
 #⟪OVERRIDE checks MARK f82578f80d73 1⟫
-    ('G-FIGURES-BANKED', 'the four standing figures banked by b706`s tool over b706`s roster (the bank`s baseline field b784`s as written, b784 having banked none), each at or below b775`s, the last banked, the partners figure 0 with one copy per table',
+    ('G-FIGURES-BANKED', 'the four standing figures banked by b706`s tool over b706`s roster (the bank`s baseline field b784`s as written, b784 having banked none), each at or below b783`s, the last banked, the partners figure 0 with one copy per table',
 #⟪END⟫
 #⟪OVERRIDE checks MARK 9b5d4e9d99d2 1⟫
-    ('G-CORRESPONDENCE-CURRENCY', 'every roster paper`s Correspondence rows by tools/b706_standing_figures.py (b703`s reading over b706`s roster at the unversioned names) against the kernel`s current tag and the statement at the cited tag: the changed-statement rows no more than b775`s figure, the last banked (b776 to b784 banked none)',
+    ('G-CORRESPONDENCE-CURRENCY', 'every roster paper`s Correspondence rows by tools/b706_standing_figures.py (b703`s reading over b706`s roster at the unversioned names) against the kernel`s current tag and the statement at the cited tag: the changed-statement rows no more than b783`s figure, the last banked (b784 banked none)',
 #⟪END⟫
 #⟪OVERRIDE checks MARK 70d2353213ad 1⟫
-    ('G-README-CURRENCY', 'the PLACE-papers README`s currency rows against ls-remote by tools/b705_standing_figures.py through b706`s (the dated appends and the deposited versions excluded by their text): the stale lines no more than b775`s figure, the last banked (b776 to b784 banked none)',
+    ('G-README-CURRENCY', 'the PLACE-papers README`s currency rows against ls-remote by tools/b705_standing_figures.py through b706`s (the dated appends and the deposited versions excluded by their text): the stale lines no more than b783`s figure, the last banked (b784 banked none)',
 #⟪END⟫
 #⟪OVERRIDE checks MARK 14ee6060c283 1⟫
-    ('G-PARTNER-COPIES', 'the lines differing between the two copies of each roster paper`s Correspondence table by tools/b706_standing_figures.py: one copy per table from b706 on, the figure 0, no more than b775`s 0, the last banked (b776 to b784 banked none)',
+    ('G-PARTNER-COPIES', 'the lines differing between the two copies of each roster paper`s Correspondence table by tools/b706_standing_figures.py: one copy per table from b706 on, the figure 0, no more than b783`s 0, the last banked (b784 banked none)',
 #⟪END⟫
 # ### b785, Component 5 (the Edit tool, 2026-12-06, tools/standing/prelock.py print b785 at 15:31Z: "banks absent" all seven of b784's
 # ### pre-run parts, NEWLY FAILING 51): the gate's pre-lock comparison reads the act's probes against the previous act's pre-run lists and
@@ -15028,4 +15032,125 @@ INTEG_NAMES = ('b785_corrigendum', 'b785_third_cut', 'b785_drops_table', 'b785_a
             '(b785_ledgers); %s open (b785_orders); %d dispatches' % (
                 int(f['corr_items']), f['n_done'], len(f['drops']['rows']), ndr_, f['pc']['all_lines'], f['led']['entered'], f['led']['waiting'],
                 f['led']['texts'], f['ord_open'], f['disp']))
+#⟪END⟫
+#⟪SECTION record 35⟫
+    """the trail record over b785's objects (b785, Component 5, the Edit tool, 2026-12-07, after scratch trailfull785.py found the trail
+    composer refusing on b775's face at 22:3xZ, where b783's composer -- its [X1], [O1] to [M2], second cut, Fano prints, ceiling of 14 and
+    b775's face and figures -- stood under b785's name): the ruling and the author's words; what PLACE-papers takes; b784 at its weight;
+    the parts of (4) by their dispositions and (4)(c)'s table; the tags and the prints; the ceiling; the hours; this close; the open-orders
+    line from tools/standing/orders.py's output over the trail at HEAD; the standing versions; the author's name and address; the standing
+    line; the act root; the prompts; the author's word after the seal; the kernels against b783's face, each moved by its one tag of (5)
+    alone; the mirror and the Project set moved; the standing arms against b783's figures, the last banked; the sealed tools; the Resolved
+    and Defects lines; the scores; the Next line. No order named by its ID, and the roster read over the trail at HEAD with this record
+    appended refused where it differs from the roster without it. Every possessive the typographic apostrophe."""
+    import standing.orders as ORD
+    import b633_record as R3_35
+    S, J = jl('%s_scores.json' % ACT), jl('%s_act_root.json' % ACT)
+    fj = jl('%s_findings.json' % ACT) or {}
+    _qc_, _aa_ = __import__('standing.act', fromlist=['question_count']).question_count, rdn('%s_author_answers.txt' % ACT, optional=True) or ''
+    _rf_ = [b for b in re.split(r'(?m)^(?=### CALL )', _aa_) if b.startswith('### CALL ') and re.search(r'(?m)^RESULT [^\n]*hook error: REFUSED', b)]
+    n_ref = sum(_qc_(b)['prompts'] for b in _rf_)
+    n_ans = _qc_(_aa_)['prompts'] - n_ref
+    n_put_ = sum(1 for i_ in range(1, 41) if rdn('%s_put_%d.json' % (ACT, i_), optional=True))
+    _r, _n, sh = seal_hashes()
+    f = _figs()
+    _guard(f)
+    rep, tot = _repeats()
+    tl_ = ORD.trail('HEAD')
+    ra_ = ORD.read(tl_)
+    op = ORD.report(ra_, 'HEAD')[1]
+    r10h_, _r10p = _report10()
+    ap_ = lambda s_: str(s_).replace('`', '’')   # noqa: E731
+    co_ = jl('%s_corrigendum.json' % ACT) or {}
+    w_ = co_.get('weight') or {}
+    if not w_ or co_.get('of') != PREV:
+        sys.exit('### THE CORRIGENDUM`S JSON DOES NOT CARRY b784`S WEIGHT -- NOTHING COMPOSED')
+    pw_ = _b785_words_line()
+    am_ = ((jl('%s_amendments.json' % ACT) or {}).get('rows') or [{}])[0]
+    if am_.get('deposits') is not False or am_.get('moves') != ['prev', 'postpush', 'mirror', 'project_set'] \
+            or (am_.get('stands_in') or {}).get('postpush') != 'data/%s_remote_heads.txt' % ACT:
+        sys.exit('### THE AMENDMENT ROW NOT THE MOVED RUNS -- NOTHING COMPOSED')
+    otb_ = _blob(K.PRE_PP, 'OPEN_TRAILS.md').decode('utf-8', 'replace').replace(chr(13), '').split(NL)
+    oth_ = _blob('HEAD', 'OPEN_TRAILS.md').decode('utf-8', 'replace').replace(chr(13), '').split(NL)
+    fc_ = (jl('b783_kernels_face.json') or {}).get('kernels') or {}
+    nw_ = R3_35.kern_state(list(fc_)) if fc_ else {}
+    ot_ = dict((x_[0], x_) for x_ in K.ORDER_TAGS)
+    mv_ = sorted(k_ for k_, v_ in fc_.items() if k_ not in nw_ or (nw_[k_][0] != v_[0] or dict(nw_[k_][1] or {}) != dict(v_[1] or {})) and not (
+        k_ in ot_ and nw_[k_][0] == ot_[k_][3][:7] and dict(nw_[k_][1] or {}) == dict(dict(v_[1] or {}), **{ot_[k_][1]: ot_[k_][3][:7]})))
+    rv_ = lambda d_, r_: subprocess.run(['git', '-C', d_, 'rev-parse', '--verify', '--quiet', r_], capture_output=True).stdout.decode('utf-8', 'replace').strip()   # noqa: E731
+    kd_ = {'SIDE-explicit-formula': K.EF_DIR, 'SIDE-kernel': K.SK_DIR, 'SIDE-lv-conservation': K.LV_DIR}
+    k4_ = [(k_, t_, c_[:8], rv_(kd_[k_], 'refs/heads/main')[:8], rv_(kd_[k_], '%s^{commit}' % t_)[:8]) for k_, t_, _o, c_ in K.ORDER_TAGS]
+    if not fc_ or mv_ or len(k4_) != 3 or any(m_ != c_ or p_ != c_ for _k, _t, c_, m_, p_ in k4_):
+        sys.exit('### A KERNEL MOVED AGAINST b783`S FACE BUT BY ITS ONE TAG, OR A MAIN OR A TAG OF THE THREE NOT AT ITS COMMIT (moved %s) -- NOTHING COMPOSED' % mv_)
+    pf_, lw_, ld_ = f['price'], f['ledw'], f['led']
+    ndr_ = [n_ for n_, k_ in f['drops']['rows'] if k_ == 'NOT DECIDED WITHIN ITS SHARE']
+    f10_ = jl('b783_standing_figures.json') or {}
+    rows_ = ['', TRAIL_HEAD(), '',
+             '**(R395) ratified.** Its components as the ferry orders them (relay data/b785_ferry.txt, its texts data/b785_texts.txt), each read below '
+             'from its bank; beside the ruling, the author’s %d words banked verbatim before the seal, %s, and the answer on the close’s four runs '
+             'entered as amendment row 1 (relay data/b785_amendments.json).' % (pw_, _b785_resume_word()), '',
+             '**Entered:** BIBLIOGRAPHY.md, a new section with [S]’s %d rows, from %s to %s lines; OPEN_TRAILS.md from %d lines to %d before this '
+             'record, [O]’s order, the closing lines of %d gate items, and (4)(a)’s closing line with (4)(c)’s %s fact items at its end; FINDINGS.md%s; '
+             'this record; no other line of a ledger written and no dated line rewritten.' % (
+                 ld_['entered'], lw_[0], lw_[1], len(otb_) - int(otb_[-1:] == ['']), len(oth_) - int(oth_[-1:] == ['']), ld_['closed'],
+                 (f['cl'] or ('', '', '', '?'))[3], (' :%s (the entry)' % fj['entry_line']) if fj.get('entry_line') else ' (the entry at its step, not yet landed)'), '',
+             '**b784 at its weight** ((R395)(1)): closed at relay %s, its root %s chained from %s, %.2f hours to its row 50 and %.2f to its closing row; '
+             'the corrigendum, (cd) to (cf), one line each in the corrigendum bank; claims of (R395)(1) a bank reads otherwise none (relay '
+             'data/b785_corrigendum.txt).' % (w_['closing'], w_['root'], w_['root_chained_from'], float(w_['hours_to_row_50']), float(w_['hours_to_closing_row'])), '',
+             '**The parts of (4)** in the order built: %s (relay data/b785_third_cut.txt).' % '; '.join(
+                 '(4)(%s) %s' % (p_, f['cut'][p_]['disp'].lower()) for p_ in B785_PARTS), '',
+             '**(4)(c)’s table:** %d rows; not decided within its share %s, each carried with its step (relay data/b785_drops_table.txt).' % (
+                 len(f['drops']['rows']), ', '.join(ndr_) or 'none'), '',
+             '**The tags and the prints** ((R395)(5), (6), (6)(a)): %s; %d lines printed at them, the act’s %d and (6)(a)’s %d; %d not printed, named '
+             'with its reason (relay data/b785_axiom_prints.txt).' % (', '.join('%s at %s’s %s' % (t_, k_, c_[:8]) for k_, t_, _o, c_ in f['tags']),
+                                                                      f['pc']['all_lines'], f['pc']['act'], f['pc']['a6'], f['pc']['notprinted']), '',
+             '**The ceiling:** the lower sum with the close %s h against the ruled %s h at step zero, within by %s h; the close begun by hour %s (%s); '
+             'read before the lock: %s (relay data/b785_price.txt, data/b785_ceiling.txt).' % (pf_[5], pf_[6], pf_[7], pf_[3], pf_[4], f['ce_foot'] or 'not yet banked'), '',
+             '**The hours:** %s; this close’s hours, from the lock to the closing commit, step by step in the closing beside the ceiling of 16.' % r10h_, '',
+             '**This close, as amendment row 1 gives it** (relay data/b785_amendments.json): the act deposits nothing; the pass in the previous act’s '
+             'mode, the post-push suite, the mirror and the Project set move to the deposit act; one read of each remote’s head after the pushes, '
+             'compared with the pushed commits, stands in the post-push suite’s place (relay %s); the standing rule to mirror after the last push takes '
+             'this exception.' % am_['stands_in']['postpush'], '',
+             ORD.open_line(op), '',
+             '**The orders by the tool:** %d of %s open at PLACE-papers main, the open-orders line from tools/standing/orders.py’s output (its entry '
+             'read outside quotations and hand sections, v1.27.0; a row ID’s token no order, v1.32.0).' % (len(op), len(ra_)), '',
+             '**The standing versions:** %s at the close, the kernel route of (2) its standing repair at step zero; %s.' % (
+                 f['st_version'], ('HANDOFF.md written once by tools/standing/handoff.py, at relay %s' % K.HANDOFF_COMMIT[:8]) if K.HANDOFF_COMMIT
+                 else 'HANDOFF.md not written by tools/standing/handoff.py at this act'), '',
+             '**The author’s name and address:** PREVIOUS ADDRESS: %s, the ORCID %s (relay data/b785_address_scan.txt).' % (
+                 (f['addr'] or ('UNREAD',) * 4)[0], (f['addr'] or ('UNREAD',) * 4)[3]), '',
+             '**The standing line:** relay data/standing_clauses_v9.txt from `%s`; the touch read relay data/b785_touch.txt; the act’s counter '
+             'CLAIM %d, CLOSE %d; REPEAT %d of %d, the closing carries the last figure; %s. %s' % (
+                 K.STANDING_COMMIT[:8], f['claim'], f['close'], rep, tot, _runs3_line(), __import__('standing.counter', fromlist=['refusals_line']).refusals_line(ACT)), '',
+             '**Act root:** b785 `%s` (previous `%s`, b784’s; relay data/act_roots.txt), computed after the last bank it names, every one of them LF and '
+             'committed and pushed at the commit it records (G-ROOT-BANKS-COMMITTED).' % ((J or {}).get('root'), (J or {}).get('previous')), '',
+             '**Prompts to the author:** %d question%s in %d call%s before the root%s (relay data/b785_author_answers.txt); %d question%s put through the '
+             'composer, each banked by tools/standing/rootprompt.py put (relay data/b785_put_1.json%s).' % (
+                 n_ans, '' if n_ans == 1 else 's', len(_calls()) - len(_rf_), '' if len(_calls()) - len(_rf_) == 1 else 's',
+                 (' (and %d refused at the hook before it was shown, put again through the composer)' % n_ref) if n_ref else '',
+                 n_put_, '' if n_put_ == 1 else 's', '' if n_put_ <= 1 else ' to data/b785_put_%d.json' % n_put_), '',
+             '**The standing clauses:** relay data/standing_clauses_v9.txt; tools/standing/ at %s.' % f['ver'], '']
+    aw = AC.author_words_section(ACT)   # ### the author's word after the seal, from its bank, verbatim
+    rows_ += ['**' + aw[0][4:].rstrip(':') + ':**'] + ['> ' + l[4:] if l.startswith('    ') else '> ' + l for l in aw[1:]] + ['']
+    rows_ += ['**The kernels** ((R395)(5), (15)): %s; the other %d kernels at their mains and tags as b783’s face reads them, none moved (relay '
+              'data/b783_kernels_face.json, b784 writing none); no kernel branch removed and no push forced; %d dispatches, in '
+              'SIDE-explicit-formula, SIDE-kernel and SIDE-lv-conservation alone.' % (
+                  '; '.join('%s’s main at %s with %s peeling to it' % (k_, m_, t_) for k_, t_, _c, m_, _p in k4_), len([k_ for k_ in fc_ if k_ not in ot_]), f['disp']), '',
+              '**The mirror and the Project set:** moved to the deposit act by amendment row 1, neither run at this close; the closing says so in one '
+              'line.', '',
+              '**The standing arms:** the four figures %s, %s, %s, %s against b784’s %s, %s, %s, %s, b784 banking none; the arms compare them with '
+              'b783’s %s, %s, %s, %s, the last banked (relay data/b785_standing_figures.txt, data/b783_standing_figures.json).' % ((
+                  f['figs']['correspondence'], f['figs']['readme'], f['figs']['partners'], f['figs']['pins'],
+                  f['figs10']['correspondence'], f['figs10']['readme'], f['figs10']['partners'], f['figs10']['pins']) + tuple(
+                  (f10_.get(k_) or {}).get('figure', '-') for k_ in ('correspondence', 'readme', 'partners', 'pins'))), '',
+              '**The sealed tools at the record:** %s.' % ', '.join('%s %s' % (t_, v) for t_, v in sh), '',
+              '**Resolved by the seat, for the author’s strike:** %s.' % ap_(_for_author()), '',
+              '**Defects** (relay data/b785_defects.txt): %s.' % ('; '.join(_letters_now()) or 'none'), '',
+              '**' + ' · '.join('%s %s' % (k2, _sv(S, k2)) for k2 in NK + SK) + '.** (the scores bank; the readings that waited, at the close)', '',
+              '**Next:** %s.' % ap_(K.next_line()), '']
+    tt_ = NL.join(rows_)
+    rb_ = ORD.read(list(tl_) + tt_.split(NL))
+    if [(n_, o_['status']) for n_, o_ in ra_] != [(n_, o_['status']) for n_, o_ in rb_]:
+        sys.exit('### THE TRAIL WOULD MOVE THE ROSTER OF tools/standing/orders.py (%d orders before, %d with it) -- NOTHING COMPOSED' % (len(ra_), len(rb_)))
+    return tt_
 #⟪END⟫
