@@ -1,0 +1,26 @@
+{
+ "act": "b785",
+ "at": "2026-12-07T20:30:41Z",
+ "composed": "check_hand over each question, entry_unbacked over each option",
+ "questions": [
+  {
+   "header": "Relay push",
+   "multiSelect": false,
+   "question": "b785's close needs the relay pushed before the root dry (step [2]) and again at the record (step [19]) and the closing (step [25]). The record branch push-b785-record was made and pushed from at 19:24Z on your word (defect (o)), the pre-root branch is refused by the forward route since the remote holds a ref of its name (defect (k)), and the one-call tool makes a branch but does not move one. Step zero read that the act deletes no branch in any repository; (15) bars only kernel branches. How shall the relay's later pushes go?",
+   "options": [
+    {
+     "label": "Delete and remake (Recommended)",
+     "description": "Delete the local push-b785-record by the one-call tool's delete (git branch -d, refused unless merged; its tip cade853a stands in the remote's main), make it again at HEAD by its branch write, push from it, and do the same before each later relay push; each delete entered as an event, the step-zero line read with it."
+    },
+    {
+     "label": "Closing branch once",
+     "description": "Hold the relay local and push it once, at the closing, from push-b785-closing; the root dry and the record steps read the remote as it stands and are carried as they read."
+    },
+    {
+     "label": "Stop the close",
+     "description": "Stop before the close at this boundary and wait for a ruling on the relay's stage branches."
+    }
+   ]
+  }
+ ]
+}
