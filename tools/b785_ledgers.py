@@ -81,7 +81,7 @@ READS = {
         work=('Cassels and Fröhlich, Hans Arnold Heilbronn, Biographical Memoirs of Fellows of the Royal Society 22 (1976), the volume as '
               'the block [S] row gives it, DOI 10.1098/rsbm.1976.0005 on each page'),
         place='pp. 128–129',
-        file='the author’s file of the memoir, 18 pages',
+        file='the author’s file of the memoir (18 pages)',
         read=('pp. 128–129 read at text by the seat on 7 December from the author’s file, by its text layer at the file’s pages 11 and 12, '
               'the page numbers read off the pages. Papers 10 and 11 of Heilbronn’s list, both with Davenport, define Epstein’s zeta-function '
               'of a definite binary form with integral coefficients and discriminant −d; when h(−d) = 1 it is a Dedekind zeta-function with '
