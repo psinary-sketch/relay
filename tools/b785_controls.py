@@ -399,9 +399,15 @@ def cmd_download(k, run):
 
 def startup_failure_row(v, d):
     """b785 dispatch 14: a run GitHub completed as startup_failure carries no artifact; its read row, NOT STARTED, from the run's view and its
-    dispatch row alone, or None for any other run. Pure."""
-    if v.get('status') != 'completed' or v.get('conclusion') != 'startup_failure':
+    dispatch row alone, or None for any other run. b785 dispatch 13: a run held in GitHub's queue and cancelled, no artifact made, read
+    CANCELLED, NO ARTIFACT the same way (the caller reads it only where the run's folder holds no build_exit.txt). Pure."""
+    if v.get('status') != 'completed' or v.get('conclusion') not in ('startup_failure', 'cancelled'):
         return None
+    if v.get('conclusion') == 'cancelled':
+        return dict(kernel=d.get('kernel'), n=d.get('n'), run=d.get('run'), item=d.get('item'), restore_input=d.get('restore'), at_ref=d.get('at_ref'),
+                    status=v['status'], conclusion=v['conclusion'], workflow_branch=v.get('headBranch'), workflow_sha=v.get('headSha'),
+                    workflow_at_ref=v.get('headBranch') == d.get('at_ref'), built_ref=None, built_equal=False, build_exit=None,
+                    verdict='CANCELLED, NO ARTIFACT', errors=[], sorry_warnings=0, targets=0, names=[], at=v.get('updatedAt'))
     return dict(kernel=d.get('kernel'), n=d.get('n'), run=d.get('run'), item=d.get('item'), restore_input=d.get('restore'), at_ref=d.get('at_ref'),
                 status=v['status'], conclusion=v['conclusion'], workflow_branch=v.get('headBranch'), workflow_sha=v.get('headSha'),
                 workflow_at_ref=v.get('headBranch') == d.get('at_ref'), built_ref=None, built_equal=False, build_exit=None, verdict='NOT STARTED',
@@ -424,7 +430,7 @@ def cmd_read(k, n, run):
             sys.exit('### NO build_exit.txt IN THE RUN`S FOLDER -- nothing written (download the run first)')
         rows.append(DR.row('read', DR.free(), **sf))
         DR.write(ROWS, rows)
-        print('  RUN %s IN %s: completed, startup_failure -- NOT STARTED, no artifact, nothing built ; the read row written' % (run, KEYS[k]))
+        print('  RUN %s IN %s: completed, %s -- %s, no artifact, nothing built ; the read row written' % (run, KEYS[k], v['conclusion'], sf['verdict']))
         return
     v, _slug, _owner = _view(k, run)
     rows = _rows()
@@ -568,6 +574,10 @@ def controls():
           startup_failure_row(dict(status='queued', conclusion=None, headBranch='x', headSha='c' * 40, updatedAt=early), dv)]
     put('a startup failure read NOT STARTED, and a run that succeeded or is queued not read so', bool(sf) and sf['verdict'] == 'NOT STARTED'
         and sf['run'] == 303 and sn == [None, None], (sf or {}).get('verdict'))
+    sc = startup_failure_row(dict(status='completed', conclusion='cancelled', headBranch='push-b785-theorema', headSha='c' * 40, updatedAt=early), dv)
+    sx = startup_failure_row(dict(status='completed', conclusion='failure', headBranch='push-b785-theorema', headSha='c' * 40, updatedAt=early), dv)
+    put('a cancelled run with no artifact read CANCELLED, NO ARTIFACT, a failed one not', bool(sc) and sc['verdict'] == 'CANCELLED, NO ARTIFACT'
+        and sx is None, (sc or {}).get('verdict'))
     return out
 
 
