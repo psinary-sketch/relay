@@ -1,0 +1,472 @@
+{
+ "act": "b785",
+ "block_keys": [
+  "act",
+  "kind",
+  "close",
+  "ceiling_hours",
+  "last_slice_begun_by_hour",
+  "paper_served",
+  "clauses",
+  "expectations",
+  "defaults",
+  "texts",
+  "root_question"
+ ],
+ "rows": [
+  {
+   "arm": "BLOCK",
+   "item": "act",
+   "state": "OK",
+   "detail": "block 'b785' ; asked 'b785' ; the ACT line 'b785'"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "ceiling_hours",
+   "state": "OK",
+   "detail": "block '16' ; (3)`s THE CEILING '16'"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "last_slice_begun_by_hour",
+   "state": "MISMATCH",
+   "detail": "block 'the hour (3)(b) prints' ; (3)`s begun by hour None"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "paper_served",
+   "state": "OK",
+   "detail": "block 'The Residue of the Riemann Hypothesis' ; THE PAPER THIS ACT SERVES 'The Residue of the Riemann Hypothesis'"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (1) corrigendum",
+   "state": "OK",
+   "detail": "(1) b784 AT ITS WEIGHT, AND THE CORRIGENDUM. By its closing b784 wrote"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (2) place",
+   "state": "OK",
+   "detail": "(2) THE ACT'S PLACE. By the author's answer at b784's root (data/b784_"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (3) price",
+   "state": "OK",
+   "detail": "(3) STEP ZERO, THE PRICE AND THE CEILING. The standing step-zero reads"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (4) the parts",
+   "state": "OK",
+   "detail": "(4) THE PARTS, in this order, each in the kernel's own formulation, no"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (5) tags",
+   "state": "OK",
+   "detail": "(5) THE TAGS. Each kernel this act writes takes one tag at its last co"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (6) prints",
+   "state": "OK",
+   "detail": "(6) THE PRINTS. Each statement of (4) that compiles is added to its ke"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (7) the papers' cells",
+   "state": "OK",
+   "detail": "(7) THE PAPERS' CELLS. For each part that compiles the act names, in d"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (8) left to the acts after",
+   "state": "OK",
+   "detail": "(8) WHAT THIS ACT LEAVES TO THE ACTS AFTER, by one line of the closing"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (9) the rule for the navigator's parts",
+   "state": "OK",
+   "detail": "(9) THE STANDING RULE FOR THE NAVIGATOR'S PARTS, entered by [W5] as on"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (10) ledger lines",
+   "state": "OK",
+   "detail": "(10) THE LEDGER LINES, each a text of the blocks below, appended, no d"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (11) count",
+   "state": "OK",
+   "detail": "(11) THE COUNT, printed by the closing, one disposition for each, none"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (12) defaults",
+   "state": "OK",
+   "detail": "(12) THE DEFAULTS. Where the root's answer is not ready at the closing"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (13) block",
+   "state": "OK",
+   "detail": "(13) THE BLOCK, for the intake; its keys are the seat's to rename. The"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (14) root",
+   "state": "OK",
+   "detail": "(14) THIS ACT'S ROOT. One question at the root: the computing act, und"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (15) holds",
+   "state": "OK",
+   "detail": "(15) THE DRAFT stands at no version, and none is made at this act. Not"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "expectations",
+   "state": "MISMATCH",
+   "detail": "block N1 N2 N3 N4 N5 ; the ferry N2 N1 N3 N4 N5"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "default root_not_ready",
+   "state": "READ",
+   "detail": "root_not_ready=recommended"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "default papers_captures",
+   "state": "READ",
+   "detail": "papers_captures=stage_after_masked_read"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "default price_over_ceiling",
+   "state": "READ",
+   "detail": "price_over_ceiling=carry_4f_then_4e_then_parts_not_begun_by_the_hour"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "default dispatch_late",
+   "state": "READ",
+   "detail": "dispatch_late=stop_the_part_and_print_the_result"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "default host_stop",
+   "state": "READ",
+   "detail": "host_stop=event_with_two_times"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "text [C]",
+   "state": "MISMATCH",
+   "detail": "its head \"THE CORRIGENDUM, for data/b785_texts.txt and the act's corri\" ; closed False ; the file b785_texts.txt named in it True"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "text [S]",
+   "state": "MISMATCH",
+   "detail": "its head \"THE SOURCES, for data/b785_texts.txt: each the author's file\" ; closed False ; the file b785_texts.txt named in it True"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "text [O]",
+   "state": "MISMATCH",
+   "detail": "its head 'THE ORDER, for data/b785_texts.txt: one line of OPEN_TRAILS.' ; closed False ; the file b785_texts.txt named in it True"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "text [W]",
+   "state": "MISMATCH",
+   "detail": "its head \"THE AUTHOR'S WORDS, for data/b785_texts.txt, each with its t\" ; closed False ; the file b785_texts.txt named in it True"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "root_question",
+   "state": "MISMATCH",
+   "detail": "the root clause (14) ; parts 4 ; not in it ['the computing act with the registered search', 'the papers act for the six papers of K5']"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "close",
+   "state": "READ",
+   "detail": "a key no tool of this intake matches: \"LEAN, AS b783's\""
+  },
+  {
+   "arm": "BLOCK",
+   "item": "kind",
+   "state": "READ",
+   "detail": "LEAN IN THREE KERNELS, LEDGER LINES, NO PAPER WRITTEN, NO COMPUTATION"
+  },
+  {
+   "arm": "HOLDS",
+   "item": "the holds clause",
+   "state": "OK",
+   "detail": ":68 (15) THE DRAFT stands at no version, and none is made at thi ; the second shape 0"
+  },
+  {
+   "arm": "PLACE",
+   "item": "the place clause",
+   "state": "OK",
+   "detail": ":13 (handoff.py`s PLACE, :61)"
+  },
+  {
+   "arm": "TITLE",
+   "item": "the title",
+   "state": "VACUOUS",
+   "detail": "no composed title (data/b785_findings.json not written before the record): the act`s 10 needles read against nothing"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b784_closing.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b783_closing.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "CLAUDE.md",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b785_ferry.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b785_texts.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b785_writes_after_lock.txt",
+   "state": "OK",
+   "detail": "relay ; THE ACT`S OWN, TO BE WRITTEN"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b784_residue_read.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b784_editions.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b785_cells.txt",
+   "state": "OK",
+   "detail": "relay ; THE ACT`S OWN, TO BE WRITTEN"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b785_sources.txt",
+   "state": "OK",
+   "detail": "relay ; THE ACT`S OWN, TO BE WRITTEN"
+  },
+  {
+   "arm": "PATHS",
+   "item": "BIBLIOGRAPHY.md",
+   "state": "OK",
+   "detail": "PLACE-papers ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "tools/standing/intake.py",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b784_gate_read_WSC.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/standing_clauses_v9.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "tools/ferry_scan.py",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "tools/registration_gate.py",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b784_author_answers.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b784_defects.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b784_events.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b784_misses.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "OPEN_TRAILS.md",
+   "state": "OK",
+   "detail": "PLACE-papers ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "REGISTRY.md",
+   "state": "OK",
+   "detail": "PLACE-papers ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "FINDINGS.md",
+   "state": "OK",
+   "detail": "PLACE-papers ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "ERRATA.md",
+   "state": "OK",
+   "detail": "PLACE-papers ; OK"
+  },
+  {
+   "arm": "LINES",
+   "item": "data/b784_residue_read.txt :54",
+   "state": "OK",
+   "detail": "the file`s lines 110"
+  },
+  {
+   "arm": "LINES",
+   "item": "data/b784_residue_read.txt :99",
+   "state": "OK",
+   "detail": "the file`s lines 110"
+  },
+  {
+   "arm": "LINES",
+   "item": "BIBLIOGRAPHY.md :290",
+   "state": "OK",
+   "detail": "the file`s lines 455"
+  },
+  {
+   "arm": "LINES",
+   "item": "BIBLIOGRAPHY.md :327",
+   "state": "OK",
+   "detail": "the file`s lines 455"
+  },
+  {
+   "arm": "LINES",
+   "item": "OPEN_TRAILS :20165",
+   "state": "OK",
+   "detail": "the file OPEN_TRAILS.md`s lines 20703"
+  },
+  {
+   "arm": "LINES",
+   "item": "OPEN_TRAILS :12404",
+   "state": "OK",
+   "detail": "the file OPEN_TRAILS.md`s lines 20703"
+  },
+  {
+   "arm": "LINES",
+   "item": "OPEN_TRAILS :20703",
+   "state": "OK",
+   "detail": "the file OPEN_TRAILS.md`s lines 20703"
+  },
+  {
+   "arm": "LINES",
+   "item": "OPEN_TRAILS :20699",
+   "state": "OK",
+   "detail": "the file OPEN_TRAILS.md`s lines 20703"
+  }
+ ],
+ "mismatches": [
+  {
+   "arm": "BLOCK",
+   "item": "last_slice_begun_by_hour",
+   "state": "MISMATCH",
+   "detail": "block 'the hour (3)(b) prints' ; (3)`s begun by hour None"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "expectations",
+   "state": "MISMATCH",
+   "detail": "block N1 N2 N3 N4 N5 ; the ferry N2 N1 N3 N4 N5"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "text [C]",
+   "state": "MISMATCH",
+   "detail": "its head \"THE CORRIGENDUM, for data/b785_texts.txt and the act's corri\" ; closed False ; the file b785_texts.txt named in it True"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "text [S]",
+   "state": "MISMATCH",
+   "detail": "its head \"THE SOURCES, for data/b785_texts.txt: each the author's file\" ; closed False ; the file b785_texts.txt named in it True"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "text [O]",
+   "state": "MISMATCH",
+   "detail": "its head 'THE ORDER, for data/b785_texts.txt: one line of OPEN_TRAILS.' ; closed False ; the file b785_texts.txt named in it True"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "text [W]",
+   "state": "MISMATCH",
+   "detail": "its head \"THE AUTHOR'S WORDS, for data/b785_texts.txt, each with its t\" ; closed False ; the file b785_texts.txt named in it True"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "root_question",
+   "state": "MISMATCH",
+   "detail": "the root clause (14) ; parts 4 ; not in it ['the computing act with the registered search', 'the papers act for the six papers of K5']"
+  }
+ ],
+ "vacuous": [
+  {
+   "arm": "TITLE",
+   "item": "the title",
+   "state": "VACUOUS",
+   "detail": "no composed title (data/b785_findings.json not written before the record): the act`s 10 needles read against nothing"
+  }
+ ]
+}

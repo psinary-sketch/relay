@@ -1,0 +1,96 @@
+b785 -- THE INTAKE OF THE RULING`S BLOCK, (R382)(4) [S2], ONE DRY RUN OVER data/b785_ferry.txt (tools/standing/intake.py, 2026-12-07T16:20:25Z)
+
+### each mismatch between the ruling and what the tools match: the block`s keys, the holds clause (handoff.py`s HOLD), the place
+### clause (handoff.py`s PLACE), the title against the act`s TITLE_NEEDLES, each cited path and line; nothing written but this bank.
+
+
+## BLOCK
+  OK        act : block 'b785' ; asked 'b785' ; the ACT line 'b785'
+  OK        ceiling_hours : block '16' ; (3)`s THE CEILING '16'
+  MISMATCH  last_slice_begun_by_hour : block 'the hour (3)(b) prints' ; (3)`s begun by hour None
+  OK        paper_served : block 'The Residue of the Riemann Hypothesis' ; THE PAPER THIS ACT SERVES 'The Residue of the Riemann Hypothesis'
+  OK        clause (1) corrigendum : (1) b784 AT ITS WEIGHT, AND THE CORRIGENDUM. By its closing b784 wrote
+  OK        clause (2) place : (2) THE ACT'S PLACE. By the author's answer at b784's root (data/b784_
+  OK        clause (3) price : (3) STEP ZERO, THE PRICE AND THE CEILING. The standing step-zero reads
+  OK        clause (4) the parts : (4) THE PARTS, in this order, each in the kernel's own formulation, no
+  OK        clause (5) tags : (5) THE TAGS. Each kernel this act writes takes one tag at its last co
+  OK        clause (6) prints : (6) THE PRINTS. Each statement of (4) that compiles is added to its ke
+  OK        clause (7) the papers' cells : (7) THE PAPERS' CELLS. For each part that compiles the act names, in d
+  OK        clause (8) left to the acts after : (8) WHAT THIS ACT LEAVES TO THE ACTS AFTER, by one line of the closing
+  OK        clause (9) the rule for the navigator's parts : (9) THE STANDING RULE FOR THE NAVIGATOR'S PARTS, entered by [W5] as on
+  OK        clause (10) ledger lines : (10) THE LEDGER LINES, each a text of the blocks below, appended, no d
+  OK        clause (11) count : (11) THE COUNT, printed by the closing, one disposition for each, none
+  OK        clause (12) defaults : (12) THE DEFAULTS. Where the root's answer is not ready at the closing
+  OK        clause (13) block : (13) THE BLOCK, for the intake; its keys are the seat's to rename. The
+  OK        clause (14) root : (14) THIS ACT'S ROOT. One question at the root: the computing act, und
+  OK        clause (15) holds : (15) THE DRAFT stands at no version, and none is made at this act. Not
+  MISMATCH  expectations : block N1 N2 N3 N4 N5 ; the ferry N2 N1 N3 N4 N5
+  READ      default root_not_ready : root_not_ready=recommended
+  READ      default papers_captures : papers_captures=stage_after_masked_read
+  READ      default price_over_ceiling : price_over_ceiling=carry_4f_then_4e_then_parts_not_begun_by_the_hour
+  READ      default dispatch_late : dispatch_late=stop_the_part_and_print_the_result
+  READ      default host_stop : host_stop=event_with_two_times
+  MISMATCH  text [C] : its head "THE CORRIGENDUM, for data/b785_texts.txt and the act's corri" ; closed False ; the file b785_texts.txt named in it True
+  MISMATCH  text [S] : its head "THE SOURCES, for data/b785_texts.txt: each the author's file" ; closed False ; the file b785_texts.txt named in it True
+  MISMATCH  text [O] : its head 'THE ORDER, for data/b785_texts.txt: one line of OPEN_TRAILS.' ; closed False ; the file b785_texts.txt named in it True
+  MISMATCH  text [W] : its head "THE AUTHOR'S WORDS, for data/b785_texts.txt, each with its t" ; closed False ; the file b785_texts.txt named in it True
+  MISMATCH  root_question : the root clause (14) ; parts 4 ; not in it ['the computing act with the registered search', 'the papers act for the six papers of K5']
+  READ      close : a key no tool of this intake matches: "LEAN, AS b783's"
+  READ      kind : LEAN IN THREE KERNELS, LEDGER LINES, NO PAPER WRITTEN, NO COMPUTATION
+
+## HOLDS
+  OK        the holds clause : :68 (15) THE DRAFT stands at no version, and none is made at thi ; the second shape 0
+
+## PLACE
+  OK        the place clause : :13 (handoff.py`s PLACE, :61)
+
+## TITLE
+  VACUOUS   the title : no composed title (data/b785_findings.json not written before the record): the act`s 10 needles read against nothing
+
+## PATHS
+  OK        data/b784_closing.txt : relay ; OK
+  OK        data/b783_closing.txt : relay ; OK
+  OK        CLAUDE.md : relay ; OK
+  OK        data/b785_ferry.txt : relay ; OK
+  OK        data/b785_texts.txt : relay ; OK
+  OK        data/b785_writes_after_lock.txt : relay ; THE ACT`S OWN, TO BE WRITTEN
+  OK        data/b784_residue_read.txt : relay ; OK
+  OK        data/b784_editions.txt : relay ; OK
+  OK        data/b785_cells.txt : relay ; THE ACT`S OWN, TO BE WRITTEN
+  OK        data/b785_sources.txt : relay ; THE ACT`S OWN, TO BE WRITTEN
+  OK        BIBLIOGRAPHY.md : PLACE-papers ; OK
+  OK        tools/standing/intake.py : relay ; OK
+  OK        data/b784_gate_read_WSC.txt : relay ; OK
+  OK        data/standing_clauses_v9.txt : relay ; OK
+  OK        tools/ferry_scan.py : relay ; OK
+  OK        tools/registration_gate.py : relay ; OK
+  OK        data/b784_author_answers.txt : relay ; OK
+  OK        data/b784_defects.txt : relay ; OK
+  OK        data/b784_events.txt : relay ; OK
+  OK        data/b784_misses.txt : relay ; OK
+  OK        OPEN_TRAILS.md : PLACE-papers ; OK
+  OK        REGISTRY.md : PLACE-papers ; OK
+  OK        FINDINGS.md : PLACE-papers ; OK
+  OK        ERRATA.md : PLACE-papers ; OK
+
+## LINES
+  OK        data/b784_residue_read.txt :54 : the file`s lines 110
+  OK        data/b784_residue_read.txt :99 : the file`s lines 110
+  OK        BIBLIOGRAPHY.md :290 : the file`s lines 455
+  OK        BIBLIOGRAPHY.md :327 : the file`s lines 455
+  OK        OPEN_TRAILS :20165 : the file OPEN_TRAILS.md`s lines 20703
+  OK        OPEN_TRAILS :12404 : the file OPEN_TRAILS.md`s lines 20703
+  OK        OPEN_TRAILS :20703 : the file OPEN_TRAILS.md`s lines 20703
+  OK        OPEN_TRAILS :20699 : the file OPEN_TRAILS.md`s lines 20703
+
+## THE MISMATCHES, NAMED
+  (1) BLOCK / last_slice_begun_by_hour: block 'the hour (3)(b) prints' ; (3)`s begun by hour None
+  (2) BLOCK / expectations: block N1 N2 N3 N4 N5 ; the ferry N2 N1 N3 N4 N5
+  (3) BLOCK / text [C]: its head "THE CORRIGENDUM, for data/b785_texts.txt and the act's corri" ; closed False ; the file b785_texts.txt named in it True
+  (4) BLOCK / text [S]: its head "THE SOURCES, for data/b785_texts.txt: each the author's file" ; closed False ; the file b785_texts.txt named in it True
+  (5) BLOCK / text [O]: its head 'THE ORDER, for data/b785_texts.txt: one line of OPEN_TRAILS.' ; closed False ; the file b785_texts.txt named in it True
+  (6) BLOCK / text [W]: its head "THE AUTHOR'S WORDS, for data/b785_texts.txt, each with its t" ; closed False ; the file b785_texts.txt named in it True
+  (7) BLOCK / root_question: the root clause (14) ; parts 4 ; not in it ['the computing act with the registered search', 'the papers act for the six papers of K5']
+  VACUOUS: TITLE / the title
+
+### ### **THE INTAKE OF b785`S RULING: MISMATCHES 7 ; THE BLOCK 11 KEYS, 18 OK, 7 READ, 7 MISMATCHED ; THE HOLDS 1 OK ; THE PLACE 1 OK ; THE TITLE VACUOUS ; THE PATHS 24 OK ; THE LINES 8 OK.**

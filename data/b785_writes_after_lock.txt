@@ -1,0 +1,150 @@
+b785 -- STEP ZERO, (R395)(3)(e): THE FILES WRITTEN AFTER THE LOCK, EACH WITH THE STEP THAT WRITES IT (2026-12-07T16:23:33Z)
+
+### Written at step zero by scratch wal785b.py (read-only over git; its one write this bank), before any score reads it. (3)(e): "every
+### file a tool of the act or of tools/standing writes between the lock and the closing commit, each with the step that writes it and
+### whether it is written whole before the lock, appended after it, or across it by design". A score that reads whether a tracked file
+### changed after the lock reads this list and counts a change outside it alone. An answer of the author`s that orders a repair to a
+### standing tool amends this list by one row, entered with the answer`s time, before the repair is committed.
+
+## THE SPAN, AS READ
+  (R395)(2) sets the close of a Lean act as b783`s. b783`s close ran lock (row 113, relay 764cd801), seal (114), pre-root (115, 117 and
+  the papers` 116), root (118), record (120 and the papers` 119) and closing (121, relay 4b960ae5) (data/b783_steps.json). Each row below
+  is a path one of those relay commits wrote (git show --name-status, each commit read), b783`s name read as b785`s, with the steps that
+  wrote it there and its mode: AFTER, written whole after the lock; ACROSS, written before the lock and appended or rewritten after it by
+  design. One path of b783`s span is left out: data/b783_registration_2026-12-05.txt, a registration, which (R395)(15) makes none of.
+
+## THE LIST: path | mode | the step and the tool that writes it | b783`s evidence
+  data/act_roots.txt | ACROSS | root: tools/standing`s root route, one line appended | root 118 d188ce69
+  data/b785_PLACE-papers_push-b785-preroot_push_out.txt | AFTER | root: tools/standing`s root route ; closing: the close tool of this act and the closing route | root 118 d188ce69, closing 121 4b960ae5
+  data/b785_act_root.json | AFTER | root: tools/standing`s root route | root 118 d188ce69
+  data/b785_act_root.txt | AFTER | root: tools/standing`s root route | root 118 d188ce69
+  data/b785_address_scan_commits.txt | ACROSS | lock: commit.py lock (the lock gate route) ; seal: the seal route (tools/standing, the sealed tools` banks and hashes) ; pre-root: the pre-root route (`record answers`, the report and scores) ; root: tools/standing`s root route ; record: the record route (the chain halves, checks and exercise) ; closing: the close tool of this act and the closing route | lock 113 764cd801, seal 114 23683261, pre-root 115 9bca2c14, pre-root 117 8c7218a4, root 118 d188ce69, record 120 d3c24db0, closing 121 4b960ae5
+  data/b785_address_scan_postlock.txt | AFTER | seal: the seal route (tools/standing, the sealed tools` banks and hashes) | seal 114 23683261
+  data/b785_arm_seconds.json | AFTER | seal: the seal route (tools/standing, the sealed tools` banks and hashes) | seal 114 23683261
+  data/b785_arm_seconds.txt | AFTER | seal: the seal route (tools/standing, the sealed tools` banks and hashes) | seal 114 23683261
+  data/b785_arm_seconds_act.json | AFTER | seal: the seal route (tools/standing, the sealed tools` banks and hashes) | seal 114 23683261
+  data/b785_arm_seconds_standing-a1.json | AFTER | seal: the seal route (tools/standing, the sealed tools` banks and hashes) | seal 114 23683261
+  data/b785_arm_seconds_standing-a2.json | AFTER | seal: the seal route (tools/standing, the sealed tools` banks and hashes) | seal 114 23683261
+  data/b785_arm_seconds_standing-b1.json | AFTER | seal: the seal route (tools/standing, the sealed tools` banks and hashes) | seal 114 23683261
+  data/b785_arm_seconds_standing-b2a.json | AFTER | seal: the seal route (tools/standing, the sealed tools` banks and hashes) | seal 114 23683261
+  data/b785_arm_seconds_standing-b2b.json | AFTER | seal: the seal route (tools/standing, the sealed tools` banks and hashes) | seal 114 23683261
+  data/b785_arm_seconds_standing-b2c.json | AFTER | seal: the seal route (tools/standing, the sealed tools` banks and hashes) | seal 114 23683261
+  data/b785_arm_seconds_standing-b2d.json | AFTER | seal: the seal route (tools/standing, the sealed tools` banks and hashes) | seal 114 23683261
+  data/b785_arm_seconds_standing-b3.json | AFTER | seal: the seal route (tools/standing, the sealed tools` banks and hashes) | seal 114 23683261
+  data/b785_arm_seconds_standing-c.json | AFTER | seal: the seal route (tools/standing, the sealed tools` banks and hashes) | seal 114 23683261
+  data/b785_arms_prerun.txt | AFTER | seal: the seal route (tools/standing, the sealed tools` banks and hashes) | seal 114 23683261
+  data/b785_arms_prerun_act.txt | AFTER | seal: the seal route (tools/standing, the sealed tools` banks and hashes) | seal 114 23683261
+  data/b785_arms_prerun_standing-a1.txt | AFTER | seal: the seal route (tools/standing, the sealed tools` banks and hashes) | seal 114 23683261
+  data/b785_arms_prerun_standing-a2.txt | AFTER | seal: the seal route (tools/standing, the sealed tools` banks and hashes) | seal 114 23683261
+  data/b785_arms_prerun_standing-b1.txt | AFTER | seal: the seal route (tools/standing, the sealed tools` banks and hashes) | seal 114 23683261
+  data/b785_arms_prerun_standing-b2a.txt | AFTER | seal: the seal route (tools/standing, the sealed tools` banks and hashes) | seal 114 23683261
+  data/b785_arms_prerun_standing-b2b.txt | AFTER | seal: the seal route (tools/standing, the sealed tools` banks and hashes) | seal 114 23683261
+  data/b785_arms_prerun_standing-b2c.txt | AFTER | seal: the seal route (tools/standing, the sealed tools` banks and hashes) | seal 114 23683261
+  data/b785_arms_prerun_standing-b2d.txt | AFTER | seal: the seal route (tools/standing, the sealed tools` banks and hashes) | seal 114 23683261
+  data/b785_arms_prerun_standing-b3.txt | AFTER | seal: the seal route (tools/standing, the sealed tools` banks and hashes) | seal 114 23683261
+  data/b785_arms_prerun_standing-c.txt | AFTER | seal: the seal route (tools/standing, the sealed tools` banks and hashes) | seal 114 23683261
+  data/b785_author_answers.json | AFTER | pre-root: the pre-root route (`record answers`, the report and scores) | pre-root 115 9bca2c14
+  data/b785_author_answers.txt | AFTER | pre-root: the pre-root route (`record answers`, the report and scores) | pre-root 115 9bca2c14
+  data/b785_bank_hashes.json | ACROSS | seal: the seal route (tools/standing, the sealed tools` banks and hashes) ; pre-root: the pre-root route (`record answers`, the report and scores) | seal 114 23683261, pre-root 115 9bca2c14, pre-root 117 8c7218a4
+  data/b785_chain_half_a1_checks.json | AFTER | record: the record route (the chain halves, checks and exercise) | record 120 d3c24db0
+  data/b785_chain_half_a2_checks.json | AFTER | record: the record route (the chain halves, checks and exercise) | record 120 d3c24db0
+  data/b785_chain_half_a3_checks.json | AFTER | record: the record route (the chain halves, checks and exercise) | record 120 d3c24db0
+  data/b785_chain_half_a4_checks.json | AFTER | record: the record route (the chain halves, checks and exercise) | record 120 d3c24db0
+  data/b785_chain_half_b_checks.json | AFTER | record: the record route (the chain halves, checks and exercise) | record 120 d3c24db0
+  data/b785_chain_half_nsm1_checks.json | AFTER | record: the record route (the chain halves, checks and exercise) | record 120 d3c24db0
+  data/b785_checks.txt | AFTER | record: the record route (the chain halves, checks and exercise) | record 120 d3c24db0
+  data/b785_checks_act.txt | AFTER | record: the record route (the chain halves, checks and exercise) | record 120 d3c24db0
+  data/b785_checks_standing-a1.txt | AFTER | record: the record route (the chain halves, checks and exercise) | record 120 d3c24db0
+  data/b785_checks_standing-a2.txt | AFTER | record: the record route (the chain halves, checks and exercise) | record 120 d3c24db0
+  data/b785_checks_standing-b1.txt | AFTER | record: the record route (the chain halves, checks and exercise) | record 120 d3c24db0
+  data/b785_checks_standing-b2a.txt | AFTER | record: the record route (the chain halves, checks and exercise) | record 120 d3c24db0
+  data/b785_checks_standing-b2b.txt | AFTER | record: the record route (the chain halves, checks and exercise) | record 120 d3c24db0
+  data/b785_checks_standing-b2c.txt | AFTER | record: the record route (the chain halves, checks and exercise) | record 120 d3c24db0
+  data/b785_checks_standing-b2d.txt | AFTER | record: the record route (the chain halves, checks and exercise) | record 120 d3c24db0
+  data/b785_checks_standing-b3.txt | AFTER | record: the record route (the chain halves, checks and exercise) | record 120 d3c24db0
+  data/b785_checks_standing-c.txt | AFTER | record: the record route (the chain halves, checks and exercise) | record 120 d3c24db0
+  data/b785_close_dry.txt | AFTER | seal: the seal route (tools/standing, the sealed tools` banks and hashes) | seal 114 23683261
+  data/b785_closing.txt | AFTER | closing: the close tool of this act and the closing route | closing 121 4b960ae5
+  data/b785_components.txt | AFTER | record: the record route (the chain halves, checks and exercise) | record 120 d3c24db0
+  data/b785_desk_notes.txt | AFTER | record: the record route (the chain halves, checks and exercise) | record 120 d3c24db0
+  data/b785_events_postseal.txt | AFTER | closing: the close tool of this act and the closing route | closing 121 4b960ae5
+  data/b785_exercise.json | AFTER | record: the record route (the chain halves, checks and exercise) | record 120 d3c24db0
+  data/b785_exercise_act.json | AFTER | seal: the seal route (tools/standing, the sealed tools` banks and hashes) ; record: the record route (the chain halves, checks and exercise) | seal 114 23683261, record 120 d3c24db0
+  data/b785_exercise_standing-a1.json | AFTER | seal: the seal route (tools/standing, the sealed tools` banks and hashes) ; record: the record route (the chain halves, checks and exercise) | seal 114 23683261, record 120 d3c24db0
+  data/b785_exercise_standing-a2.json | AFTER | seal: the seal route (tools/standing, the sealed tools` banks and hashes) ; record: the record route (the chain halves, checks and exercise) | seal 114 23683261, record 120 d3c24db0
+  data/b785_exercise_standing-b1.json | AFTER | seal: the seal route (tools/standing, the sealed tools` banks and hashes) ; record: the record route (the chain halves, checks and exercise) | seal 114 23683261, record 120 d3c24db0
+  data/b785_exercise_standing-b2a.json | AFTER | seal: the seal route (tools/standing, the sealed tools` banks and hashes) ; record: the record route (the chain halves, checks and exercise) | seal 114 23683261, record 120 d3c24db0
+  data/b785_exercise_standing-b2b.json | AFTER | seal: the seal route (tools/standing, the sealed tools` banks and hashes) ; record: the record route (the chain halves, checks and exercise) | seal 114 23683261, record 120 d3c24db0
+  data/b785_exercise_standing-b2c.json | AFTER | seal: the seal route (tools/standing, the sealed tools` banks and hashes) ; record: the record route (the chain halves, checks and exercise) | seal 114 23683261, record 120 d3c24db0
+  data/b785_exercise_standing-b2d.json | AFTER | seal: the seal route (tools/standing, the sealed tools` banks and hashes) ; record: the record route (the chain halves, checks and exercise) | seal 114 23683261, record 120 d3c24db0
+  data/b785_exercise_standing-b3.json | AFTER | seal: the seal route (tools/standing, the sealed tools` banks and hashes) ; record: the record route (the chain halves, checks and exercise) | seal 114 23683261, record 120 d3c24db0
+  data/b785_exercise_standing-c.json | AFTER | seal: the seal route (tools/standing, the sealed tools` banks and hashes) ; record: the record route (the chain halves, checks and exercise) | seal 114 23683261, record 120 d3c24db0
+  data/b785_faces_census_closing.txt | AFTER | closing: the close tool of this act and the closing route | closing 121 4b960ae5
+  data/b785_findings.json | AFTER | pre-root: the pre-root route (`record answers`, the report and scores) | pre-root 117 8c7218a4
+  data/b785_lockgate.json | AFTER | lock: commit.py lock (the lock gate route) | lock 113 764cd801
+  data/b785_lockgate_notes.txt | AFTER | lock: commit.py lock (the lock gate route) | lock 113 764cd801
+  data/b785_lsr_act.json | AFTER | record: the record route (the chain halves, checks and exercise) | record 120 d3c24db0
+  data/b785_lsr_prerun_act.json | AFTER | seal: the seal route (tools/standing, the sealed tools` banks and hashes) | seal 114 23683261
+  data/b785_lsr_prerun_standing-a1.json | AFTER | seal: the seal route (tools/standing, the sealed tools` banks and hashes) | seal 114 23683261
+  data/b785_lsr_prerun_standing-a2.json | AFTER | seal: the seal route (tools/standing, the sealed tools` banks and hashes) | seal 114 23683261
+  data/b785_lsr_prerun_standing-b1.json | AFTER | seal: the seal route (tools/standing, the sealed tools` banks and hashes) | seal 114 23683261
+  data/b785_lsr_prerun_standing-b2a.json | AFTER | seal: the seal route (tools/standing, the sealed tools` banks and hashes) | seal 114 23683261
+  data/b785_lsr_prerun_standing-b2b.json | AFTER | seal: the seal route (tools/standing, the sealed tools` banks and hashes) | seal 114 23683261
+  data/b785_lsr_prerun_standing-b2c.json | AFTER | seal: the seal route (tools/standing, the sealed tools` banks and hashes) | seal 114 23683261
+  data/b785_lsr_prerun_standing-b2d.json | AFTER | seal: the seal route (tools/standing, the sealed tools` banks and hashes) | seal 114 23683261
+  data/b785_lsr_prerun_standing-b3.json | AFTER | seal: the seal route (tools/standing, the sealed tools` banks and hashes) | seal 114 23683261
+  data/b785_lsr_prerun_standing-c.json | AFTER | seal: the seal route (tools/standing, the sealed tools` banks and hashes) | seal 114 23683261
+  data/b785_lsr_standing-a1.json | AFTER | record: the record route (the chain halves, checks and exercise) | record 120 d3c24db0
+  data/b785_lsr_standing-a2.json | AFTER | record: the record route (the chain halves, checks and exercise) | record 120 d3c24db0
+  data/b785_lsr_standing-b1.json | AFTER | record: the record route (the chain halves, checks and exercise) | record 120 d3c24db0
+  data/b785_lsr_standing-b2a.json | AFTER | record: the record route (the chain halves, checks and exercise) | record 120 d3c24db0
+  data/b785_lsr_standing-b2b.json | AFTER | record: the record route (the chain halves, checks and exercise) | record 120 d3c24db0
+  data/b785_lsr_standing-b2c.json | AFTER | record: the record route (the chain halves, checks and exercise) | record 120 d3c24db0
+  data/b785_lsr_standing-b2d.json | AFTER | record: the record route (the chain halves, checks and exercise) | record 120 d3c24db0
+  data/b785_lsr_standing-b3.json | AFTER | record: the record route (the chain halves, checks and exercise) | record 120 d3c24db0
+  data/b785_lsr_standing-c.json | AFTER | record: the record route (the chain halves, checks and exercise) | record 120 d3c24db0
+  data/b785_pins_closing.txt | AFTER | closing: the close tool of this act and the closing route | closing 121 4b960ae5
+  data/b785_put_5.json | AFTER | pre-root: the pre-root route (`record answers`, the report and scores) | pre-root 115 9bca2c14
+  data/b785_relay_push-b785-preroot_push_out.txt | ACROSS | pre-root: the pre-root route (`record answers`, the report and scores) ; root: tools/standing`s root route ; closing: the close tool of this act and the closing route | pre-root 115 9bca2c14, root 118 d188ce69, closing 121 4b960ae5
+  data/b785_relay_push-b785-record_push_out.txt | AFTER | closing: the close tool of this act and the closing route | closing 121 4b960ae5
+  data/b785_remote_heads.txt | AFTER | closing: the close tool of this act and the closing route | closing 121 4b960ae5
+  data/b785_report.json | AFTER | pre-root: the pre-root route (`record answers`, the report and scores) | pre-root 117 8c7218a4
+  data/b785_report.txt | AFTER | pre-root: the pre-root route (`record answers`, the report and scores) | pre-root 117 8c7218a4
+  data/b785_root_arm.json | AFTER | root: tools/standing`s root route | root 118 d188ce69
+  data/b785_root_arm.txt | AFTER | root: tools/standing`s root route | root 118 d188ce69
+  data/b785_root_banks.json | AFTER | root: tools/standing`s root route | root 118 d188ce69
+  data/b785_root_banks.txt | AFTER | root: tools/standing`s root route | root 118 d188ce69
+  data/b785_root_banks_parts.json | AFTER | root: tools/standing`s root route | root 118 d188ce69
+  data/b785_rootprompt_remote.json | AFTER | pre-root: the pre-root route (`record answers`, the report and scores) | pre-root 115 9bca2c14
+  data/b785_scores.json | AFTER | pre-root: the pre-root route (`record answers`, the report and scores) | pre-root 117 8c7218a4
+  data/b785_scores_close.json | AFTER | closing: the close tool of this act and the closing route | closing 121 4b960ae5
+  data/b785_seal_hashes.json | AFTER | seal: the seal route (tools/standing, the sealed tools` banks and hashes) | seal 114 23683261
+  data/b785_steps.json | ACROSS | lock: commit.py lock (the lock gate route) ; seal: the seal route (tools/standing, the sealed tools` banks and hashes) ; pre-root: the pre-root route (`record answers`, the report and scores) | lock 113 764cd801, seal 114 23683261, pre-root 117 8c7218a4
+  data/b785_table_final.json | AFTER | pre-root: the pre-root route (`record answers`, the report and scores) | pre-root 117 8c7218a4
+  data/b785_table_final.txt | AFTER | pre-root: the pre-root route (`record answers`, the report and scores) | pre-root 117 8c7218a4
+  data/b785_trail.json | AFTER | record: the record route (the chain halves, checks and exercise) | record 120 d3c24db0
+  PLACE-papers FINDINGS.md | ACROSS | pre-root: the record route`s FINDINGS entry, appended | pp pre-root 116 0517e93a
+  PLACE-papers OPEN_TRAILS.md | ACROSS | record: the trail record carrying the root, appended (the ledger lines of (10) are appended before the lock) | pp record 119 4d9ef1d4
+  data/b785_PLACE-papers_push-b785-record_push_out.txt | AFTER | record: tools/push_gated.sh, the papers` record push where it is pushed on that branch | b783 trap: record pushes on push-<act>-record
+  data/b785_hook_refusals.txt | ACROSS | tools/standing/hook.py, a row at each refusal, never staged | standing.act.post_lock_appended
+  data/b785_author_words.txt | ACROSS | tools/standing/append.py words, a word of the author`s after the lock | (R360)(3)(ii)
+  data/b785_author_words_preseal.txt | ACROSS | tools/standing/append.py preseal | (R360)(3)(ii)
+  data/b785_answer_check.txt | AFTER | `record answers`, the answer check`s output | standing.act.answer_banks
+  data/b785_card.txt | ACROSS | tools/standing/card.py write, the state card after a row | (R382)(4) [S4]
+  data/b785_wlist.json | ACROSS | tools/standing/wlist.py bank, after an amendment row or a change of W_WORDS | (R361)(3)(ii)
+  data/b785_amendments.json | ACROSS | an amendment row on an author`s answer, this list`s own amendment among them | (R395)(3)(e)
+  data/b785_commands.json | AFTER | the command bank of the record route, rewritten at each record run | b783`s left modified after its closing
+  data/b785_commands.txt | AFTER | the same | b783`s left modified after its closing
+  tools/mirror_prevbuild.json | ACROSS | standing.act.post_lock_appended names it; the mirror is the deposit act`s (b775 amendment row 1), so no write is foreseen | standing.act :190
+
+## WRITTEN AFTER THE CLOSING COMMIT, AND SO OUTSIDE THE SPAN (named so that no score reads them as changes inside it)
+  data/b785_relay_push-b785-closing_push_out.txt | tools/push_gated.sh, the closing push`s capture, committed at b786`s step zero | b784 closing
+  data/b786_address_scan_commits.txt | tools/standing/commit.py, the closing route`s scan after the closing commit, begun for b786 | b764 [K19]
+
+## NOT WRITTEN AFTER THE LOCK
+  the kernels: each tag of (5) and each print of (6) is made before the lock (Component 4, as b783`s were); no kernel commit after it.
+  The events and defects banks (data/b785_events.txt, data/b785_defects.txt) are edited by hand up to the seal, which carries them, and
+  not after it: an event after the seal goes to data/b785_events_postseal.txt (listed above). The mirror, the Project set, the pass in an
+  earlier act`s mode and the post-push suite stay moved to the deposit act (b775 amendment row 1).
+
+### ### **THE LIST OF (3)(e): 122 PATHS IN THE SPAN (109 FROM b783`S CLOSE COMMITS, 13 BY DESIGN BESIDE THEM), 2 AFTER THE CLOSING COMMIT ; THE SPAN FROM THE LOCK TO THE CLOSING COMMIT ; NO AMENDMENT ROW**

@@ -1,0 +1,69 @@
+b785 -- STEP ZERO, (R395)(3) AND THE FERRY'S COMPONENT 0: WHAT WAS DONE, IN ORDER; THE TWO ITEMS b784 LEFT; THE PRICE AND THE CEILING; THE KERNEL ROUTE; THE LIST OF (3)(e) AND THE NEW FILES OF (3)(f); (4)(c)'S HYPOTHESES AND THE SALT CHECKS; THEOREM A'S PREMISES, EACH SAID; THE CHECKS; THE SEAT'S READ OF WHAT THE RULING MISSES (2026-12-07)
+
+## IN ORDER
+  THE DELIVERY by one part and one word: the author's word at transcript :57663 (14:56:01Z) naming the part at 33,613 bytes, a212fc993bde017f (events (1)); A STOP OF THE HOST, 15:02:24Z to 15:18:56Z (events (2)); THE SUMMARY OF 15:19:10Z (events (3); defect (a)); THE PART NOT FOUND, said in one line at 15:25:47Z, and the wait (events (4))
+  THE AUTHOR'S WORD THAT THE PART WAS IN PLACE (15:36:22Z), the part found by its size and digest, no folder printed (events (5)); THE INSTRUMENTS' CONTROLS, each AS WANTED, the part and its texts banked (events (6))
+  THE CARRY, act_current and the hook control, the act file, the worklist's two stages, the author's words and block [W], the card and the (W) bank (events (7))
+  THE OPENING ROW: relay 822c607d at 15:51:59Z, step 1, its parent 39e89c70, 17 files; THE STEP ROW at relay c96015d3, pushed on push-b785-preroot and read back at the remote (events (8))
+  THE SUMMARY OF 15:53:22Z, the restatement before the ferry read whole (events (9); defect (b))
+  THE PRICE TOOL committed at relay 35097cd7 (15:58:15Z, step 2) before its run, and THE TABLE at ba7b9b87 (15:59:14Z, step 3) (events (10); defect (c))
+  THE KERNEL ROUTE AS A STANDING REPAIR: its control at relay 60a5f884 (16:01:48Z, step 4) before its first run; the repair v1.40.8 at 82207c97 (16:05:26Z, step 5) with its standing dry; the control banked AS WANTED at d794f54b (16:06:15Z, step 6) (events (11))
+  THE SUMMARY OF 16:12:47Z, the chain read and the restatement before the first write (events (13))
+  THE CITATION SECTIONS, committed at relay 6eb01886 (16:14:50Z, step 7) (events (14)); THE CITATION DRY'S FIVE MISSES, each repaired (events (15); defects (d), (e)); ONE REFUSAL OF THE HOOK (events (16))
+  THE READ-FIRST BANK, committed at relay 167b4bf7 (16:17:57Z, step 8) (events (17))
+  THE CITATION CHECK BANKED, CLEAN; THE FERRY SCAN; THE INTAKE, DRY AND BANKED (events (18) to (20))
+  THE STEP-ZERO READS FOR (4)(c) AND (4)(a) (events (21), (22)); THE LIST OF (3)(e) (events (23); defect (f)); THE NEW FILES OF (3)(f) (events (24)); THE MISSES, then this bank, the events and the defects
+  THE DELETES: NONE NAMED, NONE MADE ((R395) names no branch to delete in any repository; (15) removes no kernel branch)
+
+## THE TWO ITEMS b784 LEFT FOR THIS STEP ZERO, EACH NAMED BY ONE LINE
+  data/b784_relay_push-b784-preroot_push_out.txt: b784's push capture, tracked at the act's start at 10,544 bytes, with b784's closing push appended there (11,203 bytes, the old bytes a prefix of the new, main read back at the remote at 39e89c70), committed at the opening row, relay 822c607d.
+  data/b785_address_scan_commits.txt: this act's per-commit scan bank, begun by b784's closing route and untracked at the act's start, committed at the opening row, relay 822c607d, each later commit's scan appending its rows.
+
+## THE PRICE AND THE CEILING ((R395)(3))
+  THE TABLE (data/b785_price.txt, tools/b785_price.py committed at relay 35097cd7 before its run): step zero 0.11 h at the table; THE CLOSE priced first from b783's step rows, its lock (row 113) to its closing row (121), 5.01 h with no idle stretch inside, the wider close (rows 35 to 121 less 4.95 h idle) 19.55 h its upper figure; THE HOUR THE CLOSE MUST BEGIN, and so the hour by which the last part is begun: hour 10.99, 2026-12-08T02:51:23Z; the 16 hours end at 2026-12-08T07:51:59Z. The lower sum with the close 13.83 h, within the 16 by 2.17 h: NOTHING CARRIED BY (3)(d). Theorem A's share 5.72 h (its lower figure 4.64 h); (4)(b) 0.33 h, (4)(c) 0.87, (4)(d) 0.18, (4)(e) 0.61, (4)(f)(i) 0.41, (4)(f)(ii) 0.43, (4)(g) 0.37. Dispatches 11 to 26, the cap 26 (the worklist's MAX_DISPATCHES). The shares read with defect (c) beside them: hour 10.99 governs.
+  No question put on the price: (3)(d) gives its default in place of one. No stop on a hold at step zero: flagnow757.py, read before each commit and route, read free memory above 2,560 MB, both volumes above their floor and no restart pending at every read (its boot time the host clock's, events (12)).
+
+## THE KERNEL ROUTE ((R395)(2))
+  tools/standing/ v1.40.8 at relay 82207c97: commit.py's KERNEL_ACTS opens b785 at SIDE-explicit-formula, SIDE-kernel and SIDE-lv-conservation, and FF_ACTS at the same three; SIDE-fano-darkness and SIDE-dirichlet-mod-24 closed for b785; no push to a named branch and no removal; VERSION v1.40.8. The control, tools/b785_repair_controls.py carried from b783's, committed at relay 60a5f884 before its first run, banked AS WANTED at data/b785_repair_controls.txt :32 (BEFORE 60a5f884 THE FAULT READ, AFTER 82207c97 CLEAN); the standing dry at data/b785_standing_dry.txt beside the repair. No kernel written before it.
+
+## THE LIST OF (3)(e) AND THE NEW FILES OF (3)(f)
+  data/b785_writes_after_lock.txt: 122 paths in the span from the lock to the closing commit (109 read from b783's close commits, renamed; 13 by design beside them), 2 after the closing commit; no amendment row.
+  NEW_LEAN_FILES (tools/b785_worklist.py): SIDE-lv-conservation SIDELvConservation/TheoremA.lean, beside PartialPositivity.lean ((4)(a)); SIDE-explicit-formula SIDEExplicitFormula/Schema/DetectorDrops.lean, beside Schema/Detector.lean ((4)(c)); SIDE-kernel Kernel/FixedPoint.lean, beside Kernel/Voice1.lean ((4)(d)); SIDE-explicit-formula SIDEExplicitFormula/Schema/Field23.lean, beside Schema/Dedekind.lean ((4)(e)); SIDE-explicit-formula SIDEExplicitFormula/Schema/ZQ/MultLogDeriv.lean, beside Schema/ZQ/LogDeriv.lean ((4)(f)). (4)(b) writes beneath barrier_at_zeta in Schema/Barrier.lean, which stands. The citation check's skip of these: VACUOUS, the ruling naming none of them (data/b785_misses.txt (8)).
+
+## (4)(c)'S HYPOTHESES, LISTED BY NAME AT v0.48 (one row each in the table)
+  of the zero configuration, Zeta23.ZeroConfig (Zeta23/Defs.lean :136): one_le_mult :141, strip :142, reflect_mem :143, mult_reflect :144, finite_window :146.
+  of WeilConfig (SIDEExplicitFormula/Schema/Config.lean :24): ef :28, count :31, target_iff :34.
+  of the test class, B321.classK (SIDEExplicitFormula/H2Sign.lean :24), its conjuncts as the kernel states them: (K1) evenness, ∀ x, k (-x) = k x; (K2) ContDiff ℝ 2 k; (K3) HasCompactSupport k; (K4) ∃ h, ContDiff ℝ 2 h ∧ HasCompactSupport h ∧ k = Zeta23.EF.weilTest h h.
+  the two halves, cited apart: online_imp_h2_sign_cfg (Schema/Config.lean :52), not_h2_sign_cfg_of_offline (Schema/Detector.lean :120); the fields each proof term uses are printed at (4)(c) from the compiled terms.
+
+## THE SALT CHECKS, EACH WITH WHAT IT TESTS ((4)(c): "a row that such a statement answers cites it and builds nothing")
+  SIDEExplicitFormula/SaltCheckDoubling.lean: the doubling corollary over WeilConfig, satisfiable and not forced (doubling_satisfiable :33, doubling_not_forced :39). Tests a conclusion, drops no hypothesis.
+  SIDEExplicitFormula/SaltCheckKeiper.lean: Keiper's split at n = 0, each of its three summands load-bearing (:39-:58), the bounds' form (:68, :72). Not of the criterion.
+  SIDEExplicitFormula/SaltCheckKeiperSign.lean: the sign of λ_1 and the coarse bound's insufficiency (:49-:61). Not of the criterion.
+  SIDEExplicitFormula/SaltCheckNonvacuity.lean: one witness for each premise head of the census's table (:36-:105). Tests satisfiability, drops no hypothesis.
+  SIDEExplicitFormula/SaltCheckProduct.lean: the product lemma over WeilConfig; onCfg Weil-positive (:35), offCfg not (:42), one part load-bearing (:53). Gives an off-line WeilConfig, drops no hypothesis.
+  SIDEExplicitFormula/SaltCheckSimplicity.lean: allSimple over WeilConfig; toyZ and toyCfg (:46, :84), a WeilConfig with every field, online (:92). Gives the full configuration each row's witness can start from.
+  SIDEExplicitFormula/Schema/SaltCheckEpstein.lean: the Epstein premises satisfiable (toyZ :56, :94) and membership load-bearing (emptyZ :99, :126). Gives an off-line ZeroConfig with every field.
+  SIDEExplicitFormula/Schema/SaltCheckFamily.lean: the family's finite sum over WeilConfig (:36, :43). Drops no hypothesis.
+  SIDEExplicitFormula/Schema/SaltCheckPlateauRamp.lean: (E3)'s window and its closed form (:32-:47). Not of the criterion.
+  SIDELvConservation/SaltCheck_LeadLaw.lean (SIDE-lv-conservation v0.16.0): D-2a's expansion relation satisfiable (:44, :54) and hg load-bearing (:63). Not of the criterion.
+  None answers a row of (4)(c) by itself (data/b785_misses.txt (7)); a row is ANSWERED BY A NAMED STATEMENT only where one of them is its witness.
+
+## THEOREM A'S PREMISES, SAID WHICH ((R395)(4)(a))
+  The symmetries of the zeros are derived in the kernel from Mathlib at de5ce8a9, SIDE-lv-conservation's pin (its manifest at v0.16.0, toolchain v4.34.0-rc1): riemannZeta_conj (Mathlib/NumberTheory/Harmonic/ZetaAsymp.lean :458) for the reflection in the real axis, completedRiemannZeta_one_sub (Mathlib/NumberTheory/LSeries/RiemannZeta.lean :106) with riemannZeta_one_sub (:178) for s to 1 - s; read in SIDE-explicit-formula's package at that commit, SIDE-lv-conservation's local package standing at 5e932f97 (data/b785_misses.txt (6)). The absence of zeros below ordinate 14 enters as a further named premise: no statement of SIDE-explicit-formula, SIDE-kernel or SIDE-lv-conservation at its tag gives it (searched in two shapes; the control finds zeta_box at OnePageStatement.lean :98, ordinate in (12, 16)), and VerifiedZerosTo T (SIDELvConservation/PartialPositivity.lean :76) puts each nontrivial zero with |Im| at most T on the line without excluding one below 14. ZeroCountBound stands as the named premise (4)(a) gives.
+
+## THE CHECKS ((R395)(3), the ferry's Component 0)
+  data/b785_citation_check.txt: CITES CHECKED 83 ; OK 83 ; MISSES 0 ; THE FERRY'S PATHS 24 ; OK 21 ; NONE 0 ; the act's own to be written 3 ; THE LEAN PATHS 12 rows, 0 differing ; THE CHECK CLEAN. (3)(f)'s skip VACUOUS beside it.
+  data/b785_ferry_scan.txt: 0 hits of every kind, the banked ferry equal to the transcript's text (33,506 characters).
+  data/b785_intake.txt and .json: MISMATCHES 7 ; THE BLOCK 11 KEYS, 18 OK, 7 READ, 7 MISMATCHED ; THE HOLDS 1 OK ; THE PLACE 1 OK ; THE TITLE VACUOUS (no title composed before the record) ; THE PATHS 24 OK ; THE LINES 8 OK. Each mismatch read in data/b785_misses.txt (1) to (4).
+
+## THE AUTHOR'S WORDS
+  data/b785_author_words_preseal.txt :1-:5: the word delivering (R395) (:2) and the word that the part was in place (:5), by tools/standing/append.py at 15:48:53Z and 15:48:59Z. data/b785_author_words.txt :1-:7: block [W], [W1] to [W5], at 15:49:16Z.
+
+## THE SEAT'S READ OF WHAT THE RULING MISSES
+  data/b785_misses.txt, eight items, printed to the author in the message after the step-zero commit and once more at the closing. No question is put at step zero.
+
+## THE FILES THE STEP-ZERO COMMIT TAKES, AND THOSE LEFT
+  Taken: this bank, the events, the defects, the misses, the citation check and its json, the ferry scan, the intake and its json, the list of (3)(e), the worklist with NEW_LEAN_FILES, and the address scan's commits bank with the step rows.
+  Left for their own commit within Component 0: b784 at its weight and the corrigendum ((1)), data/b785_corrigendum.txt and .json.
+  Left untracked: data/b785_hook_refusals.txt (one refusal, the hook's own bank).

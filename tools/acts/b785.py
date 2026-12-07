@@ -900,38 +900,21 @@ FLOORS = dict(prompts=1, calls=1, checks=1, defects=tuple((c, 'SEAT') for c in '
 # ### unnamed here. The closing, the push captures and the excluded kinds (events, defects, steps, the address scan's commits bank,
 # ### data/b784_author_words.txt by `author_words`, any .jsonl) are no root items; data/b784_stepzero.txt, data/b784_citation_check.txt and
 # ### data/b784_readfirst.txt stand in the template's tail (checks.tpl :228-:229).
-REQUIRED_BANKS = ('data/b785_author_words_preseal.txt',                                                     # ### step zero: the author's word, the delivery and the beginning (relay b591004f)
-                  'data/b785_price.txt', 'data/b785_price.json',                                            # ### step zero, (3)(a)(b): the price and the ceiling by tools/b784_price.py (relay 4f577dc7), the banks at 028e230b
-                  'data/b785_writes_after_lock.txt',                                                        # ### step zero, (3)(c): the files written after the lock, hand-written (relay 028e230b)
-                  'data/b785_waiting.txt', 'data/b785_waiting.json',                                        # ### step zero, (3)(d): the waiting items by paper by tools/b784_waiting.py (relay 028e230b), its control planted
-                  'data/b785_readfirst_rows.json',                                                          # ### step zero: the read-first rows (the Write tool, 04:56:38Z); the bank itself in the template's tail
-                  'data/b785_ferry_scan.txt',                                                               # ### step zero: the ferry scan by the citation route, 0 hits (05:00:10Z)
-                  'data/b785_intake.txt', 'data/b785_intake.json',                                          # ### step zero: the intake by tools/standing/intake.py, MISMATCHES 2 (05:01:07Z)
-                  'data/b785_misses.txt',                                                                   # ### step zero: the seat's read of what (R394) misses, five items (the Write tool, 05:01:36Z)
-                  'data/b785_corrigendum.txt', 'data/b785_corrigendum.json',                                # ### Component 1, (1): b783 at its weight and (bv) to (cc), each equal to part 3 (relay d6a85d53)
-                  'data/b785_ledgers.txt', 'data/b785_ledgers.json', 'data/b785_ledgers_readback.txt',      # ### Component 1, (4): [S], [P], [F] by tools/b784_ledgers.py, PLACE-papers 0c40ffd1, read back 16 of 16 (relay ac641164)
-                  'data/b785_compositions.txt', 'data/b785_compositions.json',                              # ### Component 2, (5): the nine compositions by tools/b784_keys.py, 9 of 9 at part 2's digests
-                  'data/b785_editions.txt', 'data/b785_editions.json',                                      # ### Component 2, (6): the Status cells and the nine editions by tools/b784_status.py, PLACE-papers 6b09a723
-                  'data/b785_registry.txt', 'data/b785_registry.json',                                      # ### Component 2, (5)(d): nine REGISTRY blocks by tools/b784_registry.py, PLACE-papers 90b71f0d (relay 24beacfe)
-                  'data/b785_refcompare.txt',                                                               # ### Component 3, (7)(b): tools/b784_refcompare.py over the nine editions (relay f36bb00e's run)
-                  'data/b785_builder_check_OPP.txt', 'data/b785_gate_OPP.txt', 'data/b785_sweep_OPP.txt', 'data/b785_gate_read_OPP.txt',          # ### gate 1
-                  'data/b785_builder_check_EPS.txt', 'data/b785_gate_EPS.txt', 'data/b785_sweep_EPS.txt', 'data/b785_gate_read_EPS.txt',          # ### gate 2
-                  'data/b785_builder_check_INV.txt', 'data/b785_gate_INV.txt', 'data/b785_sweep_INV.txt', 'data/b785_gate_read_INV.txt',          # ### gate 3
-                  'data/b785_builder_check_BAL.txt', 'data/b785_gate_BAL.txt', 'data/b785_sweep_BAL.txt', 'data/b785_gate_read_BAL.txt',          # ### gate 4
-                  'data/b785_builder_check_WSC.txt', 'data/b785_gate_WSC.txt', 'data/b785_sweep_WSC.txt', 'data/b785_gate_read_WSC.txt',          # ### gate 5
-                  'data/b785_builder_check_SIMP.txt', 'data/b785_gate_SIMP.txt', 'data/b785_sweep_SIMP.txt', 'data/b785_gate_read_SIMP.txt',      # ### gate 6
-                  'data/b785_builder_check_RES.txt', 'data/b785_gate_RES.txt', 'data/b785_sweep_RES.txt', 'data/b785_gate_read_RES.txt',          # ### gate 7
-                  'data/b785_builder_check_TIE.txt', 'data/b785_gate_TIE.txt', 'data/b785_sweep_TIE.txt', 'data/b785_gate_read_TIE.txt',          # ### gate 8
-                  'data/b785_builder_check_PATHS.txt', 'data/b785_gate_PATHS.txt', 'data/b785_sweep_PATHS.txt', 'data/b785_gate_read_PATHS.txt',  # ### gate 9
-                  'data/b785_put_1.json', 'data/b785_put_2.json', 'data/b785_put_3.json', 'data/b785_put_4.json', 'data/b785_put_5.json',
-                  'data/b785_put_6.json', 'data/b785_put_7.json', 'data/b785_put_8.json', 'data/b785_put_9.json',                                   # ### Component 3, (7)(b): the nine questions by the composer
-                  'data/b785_author_answers.txt', 'data/b785_author_answers.json',                          # ### Component 3: the nine answers by `record answers`, each "Enter ... (Recommended)"
-                  'data/b785_safe.txt', 'data/b785_safe.json',                                              # ### Component 3: the nine entries by tools/b784_safe.py, the gated main at 2707d2fe
-                  'data/b785_readme.txt',                                                                   # ### Component 4, (8): tools/b784_readme.py, PLACE-papers ab9296a0, read back equal (relay 02e14d8c, aaf1a3ae)
-                  'data/b785_residue_read.txt',                                                             # ### Component 4, (3)(d): the hand read of the 61 residue lines (relay 84727c89)
-                  'data/b785_close_scans.txt', 'data/b785_close_scans.json',                                # ### Component 4, (2): the scans by tools/b784_close.py scans bank (relay c8f1002a)
-                  # ### the stepzero bank, the citation check and the read-first bank stand in the template's tail (checks.tpl :228-:229), not named twice
-                  # ### each later bank of step zero and Components 1 to 4 is named here by the Edit tool after its tool has written it, never before ((R394)(2); b784, 2026-12-07)
+# ### b785 step zero (scratch reqb785.py, 2026-12-07, after the citation check and the intake): b784's names, carried under b785's by the act
+# ### file's making (its waiting items, ledgers, compositions, editions, registry, gates, nine questions, entries, README, residue read and
+# ### close scans; none a bank of this act), replaced by the banks of this act written so far. Each later bank of Components 0 to 4 is added
+# ### here by the Edit tool after its tool has written it and before the root, never before (b777 events (51)). The ruling's part, the texts
+# ### bank, the card, the hook's control, the (W) bank and the carry banks stand unnamed here; data/b785_stepzero.txt,
+# ### data/b785_citation_check.txt and data/b785_readfirst.txt stand in the template's tail (checks.tpl :228-:229).
+REQUIRED_BANKS = ('data/b785_author_words_preseal.txt',                                                     # ### step zero: the author's two words, the delivery and the part in place (the opening row 822c607d)
+                  'data/b785_price.txt', 'data/b785_price.json',                                            # ### step zero, (3)(a)-(d): the price and the ceiling by tools/b785_price.py (committed at 35097cd7 before its run), the banks at ba7b9b87
+                  'data/b785_repair_controls.txt',                                                          # ### step zero, (2): the kernel route's planted control, AS WANTED (relay d794f54b)
+                  'data/b785_readfirst_rows.json',                                                          # ### step zero: the read-first rows (the Write tool, relay 167b4bf7); the bank itself in the template's tail
+                  'data/b785_ferry_scan.txt',                                                               # ### step zero: the ferry scan by the citation route, 0 hits
+                  'data/b785_intake.txt', 'data/b785_intake.json',                                          # ### step zero: the intake by tools/standing/intake.py, MISMATCHES 7, each read in the misses
+                  'data/b785_misses.txt',                                                                   # ### step zero: the seat's read of what (R395) misses, eight items (the Write tool)
+                  'data/b785_writes_after_lock.txt',                                                        # ### step zero, (3)(e): the files written after the lock (scratch wal785b.py, one row corrected by the Edit tool)
+                  # ### each later bank of Components 0 to 4 is named here by the Edit tool after its tool has written it, never before ((R395)(3); b785, 2026-12-07)
                   # ### the template's standing banks follow the slot (checks.tpl :226-:227), the tuple closed there
 #⟪END⟫
 #⟪SECTION checks 4⟫

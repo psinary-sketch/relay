@@ -2121,7 +2121,16 @@ PIN_BUILDS = ('SIDE-simplicity',)
 PIN_CARRIED = ('SIDE-archimedean', 'SIDE-grh-transfer', 'SIDE-interfaces', 'SIDE-kernel', 'SIDE-lv-conservation', 'SIDE-rcurve',
                'SIDE-simplicity', 'SIDE-spinor', 'SIDE-trivium')
 PIN_TO_NEXT = ()
-MAX_DISPATCHES = 26       # ### b785 step zero, (R395)(3), (15): the dispatch cap set at the price table (data/b785_price.txt, committed at ba7b9b87), before any dispatch, from its upper count across SIDE-explicit-formula (15), SIDE-lv-conservation (6), SIDE-kernel (2) and the three print dispatches (b783's form); a dispatch past it is printed and asks no question
+# ### b785 step zero, (R395)(3)(f): THE NEW LEAN FILES this ruling orders written, named here at step zero, each beside the file the clause
+# ### names (the ruling naming no path of a file that does not stand at a tag); the citation check's Lean-path rows read only paths the
+# ### ruling names, so its skip of these has nothing to skip at step zero (VACUOUS, data/b785_misses.txt (8)). (4)(b) adds lines beneath
+# ### barrier_at_zeta in Schema/Barrier.lean, a file that stands, and so is not here. (kernel, path, the part, the file it stands beside)
+NEW_LEAN_FILES = (('D:/SIDE-lv-conservation', 'SIDELvConservation/TheoremA.lean', '(4)(a)', 'SIDELvConservation/PartialPositivity.lean'),
+                  ('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/DetectorDrops.lean', '(4)(c)', 'SIDEExplicitFormula/Schema/Detector.lean'),
+                  ('D:/SIDE-kernel', 'Kernel/FixedPoint.lean', '(4)(d)', 'Kernel/Voice1.lean'),
+                  ('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/Field23.lean', '(4)(e)', 'SIDEExplicitFormula/Schema/Dedekind.lean'),
+                  ('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/MultLogDeriv.lean', '(4)(f)', 'SIDEExplicitFormula/Schema/ZQ/LogDeriv.lean'))
+MAX_DISPATCHES = 26      # ### b785 step zero, (R395)(3), (15): the dispatch cap set at the price table (data/b785_price.txt, committed at ba7b9b87), before any dispatch, from its upper count across SIDE-explicit-formula (15), SIDE-lv-conservation (6), SIDE-kernel (2) and the three print dispatches (b783's form); a dispatch past it is printed and asks no question
 MAX_DISPATCHES_B770 = 40        # ### b770 step zero, (R380)(4), (9), N1: at most 40 dispatches of SIDE-explicit-formula, as at b768 -- at most 36 with the restore on, and with the restore off the closing build and one repeat of it where it stopped under the hold; no cap by price row; no planted build
 MAX_DISPATCHES_B769 = 0        # ### b769 step zero, (R379)(9), N1: the dispatch cap 0, no dispatch of any kernel at this act; the kinds of b768's cap, its refused-send pins and its restore-off items not carried
 MAX_DISPATCHES_B768 = 40        # ### b768 step zero, (R378)(4), (9), N1: at most 40 dispatches of SIDE-explicit-formula -- at most 36 with the restore on, and with the restore off the closing build and one repeat of it where it stopped under the hold; the trial's kind of b767 not used; no cap by price row; no planted build
