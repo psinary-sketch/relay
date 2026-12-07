@@ -143,7 +143,7 @@ FACT_WORDS = {
 def compose_fact(key, name, pr, paper):
     return ('A FACT ITEM FOR THE NEXT EDITION OF %s, entered at b785 under `(R395)`(4)(c), its row %s of the table of each hypothesis of the '
             'criterion dropped in turn (relay `data/b785_drops_table.txt`), HOLDS WITHOUT IT, COMPILED: %s, in SIDE-explicit-formula at v0.49 '
-            '(%s), %s :%s; its print at that tag: axioms %s, run %s. Carried to that paper`s next edition, where its sentences on the '
+            '(%s), %s :%s; its print at that tag: axioms %s, run %s. Carried to that paper’s next edition, where its sentences on the '
             'hypothesis are read against this statement; the paper is not read at this act.' % (
                 paper, key, FACT_WORDS[key] % name.rsplit('.', 1)[1], pr[2], pr[4], pr[5], pr[0], pr[3]))
 
