@@ -1513,6 +1513,25 @@ ENTRY_NEEDLES = ('**b784 at its weight and the corrigendum**', '**The price and 
 import b776_control_edition as CE29   # noqa: E402
 ENTRY_NEEDLES_V02 = ENTRY_NEEDLES
 ENTRY_NEEDLES = ENTRY_NEEDLES_V02   # ### b783 (the needles' read): the entry's own INTEGRATION line, the served paper's (_b783_integ, record 34), kept; b776's control edition (CE29.integration_line), which b783's entry does not name, not put in its place
+# ### b785, Component 5 (the Edit tool, 2026-12-07, where b783's headings and banks -- the second cut, the Fano prints, the values at a
+# ### pole, the print names, the fact items -- stood under b785's names): each heading as the live _b785_entry (record 34) writes it, read
+# ### in the entry's first dry on relay 68407971 (scratch entrydry785a.txt, 22:26:23Z), "**The scores.**" left out, its line printed after
+# ### the root as b783's was; each of this act's banks its filing line and paragraphs cite, in order of first citation, the hook's own
+# ### refusals bank left out (untracked, never staged); the counter line and the INTEGRATION line, bare, as _b785_integ composes it from
+# ### the served paper (data/b785_ferry.txt :5) at its edition at the papers' head. b783's kept beside as ENTRY_NEEDLES_B783, read by nothing
+ENTRY_NEEDLES_B783 = ENTRY_NEEDLES
+ENTRY_NEEDLES = ('**b784 at its weight and the corrigendum**', '**The price and the ceiling**', '**The parts**', '**(4)(c)’s table**',
+                 '**The tags and the prints**', '**The papers’ cells**', '**The ledger lines**', '**Carried**', '**The hours:**',
+                 '**This close**', '**Next.**',
+                 'data/b785_author_words_preseal.txt', 'data/b785_author_answers.txt', 'data/b785_amendments.json',
+                 'data/b785_misses.txt', 'data/b785_stepzero.txt', 'data/b785_price.txt', 'data/b785_writes_after_lock.txt',
+                 'data/b785_corrigendum.txt', 'data/b785_repair_controls.txt', 'data/b785_controls_control.txt', 'data/b785_dispatch_rows.json',
+                 'data/b785_sources.txt', 'data/b785_ledgers.txt', 'data/b785_ledgers_readback.txt', 'data/b785_docstring.txt',
+                 'data/b785_drops_table.txt', 'data/b785_third_cut.txt', 'data/b785_axiom_prints.txt', 'data/b785_cells.txt',
+                 'data/b785_closeline.txt', 'data/b785_ceiling.txt', 'data/b785_orders.txt', 'data/b785_events.txt', 'data/b785_defects.txt',
+                 'data/b785_address_scan.txt', 'data/b785_touch.txt', 'data/b785_standing_figures.txt', 'data/b785_remote_heads.txt',
+                 'The act’s counter CLAIM ',
+                 'INTEGRATION: cluster Simplicity / RH cascade ; keystone phase1.5/proofs/THE_RESIDUE_OF_RH_v2_5.md ; stage BANKED')
 ENTRY_NEEDLES_B774 = ('**b784 at its weight and the corrigendum**', '**The price and the ceiling**', '**The seal and the close order**', '**The rows**',
                  '**Row 6, Part 6, the ceiling witness and the rows added**', '**(4)(e) and (L)(m)**',
                  '**The tag of SIDE-lv-conservation and the library**', '**The prints**', '**The tags and the dispatches**',
@@ -14433,7 +14452,12 @@ B785_PRINT_LINE = re.compile(r'^\s+(\S+): axioms (none|\[[^\]]*\]), (SIDE-[\w-]+
 B785_TITLES = (('THE_RESIDUE_OF_RH', 'The Residue of the Riemann Hypothesis'), ('INVARIANCE_BARRIERS', 'Invariance Barriers in Analytic Number Theory'),
                ('WEIL_POSITIVITY', 'Weil Positivity Is Equivalent to the Riemann Hypothesis'), ('THE_THIRD_IDENTITY', 'The Third Identity Element of Arithmetic'),
                ('EPSTEIN', 'The Epstein Control Object at Discriminant −23'), ('BALANCE_AND_POSITIVITY', 'Balance and Positivity'),
-               ('PATHS_TO_THE_CRITICAL_LINE', 'Paths to the Critical Line'))
+               ('PATHS_TO_THE_CRITICAL_LINE', 'Paths to the Critical Line'),
+               # ### b785, Component 5 (the Edit tool, 2026-12-07, the entry's first dry at 22:26:23Z printing three stems in place of titles):
+               # ### the three stems the cells bank holds under these names, each paper's first heading read at the papers' HEAD by scratch
+               # ### titles785.py (masked, read only) agreeing with the ruling's title ((R395)'s served list, :5)
+               ('ONE_PAGE_PROOF', 'Weil Positivity Is Equivalent to the Riemann Hypothesis'), ('Third_Identity_Element', 'The Third Identity Element of Arithmetic'),
+               ('THE_EPSTEIN_CONTROL_OBJECT', 'The Epstein Control Object at Discriminant −23'))
 B785_INTEG = {}
 B783_INTEG = B785_INTEG   # ### the carried name, read by nothing at b785
 
@@ -14471,7 +14495,10 @@ def _b785_prints(text=None):
 def _b785_drops(text=None):
     """(4)(c)'s table: the rows each with its class, the control's paragraph beside the rows, read from data/b785_drops_table.txt."""
     t_ = (rdn('%s_drops_table.txt' % ACT) if text is None else text).replace(chr(13), '')
-    rows_ = re.findall(r'(?m)^  (\S.*?)\s{2,}(%s)' % '|'.join(re.escape(c_) for c_ in B785_CLASSES), t_)
+    # ### b785, Component 5 (the Edit tool, 2026-12-07, the entry's first dry reading 13 rows): the gap between a row's name and its class
+    # ### read as spaces on one line, where \s{2,} crossed the line end and read the summary line :59 with :60's class as a thirteenth
+    # ### row; the table's twelve rows (five of the zero configuration, three of WeilConfig, four of classK, data/b785_stepzero.txt)
+    rows_ = re.findall(r'(?m)^  (\S[^\n]*?) {2,}(%s)' % '|'.join(re.escape(c_) for c_ in B785_CLASSES), t_)
     cp_ = re.search(r"(?ms)^  The control's configuration zqZeroConfig .*?(?=^  The rows \(K1\)|^## )", t_)
     return dict(rows=rows_, control=cp_.group(0) if cp_ else '')
 
@@ -14703,7 +14730,11 @@ def _b785_part_sentence(p_, f):
     """one sentence for a part of (4): its label, its disposition as the third cut gives it, and its figures read from the banks (the file
     and the commit, the dispatch's run, each new name's print at its tag)."""
     c_ = f['cut'][p_]
-    lab_ = B785_LABELS[p_].split(',')[0].capitalize().replace('’S', '’s')
+    # ### b785, Component 5 (the Edit tool, 2026-12-07, the entry's first dry printing "Theorem a" and "the list t"): the label in sentence
+    # ### case with a one-letter word after the first kept as written (THEOREM A, THE LIST T), where str.capitalize lowered it
+    w_ = B785_LABELS[p_].split(',')[0].split()
+    lab_ = ' '.join(x_ if (i_ > 0 and len(x_) == 1) else x_.lower() for i_, x_ in enumerate(w_))
+    lab_ = (lab_[:1].upper() + lab_[1:]).replace('’S', '’s')
     if p_ in B785_FILES:
         kc_ = dict((k_, c_x) for k_, _kn, c_x, _b in K.KERNEL_COMMITS)
         cm_ = kc_.get(B785_COMMIT_KEY[p_]) or ''
