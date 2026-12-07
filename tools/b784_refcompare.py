@@ -148,8 +148,25 @@ def run(mode):
             continue
         pr = [(act, rl, x) for act, rl, x in laid if pairs(x, title, e['edition'])]
         if len(pr) > 1:
-            pr = []
-            case(False, '%s: more than one map line pairs with it' % e['edition'])
+            # ### b784's reading, a case b782's (7) did not meet (none of its six paired): the lines that pair are one paper's map across the
+            # ### rulings, merged in the order MAPS reads them, an entry of a later line replacing an earlier one of the same name (the dry of
+            # ### 05:50:16Z held on Paths v1.5 and Residue v2.5, each paired by (R387)'s and (R388)'s lines; data/b784_misses.txt)
+            if len(set(x['label'] for _a, _r, x in pr)) != 1:
+                case(False, '%s: map lines of more than one label pair with it' % e['edition'])
+                pr = []
+            else:
+                ent = []
+                for _a, _r, x in pr:
+                    for en in x['entries']:
+                        ent = [o for o in ent if o[0] != en[0]] + [en]
+                mrg = dict(pr[-1][2])
+                mrg['entries'] = ent
+                case(len(ent) == len(set(o[0] for o in ent)) and len(ent) >= max(len(x['entries']) for _a, _r, x in pr),
+                     '%s: %d map lines of the label %s merged in the rulings` order (%s), %d entries' % (
+                         e['edition'], len(pr), pr[0][2]['label'], ' + '.join('%s %s %d' % (r_, x['version'], len(x['entries'])) for _a, r_, x in pr),
+                         len(ent)))
+                pr = pr[-1:] + pr[:-1]
+                pr[0] = (pr[0][0], ' + '.join(r_ for _a, r_, _x in sorted(pr, key=lambda z: [m[0] for m in MAPS].index(z[0]))), mrg)
         mp = dict(pr[0][2]) if pr else dict(label=RW.stem(e['edition']), version=version(e['edition']), entries=[], line=0)
         res = RC.compare(t, mp, banks)
         papers.append((e, title, mp, res, t, pr))
