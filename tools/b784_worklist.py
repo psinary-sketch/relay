@@ -643,8 +643,8 @@ def next_line(pp=PP, act=NEXT_ACT, text=None):
 ACT_CURRENT = 'data/act_current.json'
 STANDING_DIR = 'tools/standing'         # ### the standing close toolset, versioned by tools/standing/VERSION, at v1.5.0 entering this act
 STANDING_COMMIT = 'd973955897'          # ### standing clauses v9 (b723's Component 1), binding this act whole (carried name)
-ACT_CURRENT_COMMIT = None         # ### data/act_current.json for b784 committed through the one-call tool ((R394)(3)), the scan in the call; its row the act's opening row
-STEPZERO = None             # ### b783's closing push capture (data/b783_relay_push-b783-closing_push_out.txt, untracked, its closing's (g)) and data/b784_address_scan_commits.txt begun by b783's closing route, left for this step and taken up as b783's closing words say ((R394)(2)), committed with the opening row; set when committed
+ACT_CURRENT_COMMIT = 'b591004f42c4c155385cb9ce355f225f2affdd90'         # ### b784: the opening row, 04:33:26Z, step row f9500082 pushed and read back. data/act_current.json for b784 committed through the one-call tool ((R394)(3)), the scan in the call; its row the act's opening row
+STEPZERO = ACT_CURRENT_COMMIT             # ### b784: committed in the opening row b591004f. b783's closing push capture (data/b783_relay_push-b783-closing_push_out.txt, untracked, its closing's (g)) and data/b784_address_scan_commits.txt begun by b783's closing route, left for this step and taken up as b783's closing words say ((R394)(2)), committed with the opening row; set when committed
 # ### b766: b765's carried files, each committed alone through the one-call tool ((R376)(3)), in the order made: (commit, step, the files);
 # ### tools/mirror_prevbuild.json NOT CARRIED: its working bytes equal HEAD's (git status, 06:56Z), so no add and no commit; b765's eight
 # ### push captures wait on [K23] in Component 1, each holding the account; data/b764_hook_refusals.txt and data/b765_hook_refusals.txt stay
@@ -685,7 +685,7 @@ STEPZERO_LATE = None
 STEPZERO_HASHES = None
 STEPZERO_PREVBUILD = None   # ### set from git status at step zero: tools/mirror_prevbuild.json read against HEAD
 STEPZERO_REFUSALS = ()   # ### b784: data/b784_hook_refusals.txt, begun by this act's hook at its first refusal (none before the opening row), never staged; the refusals banks of earlier acts stay as they were left, (R394) naming none of them
-STEPZERO_SCAN = ''   # ### b784: data/b784_address_scan_commits.txt, begun by b783's closing route and appended by this act's commits, set to the opening row's commit when made
+STEPZERO_SCAN = 'b591004f'   # ### b784 (the opening row): data/b784_address_scan_commits.txt, begun by b783's closing route and appended by this act's commits, set to the opening row's commit when made
 STEPZERO_SCAN_B770 = '8cea6031'   # ### b770: data/b770_address_scan_commits.txt as b769's closing step-row commit began it, with this act's step-zero runs, committed alone, step 5 (21:04:01Z)
 STEPZERO_SCAN_B769 = 'aea820a4'   # ### b769: data/b769_address_scan_commits.txt as b768's closing step-row commit began it, with this act's step-zero runs, committed alone, step 3 (17:56:12Z)
 STEPZERO_SCAN_B768 = 'a300b357'   # ### b768: data/b768_address_scan_commits.txt as b767's closing step-row commit began it, with this act's step-zero runs, committed alone, step 3 (13:07:20Z)
@@ -853,7 +853,7 @@ DIFFERS_LINE = None   # ### LEFT EMPTY BY (R385)(6): no DIFFERS entry, (6) namin
 ERRATA_LINE = None   # ### b784 (R394)(5)(d): one REGISTRY block for each edition written, as b782 wrote them, and no ERRATA line ordered; the waiting items of (3)(d) read ERRATA and write it nothing
 ERRATA_LINE_B769 = 1163   # ### b769's: E-2026-11-25-1 at ERRATA :1163 (group c3, PLACE-papers 5111e451), kept beside, read by nothing
 ERRATA_LINE_B764 = 1149   # ### b764 (R374)(9)(a): [E1], E-2026-11-21-1, at ERRATA's end from :1149, PLACE-papers 772d5cf0, kept beside
-C2_PLAN_FIRST = None   # ### (R394)(3)(b): the price table at step zero, the close priced from b782's step rows and the hour the close must begin printed; set as made
+C2_PLAN_FIRST = '4f577dc7'   # ### b784: tools/b784_price.py committed alone at 4f577dc7 before its run, its banks at 028e230b. (R394)(3)(b): the price table at step zero, the close priced from b782's step rows and the hour the close must begin printed; set as made
 C2_RELAY = None   # ### the last of Component 2's relay commits
 # ### (R366)(4): each tool of the map beside its banks -- (name, generator, the generator's commits before the bank, bank, the bank's commit)
 C2_MAP = (('the constellation rerun', 'tools/b784_constellation.py', ('3e112065', 'd2f78fab', '16ba8fbb', 'e4701c5f'),
