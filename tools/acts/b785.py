@@ -914,6 +914,7 @@ REQUIRED_BANKS = ('data/b785_author_words_preseal.txt',                         
                   'data/b785_intake.txt', 'data/b785_intake.json',                                          # ### step zero: the intake by tools/standing/intake.py, MISMATCHES 7, each read in the misses
                   'data/b785_misses.txt',                                                                   # ### step zero: the seat's read of what (R395) misses, eight items (the Write tool)
                   'data/b785_writes_after_lock.txt',                                                        # ### step zero, (3)(e): the files written after the lock (scratch wal785b.py, one row corrected by the Edit tool)
+                  'data/b785_corrigendum.txt', 'data/b785_corrigendum.json',                                # ### Component 0, (1): b784 at its weight and (cd) to (cf), each equal to block [C] (the Write tool; the json by scratch corrjson785.py)
                   # ### each later bank of Components 0 to 4 is named here by the Edit tool after its tool has written it, never before ((R395)(3); b785, 2026-12-07)
                   # ### the template's standing banks follow the slot (checks.tpl :226-:227), the tuple closed there
 #⟪END⟫

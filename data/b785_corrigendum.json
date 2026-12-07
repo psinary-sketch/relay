@@ -1,0 +1,108 @@
+{
+ "act": "b785",
+ "of": "b784",
+ "ruling": "(R395)(1)",
+ "weight": {
+  "closing_page_lines": 592,
+  "closing_page_sha256": "55a9a94dd21a8602",
+  "close_kind": "record",
+  "closing": "a32c452f",
+  "step_row": "39e89c70",
+  "root": "0df0d44f",
+  "root_row": "8ea33f50",
+  "root_chained_from": "da533d6a",
+  "root_items": 177,
+  "keys": 72,
+  "keys_returned": 0,
+  "compositions_equal": 9,
+  "builder_refusing_none": 9,
+  "gates": 9,
+  "gate_items": 37,
+  "answers": 9,
+  "entered": 9,
+  "gated_files": 22,
+  "gated_papers": 17,
+  "cells_changed": 41,
+  "names_returned": 7,
+  "names_returned_by_paper": {
+   "RES": 2,
+   "TIE": 4,
+   "PATHS": 1
+  },
+  "ledger_texts_read_back": 16,
+  "readme_read_back": "EQUAL",
+  "hours_to_row_50": 5.74,
+  "waits_h": 1.08,
+  "hours_to_closing_row": 5.8025,
+  "ceiling_hours": 10,
+  "steps_rows": 51,
+  "expectations": {
+   "N1": "HOLDS",
+   "N2": "DOES NOT HOLD",
+   "N3": "HOLDS",
+   "N4": "HOLDS",
+   "N5": "HOLDS",
+   "N6": "HOLDS TO THIS PAGE"
+  },
+  "root_answer": "The later Lean act (Recommended)"
+ },
+ "banks": {
+  "events": {
+   "rows": 43,
+   "claim": 6,
+   "close": 37,
+   "new": 7,
+   "repeat": 36
+  },
+  "events_postseal": {
+   "rows": 0
+  },
+  "defects": {
+   "rows": 13,
+   "claim": 13,
+   "close": 0,
+   "new": 9,
+   "repeat": 4
+  },
+  "counter": {
+   "items": 56,
+   "claim": 19,
+   "close": 37,
+   "repeat": 40,
+   "new": 16,
+   "equal_to_banks": true
+  }
+ },
+ "corrigendum": [
+  {
+   "tag": "cd",
+   "texts_line": 2,
+   "equal": true,
+   "entered": true,
+   "sha256": "4d50d38e1b4e2dac",
+   "read": "data/b784_closing.txt :561, (N2) DOES NOT HOLD, RES 11 of 12 returned 2, TIE 3 of 6 returned 4, PATHS 7 of 8 returned 1; :125, NAMES RETURNED 7; :123, the status tool found ZeroActingPairing on three cells, the file name `ZeroActingPairing.lean` among them (data/b784_defects.txt (i)). What the navigator had read stands in no relay bank."
+  },
+  {
+   "tag": "ce",
+   "texts_line": 3,
+   "equal": true,
+   "entered": true,
+   "sha256": "cbd7abdc50e7d4db",
+   "read": "data/b784_gate_read_EPS.txt :37-:41, ITEM 1 (:528, Cassels and Fröhlich, \"read at text\", no source row and no bibliography line); data/b784_gate_read_BAL.txt :34-:37, ITEM 1 (:190, Rudnick's notes \"read whole\" by key K3, no bibliography row and no bank of the notes); data/b784_gate_read_RES.txt :53, ITEM 4 (:315, the opening page of each note, pp. 181 and 307, by key D3), standing in the four editions entered at gates 1, 2, 3 and 5 besides The Residue's (:119), five in all; data/b784_gate_read_TIE.txt :38-:45, ITEM 1 (:262, Titchmarsh at §4.12, Theorem 4.13 and §4.16, by key T4, no record of the read). The dates of the navigator's reads stand in no relay bank; the four rows are in block [S] (data/b785_texts.txt)."
+  },
+  {
+   "tag": "cf",
+   "texts_line": 4,
+   "equal": true,
+   "entered": true,
+   "sha256": "2cc65a579bdb9eff",
+   "read": "data/b784_gate_read_WSC.txt :32, ITEM 3 (b779's ITEM (c)-4, standing): \"the edition says two things of one read. :177, the Statements table: \"classical: Davenport–Heilbronn ...\" against the reference line; carried to the paper's next edition by a line of b784's closing."
+  }
+ ],
+ "claims_otherwise": [],
+ "read_narrower": [
+  "the 5.74 hours are the span to row 50; to the closing row 51 the span is 5.80 hours"
+ ],
+ "defects_struck": [],
+ "corrigenda_row": 102
+}
