@@ -1,0 +1,424 @@
+b784 -- (R394)(7)(b), AS b782`S (7) RAN IT: EACH REFERENCE LINE OF THE NINE EDITIONS SET BESIDE THE MAPS OF (R387), (R388) AND (R390) BY tools/refcompare.py`s COMPARISON, AS KEPT, through tools/b784_refcompare.py write (2026-12-07T05:51:48Z); the papers` HEAD 90b71f0d
+
+### THE KEPT VERDICT: AGREES or DIFFERS for a line a map holds; NOT IN THE MAP for one no map holds, which (6)(b) gives to the seat`s hand
+### read against BIBLIOGRAPHY.md and the source banks, printed beside each such line and outside every verdict. Opening words only of
+### each paper`s lines; no other line of a paper printed. [W10]: a line the tool fails to match to a name in the body, where the line
+### exists, is not an item. [W11]: a line "Not read; named for the history" is printed once.
+
+## THE MAPS READ
+  (R387) data/b777_texts.txt: PATHS v1.2 (:42, 31 entries) ; RESIDUE v2.2 (:43, 18 entries) ; SURROUND v1.2 (:44, 12 entries)
+  (R388) data/b778_texts.txt: PATHS v1.3 (:17, 6 entries) ; RESIDUE v2.3 (:18, 4 entries) ; SURROUND v1.3 (:19, 1 entries)
+  (R390) data/b780_texts.txt: A PLACE TO STAND v7.0 (:17, 18 entries)
+
+## EACH EDITION BESIDE THE MAP LINES (a line pairs where every word of its label stands in the edition`s title or stem)
+  day1/ONE_PAGE_PROOF_v3_2.md | v3.2 | NO MAP LINE PAIRS
+  phase1.5/spectral/THE_EPSTEIN_CONTROL_OBJECT_v1_2.md | v1.2 | NO MAP LINE PAIRS
+  phase1.5/spectral/BALANCE_AND_POSITIVITY_v1_0_2.md | v1.0.2 | NO MAP LINE PAIRS
+  phase1.5/method/INVARIANCE_BARRIERS_v2_3.md | v2.3 | NO MAP LINE PAIRS
+  day1/Which_Structure_Confines_v3_1_1.md | v3.1.1 | NO MAP LINE PAIRS
+  phase1.5/simplicity/SIMPLICITY_OF_RIEMANN_ZEROS_v2_0_2.md | v2.0.2 | NO MAP LINE PAIRS
+  phase1.5/proofs/THE_RESIDUE_OF_RH_v2_5.md | v2.5 | (R387) + (R388) RESIDUE v2.3 :18
+  day1/Third_Identity_Element_v4_1.md | v4.1 | NO MAP LINE PAIRS
+  phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE_v1_5.md | v1.5 | (R387) + (R388) PATHS v1.3 :17
+
+## THE SOURCE BANKS READ: b458_sources.json 0 ; b776_sources.json 51 ; b777_sources.json 26 ; b778_sources.json 3 ; b779_sources.json 18 ; b780_sources.json 10 ; b783_sources.json 6
+
+## ONE_PAGE_PROOF v3.2 (day1/ONE_PAGE_PROOF_v3_2.md, its References from :103, the body to :32): ROWS 6 ; AGREES 0 ; DIFFERS 0 ; NOT IN THE MAP 6
+  :105 E. Bombieri, J. C. Lagarias. Complements to Li's | MAP - = - | THE LINE: READ AT TEXT | NOT IN THE MAP
+      BESIDE, FOR THE HAND READ: authors Bombieri, Riemann ; source rows NONE FOUND ; BIBLIOGRAPHY.md lines :270, :330
+  :106 H. Davenport, H. Heilbronn. On the zeros of | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  :107 Y. Lee. On the zeros of Epstein zeta | MAP - = - | THE LINE: READ WHOLE | NOT IN THE MAP
+      BESIDE, FOR THE HAND READ: authors Read ; source rows b776:SRC-4 BY ITS arXiv NUMBER ; b777:SRC-R22 BY ITS arXiv NUMBER ; BIBLIOGRAPHY.md lines :50, :61, :62, :283, :284, :285, :292, :293
+  :108 X.-J. Li. The positivity of a sequence of | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  :109 A. Weil. Sur les « formules explicites » | MAP - = - | THE LINE: READ IN A TRANSLATION | NOT IN THE MAP
+      BESIDE, FOR THE HAND READ: authors nombres ; source rows NONE FOUND ; BIBLIOGRAPHY.md lines :61, :199, :354
+  :110 Lean sources: Mathlib, for ζ, Dirichlet L-functions and | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  THE WORKS THE BODY NAMES (1; with no reference line 1) ; THE MATCHERS` YIELD: version 1 (one or two names beside a year, a possessive with a year, an arXiv number) 1, with no reference line 1 ; version 2 (and lists with particles, each name alone, works by a possessive, lists with no year) 1, with no reference line 1:
+    :19 Bombieri and Lagarias 1999 -- NO LINE HOLDS THEM ALL: Bombieri at :105 ; Lagarias NO REFERENCE LINE [v1]
+  [W10] THE REFERENCE LINES NONE OF WHOSE BODY LINES NAMES ALL THEIR AUTHORS (5), each line existing, NOT ITEMS:
+    :105 E. Bombieri, J. C. Lagarias. Complements
+    :106 H. Davenport, H. Heilbronn. On the
+    :107 Y. Lee. On the zeros of
+    :108 X.-J. Li. The positivity of a
+    :109 A. Weil. Sur les « formules
+  [W11] THE LINES "Not read; named for the history" (0)
+
+## THE_EPSTEIN_CONTROL_OBJECT v1.2 (phase1.5/spectral/THE_EPSTEIN_CONTROL_OBJECT_v1_2.md, its References from :520, the body to :347): ROWS 19 ; AGREES 0 ; DIFFERS 0 ; NOT IN THE MAP 19
+  :522 A. Baker, *Imaginary quadratic fields with class number | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  :523 P. T. Bateman and E. Grosswald, *On Epstein's | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  :524 E. Bombieri and A. Ghosh, *Around the Davenport–Heilbronn | MAP - = - | THE LINE: READ | NOT IN THE MAP
+      BESIDE, FOR THE HAND READ: authors Bombieri, Ghosh ; source rows b776:SRC-6 BY ITS AUTHORS AND YEAR ; BIBLIOGRAPHY.md lines :288
+  :525 E. Bombieri and D. A. Hejhal, *Sur les | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  :526 E. Bombieri and J. C. Lagarias, *Complements to | MAP - = - | THE LINE: READ AT TEXT | NOT IN THE MAP
+      BESIDE, FOR THE HAND READ: authors Bombieri, Lagarias ; source rows b776:SRC-1 BY ITS AUTHORS AND YEAR ; BIBLIOGRAPHY.md lines :133, :270, :283, :330
+  :527 E. Bombieri and J. Mueller, *On the zeros | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  :528 J. W. S. Cassels and A. Fröhlich, *Hans | MAP - = - | THE LINE: READ AT TEXT | NOT IN THE MAP
+      BESIDE, FOR THE HAND READ: authors Cassels, Fröhlich ; source rows NONE FOUND ; BIBLIOGRAPHY.md lines none
+  :529 H. Davenport and H. Heilbronn, *On the zeros | MAP - = - | THE LINE: READ AT TEXT | NOT IN THE MAP
+      BESIDE, FOR THE HAND READ: authors Davenport, Heilbronn ; source rows b776:SRC-9 BY ITS AUTHORS AND YEAR ; BIBLIOGRAPHY.md lines :285, :288, :290, :426
+  :531 D. A. Hejhal, *Zeros of Epstein zeta functions | MAP - = - | THE LINE: READ AT TEXT | NOT IN THE MAP
+      BESIDE, FOR THE HAND READ: authors Hejhal ; source rows b776:SRC-5 BY ITS AUTHORS ALONE, THE ROW`S WORK NAMING NO YEAR ; BIBLIOGRAPHY.md lines :287
+  :532 Y. Lee, *On the Zeros of Epstein Zeta | MAP - = - | THE LINE: READ WHOLE | NOT IN THE MAP
+      BESIDE, FOR THE HAND READ: authors Lee ; source rows b776:SRC-4 BY ITS arXiv NUMBER ; b776:SRC-37 BY ITS AUTHORS ALONE, THE ROW`S WORK NAMING NO YEAR ; b777:SRC-R22 BY ITS arXiv NUMBER ; BIBLIOGRAPHY.md lines :255, :286, :320, :370
+  :533 X.-J. Li, *The positivity of a sequence of | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  :534 S. Omar, *On a class of Epstein zeta | MAP - = - | THE LINE: READ WHOLE | NOT IN THE MAP
+      BESIDE, FOR THE HAND READ: authors Omar ; source rows b776:SRC-2 BY ITS AUTHORS AND YEAR ; b777:SRC-R6 BY ITS AUTHORS ALONE, THE ROW`S WORK NAMING NO YEAR ; BIBLIOGRAPHY.md lines :284, :347
+  :535 H. S. A. Potter and E. C. Titchmarsh, | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  :536 H. M. Stark, *On complex quadratic fields with | MAP - = - | THE LINE: READ AT TEXT | NOT IN THE MAP
+      BESIDE, FOR THE HAND READ: authors Stark ; source rows NONE FOUND ; BIBLIOGRAPHY.md lines :259, :285, :335
+  :537 H. M. Stark, *On the zeros of Epstein's | MAP - = - | THE LINE: READ WHOLE | NOT IN THE MAP
+      BESIDE, FOR THE HAND READ: authors Stark ; source rows b776:SRC-3 BY ITS AUTHORS AND YEAR ; BIBLIOGRAPHY.md lines :259, :285, :335
+  :538 S. M. Voronin, *The zeros of zeta-functions of | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  :539 M. Watkins, *Class numbers of imaginary quadratic fields*, | MAP - = - | THE LINE: READ | NOT IN THE MAP
+      BESIDE, FOR THE HAND READ: authors Watkins ; source rows b776:SRC-7 BY ITS AUTHORS AND YEAR ; BIBLIOGRAPHY.md lines :289
+  :540 A. Weil, *Sur les “formules explicites” de la | MAP - = - | THE LINE: READ IN A TRANSLATION | NOT IN THE MAP
+      BESIDE, FOR THE HAND READ: authors Weil ; source rows b776:SRC-17 BY ITS AUTHORS ALONE, THE ROW`S WORK NAMING NO YEAR ; BIBLIOGRAPHY.md lines :59, :61, :199, :283, :297, :300, :318, :321
+  :541 Mathlib, the mathematical library of Lean 4, at | MAP - = - | THE LINE: READ | NOT IN THE MAP
+      BESIDE, FOR THE HAND READ: authors Mathlib ; source rows NONE FOUND ; BIBLIOGRAPHY.md lines none
+  THE WORKS THE BODY NAMES (16; with no reference line 1) ; THE MATCHERS` YIELD: version 1 (one or two names beside a year, a possessive with a year, an arXiv number) 11, with no reference line 1 ; version 2 (and lists with particles, each name alone, works by a possessive, lists with no year) 16, with no reference line 1:
+    :25 Epstein 1903 -- NO REFERENCE LINE [v1]
+    :67 Davenport and Heilbronn 1936 -- HAS A LINE AT :529 [v1]
+    :233 Baker and Stark (no year) -- EACH NAME HAS ITS OWN LINE: Baker at :522 ; Stark at :536, :537 [v2]
+    :275 Bombieri and Lagarias (no year) -- HAS A LINE AT :526 [v2]
+    :279 Voronin 1976 -- HAS A LINE AT :538 [v1]
+    :281 Stark 1967 -- HAS A LINE AT :537 [v1]
+    :281 Hejhal 1986 -- HAS A LINE AT :531 [v1]
+    :281 Potter and Titchmarsh (no year) -- HAS A LINE AT :535 [v2]
+    :281 Bateman and Grosswald (no year) -- HAS A LINE AT :523 [v2]
+    :281 Bombieri and Hejhal (no year) -- HAS A LINE AT :525 [v2]
+    :283 Bombieri and Mueller 2008 -- HAS A LINE AT :527 [v1]
+    :283 Lee 2012 -- HAS A LINE AT :532 [v1]
+    :283 Bombieri and Ghosh 2011 -- HAS A LINE AT :524 [v1]
+    :285 Omar 2017 -- HAS A LINE AT :534 [v1]
+    :289 Baker 1971 -- HAS A LINE AT :522 [v1]
+    :289 Stark 1975 -- HAS A LINE AT :536 [v1]
+  [W10] THE REFERENCE LINES NONE OF WHOSE BODY LINES NAMES ALL THEIR AUTHORS (2), each line existing, NOT ITEMS:
+    :528 J. W. S. Cassels and A.
+    :539 M. Watkins, *Class numbers of imaginary
+  [W11] THE LINES "Not read; named for the history" (0)
+
+## BALANCE_AND_POSITIVITY v1.0.2 (phase1.5/spectral/BALANCE_AND_POSITIVITY_v1_0_2.md, its References from :186, the body to :115): ROWS 8 ; AGREES 0 ; DIFFERS 0 ; NOT IN THE MAP 8
+  :188 E. Bombieri and J. C. Lagarias, *Complements to | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  :189 J. B. Conrey and A. Ghosh, *On the | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  :190 Z. Rudnick, *Analytic number theory, Spring 2022: Ankeny's | MAP - = - | THE LINE: READ WHOLE | NOT IN THE MAP
+      BESIDE, FOR THE HAND READ: authors Rudnick ; source rows NONE FOUND ; BIBLIOGRAPHY.md lines none
+  :191 P. Moree, *Artin's primitive root conjecture: a survey*, | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  :192 D. J. Platt and T. S. Trudgian, *The | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  :193 A. Voros, *Sharpenings of Li's criterion for the | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  :194 A. Weil, *Sur les courbes algébriques et les | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  :195 *A Place to Stand*; *Weil Positivity Is Equivalent | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  THE WORKS THE BODY NAMES (8; with no reference line 3) ; THE MATCHERS` YIELD: version 1 (one or two names beside a year, a possessive with a year, an arXiv number) 1, with no reference line 1 ; version 2 (and lists with particles, each name alone, works by a possessive, lists with no year) 8, with no reference line 3:
+    :1 Gives and What (no year) -- NO LINE HOLDS THEM ALL: Gives NO REFERENCE LINE ; What NO REFERENCE LINE [v2]
+    :11 Bombieri and Lagarias (no year) -- HAS A LINE AT :188 [v2]
+    :11 Voros and Bombieri (no year) -- EACH NAME HAS ITS OWN LINE: Voros at :193 ; Bombieri at :188 [v2]
+    :33 Conrey and Ghosh (no year) -- HAS A LINE AT :189 [v2]
+    :78 Platt and Trudgian (no year) -- HAS A LINE AT :192 [v2]
+    :98 Ankeny 1952 -- NO REFERENCE LINE [v1]
+    :98 Moree (no year) -- HAS A LINE AT :191 [v2]
+    :98 Landau and Siegel (no year) -- NO LINE HOLDS THEM ALL: Landau NO REFERENCE LINE ; Siegel NO REFERENCE LINE [v2]
+  [W10] THE REFERENCE LINES NONE OF WHOSE BODY LINES NAMES ALL THEIR AUTHORS (0), each line existing, NOT ITEMS:
+  [W11] THE LINES "Not read; named for the history" (0)
+
+## INVARIANCE_BARRIERS v2.3 (phase1.5/method/INVARIANCE_BARRIERS_v2_3.md, its References from :204, the body to :134): ROWS 17 ; AGREES 0 ; DIFFERS 0 ; NOT IN THE MAP 17
+  :206 T. Baker, J. Gill and R. Solovay, *Relativizations | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  :207 E. Bombieri and D. A. Hejhal, *Sur les | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  :208 T. M. Apostol, *Introduction to Analytic Number Theory*, | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  :209 H. Davenport and H. Heilbronn, *On the zeros | MAP - = - | THE LINE: READ AT TEXT | NOT IN THE MAP
+      BESIDE, FOR THE HAND READ: authors Davenport, Heilbronn ; source rows b776:SRC-9 BY ITS AUTHORS AND YEAR ; BIBLIOGRAPHY.md lines :285, :288, :290, :426
+  :210 H. G. Diamond, H. L. Montgomery and U. | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  :211 P. Epstein, *Zur Theorie allgemeiner Zetafunctionen*, Math. Ann. | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  :212 S. Lang, *Algebraic Number Theory*, 2nd ed., Graduate | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  :213 Y. Lee, *On the Zeros of Epstein Zeta | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  :214 J.-M. Couveignes and B. Edixhoven (eds.), *Computational Aspects | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  :215 L. J. Mordell, *On Mr. Ramanujan's empirical expansions | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  :216 H. S. A. Potter and E. C. Titchmarsh, | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  :217 S. M. Voronin, *The zeros of zeta-functions of | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  :218 N. Bulka, *li-criterion-rh-equivalence-lean* (Apache 2.0), a Lean library, | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  :219 H. Hamburger, *Über die Riemannsche Funktionalgleichung der ζ-Funktion*, | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  :220 G. Hiary and A. Saraeb, *Functional Equations Characterize | MAP - = - | THE LINE: READ WHOLE | NOT IN THE MAP
+      BESIDE, FOR THE HAND READ: authors Hiary, Saraeb ; source rows b776:SRC-45 BY ITS arXiv NUMBER ; BIBLIOGRAPHY.md lines :328
+  :221 E. C. Titchmarsh, *The Theory of the Riemann | MAP - = - | THE LINE: READ | NOT IN THE MAP
+      BESIDE, FOR THE HAND READ: authors Titchmarsh ; source rows b776:SRC-44 BY ITS AUTHORS AND YEAR ; b777:SRC-R26 BY ITS AUTHORS ALONE, THE ROW`S WORK NAMING NO YEAR ; BIBLIOGRAPHY.md lines :188, :269, :285, :327, :373
+  :222 *A Place to Stand*; *The Epstein Control Object*; | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  THE WORKS THE BODY NAMES (7; with no reference line 0) ; THE MATCHERS` YIELD: version 1 (one or two names beside a year, a possessive with a year, an arXiv number) 5, with no reference line 0 ; version 2 (and lists with particles, each name alone, works by a possessive, lists with no year) 7, with no reference line 0:
+    :84 Diamond and Montgomery and Vorhauer (no year) -- HAS A LINE AT :210 [v2]
+    :127 Potter and Titchmarsh 1935 -- HAS A LINE AT :216 [v1]
+    :127 Davenport and Heilbronn 1936 -- HAS A LINE AT :209 [v1]
+    :127 Voronin 1976 -- HAS A LINE AT :217 [v1]
+    :127 Bombieri and Hejhal 1987 -- HAS A LINE AT :207 [v1]
+    :129 Hiary and Saraeb 2026 -- HAS A LINE AT :220 [v1]
+    :131 Baker and Gill and Solovay (no year) -- HAS A LINE AT :206 [v2]
+  [W10] THE REFERENCE LINES NONE OF WHOSE BODY LINES NAMES ALL THEIR AUTHORS (4), each line existing, NOT ITEMS:
+    :212 S. Lang, *Algebraic Number Theory*, 2nd
+    :213 Y. Lee, *On the Zeros of
+    :214 J.-M. Couveignes and B. Edixhoven (eds.),
+    :215 L. J. Mordell, *On Mr. Ramanujan's
+  [W11] THE LINES "Not read; named for the history" (0)
+
+## Which_Structure_Confines v3.1.1 (day1/Which_Structure_Confines_v3_1_1.md, its References from :239, the body to :153): ROWS 18 ; AGREES 0 ; DIFFERS 0 ; NOT IN THE MAP 18
+  :242 *Spectral Inertness of the Product Formula*, a companion | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  :243 *Invariance Barriers in Analytic Number Theory*, a companion | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  :244 *Balance and Positivity*, a companion paper. | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  :245 *The Instructions in the Specification of ξ(s), Stage | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  :246 M. Aymone, S. Frómeta and R. Misturini, *How | MAP - = - | THE LINE: READ AT TEXT | NOT IN THE MAP
+      BESIDE, FOR THE HAND READ: authors Aymone, Frómeta, Misturini ; source rows b776:SRC-11 BY ITS arXiv NUMBER ; BIBLIOGRAPHY.md lines :293
+  :247 A. R. Booker and H. Then, *Rapid computation | MAP - = - | THE LINE: READ AT TEXT | NOT IN THE MAP
+      BESIDE, FOR THE HAND READ: authors Booker, Then ; source rows b780:SRC-V1 BY ITS arXiv NUMBER ; BIBLIOGRAPHY.md lines :425
+  :248 H. Davenport and H. Heilbronn, On the zeros | MAP - = - | THE LINE: READ AT TEXT | NOT IN THE MAP
+      BESIDE, FOR THE HAND READ: authors Davenport, Heilbronn ; source rows b776:SRC-9 BY ITS AUTHORS AND YEAR ; BIBLIOGRAPHY.md lines :285, :288, :290, :426
+  :249 C.-J. de la Vallée Poussin, Recherches analytiques sur | MAP - = - | THE LINE: READ IN ANOTHER PRINTING | NOT IN THE MAP
+      BESIDE, FOR THE HAND READ: authors Poussin ; source rows b777:SRC-R14 BY ITS AUTHORS AND YEAR ; BIBLIOGRAPHY.md lines :354
+  :250 J. Hadamard, Sur la distribution des zéros de | MAP - = - | THE LINE: READ AT TEXT | NOT IN THE MAP
+      BESIDE, FOR THE HAND READ: authors Hadamard ; source rows b778:SRC-T3 BY ITS AUTHORS AND YEAR ; BIBLIOGRAPHY.md lines :384
+  :251 J.-P. Kahane, *Some Random Series of Functions*, 2nd | MAP - = - | THE LINE: NOT READ | NOT IN THE MAP
+  :252 Y. Lee, *On the zeros of Epstein zeta | MAP - = - | THE LINE: READ WHOLE | NOT IN THE MAP
+      BESIDE, FOR THE HAND READ: authors Lee ; source rows b776:SRC-4 BY ITS arXiv NUMBER ; b776:SRC-37 BY ITS AUTHORS ALONE, THE ROW`S WORK NAMING NO YEAR ; b777:SRC-R22 BY ITS arXiv NUMBER ; BIBLIOGRAPHY.md lines :255, :286, :320, :370
+  :253 D. J. Platt, Numerical computations concerning the GRH, | MAP - = - | THE LINE: READ AT TEXT | NOT IN THE MAP
+      BESIDE, FOR THE HAND READ: authors Platt ; source rows b776:SRC-29 BY ITS AUTHORS ALONE, THE ROW`S WORK NAMING NO YEAR ; b779:SRC-U10 BY ITS AUTHORS AND YEAR ; BIBLIOGRAPHY.md lines :312, :372, :407
+  :254 D. J. Platt and T. S. Trudgian, The | MAP - = - | THE LINE: READ IN ANOTHER PRINTING | NOT IN THE MAP
+      BESIDE, FOR THE HAND READ: authors Platt, Trudgian ; source rows b776:SRC-29 BY ITS arXiv NUMBER ; b777:SRC-R25 BY ITS arXiv NUMBER ; BIBLIOGRAPHY.md lines :312, :372
+  :255 A. Selberg, Old and new conjectures and results | MAP - = - | THE LINE: NOT READ | NOT IN THE MAP
+  :256 R. Spira, Some zeros of the Titchmarsh counterexample, | MAP - = - | THE LINE: READ WHOLE | NOT IN THE MAP
+      BESIDE, FOR THE HAND READ: authors Spira ; source rows NONE FOUND ; BIBLIOGRAPHY.md lines :269
+  :257 E. C. Titchmarsh, *The Theory of the Riemann | MAP - = - | THE LINE: READ AT TEXT | NOT IN THE MAP
+      BESIDE, FOR THE HAND READ: authors Titchmarsh ; source rows b776:SRC-44 BY ITS AUTHORS AND YEAR ; b777:SRC-R26 BY ITS AUTHORS ALONE, THE ROW`S WORK NAMING NO YEAR ; BIBLIOGRAPHY.md lines :188, :269, :285, :327, :373
+  :258 E. Tollis, Zeros of Dedekind zeta functions in | MAP - = - | THE LINE: READ AT TEXT | NOT IN THE MAP
+      BESIDE, FOR THE HAND READ: authors Tollis ; source rows b779:SRC-U11 BY ITS AUTHORS AND YEAR ; BIBLIOGRAPHY.md lines :408
+  :259 S. M. Voronin, The zeros of zeta-functions of | MAP - = - | THE LINE: NOT READ ; ITS CARRIER :252 | NOT IN THE MAP
+  THE WORKS THE BODY NAMES (14; with no reference line 10) ; THE MATCHERS` YIELD: version 1 (one or two names beside a year, a possessive with a year, an arXiv number) 11, with no reference line 7 ; version 2 (and lists with particles, each name alone, works by a possessive, lists with no year) 14, with no reference line 10:
+    :9 Heilbronn 1936 -- NO REFERENCE LINE [v1]
+    :9 Voronin 1976 -- NO REFERENCE LINE [v1]
+    :26 Platt and Trudgian 2021 -- NO LINE HOLDS THEM ALL: Platt NO REFERENCE LINE ; Trudgian NO REFERENCE LINE [v1]
+    :41 Lee 2012 -- HAS A LINE AT :252 [v1]
+    :61 Spira 1994 -- NO REFERENCE LINE [v1]
+    :70 Platt 2016 -- NO REFERENCE LINE [v1]
+    :71 Tollis 1997 -- NO REFERENCE LINE [v1]
+    :76 Misturini 2023 -- HAS A LINE AT :246 [v1]
+    :76 Kahane 1985 -- HAS A LINE AT :251 [v1]
+    :92 Baker and Stark (no year) -- NO LINE HOLDS THEM ALL: Baker NO REFERENCE LINE ; Stark NO REFERENCE LINE [v2]
+    :120 Hadamard and Poussin 1896 -- NO LINE HOLDS THEM ALL: Hadamard NO REFERENCE LINE ; Poussin NO REFERENCE LINE [v2]
+    :132 Scope and Limitations (no year) -- NO LINE HOLDS THEM ALL: Scope NO REFERENCE LINE ; Limitations NO REFERENCE LINE [v2]
+    :142 Selberg 1991 -- HAS A LINE AT :255 [v1]
+    :142 Epstein and Davenport (no year) -- NO LINE HOLDS THEM ALL: Epstein NO REFERENCE LINE ; Davenport NO REFERENCE LINE [v2]
+  [W10] THE REFERENCE LINES NONE OF WHOSE BODY LINES NAMES ALL THEIR AUTHORS (6), each line existing, NOT ITEMS:
+    :245 *The Instructions in the Specification of
+    :249 C.-J. de la Vallée Poussin, Recherches
+    :250 J. Hadamard, Sur la distribution des
+    :255 A. Selberg, Old and new conjectures
+    :256 R. Spira, Some zeros of the
+    :258 E. Tollis, Zeros of Dedekind zeta
+  [W11] THE LINES "Not read; named for the history" (0)
+
+## SIMPLICITY_OF_RIEMANN_ZEROS v2.0.2 (phase1.5/simplicity/SIMPLICITY_OF_RIEMANN_ZEROS_v2_0_2.md, its References from :168, the body to :100): ROWS 8 ; AGREES 0 ; DIFFERS 0 ; NOT IN THE MAP 8
+  :170 A. Connes, C. Consani and H. Moscovici, *Zeta | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  :171 S. M. Gonek, *Mean values of the Riemann | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  :172 B. Mazur and A. Wiles, *Class fields of | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  :173 A. Speiser, *Geometrisches zur Riemannschen Zetafunktion*, Mathematische Annalen | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  :174 R. Garunkštis, *Zeros of the extended Selberg class | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  :175 R. Spira, *On the Riemann zeta function*, Journal | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  :176 H. M. Stark, *On the zeros of Epstein's | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  :177 *A Place to Stand*; *Weil Positivity Is Equivalent | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  THE WORKS THE BODY NAMES (7; with no reference line 1) ; THE MATCHERS` YIELD: version 1 (one or two names beside a year, a possessive with a year, an arXiv number) 6, with no reference line 0 ; version 2 (and lists with particles, each name alone, works by a possessive, lists with no year) 7, with no reference line 1:
+    :25 Spira 1969 -- HAS A LINE AT :175 [v1]
+    :37 Speiser 1934 -- HAS A LINE AT :173 [v1]
+    :91 Mazur and Wiles 1984 -- HAS A LINE AT :172 [v1]
+    :91 Kubota and Leopoldt (no year) -- NO LINE HOLDS THEM ALL: Kubota NO REFERENCE LINE ; Leopoldt NO REFERENCE LINE [v2]
+    :92 Stark 1967 -- HAS A LINE AT :176 [v1]
+    :93 Connes and Consani and Moscovici 2025 -- HAS A LINE AT :170 [v2]
+    :97 Gonek 1984 -- HAS A LINE AT :171 [v1]
+  [W10] THE REFERENCE LINES NONE OF WHOSE BODY LINES NAMES ALL THEIR AUTHORS (1), each line existing, NOT ITEMS:
+    :174 R. Garunkštis, *Zeros of the extended
+  [W11] THE LINES "Not read; named for the history" (0)
+
+## THE_RESIDUE_OF_RH v2.5 (phase1.5/proofs/THE_RESIDUE_OF_RH_v2_5.md, its References from :311, the body to :204): ROWS 21 ; AGREES 9 ; DIFFERS 12 ; NOT IN THE MAP 0
+  :313 E. Bombieri and J. C. Lagarias, *Complements to | MAP Bombieri and Lagarias = b776:SRC-1 | THE LINE: READ AT TEXT | AGREES
+  :314 J. B. Conrey and X.-J. Li, *A note | MAP Conrey and Li = R11 | THE LINE: READ IN ANOTHER PRINTING | DIFFERS -- THE MAP`S ROW DOES NOT STAND: SRC-R11 NOT IN data/b784_sources.json
+  :315 H. Davenport and H. Heilbronn, *On the zeros | MAP Davenport and Heilbronn = b776:SRC-9, carrier Bombieri and Ghosh (the carrier the paper's line names, which part 3 of (R387) left out) | THE LINE: READ AT TEXT, IN PART ; ITS CARRIER :318 | DIFFERS -- THE CARRIER: THE MAP`S Bombieri and Ghosh (the carrier the paper's line names, which part 3 of (R387) left out) (no line), THE LINE`S :318
+  :316 A. Grothendieck, *Sur une note de Mattuck–Tate*, J. | MAP Grothendieck = b776:SRC-38 | THE LINE: READ WHOLE | AGREES
+  :317 J. Hadamard, *Sur la distribution des zéros de | MAP Hadamard = T3 | THE LINE: READ AT TEXT | DIFFERS -- THE MAP`S ROW DOES NOT STAND: THE MAP`S ROW T3 READ AS NO ROW
+  :318 E. Bombieri and A. Ghosh, *Around the Davenport–Heilbronn | MAP Bombieri and Ghosh = bank: data/b755_literature.txt :77-:127 | THE LINE: READ AT CONTENT IN A BANK OF ITS SENTENCES | AGREES
+  :319 L. de Branges, *Hilbert Spaces of Entire Functions*, | MAP de Branges = none, carrier Lagarias | THE LINE: NOT READ ; ITS CARRIER :320, :324, :328 | AGREES
+  :320 J. C. Lagarias, *Hilbert spaces of entire functions | MAP Lagarias, Hilbert spaces = R20 | THE LINE: READ IN ANOTHER PRINTING, IN PART | DIFFERS -- THE MAP`S ROW DOES NOT STAND: SRC-R20 NOT IN data/b784_sources.json
+  :321 J. B. Keiper, *Power series expansions of Riemann's | MAP Keiper = b776:SRC-46 | THE LINE: READ WHOLE | AGREES
+  :322 C.-J. de la Vallée Poussin, *Recherches analytiques sur | MAP de la Vallée Poussin = R14 | THE LINE: READ IN ANOTHER PRINTING, IN PART | DIFFERS -- THE MAP`S ROW DOES NOT STAND: SRC-R14 NOT IN data/b784_sources.json
+  :323 E. C. Titchmarsh, *The Theory of the Riemann | MAP Titchmarsh = R26 | THE LINE: READ AT TEXT | DIFFERS -- THE MAP`S ROW DOES NOT STAND: SRC-R26 NOT IN data/b784_sources.json
+  :324 J. C. Lagarias, *Zero spacing distributions for differenced | MAP Lagarias, Zero spacing = R12 | THE LINE: READ AT TEXT | DIFFERS -- THE MAP`S ROW DOES NOT STAND: SRC-R12 NOT IN data/b784_sources.json
+  :325 X.-J. Li, *The positivity of a sequence of | MAP Li = R15 | THE LINE: READ AT TEXT | DIFFERS -- THE MAP`S ROW DOES NOT STAND: SRC-R15 NOT IN data/b784_sources.json
+  :326 D. J. Platt and T. S. Trudgian, *The | MAP Platt and Trudgian = R25 | THE LINE: READ IN ANOTHER PRINTING | DIFFERS -- THE MAP`S ROW DOES NOT STAND: SRC-R25 NOT IN data/b784_sources.json
+  :327 A. Selberg, *Harmonic analysis and discontinuous groups in | MAP Selberg = R21 | THE LINE: READ IN A TRANSLATION | DIFFERS -- THE MAP`S ROW DOES NOT STAND: SRC-R21 NOT IN data/b784_sources.json
+  :328 J. C. Lagarias, *Li coefficients for automorphic L-functions*, | MAP Lagarias, Li coefficients = b776:SRC-24 | THE LINE: READ AT TEXT | AGREES
+  :329 S. Omar, R. Ouni and K. Mazhouda, *On | MAP Omar, Ouni and Mazhouda = R6 | THE LINE: READ AT TEXT | DIFFERS -- THE MAP`S ROW DOES NOT STAND: SRC-R6 NOT IN data/b784_sources.json
+  :330 T. S. Trudgian, *An improved upper bound for | MAP Trudgian = R16 | THE LINE: READ AT TEXT | DIFFERS -- THE MAP`S ROW DOES NOT STAND: SRC-R16 NOT IN data/b784_sources.json
+  :331 A. Voros, *Sharpenings of Li's criterion for the | MAP Voros = b776:SRC-34 | THE LINE: READ IN ANOTHER PRINTING | AGREES
+  :332 A. Weil, *Sur les courbes algébriques et les | MAP Weil, Sur les courbes = b776:SRC-35 | THE LINE: READ AT TEXT | AGREES
+  :333 A. Weil, *Sur les « formules explicites » | MAP Weil 1952 = BIBLIOGRAPHY Weil1952 | THE LINE: READ IN A TRANSLATION | AGREES
+  THE WORKS THE BODY NAMES (11; with no reference line 1) ; THE MATCHERS` YIELD: version 1 (one or two names beside a year, a possessive with a year, an arXiv number) 9, with no reference line 0 ; version 2 (and lists with particles, each name alone, works by a possessive, lists with no year) 11, with no reference line 1:
+    :41 Li 1997 -- HAS A LINE AT :325 [v1]
+    :41 Bombieri and Lagarias 1999 -- HAS A LINE AT :313 [v1]
+    :47 Voros 2006 -- HAS A LINE AT :331 [v1]
+    :57 Hadamard and Poussin 1896 -- EACH NAME HAS ITS OWN LINE: Hadamard at :317 ; Poussin at :322 [v2]
+    :114 Weil 1948 -- HAS A LINE AT :332 [v1]
+    :114 Castelnuovo and Severi (no year) -- NO LINE HOLDS THEM ALL: Castelnuovo NO REFERENCE LINE ; Severi NO REFERENCE LINE [v2]
+    :130 Platt and Trudgian 2021 -- HAS A LINE AT :326 [v1]
+    :132 Keiper 1992 -- HAS A LINE AT :321 [v1]
+    :132 Omar and Ouni and Mazhouda (no year) -- HAS A LINE AT :329 [v2]
+    :136 Lagarias 2006 -- HAS A LINE AT :320, :324 [v1]
+    :136 Conrey and Li 2000 -- HAS A LINE AT :314 [v1]
+  [W10] THE REFERENCE LINES NONE OF WHOSE BODY LINES NAMES ALL THEIR AUTHORS (3), each line existing, NOT ITEMS:
+    :316 A. Grothendieck, *Sur une note de
+    :318 E. Bombieri and A. Ghosh, *Around -- THE CARRIER OF :315
+    :323 E. C. Titchmarsh, *The Theory of
+  [W11] THE LINES "Not read; named for the history" (0)
+
+## Third_Identity_Element v4.1 (day1/Third_Identity_Element_v4_1.md, its References from :250, the body to :182): ROWS 11 ; AGREES 0 ; DIFFERS 0 ; NOT IN THE MAP 11
+  :253 *The Instructions in the Specification of ξ(s), Stage | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  :254 *Spectral Inertness of the Product Formula*, a companion | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  :255 E. Artin and G. Whaples, Axiomatic characterization of | MAP - = - | THE LINE: READ WHOLE | NOT IN THE MAP
+      BESIDE, FOR THE HAND READ: authors Artin, Whaples ; source rows b776:SRC-10 BY ITS AUTHORS AND YEAR ; BIBLIOGRAPHY.md lines :292
+  :256 A. R. Calderbank and P. W. Shor, *Good | MAP - = - | THE LINE: READ AT TEXT | NOT IN THE MAP
+      BESIDE, FOR THE HAND READ: authors Calderbank, Shor ; source rows b779:SRC-U5 BY ITS AUTHORS AND YEAR ; BIBLIOGRAPHY.md lines :402
+  :257 B. Farb and D. Margalit, *A Primer on | MAP - = - | THE LINE: READ AT TEXT | NOT IN THE MAP
+      BESIDE, FOR THE HAND READ: authors Farb, Margalit ; source rows b779:SRC-U6 BY ITS AUTHORS AND YEAR ; BIBLIOGRAPHY.md lines :403
+  :258 V. Guruswami, A. Rudra and M. Sudan, *Essential | MAP - = - | THE LINE: READ AT TEXT | NOT IN THE MAP
+      BESIDE, FOR THE HAND READ: authors Guruswami, Rudra, Sudan ; source rows b779:SRC-U3 BY ITS AUTHORS AND YEAR ; BIBLIOGRAPHY.md lines :400
+  :259 D. H. Lehmer, On a problem of Størmer, | MAP - = - | THE LINE: READ AT TEXT | NOT IN THE MAP
+      BESIDE, FOR THE HAND READ: authors Lehmer ; source rows b776:SRC-41 BY ITS AUTHORS AND YEAR ; BIBLIOGRAPHY.md lines :324, :353
+  :260 A. M. Steane, *Multiple particle interference and quantum | MAP - = - | THE LINE: READ AT TEXT | NOT IN THE MAP
+      BESIDE, FOR THE HAND READ: authors Steane ; source rows b779:SRC-U4 BY ITS arXiv NUMBER ; BIBLIOGRAPHY.md lines :401
+  :261 C. Størmer, Quelques théorèmes sur l'équation de Pell | MAP - = - | THE LINE: NOT READ | NOT IN THE MAP
+  :262 E. C. Titchmarsh, *The Theory of the Riemann | MAP - = - | THE LINE: READ AT TEXT | NOT IN THE MAP
+      BESIDE, FOR THE HAND READ: authors Titchmarsh ; source rows b776:SRC-44 BY ITS AUTHORS AND YEAR ; b777:SRC-R26 BY ITS AUTHORS ALONE, THE ROW`S WORK NAMING NO YEAR ; BIBLIOGRAPHY.md lines :188, :269, :285, :327, :373
+  :263 J. Wilson, *Five definitions of the (pure) braid | MAP - = - | THE LINE: READ AT TEXT | NOT IN THE MAP
+      BESIDE, FOR THE HAND READ: authors Wilson ; source rows b779:SRC-U7 BY ITS AUTHORS ALONE, THE ROW`S WORK NAMING NO YEAR ; BIBLIOGRAPHY.md lines :404
+  THE WORKS THE BODY NAMES (3; with no reference line 3) ; THE MATCHERS` YIELD: version 1 (one or two names beside a year, a possessive with a year, an arXiv number) 1, with no reference line 1 ; version 2 (and lists with particles, each name alone, works by a possessive, lists with no year) 3, with no reference line 3:
+    :60 Chain and Pair (no year) -- NO LINE HOLDS THEM ALL: Chain NO REFERENCE LINE ; Pair NO REFERENCE LINE [v2]
+    :62 Størmer 1897 -- NO REFERENCE LINE [v1]
+    :102 Artin and Whaples (no year) -- NO LINE HOLDS THEM ALL: Artin NO REFERENCE LINE ; Whaples NO REFERENCE LINE [v2]
+  [W10] THE REFERENCE LINES NONE OF WHOSE BODY LINES NAMES ALL THEIR AUTHORS (7), each line existing, NOT ITEMS:
+    :255 E. Artin and G. Whaples, Axiomatic
+    :256 A. R. Calderbank and P. W.
+    :257 B. Farb and D. Margalit, *A
+    :258 V. Guruswami, A. Rudra and M.
+    :259 D. H. Lehmer, On a problem
+    :261 C. Størmer, Quelques théorèmes sur l'équation
+    :263 J. Wilson, *Five definitions of the
+  [W11] THE LINES "Not read; named for the history" (0)
+
+## PATHS_TO_THE_CRITICAL_LINE v1.5 (phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE_v1_5.md, its References from :370, the body to :232): ROWS 45 ; AGREES 15 ; DIFFERS 22 ; NOT IN THE MAP 8
+  :372 T. M. Apostol, *Introduction to Analytic Number Theory*, | MAP - = - | THE LINE: READ AT TEXT | NOT IN THE MAP
+      BESIDE, FOR THE HAND READ: authors Apostol ; source rows b776:SRC-39 BY ITS AUTHORS AND YEAR ; b783:SRC-W1 BY ITS AUTHORS AND YEAR ; BIBLIOGRAPHY.md lines :204, :322, :455
+  :373 M. V. Berry and J. P. Keating, *The | MAP Berry and Keating = b776:SRC-16 | THE LINE: READ AT TEXT | AGREES
+  :374 E. Bombieri, *On the large sieve*, Mathematika 12 | MAP Bombieri, On the large sieve = none, carrier Maynard | THE LINE: NOT READ ; ITS CARRIER :375 | AGREES
+  :375 J. Maynard, *Primes in arithmetic progressions to large | MAP Maynard = R23 | THE LINE: READ AT TEXT | DIFFERS -- THE MAP`S ROW DOES NOT STAND: SRC-R23 NOT IN data/b784_sources.json
+  :376 E. Bombieri and J. C. Lagarias, *Complements to | MAP Bombieri and Lagarias = b776:SRC-1 | THE LINE: READ AT TEXT | AGREES
+  :377 J.-B. Bost and A. Connes, *Hecke algebras, type | MAP Bost and Connes = R17 | THE LINE: READ IN ANOTHER PRINTING | DIFFERS -- THE MAP`S ROW DOES NOT STAND: SRC-R17 NOT IN data/b784_sources.json
+  :378 A. Connes and C. Consani, *Weil positivity and | MAP Connes and Consani, Weil positivity = R24 | THE LINE: READ AT TEXT | DIFFERS -- THE MAP`S ROW DOES NOT STAND: SRC-R24 NOT IN data/b784_sources.json
+  :379 J. Borger, *Λ-rings and the field with one | MAP Borger = R7 | THE LINE: READ AT TEXT | DIFFERS -- THE MAP`S ROW DOES NOT STAND: SRC-R7 NOT IN data/b784_sources.json
+  :380 A. Connes and C. Consani, *On the Jacobian | MAP Connes and Consani, On the Jacobian = R4 | THE LINE: READ AT TEXT | DIFFERS -- THE MAP`S ROW DOES NOT STAND: SRC-R4 NOT IN data/b784_sources.json
+  :381 A. Connes, C. Consani and H. Moscovici, *Zeta | MAP Connes, Consani and Moscovici = T2 | THE LINE: READ AT TEXT | DIFFERS -- THE MAP`S ROW DOES NOT STAND: THE MAP`S ROW T2 READ AS NO ROW
+  :382 H. Davenport and H. Heilbronn, *On the zeros | MAP Davenport and Heilbronn = b776:SRC-9, carrier Stark | THE LINE: READ AT TEXT, IN PART ; ITS CARRIER :383 | AGREES
+  :383 H. M. Stark, *On the zeros of Epstein's | MAP Stark = b776:SRC-3 | THE LINE: READ WHOLE | AGREES
+  :384 C. Deninger, *Some analogies between number theory and | MAP Deninger, Some analogies = R8 | THE LINE: READ AT TEXT | DIFFERS -- THE MAP`S ROW DOES NOT STAND: SRC-R8 NOT IN data/b784_sources.json
+  :385 P. G. L. Dirichlet, the memoir of 1837 | MAP - = - | THE LINE: NOT READ ; ITS CARRIER :372 | NOT IN THE MAP
+  :386 L. Euler, *Variae observationes circa series infinitas*, Commentarii | MAP Euler = T1 | THE LINE: READ IN ANOTHER PRINTING | DIFFERS -- THE MAP`S ROW DOES NOT STAND: THE MAP`S ROW T1 READ AS NO ROW
+  :387 P. Pollack, *Euler and the partial sums of | MAP - = - | THE LINE: READ WHOLE | NOT IN THE MAP
+      BESIDE, FOR THE HAND READ: authors Pollack ; source rows b779:SRC-U1 BY ITS AUTHORS AND YEAR ; BIBLIOGRAPHY.md lines :398
+  :388 J. Friedlander and H. Iwaniec, *Opera de Cribro*, | MAP - = - | THE LINE: READ AT TEXT, IN PART | NOT IN THE MAP
+      BESIDE, FOR THE HAND READ: authors Friedlander, Iwaniec ; source rows b779:SRC-U2 BY ITS AUTHORS ALONE, THE ROW`S WORK NAMING NO YEAR ; BIBLIOGRAPHY.md lines :399
+  :389 A. Groskin, *A finite Guinand–Weil dictionary and archimedean | MAP Groskin = R1 | THE LINE: READ AT TEXT | DIFFERS -- THE MAP`S ROW DOES NOT STAND: SRC-R1 NOT IN data/b784_sources.json
+  :390 A. Grothendieck, *Sur une note de Mattuck–Tate*, J. | MAP Grothendieck = b776:SRC-38 | THE LINE: READ WHOLE | AGREES
+  :391 J. Hadamard, *Sur la distribution des zéros de | MAP Hadamard = T3 | THE LINE: READ AT TEXT | DIFFERS -- THE MAP`S ROW DOES NOT STAND: THE MAP`S ROW T3 READ AS NO ROW
+  :392 C. G. J. Jacobi, the work Riemann cites | MAP - = - | THE LINE: NOT READ ; ITS CARRIER :402 | NOT IN THE MAP
+  :393 H. Jacquet and J. A. Shalika, *On Euler | MAP Jacquet and Shalika = R19 | THE LINE: READ AT TEXT, IN PART | DIFFERS -- THE MAP`S ROW DOES NOT STAND: SRC-R19 NOT IN data/b784_sources.json
+  :394 C. Deninger, *Analogies between analysis on foliated spaces | MAP Deninger, Analogies between analysis = R2 | THE LINE: READ AT TEXT | DIFFERS -- THE MAP`S ROW DOES NOT STAND: SRC-R2 NOT IN data/b784_sources.json
+  :395 C. Deninger and W. Singhof, *Real polarizable Hodge | MAP Deninger and Singhof = R3 | THE LINE: READ AT TEXT | DIFFERS -- THE MAP`S ROW DOES NOT STAND: SRC-R3 NOT IN data/b784_sources.json
+  :396 N. M. Katz and P. Sarnak, *Random Matrices, | MAP Katz and Sarnak = b776:SRC-22 | THE LINE: READ AT TEXT | AGREES
+  :397 J. B. Keiper, *Power series expansions of Riemann's | MAP Keiper = b776:SRC-46 | THE LINE: READ WHOLE | AGREES
+  :398 J. C. Lagarias, *On a positivity property of | MAP Lagarias, On a positivity property = b776:SRC-23 | THE LINE: READ IN ANOTHER PRINTING | AGREES
+  :399 X.-J. Li, *The positivity of a sequence of | MAP Li = R15 | THE LINE: READ AT TEXT | DIFFERS -- THE MAP`S ROW DOES NOT STAND: SRC-R15 NOT IN data/b784_sources.json
+  :400 Yu. V. Linnik, the origin of the large | MAP - = - | THE LINE: NOT READ ; ITS CARRIER :388 | NOT IN THE MAP
+  :401 P. Moree, *Artin's primitive root conjecture: a survey*, | MAP - = - | THE LINE: READ AT TEXT | NOT IN THE MAP
+      BESIDE, FOR THE HAND READ: authors Moree ; source rows b783:SRC-W4 BY ITS arXiv NUMBER ; BIBLIOGRAPHY.md lines :449
+  :402 B. Riemann, *Ueber die Anzahl der Primzahlen unter | MAP - = - | THE LINE: READ IN A TRANSLATION | NOT IN THE MAP
+      BESIDE, FOR THE HAND READ: authors Riemann ; source rows b776:SRC-23 BY ITS AUTHORS ALONE, THE ROW`S WORK NAMING NO YEAR ; b776:SRC-30 BY ITS AUTHORS AND YEAR ; b776:SRC-43 BY ITS AUTHORS ALONE, THE ROW`S WORK NAMING NO YEAR ; b780:SRC-V5 BY ITS AUTHORS AND YEAR ; b780:SRC-V6 BY ITS AUTHORS ALONE, THE ROW`S WORK NAMING NO YEAR ; BIBLIOGRAPHY.md lines :32, :129, :179, :185, :215, :256, :270, :306
+  :403 A. Selberg, *Harmonic analysis and discontinuous groups in | MAP Selberg, Harmonic analysis = R21 | THE LINE: READ IN A TRANSLATION | DIFFERS -- THE MAP`S ROW DOES NOT STAND: SRC-R21 NOT IN data/b784_sources.json
+  :404 C.-J. de la Vallée Poussin, *Recherches analytiques sur | MAP de la Vallée Poussin = R14 | THE LINE: READ IN ANOTHER PRINTING, IN PART | DIFFERS -- THE MAP`S ROW DOES NOT STAND: SRC-R14 NOT IN data/b784_sources.json
+  :405 E. C. Titchmarsh, *The Theory of the Riemann | MAP Titchmarsh = R26 | THE LINE: READ AT TEXT | DIFFERS -- THE MAP`S ROW DOES NOT STAND: SRC-R26 NOT IN data/b784_sources.json
+  :406 A. I. Vinogradov, *The density hypothesis for Dirichlet | MAP A. I. Vinogradov = none, carrier Maynard (b777:SRC-R23) | THE LINE: NOT READ ; ITS CARRIER :375 | DIFFERS -- THE CARRIER: THE MAP`S Maynard (b777:SRC-R23) (no line), THE LINE`S :375
+  :407 S. M. Voronin, *The zeros of zeta-functions of | MAP Voronin = none, carrier Lee | THE LINE: NOT READ ; ITS CARRIER :408 | AGREES
+  :408 Y. Lee, *On the zeros of Epstein zeta | MAP Lee = R22 | THE LINE: READ WHOLE | DIFFERS -- THE MAP`S ROW DOES NOT STAND: SRC-R22 NOT IN data/b784_sources.json
+  :409 M. Suzuki, *Weil's quadratic form via the screw | MAP Suzuki = R9 and R10 | THE LINE: READ AT TEXT | DIFFERS -- THE MAP`S ROW DOES NOT STAND: SRC-R9 NOT IN data/b784_sources.json ; SRC-R10 NOT IN data/b784_sources.json
+  :410 J. Tate, *Fourier analysis in number fields and | MAP Tate = b776:SRC-32 | THE LINE: READ WHOLE | AGREES
+  :411 A. Voros, *Sharpenings of Li's criterion for the | MAP Voros = b776:SRC-34 | THE LINE: READ IN ANOTHER PRINTING | AGREES
+  :412 J.-L. Waldspurger, *Sur les coefficients de Fourier des | MAP Waldspurger = R18 | THE LINE: READ AT TEXT | DIFFERS -- THE MAP`S ROW DOES NOT STAND: SRC-R18 NOT IN data/b784_sources.json
+  :413 A. Weil, *Sur les courbes algébriques et les | MAP Weil, Sur les courbes = b776:SRC-35 | THE LINE: READ AT TEXT | AGREES
+  :414 A. Weil, *Sur les “formules explicites” de la | MAP Weil 1952 = BIBLIOGRAPHY Weil1952 | THE LINE: READ IN A TRANSLATION | AGREES
+  :415 A. Weil, *Sur les formules explicites de la | MAP Weil 1972 = R5 | THE LINE: READ IN ANOTHER PRINTING | DIFFERS -- THE MAP`S ROW DOES NOT STAND: SRC-R5 NOT IN data/b784_sources.json
+  :416 Mathlib, the mathematical library of Lean 4. | MAP Mathlib = the library, no row | THE LINE: NO READ STATED | AGREES
+  THE WORKS THE BODY NAMES (27; with no reference line 1) ; THE MATCHERS` YIELD: version 1 (one or two names beside a year, a possessive with a year, an arXiv number) 15, with no reference line 0 ; version 2 (and lists with particles, each name alone, works by a possessive, lists with no year) 27, with no reference line 1:
+    :37 Jacobi and Riemann (no year) -- NO LINE HOLDS THEM ALL: Jacobi NO REFERENCE LINE ; Riemann at :402 [v2]
+    :45 Berry and Keating (no year) -- HAS A LINE AT :373 [v2]
+    :49 Moree (no year) -- HAS A LINE AT :401 [v2]
+    :49 Bombieri and Vinogradov (no year) -- EACH NAME HAS ITS OWN LINE: Bombieri at :374, :376 ; Vinogradov at :406 [v2]
+    :53 Lagarias 1999 -- HAS A LINE AT :376, :398 [v1]
+    :61 Weil 1952 -- HAS A LINE AT :414 [v1]
+    :61 Li 1997 -- HAS A LINE AT :399 [v1]
+    :61 Bombieri and Lagarias 1999 -- HAS A LINE AT :376 [v1]
+    :61 Voros 2004 -- ITS AUTHOR HAS A LINE, NOT AT THIS YEAR [v1]
+    :122 Voros 2006 -- HAS A LINE AT :411 [v1]
+    :127 Weil 1948 -- HAS A LINE AT :413 [v1]
+    :127 Grothendieck 1958 -- HAS A LINE AT :390 [v1]
+    :128 Hadamard and Poussin 1896 -- EACH NAME HAS ITS OWN LINE: Hadamard at :391 ; Poussin at :404 [v2]
+    :129 Keiper 1992 -- HAS A LINE AT :397 [v1]
+    :149 Jacquet and Shalika (no year) -- HAS A LINE AT :393 [v2]
+    :168 Connes and Consani (no year) -- HAS A LINE AT :378, :380, :381 [v2]
+    :169 Bost and Connes (no year) -- HAS A LINE AT :377 [v2]
+    :173 Connes and Consani and Moscovici 2025 -- HAS A LINE AT :381 [v2]
+    :173 Suzuki 2026 -- HAS A LINE AT :409 [v1]
+    :177 Groskin 2026 -- HAS A LINE AT :389 [v1]
+    :204 Katz and Sarnak (no year) -- HAS A LINE AT :396 [v2]
+    :221 Tate (no year) -- HAS A LINE AT :410 [v2]
+    :229 Davenport and Heilbronn 1936 -- HAS A LINE AT :382 [v1]
+    :229 Voronin 1976 -- HAS A LINE AT :407 [v1]
+    :229 Deninger and Connes and Consani (no year) -- EACH NAME HAS ITS OWN LINE: Deninger at :384, :394, :395 ; Connes at :377, :378, :380, :381 ; Consani at :378, :380, :381 [v2]
+    :229 Selberg and Waldspurger (no year) -- EACH NAME HAS ITS OWN LINE: Selberg at :403 ; Waldspurger at :412 [v2]
+    :231 Weil and Li (no year) -- EACH NAME HAS ITS OWN LINE: Weil at :413, :414, :415 ; Li at :399 [v2]
+  [W10] THE REFERENCE LINES NONE OF WHOSE BODY LINES NAMES ALL THEIR AUTHORS (9), each line existing, NOT ITEMS:
+    :372 T. M. Apostol, *Introduction to Analytic -- THE CARRIER OF :385
+    :375 J. Maynard, *Primes in arithmetic progressions -- THE CARRIER OF :374, :406
+    :383 H. M. Stark, *On the zeros -- THE CARRIER OF :382
+    :385 P. G. L. Dirichlet, the memoir
+    :387 P. Pollack, *Euler and the partial
+    :388 J. Friedlander and H. Iwaniec, *Opera -- THE CARRIER OF :400
+    :395 C. Deninger and W. Singhof, *Real
+    :400 Yu. V. Linnik, the origin of
+    :408 Y. Lee, *On the zeros of -- THE CARRIER OF :407
+  [W11] THE LINES "Not read; named for the history" (0)
+
+## THE CONTROLS
+  AS WANTED the editions bank: nine papers in part 2`s order, the order TITLES is zipped with, each EQUAL to part 2`s digest
+  AS WANTED (R387)`s part 3 (data/b777_texts.txt) at the size and digest its ferry gives (f4b60423cd1bab91), its [MAP] lines 3
+  AS WANTED (R388)`s part 3 (data/b778_texts.txt) at the size and digest its ferry gives (5349327a96eb8f19), its [MAP] lines 3
+  AS WANTED (R390)`s part 3 (data/b780_texts.txt) at the size and digest its ferry gives (31e1b6015f28c91f), its [MAP] lines 1
+  AS WANTED BIBLIOGRAPHY.md at the papers` HEAD read (455 lines)
+  AS WANTED the relay`s source banks read: 114 rows over 7 banks
+  AS WANTED day1/ONE_PAGE_PROOF_v3_2.md at the papers` HEAD at the editions bank`s digest (after (6))
+  AS WANTED phase1.5/spectral/THE_EPSTEIN_CONTROL_OBJECT_v1_2.md at the papers` HEAD at the editions bank`s digest (after (6))
+  AS WANTED phase1.5/spectral/BALANCE_AND_POSITIVITY_v1_0_2.md at the papers` HEAD at the editions bank`s digest (after (6))
+  AS WANTED phase1.5/method/INVARIANCE_BARRIERS_v2_3.md at the papers` HEAD at the editions bank`s digest (after (6))
+  AS WANTED day1/Which_Structure_Confines_v3_1_1.md at the papers` HEAD at the editions bank`s digest (after (6))
+  AS WANTED phase1.5/simplicity/SIMPLICITY_OF_RIEMANN_ZEROS_v2_0_2.md at the papers` HEAD at the editions bank`s digest (after (6))
+  AS WANTED phase1.5/proofs/THE_RESIDUE_OF_RH_v2_5.md at the papers` HEAD at the editions bank`s digest (after (6))
+  AS WANTED phase1.5/proofs/THE_RESIDUE_OF_RH_v2_5.md: 2 map lines of the label RESIDUE merged in the rulings` order ((R387) v2.2 18 + (R388) v2.3 4), 21 entries
+  AS WANTED day1/Third_Identity_Element_v4_1.md at the papers` HEAD at the editions bank`s digest (after (6))
+  AS WANTED phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE_v1_5.md at the papers` HEAD at the editions bank`s digest (after (6))
+  AS WANTED phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE_v1_5.md: 2 map lines of the label PATHS merged in the rulings` order ((R387) v1.2 31 + (R388) v1.3 6), 37 entries
+  AS WANTED nine papers compared
+  AS WANTED the first paper: each of its 6 reference lines NOT IN THE MAP where no map line pairs with it (no map line pairs)
+  AS WANTED PLANTED: a map line naming the first paper`s :105 by its first author, its row b777:SRC-R0 (no bank holds it): the line compared, DIFFERS
+  AS WANTED PLANTED: a line "Not read; named for the history" found by the [W11] reader
+  AS WANTED PLANTED: a work the body names by author and year with no reference line printed
+  AS WANTED PLANTED: the label PATHS does not pair with the criterion paper, the label ONE PAGE PROOF does
+  AS WANTED PLANTED: find_rows reads a row by its authors and year
+
+### ### **REFCOMPARE FOR b784: PAPERS 9 ; ROWS 153 ; AGREES 24 ; DIFFERS 34 ; NOT IN THE MAP 95 (SAYING READ 43, NO SOURCE ROW FOUND 7, FOR THE HAND READ) ; BODY WORKS WITH NO REFERENCE LINE 21 ; [W10] LINES THE BODY DOES NOT NAME 37, NOT ITEMS ; [W11] LINES 0 ; ONE_PAGE_PROOF 6 LINES, NOT IN THE MAP 6 ; THE_EPSTEIN_CONTROL_OBJECT 19 LINES, NOT IN THE MAP 19 ; BALANCE_AND_POSITIVITY 8 LINES, NOT IN THE MAP 8 ; INVARIANCE_BARRIERS 17 LINES, NOT IN THE MAP 17 ; Which_Structure_Confines 18 LINES, NOT IN THE MAP 18 ; SIMPLICITY_OF_RIEMANN_ZEROS 8 LINES, NOT IN THE MAP 8 ; THE_RESIDUE_OF_RH 21 LINES, NOT IN THE MAP 0 ; Third_Identity_Element 11 LINES, NOT IN THE MAP 11 ; PATHS_TO_THE_CRITICAL_LINE 45 LINES, NOT IN THE MAP 8 ; CONTROLS 24 OF 24 AS WANTED ; WRITTEN.**
