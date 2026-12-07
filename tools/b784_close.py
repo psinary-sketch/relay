@@ -168,6 +168,20 @@ RESIDUE_CARRIED = (
     ('SIMP', 'OPEN_TRAILS :19925, W-ORD-MIDDLE-CUT-PAPER-ROWS rows 2, 3 and 5, its condition the author`s ruling row by row before the paper act'),
     ('PATHS', 'OPEN_TRAILS :12851, (R231)(3)(iv)`s residue sentence at PATHS_TO_THE_CRITICAL_LINE_v0_7.md :99'),
 )
+# ### the lines each read lists for the monograph's next edition, read by hand (the phrase matcher of the first dry took the verdicts' summaries and
+# ### the SERVED lines and missed :53 of the criterion paper's read and :82 of Which Structure's): (paper, the read's line, the line in one clause)
+MONOGRAPH = (
+    ('OPP', 52, 'v7.1`s K1 (:1879) beside C1 and C2, and K4 (:1884) beside C28, differing in the Status sentence alone, the edition`s the one b783`s print carries'),
+    ('EPS', 80, 'v7.1`s K1 (:1879) beside classK and h2_sign (:362, :363), the same Status pair as at gate 1'),
+    ('INV', 68, 'v7.1 :675`s sentence on the Beurling system (b782`s ITEM 9 of the paper, v7.1`s sentence, listed at b782 and again here)'),
+    ('BAL', 57, 'v7.1`s glossary :2146, six of the seven classes singling out the line, beside the edition`s "each" (ITEM 2 of the paper)'),
+    ('WSC', 82, 'v7.1`s T8, "DERIVES at the level of the model" for C₆, beside E12`s grade cell (ITEM 4 of the paper), the two grades to be made one'),
+    ('SIMP', 62, 'v7.1`s P1 (:1961) and its pair beside M1 and M2, differing in the Status sentence alone'),
+    ('RES', 93, 'v7.1`s S3a (:1946), `certifiedInput_not_zeroRealizing`, beside T4 (:225), carried from b779'),
+    ('TIE', 77, 'v7.1`s T10, `Trivium.stormer_bound`, beside I3b, differing in the Status sentence'),
+    ('PATHS', 65, 'four Status pairs: K4 (:1884) beside §1 :241, I2 (:1923) beside S1 :265, T9 (:1914) beside R9 :257, S3a (:1946) beside N4 :264'),
+    ('PATHS', 69, '`none_produce`, T8 (:1905) graded class by class beside R10 :258`s "DERIVES of a model statement", carried from b778 and b779'),
+)
 RETURNED_NOTE = {'PATHS': 'the status tool found the name on 3 cells, the file name `ZeroActingPairing.lean` among them (data/b784_defects.txt (i))'}
 W_ENTRIES = {
     3: 'APPLIED by part 2`s keys K1 to K5 at Balance and Positivity v1.0.2, entered ; Paths` :49 credits Hooley through Moree (its ITEM 4), and [W13]`s one home printed for the author`s read (data/b784_gate_read_PATHS.txt :82)',
@@ -555,15 +569,28 @@ def head_lines(f):
 
 
 def cited(rx):
-    # ### each gate read's lines matching rx, by bank and line, cut short
+    # ### each gate read's lines matching rx, by bank and line, cut short: the body of each read alone, before its verdict (the verdict repeats the
+    # ### body), no head or summary line (opening '#'), and no line that reports the phrase SERVED
     out = []
     for k in ORDER:
         n = '%s_gate_read_%s.txt' % (ACT, k)
         if not os.path.isfile(os.path.join(D, n)):
             continue
         for i, l in enumerate(rd(n).split(NL), 1):
-            if re.search(rx, l) and not l.startswith('###'):
+            if l.startswith("## THE SEAT'S VERDICT"):
+                break
+            if re.search(rx, l) and not l.startswith('#') and 'SERVED' not in l[:l.find(re.search(rx, l).group(0))]:
                 out.append((k, n, i, l.strip()))
+    return out
+
+
+def monograph_lines():
+    # ### the hand table, each line's read line read again: the line must hold "monograph" or "MONOGRAPH", or the line after it must
+    out = []
+    for k, ln, words in MONOGRAPH:
+        gr = rd('%s_gate_read_%s.txt' % (ACT, k)).split(NL)
+        here = ' '.join(gr[ln - 1:ln + 1]) if 0 < ln <= len(gr) else ''
+        out.append((k, ln, words, 'monograph' in here.lower()))
     return out
 
 
@@ -574,15 +601,30 @@ def count10(ED):
     gates = []
     for k in ORDER:
         gr = rd('%s_gate_read_%s.txt' % (ACT, k)).split(NL) if os.path.isfile(os.path.join(D, '%s_gate_read_%s.txt' % (ACT, k))) else []
+        # ### the read's own count, in the first of three shapes the reads use: "## THE ITEMS: N" (seven reads); "ITEMS: N," under THE SEAT'S
+        # ### VERDICT (Paths :103); else the distinct "ITEM n:" lines under THE SEAT'S VERDICT (the Third Identity Element :113). The shape printed.
         il = [(i + 1, l) for i, l in enumerate(gr) if re.match(r'^## THE ITEMS: (\d+) ', l)]
+        shape = 'the line "## THE ITEMS: N"'
         n_read = int(re.match(r'^## THE ITEMS: (\d+) ', il[0][1]).group(1)) if il else None
+        vd = [i for i, l in enumerate(gr) if l.startswith("## THE SEAT'S VERDICT")]
+        if n_read is None and vd:
+            tail = [(i + 1, l) for i, l in enumerate(gr) if i > vd[0]]
+            m2 = [(i, l) for i, l in tail if re.search(r'\bITEMS: (\d+),', l)]
+            if m2:
+                il, shape = [m2[0]], 'the verdict`s "ITEMS: N,"'
+                n_read = int(re.search(r'\bITEMS: (\d+),', m2[0][1]).group(1))
+            else:
+                m3 = [(i, l) for i, l in tail if re.match(r'^\s+ITEM (\d+): ', l)]
+                if m3:
+                    il, shape = [m3[0]], 'the verdict`s distinct "ITEM n:" lines'
+                    n_read = len(set(re.match(r'^\s+ITEM (\d+): ', l).group(1) for _i, l in m3))
         rows = []
         for n, ln, words in ITEMS[k]:
             line = gr[ln - 1] if 0 < ln <= len(gr) else ''
             found = re.search(r'ITEMS? (?:\d+ and )?%d\b' % n, line) is not None or ('ITEM %d' % n) in line
             rows.append((n, ln, words, found))
         gh = rd('%s_gate_%s.txt' % (ACT, k)).split(NL)[0] if os.path.isfile(os.path.join(D, '%s_gate_%s.txt' % (ACT, k))) else ''
-        gates.append(dict(key=k, items_line=il[0] if il else None, n_read=n_read, rows=rows, gate_at=first_ts(gh)))
+        gates.append(dict(key=k, items_line=il[0] if il else None, n_read=n_read, shape=shape if il else 'NONE FOUND', rows=rows, gate_at=first_ts(gh)))
     # ### the ledger lines of (4): [S], [P], [F], each at its line at the papers' HEAD against its bank's digest
     lj = jl('%s_ledgers.json' % ACT)
     cache = {}
@@ -762,7 +804,7 @@ def closing(mode):
     answered = [k for k in ORDER if gw.get(k) and gw[k]['answer']]
     readme_ok = 'READ BACK: EQUAL' in ' '.join(feet('%s_readme.txt' % ACT))
     c = dict(keys=len(C['keys']), compositions=len([x for x in ED if not x['missing']]), editions=len([x for x in ED if not x['missing'] and x['head']]),
-             builder_checks=len([x for x in C['checks'] if x[2] != 'ABSENT']), gates=len([g for g in C['gates'] if g['items_line']]), questions=len(answered),
+             builder_checks=len([x for x in C['checks'] if x[2] != 'ABSENT']), gates=len([g for g in C['gates'] if g['n_read'] is not None]), questions=len(answered),
              s=len([x for x in C['led'] if x[0] == 'S']), p=len([x for x in C['led'] if x[0] == 'P']), f=len([x for x in C['led'] if x[0] == 'F']),
              corrigendum=len(C['corr']), w=len(C['w']), readme=2 if readme_ok else 0, list=1 if os.path.isfile(os.path.join(D, '%s_writes_after_lock.txt' % ACT)) else 0)
     L += ['## (10) THE COUNT, ONE DISPOSITION EACH, NONE SILENT: keys %d ; compositions %d ; editions %d ; builder checks %d ; gates %d, with %d items ; questions and answers %d ; lines of [S] %d ; of [P] %d ; of [F] %d ; corrigendum lines %d ; entries of [W] %d ; the README and its kept copy %d ; the list of (3)(c) %d ; the Status cells and the waiting items by paper below' % (
@@ -779,8 +821,8 @@ def closing(mode):
     L += ['### (f) THE NINE GATES OF (7)(b), EACH WITH ITS ITEMS (data/b784_gate_<paper>.txt and the seat`s read data/b784_gate_read_<paper>.txt): the read`s own count beside this tool`s table ; each item carried by its own line under (11)']
     for g in C['gates']:
         nf = [r for r in g['rows'] if not r[3]]
-        L.append('  %-5s the gate bank at %s ; the read`s count %s (the read :%s) ; this tool`s table %d, %s ; each item`s read line naming its "ITEM n" %d of %d%s' % (
-            g['key'], (g['gate_at'] or '?')[11:19], g['n_read'], g['items_line'][0] if g['items_line'] else '?', len(g['rows']),
+        L.append('  %-5s the gate bank at %s ; the read`s count %s (the read :%s, by %s) ; this tool`s table %d, %s ; each item`s read line naming its "ITEM n" %d of %d%s' % (
+            g['key'], (g['gate_at'] or '?')[11:19], g['n_read'], g['items_line'][0] if g['items_line'] else '?', g['shape'], len(g['rows']),
             'EQUAL' if g['n_read'] == len(g['rows']) == ITEMS_WANT[g['key']] else 'DIFFERS', len(g['rows']) - len(nf), len(g['rows']),
             (' -- NOT FOUND AT: ' + ', '.join('ITEM %d :%d' % (r[0], r[1]) for r in nf)) if nf else ''))
     L += ['### (g) THE NINE QUESTIONS OF (7)(b) AND THEIR ANSWERS (data/b784_put_<n>.json ; data/b784_author_answers.txt ; the transcript`s answer record), each with its time and the disposition it gives']
@@ -817,7 +859,10 @@ def closing(mode):
     # ### (11): carried
     L += ['## (11) CARRIED TO THE ACTS AFTER, ONE LINE EACH']
     for i_, t_ in b783_lines():
-        L.append('  WHAT b783`S CLOSING CARRIES, as its :%d words it: "%s"' % (i_, t_))
+        if 'the next act that writes the papers' in t_:
+            L.append('  TAKEN UP BY THIS ACT, NOT CARRIED, as b783`s closing :%d words it: "%s" -- by part 2`s keys and (6), each cell, fact item and Status cell at its edition above ; what (6) returned carried below' % (i_, t_))
+        else:
+            L.append('  WHAT b783`S CLOSING CARRIES, as its :%d words it: "%s"' % (i_, t_))
     L.append('  TO the later Lean act, under its own ruling: Theorem A with its price of 4.66 h against a share of 4.04 h, as b783`s closing carries it (its :724)')
     for cl_ in ('the barrier with its gamma factor confined to the two shapes the paper names ([W18])',
                 'the multiplicative coefficients read from the logarithmic derivative',
@@ -847,9 +892,9 @@ def closing(mode):
         for nm, cnt, ln in x['names_ret']:
             L.append('  TO the next edition of %s: the name (6) returned, %s, found on %d cells at :%s, its cell standing ; the bank`s profile for it applied by hand at that edition' % (
                 TITLES[x['key']].rsplit(' v', 1)[0], nm, cnt, ln))
-    for k, n_, ln_, l_ in cited(r'(?i)for the monograph'):
-        L.append('  TO the monograph`s next edition: data/%s :%d: %s' % (n_, ln_, l_[:260] + (' ...' if len(l_) > 260 else '')))
-    L.append('  TO the monograph`s next edition: Balance and Positivity`s ITEM 2 and Invariance Barriers` ITEM 8, the frame wording beside v7.1 :291, one wording item settled once (as b782 carried it)')
+    for k, ln_, words, ok_ in monograph_lines():
+        L.append('  TO the monograph`s next edition: %s (data/b784_gate_read_%s.txt :%d%s)' % (words, k, ln_, '' if ok_ else ', THE READ LINE NOT FOUND NAMING THE MONOGRAPH'))
+    L.append('  TO the monograph`s next edition: Invariance Barriers` ITEM 8, the frame wording beside v7.1 :291, with Balance and Positivity`s ITEM 2 one wording item settled once (as b782 carried it)')
     L.append('  TO the second stage: [K7] (OPEN_TRAILS :%s)' % (ledk['K7'][3] if 'K7' in ledk else '?'))
     L.append('  TO the navigator`s seat: [K6] (OPEN_TRAILS :%s), with the 97 waiting items carried and the 7 residue items above' % (ledk['K6'][3] if 'K6' in ledk else '?'))
     L.append('  TO the navigator`s seat: the four BORNE OUT residue lines for a closing word: OPEN_TRAILS :12404 (Balance), :18625 and :18701 (Which Structure Confines), :19743`s Paths sentence (data/b784_residue_read.txt)')
@@ -974,7 +1019,9 @@ def closing(mode):
     L += ['## THE SEAT`S READ OF WHAT THE RULING MISSES, ONCE MORE (data/b784_misses.txt, each open to the author`s strike)']
     L += misses
     L += ['', '## THE DEFECTS (data/b784_defects.txt), EACH BY ITS HEAD']
-    L += ['  ' + (re.match(r"^    (\([a-z]'?\) .*?\]: .*?\.)(?: |$)", l).group(1) if re.match(r"^    (\([a-z]'?\) .*?\]: .*?\.)(?: |$)", l) else l.strip()[:160]) for l in dfl]
+    # ### each head to its first full stop that a capital follows ("THE p. 307 READ ..." is not cut at "p.")
+    HEAD_RX = r"^    (\([a-z]'?\) .*?\]: .*?\.)(?=\s+[A-Z(]|\s*$)"
+    L += ['  ' + (re.match(HEAD_RX, l).group(1) if re.match(HEAD_RX, l) else l.strip()[:160]) for l in dfl]
     L += ['## THE EVENTS: (1) to (%s) (data/b784_events.txt) ; the hook`s refusals in its own bank, never staged, %d rows, by kind: %s' % (
         ev[-1] if ev else '0', hk_rows, ', '.join('%s %d' % kv for kv in sorted(hk.items())) or 'NONE')]
     v = '### ### **b784 CLOSED AS A RECORD CLOSE: COMMITS READ BACK %s ; NINE COMPOSITIONS AT PART 2`S DIGESTS, N1 %s ; STATUS CELLS EQUAL TO THE BANK`S LINES %d OF 9, NAMES RETURNED %d, N2 %s ; BUILDER CHECKS REFUSING NO ROW %d OF 9, N3 %s ; GATES %d WITH %d ITEMS, EACH CARRIED ; ENTERED %d OF 9 ; WAITING ITEMS %d, SERVED %d, CARRIED %d, EPSTEIN %d, N4 %s ; LEDGER LINES [S] %d [P] %d [F] %d ; THE README %s ; LEDGERS %d, EACH A PREFIX %s ; THE COUNT %s ; N5 %s ; N6 %s ; ROOT %s ; THE ROOT`S ANSWER %s ; HOURS %.2f, WAITS %.2f APART ; %s.**' % (
