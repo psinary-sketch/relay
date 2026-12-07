@@ -203,6 +203,16 @@ def _not_libs(names, libs):
     return [x for x in names if x not in libs]
 
 
+def targets_out(d, k, full):
+    """b785 defect (m): a targets file is never written over; a second file at one commit takes the next free suffix _2, _3, ..."""
+    base = os.path.join(d, 'b785_targets_%s_%s' % (k.lower(), full[:8]))
+    out, i = base + '.json', 1
+    while os.path.exists(out):
+        i += 1
+        out = '%s_%d.json' % (base, i)
+    return out
+
+
 def cmd_targets(k, rev, *mods):
     repo = kpath(k)
     full = git(repo, 'rev-parse', rev).strip()
@@ -220,8 +230,8 @@ def cmd_targets(k, rev, *mods):
         KEYS[k], full[:8], n, len(ms), len(bad), bad[:4], len(nt or []), (nt or [])[:4]))
     if bad or nt or not ms:
         sys.exit('### THE TARGETS REFUSED -- nothing written')
-    out = os.path.join(D, 'b785_targets_%s_%s.json' % (k.lower(), full[:8]))
-    with io.open(out, 'w', encoding='utf-8', newline='\n') as f:
+    out = targets_out(D, k, full)
+    with io.open(out, 'x', encoding='utf-8', newline='\n') as f:
         f.write(json.dumps(dict(kernel=KEYS[k], rev=full, names=n, modules=ms, refused=bad, at=_now(), reader=reader), indent=1) + NL)
     print('written data/%s: %d modules at %s' % (os.path.basename(out), len(ms), full[:8]))
 
@@ -607,6 +617,16 @@ def controls():
     rr = [dict(kind='read', run=303, verdict='HELD IN GITHUB`S QUEUE, NO JOB')]
     put('a held read lets the run be read again, a plain read does not', not _read_already(rr, 303)
         and _read_already([dict(kind='read', run=303, verdict='KERNEL')], 303), None)
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        t1 = targets_out(td, 'EF', 'f' * 40)
+        io.open(t1, 'x', encoding='utf-8').close()
+        t2 = targets_out(td, 'EF', 'f' * 40)
+        io.open(t2, 'x', encoding='utf-8').close()
+        t3 = targets_out(td, 'EF', 'f' * 40)
+        names = [os.path.basename(x) for x in (t1, t2, t3)]
+    put('a targets file standing is not written over: the next takes _2, then _3', names == [
+        'b785_targets_ef_ffffffff.json', 'b785_targets_ef_ffffffff_2.json', 'b785_targets_ef_ffffffff_3.json'], names)
     return out
 
 
