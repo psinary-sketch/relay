@@ -724,12 +724,17 @@ def runner_ok(S):
 # ### pre-root 1 (22:02:27Z), root 1 (22:09:06Z) and closing 1 (22:12:51Z) -- so neither a combine nor a seal row stands. Where neither
 # ### stands, the previous act's window opens at its step bank's first pre-root row, so that its pre-root, root and closing steps are among
 # ### the commands read, as b771's reading of b770's halt kept its pre-root steps; where either stands, the reading above as before
+# ### b785, Component 5 (the Edit tool, 2026-12-07, the act part's probe of 23:01:01Z refusing here, nothing read): b784 closed by its record
+# ### close with no lock, seal or suite and no pre-root row either -- its step bank's 51 rows: step zero 4, components 1 to 4 45, root 1
+# ### (10:18:05Z) and closing 1 (10:21:35Z), read by a one-line python read at 23:0xZ. Where no pre-root row stands, the window opens at the
+# ### root row, so that b784's root and closing steps are among the commands read; the three readings before it kept in their order
 #⟪OVERRIDE record MARK 17b90f8ee955 3⟫
     first = [r['ts'] for r in rows if '%s_checks_postpush' % PREV in r['cmd'] and '--combine' in r['cmd']] \
         or [s_['at'] for s_ in (json.loads(rdn('%s_steps.json' % PREV)).get('rows') or []) if s_.get('phase') == 'seal'][-1:] \
-        or [s_['at'] for s_ in (json.loads(rdn('%s_steps.json' % PREV)).get('rows') or []) if s_.get('phase') == 'pre-root'][:1]
+        or [s_['at'] for s_ in (json.loads(rdn('%s_steps.json' % PREV)).get('rows') or []) if s_.get('phase') == 'pre-root'][:1] \
+        or [s_['at'] for s_ in (json.loads(rdn('%s_steps.json' % PREV)).get('rows') or []) if s_.get('phase') == 'root'][:1]
     if not first:
-        sys.exit('### THE PREVIOUS ACT`S POST-PUSH COMBINE IS NOT IN ITS SESSION`S CAPTURE AND ITS STEP BANK HOLDS NO SEAL ROW -- NOTHING READ')
+        sys.exit('### THE PREVIOUS ACT`S POST-PUSH COMBINE IS NOT IN ITS SESSION`S CAPTURE AND ITS STEP BANK HOLDS NO SEAL, PRE-ROOT OR ROOT ROW -- NOTHING READ')
 #⟪END⟫
 # ### b754, Component 1 (the Edit tool), tools/standing/ v1.34.0, (R364)(3)(v) and (viii): b753's override of _counter's read (the events
 # ### bank optional) retired -- the template's line now carries it, with the post-seal events bank read beside it and a letter of any number
