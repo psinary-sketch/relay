@@ -123,6 +123,16 @@ def disposition(rows, item, n):
         return 'NOT READ'
     r = reads[-1]
     v = r.get('verdict') or '-'
+    if v != 'KERNEL':
+        # ### b785 dispatch 13: the item's own run did not build (held, not started, cancelled); a prints run that built the same
+        # commit whole and read KERNEL gives the disposition, the item's own read named beside it
+        shas = set(d.get('sha') for d in rows if d.get('kind') == 'dispatch' and d.get('item') == item and d.get('n') == r.get('n'))
+        pr = [p for p in rows if p.get('kind') == 'read' and str(p.get('item', '')).startswith('prints') and p.get('verdict') == 'KERNEL'
+              and p.get('built_ref') in shas]
+        if pr:
+            p = pr[-1]
+            return 'COMPILED AT THE PRINTS RUN (dispatch %s, run %s, sorry %s ; its own dispatch %s %s)' % (
+                p.get('n'), p.get('run'), p.get('sorry_warnings'), r.get('n'), v)
     return '%s (dispatch %s, run %s, sorry %s)' % ('COMPILED' if v == 'KERNEL' else v, r.get('n'), r.get('run'), r.get('sorry_warnings'))
 
 
@@ -212,6 +222,11 @@ def controls():
          {'kind': 'read', 'n': 8, 'item': 'm', 'run': 3, 'verdict': 'KERNEL', 'sorry_warnings': 0}], 'x', 5).startswith('COMPILED (dispatch 5')
         and disposition([{'kind': 'read', 'n': 7, 'item': 'm', 'run': 2, 'verdict': 'BREAKS'}, {'kind': 'read', 'n': 8, 'item': 'm', 'run': 3, 'verdict': 'KERNEL'}], 'm', None).startswith('COMPILED (dispatch 8')
         and disposition([], 'm', None) == 'NOT READ')
+    hr = [{'kind': 'dispatch', 'n': 13, 'item': 'm', 'sha': 's1'}, {'kind': 'read', 'n': 13, 'item': 'm', 'run': 4, 'verdict': 'HELD IN QUEUE'},
+          {'kind': 'read', 'n': 17, 'item': 'printsEF', 'run': 5, 'verdict': 'KERNEL', 'built_ref': 's1', 'sorry_warnings': 0}]
+    case('disposition: a held run taken from a prints run KERNEL at its commit, and not from one at another commit', lambda: disposition(
+        hr, 'm', None).startswith('COMPILED AT THE PRINTS RUN (dispatch 17') and disposition(
+        [dict(x, built_ref='s2') if x.get('n') == 17 else x for x in hr], 'm', None).startswith('HELD IN QUEUE'))
     case('LIVE: the dispatch rows give (4)(a) COMPILED at dispatch 5', lambda: disposition(json.load(io.open(ROWS, encoding='utf-8')), 'theoremA', 5).startswith('COMPILED (dispatch 5'))
     case('LIVE: every part of CELLS and DECLS stands in PARTS', lambda: all(p in PARTS for p, _f, _a, _c in CELLS) and all(p in PARTS for p, _k, _f, _n in DECLS))
     case('LIVE: theoremA declared in TheoremA.lean at 385d1fbc, a planted theoremA_785 not', lambda: (
