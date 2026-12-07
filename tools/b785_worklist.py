@@ -205,6 +205,7 @@ def _kernel_paths():
 KERNEL_PATHS = _kernel_paths()
 PATHS = ('D:/relay', PP, KERNEL_DIR, LV_DIR) + tuple(k for k in KERNEL_PATHS if k not in (KERNEL_DIR, LV_DIR))   # ### (R364)'s PATHS
 EF_MAIN = 'f1bb361f701d65d871628f93dc972f607d9bd839'    # ### b774, Component 4 (the Edit tool, 2026-12-01, after the act part's probe at 20:16:54Z): (R384)(5)(a) and (L)(j) -- main moved forward to push-b770-proof at cc2f3ba8 (row 6, dispatch 1 at main KERNEL) and then to the act's closing Lean commit f1bb361f (dispatch 4, run 46696087455, KERNEL), v0.47 cut there after main`s read-back (step 21; data/b774_events.txt (36)); main and origin/main read f1bb361f by scratch kfull774.py (20:44:00Z). b768's words: b768, Component 4 (the Edit tool, 03:1xZ): (R378)(4) -- the closing build from source at ffefddc6 (dispatch 14, the closing build`s one repeat, run 45521560784, route (i), the restore off) exited 0 and its axioms file equals by sha256 2a9e26774e7e0c96 the restored run 45514975816`s, THE PAIR AS WANTED; main moved from 89fd5b54 (EF_BASE) to ffefddc6 by the gated push`s default mode (03:10:3xZ, read back at the remote), v0.46 made at the read-back; the local main fast-forwarded by the one-call tool (03:10:4xZ, read back EQUAL). Readers searched before this Edit (Grep with -o, 03:11Z): checks.tpl :1261 and record.tpl :2563, the act module`s regspec overrides :615 and :624, checks 34 :1274, checks 35 :1343-:1347, the record`s kernels line :2109 and the arm at :2641, each reading EF_MAIN equal to RUNNER_COMMIT as main moved; the dispatch and rulings tools none. b767's words: (R377)(4) --(R377)(4) -- the closing build from source at 89fd5b54 (dispatch 17, run 45236921224, route (i), the restore off) exited 0 and its axioms file equals by sha256 9c2cb7f7a216790c the restored run 45235741926's, THE PAIR AS WANTED; main moved from 0ba9cd61 (EF_BASE) to 89fd5b54 by the gated push`s default mode (20:19:4xZ, read back at the remote), v0.45 made at the read-back; the local main fast-forwarded by the one-call tool (20:20:3xZ, read back EQUAL). Readers searched before this Edit (Grep, 20:2xZ): checks.tpl :1261 and record.tpl :2563, the act module's sections, none reading it as the entering main. b766's words: main entering at 0ba9cd61, v0.44; (R376)(4) moves it to the closing Lean commit alone, and only where the two axioms files are equal. b765's words: b765 (R375)(4): H-RUNNER-RESTORE HELD (16:31:02Z), so main moved from 819e4a83 (EF_BASE) to the closing Lean commit 0ba9cd61 by the gated push`s default mode (16:35:3xZ, read back at the remote), v0.44 made at the read-back; the local main fast-forwarded by the one-call tool (16:35:4xZ, read back EQUAL). b764's words: main at the close unmoved at v0.43, the trial of (R374)(7) failing. b763's words: main at the close -- moved from push-b763-form at v0.42 (02:22:05Z, tag object 001e94ff) after run 44646848292's success, then from push-b763-squares at v0.43 (05:34Z, tag object bcd4d481) after run 44670834879's, (8)'s W-ORD-SQUARES-AT-24 built in full (entering at a3aad4cc, EF_BASE); the local main fast-forwarded by the one-call tool after each (05:34:3xZ the second)
+EF_MAIN = '3ab82ec1e7b8c3e24effb855eb6e5a24b44f3a8e'    # ### b785, Component 5 (the Edit tool, 2026-12-07), b783's form (its EF_MAIN kept at the entering main as the gate's port reads it): SIDE-explicit-formula's main entering the act, b783's v0.48 (step zero, data/b785_kernel_bases.json); main moved to RUNNER_COMMIT 6bd94cbf at Component 4, v0.49 cut there
 EF_MAIN_V042 = '4964e95758a7b1bc8c49d0972ebb18877d4f945f'   # ### b763: main after (6) alone, at v0.42, before (8)'s landing
 EF_MAIN_B759 = 'a3aad4cceb41705fe9929c9b5600976eaf7434b5'    # ### b759's main at its close, v0.41, b763's entering main
 LV_MAIN = '305a87c9e09c45cc8a935b1065f26f929634c707'    # ### SIDE-lv-conservation's main at the sitting's [41] (README.md alone, (R364)(3))
@@ -707,6 +708,7 @@ STEPZERO_SCAN_B765 = '2a237834'   # ### b765's, kept beside
 STEPZERO_SCAN_B764 = '8f4c353d'   # ### b764's, kept beside
 STEPZERO_SCAN_B763 = 'dc063f7d'   # ### b763's, kept beside
 STEPZERO_BANKS = None      # ### step zero's banks, one commit (data/b785_stepzero.txt among them); set at this act's step zero
+STEPZERO_BANKS = 'd49d347d'   # ### b785, Component 5 (the Edit tool, 2026-12-07): the step-zero commit (16:29:11Z, step 9; data/b785_events.txt (25)), data/b785_stepzero.txt among its files
 STEPZERO_AFTER = STEPZERO_BANKS      # ### b756: no restart and no stop at step zero; step zero's banks the last step-zero commit; the name kept for the carried arms (b754's 65972bf1), each rewritten at Component 6
 STEPZERO_BANK_COMMIT = STEPZERO_BANKS
 STEPZERO_ANSWERS = None
@@ -734,7 +736,8 @@ FOLD_FILES = tuple(sorted('standing/fold/' + f for f in os.listdir(os.path.join(
 NEW_TOOLS = NEW_TOOLS + FOLD_FILES
 STANDING_VERSION = 'v1.40.7'            # ### entering; (R395)(2) orders the kernel route for the act at step zero as a standing repair, its control planted, before any kernel write; set at the close
 STANDING_VERSION_ENTERING = 'v1.40.7'
-LEAN_TREES = (('D:/SIDE-explicit-formula', '3ab82ec1'), ('D:/SIDE-kernel', '96a474d5'), ('D:/SIDE-lv-conservation', '836ec050'), ('D:/SIDE-fano-darkness', '0f6ce5b1'))   # ### (R395)(2), (15): the act writes and builds in SIDE-explicit-formula, SIDE-kernel and SIDE-lv-conservation and in no other kernel; each main equal to its tracking ref at step zero (scratch wlfacts785.py), each at b783's tag: SIDE-explicit-formula v0.48 (3ab82ec1), SIDE-kernel v1.10 (96a474d5), SIDE-lv-conservation v0.16.0 (836ec050); SIDE-fano-darkness v0.1.0 (0f6ce5b1) read and not written
+STANDING_VERSION = 'v1.40.8'            # ### b785, Component 5 (the Edit tool, 2026-12-07): the kernel route of (R395)(2) as a standing repair at relay 82207c97 (step 5), its control AS WANTED at d794f54b (data/b785_repair_controls.txt :32); no other standing commit at this act
+LEAN_TREES =(('D:/SIDE-explicit-formula', '3ab82ec1'), ('D:/SIDE-kernel', '96a474d5'), ('D:/SIDE-lv-conservation', '836ec050'), ('D:/SIDE-fano-darkness', '0f6ce5b1'))   # ### (R395)(2), (15): the act writes and builds in SIDE-explicit-formula, SIDE-kernel and SIDE-lv-conservation and in no other kernel; each main equal to its tracking ref at step zero (scratch wlfacts785.py), each at b783's tag: SIDE-explicit-formula v0.48 (3ab82ec1), SIDE-kernel v1.10 (96a474d5), SIDE-lv-conservation v0.16.0 (836ec050); SIDE-fano-darkness v0.1.0 (0f6ce5b1) read and not written
 GATED_DIR = 'D:/Leveled-Foundations-Safe'   # ### (R395)(15): the gated repository's clone beside the relay (Leveled-Foundations-Safe, private, at 2707d2fe holding seventeen papers by b784's entries), taking no entry at this act, read at step zero so that the remote-heads read covers it
 # ### b764 step zero (17:3xZ, after the citation check's dry halted on two Lean paths): the trees are the pins (R374)'s SCOPE READ names for
 # ### its Lean reads (data/b764_ferry.txt :3): "at v0.43" (819e4a83), "on push-b763-arith at ec14e9d9" (ControlFailureStatement.lean) and
@@ -784,6 +787,7 @@ B714_ROOT = '0df0d44f8762e118f42fd0b9f23a066a4c736134f288b0b48b26edb31bf0e7fa'  
 B723_ROOT_BANKS = '8ea33f50'  # ### the last root commit, b784's, the banks its root rode with
 # ### later stages: the commits of the components, read from the logs after each was made (None until made)
 C1_STANDING = None           # ### (R395)(2): the kernel route for b785 at step zero, a standing repair with its control planted, before any kernel write; set when committed
+C1_STANDING = '82207c97'     # ### b785, Component 5 (the Edit tool, 2026-12-07): the kernel route at relay 82207c97 (step 5, 16:05:26Z, v1.40.8), its control AS WANTED at d794f54b
 C2_CHECK29 = None   # ### b785: no check 29 at this act; b777's (its tool, its commit and its bank) stands in git at tools/b777_worklist.py
 # ### (R382)(4), (5): the act's 22 commits under tools/standing/, v1.39.0 to v1.39.21, oldest first, each carrying VERSION (scratch
 # ### facts772c4.py, 14:03:49Z); b772, Component 4 (the Edit tool, 2026-11-29): set where step zero left None
@@ -805,7 +809,7 @@ C1_RELAY = None              # ### the corrigendum banks ((R395)(1), lines (cd) 
 C1_RELAY_B770 = '767a8641'   # ### b770's: the c1 route, events rows (31)-(50) and the worklist's STEPZERO_BANKS (step 11, 23:03:51Z)
 C1_CEILING_TOOL = ()         # ### b765: no ceiling tool -- the ceiling read at step zero in the price table and after Component 2 by a read-only scratch (events (52), 14:13:35Z), banked in no file
 C1_CEILING_TOOL_B764 = ('542354bf',)   # ### b764's, kept beside
-C1_CORR = ''         # ### b785: the corrigendum banks for b784 (Component 0, (R395)(1), 3 lines (cd) to (cf)), set when made
+C1_CORR = '009d7381'         # ### b785: the corrigendum banks for b784 (Component 0, (R395)(1), 3 lines (cd) to (cf)), relay 009d7381 (step 11, 16:34:24Z); set at Component 5
 C1_CORR_B770 = '4d274231'         # ### b770: the corrigendum banks for b769, data/b770_corrigendum.txt, .json, the landing bank and the corrigenda bank's row (90), with events rows (51)-(52) and the worklist (step 13, 23:09:58Z); its readers checks 8 and the record's composers
 C1_CORR_B769 = '1c4e6109'         # ### b769: the corrigendum banks, data/b769_corrigendum.txt, .json, the landing bank and the corrigenda bank's row (89) (step 7, 19:10:21Z, git show --name-only); b769, before the lock (the Edit tool, 2026-11-26): set where Component 1 left it empty, its readers checks 8 and the record's composers
 C1_CORR_B768 = '1ddea88d'         # ### b768: the corrigendum banks, data/b768_corrigendum.txt, .json, the landing bank and the corrigenda bank's row (88) (step 7, 14:24:20Z)
@@ -866,6 +870,7 @@ ERRATA_LINE = None   # ### b785: (R395) orders no ERRATA line; the ledger lines 
 ERRATA_LINE_B769 = 1163   # ### b769's: E-2026-11-25-1 at ERRATA :1163 (group c3, PLACE-papers 5111e451), kept beside, read by nothing
 ERRATA_LINE_B764 = 1149   # ### b764 (R374)(9)(a): [E1], E-2026-11-21-1, at ERRATA's end from :1149, PLACE-papers 772d5cf0, kept beside
 C2_PLAN_FIRST = None   # ### (R395)(3)(a), (b): the price table at step zero, each part of (4) priced in lines and dispatches, the close of a Lean act priced from b783's step rows and the hour the close must begin printed; set as made
+C2_PLAN_FIRST = 'ba7b9b87'   # ### b785, Component 5: data/b785_price.txt and .json at step 3 (15:59:14Z), written by tools/b785_price.py committed at step 2 (35097cd7) before its run
 C2_RELAY = None   # ### the last of Component 2's relay commits
 # ### (R366)(4): each tool of the map beside its banks -- (name, generator, the generator's commits before the bank, bank, the bank's commit)
 C2_MAP = (('the constellation rerun', 'tools/b785_constellation.py', ('3e112065', 'd2f78fab', '16ba8fbb', 'e4701c5f'),
@@ -1006,6 +1011,16 @@ GENS_B755 = ()   # ### b755's list (the walk, the candidates, the rules at -59, 
 # ### STANDING_REPAIRS and no row, as b775 kept its standing tools; the corrigendum, the misses, the step-zero banks and the touch the
 # ### seat's by the Write tool, so no row; the address scan and the probe-path copy step zero carries, no row, as b768 to b782 kept theirs
 GENS = ()   # ### b785: every tool of the act committed before the bank it wrote, (name, tool, its commits before the bank, bank, the bank's commit), set as made; b784's stand in git at tools/b784_worklist.py
+# ### b785, Component 5 (the Edit tool, 2026-12-07, before the lock): each tool's commits and its bank's last commit read by git log -- path
+# ### (scratch gens785.py, read only, 22:2xZ); the dispatch tool's controls bank and its dispatch rows each rode with two of the tool's repairs
+# ### (d2ae2c82, fcb56cd1), so their rows read as they stand; the closing-line tool and the ceiling tool appended as made
+GENS = (('the price table', 'tools/b785_price.py', ('35097cd7',), 'data/b785_price.txt', 'ba7b9b87'),
+        ('the dispatch tool`s controls', 'tools/b785_controls.py', ('79866bec', 'c8202d2a', '6d9f913b', 'd2ae2c82', 'fcb56cd1'), 'data/b785_controls_control.txt', '9dfbaa8a'),
+        ('the dispatch rows', 'tools/b785_controls.py', ('79866bec', 'c8202d2a', '6d9f913b', 'd2ae2c82', 'fcb56cd1'), 'data/b785_dispatch_rows.json', '7fdb9284'),
+        ('the sources of [S]', 'tools/b785_sources.py', ('858168fc', '601f54a4'), 'data/b785_sources.txt', '5ff3042b'),
+        ('the ledger lines of (10)', 'tools/b785_ledgers.py', ('ee3c6793', '4968322b'), 'data/b785_ledgers.txt', '5ff3042b'),
+        ('the cells of (7)', 'tools/b785_cells.py', ('d5007352', '7fdb9284'), 'data/b785_cells.txt', '565ff9eb'),
+        ('the axiom prints of (5) and (6)', 'tools/b785_prints.py', ('2e913625',), 'data/b785_axiom_prints.txt', '33c88cbd'))
 GENS_B774 = ()   # ### b774's three stand in git at tools/b774_worklist.py
 GENS_B771 = ()   # ### b771's one row stands in git at tools/b771_worklist.py
 GENS_B770 = ()   # ### b770's stand in git at tools/b770_worklist.py
@@ -1024,6 +1039,7 @@ PASSED_BANK = None   # ### (carried name) no passed writes this act
 # ### b761: two banks of the sitting tool rode in a commit with a later state of their tool, each written by the tool as last committed before
 # ### the write (the tool committed before each run, (N2)): (name, tool, bank, the commit carrying both, the bank's commit as it stands at HEAD)
 GENS_WITH_BANK = ()   # ### b785: none yet
+GENS_WITH_BANK = (('the finder of [S]', 'tools/b785_sources.py', 'data/b785_sources_find.txt', '601f54a4', '601f54a4'),)   # ### b785: written by the tool as committed at 858168fc and committed with the tool's repair of its stage route at 601f54a4, its only commit (scratch gens785.py; data/b785_events.txt (29))
 GENS_WITH_BANK_B770 = (('the sitting`s agenda', 'tools/b770_sitting.py', 'data/b770_sitting_agenda.txt', 'a2a39a09', 'a2a39a09'),   # ### b770: written by the tool as committed at 2d4d28d7 and committed with the inputs route's commit a2a39a09, its only commit (scratch gens770.py, 04:19:58Z; events (69), (70))
                   ('the ledgers of group c3', 'tools/b770_rulings.py', 'data/b770_ledgers_c3.txt', 'ea1a9943', 'ea1a9943'))   # ### b770: written by the tool as committed at 4bfa29e4 and committed with the c4 group's commit ea1a9943, its only commit (events (86), (88))
 GENS_WITH_BANK_B769 = ()   # ### LEFT EMPTY BY (R379)(9): N2's run clause as (9) reads it, each tool committed before the command that executes it; b769: none, no bank rode with its own tool's commit (scratch gens769.py, 22:19:31Z), a reading the toset rule has no form for but this marker, checks 34 wanting none
@@ -1082,6 +1098,16 @@ GENS_WITH_BANK_B764 = (('the repairs` planted controls', 'tools/b770_repair_cont
 # ### HANDOFF_COMMIT, the corrigendum's commit, so record 11's tail key stands at its own place in time), the rest by their steps; later
 # ### commits appended as made; b774's stands in git at tools/b774_worklist.py
 CHAIN = ()   # ### b785: the act's relay commits after step zero's banks, in their order, appended as made; b784's stands in git at tools/b784_worklist.py
+# ### b785, Component 5 (the Edit tool, 2026-12-07, before the lock): the act's relay commits after step zero's banks (d49d347d, step 9),
+# ### every one, in their order, read by git log --reverse d49d347d..HEAD (scratch gens785.py, read only, 22:2xZ: 34 commits), the
+# ### step-rows commits among them, the kernels' and the papers' steps apart; the corrigendum keyed corr; later commits appended as made
+CHAIN = (('rows_sz', 'd85b4214'), ('rows_sz2', '1cc8198c'), ('corr', '009d7381'), ('sources_tool', '858168fc'), ('finder_bank', '601f54a4'),
+         ('ledgers_tool', 'ee3c6793'), ('ledgers_tool2', '4968322b'), ('ledgers_banks', '5ff3042b'), ('rows_c1', 'd6e3a85f'),
+         ('docstring', '3ca2fa20'), ('docstring_bank', 'e2c45505'), ('rows_doc', 'ac076611'), ('disp_tool', '79866bec'), ('c2_banks', '4ab9b307'),
+         ('rows_c2', '8b27d4ec'), ('c2_banks2', 'd7ceda47'), ('rows_c2b', '6ce9280d'), ('c3_banks', 'd1909eac'), ('rows_c3', 'cade853a'),
+         ('cells_tool', 'd5007352'), ('disp_tool2', 'c8202d2a'), ('c4_banks', 'bf414b41'), ('disp_tool3', '6d9f913b'), ('disp_tool4', 'd2ae2c82'),
+         ('disp_tool5', 'fcb56cd1'), ('c4_banks2', '9dfbaa8a'), ('cells_tool2', '7fdb9284'), ('cells_bank', '565ff9eb'), ('rows_c4', '0f6af392'),
+         ('figures', 'fcbaaf1e'), ('rows_fig', 'c6c199e1'), ('closedry', 'd258b658'), ('prints_tool', '2e913625'), ('prints_bank', '33c88cbd'))
 # ### b775, Component 4 (the Edit tool, 2026-12-02, the touch read, data/b775_touch.txt (17)): the three relay commits after 3e5c2152 from the
 # ### step bank's rows 126 to 128, their words from their subjects
 # ### b775, Component 4 (the Edit tool, 2026-12-02, before the touch read, data/b775_events.txt (148)): the four relay commits after
@@ -1120,6 +1146,7 @@ CHAIN_B759 = ()   # ### b759's sixty-odd keys stand in git at tools/b759_worklis
 # ### b768: the corrigendum for b767 (FINDINGS, step 6); the lines of (7), [R2] and [A3], and the outcome's text in OPEN_TRAILS, each after
 # ### the tool's commit that cut it and before its relay banks; the entry and the trail at the close appended as made
 PP_CHAIN = ()   # ### b785: the act's PLACE-papers commits in their order, appended as made
+PP_CHAIN = (('ledgerspp', 'a31b3362'),)   # ### b785, Component 5 (the Edit tool, 2026-12-07): the ledger lines of (10) (step 16, 16:47:32Z: BIBLIOGRAPHY.md and OPEN_TRAILS.md), pushed and read back at the papers' remote; (4)(a)'s closing line appended as made; the entry lands with the record
 PP_CHAIN_B770 = (('c1pp', '11fe9707'), ('c2pp', 'f945cbd9'), ('c2ipp', 'c599930d'), ('c2spp', 'a0ac08c9'), ('c3pp', 'c0146cf4'), ('c4pp', '423a6b78'))   # ### b770: the act's PLACE-papers commits in their order, appended as made (step 12, the corrigendum at FINDINGS :16329; step 29, [A5] at OPEN_TRAILS :19595; step 38, [I1] at :19597; step 44, [S5] at :19599; step 55, [Z1] to [L1] at :19603-:19609 under their head at :19601; step 58, [C11] at :19611)
 PP_CHAIN_B769 = (('c1pp', 'b382b95e'), ('c2pp', '5cfb9577'), ('c2pp_map', '9aab5f65'), ('c2pp_ot', 'd4808187'), ('c2pp_arc', '4570c462'), ('c2pp_c2b', '41170e41'), ('c3pp', '5111e451'), ('c4pp', '3deb3dca'))   # ### b769: the act's PLACE-papers commits in their order, appended as made (steps 6, 15, 18, 25, 29, 32, 35 and 42: the corrigendum, the registry's block, the map's merge, [X4] and [M5] in OPEN_TRAILS, the cluster's source record, [B1] and [A4] with [C9], the four entries of ERRATA with [F2]-[F5] and [R3], [V1]), b768's keys
 PP_CHAIN_B768 = (('c1pp', '9c43f4bb'), ('c2pp', 'eea70a2d'), ('c5pp', '45f187d1'))   # ### b768: the act's PLACE-papers commits in their order, appended as made (steps 6, 22 and 66)
@@ -1148,6 +1175,26 @@ _KEYS = tuple(k_ for k_, _h in CHAIN)
 # ### it, in time (scratch chainrows775.py, 21:41:59Z: 14 groups, six of them of two commits, none after the last relay commit), as a tuple;
 # ### b774's form held one papers key to a relay key (_PP_BEFORE[k_] read as one key), which six of this act's groups overrun
 _PP_BEFORE = {}   # ### b785: each PLACE-papers write's key beside the chain key before it, set as made
+CHAIN_WORDS.update({   # ### b785, Component 5 (the Edit tool, 2026-12-07): each key's words from its commit's subject, no semicolon and no apostrophe
+    'rows_sz': 'the step row for the step-zero banks', 'rows_sz2': 'the step row for that row and its push capture',
+    'corr': 'b784 at its weight and the corrigendum, (cd) to (cf), with the corrigenda bank`s row (102)',
+    'sources_tool': 'the sources tool of (10) [S] committed before its run', 'finder_bank': 'the find bank of [S] with the tool`s stage route repaired',
+    'ledgers_tool': 'the ledgers tool of (10) committed before its run', 'ledgers_tool2': 'the ledgers tool`s wording mended before its write',
+    'ledgers_banks': 'the sources and ledgers banks, two rows entered and two waiting', 'rows_c1': 'the step row for the ledgers banks',
+    'docstring': 'the docstring of (4)(g) found already brought to its statement', 'docstring_bank': 'the docstring bank, nothing written to the kernel',
+    'rows_doc': 'the step rows for the docstring', 'disp_tool': 'the dispatch tool carried for the items of (4) and (6)',
+    'c2_banks': 'events 35 to 39 with the dispatch tool`s control and Theorem A`s first cut', 'rows_c2': 'the step rows for Theorem A`s first cut',
+    'c2_banks2': 'events 40 to 44, Theorem A compiled', 'rows_c2b': 'the step rows for Theorem A compiled',
+    'c3_banks': 'events 45 to 55, the parts (4)(b) to (4)(f)', 'rows_c3': 'the step rows for the parts (4)(b) to (4)(f)',
+    'cells_tool': 'the cells tool of (7) committed before any run', 'disp_tool2': 'the dispatch tool reads a run not started',
+    'c4_banks': 'events 56 to 62, the author`s two words and the relay pushed', 'disp_tool3': 'the dispatch tool reads a run cancelled in the queue',
+    'disp_tool4': 'the dispatch tool reads a run held in the queue', 'disp_tool5': 'dispatch 13 read held and the targets tool writes over no file',
+    'c4_banks2': 'events 67 and 68, the prints dispatch sent', 'cells_tool2': 'the cells tool reads a part from a prints run',
+    'cells_bank': 'the cells of (7) banked', 'rows_c4': 'the step rows for Component 4', 'figures': 'close step 1 with the question on the relay`s branches',
+    'rows_fig': 'the step row for close step 1', 'closedry': 'close steps 2 and 3, the root dry and the closing dry',
+    'prints_tool': 'the prints tool committed before any run', 'prints_bank': 'the prints at the three tags and the third cut banked',
+    'ledgerspp': 'the ledger lines of (10) at BIBLIOGRAPHY.md and OPEN_TRAILS.md'})
+_PP_BEFORE = {'ledgers_banks': ('ledgerspp',)}   # ### b785, Component 5: the ledger lines (a31b3362, 16:47:32Z) after the ledgers tool's second form (4968322b, 16:46:38Z) and before their relay banks (5ff3042b, 16:48:26Z); the closing line appended as made
 TIME_ORDER = ('actcur', 'stepzero') + tuple(x_ for k_ in _KEYS for x_ in (tuple(_PP_BEFORE.get(k_, ())) + (k_,)))
 # ### b766, Component 5 (the Edit tool, before any run): each key's words, from its commit's subject and files (scratch steps766r.py,
 # ### 18:38:32Z); later keys given words as made. b765's kept below under its own name, read by nothing
@@ -1819,6 +1866,24 @@ STANDING_BANKS_B758 = (('v1.35.6', 'ac6a0a77', 'data/b758_standing_v1356.txt', 1
 # ### and pushed alone, read back (data/b774_steps.json; the containing refs by scratch kfull774.py, 20:44:00Z): each on its kernel's
 # ### origin/main and under its kernel's tag but the README line of (4)(e), on phase-1.5 alone
 KERNEL_COMMITS = ()   # ### b785 (R395)(4), (5), (6): the act's kernel commits, each (key, kernel, commit, branch), set as made; SIDE-fano-darkness and every kernel outside (2) take none ((15))
+# ### b785, Component 5 (the Edit tool, 2026-12-07): the act's fourteen kernel commits in each kernel's order, each made by the one-call tool
+# ### on its push-b785-* branch and pushed, read back; each from its kernel's base to its tag of (5), on that branch alone among the act's
+# ### (scratch kfull785.py, read only, 21:1xZ): SIDE-lv-conservation five on push-b785-theorema, SIDE-explicit-formula seven on
+# ### push-b785-barrier, SIDE-kernel two on push-b785-fixedpoint
+KERNEL_COMMITS = (('theoremA1', 'SIDE-lv-conservation', 'c1c20ee0e0b0056ddfef587a16430d3353991942', 'push-b785-theorema'),
+                  ('theoremA2', 'SIDE-lv-conservation', '32c29993bb06b9443e262d432f10bac89927faae', 'push-b785-theorema'),
+                  ('theoremA3', 'SIDE-lv-conservation', 'd58050ec7f5125639077b537e518cc0418653b04', 'push-b785-theorema'),
+                  ('theoremA4', 'SIDE-lv-conservation', '07bb172cdc6ce821b7d928786910bd9781785686', 'push-b785-theorema'),
+                  ('theoremA5', 'SIDE-lv-conservation', '385d1fbcc80d5bd2ac48bb2ccbd79218a893f429', 'push-b785-theorema'),
+                  ('barrier', 'SIDE-explicit-formula', '9d81197a066b0585e9735e81d05ef5b033956870', 'push-b785-barrier'),
+                  ('drops1', 'SIDE-explicit-formula', 'ad58167446b75c2868afc32f99ae4a62f1de0f65', 'push-b785-barrier'),
+                  ('drops2', 'SIDE-explicit-formula', 'd2dedde34efaf4473962385dd947e7c541e00005', 'push-b785-barrier'),
+                  ('fixedpoint', 'SIDE-kernel', '6cb65e1849b06f2a1a2e06d856e91ef3610f25ec', 'push-b785-fixedpoint'),
+                  ('dropsK4', 'SIDE-explicit-formula', 'd1120577ba8420349a2f7b7efd337023d2083187', 'push-b785-barrier'),
+                  ('field23a', 'SIDE-explicit-formula', '7cc8c6d914e434b8478642e754952f7a4c32e21a', 'push-b785-barrier'),
+                  ('field23b', 'SIDE-explicit-formula', '478a38a5863e38c08e706d2fb276a2620d60caab', 'push-b785-barrier'),
+                  ('multconv', 'SIDE-explicit-formula', '6bd94cbfce87548ff08d092ee2faef855ca46d5b', 'push-b785-barrier'),
+                  ('printsSK', 'SIDE-kernel', '49a3193fd09a28d2b327f7b5b842693c4836d435', 'push-b785-fixedpoint'))
 # ### b774, Component 4 (the Edit tool, 2026-12-01): the refs of SIDE-kernel and SIDE-lv-conservation the act leaves, (kernel, ref, object,
 # ### peel), read locally by scratch kfull774.py (20:44:00Z), the local branch of push-b774-phase and push-b774-tag never pushed, phase-1.5
 # ### at the remote alone; read by checks 35 against each clone's for-each-ref
@@ -1940,6 +2005,7 @@ PLANTED_BRANCH_B767 = ('', '')   # ### b767 step zero, (R377)(4): no planted bui
 PLANTED_BRANCH_B766 = ('push-b765-planted', '7d86a2459d167673252372a46185329b33f25970')   # ### b766 step zero, (R376)(7) [K22]: b765's planted branch, which this act removes at the kernel's remote and in its clone (the carry had shifted its name to push-b766-planted); (R376)(4) orders no planted build. b765 (R375)(4)(a): cut at d540bc98 (11:46:03Z), its one commit 7d86a245 (step 19), pushed alone and read back (11:47:22Z); the local branch deleted before the lock where the route allows, the remote kept and named in the closing message
 WEIL_BRANCH_B764 = ('push-b764-runner', '38a57e02074a22eebbf33c6ff9ce5c7e58335d4a')   # ### b764's (R374)(7), kept at its tip, local and remote (b766 step zero: the carry's push-b765-runner set back)
 WEIL_TAG = None   # ### b785 (R395)(5): SIDE-explicit-formula's tag v0.49 at its last commit of the act, set when cut; none where no part compiled there and no line was written
+WEIL_TAG = ('v0.49', '698333f9637cfa23bbf8cf65d116420ea031b7d9', '6bd94cbfce87548ff08d092ee2faef855ca46d5b')   # ### b785, Component 5 (the Edit tool, 2026-12-07): cut by tools/push_gated.sh after main's read-back at 6bd94cbf (20:23:04Z), its peel read back at the remote equal (data/b785_SIDE-explicit-formula_push-b785-barrier_push_out.txt; data/b785_axiom_prints.txt); (name, object, peel)
 WEIL_TAG_B770 = None   # ### LEFT EMPTY BY (R380)(4): "Where the build and its repeat each stop under the hold, [C11] is entered, main is not moved and no tag is cut." Both stopped at cc2f3ba8 (runs 45933637198 and 45935483550), [C11] at OPEN_TRAILS :19611; v0.39 to v0.46 and v0.2.0 peeling as before at the close (N5)
 WEIL_TAG_B769 = None   # ### LEFT EMPTY BY (R379)(12): no tag cut or moved; b769 N5: v0.39 to v0.46 and v0.2.0 peeling as before at the close
 WEIL_TAG_B768 = ('v0.46', '56a00b6511e29d15c3440aa2ae47d9656bf7796a', 'ffefddc61b05fcca089ff20cc8cd2f103dd0a5f1')   # ### b768 (R378)(4), Component 4 (the Edit tool, 03:1xZ): v0.46 cut by the gated push after main`s read-back at ffefddc6, on run 45521560784 with the restore off and on no other; (name, object, peel), the peel read back at the remote equal (data/b768_SIDE-explicit-formula_push-b768-proof_push_out.txt, 03:10:3xZ); its readers the act module`s regspec override :627, checks 34 :1278, checks 35 :1344-:1348, the kernels line :2111 and the arm at :2641
@@ -1952,6 +2018,7 @@ WEIL_TAG_CEILING_B767 = 'v0.45'   # ### (R376)(8): in place of v0.44
 WEIL_TAG_B765 = ('v0.44', 'bd0248375a7930985f6b18886b6af5a9b125fa27', '0ba9cd61e1a071446fd366896c710ae13356bf3e')   # ### b765's, kept beside. b765 (R375)(4): v0.44 cut under HELD by the gated push after main's read-back at 0ba9cd61, on run 44918855502 with the restore off and on no other; (name, object, peel), the peel read back at the remote equal
 WEIL_TAG_B764 = None   # ### b764 cut none
 RUNNER_COMMIT = ''   # ### b785: (R395) orders no change to a kernel's workflow; set where one is made
+RUNNER_COMMIT = '6bd94cbfce87548ff08d092ee2faef855ca46d5b'   # ### b785, Component 5 (the Edit tool, 2026-12-07), b783's form (its 3ab82ec1): SIDE-explicit-formula's closing Lean commit, main moved to it from 3ab82ec1 by the act's seven commits and v0.49 cut there (data/b785_events.txt (69)); no workflow written at this act
 RUNNER_COMMIT_B770 = 'cc2f3ba872c1103a5fe7226de77d5ac84ce160d2'   # ### b770 (R380)(4): the act's closing Lean commit, the last at which a restored build read exit 0 (dispatch 6, run 45933086394), set at Component 4
 RUNNER_COMMIT_B769 = ''   # ### LEFT EMPTY BY (R379)(12): no kernel touched and no dispatch sent, so no Lean written, no build and no runner commit
 RUNNER_COMMIT_B768 = 'ffefddc61b05fcca089ff20cc8cd2f103dd0a5f1'   # ### b768: the act's closing Lean commit, the last at which a restored build read exit 0 ((R378)(4)): ffefddc6 (step 63), dispatch 12, run 45514975816, axioms sha256 2a9e26774e7e0c96 (data/b768_events.txt (103)); built once from source by route (i) at dispatch 13, run 45518506879 (events (104)); set at Component 4 (events (106))
@@ -1964,6 +2031,11 @@ WEIL_BRANCH_B759 = ('push-b759-weil', 'a3aad4cceb41705fe9929c9b5600976eaf7434b5'
 WEIL_TAG_B759 = ('v0.41', '390506fc8e1128976f68ca63219ac91d02ffa532', 'a3aad4cceb41705fe9929c9b5600976eaf7434b5')   # ### b759's, unmoved by b763 (N5)
 ORDER_BRANCHES = ()   # ### b764 (R374)(8): no order of (8) writes a kernel (each is a relay or PLACE-papers build), so no order branch is made
 ORDER_TAGS = ()   # ### b785 (R395)(5): SIDE-explicit-formula v0.49, SIDE-kernel v1.11 and SIDE-lv-conservation v0.17.0, each at its last commit of the act, a kernel in which no part compiled and no line was written taking none; (kernel, tag, tag object, peeled commit), set as cut; no tag moved
+# ### b785, Component 5 (the Edit tool, 2026-12-07): the three tags as cut by tools/push_gated.sh after main's read-back, each peeled equal at
+# ### the clone and at the remote (data/b785_axiom_prints.txt; the clones read by scratch kfull785.py)
+ORDER_TAGS = (('SIDE-explicit-formula', 'v0.49', '698333f9637cfa23bbf8cf65d116420ea031b7d9', '6bd94cbfce87548ff08d092ee2faef855ca46d5b'),
+              ('SIDE-kernel', 'v1.11', 'ae0e7be7bdb718e8eeba89c18e53fdfee9425eff', '49a3193fd09a28d2b327f7b5b842693c4836d435'),
+              ('SIDE-lv-conservation', 'v0.17.0', '1671bc5457c9b3a3e4996e1d4437085ce809bce7', '385d1fbcc80d5bd2ac48bb2ccbd79218a893f429'))
 FANO_DIR = 'D:/SIDE-fano-darkness'
 SK_DIR = 'D:/SIDE-kernel'
 ORDER_BRANCHES_B763 = (('push-b763-squares', '819e4a832700038d103b4efc1e0ee0f1343f7c6e'),   # ### b763's (R373)(8), under the names the remote holds: SQUARES-AT-24 made at main 4964e957 (03:48:11Z), pushed alone and read back (03:52:35Z); kept by (R374)(4)
@@ -2035,6 +2107,7 @@ HANDOFF_COMMIT_B760 = '8d99ac80'   # ### (R370)(5): b760's, built and written by
 # ### arms against the banks' sha256 (data/b762_page.json's page and REGISTRY digests; data/b762_ledgers.json's file)
 # ### b763, Component 6: (1)'s corrigendum with [I1]; the ledgers of (9) appended when written
 PP_WRITES = ()   # ### b785 (R395)(10), (2), (R395)(15): each write of this act in PLACE-papers, a ledger line ([S], [O], the closing lines of the gate items each [S] row closes) or a FINDINGS sentence at the Lean close in the files of PP_EDITED, no paper written and no dated line rewritten, (key, file, commit), appended as made
+PP_WRITES = (('ledgerspp', 'BIBLIOGRAPHY.md', 'a31b3362'), ('ledgerspp', 'OPEN_TRAILS.md', 'a31b3362'))   # ### b785, Component 5: the ledger lines of (10) at step 16; the closing line appended as made
 PP_WRITES_B770 = (('corr', 'FINDINGS.md', '11fe9707'), ('trails_c2', 'OPEN_TRAILS.md', 'f945cbd9'), ('trails_c2i', 'OPEN_TRAILS.md', 'c599930d'),
              ('trails_c2s', 'OPEN_TRAILS.md', 'a0ac08c9'), ('trails_c3', 'OPEN_TRAILS.md', 'c0146cf4'), ('trails_c4', 'OPEN_TRAILS.md', '423a6b78'))   # ### b770 (R380)(9): each write of this act in the papers` repository, OPEN_TRAILS and FINDINGS and no other file, (key, file, commit), from the step rows (steps 12, 29, 38, 44, 55 and 58), appended as made
 PP_WRITES_B769 = (('corr', 'FINDINGS.md', 'b382b95e'), ('registry_block', 'REGISTRY.md', '5cfb9577'), ('map_merge', 'SPIRAL_MAP.md', '9aab5f65'),
@@ -2154,6 +2227,7 @@ MAX_DISPATCHES_B756 = 0    # ### b756's: no runner dispatch
 MAX_C2, MAX_KEIPER = 0, 0
 EF_DIR = 'D:/SIDE-explicit-formula'
 EF_BASE = 'f1bb361f701d65d871628f93dc972f607d9bd839'   # ### b775 step zero: SIDE-explicit-formula's main entering the act, b774's v0.47 (local refs 11:35:17Z: main, origin/main and v0.47 all f1bb361f); this act writes no kernel ((11), N4)
+EF_BASE = '3ab82ec1e7b8c3e24effb855eb6e5a24b44f3a8e'   # ### b785, Component 5 (the Edit tool, 2026-12-07): SIDE-explicit-formula's main entering the act, b783's v0.48 (data/b785_kernel_bases.json), where b775's f1bb361f stood under b785's name
 EF_BASE_B771 = 'ffefddc61b05fcca089ff20cc8cd2f103dd0a5f1'   # ### b771 step zero: SIDE-explicit-formula's main entering the act, v0.46 (wlfacts771.py, 02:27:07Z: main ffefddc6 equal to origin/main), kept beside
 EF_BASE_B770 = 'ffefddc61b05fcca089ff20cc8cd2f103dd0a5f1'   # ### b770 step zero: SIDE-explicit-formula's main entering the act, b768's v0.46 (wlfacts770.py: main ffefddc6 equal to origin/main)
 EF_BASE_B769 = 'ffefddc61b05fcca089ff20cc8cd2f103dd0a5f1'   # ### b769 step zero: SIDE-explicit-formula's main entering the act, b768's v0.46 (wlfacts769.py, 17:38:32Z: main ffefddc6 equal to origin/main)
@@ -2209,9 +2283,9 @@ EF_BRANCHES_ENTERING = ('01fd33c2d7dc62d4702b075de3dda9253c5c2f87', '0395f15d3b2
 # ### b768: the act's dispatches of SIDE-explicit-formula by run id, in their order, as rowed in data/b768_dispatch_rows.json: 1-2 the trial at
 # ### small size (item a), 3-9 L9c (item b), 10 L11c (item c), 11-12 L11d and L12 (item d), 13 the closing build from source at ffefddc6
 # ### (restore off, route (i)); a repeat appended where the closing build stops under the hold (set at Component 4, events (106))
-EF_RUNS = ()   # ### b785 (R395)(4)(b), (c), (e), (f), (6): SIDE-explicit-formula's dispatches by run id, in their order, set as dispatched; b783's four stand in git at tools/b783_worklist.py
-SK_RUNS = ()   # ### b785 (R395)(4)(d), (6): SIDE-kernel's dispatches by run id, in their order, set as dispatched; b783's two stand in git at tools/b783_worklist.py
-LV_RUNS = ()   # ### b785 (R395)(4)(a), (6): SIDE-lv-conservation's dispatches by run id, in their order, set as dispatched; b783's two stand in git at tools/b783_worklist.py, b753's line above kept
+EF_RUNS = (47889730239, 47891409790, 47892418563, 47894755837, 47896007262, 47898251999, 47899755084, 47909811488)   # ### b785 (R395)(4)(b), (c), (e), (f), (6): SIDE-explicit-formula's dispatches by run id, in their order, set at Component 5 (the Edit tool, 2026-12-07) from the dispatch bank's rows: 6 barrier KERNEL, 7 drops BREAKS, 8 drops KERNEL, 10 drops KERNEL, 11 field23 BREAKS, 12 field23 KERNEL, 13 multconv HELD IN GITHUB`S QUEUE, NO JOB, 17 printsEF KERNEL; b783's four stand in git at tools/b783_worklist.py
+SK_RUNS = (47892994434, 47900875249)   # ### b785 (R395)(4)(d), (6): SIDE-kernel's dispatches by run id, in their order, set at Component 5 from the dispatch bank's rows: 9 fixedpoint KERNEL, 15 printsSK KERNEL; b783's two stand in git at tools/b783_worklist.py
+LV_RUNS = (47878361431, 47879607427, 47884827772, 47886613453, 47887718293, 47900640764, 47902389171)   # ### b785 (R395)(4)(a), (6): SIDE-lv-conservation's dispatches by run id, in their order, set at Component 5 from the dispatch bank's rows: 1 theoremA BREAKS, 2 KERNEL, 3 BREAKS, 4 BREAKS, 5 KERNEL, 14 printsLV NOT STARTED, 16 printsLV KERNEL; b783's two stand in git at tools/b783_worklist.py, b753's line above kept
 SK_RUNS_B774 = (46682886113, 46700088466, 46701732874)   # ### b774 (L)(b), (4)(e), (L)(m), (8): SIDE-kernel's dispatches by run id, in their order: 2 row 1 and the engine at 91c599e2 KERNEL; 5 the statement file at 4705c562 KERNEL; 6 the prints at main 4705c562 KERNEL
 LV_RUNS_B774 = (46706604161, 46709233442, 46710880513)   # ### b774 (6), (5)(e), (8): SIDE-lv-conservation's dispatches by run id, in their order: 7 the port at 30adba6c KERNEL; 8 the root files at 803b29d6 KERNEL; 9 the prints at main 803b29d6 KERNEL
 EF_RUNS_B770 = (45922049731, 45927530723, 45929106349, 45930524580, 45931997405, 45933086394, 45933637198, 45935483550)   # ### b770 (R380)(4), N1: the act's dispatches of SIDE-explicit-formula by run id, in their order, as rowed in data/b770_dispatch_rows.json (8 rows of kind dispatch, read by scratch ceilfacts770.py 06:22:40Z): 1-6 the steps (b) to (g) with the restore on at 1b413384, c8913190, 5e1c7b72, 97d7285b, b34fdb2e and cc2f3ba8, each COMPILED; 7 the closing build from source at cc2f3ba8 (restore off, route (i)) and 8 its one repeat, each STOPPED UNDER THE HOLD, [C11] (events (72)-(90)); set at Component 5 by the Edit tool, where the carry left it empty
