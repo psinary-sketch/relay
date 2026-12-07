@@ -846,7 +846,7 @@ CHAIN_WORDS = {}             # ### b758: each CHAIN and PP_CHAIN key's words in 
 C1_RULES = None        # ### LEFT EMPTY BY (R382)(2): the act's one purpose the close rebuilt, no rules bank of this act, data/b756_rules.txt's rows (a)-(c) in force (b772, Component 4: where b771's clause stood). b771's words: LEFT EMPTY BY (R381)(2): b771 writes nothing else of substance; the two keys standing in the repairs bank and its tool, so no rules bank of this act; data/b756_rules.txt's rows (a)-(c) in force (b771, Component 4: where b770's clause (R380)(11) stood, "The standing clauses' bank is not rewritten."; b769's clause (R379)(11) set to b770's before its lock)
 B756_RULES = ('data/b756_rules.txt', '0a151012')   # ### the rule this act works by ((R366)(2)), its bank and b756's commit carrying it; b758: the carry had shifted the path to b757's name, which no commit holds (defect (e))
 RULES_COMMITS = ()
-C1_CEILING = ''      # ### b785 (R395)(3)(b), (c), (d): the ceiling read, 16 hours from the opening row with the waits for the author's words counted inside it and a stop of the host or a hold of the record tool set apart; the last part of (4) begun by the hour the price table prints for the close to begin, each part within the share the table sets, Theorem A's no less than its lower figure; set when banked
+C1_CEILING = '336dac94'      # ### b785: data/b785_ceiling.txt by tools/b785_ceiling.py (22:56:13Z, controls 13 of 13), committed at relay 336dac94 (step 63, events (88)); set by the Edit tool, and set again where the read is banked again before the lock. (R395)(3)(b), (c), (d): the ceiling read, 16 hours from the opening row with the waits for the author's words counted inside it and a stop of the host or a hold of the record tool set apart; the last part of (4) begun by the hour the price table prints for the close to begin, each part within the share the table sets, Theorem A's no less than its lower figure; set when banked
 C1_CEILING_B775A = '982274df'      # ### b775 (R385)(3): the ceiling read before the lock, 40 hours from the opening row and the hour-20 rule, data/b775_ceiling.txt by scratch ceil775.py (19:55:20Z, controls 11 of 11), WITHIN THE CEILING, committed at relay 982274df (step 110); set at Component 4 by the Edit tool, and set again where the read is banked again before the lock
 C1_CEILING_B774A = '5d0ed931'      # ### b774 (R384)(3): the ceiling read before the lock, 36 hours from the opening row and the hour-16 rule, data/b774_ceiling.txt by scratch ceil774.py (18:29:32Z, controls 9 of 9), WITHIN THE CEILING, committed at relay 5d0ed931 (step 50); set at Component 4 by the Edit tool after the act part's probe at 20:16:54Z withheld G-DERIVATION-GRADED on it, and set again where the read is banked again before the lock
 C1_CEILING_B770 = '7bdb8198'      # ### b770 (R380)(3), Component 5 (the Edit tool): the ceiling read before the lock, data/b770_ceiling.txt, WITHIN THE CEILING, the close read at 22.69 h from the opening row at b768's 4.85 h from its lock (step 62, 06:27:06Z; scratch ceil770.py, its controls 7 of 7); its readers read first (scratch grep770.py, 06:21:40Z): checks 34 :1333-:1337 (the bank's blob at this commit and its last commit, its foot), record 4 :2318-:2320, the entry :5340 and the report :8568, the four set to b768 at this commit where the carried form read b769
@@ -1021,7 +1021,8 @@ GENS = (('the price table', 'tools/b785_price.py', ('35097cd7',), 'data/b785_pri
         ('the ledger lines of (10)', 'tools/b785_ledgers.py', ('ee3c6793', '4968322b'), 'data/b785_ledgers.txt', '5ff3042b'),
         ('the cells of (7)', 'tools/b785_cells.py', ('d5007352', '7fdb9284'), 'data/b785_cells.txt', '565ff9eb'),
         ('the axiom prints of (5) and (6)', 'tools/b785_prints.py', ('2e913625',), 'data/b785_axiom_prints.txt', '33c88cbd'),
-        ('(4)(a)`s closing line and (4)(c)`s fact items', 'tools/b785_closeline.py', ('85c3f8dc', 'b0ca9d0f', '8497468e'), 'data/b785_closeline.txt', 'cc2c4fe8'))
+        ('(4)(a)`s closing line and (4)(c)`s fact items', 'tools/b785_closeline.py', ('85c3f8dc', 'b0ca9d0f', '8497468e'), 'data/b785_closeline.txt', 'cc2c4fe8'),
+        ('the ceiling read before the lock', 'tools/b785_ceiling.py', ('85c3f8dc', '0a16c93c'), 'data/b785_ceiling.txt', '336dac94'))   # ### b785: the ceiling row at its bank's commit (22:57:03Z, step 63, events (88))
 GENS_B774 = ()   # ### b774's three stand in git at tools/b774_worklist.py
 GENS_B771 = ()   # ### b771's one row stands in git at tools/b771_worklist.py
 GENS_B770 = ()   # ### b770's stand in git at tools/b770_worklist.py
@@ -1111,6 +1112,8 @@ CHAIN = (('rows_sz', 'd85b4214'), ('rows_sz2', '1cc8198c'), ('corr', '009d7381')
          ('figures', 'fcbaaf1e'), ('rows_fig', 'c6c199e1'), ('closedry', 'd258b658'), ('prints_tool', '2e913625'), ('prints_bank', '33c88cbd'))
 CHAIN = CHAIN + (('c5_tools', '85c3f8dc'), ('closeline_tool2', 'b0ca9d0f'), ('closeline_tool3', '8497468e'), ('closeline_bank', 'cc2c4fe8'),
                  ('rows_c5', '4e16e698'), ('ceiling_tool2', '0a16c93c'))   # ### b785, Component 5: appended as made (22:00Z to 22:10Z)
+CHAIN = CHAIN + (('roster_c34', 'c23f1c09'), ('c35_close12', '68407971'), ('entry_set', 'db72835c'), ('scans_trail', '68309f67'),
+                 ('trail_set', '663c9fd8'), ('touch', '80ddd980'), ('ceiling_bank', '336dac94'))   # ### b785, Component 5: appended as made (22:17Z to 22:57Z, git log 0a16c93c..HEAD)
 # ### b775, Component 4 (the Edit tool, 2026-12-02, the touch read, data/b775_touch.txt (17)): the three relay commits after 3e5c2152 from the
 # ### step bank's rows 126 to 128, their words from their subjects
 # ### b775, Component 4 (the Edit tool, 2026-12-02, before the touch read, data/b775_events.txt (148)): the four relay commits after
@@ -1201,7 +1204,13 @@ CHAIN_WORDS.update({   # ### b785, Component 5 (the Edit tool, 2026-12-07): each
     'closeline_tool2': 'the closing-line tool`s fact items cut to a carry line', 'closeline_tool3': 'the closing-line tool`s possessive set to the typographic apostrophe',
     'closeline_bank': 'the closing-line bank, the order closed and three fact items', 'rows_c5': 'the step rows for the closing line',
     'ceiling_tool2': 'the ceiling tool`s planted read set to a close the ceiling holds',
-    'closelinepp': 'the closing line of the finite-range order and three fact items at OPEN_TRAILS.md'})
+    'closelinepp': 'the closing line of the finite-range order and three fact items at OPEN_TRAILS.md',
+    'roster_c34': 'events 78 to 83, the roster banked and the checks set to the act`s generators and feet',
+    'c35_close12': 'the checks read at the act`s three tags and fourteen commits, and the closing set to the third cut',
+    'entry_set': 'the entry`s labels, table and titles set from its first dry',
+    'scans_trail': 'the address scan and the probe-path refusal banked, the trail composer set to b783`s face',
+    'trail_set': 'the trail`s head and block W set by the touch read', 'touch': 'the touch read by hand',
+    'ceiling_bank': 'the ceiling read before the lock banked'})
 _PP_BEFORE = {'ledgers_banks': ('ledgerspp',), 'closeline_bank': ('closelinepp',)}   # ### b785, Component 5: the closing line at 14c9f094 (22:03:48Z) after the tool's third form (8497468e, 22:02:35Z) and before its relay bank (cc2c4fe8, 22:05:25Z): the ledger lines (a31b3362, 16:47:32Z) after the ledgers tool's second form (4968322b, 16:46:38Z) and before their relay banks (5ff3042b, 16:48:26Z); the closing line appended as made
 TIME_ORDER = ('actcur', 'stepzero') + tuple(x_ for k_ in _KEYS for x_ in (tuple(_PP_BEFORE.get(k_, ())) + (k_,)))
 # ### b766, Component 5 (the Edit tool, before any run): each key's words, from its commit's subject and files (scratch steps766r.py,
