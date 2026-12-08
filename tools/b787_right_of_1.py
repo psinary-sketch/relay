@@ -560,7 +560,65 @@ def scan(H0, H1):
     return 0
 
 
+# ### ---------------------------------------------------------------- PART F, the score (added during the scan, committed before its run)
+Z1_RANGES = {10000.0: (0, 4, 0.6), 30000.0: (0, 10, 3.1), 100000.0: (4, 25, 11.9)}
+Z2_BAR, EDGE = 1.03, 1.1384
+SCORE = os.path.join(DATA, 'b787_right_of_1_score.txt')
+
+
+def score():
+    if os.path.exists(SCORE):
+        raise SystemExit('### data/b787_right_of_1_score.txt STANDS ALREADY -- NOTHING RUN')
+    D = partd()
+    segs = jl_read(SCANJ)
+    contiguous = bool(segs) and segs[0]['H0'] == 5000.0 and all(a['H1'] == b['H0'] for a, b in zip(segs, segs[1:]))
+    top = segs[-1]['H1'] if segs else None
+    done = contiguous and top == D['H']
+    rows = [x for s in segs for x in s['roots'] if x['root'][0] >= 1]
+    cert = certified_keys()
+    n_c = sum(1 for x in rows if x['key'] in cert)
+    n_u = len(rows) - n_c
+    n = len(rows)
+    lo, hi, exp = Z1_RANGES[D['H']]
+    z1 = lo <= n <= hi
+    big = max((x['root'][0] for x in rows), default=None)
+    z2 = all(x['root'][0] < Z2_BAR for x in rows)
+    edge = all(x['root'][0] <= EDGE for x in rows)
+    out3 = [x for x in rows if not x['case']]
+    z3 = not out3
+    o = Out(SCORE)
+    o.say('b787 -- (R397)(4) PART F: THE SCORE OF (Z1), (Z2) AND (Z3) ON THE ROOTS FOUND ABOVE 5,000 (tools/b787_right_of_1.py score, %s)' % utc())
+    o.say('### the roots by their height to the unit and their real part to four places; their values stand in data/b787_right_of_1_scan.jsonl')
+    o.say('')
+    o.say('  the scan: segments %d, from 5,000 to %s, contiguous %s ; H of PART D %d ; %s' % (
+        len(segs), top, contiguous, D['H'], 'THE SCAN REACHES H' if done else 'THE SCAN DOES NOT REACH H'))
+    o.say('  the roots with real part 1 or more above 5,000: %d ; certified %d ; roots of the prime sum, uncertified, %d (no certificate ran: PART C`s '
+          'price, data/b787_right_of_1_controls.txt) ; the score read on their sum' % (n, n_c, n_u))
+    for x in rows:
+        z = complex(*x['root'])
+        o.say('    [%s] %s ; arguments %.1f and %.1f degrees ; %s ; %s' % (
+            x['key'], shown(z), x['a2'], x['a3'], x['case'] or 'NEITHER CASE', 'certified' if x['key'] in cert else 'uncertified'))
+    o.say('')
+    o.say('  (Z1) THE COUNT: %d between heights 5,000 and %d ; expected %.1f, the registered range %d to %d ; %s' % (
+        n, D['H'], exp, lo, hi, 'HELD' if z1 else ('REFUTED LOW' if n < lo else 'REFUTED HIGH')))
+    o.say('  (Z2) THE PLACE: the largest real part %s, every one below %.2f: %s ; none above the edge %.4f: %s ; %s' % (
+        ('%.4f' % big) if big is not None else '-', Z2_BAR, z2, EDGE, edge, 'HELD' if z2 else 'REFUTED'))
+    o.say('  (Z3) THE PHASES: inside the direct case %d, inside the mirror case %d, outside both %d ; %s' % (
+        sum(1 for x in rows if x['case'] == 'the direct case'), sum(1 for x in rows if x['case'] == 'the mirror case'), len(out3),
+        'HELD' if z3 else 'REFUTED'))
+    o.say('  THE ARGUMENT PRINCIPLE on the rectangle from real part 1 to 1.3 was not run; the scan`s step of 0.01 in both coordinates is the '
+          'support that none was passed over, and each root stands as a root of the prime sum ([Z], BEYOND REACH)')
+    o.say('')
+    o.say('### ### **PART F: ROOTS %d (CERTIFIED %d, UNCERTIFIED %d) ; (Z1) %s ; (Z2) %s ; (Z3) %s ; %s.**' % (
+        n, n_c, n_u, 'HELD' if z1 else ('REFUTED LOW' if n < lo else 'REFUTED HIGH'), 'HELD' if z2 else 'REFUTED', 'HELD' if z3 else 'REFUTED',
+        'THE SCAN REACHES H' if done else 'THE SCAN DOES NOT REACH H'))
+    o.append()
+    return 0
+
+
 def main(argv):
+    if argv == ['score']:
+        return score()
     if argv == ['controls', '1']:
         return controls1()
     if argv == ['controls', '2']:
