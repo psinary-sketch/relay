@@ -1,0 +1,13 @@
+b787 -- STEP ZERO, (R397)(5): THE TIMING OF ONE COEFFICIENT AT THE WORKING PRECISION (tools/b787_stepzero_timing.py run, 2026-12-08T19:49:38Z)
+
+### no coefficient computed and no value of any function printed: the seconds per point of the circle r = 0.6 alone
+### the working precision 90 digits ; M = 256 points per circle, 129 evaluated (the conjugate half) ; radii 0.6, 0.5 ; the control`s theta terms
+### to Q <= 176: 56 distinct values of Q, 234 vectors
+
+  the control              1.177 s per point (the slowest 1.495) ; one circle, every coefficient to n = 200: 152 s ; both radii: 304 s
+  zeta                     0.005 s per point (the slowest 0.009) ; one circle, every coefficient to n = 200: 1 s ; both radii: 1 s
+  Davenport and Heilbronn  0.058 s per point (the slowest 0.072) ; one circle, every coefficient to n = 200: 8 s ; both radii: 15 s
+
+  the three functions at both radii: 320 s = 0.09 h, against the share of (5), 2 hours (with the controls R-K1, R-K2 beside)
+
+### ### **ONE COEFFICIENT OF THE CONTROL (ONE CIRCLE): 152 s ; THE TABLE WITH THE COLUMN AT N = 200 (THREE FUNCTIONS, TWO RADII): 320 s, INSIDE THE TWO HOURS.**
