@@ -1,0 +1,45 @@
+---- [T] THE REGISTRATION OF CLAUSE (6), committed alone as data/b787_registration_trivium.txt ----
+REGISTRATION AND ORDER: THE DISTANCE OF THE TRIVIUM VECTOR UNDER STAGE ERRORS, COMPUTED AFRESH. From the navigator's seat, drafted 7 December 2026.
+
+(1) WHAT THE RECORD HOLDS ON THE OBJECT
+Trivium Code Verification v1.0.1 (PLACE-papers phase2/quantum/TRIVIUM_CODE_VERIFICATION.md) computes, for v = (i sqrt 3, i sqrt 2, i, 0, 1, sqrt 2, sqrt 3) and errors exp(i delta H) with H block-diagonal on three stages: the 4 x 4 matrix of inner products of the states I v, E_P v, E_T v, E_O v is positive definite (section 4.1); the 7 x 7 matrix with the three two-stage errors added has rank 4 at delta = 0.01, 0.1, 0.3, 0.5, 1.0 (sections 4.2, 4.3); its conclusion is distance 3 counted in stages, "and not d = 5" (section 5). Structural Error Correction v0.1.1 and Silence, Stages, and the De-Alignment Condition v1.3 state effective distance 5 for stage errors, with a two-stage corruption recoverable, and distance 3 for a per-component model whose 7 x 7 matrix "has rank 6"; no computation file for those sentences was found (one search, 7 December). The kernel SIDE-structural-error-correction holds the definition d_eff := 2S - 1 (FINDINGS :6928 to :6948). The three papers assign the stages to coordinates in three ways.
+
+(2) THE OBJECTS
+Coordinates 0 to 6 for n = -3 to 3. The vector v above; v-hat = v / sqrt 12.
+Block choices. B1 (Structural Error Correction, Chapter 2): P = {0,1}, T = {2,3,4}, O = {5,6}. B2 (Trivium Code Verification, section 1 table): T = {0,6}, P = {1,5}, O = {2,4}, centre {3}. B3 (the same paper, section 2): P = {1,5}, T = {0,4,6}, O = {2}, centre {3}.
+Error models. M1 (the computation's): E_A = exp(i delta H_A), H_A a Hermitian matrix supported on block A, drawn with a stated seed; E_AB = E_A E_B. M2 (Structural Error Correction's): E_A sets the coordinates of block A to zero; E_AB sets both. M3 (per-component): E_j sets coordinate j to zero, j = 0 to 6.
+The reading of "can be told apart", taken from Trivium Code Verification section 4.1: a set of errors is distinguishable on the line spanned by v-hat when the states E v-hat are linearly independent, read as the rank of their matrix of inner products, a singular value counted when it exceeds 10^-9 times the largest.
+
+(3) CONTROLS, RUN BEFORE ANY TEST DATUM (data this seat has read; a control, not a test)
+[C1] M1, B3, delta = 0.3, any seed: the 4 x 4 matrix has rank 4 and the 7 x 7 matrix has rank 4. If either fails, stop: the instrument does not reproduce the paper and nothing below is read.
+[C2] A vector with block O set to zero, under M1 and B1: the 4 x 4 rank falls below 4. This shows the instrument can return a different verdict.
+
+(4) PREDICTIONS, REGISTERED BEFORE THE RUN
+This seat has run nothing. It has read the control figures of (1), and it derived by hand the spans below; the executor says in its bank what it had seen.
+[P1] M1, each of B1, B2, B3, each delta of the five, 20 seeds: the seven states (identity, three one-stage, three two-stage) have rank 4. Ground: every such state is v plus a sum of the per-block displacements, so all lie in the span of four vectors.
+[P2] M2, each of B1, B2, B3: the seven states have rank 3. Ground: every such state is a sum of the block parts of v, of which there are three nonzero.
+[P3] M3: the eight states (identity and the seven E_j) have rank 6, and E_3 acts as the identity because the middle coordinate of v is 0. If so, the "rank 6" of the two papers is the trivial action at the zero coordinate.
+[P4] The substitution arm: with v replaced by each of five vectors drawn with stated seeds, nonzero in every block, the ranks of P1 and P2 do not move. If so, the computation does not discern the Trivium vector from another vector on the same blocks.
+
+(5) THE SENTENCE FOR EACH OUTCOME, AND WHERE IT GOES
+If P1 and P2 hold: under both error models and all three block choices the two-stage errors are not distinguishable together with the one-stage errors; the two papers state that one-stage errors are told apart and two-stage errors are not, the number 5 is the value of the definition 2S - 1 and is not reached by the computation, and Trivium Code Verification's era annotation is corrected to its own section 4.4. These go as keys to the next editions of the three papers ([SE-2], [DA-4], [TV-1] of the draft keys of 7 December).
+If some model and block choice returns rank 7 for the seven states: that model corrects errors on up to two stages; the papers state 5 for that model and that block choice by name, and 3 for the others.
+If P3 fails: the per-component sentence of the two papers is re-read against what the run prints, and no key is cut for it from this order.
+If P4 fails (a rank moves under substitution): the paper may say the computation discerns the Trivium vector, with the printed case beside it.
+If the run cannot be made: nothing changes; the items [SE-2], [DA-4], [TV-1] wait.
+
+(6) WHAT IS BEYOND REACH OF THIS ORDER
+Whether a line in a seven-dimensional space with these errors is a code in the field's sense, and any statement about a device. The order reads ranks.
+
+(7) THE PRICE AND THE HOLDS
+One script of standard-library and numpy calls, committed before its run, and one bank file of the printed ranks with seeds; under half an hour. No paper is edited, no kernel written, nothing deposits, no tag is moved. It rides in this act as clause (6).
+
+---- THE EXECUTOR'S SEAT, WRITTEN BELOW [T] BEFORE ITS SCRIPT RUNS (2026-12-08, act b787; [T] above is part 2's :88 to :122 byte for byte) ----
+WHAT THE EXECUTOR'S SEAT HAD SEEN OF THESE RANKS ((R397)(6), [T](4)): the figures [T](1) quotes from Trivium Code Verification v1.0.1 (the 4 x 4 matrix positive definite; the 7 x 7 matrix of rank 4 at the five deltas; distance 3 counted in stages) and from Structural Error Correction and Silence, Stages, and the De-Alignment Condition (effective distance 5; "has rank 6" for the per-component model), read in [T] alone at this act; FINDINGS :6928 to :6948 at the papers' 84080af2 (CP-7's entry, naming d_eff_formula at SIDE-structural-error-correction v0.2.1, 6a4f482, as definitional; data/b787_misses.txt (4)). The seat has run no rank of these states, at this act or before it that a bank records.
+THE READINGS THE SEAT TAKES WHERE [T] LEAVES A DETAIL TO THE INSTRUMENT, STATED BEFORE THE RUN.
+(t1) The states are E v-hat for the error set named, and the rank is that of their Gram matrix G_ij = <E_i v-hat, E_j v-hat> (complex inner product, conjugate-linear in the first slot), its singular values counted above 10^(-9) times the largest ([T](2)).
+(t2) The 4 x 4 set is (I, E_P, E_T, E_O); the 7 x 7 set adds E_PT, E_PO, E_TO, each the product of its two one-stage errors ([T](1), (2)). Under M2 the 7 set is the same seven with zeroing in place of exp(i delta H). Under M3 the 8 set is I and E_0 to E_6.
+(t3) H_A under M1: a Hermitian matrix supported on block A, H_A = (X + X^*)/2 with X's entries on A x A drawn complex standard normal (numpy's default_rng with the seed printed), zero off A x A; one draw per block per seed, so E_AB = E_A E_B uses the same H_A and H_B as E_A and E_B. The centre {3} of B2 and B3 belongs to no block and is touched by no error.
+(t4) [C2]'s "vector with block O set to zero" is v with its coordinates of B1's O = {5, 6} set to zero, renormalised, under M1 and B1 at delta = 0.3, seed 0.
+(t5) [P4]'s five vectors: complex standard normal in each coordinate (seeds 101 to 105), coordinate 3 set to 0 as v has it, nonzero in every block of B1, B2 and B3 (checked and printed), normalised; the ranks of P1 (at delta = 0.3, seeds 0 to 4, each block choice) and of P2 (each block choice) read for each.
+(t6) [C1]: B3 under M1 at delta = 0.3, seeds 0 to 4 ("any seed"); a seed that fails is a failure of [C1].
