@@ -1,0 +1,26 @@
+{
+ "act": "b785",
+ "at": "2026-12-08T04:45:14Z",
+ "composed": "check_hand over each question, entry_unbacked over each option",
+ "questions": [
+  {
+   "header": "Report [11]",
+   "multiSelect": false,
+   "question": "Step [11] of b785's close is refused: the report route reads data/b785_drops_table.txt as 13 rows and composes nothing, where the table carries 12 under its heading (data/b785_drops_table.txt :10-:34). The report's reader in the act module (tools/acts/b785.py :14435) lets two spaces match across a line end, so the end of :59 joins the opening WITNESS COMPILED of :60, a line of the section that says what each row owes. The act module is sealed at abbaa15e (data/b785_seal_hashes.json), and the close order refuses step [12] until the report bank stands. The relay remote at eb6de0e4; local level with it (data/b785_rootprompt_remote.json :6). How does the close go on?",
+   "options": [
+    {
+     "label": "Mend the reader (Recommended)",
+     "description": "In tools/acts/b785.py :14435 alone, the two spaces read within one line, with a planted control first (the table with its section read as 12, a thirteenth row caught). Committed before the run, the report then run, and the close continuing to the closing before 06:30Z. The mend reads as one sealed tool differing: G-SEAL-HASHES and S3 fail on it, entered and printed in the closing. No standing tool is changed."
+    },
+    {
+     "label": "Hold the act at [11]",
+     "description": "Nothing more is written to the close. The act stands sealed, at relay eb38ea66 locally with eb6de0e4 at the remote, its root question answered. Steps [11] to [25] and the push of eb38ea66 move to the next act, under its ruling."
+    },
+    {
+     "label": "Another route",
+     "description": "The author names the route in the answer's own words."
+    }
+   ]
+  }
+ ]
+}

@@ -14432,7 +14432,7 @@ author's answer (HELD).
     seats.append(sap_)
     # ------------------------------------------------------------------ KERNEL: (R395)(4)(c), the table by its rows
     dt_ = rd('%s_drops_table.txt' % ACT)
-    dr_ = re.findall(r'(?m)^  (\S.*?)\s{2,}(WITNESS COMPILED|HOLDS WITHOUT IT, COMPILED|NOT DECIDED WITHIN ITS SHARE|ANSWERED BY A NAMED STATEMENT)', dt_)
+    dr_ = re.findall(r'(?m)^  (\S.*?)[ \t]{2,}(WITNESS COMPILED|HOLDS WITHOUT IT, COMPILED|NOT DECIDED WITHIN ITS SHARE|ANSWERED BY A NAMED STATEMENT)', dt_)   # ### b785, after the seal, by put_6's answer "Mend the reader (Recommended)" (2026-12-08): the two spaces within one line; `\s{2,}` crossed :59's line end into :60's WITNESS COMPILED and read 13 (scratch dropctl785.py: old 13, new 12, a planted thirteenth row 13, AS WANTED)
     if len(dr_) != 12:
         sys.exit('### data/%s_drops_table.txt DOES NOT CARRY TWELVE ROWS, EACH WITH ITS CLASS (read %d) -- NOTHING COMPOSED' % (ACT, len(dr_)))
     n3_ = re.search(r'(?m)^  (Its first half [^\n]*)', dt_)
