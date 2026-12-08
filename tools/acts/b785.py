@@ -11998,7 +11998,7 @@ def _trail_text_b784_kept():
     # ### readers of a closing Lean commit stood under b771's name
     # ### b774, Component 4 (the Edit tool, 2026-12-01): main moved by (R384)(5)(a) and the act's three commits; v0.47 by (L)(j)
     ('Lean files changed on SIDE-explicit-formula`s main', 'EFMAINLEANW', 'EFMAINLEAN', 'files', '### (R395)(4)(a), (c), (h), (j)(ii): four -- StripPremise.lean, Schema/PartAlone.lean and Schema/Barrier.lean added and Keiper.lean`s source line, main moved by fast-forward from f1bb361f to 3ab82ec1; the cap the act`s commits` Lean files on main and push-b770-proof`s, MEASURED off git diff --name-only from f1bb361f to main.'),
-    ('tags cut by this act', int(bool(K.WEIL_TAG)), 'EFTAGS', 'tags', '### (R395)(5): v0.48 at 3ab82ec1, the worklist`s WEIL_TAG; v0.47, v0.38 to v0.46 and v0.2.0 unmoved; SIDE-kernel`s v1.10, SIDE-lv-conservation`s v0.16.0 and SIDE-fano-darkness`s v0.1.0 in the tags row above; MEASURED off SIDE-explicit-formula`s tags past v0.47.'),
+    ('tags cut by this act', int(bool(K.WEIL_TAG)), 'EFTAGS', 'tags', '### (R395)(5): v0.49 at 6bd94cbf; v0.48 and earlier unmoved; SIDE-kernel`s v1.11 and SIDE-lv-conservation`s v0.17.0 cut at this act beside it, SIDE-fano-darkness`s v0.1.0 unmoved; MEASURED off SIDE-explicit-formula`s tags past v0.48.'),
 #⟪END⟫
 #⟪SECTION regspec 5⟫
     ('branches deleted at step zero', 0, 0, 'branches', '### none ((R395)(15)): (R395) names no branch to delete and the worklist`s DELETE is none (relay data/b785_stepzero.txt :18); b784`s push-b784-preroot stands in the relay.'),   # ### b772, Component 4 (the Edit tool, 2026-11-29): b772's events (15), where b771's row stood under b772's name
@@ -12227,7 +12227,7 @@ def _trail_text_b784_kept():
                     # ### (before_open) that b769's c2 roster does not carry; the repairs rows, the runner's line, the standing commits; the
                     # ### groups' ledgers banks summed by jsum (regspec section 16)
                     EFMAINLEAN=sum(1 for f_ in _git(K.EF_DIR, 'diff', '--name-only', K.EF_BASE, 'main').split() if f_.endswith('.lean')),
-                    EFTAGS=sum(1 for t_ in _git(K.EF_DIR, 'tag', '--list', 'v0.*').split() if re.match(r'^v0\.(4[89]|[5-9]\d)$', t_)),   # ### b775: past b774's v0.47
+                    EFTAGS=sum(1 for t_ in _git(K.EF_DIR, 'tag', '--list', 'v0.*').split() if re.match(r'^v0\.(49|[5-9]\d)$', t_)),   # ### b785, Component 5 (the Edit tool, 2026-12-08, after reg_satisfiable read the row CONTRADICTORY at 02:06Z, 1 against 2): past b783's v0.48, b785 cutting v0.49; b775: past b774's v0.47
                     # ### b773, Component 4 (the Edit tool, 2026-11-30): the texts, the roster's moves and the OPEN_TRAILS lines by b773's
                     # ### readers (regspec section 16), where b770's groups' `entered` and `roster` read none
                     RULINGS=texts_entered(),

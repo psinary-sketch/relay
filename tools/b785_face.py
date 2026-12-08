@@ -65,7 +65,7 @@ W_ANCHOR = '### No Zeta23 or vendored byte;'
 # ### tool, 2026-12-06): v1.40.6 at 1d53344b (amendment row 2: pushcheck.py, standingdry.py and VERSION; allow.py, hook.py and arms.py
 # ### still untouched); (the Edit tool, 2026-12-06T22:1xZ) v1.40.7 at f7cf81bd (amendment row 3: pushcheck.py and VERSION; the same three
 # ### still untouched).
-FIXES = ()   # ### b785: set after the first dry, each target read once
+FIXES = (('nine gates printing 37 items', 'its gates, nine in all, printing 37 items'),)   # ### b785: set after the gate's run of 02:06Z, b785_regspec's counter reading "nine gates" (the face's line 105, b784's record) as an artifact-count prediction against the struck U-1's cap of 0; the target read once
 # ### b785: the block file's three places for the cadence's kind, read by `tools/standing/cadence.py show b785`; set before the first run
 # ### b785, Component 5 (the Edit tool, 2026-12-06T16:5xZ, before any run of this tool): the cadence's show of 16:25:07Z (data/b785_events.txt
 # ### (133)): THE KIND PAPER by [K29], the (W) list reaching phase1.5/method/THE_METHOD_CANON.md; the pre-run's ten parts each RUN, b784
