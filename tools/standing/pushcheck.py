@@ -24,6 +24,13 @@ at the head (its `whole`, taken from the tools' routes by the act's tool), each 
 modified and neither the base's nor the head's registration face carries the lock block (face_locked). The three append-only banks (events,
 defects, author answers) are never read apart, listed or not (never_apart). A removed bank, an unlisted bank, a listed bank once a face is locked,
 and every bank where the head holds no list are read as before.
+
+v1.40.9, (R395) as the author's answers of 2026-12-08T02:27:51.440Z and 02:36:50.738Z amend it (relay data/b785_amendments.json row 2),
+b785 defects (s), (u): THE REMOVAL OF A PROBE PATH FROM THE INDEX. b785 committed its ten probe banks and pushed five, where standing/probes.py
+keeps every probe output untracked and the lock gate refuses one tracked ((R344) N4); their removal from the index (62f0b451) was refused by
+rewritten(), which refuses every removal of a pushed bank. probe_path reads a removed path apart where it is a probe output of the act
+(probes.is_probe) in data/ itself, a probe being no bank of the close. A probe rewritten, a probe of another act, of no part or in a
+subfolder, and every other removal and rewrite are read as before.
 """
 import os
 import subprocess
@@ -92,6 +99,20 @@ def whole_listed(repo, act, rev):
     return set(p for p in w if isinstance(p, str) and rx.match(p) and not never_apart(act, p))
 
 
+def probe_path(act, path):
+    """v1.40.9: True where `path` is a probe output of the act (standing/probes.py is_probe) in data/ itself; read for a removal alone."""
+    import re
+    if not act or re.match(r'^data/[^/]+$', path or '') is None:
+        return False
+    try:
+        if S not in sys.path:
+            sys.path.insert(0, S)
+        import probes as PB
+        return bool(PB.is_probe(act, path))
+    except Exception:  # noqa: BLE001
+        return False
+
+
 def face_locked(repo, act, rev):
     """v1.40.7: True where a registration face of the act (data/<act>_registration_<date>*.txt) at `rev` carries the lock block."""
     import re
@@ -123,6 +144,8 @@ def rewritten(repo, act, base, head):
     for l in _git(repo, 'diff', '--name-status', base, head, '--', 'data/%s_*.txt' % act).stdout.split('\n'):
         x = l.split('\t')
         if len(x) < 2 or x[0][:1] not in ('M', 'D') or x[1] in apart:
+            continue
+        if x[0][:1] == 'D' and probe_path(act, x[1]):   # ### v1.40.9: a probe output's removal from the index, read apart
             continue
         old = subprocess.run(['git', '-C', repo, 'show', '%s:%s' % (base, x[1])], capture_output=True).stdout.replace(b'\r', b'')
         new = subprocess.run(['git', '-C', repo, 'show', '%s:%s' % (head, x[1])], capture_output=True).stdout.replace(b'\r', b'')
