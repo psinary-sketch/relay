@@ -89,6 +89,9 @@ WORDS = {
     # ### TIE: the author's answer to gate 8's question (one item), put at 2026-12-08T16:35:43Z by data/b786_put_6.json and answered at
     # ### 16:38:25Z, banked by fold.py record answers in data/b786_author_answers.txt
     'TIE': (ANSWERS, 'data/b786_put_6.json', 'Does it enter the gated repository in the place of v4.1?"="Enter v4.2 (Recommended)"', '(6)(c)'),
+    # ### PATHS: the author's answer to gate 9's question (one item), put at 2026-12-08T16:44:22Z by data/b786_put_7.json and answered at
+    # ### 16:45:19Z, banked by fold.py record answers in data/b786_author_answers.txt
+    'PATHS': (ANSWERS, 'data/b786_put_7.json', 'Does it enter the gated repository in the place of v1.5?"="Enter v1.6 (Recommended)"', '(6)(c)'),
 }
 STANDING_KEYS = ()   # ### no word for gates ahead stands at this act: each key enters on the answer to its own question
 STALE_WORD = "The author's word for a clean gate"   # ### carried from b782: the word of 3 December 16:48 is not used at this act either
