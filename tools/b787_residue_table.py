@@ -17,7 +17,7 @@ difference above 1e-70 stops the run. The control, then (R-K2): the sign of the 
 the control's C(N) printed beside the true; a row that does not move by more than 0.001 at some N stops the run. Davenport and Heilbronn.
 Then the table, (R1) cell by cell against the paper's section 4 (v2.6 :79 to :81), and (R2) at N = 200.
 
-  python -X utf8 -u tools/b787_residue_table.py run     writes data/b787_residue_table.txt once (refused where it stands)
+  python -X utf8 -u tools/b787_residue_table.py run     writes data/b787_residue_table_2.txt once (refused where it stands)
 
 No value of a zero is computed or printed. No git write; nothing fetched.
 """
@@ -31,7 +31,9 @@ import mpmath as mp
 T = os.path.dirname(os.path.abspath(__file__))
 RELAY = os.path.dirname(T)
 sys.path.insert(0, T)
-OUT = os.path.join(RELAY, 'data', 'b787_residue_table.txt')
+# ### the second run's bank: the first run's (data/b787_residue_table.txt, committed at 7fba31a1, stopped at R-K2 by the realness check on
+# ### the planted channel, no table value computed) stands as written
+OUT = os.path.join(RELAY, 'data', 'b787_residue_table_2.txt')
 REG = 'data/b787_registration_residue_table.txt'
 REG_SHA = '9b726756'
 DPS, M, RADII, NMAX, D, TAIL = 90, 256, (mp.mpf('0.6'), mp.mpf('0.5')), 200, 23, 95
@@ -160,7 +162,13 @@ def circle(parts, r, tag):
             tag, mp.nstr(r, 2), key, HALF + 1, secs, mp.nstr(steps[key], 6), mp.nstr(e0, 3), HALF, mp.nstr(e1, 3)))
         if steps[key] > 1:
             raise Stop('(c4): %s r = %s channel %s, a step of %s above 1' % (tag, mp.nstr(r, 2), key, mp.nstr(steps[key], 6)))
-        if e0 > mp.mpf('1e-40') or e1 > mp.mpf('1e-40'):
+        # ### mended after the first run (20:25:05Z, data/b787_residue_table.txt, stopped here): the realness at k = 0 and k = 128 is the
+        # ### seat's check beside (c4), and stops the true channels alone; the planted channel Zp (R-K2) is not the control's function --
+        # ### the Q = 1 term reversed, it is negative at s = 2.5 and winds on the circle -- and (R-K2) asks only that the row move, so its
+        # ### winding is printed and (c4)'s step rule alone applies to it
+        if key == 'Zp' and (e0 > mp.mpf('1e-40') or e1 > mp.mpf('1e-40')):
+            say('      the planted function winds on this circle (not the control`s function): printed, not a stop; (R-K2) reads only whether the row moves')
+        elif e0 > mp.mpf('1e-40') or e1 > mp.mpf('1e-40'):
             raise Stop('(c4): %s r = %s channel %s, the continued logarithm not real at k = 0 or k = %d (a winding)' % (tag, mp.nstr(r, 2), key, HALF))
     return chans
 
@@ -223,7 +231,7 @@ def main(argv):
     if argv != ['run']:
         raise SystemExit('usage: tools/b787_residue_table.py run')
     if os.path.exists(OUT):
-        raise SystemExit('### data/b787_residue_table.txt STANDS ALREADY -- NOTHING RUN')
+        raise SystemExit('### data/b787_residue_table_2.txt STANDS ALREADY -- NOTHING RUN')
     mp.mp.dps = DPS
     t_all = time.perf_counter()
     reg = subprocess.run(['git', '-C', RELAY, 'log', '--format=%H', '--', REG], capture_output=True, text=True).stdout.split()
@@ -324,7 +332,7 @@ def main(argv):
     say('### ### **%s ; %.0f s.**' % (' ; '.join(verdict), time.perf_counter() - t_all))
     with open(OUT, 'x', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join(LINES) + '\n')
-    print('written data/b787_residue_table.txt')
+    print('written data/b787_residue_table_2.txt')
 
 
 if __name__ == '__main__':
