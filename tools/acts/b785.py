@@ -2325,9 +2325,10 @@ def research_reproduces_ok(S):
     CN_.ROW = __import__('re').compile(r"^    \(((?:[a-z]'*)|\d+)\) (?:THE [A-Z' ]+?(?:, THE [A-Z' ]+?)*) \[(CLAIM|CLOSE) ; ([^\]]*)\]")   # ### b785 (defect (p)): the actor list joined by a comma, as the closing's counter line reads it
     prelock_clear, pl = PL_.gate('b785', txt)
 #⟪END⟫
-# ### b785, Component 5 (the Edit tool, 2026-12-06), amendment row 3 on the author's answer of 2026-12-06T21:30:23.648Z (data/b785_events.txt
-# ### (164); defect (x)): "the lock gate's late-repair reading is lifted, in the act module's override of the lock gate's template alone, for the
-# ### commits of v1.40.6 and v1.40.7, each named, every other late commit to tools/standing/ still refused and a planted one shown refused".
+# ### b785, Component 5 (the Edit tool, 2026-12-08), amendment row 2 on the author's answer of 2026-12-08T02:36:50.738Z (data/b785_put_4.json;
+# ### data/b785_events.txt (99); defect (u)): "The late-repair reading lifted in the act module's override for the v1.40.9 commit alone, named;
+# ### every other late standing commit is still refused, and a planted one is shown refused." The override's frame was b783's (its amendment
+# ### row 3, for v1.40.6 and v1.40.7), carried under b785's name with b783's two commits, which lifted nothing here; set to 84ec2bad alone.
 # ### The template's call of b378's gate (lockgate.tpl :156, MARK b4f987753483, found once by scratch) takes before it: tools/standing/
 # ### repaircommits.py's late() over a planted log (the gate, the two named commits, a planted late commit to tools/standing/ and a commit
 # ### outside it), wanted the three standing commits late and, under the lift, the planted one alone; after_gate read over the act before and
@@ -2335,17 +2336,17 @@ def research_reproduces_ok(S):
 # ### The lift reads b785 alone and drops the two named commits alone; (R345)(2)(iv)'s outside() and every gate as b378 holds them.
 #⟪OVERRIDE lockgate MARK b4f987753483 1⟫
     RC_ = __import__('repaircommits')
-    LIFT_ = ('1d53344b', 'f7cf81bd')   # ### v1.40.6 and v1.40.7, each named (amendment rows 2 and 3)
+    LIFT_ = ('84ec2bad',)   # ### b785, Component 5 (the Edit tool, 2026-12-08): v1.40.9 alone, named, on amendment row 2 (the author's answer of 02:36:50.738Z and the word beside it: "lift for v1.40.9 alone"); b783's two (1d53344b, f7cf81bd) were b783's and are not lifted here
     AG_ = RC_.after_gate
 
     def lifted_(rows):
         return [r_ for r_ in rows if r_[0][:8] not in LIFT_]
-    pl_ = RC_.late([('ffbed07d', 'the gate', False), ('1d53344b', 'v1.40.6', True), ('f7cf81bd', 'v1.40.7', True),
-                    ('feedc0de', 'a planted late commit to tools/standing/', True), ('0bad0bad', 'a planted commit outside tools/standing/', False)], 'ffbed07d')
+    pl_ = RC_.late([('980c41f6', 'the gate', False), ('84ec2bad', 'v1.40.9', True),
+                    ('feedc0de', 'a planted late commit to tools/standing/', True), ('0bad0bad', 'a planted commit outside tools/standing/', False)], '980c41f6')
     lp_ = lifted_(pl_)
     real_ = AG_(act)
-    ok_ = [r_[0] for r_ in pl_] == ['1d53344b', 'f7cf81bd', 'feedc0de'] and [r_[0] for r_ in lp_] == ['feedc0de']
-    LL_ = ['  ### THE LATE-REPAIR LIFT OF AMENDMENT ROW 3 (b785 alone): the commits lifted %s ; the planted log late %s, under the lift %s, wanted'
+    ok_ = [r_[0] for r_ in pl_] == ['84ec2bad', 'feedc0de'] and [r_[0] for r_ in lp_] == ['feedc0de']
+    LL_ = ['  ### THE LATE-REPAIR LIFT OF AMENDMENT ROW 2 (b785 alone): the commits lifted %s ; the planted log late %s, under the lift %s, wanted'
            ' the planted commit alone refused: %s' % (', '.join(LIFT_), [r_[0] for r_ in pl_], [r_[0] for r_ in lp_], 'AS WANTED' if ok_ else '### NOT AS WANTED'),
            '  ### after_gate over b785 before the lift %s ; under it %s' % ([r_[0] for r_ in real_] or 'NONE', [r_[0] for r_ in lifted_(real_)] or 'NONE')]
     if not ok_:
