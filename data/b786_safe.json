@@ -1405,6 +1405,164 @@
     ],
     "as_wanted": true
    }
+  },
+  "APTS": {
+   "stage": {
+    "at": "2026-12-08T17:13:18Z",
+    "rc": 0,
+    "edition": "day1/A_Place_to_Stand_v7_2.md",
+    "name": "A_Place_to_Stand_v7_2.md",
+    "from_head": "dbf50fe588c30fdf7a095d2f3f094da99afee5fd",
+    "staged_equal": true,
+    "builders": [
+     {
+      "builder": "build_lean_map.py",
+      "rc": 0,
+      "verdict": "### ### **THE MAP OF LEAN: PAPERS 17 ; TABLES 24 ; ROWS 446 ; DECLARATIONS 327 ; CITATIONS 530, BY A SECOND METHOD 530, EQUAL ; REFUSED 0 ; WRITTEN.**",
+      "lines": [
+       "### ### **THE MAP OF LEAN: PAPERS 17 ; TABLES 24 ; ROWS 446 ; DECLARATIONS 327 ; CITATIONS 530, BY A SECOND METHOD 530, EQUAL ; REFUSED 0 ; WRITTEN.**"
+      ],
+      "as_wanted": true
+     },
+     {
+      "builder": "build_paper_map.py",
+      "rc": 0,
+      "verdict": "### ### **THE MAP BETWEEN PAPERS: PAPERS 17 ; POINTERS 589, INWARD 261, OUTWARD 328 ; BY A SECOND METHOD 589, EQUAL ; WRITTEN.**",
+      "lines": [
+       "  the yield: italic spans 588 ; title-like 296, and whole titles in another case 2 ; heads, lines of their own and steps 14 ; reference entries 306 (inward 26, outward 280, to the paper itself 0) ; short forms 18 ; ambiguous 0 ; rows 589 (inward 261, outward 328) ; by a second method 589",
+       "### ### **THE MAP BETWEEN PAPERS: PAPERS 17 ; POINTERS 589, INWARD 261, OUTWARD 328 ; BY A SECOND METHOD 589, EQUAL ; WRITTEN.**"
+      ],
+      "as_wanted": true
+     }
+    ],
+    "kind": "replacement",
+    "removed": {
+     "name": "A_Place_to_Stand_v7_1.md",
+     "bytes": 293739,
+     "sha256": "57cfe0e0f727646a5981bbc6eda5866be9b3fcb3c029212a52d51d64e6b398eb",
+     "blob": "d4c9b97e4a691d2ee13d17fbd1e4abfab4e616f8"
+    },
+    "word": {
+     "bank": "data/b786_author_answers.txt",
+     "carrier": "data/b786_put_10.json",
+     "clause": "(6)(c)"
+    },
+    "gate_bank": "data/b786_gate_APTS.txt",
+    "placed": null,
+    "papers_in_index": [
+     "A_Place_to_Stand_v7_2.md",
+     "BALANCE_AND_POSITIVITY_v1_0_2.md",
+     "Exhaustive_Enumeration_v3_2.md",
+     "INVARIANCE_BARRIERS_v2_4.md",
+     "ONE_PAGE_PROOF_v3_2.md",
+     "PATHS_TO_THE_CRITICAL_LINE_v1_6.md",
+     "R_CURVE_CRITERION_v1_0_1.md",
+     "SIMPLICITY_OF_RIEMANN_ZEROS_v2_0_3.md",
+     "Seven_Mechanism_Classes_v5_1.md",
+     "Silence_of_Foundations_v3_1.md",
+     "Spectral_Inertness_v3_1.md",
+     "THE_EPSTEIN_CONTROL_OBJECT_v1_3.md",
+     "THE_RESIDUE_OF_RH_v2_6.md",
+     "THE_TWO_THREE_SUBSTRATE_AND_THE_TRIVIUM_v1_1.md",
+     "THE_UNCONDITIONAL_SURROUND_v1_3.md",
+     "Third_Identity_Element_v4_2.md",
+     "Which_Structure_Confines_v3_1_2.md"
+    ],
+    "papers_want": 17,
+    "maps_rebuilt_to_their_blobs": [
+     "MAP_OF_LEAN.md",
+     "MAP_BETWEEN_PAPERS.md"
+    ],
+    "items": [
+     {
+      "name": "A_Place_to_Stand_v7_2.md",
+      "bytes": 297831,
+      "sha256": "3450ef7e26a9d7bde8652f35a982045eca2718ae512a96562ed7a28957a519c4",
+      "blob": "1eac36082a73c163c4d3a47be42ab3fbe061d2a5"
+     },
+     {
+      "name": "MAP_BETWEEN_PAPERS.md",
+      "bytes": 189220,
+      "sha256": "5eec6c97f8c48ce9bdcc5d16a1f1ec8b3108b6596699327d142e69a5b4879bb8",
+      "blob": "3d2c097822221251e7c85ed6022c96467630cfd5"
+     },
+     {
+      "name": "MAP_OF_LEAN.md",
+      "bytes": 144338,
+      "sha256": "1016fa62c8c660c6d3d2885f141d0b7ab7149e38aa217c742ff527b801d04b15",
+      "blob": "3f230d4f7613c5f6af21c242b3350a7ad164eeda"
+     }
+    ]
+   },
+   "commit": {
+    "at": "2026-12-08T17:13:24Z",
+    "rc": 0,
+    "sha": "495ba3f3cd0948bbcd9d13ba9b4b3efb34c9baf9",
+    "parent": "dbf50fe588c30fdf7a095d2f3f094da99afee5fd",
+    "subject": "Entered by the gate: A Place to Stand (A_Place_to_Stand_v7_2.md), in place of A_Place_to_Stand_v7_1.md, removed; MAP_OF_LEAN.md and MAP_BETWEEN_PAPERS.md rebuilt whole by the builders committed here",
+    "subject_equal": true,
+    "noreply": true,
+    "branch": "push-b786-safe"
+   },
+   "readback": {
+    "at": "2026-12-08T17:13:36Z",
+    "remote_main": "495ba3f3cd0948bbcd9d13ba9b4b3efb34c9baf9",
+    "equal": true,
+    "visibility": "PRIVATE",
+    "private": true,
+    "tree": [
+     "A_Place_to_Stand_v7_2.md",
+     "BALANCE_AND_POSITIVITY_v1_0_2.md",
+     "Exhaustive_Enumeration_v3_2.md",
+     "GATE.md",
+     "INVARIANCE_BARRIERS_v2_4.md",
+     "MAP_BETWEEN_PAPERS.md",
+     "MAP_OF_LEAN.md",
+     "ONE_PAGE_PROOF_v3_2.md",
+     "PATHS_TO_THE_CRITICAL_LINE_v1_6.md",
+     "R_CURVE_CRITERION_v1_0_1.md",
+     "SIMPLICITY_OF_RIEMANN_ZEROS_v2_0_3.md",
+     "Seven_Mechanism_Classes_v5_1.md",
+     "Silence_of_Foundations_v3_1.md",
+     "Spectral_Inertness_v3_1.md",
+     "THE_EPSTEIN_CONTROL_OBJECT_v1_3.md",
+     "THE_RESIDUE_OF_RH_v2_6.md",
+     "THE_TWO_THREE_SUBSTRATE_AND_THE_TRIVIUM_v1_1.md",
+     "THE_UNCONDITIONAL_SURROUND_v1_3.md",
+     "Third_Identity_Element_v4_2.md",
+     "Which_Structure_Confines_v3_1_2.md",
+     "build_lean_map.py",
+     "build_paper_map.py"
+    ],
+    "blobs": {
+     "A_Place_to_Stand_v7_2.md": "EQUAL",
+     "MAP_BETWEEN_PAPERS.md": "EQUAL",
+     "MAP_OF_LEAN.md": "EQUAL"
+    },
+    "extra": [],
+    "removed": "A_Place_to_Stand_v7_1.md",
+    "removed_absent": true,
+    "papers_inside": [
+     "A_Place_to_Stand_v7_2.md",
+     "BALANCE_AND_POSITIVITY_v1_0_2.md",
+     "Exhaustive_Enumeration_v3_2.md",
+     "INVARIANCE_BARRIERS_v2_4.md",
+     "ONE_PAGE_PROOF_v3_2.md",
+     "PATHS_TO_THE_CRITICAL_LINE_v1_6.md",
+     "R_CURVE_CRITERION_v1_0_1.md",
+     "SIMPLICITY_OF_RIEMANN_ZEROS_v2_0_3.md",
+     "Seven_Mechanism_Classes_v5_1.md",
+     "Silence_of_Foundations_v3_1.md",
+     "Spectral_Inertness_v3_1.md",
+     "THE_EPSTEIN_CONTROL_OBJECT_v1_3.md",
+     "THE_RESIDUE_OF_RH_v2_6.md",
+     "THE_TWO_THREE_SUBSTRATE_AND_THE_TRIVIUM_v1_1.md",
+     "THE_UNCONDITIONAL_SURROUND_v1_3.md",
+     "Third_Identity_Element_v4_2.md",
+     "Which_Structure_Confines_v3_1_2.md"
+    ],
+    "as_wanted": true
+   }
   }
  },
  "branch": {
@@ -1415,5 +1573,5 @@
   "branch": "push-b786-safe",
   "as_wanted": true
  },
- "at": "2026-12-08T17:02:59Z"
+ "at": "2026-12-08T17:13:36Z"
 }
