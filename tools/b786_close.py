@@ -964,6 +964,13 @@ def closing(mode):
     L += ['  ' + (re.match(HEAD_RX, l).group(1) if re.match(HEAD_RX, l) else l.strip()[:160]) for l in dfl]
     L += ['## THE EVENTS: (1) to (%s) (data/b786_events.txt) ; the hook`s refusals in its own bank, never staged, %d rows, by kind: %s' % (
         ev[-1] if ev else '0', hk_rows, ', '.join('%s %d' % kv for kv in sorted(hk.items())) or 'NONE')]
+    # ### the rows after the root, in data/b786_events_postseal.txt by tools/standing/append.py (data/b786_writes_after_lock.txt :55-:56), each by its head
+    ps_p = os.path.join(D, '%s_events_postseal.txt' % ACT)
+    psl = [l for l in rd('%s_events_postseal.txt' % ACT).split(NL) if re.match(r'^    \((\d+)\) ', l)] if os.path.isfile(ps_p) else []
+    pst = tags('%s_events_postseal.txt' % ACT) if psl else dict(claim=0, close=0, repeat=0, new=0)
+    L += ['## THE ROWS AFTER THE ROOT (data/b786_events_postseal.txt, by tools/standing/append.py): %d ; CLAIM %d, CLOSE %d ; REPEAT %d, NEW %d' % (
+        len(psl), pst['claim'], pst['close'], pst['repeat'], pst['new'])]
+    L += ['  ' + (re.match(r"^    (\(\d+\) .*?\]: .*?(?<!\bp)\.)(?=\s|$)", l).group(1) if re.match(r"^    (\(\d+\) .*?\]: .*?(?<!\bp)\.)(?=\s|$)", l) else l.strip()[:160]) for l in psl]
     v = '### ### **b786 CLOSED AS A RECORD CLOSE: COMMITS READ BACK %s ; THIRTEEN COMPOSITIONS AT PART 2`S DIGESTS, N1 %s ; BUILDER CHECKS REFUSING NO ROW %d OF 13, N2 %s ; QUESTIONS %d, N3 %s ; GATES %d WITH %d ITEMS, EACH CARRIED ; ENTERED %d OF 13 ; THE COUNT %s, N4 %s ; WAITING ITEMS %d, SERVED %d, [D] %d, CARRIED %d ; ROWS OF (4) %d ; LEDGERS %d, NO DATED LINE REWRITTEN %s ; N5 %s ; ROOT %s ; THE ROOT`S ANSWER %s ; HOURS %.2f, WAITS %.2f APART ; %s.**' % (
         'ALL' if rb_ok else 'NOT ALL', 'HOLDS' if n1 else 'DOES NOT HOLD', sum(1 for _k, x in n2_rows if x), 'HOLDS' if n2 else 'DOES NOT HOLD',
         len(A), 'HOLDS' if n3 else 'DOES NOT HOLD', c['gates'], nitems, len(entered), 'EQUALS (8)`S' if count_ok else 'DIFFERS', 'HOLDS' if n4 else 'DOES NOT HOLD',
