@@ -83,7 +83,13 @@ def ledgers(mode, comp):
         work[f] = open(os.path.join(PP, f), 'rb').read()
         mine = [x['text'] for x in lines if x['file'] == f]
         added[f] = mine
-        new[f] = base[f] + ''.join(NL + t + NL for t in mine)
+        # ### mended before the write (the dry of 20:13:00Z held: FINDINGS.md at HEAD ends without a line end, its last line :16818, where
+        # ### OPEN_TRAILS.md ends with one): each ledger keeps the ending it has -- a blank line before each text, and the final line end
+        # ### present after the texts where it was present at HEAD, absent where it was absent
+        if base[f].endswith(NL):
+            new[f] = base[f] + ''.join(NL + t + NL for t in mine)
+        else:
+            new[f] = base[f] + ''.join(NL + NL + t for t in mine)
     app_all = NL.join(x['text'] for x in lines)
     ob, oa = dict(O.read(base['OPEN_TRAILS.md'].split(NL))), dict(O.read(new['OPEN_TRAILS.md'].split(NL)))
     moved = sorted(n for n in set(ob) | set(oa) if (ob.get(n) or {}).get('status') != (oa.get(n) or {}).get('status'))
@@ -105,8 +111,9 @@ def ledgers(mode, comp):
            ('each line a ledger of %s, one line, no carriage return, no edge space; the keys distinct' % '/'.join(FILES),
             shape and len(set(keys)) == len(keys)),
            ('the papers on main at %s' % pp_head[:8], branch == 'main'),
-           ('FINDINGS` and OPEN_TRAILS` working files their bytes at HEAD, no carriage return, a final line end',
-            all(work[f] == base[f].encode('utf-8') and b'\r' not in work[f] and base[f].endswith(NL) for f in FILES)),
+           ('FINDINGS` and OPEN_TRAILS` working files their bytes at HEAD, no carriage return; the final line end kept as HEAD has it (%s)' % (
+               ' ; '.join('%s %s' % (f, 'present' if base[f].endswith(NL) else 'absent') for f in FILES)),
+            all(work[f] == base[f].encode('utf-8') and b'\r' not in work[f] and new[f].endswith(NL) == base[f].endswith(NL) for f in FILES)),
            ('each text entered one time, absent at HEAD', once),
            ('each ledger`s bytes at HEAD a prefix of its new bytes', all(new[f].startswith(base[f]) for f in FILES)),
            ('the orders by tools/standing/orders.py`s rule: at HEAD %d ; after the write %d ; moved %s ; wanted none moved' % (
@@ -154,8 +161,10 @@ def ledgers(mode, comp):
         led.append(dict(key=x['key'], file=x['file'], line=NLs.index(x['text'], len(base[x['file']].split(NL)) - 1) + 1, sha256=sha(x['text'])))
     LP = P + ['', '## THE LINES WRITTEN: key | file | line | sha256 of the text']
     LP += ['  [%s] | %s | :%d | %s' % (r['key'], r['file'], r['line'], r['sha256'][:16]) for r in led]
+    def nlines(s):
+        return len(s.split(NL)) - (1 if s.endswith(NL) else 0)
     LP += ['', '### ### **WRITTEN: %s.**' % ' ; '.join('%s %d TO %d LINES, sha256 %s' % (
-        f, len(base[f].split(NL)) - 1, len(new[f].split(NL)) - 1, sha(new[f])[:16]) for f in FILES if added[f])]
+        f, nlines(base[f]), nlines(new[f]), sha(new[f])[:16]) for f in FILES if added[f])]
     with open(out_bank, 'x', encoding='utf-8', newline='\n') as fh:
         fh.write(NL.join(LP) + NL)
     print('written data/b787_ledgers_c%s.txt' % comp)
