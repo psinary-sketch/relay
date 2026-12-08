@@ -71,6 +71,9 @@ WORDSBANK = 'data/b786_author_words.txt'
 WORDS = {
     # ### none before its answer: each key edited in after the author's answer to the composer question that carries it, and committed
     # ### before its stage ((R396)(6)(c))
+    # ### EPS: the author's answer to gate 2's question (one item), put at 2026-12-08T14:23:28Z by data/b786_put_1.json and answered at
+    # ### 15:29:41Z, banked by fold.py record answers in data/b786_author_answers.txt; the needle is the question's last words and the answer
+    'EPS': (ANSWERS, 'data/b786_put_1.json', 'Does it enter the gated repository in the place of v1.2?"="Enter v1.3 (Recommended)"', '(6)(c)'),
 }
 STANDING_KEYS = ()   # ### no word for gates ahead stands at this act: each key enters on the answer to its own question
 STALE_WORD = "The author's word for a clean gate"   # ### carried from b782: the word of 3 December 16:48 is not used at this act either
