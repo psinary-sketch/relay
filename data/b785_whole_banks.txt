@@ -1,0 +1,105 @@
+b785 -- THE BANKS THE ACT`S OWN TOOLS WRITE WHOLE BEFORE THE LOCK, TAKEN FROM THE TOOLS` ROUTES (data/b785_amendments.json row 2), written by tools/b785_wholebanks.py at relay bd4b7104 (2026-12-08T02:54:41Z)
+
+### each tracked text bank of the act at HEAD (60), with those the lock and the face write untracked, read at its route: the needles counted in the route as committed at HEAD; WHOLE a write over the bank at each run, ONCE a write refused where the bank stands, APPEND the prior bytes kept, HAND no tool`s write (the events or step-zero bank names the hand), UNDER THE RULE the three the author`s word keeps under it.
+
+## THE CONTROLS, each wanted refused
+  the events bank planted as WHOLE: refused : AS WANTED
+  a planted bank with no row: refused : AS WANTED
+  a planted needle absent from its route: refused : AS WANTED
+  the sources bank, which the ledgers tool writes, planted as HAND: refused : AS WANTED
+
+## THE TABLE: bank | mode | route | needles found at HEAD
+  data/b785_address_scan.txt                     WHOLE           tools/b785_address_scan.py         needles 1/1 -- before the lock the run written whole; after it, the post-lock bank appended
+  data/b785_card.txt                             WHOLE           tools/standing/card.py             needles 1/2
+  data/b785_carry_address_scan.txt               WHOLE           tools/standing/carry.py            needles 1/1
+  data/b785_carry_prepaths.txt                   WHOLE           tools/standing/carry.py            needles 1/1
+  data/b785_carry_worklist.txt                   WHOLE           tools/standing/carry.py            needles 1/1
+  data/b785_census_stepzero.txt                  WHOLE           tools/standing/fold/record.tpl     needles 1/1 -- runb
+  data/b785_faces_census_stepzero.txt            WHOLE           tools/standing/fold/record.tpl     needles 1/1 -- runb
+  data/b785_pins_stepzero.txt                    WHOLE           tools/standing/fold/record.tpl     needles 1/1 -- runb
+  data/b785_reg_termscan.txt                     WHOLE           tools/standing/fold/record.tpl     needles 1/1 -- runb
+  data/b785_regspec_run.txt                      WHOLE           tools/standing/fold/record.tpl     needles 1/1 -- runb
+  data/b785_root_banks_dry.txt                   WHOLE           tools/standing/fold/record.tpl     needles 1 -- put_txt
+  data/b785_scores_dry.txt                       WHOLE           tools/standing/fold/record.tpl     needles 1 -- put_txt; untracked at this reading
+  data/b785_guard_dry.txt                        WHOLE           tools/standing/fold/record.tpl     needles 1 -- put_txt
+  data/b785_standing_figures.txt                 WHOLE           tools/standing/fold/record.tpl     needles 1 -- put_txt
+  data/b785_commands.txt                         WHOLE           tools/acts/b785.py                 needles 1/1 -- put_txt, the act module`s override
+  data/b785_citation_check.txt                   WHOLE           tools/standing/fold/citation.tpl   needles 1/1
+  data/b785_ferry_scan.txt                       WHOLE           tools/standing/fold/citation.tpl   needles 1
+  data/b785_closing_dry.txt                      WHOLE           tools/standing/fold/closing.tpl    needles 1/2 -- pushed at efcd5622 and written again by the gate`s runs (defect (t))
+  data/b785_reg_gate.txt                         WHOLE           tools/standing/fold/reg_gate.tpl   needles 1/1
+  data/b785_prelock.txt                          WHOLE           tools/standing/prelock.py          needles 1
+  data/b785_report_dry.txt                       WHOLE           tools/standing/reportdry.py        needles 1/1
+  data/b785_readfirst.txt                        WHOLE           tools/standing/readfirst.py        needles 2/1
+  data/b785_intake.txt                           WHOLE           tools/standing/intake.py           needles 1/1
+  data/b785_orders.txt                           WHOLE           tools/standing/orders.py           needles 1/1
+  data/b785_hook_control.txt                     WHOLE           tools/standing/hook.py             needles 1/1
+  data/b785_pathrefusal.txt                      WHOLE           tools/b785_prepaths.py             needles 1/1
+  data/b785_registration_2026-12-07.txt          WHOLE           tools/b785_face.py                 needles 1/1 -- the face; read apart before its lock since v1.40.6 (face_apart); untracked at this reading
+  data/b785_axiom_prints.txt                     ONCE            tools/b785_prints.py               needles 1
+  data/b785_cells.txt                            ONCE            tools/b785_cells.py                needles 1
+  data/b785_closeline.txt                        ONCE            tools/b785_closeline.py            needles 1
+  data/b785_ledgers.txt                          ONCE            tools/b785_ledgers.py              needles 1
+  data/b785_ledgers_readback.txt                 ONCE            tools/b785_ledgers.py              needles 1
+  data/b785_sources.txt                          ONCE            tools/b785_ledgers.py              needles 1 -- written by the ledgers tool with the ledger lines
+  data/b785_sources_find.txt                     ONCE            tools/b785_sources.py              needles 1
+  data/b785_price.txt                            ONCE            tools/b785_price.py                needles 1
+  data/b785_ceiling.txt                          ONCE            tools/b785_ceiling.py              needles 1
+  data/b785_whole_banks.txt                      ONCE            tools/b785_wholebanks.py           needles 2 -- this tool`s own bank
+  data/b785_lockgate_notes.txt                   ONCE            tools/b378_lockgate.py             needles 2/1 -- untracked until the lock; run_clock takes the next number
+  data/b785_address_scan_commits.txt             APPEND          tools/standing/act.py              needles 1/1 -- read apart already (post_lock_appended)
+  data/b785_author_words_preseal.txt             APPEND          tools/standing/append.py           needles 1 -- read apart already (post_lock_appended)
+  data/b785_author_words.txt                     APPEND          tools/standing/append.py           needles 1/1 -- block [W] appended at step zero
+  data/b785_controls_control.txt                 APPEND          tools/b785_controls.py             needles 1
+  data/b785_needle_calls.txt                     APPEND          tools/standing/needle.py           needles 1
+  data/b785_repair_controls.txt                  APPEND          tools/b785_repair_controls.py      needles 1
+  data/b785_standing_dry.txt                     APPEND          tools/standing/standingdry.py      needles 1 -- since v1.40.6
+  data/b785_ferry.txt                            HAND            data/b785_events.txt               needles 1 ; write calls of a tool naming it 0
+  data/b785_texts.txt                            HAND            data/b785_events.txt               needles 1 ; write calls of a tool naming it 0 ; a site read apart in tools/b785_ledgers.py (needle 1): the line writes data/b785_sources.txt (SBANK, :44); the texts bank`s name stands in the heading it quotes
+  data/b785_misses.txt                           HAND            data/b785_events.txt               needles 1 ; write calls of a tool naming it 0
+  data/b785_stepzero.txt                         HAND            data/b785_events.txt               needles 1 ; write calls of a tool naming it 0
+  data/b785_corrigendum.txt                      HAND            data/b785_events.txt               needles 1 ; write calls of a tool naming it 0
+  data/b785_touch.txt                            HAND            data/b785_events.txt               needles 1 ; write calls of a tool naming it 0
+  data/b785_third_cut.txt                        HAND            data/b785_events.txt               needles 1 ; write calls of a tool naming it 0
+  data/b785_docstring.txt                        HAND            data/b785_events.txt               needles 1 ; write calls of a tool naming it 0
+  data/b785_drops_table.txt                      HAND            data/b785_events.txt               needles 1 ; write calls of a tool naming it 0
+  data/b785_writes_after_lock.txt                HAND            data/b785_events.txt               needles 1 ; write calls of a tool naming it 0 -- its amendment row appended by the Edit tool
+  data/b785_events.txt                           UNDER THE RULE  data/b785_events.txt               needles 1 -- the author`s word at b783, kept
+  data/b785_defects.txt                          UNDER THE RULE  data/b785_defects.txt              needles 1 -- the author`s word at b783, kept
+  data/b785_author_answers.txt                   UNDER THE RULE  tools/standing/rootprompt.py       needles 1/2 -- the author`s word at b783, kept
+  6 push captures (data/b785_<repository>_<branch>_push_out.txt) APPEND by tools/push_gated.sh, needle `tee -a "$cap"` 1
+
+## THE REFUSALS
+  NONE
+
+## THE LIST: the WHOLE rows, read apart by tools/standing/pushcheck.py v1.40.7 while the face carries no lock block
+  data/b785_address_scan.txt
+  data/b785_card.txt
+  data/b785_carry_address_scan.txt
+  data/b785_carry_prepaths.txt
+  data/b785_carry_worklist.txt
+  data/b785_census_stepzero.txt
+  data/b785_citation_check.txt
+  data/b785_closing_dry.txt
+  data/b785_commands.txt
+  data/b785_faces_census_stepzero.txt
+  data/b785_ferry_scan.txt
+  data/b785_guard_dry.txt
+  data/b785_hook_control.txt
+  data/b785_intake.txt
+  data/b785_orders.txt
+  data/b785_pathrefusal.txt
+  data/b785_pins_stepzero.txt
+  data/b785_prelock.txt
+  data/b785_readfirst.txt
+  data/b785_reg_gate.txt
+  data/b785_reg_termscan.txt
+  data/b785_registration_2026-12-07.txt
+  data/b785_regspec_run.txt
+  data/b785_report_dry.txt
+  data/b785_root_banks_dry.txt
+  data/b785_scores_dry.txt
+  data/b785_standing_figures.txt
+  the three under the rule, never read apart: data/b785_events.txt, data/b785_defects.txt, data/b785_author_answers.txt
+
+### ### **ROWS 58 (WHOLE 27, ONCE 11, APPEND 7, HAND 10, UNDER THE RULE 3) ; PUSH CAPTURES 6 ; TRACKED BANKS 60 ; THE LIST 27 ; REFUSALS 0 ; CONTROLS 4 OF 4 AS WANTED.**

@@ -1,0 +1,389 @@
+{
+ "act": "b785",
+ "at": "2026-12-08T02:54:41Z",
+ "head": "bd4b71048f3887276887832671c5eaa3f698b2a8",
+ "whole": [
+  "data/b785_address_scan.txt",
+  "data/b785_card.txt",
+  "data/b785_carry_address_scan.txt",
+  "data/b785_carry_prepaths.txt",
+  "data/b785_carry_worklist.txt",
+  "data/b785_census_stepzero.txt",
+  "data/b785_citation_check.txt",
+  "data/b785_closing_dry.txt",
+  "data/b785_commands.txt",
+  "data/b785_faces_census_stepzero.txt",
+  "data/b785_ferry_scan.txt",
+  "data/b785_guard_dry.txt",
+  "data/b785_hook_control.txt",
+  "data/b785_intake.txt",
+  "data/b785_orders.txt",
+  "data/b785_pathrefusal.txt",
+  "data/b785_pins_stepzero.txt",
+  "data/b785_prelock.txt",
+  "data/b785_readfirst.txt",
+  "data/b785_reg_gate.txt",
+  "data/b785_reg_termscan.txt",
+  "data/b785_registration_2026-12-07.txt",
+  "data/b785_regspec_run.txt",
+  "data/b785_report_dry.txt",
+  "data/b785_root_banks_dry.txt",
+  "data/b785_scores_dry.txt",
+  "data/b785_standing_figures.txt"
+ ],
+ "under_the_rule": [
+  "data/b785_events.txt",
+  "data/b785_defects.txt",
+  "data/b785_author_answers.txt"
+ ],
+ "rows": [
+  {
+   "bank": "data/b785_address_scan.txt",
+   "mode": "WHOLE",
+   "route": "tools/b785_address_scan.py",
+   "note": "before the lock the run written whole; after it, the post-lock bank appended"
+  },
+  {
+   "bank": "data/b785_card.txt",
+   "mode": "WHOLE",
+   "route": "tools/standing/card.py",
+   "note": ""
+  },
+  {
+   "bank": "data/b785_carry_address_scan.txt",
+   "mode": "WHOLE",
+   "route": "tools/standing/carry.py",
+   "note": ""
+  },
+  {
+   "bank": "data/b785_carry_prepaths.txt",
+   "mode": "WHOLE",
+   "route": "tools/standing/carry.py",
+   "note": ""
+  },
+  {
+   "bank": "data/b785_carry_worklist.txt",
+   "mode": "WHOLE",
+   "route": "tools/standing/carry.py",
+   "note": ""
+  },
+  {
+   "bank": "data/b785_census_stepzero.txt",
+   "mode": "WHOLE",
+   "route": "tools/standing/fold/record.tpl",
+   "note": "runb"
+  },
+  {
+   "bank": "data/b785_faces_census_stepzero.txt",
+   "mode": "WHOLE",
+   "route": "tools/standing/fold/record.tpl",
+   "note": "runb"
+  },
+  {
+   "bank": "data/b785_pins_stepzero.txt",
+   "mode": "WHOLE",
+   "route": "tools/standing/fold/record.tpl",
+   "note": "runb"
+  },
+  {
+   "bank": "data/b785_reg_termscan.txt",
+   "mode": "WHOLE",
+   "route": "tools/standing/fold/record.tpl",
+   "note": "runb"
+  },
+  {
+   "bank": "data/b785_regspec_run.txt",
+   "mode": "WHOLE",
+   "route": "tools/standing/fold/record.tpl",
+   "note": "runb"
+  },
+  {
+   "bank": "data/b785_root_banks_dry.txt",
+   "mode": "WHOLE",
+   "route": "tools/standing/fold/record.tpl",
+   "note": "put_txt"
+  },
+  {
+   "bank": "data/b785_scores_dry.txt",
+   "mode": "WHOLE",
+   "route": "tools/standing/fold/record.tpl",
+   "note": "put_txt; untracked at this reading"
+  },
+  {
+   "bank": "data/b785_guard_dry.txt",
+   "mode": "WHOLE",
+   "route": "tools/standing/fold/record.tpl",
+   "note": "put_txt"
+  },
+  {
+   "bank": "data/b785_standing_figures.txt",
+   "mode": "WHOLE",
+   "route": "tools/standing/fold/record.tpl",
+   "note": "put_txt"
+  },
+  {
+   "bank": "data/b785_commands.txt",
+   "mode": "WHOLE",
+   "route": "tools/acts/b785.py",
+   "note": "put_txt, the act module`s override"
+  },
+  {
+   "bank": "data/b785_citation_check.txt",
+   "mode": "WHOLE",
+   "route": "tools/standing/fold/citation.tpl",
+   "note": ""
+  },
+  {
+   "bank": "data/b785_ferry_scan.txt",
+   "mode": "WHOLE",
+   "route": "tools/standing/fold/citation.tpl",
+   "note": ""
+  },
+  {
+   "bank": "data/b785_closing_dry.txt",
+   "mode": "WHOLE",
+   "route": "tools/standing/fold/closing.tpl",
+   "note": "pushed at efcd5622 and written again by the gate`s runs (defect (t))"
+  },
+  {
+   "bank": "data/b785_reg_gate.txt",
+   "mode": "WHOLE",
+   "route": "tools/standing/fold/reg_gate.tpl",
+   "note": ""
+  },
+  {
+   "bank": "data/b785_prelock.txt",
+   "mode": "WHOLE",
+   "route": "tools/standing/prelock.py",
+   "note": ""
+  },
+  {
+   "bank": "data/b785_report_dry.txt",
+   "mode": "WHOLE",
+   "route": "tools/standing/reportdry.py",
+   "note": ""
+  },
+  {
+   "bank": "data/b785_readfirst.txt",
+   "mode": "WHOLE",
+   "route": "tools/standing/readfirst.py",
+   "note": ""
+  },
+  {
+   "bank": "data/b785_intake.txt",
+   "mode": "WHOLE",
+   "route": "tools/standing/intake.py",
+   "note": ""
+  },
+  {
+   "bank": "data/b785_orders.txt",
+   "mode": "WHOLE",
+   "route": "tools/standing/orders.py",
+   "note": ""
+  },
+  {
+   "bank": "data/b785_hook_control.txt",
+   "mode": "WHOLE",
+   "route": "tools/standing/hook.py",
+   "note": ""
+  },
+  {
+   "bank": "data/b785_pathrefusal.txt",
+   "mode": "WHOLE",
+   "route": "tools/b785_prepaths.py",
+   "note": ""
+  },
+  {
+   "bank": "data/b785_registration_2026-12-07.txt",
+   "mode": "WHOLE",
+   "route": "tools/b785_face.py",
+   "note": "the face; read apart before its lock since v1.40.6 (face_apart); untracked at this reading"
+  },
+  {
+   "bank": "data/b785_axiom_prints.txt",
+   "mode": "ONCE",
+   "route": "tools/b785_prints.py",
+   "note": ""
+  },
+  {
+   "bank": "data/b785_cells.txt",
+   "mode": "ONCE",
+   "route": "tools/b785_cells.py",
+   "note": ""
+  },
+  {
+   "bank": "data/b785_closeline.txt",
+   "mode": "ONCE",
+   "route": "tools/b785_closeline.py",
+   "note": ""
+  },
+  {
+   "bank": "data/b785_ledgers.txt",
+   "mode": "ONCE",
+   "route": "tools/b785_ledgers.py",
+   "note": ""
+  },
+  {
+   "bank": "data/b785_ledgers_readback.txt",
+   "mode": "ONCE",
+   "route": "tools/b785_ledgers.py",
+   "note": ""
+  },
+  {
+   "bank": "data/b785_sources.txt",
+   "mode": "ONCE",
+   "route": "tools/b785_ledgers.py",
+   "note": "written by the ledgers tool with the ledger lines"
+  },
+  {
+   "bank": "data/b785_sources_find.txt",
+   "mode": "ONCE",
+   "route": "tools/b785_sources.py",
+   "note": ""
+  },
+  {
+   "bank": "data/b785_price.txt",
+   "mode": "ONCE",
+   "route": "tools/b785_price.py",
+   "note": ""
+  },
+  {
+   "bank": "data/b785_ceiling.txt",
+   "mode": "ONCE",
+   "route": "tools/b785_ceiling.py",
+   "note": ""
+  },
+  {
+   "bank": "data/b785_whole_banks.txt",
+   "mode": "ONCE",
+   "route": "tools/b785_wholebanks.py",
+   "note": "this tool`s own bank"
+  },
+  {
+   "bank": "data/b785_lockgate_notes.txt",
+   "mode": "ONCE",
+   "route": "tools/b378_lockgate.py",
+   "note": "untracked until the lock; run_clock takes the next number"
+  },
+  {
+   "bank": "data/b785_address_scan_commits.txt",
+   "mode": "APPEND",
+   "route": "tools/standing/act.py",
+   "note": "read apart already (post_lock_appended)"
+  },
+  {
+   "bank": "data/b785_author_words_preseal.txt",
+   "mode": "APPEND",
+   "route": "tools/standing/append.py",
+   "note": "read apart already (post_lock_appended)"
+  },
+  {
+   "bank": "data/b785_author_words.txt",
+   "mode": "APPEND",
+   "route": "tools/standing/append.py",
+   "note": "block [W] appended at step zero"
+  },
+  {
+   "bank": "data/b785_controls_control.txt",
+   "mode": "APPEND",
+   "route": "tools/b785_controls.py",
+   "note": ""
+  },
+  {
+   "bank": "data/b785_needle_calls.txt",
+   "mode": "APPEND",
+   "route": "tools/standing/needle.py",
+   "note": ""
+  },
+  {
+   "bank": "data/b785_repair_controls.txt",
+   "mode": "APPEND",
+   "route": "tools/b785_repair_controls.py",
+   "note": ""
+  },
+  {
+   "bank": "data/b785_standing_dry.txt",
+   "mode": "APPEND",
+   "route": "tools/standing/standingdry.py",
+   "note": "since v1.40.6"
+  },
+  {
+   "bank": "data/b785_ferry.txt",
+   "mode": "HAND",
+   "route": "data/b785_events.txt",
+   "note": ""
+  },
+  {
+   "bank": "data/b785_texts.txt",
+   "mode": "HAND",
+   "route": "data/b785_events.txt",
+   "note": ""
+  },
+  {
+   "bank": "data/b785_misses.txt",
+   "mode": "HAND",
+   "route": "data/b785_events.txt",
+   "note": ""
+  },
+  {
+   "bank": "data/b785_stepzero.txt",
+   "mode": "HAND",
+   "route": "data/b785_events.txt",
+   "note": ""
+  },
+  {
+   "bank": "data/b785_corrigendum.txt",
+   "mode": "HAND",
+   "route": "data/b785_events.txt",
+   "note": ""
+  },
+  {
+   "bank": "data/b785_touch.txt",
+   "mode": "HAND",
+   "route": "data/b785_events.txt",
+   "note": ""
+  },
+  {
+   "bank": "data/b785_third_cut.txt",
+   "mode": "HAND",
+   "route": "data/b785_events.txt",
+   "note": ""
+  },
+  {
+   "bank": "data/b785_docstring.txt",
+   "mode": "HAND",
+   "route": "data/b785_events.txt",
+   "note": ""
+  },
+  {
+   "bank": "data/b785_drops_table.txt",
+   "mode": "HAND",
+   "route": "data/b785_events.txt",
+   "note": ""
+  },
+  {
+   "bank": "data/b785_writes_after_lock.txt",
+   "mode": "HAND",
+   "route": "data/b785_events.txt",
+   "note": "its amendment row appended by the Edit tool"
+  },
+  {
+   "bank": "data/b785_events.txt",
+   "mode": "UNDER THE RULE",
+   "route": "data/b785_events.txt",
+   "note": "the author`s word at b783, kept"
+  },
+  {
+   "bank": "data/b785_defects.txt",
+   "mode": "UNDER THE RULE",
+   "route": "data/b785_defects.txt",
+   "note": "the author`s word at b783, kept"
+  },
+  {
+   "bank": "data/b785_author_answers.txt",
+   "mode": "UNDER THE RULE",
+   "route": "tools/standing/rootprompt.py",
+   "note": "the author`s word at b783, kept"
+  }
+ ]
+}
