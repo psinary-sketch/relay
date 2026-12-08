@@ -101,6 +101,12 @@ WORDS = {
     # ### APTS: the author's answer to gate 13's question (two items), put at 2026-12-08T17:10:52Z by data/b786_put_10.json and answered at
     # ### 17:11:18Z, banked by fold.py record answers in data/b786_author_answers.txt
     'APTS': (ANSWERS, 'data/b786_put_10.json', 'Does it enter the gated repository in the place of v7.1?"="Enter v7.2 (Recommended)"', '(6)(c)'),
+    # ### OPP, BAL, US: the author's answer to the one question after the last gate on the three editions whose gates printed no item ((6)(c)),
+    # ### put at 2026-12-08T17:18:17Z by data/b786_put_11.json, a multi-select, and answered at 17:20:01Z with all three ticked, banked by fold.py
+    # ### record answers in data/b786_author_answers.txt; the needle is the question's last words and the whole answer, which names each, read once
+    'OPP': (ANSWERS, 'data/b786_put_11.json', 'Which enter the gated repository?"="Balance and Positivity v1.0.3 (Recommended), The Surround v1.4 (Recommended), Criterion paper v3.3 (Recommended)"', '(6)(c)'),
+    'BAL': (ANSWERS, 'data/b786_put_11.json', 'Which enter the gated repository?"="Balance and Positivity v1.0.3 (Recommended), The Surround v1.4 (Recommended), Criterion paper v3.3 (Recommended)"', '(6)(c)'),
+    'US': (ANSWERS, 'data/b786_put_11.json', 'Which enter the gated repository?"="Balance and Positivity v1.0.3 (Recommended), The Surround v1.4 (Recommended), Criterion paper v3.3 (Recommended)"', '(6)(c)'),
 }
 STANDING_KEYS = ()   # ### no word for gates ahead stands at this act: each key enters on the answer to its own question
 STALE_WORD = "The author's word for a clean gate"   # ### carried from b782: the word of 3 December 16:48 is not used at this act either
