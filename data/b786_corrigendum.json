@@ -1,0 +1,120 @@
+{
+ "act": "b786",
+ "of": "b785",
+ "ruling": "(R396)(1)",
+ "weight": {
+  "closing_page_line_ends": 671,
+  "closing_page_sha256": "4c24f988aab6bcec",
+  "close_kind": "Lean",
+  "closing": "df815a2c",
+  "root": "d89d331f",
+  "root_row": "e9268136",
+  "root_chained_from": "0df0d44f",
+  "parts_compiled": 6,
+  "theorem_a": "COMPILED",
+  "converse_4f": "COMPILED AT THE PRINTS RUN",
+  "table_4c_rows": 12,
+  "table_4c_not_decided": 7,
+  "tags": [
+   "v0.49",
+   "v1.11",
+   "v0.17.0"
+  ],
+  "lines_printed": 94,
+  "not_printed": 1,
+  "source_rows_entered": 2,
+  "source_rows_of": 4,
+  "order_closed": "W-ORD-FINITE-RANGE-PREMISE",
+  "fact_items": 3,
+  "cells": 11,
+  "cell_papers": 7,
+  "declarations": 31,
+  "scores_held": "2 of 8",
+  "scores_figures": {
+   "closing :1 and the scores close": "2 of 8 (S1, S2 HELD; S3 REFUTED)",
+   ":340": "3 of 8 (S1-S3 HELD)",
+   ":339": "S1, S2 PENDING ; S3 HELD"
+  },
+  "expectations": {
+   "N1": "REFUTED",
+   "N2": "REFUTED",
+   "N3": "REFUTED",
+   "N4": "REFUTED",
+   "N5": "REFUTED"
+  },
+  "steps_rows": 99
+ },
+ "banks": {
+  "events": {
+   "rows": 101,
+   "close": 101,
+   "new": 58,
+   "repeat": 43
+  },
+  "events_postseal": {
+   "rows": 14,
+   "close": 13,
+   "new": 4,
+   "repeat": 9,
+   "untagged": [
+    "v"
+   ]
+  },
+  "defects": {
+   "rows": 21,
+   "claim": 21,
+   "new": 13,
+   "repeat": 8
+  },
+  "counter": {
+   "items": 136,
+   "claim": 22,
+   "close": 114,
+   "repeat": 61,
+   "equal_to_banks": true,
+   "v_read_as": "CLAIM ; REPEAT"
+  }
+ },
+ "corrigendum": [
+  {
+   "tag": "cg",
+   "texts_line": 4,
+   "equal": true,
+   "entered": true,
+   "sha256": "235980852584db2d",
+   "read": "SIDE-lv-conservation at v0.17.0 (385d1fbc), SIDELvConservation/TheoremA.lean :160-:164, read by git show at this act: TheoremAStatement takes T and mult with 14 ≤ T and the five named premises VerifiedZerosTo T, NoZeroBelow14 (:125), WeightSymmetric mult (:128), WeightConjSymmetric mult (:135) and ZeroCountBound mult (:120), and concludes, for 1 ≤ n ≤ T², 0 < L for every L to which liPartial mult n tends; it asserts no limit exists. data/b785_misses.txt (5) reads the premise below 14 entered as a named premise, no statement of the three kernels giving it."
+  },
+  {
+   "tag": "ch",
+   "texts_line": 5,
+   "equal": true,
+   "entered": true,
+   "sha256": "25eb67519e2a8029",
+   "read": "SIDE-explicit-formula at v0.49 (6bd94cbf), SIDEExplicitFormula/Schema/ZQ/MultLogDeriv.lean, read by git show at this act: lc (:36-:38) is defined by the recursion lc a n = a n · log n − Σ over proper divisors d of n of lc a d · a (n/d), the coefficients of the logarithmic derivative (its head, :6-:9); (ii) CONVERSE mul_of_lc_eq_zero (:345): lc a vanishing off the prime powers gives a multiplicative; lc_eq_zero_iff_mul (:350) states (i) and (ii) together. data/b785_cells.txt :17 names Invariance Barriers v2.3 :172, the written converse of §5, \"named for a row in its place\". Two statements, as the line says."
+  },
+  {
+   "tag": "ci",
+   "texts_line": 6,
+   "equal": true,
+   "entered": true,
+   "sha256": "eef5cd5ecb6c9e8f",
+   "read": "data/b785_author_answers.txt: prompt 1 of its first put (:4, the relay`s later pushes with a stage branch standing), prompt 1 of its second (:11, the close`s four runs where the act deposits nothing), prompt 1 of its third (:26, the probe banks tracked and the whole-banks list before the lock), prompt 1 of its fourth (:36, the lock gate`s late-repair lift); data/b785_defects.txt (k) :19, (o) :23, (s) :27, (t) :28, (u) :29; (v) stands in data/b785_events_postseal.txt :8 (closing :490), lettered after the seal`s 21. The four matters are in the first three prompts; the fourth prompt is a fifth matter of the same silence, which (R396)(2)(g) also carries. Whether the navigator read the close`s order stands in no relay bank."
+  },
+  {
+   "tag": "cj",
+   "texts_line": 7,
+   "equal": true,
+   "entered": true,
+   "sha256": "3caa260834c69533",
+   "read": "data/b785_closing.txt :343, (N1) REFUTED: the disposition of (4)(a) COMPILED, 34 names of TheoremA.lean printed, \"the expectation as read False\" (the face`s N1 not registering Theorem A compiled whole, data/b785_events_postseal.txt (106)); :346, (N4) REFUTED: \"the converse carried with its step: False, its names printed at the tag mul_of_lc_coprime, mul_of_lc_eq_zero, lc_eq_zero_iff_mul\". Both read so. (N2), (N3) and (N5) are refuted too, each on clauses of its own (:344, :345, :347)."
+  },
+  {
+   "tag": "ck",
+   "texts_line": 8,
+   "equal": true,
+   "entered": true,
+   "sha256": "3873df052dd3c914",
+   "read": "data/b785_ledgers.txt :37, SR-2 NOT FOUND: \"files of that size 2, none opening as given (3fc97784b71ddd44)\"; this act`s finder (data/b786_sources_find.txt): at 245,114 bytes NOT ENTERED, the same two files (a control, wanted so); at 261,932 bytes FOUND, one file, sha256 4c8ab1344d6280fbf048ae8b2e5d16331ef4f44daa2f351c2f2574fc55c45117; 8 pages by its text layer; its page 1 title as Balance and Positivity v1.0.2 :190 gives it (data/b786_sources.txt, SR-2)."
+  }
+ ]
+}
