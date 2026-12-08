@@ -1,0 +1,23 @@
+b787 -- (R397)(4) PART F: THE SCORE OF (Z1), (Z2) AND (Z3) ON THE ROOTS FOUND ABOVE 5,000 (tools/b787_right_of_1.py score, 2026-12-08T23:07:51Z)
+### the roots by their height to the unit and their real part to four places; their values stand in data/b787_right_of_1_scan.jsonl
+
+  the scan: segments 19, from 5,000 to 100000.0, contiguous True ; H of PART D 100000 ; THE SCAN REACHES H
+  the roots with real part 1 or more above 5,000: 11 ; certified 0 ; roots of the prime sum, uncertified, 11 (no certificate ran: PART C`s price, data/b787_right_of_1_controls.txt) ; the score read on their sum
+    [s1-29] height 6492, real part 1.0031 ; arguments 287.4 and 305.0 degrees ; the direct case ; uncertified
+    [s3-29] height 16750, real part 1.0025 ; arguments 57.3 and 86.9 degrees ; the mirror case ; uncertified
+    [s5-67] height 29304, real part 1.0067 ; arguments 76.0 and 54.3 degrees ; the mirror case ; uncertified
+    [s7-3] height 35146, real part 1.0062 ; arguments 295.5 and 293.9 degrees ; the direct case ; uncertified
+    [s7-45] height 37502, real part 1.0001 ; arguments 305.1 and 276.6 degrees ; the direct case ; uncertified
+    [s8-7] height 40321, real part 1.0098 ; arguments 295.8 and 289.5 degrees ; the direct case ; uncertified
+    [s9-49] height 47760, real part 1.0159 ; arguments 75.0 and 58.7 degrees ; the mirror case ; uncertified
+    [s10-28] height 51912, real part 1.0032 ; arguments 64.5 and 73.4 degrees ; the mirror case ; uncertified
+    [s10-49] height 52967, real part 1.0065 ; arguments 296.5 and 282.5 degrees ; the direct case ; uncertified
+    [s18-9] height 90528, real part 1.0133 ; arguments 56.8 and 82.7 degrees ; the mirror case ; uncertified
+    [s18-44] height 92885, real part 1.0003 ; arguments 66.9 and 66.2 degrees ; the mirror case ; uncertified
+
+  (Z1) THE COUNT: 11 between heights 5,000 and 100000 ; expected 11.9, the registered range 4 to 25 ; HELD
+  (Z2) THE PLACE: the largest real part 1.0159, every one below 1.03: True ; none above the edge 1.1384: True ; HELD
+  (Z3) THE PHASES: inside the direct case 5, inside the mirror case 6, outside both 0 ; HELD
+  THE ARGUMENT PRINCIPLE on the rectangle from real part 1 to 1.3 was not run; the scan`s step of 0.01 in both coordinates is the support that none was passed over, and each root stands as a root of the prime sum ([Z], BEYOND REACH)
+
+### ### **PART F: ROOTS 11 (CERTIFIED 0, UNCERTIFIED 11) ; (Z1) HELD ; (Z2) HELD ; (Z3) HELD ; THE SCAN REACHES H.**
