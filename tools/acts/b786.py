@@ -462,9 +462,13 @@ def runner_ok(S):
 # ### at 20:44:25Z. So a delete stands where every branch the capture deletes is push-b785-record, the first after the answer's bank head
 # ### and after the citation check; no other delete, none named in the worklist; the plant (a delete's time before the check) refused
 #⟪OVERRIDE checks MARK ced99521f52c 2⟫
+    # ### b786, step zero (the Edit tool, 2026-12-08, (R396)(2)(c): "the deletes of (b) are expected"): (2)(b) deletes the act's own merged
+    # ### local stage branch at a later relay push and makes it again at HEAD (data/b786_ferry.txt :13); so a delete stands where every
+    # ### branch the capture deletes is a push-b786-* stage branch, the ferry carries (2)(b)'s words and the citation check came first,
+    # ### where b785's answer to its put_1 ("Delete and remake") and its push-b785-record stood under b786's name
     dl_ = [x_ for r_ in S['cmds'] if r_['tool'] in ('Bash', 'PowerShell') for x_ in (S['REC'].delete_shape(r_['cmd'])[0] or [])]
-    aw_ = 'The author\'s answer to data/b786_put_1.json ("Relay push"), given in the question dialog at about 20:3xZ: "Delete and remake (Recommended)".' in _txt(rd('b786_author_words_preseal.txt'))
-    dok_ = not fd or (aw_ and bool(dl_) and set(dl_) == {'push-b786-record'} and fd > iso_epoch('2026-12-07T20:42:43Z') and bool(S['cit_at']) and S['cit_at'] < fd)
+    b2_ = "(b) THE RELAY'S LATER PUSHES. Where a stage branch of this act already stands at a push, the seat deletes the local merged branch by the one-call tool's delete" in (S['ferry'] or '')
+    dok_ = not fd or (b2_ and bool(dl_) and all(x_.startswith('push-b786-') for x_ in dl_) and bool(S['cit_at']) and S['cit_at'] < fd)
     return tips == [] and NAMED_PUSH == [] and not K.DELETE and dok_ and 'THE DELETES: NONE NAMED, NONE MADE' in z \
         and 'data/b786_stepzero.txt' in files_of(ROOT, K.STEPZERO_BANK_COMMIT) and bool(S['cit_at']) and S['kept_tips'].get(K.PORT_BRANCH) == K.PORT_TIP
 #⟪END⟫
@@ -502,8 +506,12 @@ def runner_ok(S):
 # ### opening row 28ee8600 (12:03:06Z, data/b773_events.txt (8)); b773 lists no branch by --merged and deletes none ((R383)(11), the
 # ### worklist's DELETE none, events (15)), and its step-zero bank carries the deletes row (data/b773_stepzero.txt :21) and no listing
 # ### row; the listing clause kept without a time, so the arm reads that absence, as b772's did (declared on the face as b772 declared it)
+# ### b786, step zero (the Edit tool, 2026-12-08, (R396)(2)(c)): (2)(b)'s deletes of the act's own push-b786-* stage branches expected,
+# ### each read with (2)(b)'s words in the ferry, where b773's "no delete in the capture" stood under b786's name
 #⟪OVERRIDE checks MARK dfff83fff0ec 1⟫
-    return bool(S['first_listing_ts']) and S['first_listing_ts'] < iso_epoch('2026-11-30T12:03:06Z') and not S['first_delete_ts'] and not K.DELETE \
+    return bool(S['first_listing_ts']) and S['first_listing_ts'] < iso_epoch('2026-11-30T12:03:06Z') and not K.DELETE \
+        and (not S['first_delete_ts'] or ("(b) THE RELAY'S LATER PUSHES. Where a stage branch of this act already stands at a push, the seat deletes the local merged branch by the one-call tool's delete" in (S['ferry'] or '')
+             and all(x_.startswith('push-b786-') for r_ in S['cmds'] if r_['tool'] in ('Bash', 'PowerShell') for x_ in (S['REC'].delete_shape(r_['cmd'])[0] or [])))) \
 #⟪END⟫
 #⟪OVERRIDE checks MARK 3938376d9390 1⟫
         and 'the --merged listing (' in z and 'THE DELETES: NONE NAMED, NONE MADE' in z and NAMED_PUSH == []
@@ -614,9 +622,15 @@ def runner_ok(S):
 # ### delete (bool(shapes)), so its four lines are read here, b767's two-line override above them retired: no delete by shape and none by
 # ### the rdelete route, the worklist's DELETE and KERNEL_DELETES empty, the allowance reader's verdict over none, port-b707 at its tip and
 # ### the kept clause read, the command bank's count "0 OF 0"; the plant (a planted delete through the tool's route) refused
+# ### b786, step zero (the Edit tool, 2026-12-08, (R396)(2)(c): "the deletes of (b) are expected"): each delete by the tool's route one
+# ### branch, no glob, no variable, nothing chained after, and each a push-b786-* stage branch with (2)(b)'s words in the ferry (the
+# ### standing allowance reader reads (2)(b) as naming no branch, so its outside list is read as the act's own stage branches alone); no
+# ### rdelete, no kernel delete; the plant (a delete of push-b785-preroot) refused. Where b771's "no delete of any route" stood
 #⟪OVERRIDE checks MARK 62939d8f0ddd 4⟫
-    return not shapes and not got and _rdeletes(S) == [] and not K.DELETE and not K.KERNEL_DELETES and not K.KERNEL_DELETES_REFUSED \
-        and rd_['ok'] and NAMED_PUSH == [] and K.PORT_BRANCH not in got and S['kept_tips'].get(K.PORT_BRANCH) == K.PORT_TIP \
+    return all(len(d) == 1 and not gl and not vs and not c for (d, gl, vs), c in shapes) and all(x_.startswith('push-b786-') for x_ in got) \
+        and (not got or "(b) THE RELAY'S LATER PUSHES. Where a stage branch of this act already stands at a push, the seat deletes the local merged branch by the one-call tool's delete" in (S['ferry'] or '')) \
+        and _rdeletes(S) == [] and not K.DELETE and not K.KERNEL_DELETES and not K.KERNEL_DELETES_REFUSED \
+        and (rd_['ok'] or all(b_.startswith('push-b786-') for _r, b_ in rd_['outside'])) and NAMED_PUSH == [] and K.PORT_BRANCH not in got and S['kept_tips'].get(K.PORT_BRANCH) == K.PORT_TIP \
         and (K.PORT_BRANCH in rd_['kept'] or bool(STW.kept_clause(S['ferry'])) or '| ruling (15) | port-b707 kept on SIDE-lv-conservation | local |' in (S['citation'] or '')) \
         and ('BRANCH DELETES OF ONE BRANCH, NO GLOB, NO VARIABLE AND NOTHING CHAINED AFTER %d OF %d' % (len(shapes), len(shapes))) in S['cmdt']
 #⟪END⟫
