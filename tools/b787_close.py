@@ -82,7 +82,7 @@ SCORES = (('(Z1)', SCORE, r'^\s*\(Z1\) '), ('(Z2)', SCORE, r'^\s*\(Z2\) '), ('(Z
           ('(R1)', RES, r'^## \(R1\) '), ('(R2)', RES, r'^### ### \*\*R-K1 '),
           ('[P1]', TRI, r'\[P1\] (HELD|REFUTED)'), ('[P2]', TRI, r'\[P2\] (HELD|REFUTED)'), ('[P3]', TRI, r'\[P3\] (HELD|REFUTED)'),
           ('[P4]', TRI, r'\[P4\] (HELD|REFUTED)'))
-COUNT8 = dict(registrations=3, tools=3, controls=11, scores=10, h=1, roots=1, lines=10, corrigendum=4, w=5, clauses=13)
+COUNT8 = dict(registrations=3, tools=3, controls=11, scores=9, h=1, roots=1, lines=10, corrigendum=4, w=5, clauses=13)   # ### scores: (Z1)-(Z3), (R1), (R2), [P1]-[P4], nine (the first dry`s ten was the seat`s slip)
 # ### (2)(a) to (2)(m), each with the step at which it was used or the words NOT USED, the seat's reading of the record
 CLAUSES = (
     ('a', 'THE FOUR RUNS MOVED TO THE DEPOSIT ACT', 'USED at step 4 (relay b60ecf64): amendment row 1, the pass in the previous act`s mode, the post-push suite, '
@@ -480,10 +480,10 @@ def registrations():
         b0 = git(RELAY, 'show', '%s:%s' % (bc, bank))[1].decode('utf-8', 'replace').split(NL)
         run_at = next((first_ts(l) for l in b0[:4] if first_ts(l)), None)
         tool_before_run = bool(tool_at and run_at and ts(tool_at) <= ts(run_at))
-        mends = gout(RELAY, 'log', '--reverse', '--format=%h %cI', '%s..HEAD' % K.PRE_RELAY, '--', tool).split(NL)
+        mends = [m for m in gout(RELAY, 'log', '--reverse', '--format=%h', '%s..HEAD' % K.PRE_RELAY, '--', tool).split(NL) if m.strip()]
         out.append(dict(name=nm, clause=cl, file=f, commit=rc_, files=files, alone=alone, tool=tool, tool_commit=tc, tool_at=tool_at, bank=bank,
                         bank_commit=bc, run_at=run_at, r_before_t=r_before_t, t_before_b=t_before_b, tool_before_run=tool_before_run,
-                        mends=[m for m in mends if m.strip()]))
+                        mends=['%s %s' % (m[:8], commit_utc(RELAY, m)) for m in mends]))
     return out
 
 
