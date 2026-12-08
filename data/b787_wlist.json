@@ -1,0 +1,71 @@
+{
+ "act": "b787",
+ "at": "2026-12-08T19:24:35Z",
+ "source": "kinds",
+ "patterns": [
+  "relay/data/b787_*",
+  "relay/tools/b787_*",
+  "relay/tools/acts/b787.py",
+  "relay/tools/standing/*",
+  "relay/data/act_current.json",
+  "relay/data/act_roots.txt",
+  "relay/data/b675_corrigenda.txt",
+  "relay/data/b788_rules.txt",
+  "relay/tools/mirror_prevbuild.json",
+  "relay/data/b786_*_push_out.txt",
+  "PLACE-papers/FINDINGS.md",
+  "PLACE-papers/OPEN_TRAILS.md",
+  "relay/data/b787_author_answers.txt",
+  "relay/data/b787_author_answers.json",
+  "relay/data/b787_answer_check.txt",
+  "relay/data/b787_author_words.txt",
+  "relay/data/b787_author_words_preseal.txt",
+  "relay/data/b787_address_scan_postlock.txt",
+  "relay/data/b787_address_scan_commits.txt",
+  "relay/data/b787_events_postseal.txt",
+  "relay/data/b786_address_scan_commits.txt",
+  "relay/data/b786_relay_push-b786-preroot_push_out.txt"
+ ],
+ "sources": {
+  "data/b787_ferry.txt": "87d3401e6053b36c4445da7c20938f8298091f5d482be565605bbcbdb8c5c0e5",
+  "data/b787_amendments.json": "ABSENT",
+  "tools/b787_worklist.py#PP_EDITED": "6af5cb14afabce75b55c4a51a066b1731477b00dcf174f0797bff7305b0fad13",
+  "data/b787_face.txt": "ABSENT",
+  "tools/b787_face_blocks.txt": "ABSENT",
+  "tools/b787_worklist.py#W_WORDS": "52b08e94f2a5f3deaf44babae094565e016270b1e3d59175fdfec659acf0e0af"
+ },
+ "word_rows": [
+  {
+   "pattern": "relay/data/b787_address_scan_commits.txt",
+   "clause": "(R397)(2): data/b787_address_scan_commits.txt, begun by b786`s closing route and appended by this act`s commits; the next act`s begun by this act`s closing route (the one-call tool`s scan after the closing commit, b764 [K19])"
+  },
+  {
+   "pattern": "relay/data/b786_address_scan_commits.txt",
+   "clause": "(R397)(2): b786`s scan bank with its closing commits appended, one of the files b786 left for this step, taken in as its closing says"
+  },
+  {
+   "pattern": "relay/data/b786_relay_push-b786-preroot_push_out.txt",
+   "clause": "(R397)(2): b786`s push capture with its closing push appended, one of the files b786 left for this step (its CARRIED FORWARD), taken in as its closing says"
+  },
+  {
+   "pattern": "relay/tools/acts/b787.py",
+   "clause": "(R397)(2): tools/acts/b787.py, the act`s module, written from (R397)`s block by tools/standing/actfile.py new, G-ACTROOT-BANKED`s list naming this act`s own banks and no bank not yet written"
+  },
+  {
+   "pattern": "relay/data/act_current.json",
+   "clause": "(R397)(3): data/act_current.json, from which the standing tools read the act"
+  },
+  {
+   "pattern": "relay/data/b675_corrigenda.txt",
+   "clause": "(R397)(1): the corrigenda bank, one row for b786 appended (shared, additive)"
+  },
+  {
+   "pattern": "PLACE-papers/FINDINGS.md",
+   "clause": "(R397)(4) PART F, (5), (6), (2)(l): the act`s lines of FINDINGS for each outcome`s sentence of [Z], [M] and [T], appended; no dated line rewritten"
+  },
+  {
+   "pattern": "PLACE-papers/OPEN_TRAILS.md",
+   "clause": "(R397)(4) PART F, (5), (6), (2)(l): the fact items for the next editions of The Epstein Control Object, The Residue of the Riemann Hypothesis, Trivium Code Verification, Structural Error Correction and Silence, Stages, and the De-Alignment Condition, and the closing line of the item at :20621 if (R1) holds, appended; no dated line rewritten"
+  }
+ ]
+}

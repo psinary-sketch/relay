@@ -1,0 +1,135 @@
+PART 2 OF THE DELIVERY OF RULING (R397) FOR ACT b787: THE TEXTS. Three registrations, each committed alone before its run; the corrigendum; the author's words. Banked as data/b787_texts.txt whole and unedited.
+
+---- [Z] THE REGISTRATION OF CLAUSE (4), committed alone as data/b787_registration_right_of_1.txt ----
+From the navigator's seat, drafted 5 December 2026 and amended 8 December 2026 where the record was found to hold heights to 5,000 ((h) below). Workspace grade until an act banks it. It is committed alone, before any height above 5,000 is scanned.
+
+REGISTRATION: THE EPSTEIN CONTROL'S ZEROS TO THE RIGHT OF 1 ABOVE HEIGHT 5,000, WITH THE ONE ROOT THE RECORD HOLDS BELOW IT CERTIFIED. HOW MANY THE PHASE MODEL EXPECTS, WHERE THEY SIT, AND THE PHASES OF 2 AND 3 AT EACH.
+
+WHAT THE RECORD HOLDS ON THE OBJECT. Index query: the four ledgers and the seat's notes searched with the terms reach, edge, right of 1 and 445; the relay's banks from act 755 on; the Project's pages with the same words. The result is the list (a) to (h).
+(a) relay data/b725_interference.txt: the control's zeros off the line, 69 with real part above 1/2, stated complete to height 445. Every real part is below 0.96. So no zero with real part 1 or more lies below height 445.
+(b) relay data/b755_registrations.txt, the rule H-ZEROS-FROM-PRIMES: to the right of 1 the zeros of the principal form's zeta function are the roots of the full sum over the primes of the set, and that part is FORCED. Its route is tools/b755_zlist.py: a scan of the modulus of 1 + 2 exp(-3 T_P(s)), then Newton's method with the tail terms. It ran one to one at -23 to height 200 and at -15.
+(c) relay data/b755_literature.txt, sources read at content by that act. Bombieri and Ghosh 2011: Theorem 7 and Table 1 (T1.f, T1.h); their search of 0 to 10,000 in height, which found no zero beyond real part 1 (T1.i); their count of 420 primes whose phases must align (T1.j). Lee, arXiv:1204.6297v1: Theorem 1.3 (T2.b), and the sentence relaying Davenport and Heilbronn for every class number above 1 (T2.a). The figure for the form at -20 stands there as a figure from no source that seat read (R4); Bombieri and Mueller's paper is among the sources it did not read (N1).
+(d) relay data/b773_spira_reading.txt, item (h): Spira found no zero of Titchmarsh's function to the right of 1 for ordinates up to 200.
+(e) OPEN_TRAILS :20337: the fact item on Davenport and Heilbronn's two notes. The control's class number is odd, so its case is the second note's, or Titchmarsh's note 10.27.
+(f) The Project page "Off-Line Zeros of the Epstein Control Read from Its Prime Side and Scored Against the Certified List" (24 November, workspace grade). Section 8: the phase model with no fitted parameter, calibrated at -23 on the list of (a). Section 11.3: the right edge of the zeros at -23, 1.1383, from support functions. Section 11.4: at -15, a search to height 10,000 with 40 zeros of real part 1 or more against 38 expected. It lists as not done: the model's count beyond real part 1, and the edge at class number 3 checked by a direct search.
+(g) The Epstein Control Object at Discriminant −23 v1.3, the row at :67: no zero with Re s above 1, yes for zeta, no for the control, the no cited from a source; its paragraphs at :277 and :283 give the classical theorems.
+(h) FOUND ON 8 DECEMBER, AND NOT IN THE DRAFT OF 5 DECEMBER: relay data/b755_census_from_primes.txt (act b755, 14 November, exploratory and marked so), named at OPEN_TRAILS :18410. The route of (b) was run at -23 to height 5,000 at three prime bounds. It returns one root with real part above 1 below height 5,000, near height 651 with real part near 1.016, the same at the three bounds (its :17 to :19), and its control to 445 is one to one. That root is uncertified: it is a root of the sum over the primes and no value of the Epstein zeta function was computed for it. So the heights from 445 to 5,000 are seen data. They are a control here and no test.
+
+THE OBJECT. Z(s), the Epstein zeta function of x^2 + xy + 6y^2, discriminant -23. THE SET: the primes that split in Q(sqrt(-23)) and are not represented by the form: 2, 3, 13, 29, 31, 41, 47, 71, 73 and on. To the right of 1, Z(s) = 0 exactly where W(s) = -log 2 + i pi (2k + 1) for an integer k, with W(s) the sum over the set of log f(p^(-s)) and f(z) = (1 - z)^2/(1 + z + z^2).
+
+THE MODEL. Bohr's: each prime of the set carries an independent uniform phase. No parameter is fitted. Per unit of height and of real part the zeros number 2 p(sigma) m(sigma): p is the density of W at the point -log 2 + i pi, and m is the mean of the squared modulus of W' there. Computed at the seat on 5 December, p by the characteristic function and m by simulation. Below height 445 the same computation returns the page's calibrated counts: 6.3 beyond real part 0.90 (the page 6.4, the list 7) and 1.4 beyond 0.95 (the page 1.5, the list 2). Those lists were seen before; they are controls and no test. Between heights 445 and 5,000 the same rate expects 0.57 zeros of real part 1 or more; the bank of (h) holds one. That too is a control.
+
+THE HYPOTHESES, each with its falsifier.
+(Z1) THE COUNT. The model expects 0.000125 zeros of real part 1 or more per unit of height, one in about 8,000 units, the figure good to about one part in twenty. Over heights 5,000 to H the count found lies in the range below. The zeros recur at the common almost-periods of log 2 and log 3 (the page's section 7), so the ranges are set wider than Poisson's.
+     H = 10,000: expected 0.6, range 0 to 4.   H = 30,000: expected 3.1, range 0 to 10.   H = 100,000: expected 11.9, range 4 to 25.
+     The rate is the draft's of 5 December, unchanged; the interval's lower end moved from 445 to 5,000 and the expected counts with it. The ranges are the navigator's.
+     FALSIFIER: a count outside the range for the H chosen. At 10,000 and at 30,000 a count of none is inside the range, so the count can fail low at 100,000 alone.
+(Z2) THE PLACE. Every such zero found has real part below 1.03. The model expects 0.9 beyond 1.02 and 0.1 beyond 1.03 up to height 100,000. FALSIFIER: one zero found with real part 1.03 or more. Apart from the model: no zero has real part above the edge, 1.1384; a zero beyond it would contradict the derivation of the edge and not the model.
+(Z3) THE PHASES. At each such zero rho, take the argument of 2^(-rho) and of 3^(-rho) in degrees. Either the argument for 2 lies inside 20 degrees of 294.8 and the argument for 3 inside 28 degrees of 290.7, or the two lie inside the same distances of the mirror values 65.2 and 69.3. In the simulation 99 in 100 fall inside 13.0 and 19.6 degrees. FALSIFIER: one zero found outside both cases.
+(Z4) THE PRIMES TO ALIGN. Derived, and no test. At real part 1 the point -log 2 + i pi is reached by 7 primes of the set, those up to 47, and not by 6. At real part 1.02 it takes 8, at 1.05 it takes 14, at 1.10 about 120. Bombieri and Ghosh's count for their function at xi = 0 is 420 primes, up to 6323; the seat's code returns that count.
+
+THE CONTROLS, run and printed before any test datum.
+(K1) The edge code on Bombieri and Ghosh's Theorem 7 at xi = 0, in print 1.067026 (relay data/b755_literature.txt T1.h). At the seat it returns 1.0670264.
+(K2) The route of (b) as banked, its real parts from 0.80, at -23 over heights 2 to 445 returns no root with real part 1 or more, and returns the root that matches the compiled located zero.
+(K3) The route at -15 over heights 2 to 199 returns, one to one, each zero of real part 1 or more on the record's certified list at that field (relay data/b713_list.txt); the Project page of (f) reads one such zero there, near height 61.
+(K4) A planted control: with the prime 2 taken out of the set, the route's list over heights 445 to 2,000 differs from the list with it.
+(K5) The new mode over heights 445 to 5,000 returns one root with real part 1 or more, the root of (h), within 0.001 of the bank's figure in each coordinate, and no other.
+(K6) At the root of (h) the arguments of 2^(-rho) and 3^(-rho) fall in the mirror case of (Z3): by the navigator's arithmetic on the bank's figure on 8 December, inside 3 degrees and inside 5 degrees of 65.2 and 69.3. The act prints the two arguments. Seen data, a control of (Z3) and no test of it.
+(K7) THE CERTIFICATE AT THE ROOT OF (h). The record's evaluator in balls is run at that root with a winding count on a small circle about it. A count of 1 with the evaluator's ball excluding zero on the circle certifies a zero of the Epstein zeta function there. This is a certificate of a seen root and no test of the model.
+
+THE TEST SET. Heights above 5,000 and up to H. H is chosen at step zero from the route's measured seconds per unit of height: 100,000 if it fits the act's ceiling, else 30,000, else 10,000. The choice is committed with this text before a height above 5,000 is scanned.
+
+WHAT EACH SEAT HAD SEEN. Of the control above height 5,000: nothing at the navigator's seat, and nothing in a bank that the navigator's search of 8 December found; the executor's seat says in its bank what it had seen. From 445 to 5,000: the bank of (h), written by the executor's seat on 14 November and read at the navigator's seat on 8 December at its head, its summary lines and its rows of real part 0.98 or more. Below 445: the list of (a). At -15: the workspace search to height 10,000 of (f). At -31: the workspace lists to height 1,000 of (f).
+
+BEYOND REACH. A proof that no zero was missed: each root found is certified one by one, by the record's evaluator in balls with a winding count on a small circle, and the scan's step supports that none was passed over; it is proved if the act runs the argument principle on the rectangle from real part 1 to 1.3, and the act says which it did. The edge itself: zeros near 1.138 need on the order of a hundred primes aligned and lie far above any height named here.
+
+THE GROUNDS. Bohr's almost-periodicity to the right of 1, where the sums converge absolutely. Lee's Theorem 1.3 for a count of exact order T in a strip. The numerical value of the count is the seat's computation of that model and stands in no source read.
+
+A SENTENCE FOR EACH OUTCOME.
+(K7) returns a certificate: "The Epstein control has a certified zero with real part above 1, near height 651; the certificate is the bank the act names." It goes to FINDINGS as a line, and to The Epstein Control Object at Discriminant −23 as a fact item for its next edition: the row at :67 and the paragraphs at :277 and :283 take the certificate beside the citation. This sentence does not wait on the scan above 5,000.
+(K7) returns no certificate (the evaluator does not reach that height inside its share, or the count is not 1): the act prints what it measured; the root stays a root of the prime sum, uncertified, and no paper takes a line from it.
+One or more zeros certified above 5,000, the count inside its range, (Z2) and (Z3) holding: "The phase model's count of the control's zeros beyond real part 1 held at its registered range between heights 5,000 and H, each zero certified." It goes to FINDINGS as a line.
+A count under 4, H = 100,000: "(Z1) is REFUTED low at its range: 11.9 were expected between heights 5,000 and 100,000 and the count found is the one printed." It goes to FINDINGS; the Project page's model beyond real part 1 takes a dated note.
+None found, H = 10,000 or 30,000: "No zero with real part 1 or more between heights 5,000 and H; that is inside the registered range, and the range searched is the result." FINDINGS, one line.
+A count above the range: "(Z1) is REFUTED high", with the count and the heights, to FINDINGS.
+A zero found with real part 1.03 or more: "(Z2) is REFUTED", with the zero's real part to four places and no more, to FINDINGS.
+A zero found beyond 1.1384: "The edge as derived is contradicted"; a fact item on the Project page's section 11.3, and (K1) is run again before anything else is written.
+A zero outside both cases of (Z3): "(Z3) is REFUTED", with the two arguments, to FINDINGS.
+The route cannot be run to 10,000 inside the ceiling: "Registered and not run", with the measured seconds per unit of height, to the act's closing bank; the registration stands for a later act.
+
+THE ACT THAT COMPUTES IT. The route of (b) with its set at -23, its real parts from 0.98 to 1.30, the controls (K1) to (K7) before any height above 5,000, and each root kept with real part 1 or more certified by the record's evaluator. No value of a zero is printed in a closing report; the list is a bank of its own.
+
+---- [M] THE REGISTRATION OF CLAUSE (5), committed alone as data/b787_registration_residue_table.txt ----
+REGISTRATION: THE TABLE OF SECTION 4 OF THE RESIDUE OF THE RIEMANN HYPOTHESIS, REPRODUCED FROM A SCRIPT KEPT IN THE RELAY. A CONTROL OF ITS FIFTEEN BANKED VALUES, AND ONE COLUMN NOT YET COMPUTED.
+
+WHAT THE RECORD HOLDS ON THE OBJECT. The computing item at OPEN_TRAILS :20621, entered at b783 under (R393)(10), is the order: the paper's line (v2.6 :252) says the scripts are not in the repositories and a reproduction is ordered. The table is the paper's section 4 (v2.6 :63 to :79): C(N) = (1/N) times the sum over n up to N of λ_Z(n), the average of the arithmetic channel of the Li coefficients (its section 2, Voros's split from Theorem 2 of Bombieri and Lagarias), at N = 10, 25, 50, 100, 120, for ζ, for the control (the Epstein zeta function of x² + xy + 6y²) and for the function of Davenport and Heilbronn. Its fifteen values are read from the programme's dated log (PLACE-papers archive/2026-08-24-ledger-split/VERIFICATION_LOOM-archive-1-dated-log-through-nineteenth-seam.md :2288 to :2302, the entry of 26 July) and were read against the paper at relay data/b549_residue_reads.txt :5 to :10. The log names its method in one line: the Taylor coefficients of the logarithm of the completed function by a Cauchy integral at two radii, 0.6 and 0.5, agreeing within 2.44 x 10^(-66), with the control's completed function from the theta series by incomplete gamma functions. It names a script, epstein_crun2.py, which that act did not find in the relay or in the papers' repository.
+
+THE OBJECT. For each of the three functions: the completed function as the paper's section 2 and the log give it; its Li coefficients λ_n for n up to 200 from the Taylor coefficients of its logarithm in the variable z with s = 1/(1 − z); the archimedean channel λ_A(n) from the function's own gamma factor; λ_Z(n) = λ_n − λ_A(n); C(N). Before any value is computed the seat writes these definitions out in full for each function, from the paper's section 2, Balance and Positivity section 4 and the log's entries at :1921 to :1925 and :2288 to :2302, and commits them with this text. Where the sources leave a normalisation open at the control or at Davenport and Heilbronn's function, the seat states the choice it makes and why, before the run.
+
+THE INSTRUMENT. One script kept in the relay, committed before its run, in ball arithmetic or at a working precision the seat states. Each coefficient is computed at two radii, and the difference is printed.
+
+THE CONTROLS, run before the table. (R-K1) At ζ, λ_1 from the script agrees with the classical value 1 + γ/2 − (1/2) log 4π, γ Euler's constant, to the digits the script carries. (R-K2) A planted control: the sign of one coefficient of the control's series is reversed, and the script's row for the control moves.
+
+THE FIFTEEN VALUES ARE SEEN DATA. The reproduction is a control and no test.
+(R1) Each of the fifteen values of C(N) agrees with the table to the three decimals it prints. FALSIFIER: one cell that differs in the third decimal by more than one unit.
+
+ONE COLUMN NOT YET COMPUTED, THE NAVIGATOR'S ADDITION AND THE AUTHOR'S TO STRIKE.
+(R2) At N = 200: C at ζ lies between 0.7 and 1.4; C at the control lies between 0.5 and 1.5; C at Davenport and Heilbronn's function lies between −0.3 and 0.3. FALSIFIER: one of the three outside its interval. Ground: the paper's reading that the average follows the sign of the coefficients of the series. Neither seat is known to have seen a value at N = 200; the executor's seat says in its bank what it had seen, and a value it had seen makes (R2) a control.
+
+BEYOND REACH. Why the average behaves so: section 4's reading, that it follows the sign of the coefficients and not the place of the zeros, is tested at three functions and proved at none.
+
+A SENTENCE FOR EACH OUTCOME.
+(R1) holds: "The table of section 4 is reproduced from the script the act names, kept in the relay; each of its fifteen values agrees to three decimals." A fact item for the next edition of The Residue of the Riemann Hypothesis: its line :252 gives the script's place and drops "The scripts are not in the repositories; a reproduction is ordered"; the item at OPEN_TRAILS :20621 takes its closing line.
+(R1) fails at one or more cells: "The reproduction differs from the table at the cells printed, each with both values and the definitions used." A line of FINDINGS and a fact item for the paper's next edition; no sentence of the paper is changed by this act, and the navigator reads the difference before a key is cut.
+(R2) holds: "At N = 200 the three averages lie where the reading of section 4 places them", with the three values, as a line of FINDINGS and a fact item offering the column to the paper's next edition.
+(R2) fails: "(R2) is REFUTED at the function printed", with the value, to FINDINGS; the paper's sentence "The control reads as ζ does" is put to the author with the value beside it.
+The run cannot be made inside its share (the control's completed function at the precision needed is beyond the hours given, or the definitions cannot be fixed from the sources): "Registered and not run", with what stopped it and the measured figure; the paper's line stands, and the item waits.
+
+---- [T] THE REGISTRATION OF CLAUSE (6), committed alone as data/b787_registration_trivium.txt ----
+REGISTRATION AND ORDER: THE DISTANCE OF THE TRIVIUM VECTOR UNDER STAGE ERRORS, COMPUTED AFRESH. From the navigator's seat, drafted 7 December 2026.
+
+(1) WHAT THE RECORD HOLDS ON THE OBJECT
+Trivium Code Verification v1.0.1 (PLACE-papers phase2/quantum/TRIVIUM_CODE_VERIFICATION.md) computes, for v = (i sqrt 3, i sqrt 2, i, 0, 1, sqrt 2, sqrt 3) and errors exp(i delta H) with H block-diagonal on three stages: the 4 x 4 matrix of inner products of the states I v, E_P v, E_T v, E_O v is positive definite (section 4.1); the 7 x 7 matrix with the three two-stage errors added has rank 4 at delta = 0.01, 0.1, 0.3, 0.5, 1.0 (sections 4.2, 4.3); its conclusion is distance 3 counted in stages, "and not d = 5" (section 5). Structural Error Correction v0.1.1 and Silence, Stages, and the De-Alignment Condition v1.3 state effective distance 5 for stage errors, with a two-stage corruption recoverable, and distance 3 for a per-component model whose 7 x 7 matrix "has rank 6"; no computation file for those sentences was found (one search, 7 December). The kernel SIDE-structural-error-correction holds the definition d_eff := 2S - 1 (FINDINGS :6928 to :6948). The three papers assign the stages to coordinates in three ways.
+
+(2) THE OBJECTS
+Coordinates 0 to 6 for n = -3 to 3. The vector v above; v-hat = v / sqrt 12.
+Block choices. B1 (Structural Error Correction, Chapter 2): P = {0,1}, T = {2,3,4}, O = {5,6}. B2 (Trivium Code Verification, section 1 table): T = {0,6}, P = {1,5}, O = {2,4}, centre {3}. B3 (the same paper, section 2): P = {1,5}, T = {0,4,6}, O = {2}, centre {3}.
+Error models. M1 (the computation's): E_A = exp(i delta H_A), H_A a Hermitian matrix supported on block A, drawn with a stated seed; E_AB = E_A E_B. M2 (Structural Error Correction's): E_A sets the coordinates of block A to zero; E_AB sets both. M3 (per-component): E_j sets coordinate j to zero, j = 0 to 6.
+The reading of "can be told apart", taken from Trivium Code Verification section 4.1: a set of errors is distinguishable on the line spanned by v-hat when the states E v-hat are linearly independent, read as the rank of their matrix of inner products, a singular value counted when it exceeds 10^-9 times the largest.
+
+(3) CONTROLS, RUN BEFORE ANY TEST DATUM (data this seat has read; a control, not a test)
+[C1] M1, B3, delta = 0.3, any seed: the 4 x 4 matrix has rank 4 and the 7 x 7 matrix has rank 4. If either fails, stop: the instrument does not reproduce the paper and nothing below is read.
+[C2] A vector with block O set to zero, under M1 and B1: the 4 x 4 rank falls below 4. This shows the instrument can return a different verdict.
+
+(4) PREDICTIONS, REGISTERED BEFORE THE RUN
+This seat has run nothing. It has read the control figures of (1), and it derived by hand the spans below; the executor says in its bank what it had seen.
+[P1] M1, each of B1, B2, B3, each delta of the five, 20 seeds: the seven states (identity, three one-stage, three two-stage) have rank 4. Ground: every such state is v plus a sum of the per-block displacements, so all lie in the span of four vectors.
+[P2] M2, each of B1, B2, B3: the seven states have rank 3. Ground: every such state is a sum of the block parts of v, of which there are three nonzero.
+[P3] M3: the eight states (identity and the seven E_j) have rank 6, and E_3 acts as the identity because the middle coordinate of v is 0. If so, the "rank 6" of the two papers is the trivial action at the zero coordinate.
+[P4] The substitution arm: with v replaced by each of five vectors drawn with stated seeds, nonzero in every block, the ranks of P1 and P2 do not move. If so, the computation does not discern the Trivium vector from another vector on the same blocks.
+
+(5) THE SENTENCE FOR EACH OUTCOME, AND WHERE IT GOES
+If P1 and P2 hold: under both error models and all three block choices the two-stage errors are not distinguishable together with the one-stage errors; the two papers state that one-stage errors are told apart and two-stage errors are not, the number 5 is the value of the definition 2S - 1 and is not reached by the computation, and Trivium Code Verification's era annotation is corrected to its own section 4.4. These go as keys to the next editions of the three papers ([SE-2], [DA-4], [TV-1] of the draft keys of 7 December).
+If some model and block choice returns rank 7 for the seven states: that model corrects errors on up to two stages; the papers state 5 for that model and that block choice by name, and 3 for the others.
+If P3 fails: the per-component sentence of the two papers is re-read against what the run prints, and no key is cut for it from this order.
+If P4 fails (a rank moves under substitution): the paper may say the computation discerns the Trivium vector, with the printed case beside it.
+If the run cannot be made: nothing changes; the items [SE-2], [DA-4], [TV-1] wait.
+
+(6) WHAT IS BEYOND REACH OF THIS ORDER
+Whether a line in a seven-dimensional space with these errors is a code in the field's sense, and any statement about a device. The order reads ranks.
+
+(7) THE PRICE AND THE HOLDS
+One script of standard-library and numpy calls, committed before its run, and one bank file of the printed ranks with seeds; under half an hour. No paper is edited, no kernel written, nothing deposits, no tag is moved. It rides in this act as clause (6).
+
+---- [C] THE CORRIGENDUM, one line each, each of which the author may strike.
+(cl) The navigator's draft registration of 5 December for the search to the right of 1 said that neither seat had seen the control above height 445. The record held, since 14 November, relay data/b755_census_from_primes.txt: the route's roots at −23 to height 5,000, with one root of real part above 1 near height 651, named at OPEN_TRAILS :18410. The registration [Z] is amended: heights to 5,000 are a control, and the test set opens at 5,000.
+(cm) The navigator's keys of (R396) part 2 left sentences at the older standing of the stage count in The Instructions v5.1, Exhaustive Enumeration v3.2 and A Place to Stand v7.2, and left three citations of Titchmarsh's section 10.25 with no matching reference line (The Epstein Control Object, The Residue, Paths); b786's gates printed each. After whole reads of the four papers that carry the stage count the navigator has keyed them: thirty-eight keys in seven papers, in the navigator's queue for the next papers act.
+(cn) The navigator's draft order of 7 December on the Trivium vector said it might ride in an act or stand alone; by the author's choice on the card of 8 December (01:23Z) and this ruling it rides here as clause (6).
+(co) (R396) gave its block a phrase where the intake reads an hour, wrote its place clause and its holds clause out of the forms the handoff tool reads, named in its block a texts key the intake does not read, allowed a delete that named no branch, and in (5)(g) named one key that writes a read where six lines of its part 2 carry the word. b786's read of the ruling's misses (relay data/b786_misses.txt, items (1), (2), (3), (6) and (7)) holds each. This ruling takes the tools' forms at each of the five.
+
+---- [W] THE AUTHOR'S WORDS CARRIED BY THIS RULING, each with its time and how it arrived; the author strikes any entered wrongly.
+[W1] The act after b786 is the computing act. How it arrived: the author's answer at b786's root, "The computing act (Recommended)", 2026-12-08T18:37:20Z, as relay data/b786_author_answers.txt banks it; read there by the navigator at relay b753b5ad.
+[W2] The registered search for a zero of the control to the right of 1 is a computing clause of the next ruling that computes. How it arrived: chosen by paste on 5 December at 19:42, as the clause draft of that day records.
+[W3] The distance of the Trivium vector is computed afresh before any wording. How it arrived: the option "Order a fresh computation before wording" chosen on a decision card, 8 December 01:23Z; and, with the draft of this ruling shown, "The Trivium clause, to keep.", typed, 8 December 18:50Z.
+[W4] Independence pair by pair is returned to later, in full light, and nothing on it enters here. How it arrived: typed, 8 December 02:36Z.
+[W5] The reproduction of the Residue paper's table is the item of OPEN_TRAILS :20621, carried to the next act that computes by (R393)(10), (R395) and (R396)(9); the column at N = 200 in [M] is the navigator's addition. It and the amended registration [Z] were shown to the author with the draft of this ruling on 8 December at 18:45Z, and the reply of 18:50Z kept the Trivium clause by name and struck neither: INFERRED, and open to the author's strike.
