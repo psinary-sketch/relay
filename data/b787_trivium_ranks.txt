@@ -1,0 +1,58 @@
+b787 -- (R397)(6): THE DISTANCE OF THE TRIVIUM VECTOR UNDER STAGE ERRORS, COMPUTED AFRESH (tools/b787_trivium_ranks.py run, 2026-12-08T20:09:40Z)
+
+### under data/b787_registration_trivium.txt (part 2`s [T], committed alone at relay 70fcf1ee before this run); numpy 2.5.1; the rank
+### of the Gram matrix of the states, singular values counted above 1e-09 times the largest; beside each rank the least kept and
+### the largest dropped singular value over the largest (the margin). Seeds: numpy default_rng(seed), the stages drawn P, T, O.
+
+## WHAT THE SEAT HAD SEEN OF THESE RANKS BEFORE THIS RUN ((R397)(6); the registration`s own section): the figures [T](1) quotes from
+## the three papers, read in [T] alone; FINDINGS :6928 to :6948 at the papers` 84080af2. No rank of these states run by this seat before.
+
+## [C1] M1, B3, delta = 0.3, seeds 0 to 4 ((t6)): the 4 x 4 rank 4 and the 7 x 7 rank 4, or stop
+  seed 0: 4 x 4 rank 4 (kept 2.71e-04, dropped 0.00e+00) ; 7 x 7 rank 4 (kept 6.34e-04, dropped 2.45e-17) -- AS [T] SAYS
+  seed 1: 4 x 4 rank 4 (kept 2.70e-05, dropped 0.00e+00) ; 7 x 7 rank 4 (kept 5.01e-05, dropped 5.76e-17) -- AS [T] SAYS
+  seed 2: 4 x 4 rank 4 (kept 2.35e-03, dropped 0.00e+00) ; 7 x 7 rank 4 (kept 5.92e-03, dropped 3.45e-17) -- AS [T] SAYS
+  seed 3: 4 x 4 rank 4 (kept 2.70e-03, dropped 0.00e+00) ; 7 x 7 rank 4 (kept 5.74e-03, dropped 4.70e-17) -- AS [T] SAYS
+  seed 4: 4 x 4 rank 4 (kept 8.25e-09, dropped 0.00e+00) ; 7 x 7 rank 4 (kept 1.53e-08, dropped 1.09e-16) -- AS [T] SAYS
+  ### [C1] HOLDS: the instrument reproduces the paper
+
+## [C2] v with B1`s block O = {5, 6} set to zero, renormalised, M1, B1, delta = 0.3, seed 0 ((t4)): the 4 x 4 rank below 4
+  4 x 4 rank 3 (kept 2.73e-03, dropped 2.21e-19) ; 7 x 7 rank 3 -- ### [C2] HOLDS: the instrument returns a different verdict
+
+## [P1] M1, each block choice, each delta of five, seeds 0 to 19: the seven states have rank 4 (and the four, rank 4)
+  B1 delta 0.01: 7 x 7 ranks 44444444444444444444 ; 4 x 4 ranks 44444444444444444444 ; the least kept 1.26e-06, the largest dropped 7.16e-17
+  B1 delta 0.1 : 7 x 7 ranks 44444444444444444444 ; 4 x 4 ranks 44444444444444444444 ; the least kept 1.26e-04, the largest dropped 7.53e-17
+  B1 delta 0.3 : 7 x 7 ranks 44444444444444444444 ; 4 x 4 ranks 44444444444444444444 ; the least kept 1.16e-03, the largest dropped 9.90e-17
+  B1 delta 0.5 : 7 x 7 ranks 44444444444444444444 ; 4 x 4 ranks 44444444444444444444 ; the least kept 3.35e-03, the largest dropped 7.65e-17
+  B1 delta 1   : 7 x 7 ranks 44444444444444444444 ; 4 x 4 ranks 44444444444444444444 ; the least kept 1.61e-02, the largest dropped 1.13e-16
+  B2 delta 0.01: 7 x 7 ranks 44444444444444444444 ; 4 x 4 ranks 44444444444444444444 ; the least kept 2.55e-07, the largest dropped 7.07e-17
+  B2 delta 0.1 : 7 x 7 ranks 44444444444444444444 ; 4 x 4 ranks 44444444444444444444 ; the least kept 2.55e-05, the largest dropped 6.12e-17
+  B2 delta 0.3 : 7 x 7 ranks 44444444444444444444 ; 4 x 4 ranks 44444444444444444444 ; the least kept 2.31e-04, the largest dropped 7.72e-17
+  B2 delta 0.5 : 7 x 7 ranks 44444444444444444444 ; 4 x 4 ranks 44444444444444444444 ; the least kept 6.47e-04, the largest dropped 6.40e-17
+  B2 delta 1   : 7 x 7 ranks 44444444444444444444 ; 4 x 4 ranks 44444444444444444444 ; the least kept 2.68e-03, the largest dropped 1.01e-16
+  B3 delta 0.01: 7 x 7 ranks 44443444444444444434 ; 4 x 4 ranks 44443444444444444434 ; the least kept 1.04e-08, the largest dropped 3.62e-10
+  B3 delta 0.1 : 7 x 7 ranks 44444444444444444444 ; 4 x 4 ranks 44443444444444444444 ; the least kept 1.63e-09, the largest dropped 1.08e-16
+  B3 delta 0.3 : 7 x 7 ranks 44444444444444444444 ; 4 x 4 ranks 44444444444444444444 ; the least kept 1.53e-08, the largest dropped 1.50e-16
+  B3 delta 0.5 : 7 x 7 ranks 44444444444444444444 ; 4 x 4 ranks 44444444444444444444 ; the least kept 4.58e-08, the largest dropped 8.95e-17
+  B3 delta 1   : 7 x 7 ranks 44444444444444444444 ; 4 x 4 ranks 44444444444444444444 ; the least kept 2.40e-07, the largest dropped 8.96e-17
+  ### [P1] REFUTED: 298 of 300 cases rank 4 ; rank 7 in 0
+
+## [P2] M2, each block choice: the seven states have rank 3
+  B1: 7 x 7 rank 3 (kept 1.45e-01, dropped 4.63e-17) ; 4 x 4 rank 3
+  B2: 7 x 7 rank 3 (kept 1.42e-01, dropped 1.07e-16) ; 4 x 4 rank 3
+  B3: 7 x 7 rank 3 (kept 7.15e-02, dropped 2.24e-17) ; 4 x 4 rank 3
+  ### [P2] HELD
+
+## [P3] M3: the eight states (identity and E_0 to E_6) have rank 6, E_3 acting as the identity on v
+  rank 6 (kept 1.35e-02, dropped 4.39e-17) ; E_3 v-hat == v-hat exactly: True ; ### [P3] HELD
+
+## [P4] five vectors, complex standard normal by default_rng(101 to 105), coordinate 3 set to 0 ((t5)): the ranks of P1
+##      (delta 0.3, seeds 0 to 4, each block choice) and of P2 (each block choice) against v`s
+  seed 101: nonzero in every block True ; B1 P1 44444 P2 3 ; B2 P1 44444 P2 3 ; B3 P1 44444 P2 3 -- NOT MOVED
+  seed 102: nonzero in every block True ; B1 P1 44444 P2 3 ; B2 P1 44444 P2 3 ; B3 P1 44444 P2 3 -- NOT MOVED
+  seed 103: nonzero in every block True ; B1 P1 44444 P2 3 ; B2 P1 44444 P2 3 ; B3 P1 44444 P2 3 -- NOT MOVED
+  seed 104: nonzero in every block True ; B1 P1 44444 P2 3 ; B2 P1 44444 P2 3 ; B3 P1 44444 P2 3 -- NOT MOVED
+  seed 105: nonzero in every block True ; B1 P1 44444 P2 3 ; B2 P1 44444 P2 3 ; B3 P1 44444 P2 3 -- NOT MOVED
+  v itself: B1 P1 44444 P2 3 ; B2 P1 44444 P2 3 ; B3 P1 44444 P2 3
+  ### [P4] HELD: no rank moves under substitution
+
+### ### **THE TRIVIUM RANKS: C1 HOLDS ; C2 HOLDS ; P1 REFUTED ; P2 HELD ; P3 HELD ; P4 HELD ; 0.5 s.**
