@@ -155,9 +155,11 @@ def served(mode):
         # ### the file the item names (an earlier edition than this act's source where the item was carried): the dry of 17:41:33Z named
         # ### this act's source in its place, mended before the write
         named_f = re.match(HEAD_RX, OL[ln - 1]).group(1).split('/')[-1]
-        texts.append((k, ln, key, 'FACT ITEM AT :%d SERVED at b786 under `(R396)`(3)(d): the item names %s; the paper`s edition of this act, %s '
-                      '(from %s), is written by part 2`s key `%s` (PLACE-papers 8106ec79, the edition`s blob sha256 `%s`) and entered in the gated '
-                      'repository at %s on the author`s word of %s (relay `data/b786_put_%d.json`). The item`s line stands as written. (relay '
+        # ### the possessives by the typographic apostrophe, as :20782 writes them: the write of 17:42:45Z held on the backtick parity
+        # ### control (each line odd), the backtick possessives of the dry having summed even by chance
+        texts.append((k, ln, key, 'FACT ITEM AT :%d SERVED at b786 under `(R396)`(3)(d): the item names %s; the paper’s edition of this act, %s '
+                      '(from %s), is written by part 2’s key `%s` (PLACE-papers 8106ec79, the edition’s blob sha256 `%s`) and entered in the gated '
+                      'repository at %s on the author’s word of %s (relay `data/b786_put_%d.json`). The item’s line stands as written. (relay '
                       '`data/b786_waiting.txt :%s`)' % (ln, named_f, ed['edition'], ed['source'].split('/')[-1], key, ed['comp_sha'][:16],
                                                         e['commit']['sha'][:8], at, n, wl[0] if len(wl) == 1 else '?')))
     new_o = base_o + ''.join(NL + t + NL for _k, _l, _y, t in texts)
@@ -172,6 +174,8 @@ def served(mode):
     sc = C.screens()
     scr = sum(len(v) for v in C.screen_lines(app_all.split(NL), sc).values())
     ticks = [i + 1 for i, l in enumerate(app_all.split(NL)) if l.count('`') % 2]
+    poss = [i + 1 for i, l in enumerate(app_all.split(NL)) if re.search(r'`s\b', l)]
+    p_poss = bool(re.search(r'`s\b', 'the paper`s edition'))
     once = all(base_o.count(t) == 0 and new_o.count(t) == 1 for _k, _l, _y, t in texts)
     # ### planted: a key no edition applies, a line past the end, a line that is no fact item, each refused
     p1 = check([('OPP', items[0][1] if items else 1, 'W-OPP-99')], ED, SAFE, ANS, OL)[0][0]
@@ -190,6 +194,8 @@ def served(mode):
                len(ob), sum(1 for o in ob.values() if o['status'] == 'OPEN'), len(oa), sum(1 for o in oa.values() if o['status'] == 'OPEN'),
                moved or 'none'), not moved and set(oa) == set(ob)),
            ('each appended line`s backticks paired (odd: %s)' % (ticks or 'none'), not ticks),
+           ('no backtick possessive in an appended line (found: %s)' % (poss or 'none'), not poss),
+           ('PLANTED: a backtick possessive found by the possessive arm', p_poss),
            ('each text entered one time, absent at HEAD', once),
            ('OPEN_TRAILS` bytes a prefix (%d to %d lines)' % (len(OL) - 1, len(NO) - 1), new_o.startswith(base_o)),
            ('the author`s identifiers, the account and a host`s address in the appended text: %d (%d read, never printed)' % (idn, len(I)),
