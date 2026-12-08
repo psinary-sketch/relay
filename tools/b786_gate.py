@@ -53,6 +53,7 @@ import b775_safe_leanmap as LM    # noqa: E402
 import b775_safe_papermap as PM   # noqa: E402
 import b779_gate as BG            # noqa: E402
 import b786_worklist as K         # noqa: E402
+import b786_refcompare as RF      # noqa: E402
 
 NL = '\n'
 ROOT = 'D:/'
@@ -323,7 +324,7 @@ def check(key, bank):
             '%d, listed for the seat`s read; one whose count names nothing is an item' % (
                 sum(1 for x in cl if x[1] == 'HEADING'), sum(1 for x in cl if x[1] == 'LEAD-IN'), len(cc))]
     more += ['    :%d | %s | %s | %s' % (i, kd, ', '.join(cw), w[:200]) for i, kd, w, cw in cc]
-    sd, nref = BG.said_lines(text)
+    sd, nref = BG.said_lines(RF.bulleted(text)[0])   # ### b786: A Place to Stand's References are paragraphs, read in their own form (tools/b786_refcompare.py bulleted)
     sv = [x for x in sd if x[4]]
     sn = [x for x in sd if x[5] and x[3] != 'READ WHOLE']
     more += ['## b782`s (6)(c), carried: EACH SENTENCE OF THE BODY NAMING THE AUTHORS OF A REFERENCE LINE, BESIDE WHAT THE LINE SAYS WAS READ, for the seat`s read (a '

@@ -110,8 +110,29 @@ def bib_lines(bib, auth):
     return [i for i, l in enumerate(bib.split(NL), 1) if all(re.search(r'(?<![\w])%s(?![\w])' % re.escape(a), l) for a in auth)]
 
 
+def bulleted(text):
+    """b786: an edition whose References section holds no line opening '- ' (A Place to Stand writes each reference as a paragraph) is read
+    in its own form, as b781 read it (tools/b781_gate.py :106, "each non-blank paragraph line after the heading '## References'"): on a copy,
+    each non-blank line of the section not opening '#' takes '- ' before it, every line number kept. Returns (the copy, the lines so read);
+    an edition with a bulleted section, or none, is returned unchanged with 0. The kept comparison (RC) is not edited."""
+    i0, R = RC.references(text)
+    if i0 is None or R:
+        return text, 0
+    L = text.split(NL)
+    lv0 = len(RC.H.match(L[i0 - 1]).group(1))
+    n = 0
+    for i in range(i0, len(L)):
+        m = RC.H.match(L[i])
+        if m and len(m.group(1)) <= lv0:
+            break
+        if L[i].strip() and not L[i].startswith('#'):
+            L[i] = '- ' + L[i]
+            n += 1
+    return NL.join(L), n
+
+
 def hist_lines(text):
-    _i0, R = RC.references(text)
+    _i0, R = RC.references(bulleted(text)[0])
     return [(r['ln'], RC.opening(r['line'], 7)) for r in R if HIST in r['line'].lower()]
 
 
@@ -142,12 +163,21 @@ def run(mode):
     srows, sread = source_rows()
     case(len(srows) > 100, 'the relay`s source banks read: %d rows over %d banks' % (len(srows), len(sread)))
     banks = RC.Banks(ACT, K.PP)
-    papers, table = [], []
+    papers, table, own = [], [], []
+    pb = '# P\n\nBody.\n\n## References\n\nAlpha, A. (1901). A work. Read whole.\n\nBeta, B. (1902). Another. Not read.\n\n## Glossary\n\nx\n'
+    pbt, pbn = bulleted(pb)
+    case(pbn == 2 and [r['ln'] for r in RC.references(pbt)[1]] == [7, 9] and pbt.split(NL)[12] == 'x' and bulleted(pbt) == (pbt, 0)
+         and bulleted('# P\n\n## References\n\n- A. B, x. Read whole.\n') == ('# P\n\n## References\n\n- A. B, x. Read whole.\n', 0),
+         'PLANTED: a References section of two paragraphs read as two lines at :7 and :9, the next heading`s section untouched ; a bulleted '
+         'section unchanged')
     for e, title in zip(eds, TITLES):
         t = at_head(e['edition'])
         case(t is not None and sha(t).startswith(e['comp_sha'][:16]), '%s at the papers` HEAD at the editions bank`s digest (after (6))' % e['edition'])
         if t is None:
             continue
+        t, nbul = bulleted(t)
+        if nbul:
+            own.append('%s: ITS REFERENCES ARE PARAGRAPHS, READ IN THEIR OWN FORM (b781`s reading): %d LINES' % (e['edition'], nbul))
         pr = [(act, rl, x) for act, rl, x in laid if pairs(x, title, e['edition'])]
         if len(pr) > 1:
             # ### b784's reading, a case b782's (7) did not meet (none of its six paired): the lines that pair are one paper's map across the
@@ -210,7 +240,8 @@ def run(mode):
            '### exists, is not an item. [W11]: a line "Not read; named for the history" is printed once.', '',
            '## THE MAPS READ'] + ['  ' + m for m in mapread] + ['', '## EACH EDITION BESIDE THE MAP LINES (a line pairs where every word of its '
                                                                      'label stands in the edition`s title or stem)'] + table + [
-           '', '## THE SOURCE BANKS READ: ' + ' ; '.join(sread), '']
+           '', '## THE SOURCE BANKS READ: ' + ' ; '.join(sread),
+           '## THE EDITIONS READ IN THEIR OWN FORM (b786): ' + (' ; '.join(own) or 'NONE'), '']
     tot = dict(rows=0, agrees=0, differs=0, notmap=0, works_none=0, unnamed=0, hist=0, read_notmap=0, rowless=0)
     per = []
     for e, title, mp, res, t, pr in papers:
