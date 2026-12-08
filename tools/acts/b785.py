@@ -1231,7 +1231,24 @@ def _gwb_ok(S):
 # ### READFIRST_NEEDLES = __import__('standing.carry', ...).Carried('b783`s READFIRST_NEEDLES')
 # ### CARRIED STUB (tools/standing/carry.py v1.34.0): statement READFIRST_NEEDLES; it carried an act ordinal or the read-first needles
 # ### CARRIED STUB (tools/standing/carry.py v1.34.0): statement READFIRST_NEEDLES; it carried an act ordinal or the read-first needles
-READFIRST_NEEDLES = __import__('standing.carry', fromlist=['Carried']).Carried('b785`s READFIRST_NEEDLES')
+# ### b785, Component 5 (the Edit tool, 2026-12-08, the carried stub found by the probe of standing-a2, which stopped on it after
+# ### 00:31:00Z, as b783's and b775's did): the stub replaced, one needle for each item of the ferry's read-first list
+# ### (data/b785_ferry.txt :99), in its order, as data/b785_readfirst.txt :13-:23 holds them (written by tools/standing/readfirst.py at step
+# ### zero from data/b785_readfirst_rows.json; read by the Read tool at :1-:37, counted first), each row by its opening up to its first bar
+# ### (b766's form); the act's own rows (:26-:36) read by the heading the arm reads beside them. The carried stub's line was:
+# ### READFIRST_NEEDLES = __import__('standing.carry', ...).Carried('b785`s READFIRST_NEEDLES')
+READFIRST_NEEDLES = (
+    'relay data/b784_closing.txt |',
+    'relay data/b784_author_answers.txt |',
+    'relay data/b784_defects.txt |',
+    'relay data/b784_events.txt |',
+    'relay data/b784_misses.txt |',
+    'relay data/b783_closing.txt |',
+    'relay data/b783_steps.json |',
+    'relay data/b783_price.json |',
+    'PLACE-papers OPEN_TRAILS.md, REGISTRY.md, FINDINGS.md, ERRATA.md and BIBLIOGRAPHY.md at each line (R395) or a block names |',
+    'SIDE-explicit-formula at v0.48 (3ab82ec1) |',
+    'SIDE-lv-conservation at v0.16.0 (836ec050) and SIDE-kernel at v1.10 (96a474d5) |')
 #⟪END⟫
 #⟪SECTION checks 11⟫
 CLOSING_SECTIONS = ('CORRIGENDUM ((R395)(1)-(2))',   # ### the template's heading (closing.tpl :389), not the ferry's numbering
