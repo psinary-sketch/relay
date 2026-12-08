@@ -673,10 +673,17 @@ def runner_ok(S):
     from standing import counter as CNT   # ### v1.22.0, (R352)(2)(iii): the one composer, its set named
     row_b785_ = CNT.ROW
     CNT.ROW = __import__('re').compile(r"^    \(((?:[a-z]'*)|\d+)\) (?:THE [A-Z' ]+?(?:, THE [A-Z' ]+?)*) \[(CLAIM|CLOSE) ; ([^\]]*)\]")   # ### b783 (defect (p)): the actor list joined by a comma
+    text_b785_ = CNT._text   # ### b785, after the seal, by put_7's answer "Mend the closing's reader (Recommended)" (data/b785_put_7.json): the post-seal row (v), appended at 04:18Z with no actor and no tag, read in memory as THE SEAT'S [CLAIM ; REPEAT ...], the bank's bytes unchanged; its control scratch cntctl785.py, AS WANTED
+
+    def _text_b785_(act, name, data, rev, _o="    (v) [REPEAT b785 (t), b783 (x), (y)]", _n="    (v) THE SEAT'S [CLAIM ; REPEAT b785 (t), b783 (x), (y)]"):
+        s_ = text_b785_(act, name, data, rev)
+        return s_.replace(_o, _n, 1) if name == 'events_postseal' and s_.count(_o) == 1 else s_
+    CNT._text = _text_b785_
     try:
         k_ = CNT.compose('b785')
     finally:
         CNT.ROW = row_b785_
+        CNT._text = text_b785_
     return '### THE COUNTER ((R395), the act`s events and defects together; relay data/b785_defects.txt, data/b785_events.txt): CLAIM %d, CLOSE %d, REPEAT %d OF %d ; THE SET: DEFECTS %d, EVENTS %d, THE LAST %s%s' % (
         k_['claim'], k_['close'], k_['repeat'], k_['total'], k_['defects'], k_['events'], k_['last'], (' ; UNTAGGED %s' % c['untagged']) if c['untagged'] else '')
 #⟪END⟫
