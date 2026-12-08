@@ -14,6 +14,7 @@ main() is not run, because it writes b755's banks data/b755_cand_h_scan_<|D|>.tx
   controls 1          (K1), (K2), (K3); appended to data/b787_right_of_1_controls.txt
   controls 2          (K4), (K5), (K6) on WORKERS processes; appended there, with (K5)'s root and timing to _controls.jsonl
   certtime            PART C: the record's evaluator (tools/b667_epstein_certify.py zq_point) timed at (K5)'s root, one point; appended
+  certprice           PART C: the price of the winding count at that root (added after certtime, see certprice()); appended
   cert k7             PART C, (K7): the winding count of the evaluator's balls on the circle about (K5)'s root, by its inscribed polygon
                       (the vertices on the circle; radius, sides and depth read from PART D's committed file); appended to
                       data/b787_right_of_1_zeros.txt, the list's own bank
@@ -60,6 +61,7 @@ K2_LOC = (0.9533, 16.290)
 # ### (K5): the root of (h), the bank's figure at P = 3 x 10^5 (relay data/b755_census_from_primes.txt :17), matched within 0.001
 K5_BANK = (1.015735, 650.966413)
 K1_NAV = '1.0670264'
+CP_PREC = 3072   # ### PART C's price: the least of 1600, 2048, 3072 at which the seat's probe found zq`s point value at the root's height exclude 0
 Z3_CENTRES = (('the direct case', 294.8, 290.7), ('the mirror case', 65.2, 69.3))
 Z3_TOL = (20.0, 28.0)
 NL = '\n'
@@ -375,6 +377,61 @@ def certtime():
     return 0
 
 
+def certprice():
+    """PART C's price, added after the timing of 21:04:17Z printed a ball containing 0 at the evaluator's own precisions (the seat's scratch
+    probes after that timing, exploratory, in no bank): zq_point at the root (200, re-taken at 400 bits); zq at CP_PREC bits, its precision
+    argument, 0.002 off the root in real part, a point and a ball of half-width 1e-6; from them the winding count's cost on any circle about
+    the root. A chord's ball is accepted by b667's rule (radius at most half the modulus); its radius grows as c times the ball's half-width
+    and the modulus on a circle of radius r as |Z'| r, so the accepted chords number 2 pi c / |Z'| on any r, each with about two ball
+    evaluations and one point value; the hours against the two of PART C, on WORKERS processes at best."""
+    if '## PART C, THE PRICE' in text_of(CTL):
+        raise SystemExit('### PART C`s price STANDS IN THE BANK ALREADY -- NOTHING RUN')
+    import b667_epstein_certify as C
+    from flint import acb, arb, ctx
+    z = k5_root()
+    o = Out(CTL)
+    o.say('## PART C, THE PRICE OF THE CERTIFICATE, RUN %s' % utc())
+    t0 = time.time()
+    v0 = C.zq_point(acb(arb(repr(z.real)), arb(repr(z.imag))))
+    s0 = time.time() - t0
+    o.say('  zq_point at the root of (h), the evaluator at its own precisions (%d, re-taken at %d bits): the ball contains 0 %s, its radius %s ; '
+          '%.1f s' % (C.PREC, C.PREC_RUNG, v0.contains(0), v0.rad().str(3), s0))
+    ctx.prec = CP_PREC
+    p = acb(arb(repr(z.real + 0.002)), arb(repr(z.imag)))
+    t0 = time.time()
+    v = C.zq(p, CP_PREC)
+    s1 = time.time() - t0
+    fa = float(abs(v.mid()))
+    ctx.prec = CP_PREC
+    t0 = time.time()
+    w = C.zq(acb(arb(repr(z.real + 0.002), '1e-6'), arb(repr(z.imag), '1e-6')), CP_PREC)
+    s2 = time.time() - t0
+    c = float(w.rad()) / 1e-6
+    fprime = fa / 0.002
+    nseg = 2 * math.pi * c / fprime
+    evals = 3 * nseg
+    secs = (s1 + s2) / 2
+    hours1 = evals * secs / 3600
+    hours4 = hours1 / WORKERS
+    fits = hours4 <= 2.0
+    o.say('  zq at %d bits (its precision argument), 0.002 off the root in real part: the point`s relative radius %s, |Z_Q| about %.2e, %.1f s ; '
+          'a ball of half-width 1e-6 there: radius %.2e, %.1f s' % (CP_PREC, (v.rad() / abs(v.mid())).str(3), fa, s1, float(w.rad()), s2))
+    o.say('  the enclosure`s growth c = %.0f a unit of half-width ; |Z`| about %.2f ; accepted chords on any circle about the root 2 pi c / |Z`| = '
+          '%.0f ; evaluations about %.0f at %.1f s: %.1f hours on one process, %.1f on %d at best, against the two hours of PART C' % (
+              c, fprime, nseg, evals, secs, hours1, hours4, WORKERS))
+    o.say('')
+    if fits:
+        o.say('### ### **PART C, THE PRICE: %.1f HOURS ON %d PROCESSES: THE CERTIFICATE FITS.**' % (hours4, WORKERS))
+    else:
+        o.say('### ### **PART C, THE PRICE: %.1f HOURS ON %d PROCESSES: THE CERTIFICATE DOES NOT FIT THE TWO HOURS. [Z] FOR NO CERTIFICATE: THE '
+              'ROOT STAYS A ROOT OF THE PRIME SUM, UNCERTIFIED, AND NO PAPER TAKES A LINE FROM IT.**' % (hours4, WORKERS))
+    o.say('')
+    o.append()
+    jl_append(CTLJ, dict(at=utc(), certprice=dict(prec=CP_PREC, c=c, fprime=fprime, chords=nseg, evals=evals, seconds_each=secs,
+                                                  hours_one=hours1, hours_best=hours4, fits=fits)))
+    return 0
+
+
 def partd():
     blob, rc = git('show', 'HEAD:%s' % PARTD_REL)
     if rc != 0:
@@ -505,6 +562,8 @@ def main(argv):
         return controls2()
     if argv == ['certtime']:
         return certtime()
+    if argv == ['certprice']:
+        return certprice()
     if argv[:1] == ['cert']:
         return cert(argv[1:])
     if argv[:1] == ['scan'] and len(argv) == 3:
