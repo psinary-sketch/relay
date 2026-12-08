@@ -546,8 +546,13 @@ def scan(H0, H1):
         r['pieces'], NWORK, r['seeds'], len(rows), len(ge1), r['s_scan'], r['s_newton'], (r['s_scan'] + r['s_newton']) / r['units']))
     for x in rows:
         z = complex(*x['root'])
-        o.say('    [%s] %s ; arguments %.1f and %.1f degrees ; %s%s' % (
-            x['key'], shown(z), x['a2'], x['a3'], x['case'] or 'NEITHER CASE OF (Z3)', '' if z.real >= 1 else ' (real part under 1, not scored)'))
+        line = '    [%s] %s ; arguments %.1f and %.1f degrees ; %s%s' % (
+            x['key'], shown(z), x['a2'], x['a3'], x['case'] or 'NEITHER CASE OF (Z3)', '' if z.real >= 1 else ' (real part under 1, not scored)')
+        # ### mended after segment 1 (21:09:10Z): a root under real part 1 goes to the bank alone, not to the console; the bank's rows unchanged
+        if z.real >= 1:
+            o.say(line)
+        else:
+            o.lines.append(line)
     o.say('### ### **SEGMENT %d [%d, %d): ROOTS WITH REAL PART 1 OR MORE %d.**' % (len(segs) + 1, H0, H1, len(ge1)))
     o.say('')
     o.append()
