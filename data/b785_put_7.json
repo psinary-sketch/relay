@@ -1,0 +1,26 @@
+{
+ "act": "b785",
+ "at": "2026-12-08T06:16:18Z",
+ "composed": "check_hand over each question, entry_unbacked over each option",
+ "questions": [
+  {
+   "header": "Closing [25]",
+   "multiSelect": false,
+   "question": "Step [25] of b785's close is refused: the closing stops on the counter, which reads the post-seal defect row (v) as untagged (data/b785_events_postseal.txt :8). That row was appended at 04:18Z as \"(v) [REPEAT b785 (t), b783 (x), (y)]\", with no actor and no CLAIM or CLOSE, where the counter wants \"THE <ACTOR>'S [CLAIM ; ...]\" (tools/standing/counter.py :20). The bank is pushed in that form at relay 964cb2ca, so a rewrite of the row is refused by pushcheck. Steps [1] to [24] are done: the root d89d331f, both remotes pushed (relay 964cb2ca, PLACE-papers 6b77fa51), the scores 2 of 8 held. How does the close go on?",
+   "options": [
+    {
+     "label": "Mend the closing's reader (Recommended)",
+     "description": "In the act module's counter override alone (tools/acts/b785.py :672-:681, where b783 widened the same pattern for its own act), the row (v) read in memory as THE SEAT'S [CLAIM ; REPEAT ...], the bank's bytes unchanged. A planted control first: the bank as it stands reads 22 defects with (v), and a second untagged row is still refused. Committed before the run, then the closing and its push. It is a second change to the sealed act module, the same file that already fails S3 and G-SEAL-HASHES. No standing tool is changed."
+    },
+    {
+     "label": "Hold the act at [25]",
+     "description": "Nothing more is written. The act stands closed through [24], pushed at relay 964cb2ca and PLACE-papers 6b77fa51, its root d89d331f, its scores printed. The closing and its push move to the next act, under its ruling."
+    },
+    {
+     "label": "Another route",
+     "description": "The author names the route in the answer's own words."
+    }
+   ]
+  }
+ ]
+}
