@@ -216,7 +216,7 @@ def ledgers(mode):
                len(ob), sum(1 for o in ob.values() if o['status'] == 'OPEN'), len(oa), sum(1 for o in oa.values() if o['status'] == 'OPEN'),
                moved or 'none'), not moved and set(oa) == set(ob)),
            ('each section 14 row four pipes unescaped, three cells (otherwise: %s)' % (pipes or 'none'), not pipes),
-           ('PLANTED: a row of five pipes refused by the pipe count', p_pipes is False),
+           ('PLANTED: a row of five pipes refused by the pipe count', p_pipes is True),   # ### mended before the write: the first dry (13:57:05Z) wanted False, the predicate inverted
            ('each appended line`s backticks paired (odd: %s)' % (ticks or 'none'), not ticks),
            ('each text entered one time, absent at HEAD', once),
            ('BIBLIOGRAPHY`s lines at HEAD unchanged around the new row, OPEN_TRAILS` bytes a prefix (%d to %d ; %d to %d lines)' % (
