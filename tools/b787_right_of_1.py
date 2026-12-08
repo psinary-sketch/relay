@@ -48,6 +48,7 @@ SIG = [round(0.98 + 0.01 * j, 2) for j in range(33)]
 STEP = 0.01
 PIECE, OVER, CHUNK = 25000, 5, 2000
 WORKERS = 4
+NWORK = WORKERS
 HOLD_MB, WORKER_MB = 2560, 150
 CTL, CTLJ = os.path.join(DATA, 'b787_right_of_1_controls.txt'), os.path.join(DATA, 'b787_right_of_1_controls.jsonl')
 SCAN, SCANJ = os.path.join(DATA, 'b787_right_of_1_scan.txt'), os.path.join(DATA, 'b787_right_of_1_scan.jsonl')
@@ -200,13 +201,18 @@ def route(pool, H0, H1, drop2=False):
 
 
 def pool_or_stop(o):
+    # ### mended after the refusal of 20:55:07Z (3154 MB against 3160 for four): the processes are as many as the free memory allows above
+    # ### the hold, WORKER_MB each, at most WORKERS and at least 2
+    global NWORK
     fm = free_mb()
-    o.say('### free memory %s MB before the pool of %d processes (hold %d MB, %d MB a process allowed)' % (fm, WORKERS, HOLD_MB, WORKER_MB))
-    if fm is None or fm < HOLD_MB + WORKERS * WORKER_MB:
-        o.say('### ### **THE POOL NOT STARTED: FREE MEMORY UNDER THE HOLD AND THE PROCESSES -- NOTHING RUN.**')
+    n = min(WORKERS, (fm - HOLD_MB) // WORKER_MB) if fm is not None else 0
+    o.say('### free memory %s MB before the pool (hold %d MB, %d MB a process allowed): %d processes' % (fm, HOLD_MB, WORKER_MB, max(n, 0)))
+    if n < 2:
+        o.say('### ### **THE POOL NOT STARTED: FREE MEMORY UNDER THE HOLD AND TWO PROCESSES -- NOTHING RUN.**')
         o.append()
         raise SystemExit(1)
-    return mpr.Pool(WORKERS)
+    NWORK = n
+    return mpr.Pool(n)
 
 
 # ### ---------------------------------------------------------------- the controls
@@ -275,7 +281,8 @@ def controls2():
     t = text_of(CTL)
     if '(K1) TO (K3): (K1) PRINTED ; (K2) HOLDS ; (K3) HOLDS ; ALL AS WANTED' not in t:
         raise SystemExit('### (K1) to (K3) not banked as holding -- NOTHING RUN')
-    if '## PART B, (K4) TO (K6)' in t:
+    # ### mended after the refusal of 20:55:07Z: the guard reads the verdict line, which a refused pool does not write
+    if '### ### **PART B, (K4) TO (K6):' in t:
         raise SystemExit('### (K4) to (K6) STAND IN THE BANK ALREADY -- NOTHING RUN')
     o = Out(CTL)
     o.say('## PART B, (K4) TO (K6), RUN %s' % utc())
@@ -301,7 +308,7 @@ def controls2():
         o.say('  (K5) the new mode over heights 445 to 5,000 (%d pieces on %d processes, minima %d): roots %d ; with real part 1 or more %d (%s) ; '
               'within 0.001 of the bank`s figure (data/b755_census_from_primes.txt :17) in each coordinate: %d, the differences %s ; scan %.0f s, '
               'Newton %.0f s: %.4f s per unit of height ; %s' % (
-                  c['pieces'], WORKERS, c['seeds'], len(c['roots']), len(ge1), '; '.join(shown(z) for z in ge1) or 'none', len(hit),
+                  c['pieces'], NWORK, c['seeds'], len(c['roots']), len(ge1), '; '.join(shown(z) for z in ge1) or 'none', len(hit),
                   ('%.1e and %.1e' % (abs(hit[0].real - K5_BANK[0]), abs(hit[0].imag - K5_BANK[1]))) if hit else '-',
                   c['s_scan'], c['s_newton'], rate, 'HOLDS' if ok5 else 'FAILS'))
         # ### (K6)
@@ -316,7 +323,7 @@ def controls2():
         else:
             o.say('  (K6) no root of (h) to read: FAILS')
         jl_append(CTLJ, dict(at=utc(), k5_root=[hit[0].real, hit[0].imag] if hit else None, k5_seconds=secs, k5_units=c['units'],
-                             k5_seconds_per_unit=rate, workers=WORKERS, k5_roots_ge1=len(ge1), k4_differ=ok4, k6_case=case))
+                             k5_seconds_per_unit=rate, workers=NWORK, k5_roots_ge1=len(ge1), k4_differ=ok4, k6_case=case))
     finally:
         pool.close()
         pool.join()
@@ -479,7 +486,7 @@ def scan(H0, H1):
         rows.append(dict(key=key, root=[z.real, z.imag], a2=a2, a3=a3, case=z3_case(a2, a3)))
     ge1 = [x for x in rows if x['root'][0] >= 1]
     o.say('  pieces %d on %d processes, minima %d ; roots %d, with real part 1 or more %d ; scan %.0f s, Newton %.0f s, %.4f s per unit' % (
-        r['pieces'], WORKERS, r['seeds'], len(rows), len(ge1), r['s_scan'], r['s_newton'], (r['s_scan'] + r['s_newton']) / r['units']))
+        r['pieces'], NWORK, r['seeds'], len(rows), len(ge1), r['s_scan'], r['s_newton'], (r['s_scan'] + r['s_newton']) / r['units']))
     for x in rows:
         z = complex(*x['root'])
         o.say('    [%s] %s ; arguments %.1f and %.1f degrees ; %s%s' % (
@@ -487,7 +494,7 @@ def scan(H0, H1):
     o.say('### ### **SEGMENT %d [%d, %d): ROOTS WITH REAL PART 1 OR MORE %d.**' % (len(segs) + 1, H0, H1, len(ge1)))
     o.say('')
     o.append()
-    jl_append(SCANJ, dict(at=utc(), H0=H0, H1=H1, roots=rows, seconds=r['s_scan'] + r['s_newton'], seeds=r['seeds']))
+    jl_append(SCANJ, dict(at=utc(), H0=H0, H1=H1, roots=rows, seconds=r['s_scan'] + r['s_newton'], seeds=r['seeds'], workers=NWORK))
     return 0
 
 
