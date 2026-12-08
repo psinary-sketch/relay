@@ -1,0 +1,26 @@
+{
+ "act": "b785",
+ "at": "2026-12-08T02:23:41Z",
+ "composed": "check_hand over each question, entry_unbacked over each option",
+ "questions": [
+  {
+   "header": "Probe banks",
+   "multiSelect": false,
+   "question": "Before b785's lock the relay push is refused, and the lock waits on it (the root's dry wants HEAD at the remote's main). I committed the ten probe banks (data/b785_probe_<part>.txt) at relay bd4ed913, df20b05e and 42d149bf, and five of them were pushed at efcd5622 (01:42Z). The lock refuses while any probe output is tracked (tools/standing/probes.py, (R344) N4), so I took the ten out of the index at 62f0b451, each kept byte for byte and untracked. But pushcheck refuses any removal of a pushed bank (tools/standing/pushcheck.py rewritten(), a removal always refused), so every relay push from here is refused. Separately, the gate's run wrote data/b785_closing_dry.txt again whole; b783's v1.40.7 list of banks written whole before the lock reads that one apart once the act banks its own list (b783's tools/b783_wholebanks.py, carried). The lock's hour, 02:51:23Z, passes either way. Which way?",
+   "options": [
+    {
+     "label": "Repair pushcheck (Recommended)",
+     "description": "A standing repair v1.40.9, its planted control committed before it: pushcheck reads the removal of a probe path (probes.is_probe) apart, a probe being no bank of the close; one row amends the list of (3)(e). The whole-banks list ported from b783's tool for the closing dry-run bank. Then the push, the root's dry and the lock."
+    },
+    {
+     "label": "Re-track five, repair lock",
+     "description": "The five pushed probe banks added back to the index; the lock gate's probe refusal (tools/standing/probes.py) repaired as v1.40.9, its planted control first, to pass a probe bank pushed before the lock; one row amends the list of (3)(e). The whole-banks list ported as in the first option."
+    },
+    {
+     "label": "Stop before the lock",
+     "description": "Nothing more is written at b785: the act stands at relay 62f0b451, unlocked and unpushed past efcd5622, the close carried to the next act with this question and its defect."
+    }
+   ]
+  }
+ ]
+}

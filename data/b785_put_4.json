@@ -1,0 +1,22 @@
+{
+ "act": "b785",
+ "at": "2026-12-08T02:32:56Z",
+ "composed": "check_hand over each question, entry_unbacked over each option",
+ "questions": [
+  {
+   "header": "Late repair",
+   "multiSelect": false,
+   "question": "Your answer \"Repair pushcheck\" (data/b785_put_3.json, 02:27:51Z) leaves b785's lock refused as it stands. The lock gate refuses any commit touching tools/standing/ at or after the act's first gate commit (tools/b378_lockgate.py :236, repaircommits.after_gate, (R358)(3)(iii)). b785's gate was committed at relay 980c41f6, so v1.40.9 would land late. b783 lifted that reading for its two named repairs by your word (data/b783_amendments.json row 3), in the act module's lock-gate override. b785's module carries that override naming b783's two commits, so it lifts nothing here. Your word at b783 also held that a further refusal of the same kind before the lock would hold the act at its gate for the next ruling; that word bound b783, and (R395) sets no such rule. Nothing has been written since your answer except its bank. Which way?",
+   "options": [
+    {
+     "label": "Lift for v1.40.9 (Recommended)",
+     "description": "One amendment row banks both answers. The repair v1.40.9, as answered, with its planted control committed first. The late-repair reading lifted in the act module's override for the v1.40.9 commit alone, named; every other late standing commit is still refused, and a planted one is shown refused. The list of (3)(e) amended by one row. The whole-banks list ported from b783's tool. Then the push, the root's dry and the lock."
+    },
+    {
+     "label": "Stop before the lock",
+     "description": "Nothing more is written at b785 but the events and defects rows: the act stands at relay 62f0b451, unlocked, unpushed past efcd5622. The close is carried to the next act with both questions and their defects."
+    }
+   ]
+  }
+ ]
+}

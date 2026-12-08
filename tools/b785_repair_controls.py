@@ -13,6 +13,7 @@ beneath a head naming the key and both commits; nothing else is written. The rep
 parent, read and printed.
 
   python -X utf8 -u tools/b785_repair_controls.py ROUTE <before> <after|WORKTREE> [--bank]
+  python -X utf8 -u tools/b785_repair_controls.py PUSH9 <before> <after|WORKTREE> [--bank]   (v1.40.9, amendment row 2: the removal of a probe path)
 
 (R395) names no repair key; the key is the row's name in the price table ((2) route).
 """
@@ -220,7 +221,94 @@ def control_route(before, after):
     return L, res.get('BEFORE') == 'FAULT' and res.get('AFTER') == 'CLEAN'
 
 
-CONTROLS = dict(ROUTE=control_route)
+# ================================================================================ [PUSH9] THE REMOVAL OF A PROBE PATH FROM THE INDEX, v1.40.9
+# ### b785, Component 5 (the Edit tool, 2026-12-08): the repair on the author's answers of 2026-12-08T02:27:51.440Z and 02:36:50.738Z
+# ### (data/b785_amendments.json row 2; defect (s)): pushcheck reads apart the removal of a probe path of the act (standing/probes.py is_probe),
+# ### a probe being no bank of the close and kept untracked by the lock gate ((R344) N4); every other removal, a probe rewritten, and every
+# ### rewrite of a pushed bank read as before, each planted. PUSH7's frame (tools/b783_repair_controls.py :340-:405) carried, its fixtures set to
+# ### removals. Committed before the repair is written.
+PUSH9_PATHS = ('tools/standing/pushcheck.py', 'tools/standing/probes.py', 'tools/standing/VERSION', 'data/act_current.json')
+PUSH9_VERSION = 'v1.40.9'
+PUSH9_PROBE = r'''
+import json, os, sys
+snap = sys.argv[1]
+S = os.path.join(snap, 'tools', 'standing')
+p = os.path.join(S, 'pushcheck.py')
+pc = dict(__file__=p, __name__='probe_pushcheck')
+exec(compile(open(p, encoding='utf-8').read(), p, 'exec'), pc)
+class R(object):
+    def __init__(s, rc=0, out=''):
+        s.returncode, s.stdout = rc, out
+FIX = {}
+def fake_git(repo, *a):
+    if a and a[0] == 'rev-parse':
+        return R(0, 'x')
+    if a and a[0] == 'diff':
+        return R(0, '\n'.join('%s\t%s' % sp for sp in FIX['status']))
+    if a and a[0] == 'ls-tree':
+        rev = [x for x in a[1:] if not x.startswith('-') and x != 'data/'][0]
+        return R(0, '\n'.join(sorted(q for r_, q in FIX['blobs'] if r_ == rev)))
+    return R(1, '')
+class FakeSP(object):
+    @staticmethod
+    def run(cmd, **k):
+        rev, path = cmd[4].split(':', 1)
+        b = FIX['blobs'].get((rev, path))
+        return R(0 if b is not None else 128, b if b is not None else b'')
+pc['_git'] = fake_git
+pc['subprocess'] = FakeSP
+F = 'data/b785_registration_2026-12-07.txt'
+J = 'data/b785_whole_banks.json'
+PA, PB2, PL = 'data/b785_probe_act.txt', 'data/b785_probe_standing-b2a.txt', 'data/b785_probe_planted-part.txt'
+G, E = 'data/b785_reg_gate.txt', 'data/b785_events.txt'
+P1, P2 = b'the bank as pushed\nrow\n', b'the bank written again\nrow\n'
+CASES = [('probe_removed', [('D', PA)], {('B', PA): P1}),
+         ('probe_of_a_current_part_removed', [('D', PB2)], {('B', PB2): P1}),
+         ('probe_rewritten', [('M', PA)], {('B', PA): P1, ('H', PA): P2}),
+         ('bank_removed', [('D', G)], {('B', G): P1}),
+         ('another_acts_probe_removed', [('D', 'data/b784_probe_act.txt')], {('B', 'data/b784_probe_act.txt'): P1}),
+         ('probe_name_in_a_subfolder_removed', [('D', 'data/x/b785_probe_act.txt')], {('B', 'data/x/b785_probe_act.txt'): P1}),
+         ('probe_of_no_part_removed', [('D', PL)], {('B', PL): P1}),
+         ('events_removed', [('D', E)], {('B', E): P1}),
+         ('events_rewritten', [('M', E)], {('B', E): P1, ('H', E): P2}),
+         ('events_appended', [('M', E)], {('B', E): P1, ('H', E): P1 + b'one more row\n'}),
+         ('face_rewritten_unlocked', [('M', F)], {('B', F): P1, ('H', F): P2}),
+         ('listed_rewritten_unlocked', [('M', G)], {('B', G): P1, ('H', G): P2, ('B', F): P1, ('H', F): P1, ('H', J): json.dumps(dict(whole=[G])).encode('utf-8')})]
+push = {}
+for name, st, blobs in CASES:
+    FIX['status'], FIX['blobs'] = st, blobs
+    push[name] = st[0][1] in pc['rewritten']('R', 'b785', 'B', 'H')
+print(json.dumps(dict(push=push, probe_path='probe_path' in pc)))
+'''
+PUSH9_WANT = dict(probe_removed=False, probe_of_a_current_part_removed=False, probe_rewritten=True, bank_removed=True, another_acts_probe_removed=True,
+                  probe_name_in_a_subfolder_removed=True, probe_of_no_part_removed=True, events_removed=True, events_rewritten=True,
+                  events_appended=False, face_rewritten_unlocked=False, listed_rewritten_unlocked=False)
+
+
+def control_push9(before, after):
+    """v1.40.9, the author's answers of 2026-12-08 (data/b785_amendments.json row 2): tools/standing/pushcheck.py's rewritten() over twelve fixture
+    cases, its git calls served by the probe's fixtures (no git command run): a probe path of the act removed (act and a part of data/act_current.json's
+    list), a probe rewritten, a bank removed, another act's probe removed, a probe's name in a subfolder removed, a probe of no part removed, the
+    events removed, rewritten and appended, the face rewritten while unlocked (v1.40.6), a listed bank rewritten while unlocked (v1.40.7). FAULT: the
+    act's probe removed refused. CLEAN: the two probe removals and the three earlier readings apart or passing, the seven others refused
+    (PUSH9_WANT), probe_path present; VERSION v1.40.9."""
+    L, res = [], {}
+    for name, rev, got, j, ver in two_revisions(PUSH9_PATHS, before, after, PUSH9_PROBE, 'b785push9_'):
+        if 'error' in j:
+            L.append('  %s (%s): THE PROBE FAILED: %s' % (name, rev[:8], j['error']))
+            res[name] = None
+            continue
+        rr = lambda v: 'REFUSED' if v else 'CLEAR'   # noqa: E731
+        L.append('  %s (relay %s, VERSION %s): the files %s' % (name, rev[:8], ver, ', '.join('%s %s' % (p, 'present' if ok else 'ABSENT') for p, ok in got)))
+        L.append('    (push9)    pushcheck.rewritten: %s ; probe_path %s' % (' ; '.join('%s %s' % (k, rr(j['push'].get(k))) for k in PUSH9_WANT), j['probe_path']))
+        fault = j['push'].get('probe_removed') is True
+        clean = j['push'] == PUSH9_WANT and j['probe_path'] and ver == PUSH9_VERSION
+        L.append('    %s: %s' % (name, 'THE FAULT READ' if fault else ('CLEAN' if clean else 'NEITHER: NOT CLEAN AND NO FAULT READ')))
+        res[name] = 'FAULT' if fault else ('CLEAN' if clean else 'NEITHER')
+    return L, res.get('BEFORE') == 'FAULT' and res.get('AFTER') == 'CLEAN'
+
+
+CONTROLS = dict(ROUTE=control_route, PUSH9=control_push9)
 
 
 def main(argv):
