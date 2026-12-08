@@ -1,5 +1,5 @@
 {
- "at": "2026-12-08T01:38:39Z",
+ "at": "2026-12-08T02:15:14Z",
  "anchor": "The author's word for act b785, ruling (R395).",
  "rows": [
   {
@@ -6921,6 +6921,278 @@
    "cmd": "cd D:/relay && python -X utf8 -u \"<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/11d67961-2aa4-4353-bc12-a982038bfa55/scratchpad/flagnow757.py\" && python -X utf8 -u tools/standing/fold.py record commands --act b785",
    "n": 865,
    "bg": false
+  },
+  {
+   "tool": "Bash",
+   "ts": "2026-12-08T01:38:46.654Z",
+   "src": "seat",
+   "cmd": "cd D:/relay && python -X utf8 -u \"<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/11d67961-2aa4-4353-bc12-a982038bfa55/scratchpad/flagnow757.py\" && python -X utf8 -u tools/standing/fold.py record scores dry --act b785",
+   "n": 866,
+   "bg": false
+  },
+  {
+   "tool": "Bash",
+   "ts": "2026-12-08T01:40:27.407Z",
+   "src": "seat",
+   "cmd": "cd D:/relay && python -X utf8 -I \"<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/2a9e958d-f51b-4eb3-bbd3-ed12d2665165/scratchpad/st785.py\"",
+   "n": 867,
+   "bg": false
+  },
+  {
+   "tool": "Bash",
+   "ts": "2026-12-08T01:40:44.315Z",
+   "src": "seat",
+   "cmd": "cd D:/relay && python -X utf8 -u \"<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/11d67961-2aa4-4353-bc12-a982038bfa55/scratchpad/flagnow757.py\" && python -X utf8 -u tools/standing/commit.py relay add data/b785_commands.json data/b785_commands.txt data/b785_guard_dry.json data/b785_guard_dry.txt data/b785_needle_calls.txt data/b785_events.txt data/b785_bank_hashes.json",
+   "n": 868,
+   "bg": false
+  },
+  {
+   "tool": "Bash",
+   "ts": "2026-12-08T01:40:50.041Z",
+   "src": "seat",
+   "cmd": "cd D:/relay && python -X utf8 -u tools/standing/commit.py relay \"component 5\" \"the command banks, the guard pair, the needle calls and event 94 after the face written and the scores dry\"",
+   "n": 869,
+   "bg": false
+  },
+  {
+   "tool": "Bash",
+   "ts": "2026-12-08T01:41:44.583Z",
+   "src": "seat",
+   "cmd": "cd D:/relay && python -X utf8 -u \"<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/11d67961-2aa4-4353-bc12-a982038bfa55/scratchpad/flagnow757.py\" && python -X utf8 -u tools/standing/commit.py relay add data/b785_steps.json data/b785_address_scan_commits.txt",
+   "n": 870,
+   "bg": false
+  },
+  {
+   "tool": "Bash",
+   "ts": "2026-12-08T01:41:49.552Z",
+   "src": "seat",
+   "cmd": "cd D:/relay && python -X utf8 -u tools/standing/commit.py relay \"component 5\" \"the step rows\"",
+   "n": 871,
+   "bg": false
+  },
+  {
+   "tool": "Bash",
+   "ts": "2026-12-08T01:41:56.546Z",
+   "src": "seat",
+   "cmd": "cd D:/relay && python -X utf8 -u tools/standing/commit.py relay \"component 5\" \"the step rows for relay ac7d1073, relay a3d2d8ee, relay 92392294, relay d211f129, relay 4b46d60f, relay f9f3e671, relay 1c2401dd, relay bd4ed913, relay df20b05e and relay 6962242c\"",
+   "n": 872,
+   "bg": false
+  },
+  {
+   "tool": "Bash",
+   "ts": "2026-12-08T01:42:23.477Z",
+   "src": "seat",
+   "cmd": "cd D:/relay && python -X utf8 -u \"<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/11d67961-2aa4-4353-bc12-a982038bfa55/scratchpad/flagnow757.py\" && python -X utf8 -u tools/standing/commit.py relay delete push-b785-record",
+   "n": 873,
+   "bg": false
+  },
+  {
+   "tool": "Bash",
+   "ts": "2026-12-08T01:42:28.990Z",
+   "src": "seat",
+   "cmd": "cd D:/relay && python -X utf8 -u tools/standing/commit.py relay branch push-b785-record",
+   "n": 874,
+   "bg": false
+  },
+  {
+   "tool": "Bash",
+   "ts": "2026-12-08T01:42:33.245Z",
+   "src": "seat",
+   "cmd": "cd D:/relay && bash tools/push_gated.sh D:/relay push-b785-record",
+   "n": 875,
+   "bg": false
+  },
+  {
+   "tool": "Bash",
+   "ts": "2026-12-08T01:42:55.748Z",
+   "src": "seat",
+   "cmd": "cd D:/relay && python -X utf8 -u tools/standing/fold.py record closeorder --act b785",
+   "n": 876,
+   "bg": false
+  },
+  {
+   "tool": "Bash",
+   "ts": "2026-12-08T01:43:45.210Z",
+   "src": "seat",
+   "cmd": "cd D:/relay && python -X utf8 -c \"import os; d=r'<the-profile-folder>\\AppData\\Local\\Temp\\claude\\0fa2f3b7e932577a\\2a9e958d-f51b-4eb3-bbd3-ed12d2665165\\scratchpad'; print([f for f in os.listdir(d) if f.startswith('runfold')]); print(open(os.path.join(d,'runfold783.py'),encoding='utf-8').read()[:2500])\"",
+   "n": 877,
+   "bg": false
+  },
+  {
+   "tool": "Bash",
+   "ts": "2026-12-08T01:44:39.818Z",
+   "src": "seat",
+   "cmd": "cd D:/relay && python -X utf8 -u \"<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/11d67961-2aa4-4353-bc12-a982038bfa55/scratchpad/flagnow757.py\" && python -X utf8 -I \"<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/2a9e958d-f51b-4eb3-bbd3-ed12d2665165/scratchpad/runfold783.py\" gate785a.txt reg_gate --act b785",
+   "n": 878,
+   "bg": false
+  },
+  {
+   "tool": "Bash",
+   "ts": "2026-12-08T01:47:00.612Z",
+   "src": "seat",
+   "cmd": "cd D:/relay && python -X utf8 -I \"<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/2a9e958d-f51b-4eb3-bbd3-ed12d2665165/scratchpad/pdet785.py\" \"<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/2a9e958d-f51b-4eb3-bbd3-ed12d2665165/scratchpad/gate785a.txt\" \"NOT CLEAR\" \"MISS\" \"REFUSED\" \"FAIL \" \"### ### **\" \"Traceback\"",
+   "n": 879,
+   "bg": false
+  },
+  {
+   "tool": "Bash",
+   "ts": "2026-12-08T01:47:15.868Z",
+   "src": "seat",
+   "cmd": "cd D:/relay && python -X utf8 -u \"<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/11d67961-2aa4-4353-bc12-a982038bfa55/scratchpad/flagnow757.py\" && python -X utf8 -I \"<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/2a9e958d-f51b-4eb3-bbd3-ed12d2665165/scratchpad/runfold783.py\" gate785b.txt reg_gate --act b785",
+   "n": 880,
+   "bg": false
+  },
+  {
+   "tool": "Bash",
+   "ts": "2026-12-08T01:49:49.485Z",
+   "src": "seat",
+   "cmd": "cd D:/relay && git grep -n \"PRE-LOCK COMPARISON\" -- tools/standing tools/acts/b785.py",
+   "n": 881,
+   "bg": false
+  },
+  {
+   "tool": "Bash",
+   "ts": "2026-12-08T01:50:13.228Z",
+   "src": "seat",
+   "cmd": "cd D:/relay && python -X utf8 -c \"import re,os; [print(p, (re.findall(r'; (\\d+) s ; WITHHELD', open('data/b783_probe_%s.txt'%p,encoding='utf-8').read()) or ['?'])[-1] if os.path.exists('data/b783_probe_%s.txt'%p) else 'ABSENT') for p in ('standing-b1','standing-b2a','standing-b2b','standing-b2c','standing-b2d')]\"",
+   "n": 882,
+   "bg": false
+  },
+  {
+   "tool": "Bash",
+   "ts": "2026-12-08T01:50:39.277Z",
+   "src": "seat",
+   "cmd": "cd D:/relay && python -X utf8 -u \"<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/11d67961-2aa4-4353-bc12-a982038bfa55/scratchpad/flagnow757.py\" && python -X utf8 -u tools/standing/fold.py checks --part standing-b1",
+   "n": 883,
+   "bg": false
+  },
+  {
+   "tool": "Bash",
+   "ts": "2026-12-08T02:01:08.782Z",
+   "src": "seat",
+   "cmd": "cd D:/relay && python -X utf8 -I \"<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/2a9e958d-f51b-4eb3-bbd3-ed12d2665165/scratchpad/pdet785.py\" data/b785_probe_standing-b1.txt \"PART standing-b1\" \"run at\"",
+   "n": 884,
+   "bg": false
+  },
+  {
+   "tool": "Bash",
+   "ts": "2026-12-08T02:01:16.870Z",
+   "src": "seat",
+   "cmd": "cd D:/relay && python -X utf8 -u \"<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/11d67961-2aa4-4353-bc12-a982038bfa55/scratchpad/flagnow757.py\" && python -X utf8 -u tools/standing/fold.py checks --part standing-b2a",
+   "n": 885,
+   "bg": false
+  },
+  {
+   "tool": "Bash",
+   "ts": "2026-12-08T02:01:57.799Z",
+   "src": "seat",
+   "cmd": "cd D:/relay && python -X utf8 -u \"<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/11d67961-2aa4-4353-bc12-a982038bfa55/scratchpad/flagnow757.py\" && python -X utf8 -u tools/standing/fold.py checks --part standing-b2b",
+   "n": 886,
+   "bg": false
+  },
+  {
+   "tool": "Bash",
+   "ts": "2026-12-08T02:02:37.689Z",
+   "src": "seat",
+   "cmd": "cd D:/relay && python -X utf8 -u \"<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/11d67961-2aa4-4353-bc12-a982038bfa55/scratchpad/flagnow757.py\" && python -X utf8 -u tools/standing/fold.py checks --part standing-b2c",
+   "n": 887,
+   "bg": false
+  },
+  {
+   "tool": "Bash",
+   "ts": "2026-12-08T02:03:18.967Z",
+   "src": "seat",
+   "cmd": "cd D:/relay && python -X utf8 -u \"<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/11d67961-2aa4-4353-bc12-a982038bfa55/scratchpad/flagnow757.py\" && python -X utf8 -u tools/standing/fold.py checks --part standing-b2d",
+   "n": 888,
+   "bg": false
+  },
+  {
+   "tool": "Bash",
+   "ts": "2026-12-08T02:04:00.250Z",
+   "src": "seat",
+   "cmd": "cd D:/relay && python -X utf8 -u \"<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/11d67961-2aa4-4353-bc12-a982038bfa55/scratchpad/flagnow757.py\" && python -X utf8 -I \"<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/2a9e958d-f51b-4eb3-bbd3-ed12d2665165/scratchpad/runfold783.py\" gate785c.txt reg_gate --act b785",
+   "n": 889,
+   "bg": false
+  },
+  {
+   "tool": "Bash",
+   "ts": "2026-12-08T02:06:14.631Z",
+   "src": "seat",
+   "cmd": "cd D:/relay && python -X utf8 -u \"<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/11d67961-2aa4-4353-bc12-a982038bfa55/scratchpad/flagnow757.py\" && python -X utf8 -I \"<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/2a9e958d-f51b-4eb3-bbd3-ed12d2665165/scratchpad/runfold783.py\" gatebanks785a.txt record gatebanks --act b785",
+   "n": 890,
+   "bg": false
+  },
+  {
+   "tool": "Bash",
+   "ts": "2026-12-08T02:08:50.556Z",
+   "src": "seat",
+   "cmd": "cd D:/relay && python -X utf8 -I \"<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/2a9e958d-f51b-4eb3-bbd3-ed12d2665165/scratchpad/pdet785.py\" data/audit_b785_reg_satisfiable.txt CONTRAD FAIL \"NOT \" VERDICT",
+   "n": 891,
+   "bg": false
+  },
+  {
+   "tool": "Bash",
+   "ts": "2026-12-08T02:09:30.832Z",
+   "src": "seat",
+   "cmd": "cd D:/relay && python -X utf8 -I \"<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/2a9e958d-f51b-4eb3-bbd3-ed12d2665165/scratchpad/pdet785.py\" data/b785_regspec_run.txt PREDICTION predict",
+   "n": 892,
+   "bg": false
+  },
+  {
+   "tool": "Bash",
+   "ts": "2026-12-08T02:09:45.404Z",
+   "src": "seat",
+   "cmd": "cd D:/relay && python -X utf8 -c \"L=open('data/b785_registration_2026-12-07.txt',encoding='utf-8').read().split(chr(10)); l=L[104]; i=l.find('nine gates'); print(l.count('nine gates'), l[max(0,i-200):i+150])\" && git grep -n \"MEASURED off SIDE-explicit-formula.s tags past v0.47\" -- tools/acts/b785.py",
+   "n": 893,
+   "bg": false
+  },
+  {
+   "tool": "Bash",
+   "ts": "2026-12-08T02:10:17.091Z",
+   "src": "seat",
+   "cmd": "cd D:/relay && python -X utf8 -I \"<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/2a9e958d-f51b-4eb3-bbd3-ed12d2665165/scratchpad/rend785.py\" regspec",
+   "n": 894,
+   "bg": false
+  },
+  {
+   "tool": "Bash",
+   "ts": "2026-12-08T02:10:36.918Z",
+   "src": "seat",
+   "cmd": "cd D:/relay && python -X utf8 -u \"<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/11d67961-2aa4-4353-bc12-a982038bfa55/scratchpad/flagnow757.py\" && python -X utf8 -u tools/standing/commit.py relay add tools/acts/b785.py tools/b785_face.py data/b785_events.txt data/b785_defects.txt data/b785_probe_standing-b1.txt data/b785_probe_standing-b2a.txt data/b785_probe_standing-b2b.txt data/b785_probe_standing-b2c.txt data/b785_probe_standing-b2d.txt",
+   "n": 895,
+   "bg": false
+  },
+  {
+   "tool": "Bash",
+   "ts": "2026-12-08T02:10:45.073Z",
+   "src": "seat",
+   "cmd": "cd D:/relay && python -X utf8 -u tools/standing/commit.py relay \"component 5\" \"the spec tags row set to v0.49 and the face phrase set after reg_satisfiable read two contradictions, the five probe banks the gate wanted, defect r and events 95 and 96\"",
+   "n": 896,
+   "bg": false
+  },
+  {
+   "tool": "Bash",
+   "ts": "2026-12-08T02:11:37.597Z",
+   "src": "seat",
+   "cmd": "cd D:/relay && python -X utf8 -u \"<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/11d67961-2aa4-4353-bc12-a982038bfa55/scratchpad/flagnow757.py\" && python -X utf8 -u tools/b785_face.py",
+   "n": 897,
+   "bg": false
+  },
+  {
+   "tool": "Bash",
+   "ts": "2026-12-08T02:11:44.961Z",
+   "src": "seat",
+   "cmd": "cd D:/relay && python -X utf8 -u \"<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/11d67961-2aa4-4353-bc12-a982038bfa55/scratchpad/flagnow757.py\" && python -X utf8 -I \"<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/2a9e958d-f51b-4eb3-bbd3-ed12d2665165/scratchpad/runfold783.py\" gate785d.txt reg_gate --act b785",
+   "n": 898,
+   "bg": false
+  },
+  {
+   "tool": "Bash",
+   "ts": "2026-12-08T02:13:56.754Z",
+   "src": "seat",
+   "cmd": "cd D:/relay && python -X utf8 -u \"<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/11d67961-2aa4-4353-bc12-a982038bfa55/scratchpad/flagnow757.py\" && python -X utf8 -I \"<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/2a9e958d-f51b-4eb3-bbd3-ed12d2665165/scratchpad/runfold783.py\" gatebanks785b.txt record gatebanks --act b785",
+   "n": 899,
+   "bg": false
   }
  ],
  "offences": [],
@@ -7078,14 +7350,28 @@
   856,
   858,
   859,
-  860
+  860,
+  877,
+  882,
+  893
  ],
  "moves_deletes": [
-  570
+  570,
+  873
  ],
  "delete_shapes": [
   {
    "n": 570,
+   "deletes": [
+    "push-b785-record"
+   ],
+   "globs": [],
+   "variables": [],
+   "halves": 3,
+   "chained": false
+  },
+  {
+   "n": 873,
    "deletes": [
     "push-b785-record"
    ],
