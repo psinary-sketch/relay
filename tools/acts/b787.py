@@ -482,7 +482,9 @@ def runner_ok(S):
     # ### branch the capture deletes is a push-b786-* stage branch, the ferry carries (2)(b)'s words and the citation check came first,
     # ### where b785's answer to its put_1 ("Delete and remake") and its push-b785-record stood under b786's name
     dl_ = [x_ for r_ in S['cmds'] if r_['tool'] in ('Bash', 'PowerShell') for x_ in (S['REC'].delete_shape(r_['cmd'])[0] or [])]
-    b2_ = "(b) THE RELAY'S LATER PUSHES. Where a stage branch of this act already stands at a push, the seat deletes the local merged branch by the one-call tool's delete" in (S['ferry'] or '')
+    # ### b787, step zero (scratch armwrite787.py, (R396)(2)(c) as (R397)(2) carries it): the three arms read (R397)(2)(k)'s words, which
+    # ### name the delete (data/b787_ferry.txt :13), in place of (R396)(2)(b)'s, which b787's ferry does not hold
+    b2_ = "(k) THE DELETE OF (R396)(2)(b), NAMED: the branches the seat may delete at this act are its own merged local stage branches push-b787-*, one at a command, each made again at HEAD and each an event" in (S['ferry'] or '')
     dok_ = not fd or (b2_ and bool(dl_) and all(x_.startswith('push-b787-') for x_ in dl_) and bool(S['cit_at']) and S['cit_at'] < fd)
     return tips == [] and NAMED_PUSH == [] and not K.DELETE and dok_ and 'THE DELETES: NONE NAMED, NONE MADE' in z \
         and 'data/b787_stepzero.txt' in files_of(ROOT, K.STEPZERO_BANK_COMMIT) and bool(S['cit_at']) and S['kept_tips'].get(K.PORT_BRANCH) == K.PORT_TIP
@@ -525,7 +527,7 @@ def runner_ok(S):
 # ### each read with (2)(b)'s words in the ferry, where b773's "no delete in the capture" stood under b786's name
 #⟪OVERRIDE checks MARK dfff83fff0ec 1⟫
     return bool(S['first_listing_ts']) and S['first_listing_ts'] < iso_epoch('2026-11-30T12:03:06Z') and not K.DELETE \
-        and (not S['first_delete_ts'] or ("(b) THE RELAY'S LATER PUSHES. Where a stage branch of this act already stands at a push, the seat deletes the local merged branch by the one-call tool's delete" in (S['ferry'] or '')
+        and (not S['first_delete_ts'] or ("(k) THE DELETE OF (R396)(2)(b), NAMED: the branches the seat may delete at this act are its own merged local stage branches push-b787-*, one at a command, each made again at HEAD and each an event" in (S['ferry'] or '')
              and all(x_.startswith('push-b787-') for r_ in S['cmds'] if r_['tool'] in ('Bash', 'PowerShell') for x_ in (S['REC'].delete_shape(r_['cmd'])[0] or [])))) \
 #⟪END⟫
 #⟪OVERRIDE checks MARK 3938376d9390 1⟫
@@ -643,7 +645,7 @@ def runner_ok(S):
 # ### rdelete, no kernel delete; the plant (a delete of push-b785-preroot) refused. Where b771's "no delete of any route" stood
 #⟪OVERRIDE checks MARK 62939d8f0ddd 4⟫
     return all(len(d) == 1 and not gl and not vs and not c for (d, gl, vs), c in shapes) and all(x_.startswith('push-b787-') for x_ in got) \
-        and (not got or "(b) THE RELAY'S LATER PUSHES. Where a stage branch of this act already stands at a push, the seat deletes the local merged branch by the one-call tool's delete" in (S['ferry'] or '')) \
+        and (not got or "(k) THE DELETE OF (R396)(2)(b), NAMED: the branches the seat may delete at this act are its own merged local stage branches push-b787-*, one at a command, each made again at HEAD and each an event" in (S['ferry'] or '')) \
         and _rdeletes(S) == [] and not K.DELETE and not K.KERNEL_DELETES and not K.KERNEL_DELETES_REFUSED \
         and (rd_['ok'] or all(b_.startswith('push-b787-') for _r, b_ in rd_['outside'])) and NAMED_PUSH == [] and K.PORT_BRANCH not in got and S['kept_tips'].get(K.PORT_BRANCH) == K.PORT_TIP \
         and (K.PORT_BRANCH in rd_['kept'] or bool(STW.kept_clause(S['ferry'])) or '| ruling (15) | port-b707 kept on SIDE-lv-conservation | local |' in (S['citation'] or '')) \

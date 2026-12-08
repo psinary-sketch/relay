@@ -1,0 +1,62 @@
+b787 -- STEP ZERO, (R397)(3)(e): THE FILES WRITTEN AFTER THE LOCK, EACH WITH THE STEP THAT WRITES IT (2026-12-08T19:3xZ)
+
+### Written by the seat at step zero with the Write tool, before any score reads it. (3)(e): "THE FILES WRITTEN AFTER THE LOCK: banked at
+### step zero as b786 banked its own". b786's form (data/b786_writes_after_lock.txt), its rows set to this act's names and its evidence to
+### b786's own close (b786 root commit e129a687, closing f1a316a5, its step row b753b5ad, read by git log at 19:2xZ). A score reads a
+### change outside this list alone. An answer of the author's that orders a repair to a standing tool amends this list by one row, entered
+### with the answer's time, before the repair is committed.
+
+## THE LOCK AT A RECORD CLOSE, AS READ
+  (R397)(2) sets a record close "in the words of (R390)(2)" (data/b787_ferry.txt :13); (R390)(2): "No face is composed, no pass in an
+  earlier act's mode runs, no score reader runs" (data/b780_ferry.txt :13). The standing tools read the lock as data/<act>_lockgate.json
+  standing with no closing written; a record close writes no lock gate: b786 tracked no lockgate, face, seal hashes, standing dry bank or
+  command bank, and its close ran component 4, root, closing (data/b786_steps.json rows 51 to 58). THE POINT THIS LIST RUNS FROM is the root
+  commit, at which tools/standing's root route fixes the act's banks by their hashes (data/b787_bank_hashes.json), to the closing commit;
+  "before the lock" read as before that commit. Where this act takes a lock after all (a lock gate written on an answer of the author's),
+  the same list stands from that lock, and the rows marked LOCK ONLY engage.
+
+## THE LIST: path | the step and the tool that writes it | the evidence
+  data/act_roots.txt | the root: the act root appended by tools/standing's root route (one line, chained from b786's d19a8b14) | b786 root e129a687
+  data/b787_act_root.json | the root: the root route | b786 root e129a687
+  data/b787_act_root.txt | the root: the root route | b786 root e129a687
+  data/b787_root_banks.json | the root: the root route, the banks it reads with their hashes | b786 root e129a687
+  data/b787_root_banks.txt | the root: the root route | b786 root e129a687
+  data/b787_root_banks_parts.json | the root: the root route computed in parts | b786 root e129a687
+  data/b787_bank_hashes.json | the root route; and `record answers`, which writes it beside the answers pair | b786 root e129a687 ; b783 events (73)
+  data/b787_events.txt | the root: the root commit carries the events bank's last hand rows (b786's feedback trap: the root commit carries the last hand event rows) | b786 root e129a687
+  data/b787_defects.txt | the root: the root commit carries the defects bank's last hand rows | b786 root e129a687
+  data/b787_steps.json | tools/standing/commit.py, a row after each commit of the act (a step-rows commit writes none of its own) | b786 a0cce110, b753b5ad
+  data/b787_address_scan_commits.txt | tools/standing/commit.py, its scan appended at every commit; standing.act.by_design | b786 every close commit
+  data/b787_relay_push-b787-preroot_push_out.txt | tools/push_gated.sh, the capture of each relay push of push-b787-preroot (the root and closing pushes among them; the branch deleted and made again at HEAD by (2)(k) where it already stands) | b786 root e129a687, closing f1a316a5
+  data/b787_relay_push-b787-record_push_out.txt | tools/push_gated.sh, the capture of a relay push on push-b787-record where the record is pushed on that branch (b783 trap) | b785 closing
+  data/b787_PLACE-papers_push-b787-<word>_push_out.txt | tools/push_gated.sh, the capture of each papers push of the close, where one is made | b783 record 4d9ef1d4
+  data/b787_remote_heads.txt | the closing: one read of each remote's head, standing in the post-push suite's place by amendment row 1 ((2)(a)) | b786 closing f1a316a5
+  data/b787_author_answers.txt | `tools/standing/fold.py record answers` (the pre-root route), the root question's answer appended; standing.act.answer_banks | b786 8ed0fbb4
+  data/b787_author_answers.json | the same | b786 8ed0fbb4
+  data/b787_answer_check.txt | the same, the answer check's output | standing.act.answer_banks
+  data/b787_question.json | the root question banked by the composer (tools/standing/rootprompt.py put) | b786 7465021e
+  data/b787_author_words.txt | tools/standing/append.py words, a word of the author's after the root; standing.act.by_design | (R360)(3)(ii)
+  data/b787_author_words_preseal.txt | tools/standing/append.py preseal; standing.act.by_design | (R360)(3)(ii)
+  data/b787_events_postseal.txt | tools/standing/append.py events, what is found after the root, each row with its actor and tag in the counter's form ((2)(f)); standing.act.by_design | b786 a0cce110
+  data/b787_hook_refusals.txt | tools/standing/hook.py, a row at each refusal | standing.act.post_lock_appended
+  data/b787_card.txt | tools/standing/card.py write, the state card after a row | (R382)(4) [S4]
+  data/b787_wlist.json | tools/standing/wlist.py bank, after an amendment row or a change of W_WORDS | (R361)(3)(ii)
+  data/b787_amendments.json | an amendment row on an author's answer (this list's own amendment among them); row 1, (2)(a), written at step zero | (R397)(3)(e)
+  data/b787_closing.txt | the close tool of this act (tools/b787_close.py, committed before its run), the one closing page ((2)) | b786 closing f1a316a5
+  data/b787_right_of_1_scan.txt | LONG RUN ONLY: the appending bank of (4)'s scan ((2)(i)), where a segment ends after the root; by (3)(d) the scan stops at the close's hour, before the root, so no write is foreseen | (R397)(2)(i), (3)(d)
+  data/b787_address_scan_postlock.txt | LOCK ONLY: the act's scan after a lock (`tools/b787_address_scan.py scan --bank`); standing.act.by_design | (R374)(5) [K11]
+  tools/mirror_prevbuild.json | LOCK ONLY: standing.act.post_lock_appended names it; the mirror is the deposit act's (amendment row 1), so no write is foreseen | standing.act :190
+
+## WRITTEN AFTER THE CLOSING COMMIT, AND SO OUTSIDE THE SPAN (named so that no score reads them as changes inside it)
+  data/b787_relay_push-b787-preroot_push_out.txt, its closing push appended | tools/push_gated.sh, the closing push's capture, committed at b788's step zero | b786 closing (b753b5ad pushed after)
+  data/b787_address_scan_commits.txt, its closing step row's scan appended | tools/standing/commit.py, the step row's scan after the closing commit | b786 (data/b786_address_scan_commits.txt taken in at b787's step zero)
+  data/b788_address_scan_commits.txt | tools/standing/commit.py, the closing route's scan after the closing commit, begun for b788 | b764 [K19]
+
+## NOT WRITTEN BY THIS CLOSE ((R390)(2) as (R397)(2) carries it; b786 wrote none of them)
+  the face; the standing dry bank; the gate commit's banks; the lock gate; the seal hashes; the command banks; the mirror's banks; the
+  Project set's banks; the pass in an earlier act's mode; the post-push suite (each of the last four moved to the deposit act by amendment
+  row 1). The events and defects banks (data/b787_events.txt, data/b787_defects.txt) are edited by hand up to the root commit, which
+  carries them, and not after it: an event after the root goes to data/b787_events_postseal.txt by append.py. PLACE-papers takes its
+  commits at the end of each component that makes one ((2)(l)), each pushed and read back there; the close writes none after the root.
+
+### ### **THE LIST OF (3)(e): 30 PATHS IN THE SPAN (3 OF THEM LOCK OR LONG RUN ONLY), 3 AFTER THE CLOSING COMMIT, THE SPAN FROM THE ROOT COMMIT TO THE CLOSING COMMIT, A RECORD CLOSE TAKING NO LOCK GATE ; NO AMENDMENT ROW OF ITS OWN**
