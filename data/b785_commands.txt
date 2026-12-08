@@ -1,7 +1,7 @@
-b785 -- THE ACT`S COMMAND BANK, G-EDIT-ROUTE`S READING, THE LOCAL LEAN READING (N1), THE DISPATCHES, THE MOVES AND DELETES, THE OUTBOUND REQUESTS (2026-12-08T02:15:14Z)
+b785 -- THE ACT`S COMMAND BANK, G-EDIT-ROUTE`S READING, THE LOCAL LEAN READING (N1), THE DISPATCHES, THE MOVES AND DELETES, THE OUTBOUND REQUESTS (2026-12-08T01:38:39Z)
 
 ### the source: the seat`s session 2a9e958d-f51b-4eb3-bbd3-ed12d2665165 from its first user line carrying "The author's word for act b785, ruling (R395).", with its subagents` transcripts
-### commands read: 899
+### commands read: 865
 
 ### THE OFFENDING COMMANDS, EACH PRINTED WHOLE (0):
   NONE
@@ -67,7 +67,7 @@ b785 -- THE ACT`S COMMAND BANK, G-EDIT-ROUTE`S READING, THE LOCAL LEAN READING (
 ### THE COMMANDS CARRYING A PIPE OF ANY KIND, read outside quoted strings (1):
   #816 2026-12-08T00:57:15.738Z Get-CimInstance Win32_Process -Filter "Name='python.exe' OR Name='lean.exe' OR Name='git.exe'" | Select-Object ProcessId, ParentProcessId, CreationDate, @{n='cmd';e={ if ($_.CommandLine) { $_.CommandL
 
-### THE COMMANDS THAT RUN AN INTERPRETER`S ONE-LINE PROGRAM (python -c), each its first line (101):
+### THE COMMANDS THAT RUN AN INTERPRETER`S ONE-LINE PROGRAM (python -c), each its first line (98):
   #9 2026-12-07T15:38:06.115Z cd D:/relay && python -X utf8 -I -c "import io;L=io.open('data/act_current.json',encoding='utf-8').read().split(chr(10));print(L[33][:600]);print(len(L), L[1][:300], L[15][:200], L[21][:200], L[22][:200])"
   #17 2026-12-07T15:42:09.949Z cd D:/relay && python -X utf8 -I -c "import io;a=io.open('tools/b784_address_scan.py',encoding='utf-8').read().split(chr(10));b=io.open('tools/b785_address_scan.py',encoding='utf-8').read().split(chr(10));[print(k,'A',a[
   #21 2026-12-07T15:43:51.422Z cd D:/relay && python -X utf8 -I -c "import io;L=io.open('tools/b785_worklist.py',encoding='utf-8').read().split(chr(10));[print(k+1,L[k][:160]) for k in range(0,40) if L[k].startswith('###')]"
@@ -166,17 +166,12 @@ b785 -- THE ACT`S COMMAND BANK, G-EDIT-ROUTE`S READING, THE LOCAL LEAN READING (
   #858 2026-12-08T01:34:20.862Z cd D:/relay && python -X utf8 -c "import re; t=open('data/b783_events.txt',encoding='utf-8').read(); [print(repr(t[max(0,m.start()-200):m.end()+250])) for m in re.finditer(r'guard', t)][:5]"
   #859 2026-12-08T01:34:26.455Z cd D:/relay && python -X utf8 -c "t=open('data/b783_events.txt',encoding='utf-8').read(); i=t.find('TRAIL 23, 23 stand'); print(t[i-1800:i+60])"
   #860 2026-12-08T01:34:33.568Z cd D:/relay && python -X utf8 -c "import os; d=r'<the-profile-folder>\AppData\Local\Temp\claude\0fa2f3b7e932577a\2a9e958d-f51b-4eb3-bbd3-ed12d2665165\scratchpad'; print([f for f in os.listdir(d) if any(k in f for k in ('nee
-  #877 2026-12-08T01:43:45.210Z cd D:/relay && python -X utf8 -c "import os; d=r'<the-profile-folder>\AppData\Local\Temp\claude\0fa2f3b7e932577a\2a9e958d-f51b-4eb3-bbd3-ed12d2665165\scratchpad'; print([f for f in os.listdir(d) if f.startswith('runfold')])
-  #882 2026-12-08T01:50:13.228Z cd D:/relay && python -X utf8 -c "import re,os; [print(p, (re.findall(r'; (\d+) s ; WITHHELD', open('data/b783_probe_%s.txt'%p,encoding='utf-8').read()) or ['?'])[-1] if os.path.exists('data/b783_probe_%s.txt'%p) else 'A
-  #893 2026-12-08T02:09:45.404Z cd D:/relay && python -X utf8 -c "L=open('data/b785_registration_2026-12-07.txt',encoding='utf-8').read().split(chr(10)); l=L[104]; i=l.find('nine gates'); print(l.count('nine gates'), l[max(0,i-200):i+150])" && git grep
 
-### THE COMMANDS THAT MOVE OR DELETE A FILE OR A BRANCH, EACH PRINTED WHOLE (2):
+### THE COMMANDS THAT MOVE OR DELETE A FILE OR A BRANCH, EACH PRINTED WHOLE (1):
   #570 2026-12-07T20:44:29.776Z Bash
       cd D:/relay && python -X utf8 -u "<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/11d67961-2aa4-4353-bc12-a982038bfa55/scratchpad/flagnow757.py" && python -X utf8 -u tools/standing/commit.py relay delete push-b785-record
-  #873 2026-12-08T01:42:23.477Z Bash
-      cd D:/relay && python -X utf8 -u "<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/11d67961-2aa4-4353-bc12-a982038bfa55/scratchpad/flagnow757.py" && python -X utf8 -u tools/standing/commit.py relay delete push-b785-record
 
-### THE BRANCH DELETES BY SHAPE ((R395)(8) and data/b694_rules.txt row (1): one branch per command, no glob and no variable in any half, nothing chained after): #570 deletes ['push-b785-record'], halves 3, globs none, variables none, chained after False; #873 deletes ['push-b785-record'], halves 3, globs none, variables none, chained after False
+### THE BRANCH DELETES BY SHAPE ((R395)(8) and data/b694_rules.txt row (1): one branch per command, no glob and no variable in any half, nothing chained after): #570 deletes ['push-b785-record'], halves 3, globs none, variables none, chained after False
 
 ### THE OUTBOUND REQUESTS OTHER THAN git AND gh (web searches, subagent prompts and fetches), each with the author`s identifiers found in it (0):
   NONE
@@ -1047,39 +1042,5 @@ b785 -- THE ACT`S COMMAND BANK, G-EDIT-ROUTE`S READING, THE LOCAL LEAN READING (
   #863 | 2026-12-08T01:35:46.916Z | seat | Bash | cd D:/relay && python -X utf8 -I "<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/2a9e958d-f51b-4eb3-bbd3-ed12d2665165/scratchpad/needlecall785.py"
   #864 | 2026-12-08T01:36:31.872Z | seat | Bash | cd D:/relay && python -X utf8 -u "<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/11d67961-2aa4-4353-bc12-a982038bfa55/scratchpad/flagnow757.py" &&
   #865 | 2026-12-08T01:37:53.542Z | seat | Bash | cd D:/relay && python -X utf8 -u "<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/11d67961-2aa4-4353-bc12-a982038bfa55/scratchpad/flagnow757.py" &&
-  #866 | 2026-12-08T01:38:46.654Z | seat | Bash | cd D:/relay && python -X utf8 -u "<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/11d67961-2aa4-4353-bc12-a982038bfa55/scratchpad/flagnow757.py" &&
-  #867 | 2026-12-08T01:40:27.407Z | seat | Bash | cd D:/relay && python -X utf8 -I "<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/2a9e958d-f51b-4eb3-bbd3-ed12d2665165/scratchpad/st785.py"
-  #868 | 2026-12-08T01:40:44.315Z | seat | Bash | cd D:/relay && python -X utf8 -u "<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/11d67961-2aa4-4353-bc12-a982038bfa55/scratchpad/flagnow757.py" &&
-  #869 | 2026-12-08T01:40:50.041Z | seat | Bash | cd D:/relay && python -X utf8 -u tools/standing/commit.py relay "component 5" "the command banks, the guard pair, the needle calls and event 94 after the face w
-  #870 | 2026-12-08T01:41:44.583Z | seat | Bash | cd D:/relay && python -X utf8 -u "<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/11d67961-2aa4-4353-bc12-a982038bfa55/scratchpad/flagnow757.py" &&
-  #871 | 2026-12-08T01:41:49.552Z | seat | Bash | cd D:/relay && python -X utf8 -u tools/standing/commit.py relay "component 5" "the step rows"
-  #872 | 2026-12-08T01:41:56.546Z | seat | Bash | cd D:/relay && python -X utf8 -u tools/standing/commit.py relay "component 5" "the step rows for relay ac7d1073, relay a3d2d8ee, relay 92392294, relay d211f129,
-  #873 | 2026-12-08T01:42:23.477Z | seat | Bash | cd D:/relay && python -X utf8 -u "<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/11d67961-2aa4-4353-bc12-a982038bfa55/scratchpad/flagnow757.py" &&
-  #874 | 2026-12-08T01:42:28.990Z | seat | Bash | cd D:/relay && python -X utf8 -u tools/standing/commit.py relay branch push-b785-record
-  #875 | 2026-12-08T01:42:33.245Z | seat | Bash | cd D:/relay && bash tools/push_gated.sh D:/relay push-b785-record
-  #876 | 2026-12-08T01:42:55.748Z | seat | Bash | cd D:/relay && python -X utf8 -u tools/standing/fold.py record closeorder --act b785
-  #877 | 2026-12-08T01:43:45.210Z | seat | Bash | cd D:/relay && python -X utf8 -c "import os; d=r'<the-profile-folder>\AppData\Local\Temp\claude\0fa2f3b7e932577a\2a9e958d-f51b-4eb3-bbd3-ed12d2665165\scratchpad'; 
-  #878 | 2026-12-08T01:44:39.818Z | seat | Bash | cd D:/relay && python -X utf8 -u "<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/11d67961-2aa4-4353-bc12-a982038bfa55/scratchpad/flagnow757.py" &&
-  #879 | 2026-12-08T01:47:00.612Z | seat | Bash | cd D:/relay && python -X utf8 -I "<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/2a9e958d-f51b-4eb3-bbd3-ed12d2665165/scratchpad/pdet785.py" "C:/U
-  #880 | 2026-12-08T01:47:15.868Z | seat | Bash | cd D:/relay && python -X utf8 -u "<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/11d67961-2aa4-4353-bc12-a982038bfa55/scratchpad/flagnow757.py" &&
-  #881 | 2026-12-08T01:49:49.485Z | seat | Bash | cd D:/relay && git grep -n "PRE-LOCK COMPARISON" -- tools/standing tools/acts/b785.py
-  #882 | 2026-12-08T01:50:13.228Z | seat | Bash | cd D:/relay && python -X utf8 -c "import re,os; [print(p, (re.findall(r'; (\d+) s ; WITHHELD', open('data/b783_probe_%s.txt'%p,encoding='utf-8').read()) or ['?'
-  #883 | 2026-12-08T01:50:39.277Z | seat | Bash | cd D:/relay && python -X utf8 -u "<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/11d67961-2aa4-4353-bc12-a982038bfa55/scratchpad/flagnow757.py" &&
-  #884 | 2026-12-08T02:01:08.782Z | seat | Bash | cd D:/relay && python -X utf8 -I "<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/2a9e958d-f51b-4eb3-bbd3-ed12d2665165/scratchpad/pdet785.py" data/
-  #885 | 2026-12-08T02:01:16.870Z | seat | Bash | cd D:/relay && python -X utf8 -u "<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/11d67961-2aa4-4353-bc12-a982038bfa55/scratchpad/flagnow757.py" &&
-  #886 | 2026-12-08T02:01:57.799Z | seat | Bash | cd D:/relay && python -X utf8 -u "<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/11d67961-2aa4-4353-bc12-a982038bfa55/scratchpad/flagnow757.py" &&
-  #887 | 2026-12-08T02:02:37.689Z | seat | Bash | cd D:/relay && python -X utf8 -u "<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/11d67961-2aa4-4353-bc12-a982038bfa55/scratchpad/flagnow757.py" &&
-  #888 | 2026-12-08T02:03:18.967Z | seat | Bash | cd D:/relay && python -X utf8 -u "<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/11d67961-2aa4-4353-bc12-a982038bfa55/scratchpad/flagnow757.py" &&
-  #889 | 2026-12-08T02:04:00.250Z | seat | Bash | cd D:/relay && python -X utf8 -u "<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/11d67961-2aa4-4353-bc12-a982038bfa55/scratchpad/flagnow757.py" &&
-  #890 | 2026-12-08T02:06:14.631Z | seat | Bash | cd D:/relay && python -X utf8 -u "<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/11d67961-2aa4-4353-bc12-a982038bfa55/scratchpad/flagnow757.py" &&
-  #891 | 2026-12-08T02:08:50.556Z | seat | Bash | cd D:/relay && python -X utf8 -I "<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/2a9e958d-f51b-4eb3-bbd3-ed12d2665165/scratchpad/pdet785.py" data/
-  #892 | 2026-12-08T02:09:30.832Z | seat | Bash | cd D:/relay && python -X utf8 -I "<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/2a9e958d-f51b-4eb3-bbd3-ed12d2665165/scratchpad/pdet785.py" data/
-  #893 | 2026-12-08T02:09:45.404Z | seat | Bash | cd D:/relay && python -X utf8 -c "L=open('data/b785_registration_2026-12-07.txt',encoding='utf-8').read().split(chr(10)); l=L[104]; i=l.find('nine gates'); prin
-  #894 | 2026-12-08T02:10:17.091Z | seat | Bash | cd D:/relay && python -X utf8 -I "<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/2a9e958d-f51b-4eb3-bbd3-ed12d2665165/scratchpad/rend785.py" regsp
-  #895 | 2026-12-08T02:10:36.918Z | seat | Bash | cd D:/relay && python -X utf8 -u "<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/11d67961-2aa4-4353-bc12-a982038bfa55/scratchpad/flagnow757.py" &&
-  #896 | 2026-12-08T02:10:45.073Z | seat | Bash | cd D:/relay && python -X utf8 -u tools/standing/commit.py relay "component 5" "the spec tags row set to v0.49 and the face phrase set after reg_satisfiable read
-  #897 | 2026-12-08T02:11:37.597Z | seat | Bash | cd D:/relay && python -X utf8 -u "<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/11d67961-2aa4-4353-bc12-a982038bfa55/scratchpad/flagnow757.py" &&
-  #898 | 2026-12-08T02:11:44.961Z | seat | Bash | cd D:/relay && python -X utf8 -u "<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/11d67961-2aa4-4353-bc12-a982038bfa55/scratchpad/flagnow757.py" &&
-  #899 | 2026-12-08T02:13:56.754Z | seat | Bash | cd D:/relay && python -X utf8 -u "<the-profile-folder>/AppData/Local/Temp/claude/0fa2f3b7e932577a/11d67961-2aa4-4353-bc12-a982038bfa55/scratchpad/flagnow757.py" &&
 
-### ### **COMMANDS 899 ; G-EDIT-ROUTE OFFENCES 0 (SED IN ANY FORM AMONG THEM 0) ; THE PREVIOUS ACT AFTER ITS POST-PUSH SUITE 18 COMMANDS, OFFENCES 0 ; LOCAL lean OR lake COMMANDS 0 ; DISPATCHES 19 ; DETACHED RUNS 16 ; sed COMMANDS 0 ; REDIRECTS ONTO /dev/null 0 ; REDIRECTS OF ANY STREAM 2 ; PIPES INTO A SHELL FILTER 0 ; PIPES OF ANY KIND 1 ; ONE-LINE PROGRAMS 101 ; MOVE OR DELETE COMMANDS 2 ; BRANCH DELETES OF ONE BRANCH, NO GLOB, NO VARIABLE AND NOTHING CHAINED AFTER 2 OF 2 ; OUTBOUND REQUESTS 0, AN IDENTIFIER IN 0.**
+### ### **COMMANDS 865 ; G-EDIT-ROUTE OFFENCES 0 (SED IN ANY FORM AMONG THEM 0) ; THE PREVIOUS ACT AFTER ITS POST-PUSH SUITE 18 COMMANDS, OFFENCES 0 ; LOCAL lean OR lake COMMANDS 0 ; DISPATCHES 19 ; DETACHED RUNS 16 ; sed COMMANDS 0 ; REDIRECTS ONTO /dev/null 0 ; REDIRECTS OF ANY STREAM 2 ; PIPES INTO A SHELL FILTER 0 ; PIPES OF ANY KIND 1 ; ONE-LINE PROGRAMS 98 ; MOVE OR DELETE COMMANDS 1 ; BRANCH DELETES OF ONE BRANCH, NO GLOB, NO VARIABLE AND NOTHING CHAINED AFTER 1 OF 1 ; OUTBOUND REQUESTS 0, AN IDENTIFIER IN 0.**
