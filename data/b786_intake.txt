@@ -1,0 +1,81 @@
+b786 -- THE INTAKE OF THE RULING`S BLOCK, (R382)(4) [S2], ONE DRY RUN OVER data/b786_ferry.txt (tools/standing/intake.py, 2026-12-08T13:28:48Z)
+
+### each mismatch between the ruling and what the tools match: the block`s keys, the holds clause (handoff.py`s HOLD), the place
+### clause (handoff.py`s PLACE), the title against the act`s TITLE_NEEDLES, each cited path and line; nothing written but this bank.
+
+
+## BLOCK
+  OK        act : block 'b786' ; asked 'b786' ; the ACT line 'b786'
+  OK        ceiling_hours : block '10' ; (3)`s THE CEILING '10'
+  MISMATCH  last_slice_begun_by_hour : block 'the hour (3)(b) prints' ; (3)`s begun by hour None
+  OK        paper_served : block 'Weil positivity is equivalent to the Riemann Hypothesis: the criterion compiled in Lean, with a control it detects' ; THE PAPER THIS ACT SERVES 'Weil positivity is equivalent to the Riemann Hypothesis: the criterion compiled in Lean, with a control it detects'
+  OK        clause (1) corrigendum : (1) b785 AT ITS WEIGHT, AND THE CORRIGENDUM. By its closing b785 compi
+  OK        clause (2) place and close : (2) THE ACT'S PLACE AND ITS CLOSE. By the author's answer at b785's ro
+  OK        clause (3) price and the two lists : (3) STEP ZERO, THE PRICE AND THE CEILING. The step-zero reads and the 
+  OK        clause (4) the source rows : (4) THE SOURCE ROWS b785 HELD TO THE AUTHOR'S HAND. The rows [SR-2] an
+  OK        clause (5) the keys and the editions : (5) THE KEYS AND THE THIRTEEN EDITIONS, by part 2, in its order. (a) t
+  OK        clause (6) the editions to the gate : (6) THE THIRTEEN EDITIONS TO THE GATE, in this order: the criterion pa
+  OK        clause (7) the author's words : (7) THE AUTHOR'S WORDS of part 3's block [W] are banked as data/b786_a
+  OK        clause (8) count : (8) THE COUNT, printed by the closing, one disposition for each, none 
+  OK        clause (9) left to the acts after : (9) WHAT THIS ACT LEAVES TO THE ACTS AFTER, each named by one line of 
+  OK        clause (10) defaults : (10) THE DEFAULTS. Where the root's answer is not ready at the closing
+  OK        clause (11) block : (11) THE BLOCK, for the intake; its keys are the seat's to rename. The
+  OK        clause (12) root : (12) THIS ACT'S ROOT. One question at the root: the computing act, und
+  MISMATCH  clause (13) holds : clause (13) is not the line handoff.py`s HOLD reads
+  OK        expectations : block N1 N2 N3 N4 N5 ; the ferry N1 N2 N3 N4 N5
+  READ      default root_not_ready : root_not_ready=recommended
+  READ      default papers_captures : papers_captures=stage_after_masked_read
+  READ      default price_over_ceiling : price_over_ceiling=carry_editions_whose_gate_is_not_begun_by_the_hour_of_3b
+  READ      default close_refusal : close_refusal=clause_2g
+  MISMATCH  texts : a part 'PART3 -> data/b786_texts.txt' is no "<K> -> <file>"
+  OK        root_question : the root clause (12) ; parts 3 ; not in it NONE
+  READ      close : a key no tool of this intake matches: 'RECORD'
+  READ      kind : THIRTEEN EDITIONS TO THE GATE BY 153 KEYS, NO LEAN, NO COMPUTATION, A RECORD CLOSE
+
+## HOLDS
+  MISMATCH  the holds clause : ABSENT: no line opening "(n) THE DRAFT stands at" (handoff.py`s HOLD, :65) ; the second shape 0
+
+## PLACE
+  MISMATCH  the place clause : ABSENT: no line carrying THE ACT`S PLACE (handoff.py`s PLACE, :61) and 0 places bank rows
+
+## TITLE
+  VACUOUS   the title : no composed title (data/b786_findings.json not written before the record): the act`s 11 needles read against nothing
+
+## PATHS
+  OK        data/b785_closing.txt : relay ; OK
+  OK        data/b785_cells.txt : relay ; OK
+  OK        data/b785_misses.txt : relay ; OK
+  OK        data/b785_author_answers.txt : relay ; OK
+  OK        data/b785_ledgers.txt : relay ; OK
+  OK        CLAUDE.md : relay ; OK
+  OK        data/b786_ferry.txt : relay ; OK
+  OK        data/b786_keys.txt : relay ; OK
+  OK        data/b786_texts.txt : relay ; OK
+  OK        data/b786_closing.txt : relay ; THE ACT`S OWN, TO BE WRITTEN
+  OK        data/b786_writes_after_lock.txt : relay ; OK
+  OK        data/b785_texts.txt : relay ; OK
+  OK        BIBLIOGRAPHY.md : PLACE-papers ; OK
+  OK        tools/b779_keys.py : relay ; OK
+  OK        data/b786_author_words.txt : relay ; OK
+  OK        data/standing_clauses_v9.txt : relay ; OK
+  OK        tools/ferry_scan.py : relay ; OK
+  OK        tools/registration_gate.py : relay ; OK
+  OK        data/b785_defects.txt : relay ; OK
+  OK        data/b785_events.txt : relay ; OK
+  OK        data/b785_events_postseal.txt : relay ; OK
+  OK        OPEN_TRAILS.md : PLACE-papers ; OK
+  OK        REGISTRY.md : PLACE-papers ; OK
+  OK        FINDINGS.md : PLACE-papers ; OK
+
+## LINES
+  OK        OPEN_TRAILS :20597 : the file OPEN_TRAILS.md`s lines 20780
+
+## THE MISMATCHES, NAMED
+  (1) BLOCK / last_slice_begun_by_hour: block 'the hour (3)(b) prints' ; (3)`s begun by hour None
+  (2) BLOCK / clause (13) holds: clause (13) is not the line handoff.py`s HOLD reads
+  (3) BLOCK / texts: a part 'PART3 -> data/b786_texts.txt' is no "<K> -> <file>"
+  (4) HOLDS / the holds clause: ABSENT: no line opening "(n) THE DRAFT stands at" (handoff.py`s HOLD, :65) ; the second shape 0
+  (5) PLACE / the place clause: ABSENT: no line carrying THE ACT`S PLACE (handoff.py`s PLACE, :61) and 0 places bank rows
+  VACUOUS: TITLE / the title
+
+### ### **THE INTAKE OF b786`S RULING: MISMATCHES 5 ; THE BLOCK 11 KEYS, 17 OK, 6 READ, 3 MISMATCHED ; THE HOLDS 1 MISMATCHED ; THE PLACE 1 MISMATCHED ; THE TITLE VACUOUS ; THE PATHS 24 OK ; THE LINES 1 OK.**

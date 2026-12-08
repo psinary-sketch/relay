@@ -1,0 +1,382 @@
+{
+ "act": "b786",
+ "block_keys": [
+  "act",
+  "kind",
+  "close",
+  "ceiling_hours",
+  "last_slice_begun_by_hour",
+  "paper_served",
+  "clauses",
+  "expectations",
+  "defaults",
+  "texts",
+  "root_question"
+ ],
+ "rows": [
+  {
+   "arm": "BLOCK",
+   "item": "act",
+   "state": "OK",
+   "detail": "block 'b786' ; asked 'b786' ; the ACT line 'b786'"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "ceiling_hours",
+   "state": "OK",
+   "detail": "block '10' ; (3)`s THE CEILING '10'"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "last_slice_begun_by_hour",
+   "state": "MISMATCH",
+   "detail": "block 'the hour (3)(b) prints' ; (3)`s begun by hour None"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "paper_served",
+   "state": "OK",
+   "detail": "block 'Weil positivity is equivalent to the Riemann Hypothesis: the criterion compiled in Lean, with a control it detects' ; THE PAPER THIS ACT SERVES 'Weil positivity is equivalent to the Riemann Hypothesis: the criterion compiled in Lean, with a control it detects'"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (1) corrigendum",
+   "state": "OK",
+   "detail": "(1) b785 AT ITS WEIGHT, AND THE CORRIGENDUM. By its closing b785 compi"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (2) place and close",
+   "state": "OK",
+   "detail": "(2) THE ACT'S PLACE AND ITS CLOSE. By the author's answer at b785's ro"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (3) price and the two lists",
+   "state": "OK",
+   "detail": "(3) STEP ZERO, THE PRICE AND THE CEILING. The step-zero reads and the "
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (4) the source rows",
+   "state": "OK",
+   "detail": "(4) THE SOURCE ROWS b785 HELD TO THE AUTHOR'S HAND. The rows [SR-2] an"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (5) the keys and the editions",
+   "state": "OK",
+   "detail": "(5) THE KEYS AND THE THIRTEEN EDITIONS, by part 2, in its order. (a) t"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (6) the editions to the gate",
+   "state": "OK",
+   "detail": "(6) THE THIRTEEN EDITIONS TO THE GATE, in this order: the criterion pa"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (7) the author's words",
+   "state": "OK",
+   "detail": "(7) THE AUTHOR'S WORDS of part 3's block [W] are banked as data/b786_a"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (8) count",
+   "state": "OK",
+   "detail": "(8) THE COUNT, printed by the closing, one disposition for each, none "
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (9) left to the acts after",
+   "state": "OK",
+   "detail": "(9) WHAT THIS ACT LEAVES TO THE ACTS AFTER, each named by one line of "
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (10) defaults",
+   "state": "OK",
+   "detail": "(10) THE DEFAULTS. Where the root's answer is not ready at the closing"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (11) block",
+   "state": "OK",
+   "detail": "(11) THE BLOCK, for the intake; its keys are the seat's to rename. The"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (12) root",
+   "state": "OK",
+   "detail": "(12) THIS ACT'S ROOT. One question at the root: the computing act, und"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (13) holds",
+   "state": "MISMATCH",
+   "detail": "clause (13) is not the line handoff.py`s HOLD reads"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "expectations",
+   "state": "OK",
+   "detail": "block N1 N2 N3 N4 N5 ; the ferry N1 N2 N3 N4 N5"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "default root_not_ready",
+   "state": "READ",
+   "detail": "root_not_ready=recommended"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "default papers_captures",
+   "state": "READ",
+   "detail": "papers_captures=stage_after_masked_read"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "default price_over_ceiling",
+   "state": "READ",
+   "detail": "price_over_ceiling=carry_editions_whose_gate_is_not_begun_by_the_hour_of_3b"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "default close_refusal",
+   "state": "READ",
+   "detail": "close_refusal=clause_2g"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "texts",
+   "state": "MISMATCH",
+   "detail": "a part 'PART3 -> data/b786_texts.txt' is no \"<K> -> <file>\""
+  },
+  {
+   "arm": "BLOCK",
+   "item": "root_question",
+   "state": "OK",
+   "detail": "the root clause (12) ; parts 3 ; not in it NONE"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "close",
+   "state": "READ",
+   "detail": "a key no tool of this intake matches: 'RECORD'"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "kind",
+   "state": "READ",
+   "detail": "THIRTEEN EDITIONS TO THE GATE BY 153 KEYS, NO LEAN, NO COMPUTATION, A RECORD CLOSE"
+  },
+  {
+   "arm": "HOLDS",
+   "item": "the holds clause",
+   "state": "MISMATCH",
+   "detail": "ABSENT: no line opening \"(n) THE DRAFT stands at\" (handoff.py`s HOLD, :65) ; the second shape 0"
+  },
+  {
+   "arm": "PLACE",
+   "item": "the place clause",
+   "state": "MISMATCH",
+   "detail": "ABSENT: no line carrying THE ACT`S PLACE (handoff.py`s PLACE, :61) and 0 places bank rows"
+  },
+  {
+   "arm": "TITLE",
+   "item": "the title",
+   "state": "VACUOUS",
+   "detail": "no composed title (data/b786_findings.json not written before the record): the act`s 11 needles read against nothing"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b785_closing.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b785_cells.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b785_misses.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b785_author_answers.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b785_ledgers.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "CLAUDE.md",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b786_ferry.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b786_keys.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b786_texts.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b786_closing.txt",
+   "state": "OK",
+   "detail": "relay ; THE ACT`S OWN, TO BE WRITTEN"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b786_writes_after_lock.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b785_texts.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "BIBLIOGRAPHY.md",
+   "state": "OK",
+   "detail": "PLACE-papers ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "tools/b779_keys.py",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b786_author_words.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/standing_clauses_v9.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "tools/ferry_scan.py",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "tools/registration_gate.py",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b785_defects.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b785_events.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b785_events_postseal.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "OPEN_TRAILS.md",
+   "state": "OK",
+   "detail": "PLACE-papers ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "REGISTRY.md",
+   "state": "OK",
+   "detail": "PLACE-papers ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "FINDINGS.md",
+   "state": "OK",
+   "detail": "PLACE-papers ; OK"
+  },
+  {
+   "arm": "LINES",
+   "item": "OPEN_TRAILS :20597",
+   "state": "OK",
+   "detail": "the file OPEN_TRAILS.md`s lines 20780"
+  }
+ ],
+ "mismatches": [
+  {
+   "arm": "BLOCK",
+   "item": "last_slice_begun_by_hour",
+   "state": "MISMATCH",
+   "detail": "block 'the hour (3)(b) prints' ; (3)`s begun by hour None"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (13) holds",
+   "state": "MISMATCH",
+   "detail": "clause (13) is not the line handoff.py`s HOLD reads"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "texts",
+   "state": "MISMATCH",
+   "detail": "a part 'PART3 -> data/b786_texts.txt' is no \"<K> -> <file>\""
+  },
+  {
+   "arm": "HOLDS",
+   "item": "the holds clause",
+   "state": "MISMATCH",
+   "detail": "ABSENT: no line opening \"(n) THE DRAFT stands at\" (handoff.py`s HOLD, :65) ; the second shape 0"
+  },
+  {
+   "arm": "PLACE",
+   "item": "the place clause",
+   "state": "MISMATCH",
+   "detail": "ABSENT: no line carrying THE ACT`S PLACE (handoff.py`s PLACE, :61) and 0 places bank rows"
+  }
+ ],
+ "vacuous": [
+  {
+   "arm": "TITLE",
+   "item": "the title",
+   "state": "VACUOUS",
+   "detail": "no composed title (data/b786_findings.json not written before the record): the act`s 11 needles read against nothing"
+  }
+ ]
+}
