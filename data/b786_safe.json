@@ -624,6 +624,161 @@
     ],
     "as_wanted": true
    }
+  },
+  "RES": {
+   "stage": {
+    "at": "2026-12-08T16:32:09Z",
+    "rc": 0,
+    "edition": "phase1.5/proofs/THE_RESIDUE_OF_RH_v2_6.md",
+    "name": "THE_RESIDUE_OF_RH_v2_6.md",
+    "from_head": "2a0f66e272cfda6913db2a9c2560de7ada58e9fa",
+    "staged_equal": true,
+    "builders": [
+     {
+      "builder": "build_lean_map.py",
+      "rc": 0,
+      "verdict": "### ### **THE MAP OF LEAN: PAPERS 17 ; TABLES 24 ; ROWS 445 ; DECLARATIONS 325 ; CITATIONS 528, BY A SECOND METHOD 528, EQUAL ; REFUSED 0 ; WRITTEN.**",
+      "lines": [
+       "### ### **THE MAP OF LEAN: PAPERS 17 ; TABLES 24 ; ROWS 445 ; DECLARATIONS 325 ; CITATIONS 528, BY A SECOND METHOD 528, EQUAL ; REFUSED 0 ; WRITTEN.**"
+      ],
+      "as_wanted": true
+     },
+     {
+      "builder": "build_paper_map.py",
+      "rc": 0,
+      "verdict": "### ### **THE MAP BETWEEN PAPERS: PAPERS 17 ; POINTERS 583, INWARD 259, OUTWARD 324 ; BY A SECOND METHOD 583, EQUAL ; WRITTEN.**",
+      "lines": [
+       "  the yield: italic spans 585 ; title-like 294, and whole titles in another case 2 ; heads, lines of their own and steps 14 ; reference entries 302 (inward 26, outward 276, to the paper itself 0) ; short forms 18 ; ambiguous 0 ; rows 583 (inward 259, outward 324) ; by a second method 583",
+       "### ### **THE MAP BETWEEN PAPERS: PAPERS 17 ; POINTERS 583, INWARD 259, OUTWARD 324 ; BY A SECOND METHOD 583, EQUAL ; WRITTEN.**"
+      ],
+      "as_wanted": true
+     }
+    ],
+    "kind": "replacement",
+    "removed": {
+     "name": "THE_RESIDUE_OF_RH_v2_5.md",
+     "bytes": 51915,
+     "sha256": "842df6298f2644818a380e51a0fb3d49f6020220ed6db1e5e72bedd7959d8501",
+     "blob": "17da55dc5801435bf97e6ec42737af8ed04e27b5"
+    },
+    "word": {
+     "bank": "data/b786_author_answers.txt",
+     "carrier": "data/b786_put_5.json",
+     "clause": "(6)(c)"
+    },
+    "gate_bank": "data/b786_gate_RES.txt",
+    "placed": null,
+    "papers_in_index": [
+     "A_Place_to_Stand_v7_1.md",
+     "BALANCE_AND_POSITIVITY_v1_0_2.md",
+     "Exhaustive_Enumeration_v3_1.md",
+     "INVARIANCE_BARRIERS_v2_4.md",
+     "ONE_PAGE_PROOF_v3_2.md",
+     "PATHS_TO_THE_CRITICAL_LINE_v1_5.md",
+     "R_CURVE_CRITERION_v1_0_1.md",
+     "SIMPLICITY_OF_RIEMANN_ZEROS_v2_0_3.md",
+     "Seven_Mechanism_Classes_v5_0.md",
+     "Silence_of_Foundations_v3_1.md",
+     "Spectral_Inertness_v3_1.md",
+     "THE_EPSTEIN_CONTROL_OBJECT_v1_3.md",
+     "THE_RESIDUE_OF_RH_v2_6.md",
+     "THE_TWO_THREE_SUBSTRATE_AND_THE_TRIVIUM_v1_1.md",
+     "THE_UNCONDITIONAL_SURROUND_v1_3.md",
+     "Third_Identity_Element_v4_1.md",
+     "Which_Structure_Confines_v3_1_2.md"
+    ],
+    "papers_want": 17,
+    "maps_rebuilt_to_their_blobs": [],
+    "items": [
+     {
+      "name": "MAP_BETWEEN_PAPERS.md",
+      "bytes": 186960,
+      "sha256": "cf88a639fb66a9193e88b0ad74818b4a4533f3108f94a529a0ba30e805b16bb6",
+      "blob": "e3d9399645fa242402665727d9b41afbcfb4c82a"
+     },
+     {
+      "name": "MAP_OF_LEAN.md",
+      "bytes": 143851,
+      "sha256": "63027be3debf55d30d719fd95c6a5f5f085ebb1f53de1ac570eb2f3fb3ac388d",
+      "blob": "77415f381642dcc045b27e06911b452b852632cb"
+     },
+     {
+      "name": "THE_RESIDUE_OF_RH_v2_6.md",
+      "bytes": 53543,
+      "sha256": "6adf794ee2189616f0466ce18843b908c6d5b131583590d10daf5434468dfdf5",
+      "blob": "3643d22b912f9a53238bff9ba2c56460e597700e"
+     }
+    ]
+   },
+   "commit": {
+    "at": "2026-12-08T16:32:13Z",
+    "rc": 0,
+    "sha": "c69e38ee29b4da376c9a24b31ebe58a8b3e01613",
+    "parent": "2a0f66e272cfda6913db2a9c2560de7ada58e9fa",
+    "subject": "Entered by the gate: The Residue of the Riemann Hypothesis (THE_RESIDUE_OF_RH_v2_6.md), in place of THE_RESIDUE_OF_RH_v2_5.md, removed; MAP_OF_LEAN.md and MAP_BETWEEN_PAPERS.md rebuilt whole by the builders committed here",
+    "subject_equal": true,
+    "noreply": true,
+    "branch": "push-b786-safe"
+   },
+   "readback": {
+    "at": "2026-12-08T16:32:27Z",
+    "remote_main": "c69e38ee29b4da376c9a24b31ebe58a8b3e01613",
+    "equal": true,
+    "visibility": "PRIVATE",
+    "private": true,
+    "tree": [
+     "A_Place_to_Stand_v7_1.md",
+     "BALANCE_AND_POSITIVITY_v1_0_2.md",
+     "Exhaustive_Enumeration_v3_1.md",
+     "GATE.md",
+     "INVARIANCE_BARRIERS_v2_4.md",
+     "MAP_BETWEEN_PAPERS.md",
+     "MAP_OF_LEAN.md",
+     "ONE_PAGE_PROOF_v3_2.md",
+     "PATHS_TO_THE_CRITICAL_LINE_v1_5.md",
+     "R_CURVE_CRITERION_v1_0_1.md",
+     "SIMPLICITY_OF_RIEMANN_ZEROS_v2_0_3.md",
+     "Seven_Mechanism_Classes_v5_0.md",
+     "Silence_of_Foundations_v3_1.md",
+     "Spectral_Inertness_v3_1.md",
+     "THE_EPSTEIN_CONTROL_OBJECT_v1_3.md",
+     "THE_RESIDUE_OF_RH_v2_6.md",
+     "THE_TWO_THREE_SUBSTRATE_AND_THE_TRIVIUM_v1_1.md",
+     "THE_UNCONDITIONAL_SURROUND_v1_3.md",
+     "Third_Identity_Element_v4_1.md",
+     "Which_Structure_Confines_v3_1_2.md",
+     "build_lean_map.py",
+     "build_paper_map.py"
+    ],
+    "blobs": {
+     "MAP_BETWEEN_PAPERS.md": "EQUAL",
+     "MAP_OF_LEAN.md": "EQUAL",
+     "THE_RESIDUE_OF_RH_v2_6.md": "EQUAL"
+    },
+    "extra": [],
+    "removed": "THE_RESIDUE_OF_RH_v2_5.md",
+    "removed_absent": true,
+    "papers_inside": [
+     "A_Place_to_Stand_v7_1.md",
+     "BALANCE_AND_POSITIVITY_v1_0_2.md",
+     "Exhaustive_Enumeration_v3_1.md",
+     "INVARIANCE_BARRIERS_v2_4.md",
+     "ONE_PAGE_PROOF_v3_2.md",
+     "PATHS_TO_THE_CRITICAL_LINE_v1_5.md",
+     "R_CURVE_CRITERION_v1_0_1.md",
+     "SIMPLICITY_OF_RIEMANN_ZEROS_v2_0_3.md",
+     "Seven_Mechanism_Classes_v5_0.md",
+     "Silence_of_Foundations_v3_1.md",
+     "Spectral_Inertness_v3_1.md",
+     "THE_EPSTEIN_CONTROL_OBJECT_v1_3.md",
+     "THE_RESIDUE_OF_RH_v2_6.md",
+     "THE_TWO_THREE_SUBSTRATE_AND_THE_TRIVIUM_v1_1.md",
+     "THE_UNCONDITIONAL_SURROUND_v1_3.md",
+     "Third_Identity_Element_v4_1.md",
+     "Which_Structure_Confines_v3_1_2.md"
+    ],
+    "as_wanted": true
+   }
   }
  },
  "branch": {
@@ -634,5 +789,5 @@
   "branch": "push-b786-safe",
   "as_wanted": true
  },
- "at": "2026-12-08T16:22:18Z"
+ "at": "2026-12-08T16:32:27Z"
 }
