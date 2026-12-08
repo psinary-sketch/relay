@@ -1,0 +1,18 @@
+b786 -- (R396)(4): THE SOURCE ROWS [SR-2] AND [SR-4] FOUND BY SIZE AND DIGEST, EACH FOUND OR NOT ENTERED (2026-12-08T13:53:04Z)
+### written by tools/b786_sources.py find, committed before its run. The place: the account`s downloads folder, resolved by the account`s known-folder entry for downloads (User Shell Folders), walked once
+### at every depth by os.scandir (1011363 files); a file asked by its size and the opening of its sha256 as block [S] gives them, [SR-2] at (4)`s
+### size (the texts bank`s sha256 e72e061de5535565, wanted e72e061de5535565). No folder name, file name or path printed: a candidate by its depth, its modification time (UTC) and its sha256.
+### rows: the row | the file`s number in the row | size | the opening given | VERDICT | the full sha256 | how
+
+## THE CONTROLS (part 1 of the delivery, wanted FOUND; one planted ask, the part`s size with a digest opening 00000000, wanted NOT ENTERED; [SR-2] at b785`s size, wanted NOT ENTERED)
+  part 1   | 21,478 bytes | 98f21eedf70040ac | FOUND, wanted FOUND -- AS WANTED | 98f21eedf70040ac2d0f43e67083da8bd00959e93975689ae6e5db2ba80263ec | candidates of the size 1, opening as given 1 (one digest) ; the first at depth 0, modified 2026-12-08T12:26:46Z
+  planted  | 21,478 bytes | 00000000 | NOT ENTERED, wanted NOT ENTERED -- AS WANTED | - | files of that size 1, none opening as given (98f21eedf70040ac)
+  SR-2 old | 245,114 bytes | 4c8ab1344d6280fb | NOT ENTERED, wanted NOT ENTERED -- AS WANTED | - | files of that size 2, none opening as given (3fc97784b71ddd44)
+
+## THE [S] FILES ASKED (2, from the 2 rows SR-2 and SR-4)
+  SR-2  | file 1 | 261,932 bytes | 4c8ab1344d6280fb | FOUND | 4c8ab1344d6280fbf048ae8b2e5d16331ef4f44daa2f351c2f2574fc55c45117 | candidates of the size 1, opening as given 1 (one digest) ; the first at depth 0, modified 2026-12-06T23:07:20Z
+  SR-4  | file 1 | 562,796 bytes | ec465450256b0bff | NOT ENTERED | - | no file of that size at the place
+
+## THE ROWS SERVED (a row is served where one of its files is FOUND): SR-2 (file 1) ; NOT SERVED: SR-4 ; ROWS NAMING NO FILE: NONE
+
+### ### **SOURCES: [S] ROWS 2 ; FILES ASKED 2 ; FOUND 1 ; ROWS SERVED 1 OF 2 ; CONTROLS 3 OF 3 AS WANTED ; WALKED 1011363 FILES ; 354 s.**
