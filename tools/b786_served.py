@@ -152,11 +152,14 @@ def served(mode):
         n, at = ANS[k]
         wl = [i for i, l in enumerate(io.open(os.path.join(D, 'b786_waiting.txt'), encoding='utf-8').read().split(NL), 1)
               if l.startswith('  %s :%d |' % (OT, ln))]
-        texts.append((k, ln, key, 'FACT ITEM AT :%d SERVED at b786 under `(R396)`(3)(d): the fact item for the next edition of %s, %s, written '
-                      'by part 2`s key `%s` (PLACE-papers 8106ec79, the edition`s blob sha256 `%s`) and entered in the gated repository at %s on '
-                      'the author`s word of %s (relay `data/b786_put_%d.json`). The item`s line stands as written. (relay `data/b786_waiting.txt '
-                      ':%s`)' % (ln, ed['source'].split('/')[-1], ed['edition'], key, ed['comp_sha'][:16], e['commit']['sha'][:8], at, n,
-                                 wl[0] if len(wl) == 1 else '?')))
+        # ### the file the item names (an earlier edition than this act's source where the item was carried): the dry of 17:41:33Z named
+        # ### this act's source in its place, mended before the write
+        named_f = re.match(HEAD_RX, OL[ln - 1]).group(1).split('/')[-1]
+        texts.append((k, ln, key, 'FACT ITEM AT :%d SERVED at b786 under `(R396)`(3)(d): the item names %s; the paper`s edition of this act, %s '
+                      '(from %s), is written by part 2`s key `%s` (PLACE-papers 8106ec79, the edition`s blob sha256 `%s`) and entered in the gated '
+                      'repository at %s on the author`s word of %s (relay `data/b786_put_%d.json`). The item`s line stands as written. (relay '
+                      '`data/b786_waiting.txt :%s`)' % (ln, named_f, ed['edition'], ed['source'].split('/')[-1], key, ed['comp_sha'][:16],
+                                                        e['commit']['sha'][:8], at, n, wl[0] if len(wl) == 1 else '?')))
     new_o = base_o + ''.join(NL + t + NL for _k, _l, _y, t in texts)
     NO = new_o.split(NL)
     app_all = NL.join(t for _k, _l, _y, t in texts)
