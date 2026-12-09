@@ -1,0 +1,85 @@
+{
+ "act": "b791",
+ "at": "2026-12-09T18:22:11Z",
+ "source": "kinds",
+ "patterns": [
+  "relay/data/b791_*",
+  "relay/tools/b791_*",
+  "relay/tools/acts/b791.py",
+  "relay/tools/standing/*",
+  "relay/data/act_current.json",
+  "relay/data/act_roots.txt",
+  "relay/data/b675_corrigenda.txt",
+  "relay/data/b792_rules.txt",
+  "relay/tools/mirror_prevbuild.json",
+  "relay/data/b790_*_push_out.txt",
+  "PLACE-papers/FINDINGS.md",
+  "PLACE-papers/OPEN_TRAILS.md",
+  "PLACE-papers/ERRATA.md",
+  "PLACE-papers/REGISTRY.md",
+  "PLACE-papers/BIBLIOGRAPHY.md",
+  "relay/data/b790_author_answers.txt",
+  "relay/data/b790_closing.txt",
+  "relay/data/b791_author_answers.txt",
+  "relay/data/b791_author_answers.json",
+  "relay/data/b791_answer_check.txt",
+  "relay/data/b791_author_words.txt",
+  "relay/data/b791_author_words_preseal.txt",
+  "relay/data/b791_address_scan_postlock.txt",
+  "relay/data/b791_address_scan_commits.txt",
+  "relay/data/b791_events_postseal.txt",
+  "relay/data/b790_address_scan_commits.txt",
+  "relay/data/b790_steps.json",
+  "SIDE-explicit-formula/*"
+ ],
+ "sources": {
+  "data/b791_ferry.txt": "ca89fcf433a1c5a7f02a59794cd6276ea16811dd3330cd63e2d142b56eec8378",
+  "data/b791_amendments.json": "ABSENT",
+  "tools/b791_worklist.py#PP_EDITED": "3b276f8f6fedfbf6d7e511bfc1f57aee3d5eeb0f2942f64861eab17f01ca6088",
+  "data/b791_face.txt": "ABSENT",
+  "tools/b791_face_blocks.txt": "ABSENT",
+  "tools/b791_worklist.py#W_WORDS": "c896d6a8d9d15f818055d5c75e287ad923f61616d340fdbc316e3b1628eaf3ef"
+ },
+ "word_rows": [
+  {
+   "pattern": "relay/data/b791_address_scan_commits.txt",
+   "clause": "(R401)(1): data/b791_address_scan_commits.txt, begun by b790`s closing route and appended by this act`s commits; the next act`s begun by this act`s closing route (the one-call tool`s scan after the closing commit, b764 [K19])"
+  },
+  {
+   "pattern": "relay/data/b790_address_scan_commits.txt",
+   "clause": "(R401)(1): b790`s address-scan bank, its last append committed at a29db215 before any bank of this act, and that commit`s own scan append riding with the opening row"
+  },
+  {
+   "pattern": "relay/data/b790_steps.json",
+   "clause": "(R401)(1): b790`s step row 30 for a29db215, the commit of its two leftovers under its closing phase, riding with the opening row"
+  },
+  {
+   "pattern": "relay/tools/acts/b791.py",
+   "clause": "(R401)(2): tools/acts/b791.py, the act`s module, written from (R401)`s block by tools/standing/actfile.py new, G-ACTROOT-BANKED`s list naming this act`s own banks and no bank not yet written"
+  },
+  {
+   "pattern": "relay/data/act_current.json",
+   "clause": "(R401)(3): data/act_current.json, from which the standing tools read the act"
+  },
+  {
+   "pattern": "relay/data/b675_corrigenda.txt",
+   "clause": "(R401)(1): the corrigenda bank, one row for b790 appended (shared, additive)"
+  },
+  {
+   "pattern": "relay/tools/standing/*",
+   "clause": "(R401)(2): the kernel route for the act in SIDE-explicit-formula, as b785 ordered it, a standing repair with its control planted, before any kernel write: tools/standing/commit.py, fold/record.tpl and VERSION, a version commit of its own"
+  },
+  {
+   "pattern": "SIDE-explicit-formula/*",
+   "clause": "(R401)(4)(c), (5), (6): one new file for the family`s statement as a definition with its instance at the control; the kernel`s list of imports and its print targets; no file that stands at v0.49 edited beyond those; the tag v0.50 where (4)(c) compiles"
+  },
+  {
+   "pattern": "PLACE-papers/OPEN_TRAILS.md",
+   "clause": "(R401)(7): [O], the order`s line, and [C], the corrigendum lines (da) to (dd), appended after (4)(d); no dated line rewritten"
+  },
+  {
+   "pattern": "PLACE-papers/FINDINGS.md",
+   "clause": "(R401)(2): the sentences of the close as b785`s, appended; no dated line rewritten"
+  }
+ ]
+}
