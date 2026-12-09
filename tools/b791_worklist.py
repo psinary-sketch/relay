@@ -1130,6 +1130,15 @@ GENS_WITH_BANK_B764 = (('the repairs` planted controls', 'tools/b770_repair_cont
 # ### HANDOFF_COMMIT, the corrigendum's commit, so record 11's tail key stands at its own place in time), the rest by their steps; later
 # ### commits appended as made; b774's stands in git at tools/b774_worklist.py
 CHAIN = ()   # ### b791: the act's relay commits after step zero's banks, in their order, appended as made; b790's stands in git at tools/b790_worklist.py
+# ### b791, Component 4 (the Edit tool, 2026-12-09, before the lock, the probe of standing-a1 at 20:09:03Z stopping in _anc_pairs on an empty
+# ### CHAIN): the act's relay commits after step zero's banks (5bc6b2dd), every one, in their order, read by git log --reverse
+# ### 5bc6b2dd..HEAD (20:10Z: 25 commits), the step-rows commits among them, the kernel's and the papers' steps apart; each key worded from
+# ### its subject; later commits appended as made
+CHAIN = (('rows_sz', '3868ac19'), ('census_tool', '748ed67b'), ('census_tool2', 'f103439f'), ('census_tool3', '8396e472'), ('census_tool4', 'a7b12fe7'),
+         ('census_bank', '40e9e802'), ('design_tool', '28a3bd06'), ('design_tool2', '8659ac28'), ('design_bank', '2b31f642'), ('disp_tool', '5dffdb73'),
+         ('disp_tool2', 'e83a3530'), ('c2_banks', '2c07556e'), ('c2_banks2', 'ba39b2f4'), ('plan_tool', 'f2278597'), ('plan_tool2', '64dd429b'),
+         ('plan_tool3', 'a28634eb'), ('plan_bank', '8c3c8a16'), ('ledgers_tool', '20e4284e'), ('ledgers_tool2', '9ccf8060'), ('ledgers_banks', '0c42ba36'),
+         ('rows_c3', '362ddb9e'), ('tag_kernels', 'b68cbe1a'), ('needles', 'b3848d43'), ('prev_window', '5c85bd06'))
 # ### b785, Component 5 (the Edit tool, 2026-12-07, before the lock): the act's relay commits after step zero's banks (d49d347d, step 9),
 # ### every one, in their order, read by git log --reverse d49d347d..HEAD (scratch gens785.py, read only, 22:2xZ: 34 commits), the
 # ### step-rows commits among them, the kernels' and the papers' steps apart; the corrigendum keyed corr; later commits appended as made
