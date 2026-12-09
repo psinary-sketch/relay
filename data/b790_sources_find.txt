@@ -1,0 +1,20 @@
+b790 -- (R400)(4): THE SOURCE ROW [SR-9] AND THE ROWS [SR-4] TO [SR-6] FOUND BY SIZE AND DIGEST, EACH FOUND OR NOT ENTERED (2026-12-09T13:20:49Z)
+### written by tools/b790_sources.py find, committed before its run. The place: the account`s downloads folder, resolved by the account`s known-folder entry for downloads (User Shell Folders), walked once
+### at every depth by os.scandir (1011482 files); a file asked by its size and the opening of its sha256 as block [S] gives them (this act`s for [SR-9],
+### (R398)`s for [SR-4] to [SR-6]; the texts banks` sha256 93bb704e91fc3110 + 1ad8821b10208cc4, wanted 93bb704e91fc3110 + 1ad8821b10208cc4). No folder name, file name or path printed: a candidate by its depth, its modification time (UTC) and its sha256.
+### rows: the row | the file`s number in the row | size | the opening given | VERDICT | the full sha256 | how
+
+## THE CONTROLS (part 1 of the delivery, wanted FOUND; one planted ask, the part`s size with a digest opening 00000000, wanted NOT ENTERED; [SR-9]`s size with a digest opening 00000000, wanted NOT ENTERED)
+  part 1       | 24,743 bytes | 18f70121deb5b8a2 | FOUND, wanted FOUND -- AS WANTED | 18f70121deb5b8a2a502aaaf027aa8c85a63d26c9ff8110f96454dddeec867d8 | candidates of the size 10, opening as given 1 (one digest) ; the first at depth 0, modified 2026-12-09T12:35:48Z
+  planted      | 24,743 bytes | 00000000 | NOT ENTERED, wanted NOT ENTERED -- AS WANTED | - | files of that size 10, none opening as given (0bb4757bd387fd85, 18f70121deb5b8a2, 45add71516754026)
+  SR-9 planted | 213,961 bytes | 00000000 | NOT ENTERED, wanted NOT ENTERED -- AS WANTED | - | files of that size 1, none opening as given (b7efb9ca75bf2f45)
+
+## THE [S] FILES ASKED (4, from the 4 rows SR-9, SR-4, SR-5 and SR-6)
+  SR-9  | file 1 | 213,961 bytes | b7efb9ca75bf2f45 | FOUND | b7efb9ca75bf2f45876f390559ed19db938c28bef419893e4887e7a35a49055d | candidates of the size 1, opening as given 1 (one digest) ; the first at depth 0, modified 2026-12-09T01:19:43Z
+  SR-4  | file 1 | 562,796 bytes | ec465450256b0bff | NOT ENTERED | - | no file of that size at the place
+  SR-5  | file 1 | 552,297 bytes | 7b1598bcac94af6d | NOT ENTERED | - | no file of that size at the place
+  SR-6  | file 1 | 793,224 bytes | 00bfa95a5d582655 | NOT ENTERED | - | no file of that size at the place
+
+## THE ROWS SERVED (a row is served where one of its files is FOUND): SR-9 (file 1) ; NOT SERVED: SR-4, SR-5, SR-6 ; ROWS NAMING NO FILE: NONE
+
+### ### **SOURCES: [S] ROWS 4 ; FILES ASKED 4 ; FOUND 1 ; ROWS SERVED 1 OF 4 ; CONTROLS 3 OF 3 AS WANTED ; WALKED 1011482 FILES ; 6 s.**
