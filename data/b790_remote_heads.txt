@@ -1,0 +1,31 @@
+b790 -- THE REMOTE HEADS AFTER THE PUSHES, IN THE POST-PUSH SUITE`S PLACE ((R396)(2)(a) as (R400)(2) carries it, amendment row 1; b775`s reference) (read at 2026-12-09T16:10:51Z; one `git ls-remote --heads --tags origin` per repository; each repository by its role)
+
+## relay: the remote read, 8 refs
+  refs/heads/main: remote bcceb1ca ; wanted bcceb1ca (the read-back of b790_relay_push-b790-preroot_push_out.txt) ; local bcceb1ca ; EQUAL
+## papers: the remote read, 12 refs
+  refs/heads/main: remote 46868c9c ; wanted 46868c9c (the read-back of b790_PLACE-papers_push-b790-preroot_push_out.txt) ; local 46868c9c ; EQUAL
+## the gated repository: the remote read, 1 refs
+  refs/heads/main: remote d14b7b09 ; wanted d14b7b09 (this act`s last entry (Spectral Inertness v3.2) ; local: the clone`s HEAD on push-b790-safe) ; local d14b7b09 ; EQUAL
+## SIDE-explicit-formula: the remote read, 150 refs
+  refs/heads/main: remote 6bd94cbf ; wanted 6bd94cbf (the head data/b786_remote_heads.txt read, no commit at this act) ; local 6bd94cbf ; EQUAL
+  refs/tags/v0.49: remote 6bd94cbf ; wanted 6bd94cbf (its commit, b785`s, unmoved) ; local 6bd94cbf ; EQUAL
+  refs/tags/v0.49 (object): remote 698333f9 ; wanted 698333f9 (its object, as b785 and b786 read it) ; local 698333f9 ; EQUAL
+## SIDE-kernel: the remote read, 36 refs
+  refs/heads/main: remote 49a3193f ; wanted 49a3193f (the head data/b786_remote_heads.txt read, no commit at this act) ; local 49a3193f ; EQUAL
+  refs/tags/v1.11: remote 49a3193f ; wanted 49a3193f (its commit, b785`s, unmoved) ; local 49a3193f ; EQUAL
+  refs/tags/v1.11 (object): remote ae0e7be7 ; wanted ae0e7be7 (its object, as b785 and b786 read it) ; local ae0e7be7 ; EQUAL
+## SIDE-lv-conservation: the remote read, 50 refs
+  refs/heads/main: remote 385d1fbc ; wanted 385d1fbc (the head data/b786_remote_heads.txt read, no commit at this act) ; local 385d1fbc ; EQUAL
+  refs/tags/v0.17.0: remote 385d1fbc ; wanted 385d1fbc (its commit, b785`s, unmoved) ; local 385d1fbc ; EQUAL
+  refs/tags/v0.17.0 (object): remote 1671bc54 ; wanted 1671bc54 (its object, as b785 and b786 read it) ; local 1671bc54 ; EQUAL
+
+## THE PLANTED CONTROLS (the comparison and the reference, in memory and on b774`s banks)
+  an equal head: EQUAL (wanted EQUAL) AS WANTED
+  a moved head: NOT EQUAL (wanted NOT EQUAL) AS WANTED
+  a head absent at the remote: ABSENT (wanted ABSENT) AS WANTED
+  a tag read by its peeled commit: EQUAL (wanted EQUAL) AS WANTED
+  (d`) b774`s relay: the read-back 33f6e068, the last step row 7dde8b1e, the remote read 33f6e068: EQUAL ; NOT EQUAL (wanted EQUAL ; NOT EQUAL) AS WANTED
+  a capture file of two captures read by the later: 2026-01-01T01:00:00Z ; bbbbbbbb (wanted 2026-01-01T01:00:00Z ; bbbbbbbb) AS WANTED
+  a tag object moved, its peeled commit the same: EQUAL ; NOT EQUAL (wanted EQUAL ; NOT EQUAL) AS WANTED
+
+### ### **THE REMOTE HEADS: REPOSITORIES 6, READ 6 ; REFS 12 ; EQUAL 12 ; NOT EQUAL 0 ; ABSENT 0 ; UNREAD 0 ; CONTROLS 7 OF 7 AS WANTED ; EACH REMOTE AT THE COMMITS WANTED**

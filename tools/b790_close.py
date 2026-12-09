@@ -858,7 +858,8 @@ def closing(mode):
     # ### hours
     L += ['## THE HOURS BY STEP, FROM THE STEP ROWS (data/b790_steps.json), THE WAITS APART']
     L += ['### row | repository | commit | at | phase | hours since the row before | of which a wait (each wait from its question to its answer)']
-    WT = [dict(start=w['start'], end=w['end']) for w in W if w['end']] + [dict(start=a_, end=b_) for a_, b_, _w in TEXT_QUESTIONS]
+    # ### each call's wait counted once: the questions of one call share their ask and their answer ((8)'s waits, b790's put 2 of four)
+    WT = [dict(start=a_, end=b_) for a_, b_ in sorted(set((w['start'], w['end']) for w in W if w['end']) | set((a_, b_) for a_, b_, _w in TEXT_QUESTIONS))]
     spans = []
     prev_at = OPENING
     for n, r in enumerate(steps, 1):
