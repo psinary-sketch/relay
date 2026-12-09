@@ -1,0 +1,29 @@
+b789 -- (R399)(5), K-ROOT-651: THE BOUND M2 WITH ITS PROOF, (K-c), THE POINT AND THE RADIUS AND STEP, by tools/b789_certificate.py `prepare` (2026-12-09T08:05:34Z), before the controls (K-a), (K-b) and before the certifying evaluation; the evaluator tools/b667_epstein_certify.py imported unedited, 3072 bits
+
+THE PROOF OF THE BOUND ON THE COUNT (written before M2 is used). Q(x, y) = x^2 + xy + c y^2 = (x + y/2)^2 + (DQ/4) y^2, c = (1 + DQ)/4.
+  Q(x, y) <= t gives y^2 <= 4t/DQ, so |y| <= 2 sqrt(t/DQ): at most 4 sqrt(t/DQ) + 1 integers y. For each y, (x + y/2)^2 <= t puts x in
+  an interval of length at most 2 sqrt(t): at most 2 sqrt(t) + 1 integers x. So N(t) = #{(x, y) in Z^2 : Q(x, y) <= t} (the origin counted)
+  is at most (4 sqrt(t/DQ) + 1)(2 sqrt(t) + 1) = A t + B sqrt(t) + 1, A = 8/sqrt(DQ), B = 2 + 4/sqrt(DQ).
+THE PROOF OF M2. For Re s >= sigma0 > 1, Z''(s) = SUM r(n) (log n)^2 n^(-s), absolutely convergent, so |Z''(s)| <= SUM_{n>=2} r(n) f(n),
+  f(t) = (log t)^2 t^(-sigma0). Head: n <= X = 100,000, r(n) by enumeration, each term in balls. Tail: R(t) = SUM_{n<=t} r(n) = N(t) - 1;
+  f decreases on [X, oo) where log X > 2/sigma0 (asserted). By partial summation, SUM_{n>X} r(n) f(n) = -R(X) f(X) + INT_X^oo R(t)(-f'(t)) dt
+  (R(Y) f(Y) -> 0 as sigma0 > 1); with R(t) <= N_b(t) = A t + B sqrt(t) + 1 and -f' >= 0 there, and integrating by parts,
+  tail <= (N_b(X) - R(X)) f(X) + A I(sigma0) + (B/2) I(sigma0 + 1/2), I(a) = INT_X^oo (log t)^2 t^(-a) dt
+  = X^(1-a) [ (log X)^2/(a-1) + 2 log X/(a-1)^2 + 2/(a-1)^3 ]. M2 = the upper bound of head + tail, each in balls at 128 bits.
+
+## -23: THE POINT ([K](2)) -- PROVES NOTHING
+  the start: the banked root (rounded: height 651, real part 1.0157); the refined point z0: height 651, real part 1.0157 ; its key sha256 2bef36591cbd4cca
+  Newton on the midpoints at 3072 bits, the derivative by a difference at 1e-40: step 0 upper |Z| 0.000233 ; step 1 upper |Z| 1.35e-8 ; step 2 upper |Z| 4.50e-17
+  the upper bound of |Z(z0)| under 1e-12: True ; 16.4 s
+## -23: sigma0 = Re z0 - 0.0001 rounded down at the fifth place = 101559/100000
+## -23: THE BOUND M2 ([K](1)), DQ = 23, X = 100000
+  A = 8/sqrt(DQ) = [1.6681153 +/- 1.25e-8] ; B = 2 + 4/sqrt(DQ) = [2.8340577 +/- 4.38e-8]
+  the head, n from 2 to X, 19919 values of the form represented, R(X) = 130982: [582.79519 +/- 3.43e-7]
+  the tail by partial summation: [879776.32 +/- 8.13e-4]
+  M2 (the upper bound of head + tail) = 880359.1144 ; 0.1 s
+## -23: (K-c) THE COUNT BOUND AGAINST ENUMERATION
+  t = 1000: N(t) by enumeration (the origin counted) 1319 ; A t + B sqrt(t) + 1 = 1758.736085 ; the bound at or above the count: YES
+  t = 10000: N(t) by enumeration (the origin counted) 13093 ; A t + B sqrt(t) + 1 = 16965.55889 ; the bound at or above the count: YES
+  t = 100000: N(t) by enumeration (the origin counted) 130983 ; A t + B sqrt(t) + 1 = 167708.7390 ; the bound at or above the count: YES
+## -23: THE TRIAL d ([K](4)) at h = 1e-8, one evaluation: d = [4.0273939 +/- 1.37e-8]
+## -23: THE RADIUS AND THE STEP ([K](4)): r = 1e-6 ; h = 1e-7 (r the largest power of ten at most d/(2 M2) = 2.287e-6 and at most 1e-4) ; 3.8 s
