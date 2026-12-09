@@ -101,7 +101,7 @@ CLAUSES = (
     ('(R396)(2)(d)', 'PROBE OUTPUT OUTSIDE THE TRACKED TREE', 'USED: the seat`s probes (scratch chiprobe789.py, ltime789.py, chain789.py, the timing of the '
      'dips) wrote nothing to the tree ; the lowest-pair tool`s band units (data/b789_lp_units_*.jsonl) stand untracked, committed by nothing'),
     ('(R396)(2)(e)', 'BANKS PUSHED BEFORE THE LOCK, THE PUSH CHECK READ BEFORE EACH PUSH', 'IN PART: a record close takes no lock ; the push check read '
-     'CLEAR before each push of the relay and the papers ; one push refused by its own check for a step row not committed (data/b789_defects.txt (i))'),
+     'CLEAR before each push of the relay and the papers ; one push refused by its own check for a step row not committed (data/b789_defects.txt (k))'),
     ('(R396)(2)(f)', 'A ROW AFTER THE SEAL IN THE COUNTER`S FORM', 'a record close takes no seal ; every row of the events and defects banks carries its actor '
      'and its tag in the counter`s form, counted on this page ; the rows after the root in data/b789_events_postseal.txt by append.py, below'),
     ('(R396)(2)(g)', 'THE DEFAULT AT A REFUSAL OF THE CLOSE', 'NOT USED: no tool of the close refused to this page'),
@@ -787,7 +787,7 @@ def closing(mode):
     c5 = [r for r in steps if r['phase'] == 'component 5']
     k_start = c1[-1]['at'] if c1 else None
     k_h = hours(k_start, CERT['at']) if (k_start and CERT['at']) else None
-    L += ['## THE CEILING AND THE SHARES ((R399)(3)): %d hours from the opening row %s, the waits inside them, ending %s ; at this page %.2f h, within by %.2f h ; (5) from the last row of component 1 (%s) to the certifying evaluation (%s), %s h of its %.1f ; (4) begun at %s (its first row), before %s, the hour 2 ; its last field committed at %s ; the close begun at %s (its first row), before %s, the hour the price table prints ; (3)(d)`s default not used: the thirteen fields reached inside the share (data/b789_price.txt, its foot: %s)' % (
+    L += ['## THE CEILING AND THE SHARES ((R399)(3)): %d hours from the opening row %s, the waits inside them, ending %s ; at this page %.2f h, within by %.2f h ; (5) from the last row of component 1 (%s) to the certifying evaluation (%s), %s h of its %.1f ; (4) begun at %s (its first row), before %s, the hour 2 ; its last row (the score and its push`s step row) at %s ; the close begun at %s (its first row), before %s, the hour the price table prints ; (3)(d)`s default not used: the thirteen fields reached inside the share (data/b789_price.txt, its foot: %s)' % (
         CEILING_H, OPENING, CEILING_END, used, CEILING_H - used, (k_start or '?')[11:19], (CERT['at'] or '?')[11:19], ('%.2f' % k_h) if k_h is not None else '?', K_SHARE_H,
         (c3[0]['at'] if c3 else '?')[11:19], C3_BY[11:19], (c3[-1]['at'] if c3 else '?')[11:19], (c5[0]['at'] if c5 else '?')[11:19], CLOSE_BY[11:19], foot('%s_price.txt' % ACT)), '']
     runs_ = []
