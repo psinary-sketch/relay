@@ -223,8 +223,9 @@ def run(mode):
             L.insert(2, 'As Zzyzx 1901 showed, a planted work.')
             pr_ = RC.compare(NL.join(L), mp0, banks)
             case(any(w[1] == 'Zzyzx' and w[4] for w in pr_['works']), 'PLANTED: a work the body names by author and year with no reference line printed')
-        case(not pairs(dict(label='PATHS'), t0n, e0['edition']) and pairs(dict(label='ONE PAGE PROOF'), t0n, e0['edition']),
-             'PLANTED: the label PATHS does not pair with the criterion paper, the label ONE PAGE PROOF does')
+        # ### b788: the first paper of this act is The Epstein Control Object (b786's was the criterion paper); mended after the dry of 03:45:46Z
+        case(not pairs(dict(label='PATHS'), t0n, e0['edition']) and pairs(dict(label='EPSTEIN CONTROL OBJECT'), t0n, e0['edition']),
+             'PLANTED: the label PATHS does not pair with the first paper (The Epstein Control Object), the label EPSTEIN CONTROL OBJECT does')
     case(RW.find_rows('- A. Watkins, *A t*, 2004. Read whole.', ['Watkins'], [('b0', 'SRC-1', 'Watkins, A t (2004)')]) == [('b0', 'SRC-1', 'BY ITS AUTHORS AND YEAR')],
          'PLANTED: find_rows reads a row by its authors and year')
     stamp = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
