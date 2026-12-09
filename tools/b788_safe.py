@@ -75,6 +75,11 @@ WORDS = {
     # ### WSC: the author's answer to gate 2's question (one item), put at 2026-12-09T03:57:50Z by data/b788_put_3.json and answered at
     # ### 04:03:35Z, banked by fold.py record answers in data/b788_author_answers.txt; the needle is the question's last words and the answer
     'WSC': (ANSWERS, 'data/b788_put_3.json', 'Does it enter the gated repository in the place of v3.1.2?"="Enter v3.1.3 (Recommended)"', '(6)(c)'),
+    # ### APTS: the author's answer to gate 7's question (one item and the order's list), put at 2026-12-09T04:27:06Z by data/b788_put_4.json
+    # ### and answered at 04:30:33Z in the author's own words, banked by fold.py record answers in data/b788_author_answers.txt: enter v7.3 as
+    # ### option 1 does, the order's condition not declared met at this edition, the six lines carried unclassed; the needle is the question's
+    # ### last words and the answer's opening, read once
+    'APTS': (ANSWERS, 'data/b788_put_4.json', 'Does it enter the gated repository in the place of v7.2?"="Enter v7.3 in the place of v7.2, as option 1 does, with two changes', '(6)(c)'),
 }
 STANDING_KEYS = ()   # ### no word for gates ahead stands at this act: each key enters on the answer to its own question
 STALE_WORD = "The author's word for a clean gate"   # ### carried from b782: the word of 3 December 16:48 is not used at this act either
