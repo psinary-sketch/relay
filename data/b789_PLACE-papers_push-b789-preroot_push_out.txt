@@ -1,0 +1,11 @@
+push_gated: capture on -> /d/relay/tools/../data/b789_PLACE-papers_push-b789-preroot_push_out.txt (2026-12-09T09:37:47Z)
+push_gated: visibility -> PLACE-papers PRIVATE (relay data/repo_visibility.txt) ; the push date 2026-12-09
+push_gated: pushcheck CLEAR -- branch push-b789-preroot stands; data/b789_steps.json committed
+push_gated: repo ../<the-papers-repository-folder>/PLACE-papers ; branch push-b789-preroot ; tip 59efd74f15357fea12ef566c949821511e836f1c ; checkout before main
+table_gate: (R179)(5) -- the terminal table regenerated in memory and its grade cells diffed before the push
+table_gate: face b789_registration_certificate_651.txt ; prior rows 2110 (relay HEAD data/terminal_table.json) ; regenerated rows 2113 ; rows added 3 ; gone 0 ; grade cells moved 0 ; named on the face 0
+table_gate: PASS -- no grade cell moved that the face does not name
+To https://github.com/<account>/PLACE-papers.git
+   2fd8539..59efd74  push-b789-preroot -> main
+push_gated: main read back at the remote: 59efd74f15357fea12ef566c949821511e836f1c
+push_gated: DONE -- main and 0 tag(s) pushed and read back
