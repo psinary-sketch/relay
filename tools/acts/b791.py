@@ -643,10 +643,12 @@ def runner_ok(S):
 # ### b785's name. The json is in b784's form, which carries no "findings" key (b784's and b785's alike; b775's and b783's carry
 # ### one), so the owed entry is read from the text bank's foot (the line after this one's needles) and the json's key read absent
 #⟪OVERRIDE checks MARK bcd4d281b141 1⟫
-    return e is None and K.CORR_LINE is None and j.get('of') == 'b790' and 'findings' not in j \
-        and ((j.get('banks') or {}).get('events') or {}).get('rows') == 43 and ((j.get('banks') or {}).get('defects') or {}).get('rows') == 13 \
-        and ((j.get('banks') or {}).get('events_postseal') or {}).get('rows') == 0 \
-        and ((j.get('banks') or {}).get('counter') or {}).get('items') == 56 and ((j.get('banks') or {}).get('counter') or {}).get('equal_to_banks') is True \
+    # ### b791, defect (r) (the Edit tool, 23:1xZ, the act part's probe of 22:37:21Z failing the arm live): b785's json form stood (counts
+    # ### as rows, no findings key); b791's json is b790's form (data/b791_corrigendum.json: banks as counts, findings owed with the close)
+    return e is None and K.CORR_LINE is None and j.get('of') == 'b790' and j.get('findings') == 'owed with b791`s close' \
+        and (j.get('banks') or {}).get('events') == 44 and (j.get('banks') or {}).get('defects') == 12 \
+        and (j.get('banks') or {}).get('items') == 56 == (j.get('banks') or {}).get('events', 0) + (j.get('banks') or {}).get('defects', 0) \
+        and (j.get('banks') or {}).get('claim') == 16 and (j.get('banks') or {}).get('close') == 40 \
         and evs == [] and dfs == [] \
 #⟪END⟫
 # ### b771, Component 4 (the Edit tool): the template's line formats the entry line into the foot's needle, which a None refuses; the
@@ -1411,12 +1413,12 @@ CLOSING_SECTIONS = ('CORRIGENDUM ((R401)(1)-(2))',   # ### the template's headin
     (STEPZERO_BANKS d49d347d, 16:29:11Z) and that before Component 1's (C1_RELAY 009d7381, 16:34:24Z)."""
 #⟪END⟫
 #⟪SECTION checks 13⟫
-        and int(m.group(3)) == len(S['cit_misses']) == 0 and int(m.group(1)) == 83 \
-        and '### ### **THE FERRY`S PATHS 24 ; OK 21 ; NONE 0.**' in c \
+        and int(m.group(3)) == len(S['cit_misses']) == 0 and int(m.group(1)) == 78 \
+        and '### ### **THE FERRY`S PATHS 21 ; OK 18 ; NONE 0.**' in c \
         and '### ### **THE CHECK CLEAN** (halts 0: Lean paths and nouns 0, comparatives 0)' in c \
-        and "data/b791_citation_check.txt: CITES CHECKED 83 ; OK 83 ; MISSES 0 ; THE FERRY'S PATHS 24 ; OK 21 ; NONE 0 ; the act's own to be written 3 ;" in (S['stepz'] or '') \
+        and "THE CITATION CHECK (data/b791_citation_check.txt): CITES CHECKED 78 ; OK 78 ; MISSES 0 ; THE FERRY'S PATHS 21 ; OK 18 ; NONE 0 ; THE CHECK CLEAN." in (S['stepz'] or '') \
         and 'THE DELETES: NONE NAMED, NONE MADE' in (S['stepz'] or '') and K.DELETE == () and K.KERNEL_DELETES == () \
-        and 'THE READ-FIRST BANK, committed at relay 167b4bf7' in (S['stepz'] or '') \
+        and 'THE READ-FIRST BANK at 523f498b' in (S['stepz'] or '') \
 #⟪END⟫
 # ### b754, defect (a'): the bank's foot read, not its first match -- the seat's row :34 quotes b753's foot "CITES CHECKED 91 ; OK 90 ; MISSES 1"
 # ### b754, defect (a'), its fifth to seventh readers (found sweeping the templates after the closing's dry run): the record tool's two entry
@@ -1521,12 +1523,11 @@ _TITLE_NEEDLES_B773 = ('## The record’s upkeep, under (R400): b772 at its weig
         and (S['corrj'] or {}).get('findings') == 'owed with b791`s close' \
 #⟪END⟫
 #⟪SECTION checks 19⟫
-        and (j.get('weight') or {}).get('closing') == 'a32c452f' and (j.get('weight') or {}).get('root') == '0df0d44f' \
-        and (j.get('weight') or {}).get('root_chained_from') == 'da533d6a' and (j.get('weight') or {}).get('hours_to_row_50') == 5.74 \
-        and [c_.get('tag') for c_ in (j.get('corrigendum') or [])] == ['cd', 'ce', 'cf'] \
-        and all(c_.get('equal') is True for c_ in (j.get('corrigendum') or [])) \
-        and j.get('claims_otherwise') == [] and j.get('defects_struck') == [] and j.get('corrigenda_row') == 102 and K.WEIGHT_LINE is None \
-        and '  (102) ' in S['corrigenda'] and '  (103) ' not in S['corrigenda'] \
+        and (j.get('weight') or {}).get('closing') == '14218a99' and (j.get('weight') or {}).get('root') == '97af5aa3' \
+        and (j.get('weight') or {}).get('root_chained_from') == '77a9bcdf' and (j.get('weight') or {}).get('step_row') == '238d7e6d' \
+        and j.get('lines') == ['da', 'db', 'dc', 'dd'] and j.get('read_narrower') == 1 \
+        and j.get('claims_otherwise') == 0 and j.get('corrigenda_row') == 108 and K.WEIGHT_LINE is None \
+        and '  (108) ' in S['corrigenda'] and '  (109) ' not in S['corrigenda'] \
 #⟪END⟫
 #⟪SECTION checks 23⟫
 # ### b772's report lines (report sections 2-5, rewritten at Component 4 by the Edit tool, 2026-11-29, where b771's keys stood under
@@ -1783,14 +1784,14 @@ ENTRY_NEEDLES_B770 = ('**b790 at its weight and the corrigendum**', '**The price
     wr_ = {}
     for _k, p_, h_ in K.PP_WRITES:
         wr_.setdefault(h_[:8], set()).add(p_)
-    keys_ = ['ledgerspp', 'closelinepp']
+    keys_ = ['ledgerspp']   # ### b791, defect (r): the one papers commit of (7), [O] at 6d765113 (b785's two keys stood)
     fok_ = bool(pf_) and sorted(pf_) == sorted(ch_) and all(set(pf_[k_] or []) == wr_.get(ch_[k_], set()) for k_ in ch_) \
         and sorted(wr_) == sorted(ch_.values()) and [h_ for h_, v_ in wr_.items() if 'FINDINGS.md' in v_] == []
     nok_ = K.PP_NEW == () and not [p_ for _k, p_, _h in K.PP_WRITES if p_ not in K.PP_EDITED]
     # ### b785, Component 5 (the Edit tool, 2026-12-07, the act part's probe of 23:25:05Z failing the arm live and negative): the base read
     # ### as b783's 5570925e; b785's base ab9296a0 (PRE_PP, b784's record at its remote), its two commits a31b3362 and 14c9f094 (PP_CHAIN)
     return [k_ for k_, _h in K.PP_CHAIN] == keys_ and LEDGER_GROUPS == () and fok_ and nok_ \
-        and K.PRE_PP.startswith('ab9296a0') \
+        and K.PRE_PP.startswith('46868c9c') \
         and set(S['pp_head_files']) <= set(K.PP_WRITTEN) \
         and bool(S['ancpp']) and all(v is True for v in S['ancpp'].values()) \
         and bool(S['reg_blobs']) and all(a is not None and a == b for a, b in S['reg_blobs'].values())
@@ -1830,10 +1831,12 @@ ENTRY_NEEDLES_B770 = ('**b790 at its weight and the corrigendum**', '**The price
     # ### b785, Component 5 (the Edit tool, 2026-12-07, where b783's three standing commits stood under b785's name): the one standing
     # ### commit of the act, the kernel route of (R395)(2) at relay 82207c97, VERSION v1.40.8 (step 5, before any kernel write;
     # ### data/b785_events.txt (11)), entering at v1.40.7; b783's form stands in git at tools/acts/b783.py
-    st_ = sc_ == ['82207c97'] and isinstance(K.C1_STANDING, str) and K.C1_STANDING[:8] == sc_[0] \
-        and [(r_[1], r_[2][:8]) for r_ in K.STANDING_REPAIRS] == [('v1.40.8', '82207c97')] \
-        and sv_ == ['v1.40.8'] \
-        and K.STANDING_VERSION_ENTERING == 'v1.40.7' and K.STANDING_VERSION == 'v1.40.8' \
+    # ### b791, defect (r): the act's one standing commit, the kernel route of (R401)(2) at relay 0d9037a8, VERSION v1.40.10, entering at
+    # ### v1.40.9 (b785's 82207c97 at v1.40.8 stood)
+    st_ = sc_ == ['0d9037a8'] and isinstance(K.C1_STANDING, str) and K.C1_STANDING[:8] == sc_[0] \
+        and [(r_[1], r_[2][:8]) for r_ in K.STANDING_REPAIRS] == [('v1.40.10', '0d9037a8')] \
+        and sv_ == ['v1.40.10'] \
+        and K.STANDING_VERSION_ENTERING == 'v1.40.9' and K.STANDING_VERSION == 'v1.40.10' \
         and (_s(blob(ROOT, '%s:tools/standing/VERSION' % K.PRE_RELAY)) or '').strip() == K.STANDING_VERSION_ENTERING \
         and (_s(blob(ROOT, 'HEAD:tools/standing/VERSION')) or '').strip() == K.STANDING_VERSION
     return all(t_.get(k_) for k_ in ks_) and [t_[k_] for k_ in ks_] == sorted(t_[k_] for k_ in ks_) \
@@ -1873,7 +1876,12 @@ ENTRY_NEEDLES_B770 = ('**b790 at its weight and the corrigendum**', '**The price
     # ### dispatch rows in fcb56cd1 -- each bank committed again on its own after the last tool commit (9dfbaa8a, 7fdb9284) and at HEAD its
     # ### blob there; the template's rule (no generator commit carrying its bank) read whole on every other commit, and these three
     # ### named here as defect (q), each commit carrying the tool and the bank, no other ride allowed
-    rides_ = {'the dispatch tool`s controls': ('d2ae2c82', 'fcb56cd1'), 'the dispatch rows': ('fcb56cd1',)}
+    # ### b791, defect (r) (the Edit tool, 23:2xZ, the act part's probe of 22:37:21Z failing the arm live on b785's nine rows, its feet,
+    # ### its 16 hours, its ceiling foot, its plan commit and its roster): b791's eight generator rows (the worklist's GENS), no row of
+    # ### GENS_WITH_BANK (LEFT EMPTY BY (R401)(4): each tool committed before its run), the feet of data/b791_price.txt :43 and
+    # ### data/b791_corrigendum.txt's last line, the ceiling 8 hours by (R401)(3)(a), tools/b791_ceiling.py's foot, the price table the
+    # ### first plan at 3733e62a before dispatch 1 (19:26:33Z), the roster 255, OPEN 76, CLOSED 179 at HEAD and at 46868c9c
+    rides_ = {}
     gc_ = dict((r_[0], r_[2]) for r_ in K.GENS)
     gk_ = []
     for n_, d_ in sorted((S['gens'] or {}).items()):
@@ -1884,36 +1892,35 @@ ENTRY_NEEDLES_B770 = ('**b790 at its weight and the corrigendum**', '**The price
         gk_.append((n_, bool(b_) and b_ == _txt(d_.get('blob')) and bool(d_.get('gen_first')) and d_['gen_first'][0] == d_.get('gen_full')
                     and fok_ and d_['data'] in bf_ and d_['tool'] not in bf_ and all(tg_) and bool(d_.get('t_bank')) and max(tg_) < d_['t_bank']))
     wk_ = _gwb_ok(S)
-    feet_ = [('b791_price.txt', "THE PRICE TABLE: STEP ZERO 0.11 h ; THE CLOSE 5.01-19.55 h, BEGUN BY HOUR 10.99 (2026-12-08T02:51:23Z) ; THE LOWER SUM 13.83 h "
-                                "AGAINST THE CEILING 16 h, WITHIN BY 2.17 h ; THE UPPER SUM 72.07 h ; DISPATCHES 11-26, THE CAP 26 ; LEAN 1926-5768 LINES ; "
-                                "SHARES (a) 5.72 h, (b) 0.33 h, (c) 0.87 h, (d) 0.18 h, (e) 0.61 h, (f)(i) 0.41 h, (f)(ii) 0.43 h ; NOTHING CARRIED BY (3)(d)"),
-             ('b791_corrigendum.txt', "ITEMS 56: EVENTS 43, DEFECTS 13 ; CLAIM 19, CLOSE 37 ; REPEAT 40 ; NEW 16 ; b790 AT ITS WEIGHT: 13 ITEMS READ FROM THEIR BANKS ; "
-                                      "THE EVENTS BANK 43, EQUAL TO THE COUNTER ; THE CORRIGENDUM: 3 LINES, (cd) TO (cf) AS BLOCK [C] GIVES THEM, EACH READ AS (R401)(1) GIVES IT ; "
-                                      "CLAIMS OF (R401)(1) A BANK READS OTHERWISE 0 ; READ NARROWER 1 (THE 5.74 HOURS, TO ROW 50) ; NO DEFECT OF b790 STRUCK ; "
-                                      "THE ENTRY AT FINDINGS OWED WITH THIS ACT'S RECORD.")]
+    feet_ = [('b791_price.txt', "THE PRICE TABLE: STEP ZERO 0.25 h SPENT ; THE LEAN CLOSE 3.49 h (b785`s route), BEGUN BY HOUR 4.51 ; THE RECORD CLOSE 0.59 h "
+                                "(b790`s), BEGUN BY HOUR 7.41 ; THE PLAN BEGUN BY HOUR 4.51 ; THE SHARES 2, 1, 2 AND 1 h ; THE SUM 10.14 h AGAINST 8 h ; "
+                                "THE DISPATCH CAP 8 ; THE WAITS INSIDE THE CEILING"),
+             ('b791_corrigendum.txt', "ITEMS 56: EVENTS 44, DEFECTS 12 (THE TWO ROWS AFTER THE ROOT (43), (44) AMONG THEM) ; CLAIM 16, CLOSE 40 ; REPEAT 43 ; "
+                                      "NEW 13 ; b790 AT ITS WEIGHT: 10 ITEMS READ FROM THEIR BANKS ; THE BANKS BY TAG EQUAL TO THE COUNTER (THE ROWS AFTER "
+                                      "THE ROOT APART) ; THE CORRIGENDUM: 4 LINES, (da) TO (dd) AS BLOCK [C] GIVES THEM ; FIGURES OF (R401)(1) A BANK READS "
+                                      "OTHERWISE 0 ; READ NARROWER 1")]
     ft_ = [_vlast(_txt(rd(n_))) == w_ for n_, w_ in feet_]
     pj_ = __import__('json').loads(rd('b791_price.json') or '{}')
     amr_ = (__import__('json').loads(rd('b791_amendments.json') or '{}').get('rows')) or []
     cg_ = int(pj_.get('ceiling_amended_h') or pj_.get('ceiling_h') or 0)
-    amok_ = cg_ == 16 and pj_.get('ceiling_amended_h') is None and len(amr_) == 1 and amr_[0].get('deposits') is False \
+    amok_ = cg_ == 8 and pj_.get('ceiling_amended_h') is None and len(amr_) == 1 and amr_[0].get('deposits') is False \
         and sorted(amr_[0].get('moves') or []) == ['mirror', 'postpush', 'prev', 'project_set'] and 'ceiling' not in amr_[0] \
         and (amr_[0].get('stands_in') or {}).get('postpush') == 'data/b791_remote_heads.txt'
     cer_ = re.match(r'^THE CEILING READ BEFORE THE LOCK \(\(R401\)\(3\), read-only, \d\d:\d\d:\d\dZ\): SPENT [\d.]+ h FROM THE OPENING ROW ; '
-                    r'THE LAST PART BEGUN, \(4\)\(f\)\(ii\), AT 19:12:54Z, 3\.35 h FROM THE OPENING ROW ; '
-                    r'PARTS 6 OF 6 DONE, \(4\)\(g\) FOUND ALREADY BROUGHT, NONE CARRIED BY THE HOUR ; THE LOCK BEFORE THE HOUR 02:51:23Z ; '
+                    r'PARTS (\d+) OF \1 DONE, (?:NONE BEGUN PAST THE HOUR|BEGUN PAST THE HOUR [^;]+) ; THE LOCK (?:BEFORE|PAST) THE HOUR 22:53:06 ; '
                     r'WAITS [\d.]+ h INSIDE THE CEILING ; LEFT -?[\d.]+ h OF %d ; THE CLOSE AT [\d.]+-[\d.]+ h FROM THE OPENING ROW, [^;]+ ; '
-                    r'CONTROLS (\d+) OF \1 AS WANTED\.$' % cg_, _vlast(_txt(S['ceilt'])))
+                    r'CONTROLS (\d+) OF \2 AS WANTED\.$' % cg_, _vlast(_txt(S['ceilt'])))
     ce_ = bool(K.C1_CEILING) and bool(_txt(S['ceilt'])) and _txt(S['ceilt']) == _txt(blob(ROOT, '%s:data/b791_ceiling.txt' % K.C1_CEILING)) \
         and gs(ROOT, 'log', '-1', '--format=%H', '--', 'data/b791_ceiling.txt').strip()[:8] == K.C1_CEILING[:8] and bool(cer_) and amok_
     om_ = re.search(r'(?m)^### ### \*\*ORDERS (\d+) ; OPEN (\d+) ; CLOSED (\d+) ;', _txt(S['orderst']))
-    o0_ = re.search(r'(?m)^### ### \*\*AT ab9296a0: ORDERS (\d+) ; OPEN (\d+) ; CLOSED (\d+) ; STATUS MOVED FROM HEAD 1\.\*\*', _txt(S['orderst']))
-    ro_ = bool(om_) and bool(o0_) and om_.groups() == ('255', '76', '179') and o0_.groups() == ('254', '76', '178') \
+    o0_ = re.search(r'(?m)^### ### \*\*AT 46868c9c: ORDERS (\d+) ; OPEN (\d+) ; CLOSED (\d+) ; STATUS MOVED FROM HEAD 0\.\*\*', _txt(S['orderst']))
+    ro_ = bool(om_) and bool(o0_) and om_.groups() == ('255', '76', '179') and o0_.groups() == ('255', '76', '179') \
         and int(om_.group(1)) == int(om_.group(2)) + int(om_.group(3))
     dr0_ = [r_ for r_ in (S['drows'] or []) if isinstance(r_, dict) and r_.get('kind') == 'dispatch']
-    pl_ = (K.C2_PLAN_FIRST or '')[:8] == 'ba7b9b87' and not os.path.exists(os.path.join(D, 'b791_plan.txt')) and bool(dr0_) \
+    pl_ = (K.C2_PLAN_FIRST or '')[:8] == '3733e62a' and not os.path.exists(os.path.join(D, 'b791_plan.txt')) and bool(dr0_) \
         and gs(ROOT, 'log', '-1', '--format=%H', '--', 'data/b791_price.txt').strip()[:8] == K.C2_PLAN_FIRST[:8] \
         and _iso_epoch(dr0_[0].get('at') or '') is not None and _ct(ROOT, K.C2_PLAN_FIRST) < _iso_epoch(dr0_[0].get('at') or '')
-    return len(gk_) == len(K.GENS) == 9 and all(o_ for _n, o_ in gk_) and len(wk_) == len(K.GENS_WITH_BANK) == 1 and all(o_ for _n, o_ in wk_) \
+    return len(gk_) == len(K.GENS) == 8 and all(o_ for _n, o_ in gk_) and len(wk_) == len(K.GENS_WITH_BANK) == 0 \
         and ce_ and all(ft_) and DATA_BANKS == () and LEDGER_GROUPS == () and pl_ and ro_ and not os.path.exists(os.path.join(D, 'b791_reproduce.txt'))
     _B783_C34 = r"""
     feet_ = [('b791_price.txt', "THE PRICE TABLE: STEP ZERO 0.19 h ; THE LOWER SUM 16.25 h AGAINST THE CEILING 14 h, OVER BY 2.25 h ; THE UPPER SUM 35.38 h ; "
@@ -2071,14 +2078,18 @@ def _iso_epoch(x):
     mn_ = h_(ef_, 'refs/heads/main')
     tags_ = [K.WEIL_TAG_B759, K.WEIL_TAG_B763] + list(K.ORDER_TAGS_B763) + [K.WEIL_TAG_B765, K.WEIL_TAG_B767, K.WEIL_TAG_B768] + ([K.WEIL_TAG] if K.WEIL_TAG else [])
     tg_ = sorted(r for r in ef_ if re.match(r'^refs/tags/v0\.(39|[4-9]\d)', r))
-    ef_ok = bool(K.WEIL_TAG) and K.WEIL_TAG[0] == 'v0.49' and tuple(K.WEIL_TAG) == otd_.get('SIDE-explicit-formula') \
+    # ### b791, defect (r) (the Edit tool, 23:2xZ, the act part's probe of 22:37:21Z failing the arm live on b785's three kernels): one
+    # ### kernel moved, SIDE-explicit-formula's main at a0202fa4 (RUNNER_COMMIT) with v0.50 cut there, the entering main 6bd94cbf (EF_BASE)
+    # ### with v0.49 peeling to it and v0.48 to 3ab82ec1; SIDE-kernel and SIDE-lv-conservation unmoved at v1.11's and v0.17.0's commits
+    ef_ok = bool(K.WEIL_TAG) and K.WEIL_TAG[0] == 'v0.50' and tuple(K.WEIL_TAG) == otd_.get('SIDE-explicit-formula') \
         and K.WEIL_TAG[2] == K.RUNNER_COMMIT and mn_ == h_(ef_, 'refs/remotes/origin/main') == K.RUNNER_COMMIT \
-        and K.EF_MAIN == K.EF_BASE == '3ab82ec1e7b8c3e24effb855eb6e5a24b44f3a8e' != K.RUNNER_COMMIT \
-        and p_(ef_, 'refs/tags/v0.48') == K.EF_BASE and h_(ef_, 'refs/tags/v0.48').startswith('6ed0070b') \
+        and K.EF_BASE == '6bd94cbfce87548ff08d092ee2faef855ca46d5b' != K.RUNNER_COMMIT \
+        and p_(ef_, 'refs/tags/v0.49') == K.EF_BASE and h_(ef_, 'refs/tags/v0.49').startswith('698333f9') \
+        and p_(ef_, 'refs/tags/v0.48') == '3ab82ec1e7b8c3e24effb855eb6e5a24b44f3a8e' and h_(ef_, 'refs/tags/v0.48').startswith('6ed0070b') \
         and p_(ef_, 'refs/tags/v0.47') == 'f1bb361f701d65d871628f93dc972f607d9bd839' and h_(ef_, 'refs/tags/v0.47').startswith('68059e17') \
         and all(h_(ef_, 'refs/heads/' + b) == t == h_(ef_, 'refs/remotes/origin/' + b) for b, t in K.EF_BRANCHES) and K.ZQ_TIP == K.ZQ_ENTERING \
         and h_(ef_, 'refs/tags/' + K.ZQ_TAG[0]) == K.ZQ_TAG[1] and p_(ef_, 'refs/tags/' + K.ZQ_TAG[0]) == K.ZQ_TAG[2] \
-        and tg_ == sorted(['refs/tags/v0.39', 'refs/tags/v0.40', 'refs/tags/v0.47', 'refs/tags/v0.48'] + ['refs/tags/' + t_[0] for t_ in tags_]) \
+        and tg_ == sorted(['refs/tags/v0.39', 'refs/tags/v0.40', 'refs/tags/v0.47', 'refs/tags/v0.48', 'refs/tags/v0.49'] + ['refs/tags/' + t_[0] for t_ in tags_]) \
         and p_(ef_, 'refs/tags/v0.39') == K.LAND_BRANCH[1] and p_(ef_, 'refs/tags/v0.40') == K.COEFF_LAND_BRANCH[1] \
         and all(h_(ef_, 'refs/tags/' + n_) == o_ and p_(ef_, 'refs/tags/' + n_) == pl_ for n_, o_, pl_ in tags_) \
         and K.WEIL_BRANCH[0] == 'push-b770-proof' and tuple(K.WEIL_BRANCH) == tuple(K.WEIL_BRANCH_B770) \
@@ -2092,9 +2103,11 @@ def _iso_epoch(x):
     mains_ = ('refs/heads/main', 'refs/remotes/origin/main')
     left_ = bool(sk_) and bool(lv_) and len(K.KERNEL_REFS_LEFT) == 22 \
         and all(kd_[k_].get(r_) == (o_, pl_) for k_, r_, o_, pl_ in K.KERNEL_REFS_LEFT if r_ not in mains_)
-    ot_ = [k_ for k_, _t, _o, _p in K.ORDER_TAGS] == ['SIDE-explicit-formula', 'SIDE-kernel', 'SIDE-lv-conservation'] \
+    ot_ = [k_ for k_, _t, _o, _p in K.ORDER_TAGS] == ['SIDE-explicit-formula'] \
         and all(kd_[k_].get('refs/tags/' + t_) == (o_, pl_) and h_(kd_[k_], 'refs/heads/main') == pl_ == h_(kd_[k_], 'refs/remotes/origin/main')
                 for k_, t_, o_, pl_ in K.ORDER_TAGS) \
+        and p_(sk_, 'refs/tags/v1.11').startswith('49a3193f') and h_(sk_, 'refs/heads/main') == p_(sk_, 'refs/tags/v1.11') == h_(sk_, 'refs/remotes/origin/main') \
+        and p_(lv_, 'refs/tags/v0.17.0').startswith('385d1fbc') and h_(lv_, 'refs/heads/main') == p_(lv_, 'refs/tags/v0.17.0') == h_(lv_, 'refs/remotes/origin/main') \
         and p_(sk_, 'refs/tags/v1.10') == '96a474d5d824ed14b4dad35348b41d0ce1899e19' \
         and p_(lv_, 'refs/tags/v0.16.0') == '836ec05028de3e9cc44b48ab3f877543ae0ba359' \
         and p_(sk_, 'refs/tags/v1.9') == '4705c56214e4635eddd0387c86b989fb54def457' \
@@ -2112,7 +2125,7 @@ def _iso_epoch(x):
     last_ = {}
     for _k, kn, c, b in K.KERNEL_COMMITS:
         last_[(kn, b)] = c
-    kc_ = len(K.KERNEL_COMMITS) == 14 and len(ct_) == 14 and len(last_) == 3 \
+    kc_ = len(K.KERNEL_COMMITS) == 1 and len(ct_) == 1 and len(last_) == 1 \
         and all(h_(kd_[kn], 'refs/heads/' + b) == c == h_(kd_[kn], 'refs/remotes/origin/' + b) for (kn, b), c in last_.items()) \
         and all(('refs/remotes/origin/' + b) in ct_.get(k, []) and 'refs/remotes/origin/main' in ct_.get(k, []) for k, _kn, _c, b in K.KERNEL_COMMITS) \
         and all(sorted(r_ for r_ in ct_.get(k, []) if r_.startswith('refs/tags/')) == [tagof_[kn]] for k, kn, _c, _b in K.KERNEL_COMMITS)
@@ -2258,16 +2271,19 @@ def _vlast(t):
     # ### the foot read last, so that a foot planted after it is the one read (the probe of 23:25:05Z: the first foot read, the plant passed)
     oms_ = re.findall(r'(?m)^### ### \*\*ORDERS (\d+) ; OPEN (\d+) ; CLOSED (\d+) ;', _txt(S['orderst']))
     om_ = oms_[-1] if oms_ else None
-    o0_ = re.search(r'(?m)^### ### \*\*AT ab9296a0: ORDERS (\d+) ; OPEN (\d+) ; CLOSED (\d+) ; STATUS MOVED FROM HEAD 1\.\*\*', _txt(S['orderst']))
-    ord_ = bool(om_) and bool(o0_) and tuple(om_) == ('255', '76', '179') and o0_.groups() == ('254', '76', '178') \
+    # ### b791, defect (r) (the Edit tool, 23:1xZ, the act part's probe of 22:37:21Z failing the arm live on b785's figures): the roster
+    # ### 255, OPEN 76, CLOSED 179 at HEAD and at the act's base 46868c9c, moved by nothing ([O]'s line plans and does not close:
+    # ### data/b791_ledgers.txt :15); no closing line at this act; two dispatches and two reads within the cap of 8 (data/b791_price.txt :38, :43)
+    o0_ = re.search(r'(?m)^### ### \*\*AT 46868c9c: ORDERS (\d+) ; OPEN (\d+) ; CLOSED (\d+) ; STATUS MOVED FROM HEAD 0\.\*\*', _txt(S['orderst']))
+    ord_ = bool(om_) and bool(o0_) and tuple(om_) == ('255', '76', '179') and o0_.groups() == ('255', '76', '179') \
         and int(om_[0]) == int(om_[1]) + int(om_[2]) \
-        and 'the orders by tools/standing/orders.py`s rule: at HEAD 254, OPEN 76 ; after the write 255, OPEN 77 ; moved [\'W-ORD-READ-KEYS-CARRY-SOURCE-ROWS\'] ;' in _txt(rd('b791_ledgers.txt')) \
-        and '### ### **(4)(a)`S CLOSING LINE AND (4)(c)`S FACT ITEMS: THE ORDER W-ORD-FINITE-RANGE-PREMISE ; AT HEAD OPEN ; AFTER CLOSED ; MOVED 1 ;' in _txt(rd('b791_closeline.txt'))
+        and 'the orders by tools/standing/orders.py`s rule: at HEAD 255, after the write 255 ; moved none ; W-ORD-ZQ-FAMILY OPEN before and after' in _txt(rd('b791_ledgers.txt')) \
+        and not os.path.exists(os.path.join(D, 'b791_closeline.txt'))
     dr_ = [r_ for r_ in S['drows'] or [] if isinstance(r_, dict)]
     dn_ = sorted(int(r_.get('n') or 0) for r_ in dr_ if r_.get('kind') == 'dispatch')
-    disp_ = dn_ == list(range(1, 18)) and sorted(int(r_.get('n') or 0) for r_ in dr_ if r_.get('kind') == 'read') == list(range(1, 18)) \
-        and not [r_ for r_ in dr_ if r_.get('kind') == 'dispatch_refused'] and len(dn_) <= K.MAX_DISPATCHES == 26 \
-        and 'DISPATCHES 11-26, THE CAP 26 ;' in _txt(S['pricet'])
+    disp_ = dn_ == [1, 2] and sorted(int(r_.get('n') or 0) for r_ in dr_ if r_.get('kind') == 'read') == [1, 2] \
+        and not [r_ for r_ in dr_ if r_.get('kind') == 'dispatch_refused'] and len(dn_) <= K.MAX_DISPATCHES == 8 \
+        and ' ; THE DISPATCH CAP 8 ; ' in _txt(S['pricet'])
     zt_ = sorted(f_ for f_ in os.listdir(T) if f_.startswith('b791_') and f_.endswith('.py') and 'zenodo.org' in (read(os.path.join(T, f_)) or ''))
     return LEDGER_GROUPS == () and not (S['ledgersj'] or {}) and ord_ and disp_ and S['integ_md5'] == K.INTEGRATION_DRAFT_MD5 and zt_ == []
 
