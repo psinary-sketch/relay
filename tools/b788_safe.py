@@ -80,7 +80,39 @@ WORDS = {
     # ### option 1 does, the order's condition not declared met at this edition, the six lines carried unclassed; the needle is the question's
     # ### last words and the answer's opening, read once
     'APTS': (ANSWERS, 'data/b788_put_4.json', 'Does it enter the gated repository in the place of v7.2?"="Enter v7.3 in the place of v7.2, as option 1 does, with two changes', '(6)(c)'),
+    # ### EPS, RES, PATHS, SMC, EE: the one question after the last gate ((6)(c)), put by data/b788_put_5.json at 2026-12-09T04:39:53Z; its
+    # ### call was rejected at 04:49:01Z with no answer returned, and the author gave the word as a typed message after the interrupt, banked
+    # ### verbatim by tools/standing/append.py in data/b788_author_words.txt (04:54Z): "all five enter, each in its predecessor's place",
+    # ### naming each edition (TYPED); the needle stands once in that bank, each key's name in the word and in the question read by (23)
+    'EPS': (WORDSBANK, 'data/b788_put_5.json', "all five enter, each in its predecessor's place", '(6)(c)'),
+    'RES': (WORDSBANK, 'data/b788_put_5.json', "all five enter, each in its predecessor's place", '(6)(c)'),
+    'PATHS': (WORDSBANK, 'data/b788_put_5.json', "all five enter, each in its predecessor's place", '(6)(c)'),
+    'SMC': (WORDSBANK, 'data/b788_put_5.json', "all five enter, each in its predecessor's place", '(6)(c)'),
+    'EE': (WORDSBANK, 'data/b788_put_5.json', "all five enter, each in its predecessor's place", '(6)(c)'),
 }
+# ### a word typed by the author in place of a menu's answer: each key's name as the word gives it, and as the carrying question gives it
+TYPED = {'EPS': ('the control paper v1.4', 'The Control at Discriminant −23: the Zeta Function of the Principal Form x² + xy + 6y², v1.4'),
+         'RES': ('The Residue v2.7', 'The Residue of the Riemann Hypothesis, v2.7'),
+         'PATHS': ('Paths v1.7', 'Paths to the Critical Line, v1.7'),
+         'SMC': ('The Instructions v5.2', 'The Instructions in the Specification of ξ(s), Stage by Stage, v5.2'),
+         'EE': ('Exhaustive Enumeration v3.3', 'Exhaustive Enumeration, v3.3')}
+
+
+def typed_ok(k, text=None, q=None):
+    """a typed word (from WORDSBANK): the carrying question one question holding the key's name as the question gives it, and the words bank,
+    its whitespace collapsed, holding the key's name as the word gives it once"""
+    if k not in TYPED:
+        return False
+    if q is None:
+        cp = os.path.join(RELAY, *WORDS[k][1].split('/'))
+        if not os.path.isfile(cp):
+            return False
+        qs = json.load(io.open(cp, encoding='utf-8'))['questions']
+        if len(qs) != 1:
+            return False
+        q = qs[0]['question']
+    t = io.open(os.path.join(RELAY, *WORDSBANK.split('/')), encoding='utf-8').read() if text is None else text
+    return TYPED[k][1] in q and ' '.join(t.split()).count(TYPED[k][0]) == 1
 STANDING_KEYS = ()   # ### no word for gates ahead stands at this act: each key enters on the answer to its own question
 STALE_WORD = "The author's word for a clean gate"   # ### carried from b782: the word of 3 December 16:48 is not used at this act either
 PLACED = {}   # ### no placing: each of the seven editions is screened at its stage with no lift, as every paper is (selftest (21))
@@ -546,7 +578,7 @@ def selftest(*a):
     PW = {'_P': (ANSWERS, 'data/b788_put_1.json', 'Does the planted paper enter the gated repository?"="Enter it (Recommended)"', '(6)(c)')}
     case('(4) WORDS holds keys of the order alone, each from the answers bank, its question banked by the composer as data/b788_put_<n>.json, '
          'the clause (6)(c), and each read once (keys now: %s)' % (', '.join(k for k in ORDER if k in WORDS) or 'none'),
-         lambda: set(WORDS) <= set(ORDER) and all(word_ok(k) and WORDS[k][0] == ANSWERS and re.match(r'^data/b788_put_\d+\.json$', WORDS[k][1])
+         lambda: set(WORDS) <= set(ORDER) and all(word_ok(k) and WORDS[k][0] in (ANSWERS, WORDSBANK) and re.match(r'^data/b788_put_\d+\.json$', WORDS[k][1])
                                                   and WORDS[k][3] == '(6)(c)' for k in WORDS))
     case('(5) PLANTED: a planted answer read once enters; a words bank without the needle refused, and one holding it twice; a key with no word '
          '(NONE) refused; each answer-shaped word with the Stay out answer refused, planted and real',
@@ -641,6 +673,8 @@ def selftest(*a):
          lambda: all(ids_screen('EPS', plant(64, x)) != [] and ids_screen('EPS', plant(len(SL), x)) != [] for x in I if x))
 
     def carried(k):
+        if WORDS[k][0] == WORDSBANK:
+            return typed_ok(k)
         cp = os.path.join(RELAY, *WORDS[k][1].split('/'))
         if not os.path.isfile(cp):
             return False
@@ -649,6 +683,12 @@ def selftest(*a):
     case('(23) each key in WORDS carried by its composer question: one question, holding the needle`s question and the paper`s title; no needle '
          'carries "Do not enter" or "Stay out" (keys now: %s)' % (', '.join(k for k in ORDER if k in WORDS) or 'none'),
          lambda: all(carried(k) for k in WORDS) and not any('Do not enter' in WORDS[k][2] or 'Stay out' in WORDS[k][2] for k in WORDS))
+    case('(24) PLANTED, a typed word: a word naming the paper once and a question naming it enter; a word without the name, one naming it twice, '
+         'and a question without the paper refused',
+         lambda: typed_ok('RES', text='enter The Residue v2.7 now', q='x The Residue of the Riemann Hypothesis, v2.7 y')
+         and not typed_ok('RES', text='enter Paths v1.7 now', q='x The Residue of the Riemann Hypothesis, v2.7 y')
+         and not typed_ok('RES', text='The Residue v2.7 and The Residue\nv2.7', q='x The Residue of the Riemann Hypothesis, v2.7 y')
+         and not typed_ok('RES', text='enter The Residue v2.7 now', q='x Paths to the Critical Line, v1.7 y') and not typed_ok('NONE'))
     n_ok = sum(1 for _c, ok in cases if ok)
     print('### ### **THE ENTRY TOOL`S CONTROLS: %d OF %d AS WANTED.**' % (n_ok, len(cases)))
     return 0 if n_ok == len(cases) else 1
