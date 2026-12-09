@@ -91,7 +91,8 @@ def ledgers(mode):
     L = texts()
     otext = L[O_LINE - 1]
     sent = outcome(L)
-    line = (otext + ' The outcome of (4)(c), in the words of (R401)`s [P](7): "%s" (SIDE-explicit-formula, SIDEExplicitFormula/Schema/ZQ/Family.lean '
+    # ### mended forward at its dry ((R401)(2)(w)): the possessive by an apostrophe, the texts' own, not a backtick (the line's ticks odd)
+    line = (otext + ' The outcome of (4)(c), in the words of (R401)\'s [P](7): "%s" (SIDE-explicit-formula, SIDEExplicitFormula/Schema/ZQ/Family.lean '
             'at %s; relay data/b791_dispatch_rows.json)' % (sent.replace('’', "'"), KERNEL_AT))
     pp_head = g(PP, 'rev-parse', 'HEAD')[0].strip()
     origin = g(PP, 'rev-parse', 'origin/main')[0].strip()
