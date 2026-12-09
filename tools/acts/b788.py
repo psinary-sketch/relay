@@ -2470,7 +2470,101 @@ def rebuild_wf_ok(S):
 # ### the folder and its role, every other character as before; the offences, deletes and outbound rows read from the commands before
 # ### the write, as the template reads them, and the text bank's first lines cut at 160 characters as before
 #⟪SECTION citation 1⟫
-    raise SystemExit('### b788`s a citation section (SECTION citation 1) IS A CARRIED STUB (tools/standing/carry.py v1.34.0): written for the act before use -- NOTHING COMPOSED')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the body carried, 83 code lines, stands in the carry`s diff bank
+    # ### b788 step zero: (R398)'s rows, written in place of the carried stub (tools/standing/carry.py carried b787's own section and stubbed
+    # ### it), in b787's form (scratch cit787_1.txt); each needle read from the line it names before the row was written (scratch facts788.py,
+    # ### read only, no network read, 02:4xZ; PLACE-papers lines at its blob 183cfdc2; each kernel at the ref the row names; the remote heads
+    # ### from each clone's tracking refs, the check's own remote read governing). A place is named by its role or its file name, never by a
+    # ### folder of the host ((R398)(13)). The relay and PLACE-papers are read at the act's start (K.PRE_RELAY, K.PRE_PP) where a row asserts
+    # ### their text; no kernel takes a commit and no tag moves at this act ((13)), so each kernel is read at the commit b787's closing left. The
+    # ### gated repository takes an edition at this act only by (6) on the author's word, so its row reads b786's last entry 6aee8267 as an
+    # ### ancestor of its HEAD and of its remote's main, and the seventeen papers at that commit.
+    import hashlib as _h
+    EF_ = 'D:/SIDE-explicit-formula'
+    KN_ = 'D:/SIDE-kernel'
+    LV_ = 'D:/SIDE-lv-conservation'
+    FD_ = 'D:/SIDE-fano-darkness'
+    GD_ = 'D:/Leveled-Foundations-Safe'
+    anc_ = lambda repo_, a_, b_: bool(a_) and bool(b_) and gr(repo_, 'merge-base', a_, b_).startswith(a_[:8])   # noqa: E731
+    raw_ = lambda repo_, rev_, path_: subprocess.run(['git', '-C', repo_, 'cat-file', '-p', '%s:%s' % (rev_, path_)], capture_output=True).stdout   # noqa: E731
+    rm = _remote_heads('D:/relay').get('refs/heads/main') or ''
+    add('ruling SCOPE READ', 'relay main at the act`s start d4a11e97, b787`s closing step row on its closing commit 04ba9fa7, read back at the remote (or an ancestor of the remote`s main); SCOPE READ`s "the relay at d4a11e97 at its remote"',
+        gr('D:/relay', 'rev-parse', K.PRE_RELAY).startswith('d4a11e97') and gr('D:/relay', 'rev-parse', 'd4a11e97^').startswith('04ba9fa7') and anc_('D:/relay', 'd4a11e97', rm)
+        and 'the relay at d4a11e97 at its remote' in text,
+        'remote main %s' % rm[:8], '0')
+    npp_, app_, tpp_ = gr(PP, 'rev-list', '--count', K.PRE_PP), gr(PP, 'rev-list', '--count', '84080af2..' + K.PRE_PP), gr(PP, 'tag', '--list').split()
+    add('ruling SCOPE READ', 'the papers` repository`s main at the act`s start 183cfdc2, b787`s last papers commit (its corrigendum line of (R397)(1)), an ancestor of its tracking ref of the remote`s main: 2,356 commits and 2 tags there, 4 of them b787`s past b786`s 84080af2; SCOPE READ`s "PLACE-papers at 183cfdc2 at its remote"',
+        gr(PP, 'rev-parse', K.PRE_PP).startswith('183cfdc2') and npp_ == '2356' and app_ == '4' and len(tpp_) == 2 and anc_(PP, K.PRE_PP, gr(PP, 'rev-parse', 'origin/main'))
+        and 'PLACE-papers at 183cfdc2 at its remote' in text,
+        '%s ; %s commits ; %s past 84080af2 ; %d tags' % (K.PRE_PP[:8], npp_, app_, len(tpp_)), '0')
+    gdr_ = _remote_heads(GD_)
+    GF_ = ['A_Place_to_Stand_v7_2.md', 'BALANCE_AND_POSITIVITY_v1_0_3.md', 'Exhaustive_Enumeration_v3_2.md', 'GATE.md', 'INVARIANCE_BARRIERS_v2_4.md', 'MAP_BETWEEN_PAPERS.md',
+           'MAP_OF_LEAN.md', 'ONE_PAGE_PROOF_v3_3.md', 'PATHS_TO_THE_CRITICAL_LINE_v1_6.md', 'R_CURVE_CRITERION_v1_0_1.md', 'SIMPLICITY_OF_RIEMANN_ZEROS_v2_0_3.md',
+           'Seven_Mechanism_Classes_v5_1.md', 'Silence_of_Foundations_v3_1.md', 'Spectral_Inertness_v3_1.md', 'THE_EPSTEIN_CONTROL_OBJECT_v1_3.md', 'THE_RESIDUE_OF_RH_v2_6.md',
+           'THE_TWO_THREE_SUBSTRATE_AND_THE_TRIVIUM_v1_1.md', 'THE_UNCONDITIONAL_SURROUND_v1_4.md', 'Third_Identity_Element_v4_2.md', 'Which_Structure_Confines_v3_1_2.md',
+           'build_lean_map.py', 'build_paper_map.py']
+    add('ruling (6), (13)', 'Leveled-Foundations-Safe at 6aee8267, b786`s last entry, holding seventeen papers, the seven editions this act writes keyed against seven of them (the sources of part 2); 6aee8267 an ancestor of its HEAD and of its remote`s main, the gated repository taking an edition at this act by (6) alone',
+        K.GATED_DIR == GD_ and gr(GD_, 'rev-list', '--count', '6aee8267') == '46' and sorted(gr(GD_, 'ls-tree', '-r', '--name-only', '6aee8267').split()) == GF_
+        and anc_(GD_, '6aee8267', gr(GD_, 'rev-parse', 'HEAD')) and anc_(GD_, '6aee8267', gdr_.get('refs/heads/main') or ''),
+        'HEAD %s ; remote main %s' % (gr(GD_, 'rev-parse', 'HEAD')[:8], (gdr_.get('refs/heads/main') or '-')[:8]), '0')
+    er_ = _remote_heads(EF_)
+    erm_ = er_.get('refs/heads/main') or ''
+    # ### the kernel's branches kept at its remote ((R398)(13) "no kernel branch is removed"): b785's push-b785-barrier, b783's five, b774's
+    # ### push-b774-rows and push-b770-proof with the nine before them; b786 and b787 added none
+    KB_ = (('push-b785-barrier', '6bd94cbf'), ('push-b783-barrier', '75d79b62'), ('push-b783-docef', '3c93acde'), ('push-b783-printsef', '3ab82ec1'), ('push-b783-row12', 'e98e4eb6'),
+           ('push-b783-row8', '6cb0a956'), ('push-b774-rows', 'f1bb361f'), ('push-b770-proof', 'cc2f3ba8'), ('push-b768-proof', 'ffefddc6'), ('push-b767-proof', '89fd5b54'),
+           ('push-b766-proof', '3c67b8b5'), ('push-b765-centre', '0ba9cd61'), ('push-b764-runner', '38a57e02'), ('push-b763-arith', 'ec14e9d9'), ('push-b763-keiper', 'a59632eb'),
+           ('push-b763-form', '4964e957'), ('push-b763-squares', '819e4a83'))
+    add('ruling (13)', 'SIDE-explicit-formula: main 6bd94cbf at the act`s start (K.LEAN_TREES), at the clone and at the remote; v0.49 the tag object 698333f9 peeling to 6bd94cbf, b785`s, and v0.48 6ed0070b peeling to 3ab82ec1; no v0.50; no commit and no tag at this act',
+        dict(K.LEAN_TREES).get(EF_) == '6bd94cbf' and gr(EF_, 'rev-parse', 'main').startswith('6bd94cbf') and erm_.startswith('6bd94cbf')
+        and gr(EF_, 'rev-parse', 'v0.49').startswith('698333f9') and gr(EF_, 'rev-parse', 'v0.49^{commit}').startswith('6bd94cbf')
+        and gr(EF_, 'rev-parse', 'v0.48').startswith('6ed0070b') and gr(EF_, 'rev-parse', 'v0.48^{commit}').startswith('3ab82ec1')
+        and not gr(EF_, 'rev-parse', '--verify', '--quiet', 'v0.50^{commit}'),
+        'main %s ; remote main %s ; v0.49 peel %s' % (gr(EF_, 'rev-parse', 'main')[:8], erm_[:8] or '-', gr(EF_, 'rev-parse', 'v0.49^{commit}')[:8]), '0')
+    kr_ = _remote_heads(KN_)
+    add('ruling (13)', 'SIDE-kernel: main 49a3193f at the act`s start (K.LEAN_TREES), at the clone and at the remote; v1.11 the tag object ae0e7be7 peeling to 49a3193f, b785`s, and v1.10 3b534691 peeling to 96a474d5; no v1.12; no commit and no tag at this act',
+        dict(K.LEAN_TREES).get(KN_) == '49a3193f' and gr(KN_, 'rev-parse', 'main').startswith('49a3193f') and (kr_.get('refs/heads/main') or '').startswith('49a3193f')
+        and gr(KN_, 'rev-parse', 'v1.11').startswith('ae0e7be7') and gr(KN_, 'rev-parse', 'v1.11^{commit}').startswith('49a3193f')
+        and gr(KN_, 'rev-parse', 'v1.10').startswith('3b534691') and gr(KN_, 'rev-parse', 'v1.10^{commit}').startswith('96a474d5')
+        and not gr(KN_, 'rev-parse', '--verify', '--quiet', 'v1.12^{commit}'),
+        'main %s ; remote main %s ; v1.11 peel %s' % (gr(KN_, 'rev-parse', 'main')[:8], (kr_.get('refs/heads/main') or '-')[:8], gr(KN_, 'rev-parse', 'v1.11^{commit}')[:8]), '0')
+    lr0_ = _remote_heads(LV_)
+    add('ruling (13), (5)(e)', 'SIDE-lv-conservation: main 385d1fbc at the act`s start (K.LEAN_TREES), at the clone and at the remote; v0.17.0 the tag object 1671bc54 peeling to 385d1fbc, b785`s, the tag key F-B-20 names for Theorem A, and v0.16.0 d97a074b peeling to 836ec050; no v0.18.0; no commit and no tag at this act',
+        dict(K.LEAN_TREES).get(LV_) == '385d1fbc' and gr(LV_, 'rev-parse', 'main').startswith('385d1fbc') and (lr0_.get('refs/heads/main') or '').startswith('385d1fbc')
+        and gr(LV_, 'rev-parse', 'v0.17.0').startswith('1671bc54') and gr(LV_, 'rev-parse', 'v0.17.0^{commit}').startswith('385d1fbc')
+        and gr(LV_, 'rev-parse', 'v0.16.0').startswith('d97a074b') and gr(LV_, 'rev-parse', 'v0.16.0^{commit}').startswith('836ec050')
+        and not gr(LV_, 'rev-parse', '--verify', '--quiet', 'v0.18.0^{commit}') and 'SIDE-lv-conservation at v0.17.0' in text,
+        'main %s ; remote main %s ; v0.17.0 peel %s' % (gr(LV_, 'rev-parse', 'main')[:8], (lr0_.get('refs/heads/main') or '-')[:8], gr(LV_, 'rev-parse', 'v0.17.0^{commit}')[:8]), '0')
+    fr_ = _remote_heads(FD_)
+    add('ruling (13)', 'SIDE-fano-darkness: main 0f6ce5b1 at the act`s start (K.LEAN_TREES), at the clone and at the remote; v0.1.0 the tag object 448f1207 peeling to 0f6ce5b1, b783`s, its only tag; no commit and no tag at this act',
+        dict(K.LEAN_TREES).get(FD_) == '0f6ce5b1' and gr(FD_, 'rev-parse', 'main').startswith('0f6ce5b1') and (fr_.get('refs/heads/main') or '').startswith('0f6ce5b1')
+        and gr(FD_, 'rev-parse', 'v0.1.0').startswith('448f1207') and gr(FD_, 'rev-parse', 'v0.1.0^{commit}').startswith('0f6ce5b1') and gr(FD_, 'tag', '--list').split() == ['v0.1.0'],
+        'main %s ; remote main %s ; tags %s' % (gr(FD_, 'rev-parse', 'main')[:8], (fr_.get('refs/heads/main') or '-')[:8], gr(FD_, 'tag', '--list').split()), '0')
+    # ### (R398)(1): b787 at its weight, from its step bank, its root line, its closing and its answers bank, each at the act's start
+    ar_ = [l_ for l_ in _blob('D:/relay', K.PRE_RELAY, 'data/act_roots.txt').split(NL) if l_.strip()]
+    sj_ = (json.loads(_blob('D:/relay', K.PRE_RELAY, 'data/b787_steps.json') or '{}').get('rows') or [])
+    h59_ = (sj_[58]['ct'] - sj_[0]['ct']) / 3600.0 if len(sj_) == 60 else -1
+    h60_ = (sj_[59]['ct'] - sj_[0]['ct']) / 3600.0 if len(sj_) == 60 else -1
+    add('ruling (1), ferry (read first)', 'b787 at its weight: closed at relay 04ba9fa7 (2026-12-09T00:28:04Z), its closing step row d4a11e97 the act`s start; its root f0ef9e96 chained from b786`s d19a8b14, the last of data/act_roots.txt`s 166 lines; 60 step rows, the opening 2b72f77a at 19:25:13Z, the root commit 917a116c at 00:25:31Z (row 59) and the closing 04ba9fa7 (row 60), 5.005 h to the root and 5.05 h to the closing row by the rows` clocks ((1): "closed as a record close at 5.00 hours of its twelve")',
+        len(ar_) == 166 and ar_[-1].startswith('b787 f0ef9e96') and len(ar_[-1].split()) > 2 and ar_[-1].split()[2].startswith('d19a8b14') and ar_[-2].startswith('b786 d19a8b14')
+        and len(sj_) == 60 and sj_[0]['commit'].startswith('2b72f77a') and sj_[0]['at'] == '2026-12-08T19:25:13Z'
+        and sj_[58]['commit'].startswith('917a116c') and sj_[58]['at'] == '2026-12-09T00:25:31Z'
+        and sj_[59]['commit'].startswith('04ba9fa7') and sj_[59]['at'] == '2026-12-09T00:28:04Z' and sj_[59]['phase'] == 'closing'
+        and abs(h59_ - 5.005) < 0.001 and abs(h60_ - 5.0475) < 0.001,
+        'roots %d ; rows %d ; %.4f h to row 59 ; %.4f h to the closing row' % (len(ar_), len(sj_), h59_, h60_), '1')
+    cb0_ = raw_('D:/relay', K.PRE_RELAY, 'data/b787_closing.txt')
+    cl0_ = cb0_.decode('utf-8', 'replace').split(NL)
+    add('ruling (1), ferry (read first)', 'b787`s closing at the act`s start: data/b787_closing.txt, 322 line ends, sha256 a36b1e80...; :1, its head under (R397), three registered computations; :8, the counter, EVENTS 41 and DEFECTS 17; :286 to :290, (N1), (N2) and (N4) HOLD, (N3) and (N5) DO NOT HOLD, as (1) reads them; its foot "b787 CLOSED AS A RECORD CLOSE"',
+        cb0_.count(b'\n') == 322 and b'\r' not in cb0_ and _h.sha256(cb0_).hexdigest().startswith('a36b1e8059756b10') and at(cl0_, 1).startswith('b787 -- THE CLOSING RECORD, UNDER (R397)')
+        and at(cl0_, 8).startswith('COUNTER: EVENTS 41 ; DEFECTS 17')
+        and at(cl0_, 286).strip().startswith('(N1) HOLDS') and at(cl0_, 287).strip().startswith('(N2) HOLDS') and at(cl0_, 288).strip().startswith('(N3) DOES NOT HOLD')
+        and at(cl0_, 289).strip().startswith('(N4) HOLDS') and at(cl0_, 290).strip().startswith('(N5) DOES NOT HOLD')
+        and at(cl0_, 323).startswith('### ### **b787 CLOSED AS A RECORD CLOSE'),
+        '%d line ends ; sha256 %s' % (cb0_.count(b'\n'), _h.sha256(cb0_).hexdigest()[:8]), '1')
+    aw0_ = raw_('D:/relay', K.PRE_RELAY, 'data/b787_author_answers.txt').decode('utf-8', 'replace').split(NL)
+    add('ruling (2), [W1]', 'the author`s answer at b787`s root: data/b787_author_answers.txt at the act`s start, its prompt at :4, its first option at :5 "The short papers act (Recommended)", the result at :7 (transcript line 12697, 2026-12-09T00:18:52Z) carrying that option`s words',
+        at(aw0_, 4).startswith('### PROMPT 1 (Next act)') and at(aw0_, 5).strip().startswith('OPTION 1 [RECOMMENDED]: The short papers act (Recommended)')
+        and '2026-12-09T00:18:52' in at(aw0_, 7) and 'The short papers act (Recommended)' in at(aw0_, 7),
+        '%d lines' % len(aw0_), '1')
 #⟪END⟫
 #⟪SECTION citation 2⟫
 # ### CARRIED STUB (tools/standing/carry.py v1.34.0): a citation section (SECTION citation 2); the body carried, 0 code lines, stands in the carry`s diff bank
@@ -2491,22 +2585,197 @@ def rebuild_wf_ok(S):
     # ### b761: no row between the events' numbers and the defects bank's read
 #⟪END⟫
 #⟪SECTION citation 4⟫
-    raise SystemExit('### b788`s a citation section (SECTION citation 4) IS A CARRIED STUB (tools/standing/carry.py v1.34.0): written for the act before use -- NOTHING COMPOSED')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the body carried, 6 code lines, stands in the carry`s diff bank
+    # ### b788 step zero: (R398)(1)'s counts over b787's banks at its close, written in place of the carried stub, as scratch facts788.py read
+    # ### them: the events (1)-(41), the post-seal events numbered afresh (1)-(3) and the defects (a)-(q); the counter at its closing's :8 reads
+    # ### EVENTS 41 and DEFECTS 17 ((1): "Its defects stand as it lettered them unless the author strikes one"), printed beside the rows as found
+    ps4_ = [int(m_.group(1)) for m_ in (re.match(r'^    \((\d+)\) ', l_) for l_ in _blob('D:/relay', K.PRE_RELAY, 'data/b787_events_postseal.txt').split(NL)) if m_]
+    add('ruling (1), ferry (read first)', 'b787`s events (1)-(41), its post-seal events (1)-(3) and its 17 lettered defects (a) to (q) at its close (data/b787_events.txt, data/b787_events_postseal.txt, data/b787_defects.txt), standing as it lettered them',
+        starts == list(range(1, 42)) and ps4_ == [1, 2, 3] and letters == list('abcdefghijklmnopq'),
+        'events %s-%s ; post-seal %s-%s ; letters %d (%s-%s)' % (starts[:1], starts[-1:], ps4_[:1], ps4_[-1:], len(letters), letters[:1], letters[-1:]), '1')
+    # ### (R398)(2)(o), (9): tools/standing/ at v1.40.9 entering; b786's tools are this act's under its name, and what b786's closing carries to the
+    # ### next act that edits tools is carried unchanged ((9)), so no standing tool is edited here
+    add('ruling (2)(o), (9), ferry', 'tools/standing/ at v1.40.9 entering the act (K.PRE_RELAY) and in the worklist (STANDING_VERSION_ENTERING); (R398)(9): "To the next act that edits tools: what b786`s closing carries to it, unchanged", VERSION read at each run',
+        (_blob('D:/relay', K.PRE_RELAY, 'tools/standing/VERSION') or '').strip() == 'v1.40.9' and K.STANDING_VERSION_ENTERING == 'v1.40.9'
+        and 'To the next act that edits tools: what b786' in text,
+        # ### the row's evidence and level supplied by the template after this section (the citation render)
 #⟪END⟫
 #⟪SECTION citation 5⟫
-    raise SystemExit('### b788`s a citation section (SECTION citation 5) IS A CARRIED STUB (tools/standing/carry.py v1.34.0): written for the act before use -- NOTHING COMPOSED')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the body carried, 19 code lines, stands in the carry`s diff bank
+    add('ferry', 'data/standing_clauses_v9.txt present, row (83) the repeat rule', os.path.exists(p('data', 'standing_clauses_v9.txt'))
+        and '(83)' in (rd(p('data', 'standing_clauses_v9.txt')) or ''), 'v9 %s' % os.path.exists(p('data', 'standing_clauses_v9.txt')), '0')
+    # ### b788: (R396)(2)(a) as (R398)(2) carries it, entered at step zero as this act's amendment row 1 (data/b788_amendments.json, relay
+    # ### d621e5ef), the four runs moved to the deposit act as b787's row 1 moved them; b787's bank (one row) stands as b787 wrote it; this act's
+    # ### close a record close ((2)), nothing deposits ((13))
+    am86_ = json.loads(_blob('D:/relay', K.PRE_RELAY, 'data/b787_amendments.json') or '{}').get('rows') or []
+    am87_ = json.loads(rd(p('data', 'b788_amendments.json')) or '{}').get('rows') or []
+    try:
+        mv87_ = __import__('legacy').moves('b788')
+    except ImportError:
+        mv87_ = __import__('standing.legacy', fromlist=['moves']).moves('b788')
+    add('ruling (2), (13)', 'the four runs moved to the deposit act by (R396)(2)(a) as (R398)(2) carries it, entered at step zero as this act`s amendment row 1 (data/b788_amendments.json, one row, deposits false, moves the pass in the previous act`s mode, the post-push suite, the mirror and the Project set, data/b788_remote_heads.txt standing in the post-push suite`s place), read back by the moves reader; b787`s one row as it wrote it',
+        len(am86_) == 1 and am86_[0].get('moves') == ['prev', 'postpush', 'mirror', 'project_set'] and len(am87_) == 1 and am87_[0].get('deposits') is False
+        and am87_[0].get('moves') == ['prev', 'postpush', 'mirror', 'project_set'] and am87_[0].get('stands_in') == {'postpush': 'data/b788_remote_heads.txt'}
+        and mv87_['deposits'] is False and tuple(mv87_['moves']) == ('prev', 'postpush', 'mirror', 'project_set') and mv87_['row'] == 1,
+        'moves %s ; b787 rows %d ; b788 rows %d' % (list(mv87_['moves']), len(am86_), len(am87_)), '0')
+    add('PATHS', 'the clones at the worklist`s paths (K.KERNEL_PATHS), each present', bool(K.KERNEL_PATHS) and all(os.path.isdir(k_) for k_ in K.KERNEL_PATHS),
+        '%d paths ; absent %s' % (len(K.KERNEL_PATHS), [os.path.basename(k_) for k_ in K.KERNEL_PATHS if not os.path.isdir(k_)] or 'none'), '0')
+    # ### (R398)(13): the four kernels b785 and b783 built in, each clone's HEAD at its main's commit with nothing changed or staged; b785 left
+    # ### three of them on its own push branch at main's tip (scratch facts787.py), so the row reads the commit and not the branch's name
+    kc2_ = [(os.path.basename(r_), gr(r_, 'rev-parse', '--abbrev-ref', 'HEAD'), gr(r_, 'rev-parse', 'HEAD') == gr(r_, 'rev-parse', 'main'), gr(r_, 'status', '--porcelain', '-uno')) for r_ in (EF_, KN_, LV_, FD_)]
+    add('ruling (13)', 'the clones of the four kernels, SIDE-explicit-formula, SIDE-kernel, SIDE-lv-conservation and SIDE-fano-darkness, each with its HEAD at its main`s commit (the first three on b785`s push-b785-barrier, push-b785-fixedpoint and push-b785-theorema at that commit) and nothing changed or staged; no kernel takes a commit at this act',
+        all(eq_ for _n, _h2, eq_, _s in kc2_) and not any(s_ for _n, _h2, _e, s_ in kc2_),
+        ' ; '.join('%s %s %s %s' % (n_, h_, 'at main' if e_ else 'NOT AT MAIN', 'clean' if not s_ else 'CHANGED') for n_, h_, e_, s_ in kc2_), '0')
 #⟪END⟫
 #⟪SECTION citation 6⟫
-    raise SystemExit('### b788`s a citation section (SECTION citation 6) IS A CARRIED STUB (tools/standing/carry.py v1.34.0): written for the act before use -- NOTHING COMPOSED')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the body carried, 44 code lines, stands in the carry`s diff bank
+    # ### b788: (R398)'s rows over the ledgers' ends, the lines of the ledgers the ruling names (OPEN_TRAILS :19781, :20375, :20802 to :20812;
+    # ### BIBLIOGRAPHY :327) and the earlier acts' tools and banks this act takes up and leaves unedited ((2)(o), (5)(b)): a PLACE-papers line at
+    # ### K.PRE_PP, each by its line; a relay file at K.PRE_RELAY by its blob
+    lnb_ = lambda L_: max([k_ for k_, l_ in enumerate(L_, 1) if l_.strip()] or [0])   # noqa: E731
+    ot5_ = _blob(PP, K.PRE_PP, 'OPEN_TRAILS.md').replace(chr(13), '').split(NL)
+    fi5_ = _blob(PP, K.PRE_PP, 'FINDINGS.md').replace(chr(13), '').split(NL)
+    rg5_ = _blob(PP, K.PRE_PP, 'REGISTRY.md').replace(chr(13), '').split(NL)
+    er5_ = _blob(PP, K.PRE_PP, 'ERRATA.md').replace(chr(13), '').split(NL)
+    bi5_ = _blob(PP, K.PRE_PP, 'BIBLIOGRAPHY.md').replace(chr(13), '').split(NL)
+    eh5_ = [k_ for k_, l_ in enumerate(er5_, 1) if re.match(r'^## E-\d{4}-\d\d-\d\d-\d+ ', l_)]
+    add('ruling (2)(l), (13), ferry (read first)', 'the ledgers at the act`s start, each line of this act appended after its last non-blank and no dated line rewritten: OPEN_TRAILS :20812 its last non-blank, b787`s closing line of the computing item; FINDINGS :16826 the last non-blank, b787`s corrigendum line; REGISTRY :2719 the last non-blank, b786`s foot; ERRATA 65 entries, the last E-2026-12-03-2 at :1445, :1485 the last non-blank; BIBLIOGRAPHY :467 the last non-blank, b786`s row [SR-2]',
+        lnb_(ot5_) == 20812 and at(ot5_, 20812).startswith('COMPUTING ITEM AT :20621 CLOSED at b787') and lnb_(fi5_) == 16826 and at(fi5_, 16826).startswith('**b787, (R397)(1): b786 at its weight')
+        and lnb_(rg5_) == 2719 and at(rg5_, 2719).startswith('*Appended by b786.') and len(eh5_) == 65 and eh5_[-1] == 1445 and at(er5_, 1445).startswith('## E-2026-12-03-2 ')
+        and lnb_(er5_) == 1485 and at(er5_, 1485).startswith('**Dated line (2026-12-05, b781, `(R391)`(5)(f))') and lnb_(bi5_) == 467 and at(bi5_, 467).startswith('| `Rudnick2022` |'),
+        'OPEN_TRAILS %d ; FINDINGS %d ; REGISTRY %d ; ERRATA %d entries, last non-blank %d ; BIBLIOGRAPHY %d' % (lnb_(ot5_), lnb_(fi5_), lnb_(rg5_), len(eh5_), lnb_(er5_), lnb_(bi5_)), '1')
+    # ### (R398)(1), (6)(d), (5)(g), SCOPE READ: OPEN_TRAILS :20802 to :20812 (b787's six lines), :19781 and :20375 (the order); BIBLIOGRAPHY :327
+    add('ruling (1), (6)(d), (5)(g), SCOPE READ', 'the ledgers` lines the ruling names at the act`s start: OPEN_TRAILS :20802, :20804 and :20806, b787`s three Trivium fact items; :20808 and :20810, its two fact items for The Residue of the Riemann Hypothesis at its next edition (keys F-RES-02 and F-RES-03); :20812, its closing line of the computing item; :19781, the order W-ORD-STANDING-IN-ONE-PLACE entered at b773, and :20375, the order at the editions of b776; BIBLIOGRAPHY :327, the row Titchmarsh1986 read at section 10.25 (the read of (5)(g))',
+        at(ot5_, 20802).startswith('FACT ITEM, THE TRIVIUM RANKS COMPUTED AFRESH, FOR TRIVIUM CODE VERIFICATION') and at(ot5_, 20804).startswith('FACT ITEM, THE TRIVIUM RANKS COMPUTED AFRESH, FOR STRUCTURAL ERROR CORRECTION')
+        and at(ot5_, 20806).startswith('FACT ITEM, THE TRIVIUM RANKS COMPUTED AFRESH, FOR SILENCE, STAGES') and at(ot5_, 20808).startswith('FACT ITEM, THE TABLE OF SECTION 4 REPRODUCED, FOR THE RESIDUE OF THE RIEMANN HYPOTHESIS AT ITS NEXT EDITION')
+        and at(ot5_, 20810).startswith('FACT ITEM, THE AVERAGES AT N = 200, FOR THE RESIDUE OF THE RIEMANN HYPOTHESIS AT ITS NEXT EDITION') and at(ot5_, 20812).startswith('COMPUTING ITEM AT :20621 CLOSED at b787')
+        and at(ot5_, 19781).startswith('`W-ORD-STANDING-IN-ONE-PLACE` ENTERED at b773') and at(ot5_, 20375).startswith('THE ORDER `W-ORD-STANDING-IN-ONE-PLACE` (its entry :19781) AT THE EDITIONS OF b776')
+        and at(bi5_, 327).startswith('| `Titchmarsh1986` |') and '10.25' in at(bi5_, 327) and 'OPEN_TRAILS :20808, :20810' in text and 'BIBLIOGRAPHY :327' in text,
+        ':20808 %s ; :19781 %s ; BIB :327 %s' % (at(ot5_, 20808)[:24], at(ot5_, 19781)[:24], at(bi5_, 327)[:20]), '1')
+    # ### (R398)(2)(o), (5)(b): the earlier acts' tools and banks this act takes up, each tracked at the act's start and its working bytes equal to
+    # ### that blob: b779's keys tool (the navigator's control imported its parse, compose and version reading), b786's keys, registry, waiting,
+    # ### served, gate, reference and close tools (this act's under its name), b786's waiting bank ((3)(d)'s (R396) word), b787's Residue table
+    # ### tool and its bank (key F-RES-02 cites :55 and :663)
+    RF_ = ('tools/b779_keys.py', 'tools/b786_keys.py', 'tools/b786_registry.py', 'tools/b786_waiting.py', 'tools/b786_served.py', 'tools/b786_gate.py',
+           'tools/b786_refcompare.py', 'tools/b786_close.py', 'data/b786_waiting.json', 'tools/b787_residue_table.py', 'data/b787_residue_table_2.txt')
+    rf_ = [(f_, raw_('D:/relay', K.PRE_RELAY, f_), open(p(*f_.split('/')), 'rb').read() if os.path.exists(p(*f_.split('/'))) else None) for f_ in RF_]
+    add('ruling (2)(o), (5)(b), (3)(d), ferry (read first)', 'the earlier acts` tools and banks this act takes up, each tracked at the act`s start and its working bytes that blob`s: tools/b779_keys.py; b786`s keys, registry, waiting, served, gate, reference and close tools; data/b786_waiting.json; tools/b787_residue_table.py and data/b787_residue_table_2.txt',
+        all(bool(a_) and a_ == b_ for _f, a_, b_ in rf_),
+        ' ; '.join('%s %s' % (f_.split('/')[-1], 'EQUAL' if (a_ and a_ == b_) else 'DIFFERS') for f_, a_, b_ in rf_), '0')
+    # ### (R398)(13), (2): the worklist's constants as stage two set them at step zero
+    add('ruling (13), (2)', 'the worklist at step zero: SIDE-explicit-formula`s push-b770-proof at cc2f3ba8 (WEIL_BRANCH), written by nothing; no tag (WEIL_TAG None, the ceiling v0.49 standing); no planted branch; KERNEL_DELETES and DELETE nothing; REG_COMMIT b787`s last registration commit 70fcf1ee, this act registering nothing; NEXT_ACT b789; LEAN_TREES the four mains b785 left; GATED_DIR the gated clone; the dispatch cap 0 and the run lists empty, read by no section of this module ((2))',
+        tuple(K.WEIL_BRANCH) == ('push-b770-proof', 'cc2f3ba872c1103a5fe7226de77d5ac84ce160d2') and K.WEIL_TAG is None and K.WEIL_TAG_CEILING == 'v0.49'
+        and tuple(K.PLANTED_BRANCH) == ('', '') and tuple(K.KERNEL_DELETES) == () and tuple(K.DELETE) == () and K.REG_COMMIT == '70fcf1ee6c7b6753941dd56c7d41c503529a99ff'
+        and K.NEXT_ACT == 'b789' and tuple(K.LEAN_TREES) == ((EF_, '6bd94cbf'), (KN_, '49a3193f'), (LV_, '385d1fbc'), (FD_, '0f6ce5b1')) and K.GATED_DIR == GD_,
+        '%s ; WEIL_TAG %s ; REG_COMMIT %s ; GATED_DIR set %s' % (K.WEIL_BRANCH[0], K.WEIL_TAG, K.REG_COMMIT[:8], K.GATED_DIR == GD_), '0')
+    # ### (R398)(2): the act's module and the Lean constants of the worklist, b787's row (tools/acts/b787.py :2649-:2672) over this act's
+    # ### module: no citation section reads them, every hit lies in a section a record close does not run, and the worklist's cap is 0 with its
+    # ### run lists empty; the matcher's needle built from its parts, so that this row is not its own find; its positive control b775's module
+    # ### at the act's start (K.PRE_RELAY), which reads them
+    rx2_ = re.compile('|'.join(('MAX_' + 'DISPATCHES', 'EF_' + 'RUNS', 'SK_' + 'RUNS', 'LV_' + 'RUNS', 'M24_' + 'RUNS',
+                                'b77' + '4_(?:axiom|middle|lean|build|prints|dispatch|runs|rows)')))
+
+    def cd2_(t_):
+        out_, sec_ = [], '-'
+        for k_, l_ in enumerate((t_ or '').split(NL), 1):
+            m_ = re.match('^#\u27eaSECTION (\\w+) ', l_)
+            if m_:
+                sec_ = m_.group(1)
+            if not l_.lstrip().startswith('#') and rx2_.search(l_):
+                out_.append((k_, sec_))
+        return out_
+    own2_, ctl2_ = cd2_(rd(p('tools', 'acts', 'b788.py'))), cd2_(_blob('D:/relay', K.PRE_RELAY, 'tools/acts/b775.py'))
+    ks2_ = sorted(set(s_ for _k, s_ in own2_))
+    add('ruling (2)', 'the act`s module, b787`s carried: no citation section of tools/acts/b788.py reads the dispatch cap, a kernel`s run list or a Lean bank of b774 (comment lines aside); each code line that reads one lies in a section of the suite or a Lean close (block, checks, closing, regspec, record, report), which a record close does not run ((2)); the worklist`s cap 0 and its four run lists empty; the same matcher over b775`s module at the act`s start, its positive control, finds its reads',
+        not [k_ for k_, s_ in own2_ if s_ == 'citation'] and set(ks2_) <= {'block', 'checks', 'closing', 'regspec', 'record', 'report'} and len(ctl2_) > 0
+        and getattr(K, 'MAX_' + 'DISPATCHES') == 0 and not any(getattr(K, k_ + '_' + 'RUNS') for k_ in ('EF', 'SK', 'LV', 'M24')),
+        'this module %d lines in %s ; b775`s %d lines ; cap %s' % (len(own2_), ks2_, len(ctl2_), getattr(K, 'MAX_' + 'DISPATCHES')), '0')
 #⟪END⟫
 #⟪SECTION citation 7⟫
-        raise SystemExit('### b788`s a citation section (SECTION citation 7) IS A CARRIED STUB (tools/standing/carry.py v1.34.0): written for the act before use -- NOTHING COMPOSED')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the body carried, 2 code lines, stands in the carry`s diff bank
+        # ### b788: b787's row set to b787's branches; (2)(n) deletes this act's own merged local stage branches alone, (13)
+        add('ruling (2)(n), (13), ferry Component 0', 'the push-b787-* branches of %s merged into main at step zero, deleted by nothing at this act ((2)(n) deletes this act`s own merged local stage branches push-b788-* alone)' % ('the relay' if repo_ == 'D:/relay' else 'the papers` repository'),
+            all(b_ in names_ for b_ in mg), ' '.join(mg) or 'NONE', '0')
 #⟪END⟫
 #⟪SECTION citation 8⟫
-    raise SystemExit('### b788`s a citation section (SECTION citation 8) IS A CARRIED STUB (tools/standing/carry.py v1.34.0): written for the act before use -- NOTHING COMPOSED')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the body carried, 54 code lines, stands in the carry`s diff bank
+    # ### b788: (R398)(3), PATHS, in b787's form (scratch cit787_8.txt): the opening row 848418ea (step 1, 01:33:14Z), its parent the act's start
+    # ### d4a11e97, with eighteen files: data/act_current.json, the three parts, the preseal bank of the author's word, block [W] banked by (7),
+    # ### the carried tools and the act file with their three carry banks, the hook's control, the card, the (W) bank, and the two items b787's
+    # ### closing and its closing route left (b787's push capture, tracked and modified, and this act's scan bank); no registration at the
+    # ### opening row. Figures as scratch facts788.py read them
+    if not K.ACT_CURRENT_COMMIT:
+        add('ruling (3)', 'data/act_current.json -- TO BE COMMITTED at step zero', False, 'NOT COMMITTED', '0')
+    else:
+        nm_ = gr('D:/relay', 'show', '--name-only', '--format=', K.ACT_CURRENT_COMMIT).split()
+        OR_ = sorted(['data/act_current.json', 'data/b787_relay_push-b787-preroot_push_out.txt', 'data/b788_address_scan_commits.txt',
+                      'data/b788_author_words.txt', 'data/b788_author_words_preseal.txt', 'data/b788_card.txt', 'data/b788_carry_address_scan.txt', 'data/b788_carry_prepaths.txt',
+                      'data/b788_carry_worklist.txt', 'data/b788_ferry.txt', 'data/b788_hook_control.txt', 'data/b788_keys.txt', 'data/b788_texts.txt', 'data/b788_wlist.json',
+                      'tools/acts/b788.py', 'tools/b788_address_scan.py', 'tools/b788_prepaths.py', 'tools/b788_worklist.py'])
+        add('ruling (3), PATHS', 'data/act_current.json committed at %s, the act`s opening row and first commit (its parent the act`s start d4a11e97), an ancestor of HEAD, with seventeen files beside it: the three parts of (R398), the preseal bank of the author`s word and block [W], the carried tools and the act file, their three carry banks, the hook`s control, the card, the (W) bank, b787`s closing push capture and this act`s scan bank' % K.ACT_CURRENT_COMMIT[:8],
+            sorted(nm_) == OR_ and gr('D:/relay', 'rev-parse', K.ACT_CURRENT_COMMIT + '^').startswith('d4a11e97') and anc_('D:/relay', K.ACT_CURRENT_COMMIT, gr('D:/relay', 'rev-parse', 'HEAD')),
+            '%d files' % len(nm_), '0')
+    cp_ = 'data/b787_relay_push-b787-preroot_push_out.txt'
+    cp0_ = raw_('D:/relay', K.PRE_RELAY, cp_).replace(b'\r', b'')
+    cp1_ = raw_('D:/relay', K.ACT_CURRENT_COMMIT or K.PRE_RELAY, cp_).replace(b'\r', b'')
+    add('ruling (1), (3)', 'the two items b787`s close left for this step zero (K.STEPZERO_CARRIED; (1): "the capture of the closing push and data/b788_address_scan_commits.txt"): its push capture %s, tracked at the act`s start at 3,295 bytes and committed at the opening row at 3,954 with its closing push appended, its last DONE line and main read back at the remote at d4a11e97; and data/b788_address_scan_commits.txt begun by b787`s closing route, untracked at the act`s start; each committed at the opening row; no prev-build carried' % cp_,
+        tuple(K.STEPZERO_CARRIED) == (cp_, 'data/b788_address_scan_commits.txt') and K.STEPZERO == K.ACT_CURRENT_COMMIT and K.STEPZERO_PREVBUILD is None
+        and len(cp0_) == 3295 and len(cp1_) == 3954 and cp1_.startswith(cp0_) and cp1_.rstrip(b'\n').split(b'\n')[-1].endswith(b'DONE -- main and 0 tag(s) pushed and read back')
+        and b'main read back at the remote: d4a11e978eb048aee95d36a682c4f22141fc901a' in cp1_[len(cp0_):]
+        and not raw_('D:/relay', K.PRE_RELAY, 'data/b788_address_scan_commits.txt') and bool(raw_('D:/relay', K.ACT_CURRENT_COMMIT or K.PRE_RELAY, 'data/b788_address_scan_commits.txt'))
+        and 'the capture of the closing push and data/b788_address_scan_commits.txt' in text,
+        'capture %d -> %d bytes' % (len(cp0_), len(cp1_)), '0')
+    add('ruling (1)', 'data/b787_act_root.json, b787`s root json, tracked at the act`s start',
+        bool(_blob('D:/relay', K.PRE_RELAY, 'data/b787_act_root.json')), 'tracked at the start %s' % bool(_blob('D:/relay', K.PRE_RELAY, 'data/b787_act_root.json')), '0')
+    add('ruling (3)', 'data/b788_hook_refusals.txt, begun by this act`s hook at its first refusal, untracked and committed by nothing',
+        not gr('D:/relay', 'ls-files', '--', 'data/b788_hook_refusals.txt'), 'tracked' if gr('D:/relay', 'ls-files', '--', 'data/b788_hook_refusals.txt') else 'untracked', '0')
+    add('ruling (13), N5', 'data/b788_carry_worklist.txt, this act`s carry diff bank of the worklist, tracked at the opening row; b787`s own, data/b787_carry_worklist.txt, tracked at the act`s start',
+        bool(gr('D:/relay', 'ls-files', '--', 'data/b788_carry_worklist.txt')) and bool(_blob('D:/relay', K.PRE_RELAY, 'data/b787_carry_worklist.txt')),
+        'tracked %s ; b787`s at the start %s' % (bool(gr('D:/relay', 'ls-files', '--', 'data/b788_carry_worklist.txt')), bool(_blob('D:/relay', K.PRE_RELAY, 'data/b787_carry_worklist.txt'))), '0')
+    add('ruling (3)', 'data/b788_address_scan_commits.txt, this act`s scan bank, present from b787`s closing route and the opening row`s scan (each later commit`s scan appending its rows by design)',
+        os.path.exists(p('data', 'b788_address_scan_commits.txt')), 'present' if os.path.exists(p('data', 'b788_address_scan_commits.txt')) else 'ABSENT', '0')
+    PARTS_ = (('data/b788_ferry.txt', 23505, 67, '1635ee57d82fd691', b'RULING (R398) BEGIN', b'FERRY END', 'part 1, the ruling with its block and its ferry'),
+              ('data/b788_keys.txt', 44438, 431, '9d58f3e70168b581', b'PART 2 OF THE DELIVERY OF (R398): THE KEYS', None, 'part 2, the keys'),
+              ('data/b788_texts.txt', 21362, 51, '1ad8821b10208cc4', b'PART 3 OF THE DELIVERY OF RULING (R398) FOR ACT b788: THE TE', None, 'part 3, the texts'))
+    for f_, n_, e_, h_, o_, z_, w_ in PARTS_:
+        b_ = open(p(*f_.split('/')), 'rb').read() if os.path.exists(p(*f_.split('/'))) else b''
+        bl_ = b_.split(b'\n')
+        add('ruling PATHS (THE DELIVERY)', '%s, %s, banked whole and unedited: %s bytes, %d line ends, LF, sha256 %s..., the digest the author`s word names' % (f_[5:60], w_, '{:,}'.format(n_), e_, h_),
+            len(b_) == n_ and b_.count(b'\n') == e_ and b'\r' not in b_ and _h.sha256(b_).hexdigest().startswith(h_) and bl_[0].startswith(o_) and (z_ is None or (len(bl_) > 1 and bl_[-2] == z_)),
+            '%d bytes ; %d line ends ; sha256 %s' % (len(b_), b_.count(b'\n'), _h.sha256(b_).hexdigest()[:8]), '0')
+    fl_ = open(p('data', 'b788_ferry.txt'), 'rb').read().split(b'\n') if os.path.exists(p('data', 'b788_ferry.txt')) else [b''] * 68
+    add('ruling (11), (12), (13), the ferry', 'data/b788_ferry.txt`s markers: BLOCK BEGIN at :32 and BLOCK END at :43, (12) the root at :45, (13) the holds at :47, RULING (R398) END at :49, FERRY BEGIN at :51, the read-first list at :57, COMPONENT 0 at :59, the expectations at :65, FERRY END at :67',
+        len(fl_) > 67 and fl_[31] == b'BLOCK BEGIN' and fl_[42] == b'BLOCK END' and fl_[44].startswith(b"(12) THIS ACT'S ROOT") and fl_[46].startswith(b'(13) THE DRAFT stands at no version')
+        and fl_[48] == b'RULING (R398) END' and fl_[50].startswith(b'FERRY BEGIN') and fl_[56].startswith(b'Read before anything') and fl_[58].startswith(b'COMPONENT 0 - STEP ZERO')
+        and fl_[64].startswith(b"THE NAVIGATOR'S EXPECTATIONS") and fl_[66] == b'FERRY END', 'read at their lines', '0')
+    pw_ = lines_of(p('data', 'b788_author_words_preseal.txt'))
+    add('the author`s word of 2026-12-09 beginning the act', 'the author`s word banked verbatim at data/b788_author_words_preseal.txt :2 (its head :1, the source`s sha256 9cef14c24f8ca0dc): (R398) delivered in three parts found by size and digest, part 1 at 23505 bytes, 1635ee57d82fd691; part 2 at 44438, 9d58f3e70168b581; part 3 at 21362, 1ad8821b10208cc4; the act begun on that word, the word given again verbatim in the continuation session after the restart (SESSIONS_AFTER)',
+        '9cef14c24f8ca0dc' in at(pw_, 1) and at(pw_, 2).startswith("The author's word for act b788, ruling (R398). The delivery is three parts, each found by its size and the opening of its sha256: part 1, the ruling with its ferry, 23505 bytes, 1635ee57d82fd691; part 2, the keys, 44438 bytes, 9d58f3e70168b581; part 3, the texts, 21362 bytes, 1ad8821b10208cc4.")
+        and 'Begin the act on this word.' in at(pw_, 2) and len(K.SESSIONS_AFTER) == 1 and K.SESSIONS_AFTER[0][1] == "The author's word for act b788, ruling (R398).",
+        '%d lines' % len(pw_), '0')
+    aw9_ = lines_of(p('data', 'b788_author_words.txt'))
+    add('ruling (7)', 'block [W] banked by tools/standing/append.py as data/b788_author_words.txt in the opening row, from part 3`s block [W] (data/b788_texts.txt :44-:51), before any clause that rests on one runs',
+        'b788_block_w.txt' in at(aw9_, 1) and bool(gr('D:/relay', 'ls-files', '--', 'data/b788_author_words.txt')) and 'data/b788_author_words.txt' in (gr('D:/relay', 'show', '--name-only', '--format=', K.ACT_CURRENT_COMMIT or K.PRE_RELAY).split()),
+        '%d lines' % len(aw9_), '0')
 #⟪END⟫
 #⟪SECTION citation 9⟫
-    raise SystemExit('### b788`s a citation section (SECTION citation 9) IS A CARRIED STUB (tools/standing/carry.py v1.34.0): written for the act before use -- NOTHING COMPOSED')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the body carried, 20 code lines, stands in the carry`s diff bank
+    # ### b788: b787's rows (tools/acts/b787.py :2739-:2760) under (R398)(13) "no kernel branch is removed", unchanged: b787 made no kernel
+    # ### branch and removed none, as scratch facts787.py read the clones and their tracking refs
+    for repo_, br_ in K.KEPT_BRANCHES:
+        add('ruling (13)', '%s kept on %s' % (br_, repo_.split('/')[-1]), bool(gr(repo_, 'rev-parse', '--verify', '--quiet', br_)), 'local', '0')
+    for b_, t_ in KB_:
+        add('ruling (13)', '%s kept on SIDE-explicit-formula`s clone at %s and at the remote at its tip, no kernel branch removed' % (b_, t_),
+            gr(EF_, 'rev-parse', '--verify', '--quiet', b_).startswith(t_) and (er_.get('refs/heads/' + b_) or '').startswith(t_), 'local and remote', '0')
+    add('ruling (13)', 'push-b759-weil kept on SIDE-explicit-formula`s clone at a3aad4cc, absent at the remote',
+        gr(EF_, 'rev-parse', '--verify', '--quiet', 'push-b759-weil').startswith('a3aad4cc') and 'refs/heads/push-b759-weil' not in er_, 'local', '0')
+    add('ruling (13)', 'SIDE-kernel`s derivative-engine kept at 01e5633a, phase-1.5 at 968b311e, push-b774-lines at 4705c562, push-b774-row1 at 91c599e2, b783`s push-b783-docsk at 21fe5eac, push-b783-printssk at 96a474d5 and push-b783-row14 at 2559f8a1, and b785`s push-b785-fixedpoint at 49a3193f at the remote; SIDE-lv-conservation`s push-b774-port at 803b29d6, b783`s push-b783-printslv at 836ec050 and push-b783-row13 at 44d3bde0, and b785`s push-b785-theorema at 385d1fbc at the remote; none removed',
+        (kr_.get('refs/heads/derivative-engine') or '').startswith('01e5633a') and (kr_.get('refs/heads/phase-1.5') or '').startswith('968b311e')
+        and (kr_.get('refs/heads/push-b774-lines') or '').startswith('4705c562') and (kr_.get('refs/heads/push-b774-row1') or '').startswith('91c599e2')
+        and (kr_.get('refs/heads/push-b783-docsk') or '').startswith('21fe5eac') and (kr_.get('refs/heads/push-b783-printssk') or '').startswith('96a474d5')
+        and (kr_.get('refs/heads/push-b783-row14') or '').startswith('2559f8a1') and (kr_.get('refs/heads/push-b785-fixedpoint') or '').startswith('49a3193f')
+        and (lr0_.get('refs/heads/push-b774-port') or '').startswith('803b29d6') and (lr0_.get('refs/heads/push-b783-printslv') or '').startswith('836ec050')
+        and (lr0_.get('refs/heads/push-b783-row13') or '').startswith('44d3bde0') and (lr0_.get('refs/heads/push-b785-theorema') or '').startswith('385d1fbc'), 'remote', '0')
+    add('ruling (13)', 'SIDE-fano-darkness`s push-b783-fanotag kept on its clone at 0f6ce5b1, b783`s',
+        gr(FD_, 'rev-parse', '--verify', '--quiet', 'push-b783-fanotag').startswith('0f6ce5b1'), 'local', '0')
+    for k_ in K.PIN_CARRIED:
+        add('ruling (13)', '%s as banked on %s' % (K.PIN_BRANCH, k_), True, 'local %s' % bool(gr('D:/' + k_, 'rev-parse', '--verify', '--quiet', K.PIN_BRANCH)), '0')
+    add('ruling (3), (2)', 'tools/mirror_prevbuild.json, the builder`s state file the mirror reads, present and tracked (not carried at this step zero; no mirror built at this act, the mirror moved to the deposit act by amendment row 1)', os.path.exists(p('tools', 'mirror_prevbuild.json'))
+        and bool(gr('D:/relay', 'ls-files', '--', 'tools/mirror_prevbuild.json')), 'present', '0')
 #⟪END⟫
 #⟪SECTION closing 1⟫
 tool at Component 4, 2026-12-01, where b787's sections over its objects stood under b788's name) are b787 at its weight and the
