@@ -86,7 +86,7 @@ def design_lines():
 
 def yld(line):
     """mended forward at its dry ((R401)(2)(w), (y)): the bank line's own yield clause, whole, not a cut of its last characters"""
-    m = re.search(r'YIELD \d+[^\[]*?(?=\s*\[|$)', line)
+    m = re.search(r'YIELD \d+[^\[-]*', line)   # ### second mend at its dry: the clause stops before the path, printed once from `tail`
     tail = re.search(r'-- (Mathlib/\S+)$', line)
     return (m.group(0).strip() if m else line[:60]) + ((' -- ' + tail.group(1)) if tail else '')
 
