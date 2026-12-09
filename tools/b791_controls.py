@@ -69,7 +69,7 @@ RESTORE_KERNELS = ('EF',)  # ### the input restore stands in SIDE-explicit-formu
 OPENING = '2026-12-09T18:22:30Z'       # ### the opening row, relay 3837a53c (step 1)
 LAST_BEGUN = '2026-12-09T22:53:06Z'    # ### (R401)(3)(b): the hour the close must begin, by which the last part is begun, hour 4.51 (data/b791_price.txt)
 FERRY = 'data/b791_ferry.txt'
-ITEMS = {'family': ('EF', FERRY, '(4)(c) THE STATEMENT. In one new file'),
+ITEMS = {'family': ('EF', FERRY, '(c) THE STATEMENT. In one new file: the object of [P](1) as a structure'),   # ### mended forward at its control ((R401)(2)(w)): the ferry's :17 carries "(c)", not "(4)(c)"
          'printsEF': ('EF', FERRY, '(6) THE PRINTS. Each statement of (4)(c) that compiles')}
 STOPPED = B.STOPPED
 PRINT_LINE = re.compile(r'^\s*#print\s+axioms\s+(\S+)\s*$', re.M)
