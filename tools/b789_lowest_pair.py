@@ -198,7 +198,7 @@ def lowest_pair(dq, t_end, cap=None):
     lim = cap if cap is not None else 6 * math.sqrt(dq)
     lo, bands = T_START, []
     while True:
-        if float(lo) >= lim - 1e-9:
+        if float(lo) >= lim - 1e-5:     # ### b789 repair: a band's top banked to six places stands up to 5e-7 beneath the limit (at -283 a band of no width looped)
             return 'BEYOND REACH', bands, None, float(lo)
         hi = min(float(lo) + W, lim)
         hi_s = ('%.6f' % hi).rstrip('0').rstrip('.')
