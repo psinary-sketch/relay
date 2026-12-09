@@ -15375,3 +15375,35 @@ INTEG_NAMES = ('b791_corrigendum', 'b791_third_cut', 'b791_drops_table', 'b791_a
               K.WEIL_BRANCH[0], K.WEIL_BRANCH[1][:8], 'kept' if K.WEIL_BRANCH[0] in (kf_['SIDE-explicit-formula'][2] or []) else 'NOT IN THE FACE`s BRANCHES',
               kf_['SIDE-dirichlet-mod-24'][0], mv_('SIDE-dirichlet-mod-24')))
 #⟪END⟫
+#⟪SECTION record 1⟫
+    # ### b791, Component 4 (the Edit tool's stand-in, scratch kface791.py, 2026-12-09, after the route's first run at 19:59:16Z refused on
+    # ### b785's section, which reads the three kernels b785 built and b783's face, the face itself written before the refusal and written again
+    # ### by the next run): (R401)(2), (5), (14) -- the one kernel b791 builds in, SIDE-explicit-formula, read from the face just written, its
+    # ### main, its entering main from data/b791_kernel_bases.json (step zero's route) and each tag at its main; against b785's face
+    # ### (data/b785_kernels_face.json, the last a closing banked, b786 to b790 writing none), MOVED or unmoved; the other 23 kernels,
+    # ### SIDE-kernel and SIDE-lv-conservation among them, counted unmoved or moved in main and tags against the same face; push-b770-proof
+    # ### kept. This section is the last of its slot, which fold.py's parse takes; b783's and b785's above stand unedited
+    kf_ = (jl('%s_kernels_face.json' % ACT) or {}).get('kernels') or {}
+    kb_ = jl('%s_kernel_bases.json' % ACT) or {}
+    k5_ = (jl('b785_kernels_face.json') or {}).get('kernels') or {}
+    own_ = ('SIDE-explicit-formula',)
+    if not kf_ or not k5_ or any(k_ not in kf_ or k_ not in kb_ for k_ in own_) or any(k_ not in kf_ for k_ in ('SIDE-fano-darkness', 'SIDE-dirichlet-mod-24')):
+        raise SystemExit('REFUSED: the kernels face, b785`s face or the kernel bases does not carry SIDE-explicit-formula, or the face lacks '
+                         'SIDE-fano-darkness or SIDE-dirichlet-mod-24 -- the route reads no kernel it cannot place')
+    cut_ = lambda k_: ', '.join(t_ for t_, c_ in sorted(kf_[k_][1].items()) if c_ == kf_[k_][0]) or 'no tag at it'   # noqa: E731
+    mv_ = lambda k_: ('unmoved' if k_ in k5_ and kf_[k_][0] == k5_[k_][0] else   # noqa: E731
+                      'MOVED from %s' % (k5_[k_][0] if k_ in k5_ else 'a kernel b785`s face does not hold'))
+    new_t_ = lambda k_: sorted(set(kf_[k_][1]) - set((k5_.get(k_) or [None, {}])[1]))   # noqa: E731
+    rest_ = [k_ for k_ in kf_ if k_ not in own_]
+    rest_mv_ = [k_ for k_ in rest_ if k_ not in k5_ or kf_[k_][0] != k5_[k_][0] or kf_[k_][1] != k5_[k_][1]]
+    print('  kernels read: %d (%s; the other %d kernels against b785`s face: main and tags unmoved %d, moved %s; SIDE-fano-darkness at '
+          'main %s, %s, no commit taken ((2), (14)); no tag moved and no kernel branch removed ((14)); %s at %s %s; SIDE-dirichlet-mod-24 '
+          'at main %s, %s)' % (
+              len(ks), '; '.join('%s at main %s, entering at %s, %s, %s at it, the tags added %s' % (
+                  k_, kf_[k_][0], kb_[k_][:7], mv_(k_), cut_(k_), ', '.join(new_t_(k_)) or 'none')
+                  for k_ in own_),
+              len(rest_), len(rest_) - len(rest_mv_), ', '.join(rest_mv_) or 'none',
+              kf_['SIDE-fano-darkness'][0], mv_('SIDE-fano-darkness'),
+              K.WEIL_BRANCH[0], K.WEIL_BRANCH[1][:8], 'kept' if K.WEIL_BRANCH[0] in (kf_['SIDE-explicit-formula'][2] or []) else 'NOT IN THE FACE`s BRANCHES',
+              kf_['SIDE-dirichlet-mod-24'][0], mv_('SIDE-dirichlet-mod-24')))
+#⟪END⟫
