@@ -822,7 +822,7 @@ def closing(mode):
         ok = bool(w and w['answer'] and want in w['answer'])
         L.append('  %-5s q%s (%s) put %s, asked %s, answered %s ; the wait %s from the question (the relay pushed at %s, after its last row at %s) ; %s on the author`s word %s' % (
             k, w['k'] if w else '?', w['header'] if w else '?', (w['put'] if w else '?')[11:19], ((w['ask'] or '?') if w else '?')[11:19],
-            ((w['end'] or 'UNANSWERED') if w else '?')[11:19], ms(w['wait']) if w else '-', ((w['push'] or 'NONE') if w else '?')[11:19],
+            ((w['end'] or 'UNANSWERED') if w else '?')[11:19], ms(w['wait']) if w else '-', ((w['push'][11:19] if w['push'] else 'NONE') if w else '?'),
             ((w['last_row'] or 'none') if w else '?')[11:19], disp if ok else 'THE WORD NOT AS THIS TOOL READS IT', 'READ' if ok else 'NOT READ'))
         L.append('        THE ANSWER%s: "%s"' % ((' (TYPED AS A MESSAGE AT %s, THE MENU REJECTED AT ITS CALL AND RETURNING NONE ; data/b788_author_words.txt :11-:20)' % TYPED_AT[11:19]) if (w and w.get('typed')) else '',
                                                 (w['answer'] if w else None) or 'NONE'))
@@ -869,7 +869,7 @@ def closing(mode):
             L.append('  TO the act or order each names: the lines [D] reads ACT for %s: %s' % (TITLES[x['key']].rsplit(' v', 1)[0], ', '.join(ac)))
     L.append('  TO the navigator`s seat: the lines [D] reads BORNE OUT or PAST, above under (3)(d), each for the author to strike or carry')
     L.append('  TO the next act that edits tools: what b786`s closing carries to it, unchanged (data/b786_closing.txt (9))')
-    L.append('  TO the next act that edits tools: the gate tool`s heading of line (c), the entry tool`s title of the control paper, the answers route`s rows of the harness and the sources bank`s json list of the rows carried (data/b788_defects.txt (i), (k), (j), (o))')
+    L.append('  TO the next act that edits tools: the gate tool`s heading of line (c), the entry tool`s title of the control paper, the answers route`s rows of the harness (data/b788_defects.txt (i), (k), (j))')
     L.append('  TO the second stage: [K7] and choice 5A ; nothing of the keystone on the archive of November 2026 entered at this act')
     L.append('  TO the author`s hand: [SR-4], [SR-5] and [SR-6], not found where the author`s fetches land (data/b788_sources.txt) ; nothing written from them and nothing waiting on them ; b786`s gate 8 ITEM 1 (The Third Identity Element of Arithmetic) and gate 3 ITEM 1 (Invariance Barriers) stay open')
     for x in C['wait']:
