@@ -82,17 +82,26 @@ def main(dry):
     L.append('## [P](6) DESIGN POINT THREE: THE KERNEL OF MATHLIB FOR EACH TIER, AT THE KERNEL`S PIN')
     L.append('  the pin: lake-manifest.json mathlib rev %s ; the package clone`s HEAD %s ; %s' % (rev, head, 'EQUAL' if rev == head else 'NOT EQUAL'))
     L.append('  the control`s own use at %s: Schema/ZQ/Theta.lean :86 HurwitzZeta.evenKernel at the shift n/2 in UnitAddCircle, :110 HurwitzZeta.evenKernel_functional_equation' % C.TAG)
-    pats = (('the even kernel`s inversion, for every shift a : UnitAddCircle', r'theorem evenKernel_functional_equation'),
-            ('the even kernel as a sum over Z at a real shift', r'theorem hasSum_int_evenKernel'),
-            ('the cosine kernel as a sum over Z (the character cos 2 pi a k)', r'theorem hasSum_int_cosKernel'),
-            ('the definition of the even kernel', r'def evenKernel'),
-            ('the two-variable Jacobi theta`s inversion at a general z', r'theorem jacobiTheta₂_functional_equation'),
-            ('a theta of a general positive definite binary quadratic form', r'theta.*QuadraticForm|QuadraticForm.*theta|Epstein'))
+    # mended forward at its dry ((R401)(2)(w)): Mathlib states these as `lemma`; the first matcher read `theorem` alone and yielded 0 for
+    # names the control's Theta.lean calls at v0.49 -- each pattern now takes either keyword, and the names Theta.lean calls are a positive
+    # control: each must yield at least 1 or the read is NOT AS WANTED
+    D = r'(theorem|lemma|def|noncomputable def) '
+    pats = (('the even kernel`s inversion, for every shift a : UnitAddCircle', D + r'evenKernel_functional_equation\b', True),
+            ('the even kernel as a sum over Z at a real shift', D + r'hasSum_int_evenKernel\b', True),
+            ('the cosine kernel as a sum over Z (the character cos 2 pi a k)', D + r'hasSum_int_cosKernel\b', True),
+            ('the definition of the even kernel', D + r'evenKernel\b', True),
+            ('the two-variable Jacobi theta`s inversion at a general z', D + r'jacobiTheta₂_functional_equation\b', False),
+            ('a theta of a general positive definite binary quadratic form', r'theta.*QuadraticForm|QuadraticForm.*theta|Epstein', False))
     found = {}
-    for what, p in pats:
+    ctl = []
+    for what, p, control in pats:
         code, hits = grep_at(rev, p, ['Mathlib'], MATHLIB)
         found[p] = hits
-        L.append('  pattern "%s" (%s): YIELD %d%s' % (p, what, len(hits), (' -- ' + ' ; '.join(':'.join(h.split(':')[1:3]) for h in hits[:3])) if hits else ''))
+        if control:
+            ctl.append(len(hits) >= 1)
+        L.append('  pattern "%s" (%s): YIELD %d%s%s' % (p, what, len(hits), ' [a name Theta.lean calls: the positive control]' if control else '',
+                                                    (' -- ' + ' ; '.join(':'.join(h.split(':')[1:3]) for h in hits[:3])) if hits else ''))
+    L.append('  THE POSITIVE CONTROL: %d of %d names Theta.lean calls found at the pin -- %s' % (sum(ctl), len(ctl), 'AS WANTED' if all(ctl) else 'NOT AS WANTED'))
     L.append('')
     print('\n'.join(L))
     if not dry:
