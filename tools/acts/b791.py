@@ -16085,7 +16085,7 @@ INTEG_NAMES = ('b791_corrigendum', 'b791_family_census', 'b791_design_points', '
              '**The standing clauses:** relay data/standing_clauses_v9.txt; tools/standing/ at %s.' % f['ver'], '']
     awt_ = (AC.author_words(ACT) or '').rstrip(NL)
     awb_ = [b_.rstrip(NL) for b_ in re.split(r'(?m)^(?=## APPENDED BY tools/standing/append\.py AT )', awt_) if b_.startswith('## APPENDED BY ')]
-    aww_ = [b_ for b_ in awb_ if (' FROM %s_block_w.txt ' % ACT) in b_.split(NL)[0].lower()]
+    aww_ = [b_ for b_ in awb_ if (' from %s_block_w.txt ' % ACT) in b_.split(NL)[0].lower()]   # ### b791, defect (o): the needle lowercased with its head, where the port's FROM could match no lowered head
     awa_ = [b_ for b_ in awb_ if b_ not in aww_]
     if len(aww_) != 1:
         sys.exit('### data/%s_author_words.txt DOES NOT HOLD BLOCK [W] UNDER ONE HEAD (read %d) -- NOTHING COMPOSED' % (ACT, len(aww_)))
@@ -16324,4 +16324,22 @@ the touch read and the name and address scan (REGISTERED); nothing deposited and
              ('CERTIFIED', ['DESIGN', 'LEDGER', 'ROUTE']),
              ('REGISTERED', ['CORRIGENDUM', 'PRICE', 'ORDERS', 'TOUCH', 'ADDRESS']),
              ('HELD', ['HELD'])]
+#⟪END⟫
+#⟪SECTION record 32⟫
+    # ### b791, Component 4 (scratch port791b.py, defect (o), the trail's dry at 21:4xZ printing "Resolved by the seat ... : ; (1) the zero
+    # ### navigator misses"): b791's misses bank indents its items by four spaces (data/b791_misses.txt :3, :4), where the standing section
+    # ### (tools/standing/fold/arms.py record 32) reads two, so it read no item; the indent read as two to four, every other line as it stands
+    # ### the navigator's letters, primed where they are: the reader takes a letter with its prime
+    letters = ', '.join(re.match(r"^\(([a-z][`']?)\)", r).group(0) for r in nav)
+    ml_ = rdn('%s_misses.txt' % ACT).replace(chr(13), '').split(NL)
+    items_, seen_ = [], {}
+    for i_, l_ in enumerate(ml_):
+        m_ = re.match(r'^ {2,4}\((\d+)\) (.+)$', l_)
+        if m_ and m_.group(1) in seen_:
+            items_[seen_[m_.group(1)]] = (i_ + 1, _first_clause(m_.group(2)).rstrip('.;'))
+        elif m_:
+            seen_[m_.group(1)] = len(items_)
+            items_.append((i_ + 1, _first_clause(m_.group(2)).rstrip('.;')))
+    return _no_none('; '.join('(%d) %s (relay data/%s_misses.txt :%d)' % (k_ + 1, t_, ACT, n_) for k_, (n_, t_) in enumerate(items_)) + '; '
+            '(%d) %s and the seat’s %s defect%s as lettered' % (len(items_) + 1,
 #⟪END⟫
