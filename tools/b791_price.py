@@ -47,7 +47,7 @@ def show(s):
 OPEN = rows('b791')[0]
 assert OPEN['commit'].startswith('3837a53c'), OPEN['commit']
 T0 = t(OPEN['at'])
-NOW = DT.datetime.utcnow().replace(microsecond=0)
+NOW = DT.datetime.now(DT.timezone.utc).replace(microsecond=0, tzinfo=None)
 SPENT = round((NOW - T0).total_seconds() / 3600.0, 2)
 
 LIKE = dict(
@@ -58,7 +58,7 @@ LIKE = dict(
     lean_whole=span('b785', 47, 99),   # b785's whole Component 5, its repairs after the gate inside it
     rec790=span('b790', 23, 29),   # b790's record close: close tools, the root question and its wait, the root, the rows after it, the closing page
     ledger790=span('b790', 7, 9),  # b790's source finder, ledger route and the papers' ledger row
-    kernel785=span('b785', 20, 27),  # b785's Component 2: the controls, Theorem A's cuts and five dispatches in SIDE-lv-conservation
+    kernel785=span('b785', 20, 27),  # b785's Component 2: the controls tool to the row for dispatches 3 to 5
 )
 CLOSE_LEAN_LO = round(LIKE['lean_route']['h'] + LIKE['lean_prints']['h'], 2)
 CLOSE_LEAN_HI = LIKE['lean_whole']['h']
@@ -71,7 +71,7 @@ SHARES = [('(4)(a)', 'C1', 'THE CENSUS: a tool committed before its run, its two
           ('(4)(b)', 'C2', 'THE THREE DESIGN POINTS: the declarations using r_Q(1) = 2; the Wide directory`s readers of the strip`s two numbers; the kernel of Mathlib for each tier, searched at the kernel`s pin with its pattern and yield printed', 1.0),
           ('(4)(c)', 'C2', 'THE STATEMENT: one new file, the object as a structure, its numbers, series and gamma base, the four predicates with the form a parameter, one Prop, one theorem at (1, 1, 6); built by dispatch in SIDE-explicit-formula; no sorry, three standard axioms', 2.0),
           ('(4)(d)', 'C3', 'THE PLAN AND ITS PRICE: data/b791_family_plan.txt in the three plans` form, the groups and tiers, lines and dispatches, the cut into acts, both sums, the :17716 figure beside', 1.0)]
-DISPATCH_CAP = 8   # the statement's builds (up to 6, b785's EF rate of eight for six parts) and the prints of (6) (up to 2)
+DISPATCH_CAP = 8   # the seat's figure: the statement's builds (up to 6) and the prints of (6) (up to 2)
 L = []
 L.append('b791 -- STEP ZERO, (R401)(3)(a), (b), (c): THE PRICE TABLE, FROM BANKED TIMINGS, BOTH CLOSES PRICED BEFORE THE CEILING IS TAKEN (%sZ)' % NOW.isoformat())
 L.append('')
@@ -83,8 +83,8 @@ L.append('')
 L.append('## THE BANKED TIMINGS THE TABLE READS')
 for k, what in (('sz785', 'b785`s step zero, its opening row to its corrigendum commit (its price table, kernel route and control, citation sections, read-first bank and step-zero banks inside)'),
                 ('sz790', 'b790`s step zero, its opening row to its step-zero banks` commit'),
-                ('kernel785', 'b785`s Component 2, its controls to its fifth dispatch in SIDE-lv-conservation (one statement built by dispatch with its repairs)'),
-                ('ledger790', 'b790`s source finder and ledger route to the papers` ledger row, read back'),
+                ('kernel785', 'b785`s Component 2, its controls tool to its row for dispatches 3 to 5 (Theorem A`s first cut built by dispatch with its repairs)'),
+                ('ledger790', 'b790`s source finder and ledger route to the papers` commit of its row'),
                 ('lean_prints', 'b785`s prints tool committed and the prints banked at its three tags'),
                 ('lean_route', 'b785`s lock to its closing row: the lock, the seal, two pushed banks restored, the pre-root, the root, the record and the closing page'),
                 ('lean_whole', 'b785`s whole Component 5, the close steps, its repairs and probes after the gate, the lock, the seal, the root and the closing'),
@@ -102,10 +102,10 @@ L.append('')
 L.append('## THE SHARES OF (3)(c), THE RULING`S, EACH A PART`S CEILING; THE DEFAULT IN PLACE OF A QUESTION: A PART AT ITS SHARE IS STOPPED WITH WHAT IT HAS BANKED')
 h = SPENT + 0.45
 for key, comp, what, share in SHARES:
-    L.append('  %-7s %s  %s | share %.1f h | begins at hour %.2f at the latest figures before it' % (key, comp, what, share, h))
+    L.append('  %-7s %s  %s | share %.1f h | begins at hour %.2f, the seat`s figure (spent + 0.45 h for the rest of step zero), each part before it at its whole share' % (key, comp, what, share, h))
     h += share
-L.append('  (7)     C3  THE LEDGER LINES [O] and [C] appended to OPEN_TRAILS and read back at the papers` remote, after (4)(d) | 0.10-0.37 h ; like %s' % show(LIKE['ledger790']))
-L.append('  STEP ZERO, SPENT %.2f h to this table ; THE REST OF STEP ZERO 0.30-0.71 h, like %s, and %s' % (SPENT, show(LIKE['sz790']), show(LIKE['sz785'])))
+L.append('  (7)     C3  THE LEDGER LINES [O] and [C] appended to OPEN_TRAILS and read back at the papers` remote, after (4)(d) | %.2f h like %s ; the seat`s figure 0.10 h in the sum, printed so' % (LIKE['ledger790']['h'], show(LIKE['ledger790'])))
+L.append('  STEP ZERO, SPENT %.2f h to this table ; THE REST OF STEP ZERO the seat`s 0.30 h in the sum, printed so, beside %s, and %s' % (SPENT, show(LIKE['sz790']), show(LIKE['sz785'])))
 L.append('')
 L.append('## THE CEILING AND THE HOURS ((R401)(3)(a), (b), (c)): 8 hours of the clock from the opening row, the waits inside it')
 L.append('  the opening row %sZ ; the 8 hours end at %sZ' % (T0.isoformat(), (T0 + DT.timedelta(hours=CEIL)).isoformat()))
@@ -114,7 +114,7 @@ LO = round(SPENT + 0.30 + sum(s for *_x, s in SHARES) + 0.10 + CLOSE_LEAN_LO, 2)
 L.append('  THE SUM AT THE SHARES WITH THE LEAN CLOSE: step zero %.2f + 0.30 + the shares %.1f + the ledger lines 0.10 + the close %.2f = %.2f h against %d h -> %s' % (
     SPENT, sum(s for *_x, s in SHARES), CLOSE_LEAN_LO, LO, CEIL, 'WITHIN' if LO <= CEIL else 'OVER, BY %.2f h: THE ORDER OF (3)(c) GOVERNS, EACH PART STOPPED AT ITS SHARE AND THE PLAN BEGUN BY HOUR %.2f' % (LO - CEIL, PLAN_BEGIN)))
 L.append('')
-L.append('## THE DISPATCH CAP ((2), (14)): %d in SIDE-explicit-formula and in no other kernel, set here before any dispatch: the statement`s builds up to 6 (b785 sent eight in that kernel for its parts) and the prints of (6) up to 2; a dispatch past it is printed and asks no question' % DISPATCH_CAP)
+L.append('## THE DISPATCH CAP ((2), (14)): %d in SIDE-explicit-formula and in no other kernel, set here before any dispatch: the seat`s figure, printed so: the statement`s builds up to 6 and the prints of (6) up to 2; a dispatch past it is printed and asks no question' % DISPATCH_CAP)
 L.append('')
 L.append('## THE WAITS, COUNTED INSIDE THE CEILING AND NOT PRICED APART: the author`s word where the ruling says to wait (PATHS, :9; none at step')
 L.append('## zero, both parts found at their digests) and the root question of (13), each printed with its time and counted inside the 8 hours.')
