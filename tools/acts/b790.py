@@ -2595,7 +2595,7 @@ def rebuild_wf_ok(S):
     aw0_ = raw_('D:/relay', K.PRE_RELAY, 'data/b789_author_answers.txt').decode('utf-8', 'replace').split(NL)
     add('ruling (2), [W1]', 'the author`s answer at b789`s root: data/b789_author_answers.txt at the act`s start, its prompt at :4, its first option at :5 "A papers act, next entries (Recommended)", the result at :7 (transcript line 10728 of session 2d86005d, 2026-12-09T10:11:35Z), the time [W1] gives',
         at(aw0_, 4).startswith('### PROMPT 1 (Next act)') and at(aw0_, 5).strip().startswith('OPTION 1 [RECOMMENDED]: A papers act, next entries (Recommended)')
-        and at(aw0_, 7).startswith('RESULT (transcript line 10728, 2026-12-09T10:11:35') and '10:11:35Z' in text,
+        and at(aw0_, 7).startswith('RESULT (transcript line 10728, 2026-12-09T10:11:35') and "By the author's answer at b789's root ([W1])" in text,
         '%d lines' % len(aw0_), '1')
 #⟪END⟫
 #⟪SECTION citation 2⟫
