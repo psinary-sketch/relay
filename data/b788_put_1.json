@@ -1,0 +1,26 @@
+{
+ "act": "b788",
+ "at": "2026-12-09T01:39:38Z",
+ "composed": "check_hand over each question, entry_unbacked over each option",
+ "questions": [
+  {
+   "question": "b788 step zero has stopped at its commit boundary, relay eed7f4eb (the price tool, 01:37:34Z, committed before its run), under (R364)(3)(xxi). The restart flag stood absent at the opening row's read (01:32:55Z) and is now set: RebootPending last written 01:35:27Z, RebootRequired 01:35:52Z, both read at 01:37:01Z. No commit, route or push fell between those writes and that read: the opening row 848418ea and its step row 282420f8 were pushed and read back at 01:34:53Z, before the keys were written. eed7f4eb is local and its step row was not written (the record step not run at the flag). Not yet done: the price table's run, the amendment rows of (2), the list of (3)(c), the citation check, the intake, the waiting items, then Components 1 to 4. The act's 6 hours run from 01:33:14Z with the waits inside. How should the act go on?",
+   "header": "(xxi) flag",
+   "multiSelect": false,
+   "options": [
+    {
+     "label": "Restart now, then resume (Recommended)",
+     "description": "You restart the machine and open a new session with your word. The seat runs the controls of a changed session (chain, hold, hook, harness), reads the flag, the volumes and memory again, writes eed7f4eb's step row and pushes, then runs the price table and goes on with step zero. The restart and the new session's controls count inside the 6 hours. Recommended: eed7f4eb is a clean point, and a restart the host forces later could cut a gate's push."
+    },
+    {
+     "label": "Go on with the flag pending",
+     "description": "The seat goes on in this session: eed7f4eb's step row, the price table and the rest of the act, reading the flag before each route and commit and entering each read in the events. This act runs no route of 600 s or more, but a restart the host forces during a push or a gate would cut it."
+    },
+    {
+     "label": "Finish step zero, then stop again",
+     "description": "The seat does the rest of step zero in this session (the price table, the amendment rows, the list, the citation check, the intake, the waiting items), commits and pushes its banks, and stops again before Component 1 for the restart."
+    }
+   ]
+  }
+ ]
+}
