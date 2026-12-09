@@ -1,0 +1,70 @@
+{
+ "act": "b788",
+ "at": "2026-12-09T01:32:21Z",
+ "source": "kinds",
+ "patterns": [
+  "relay/data/b788_*",
+  "relay/tools/b788_*",
+  "relay/tools/acts/b788.py",
+  "relay/tools/standing/*",
+  "relay/data/act_current.json",
+  "relay/data/act_roots.txt",
+  "relay/data/b675_corrigenda.txt",
+  "relay/data/b789_rules.txt",
+  "relay/tools/mirror_prevbuild.json",
+  "relay/data/b787_*_push_out.txt",
+  "PLACE-papers/FINDINGS.md",
+  "PLACE-papers/OPEN_TRAILS.md",
+  "PLACE-papers/ERRATA.md",
+  "PLACE-papers/REGISTRY.md",
+  "PLACE-papers/BIBLIOGRAPHY.md",
+  "relay/data/b788_author_answers.txt",
+  "relay/data/b788_author_answers.json",
+  "relay/data/b788_answer_check.txt",
+  "relay/data/b788_author_words.txt",
+  "relay/data/b788_author_words_preseal.txt",
+  "relay/data/b788_address_scan_postlock.txt",
+  "relay/data/b788_address_scan_commits.txt",
+  "relay/data/b788_events_postseal.txt",
+  "relay/data/b787_relay_push-b787-preroot_push_out.txt",
+  "Leveled-Foundations-Safe/*"
+ ],
+ "sources": {
+  "data/b788_ferry.txt": "1635ee57d82fd691fd0a591c4cfe9709e087cb9478a3a4682f274194e11454e5",
+  "data/b788_amendments.json": "ABSENT",
+  "tools/b788_worklist.py#PP_EDITED": "3b276f8f6fedfbf6d7e511bfc1f57aee3d5eeb0f2942f64861eab17f01ca6088",
+  "data/b788_face.txt": "ABSENT",
+  "tools/b788_face_blocks.txt": "ABSENT",
+  "tools/b788_worklist.py#W_WORDS": "45e2da7fe27dca11dc93831926e1ca7356fda152735e9112c719359e92c6b68e"
+ },
+ "word_rows": [
+  {
+   "pattern": "relay/data/b788_address_scan_commits.txt",
+   "clause": "(R398)(1): data/b788_address_scan_commits.txt, begun by b787`s closing route and appended by this act`s commits; the next act`s begun by this act`s closing route (the one-call tool`s scan after the closing commit, b764 [K19])"
+  },
+  {
+   "pattern": "relay/data/b787_relay_push-b787-preroot_push_out.txt",
+   "clause": "(R398)(1): b787`s push capture with its closing push appended, one of the two files b787 left for this step, taken up as its closing says"
+  },
+  {
+   "pattern": "relay/tools/acts/b788.py",
+   "clause": "(R398)(2): tools/acts/b788.py, the act`s module, written from (R398)`s block by tools/standing/actfile.py new, G-ACTROOT-BANKED`s list naming this act`s own banks and no bank not yet written"
+  },
+  {
+   "pattern": "relay/data/act_current.json",
+   "clause": "(R398)(3): data/act_current.json, from which the standing tools read the act"
+  },
+  {
+   "pattern": "relay/data/b675_corrigenda.txt",
+   "clause": "(R398)(1): the corrigenda bank, one row for b787 appended (shared, additive)"
+  },
+  {
+   "pattern": "PLACE-papers/BIBLIOGRAPHY.md",
+   "clause": "(R398)(4): the rows [SR-4] to [SR-8], each found by its size and digest, entered in section 14 in the form of its rows with the seat`s read; no dated line rewritten"
+  },
+  {
+   "pattern": "Leveled-Foundations-Safe/*",
+   "clause": "(R398)(6), (13): the gated repository, private: each edition that enters on the author`s word in its predecessor`s place, the generated files rebuilt whole after each entry, committed, pushed by the gated push and read back at the remote; nothing else; no author identifier, nothing of the method documents"
+  }
+ ]
+}
