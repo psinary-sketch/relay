@@ -84,6 +84,13 @@ def design_lines():
                 three_ef=find(r'evenKernel_functional_equation\\b" .*YIELD'))
 
 
+def yld(line):
+    """mended forward at its dry ((R401)(2)(w), (y)): the bank line's own yield clause, whole, not a cut of its last characters"""
+    m = re.search(r'YIELD \d+[^\[]*?(?=\s*\[|$)', line)
+    tail = re.search(r'-- (Mathlib/\S+)$', line)
+    return (m.group(0).strip() if m else line[:60]) + ((' -- ' + tail.group(1)) if tail else '')
+
+
 def rates():
     out = {}
     for a in ACT_RATE_ACTS:
@@ -170,10 +177,12 @@ def main(dry):
       ' since the recursion for the coefficients divides by r_Q(1). [data/b791_design_points.txt :%d %s ; :%d the seat`s grounds naming r_Q(1) %s]' % (
           dl['one_a'][0], dl['one_a'][1], dl['one_b'][0], dl['one_b'][1]))
     A('  TWO: The strip is carried as a half-plane that depends on the form, the configuration`s two numbers replaced by a parameter (FamConfig, 1 − edge < Re ρ < edge, and the logarithmic derivative on some σ₁ ≤ Re s),'
-      ' since the bound Z_Q(3/2) < 4 is a fact of the control alone. [:%d %s ; :%d %s]' % (dl['two'][0], dl['two'][1][:70] + ' ...', dl['two_b'][0], dl['two_b'][1][-40:]))
+      ' since the bound Z_Q(3/2) < 4 is a fact of the control alone. [:%d the Wide directory`s readers of the strip`s two numbers, %s ; :%d every reader of a strip field, %s]' % (
+          dl['two'][0], yld(dl['two'][1]), dl['two_b'][0], yld(dl['two_b'][1])))
     A('  THREE: Every tier rests on kernels found at the pin: Tier 1 the even kernel at the shift n/2 and its inversion, Tier 2 the even kernel at the shift 0, Tier 3 the even kernel at the shift nb/(2a) (the inversion stands for every shift in UnitAddCircle)'
       ' with the two-variable theta`s inversion at a complex argument for the second sum; no theta of a general quadratic form stands at the pin, and none is needed. [:%d %s ; :%d %s ; :%d %s ; :%d %s]' % (
-          dl['three_ef'][0], dl['three_ef'][1][-12:], dl['three_j2'][0], dl['three_j2'][1][-60:], dl['three_q'][0], dl['three_q'][1][-9:], dl['three_ctl'][0], dl['three_ctl'][1]))
+          dl['three_ef'][0], 'the inversion, ' + yld(dl['three_ef'][1]), dl['three_j2'][0], 'the two-variable inversion, ' + yld(dl['three_j2'][1]),
+          dl['three_q'][0], 'a general form`s theta, ' + yld(dl['three_q'][1]), dl['three_ctl'][0], dl['three_ctl'][1]))
     A('  NO POINT IS LEFT FOR THE BUILD`S OPENING STEP: each is answered from the kernel as it stands and the pin`s Mathlib.')
     A('')
     A('## (3) THE RATES, BANKED: THE FOUR ACTS THAT BUILT THE CONTROL`S MODULES (their step rows first to last, their dispatch rows; lines from the census foot)')
@@ -190,7 +199,7 @@ def main(dry):
     A('  TIER 2, the increment over Tier 1, in the groups whose proofs rest on the form (1, 2, 4, 5, 6, 9): BY THE FORM`S SHAPE 1.0 and BY A BOUND AT −23 1.0 (b = 0: the square m² + cn², no character, the shift 0); the other groups carried.')
     A('  TIER 3, the increment over Tiers 1 and 2, in the same groups: BY THE FORM`S SHAPE 2.0 and BY A BOUND AT −23 2.0 (the shift nb/(2a), the scale a, the second sum by the two-variable inversion).')
     A('')
-    A('## (5) THE ROUTE PER GROUP, EACH TIER APART: ITS MODULES, ITS CENSUS LINES BY CLASS, ITS LINES AND DISPATCHES (the seat`s; dispatches at %.0f-%.0f lines each)' % (lpd_hi, lpd_lo))
+    A('## (5) THE ROUTE PER GROUP, EACH TIER APART: ITS MODULES, ITS CENSUS LINES BY CLASS, ITS LINES AND DISPATCHES (the seat`s; dispatches at %.0f-%.0f lines each)' % (lpd_lo, lpd_hi))
     A('  group                                          census  FF   DISC  SHAPE  BOUND  OUT   | Tier 1 lines disp | Tier 2 lines disp | Tier 3 lines disp')
     for name, mods, kind in GROUPS:
         g = G[name]
@@ -210,7 +219,7 @@ def main(dry):
         key = 't%d' % tr
         ln = sum(G[g][key] for g in gs)
         h0, h1 = hours(ln)
-        A('  %-6s %-4d  %-74s %6.0f   %-10s   %.1f-%.1f %s' % (act, tr, '; '.join(gs)[:74], ln, '%d-%d' % disp(ln), h0 + close_h, h1 + close_h,
+        A('  %-6s %-4d  %-74s %6.0f   %-10s   %.1f-%.1f %s' % (act, tr, 'groups ' + ', '.join(g.split(' ')[0] for g in gs), ln, '%d-%d' % disp(ln), h0 + close_h, h1 + close_h,
                                                                 'INSIDE 10 h' if h1 + close_h <= 10.0 else 'PAST 10 h AT THE SLOWER RATE'))
     A('  THE OPENING ACT: T1-a, Tier 1`s lattice, theta inversion, continuation and real axis, delivering family_tier1`s FamContinuation for every Tier 1 form.')
     A('')
@@ -230,7 +239,9 @@ def main(dry):
         if r.get('kind') == 'dispatch':
             A('  dispatch %s: %s at %s, run %s, the restore %s, %s' % (r.get('n'), r.get('item'), str(r.get('sha'))[:8], r.get('run'), r.get('restore'), r.get('at')))
         else:
-            A('  read %s: run %s, build exit %s, verdict %s, sorry warnings %s, axiom lines %s' % (r.get('n'), r.get('run'), r.get('build_exit'), r.get('verdict'), r.get('sorry_warnings'), r.get('axiom_lines')))
+            A('  read %s: run %s, build exit %s, verdict %s, sorry warnings %s ; %s' % (r.get('n'), r.get('run'), r.get('build_exit'), r.get('verdict'), r.get('sorry_warnings'),
+                  'the print step importing the one module and stopped at 100 unknown names outside it, the act`s 31 names unprinted there (the prints are (6)`s)'
+                  if r.get('item') == 'family' else 'axiom lines %s, within the standard three %s, outside %s' % (r.get('axiom_lines'), r.get('axiom_within'), len(r.get('axiom_outside') or {}))))
     if built:
         A('  "The statement of the family`s theorem is compiled as a definition, and it holds at the control by the theorems already at the tag; it is proved at no other form."')
     else:
