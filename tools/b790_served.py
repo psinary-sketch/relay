@@ -187,25 +187,40 @@ def served(mode):
     for it in EIGHT:
         why, ed6, e6 = eight_check(OL, EJ6, SAFE6, wlines, it)
         rows.append((it[2], it[0], it[1], '; '.join(why) or 'AS WANTED'))
+        pc = g(PP, 'log', '--diff-filter=A', '--format=%H', '--', ed6['edition'])[0].split() if not why else []
+        if not why and (len(pc) != 1 or not OL[it[0] - 1].startswith('A FACT ITEM FOR THE NEXT EDITION OF ')):
+            why.append('the edition`s adding commit not one, or the line not a fact item')
+            rows[-1] = (it[2], it[0], it[1], '; '.join(why))
         if not why:
-            texts.append('WAITING ITEM AT :%d SERVED at b786 BY ITS KEY `%s`, the word of part 3’s block [D] of `(R400)` under its clause (3)(e): the '
-                         'edition b786 wrote, %s (from %s), applies the key (PLACE-papers, the edition’s blob sha256 `%s`) and was entered in the '
+            texts.append('FACT ITEM AT :%d SERVED at b786 BY ITS KEY `%s`, the word of part 3’s block [D] of `(R400)` under its clause (3)(e): the '
+                         'edition b786 wrote, %s (from %s), applies the key (PLACE-papers %s, the edition’s blob sha256 `%s`) and was entered in the '
                          'gated repository at %s at b786. The item’s line stands as written. (relay `data/b790_waiting.txt :%d`)' % (
-                             it[0], it[1], ed6['edition'], ed6['source'].split('/')[-1], ed6['comp_sha'][:16], e6['commit']['sha'][:8], it[3]))
+                             it[0], it[1], ed6['edition'], ed6['source'].split('/')[-1], pc[0][:8], ed6['comp_sha'][:16], e6['commit']['sha'][:8],
+                             it[3]))
     # ### the order at INV and US, and at Paths on [W6]
     for k in ('INV', 'US'):
         why = order_check(k, ED, SAFE, words[k])
         n, beyond, cls = ORDREAD[k]
         rows.append((k, 19781, 'ORDER', '; '.join(why) or 'AS WANTED'))
+        bt = io.open(os.path.join(D, 'b790_order_list_%s.txt' % k), encoding='utf-8').read()
+        kept = re.findall(r'^## THE LINES KEPT BY \[O\]\(2\) \((\d+)\): (.*)$', bt, re.M)
+        gone = re.findall(r'^## THE LIST BESIDE`S LINES THIS EDITION`S LIST NO LONGER HOLDS \((\d+)\): (.*)$', bt, re.M)
+        if len(kept) != 1 or len(gone) != 1:
+            why.append('the bank`s kept or no-longer-held line not found once')
+            rows[-1] = (k, 19781, 'ORDER', '; '.join(why))
         if not why:
             ed, e = ED[k], SAFE[k]
+            kc = ('' if kept[0][0] == '0' else ', %s of them kept at its class by part 3’s rule [O](2) since a title key alone changed it (%s)'
+                  % (kept[0][0], kept[0][1].split(' (')[0]))
+            gc = ('' if gone[0][0] == '0' else '; the list beside holds %s line%s the edition’s list no longer holds (%s)'
+                  % (gone[0][0], '' if gone[0][0] == '1' else 's', gone[0][1]))
             texts.append('THE ORDER `%s` (its entry :19781) READ AT b790 under `(R400)`(6)(d) FOR %s %s (%s), its edition of this act, entered in the '
                          'gated repository at %s on the author’s word of %s (relay `data/b790_put_2.json`): the edition’s list by the reading b788 '
-                         'banked holds %d lines, each at the class (R398)’s block [O] gave its source line, a line a title key alone changed keeping its '
-                         'class by part 3’s rule [O](2), and one line beyond [O]’s list, :%d, which the author classed %s at the gate; no line is '
-                         'APART FROM THE CRITERION PAPER, and the order’s condition is met at this edition. The seat classes no line. (relay '
-                         '`data/b790_order_list_%s.txt`, `data/b790_gate_read_%s.txt`)' % (
-                             STANDING, TITLE[k], ver(ed['edition']), ed['edition'], e['commit']['sha'][:8], PUT2_AT, n, beyond, cls, k, k))
+                         'banked holds %d lines: %d at the class (R398)’s block [O] gave its source line%s, and one beyond [O]’s list, :%d, which the '
+                         'author classed %s at the gate%s; no line is APART FROM THE CRITERION PAPER, and the order’s condition is met at this edition. '
+                         'The seat classes no line. (relay `data/b790_order_list_%s.txt`, `data/b790_gate_read_%s.txt`)' % (
+                             STANDING, TITLE[k], ver(ed['edition']), ed['edition'], e['commit']['sha'][:8], PUT2_AT, n, n - 1, kc, beyond, cls, gc,
+                             k, k))
     pw = [] if w6_ok else ['[W6] not read at data/b790_author_words.txt :14']
     if OL[20833].find('FOR Paths to the Critical Line v1.7') < 0:
         pw.append('OPEN_TRAILS :20834 is not b788`s line on Paths v1.7')
