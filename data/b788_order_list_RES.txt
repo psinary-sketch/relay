@@ -1,0 +1,41 @@
+b788 -- (R398)(6)(d): THE ORDER W-ORD-STANDING-IN-ONE-PLACE (OPEN_TRAILS :19781, :20375) READ AT THE GATE OF The Residue of the Riemann Hypothesis (RES), BY scratch ord788.py, the papers` HEAD c6d97cdc
+### the order`s pattern: the reading WORD of relay data/b773_standing_sentences.txt :3-:5, taken by import from tools/b773_standing.py (A_WORD, B_WORD, terms), unchanged: one of "Riemann Hypothesis", "RH", "h2_sign", "Weil positivity" and one of the nine words, each at a word`s start.
+### the classing beside: part 3`s block [O] (data/b788_texts.txt, sha256 1ad8821b10208cc4), 6 lines for The Residue of the Riemann Hypothesis v2.6, APART FROM THE CRITERION PAPER: none; read against phase1.5/proofs/THE_RESIDUE_OF_RH_v2_6.md at 84080af2 (EQUAL TO THE BLOB AT HEAD), carried to the edition by difflib`s alignment. The seat classes no line.
+
+## [O]`S LIST AGAINST THE SOURCE`S BY THE PATTERN: [O] 6 lines, the pattern over THE_RESIDUE_OF_RH_v2_6.md 11 lines ; in [O] and not in the pattern`s list none ; in the pattern`s list and not in [O] [150, 223, 229, 326, 327]
+
+## THE EDITION`S LIST BY THE ORDER`S PATTERN: THE_RESIDUE_OF_RH_v2_7.md, 11 lines ; each with the line of its source it stands at and [O]`s class there
+  :11 | [O] EQUIVALENCE (source :11) | Riemann Hypothesis, Weil positivity ; equivalent, holds | **Summary.** Weil positivity on the class of test functions classK is equivalent to the Riemann Hypothesis, and the equivalence is
+  compiled in Lean (A1). This paper takes that statement in the form Li gave it, a sequence of real numbers λ_n that are all nonnegative exactly when the Hypothesis holds (A2), and asks two questions. How far does what is known
+  about the primes carry toward it? And what would an object have to supply to carry it the rest of the way?
+  :29 | [O] EQUIVALENCE (source :29) | Riemann Hypothesis, Weil positivity ; equivalent, premise | **The criterion.** Weil positivity on classK is equivalent to the Riemann Hypothesis (A1). So is the nonnegativity of every Li
+  coefficient (A2). Both are compiled against Mathlib's statement of the Hypothesis, with no premise.
+  :116 | [O] EQUIVALENCE (source :116) | Weil positivity ; proved, premise, holds | **Over ℚ.** Two fields are supplied. The von Mangoldt function is nonnegative. And the squares do not realize the zeros (T4), given that ζ has a
+  zero strictly inside the strip; such a zero is compiled in the criterion's kernel, on the line between heights 12 and 16 (Z1), and the premise in the conservation kernel's own words is proved from it there (Z2). Two fields are not
+  supplied: there is no Frobenius and no cohomology on which it would act, and there is no form of that definite sign. The second of these is Weil positivity, which is the Hypothesis. The kernel holds this division as a table that
+  it reads back (T5); the table records the account given here and proves no part of it.
+  :150 | NOT IN [O]`S LIST (source :150) | RH ; theorem | The statement is a conjunction, and the kernel's own comment says what it does not contain: "That neither clause alone yields RH is the reading, not compiled." The reading is
+  this paper's, and its smallest case is compiled in two parts. A configuration of four points off the line has its Li coefficients nonnegative for n ≤ 1, so the inequality on that range does not place the points (R2). And the
+  control, whose Dirichlet coefficients are natural numbers, has a zero off the line (R3). Neither statement reaches a larger range of n. Each part is met on its own ground: a positive pairing on the squares, and the inequality for
+  n up to T² by Theorem A, in writing. In the compiled statement the second is still assumed. What is not met is the two at once, on the zeros and for every n. The inequality for every n is itself the Hypothesis (A2, A3), so the
+  weight of the question sits there, and a zero-acting pairing would be one way of supplying it.
+  :211 | [O] EQUIVALENCE (source :211) | Riemann Hypothesis, h2_sign, Weil positivity ; equivalent | | A1 | Weil positivity on classK is equivalent to the Riemann Hypothesis | `SIDEExplicitFormula.B321.h2_sign_iff_rh` | SIDE-
+  explicit-formula `v0.47` | SIDEExplicitFormula/Seam.lean :101 | DERIVES | equivalent to the Hypothesis |
+  :223 | NOT IN [O]`S LIST (source :223) | RH ; premise, holds | | T2 | An object of the type gives the Hypothesis | `SIDELvConservation.RegisterPentagon.zeroActingPairing_to_RH` | SIDE-lv-conservation `v0.15.0` |
+  SIDELvConservation/ZeroActingPairing.lean :65 | INTERFACES on two premises: the inequality gives the nonnegativity of λ; Li's criterion | holds on the two premises; the second is compiled at the Li coefficients (T3) |
+  :229 | NOT IN [O]`S LIST (source :229) | RH ; premise | | T6 | The type of the object X; an instance gives a zero-acting pairing and the Hypothesis | `SIDELvConservation.RegisterPentagon.XRealization`;
+  `SIDELvConservation.RegisterPentagon.xRealization_to_zeroActingPairing`; `SIDELvConservation.RegisterPentagon.xRealization_to_RH` | SIDE-lv-conservation `v0.15.0` | SIDELvConservation/ZeroActingPairing.lean :354, :366, :376 |
+  definition; INTERFACES on the premises of T2 and T4 | no instance is asserted; its axioms are in the print of the build at v0.17.0 |
+  :285 | [O] EQUIVALENCE (source :285) | RH, Weil positivity ; equivalent, true | | Three Dirichlet L-functions are "RH-true" | For each the Generalized Hypothesis is equivalent to Weil positivity at its character, compiled in both
+  directions. Their computed zeros are on the line; they read near 0 with the Davenport–Heilbronn function. |
+  :325 | [O] CONDITIONAL (source :325) | Riemann Hypothesis ; holds | - J. C. Lagarias, *Zero spacing distributions for differenced L-functions*, arXiv:math/0601653v2 (2006), a preprint. Read at text: Lemma 6.1, which states that
+  E_h(z) = ξ(1/2 + h − iz) is a de Branges structure function for h ≥ 1/2, and for every h ≠ 0 if the Riemann Hypothesis holds.
+  :326 | NOT IN [O]`S LIST (source :326) | Riemann Hypothesis ; theorem | - X.-J. Li, *The positivity of a sequence of numbers and the Riemann hypothesis*, J. Number Theory 65 (1997), 325–333. Read at text: the abstract and Theorem
+  1.
+  :327 | NOT IN [O]`S LIST (source :327) | Riemann Hypothesis ; theorem, true | - D. J. Platt and T. S. Trudgian, *The Riemann hypothesis is true up to 3·10¹²*, Bull. London Math. Soc. 53 (2021), 792–797. Read at text in the arXiv
+  version, arXiv:2004.09765v1, whole: its Theorem 1 states that the lowest 12 363 153 437 138 nontrivial zeros have real part 1/2. The printing was not read.
+
+## THE LINES THE EDITION`S LIST HOLDS THAT [O]`S DOES NOT (5): :150, :223, :229, :326, :327
+## [O]`S LINES THE EDITION`S LIST NO LONGER HOLDS (0): none
+
+### ### **THE ORDER AT RES: THE EDITION`S LIST 11 LINES (CONDITIONAL 1, EQUIVALENCE 5, NOT IN [O] 5) ; NEW AGAINST [O] 5 ; [O]`S NO LONGER HELD 0 ; [O]`S APART FROM THE CRITERION PAPER: none ; THE SEAT CLASSES NO LINE.**
