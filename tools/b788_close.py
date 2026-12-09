@@ -1004,7 +1004,7 @@ def closing(mode):
         ev[-1] if ev else '0', hk_rows, ', '.join('%s %d' % kv for kv in sorted(hk.items())) or 'NONE')]
     # ### the rows after the root, in data/b788_events_postseal.txt by tools/standing/append.py (data/b788_writes_after_lock.txt :55-:56), each by its head
     ps_p = os.path.join(D, '%s_events_postseal.txt' % ACT)
-    psl = [l for l in rd('%s_events_postseal.txt' % ACT).split(NL) if re.match(r'^    \((\d+)\) ', l)] if os.path.isfile(ps_p) else []
+    psl = [l for l in rd('%s_events_postseal.txt' % ACT).split(NL) if re.match(r'^    \((\d+|[a-z]{1,2})\) ', l)] if os.path.isfile(ps_p) else []   # ### an event numbered or a defect lettered
     pst = tags('%s_events_postseal.txt' % ACT) if psl else dict(claim=0, close=0, repeat=0, new=0)
     L += ['## THE ROWS AFTER THE ROOT (data/b788_events_postseal.txt, by tools/standing/append.py): %d ; CLAIM %d, CLOSE %d ; REPEAT %d, NEW %d' % (
         len(psl), pst['claim'], pst['close'], pst['repeat'], pst['new'])]
