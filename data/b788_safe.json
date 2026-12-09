@@ -156,6 +156,163 @@
     ],
     "as_wanted": true
    }
+  },
+  "APTS": {
+   "stage": {
+    "at": "2026-12-09T04:34:31Z",
+    "rc": 0,
+    "edition": "day1/A_Place_to_Stand_v7_3.md",
+    "name": "A_Place_to_Stand_v7_3.md",
+    "from_head": "f013026ebc6cd29b0e025db0ee3bdde5143abffd",
+    "staged_equal": true,
+    "builders": [
+     {
+      "builder": "build_lean_map.py",
+      "rc": 0,
+      "verdict": "### ### **THE MAP OF LEAN: PAPERS 17 ; TABLES 24 ; ROWS 447 ; DECLARATIONS 332 ; CITATIONS 535, BY A SECOND METHOD 535, EQUAL ; REFUSED 0 ; WRITTEN.**",
+      "lines": [
+       "### ### **THE MAP OF LEAN: PAPERS 17 ; TABLES 24 ; ROWS 447 ; DECLARATIONS 332 ; CITATIONS 535, BY A SECOND METHOD 535, EQUAL ; REFUSED 0 ; WRITTEN.**"
+      ],
+      "as_wanted": true
+     },
+     {
+      "builder": "build_paper_map.py",
+      "rc": 0,
+      "verdict": "### ### **THE MAP BETWEEN PAPERS: PAPERS 17 ; POINTERS 590, INWARD 260, OUTWARD 330 ; BY A SECOND METHOD 590, EQUAL ; WRITTEN.**",
+      "lines": [
+       "  the yield: italic spans 589 ; title-like 297, and whole titles in another case 2 ; heads, lines of their own and steps 14 ; reference entries 306 (inward 25, outward 281, to the paper itself 0) ; short forms 13 ; ambiguous 0 ; rows 590 (inward 260, outward 330) ; by a second method 590",
+       "### ### **THE MAP BETWEEN PAPERS: PAPERS 17 ; POINTERS 590, INWARD 260, OUTWARD 330 ; BY A SECOND METHOD 590, EQUAL ; WRITTEN.**"
+      ],
+      "as_wanted": true
+     }
+    ],
+    "kind": "replacement",
+    "removed": {
+     "name": "A_Place_to_Stand_v7_2.md",
+     "bytes": 297831,
+     "sha256": "3450ef7e26a9d7bde8652f35a982045eca2718ae512a96562ed7a28957a519c4",
+     "blob": "1eac36082a73c163c4d3a47be42ab3fbe061d2a5"
+    },
+    "word": {
+     "bank": "data/b788_author_answers.txt",
+     "carrier": "data/b788_put_4.json",
+     "clause": "(6)(c)"
+    },
+    "gate_bank": "data/b788_gate_APTS.txt",
+    "placed": null,
+    "papers_in_index": [
+     "A_Place_to_Stand_v7_3.md",
+     "BALANCE_AND_POSITIVITY_v1_0_3.md",
+     "Exhaustive_Enumeration_v3_2.md",
+     "INVARIANCE_BARRIERS_v2_4.md",
+     "ONE_PAGE_PROOF_v3_3.md",
+     "PATHS_TO_THE_CRITICAL_LINE_v1_6.md",
+     "R_CURVE_CRITERION_v1_0_1.md",
+     "SIMPLICITY_OF_RIEMANN_ZEROS_v2_0_3.md",
+     "Seven_Mechanism_Classes_v5_1.md",
+     "Silence_of_Foundations_v3_1.md",
+     "Spectral_Inertness_v3_1.md",
+     "THE_EPSTEIN_CONTROL_OBJECT_v1_3.md",
+     "THE_RESIDUE_OF_RH_v2_6.md",
+     "THE_TWO_THREE_SUBSTRATE_AND_THE_TRIVIUM_v1_1.md",
+     "THE_UNCONDITIONAL_SURROUND_v1_4.md",
+     "Third_Identity_Element_v4_2.md",
+     "Which_Structure_Confines_v3_1_3.md"
+    ],
+    "papers_want": 17,
+    "maps_rebuilt_to_their_blobs": [
+     "MAP_OF_LEAN.md"
+    ],
+    "items": [
+     {
+      "name": "A_Place_to_Stand_v7_3.md",
+      "bytes": 300465,
+      "sha256": "ed2757a4cb71f6580a1556ae104d6fd9e535e9f506d3305d5e4669d0be3da103",
+      "blob": "c9d746c9c7c242b79464e365884c8d7a56a7aed7"
+     },
+     {
+      "name": "MAP_BETWEEN_PAPERS.md",
+      "bytes": 190306,
+      "sha256": "9c276b8de65ac9992a06652cd8ba96f2025b3cf99b24ef5095f93bd18c37a4bd",
+      "blob": "8ac21da9636302b4b7b6642cff082865770ccdf0"
+     },
+     {
+      "name": "MAP_OF_LEAN.md",
+      "bytes": 146653,
+      "sha256": "d707a51b924a47a0f0429a20b6367d7557f48b6d57aae6d1511d91527a26f587",
+      "blob": "ca5b8b9d2357aeda492b090123b463ff06345864"
+     }
+    ]
+   },
+   "commit": {
+    "at": "2026-12-09T04:34:37Z",
+    "rc": 0,
+    "sha": "3a7326245284e05e1cfbe0f3bdb72e436c647602",
+    "parent": "f013026ebc6cd29b0e025db0ee3bdde5143abffd",
+    "subject": "Entered by the gate: A Place to Stand (A_Place_to_Stand_v7_3.md), in place of A_Place_to_Stand_v7_2.md, removed; MAP_OF_LEAN.md and MAP_BETWEEN_PAPERS.md rebuilt whole by the builders committed here",
+    "subject_equal": true,
+    "noreply": true,
+    "branch": "push-b788-safe"
+   },
+   "readback": {
+    "at": "2026-12-09T04:34:58Z",
+    "remote_main": "3a7326245284e05e1cfbe0f3bdb72e436c647602",
+    "equal": true,
+    "visibility": "PRIVATE",
+    "private": true,
+    "tree": [
+     "A_Place_to_Stand_v7_3.md",
+     "BALANCE_AND_POSITIVITY_v1_0_3.md",
+     "Exhaustive_Enumeration_v3_2.md",
+     "GATE.md",
+     "INVARIANCE_BARRIERS_v2_4.md",
+     "MAP_BETWEEN_PAPERS.md",
+     "MAP_OF_LEAN.md",
+     "ONE_PAGE_PROOF_v3_3.md",
+     "PATHS_TO_THE_CRITICAL_LINE_v1_6.md",
+     "R_CURVE_CRITERION_v1_0_1.md",
+     "SIMPLICITY_OF_RIEMANN_ZEROS_v2_0_3.md",
+     "Seven_Mechanism_Classes_v5_1.md",
+     "Silence_of_Foundations_v3_1.md",
+     "Spectral_Inertness_v3_1.md",
+     "THE_EPSTEIN_CONTROL_OBJECT_v1_3.md",
+     "THE_RESIDUE_OF_RH_v2_6.md",
+     "THE_TWO_THREE_SUBSTRATE_AND_THE_TRIVIUM_v1_1.md",
+     "THE_UNCONDITIONAL_SURROUND_v1_4.md",
+     "Third_Identity_Element_v4_2.md",
+     "Which_Structure_Confines_v3_1_3.md",
+     "build_lean_map.py",
+     "build_paper_map.py"
+    ],
+    "blobs": {
+     "A_Place_to_Stand_v7_3.md": "EQUAL",
+     "MAP_BETWEEN_PAPERS.md": "EQUAL",
+     "MAP_OF_LEAN.md": "EQUAL"
+    },
+    "extra": [],
+    "removed": "A_Place_to_Stand_v7_2.md",
+    "removed_absent": true,
+    "papers_inside": [
+     "A_Place_to_Stand_v7_3.md",
+     "BALANCE_AND_POSITIVITY_v1_0_3.md",
+     "Exhaustive_Enumeration_v3_2.md",
+     "INVARIANCE_BARRIERS_v2_4.md",
+     "ONE_PAGE_PROOF_v3_3.md",
+     "PATHS_TO_THE_CRITICAL_LINE_v1_6.md",
+     "R_CURVE_CRITERION_v1_0_1.md",
+     "SIMPLICITY_OF_RIEMANN_ZEROS_v2_0_3.md",
+     "Seven_Mechanism_Classes_v5_1.md",
+     "Silence_of_Foundations_v3_1.md",
+     "Spectral_Inertness_v3_1.md",
+     "THE_EPSTEIN_CONTROL_OBJECT_v1_3.md",
+     "THE_RESIDUE_OF_RH_v2_6.md",
+     "THE_TWO_THREE_SUBSTRATE_AND_THE_TRIVIUM_v1_1.md",
+     "THE_UNCONDITIONAL_SURROUND_v1_4.md",
+     "Third_Identity_Element_v4_2.md",
+     "Which_Structure_Confines_v3_1_3.md"
+    ],
+    "as_wanted": true
+   }
   }
  },
  "branch": {
@@ -166,5 +323,5 @@
   "branch": "push-b788-safe",
   "as_wanted": true
  },
- "at": "2026-12-09T04:10:26Z"
+ "at": "2026-12-09T04:34:58Z"
 }
