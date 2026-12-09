@@ -966,8 +966,11 @@ def runner_ok(S):
 # ### b771, Component 1 (the Edit tool, 04:50Z, before [K34]'s standing dry, as b770's [K31] set its carried price-foot reader before its
 # ### dry, relay 90085aff): (R381)(1)'s corrigendum is short and its FINDINGS entry is owed with this act's record (data/b771_misses.txt
 # ### (6)); its foot carries b770's banks by count in the template's form and "THE ENTRY AT FINDINGS OWED", read here as the seventh group
+# ### b791, Component 4 (the Edit tool, 2026-12-09, defect (m)): b791's foot in b790's form (data/b791_corrigendum.txt :30), its defects'
+# ### group carrying the rows after the root in parentheses and no "THE ENTRY AT FINDINGS"; the seventh group read as NEW (the probe of
+# ### standing-a2 stopped here, 20:5xZ). corr_line, the seventh group, is read by no composer of b791
 #⟪OVERRIDE record MARK 909ece48c5e6 2⟫
-    ci = _bfig('%s_corrigendum.txt' % ACT, r'\*\*ITEMS (\d+): EVENTS (\d+), (?:POST-SEAL \d+, )?DEFECTS (\d+) ; CLAIM (\d+), CLOSE (\d+) ; REPEAT (\d+) ;.*THE ENTRY AT FINDINGS :?(\d+|OWED)\b.*\.\*\*',
+    ci = _bfig('%s_corrigendum.txt' % ACT, r'\*\*ITEMS (\d+): EVENTS (\d+), (?:POST-SEAL \d+, )?DEFECTS (\d+)[^;]* ; CLAIM (\d+), CLOSE (\d+) ; REPEAT (\d+) ; NEW (\d+) ;.*\*\*',
                'the corrigendum`s foot')
 #⟪END⟫
 # ### b754: b753's override of G-DIFFERS-ERRATA (two ERRATA entries at its sitting) retired; b754 writes no ERRATA entry ((R364)(6)), so
@@ -1710,6 +1713,22 @@ ENTRY_NEEDLES = ('**b790 at its weight and the corrigendum**', '**The price and 
                  'data/b791_address_scan.txt', 'data/b791_touch.txt', 'data/b791_standing_figures.txt', 'data/b791_remote_heads.txt',
                  'The act’s counter CLAIM ',
                  'INTEGRATION: cluster Simplicity / RH cascade ; keystone phase1.5/proofs/THE_RESIDUE_OF_RH_v2_5.md ; stage BANKED')
+# ### b791, Component 4 (the Edit tool, 2026-12-09, defect (m)): each heading as b791's _b791_entry (record 6) writes it, where b785's stood
+# ### under b791's name; each bank its filing line and paragraphs cite; the counter line; the INTEGRATION line, bare, the served paper's,
+# ### The Control at Discriminant −23 (data/b791_ferry.txt :5), at its edition by b776's tool, as _b791_integ composes it. b785's kept
+# ### beside as ENTRY_NEEDLES_B785, read by nothing
+ENTRY_NEEDLES_B785 = ENTRY_NEEDLES
+ENTRY_NEEDLES = ('**b790 at its weight and the corrigendum**', '**The price and the ceiling**', '**The census**', '**The design points**',
+                 '**The statement and its prints**', '**The plan**', '**The ledger line**', '**Carried**', '**The hours:**',
+                 '**This close**', '**Next.**',
+                 'data/b791_author_words_preseal.txt', 'data/b791_misses.txt', 'data/b791_stepzero.txt', 'data/b791_price.txt',
+                 'data/b791_writes_after_lock.txt', 'data/b791_corrigendum.txt', 'data/b791_repair_controls.txt', 'data/b791_family_census.txt',
+                 'data/b791_design_points.txt', 'data/b791_controls_control.txt', 'data/b791_dispatch_rows.json', 'data/b791_axiom_prints.txt',
+                 'data/b791_family_plan.txt', 'data/b791_ledgers.txt', 'data/b791_ledgers_readback.txt', 'data/b791_ceiling.txt',
+                 'data/b791_orders.txt', 'data/b791_events.txt', 'data/b791_defects.txt', 'data/b791_address_scan.txt', 'data/b791_touch.txt',
+                 'data/b791_standing_figures.txt', 'data/b791_remote_heads.txt', 'data/b791_amendments.json',
+                 'The act’s counter CLAIM ',
+                 CE29.integration_line())
 ENTRY_NEEDLES_B774 = ('**b790 at its weight and the corrigendum**', '**The price and the ceiling**', '**The seal and the close order**', '**The rows**',
                  '**Row 6, Part 6, the ceiling witness and the rows added**', '**(4)(e) and (L)(m)**',
                  '**The tag of SIDE-lv-conservation and the library**', '**The prints**', '**The tags and the dispatches**',
@@ -15441,4 +15460,659 @@ INTEG_NAMES = ('b791_corrigendum', 'b791_third_cut', 'b791_drops_table', 'b791_a
               kf_['SIDE-fano-darkness'][0], mv_('SIDE-fano-darkness'),
               K.WEIL_BRANCH[0], K.WEIL_BRANCH[1][:8], 'kept' if K.WEIL_BRANCH[0] in (kf_['SIDE-explicit-formula'][2] or []) else 'NOT IN THE FACE`s BRANCHES',
               kf_['SIDE-dirichlet-mod-24'][0], mv_('SIDE-dirichlet-mod-24')))
+#⟪END⟫
+#⟪SECTION record 6⟫
+# ### b791, Component 4 (the Edit tool's stand-in, scratch port791.py, 2026-12-09, after the probe of standing-a2 stopped at 20:5xZ on the
+# ### corrigendum's foot and the record's sections were read carrying b785's objects -- Theorem A, the third cut, the drops table, the cells,
+# ### the sources, the closing line -- under b791's names): (R401)(10)'s "at a refusal of the close, (R396)(2)(g)": the refusal mended in
+# ### the act's own module, each reader with its planted control, as a defect (data/b791_defects.txt (m)) and with no question. Every
+# ### figure read from b791's banks by its own lines: the census's foot, the design points' bank, the plan's foot and lines, the prints
+# ### bank, the price table's foot, the ledgers' feet, the dispatch rows, the roster and the ceiling and the address scan where they stand.
+# ### b785's section stands in git at tools/acts/b785.py and in this module's history (relay 00d18c2c and before).
+def _ef_kind(rows, kind):
+    """(R364)(3): the kernel rows of one kind as banked (data/b791_dispatch_rows.json: dispatch, read)."""
+    return [r for r in rows or [] if r.get('kind') == kind]
+
+
+B791_STD = ('propext', 'Classical.choice', 'Quot.sound')
+B791_CLASSES = ('FORM-FREE', 'BY THE DISCRIMINANT', 'BY THE FORM`S SHAPE', 'BY A BOUND AT -23')
+B791_FILE = ('SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/Family.lean')
+B791_CENSUS_FOOT = (r'### ### \*\*THE CENSUS: MODULES (\d+) ; DECLARATIONS (\d+) ; LINES (\d+) ; FORM-FREE (\d+) ; BY THE DISCRIMINANT (\d+) ; '
+                    r'BY THE FORM`S SHAPE (\d+) ; BY A BOUND AT -23 (\d+) ; OUTSIDE A DECLARATION (\d+)\*\*')
+B791_PLAN_FOOT = (r'### ### \*\*THE PLAN: (THE STATEMENT [A-Z ]+?) ; THREE DESIGN POINTS ANSWERED, NONE LEFT FOR AN OPENING STEP ; (\w+) GROUPS, '
+                  r'THREE TIERS ; (\d+) ACTS, THE OPENING ACT (T\d-\w) ; TIER 1 (\d+) LINES ; THE THREE TIERS (\d+) LINES ; THE NAVIGATOR`S (\d+) BESIDE ; '
+                  r'NOTHING OF THE BUILD BEGUN\*\*')
+B791_PRINT_LINE = re.compile(r'^    (\S+): axioms (none|\[[^\]]*\]), (SIDE-[\w-]+) at ([0-9a-f]{8}), run (\d+); read at (\S+) :(\d+) ; axioms file :(\d+)$')
+B791_PRINT_FOOT = (r'## THE COUNT: names (\d+) ; printed (\d+) ; within \[propext, Classical\.choice, Quot\.sound\] (\d+) ; none (\d+) ; outside or sorryAx (\d+) ; '
+                   r'absent (\d+) ; declaration line not read (\d+) ; the tag (v[\d.]+) peeled ([0-9a-f]{8}) at the clone and at the remote: (YES|NO) ; '
+                   r'CONTROLS (\d+) OF (\d+) AS WANTED')
+B791_INTEG = {}
+B785_INTEG = B791_INTEG   # ### the carried name, read by nothing at b791
+
+
+def _b791_census(text=None):
+    """the census's foot: modules, declarations, lines and the four classes with the lines outside a declaration."""
+    t_ = (rdn('%s_family_census.txt' % ACT) if text is None else text).replace(chr(13), '')
+    m_ = re.search(B791_CENSUS_FOOT, t_)
+    if not m_:
+        return None
+    n_ = [int(x_) for x_ in m_.groups()]
+    return dict(modules=n_[0], decls=n_[1], lines=n_[2], ff=n_[3], disc=n_[4], shape=n_[5], bound=n_[6], outside=n_[7])
+
+
+def _b791_plan(text=None):
+    """the plan's foot and its lines: the statement's outcome, the groups, the acts and the opening act, both sums and the navigator's figure;
+    the opening act's row of (6) (its lines, dispatches and hours with the close); each design point's sentence of (2)."""
+    t_ = (rdn('%s_family_plan.txt' % ACT) if text is None else text).replace(chr(13), '')
+    m_ = re.search(B791_PLAN_FOOT, t_)
+    if not m_:
+        return None
+    op_ = re.search(r'(?m)^  %s +(\d) +[^\n]*?(\d+) +(\d+-\d+) +([\d.]+-[\d.]+) INSIDE (\d+) h$' % re.escape(m_.group(4)), t_)
+    pts_ = dict((k_, v_.strip()) for k_, v_ in re.findall(r'(?m)^  (ONE|TWO|THREE): ([^\[]+)\[', t_))
+    return dict(statement=m_.group(1), groups=m_.group(2), acts=int(m_.group(3)), opening=m_.group(4), tier1=int(m_.group(5)),
+                three=int(m_.group(6)), nav=int(m_.group(7)), op_lines=int(op_.group(2)) if op_ else None, op_disp=op_.group(3) if op_ else None,
+                op_hours=op_.group(4) if op_ else None, op_inside=int(op_.group(5)) if op_ else None, points=pts_)
+
+
+def _b791_prints(text=None):
+    """the printed lines of data/b791_axiom_prints.txt (or a planted text): each name with its profile, commit, run, file and line."""
+    rows = []
+    for l_ in (rdn('%s_axiom_prints.txt' % ACT) if text is None else text).replace(chr(13), '').split(NL):
+        m_ = B791_PRINT_LINE.match(l_)
+        if m_:
+            rows.append(dict(kernel=m_.group(3), sect='act', name=m_.group(1), at=m_.group(4), run=m_.group(5), file=m_.group(6), line=int(m_.group(7)),
+                             prof=[] if m_.group(2) == 'none' else [x_.strip() for x_ in m_.group(2)[1:-1].split(',') if x_.strip()]))
+    return rows
+
+
+def _b791_n1(census):
+    """N1: the census classes more than half the lines of the nineteen modules as FORM-FREE or BY THE DISCRIMINANT."""
+    if not census:
+        return False, dict(ff=None, disc=None, lines=None, share=None)
+    s_ = census['ff'] + census['disc']
+    return census['modules'] == 19 and s_ * 2 > census['lines'], dict(ff=census['ff'], disc=census['disc'], lines=census['lines'],
+                                                                     share=round(100.0 * s_ / census['lines'], 1) if census['lines'] else None)
+
+
+def _b791_n1_controls(census):
+    """N1's planted controls: the two classes at half the lines exactly caught; at one line past half passed; eighteen modules caught."""
+    if not census:
+        return dict(read=False)
+    half_ = dict(census, ff=0, disc=census['lines'] // 2)
+    past_ = dict(census, ff=0, disc=census['lines'] // 2 + 1)
+    e18_ = dict(census, modules=18)
+    return dict(half_caught=not _b791_n1(half_)[0], past_passed=_b791_n1(past_)[0], eighteen_caught=not _b791_n1(e18_)[0])
+
+
+def _b791_n2(plan):
+    """N2: design point one answered by the statement for forms that represent 1, design point two by a half-plane that depends on the
+    form -- the plan's sentences of (2): ONE naming the forms that represent 1 and famR Q 1 ≠ 0, TWO a half-plane that depends on the form."""
+    p_ = (plan or {}).get('points') or {}
+    one_ = 'forms that represent 1' in p_.get('ONE', '') and 'famR Q 1 ≠ 0' in p_.get('ONE', '')
+    two_ = 'half-plane that depends on the form' in p_.get('TWO', '')
+    return one_ and two_, dict(one=one_, two=two_, points=sorted(p_))
+
+
+def _b791_n2_controls(plan):
+    """N2's planted controls: point one without the forms that represent 1 caught; point two with a fixed strip caught; the plan as read."""
+    p_ = dict((plan or {}).get('points') or {})
+    a_ = dict(plan or {}, points=dict(p_, ONE=p_.get('ONE', '').replace('forms that represent 1', 'every form')))
+    b_ = dict(plan or {}, points=dict(p_, TWO='The strip is carried as the control`s two numbers'))
+    return dict(one_caught=not _b791_n2(a_)[0], two_caught=not _b791_n2(b_)[0])
+
+
+def _b791_n3(plan, prints, reads):
+    """N3: the statement compiles with its instance at the control inside its share (the plan's outcome COMPILED WITH ITS INSTANCE, the
+    family's dispatch read KERNEL at build exit 0 before the share of 2 hours from the census's bank closed), and each new statement prints
+    the three standard axioms or fewer (the prints bank's rows, the instance familyBody_control among them)."""
+    rd_ = [r_ for r_ in reads if r_.get('item') == 'family' and r_.get('verdict') == 'KERNEL' and str(r_.get('build_exit')) == '0' and r_.get('built_equal') is True]
+    inst_ = [r_ for r_ in prints if r_['name'].endswith('.familyBody_control')]
+    out_ = [r_['name'] for r_ in prints if not set(r_['prof']) <= set(B791_STD)]
+    ok_ = 'COMPILED WITH ITS INSTANCE' in ((plan or {}).get('statement') or '') and bool(rd_) and bool(inst_) and bool(prints) and not out_
+    return ok_, dict(statement=(plan or {}).get('statement'), read=len(rd_), names=len(prints), instance=bool(inst_), outside=out_)
+
+
+def _b791_n3_controls(plan, prints, reads):
+    """N3's planted controls: a name printing sorryAx caught; the instance unprinted caught; the statement stopped caught."""
+    px_ = [dict(r_, prof=r_['prof'] + ['sorryAx']) if i_ == 0 else r_ for i_, r_ in enumerate(prints)]
+    pi_ = [r_ for r_ in prints if not r_['name'].endswith('.familyBody_control')]
+    ps_ = dict(plan or {}, statement='THE STATEMENT STOPPED AT ITS SHARE')
+    return dict(sorry_caught=not _b791_n3(plan, px_, reads)[0], instance_caught=not _b791_n3(plan, pi_, reads)[0], stopped_caught=not _b791_n3(ps_, prints, reads)[0])
+
+
+def _b791_n4(plan):
+    """N4: the plan's sum for Tier 1 below three thousand lines and its sum for the three tiers together above the eight thousand of
+    :17716; each half read apart and both wanted."""
+    t1_, t3_ = (plan or {}).get('tier1'), (plan or {}).get('three')
+    a_, b_ = (t1_ is not None and t1_ < 3000), (t3_ is not None and t3_ > 8000)
+    return a_ and b_, dict(tier1=t1_, three=t3_, below=a_, above=b_)
+
+
+def _b791_n4_controls(plan):
+    """N4's planted controls: Tier 1 at 2999 and the three at 8001 passed; Tier 1 at 3000 caught; the three at 8000 caught."""
+    return dict(both_passed=_b791_n4(dict(plan or {}, tier1=2999, three=8001))[0], tier1_caught=not _b791_n4(dict(plan or {}, tier1=3000, three=8001))[0],
+                three_caught=not _b791_n4(dict(plan or {}, tier1=2999, three=8000))[0])
+
+
+def _b791_caps(text):
+    """a push capture's runs (tools/push_gated.sh's lines): each its tip, the commits read back at the remote, DONE, refused at the tool,
+    and each tag's peel at the clone and at the remote."""
+    runs = []
+    for b_ in re.split(r'(?m)^(?=push_gated: capture on )', (text or '').replace(chr(13), '')):
+        if not b_.startswith('push_gated: capture on '):
+            continue
+        tip_ = re.search(r'(?m)^push_gated: repo [^;\n]+;[^\n]*?; tip ([0-9a-f]{40})', b_)
+        runs.append(dict(tip=tip_.group(1) if tip_ else None, back=re.findall(r'(?m)^push_gated: (?:main|branch \S+) read back at the remote: ([0-9a-f]{40})\s*$', b_),
+                         done='push_gated: DONE -- ' in b_, refused='REFUSED AT THE TOOL' in b_,
+                         peels=re.findall(r'(?m)^push_gated: tag \S+ peeled local ([0-9a-f]{40}) remote ([0-9a-f]{40})\s*$', b_)))
+    return runs
+
+
+def _b791_run_ok(r):
+    """a run refused at the tool pushes nothing; a run done reads back its tip, and each tag it cut peels to the tip at the clone and at
+    the remote."""
+    if r['refused'] and not r['done']:
+        return True
+    return r['done'] and bool(r['tip']) and bool(r['back']) and all(x_ == r['tip'] for x_ in r['back']) and all(a_ == b_ == r['tip'] for a_, b_ in r['peels'])
+
+
+def _b791_host_count(text):
+    """the host's folders in a text: the papers' repository's in its spellings (tools/standing/hostmask.py), the profile's in its
+    spellings, and any folder under a volume's Users folder."""
+    home_ = os.path.expanduser('~')
+    n_ = HMK.count(text) + sum(text.lower().count(x_.lower()) for x_ in HMK.forms(home_) if len(x_) > 3)
+    return n_ + len(re.findall(r'(?i)(?:\b[a-z]:|/[a-z])[\\/]{1,2}users[\\/]{1,2}[^\\/\s"\'<>|]+', text))
+
+
+_B785_PROFILE_ROLE = '<the-profile-folder>'
+
+
+def _b791_profile_mask(s):
+    """the profile's folder in its spellings, any folder under a volume's Users folder and the profile folder's name standing alone, each
+    written as one role; any value not a text returned as it is (b783's reading, carried)."""
+    if not isinstance(s, str):
+        return s
+    home_ = os.path.expanduser('~')
+    for f_ in HMK.forms(home_):
+        if len(f_) > 3:
+            s = re.sub(re.escape(f_), lambda _m: _B785_PROFILE_ROLE, s, flags=re.I)
+    s = re.sub(r'(?i)(?:\b[a-z]:|/[a-z])[\\/]{1,2}users[\\/]{1,2}[^\\/\s"\'<>|]*', lambda _m: _B785_PROFILE_ROLE, s)
+    nm_ = os.path.basename(home_.replace('\\', '/').rstrip('/'))
+    return re.sub(re.escape(nm_), lambda _m: _B785_PROFILE_ROLE, s, flags=re.I) if len(nm_) > 3 else s
+
+
+def _b791_host_hits():
+    """the act's banks (data/b791_*) holding a host folder, each with its count."""
+    out = []
+    for n_ in sorted(os.listdir(D)):
+        if n_.startswith('%s_' % ACT) and os.path.isfile(os.path.join(D, n_)):
+            with open(os.path.join(D, n_), 'rb') as fh_:
+                c_ = _b791_host_count(fh_.read().decode('utf-8', 'replace'))
+            if c_:
+                out.append('%s %d' % (n_, c_))
+    return out
+
+
+def _b791_questions():
+    """N5's first clause: the questions put to the author -- the composer's banks (data/b791_put_<n>.json) and the answers bank's calls;
+    the root's prompt the only one wanted."""
+    n_put_ = sum(1 for i_ in range(1, 41) if rdn('%s_put_%d.json' % (ACT, i_), optional=True))
+    aa_ = rdn('%s_author_answers.txt' % ACT, optional=True) or ''
+    calls_ = len(re.findall(r'(?m)^### CALL ', aa_))
+    return n_put_, calls_
+
+
+def _b791_n5_controls():
+    """N5's planted controls: a run reading back another commit caught; a profile's folder in a bank caught; a run refused at the tool
+    passed; two questions caught."""
+    run_ = dict(tip='a' * 40, back=['b' * 40], done=True, refused=False, peels=[])
+    ref_ = dict(tip=None, back=[], done=False, refused=True, peels=[])
+    return dict(readback_caught=not _b791_run_ok(run_), folder_caught=_b791_host_count('x %s y' % os.path.join(os.path.expanduser('~'), 'x')) > 0,
+                refused_passed=_b791_run_ok(ref_), two_questions_caught=not _b791_q_ok(2, 2), one_question_passed=_b791_q_ok(1, 1))
+
+
+def _b791_q_ok(put, calls):
+    """N5's first clause: at most one question put through the composer and at most one call in the answers bank, the root's."""
+    return put <= 1 and calls <= 1
+
+
+def _b791_figs():
+    """b791's figures for _figs (record 4), each read from its bank by its own lines; refused where a bank does not carry its form."""
+    ce_ = _b791_census()
+    pl_ = _b791_plan()
+    if not ce_ or not pl_:
+        sys.exit('### THE CENSUS`S FOOT (%s) OR THE PLAN`S FOOT (%s) NOT READ -- NOTHING COMPOSED' % (bool(ce_), bool(pl_)))
+    pr_ = _b791_prints()
+    pc_ = _bfig('%s_axiom_prints.txt' % ACT, B791_PRINT_FOOT, 'the prints` count')
+    pf_ = _bfig('%s_price.txt' % ACT, r'THE PRICE TABLE: STEP ZERO ([\d.]+) h SPENT ; THE LEAN CLOSE ([\d.]+) h \(b785`s route\), BEGUN BY HOUR ([\d.]+) ; THE RECORD '
+                r'CLOSE ([\d.]+) h \(b790`s\), BEGUN BY HOUR ([\d.]+) ; THE PLAN BEGUN BY HOUR ([\d.]+) ; THE SHARES ([\d, AND]+) h ; THE SUM ([\d.]+) h AGAINST (\d+) h ; '
+                r'THE DISPATCH CAP (\d+) ;', 'the price table`s foot')
+    ld_ = _bfig('%s_ledgers.txt' % ACT, r'\(7\) \[O\] (\d+) OF (\d+), (W-ORD-[\w-]+) OPEN AFTER IT ; \[C\] (\d+) OF (\d+) IN THE CORRIGENDUM BANK ; CONTROLS (\d+) OF (\d+) '
+                r'AS WANTED ; WRITTEN', 'the ledgers` foot')
+    lw_ = _bfig('%s_ledgers.txt' % ACT, r'WRITTEN: OPEN_TRAILS (\d+) TO (\d+) LINES, sha256 ([0-9a-f]{16}) ; TEXTS (\d+) OF (\d+)\.', 'the ledgers` write')
+    rb_ = _bfig('%s_ledgers_readback.txt' % ACT, r'READ BACK AT THE REMOTE MAIN ([0-9a-f]{8}): (\d+) OF (\d+) EQUAL', 'the ledgers` read-back')
+    dr_ = [r_ for r_ in (jl('%s_dispatch_rows.json' % ACT) or []) if isinstance(r_, dict)]
+    dsp_, rdg_ = [r_ for r_ in dr_ if r_.get('kind') == 'dispatch'], [r_ for r_ in dr_ if r_.get('kind') == 'read']
+    od_ = re.search(r'(?m)^### ### \*\*ORDERS (\d+) ; OPEN (\d+) ; CLOSED (\d+) ;', rdn('%s_orders.txt' % ACT, optional=True) or '')
+    ce2_ = [l_ for l_ in (rdn('%s_ceiling.txt' % ACT, optional=True) or '').replace(chr(13), '').split(NL) if l_.startswith('### ### **')]
+    ad_ = re.search(r'(?m)^### ### \*\*PREVIOUS ADDRESS: (\d+) ; THE AUTHOR`S NAME: (\d+) ; PREVIOUS NAME: (\d+) ; THE ORCID: (\d+) ;', rdn('%s_address_scan.txt' % ACT, optional=True) or '')
+    return dict(census=ce_, plan=pl_, prints=pr_,
+                pc=dict(names=int(pc_[0]), printed=int(pc_[1]), within=int(pc_[2]), none=int(pc_[3]), outside=int(pc_[4]), absent=int(pc_[5]),
+                        nodecl=int(pc_[6]), tag=pc_[7], peel=pc_[8], equal=pc_[9], ctl=(int(pc_[10]), int(pc_[11]))),
+                price=pf_, led=dict(o=int(ld_[0]), of=int(ld_[1]), order=ld_[2], c=int(ld_[3]), cof=int(ld_[4]), ctl=(int(ld_[5]), int(ld_[6]))),
+                ledw=lw_, rb=rb_, disp=len(dsp_), dsp=dsp_, reads=rdg_,
+                ord_head=(int(od_.group(1)), int(od_.group(2)), int(od_.group(3))) if od_ else None,
+                ord_open=od_.group(2) if od_ else 'the roster not yet read', ce_foot=ce2_[-1][10:].rstrip('*').rstrip('.').replace('`', '’') if ce2_ else None,
+                addr=ad_.groups() if ad_ else None, tags=K.ORDER_TAGS, st_version=K.STANDING_VERSION)
+
+
+def _b791_run_of(commit, f):
+    """the dispatch that built a commit (data/b791_dispatch_rows.json), by its sha; None where none did."""
+    return next((r_.get('run') for r_ in f['dsp'] if str(r_.get('sha') or '') == commit), None)
+
+
+def _b791_words_line():
+    """the author's words banked before the seal: the delivery's word, by tools/standing/append.py (data/b791_author_words_preseal.txt),
+    refused where none stands."""
+    n_ = len(re.findall(r'(?m)^## APPENDED BY tools/standing/append\.py AT ', rdn('%s_author_words_preseal.txt' % ACT)))
+    if n_ < 1:
+        sys.exit('### THE PRESEAL BANK DOES NOT HOLD THE AUTHOR`S WORD OF DELIVERY (read %d) -- NOTHING COMPOSED' % n_)
+    return n_
+
+
+def _b791_resume_word():
+    """the author's words beside the ruling, by count and kind (b791 holds the word of delivery alone)."""
+    return 'the word delivering the ruling in two parts (relay data/b791_author_words_preseal.txt)'
+
+
+def _b791_integ():
+    """the entry's last line, bare, in the canon's form (THE_METHOD_CANON.md :351): the paper this act serves (data/b791_ferry.txt :5, The
+    Control at Discriminant −23) at its edition current at the record, read from REGISTRY's row 1.5c-24 and its row updates
+    (tools/b776_control_edition.py, the module's head), its cluster and stage that tool's. (R401) gives no INTEGRATION line, so the line is the
+    default. Refused where the served title or the canon's form is not read."""
+    if 'line' in B791_INTEG:
+        return B791_INTEG['line']
+    import b776_control_edition as CE29   # noqa: E402
+    sv_ = (rdn('%s_ferry.txt' % ACT).replace(chr(13), '').split(NL) + [''] * 5)[4]
+    form_ = g(PP, 'show', 'HEAD:phase1.5/method/THE_METHOD_CANON.md').replace(chr(13), '').split(NL)
+    form_ok_ = len(form_) > 351 and all(w_ in form_[350] for w_ in ('INTEGRATION: cluster <', ' ; keystone <', ' ; stage <'))
+    if not sv_.startswith('THE PAPER THIS ACT SERVES, by title: The Control at Discriminant') or not form_ok_:
+        sys.exit('### THE SERVED PAPER OR THE CANON`S FORM AT :351 NOT READ -- NOTHING COMPOSED')
+    B791_INTEG.update(line=CE29.integration_line(), keystone=CE29.edition(), cluster=CE29.CLUSTER)
+    return B791_INTEG['line']
+
+
+def _b791_entry(f, S, rep, tot):
+    """b791's paragraphs, every figure from a bank's foot, line or json as _figs reads it; every possessive the typographic apostrophe; no
+    order named by its ID."""
+    co_ = jl('%s_corrigendum.json' % ACT) or {}
+    w_ = co_.get('weight') or {}
+    if not w_ or co_.get('lines') != ['da', 'db', 'dc', 'dd'] or co_.get('claims_otherwise') != 0 or co_.get('of') != PREV:
+        sys.exit('### THE CORRIGENDUM`S JSON DOES NOT CARRY b790`S WEIGHT, ITS FOUR LINES AND NO CLAIM READ OTHERWISE -- NOTHING COMPOSED')
+    am_ = ((jl('%s_amendments.json' % ACT) or {}).get('rows') or [{}])[0]
+    if am_.get('deposits') is not False or am_.get('moves') != ['prev', 'postpush', 'mirror', 'project_set'] \
+            or (am_.get('stands_in') or {}).get('postpush') != 'data/%s_remote_heads.txt' % ACT:
+        sys.exit('### THE AMENDMENT ROW DOES NOT CARRY THE FOUR MOVED RUNS AND THE REMOTE HEADS IN THE POST-PUSH SUITE`S PLACE -- NOTHING COMPOSED')
+    ce_, pl_, pc_, pf_, ld_ = f['census'], f['plan'], f['pc'], f['price'], f['led']
+    tg_ = ', '.join('%s at %s’s %s' % (t_, k_, c_[:8]) for k_, t_, _o, c_ in f['tags'])
+    sh_ = ce_['ff'] + ce_['disc']
+    e = ['', _title(), '',
+         'b791 planned the build of the control’s family as one theorem in SIDE-explicit-formula: a census of the nineteen modules at v0.49, '
+         '%d declarations over %d lines, %d of the lines form-free or by the discriminant; the three design points each answered from the '
+         'kernel and the pin’s Mathlib; the family’s statement compiled as a definition, with its instance at the control, and printed at the '
+         'tag %s; and the plan, %d acts in three tiers, Tier 1 %d lines and the three tiers %d, its opening act %s. Nothing of the build was '
+         'begun, nothing deposits, no paper was written and the gated repository took no entry.' % (
+             ce_['decls'], ce_['lines'], sh_, pc_['tag'], pl_['acts'], pl_['tier1'], pl_['three'], pl_['opening']), '',
+         '*Filed at b791 on the author’s ruling `(R401)`, delivered in two parts and one word of 2026-12-09 and ratified by its delivery, no clause '
+         'struck; beside it ' + _b791_resume_word() + '; no question put before the root. Banks: relay `data/b791_misses.txt`, '
+         '`data/b791_stepzero.txt`, `data/b791_price.txt`, `data/b791_writes_after_lock.txt`, `data/b791_corrigendum.txt`, '
+         '`data/b791_repair_controls.txt`, `data/b791_family_census.txt`, `data/b791_design_points.txt`, `data/b791_controls_control.txt`, '
+         '`data/b791_dispatch_rows.json`, `data/b791_axiom_prints.txt`, `data/b791_family_plan.txt`, `data/b791_ledgers.txt`, '
+         '`data/b791_ledgers_readback.txt`, `data/b791_ceiling.txt`, `data/b791_orders.txt`, `data/b791_events.txt`, `data/b791_defects.txt`, '
+         '`data/b791_address_scan.txt`, `data/b791_touch.txt`, `data/b791_standing_figures.txt`, `data/b791_remote_heads.txt`.*', '',
+         '**b790 at its weight and the corrigendum** ((R401)(1)): b790 closed as a record close at relay %s, its closing step row %s, its root %s '
+         'chained from %s; %s; %s hours by its page, %s of them waits; its expectations %s. Its banks by count, each row CLAIM or CLOSE and NEW or '
+         'REPEAT: %s items, events %s and defects %s, the two rows after the root among the events; CLAIM %s, CLOSE %s; REPEAT %s, NEW %s. THE '
+         'CORRIGENDUM, (da) to (dd), one line each in the corrigendum bank as block [C] gives them; figures of (R401)(1) a bank reads otherwise: '
+         'none; one read narrower, the place of the hours. The corrigenda bank appended at row (%s) (relay data/b791_corrigendum.txt, relay %s).' % (
+             w_['closing'], w_['step_row'], w_['root'], w_['root_chained_from'], w_['editions'], w_['hours'], w_['waits_h'], w_['expectations'],
+             f['corr_items'], f['corr_events'], f['corr_defects'], f['corr_claim'], f['corr_close'], f['corr_repeat'], f['corr_new'],
+             f['corr_row'], (K.C1_CORR or '-')[:8]), '',
+         '**The price and the ceiling** ((R401)(3)): the price table banked at step zero, its tool committed before its run: step zero %s h; '
+         'the Lean close %s h from b785’s step rows, begun by hour %s; the record close %s h from b790’s, begun by hour %s; the plan begun by '
+         'hour %s; the shares %s h; the sum %s h against the ceiling of %s h; the dispatch cap %s (relay data/b791_price.txt). The ceiling read '
+         'before the lock: %s.' % (pf_[0], pf_[1], pf_[2], pf_[3], pf_[4], pf_[5], pf_[6], pf_[7], pf_[8], pf_[9], f['ce_foot'] or 'not yet banked'), '',
+         '**The census** ((R401)(4)(a); relay data/b791_family_census.txt): %d modules, %d declarations, %d lines; FORM-FREE %d, BY THE '
+         'DISCRIMINANT %d, BY THE FORM’S SHAPE %d, BY A BOUND AT −23 %d, outside a declaration %d.' % (
+             ce_['modules'], ce_['decls'], ce_['lines'], ce_['ff'], ce_['disc'], ce_['shape'], ce_['bound'], ce_['outside']), '',
+         '**The design points** ((R401)(4)(b); relay data/b791_design_points.txt, data/b791_family_plan.txt (2)): one, %s two, %s three, %s' % (
+             pl_['points'].get('ONE', '?').lower()[:1] + pl_['points'].get('ONE', '?')[1:], pl_['points'].get('TWO', '?').lower()[:1] + pl_['points'].get('TWO', '?')[1:],
+             pl_['points'].get('THREE', '?').lower()[:1] + pl_['points'].get('THREE', '?')[1:]), '',
+         '**The statement and its prints** ((R401)(4)(c), (5), (6)): SIDEExplicitFormula/Schema/ZQ/Family.lean, a new file in SIDE-explicit-formula '
+         'at %s, built by dispatch %s and read KERNEL; “The statement of the family’s theorem is compiled as a definition, and it holds at the '
+         'control by the theorems already at the tag; it is proved at no other form.” The tag %s, annotated, cut by the gated push after main’s '
+         'read-back and peeled equal at the clone and at the remote, none moved; %d names printed at it, %d within [propext, Classical.choice, '
+         'Quot.sound], none outside (relay data/b791_axiom_prints.txt, data/b791_dispatch_rows.json).' % (
+             K.RUNNER_COMMIT[:8], _b791_run_of(K.RUNNER_COMMIT, f), tg_, pc_['printed'], pc_['within']), '',
+         '**The plan** ((R401)(4)(d); relay data/b791_family_plan.txt): %s groups in three tiers, %d acts, each inside ten hours with its close; '
+         'Tier 1 %d lines and the three tiers %d, the navigator’s %d beside; the opening act %s, %s lines, %s dispatches, %s hours with its close.' % (
+             pl_['groups'].lower(), pl_['acts'], pl_['tier1'], pl_['three'], pl_['nav'], pl_['opening'], pl_['op_lines'], pl_['op_disp'], pl_['op_hours']), '',
+         '**The ledger line** ((R401)(7)): [O] %d of %d, the order’s line at OPEN_TRAILS :%s, the order open after it; [C] %d of %d in the '
+         'corrigendum bank; read back at the papers’ remote main %s, %s of %s equal (relay data/b791_ledgers.txt, data/b791_ledgers_readback.txt).' % (
+             ld_['o'], ld_['of'], f['ledw'][1], ld_['c'], ld_['cof'], f['rb'][0], f['rb'][1], f['rb'][2]), '',
+         '**Carried** ((R401)(11)): the build, on the author’s word on the plan, the acts the plan names; to later Lean acts, one statement each, '
+         'in the order of [W2]; to a later computing act and to the navigator’s seat, what b789’s and b790’s closings carry, unchanged; to the '
+         'second stage, [K7] and choice 5A; each by one line of the closing.', '',
+         '**The hours:** %s.' % _report10()[0], '',
+         '**This close** (relay data/b791_amendments.json, row 1): the close of a Lean act as b785’s, (R401)(2) ordering it where (4)(c) compiles '
+         'and (5) cuts a tag; the act deposits nothing, and the pass in the previous act’s mode, the post-push suite, the mirror and the Project set '
+         'move to the deposit act, one read of each remote’s head after the pushes standing in the post-push suite’s place (relay %s).' % am_['stands_in']['postpush'], '',
+         'The act’s counter CLAIM %d, CLOSE %d; REPEAT %d of %d, the closing carries the last figure. %s' % (
+             f['claim'], f['close'], rep, tot, __import__('standing.counter', fromlist=['refusals_line']).refusals_line(ACT)), '']
+    return e
+#⟪END⟫
+#⟪SECTION record 7⟫
+    # ### b791, Component 4 (scratch port791.py): (R401)'s N1 (data/b791_ferry.txt :67), "the census classes more than half the lines of the
+    # ### nineteen modules as FORM-FREE or BY THE DISCRIMINANT" -- the census's foot; the planted controls; the dispatches read at build exit 0
+    ce1_ = _b791_census()
+    n1_ok_, n1_d_ = _b791_n1(ce1_)
+    ctl1_ = _b791_n1_controls(ce1_)
+    rd1_ = [r_ for r_ in (jl('%s_dispatch_rows.json' % ACT) or []) if isinstance(r_, dict) and r_.get('kind') == 'read']
+    bad1_ = [r_.get('item') for r_ in rd1_ if r_.get('verdict') == 'KERNEL' and (str(r_.get('build_exit')) != '0' or r_.get('built_equal') is not True)]
+#⟪END⟫
+#⟪SECTION record 8⟫
+    ok = n1_ok_ and all(ctl1_.values()) and len(rd1_) > 0 and not bad1_
+#⟪END⟫
+#⟪SECTION record 9⟫
+        '(R401)`s N1 read from the census`s foot (relay data/b791_family_census.txt): FORM-FREE %s and BY THE DISCRIMINANT %s of %s lines, %s per cent, the expectation as read %s; the dispatches read %d, each read KERNEL at build exit 0 with the ref built equal, otherwise: %s; the controls (the two classes at half the lines exactly caught; one line past half passed; eighteen modules caught): %s; the local lean in the commands bank %s, its dispatches %s' % (
+            n1_d_['ff'], n1_d_['disc'], n1_d_['lines'], n1_d_['share'], n1_ok_, len(rd1_), bad1_ or 'NONE', ', '.join('%s %s' % kv_ for kv_ in sorted(ctl1_.items())), seat_lean, disp))
+#⟪END⟫
+#⟪SECTION record 11⟫
+    # ### b791, Component 4: (R401)'s N2, "design point one is answered by the statement for forms that represent 1, and design point two by
+    # ### a half-plane that depends on the form" -- the plan's sentences of (2); the planted controls; the standing controls of b782's form
+    # ### (N2_CONTROLS, record 10) read beside it by the template
+    pl2_ = _b791_plan()
+    n2_ok_, n2_d_ = _b791_n2(pl2_)
+    ctl2x_ = _b791_n2_controls(pl2_)
+#⟪END⟫
+#⟪SECTION record 12⟫
+    ok = n2_ok_ and all(ctl2x_.values()) and all(o for _p, o in ctl)
+#⟪END⟫
+#⟪SECTION record 13⟫
+        '(R401)`s N2 read from the plan`s sentences of (2) (relay data/b791_family_plan.txt :15-:16): point one answered by the statement for forms that represent 1 %s, point two by a half-plane that depends on the form %s, the points read %s; the controls (point one without the forms that represent 1 caught; point two with the control`s strip caught): %s; each standing bank`s controls printed before its figures: %s' % (
+            n2_d_['one'], n2_d_['two'], ', '.join(n2_d_['points']) or 'NONE', ', '.join('%s %s' % kv_ for kv_ in sorted(ctl2x_.items())),
+            ', '.join('%s %s' % (os.path.basename(p_), o_) for p_, o_ in ctl) or 'NONE'))
+#⟪END⟫
+#⟪SECTION record 15⟫
+    # ### b791, Component 4: (R401)'s N3, "the statement compiles with its instance at the control inside its share, and each new statement
+    # ### prints the three standard axioms or fewer" -- the plan's outcome, the family's dispatch read, the prints bank's rows; the planted
+    # ### controls; the graded banks' feet (N3_GRADED, record 29) and the entry's paragraph for each part of (4) read by the template beside it
+    pl3_, pr3_ = _b791_plan(), _b791_prints()
+    rd3_ = [r_ for r_ in (jl('%s_dispatch_rows.json' % ACT) or []) if isinstance(r_, dict) and r_.get('kind') == 'read']
+    n3_ok_, n3_d_ = _b791_n3(pl3_, pr3_, rd3_)
+    ctl3_ = _b791_n3_controls(pl3_, pr3_, rd3_)
+#⟪END⟫
+#⟪SECTION record 20⟫
+    parts3_ = [p_ for p_ in ('(4)(a)', '(4)(b)', '(4)(c)', '(4)(d)') if p_ not in text]
+    ok = n3_ok_ and all(ctl3_.values()) and bool(graded) and all(o for _n, o in graded) and not parts3_
+#⟪END⟫
+#⟪SECTION record 21⟫
+        '(R401)`s N3 read from the plan`s outcome, the family`s dispatch and the prints (relay data/b791_family_plan.txt, data/b791_dispatch_rows.json, data/b791_axiom_prints.txt): the outcome %s; the family`s reads KERNEL at build exit 0 %d; names printed %d, the instance familyBody_control among them %s, outside the three %s; the controls (a name printing sorryAx caught; the instance unprinted caught; the statement stopped caught): %s; the graded banks` feet (%d): %s; the entry`s paragraph for each part of (4) (%s): parts not named %s' % (
+            n3_d_['statement'], n3_d_['read'], n3_d_['names'], n3_d_['instance'], n3_d_['outside'] or 'NONE', ', '.join('%s %s' % kv_ for kv_ in sorted(ctl3_.items())),
+            len(graded), ', '.join('%s %s' % (n_, o_) for n_, o_ in graded), src, parts3_ or 'NONE'))
+#⟪END⟫
+#⟪SECTION record 23⟫
+    # ### (R364) N4: no bank, face or tool edited after the lock gate, a restore counting as an edit (b753's form, carried, record 22)
+    me = _post_lock_edits()
+    lock_ok = me['lock'] is not None and not me['edited'] and not me['dirty']
+    # ### b791, Component 4: (R401)'s N4, "the plan's sum for Tier 1 stands below three thousand lines and its sum for the three tiers
+    # ### together above the eight thousand of :17716" -- the plan's foot; the planted controls. The arm's verdict carries the expectation
+    # ### beside the lock's clause, as b785's did, so an expectation refuted reads DOES NOT HOLD
+    pl4_ = _b791_plan()
+    n4x_, n4d_ = _b791_n4(pl4_)
+    ctl4x_ = _b791_n4_controls(pl4_)
+    ok = seal is not None and not late and not wrong and (not ra or not ra.get('late')) and not uncaptured and not unseen and not hand and lock_ok \
+        and n4x_ and all(ctl4x_.values())
+#⟪END⟫
+#⟪SECTION record 24⟫
+        '(R401)`s N4 read from the plan`s foot (relay data/b791_family_plan.txt :89): Tier 1 %s lines, below 3000 %s; the three tiers %s lines, above 8000 %s; N4 as read %s; the controls (Tier 1 2999 and the three 8001 passed; Tier 1 3000 caught; the three 8000 caught): %s; ' % (
+            n4d_['tier1'], n4d_['below'], n4d_['three'], n4d_['above'], n4x_, ', '.join('%s %s' % kv_ for kv_ in sorted(ctl4x_.items()))) +
+        'the lock at %s, its commit %s; the commits after it (relay) %d, touching the face, a tool or a bank tracked at the lock commit: %s; the '
+        'working tree`s changes to them: %s; appended by design and read apart: %s; ' % (
+            me['lock_iso'] or 'NOT LOCKED', (me['lock_commit'] or 'none')[:8], len(me['after']), me['edited'] or 'NONE', me['dirty'] or 'NONE',
+            ', '.join(N4_APPENDED)) +
+#⟪END⟫
+#⟪SECTION record 25⟫
+    # ### b791, Component 4: (R401)'s N5 (data/b791_ferry.txt :67), "the close puts no question to the author but the root's; every commit of
+    # ### the act reads back equal at its remote; no bank this act writes holds a folder of the host or a person's address" -- the composer's
+    # ### banks and the answers bank's calls; each push capture's runs; the act's kernel commit an ancestor of its kernel's tracking ref of
+    # ### the remote's main; the remote heads bank where it stands; the per-commit address scans and the address scan bank; the host's
+    # ### folders in none of the act's banks; the planted controls
+    q5_put_, q5_calls_ = _b791_questions()
+    q5_ = _b791_q_ok(q5_put_, q5_calls_)
+    cp5_ = sorted(n_ for n_ in os.listdir(D) if n_.startswith('%s_' % ACT) and n_.endswith('_push_out.txt'))
+    cr5_ = [(n_, _b791_caps(rdn(n_))) for n_ in cp5_]
+    cb5_ = ['%s run %d' % (n_, i_ + 1) for n_, rs_ in cr5_ for i_, r_ in enumerate(rs_) if not _b791_run_ok(r_)]
+    nr5_ = sum(len(rs_) for _n, rs_ in cr5_)
+    kd5_ = {'SIDE-explicit-formula': K.EF_DIR}
+    an5_ = [(k_, c_[:8], grc(kd5_[kn_], 'merge-base', '--is-ancestor', c_, 'refs/remotes/origin/main') == 0) for k_, kn_, c_, _b in K.KERNEL_COMMITS]
+    rh5_ = rdn('%s_remote_heads.txt' % ACT, optional=True) or ''
+    rhf5_ = re.findall(r'(?m)^### ### \*\*(.*)\*\*\s*$', rh5_)
+    sc5_ = re.findall(r'(?m)^### ### \*\*PREVIOUS ADDRESS: (\d+) ; THE AUTHOR`S NAME: (\d+) ; PREVIOUS NAME: (\d+) ; THE ORCID: (\d+) ; PLACES \d+ ; CONTROLS (\d+) OF (\d+) AS WANTED',
+                      rdn('%s_address_scan_commits.txt' % ACT))
+    as5_ = re.findall(r'(?m)^### ### \*\*PREVIOUS ADDRESS: (\d+) ; THE AUTHOR`S NAME: (\d+) ; PREVIOUS NAME: (\d+) ; THE ORCID: (\d+) ; PLACES \d+ ; CONTROLS (\d+) OF (\d+) AS WANTED',
+                      rdn('%s_address_scan.txt' % ACT, optional=True) or '')
+    addr5_ = bool(sc5_) and bool(as5_) and all(x_[:4] == ('0', '0', '0', '0') and x_[4] == x_[5] for x_ in sc5_ + as5_)
+    hf5_ = _b791_host_hits()
+    ctl5x_ = _b791_n5_controls()
+    n5x_ = q5_ and bool(cr5_) and not cb5_ and bool(an5_) and all(o_ for _k, _c, o_ in an5_) and addr5_ and not hf5_ \
+        and all(ctl5x_.values()) and (not rh5_ or (bool(rhf5_) and 'EQUAL' in rhf5_[-1] and 'DIFFER' not in rhf5_[-1]))
+#⟪END⟫
+#⟪SECTION record 26⟫
+        and not differ and arms_ok and not amended and not ident and not chained and not kept and gw_ok and gl and n5x_
+#⟪END⟫
+#⟪SECTION record 27⟫
+            '(R401)`s N5: the questions put through the composer %d and the answers bank`s calls %d, the root`s alone wanted: %s; the act`s push captures %d, their runs %d, each run pushed reading back its tip and each tag peeled equal at the clone and at the remote, a run refused at the tool pushing nothing; runs otherwise: %s; the act`s kernel commit an ancestor of its kernel`s tracking ref of the remote`s main: %s; the remote heads bank (relay data/b791_remote_heads.txt): %s; the per-commit address scans %d and the address scan bank`s foot %d, each PREVIOUS ADDRESS, THE AUTHOR`S NAME, PREVIOUS NAME and THE ORCID 0 with its controls n of n: %s; the host`s folders (the papers` repository`s and a profile`s, in their spellings) in the act`s banks: %s; the controls (a run reading back another commit caught; a profile`s folder in a bank caught; a run refused at the tool passed; two questions caught): %s; the clause: %s; ' % (
+                q5_put_, q5_calls_, q5_, len(cr5_), nr5_, cb5_ or 'NONE',
+                ', '.join('%s %s %s' % x_ for x_ in an5_), (rhf5_[-1] if rhf5_ else 'its foot not read') if rh5_ else 'waits on its step',
+                len(sc5_), len(as5_), addr5_, hf5_ or 'NONE', ', '.join('%s %s' % kv_ for kv_ in sorted(ctl5x_.items())), n5x_) +
+#⟪END⟫
+#⟪SECTION record 28⟫
+    # ### b791, Component 4 (scratch port791.py): the ordinal (the act's number less 573: act two hundred and eighteen) and the ferry's ACT
+    # ### line (data/b791_ferry.txt :55), every figure from _figs
+    f_ = _figs()
+    tg_ = ', '.join('%s %s' % (t_, k_) for k_, t_, _o, _c in f_['tags'])
+    return ('### b791 — lane two, act two hundred and eighteen, The plan act for the control’s family as one theorem, under (R401): b790 at its '
+            'weight and the corrigendum; a census of %d modules, %d lines; three design points answered; the family’s statement compiled as a '
+            'definition with its instance, %d names printed at the tag %s; the plan, %d acts, Tier 1 %d lines and the three tiers %d; %d '
+            'dispatches; tools/standing/ at %s' % (
+                f_['census']['modules'], f_['census']['lines'], f_['pc']['printed'], tg_, f_['plan']['acts'], f_['plan']['tier1'], f_['plan']['three'],
+                f_['disp'], f_['st_version']))
+#⟪END⟫
+#⟪SECTION record 29⟫
+# ### b791, Component 4 (scratch port791.py): the guard over b791's feet, where b785's stood under b791's name; and the graded banks of N3
+# ### and the names the title carries, set to b791's own banks
+
+
+def _guard(f):
+    """the composer's refusals before any sentence, where the banks' feet disagree with one another (never on a verdict): VERSION at HEAD
+    the worklist's closing version; the prints bank's count summing and its lines counting to it, its tag the worklist's one; each dispatch
+    with its read and no more than the cap; the census's classes and the lines outside summing to its lines; the roster's counts summing at
+    HEAD where read. A verdict otherwise than wanted is printed, never refused here."""
+    if f['ver'] != K.STANDING_VERSION or f['st_version'] != K.STANDING_VERSION:
+        sys.exit('### VERSION AT HEAD (%s) AND THE WORKLIST`S CLOSING VERSION (%s) DISAGREE -- NOTHING COMPOSED' % (f['ver'], K.STANDING_VERSION))
+    pc_ = f['pc']
+    if pc_['printed'] != pc_['within'] + pc_['none'] or len(f['prints']) != pc_['printed'] or pc_['names'] != pc_['printed'] + pc_['absent'] \
+            or len(K.ORDER_TAGS) != 1 or pc_['tag'] != K.ORDER_TAGS[0][1]:
+        sys.exit('### THE PRINTS BANK`S COUNT DOES NOT SUM, OR ITS LINES (%d) DO NOT COUNT TO IT (%d) -- NOTHING COMPOSED' % (len(f['prints']), pc_['printed']))
+    ce_ = f['census']
+    if ce_['ff'] + ce_['disc'] + ce_['shape'] + ce_['bound'] + ce_['outside'] != ce_['lines']:
+        sys.exit('### THE CENSUS`S CLASSES AND THE LINES OUTSIDE DO NOT SUM TO ITS LINES -- NOTHING COMPOSED')
+    if f['disp'] != len(f['reads']) or f['disp'] > K.MAX_DISPATCHES:
+        sys.exit('### THE DISPATCH ROWS DO NOT PAIR EACH DISPATCH WITH ITS READ WITHIN THE CAP -- NOTHING COMPOSED')
+    if f['ord_head'] is not None and f['ord_head'][1] + f['ord_head'][2] != f['ord_head'][0]:
+        sys.exit('### THE ROSTER`S COUNTS DO NOT SUM -- NOTHING COMPOSED')
+
+
+N3_GRADED = (('b791_corrigendum.txt', ('ITEMS 56: EVENTS 44, DEFECTS 12', 'FIGURES OF (R401)(1) A BANK READS OTHERWISE 0')),
+             ('b791_price.txt', ('THE LEAN CLOSE 3.49 h', 'THE DISPATCH CAP 8')),
+             ('b791_repair_controls.txt', ('THE CONTROL AS WANTED',)),
+             ('b791_family_census.txt', ('MODULES 19 ; DECLARATIONS 301 ; LINES 5016',)),
+             ('b791_family_plan.txt', ('TIER 1 3832 LINES ; THE THREE TIERS 5734 LINES',)),
+             ('b791_ledgers.txt', ('TEXTS 1 OF 1',)),
+             ('b791_axiom_prints.txt', ('CONTROLS 4 OF 4 AS WANTED',)))   # ### b791: each bank's last line its foot
+INTEG_NAMES = ('b791_corrigendum', 'b791_family_census', 'b791_design_points', 'b791_axiom_prints', 'b791_family_plan', 'b791_ledgers', 'b791_orders')   # ### the names record 31's title carries, in their order, each once
+#⟪END⟫
+#⟪SECTION record 30⟫
+    """the entry's title by its objects, b791's (the ferry's ACT line, data/b791_ferry.txt :55; b791, Component 4, scratch port791.py, where
+    b785's title stood): b790 at its weight and the corrigendum (b791_corrigendum); the census of (4)(a) (b791_family_census); the design
+    points of (4)(b) (b791_design_points); the statement of (4)(c) and its prints at the tag of (5) (b791_axiom_prints); the plan of (4)(d)
+    (b791_family_plan); the ledger line of (7) (b791_ledgers); the roster at HEAD (b791_orders); the dispatches. Each object's name in the
+    heading, the act's FINDINGS names for the line reader; every figure from the banks' feet, in digits; the apostrophe typographic and no
+    backtick, (R368)(3)'s rule, which tools/standing/titlerule.py refuses at the landing; no grade word beside a statement's name."""
+#⟪END⟫
+#⟪SECTION record 31⟫
+    # ### b791, Component 4 (scratch port791.py, where b785's title stood under b791's name): the title by the ferry's ACT line (data/b791_ferry.txt
+    # ### :55) and its objects, each figure from its bank's foot or the figures (records 4 and 5)
+    _guard(f)
+    return ('## The plan act for the control’s family as one theorem, under (R401): b790 at its weight and the corrigendum, %d items of its '
+            'banks read (b791_corrigendum); a census of %d modules, %d declarations over %d lines (b791_family_census); three design points '
+            'answered (b791_design_points); the family’s statement compiled as a definition with its instance, %d names printed at the tag %s '
+            '(b791_axiom_prints); the plan, %d acts in three tiers, Tier 1 %d lines and the three tiers %d (b791_family_plan); the order’s line '
+            'entered (b791_ledgers); %s open (b791_orders); %d dispatches' % (
+                int(f['corr_items']), f['census']['modules'], f['census']['decls'], f['census']['lines'], f['pc']['printed'], f['pc']['tag'],
+                f['plan']['acts'], f['plan']['tier1'], f['plan']['three'], f['ord_open'], f['disp']))
+#⟪END⟫
+#⟪SECTION record 35⟫
+    """the trail record over b791's objects (b791, Component 4, scratch port791.py, where b785's composer -- Theorem A, the third cut, the drops
+    table, three kernels and b783's face -- stood under b791's name): the ruling and the author's words; what PLACE-papers takes; b790 at its
+    weight; the census, the design points, the statement and its prints, the plan; the ceiling; the hours; this close; the open-orders line
+    from tools/standing/orders.py's output over the trail at HEAD; the standing versions; the author's name and address; the standing line;
+    the act root; the prompts; the author's word after the seal; the kernel against b785's face, moved by its one tag of (5) alone; the
+    mirror and the Project set moved; the standing arms against b785's figures, the last banked; the sealed tools; the Resolved and Defects
+    lines; the scores; the Next line. No order named by its ID, and the roster read over the trail at HEAD with this record appended refused
+    where it differs from the roster without it. Every possessive the typographic apostrophe."""
+    import standing.orders as ORD
+    import b633_record as R3_35
+    S, J = jl('%s_scores.json' % ACT), jl('%s_act_root.json' % ACT)
+    fj = jl('%s_findings.json' % ACT) or {}
+    _qc_, _aa_ = __import__('standing.act', fromlist=['question_count']).question_count, rdn('%s_author_answers.txt' % ACT, optional=True) or ''
+    _rf_ = [b for b in re.split(r'(?m)^(?=### CALL )', _aa_) if b.startswith('### CALL ') and re.search(r'(?m)^RESULT [^\n]*hook error: REFUSED', b)]
+    n_ref = sum(_qc_(b)['prompts'] for b in _rf_)
+    n_ans = _qc_(_aa_)['prompts'] - n_ref
+    n_put_ = sum(1 for i_ in range(1, 41) if rdn('%s_put_%d.json' % (ACT, i_), optional=True))
+    _r, _n, sh = seal_hashes()
+    f = _figs()
+    _guard(f)
+    rep, tot = _repeats()
+    tl_ = ORD.trail('HEAD')
+    ra_ = ORD.read(tl_)
+    op = ORD.report(ra_, 'HEAD')[1]
+    r10h_, _r10p = _report10()
+    ap_ = lambda s_: str(s_).replace('`', '’')   # noqa: E731
+    co_ = jl('%s_corrigendum.json' % ACT) or {}
+    w_ = co_.get('weight') or {}
+    if not w_ or co_.get('of') != PREV:
+        sys.exit('### THE CORRIGENDUM`S JSON DOES NOT CARRY b790`S WEIGHT -- NOTHING COMPOSED')
+    pw_ = _b791_words_line()
+    am_ = ((jl('%s_amendments.json' % ACT) or {}).get('rows') or [{}])[0]
+    if am_.get('deposits') is not False or am_.get('moves') != ['prev', 'postpush', 'mirror', 'project_set'] \
+            or (am_.get('stands_in') or {}).get('postpush') != 'data/%s_remote_heads.txt' % ACT:
+        sys.exit('### THE AMENDMENT ROW NOT THE MOVED RUNS -- NOTHING COMPOSED')
+    otb_ = _blob(K.PRE_PP, 'OPEN_TRAILS.md').decode('utf-8', 'replace').replace(chr(13), '').split(NL)
+    oth_ = _blob('HEAD', 'OPEN_TRAILS.md').decode('utf-8', 'replace').replace(chr(13), '').split(NL)
+    fc_ = (jl('b785_kernels_face.json') or {}).get('kernels') or {}
+    nw_ = R3_35.kern_state(list(fc_)) if fc_ else {}
+    ot_ = dict((x_[0], x_) for x_ in K.ORDER_TAGS)
+    mv_ = sorted(k_ for k_, v_ in fc_.items() if k_ not in nw_ or (nw_[k_][0] != v_[0] or dict(nw_[k_][1] or {}) != dict(v_[1] or {})) and not (
+        k_ in ot_ and nw_[k_][0] == ot_[k_][3][:7] and dict(nw_[k_][1] or {}) == dict(dict(v_[1] or {}), **{ot_[k_][1]: ot_[k_][3][:7]})))
+    rv_ = lambda d_, r_: subprocess.run(['git', '-C', d_, 'rev-parse', '--verify', '--quiet', r_], capture_output=True).stdout.decode('utf-8', 'replace').strip()   # noqa: E731
+    kd_ = {'SIDE-explicit-formula': K.EF_DIR}
+    k4_ = [(k_, t_, c_[:8], rv_(kd_[k_], 'refs/heads/main')[:8], rv_(kd_[k_], '%s^{commit}' % t_)[:8]) for k_, t_, _o, c_ in K.ORDER_TAGS]
+    if not fc_ or mv_ or len(k4_) != 1 or any(m_ != c_ or p_ != c_ for _k, _t, c_, m_, p_ in k4_):
+        sys.exit('### A KERNEL MOVED AGAINST b785`S FACE BUT BY ITS ONE TAG, OR THE MAIN OR THE TAG NOT AT ITS COMMIT (moved %s) -- NOTHING COMPOSED' % mv_)
+    pf_, lw_, ld_, ce_, pl_ = f['price'], f['ledw'], f['led'], f['census'], f['plan']
+    f10_ = jl('b785_standing_figures.json') or {}
+    rows_ = ['', TRAIL_HEAD(), '',
+             '**(R401) ratified.** Its components as the ferry orders them (relay data/b791_ferry.txt, its texts data/b791_texts.txt), each read below '
+             'from its bank; beside the ruling, the author’s %d word banked verbatim before the seal, %s; amendment row 1 straight after the opening '
+             'row (relay data/b791_amendments.json).' % (pw_, _b791_resume_word()), '',
+             '**Entered:** OPEN_TRAILS.md from %d lines to %d before this record, [O]’s order line; FINDINGS.md%s; this record; no other line of a '
+             'ledger written and no dated line rewritten.' % (
+                 len(otb_) - int(otb_[-1:] == ['']), len(oth_) - int(oth_[-1:] == ['']),
+                 (' :%s (the entry)' % fj['entry_line']) if fj.get('entry_line') else ' (the entry at its step, not yet landed)'), '',
+             '**b790 at its weight** ((R401)(1)): closed as a record close at relay %s, its root %s chained from %s, %s hours by its page; the '
+             'corrigendum, (da) to (dd), one line each in the corrigendum bank; figures of (R401)(1) a bank reads otherwise none (relay '
+             'data/b791_corrigendum.txt).' % (w_['closing'], w_['root'], w_['root_chained_from'], w_['hours']), '',
+             '**The census** ((R401)(4)(a)): %d modules, %d declarations, %d lines; form-free %d, by the discriminant %d, by the form’s shape %d, '
+             'by a bound at −23 %d, outside %d (relay data/b791_family_census.txt).' % (
+                 ce_['modules'], ce_['decls'], ce_['lines'], ce_['ff'], ce_['disc'], ce_['shape'], ce_['bound'], ce_['outside']), '',
+             '**The design points** ((R401)(4)(b)): three, each answered, none left for the build’s opening step (relay data/b791_design_points.txt, '
+             'data/b791_family_plan.txt (2)).', '',
+             '**The statement and its prints** ((R401)(4)(c), (5), (6)): Family.lean compiled with its instance at the control; %s; %d names printed, '
+             '%d within the three standard axioms (relay data/b791_axiom_prints.txt).' % (
+                 ', '.join('%s at %s’s %s' % (t_, k_, c_[:8]) for k_, t_, _o, c_ in f['tags']), f['pc']['printed'], f['pc']['within']), '',
+             '**The plan** ((R401)(4)(d)): %d acts, Tier 1 %d lines and the three tiers %d, the opening act %s (relay data/b791_family_plan.txt).' % (
+                 pl_['acts'], pl_['tier1'], pl_['three'], pl_['opening']), '',
+             '**The ceiling:** %s h against the ruled %s h at step zero; the Lean close begun by hour %s; read before the lock: %s (relay '
+             'data/b791_price.txt, data/b791_ceiling.txt).' % (pf_[7], pf_[8], pf_[2], f['ce_foot'] or 'not yet banked'), '',
+             '**The hours:** %s; this close’s hours, from the lock to the closing commit, step by step in the closing beside the ceiling of 8.' % r10h_, '',
+             '**This close, as amendment row 1 gives it** (relay data/b791_amendments.json): the act deposits nothing; the pass in the previous act’s '
+             'mode, the post-push suite, the mirror and the Project set move to the deposit act; one read of each remote’s head after the pushes, '
+             'compared with the pushed commits, stands in the post-push suite’s place (relay %s); the standing rule to mirror after the last push takes '
+             'this exception.' % am_['stands_in']['postpush'], '',
+             ORD.open_line(op), '',
+             '**The orders by the tool:** %d of %s open at PLACE-papers main, the open-orders line from tools/standing/orders.py’s output (its entry '
+             'read outside quotations and hand sections, v1.27.0; a row ID’s token no order, v1.32.0).' % (len(op), len(ra_)), '',
+             '**The standing versions:** %s at the close, the kernel route of (2) its standing repair at step zero; %s.' % (
+                 f['st_version'], ('HANDOFF.md written once by tools/standing/handoff.py, at relay %s' % K.HANDOFF_COMMIT[:8]) if K.HANDOFF_COMMIT
+                 else 'HANDOFF.md not written by tools/standing/handoff.py at this act'), '',
+             '**The author’s name and address:** PREVIOUS ADDRESS: %s, the ORCID %s (relay data/b791_address_scan.txt).' % (
+                 (f['addr'] or ('UNREAD',) * 4)[0], (f['addr'] or ('UNREAD',) * 4)[3]), '',
+             '**The standing line:** relay data/standing_clauses_v9.txt from `%s`; the touch read relay data/b791_touch.txt; the act’s counter '
+             'CLAIM %d, CLOSE %d; REPEAT %d of %d, the closing carries the last figure; %s. %s' % (
+                 K.STANDING_COMMIT[:8], f['claim'], f['close'], rep, tot, _runs3_line(), __import__('standing.counter', fromlist=['refusals_line']).refusals_line(ACT)), '',
+             '**Act root:** b791 `%s` (previous `%s`, b790’s; relay data/act_roots.txt), computed after the last bank it names, every one of them LF and '
+             'committed and pushed at the commit it records (G-ROOT-BANKS-COMMITTED).' % ((J or {}).get('root'), (J or {}).get('previous')), '',
+             '**Prompts to the author:** %d question%s in %d call%s before the root%s (relay data/b791_author_answers.txt); %d question%s put through the '
+             'composer, each banked by tools/standing/rootprompt.py put%s.' % (
+                 n_ans, '' if n_ans == 1 else 's', len(_calls()) - len(_rf_), '' if len(_calls()) - len(_rf_) == 1 else 's',
+                 (' (and %d refused at the hook before it was shown, put again through the composer)' % n_ref) if n_ref else '',
+                 n_put_, '' if n_put_ == 1 else 's', (' (relay data/b791_put_1.json%s)' % ('' if n_put_ <= 1 else ' to data/b791_put_%d.json' % n_put_)) if n_put_ else ''), '',
+             '**The standing clauses:** relay data/standing_clauses_v9.txt; tools/standing/ at %s.' % f['ver'], '']
+    awt_ = (AC.author_words(ACT) or '').rstrip(NL)
+    awb_ = [b_.rstrip(NL) for b_ in re.split(r'(?m)^(?=## APPENDED BY tools/standing/append\.py AT )', awt_) if b_.startswith('## APPENDED BY ')]
+    aww_ = [b_ for b_ in awb_ if (' FROM %s_block_w.txt ' % ACT) in b_.split(NL)[0].lower()]
+    awa_ = [b_ for b_ in awb_ if b_ not in aww_]
+    if len(aww_) != 1:
+        sys.exit('### data/%s_author_words.txt DOES NOT HOLD BLOCK [W] UNDER ONE HEAD (read %d) -- NOTHING COMPOSED' % (ACT, len(aww_)))
+    rows_ += ['**Block [W], the author’s words the ruling rests on:** [W1] to [W4], banked by tools/standing/append.py at step zero, before the seal '
+              'and before any clause resting on one ran (relay data/b791_author_words.txt, its first head; data/b791_texts.txt).', '']
+    if awa_:
+        abody_ = NL.join(awa_).split(NL)
+        rows_ += ['**THE AUTHOR’S WORD AFTER THE SEAL (data/%s_author_words.txt, its later heads, %d lines), verbatim:**' % (ACT, len(abody_))] + [
+            '> ' + l for l in abody_] + ['']
+    else:
+        rows_ += ['**THE AUTHOR’S WORD AFTER THE SEAL (data/%s_author_words.txt, beyond block [W]): NONE RECEIVED:**' % ACT, '']
+    rows_ += ['**The kernels** ((R401)(5), (14)): %s; the other %d kernels at their mains and tags as b785’s face reads them, none moved (relay '
+              'data/b785_kernels_face.json, b786 to b790 writing none); no kernel branch removed and no push forced; %d dispatches, in '
+              'SIDE-explicit-formula alone.' % (
+                  '; '.join('%s’s main at %s with %s peeling to it' % (k_, m_, t_) for k_, t_, _c, m_, _p in k4_), len([k_ for k_ in fc_ if k_ not in ot_]), f['disp']), '',
+              '**The mirror and the Project set:** moved to the deposit act by amendment row 1, neither run at this close; the closing says so in one '
+              'line.', '',
+              '**The standing arms:** the four figures %s, %s, %s, %s against b790’s %s, %s, %s, %s; the arms compare them with b785’s %s, %s, %s, %s, '
+              'the last banked (relay data/b791_standing_figures.txt, data/b785_standing_figures.json).' % ((
+                  f['figs']['correspondence'], f['figs']['readme'], f['figs']['partners'], f['figs']['pins'],
+                  f['figs10']['correspondence'], f['figs10']['readme'], f['figs10']['partners'], f['figs10']['pins']) + tuple(
+                  (f10_.get(k_) or {}).get('figure', '-') for k_ in ('correspondence', 'readme', 'partners', 'pins'))), '',
+              '**The sealed tools at the record:** %s.' % ', '.join('%s %s' % (t_, v) for t_, v in sh), '',
+              '**Resolved by the seat, for the author’s strike:** %s.' % ap_(_for_author()), '',
+              '**Defects** (relay data/b791_defects.txt): %s.' % ('; '.join(_letters_now()) or 'none'), '',
+              '**' + ' · '.join('%s %s' % (k2, _sv(S, k2)) for k2 in NK + SK) + '.** (the scores bank; the readings that waited, at the close)', '',
+              '**Next:** %s.' % ap_(K.next_line()), '']
+    tt_ = NL.join(rows_)
+    rb_ = ORD.read(list(tl_) + tt_.split(NL))
+    if [(n_, o_['status']) for n_, o_ in ra_] != [(n_, o_['status']) for n_, o_ in rb_]:
+        sys.exit('### THE TRAIL WOULD MOVE THE ROSTER OF tools/standing/orders.py (%d orders before, %d with it) -- NOTHING COMPOSED' % (len(ra_), len(rb_)))
+    return tt_
 #⟪END⟫

@@ -777,8 +777,8 @@ FOLD_FILES = tuple(sorted('standing/fold/' + f for f in os.listdir(os.path.join(
 NEW_TOOLS = NEW_TOOLS + FOLD_FILES
 STANDING_VERSION = 'v1.40.10'            # ### b791 step zero: v1.40.10 at relay 0d9037a8, the kernel route; entering v1.40.9; (R401)(2) orders the kernel route for b791 in SIDE-explicit-formula as b785 ordered it, a standing repair with its control at step zero; set at the close
 STANDING_VERSION_ENTERING = 'v1.40.9'
-STANDING_VERSION = 'v1.40.9'   # ### (kept beside, a later line of this name carried as a stub from b790) the same value at b791
-STANDING_VERSION = 'v1.40.9'   # ### (kept beside, a later line of this name carried as a stub from b790) the same value at b791
+STANDING_VERSION = 'v1.40.10'   # ### (kept beside, a later line of this name carried as a stub from b790) the same value at b791; b791, Component 4 (defect (m)): v1.40.9 here undid :778, set to VERSION at HEAD
+STANDING_VERSION = 'v1.40.10'   # ### (kept beside, a later line of this name carried as a stub from b790) the same value at b791; b791, Component 4 (defect (m)): as the line above
 LEAN_TREES = (('D:/SIDE-explicit-formula', '6bd94cbf'), ('D:/SIDE-kernel', '49a3193f'), ('D:/SIDE-lv-conservation', '385d1fbc'), ('D:/SIDE-fano-darkness', '0f6ce5b1'))   # ### (R401)(2), (14): the act builds and prints in SIDE-explicit-formula and in no other kernel; each main equal to its tracking ref at step zero (scratch wlfacts791.py), each at b785's tag: SIDE-explicit-formula v0.49 (6bd94cbf), SIDE-kernel v1.11 (49a3193f), SIDE-lv-conservation v0.17.0 (385d1fbc); SIDE-fano-darkness v0.1.0 (0f6ce5b1) read and not written
 GATED_DIR = 'D:/Leveled-Foundations-Safe'   # ### (R401)(14): the gated repository's clone beside the relay (Leveled-Foundations-Safe, private, at d14b7b09 holding eighteen papers), taking no file at this act, read at step zero so that the remote-heads read covers it
 # ### b764 step zero (17:3xZ, after the citation check's dry halted on two Lean paths): the trees are the pins (R374)'s SCOPE READ names for
