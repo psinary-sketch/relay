@@ -1,0 +1,254 @@
+b790 -- (R400)(6)(d): THE ORDER W-ORD-STANDING-IN-ONE-PLACE (OPEN_TRAILS :19781, :20375) PRINTED AS A CONTROL AT THE GATE OF A Place to Stand (APTS), by tools/b790_order.py, the papers` HEAD ab7fd8d3
+### the order`s pattern: the reading WORD of relay data/b773_standing_sentences.txt :3-:5, taken by import from tools/b773_standing.py (A_WORD, B_WORD, terms), unchanged: one of "Riemann Hypothesis", "RH", "h2_sign", "Weil positivity" and one of the nine words, each at a word`s start.
+### the edition A_Place_to_Stand_v7_4.md and its source A_Place_to_Stand_v7_3.md at the papers` HEAD, aligned by difflib as b788`s lister aligned them; part 2`s keys T- and N- for this paper: none
+### beside it, A CONTROL: the list b788 banked for A_Place_to_Stand_v7_3.md (relay data/b788_order_list_APTS.txt, 70 lines, sha256 61ef74b1fbc15ee5), each line of this edition`s list with b788`s tag for the line of the source it stands at; no key of part 2 is expected to add a line. The seat classes no line.
+
+## THE SOURCE`S LIST BY THE PATTERN BESIDE THE LIST READ: the pattern over A_Place_to_Stand_v7_3.md 70 lines ; beside it 70 lines ; in the list beside and not in the pattern`s none ; in the pattern`s and not in the list beside none
+
+## THE EDITION`S LIST BY THE ORDER`S PATTERN: A_Place_to_Stand_v7_4.md, 70 lines ; each with the line of its source it stands at and the tag beside there
+  :23 | b788 [O] LOCATED (source :23) | Riemann Hypothesis, h2_sign, Weil positivity ; equivalent | This monograph sets out what acts on the zeros of the Riemann zeta function and where the Riemann Hypothesis rests. Its result has
+  three parts. *The specification:* the completed zeta function ξ is determined by the chain n² → θ → ξ with no free parameter, and what acts on its zeros is catalogued in seven mechanism classes, the list of places complete by
+  Ostrowski's classification of the places of ℚ (1916). *The criterion:* the Riemann Hypothesis is equivalent to one statement, Weil positivity on classK (`h2_sign`), compiled in both directions (`h2_sign_iff_rh`). *The control:*
+  the Epstein zeta function of the form x² + xy + 6y² has a functional equation and no Euler product, it has a zero off the critical line, and the same criterion detects it, each compiled (§25.2).
+  :41 | b788 NOT IN [O]`S LIST (source :41) | Riemann Hypothesis, Weil positivity ; equivalent | Six companion papers develop individual components of the account in standalone form, and each can be read and evaluated without the
+  others. This monograph contains the whole account. The criterion and its control are stated in full in two further papers, *Weil Positivity Is Equivalent to the Riemann Hypothesis* and *The Control at Discriminant −23*. Two
+  diagrams accompany the deposited record: one of the formation and one of the dependencies among the papers.
+  :78 | b788 [O] EQUIVALENCE (source :78) | h2_sign, Weil positivity ; holds | **The criterion, compiled.** The statement holds if and only if Weil positivity holds on classK: for every test function k of the class, the arithmetic
+  side W(k) of the explicit formula is nonnegative (`h2_sign_iff_rh`).
+  :107 | b788 [O] EQUIVALENCE (source :107) | Riemann Hypothesis, h2_sign, Weil positivity ; equivalent, premise | **(9)** On that premise all nontrivial zeros of ζ(s) lie on Re(s) = 1/2. The kernel compiles that premise as
+  equivalent to the Riemann Hypothesis (`ch_iff_rh`), and so to Weil positivity on classK (`h2_sign_iff_rh`). The premise is the Hypothesis in the account's own terms; the located statement is the same Hypothesis in Weil's.
+  :115 | b788 [O] EQUIVALENCE (source :115) | h2_sign ; theorem | **What the account uses:** Ostrowski (1916), Tate (1950), Størmer (1897), Artin–Whaples (1945), Cartan B (1876/1951). Every component theorem is classical. Weil's
+  criterion (1952), which gives the located statement, is classical as well; its compiled form is `h2_sign_iff_rh`.
+  :117 | b788 NOT IN [O]`S LIST (source :117) | Riemann Hypothesis, h2_sign, Weil positivity ; proved, theorem, equivalent | **Formal verification:** the statements this monograph cites are compiled in Lean 4 against Mathlib, in two
+  kernels. SIDE-explicit-formula compiles the criterion, Weil positivity on classK equivalent to the Riemann Hypothesis in both directions (`h2_sign_iff_rh`), and the criterion's detection of the control at −23. SIDE-kernel compiles
+  the method's template; the catalogue's count, its per-class conditions and Ostrowski's theorem as one conjunction (`structural_exhaustiveness_proved`); the product formula for every nonzero rational number (`product_formula_rat`);
+  and the perpendicular crossing on the critical line (`spectral_cannon`). Chapter 25 says in ordinary mathematics what each statement states and how a reader checks it; the Correspondence at the back gives its file, its line and
+  its tag.
+  :121 | b788 [O] EQUIVALENCE (source :121) | Riemann Hypothesis, h2_sign ; equivalent | *The account has one architecture applied through several layers — seven mechanism classes, five identification paths, five closures, two
+  strategies, the compiled statements of two kernels, and one located statement, equivalent to the Riemann Hypothesis in its Weil form (`h2_sign_iff_rh`). Those counts are a reference, and they are set out in* **Appendix D: How This
+  Monograph Is Organized** *rather than here.*
+  :153 | b788 [O] EQUIVALENCE (source :153) | Riemann Hypothesis, RH, h2_sign ; equivalent | The Riemann Hypothesis, posed in 1859, asserts that all nontrivial zeros of ζ(s) lie on the critical line Re(s) = 1/2. This work locates it
+  at a single statement, h2_sign, equivalent to RH (h2_sign_iff_rh). In the language of identity elements, the Riemann Hypothesis is the statement that the zeros of the function encoding all primes must lie where primes return
+  identity under exponentiation.
+  :256 | b788 [O] EQUIVALENCE (source :256) | RH ; equivalent | **One Zero on Each Arc.** Along a smooth arc of the level set Re ξ = 0 the imaginary part is strictly monotone, so the arc carries at most one zero. The R-curve through
+  a zero on the line carries no second zero, and a zero off the line would lie on an arc that does not meet the line. RH is equivalent to the statement that each smooth arc of Re ξ = 0 carrying a zero meets the critical line. RH
+  implies that the R-curves through the zeros on the line do not fold; they do not fold at the points checked — 750 sample points along R-curves through the first 30 zeros (*The Level Curves of the Real Part of ξ*), with no
+  exception.
+  :306 | b788 [O] EQUIVALENCE (source :306) | Riemann Hypothesis, h2_sign, Weil positivity ; equivalent | The balance and the reflection share the involution σ ↦ 1 − σ. None of these places a zero. The zeros of ζ lie in the strip 0
+  < Re s < 1, and the Riemann Hypothesis says they lie on the line. This work carries that statement to one located statement, Weil positivity on classK (`h2_sign`), equivalent to it (`h2_sign_iff_rh`).
+  :427 | b788 [O] EQUIVALENCE (source :427) | Riemann Hypothesis, h2_sign, Weil positivity ; theorem, equivalent | For ξ(s), the completeness theorem in hand is Ostrowski's classification of the places of ℚ: there are two kinds,
+  archimedean and p-adic, and Ostrowski classified them all. Therefore the catalogue's place count is closed, and at the other steps the count rests on an argument (Chapter 15); the step from its classes to the zeros of ξ is the
+  located statement, Weil positivity on classK (`h2_sign`), which the kernel proves equivalent to the Riemann Hypothesis (§27.3).
+  :478 | b788 NOT IN [O]`S LIST (source :478) | Weil positivity ; theorem, holds | In Lean, Independence is compiled by its consequences, not as one statement about ξ. An interface that acts identically on every configuration
+  carries no response (`silence_universal`). Weil positivity of a sum of configurations holds exactly when it holds for each (`productLemma_holds`), and over the characters of a modulus exactly when the Hypothesis holds at each
+  character (`family_theorem`). The step from each class to all of them holds with a shared witness and fails without one (`T3prime_shared_witness`, `T3doubleprime_general_commutation_fails`); that pair is the principle's control at
+  the compiled level. The separating example is compiled at the control at −23. No compiled statement takes the principle whole, as this section states it, for its hypothesis or its conclusion.
+  :530 | b788 [O] EQUIVALENCE (source :530) | Riemann Hypothesis ; equivalent, holds | The template has two hypotheses. "No class produces" is checked class by class in Chapter 15. The other, that a zero of ξ off the line would be
+  produced by a class or carried by an interface the specification holds, is not derived in this chapter. For ξ it is the located statement of this monograph, and it is equivalent to the Riemann Hypothesis (§27.3).
+  :534 | b788 [O] EQUIVALENCE (source :534) | Riemann Hypothesis ; theorem, equivalent, premise | The Mechanism Theorem is the intellectual explanation. The syllogism is the logical content. The theorem explains *why* the syllogism
+  works in determined systems: because there is nowhere for uncaused properties to come from. Every property traces to the specification (D), every constraint acts through its own structure (S), and independent constraints cannot
+  conspire (I). The theorem is derived from the I+D+S conditions in §10.3; it is not assumed, and its syllogism is compiled. What the derivation does not do on its own is decide the case of ξ's zeros. There the theorem's premise,
+  that a zero off the line would be produced by a mechanism of the specification, is compiled as equivalent to the Riemann Hypothesis, and it is the located statement of this monograph (§27.3).
+  :585 | b788 [O] EQUIVALENCE (source :585) | Riemann Hypothesis ; equivalent | **What this Part reaches.** The Riemann Hypothesis is equivalent to one inequality: for every test function k of a named class, the arithmetic side W(k)
+  of the explicit formula is nonnegative. This is Weil's criterion, and the kernel compiles it in both directions against Mathlib's own statement of the Hypothesis (§25.2). The criterion has a control. The Epstein zeta function of
+  the form x² + xy + 6y² has a functional equation and no Euler product; it has a zero off the critical line, and at a named test function its arithmetic side is negative, both compiled. The criterion detects the control, and so
+  discerns it from ζ. The chapters of this Part are the mechanics behind that pair: what determines ξ, each class of mechanism that acts on its zeros, and the statement to which their account is carried.
+  :700 | b788 [O] OTHER (source :700) | RH ; theorem, holds | The Silence Principle stands at three depths. (1) The general form is compiled in Kernel/SilenceTheorem.lean as the theorem silence_universal: an interface that acts
+  identically on every configuration lets no measurement that factors through it tell two configurations apart, so κ = 0 for every behavioral parameter. The universality hypothesis is load-bearing: the converse is compiled beside
+  it, that an interface through which a measurement tells two configurations apart is not universal. (2) The two interfaces of the account of RH are of this kind. On the norm-one idele classes |x|^s = 1 for every s (Tate 1950;
+  Chapter 13), and the distributive law holds for all integers and does not involve s. (3) Further instances across coupled systems are surveyed in the companion paper *The Silence of Foundations*, and their κ values are its
+  measurements. What remains empirical is scope (which systems have universal interfaces between independent structures), not the principle itself. That an essential interface must be universal is shown for each interface in turn,
+  in the paragraphs that follow; in the compiled model essentiality carries no content, and the bare implication from essential to universal is false there (not_register1, SIDE-explicit-formula, RegisterDepth.lean).
+  :708 | b788 [O] OTHER (source :708) | Riemann Hypothesis ; theorem | It also bears on why classical methods give zero-density theorems and not the Riemann Hypothesis. Estimates for Dirichlet polynomials with characters bound the
+  number of zeros in a region, and the bound is smaller the further the region lies from the critical line (Iwaniec and Kowalski 2004, §§9.5, 10.1 and 10.4). Those methods operate through the distributive interface, which transmits
+  density and not placement. The full development, with cross-domain applications, appears in the companion paper *The Silence of Foundations*.
+  :880 | b788 [O] EQUIVALENCE (source :880) | Riemann Hypothesis ; equivalent, premise, holds | A path is a line of classical mathematics that singles out σ = 1/2 from its own premises; each instruction of the specification has its
+  own condition on σ, compiled class by class: for six classes it holds at σ = 1/2 alone, for the spectral class among them by the condition's definition, and the contribution of the seventh, the Hadamard class, is constant in σ
+  (*The Unconditional Surround of ξ*, §6). No instruction places the zeros by itself. The control keeps the reflection, lacks the Euler product, and has a zero off the line. The instructions act together on one function, which
+  Determination supplies (§7 there). A zero off the line would therefore need a coordination among separate instructions that none of them accounts for, or a mechanism from outside the specification; that neither exists at ξ is the
+  located statement, equivalent to the Riemann Hypothesis. Five traditions, spanning three centuries, supply the five paths below; three of them obtain the line from the same reflection σ ↦ 1 − σ. (These five paths are not the five
+  closures of §18.3: a path identifies the line; a closure shuts one way the search for a mechanism could have fallen short, and the step to ξ's zeros is the located statement. The counts agree at five; the objects do not.)
+  :952 | b788 [O] EQUIVALENCE (source :952) | Riemann Hypothesis ; theorem | | Every zero on the critical line | Every computed zero is (the lowest 1.2 × 10¹³); that all are is the Riemann Hypothesis | No: zeros off the line
+  (theorem, for forms of class number above 1), beside infinitely many on it (Potter and Titchmarsh 1935) |
+  :998 | b788 [O] LOCATED (source :998) | h2_sign, Weil positivity ; proved, theorem | **Closure 1 (Ostrowski Exhaustion).** The seven-class catalogue's place count is complete; the step from its classes to the zeros of ξ is the
+  located statement, Weil positivity on classK (`h2_sign`) (§27.3). An eighth mechanism class from a place would require a place of ℚ that Ostrowski proved does not exist. The place count is closed by a classification theorem.
+  :1017 | b788 [O] EQUIVALENCE (source :1017) | Riemann Hypothesis, h2_sign, Weil positivity ; holds | **The statement (the Riemann Hypothesis).** All nontrivial zeros of ζ(s) lie on the critical line Re(s) = 1/2. **The criterion,
+  compiled.** It holds if and only if Weil positivity holds on classK (`h2_sign_iff_rh`). The account of this chapter is carried to that statement.
+  :1037 | b788 NOT IN [O]`S LIST (source :1037) | Riemann Hypothesis ; theorem, equivalent, holds | **From each class to all of them together.** The step from the per-class exclusion to the exclusion for every combination has two
+  parts. *Identity.* Every nontrivial zero enters the prime–zero duality of the Guinand–Weil explicit formula. This is classical, and it holds for Epstein zeta functions as well. What is particular to ζ is the sign of the prime
+  side: Λ(n) ≥ 0 (`ArithmeticFunction.vonMangoldt_nonneg`, with its compiled channel-propagation shadow `LiLinearMap.lam_nonneg_of_nonneg`, SIDE-li-map). This is the ingredient the comparison at the control isolates. *Sign.* That
+  this sign places the zeros at σ = 1/2 is the located statement. In the two-channel Li form it is the inequality λ_Z(n) ≥ −λ_A(n) for every n, equivalent to the Riemann Hypothesis (Li 1997; Bombieri–Lagarias 1999), with the
+  archimedean channel λ_A known unconditionally (Voros 2006); the sign layer is surveyed in *Paths to the Critical Line*, §5. From Λ(n) ≥ 0 the classical theorems reach the edge of the strip, the zero-free region at σ = 1; the
+  passage from the edge to the centre is the located statement. The account carries the identity and locates the sign. §27.3 gives the located statement, its ancestry and what is compiled beside it.
+  :1039 | b788 [O] EQUIVALENCE (source :1039) | h2_sign, Weil positivity ; holds | **(10)** All nontrivial zeros of ζ(s) lie on the critical line Re(s) = 1/2 if and only if the located statement holds: Weil positivity on classK
+  (`h2_sign_iff_rh`), or, in the Li form above, λ_Z(n) ≥ −λ_A(n) for every n.
+  :1087 | b788 [O] EQUIVALENCE (source :1087) | Riemann Hypothesis ; premise, holds | A single class does place the zeros on a premise. If at the real part of every nontrivial zero the balance equation holds at some prime, then
+  every zero lies on the line (`ConservationBridge.riemann_hypothesis`). That premise is the Riemann Hypothesis in the account's own terms (`ch_iff_rh`). So a class places the zeros on that premise, and the seven together are what
+  the syllogism uses.
+  :1115 | b788 [O] EQUIVALENCE (source :1115) | h2_sign, Weil positivity ; holds | **The criterion, compiled.** For each primitive χ other than the trivial one, every zero of L(s, χ) in the strip is on the line exactly when Weil
+  positivity at χ holds (`h2_sign_chi_iff_grh_chi`). Summed over the characters of a modulus, the inequality holds exactly when that is so for each of them. The equivalence is compiled in both directions. Weil positivity at χ is the
+  located statement at χ: the one statement at which the Generalized Hypothesis at χ rests, as Weil positivity on classK is for the Hypothesis (*One Page*).
+  :1135 | b788 [O] EQUIVALENCE (source :1135) | h2_sign, Weil positivity ; equivalent | **Its standing.** For each primitive χ other than the trivial one it is equivalent to Weil positivity at χ (`h2_sign_chi_iff_grh_chi`). The
+  account of Chapter 19 reads at a character as it reads at ξ: each class's condition singles out σ = 1/2, no class by itself places a zero, and the step from the catalogue to the zeros of L(s, χ) is the located statement at χ.
+  :1159 | b788 [O] EQUIVALENCE (source :1159) | Riemann Hypothesis ; proved, holds | The same picture holds along a family through ξ. De Bruijn's family H_t has ξ as its member at t = 0, and Newman showed that there is a constant Λ
+  such that every zero of H_t is real exactly when t ≥ Λ; the Riemann Hypothesis is the statement Λ ≤ 0 (both as Rodgers and Tao state them). Rodgers and Tao proved that Λ ≥ 0 (2020). So if the Hypothesis holds, ξ is the member at
+  the edge: nothing that confines its zeros can do so with room to spare, since the same argument would hold a little past t = 0, where it is false. Whether ξ is itself a member with a double zero is the simplicity statement, and
+  the family does not decide it.
+  :1172 | b788 [O] EQUIVALENCE (source :1172) | RH, h2_sign ; conditional, equivalent, premise | Part III assembled the account of RH through mechanism enumeration, on the located statement, equivalent to RH in its Weil form
+  (h2_sign_iff_rh). This Part approaches RH through a different strategy — the structural behavior of zeros themselves — while sharing the exhaustive catalogue and Conservation of Spectra with Part III. The independence is in the
+  method (the route from simplicity vs. direct per-class exclusion), not in the foundational infrastructure. The strategy carries its own premise: the conditional (simplicity → RH) rests on the level-curve form of the Hypothesis
+  (§22.4), with simplicity compiled as a statement of its own beside positivity (simplicity_iff; positivity_not_imp_simplicity), while its antecedent — the simplicity of the zeros — is the *simplicity statement*, a named premise
+  (§24.4). Part III's account does not consume this premise; the two strategies are independent, and each closes to a single named statement of its own.
+  :1176 | b788 [O] CONDITIONAL (source :1176) | Riemann Hypothesis ; holds | **The route, and what it rests on.** The route asks whether simplicity of every nontrivial zero of ξ would give the Riemann Hypothesis. The chain of
+  Chapter 22 carries it through three links: a simple zero crosses the line transversally, its R-curve leaves the line with nonzero speed, and each smooth arc holds one zero. Its last step is that each smooth arc of {Re ξ = 0}
+  carrying a zero meets the critical line, which for simple zeros is the Hypothesis in level-curve form (§22.4). In the kernel simplicity is a statement of its own (simplicity_iff), which positivity does not give within the schema
+  (positivity_not_imp_simplicity).
+  :1203 | b788 [O] CONDITIONAL (source :1203) | RH ; proved | The standard literature goes: PCC → simplicity + RH. Montgomery (1973) introduced the pair correlation conjecture; assuming the Hypothesis alone he proved that at least
+  two thirds of the zeros are simple. Gallagher and Mueller (1978) proved that the conjecture, with the Hypothesis, gives almost all zeros simple. Goldston, Lee, Schettler and Suriajaya (2026) proved that the conjecture alone,
+  without the Hypothesis, gives almost all zeros simple and on the critical line.
+  :1205 | b788 [O] CONDITIONAL (source :1205) | RH ; theorem | The direction taken up here is the reverse: from simplicity toward RH, a statement that rests on the level-curve form of the Hypothesis (§22.4), with simplicity compiled
+  as a statement of its own (simplicity is the second located statement, simplicity_iff; within the schema positivity does not imply it, positivity_not_imp_simplicity; no statement of the programme's kernels concludes or negates
+  it). The structural reason the programme pursues it is the perpendicular crossing theorem, which converts information about zero multiplicity into information about the geometry of level curves near the critical line.
+  :1248 | b788 [O] EQUIVALENCE (source :1248) | Riemann Hypothesis ; proof, equivalent | *Proof.* By the Cauchy–Riemann equations the gradient of Im ξ is the gradient of Re ξ turned through a right angle, and each has length |ξ′|. A
+  smooth arc of {Re ξ = 0} runs across the gradient of Re ξ and so along the gradient of Im ξ. *Three consequences, for simple zeros.* The R-curve through a zero on the line carries no second zero, with or without a vertical
+  tangent. A zero off the line would lie on a smooth arc of {Re ξ = 0} that does not meet the line. The Riemann Hypothesis is equivalent to the statement that each smooth arc of {Re ξ = 0} carrying a zero meets the critical line.
+  The formula of §22.3 is this identity divided by the rate of σ along the arc: at a vertical tangent the sign of V′_k(σ) changes because that rate changes sign, and V_k goes on moving one way along the arc.
+  :1268 | b788 [O] CONDITIONAL (source :1268) | Riemann Hypothesis ; holds | By §22.4 the chain stops here. The R-curves through the zeros on the line carry no second zero whether or not they fold, and a zero off the line would lie
+  on an arc that does not meet the line, which the absence of folds on these curves does not reach. What holds runs the other way: the Riemann Hypothesis implies that these curves do not fold, through the positivity of Re(ξ′/ξ) to
+  the right of the line (Chapter 23).
+  :1278 | b788 [O] EQUIVALENCE (source :1278) | RH ; premise | Part III carries RH through mechanism enumeration to the located statement: seven classes, each exclusion a condition on a real σ, their place count closed by Ostrowski,
+  the step from them to the zeros of ξ the premise. Part IV approaches RH from simplicity: the perpendicular crossing and the monotonicity formula are established (Chapter 22), and the step from simplicity to RH rests on the level-
+  curve form of the Hypothesis (§22.4); in the kernel simplicity is a statement of its own (simplicity_iff, the simplicity statement; positivity_not_imp_simplicity). The two strategies use overlapping but distinct mathematics. Part
+  III relies on the formation count and the SIDE syllogism. Part IV relies on level-set analysis and the derivative-level classification. Both rely on the exhaustive catalogue and Conservation of Spectra. Each is carried to its own
+  named statement: the located statement and the simplicity statement. These are the two routes this monograph carries; the census of routes to the critical line, each with its premise and its standing, is the companion *Paths to
+  the Critical Line*.
+  :1306 | b788 [O] CONDITIONAL (source :1306) | Riemann Hypothesis ; holds | where β = V · Re(ξ'/ξ). Paired over the zeros, Re(ξ'/ξ) is the sum of Re 1/(s − ρ) and nothing else: the terms of the Gamma factor cancel against those
+  inside ζ'/ζ. That β keeps its sign along the R-curves through the zeros on the line follows from the Riemann Hypothesis, through the positivity of Re(ξ'/ξ) to the right of the line; it holds at every point computed (§23.3).
+  :1376 | b788 [O] LOCATED (source :1376) | RH ; proof, conditional, premise, holds | **The simplicity statement.** A zero ρ = ½ + iγ is simple iff ξ′(ρ) ≠ 0. On the critical line the derivative is purely imaginary (compiled for ξ
+  as `riemannXi_deriv_re_eq_zero`, and for Mathlib's completed zeta function Λ₀ as `spectral_cannon`), so the condition is Im ξ′(ρ) ≠ 0: every crossing is transversal. This is the simplicity statement, the derivative-level
+  counterpart of the located statement (§27.3) and a named premise of Part IV's strategy. Over a finite field its counterpart holds generically in families, by monodromy (Katz–Sarnak), and not for every curve; over ℚ, ξ comes with
+  no family over which to equidistribute (*Paths to the Critical Line*, §8). The mechanism catalogue takes the statement class by class — the one at C₁ is compiled (§22.5) — and leaves the joint step: that ξ(ρ) = ξ′(ρ) = 0, a
+  coincidence of codimension 2, occurs for no class. The five lines of the table are convergent *evidence* for the statement, not a proof of it: a proportion, a conditional statistic, a finite computational record, the control's
+  zeros off the line all simple, and the statements class by class. **Part III's account of RH does not depend on it**: its premise is the located statement alone (§27.3), and the simplicity statement belongs to Part IV's
+  independent strategy. At a single zero the statement is a condition on the orientation of ξ′ there. Its uniformity over all zeros has no single object to carry it, and in its address, its carrier and its manner of escape it
+  differs from the located statement (*Paths to the Critical Line*, §8).
+  :1405 | b788 NOT IN [O]`S LIST (source :1405) | Riemann Hypothesis, h2_sign, Weil positivity ; equivalent | The account of Part III is carried to one statement, Weil positivity on classK (`h2_sign`): for every test function k of a
+  named class, the arithmetic side W(k) of the explicit formula is nonnegative. The kernel compiles its equivalence with the Riemann Hypothesis in both directions, against Mathlib's own statement of the Hypothesis
+  (`h2_sign_iff_rh`), and the same equivalence at every primitive Dirichlet character other than the trivial one (`h2_sign_chi_iff_grh_chi`). The companion *Weil Positivity Is Equivalent to the Riemann Hypothesis* states the
+  criterion in full, with its other forms.
+  :1407 | b788 [O] EQUIVALENCE (source :1407) | Riemann Hypothesis ; equivalent, premise, holds | The premise of the syllogism of Chapter 19 is compiled as well. In the account's terms it reads: at the real part σ of every
+  nontrivial zero, the balance equation p^(−σ) = p^(−(1−σ)) holds at some prime. SIDE-kernel compiles that this premise implies the Riemann Hypothesis (`ConservationBridge.riemann_hypothesis`), and SIDE-explicit-formula compiles
+  that it is equivalent to it (`ch_iff_rh`). The premise is the Hypothesis in the account's own terms; the located statement is the same Hypothesis in Weil's.
+  :1460 | b788 NOT IN [O]`S LIST (source :1460) | Riemann Hypothesis ; theorem | The Spectral Inertness Theorem on the idele classes. Cartan's Theorem B for ℂ. The identification of each class's compiled signature with the
+  constraint a zero of ξ imposes. The statements at the derivative level that Part IV takes up, other than the one at C₁, which is at the tag. And the located statement itself: what is compiled is its equivalence with the Riemann
+  Hypothesis, its instances at the Dirichlet characters, and its detection of the control.
+  :1508 | b788 [O] OTHER (source :1508) | Riemann Hypothesis ; true | The programme made a choice of method, and it shapes this book. A question such as the Riemann Hypothesis can be answered in one word, true or false. An answer of
+  that kind, even a correct one, gives a reader nothing to work with. It does not say which properties of ζ matter, what goes wrong without them, how far a partial result reaches, or how the statement stands to the rest of
+  mathematics.
+  :1510 | b788 [O] EQUIVALENCE (source :1510) | Weil positivity ; equivalent | The account here is built the other way. It sets out the specification whole, examines each instruction by its own condition, and carries the question to
+  a single statement that anyone can check: Weil positivity on classK, compiled as equivalent to the Hypothesis in both directions (§27.3). Locating the question at one checkable statement gives four things a verdict does not.
+  :1512 | b788 NOT IN [O]`S LIST (source :1512) | Riemann Hypothesis, Weil positivity ; equivalent | **A scale.** The inequality can be read by the width of the test function's support (*Weil Positivity Is Equivalent to the Riemann
+  Hypothesis*, C9). The Hypothesis is positivity at every width, so a result at bounded width is a position of its own, and a failure has a size: at the control, test functions of support log 1024 already detect (C14).
+  :1538 | b788 NOT IN [O]`S LIST (source :1538) | RH ; theorem | Each of these contributions stands independently. If the account of RH is rejected, Conservation of Spectra remains a theorem. The experiment at the control remains a
+  controlled experiment. The perpendicular crossing remains compiled, for ξ (riemannXi_crossing) and for completedRiemannZeta₀ (spectral_cannon). The Lean kernel compiles regardless. The SIDE method remains a named and formalized
+  template of argument with 2,300 years of precedent. The Trivium remains a structural observation about σ = 1/2.
+  :1544 | b788 [O] EQUIVALENCE (source :1544) | Riemann Hypothesis, h2_sign, Weil positivity ; equivalent, premise, holds | **The statement.** Weil positivity on classK (`h2_sign`): for every test function k of the class, the
+  arithmetic side of the explicit formula is nonnegative. It is equivalent to the Riemann Hypothesis, and the equivalence is compiled in both directions (`h2_sign_iff_rh`). In the account's own terms the same statement is the
+  premise of the syllogism: at the real part of every nontrivial zero, the Euler balance holds at some prime. That form too is compiled as equivalent to the Hypothesis (`ch_iff_rh`). On the Li coefficients it reads λ_n ≥ 0 for every
+  n, and on the programme's two channels λ_Z(n) ≥ −λ_A(n) for every n.
+  :1548 | b788 [O] EQUIVALENCE (source :1548) | RH ; proved, theorem, equivalent, holds | **Its ancestry.** The channel inequality is not new terrain, and this monograph cites its line: Li (1997) proved λ_n ≥ 0 for all n equivalent
+  to RH; Bombieri and Lagarias (1999) showed that the criterion holds for any multiset of complex numbers that has the two symmetries and a convergence condition, so that it is not specific to zeta functions (their Theorem 1 and
+  Corollary 1); gave the arithmetic formula for λ_n through the Guinand–Weil explicit formula, with one part summed over prime powers and one explicit part (their Theorem 2); showed that a lower bound λ_n ≥ −c(ε)·e^(εn) for every ε
+  > 0 already suffices (their Corollary 1(c)); and related this positivity to Weil's criterion; Oesterlé (unpublished) proved the asymptotic under RH; Voros (2004–06) proved the full dichotomy — RH holds if and only if the
+  coefficients grow tamely as ½·n(log n − 1 + γ − log 2π), and fails if and only if they oscillate with exponentially growing amplitude — established the archimedean channel's asymptotic *unconditionally* to all orders, and computed
+  the detection threshold: an off-line zero at height T registers in the sequence only for n ≳ 2T², so that with the zeros verified on the line to height 3·10¹² (Platt and Trudgian 2021), no computation below n ≈ 10²⁵ can bear on
+  the Hypothesis; Lagarias (2007) bounded the arithmetic channel under GRH. The programme's channel decomposition λ = λ_A + λ_Z, developed independently, reconstructs this line, and its own contribution is scoped accordingly: the
+  additivity of the map, compiled for integer sequences (`lam_add`); the Li coefficients as a finite sum, compiled (`liCoeff_succ_eq_keiperSum`); and the statements at the fixed function Φ below. The measured channels (computed to n
+  = 300 at guaranteed precision) agree between two computations of each channel to hundreds of digits, and the archimedean channel follows Voros's unconditional asymptotic, which calibrates the instrument against a proved theorem.
+  By Voros's threshold these measurements are an instrument and not an argument.
+  :1555 | b788 NOT IN [O]`S LIST (source :1555) | Riemann Hypothesis ; proof, theorem, premise | - *A finite range.* Each zero on the line contributes a nonnegative term to every λ_n (`blTerm_nonneg_of_onLine`). A finite range
+  follows in writing: for T ≥ 14, if every zero to height T is on the line then λ_n > 0 for every n up to T², by a written proof on an explicit count of zeros (*The Residue of the Riemann Hypothesis*, Theorem A). The proof is
+  compiled there on named premises, in SIDE-lv-conservation at `v0.17.0` (`TheoremA.theoremA`; that paper's row F6). The kernel's earlier statement of that shape (`partialPositivity_finiteRange`) is not a derivation: it takes as a
+  premise that the tail is at least minus the sum over the low zeros, which with its decomposition premise is its conclusion (*Balance and Positivity*, §5).
+  :1561 | b788 [O] TITLE (source :1561) | Riemann Hypothesis, Weil positivity ; equivalent, holds | **What stands without it.** The seven-class catalogue's count and its per-class algebra about σ, with Ostrowski's classification of
+  the places of ℚ; the product formula for every nonzero rational; the perpendicular crossing on the line; the five identifications of σ = 1/2, convergent and not independent; the Mellin factorization, the pair, and the coupling
+  ledger at Φ. The companion *Weil Positivity Is Equivalent to the Riemann Hypothesis* lists what else holds without it: the explicit formula itself, λ₁ > 0, and a zero of ζ on the critical line located in Lean by a change of sign.
+  :1659 | b788 [O] EQUIVALENCE (source :1659) | Weil positivity ; theorem, equivalent | The sieve is 2,300 years old. Ostrowski's classification is 110 years old. Tate's thesis is 76 years old. Størmer's theorem is 129 years old.
+  Cartan's Theorem B is 75 years old, and its predecessors reach back 150. Every component theorem of the account predates this programme. What is new is the assembly -- the recognition that these components, placed in the right
+  relation, carry the question to one located statement, Weil positivity on classK, which the kernel proves equivalent to it.
+  :1740 | b788 NOT IN [O]`S LIST (source :1740) | Riemann Hypothesis, h2_sign, Weil positivity ; proved, theorem, equivalent, premise | **The compiled statements** (Part V, Chapter 25). Two kernels carry this monograph. SIDE-
+  explicit-formula compiles the criterion, Weil positivity on classK equivalent to the Riemann Hypothesis in both directions (`h2_sign_iff_rh`), and its detection of the control at −23. SIDE-kernel compiles the method's template;
+  the catalogue's count, its per-class conditions and Ostrowski's theorem as one conjunction (`structural_exhaustiveness_proved`); the product formula; and the perpendicular crossing on the critical line (`spectral_cannon`). The
+  premise of the syllogism is compiled as implying the Hypothesis (`ConservationBridge.riemann_hypothesis`) and as equivalent to it (`ch_iff_rh`): it is the Hypothesis in the account's own terms.
+  :1746 | b788 [O] LOCATED (source :1746) | Riemann Hypothesis ; theorem | The methodology is general. The SIDE framework — exhaustive enumeration certified by a domain completeness theorem, per-class exclusion, inter-class
+  independence — applies to any system that is Determined (fully specified, no free parameters), Symmetric (equipped with a structural involution), and possesses Independent structural constraints. The Riemann zeta function is the
+  formative application. The `SIDESystem` structure of the kernel SIDE-meta, the general form of the Silence Principle compiled as `silence_universal`, and the claim-type classification validated against the test set of *A
+  Methodology for Determined Systems* are components of a research programme that continues beyond this monograph. The companion papers develop individual components; this monograph carries the Riemann Hypothesis to its located
+  statement and presents the method.
+  :1874 | b788 [O] EQUIVALENCE (source :1874) | Riemann Hypothesis, h2_sign, Weil positivity ; equivalent | | K1 | Weil positivity on classK: for every test function k of the class, the arithmetic side of the explicit formula is
+  nonnegative | `SIDEExplicitFormula.B321.h2_sign` (the class: `B321.classK`) | SIDE-explicit-formula v0.47 | `SIDEExplicitFormula/H2Sign.lean` :29 (:24) | definition | definition; the located statement; equivalent to the Riemann
+  Hypothesis by K2; its axioms are not in the print of the build at its tag |
+  :1875 | b788 [O] EQUIVALENCE (source :1875) | Riemann Hypothesis, h2_sign ; equivalent | | K2 | The located statement is equivalent to the Riemann Hypothesis, in both directions, against Mathlib's statement of the Hypothesis |
+  `SIDEExplicitFormula.OnePage.h2_sign_iff_rh`; stated at its source as `B321.h2_sign_iff_rh` | SIDE-explicit-formula v0.47 | `SIDEExplicitFormula/OnePageStatement.lean` :65; `SIDEExplicitFormula/Seam.lean` :101 | DERIVES | derived,
+  with no hypothesis; it is the equivalence, and neither side is asserted |
+  :1877 | b788 [O] EQUIVALENCE (source :1877) | Weil positivity ; proved, holds | | K3 | Weil positivity of a sum of two configurations holds exactly when it holds for each | `SIDEExplicitFormula.Product.productLemma_holds` | SIDE-
+  explicit-formula v0.47 | `SIDEExplicitFormula/Product.lean` :169 | DERIVES | derived, as an equivalence between statements of which neither is proved; the sum's target is defined as the conjunction of the two |
+  :1878 | b788 [O] EQUIVALENCE (source :1878) | Weil positivity ; proved, theorem, holds | | K3 | Weil positivity summed over the characters of a modulus holds exactly when the Hypothesis holds at each character's primitive inducer
+  | `SIDEExplicitFormula.Schema.Family.family_theorem` | SIDE-explicit-formula v0.47 | `SIDEExplicitFormula/Schema/Family.lean` :213 | DERIVES | derived, as an equivalence between statements of which neither is proved |
+  :1879 | b788 [O] EQUIVALENCE (source :1879) | Riemann Hypothesis ; equivalent, premise, holds | | K4 | The premise of the syllogism (at the real part of every nontrivial zero the balance p^(−σ) = p^(−(1−σ)) holds at some prime) is
+  equivalent to the Riemann Hypothesis | `SIDEExplicitFormula.B321.ch_iff_rh` (the premise: `B321.conservationHypothesis`, :33) | SIDE-explicit-formula v0.47 | `SIDEExplicitFormula/H2Bridge.lean` :71 | DERIVES | derived; it shows
+  the premise is the Hypothesis in the account's own terms; its axioms are not in the print of the build at its tag |
+  :1880 | b788 [O] EQUIVALENCE (source :1880) | Riemann Hypothesis ; equivalent, premise | | K5 | The premise of the syllogism implies the Riemann Hypothesis | `ConservationBridge.riemann_hypothesis` (the premise:
+  `ConservationBridge.ConservationHypothesis`) | SIDE-kernel v1.9 | `Bridge/ConservationBridge.lean` :47; the premise at :21 | INTERFACES on the premise named | follows from the premise; by K4 the premise is equivalent to the
+  conclusion, so the row places no zero. Each kernel states the premise over its own definition of a zero's real part |
+  :1881 | b788 [O] EQUIVALENCE (source :1881) | Riemann Hypothesis ; equivalent | | K5a | The kernel's proposition that every nontrivial zero has real part 1/2 is equivalent to the Riemann Hypothesis, and implies it |
+  `techne_kernel_integration.structural_exhaustiveness_iff_rh`; `techne_kernel_integration.rh_from_structural_exhaustiveness` (the proposition: `techne_kernel_integration.StructuralExhaustiveness`, :202) | SIDE-kernel v1.9 |
+  `Kernel/Integration.lean` :236; :207 | DERIVES | derived. The proposition named `StructuralExhaustiveness` in this namespace is the Hypothesis in the kernel's own terms; it is not the conjunction of T9, which carries the same
+  short name in the root namespace |
+  :1949 | b788 [O] EQUIVALENCE (source :1949) | Riemann Hypothesis ; equivalent | | S11 | λ_n ≥ 0 for every n if and only if the Riemann Hypothesis | `SIDEExplicitFormula.LiCriterionBridge.li_nonneg_iff_rh` | SIDE-explicit-formula
+  v0.47 | `SIDEExplicitFormula/LiCriterionBridge.lean` :179 | DERIVES | derived; equivalent to the Hypothesis, in Li's form, against Mathlib's `RiemannHypothesis` |
+  :1950 | b788 [O] EQUIVALENCE (source :1950) | Riemann Hypothesis ; equivalent | | S12 | Every limit of the explicit formula's arithmetic side along the symmetric family has nonnegative real part, for every n, if and only if the
+  Riemann Hypothesis | `SIDEExplicitFormula.LiCriterionBridge.arith_limit_nonneg_iff_rh` | SIDE-explicit-formula v0.47 | `SIDEExplicitFormula/LiCriterionBridge.lean` :191 | DERIVES | derived; equivalent to the Hypothesis, in the
+  Bombieri–Lagarias form |
+  :1998 | b788 [O] CONDITIONAL (source :1998) | Riemann Hypothesis ; proved, holds | | N17 | If every nontrivial zero is simple, the Riemann Hypothesis holds | Chapters 21, 22 | not proved. The chain from simplicity reaches the
+  crossing and the departure from the line, and no link runs from the absence of folds to the zeros off the line |
+  :2003 | b788 [O] CONDITIONAL (source :2003) | Riemann Hypothesis ; conditional | | N22 | No Landau–Siegel zeros | §20.4 | a consequence of the Generalized Riemann Hypothesis for Dirichlet characters, and conditional on it |
+  :2043 | b788 NOT IN [O]`S LIST (source :2043) | Riemann Hypothesis, h2_sign, Weil positivity ; proof, theorem, equivalent, premise, holds | **The edition called the account a proof; the account locates the Hypothesis at one
+  statement.** The deposited edition headed its central statement "Theorem (Riemann's Theorem)", spoke throughout of "the proof", and in the same pages named one premise on which the syllogism rests (its §27.3). That premise is
+  equivalent to the Riemann Hypothesis: the kernel compiles the equivalence in the account's own terms (`ch_iff_rh`) and in Weil's (`h2_sign_iff_rh`). What the monograph establishes is that the catalogue of mechanisms leaves out no
+  source, each stage at its standing (a theorem at the interfaces and for the places, an argument at the other steps), and that no class of it couples the two conditions a zero off the line requires; the step from the classes to the
+  zeros is the located statement, Weil positivity on classK. The same holds at each primitive Dirichlet character other than the trivial one: Chapter 20's "Theorem (GRH)" carries the Generalized Hypothesis to the located statement
+  at that character, and the absence of Landau–Siegel zeros is a consequence of the Generalized Hypothesis and not a result.
+  :2053 | b788 [O] OTHER (source :2053) | Weil positivity ; proved, conditional, premise | **Simplicity is a named premise, and the edition called it proved.** The edition said that Part IV proves the Hypothesis from simplicity and
+  that simplicity itself is proved "by the same logic", listing "100% simple (structural)" beside the proportion and the statistical prediction. The conditional from simplicity to the Hypothesis is not proved: the chain reaches the
+  perpendicular crossing and the departure from the line, and the fold criterion runs from a fold to a zero off the line and not back. The Hypothesis implies that R-curves do not fold. The statements at the derivative level are made
+  class by class, and their joint step is the simplicity statement, a named premise. Within the kernel's schema, Weil positivity does not imply simplicity; this is compiled.
+  :2069 | b788 NOT IN [O]`S LIST (source :2069) | Riemann Hypothesis ; theorem | **The title.** The deposited edition's file is titled "The Third Identity Element and Riemann's Theorem", beneath the series title; its record has
+  carried the title "A Place To Stand: the SIDE reduction of the Riemann Hypothesis to a single located clause" since 23 September 2026. This edition is *A Place to Stand: Zeta Mechanics*.
+  :2071 | b788 [O] LOCATED (source :2071) | Weil positivity ; open, premise | **The names.** "The one open premise", "the arithmetic clause" and "the open clause h2" of the edition are the located statement, Weil positivity on
+  classK. "The geometric clause" is the simplicity statement. The registers of the premise, listed in the edition's §27.3, are no longer used; §27.3 states the located statement, its ancestry and what is compiled beside it.
+  :2091 | b788 [O] EQUIVALENCE (source :2091) | RH ; proof, theorem, equivalent | **Proof architecture corrections.** Thom transversality removed from the account's logical spine (retained only as Closure 5 in §18). The count n₃ = 2
+  is compiled (`output_stage_card`), with two of its three classical supports from Mathlib: an analytic function is smooth, and the identity theorem. The third, Cartan's Theorem B for ℂ, is classical and is not yet in the kernel.
+  GRH scope limited explicitly to primitive Dirichlet characters (§20.5). The "RH if and only if simplicity" overclaim corrected: the account is carried to its located statement, which is equivalent to RH, and simplicity is a
+  separate located statement (simplicity_iff), not carried by positivity within the schema (positivity_not_imp_simplicity), and not an equivalent of RH.
+  :2147 | b788 [O] EQUIVALENCE (source :2147) | Riemann Hypothesis, Weil positivity ; equivalent | **Located statement** — The one statement to which the account of this monograph is carried: Weil positivity on classK. It is the
+  step from the mechanism classes to the zeros of ξ, and it is compiled as equivalent to the Riemann Hypothesis (§27.3).
+  :2161 | b788 [O] EQUIVALENCE (source :2161) | Riemann Hypothesis ; equivalent, premise, holds | **Premise of the syllogism** — At the real part of every nontrivial zero, the balance equation holds at some prime. Compiled as
+  implying the Riemann Hypothesis and as equivalent to it (`ch_iff_rh`); it is the Hypothesis in the account's own terms. Its Lean name is `ConservationHypothesis`.
+  :2278 | b788 NOT IN [O]`S LIST (source :2278) | Riemann Hypothesis ; theorem, true | Platt, D.J. and Trudgian, T.S. (2021). The Riemann hypothesis is true up to 3·10¹². *Bull. London Math. Soc.* 53, 792–797. Read at text,
+  arXiv:2004.09765v1: Theorem 1.
+  :2292 | b788 NOT IN [O]`S LIST (source :2292) | Riemann Hypothesis ; proof | Spigler, R. (2025). Another proof of the validity of Keiper–Li's criterion to prove the Riemann hypothesis. *Integral Transforms and Special Functions*.
+  Read whole, at the text of the author's file.
+
+## THE LINES KEPT BY [O](2) (0): none
+## THE LINES BEYOND THE LIST BESIDE (0): none
+## THE LIST BESIDE`S LINES THIS EDITION`S LIST NO LONGER HOLDS (0): none
+
+## THE CONTROLS
+  AS WANTED [O](2) PLANTED: a line changed by one key T- alone keeps its class, the key named
+  AS WANTED [O](2) PLANTED: a line changed by a key T- and one word beside it is not kept
+  AS WANTED [O](2) PLANTED: a line changed by two keys, T- and N-, alone keeps its class, both named
+  AS WANTED [O](2) PLANTED: an unchanged line is not read by the rule
+  AS WANTED THE READING PLANTED: a line with a term and a word listed, a line with the term alone not
+
+### ### **THE ORDER AT APTS (CONTROL): THE EDITION`S LIST 70 LINES (b788 NOT IN [O]`S LIST 14, b788 [O] CONDITIONAL 7, b788 [O] EQUIVALENCE 39, b788 [O] LOCATED 5, b788 [O] OTHER 4, b788 [O] TITLE 1) ; KEPT BY [O](2) 0 ; BEYOND 0 ; NO LONGER HELD 0 ; APART FROM THE CRITERION PAPER: - ; THE CONTROL AS WANTED: 0 LINE(S) BEYOND b788`S LIST ; CONTROLS 5 OF 5 AS WANTED ; THE SEAT CLASSES NO LINE.**

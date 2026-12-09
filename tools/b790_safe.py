@@ -77,6 +77,21 @@ WORDS = {
     # ### data/b790_put_1.json, asked at 13:54:26Z and answered at 14:50:39Z, banked by fold.py record answers in data/b790_author_answers.txt
     # ### (:7); the needle is the question's last words and the answer, read once
     'ARITY': (ANSWERS, 'data/b790_put_1.json', 'Does it enter the gated repository?"="Enter v1.3, items carried"', '(6)(c)'),
+    # ### EPS, INV, US, SI: the author's answers to the four questions of the gates that printed an item, put at 2026-12-09T15:15:39Z by
+    # ### data/b790_put_2.json, asked at 15:15:58Z and answered at 15:20:10Z, banked in data/b790_author_answers.txt (:28); each needle the
+    # ### question's last words and its answer, read once; the question carrying it found among the four by its needle and the paper's title
+    'EPS': (ANSWERS, 'data/b790_put_2.json', 'Does v1.5 enter in v1.4\'s place?"="Enter, figures carried"', '(6)(c)'),
+    'INV': (ANSWERS, 'data/b790_put_2.json', '(Type another class under Other.)"="Enter, :28 OTHER"', '(6)(c)'),
+    'US': (ANSWERS, 'data/b790_put_2.json', '(Type another class under Other.)"="Enter, :268 OTHER"', '(6)(c)'),
+    'SI': (ANSWERS, 'data/b790_put_2.json', 'Does v3.2 enter in v3.1\'s place?"="Enter v3.2, :61 placed"', '(6)(c)'),
+    # ### APTS, PAIR, OPP, BAL, LEVEL, SIMP: the author's answer to (6)(c)'s one question for the six gates with no item, put at 15:21:00Z by
+    # ### data/b790_put_3.json, asked at 15:21:07Z and answered at 15:22:40Z, banked in data/b790_author_answers.txt (:37); one needle for six
+    'APTS': (ANSWERS, 'data/b790_put_3.json', '(To hold some back, name them under Other.)"="All six enter"', '(6)(c)'),
+    'PAIR': (ANSWERS, 'data/b790_put_3.json', '(To hold some back, name them under Other.)"="All six enter"', '(6)(c)'),
+    'OPP': (ANSWERS, 'data/b790_put_3.json', '(To hold some back, name them under Other.)"="All six enter"', '(6)(c)'),
+    'BAL': (ANSWERS, 'data/b790_put_3.json', '(To hold some back, name them under Other.)"="All six enter"', '(6)(c)'),
+    'LEVEL': (ANSWERS, 'data/b790_put_3.json', '(To hold some back, name them under Other.)"="All six enter"', '(6)(c)'),
+    'SIMP': (ANSWERS, 'data/b790_put_3.json', '(To hold some back, name them under Other.)"="All six enter"', '(6)(c)'),
 }
 # ### a word typed by the author in place of a menu's answer: none at this act yet; '_T' is the planted control's alone (selftest (24))
 TYPED = {'_T': ('The Residue v2.7', 'The Residue of the Riemann Hypothesis, v2.7')}
@@ -99,7 +114,7 @@ def typed_ok(k, text=None, q=None):
     return TYPED[k][1] in q and ' '.join(t.split()).count(TYPED[k][0]) == 1
 STANDING_KEYS = ()   # ### no word for gates ahead stands at this act: each key enters on the answer to its own question
 STALE_WORD = "The author's word for a clean gate"   # ### carried from b782: the word of 3 December 16:48 is not used at this act either
-PLACED = {}   # ### no placing: each of the eleven editions is screened at its stage with no lift, as every paper is (selftest (21))
+PLACED = {'SI': (61, ['id4'])}   # ### one placing: the author's answer at gate 11 (data/b790_put_2.json, its fourth question, "Enter v3.2, :61 placed"), for v3.2 alone, the line v3.1 carried on b779's word; every other edition screened with no lift (selftest (13), (21))
 ORDER = GT.ORDER
 TITLES = dict(GT.TITLES)
 EDITIONS = dict(GT.EDITIONS)
@@ -585,8 +600,9 @@ def selftest(*a):
     case('(12) PLANTED: a gate bank not written refused', lambda: refused(lambda: gate_edition('NONE'), 'NOT WRITTEN'))
     I = BG.KT.ids()
     acct = [x for x in I if x][0] if any(I) else None
-    case('(13) no placing in this act: PLACED empty; each identifier the keys tool reads, planted in a one-line text, refused for every key',
-         lambda: PLACED == {} and acct is not None and all(ids_screen(k, 'x %s y' % x) != [] for k in ORDER for x in I if x))
+    case('(13) one placing in this act, SI :61 the kind id4 on the author`s word at gate 11; each identifier the keys tool reads, planted in a '
+         'one-line text, refused for every key',
+         lambda: PLACED == {'SI': (61, ['id4'])} and acct is not None and all(ids_screen(k, 'x %s y' % x) != [] for k in ORDER for x in I if x))
     case('(14) the word of 3 December 16:48 is not used: no key`s needle carries it; a planted word in its shape, and a planted answer under '
          'clause (6)(d) of b782, each refused',
          lambda: not any(STALE_WORD in WORDS[k][2] for k in WORDS)
@@ -650,9 +666,11 @@ def selftest(*a):
         M = list(SL)
         M[n - 1] = M[n - 1] + ' ' + s
         return NL.join(M)
-    case('(21) no placing: each of the eleven editions at the papers` HEAD read, none empty, each carrying no identifier kind, the screen passing '
-         'each with no lift', lambda: all(b for b in blobs6) and all(BG.ids_hit(b.decode('utf-8')) == [] and ids_screen(k, b.decode('utf-8')) == []
-                                                                  for k, b in zip(ORDER, blobs6)))
+    case('(21) each of the eleven editions at the papers` HEAD read, none empty, the screen passing each: the ten unplaced carrying no identifier '
+         'kind with no lift, SI carrying its placed kind at :61 alone; SI with no lift refused',
+         lambda: all(b for b in blobs6) and all(ids_screen(k, b.decode('utf-8')) == [] for k, b in zip(ORDER, blobs6))
+         and all(BG.ids_hit(b.decode('utf-8')) == [] for k, b in zip(ORDER, blobs6) if k not in PLACED)
+         and ids_screen('SI', blobs6[ORDER.index('SI')].decode('utf-8'), placed=()) != [])
     case('(22) PLANTED: each identifier the keys tool reads, set at ARITY`s :64 and at its last line, refused',
          lambda: all(ids_screen('ARITY', plant(64, x)) != [] and ids_screen('ARITY', plant(len(SL), x)) != [] for x in I if x))
 
@@ -663,8 +681,12 @@ def selftest(*a):
         if not os.path.isfile(cp):
             return False
         q = json.load(io.open(cp, encoding='utf-8'))['questions']
-        return len(q) == 1 and WORDS[k][2].split('"="')[0] in q[0]['question'] and TITLES[k].split(':')[0][:30] in q[0]['question']
-    case('(23) each key in WORDS carried by its composer question: one question, holding the needle`s question and the paper`s title; no needle '
+
+        def plain(s):   # ### the composer's questions write the minus sign and ξ in ASCII
+            return s.replace('−', '-').replace('ξ', 'xi')
+        return len([x for x in q if WORDS[k][2].split('"="')[0] in x['question']
+                    and plain(TITLES[k].split(':')[0][:30]) in plain(x['question'])]) == 1
+    case('(23) each key in WORDS carried by its composer question: one question of its bank, holding the needle`s question and the paper`s title; no needle '
          'carries "Do not enter" or "Stay out" (keys now: %s)' % (', '.join(k for k in ORDER if k in WORDS) or 'none'),
          lambda: all(carried(k) for k in WORDS) and not any('Do not enter' in WORDS[k][2] or 'Stay out' in WORDS[k][2] for k in WORDS))
     case('(24) PLANTED, a typed word: a word naming the paper once and a question naming it enter; a word without the name, one naming it twice, '

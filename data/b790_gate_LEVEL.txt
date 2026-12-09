@@ -1,0 +1,211 @@
+b790 -- (S)(3) THE GATE, LINES (a) TO (e), FOR LEVEL (The Level Curves of the Real Part of ξ, phase1.5/rcurve/R_CURVE_CRITERION_v1_0_2.md) at 2026-12-09T15:11:26Z, by tools/b790_gate.py through tools/b775_gate.py`s readers
+### the edition: phase1.5/rcurve/R_CURVE_CRITERION_v1_0_2.md, 18965 bytes, sha256 8d98b8ecd4e98ac5, at the papers` HEAD ab7fd8d3, equal to its working file and to the editions bank`s edition after (6)
+### line (c)`s matcher, two versions, each yield printed: b775`s PART_RX (tools/b775_gate.py :59), READ AT AN ABSTRACT: DOES NOT PASS 0 ; b776`s, a numbered table added as a part named beside an abstract, READ AT AN ABSTRACT: DOES NOT PASS 0 ; entries 4 and 4 ; entries whose kind moves 0
+### line (b)`s reach column, two readings, each yield printed: b775`s, by its text`s key and the row`s line in its edition (tools/b775_gate.py :180, :194), NOT IN THE REACH BANK 12 ; b776`s, by the declaration`s kernel, tag and full name in b775`s reach bank (relay data/b775_reach.json, any text`s entry), FOUND 12 ; b775`s text of this paper P16
+
+## (a) STANDARD
+  the title: The Level Curves of the Real Part of ξ: the Geometric Path to the Line, One Zero on Each Arc, and Where the Hadamard Sum Stops
+  the head, for the read:
+    :1 # The Level Curves of the Real Part of ξ: the Geometric Path to the Line, One Zero on Each Arc, and Where the Hadamard Sum Stops
+    :3 SIDE Door research laboratory
+    :5 v1.0.2, 2026-12-09
+    :7 *What the level curves of Re ξ say about the zeros with no premise, what they say under the Riemann Hypothesis, and the exact place at which this path to the critical line stops.*
+    :9 ---
+    :11 **Summary.** Write ξ(s) = ½ s(s − 1) π^(−s/2) Γ(s/2) ζ(s). The set where Re ξ vanishes is a family of curves in the plane. Three facts about them hold with no premise. Along any smooth arc of such a curve, Im ξ is strict
+    :13 The path stops at a place that can be named. The logarithmic derivative ξ′/ξ is the sum over the zeros of 1/(s − ρ) and contains nothing else; its real part is positive throughout σ > 1/2 exactly when every zero is on th
+  the back matter`s headings: :116 Correspondence ; :134 Statements with no Lean statement ; :145 For readers of the edition of 1 October 2026 ; :159 Glossary ; :171 References
+  canon XXIV`s order: HOLDS ; present CORRESPONDENCE :116, ERRATA :145, GLOSSARY :159, REFERENCES :171 ; absent none
+  the back matter`s sections in other words than the canon`s, for the read: :145 For readers of the edition of 1 October 2026
+  appendices none (before the Correspondence) ; Placement none (in the back matter) ; the contribution statement LAST
+  tables in the seven fixed columns 1 ; tables naming a Declaration in another form 0 []
+  banned stems outside the references 0
+  headings with a numeral or a number word, for the read: 4
+    :1 The Level Curves of the Real Part of ξ: the Geometric Path to the Line, One Zero on Each Arc, and Where the Hadamard Sum Stops
+    :25 One zero on each smooth arc
+    :50 Two formulas along an arc
+    :145 For readers of the edition of 1 October 2026
+
+## (b) STATEMENTS
+  :122 X1 | claim: ξ is real on the critical line | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Crossing.riemannXi_im_eq_zero` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Crossing.lean :190 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem riemannXi_im_eq_zero (t : ℝ) : (LiCriterion.riemannXi (linePt t)).im = 0 :=
+  :123 X2 | claim: ξ′ has real part zero at every point of the line | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Crossing.riemannXi_deriv_re_eq_zero` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Crossing.lean :194 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem riemannXi_deriv_re_eq_zero (t : ℝ) : (deriv LiCriterion.riemannXi (linePt t)).re = 0 :=
+  :124 X3 | claim: Where ξ′ ≠ 0 on the line, the two gradients are nonzero and perpendicular | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Crossing.riemannXi_crossing` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Crossing.lean :202 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem riemannXi_crossing {t : ℝ} (hs : deriv LiCriterion.riemannXi (linePt t) ≠ 0) :
+      |     gradRe (deriv LiCriterion.riemannXi (linePt t)) ≠ (0, 0) ∧
+      |     gradIm (deriv LiCriterion.riemannXi (linePt t)) ≠ (0, 0) ∧
+      |     (gradRe (deriv LiCriterion.riemannXi (linePt t))).1 * (gradIm (deriv LiCriterion.riemannXi (linePt t))).1 +
+      |       (gradRe (deriv LiCriterion.riemannXi (linePt t))).2 * (gradIm (deriv LiCriterion.riemannXi (linePt t))).2 = 0 :=
+  :125 X4 | claim: Where ξ′ = 0 on the line, both gradients vanish | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Crossing.riemannXi_degenerate` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Crossing.lean :211 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem riemannXi_degenerate {t : ℝ} (hm : deriv LiCriterion.riemannXi (linePt t) = 0) :
+      |     gradRe (deriv LiCriterion.riemannXi (linePt t)) = (0, 0) ∧
+      |     gradIm (deriv LiCriterion.riemannXi (linePt t)) = (0, 0) :=
+  :126 R1 | claim: α²/β + β = (α² + β²)/β for β ≠ 0 | grade: DERIVES, of the algebraic step | status: derived; an identity of real numbers
+    principal `SIDERCurve.monotonicity_formula` at SIDE-rcurve v0.1.1 (54c90407), A TAG, ON MAIN ; SIDERCurve/Criterion.lean :32 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the axiom print at e3df866, relay data/b691_axioms_SIDE-rcurve_after.txt whole, tied to v0.1.1 (54c90407) by b691: data/b691_registration_2026-10-19.txt :39, data/b691_closing.txt :215
+      | theorem monotonicity_formula (α β : ℝ) (hβ : β ≠ 0) :
+      |     α ^ 2 / β + β = (α ^ 2 + β ^ 2) / β :=
+  :127 R2 | claim: The real part of (α + iβ)/(iV) is β/V | grade: DERIVES, of the algebraic step | status: derived; an identity of complex numbers
+    principal `SIDERCurve.beta_V_re` at SIDE-rcurve v0.1.1 (54c90407), A TAG, ON MAIN ; SIDERCurve/Criterion.lean :37 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the axiom print at e3df866, relay data/b691_axioms_SIDE-rcurve_after.txt whole, tied to v0.1.1 (54c90407) by b691: data/b691_registration_2026-10-19.txt :39, data/b691_closing.txt :215
+      | theorem beta_V_re (α β V : ℝ) (hV : V ≠ 0) :
+      |     ((↑α + ↑β * Complex.I) / (↑V * Complex.I)).re = β / V :=
+  :128 H1 | claim: No rule respecting what the Hadamard product shows decides whether every zero is on the line | grade: DERIVES, of a statement about a model of two configurations | status: derived in the model; that the model is the Hadamard class's is on the page
+    principal `Voice7Witness.hadamard_does_not_enforce_online` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Kernel/Voice7Witness.lean :136 ; the reach: FOUND 
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem hadamard_does_not_enforce_online :
+      |     ¬ ∃ D : Config → Prop, RespectsI hadIndist D ∧ ∀ z, D z ↔ allOnLine z :=
+  :129 C1 | claim: The control's entire completed function has both symmetries, and Theorems 2 and 3 hold for it | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Crossing.xiQ_lineSymmetric` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Crossing.lean :323 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem xiQ_lineSymmetric : LineSymmetric xiQ :=
+    principal `SIDEExplicitFormula.Crossing.xiQ_crossing` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Crossing.lean :335 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem xiQ_crossing {t : ℝ} (hs : deriv xiQ (linePt t) ≠ 0) :
+      |     gradRe (deriv xiQ (linePt t)) ≠ (0, 0) ∧ gradIm (deriv xiQ (linePt t)) ≠ (0, 0) ∧
+      |     (gradRe (deriv xiQ (linePt t))).1 * (gradIm (deriv xiQ (linePt t))).1 +
+      |       (gradRe (deriv xiQ (linePt t))).2 * (gradIm (deriv xiQ (linePt t))).2 = 0 :=
+  :130 C2 | claim: The control has a zero off the line, in a stated box | grade: DERIVES | status: detected at the control
+    principal `SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero_located` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/OffZero/Located.lean :25 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_offline_zero_located :
+      |     ∃ ρ ∈ zqZeroConfig.carrier, x0 ≤ ρ.re ∧ ρ.re ≤ x1 ∧ y0 ≤ ρ.im ∧ ρ.im ≤ y1 :=
+  :131 S1 | claim: A zero off the line of a function with both symmetries has a mirror partner distinct from it | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Crossing.LineSymmetric.off_line_pair` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/CrossingStability.lean :75 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem LineSymmetric.off_line_pair (h : LineSymmetric f) {s : ℂ} (hs : f s = 0) (hoff : s.re ≠ 1 / 2) :
+      |     reflectLine s ≠ s ∧ f (reflectLine s) = 0 :=
+  :132 S2 | claim: In a family with both symmetries, each zero near a simple zero on the line is on the line | grade: DERIVES, on its stated hypotheses: the family continuously differentiable near the point, and the derivative in s invertible there | status: derived; a statement about families, none about ζ
+    principal `SIDEExplicitFormula.Crossing.zeros_near_simple_zero_on_line` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/CrossingStability.lean :145 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zeros_near_simple_zero_on_line {G : ℝ × ℂ → ℂ}
+      |     (hsym : ∀ lam, LineSymmetric (fun s => G (lam, s))) {lam0 t : ℝ}
+      |     (hG : ContDiffAt ℝ 1 G (lam0, linePt t)) (hzero : G (lam0, linePt t) = 0)
+      |     (hinv : (fderiv ℝ G (lam0, linePt t) ∘L ContinuousLinearMap.inr ℝ ℝ ℂ).IsInvertible) :
+      |     ∀ᶠ v in 𝓝 (lam0, linePt t), G v = 0 → v.2.re = 1 / 2 :=
+
+## (b) BESIDE IT ((R400)(6)(a)): THE BUILDER IN ITS CHECK MODE BEFORE ANY QUESTION, relay data/b790_builder_check_LEVEL.txt, its foot: ### ### **THE BUILDER IN ITS CHECK MODE FOR LEVEL: THE POSITIVE CONTROL AS WANTED ; THE FIRING CONTROL AS WANTED ; THE EDITION REFUSED 0, THE GATE GOES ON ; IN ITS PREDECESSOR`S PLACE REFUSED 0 ; NOTE LINES 0 ; NOTHING WRITTEN BUT THIS BANK.**
+## (c) SOURCES, for the read
+  :173 CITED THROUGH A PAPER READ | A. Hinkkanen, *On functions of bounded type*, Complex Variables Theory Appl. 34 (1997); cited through Lagarias's paper and not read.
+      :173 cited through Lagarias's paper and not read.
+  :174 A LINE SAYS WHERE IT WAS READ | J. C. Lagarias, *On a positivity property of the Riemann ξ-function*, Acta Arithmetica 89 (1999), 217–234.
+      :140 known and cited (Lagarias 1999, Theorem 1.1, read at the revision of 5 October 1998 of his paper);
+  :175 NOT READ AT CONTENT, BY THE BIBLIOGRAPHY | A. Speiser, *Geometrisches zur Riemannschen Zetafunktion*, Mathematische Annalen 110 (1934), 514–521.
+      BIBLIOGRAPHY.md: | `1904.03123` | R. Garunkštis, Zeros of the extended Selberg class zeta-functions and of their derivatives, arXiv:1904.03123v2 (30 October 2019), 12 pages | `READ-AT-CONTENT` — the abstract and the Introduction read at text by the seat on 9 December from the author’s PDF, by its text layer at pp. 1
+  :176 TITLES IN ITALICS, NO AUTHOR NAMED | *A Place to Stand*; *Weil Positivity Is Equivalent to the Riemann Hypothesis*; *The Control at Discriminant −23*; *Simplicity of Riemann Zeros*; *The Unconditional Surround of ξ*: companion papers, cited by title.
+
+## (c) BESIDE IT ((R400)(2)(u), b790`s gate reads, the reference tool run as b782`s (7) ran it): THE PAPER`S SECTION OF tools/b790_refcompare.py`S BANK, relay data/b790_refcompare.txt (59696 bytes, sha256 21e891db49ad3956), whole; no map of (R387), (R388) or (R390) holds a line for this paper, so each line reads NOT IN THE MAP; a line NOT IN THE MAP is read by the seat`s hand against BIBLIOGRAPHY.md and the source banks; [W10]`s lines are not items; [W11]`s are printed once
+  | ## R_CURVE_CRITERION v1.0.2 (phase1.5/rcurve/R_CURVE_CRITERION_v1_0_2.md, its References from :171, the body to :115): ROWS 4 ; AGREES 0 ; DIFFERS 0 ; NOT IN THE MAP 4
+  |   :173 A. Hinkkanen, *On functions of bounded type*, Complex | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :174 J. C. Lagarias, *On a positivity property of | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :175 A. Speiser, *Geometrisches zur Riemannschen Zetafunktion*, Mathematische Annalen | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :176 *A Place to Stand*; *Weil Positivity Is Equivalent | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   THE WORKS THE BODY NAMES (2; with no reference line 0) ; THE MATCHERS` YIELD: version 1 (one or two names beside a year, a possessive with a year, an arXiv number) 2, with no reference line 0 ; version 2 (and lists with particles, each name alone, works by a possessive, lists with no year) 2, with no reference line 0:
+  |     :76 Lagarias 1999 -- HAS A LINE AT :174 [v1]
+  |     :78 Hinkkanen 1997 -- HAS A LINE AT :173 [v1]
+  |   [W10] THE REFERENCE LINES NONE OF WHOSE BODY LINES NAMES ALL THEIR AUTHORS (1), each line existing, NOT ITEMS:
+  |     :175 A. Speiser, *Geometrisches zur Riemannschen Zetafunktion*,
+  |   [W11] THE LINES "Not read; named for the history" (0)
+  line (c)`s entries of a kind that says neither where it was read nor the paper read, for the read: 2 ; :175 NOT READ AT CONTENT, BY THE BIBLIOGRAPHY ; :176 TITLES IN ITALICS, NO AUTHOR NAMED
+## (d) THE SUMMARY (b782`s line (d), carried): :11-:13, POINTERS 2, each beside the edition`s heading of that number and its span, for the seat`s read of whether the text bears each out (a pointer struck is printed by the seat)
+    :11 Chapter 16 | A CHAPTER, NOT A SECTION OF THIS EDITION: for the read of the work it names | These are the geometry of two of the mechanism classes of the specification of ξ, the Cauchy–Riemann class and the Hadamard class, and together they are one of the five paths by which the line σ = 1/2 is singled out (*A Place to Stand*, Chapter 16).
+    :13 §8 | §8 -> :96 Where the path stops, and why (to :107) | That sum records where the zeros are and does not place them: the same geometry holds for the control at −23, the zeta function of the principal form x² + xy + 6y², which has a zero off the line (§8).
+## (e) MUTUAL LIGHT: banked for the read, relay data/b790_sweep_LEVEL.txt; the papers inside at the clone`s 457da0a5, its own earlier edition (R_CURVE_CRITERION_v1_0_1.md) set apart: *A Place to Stand* ; *Balance and Positivity: What the Euler Product's Symmetry Gives and What the Explicit Formula Asks* ; *Exhaustive Enumeration as a Mathematical Method* ; *Index Arity at the Critical Line* ; *Invariance Barriers in Analytic Number Theory* ; *Weil positivity is equivalent to the Riemann Hypothesis: the criterion compiled in Lean, with a control it detects* ; *Paths to the critical line* ; *Simplicity of Riemann Zeros* ; *The Instructions in the Specification of ξ(s), Stage by Stage: Which Structures Bear on the Zeros and the Condition Each Carries* ; *The Silence of Foundations* ; *Spectral Inertness of the Product Formula* ; *The Control at Discriminant −23: the Zeta Function of the Principal Form x² + xy + 6y²* ; *The Residue of the Riemann Hypothesis* ; *The Pair {2, 3} and the Seven Quadratic Fields of Conductor Dividing 24* ; *The Unconditional Surround of ξ* ; *The Third Identity Element of Arithmetic* ; *Which Structure Confines the Zeros? The Euler Product, the Class Zeta Functions at Class Numbers 2 and 3, and the Weil Form Beside the Dedekind Zeta* ; its verdict: THE SWEEP FOR TEXT LEVEL: PAPERS INSIDE 17 ; (i) DECLARATIONS BOTH CITE 18 ; (ii) POINTERS 18 (THE SECTION BENEATH NAMED 6, BY WORDS SHARED 9, THE HEAD 3) ; (iii) TERMS IN BOTH 10, NEAR 0 ; (iv) SENTENCES MATCHED 1 OF 203, CLAIMS MET 1 OF 16 ; THE ENTERING PAPER`S ROWS REFUSED 0 ; IT DECIDES NOTHING
+  b782`s (6)(b), carried: THE SWEEP`S SECTION AGAINST A PLACE TO STAND v7.3 (A_Place_to_Stand_v7_3.md), whole, 64 lines, for the read of each line that sets a sentence of this edition beside one of the monograph`s: where the two differ it is printed with both sentences, and it does not hold the edition back if the edition`s sentence is the one a compiled statement or a read source carries; the closing lists each such line for the monograph`s next edition
+  | ## AGAINST *A Place to Stand*
+  | ### (i) declarations cited by both: 3 (the entering cites 12, this paper 88)
+  |   `SIDEExplicitFormula.Crossing.riemannXi_crossing` at SIDE-explicit-formula
+  |     E :124 X3 at v0.47 | claim: Where ξ′ ≠ 0 on the line, the two gradients are nonzero and perpendicular | grade: DERIVES | status: derived
+  |     P :1932 L2b at v0.47 | claim: The same for ξ: ξ′ has real part zero at every point of the critical line, and where it does not vanish the gradients of Re ξ and Im ξ are nonzero and perpendicular | grade: DERIVES | status: derived. A fact on the line; it places no zero
+  |   `SIDEExplicitFormula.Crossing.riemannXi_deriv_re_eq_zero` at SIDE-explicit-formula
+  |     E :123 X2 at v0.47 | claim: ξ′ has real part zero at every point of the line | grade: DERIVES | status: derived
+  |     P :1932 L2b at v0.47 | claim: The same for ξ: ξ′ has real part zero at every point of the critical line, and where it does not vanish the gradients of Re ξ and Im ξ are nonzero and perpendicular | grade: DERIVES | status: derived. A fact on the line; it places no zero
+  |   `Voice7Witness.hadamard_does_not_enforce_online` at SIDE-kernel
+  |     E :128 H1 at v1.9 | claim: No rule respecting what the Hadamard product shows decides whether every zero is on the line | grade: DERIVES, of a statement about a model of two configurations | status: derived in the model; that the model is the Hadamard class's is on the page
+  |     P :1907 T8 at v1.9 | claim: C₇: in a model of two configurations that share the Hadamard product and the functional equation, one with every zero on the line and one of Epstein type, no rule that respects what they share decides whether every zero is on the line | grade: DERIVES of a model statement | status: derived in the model. That the configuration of Epstein type has a zero off the line is entered in the model as a datum; it is classical, and compiled at the control in another kernel (K8)
+  | ### (ii) pointers: the entering to this paper 6 ; this paper to the entering 3
+  |   E -> P, at (the head): These are the geometry of two of the mechanism classes of the specification of ξ, the Cauchy–Riemann class and the Hadamard class, and together they are one of the five paths by which the line σ = 1/2 is singled out (*A Place to Stand*, Chapter 16).
+  |       beneath, the section of the paper pointed to, NAMED (Chapter 16): 16.1 The √ Mechanism (Archimedean)
+  |       | :886 n² → θ(τ) → Poisson summation → θ(−1/τ) = √(−iτ) · θ(τ) → functional equation ξ(s) = ξ(1−s) → ξ(1/2 + it) ∈ ℝ.
+  |       | :888 Uses: continuous structure, Fourier analysis, the Gaussian integral.
+  |       | :889 Knows nothing of: primes individually, Frobenius equations, character sums, level-set geometry.
+  |   E -> P, at 6. What this path identifies, and what it reads: A path, in the sense of *A Place to Stand*, is a line of classical mathematics that singles out σ = 1/2 from its own premises.
+  |       beneath, the section of the paper pointed to, BY WORDS SHARED (6: classical, line, mathematics, path, premises, singles): 15.7 What Certifies Each Component
+  |       | :862 Each component of the formation rests on a classification theorem or structural fact from standard mathematics. The interface count and the count of the kinds of place rest on a theorem alone. The global step of the transformation stage, the output stage and the primitive stage add an argument of th...
+  |       | :864 | Component | Domain Ostrowski | Source |
+  |       | :865 |:---|:---|:---|
+  |   E -> P, at 8. Where the path stops, and why: That step uses every instruction together, and in the account of *A Place to Stand* it is Weil positivity on the class of test functions classK, compiled as equivalent to the Hypothesis (*Weil Positivity Is Equivalent to the Riemann Hypothesis*).
+  |       beneath, the section of the paper pointed to, BY WORDS SHARED (13: account, class, classk, compiled, equivalent, functions, hypothesis, positivity): 19.1 The Account
+  |       | :1017 **The statement (the Riemann Hypothesis).** All nontrivial zeros of ζ(s) lie on the critical line Re(s) = 1/2. **The criterion, compiled.** It holds if and only if Weil positivity holds on classK (`h2_sign_iff_rh`). The account of this chapter is carried to that statement.
+  |       | :1019 **(1)** θ(τ) = Σ exp(πin²τ) is completely specified. No free parameters. [Determination]
+  |       | :1021 **(2)** ξ(s) is derived from θ via the Mellin transform. [Determination]
+  |   E -> P, at Glossary: **Hadamard class, Cauchy–Riemann class.** Two of the seven mechanism classes into which *A Place to Stand* reads the specification of ξ: the product over zeros, and the equations that tie the real and imaginary parts of a holomorphic function.
+  |       beneath, the section of the paper pointed to, BY WORDS SHARED (14: cauchy, class, classes, function, hadamard, imaginary, mechanism, parts): 15.3 The Search
+  |       | :770 Each of the seven mechanism classes is checked in turn for one thing: whether it produces a zero of ξ off the critical line. The seven-class decomposition below is the natural parsing, and the per-class analysis follows it. Two facts frame the search. It operates within a sealed system — Conservatio...
+  |       | :772 For each mechanism class: does it produce a zero of ξ at σ ≠ 1/2?
+  |       | :774 **C₁ (Schwarz reflection / real coefficients).** The n² are integers. θ has real Fourier coefficients. Conjugate symmetry ξ(s̄) = $\overline{ξ(s)}$ follows. This relates ξ at s₀ to ξ at $\overline{s_0}$ — again, different points. **No off-line mechanism.**
+  |   E -> P, at Glossary: **Path.** A line of classical mathematics that singles out σ = 1/2 from its own premises (*A Place to Stand*, Chapter 16).
+  |       beneath, the section of the paper pointed to, NAMED (Chapter 16): 16.1 The √ Mechanism (Archimedean)
+  |       | :886 n² → θ(τ) → Poisson summation → θ(−1/τ) = √(−iτ) · θ(τ) → functional equation ξ(s) = ξ(1−s) → ξ(1/2 + it) ∈ ℝ.
+  |       | :888 Uses: continuous structure, Fourier analysis, the Gaussian integral.
+  |       | :889 Knows nothing of: primes individually, Frobenius equations, character sums, level-set geometry.
+  |   E -> P, at References (a reference entry): *A Place to Stand*; *Weil Positivity Is Equivalent to the Riemann Hypothesis*; *The Control at Discriminant −23*; *Simplicity of Riemann Zeros*; *The Unconditional Surround of ξ*: companion papers, cited by title.
+  |       beneath, the section of the paper pointed to, BY WORDS SHARED (14: cited, companion, control, discriminant, equivalent, hypothesis, place, positivity): For readers of the deposited edition
+  |       | :2041 This section is for a reader of the edition deposited in July 2026 (v5.10.2). It says what that edition stated that does not stand, and what is true. Nothing here changes a compiled statement; each item is a correction of the monograph's wording to what its mathematics and its Lean support.
+  |       | :2043 **The edition called the account a proof; the account locates the Hypothesis at one statement.** The deposited edition headed its central statement "Theorem (Riemann's Theorem)", spoke throughout of "the proof", and in the same pages named one premise on which the syllogism rests (its §27.3). That p...
+  |       | :2045 **The five paths converge; they are not independent.** The edition said five traditions identify σ = 1/2 "through disjoint machinery". Each identifies σ = 1/2 inside its own machinery, and three of them obtain it from the same reflection σ ↦ 1 − σ. They are five convergent identifications of the lin...
+  |   P -> E, at 4.5 Analytical Structure at the Critical Line: RH implies that the R-curves through the zeros on the line do not fold; they do not fold at the points checked — 750 sample points along R-curves through the first 30 zeros (*The Level Curves of the Real Part of ξ*), with no exception.
+  |       beneath, the section of the paper pointed to, BY WORDS SHARED (5: along, first, they, through, zeros): 8. Where the path stops, and why
+  |       | :98 **The level-curve form of the Hypothesis.** By Theorems 1 and 2, an arc carrying a simple zero meets the critical line exactly when that zero is on the line. So the statement "each smooth arc of {Re ξ = 0} carrying a zero meets the line" is the Riemann Hypothesis for simple zeros, said as a picture....
+  |       | :100 **The Hadamard sum records the zeros and does not place them.** Theorem 5 expresses ξ′/ξ through the zeros alone. Each instruction of the specification that could place a zero has already been used in forming ξ; the sum reads the result. The kernel holds this as a statement about a model: of two con...
+  |       | :102 **The same geometry holds at the control.** The control at −23, completed and made entire in the same way, has both symmetries of the line. Theorems 2 and 3 are compiled for it as they are for ξ (C1), and Theorem 1 holds for it as for any holomorphic function. It has a zero off the line, located and...
+  |   P -> E, at Pins and reproduction: the protocol of *The Level Curves of the Real Part of ξ*, §9 (`phase1.5/rcurve/R_CURVE_CRITERION_v1_0_0.md` :110), its run banked in the programme's relay (`data/b773_rcurve_rerun.txt`): σ from 0.51 to 0.99 in steps of 0.02 along each arc, at 50 digits
+  |       beneath, the section of the paper pointed to, NAMED (§9): 9. The computation
+  |       | :110 For each of the first thirty zeros of ξ on the line, the arc of {Re ξ = 0} through it was followed from σ = 0.51 to σ = 0.99 in steps of 0.02, at fifty digits: 25 points on each of 30 arcs, 750 points. At every point β kept its sign, Re(ξ′/ξ) was positive, and V′(σ) kept its sign. Along each arc the...
+  |       | :112 The same protocol was run at a function made from ξ by planting a pair of zeros off the line near the height of the first zero, keeping both symmetries. At two placements of the pair, the arc from the neighbouring zero on the line stayed clear of the planted zeros, and all three conditions held at a...
+  |       | :114 ---
+  |   P -> E, at For readers of the deposited edition: The run of record is along the curves through the first 30 zeros (*The Level Curves of the Real Part of ξ*, Chapter 6), and the count of points is the one the table of pins and reproduction gives.
+  |       beneath, the section of the paper pointed to, NAMED (Chapter 6): 6. What this path identifies, and what it reads
+  |       | :64 A path, in the sense of *A Place to Stand*, is a line of classical mathematics that singles out σ = 1/2 from its own premises. This one singles out the line as the place where the level curves of Re ξ must cross if they carry a zero there: by Theorem 2 the line is where ξ is real, and by Theorem 3 i...
+  |       | :66 It reads two of the seven mechanism classes. The Cauchy–Riemann class gives Theorem 1 and the perpendicular gradients. The Hadamard class gives the sum of the next section. No other class enters.
+  | ### (iii) terms defined in both glossaries: 2 (the entering defines 5, this paper 49) ; near, for the read: 0
+  |   Control  |  Control
+  |     E :163 The Epstein zeta function at discriminant −23, compiled as a control in SIDE-explicit-formula (*The Control at Discriminant −23*). It has a functional equation and no Euler product, and a zero off the critical line.
+  |     P :2111 A function at which the statement under test is known to be false, used to see whether a criterion or an argument tells it apart. This monograph's control is the Epstein zeta function of the form x² + xy + 6y², of discriminant −23: it has a functional equation, no Euler product, and a zero off the critical line (Chapter 17).
+  |   Path  |  Path
+  |     E :167 A line of classical mathematics that singles out σ = 1/2 from its own premises (*A Place to Stand*, Chapter 16).
+  |     P :2157 One of the five convergent identifications of the line σ = 1/2 (Chapter 16), each identifying it inside its own machinery, three of them by the same reflection σ ↦ 1 − σ. Distinct from a closure.
+  | 
+## b782`s (6)(c), carried: THE HEADINGS AND BOLD LEAD-INS, EACH READ FOR A COUNT THAT NAMES NOTHING: HEADINGS 15, BOLD LEAD-INS 28 ; WITH A COUNT WORD 14, listed for the seat`s read; one whose count names nothing is an item
+    :1 | HEADING | One | The Level Curves of the Real Part of ξ: the Geometric Path to the Line, One Zero on Each Arc, and Where the Hadamard Sum Stops
+    :25 | HEADING | One | One zero on each smooth arc
+    :27 | LEAD-IN | 1 | Theorem 1.
+    :33 | LEAD-IN | Three | Three consequences for ξ, for simple zeros.
+    :40 | LEAD-IN | 2 | Theorem 2
+    :44 | LEAD-IN | 3 | Theorem 3
+    :50 | HEADING | Two | Two formulas along an arc
+    :54 | LEAD-IN | 4 | Theorem 4.
+    :70 | LEAD-IN | 5 | Theorem 5.
+    :82 | LEAD-IN | 6 | Theorem 6.
+    :145 | HEADING | 1 | For readers of the edition of 1 October 2026
+    :149 | LEAD-IN | four | The chain of four equivalent conditions.
+    :150 | LEAD-IN | one | "Each R-curve carries exactly one zero" as the Hypothesis.
+    :151 | LEAD-IN | two, one | A zero off the line as two conditions met at one point.
+## b782`s (6)(c), carried: EACH SENTENCE OF THE BODY NAMING THE AUTHORS OF A REFERENCE LINE, BESIDE WHAT THE LINE SAYS WAS READ, for the seat`s read (a sentence that says a source lacks something, where the line does not say it was read whole, is an item): REFERENCE LINES 4 ; SENTENCES NAMING A SOURCE 6 ; WITH A VERB OF SAYING OR SHOWING 2 ; WITH A NEGATION, THE LINE NOT SAYING READ WHOLE 0 ; the authors read as tools/b779_refcompare.py`s (6), a name followed by a noun it names by eponym set aside
+    :11 [NAMES] These are the geometry of two of the mechanism classes of the specification of ξ, the Cauchy–Riemann class and the Hadamard class, and together they are one of the five paths by which the line σ = 1/2 is singled out (*A Place to Stand*, Chapter 16). || THE LINE :176 *A Place to Stand*; *Weil Positivity Is | NO READ STATED | -
+    :64 [NAMES] A path, in the sense of *A Place to Stand*, is a line of classical mathematics that singles out σ = 1/2 from its own premises. || THE LINE :176 *A Place to Stand*; *Weil Positivity Is | NO READ STATED | -
+    :76 [NAMES] *Proof.* The product ξ(s) = ½ ∏(1 − s/ρ), taken over the zeros in conjugate pairs, has this sum as its logarithmic derivative (Lagarias 1999, equations (1.3) and (1.9)). || THE LINE :174 J. C. Lagarias, *On a positivity property | NO READ STATED | -
+    :78 [SAYS] Lagarias (1999) states it for any entire function whose zeros are closed under conjugation and satisfy a convergence condition, with every real part at most θ in place of 1/2 (his Theorem 1.1), and notes that for ξ it appears in Hinkkanen (1997). || THE LINE :173 A. Hinkkanen, *On functions of bounded type*, | NO READ STATED | -
+    :78 [SAYS] Lagarias (1999) states it for any entire function whose zeros are closed under conjugation and satisfy a convergence condition, with every real part at most θ in place of 1/2 (his Theorem 1.1), and notes that for ξ it appears in Hinkkanen (1997). || THE LINE :174 J. C. Lagarias, *On a positivity property | NO READ STATED | -
+    :106 [NAMES] That step uses every instruction together, and in the account of *A Place to Stand* it is Weil positivity on the class of test functions classK, compiled as equivalent to the Hypothesis (*Weil Positivity Is Equivalent to the Riemann Hypothesis*). || THE LINE :176 *A Place to Stand*; *Weil Positivity Is | NO READ STATED | -
+## (f) THE AUTHOR`S WORD: one question to the author ((R400)(6)(b)), the edition entering in its predecessor`s place or staying out; this tool enters nothing and decides nothing
+
+### ### **THE GATE FOR The Level Curves of the Real Part of ξ (LEVEL): (a) HOLDS BY THE SCAN -- ORDER HOLDS, ABSENT NONE, IN OTHER WORDS 1, SEVEN COLUMNS 1, OTHER FORMS 0, STEMS 0, CONTRIBUTION LAST ; (b) HOLDS -- ROWS 11, REFUSED 0, NOT ON MAIN 0, A COMMIT WITH NO TAG 0 ; (c) FOR THE READ -- A LINE SAYS WHERE IT WAS READ 1, CITED THROUGH A PAPER READ 1, NOT READ AT CONTENT, BY THE BIBLIOGRAPHY 1, TITLES IN ITALICS, NO AUTHOR NAMED 1 ; (b) BESIDE IT, THE BUILDER: REFUSED 0 ; (c) BESIDE IT, THE REFCOMPARE BANK: ROWS 4, NOT IN THE MAP 4 (SAYING READ 0), BODY WORKS 2 WITH NO REFERENCE LINE 0, [W10] NOT ITEMS 1, [W11] 0 ; LINE (c)`S ENTRIES OF ANOTHER KIND 2 ; (d) THE SUMMARY POINTERS 2 FOR THE SEAT`S READ ; (e) THE SWEEP AGAINST 17 PAPER(S) INSIDE BANKED, ITS SECTION AGAINST A PLACE TO STAND v7.3 QUOTED, 64 LINES ; (6)(c) HEADINGS AND BOLD LEAD-INS WITH A COUNT WORD 14, SENTENCES NAMING A SOURCE 6, SAYING 2, WITH A NEGATION NOT READ WHOLE 0, FOR THE SEAT`S READ ; (f) ONE QUESTION TO THE AUTHOR, ENTER OR NOT.**

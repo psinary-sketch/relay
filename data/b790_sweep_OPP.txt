@@ -1,0 +1,476 @@
+b790 -- (S)(5) THE SWEEP FOR MUTUAL LIGHT, FOR OPP (Weil positivity is equivalent to the Riemann Hypothesis: the criterion compiled in Lean, with a control it detects) AGAINST THE 17 PAPER(S) INSIDE THE GATED REPOSITORY`S CLONE AT 457da0a5 OTHER THAN ITS OWN EARLIER EDITION (ONE_PAGE_PROOF_v3_3.md, set apart), at 2026-12-09T15:09:19Z, by tools/b790_gate.py through tools/b775_sweep.py`s report (the claims of (S)(5)(iv): relay data/b775_claims.txt). It prints; it decides nothing.
+  a paper inside carrying the entering title, left out of the sweep: 1
+
+## AGAINST *A Place to Stand*
+### (i) declarations cited by both: 11 (the entering cites 39, this paper 88)
+  `SIDEExplicitFormula.B321.ch_iff_rh` at SIDE-explicit-formula
+    E :67 C28 at v0.47 | claim: the premise that a zero off the line would be produced by some class is equivalent to the Riemann Hypothesis | grade: DERIVES | status: derived; shows the premise is the Hypothesis restated; its axioms are in the print of the build at v0.48
+    P :1879 K4 at v0.47 | claim: The premise of the syllogism (at the real part of every nontrivial zero the balance p^(−σ) = p^(−(1−σ)) holds at some prime) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: derived; it shows the premise is the Hypothesis in the account's own terms; its axioms are not in the print of the build at its tag
+  `SIDEExplicitFormula.B321.classK` at SIDE-explicit-formula
+    E :39 C1 at v0.47 | claim: the class of test functions | grade: definition | status: definition; its axioms are in the print of the build at v0.48
+    P :1874 K1 at v0.47 | claim: Weil positivity on classK: for every test function k of the class, the arithmetic side of the explicit formula is nonnegative | grade: definition | status: definition; the located statement; equivalent to the Riemann Hypothesis by K2; its axioms are not in the print of the build at its tag
+  `SIDEExplicitFormula.B321.h2_sign` at SIDE-explicit-formula
+    E :40 C2 at v0.47 | claim: the inequality, Weil positivity on the class | grade: definition | status: definition; the located statement; its axioms are in the print of the build at v0.48
+    P :1874 K1 at v0.47 | claim: Weil positivity on classK: for every test function k of the class, the arithmetic side of the explicit formula is nonnegative | grade: definition | status: definition; the located statement; equivalent to the Riemann Hypothesis by K2; its axioms are not in the print of the build at its tag
+  `SIDEExplicitFormula.OnePage.h2_sign_iff_rh` at SIDE-explicit-formula
+    E :42 T at v0.47 | claim: the inequality is equivalent to the Riemann Hypothesis | grade: DERIVES | status: derived; the statement it concerns is equivalent to the Hypothesis
+    P :1875 K2 at v0.47 | claim: The located statement is equivalent to the Riemann Hypothesis, in both directions, against Mathlib's statement of the Hypothesis | grade: DERIVES | status: derived, with no hypothesis; it is the equivalence, and neither side is asserted
+    P :1875 K2 at v0.47 | claim: The located statement is equivalent to the Riemann Hypothesis, in both directions, against Mathlib's statement of the Hypothesis | grade: DERIVES | status: derived, with no hypothesis; it is the equivalence, and neither side is asserted
+  `SIDEExplicitFormula.OnePage.zq_coeff_not_multiplicative` at SIDE-explicit-formula
+    E :57 C18 at v0.47 | claim: the coefficients of Z are not multiplicative | grade: DERIVES | status: derived, at 2 and 3
+    P :1886 K10 at v0.47 | claim: The control's coefficients are not multiplicative | grade: DERIVES | status: derived
+  `SIDEExplicitFormula.OnePage.zq_explicit_formula_instance` at SIDE-explicit-formula
+    E :50 C11 at v0.47 | claim: the explicit formula for Z | grade: DERIVES | status: derived
+    P :1883 K7 at v0.47 | claim: The explicit formula holds for the control on the same test functions | grade: DERIVES | status: derived, for even, twice continuously differentiable k of compact support
+  `SIDEExplicitFormula.OnePage.zq_offline_zero` at SIDE-explicit-formula
+    E :55 C16 at v0.47 | claim: a zero of Z off the line, located | grade: DERIVES | status: derived
+    P :1884 K8 at v0.47 | claim: The control has a zero off the critical line | grade: DERIVES | status: derived; the removal test's outcome on the zero side
+  `SIDEExplicitFormula.Schema.Family.family_theorem` at SIDE-explicit-formula
+    E :45 C6 at v0.47 | claim: the same over the characters of a modulus | grade: DERIVES | status: derived; its axioms are in the print of the build at v0.48
+    P :1878 K3 at v0.47 | claim: Weil positivity summed over the characters of a modulus holds exactly when the Hypothesis holds at each character's primitive inducer | grade: DERIVES | status: derived, as an equivalence between statements of which neither is proved
+  `SIDEExplicitFormula.Window.controlFailureExists` at SIDE-explicit-formula
+    E :52 C13 at v0.47 | claim: the detecting test function at Z, vanishing outside [−log 1024, log 1024] | grade: DERIVES | status: derived; detected at the control from its coefficients
+    P :1885 K9 at v0.47 | claim: A named test function of the class makes the arithmetic side of the control's explicit formula negative: the criterion detects the control | grade: DERIVES | status: derived: a function of the class, supported in \|u\| ≤ log 1024, at which the arithmetic side has negative real part. The declaration's name is the kernel's own
+  `none_produce` at SIDE-kernel
+    E :66 C27 at v1.9 | claim: no class's condition holds | grade: DERIVES of a model statement | status: derived for the conditions as defined; a statement about σ and about no function
+    P :1900 T8 at v1.9 | claim: No class's signature holds at a real σ ≠ 1/2 | grade: DERIVES for C₁ to C₄; ENCODES-CONCLUSION for C₅, whose condition is defined as σ − 1/2 = 0; DERIVES at the level of the model for C₆; ENCODES-CONCLUSION for C₇ | status: derived as real algebra for four classes; for C₅ it holds by the condition's definition; for C₆ from a count of active real constraints, the identification with the two conditions of a zero of ξ stand...
+  `produces_offline` at SIDE-kernel
+    E :65 C26 at v1.9 | claim: each class's condition on a real σ | grade: definition | status: definition; six conditions hold at 1/2 alone and the seventh is a constant; its axioms are in the print of the build at v1.10
+    P :1900 T8 at v1.9 | claim: No class's signature holds at a real σ ≠ 1/2 | grade: DERIVES for C₁ to C₄; ENCODES-CONCLUSION for C₅, whose condition is defined as σ − 1/2 = 0; DERIVES at the level of the model for C₆; ENCODES-CONCLUSION for C₇ | status: derived as real algebra for four classes; for C₅ it holds by the condition's definition; for C₆ from a count of active real constraints, the identification with the two conditions of a zero of ξ stand...
+### (ii) pointers: the entering to this paper 2 ; this paper to the entering 4
+  E -> P, at (the head): *The Instructions in the Specification of ξ(s), Stage by Stage* (formerly *The Seven Mechanism Classes of ξ(s)*) develops the enumeration; *The Unconditional Surround of ξ*, what holds around the inequality; *The Control at Discriminant −23*, the control; *Paths to the Critical Line*, the other routes, each with its standing; *A Place to Stand*, the whole.
+      beneath, the section of the paper pointed to, THE HEAD (no place named, fewer than three words shared): (the head)
+  E -> P, at Placement: - ***The Instructions in the Specification of ξ(s), Stage by Stage***, ***The Unconditional Surround of ξ***, ***Paths to the Critical Line*** and ***A Place to Stand*** are named in the body where each is used.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (8: instructions, line, named, paths, specification, stage, surround, unconditional): 15.7 What Certifies Each Component
+      | :862 Each component of the formation rests on a classification theorem or structural fact from standard mathematics. The interface count and the count of the kinds of place rest on a theorem alone. The global step of the transformation stage, the output stage and the primitive stage add an argument of th...
+      | :864 | Component | Domain Ostrowski | Source |
+      | :865 |:---|:---|:---|
+  P -> E, at How to Read This Work: The criterion and its control are stated in full in two further papers, *Weil Positivity Is Equivalent to the Riemann Hypothesis* and *The Control at Discriminant −23*.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (5: control, criterion, discriminant, further, stated): Correspondence
+      | :35 Each row is checked by opening the file at the tag and running `#print axioms` on the name. The axiom profile of the rows is read from the build (propext, Classical.choice and Quot.sound for each row printed at its tag). Rows whose file is `OnePageStatement.lean` are stated together in that file, wh...
+      | :37 | Label | Claim | Declaration | Kernel and tag | File and line | Grade | Status |
+      | :38 |:--|:--|:--|:--|:--|:--|:--|
+  P -> E, at 25.2 The Criterion and Its Control: The companion *Weil Positivity Is Equivalent to the Riemann Hypothesis* states the criterion in full, with its other forms.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (4: criterion, forms, other, states): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v3.4, 2026-12-09
+      | :7 **The statement.** Let h be a twice continuously differentiable function on the real line with compact support. Let k = h ∗ h̃ be its autocorrelation, where h̃(x) is the complex conjugate of h(−x), and suppose k is even. Write k̂(z) = ∫ k(u) e^{izu} du, Λ for the von Mangoldt function and ψ = Γ′/Γ. ...
+  P -> E, at 27.1 Why the Account Ends at One Statement: **A scale.** The inequality can be read by the width of the test function's support (*Weil Positivity Is Equivalent to the Riemann Hypothesis*, C9).
+      beneath, the section of the paper pointed to, BY WORDS SHARED (4: inequality, support, test, width): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v3.4, 2026-12-09
+      | :7 **The statement.** Let h be a twice continuously differentiable function on the real line with compact support. Let k = h ∗ h̃ be its autocorrelation, where h̃(x) is the complex conjugate of h(−x), and suppose k is even. Write k̂(z) = ∫ k(u) e^{izu} du, Λ for the von Mangoldt function and ψ = Γ′/Γ. ...
+  P -> E, at 27.3 The Located Statement: The companion *Weil Positivity Is Equivalent to the Riemann Hypothesis* lists what else holds without it: the explicit formula itself, λ₁ > 0, and a zero of ζ on the critical line located in Lean by a change of sign.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (11: change, critical, explicit, formula, holds, itself, lean, line): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v3.4, 2026-12-09
+      | :7 **The statement.** Let h be a twice continuously differentiable function on the real line with compact support. Let k = h ∗ h̃ be its autocorrelation, where h̃(x) is the complex conjugate of h(−x), and suppose k is even. Write k̂(z) = ∫ k(u) e^{izu} du, Λ for the von Mangoldt function and ψ = Γ′/Γ. ...
+### (iii) terms defined in both glossaries: 6 (the entering defines 11, this paper 49) ; near, for the read: 0
+  Control  |  Control
+    E :94 A function that shares the properties a method uses and for which the conclusion is known to be false. Here Z.
+    P :2111 A function at which the statement under test is known to be false, used to see whether a criterion or an argument tells it apart. This monograph's control is the Epstein zeta function of the form x² + xy + 6y², of discriminant −23: it has a functional equation, no Euler product, and a zero off the critical line (Chapter 17).
+  Critical strip / critical line  |  Critical strip
+    E :95 The complex numbers with real part between 0 and 1; those with real part 1/2.
+    P :2115 The region 0 < Re(s) < 1 in the complex plane, where the nontrivial zeros of ζ lie.
+  Detects / discerns  |  Detects / discerns
+    E :96 The criterion detects at a function when its inequality does not hold there, which shows a zero off the line. It discerns two functions when it returns different verdicts at them.
+    P :2117 The criterion *detects* a function when some test function of classK makes the arithmetic side of that function's explicit formula negative; the function then has a zero off the line. The criterion *discerns* two functions when it tells them apart in this way. A *discerning control* is a control the criterion detects.
+  Located statement  |  Located statement
+    E :99 The inequality W(k) ≥ 0 for every test function k of the class above, also called Weil positivity on that class: the statement that the kernel proves equivalent to the Riemann Hypothesis.
+    P :2147 The one statement to which the account of this monograph is carried: Weil positivity on classK. It is the step from the mechanism classes to the zeros of ξ, and it is compiled as equivalent to the Riemann Hypothesis (§27.3).
+  Mechanism class  |  Mechanism class
+    E :100 One of the seven ways in which the specification of ξ constrains where a zero can sit.
+    P :2149 One of the seven kinds of structure in the specification of ξ, each with its own condition on σ: for six classes the condition holds at σ = 1/2 alone, the seventh selects no value of σ, and no class alone places a zero (Chapter 16). In the plain word of *The Instructions in the Specification of ξ(s), Stage by Stage*, a class is a kind of instruction of the specification. The kernel compiles the ty...
+  SIDE  |  SIDE
+    E :101 This laboratory's method: Symmetry, Independence, Determination, and Exclusion, here by exhaustive enumeration.
+    P :2175 Symmetry, Independence, Determination, Exclusion. The first three are conditions on the object. The fourth is the method's step: what no class of a complete catalogue produces does not occur. At this problem the exclusion is by exhaustive enumeration, whose condition is exhaustiveness, the completeness of the catalogue (Chapter 8).
+
+## AGAINST *Balance and Positivity: What the Euler Product's Symmetry Gives and What the Explicit Formula Asks*
+### (i) declarations cited by both: 2 (the entering cites 39, this paper 20)
+  `SIDEExplicitFormula.KeiperTwo.liCoeff_two_pos` at SIDE-explicit-formula
+    E :62 C23 at v0.47 | claim: λ₂ > 0 | grade: DERIVES | status: derived
+    P :129 L2b at v0.47 | claim: λ₂ > 0 | grade: DERIVES | status: derived
+  `SIDEExplicitFormula.Schema.Family.family_theorem` at SIDE-explicit-formula
+    E :45 C6 at v0.47 | claim: the same over the characters of a modulus | grade: DERIVES | status: derived; its axioms are in the print of the build at v0.48
+    P :137 D2 at v0.47 | claim: The same over the characters of a modulus | grade: DERIVES | status: derived; its axioms are in the print of the build at v0.48
+### (ii) pointers: the entering to this paper 1 ; this paper to the entering 2
+  E -> P, at Placement: - ***Balance and Positivity*** reads the inequality in Li's coordinates (C7, C8), where it sets a part known with no premise against a part that oscillates and changes sign; says what a finite range of n can show; and sets C4 and C6 beside the symmetry of one Euler factor at Dirichlet characters.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (8: against, coordinates, inequality, known, li's, oscillates, reads, sign): 4. The two channels
+      | :49 **The decomposition is Voros's, from Bombieri and Lagarias.** Write log[s ζ(1 + s)] = −Σ_{n≥1} η_{n−1} sⁿ/n. Then λ_n = S_n + S̄_n with
+      | :51 S_n = −Σ_{j=1}^{n} C(n, j) η_{j−1},  S̄_n = 1 − ((log 4π + γ)/2) n + Σ_{j=2}^{n} C(n, j) (−1)^j (1 − 2^(−j)) ζ(j)
+      | :53 (Voros, his equations (10), (20) and (21); he credits (20) to Theorem 2 of Bombieri and Lagarias). S_n is the contribution of the factor (s − 1)ζ(s), and S̄_n is the rest.
+  P -> E, at 2. Two statements about the primes: Both directions are compiled against Mathlib's statement of the Hypothesis (*Weil Positivity Is Equivalent to the Riemann Hypothesis*).
+      beneath, the section of the paper pointed to, BY WORDS SHARED (6: against, both, compiled, directions, mathlib's, statement): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v3.4, 2026-12-09
+      | :7 **The statement.** Let h be a twice continuously differentiable function on the real line with compact support. Let k = h ∗ h̃ be its autocorrelation, where h̃(x) is the complex conjugate of h(−x), and suppose k is even. Write k̂(z) = ∫ k(u) e^{izu} du, Λ for the von Mangoldt function and ψ = Γ′/Γ. ...
+  P -> E, at 6. The same pair at a Dirichlet character: Both are compiled, and are stated in full in *Weil Positivity Is Equivalent to the Riemann Hypothesis*.
+      beneath, the section of the paper pointed to, THE HEAD (no place named, fewer than three words shared): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v3.4, 2026-12-09
+      | :7 **The statement.** Let h be a twice continuously differentiable function on the real line with compact support. Let k = h ∗ h̃ be its autocorrelation, where h̃(x) is the complex conjugate of h(−x), and suppose k is even. Write k̂(z) = ∫ k(u) e^{izu} du, Λ for the von Mangoldt function and ψ = Γ′/Γ. ...
+### (iii) terms defined in both glossaries: 2 (the entering defines 11, this paper 5) ; near, for the read: 0
+  Control  |  Control
+    E :94 A function that shares the properties a method uses and for which the conclusion is known to be false. Here Z.
+    P :180 The Epstein zeta function at discriminant −23 (*The Epstein Control Object*): a functional equation, no Euler product, a zero off the line.
+  Located statement  |  Located statement
+    E :99 The inequality W(k) ≥ 0 for every test function k of the class above, also called Weil positivity on that class: the statement that the kernel proves equivalent to the Riemann Hypothesis.
+    P :184 Weil positivity on classK, the inequality compiled in SIDE-explicit-formula as equivalent to the Riemann Hypothesis.
+
+## AGAINST *Exhaustive Enumeration as a Mathematical Method*
+### (i) declarations cited by both: 0 (the entering cites 39, this paper 9)
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 2
+  P -> E, at For readers of the deposited edition: The monograph's criterion is compiled (M7). Where the Hypothesis stands is stated in *Weil Positivity Is Equivalent to the Riemann Hypothesis*.
+      beneath, the section of the paper pointed to, THE HEAD (no place named, fewer than three words shared): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v3.4, 2026-12-09
+      | :7 **The statement.** Let h be a twice continuously differentiable function on the real line with compact support. Let k = h ∗ h̃ be its autocorrelation, where h̃(x) is the complex conjugate of h(−x), and suppose k is even. Write k̂(z) = ∫ k(u) e^{izu} du, Λ for the von Mangoldt function and ψ = Γ′/Γ. ...
+  P -> E, at References (a reference entry): *Weil Positivity Is Equivalent to the Riemann Hypothesis*, the criterion paper.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (6: criterion, equivalent, hypothesis, positivity, riemann, weil): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v3.4, 2026-12-09
+      | :7 **The statement.** Let h be a twice continuously differentiable function on the real line with compact support. Let k = h ∗ h̃ be its autocorrelation, where h̃(x) is the complex conjugate of h(−x), and suppose k is even. Write k̂(z) = ∫ k(u) e^{izu} du, Λ for the von Mangoldt function and ψ = Γ′/Γ. ...
+### (iii) terms defined in both glossaries: 0 (the entering defines 11, this paper 13) ; near, for the read: 0
+
+## AGAINST *Index Arity at the Critical Line*
+### (i) declarations cited by both: 0 (the entering cites 39, this paper 18)
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 2
+  P -> E, at Statements with no Lean statement, and the sources of §3: at the grade of the record's bibliography, as *Weil Positivity Is Equivalent to the Riemann Hypothesis* cites it
+      beneath, the section of the paper pointed to, THE HEAD (no place named, fewer than three words shared): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v3.4, 2026-12-09
+      | :7 **The statement.** Let h be a twice continuously differentiable function on the real line with compact support. Let k = h ∗ h̃ be its autocorrelation, where h̃(x) is the complex conjugate of h(−x), and suppose k is even. Write k̂(z) = ∫ k(u) e^{izu} du, Λ for the von Mangoldt function and ψ = Γ′/Γ. ...
+  P -> E, at Glossary: **Weil positivity on classK.** The inequality compiled in SIDE-explicit-formula as equivalent to the Riemann Hypothesis (*Weil Positivity Is Equivalent to the Riemann Hypothesis*).
+      beneath, the section of the paper pointed to, BY WORDS SHARED (5: compiled, explicit, formula, inequality, side): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v3.4, 2026-12-09
+      | :7 **The statement.** Let h be a twice continuously differentiable function on the real line with compact support. Let k = h ∗ h̃ be its autocorrelation, where h̃(x) is the complex conjugate of h(−x), and suppose k is even. Write k̂(z) = ∫ k(u) e^{izu} du, Λ for the von Mangoldt function and ψ = Γ′/Γ. ...
+### (iii) terms defined in both glossaries: 1 (the entering defines 11, this paper 4) ; near, for the read: 0
+  Control  |  Control
+    E :94 A function that shares the properties a method uses and for which the conclusion is known to be false. Here Z.
+    P :137 The Epstein zeta function at discriminant −23, compiled as a control in SIDE-explicit-formula (*The Epstein Control Object*): a functional equation, no Euler product, a zero off the line.
+
+## AGAINST *Invariance Barriers in Analytic Number Theory*
+### (i) declarations cited by both: 0 (the entering cites 39, this paper 28)
+### (ii) pointers: the entering to this paper 1 ; this paper to the entering 1
+  E -> P, at Placement: - ***Invariance Barriers in Analytic Number Theory*** proves the closing sentence of the paragraph on the control for a stated list: ζ and Z share six analytic properties, so no argument confined to them gives the inequality.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (10: argument, confined, control, gives, inequality, list, properties, share): 7. What the theorem reaches
+      | :119 **The list can be lengthened.** Any property that ζ and Z share may be added to T and the theorem stands. *The Epstein Control Object* tabulates two more that hold at Z: an explicit formula of Weil's kind for every even, twice differentiable, compactly supported test function, which is compiled (E1)...
+      | :121 **Its limit.** The theorem bars arguments confined to a stated finite list. It does not bar every argument that avoids the Euler product: that would be a statement about all properties ζ and Z share, and no list of those is known to be complete. It does not say that the Euler product suffices.
+      | :123 **Where it sits in the account of ξ.** *A Place to Stand* reads the specification of ξ as several instructions, each with its own condition on σ, six of them singling out σ = 1/2, with the zeros placed by all of them together. The control shows what happens when one is removed: keep the reflection, ...
+  P -> E, at 2. The statement: Each is equivalent to the Hypothesis at ζ, as *Weil positivity is equivalent to the Riemann Hypothesis* states with its compiled rows, and each is compiled false at Z (rows D2 and D3).
+      beneath, the section of the paper pointed to, THE HEAD (no place named, fewer than three words shared): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v3.4, 2026-12-09
+      | :7 **The statement.** Let h be a twice continuously differentiable function on the real line with compact support. Let k = h ∗ h̃ be its autocorrelation, where h̃(x) is the complex conjugate of h(−x), and suppose k is even. Write k̂(z) = ∫ k(u) e^{izu} du, Λ for the von Mangoldt function and ψ = Γ′/Γ. ...
+### (iii) terms defined in both glossaries: 1 (the entering defines 11, this paper 6) ; near, for the read: 0
+  Control  |  The control
+    E :94 A function that shares the properties a method uses and for which the conclusion is known to be false. Here Z.
+    P :200 The name used here for Z: an object as close to ζ as can be arranged at which the Hypothesis is known to be false.
+
+## AGAINST *Paths to the critical line*
+### (i) declarations cited by both: 2 (the entering cites 39, this paper 41)
+  `SIDEExplicitFormula.B321.ch_iff_rh` at SIDE-explicit-formula
+    E :67 C28 at v0.47 | claim: the premise that a zero off the line would be produced by some class is equivalent to the Riemann Hypothesis | grade: DERIVES | status: derived; shows the premise is the Hypothesis restated; its axioms are in the print of the build at v0.48
+    P :241 §1 at v0.47 | claim: the conservation hypothesis is equivalent to the Riemann Hypothesis | grade: DERIVES | status: derived; shows that a route's premise is the Hypothesis restated; its axioms are in the print of the build at v0.48
+  `none_produce` at SIDE-kernel
+    E :66 C27 at v1.9 | claim: no class's condition holds | grade: DERIVES of a model statement | status: derived for the conditions as defined; a statement about σ and about no function
+    P :258 R10 at v1.9 | claim: no class produces a zero off the line | grade: DERIVES of a model statement | status: derived for the model: six classes carry a condition on a real σ that holds at 1/2 alone, the seventh a constant
+### (ii) pointers: the entering to this paper 2 ; this paper to the entering 0
+  E -> P, at (the head): *The Instructions in the Specification of ξ(s), Stage by Stage* (formerly *The Seven Mechanism Classes of ξ(s)*) develops the enumeration; *The Unconditional Surround of ξ*, what holds around the inequality; *The Control at Discriminant −23*, the control; *Paths to the Critical Line*, the other routes, each with its standing; *A Place to Stand*, the whole.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (3: other, routes, standing): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v1.7, 2026-12-09
+      | :7 *A census of routes to the Riemann Hypothesis, each with what it establishes, its premise and its standing.*
+  E -> P, at Placement: - ***The Instructions in the Specification of ξ(s), Stage by Stage***, ***The Unconditional Surround of ξ***, ***Paths to the Critical Line*** and ***A Place to Stand*** are named in the body where each is used.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (4: named, place, specification, stand): 1. The mechanism classes, the derivation paths and the compiled statements, kept apart
+      | :19 The question of how many ways lead to the critical line has no single answer, because three different lists are in use, and a count that mixes them drifts.
+      | :21 **The mechanism classes.** These are the seven kinds of structure in the specification of the completed zeta function, each with its own condition on σ: Schwarz reflection from the real coefficients, the Euler product, the functional equation, the modular symmetry, spectral self-adjointness, the Cau...
+      | :23 **The derivation paths.** These are independent lines of work, each reaching the value 1/2 or a statement equivalent to the Hypothesis through its own machinery. This list is not closed: the spinor path of section 2 was found after the others. What bounds it is coverage and not a count, since each p...
+### (iii) terms defined in both glossaries: 4 (the entering defines 11, this paper 10) ; near, for the read: 0
+  Control  |  Control
+    E :94 A function that shares the properties a method uses and for which the conclusion is known to be false. Here Z.
+    P :360 A function that shares the properties a method uses and for which the conclusion is known to be false. Here the Epstein zeta function of x² + xy + 6y², of discriminant −23.
+  Detects / discerns  |  Detects / discerns
+    E :96 The criterion detects at a function when its inequality does not hold there, which shows a zero off the line. It discerns two functions when it returns different verdicts at them.
+    P :361 A criterion detects at a function when it returns the verdict that a zero lies off the line there. It discerns two functions when it returns different verdicts at them.
+  Located statement  |  Located statement
+    E :99 The inequality W(k) ≥ 0 for every test function k of the class above, also called Weil positivity on that class: the statement that the kernel proves equivalent to the Riemann Hypothesis.
+    P :364 Weil positivity on the named class of test functions, the statement at which the monograph's account locates the Hypothesis.
+  Mechanism class  |  Mechanism class
+    E :100 One of the seven ways in which the specification of ξ constrains where a zero can sit.
+    P :365 One of the seven kinds of structure in the specification of ξ, each with its own condition on σ: for six classes the condition holds at σ = 1/2 alone, the seventh selects no value of σ, and no class alone places a zero.
+
+## AGAINST *The Level Curves of the Real Part of ξ: the Geometric Path to the Line, One Zero on Each Arc, and Where the Hadamard Sum Stops*
+### (i) declarations cited by both: 0 (the entering cites 39, this paper 12)
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 1
+  P -> E, at 8. Where the path stops, and why: That step uses every instruction together, and in the account of *A Place to Stand* it is Weil positivity on the class of test functions classK, compiled as equivalent to the Hypothesis (*Weil Positivity Is Equivalent to the Riemann Hypothesis*).
+      beneath, the section of the paper pointed to, BY WORDS SHARED (8: class, compiled, functions, place, stand, step, test, uses): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v3.4, 2026-12-09
+      | :7 **The statement.** Let h be a twice continuously differentiable function on the real line with compact support. Let k = h ∗ h̃ be its autocorrelation, where h̃(x) is the complex conjugate of h(−x), and suppose k is even. Write k̂(z) = ∫ k(u) e^{izu} du, Λ for the von Mangoldt function and ψ = Γ′/Γ. ...
+### (iii) terms defined in both glossaries: 1 (the entering defines 11, this paper 5) ; near, for the read: 0
+  Control  |  Control
+    E :94 A function that shares the properties a method uses and for which the conclusion is known to be false. Here Z.
+    P :163 The Epstein zeta function at discriminant −23, compiled as a control in SIDE-explicit-formula (*The Epstein Control Object*). It has a functional equation and no Euler product, and a zero off the critical line.
+
+## AGAINST *Simplicity of Riemann Zeros*
+### (i) declarations cited by both: 0 (the entering cites 39, this paper 29)
+### (ii) pointers: the entering to this paper 1 ; this paper to the entering 1
+  E -> P, at Placement: - ***Simplicity of Riemann Zeros*** shows that the inequality does not see multiplicity: doubling a configuration leaves it unchanged, so the located statement does not give simplicity.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (8: configuration, does, doubling, leaves, located, multiplicity, statement, unchanged): Correspondence
+      | :103 The Lean is in SIDE-explicit-formula at tag `v0.47` (`f1bb361`), SIDE-kernel at tag `v1.9` (`4705c56`), SIDE-lv-conservation at tag `v0.15.0` (`803b29d`), and SIDE-simplicity at tag `v0.1.1` (`53df27f`). To check a row, open the file at the tag and print the axioms of the name. The axiom profile of ...
+      | :105 | Label | Claim | Declaration | Kernel and tag | File and line | Grade | Status |
+      | :106 |:--|:--|:--|:--|:--|:--|:--|
+  P -> E, at Glossary: **Weil positivity on classK.** The inequality compiled in SIDE-explicit-formula as equivalent to the Riemann Hypothesis (*Weil Positivity Is Equivalent to the Riemann Hypothesis*).
+      beneath, the section of the paper pointed to, BY WORDS SHARED (5: compiled, explicit, formula, inequality, side): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v3.4, 2026-12-09
+      | :7 **The statement.** Let h be a twice continuously differentiable function on the real line with compact support. Let k = h ∗ h̃ be its autocorrelation, where h̃(x) is the complex conjugate of h(−x), and suppose k is even. Write k̂(z) = ∫ k(u) e^{izu} du, Λ for the von Mangoldt function and ψ = Γ′/Γ. ...
+### (iii) terms defined in both glossaries: 2 (the entering defines 11, this paper 5) ; near, for the read: 0
+  Configuration  |  Schema / configuration
+    E :93 A set of complex numbers with multiplicities, taken as the zeros of a function, with a statement of where they should lie.
+    P :162 The setting in SIDE-explicit-formula in which the criterion is stated: a set of points with multiplicities, a target, and a positivity condition on it.
+  Control  |  Control
+    E :94 A function that shares the properties a method uses and for which the conclusion is known to be false. Here Z.
+    P :160 The Epstein zeta function at discriminant −23, compiled as a control in SIDE-explicit-formula (*The Epstein Control Object*): a functional equation, no Euler product, and a zero off the line.
+
+## AGAINST *The Instructions in the Specification of ξ(s), Stage by Stage: Which Structures Bear on the Zeros and the Condition Each Carries*
+### (i) declarations cited by both: 2 (the entering cites 39, this paper 12)
+  `SIDEExplicitFormula.B321.ch_iff_rh` at SIDE-explicit-formula
+    E :67 C28 at v0.47 | claim: the premise that a zero off the line would be produced by some class is equivalent to the Riemann Hypothesis | grade: DERIVES | status: derived; shows the premise is the Hypothesis restated; its axioms are in the print of the build at v0.48
+    P :222 C11 at v0.47 | claim: The syllogism's one premise in the kernel's form (at the real part of every nontrivial zero of ζ the balance equation p^(−σ) = p^(−(1−σ)) holds at some prime p) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis; its axioms are not in the print of the build at its tag
+  `none_produce` at SIDE-kernel
+    E :66 C27 at v1.9 | claim: no class's condition holds | grade: DERIVES of a model statement | status: derived for the conditions as defined; a statement about σ and about no function
+    P :215 C4 at v1.9 | claim: The per-class conditions on a real σ | grade: DERIVES for C₁ to C₄, each the equation σ = 1 − σ on a real σ; ENCODES-CONCLUSION for C₅, whose condition is defined as σ − 1/2 = 0; for C₆, DERIVES at the level of the model, from a count of active real constraints, one on the line and two off it; ENCODES-CONCLUSION for C₇, whose contribution is defined constant in σ | status: derived as stated; that C₆ and C₇ are these conditions at ξ(s) is on the page
+### (ii) pointers: the entering to this paper 2 ; this paper to the entering 1
+  E -> P, at (the head): *The Instructions in the Specification of ξ(s), Stage by Stage* (formerly *The Seven Mechanism Classes of ξ(s)*) develops the enumeration; *The Unconditional Surround of ξ*, what holds around the inequality; *The Control at Discriminant −23*, the control; *Paths to the Critical Line*, the other routes, each with its standing; *A Place to Stand*, the whole.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (4: classes, formerly, mechanism, seven): (the head)
+      | :3 *Formerly* The Seven Mechanism Classes of ξ(s).
+      | :5 SIDE Door research laboratory
+      | :7 v5.2, 2026-12-09
+  E -> P, at Placement: - ***The Instructions in the Specification of ξ(s), Stage by Stage***, ***The Unconditional Surround of ξ***, ***Paths to the Critical Line*** and ***A Place to Stand*** are named in the body where each is used.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (3: place, stand, used): (the head)
+      | :3 *Formerly* The Seven Mechanism Classes of ξ(s).
+      | :5 SIDE Door research laboratory
+      | :7 v5.2, 2026-12-09
+  P -> E, at For readers of the deposited edition: The monograph's criterion is compiled: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis (C12). Where the Hypothesis stands is stated in *Weil Positivity Is Equivalent to the Riemann Hypothesis*.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (4: classk, criterion, sign, stated): Correspondence
+      | :35 Each row is checked by opening the file at the tag and running `#print axioms` on the name. The axiom profile of the rows is read from the build (propext, Classical.choice and Quot.sound for each row printed at its tag). Rows whose file is `OnePageStatement.lean` are stated together in that file, wh...
+      | :37 | Label | Claim | Declaration | Kernel and tag | File and line | Grade | Status |
+      | :38 |:--|:--|:--|:--|:--|:--|:--|
+### (iii) terms defined in both glossaries: 1 (the entering defines 11, this paper 14) ; near, for the read: 0
+  Mechanism class  |  Mechanism class
+    E :100 One of the seven ways in which the specification of ξ constrains where a zero can sit.
+    P :262 one of the seven kinds of structure in the specification of ξ, each with its own condition on σ (for six classes it holds at σ = 1/2 alone, the seventh selects no value of σ, and no class alone places a zero); a kind of instruction of the specification. The word class is used here for a class of derivation chains, and not for an ideal class, a residue class or the test class of the criterion
+
+## AGAINST *The Silence of Foundations*
+### (i) declarations cited by both: 1 (the entering cites 39, this paper 15)
+  `none_produce` at SIDE-kernel
+    E :66 C27 at v1.9 | claim: no class's condition holds | grade: DERIVES of a model statement | status: derived for the conditions as defined; a statement about σ and about no function
+    P :172 S10 at v1.9 | claim: For the classes C₁ to C₄, the class's condition is the equation σ = 1 − σ on a real σ; for C₅ it is defined as σ − 1/2 = 0 | grade: DERIVES for C₁ to C₄, each the equation σ = 1 − σ on a real σ; ENCODES-CONCLUSION for C₅, whose condition is defined as σ − 1/2 = 0; for C₆, at the level of its count of constraints; ENCODES-CONCLUSION for C₇ | status: derived as stated
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 2
+  P -> E, at For readers of the deposited edition: The monograph's criterion is compiled: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis (S13). Where the Hypothesis stands is stated in *Weil Positivity Is Equivalent to the Riemann Hypothesis*.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (4: classk, criterion, sign, stated): Correspondence
+      | :35 Each row is checked by opening the file at the tag and running `#print axioms` on the name. The axiom profile of the rows is read from the build (propext, Classical.choice and Quot.sound for each row printed at its tag). Rows whose file is `OnePageStatement.lean` are stated together in that file, wh...
+      | :37 | Label | Claim | Declaration | Kernel and tag | File and line | Grade | Status |
+      | :38 |:--|:--|:--|:--|:--|:--|:--|
+  P -> E, at References (a reference entry): *Weil Positivity Is Equivalent to the Riemann Hypothesis*, the criterion paper.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (6: criterion, equivalent, hypothesis, positivity, riemann, weil): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v3.4, 2026-12-09
+      | :7 **The statement.** Let h be a twice continuously differentiable function on the real line with compact support. Let k = h ∗ h̃ be its autocorrelation, where h̃(x) is the complex conjugate of h(−x), and suppose k is even. Write k̂(z) = ∫ k(u) e^{izu} du, Λ for the von Mangoldt function and ψ = Γ′/Γ. ...
+### (iii) terms defined in both glossaries: 0 (the entering defines 11, this paper 15) ; near, for the read: 0
+
+## AGAINST *Spectral Inertness of the Product Formula*
+### (i) declarations cited by both: 0 (the entering cites 39, this paper 9)
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 1
+  P -> E, at For readers of the deposited edition: The monograph's criterion is compiled: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis (P8). Where the Hypothesis stands is stated in *Weil Positivity Is Equivalent to the Riemann Hypothesis*.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (4: classk, criterion, sign, stated): Correspondence
+      | :35 Each row is checked by opening the file at the tag and running `#print axioms` on the name. The axiom profile of the rows is read from the build (propext, Classical.choice and Quot.sound for each row printed at its tag). Rows whose file is `OnePageStatement.lean` are stated together in that file, wh...
+      | :37 | Label | Claim | Declaration | Kernel and tag | File and line | Grade | Status |
+      | :38 |:--|:--|:--|:--|:--|:--|:--|
+### (iii) terms defined in both glossaries: 0 (the entering defines 11, this paper 12) ; near, for the read: 0
+
+## AGAINST *The Control at Discriminant −23: the Zeta Function of the Principal Form x² + xy + 6y²*
+### (i) declarations cited by both: 6 (the entering cites 39, this paper 85)
+  `SIDEExplicitFormula.B321.classK` at SIDE-explicit-formula
+    E :39 C1 at v0.47 | claim: the class of test functions | grade: definition | status: definition; its axioms are in the print of the build at v0.48
+    P :364 §2 at v0.47 | claim: the test class | grade: definition | status: definition; its axioms are in the print of the build at v0.48
+  `SIDEExplicitFormula.B321.h2_sign` at SIDE-explicit-formula
+    E :40 C2 at v0.47 | claim: the inequality, Weil positivity on the class | grade: definition | status: definition; the located statement; its axioms are in the print of the build at v0.48
+    P :365 §2 at v0.47 | claim: Weil positivity for ζ | grade: definition | status: definition; its axioms are in the print of the build at v0.48
+  `SIDEExplicitFormula.Schema.ZQ.zq_offline_from_coefficients` at SIDE-explicit-formula
+    E :54 C15 at v0.47 | claim: a zero of Z off the line, from its coefficients below 1024 | grade: DERIVES | status: derived; no zero is located in the proof
+    P :373 §2 at v0.47 | claim: a zero of Z off the line, from its coefficients below 1024 | grade: DERIVES | status: derived; no zero is located in the proof
+  `SIDEExplicitFormula.Window.cQ_least_negative` at SIDE-explicit-formula
+    E :59 C20 at v0.47 | claim: the log-derivative coefficients of Z: nonnegative below 48, negative at 48 | grade: DERIVES | status: derived
+    P :428 §5 at v0.47 | claim: c(n) ≥ 0 below 48 and c(48) < 0 | grade: DERIVES | status: derived
+  `SIDEExplicitFormula.Window.controlFailureExists` at SIDE-explicit-formula
+    E :52 C13 at v0.47 | claim: the detecting test function at Z, vanishing outside [−log 1024, log 1024] | grade: DERIVES | status: derived; detected at the control from its coefficients
+    P :372 T2 at v0.47 | claim: its proof | grade: DERIVES | status: derived; the criterion detects at the control
+  `SIDEExplicitFormula.control_not_positiveUpto_of_le` at SIDE-explicit-formula
+    E :53 C14 at v0.47 | claim: at Z positivity does not hold at support log 1024 or more | grade: DERIVES | status: derived
+    P :374 §2 at v0.47 | claim: at Z positivity does not hold at support log 1024 or more | grade: DERIVES | status: derived
+### (ii) pointers: the entering to this paper 3 ; this paper to the entering 1
+  E -> P, at (the head): *The Instructions in the Specification of ξ(s), Stage by Stage* (formerly *The Seven Mechanism Classes of ξ(s)*) develops the enumeration; *The Unconditional Surround of ξ*, what holds around the inequality; *The Control at Discriminant −23*, the control; *Paths to the Critical Line*, the other routes, each with its standing; *A Place to Stand*, the whole.
+      beneath, the section of the paper pointed to, THE HEAD (no place named, fewer than three words shared): (the head)
+      | :3 *Formerly* The Epstein Control Object at Discriminant −23.
+      | :5 SIDE Door research laboratory
+      | :7 v1.4, 2026-12-09
+  E -> P, at Correspondence: derived; the form over the widened class is Theorem 4 of *The Control at Discriminant −23* (`wide_detector`)
+      beneath, the section of the paper pointed to, NAMED (Theorem 4): **Theorem 4 (the detecting direction).** If a configuration has a point off the line Re s = 1/2, there is a test function k at which the sum of k̂ over the conf...
+      | :187 **Theorem 4 (the detecting direction).** If a configuration has a point off the line Re s = 1/2, there is a test function k at which the sum of k̂ over the configuration, with multiplicity, has negative real part (`wide_detector`).
+      | :189 The general theorem is proved for configurations in the closed strip 0 ≤ Re s ≤ 1, and the wider case is that one at half scale. The map s ↦ 1/2 + (s − 1/2)/2 carries the wide strip into the critical strip, fixes the line, commutes with the reflection and halves every ordinate. The count passes with...
+      | :191 **At Z.** The zeros of Z with their orders are a configuration (§6), the count holds (§6), and a point is off the line. So there is a test function at which the zero side of Z's explicit formula is negative. The explicit formula holds for every test function, so the arithmetic side is negative there...
+  E -> P, at Placement: - ***The Control at Discriminant −23*** proves the statements of the paragraph on the control (C11 to C21): its Theorem 1 is C12, Theorem 2 is C13, Theorem 3 is C16, its §5 holds C18 to C21 and its §6 holds C11.
+      beneath, the section of the paper pointed to, NAMED (Theorem 1): **Theorem 1 (detection).** W_Z(k) ≥ 0 does not hold for every test function k (`zq_weil_positivity_fails`).
+      | :94 **Theorem 1 (detection).** W_Z(k) ≥ 0 does not hold for every test function k (`zq_weil_positivity_fails`).
+      | :96 The hypothesis that every nontrivial zero of Z lies on the line is false, and the inequality that for ζ is equivalent to that hypothesis is false at Z. It is compiled twice over: as stated, from a located zero; and in a stronger form with a named test function, from the coefficients. Neither proof u...
+      | :98 Two consequences are compiled. The proof from the coefficients is by itself a proof that Z has a zero off the line: if every zero were on the line the zero side would be nonnegative at every test function, and at the test function of §3 it is negative. So a zero off the line follows from the coeffic...
+  P -> E, at Placement: - ***Weil positivity is equivalent to the Riemann Hypothesis: the criterion compiled in Lean, with a control it detects*** states Weil positivity on the test class and its equivalence with the location of zeros, at ζ and at primitive Dirichlet characters.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (8: characters, class, dirichlet, equivalence, primitive, states, test, zeros): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v3.4, 2026-12-09
+      | :7 **The statement.** Let h be a twice continuously differentiable function on the real line with compact support. Let k = h ∗ h̃ be its autocorrelation, where h̃(x) is the complex conjugate of h(−x), and suppose k is even. Write k̂(z) = ∫ k(u) e^{izu} du, Λ for the von Mangoldt function and ψ = Γ′/Γ. ...
+### (iii) terms defined in both glossaries: 1 (the entering defines 11, this paper 7) ; near, for the read: 0
+  Configuration  |  Configuration
+    E :93 A set of complex numbers with multiplicities, taken as the zeros of a function, with a statement of where they should lie.
+    P :519 A set of complex numbers with multiplicities, closed under ρ ↦ 1 − ρ̄, with finitely many in each window of ordinates. Here: the zeros of Z with their orders.
+
+## AGAINST *The Residue of the Riemann Hypothesis*
+### (i) declarations cited by both: 0 (the entering cites 39, this paper 43)
+### (ii) pointers: the entering to this paper 1 ; this paper to the entering 0
+  E -> P, at Placement: - ***The Residue of the Riemann Hypothesis*** takes the inequality in Li's form (C7), gives the type of an object that would supply it, tests at the control what a nonnegative prime side gives, and proves in writing that zeros on the line to height T give λ_n > 0 for n up to T².
+      beneath, the section of the paper pointed to, BY WORDS SHARED (15: control, form, gives, height, inequality, line, nonnegative, object): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v2.7, 2026-12-09
+      | :7 *The type of the object that would fulfil Weil positivity, what each part supplies alone, and the test at the control.*
+### (iii) terms defined in both glossaries: 2 (the entering defines 11, this paper 9) ; near, for the read: 0
+  Control  |  The control
+    E :94 A function that shares the properties a method uses and for which the conclusion is known to be false. Here Z.
+    P :305 the Epstein zeta function of x² + xy + 6y², which has the functional equation and a zero off the line
+  Located statement  |  The located statement
+    E :99 The inequality W(k) ≥ 0 for every test function k of the class above, also called Weil positivity on that class: the statement that the kernel proves equivalent to the Riemann Hypothesis.
+    P :303 Weil positivity on classK, the statement at which the Hypothesis is located
+
+## AGAINST *The Pair {2, 3} and the Seven Quadratic Fields of Conductor Dividing 24*
+### (i) declarations cited by both: 0 (the entering cites 39, this paper 19)
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 0
+### (iii) terms defined in both glossaries: 0 (the entering defines 11, this paper 5) ; near, for the read: 0
+
+## AGAINST *The Unconditional Surround of ξ*
+### (i) declarations cited by both: 12 (the entering cites 39, this paper 53)
+  `SIDEExplicitFormula.B321.ch_iff_rh` at SIDE-explicit-formula
+    E :67 C28 at v0.47 | claim: the premise that a zero off the line would be produced by some class is equivalent to the Riemann Hypothesis | grade: DERIVES | status: derived; shows the premise is the Hypothesis restated; its axioms are in the print of the build at v0.48
+    P :156 A2 at v0.47 | claim: The balance premise is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis; its axioms are not in the print of the build at its tag
+  `SIDEExplicitFormula.OnePage.b321_identity` at SIDE-explicit-formula
+    E :41 C3 at v0.47 | claim: the explicit formula for ζ | grade: DERIVES | status: derived
+    P :178 H1 at v0.47 | claim: The explicit formula for ζ | grade: DERIVES | status: derived
+  `SIDEExplicitFormula.OnePage.liCoeff_one_pos` at SIDE-explicit-formula
+    E :61 C22 at v0.47 | claim: λ₁ > 0 | grade: DERIVES | status: derived
+    P :179 H2 at v0.47 | claim: λ₁ > 0 | grade: DERIVES | status: derived
+  `SIDEExplicitFormula.OnePage.vonMangoldt_nonneg_control` at SIDE-explicit-formula
+    E :60 C21 at v0.47 | claim: Λ is nonnegative | grade: DERIVES | status: derived
+    P :188 Z5 at v0.47 | claim: The coefficients of the control's logarithmic derivative are not all nonnegative, and von Mangoldt's function is nonnegative | grade: DERIVES | status: derived
+  `SIDEExplicitFormula.OnePage.zeta_box` at SIDE-explicit-formula
+    E :63 C24 at v0.47 | claim: a zero of ζ on the line between heights 12 and 16 | grade: DERIVES | status: derived
+    P :180 H3 at v0.47 | claim: A zero of ζ on the line between heights 12 and 16 | grade: DERIVES | status: derived
+  `SIDEExplicitFormula.OnePage.zeta_isMultiplicative_control` at SIDE-explicit-formula
+    E :58 C19 at v0.47 | claim: the coefficients of ζ are multiplicative | grade: DERIVES | status: derived
+    P :187 Z4 at v0.47 | claim: The control's coefficients are not multiplicative, and those of ζ are | grade: DERIVES | status: derived
+  `SIDEExplicitFormula.OnePage.zq_coeff_not_multiplicative` at SIDE-explicit-formula
+    E :57 C18 at v0.47 | claim: the coefficients of Z are not multiplicative | grade: DERIVES | status: derived, at 2 and 3
+    P :187 Z4 at v0.47 | claim: The control's coefficients are not multiplicative, and those of ζ are | grade: DERIVES | status: derived
+  `SIDEExplicitFormula.OnePage.zq_explicit_formula_instance` at SIDE-explicit-formula
+    E :50 C11 at v0.47 | claim: the explicit formula for Z | grade: DERIVES | status: derived
+    P :184 Z1 at v0.47 | claim: The explicit formula for the control | grade: DERIVES | status: derived
+  `SIDEExplicitFormula.OnePage.zq_offline_zero` at SIDE-explicit-formula
+    E :55 C16 at v0.47 | claim: a zero of Z off the line, located | grade: DERIVES | status: derived
+    P :186 Z3 at v0.47 | claim: The control has a zero off the line | grade: DERIVES | status: derived
+  `SIDEExplicitFormula.OnePage.zq_weil_positivity_fails` at SIDE-explicit-formula
+    E :51 C12 at v0.47 | claim: the criterion detects at Z: the inequality does not hold | grade: DERIVES | status: derived; detected at the control
+    P :185 Z2 at v0.47 | claim: Weil positivity does not hold for the control | grade: DERIVES | status: derived; detected at the control
+  `none_produce` at SIDE-kernel
+    E :66 C27 at v1.9 | claim: no class's condition holds | grade: DERIVES of a model statement | status: derived for the conditions as defined; a statement about σ and about no function
+    P :169 F7 at v1.9 | claim: No class's condition holds at a σ other than 1/2 | grade: DERIVES of a model statement | status: derived for the conditions as defined; a statement about σ and about no function; the axioms of `produces_offline` are not in the print of the build at its tag
+  `produces_offline` at SIDE-kernel
+    E :65 C26 at v1.9 | claim: each class's condition on a real σ | grade: definition | status: definition; six conditions hold at 1/2 alone and the seventh is a constant; its axioms are in the print of the build at v1.10
+    P :169 F7 at v1.9 | claim: No class's condition holds at a σ other than 1/2 | grade: DERIVES of a model statement | status: derived for the conditions as defined; a statement about σ and about no function; the axioms of `produces_offline` are not in the print of the build at its tag
+### (ii) pointers: the entering to this paper 2 ; this paper to the entering 0
+  E -> P, at (the head): *The Instructions in the Specification of ξ(s), Stage by Stage* (formerly *The Seven Mechanism Classes of ξ(s)*) develops the enumeration; *The Unconditional Surround of ξ*, what holds around the inequality; *The Control at Discriminant −23*, the control; *Paths to the Critical Line*, the other routes, each with its standing; *A Place to Stand*, the whole.
+      beneath, the section of the paper pointed to, THE HEAD (no place named, fewer than three words shared): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v1.4, 2026-12-08
+      | :7 *What is proved about ξ with no premise, and the step at which the account meets the located statement.*
+  E -> P, at Placement: - ***The Instructions in the Specification of ξ(s), Stage by Stage***, ***The Unconditional Surround of ξ***, ***Paths to the Critical Line*** and ***A Place to Stand*** are named in the body where each is used.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (5: instructions, line, specification, stage, stand): 6. The classes, and each class's condition
+      | :64 The specification n² → θ → ξ is read as seven mechanism classes in three stages and an interface, counted 2 + 3 + 2 + 0. The catalogue, and the theorem or the argument behind each stage, are the subject of the companion *The Instructions in the Specification of ξ(s), Stage by Stage*; the kernel comp...
+      | :66 For each class the kernel states a condition on a real number σ.
+      | :68 - **Euler balance.** For every prime p, p^(−σ) = p^(−(1−σ)) exactly when σ = 1/2 (F3).
+### (iii) terms defined in both glossaries: 3 (the entering defines 11, this paper 11) ; near, for the read: 0
+  Control  |  The control
+    E :94 A function that shares the properties a method uses and for which the conclusion is known to be false. Here Z.
+    P :256 the Epstein zeta function of x² + xy + 6y², discriminant −23
+  Located statement  |  The located statement
+    E :99 The inequality W(k) ≥ 0 for every test function k of the class above, also called Weil positivity on that class: the statement that the kernel proves equivalent to the Riemann Hypothesis.
+    P :249 Weil positivity on classK, equivalent to the Riemann Hypothesis
+  Mechanism class  |  Mechanism class
+    E :100 One of the seven ways in which the specification of ξ constrains where a zero can sit.
+    P :253 one of the seven kinds of structure in the specification of ξ, each with its own condition on σ: for six classes the condition holds at σ = 1/2 alone, the seventh selects no value of σ, and no class alone places a zero
+
+## AGAINST *The Third Identity Element of Arithmetic*
+### (i) declarations cited by both: 0 (the entering cites 39, this paper 16)
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 1
+  P -> E, at For readers of the deposited edition: The monograph's criterion is compiled (I8). Where the Hypothesis stands is stated in *Weil Positivity Is Equivalent to the Riemann Hypothesis*.
+      beneath, the section of the paper pointed to, THE HEAD (no place named, fewer than three words shared): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v3.4, 2026-12-09
+      | :7 **The statement.** Let h be a twice continuously differentiable function on the real line with compact support. Let k = h ∗ h̃ be its autocorrelation, where h̃(x) is the complex conjugate of h(−x), and suppose k is even. Write k̂(z) = ∫ k(u) e^{izu} du, Λ for the von Mangoldt function and ψ = Γ′/Γ. ...
+### (iii) terms defined in both glossaries: 1 (the entering defines 11, this paper 11) ; near, for the read: 0
+  Mechanism class  |  Mechanism class
+    E :100 One of the seven ways in which the specification of ξ constrains where a zero can sit.
+    P :247 one of the seven kinds of structure in the specification of ξ, each with its own condition on σ: for six classes the condition holds at σ = 1/2 alone, the seventh selects no value of σ, and no class alone places a zero
+
+## AGAINST *Which Structure Confines the Zeros? The Euler Product, the Class Zeta Functions at Class Numbers 2 and 3, and the Weil Form Beside the Dedekind Zeta*
+### (i) declarations cited by both: 2 (the entering cites 39, this paper 16)
+  `SIDEExplicitFormula.Window.controlFailureExists` at SIDE-explicit-formula
+    E :52 C13 at v0.47 | claim: the detecting test function at Z, vanishing outside [−log 1024, log 1024] | grade: DERIVES | status: derived; detected at the control from its coefficients
+    P :166 E7 at v0.47 | claim: The criterion detects Z_Q0: Weil positivity on classK does not hold on the arithmetic side of its explicit formula, at a named test function supported within log 1024 | grade: DERIVES | status: derived
+  `none_produce` at SIDE-kernel
+    E :66 C27 at v1.9 | claim: no class's condition holds | grade: DERIVES of a model statement | status: derived for the conditions as defined; a statement about σ and about no function
+    P :171 E12 at v1.9 | claim: The per-class conditions on a real σ | grade: DERIVES for C₁ to C₄, each the equation σ = 1 − σ on a real σ; ENCODES-CONCLUSION for C₅, whose condition is defined as σ − 1/2 = 0; for C₆, DERIVES at the level of the model, from a count of active real constraints, one on the line and two off it; ENCODES-CONCLUSION for C₇ | status: derived as stated
+### (ii) pointers: the entering to this paper 1 ; this paper to the entering 1
+  E -> P, at Placement: - ***Which Structure Confines the Zeros?*** sets the control among families with and without an Euler product: the record across function classes, the closed form at class number 2, and Weil's form read with the control's prime weights and with those of the field's zeta function.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (13: across, class, closed, families, form, function, number, prime): Statements with no Lean statement
+      | :175 | Claim | Where it stands |
+      | :176 |:--|:--|
+      | :177 | For class number above 1: infinitely many zeros in Re s > 1, and at least cT zeros in any strip strictly between 1/2 and 1 | classical: Davenport–Heilbronn 1936 and Voronin 1976, as stated in Lee 2012; of the originals, the two notes of Davenport and Heilbronn are read at their opening pages and V...
+  P -> E, at For readers of the deposited edition: At one Epstein function the comparison is compiled (E1 to E7), and across the families tested it is observed. For ζ the criterion is compiled as equivalent to the Riemann Hypothesis (E8); where the Hypothesis stands is stated in *Weil Positivity Is Equivalent to the Riemann Hypothesis*.
+      beneath, the section of the paper pointed to, THE HEAD (no place named, fewer than three words shared): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v3.4, 2026-12-09
+      | :7 **The statement.** Let h be a twice continuously differentiable function on the real line with compact support. Let k = h ∗ h̃ be its autocorrelation, where h̃(x) is the complex conjugate of h(−x), and suppose k is even. Write k̂(z) = ∫ k(u) e^{izu} du, Λ for the von Mangoldt function and ψ = Γ′/Γ. ...
+### (iii) terms defined in both glossaries: 0 (the entering defines 11, this paper 9) ; near, for the read: 0
+
+## (iv) THE CORRECTED CLAIMS (data/b775_claims.txt, 16 claims): the entering paper`s sentences 247, matched 1, claims met 1 ; the needles are the seat`s reading of each claim`s left-hand side, and a second matcher counts the sentences naming its subject alone, not printed
+  (C1) the needles: proof of the riemann hypothesis ; \bproves? the (?:riemann )?hypothesis ; certified premise ; rests on (?:a|one) (?:single )?(?:certified )?premise ; matched 0 ; the subject (\bprov\w*|\bproof\b) named in 12 sentence(s)
+  (C2) the needles: \b(?:route|path|register)s?\b[^.]{0,80}\b(?:closes|closed|reach(?:es)? the (?:critical )?line|places? the zeros) ; matched 0 ; the subject (\broutes?\b|\bpaths?\b|\bregisters?\b) named in 3 sentence(s)
+  (C3) the needles: monoton\w*[^.]{0,120}\bequivalent ; \bequivalent[^.]{0,120}monoton\w* ; matched 0 ; the subject (monoton) named in 0 sentence(s)
+  (C4) the needles: seven (?:mechanism )?classes[^.]{0,160}(?:seven )?(?:quadratic )?fields ; quadratic fields[^.]{0,160}seven (?:mechanism )?classes ; \bone object\b ; \bpair(?:ed|ing)\b[^.]{0,80}\b(?:classes|fields)\b ; matched 0 ; the subject (quadratic fields?|mechanism class) named in 4 sentence(s)
+  (C5) the needles: (?:conservation of spectra|spectral(?:ly)? inert\w*)[^.]{0,160}\b(?:lean|compiled|verified|formali[sz]ed)\b ; \b(?:lean|compiled|verified|formali[sz]ed)\b[^.]{0,160}(?:conservation of spectra|spectral(?:ly)? inert\w*) ; matched 0 ; the subject (conservation of spectra|spectral(?:ly)? inert) named in 0 sentence(s)
+  (C6) the needles: barrier[^.]{0,120}(?:\bZFC\b|formal system|unprovab|cannot be proved|independen) ; (?:\bZFC\b|formal system)[^.]{0,120}barrier ; formal system ; cannot be proved ; unprovab\w* ; matched 0 ; the subject (barrier|\bZFC\b|formal system) named in 1 sentence(s)
+  (C7) the needles: criterion[^.]{0,120}\b(?:prov\w*|refut\w*|fails?)\b[^.]{0,80}\bcontrol ; control[^.]{0,80}\brefut\w* ; matched 0 ; the subject (\bcontrol\b) named in 12 sentence(s)
+  (C8) the needles: \b34\s*(?:to|\u2013|-)\s*60\b ; widths?[^.]{0,60}\b34\b ; matched 0 ; the subject (\bwidths?\b) named in 2 sentence(s)
+  (C9) the needles: li coefficients?[^.]{0,160}\b(?:lean|compiled|derived|finite range|first \d) ; \u03bb_n\s*(?:>|\u2265)\s*0[^.]{0,100}(?:n\s*\u2264|up to|lean) ; matched 1 ; the subject (li coefficient|λ_n) named in 2 sentence(s)
+      :83 - ***The Residue of the Riemann Hypothesis*** takes the inequality in Li's form (C7), gives the type of an object that would supply it, tests at the control what a nonnegative prime side gives, and proves in writing that zeros on the line to height T give λ_n > 0 for n up to T².
+      THE CLAIM AS MADE: Positivity of the Li coefficients on a finite range is derived in Lean | WHAT STANDS: The compiled statement takes its conclusion among its premises; the range is proved on the page from an explicit count of zeros | ITS HOME: The Residue of the Riemann Hypothesis
+  (C10) the needles: \b(?:every|all|each) (?:nontrivial )?zeros?[^.]{0,40}\b(?:is|are) (?:proved )?simple ; simplicity[^.]{0,60}\b(?:is proved|proved|established|a theorem|derived)\b ; matched 0 ; the subject (simpl(?:e|icity)) named in 1 sentence(s)
+  (C11) the needles: conductor (?:of|is) 24 ; \bmodulus 24 ; conductor[^.]{0,60}\ball seven ; matched 0 ; the subject (conductor|modulus) named in 3 sentence(s)
+  (C12) the needles: braid group[^.]{0,120}universal ; universal central extension ; matched 0 ; the subject (braid|central extension) named in 0 sentence(s)
+  (C13) the needles: five times ; \bfive tests?\b ; correlation study ; tested[^.]{0,60}known answers ; matched 0 ; the subject (\btests?\b|\btested\b|correlation) named in 15 sentence(s)
+  (C14) the needles: \bone identification ; single identification ; count of (?:the )?classes[^.]{0,80}\b(?:finding|result|theorem) ; \b(?:finding|result)[^.]{0,80}count of (?:the )?classes ; exhaustive catalogue[^.]{0,120}identification ; matched 0 ; the subject (catalogue|identification|count of (?:the )?classes) named in 0 sentence(s)
+  (C15) the needles: finite euler product ; \bno (?:analytic |meromorphic )?continuation ; matched 0 ; the subject (euler product) named in 4 sentence(s)
+  (C16) the needles: fix(?:es|ed)? (?:each|every) point ; \bpointwise\b ; fixes the (?:critical )?line ; matched 0 ; the subject (\bfix(?:es|ed)?\b) named in 0 sentence(s)
+
+### ### **THE SWEEP FOR TEXT OPP: PAPERS INSIDE 17 ; (i) DECLARATIONS BOTH CITE 38 ; (ii) POINTERS 36 (THE SECTION BENEATH NAMED 2, BY WORDS SHARED 25, THE HEAD 9) ; (iii) TERMS IN BOTH 25, NEAR 0 ; (iv) SENTENCES MATCHED 1 OF 247, CLAIMS MET 1 OF 16 ; THE ENTERING PAPER`S ROWS REFUSED 0 ; IT DECIDES NOTHING.**
