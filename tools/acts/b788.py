@@ -2558,7 +2558,7 @@ def rebuild_wf_ok(S):
         and at(cl0_, 8).startswith('COUNTER: EVENTS 41 ; DEFECTS 17')
         and at(cl0_, 286).strip().startswith('(N1) HOLDS') and at(cl0_, 287).strip().startswith('(N2) HOLDS') and at(cl0_, 288).strip().startswith('(N3) DOES NOT HOLD')
         and at(cl0_, 289).strip().startswith('(N4) HOLDS') and at(cl0_, 290).strip().startswith('(N5) DOES NOT HOLD')
-        and at(cl0_, 323).startswith('### ### **b787 CLOSED AS A RECORD CLOSE'),
+        and at(cl0_, 322).startswith('### ### **b787 CLOSED AS A RECORD CLOSE'),
         '%d line ends ; sha256 %s' % (cb0_.count(b'\n'), _h.sha256(cb0_).hexdigest()[:8]), '1')
     aw0_ = raw_('D:/relay', K.PRE_RELAY, 'data/b787_author_answers.txt').decode('utf-8', 'replace').split(NL)
     add('ruling (2), [W1]', 'the author`s answer at b787`s root: data/b787_author_answers.txt at the act`s start, its prompt at :4, its first option at :5 "The short papers act (Recommended)", the result at :7 (transcript line 12697, 2026-12-09T00:18:52Z) carrying that option`s words',
