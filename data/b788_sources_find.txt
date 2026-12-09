@@ -1,0 +1,21 @@
+b788 -- (R398)(4): THE SOURCE ROWS [SR-4] TO [SR-8] FOUND BY SIZE AND DIGEST, EACH FOUND OR NOT ENTERED (2026-12-09T03:27:22Z)
+### written by tools/b788_sources.py find, committed before its run. The place: the account`s downloads folder, resolved by the account`s known-folder entry for downloads (User Shell Folders), walked once
+### at every depth by os.scandir (1011441 files); a file asked by its size and the opening of its sha256 as block [S] gives them, each as (4)
+### restates it (the texts bank`s sha256 1ad8821b10208cc4, wanted 1ad8821b10208cc4). No folder name, file name or path printed: a candidate by its depth, its modification time (UTC) and its sha256.
+### rows: the row | the file`s number in the row | size | the opening given | VERDICT | the full sha256 | how
+
+## THE CONTROLS (part 1 of the delivery, wanted FOUND; one planted ask, the part`s size with a digest opening 00000000, wanted NOT ENTERED; [SR-4]`s size with a digest opening 00000000, wanted NOT ENTERED)
+  part 1   | 23,505 bytes | 1635ee57d82fd691 | FOUND, wanted FOUND -- AS WANTED | 1635ee57d82fd691fd0a591c4cfe9709e087cb9478a3a4682f274194e11454e5 | candidates of the size 10, opening as given 1 (one digest) ; the first at depth 0, modified 2026-12-09T01:09:30Z
+  planted  | 23,505 bytes | 00000000 | NOT ENTERED, wanted NOT ENTERED -- AS WANTED | - | files of that size 10, none opening as given (1635ee57d82fd691, 5449463264111d9b, d84464042abc3a94)
+  SR-4 planted | 562,796 bytes | 00000000 | NOT ENTERED, wanted NOT ENTERED -- AS WANTED | - | no file of that size at the place
+
+## THE [S] FILES ASKED (5, from the 5 rows SR-4 to SR-8)
+  SR-4  | file 1 | 562,796 bytes | ec465450256b0bff | NOT ENTERED | - | no file of that size at the place
+  SR-5  | file 1 | 552,297 bytes | 7b1598bcac94af6d | NOT ENTERED | - | no file of that size at the place
+  SR-6  | file 1 | 793,224 bytes | 00bfa95a5d582655 | NOT ENTERED | - | no file of that size at the place
+  SR-7  | file 1 | 54,003,676 bytes | 1bd76cab43eb4f30 | FOUND | 1bd76cab43eb4f304733a64f44c596ff2992125670e684c3bf888b763f1bfb3e | candidates of the size 2, opening as given 2 (one digest) ; the first at depth 0, modified 2026-12-01T19:34:02Z
+  SR-8  | file 1 | 185,538 bytes | fa94caeff2510d12 | FOUND | fa94caeff2510d12ac64cef9eebfc31d106b30b30aca041318359bf83864e035 | candidates of the size 2, opening as given 2 (one digest) ; the first at depth 0, modified 2026-12-05T18:45:50Z
+
+## THE ROWS SERVED (a row is served where one of its files is FOUND): SR-7 (file 1), SR-8 (file 1) ; NOT SERVED: SR-4, SR-5, SR-6 ; ROWS NAMING NO FILE: NONE
+
+### ### **SOURCES: [S] ROWS 5 ; FILES ASKED 5 ; FOUND 2 ; ROWS SERVED 2 OF 5 ; CONTROLS 3 OF 3 AS WANTED ; WALKED 1011441 FILES ; 362 s.**
