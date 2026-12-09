@@ -1,0 +1,62 @@
+b791 -- THE THREE DESIGN POINTS OF (R401)(4)(b), THEIR PRINTED READS (tools/b791_design.py); every search with its pattern and its yield
+
+## [P](4) DESIGN POINT ONE: THE DECLARATIONS THAT USE r_Q(1) = 2
+  (a) the census rows whose statement or proof names \brQ_one\b|\bboxF_one\b|\bwQ_one\b|\brQ_half_one\b (the tool`s uses, comments blanked):
+      ZQ/RealAxis.lean :23 zq_ne_zero_of_real_one_lt -- BY THE FORM'S SHAPE
+      ZQ/Growth.lean :37 zq_sub_two_le -- BY THE FORM'S SHAPE
+      ZQ/LogDeriv.lean :23 boxF_one -- BY THE FORM'S SHAPE
+      ZQ/LogDeriv.lean :56 rQ_one -- BY THE FORM'S SHAPE
+      ZQ/LogDeriv.lean :84 cQ_conv -- BY THE FORM'S SHAPE
+      ZQ/LogDeriv.lean :116 wQ_one -- BY THE FORM'S SHAPE
+      ZQ/LogDeriv.lean :231 tQ_wQ_le -- BY THE FORM'S SHAPE
+      ZQ/LogDeriv.lean :341 zq_ne_zero_of_three_halves_le -- BY A BOUND AT -23
+      YIELD 8 declarations, 169 lines
+  (b) beside them, the rows whose seat`s ground names r_Q(1) without the lemma (the recursion`s division and the constants 2 and 4):
+      ZQ/Growth.lean zq_norm_ge -- own: 4 - totQ <= |Z_Q(s)|, the 4 being twice r_Q(1); by its use of zq_sub_two_le (BY THE FORM'S SHAPE)
+      ZQ/LogDeriv.lean cQ -- own: the recursion divides by r_Q(1) = 2 (:65)
+      ZQ/LogDeriv.lean cQ_eq -- own: 2 c(n) = r(n) log n - ..., the 2 being r_Q(1)
+      YIELD 3
+  (c) git grep -E "\brQ_one\b|\bboxF_one\b|\bwQ_one\b|\brQ_half_one\b" at v0.49 over Schema/ZQ (comments included, a lead): YIELD 17 lines in 5 files: ZQ/Growth.lean, ZQ/LogDeriv.lean, ZQ/Mechanism/NoEuler.lean, ZQ/MultLogDeriv.lean, ZQ/RealAxis.lean
+
+## [P](5) DESIGN POINT TWO: THE DECLARATIONS OF THE WIDE DIRECTORY THAT READ THE STRIP`S TWO NUMBERS (WideConfig, Wide/Config.lean :28-:38)
+      Wide/Config.lean :28-:38 structure WideConfig -- reads at :34
+      Wide/Converse.lean :37-:89 theorem liCoeff_summable -- reads at :54
+      Wide/Converse.lean :109-:138 theorem dominant_finite -- reads at :126
+      Wide/Converse.lean :359-:370 def c2Config -- reads at :363
+      Wide/Converse.lean :381-:392 def c2bConfig -- reads at :385
+      Wide/HalfScale.lean :80-:109 def halfConfig -- reads at :88,:90
+      Wide/PositiveControl.lean :51-:62 def pcConfig -- reads at :55
+      Wide/Remainder.lean :28-:48 theorem liTerm_re_abs_le_pow -- reads at :28,:33,:34,:42,:43
+      Wide/Remainder.lean :66-:107 theorem rest_term_le -- reads at :71
+      Wide/StripFree.lean :31-:72 theorem rest_term_le_ne_zero -- reads at :36
+  pattern "\.strip\b|\bstrip\s*:|-1 / 2|3 / 2|\(-1 / 2 : ℝ\)" over the 7 files of Schema/Wide at v0.49, comments blanked: YIELD 10 declarations
+  beside it, git grep -E "\.strip\b" over SIDEExplicitFormula at v0.49 (every reader of a configuration`s strip field, any class, comments included): YIELD 17 lines
+      LiWeil.lean :205
+      LiWeilSym.lean :1172
+      PowerLimit.lean :813
+      PowerWindow.lean :339
+      Product.lean :66
+      RestBound.lean :311
+      Schema/Barrier.lean :89
+      Schema/LiCfg.lean :53
+      Schema/LiConverseCfg.lean :89
+      Schema/LiRemainder.lean :147
+      Schema/Wide/Converse.lean :54
+      Schema/Wide/Converse.lean :126
+      Schema/Wide/HalfScale.lean :90
+      Schema/Wide/Remainder.lean :71
+      Schema/Wide/StripFree.lean :36
+      Schema/ZQ/EF/Contour.lean :97
+      Schema/ZQ/EF/ZeroSum.lean :59
+
+## [P](6) DESIGN POINT THREE: THE KERNEL OF MATHLIB FOR EACH TIER, AT THE KERNEL`S PIN
+  the pin: lake-manifest.json mathlib rev de5ce8a9a66a4aa68a9bdbb35b63a06d34d9ca11 ; the package clone`s HEAD de5ce8a9a66a4aa68a9bdbb35b63a06d34d9ca11 ; EQUAL
+  the control`s own use at v0.49: Schema/ZQ/Theta.lean :86 HurwitzZeta.evenKernel at the shift n/2 in UnitAddCircle, :110 HurwitzZeta.evenKernel_functional_equation
+  pattern "(theorem|lemma|def|noncomputable def) evenKernel_functional_equation\b" (the even kernel`s inversion, for every shift a : UnitAddCircle): YIELD 1 [a name Theta.lean calls: the positive control] -- Mathlib/NumberTheory/LSeries/HurwitzZetaEven.lean:132
+  pattern "(theorem|lemma|def|noncomputable def) hasSum_int_evenKernel\b" (the even kernel as a sum over Z at a real shift): YIELD 1 [a name Theta.lean calls: the positive control] -- Mathlib/NumberTheory/LSeries/HurwitzZetaEven.lean:163
+  pattern "(theorem|lemma|def|noncomputable def) hasSum_int_cosKernel\b" (the cosine kernel as a sum over Z (the character cos 2 pi a k)): YIELD 1 [a name Theta.lean calls: the positive control] -- Mathlib/NumberTheory/LSeries/HurwitzZetaEven.lean:172
+  pattern "(theorem|lemma|def|noncomputable def) evenKernel\b" (the definition of the even kernel): YIELD 1 [a name Theta.lean calls: the positive control] -- Mathlib/NumberTheory/LSeries/HurwitzZetaEven.lean:65
+  pattern "(theorem|lemma|def|noncomputable def) jacobiTheta₂_functional_equation\b" (the two-variable Jacobi theta`s inversion at a general z): YIELD 1 -- Mathlib/NumberTheory/ModularForms/JacobiTheta/TwoVariable.lean:465
+  pattern "theta.*QuadraticForm|QuadraticForm.*theta|Epstein" (a theta of a general positive definite binary quadratic form): YIELD 0
+  THE POSITIVE CONTROL: 4 of 4 names Theta.lean calls found at the pin -- AS WANTED
+
