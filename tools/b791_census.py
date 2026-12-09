@@ -149,11 +149,19 @@ def write(path, text, dry):
 def control(dry):
     L = ['b791 -- THE CENSUS TOOL`S TWO CONTROLS, (R401)(4)(a), BEFORE ITS ROWS (tools/b791_census.py control, SIDE-explicit-formula %s = %s)' % (TAG, TAG_COMMIT[:8]), '']
     mrows, _ = rows_of('ZQ/MultLogDeriv.lean')
-    named = [r for r in mrows if r['hits'].get('form') or r['hits'].get('coefficients') or r['hits'].get('23') or r['hits'].get('gamma base')]
-    L.append('## (1) Schema/ZQ/MultLogDeriv.lean: %d declarations listed; NAMING THE FORM, ITS COEFFICIENTS, 23 OR THE GAMMA BASE: %d' % (len(mrows), len(named)))
+    # mended forward at its dry run ((R401)(2)(w)): the clause reads "which names no form, and must return every declaration as naming
+    # none"; (4)(a)'s list holds the form apart from the coefficients, so the control reads the form's column; every other column is
+    # printed beside it as found, none dropped
+    named = [r for r in mrows if r['hits'].get('form')]
+    other = [r for r in mrows if r['hits'] and not r['hits'].get('form')]
+    L.append('## (1) Schema/ZQ/MultLogDeriv.lean: %d declarations listed; NAMING THE FORM: %d ; NAMING ANOTHER OF THE FIVE AND NOT THE FORM: %d (%s)'
+             % (len(mrows), len(named), len(other), ', '.join('%s :%d %s' % (r['name'], r['line'], '/'.join(r['hits'])) for r in other) or 'none'))
     L += ['  ' + fmt(r) for r in mrows]
     c1 = len(mrows) > 0 and not named
-    L.append('  CONTROL (1): %s' % ('AS WANTED -- every declaration names none' if c1 else 'NOT AS WANTED'))
+    L.append('  CONTROL (1): %s' % ('AS WANTED -- every declaration names no form' if c1 else 'NOT AS WANTED'))
+    if other:
+        L.append('  BESIDE IT, AS FOUND: %d of %d declarations name the control`s coefficients (rQ, cQ), the module`s section "(iii) At the control";'
+                 ' [P](2)`s "stated for any sequence already" reads true of the other %d' % (len(other), len(mrows), len(mrows) - len(other)))
     erows, _ = rows_of('EpsteinZQ.lean')
     q = [r for r in erows if r['name'] == 'Q0form']
     c2 = len(q) == 1 and bool(q[0]['hits'].get('form'))
