@@ -1,0 +1,1210 @@
+{
+ "rule": "A declaration takes the later of (1) the class of its own statement and proof and (2) the facts its uses carry, one step: a use of a declaration not FORM-FREE lifts it to BY THE DISCRIMINANT at least; a use passes BY THE FORM`S SHAPE or BY A BOUND AT -23 on only where the used declaration`s own statement carries that fact (CARRY below), a use whose statement is true of every form passing nothing further. Own text: a = 1 or b = 1 (the completed square, 4Q = (2m+n)^2 + 23n^2, the box |m| <= 2k, |n| <= k, the character (-1)^(nk)), r_Q(1) = 2 or the recursion`s division by it: SHAPE; an inequality proved for this form alone (Z_Q(3/2) < 4, the row constants of Bound.lean) and the non-vanishing drawn from it: BOUND; the form`s objects, 23 as |D|, and the strip`s numbers -1/2, 3/2 as numbers: BY THE DISCRIMINANT; a statement and proof naming none of these and using only FORM-FREE declarations: FORM-FREE.",
+ "read": "the seat`s, every row`s statement and hit lines read whole (scratch stmts.txt), 2026-12-09",
+ "classes": {
+  "EpsteinZQ.lean Q0form": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "own: the form itself, (1, 1, 6), the parameter of the family"
+  },
+  "EpsteinZQ.lean four_mul_Q0form": {
+   "class": "BY THE FORM'S SHAPE",
+   "ground": "own: 4Q = (2m + n)^2 + 23 n^2, the completed square at a = 1, b = 1"
+  },
+  "EpsteinZQ.lean Q0form_nonneg": {
+   "class": "BY THE FORM'S SHAPE",
+   "ground": "names form and uses Q0form, four_mul_Q0form; by its use of four_mul_Q0form (BY THE FORM'S SHAPE)"
+  },
+  "EpsteinZQ.lean rQ": {
+   "class": "BY THE FORM'S SHAPE",
+   "ground": "own: counted over the box |m| <= 2k, |n| <= k, radii of this form`s coefficients"
+  },
+  "EpsteinZQ.lean rQ_zero": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names coefficients and uses rQ; its proof keeps its shape with the form a parameter"
+  },
+  "EpsteinZQ.lean ZQ": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names coefficients and uses rQ; its proof keeps its shape with the form a parameter"
+  },
+  "EpsteinZQ.lean qBase": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "own: 2 pi / sqrt 23, 23 as |D|"
+  },
+  "EpsteinZQ.lean ZQContinuation": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names coefficients/gamma base and uses ZQ, qBase, rQ; its proof keeps its shape with the form a parameter"
+  },
+  "EpsteinZQ.lean LambdaQZeros": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "EpsteinZQ.lean ZQZeros": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "EpsteinZQ.lean zeroSideQ": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "EpsteinZQ.lean primeTermQ": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "EpsteinZQ.lean bracketQ": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "own: log(2 pi / sqrt 23), 23 as |D|"
+  },
+  "EpsteinZQ.lean archTermQ": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses bracketQ; its proof keeps its shape with the form a parameter"
+  },
+  "EpsteinZQ.lean ZQExplicitFormula": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses archTermQ; its proof keeps its shape with the form a parameter"
+  },
+  "EpsteinZQ.lean ZQPremises": {
+   "class": "BY A BOUND AT -23",
+   "ground": "own: its logDeriv field on Re s >= 3/2, the half-plane of Z_Q(3/2) < 4"
+  },
+  "EpsteinZQ.lean zqZeros_ne_zero": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "EpsteinZQ.lean zq_count": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses ZQPremises; its proof keeps its shape with the form a parameter"
+  },
+  "EpsteinZQ.lean zq_explicit_formula": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses ZQPremises, archTermQ; its proof keeps its shape with the form a parameter"
+  },
+  "EpsteinZQ.lean zq_li_nonneg_imp_online": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses ZQPremises; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Lattice.lean qR": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names form and uses Q0form; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Lattice.lean qR_eq": {
+   "class": "BY THE FORM'S SHAPE",
+   "ground": "own: (m + n/2)^2 + (23/4) n^2, the completed square [P](3) names"
+  },
+  "ZQ/Lattice.lean qR_nonneg": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses Q0form_nonneg, qR; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Lattice.lean half_le_qR": {
+   "class": "BY THE FORM'S SHAPE",
+   "ground": "own: (m^2 + n^2)/2 <= Q by nlinarith on the coefficients 1, 1, 6"
+  },
+  "ZQ/Lattice.lean one_le_Q0form": {
+   "class": "BY THE FORM'S SHAPE",
+   "ground": "names form and uses Q0form, four_mul_Q0form; by its use of four_mul_Q0form (BY THE FORM'S SHAPE)"
+  },
+  "ZQ/Lattice.lean one_le_qR": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses one_le_Q0form, qR; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Lattice.lean qR_zero": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names form and uses Q0form, qR; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Lattice.lean gauss_summable": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/Lattice.lean lattice_summable": {
+   "class": "BY THE FORM'S SHAPE",
+   "ground": "names no form in its own text and uses half_le_qR, qR; by its use of half_le_qR (BY THE FORM'S SHAPE)"
+  },
+  "ZQ/Lattice.lean qN": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names form and uses Q0form; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Lattice.lean qN_cast": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names form and uses Q0form, Q0form_nonneg, qN, qR; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Lattice.lean mem_box": {
+   "class": "BY THE FORM'S SHAPE",
+   "ground": "own: the box |m| <= 2k, |n| <= k from the coefficients"
+  },
+  "ZQ/Lattice.lean boxF": {
+   "class": "BY THE FORM'S SHAPE",
+   "ground": "own: the box |m| <= 2k, |n| <= k"
+  },
+  "ZQ/Lattice.lean rQ_eq_card": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names coefficients and uses boxF, rQ; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Lattice.lean preimage_boxF": {
+   "class": "BY THE FORM'S SHAPE",
+   "ground": "names form and uses Q0form, Q0form_nonneg, boxF, mem_box, qN; by its use of mem_box (BY THE FORM'S SHAPE)"
+  },
+  "ZQ/Lattice.lean preimage_zero": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names form and uses Q0form, one_le_Q0form, qN; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Lattice.lean hasSum_fiber": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names form/coefficients and uses Q0form, boxF, preimage_boxF, preimage_zero, qN, rQ ...; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Lattice.lean lattice_rpow_summable": {
+   "class": "BY THE FORM'S SHAPE",
+   "ground": "names form and uses Q0form, half_le_qR, one_le_qR, qN, qN_cast, qR; by its use of half_le_qR (BY THE FORM'S SHAPE)"
+  },
+  "ZQ/Lattice.lean rQ_term_summable": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names coefficients and uses hasSum_fiber, lattice_rpow_summable, rQ, rQ_zero; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Lattice.lean zq_summable": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names coefficients and uses rQ, rQ_term_summable, rQ_zero; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Theta.lean thetaU": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses qR; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Theta.lean cTerm": {
+   "class": "BY THE FORM'S SHAPE",
+   "ground": "own: the character exp(2 pi i (n/2) k) = (-1)^(nk), b = 1`s half shift, [P](3)"
+  },
+  "ZQ/Theta.lean cTerm_comm": {
+   "class": "BY THE FORM'S SHAPE",
+   "ground": "names no form in its own text and uses cTerm; by its use of cTerm (BY THE FORM'S SHAPE)"
+  },
+  "ZQ/Theta.lean norm_cTerm": {
+   "class": "BY THE FORM'S SHAPE",
+   "ground": "names no form in its own text and uses cTerm; by its use of cTerm (BY THE FORM'S SHAPE)"
+  },
+  "ZQ/Theta.lean eG": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/Theta.lean eG_nonneg": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/Theta.lean eG_summable": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/Theta.lean dblTerm": {
+   "class": "BY THE FORM'S SHAPE",
+   "ground": "names no form in its own text and uses cTerm; by its use of cTerm (BY THE FORM'S SHAPE)"
+  },
+  "ZQ/Theta.lean dbl": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses dblTerm; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Theta.lean dbl_summable": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses dblTerm, norm_cTerm; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Theta.lean dbl_comm": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses cTerm_comm, dbl, dblTerm, dbl_summable; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Theta.lean thetaU_eq": {
+   "class": "BY THE FORM'S SHAPE",
+   "ground": "own: the sum in m by the even kernel with the character (-1)^(nk) at the completed square of a = 1, b = 1; by its use of cTerm (BY THE FORM'S SHAPE); by its use of qR_eq (BY THE FORM'S SHAPE)"
+  },
+  "ZQ/Theta.lean thetaU_inversion": {
+   "class": "BY THE FORM'S SHAPE",
+   "ground": "names 23 and uses dbl_comm, thetaU, thetaU_eq; by its use of thetaU_eq (BY THE FORM'S SHAPE)"
+  },
+  "ZQ/FEPair.lean cc": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "own: 2 / sqrt 23, 23 as |D|"
+  },
+  "ZQ/FEPair.lean sqrt23_pos": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "own: 23 as |D|"
+  },
+  "ZQ/FEPair.lean cc_pos": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses cc, sqrt23_pos; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/FEPair.lean cc_sq": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "own: cc^2 * 23 = 4, 23 as |D|"
+  },
+  "ZQ/FEPair.lean thetaC": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses cc, thetaU; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/FEPair.lean thetaU_continuousOn": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses lattice_summable, qR, qR_nonneg, thetaU; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/FEPair.lean thetaC_continuousOn": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses cc, cc_pos, thetaC, thetaU, thetaU_continuousOn; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/FEPair.lean thetaU_sub_one": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses lattice_summable, one_le_qR, qR, qR_zero, thetaU; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/FEPair.lean thetaC_decay": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses cc, cc_pos, thetaC, thetaU, thetaU_sub_one; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/FEPair.lean thetaC_feq": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names 23 and uses cc, cc_pos, cc_sq, thetaC, thetaU, thetaU_inversion; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/FEPair.lean zqPair": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses thetaC, thetaC_continuousOn, thetaC_decay, thetaC_feq; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/FEPair.lean zqPair_symm_f_modif": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses thetaC, zqPair; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/FEPair.lean zqPair_symm_Λ": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses zqPair, zqPair_symm_f_modif; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/FEPair.lean zqPair_Λ_one_sub": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses zqPair, zqPair_symm_Λ; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Continuation.lean lam": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "own: 2 pi / sqrt 23, 23 as |D|"
+  },
+  "ZQ/Continuation.lean lam_pos": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses lam, sqrt23_pos; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Continuation.lean pi_mul_cc": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses cc, lam; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Continuation.lean qBase_eq": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names gamma base and uses lam, qBase; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Continuation.lean qBase_ne": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names gamma base and uses lam_pos, qBase; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Continuation.lean qBase_cpow_ne": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names gamma base and uses qBase, qBase_ne; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Continuation.lean hasSum_theta_sub_one": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names coefficients and uses cc, cc_pos, hasSum_fiber, lam, lattice_summable, pi_mul_cc ...; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Continuation.lean zqPair_Λ_eq_of_re": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names coefficients/gamma base and uses ZQ, hasSum_theta_sub_one, lam, lam_pos, qBase, qBase_eq ...; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Continuation.lean zqPair_Λ_eq": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses zqPair; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Continuation.lean zqFn": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names gamma base and uses qBase, zqPair; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Continuation.lean zqFn_aux": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/Continuation.lean mul_zqFn_eq": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names gamma base and uses qBase, qBase_cpow_ne, zqFn, zqPair, zqPair_Λ_eq; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Continuation.lean zqFn_agrees": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses ZQ, mul_zqFn_eq, qBase_cpow_ne, zqFn, zqPair_Λ_eq_of_re; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Continuation.lean zqFn_holomorphic": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names gamma base and uses qBase, qBase_ne, zqFn, zqPair; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Continuation.lean zqFn_functional_equation": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names gamma base and uses mul_zqFn_eq, qBase, zqFn, zqPair_Λ_one_sub; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Continuation.lean thetaFr": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses cc, thetaU; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Continuation.lean f_modif_real": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses thetaC, thetaFr, zqPair; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Continuation.lean zqPair_Λ₀_real": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses f_modif_real, thetaFr, zqPair; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Continuation.lean zqFn_real": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses lam, lam_pos, qBase_eq, zqFn, zqPair_Λ₀_real; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Continuation.lean zq_continuation": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses ZQContinuation, zqFn, zqFn_agrees, zqFn_functional_equation, zqFn_holomorphic, zqFn_real ...; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Continuation.lean exists_zq_continuation": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses ZQContinuation, zqFn, zq_continuation; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/RealAxis.lean zq_ne_zero_of_real_one_lt": {
+   "class": "BY THE FORM'S SHAPE",
+   "ground": "names coefficients and uses rQ, rQ_one, rQ_term_summable, zqFn, zqFn_agrees; by its use of rQ_one (BY THE FORM'S SHAPE)"
+  },
+  "ZQ/Growth.lean totQ": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses wQ; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Growth.lean totQ_lt": {
+   "class": "BY A BOUND AT -23",
+   "ground": "own: totQ < 4: Z_Q(3/2) < 4 itself; by its use of zq_three_halves_tsum_lt (BY A BOUND AT -23)"
+  },
+  "ZQ/Growth.lean totQ_nonneg": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses totQ, wQ_nonneg; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Growth.lean norm_two_eq": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/Growth.lean zq_sub_two_le": {
+   "class": "BY THE FORM'S SHAPE",
+   "ground": "own: |Z_Q(s) - 2| <= totQ - 2, the 2 being r_Q(1) (:42-:43); by its use of rQ_one (BY THE FORM'S SHAPE); by its use of wQ_one (BY THE FORM'S SHAPE)"
+  },
+  "ZQ/Growth.lean zq_norm_le": {
+   "class": "BY THE FORM'S SHAPE",
+   "ground": "names no form in its own text and uses totQ, zqFn, zq_sub_two_le; by its use of zq_sub_two_le (BY THE FORM'S SHAPE)"
+  },
+  "ZQ/Growth.lean zq_norm_ge": {
+   "class": "BY THE FORM'S SHAPE",
+   "ground": "own: 4 - totQ <= |Z_Q(s)|, the 4 being twice r_Q(1); by its use of zq_sub_two_le (BY THE FORM'S SHAPE)"
+  },
+  "ZQ/Growth.lean zq_three_halves_eq": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names coefficients and uses aQ, rQ, totQ, wQ, zqFn, zqFn_agrees; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Growth.lean norm_Gamma_le": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/Growth.lean Gamma_Icc_bound": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/Growth.lean norm_sin_le_exp": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/Growth.lean norm_inv_Gamma_le": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/Growth.lean inv_Gamma_strip": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations (3/2 as a number, no form)"
+  },
+  "ZQ/Growth.lean Lam0_bounded": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses zqPair; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Growth.lean norm_qpow": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names gamma base and uses lam, lam_pos, qBase, qBase_eq; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Growth.lean qMax": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "own: lam at the strip`s numbers -1/2 and 3/2, numbers a parameter replaces"
+  },
+  "ZQ/Growth.lean qMax_nonneg": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses lam_pos, qMax; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Growth.lean norm_qpow_le": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names gamma base and uses lam, lam_pos, norm_qpow, qBase, qMax; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Growth.lean norm_le_of_sq": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/Growth.lean add_two_re": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/Growth.lean add_two_im": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/Growth.lean norm_one_sub_le": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/Growth.lean norm_add_one_le": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/Growth.lean norm_self_le": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/Growth.lean one_le_norm_add_two": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/Growth.lean aE_strip_bound": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names gamma base and uses Lam0_bounded, aE, norm_qpow_le, qBase, qMax, qMax_nonneg ...; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Growth.lean aE_right": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses aE, aE_eq, totQ, totQ_nonneg, zqFn, zq_norm_le; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Growth.lean aE_left": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names gamma base and uses aE, aE_eq, lam, lam_pos, norm_qpow, qBase ...; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Growth.lean growthM": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses lam, totQ; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Growth.lean growthM_nonneg": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses growthM, lam_pos, totQ_nonneg; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Growth.lean aE_growth": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses aE, aE_differentiable, aE_left, aE_right, aE_strip_bound, growthM ...; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Bound.lean wR": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/Bound.lean gR": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/Bound.lean wR_pos": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/Bound.lean wR_sq": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/Bound.lean hasDerivAt_wR": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/Bound.lean gR_aux": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/Bound.lean hasDerivAt_gR": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/Bound.lean gR_le": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/Bound.lean neg_gR_le": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/Bound.lean cube_aux": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/Bound.lean row_step": {
+   "class": "BY A BOUND AT -23",
+   "ground": "own: a >= 23/4 with the constants 1.239 and 1.38 fitted to -23"
+  },
+  "ZQ/Bound.lean rowT": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/Bound.lean rowT_nonneg": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/Bound.lean telescope_le": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/Bound.lean row_le": {
+   "class": "BY A BOUND AT -23",
+   "ground": "names 23 and uses row_step; by its use of row_step (BY A BOUND AT -23)"
+  },
+  "ZQ/Bound.lean zF": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses qN; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Bound.lean zF_nonneg": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses zF; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Bound.lean zF_summable": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses lattice_rpow_summable, zF; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Bound.lean rpow_aux": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations (3/2 as a number, no form)"
+  },
+  "ZQ/Bound.lean zF_row": {
+   "class": "BY THE FORM'S SHAPE",
+   "ground": "own: the rows (23/4) n^2 and the shift n/2 of the completed square; by its use of qR_eq (BY THE FORM'S SHAPE)"
+  },
+  "ZQ/Bound.lean row_a_le": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "own: 23/4 <= (23/4) n^2, 23 as |D|"
+  },
+  "ZQ/Bound.lean row_zF_le": {
+   "class": "BY A BOUND AT -23",
+   "ground": "names 23 and uses row_a_le, row_le, zF, zF_row; by its use of row_le (BY A BOUND AT -23)"
+  },
+  "ZQ/Bound.lean zF_zero_row": {
+   "class": "BY THE FORM'S SHAPE",
+   "ground": "own: zF(m, 0) = 1/|m|^3: Q(m, 0) = m^2 at a = 1; by its use of qR_eq (BY THE FORM'S SHAPE)"
+  },
+  "ZQ/Bound.lean zeta3_aux": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/Bound.lean zeta3_partial": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/Bound.lean row_zero_le": {
+   "class": "BY THE FORM'S SHAPE",
+   "ground": "own: the row n = 0 at a = 1, bounded by 2 zeta(3) < 65/27; by its use of zF_zero_row (BY THE FORM'S SHAPE)"
+  },
+  "ZQ/Bound.lean zR": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses zF; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Bound.lean zSwap_summable": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses zF, zF_summable; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Bound.lean zq_lattice_eq": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses zF, zR, zSwap_summable; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Bound.lean zR_row_summable": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses zF, zSwap_summable; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Bound.lean zR_summable": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses zR, zSwap_summable; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Bound.lean zR_le": {
+   "class": "BY A BOUND AT -23",
+   "ground": "names no form in its own text and uses row_zF_le, zR, zR_row_summable; by its use of row_zF_le (BY A BOUND AT -23)"
+  },
+  "ZQ/Bound.lean hasSum_zeta_two_succ": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/Bound.lean zq_three_halves_lt": {
+   "class": "BY A BOUND AT -23",
+   "ground": "own: the lattice sum at 3/2 below 4, the bound at -23; by its use of zR_le (BY A BOUND AT -23)"
+  },
+  "ZQ/Bound.lean fiber_eq": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names coefficients and uses rQ, rQ_zero; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Bound.lean zq_three_halves_tsum_lt": {
+   "class": "BY A BOUND AT -23",
+   "ground": "names coefficients and uses fiber_eq, hasSum_fiber, rQ, zF, zF_summable, zq_three_halves_lt; by its use of zq_three_halves_lt (BY A BOUND AT -23)"
+  },
+  "ZQ/LogDeriv.lean boxF_one": {
+   "class": "BY THE FORM'S SHAPE",
+   "ground": "own: boxF 1 = {(1,0), (-1,0)} by 4Q = (2m+n)^2 + 23n^2: r_Q(1) = 2; by its use of four_mul_Q0form (BY THE FORM'S SHAPE)"
+  },
+  "ZQ/LogDeriv.lean rQ_one": {
+   "class": "BY THE FORM'S SHAPE",
+   "ground": "own: r_Q(1) = 2; by its use of boxF_one (BY THE FORM'S SHAPE)"
+  },
+  "ZQ/LogDeriv.lean cQ": {
+   "class": "BY THE FORM'S SHAPE",
+   "ground": "own: the recursion divides by r_Q(1) = 2 (:65)"
+  },
+  "ZQ/LogDeriv.lean cQ_le_one": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names coefficients and uses cQ; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/LogDeriv.lean cQ_eq": {
+   "class": "BY THE FORM'S SHAPE",
+   "ground": "own: 2 c(n) = r(n) log n - ..., the 2 being r_Q(1)"
+  },
+  "ZQ/LogDeriv.lean cQ_conv": {
+   "class": "BY THE FORM'S SHAPE",
+   "ground": "names coefficients and uses cQ, cQ_eq, cQ_le_one, rQ, rQ_one; by its use of cQ_eq (BY THE FORM'S SHAPE); by its use of rQ_one (BY THE FORM'S SHAPE)"
+  },
+  "ZQ/LogDeriv.lean wQ": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "own: the exponent 3/2, the strip`s number"
+  },
+  "ZQ/LogDeriv.lean uQ": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "own: the exponent 3/2, the strip`s number"
+  },
+  "ZQ/LogDeriv.lean vQ": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "own: the exponent 3/2, the strip`s number"
+  },
+  "ZQ/LogDeriv.lean wQ_nonneg": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses wQ; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/LogDeriv.lean uQ_nonneg": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses uQ; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/LogDeriv.lean vQ_nonneg": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses vQ; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/LogDeriv.lean wQ_one": {
+   "class": "BY THE FORM'S SHAPE",
+   "ground": "names coefficients and uses rQ_one, wQ; by its use of rQ_one (BY THE FORM'S SHAPE)"
+  },
+  "ZQ/LogDeriv.lean wQ_summable": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names coefficients and uses rQ_term_summable, wQ; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/LogDeriv.lean abs_sub_le_add": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/LogDeriv.lean uQ_step": {
+   "class": "BY THE FORM'S SHAPE",
+   "ground": "names coefficients and uses cQ, cQ_eq, rQ, uQ, vQ, wQ; by its use of cQ_eq (BY THE FORM'S SHAPE)"
+  },
+  "ZQ/LogDeriv.lean tQ": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/LogDeriv.lean pairQ": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/LogDeriv.lean double_le": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/LogDeriv.lean uQ_sum_eq": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names coefficients and uses cQ_le_one, uQ; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/LogDeriv.lean tQ_wQ_le": {
+   "class": "BY THE FORM'S SHAPE",
+   "ground": "names no form in its own text and uses wQ, wQ_nonneg, wQ_one, wQ_summable; by its use of wQ_one (BY THE FORM'S SHAPE)"
+  },
+  "ZQ/LogDeriv.lean uQ_sum_le": {
+   "class": "BY A BOUND AT -23",
+   "ground": "names no form in its own text and uses tQ_wQ_le, uQ, uQ_nonneg, uQ_step, uQ_sum_eq, vQ ...; by its use of tQ_wQ_le (BY THE FORM'S SHAPE); by its use of uQ_step (BY THE FORM'S SHAPE); by its use of zq_three_halves_tsum_lt (BY A BOUND AT -23)"
+  },
+  "ZQ/LogDeriv.lean uQ_summable": {
+   "class": "BY A BOUND AT -23",
+   "ground": "names no form in its own text and uses uQ, uQ_nonneg, uQ_sum_le, vQ; by its use of uQ_sum_le (BY A BOUND AT -23)"
+  },
+  "ZQ/LogDeriv.lean aQ": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names coefficients and uses rQ; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/LogDeriv.lean cC": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names coefficients and uses cQ; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/LogDeriv.lean aQ_abscissa": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses aQ, zq_summable; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/LogDeriv.lean logMul_norm": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names coefficients and uses aQ, rQ; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/LogDeriv.lean vQ_summable": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names coefficients and uses aQ, aQ_abscissa, logMul_norm, rQ_zero, vQ; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/LogDeriv.lean cC_summable": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names coefficients and uses cC, cQ, cQ_le_one, uQ, uQ_summable, vQ_summable; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/LogDeriv.lean conv_eq": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names coefficients and uses aQ, cC, cQ, cQ_conv, rQ; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/LogDeriv.lean zq_series": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses aQ, cC, cC_summable, conv_eq, zq_summable; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/LogDeriv.lean zq_ne_zero_of_three_halves_le": {
+   "class": "BY A BOUND AT -23",
+   "ground": "own: no zero on Re s >= 3/2 from r_Q(1) = 2 and the sum at 3/2 below 4; by its use of zq_three_halves_tsum_lt (BY A BOUND AT -23)"
+  },
+  "ZQ/LogDeriv.lean deriv_zq": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses aQ, aQ_abscissa, zqFn, zqFn_agrees; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/LogDeriv.lean zq_logDeriv": {
+   "class": "BY A BOUND AT -23",
+   "ground": "names coefficients and uses aQ, cC, cQ, deriv_zq, zqFn, zqFn_agrees ...; by its use of zq_ne_zero_of_three_halves_le (BY A BOUND AT -23)"
+  },
+  "ZQ/Zeros.lean zq_differentiableAt": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses zqFn, zqFn_holomorphic; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Zeros.lean zq_analyticOnNhd": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses zqFn, zq_differentiableAt; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Zeros.lean compl_one_preconnected": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/Zeros.lean two_mem_compl": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/Zeros.lean zq_conj_of_one_lt_re": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names coefficients and uses aQ, rQ, zqFn, zqFn_agrees; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Zeros.lean zq_conj": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses zqFn, zq_analyticOnNhd, zq_conj_of_one_lt_re, zq_differentiableAt; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Zeros.lean zq_fe": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names gamma base and uses mul_zqFn_eq, qBase, zqFn, zqPair_Λ_one_sub; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Zeros.lean aE": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names gamma base and uses qBase, zqPair; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Zeros.lean qpow_differentiable": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names gamma base and uses qBase, qBase_ne; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Zeros.lean aE_differentiable": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names gamma base and uses aE, qBase, qpow_differentiable, zqPair; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Zeros.lean aE_aux": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/Zeros.lean aE_eq": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses aE, zqFn; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Zeros.lean aE_one": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names gamma base and uses aE, qBase; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Zeros.lean aE_zero_finite": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses aE, aE_differentiable, aE_one, qBase_ne; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Zeros.lean mem_C": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses zqFn; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Zeros.lean C_gamma_ne": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses mem_C, zqFn; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Zeros.lean C_re_lt": {
+   "class": "BY A BOUND AT -23",
+   "ground": "own: Re rho < 3/2 from the non-vanishing of the bound at -23; by its use of zq_ne_zero_of_three_halves_le (BY A BOUND AT -23)"
+  },
+  "ZQ/Zeros.lean C_gamma_one_sub": {
+   "class": "BY A BOUND AT -23",
+   "ground": "names no form in its own text and uses C_re_lt, mem_C, zqFn; by its use of C_re_lt (BY A BOUND AT -23)"
+  },
+  "ZQ/Zeros.lean C_re_gt": {
+   "class": "BY A BOUND AT -23",
+   "ground": "own: -1/2 < Re rho by reflection of the non-vanishing of the bound at -23; by its use of zq_ne_zero_of_three_halves_le (BY A BOUND AT -23)"
+  },
+  "ZQ/Zeros.lean C_conj": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses mem_C, zqFn, zq_conj; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Zeros.lean C_one_sub": {
+   "class": "BY A BOUND AT -23",
+   "ground": "names no form in its own text and uses C_gamma_ne, C_gamma_one_sub, C_re_lt, mem_C, qBase_cpow_ne, zqFn ...; by its use of C_re_lt (BY A BOUND AT -23)"
+  },
+  "ZQ/Zeros.lean zq_order_ne_top": {
+   "class": "BY A BOUND AT -23",
+   "ground": "names no form in its own text and uses zqFn, zq_analyticOnNhd, zq_ne_zero_of_three_halves_le; by its use of zq_ne_zero_of_three_halves_le (BY A BOUND AT -23)"
+  },
+  "ZQ/Zeros.lean zq_order_cast": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses zqFn, zq_order_ne_top; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Zeros.lean zq_analyticAt": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses zqFn, zq_analyticOnNhd; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Zeros.lean C_one_le_mult": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses mem_C, zqFn, zq_analyticAt, zq_order_cast; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Zeros.lean zq_order_conj": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses zqFn, zq_conj; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Zeros.lean Lam_analyticAt": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses zqPair, zqPair_Λ_eq; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Zeros.lean zq_mul_aux": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/Zeros.lean zq_order_eq_Lam": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names gamma base and uses Lam_analyticAt, mul_zqFn_eq, qBase, qBase_cpow_ne, qpow_differentiable, zqFn ...; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Zeros.lean Lam_order_one_sub": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses zqPair, zqPair_Λ_one_sub; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Zeros.lean C_mult_reflect": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses C_conj, C_gamma_ne, C_one_sub, Lam_order_one_sub, mem_C, zqFn ...; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Zeros.lean C_finite_window": {
+   "class": "BY A BOUND AT -23",
+   "ground": "names no form in its own text and uses C_re_gt, C_re_lt, aE, aE_eq, aE_zero_finite, mem_C ...; by its use of C_re_gt (BY A BOUND AT -23); by its use of C_re_lt (BY A BOUND AT -23)"
+  },
+  "ZQ/Zeros.lean zqZeroConfig": {
+   "class": "BY A BOUND AT -23",
+   "ground": "names no form in its own text and uses C_conj, C_finite_window, C_mult_reflect, C_one_le_mult, C_one_sub, C_re_gt ...; by its use of C_re_gt (BY A BOUND AT -23); by its use of C_re_lt (BY A BOUND AT -23)"
+  },
+  "ZQ/Zeros.lean zq_zeros": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses mem_C, zqFn, zqZeroConfig, zq_analyticAt, zq_order_cast; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Zeros.lean exists_zq_zeros": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses zqFn, zqZeroConfig, zq_zeros; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Count.lean wide_finsum_mult_mono": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/Count.lean wide_N_le_two_mul_half": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/Count.lean aE_order_eq": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses aE, aE_eq, zqFn, zq_analyticAt; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Count.lean aE_orderNat_eq": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses aE, aE_order_eq, zqFn; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Count.lean gQ": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses aE; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Count.lean comp_affine_aE": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses aE, aE_differentiable; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Count.lean gQ_analyticAt": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses comp_affine_aE, gQ; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Count.lean analyticOrderNatAt_gQ": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses aE, comp_affine_aE, gQ; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Count.lean centre_re": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations (3/2 as a number, no form)"
+  },
+  "ZQ/Count.lean centre_im": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations (3/2 as a number, no form)"
+  },
+  "ZQ/Count.lean kappa_re": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/Count.lean kappa_im": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/Count.lean aE_lower": {
+   "class": "BY A BOUND AT -23",
+   "ground": "names no form in its own text and uses aE, aE_eq, totQ, totQ_lt, zqFn, zq_norm_ge; by its use of totQ_lt (BY A BOUND AT -23)"
+  },
+  "ZQ/Count.lean NhalfQ": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses zqZeroConfig; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/Count.lean halfQ_count": {
+   "class": "BY A BOUND AT -23",
+   "ground": "names no form in its own text and uses C_re_lt, NhalfQ, aE, aE_eq, aE_growth, aE_lower ...; by its use of C_re_lt (BY A BOUND AT -23); by its use of totQ_lt (BY A BOUND AT -23)"
+  },
+  "ZQ/Count.lean zq_count_holds": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses NhalfQ, halfQ_count, zqZeroConfig; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/EF/Xi.lean lamQ": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses zqPair; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/EF/Xi.lean lamQ_eq_mul": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names gamma base and uses lamQ, mul_zqFn_eq, qBase, zqFn; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/EF/Xi.lean lamQ_eq": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses lamQ, zqPair, zqPair_Λ_eq; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/EF/Xi.lean lamQ_one_sub": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses lamQ, zqPair_Λ_one_sub; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/EF/Xi.lean lamQ_analyticAt": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses Lam_analyticAt, lamQ; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/EF/Xi.lean lamQ_differentiableAt": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses lamQ, lamQ_analyticAt; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/EF/Xi.lean re_pos_ne_zero": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/EF/Xi.lean lamQ_eventuallyEq_mul": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names gamma base and uses lamQ, lamQ_eq_mul, qBase, zqFn; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/EF/Xi.lean qpow_neg_hasDerivAt": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names gamma base and uses qBase, qBase_ne; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/EF/Xi.lean log_qBase": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names gamma base and uses lam, lam_pos, qBase, qBase_eq; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/EF/Xi.lean logDeriv_qpow_neg": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names gamma base and uses lam, log_qBase, qBase, qBase_cpow_ne, qpow_neg_hasDerivAt; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/EF/Xi.lean Gamma_differentiableAt": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/EF/Xi.lean logDeriv_lamQ": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names gamma base and uses lam, lamQ, lamQ_eventuallyEq_mul, logDeriv_qpow_neg, qBase, qBase_cpow_ne ...; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/EF/Xi.lean logDeriv_lamQ_one_sub": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses lamQ, lamQ_differentiableAt, lamQ_one_sub; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/EF/Xi.lean not_neg_nat": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/EF/Xi.lean Gamma_ne_of_re": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/EF/Xi.lean lamQ_eq_zero_iff": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses lamQ, lamQ_eq_mul, mem_C, qBase_cpow_ne, zqFn, zqZeroConfig; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/EF/Xi.lean analyticOrderNatAt_lamQ": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses C_gamma_ne, lamQ, mem_C, zqFn, zqPair, zqZeroConfig ...; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/EF/Xi.lean lamQ_ne_zero_of_three_halves_le": {
+   "class": "BY A BOUND AT -23",
+   "ground": "own: Lambda_Q non-zero on Re s >= 3/2 from the bound at -23; by its use of zq_ne_zero_of_three_halves_le (BY A BOUND AT -23)"
+  },
+  "ZQ/EF/Xi.lean lamQ_ne_zero_of_re_le": {
+   "class": "BY A BOUND AT -23",
+   "ground": "own: Lambda_Q non-zero on Re s <= -1/2 by reflection of the bound at -23; by its use of lamQ_ne_zero_of_three_halves_le (BY A BOUND AT -23)"
+  },
+  "ZQ/EF/Xi.lean lamQ_ne_zero_on_horizontals": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses lamQ, lamQ_eq_mul, lamQ_one_sub, qBase_cpow_ne, zqFn; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/EF/Lines.lean digamma_differentiableAt": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/EF/Lines.lean continuous_digamma_comp": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/EF/Lines.lean neg_logDeriv_zqFn_eq": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses cC, zqFn, zq_logDeriv; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/EF/Lines.lean zq_integrand_eq_tsum": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses cC, neg_logDeriv_zqFn_eq, zqFn; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/EF/Lines.lean zq_per_n_line_integral": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses cC; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/EF/Lines.lean zq_line_integral_swap": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses cC, cC_summable; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/EF/Lines.lean zq_prime_side_line": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses cC, zqFn, zq_integrand_eq_tsum, zq_line_integral_swap, zq_per_n_line_integral; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/EF/Lines.lean zq_gamma_line_shift": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations (3/2 as a number, no form)"
+  },
+  "ZQ/EF/Lines.lean zq_bracket": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names 23/gamma base and uses bracketQ, lam; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/EF/Heights.lean mem_carrier_of_ball": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses zqFn, zqZeroConfig; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/EF/Heights.lean sum_mult_six_windows_zq": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses zqZeroConfig; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/EF/Heights.lean card_le_sum_mult_zq": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses zqZeroConfig; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/EF/Heights.lean zq_good_heights_at": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses card_le_sum_mult_zq, mem_carrier_of_ball, sum_mult_six_windows_zq, zqFn, zqZeroConfig, zq_count_holds ...; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/EF/Heights.lean zq_good_heights": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses zqFn, zq_good_heights_at; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/EF/Contour.lean lamQ_residue_zero": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses lamQ, lamQ_eq, zqPair; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/EF/Contour.lean lamQ_residue_one": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses lamQ, lamQ_eq, zqPair; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/EF/Contour.lean Hfn_differentiable": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/EF/Contour.lean mem_C": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses zqFn, zqZeroConfig; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/EF/Contour.lean zq_rectangle_identity": {
+   "class": "BY A BOUND AT -23",
+   "ground": "names no form in its own text and uses analyticOrderNatAt_lamQ, lamQ, lamQ_analyticAt, lamQ_eq_zero_iff, lamQ_ne_zero_of_re_le, lamQ_ne_zero_of_three_halves_le ...; by its use of lamQ_ne_zero_of_re_le (BY A BOUND AT -23); by its use of lamQ_ne_zero_of_three_halves_le (BY A BOUND AT -23)"
+  },
+  "ZQ/EF/Contour.lean zq_horizontal_vanish": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses lam, lamQ, logDeriv_lamQ, logDeriv_lamQ_one_sub, zqFn; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/EF/Landau.lean norm_zqFn_le": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses aE, aE_eq, zqFn; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/EF/Landau.lean zq_logDeriv_partial_fraction": {
+   "class": "BY A BOUND AT -23",
+   "ground": "names no form in its own text and uses aE_growth, norm_zqFn_le, totQ, totQ_lt, zqFn, zq_analyticAt ...; by its use of totQ_lt (BY A BOUND AT -23); by its use of zq_ne_zero_of_three_halves_le (BY A BOUND AT -23)"
+  },
+  "ZQ/EF/FullLine.lean line_ne_one": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/EF/FullLine.lean line_ne_zero": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/EF/FullLine.lean norm_logDeriv_zqFn_line_le": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses cC, cC_summable, zqFn, zq_logDeriv; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/EF/FullLine.lean norm_logDeriv_lamQ_line_le": {
+   "class": "BY A BOUND AT -23",
+   "ground": "names no form in its own text and uses lam, lamQ, logDeriv_lamQ, norm_logDeriv_zqFn_line_le, zqFn, zq_ne_zero_of_three_halves_le; by its use of zq_ne_zero_of_three_halves_le (BY A BOUND AT -23)"
+  },
+  "ZQ/EF/FullLine.lean continuous_logDeriv_lamQ_line": {
+   "class": "BY A BOUND AT -23",
+   "ground": "names no form in its own text and uses lamQ, lamQ_analyticAt, lamQ_ne_zero_of_three_halves_le; by its use of lamQ_ne_zero_of_three_halves_le (BY A BOUND AT -23)"
+  },
+  "ZQ/EF/FullLine.lean FlineQ": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses lamQ; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/EF/FullLine.lean integrable_FlineQ": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses FlineQ, continuous_logDeriv_lamQ_line, norm_logDeriv_lamQ_line_le; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/EF/FullLine.lean zq_verticals_eq": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses FlineQ, continuous_logDeriv_lamQ_line, lamQ, logDeriv_lamQ_one_sub; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/EF/FullLine.lean tendsto_interval_FlineQ": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses FlineQ, integrable_FlineQ; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/EF/FullLine.lean zq_full_line_identity": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses FlineQ, lamQ, lamQ_ne_zero_on_horizontals, tendsto_interval_FlineQ, zqZeroConfig, zq_good_heights ...; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/EF/ZeroSum.lean wide_zero_sum_summable": {
+   "class": "FORM-FREE",
+   "ground": "names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations"
+  },
+  "ZQ/EF/ZeroSum.lean zq_zero_sum_limit": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses zqZeroConfig, zq_count_holds; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/EF/Main.lean zq_explicitFormula": {
+   "class": "BY A BOUND AT -23",
+   "ground": "names coefficients and uses FlineQ, ZQExplicitFormula, archTermQ, bracketQ, cC, cQ ...; by its use of zq_ne_zero_of_three_halves_le (BY A BOUND AT -23)"
+  },
+  "ZQ/EF/Main.lean zq_premises": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names coefficients and uses ZQPremises, cQ, zqFn, zqZeroConfig, zq_continuation, zq_count_holds ...; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/EF/Main.lean zq_count_instance": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses zqZeroConfig, zq_count, zq_premises; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/EF/Main.lean zq_explicit_formula_instance": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names coefficients and uses archTermQ, cQ, zqZeroConfig, zq_explicit_formula, zq_premises; its proof keeps its shape with the form a parameter"
+  },
+  "ZQ/EF/Main.lean zq_li_nonneg_imp_online_instance": {
+   "class": "BY THE DISCRIMINANT",
+   "ground": "names no form in its own text and uses zqZeroConfig, zq_li_nonneg_imp_online, zq_premises; its proof keeps its shape with the form a parameter"
+  }
+ }
+}

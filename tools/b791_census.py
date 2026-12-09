@@ -255,7 +255,9 @@ def bank(dry):
              % (ff_d, inside, 100.0 * ff_d / inside, ff_d, allv, 100.0 * ff_d / allv))
     for c in CLASSES:
         L.append('  %s: %d declarations, %d lines' % (c, sum(1 for v in cls.values() if v['class'] == c), tot[c]))
-    L.append('  OUTSIDE THE CENSUS BY [P](2): ZQ/OffZero, ZQ/Mechanism, ZQ/FromCoefficients.lean; ZQ/MultLogDeriv.lean stated for any sequence;')
+    # mended forward at the bank's dry ((R401)(2)(w), (y)): the control bank reads 12 of MultLogDeriv's 14 declarations for any sequence
+    L.append('  OUTSIDE THE CENSUS BY [P](2): ZQ/OffZero, ZQ/Mechanism, ZQ/FromCoefficients.lean; ZQ/MultLogDeriv.lean, 12 of its 14 declarations')
+    L.append('  stated for any sequence and 2 at the control`s coefficients, its section (iii) (data/b791_census_controls.txt (1));')
     L.append('  ZQ/CeilingWitness.lean (51 lines) named on neither side of [P](2), unclassed by the seat`s read (data/b791_misses.txt (1)).')
     L.append('')
     L.append('### ### **THE CENSUS: MODULES %d ; DECLARATIONS %d ; LINES %d ; FORM-FREE %d ; BY THE DISCRIMINANT %d ; BY THE FORM`S SHAPE %d ; BY A BOUND AT -23 %d ; OUTSIDE A DECLARATION %d**'

@@ -1,0 +1,5301 @@
+{
+ "tag": "v0.49",
+ "commit": "6bd94cbfce87548ff08d092ee2faef855ca46d5b",
+ "module_lines": {
+  "EpsteinZQ.lean": 169,
+  "ZQ/Lattice.lean": 252,
+  "ZQ/Theta.lean": 148,
+  "ZQ/FEPair.lean": 203,
+  "ZQ/Continuation.lean": 232,
+  "ZQ/RealAxis.lean": 54,
+  "ZQ/Growth.lean": 529,
+  "ZQ/Bound.lean": 379,
+  "ZQ/LogDeriv.lean": 407,
+  "ZQ/Zeros.lean": 340,
+  "ZQ/Count.lean": 354,
+  "ZQ/EF/Xi.lean": 190,
+  "ZQ/EF/Lines.lean": 351,
+  "ZQ/EF/Heights.lean": 300,
+  "ZQ/EF/Contour.lean": 335,
+  "ZQ/EF/Landau.lean": 190,
+  "ZQ/EF/FullLine.lean": 213,
+  "ZQ/EF/ZeroSum.lean": 158,
+  "ZQ/EF/Main.lean": 212
+ },
+ "rows": [
+  {
+   "file": "EpsteinZQ.lean",
+   "line": 45,
+   "end": 45,
+   "length": 1,
+   "kind": "def",
+   "name": "Q0form",
+   "hits": {
+    "form": [
+     45
+    ]
+   },
+   "code_lines": 1,
+   "uses": []
+  },
+  {
+   "file": "EpsteinZQ.lean",
+   "line": 48,
+   "end": 50,
+   "length": 3,
+   "kind": "theorem",
+   "name": "four_mul_Q0form",
+   "hits": {
+    "form": [
+     48,
+     49
+    ],
+    "23": [
+     48
+    ]
+   },
+   "code_lines": 3,
+   "uses": [
+    "Q0form"
+   ]
+  },
+  {
+   "file": "EpsteinZQ.lean",
+   "line": 53,
+   "end": 54,
+   "length": 2,
+   "kind": "theorem",
+   "name": "Q0form_nonneg",
+   "hits": {
+    "form": [
+     53,
+     54
+    ]
+   },
+   "code_lines": 2,
+   "uses": [
+    "Q0form",
+    "four_mul_Q0form"
+   ]
+  },
+  {
+   "file": "EpsteinZQ.lean",
+   "line": 59,
+   "end": 62,
+   "length": 4,
+   "kind": "def",
+   "name": "rQ",
+   "hits": {
+    "form": [
+     62
+    ],
+    "coefficients": [
+     59
+    ]
+   },
+   "code_lines": 4,
+   "uses": [
+    "Q0form"
+   ]
+  },
+  {
+   "file": "EpsteinZQ.lean",
+   "line": 64,
+   "end": 65,
+   "length": 2,
+   "kind": "theorem",
+   "name": "rQ_zero",
+   "hits": {
+    "coefficients": [
+     64,
+     65
+    ]
+   },
+   "code_lines": 2,
+   "uses": [
+    "rQ"
+   ]
+  },
+  {
+   "file": "EpsteinZQ.lean",
+   "line": 69,
+   "end": 69,
+   "length": 1,
+   "kind": "def",
+   "name": "ZQ",
+   "hits": {
+    "coefficients": [
+     69
+    ]
+   },
+   "code_lines": 1,
+   "uses": [
+    "rQ"
+   ]
+  },
+  {
+   "file": "EpsteinZQ.lean",
+   "line": 72,
+   "end": 72,
+   "length": 1,
+   "kind": "def",
+   "name": "qBase",
+   "hits": {
+    "23": [
+     72
+    ],
+    "gamma base": [
+     72
+    ]
+   },
+   "code_lines": 1,
+   "uses": []
+  },
+  {
+   "file": "EpsteinZQ.lean",
+   "line": 80,
+   "end": 86,
+   "length": 7,
+   "kind": "structure",
+   "name": "ZQContinuation",
+   "hits": {
+    "coefficients": [
+     81
+    ],
+    "gamma base": [
+     85
+    ]
+   },
+   "code_lines": 7,
+   "uses": [
+    "ZQ",
+    "qBase",
+    "rQ"
+   ]
+  },
+  {
+   "file": "EpsteinZQ.lean",
+   "line": 92,
+   "end": 93,
+   "length": 2,
+   "kind": "def",
+   "name": "LambdaQZeros",
+   "hits": {},
+   "code_lines": 2,
+   "uses": []
+  },
+  {
+   "file": "EpsteinZQ.lean",
+   "line": 99,
+   "end": 101,
+   "length": 3,
+   "kind": "structure",
+   "name": "ZQZeros",
+   "hits": {},
+   "code_lines": 3,
+   "uses": [
+    "LambdaQZeros"
+   ]
+  },
+  {
+   "file": "EpsteinZQ.lean",
+   "line": 107,
+   "end": 108,
+   "length": 2,
+   "kind": "def",
+   "name": "zeroSideQ",
+   "hits": {},
+   "code_lines": 2,
+   "uses": []
+  },
+  {
+   "file": "EpsteinZQ.lean",
+   "line": 112,
+   "end": 113,
+   "length": 2,
+   "kind": "def",
+   "name": "primeTermQ",
+   "hits": {},
+   "code_lines": 2,
+   "uses": []
+  },
+  {
+   "file": "EpsteinZQ.lean",
+   "line": 117,
+   "end": 118,
+   "length": 2,
+   "kind": "def",
+   "name": "bracketQ",
+   "hits": {
+    "23": [
+     118
+    ],
+    "gamma base": [
+     118
+    ]
+   },
+   "code_lines": 2,
+   "uses": []
+  },
+  {
+   "file": "EpsteinZQ.lean",
+   "line": 121,
+   "end": 122,
+   "length": 2,
+   "kind": "def",
+   "name": "archTermQ",
+   "hits": {},
+   "code_lines": 2,
+   "uses": [
+    "bracketQ"
+   ]
+  },
+  {
+   "file": "EpsteinZQ.lean",
+   "line": 127,
+   "end": 129,
+   "length": 3,
+   "kind": "structure",
+   "name": "ZQExplicitFormula",
+   "hits": {},
+   "code_lines": 3,
+   "uses": [
+    "archTermQ",
+    "primeTermQ",
+    "zeroSideQ"
+   ]
+  },
+  {
+   "file": "EpsteinZQ.lean",
+   "line": 137,
+   "end": 142,
+   "length": 6,
+   "kind": "structure",
+   "name": "ZQPremises",
+   "hits": {
+    "3/2": [
+     140
+    ]
+   },
+   "code_lines": 6,
+   "uses": [
+    "ZQContinuation",
+    "ZQExplicitFormula",
+    "ZQZeros"
+   ]
+  },
+  {
+   "file": "EpsteinZQ.lean",
+   "line": 145,
+   "end": 150,
+   "length": 6,
+   "kind": "theorem",
+   "name": "zqZeros_ne_zero",
+   "hits": {},
+   "code_lines": 6,
+   "uses": [
+    "LambdaQZeros",
+    "ZQZeros"
+   ]
+  },
+  {
+   "file": "EpsteinZQ.lean",
+   "line": 153,
+   "end": 154,
+   "length": 2,
+   "kind": "theorem",
+   "name": "zq_count",
+   "hits": {},
+   "code_lines": 2,
+   "uses": [
+    "ZQPremises"
+   ]
+  },
+  {
+   "file": "EpsteinZQ.lean",
+   "line": 157,
+   "end": 160,
+   "length": 4,
+   "kind": "theorem",
+   "name": "zq_explicit_formula",
+   "hits": {},
+   "code_lines": 4,
+   "uses": [
+    "ZQPremises",
+    "archTermQ",
+    "primeTermQ",
+    "zeroSideQ"
+   ]
+  },
+  {
+   "file": "EpsteinZQ.lean",
+   "line": 164,
+   "end": 166,
+   "length": 3,
+   "kind": "theorem",
+   "name": "zq_li_nonneg_imp_online",
+   "hits": {},
+   "code_lines": 3,
+   "uses": [
+    "ZQPremises",
+    "zqZeros_ne_zero"
+   ]
+  },
+  {
+   "file": "ZQ/Lattice.lean",
+   "line": 21,
+   "end": 21,
+   "length": 1,
+   "kind": "def",
+   "name": "qR",
+   "hits": {
+    "form": [
+     21
+    ]
+   },
+   "code_lines": 1,
+   "uses": [
+    "Q0form"
+   ]
+  },
+  {
+   "file": "ZQ/Lattice.lean",
+   "line": 24,
+   "end": 27,
+   "length": 4,
+   "kind": "theorem",
+   "name": "qR_eq",
+   "hits": {
+    "form": [
+     25
+    ],
+    "23": [
+     24
+    ]
+   },
+   "code_lines": 4,
+   "uses": [
+    "Q0form",
+    "qR"
+   ]
+  },
+  {
+   "file": "ZQ/Lattice.lean",
+   "line": 29,
+   "end": 31,
+   "length": 3,
+   "kind": "theorem",
+   "name": "qR_nonneg",
+   "hits": {},
+   "code_lines": 3,
+   "uses": [
+    "Q0form_nonneg",
+    "qR"
+   ]
+  },
+  {
+   "file": "ZQ/Lattice.lean",
+   "line": 34,
+   "end": 37,
+   "length": 4,
+   "kind": "theorem",
+   "name": "half_le_qR",
+   "hits": {
+    "form": [
+     35
+    ]
+   },
+   "code_lines": 4,
+   "uses": [
+    "Q0form",
+    "qR"
+   ]
+  },
+  {
+   "file": "ZQ/Lattice.lean",
+   "line": 40,
+   "end": 56,
+   "length": 17,
+   "kind": "theorem",
+   "name": "one_le_Q0form",
+   "hits": {
+    "form": [
+     40,
+     42,
+     44,
+     45
+    ]
+   },
+   "code_lines": 17,
+   "uses": [
+    "Q0form",
+    "four_mul_Q0form"
+   ]
+  },
+  {
+   "file": "ZQ/Lattice.lean",
+   "line": 58,
+   "end": 60,
+   "length": 3,
+   "kind": "theorem",
+   "name": "one_le_qR",
+   "hits": {},
+   "code_lines": 3,
+   "uses": [
+    "one_le_Q0form",
+    "qR"
+   ]
+  },
+  {
+   "file": "ZQ/Lattice.lean",
+   "line": 62,
+   "end": 63,
+   "length": 2,
+   "kind": "theorem",
+   "name": "qR_zero",
+   "hits": {
+    "form": [
+     63
+    ]
+   },
+   "code_lines": 2,
+   "uses": [
+    "Q0form",
+    "qR"
+   ]
+  },
+  {
+   "file": "ZQ/Lattice.lean",
+   "line": 66,
+   "end": 73,
+   "length": 8,
+   "kind": "theorem",
+   "name": "gauss_summable",
+   "hits": {},
+   "code_lines": 8,
+   "uses": []
+  },
+  {
+   "file": "ZQ/Lattice.lean",
+   "line": 76,
+   "end": 84,
+   "length": 9,
+   "kind": "theorem",
+   "name": "lattice_summable",
+   "hits": {},
+   "code_lines": 9,
+   "uses": [
+    "gauss_summable",
+    "half_le_qR",
+    "qR"
+   ]
+  },
+  {
+   "file": "ZQ/Lattice.lean",
+   "line": 87,
+   "end": 87,
+   "length": 1,
+   "kind": "def",
+   "name": "qN",
+   "hits": {
+    "form": [
+     87
+    ]
+   },
+   "code_lines": 1,
+   "uses": [
+    "Q0form"
+   ]
+  },
+  {
+   "file": "ZQ/Lattice.lean",
+   "line": 89,
+   "end": 96,
+   "length": 8,
+   "kind": "theorem",
+   "name": "qN_cast",
+   "hits": {
+    "form": [
+     91
+    ]
+   },
+   "code_lines": 8,
+   "uses": [
+    "Q0form",
+    "Q0form_nonneg",
+    "qN",
+    "qR"
+   ]
+  },
+  {
+   "file": "ZQ/Lattice.lean",
+   "line": 99,
+   "end": 112,
+   "length": 14,
+   "kind": "theorem",
+   "name": "mem_box",
+   "hits": {
+    "form": [
+     99,
+     103,
+     105
+    ]
+   },
+   "code_lines": 14,
+   "uses": [
+    "Q0form"
+   ]
+  },
+  {
+   "file": "ZQ/Lattice.lean",
+   "line": 115,
+   "end": 117,
+   "length": 3,
+   "kind": "def",
+   "name": "boxF",
+   "hits": {
+    "form": [
+     117
+    ]
+   },
+   "code_lines": 3,
+   "uses": [
+    "Q0form"
+   ]
+  },
+  {
+   "file": "ZQ/Lattice.lean",
+   "line": 119,
+   "end": 121,
+   "length": 3,
+   "kind": "theorem",
+   "name": "rQ_eq_card",
+   "hits": {
+    "coefficients": [
+     119,
+     120
+    ]
+   },
+   "code_lines": 3,
+   "uses": [
+    "boxF",
+    "rQ"
+   ]
+  },
+  {
+   "file": "ZQ/Lattice.lean",
+   "line": 124,
+   "end": 136,
+   "length": 13,
+   "kind": "theorem",
+   "name": "preimage_boxF",
+   "hits": {
+    "form": [
+     127
+    ]
+   },
+   "code_lines": 13,
+   "uses": [
+    "Q0form",
+    "Q0form_nonneg",
+    "boxF",
+    "mem_box",
+    "qN"
+   ]
+  },
+  {
+   "file": "ZQ/Lattice.lean",
+   "line": 139,
+   "end": 149,
+   "length": 11,
+   "kind": "theorem",
+   "name": "preimage_zero",
+   "hits": {
+    "form": [
+     149
+    ]
+   },
+   "code_lines": 11,
+   "uses": [
+    "Q0form",
+    "one_le_Q0form",
+    "qN"
+   ]
+  },
+  {
+   "file": "ZQ/Lattice.lean",
+   "line": 152,
+   "end": 172,
+   "length": 21,
+   "kind": "theorem",
+   "name": "hasSum_fiber",
+   "hits": {
+    "form": [
+     162
+    ],
+    "coefficients": [
+     153,
+     155,
+     170
+    ]
+   },
+   "code_lines": 21,
+   "uses": [
+    "Q0form",
+    "boxF",
+    "preimage_boxF",
+    "preimage_zero",
+    "qN",
+    "rQ",
+    "rQ_eq_card"
+   ]
+  },
+  {
+   "file": "ZQ/Lattice.lean",
+   "line": 175,
+   "end": 225,
+   "length": 51,
+   "kind": "theorem",
+   "name": "lattice_rpow_summable",
+   "hits": {
+    "form": [
+     185
+    ]
+   },
+   "code_lines": 51,
+   "uses": [
+    "Q0form",
+    "half_le_qR",
+    "one_le_qR",
+    "qN",
+    "qN_cast",
+    "qR"
+   ]
+  },
+  {
+   "file": "ZQ/Lattice.lean",
+   "line": 228,
+   "end": 236,
+   "length": 9,
+   "kind": "theorem",
+   "name": "rQ_term_summable",
+   "hits": {
+    "coefficients": [
+     228,
+     232,
+     235
+    ]
+   },
+   "code_lines": 9,
+   "uses": [
+    "hasSum_fiber",
+    "lattice_rpow_summable",
+    "rQ",
+    "rQ_zero"
+   ]
+  },
+  {
+   "file": "ZQ/Lattice.lean",
+   "line": 239,
+   "end": 248,
+   "length": 10,
+   "kind": "theorem",
+   "name": "zq_summable",
+   "hits": {
+    "coefficients": [
+     239,
+     240,
+     242,
+     246
+    ]
+   },
+   "code_lines": 10,
+   "uses": [
+    "rQ",
+    "rQ_term_summable",
+    "rQ_zero"
+   ]
+  },
+  {
+   "file": "ZQ/Theta.lean",
+   "line": 20,
+   "end": 20,
+   "length": 1,
+   "kind": "def",
+   "name": "thetaU",
+   "hits": {},
+   "code_lines": 1,
+   "uses": [
+    "qR"
+   ]
+  },
+  {
+   "file": "ZQ/Theta.lean",
+   "line": 23,
+   "end": 24,
+   "length": 2,
+   "kind": "def",
+   "name": "cTerm",
+   "hits": {},
+   "code_lines": 2,
+   "uses": []
+  },
+  {
+   "file": "ZQ/Theta.lean",
+   "line": 26,
+   "end": 30,
+   "length": 5,
+   "kind": "theorem",
+   "name": "cTerm_comm",
+   "hits": {},
+   "code_lines": 5,
+   "uses": [
+    "cTerm"
+   ]
+  },
+  {
+   "file": "ZQ/Theta.lean",
+   "line": 32,
+   "end": 39,
+   "length": 8,
+   "kind": "theorem",
+   "name": "norm_cTerm",
+   "hits": {},
+   "code_lines": 8,
+   "uses": [
+    "cTerm"
+   ]
+  },
+  {
+   "file": "ZQ/Theta.lean",
+   "line": 42,
+   "end": 42,
+   "length": 1,
+   "kind": "def",
+   "name": "eG",
+   "hits": {},
+   "code_lines": 1,
+   "uses": []
+  },
+  {
+   "file": "ZQ/Theta.lean",
+   "line": 44,
+   "end": 44,
+   "length": 1,
+   "kind": "theorem",
+   "name": "eG_nonneg",
+   "hits": {},
+   "code_lines": 1,
+   "uses": [
+    "eG"
+   ]
+  },
+  {
+   "file": "ZQ/Theta.lean",
+   "line": 46,
+   "end": 52,
+   "length": 7,
+   "kind": "theorem",
+   "name": "eG_summable",
+   "hits": {},
+   "code_lines": 7,
+   "uses": [
+    "eG",
+    "gauss_summable"
+   ]
+  },
+  {
+   "file": "ZQ/Theta.lean",
+   "line": 55,
+   "end": 55,
+   "length": 1,
+   "kind": "def",
+   "name": "dblTerm",
+   "hits": {},
+   "code_lines": 1,
+   "uses": [
+    "cTerm",
+    "eG"
+   ]
+  },
+  {
+   "file": "ZQ/Theta.lean",
+   "line": 57,
+   "end": 57,
+   "length": 1,
+   "kind": "def",
+   "name": "dbl",
+   "hits": {},
+   "code_lines": 1,
+   "uses": [
+    "dblTerm"
+   ]
+  },
+  {
+   "file": "ZQ/Theta.lean",
+   "line": 59,
+   "end": 67,
+   "length": 9,
+   "kind": "theorem",
+   "name": "dbl_summable",
+   "hits": {},
+   "code_lines": 9,
+   "uses": [
+    "dblTerm",
+    "eG",
+    "eG_nonneg",
+    "eG_summable",
+    "norm_cTerm"
+   ]
+  },
+  {
+   "file": "ZQ/Theta.lean",
+   "line": 70,
+   "end": 78,
+   "length": 9,
+   "kind": "theorem",
+   "name": "dbl_comm",
+   "hits": {},
+   "code_lines": 9,
+   "uses": [
+    "cTerm_comm",
+    "dbl",
+    "dblTerm",
+    "dbl_summable"
+   ]
+  },
+  {
+   "file": "ZQ/Theta.lean",
+   "line": 81,
+   "end": 121,
+   "length": 41,
+   "kind": "theorem",
+   "name": "thetaU_eq",
+   "hits": {
+    "23": [
+     82,
+     85,
+     98,
+     116,
+     117
+    ]
+   },
+   "code_lines": 41,
+   "uses": [
+    "cTerm",
+    "dbl",
+    "dblTerm",
+    "eG",
+    "lattice_summable",
+    "qR",
+    "qR_eq",
+    "thetaU"
+   ]
+  },
+  {
+   "file": "ZQ/Theta.lean",
+   "line": 124,
+   "end": 144,
+   "length": 21,
+   "kind": "theorem",
+   "name": "thetaU_inversion",
+   "hits": {
+    "23": [
+     125,
+     126,
+     127,
+     130,
+     133,
+     139,
+     141
+    ]
+   },
+   "code_lines": 21,
+   "uses": [
+    "dbl_comm",
+    "thetaU",
+    "thetaU_eq"
+   ]
+  },
+  {
+   "file": "ZQ/FEPair.lean",
+   "line": 22,
+   "end": 22,
+   "length": 1,
+   "kind": "def",
+   "name": "cc",
+   "hits": {
+    "23": [
+     22
+    ]
+   },
+   "code_lines": 1,
+   "uses": []
+  },
+  {
+   "file": "ZQ/FEPair.lean",
+   "line": 24,
+   "end": 24,
+   "length": 1,
+   "kind": "theorem",
+   "name": "sqrt23_pos",
+   "hits": {
+    "23": [
+     24
+    ]
+   },
+   "code_lines": 1,
+   "uses": []
+  },
+  {
+   "file": "ZQ/FEPair.lean",
+   "line": 26,
+   "end": 26,
+   "length": 1,
+   "kind": "theorem",
+   "name": "cc_pos",
+   "hits": {},
+   "code_lines": 1,
+   "uses": [
+    "cc",
+    "sqrt23_pos"
+   ]
+  },
+  {
+   "file": "ZQ/FEPair.lean",
+   "line": 28,
+   "end": 34,
+   "length": 7,
+   "kind": "theorem",
+   "name": "cc_sq",
+   "hits": {
+    "23": [
+     28,
+     30,
+     31
+    ]
+   },
+   "code_lines": 7,
+   "uses": [
+    "cc"
+   ]
+  },
+  {
+   "file": "ZQ/FEPair.lean",
+   "line": 37,
+   "end": 37,
+   "length": 1,
+   "kind": "def",
+   "name": "thetaC",
+   "hits": {},
+   "code_lines": 1,
+   "uses": [
+    "cc",
+    "thetaU"
+   ]
+  },
+  {
+   "file": "ZQ/FEPair.lean",
+   "line": 39,
+   "end": 53,
+   "length": 15,
+   "kind": "theorem",
+   "name": "thetaU_continuousOn",
+   "hits": {},
+   "code_lines": 15,
+   "uses": [
+    "lattice_summable",
+    "qR",
+    "qR_nonneg",
+    "thetaU"
+   ]
+  },
+  {
+   "file": "ZQ/FEPair.lean",
+   "line": 55,
+   "end": 59,
+   "length": 5,
+   "kind": "theorem",
+   "name": "thetaC_continuousOn",
+   "hits": {},
+   "code_lines": 5,
+   "uses": [
+    "cc",
+    "cc_pos",
+    "thetaC",
+    "thetaU",
+    "thetaU_continuousOn"
+   ]
+  },
+  {
+   "file": "ZQ/FEPair.lean",
+   "line": 62,
+   "end": 103,
+   "length": 42,
+   "kind": "theorem",
+   "name": "thetaU_sub_one",
+   "hits": {},
+   "code_lines": 42,
+   "uses": [
+    "lattice_summable",
+    "one_le_qR",
+    "qR",
+    "qR_zero",
+    "thetaU"
+   ]
+  },
+  {
+   "file": "ZQ/FEPair.lean",
+   "line": 105,
+   "end": 124,
+   "length": 20,
+   "kind": "theorem",
+   "name": "thetaC_decay",
+   "hits": {},
+   "code_lines": 20,
+   "uses": [
+    "cc",
+    "cc_pos",
+    "thetaC",
+    "thetaU",
+    "thetaU_sub_one"
+   ]
+  },
+  {
+   "file": "ZQ/FEPair.lean",
+   "line": 127,
+   "end": 155,
+   "length": 29,
+   "kind": "theorem",
+   "name": "thetaC_feq",
+   "hits": {
+    "23": [
+     131,
+     134
+    ]
+   },
+   "code_lines": 29,
+   "uses": [
+    "cc",
+    "cc_pos",
+    "cc_sq",
+    "thetaC",
+    "thetaU",
+    "thetaU_inversion"
+   ]
+  },
+  {
+   "file": "ZQ/FEPair.lean",
+   "line": 158,
+   "end": 171,
+   "length": 14,
+   "kind": "def",
+   "name": "zqPair",
+   "hits": {},
+   "code_lines": 14,
+   "uses": [
+    "thetaC",
+    "thetaC_continuousOn",
+    "thetaC_decay",
+    "thetaC_feq"
+   ]
+  },
+  {
+   "file": "ZQ/FEPair.lean",
+   "line": 174,
+   "end": 183,
+   "length": 10,
+   "kind": "theorem",
+   "name": "zqPair_symm_f_modif",
+   "hits": {},
+   "code_lines": 10,
+   "uses": [
+    "thetaC",
+    "zqPair"
+   ]
+  },
+  {
+   "file": "ZQ/FEPair.lean",
+   "line": 185,
+   "end": 191,
+   "length": 7,
+   "kind": "theorem",
+   "name": "zqPair_symm_Λ",
+   "hits": {},
+   "code_lines": 7,
+   "uses": [
+    "zqPair",
+    "zqPair_symm_f_modif"
+   ]
+  },
+  {
+   "file": "ZQ/FEPair.lean",
+   "line": 193,
+   "end": 199,
+   "length": 7,
+   "kind": "theorem",
+   "name": "zqPair_Λ_one_sub",
+   "hits": {},
+   "code_lines": 7,
+   "uses": [
+    "zqPair",
+    "zqPair_symm_Λ"
+   ]
+  },
+  {
+   "file": "ZQ/Continuation.lean",
+   "line": 23,
+   "end": 23,
+   "length": 1,
+   "kind": "def",
+   "name": "lam",
+   "hits": {
+    "23": [
+     23
+    ],
+    "gamma base": [
+     23
+    ]
+   },
+   "code_lines": 1,
+   "uses": []
+  },
+  {
+   "file": "ZQ/Continuation.lean",
+   "line": 25,
+   "end": 25,
+   "length": 1,
+   "kind": "theorem",
+   "name": "lam_pos",
+   "hits": {},
+   "code_lines": 1,
+   "uses": [
+    "lam",
+    "sqrt23_pos"
+   ]
+  },
+  {
+   "file": "ZQ/Continuation.lean",
+   "line": 27,
+   "end": 29,
+   "length": 3,
+   "kind": "theorem",
+   "name": "pi_mul_cc",
+   "hits": {},
+   "code_lines": 3,
+   "uses": [
+    "cc",
+    "lam"
+   ]
+  },
+  {
+   "file": "ZQ/Continuation.lean",
+   "line": 31,
+   "end": 31,
+   "length": 1,
+   "kind": "theorem",
+   "name": "qBase_eq",
+   "hits": {
+    "gamma base": [
+     31
+    ]
+   },
+   "code_lines": 1,
+   "uses": [
+    "lam",
+    "qBase"
+   ]
+  },
+  {
+   "file": "ZQ/Continuation.lean",
+   "line": 33,
+   "end": 33,
+   "length": 1,
+   "kind": "theorem",
+   "name": "qBase_ne",
+   "hits": {
+    "gamma base": [
+     33
+    ]
+   },
+   "code_lines": 1,
+   "uses": [
+    "lam_pos",
+    "qBase"
+   ]
+  },
+  {
+   "file": "ZQ/Continuation.lean",
+   "line": 35,
+   "end": 36,
+   "length": 2,
+   "kind": "theorem",
+   "name": "qBase_cpow_ne",
+   "hits": {
+    "gamma base": [
+     35
+    ]
+   },
+   "code_lines": 2,
+   "uses": [
+    "qBase",
+    "qBase_ne"
+   ]
+  },
+  {
+   "file": "ZQ/Continuation.lean",
+   "line": 39,
+   "end": 73,
+   "length": 35,
+   "kind": "theorem",
+   "name": "hasSum_theta_sub_one",
+   "hits": {
+    "coefficients": [
+     40,
+     49,
+     50,
+     52,
+     56,
+     65,
+     66
+    ]
+   },
+   "code_lines": 35,
+   "uses": [
+    "cc",
+    "cc_pos",
+    "hasSum_fiber",
+    "lam",
+    "lattice_summable",
+    "pi_mul_cc",
+    "qN",
+    "qN_cast",
+    "rQ",
+    "rQ_zero",
+    "thetaC",
+    "thetaU"
+   ]
+  },
+  {
+   "file": "ZQ/Continuation.lean",
+   "line": 76,
+   "end": 113,
+   "length": 38,
+   "kind": "theorem",
+   "name": "zqPair_Λ_eq_of_re",
+   "hits": {
+    "coefficients": [
+     79,
+     84,
+     87,
+     88,
+     92,
+     94,
+     96,
+     100,
+     101,
+     105
+    ],
+    "gamma base": [
+     77,
+     101
+    ]
+   },
+   "code_lines": 38,
+   "uses": [
+    "ZQ",
+    "hasSum_theta_sub_one",
+    "lam",
+    "lam_pos",
+    "qBase",
+    "qBase_eq",
+    "rQ",
+    "rQ_term_summable",
+    "rQ_zero",
+    "zqPair",
+    "zq_summable"
+   ]
+  },
+  {
+   "file": "ZQ/Continuation.lean",
+   "line": 116,
+   "end": 119,
+   "length": 4,
+   "kind": "theorem",
+   "name": "zqPair_Λ_eq",
+   "hits": {},
+   "code_lines": 4,
+   "uses": [
+    "zqPair"
+   ]
+  },
+  {
+   "file": "ZQ/Continuation.lean",
+   "line": 122,
+   "end": 123,
+   "length": 2,
+   "kind": "def",
+   "name": "zqFn",
+   "hits": {
+    "gamma base": [
+     123
+    ]
+   },
+   "code_lines": 2,
+   "uses": [
+    "qBase",
+    "zqPair"
+   ]
+  },
+  {
+   "file": "ZQ/Continuation.lean",
+   "line": 125,
+   "end": 129,
+   "length": 5,
+   "kind": "theorem",
+   "name": "zqFn_aux",
+   "hits": {},
+   "code_lines": 5,
+   "uses": []
+  },
+  {
+   "file": "ZQ/Continuation.lean",
+   "line": 132,
+   "end": 136,
+   "length": 5,
+   "kind": "theorem",
+   "name": "mul_zqFn_eq",
+   "hits": {
+    "gamma base": [
+     133
+    ]
+   },
+   "code_lines": 5,
+   "uses": [
+    "qBase",
+    "qBase_cpow_ne",
+    "zqFn",
+    "zqFn_aux",
+    "zqPair",
+    "zqPair_Λ_eq"
+   ]
+  },
+  {
+   "file": "ZQ/Continuation.lean",
+   "line": 138,
+   "end": 145,
+   "length": 8,
+   "kind": "theorem",
+   "name": "zqFn_agrees",
+   "hits": {},
+   "code_lines": 8,
+   "uses": [
+    "ZQ",
+    "mul_zqFn_eq",
+    "qBase_cpow_ne",
+    "zqFn",
+    "zqPair_Λ_eq_of_re"
+   ]
+  },
+  {
+   "file": "ZQ/Continuation.lean",
+   "line": 147,
+   "end": 163,
+   "length": 17,
+   "kind": "theorem",
+   "name": "zqFn_holomorphic",
+   "hits": {
+    "gamma base": [
+     150
+    ]
+   },
+   "code_lines": 17,
+   "uses": [
+    "qBase",
+    "qBase_ne",
+    "zqFn",
+    "zqPair"
+   ]
+  },
+  {
+   "file": "ZQ/Continuation.lean",
+   "line": 165,
+   "end": 171,
+   "length": 7,
+   "kind": "theorem",
+   "name": "zqFn_functional_equation",
+   "hits": {
+    "gamma base": [
+     166
+    ]
+   },
+   "code_lines": 7,
+   "uses": [
+    "mul_zqFn_eq",
+    "qBase",
+    "zqFn",
+    "zqPair_Λ_one_sub"
+   ]
+  },
+  {
+   "file": "ZQ/Continuation.lean",
+   "line": 174,
+   "end": 176,
+   "length": 3,
+   "kind": "def",
+   "name": "thetaFr",
+   "hits": {},
+   "code_lines": 3,
+   "uses": [
+    "cc",
+    "thetaU"
+   ]
+  },
+  {
+   "file": "ZQ/Continuation.lean",
+   "line": 178,
+   "end": 192,
+   "length": 15,
+   "kind": "theorem",
+   "name": "f_modif_real",
+   "hits": {},
+   "code_lines": 15,
+   "uses": [
+    "thetaC",
+    "thetaFr",
+    "zqPair"
+   ]
+  },
+  {
+   "file": "ZQ/Continuation.lean",
+   "line": 195,
+   "end": 204,
+   "length": 10,
+   "kind": "theorem",
+   "name": "zqPair_Λ₀_real",
+   "hits": {},
+   "code_lines": 10,
+   "uses": [
+    "f_modif_real",
+    "thetaFr",
+    "zqPair"
+   ]
+  },
+  {
+   "file": "ZQ/Continuation.lean",
+   "line": 206,
+   "end": 218,
+   "length": 13,
+   "kind": "theorem",
+   "name": "zqFn_real",
+   "hits": {},
+   "code_lines": 13,
+   "uses": [
+    "lam",
+    "lam_pos",
+    "qBase_eq",
+    "zqFn",
+    "zqPair_Λ₀_real"
+   ]
+  },
+  {
+   "file": "ZQ/Continuation.lean",
+   "line": 221,
+   "end": 226,
+   "length": 6,
+   "kind": "theorem",
+   "name": "zq_continuation",
+   "hits": {},
+   "code_lines": 6,
+   "uses": [
+    "ZQContinuation",
+    "zqFn",
+    "zqFn_agrees",
+    "zqFn_functional_equation",
+    "zqFn_holomorphic",
+    "zqFn_real",
+    "zq_summable"
+   ]
+  },
+  {
+   "file": "ZQ/Continuation.lean",
+   "line": 228,
+   "end": 228,
+   "length": 1,
+   "kind": "theorem",
+   "name": "exists_zq_continuation",
+   "hits": {},
+   "code_lines": 1,
+   "uses": [
+    "ZQContinuation",
+    "zqFn",
+    "zq_continuation"
+   ]
+  },
+  {
+   "file": "ZQ/RealAxis.lean",
+   "line": 23,
+   "end": 50,
+   "length": 28,
+   "kind": "theorem",
+   "name": "zq_ne_zero_of_real_one_lt",
+   "hits": {
+    "coefficients": [
+     27,
+     28,
+     37,
+     38,
+     40,
+     42,
+     43,
+     45,
+     46,
+     47,
+     48
+    ]
+   },
+   "code_lines": 28,
+   "uses": [
+    "rQ",
+    "rQ_one",
+    "rQ_term_summable",
+    "zqFn",
+    "zqFn_agrees"
+   ]
+  },
+  {
+   "file": "ZQ/Growth.lean",
+   "line": 25,
+   "end": 25,
+   "length": 1,
+   "kind": "def",
+   "name": "totQ",
+   "hits": {},
+   "code_lines": 1,
+   "uses": [
+    "wQ"
+   ]
+  },
+  {
+   "file": "ZQ/Growth.lean",
+   "line": 27,
+   "end": 27,
+   "length": 1,
+   "kind": "theorem",
+   "name": "totQ_lt",
+   "hits": {},
+   "code_lines": 1,
+   "uses": [
+    "totQ",
+    "zq_three_halves_tsum_lt"
+   ]
+  },
+  {
+   "file": "ZQ/Growth.lean",
+   "line": 29,
+   "end": 29,
+   "length": 1,
+   "kind": "theorem",
+   "name": "totQ_nonneg",
+   "hits": {},
+   "code_lines": 1,
+   "uses": [
+    "totQ",
+    "wQ_nonneg"
+   ]
+  },
+  {
+   "file": "ZQ/Growth.lean",
+   "line": 31,
+   "end": 34,
+   "length": 4,
+   "kind": "theorem",
+   "name": "norm_two_eq",
+   "hits": {},
+   "code_lines": 4,
+   "uses": []
+  },
+  {
+   "file": "ZQ/Growth.lean",
+   "line": 37,
+   "end": 72,
+   "length": 36,
+   "kind": "theorem",
+   "name": "zq_sub_two_le",
+   "hits": {
+    "coefficients": [
+     42,
+     43,
+     64
+    ],
+    "3/2": [
+     37,
+     62,
+     63,
+     64
+    ]
+   },
+   "code_lines": 36,
+   "uses": [
+    "aQ",
+    "rQ",
+    "rQ_one",
+    "totQ",
+    "wQ",
+    "wQ_nonneg",
+    "wQ_one",
+    "wQ_summable",
+    "zqFn",
+    "zqFn_agrees",
+    "zq_summable"
+   ]
+  },
+  {
+   "file": "ZQ/Growth.lean",
+   "line": 75,
+   "end": 81,
+   "length": 7,
+   "kind": "theorem",
+   "name": "zq_norm_le",
+   "hits": {
+    "3/2": [
+     75
+    ]
+   },
+   "code_lines": 7,
+   "uses": [
+    "norm_two_eq",
+    "totQ",
+    "zqFn",
+    "zq_sub_two_le"
+   ]
+  },
+  {
+   "file": "ZQ/Growth.lean",
+   "line": 84,
+   "end": 91,
+   "length": 8,
+   "kind": "theorem",
+   "name": "zq_norm_ge",
+   "hits": {
+    "3/2": [
+     84
+    ]
+   },
+   "code_lines": 8,
+   "uses": [
+    "norm_two_eq",
+    "totQ",
+    "zqFn",
+    "zq_sub_two_le"
+   ]
+  },
+  {
+   "file": "ZQ/Growth.lean",
+   "line": 94,
+   "end": 113,
+   "length": 20,
+   "kind": "theorem",
+   "name": "zq_three_halves_eq",
+   "hits": {
+    "coefficients": [
+     110,
+     112
+    ],
+    "3/2": [
+     94,
+     95,
+     98,
+     110
+    ]
+   },
+   "code_lines": 20,
+   "uses": [
+    "aQ",
+    "rQ",
+    "totQ",
+    "wQ",
+    "zqFn",
+    "zqFn_agrees"
+   ]
+  },
+  {
+   "file": "ZQ/Growth.lean",
+   "line": 117,
+   "end": 125,
+   "length": 9,
+   "kind": "theorem",
+   "name": "norm_Gamma_le",
+   "hits": {},
+   "code_lines": 9,
+   "uses": []
+  },
+  {
+   "file": "ZQ/Growth.lean",
+   "line": 127,
+   "end": 139,
+   "length": 13,
+   "kind": "theorem",
+   "name": "Gamma_Icc_bound",
+   "hits": {},
+   "code_lines": 13,
+   "uses": []
+  },
+  {
+   "file": "ZQ/Growth.lean",
+   "line": 141,
+   "end": 156,
+   "length": 16,
+   "kind": "theorem",
+   "name": "norm_sin_le_exp",
+   "hits": {},
+   "code_lines": 16,
+   "uses": [
+    "norm_two_eq"
+   ]
+  },
+  {
+   "file": "ZQ/Growth.lean",
+   "line": 158,
+   "end": 187,
+   "length": 30,
+   "kind": "theorem",
+   "name": "norm_inv_Gamma_le",
+   "hits": {},
+   "code_lines": 30,
+   "uses": [
+    "norm_Gamma_le",
+    "norm_sin_le_exp"
+   ]
+  },
+  {
+   "file": "ZQ/Growth.lean",
+   "line": 190,
+   "end": 222,
+   "length": 33,
+   "kind": "theorem",
+   "name": "inv_Gamma_strip",
+   "hits": {
+    "3/2": [
+     190
+    ]
+   },
+   "code_lines": 33,
+   "uses": [
+    "Gamma_Icc_bound",
+    "norm_inv_Gamma_le"
+   ]
+  },
+  {
+   "file": "ZQ/Growth.lean",
+   "line": 227,
+   "end": 252,
+   "length": 26,
+   "kind": "theorem",
+   "name": "Lam0_bounded",
+   "hits": {},
+   "code_lines": 26,
+   "uses": [
+    "zqPair"
+   ]
+  },
+  {
+   "file": "ZQ/Growth.lean",
+   "line": 254,
+   "end": 255,
+   "length": 2,
+   "kind": "theorem",
+   "name": "norm_qpow",
+   "hits": {
+    "gamma base": [
+     254
+    ]
+   },
+   "code_lines": 2,
+   "uses": [
+    "lam",
+    "lam_pos",
+    "qBase",
+    "qBase_eq"
+   ]
+  },
+  {
+   "file": "ZQ/Growth.lean",
+   "line": 258,
+   "end": 258,
+   "length": 1,
+   "kind": "def",
+   "name": "qMax",
+   "hits": {
+    "3/2": [
+     258
+    ]
+   },
+   "code_lines": 1,
+   "uses": [
+    "lam"
+   ]
+  },
+  {
+   "file": "ZQ/Growth.lean",
+   "line": 260,
+   "end": 261,
+   "length": 2,
+   "kind": "theorem",
+   "name": "qMax_nonneg",
+   "hits": {},
+   "code_lines": 2,
+   "uses": [
+    "lam_pos",
+    "qMax"
+   ]
+  },
+  {
+   "file": "ZQ/Growth.lean",
+   "line": 263,
+   "end": 270,
+   "length": 8,
+   "kind": "theorem",
+   "name": "norm_qpow_le",
+   "hits": {
+    "gamma base": [
+     263
+    ],
+    "3/2": [
+     263
+    ]
+   },
+   "code_lines": 8,
+   "uses": [
+    "lam",
+    "lam_pos",
+    "norm_qpow",
+    "qBase",
+    "qMax"
+   ]
+  },
+  {
+   "file": "ZQ/Growth.lean",
+   "line": 272,
+   "end": 276,
+   "length": 5,
+   "kind": "theorem",
+   "name": "norm_le_of_sq",
+   "hits": {},
+   "code_lines": 5,
+   "uses": []
+  },
+  {
+   "file": "ZQ/Growth.lean",
+   "line": 278,
+   "end": 278,
+   "length": 1,
+   "kind": "theorem",
+   "name": "add_two_re",
+   "hits": {},
+   "code_lines": 1,
+   "uses": []
+  },
+  {
+   "file": "ZQ/Growth.lean",
+   "line": 280,
+   "end": 280,
+   "length": 1,
+   "kind": "theorem",
+   "name": "add_two_im",
+   "hits": {},
+   "code_lines": 1,
+   "uses": []
+  },
+  {
+   "file": "ZQ/Growth.lean",
+   "line": 282,
+   "end": 285,
+   "length": 4,
+   "kind": "theorem",
+   "name": "norm_one_sub_le",
+   "hits": {},
+   "code_lines": 4,
+   "uses": [
+    "add_two_im",
+    "add_two_re",
+    "norm_le_of_sq"
+   ]
+  },
+  {
+   "file": "ZQ/Growth.lean",
+   "line": 287,
+   "end": 290,
+   "length": 4,
+   "kind": "theorem",
+   "name": "norm_add_one_le",
+   "hits": {},
+   "code_lines": 4,
+   "uses": [
+    "add_two_im",
+    "add_two_re",
+    "norm_le_of_sq"
+   ]
+  },
+  {
+   "file": "ZQ/Growth.lean",
+   "line": 292,
+   "end": 295,
+   "length": 4,
+   "kind": "theorem",
+   "name": "norm_self_le",
+   "hits": {},
+   "code_lines": 4,
+   "uses": [
+    "add_two_im",
+    "add_two_re",
+    "norm_le_of_sq"
+   ]
+  },
+  {
+   "file": "ZQ/Growth.lean",
+   "line": 297,
+   "end": 301,
+   "length": 5,
+   "kind": "theorem",
+   "name": "one_le_norm_add_two",
+   "hits": {},
+   "code_lines": 5,
+   "uses": [
+    "add_two_re"
+   ]
+  },
+  {
+   "file": "ZQ/Growth.lean",
+   "line": 304,
+   "end": 352,
+   "length": 49,
+   "kind": "theorem",
+   "name": "aE_strip_bound",
+   "hits": {
+    "gamma base": [
+     322,
+     348
+    ],
+    "3/2": [
+     304,
+     307
+    ]
+   },
+   "code_lines": 49,
+   "uses": [
+    "Lam0_bounded",
+    "aE",
+    "inv_Gamma_strip",
+    "norm_one_sub_le",
+    "norm_qpow_le",
+    "one_le_norm_add_two",
+    "qBase",
+    "qMax",
+    "qMax_nonneg",
+    "zqPair"
+   ]
+  },
+  {
+   "file": "ZQ/Growth.lean",
+   "line": 356,
+   "end": 367,
+   "length": 12,
+   "kind": "theorem",
+   "name": "aE_right",
+   "hits": {
+    "3/2": [
+     356
+    ]
+   },
+   "code_lines": 12,
+   "uses": [
+    "aE",
+    "aE_eq",
+    "norm_one_sub_le",
+    "one_le_norm_add_two",
+    "totQ",
+    "totQ_nonneg",
+    "zqFn",
+    "zq_norm_le"
+   ]
+  },
+  {
+   "file": "ZQ/Growth.lean",
+   "line": 370,
+   "end": 446,
+   "length": 77,
+   "kind": "theorem",
+   "name": "aE_left",
+   "hits": {
+    "gamma base": [
+     407,
+     412
+    ],
+    "3/2": [
+     384,
+     412,
+     413,
+     415
+    ]
+   },
+   "code_lines": 77,
+   "uses": [
+    "aE",
+    "aE_eq",
+    "lam",
+    "lam_pos",
+    "norm_add_one_le",
+    "norm_one_sub_le",
+    "norm_qpow",
+    "norm_self_le",
+    "qBase",
+    "totQ",
+    "zqFn",
+    "zq_fe",
+    "zq_norm_le"
+   ]
+  },
+  {
+   "file": "ZQ/Growth.lean",
+   "line": 451,
+   "end": 451,
+   "length": 1,
+   "kind": "def",
+   "name": "growthM",
+   "hits": {},
+   "code_lines": 1,
+   "uses": [
+    "lam",
+    "totQ"
+   ]
+  },
+  {
+   "file": "ZQ/Growth.lean",
+   "line": 453,
+   "end": 454,
+   "length": 2,
+   "kind": "theorem",
+   "name": "growthM_nonneg",
+   "hits": {},
+   "code_lines": 2,
+   "uses": [
+    "growthM",
+    "lam_pos",
+    "totQ_nonneg"
+   ]
+  },
+  {
+   "file": "ZQ/Growth.lean",
+   "line": 458,
+   "end": 525,
+   "length": 68,
+   "kind": "theorem",
+   "name": "aE_growth",
+   "hits": {
+    "3/2": [
+     472,
+     474,
+     477,
+     483,
+     495,
+     507,
+     516,
+     517
+    ]
+   },
+   "code_lines": 68,
+   "uses": [
+    "aE",
+    "aE_differentiable",
+    "aE_left",
+    "aE_right",
+    "aE_strip_bound",
+    "growthM",
+    "growthM_nonneg",
+    "lam",
+    "lam_pos",
+    "one_le_norm_add_two",
+    "totQ",
+    "totQ_nonneg"
+   ]
+  },
+  {
+   "file": "ZQ/Bound.lean",
+   "line": 21,
+   "end": 21,
+   "length": 1,
+   "kind": "def",
+   "name": "wR",
+   "hits": {},
+   "code_lines": 1,
+   "uses": []
+  },
+  {
+   "file": "ZQ/Bound.lean",
+   "line": 24,
+   "end": 24,
+   "length": 1,
+   "kind": "def",
+   "name": "gR",
+   "hits": {},
+   "code_lines": 1,
+   "uses": [
+    "wR"
+   ]
+  },
+  {
+   "file": "ZQ/Bound.lean",
+   "line": 26,
+   "end": 27,
+   "length": 2,
+   "kind": "theorem",
+   "name": "wR_pos",
+   "hits": {},
+   "code_lines": 2,
+   "uses": [
+    "wR"
+   ]
+  },
+  {
+   "file": "ZQ/Bound.lean",
+   "line": 29,
+   "end": 30,
+   "length": 2,
+   "kind": "theorem",
+   "name": "wR_sq",
+   "hits": {},
+   "code_lines": 2,
+   "uses": [
+    "wR"
+   ]
+  },
+  {
+   "file": "ZQ/Bound.lean",
+   "line": 32,
+   "end": 37,
+   "length": 6,
+   "kind": "theorem",
+   "name": "hasDerivAt_wR",
+   "hits": {},
+   "code_lines": 6,
+   "uses": [
+    "wR"
+   ]
+  },
+  {
+   "file": "ZQ/Bound.lean",
+   "line": 39,
+   "end": 48,
+   "length": 10,
+   "kind": "theorem",
+   "name": "gR_aux",
+   "hits": {},
+   "code_lines": 10,
+   "uses": []
+  },
+  {
+   "file": "ZQ/Bound.lean",
+   "line": 50,
+   "end": 55,
+   "length": 6,
+   "kind": "theorem",
+   "name": "hasDerivAt_gR",
+   "hits": {},
+   "code_lines": 6,
+   "uses": [
+    "gR",
+    "gR_aux",
+    "hasDerivAt_wR",
+    "wR",
+    "wR_pos",
+    "wR_sq"
+   ]
+  },
+  {
+   "file": "ZQ/Bound.lean",
+   "line": 57,
+   "end": 63,
+   "length": 7,
+   "kind": "theorem",
+   "name": "gR_le",
+   "hits": {},
+   "code_lines": 7,
+   "uses": [
+    "gR",
+    "wR",
+    "wR_pos"
+   ]
+  },
+  {
+   "file": "ZQ/Bound.lean",
+   "line": 65,
+   "end": 73,
+   "length": 9,
+   "kind": "theorem",
+   "name": "neg_gR_le",
+   "hits": {},
+   "code_lines": 9,
+   "uses": [
+    "gR",
+    "wR",
+    "wR_pos"
+   ]
+  },
+  {
+   "file": "ZQ/Bound.lean",
+   "line": 75,
+   "end": 92,
+   "length": 18,
+   "kind": "theorem",
+   "name": "cube_aux",
+   "hits": {},
+   "code_lines": 18,
+   "uses": []
+  },
+  {
+   "file": "ZQ/Bound.lean",
+   "line": 95,
+   "end": 112,
+   "length": 18,
+   "kind": "theorem",
+   "name": "row_step",
+   "hits": {
+    "23": [
+     95
+    ]
+   },
+   "code_lines": 18,
+   "uses": [
+    "cube_aux",
+    "gR",
+    "hasDerivAt_gR",
+    "wR",
+    "wR_pos",
+    "wR_sq"
+   ]
+  },
+  {
+   "file": "ZQ/Bound.lean",
+   "line": 115,
+   "end": 115,
+   "length": 1,
+   "kind": "def",
+   "name": "rowT",
+   "hits": {},
+   "code_lines": 1,
+   "uses": [
+    "wR"
+   ]
+  },
+  {
+   "file": "ZQ/Bound.lean",
+   "line": 117,
+   "end": 119,
+   "length": 3,
+   "kind": "theorem",
+   "name": "rowT_nonneg",
+   "hits": {},
+   "code_lines": 3,
+   "uses": [
+    "rowT",
+    "wR_pos"
+   ]
+  },
+  {
+   "file": "ZQ/Bound.lean",
+   "line": 121,
+   "end": 127,
+   "length": 7,
+   "kind": "theorem",
+   "name": "telescope_le",
+   "hits": {},
+   "code_lines": 7,
+   "uses": []
+  },
+  {
+   "file": "ZQ/Bound.lean",
+   "line": 130,
+   "end": 171,
+   "length": 42,
+   "kind": "theorem",
+   "name": "row_le",
+   "hits": {
+    "23": [
+     130
+    ]
+   },
+   "code_lines": 42,
+   "uses": [
+    "gR",
+    "gR_le",
+    "neg_gR_le",
+    "rowT",
+    "rowT_nonneg",
+    "row_step",
+    "telescope_le"
+   ]
+  },
+  {
+   "file": "ZQ/Bound.lean",
+   "line": 174,
+   "end": 174,
+   "length": 1,
+   "kind": "def",
+   "name": "zF",
+   "hits": {
+    "3/2": [
+     174
+    ]
+   },
+   "code_lines": 1,
+   "uses": [
+    "qN"
+   ]
+  },
+  {
+   "file": "ZQ/Bound.lean",
+   "line": 176,
+   "end": 176,
+   "length": 1,
+   "kind": "theorem",
+   "name": "zF_nonneg",
+   "hits": {},
+   "code_lines": 1,
+   "uses": [
+    "zF"
+   ]
+  },
+  {
+   "file": "ZQ/Bound.lean",
+   "line": 178,
+   "end": 178,
+   "length": 1,
+   "kind": "theorem",
+   "name": "zF_summable",
+   "hits": {
+    "3/2": [
+     178
+    ]
+   },
+   "code_lines": 1,
+   "uses": [
+    "lattice_rpow_summable",
+    "zF"
+   ]
+  },
+  {
+   "file": "ZQ/Bound.lean",
+   "line": 180,
+   "end": 183,
+   "length": 4,
+   "kind": "theorem",
+   "name": "rpow_aux",
+   "hits": {
+    "3/2": [
+     180,
+     182
+    ]
+   },
+   "code_lines": 4,
+   "uses": []
+  },
+  {
+   "file": "ZQ/Bound.lean",
+   "line": 185,
+   "end": 188,
+   "length": 4,
+   "kind": "theorem",
+   "name": "zF_row",
+   "hits": {
+    "23": [
+     185
+    ]
+   },
+   "code_lines": 4,
+   "uses": [
+    "qN_cast",
+    "qR_eq",
+    "rowT",
+    "rpow_aux",
+    "wR",
+    "zF"
+   ]
+  },
+  {
+   "file": "ZQ/Bound.lean",
+   "line": 190,
+   "end": 194,
+   "length": 5,
+   "kind": "theorem",
+   "name": "row_a_le",
+   "hits": {
+    "23": [
+     190
+    ]
+   },
+   "code_lines": 5,
+   "uses": []
+  },
+  {
+   "file": "ZQ/Bound.lean",
+   "line": 197,
+   "end": 203,
+   "length": 7,
+   "kind": "theorem",
+   "name": "row_zF_le",
+   "hits": {
+    "23": [
+     200
+    ]
+   },
+   "code_lines": 7,
+   "uses": [
+    "rowT",
+    "row_a_le",
+    "row_le",
+    "zF",
+    "zF_row"
+   ]
+  },
+  {
+   "file": "ZQ/Bound.lean",
+   "line": 205,
+   "end": 217,
+   "length": 13,
+   "kind": "theorem",
+   "name": "zF_zero_row",
+   "hits": {},
+   "code_lines": 13,
+   "uses": [
+    "qN_cast",
+    "qR",
+    "qR_eq",
+    "rpow_aux",
+    "zF"
+   ]
+  },
+  {
+   "file": "ZQ/Bound.lean",
+   "line": 219,
+   "end": 238,
+   "length": 20,
+   "kind": "theorem",
+   "name": "zeta3_aux",
+   "hits": {},
+   "code_lines": 20,
+   "uses": []
+  },
+  {
+   "file": "ZQ/Bound.lean",
+   "line": 240,
+   "end": 245,
+   "length": 6,
+   "kind": "theorem",
+   "name": "zeta3_partial",
+   "hits": {},
+   "code_lines": 6,
+   "uses": [
+    "zeta3_aux"
+   ]
+  },
+  {
+   "file": "ZQ/Bound.lean",
+   "line": 248,
+   "end": 288,
+   "length": 41,
+   "kind": "theorem",
+   "name": "row_zero_le",
+   "hits": {},
+   "code_lines": 41,
+   "uses": [
+    "zF",
+    "zF_nonneg",
+    "zF_zero_row",
+    "zeta3_partial"
+   ]
+  },
+  {
+   "file": "ZQ/Bound.lean",
+   "line": 291,
+   "end": 291,
+   "length": 1,
+   "kind": "def",
+   "name": "zR",
+   "hits": {},
+   "code_lines": 1,
+   "uses": [
+    "zF"
+   ]
+  },
+  {
+   "file": "ZQ/Bound.lean",
+   "line": 293,
+   "end": 294,
+   "length": 2,
+   "kind": "theorem",
+   "name": "zSwap_summable",
+   "hits": {},
+   "code_lines": 2,
+   "uses": [
+    "zF",
+    "zF_summable"
+   ]
+  },
+  {
+   "file": "ZQ/Bound.lean",
+   "line": 296,
+   "end": 299,
+   "length": 4,
+   "kind": "theorem",
+   "name": "zq_lattice_eq",
+   "hits": {},
+   "code_lines": 4,
+   "uses": [
+    "zF",
+    "zR",
+    "zSwap_summable"
+   ]
+  },
+  {
+   "file": "ZQ/Bound.lean",
+   "line": 301,
+   "end": 301,
+   "length": 1,
+   "kind": "theorem",
+   "name": "zR_row_summable",
+   "hits": {},
+   "code_lines": 1,
+   "uses": [
+    "zF",
+    "zSwap_summable"
+   ]
+  },
+  {
+   "file": "ZQ/Bound.lean",
+   "line": 303,
+   "end": 303,
+   "length": 1,
+   "kind": "theorem",
+   "name": "zR_summable",
+   "hits": {},
+   "code_lines": 1,
+   "uses": [
+    "zR",
+    "zSwap_summable"
+   ]
+  },
+  {
+   "file": "ZQ/Bound.lean",
+   "line": 305,
+   "end": 305,
+   "length": 1,
+   "kind": "theorem",
+   "name": "zR_le",
+   "hits": {},
+   "code_lines": 1,
+   "uses": [
+    "row_zF_le",
+    "zR",
+    "zR_row_summable"
+   ]
+  },
+  {
+   "file": "ZQ/Bound.lean",
+   "line": 307,
+   "end": 316,
+   "length": 10,
+   "kind": "theorem",
+   "name": "hasSum_zeta_two_succ",
+   "hits": {},
+   "code_lines": 10,
+   "uses": []
+  },
+  {
+   "file": "ZQ/Bound.lean",
+   "line": 319,
+   "end": 360,
+   "length": 42,
+   "kind": "theorem",
+   "name": "zq_three_halves_lt",
+   "hits": {},
+   "code_lines": 42,
+   "uses": [
+    "hasSum_zeta_two_succ",
+    "row_zero_le",
+    "zF",
+    "zR",
+    "zR_le",
+    "zR_row_summable",
+    "zR_summable",
+    "zq_lattice_eq"
+   ]
+  },
+  {
+   "file": "ZQ/Bound.lean",
+   "line": 362,
+   "end": 367,
+   "length": 6,
+   "kind": "theorem",
+   "name": "fiber_eq",
+   "hits": {
+    "coefficients": [
+     363,
+     366
+    ]
+   },
+   "code_lines": 6,
+   "uses": [
+    "rQ",
+    "rQ_zero"
+   ]
+  },
+  {
+   "file": "ZQ/Bound.lean",
+   "line": 370,
+   "end": 375,
+   "length": 6,
+   "kind": "theorem",
+   "name": "zq_three_halves_tsum_lt",
+   "hits": {
+    "coefficients": [
+     370,
+     371
+    ],
+    "3/2": [
+     370,
+     371,
+     372,
+     373
+    ]
+   },
+   "code_lines": 6,
+   "uses": [
+    "fiber_eq",
+    "hasSum_fiber",
+    "rQ",
+    "zF",
+    "zF_summable",
+    "zq_three_halves_lt"
+   ]
+  },
+  {
+   "file": "ZQ/LogDeriv.lean",
+   "line": 23,
+   "end": 53,
+   "length": 31,
+   "kind": "theorem",
+   "name": "boxF_one",
+   "hits": {
+    "form": [
+     27,
+     28,
+     29,
+     50,
+     53
+    ],
+    "23": [
+     31
+    ]
+   },
+   "code_lines": 31,
+   "uses": [
+    "Q0form",
+    "boxF",
+    "four_mul_Q0form"
+   ]
+  },
+  {
+   "file": "ZQ/LogDeriv.lean",
+   "line": 56,
+   "end": 60,
+   "length": 5,
+   "kind": "theorem",
+   "name": "rQ_one",
+   "hits": {
+    "coefficients": [
+     56,
+     57
+    ]
+   },
+   "code_lines": 5,
+   "uses": [
+    "boxF_one",
+    "rQ",
+    "rQ_eq_card"
+   ]
+  },
+  {
+   "file": "ZQ/LogDeriv.lean",
+   "line": 63,
+   "end": 66,
+   "length": 4,
+   "kind": "def",
+   "name": "cQ",
+   "hits": {
+    "coefficients": [
+     63,
+     65
+    ]
+   },
+   "code_lines": 4,
+   "uses": [
+    "rQ"
+   ]
+  },
+  {
+   "file": "ZQ/LogDeriv.lean",
+   "line": 68,
+   "end": 69,
+   "length": 2,
+   "kind": "theorem",
+   "name": "cQ_le_one",
+   "hits": {
+    "coefficients": [
+     68,
+     69
+    ]
+   },
+   "code_lines": 2,
+   "uses": [
+    "cQ"
+   ]
+  },
+  {
+   "file": "ZQ/LogDeriv.lean",
+   "line": 71,
+   "end": 81,
+   "length": 11,
+   "kind": "theorem",
+   "name": "cQ_eq",
+   "hits": {
+    "coefficients": [
+     71,
+     72,
+     74,
+     76,
+     77
+    ]
+   },
+   "code_lines": 11,
+   "uses": [
+    "cQ",
+    "rQ"
+   ]
+  },
+  {
+   "file": "ZQ/LogDeriv.lean",
+   "line": 84,
+   "end": 96,
+   "length": 13,
+   "kind": "theorem",
+   "name": "cQ_conv",
+   "hits": {
+    "coefficients": [
+     84,
+     85,
+     86,
+     87,
+     90,
+     92,
+     94
+    ]
+   },
+   "code_lines": 13,
+   "uses": [
+    "cQ",
+    "cQ_eq",
+    "cQ_le_one",
+    "rQ",
+    "rQ_one"
+   ]
+  },
+  {
+   "file": "ZQ/LogDeriv.lean",
+   "line": 99,
+   "end": 99,
+   "length": 1,
+   "kind": "def",
+   "name": "wQ",
+   "hits": {
+    "coefficients": [
+     99
+    ],
+    "3/2": [
+     99
+    ]
+   },
+   "code_lines": 1,
+   "uses": [
+    "rQ"
+   ]
+  },
+  {
+   "file": "ZQ/LogDeriv.lean",
+   "line": 102,
+   "end": 102,
+   "length": 1,
+   "kind": "def",
+   "name": "uQ",
+   "hits": {
+    "coefficients": [
+     102
+    ],
+    "3/2": [
+     102
+    ]
+   },
+   "code_lines": 1,
+   "uses": [
+    "cQ"
+   ]
+  },
+  {
+   "file": "ZQ/LogDeriv.lean",
+   "line": 105,
+   "end": 105,
+   "length": 1,
+   "kind": "def",
+   "name": "vQ",
+   "hits": {
+    "coefficients": [
+     105
+    ],
+    "3/2": [
+     105
+    ]
+   },
+   "code_lines": 1,
+   "uses": [
+    "rQ"
+   ]
+  },
+  {
+   "file": "ZQ/LogDeriv.lean",
+   "line": 107,
+   "end": 108,
+   "length": 2,
+   "kind": "theorem",
+   "name": "wQ_nonneg",
+   "hits": {},
+   "code_lines": 2,
+   "uses": [
+    "wQ"
+   ]
+  },
+  {
+   "file": "ZQ/LogDeriv.lean",
+   "line": 110,
+   "end": 111,
+   "length": 2,
+   "kind": "theorem",
+   "name": "uQ_nonneg",
+   "hits": {},
+   "code_lines": 2,
+   "uses": [
+    "uQ"
+   ]
+  },
+  {
+   "file": "ZQ/LogDeriv.lean",
+   "line": 113,
+   "end": 114,
+   "length": 2,
+   "kind": "theorem",
+   "name": "vQ_nonneg",
+   "hits": {},
+   "code_lines": 2,
+   "uses": [
+    "vQ"
+   ]
+  },
+  {
+   "file": "ZQ/LogDeriv.lean",
+   "line": 116,
+   "end": 119,
+   "length": 4,
+   "kind": "theorem",
+   "name": "wQ_one",
+   "hits": {
+    "coefficients": [
+     118
+    ]
+   },
+   "code_lines": 4,
+   "uses": [
+    "rQ_one",
+    "wQ"
+   ]
+  },
+  {
+   "file": "ZQ/LogDeriv.lean",
+   "line": 121,
+   "end": 122,
+   "length": 2,
+   "kind": "theorem",
+   "name": "wQ_summable",
+   "hits": {
+    "coefficients": [
+     122
+    ],
+    "3/2": [
+     122
+    ]
+   },
+   "code_lines": 2,
+   "uses": [
+    "rQ_term_summable",
+    "wQ"
+   ]
+  },
+  {
+   "file": "ZQ/LogDeriv.lean",
+   "line": 124,
+   "end": 126,
+   "length": 3,
+   "kind": "theorem",
+   "name": "abs_sub_le_add",
+   "hits": {},
+   "code_lines": 3,
+   "uses": []
+  },
+  {
+   "file": "ZQ/LogDeriv.lean",
+   "line": 129,
+   "end": 161,
+   "length": 33,
+   "kind": "theorem",
+   "name": "uQ_step",
+   "hits": {
+    "coefficients": [
+     133,
+     134,
+     135,
+     138,
+     139,
+     140,
+     141,
+     142,
+     146,
+     154,
+     157
+    ],
+    "3/2": [
+     131,
+     146,
+     149,
+     154,
+     157
+    ]
+   },
+   "code_lines": 33,
+   "uses": [
+    "abs_sub_le_add",
+    "cQ",
+    "cQ_eq",
+    "rQ",
+    "uQ",
+    "vQ",
+    "wQ"
+   ]
+  },
+  {
+   "file": "ZQ/LogDeriv.lean",
+   "line": 164,
+   "end": 164,
+   "length": 1,
+   "kind": "def",
+   "name": "tQ",
+   "hits": {},
+   "code_lines": 1,
+   "uses": []
+  },
+  {
+   "file": "ZQ/LogDeriv.lean",
+   "line": 167,
+   "end": 167,
+   "length": 1,
+   "kind": "def",
+   "name": "pairQ",
+   "hits": {},
+   "code_lines": 1,
+   "uses": []
+  },
+  {
+   "file": "ZQ/LogDeriv.lean",
+   "line": 170,
+   "end": 218,
+   "length": 49,
+   "kind": "theorem",
+   "name": "double_le",
+   "hits": {},
+   "code_lines": 49,
+   "uses": [
+    "pairQ",
+    "tQ"
+   ]
+  },
+  {
+   "file": "ZQ/LogDeriv.lean",
+   "line": 220,
+   "end": 228,
+   "length": 9,
+   "kind": "theorem",
+   "name": "uQ_sum_eq",
+   "hits": {
+    "coefficients": [
+     228
+    ]
+   },
+   "code_lines": 9,
+   "uses": [
+    "cQ_le_one",
+    "tQ",
+    "uQ"
+   ]
+  },
+  {
+   "file": "ZQ/LogDeriv.lean",
+   "line": 231,
+   "end": 237,
+   "length": 7,
+   "kind": "theorem",
+   "name": "tQ_wQ_le",
+   "hits": {},
+   "code_lines": 7,
+   "uses": [
+    "tQ",
+    "wQ",
+    "wQ_nonneg",
+    "wQ_one",
+    "wQ_summable"
+   ]
+  },
+  {
+   "file": "ZQ/LogDeriv.lean",
+   "line": 240,
+   "end": 263,
+   "length": 24,
+   "kind": "theorem",
+   "name": "uQ_sum_le",
+   "hits": {},
+   "code_lines": 24,
+   "uses": [
+    "double_le",
+    "tQ",
+    "tQ_wQ_le",
+    "uQ",
+    "uQ_nonneg",
+    "uQ_step",
+    "uQ_sum_eq",
+    "vQ",
+    "vQ_nonneg",
+    "wQ",
+    "wQ_nonneg",
+    "zq_three_halves_tsum_lt"
+   ]
+  },
+  {
+   "file": "ZQ/LogDeriv.lean",
+   "line": 266,
+   "end": 267,
+   "length": 2,
+   "kind": "theorem",
+   "name": "uQ_summable",
+   "hits": {},
+   "code_lines": 2,
+   "uses": [
+    "uQ",
+    "uQ_nonneg",
+    "uQ_sum_le",
+    "vQ"
+   ]
+  },
+  {
+   "file": "ZQ/LogDeriv.lean",
+   "line": 270,
+   "end": 270,
+   "length": 1,
+   "kind": "abbrev",
+   "name": "aQ",
+   "hits": {
+    "coefficients": [
+     270
+    ]
+   },
+   "code_lines": 1,
+   "uses": [
+    "rQ"
+   ]
+  },
+  {
+   "file": "ZQ/LogDeriv.lean",
+   "line": 273,
+   "end": 273,
+   "length": 1,
+   "kind": "abbrev",
+   "name": "cC",
+   "hits": {
+    "coefficients": [
+     273
+    ]
+   },
+   "code_lines": 1,
+   "uses": [
+    "cQ"
+   ]
+  },
+  {
+   "file": "ZQ/LogDeriv.lean",
+   "line": 275,
+   "end": 281,
+   "length": 7,
+   "kind": "theorem",
+   "name": "aQ_abscissa",
+   "hits": {
+    "3/2": [
+     275
+    ]
+   },
+   "code_lines": 7,
+   "uses": [
+    "aQ",
+    "zq_summable"
+   ]
+  },
+  {
+   "file": "ZQ/LogDeriv.lean",
+   "line": 283,
+   "end": 287,
+   "length": 5,
+   "kind": "theorem",
+   "name": "logMul_norm",
+   "hits": {
+    "coefficients": [
+     283,
+     284,
+     285
+    ]
+   },
+   "code_lines": 5,
+   "uses": [
+    "aQ",
+    "rQ"
+   ]
+  },
+  {
+   "file": "ZQ/LogDeriv.lean",
+   "line": 290,
+   "end": 304,
+   "length": 15,
+   "kind": "theorem",
+   "name": "vQ_summable",
+   "hits": {
+    "coefficients": [
+     302
+    ],
+    "3/2": [
+     291,
+     293,
+     296
+    ]
+   },
+   "code_lines": 15,
+   "uses": [
+    "aQ",
+    "aQ_abscissa",
+    "logMul_norm",
+    "rQ_zero",
+    "vQ"
+   ]
+  },
+  {
+   "file": "ZQ/LogDeriv.lean",
+   "line": 307,
+   "end": 323,
+   "length": 17,
+   "kind": "theorem",
+   "name": "cC_summable",
+   "hits": {
+    "coefficients": [
+     316,
+     318
+    ],
+    "3/2": [
+     307,
+     308,
+     310,
+     318
+    ]
+   },
+   "code_lines": 17,
+   "uses": [
+    "cC",
+    "cQ",
+    "cQ_le_one",
+    "uQ",
+    "uQ_summable",
+    "vQ_summable"
+   ]
+  },
+  {
+   "file": "ZQ/LogDeriv.lean",
+   "line": 325,
+   "end": 332,
+   "length": 8,
+   "kind": "theorem",
+   "name": "conv_eq",
+   "hits": {
+    "coefficients": [
+     327,
+     328,
+     329,
+     332
+    ]
+   },
+   "code_lines": 8,
+   "uses": [
+    "aQ",
+    "cC",
+    "cQ",
+    "cQ_conv",
+    "rQ"
+   ]
+  },
+  {
+   "file": "ZQ/LogDeriv.lean",
+   "line": 334,
+   "end": 338,
+   "length": 5,
+   "kind": "theorem",
+   "name": "zq_series",
+   "hits": {
+    "3/2": [
+     334
+    ]
+   },
+   "code_lines": 5,
+   "uses": [
+    "aQ",
+    "cC",
+    "cC_summable",
+    "conv_eq",
+    "zq_summable"
+   ]
+  },
+  {
+   "file": "ZQ/LogDeriv.lean",
+   "line": 341,
+   "end": 385,
+   "length": 45,
+   "kind": "theorem",
+   "name": "zq_ne_zero_of_three_halves_le",
+   "hits": {
+    "coefficients": [
+     347,
+     348,
+     369
+    ],
+    "3/2": [
+     341,
+     367,
+     368,
+     369
+    ]
+   },
+   "code_lines": 45,
+   "uses": [
+    "aQ",
+    "rQ",
+    "rQ_one",
+    "wQ",
+    "wQ_nonneg",
+    "wQ_one",
+    "wQ_summable",
+    "zqFn",
+    "zqFn_agrees",
+    "zq_summable",
+    "zq_three_halves_tsum_lt"
+   ]
+  },
+  {
+   "file": "ZQ/LogDeriv.lean",
+   "line": 387,
+   "end": 393,
+   "length": 7,
+   "kind": "theorem",
+   "name": "deriv_zq",
+   "hits": {
+    "3/2": [
+     387
+    ]
+   },
+   "code_lines": 7,
+   "uses": [
+    "aQ",
+    "aQ_abscissa",
+    "zqFn",
+    "zqFn_agrees"
+   ]
+  },
+  {
+   "file": "ZQ/LogDeriv.lean",
+   "line": 396,
+   "end": 403,
+   "length": 8,
+   "kind": "theorem",
+   "name": "zq_logDeriv",
+   "hits": {
+    "coefficients": [
+     396
+    ],
+    "3/2": [
+     396
+    ]
+   },
+   "code_lines": 8,
+   "uses": [
+    "aQ",
+    "cC",
+    "cQ",
+    "deriv_zq",
+    "zqFn",
+    "zqFn_agrees",
+    "zq_ne_zero_of_three_halves_le",
+    "zq_series"
+   ]
+  },
+  {
+   "file": "ZQ/Zeros.lean",
+   "line": 24,
+   "end": 25,
+   "length": 2,
+   "kind": "theorem",
+   "name": "zq_differentiableAt",
+   "hits": {},
+   "code_lines": 2,
+   "uses": [
+    "zqFn",
+    "zqFn_holomorphic"
+   ]
+  },
+  {
+   "file": "ZQ/Zeros.lean",
+   "line": 27,
+   "end": 29,
+   "length": 3,
+   "kind": "theorem",
+   "name": "zq_analyticOnNhd",
+   "hits": {},
+   "code_lines": 3,
+   "uses": [
+    "zqFn",
+    "zq_differentiableAt"
+   ]
+  },
+  {
+   "file": "ZQ/Zeros.lean",
+   "line": 31,
+   "end": 35,
+   "length": 5,
+   "kind": "theorem",
+   "name": "compl_one_preconnected",
+   "hits": {},
+   "code_lines": 5,
+   "uses": []
+  },
+  {
+   "file": "ZQ/Zeros.lean",
+   "line": 37,
+   "end": 41,
+   "length": 5,
+   "kind": "theorem",
+   "name": "two_mem_compl",
+   "hits": {},
+   "code_lines": 5,
+   "uses": []
+  },
+  {
+   "file": "ZQ/Zeros.lean",
+   "line": 44,
+   "end": 62,
+   "length": 19,
+   "kind": "theorem",
+   "name": "zq_conj_of_one_lt_re",
+   "hits": {
+    "coefficients": [
+     61
+    ]
+   },
+   "code_lines": 19,
+   "uses": [
+    "aQ",
+    "rQ",
+    "zqFn",
+    "zqFn_agrees"
+   ]
+  },
+  {
+   "file": "ZQ/Zeros.lean",
+   "line": 65,
+   "end": 86,
+   "length": 22,
+   "kind": "theorem",
+   "name": "zq_conj",
+   "hits": {},
+   "code_lines": 22,
+   "uses": [
+    "compl_one_preconnected",
+    "two_mem_compl",
+    "zqFn",
+    "zq_analyticOnNhd",
+    "zq_conj_of_one_lt_re",
+    "zq_differentiableAt"
+   ]
+  },
+  {
+   "file": "ZQ/Zeros.lean",
+   "line": 91,
+   "end": 93,
+   "length": 3,
+   "kind": "theorem",
+   "name": "zq_fe",
+   "hits": {
+    "gamma base": [
+     92
+    ]
+   },
+   "code_lines": 3,
+   "uses": [
+    "mul_zqFn_eq",
+    "qBase",
+    "zqFn",
+    "zqPair_Λ_one_sub"
+   ]
+  },
+  {
+   "file": "ZQ/Zeros.lean",
+   "line": 98,
+   "end": 99,
+   "length": 2,
+   "kind": "def",
+   "name": "aE",
+   "hits": {
+    "gamma base": [
+     99
+    ]
+   },
+   "code_lines": 2,
+   "uses": [
+    "qBase",
+    "zqPair"
+   ]
+  },
+  {
+   "file": "ZQ/Zeros.lean",
+   "line": 101,
+   "end": 102,
+   "length": 2,
+   "kind": "theorem",
+   "name": "qpow_differentiable",
+   "hits": {
+    "gamma base": [
+     101
+    ]
+   },
+   "code_lines": 2,
+   "uses": [
+    "qBase",
+    "qBase_ne"
+   ]
+  },
+  {
+   "file": "ZQ/Zeros.lean",
+   "line": 104,
+   "end": 114,
+   "length": 11,
+   "kind": "theorem",
+   "name": "aE_differentiable",
+   "hits": {
+    "gamma base": [
+     106
+    ]
+   },
+   "code_lines": 11,
+   "uses": [
+    "aE",
+    "qBase",
+    "qpow_differentiable",
+    "zqPair"
+   ]
+  },
+  {
+   "file": "ZQ/Zeros.lean",
+   "line": 116,
+   "end": 119,
+   "length": 4,
+   "kind": "theorem",
+   "name": "aE_aux",
+   "hits": {},
+   "code_lines": 4,
+   "uses": []
+  },
+  {
+   "file": "ZQ/Zeros.lean",
+   "line": 121,
+   "end": 123,
+   "length": 3,
+   "kind": "theorem",
+   "name": "aE_eq",
+   "hits": {},
+   "code_lines": 3,
+   "uses": [
+    "aE",
+    "aE_aux",
+    "zqFn"
+   ]
+  },
+  {
+   "file": "ZQ/Zeros.lean",
+   "line": 125,
+   "end": 129,
+   "length": 5,
+   "kind": "theorem",
+   "name": "aE_one",
+   "hits": {
+    "gamma base": [
+     125
+    ]
+   },
+   "code_lines": 5,
+   "uses": [
+    "aE",
+    "qBase"
+   ]
+  },
+  {
+   "file": "ZQ/Zeros.lean",
+   "line": 132,
+   "end": 141,
+   "length": 10,
+   "kind": "theorem",
+   "name": "aE_zero_finite",
+   "hits": {},
+   "code_lines": 10,
+   "uses": [
+    "aE",
+    "aE_differentiable",
+    "aE_one",
+    "qBase_ne"
+   ]
+  },
+  {
+   "file": "ZQ/Zeros.lean",
+   "line": 145,
+   "end": 146,
+   "length": 2,
+   "kind": "theorem",
+   "name": "mem_C",
+   "hits": {},
+   "code_lines": 2,
+   "uses": [
+    "LambdaQZeros",
+    "zqFn"
+   ]
+  },
+  {
+   "file": "ZQ/Zeros.lean",
+   "line": 148,
+   "end": 153,
+   "length": 6,
+   "kind": "theorem",
+   "name": "C_gamma_ne",
+   "hits": {},
+   "code_lines": 6,
+   "uses": [
+    "LambdaQZeros",
+    "mem_C",
+    "zqFn"
+   ]
+  },
+  {
+   "file": "ZQ/Zeros.lean",
+   "line": 155,
+   "end": 157,
+   "length": 3,
+   "kind": "theorem",
+   "name": "C_re_lt",
+   "hits": {
+    "3/2": [
+     155
+    ]
+   },
+   "code_lines": 3,
+   "uses": [
+    "LambdaQZeros",
+    "mem_C",
+    "zqFn",
+    "zq_ne_zero_of_three_halves_le"
+   ]
+  },
+  {
+   "file": "ZQ/Zeros.lean",
+   "line": 159,
+   "end": 170,
+   "length": 12,
+   "kind": "theorem",
+   "name": "C_gamma_one_sub",
+   "hits": {},
+   "code_lines": 12,
+   "uses": [
+    "C_re_lt",
+    "LambdaQZeros",
+    "mem_C",
+    "zqFn"
+   ]
+  },
+  {
+   "file": "ZQ/Zeros.lean",
+   "line": 173,
+   "end": 182,
+   "length": 10,
+   "kind": "theorem",
+   "name": "C_re_gt",
+   "hits": {
+    "3/2": [
+     176
+    ]
+   },
+   "code_lines": 10,
+   "uses": [
+    "C_gamma_ne",
+    "C_gamma_one_sub",
+    "LambdaQZeros",
+    "mem_C",
+    "qBase_cpow_ne",
+    "zqFn",
+    "zq_fe",
+    "zq_ne_zero_of_three_halves_le"
+   ]
+  },
+  {
+   "file": "ZQ/Zeros.lean",
+   "line": 184,
+   "end": 200,
+   "length": 17,
+   "kind": "theorem",
+   "name": "C_conj",
+   "hits": {},
+   "code_lines": 17,
+   "uses": [
+    "LambdaQZeros",
+    "mem_C",
+    "zqFn",
+    "zq_conj"
+   ]
+  },
+  {
+   "file": "ZQ/Zeros.lean",
+   "line": 202,
+   "end": 218,
+   "length": 17,
+   "kind": "theorem",
+   "name": "C_one_sub",
+   "hits": {},
+   "code_lines": 17,
+   "uses": [
+    "C_gamma_ne",
+    "C_gamma_one_sub",
+    "C_re_lt",
+    "LambdaQZeros",
+    "mem_C",
+    "qBase_cpow_ne",
+    "zqFn",
+    "zq_fe"
+   ]
+  },
+  {
+   "file": "ZQ/Zeros.lean",
+   "line": 222,
+   "end": 228,
+   "length": 7,
+   "kind": "theorem",
+   "name": "zq_order_ne_top",
+   "hits": {},
+   "code_lines": 7,
+   "uses": [
+    "compl_one_preconnected",
+    "two_mem_compl",
+    "zqFn",
+    "zq_analyticOnNhd",
+    "zq_ne_zero_of_three_halves_le"
+   ]
+  },
+  {
+   "file": "ZQ/Zeros.lean",
+   "line": 230,
+   "end": 231,
+   "length": 2,
+   "kind": "theorem",
+   "name": "zq_order_cast",
+   "hits": {},
+   "code_lines": 2,
+   "uses": [
+    "zqFn",
+    "zq_order_ne_top"
+   ]
+  },
+  {
+   "file": "ZQ/Zeros.lean",
+   "line": 233,
+   "end": 234,
+   "length": 2,
+   "kind": "theorem",
+   "name": "zq_analyticAt",
+   "hits": {},
+   "code_lines": 2,
+   "uses": [
+    "zqFn",
+    "zq_analyticOnNhd"
+   ]
+  },
+  {
+   "file": "ZQ/Zeros.lean",
+   "line": 236,
+   "end": 241,
+   "length": 6,
+   "kind": "theorem",
+   "name": "C_one_le_mult",
+   "hits": {},
+   "code_lines": 6,
+   "uses": [
+    "LambdaQZeros",
+    "mem_C",
+    "zqFn",
+    "zq_analyticAt",
+    "zq_order_cast"
+   ]
+  },
+  {
+   "file": "ZQ/Zeros.lean",
+   "line": 243,
+   "end": 250,
+   "length": 8,
+   "kind": "theorem",
+   "name": "zq_order_conj",
+   "hits": {},
+   "code_lines": 8,
+   "uses": [
+    "zqFn",
+    "zq_conj"
+   ]
+  },
+  {
+   "file": "ZQ/Zeros.lean",
+   "line": 252,
+   "end": 259,
+   "length": 8,
+   "kind": "theorem",
+   "name": "Lam_analyticAt",
+   "hits": {},
+   "code_lines": 8,
+   "uses": [
+    "zqPair",
+    "zqPair_Λ_eq"
+   ]
+  },
+  {
+   "file": "ZQ/Zeros.lean",
+   "line": 261,
+   "end": 263,
+   "length": 3,
+   "kind": "theorem",
+   "name": "zq_mul_aux",
+   "hits": {},
+   "code_lines": 3,
+   "uses": []
+  },
+  {
+   "file": "ZQ/Zeros.lean",
+   "line": 266,
+   "end": 282,
+   "length": 17,
+   "kind": "theorem",
+   "name": "zq_order_eq_Lam",
+   "hits": {
+    "gamma base": [
+     268,
+     270,
+     271,
+     275,
+     279
+    ]
+   },
+   "code_lines": 17,
+   "uses": [
+    "Lam_analyticAt",
+    "mul_zqFn_eq",
+    "qBase",
+    "qBase_cpow_ne",
+    "qpow_differentiable",
+    "zqFn",
+    "zqPair",
+    "zq_mul_aux"
+   ]
+  },
+  {
+   "file": "ZQ/Zeros.lean",
+   "line": 284,
+   "end": 292,
+   "length": 9,
+   "kind": "theorem",
+   "name": "Lam_order_one_sub",
+   "hits": {},
+   "code_lines": 9,
+   "uses": [
+    "zqPair",
+    "zqPair_Λ_one_sub"
+   ]
+  },
+  {
+   "file": "ZQ/Zeros.lean",
+   "line": 294,
+   "end": 304,
+   "length": 11,
+   "kind": "theorem",
+   "name": "C_mult_reflect",
+   "hits": {},
+   "code_lines": 11,
+   "uses": [
+    "C_conj",
+    "C_gamma_ne",
+    "C_one_sub",
+    "Lam_order_one_sub",
+    "LambdaQZeros",
+    "mem_C",
+    "zqFn",
+    "zq_order_conj",
+    "zq_order_eq_Lam"
+   ]
+  },
+  {
+   "file": "ZQ/Zeros.lean",
+   "line": 307,
+   "end": 316,
+   "length": 10,
+   "kind": "theorem",
+   "name": "C_finite_window",
+   "hits": {
+    "3/2": [
+     309
+    ]
+   },
+   "code_lines": 10,
+   "uses": [
+    "C_re_gt",
+    "C_re_lt",
+    "LambdaQZeros",
+    "aE",
+    "aE_eq",
+    "aE_zero_finite",
+    "mem_C",
+    "zqFn"
+   ]
+  },
+  {
+   "file": "ZQ/Zeros.lean",
+   "line": 319,
+   "end": 326,
+   "length": 8,
+   "kind": "def",
+   "name": "zqZeroConfig",
+   "hits": {},
+   "code_lines": 8,
+   "uses": [
+    "C_conj",
+    "C_finite_window",
+    "C_mult_reflect",
+    "C_one_le_mult",
+    "C_one_sub",
+    "C_re_gt",
+    "C_re_lt",
+    "LambdaQZeros",
+    "zqFn"
+   ]
+  },
+  {
+   "file": "ZQ/Zeros.lean",
+   "line": 329,
+   "end": 334,
+   "length": 6,
+   "kind": "theorem",
+   "name": "zq_zeros",
+   "hits": {},
+   "code_lines": 6,
+   "uses": [
+    "ZQZeros",
+    "mem_C",
+    "zqFn",
+    "zqZeroConfig",
+    "zq_analyticAt",
+    "zq_order_cast"
+   ]
+  },
+  {
+   "file": "ZQ/Zeros.lean",
+   "line": 336,
+   "end": 336,
+   "length": 1,
+   "kind": "theorem",
+   "name": "exists_zq_zeros",
+   "hits": {},
+   "code_lines": 1,
+   "uses": [
+    "ZQZeros",
+    "zqFn",
+    "zqZeroConfig",
+    "zq_zeros"
+   ]
+  },
+  {
+   "file": "ZQ/Count.lean",
+   "line": 30,
+   "end": 37,
+   "length": 8,
+   "kind": "theorem",
+   "name": "wide_finsum_mult_mono",
+   "hits": {},
+   "code_lines": 8,
+   "uses": []
+  },
+  {
+   "file": "ZQ/Count.lean",
+   "line": 40,
+   "end": 81,
+   "length": 42,
+   "kind": "theorem",
+   "name": "wide_N_le_two_mul_half",
+   "hits": {},
+   "code_lines": 42,
+   "uses": [
+    "wide_finsum_mult_mono"
+   ]
+  },
+  {
+   "file": "ZQ/Count.lean",
+   "line": 86,
+   "end": 95,
+   "length": 10,
+   "kind": "theorem",
+   "name": "aE_order_eq",
+   "hits": {},
+   "code_lines": 10,
+   "uses": [
+    "aE",
+    "aE_eq",
+    "zqFn",
+    "zq_analyticAt"
+   ]
+  },
+  {
+   "file": "ZQ/Count.lean",
+   "line": 97,
+   "end": 99,
+   "length": 3,
+   "kind": "theorem",
+   "name": "aE_orderNat_eq",
+   "hits": {},
+   "code_lines": 3,
+   "uses": [
+    "aE",
+    "aE_order_eq",
+    "zqFn"
+   ]
+  },
+  {
+   "file": "ZQ/Count.lean",
+   "line": 102,
+   "end": 102,
+   "length": 1,
+   "kind": "def",
+   "name": "gQ",
+   "hits": {},
+   "code_lines": 1,
+   "uses": [
+    "aE"
+   ]
+  },
+  {
+   "file": "ZQ/Count.lean",
+   "line": 104,
+   "end": 107,
+   "length": 4,
+   "kind": "theorem",
+   "name": "comp_affine_aE",
+   "hits": {},
+   "code_lines": 4,
+   "uses": [
+    "aE",
+    "aE_differentiable"
+   ]
+  },
+  {
+   "file": "ZQ/Count.lean",
+   "line": 109,
+   "end": 110,
+   "length": 2,
+   "kind": "theorem",
+   "name": "gQ_analyticAt",
+   "hits": {},
+   "code_lines": 2,
+   "uses": [
+    "comp_affine_aE",
+    "gQ"
+   ]
+  },
+  {
+   "file": "ZQ/Count.lean",
+   "line": 113,
+   "end": 127,
+   "length": 15,
+   "kind": "theorem",
+   "name": "analyticOrderNatAt_gQ",
+   "hits": {},
+   "code_lines": 15,
+   "uses": [
+    "aE",
+    "comp_affine_aE",
+    "gQ"
+   ]
+  },
+  {
+   "file": "ZQ/Count.lean",
+   "line": 131,
+   "end": 134,
+   "length": 4,
+   "kind": "theorem",
+   "name": "centre_re",
+   "hits": {
+    "3/2": [
+     131
+    ]
+   },
+   "code_lines": 4,
+   "uses": []
+  },
+  {
+   "file": "ZQ/Count.lean",
+   "line": 136,
+   "end": 139,
+   "length": 4,
+   "kind": "theorem",
+   "name": "centre_im",
+   "hits": {
+    "3/2": [
+     136
+    ]
+   },
+   "code_lines": 4,
+   "uses": []
+  },
+  {
+   "file": "ZQ/Count.lean",
+   "line": 141,
+   "end": 143,
+   "length": 3,
+   "kind": "theorem",
+   "name": "kappa_re",
+   "hits": {},
+   "code_lines": 3,
+   "uses": []
+  },
+  {
+   "file": "ZQ/Count.lean",
+   "line": 145,
+   "end": 147,
+   "length": 3,
+   "kind": "theorem",
+   "name": "kappa_im",
+   "hits": {},
+   "code_lines": 3,
+   "uses": []
+  },
+  {
+   "file": "ZQ/Count.lean",
+   "line": 150,
+   "end": 164,
+   "length": 15,
+   "kind": "theorem",
+   "name": "aE_lower",
+   "hits": {
+    "3/2": [
+     150
+    ]
+   },
+   "code_lines": 15,
+   "uses": [
+    "aE",
+    "aE_eq",
+    "totQ",
+    "totQ_lt",
+    "zqFn",
+    "zq_norm_ge"
+   ]
+  },
+  {
+   "file": "ZQ/Count.lean",
+   "line": 167,
+   "end": 168,
+   "length": 2,
+   "kind": "def",
+   "name": "NhalfQ",
+   "hits": {},
+   "code_lines": 2,
+   "uses": [
+    "zqZeroConfig"
+   ]
+  },
+  {
+   "file": "ZQ/Count.lean",
+   "line": 171,
+   "end": 335,
+   "length": 165,
+   "kind": "theorem",
+   "name": "halfQ_count",
+   "hits": {
+    "3/2": [
+     184,
+     185,
+     227,
+     279,
+     283,
+     285
+    ]
+   },
+   "code_lines": 165,
+   "uses": [
+    "C_re_lt",
+    "NhalfQ",
+    "aE",
+    "aE_eq",
+    "aE_growth",
+    "aE_lower",
+    "aE_orderNat_eq",
+    "aE_zero_finite",
+    "add_two_im",
+    "add_two_re",
+    "analyticOrderNatAt_gQ",
+    "centre_im",
+    "centre_re",
+    "gQ",
+    "gQ_analyticAt",
+    "kappa_im",
+    "kappa_re",
+    "mem_C",
+    "totQ",
+    "totQ_lt",
+    "zqZeroConfig"
+   ]
+  },
+  {
+   "file": "ZQ/Count.lean",
+   "line": 338,
+   "end": 350,
+   "length": 13,
+   "kind": "theorem",
+   "name": "zq_count_holds",
+   "hits": {},
+   "code_lines": 13,
+   "uses": [
+    "NhalfQ",
+    "halfQ_count",
+    "wide_N_le_two_mul_half",
+    "zqZeroConfig"
+   ]
+  },
+  {
+   "file": "ZQ/EF/Xi.lean",
+   "line": 26,
+   "end": 26,
+   "length": 1,
+   "kind": "def",
+   "name": "lamQ",
+   "hits": {},
+   "code_lines": 1,
+   "uses": [
+    "zqPair"
+   ]
+  },
+  {
+   "file": "ZQ/EF/Xi.lean",
+   "line": 28,
+   "end": 30,
+   "length": 3,
+   "kind": "theorem",
+   "name": "lamQ_eq_mul",
+   "hits": {
+    "gamma base": [
+     29
+    ]
+   },
+   "code_lines": 3,
+   "uses": [
+    "lamQ",
+    "mul_zqFn_eq",
+    "qBase",
+    "zqFn"
+   ]
+  },
+  {
+   "file": "ZQ/EF/Xi.lean",
+   "line": 32,
+   "end": 32,
+   "length": 1,
+   "kind": "theorem",
+   "name": "lamQ_eq",
+   "hits": {},
+   "code_lines": 1,
+   "uses": [
+    "lamQ",
+    "zqPair",
+    "zqPair_Λ_eq"
+   ]
+  },
+  {
+   "file": "ZQ/EF/Xi.lean",
+   "line": 34,
+   "end": 34,
+   "length": 1,
+   "kind": "theorem",
+   "name": "lamQ_one_sub",
+   "hits": {},
+   "code_lines": 1,
+   "uses": [
+    "lamQ",
+    "zqPair_Λ_one_sub"
+   ]
+  },
+  {
+   "file": "ZQ/EF/Xi.lean",
+   "line": 36,
+   "end": 36,
+   "length": 1,
+   "kind": "theorem",
+   "name": "lamQ_analyticAt",
+   "hits": {},
+   "code_lines": 1,
+   "uses": [
+    "Lam_analyticAt",
+    "lamQ"
+   ]
+  },
+  {
+   "file": "ZQ/EF/Xi.lean",
+   "line": 38,
+   "end": 39,
+   "length": 2,
+   "kind": "theorem",
+   "name": "lamQ_differentiableAt",
+   "hits": {},
+   "code_lines": 2,
+   "uses": [
+    "lamQ",
+    "lamQ_analyticAt"
+   ]
+  },
+  {
+   "file": "ZQ/EF/Xi.lean",
+   "line": 43,
+   "end": 45,
+   "length": 3,
+   "kind": "theorem",
+   "name": "re_pos_ne_zero",
+   "hits": {},
+   "code_lines": 3,
+   "uses": []
+  },
+  {
+   "file": "ZQ/EF/Xi.lean",
+   "line": 48,
+   "end": 52,
+   "length": 5,
+   "kind": "theorem",
+   "name": "lamQ_eventuallyEq_mul",
+   "hits": {
+    "gamma base": [
+     49
+    ]
+   },
+   "code_lines": 5,
+   "uses": [
+    "lamQ",
+    "lamQ_eq_mul",
+    "qBase",
+    "re_pos_ne_zero",
+    "zqFn"
+   ]
+  },
+  {
+   "file": "ZQ/EF/Xi.lean",
+   "line": 54,
+   "end": 56,
+   "length": 3,
+   "kind": "theorem",
+   "name": "qpow_neg_hasDerivAt",
+   "hits": {
+    "gamma base": [
+     55
+    ]
+   },
+   "code_lines": 3,
+   "uses": [
+    "qBase",
+    "qBase_ne"
+   ]
+  },
+  {
+   "file": "ZQ/EF/Xi.lean",
+   "line": 58,
+   "end": 59,
+   "length": 2,
+   "kind": "theorem",
+   "name": "log_qBase",
+   "hits": {
+    "gamma base": [
+     58
+    ]
+   },
+   "code_lines": 2,
+   "uses": [
+    "lam",
+    "lam_pos",
+    "qBase",
+    "qBase_eq"
+   ]
+  },
+  {
+   "file": "ZQ/EF/Xi.lean",
+   "line": 61,
+   "end": 65,
+   "length": 5,
+   "kind": "theorem",
+   "name": "logDeriv_qpow_neg",
+   "hits": {
+    "gamma base": [
+     61,
+     64
+    ]
+   },
+   "code_lines": 5,
+   "uses": [
+    "lam",
+    "log_qBase",
+    "qBase",
+    "qBase_cpow_ne",
+    "qpow_neg_hasDerivAt"
+   ]
+  },
+  {
+   "file": "ZQ/EF/Xi.lean",
+   "line": 67,
+   "end": 72,
+   "length": 6,
+   "kind": "theorem",
+   "name": "Gamma_differentiableAt",
+   "hits": {},
+   "code_lines": 6,
+   "uses": []
+  },
+  {
+   "file": "ZQ/EF/Xi.lean",
+   "line": 75,
+   "end": 89,
+   "length": 15,
+   "kind": "theorem",
+   "name": "logDeriv_lamQ",
+   "hits": {
+    "gamma base": [
+     78,
+     80,
+     83,
+     84,
+     86,
+     87
+    ]
+   },
+   "code_lines": 15,
+   "uses": [
+    "Gamma_differentiableAt",
+    "lam",
+    "lamQ",
+    "lamQ_eventuallyEq_mul",
+    "logDeriv_qpow_neg",
+    "qBase",
+    "qBase_cpow_ne",
+    "qpow_neg_hasDerivAt",
+    "zqFn",
+    "zq_differentiableAt"
+   ]
+  },
+  {
+   "file": "ZQ/EF/Xi.lean",
+   "line": 94,
+   "end": 110,
+   "length": 17,
+   "kind": "theorem",
+   "name": "logDeriv_lamQ_one_sub",
+   "hits": {},
+   "code_lines": 17,
+   "uses": [
+    "lamQ",
+    "lamQ_differentiableAt",
+    "lamQ_one_sub"
+   ]
+  },
+  {
+   "file": "ZQ/EF/Xi.lean",
+   "line": 114,
+   "end": 119,
+   "length": 6,
+   "kind": "theorem",
+   "name": "not_neg_nat",
+   "hits": {},
+   "code_lines": 6,
+   "uses": []
+  },
+  {
+   "file": "ZQ/EF/Xi.lean",
+   "line": 121,
+   "end": 125,
+   "length": 5,
+   "kind": "theorem",
+   "name": "Gamma_ne_of_re",
+   "hits": {},
+   "code_lines": 5,
+   "uses": [
+    "not_neg_nat"
+   ]
+  },
+  {
+   "file": "ZQ/EF/Xi.lean",
+   "line": 128,
+   "end": 139,
+   "length": 12,
+   "kind": "theorem",
+   "name": "lamQ_eq_zero_iff",
+   "hits": {},
+   "code_lines": 12,
+   "uses": [
+    "Gamma_ne_of_re",
+    "lamQ",
+    "lamQ_eq_mul",
+    "mem_C",
+    "not_neg_nat",
+    "qBase_cpow_ne",
+    "zqFn",
+    "zqZeroConfig"
+   ]
+  },
+  {
+   "file": "ZQ/EF/Xi.lean",
+   "line": 142,
+   "end": 146,
+   "length": 5,
+   "kind": "theorem",
+   "name": "analyticOrderNatAt_lamQ",
+   "hits": {},
+   "code_lines": 5,
+   "uses": [
+    "C_gamma_ne",
+    "lamQ",
+    "mem_C",
+    "zqFn",
+    "zqPair",
+    "zqZeroConfig",
+    "zq_order_eq_Lam"
+   ]
+  },
+  {
+   "file": "ZQ/EF/Xi.lean",
+   "line": 148,
+   "end": 152,
+   "length": 5,
+   "kind": "theorem",
+   "name": "lamQ_ne_zero_of_three_halves_le",
+   "hits": {
+    "3/2": [
+     148
+    ]
+   },
+   "code_lines": 5,
+   "uses": [
+    "lamQ",
+    "lamQ_eq_mul",
+    "qBase_cpow_ne",
+    "re_pos_ne_zero",
+    "zq_ne_zero_of_three_halves_le"
+   ]
+  },
+  {
+   "file": "ZQ/EF/Xi.lean",
+   "line": 154,
+   "end": 159,
+   "length": 6,
+   "kind": "theorem",
+   "name": "lamQ_ne_zero_of_re_le",
+   "hits": {
+    "3/2": [
+     155
+    ]
+   },
+   "code_lines": 6,
+   "uses": [
+    "lamQ",
+    "lamQ_ne_zero_of_three_halves_le",
+    "lamQ_one_sub"
+   ]
+  },
+  {
+   "file": "ZQ/EF/Xi.lean",
+   "line": 162,
+   "end": 185,
+   "length": 24,
+   "kind": "theorem",
+   "name": "lamQ_ne_zero_on_horizontals",
+   "hits": {
+    "3/2": [
+     162,
+     165
+    ]
+   },
+   "code_lines": 24,
+   "uses": [
+    "lamQ",
+    "lamQ_eq_mul",
+    "lamQ_one_sub",
+    "qBase_cpow_ne",
+    "re_pos_ne_zero",
+    "zqFn"
+   ]
+  },
+  {
+   "file": "ZQ/EF/Lines.lean",
+   "line": 24,
+   "end": 34,
+   "length": 11,
+   "kind": "theorem",
+   "name": "digamma_differentiableAt",
+   "hits": {},
+   "code_lines": 11,
+   "uses": [
+    "Gamma_differentiableAt"
+   ]
+  },
+  {
+   "file": "ZQ/EF/Lines.lean",
+   "line": 37,
+   "end": 41,
+   "length": 5,
+   "kind": "theorem",
+   "name": "continuous_digamma_comp",
+   "hits": {},
+   "code_lines": 5,
+   "uses": [
+    "digamma_differentiableAt"
+   ]
+  },
+  {
+   "file": "ZQ/EF/Lines.lean",
+   "line": 44,
+   "end": 46,
+   "length": 3,
+   "kind": "theorem",
+   "name": "neg_logDeriv_zqFn_eq",
+   "hits": {
+    "3/2": [
+     44
+    ]
+   },
+   "code_lines": 3,
+   "uses": [
+    "cC",
+    "zqFn",
+    "zq_logDeriv"
+   ]
+  },
+  {
+   "file": "ZQ/EF/Lines.lean",
+   "line": 49,
+   "end": 53,
+   "length": 5,
+   "kind": "theorem",
+   "name": "zq_integrand_eq_tsum",
+   "hits": {
+    "3/2": [
+     49,
+     52
+    ]
+   },
+   "code_lines": 5,
+   "uses": [
+    "cC",
+    "neg_logDeriv_zqFn_eq",
+    "zqFn"
+   ]
+  },
+  {
+   "file": "ZQ/EF/Lines.lean",
+   "line": 56,
+   "end": 113,
+   "length": 58,
+   "kind": "theorem",
+   "name": "zq_per_n_line_integral",
+   "hits": {},
+   "code_lines": 58,
+   "uses": [
+    "cC"
+   ]
+  },
+  {
+   "file": "ZQ/EF/Lines.lean",
+   "line": 116,
+   "end": 166,
+   "length": 51,
+   "kind": "theorem",
+   "name": "zq_line_integral_swap",
+   "hits": {
+    "3/2": [
+     117
+    ]
+   },
+   "code_lines": 51,
+   "uses": [
+    "cC",
+    "cC_summable"
+   ]
+  },
+  {
+   "file": "ZQ/EF/Lines.lean",
+   "line": 169,
+   "end": 187,
+   "length": 19,
+   "kind": "theorem",
+   "name": "zq_prime_side_line",
+   "hits": {
+    "3/2": [
+     170
+    ]
+   },
+   "code_lines": 19,
+   "uses": [
+    "cC",
+    "zqFn",
+    "zq_integrand_eq_tsum",
+    "zq_line_integral_swap",
+    "zq_per_n_line_integral"
+   ]
+  },
+  {
+   "file": "ZQ/EF/Lines.lean",
+   "line": 190,
+   "end": 332,
+   "length": 143,
+   "kind": "theorem",
+   "name": "zq_gamma_line_shift",
+   "hits": {
+    "3/2": [
+     191,
+     217,
+     224,
+     226,
+     229,
+     230,
+     234,
+     239,
+     256
+    ]
+   },
+   "code_lines": 134,
+   "uses": [
+    "digamma_differentiableAt"
+   ]
+  },
+  {
+   "file": "ZQ/EF/Lines.lean",
+   "line": 335,
+   "end": 345,
+   "length": 11,
+   "kind": "theorem",
+   "name": "zq_bracket",
+   "hits": {
+    "23": [
+     340
+    ],
+    "gamma base": [
+     340
+    ]
+   },
+   "code_lines": 11,
+   "uses": [
+    "bracketQ",
+    "lam"
+   ]
+  },
+  {
+   "file": "ZQ/EF/Heights.lean",
+   "line": 22,
+   "end": 43,
+   "length": 22,
+   "kind": "theorem",
+   "name": "mem_carrier_of_ball",
+   "hits": {},
+   "code_lines": 22,
+   "uses": [
+    "not_neg_nat",
+    "zqFn",
+    "zqZeroConfig"
+   ]
+  },
+  {
+   "file": "ZQ/EF/Heights.lean",
+   "line": 47,
+   "end": 90,
+   "length": 44,
+   "kind": "theorem",
+   "name": "sum_mult_six_windows_zq",
+   "hits": {},
+   "code_lines": 43,
+   "uses": [
+    "zqZeroConfig"
+   ]
+  },
+  {
+   "file": "ZQ/EF/Heights.lean",
+   "line": 93,
+   "end": 97,
+   "length": 5,
+   "kind": "theorem",
+   "name": "card_le_sum_mult_zq",
+   "hits": {},
+   "code_lines": 5,
+   "uses": [
+    "zqZeroConfig"
+   ]
+  },
+  {
+   "file": "ZQ/EF/Heights.lean",
+   "line": 105,
+   "end": 270,
+   "length": 166,
+   "kind": "theorem",
+   "name": "zq_good_heights_at",
+   "hits": {
+    "3/2": [
+     184
+    ]
+   },
+   "code_lines": 156,
+   "uses": [
+    "card_le_sum_mult_zq",
+    "mem_carrier_of_ball",
+    "sum_mult_six_windows_zq",
+    "zqFn",
+    "zqZeroConfig",
+    "zq_count_holds",
+    "zq_logDeriv_partial_fraction"
+   ]
+  },
+  {
+   "file": "ZQ/EF/Heights.lean",
+   "line": 275,
+   "end": 295,
+   "length": 21,
+   "kind": "theorem",
+   "name": "zq_good_heights",
+   "hits": {},
+   "code_lines": 21,
+   "uses": [
+    "zqFn",
+    "zq_good_heights_at"
+   ]
+  },
+  {
+   "file": "ZQ/EF/Contour.lean",
+   "line": 25,
+   "end": 39,
+   "length": 15,
+   "kind": "theorem",
+   "name": "lamQ_residue_zero",
+   "hits": {},
+   "code_lines": 15,
+   "uses": [
+    "lamQ",
+    "lamQ_eq",
+    "zqPair"
+   ]
+  },
+  {
+   "file": "ZQ/EF/Contour.lean",
+   "line": 42,
+   "end": 56,
+   "length": 15,
+   "kind": "theorem",
+   "name": "lamQ_residue_one",
+   "hits": {},
+   "code_lines": 15,
+   "uses": [
+    "lamQ",
+    "lamQ_eq",
+    "zqPair"
+   ]
+  },
+  {
+   "file": "ZQ/EF/Contour.lean",
+   "line": 58,
+   "end": 60,
+   "length": 3,
+   "kind": "theorem",
+   "name": "Hfn_differentiable",
+   "hits": {},
+   "code_lines": 3,
+   "uses": []
+  },
+  {
+   "file": "ZQ/EF/Contour.lean",
+   "line": 62,
+   "end": 64,
+   "length": 3,
+   "kind": "theorem",
+   "name": "mem_C",
+   "hits": {},
+   "code_lines": 3,
+   "uses": [
+    "zqFn",
+    "zqZeroConfig"
+   ]
+  },
+  {
+   "file": "ZQ/EF/Contour.lean",
+   "line": 67,
+   "end": 199,
+   "length": 133,
+   "kind": "theorem",
+   "name": "zq_rectangle_identity",
+   "hits": {
+    "3/2": [
+     68,
+     97
+    ]
+   },
+   "code_lines": 133,
+   "uses": [
+    "Hfn_differentiable",
+    "analyticOrderNatAt_lamQ",
+    "lamQ",
+    "lamQ_analyticAt",
+    "lamQ_eq_zero_iff",
+    "lamQ_ne_zero_of_re_le",
+    "lamQ_ne_zero_of_three_halves_le",
+    "lamQ_residue_one",
+    "lamQ_residue_zero",
+    "mem_C",
+    "zqZeroConfig"
+   ]
+  },
+  {
+   "file": "ZQ/EF/Contour.lean",
+   "line": 202,
+   "end": 330,
+   "length": 129,
+   "kind": "theorem",
+   "name": "zq_horizontal_vanish",
+   "hits": {
+    "3/2": [
+     203,
+     236
+    ]
+   },
+   "code_lines": 124,
+   "uses": [
+    "lam",
+    "lamQ",
+    "logDeriv_lamQ",
+    "logDeriv_lamQ_one_sub",
+    "zqFn"
+   ]
+  },
+  {
+   "file": "ZQ/EF/Landau.lean",
+   "line": 22,
+   "end": 37,
+   "length": 16,
+   "kind": "theorem",
+   "name": "norm_zqFn_le",
+   "hits": {},
+   "code_lines": 16,
+   "uses": [
+    "aE",
+    "aE_eq",
+    "zqFn"
+   ]
+  },
+  {
+   "file": "ZQ/EF/Landau.lean",
+   "line": 41,
+   "end": 185,
+   "length": 145,
+   "kind": "theorem",
+   "name": "zq_logDeriv_partial_fraction",
+   "hits": {
+    "3/2": [
+     45
+    ]
+   },
+   "code_lines": 142,
+   "uses": [
+    "aE_growth",
+    "norm_zqFn_le",
+    "totQ",
+    "totQ_lt",
+    "zqFn",
+    "zq_analyticAt",
+    "zq_ne_zero_of_three_halves_le",
+    "zq_norm_ge"
+   ]
+  },
+  {
+   "file": "ZQ/EF/FullLine.lean",
+   "line": 24,
+   "end": 27,
+   "length": 4,
+   "kind": "theorem",
+   "name": "line_ne_one",
+   "hits": {},
+   "code_lines": 4,
+   "uses": []
+  },
+  {
+   "file": "ZQ/EF/FullLine.lean",
+   "line": 29,
+   "end": 32,
+   "length": 4,
+   "kind": "theorem",
+   "name": "line_ne_zero",
+   "hits": {},
+   "code_lines": 4,
+   "uses": []
+  },
+  {
+   "file": "ZQ/EF/FullLine.lean",
+   "line": 35,
+   "end": 56,
+   "length": 22,
+   "kind": "theorem",
+   "name": "norm_logDeriv_zqFn_line_le",
+   "hits": {
+    "3/2": [
+     35,
+     38,
+     42
+    ]
+   },
+   "code_lines": 22,
+   "uses": [
+    "cC",
+    "cC_summable",
+    "zqFn",
+    "zq_logDeriv"
+   ]
+  },
+  {
+   "file": "ZQ/EF/FullLine.lean",
+   "line": 59,
+   "end": 76,
+   "length": 18,
+   "kind": "theorem",
+   "name": "norm_logDeriv_lamQ_line_le",
+   "hits": {
+    "3/2": [
+     59
+    ]
+   },
+   "code_lines": 18,
+   "uses": [
+    "lam",
+    "lamQ",
+    "line_ne_one",
+    "logDeriv_lamQ",
+    "norm_logDeriv_zqFn_line_le",
+    "zqFn",
+    "zq_ne_zero_of_three_halves_le"
+   ]
+  },
+  {
+   "file": "ZQ/EF/FullLine.lean",
+   "line": 79,
+   "end": 90,
+   "length": 12,
+   "kind": "theorem",
+   "name": "continuous_logDeriv_lamQ_line",
+   "hits": {
+    "3/2": [
+     79
+    ]
+   },
+   "code_lines": 12,
+   "uses": [
+    "lamQ",
+    "lamQ_analyticAt",
+    "lamQ_ne_zero_of_three_halves_le",
+    "line_ne_one",
+    "line_ne_zero"
+   ]
+  },
+  {
+   "file": "ZQ/EF/FullLine.lean",
+   "line": 97,
+   "end": 98,
+   "length": 2,
+   "kind": "def",
+   "name": "FlineQ",
+   "hits": {},
+   "code_lines": 2,
+   "uses": [
+    "lamQ"
+   ]
+  },
+  {
+   "file": "ZQ/EF/FullLine.lean",
+   "line": 101,
+   "end": 117,
+   "length": 17,
+   "kind": "theorem",
+   "name": "integrable_FlineQ",
+   "hits": {
+    "3/2": [
+     101
+    ]
+   },
+   "code_lines": 17,
+   "uses": [
+    "FlineQ",
+    "continuous_logDeriv_lamQ_line",
+    "norm_logDeriv_lamQ_line_le"
+   ]
+  },
+  {
+   "file": "ZQ/EF/FullLine.lean",
+   "line": 120,
+   "end": 153,
+   "length": 34,
+   "kind": "theorem",
+   "name": "zq_verticals_eq",
+   "hits": {
+    "3/2": [
+     120
+    ]
+   },
+   "code_lines": 33,
+   "uses": [
+    "FlineQ",
+    "continuous_logDeriv_lamQ_line",
+    "lamQ",
+    "line_ne_one",
+    "line_ne_zero",
+    "logDeriv_lamQ_one_sub"
+   ]
+  },
+  {
+   "file": "ZQ/EF/FullLine.lean",
+   "line": 156,
+   "end": 161,
+   "length": 6,
+   "kind": "theorem",
+   "name": "tendsto_interval_FlineQ",
+   "hits": {
+    "3/2": [
+     156
+    ]
+   },
+   "code_lines": 6,
+   "uses": [
+    "FlineQ",
+    "integrable_FlineQ"
+   ]
+  },
+  {
+   "file": "ZQ/EF/FullLine.lean",
+   "line": 166,
+   "end": 208,
+   "length": 43,
+   "kind": "theorem",
+   "name": "zq_full_line_identity",
+   "hits": {
+    "3/2": [
+     166
+    ]
+   },
+   "code_lines": 39,
+   "uses": [
+    "FlineQ",
+    "lamQ",
+    "lamQ_ne_zero_on_horizontals",
+    "tendsto_interval_FlineQ",
+    "zqZeroConfig",
+    "zq_good_heights",
+    "zq_horizontal_vanish",
+    "zq_rectangle_identity",
+    "zq_verticals_eq",
+    "zq_zero_sum_limit"
+   ]
+  },
+  {
+   "file": "ZQ/EF/ZeroSum.lean",
+   "line": 24,
+   "end": 88,
+   "length": 65,
+   "kind": "theorem",
+   "name": "wide_zero_sum_summable",
+   "hits": {},
+   "code_lines": 60,
+   "uses": []
+  },
+  {
+   "file": "ZQ/EF/ZeroSum.lean",
+   "line": 91,
+   "end": 153,
+   "length": 63,
+   "kind": "theorem",
+   "name": "zq_zero_sum_limit",
+   "hits": {},
+   "code_lines": 60,
+   "uses": [
+    "wide_zero_sum_summable",
+    "zqZeroConfig",
+    "zq_count_holds"
+   ]
+  },
+  {
+   "file": "ZQ/EF/Main.lean",
+   "line": 25,
+   "end": 187,
+   "length": 163,
+   "kind": "theorem",
+   "name": "zq_explicitFormula",
+   "hits": {
+    "coefficients": [
+     25,
+     114
+    ],
+    "3/2": [
+     27,
+     30
+    ]
+   },
+   "code_lines": 154,
+   "uses": [
+    "FlineQ",
+    "ZQExplicitFormula",
+    "archTermQ",
+    "bracketQ",
+    "cC",
+    "cQ",
+    "continuous_digamma_comp",
+    "continuous_logDeriv_lamQ_line",
+    "eG",
+    "lam",
+    "lamQ",
+    "line_ne_one",
+    "logDeriv_lamQ",
+    "norm_logDeriv_zqFn_line_le",
+    "primeTermQ",
+    "zeroSideQ",
+    "zqFn",
+    "zqZeroConfig",
+    "zq_bracket",
+    "zq_full_line_identity",
+    "zq_gamma_line_shift",
+    "zq_ne_zero_of_three_halves_le",
+    "zq_prime_side_line"
+   ]
+  },
+  {
+   "file": "ZQ/EF/Main.lean",
+   "line": 190,
+   "end": 191,
+   "length": 2,
+   "kind": "theorem",
+   "name": "zq_premises",
+   "hits": {
+    "coefficients": [
+     190
+    ]
+   },
+   "code_lines": 2,
+   "uses": [
+    "ZQPremises",
+    "cQ",
+    "zqFn",
+    "zqZeroConfig",
+    "zq_continuation",
+    "zq_count_holds",
+    "zq_explicitFormula",
+    "zq_logDeriv",
+    "zq_zeros"
+   ]
+  },
+  {
+   "file": "ZQ/EF/Main.lean",
+   "line": 194,
+   "end": 195,
+   "length": 2,
+   "kind": "theorem",
+   "name": "zq_count_instance",
+   "hits": {},
+   "code_lines": 2,
+   "uses": [
+    "zqZeroConfig",
+    "zq_count",
+    "zq_premises"
+   ]
+  },
+  {
+   "file": "ZQ/EF/Main.lean",
+   "line": 198,
+   "end": 201,
+   "length": 4,
+   "kind": "theorem",
+   "name": "zq_explicit_formula_instance",
+   "hits": {
+    "coefficients": [
+     200
+    ]
+   },
+   "code_lines": 4,
+   "uses": [
+    "archTermQ",
+    "cQ",
+    "primeTermQ",
+    "zeroSideQ",
+    "zqZeroConfig",
+    "zq_explicit_formula",
+    "zq_premises"
+   ]
+  },
+  {
+   "file": "ZQ/EF/Main.lean",
+   "line": 205,
+   "end": 207,
+   "length": 3,
+   "kind": "theorem",
+   "name": "zq_li_nonneg_imp_online_instance",
+   "hits": {},
+   "code_lines": 3,
+   "uses": [
+    "zqZeroConfig",
+    "zq_li_nonneg_imp_online",
+    "zq_premises"
+   ]
+  }
+ ]
+}
