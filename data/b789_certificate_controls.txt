@@ -1,0 +1,35 @@
+b789 -- (R399)(5), K-ROOT-651: THE CONTROLS (K-a) AND (K-b), by tools/b789_certificate.py `controls` (2026-12-09T08:07:12Z), before the certifying evaluation
+
+## (K-a) -15: THE POINT ([K](2)) -- PROVES NOTHING
+  the start: the banked root (rounded: height 61, real part 1.0260); the refined point z0: height 61, real part 1.0260 ; its key sha256 cc8b0fe308fe40cd
+  Newton on the midpoints at 3072 bits, the derivative by a difference at 1e-40: step 0 upper |Z| 1.20e-6 ; step 1 upper |Z| 4.82e-13
+  the upper bound of |Z(z0)| under 1e-12: True ; 8.7 s
+## (K-a) -15: sigma0 = Re z0 - 0.0001 rounded down at the fifth place = 102587/100000
+## (K-a) -15: THE BOUND M2 ([K](1)), DQ = 15, X = 100000
+  A = 8/sqrt(DQ) = [2.0655911 +/- 1.80e-8] ; B = 2 + 4/sqrt(DQ) = [3.0327956 +/- 4.11e-8]
+  the head, n from 2 to X, 16005 values of the form represented, R(X) = 162254: [661.28532 +/- 3.00e-6]
+  the tail by partial summation: [237812.04 +/- 3.73e-3]
+  M2 (the upper bound of head + tail) = 238473.3216 ; 0.1 s
+## (K-a) -15: (K-c) THE COUNT BOUND AGAINST ENUMERATION
+  t = 1000: N(t) by enumeration (the origin counted) 1631 ; A t + B sqrt(t) + 1 = 2162.496534 ; the bound at or above the count: YES
+  t = 10000: N(t) by enumeration (the origin counted) 16243 ; A t + B sqrt(t) + 1 = 20960.19074 ; the bound at or above the count: YES
+  t = 100000: N(t) by enumeration (the origin counted) 162255 ; A t + B sqrt(t) + 1 = 207519.1660 ; the bound at or above the count: YES
+## (K-a) -15: THE TRIAL d ([K](4)) at h = 1e-8, one evaluation: d = [2.4430036 +/- 1.28e-8]
+## (K-a) -15: THE RADIUS AND THE STEP ([K](4)): r = 1e-6 ; h = 1e-7 (r the largest power of ten at most d/(2 M2) = 5.122e-6 and at most 1e-4) ; 3.4 s
+## (K-a) -15: THE FOUR QUANTITIES ([K](5)), each a ball
+  upper |Z(z0)| = 4.81617e-13
+  M2 = 238473.3216
+  d = lower|D| - M2 h/2 = [2.4322722 +/- 4.44e-8] (h = 1.00e-7)
+  r = 1.00e-6
+  upper |Z(z0)| + M2 r^2/2 = 1.19237e-7 ; d r = [2.43227e-6 +/- 2.25e-12] ; the disc in Re s >= sigma0 > 1: True
+## (K-a) -15: VERDICT CERTIFIED
+## (K-a): the certified list's zero (relay data/b713_list.txt :40, height 61, real part 1.0260) inside the disc: YES ; (K-a) AS WANTED
+
+## (K-b) -23 moved by 0.001 in real part, r = 1e-6, h = 1e-7 as committed: THE FOUR QUANTITIES ([K](5)), each a ball
+  upper |Z(z0)| = 0.00402846
+  M2 = 880359.1144
+  d = lower|D| - M2 h/2 = [3.9811115 +/- 9.76e-9] (h = 1.00e-7)
+  r = 1.00e-6
+  upper |Z(z0)| + M2 r^2/2 = 0.00402890 ; d r = [3.98111e-6 +/- 1.50e-12] ; the disc in Re s >= sigma0 > 1: True
+## (K-b) -23 moved by 0.001 in real part, r = 1e-6, h = 1e-7 as committed: VERDICT NOT CERTIFIED
+## (K-b): wanted NOT CERTIFIED: AS WANTED
