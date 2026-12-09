@@ -1,0 +1,679 @@
+b791 -- THE CENSUS OF THE NINETEEN MODULES, (R401)(4)(a), SIDE-explicit-formula v0.49 = 6bd94cbf; one row a declaration: its file, its line, its
+### length in lines, the lines of its statement and proof naming the form, 23, the coefficients, the gamma base or a bound at 3/2 (by
+### tools/b791_census.py, comments blanked), the census declarations it uses, and THE SEAT`S CLASS with the ground read in its statement
+### and proof. A word search lists and does not class; every class below is the seat`s read. The four classes of [P](3); a declaration
+### holding two takes the later. Controls: data/b791_census_controls.txt.
+
+## EpsteinZQ.lean (169 lines)
+  EpsteinZQ.lean :45-:45 (1 lines) def Q0form -- form :45
+      CLASS: BY THE DISCRIMINANT -- own: the form itself, (1, 1, 6), the parameter of the family
+  EpsteinZQ.lean :48-:50 (3 lines) theorem four_mul_Q0form -- form :48,:49 ; 23 :48 ; uses Q0form
+      CLASS: BY THE FORM'S SHAPE -- own: 4Q = (2m + n)^2 + 23 n^2, the completed square at a = 1, b = 1
+  EpsteinZQ.lean :53-:54 (2 lines) theorem Q0form_nonneg -- form :53,:54 ; uses Q0form, four_mul_Q0form
+      CLASS: BY THE FORM'S SHAPE -- names form and uses Q0form, four_mul_Q0form; by its use of four_mul_Q0form (BY THE FORM'S SHAPE)
+  EpsteinZQ.lean :59-:62 (4 lines) def rQ -- form :62 ; coefficients :59 ; uses Q0form
+      CLASS: BY THE FORM'S SHAPE -- own: counted over the box |m| <= 2k, |n| <= k, radii of this form`s coefficients
+  EpsteinZQ.lean :64-:65 (2 lines) theorem rQ_zero -- coefficients :64,:65 ; uses rQ
+      CLASS: BY THE DISCRIMINANT -- names coefficients and uses rQ; its proof keeps its shape with the form a parameter
+  EpsteinZQ.lean :69-:69 (1 lines) def ZQ -- coefficients :69 ; uses rQ
+      CLASS: BY THE DISCRIMINANT -- names coefficients and uses rQ; its proof keeps its shape with the form a parameter
+  EpsteinZQ.lean :72-:72 (1 lines) def qBase -- 23 :72 ; gamma base :72
+      CLASS: BY THE DISCRIMINANT -- own: 2 pi / sqrt 23, 23 as |D|
+  EpsteinZQ.lean :80-:86 (7 lines) structure ZQContinuation -- coefficients :81 ; gamma base :85 ; uses ZQ, qBase, rQ
+      CLASS: BY THE DISCRIMINANT -- names coefficients/gamma base and uses ZQ, qBase, rQ; its proof keeps its shape with the form a parameter
+  EpsteinZQ.lean :92-:93 (2 lines) def LambdaQZeros -- NAMES NONE
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  EpsteinZQ.lean :99-:101 (3 lines) structure ZQZeros -- NAMES NONE ; uses LambdaQZeros
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  EpsteinZQ.lean :107-:108 (2 lines) def zeroSideQ -- NAMES NONE
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  EpsteinZQ.lean :112-:113 (2 lines) def primeTermQ -- NAMES NONE
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  EpsteinZQ.lean :117-:118 (2 lines) def bracketQ -- 23 :118 ; gamma base :118
+      CLASS: BY THE DISCRIMINANT -- own: log(2 pi / sqrt 23), 23 as |D|
+  EpsteinZQ.lean :121-:122 (2 lines) def archTermQ -- NAMES NONE ; uses bracketQ
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses bracketQ; its proof keeps its shape with the form a parameter
+  EpsteinZQ.lean :127-:129 (3 lines) structure ZQExplicitFormula -- NAMES NONE ; uses archTermQ, primeTermQ, zeroSideQ
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses archTermQ; its proof keeps its shape with the form a parameter
+  EpsteinZQ.lean :137-:142 (6 lines) structure ZQPremises -- 3/2 :140 ; uses ZQContinuation, ZQExplicitFormula, ZQZeros
+      CLASS: BY A BOUND AT -23 -- own: its logDeriv field on Re s >= 3/2, the half-plane of Z_Q(3/2) < 4
+  EpsteinZQ.lean :145-:150 (6 lines) theorem zqZeros_ne_zero -- NAMES NONE ; uses LambdaQZeros, ZQZeros
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  EpsteinZQ.lean :153-:154 (2 lines) theorem zq_count -- NAMES NONE ; uses ZQPremises
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses ZQPremises; its proof keeps its shape with the form a parameter
+  EpsteinZQ.lean :157-:160 (4 lines) theorem zq_explicit_formula -- NAMES NONE ; uses ZQPremises, archTermQ, primeTermQ, zeroSideQ
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses ZQPremises, archTermQ; its proof keeps its shape with the form a parameter
+  EpsteinZQ.lean :164-:166 (3 lines) theorem zq_li_nonneg_imp_online -- NAMES NONE ; uses ZQPremises, zqZeros_ne_zero
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses ZQPremises; its proof keeps its shape with the form a parameter
+
+## ZQ/Lattice.lean (252 lines)
+  ZQ/Lattice.lean :21-:21 (1 lines) def qR -- form :21 ; uses Q0form
+      CLASS: BY THE DISCRIMINANT -- names form and uses Q0form; its proof keeps its shape with the form a parameter
+  ZQ/Lattice.lean :24-:27 (4 lines) theorem qR_eq -- form :25 ; 23 :24 ; uses Q0form, qR
+      CLASS: BY THE FORM'S SHAPE -- own: (m + n/2)^2 + (23/4) n^2, the completed square [P](3) names
+  ZQ/Lattice.lean :29-:31 (3 lines) theorem qR_nonneg -- NAMES NONE ; uses Q0form_nonneg, qR
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses Q0form_nonneg, qR; its proof keeps its shape with the form a parameter
+  ZQ/Lattice.lean :34-:37 (4 lines) theorem half_le_qR -- form :35 ; uses Q0form, qR
+      CLASS: BY THE FORM'S SHAPE -- own: (m^2 + n^2)/2 <= Q by nlinarith on the coefficients 1, 1, 6
+  ZQ/Lattice.lean :40-:56 (17 lines) theorem one_le_Q0form -- form :40,:42,:44,:45 ; uses Q0form, four_mul_Q0form
+      CLASS: BY THE FORM'S SHAPE -- names form and uses Q0form, four_mul_Q0form; by its use of four_mul_Q0form (BY THE FORM'S SHAPE)
+  ZQ/Lattice.lean :58-:60 (3 lines) theorem one_le_qR -- NAMES NONE ; uses one_le_Q0form, qR
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses one_le_Q0form, qR; its proof keeps its shape with the form a parameter
+  ZQ/Lattice.lean :62-:63 (2 lines) theorem qR_zero -- form :63 ; uses Q0form, qR
+      CLASS: BY THE DISCRIMINANT -- names form and uses Q0form, qR; its proof keeps its shape with the form a parameter
+  ZQ/Lattice.lean :66-:73 (8 lines) theorem gauss_summable -- NAMES NONE
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/Lattice.lean :76-:84 (9 lines) theorem lattice_summable -- NAMES NONE ; uses gauss_summable, half_le_qR, qR
+      CLASS: BY THE FORM'S SHAPE -- names no form in its own text and uses half_le_qR, qR; by its use of half_le_qR (BY THE FORM'S SHAPE)
+  ZQ/Lattice.lean :87-:87 (1 lines) def qN -- form :87 ; uses Q0form
+      CLASS: BY THE DISCRIMINANT -- names form and uses Q0form; its proof keeps its shape with the form a parameter
+  ZQ/Lattice.lean :89-:96 (8 lines) theorem qN_cast -- form :91 ; uses Q0form, Q0form_nonneg, qN, qR
+      CLASS: BY THE DISCRIMINANT -- names form and uses Q0form, Q0form_nonneg, qN, qR; its proof keeps its shape with the form a parameter
+  ZQ/Lattice.lean :99-:112 (14 lines) theorem mem_box -- form :99,:103,:105 ; uses Q0form
+      CLASS: BY THE FORM'S SHAPE -- own: the box |m| <= 2k, |n| <= k from the coefficients
+  ZQ/Lattice.lean :115-:117 (3 lines) def boxF -- form :117 ; uses Q0form
+      CLASS: BY THE FORM'S SHAPE -- own: the box |m| <= 2k, |n| <= k
+  ZQ/Lattice.lean :119-:121 (3 lines) theorem rQ_eq_card -- coefficients :119,:120 ; uses boxF, rQ
+      CLASS: BY THE DISCRIMINANT -- names coefficients and uses boxF, rQ; its proof keeps its shape with the form a parameter
+  ZQ/Lattice.lean :124-:136 (13 lines) theorem preimage_boxF -- form :127 ; uses Q0form, Q0form_nonneg, boxF, mem_box, qN
+      CLASS: BY THE FORM'S SHAPE -- names form and uses Q0form, Q0form_nonneg, boxF, mem_box, qN; by its use of mem_box (BY THE FORM'S SHAPE)
+  ZQ/Lattice.lean :139-:149 (11 lines) theorem preimage_zero -- form :149 ; uses Q0form, one_le_Q0form, qN
+      CLASS: BY THE DISCRIMINANT -- names form and uses Q0form, one_le_Q0form, qN; its proof keeps its shape with the form a parameter
+  ZQ/Lattice.lean :152-:172 (21 lines) theorem hasSum_fiber -- form :162 ; coefficients :153,:155,:170 ; uses Q0form, boxF, preimage_boxF, preimage_zero, qN, rQ, rQ_eq_card
+      CLASS: BY THE DISCRIMINANT -- names form/coefficients and uses Q0form, boxF, preimage_boxF, preimage_zero, qN, rQ ...; its proof keeps its shape with the form a parameter
+  ZQ/Lattice.lean :175-:225 (51 lines) theorem lattice_rpow_summable -- form :185 ; uses Q0form, half_le_qR, one_le_qR, qN, qN_cast, qR
+      CLASS: BY THE FORM'S SHAPE -- names form and uses Q0form, half_le_qR, one_le_qR, qN, qN_cast, qR; by its use of half_le_qR (BY THE FORM'S SHAPE)
+  ZQ/Lattice.lean :228-:236 (9 lines) theorem rQ_term_summable -- coefficients :228,:232,:235 ; uses hasSum_fiber, lattice_rpow_summable, rQ, rQ_zero
+      CLASS: BY THE DISCRIMINANT -- names coefficients and uses hasSum_fiber, lattice_rpow_summable, rQ, rQ_zero; its proof keeps its shape with the form a parameter
+  ZQ/Lattice.lean :239-:248 (10 lines) theorem zq_summable -- coefficients :239,:240,:242,:246 ; uses rQ, rQ_term_summable, rQ_zero
+      CLASS: BY THE DISCRIMINANT -- names coefficients and uses rQ, rQ_term_summable, rQ_zero; its proof keeps its shape with the form a parameter
+
+## ZQ/Theta.lean (148 lines)
+  ZQ/Theta.lean :20-:20 (1 lines) def thetaU -- NAMES NONE ; uses qR
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses qR; its proof keeps its shape with the form a parameter
+  ZQ/Theta.lean :23-:24 (2 lines) def cTerm -- NAMES NONE
+      CLASS: BY THE FORM'S SHAPE -- own: the character exp(2 pi i (n/2) k) = (-1)^(nk), b = 1`s half shift, [P](3)
+  ZQ/Theta.lean :26-:30 (5 lines) theorem cTerm_comm -- NAMES NONE ; uses cTerm
+      CLASS: BY THE FORM'S SHAPE -- names no form in its own text and uses cTerm; by its use of cTerm (BY THE FORM'S SHAPE)
+  ZQ/Theta.lean :32-:39 (8 lines) theorem norm_cTerm -- NAMES NONE ; uses cTerm
+      CLASS: BY THE FORM'S SHAPE -- names no form in its own text and uses cTerm; by its use of cTerm (BY THE FORM'S SHAPE)
+  ZQ/Theta.lean :42-:42 (1 lines) def eG -- NAMES NONE
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/Theta.lean :44-:44 (1 lines) theorem eG_nonneg -- NAMES NONE ; uses eG
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/Theta.lean :46-:52 (7 lines) theorem eG_summable -- NAMES NONE ; uses eG, gauss_summable
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/Theta.lean :55-:55 (1 lines) def dblTerm -- NAMES NONE ; uses cTerm, eG
+      CLASS: BY THE FORM'S SHAPE -- names no form in its own text and uses cTerm; by its use of cTerm (BY THE FORM'S SHAPE)
+  ZQ/Theta.lean :57-:57 (1 lines) def dbl -- NAMES NONE ; uses dblTerm
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses dblTerm; its proof keeps its shape with the form a parameter
+  ZQ/Theta.lean :59-:67 (9 lines) theorem dbl_summable -- NAMES NONE ; uses dblTerm, eG, eG_nonneg, eG_summable, norm_cTerm
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses dblTerm, norm_cTerm; its proof keeps its shape with the form a parameter
+  ZQ/Theta.lean :70-:78 (9 lines) theorem dbl_comm -- NAMES NONE ; uses cTerm_comm, dbl, dblTerm, dbl_summable
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses cTerm_comm, dbl, dblTerm, dbl_summable; its proof keeps its shape with the form a parameter
+  ZQ/Theta.lean :81-:121 (41 lines) theorem thetaU_eq -- 23 :82,:85,:98,:116,:117 ; uses cTerm, dbl, dblTerm, eG, lattice_summable, qR, qR_eq, thetaU
+      CLASS: BY THE FORM'S SHAPE -- own: the sum in m by the even kernel with the character (-1)^(nk) at the completed square of a = 1, b = 1; by its use of cTerm (BY THE FORM'S SHAPE); by its use of qR_eq (BY THE FORM'S SHAPE)
+  ZQ/Theta.lean :124-:144 (21 lines) theorem thetaU_inversion -- 23 :125,:126,:127,:130,:133,:139,:141 ; uses dbl_comm, thetaU, thetaU_eq
+      CLASS: BY THE FORM'S SHAPE -- names 23 and uses dbl_comm, thetaU, thetaU_eq; by its use of thetaU_eq (BY THE FORM'S SHAPE)
+
+## ZQ/FEPair.lean (203 lines)
+  ZQ/FEPair.lean :22-:22 (1 lines) def cc -- 23 :22
+      CLASS: BY THE DISCRIMINANT -- own: 2 / sqrt 23, 23 as |D|
+  ZQ/FEPair.lean :24-:24 (1 lines) theorem sqrt23_pos -- 23 :24
+      CLASS: BY THE DISCRIMINANT -- own: 23 as |D|
+  ZQ/FEPair.lean :26-:26 (1 lines) theorem cc_pos -- NAMES NONE ; uses cc, sqrt23_pos
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses cc, sqrt23_pos; its proof keeps its shape with the form a parameter
+  ZQ/FEPair.lean :28-:34 (7 lines) theorem cc_sq -- 23 :28,:30,:31 ; uses cc
+      CLASS: BY THE DISCRIMINANT -- own: cc^2 * 23 = 4, 23 as |D|
+  ZQ/FEPair.lean :37-:37 (1 lines) def thetaC -- NAMES NONE ; uses cc, thetaU
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses cc, thetaU; its proof keeps its shape with the form a parameter
+  ZQ/FEPair.lean :39-:53 (15 lines) theorem thetaU_continuousOn -- NAMES NONE ; uses lattice_summable, qR, qR_nonneg, thetaU
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses lattice_summable, qR, qR_nonneg, thetaU; its proof keeps its shape with the form a parameter
+  ZQ/FEPair.lean :55-:59 (5 lines) theorem thetaC_continuousOn -- NAMES NONE ; uses cc, cc_pos, thetaC, thetaU, thetaU_continuousOn
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses cc, cc_pos, thetaC, thetaU, thetaU_continuousOn; its proof keeps its shape with the form a parameter
+  ZQ/FEPair.lean :62-:103 (42 lines) theorem thetaU_sub_one -- NAMES NONE ; uses lattice_summable, one_le_qR, qR, qR_zero, thetaU
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses lattice_summable, one_le_qR, qR, qR_zero, thetaU; its proof keeps its shape with the form a parameter
+  ZQ/FEPair.lean :105-:124 (20 lines) theorem thetaC_decay -- NAMES NONE ; uses cc, cc_pos, thetaC, thetaU, thetaU_sub_one
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses cc, cc_pos, thetaC, thetaU, thetaU_sub_one; its proof keeps its shape with the form a parameter
+  ZQ/FEPair.lean :127-:155 (29 lines) theorem thetaC_feq -- 23 :131,:134 ; uses cc, cc_pos, cc_sq, thetaC, thetaU, thetaU_inversion
+      CLASS: BY THE DISCRIMINANT -- names 23 and uses cc, cc_pos, cc_sq, thetaC, thetaU, thetaU_inversion; its proof keeps its shape with the form a parameter
+  ZQ/FEPair.lean :158-:171 (14 lines) def zqPair -- NAMES NONE ; uses thetaC, thetaC_continuousOn, thetaC_decay, thetaC_feq
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses thetaC, thetaC_continuousOn, thetaC_decay, thetaC_feq; its proof keeps its shape with the form a parameter
+  ZQ/FEPair.lean :174-:183 (10 lines) theorem zqPair_symm_f_modif -- NAMES NONE ; uses thetaC, zqPair
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses thetaC, zqPair; its proof keeps its shape with the form a parameter
+  ZQ/FEPair.lean :185-:191 (7 lines) theorem zqPair_symm_Λ -- NAMES NONE ; uses zqPair, zqPair_symm_f_modif
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses zqPair, zqPair_symm_f_modif; its proof keeps its shape with the form a parameter
+  ZQ/FEPair.lean :193-:199 (7 lines) theorem zqPair_Λ_one_sub -- NAMES NONE ; uses zqPair, zqPair_symm_Λ
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses zqPair, zqPair_symm_Λ; its proof keeps its shape with the form a parameter
+
+## ZQ/Continuation.lean (232 lines)
+  ZQ/Continuation.lean :23-:23 (1 lines) def lam -- 23 :23 ; gamma base :23
+      CLASS: BY THE DISCRIMINANT -- own: 2 pi / sqrt 23, 23 as |D|
+  ZQ/Continuation.lean :25-:25 (1 lines) theorem lam_pos -- NAMES NONE ; uses lam, sqrt23_pos
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses lam, sqrt23_pos; its proof keeps its shape with the form a parameter
+  ZQ/Continuation.lean :27-:29 (3 lines) theorem pi_mul_cc -- NAMES NONE ; uses cc, lam
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses cc, lam; its proof keeps its shape with the form a parameter
+  ZQ/Continuation.lean :31-:31 (1 lines) theorem qBase_eq -- gamma base :31 ; uses lam, qBase
+      CLASS: BY THE DISCRIMINANT -- names gamma base and uses lam, qBase; its proof keeps its shape with the form a parameter
+  ZQ/Continuation.lean :33-:33 (1 lines) theorem qBase_ne -- gamma base :33 ; uses lam_pos, qBase
+      CLASS: BY THE DISCRIMINANT -- names gamma base and uses lam_pos, qBase; its proof keeps its shape with the form a parameter
+  ZQ/Continuation.lean :35-:36 (2 lines) theorem qBase_cpow_ne -- gamma base :35 ; uses qBase, qBase_ne
+      CLASS: BY THE DISCRIMINANT -- names gamma base and uses qBase, qBase_ne; its proof keeps its shape with the form a parameter
+  ZQ/Continuation.lean :39-:73 (35 lines) theorem hasSum_theta_sub_one -- coefficients :40,:49,:50,:52,:56,:65,:66 ; uses cc, cc_pos, hasSum_fiber, lam, lattice_summable, pi_mul_cc, qN, qN_cast, rQ, rQ_zero, thetaC, thetaU
+      CLASS: BY THE DISCRIMINANT -- names coefficients and uses cc, cc_pos, hasSum_fiber, lam, lattice_summable, pi_mul_cc ...; its proof keeps its shape with the form a parameter
+  ZQ/Continuation.lean :76-:113 (38 lines) theorem zqPair_Λ_eq_of_re -- coefficients :79,:84,:87,:88,:92,:94,:96,:100,:101,:105 ; gamma base :77,:101 ; uses ZQ, hasSum_theta_sub_one, lam, lam_pos, qBase, qBase_eq, rQ, rQ_term_summable, rQ_zero, zqPair, zq_summable
+      CLASS: BY THE DISCRIMINANT -- names coefficients/gamma base and uses ZQ, hasSum_theta_sub_one, lam, lam_pos, qBase, qBase_eq ...; its proof keeps its shape with the form a parameter
+  ZQ/Continuation.lean :116-:119 (4 lines) theorem zqPair_Λ_eq -- NAMES NONE ; uses zqPair
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses zqPair; its proof keeps its shape with the form a parameter
+  ZQ/Continuation.lean :122-:123 (2 lines) def zqFn -- gamma base :123 ; uses qBase, zqPair
+      CLASS: BY THE DISCRIMINANT -- names gamma base and uses qBase, zqPair; its proof keeps its shape with the form a parameter
+  ZQ/Continuation.lean :125-:129 (5 lines) theorem zqFn_aux -- NAMES NONE
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/Continuation.lean :132-:136 (5 lines) theorem mul_zqFn_eq -- gamma base :133 ; uses qBase, qBase_cpow_ne, zqFn, zqFn_aux, zqPair, zqPair_Λ_eq
+      CLASS: BY THE DISCRIMINANT -- names gamma base and uses qBase, qBase_cpow_ne, zqFn, zqPair, zqPair_Λ_eq; its proof keeps its shape with the form a parameter
+  ZQ/Continuation.lean :138-:145 (8 lines) theorem zqFn_agrees -- NAMES NONE ; uses ZQ, mul_zqFn_eq, qBase_cpow_ne, zqFn, zqPair_Λ_eq_of_re
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses ZQ, mul_zqFn_eq, qBase_cpow_ne, zqFn, zqPair_Λ_eq_of_re; its proof keeps its shape with the form a parameter
+  ZQ/Continuation.lean :147-:163 (17 lines) theorem zqFn_holomorphic -- gamma base :150 ; uses qBase, qBase_ne, zqFn, zqPair
+      CLASS: BY THE DISCRIMINANT -- names gamma base and uses qBase, qBase_ne, zqFn, zqPair; its proof keeps its shape with the form a parameter
+  ZQ/Continuation.lean :165-:171 (7 lines) theorem zqFn_functional_equation -- gamma base :166 ; uses mul_zqFn_eq, qBase, zqFn, zqPair_Λ_one_sub
+      CLASS: BY THE DISCRIMINANT -- names gamma base and uses mul_zqFn_eq, qBase, zqFn, zqPair_Λ_one_sub; its proof keeps its shape with the form a parameter
+  ZQ/Continuation.lean :174-:176 (3 lines) def thetaFr -- NAMES NONE ; uses cc, thetaU
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses cc, thetaU; its proof keeps its shape with the form a parameter
+  ZQ/Continuation.lean :178-:192 (15 lines) theorem f_modif_real -- NAMES NONE ; uses thetaC, thetaFr, zqPair
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses thetaC, thetaFr, zqPair; its proof keeps its shape with the form a parameter
+  ZQ/Continuation.lean :195-:204 (10 lines) theorem zqPair_Λ₀_real -- NAMES NONE ; uses f_modif_real, thetaFr, zqPair
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses f_modif_real, thetaFr, zqPair; its proof keeps its shape with the form a parameter
+  ZQ/Continuation.lean :206-:218 (13 lines) theorem zqFn_real -- NAMES NONE ; uses lam, lam_pos, qBase_eq, zqFn, zqPair_Λ₀_real
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses lam, lam_pos, qBase_eq, zqFn, zqPair_Λ₀_real; its proof keeps its shape with the form a parameter
+  ZQ/Continuation.lean :221-:226 (6 lines) theorem zq_continuation -- NAMES NONE ; uses ZQContinuation, zqFn, zqFn_agrees, zqFn_functional_equation, zqFn_holomorphic, zqFn_real, zq_summable
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses ZQContinuation, zqFn, zqFn_agrees, zqFn_functional_equation, zqFn_holomorphic, zqFn_real ...; its proof keeps its shape with the form a parameter
+  ZQ/Continuation.lean :228-:228 (1 lines) theorem exists_zq_continuation -- NAMES NONE ; uses ZQContinuation, zqFn, zq_continuation
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses ZQContinuation, zqFn, zq_continuation; its proof keeps its shape with the form a parameter
+
+## ZQ/RealAxis.lean (54 lines)
+  ZQ/RealAxis.lean :23-:50 (28 lines) theorem zq_ne_zero_of_real_one_lt -- coefficients :27,:28,:37,:38,:40,:42,:43,:45,:46,:47,:48 ; uses rQ, rQ_one, rQ_term_summable, zqFn, zqFn_agrees
+      CLASS: BY THE FORM'S SHAPE -- names coefficients and uses rQ, rQ_one, rQ_term_summable, zqFn, zqFn_agrees; by its use of rQ_one (BY THE FORM'S SHAPE)
+
+## ZQ/Growth.lean (529 lines)
+  ZQ/Growth.lean :25-:25 (1 lines) def totQ -- NAMES NONE ; uses wQ
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses wQ; its proof keeps its shape with the form a parameter
+  ZQ/Growth.lean :27-:27 (1 lines) theorem totQ_lt -- NAMES NONE ; uses totQ, zq_three_halves_tsum_lt
+      CLASS: BY A BOUND AT -23 -- own: totQ < 4: Z_Q(3/2) < 4 itself; by its use of zq_three_halves_tsum_lt (BY A BOUND AT -23)
+  ZQ/Growth.lean :29-:29 (1 lines) theorem totQ_nonneg -- NAMES NONE ; uses totQ, wQ_nonneg
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses totQ, wQ_nonneg; its proof keeps its shape with the form a parameter
+  ZQ/Growth.lean :31-:34 (4 lines) theorem norm_two_eq -- NAMES NONE
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/Growth.lean :37-:72 (36 lines) theorem zq_sub_two_le -- coefficients :42,:43,:64 ; 3/2 :37,:62,:63,:64 ; uses aQ, rQ, rQ_one, totQ, wQ, wQ_nonneg, wQ_one, wQ_summable, zqFn, zqFn_agrees, zq_summable
+      CLASS: BY THE FORM'S SHAPE -- own: |Z_Q(s) - 2| <= totQ - 2, the 2 being r_Q(1) (:42-:43); by its use of rQ_one (BY THE FORM'S SHAPE); by its use of wQ_one (BY THE FORM'S SHAPE)
+  ZQ/Growth.lean :75-:81 (7 lines) theorem zq_norm_le -- 3/2 :75 ; uses norm_two_eq, totQ, zqFn, zq_sub_two_le
+      CLASS: BY THE FORM'S SHAPE -- names no form in its own text and uses totQ, zqFn, zq_sub_two_le; by its use of zq_sub_two_le (BY THE FORM'S SHAPE)
+  ZQ/Growth.lean :84-:91 (8 lines) theorem zq_norm_ge -- 3/2 :84 ; uses norm_two_eq, totQ, zqFn, zq_sub_two_le
+      CLASS: BY THE FORM'S SHAPE -- own: 4 - totQ <= |Z_Q(s)|, the 4 being twice r_Q(1); by its use of zq_sub_two_le (BY THE FORM'S SHAPE)
+  ZQ/Growth.lean :94-:113 (20 lines) theorem zq_three_halves_eq -- coefficients :110,:112 ; 3/2 :94,:95,:98,:110 ; uses aQ, rQ, totQ, wQ, zqFn, zqFn_agrees
+      CLASS: BY THE DISCRIMINANT -- names coefficients and uses aQ, rQ, totQ, wQ, zqFn, zqFn_agrees; its proof keeps its shape with the form a parameter
+  ZQ/Growth.lean :117-:125 (9 lines) theorem norm_Gamma_le -- NAMES NONE
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/Growth.lean :127-:139 (13 lines) theorem Gamma_Icc_bound -- NAMES NONE
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/Growth.lean :141-:156 (16 lines) theorem norm_sin_le_exp -- NAMES NONE ; uses norm_two_eq
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/Growth.lean :158-:187 (30 lines) theorem norm_inv_Gamma_le -- NAMES NONE ; uses norm_Gamma_le, norm_sin_le_exp
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/Growth.lean :190-:222 (33 lines) theorem inv_Gamma_strip -- 3/2 :190 ; uses Gamma_Icc_bound, norm_inv_Gamma_le
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations (3/2 as a number, no form)
+  ZQ/Growth.lean :227-:252 (26 lines) theorem Lam0_bounded -- NAMES NONE ; uses zqPair
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses zqPair; its proof keeps its shape with the form a parameter
+  ZQ/Growth.lean :254-:255 (2 lines) theorem norm_qpow -- gamma base :254 ; uses lam, lam_pos, qBase, qBase_eq
+      CLASS: BY THE DISCRIMINANT -- names gamma base and uses lam, lam_pos, qBase, qBase_eq; its proof keeps its shape with the form a parameter
+  ZQ/Growth.lean :258-:258 (1 lines) def qMax -- 3/2 :258 ; uses lam
+      CLASS: BY THE DISCRIMINANT -- own: lam at the strip`s numbers -1/2 and 3/2, numbers a parameter replaces
+  ZQ/Growth.lean :260-:261 (2 lines) theorem qMax_nonneg -- NAMES NONE ; uses lam_pos, qMax
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses lam_pos, qMax; its proof keeps its shape with the form a parameter
+  ZQ/Growth.lean :263-:270 (8 lines) theorem norm_qpow_le -- gamma base :263 ; 3/2 :263 ; uses lam, lam_pos, norm_qpow, qBase, qMax
+      CLASS: BY THE DISCRIMINANT -- names gamma base and uses lam, lam_pos, norm_qpow, qBase, qMax; its proof keeps its shape with the form a parameter
+  ZQ/Growth.lean :272-:276 (5 lines) theorem norm_le_of_sq -- NAMES NONE
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/Growth.lean :278-:278 (1 lines) theorem add_two_re -- NAMES NONE
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/Growth.lean :280-:280 (1 lines) theorem add_two_im -- NAMES NONE
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/Growth.lean :282-:285 (4 lines) theorem norm_one_sub_le -- NAMES NONE ; uses add_two_im, add_two_re, norm_le_of_sq
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/Growth.lean :287-:290 (4 lines) theorem norm_add_one_le -- NAMES NONE ; uses add_two_im, add_two_re, norm_le_of_sq
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/Growth.lean :292-:295 (4 lines) theorem norm_self_le -- NAMES NONE ; uses add_two_im, add_two_re, norm_le_of_sq
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/Growth.lean :297-:301 (5 lines) theorem one_le_norm_add_two -- NAMES NONE ; uses add_two_re
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/Growth.lean :304-:352 (49 lines) theorem aE_strip_bound -- gamma base :322,:348 ; 3/2 :304,:307 ; uses Lam0_bounded, aE, inv_Gamma_strip, norm_one_sub_le, norm_qpow_le, one_le_norm_add_two, qBase, qMax, qMax_nonneg, zqPair
+      CLASS: BY THE DISCRIMINANT -- names gamma base and uses Lam0_bounded, aE, norm_qpow_le, qBase, qMax, qMax_nonneg ...; its proof keeps its shape with the form a parameter
+  ZQ/Growth.lean :356-:367 (12 lines) theorem aE_right -- 3/2 :356 ; uses aE, aE_eq, norm_one_sub_le, one_le_norm_add_two, totQ, totQ_nonneg, zqFn, zq_norm_le
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses aE, aE_eq, totQ, totQ_nonneg, zqFn, zq_norm_le; its proof keeps its shape with the form a parameter
+  ZQ/Growth.lean :370-:446 (77 lines) theorem aE_left -- gamma base :407,:412 ; 3/2 :384,:412,:413,:415 ; uses aE, aE_eq, lam, lam_pos, norm_add_one_le, norm_one_sub_le, norm_qpow, norm_self_le, qBase, totQ, zqFn, zq_fe, zq_norm_le
+      CLASS: BY THE DISCRIMINANT -- names gamma base and uses aE, aE_eq, lam, lam_pos, norm_qpow, qBase ...; its proof keeps its shape with the form a parameter
+  ZQ/Growth.lean :451-:451 (1 lines) def growthM -- NAMES NONE ; uses lam, totQ
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses lam, totQ; its proof keeps its shape with the form a parameter
+  ZQ/Growth.lean :453-:454 (2 lines) theorem growthM_nonneg -- NAMES NONE ; uses growthM, lam_pos, totQ_nonneg
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses growthM, lam_pos, totQ_nonneg; its proof keeps its shape with the form a parameter
+  ZQ/Growth.lean :458-:525 (68 lines) theorem aE_growth -- 3/2 :472,:474,:477,:483,:495,:507,:516,:517 ; uses aE, aE_differentiable, aE_left, aE_right, aE_strip_bound, growthM, growthM_nonneg, lam, lam_pos, one_le_norm_add_two, totQ, totQ_nonneg
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses aE, aE_differentiable, aE_left, aE_right, aE_strip_bound, growthM ...; its proof keeps its shape with the form a parameter
+
+## ZQ/Bound.lean (379 lines)
+  ZQ/Bound.lean :21-:21 (1 lines) def wR -- NAMES NONE
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/Bound.lean :24-:24 (1 lines) def gR -- NAMES NONE ; uses wR
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/Bound.lean :26-:27 (2 lines) theorem wR_pos -- NAMES NONE ; uses wR
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/Bound.lean :29-:30 (2 lines) theorem wR_sq -- NAMES NONE ; uses wR
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/Bound.lean :32-:37 (6 lines) theorem hasDerivAt_wR -- NAMES NONE ; uses wR
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/Bound.lean :39-:48 (10 lines) theorem gR_aux -- NAMES NONE
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/Bound.lean :50-:55 (6 lines) theorem hasDerivAt_gR -- NAMES NONE ; uses gR, gR_aux, hasDerivAt_wR, wR, wR_pos, wR_sq
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/Bound.lean :57-:63 (7 lines) theorem gR_le -- NAMES NONE ; uses gR, wR, wR_pos
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/Bound.lean :65-:73 (9 lines) theorem neg_gR_le -- NAMES NONE ; uses gR, wR, wR_pos
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/Bound.lean :75-:92 (18 lines) theorem cube_aux -- NAMES NONE
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/Bound.lean :95-:112 (18 lines) theorem row_step -- 23 :95 ; uses cube_aux, gR, hasDerivAt_gR, wR, wR_pos, wR_sq
+      CLASS: BY A BOUND AT -23 -- own: a >= 23/4 with the constants 1.239 and 1.38 fitted to -23
+  ZQ/Bound.lean :115-:115 (1 lines) def rowT -- NAMES NONE ; uses wR
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/Bound.lean :117-:119 (3 lines) theorem rowT_nonneg -- NAMES NONE ; uses rowT, wR_pos
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/Bound.lean :121-:127 (7 lines) theorem telescope_le -- NAMES NONE
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/Bound.lean :130-:171 (42 lines) theorem row_le -- 23 :130 ; uses gR, gR_le, neg_gR_le, rowT, rowT_nonneg, row_step, telescope_le
+      CLASS: BY A BOUND AT -23 -- names 23 and uses row_step; by its use of row_step (BY A BOUND AT -23)
+  ZQ/Bound.lean :174-:174 (1 lines) def zF -- 3/2 :174 ; uses qN
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses qN; its proof keeps its shape with the form a parameter
+  ZQ/Bound.lean :176-:176 (1 lines) theorem zF_nonneg -- NAMES NONE ; uses zF
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses zF; its proof keeps its shape with the form a parameter
+  ZQ/Bound.lean :178-:178 (1 lines) theorem zF_summable -- 3/2 :178 ; uses lattice_rpow_summable, zF
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses lattice_rpow_summable, zF; its proof keeps its shape with the form a parameter
+  ZQ/Bound.lean :180-:183 (4 lines) theorem rpow_aux -- 3/2 :180,:182
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations (3/2 as a number, no form)
+  ZQ/Bound.lean :185-:188 (4 lines) theorem zF_row -- 23 :185 ; uses qN_cast, qR_eq, rowT, rpow_aux, wR, zF
+      CLASS: BY THE FORM'S SHAPE -- own: the rows (23/4) n^2 and the shift n/2 of the completed square; by its use of qR_eq (BY THE FORM'S SHAPE)
+  ZQ/Bound.lean :190-:194 (5 lines) theorem row_a_le -- 23 :190
+      CLASS: BY THE DISCRIMINANT -- own: 23/4 <= (23/4) n^2, 23 as |D|
+  ZQ/Bound.lean :197-:203 (7 lines) theorem row_zF_le -- 23 :200 ; uses rowT, row_a_le, row_le, zF, zF_row
+      CLASS: BY A BOUND AT -23 -- names 23 and uses row_a_le, row_le, zF, zF_row; by its use of row_le (BY A BOUND AT -23)
+  ZQ/Bound.lean :205-:217 (13 lines) theorem zF_zero_row -- NAMES NONE ; uses qN_cast, qR, qR_eq, rpow_aux, zF
+      CLASS: BY THE FORM'S SHAPE -- own: zF(m, 0) = 1/|m|^3: Q(m, 0) = m^2 at a = 1; by its use of qR_eq (BY THE FORM'S SHAPE)
+  ZQ/Bound.lean :219-:238 (20 lines) theorem zeta3_aux -- NAMES NONE
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/Bound.lean :240-:245 (6 lines) theorem zeta3_partial -- NAMES NONE ; uses zeta3_aux
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/Bound.lean :248-:288 (41 lines) theorem row_zero_le -- NAMES NONE ; uses zF, zF_nonneg, zF_zero_row, zeta3_partial
+      CLASS: BY THE FORM'S SHAPE -- own: the row n = 0 at a = 1, bounded by 2 zeta(3) < 65/27; by its use of zF_zero_row (BY THE FORM'S SHAPE)
+  ZQ/Bound.lean :291-:291 (1 lines) def zR -- NAMES NONE ; uses zF
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses zF; its proof keeps its shape with the form a parameter
+  ZQ/Bound.lean :293-:294 (2 lines) theorem zSwap_summable -- NAMES NONE ; uses zF, zF_summable
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses zF, zF_summable; its proof keeps its shape with the form a parameter
+  ZQ/Bound.lean :296-:299 (4 lines) theorem zq_lattice_eq -- NAMES NONE ; uses zF, zR, zSwap_summable
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses zF, zR, zSwap_summable; its proof keeps its shape with the form a parameter
+  ZQ/Bound.lean :301-:301 (1 lines) theorem zR_row_summable -- NAMES NONE ; uses zF, zSwap_summable
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses zF, zSwap_summable; its proof keeps its shape with the form a parameter
+  ZQ/Bound.lean :303-:303 (1 lines) theorem zR_summable -- NAMES NONE ; uses zR, zSwap_summable
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses zR, zSwap_summable; its proof keeps its shape with the form a parameter
+  ZQ/Bound.lean :305-:305 (1 lines) theorem zR_le -- NAMES NONE ; uses row_zF_le, zR, zR_row_summable
+      CLASS: BY A BOUND AT -23 -- names no form in its own text and uses row_zF_le, zR, zR_row_summable; by its use of row_zF_le (BY A BOUND AT -23)
+  ZQ/Bound.lean :307-:316 (10 lines) theorem hasSum_zeta_two_succ -- NAMES NONE
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/Bound.lean :319-:360 (42 lines) theorem zq_three_halves_lt -- NAMES NONE ; uses hasSum_zeta_two_succ, row_zero_le, zF, zR, zR_le, zR_row_summable, zR_summable, zq_lattice_eq
+      CLASS: BY A BOUND AT -23 -- own: the lattice sum at 3/2 below 4, the bound at -23; by its use of zR_le (BY A BOUND AT -23)
+  ZQ/Bound.lean :362-:367 (6 lines) theorem fiber_eq -- coefficients :363,:366 ; uses rQ, rQ_zero
+      CLASS: BY THE DISCRIMINANT -- names coefficients and uses rQ, rQ_zero; its proof keeps its shape with the form a parameter
+  ZQ/Bound.lean :370-:375 (6 lines) theorem zq_three_halves_tsum_lt -- coefficients :370,:371 ; 3/2 :370,:371,:372,:373 ; uses fiber_eq, hasSum_fiber, rQ, zF, zF_summable, zq_three_halves_lt
+      CLASS: BY A BOUND AT -23 -- names coefficients and uses fiber_eq, hasSum_fiber, rQ, zF, zF_summable, zq_three_halves_lt; by its use of zq_three_halves_lt (BY A BOUND AT -23)
+
+## ZQ/LogDeriv.lean (407 lines)
+  ZQ/LogDeriv.lean :23-:53 (31 lines) theorem boxF_one -- form :27,:28,:29,:50,:53 ; 23 :31 ; uses Q0form, boxF, four_mul_Q0form
+      CLASS: BY THE FORM'S SHAPE -- own: boxF 1 = {(1,0), (-1,0)} by 4Q = (2m+n)^2 + 23n^2: r_Q(1) = 2; by its use of four_mul_Q0form (BY THE FORM'S SHAPE)
+  ZQ/LogDeriv.lean :56-:60 (5 lines) theorem rQ_one -- coefficients :56,:57 ; uses boxF_one, rQ, rQ_eq_card
+      CLASS: BY THE FORM'S SHAPE -- own: r_Q(1) = 2; by its use of boxF_one (BY THE FORM'S SHAPE)
+  ZQ/LogDeriv.lean :63-:66 (4 lines) def cQ -- coefficients :63,:65 ; uses rQ
+      CLASS: BY THE FORM'S SHAPE -- own: the recursion divides by r_Q(1) = 2 (:65)
+  ZQ/LogDeriv.lean :68-:69 (2 lines) theorem cQ_le_one -- coefficients :68,:69 ; uses cQ
+      CLASS: BY THE DISCRIMINANT -- names coefficients and uses cQ; its proof keeps its shape with the form a parameter
+  ZQ/LogDeriv.lean :71-:81 (11 lines) theorem cQ_eq -- coefficients :71,:72,:74,:76,:77 ; uses cQ, rQ
+      CLASS: BY THE FORM'S SHAPE -- own: 2 c(n) = r(n) log n - ..., the 2 being r_Q(1)
+  ZQ/LogDeriv.lean :84-:96 (13 lines) theorem cQ_conv -- coefficients :84,:85,:86,:87,:90,:92,:94 ; uses cQ, cQ_eq, cQ_le_one, rQ, rQ_one
+      CLASS: BY THE FORM'S SHAPE -- names coefficients and uses cQ, cQ_eq, cQ_le_one, rQ, rQ_one; by its use of cQ_eq (BY THE FORM'S SHAPE); by its use of rQ_one (BY THE FORM'S SHAPE)
+  ZQ/LogDeriv.lean :99-:99 (1 lines) def wQ -- coefficients :99 ; 3/2 :99 ; uses rQ
+      CLASS: BY THE DISCRIMINANT -- own: the exponent 3/2, the strip`s number
+  ZQ/LogDeriv.lean :102-:102 (1 lines) def uQ -- coefficients :102 ; 3/2 :102 ; uses cQ
+      CLASS: BY THE DISCRIMINANT -- own: the exponent 3/2, the strip`s number
+  ZQ/LogDeriv.lean :105-:105 (1 lines) def vQ -- coefficients :105 ; 3/2 :105 ; uses rQ
+      CLASS: BY THE DISCRIMINANT -- own: the exponent 3/2, the strip`s number
+  ZQ/LogDeriv.lean :107-:108 (2 lines) theorem wQ_nonneg -- NAMES NONE ; uses wQ
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses wQ; its proof keeps its shape with the form a parameter
+  ZQ/LogDeriv.lean :110-:111 (2 lines) theorem uQ_nonneg -- NAMES NONE ; uses uQ
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses uQ; its proof keeps its shape with the form a parameter
+  ZQ/LogDeriv.lean :113-:114 (2 lines) theorem vQ_nonneg -- NAMES NONE ; uses vQ
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses vQ; its proof keeps its shape with the form a parameter
+  ZQ/LogDeriv.lean :116-:119 (4 lines) theorem wQ_one -- coefficients :118 ; uses rQ_one, wQ
+      CLASS: BY THE FORM'S SHAPE -- names coefficients and uses rQ_one, wQ; by its use of rQ_one (BY THE FORM'S SHAPE)
+  ZQ/LogDeriv.lean :121-:122 (2 lines) theorem wQ_summable -- coefficients :122 ; 3/2 :122 ; uses rQ_term_summable, wQ
+      CLASS: BY THE DISCRIMINANT -- names coefficients and uses rQ_term_summable, wQ; its proof keeps its shape with the form a parameter
+  ZQ/LogDeriv.lean :124-:126 (3 lines) theorem abs_sub_le_add -- NAMES NONE
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/LogDeriv.lean :129-:161 (33 lines) theorem uQ_step -- coefficients :133,:134,:135,:138,:139,:140,:141,:142,:146,:154,:157 ; 3/2 :131,:146,:149,:154,:157 ; uses abs_sub_le_add, cQ, cQ_eq, rQ, uQ, vQ, wQ
+      CLASS: BY THE FORM'S SHAPE -- names coefficients and uses cQ, cQ_eq, rQ, uQ, vQ, wQ; by its use of cQ_eq (BY THE FORM'S SHAPE)
+  ZQ/LogDeriv.lean :164-:164 (1 lines) def tQ -- NAMES NONE
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/LogDeriv.lean :167-:167 (1 lines) def pairQ -- NAMES NONE
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/LogDeriv.lean :170-:218 (49 lines) theorem double_le -- NAMES NONE ; uses pairQ, tQ
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/LogDeriv.lean :220-:228 (9 lines) theorem uQ_sum_eq -- coefficients :228 ; uses cQ_le_one, tQ, uQ
+      CLASS: BY THE DISCRIMINANT -- names coefficients and uses cQ_le_one, uQ; its proof keeps its shape with the form a parameter
+  ZQ/LogDeriv.lean :231-:237 (7 lines) theorem tQ_wQ_le -- NAMES NONE ; uses tQ, wQ, wQ_nonneg, wQ_one, wQ_summable
+      CLASS: BY THE FORM'S SHAPE -- names no form in its own text and uses wQ, wQ_nonneg, wQ_one, wQ_summable; by its use of wQ_one (BY THE FORM'S SHAPE)
+  ZQ/LogDeriv.lean :240-:263 (24 lines) theorem uQ_sum_le -- NAMES NONE ; uses double_le, tQ, tQ_wQ_le, uQ, uQ_nonneg, uQ_step, uQ_sum_eq, vQ, vQ_nonneg, wQ, wQ_nonneg, zq_three_halves_tsum_lt
+      CLASS: BY A BOUND AT -23 -- names no form in its own text and uses tQ_wQ_le, uQ, uQ_nonneg, uQ_step, uQ_sum_eq, vQ ...; by its use of tQ_wQ_le (BY THE FORM'S SHAPE); by its use of uQ_step (BY THE FORM'S SHAPE); by its use of zq_three_halves_tsum_lt (BY A BOUND AT -23)
+  ZQ/LogDeriv.lean :266-:267 (2 lines) theorem uQ_summable -- NAMES NONE ; uses uQ, uQ_nonneg, uQ_sum_le, vQ
+      CLASS: BY A BOUND AT -23 -- names no form in its own text and uses uQ, uQ_nonneg, uQ_sum_le, vQ; by its use of uQ_sum_le (BY A BOUND AT -23)
+  ZQ/LogDeriv.lean :270-:270 (1 lines) abbrev aQ -- coefficients :270 ; uses rQ
+      CLASS: BY THE DISCRIMINANT -- names coefficients and uses rQ; its proof keeps its shape with the form a parameter
+  ZQ/LogDeriv.lean :273-:273 (1 lines) abbrev cC -- coefficients :273 ; uses cQ
+      CLASS: BY THE DISCRIMINANT -- names coefficients and uses cQ; its proof keeps its shape with the form a parameter
+  ZQ/LogDeriv.lean :275-:281 (7 lines) theorem aQ_abscissa -- 3/2 :275 ; uses aQ, zq_summable
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses aQ, zq_summable; its proof keeps its shape with the form a parameter
+  ZQ/LogDeriv.lean :283-:287 (5 lines) theorem logMul_norm -- coefficients :283,:284,:285 ; uses aQ, rQ
+      CLASS: BY THE DISCRIMINANT -- names coefficients and uses aQ, rQ; its proof keeps its shape with the form a parameter
+  ZQ/LogDeriv.lean :290-:304 (15 lines) theorem vQ_summable -- coefficients :302 ; 3/2 :291,:293,:296 ; uses aQ, aQ_abscissa, logMul_norm, rQ_zero, vQ
+      CLASS: BY THE DISCRIMINANT -- names coefficients and uses aQ, aQ_abscissa, logMul_norm, rQ_zero, vQ; its proof keeps its shape with the form a parameter
+  ZQ/LogDeriv.lean :307-:323 (17 lines) theorem cC_summable -- coefficients :316,:318 ; 3/2 :307,:308,:310,:318 ; uses cC, cQ, cQ_le_one, uQ, uQ_summable, vQ_summable
+      CLASS: BY THE DISCRIMINANT -- names coefficients and uses cC, cQ, cQ_le_one, uQ, uQ_summable, vQ_summable; its proof keeps its shape with the form a parameter
+  ZQ/LogDeriv.lean :325-:332 (8 lines) theorem conv_eq -- coefficients :327,:328,:329,:332 ; uses aQ, cC, cQ, cQ_conv, rQ
+      CLASS: BY THE DISCRIMINANT -- names coefficients and uses aQ, cC, cQ, cQ_conv, rQ; its proof keeps its shape with the form a parameter
+  ZQ/LogDeriv.lean :334-:338 (5 lines) theorem zq_series -- 3/2 :334 ; uses aQ, cC, cC_summable, conv_eq, zq_summable
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses aQ, cC, cC_summable, conv_eq, zq_summable; its proof keeps its shape with the form a parameter
+  ZQ/LogDeriv.lean :341-:385 (45 lines) theorem zq_ne_zero_of_three_halves_le -- coefficients :347,:348,:369 ; 3/2 :341,:367,:368,:369 ; uses aQ, rQ, rQ_one, wQ, wQ_nonneg, wQ_one, wQ_summable, zqFn, zqFn_agrees, zq_summable, zq_three_halves_tsum_lt
+      CLASS: BY A BOUND AT -23 -- own: no zero on Re s >= 3/2 from r_Q(1) = 2 and the sum at 3/2 below 4; by its use of zq_three_halves_tsum_lt (BY A BOUND AT -23)
+  ZQ/LogDeriv.lean :387-:393 (7 lines) theorem deriv_zq -- 3/2 :387 ; uses aQ, aQ_abscissa, zqFn, zqFn_agrees
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses aQ, aQ_abscissa, zqFn, zqFn_agrees; its proof keeps its shape with the form a parameter
+  ZQ/LogDeriv.lean :396-:403 (8 lines) theorem zq_logDeriv -- coefficients :396 ; 3/2 :396 ; uses aQ, cC, cQ, deriv_zq, zqFn, zqFn_agrees, zq_ne_zero_of_three_halves_le, zq_series
+      CLASS: BY A BOUND AT -23 -- names coefficients and uses aQ, cC, cQ, deriv_zq, zqFn, zqFn_agrees ...; by its use of zq_ne_zero_of_three_halves_le (BY A BOUND AT -23)
+
+## ZQ/Zeros.lean (340 lines)
+  ZQ/Zeros.lean :24-:25 (2 lines) theorem zq_differentiableAt -- NAMES NONE ; uses zqFn, zqFn_holomorphic
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses zqFn, zqFn_holomorphic; its proof keeps its shape with the form a parameter
+  ZQ/Zeros.lean :27-:29 (3 lines) theorem zq_analyticOnNhd -- NAMES NONE ; uses zqFn, zq_differentiableAt
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses zqFn, zq_differentiableAt; its proof keeps its shape with the form a parameter
+  ZQ/Zeros.lean :31-:35 (5 lines) theorem compl_one_preconnected -- NAMES NONE
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/Zeros.lean :37-:41 (5 lines) theorem two_mem_compl -- NAMES NONE
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/Zeros.lean :44-:62 (19 lines) theorem zq_conj_of_one_lt_re -- coefficients :61 ; uses aQ, rQ, zqFn, zqFn_agrees
+      CLASS: BY THE DISCRIMINANT -- names coefficients and uses aQ, rQ, zqFn, zqFn_agrees; its proof keeps its shape with the form a parameter
+  ZQ/Zeros.lean :65-:86 (22 lines) theorem zq_conj -- NAMES NONE ; uses compl_one_preconnected, two_mem_compl, zqFn, zq_analyticOnNhd, zq_conj_of_one_lt_re, zq_differentiableAt
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses zqFn, zq_analyticOnNhd, zq_conj_of_one_lt_re, zq_differentiableAt; its proof keeps its shape with the form a parameter
+  ZQ/Zeros.lean :91-:93 (3 lines) theorem zq_fe -- gamma base :92 ; uses mul_zqFn_eq, qBase, zqFn, zqPair_Λ_one_sub
+      CLASS: BY THE DISCRIMINANT -- names gamma base and uses mul_zqFn_eq, qBase, zqFn, zqPair_Λ_one_sub; its proof keeps its shape with the form a parameter
+  ZQ/Zeros.lean :98-:99 (2 lines) def aE -- gamma base :99 ; uses qBase, zqPair
+      CLASS: BY THE DISCRIMINANT -- names gamma base and uses qBase, zqPair; its proof keeps its shape with the form a parameter
+  ZQ/Zeros.lean :101-:102 (2 lines) theorem qpow_differentiable -- gamma base :101 ; uses qBase, qBase_ne
+      CLASS: BY THE DISCRIMINANT -- names gamma base and uses qBase, qBase_ne; its proof keeps its shape with the form a parameter
+  ZQ/Zeros.lean :104-:114 (11 lines) theorem aE_differentiable -- gamma base :106 ; uses aE, qBase, qpow_differentiable, zqPair
+      CLASS: BY THE DISCRIMINANT -- names gamma base and uses aE, qBase, qpow_differentiable, zqPair; its proof keeps its shape with the form a parameter
+  ZQ/Zeros.lean :116-:119 (4 lines) theorem aE_aux -- NAMES NONE
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/Zeros.lean :121-:123 (3 lines) theorem aE_eq -- NAMES NONE ; uses aE, aE_aux, zqFn
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses aE, zqFn; its proof keeps its shape with the form a parameter
+  ZQ/Zeros.lean :125-:129 (5 lines) theorem aE_one -- gamma base :125 ; uses aE, qBase
+      CLASS: BY THE DISCRIMINANT -- names gamma base and uses aE, qBase; its proof keeps its shape with the form a parameter
+  ZQ/Zeros.lean :132-:141 (10 lines) theorem aE_zero_finite -- NAMES NONE ; uses aE, aE_differentiable, aE_one, qBase_ne
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses aE, aE_differentiable, aE_one, qBase_ne; its proof keeps its shape with the form a parameter
+  ZQ/Zeros.lean :145-:146 (2 lines) theorem mem_C -- NAMES NONE ; uses LambdaQZeros, zqFn
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses zqFn; its proof keeps its shape with the form a parameter
+  ZQ/Zeros.lean :148-:153 (6 lines) theorem C_gamma_ne -- NAMES NONE ; uses LambdaQZeros, mem_C, zqFn
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses mem_C, zqFn; its proof keeps its shape with the form a parameter
+  ZQ/Zeros.lean :155-:157 (3 lines) theorem C_re_lt -- 3/2 :155 ; uses LambdaQZeros, mem_C, zqFn, zq_ne_zero_of_three_halves_le
+      CLASS: BY A BOUND AT -23 -- own: Re rho < 3/2 from the non-vanishing of the bound at -23; by its use of zq_ne_zero_of_three_halves_le (BY A BOUND AT -23)
+  ZQ/Zeros.lean :159-:170 (12 lines) theorem C_gamma_one_sub -- NAMES NONE ; uses C_re_lt, LambdaQZeros, mem_C, zqFn
+      CLASS: BY A BOUND AT -23 -- names no form in its own text and uses C_re_lt, mem_C, zqFn; by its use of C_re_lt (BY A BOUND AT -23)
+  ZQ/Zeros.lean :173-:182 (10 lines) theorem C_re_gt -- 3/2 :176 ; uses C_gamma_ne, C_gamma_one_sub, LambdaQZeros, mem_C, qBase_cpow_ne, zqFn, zq_fe, zq_ne_zero_of_three_halves_le
+      CLASS: BY A BOUND AT -23 -- own: -1/2 < Re rho by reflection of the non-vanishing of the bound at -23; by its use of zq_ne_zero_of_three_halves_le (BY A BOUND AT -23)
+  ZQ/Zeros.lean :184-:200 (17 lines) theorem C_conj -- NAMES NONE ; uses LambdaQZeros, mem_C, zqFn, zq_conj
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses mem_C, zqFn, zq_conj; its proof keeps its shape with the form a parameter
+  ZQ/Zeros.lean :202-:218 (17 lines) theorem C_one_sub -- NAMES NONE ; uses C_gamma_ne, C_gamma_one_sub, C_re_lt, LambdaQZeros, mem_C, qBase_cpow_ne, zqFn, zq_fe
+      CLASS: BY A BOUND AT -23 -- names no form in its own text and uses C_gamma_ne, C_gamma_one_sub, C_re_lt, mem_C, qBase_cpow_ne, zqFn ...; by its use of C_re_lt (BY A BOUND AT -23)
+  ZQ/Zeros.lean :222-:228 (7 lines) theorem zq_order_ne_top -- NAMES NONE ; uses compl_one_preconnected, two_mem_compl, zqFn, zq_analyticOnNhd, zq_ne_zero_of_three_halves_le
+      CLASS: BY A BOUND AT -23 -- names no form in its own text and uses zqFn, zq_analyticOnNhd, zq_ne_zero_of_three_halves_le; by its use of zq_ne_zero_of_three_halves_le (BY A BOUND AT -23)
+  ZQ/Zeros.lean :230-:231 (2 lines) theorem zq_order_cast -- NAMES NONE ; uses zqFn, zq_order_ne_top
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses zqFn, zq_order_ne_top; its proof keeps its shape with the form a parameter
+  ZQ/Zeros.lean :233-:234 (2 lines) theorem zq_analyticAt -- NAMES NONE ; uses zqFn, zq_analyticOnNhd
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses zqFn, zq_analyticOnNhd; its proof keeps its shape with the form a parameter
+  ZQ/Zeros.lean :236-:241 (6 lines) theorem C_one_le_mult -- NAMES NONE ; uses LambdaQZeros, mem_C, zqFn, zq_analyticAt, zq_order_cast
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses mem_C, zqFn, zq_analyticAt, zq_order_cast; its proof keeps its shape with the form a parameter
+  ZQ/Zeros.lean :243-:250 (8 lines) theorem zq_order_conj -- NAMES NONE ; uses zqFn, zq_conj
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses zqFn, zq_conj; its proof keeps its shape with the form a parameter
+  ZQ/Zeros.lean :252-:259 (8 lines) theorem Lam_analyticAt -- NAMES NONE ; uses zqPair, zqPair_Λ_eq
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses zqPair, zqPair_Λ_eq; its proof keeps its shape with the form a parameter
+  ZQ/Zeros.lean :261-:263 (3 lines) theorem zq_mul_aux -- NAMES NONE
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/Zeros.lean :266-:282 (17 lines) theorem zq_order_eq_Lam -- gamma base :268,:270,:271,:275,:279 ; uses Lam_analyticAt, mul_zqFn_eq, qBase, qBase_cpow_ne, qpow_differentiable, zqFn, zqPair, zq_mul_aux
+      CLASS: BY THE DISCRIMINANT -- names gamma base and uses Lam_analyticAt, mul_zqFn_eq, qBase, qBase_cpow_ne, qpow_differentiable, zqFn ...; its proof keeps its shape with the form a parameter
+  ZQ/Zeros.lean :284-:292 (9 lines) theorem Lam_order_one_sub -- NAMES NONE ; uses zqPair, zqPair_Λ_one_sub
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses zqPair, zqPair_Λ_one_sub; its proof keeps its shape with the form a parameter
+  ZQ/Zeros.lean :294-:304 (11 lines) theorem C_mult_reflect -- NAMES NONE ; uses C_conj, C_gamma_ne, C_one_sub, Lam_order_one_sub, LambdaQZeros, mem_C, zqFn, zq_order_conj, zq_order_eq_Lam
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses C_conj, C_gamma_ne, C_one_sub, Lam_order_one_sub, mem_C, zqFn ...; its proof keeps its shape with the form a parameter
+  ZQ/Zeros.lean :307-:316 (10 lines) theorem C_finite_window -- 3/2 :309 ; uses C_re_gt, C_re_lt, LambdaQZeros, aE, aE_eq, aE_zero_finite, mem_C, zqFn
+      CLASS: BY A BOUND AT -23 -- names no form in its own text and uses C_re_gt, C_re_lt, aE, aE_eq, aE_zero_finite, mem_C ...; by its use of C_re_gt (BY A BOUND AT -23); by its use of C_re_lt (BY A BOUND AT -23)
+  ZQ/Zeros.lean :319-:326 (8 lines) def zqZeroConfig -- NAMES NONE ; uses C_conj, C_finite_window, C_mult_reflect, C_one_le_mult, C_one_sub, C_re_gt, C_re_lt, LambdaQZeros, zqFn
+      CLASS: BY A BOUND AT -23 -- names no form in its own text and uses C_conj, C_finite_window, C_mult_reflect, C_one_le_mult, C_one_sub, C_re_gt ...; by its use of C_re_gt (BY A BOUND AT -23); by its use of C_re_lt (BY A BOUND AT -23)
+  ZQ/Zeros.lean :329-:334 (6 lines) theorem zq_zeros -- NAMES NONE ; uses ZQZeros, mem_C, zqFn, zqZeroConfig, zq_analyticAt, zq_order_cast
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses mem_C, zqFn, zqZeroConfig, zq_analyticAt, zq_order_cast; its proof keeps its shape with the form a parameter
+  ZQ/Zeros.lean :336-:336 (1 lines) theorem exists_zq_zeros -- NAMES NONE ; uses ZQZeros, zqFn, zqZeroConfig, zq_zeros
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses zqFn, zqZeroConfig, zq_zeros; its proof keeps its shape with the form a parameter
+
+## ZQ/Count.lean (354 lines)
+  ZQ/Count.lean :30-:37 (8 lines) theorem wide_finsum_mult_mono -- NAMES NONE
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/Count.lean :40-:81 (42 lines) theorem wide_N_le_two_mul_half -- NAMES NONE ; uses wide_finsum_mult_mono
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/Count.lean :86-:95 (10 lines) theorem aE_order_eq -- NAMES NONE ; uses aE, aE_eq, zqFn, zq_analyticAt
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses aE, aE_eq, zqFn, zq_analyticAt; its proof keeps its shape with the form a parameter
+  ZQ/Count.lean :97-:99 (3 lines) theorem aE_orderNat_eq -- NAMES NONE ; uses aE, aE_order_eq, zqFn
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses aE, aE_order_eq, zqFn; its proof keeps its shape with the form a parameter
+  ZQ/Count.lean :102-:102 (1 lines) def gQ -- NAMES NONE ; uses aE
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses aE; its proof keeps its shape with the form a parameter
+  ZQ/Count.lean :104-:107 (4 lines) theorem comp_affine_aE -- NAMES NONE ; uses aE, aE_differentiable
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses aE, aE_differentiable; its proof keeps its shape with the form a parameter
+  ZQ/Count.lean :109-:110 (2 lines) theorem gQ_analyticAt -- NAMES NONE ; uses comp_affine_aE, gQ
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses comp_affine_aE, gQ; its proof keeps its shape with the form a parameter
+  ZQ/Count.lean :113-:127 (15 lines) theorem analyticOrderNatAt_gQ -- NAMES NONE ; uses aE, comp_affine_aE, gQ
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses aE, comp_affine_aE, gQ; its proof keeps its shape with the form a parameter
+  ZQ/Count.lean :131-:134 (4 lines) theorem centre_re -- 3/2 :131
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations (3/2 as a number, no form)
+  ZQ/Count.lean :136-:139 (4 lines) theorem centre_im -- 3/2 :136
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations (3/2 as a number, no form)
+  ZQ/Count.lean :141-:143 (3 lines) theorem kappa_re -- NAMES NONE
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/Count.lean :145-:147 (3 lines) theorem kappa_im -- NAMES NONE
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/Count.lean :150-:164 (15 lines) theorem aE_lower -- 3/2 :150 ; uses aE, aE_eq, totQ, totQ_lt, zqFn, zq_norm_ge
+      CLASS: BY A BOUND AT -23 -- names no form in its own text and uses aE, aE_eq, totQ, totQ_lt, zqFn, zq_norm_ge; by its use of totQ_lt (BY A BOUND AT -23)
+  ZQ/Count.lean :167-:168 (2 lines) def NhalfQ -- NAMES NONE ; uses zqZeroConfig
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses zqZeroConfig; its proof keeps its shape with the form a parameter
+  ZQ/Count.lean :171-:335 (165 lines) theorem halfQ_count -- 3/2 :184,:185,:227,:279,:283,:285 ; uses C_re_lt, NhalfQ, aE, aE_eq, aE_growth, aE_lower, aE_orderNat_eq, aE_zero_finite, add_two_im, add_two_re, analyticOrderNatAt_gQ, centre_im, centre_re, gQ, gQ_analyticAt, kappa_im, kappa_re, mem_C, totQ, totQ_lt, zqZeroConfig
+      CLASS: BY A BOUND AT -23 -- names no form in its own text and uses C_re_lt, NhalfQ, aE, aE_eq, aE_growth, aE_lower ...; by its use of C_re_lt (BY A BOUND AT -23); by its use of totQ_lt (BY A BOUND AT -23)
+  ZQ/Count.lean :338-:350 (13 lines) theorem zq_count_holds -- NAMES NONE ; uses NhalfQ, halfQ_count, wide_N_le_two_mul_half, zqZeroConfig
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses NhalfQ, halfQ_count, zqZeroConfig; its proof keeps its shape with the form a parameter
+
+## ZQ/EF/Xi.lean (190 lines)
+  ZQ/EF/Xi.lean :26-:26 (1 lines) def lamQ -- NAMES NONE ; uses zqPair
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses zqPair; its proof keeps its shape with the form a parameter
+  ZQ/EF/Xi.lean :28-:30 (3 lines) theorem lamQ_eq_mul -- gamma base :29 ; uses lamQ, mul_zqFn_eq, qBase, zqFn
+      CLASS: BY THE DISCRIMINANT -- names gamma base and uses lamQ, mul_zqFn_eq, qBase, zqFn; its proof keeps its shape with the form a parameter
+  ZQ/EF/Xi.lean :32-:32 (1 lines) theorem lamQ_eq -- NAMES NONE ; uses lamQ, zqPair, zqPair_Λ_eq
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses lamQ, zqPair, zqPair_Λ_eq; its proof keeps its shape with the form a parameter
+  ZQ/EF/Xi.lean :34-:34 (1 lines) theorem lamQ_one_sub -- NAMES NONE ; uses lamQ, zqPair_Λ_one_sub
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses lamQ, zqPair_Λ_one_sub; its proof keeps its shape with the form a parameter
+  ZQ/EF/Xi.lean :36-:36 (1 lines) theorem lamQ_analyticAt -- NAMES NONE ; uses Lam_analyticAt, lamQ
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses Lam_analyticAt, lamQ; its proof keeps its shape with the form a parameter
+  ZQ/EF/Xi.lean :38-:39 (2 lines) theorem lamQ_differentiableAt -- NAMES NONE ; uses lamQ, lamQ_analyticAt
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses lamQ, lamQ_analyticAt; its proof keeps its shape with the form a parameter
+  ZQ/EF/Xi.lean :43-:45 (3 lines) theorem re_pos_ne_zero -- NAMES NONE
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/EF/Xi.lean :48-:52 (5 lines) theorem lamQ_eventuallyEq_mul -- gamma base :49 ; uses lamQ, lamQ_eq_mul, qBase, re_pos_ne_zero, zqFn
+      CLASS: BY THE DISCRIMINANT -- names gamma base and uses lamQ, lamQ_eq_mul, qBase, zqFn; its proof keeps its shape with the form a parameter
+  ZQ/EF/Xi.lean :54-:56 (3 lines) theorem qpow_neg_hasDerivAt -- gamma base :55 ; uses qBase, qBase_ne
+      CLASS: BY THE DISCRIMINANT -- names gamma base and uses qBase, qBase_ne; its proof keeps its shape with the form a parameter
+  ZQ/EF/Xi.lean :58-:59 (2 lines) theorem log_qBase -- gamma base :58 ; uses lam, lam_pos, qBase, qBase_eq
+      CLASS: BY THE DISCRIMINANT -- names gamma base and uses lam, lam_pos, qBase, qBase_eq; its proof keeps its shape with the form a parameter
+  ZQ/EF/Xi.lean :61-:65 (5 lines) theorem logDeriv_qpow_neg -- gamma base :61,:64 ; uses lam, log_qBase, qBase, qBase_cpow_ne, qpow_neg_hasDerivAt
+      CLASS: BY THE DISCRIMINANT -- names gamma base and uses lam, log_qBase, qBase, qBase_cpow_ne, qpow_neg_hasDerivAt; its proof keeps its shape with the form a parameter
+  ZQ/EF/Xi.lean :67-:72 (6 lines) theorem Gamma_differentiableAt -- NAMES NONE
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/EF/Xi.lean :75-:89 (15 lines) theorem logDeriv_lamQ -- gamma base :78,:80,:83,:84,:86,:87 ; uses Gamma_differentiableAt, lam, lamQ, lamQ_eventuallyEq_mul, logDeriv_qpow_neg, qBase, qBase_cpow_ne, qpow_neg_hasDerivAt, zqFn, zq_differentiableAt
+      CLASS: BY THE DISCRIMINANT -- names gamma base and uses lam, lamQ, lamQ_eventuallyEq_mul, logDeriv_qpow_neg, qBase, qBase_cpow_ne ...; its proof keeps its shape with the form a parameter
+  ZQ/EF/Xi.lean :94-:110 (17 lines) theorem logDeriv_lamQ_one_sub -- NAMES NONE ; uses lamQ, lamQ_differentiableAt, lamQ_one_sub
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses lamQ, lamQ_differentiableAt, lamQ_one_sub; its proof keeps its shape with the form a parameter
+  ZQ/EF/Xi.lean :114-:119 (6 lines) theorem not_neg_nat -- NAMES NONE
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/EF/Xi.lean :121-:125 (5 lines) theorem Gamma_ne_of_re -- NAMES NONE ; uses not_neg_nat
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/EF/Xi.lean :128-:139 (12 lines) theorem lamQ_eq_zero_iff -- NAMES NONE ; uses Gamma_ne_of_re, lamQ, lamQ_eq_mul, mem_C, not_neg_nat, qBase_cpow_ne, zqFn, zqZeroConfig
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses lamQ, lamQ_eq_mul, mem_C, qBase_cpow_ne, zqFn, zqZeroConfig; its proof keeps its shape with the form a parameter
+  ZQ/EF/Xi.lean :142-:146 (5 lines) theorem analyticOrderNatAt_lamQ -- NAMES NONE ; uses C_gamma_ne, lamQ, mem_C, zqFn, zqPair, zqZeroConfig, zq_order_eq_Lam
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses C_gamma_ne, lamQ, mem_C, zqFn, zqPair, zqZeroConfig ...; its proof keeps its shape with the form a parameter
+  ZQ/EF/Xi.lean :148-:152 (5 lines) theorem lamQ_ne_zero_of_three_halves_le -- 3/2 :148 ; uses lamQ, lamQ_eq_mul, qBase_cpow_ne, re_pos_ne_zero, zq_ne_zero_of_three_halves_le
+      CLASS: BY A BOUND AT -23 -- own: Lambda_Q non-zero on Re s >= 3/2 from the bound at -23; by its use of zq_ne_zero_of_three_halves_le (BY A BOUND AT -23)
+  ZQ/EF/Xi.lean :154-:159 (6 lines) theorem lamQ_ne_zero_of_re_le -- 3/2 :155 ; uses lamQ, lamQ_ne_zero_of_three_halves_le, lamQ_one_sub
+      CLASS: BY A BOUND AT -23 -- own: Lambda_Q non-zero on Re s <= -1/2 by reflection of the bound at -23; by its use of lamQ_ne_zero_of_three_halves_le (BY A BOUND AT -23)
+  ZQ/EF/Xi.lean :162-:185 (24 lines) theorem lamQ_ne_zero_on_horizontals -- 3/2 :162,:165 ; uses lamQ, lamQ_eq_mul, lamQ_one_sub, qBase_cpow_ne, re_pos_ne_zero, zqFn
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses lamQ, lamQ_eq_mul, lamQ_one_sub, qBase_cpow_ne, zqFn; its proof keeps its shape with the form a parameter
+
+## ZQ/EF/Lines.lean (351 lines)
+  ZQ/EF/Lines.lean :24-:34 (11 lines) theorem digamma_differentiableAt -- NAMES NONE ; uses Gamma_differentiableAt
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/EF/Lines.lean :37-:41 (5 lines) theorem continuous_digamma_comp -- NAMES NONE ; uses digamma_differentiableAt
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/EF/Lines.lean :44-:46 (3 lines) theorem neg_logDeriv_zqFn_eq -- 3/2 :44 ; uses cC, zqFn, zq_logDeriv
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses cC, zqFn, zq_logDeriv; its proof keeps its shape with the form a parameter
+  ZQ/EF/Lines.lean :49-:53 (5 lines) theorem zq_integrand_eq_tsum -- 3/2 :49,:52 ; uses cC, neg_logDeriv_zqFn_eq, zqFn
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses cC, neg_logDeriv_zqFn_eq, zqFn; its proof keeps its shape with the form a parameter
+  ZQ/EF/Lines.lean :56-:113 (58 lines) theorem zq_per_n_line_integral -- NAMES NONE ; uses cC
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses cC; its proof keeps its shape with the form a parameter
+  ZQ/EF/Lines.lean :116-:166 (51 lines) theorem zq_line_integral_swap -- 3/2 :117 ; uses cC, cC_summable
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses cC, cC_summable; its proof keeps its shape with the form a parameter
+  ZQ/EF/Lines.lean :169-:187 (19 lines) theorem zq_prime_side_line -- 3/2 :170 ; uses cC, zqFn, zq_integrand_eq_tsum, zq_line_integral_swap, zq_per_n_line_integral
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses cC, zqFn, zq_integrand_eq_tsum, zq_line_integral_swap, zq_per_n_line_integral; its proof keeps its shape with the form a parameter
+  ZQ/EF/Lines.lean :190-:332 (143 lines) theorem zq_gamma_line_shift -- 3/2 :191,:217,:224,:226,:229,:230,:234,:239,:256 ; uses digamma_differentiableAt
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations (3/2 as a number, no form)
+  ZQ/EF/Lines.lean :335-:345 (11 lines) theorem zq_bracket -- 23 :340 ; gamma base :340 ; uses bracketQ, lam
+      CLASS: BY THE DISCRIMINANT -- names 23/gamma base and uses bracketQ, lam; its proof keeps its shape with the form a parameter
+
+## ZQ/EF/Heights.lean (300 lines)
+  ZQ/EF/Heights.lean :22-:43 (22 lines) theorem mem_carrier_of_ball -- NAMES NONE ; uses not_neg_nat, zqFn, zqZeroConfig
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses zqFn, zqZeroConfig; its proof keeps its shape with the form a parameter
+  ZQ/EF/Heights.lean :47-:90 (44 lines) theorem sum_mult_six_windows_zq -- NAMES NONE ; uses zqZeroConfig
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses zqZeroConfig; its proof keeps its shape with the form a parameter
+  ZQ/EF/Heights.lean :93-:97 (5 lines) theorem card_le_sum_mult_zq -- NAMES NONE ; uses zqZeroConfig
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses zqZeroConfig; its proof keeps its shape with the form a parameter
+  ZQ/EF/Heights.lean :105-:270 (166 lines) theorem zq_good_heights_at -- 3/2 :184 ; uses card_le_sum_mult_zq, mem_carrier_of_ball, sum_mult_six_windows_zq, zqFn, zqZeroConfig, zq_count_holds, zq_logDeriv_partial_fraction
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses card_le_sum_mult_zq, mem_carrier_of_ball, sum_mult_six_windows_zq, zqFn, zqZeroConfig, zq_count_holds ...; its proof keeps its shape with the form a parameter
+  ZQ/EF/Heights.lean :275-:295 (21 lines) theorem zq_good_heights -- NAMES NONE ; uses zqFn, zq_good_heights_at
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses zqFn, zq_good_heights_at; its proof keeps its shape with the form a parameter
+
+## ZQ/EF/Contour.lean (335 lines)
+  ZQ/EF/Contour.lean :25-:39 (15 lines) theorem lamQ_residue_zero -- NAMES NONE ; uses lamQ, lamQ_eq, zqPair
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses lamQ, lamQ_eq, zqPair; its proof keeps its shape with the form a parameter
+  ZQ/EF/Contour.lean :42-:56 (15 lines) theorem lamQ_residue_one -- NAMES NONE ; uses lamQ, lamQ_eq, zqPair
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses lamQ, lamQ_eq, zqPair; its proof keeps its shape with the form a parameter
+  ZQ/EF/Contour.lean :58-:60 (3 lines) theorem Hfn_differentiable -- NAMES NONE
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/EF/Contour.lean :62-:64 (3 lines) theorem mem_C -- NAMES NONE ; uses zqFn, zqZeroConfig
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses zqFn, zqZeroConfig; its proof keeps its shape with the form a parameter
+  ZQ/EF/Contour.lean :67-:199 (133 lines) theorem zq_rectangle_identity -- 3/2 :68,:97 ; uses Hfn_differentiable, analyticOrderNatAt_lamQ, lamQ, lamQ_analyticAt, lamQ_eq_zero_iff, lamQ_ne_zero_of_re_le, lamQ_ne_zero_of_three_halves_le, lamQ_residue_one, lamQ_residue_zero, mem_C, zqZeroConfig
+      CLASS: BY A BOUND AT -23 -- names no form in its own text and uses analyticOrderNatAt_lamQ, lamQ, lamQ_analyticAt, lamQ_eq_zero_iff, lamQ_ne_zero_of_re_le, lamQ_ne_zero_of_three_halves_le ...; by its use of lamQ_ne_zero_of_re_le (BY A BOUND AT -23); by its use of lamQ_ne_zero_of_three_halves_le (BY A BOUND AT -23)
+  ZQ/EF/Contour.lean :202-:330 (129 lines) theorem zq_horizontal_vanish -- 3/2 :203,:236 ; uses lam, lamQ, logDeriv_lamQ, logDeriv_lamQ_one_sub, zqFn
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses lam, lamQ, logDeriv_lamQ, logDeriv_lamQ_one_sub, zqFn; its proof keeps its shape with the form a parameter
+
+## ZQ/EF/Landau.lean (190 lines)
+  ZQ/EF/Landau.lean :22-:37 (16 lines) theorem norm_zqFn_le -- NAMES NONE ; uses aE, aE_eq, zqFn
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses aE, aE_eq, zqFn; its proof keeps its shape with the form a parameter
+  ZQ/EF/Landau.lean :41-:185 (145 lines) theorem zq_logDeriv_partial_fraction -- 3/2 :45 ; uses aE_growth, norm_zqFn_le, totQ, totQ_lt, zqFn, zq_analyticAt, zq_ne_zero_of_three_halves_le, zq_norm_ge
+      CLASS: BY A BOUND AT -23 -- names no form in its own text and uses aE_growth, norm_zqFn_le, totQ, totQ_lt, zqFn, zq_analyticAt ...; by its use of totQ_lt (BY A BOUND AT -23); by its use of zq_ne_zero_of_three_halves_le (BY A BOUND AT -23)
+
+## ZQ/EF/FullLine.lean (213 lines)
+  ZQ/EF/FullLine.lean :24-:27 (4 lines) theorem line_ne_one -- NAMES NONE
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/EF/FullLine.lean :29-:32 (4 lines) theorem line_ne_zero -- NAMES NONE
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/EF/FullLine.lean :35-:56 (22 lines) theorem norm_logDeriv_zqFn_line_le -- 3/2 :35,:38,:42 ; uses cC, cC_summable, zqFn, zq_logDeriv
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses cC, cC_summable, zqFn, zq_logDeriv; its proof keeps its shape with the form a parameter
+  ZQ/EF/FullLine.lean :59-:76 (18 lines) theorem norm_logDeriv_lamQ_line_le -- 3/2 :59 ; uses lam, lamQ, line_ne_one, logDeriv_lamQ, norm_logDeriv_zqFn_line_le, zqFn, zq_ne_zero_of_three_halves_le
+      CLASS: BY A BOUND AT -23 -- names no form in its own text and uses lam, lamQ, logDeriv_lamQ, norm_logDeriv_zqFn_line_le, zqFn, zq_ne_zero_of_three_halves_le; by its use of zq_ne_zero_of_three_halves_le (BY A BOUND AT -23)
+  ZQ/EF/FullLine.lean :79-:90 (12 lines) theorem continuous_logDeriv_lamQ_line -- 3/2 :79 ; uses lamQ, lamQ_analyticAt, lamQ_ne_zero_of_three_halves_le, line_ne_one, line_ne_zero
+      CLASS: BY A BOUND AT -23 -- names no form in its own text and uses lamQ, lamQ_analyticAt, lamQ_ne_zero_of_three_halves_le; by its use of lamQ_ne_zero_of_three_halves_le (BY A BOUND AT -23)
+  ZQ/EF/FullLine.lean :97-:98 (2 lines) def FlineQ -- NAMES NONE ; uses lamQ
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses lamQ; its proof keeps its shape with the form a parameter
+  ZQ/EF/FullLine.lean :101-:117 (17 lines) theorem integrable_FlineQ -- 3/2 :101 ; uses FlineQ, continuous_logDeriv_lamQ_line, norm_logDeriv_lamQ_line_le
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses FlineQ, continuous_logDeriv_lamQ_line, norm_logDeriv_lamQ_line_le; its proof keeps its shape with the form a parameter
+  ZQ/EF/FullLine.lean :120-:153 (34 lines) theorem zq_verticals_eq -- 3/2 :120 ; uses FlineQ, continuous_logDeriv_lamQ_line, lamQ, line_ne_one, line_ne_zero, logDeriv_lamQ_one_sub
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses FlineQ, continuous_logDeriv_lamQ_line, lamQ, logDeriv_lamQ_one_sub; its proof keeps its shape with the form a parameter
+  ZQ/EF/FullLine.lean :156-:161 (6 lines) theorem tendsto_interval_FlineQ -- 3/2 :156 ; uses FlineQ, integrable_FlineQ
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses FlineQ, integrable_FlineQ; its proof keeps its shape with the form a parameter
+  ZQ/EF/FullLine.lean :166-:208 (43 lines) theorem zq_full_line_identity -- 3/2 :166 ; uses FlineQ, lamQ, lamQ_ne_zero_on_horizontals, tendsto_interval_FlineQ, zqZeroConfig, zq_good_heights, zq_horizontal_vanish, zq_rectangle_identity, zq_verticals_eq, zq_zero_sum_limit
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses FlineQ, lamQ, lamQ_ne_zero_on_horizontals, tendsto_interval_FlineQ, zqZeroConfig, zq_good_heights ...; its proof keeps its shape with the form a parameter
+
+## ZQ/EF/ZeroSum.lean (158 lines)
+  ZQ/EF/ZeroSum.lean :24-:88 (65 lines) theorem wide_zero_sum_summable -- NAMES NONE
+      CLASS: FORM-FREE -- names no form, 23, coefficient or gamma base; uses only FORM-FREE declarations
+  ZQ/EF/ZeroSum.lean :91-:153 (63 lines) theorem zq_zero_sum_limit -- NAMES NONE ; uses wide_zero_sum_summable, zqZeroConfig, zq_count_holds
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses zqZeroConfig, zq_count_holds; its proof keeps its shape with the form a parameter
+
+## ZQ/EF/Main.lean (212 lines)
+  ZQ/EF/Main.lean :25-:187 (163 lines) theorem zq_explicitFormula -- coefficients :25,:114 ; 3/2 :27,:30 ; uses FlineQ, ZQExplicitFormula, archTermQ, bracketQ, cC, cQ, continuous_digamma_comp, continuous_logDeriv_lamQ_line, eG, lam, lamQ, line_ne_one, logDeriv_lamQ, norm_logDeriv_zqFn_line_le, primeTermQ, zeroSideQ, zqFn, zqZeroConfig, zq_bracket, zq_full_line_identity, zq_gamma_line_shift, zq_ne_zero_of_three_halves_le, zq_prime_side_line
+      CLASS: BY A BOUND AT -23 -- names coefficients and uses FlineQ, ZQExplicitFormula, archTermQ, bracketQ, cC, cQ ...; by its use of zq_ne_zero_of_three_halves_le (BY A BOUND AT -23)
+  ZQ/EF/Main.lean :190-:191 (2 lines) theorem zq_premises -- coefficients :190 ; uses ZQPremises, cQ, zqFn, zqZeroConfig, zq_continuation, zq_count_holds, zq_explicitFormula, zq_logDeriv, zq_zeros
+      CLASS: BY THE DISCRIMINANT -- names coefficients and uses ZQPremises, cQ, zqFn, zqZeroConfig, zq_continuation, zq_count_holds ...; its proof keeps its shape with the form a parameter
+  ZQ/EF/Main.lean :194-:195 (2 lines) theorem zq_count_instance -- NAMES NONE ; uses zqZeroConfig, zq_count, zq_premises
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses zqZeroConfig, zq_count, zq_premises; its proof keeps its shape with the form a parameter
+  ZQ/EF/Main.lean :198-:201 (4 lines) theorem zq_explicit_formula_instance -- coefficients :200 ; uses archTermQ, cQ, primeTermQ, zeroSideQ, zqZeroConfig, zq_explicit_formula, zq_premises
+      CLASS: BY THE DISCRIMINANT -- names coefficients and uses archTermQ, cQ, zqZeroConfig, zq_explicit_formula, zq_premises; its proof keeps its shape with the form a parameter
+  ZQ/EF/Main.lean :205-:207 (3 lines) theorem zq_li_nonneg_imp_online_instance -- NAMES NONE ; uses zqZeroConfig, zq_li_nonneg_imp_online, zq_premises
+      CLASS: BY THE DISCRIMINANT -- names no form in its own text and uses zqZeroConfig, zq_li_nonneg_imp_online, zq_premises; its proof keeps its shape with the form a parameter
+
+## THE FOOT: THE LINES OF EACH CLASS BY MODULE (a declaration`s lines are its :first to :last; lines outside any declaration --
+## the header, imports, namespaces, section comments -- counted apart as OUTSIDE)
+  module                    FORM-FREE DISCRIMINANT        SHAPE    BOUND -23   OUTSIDE   TOTAL
+  EpsteinZQ.lean                   15           28            9            6       111     169
+  ZQ/Lattice.lean                   8           72          115            0        57     252
+  ZQ/Theta.lean                     9           20           78            0        41     148
+  ZQ/FEPair.lean                    0          160            0            0        43     203
+  ZQ/Continuation.lean              5          173            0            0        54     232
+  ZQ/RealAxis.lean                  0            0           28            0        26      54
+  ZQ/Growth.lean                  129          270           51            1        78     529
+  ZQ/Bound.lean                   113           23           58          116        69     379
+  ZQ/LogDeriv.lean                 54           88          108           79        78     407
+  ZQ/Zeros.lean                    17          177            0           67        79     340
+  ZQ/Count.lean                    64           50            0          180        60     354
+  ZQ/EF/Xi.lean                    20           97            0           11        62     190
+  ZQ/EF/Lines.lean                159          147            0            0        45     351
+  ZQ/EF/Heights.lean                0          258            0            0        42     300
+  ZQ/EF/Contour.lean                3          162            0          133        37     335
+  ZQ/EF/Landau.lean                 0           16            0          145        29     190
+  ZQ/EF/FullLine.lean               8          124            0           30        51     213
+  ZQ/EF/ZeroSum.lean               65           63            0            0        30     158
+  ZQ/EF/Main.lean                   0           11            0          163        38     212
+  ALL                             669         1939          447          931      1030    5016
+  FORM-FREE OR BY THE DISCRIMINANT: 2608 of 3986 lines inside a declaration (65.4%), 2608 of all 5016 lines (52.0%)
+  FORM-FREE: 65 declarations, 669 lines
+  BY THE DISCRIMINANT: 176 declarations, 1939 lines
+  BY THE FORM'S SHAPE: 32 declarations, 447 lines
+  BY A BOUND AT -23: 28 declarations, 931 lines
+  OUTSIDE THE CENSUS BY [P](2): ZQ/OffZero, ZQ/Mechanism, ZQ/FromCoefficients.lean; ZQ/MultLogDeriv.lean, 12 of its 14 declarations
+  stated for any sequence and 2 at the control`s coefficients, its section (iii) (data/b791_census_controls.txt (1));
+  ZQ/CeilingWitness.lean (51 lines) named on neither side of [P](2), unclassed by the seat`s read (data/b791_misses.txt (1)).
+
+### ### **THE CENSUS: MODULES 19 ; DECLARATIONS 301 ; LINES 5016 ; FORM-FREE 669 ; BY THE DISCRIMINANT 1939 ; BY THE FORM`S SHAPE 447 ; BY A BOUND AT -23 931 ; OUTSIDE A DECLARATION 1030**
