@@ -1,0 +1,403 @@
+b788 -- (S)(5) THE SWEEP FOR MUTUAL LIGHT, FOR EE (Exhaustive Enumeration as a Mathematical Method) AGAINST THE 16 PAPER(S) INSIDE THE GATED REPOSITORY`S CLONE AT f013026e OTHER THAN ITS OWN EARLIER EDITION (Exhaustive_Enumeration_v3_2.md, set apart), at 2026-12-09T04:20:25Z, by tools/b788_gate.py through tools/b775_sweep.py`s report (the claims of (S)(5)(iv): relay data/b775_claims.txt). It prints; it decides nothing.
+  a paper inside carrying the entering title, left out of the sweep: 1
+
+## AGAINST *A Place to Stand*
+### (i) declarations cited by both: 7 (the entering cites 9, this paper 88)
+  `ECondition.type_I_has_ostrowski` at SIDE-kernel
+    E :124 M1b at v1.9 | claim: The same template with the coverage written out: if the property requires some element of the domain to produce it, and no element does, the property does not hold | grade: DERIVES; the kernel's own note records that the proof does not use the finiteness of the domain | status: derived; valid on any domain, finite or not
+    P :1899 T2 at v1.9 | claim: The same syllogism over a domain; its proof uses no finiteness | grade: DERIVES | status: derived. The statement carries a finiteness assumption its proof does not use; the kernel's own record beside it says so
+  `ProductFormula.product_formula_rat` at SIDE-kernel
+    E :127 M4 at v1.9 | claim: For a nonzero rational number q, \|q\|·∏ \|q\|_p = 1 over the primes dividing its numerator or its denominator | grade: DERIVES | status: derived
+    P :1924 I3 at v1.9 | claim: The product formula for every nonzero rational number | grade: DERIVES | status: derived
+  `e_difficulty` at SIDE-kernel
+    E :129 M6 at v1.9 | claim: In the kernel's model of a determined system whose essential interfaces are silent, a universal property is decidable exactly when a domain Ostrowski exists | grade: DERIVES in the model, where a domain Ostrowski is an interface that is not silent and not essential | status: derived in the model
+    P :1969 M1 at v1.9 | claim: For a conserved determined system, as the kernel models one, decidability is equivalent to the existence of a domain Ostrowski | grade: DERIVES for the model as defined | status: derived for the model: a system is a count of classes with an interface at each boundary. That mathematical problems are such systems is the monograph's conjecture
+  `ostrowski_exhaustive` at SIDE-kernel
+    E :125 M2 at v1.9 | claim: Every nontrivial absolute value on ℚ is equivalent to the real one or to the p-adic one for exactly one prime p | grade: DERIVES, from Mathlib's theorem | status: derived; classical (Ostrowski 1916)
+    P :1902 T5 at v1.9 | claim: Ostrowski's theorem: every nontrivial absolute value on ℚ is equivalent to the real one or to exactly one p-adic one | grade: DERIVES | status: carried from Mathlib and restated; the completeness of the list of places
+  `structural_exhaustiveness_proved` at SIDE-kernel
+    E :128 M5 at v1.9 | claim: At ξ(s): the count of seven classes, the per-class conditions on a real σ, and Ostrowski's classification, together | grade: DERIVES as a conjunction; of the per-class conditions, C₁ to C₄ are each the equation σ = 1 − σ on a real σ, C₅ is defined as σ − 1/2 = 0 (ENCODES-CONCLUSION), C₆ DERIVES at the level of the model, from a count of active real constraints, and C₇ is by definition (ENCODES-CONCLUSION) | status: derived as stated; its axioms are not in the print of the build at its tag
+    P :1914 T9 at v1.9 | claim: The count, the per-class conditions and Ostrowski's theorem, as one conjunction | grade: DERIVES for what it states, with T8's grades for its middle part | status: derived: T3, T8 and T5 conjoined. A second declaration with the same short name, `ConservationBridge.structural_exhaustiveness_proved` (`Bridge/ConservationBridge.lean` :40), takes the premise of K5 a...
+  `techne_kernel.SIDE_exclusion` at SIDE-kernel
+    E :123 M1 at v1.9 | claim: The template: if a catalogue covers every instance of a property and no class of it produces the property at x, the property does not hold at x | grade: DERIVES | status: derived; its two hypotheses are the two completeness conditions of the section The Domain Ostrowski
+    P :1898 T1 at v1.9 | claim: The method's template: a catalogue that covers every instance of a property, and no class producing it at a point, give that the property does not hold at the point | grade: DERIVES | status: derived, in general form; its two hypotheses are what an exhaustive enumeration supplies
+  `techne_kernel_voice1.balance_theorem` at SIDE-kernel
+    E :126 M3 at v1.9 | claim: For a prime p and real σ, p^(−σ) = p^(−(1−σ)) exactly when σ = 1/2 | grade: DERIVES | status: derived
+    P :1904 T7 at v1.9 | claim: The balance theorem: for a prime p and real s, p^(−s) = p^(−(1−s)) if and only if s = 1/2 | grade: DERIVES | status: derived
+### (ii) pointers: the entering to this paper 3 ; this paper to the entering 1
+  E -> P, at The Observation: The full application is developed in the companion monograph *A Place to Stand*.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (4: application, companion, full, monograph): How to Read This Work
+      | :39 **How the page and the kernel are read together.** This work is written twice. The page gives the reasoning in ordinary mathematics: why each step holds and how the steps fit. The Lean kernels give the same statements exactly, each with every premise it uses written into it and checked against Mathl...
+      | :41 Six companion papers develop individual components of the account in standalone form, and each can be read and evaluated without the others. This monograph contains the whole account. The criterion and its control are stated in full in two further papers, *Weil Positivity Is Equivalent to the Rieman...
+      | :43 The six companion papers, with the part of the account each develops:
+  E -> P, at The Observation: This paper develops the method of proof by exhaustive enumeration, with its completeness condition, Chapter 8 of the account of the companion monograph *A Place to Stand* (2026), whose criterion is compiled: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis.
+      beneath, the section of the paper pointed to, NAMED (Chapter 8): 8.1 Filters and Independence
+      | :380 Each prime p acts as an independent filter on the integers. It removes exactly the multiples of p — a proportion 1/p of all integers. The Chinese Remainder Theorem guarantees that knowing n mod p tells you nothing about n mod q for distinct primes. The filters do not communicate. Each acts alone.
+      | :382 This independence is not a convenience of the method. It is the structural fact that makes the method work. If the filters could conspire — if divisibility by 3 made divisibility by 7 more or less likely — the sieve would produce distorted results. The primes would not be "what survives" but "what s...
+      | :384 The Chinese Remainder Theorem says the correlations are zero. The filters are independent. What survives the complete sieve is determined entirely by the individual filters.
+  E -> P, at References (a reference entry): *A Place to Stand*, the companion monograph.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (4: companion, monograph, place, stand): 27.3 The Located Statement
+      | :1547 The account of this monograph is carried to one statement. This section says what the statement is, where the account meets it, whose work it rests on, what is compiled beside it, and what stands without it.
+      | :1549 **The statement.** Weil positivity on classK (`h2_sign`): for every test function k of the class, the arithmetic side of the explicit formula is nonnegative. It is equivalent to the Riemann Hypothesis, and the equivalence is compiled in both directions (`h2_sign_iff_rh`). In the account's own terms ...
+      | :1551 **Where the account meets it.** The catalogue is exhaustive (Chapter 15), and no class of it couples Re ξ to Im ξ at a point off the line (the per-class exclusion). The zeros themselves belong to the whole specification: no class alone produces one, on the line or off it, because the classes are a c...
+  P -> E, at How to Read This Work: *Exhaustive Enumeration* + *The Instructions in the Specification of ξ(s)*
+      beneath, the section of the paper pointed to, THE HEAD (no place named, fewer than three words shared): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v3.3, 2026-12-09
+      | :7 ---
+### (iii) terms defined in both glossaries: 2 (the entering defines 13, this paper 47) ; near, for the read: 1
+  domain Ostrowski  |  Domain Ostrowski
+    E :176 the completeness theorem for an enumeration: the theorem that the list of classes is the whole list
+    P :2124 What certifies, at one stage of the specification, that a structural enumeration leaves nothing out. It is a theorem at the interfaces (n₄ = 0 from Conservation of Spectra) and for the places of ℚ (two kinds, from Ostrowski, 1916). At the other steps it is an argument: that the transformation law of θ is the one global step, giving n₂ = 3; that elliptic regularity, the Identity Theorem and Cartan'...
+  classK  |  classK
+    E :177 the class of test functions of the criterion: even, twice continuously differentiable and of compact support, and of the form h ∗ h̃ with h twice continuously differentiable and of compact support (`classK`, SIDE-explicit-formula, SIDEExplicitFormula/H2Sign.lean :24)
+    P :2104 The class of test functions of the located statement: even, twice continuously differentiable and compactly supported, and of the form h ∗ h̃ with h twice continuously differentiable and compactly supported.
+  NEAR: E :177 classK  |  P :2192 Weil positivity on classK
+
+## AGAINST *Balance and Positivity: What the Euler Product's Symmetry Gives and What the Explicit Formula Asks*
+### (i) declarations cited by both: 1 (the entering cites 9, this paper 20)
+  `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula
+    E :130 M7 at v0.47 | claim: The second completeness condition at ξ(s): Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+    P :123 P1 at v0.47 | claim: Weil positivity on classK is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 0
+### (iii) terms defined in both glossaries: 1 (the entering defines 13, this paper 5) ; near, for the read: 0
+  classK  |  classK
+    E :177 the class of test functions of the criterion: even, twice continuously differentiable and of compact support, and of the form h ∗ h̃ with h twice continuously differentiable and of compact support (`classK`, SIDE-explicit-formula, SIDEExplicitFormula/H2Sign.lean :24)
+    P :178 The class of test functions of SIDE-explicit-formula: even, twice continuously differentiable and of compact support, and of the form h ∗ h̃ with h twice continuously differentiable and of compact support.
+
+## AGAINST *Invariance Barriers in Analytic Number Theory*
+### (i) declarations cited by both: 1 (the entering cites 9, this paper 28)
+  `SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero` at SIDE-explicit-formula
+    E :131 M8 at v0.47 | claim: The Epstein zeta function of x² + xy + 6y² has a zero off the line | grade: DERIVES | status: derived; the control
+    P :150 D1 at v0.47 | claim: Z has a zero in its configuration with real part different from 1/2 | grade: DERIVES | status: derived
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 0
+### (iii) terms defined in both glossaries: 0 (the entering defines 13, this paper 6) ; near, for the read: 0
+
+## AGAINST *Weil positivity is equivalent to the Riemann Hypothesis: the criterion compiled in Lean, with a control it detects*
+### (i) declarations cited by both: 0 (the entering cites 9, this paper 39)
+### (ii) pointers: the entering to this paper 2 ; this paper to the entering 0
+  E -> P, at For readers of the deposited edition: The monograph's criterion is compiled (M7). Where the Hypothesis stands is stated in *Weil Positivity Is Equivalent to the Riemann Hypothesis*.
+      beneath, the section of the paper pointed to, THE HEAD (no place named, fewer than three words shared): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v3.3, 2026-12-08
+      | :7 **The statement.** Let h be a twice continuously differentiable function on the real line with compact support. Let k = h ∗ h̃ be its autocorrelation, where h̃(x) is the complex conjugate of h(−x), and suppose k is even. Write k̂(z) = ∫ k(u) e^{izu} du, Λ for the von Mangoldt function and ψ = Γ′/Γ. ...
+  E -> P, at References (a reference entry): *Weil Positivity Is Equivalent to the Riemann Hypothesis*, the criterion paper.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (6: criterion, equivalent, hypothesis, positivity, riemann, weil): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v3.3, 2026-12-08
+      | :7 **The statement.** Let h be a twice continuously differentiable function on the real line with compact support. Let k = h ∗ h̃ be its autocorrelation, where h̃(x) is the complex conjugate of h(−x), and suppose k is even. Write k̂(z) = ∫ k(u) e^{izu} du, Λ for the von Mangoldt function and ψ = Γ′/Γ. ...
+### (iii) terms defined in both glossaries: 0 (the entering defines 13, this paper 11) ; near, for the read: 0
+
+## AGAINST *Paths to the critical line*
+### (i) declarations cited by both: 3 (the entering cites 9, this paper 41)
+  `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula
+    E :130 M7 at v0.47 | claim: The second completeness condition at ξ(s): Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+    P :242 §1, §2 at v0.47 | claim: Weil positivity on the named class is equivalent to the Riemann Hypothesis | grade: DERIVES | status: derived; the statement it concerns is equivalent to the Hypothesis
+  `structural_exhaustiveness_proved` at SIDE-kernel
+    E :128 M5 at v1.9 | claim: At ξ(s): the count of seven classes, the per-class conditions on a real σ, and Ostrowski's classification, together | grade: DERIVES as a conjunction; of the per-class conditions, C₁ to C₄ are each the equation σ = 1 − σ on a real σ, C₅ is defined as σ − 1/2 = 0 (ENCODES-CONCLUSION), C₆ DERIVES at the level of the model, from a count of active real constraints, and C₇ is by definition (ENCODES-CONCLUSION) | status: derived as stated; its axioms are not in the print of the build at its tag
+    P :257 R9 at v1.9 | claim: the count, the per-class conditions and Ostrowski's theorem, as one conjunction | grade: DERIVES for what it states, with R10's grades for its middle part | status: derived as a conjunction; the seventh class enters as a declared stand-in; its axioms are in the print of the build at v1.10
+  `techne_kernel_voice1.balance_theorem` at SIDE-kernel
+    E :126 M3 at v1.9 | claim: For a prime p and real σ, p^(−σ) = p^(−(1−σ)) exactly when σ = 1/2 | grade: DERIVES | status: derived
+    P :244 R2 at v1.9 | claim: each prime power is balanced exactly at 1/2 | grade: DERIVES | status: derived; a statement about prime powers
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 2
+  P -> E, at 1. The mechanism classes, the derivation paths and the compiled statements, kept apart: Its completeness rests on a theorem at the interfaces and for the places of ℚ (Ostrowski's) and on an argument from classical theorems at the other steps, and is the subject of the companion monograph *A Place to Stand* and of *Exhaustive Enumeration*; this paper uses the list and does not re-derive it.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (13: argument, companion, completeness, interfaces, monograph, ostrowski's, other, place): The Observation
+      | :103 The individual results — the sieve, the Moebius function, the Euler product, Ostrowski's theorem, Tate's thesis — are established mathematics spanning centuries. They were developed independently, in different traditions, for different purposes. They instantiate the same proof template. The template...
+      | :105 When the domain Ostrowski exists, the enumeration is exhaustive; when the property arises only through the enumerated classes, the method closes. The five Platonic solids, the seventeen wallpaper groups, and the classification of finite simple groups are settled instances. When no domain Ostrowski e...
+      | :107 The method has been practiced for 2,300 years under various names (proof by exhaustion, proof by cases). The condition itself has names where it has been met. The cases of a proof by cases are required to be exhaustive; in the proof of the Four Colour Theorem the condition is unavoidability; in type...
+  P -> E, at Statements with no Lean statement: the monograph *A Place to Stand* and *Exhaustive Enumeration*; a theorem for the places of ℚ and for the interfaces and an argument from classical theorems at the other steps, cited there
+      beneath, the section of the paper pointed to, BY WORDS SHARED (3: monograph, place, stand): The Observation
+      | :103 The individual results — the sieve, the Moebius function, the Euler product, Ostrowski's theorem, Tate's thesis — are established mathematics spanning centuries. They were developed independently, in different traditions, for different purposes. They instantiate the same proof template. The template...
+      | :105 When the domain Ostrowski exists, the enumeration is exhaustive; when the property arises only through the enumerated classes, the method closes. The five Platonic solids, the seventeen wallpaper groups, and the classification of finite simple groups are settled instances. When no domain Ostrowski e...
+      | :107 The method has been practiced for 2,300 years under various names (proof by exhaustion, proof by cases). The condition itself has names where it has been met. The cases of a proof by cases are required to be exhaustive; in the proof of the Four Colour Theorem the condition is unavoidability; in type...
+### (iii) terms defined in both glossaries: 0 (the entering defines 13, this paper 10) ; near, for the read: 0
+
+## AGAINST *The Level Curves of the Real Part of ξ: the Geometric Path to the Line, One Zero on Each Arc, and Where the Hadamard Sum Stops*
+### (i) declarations cited by both: 0 (the entering cites 9, this paper 12)
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 0
+### (iii) terms defined in both glossaries: 0 (the entering defines 13, this paper 5) ; near, for the read: 0
+
+## AGAINST *Simplicity of Riemann Zeros*
+### (i) declarations cited by both: 0 (the entering cites 9, this paper 29)
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 0
+### (iii) terms defined in both glossaries: 0 (the entering defines 13, this paper 5) ; near, for the read: 1
+  NEAR: E :177 classK  |  P :166 Weil positivity on classK
+
+## AGAINST *The Instructions in the Specification of ξ(s), Stage by Stage: Which Structures Bear on the Zeros and the Condition Each Carries*
+### (i) declarations cited by both: 5 (the entering cites 9, this paper 12)
+  `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula
+    E :130 M7 at v0.47 | claim: The second completeness condition at ξ(s): Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+    P :239 C12 at v0.47 | claim: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+  `ProductFormula.product_formula_rat` at SIDE-kernel
+    E :127 M4 at v1.9 | claim: For a nonzero rational number q, \|q\|·∏ \|q\|_p = 1 over the primes dividing its numerator or its denominator | grade: DERIVES | status: derived
+    P :236 C9 at v1.9 | claim: For a nonzero rational number q, \|q\|·∏ \|q\|_p = 1 over the primes dividing its numerator or its denominator | grade: DERIVES | status: derived
+  `ostrowski_exhaustive` at SIDE-kernel
+    E :125 M2 at v1.9 | claim: Every nontrivial absolute value on ℚ is equivalent to the real one or to the p-adic one for exactly one prime p | grade: DERIVES, from Mathlib's theorem | status: derived; classical (Ostrowski 1916)
+    P :230 C3 at v1.9 | claim: Every nontrivial absolute value on ℚ is equivalent to the real one or to the p-adic one for exactly one prime p | grade: DERIVES, from Mathlib's theorem | status: derived; classical (Ostrowski 1916)
+  `structural_exhaustiveness_proved` at SIDE-kernel
+    E :128 M5 at v1.9 | claim: At ξ(s): the count of seven classes, the per-class conditions on a real σ, and Ostrowski's classification, together | grade: DERIVES as a conjunction; of the per-class conditions, C₁ to C₄ are each the equation σ = 1 − σ on a real σ, C₅ is defined as σ − 1/2 = 0 (ENCODES-CONCLUSION), C₆ DERIVES at the level of the model, from a count of active real constraints, and C₇ is by definition (ENCODES-CONCLUSION) | status: derived as stated; its axioms are not in the print of the build at its tag
+    P :232 C5 at v1.9 | claim: The catalogue's three parts together: the count, the per-class conditions, Ostrowski's classification | grade: DERIVES as the conjunction of C2, C4 and C3 | status: derived; its axioms are not in the print of the build at its tag
+  `techne_kernel.SIDE_exclusion` at SIDE-kernel
+    E :123 M1 at v1.9 | claim: The template: if a catalogue covers every instance of a property and no class of it produces the property at x, the property does not hold at x | grade: DERIVES | status: derived; its two hypotheses are the two completeness conditions of the section The Domain Ostrowski
+    P :233 C6 at v1.9 | claim: The exclusion principle: if a catalogue covers every instance of a property and no class of it produces the property at x, the property does not hold at x | grade: DERIVES | status: derived; at ξ(s) its hypothesis that the catalogue covers (`covers_all`, :23) is the syllogism's one premise, compiled in the kernel's form as equivalent to the Hypothesis (C11)
+### (ii) pointers: the entering to this paper 4 ; this paper to the entering 1
+  E -> P, at The Domain Ostrowski: Ostrowski's classification of the places of ℚ, with the theorem of spectral inertness for the interfaces; at the other steps of the specification an argument from classical theorems (*The Instructions in the Specification of ξ(s), Stage by Stage*)
+      beneath, the section of the paper pointed to, BY WORDS SHARED (5: argument, classical, other, steps, theorems): (the head)
+      | :3 *Formerly* The Seven Mechanism Classes of ξ(s).
+      | :5 SIDE Door research laboratory
+      | :7 v5.1, 2026-12-08
+  E -> P, at The Domain Ostrowski: Each of the four formation stages is certified at its own standing: by a theorem for the places of ℚ (Ostrowski) and for the interfaces (*Spectral Inertness of the Product Formula*), and by an argument for the one global step of the transformation stage, for the output stage (from three classical theorems, the vanishing of H¹(ℂ, 𝒪) among them, Cartan's Theorem B in the case of the plane) and for t...
+      beneath, the section of the paper pointed to, BY WORDS SHARED (26: among, argument, cartan's, classical, collection, companion, formation, formula): The Formation
+      | :143 **Statement (Structural Count).**
+      | :144 Under the relation of the Definition, the specification n² → θ → ξ has seven mechanism classes, with formation (n₁, n₂, n₃, n₄) = (2, 3, 2, 0).
+      | :147 *Proof.*
+  E -> P, at Statements with no Lean statement: *The Instructions in the Specification of ξ(s), Stage by Stage*, this collection
+      beneath, the section of the paper pointed to, THE HEAD (no place named, fewer than three words shared): (the head)
+      | :3 *Formerly* The Seven Mechanism Classes of ξ(s).
+      | :5 SIDE Door research laboratory
+      | :7 v5.1, 2026-12-08
+  E -> P, at References (a reference entry): *The Instructions in the Specification of ξ(s), Stage by Stage: Which Structures Bear on the Zeros and the Condition Each Carries*, a companion paper, formerly *The Seven Mechanism Classes of ξ(s)*.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (13: bear, carries, classes, companion, condition, formerly, instructions, mechanism): (the head)
+      | :3 *Formerly* The Seven Mechanism Classes of ξ(s).
+      | :5 SIDE Door research laboratory
+      | :7 v5.1, 2026-12-08
+  P -> E, at The Formation: A completeness theorem, a domain Ostrowski in the term of *Exhaustive Enumeration* (this collection), is in hand for the interfaces and for the places of ℚ.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (7: collection, completeness, domain, interfaces, ostrowski, places, theorem): The Domain Ostrowski
+      | :80 Each application of the method requires a completeness theorem certifying that the enumeration of structural constraints is exhaustive. We call this the *domain Ostrowski*, by analogy with Ostrowski's classification of the places of ℚ.
+      | :82 | Domain | Completeness theorem | What it classifies |
+      | :83 |:---|:---|:---|
+### (iii) terms defined in both glossaries: 5 (the entering defines 13, this paper 14) ; near, for the read: 0
+  ζ(s)  |  ζ(s)
+    E :166 Riemann zeta function
+    P :267 Riemann zeta function
+  ξ(s)  |  ξ(s)
+    E :167 ½ s(s − 1) π^(−s/2) Γ(s/2) ζ(s)
+    P :266 ½ s(s − 1) π^(−s/2) Γ(s/2) ζ(s)
+  σ  |  σ
+    E :169 Real part of s
+    P :269 Real part of s
+  ℚ  |  ℚ
+    E :170 Field of rational numbers
+    P :271 The rationals
+  Γ(s)  |  Γ(s)
+    E :175 Gamma function
+    P :273 Gamma function
+
+## AGAINST *The Silence of Foundations*
+### (i) declarations cited by both: 4 (the entering cites 9, this paper 15)
+  `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula
+    E :130 M7 at v0.47 | claim: The second completeness condition at ξ(s): Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+    P :175 S13 at v0.47 | claim: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+  `SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero` at SIDE-explicit-formula
+    E :131 M8 at v0.47 | claim: The Epstein zeta function of x² + xy + 6y² has a zero off the line | grade: DERIVES | status: derived; the control
+    P :173 S11 at v0.47 | claim: The Epstein zeta function of x² + xy + 6y² has a zero off the line | grade: DERIVES | status: derived; the control
+  `ProductFormula.product_formula_rat` at SIDE-kernel
+    E :127 M4 at v1.9 | claim: For a nonzero rational number q, \|q\|·∏ \|q\|_p = 1 over the primes dividing its numerator or its denominator | grade: DERIVES | status: derived
+    P :166 S5 at v1.9 | claim: For a nonzero rational number q, \|q\|·∏ \|q\|_p = 1 over the primes dividing its numerator or its denominator | grade: DERIVES | status: derived
+  `techne_kernel_voice1.balance_theorem` at SIDE-kernel
+    E :126 M3 at v1.9 | claim: For a prime p and real σ, p^(−σ) = p^(−(1−σ)) exactly when σ = 1/2 | grade: DERIVES | status: derived
+    P :171 S9 at v1.9 | claim: For a prime p and real σ, p^(−σ) = p^(−(1−σ)) exactly when σ = 1/2 | grade: DERIVES | status: derived
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 0
+### (iii) terms defined in both glossaries: 6 (the entering defines 13, this paper 15) ; near, for the read: 0
+  ξ(s)  |  ξ(s)
+    E :167 ½ s(s − 1) π^(−s/2) Γ(s/2) ζ(s)
+    P :205 ½ s(s − 1) π^(−s/2) Γ(s/2) ζ(s)
+  σ  |  σ
+    E :169 Real part of s
+    P :208 Real part of s
+  ℚ  |  ℚ
+    E :170 Field of rational numbers
+    P :209 The rationals
+  ∏_v |x|_v = 1  |  ∏_v |x|_v = 1
+    E :173 Product formula
+    P :206 Product formula (adelic norm constraint)
+  classK  |  classK
+    E :177 the class of test functions of the criterion: even, twice continuously differentiable and of compact support, and of the form h ∗ h̃ with h twice continuously differentiable and of compact support (`classK`, SIDE-explicit-formula, SIDEExplicitFormula/H2Sign.lean :24)
+    P :218 the class of test functions of the criterion: even, twice continuously differentiable, of compact support
+  `h2_sign`  |  `h2_sign`
+    E :178 Weil positivity on classK: the Weil form is nonnegative on every function of classK
+    P :219 Weil positivity on classK: the Weil form is nonnegative on every function of classK
+
+## AGAINST *Spectral Inertness of the Product Formula*
+### (i) declarations cited by both: 3 (the entering cites 9, this paper 9)
+  `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula
+    E :130 M7 at v0.47 | claim: The second completeness condition at ξ(s): Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+    P :136 P8 at v0.47 | claim: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+  `SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero` at SIDE-explicit-formula
+    E :131 M8 at v0.47 | claim: The Epstein zeta function of x² + xy + 6y² has a zero off the line | grade: DERIVES | status: derived; the control
+    P :134 P6 at v0.47 | claim: The Epstein zeta function of x² + xy + 6y² has a zero off the line | grade: DERIVES | status: derived; the control
+  `ProductFormula.product_formula_rat` at SIDE-kernel
+    E :127 M4 at v1.9 | claim: For a nonzero rational number q, \|q\|·∏ \|q\|_p = 1 over the primes dividing its numerator or its denominator | grade: DERIVES | status: derived
+    P :130 P3 at v1.9 | claim: For a nonzero rational number q, \|q\|·∏ \|q\|_p = 1 over the primes dividing its numerator or its denominator | grade: DERIVES | status: derived
+### (ii) pointers: the entering to this paper 4 ; this paper to the entering 0
+  E -> P, at Spectral Inertness: The spectral inertness theorem (*Spectral Inertness of the Product Formula*, this collection) proves that the product formula ∏_v |x|_v = 1 — the global coherence condition holding the places together — is spectrally inert: it builds the integration domain for ξ(s) but introduces no constraint depending on the spectral parameter.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (12: builds, condition, constraint, depending, domain, inert, integration, introduces): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v3.1, 2026-12-04
+      | :7 ---
+  E -> P, at The Domain Ostrowski: Each of the four formation stages is certified at its own standing: by a theorem for the places of ℚ (Ostrowski) and for the interfaces (*Spectral Inertness of the Product Formula*), and by an argument for the one global step of the transformation stage, for the output stage (from three classical theorems, the vanishing of H¹(ℂ, 𝒪) among them, Cartan's Theorem B in the case of the plane) and for t...
+      beneath, the section of the paper pointed to, BY WORDS SHARED (12: among, companion, ostrowski, output, places, ring, specification, stage): Consequences
+      | :65 **Corollary (Three Sources).**
+      | :66 All zero-location constraints in the Tate construction of ξ(s) trace to ℚ's field structure:
+      | :67 **Additive structure** (ℚ, +): Poisson summation produces the functional equation ξ(s) = ξ(1−s).
+  E -> P, at Statements with no Lean statement: classical: Tate 1950; *Spectral Inertness of the Product Formula*, this collection
+      beneath, the section of the paper pointed to, THE HEAD (no place named, fewer than three words shared): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v3.1, 2026-12-04
+      | :7 ---
+  E -> P, at References (a reference entry): *Spectral Inertness of the Product Formula*, a companion paper.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (5: companion, formula, inertness, product, spectral): Consequences
+      | :65 **Corollary (Three Sources).**
+      | :66 All zero-location constraints in the Tate construction of ξ(s) trace to ℚ's field structure:
+      | :67 **Additive structure** (ℚ, +): Poisson summation produces the functional equation ξ(s) = ξ(1−s).
+### (iii) terms defined in both glossaries: 8 (the entering defines 13, this paper 12) ; near, for the read: 0
+  ζ(s)  |  ζ(s)
+    E :166 Riemann zeta function
+    P :170 Riemann zeta function
+  ξ(s)  |  ξ(s)
+    E :167 ½ s(s − 1) π^(−s/2) Γ(s/2) ζ(s)
+    P :169 ½ s(s − 1) Λ(s), Riemann's entire function
+  σ  |  σ
+    E :169 Real part of s
+    P :176 Real part of s
+  ℚ  |  ℚ
+    E :170 Field of rational numbers
+    P :177 Field of rational numbers
+  Φ  |  Φ
+    E :171 Φ(t) = 2 Σ_{n ≥ 1} exp(−π n² t²), the function integrated in the Tate integral
+    P :171 Test function (Schwartz–Bruhat) in the Tate integral
+  C¹_ℚ  |  C¹_ℚ
+    E :172 Norm-one idele class group
+    P :173 Norm-one idele class group
+  ∏_v |x|_v = 1  |  ∏_v |x|_v = 1
+    E :173 Product formula
+    P :174 Product formula
+  Γ(s)  |  Γ(s)
+    E :175 Gamma function
+    P :178 Gamma function
+
+## AGAINST *The Epstein control object at discriminant −23*
+### (i) declarations cited by both: 2 (the entering cites 9, this paper 85)
+  `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula
+    E :130 M7 at v0.47 | claim: The second completeness condition at ξ(s): Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+    P :364 §2 at v0.47 | claim: it is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+  `SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero` at SIDE-explicit-formula
+    E :131 M8 at v0.47 | claim: The Epstein zeta function of x² + xy + 6y² has a zero off the line | grade: DERIVES | status: derived; the control
+    P :397 T3 at v0.47 | claim: a zero of Z off the line | grade: DERIVES | status: derived
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 0
+### (iii) terms defined in both glossaries: 0 (the entering defines 13, this paper 7) ; near, for the read: 0
+
+## AGAINST *The Residue of the Riemann Hypothesis*
+### (i) declarations cited by both: 2 (the entering cites 9, this paper 43)
+  `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula
+    E :130 M7 at v0.47 | claim: The second completeness condition at ξ(s): Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+    P :211 A1 at v0.47 | claim: Weil positivity on classK is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+  `SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero` at SIDE-explicit-formula
+    E :131 M8 at v0.47 | claim: The Epstein zeta function of x² + xy + 6y² has a zero off the line | grade: DERIVES | status: derived; the control
+    P :220 C1 at v0.47 | claim: The control has a zero off the line | grade: DERIVES | status: derived
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 0
+### (iii) terms defined in both glossaries: 1 (the entering defines 13, this paper 9) ; near, for the read: 0
+  classK  |  classK
+    E :177 the class of test functions of the criterion: even, twice continuously differentiable and of compact support, and of the form h ∗ h̃ with h twice continuously differentiable and of compact support (`classK`, SIDE-explicit-formula, SIDEExplicitFormula/H2Sign.lean :24)
+    P :302 the class of test functions on which the criterion is stated
+
+## AGAINST *The Pair {2, 3} and the Seven Quadratic Fields of Conductor Dividing 24*
+### (i) declarations cited by both: 0 (the entering cites 9, this paper 19)
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 0
+### (iii) terms defined in both glossaries: 0 (the entering defines 13, this paper 5) ; near, for the read: 0
+
+## AGAINST *The Unconditional Surround of ξ*
+### (i) declarations cited by both: 4 (the entering cites 9, this paper 53)
+  `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula
+    E :130 M7 at v0.47 | claim: The second completeness condition at ξ(s): Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+    P :155 A1 at v0.47 | claim: Weil positivity on classK is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+  `ProductFormula.product_formula_rat` at SIDE-kernel
+    E :127 M4 at v1.9 | claim: For a nonzero rational number q, \|q\|·∏ \|q\|_p = 1 over the primes dividing its numerator or its denominator | grade: DERIVES | status: derived
+    P :163 F1 at v1.9 | claim: The product formula for every nonzero rational number | grade: DERIVES | status: derived
+  `techne_kernel.SIDE_exclusion` at SIDE-kernel
+    E :123 M1 at v1.9 | claim: The template: if a catalogue covers every instance of a property and no class of it produces the property at x, the property does not hold at x | grade: DERIVES | status: derived; its two hypotheses are the two completeness conditions of the section The Domain Ostrowski
+    P :174 X1 at v1.9 | claim: The exclusion template: coverage, and no class producing at x, give that the property does not hold at x | grade: DERIVES | status: derived, in general form; its two hypotheses are what an exhaustive enumeration supplies; the axioms of `techne_kernel.ExhaustiveCatalogue` are not in the print of the build at its tag
+  `techne_kernel_voice1.balance_theorem` at SIDE-kernel
+    E :126 M3 at v1.9 | claim: For a prime p and real σ, p^(−σ) = p^(−(1−σ)) exactly when σ = 1/2 | grade: DERIVES | status: derived
+    P :165 F3 at v1.9 | claim: For every prime p, p^(−σ) = p^(−(1−σ)) exactly at σ = 1/2 | grade: DERIVES | status: derived; a statement about a real σ
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 0
+### (iii) terms defined in both glossaries: 2 (the entering defines 13, this paper 11) ; near, for the read: 0
+  Φ  |  Φ / the theta kernel
+    E :171 Φ(t) = 2 Σ_{n ≥ 1} exp(−π n² t²), the function integrated in the Tate integral
+    P :250 Φ(t) = Σ_{n ≥ 1} exp(−π n² t) for t > 0
+  classK  |  classK
+    E :177 the class of test functions of the criterion: even, twice continuously differentiable and of compact support, and of the form h ∗ h̃ with h twice continuously differentiable and of compact support (`classK`, SIDE-explicit-formula, SIDEExplicitFormula/H2Sign.lean :24)
+    P :248 the class of test functions on which the criterion is stated
+
+## AGAINST *The Third Identity Element of Arithmetic*
+### (i) declarations cited by both: 2 (the entering cites 9, this paper 16)
+  `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula
+    E :130 M7 at v0.47 | claim: The second completeness condition at ξ(s): Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+    P :198 I8 at v0.47 | claim: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+  `techne_kernel_voice1.balance_theorem` at SIDE-kernel
+    E :126 M3 at v1.9 | claim: For a prime p and real σ, p^(−σ) = p^(−(1−σ)) exactly when σ = 1/2 | grade: DERIVES | status: derived
+    P :189 I1 at v1.9 | claim: For a prime p and real σ, p^(−σ) = p^(−(1−σ)) exactly when σ = 1/2 | grade: DERIVES | status: derived
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 0
+### (iii) terms defined in both glossaries: 3 (the entering defines 13, this paper 11) ; near, for the read: 0
+  ζ(s)  |  ζ(s)
+    E :166 Riemann zeta function
+    P :240 Riemann zeta function
+  ξ(s)  |  ξ(s)
+    E :167 ½ s(s − 1) π^(−s/2) Γ(s/2) ζ(s)
+    P :241 ½ s(s − 1) Λ(s), where Λ(s) = π^(−s/2) Γ(s/2) ζ(s) is the completed zeta function
+  σ  |  σ
+    E :169 Real part of s
+    P :239 Real part of s
+
+## AGAINST *Which Structure Confines the Zeros? The Euler Product, the Class Zeta Functions at Class Numbers 2 and 3, and the Weil Form Beside the Dedekind Zeta*
+### (i) declarations cited by both: 3 (the entering cites 9, this paper 16)
+  `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula
+    E :130 M7 at v0.47 | claim: The second completeness condition at ξ(s): Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+    P :167 E8 at v0.47 | claim: For ζ the same inequality is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+  `SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero` at SIDE-explicit-formula
+    E :131 M8 at v0.47 | claim: The Epstein zeta function of x² + xy + 6y² has a zero off the line | grade: DERIVES | status: derived; the control
+    P :165 E6 at v0.47 | claim: Z_Q0 has a zero off the line | grade: DERIVES | status: derived; for the family, classical (Davenport–Heilbronn 1936; Voronin 1976)
+  `techne_kernel_voice1.balance_theorem` at SIDE-kernel
+    E :126 M3 at v1.9 | claim: For a prime p and real σ, p^(−σ) = p^(−(1−σ)) exactly when σ = 1/2 | grade: DERIVES | status: derived
+    P :170 E11 at v1.9 | claim: For a prime p and real σ, p^(−σ) = p^(−(1−σ)) exactly when σ = 1/2 | grade: DERIVES | status: derived
+### (ii) pointers: the entering to this paper 2 ; this paper to the entering 0
+  E -> P, at Related compiled instances of the template, developed elsewhere: *Which Structure Confines the Zeros?*, this collection
+      beneath, the section of the paper pointed to, THE HEAD (no place named, fewer than three words shared): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v3.1.3, 2026-12-09
+      | :7 ---
+  E -> P, at References (a reference entry): *Which Structure Confines the Zeros?*, a companion paper.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (3: confines, structure, zeros): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v3.1.3, 2026-12-09
+      | :7 ---
+### (iii) terms defined in both glossaries: 3 (the entering defines 13, this paper 9) ; near, for the read: 0
+  ζ(s)  |  ζ(s)
+    E :166 Riemann zeta function
+    P :228 Riemann zeta function
+  ξ(s)  |  ξ(s)
+    E :167 ½ s(s − 1) π^(−s/2) Γ(s/2) ζ(s)
+    P :229 ½ s(s − 1) π^(−s/2) Γ(s/2) ζ(s)
+  σ  |  σ
+    E :169 Real part of s
+    P :230 Real part of s
+
+## (iv) THE CORRECTED CLAIMS (data/b775_claims.txt, 16 claims): the entering paper`s sentences 248, matched 0, claims met 0 ; the needles are the seat`s reading of each claim`s left-hand side, and a second matcher counts the sentences naming its subject alone, not printed
+  (C1) the needles: proof of the riemann hypothesis ; \bproves? the (?:riemann )?hypothesis ; certified premise ; rests on (?:a|one) (?:single )?(?:certified )?premise ; matched 0 ; the subject (\bprov\w*|\bproof\b) named in 25 sentence(s)
+  (C2) the needles: \b(?:route|path|register)s?\b[^.]{0,80}\b(?:closes|closed|reach(?:es)? the (?:critical )?line|places? the zeros) ; matched 0 ; the subject (\broutes?\b|\bpaths?\b|\bregisters?\b) named in 1 sentence(s)
+  (C3) the needles: monoton\w*[^.]{0,120}\bequivalent ; \bequivalent[^.]{0,120}monoton\w* ; matched 0 ; the subject (monoton) named in 0 sentence(s)
+  (C4) the needles: seven (?:mechanism )?classes[^.]{0,160}(?:seven )?(?:quadratic )?fields ; quadratic fields[^.]{0,160}seven (?:mechanism )?classes ; \bone object\b ; \bpair(?:ed|ing)\b[^.]{0,80}\b(?:classes|fields)\b ; matched 0 ; the subject (quadratic fields?|mechanism class) named in 0 sentence(s)
+  (C5) the needles: (?:conservation of spectra|spectral(?:ly)? inert\w*)[^.]{0,160}\b(?:lean|compiled|verified|formali[sz]ed)\b ; \b(?:lean|compiled|verified|formali[sz]ed)\b[^.]{0,160}(?:conservation of spectra|spectral(?:ly)? inert\w*) ; matched 0 ; the subject (conservation of spectra|spectral(?:ly)? inert) named in 7 sentence(s)
+  (C6) the needles: barrier[^.]{0,120}(?:\bZFC\b|formal system|unprovab|cannot be proved|independen) ; (?:\bZFC\b|formal system)[^.]{0,120}barrier ; formal system ; cannot be proved ; unprovab\w* ; matched 0 ; the subject (barrier|\bZFC\b|formal system) named in 1 sentence(s)
+  (C7) the needles: criterion[^.]{0,120}\b(?:prov\w*|refut\w*|fails?)\b[^.]{0,80}\bcontrol ; control[^.]{0,80}\brefut\w* ; matched 0 ; the subject (\bcontrol\b) named in 1 sentence(s)
+  (C8) the needles: \b34\s*(?:to|\u2013|-)\s*60\b ; widths?[^.]{0,60}\b34\b ; matched 0 ; the subject (\bwidths?\b) named in 0 sentence(s)
+  (C9) the needles: li coefficients?[^.]{0,160}\b(?:lean|compiled|derived|finite range|first \d) ; \u03bb_n\s*(?:>|\u2265)\s*0[^.]{0,100}(?:n\s*\u2264|up to|lean) ; matched 0 ; the subject (li coefficient|λ_n) named in 0 sentence(s)
+  (C10) the needles: \b(?:every|all|each) (?:nontrivial )?zeros?[^.]{0,40}\b(?:is|are) (?:proved )?simple ; simplicity[^.]{0,60}\b(?:is proved|proved|established|a theorem|derived)\b ; matched 0 ; the subject (simpl(?:e|icity)) named in 5 sentence(s)
+  (C11) the needles: conductor (?:of|is) 24 ; \bmodulus 24 ; conductor[^.]{0,60}\ball seven ; matched 0 ; the subject (conductor|modulus) named in 0 sentence(s)
+  (C12) the needles: braid group[^.]{0,120}universal ; universal central extension ; matched 0 ; the subject (braid|central extension) named in 0 sentence(s)
+  (C13) the needles: five times ; \bfive tests?\b ; correlation study ; tested[^.]{0,60}known answers ; matched 0 ; the subject (\btests?\b|\btested\b|correlation) named in 2 sentence(s)
+  (C14) the needles: \bone identification ; single identification ; count of (?:the )?classes[^.]{0,80}\b(?:finding|result|theorem) ; \b(?:finding|result)[^.]{0,80}count of (?:the )?classes ; exhaustive catalogue[^.]{0,120}identification ; matched 0 ; the subject (catalogue|identification|count of (?:the )?classes) named in 3 sentence(s)
+  (C15) the needles: finite euler product ; \bno (?:analytic |meromorphic )?continuation ; matched 0 ; the subject (euler product) named in 3 sentence(s)
+  (C16) the needles: fix(?:es|ed)? (?:each|every) point ; \bpointwise\b ; fixes the (?:critical )?line ; matched 0 ; the subject (\bfix(?:es|ed)?\b) named in 0 sentence(s)
+
+### ### **THE SWEEP FOR TEXT EE: PAPERS INSIDE 16 ; (i) DECLARATIONS BOTH CITE 37 ; (ii) POINTERS 19 (THE SECTION BENEATH NAMED 1, BY WORDS SHARED 13, THE HEAD 5) ; (iii) TERMS IN BOTH 31, NEAR 2 ; (iv) SENTENCES MATCHED 0 OF 248, CLAIMS MET 0 OF 16 ; THE ENTERING PAPER`S ROWS REFUSED 0 ; IT DECIDES NOTHING.**
