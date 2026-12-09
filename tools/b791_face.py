@@ -138,7 +138,10 @@ def _kinds(rows):
 # ### it. b785 (the Edit tool, 2026-12-08, before any run, the two banks read by their rows' time and kind alone): REDIR 2 (16:17:25Z,
 # ### 16:57:22Z; events (16), (34)), PLAINGIT 1 (16:50:59Z; events (31)), PIPE 2 (17:04:36Z, 00:57:15Z; events (36), (92)), WLIST 1
 # ### (00:06:48Z; events (90)); LIMIT 1 (20:20:07Z) not above b784's 1
-ABOVE_EVENTS = {'PIPE': ('20', '30'), 'PLAINGIT': ('26',)}
+# ### b791 (the Edit tool, 21:57Z, before any run, the bank read by its rows' time and kind alone): PIPE 4 (events (20), (30), (39), the
+# ### 18:48:16Z row entered by defect (e)), REDIR 2 (events (35), the 18:28:08Z row by defect (d)), WLIST 2 (events (41)), PLAINGIT 1
+# ### (events (26)), READ 1 (defect (c))
+ABOVE_EVENTS = {'PIPE': ('20', '30', '39'), 'PLAINGIT': ('26',), 'REDIR': ('35',), 'WLIST': ('41',)}
 
 def refusals():
     """from the bank (no count kept by hand): the hook's refusals before this lock counted by kind, against b784's bank, and the kinds above
