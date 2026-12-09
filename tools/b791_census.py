@@ -75,12 +75,15 @@ def declarations(text):
     """[(kind, name, first line, last line)] of the top-level declarations, 1-based; a declaration runs to the line before the next
     column-0 item, trailing blank lines dropped. Read on the raw text (its column-0 heads), so a docstring closes the one before. Pure."""
     raw = text.split('\n')
+    # mended forward at the rows' dry ((R401)(2)(w)): a head is matched on the comment-blanked line, so prose inside a comment that
+    # opens with `lemma` or `def` heads nothing; a raw `/-` at column 0 (a docstring or a section comment) still closes the one before
+    code = blank_comments(text).split('\n')
     heads = []
-    for i, l in enumerate(raw, 1):
-        m = DECL.match(l)
+    for i, (l, c) in enumerate(zip(raw, code), 1):
+        m = DECL.match(c)
         if m:
             heads.append((i, m.group(1), m.group(2) or '(anonymous)'))
-        elif BOUNDARY.match(l):
+        elif l.startswith('/-') or BOUNDARY.match(c):
             heads.append((i, None, None))
     out = []
     for k, (i, kind, name) in enumerate(heads):
