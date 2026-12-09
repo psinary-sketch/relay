@@ -56,7 +56,7 @@ FIXES = ()
 # ### standing-a1, standing-a2, standing-c, standing-b1, standing-b3 and the act part RUN, standing-b2a to standing-b2d NOT RUN; in the
 # ### previous act's mode standing-a1, standing-a2 and the act part RUN and the seven others not, that pass moved to the deposit act by
 # ### amendment row 1
-KIND_HEAD = ('LEAN AND NO PAPER by [K27], the (W) list naming a kernel`s files (1 pattern) and no path under day1/, phase1.5/, phase2/ or '
+KIND_HEAD = ('LEAN AND NO PAPER by [K27], the (W) list naming a kernel`s files (2 patterns, the cadence`s show of 23:2xZ on this face`s block file) and no path under day1/, phase1.5/, phase2/ or '
              'internal/ of PLACE-papers, so at the pre-run standing-a1, standing-a2, standing-c, standing-b1, standing-b3 and the act part run '
              'and standing-b2a to standing-b2d, the act-root chain`s four quarters, not, and in the previous act`s mode standing-a1, standing-a2 '
              'and the act part run and the seven others not, not a sitting, that pass moved to the deposit act by amendment row 1')
@@ -65,12 +65,40 @@ KIND_PARTS = ('standing-a1, standing-a2, standing-c, standing-b1, standing-b3 an
 KIND_SHORT = 'LEAN AND NO PAPER by [K27]'
 # ### b791: Component 4's commits from the probes' first mend to this face's tool, each with its step row and its events row; set before the
 # ### first run
-C4_REST = None
-# ### b791: the arms failing at the pre-run on real state, declared by name before the lock, each with its reason, set by hand from b791's
-# ### probes and `tools/standing/prelock.py print b791`; NEWLY the print's list by name
-DECLARED = None
-DECLARED_LINES = None
-NEWLY = None
+C4_REST = ('relay e8d5891b -- this face`s block file and tool, the refusals` events (39) to (41) and defects (p), (q) (21:56:57Z); the probes '
+           'of standing-c, standing-b1, standing-b3 and the act part, each moved by the harness at its limit and read at its notification '
+           '(events (42)); relay a81d4645 -- the act module mended as defect (r), eight arms set to b791`s banks, three worklist constants named '
+           'LEFT EMPTY by their clauses (23:13:31Z); the four chain quarters banked NOT RUN IN THE MODE; step [1], the four standing figures, '
+           'CORRESPONDENCE 0 ; README 0 ; PARTNERS 0 ; PINS 0 (23:20:47Z); relay fa8be6ca -- their bank and the touch read`s rows (15), (17) and '
+           '(22) read again before the lock (23:21:31Z); the act part and standing-a2 probed again, the act part failing b785`s thirteen and '
+           'standing-a2 the arms named below (events (43)); and each commit after it to this face`s writing -- this constant set, the step '
+           'rows -- each in the field above and on its step row (data/b791_steps.json) with its events row.')
+# ### b791 (the Edit tool, 23:5xZ, from b791's probes and prelock.compare('b791', 'b785'), read only): the arms failing at the probes on
+# ### real state, each with its reason, b785's declared list carried where its reason stands at b791, and G-RULE-SUITE-PART-CALLS (defect
+# ### (s)); NEWLY the eleven newly failing against b785's pre-run lists, the last pre-run an act banked, b786 to b790 closing by their
+# ### record closes with none
+DECLARED = ('G-AXIOM-CLAIM', 'G-RULE-RECUT-QUOTE', 'G-NO-SORRY-MAIN', 'G-PUSHOUT-COMMITTED', 'G-LISTINGS-BEFORE-CLAUSES', 'G-ACT-CURRENT',
+            'G-PP-SCOPE', 'G-ROWGEN-STEPZERO', 'G-PRIOR-CLOSED-PUSHED', 'G-RULE-CLOSING-DRY', 'G-RESEARCH-REPRODUCES', 'G-ACTROOT-VERIFY',
+            'G-RULE-SUITE-PART-CALLS')
+DECLARED_LINES = (
+    "### `G-AXIOM-CLAIM` reads 0 claims (tools/axiom_claim.py at standing-a1: CONTRADICTED 0, UNVERIFIABLE 0, VERIFIED 0, UNBOUND 0, MENTION 0; data/b791_probe_standing-a1.txt :24); its predicate asks at least one row as well as none CONTRADICTED, so it fails on the empty reading, not on a contradiction; this act reads each new statement`s axioms from the prints at its tag (data/b791_axiom_prints.txt: 31 names, each within [propext, Classical.choice, Quot.sound]), a bank the tool does not read; tools/axiom_claim.py outside (W), carried as b774, b775, b783 and b785 declared it (tools/b785_face.py).",
+    "### `G-RULE-RECUT-QUOTE` counts every data/b<act>_*cut.txt as a cut bank of a paper`s re-cut and wants a quotation-search bank for each; it reads \"acts with more cut banks than searches [757, 774, 783, 785]\" (the probe of standing-a2), the four b785 declared; this act writes no cut bank and no paper ((R401)(14)); neither the pattern nor a pushed bank is changed.",
+    "### `G-NO-SORRY-MAIN` reads 23 kernels, pairs unequal 0, sorry in code 15 (data/b791_probe_standing-a1.txt :21, :23), each a file of SIDE-explicit-formula`s SIDEExplicitFormula/C2Field/ folder, the fifteen b773 to b785 declared on their faces. This act moved SIDE-explicit-formula`s main by fast-forward to a0202fa4, its new file Family.lean built with no sorry (data/b791_dispatch_rows.json, run 48385931807), and wrote no file of the C2Field folder, so the count stands at 15.",
+    "### `G-PUSHOUT-COMMITTED` wants b790`s closing push capture, data/b790_relay_push-b790-closing_push_out.txt, as the step-zero commit`s one file; b790 wrote its closing push into its pre-root capture, data/b790_relay_push-b790-preroot_push_out.txt, and that capture rides in a29db215, the commit of b790`s two leftovers before this act`s opening row, beside b790`s address-scan bank, so the arm fails at the probe and at the pre-run, as b774, b775, b783 and b785 declared it; no pushed commit is rewritten ((R401)(14)), the arm named as found and not loosened.",
+    "### `G-LISTINGS-BEFORE-CLAUSES` wants the `--merged` listing in the capture before the act`s opening row and the step-zero bank naming it; b791 lists no branch by --merged before its opening row, and data/b791_stepzero.txt carries its deletes row (:13, NONE NAMED, NONE MADE, the deletes of (2)(t) after the citation check) and no listing row, so the arm fails (the act part`s probe), as b773 to b785 did; the step-zero bank is not given a listing row after the fact.",
+    "### `G-ACT-CURRENT` wants data/act_current.json committed alone at step zero; b791`s opening row 3837a53c carries seventeen files, data/act_current.json with the files laid beside it so that no tool of the act ran before its first commit, as b773 to b785`s opening rows did, so the arm fails (the act part`s probe) and at the pre-run, as b783 and b785 declared it; the opening row is not rewritten and no push is forced ((R401)(14)).",
+    "### `G-PP-SCOPE` wants the papers` changed files on main since the pre-act head 46868c9c within the act`s list, FINDINGS.md among them; the changed files read OPEN_TRAILS.md alone, 1 within the allowed 5 (the probe of standing-a2), and FINDINGS.md takes the entry at the record, after the pre-run, so the arm fails at the probe and at the pre-run, as b783 and b785 declared it; it reads true at the closing`s pre-push suite, after the entry.",
+    "### `G-ROWGEN-STEPZERO` wants the rowgen route`s step-zero bank, data/b791_rowgen_stepzero.txt; the route was not run at b791`s step zero, as at b776 to b790, and no clause of (R401) orders it; the act`s ledger write was made at 6d765113, so the route is not run after its step to pass the arm, and the arm fails (the act part`s probe), as at b785`s pre-run.",
+    "### `G-PRIOR-CLOSED-PUSHED` wants b790`s trail record on OPEN_TRAILS in the form every head takes, \"### b790 -- lane two\", and b790`s root in the chain; b790 closed at relay 14218a99 with its root 97af5aa3 chained from 77a9bcdf (data/act_roots.txt, its last line), and OPEN_TRAILS holds no trail head of b776 to b790, the last b775`s, so the arm reads the record as it stands and fails (the probe of standing-a2), as at b783`s and b785`s pre-runs; no trail head is written for an earlier act at this act.",
+    "### `G-RULE-CLOSING-DRY` reads the gate banks from b675 and wants each act`s closing dry-run step CLEAN; it reads 116, failing 13, b776 to b782, b784 and b786 to b790, each closing by its record close with no closing dry-run step (the probe of standing-a2 :34), this act`s not yet required, its gate at step [5]; the thirteen acts` pushed banks are not rewritten.",
+    "### `G-RESEARCH-REPRODUCES` wants tools/research/reproduce.py`s full run banked this act, one row per instrument I-41 to I-108; (R401)(14) reads \"Nothing is computed at a zero and no registration is made\", the hold b785 read in (R395)(15), and the run reproduces sixty-eight research instruments, so it is not run at this act and no bank of it stands, the arm failing (the probe of standing-a2); the hold is read as written, no instrument run by another route and the arm not loosened (NOT SCORABLE by the order).",
+    "### `G-ACTROOT-VERIFY` wants the acts recomputed at commit equal to tools/act_close.py act_figures` range; data/act_roots.txt holds no b770 row (b770 entered by route (ii)), and this act`s root is a close step after the pre-run: the acts read b659 to b769 and b771 to b790, each AGREE, the boundary`s two lines equal, b791`s read None, and the first half b624 to b658 not recomputed at this act`s kind by [K27] (data/b791_probe_standing-b3.txt :15-:18), so the arm fails at the probe, as b774 to b785 declared it for b770; data/act_roots.txt is not rewritten.",
+    "### `G-RULE-SUITE-PART-CALLS` reads every suite part and combine call of the act and wants each its own message; it reads 18 calls, carrying more than one NONE, one message shared, 2026-12-09T23:15:01.224Z (the probe of standing-a2): the seat sent the probes of standing-b2b, standing-b2c and standing-b2d, each NOT RUN IN THE MODE at this act`s kind and writing its banks from the cadence alone, as three calls of one message (data/b791_defects.txt (s)); the transcript is not rewritten and the arm is not loosened, so it fails at the pre-run and at the closing`s pre-push suite, named here as found.",
+    "### The four figure arms and `G-SISTER-PINS` pass at this act`s probe of standing-c (data/b791_probe_standing-c.txt, 5 of 5): CORRESPONDENCE 0, README 0, PARTNERS 0, PINS 0 at this act`s step [1] (data/b791_standing_figures.txt), against b790`s none banked.",
+    "### An arm failing at step [7] on real state beyond these is printed with its time in the closing message and appended to the post-seal events bank for the next corrigendum, not a letter ((R374)(5) [K10], standing).",
+)
+NEWLY = ('G-ARMS-DECLARED-EQ-RUN', 'G-CLOSING-DRY-STEP', 'G-DRY-STEP-CLEAN', 'G-GUARD-HELD', 'G-LOCKGATE-EIGHT', 'G-ROOTDRY-READY',
+         'G-RULE-SCORES-BEFORE-SEAL', 'G-RULE-SUITE-PART-CALLS', 'G-SEAL-VERIFIES', 'G-SEALED-AFTER-COMPONENTS', 'G-WRITELIST-MIRROR-STATE')
 
 def shift(s):
     return PAT.sub(lambda m: MAP.get(m.group(0), m.group(0)), s)
