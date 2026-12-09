@@ -1,0 +1,89 @@
+b791 -- THE PLAN AND ITS PRICE FOR W-ORD-ZQ-FAMILY, (R401)(4)(d): WRITTEN BY tools/b791_plan.py FROM ITS BANKS; NOTHING OF THE BUILD BEGUN. Pins read: SIDE-explicit-formula v0.49 (6bd94cbf) and the act`s branch push-b791-family at a0202fa4; Mathlib de5ce8a9a66a (the kernel`s pin, data/b791_design_points.txt :53). No lean on this host; every module read at the tag by git, the statement built by dispatch.
+
+## (1) THE TARGETS
+  THE STATEMENT, COMPILED AT THIS ACT AS A DEFINITION (SIDEExplicitFormula/Schema/ZQ/Family.lean, 227 lines, at a0202fa4):
+    def SIDEExplicitFormula.Schema.ZQFamily.FamilyStatement : Prop := ∀ Q : BinForm, FamilyBody Q
+    FamilyBody Q: ∃ zq Z, FamContinuation Q zq ∧ FamZeros zq Z ∧ (∃ A₀, famHCount Z A₀) ∧ (famR Q 1 ≠ 0 → ∃ c, (∃ σ₁, the logarithmic derivative`s series on σ₁ ≤ Re s) ∧ FamExplicitFormula Q Z c)
+    theorem familyBody_control : FamilyBody control   -- at (1, 1, 6), from the theorems at v0.49; proved at no other form
+  THE BUILD`S TARGETS, ONE PER TIER, EACH A THEOREM OVER THE COMPILED DEFINITION (names the plan`s; none written at this act):
+    family_tier1 : ∀ Q : BinForm, Q.a = 1 → Q.b = 1 → FamilyBody Q          (Tier 1: x² + xy + cy², c ≥ 1, D = 1 − 4c; the control c = 6, the order`s −31 and −55 at c = 8 and c = 14)
+    family_tier2 : ∀ Q : BinForm, Q.a = 1 → Q.b = 0 → FamilyBody Q          (Tier 2: x² + cy², c ≥ 1, D = −4c)
+    family_all   : FamilyStatement                                          (Tier 3: every form (a, b, c))
+  The order`s sentence stands until a target compiles: no sentence says the count and the explicit formula hold for every zeta function of a positive definite binary form.
+
+## (2) THE THREE DESIGN POINTS, EACH ANSWERED IN ONE SENTENCE BESIDE THE PRINTED READ IT RESTS ON
+  ONE: The statement of record is the explicit formula for the forms that represent 1, with the count for every form, written as the hypothesis famR Q 1 ≠ 0 on the logarithmic derivative and the explicit formula alone, since the recursion for the coefficients divides by r_Q(1). [data/b791_design_points.txt :13 YIELD 8 declarations, 169 lines ; :18 the seat`s grounds naming r_Q(1) YIELD 3]
+  TWO: The strip is carried as a half-plane that depends on the form, the configuration`s two numbers replaced by a parameter (FamConfig, 1 − edge < Re ρ < edge, and the logarithmic derivative on some σ₁ ≤ Re s), since the bound Z_Q(3/2) < 4 is a fact of the control alone. [:32 the Wide directory`s readers of the strip`s two numbers, YIELD 10 declarations ; :33 every reader of a strip field, YIELD 17 lines]
+  THREE: Every tier rests on kernels found at the pin: Tier 1 the even kernel at the shift n/2 and its inversion, Tier 2 the even kernel at the shift 0, Tier 3 the even kernel at the shift nb/(2a) (the inversion stands for every shift in UnitAddCircle) with the two-variable theta`s inversion at a complex argument for the second sum; no theta of a general quadratic form stands at the pin, and none is needed. [:55 the inversion, YIELD 1 -- Mathlib/NumberTheory/LSeries/HurwitzZetaEven.lean:132 ; :59 the two-variable inversion, YIELD 1 -- Mathlib/NumberTheory/ModularForms/JacobiTheta/TwoVariable.lean:465 ; :60 a general form`s theta, YIELD 0 ; :61 THE POSITIVE CONTROL: 4 of 4 names Theta.lean calls found at the pin -- AS WANTED]
+  NO POINT IS LEFT FOR THE BUILD`S OPENING STEP: each is answered from the kernel as it stands and the pin`s Mathlib.
+
+## (3) THE RATES, BANKED: THE FOUR ACTS THAT BUILT THE CONTROL`S MODULES (their step rows first to last, their dispatch rows; lines from the census foot)
+  act   modules                                           lines    hours   dispatches   lines/hour   lines/dispatch
+  b730  Lattice, Theta, FEPair, Continuation                835     5.04        6            166          139
+  b731  Bound, LogDeriv, Zeros                             1126     4.28        4            263          282
+  b733  Growth, Count                                       883     4.77        5            185          177
+  b735  EF/Xi, EF/Lines, EF/Heights, EF/Contour, EF/Land   1949     6.38       11            305          177
+  THE RANGES: 166-305 lines an hour ; 139-282 lines a dispatch. THE CLOSE: 3.49 h, the Lean close of b785 (data/b791_price.json close_lean).
+  THE ACT`S CEILING: an act inside ten hours with its close holds at most 1078 lines at the slower rate ((10 − 3.49) h x 166 lines an hour).
+  Each of the four acts had a compiled control to follow; the family`s build has the control itself to follow, and the rates are read as its floor and ceiling, not as a bound.
+
+## (4) THE SEAT`S FACTORS, UNMEASURED (lines the build writes per census line of each class)
+  TIER 1, from v0.49: FORM-FREE 0 (carried as it stands) ; BY THE DISCRIMINANT 1.0 (written again, the form a parameter) ; BY THE FORM`S SHAPE 1.0 (a = 1 and b = 1 kept, c a parameter, r_Q(1) a parameter: 2, or 6 at c = 1) ; BY A BOUND AT −23 1.5 where the group proves the bound (the half-plane σ_Q, Σ_{n≥2} r_Q(n) n^(−σ_Q) < r_Q(1), a new proof in c) and 1.0 where it only reads the strip ; OUTSIDE 0.5 (headers and imports anew).
+  TIER 2, the increment over Tier 1, in the groups whose proofs rest on the form (1, 2, 4, 5, 6, 9): BY THE FORM`S SHAPE 1.0 and BY A BOUND AT −23 1.0 (b = 0: the square m² + cn², no character, the shift 0); the other groups carried.
+  TIER 3, the increment over Tiers 1 and 2, in the same groups: BY THE FORM`S SHAPE 2.0 and BY A BOUND AT −23 2.0 (the shift nb/(2a), the scale a, the second sum by the two-variable inversion).
+
+## (5) THE ROUTE PER GROUP, EACH TIER APART: ITS MODULES, ITS CENSUS LINES BY CLASS, ITS LINES AND DISPATCHES (the seat`s; dispatches at 139-282 lines each)
+  group                                          census  FF   DISC  SHAPE  BOUND  OUT   | Tier 1 lines disp | Tier 2 lines disp | Tier 3 lines disp
+  1 the lattice and convergence                    252    8    72    115      0   57   |      216  1-2     |      115  1-1     |      230  1-2
+      modules: ZQ/Lattice.lean ; proofs rest on the form
+  2 the theta inversion                            148    9    20     78      0   41   |      118  1-1     |       78  1-1     |      156  1-2
+      modules: ZQ/Theta.lean ; proofs rest on the form
+  3 the continuation                               435    5   333      0      0   97   |      382  2-3     |        0  0-0     |        0  0-0
+      modules: ZQ/FEPair.lean, ZQ/Continuation.lean ; reads the strip and the coefficients through the parameters, carried after Tier 1
+  4 the real axis                                   54    0     0     28      0   26   |       41  1-1     |       28  1-1     |       56  1-1
+      modules: ZQ/RealAxis.lean ; proofs rest on the form
+  5 growth                                         529  129   270     51      1   78   |      362  2-3     |       52  1-1     |      104  1-1
+      modules: ZQ/Growth.lean ; proofs rest on the form
+  6 the bound and the half-plane with no zero      379  113    23     58    116   69   |      290  2-3     |      174  1-2     |      348  2-3
+      modules: ZQ/Bound.lean ; proofs rest on the form
+  7 the zeros                                      340   17   177      0     67   79   |      284  2-3     |        0  0-0     |        0  0-0
+      modules: ZQ/Zeros.lean ; reads the strip and the coefficients through the parameters, carried after Tier 1
+  8 the count                                      354   64    50      0    180   60   |      260  1-2     |        0  0-0     |        0  0-0
+      modules: ZQ/Count.lean ; reads the strip and the coefficients through the parameters, carried after Tier 1
+  9 the logarithmic derivative                     407   54    88    108     79   78   |      354  2-3     |      187  1-2     |      374  2-3
+      modules: ZQ/LogDeriv.lean ; proofs rest on the form
+  10 the explicit formula`s contour chain         1949  255   878      0    482  334   |     1527 6-11     |        0  0-0     |        0  0-0
+      modules: ZQ/EF/Xi.lean, ZQ/EF/Landau.lean, ZQ/EF/Heights.lean, ZQ/EF/Contour.lean, ZQ/EF/Lines.lean, ZQ/EF/FullLine.lean, ZQ/EF/ZeroSum.lean, ZQ/EF/Main.lean ; reads the strip and the coefficients through the parameters, carried after Tier 1
+  THE STATEMENT`S OWN MODULE, Schema/EpsteinZQ.lean (census 169 lines, :650 of the census), is written for the family at this act as Schema/ZQ/Family.lean (227 lines) and is in no group.
+  ROUTE BY GROUP: 1 the box and the Gaussian sum with the form`s coefficients ; 2 the sum in m by the even kernel at the form`s shift and its inversion, then the sum in n ; 3 the FE pair and the continuation with the base 2π/√|D| ; 4 no real zero beyond 1, from the form`s least value ; 5 the lower bound on the right half-plane from r_Q(1) ; 6 the half-plane σ_Q in place of Z_Q(3/2) < 4 ; 7 the zeros as a FamConfig at edge σ_Q ; 8 the halving over the family`s configuration and the count ; 9 the recursion from r_Q(1) and the series on σ₁ ≤ Re s ; 10 the completed function, Landau, the good heights, the rectangle, the lines and the zero sum, at the form`s base.
+
+## (6) THE CUT INTO ACTS, EACH ONE TIER, NONE PAST 1078 LINES (inside ten hours with its close at the slower rate)
+  act    tier  groups                                                                     lines   dispatches   hours with close (fast-slow)
+  T1-a   1     groups 1, 2, 3, 4                                                             756   3-6          6.0-8.1 INSIDE 10 h
+  T1-b   1     groups 5, 6, 9                                                               1004   4-8          6.8-9.6 INSIDE 10 h
+  T1-c   1     groups 7, 8                                                                   544   2-4          5.3-6.8 INSIDE 10 h
+  T1-d   1     groups 10a                                                                    907   4-7          6.5-9.0 INSIDE 10 h
+  T1-e   1     groups 10b                                                                    620   3-5          5.5-7.2 INSIDE 10 h
+  T2     2     groups 1, 2, 4, 5, 6, 9                                                       634   3-5          5.6-7.3 INSIDE 10 h
+  T3-a   3     groups 1, 2, 4                                                                442   2-4          4.9-6.2 INSIDE 10 h
+  T3-b   3     groups 5, 6, 9                                                                826   3-6          6.2-8.5 INSIDE 10 h
+  THE OPENING ACT: T1-a, Tier 1`s lattice, theta inversion, continuation and real axis, delivering family_tier1`s FamContinuation for every Tier 1 form.
+
+## (7) THE ACT THAT DELIVERS A STATEMENT THE COMPUTING SEAT`S TOOL FOR A GENERAL MEMBER CAN REST ON
+  T1-c: the zeros as a configuration and the local count for every Tier 1 form (FamContinuation, FamZeros, famHCount over x² + xy + cy²), the count a tool listing a general member`s zeros rests on; T1-e completes the body with the logarithmic derivative and the explicit formula for every Tier 1 form, each of which represents 1.
+
+## (8) BOTH SUMS, WITH THE NAVIGATOR`S FIGURE BESIDE (OPEN_TRAILS :17716, a seen figure, printed as a control)
+  TIER 1: 3832 lines, 14-28 dispatches, 12.5-23.1 hours of building before the closes, 5 acts.
+  THE THREE TIERS TOGETHER: 5734 lines (Tier 1 3832, Tier 2 634, Tier 3 1268), 21-42 dispatches, 8 acts.
+  THE NAVIGATOR`S FIGURE: 8000 lines. The plan`s three tiers read BELOW it by 2266 lines.
+  WHAT THE SUMS REST ON: the census`s lines (measured), the four acts` rates (banked) and the factors of (4) (the seat`s, unmeasured). A Tier 3 route by reduction, every form representing 1 being equivalent to one of Tiers 1 and 2, would move the explicit formula`s cost out of Tier 3 and leave it the continuation, the zeros and the count; it is not priced here.
+
+## (9) THE STATEMENT`S OUTCOME AT THIS ACT, (R401)(4)(c), BY [P](7)
+  dispatch 1: family at a0202fa4, run 48385931807, the restore on, 2026-12-09T19:26:33Z
+  read 1: run 48385931807, build exit 0, verdict KERNEL, sorry warnings 0 ; the print step importing the one module and stopped at 100 unknown names outside it, the act`s 31 names unprinted there (the prints are (6)`s)
+  dispatch 2: printsEF at a0202fa4, run 48388098450, the restore on, 2026-12-09T19:37:30Z
+  read 2: run 48388098450, build exit 0, verdict KERNEL, sorry warnings 0 ; axiom lines 2273, within the standard three 2273, outside 0
+  "The statement of the family`s theorem is compiled as a definition, and it holds at the control by the theorems already at the tag; it is proved at no other form."
+  Its prints at the tag are (R401)(6)`s, read in data/b791_dispatch_rows.json from the run of printsEF.
+
+### ### **THE PLAN: THE STATEMENT COMPILED WITH ITS INSTANCE ; THREE DESIGN POINTS ANSWERED, NONE LEFT FOR AN OPENING STEP ; TEN GROUPS, THREE TIERS ; 8 ACTS, THE OPENING ACT T1-a ; TIER 1 3832 LINES ; THE THREE TIERS 5734 LINES ; THE NAVIGATOR`S 8000 BESIDE ; NOTHING OF THE BUILD BEGUN**
