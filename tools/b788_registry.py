@@ -171,7 +171,10 @@ def run(mode):
             tl, tn, ts, fm_ok = title_line(i, new, text or '', stext or '')
             case(tn and ts and tn != ts and fm_ok, '[%d] (5)(i): the title at the edition`s head differs from the source`s, its former title read%s' % (
                 i, ' from the edition`s *Formerly* line' if i == 1 else ''))
-            trows.append((new, rid, tn, (' (formerly: %s)' % ts) if i == 1 else ''))
+            # ### b788: the row's former title is the edition's own *Formerly* line (part 2's key T-EPS-01), not the source's head, which
+            # ### reads it in lower case; the dry of 03:11:38Z printed the source's form, mended before the write
+            fl = [l for l in (text or '').split(NL)[:8] if l.startswith('*Formerly* ')]
+            trows.append((new, rid, tn, (' (formerly: %s)' % fl[0][len('*Formerly* '):].rstrip('.')) if i == 1 and fl else ''))
         blocks.append(reg_block(i, src, new, rid, ln, rc_, text or '', ek, tl))
         recs.append(dict(n=i, source=src, edition=new, id=rid, row=ln, version=ver, keys=na))
     case(all(LG.at_head(f, 'HEAD~1') == LG.at_head(f) and LG.at_head(f) is not None for f in KEEP),
