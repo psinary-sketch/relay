@@ -861,7 +861,14 @@ def runner_ok(S):
     first = [r['ts'] for r in rows if '%s_checks_postpush' % PREV in r['cmd'] and '--combine' in r['cmd']] \
         or [s_['at'] for s_ in (json.loads(rdn('%s_steps.json' % PREV)).get('rows') or []) if s_.get('phase') == 'seal'][-1:] \
         or [s_['at'] for s_ in (json.loads(rdn('%s_steps.json' % PREV)).get('rows') or []) if s_.get('phase') == 'pre-root'][:1] \
-        or [s_['at'] for s_ in (json.loads(rdn('%s_steps.json' % PREV)).get('rows') or []) if s_.get('phase') == 'root'][:1]
+        or [s_['at'] for s_ in (json.loads(rdn('%s_steps.json' % PREV)).get('rows') or []) if s_.get('phase') == 'root'][:1] \
+        or [x_ for x_ in [json.loads(rdn('%s_act_root.json' % PREV)).get('at')] if x_]   # ### b791 (below)
+    # ### b791, Component 4 (the Edit tool, 2026-12-09, standing-a1's probe of 20:06:07Z refusing here, nothing read): b790 closed by its
+    # ### record close with no lock, seal or suite, and committed its root (relay 143bfcdc, 16:40:33Z) and its closing page (14218a99) under
+    # ### the phase `component 4` -- its step bank's 30 rows: step zero 9, components 1 to 4 20, closing 1 (b791's own step-zero commit of
+    # ### b790's leftovers, 18:14:11Z) -- so no seal, pre-root or root row stands. Where none stands, the window opens at the previous act's
+    # ### root bank's own time (data/b790_act_root.json `at`, 16:39:45Z), so that b790's root and closing steps are among the commands read;
+    # ### the four readings before it kept in their order
     if not first:
         sys.exit('### THE PREVIOUS ACT`S POST-PUSH COMBINE IS NOT IN ITS SESSION`S CAPTURE AND ITS STEP BANK HOLDS NO SEAL, PRE-ROOT OR ROOT ROW -- NOTHING READ')
 #⟪END⟫
