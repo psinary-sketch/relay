@@ -695,7 +695,7 @@ def next_line(pp=PP, act=NEXT_ACT, text=None):
 ACT_CURRENT = 'data/act_current.json'
 STANDING_DIR = 'tools/standing'         # ### the standing close toolset, versioned by tools/standing/VERSION, at v1.5.0 entering this act
 STANDING_COMMIT = 'd973955897'          # ### standing clauses v9 (b723's Component 1), binding this act whole (carried name)
-ACT_CURRENT_COMMIT = None         # ### data/act_current.json for b791 committed through the one-call tool, the scan in the call; its row the act's opening row
+ACT_CURRENT_COMMIT = '3837a53c8ed2e2044c328690629d67b6703ce9f1'   # ### b791 step zero: the opening row (step 1, 18:22:30Z), set at the citation sections' write;       data/act_current.json for b791 committed through the one-call tool, the scan in the call; its row the act's opening row
 STEPZERO = 'a29db21500936f7ce422f7f0019624259f1faa6a'   # ### b790's push capture with its closing push appended and data/b790_address_scan_commits.txt's last append, committed at b791's step zero by (R401)(1) after the chain read and before any bank of b791 (relay a29db215, b790's closing phase, its step row 30); that commit's own scan append and b790's step row ride with the opening row
 # ### b766: b765's carried files, each committed alone through the one-call tool ((R376)(3)), in the order made: (commit, step, the files);
 # ### tools/mirror_prevbuild.json NOT CARRIED: its working bytes equal HEAD's (git status, 06:56Z), so no add and no commit; b765's eight
