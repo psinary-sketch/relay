@@ -700,6 +700,7 @@ def closing(mode):
           '  the per-commit scans (data/b789_address_scan_commits.txt): %d rows, %d with a count above 0' % (
               len(percommit), sum(1 for x in percommit if any(int(v) for v in x))),
           '  the ferry and identifier scans over every bank (data/b789_close_scans.txt, its foot): %s' % (sc['verdict'] if sc else 'ABSENT'),
+          '  THE HIT RULED BY THE READER (data/b789_events.txt (37), data/b789_defects.txt (l)): data/b789_defects.txt :11 col 336, a banned stem in defect (e)`s own prose, the word in its plain sense in the seat`s row on its matcher, no claim of the record and no term of a paper ; A STRING, NOT A FAULT ; the row stands at its pushed bytes, a pushed bank taking appends alone',
           '  the same scans over the %d banks written or changed since that bank: ferry hits %d ; identifier kinds %d banks ; host forms %d ; profile name %d ; profile paths %d%s' % (
               len(arows), len(ahits), sum(1 for r in arows if r['kinds']), sum(r['host'] for r in arows), sum(r['profile'] for r in arows),
               sum(r['ppath'] for r in arows), (' -- ' + '; '.join('%s :%d col %d %s' % h for h in ahits)) if ahits else '')]
