@@ -1069,7 +1069,8 @@ GENS = (('the price table', 'tools/b791_price.py', ('cf724dbe', '07d3730c'), 'da
         ('the design points', 'tools/b791_design.py', ('28a3bd06', '8659ac28'), 'data/b791_design_points.txt', '2b31f642'),
         ('the dispatch tool`s controls', 'tools/b791_controls.py', ('5dffdb73', 'e83a3530'), 'data/b791_controls_control.txt', '2c07556e'),
         ('the plan and its price', 'tools/b791_plan.py', ('f2278597', '64dd429b', 'a28634eb'), 'data/b791_family_plan.txt', '8c3c8a16'),
-        ('the ledger lines', 'tools/b791_ledgers.py', ('20e4284e', '9ccf8060'), 'data/b791_ledgers.txt', '0c42ba36'))
+        ('the ledger lines', 'tools/b791_ledgers.py', ('20e4284e', '9ccf8060'), 'data/b791_ledgers.txt', '0c42ba36'),
+        ('the prints', 'tools/b791_prints.py', ('00d18c2c',), 'data/b791_axiom_prints.txt', '3e1c8017'))
 # ### b785, Component 5 (the Edit tool, 2026-12-07, before the lock): each tool's commits and its bank's last commit read by git log -- path
 # ### (scratch gens785.py, read only, 22:2xZ); the dispatch tool's controls bank and its dispatch rows each rode with two of the tool's repairs
 # ### (d2ae2c82, fcb56cd1), so their rows read as they stand; the closing-line tool and the ceiling tool appended as made
@@ -2283,7 +2284,7 @@ MAX_DISPATCHES_B756 = 0    # ### b756's: no runner dispatch
 MAX_C2, MAX_KEIPER = 0, 0
 EF_DIR = 'D:/SIDE-explicit-formula'
 EF_BASE = 'f1bb361f701d65d871628f93dc972f607d9bd839'   # ### b775 step zero: SIDE-explicit-formula's main entering the act, b774's v0.47 (local refs 11:35:17Z: main, origin/main and v0.47 all f1bb361f); this act writes no kernel ((11), N4)
-EF_BASE = '3ab82ec1e7b8c3e24effb855eb6e5a24b44f3a8e'   # ### b785, Component 5 (the Edit tool, 2026-12-07): SIDE-explicit-formula's main entering the act, b783's v0.48 (data/b785_kernel_bases.json), where b775's f1bb361f stood under b785's name
+EF_BASE = '6bd94cbfce87548ff08d092ee2faef855ca46d5b'   # ### b791, Component 4 (defect (m)): SIDE-explicit-formula's main entering b791, v0.49's commit; the carry had left b785's 3ab82ec1   # ### b785, Component 5 (the Edit tool, 2026-12-07): SIDE-explicit-formula's main entering the act, b783's v0.48 (data/b785_kernel_bases.json), where b775's f1bb361f stood under b785's name
 EF_BASE_B771 = 'ffefddc61b05fcca089ff20cc8cd2f103dd0a5f1'   # ### b771 step zero: SIDE-explicit-formula's main entering the act, v0.46 (wlfacts771.py, 02:27:07Z: main ffefddc6 equal to origin/main), kept beside
 EF_BASE_B770 = 'ffefddc61b05fcca089ff20cc8cd2f103dd0a5f1'   # ### b770 step zero: SIDE-explicit-formula's main entering the act, b768's v0.46 (wlfacts770.py: main ffefddc6 equal to origin/main)
 EF_BASE_B769 = 'ffefddc61b05fcca089ff20cc8cd2f103dd0a5f1'   # ### b769 step zero: SIDE-explicit-formula's main entering the act, b768's v0.46 (wlfacts769.py, 17:38:32Z: main ffefddc6 equal to origin/main)
