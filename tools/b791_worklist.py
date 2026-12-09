@@ -773,7 +773,7 @@ NEW_TOOLS = tuple('standing/' + f for f in STANDING_FILES)   # ### the standing 
 FOLD_FILES = tuple(sorted('standing/fold/' + f for f in os.listdir(os.path.join(ROOT, 'tools', 'standing', 'fold')) if f.endswith('.tpl')
                           and f != 'report.tpl')) + ('acts/b791.py',)
 NEW_TOOLS = NEW_TOOLS + FOLD_FILES
-STANDING_VERSION = 'v1.40.9'            # ### entering; (R401)(2) orders the kernel route for b791 in SIDE-explicit-formula as b785 ordered it, a standing repair with its control at step zero; set at the close
+STANDING_VERSION = 'v1.40.10'            # ### b791 step zero: v1.40.10 at relay 0d9037a8, the kernel route; entering v1.40.9; (R401)(2) orders the kernel route for b791 in SIDE-explicit-formula as b785 ordered it, a standing repair with its control at step zero; set at the close
 STANDING_VERSION_ENTERING = 'v1.40.9'
 STANDING_VERSION = 'v1.40.9'   # ### (kept beside, a later line of this name carried as a stub from b790) the same value at b791
 STANDING_VERSION = 'v1.40.9'   # ### (kept beside, a later line of this name carried as a stub from b790) the same value at b791
@@ -826,7 +826,7 @@ B714_RECORD = 'c793d926'     # ### the last record commit (relay), b785's (the p
 B714_ROOT = '97af5aa33a989b929436bb354befe06d94cc5ecca33faeb13fd75b02fe5a7250'   # ### the last root, b790's, data/act_roots.txt's last row
 B723_ROOT_BANKS = '143bfcdc'  # ### the last root commit, b790's, the banks its root rode with
 # ### later stages: the commits of the components, read from the logs after each was made (None until made)
-C1_STANDING = None           # ### (R401)(2): the kernel route for b791 as a standing repair at step zero, its control planted, before any kernel write; set as made
+C1_STANDING = '0d9037a8'           # ### b791 step 4 (18:31:32Z), set as made; (R401)(2): the kernel route for b791 as a standing repair at step zero, its control planted, before any kernel write; set as made
 C1_STANDING = None   # ### (kept beside, a later line of this name carried as a stub from b790) the same value at b791
 C2_CHECK29 = None   # ### b791: no check 29 at this act; b777's (its tool, its commit and its bank) stands in git at tools/b777_worklist.py
 # ### (R382)(4), (5): the act's 22 commits under tools/standing/, v1.39.0 to v1.39.21, oldest first, each carrying VERSION (scratch
@@ -1855,7 +1855,7 @@ CHAIN_WORDS_B765 = ({'c1': 'the c1 route with b770`s findings after its lock and
 # ### carrying its row and its control, the control's verdict line in data/b765_repair_controls.txt), read from data/b765_repairs.txt, the
 # ### controls bank's feet and the step rows (scratch steprows765.py, 15:3xZ); [R4] has no row in the repairs bank, its control alone, as
 # ### b764's [R7]
-STANDING_REPAIRS = ()   # ### b791 (R401)(2): the kernel route for b791 in SIDE-explicit-formula as b785 ordered it, a standing repair with its control planted before any kernel write, (key, version, control commit, repair commit, bank line), set as made
+STANDING_REPAIRS = (('route', 'v1.40.10', '0d9037a8', 'a662a6ec', 32),)   # ### b791 step zero: the repair at step 4 (0d9037a8, 18:31:32Z), its control committed before its first run at step 3 (5e0121c2), read over the working tree before the commit (18:28:40Z, not banked) and at 18:32:18Z AS WANTED (BEFORE 5e0121c2 THE FAULT READ, AFTER 0d9037a8 CLEAN), the bank committed at step 5 (a662a6ec); (R401)(2): the kernel route for b791 in SIDE-explicit-formula as b785 ordered it, a standing repair with its control planted before any kernel write, (key, version, control commit, repair commit, bank line), set as made
 STANDING_REPAIRS_ROUTE_ONLY = (('route', 'v1.40.8', '82207c97', 'd794f54b', 32),)   # ### b785 (R395)(2): the kernel route for the act at step zero, a standing repair with its control planted, before any kernel write; (key, version, commit, the commit carrying its control's bank, the control's verdict line in data/b785_repair_controls.txt): the repair at step 5 (82207c97, 16:05:26Z), its control committed before its first run at step 4 (60a5f884), read over the working tree before the commit (16:03:01Z, not banked) and at 16:06:01Z AS WANTED (BEFORE 60a5f884 THE FAULT READ, AFTER 82207c97 CLEAN), the bank committed at step 6 (d794f54b, 16:06:15Z); b783's three (v1.40.5 to v1.40.7) stand in git at tools/b783_worklist.py
 STANDING_REPAIRS_B770 = (('[K31]', 'v1.38.31', '60e769a5', '99a723a1', 26), ('[K32]', 'v1.38.32', '75a8c747', '4f318345', 49), ('[K33]', 'v1.38.33', '9432d7ce', '0e99a945', 70))   # ### b770 (R380)(8): [K31] (steps 16-17), [K32] (steps 20-21), [K33] (steps 24-25); [K32] and [K33] appended as made, three commits of tools/standing/, each (key, version, commit, the commit carrying its row and its control, the control's verdict line in data/b770_repair_controls.txt), set as made
 STANDING_REPAIRS_B769 = (('[K29]', 'v1.38.29', '48ccc5c7', '28be31c6', 32), ('[K30]', 'v1.38.30', '84333f27', 'b2982d66', 53))   # ### b769 (R379)(8): [K29] (steps 10-11, Component 1) and [K30] (steps 20-21, Component 2, after (4)(b)'s control read as wanted), two commits of tools/standing/; each (key, version, commit, the commit carrying its row and its control, the control's verdict line in data/b769_repair_controls.txt), b768's form
@@ -2221,7 +2221,11 @@ NEW_LEAN_FILES = (('D:/SIDE-lv-conservation', 'SIDELvConservation/TheoremA.lean'
                   ('D:/SIDE-kernel', 'Kernel/FixedPoint.lean', '(4)(d)', 'Kernel/Voice1.lean'),
                   ('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/Field23.lean', '(4)(e)', 'SIDEExplicitFormula/Schema/Dedekind.lean'),
                   ('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/MultLogDeriv.lean', '(4)(f)', 'SIDEExplicitFormula/Schema/ZQ/LogDeriv.lean'))
-MAX_DISPATCHES = 0        # ### b791 step zero, (R401)(3): the dispatch cap set at the price table before any dispatch, from its upper count in SIDE-explicit-formula (the census reads, the statement's builds and the prints of (6)); 0 until then
+# ### b791 step zero, (R401)(3)(e): THE NEW LEAN FILE of (4)(c), named here at step zero beside the file the clause names (the ruling naming no
+# ### path of a file that does not stand at a tag); the citation check is told to skip it, and its Lean-path rows read only paths the ruling
+# ### names, so the skip has nothing to skip at step zero (VACUOUS, b785's form). (kernel, path, the part, the file it stands beside)
+NEW_LEAN_FILES = (('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/Family.lean', '(4)(c)', 'SIDEExplicitFormula/Schema/EpsteinZQ.lean'),)
+MAX_DISPATCHES = 8        # ### b791 step zero, set at data/b791_price.txt (18:37:18Z), the seat's figure: the statement's builds up to 6 and the prints of (6) up to 2; (R401)(3): the dispatch cap set at the price table before any dispatch, from its upper count in SIDE-explicit-formula (the census reads, the statement's builds and the prints of (6)); 0 until then
 MAX_DISPATCHES_B770 = 40        # ### b770 step zero, (R380)(4), (9), N1: at most 40 dispatches of SIDE-explicit-formula, as at b768 -- at most 36 with the restore on, and with the restore off the closing build and one repeat of it where it stopped under the hold; no cap by price row; no planted build
 MAX_DISPATCHES_B769 = 0        # ### b769 step zero, (R379)(9), N1: the dispatch cap 0, no dispatch of any kernel at this act; the kinds of b768's cap, its refused-send pins and its restore-off items not carried
 MAX_DISPATCHES_B768 = 40        # ### b768 step zero, (R378)(4), (9), N1: at most 40 dispatches of SIDE-explicit-formula -- at most 36 with the restore on, and with the restore off the closing build and one repeat of it where it stopped under the hold; the trial's kind of b767 not used; no cap by price row; no planted build
