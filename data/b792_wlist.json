@@ -1,0 +1,80 @@
+{
+ "act": "b792",
+ "at": "2026-12-10T04:57:08Z",
+ "source": "kinds",
+ "patterns": [
+  "relay/data/b792_*",
+  "relay/tools/b792_*",
+  "relay/tools/acts/b792.py",
+  "relay/tools/standing/*",
+  "relay/data/act_current.json",
+  "relay/data/act_roots.txt",
+  "relay/data/b675_corrigenda.txt",
+  "relay/data/b793_rules.txt",
+  "relay/tools/mirror_prevbuild.json",
+  "relay/data/b791_*_push_out.txt",
+  "PLACE-papers/FINDINGS.md",
+  "PLACE-papers/OPEN_TRAILS.md",
+  "PLACE-papers/ERRATA.md",
+  "PLACE-papers/REGISTRY.md",
+  "PLACE-papers/BIBLIOGRAPHY.md",
+  "relay/data/b792_author_answers.txt",
+  "relay/data/b792_author_answers.json",
+  "relay/data/b792_answer_check.txt",
+  "relay/data/b792_author_words.txt",
+  "relay/data/b792_author_words_preseal.txt",
+  "relay/data/b792_address_scan_postlock.txt",
+  "relay/data/b792_address_scan_commits.txt",
+  "relay/data/b792_events_postseal.txt",
+  "relay/data/b791_address_scan_commits.txt",
+  "relay/data/b791_steps.json",
+  "PLACE-papers/phase1.5/proofs/*",
+  "Leveled-Foundations-Safe/*"
+ ],
+ "sources": {
+  "data/b792_ferry.txt": "6e179576d23841bec72a8291c84a0aac70dcdd0f6b1bd1f55a80e01a5dfce146",
+  "data/b792_amendments.json": "ABSENT",
+  "tools/b792_worklist.py#PP_EDITED": "3b276f8f6fedfbf6d7e511bfc1f57aee3d5eeb0f2942f64861eab17f01ca6088",
+  "data/b792_face.txt": "ABSENT",
+  "tools/b792_face_blocks.txt": "ABSENT",
+  "tools/b792_worklist.py#W_WORDS": "d2c1c33f04394b256f33fcab79f7a18721ca9c8181a1fe6c2294b5b5380c63ff"
+ },
+ "word_rows": [
+  {
+   "pattern": "relay/data/b792_address_scan_commits.txt",
+   "clause": "(R402)(2): data/b792_address_scan_commits.txt, begun by b791`s closing route and appended by this act`s commits; the next act`s begun by this act`s closing route (the one-call tool`s scan after the closing commit, b764 [K19])"
+  },
+  {
+   "pattern": "relay/data/b791_address_scan_commits.txt",
+   "clause": "(R402)(2)(ab): b791`s address-scan bank, its last append committed at 3ca78cf9 before any bank of this act, and that commit`s own scan append riding with the opening row"
+  },
+  {
+   "pattern": "relay/data/b791_steps.json",
+   "clause": "(R402)(2)(ab): b791`s step row 60 for 3ca78cf9, the commit of its two leftovers under its closing phase, riding with the opening row"
+  },
+  {
+   "pattern": "relay/tools/acts/b792.py",
+   "clause": "(R402)(2): tools/acts/b792.py, the act`s module, written from (R402)`s block by tools/standing/actfile.py new, G-ACTROOT-BANKED`s list naming this act`s own banks and no bank not yet written"
+  },
+  {
+   "pattern": "relay/data/act_current.json",
+   "clause": "(R402)(3): data/act_current.json, from which the standing tools read the act"
+  },
+  {
+   "pattern": "relay/data/b675_corrigenda.txt",
+   "clause": "(R402)(1): the corrigenda bank, one row for b791 appended (shared, additive)"
+  },
+  {
+   "pattern": "PLACE-papers/BIBLIOGRAPHY.md",
+   "clause": "(R402)(4): the source rows [SR-10] to [SR-16], [SR-25] to [SR-35], each found by its size and digest entered in the form of its rows with the navigator`s read, [SR-32] and [SR-35] each as a row that says no file was read; no dated line rewritten"
+  },
+  {
+   "pattern": "PLACE-papers/phase1.5/proofs/*",
+   "clause": "(R402)(6): The Exclusion Argument (where the word of (3)(e) is given) and the Alpoge keystone written byte for byte as found under the names of part 3`s block [E], the keystone`s two figures under phase1.5/proofs/figures/ in the same commit"
+  },
+  {
+   "pattern": "Leveled-Foundations-Safe/*",
+   "clause": "(R402)(8), (15): the gated repository, private: each paper that enters on the author`s word, the two editions in their predecessors` places and the two new entries as added files with their rows in the two generated maps ((R400)(2)(v)), the generated files rebuilt whole at the last entry, committed, pushed by the gated push and read back at the remote; nothing else; no author identifier, nothing of the method documents"
+  }
+ ]
+}
