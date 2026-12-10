@@ -2351,6 +2351,7 @@ EF_RUNS_B763 = (44610575175, 44625270777, 44641876790, 44646848292, 44661759569,
 EF_RUNS_B762 = ()   # ### b762's: none
 EF_RUNS_B759 = (44162171267,)   # ### b759's one, read not re-run
 M24_RUNS = ()   # ### LEFT EMPTY BY (R403)(15): SIDE-dirichlet-mod-24 not touched, so no dispatch
+SM_RUNS = (48545074753,)   # ### b793 (R403)(6)(c): SIDE-simplicity's print run at the v0.1.2 commit 967f747c, set as made (dispatch 4, printsSM on main, sent 12:23:29Z), no banked print standing at the tag's own commit
 EF_RUNS_B758 = (43997787796, 44007490629)   # ### b758's two, read not re-run: (4)'s join at v0.39 = d1afb4fc, (5)'s three results at v0.40 = 630cba16 (data/b758_outcomes.txt)
 EF_RUNS_B757 = (43818699881, 43834018078, 43835333285, 43836818700, 43839463729, 43841545568)   # ### b757's six, read not re-run (tools/b757_controls.py): the join KERNEL (the print failed at the import), T0 KERNEL (print stopped at maxErrors), T0 KERNEL (10 names), T1 BREAKS (recursion depth), T1 KERNEL (31 names), the wide direction KERNEL (24 names)
 M24_RUNS_B757 = (43835913340, 43836415096)   # ### b757's two SIDE-dirichlet-mod-24 runs, read not re-run: the workflow's control KERNEL (2 names), the module KERNEL (8 names)
