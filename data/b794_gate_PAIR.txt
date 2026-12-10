@@ -1,0 +1,240 @@
+b794 -- (S)(3) THE GATE, LINES (a) TO (e), FOR PAIR (The Pair {2, 3} and the Seven Quadratic Fields of Conductor Dividing 24, phase1.5/deep-structure/THE_PAIR_TWO_THREE_AND_THE_SEVEN_QUADRATIC_FIELDS_v1_3.md) at 2026-12-10T17:55:45Z, by tools/b794_gate.py through tools/b775_gate.py`s readers
+### the edition: phase1.5/deep-structure/THE_PAIR_TWO_THREE_AND_THE_SEVEN_QUADRATIC_FIELDS_v1_3.md, 21432 bytes, sha256 18b6315d476baf2d, at the papers` HEAD 8c1b7120, equal to its working file and to the editions bank`s edition after (6)
+### line (c)`s matcher, two versions, each yield printed: b775`s PART_RX (tools/b775_gate.py :59), READ AT AN ABSTRACT: DOES NOT PASS 0 ; b776`s, a numbered table added as a part named beside an abstract, READ AT AN ABSTRACT: DOES NOT PASS 0 ; entries 8 and 8 ; entries whose kind moves 0
+### line (b)`s reach column, two readings, each yield printed: b775`s, by its text`s key and the row`s line in its edition (tools/b775_gate.py :180, :194), NOT IN THE REACH BANK 19 ; b776`s, by the declaration`s kernel, tag and full name in b775`s reach bank (relay data/b775_reach.json, any text`s entry), FOUND 9, NOT IN THE REACH BANK 8, UNREACHED 2 ; b775`s text of this paper P17
+
+## (a) STANDARD
+  the title: The Pair {2, 3} and the Seven Quadratic Fields of Conductor Dividing 24
+  the head, for the read:
+    :1 # The Pair {2, 3} and the Seven Quadratic Fields of Conductor Dividing 24
+    :3 SIDE Door research laboratory
+    :5 v1.3, 2026-12-10
+    :7 *What is meant in these papers by the pair {2, 3}: a small body of classical arithmetic, stated in one place, with what is compiled, what is classical and what is read from tables kept apart.*
+    :9 ---
+    :11 **Summary.** The primes 2 and 3, with the sign −1, generate seven quadratic fields. Their characters are the seven nontrivial characters modulo 24, and their products in threes are the seven lines of the Fano plane. This
+  the back matter`s headings: :97 Correspondence ; :117 Statements with no Lean statement ; :133 For readers of *The {2, 3} Substrate and the Trivium* and the six papers it graded ; :145 Glossary ; :157 References
+  canon XXIV`s order: HOLDS ; present CORRESPONDENCE :97, ERRATA :133, GLOSSARY :145, REFERENCES :157 ; absent none
+  the back matter`s sections in other words than the canon`s, for the read: :133 For readers of *The {2, 3} Substrate and the Trivium* and the six papers it graded
+  appendices none (before the Correspondence) ; Placement none (in the back matter) ; the contribution statement LAST
+  tables in the seven fixed columns 1 ; tables naming a Declaration in another form 0 []
+  banned stems outside the references 0
+  headings with a numeral or a number word, for the read: 6
+    :1 The Pair {2, 3} and the Seven Quadratic Fields of Conductor Dividing 24
+    :25 The seven fields
+    :53 How a prime splits across the seven
+    :61 The field in which all three generators appear
+    :75 Second-order statistics do not see the lines
+    :133 For readers of *The {2, 3} Substrate and the Trivium* and the six papers it graded
+
+## (b) STATEMENTS
+  :103 S1 | claim: ab − a − b = 1 at (2, 3) | grade: DERIVES, of the expression | status: derived; that the expression is the Frobenius number is Sylvester's theorem, cited
+    principal `SIDEFrobenius.g_two_three` at SIDE-frobenius v0.1.0 (2efe9f2f), A TAG, ON MAIN ; SIDEFrobenius/Indicial.lean :65 ; the reach: FOUND propext
+      the record: the axiom print at b4ef3958, relay data/b723_axiom.txt 124-131, tied to v0.1.0 (2efe9f2f) by b723: data/b723_axiom.txt :120, :122-:123
+      | theorem g_two_three : frobenius_number 2 3 = 1 :=
+  :104 S2 | claim: ab − a − b ≥ 2 at every other pair 2 ≤ a < b | grade: DERIVES, of the expression | status: derived
+    principal `SIDEFrobenius.g_two_three_minimal` at SIDE-frobenius v0.1.0 (2efe9f2f), A TAG, ON MAIN ; SIDEFrobenius/Indicial.lean :68 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the axiom print at b4ef3958, relay data/b723_axiom.txt 124-131, tied to v0.1.0 (2efe9f2f) by b723: data/b723_axiom.txt :120, :122-:123
+      | theorem g_two_three_minimal (a b : ℤ)
+      |     (ha : 2 ≤ a) (hb : a < b) (hne : ¬ (a = 2 ∧ b = 3)) :
+      |     2 ≤ frobenius_number a b :=
+  :105 S3 | claim: (1, 2), (2, 3), (3, 4), (8, 9) are consecutive with no prime factor beyond 3 | grade: DERIVES | status: derived; its axioms are in the print of the build at v1.12 (none)
+    principal `Enumera.F3_stormer_1` at SIDE-kernel v1.12 (a635255e), A TAG, ON MAIN ; Kernel/Enumera.lean :22 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem F3_stormer_1 : Stormer.consecSmooth 1 = true :=
+    principal `Enumera.F3_stormer_4` at SIDE-kernel v1.12 (a635255e), A TAG, ON MAIN ; Kernel/Enumera.lean :25 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem F3_stormer_4 : Stormer.consecSmooth 8 = true :=
+  :106 S4 | claim: No such pair lies beyond (8, 9) | grade: DERIVES | status: derived; its axioms are in the print of the build at v1.12
+    principal `Trivium.stormer_bound` at SIDE-kernel v1.12 (a635255e), A TAG, ON MAIN ; Kernel/Trivium.lean :254 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem stormer_bound : ∀ n : Nat,
+      |     is_two_three_smooth n → is_two_three_smooth (n + 1) → n ≤ 8 :=
+  :107 S5 | claim: S² = −1 and (ST)³ = −1 in SL₂(ℤ) | grade: DERIVES | status: derived; that the two generate PSL₂(ℤ) freely is classical and not compiled
+    principal `SIDEFrobenius.S_squared` at SIDE-frobenius v0.1.0 (2efe9f2f), A TAG, ON MAIN ; SIDEFrobenius/Indicial.lean :95 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the axiom print at b4ef3958, relay data/b723_axiom.txt 124-131, tied to v0.1.0 (2efe9f2f) by b723: data/b723_axiom.txt :120, :122-:123
+      | theorem S_squared : Smat * Smat = -1 :=
+    principal `SIDEFrobenius.ST_cubed` at SIDE-frobenius v0.1.0 (2efe9f2f), A TAG, ON MAIN ; SIDEFrobenius/Indicial.lean :98 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the axiom print at b4ef3958, relay data/b723_axiom.txt 124-131, tied to v0.1.0 (2efe9f2f) by b723: data/b723_axiom.txt :120, :122-:123
+      | theorem ST_cubed : (Smat * Tmat) ^ 3 = -1 :=
+  :108 K1 | claim: There are eight units modulo 24 | grade: DERIVES | status: derived; its axioms are not in the print of the build at its tag
+    principal `SIDEDirichletMod24.phi_24_eq_eight` at SIDE-dirichlet-mod-24 v0.2.0 (e5ebdd15), A TAG, ON MAIN ; SIDEDirichletMod24/Basic.lean :62 ; the reach: UNREACHED 
+      the record: the axiom print at e5ebdd15, relay data/b757_outcomes.txt 84-91, tied to v0.2.0 (e5ebdd15) by b757: data/b757_outcomes.txt :81-:83, data/b757_touch.txt :10
+      | theorem phi_24_eq_eight :
+      |     8 = (Nat.gcd 1 24 == 1).toNat + (Nat.gcd 5 24 == 1).toNat +
+      |         (Nat.gcd 7 24 == 1).toNat + (Nat.gcd 11 24 == 1).toNat +
+      |         (Nat.gcd 13 24 == 1).toNat + (Nat.gcd 17 24 == 1).toNat +
+      |         (Nat.gcd 19 24 == 1).toNat + (Nat.gcd 23 24 == 1).toNat :=
+  :109 K2 | claim: Each unit modulo 24 squares to 1 | grade: DERIVES | status: derived; the group structure and the characters follow classically and are not compiled; its axioms are not in the print of the build at its tag
+    principal `SIDEDirichletMod24.all_units_order_two_or_one` at SIDE-dirichlet-mod-24 v0.2.0 (e5ebdd15), A TAG, ON MAIN ; SIDEDirichletMod24/Basic.lean :82 ; the reach: UNREACHED 
+      the record: the axiom print at e5ebdd15, relay data/b757_outcomes.txt 84-91, tied to v0.2.0 (e5ebdd15) by b757: data/b757_outcomes.txt :81-:83, data/b757_touch.txt :10
+      | theorem all_units_order_two_or_one :
+      |     (unit1 * unit1) % 24 = 1 ∧
+      |     (unit5 * unit5) % 24 = 1 ∧
+      |     (unit7 * unit7) % 24 = 1 ∧
+      |     (unit11 * unit11) % 24 = 1 ∧
+      |     (unit13 * unit13) % 24 = 1 ∧
+      |     (unit17 * unit17) % 24 = 1 ∧
+      |     (unit19 * unit19) % 24 = 1 ∧
+      |     (unit23 * unit23) % 24 = 1 :=
+  :110 F1 | claim: Seven lines among 35 triples; each point on 3 lines, each pair on 1 | grade: DERIVES | status: derived; its axioms are in the print of the build at v0.1.0
+    principal `FanoTwoDarkness.counts` at SIDE-fano-darkness v0.1.0 (0f6ce5b1), A TAG, ON MAIN ; FanoTwoDarkness.lean :61 ; the reach: NOT IN THE REACH BANK
+      the record: NO PRINT RECORD FOR THIS KERNEL IN data/b775_reach.json
+      | theorem counts : lines.length = 7 ∧ triples.length = 35 :=
+    principal `FanoTwoDarkness.point_line_count` at SIDE-fano-darkness v0.1.0 (0f6ce5b1), A TAG, ON MAIN ; FanoTwoDarkness.lean :67 ; the reach: NOT IN THE REACH BANK
+      the record: NO PRINT RECORD FOR THIS KERNEL IN data/b775_reach.json
+      | theorem point_line_count :
+      |     ∀ p : Point, (lines.filter (mem p)).length = 3 :=
+    principal `FanoTwoDarkness.pair_line_count` at SIDE-fano-darkness v0.1.0 (0f6ce5b1), A TAG, ON MAIN ; FanoTwoDarkness.lean :72 ; the reach: NOT IN THE REACH BANK
+      the record: NO PRINT RECORD FOR THIS KERNEL IN data/b775_reach.json
+      | theorem pair_line_count :
+      |     ∀ p q : Point, p ≠ q → (lines.filter (mem2 p q)).length = 1 :=
+  :111 F2 | claim: N = 4L for the sums | grade: DERIVES | status: derived; its axioms are in the print of the build at v0.1.0
+    principal `FanoTwoDarkness.first_moment` at SIDE-fano-darkness v0.1.0 (0f6ce5b1), A TAG, ON MAIN ; FanoTwoDarkness.lean :101 ; the reach: NOT IN THE REACH BANK
+      the record: NO PRINT RECORD FOR THIS KERNEL IN data/b775_reach.json
+      | theorem first_moment (x0 x1 x2 x3 x4 x5 x6 : Int) :
+      |     4 * ( (x1+x2+x3) + (x0+x2+x4) + (x2+x5+x6) + (x0+x1+x5) + (x1+x4+x6) + (x0+x3+x6) + (x3+x4+x5) )
+      |     = ( (x0+x1+x2) + (x0+x1+x3) + (x0+x1+x4) + (x0+x1+x6) + (x0+x2+x3) + (x0+x2+x5) + (x0+x2+x6) + (x0+x3+x4) + (x0+x3+x5) + (x0+x4+x5) + (x0+x4+x6) + (x0+x5+x6) + (x1+x2+x4) + (x1+x2+x5) + (x1+x2+x6) + (x1+x3+x4) + (x1+x3+x5) + (x1+x3+x6) + (x1+x4+x5) + (x1+x5+x6) + (x2+x3+x4) + (x2+x3+x5) + (x2+x3+x6) + (x2+x4+x5) + (x2+x4+x6) + (x3+x4+x6) + (x3+x5+x6) + (x4+x5+x6) ) :=
+  :112 F3 | claim: N = 4L for the squared sums | grade: DERIVES | status: derived; its axioms are in the print of the build at v0.1.0
+    principal `FanoTwoDarkness.second_moment` at SIDE-fano-darkness v0.1.0 (0f6ce5b1), A TAG, ON MAIN ; FanoTwoDarkness.lean :110 ; the reach: NOT IN THE REACH BANK
+      the record: NO PRINT RECORD FOR THIS KERNEL IN data/b775_reach.json
+      | theorem second_moment (x0 x1 x2 x3 x4 x5 x6 : Int) :
+      |     4 * ( sq (x1+x2+x3) + sq (x0+x2+x4) + sq (x2+x5+x6) + sq (x0+x1+x5) + sq (x1+x4+x6) + sq (x0+x3+x6) + sq (x3+x4+x5) )
+      |     = ( sq (x0+x1+x2) + sq (x0+x1+x3) + sq (x0+x1+x4) + sq (x0+x1+x6) + sq (x0+x2+x3) + sq (x0+x2+x5) + sq (x0+x2+x6) + sq (x0+x3+x4) + sq (x0+x3+x5) + sq (x0+x4+x5) + sq (x0+x4+x6) + sq (x0+x5+x6) + sq (x1+x2+x4) + sq (x1+x2+x5) + sq (x1+x2+x6) + sq (x1+x3+x4) + sq (x1+x3+x5) + sq (x1+x3+x6) + sq (x1+x4+x5) + sq (x1+x5+x6) + sq (x2+x3+x4) + sq (x2+x3+x5) + sq (x2+x3+x6) + sq (x2+x4+x5) + sq (x2+x4+x6) + sq (x3+x4+x6) + sq (x3+x5+x6) + sq (x4+x5+x6) ) :=
+  :113 C1 | claim: Three d use one generator, three use two, −6 uses three | grade: DERIVES, of a function defined by listing its values | status: derived as a statement about the listed values
+    principal `SIDEClassNumberAnomaly.three_weight_1` at SIDE-class-number-anomaly v0.2.1 (68df58d4), A TAG, ON MAIN ; SIDEClassNumberAnomaly/Basic.lean :95 ; the reach: FOUND 
+      the record: the axiom print at 328a06b, relay data/b684_axioms_SIDE-class-number-anomaly_after.txt whole, tied to v0.2.1 (68df58d4) by b684: data/b684_cut.txt :24, data/b684_registration_2026-10-18.txt :33
+      | theorem three_weight_1 :
+      |     hammingWeight (-1) = 1 ∧ hammingWeight 2 = 1 ∧ hammingWeight 3 = 1 :=
+    principal `SIDEClassNumberAnomaly.three_weight_2` at SIDE-class-number-anomaly v0.2.1 (68df58d4), A TAG, ON MAIN ; SIDEClassNumberAnomaly/Basic.lean :99 ; the reach: FOUND 
+      the record: the axiom print at 328a06b, relay data/b684_axioms_SIDE-class-number-anomaly_after.txt whole, tied to v0.2.1 (68df58d4) by b684: data/b684_cut.txt :24, data/b684_registration_2026-10-18.txt :33
+      | theorem three_weight_2 :
+      |     hammingWeight (-2) = 2 ∧ hammingWeight (-3) = 2 ∧ hammingWeight 6 = 2 :=
+    principal `SIDEClassNumberAnomaly.unique_diagonal` at SIDE-class-number-anomaly v0.2.1 (68df58d4), A TAG, ON MAIN ; SIDEClassNumberAnomaly/Basic.lean :103 ; the reach: FOUND 
+      the record: the axiom print at 328a06b, relay data/b684_axioms_SIDE-class-number-anomaly_after.txt whole, tied to v0.2.1 (68df58d4) by b684: data/b684_cut.txt :24, data/b684_registration_2026-10-18.txt :33
+      | theorem unique_diagonal : hammingWeight (-6) = 3 :=
+  :114 C2 | claim: −6 is the one d of the seven with class number 2, three generators and discriminant of size 24 | grade: ENCODES-CONCLUSION as to the class numbers: they are a table in the kernel | status: certifies the table; the class numbers are classical and not derived
+    principal `SIDEClassNumberAnomaly.triple_identification_diagonal` at SIDE-class-number-anomaly v0.2.1 (68df58d4), A TAG, ON MAIN ; SIDEClassNumberAnomaly/Basic.lean :196 ; the reach: FOUND 
+      the record: the axiom print at 328a06b, relay data/b684_axioms_SIDE-class-number-anomaly_after.txt whole, tied to v0.2.1 (68df58d4) by b684: data/b684_cut.txt :24, data/b684_registration_2026-10-18.txt :33
+      | theorem triple_identification_diagonal :
+      |     ∀ d ∈ triviumDiscs,
+      |       (classNumber d = 2 ∧ hammingWeight d = 3 ∧ discMagnitude d = 24) ↔ d = -6 :=
+  :115 X1 | claim: Two types of seven elements are in bijection | grade: NOT THE CLAIM that the fields are the catalogue's entries | status: derived as a statement about counts; not carried as a result
+    principal `Trivium.trivium_theorem` at SIDE-trivium v0.1.2 (6ede9af6), A TAG, ON MAIN ; Trivium/Bijection.lean :264 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the axiom print at fd42d96, relay data/b684_axioms_SIDE-trivium_after.txt whole, tied to v0.1.2 (6ede9af6) by b684: data/b684_cut.txt :66, data/b684_cut_diff_SIDE-trivium.txt :3
+      | theorem trivium_theorem :
+      |     Nonempty (MechanismClass ≃ QuadraticDiscriminant) ∧
+      |     Fintype.card MechanismClass = 7 ∧
+      |     Fintype.card QuadraticDiscriminant = 7 :=
+
+## (b) BESIDE IT ((R404)(6)(a)): THE BUILDER IN ITS CHECK MODE BEFORE ANY QUESTION, relay data/b794_builder_check_PAIR.txt, its foot: ### ### **THE BUILDER IN ITS CHECK MODE FOR PAIR: THE POSITIVE CONTROL AS WANTED ; THE FIRING CONTROL AS WANTED ; THE EDITION REFUSED 0, THE GATE GOES ON ; IN ITS PREDECESSOR`S PLACE REFUSED 0 ; NOTE LINES 0 ; NOTHING WRITTEN BUT THIS BANK.**
+## (c) SOURCES, for the read
+  :159 A LINE SAYS WHERE IT WAS READ | D. A. Cox, *Primes of the Form x² + ny²: Fermat, Class Field Theory, and Complex Multiplication*, Wiley.
+      :126 Cox, Proposition 3.11 (page 52) and Theorem 3.15 (page 54), read at the page;
+  :160 A LINE SAYS WHERE IT WAS READ | S. Lang, *Algebraic Number Theory*, 2nd ed., Graduate Texts in Mathematics 110, Springer, 1994.
+      :125 proved on the page (§6) from Minkowski's bound, read at its text in Lang (Chapter V, §4, Theorem 4);
+      :129 Lang, Chapter XII, §1, Theorem 1, read at its text: for an abelian extension the zeta function is the product of the base field's and the L-series of the nontrivial characters |
+  :161 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY | M. B. Nathanson, *Commutative algebra and the linear diophantine problem of Frobenius*, arXiv:1611.07415.
+  :162 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY | V. Ovsienko, *Partitions of unity in SL(2, ℤ), negative continued fractions, and dissections of polygons*, Research in the Mathematical Sciences (2018), DOI 10.1007/s40687-018-0139-z; arXiv:1710.02996.
+  :163 A LINE SAYS WHERE IT WAS READ | J. J. Sylvester, Question 7382, *Mathematical Questions … from the Educational Times* 41 (1884), 21, as indexed in his *Collected Mathematical Papers*, vol. IV, Cambridge, 1912.
+      :121 Nathanson states and proves the formula as his Theorem 3, read at its text, and credits it to Sylvester and to Sharp, 1884 |
+  :164 A LINE SAYS WHERE IT WAS READ | P. Yuan, J. Luo and A. Togbé, *On the Störmer theorem and its applications*, arXiv:2210.12576.
+      :122 Its form for Pell's equation is stated as Theorem 3.1 of Yuan, Luo and Togbé, read at its text |
+  :165 STANDARD AT TEXT, BY THE BIBLIOGRAPHY | C. Størmer, *Quelques théorèmes sur l'équation de Pell x² − Dy² = ±1 et leurs applications*, Christiania Videnskabs-Selskabs Skrifter, 1897.
+      BIBLIOGRAPHY.md: | `Ostrowski1916` · `Tate1950` · `Størmer1897` · `ArtinWhaples1945` · `Cartan1951` · `DavenportHeilbronn1936` · `Voronin1976` | the classical component theorems | ### **`STANDARD-AT-TEXT`**, all named in `A_Place_to_Stand` |
+  :166 TITLES IN ITALICS, NO AUTHOR NAMED | *A Place to Stand*; *Balance and Positivity*; *The Third Identity Element of Arithmetic*; *Seven Quadratic Discriminants and the Trivium*; *The Level Curves of the Real Part of ξ*; *Simplicity of Riemann Zeros*.
+
+## (c) BESIDE IT ((R404)(2)(u), b794`s gate reads, the reference tool run as b782`s (7) ran it): THE PAPER`S SECTION OF tools/b794_refcompare.py`S BANK, relay data/b794_refcompare.txt (116815 bytes, sha256 9bf9ed1ca9b354c8), whole; no map of (R387), (R388) or (R390) holds a line for this paper, so each line reads NOT IN THE MAP; a line NOT IN THE MAP is read by the seat`s hand against BIBLIOGRAPHY.md and the source banks; [W10]`s lines are not items; [W11]`s are printed once
+  | ## THE_PAIR_TWO_THREE_AND_THE_SEVEN_QUADRATIC_FIELDS v1.3 (phase1.5/deep-structure/THE_PAIR_TWO_THREE_AND_THE_SEVEN_QUADRATIC_FIELDS_v1_3.md, its References from :157, the body to :96): ROWS 8 ; AGREES 0 ; DIFFERS 0 ; NOT IN THE MAP 8
+  |   :159 D. A. Cox, *Primes of the Form x² | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :160 S. Lang, *Algebraic Number Theory*, 2nd ed., Graduate | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :161 M. B. Nathanson, *Commutative algebra and the linear | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :162 V. Ovsienko, *Partitions of unity in SL(2, ℤ), | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :163 J. J. Sylvester, Question 7382, *Mathematical Questions … | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :164 P. Yuan, J. Luo and A. Togbé, *On | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :165 C. Størmer, *Quelques théorèmes sur l'équation de Pell | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :166 *A Place to Stand*; *Balance and Positivity*; *The | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   THE WORKS THE BODY NAMES (0; with no reference line 0) ; THE MATCHERS` YIELD: version 1 (one or two names beside a year, a possessive with a year, an arXiv number) 0, with no reference line 0 ; version 2 (and lists with particles, each name alone, works by a possessive, lists with no year) 0, with no reference line 0:
+  |   [W10] THE REFERENCE LINES NONE OF WHOSE BODY LINES NAMES ALL THEIR AUTHORS (5), each line existing, NOT ITEMS:
+  |     :160 S. Lang, *Algebraic Number Theory*, 2nd
+  |     :161 M. B. Nathanson, *Commutative algebra and
+  |     :162 V. Ovsienko, *Partitions of unity in
+  |     :163 J. J. Sylvester, Question 7382, *Mathematical
+  |     :164 P. Yuan, J. Luo and A.
+  |   [W11] THE LINES "Not read; named for the history" (0)
+  line (c)`s entries of a kind that says neither where it was read nor the paper read, for the read: 4 ; :161 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY ; :162 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY ; :165 STANDARD AT TEXT, BY THE BIBLIOGRAPHY ; :166 TITLES IN ITALICS, NO AUTHOR NAMED
+## (d) THE SUMMARY (b782`s line (d), carried): :11-:11, POINTERS 1, each beside the edition`s heading of that number and its span, for the seat`s read of whether the text bears each out (a pointer struck is printed by the seat)
+    :11 §8 | §8 -> :83 Where this touches the account of ξ, and what is not carried (to :96) | It is context for the account of ξ in *A Place to Stand* and is not a step toward the Riemann Hypothesis; §8 says where it touches that account and what an earlier edition read into it that is not carried here.
+## (e) MUTUAL LIGHT: banked for the read, relay data/b794_sweep_PAIR.txt; the papers inside at the clone`s e3f4cd13, its own earlier edition (THE_TWO_THREE_SUBSTRATE_AND_THE_TRIVIUM_v1_2.md) set apart: *A Place to Stand* ; *Balance and Positivity: What the Euler Product's Symmetry Gives and What the Explicit Formula Asks* ; *Exhaustive Enumeration as a Mathematical Method* ; *Index Arity at the Critical Line* ; *Invariance Barriers in Analytic Number Theory* ; *Weil positivity is equivalent to the Riemann Hypothesis: the criterion compiled in Lean, with a control it detects* ; *Paths to the critical line* ; *The Level Curves of the Real Part of ξ: the Geometric Path to the Line, One Zero on Each Arc, and Where the Hadamard Sum Stops* ; *Simplicity of Riemann Zeros* ; *The Instructions in the Specification of ξ(s), Stage by Stage: Which Structures Bear on the Zeros and the Condition Each Carries* ; *The Silence of Foundations* ; *Spectral Inertness of the Product Formula* ; *The Control at Discriminant −23: the Zeta Function of the Principal Form x² + xy + 6y²* ; *The Residue of the Riemann Hypothesis* ; *The Unconditional Surround of ξ* ; *The Third Identity Element of Arithmetic* ; *Which Structure Confines the Zeros? The Euler Product, the Class Zeta Functions at Class Numbers 2 and 3, and the Weil Form Beside the Dedekind Zeta* ; its verdict: THE SWEEP FOR TEXT PAIR: PAPERS INSIDE 17 ; (i) DECLARATIONS BOTH CITE 8 ; (ii) POINTERS 22 (THE SECTION BENEATH NAMED 13, BY WORDS SHARED 9, THE HEAD 0) ; (iii) TERMS IN BOTH 1, NEAR 1 ; (iv) SENTENCES MATCHED 2 OF 221, CLAIMS MET 2 OF 16 ; THE ENTERING PAPER`S ROWS REFUSED 0 ; IT DECIDES NOTHING
+  b782`s (6)(b), carried: THE SWEEP`S SECTION AGAINST A PLACE TO STAND v7.4 (A_Place_to_Stand_v7_4.md), whole, 51 lines, for the read of each line that sets a sentence of this edition beside one of the monograph`s: where the two differ it is printed with both sentences, and it does not hold the edition back if the edition`s sentence is the one a compiled statement or a read source carries; the closing lists each such line for the monograph`s next edition
+  | ## AGAINST *A Place to Stand*
+  | ### (i) declarations cited by both: 2 (the entering cites 19, this paper 88)
+  |   `Trivium.stormer_bound` at SIDE-kernel
+  |     E :106 S4 at v1.12 | claim: No such pair lies beyond (8, 9) | grade: DERIVES | status: derived; its axioms are in the print of the build at v1.12
+  |     P :1910 T10 at v1.9 | claim: Størmer's theorem at the primes 2 and 3: if n and n + 1 are both {2,3}-smooth, then n ≤ 8 | grade: DERIVES | status: derived; its axioms are not in the print of the build at its tag
+  |   `Trivium.trivium_theorem` at SIDE-trivium
+  |     E :115 X1 at v0.1.2 | claim: Two types of seven elements are in bijection | grade: NOT THE CLAIM that the fields are the catalogue's entries | status: derived as a statement about counts; not carried as a result
+  |     P :1971 B1 at v0.1.2 | claim: A type of seven named classes and a type of seven named discriminants are in bijection, each of cardinality 7 | grade: DERIVES | status: derived; true of any two types of seven members, and the kernel's text calls the pairing a convention (Chapter 7)
+  | ### (ii) pointers: the entering to this paper 5 ; this paper to the entering 3
+  |   E -> P, at (the head): It is context for the account of ξ in *A Place to Stand* and is not a step toward the Riemann Hypothesis; §8 says where it touches that account and what an earlier edition read into it that is not carried here.
+  |       beneath, the section of the paper pointed to, BY WORDS SHARED (5: account, hypothesis, riemann, step, toward): 20.5 Scope
+  |       | :1143 The SIDE conditions are read here at primitive Dirichlet characters. What is compiled there is the criterion in both directions, its factorization over the characters of a modulus, and the classes' conditions (§20.1). Extensions to Hecke L-functions over number fields, automorphic L-functions, and s...
+  |       | :1145 ---
+  |       | :1147 *End of Part III*
+  |   E -> P, at 8. Where this touches the account of ξ, and what is not carried: - The modular group's generators of orders 2 and 3 (§2) stand behind the transformation law of the theta function, which is one of the instructions in the description of ξ that *A Place to Stand* gives.
+  |       beneath, the section of the paper pointed to, NAMED (§2): 2.1 Definition
+  |       | :168 The three values 0, 1 and 1/2 are each the one fixed point of an involution: n ↦ −n fixes 0, n ↦ 1/n fixes 1, and σ ↦ 1 − σ fixes 1/2. The *Trivium* is the value σ = 1/2 taken as the third of these. In the coordinate w = σ − 1/2 the three sit at −1/2, 0 and +1/2, and the reflection exchanges the fir...
+  |   E -> P, at 8. Where this touches the account of ξ, and what is not carried: **What an earlier edition read into the seven.** The catalogue of the instructions for ξ in *A Place to Stand* has seven entries, and earlier papers read those seven and the seven fields as one object.
+  |       beneath, the section of the paper pointed to, BY WORDS SHARED (7: catalogue, earlier, edition, fields, instructions, read, seven): 5.3 The catalogue has no single point of failure
+  |       | :286 Each mechanism class of Chapter 15 carries its own condition, and each condition holds at σ = 1/2 alone or selects no value. Remove any one class and the others still single out the line. The identification of the line does not rest on one class. The confinement of the zeros to the line is another m...
+  |       | :288 The readings of the matrix and of the catalogue (the eigenvalue as a product, an entropy, an error-correcting code, the senses of zero, the layers of information) stand in Appendix R (R4 to R8).
+  |       | :290 ---
+  |   E -> P, at For readers of *The {2, 3} Substrate and the Trivium* and the six papers it graded: - **"Five derivations of σ = 1/2."** The record corrected this on 10 August 2026 to an identification by several routes that share one reflection; *A Place to Stand*, Chapter 16, carries the present account.
+  |       beneath, the section of the paper pointed to, NAMED (Chapter 16): 16.1 The √ Mechanism (Archimedean)
+  |       | :886 n² → θ(τ) → Poisson summation → θ(−1/τ) = √(−iτ) · θ(τ) → functional equation ξ(s) = ξ(1−s) → ξ(1/2 + it) ∈ ℝ.
+  |       | :888 Uses: continuous structure, Fourier analysis, the Gaussian integral.
+  |       | :889 Knows nothing of: primes individually, Frobenius equations, character sums, level-set geometry.
+  |   E -> P, at References (a reference entry): *A Place to Stand*; *Balance and Positivity*; *The Third Identity Element of Arithmetic*; *Seven Quadratic Discriminants and the Trivium*; *The Level Curves of the Real Part of ξ*; *Simplicity of Riemann Zeros*.
+  |       beneath, the section of the paper pointed to, BY WORDS SHARED (16: arithmetic, balance, curves, element, identity, level, place, positivity): Glossary
+  |       | :2095 **Arithmetic side** — In the explicit formula, the expression built from the pole, the primes and the real place. For a test function it equals the sum of the function's transform over the nontrivial zeros.
+  |       | :2097 **Balance equation** — p^(−σ) = p^(−(1−σ)), solved uniquely by σ = 1/2 for all primes p simultaneously. The equation expressing the third identity element.
+  |       | :2099 **classK** — The class of test functions of the located statement: even, twice continuously differentiable and compactly supported, and of the form h ∗ h̃ with h twice continuously differentiable and compactly supported.
+  |   P -> E, at 2.3 What singles out σ = 1/2: *The Pair {2, 3} and the Seven Quadratic Fields of Conductor Dividing 24* states this with its Lean and gives the splitting of each prime across the seven.
+  |       beneath, the section of the paper pointed to, BY WORDS SHARED (3: across, prime, states): (the head)
+  |       | :3 SIDE Door research laboratory
+  |       | :5 v1.3, 2026-12-10
+  |       | :7 *What is meant in these papers by the pair {2, 3}: a small body of classical arithmetic, stated in one place, with what is compiled, what is classical and what is read from tables kept apart.*
+  |   P -> E, at 5.2 What the matrix shows, and what is read into it: Five of the seven are present in the vector itself; √6 and √−6 arise as products of two entries, which is the rule by which three of the seven form a line (*The Pair {2, 3} and the Seven Quadratic Fields of Conductor Dividing 24*, §4).
+  |       beneath, the section of the paper pointed to, NAMED (§4): 4. Lines
+  |       | :49 Call three of the seven a *line* when the product of two is the third up to a square: {d₁, d₂, d₁d₂}. There are seven lines; each of the seven d lies on three of them, and each pair of d's lies on exactly one (F1). This is the Fano plane, the projective plane over the field of two elements, with the...
+  |       | :51 A line is the set of quadratic subfields of one biquadratic field ℚ(√d₁, √d₂). The Dedekind zeta function of that field is the product of ζ and the three L-functions of the line's characters. So the seven lines are the seven biquadratic subfields of ℚ(ζ₂₄), and each is a factorisation of a zeta func...
+  |   P -> E, at Appendix C: The Valence Dichotomy: In the second case the three fields in which p splits form a line of the Fano plane of Chapter 7: the product of two of their discriminants is the third, up to a square (*The Pair {2, 3} and the Seven Quadratic Fields of Conductor Dividing 24*, §5).
+  |       beneath, the section of the paper pointed to, NAMED (Chapter 7): 7. Second-order statistics do not see the lines
+  |       | :77 **Theorem (F2, F3).** Assign any integers x₀, …, x₆ to the seven points. Let L be the sum, over the seven lines, of the sum of the three values on the line, and N the same over the 28 triples of points that are not lines. Then N = 4L. The same holds with each sum of three values replaced by its squa...
+  |       | :79 Since 28 = 4 · 7, the mean and the mean square of the triple-sums are the same over lines as over non-lines, whatever the values. The reason is that each point lies on 3 of the 7 lines and in 12 of the 28 non-lines, and each pair on 1 of the 7 and in 4 of the 28: the same proportions (F1). First and...
+  |       | :81 So any structure the seven lines impose on seven quantities, for instance on quantities attached to the seven L-functions, is invisible to means, variances and pair correlations of triple-sums. It can appear in a third moment at the earliest.
+  | ### (iii) terms defined in both glossaries: 1 (the entering defines 5, this paper 49) ; near, for the read: 0
+  |   Trivium  |  Trivium
+  |     E :153 An earlier name in these papers for the point σ = 1/2 as the fixed point of σ ↦ 1 − σ, and by extension for the seven fields of §3.
+  |     P :2189 The value σ = 1/2 taken as the third of three fixed points: 0 for n ↦ −n, 1 for n ↦ 1/n, 1/2 for σ ↦ 1 − σ. It is not a two-sided identity of exponentiation. The line Re s = 1/2 is called the identity subspace in that sense, as the fixed line of the reflection (Chapter 2).
+  | 
+## b782`s (6)(c), carried: THE HEADINGS AND BOLD LEAD-INS, EACH READ FOR A COUNT THAT NAMES NOTHING: HEADINGS 14, BOLD LEAD-INS 25 ; WITH A COUNT WORD 11, listed for the seat`s read; one whose count names nothing is an item
+    :1 | HEADING | 3, Seven, 24 | The Pair {2, 3} and the Seven Quadratic Fields of Conductor Dividing 24
+    :21 | LEAD-IN | 2, 3 | Consecutive numbers built from 2 and 3.
+    :25 | HEADING | seven | The seven fields
+    :53 | HEADING | seven | How a prime splits across the seven
+    :61 | HEADING | three | The field in which all three generators appear
+    :71 | LEAD-IN | 6 | Why −6.
+    :93 | LEAD-IN | seven | What an earlier edition read into the seven.
+    :133 | HEADING | 3, six | For readers of *The {2, 3} Substrate and the Trivium* and the six papers it graded
+    :136 | LEAD-IN | seven, seven | "The seven discriminants are the seven mechanism classes of ξ."
+    :139 | LEAD-IN | 2 | "Class number 2 at −6, verified."
+    :141 | LEAD-IN | Five | "Five derivations of σ = 1/2."
+## b782`s (6)(c), carried: EACH SENTENCE OF THE BODY NAMING THE AUTHORS OF A REFERENCE LINE, BESIDE WHAT THE LINE SAYS WAS READ, for the seat`s read (a sentence that says a source lacks something, where the line does not say it was read whole, is an item): REFERENCE LINES 8 ; SENTENCES NAMING A SOURCE 5 ; WITH A VERB OF SAYING OR SHOWING 3 ; WITH A NEGATION, THE LINE NOT SAYING READ WHOLE 1 ; the authors read as tools/b779_refcompare.py`s (6), a name followed by a noun it names by eponym set aside
+    :11 [NAMES ; NEGATION, NOT READ WHOLE] It is context for the account of ξ in *A Place to Stand* and is not a step toward the Riemann Hypothesis; || THE LINE :166 *A Place to Stand*; *Balance and Positivity*; | NO READ STATED | -
+    :21 [NAMES] This is the case {2, 3} of Størmer's theorem, and it is compiled here in full. || THE LINE :165 C. Størmer, *Quelques théorèmes sur l'équation de | NO READ STATED | -
+    :71 [SAYS] This is the smallest case of Gauss's theory of genera, by which the class group of an imaginary quadratic field has exactly 2^(t−1) elements of order dividing 2, t being the number of ramified primes (Cox, Proposition 3.11, stated for classes of forms of negative discriminant, with the number of genera in his Theorem 3.15). || THE LINE :159 D. A. Cox, *Primes of the Form | NO READ STATED | -
+    :86 [SAYS] - The modular group's generators of orders 2 and 3 (§2) stand behind the transformation law of the theta function, which is one of the instructions in the description of ξ that *A Place to Stand* gives. || THE LINE :166 *A Place to Stand*; *Balance and Positivity*; | NO READ STATED | -
+    :93 [SAYS] **What an earlier edition read into the seven.** The catalogue of the instructions for ξ in *A Place to Stand* has seven entries, and earlier papers read those seven and the seven fields as one object. || THE LINE :166 *A Place to Stand*; *Balance and Positivity*; | NO READ STATED | -
+## (f) THE AUTHOR`S WORD ((R404)(6)(c), (d)): an edition with its predecessor inside whose gate prints no item enters on the ruling`s delivery in its predecessor`s place; one whose gate prints an item is put in the one question for such editions; a new entry takes a question of its own; no question before all twenty reads are banked ((6)(b)); this tool enters nothing and decides nothing
+
+### ### **THE GATE FOR The Pair {2, 3} and the Seven Quadratic Fields of Conductor Dividing 24 (PAIR): (a) HOLDS BY THE SCAN -- ORDER HOLDS, ABSENT NONE, IN OTHER WORDS 1, SEVEN COLUMNS 1, OTHER FORMS 0, STEMS 0, CONTRIBUTION LAST ; (b) HOLDS -- ROWS 13, REFUSED 0, NOT ON MAIN 0, A COMMIT WITH NO TAG 0 ; (c) FOR THE READ -- A LINE SAYS WHERE IT WAS READ 4, NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY 2, STANDARD AT TEXT, BY THE BIBLIOGRAPHY 1, TITLES IN ITALICS, NO AUTHOR NAMED 1 ; (b) BESIDE IT, THE BUILDER: REFUSED 0 ; (c) BESIDE IT, THE REFCOMPARE BANK: ROWS 8, NOT IN THE MAP 8 (SAYING READ 0), BODY WORKS 0 WITH NO REFERENCE LINE 0, [W10] NOT ITEMS 5, [W11] 0 ; LINE (c)`S ENTRIES OF ANOTHER KIND 4 ; (d) THE SUMMARY POINTERS 1 FOR THE SEAT`S READ ; (e) THE SWEEP AGAINST 17 PAPER(S) INSIDE BANKED, ITS SECTION AGAINST A PLACE TO STAND v7.4 QUOTED, 51 LINES ; (6)(c) HEADINGS AND BOLD LEAD-INS WITH A COUNT WORD 11, SENTENCES NAMING A SOURCE 5, SAYING 3, WITH A NEGATION NOT READ WHOLE 1, FOR THE SEAT`S READ ; (f) THE ENTRY BY (6)(c) OR A QUESTION OF (6)(d), AFTER ALL TWENTY READS.**
