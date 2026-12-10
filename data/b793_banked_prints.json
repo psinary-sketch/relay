@@ -1,9 +1,71 @@
 {
   "_what": "b793 (R403)(6): the kernels of (6) in the order each was finished, and for (6)(b) to (6)(d) the seat's line for each cited name, read from the bank it names; written by the seat's hand and read by tools/b793_prints.py",
-  "_order": ["SIDE-fano-darkness", "SIDE-compression", "SIDE-simplicity"],
+  "_order": ["SIDE-fano-darkness", "SIDE-compression", "SIDE-simplicity", "SIDE-archimedean", "SIDE-bijection", "SIDE-class-number-anomaly", "SIDE-cosmo", "SIDE-dirichlet-mod-24", "SIDE-frobenius", "SIDE-grh-transfer", "SIDE-li-map", "SIDE-meta", "SIDE-rcurve", "SIDE-spinor", "SIDE-trivium"],
   "_simplicity_note": "(6)(c): the banked print of b698 (data/b698_axioms_SIDE-simplicity_after.txt :1, [propext, Quot.sound]) stands at 049d17f, the README cut's tip, and not at the tag's commit 967f747c, the merge whose tree (573c5ca3) is 049d17f's; the name stands in the print list at :1, so one run was dispatched at the tag's commit (dispatch 4, run 48545074753) and its line is the section's",
+  "_d_note": "(6)(d): a banked print is read as at the tag only where its run's commit is read as the tag's commit; a line at another commit, or at a commit the seat did not read, is named after the words NO BANKED PRINT AT THE TAG as a lead, with no run dispatched (R403)(6)(d)",
   "SIDE-compression": {
     "_how": "(6)(b): built at the seat from the blobs at e9a5a368 with leanprover/lean4:v4.29.0-rc8, the check file tools/b793_compression_check.lean (data/b793_compression_prints.txt, VERDICT BUILT, EXIT 0, PRINTED 1 OF 1)",
     "Compression.compression": "axioms none, SIDE-compression at e9a5a368, built at the seat; read at SIDECompression/ChainLength.lean :39 (data/b793_compression_prints.txt :21)"
+  },
+  "SIDE-archimedean": {
+    "_how": "(6)(d): the tag's commit fcecc454 a merge of 7769d0e4 and 2bd9cc82; b693's run 39360543605 at 2bd9cc82 (data/b693_dispatches.json), its tree equal to the tag's (47f959e2), not the tag's commit; b723's at a branch over v0.1.0",
+    "SIDEArchimedean.archimedean_forces_half": "NO BANKED PRINT AT THE TAG ; the lead: [propext, Classical.choice, Quot.sound] at 2bd9cc82, the merge's second parent with the tag's tree (data/b693_axioms_SIDE-archimedean_after.txt :5) ; read at SIDEArchimedean/Reflection.lean :56"
+  },
+  "SIDE-bijection": {
+    "_how": "(6)(d): the tag's commit b8005043 a merge of 588abc9b and cbb57113; b682's print's commit not read by the seat as the tag's",
+    "SIDEBijection.identity_formation_bijection": "NO BANKED PRINT AT THE TAG ; the lead: none (no axioms) at b682 (data/b682_axioms_SIDE-bijection_after.txt :7), its commit not read as the tag's ; read at SIDEBijection/Theorem.lean :137"
+  },
+  "SIDE-class-number-anomaly": {
+    "_how": "(6)(d): the tag's commit 68df58d4 a merge of a66ac371 and 328a06bf; b684's print's commit not read by the seat as the tag's",
+    "SIDEClassNumberAnomaly.three_weight_1": "NO BANKED PRINT AT THE TAG ; the lead: none at b684 (data/b684_axioms_SIDE-class-number-anomaly_after.txt :8) ; read at SIDEClassNumberAnomaly/Basic.lean :95",
+    "SIDEClassNumberAnomaly.three_weight_2": "NO BANKED PRINT AT THE TAG ; the lead: none at b684 (data/b684_axioms_SIDE-class-number-anomaly_after.txt :9) ; read at SIDEClassNumberAnomaly/Basic.lean :99",
+    "SIDEClassNumberAnomaly.triple_identification_diagonal": "NO BANKED PRINT AT THE TAG ; the lead: none at b684 (data/b684_axioms_SIDE-class-number-anomaly_after.txt :21) ; read at SIDEClassNumberAnomaly/Basic.lean :196",
+    "SIDEClassNumberAnomaly.unique_diagonal": "NO BANKED PRINT AT THE TAG ; the lead: none at b684 (data/b684_axioms_SIDE-class-number-anomaly_after.txt :10) ; read at SIDEClassNumberAnomaly/Basic.lean :103"
+  },
+  "SIDE-cosmo": {
+    "_how": "(6)(d): the tag's commit ca04c8cf a merge of f5d8c7d2 and 1ddeb7c2; b557's probe's commit not read by the seat as the tag's",
+    "knill_laflamme_t1": "NO BANKED PRINT AT THE TAG ; the lead: [propext, Classical.choice, Quot.sound] at b557's probe (data/b557_probe_co.txt :11) ; read at SIDECosmo/SteaneExemplar.lean :69"
+  },
+  "SIDE-dirichlet-mod-24": {
+    "_how": "(6)(d): the tag's commit e5ebdd15; b757's run 43836415096 built e5ebdd15, equal True, its eight names those of Units.lean (data/b757_outcomes.txt :81-:91); the three names of Basic.lean in no print at the tag",
+    "SIDEDirichletMod24.units24_iso_signs": "axioms [propext], SIDE-dirichlet-mod-24 at e5ebdd15, run 43836415096; read at SIDEDirichletMod24/Units.lean :61 (data/b757_outcomes.txt :90)",
+    "SIDEDirichletMod24.all_units_order_two_or_one": "NO BANKED PRINT AT THE TAG ; no lead found ; read at SIDEDirichletMod24/Basic.lean :82",
+    "SIDEDirichletMod24.disc_divides_24": "NO BANKED PRINT AT THE TAG ; no lead found ; read at SIDEDirichletMod24/Basic.lean :145",
+    "SIDEDirichletMod24.phi_24_eq_eight": "NO BANKED PRINT AT THE TAG ; no lead found ; read at SIDEDirichletMod24/Basic.lean :62"
+  },
+  "SIDE-frobenius": {
+    "_how": "(6)(d): the tag's commit 2efe9f2f; b723's run 40885967139 at b4ef3958 over 6b062157, not the tag's commit (data/b723_axiom.txt :120-:131)",
+    "SIDEFrobenius.ST_cubed": "NO BANKED PRINT AT THE TAG ; the lead: [propext, Classical.choice, Quot.sound] at b4ef3958 (data/b723_axiom.txt :131) ; read at SIDEFrobenius/Indicial.lean :98",
+    "SIDEFrobenius.S_squared": "NO BANKED PRINT AT THE TAG ; the lead: [propext, Classical.choice, Quot.sound] at b4ef3958 (data/b723_axiom.txt :130) ; read at SIDEFrobenius/Indicial.lean :95",
+    "SIDEFrobenius.g_two_three": "NO BANKED PRINT AT THE TAG ; the lead: [propext] at b4ef3958 (data/b723_axiom.txt :128) ; read at SIDEFrobenius/Indicial.lean :65",
+    "SIDEFrobenius.g_two_three_minimal": "NO BANKED PRINT AT THE TAG ; the lead: [propext, Classical.choice, Quot.sound] at b4ef3958 (data/b723_axiom.txt :129) ; read at SIDEFrobenius/Indicial.lean :68",
+    "SIDEFrobenius.indicial_forces_half": "NO BANKED PRINT AT THE TAG ; the lead: [propext, Classical.choice, Quot.sound] at b4ef3958 (data/b723_axiom.txt :127) ; read at SIDEFrobenius/Indicial.lean :54"
+  },
+  "SIDE-grh-transfer": {
+    "_how": "(6)(d): the tag's commit 6e149db3 a merge of 7f3e3156 and d4870725; b554's and b555's probes' commits not read by the seat as the tag's",
+    "SIDEGRHTransfer.grh_structural_exhaustiveness_proved": "NO BANKED PRINT AT THE TAG ; the lead: [propext, Classical.choice, Quot.sound] at b555's probe (data/b555_probe_g2.txt :66) ; read at SIDEGRHTransfer/GRHBridge.lean :139"
+  },
+  "SIDE-li-map": {
+    "_how": "(6)(d): the tag's commit 9e02bc00 a merge of 74906c91 and e8bd373a; b688's print's commit not read by the seat as the tag's",
+    "LiLinearMap.lam_add": "NO BANKED PRINT AT THE TAG ; the lead: [propext, Quot.sound] at b688 (data/b688_axioms_SIDE-li-map_after.txt :9) ; read at LiLinearMap.lean :55",
+    "LiLinearMap.lam_nonneg_of_nonneg": "NO BANKED PRINT AT THE TAG ; the lead: [propext, Quot.sound] at b688 (data/b688_axioms_SIDE-li-map_after.txt :14) ; read at PrimeLedgerPositivity.lean :70"
+  },
+  "SIDE-meta": {
+    "_how": "(6)(d): the tag's commit 6bb7b23b; no banked print line found for its cited name",
+    "SIDEMeta.SIDESystem": "NO BANKED PRINT AT THE TAG ; no lead found ; read at SIDEMeta/Meta/SIDESystem.lean :99"
+  },
+  "SIDE-rcurve": {
+    "_how": "(6)(d): the tag's commit 54c90407 a merge of 29885e50 and e3df8667; b691's print's commit not read by the seat as the tag's; b723's at a branch over v0.1.0",
+    "SIDERCurve.beta_V_re": "NO BANKED PRINT AT THE TAG ; the lead: [propext, Classical.choice, Quot.sound] at b691 (data/b691_axioms_SIDE-rcurve_after.txt :3) ; read at SIDERCurve/Criterion.lean :37",
+    "SIDERCurve.monotone_unique_zero": "NO BANKED PRINT AT THE TAG ; the lead: [propext, Classical.choice, Quot.sound] at b691 (data/b691_axioms_SIDE-rcurve_after.txt :1) ; read at SIDERCurve/Criterion.lean :26",
+    "SIDERCurve.monotonicity_formula": "NO BANKED PRINT AT THE TAG ; the lead: [propext, Classical.choice, Quot.sound] at b691 (data/b691_axioms_SIDE-rcurve_after.txt :2) ; read at SIDERCurve/Criterion.lean :32"
+  },
+  "SIDE-spinor": {
+    "_how": "(6)(d): the tag's commit 7e570eed a merge of aca59d19 and 20d63920; b688's print's commit not read by the seat as the tag's; b723's at a branch over v0.1.0",
+    "SIDESpinor.spinor_forces_half": "NO BANKED PRINT AT THE TAG ; the lead: [propext, Classical.choice, Quot.sound] at b688 (data/b688_axioms_SIDE-spinor_after.txt :8) ; read at SIDESpinor/Spinor.lean :74"
+  },
+  "SIDE-trivium": {
+    "_how": "(6)(d): the tag's commit 6ede9af6 a merge of 135be2e1 and fd42d96d; b684's print's commit not read by the seat as the tag's",
+    "Trivium.trivium_theorem": "NO BANKED PRINT AT THE TAG ; the lead: [propext, Classical.choice, Quot.sound] at b684 (data/b684_axioms_SIDE-trivium_after.txt :18) ; read at Trivium/Bijection.lean :264"
   }
 }
