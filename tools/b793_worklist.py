@@ -2334,7 +2334,7 @@ EF_BRANCHES_ENTERING = ('01fd33c2d7dc62d4702b075de3dda9253c5c2f87', '0395f15d3b2
 # ### small size (item a), 3-9 L9c (item b), 10 L11c (item c), 11-12 L11d and L12 (item d), 13 the closing build from source at ffefddc6
 # ### (restore off, route (i)); a repeat appended where the closing build stops under the hold (set at Component 4, events (106))
 EF_RUNS = (48536568865,)   # ### b793 (R403)(5): SIDE-explicit-formula's print run by run id, set as made (dispatch 1, printsEF at f2c238aa on main, sent 11:33:20Z); b791's two stand in git at tools/b791_worklist.py
-SK_RUNS = ()   # ### b793 (R403)(5): SIDE-kernel's print run by run id, set as made
+SK_RUNS = (48538681475,)   # ### b793 (R403)(5): SIDE-kernel's print run by run id, set as made (dispatch 2, printsSK at a635255e on main, sent 11:45:55Z)
 LV_RUNS = ()   # ### b793 (R403)(5), (R403)(15): SIDE-lv-conservation`s print run by run id, set as made; b753's line above kept
 SK_RUNS_B774 = (46682886113, 46700088466, 46701732874)   # ### b774 (L)(b), (4)(e), (L)(m), (8): SIDE-kernel's dispatches by run id, in their order: 2 row 1 and the engine at 91c599e2 KERNEL; 5 the statement file at 4705c562 KERNEL; 6 the prints at main 4705c562 KERNEL
 LV_RUNS_B774 = (46706604161, 46709233442, 46710880513)   # ### b774 (6), (5)(e), (8): SIDE-lv-conservation's dispatches by run id, in their order: 7 the port at 30adba6c KERNEL; 8 the root files at 803b29d6 KERNEL; 9 the prints at main 803b29d6 KERNEL
