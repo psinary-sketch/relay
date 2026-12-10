@@ -63,7 +63,7 @@ CLAUSES = (
     ('(R396)(2)(g)', 'THE DEFAULT AT A REFUSAL OF THE CLOSE', 'NOT USED: no tool of the close refused to this page'),
     ('(R396)(2)(h)', 'THE HOST`S RESTART FLAG', 'USED at every commit: the flag read, never set, no restart'),
     ('(R397)(2)(l)', 'THE PAPERS` COMMITS', 'USED: papers 57be4415, the step row committed before its push, pushed and read back'),
-    ('(R397)(2)(m)', 'THE CHAIN READ FIRST AFTER A SUMMARY', 'BROKEN at the summaries of 10:25:55Z, 10:38:52Z, 11:03:46Z and 12:06:57Z (defects (b), (c), (h)) ; the restatement made after each'),
+    ('(R397)(2)(m)', 'THE CHAIN READ FIRST AFTER A SUMMARY', 'BROKEN at the summaries of 10:25:55Z, 10:38:52Z, 11:03:46Z and 12:06:57Z (defects (b), (c), (h)) ; the restatement made after each ; KEPT at 12:58:01Z (events (37))'),
     ('(R399)(2)(p)', 'THE AMENDMENT ROWS FIRST', 'USED at step 2 (relay 4c9d8b2c), straight after the opening row'),
     ('(R399)(2)(r)', 'PROBE OUTPUT OUT OF THE TRACKED TREE', 'USED: as (R396)(2)(d) above'),
     ('(R399)(2)(s)', 'THE CHAIN READ FIRST, THE OPENING LINE OF THE PROGRESS NOTE', 'BROKEN as (R397)(2)(m) above ; the progress note opens with the chain read`s command'),
@@ -75,7 +75,7 @@ CLAUSES = (
     ('(R401)(2)(aa)', 'NO LINE QUOTED THAT HOLDS A ZERO`S FIGURE', 'KEPT: no read or report of the act quotes one ; this page screened for the figures'),
     ('(R402)(2)(ac)', '[U3] AND THE EIGHT LETTERS', 'USED: carried unchanged ; [U3] not met at a step ; no letter withdrawn, no pushed row rewritten'),
     ('(R403)(2)(t)', 'THE DELETE, NAMED', 'NOT USED: no branch deleted ; push-b793-preroot and push-b793-prints stand, moved forward by the one-call tool'),
-    ('(R403)(2)(ae)', 'THE CONTINUATION AFTER A STOP', 'NOT USED: no stop ; the act ran in one session (eacd15c7) through four summaries'),
+    ('(R403)(2)(ae)', 'THE CONTINUATION AFTER A STOP', 'NOT USED: no stop ; the act ran in one session (eacd15c7) through five summaries'),
     ('(R403)(2)(af)', 'EACH PART BANKED AND PUSHED BEFORE THE NEXT', 'USED at (4) (step 10), (5) for each kernel (steps 17, 23, 27), (6)(a), (b), (c) each (steps 31, 32, 36) ; '
      '(6)(d)`s twelve reads banked and pushed as one part (step 38, events (32)) ; each dispatch`s row committed before its send (steps 13, 19, 25, 33) ; each kernel`s remote read before its commit, push and tag'),
 )
