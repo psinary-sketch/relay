@@ -104,6 +104,15 @@ WORDS = {
              "## THE ITEMS: 0. The builder REFUSED 0. An edition by keys with its predecessor inside whose gate prints no item: it enters in v1.5's place"),
     # ### (6)(d): none before its answer; each key edited in after the author's answer to the composer question that carries it, and
     # ### committed before its stage
+    # ### the three questions of data/b794_put_1.json, asked 18:37:51Z and answered 18:55:01Z, banked by fold.py record answers in
+    # ### data/b794_author_answers.txt; each needle the question's last words and the answer
+    'EXCL': (ANSWERS, 'data/b794_put_1.json', 'Does The Exclusion Argument enter the gated repository?"="Enter it, items carried"', '(6)(d)'),
+    'ALP': (ANSWERS, 'data/b794_put_1.json', 'Does the Alpöge paper enter the gated repository?"="Enter it, items carried"', '(6)(d)'),
+    'EPS': (ANSWERS, 'data/b794_put_1.json', 'Which of these five editions enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(d)'),
+    'SIL': (ANSWERS, 'data/b794_put_1.json', 'Which of these five editions enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(d)'),
+    'SI': (ANSWERS, 'data/b794_put_1.json', 'Which of these five editions enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(d)'),
+    'THIRD': (ANSWERS, 'data/b794_put_1.json', 'Which of these five editions enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(d)'),
+    'WSC': (ANSWERS, 'data/b794_put_1.json', 'Which of these five editions enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(d)'),
 }
 # ### a word typed by the author in place of a menu's answer: none at this act yet; '_T' is the planted control's alone (selftest (24))
 TYPED = {'_T': ('The Residue v2.7', 'The Residue of the Riemann Hypothesis, v2.7')}
@@ -126,7 +135,7 @@ def typed_ok(k, text=None, q=None):
     return TYPED[k][1] in q and ' '.join(t.split()).count(TYPED[k][0]) == 1
 STANDING_KEYS = ()   # ### no word for gates ahead stands at this act: each key enters on the answer to its own question
 STALE_WORD = "The author's word for a clean gate"   # ### carried from b782: the word of 3 December 16:48 is not used at this act either
-PLACED = {}   # ### no placing before the author's answer: SI's :61 (gate 15's ITEM 1, the line placed for v3.2 alone at b790) is placed only by the answer to (6)(d)'s question, edited in after it; every other edition screened with no lift (selftest (13), (21))
+PLACED = {'SI': (61, ['id4'])}   # ### the author's answer to data/b794_put_1.json's third question, "Enter each, items carried", whose option says "Spectral Inertness with :61 as placed", for v3.3 alone; before it, no placing: SI's :61 (gate 15's ITEM 1, the line placed for v3.2 alone at b790) is placed only by the answer to (6)(d)'s question, edited in after it; every other edition screened with no lift (selftest (13), (21))
 ORDER = GT.ORDER
 TITLES = dict(GT.TITLES)
 EDITIONS = dict(GT.EDITIONS)
