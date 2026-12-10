@@ -104,8 +104,8 @@ def kernel_section(k, rows, newest, drows):
     ax = B.axioms_of(axt)
     base = nb.get('commit') or ''
     added = [x for x in listed(k, sha) if x not in set(listed(k, base))] if sha and base else []
-    L.append('## %s, (5): dispatch %s (item %s), run %s, at %s on %s; the newest tag %s at %s' % (
-        k, r.get('n'), r.get('item'), r['run'], sha[:8], r.get('at_ref'), nb.get('tag'), base[:8]))
+    L.append('## %s, %s: dispatch %s (item %s), run %s, at %s on %s; the newest tag %s at %s' % (
+        k, '(5)' if k in FIVE else '(6)(c)', r.get('n'), r.get('item'), r['run'], sha[:8], r.get('at_ref'), nb.get('tag'), base[:8]))
     L.append('  THE READ: verdict %s ; build exit %s ; the ref built %s ; the axioms print %s ; the axioms file %s lines, sha256 %s ; sorryAx %s' % (
         r.get('verdict'), r.get('build_exit'), 'EQUAL' if r.get('built_equal') else 'NOT EQUAL', r.get('axioms_print'), r.get('axioms_file_lines'),
         (r.get('axioms_sha256') or '')[:16], 'present' if r.get('sorryAx') else 'absent'))
