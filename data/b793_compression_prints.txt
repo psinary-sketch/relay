@@ -1,0 +1,23 @@
+b793 -- SIDE-compression AT v0.2.0 BUILT AT THE SEAT AND ITS CITED NAME PRINTED, (R403)(6)(b) (2026-12-10)
+
+### by tools/b793_compression.py run --write at 2026-12-10T12:16:52Z: the files of the tag read from git`s blobs at e9a5a368 into the run folder`s
+### source tree, outside the kernel`s tree; each module built in import order with the toolchain the pin names to an olean in the
+### run folder; the axioms printed from tools/b793_compression_check.lean with the search path that folder. No commit, no checkout.
+
+  THE TAG: v0.2.0 peeled e9a5a368 ; WANTED e9a5a368 ; EQUAL
+  THE KERNEL`S HEAD: 8e9c578b ; the files that differ from the tag: README.md
+  THE TREE BEFORE: CLEAN
+  THE TOOLCHAIN PIN: leanprover/lean4:v4.29.0-rc8 ; AS READ BY THE RULING (its pin)
+  THE FILE: SIDECompression/Basic.lean at e9a5a368, 11373 bytes, 313 lines, sha256 907e730ec152c4c0 ; imports none
+  THE FILE: SIDECompression/ChainLength.lean at e9a5a368, 2514 bytes, 58 lines, sha256 d114c10de8b31d47 ; imports none
+  THE FILE: SIDECompression.lean at e9a5a368, 64 bytes, 2 lines, sha256 bfdb7731f0a53280 ; imports import SIDECompression.Basic, import SIDECompression.ChainLength
+  THE LEAN THE PIN RESOLVES: Lean (version 4.29.0-rc8, x86_64-w64-windows-gnu, commit 513160ea59dfd60defec325636bbc5215a8a6e7e, Release) ; AS PINNED
+  THE BUILD: lean SIDECompression/Basic.lean -o <the run folder>/SIDECompression/Basic.olean ; exit 0 ; 65.0 s ; output lines 0 ; the olean 473952 bytes
+  THE BUILD: lean SIDECompression/ChainLength.lean -o <the run folder>/SIDECompression/ChainLength.olean ; exit 0 ; 1.0 s ; output lines 0 ; the olean 43056 bytes
+  THE BUILD: lean SIDECompression.lean -o <the run folder>/SIDECompression.olean ; exit 0 ; 0.9 s ; output lines 0 ; the olean 1400 bytes
+  THE CHECK: lean tools/b793_compression_check.lean, the search path the run folder ; exit 0 ; 1.0 s ; output lines 1
+    | 'Compression.compression' does not depend on any axioms
+  THE CITED NAME, in (P)`s form:
+    Compression.compression: axioms none, SIDE-compression at e9a5a368, built at the seat; read at SIDECompression/ChainLength.lean :39
+### VERDICT: BUILT, EXIT 0 ; PRINTED 1 OF 1 ; WITHIN THE THREE STANDARD AXIOMS 1 OF 1 ; ERROR OR sorryAx LINES 0 ; THE CHECK EXIT 0
+  THE TREE AFTER: CLEAN ; no commit, no checkout, no file written in it
