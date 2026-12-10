@@ -106,8 +106,10 @@ def wanted():
     gd = getattr(K, 'GATED_DIR', None)
     gd = gd if gd and os.path.isdir(gd) else None
     cap, rb = last_capture(PREV, 'Leveled-Foundations-Safe')
-    out.append(('the gated repository', gd, [('refs/heads/main', 'commit', rb, g(gd, 'rev-parse', 'refs/heads/main')[1] if gd else '',
-                                              'the read-back of %s, b791 pushing none' % (cap or 'NO CAPTURE'))]))
+    # ### b791, (R401)(2)(w), at its dry: the gated clone keeps no local main (its entries made on push-b790-safe, read by HEAD as
+    # ### tools/b790_close.py reads it); rev-parse of the absent ref printed the ref's own name, read NOT EQUAL. The local column reads HEAD.
+    out.append(('the gated repository', gd, [('refs/heads/main', 'commit', rb, g(gd, 'rev-parse', 'HEAD')[1] if gd else '',
+                                              'the read-back of %s, b791 pushing none ; local the clone`s HEAD, no local main' % (cap or 'NO CAPTURE'))]))
     heads = dict((os.path.basename(p.rstrip('/')), h) for p, h in K.LEAN_TREES)
     paths = dict((os.path.basename(p.rstrip('/')), p) for p, _h in K.LEAN_TREES)
     for kn, tag, obj, peeled in K.ORDER_TAGS:
