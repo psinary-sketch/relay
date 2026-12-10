@@ -2745,7 +2745,6 @@ def rebuild_wf_ok(S):
         (_blob('D:/relay', K.PRE_RELAY, 'tools/standing/VERSION') or '').strip() == 'v1.40.10' and K.STANDING_VERSION_ENTERING == 'v1.40.10' and K.STANDING_VERSION == 'v1.40.11'
         and len(K.STANDING_REPAIRS) == 1 and K.STANDING_REPAIRS[0][:3] == ('route', 'v1.40.11', 'b4fdd028')
         and 'by the kernel route b785 ordered, its control planted before any kernel write' in text,
-        'entering %s ; now %s ; repairs %d' % (K.STANDING_VERSION_ENTERING, K.STANDING_VERSION, len(K.STANDING_REPAIRS)), '0')
 #⟪END⟫
 #⟪SECTION citation 5⟫
     add('ferry', 'data/standing_clauses_v9.txt present, row (83) the repeat rule', os.path.exists(p('data', 'standing_clauses_v9.txt'))
@@ -2791,10 +2790,10 @@ def rebuild_wf_ok(S):
         'OPEN_TRAILS %d ; FINDINGS %d ; REGISTRY %d ; ERRATA %d entries, last non-blank %d ; BIBLIOGRAPHY %d' % (lnb_(ot5_), lnb_(fi5_), lnb_(rg5_), len(eh5_), lnb_(er5_), lnb_(bi5_)), '1')
     # ### (R403) ferry (read first): b792's closing and banks, b791's for the form of an act that dispatches and tags, b785's and b783's
     # ### prints, b788's events (4) to (6); each tracked at the act's start and its working bytes equal to that blob
-    RF_ = ('data/b792_closing.txt', 'data/b792_steps.json', 'data/b791_closing.txt', 'data/b791_steps.json', 'data/b791_axiom_prints.txt', 'data/b791_dispatch_rows.json',
+    RF_ = ('data/b792_closing.txt', 'data/b791_closing.txt', 'data/b791_steps.json', 'data/b791_axiom_prints.txt', 'data/b791_dispatch_rows.json',
            'data/b785_axiom_prints.txt', 'data/b785_dispatch_rows.json', 'data/b783_axiom_prints.txt', 'data/b783_fano_prints.txt', 'data/b788_events.txt')
     rf_ = [(f_, raw_('D:/relay', K.PRE_RELAY, f_), open(p(*f_.split('/')), 'rb').read() if os.path.exists(p(*f_.split('/'))) else None) for f_ in RF_]
-    add('ruling SCOPE READ, ferry (read first)', 'the earlier acts` banks this act reads and leaves unedited, each tracked at the act`s start and its working bytes that blob`s: b792`s closing and step rows; b791`s closing, step rows, prints and dispatch rows; b785`s prints and dispatch rows; b783`s prints and fano prints; b788`s events; the ferry`s "data/b783_axiom_prints.txt at :158 to :165"',
+    add('ruling SCOPE READ, ferry (read first)', 'the earlier acts` banks this act reads and leaves unedited, each tracked at the act`s start and its working bytes that blob`s: b792`s closing (its step rows apart, row 28 written at f3def6a5 after the act`s start); b791`s closing, step rows, prints and dispatch rows; b785`s prints and dispatch rows; b783`s prints and fano prints; b788`s events; the ferry`s "data/b783_axiom_prints.txt at :158 to :165"',
         all(bool(a_) and a_ == b_ for _f, a_, b_ in rf_) and 'data/b783_axiom_prints.txt at :158 to :165' in text,
         ' ; '.join('%s %s' % (f_.split('/')[-1], 'EQUAL' if (a_ and a_ == b_) else 'DIFFERS') for f_, a_, b_ in rf_), '0')
     # ### (R403)(2), (5), (15): the worklist's constants as step zero sets them
