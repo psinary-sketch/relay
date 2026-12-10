@@ -1,0 +1,454 @@
+b794 -- (S)(5) THE SWEEP FOR MUTUAL LIGHT, FOR SI (Spectral Inertness of the Product Formula) AGAINST THE 17 PAPER(S) INSIDE THE GATED REPOSITORY`S CLONE AT e3f4cd13 OTHER THAN ITS OWN EARLIER EDITION (Spectral_Inertness_v3_2.md, set apart), at 2026-12-10T17:49:54Z, by tools/b794_gate.py through tools/b775_sweep.py`s report (the claims of (S)(5)(iv): relay data/b775_claims.txt). It prints; it decides nothing.
+  a paper inside carrying the entering title, left out of the sweep: 1
+
+## AGAINST *A Place to Stand*
+### (i) declarations cited by both: 3 (the entering cites 9, this paper 88)
+  `ProductFormula.adelic_norm_cpow_eq_one` at SIDE-kernel
+    E :132 P4b at v1.12 | claim: For a nonzero rational number q and a complex number s, (\|q\|·∏ \|q\|_p)^s = 1 | grade: DERIVES | status: derived; the statement on the idele classes at the principal ideles
+    P :1921 I4b at v1.9 | claim: For a nonzero rational number q and a complex number s, (\|q\|·∏ \|q\|_p)^s = 1 | grade: DERIVES | status: derived: the theorem of Chapter 13 at the principal ideles. On all the norm-one idele classes that theorem is proved on the page from Tate's construction and is not compiled
+  `ProductFormula.product_formula_rat` at SIDE-kernel
+    E :130 P3 at v1.12 | claim: For a nonzero rational number q, \|q\|·∏ \|q\|_p = 1 over the primes dividing its numerator or its denominator | grade: DERIVES | status: derived
+    P :1919 I3 at v1.9 | claim: The product formula for every nonzero rational number | grade: DERIVES | status: derived
+  `ProductFormula.s_darkness_from_product` at SIDE-kernel
+    E :131 P4 at v1.12 | claim: For a prime p, a nonzero rational q and an integer s, (p^(v_p(q))·\|q\|_p)^s = 1 | grade: DERIVES | status: derived
+    P :1920 I4 at v1.9 | claim: Each local factor of the product formula, raised to any integer power, is 1 | grade: DERIVES for integer exponents | status: derived for integer s
+### (ii) pointers: the entering to this paper 1 ; this paper to the entering 4
+  E -> P, at Related Work: This paper develops the spectral inertness of the product formula, and the closure that rests on it, of the account of the companion monograph *A Place to Stand* (2026), whose criterion is compiled: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (17: account, classk, companion, compiled, criterion, develops, equivalent, formula): 27.3 The Located Statement
+      | :1542 The account of this monograph is carried to one statement. This section says what the statement is, where the account meets it, whose work it rests on, what is compiled beside it, and what stands without it.
+      | :1544 **The statement.** Weil positivity on classK (`h2_sign`): for every test function k of the class, the arithmetic side of the explicit formula is nonnegative. It is equivalent to the Riemann Hypothesis, and the equivalence is compiled in both directions (`h2_sign_iff_rh`). In the account's own terms ...
+      | :1546 **Where the account meets it.** The catalogue leaves out no source, each stage at its standing (Chapter 15), and no class of it couples Re ξ to Im ξ at a point off the line (the per-class exclusion). The zeros themselves belong to the whole specification: no class alone produces one, on the line or ...
+  P -> E, at How to Read This Work: - *Spectral Inertness of the Product Formula*: what the product formula does not carry (Chapter 13).
+      beneath, the section of the paper pointed to, THE HEAD (no place named, fewer than three words shared): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v3.3, 2026-12-10
+      | :7 ---
+  P -> E, at 13.2 The s-Darkness Theorem: The product formula's spectral silence is a theorem, not a modeling choice: for complex s on the norm-one idele classes it is proved from Tate's construction (the companion paper *Spectral Inertness of the Product Formula*).
+      beneath, the section of the paper pointed to, BY WORDS SHARED (9: classes, complex, construction, formula's, idele, norm, proved, tate's): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v3.3, 2026-12-10
+      | :7 ---
+  P -> E, at 13.3 Sealing Spectra: The Closure corollary of *Spectral Inertness of the Product Formula*, proved on the page there, says that no structural force outside ℚ's field structure acts on the zeros of ξ(s) through the Tate construction: every constraint on zeros enters through ℚ's field data, and the Tate construction is the complete pipeline from ℚ's field data to ξ(s).
+      beneath, the section of the paper pointed to, BY WORDS SHARED (16: acts, closure, constraint, construction, corollary, data, enters, field): Consequences
+      | :65 **Corollary (Three Sources).**
+      | :66 All zero-location constraints in the Tate construction of ξ(s) trace to ℚ's field structure:
+      | :67 **Additive structure** (ℚ, +): Poisson summation produces the functional equation ξ(s) = ξ(1−s).
+  P -> E, at 19.3 What the Account Uses: Proved on the page from Tate's thesis (*Spectral Inertness of the Product Formula*); in Lean the product formula is compiled for every nonzero rational number (`product_formula_rat`)
+      beneath, the section of the paper pointed to, BY WORDS SHARED (3: proved, tate's, thesis): Consequences
+      | :65 **Corollary (Three Sources).**
+      | :66 All zero-location constraints in the Tate construction of ξ(s) trace to ℚ's field structure:
+      | :67 **Additive structure** (ℚ, +): Poisson summation produces the functional equation ξ(s) = ξ(1−s).
+### (iii) terms defined in both glossaries: 0 (the entering defines 12, this paper 49) ; near, for the read: 1
+  NEAR: E :179 Spectrally inert  |  P :2183 Spectrally inert (s-dark)
+
+## AGAINST *Balance and Positivity: What the Euler Product's Symmetry Gives and What the Explicit Formula Asks*
+### (i) declarations cited by both: 1 (the entering cites 9, this paper 20)
+  `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula
+    E :136 P8 at v0.51 | claim: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+    P :123 P1 at v0.47 | claim: Weil positivity on classK is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 0
+### (iii) terms defined in both glossaries: 0 (the entering defines 12, this paper 5) ; near, for the read: 0
+
+## AGAINST *Exhaustive Enumeration as a Mathematical Method*
+### (i) declarations cited by both: 3 (the entering cites 9, this paper 9)
+  `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula
+    E :136 P8 at v0.51 | claim: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+    P :130 M7 at v0.47 | claim: The second completeness condition at ξ(s): Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+  `SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero` at SIDE-explicit-formula
+    E :134 P6 at v0.51 | claim: The Epstein zeta function of x² + xy + 6y² has a zero off the line | grade: DERIVES | status: derived; the control
+    P :131 M8 at v0.47 | claim: The Epstein zeta function of x² + xy + 6y² has a zero off the line | grade: DERIVES | status: derived; the control
+  `ProductFormula.product_formula_rat` at SIDE-kernel
+    E :130 P3 at v1.12 | claim: For a nonzero rational number q, \|q\|·∏ \|q\|_p = 1 over the primes dividing its numerator or its denominator | grade: DERIVES | status: derived
+    P :127 M4 at v1.9 | claim: For a nonzero rational number q, \|q\|·∏ \|q\|_p = 1 over the primes dividing its numerator or its denominator | grade: DERIVES | status: derived
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 4
+  P -> E, at Spectral Inertness: The spectral inertness theorem (*Spectral Inertness of the Product Formula*, this collection) proves that the product formula ∏_v |x|_v = 1 — the global coherence condition holding the places together — is spectrally inert: it builds the integration domain for ξ(s) but introduces no constraint depending on the spectral parameter.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (12: builds, condition, constraint, depending, domain, inert, integration, introduces): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v3.3, 2026-12-10
+      | :7 ---
+  P -> E, at The Domain Ostrowski: Each of the four formation stages is certified at its own standing: by a theorem for the places of ℚ (Ostrowski) and for the interfaces (*Spectral Inertness of the Product Formula*), and by an argument for the one global step of the transformation stage, for the output stage (from three classical theorems, the vanishing of H¹(ℂ, 𝒪) among them, Cartan's Theorem B in the case of the plane) and for t...
+      beneath, the section of the paper pointed to, BY WORDS SHARED (12: among, companion, ostrowski, output, places, ring, specification, stage): Consequences
+      | :65 **Corollary (Three Sources).**
+      | :66 All zero-location constraints in the Tate construction of ξ(s) trace to ℚ's field structure:
+      | :67 **Additive structure** (ℚ, +): Poisson summation produces the functional equation ξ(s) = ξ(1−s).
+  P -> E, at Statements with no Lean statement: classical: Tate 1950; *Spectral Inertness of the Product Formula*, this collection
+      beneath, the section of the paper pointed to, THE HEAD (no place named, fewer than three words shared): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v3.3, 2026-12-10
+      | :7 ---
+  P -> E, at References (a reference entry): *Spectral Inertness of the Product Formula*, a companion paper.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (5: companion, formula, inertness, product, spectral): Consequences
+      | :65 **Corollary (Three Sources).**
+      | :66 All zero-location constraints in the Tate construction of ξ(s) trace to ℚ's field structure:
+      | :67 **Additive structure** (ℚ, +): Poisson summation produces the functional equation ξ(s) = ξ(1−s).
+### (iii) terms defined in both glossaries: 8 (the entering defines 12, this paper 13) ; near, for the read: 0
+  ξ(s)  |  ξ(s)
+    E :169 ½ s(s − 1) Λ(s), Riemann's entire function
+    P :167 ½ s(s − 1) π^(−s/2) Γ(s/2) ζ(s)
+  ζ(s)  |  ζ(s)
+    E :170 Riemann zeta function
+    P :166 Riemann zeta function
+  Φ  |  Φ
+    E :171 Test function (Schwartz–Bruhat) in the Tate integral
+    P :171 Φ(t) = 2 Σ_{n ≥ 1} exp(−π n² t²), the function integrated in the Tate integral
+  C¹_ℚ  |  C¹_ℚ
+    E :173 Norm-one idele class group
+    P :172 Norm-one idele class group
+  ∏_v |x|_v = 1  |  ∏_v |x|_v = 1
+    E :174 Product formula
+    P :173 Product formula
+  σ  |  σ
+    E :176 Real part of s
+    P :169 Real part of s
+  ℚ  |  ℚ
+    E :177 Field of rational numbers
+    P :170 Field of rational numbers
+  Γ(s)  |  Γ(s)
+    E :178 Gamma function
+    P :175 Gamma function
+
+## AGAINST *Index Arity at the Critical Line*
+### (i) declarations cited by both: 1 (the entering cites 9, this paper 18)
+  `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula
+    E :136 P8 at v0.51 | claim: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+    P :92 A1 at v0.47 | claim: Weil positivity on classK is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 0
+### (iii) terms defined in both glossaries: 0 (the entering defines 12, this paper 4) ; near, for the read: 0
+
+## AGAINST *Invariance Barriers in Analytic Number Theory*
+### (i) declarations cited by both: 2 (the entering cites 9, this paper 28)
+  `SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero` at SIDE-explicit-formula
+    E :134 P6 at v0.51 | claim: The Epstein zeta function of x² + xy + 6y² has a zero off the line | grade: DERIVES | status: derived; the control
+    P :150 D1 at v0.47 | claim: Z has a zero in its configuration with real part different from 1/2 | grade: DERIVES | status: derived
+  `SIDEExplicitFormula.Schema.ZQ.zq_coeff_not_multiplicative` at SIDE-explicit-formula
+    E :135 P7 at v0.51 | claim: The coefficients of that function are not multiplicative | grade: DERIVES | status: derived
+    P :153 D4 at v0.47 | claim: r(n)/2 is not multiplicative | grade: DERIVES | status: derived
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 0
+### (iii) terms defined in both glossaries: 0 (the entering defines 12, this paper 6) ; near, for the read: 0
+
+## AGAINST *Weil positivity is equivalent to the Riemann Hypothesis: the criterion compiled in Lean, with a control it detects*
+### (i) declarations cited by both: 0 (the entering cites 9, this paper 39)
+### (ii) pointers: the entering to this paper 1 ; this paper to the entering 0
+  E -> P, at For readers of the deposited edition: The monograph's criterion is compiled: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis (P8). Where the Hypothesis stands is stated in *Weil Positivity Is Equivalent to the Riemann Hypothesis*.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (4: classk, criterion, sign, stated): Correspondence
+      | :35 Each row is checked by opening the file at the tag and running `#print axioms` on the name. The axiom profile of the rows is read from the build (propext, Classical.choice and Quot.sound for each row printed at its tag). Rows whose file is `OnePageStatement.lean` are stated together in that file, wh...
+      | :37 | Label | Claim | Declaration | Kernel and tag | File and line | Grade | Status |
+      | :38 |:--|:--|:--|:--|:--|:--|:--|
+### (iii) terms defined in both glossaries: 0 (the entering defines 12, this paper 11) ; near, for the read: 0
+
+## AGAINST *Paths to the critical line*
+### (i) declarations cited by both: 3 (the entering cites 9, this paper 41)
+  `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula
+    E :136 P8 at v0.51 | claim: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+    P :242 §1, §2 at v0.47 | claim: Weil positivity on the named class is equivalent to the Riemann Hypothesis | grade: DERIVES | status: derived; the statement it concerns is equivalent to the Hypothesis
+  `SIDEExplicitFormula.Schema.ZQ.zq_coeff_not_multiplicative` at SIDE-explicit-formula
+    E :135 P7 at v0.51 | claim: The coefficients of that function are not multiplicative | grade: DERIVES | status: derived
+    P :245 §2, §3 at v0.47 | claim: the control's coefficients are not multiplicative | grade: DERIVES | status: derived; r(n)/2 is not multiplicative, at 2 and 3
+  `ProductFormula.conservation_of_spectra` at SIDE-kernel
+    E :133 P5 at v1.12 | claim: The Spectral Inertness Theorem, part (i): on the norm-one idele classes \|x\|_𝔸^s = 1 for every complex s | grade: NOT THE CLAIM: the declaration states 1^s = 1 in ℚ for every integer s | status: not compiled; proved in this paper from Tate's construction
+    P :259 R11 at v1.9 | claim: 1^s = 1 for every integer s | grade: DERIVES of a model statement | status: derived; the reading as the product formula is written
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 0
+### (iii) terms defined in both glossaries: 0 (the entering defines 12, this paper 10) ; near, for the read: 0
+
+## AGAINST *The Level Curves of the Real Part of ξ: the Geometric Path to the Line, One Zero on Each Arc, and Where the Hadamard Sum Stops*
+### (i) declarations cited by both: 0 (the entering cites 9, this paper 12)
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 0
+### (iii) terms defined in both glossaries: 0 (the entering defines 12, this paper 5) ; near, for the read: 0
+
+## AGAINST *Simplicity of Riemann Zeros*
+### (i) declarations cited by both: 0 (the entering cites 9, this paper 29)
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 1
+  P -> E, at For readers of the edition of 2 October 2026: The product formula is compiled, for every nonzero rational and every complex power; the theorem at the idele classes is argued in *Spectral Inertness*.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (3: classes, idele, theorem): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v3.3, 2026-12-10
+      | :7 ---
+### (iii) terms defined in both glossaries: 0 (the entering defines 12, this paper 5) ; near, for the read: 0
+
+## AGAINST *The Instructions in the Specification of ξ(s), Stage by Stage: Which Structures Bear on the Zeros and the Condition Each Carries*
+### (i) declarations cited by both: 2 (the entering cites 9, this paper 12)
+  `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula
+    E :136 P8 at v0.51 | claim: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+    P :223 C12 at v0.47 | claim: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+  `ProductFormula.product_formula_rat` at SIDE-kernel
+    E :130 P3 at v1.12 | claim: For a nonzero rational number q, \|q\|·∏ \|q\|_p = 1 over the primes dividing its numerator or its denominator | grade: DERIVES | status: derived
+    P :220 C9 at v1.9 | claim: For a nonzero rational number q, \|q\|·∏ \|q\|_p = 1 over the primes dividing its numerator or its denominator | grade: DERIVES | status: derived
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 5
+  P -> E, at n₂ = 3: The Two Kinds of Place and the Transformation Law of θ: On the norm-one idele classes |x|_A^s = 1 for every s ∈ ℂ, so the product formula transmits no information about s (*Spectral Inertness of the Product Formula*, where the statement is compiled for nonzero rational numbers at a complex exponent).
+      beneath, the section of the paper pointed to, BY WORDS SHARED (9: classes, compiled, complex, exponent, idele, nonzero, norm, rational): Correspondence
+      | :124 The Lean for each statement is in SIDE-kernel at tag `v1.12` (`a635255`) and SIDE-explicit-formula at tag `v0.51` (`f2c238a`). To check a row, open the file at the tag and print the axioms of the name. The axiom profile of the rows is read from the build (propext, Classical.choice and Quot.sound for...
+      | :126 | Label | Claim | Declaration | Kernel and tag | File and line | Grade | Status |
+      | :127 |:--|:--|:--|:--|:--|:--|:--|
+  P -> E, at n₄ = 0: Spectral Inertness of Interfaces: Proved from Tate's thesis (Tate 1950; *Spectral Inertness of the Product Formula*, this collection).
+      beneath, the section of the paper pointed to, THE HEAD (no place named, fewer than three words shared): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v3.3, 2026-12-10
+      | :7 ---
+  P -> E, at Correspondence: not compiled as a consequence; the silence of the two interfaces is established on the page (C8, C9; *Spectral Inertness of the Product Formula*; *The Silence of Foundations*)
+      beneath, the section of the paper pointed to, THE HEAD (no place named, fewer than three words shared): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v3.3, 2026-12-10
+      | :7 ---
+  P -> E, at Statements with no Lean statement: classical for the product formula (Tate 1950; *Spectral Inertness of the Product Formula*, this collection); immediate for the distributive law
+      beneath, the section of the paper pointed to, THE HEAD (no place named, fewer than three words shared): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v3.3, 2026-12-10
+      | :7 ---
+  P -> E, at References (a reference entry): *Spectral Inertness of the Product Formula*, a companion paper.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (5: companion, formula, inertness, product, spectral): Consequences
+      | :65 **Corollary (Three Sources).**
+      | :66 All zero-location constraints in the Tate construction of ξ(s) trace to ℚ's field structure:
+      | :67 **Additive structure** (ℚ, +): Poisson summation produces the functional equation ξ(s) = ξ(1−s).
+### (iii) terms defined in both glossaries: 5 (the entering defines 12, this paper 14) ; near, for the read: 0
+  ξ(s)  |  ξ(s)
+    E :169 ½ s(s − 1) Λ(s), Riemann's entire function
+    P :250 ½ s(s − 1) π^(−s/2) Γ(s/2) ζ(s)
+  ζ(s)  |  ζ(s)
+    E :170 Riemann zeta function
+    P :251 Riemann zeta function
+  σ  |  σ
+    E :176 Real part of s
+    P :253 Real part of s
+  ℚ  |  ℚ
+    E :177 Field of rational numbers
+    P :255 The rationals
+  Γ(s)  |  Γ(s)
+    E :178 Gamma function
+    P :257 Gamma function
+
+## AGAINST *The Silence of Foundations*
+### (i) declarations cited by both: 7 (the entering cites 9, this paper 15)
+  `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula
+    E :136 P8 at v0.51 | claim: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+    P :175 S13 at v0.47 | claim: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+  `SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero` at SIDE-explicit-formula
+    E :134 P6 at v0.51 | claim: The Epstein zeta function of x² + xy + 6y² has a zero off the line | grade: DERIVES | status: derived; the control
+    P :173 S11 at v0.47 | claim: The Epstein zeta function of x² + xy + 6y² has a zero off the line | grade: DERIVES | status: derived; the control
+  `SIDEExplicitFormula.Schema.ZQ.zq_coeff_not_multiplicative` at SIDE-explicit-formula
+    E :135 P7 at v0.51 | claim: The coefficients of that function are not multiplicative | grade: DERIVES | status: derived
+    P :174 S12 at v0.47 | claim: The coefficients of that function are not multiplicative | grade: DERIVES | status: derived
+  `ProductFormula.adelic_norm_cpow_eq_one` at SIDE-kernel
+    E :132 P4b at v1.12 | claim: For a nonzero rational number q and a complex number s, (\|q\|·∏ \|q\|_p)^s = 1 | grade: DERIVES | status: derived; the statement on the idele classes at the principal ideles
+    P :168 S6b at v1.9 | claim: For a nonzero rational number q and a complex number s, (\|q\|·∏ \|q\|_p)^s = 1 | grade: DERIVES | status: derived; the statement on the idele classes at the principal ideles
+  `ProductFormula.conservation_of_spectra` at SIDE-kernel
+    E :133 P5 at v1.12 | claim: The Spectral Inertness Theorem, part (i): on the norm-one idele classes \|x\|_𝔸^s = 1 for every complex s | grade: NOT THE CLAIM: the declaration states 1^s = 1 in ℚ for every integer s | status: not compiled; proved in this paper from Tate's construction
+    P :169 S7 at v1.9 | claim: On the norm-one idele classes \|x\|_A^s = 1 for every complex s | grade: NOT THE CLAIM: the declaration states 1^s = 1 in ℚ for every integer s | status: not compiled; classical (Tate 1950) and cited
+  `ProductFormula.product_formula_rat` at SIDE-kernel
+    E :130 P3 at v1.12 | claim: For a nonzero rational number q, \|q\|·∏ \|q\|_p = 1 over the primes dividing its numerator or its denominator | grade: DERIVES | status: derived
+    P :166 S5 at v1.9 | claim: For a nonzero rational number q, \|q\|·∏ \|q\|_p = 1 over the primes dividing its numerator or its denominator | grade: DERIVES | status: derived
+  `ProductFormula.s_darkness_from_product` at SIDE-kernel
+    E :131 P4 at v1.12 | claim: For a prime p, a nonzero rational q and an integer s, (p^(v_p(q))·\|q\|_p)^s = 1 | grade: DERIVES | status: derived
+    P :167 S6 at v1.9 | claim: For a prime p, a nonzero rational q and an integer s, (p^(v_p(q))·\|q\|_p)^s = 1 | grade: DERIVES | status: derived
+### (ii) pointers: the entering to this paper 3 ; this paper to the entering 7
+  E -> P, at Related Work: Within this programme the wider principle, that an interface a system cannot exist without is silent about its behaviour, is surveyed across nine coupled systems in number theory, physics, biology, linguistics, and computation (*The Silence of Foundations*, this collection).
+      beneath, the section of the paper pointed to, BY WORDS SHARED (16: about, across, biology, collection, computation, coupled, interface, linguistics): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v3.1, 2026-12-04
+      | :7 ---
+  E -> P, at For readers of the deposited edition: *The Silence of Foundations* surveys nine systems and carries no count of predictions.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (3: carries, nine, systems): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v3.1, 2026-12-04
+      | :7 ---
+  E -> P, at References (a reference entry): *The Silence of Foundations*, a companion paper.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (3: companion, foundations, silence): Scope and Falsification
+      | :138 The Silence Principle applies to *coupled* systems with independent structures. It does not apply to single-structure systems.
+      | :140 **Candidate counterexample:** In a simple harmonic oscillator, the spring constant k is essential (no oscillation without a restoring force) *and* determines the frequency ω = √(k/m). The essential component is informationally rich.
+      | :142 **Assessment:** The oscillator has one structure, not an interface between two independent structures. The spring constant is a parameter of one structure, not a coupling between two. The principle correctly predicts that multi-component systems have silent foundations, while single-component system...
+  P -> E, at (the head): On the norm-one idele classes |x|_A^s = 1 for every s (Tate 1950; *Spectral Inertness of the Product Formula*, this collection), and the distributive law a(b+c) = ab+ac holds for all integers and does not involve s.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (3: distributive, does, holds): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v3.3, 2026-12-10
+      | :7 ---
+  P -> E, at The product formula: The product formula is spectrally inert (*Spectral Inertness of the Product Formula*, this collection): the parameter s = σ + it is invisible to it.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (3: inert, parameter, spectrally): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v3.3, 2026-12-10
+      | :7 ---
+  P -> E, at Cases with κ determined: For the product formula the silence is Tate's: on the norm-one idele classes |x|_A^s = 1 for every s (*Spectral Inertness of the Product Formula*, this collection).
+      beneath, the section of the paper pointed to, BY WORDS SHARED (4: classes, idele, norm, tate's): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v3.3, 2026-12-10
+      | :7 ---
+  P -> E, at Why: The spectral inertness of the product formula (*Spectral Inertness of the Product Formula*, this collection) is the Silence Principle applied to a specific system.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (4: collection, principle, silence, system): Related Work
+      | :114 Tate's construction (Tate 1950) makes spectral inertness transparent; we make it explicit. Ostrowski (1916) classified all absolute values on ℚ, establishing that the places appearing in the construction are exhaustive. Weil's *Basic Number Theory* (1967) develops the adelic framework. Connes (1999)...
+      | :116 This paper develops the spectral inertness of the product formula, and the closure that rests on it, of the account of the companion monograph *A Place to Stand* (2026), whose criterion is compiled: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis.
+      | :118 **:: → · ← ::**
+  P -> E, at Correspondence: not compiled at ξ(s); for the product formula the claim is classical (Tate 1950; *Spectral Inertness of the Product Formula*), and the distributive law does not involve s; its axioms are not in the print of the build at its tag
+      beneath, the section of the paper pointed to, THE HEAD (no place named, fewer than three words shared): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v3.3, 2026-12-10
+      | :7 ---
+  P -> E, at Statements with no Lean statement: classical: Tate 1950; *Spectral Inertness of the Product Formula*, this collection
+      beneath, the section of the paper pointed to, THE HEAD (no place named, fewer than three words shared): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v3.3, 2026-12-10
+      | :7 ---
+  P -> E, at References (a reference entry): *Spectral Inertness of the Product Formula*, a companion paper.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (5: companion, formula, inertness, product, spectral): Consequences
+      | :65 **Corollary (Three Sources).**
+      | :66 All zero-location constraints in the Tate construction of ξ(s) trace to ℚ's field structure:
+      | :67 **Additive structure** (ℚ, +): Poisson summation produces the functional equation ξ(s) = ξ(1−s).
+### (iii) terms defined in both glossaries: 4 (the entering defines 12, this paper 15) ; near, for the read: 0
+  ξ(s)  |  ξ(s)
+    E :169 ½ s(s − 1) Λ(s), Riemann's entire function
+    P :205 ½ s(s − 1) π^(−s/2) Γ(s/2) ζ(s)
+  ∏_v |x|_v = 1  |  ∏_v |x|_v = 1
+    E :174 Product formula
+    P :206 Product formula (adelic norm constraint)
+  σ  |  σ
+    E :176 Real part of s
+    P :208 Real part of s
+  ℚ  |  ℚ
+    E :177 Field of rational numbers
+    P :209 The rationals
+
+## AGAINST *The Control at Discriminant −23: the Zeta Function of the Principal Form x² + xy + 6y²*
+### (i) declarations cited by both: 3 (the entering cites 9, this paper 85)
+  `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula
+    E :136 P8 at v0.51 | claim: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+    P :368 §2 at v0.47 | claim: it is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+  `SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero` at SIDE-explicit-formula
+    E :134 P6 at v0.51 | claim: The Epstein zeta function of x² + xy + 6y² has a zero off the line | grade: DERIVES | status: derived; the control
+    P :401 T3 at v0.47 | claim: a zero of Z off the line | grade: DERIVES | status: derived
+  `SIDEExplicitFormula.Schema.ZQ.zq_coeff_not_multiplicative` at SIDE-explicit-formula
+    E :135 P7 at v0.51 | claim: The coefficients of that function are not multiplicative | grade: DERIVES | status: derived
+    P :417 §5 at v0.47 | claim: r(n)/2 is not multiplicative | grade: DERIVES | status: derived
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 0
+### (iii) terms defined in both glossaries: 0 (the entering defines 12, this paper 7) ; near, for the read: 0
+
+## AGAINST *The Residue of the Riemann Hypothesis*
+### (i) declarations cited by both: 2 (the entering cites 9, this paper 43)
+  `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula
+    E :136 P8 at v0.51 | claim: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+    P :211 A1 at v0.47 | claim: Weil positivity on classK is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+  `SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero` at SIDE-explicit-formula
+    E :134 P6 at v0.51 | claim: The Epstein zeta function of x² + xy + 6y² has a zero off the line | grade: DERIVES | status: derived; the control
+    P :220 C1 at v0.47 | claim: The control has a zero off the line | grade: DERIVES | status: derived
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 0
+### (iii) terms defined in both glossaries: 0 (the entering defines 12, this paper 9) ; near, for the read: 0
+
+## AGAINST *The Pair {2, 3} and the Seven Quadratic Fields of Conductor Dividing 24*
+### (i) declarations cited by both: 0 (the entering cites 9, this paper 19)
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 0
+### (iii) terms defined in both glossaries: 0 (the entering defines 12, this paper 5) ; near, for the read: 0
+
+## AGAINST *The Unconditional Surround of ξ*
+### (i) declarations cited by both: 3 (the entering cites 9, this paper 53)
+  `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula
+    E :136 P8 at v0.51 | claim: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+    P :155 A1 at v0.47 | claim: Weil positivity on classK is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+  `ProductFormula.conservation_of_spectra` at SIDE-kernel
+    E :133 P5 at v1.12 | claim: The Spectral Inertness Theorem, part (i): on the norm-one idele classes \|x\|_𝔸^s = 1 for every complex s | grade: NOT THE CLAIM: the declaration states 1^s = 1 in ℚ for every integer s | status: not compiled; proved in this paper from Tate's construction
+    P :164 F2 at v1.9 | claim: 1 to any integer power is 1 | grade: DERIVES, of the statement about 1 | status: derived; the reading as the product formula's conserved quantity is written, in *Spectral Inertness of the Product Formula*
+  `ProductFormula.product_formula_rat` at SIDE-kernel
+    E :130 P3 at v1.12 | claim: For a nonzero rational number q, \|q\|·∏ \|q\|_p = 1 over the primes dividing its numerator or its denominator | grade: DERIVES | status: derived
+    P :163 F1 at v1.9 | claim: The product formula for every nonzero rational number | grade: DERIVES | status: derived
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 3
+  P -> E, at 5. The product formula carries nothing in s: Both are argued from Tate's thesis in the companion *Spectral Inertness of the Product Formula*, which is their home.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (3: companion, tate's, thesis): Consequences
+      | :65 **Corollary (Three Sources).**
+      | :66 All zero-location constraints in the Tate construction of ξ(s) trace to ℚ's field structure:
+      | :67 **Additive structure** (ℚ, +): Poisson summation produces the functional equation ξ(s) = ξ(1−s).
+  P -> E, at Correspondence: derived; the reading as the product formula's conserved quantity is written, in *Spectral Inertness of the Product Formula*
+      beneath, the section of the paper pointed to, THE HEAD (no place named, fewer than three words shared): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v3.3, 2026-12-10
+      | :7 ---
+  P -> E, at Statements with no Lean statement: argued from Tate's thesis in *Spectral Inertness of the Product Formula*; F1, F2 and P1 are compiled beside it; Tate 1950, read whole
+      beneath, the section of the paper pointed to, THE HEAD (no place named, fewer than three words shared): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v3.3, 2026-12-10
+      | :7 ---
+### (iii) terms defined in both glossaries: 1 (the entering defines 12, this paper 11) ; near, for the read: 0
+  Φ  |  Φ / the theta kernel
+    E :171 Test function (Schwartz–Bruhat) in the Tate integral
+    P :250 Φ(t) = Σ_{n ≥ 1} exp(−π n² t) for t > 0
+
+## AGAINST *The Third Identity Element of Arithmetic*
+### (i) declarations cited by both: 1 (the entering cites 9, this paper 16)
+  `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula
+    E :136 P8 at v0.51 | claim: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+    P :198 I8 at v0.47 | claim: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 2
+  P -> E, at The Critical Line: The companion papers *The Instructions in the Specification of ξ(s), Stage by Stage* and *Spectral Inertness of the Product Formula* check each class of the catalogue for a mechanism that could move a zero off the line, and find none in any class.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (7: catalogue, companion, could, none, specification, stage, zero): Consequences
+      | :65 **Corollary (Three Sources).**
+      | :66 All zero-location constraints in the Tate construction of ξ(s) trace to ℚ's field structure:
+      | :67 **Additive structure** (ℚ, +): Poisson summation produces the functional equation ξ(s) = ξ(1−s).
+  P -> E, at References (a reference entry): *Spectral Inertness of the Product Formula*, a companion paper.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (5: companion, formula, inertness, product, spectral): Consequences
+      | :65 **Corollary (Three Sources).**
+      | :66 All zero-location constraints in the Tate construction of ξ(s) trace to ℚ's field structure:
+      | :67 **Additive structure** (ℚ, +): Poisson summation produces the functional equation ξ(s) = ξ(1−s).
+### (iii) terms defined in both glossaries: 3 (the entering defines 12, this paper 11) ; near, for the read: 0
+  ξ(s)  |  ξ(s)
+    E :169 ½ s(s − 1) Λ(s), Riemann's entire function
+    P :241 ½ s(s − 1) Λ(s), where Λ(s) = π^(−s/2) Γ(s/2) ζ(s) is the completed zeta function
+  ζ(s)  |  ζ(s)
+    E :170 Riemann zeta function
+    P :240 Riemann zeta function
+  σ  |  σ
+    E :176 Real part of s
+    P :239 Real part of s
+
+## AGAINST *Which Structure Confines the Zeros? The Euler Product, the Class Zeta Functions at Class Numbers 2 and 3, and the Weil Form Beside the Dedekind Zeta*
+### (i) declarations cited by both: 3 (the entering cites 9, this paper 16)
+  `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula
+    E :136 P8 at v0.51 | claim: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+    P :167 E8 at v0.47 | claim: For ζ the same inequality is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+  `SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero` at SIDE-explicit-formula
+    E :134 P6 at v0.51 | claim: The Epstein zeta function of x² + xy + 6y² has a zero off the line | grade: DERIVES | status: derived; the control
+    P :165 E6 at v0.47 | claim: Z_Q0 has a zero off the line | grade: DERIVES | status: derived; for the family, classical (Davenport–Heilbronn 1936; Voronin 1976)
+  `SIDEExplicitFormula.Schema.ZQ.zq_coeff_not_multiplicative` at SIDE-explicit-formula
+    E :135 P7 at v0.51 | claim: The coefficients of that function are not multiplicative | grade: DERIVES | status: derived
+    P :163 E4 at v0.47 | claim: The coefficients of Z_Q0 are not multiplicative; those of ζ are | grade: DERIVES; the second restates Mathlib's statement | status: derived
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 2
+  P -> E, at Spectral inertness: The product formula ∏_v |x|_v = 1 is spectrally inert in the Tate construction (*Spectral Inertness of the Product Formula*, this collection): it builds the integration domain but introduces no constraint depending on the spectral parameter s.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (11: builds, constraint, construction, depending, domain, inert, integration, introduces): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v3.3, 2026-12-10
+      | :7 ---
+  P -> E, at References (a reference entry): *Spectral Inertness of the Product Formula*, a companion paper.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (5: companion, formula, inertness, product, spectral): Consequences
+      | :65 **Corollary (Three Sources).**
+      | :66 All zero-location constraints in the Tate construction of ξ(s) trace to ℚ's field structure:
+      | :67 **Additive structure** (ℚ, +): Poisson summation produces the functional equation ξ(s) = ξ(1−s).
+### (iii) terms defined in both glossaries: 4 (the entering defines 12, this paper 9) ; near, for the read: 0
+  ξ(s)  |  ξ(s)
+    E :169 ½ s(s − 1) Λ(s), Riemann's entire function
+    P :229 ½ s(s − 1) π^(−s/2) Γ(s/2) ζ(s)
+  ζ(s)  |  ζ(s)
+    E :170 Riemann zeta function
+    P :228 Riemann zeta function
+  s  |  S
+    E :175 Spectral parameter (s = σ + it)
+    P :236 the Selberg class, in the section Extensions; the non-principal prime sum, in the section The mechanism
+  σ  |  σ
+    E :176 Real part of s
+    P :230 Real part of s
+
+## (iv) THE CORRECTED CLAIMS (data/b775_claims.txt, 16 claims): the entering paper`s sentences 210, matched 2, claims met 2 ; the needles are the seat`s reading of each claim`s left-hand side, and a second matcher counts the sentences naming its subject alone, not printed
+  (C1) the needles: proof of the riemann hypothesis ; \bproves? the (?:riemann )?hypothesis ; certified premise ; rests on (?:a|one) (?:single )?(?:certified )?premise ; matched 1 ; the subject (\bprov\w*|\bproof\b) named in 15 sentence(s)
+      :159 "This seal is the proof of RH's one certified premise", and the closing line's "a proof of Theorem (RH)"
+      THE CLAIM AS MADE: The monograph is a proof of the Riemann Hypothesis, or rests on one certified premise | WHAT STANDS: The criterion is compiled: Weil positivity on classK is equivalent to the Hypothesis; where the Hypothesis stands is stated in one place | ITS HOME: Weil Positivity Is Equivalent to the Riemann Hypothesis
+  (C2) the needles: \b(?:route|path|register)s?\b[^.]{0,80}\b(?:closes|closed|reach(?:es)? the (?:critical )?line|places? the zeros) ; matched 0 ; the subject (\broutes?\b|\bpaths?\b|\bregisters?\b) named in 0 sentence(s)
+  (C3) the needles: monoton\w*[^.]{0,120}\bequivalent ; \bequivalent[^.]{0,120}monoton\w* ; matched 0 ; the subject (monoton) named in 0 sentence(s)
+  (C4) the needles: seven (?:mechanism )?classes[^.]{0,160}(?:seven )?(?:quadratic )?fields ; quadratic fields[^.]{0,160}seven (?:mechanism )?classes ; \bone object\b ; \bpair(?:ed|ing)\b[^.]{0,80}\b(?:classes|fields)\b ; matched 0 ; the subject (quadratic fields?|mechanism class) named in 1 sentence(s)
+  (C5) the needles: (?:conservation of spectra|spectral(?:ly)? inert\w*)[^.]{0,160}\b(?:lean|compiled|verified|formali[sz]ed)\b ; \b(?:lean|compiled|verified|formali[sz]ed)\b[^.]{0,160}(?:conservation of spectra|spectral(?:ly)? inert\w*) ; matched 1 ; the subject (conservation of spectra|spectral(?:ly)? inert) named in 16 sentence(s)
+      :116 This paper develops the spectral inertness of the product formula, and the closure that rests on it, of the account of the companion monograph *A Place to Stand* (2026), whose criterion is compiled: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis.
+      THE CLAIM AS MADE: Conservation of Spectra, or spectral inertness, is verified in Lean | WHAT STANDS: Compiled: the product formula for a nonzero rational number, each local factor at an integer exponent, and the whole product at a complex exponent; the statement on the norm-one idele classes is proved on the page | ITS HOME: Spectral Inertness of the Product Formula
+  (C6) the needles: barrier[^.]{0,120}(?:\bZFC\b|formal system|unprovab|cannot be proved|independen) ; (?:\bZFC\b|formal system)[^.]{0,120}barrier ; formal system ; cannot be proved ; unprovab\w* ; matched 0 ; the subject (barrier|\bZFC\b|formal system) named in 0 sentence(s)
+  (C7) the needles: criterion[^.]{0,120}\b(?:prov\w*|refut\w*|fails?)\b[^.]{0,80}\bcontrol ; control[^.]{0,80}\brefut\w* ; matched 0 ; the subject (\bcontrol\b) named in 1 sentence(s)
+  (C8) the needles: \b34\s*(?:to|\u2013|-)\s*60\b ; widths?[^.]{0,60}\b34\b ; matched 0 ; the subject (\bwidths?\b) named in 0 sentence(s)
+  (C9) the needles: li coefficients?[^.]{0,160}\b(?:lean|compiled|derived|finite range|first \d) ; \u03bb_n\s*(?:>|\u2265)\s*0[^.]{0,100}(?:n\s*\u2264|up to|lean) ; matched 0 ; the subject (li coefficient|λ_n) named in 0 sentence(s)
+  (C10) the needles: \b(?:every|all|each) (?:nontrivial )?zeros?[^.]{0,40}\b(?:is|are) (?:proved )?simple ; simplicity[^.]{0,60}\b(?:is proved|proved|established|a theorem|derived)\b ; matched 0 ; the subject (simpl(?:e|icity)) named in 0 sentence(s)
+  (C11) the needles: conductor (?:of|is) 24 ; \bmodulus 24 ; conductor[^.]{0,60}\ball seven ; matched 0 ; the subject (conductor|modulus) named in 0 sentence(s)
+  (C12) the needles: braid group[^.]{0,120}universal ; universal central extension ; matched 0 ; the subject (braid|central extension) named in 0 sentence(s)
+  (C13) the needles: five times ; \bfive tests?\b ; correlation study ; tested[^.]{0,60}known answers ; matched 0 ; the subject (\btests?\b|\btested\b|correlation) named in 5 sentence(s)
+  (C14) the needles: \bone identification ; single identification ; count of (?:the )?classes[^.]{0,80}\b(?:finding|result|theorem) ; \b(?:finding|result)[^.]{0,80}count of (?:the )?classes ; exhaustive catalogue[^.]{0,120}identification ; matched 0 ; the subject (catalogue|identification|count of (?:the )?classes) named in 3 sentence(s)
+  (C15) the needles: finite euler product ; \bno (?:analytic |meromorphic )?continuation ; matched 0 ; the subject (euler product) named in 7 sentence(s)
+  (C16) the needles: fix(?:es|ed)? (?:each|every) point ; \bpointwise\b ; fixes the (?:critical )?line ; matched 0 ; the subject (\bfix(?:es|ed)?\b) named in 1 sentence(s)
+
+### ### **THE SWEEP FOR TEXT SI: PAPERS INSIDE 17 ; (i) DECLARATIONS BOTH CITE 34 ; (ii) POINTERS 33 (THE SECTION BENEATH NAMED 0, BY WORDS SHARED 24, THE HEAD 9) ; (iii) TERMS IN BOTH 25, NEAR 1 ; (iv) SENTENCES MATCHED 2 OF 210, CLAIMS MET 2 OF 16 ; THE ENTERING PAPER`S ROWS REFUSED 0 ; IT DECIDES NOTHING.**
