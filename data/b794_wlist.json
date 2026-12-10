@@ -1,0 +1,92 @@
+{
+ "act": "b794",
+ "at": "2026-12-10T16:33:13Z",
+ "source": "kinds",
+ "patterns": [
+  "relay/data/b794_*",
+  "relay/tools/b794_*",
+  "relay/tools/acts/b794.py",
+  "relay/tools/standing/*",
+  "relay/data/act_current.json",
+  "relay/data/act_roots.txt",
+  "relay/data/b675_corrigenda.txt",
+  "relay/data/b795_rules.txt",
+  "relay/tools/mirror_prevbuild.json",
+  "relay/data/b793_*_push_out.txt",
+  "PLACE-papers/FINDINGS.md",
+  "PLACE-papers/OPEN_TRAILS.md",
+  "PLACE-papers/ERRATA.md",
+  "PLACE-papers/REGISTRY.md",
+  "PLACE-papers/BIBLIOGRAPHY.md",
+  "relay/data/b794_author_answers.txt",
+  "relay/data/b794_author_answers.json",
+  "relay/data/b794_answer_check.txt",
+  "relay/data/b794_author_words.txt",
+  "relay/data/b794_author_words_preseal.txt",
+  "relay/data/b794_address_scan_postlock.txt",
+  "relay/data/b794_address_scan_commits.txt",
+  "relay/data/b794_events_postseal.txt",
+  "relay/data/b793_steps.json",
+  "PLACE-papers/day1/*",
+  "PLACE-papers/phase1.5/*",
+  "Leveled-Foundations-Safe/*"
+ ],
+ "sources": {
+  "data/b794_ferry.txt": "49be106e8f2cb567969ff36d4cf016d0a4a9bd1c48a7d15e1c504b46c93bb8df",
+  "data/b794_amendments.json": "ABSENT",
+  "tools/b794_worklist.py#PP_EDITED": "3b276f8f6fedfbf6d7e511bfc1f57aee3d5eeb0f2942f64861eab17f01ca6088",
+  "data/b794_face.txt": "ABSENT",
+  "tools/b794_face_blocks.txt": "ABSENT",
+  "tools/b794_worklist.py#W_WORDS": "71281d5c0b47e621c85a87461676d113da56e8fa8b24faa5917fd301e106a2b8"
+ },
+ "word_rows": [
+  {
+   "pattern": "relay/data/b794_address_scan_commits.txt",
+   "clause": "(R404)(1): data/b794_address_scan_commits.txt, begun by b793`s last commit and appended by this act`s commits; the next act`s begun by this act`s closing route (the one-call tool`s scan after the closing commit, b764 [K19])"
+  },
+  {
+   "pattern": "relay/data/b793_steps.json",
+   "clause": "(R404)(1): b793`s step row 52 for b0bbcfbb, the commit of its two leftovers under its closing phase, riding with the opening row"
+  },
+  {
+   "pattern": "relay/tools/acts/b794.py",
+   "clause": "(R404)(2): tools/acts/b794.py, the act`s module, written from (R404)`s block by tools/standing/actfile.py new, G-ACTROOT-BANKED`s list naming this act`s own banks and no bank not yet written"
+  },
+  {
+   "pattern": "relay/data/act_current.json",
+   "clause": "(R404)(3): data/act_current.json, from which the standing tools read the act"
+  },
+  {
+   "pattern": "relay/data/b675_corrigenda.txt",
+   "clause": "(R404)(1): the corrigenda bank, one row for b793 appended (shared, additive)"
+  },
+  {
+   "pattern": "relay/tools/standing/*",
+   "clause": "(R404)(4)(e), (2)(w): the registry`s edition finder, where a new file name under a row needs more than the row update, mended as a forward commit before the write; a version commit of its own"
+  },
+  {
+   "pattern": "PLACE-papers/day1/*",
+   "clause": "(R404)(4): the editions of the papers in day1/, each a new versioned file beside its source at the name part 2 gives, which is not edited"
+  },
+  {
+   "pattern": "PLACE-papers/phase1.5/*",
+   "clause": "(R404)(4): the editions of the papers in phase1.5/, each a new versioned file beside its source at the name part 2 gives, which is not edited; no figure touched"
+  },
+  {
+   "pattern": "PLACE-papers/REGISTRY.md",
+   "clause": "(R404)(4)(e), (f), (9): the registry rows of the twenty editions with their blocks as b790 wrote them, the five of block [E] each with its dated note naming the pair of file names; no dated line rewritten"
+  },
+  {
+   "pattern": "PLACE-papers/OPEN_TRAILS.md",
+   "clause": "(R404)(1), (6)(f), (9): the ledger lines [L1] to [L3], the corrigendum lines (dl) and (dm), the closing lines of :20601 and :20703 where the Alpoge paper has entered; appended, no dated line rewritten"
+  },
+  {
+   "pattern": "PLACE-papers/FINDINGS.md",
+   "clause": "(R404)(2): the record close`s lines, appended, no dated line rewritten"
+  },
+  {
+   "pattern": "Leveled-Foundations-Safe/*",
+   "clause": "(R404)(6), (15): the gated repository, private: each paper that enters, an edition in its predecessor`s place (the predecessor removed in the same commit) and each new entry as an added file, the two generated maps rebuilt whole at the last entry ((6)(g)), committed, pushed by the gated push and read back at the remote; nothing else; no author identifier, nothing of the method documents"
+  }
+ ]
+}
