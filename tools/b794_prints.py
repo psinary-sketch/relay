@@ -19,7 +19,8 @@ Beside them, the cells that say a name's axioms are NOT in the print of the buil
 stands for its names (a sentence the banks contradict is named). (5)(c): each found, the act goes on; one not found, the cell is named in
 the closing and goes to the navigator.
 
-THE CONTROLS, BEFORE THE CELLS, THROUGH THE SAME FUNCTION ((5)(c)): a planted cell naming a declaration absent from both banks
+THE CONTROLS, BEFORE THE CELLS, THROUGH THE SAME FUNCTION ((5)(c)): the print lines read per kernel equal to b793's own count line (a mend
+after the tool's first run read the SIDE-fano-darkness section, indented six spaces, as empty and named its three cells NOT FOUND); a planted cell naming a declaration absent from both banks
 (`Planted794NoSuchDeclaration` at SIDE-kernel v1.12) must read NOT FOUND; a planted cell naming a declaration both read in the bank
 (`SIDEExplicitFormula.B321.h2_sign` at SIDE-explicit-formula v0.51) must read FOUND; a planted cell whose sentence names v1.11 on a row at
 v1.12 must read TAG DIFFERS. Where a control is not as wanted, the cells are not read and the bank says so.
@@ -87,7 +88,7 @@ def print_banks():
         if l.startswith('## '):
             k = None
             continue
-        m = re.match(r'^    (\S+): (.*)$', l)
+        m = re.match(r'^ {4,}(\S+): (.*)$', l)   # ### b794 mend: the SIDE-fano-darkness section stands at six spaces, the others at four
         if m and k:
             nm, rest = m.group(1), m.group(2)
             if rest.startswith('NO BANKED PRINT'):
@@ -191,7 +192,14 @@ def main(argv):
               '| P-2 | planted | `SIDEExplicitFormula.B321.h2_sign` | SIDE-explicit-formula v0.51 | `SIDEExplicitFormula/H2Sign.lean` :29 | definition | definition; its axioms are in the print of the build at v0.51 |'),
              ('TAG DIFFERS', 'a planted cell whose sentence names v1.11 on a row at v1.12',
               '| P-3 | planted | `seven_classes` | SIDE-kernel v1.12 | `Bridge/TheBridgeComplete.lean` :25 | DERIVES | derived; its axioms are in the print of the build at v1.11 |')]
-    cok = True
+    # ### b794 mend: the print lines read per kernel against b793's own count, its last verdict line ("<kernel> N of N printed")
+    vl = [l for l in io.open(os.path.join(D, 'b793_axiom_prints.txt'), encoding='utf-8').read().split(NL) if l.startswith('### ### **b793 THE AXIOM PRINTS')]
+    own = dict((m.group(1), int(m.group(2))) for m in re.finditer(r'(SIDE-[A-Za-z0-9-]+) (\d+) of \d+ printed', vl[-1] if vl else ''))
+    got = dict((k, len(P.get(k) or {})) for k in own)
+    cok = bool(own) and got == own
+    H.append('  %s | the print lines read per kernel equal b793`s own count line: %s | read %s' % (
+        'AS WANTED' if cok else 'NOT AS WANTED', ' ; '.join('%s %d' % kv for kv in sorted(own.items())) or 'NO COUNT LINE',
+        ' ; '.join('%s %d' % kv for kv in sorted(got.items()))))
     for k, (want, what, line) in enumerate(cases, 1):
         m = POS.search(line)
         d = dispose(P, NO, newest, R, CP, k, line, m) if m else dict(disposition='NO SENTENCE READ')
