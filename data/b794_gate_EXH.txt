@@ -1,0 +1,274 @@
+b794 -- (S)(3) THE GATE, LINES (a) TO (e), FOR EXH (Exhaustive Enumeration as a Mathematical Method, day1/Exhaustive_Enumeration_v3_4.md) at 2026-12-10T17:26:38Z, by tools/b794_gate.py through tools/b775_gate.py`s readers
+### the edition: day1/Exhaustive_Enumeration_v3_4.md, 24393 bytes, sha256 b515e8176dc92d70, at the papers` HEAD 8c1b7120, equal to its working file and to the editions bank`s edition after (6)
+### line (c)`s matcher, two versions, each yield printed: b775`s PART_RX (tools/b775_gate.py :59), READ AT AN ABSTRACT: DOES NOT PASS 0 ; b776`s, a numbered table added as a part named beside an abstract, READ AT AN ABSTRACT: DOES NOT PASS 0 ; entries 19 and 19 ; entries whose kind moves 0
+### line (b)`s reach column, two readings, each yield printed: b775`s, by its text`s key and the row`s line in its edition (tools/b775_gate.py :180, :194), NOT IN THE REACH BANK 9 ; b776`s, by the declaration`s kernel, tag and full name in b775`s reach bank (relay data/b775_reach.json, any text`s entry), NOT IN THE REACH BANK 9 ; b775`s text of this paper P5
+
+## (a) STANDARD
+  the title: Exhaustive Enumeration as a Mathematical Method
+  the head, for the read:
+    :1 # Exhaustive Enumeration as a Mathematical Method
+    :3 SIDE Door research laboratory
+    :5 v3.4, 2026-12-10
+    :7 ---
+    :9 We identify a proof method — enumerate the structural constraints of a finite specification, verify that the enumeration is complete, check each constraint individually, conclude by exclusion — and trace it through its i
+  the back matter`s headings: :117 Correspondence ; :133 Statements with no Lean statement ; :143 Related compiled instances of the template, developed elsewhere ; :152 For readers of the deposited edition ; :162 Glossary ; :180 References
+  canon XXIV`s order: HOLDS ; present CORRESPONDENCE :117, ERRATA :152, GLOSSARY :162, REFERENCES :180 ; absent none
+  the back matter`s sections in other words than the canon`s, for the read: none
+  appendices none (before the Correspondence) ; Placement none (in the back matter) ; the contribution statement LAST
+  tables in the seven fixed columns 1 ; tables naming a Declaration in another form 0 []
+  banned stems outside the references 0
+  headings with a numeral or a number word, for the read: 0
+
+## (b) STATEMENTS
+  :123 M1 | claim: The template: if a catalogue covers every instance of a property and no class of it produces the property at x, the property does not hold at x | grade: DERIVES | status: derived; its two hypotheses are the two completeness conditions of the section The Domain Ostrowski
+    principal `techne_kernel.SIDE_exclusion` at SIDE-kernel v1.12 (a635255e), A TAG, ON MAIN ; Kernel/Layer1.lean :30 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem SIDE_exclusion
+      |     {X : Type u} {P : X -> Prop} {x : X}
+      |     (cat : ExhaustiveCatalogue X P)
+      |     (h_none : NoneProduces X P cat.classes x) :
+      |     Not (P x) :=
+  :124 M1b | claim: The same template with the coverage written out: if the property requires some element of the domain to produce it, and no element does, the property does not hold | grade: DERIVES; the kernel's own note records that the proof does not use the finiteness of the domain | status: derived; valid on any domain, finite or not
+    principal `ECondition.type_I_has_ostrowski` at SIDE-kernel v1.12 (a635255e), A TAG, ON MAIN ; MetaKernel.lean :142 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem type_I_has_ostrowski (Domain : Type) [Fintype Domain]
+      |     (target : Prop) (produces : Domain → Prop)
+      |     (h_none : ∀ d, ¬(produces d))
+      |     (h_target : target → ∃ d, produces d) :
+      |     ¬target :=
+  :125 M2 | claim: Every nontrivial absolute value on ℚ is equivalent to the real one or to the p-adic one for exactly one prime p | grade: DERIVES, from Mathlib's theorem | status: derived; classical (Ostrowski 1916)
+    principal `ostrowski_exhaustive` at SIDE-kernel v1.12 (a635255e), A TAG, ON MAIN ; Bridge/OstrowskiBridge.lean :94 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem ostrowski_exhaustive :
+      |     ∀ (f : AbsoluteValue ℚ ℝ), f.IsNontrivial →
+      |     f.IsEquiv Rat.AbsoluteValue.real ∨
+      |     ∃! p : ℕ, ∃ (_ : Fact (Nat.Prime p)), f.IsEquiv (Rat.AbsoluteValue.padic p) :=
+  :126 M3 | claim: For a prime p and real σ, p^(−σ) = p^(−(1−σ)) exactly when σ = 1/2 | grade: DERIVES | status: derived
+    principal `techne_kernel_voice1.balance_theorem` at SIDE-kernel v1.12 (a635255e), A TAG, ON MAIN ; Kernel/Voice1.lean :22 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem balance_theorem (p : Nat) (hp : Nat.Prime p) (s : Real) :
+      |     (prime_as_real p hp) ^ (-s) = (prime_as_real p hp) ^ (-(1 - s))
+      |     <-> s = 1 / 2 :=
+  :127 M4 | claim: For a nonzero rational number q, \|q\|·∏ \|q\|_p = 1 over the primes dividing its numerator or its denominator | grade: DERIVES | status: derived
+    principal `ProductFormula.product_formula_rat` at SIDE-kernel v1.12 (a635255e), A TAG, ON MAIN ; Kernel/ProductFormula_Clean.lean :132 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem product_formula_rat (q : Rat) (hq : q ≠ 0) :
+      |     |q| * (q.num.natAbs.factorization.support ∪ q.den.factorization.support).prod
+      |             (fun p => padicNorm p q) = 1 :=
+  :128 M5 | claim: At ξ(s): the count of seven classes, the per-class conditions on a real σ, and Ostrowski's classification, together | grade: DERIVES as a conjunction; of the per-class conditions, C₁ to C₄ are each the equation σ = 1 − σ on a real σ, C₅ is defined as σ − 1/2 = 0 (ENCODES-CONCLUSION), C₆ DERIVES at the level of the model, from a count of active real constraints, and C₇ is by definition (ENCODES-CONCLUSION) | status: derived as stated; its axioms are in the print of the build at v1.12
+    principal `structural_exhaustiveness_proved` at SIDE-kernel v1.12 (a635255e), A TAG, ON MAIN ; Bridge/TheBridgeComplete.lean :249 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem structural_exhaustiveness_proved :
+      |     StructuralExhaustiveness :=
+  :129 M6 | claim: In the kernel's model of a determined system whose essential interfaces are silent, a universal property is decidable exactly when a domain Ostrowski exists | grade: DERIVES in the model, where a domain Ostrowski is an interface that is not silent and not essential | status: derived in the model
+    principal `e_difficulty` at SIDE-kernel v1.12 (a635255e), A TAG, ON MAIN ; Kernel/Cascade/SieveCeiling.lean :298 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem e_difficulty (s : DeterminedSystem) (h_conserved : s.isConserved) :
+      |     IsDecidable s ↔ Nonempty (DomainOstrowski s) :=
+  :130 M7 | claim: The second completeness condition at ξ(s): Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+    principal `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula v0.51 (f2c238aa), A TAG, ON MAIN ; SIDEExplicitFormula/Seam.lean :101 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem h2_sign_iff_rh : h2_sign ↔ RiemannHypothesis :=
+  :131 M8 | claim: The Epstein zeta function of x² + xy + 6y² has a zero off the line | grade: DERIVES | status: derived; the control
+    principal `SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero` at SIDE-explicit-formula v0.51 (f2c238aa), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/OffZero/SP4.lean :32 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_offline_zero : ∃ ρ ∈ zqZeroConfig.carrier, ρ.re ≠ 1 / 2 :=
+
+## (b) BESIDE IT ((R404)(6)(a)): THE BUILDER IN ITS CHECK MODE BEFORE ANY QUESTION, relay data/b794_builder_check_EXH.txt, its foot: ### ### **THE BUILDER IN ITS CHECK MODE FOR EXH: THE POSITIVE CONTROL AS WANTED ; THE FIRING CONTROL AS WANTED ; THE EDITION REFUSED 0, THE GATE GOES ON ; IN ITS PREDECESSOR`S PLACE REFUSED 0 ; NOTE LINES 0 ; NOTHING WRITTEN BUT THIS BANK.**
+## (c) SOURCES, for the read
+  :182 TITLES IN ITALICS, NO AUTHOR NAMED | *A Place to Stand*, the companion monograph.
+  :183 TITLES IN ITALICS, NO AUTHOR NAMED | *Spectral Inertness of the Product Formula*, a companion paper.
+  :184 TITLES IN ITALICS, NO AUTHOR NAMED | *The Instructions in the Specification of ξ(s), Stage by Stage: Which Structures Bear on the Zeros and the Condition Each Carries*, a companion paper, formerly *The Seven Mechanism Classes of ξ(s)*.
+  :185 TITLES IN ITALICS, NO AUTHOR NAMED | *Which Structure Confines the Zeros?*, a companion paper.
+  :186 TITLES IN ITALICS, NO AUTHOR NAMED | *Weil Positivity Is Equivalent to the Riemann Hypothesis*, the criterion paper.
+  :187 TITLES IN ITALICS, NO AUTHOR NAMED | *The Global Section*, a paper of the programme.
+  :188 NOT READ | K. Appel and W. Haken, Every planar map is four colorable, Bull. Amer. Math. Soc. 82 (5) (1976), 711–712. Read whole. In full: Part I: Discharging, Illinois J. Math. 21 (3) (1977), 429–490, not read; Part II (with J. Koch): Reducibility, Il
+      :188 21 (3) (1977), 429–490, not read;
+      :188 21 (3) (1977), 491–567, read at its opening pages.
+  :189 READ AT CONTENT, BY THE BIBLIOGRAPHY | M. Aschbacher, The status of the classification of the finite simple groups, Notices Amer. Math. Soc. 51 (7) (2004), 736–740. Read whole.
+      BIBLIOGRAPHY.md: | `Aschbacher2004` | Aschbacher, The status of the classification of the finite simple groups, Notices Amer. Math. Soc. 51 (7) (2004), 736-740 | `READ-AT-CONTENT (NAVIGATOR-SIDE)` — Read whole. Its opening page carries its writer's email address, which no bank of this act prints. Exhaustive Enumerat
+  :190 A LINE SAYS WHERE IT WAS READ | P. Cohen, The independence of the continuum hypothesis, Proc. Nat. Acad. Sci. 50 (1963), 1143–1148. Read at text: Theorem 1 and the opening paragraph.
+      :190 Read at text: Theorem 1 and the opening paragraph.
+  :191 NOT READ | Euclid, *Elements*, Book XIII, c. 300 BCE. Not read; named for the classical theorem.
+      :191 Not read;
+  :192 A LINE SAYS WHERE IT WAS READ | L. Euler, *Variae observationes circa series infinitas*, Commentarii academiae scientiarum Petropolitanae 9 (1744), 160–188, presented in 1737. Read at text in the Euler Archive's scan: Theorem 8 and its proof.
+      :192 Read at text in the Euler Archive's scan: Theorem 8 and its proof.
+  :193 A LINE SAYS WHERE IT WAS READ | J. Garrigue and J. Le Normand, *GADTs and Exhaustiveness: Looking for the Impossible*, arXiv:1702.02281v1 (2017), a preprint. Read at text: Sections 1, 2 and 5.
+      :193 Read at text: Sections 1, 2 and 5.
+  :194 NOT READ | K. Gödel, *The Consistency of the Continuum Hypothesis*, Annals of Mathematics Studies 3, Princeton University Press, 1940. Not read.
+      :194 Not read.
+  :195 A LINE SAYS WHERE IT WAS READ | G. Gonthier, Formal proof: the Four-Color Theorem, Notices Amer. Math. Soc. 55 (11) (2008), 1382–1393. Read at text: the sections on the original proof, on reducibility and on unavoidability.
+      :195 Read at text: the sections on the original proof, on reducibility and on unavoidability.
+  :196 NOT READ | A. F. Möbius, Über eine besondere Art von Umkehrung der Reihen, J. reine angew. Math. 9 (1832), 105–123. Not read; named for the history.
+      :196 Not read;
+  :197 READ AT CONTENT, BY THE BIBLIOGRAPHY | A. Ostrowski, Über einige Lösungen der Funktionalgleichung φ(x)·φ(y) = φ(xy), Acta Math. 41 (1916), 271–284. Read whole.
+      BIBLIOGRAPHY.md: | `Ostrowski1916` · `Tate1950` · `Størmer1897` · `ArtinWhaples1945` · `Cartan1951` · `DavenportHeilbronn1936` · `Voronin1976` | the classical component theorems | ### **`STANDARD-AT-TEXT`**, all named in `A_Place_to_Stand` |
+      BIBLIOGRAPHY.md: | `Ostrowski1916` | Ostrowski, Acta Math. 41 (1916) | `READ-AT-CONTENT (NAVIGATOR-SIDE)` — Read whole, 3 Dec: the theorem on ℚ that closes §4 (relay `data/b776_sources.txt`, SRC-28); the author’s file as b776 found it: 699,802 bytes, sha256 `af5d8166292fe0d064f76dafa6553a09c8c31eda4af0b116d4dfed8b92
+  :198 READ AT CONTENT, BY THE BIBLIOGRAPHY | P. Pollack, *Euler and the partial sums of the prime harmonic series*, Elem. Math. 70 (2015), 13–20. Read whole: the presentation of Euler's paper in 1737 and its printing in 1744.
+      BIBLIOGRAPHY.md: | `Pollack2015` | Pollack, Euler and the partial sums of the prime harmonic series, Elem. Math. 70 (2015), 13-20 | `READ-AT-CONTENT (NAVIGATOR-SIDE)` — Read whole: Euler presented Variae observationes on 25 April 1737; printed Commentarii 9 (1744), 160-188. Paths; Exhaustive Enumeration (part 3 of `
+  :199 NOT READ | N. Robertson, D. Sanders, P. Seymour and R. Thomas, The four-colour theorem, J. Combin. Theory Ser. B 70 (1) (1997), 2–44. Not read; cited as Gonthier states it.
+      :199 Not read;
+  :200 READ AT CONTENT, BY THE BIBLIOGRAPHY | J. Tate, Fourier analysis in number fields and Hecke's zeta-functions, thesis, Princeton (1950); in Cassels and Fröhlich, *Algebraic Number Theory*, 1967. Read whole.
+      BIBLIOGRAPHY.md: | `Ostrowski1916` · `Tate1950` · `Størmer1897` · `ArtinWhaples1945` · `Cartan1951` · `DavenportHeilbronn1936` · `Voronin1976` | the classical component theorems | ### **`STANDARD-AT-TEXT`**, all named in `A_Place_to_Stand` |
+      BIBLIOGRAPHY.md: | `Tate1950` | Tate, the thesis (Princeton, 1950) | `READ-AT-CONTENT (NAVIGATOR-SIDE)` — Read whole, 3 Dec (relay `data/b776_sources.txt`, SRC-32); the author’s file as b776 found it: 5,196,775 bytes, sha256 `0c40f263e8ab7924d1f0a8c7e40d81d464aec6620b8ec14101f21f7b07e6f0c8` |
+
+## (c) BESIDE IT ((R404)(2)(u), b794`s gate reads, the reference tool run as b782`s (7) ran it): THE PAPER`S SECTION OF tools/b794_refcompare.py`S BANK, relay data/b794_refcompare.txt (116815 bytes, sha256 9bf9ed1ca9b354c8), whole; no map of (R387), (R388) or (R390) holds a line for this paper, so each line reads NOT IN THE MAP; a line NOT IN THE MAP is read by the seat`s hand against BIBLIOGRAPHY.md and the source banks; [W10]`s lines are not items; [W11]`s are printed once
+  | ## Exhaustive_Enumeration v3.4 (day1/Exhaustive_Enumeration_v3_4.md, its References from :180, the body to :116): ROWS 19 ; AGREES 0 ; DIFFERS 0 ; NOT IN THE MAP 19
+  |   :182 *A Place to Stand*, the companion monograph. | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :183 *Spectral Inertness of the Product Formula*, a companion | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :184 *The Instructions in the Specification of ξ(s), Stage | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :185 *Which Structure Confines the Zeros?*, a companion paper. | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :186 *Weil Positivity Is Equivalent to the Riemann Hypothesis*, | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :187 *The Global Section*, a paper of the programme. | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :188 K. Appel and W. Haken, Every planar map | MAP - = - | THE LINE: READ WHOLE | NOT IN THE MAP
+  |       BESIDE, FOR THE HAND READ: authors Appel, Haken ; source rows b780:SRC-V8 BY ITS AUTHORS AND YEAR ; BIBLIOGRAPHY.md lines :271, :272, :435, :436
+  |   :189 M. Aschbacher, The status of the classification of | MAP - = - | THE LINE: READ WHOLE | NOT IN THE MAP
+  |       BESIDE, FOR THE HAND READ: authors Aschbacher ; source rows b779:SRC-U12 BY ITS AUTHORS AND YEAR ; BIBLIOGRAPHY.md lines :409
+  |   :190 P. Cohen, The independence of the continuum hypothesis, | MAP - = - | THE LINE: READ AT TEXT | NOT IN THE MAP
+  |       BESIDE, FOR THE HAND READ: authors Cohen ; source rows b776:SRC-12 BY ITS AUTHORS AND YEAR ; BIBLIOGRAPHY.md lines :294
+  |   :191 Euclid, *Elements*, Book XIII, c. 300 BCE. Not | MAP - = - | THE LINE: NOT READ | NOT IN THE MAP
+  |   :192 L. Euler, *Variae observationes circa series infinitas*, Commentarii | MAP - = - | THE LINE: READ IN ANOTHER PRINTING | NOT IN THE MAP
+  |       BESIDE, FOR THE HAND READ: authors Euler ; source rows b778:SRC-T1 BY ITS AUTHORS AND YEAR ; BIBLIOGRAPHY.md lines :190, :204, :298, :322, :358, :383, :398, :455
+  |   :193 J. Garrigue and J. Le Normand, *GADTs and | MAP - = - | THE LINE: READ AT TEXT | NOT IN THE MAP
+  |       BESIDE, FOR THE HAND READ: authors Garrigue, Normand ; source rows b779:SRC-U13 BY ITS arXiv NUMBER ; BIBLIOGRAPHY.md lines :410
+  |   :194 K. Gödel, *The Consistency of the Continuum Hypothesis*, | MAP - = - | THE LINE: NOT READ | NOT IN THE MAP
+  |   :195 G. Gonthier, Formal proof: the Four-Color Theorem, Notices | MAP - = - | THE LINE: READ AT TEXT | NOT IN THE MAP
+  |       BESIDE, FOR THE HAND READ: authors Gonthier ; source rows b780:SRC-V10 BY ITS AUTHORS AND YEAR ; BIBLIOGRAPHY.md lines :273, :437
+  |   :196 A. F. Möbius, Über eine besondere Art von | MAP - = - | THE LINE: NOT READ | NOT IN THE MAP
+  |   :197 A. Ostrowski, Über einige Lösungen der Funktionalgleichung φ(x)·φ(y) | MAP - = - | THE LINE: READ WHOLE | NOT IN THE MAP
+  |       BESIDE, FOR THE HAND READ: authors Ostrowski ; source rows b776:SRC-28 BY ITS AUTHORS AND YEAR ; BIBLIOGRAPHY.md lines :311
+  |   :198 P. Pollack, *Euler and the partial sums of | MAP - = - | THE LINE: READ WHOLE | NOT IN THE MAP
+  |       BESIDE, FOR THE HAND READ: authors Pollack ; source rows b779:SRC-U1 BY ITS AUTHORS AND YEAR ; BIBLIOGRAPHY.md lines :398
+  |   :199 N. Robertson, D. Sanders, P. Seymour and R. | MAP - = - | THE LINE: NOT READ | NOT IN THE MAP
+  |   :200 J. Tate, Fourier analysis in number fields and | MAP - = - | THE LINE: READ WHOLE | NOT IN THE MAP
+  |       BESIDE, FOR THE HAND READ: authors Tate, fields, zeta-functions, thesis, Cassels, Fröhlich ; source rows NONE FOUND ; BIBLIOGRAPHY.md lines none
+  |   THE WORKS THE BODY NAMES (12; with no reference line 10) ; THE MATCHERS` YIELD: version 1 (one or two names beside a year, a possessive with a year, an arXiv number) 10, with no reference line 9 ; version 2 (and lists with particles, each name alone, works by a possessive, lists with no year) 12, with no reference line 10:
+  |     :46 Ostrowski 1916 -- NO REFERENCE LINE [v1]
+  |     :93 Appel and Haken 1976 -- NO LINE HOLDS THEM ALL: Appel NO REFERENCE LINE ; Haken NO REFERENCE LINE [v1]
+  |     :93 Appel and Haken 1977 -- NO LINE HOLDS THEM ALL: Appel NO REFERENCE LINE ; Haken NO REFERENCE LINE [v1]
+  |     :93 Appel and Haken and Koch 1977 -- NO LINE HOLDS THEM ALL: Appel NO REFERENCE LINE ; Haken NO REFERENCE LINE ; Koch NO REFERENCE LINE [v2]
+  |     :93 Robertson and Sanders and Seymour and Thomas 1997 -- NO LINE HOLDS THEM ALL: Robertson NO REFERENCE LINE ; Sanders NO REFERENCE LINE ; Seymour NO REFERENCE LINE ; Thomas NO REFERENCE LINE [v2]
+  |     :93 Gonthier 2008 -- NO REFERENCE LINE [v1]
+  |     :96 Aschbacher 2004 -- NO REFERENCE LINE [v1]
+  |     :96 Aschbacher and Smith (no year) -- NO LINE HOLDS THEM ALL: Aschbacher NO REFERENCE LINE ; Smith NO REFERENCE LINE [v2]
+  |     :99 Goedel 1940 -- NO REFERENCE LINE [v1]
+  |     :99 Cohen 1963 -- NO REFERENCE LINE [v1]
+  |     :103 Tate (no year) -- HAS A LINE AT :200 [v2]
+  |     :107 Garrigue and Normand 2017 -- HAS A LINE AT :193 [v2]
+  |   [W10] THE REFERENCE LINES NONE OF WHOSE BODY LINES NAMES ALL THEIR AUTHORS (10), each line existing, NOT ITEMS:
+  |     :184 *The Instructions in the Specification of
+  |     :185 *Which Structure Confines the Zeros?*, a
+  |     :187 *The Global Section*, a paper of
+  |     :188 K. Appel and W. Haken, Every
+  |     :189 M. Aschbacher, The status of the
+  |     :190 P. Cohen, The independence of the
+  |     :194 K. Gödel, *The Consistency of the
+  |     :195 G. Gonthier, Formal proof: the Four-Color
+  |     :198 P. Pollack, *Euler and the partial
+  |     :200 J. Tate, Fourier analysis in number
+  |   [W11] THE LINES "Not read; named for the history" (1) ; :196 A. F. Möbius, Über eine besondere Art
+  line (c)`s entries of a kind that says neither where it was read nor the paper read, for the read: 11 ; :182 TITLES IN ITALICS, NO AUTHOR NAMED ; :183 TITLES IN ITALICS, NO AUTHOR NAMED ; :184 TITLES IN ITALICS, NO AUTHOR NAMED ; :185 TITLES IN ITALICS, NO AUTHOR NAMED ; :186 TITLES IN ITALICS, NO AUTHOR NAMED ; :187 TITLES IN ITALICS, NO AUTHOR NAMED ; :188 NOT READ ; :191 NOT READ ; :194 NOT READ ; :196 NOT READ ; :199 NOT READ
+## (d) THE SUMMARY (b782`s line (d), carried): THE EDITION HOLDS NO LINE OPENING "**Summary" -- LINE (d) VACUOUS, NO POINTER TO READ; the head`s lines are printed under (a) for the read
+## (e) MUTUAL LIGHT: banked for the read, relay data/b794_sweep_EXH.txt; the papers inside at the clone`s e3f4cd13, its own earlier edition (Exhaustive_Enumeration_v3_3.md) set apart: *A Place to Stand* ; *Balance and Positivity: What the Euler Product's Symmetry Gives and What the Explicit Formula Asks* ; *Index Arity at the Critical Line* ; *Invariance Barriers in Analytic Number Theory* ; *Weil positivity is equivalent to the Riemann Hypothesis: the criterion compiled in Lean, with a control it detects* ; *Paths to the critical line* ; *The Level Curves of the Real Part of ξ: the Geometric Path to the Line, One Zero on Each Arc, and Where the Hadamard Sum Stops* ; *Simplicity of Riemann Zeros* ; *The Instructions in the Specification of ξ(s), Stage by Stage: Which Structures Bear on the Zeros and the Condition Each Carries* ; *The Silence of Foundations* ; *Spectral Inertness of the Product Formula* ; *The Control at Discriminant −23: the Zeta Function of the Principal Form x² + xy + 6y²* ; *The Residue of the Riemann Hypothesis* ; *The Pair {2, 3} and the Seven Quadratic Fields of Conductor Dividing 24* ; *The Unconditional Surround of ξ* ; *The Third Identity Element of Arithmetic* ; *Which Structure Confines the Zeros? The Euler Product, the Class Zeta Functions at Class Numbers 2 and 3, and the Weil Form Beside the Dedekind Zeta* ; its verdict: THE SWEEP FOR TEXT EXH: PAPERS INSIDE 17 ; (i) DECLARATIONS BOTH CITE 38 ; (ii) POINTERS 19 (THE SECTION BENEATH NAMED 1, BY WORDS SHARED 13, THE HEAD 5) ; (iii) TERMS IN BOTH 31, NEAR 3 ; (iv) SENTENCES MATCHED 0 OF 248, CLAIMS MET 0 OF 16 ; THE ENTERING PAPER`S ROWS REFUSED 0 ; IT DECIDES NOTHING
+  b782`s (6)(b), carried: THE SWEEP`S SECTION AGAINST A PLACE TO STAND v7.4 (A_Place_to_Stand_v7_4.md), whole, 53 lines, for the read of each line that sets a sentence of this edition beside one of the monograph`s: where the two differ it is printed with both sentences, and it does not hold the edition back if the edition`s sentence is the one a compiled statement or a read source carries; the closing lists each such line for the monograph`s next edition
+  | ## AGAINST *A Place to Stand*
+  | ### (i) declarations cited by both: 7 (the entering cites 9, this paper 88)
+  |   `ECondition.type_I_has_ostrowski` at SIDE-kernel
+  |     E :124 M1b at v1.12 | claim: The same template with the coverage written out: if the property requires some element of the domain to produce it, and no element does, the property does not hold | grade: DERIVES; the kernel's own note records that the proof does not use the finiteness of the domain | status: derived; valid on any domain, finite or not
+  |     P :1894 T2 at v1.9 | claim: The same syllogism over a domain; its proof uses no finiteness | grade: DERIVES | status: derived. The statement carries a finiteness assumption its proof does not use; the kernel's own record beside it says so
+  |   `ProductFormula.product_formula_rat` at SIDE-kernel
+  |     E :127 M4 at v1.12 | claim: For a nonzero rational number q, \|q\|·∏ \|q\|_p = 1 over the primes dividing its numerator or its denominator | grade: DERIVES | status: derived
+  |     P :1919 I3 at v1.9 | claim: The product formula for every nonzero rational number | grade: DERIVES | status: derived
+  |   `e_difficulty` at SIDE-kernel
+  |     E :129 M6 at v1.12 | claim: In the kernel's model of a determined system whose essential interfaces are silent, a universal property is decidable exactly when a domain Ostrowski exists | grade: DERIVES in the model, where a domain Ostrowski is an interface that is not silent and not essential | status: derived in the model
+  |     P :1964 M1 at v1.9 | claim: For a conserved determined system, as the kernel models one, decidability is equivalent to the existence of a domain Ostrowski | grade: DERIVES for the model as defined | status: derived for the model: a system is a count of classes with an interface at each boundary. That mathematical problems are such systems is the monograph's conjecture
+  |   `ostrowski_exhaustive` at SIDE-kernel
+  |     E :125 M2 at v1.12 | claim: Every nontrivial absolute value on ℚ is equivalent to the real one or to the p-adic one for exactly one prime p | grade: DERIVES, from Mathlib's theorem | status: derived; classical (Ostrowski 1916)
+  |     P :1897 T5 at v1.9 | claim: Ostrowski's theorem: every nontrivial absolute value on ℚ is equivalent to the real one or to exactly one p-adic one | grade: DERIVES | status: carried from Mathlib and restated; the completeness of the list of places
+  |   `structural_exhaustiveness_proved` at SIDE-kernel
+  |     E :128 M5 at v1.12 | claim: At ξ(s): the count of seven classes, the per-class conditions on a real σ, and Ostrowski's classification, together | grade: DERIVES as a conjunction; of the per-class conditions, C₁ to C₄ are each the equation σ = 1 − σ on a real σ, C₅ is defined as σ − 1/2 = 0 (ENCODES-CONCLUSION), C₆ DERIVES at the level of the model, from a count of active real constraints, and C₇ is by definition (ENCODES-CONCLUSION) | status: derived as stated; its axioms are in the print of the build at v1.12
+  |     P :1909 T9 at v1.9 | claim: The count, the per-class conditions and Ostrowski's theorem, as one conjunction | grade: DERIVES for what it states, with T8's grades for its middle part | status: derived: T3, T8 and T5 conjoined. A second declaration with the same short name, `ConservationBridge.structural_exhaustiveness_proved` (`Bridge/ConservationBridge.lean` :40), takes the premise of K5 a...
+  |   `techne_kernel.SIDE_exclusion` at SIDE-kernel
+  |     E :123 M1 at v1.12 | claim: The template: if a catalogue covers every instance of a property and no class of it produces the property at x, the property does not hold at x | grade: DERIVES | status: derived; its two hypotheses are the two completeness conditions of the section The Domain Ostrowski
+  |     P :1893 T1 at v1.9 | claim: The method's template: a catalogue that covers every instance of a property, and no class producing it at a point, give that the property does not hold at the point | grade: DERIVES | status: derived, in general form; its two hypotheses are what an exhaustive enumeration supplies
+  |   `techne_kernel_voice1.balance_theorem` at SIDE-kernel
+  |     E :126 M3 at v1.12 | claim: For a prime p and real σ, p^(−σ) = p^(−(1−σ)) exactly when σ = 1/2 | grade: DERIVES | status: derived
+  |     P :1899 T7 at v1.9 | claim: The balance theorem: for a prime p and real s, p^(−s) = p^(−(1−s)) if and only if s = 1/2 | grade: DERIVES | status: derived
+  | ### (ii) pointers: the entering to this paper 3 ; this paper to the entering 1
+  |   E -> P, at The Observation: The full application is developed in the companion monograph *A Place to Stand*.
+  |       beneath, the section of the paper pointed to, BY WORDS SHARED (4: companion, developed, full, monograph): 27.3 The Located Statement
+  |       | :1542 The account of this monograph is carried to one statement. This section says what the statement is, where the account meets it, whose work it rests on, what is compiled beside it, and what stands without it.
+  |       | :1544 **The statement.** Weil positivity on classK (`h2_sign`): for every test function k of the class, the arithmetic side of the explicit formula is nonnegative. It is equivalent to the Riemann Hypothesis, and the equivalence is compiled in both directions (`h2_sign_iff_rh`). In the account's own terms ...
+  |       | :1546 **Where the account meets it.** The catalogue leaves out no source, each stage at its standing (Chapter 15), and no class of it couples Re ξ to Im ξ at a point off the line (the per-class exclusion). The zeros themselves belong to the whole specification: no class alone produces one, on the line or ...
+  |   E -> P, at The Observation: This paper develops the method of proof by exhaustive enumeration, with its completeness condition, Chapter 8 of the account of the companion monograph *A Place to Stand* (2026), whose criterion is compiled: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis.
+  |       beneath, the section of the paper pointed to, NAMED (Chapter 8): 8.1 Filters and Independence
+  |       | :375 Each prime p acts as an independent filter on the integers. It removes exactly the multiples of p — a proportion 1/p of all integers. The Chinese Remainder Theorem guarantees that knowing n mod p tells you nothing about n mod q for distinct primes. The filters do not communicate. Each acts alone.
+  |       | :377 This independence is not a convenience of the method. It is the structural fact that makes the method work. If the filters could conspire — if divisibility by 3 made divisibility by 7 more or less likely — the sieve would produce distorted results. The primes would not be "what survives" but "what s...
+  |       | :379 The Chinese Remainder Theorem says the correlations are zero. The filters are independent. What survives the complete sieve is determined entirely by the individual filters.
+  |   E -> P, at References (a reference entry): *A Place to Stand*, the companion monograph.
+  |       beneath, the section of the paper pointed to, BY WORDS SHARED (4: companion, monograph, place, stand): 27.3 The Located Statement
+  |       | :1542 The account of this monograph is carried to one statement. This section says what the statement is, where the account meets it, whose work it rests on, what is compiled beside it, and what stands without it.
+  |       | :1544 **The statement.** Weil positivity on classK (`h2_sign`): for every test function k of the class, the arithmetic side of the explicit formula is nonnegative. It is equivalent to the Riemann Hypothesis, and the equivalence is compiled in both directions (`h2_sign_iff_rh`). In the account's own terms ...
+  |       | :1546 **Where the account meets it.** The catalogue leaves out no source, each stage at its standing (Chapter 15), and no class of it couples Re ξ to Im ξ at a point off the line (the per-class exclusion). The zeros themselves belong to the whole specification: no class alone produces one, on the line or ...
+  |   P -> E, at How to Read This Work: - *Exhaustive Enumeration as a Mathematical Method*: the method (Chapter 8).
+  |       beneath, the section of the paper pointed to, THE HEAD (no place named, fewer than three words shared): (the head)
+  |       | :3 SIDE Door research laboratory
+  |       | :5 v3.4, 2026-12-10
+  |       | :7 ---
+  | ### (iii) terms defined in both glossaries: 2 (the entering defines 13, this paper 49) ; near, for the read: 1
+  |   domain Ostrowski  |  Domain Ostrowski
+  |     E :176 the completeness theorem for an enumeration: the theorem that the list of classes is the whole list
+  |     P :2123 What certifies, at one stage of the specification, that a structural enumeration leaves nothing out. It is a theorem at the interfaces (n₄ = 0 from Conservation of Spectra) and for the places of ℚ (two kinds, from Ostrowski, 1916). At the other steps it is an argument: that the transformation law of θ is the one global step, giving n₂ = 3; that elliptic regularity, the Identity Theorem and Cartan'...
+  |   classK  |  classK
+  |     E :177 the class of test functions of the criterion: even, twice continuously differentiable and of compact support, and of the form h ∗ h̃ with h twice continuously differentiable and of compact support (`classK`, SIDE-explicit-formula, SIDEExplicitFormula/H2Sign.lean :24)
+  |     P :2099 The class of test functions of the located statement: even, twice continuously differentiable and compactly supported, and of the form h ∗ h̃ with h twice continuously differentiable and compactly supported.
+  |   NEAR: E :177 classK  |  P :2191 Weil positivity on classK
+  | 
+## b782`s (6)(c), carried: THE HEADINGS AND BOLD LEAD-INS, EACH READ FOR A COUNT THAT NAMES NOTHING: HEADINGS 18, BOLD LEAD-INS 2 ; WITH A COUNT WORD 0, listed for the seat`s read; one whose count names nothing is an item
+## b782`s (6)(c), carried: EACH SENTENCE OF THE BODY NAMING THE AUTHORS OF A REFERENCE LINE, BESIDE WHAT THE LINE SAYS WAS READ, for the seat`s read (a sentence that says a source lacks something, where the line does not say it was read whole, is an item): REFERENCE LINES 19 ; SENTENCES NAMING A SOURCE 43 ; WITH A VERB OF SAYING OR SHOWING 19 ; WITH A NEGATION, THE LINE NOT SAYING READ WHOLE 2 ; the authors read as tools/b779_refcompare.py`s (6), a name followed by a noun it names by eponym set aside
+    :9 [SAYS] We identify a proof method — enumerate the structural constraints of a finite specification, verify that the enumeration is complete, check each constraint individually, conclude by exclusion — and trace it through its instances over 2,300 years: the five Platonic solids (Euclid, *Elements* XIII), the sieve of Eratosthenes, Moebius inversion, the Euler product, Ostrowski's classification of absolu || THE LINE :191 Euclid, *Elements*, Book XIII, c. 300 BCE. | NOT READ | Not read; named for the classical theorem.
+    :9 [SAYS] We identify a proof method — enumerate the structural constraints of a finite specification, verify that the enumeration is complete, check each constraint individually, conclude by exclusion — and trace it through its instances over 2,300 years: the five Platonic solids (Euclid, *Elements* XIII), the sieve of Eratosthenes, Moebius inversion, the Euler product, Ostrowski's classification of absolu || THE LINE :197 A. Ostrowski, Über einige Lösungen der Funktionalgleichung | READ WHOLE | Read whole.
+    :9 [SAYS] The method needs a completeness theorem for the enumeration, which we call the *domain Ostrowski*; || THE LINE :197 A. Ostrowski, Über einige Lösungen der Funktionalgleichung | READ WHOLE | Read whole.
+    :13 [SAYS] Euclid proved there are exactly five regular convex polyhedra. || THE LINE :191 Euclid, *Elements*, Book XIII, c. 300 BCE. | NOT READ | Not read; named for the classical theorem.
+    :46 [NAMES] Ostrowski (1916) classified all absolute values on ℚ: the standard archimedean absolute value and the p-adic absolute values, one for each prime. || THE LINE :197 A. Ostrowski, Über einige Lösungen der Funktionalgleichung | READ WHOLE | Read whole.
+    :50 [SAYS ; NEGATION, NOT READ WHOLE] The spectral inertness theorem (*Spectral Inertness of the Product Formula*, this collection) proves that the product formula ∏_v |x|_v = 1 — the global coherence condition holding the places together — is spectrally inert: it builds the integration domain for ξ(s) but introduces no constraint depending on the spectral parameter. || THE LINE :183 *Spectral Inertness of the Product Formula*, a | NO READ STATED | -
+    :56 [NAMES] 300 BCE | Euclid | Angular constraints at vertices | Geometry | || THE LINE :191 Euclid, *Elements*, Book XIII, c. 300 BCE. | NOT READ | Not read; named for the classical theorem.
+    :58 [NAMES] | 1737 (printed 1744) | Euler | ζ(s) = ∏(1 − p⁻ˢ)⁻¹ | Analysis | || THE LINE :192 L. Euler, *Variae observationes circa series infinitas*, | READ IN ANOTHER PRINTING | Read at text in the Euler Archive's scan: Theorem 8 and its proof.
+    :59 [NAMES] | 1832 | Möbius | μ(n) and inversion | Arithmetic | || THE LINE :196 A. F. Möbius, Über eine besondere Art | NOT READ | Not read; named for the history.
+    :60 [NAMES] | 1916 | Ostrowski | All absolute values classified | Topology of ℚ | || THE LINE :197 A. Ostrowski, Über einige Lösungen der Funktionalgleichung | READ WHOLE | Read whole.
+    :74 [NAMES] Ostrowski classifies the places v that build C¹_ℚ. || THE LINE :197 A. Ostrowski, Über einige Lösungen der Funktionalgleichung | READ WHOLE | Read whole.
+    :80 [SAYS] We call this the *domain Ostrowski*, by analogy with Ostrowski's classification of the places of ℚ. || THE LINE :197 A. Ostrowski, Über einige Lösungen der Funktionalgleichung | READ WHOLE | Read whole.
+    :87 [NAMES] | Riemann ζ | Ostrowski's classification of the places of ℚ, with the theorem of spectral inertness for the interfaces; || THE LINE :197 A. Ostrowski, Über einige Lösungen der Funktionalgleichung | READ WHOLE | Read whole.
+    :91 [NAMES] The template has two completeness conditions, and the domain Ostrowski is the first. || THE LINE :197 A. Ostrowski, Über einige Lösungen der Funktionalgleichung | READ WHOLE | Read whole.
+    :91 [SAYS] For ξ(s) the first is Ostrowski's theorem for the places of ℚ, with a theorem for the interfaces and an argument from classical theorems at the other steps, and the second is the step from the classes to the zeros of ξ: the located statement of the companion monograph, Weil positivity on classK (`h2_sign`), which the kernel proves equivalent to the Riemann Hypothesis. || THE LINE :186 *Weil Positivity Is Equivalent to the Riemann | NO READ STATED | -
+    :91 [SAYS] For ξ(s) the first is Ostrowski's theorem for the places of ℚ, with a theorem for the interfaces and an argument from classical theorems at the other steps, and the second is the step from the classes to the zeros of ξ: the located statement of the companion monograph, Weil positivity on classK (`h2_sign`), which the kernel proves equivalent to the Riemann Hypothesis. || THE LINE :197 A. Ostrowski, Über einige Lösungen der Funktionalgleichung | READ WHOLE | Read whole.
+    :91 [NAMES ; NEGATION] Where no domain Ostrowski is available the method does not start. || THE LINE :197 A. Ostrowski, Über einige Lösungen der Funktionalgleichung | READ WHOLE | Read whole.
+    :93 [NAMES ; NEGATION] Reducibility is the exclusion, member by member: no configuration of the set can occur in a minimal counterexample (Appel and Haken 1976; || THE LINE :188 K. Appel and W. Haken, Every planar | READ WHOLE | Read whole. In full: Part I: Discharging, Illinois J. Math. 21 (3) (1977), 429–490, not read; Part II (with J. Koch): Reducibility, Illinois J. Math. 21 (3) (1977), 491–567, read at its opening pages.
+    :93 [NAMES] Appel and Haken 1977; || THE LINE :188 K. Appel and W. Haken, Every planar | READ WHOLE | Read whole. In full: Part I: Discharging, Illinois J. Math. 21 (3) (1977), 429–490, not read; Part II (with J. Koch): Reducibility, Illinois J. Math. 21 (3) (1977), 491–567, read at its opening pages.
+    :93 [NAMES] Appel, Haken and Koch 1977). || THE LINE :188 K. Appel and W. Haken, Every planar | READ WHOLE | Read whole. In full: Part I: Discharging, Illinois J. Math. 21 (3) (1977), 429–490, not read; Part II (with J. Koch): Reducibility, Illinois J. Math. 21 (3) (1977), 491–567, read at its opening pages.
+    :93 [SAYS] A later proof on the same plan, with 633 configurations (Robertson, Sanders, Seymour and Thomas 1997), has been formalised whole and checked by the Coq proof system, reducibility and unavoidability both (Gonthier 2008). || THE LINE :195 G. Gonthier, Formal proof: the Four-Color Theorem, | READ AT TEXT | Read at text: the sections on the original proof, on reducibility and on unavoidability.
+    :93 [SAYS] A later proof on the same plan, with 633 configurations (Robertson, Sanders, Seymour and Thomas 1997), has been formalised whole and checked by the Coq proof system, reducibility and unavoidability both (Gonthier 2008). || THE LINE :199 N. Robertson, D. Sanders, P. Seymour and | NOT READ | Not read; cited as Gonthier states it.
+    :96 [NAMES] The Classification of Finite Simple Groups illustrates a risk inherent in exhaustive enumeration: the original classification was believed complete in the early 1980s, but missing cases were discovered and filled over the following two decades, the most serious of them, on the quasithin groups, by Aschbacher and Smith in a proof of about 1,200 pages (Aschbacher 2004). || THE LINE :189 M. Aschbacher, The status of the classification | READ WHOLE | Read whole.
+    :96 [NAMES ; NEGATION] For ξ(s), the vulnerability profile is different: the enumeration is small (seven classes under the companion paper's rule for counting, checkable in pages) and the completeness theorem for the places is a single result (Ostrowski 1916, not in dispute for over a century). || THE LINE :197 A. Ostrowski, Über einige Lösungen der Funktionalgleichung | READ WHOLE | Read whole.
+    :96 [NAMES] Each of the four formation stages is certified at its own standing: by a theorem for the places of ℚ (Ostrowski) and for the interfaces (*Spectral Inertness of the Product Formula*), and by an argument for the one global step of the transformation stage, for the output stage (from three classical theorems, the vanishing of H¹(ℂ, 𝒪) among them, Cartan's Theorem B in the case of the plane) and for t || THE LINE :183 *Spectral Inertness of the Product Formula*, a | NO READ STATED | -
+    :96 [NAMES] Each of the four formation stages is certified at its own standing: by a theorem for the places of ℚ (Ostrowski) and for the interfaces (*Spectral Inertness of the Product Formula*), and by an argument for the one global step of the transformation stage, for the output stage (from three classical theorems, the vanishing of H¹(ℂ, 𝒪) among them, Cartan's Theorem B in the case of the plane) and for t || THE LINE :197 A. Ostrowski, Über einige Lösungen der Funktionalgleichung | READ WHOLE | Read whole.
+    :99 [SAYS] The Continuum Hypothesis is the classical example of where the method correctly identifies its own boundary: the ZFC axioms admit models where CH holds and models where it fails (Goedel 1940, Cohen 1963). || THE LINE :186 *Weil Positivity Is Equivalent to the Riemann | NO READ STATED | -
+    :99 [SAYS] The Continuum Hypothesis is the classical example of where the method correctly identifies its own boundary: the ZFC axioms admit models where CH holds and models where it fails (Goedel 1940, Cohen 1963). || THE LINE :190 P. Cohen, The independence of the continuum | READ AT TEXT | Read at text: Theorem 1 and the opening paragraph.
+    :99 [NAMES ; NEGATION] The method's vocabulary classifies the obstruction after the fact: no domain Ostrowski exists because the enumeration cannot be exhaustive in an underdetermined system. || THE LINE :197 A. Ostrowski, Über einige Lösungen der Funktionalgleichung | READ WHOLE | Read whole.
+    :99 [NAMES ; NEGATION, NOT READ WHOLE] This classification was applied after Cohen's independence proof, not before it — the method organizes the result, it did not predict it. || THE LINE :190 P. Cohen, The independence of the continuum | READ AT TEXT | Read at text: Theorem 1 and the opening paragraph.
+    :103 [SAYS] The individual results — the sieve, the Moebius function, the Euler product, Ostrowski's theorem, Tate's thesis — are established mathematics spanning centuries. || THE LINE :197 A. Ostrowski, Über einige Lösungen der Funktionalgleichung | READ WHOLE | Read whole.
+    :103 [NAMES] The template applies to a problem where a domain Ostrowski exists, and it closes where the property arises only through the listed classes. || THE LINE :197 A. Ostrowski, Über einige Lösungen der Funktionalgleichung | READ WHOLE | Read whole.
+    :105 [NAMES] When the domain Ostrowski exists, the enumeration is exhaustive; || THE LINE :197 A. Ostrowski, Über einige Lösungen der Funktionalgleichung | READ WHOLE | Read whole.
+    :105 [SAYS ; NEGATION] When no domain Ostrowski exists, the method identifies the obstruction — and the obstruction classifies the difficulty. || THE LINE :197 A. Ostrowski, Über einige Lösungen der Funktionalgleichung | READ WHOLE | Read whole.
+    :107 [SAYS] in type theory it is the coverage check, or exhaustiveness check, of a definition by cases, which is undecidable in general for dependent types (Garrigue and Le Normand 2017, Sections 1 and 5). || THE LINE :193 J. Garrigue and J. Le Normand, *GADTs | READ AT TEXT | Read at text: Sections 1, 2 and 5.
+    :107 [SAYS] What this paper names is the theorem that certifies the condition in a given domain: the *domain Ostrowski*, after Ostrowski's classification of the places of ℚ. || THE LINE :197 A. Ostrowski, Über einige Lösungen der Funktionalgleichung | READ WHOLE | Read whole.
+    :107 [SAYS] Of any proof by enumeration one can then ask what its domain Ostrowski is. || THE LINE :197 A. Ostrowski, Über einige Lösungen der Funktionalgleichung | READ WHOLE | Read whole.
+    :107 [SAYS] Applied to the Riemann zeta function, with Ostrowski's classification as the domain Ostrowski for the places of ℚ, a theorem for the interfaces and an argument at the other steps, the method gives an exclusion by exhaustive enumeration: the structural consequences of the specification are catalogued in seven classes, and each class is checked. || THE LINE :197 A. Ostrowski, Über einige Lösungen der Funktionalgleichung | READ WHOLE | Read whole.
+    :107 [NAMES] The template and its parts are compiled: the exclusion principle, the count of seven under the companion paper's rule, the per-class conditions on σ, and Ostrowski's theorem. || THE LINE :197 A. Ostrowski, Über einige Lösungen der Funktionalgleichung | READ WHOLE | Read whole.
+    :107 [SAYS] The step from the classes to the zeros of ξ is the located statement, Weil positivity on classK (`h2_sign`), which the kernel proves equivalent to the Riemann Hypothesis. || THE LINE :186 *Weil Positivity Is Equivalent to the Riemann | NO READ STATED | -
+    :107 [NAMES] The full application is developed in the companion monograph *A Place to Stand*. || THE LINE :182 *A Place to Stand*, the companion monograph. | NO READ STATED | -
+    :111 [NAMES] This paper develops the method of proof by exhaustive enumeration, with its completeness condition, Chapter 8 of the account of the companion monograph *A Place to Stand* (2026), whose criterion is compiled: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis. || THE LINE :182 *A Place to Stand*, the companion monograph. | NO READ STATED | -
+    :111 [NAMES] This paper develops the method of proof by exhaustive enumeration, with its completeness condition, Chapter 8 of the account of the companion monograph *A Place to Stand* (2026), whose criterion is compiled: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis. || THE LINE :186 *Weil Positivity Is Equivalent to the Riemann | NO READ STATED | -
+## (f) THE AUTHOR`S WORD ((R404)(6)(c), (d)): an edition with its predecessor inside whose gate prints no item enters on the ruling`s delivery in its predecessor`s place; one whose gate prints an item is put in the one question for such editions; a new entry takes a question of its own; no question before all twenty reads are banked ((6)(b)); this tool enters nothing and decides nothing
+
+### ### **THE GATE FOR Exhaustive Enumeration as a Mathematical Method (EXH): (a) HOLDS BY THE SCAN -- ORDER HOLDS, ABSENT NONE, IN OTHER WORDS 0, SEVEN COLUMNS 1, OTHER FORMS 0, STEMS 0, CONTRIBUTION LAST ; (b) HOLDS -- ROWS 9, REFUSED 0, NOT ON MAIN 0, A COMMIT WITH NO TAG 0 ; (c) FOR THE READ -- A LINE SAYS WHERE IT WAS READ 4, NOT READ 5, READ AT CONTENT, BY THE BIBLIOGRAPHY 4, TITLES IN ITALICS, NO AUTHOR NAMED 6 ; (b) BESIDE IT, THE BUILDER: REFUSED 0 ; (c) BESIDE IT, THE REFCOMPARE BANK: ROWS 19, NOT IN THE MAP 19 (SAYING READ 9), BODY WORKS 12 WITH NO REFERENCE LINE 10, [W10] NOT ITEMS 10, [W11] 1 ; LINE (c)`S ENTRIES OF ANOTHER KIND 11 ; (d) THE SUMMARY VACUOUS, NONE IN THE EDITION ; (e) THE SWEEP AGAINST 17 PAPER(S) INSIDE BANKED, ITS SECTION AGAINST A PLACE TO STAND v7.4 QUOTED, 53 LINES ; (6)(c) HEADINGS AND BOLD LEAD-INS WITH A COUNT WORD 0, SENTENCES NAMING A SOURCE 43, SAYING 19, WITH A NEGATION NOT READ WHOLE 2, FOR THE SEAT`S READ ; (f) THE ENTRY BY (6)(c) OR A QUESTION OF (6)(d), AFTER ALL TWENTY READS.**
