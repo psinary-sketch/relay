@@ -172,8 +172,10 @@ def main(argv):
         L, c = kernel_section(k, rows, newest, drows)
         H += L + ['']
         counts[k] = c
-    sixth = [x for x in sorted(newest) if x not in FIVE]
-    if bank.get('_written') or any(r.get('kernel') == 'SIDE-simplicity' for r in drows):
+    # ### b793 (2)(af): (6) one kernel in turn -- a section is written for each kernel data/b793_banked_prints.json's _order names, in that
+    # ### order, and for no other, so each kernel's section is appended, committed and pushed before the next is begun.
+    sixth = [x for x in bank.get('_order', []) if x not in FIVE and x in newest]
+    if sixth:
         for k in sixth:
             if k == 'SIDE-fano-darkness':
                 L, c = fano_section()
