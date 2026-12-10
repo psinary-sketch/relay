@@ -1907,7 +1907,7 @@ ENTRY_NEEDLES_B770 = ('**b790 at its weight and the corrigendum**', '**The price
         and sorted(amr_[0].get('moves') or []) == ['mirror', 'postpush', 'prev', 'project_set'] and 'ceiling' not in amr_[0] \
         and (amr_[0].get('stands_in') or {}).get('postpush') == 'data/b791_remote_heads.txt'
     cer_ = re.match(r'^THE CEILING READ BEFORE THE LOCK \(\(R401\)\(3\), read-only, \d\d:\d\d:\d\dZ\): SPENT [\d.]+ h FROM THE OPENING ROW ; '
-                    r'PARTS (\d+) OF \1 DONE, (?:NONE BEGUN PAST THE HOUR|BEGUN PAST THE HOUR [^;]+) ; THE LOCK (?:BEFORE|PAST) THE HOUR 22:53:06 ; '
+                    r'PARTS (\d+) OF \1 DONE, (?:NONE BEGUN PAST THE HOUR|BEGUN PAST THE HOUR [^;]+) ; THE LOCK (?:BEFORE|PAST) THE HOUR 22:53:06Z ; '
                     r'WAITS [\d.]+ h INSIDE THE CEILING ; LEFT -?[\d.]+ h OF %d ; THE CLOSE AT [\d.]+-[\d.]+ h FROM THE OPENING ROW, [^;]+ ; '
                     r'CONTROLS (\d+) OF \2 AS WANTED\.$' % cg_, _vlast(_txt(S['ceilt'])))
     ce_ = bool(K.C1_CEILING) and bool(_txt(S['ceilt'])) and _txt(S['ceilt']) == _txt(blob(ROOT, '%s:data/b791_ceiling.txt' % K.C1_CEILING)) \
@@ -4241,7 +4241,7 @@ _K8_B773_TAIL = [
 # ### the corrigendum and the repairs bank carry no controls section and are read by their feet
 N2_CONTROLS = (('data/b791_address_scan.txt', '## THE CONTROLS FIRST', '## THE PLACES READ'),
                ('data/b791_pathrefusal.txt', '## THE CONTROLS FIRST', '## THE PATHS READ'),
-               ('data/b791_ceiling.txt', '## THE CONTROLS', '## THE ROWS DONE, BY NAME'))
+               ('data/b791_ceiling.txt', '## THE CONTROLS', '## THE PARTS, EACH WITH ITS FIRST COMMIT'))   # ### b791, before the lock (the Edit tool, 2026-12-10, scores dry): tools/b791_ceiling.py's first figure heading (data/b791_ceiling.txt :17), where b790's '## THE ROWS DONE, BY NAME' stood under b791's name
 N2_CONTROLS_B770 = (('data/b790_address_scan.txt', '## THE CONTROLS FIRST', '## THE PLACES READ'),
                     ('data/b790_pathrefusal.txt', '## THE CONTROLS FIRST', '## THE PATHS READ'),
                     ('data/b790_controls.txt', '## THE CONTROLS', '## SIDE-explicit-formula: '),
@@ -15981,6 +15981,13 @@ N3_GRADED = (('b791_corrigendum.txt', ('ITEMS 56: EVENTS 44, DEFECTS 12', 'FIGUR
              ('b791_ledgers.txt', ('TEXTS 1 OF 1',)),
              ('b791_axiom_prints.txt', ('CONTROLS 4 OF 4 AS WANTED',)))   # ### b791: each bank's last line its foot
 INTEG_NAMES = ('b791_corrigendum', 'b791_family_census', 'b791_design_points', 'b791_axiom_prints', 'b791_family_plan', 'b791_ledgers', 'b791_orders')   # ### the names record 31's title carries, in their order, each once
+#⟪END⟫
+#⟪SECTION record 18⟫
+        # ### b791, before the lock (the Edit tool, 2026-12-10, scores dry): tools/b791_prints.py ends its bank on its count line, '## THE COUNT:
+        # ### ... ; CONTROLS 4 OF 4 AS WANTED' (data/b791_axiom_prints.txt :47), where the standing reader wants a '### ### **' foot; that bank
+        # ### read by its own count line, every other bank by the standing form, the words of N3_GRADED unchanged
+        foot_ = last[0].strip()
+        graded.append((n, (foot_.startswith('## THE COUNT: ') if n == 'b791_axiom_prints.txt' else foot_.startswith('### ### **')) and all(w in foot_ for w in words)))
 #⟪END⟫
 #⟪SECTION record 30⟫
     """the entry's title by its objects, b791's (the ferry's ACT line, data/b791_ferry.txt :55; b791, Component 4, scratch port791.py, where
