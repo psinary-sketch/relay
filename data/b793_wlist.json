@@ -1,0 +1,94 @@
+{
+ "act": "b793",
+ "at": "2026-12-10T10:34:09Z",
+ "source": "kinds",
+ "patterns": [
+  "relay/data/b793_*",
+  "relay/tools/b793_*",
+  "relay/tools/acts/b793.py",
+  "relay/tools/standing/*",
+  "relay/data/act_current.json",
+  "relay/data/act_roots.txt",
+  "relay/data/b675_corrigenda.txt",
+  "relay/data/b794_rules.txt",
+  "relay/tools/mirror_prevbuild.json",
+  "relay/data/b792_*_push_out.txt",
+  "PLACE-papers/FINDINGS.md",
+  "PLACE-papers/OPEN_TRAILS.md",
+  "PLACE-papers/ERRATA.md",
+  "PLACE-papers/REGISTRY.md",
+  "PLACE-papers/BIBLIOGRAPHY.md",
+  "relay/data/b793_author_answers.txt",
+  "relay/data/b793_author_answers.json",
+  "relay/data/b793_answer_check.txt",
+  "relay/data/b793_author_words.txt",
+  "relay/data/b793_author_words_preseal.txt",
+  "relay/data/b793_address_scan_postlock.txt",
+  "relay/data/b793_address_scan_commits.txt",
+  "relay/data/b793_events_postseal.txt",
+  "relay/data/b792_address_scan_commits.txt",
+  "relay/data/b792_steps.json",
+  "relay/tools/b793_compression_check.lean",
+  "SIDE-explicit-formula/print_targets.txt",
+  "SIDE-kernel/.github/workflows/build-module.yml",
+  "SIDE-lv-conservation/print_targets.txt"
+ ],
+ "sources": {
+  "data/b793_ferry.txt": "bad4cc0f9060434aed959e1e43a6d2b6d56977350f9eb9bd8efe83f025fe5401",
+  "data/b793_amendments.json": "ABSENT",
+  "tools/b793_worklist.py#PP_EDITED": "3b276f8f6fedfbf6d7e511bfc1f57aee3d5eeb0f2942f64861eab17f01ca6088",
+  "data/b793_face.txt": "ABSENT",
+  "tools/b793_face_blocks.txt": "ABSENT",
+  "tools/b793_worklist.py#W_WORDS": "c89cb063e2c8fb2ebf044ac86d483a46f3bab3bfd32e6a6b1669c571af448aff"
+ },
+ "word_rows": [
+  {
+   "pattern": "relay/data/b793_address_scan_commits.txt",
+   "clause": "(R403)(1): data/b793_address_scan_commits.txt, begun by b792`s closing route and appended by this act`s commits; the next act`s begun by this act`s closing route (the one-call tool`s scan after the closing commit, b764 [K19])"
+  },
+  {
+   "pattern": "relay/data/b792_address_scan_commits.txt",
+   "clause": "(R403)(1): b792`s address-scan bank, its last append committed at f3def6a5 before any bank of this act, and that commit`s own scan append riding with the opening row"
+  },
+  {
+   "pattern": "relay/data/b792_steps.json",
+   "clause": "(R403)(1): b792`s step row 28 for f3def6a5, the commit of its two leftovers under its closing phase, riding with the opening row"
+  },
+  {
+   "pattern": "relay/tools/acts/b793.py",
+   "clause": "(R403)(2): tools/acts/b793.py, the act`s module, written from (R403)`s block by tools/standing/actfile.py new, G-ACTROOT-BANKED`s list naming this act`s own banks and no bank not yet written"
+  },
+  {
+   "pattern": "relay/data/act_current.json",
+   "clause": "(R403)(3): data/act_current.json, from which the standing tools read the act"
+  },
+  {
+   "pattern": "relay/data/b675_corrigenda.txt",
+   "clause": "(R403)(1): the corrigenda bank, one row for b792 appended (shared, additive)"
+  },
+  {
+   "pattern": "relay/tools/b793_compression_check.lean",
+   "clause": "(R403)(6)(b): the check file of the relay`s from which the names a row cites in SIDE-compression are printed at v0.2.0, as tools/b783_fano_check.lean was for SIDE-fano-darkness"
+  },
+  {
+   "pattern": "relay/tools/standing/*",
+   "clause": "(R403)(2): the kernel route for the act in SIDE-explicit-formula, SIDE-kernel and SIDE-lv-conservation, as b785 ordered it, a standing repair with its control planted, before any kernel write: tools/standing/commit.py and VERSION, a version commit of its own"
+  },
+  {
+   "pattern": "SIDE-explicit-formula/print_targets.txt",
+   "clause": "(R403)(5)(c), (g): the names a row cites that the print list lacks, added in one commit; no other file of the kernel"
+  },
+  {
+   "pattern": "SIDE-kernel/.github/workflows/build-module.yml",
+   "clause": "(R403)(5)(c), (g): \"in SIDE-kernel, the print steps of its workflow file\": the names a row cites that its print steps lack, added in one commit; no other file of the kernel"
+  },
+  {
+   "pattern": "SIDE-lv-conservation/print_targets.txt",
+   "clause": "(R403)(5)(c), (g): the names a row cites that the print list lacks, added in one commit; no other file of the kernel"
+  },
+  {
+   "pattern": "PLACE-papers/OPEN_TRAILS.md",
+   "clause": "(R403)(9): [O], the order`s line, appended after (7), read back at the papers` remote; no dated line rewritten"
+  }
+ ]
+}
