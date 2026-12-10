@@ -83,7 +83,7 @@ WORDS = {
     'EXH': (FERRY, 'data/b794_gate_read_EXH.txt', C6C, '(6)(c)',
              "## THE ITEMS: 0. The builder REFUSED 0. An edition by keys with its predecessor inside whose gate prints no item: it enters in v3.3's place"),
     'ARITY': (FERRY, 'data/b794_gate_read_ARITY.txt', C6C, '(6)(c)',
-             '## THE ITEMS: 0 -- ITEM B of b794 SERVED by IA-H1. The builder REFUSED 0. An edition by keys with its predecessor inside whose gate prints no'),
+             '## THE ITEMS: 0 -- ITEM B of b792 SERVED by IA-H1. The builder REFUSED 0. An edition by keys with its predecessor inside whose gate prints no'),
     'INV': (FERRY, 'data/b794_gate_read_INV.txt', C6C, '(6)(c)',
              "## THE ITEMS: 0. The builder REFUSED 0. An edition by keys with its predecessor inside whose gate prints no item: it enters in v2.5's place"),
     'OPP': (FERRY, 'data/b794_gate_read_OPP.txt', C6C, '(6)(c)',
