@@ -454,7 +454,12 @@ PP_EDITED = ('FINDINGS.md', 'OPEN_TRAILS.md', 'ERRATA.md', 'REGISTRY.md', 'BIBLI
 #   ### SPIRAL_MAP.md, THE_KEYSTONE_CENSUS_v0_8_3.md, the new file of (8) and the eight other documents of (9) (C1-C10 of the text
 #   ### block's BLOCK D), each by its path at PLACE-papers 4ea41948 (git ls-files, 2026-11-17T18:2xZ; the ruling names most by file name alone);
 #   ### v0.1 of the Epstein document is not in the list: (8) orders it unedited, N4 its bytes equal before and after
-PP_NEW = ()   # ### (R402)(5)(f), (6): the two editions, each a new versioned file beside its source, which is not edited, at the name part 2 gives, and the two papers and two figures entered as files under the names of part 3's block [E]; named here as each is written, set as made
+PP_NEW = ('phase1.5/proofs/INDEX_ARITY_AT_THE_CRITICAL_LINE_v1_4.md',    # ### papers ac3195e6 (tools/b792_keys.py, 05:40:48Z)
+          'phase1.5/spectral/THE_EPSTEIN_CONTROL_OBJECT_v1_6.md',        # ### papers ac3195e6
+          'phase1.5/proofs/THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_0.md',   # ### papers d16e6db3 (tools/b792_files.py, 05:48:28Z)
+          'phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_0.md',    # ### papers d16e6db3
+          'phase1.5/proofs/figures/FIGURE_1_THE_ROUTES_LAST_STEP_AT_ZETA_AT_THE_FIELD_AND_AT_THE_CONTROL.svg',   # ### papers d16e6db3
+          'phase1.5/proofs/figures/FIGURE_2_ONE_INDEX_AND_TWO_AT_ZETA_IN_THE_ARCHIVE_AND_AT_THE_CONTROL.svg')    # ### papers d16e6db3 ; (R402)(5)(f), (6): the two editions, each a new versioned file beside its source, which is not edited, at the name part 2 gives, and the two papers and two figures entered as files under the names of part 3's block [E]; named here as each is written, set as made
 PP_NAMED = ('internal/CATALOGOS.md', 'phase2/method/THE_FINDINGS_AS_THEY_STAND.md')   # ### (R385)(4)(e), (6): the two files the texts' lines name beyond PP_EDITED, each a dated line beneath a named line (record 25's named5_)
 PP_NAMED = ()   # ### LEFT EMPTY BY (R393)(15): no file named beyond PP_EDITED -- the ledger lines of (10) go to BIBLIOGRAPHY.md, OPEN_TRAILS.md and THE_METHOD_CANON.md, (4)(a)'s closing line to OPEN_TRAILS.md (b783, Component 5, the Edit tool, 2026-12-06: b775's two named files, carried under b783's name, widened PP_WRITTEN, the checks' allowance, to 8 where (R393) allows 6; b775's line kept above, the last assignment governing)
 PP_WRITTEN = PP_EDITED + PP_NAMED + PP_NEW   # ### b775, Component 4 (the Edit tool, 2026-12-02): the papers' paths this act may change from its base -- the ledgers, the two named files and the eighteen new files; b774's PP_WRITTEN = PP_EDITED (two ledgers alone) left the eighteen editions outside checks 28's and checks 31's allowance
