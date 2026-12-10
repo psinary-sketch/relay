@@ -1,0 +1,277 @@
+b794 -- (S)(3) THE GATE, LINES (a) TO (e), FOR EXCL (The Exclusion Argument for ξ(s), Step by Step: Where Each Step Stands and What the Control at −23 Shows, phase1.5/proofs/THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_1.md) at 2026-12-10T17:11:58Z, by tools/b794_gate.py through tools/b775_gate.py`s readers
+### the edition: phase1.5/proofs/THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_1.md, 28954 bytes, sha256 df64d95371615ff7, at the papers` HEAD 8c1b7120, equal to its working file and to the editions bank`s edition after (6)
+### line (c)`s matcher, two versions, each yield printed: b775`s PART_RX (tools/b775_gate.py :59), READ AT AN ABSTRACT: DOES NOT PASS 0 ; b776`s, a numbered table added as a part named beside an abstract, READ AT AN ABSTRACT: DOES NOT PASS 0 ; entries 6 and 6 ; entries whose kind moves 0
+### line (b)`s reach column, two readings, each yield printed: b775`s, by its text`s key and the row`s line in its edition (tools/b775_gate.py :180, :194), NOT IN THE REACH BANK 19 ; b776`s, by the declaration`s kernel, tag and full name in b775`s reach bank (relay data/b775_reach.json, any text`s entry), NOT IN THE REACH BANK 19 ; b775`s text of this paper none
+
+## (a) STANDARD
+  the title: The Exclusion Argument for ξ(s), Step by Step: Where Each Step Stands and What the Control at −23 Shows
+  the head, for the read:
+    :1 # The Exclusion Argument for ξ(s), Step by Step: Where Each Step Stands and What the Control at −23 Shows
+    :3 SIDE Door research laboratory
+    :5 v1.1, 2026-12-10
+    :7 ---
+  the back matter`s headings: :134 Correspondence ; :158 Statements with no Lean statement ; :172 The reach of each statement ; :180 For readers of the three earlier papers ; :192 Pins ; :196 Placement ; :200 Glossary ; :212 References
+  canon XXIV`s order: HOLDS ; present CORRESPONDENCE :134, ERRATA :180, GLOSSARY :200, REFERENCES :212 ; absent none
+  the back matter`s sections in other words than the canon`s, for the read: :180 For readers of the three earlier papers
+  appendices none (before the Correspondence) ; Placement [196] (in the back matter) ; the contribution statement NOT LAST (at :214, the last line :222)
+  tables in the seven fixed columns 1 ; tables naming a Declaration in another form 0 []
+  banned stems outside the references 0
+  headings with a numeral or a number word, for the read: 3
+    :1 The Exclusion Argument for ξ(s), Step by Step: Where Each Step Stands and What the Control at −23 Shows
+    :9 The argument in one paragraph, and where each step stands
+    :180 For readers of the three earlier papers
+
+## (b) STATEMENTS
+  :140 E1 | claim: The syllogism, at one object | grade: DERIVES, in general form; covering is a field of the catalogue it takes | status: derived
+    principal `techne_kernel.SIDE_exclusion` at SIDE-kernel v1.12 (a635255e), A TAG, ON MAIN ; Kernel/Layer1.lean :30 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem SIDE_exclusion
+      |     {X : Type u} {P : X -> Prop} {x : X}
+      |     (cat : ExhaustiveCatalogue X P)
+      |     (h_none : NoneProduces X P cat.classes x) :
+      |     Not (P x) :=
+  :141 E2 | claim: The syllogism for N classes over any type of objects | grade: DERIVES, in general form; covering is the hypothesis `Exhaustive` | status: derived
+    principal `Compression.compression` at SIDE-compression v0.2.0 (e9a5a368), A TAG, ON MAIN ; SIDECompression/ChainLength.lean :39 ; the reach: NOT IN THE REACH BANK
+      the record: NO PRINT RECORD FOR THIS KERNEL IN data/b775_reach.json
+      | theorem compression {α : Type} {N : Nat} (C : Catalogue α N)
+      |     (violates : α → Prop)
+      |     (hex : Exhaustive C violates)
+      |     (hchecks : ∀ i, ClassClear C i) :
+      |     ∀ x, ¬ violates x :=
+  :142 E3 | claim: Each class's condition on a real σ | grade: definition | status: definition
+    principal `MechanismClass` at SIDE-kernel v1.12 (a635255e), A TAG, ON MAIN ; Bridge/TheBridgeComplete.lean :20 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | inductive MechanismClass where
+    principal `produces_offline` at SIDE-kernel v1.12 (a635255e), A TAG, ON MAIN ; Bridge/TheBridgeComplete.lean :157 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | noncomputable def produces_offline : MechanismClass -> Prop
+      |   | .C1_schwarz => ∃ σ : Real, σ ≠ 1 / 2 ∧ σ = 1 - σ
+      |   | .C2_euler => ∃ σ : Real, σ ≠ 1 / 2 ∧ -σ = -(1 - σ)
+      |   | .C3_functional_eq => ∃ σ : Real, σ ≠ 1 / 2 ∧ (1 - σ) = σ
+      |   | .C4_modular => ∃ σ : Real, σ ≠ 1 / 2 ∧ 1 - σ = σ
+      |   | .C5_spectral => ∃ σ : Real, σ ≠ 1 / 2 ∧ σ - 1 / 2 = 0
+      |   | .C6_cauchy_riemann =>
+      |       ∃ σ : Real, σ ≠ 1 / 2 ∧ techne_kernel_voice3b.zero_codimension σ = 1
+      |   | .C7_hadamard => ∃ σ : Real, hadamard_contrib σ ≠ hadamard_contrib (1 / 2)
+      | 
+  :143 E4 | claim: No class's condition holds off 1/2 | grade: DERIVES of a model statement | status: derived for the conditions as defined; about σ and about no function
+    principal `none_produce` at SIDE-kernel v1.12 (a635255e), A TAG, ON MAIN ; Bridge/TheBridgeComplete.lean :198 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem none_produce :
+      |     forall c : MechanismClass, ¬(produces_offline c) :=
+  :144 E5 | claim: The covering premise at ξ, in its balance form, is equivalent to the Riemann Hypothesis | grade: DERIVES | status: derived; equivalent to the Hypothesis; shows the premise is the Hypothesis restated
+    principal `SIDEExplicitFormula.B321.ch_iff_rh` at SIDE-explicit-formula v0.51 (f2c238aa), A TAG, ON MAIN ; SIDEExplicitFormula/H2Bridge.lean :71 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem ch_iff_rh : conservationHypothesis ↔ RiemannHypothesis :=
+  :145 E6 | claim: Weil positivity on the test class is equivalent to the Riemann Hypothesis | grade: DERIVES | status: derived; equivalent to the Hypothesis
+    principal `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula v0.51 (f2c238aa), A TAG, ON MAIN ; SIDEExplicitFormula/Seam.lean :101 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem h2_sign_iff_rh : h2_sign ↔ RiemannHypothesis :=
+  :146 E7 | claim: With one function meeting every condition, the conditions hold together | grade: SHELL: true by pairing its two hypotheses | status: holds on its hypotheses; records what must be supplied
+    principal `SIDELvConservation.T3.T3prime_shared_witness` at SIDE-lv-conservation v0.18.0 (3ab443b2), A TAG, ON MAIN ; SIDELvConservation/T3_StepNineBridge.lean :104 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem T3prime_shared_witness
+      |     (𝒞 : Set Coupling) (s : ℂ)
+      |     (h1 : ∀ C ∈ 𝒞, C Phi)
+      |     (h2 : mellin Phi (s / 2) ≠ 0) :
+      |     ∃ Φ : ℝ → ℂ, (∀ C ∈ 𝒞, C Φ) ∧ mellin Φ (s / 2) ≠ 0 :=
+  :147 E8 | claim: A witness for each condition does not give a witness for all | grade: DERIVES | status: derived, by a countermodel of two conditions
+    principal `SIDELvConservation.T3.T3doubleprime_general_commutation_fails` at SIDE-lv-conservation v0.18.0 (3ab443b2), A TAG, ON MAIN ; SIDELvConservation/T3_StepNineBridge.lean :120 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem T3doubleprime_general_commutation_fails :
+      |     ¬ ∀ (𝒞 : Set Coupling) (s : ℂ),
+      |         (∀ C ∈ 𝒞, ∃ Φ : ℝ → ℂ, C Φ ∧ mellin Φ (s / 2) ≠ 0) →
+      |         ∃ Φ : ℝ → ℂ, (∀ C ∈ 𝒞, C Φ) ∧ mellin Φ (s / 2) ≠ 0 :=
+  :148 E9 | claim: ζ and the control carry one list of properties, and over it ζ's zeros all lying on the line is not derivable | grade: DERIVES, for derivability as the file defines it | status: derived; rests on E13
+    principal `SIDEExplicitFormula.Schema.Barrier.barrier_at_zeta_T` at SIDE-explicit-formula v0.51 (f2c238aa), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/Barrier.lean :217 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem barrier_at_zeta_T :
+      |     ToolsT riemannZeta ∧ ToolsT SIDEExplicitFormula.Schema.ZQ.zqFn ∧
+      |       ¬ Derives ToolsTAgree AllOnLine riemannZeta :=
+  :149 E10 | claim: Multiplicative exactly when the logarithmic derivative's coefficients vanish off prime powers | grade: DERIVES as a statement about sequences | status: derived
+    principal `SIDEExplicitFormula.Schema.ZQ.MultLogDeriv.lc_eq_zero_iff_mul` at SIDE-explicit-formula v0.51 (f2c238aa), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/MultLogDeriv.lean :350 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem lc_eq_zero_iff_mul (a : ℕ → ℝ) (ha1 : a 1 = 1) :
+      |     (∀ n : ℕ, 2 ≤ n → ¬ IsPrimePow n → lc a n = 0) ↔ ∀ m n, Nat.Coprime m n → a (m * n) = a m * a n :=
+  :150 E11 | claim: 2 + 3 + 2 + 0 = 7 | grade: DERIVES of the arithmetic; NOT THE CLAIM that the classes number seven | status: derived
+    principal `SIDEKernel.formation` at SIDE-kernel v1.12 (a635255e), A TAG, ON MAIN ; Kernel/Core.lean :53 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem formation : 2 + 3 + 2 + 0 = 7 :=
+    principal `SIDEKernel.formation_count` at SIDE-kernel v1.12 (a635255e), A TAG, ON MAIN ; Kernel/Core.lean :50 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem formation_count : n1 + n2 + n3 + n4 = 7 :=
+  :151 E12 | claim: The balance at a prime holds exactly at 1/2 | grade: DERIVES | status: derived
+    principal `techne_kernel_voice1.balance_theorem` at SIDE-kernel v1.12 (a635255e), A TAG, ON MAIN ; Kernel/Voice1.lean :22 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem balance_theorem (p : Nat) (hp : Nat.Prime p) (s : Real) :
+      |     (prime_as_real p hp) ^ (-s) = (prime_as_real p hp) ^ (-(1 - s))
+      |     <-> s = 1 / 2 :=
+  :152 E13 | claim: The control has a zero with real part not 1/2 | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero` at SIDE-explicit-formula v0.51 (f2c238aa), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/OffZero/SP4.lean :32 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_offline_zero : ∃ ρ ∈ zqZeroConfig.carrier, ρ.re ≠ 1 / 2 :=
+  :153 E14 | claim: A zero of the control off the line from its coefficients, none located | grade: DERIVES | status: derived; detected at the control
+    principal `SIDEExplicitFormula.Schema.ZQ.zq_offline_from_coefficients` at SIDE-explicit-formula v0.51 (f2c238aa), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/FromCoefficients.lean :57 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_offline_from_coefficients : ∃ ρ ∈ zqZeroConfig.carrier, ρ.re ≠ 1 / 2 :=
+  :154 E15 | claim: The derivative of the completed zeta function has real part zero on the line | grade: DERIVES | status: derived
+    principal `SpectralCannonFull.spectral_cannon` at SIDE-kernel v1.12 (a635255e), A TAG, ON MAIN ; Kernel/SpectralCannonFull.lean :65 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem spectral_cannon (t : ℝ) :
+      |     (deriv completedRiemannZeta₀ ⟨1/2, t⟩).re = 0 :=
+  :155 E16 | claim: Within the scheme of configurations, positivity does not imply multiplicity one | grade: DERIVES of a statement about the scheme | status: derived, by a constructed configuration; not a statement about a zeta function
+    principal `SIDEExplicitFormula.Doubling.positivity_not_imp_simplicity` at SIDE-explicit-formula v0.51 (f2c238aa), A TAG, ON MAIN ; SIDEExplicitFormula/Doubling.lean :73 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem positivity_not_imp_simplicity : ¬ PositivityImpliesSimplicity :=
+  :156 E17 | claim: Weil positivity on the test class holds on two named premises | grade: INTERFACES on two named premises: the Riemann Hypothesis and the same for every Dirichlet L-function | status: holds on the premises named; follows from the Hypothesis
+    principal `SIDEExplicitFormula.positivity_of_premises` at SIDE-explicit-formula v0.51 (f2c238aa), A TAG, ON MAIN ; SIDEExplicitFormula/Composition.lean :41 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem positivity_of_premises (H0 : RiemannHypothesis) (H : DirichletHypothesis) :
+      |     B321.h2_sign ∧ ∀ (q : ℕ) [NeZero q], Schema.h2_sign_cfg (Schema.Family.familyConfig q) :=
+
+## (b) BESIDE IT ((R404)(6)(a)): THE BUILDER IN ITS CHECK MODE BEFORE ANY QUESTION, relay data/b794_builder_check_EXCL.txt, its foot: ### ### **THE BUILDER IN ITS CHECK MODE FOR EXCL: THE POSITIVE CONTROL AS WANTED ; THE FIRING CONTROL AS WANTED ; THE EDITION REFUSED 0, THE GATE GOES ON ; IN ITS PREDECESSOR`S PLACE VACUOUS, A NEW ENTRY ; NOTE LINES 0 ; NOTHING WRITTEN BUT THIS BANK.**
+## (c) SOURCES, for the read
+  :216 NOT READ AT CONTENT, BY THE BIBLIOGRAPHY | H. Davenport, H. Heilbronn. On the zeros of certain Dirichlet series. *J. London Math. Soc.* 11 (1936), 181–185 and 307–312. Cited as *The Control at Discriminant −23* cites it.
+      BIBLIOGRAPHY.md: | `Ostrowski1916` · `Tate1950` · `Størmer1897` · `ArtinWhaples1945` · `Cartan1951` · `DavenportHeilbronn1936` · `Voronin1976` | the classical component theorems | ### **`STANDARD-AT-TEXT`**, all named in `A_Place_to_Stand` |
+      BIBLIOGRAPHY.md: | `DavenportHeilbronn1936` | Davenport and Heilbronn, On the zeros of certain Dirichlet series, J. London Math. Soc. 11 (1936), p. 181 | `READ-AT-CONTENT (NAVIGATOR-SIDE)` — The opening page, from the author's image, read at text 2 Dec (relay `data/b776_sources.txt`, SRC-9 file 1); the author’s file
+  :217 NOT READ | A. Ostrowski. Über einige Lösungen der Funktionalgleichung φ(x)·φ(y) = φ(xy). *Acta Math.* 41 (1916), 271–284. Cited as *The Instructions in the Specification of ξ(s), Stage by Stage* cites it; not read for this paper.
+      :217 not read for this paper.
+  :218 NOT READ | J. Tate. Fourier analysis in number fields and Hecke's zeta-functions. Thesis, Princeton (1950). Cited as the same paper cites it; not read for this paper.
+      :218 not read for this paper.
+  :219 READ AT CONTENT IN A TRANSLATION, BY THE BIBLIOGRAPHY | A. Weil. Sur les « formules explicites » de la théorie des nombres premiers (1952). Cited as the criterion paper cites it.
+      BIBLIOGRAPHY.md: | ### **Weil (1952)** | ### **A. Weil, *Sur les “formules explicites” de la théorie des nombres premiers*, Meddelanden Fran Lunds Univ. Mat. (dédié à M. Riesz), (1952), 252–265; *Oeuvres Scientifiques / Collected Papers*, corrected 2nd printing, Springer-Verlag, New York-Berlin 1980, Vol. II, 48–61*
+      BIBLIOGRAPHY.md: | `Weil1952` | A. Weil, *Sur les "formules explicites" de la théorie des nombres premiers* — **Œuvres is the citation-of-record** | ### **`TRANSLATION-AT-CONTENT`, author-transcribed from the Balsam translation (2012, "without permission"); the dropped-conjugation-bar caveat rides every quote** |
+  :220 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY | Lean sources: Mathlib; the four kernels named under Pins.
+  :222 TITLES IN ITALICS, NO AUTHOR NAMED | **Companion papers of this laboratory cited by title, at the editions inside its gated repository on 9 December 2026.** *A Place to Stand* (v7.4); the criterion paper (v3.4); *The Instructions in the Specification of ξ(s), Stage by Stage* (
+
+## (c) BESIDE IT ((R404)(2)(u), b794`s gate reads, the reference tool run as b782`s (7) ran it): THE PAPER`S SECTION OF tools/b794_refcompare.py`S BANK, relay data/b794_refcompare.txt (116815 bytes, sha256 9bf9ed1ca9b354c8), whole; no map of (R387), (R388) or (R390) holds a line for this paper, so each line reads NOT IN THE MAP; a line NOT IN THE MAP is read by the seat`s hand against BIBLIOGRAPHY.md and the source banks; [W10]`s lines are not items; [W11]`s are printed once
+  | ## THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP v1.1 (phase1.5/proofs/THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_1.md, its References from :212, the body to :133): ROWS 5 ; AGREES 0 ; DIFFERS 0 ; NOT IN THE MAP 5
+  |   :216 H. Davenport, H. Heilbronn. On the zeros of | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :217 A. Ostrowski. Über einige Lösungen der Funktionalgleichung φ(x)·φ(y) | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :218 J. Tate. Fourier analysis in number fields and | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :219 A. Weil. Sur les « formules explicites » | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :220 Lean sources: Mathlib; the four kernels named under | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   THE WORKS THE BODY NAMES (3; with no reference line 3) ; THE MATCHERS` YIELD: version 1 (one or two names beside a year, a possessive with a year, an arXiv number) 0, with no reference line 0 ; version 2 (and lists with particles, each name alone, works by a possessive, lists with no year) 3, with no reference line 3:
+  |     :1 Stands and What (no year) -- NO LINE HOLDS THEM ALL: Stands NO REFERENCE LINE ; What NO REFERENCE LINE [v2]
+  |     :44 Tate (no year) -- NO REFERENCE LINE [v2]
+  |     :76 Independence and Determination and Symmetry (no year) -- NO LINE HOLDS THEM ALL: Independence NO REFERENCE LINE ; Determination NO REFERENCE LINE ; Symmetry NO REFERENCE LINE [v2]
+  |   [W10] THE REFERENCE LINES NONE OF WHOSE BODY LINES NAMES ALL THEIR AUTHORS (2), each line existing, NOT ITEMS:
+  |     :216 H. Davenport, H. Heilbronn. On the
+  |     :218 J. Tate. Fourier analysis in number
+  |   [W11] THE LINES "Not read; named for the history" (0)
+  line (c)`s entries of a kind that says neither where it was read nor the paper read, for the read: 5 ; :216 NOT READ AT CONTENT, BY THE BIBLIOGRAPHY ; :217 NOT READ ; :218 NOT READ ; :220 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY ; :222 TITLES IN ITALICS, NO AUTHOR NAMED
+## (d) THE SUMMARY (b782`s line (d), carried): THE EDITION HOLDS NO LINE OPENING "**Summary" -- LINE (d) VACUOUS, NO POINTER TO READ; the head`s lines are printed under (a) for the read
+## (e) MUTUAL LIGHT: banked for the read, relay data/b794_sweep_EXCL.txt; the papers inside at the clone`s e3f4cd13, its own earlier edition (none inside, a new entry by (R404)(6)(a) as (R400)(2)(v) has it) set apart: *A Place to Stand* ; *Balance and Positivity: What the Euler Product's Symmetry Gives and What the Explicit Formula Asks* ; *Exhaustive Enumeration as a Mathematical Method* ; *Index Arity at the Critical Line* ; *Invariance Barriers in Analytic Number Theory* ; *Weil positivity is equivalent to the Riemann Hypothesis: the criterion compiled in Lean, with a control it detects* ; *Paths to the critical line* ; *The Level Curves of the Real Part of ξ: the Geometric Path to the Line, One Zero on Each Arc, and Where the Hadamard Sum Stops* ; *Simplicity of Riemann Zeros* ; *The Instructions in the Specification of ξ(s), Stage by Stage: Which Structures Bear on the Zeros and the Condition Each Carries* ; *The Silence of Foundations* ; *Spectral Inertness of the Product Formula* ; *The Control at Discriminant −23: the Zeta Function of the Principal Form x² + xy + 6y²* ; *The Residue of the Riemann Hypothesis* ; *The Pair {2, 3} and the Seven Quadratic Fields of Conductor Dividing 24* ; *The Unconditional Surround of ξ* ; *The Third Identity Element of Arithmetic* ; *Which Structure Confines the Zeros? The Euler Product, the Class Zeta Functions at Class Numbers 2 and 3, and the Weil Form Beside the Dedekind Zeta* ; its verdict: THE SWEEP FOR TEXT EXCL: PAPERS INSIDE 18 ; (i) DECLARATIONS BOTH CITE 67 ; (ii) POINTERS 29 (THE SECTION BENEATH NAMED 11, BY WORDS SHARED 13, THE HEAD 5) ; (iii) TERMS IN BOTH 19, NEAR 9 ; (iv) SENTENCES MATCHED 4 OF 336, CLAIMS MET 2 OF 16 ; THE ENTERING PAPER`S ROWS REFUSED 0 ; IT DECIDES NOTHING
+  b782`s (6)(b), carried: THE SWEEP`S SECTION AGAINST A PLACE TO STAND v7.4 (A_Place_to_Stand_v7_4.md), whole, 84 lines, for the read of each line that sets a sentence of this edition beside one of the monograph`s: where the two differ it is printed with both sentences, and it does not hold the edition back if the edition`s sentence is the one a compiled statement or a read source carries; the closing lists each such line for the monograph`s next edition
+  | ## AGAINST *A Place to Stand*
+  | ### (i) declarations cited by both: 10 (the entering cites 19, this paper 88)
+  |   `SIDEExplicitFormula.B321.ch_iff_rh` at SIDE-explicit-formula
+  |     E :144 E5 at v0.51 | claim: The covering premise at ξ, in its balance form, is equivalent to the Riemann Hypothesis | grade: DERIVES | status: derived; equivalent to the Hypothesis; shows the premise is the Hypothesis restated
+  |     P :1879 K4 at v0.47 | claim: The premise of the syllogism (at the real part of every nontrivial zero the balance p^(−σ) = p^(−(1−σ)) holds at some prime) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: derived; it shows the premise is the Hypothesis in the account's own terms; its axioms are not in the print of the build at its tag
+  |   `SIDEExplicitFormula.Doubling.positivity_not_imp_simplicity` at SIDE-explicit-formula
+  |     E :155 E16 at v0.51 | claim: Within the scheme of configurations, positivity does not imply multiplicity one | grade: DERIVES of a statement about the scheme | status: derived, by a constructed configuration; not a statement about a zeta function
+  |     P :1957 P2 at v0.47 | claim: Within the schema, Weil positivity does not imply simplicity | grade: DERIVES | status: derived, by a configuration with a doubled point; simplicity is a statement apart from location; its axioms are not in the print of the build at its tag
+  |   `SIDEKernel.formation` at SIDE-kernel
+  |     E :150 E11 at v1.12 | claim: 2 + 3 + 2 + 0 = 7 | grade: DERIVES of the arithmetic; NOT THE CLAIM that the classes number seven | status: derived
+  |     P :1896 T4 at v1.9 | claim: The formation sums to seven: 2 + 3 + 2 + 0 = 7 | grade: DERIVES | status: derived: arithmetic
+  |   `SpectralCannonFull.spectral_cannon` at SIDE-kernel
+  |     E :154 E15 at v1.12 | claim: The derivative of the completed zeta function has real part zero on the line | grade: DERIVES | status: derived
+  |     P :1931 L2 at v1.9 | claim: The perpendicular crossing: the derivative of Λ₀ has zero real part at every point of the critical line | grade: DERIVES | status: derived for Λ₀; for ξ, row L2b. A fact on the line; it places no zero
+  |   `none_produce` at SIDE-kernel
+  |     E :143 E4 at v1.12 | claim: No class's condition holds off 1/2 | grade: DERIVES of a model statement | status: derived for the conditions as defined; about σ and about no function
+  |     P :1900 T8 at v1.9 | claim: No class's signature holds at a real σ ≠ 1/2 | grade: DERIVES for C₁ to C₄; ENCODES-CONCLUSION for C₅, whose condition is defined as σ − 1/2 = 0; DERIVES at the level of the model for C₆; ENCODES-CONCLUSION for C₇ | status: derived as real algebra for four classes; for C₅ it holds by the condition's definition; for C₆ from a count of active real constraints, the identification with the two conditions of a zero of ξ stand...
+  |   `produces_offline` at SIDE-kernel
+  |     E :142 E3 at v1.12 | claim: Each class's condition on a real σ | grade: definition | status: definition
+  |     P :1900 T8 at v1.9 | claim: No class's signature holds at a real σ ≠ 1/2 | grade: DERIVES for C₁ to C₄; ENCODES-CONCLUSION for C₅, whose condition is defined as σ − 1/2 = 0; DERIVES at the level of the model for C₆; ENCODES-CONCLUSION for C₇ | status: derived as real algebra for four classes; for C₅ it holds by the condition's definition; for C₆ from a count of active real constraints, the identification with the two conditions of a zero of ξ stand...
+  |   `techne_kernel.SIDE_exclusion` at SIDE-kernel
+  |     E :140 E1 at v1.12 | claim: The syllogism, at one object | grade: DERIVES, in general form; covering is a field of the catalogue it takes | status: derived
+  |     P :1893 T1 at v1.9 | claim: The method's template: a catalogue that covers every instance of a property, and no class producing it at a point, give that the property does not hold at the point | grade: DERIVES | status: derived, in general form; its two hypotheses are what an exhaustive enumeration supplies
+  |   `techne_kernel_voice1.balance_theorem` at SIDE-kernel
+  |     E :151 E12 at v1.12 | claim: The balance at a prime holds exactly at 1/2 | grade: DERIVES | status: derived
+  |     P :1899 T7 at v1.9 | claim: The balance theorem: for a prime p and real s, p^(−s) = p^(−(1−s)) if and only if s = 1/2 | grade: DERIVES | status: derived
+  |   `SIDELvConservation.T3.T3doubleprime_general_commutation_fails` at SIDE-lv-conservation
+  |     E :147 E8 at v0.18.0 | claim: A witness for each condition does not give a witness for all | grade: DERIVES | status: derived, by a countermodel of two conditions
+  |     P :1942 S4 at v0.15.0 | claim: The combination step fails in general | grade: DERIVES | status: derived, by a countermodel
+  |   `SIDELvConservation.T3.T3prime_shared_witness` at SIDE-lv-conservation
+  |     E :146 E7 at v0.18.0 | claim: With one function meeting every condition, the conditions hold together | grade: SHELL: true by pairing its two hypotheses | status: holds on its hypotheses; records what must be supplied
+  |     P :1943 S5 at v0.15.0 | claim: With one shared function the combination step is immediate | grade: DERIVES | status: derived; its hypotheses are the facts at Φ and the nonvanishing of its transform at the point
+  | ### (ii) pointers: the entering to this paper 7 ; this paper to the entering 0
+  |   E -> P, at 3. The classes and their count, stage by stage: *Numbering.* The classes are numbered here by stage, as in The Instructions, the monograph *A Place to Stand* and the kernel.
+  |       beneath, the section of the paper pointed to, BY WORDS SHARED (6: classes, instructions, kernel, monograph, numbered, stage): Glossary
+  |       | :2095 **Arithmetic side** — In the explicit formula, the expression built from the pole, the primes and the real place. For a test function it equals the sum of the function's transform over the nontrivial zeros.
+  |       | :2097 **Balance equation** — p^(−σ) = p^(−(1−σ)), solved uniquely by σ = 1/2 for all primes p simultaneously. The equation expressing the third identity element.
+  |       | :2099 **classK** — The class of test functions of the located statement: even, twice continuously differentiable and compactly supported, and of the form h ∗ h̃ with h twice continuously differentiable and compactly supported.
+  |   E -> P, at 5. The syllogism and the Mechanism Theorem: *A Place to Stand* derives it in its Chapter 10 from three conditions, Independence, Determination and Symmetry, each used at one step; E1 is its contrapositive, compiled.
+  |       beneath, the section of the paper pointed to, NAMED (Chapter 10): 10.1 The Syllogism
+  |       | :490 The account requires no novel principle. It requires the ability to check a finite list. The logical template is a syllogism — the same one Euclid used to prove that exactly five Platonic solids exist, Hurwitz used for the four division algebras, and the Classification of Finite Simple Groups used f...
+  |       | :492 1. All properties of X trace to specification S(X). (From Determination)
+  |       | :493 2. If property P holds at x, some mechanism in S(X) produces it. (From 1 for a determined system in general; for the zeros of ξ this is the premise, the located statement: §10.3)
+  |   E -> P, at Statements with no Lean statement: *A Place to Stand* (v7.4), Chapter 10; a derivation on the page, with E1, E7 and E8 its compiled parts
+  |       beneath, the section of the paper pointed to, NAMED (Chapter 10): 10.1 The Syllogism
+  |       | :490 The account requires no novel principle. It requires the ability to check a finite list. The logical template is a syllogism — the same one Euclid used to prove that exactly five Platonic solids exist, Hurwitz used for the four division algebras, and the Classification of Finite Simple Groups used f...
+  |       | :492 1. All properties of X trace to specification S(X). (From Determination)
+  |       | :493 2. If property P holds at x, some mechanism in S(X) produces it. (From 1 for a determined system in general; for the zeros of ξ this is the premise, the located statement: §10.3)
+  |   E -> P, at Statements with no Lean statement: *A Place to Stand* (v7.4), §15.6; a reading, representative and not exhaustive
+  |       beneath, the section of the paper pointed to, NAMED (§15.6): 15.6 The Search across the Field's Research Programmes
+  |       | :840 If an eighth mechanism class existed, it would have to arise from a structural feature of ℚ not captured by any of its places, its ring operations, its analytic scales, or its interfaces. Eleven major research programmes of analytic number theory since 1859 have not found such a feature. Each was tr...
+  |       | :842 | Programme | Resolves to | Why not C₈ | Where it stops, and the reason |
+  |       | :843 |:---|:---|:---|:---|
+  |   E -> P, at Placement: This paper stands beside *The Instructions in the Specification of ξ(s), Stage by Stage*, which carries the count, and *A Place to Stand*, whose Chapters 10 and 15 carry the syllogism and the classes.
+  |       beneath, the section of the paper pointed to, BY WORDS SHARED (9: beside, carries, classes, count, instructions, specification, stage, stands): 27.3 The Located Statement
+  |       | :1542 The account of this monograph is carried to one statement. This section says what the statement is, where the account meets it, whose work it rests on, what is compiled beside it, and what stands without it.
+  |       | :1544 **The statement.** Weil positivity on classK (`h2_sign`): for every test function k of the class, the arithmetic side of the explicit formula is nonnegative. It is equivalent to the Riemann Hypothesis, and the equivalence is compiled in both directions (`h2_sign_iff_rh`). In the account's own terms ...
+  |       | :1546 **Where the account meets it.** The catalogue leaves out no source, each stage at its standing (Chapter 15), and no class of it couples Re ξ to Im ξ at a point off the line (the per-class exclusion). The zeros themselves belong to the whole specification: no class alone produces one, on the line or ...
+  |   E -> P, at Glossary: Derived in *A Place to Stand*, Chapter 10; its syllogism is compiled (E1, E2).
+  |       beneath, the section of the paper pointed to, NAMED (Chapter 10): 10.1 The Syllogism
+  |       | :490 The account requires no novel principle. It requires the ability to check a finite list. The logical template is a syllogism — the same one Euclid used to prove that exactly five Platonic solids exist, Hurwitz used for the four division algebras, and the Classification of Finite Simple Groups used f...
+  |       | :492 1. All properties of X trace to specification S(X). (From Determination)
+  |       | :493 2. If property P holds at x, some mechanism in S(X) produces it. (From 1 for a determined system in general; for the zeros of ξ this is the premise, the located statement: §10.3)
+  |   E -> P, at References (a reference entry): **Companion papers of this laboratory cited by title, at the editions inside its gated repository on 9 December 2026.** *A Place to Stand* (v7.4); the criterion paper (v3.4); *The Instructions in the Specification of ξ(s), Stage by Stage* (v5.2); *The Control at Discriminant −23* (v1.5); *Invariance Barriers in Analytic Number Theory* (v2.5); *Simplicity of Riemann Zeros* (v2.0.4); *The Level Curv...
+  |       beneath, the section of the paper pointed to, BY WORDS SHARED (28: arithmetic, cited, companion, control, criterion, curves, discriminant, element): For readers of the deposited edition
+  |       | :2041 This section is for a reader of the edition deposited in July 2026 (v5.10.2). It says what that edition stated that does not stand, and what is true. Nothing here changes a compiled statement; each item is a correction of the monograph's wording to what its mathematics and its Lean support.
+  |       | :2043 **The edition called the account a proof; the account locates the Hypothesis at one statement.** The deposited edition headed its central statement "Theorem (Riemann's Theorem)", spoke throughout of "the proof", and in the same pages named one premise on which the syllogism rests (its §27.3). That p...
+  |       | :2045 **The five paths converge; they are not independent.** The edition said five traditions identify σ = 1/2 "through disjoint machinery". Each identifies σ = 1/2 inside its own machinery, and three of them obtain it from the same reflection σ ↦ 1 − σ. They are five convergent identifications of the lin...
+  | ### (iii) terms defined in both glossaries: 4 (the entering defines 9, this paper 49) ; near, for the read: 2
+  |   Control  |  Control
+  |     E :203 A function at which the statement under test is known to be false. Here the zeta function of x² + xy + 6y², the control at −23.
+  |     P :2111 A function at which the statement under test is known to be false, used to see whether a criterion or an argument tells it apart. This monograph's control is the Epstein zeta function of the form x² + xy + 6y², of discriminant −23: it has a functional equation, no Euler product, and a zero off the critical line (Chapter 17).
+  |   Located statement  |  Located statement
+  |     E :206 The covering premise in the form of Weil's criterion: Weil positivity on the test class. The one statement at which the question of the zeros of ξ rests.
+  |     P :2147 The one statement to which the account of this monograph is carried: Weil positivity on classK. It is the step from the mechanism classes to the zeros of ξ, and it is compiled as equivalent to the Riemann Hypothesis (§27.3).
+  |   Mechanism Theorem  |  Mechanism Theorem
+  |     E :207 In a system with Independence, Determination and Symmetry, a property requires a mechanism. Derived in *A Place to Stand*, Chapter 10; its syllogism is compiled (E1, E2).
+  |     P :2151 In I+D+S systems, properties require mechanisms. No mechanism, no property. Derived from the three principles in Chapter 10; its syllogism is compiled. At ξ its premise is the located statement.
+  |   Specification  |  Specification
+  |     E :209 The construction of ξ from the theta function in Section 2, read as a list of instructions.
+  |     P :2181 The complete mathematical definition of a determined system. For ξ(s): the chain n² → θ(τ) → Mellin transform → ξ(s), which is finite, explicit, and parameter-free.
+  |   NEAR: E :202 Class  |  P :2101 Class zeta function
+  |   NEAR: E :202 Class  |  P :2149 Mechanism class
+  | 
+## b782`s (6)(c), carried: THE HEADINGS AND BOLD LEAD-INS, EACH READ FOR A COUNT THAT NAMES NOTHING: HEADINGS 19, BOLD LEAD-INS 19 ; WITH A COUNT WORD 9, listed for the seat`s read; one whose count names nothing is an item
+    :1 | HEADING | 23 | The Exclusion Argument for ξ(s), Step by Step: Where Each Step Stands and What the Control at −23 Shows
+    :9 | HEADING | one | The argument in one paragraph, and where each step stands
+    :174 | LEAD-IN | 4 | §4
+    :175 | LEAD-IN | 5 | §5
+    :176 | LEAD-IN | 6 | §6
+    :177 | LEAD-IN | 8 | §8
+    :178 | LEAD-IN | 10 | §10
+    :180 | HEADING | three | For readers of the three earlier papers
+    :222 | LEAD-IN | 9 | Companion papers of this laboratory cited by title, at the editions inside its gated repository on 9 December 2026.
+## b782`s (6)(c), carried: EACH SENTENCE OF THE BODY NAMING THE AUTHORS OF A REFERENCE LINE, BESIDE WHAT THE LINE SAYS WAS READ, for the seat`s read (a sentence that says a source lacks something, where the line does not say it was read whole, is an item): REFERENCE LINES 5 ; SENTENCES NAMING A SOURCE 14 ; WITH A VERB OF SAYING OR SHOWING 4 ; WITH A NEGATION, THE LINE NOT SAYING READ WHOLE 2 ; the authors read as tools/b779_refcompare.py`s (6), a name followed by a noun it names by eponym set aside
+    :11 [SAYS ; NEGATION, NOT READ WHOLE] The exclusion argument reads that chain as a list of instructions, sorts the instructions into seven classes, and checks class by class that none yields a zero of ξ off the line Re s = 1/2. || THE LINE :217 A. Ostrowski. Über einige Lösungen der Funktionalgleichung | NO READ STATED | -
+    :23 [NAMES ; NEGATION, NOT READ WHOLE] six hold at σ = 1/2 alone and the seventh selects no value (§4) | compiled | || THE LINE :217 A. Ostrowski. Über einige Lösungen der Funktionalgleichung | NO READ STATED | -
+    :31 [SAYS] ξ(s) = ½ s(s − 1) π^(−s/2) Γ(s/2) ζ(s) is obtained from the theta function θ(τ) = Σ e^(πi n² τ), summed over the integers, by a Mellin transform. || THE LINE :217 A. Ostrowski. Über einige Lösungen der Funktionalgleichung | NO READ STATED | -
+    :31 [SAYS] Poisson summation gives θ(−1/τ) = √(−iτ) θ(τ), and from it ξ is entire of order 1 with ξ(s) = ξ(1 − s). || THE LINE :217 A. Ostrowski. Über einige Lösungen der Funktionalgleichung | NO READ STATED | -
+    :46 [NAMES] The arithmetic 2 + 3 + 2 + 0 = 7 is compiled (E11); || THE LINE :217 A. Ostrowski. Über einige Lösungen der Funktionalgleichung | NO READ STATED | -
+    :58 [NAMES] | C1, Schwarz reflection | σ = 1 − σ | at 1/2 alone | || THE LINE :217 A. Ostrowski. Über einige Lösungen der Funktionalgleichung | NO READ STATED | -
+    :59 [NAMES] | C2, Euler product | −σ = −(1 − σ), the balance p^(−σ) = p^(−(1−σ)) in exponents | at 1/2 alone | || THE LINE :217 A. Ostrowski. Über einige Lösungen der Funktionalgleichung | NO READ STATED | -
+    :60 [NAMES] | C3, functional equation | 1 − σ = σ | at 1/2 alone | || THE LINE :217 A. Ostrowski. Über einige Lösungen der Funktionalgleichung | NO READ STATED | -
+    :61 [NAMES] | C4, modular | 1 − σ = σ | at 1/2 alone | || THE LINE :217 A. Ostrowski. Über einige Lösungen der Funktionalgleichung | NO READ STATED | -
+    :62 [NAMES] | C5, spectral | σ − 1/2 = 0 | at 1/2 alone, by the condition's definition | || THE LINE :217 A. Ostrowski. Über einige Lösungen der Funktionalgleichung | NO READ STATED | -
+    :68 [NAMES] The conditions of C1, C3 and C4 are one equation, σ = 1 − σ, and that of C2 is the same equation with both sides negated; || THE LINE :217 A. Ostrowski. Über einige Lösungen der Funktionalgleichung | NO READ STATED | -
+    :70 [NAMES] For a single prime the balance is compiled as an equivalence: p^(−s) = p^(−(1−s)) exactly when s = 1/2 (E12). || THE LINE :217 A. Ostrowski. Über einige Lösungen der Funktionalgleichung | NO READ STATED | -
+    :82 [SAYS] In the form the kernel carries it, this reads that the real part σ of every nontrivial zero satisfies the balance p^(−σ) = p^(−(1−σ)) at some prime p. || THE LINE :217 A. Ostrowski. Über einige Lösungen der Funktionalgleichung | NO READ STATED | -
+    :111 [NAMES] - A sequence a with a(1) = 1 is multiplicative exactly when the coefficients of the logarithmic derivative of its Dirichlet series vanish off the prime powers (E10). || THE LINE :217 A. Ostrowski. Über einige Lösungen der Funktionalgleichung | NO READ STATED | -
+## (f) THE AUTHOR`S WORD ((R404)(6)(c), (d)): an edition with its predecessor inside whose gate prints no item enters on the ruling`s delivery in its predecessor`s place; one whose gate prints an item is put in the one question for such editions; a new entry takes a question of its own; no question before all twenty reads are banked ((6)(b)); this tool enters nothing and decides nothing
+
+### ### **THE GATE FOR The Exclusion Argument for ξ(s), Step by Step: Where Each Step Stands and What the Control at −23 Shows (EXCL): (a) DOES NOT HOLD BY THE SCAN -- ORDER HOLDS, ABSENT NONE, IN OTHER WORDS 1, SEVEN COLUMNS 1, OTHER FORMS 0, STEMS 0, CONTRIBUTION NOT LAST ; (b) HOLDS -- ROWS 17, REFUSED 0, NOT ON MAIN 0, A COMMIT WITH NO TAG 0 ; (c) FOR THE READ -- NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY 1, NOT READ 2, NOT READ AT CONTENT, BY THE BIBLIOGRAPHY 1, READ AT CONTENT IN A TRANSLATION, BY THE BIBLIOGRAPHY 1, TITLES IN ITALICS, NO AUTHOR NAMED 1 ; (b) BESIDE IT, THE BUILDER: REFUSED 0 ; (c) BESIDE IT, THE REFCOMPARE BANK: ROWS 5, NOT IN THE MAP 5 (SAYING READ 0), BODY WORKS 3 WITH NO REFERENCE LINE 3, [W10] NOT ITEMS 2, [W11] 0 ; LINE (c)`S ENTRIES OF ANOTHER KIND 5 ; (d) THE SUMMARY VACUOUS, NONE IN THE EDITION ; (e) THE SWEEP AGAINST 18 PAPER(S) INSIDE BANKED, ITS SECTION AGAINST A PLACE TO STAND v7.4 QUOTED, 84 LINES ; (6)(c) HEADINGS AND BOLD LEAD-INS WITH A COUNT WORD 9, SENTENCES NAMING A SOURCE 14, SAYING 4, WITH A NEGATION NOT READ WHOLE 2, FOR THE SEAT`S READ ; (f) THE ENTRY BY (6)(c) OR A QUESTION OF (6)(d), AFTER ALL TWENTY READS.**
