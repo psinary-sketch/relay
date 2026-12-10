@@ -186,7 +186,7 @@ def main(argv):
     else:
         H += ['## (6): NOT YET READ -- the other kernels` sections are written when (6) is read', '']
     tot_out = sum(c.get('outside', 0) for c in counts.values())
-    tot_miss = sum(c.get('missing', 0) for k, c in counts.items() if k in FIVE)
+    tot_miss = sum(c.get('missing', 0) for k, c in counts.items() if k in FIVE and c.get('read'))   # ### a kernel not yet read is counted NO RUN READ, not missing
     H.append('## THE COUNT BY KERNEL: ' + ' ; '.join('%s %s' % (k, ', '.join('%s %s' % kv for kv in sorted(c.items()))) for k, c in counts.items()))
     H.append('### ### **b793 THE AXIOM PRINTS: %s ; OUTSIDE THE STANDARD THREE %d ; NO AXIOMS LINE IN THE THREE %d.**' % (
         ' ; '.join('%s %s' % (k, ('%d of %d printed' % (c['printed'], c['cited'])) if 'printed' in c and c.get('read', True) else
