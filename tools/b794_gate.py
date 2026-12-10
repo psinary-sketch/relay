@@ -445,7 +445,7 @@ def controls():
          'source the earlier edition inside, but The Control`s v1.6 (v1.5 inside) and the two new entries` v1.0 (none inside)',
          lambda: all(sum(1 for e in eds if e['edition'] == EDITIONS[k]) == 1 for k in ORDER) and len(eds) == 20
          and [e['edition'] for e in eds] == [EDITIONS[k] for k in ORDER] and all(e['verdict'] == 'EQUAL' for e in eds)
-         and all((os.path.basename(e['source']) == EARLIER[k]) == (k not in COMPANIONS and k != 'EPS') for k in ORDER
+         and all((os.path.basename(e['source']) == EARLIER.get(k)) == (k not in COMPANIONS and k != 'EPS') for k in ORDER
                  for e in eds if e['edition'] == EDITIONS[k]))
     case('A Place to Stand v7.4`s section found in a planted sweep with another paper`s beside it ; not inside reads None',
          lambda: apts_section('x\n\n## AGAINST *Other*\n  o\n## AGAINST *The Book*\n### (i) one\n  b\n\n## (iv) THE CORRECTED CLAIMS\n  c',
