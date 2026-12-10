@@ -193,6 +193,29 @@ def main(argv):
                                 ('%d cited, %d with no banked print' % (c['cited'], c.get('none', 0)) if 'none' in c else 'NO RUN READ'))
                    for k, c in counts.items()), tot_out, tot_miss))
     text = NL.join(H) + NL
+    # ### b793 defect: a pushed bank takes appends only (tools/push_gated.sh's pushcheck refused a whole rewrite at 11:54:05Z). The bank is
+    # ### built on its pushed form at the relay's origin/main: where that stands, each kernel's section not yet in it is appended with a
+    # ### foot of its own, and nothing above it changes.
+    pushed = subprocess.run(['git', '-C', RELAY, 'show', 'origin/main:data/b793_axiom_prints.txt'], capture_output=True)
+    if pushed.returncode == 0 and pushed.stdout:
+        base = pushed.stdout.decode('utf-8').replace('\r', '')
+        secs, cur = [], None
+        for l in H:
+            if l.startswith('## ') and not l.startswith('## THE COUNT') and not l.startswith('## (6): NOT YET READ'):
+                cur = [l]
+                secs.append(cur)
+            elif l.startswith('## THE COUNT') or l.startswith('### ### **'):
+                cur = None
+            elif cur is not None:
+                cur.append(l)
+        add = [s for s in secs if s[0].split(':')[0] not in [b.split(':')[0] for b in base.split(NL) if b.startswith('## ')]]
+        text = base
+        for s in add:
+            k = s[0][3:].split(',')[0]
+            text += NL.join(['### appended %s by tools/b793_prints.py: the section of %s; every line above stands as pushed' % (
+                time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), k)] + [x for x in s if x != ''] + ['']) + NL
+        if add:
+            text += NL.join(H[-2:]) + NL
     if argv == ['write']:
         with io.open(OUT + '.tmp', 'w', encoding='utf-8', newline='\n') as fh:
             fh.write(text)
