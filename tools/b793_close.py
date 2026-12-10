@@ -99,7 +99,7 @@ LEFT = (
     'To the navigator`s seat: no row STATEMENT DIFFERS or GONE and no name outside the three standard axioms, so none goes there by (4)(d) or (5)(e) ; the count of (N4), 19 names (13, 2, 4) where the ruling counted 12 (6, 2, 4), '
     'four of its six in SIDE-explicit-formula cited by no row the builder`s reader reads (events (19)).',
     'To the author`s word: whether the three short statements of the primitive stage are compiled in Lean (the navigator recommends they stay a lead) ; whether the keys on the sense of "independent" are '
-    'taken up at the papers act or held ; the kernels of (6)(d) whose cited names have no banked print at the tag, by the line below.',
+    'taken up at the papers act or held ; the kernels of (6)(d) whose cited names have no banked print at the tag, 24 names in 12 kernels by the (6)(d) line of the count above.',
     'To later Lean acts: the build of the family by the plan, T1-a to begin it ; W-ORD-DETECTION-DUAL.',
     'To the next act that edits tools: [U3] and the eight letters.',
 )
