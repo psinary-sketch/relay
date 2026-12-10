@@ -1,0 +1,286 @@
+b792 -- (S)(3) THE GATE, LINES (a) TO (e), FOR ARITY (Index Arity at the Critical Line, phase1.5/proofs/INDEX_ARITY_AT_THE_CRITICAL_LINE_v1_4.md) at 2026-12-10T06:04:28Z, by tools/b792_gate.py through tools/b775_gate.py`s readers
+### the edition: phase1.5/proofs/INDEX_ARITY_AT_THE_CRITICAL_LINE_v1_4.md, 26042 bytes, sha256 2c6eda04178d0db3, at the papers` HEAD d16e6db3, equal to its working file and to the editions bank`s edition after (6)
+### line (c)`s matcher, two versions, each yield printed: b775`s PART_RX (tools/b775_gate.py :59), READ AT AN ABSTRACT: DOES NOT PASS 0 ; b776`s, a numbered table added as a part named beside an abstract, READ AT AN ABSTRACT: DOES NOT PASS 0 ; entries 16 and 16 ; entries whose kind moves 0
+### line (b)`s reach column, two readings, each yield printed: b775`s, by its text`s key and the row`s line in its edition (tools/b775_gate.py :180, :194), NOT IN THE REACH BANK 18 ; b776`s, by the declaration`s kernel, tag and full name in b775`s reach bank (relay data/b775_reach.json, any text`s entry), FOUND 12, UNREACHED 6 ; b775`s text of this paper P12
+
+## (a) STANDARD
+  the title: Index Arity at the Critical Line
+  the head, for the read:
+    :1 # Index Arity at the Critical Line
+    :3 SIDE Door research laboratory
+    :5 v1.4, 2026-12-10
+    :7 *Positivity in one index reaches the edge of the critical strip. For curves over a finite field and for the lattice gas, a positivity in pairs reaches the centre. Deligne reaches the centre in one index, by means ζ is no
+    :9 ---
+    :11 **Summary.** A positivity has an *arity*: the number of indices its positive quantity carries. The coefficients Λ(n) of −ζ′/ζ are non-negative, one index n at a time. A quadratic form Q(f, f) ≥ 0 is positive in pairs. Th
+    :13 Every positivity ζ is known to possess is a positivity in one index, and what such a positivity proves is that ζ has no zero on the edge of the strip, the line Re s = 1 (§2). In two of the settings of §3, curves over a f
+    :15 The paper then gives five compiled statements of where particular instruments stop (§4) and two small model statements of why a one-index datum cannot stand in for a pair (§5). It describes where instruments stop and whe
+  the back matter`s headings: :86 Correspondence ; :109 Statements with no Lean statement, and the sources of §3 ; :122 For readers of the edition of 1 October 2026 ; :133 Glossary ; :143 References
+  canon XXIV`s order: HOLDS ; present CORRESPONDENCE :86, ERRATA :122, GLOSSARY :133, REFERENCES :143 ; absent none
+  the back matter`s sections in other words than the canon`s, for the read: :122 For readers of the edition of 1 October 2026
+  appendices none (before the Correspondence) ; Placement none (in the back matter) ; the contribution statement LAST
+  tables in the seven fixed columns 1 ; tables naming a Declaration in another form 0 []
+  banned stems outside the references 0
+  headings with a numeral or a number word, for the read: 5
+    :21 One index: the edge
+    :67 Why one index cannot stand in for a pair
+    :77 Two readings that are conditional
+    :109 Statements with no Lean statement, and the sources of §3
+    :122 For readers of the edition of 1 October 2026
+
+## (b) STATEMENTS
+  :92 A1 | claim: Weil positivity on classK is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+    principal `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Seam.lean :101 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem h2_sign_iff_rh : h2_sign ↔ RiemannHypothesis :=
+  :93 A2 | claim: The control has a zero off the line, in a stated box | grade: DERIVES | status: detected at the control
+    principal `SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero_located` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/OffZero/Located.lean :25 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_offline_zero_located :
+      |     ∃ ρ ∈ zqZeroConfig.carrier, x0 ≤ ρ.re ∧ ρ.re ≤ x1 ∧ y0 ≤ ρ.im ∧ ρ.im ≤ y1 :=
+  :94 E1 | claim: A non-negative ledger against non-negative weights gives a non-negative sum | grade: DERIVES, of arithmetic | status: derived; that it corresponds to the edge of the strip is classical and not compiled
+    principal `SIDELvConservation.RegisterPentagon.edge_drift_nonneg` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/ZeroActingPairing.lean :160 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem edge_drift_nonneg {ledger : ℕ → ℝ} {w : ℕ → ℕ → ℝ} {N n : ℕ}
+      |     (hL : ∀ m, 0 ≤ ledger m) (hw : ∀ m, 0 ≤ w m n) :
+      |     0 ≤ driftSum ledger w N n :=
+  :95 E2 | claim: For a ledger with a negative entry the sum can be negative | grade: DERIVES, of arithmetic on a model ledger | status: derived in the model; its axioms are not in the print of the build at its tag
+    principal `SIDELvConservation.RegisterPentagon.edge_drift_neg_for_signNeutral` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/ZeroActingPairing.lean :170 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem edge_drift_neg_for_signNeutral :
+      |     ∃ (w : ℕ → ℕ → ℝ) (N n : ℕ), (∀ m, 0 ≤ w m n) ∧ driftSum dhModelLedger w N n < 0 :=
+  :96 C1 | claim: A Type II self-dual enumerator of genus at most 5 has length 8, 16 or 24 | grade: INTERFACES on the Mallows–Sloane bound, carried as a field of its hypothesis | status: holds on the premise; which enumerator occurs at each length is Gleason's theorem, cited
+    principal `SIDELvConservation.Genus5.classification` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/Genus5.lean :91 ; the reach: FOUND propext, Quot.sound
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem classification (P : TypeIIParams) (hle : P.g ≤ 5) :
+      |     8 * P.m = 8 ∨ 8 * P.m = 16 ∨ 8 * P.m = 24 :=
+  :97 C2 | claim: Three explicit real polynomials have all their roots in the interval from 0 to 4 | grade: DERIVES, of statements about the three polynomials | status: derived; that they are the certificates of the three codes' zeta polynomials is on the page; its axioms are not in the print of the build at its tag
+    principal `SIDELvConservation.Genus5Confinement.e8_confined` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/Genus5Confinement.lean :54 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem e8_confined (r : ℝ) (h : He8.IsRoot r) : 0 ≤ r ∧ r ≤ 4 :=
+    principal `SIDELvConservation.Genus5Confinement.w16_confined` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/Genus5Confinement.lean :66 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem w16_confined (r : ℝ) (h : Hw16.IsRoot r) : 0 ≤ r ∧ r ≤ 4 :=
+    principal `SIDELvConservation.Genus5Confinement.golay_confined` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/Genus5Confinement.lean :129 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem golay_confined :
+      |     Hgolay.roots.card = 5 ∧ ∀ r ∈ Hgolay.roots, 0 < r ∧ r < 4 :=
+  :98 N1 | claim: No bound of finite exponential type holds for the entire completed zeta function | grade: DERIVES | status: derived
+    principal `SIDELvConservation.C7_finite_type_false` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/C7FiniteTypeFalse.lean :68 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem C7_finite_type_false :
+      |     ¬ ∃ C A : ℝ, ∀ s : ℂ, ‖completedRiemannZeta₀ s‖ ≤ C * Real.exp (A * ‖s‖) :=
+  :99 N2 | claim: A witness for each of two constraints separately need not give one function meeting both | grade: DERIVES, by a countermodel | status: derived
+    principal `SIDELvConservation.T3.T3doubleprime_general_commutation_fails` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/T3_StepNineBridge.lean :120 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem T3doubleprime_general_commutation_fails :
+      |     ¬ ∀ (𝒞 : Set Coupling) (s : ℂ),
+      |         (∀ C ∈ 𝒞, ∃ Φ : ℝ → ℂ, C Φ ∧ mellin Φ (s / 2) ≠ 0) →
+      |         ∃ Φ : ℝ → ℂ, (∀ C ∈ 𝒞, C Φ) ∧ mellin Φ (s / 2) ≠ 0 :=
+  :100 N3 | claim: With one shared function the passage is immediate | grade: DERIVES | status: derived
+    principal `SIDELvConservation.T3.T3prime_shared_witness` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/T3_StepNineBridge.lean :104 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem T3prime_shared_witness
+      |     (𝒞 : Set Coupling) (s : ℂ)
+      |     (h1 : ∀ C ∈ 𝒞, C Phi)
+      |     (h2 : mellin Phi (s / 2) ≠ 0) :
+      |     ∃ Φ : ℝ → ℂ, (∀ C ∈ 𝒞, C Φ) ∧ mellin Φ (s / 2) ≠ 0 :=
+  :101 N4 | claim: No square of a whole number is the real part of a zero in the open strip | grade: INTERFACES on the named classical premise that a zero exists in the open strip | status: holds on the premise
+    principal `SIDELvConservation.RegisterPentagon.certifiedInput_not_zeroRealizing` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/RegisterPentagon.lean :341 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem certifiedInput_not_zeroRealizing
+      |     (nontrivialZeroInStrip : NontrivialZeroExistsInStrip) :
+      |     ¬ RealizesXiZeros certifiedInputSpectrum :=
+  :102 N5 | claim: If x and y agree and a property fails at y, no derivation respecting the agreement gives it at x | grade: DERIVES, of a general schema | status: derived; its instance at ζ and the control is the theorem of *Invariance Barriers in Analytic Number Theory*, §2, a written argument from compiled facts
+    principal `InvarianceBarrier.derivability_barrier` at SIDE-kernel v1.9 (4705c562), A TAG, ON MAIN ; Kernel/Cascade/InvarianceBarrier.lean :60 ; the reach: FOUND 
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem derivability_barrier
+      |     {agree : α → α → Prop} {P : α → Prop} {x y : α}
+      |     (h_agree : agree x y) (h_fail : ¬ P y) :
+      |     ¬ Derives agree P x :=
+  :103 N6 | claim: A two-point control has every member on the line and the configuration of the control at −23 does not | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.CeilingWitness.allOnLine_separates` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/CeilingWitness.lean :41 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem allOnLine_separates : AllOnLine pcConfig ∧ ¬ AllOnLine zqZeroConfig :=
+  :104 N7 | claim: For any relation holding between the two, no rule respecting it decides whether every member is on the line | grade: DERIVES, with the relation as a hypothesis | status: derived
+    principal `SIDEExplicitFormula.CeilingWitness.ceiling_of_related` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/CeilingWitness.lean :46 ; the reach: FOUND propext, Classical.choice, Quot.sound
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem ceiling_of_related (r : WideConfig → WideConfig → Prop) (h : r pcConfig zqZeroConfig) :
+      |     ¬ ∃ D : WideConfig → Prop, (∀ x y, r x y → (D x ↔ D y)) ∧ ∀ Z, D Z ↔ AllOnLine Z :=
+  :105 B1 | claim: Two symmetric 2 × 2 forms agree on the diagonal; one is positive definite and one is not | grade: DERIVES, of a statement about two forms | status: derived in the model; its axioms are not in the print of the build at its tag
+    principal `SIDELvConservation.CompositionBarrier.barrier_witnesses` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/CompositionBarrier.lean :93 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem barrier_witnesses :
+      |     diagAgree carrierForm impostorForm ∧ IsCarrier carrierForm ∧ ¬ IsCarrier impostorForm :=
+  :106 B2 | claim: No rule respecting agreement on the diagonal establishes positive definiteness | grade: DERIVES, of a statement about 2 × 2 forms | status: derived in the model
+    principal `SIDELvConservation.CompositionBarrier.composition_barrier` at SIDE-lv-conservation v0.15.0 (803b29d6), A TAG, ON MAIN ; SIDELvConservation/CompositionBarrier.lean :88 ; the reach: FOUND 
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem composition_barrier : ¬ DerivesFromCriterion IsCarrier carrierForm :=
+  :107 D1 | claim: Doubling a configuration doubles every multiplicity and leaves Weil positivity unchanged | grade: DERIVES, of a statement about configurations of the schema | status: derived; its axioms are not in the print of the build at its tag
+    principal `SIDEExplicitFormula.Doubling.doubling_holds` at SIDE-explicit-formula v0.47 (f1bb361f), A TAG, ON MAIN ; SIDEExplicitFormula/Doubling.lean :47 ; the reach: UNREACHED 
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem doubling_holds : DoublingCorollary :=
+
+## (b) BESIDE IT ((R402)(8)(a)): THE BUILDER IN ITS CHECK MODE BEFORE ANY QUESTION, relay data/b792_builder_check_ARITY.txt, its foot: ### ### **THE BUILDER IN ITS CHECK MODE FOR ARITY: THE POSITIVE CONTROL AS WANTED ; THE FIRING CONTROL AS WANTED ; THE EDITION REFUSED 0, THE GATE GOES ON ; IN ITS PREDECESSOR`S PLACE REFUSED 0 ; NOTE LINES 0 ; NOTHING WRITTEN BUT THIS BANK.**
+## (c) SOURCES, for the read
+  :145 READ AT AN ABSTRACT AND A PART NAMED BESIDE IT: FOR THE READ | K. Chinen, *Zeta functions for formal weight enumerators and an analogue of the Mallows-Sloane bound*, arXiv:math/0510182v1 (2005), a preprint. Read at text: the abstract and the Introduction through Theorem 1.4.
+      :145 Read at text: the abstract and the Introduction through Theorem 1.4.
+      :116 The open problem for extremal codes: Chinen 2005, read at its text.
+  :146 A LINE SAYS WHERE IT WAS READ | I. Duursma, *From weight enumerators to zeta functions*, Discrete Applied Mathematics 111 (2001), 55–73.
+      :116 Duursma's zeta polynomial, its functional equation for self-dual codes and the statement that the placement does not hold for linear codes in general: Duursma 2001, read at its text.
+  :147 CITED THROUGH A PAPER READ | A. M. Gleason, *Weight polynomials of self-dual codes and the MacWilliams identities*, Actes du Congrès International des Mathématiciens 1970, vol. 3, Gauthier-Villars, 1971, 211–215.
+      :116 Gleason's theorem: cited through Mallows and Sloane, who state it (their §II).
+  :148 A LINE SAYS WHERE IT WAS READ | K. Hashimoto, *Zeta functions of finite graphs and representations of p-adic groups*, in Automorphic Forms and Geometry of Arithmetic Varieties, Advanced Studies in Pure Mathematics 15 (1989), 211–280.
+      :117 the reading of his function as the zeta function of a graph, and the bound as a statement on its roots: Hashimoto 1989, read at its Introduction and §3 |
+  :149 A LINE SAYS WHERE IT WAS READ | J. Hadamard, *Sur la distribution des zéros de la fonction ζ(s) et ses conséquences arithmétiques*, Bull. Soc. Math. France 24 (1896), 199–220.
+      :113 Hadamard 1896, read at its §§4 and 5;
+  :150 A LINE SAYS WHERE IT WAS READ | Y. Ihara, *On discrete subgroups of the two by two projective linear group over p-adic fields*, J. Math. Soc. Japan 18 (1966), 219–235.
+      :117 Ihara 1966, read at its text.
+  :151 A LINE SAYS WHERE IT WAS READ | C.-J. de la Vallée Poussin, *Recherches analytiques sur la théorie des nombres premiers*, Ann. Soc. Sci. Bruxelles 20 (1896); Hayez, 1897.
+      :113 de la Vallée Poussin 1896, read at its Première Partie, §§1 to 11, whose §2 states the object, that ζ(s) has no root of the form 1 + βi;
+  :152 READ AT AN ABSTRACT AND A PART NAMED BESIDE IT: FOR THE READ | T. D. Lee and C. N. Yang, *Statistical theory of equations of state and phase transitions II*, Physical Review 87 (1952), 410–419.
+      :115 Lee and Yang 1952, read at its pages: the abstract and Theorem 3 with the remarks under it (p.
+  :153 A LINE SAYS WHERE IT WAS READ | A. Lubotzky, R. Phillips and P. Sarnak, *Ramanujan graphs*, Combinatorica 8 (1988), 261–277.
+      :117 Lubotzky, Phillips and Sarnak 1988, read at its opening three pages;
+  :154 CITED THROUGH A PAPER READ | C. L. Mallows and N. J. A. Sloane, *An upper bound for self-dual codes*, Information and Control 22 (1973), 188–200.
+      :116 the Mallows–Sloane bound: Mallows and Sloane 1973, read at its text.
+      :116 Gleason's theorem: cited through Mallows and Sloane, who state it (their §II).
+  :155 READ AT CONTENT, BY THE BIBLIOGRAPHY | H. L. Montgomery, *The pair correlation of zeros of the zeta function*, Proc. Symp. Pure Math. 24 (1973), 181–193.
+      BIBLIOGRAPHY.md: | `Montgomery1973` | Montgomery, Proc. Symp. Pure Math. 24 (1973) | `READ-AT-CONTENT (NAVIGATOR-SIDE)` — Read at text, 2 Dec: Corollary 2 and the lines after it (relay `data/b776_sources.txt`, SRC-26); the author’s file as b776 found it: 479,113 bytes, sha256 `78f0e34113c331ab8e52fdf6f2fdc5c7a57bc5c
+  :156 READ AT CONTENT, BY THE BIBLIOGRAPHY | B. Rodgers and T. Tao, *The de Bruijn–Newman constant is non-negative*, Forum of Mathematics, Pi 8 (2020), e6; arXiv:1801.05914.
+      BIBLIOGRAPHY.md: | `1801.05914` | Rodgers and Tao, The de Bruijn-Newman constant is non-negative, Forum Math. Pi 8 (2020), e6, in its arXiv form 1801.05914v5 | `READ-AT-CONTENT (NAVIGATOR-SIDE)` — Read on 4 December: the abstract and §1 to Theorem 1, where the results of de Bruijn and Newman are stated. Its opening 
+  :157 A LINE SAYS WHERE IT WAS READ | A. Weil, *Sur les courbes algébriques et les variétés qui s'en déduisent*, Publ. Inst. Math. Univ. Strasbourg 7 (1948).
+      :114 Weil 1948, read at its text: Theorem 10 (the positivity of the trace) and §IV no.
+  :158 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY | P. Deligne, *La conjecture de Weil, I*, Publ. Math. IHES 43 (1974), 273–307. Read in the English translation arXiv:1807.10810v2: §3, (1.6), (1.7) and (7.1) to (7.3).
+  :159 A LINE SAYS WHERE IT WAS READ | J. S. Milne, *The Riemann Hypothesis over Finite Fields: From Weil to the Present Day*, arXiv:1509.00797v1 (2015). Read at the opening of §5 and the paragraph on Landau's theorem.
+      :159 Read at the opening of §5 and the paragraph on Landau's theorem.
+  :160 TITLES IN ITALICS, NO AUTHOR NAMED | *A Place to Stand*; *Weil Positivity Is Equivalent to the Riemann Hypothesis*; *The Control at Discriminant −23*; *The Unconditional Surround of ξ*; *Invariance Barriers in Analytic Number Theory*; *Simplicity of Riemann Zeros*: companion p
+
+## (c) BESIDE IT ((R402)(2)(u), b792`s gate reads, the reference tool run as b782`s (7) ran it): THE PAPER`S SECTION OF tools/b792_refcompare.py`S BANK, relay data/b792_refcompare.txt (26134 bytes, sha256 5fc401297d534674), whole; no map of (R387), (R388) or (R390) holds a line for this paper, so each line reads NOT IN THE MAP; a line NOT IN THE MAP is read by the seat`s hand against BIBLIOGRAPHY.md and the source banks; [W10]`s lines are not items; [W11]`s are printed once
+  | ## INDEX_ARITY_AT_THE_CRITICAL_LINE v1.4 (phase1.5/proofs/INDEX_ARITY_AT_THE_CRITICAL_LINE_v1_4.md, its References from :143, the body to :85): ROWS 16 ; AGREES 0 ; DIFFERS 0 ; NOT IN THE MAP 16
+  |   :145 K. Chinen, *Zeta functions for formal weight enumerators | MAP - = - | THE LINE: READ AT TEXT | NOT IN THE MAP
+  |       BESIDE, FOR THE HAND READ: authors Chinen ; source rows b792:SR-13 BY ITS arXiv NUMBER ; BIBLIOGRAPHY.md lines :483
+  |   :146 I. Duursma, *From weight enumerators to zeta functions*, | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :147 A. M. Gleason, *Weight polynomials of self-dual codes | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :148 K. Hashimoto, *Zeta functions of finite graphs and | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :149 J. Hadamard, *Sur la distribution des zéros de | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :150 Y. Ihara, *On discrete subgroups of the two | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :151 C.-J. de la Vallée Poussin, *Recherches analytiques sur | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :152 T. D. Lee and C. N. Yang, *Statistical | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :153 A. Lubotzky, R. Phillips and P. Sarnak, *Ramanujan | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :154 C. L. Mallows and N. J. A. Sloane, | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :155 H. L. Montgomery, *The pair correlation of zeros | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :156 B. Rodgers and T. Tao, *The de Bruijn–Newman | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :157 A. Weil, *Sur les courbes algébriques et les | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :158 P. Deligne, *La conjecture de Weil, I*, Publ. | MAP - = - | THE LINE: READ IN A TRANSLATION | NOT IN THE MAP
+  |       BESIDE, FOR THE HAND READ: authors Deligne ; source rows b776:SRC-17 BY ITS arXiv NUMBER ; BIBLIOGRAPHY.md lines :300
+  |   :159 J. S. Milne, *The Riemann Hypothesis over Finite | MAP - = - | THE LINE: READ | NOT IN THE MAP
+  |       BESIDE, FOR THE HAND READ: authors Milne ; source rows b776:SRC-43 BY ITS arXiv NUMBER ; BIBLIOGRAPHY.md lines :326
+  |   :160 *A Place to Stand*; *Weil Positivity Is Equivalent | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   THE WORKS THE BODY NAMES (12; with no reference line 1) ; THE MATCHERS` YIELD: version 1 (one or two names beside a year, a possessive with a year, an arXiv number) 11, with no reference line 0 ; version 2 (and lists with particles, each name alone, works by a possessive, lists with no year) 12, with no reference line 1:
+  |     :38 Weil 1948 -- HAS A LINE AT :157 [v1]
+  |     :39 Lee and Yang 1952 -- HAS A LINE AT :152 [v1]
+  |     :40 Duursma 2001 -- HAS A LINE AT :146 [v1]
+  |     :40 Chinen 2005 -- HAS A LINE AT :145 [v1]
+  |     :41 Lubotzky and Phillips and Sarnak 1988 -- HAS A LINE AT :153 [v2]
+  |     :41 Ihara 1966 -- HAS A LINE AT :150 [v1]
+  |     :41 Hashimoto 1989 -- HAS A LINE AT :148 [v1]
+  |     :41 Eichler and Igusa (no year) -- NO LINE HOLDS THEM ALL: Eichler NO REFERENCE LINE ; Igusa NO REFERENCE LINE [v2]
+  |     :42 Deligne 1974 -- HAS A LINE AT :158 [v1]
+  |     :42 Milne 2015 -- HAS A LINE AT :159 [v1]
+  |     :42 arXiv 1807.10810 -- HAS A LINE [v1]
+  |     :81 Rodgers and Tao 2020 -- HAS A LINE AT :156 [v1]
+  |   [W10] THE REFERENCE LINES NONE OF WHOSE BODY LINES NAMES ALL THEIR AUTHORS (2), each line existing, NOT ITEMS:
+  |     :147 A. M. Gleason, *Weight polynomials of
+  |     :154 C. L. Mallows and N. J.
+  |   [W11] THE LINES "Not read; named for the history" (0)
+  line (c)`s entries of a kind that says neither where it was read nor the paper read, for the read: 2 ; :158 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY ; :160 TITLES IN ITALICS, NO AUTHOR NAMED
+## (d) THE SUMMARY (b782`s line (d), carried): :11-:15, POINTERS 5, each beside the edition`s heading of that number and its span, for the seat`s read of whether the text bears each out (a pointer struck is printed by the seat)
+    :13 §2 | §2 -> :21 One index: the edge (to :33) | Every positivity ζ is known to possess is a positivity in one index, and what such a positivity proves is that ζ has no zero on the edge of the strip, the line Re s = 1 (§2).
+    :13 §3 | §3 -> :34 Pairs: where the centre has been reached (to :50) | In two of the settings of §3, curves over a finite field and the lattice gas, the analogue of the Hypothesis is a theorem across the setting, and what proves it is a positivity in pairs.
+    :13 §3 | §3 -> :34 Pairs: where the centre has been reached (to :50) | One proof is of another kind and is set beside them: Deligne's, for varieties of any dimension over a finite field, reaches the centre with a positivity in one index, by means ζ is not known to have (§3).
+    :15 §4 | §4 -> :51 Where particular instruments stop (to :66) | The paper then gives five compiled statements of where particular instruments stop (§4) and two small model statements of why a one-index datum cannot stand in for a pair (§5).
+    :15 §5 | §5 -> :67 Why one index cannot stand in for a pair (to :76) | The paper then gives five compiled statements of where particular instruments stop (§4) and two small model statements of why a one-index datum cannot stand in for a pair (§5).
+## (e) MUTUAL LIGHT: banked for the read, relay data/b792_sweep_ARITY.txt; the papers inside at the clone`s d14b7b09, its own earlier edition (INDEX_ARITY_AT_THE_CRITICAL_LINE_v1_3.md) set apart: *A Place to Stand* ; *Balance and Positivity: What the Euler Product's Symmetry Gives and What the Explicit Formula Asks* ; *Exhaustive Enumeration as a Mathematical Method* ; *Invariance Barriers in Analytic Number Theory* ; *Weil positivity is equivalent to the Riemann Hypothesis: the criterion compiled in Lean, with a control it detects* ; *Paths to the critical line* ; *The Level Curves of the Real Part of ξ: the Geometric Path to the Line, One Zero on Each Arc, and Where the Hadamard Sum Stops* ; *Simplicity of Riemann Zeros* ; *The Instructions in the Specification of ξ(s), Stage by Stage: Which Structures Bear on the Zeros and the Condition Each Carries* ; *The Silence of Foundations* ; *Spectral Inertness of the Product Formula* ; *The Control at Discriminant −23: the Zeta Function of the Principal Form x² + xy + 6y²* ; *The Residue of the Riemann Hypothesis* ; *The Pair {2, 3} and the Seven Quadratic Fields of Conductor Dividing 24* ; *The Unconditional Surround of ξ* ; *The Third Identity Element of Arithmetic* ; *Which Structure Confines the Zeros? The Euler Product, the Class Zeta Functions at Class Numbers 2 and 3, and the Weil Form Beside the Dedekind Zeta* ; its verdict: THE SWEEP FOR TEXT ARITY: PAPERS INSIDE 17 ; (i) DECLARATIONS BOTH CITE 33 ; (ii) POINTERS 19 (THE SECTION BENEATH NAMED 6, BY WORDS SHARED 8, THE HEAD 5) ; (iii) TERMS IN BOTH 11, NEAR 8 ; (iv) SENTENCES MATCHED 0 OF 263, CLAIMS MET 0 OF 16 ; THE ENTERING PAPER`S ROWS REFUSED 0 ; IT DECIDES NOTHING
+  b782`s (6)(b), carried: THE SWEEP`S SECTION AGAINST A PLACE TO STAND v7.4 (A_Place_to_Stand_v7_4.md), whole, 47 lines, for the read of each line that sets a sentence of this edition beside one of the monograph`s: where the two differ it is printed with both sentences, and it does not hold the edition back if the edition`s sentence is the one a compiled statement or a read source carries; the closing lists each such line for the monograph`s next edition
+  | ## AGAINST *A Place to Stand*
+  | ### (i) declarations cited by both: 3 (the entering cites 18, this paper 88)
+  |   `SIDELvConservation.RegisterPentagon.certifiedInput_not_zeroRealizing` at SIDE-lv-conservation
+  |     E :101 N4 at v0.15.0 | claim: No square of a whole number is the real part of a zero in the open strip | grade: INTERFACES on the named classical premise that a zero exists in the open strip | status: holds on the premise
+  |     P :1941 S3a at v0.15.0 | claim: The input spectrum is not itself a spectrum that realizes the zeros: no n² is the real part of a zero inside the strip | grade: INTERFACES on the premise named: a nontrivial zero exists with real part strictly between 0 and 1 | status: follows from the premise by elementary arithmetic; the premise is compiled in the criterion's kernel (`zeta_box`, SIDE-explicit-formula v0.47), and the two statements, in different kernels, are not jo...
+  |   `SIDELvConservation.T3.T3doubleprime_general_commutation_fails` at SIDE-lv-conservation
+  |     E :99 N2 at v0.15.0 | claim: A witness for each of two constraints separately need not give one function meeting both | grade: DERIVES, by a countermodel | status: derived
+  |     P :1942 S4 at v0.15.0 | claim: The combination step fails in general | grade: DERIVES | status: derived, by a countermodel
+  |   `SIDELvConservation.T3.T3prime_shared_witness` at SIDE-lv-conservation
+  |     E :100 N3 at v0.15.0 | claim: With one shared function the passage is immediate | grade: DERIVES | status: derived
+  |     P :1943 S5 at v0.15.0 | claim: With one shared function the combination step is immediate | grade: DERIVES | status: derived; its hypotheses are the facts at Φ and the nonvanishing of its transform at the point
+  | ### (ii) pointers: the entering to this paper 3 ; this paper to the entering 2
+  |   E -> P, at (the head): The statement to which the account of the Hypothesis in *A Place to Stand* is carried, Weil positivity on a class of test functions, is itself a positivity in pairs, and it is compiled as equivalent to the Hypothesis (A1).
+  |       beneath, the section of the paper pointed to, BY WORDS SHARED (13: account, carried, class, compiled, equivalent, functions, hypothesis, itself): 27.3 The Located Statement
+  |       | :1542 The account of this monograph is carried to one statement. This section says what the statement is, where the account meets it, whose work it rests on, what is compiled beside it, and what stands without it.
+  |       | :1544 **The statement.** Weil positivity on classK (`h2_sign`): for every test function k of the class, the arithmetic side of the explicit formula is nonnegative. It is equivalent to the Riemann Hypothesis, and the equivalence is compiled in both directions (`h2_sign_iff_rh`). In the account's own terms ...
+  |       | :1546 **Where the account meets it.** The catalogue leaves out no source, each stage at its standing (Chapter 15), and no class of it couples Re ξ to Im ξ at a point off the line (the per-class exclusion). The zeros themselves belong to the whole specification: no class alone produces one, on the line or ...
+  |   E -> P, at 3. Pairs: where the centre has been reached: It is also the one place among the field's programmes where every instruction of ζ's specification is used together (*A Place to Stand*, §15.6).
+  |       beneath, the section of the paper pointed to, NAMED (§15.6): 15.6 The Search across the Field's Research Programmes
+  |       | :840 If an eighth mechanism class existed, it would have to arise from a structural feature of ℚ not captured by any of its places, its ring operations, its analytic scales, or its interfaces. Eleven major research programmes of analytic number theory since 1859 have not found such a feature. Each was tr...
+  |       | :842 | Programme | Resolves to | Why not C₈ | Where it stops, and the reason |
+  |       | :843 |:---|:---|:---|:---|
+  |   E -> P, at References (a reference entry): *A Place to Stand*; *Weil Positivity Is Equivalent to the Riemann Hypothesis*; *The Control at Discriminant −23*; *The Unconditional Surround of ξ*; *Invariance Barriers in Analytic Number Theory*; *Simplicity of Riemann Zeros*: companion papers, cited by title.
+  |       beneath, the section of the paper pointed to, BY WORDS SHARED (15: cited, companion, control, discriminant, equivalent, hypothesis, number, place): For readers of the deposited edition
+  |       | :2041 This section is for a reader of the edition deposited in July 2026 (v5.10.2). It says what that edition stated that does not stand, and what is true. Nothing here changes a compiled statement; each item is a correction of the monograph's wording to what its mathematics and its Lean support.
+  |       | :2043 **The edition called the account a proof; the account locates the Hypothesis at one statement.** The deposited edition headed its central statement "Theorem (Riemann's Theorem)", spoke throughout of "the proof", and in the same pages named one premise on which the syllogism rests (its §27.3). That p...
+  |       | :2045 **The five paths converge; they are not independent.** The edition said five traditions identify σ = 1/2 "through disjoint machinery". Each identifies σ = 1/2 inside its own machinery, and three of them obtain it from the same reflection σ ↦ 1 − σ. They are five convergent identifications of the lin...
+  |   P -> E, at 24.4 The Convergence: The companion *Invariance Barriers in Analytic Number Theory* gives the theorem behind the second question (its §2, and the general form in its §6); the first is the remark made here, which *Index Arity at the Critical Line* (§3) makes of the statistics of the zeros.
+  |       beneath, the section of the paper pointed to, NAMED (§3): 3. Pairs: where the centre has been reached
+  |       | :36 | Setting | The statement proved | What proves it |
+  |       | :37 |:--|:--|:--|
+  |       | :38 | Curves over a finite field | the zeros of the curve's zeta function lie on the circle \|u\| = q^(−1/2), the central line in the variable s | on the ring of classes of correspondences of the curve, which are divisors on the product of the curve with itself, the trace σ satisfies σ(ξ·ξ′) > 0 for eve...
+  |   P -> E, at 27.3 The Located Statement: The companion *Index Arity at the Critical Line* develops this reading.
+  |       beneath, the section of the paper pointed to, THE HEAD (no place named, fewer than three words shared): (the head)
+  |       | :3 SIDE Door research laboratory
+  |       | :5 v1.4, 2026-12-10
+  |       | :7 *Positivity in one index reaches the edge of the critical strip. For curves over a finite field and for the lattice gas, a positivity in pairs reaches the centre. Deligne reaches the centre in one index, by means ζ is not known to have.*
+  | ### (iii) terms defined in both glossaries: 2 (the entering defines 4, this paper 49) ; near, for the read: 2
+  |   Control  |  Control
+  |     E :137 The Epstein zeta function at discriminant −23, compiled as a control in SIDE-explicit-formula (*The Control at Discriminant −23*): a functional equation, no Euler product, a zero off the line.
+  |     P :2111 A function at which the statement under test is known to be false, used to see whether a criterion or an argument tells it apart. This monograph's control is the Epstein zeta function of the form x² + xy + 6y², of discriminant −23: it has a functional equation, no Euler product, and a zero off the critical line (Chapter 17).
+  |   Weil positivity on classK  |  Weil positivity on classK
+  |     E :141 The inequality compiled in SIDE-explicit-formula as equivalent to the Riemann Hypothesis (*Weil Positivity Is Equivalent to the Riemann Hypothesis*).
+  |     P :2191 For every test function of classK, the arithmetic side of the explicit formula is nonnegative. This is the located statement by its proper name; its Lean name is `h2_sign`. Its equivalence with the Riemann Hypothesis is Weil's criterion, compiled in both directions (`h2_sign_iff_rh`).
+  |   NEAR: E :139 Ledger  |  P :2113 Coupling ledger at Φ
+  |   NEAR: E :141 Weil positivity on classK  |  P :2099 classK
+  | 
+## b782`s (6)(c), carried: THE HEADINGS AND BOLD LEAD-INS, EACH READ FOR A COUNT THAT NAMES NOTHING: HEADINGS 12, BOLD LEAD-INS 22 ; WITH A COUNT WORD 9, listed for the seat`s read; one whose count names nothing is an item
+    :21 | HEADING | One | One index: the edge
+    :61 | LEAD-IN | two | (iv) A derivation that respects what two objects share cannot tell them apart
+    :67 | HEADING | one | Why one index cannot stand in for a pair
+    :77 | HEADING | Two | Two readings that are conditional
+    :109 | HEADING | 3 | Statements with no Lean statement, and the sources of §3
+    :122 | HEADING | 1 | For readers of the edition of 1 October 2026
+    :125 | LEAD-IN | Six, one | "Six compiled negatives, all of one shape."
+    :126 | LEAD-IN | 1 | "Single-index positivity provably reaches exactly the σ = 1 edge … compiled as the edge lemma."
+    :128 | LEAD-IN | three | "The wall's three certifications."
+## b782`s (6)(c), carried: EACH SENTENCE OF THE BODY NAMING THE AUTHORS OF A REFERENCE LINE, BESIDE WHAT THE LINE SAYS WAS READ, for the seat`s read (a sentence that says a source lacks something, where the line does not say it was read whole, is an item): REFERENCE LINES 16 ; SENTENCES NAMING A SOURCE 21 ; WITH A VERB OF SAYING OR SHOWING 7 ; WITH A NEGATION, THE LINE NOT SAYING READ WHOLE 8 ; the authors read as tools/b779_refcompare.py`s (6), a name followed by a noun it names by eponym set aside
+    :7 [NAMES ; NEGATION, NOT READ WHOLE] Deligne reaches the centre in one index, by means ζ is not known to have.* || THE LINE :158 P. Deligne, *La conjecture de Weil, I*, | READ IN A TRANSLATION | Read in the English translation arXiv:1807.10810v2: §3, (1.6), (1.7) and (7.1) to (7.3).
+    :13 [NAMES ; NEGATION, NOT READ WHOLE] One proof is of another kind and is set beside them: Deligne's, for varieties of any dimension over a finite field, reaches the centre with a positivity in one index, by means ζ is not known to have (§3). || THE LINE :158 P. Deligne, *La conjecture de Weil, I*, | READ IN A TRANSLATION | Read in the English translation arXiv:1807.10810v2: §3, (1.6), (1.7) and (7.1) to (7.3).
+    :13 [NAMES] The statement to which the account of the Hypothesis in *A Place to Stand* is carried, Weil positivity on a class of test functions, is itself a positivity in pairs, and it is compiled as equivalent to the Hypothesis (A1). || THE LINE :160 *A Place to Stand*; *Weil Positivity Is | NO READ STATED | -
+    :28 [SAYS ; NEGATION, NOT READ WHOLE] What the first proves is classical: ζ has no zero on the line Re s = 1 (Hadamard; || THE LINE :149 J. Hadamard, *Sur la distribution des zéros | NO READ STATED | -
+    :28 [NAMES] de la Vallée Poussin), and with it the prime number theorem. || THE LINE :151 C.-J. de la Vallée Poussin, *Recherches analytiques | NO READ STATED | -
+    :28 [NAMES ; NEGATION, NOT READ WHOLE] Hadamard's proof compares the series for log ζ at height t with the same series at height 2t: a zero at 1 + it would force a pole at 1 + 2it, and ζ has none. || THE LINE :149 J. Hadamard, *Sur la distribution des zéros | NO READ STATED | -
+    :30 [NAMES] Over a finite field Deligne applies it to every even tensor power of a sheaf at once: the coefficients are non-negative, so each local factor converges where the whole L-function does, and the place of the whole function's pole is known beforehand from the monodromy of a family. || THE LINE :158 P. Deligne, *La conjecture de Weil, I*, | READ IN A TRANSLATION | Read in the English translation arXiv:1807.10810v2: §3, (1.6), (1.7) and (7.1) to (7.3).
+    :38 [SAYS ; NEGATION, NOT READ WHOLE] From it Weil obtains that the zeta function has no zero inside the circle, and from the functional equation that it has none outside: positivity and reflection, used together. || THE LINE :157 A. Weil, *Sur les courbes algébriques et | NO READ STATED | -
+    :38 [NAMES ; NEGATION, NOT READ WHOLE] (Weil 1948, Theorem 10 and §IV, no. || THE LINE :157 A. Weil, *Sur les courbes algébriques et | NO READ STATED | -
+    :39 [NAMES] (Lee and Yang 1952, Theorem 3) | || THE LINE :152 T. D. Lee and C. N. Yang, | NO READ STATED | -
+    :40 [NAMES ; NEGATION, NOT READ WHOLE] The placement does not hold for linear codes in general (Duursma 2001), and whether it holds for every extremal self-dual code is an open problem of Duursma's (Chinen 2005, Problem 1.3). || THE LINE :145 K. Chinen, *Zeta functions for formal weight | READ AT TEXT | Read at text: the abstract and the Introduction through Theorem 1.4.
+    :40 [NAMES ; NEGATION, NOT READ WHOLE] The placement does not hold for linear codes in general (Duursma 2001), and whether it holds for every extremal self-dual code is an open problem of Duursma's (Chinen 2005, Problem 1.3). || THE LINE :146 I. Duursma, *From weight enumerators to zeta | NO READ STATED | -
+    :41 [SAYS] The bound is proved for an explicit family of Cayley graphs from Ramanujan's conjecture for certain quaternary quadratic forms, proved by Eichler and Igusa (Lubotzky, Phillips and Sarnak 1988). || THE LINE :153 A. Lubotzky, R. Phillips and P. Sarnak, | NO READ STATED | -
+    :41 [SAYS] For a discrete group acting on the tree, Ihara's zeta function is a determinant in the adjacency operators, the bound is equivalent to its reciprocal roots having absolute value q^(1/2), and Ihara notes that this fails in general (Ihara 1966, Theorem 2 and Remark 2 after it). || THE LINE :150 Y. Ihara, *On discrete subgroups of the | NO READ STATED | -
+    :41 [SAYS] Read as the zeta function of a finite regular graph, a reading Hashimoto credits to Serre with the detail by Sunada, the bound is the statement that the roots of the function's quadratic factors have absolute value q^(1/2): the Hypothesis for that function (Hashimoto 1989, Theorem 3.6, Remark 3.9 and the sentence after (3.23)). || THE LINE :148 K. Hashimoto, *Zeta functions of finite graphs | NO READ STATED | -
+    :42 [SAYS] (Deligne 1974, §3 and (7.3), read in the translation arXiv:1807.10810; || THE LINE :158 P. Deligne, *La conjecture de Weil, I*, | READ IN A TRANSLATION | Read in the English translation arXiv:1807.10810v2: §3, (1.6), (1.7) and (7.1) to (7.3).
+    :42 [NAMES] Milne 2015, §5) | || THE LINE :159 J. S. Milne, *The Riemann Hypothesis over | READ | Read at the opening of §5 and the paragraph on Landau's theorem.
+    :43 [NAMES] The equivalent positivity is Weil's, on pairs (A1). || THE LINE :157 A. Weil, *Sur les courbes algébriques et | NO READ STATED | -
+    :47 [NAMES] Montgomery's theorem on pair correlation assumes the Hypothesis throughout. || THE LINE :155 H. L. Montgomery, *The pair correlation of | NO READ STATED | -
+    :49 [NAMES] It is also the one place among the field's programmes where every instruction of ζ's specification is used together (*A Place to Stand*, §15.6). || THE LINE :160 *A Place to Stand*; *Weil Positivity Is | NO READ STATED | -
+    :81 [SAYS] - Rodgers and Tao (2020) proved that the de Bruijn–Newman constant Λ is at least 0. || THE LINE :156 B. Rodgers and T. Tao, *The de | NO READ STATED | -
+## (f) THE AUTHOR`S WORD: one question to the author ((R402)(8)(c)), the edition entering in its predecessor`s place or staying out; this tool enters nothing and decides nothing
+
+### ### **THE GATE FOR Index Arity at the Critical Line (ARITY): (a) HOLDS BY THE SCAN -- ORDER HOLDS, ABSENT NONE, IN OTHER WORDS 1, SEVEN COLUMNS 1, OTHER FORMS 0, STEMS 0, CONTRIBUTION LAST ; (b) HOLDS -- ROWS 16, REFUSED 0, NOT ON MAIN 0, A COMMIT WITH NO TAG 0 ; (c) FOR THE READ -- A LINE SAYS WHERE IT WAS READ 8, CITED THROUGH A PAPER READ 2, NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY 1, READ AT AN ABSTRACT AND A PART NAMED BESIDE IT: FOR THE READ 2, READ AT CONTENT, BY THE BIBLIOGRAPHY 2, TITLES IN ITALICS, NO AUTHOR NAMED 1 ; (b) BESIDE IT, THE BUILDER: REFUSED 0 ; (c) BESIDE IT, THE REFCOMPARE BANK: ROWS 16, NOT IN THE MAP 16 (SAYING READ 3), BODY WORKS 12 WITH NO REFERENCE LINE 1, [W10] NOT ITEMS 2, [W11] 0 ; LINE (c)`S ENTRIES OF ANOTHER KIND 2 ; (d) THE SUMMARY POINTERS 5 FOR THE SEAT`S READ ; (e) THE SWEEP AGAINST 17 PAPER(S) INSIDE BANKED, ITS SECTION AGAINST A PLACE TO STAND v7.4 QUOTED, 47 LINES ; (6)(c) HEADINGS AND BOLD LEAD-INS WITH A COUNT WORD 9, SENTENCES NAMING A SOURCE 21, SAYING 7, WITH A NEGATION NOT READ WHOLE 8, FOR THE SEAT`S READ ; (f) ONE QUESTION TO THE AUTHOR, ENTER OR NOT.**
