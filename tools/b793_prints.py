@@ -148,6 +148,7 @@ def banked_section(k, bank, rows, newest):
     for n, path, line in names:
         v = e.get(n)
         if v:
+            none += v.startswith('NO BANKED PRINT AT THE TAG')   # ### a hand-read line with the words counts as none
             L.append('    %s: %s' % (n, v))
         else:
             none += 1
