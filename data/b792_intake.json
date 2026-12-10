@@ -1,0 +1,405 @@
+{
+ "act": "b792",
+ "block_keys": [
+  "act",
+  "kind",
+  "close",
+  "ceiling_hours",
+  "last_slice_begun_by_hour",
+  "paper_served",
+  "clauses",
+  "expectations",
+  "defaults",
+  "root_question"
+ ],
+ "rows": [
+  {
+   "arm": "BLOCK",
+   "item": "act",
+   "state": "OK",
+   "detail": "block 'b792' ; asked 'b792' ; the ACT line 'b792'"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "ceiling_hours",
+   "state": "OK",
+   "detail": "block '6' ; (3)`s THE CEILING '6'"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "last_slice_begun_by_hour",
+   "state": "OK",
+   "detail": "block '4' ; (3)`s begun by hour '4'"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "paper_served",
+   "state": "OK",
+   "detail": "block 'The Control at Discriminant −23' ; THE PAPER THIS ACT SERVES 'The Control at Discriminant −23'"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (1) corrigendum",
+   "state": "OK",
+   "detail": "(1) b791 AT ITS WEIGHT, AND THE CORRIGENDUM. By its closing (data/b791"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (2) place",
+   "state": "OK",
+   "detail": "(2) THE ACT'S PLACE. By the author's answer at b791's root ([W1]) this"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (3) price and the word at step zero",
+   "state": "OK",
+   "detail": "(3) STEP ZERO, THE PRICE AND THE CEILING. The amendment rows of (2), t"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (4) the source rows",
+   "state": "OK",
+   "detail": "(4) THE SOURCE ROWS. The rows [SR-10] to [SR-16] (part 3's block [A]),"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (5) the keys and the editions",
+   "state": "OK",
+   "detail": "(5) THE KEYS AND THE TWO EDITIONS, by part 2, in its order. (a) The ke"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (6) two papers as files",
+   "state": "OK",
+   "detail": "(6) TWO PAPERS ENTER AS FILES, by (2)(ad) and part 3's block [E]. (a) "
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (7) the author's words",
+   "state": "OK",
+   "detail": "(7) THE AUTHOR'S WORDS of part 3's block [W] are banked as data/b792_a"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (8) the papers to the gate",
+   "state": "OK",
+   "detail": "(8) THE FOUR PAPERS TO THE GATE, in this order: Index Arity at the Cri"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (9) ledger lines",
+   "state": "OK",
+   "detail": "(9) THE LEDGER LINES AND THE REGISTRY ROWS, appended, no dated line re"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (10) defaults",
+   "state": "OK",
+   "detail": "(10) THE DEFAULTS. Where the root's answer is not ready at the closing"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (11) count",
+   "state": "OK",
+   "detail": "(11) THE COUNT, printed by the closing, one disposition for each, none"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (12) left to the acts after",
+   "state": "OK",
+   "detail": "(12) WHAT THIS ACT LEAVES TO THE ACTS AFTER, each named by one line of"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (13) block",
+   "state": "OK",
+   "detail": "(13) THE BLOCK, for the intake; its keys are the seat's to rename. It "
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (14) root",
+   "state": "OK",
+   "detail": "(14) THIS ACT'S ROOT. The root's prompt put once, one question: the ac"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (15) holds",
+   "state": "OK",
+   "detail": "(15) THE DRAFT stands at no version, and none is made at this act. Not"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "expectations",
+   "state": "OK",
+   "detail": "block N1 N2 N3 N4 N5 ; the ferry N1 N2 N3 N4 N5"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "default root_not_ready",
+   "state": "READ",
+   "detail": "root_not_ready=recommended"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "default papers_captures",
+   "state": "READ",
+   "detail": "papers_captures=stage_after_masked_read"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "default price_over_ceiling",
+   "state": "READ",
+   "detail": "price_over_ceiling=carry_papers_whose_gate_is_not_begun_by_hour_4"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "default close_refusal",
+   "state": "READ",
+   "detail": "close_refusal=R396_clause_2g"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "default u3_not_clear",
+   "state": "READ",
+   "detail": "u3_not_clear=event_and_carry_no_question"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "default word_at_step_zero_not_given",
+   "state": "READ",
+   "detail": "word_at_step_zero_not_given=carry_the_paper"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "root_question",
+   "state": "OK",
+   "detail": "the root clause (14) ; parts 3 ; not in it NONE"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "close",
+   "state": "READ",
+   "detail": "a key no tool of this intake matches: 'RECORD'"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "kind",
+   "state": "READ",
+   "detail": "TWO EDITIONS BY 17 KEYS AND TWO PAPERS ENTERED AS FILES, FOUR PAPERS TO THE GATE, NINETEEN SOURCE ROWS, THIRTEEN LEDGER LINES, NO LEAN, NO COMPUTATION, A RECORD CLOSE"
+  },
+  {
+   "arm": "HOLDS",
+   "item": "the holds clause",
+   "state": "OK",
+   "detail": ":51 (15) THE DRAFT stands at no version, and none is made at thi ; the second shape 0"
+  },
+  {
+   "arm": "PLACE",
+   "item": "the place clause",
+   "state": "OK",
+   "detail": ":13 (handoff.py`s PLACE, :61)"
+  },
+  {
+   "arm": "TITLE",
+   "item": "the title",
+   "state": "VACUOUS",
+   "detail": "no composed title (data/b792_findings.json not written before the record): the act`s 11 needles read against nothing"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b791_closing.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b791_family_plan.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b791_family_census.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b791_design_points.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b791_axiom_prints.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b790_ferry.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "BIBLIOGRAPHY.md",
+   "state": "OK",
+   "detail": "PLACE-papers ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "CLAUDE.md",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b792_ferry.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b792_keys.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b792_texts.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b792_closing.txt",
+   "state": "OK",
+   "detail": "relay ; THE ACT`S OWN, TO BE WRITTEN"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b779_keys.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "phase1.5/proofs/THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_0.md",
+   "state": "MISMATCH",
+   "detail": "PLACE-papers ; NONE"
+  },
+  {
+   "arm": "PATHS",
+   "item": "phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_0.md",
+   "state": "MISMATCH",
+   "detail": "PLACE-papers ; NONE"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b792_author_words.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/standing_clauses_v9.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "tools/ferry_scan.py",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "tools/registration_gate.py",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "tools/standing/intake.py",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "tools/standing/allow.py",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b790_texts.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b782_gate_read_ARITY.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "OPEN_TRAILS.md",
+   "state": "OK",
+   "detail": "PLACE-papers ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "REGISTRY.md",
+   "state": "OK",
+   "detail": "PLACE-papers ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "FINDINGS.md",
+   "state": "OK",
+   "detail": "PLACE-papers ; OK"
+  },
+  {
+   "arm": "LINES",
+   "item": "data/b779_keys.txt :3",
+   "state": "OK",
+   "detail": "the file`s lines 869"
+  },
+  {
+   "arm": "LINES",
+   "item": "OPEN_TRAILS :20868",
+   "state": "OK",
+   "detail": "the file OPEN_TRAILS.md`s lines 20868"
+  },
+  {
+   "arm": "LINES",
+   "item": "OPEN_TRAILS :20601",
+   "state": "OK",
+   "detail": "the file OPEN_TRAILS.md`s lines 20868"
+  }
+ ],
+ "mismatches": [
+  {
+   "arm": "PATHS",
+   "item": "phase1.5/proofs/THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_0.md",
+   "state": "MISMATCH",
+   "detail": "PLACE-papers ; NONE"
+  },
+  {
+   "arm": "PATHS",
+   "item": "phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_0.md",
+   "state": "MISMATCH",
+   "detail": "PLACE-papers ; NONE"
+  }
+ ],
+ "vacuous": [
+  {
+   "arm": "TITLE",
+   "item": "the title",
+   "state": "VACUOUS",
+   "detail": "no composed title (data/b792_findings.json not written before the record): the act`s 11 needles read against nothing"
+  }
+ ]
+}

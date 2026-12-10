@@ -1,0 +1,85 @@
+b792 -- THE INTAKE OF THE RULING`S BLOCK, (R382)(4) [S2], ONE DRY RUN OVER data/b792_ferry.txt (tools/standing/intake.py, 2026-12-10T05:26:26Z)
+
+### each mismatch between the ruling and what the tools match: the block`s keys, the holds clause (handoff.py`s HOLD), the place
+### clause (handoff.py`s PLACE), the title against the act`s TITLE_NEEDLES, each cited path and line; nothing written but this bank.
+
+
+## BLOCK
+  OK        act : block 'b792' ; asked 'b792' ; the ACT line 'b792'
+  OK        ceiling_hours : block '6' ; (3)`s THE CEILING '6'
+  OK        last_slice_begun_by_hour : block '4' ; (3)`s begun by hour '4'
+  OK        paper_served : block 'The Control at Discriminant −23' ; THE PAPER THIS ACT SERVES 'The Control at Discriminant −23'
+  OK        clause (1) corrigendum : (1) b791 AT ITS WEIGHT, AND THE CORRIGENDUM. By its closing (data/b791
+  OK        clause (2) place : (2) THE ACT'S PLACE. By the author's answer at b791's root ([W1]) this
+  OK        clause (3) price and the word at step zero : (3) STEP ZERO, THE PRICE AND THE CEILING. The amendment rows of (2), t
+  OK        clause (4) the source rows : (4) THE SOURCE ROWS. The rows [SR-10] to [SR-16] (part 3's block [A]),
+  OK        clause (5) the keys and the editions : (5) THE KEYS AND THE TWO EDITIONS, by part 2, in its order. (a) The ke
+  OK        clause (6) two papers as files : (6) TWO PAPERS ENTER AS FILES, by (2)(ad) and part 3's block [E]. (a) 
+  OK        clause (7) the author's words : (7) THE AUTHOR'S WORDS of part 3's block [W] are banked as data/b792_a
+  OK        clause (8) the papers to the gate : (8) THE FOUR PAPERS TO THE GATE, in this order: Index Arity at the Cri
+  OK        clause (9) ledger lines : (9) THE LEDGER LINES AND THE REGISTRY ROWS, appended, no dated line re
+  OK        clause (10) defaults : (10) THE DEFAULTS. Where the root's answer is not ready at the closing
+  OK        clause (11) count : (11) THE COUNT, printed by the closing, one disposition for each, none
+  OK        clause (12) left to the acts after : (12) WHAT THIS ACT LEAVES TO THE ACTS AFTER, each named by one line of
+  OK        clause (13) block : (13) THE BLOCK, for the intake; its keys are the seat's to rename. It 
+  OK        clause (14) root : (14) THIS ACT'S ROOT. The root's prompt put once, one question: the ac
+  OK        clause (15) holds : (15) THE DRAFT stands at no version, and none is made at this act. Not
+  OK        expectations : block N1 N2 N3 N4 N5 ; the ferry N1 N2 N3 N4 N5
+  READ      default root_not_ready : root_not_ready=recommended
+  READ      default papers_captures : papers_captures=stage_after_masked_read
+  READ      default price_over_ceiling : price_over_ceiling=carry_papers_whose_gate_is_not_begun_by_hour_4
+  READ      default close_refusal : close_refusal=R396_clause_2g
+  READ      default u3_not_clear : u3_not_clear=event_and_carry_no_question
+  READ      default word_at_step_zero_not_given : word_at_step_zero_not_given=carry_the_paper
+  OK        root_question : the root clause (14) ; parts 3 ; not in it NONE
+  READ      close : a key no tool of this intake matches: 'RECORD'
+  READ      kind : TWO EDITIONS BY 17 KEYS AND TWO PAPERS ENTERED AS FILES, FOUR PAPERS TO THE GATE, NINETEEN SOURCE ROWS, THIRTEEN LEDGER LINES, NO LEAN, NO COMPUTATION, A RECORD CLOSE
+
+## HOLDS
+  OK        the holds clause : :51 (15) THE DRAFT stands at no version, and none is made at thi ; the second shape 0
+
+## PLACE
+  OK        the place clause : :13 (handoff.py`s PLACE, :61)
+
+## TITLE
+  VACUOUS   the title : no composed title (data/b792_findings.json not written before the record): the act`s 11 needles read against nothing
+
+## PATHS
+  OK        data/b791_closing.txt : relay ; OK
+  OK        data/b791_family_plan.txt : relay ; OK
+  OK        data/b791_family_census.txt : relay ; OK
+  OK        data/b791_design_points.txt : relay ; OK
+  OK        data/b791_axiom_prints.txt : relay ; OK
+  OK        data/b790_ferry.txt : relay ; OK
+  OK        BIBLIOGRAPHY.md : PLACE-papers ; OK
+  OK        CLAUDE.md : relay ; OK
+  OK        data/b792_ferry.txt : relay ; OK
+  OK        data/b792_keys.txt : relay ; OK
+  OK        data/b792_texts.txt : relay ; OK
+  OK        data/b792_closing.txt : relay ; THE ACT`S OWN, TO BE WRITTEN
+  OK        data/b779_keys.txt : relay ; OK
+  MISMATCH  phase1.5/proofs/THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_0.md : PLACE-papers ; NONE
+  MISMATCH  phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_0.md : PLACE-papers ; NONE
+  OK        data/b792_author_words.txt : relay ; OK
+  OK        data/standing_clauses_v9.txt : relay ; OK
+  OK        tools/ferry_scan.py : relay ; OK
+  OK        tools/registration_gate.py : relay ; OK
+  OK        tools/standing/intake.py : relay ; OK
+  OK        tools/standing/allow.py : relay ; OK
+  OK        data/b790_texts.txt : relay ; OK
+  OK        data/b782_gate_read_ARITY.txt : relay ; OK
+  OK        OPEN_TRAILS.md : PLACE-papers ; OK
+  OK        REGISTRY.md : PLACE-papers ; OK
+  OK        FINDINGS.md : PLACE-papers ; OK
+
+## LINES
+  OK        data/b779_keys.txt :3 : the file`s lines 869
+  OK        OPEN_TRAILS :20868 : the file OPEN_TRAILS.md`s lines 20868
+  OK        OPEN_TRAILS :20601 : the file OPEN_TRAILS.md`s lines 20868
+
+## THE MISMATCHES, NAMED
+  (1) PATHS / phase1.5/proofs/THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_0.md: PLACE-papers ; NONE
+  (2) PATHS / phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_0.md: PLACE-papers ; NONE
+  VACUOUS: TITLE / the title
+
+### ### **THE INTAKE OF b792`S RULING: MISMATCHES 2 ; THE BLOCK 10 KEYS, 21 OK, 8 READ ; THE HOLDS 1 OK ; THE PLACE 1 OK ; THE TITLE VACUOUS ; THE PATHS 24 OK, 2 MISMATCHED ; THE LINES 3 OK.**
