@@ -16259,7 +16259,8 @@ the touch read and the name and address scan (REGISTERED); nothing deposited and
     cj_ = jl('%s_corrigendum.json' % ACT) or {}
     cw_ = cj_.get('weight') or {}
     cb_ = cj_.get('banks') or {}
-    if cw_.get('closing') != '14218a99' or cj_.get('of') != PREV or cj_.get('lines') != ['da', 'db', 'dc', 'dd'] or cj_.get('claims_otherwise') != 0:
+    # ### b791, before the lock (the Edit tool, 2026-12-10, the gate's report dry): the report tool binds no PREV, so the previous act by name
+    if cw_.get('closing') != '14218a99' or cj_.get('of') != 'b790' or cj_.get('lines') != ['da', 'db', 'dc', 'dd'] or cj_.get('claims_otherwise') != 0:
         sys.exit('### data/%s_corrigendum.json DOES NOT CARRY b790 AT ITS WEIGHT (ITS CLOSING 14218a99, (da) TO (dd), NO CLAIM READ OTHERWISE) -- NOTHING COMPOSED' % ACT)
     sk = seat('%s_corrigendum.txt' % ACT, '  THE CLOSE: ')
     keys['CORRIGENDUM'] = ('REGISTERED -- b790 AT ITS WEIGHT AND THE CORRIGENDUM ((R401)(1)): b790 closed as a record close at relay %s, its closing step row '
@@ -16270,7 +16271,7 @@ the touch read and the name and address scan (REGISTERED); nothing deposited and
                                cw_.get('hours'), cw_.get('waits_h'), cw_.get('expectations'), cb_.get('items'), cb_.get('events'), cb_.get('defects'),
                                cb_.get('claim'), cb_.get('close'), cb_.get('repeat'), cb_.get('new'), cj_.get('claims_otherwise'), cj_.get('read_narrower'),
                                cj_.get('corrigenda_row'), sk['text']))
-    seats.append(sk)
+    # ### b791, before the lock: sk appended by the template after this slot, not here as well (the gate's report dry, 2026-12-10)
     # ------------------------------------------------------------------ KERNEL: (R401)(4)(a), the census
     ce_ = f['census']
     sce_ = seat('%s_family_census.txt' % ACT, '### ### **THE CENSUS: ')
@@ -16300,7 +16301,7 @@ the touch read and the name and address scan (REGISTERED); nothing deposited and
                     'nothing of the build begun. SOURCE %s.' % (
                         pl_['groups'].lower(), pl_['acts'], pl_['tier1'], pl_['three'], pl_['nav'], pl_['opening'], pl_['op_lines'], pl_['op_disp'],
                         pl_['op_hours'], spl_['text']))
-    seats.append(spl_)
+    sw = spl_   # ### b791, before the lock (the Edit tool, 2026-12-10, the gate's report dry): the template appends sw after this slot, so the plan's seat is bound to it in place of its own append
 #⟪END⟫
 #⟪SECTION report 4⟫
     # ------------------------------------------------------------------ CERTIFIED: (R401)(4)(b), (7), (2)

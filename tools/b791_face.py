@@ -50,7 +50,28 @@ LOGS = ((ROOT, K.PRE_RELAY), (K.PP, K.PRE_PP))
 W_ANCHOR = '### No Zeta23 or vendored byte;'
 # ### b791: the sentences of b785's face carried between its blocks, read against b791 in the dry and set where (R401), its amendment row,
 # ### the cadence or the standing route reads otherwise; set before the face's first write
-FIXES = ()
+# ### b791, before the lock (the Edit tool, 2026-12-10, after the gate's first run read NOT CLEAR): the carried sentences read against
+# ### b791 whole (scratch carried791.py, 107 lines, read 00:2xZ; defect (u)), each set below where b791's banks, its amendment row, the
+# ### cadence or the probes read otherwise; each found once in the composed text or the tool refuses
+FIXES = (
+    ('IN THE TEN PARTS THE CADENCE RUNS AT THIS ACT`S KIND, PAPER BY [K29] (R202)(3), standing-a1, standing-a2, standing-c, standing-b1, standing-b2a TO standing-b2d, standing-b3 AND THE ACT PART',
+     'IN THE SIX PARTS THE CADENCE RUNS AT THIS ACT`S KIND, LEAN AND NO PAPER BY [K27] (R202)(3), standing-a1, standing-a2, standing-c, standing-b1, standing-b3 AND THE ACT PART, standing-b2a TO standing-b2d NOT RUN'),
+    ('on the author`s answer of 2026-12-06T03:14:11Z to the question of data/b791_put_1.json (data/b791_amendments.json row 1)',
+     'by (R396)(2)(a) as (R401)(2) carries it, entered straight after the opening row (data/b791_amendments.json row 1)'),
+    ('carried from b775`s face, the last face an act wrote, b776 to b790 having composed none, b775`s own arms\n### over b775`s banks not carried but by name',
+     'carried from b785`s face, the last face an act wrote, b786 to b790 having composed none, b785`s own arms\n### over b785`s banks not carried but by name'),
+    ('against b775`s figures, the last banked, b776 to b790 having banked none (data/b791_events.txt (117))',
+     'against b783`s figures, the last banked, b790 having banked none (data/b791_probe_standing-c.txt :14)'),
+    ('b790 having run no pre-run; data/b791_events.txt (131))',
+     'b790 having run no pre-run; the probe of standing-a2 :34, its longest phase 363 s over 10 parts)'),
+    ('tools/standing/ at v1.40.7 (allow.py', 'tools/standing/ at v1.40.10 (allow.py'),
+    ('at this act`s kind, PAPER by [K29], standing-b2a to standing-b2d, the first half`s four quarters, run at the pre-run and banked for standing-b3 (`tools/standing/cadence.py show b791`; the probe of standing-b3 :18: the first half, b624 to b658, 35 acts AGREE as the four quarters banked it),',
+     'at this act`s kind, LEAN AND NO PAPER by [K27], standing-b2a to standing-b2d, the first half`s four quarters, not run at the pre-run and banked NOT RUN IN THE MODE (`tools/standing/cadence.py show b791`; the probe of standing-b3 :18: the first half, b624 to b658, not recomputed at this act`s kind),'),
+    ('no arm in standing-a1 or in standing-b2a to standing-b2d, standing-b2a to standing-b2d run at the pre-run at this act`s kind by [K29],',
+     'no arm in standing-a1 or in standing-b2a to standing-b2d, standing-b2a to standing-b2d not run at the pre-run at this act`s kind by [K27],'),
+    ('(AMENDMENT ROW 1, ON THE AUTHOR`S ANSWER OF 2026-12-06T03:14:11Z; data/b791_amendments.json ROW 1;',
+     '(AMENDMENT ROW 1, (R396)(2)(a) AS (R401)(2) CARRIES IT; data/b791_amendments.json ROW 1;'),
+)   # ### b791: the one sentence of b791's own blocks read otherwise, "the act`s nine generator rows" (GENS holds eight), set in the block file
 # ### b791 (scratch face791.py, before any run of this tool): the cadence's show of 20:4xZ: THE KIND LEAN AND NO PAPER by [K27], the (W)
 # ### list naming a kernel's files (1 pattern) and no path under day1/, phase1.5/, phase2/ or internal/ of PLACE-papers; at the pre-run
 # ### standing-a1, standing-a2, standing-c, standing-b1, standing-b3 and the act part RUN, standing-b2a to standing-b2d NOT RUN; in the
