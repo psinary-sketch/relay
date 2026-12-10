@@ -1,0 +1,69 @@
+b792 -- STEP ZERO, (R402)(3)(c): THE FILES WRITTEN AFTER THE LOCK, EACH WITH THE STEP THAT WRITES IT (2026-12-10T05:12Z)
+
+### Written by the seat at step zero with the Write tool, before any score reads it. (3)(c): "THE FILES WRITTEN AFTER THE LOCK: banked at
+### step zero as b790 banked its own". b790's form (data/b790_writes_after_lock.txt, itself b789's), its rows set to this act's names and
+### its evidence to b790's own close (b790's close tools f5cb2aeb, their mend be00e661, the answers 69c1bd0d, root commit 143bfcdc, the rows
+### after the root 5cf942bc, closing 14218a99, its step row 238d7e6d, read from data/b790_steps.json rows 23 to 29 at 05:11Z) and b791's
+### (its root commit fcf0de12, its closing ae07ad21 and step row 841b9ca6). A score reads a change outside this list alone. An answer of the
+### author's that orders a repair to a standing tool amends this list by one row, entered with the answer's time, before the repair is
+### committed; (R402)(2)(ac) orders that this act edits no standing tool.
+
+## THE LOCK AT A RECORD CLOSE, AS READ
+  (R402)(2) sets a record close "in the words of (R390)(2), as b790's was" (data/b792_ferry.txt :13); (R390)(2): "No face is composed, no
+  pass in an earlier act's mode runs, no score reader runs" (data/b780_ferry.txt :13). The standing tools read the lock as
+  data/<act>_lockgate.json standing with no closing written; a record close writes no lock gate: b790 tracked no lockgate, face, seal
+  hashes, standing dry bank or command bank, and its close ran the last component, root, closing (data/b790_steps.json rows 23 to 29).
+  THE POINT THIS LIST RUNS FROM is the root commit, at which tools/standing's root route fixes the act's banks by their hashes, to the
+  closing commit; "before the lock" read as before that commit. Where this act takes a lock after all (a lock gate written on an answer of
+  the author's), the same list stands from that lock, and the rows marked LOCK ONLY engage.
+
+## THE LIST: path | the step and the tool that writes it | the evidence
+  data/act_roots.txt | the root: the act root appended by tools/standing's root route (one line, chained from b791's d31d8ae7) | b790 root 143bfcdc ; b791 root fcf0de12
+  data/b792_act_root.json | the root: the root route | b790 root 143bfcdc
+  data/b792_act_root.txt | the root: the root route | b790 root 143bfcdc
+  data/b792_root_banks_parts.json | the root: the root route computed in parts | b790 root 143bfcdc
+  data/b792_root_banks.json | the root: the root route, the banks it reads with their hashes, where it writes them whole | b787 root 917a116c
+  data/b792_root_banks.txt | the root: the same | b787 root 917a116c
+  data/b792_bank_hashes.json | the root route; and `record answers`, which writes it beside the answers pair | b787 root 917a116c ; b783 events (73)
+  data/b792_events.txt | the root: the root commit carries the events bank's last hand rows (b790's last hand rows rode at 4036e16c, the commit before its root) | b790 4036e16c
+  data/b792_defects.txt | the root: the root commit carries the defects bank's last hand rows | b790 be00e661
+  data/b792_steps.json | tools/standing/commit.py, a row after each commit of the act (a step-rows commit writes none of its own) | b790 238d7e6d
+  data/b792_address_scan_commits.txt | tools/standing/commit.py, its scan appended at every commit; standing.act.by_design | b790 143bfcdc, 5cf942bc, 14218a99, 238d7e6d
+  data/b792_relay_push-b792-preroot_push_out.txt | tools/push_gated.sh, the capture of each relay push of push-b792-preroot (the root and closing pushes among them; where the one-call tool moves the stage branch forward nothing is deleted, (2)(t)) | b790 143bfcdc, 5cf942bc, 14218a99
+  data/b792_relay_push-b792-record_push_out.txt | tools/push_gated.sh, the capture of a relay push on push-b792-record where the record is pushed on that branch (b783 trap) | b785 closing
+  data/b792_PLACE-papers_push-b792-<word>_push_out.txt | tools/push_gated.sh, the capture of each papers push of the close, where one is made | b783 record 4d9ef1d4
+  data/b792_Leveled-Foundations-Safe_push-b792-<word>_push_out.txt | tools/push_gated.sh, the capture of each push of the gated repository, where one falls after the root | b790 (data/b790_Leveled-Foundations-Safe_push-b790-safe_push_out.txt)
+  data/b792_remote_heads.txt | the close: one read of each remote's head after the last push, standing in the post-push suite's place by amendment row 1 ((2), (R396)(2)(a)) | b790 be00e661
+  data/b792_author_answers.txt | `tools/standing/fold.py record answers` (the pre-root route), the root question's answer appended; standing.act.answer_banks | b790 69c1bd0d
+  data/b792_author_answers.json | the same | b790 69c1bd0d
+  data/b792_answer_check.txt | the same, the answer check's output | standing.act.answer_banks
+  data/b792_question.json | the root question banked by the composer (tools/standing/rootprompt.py put) | b788 c126a0c7
+  data/b792_put_<n>.json | the composer's bank of each question put (tools/standing/rootprompt.py put), the question of (3)(e), the gates' questions of (8)(c) and the root's among them | b790 69c1bd0d
+  data/b792_author_words.txt | tools/standing/append.py words, a word of the author's after the root; standing.act.by_design | (R360)(3)(ii)
+  data/b792_author_words_preseal.txt | tools/standing/append.py preseal; standing.act.by_design | (R360)(3)(ii)
+  data/b792_events_postseal.txt | tools/standing/append.py events, what is found after the root, each row with its actor and tag in the counter's form ((R396)(2)(f)); standing.act.by_design | b790 5cf942bc
+  data/b792_hook_refusals.txt | tools/standing/hook.py, a row at each refusal | standing.act.post_lock_appended
+  data/b792_card.txt | tools/standing/card.py write, the state card after a row | (R382)(4) [S4]
+  data/b792_wlist.json | tools/standing/wlist.py bank, after an amendment row or a change of W_WORDS | (R361)(3)(ii)
+  data/b792_amendments.json | an amendment row on an author's answer (this list's own amendment among them); row 1, (R396)(2)(a), written straight after the opening row by (2)(p) | relay 09ebf3c3
+  data/b792_closing.txt | the close tool of this act (tools/b792_close.py, committed before its run), the one closing page ((2)) | b790 closing 14218a99
+  data/b792_address_scan_postlock.txt | LOCK ONLY: the act's scan after a lock (`tools/b792_address_scan.py scan --bank`); standing.act.by_design | (R374)(5) [K11]
+  tools/mirror_prevbuild.json | LOCK ONLY: standing.act.post_lock_appended names it; the mirror is the deposit act's (amendment row 1), so no write is foreseen | standing.act :190
+
+## NOT A ROW OF THIS LIST, AND SO A CHANGE INSIDE THE SPAN IF IT COMES
+  a mend of the act's own close tool after the root: b788 mended tools/b788_close.py at 707317c9 and b789 tools/b789_close.py at 3da32001,
+  each after its root and each banked as a post-seal row; such a mend at this act is an event of the act, not a write this list allows.
+
+## WRITTEN AFTER THE CLOSING COMMIT, AND SO OUTSIDE THE SPAN (named so that no score reads them as changes inside it)
+  data/b792_relay_push-b792-preroot_push_out.txt, its closing push appended | tools/push_gated.sh, the closing push's capture, committed at b793's step zero | b791 closing (841b9ca6 pushed after, its capture committed at b792's step zero 3ca78cf9)
+  data/b792_address_scan_commits.txt, its closing step row's scan appended | tools/standing/commit.py, the step row's scan after the closing commit | b791 (841b9ca6's scan, committed at 3ca78cf9)
+  data/b793_address_scan_commits.txt | tools/standing/commit.py, the closing route's scan after the closing commit, begun for b793 | b764 [K19]
+
+## NOT WRITTEN BY THIS CLOSE ((R390)(2) as (R402)(2) carries it; b790 and b791 wrote none of them)
+  the face; the standing dry bank; the gate commit's banks; the lock gate; the seal hashes; the command banks; the mirror's banks; the
+  Project set's banks; the pass in an earlier act's mode; the post-push suite (each of the last four moved to the deposit act by amendment
+  row 1). The events and defects banks (data/b792_events.txt, data/b792_defects.txt) are edited by hand up to the root commit, which
+  carries them, and not after it: an event after the root goes to data/b792_events_postseal.txt by append.py. PLACE-papers and the gated
+  repository take their commits at the end of each component that makes one ((R397)(2)(l)), each pushed and read back there; the close
+  writes none after the root. Probe output stays out of the tracked tree ((2)(r)): a run's scratch, a second run of a check and any trial
+  print go to the seat's scratch folder and to no path of this list.
