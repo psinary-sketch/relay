@@ -52,9 +52,21 @@ def names():
     return [x for x in new if x not in old]
 
 
+def joined(text):
+    """### mended forward at b797 by (R401)(2)(w): Lean wraps a long name's list of axioms over lines that open with a space ('... [propext,'
+    / ' Classical.choice,' / ' Quot.sound]'); each such entry is joined to its opening line, which keeps its own line number."""
+    out = []
+    for i, l in enumerate(text.replace('\r', '').split(NL), 1):
+        if out and l[:1] == ' ' and out[-1][1].startswith("'") and '[' in out[-1][1] and not out[-1][1].rstrip().endswith(']'):
+            out[-1] = (out[-1][0], out[-1][1].rstrip() + ' ' + l.strip())
+        else:
+            out.append((i, l))
+    return out
+
+
 def axioms_of(text):
     out = {}
-    for i, l in enumerate(text.replace('\r', '').split(NL), 1):
+    for i, l in joined(text):
         m = re.match(r"^'([^']+)' depends on axioms: \[([^\]]*)\]\s*$", l)
         if m:
             out[m.group(1)] = ([x.strip() for x in m.group(2).split(',') if x.strip()], i)
