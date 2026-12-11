@@ -2285,13 +2285,22 @@ NEW_LEAN_FILES_B791 = (('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/
 # ### ((4): "each in new files", the control's own modules standing as they are); the ruling names no path of a file that does not stand at a
 # ### tag, so the citation check's skip of these has nothing to skip at step zero (VACUOUS, b785's form). The seat may add a file to a group
 # ### as the build needs it, entered here before its first commit. (kernel, path, the part, the file it stands beside)
-NEW_LEAN_FILES = (('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/FamLattice.lean', '(4)(a)', 'SIDEExplicitFormula/Schema/ZQ/Lattice.lean'),
-                  ('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/FamTheta.lean', '(4)(b)', 'SIDEExplicitFormula/Schema/ZQ/Theta.lean'),
-                  ('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/FamFEPair.lean', '(4)(c)', 'SIDEExplicitFormula/Schema/ZQ/FEPair.lean'),
-                  ('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/FamCont.lean', '(4)(c)', 'SIDEExplicitFormula/Schema/ZQ/Continuation.lean'),
-                  ('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/FamControl.lean', '(4)(e)', 'SIDEExplicitFormula/Schema/ZQ/Continuation.lean'),
-                  ('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/FamRealAxis.lean', '(4)(d)', 'SIDEExplicitFormula/Schema/ZQ/RealAxis.lean'))
-MAX_DISPATCHES = 0        # ### b798 step zero, (R408)(3), (4), N4: the dispatch cap set at the price table before any dispatch, eight or fewer by N4 and the plan's four to eight for T1-b; 0 until then
+NEW_LEAN_FILES_B797 = (('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/FamLattice.lean', '(4)(a)', 'SIDEExplicitFormula/Schema/ZQ/Lattice.lean'),
+                       ('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/FamTheta.lean', '(4)(b)', 'SIDEExplicitFormula/Schema/ZQ/Theta.lean'),
+                       ('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/FamFEPair.lean', '(4)(c)', 'SIDEExplicitFormula/Schema/ZQ/FEPair.lean'),
+                       ('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/FamCont.lean', '(4)(c)', 'SIDEExplicitFormula/Schema/ZQ/Continuation.lean'),
+                       ('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/FamControl.lean', '(4)(e)', 'SIDEExplicitFormula/Schema/ZQ/Continuation.lean'),
+                       ('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/FamRealAxis.lean', '(4)(d)', 'SIDEExplicitFormula/Schema/ZQ/RealAxis.lean'))
+# ### b798 step zero, (R408)(3)(e): THE NEW LEAN FILES of (4), named here in one list at step zero, each beside the control's module it
+# ### follows ((4)(e): the control's own modules and b797's six files stand as they are, this act's are new files beside them); the ruling
+# ### names no path of a file that does not stand at a tag, so the citation check's skip of these has nothing to skip at step zero
+# ### (VACUOUS, b785's form). The seat may add a file to a group as the build needs it, entered here before its first commit.
+# ### (kernel, path, the part, the file it stands beside)
+NEW_LEAN_FILES = (('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/FamBound.lean', '(4)(a)', 'SIDEExplicitFormula/Schema/ZQ/Bound.lean'),
+                  ('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/FamEdgeControl.lean', '(4)(d)', 'SIDEExplicitFormula/Schema/ZQ/Bound.lean'),
+                  ('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/FamLogDeriv.lean', '(4)(b)', 'SIDEExplicitFormula/Schema/ZQ/LogDeriv.lean'),
+                  ('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/FamGrowth.lean', '(4)(c)', 'SIDEExplicitFormula/Schema/ZQ/Growth.lean'))
+MAX_DISPATCHES = 8        # ### b798 step zero, (R408)(3), (4), N4: the dispatch cap set at the price table (data/b798_price.txt, its foot) before any dispatch, eight or fewer by N4 and the plan's four to eight for T1-b
 MAX_DISPATCHES_B770 = 40        # ### b770 step zero, (R380)(4), (9), N1: at most 40 dispatches of SIDE-explicit-formula, as at b768 -- at most 36 with the restore on, and with the restore off the closing build and one repeat of it where it stopped under the hold; no cap by price row; no planted build
 MAX_DISPATCHES_B769 = 0        # ### b769 step zero, (R379)(9), N1: the dispatch cap 0, no dispatch of any kernel at this act; the kinds of b768's cap, its refused-send pins and its restore-off items not carried
 MAX_DISPATCHES_B768 = 40        # ### b768 step zero, (R378)(4), (9), N1: at most 40 dispatches of SIDE-explicit-formula -- at most 36 with the restore on, and with the restore off the closing build and one repeat of it where it stopped under the hold; the trial's kind of b767 not used; no cap by price row; no planted build
