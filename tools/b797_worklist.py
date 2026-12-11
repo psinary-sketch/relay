@@ -2365,7 +2365,7 @@ EF_BRANCHES_ENTERING = ('01fd33c2d7dc62d4702b075de3dda9253c5c2f87', '0395f15d3b2
 # ### b768: the act's dispatches of SIDE-explicit-formula by run id, in their order, as rowed in data/b768_dispatch_rows.json: 1-2 the trial at
 # ### small size (item a), 3-9 L9c (item b), 10 L11c (item c), 11-12 L11d and L12 (item d), 13 the closing build from source at ffefddc6
 # ### (restore off, route (i)); a repeat appended where the closing build stops under the hold (set at Component 4, events (106))
-EF_RUNS = (48815365834, 48817125512)   # ### b797 (R407)(4), (5): SIDE-explicit-formula's dispatches by run id, in their order, set as made (dispatch 1, lattice at d5b39503, sent 15:35:57Z ; dispatch 2, theta at 2f71815c, sent 15:45:12Z); b793's stands in git at tools/b793_worklist.py
+EF_RUNS = (48815365834, 48817125512, 48819216387)   # ### b797 (R407)(4), (5): SIDE-explicit-formula's dispatches by run id, in their order, set as made (dispatch 1, lattice at d5b39503, sent 15:35:57Z ; dispatch 2, theta at 2f71815c, sent 15:45:12Z ; dispatch 3, cont+control at 63a7aa73, sent 15:56:13Z); b793's stands in git at tools/b793_worklist.py
 SK_RUNS = ()   # ### LEFT EMPTY BY (R407)(2), (R407)(14): builds in SIDE-explicit-formula alone, so no run of SIDE-kernel
 LV_RUNS = ()   # ### LEFT EMPTY BY (R407)(2), (R407)(14): builds in SIDE-explicit-formula alone, so no run of SIDE-lv-conservation; b753's line above kept
 SK_RUNS_B774 = (46682886113, 46700088466, 46701732874)   # ### b774 (L)(b), (4)(e), (L)(m), (8): SIDE-kernel's dispatches by run id, in their order: 2 row 1 and the engine at 91c599e2 KERNEL; 5 the statement file at 4705c562 KERNEL; 6 the prints at main 4705c562 KERNEL
