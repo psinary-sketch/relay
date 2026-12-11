@@ -134,7 +134,8 @@ CLAUSES = (
     ('(R399)(2)(p)', 'THE AMENDMENT ROWS FIRST', 'USED at step 2 (relay fdb847b5), straight after the opening row'),
     ('(R399)(2)(r)', 'PROBE OUTPUT OUT OF THE TRACKED TREE', 'USED: as (R396)(2)(d) above'),
     ('(R399)(2)(s)', 'THE CHAIN READ FIRST, THE OPENING LINE OF THE PROGRESS NOTE', 'KEPT AND BROKEN as (R397)(2)(m) above'),
-    ('(R401)(2)(w)', 'A REPAIR IS A FORWARD COMMIT', 'USED: the kernel route at b5741363 ; the dispatch tool at 8eda6a51 ; the ledger tool at 1bad7686 ; each before its next run'),
+    ('(R401)(2)(w)', 'A REPAIR IS A FORWARD COMMIT', 'USED: the kernel route at b5741363 ; the dispatch tool at 8eda6a51 ; the ledger tool at 1bad7686 ; the close tool after its '
+     'page`s dry, with the rows after the root (events (35)) ; each before its next run'),
     ('(R401)(2)(x)', 'A QUESTION THROUGH THE COMPOSER ALONE', 'USED at the root alone, put as banked ; no question before it'),
     ('(R401)(2)(y)', 'A TOOL`S SENTENCES SET AGAINST THEIR BANKS AT ITS DRY RUN', 'KEPT: the dispatch tool`s controls read each refusal against its name (defect (e)) ; '
      'the ledger tool`s dry held on its backticks control and its write waited on the mend ; the prints read 71 of 71'),
@@ -142,7 +143,8 @@ CLAUSES = (
     ('(R401)(2)(aa)', 'NO LINE QUOTED THAT HOLDS A ZERO`S FIGURE', 'KEPT: nothing computed at a zero ; this page screened for the figures'),
     ('(R402)(2)(ac)', '[U3] AND THE EIGHT LETTERS', 'USED: carried unchanged ; [U3] not met at a step ; no letter withdrawn, no pushed row rewritten'),
     ('(R403)(2)(ae)', 'THE CONTINUATION AFTER A STOP', 'NOT USED: no stop ; the summaries met in this act were no stop'),
-    ('(R403)(2)(af)', 'EACH PART BANKED AND PUSHED BEFORE THE NEXT', 'USED: as (R408)(2)(al) below'),
+    ('(R403)(2)(af)', 'EACH PART BANKED AND PUSHED BEFORE THE NEXT', 'USED: as (R408)(2)(al) below ; the pre-root banks at c224f524 '
+     'pushed with the root`s answer at 53ef5331 and not before the question (events (33))'),
     ('(R404)(2)(t)', 'THE DELETE, NAMED', 'NOT USED: no branch deleted ; the act`s kernel branch stands'),
     ('(R405)(2)(ah)', 'STEP ZERO WHOLE', 'USED: the step-zero banks committed at a6420b21 and pushed at 986763e6, before component 1'),
     ('(R408)(2)(ak)', 'THE TOOLS OF b797', 'USED: the kernel route`s control, the price tool, the dispatch tool with its row before the send, the prints tool with its two '
@@ -166,7 +168,7 @@ LEFT = (
     'To the build`s next act, on the author`s word at the root: T1-c of the plan, the zeros as a configuration at the form`s edge and the count, from v0.53 ; '
     'no group of this act is left uncompiled.',
     'To the navigator`s seat: no definition (4)(e) names ; no name (5) names ; the plan`s price for T1-c beside this act`s measured lines and hours (1037 lines, '
-    '3 dispatches, the build from the branch`s cut at 20:50:03Z to the growth group`s read at 21:57:15Z) ; lead (iii)`s shift, struck, the shift 2n + 2 taken in '
+    '3 dispatches, the build from the branch`s cut at 20:50:03Z to the growth group`s read at 21:56:19Z) ; lead (iii)`s shift, struck, the shift 2n + 2 taken in '
     'its place ; what the later modules of the control read at the abscissa 3/2 and at the cube, for the rulings of T1-c to T1-e, beside famA_growth`s exponent '
     '2n + 3 at an edge 3/2 + n ; the keys of P1b for the next edition of Paths ; the read of "independent" pair by pair ; the stage count`s wording after the author`s read.',
     'To a later papers act: the sentence of [T](7) where a paper is to take it, The Control at Discriminant −23 by its section on the family, on the author`s word.',
