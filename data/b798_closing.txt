@@ -1,0 +1,209 @@
+b798 -- THE CLOSING PAGE, A RECORD CLOSE ((R408)(2), (R390)(2)), THE ONE CLOSING PAGE OF THE ACT (2026-12-11T23:03:07Z ; tools/b798_close.py closing)
+
+### The ruling (R408), delivered as one file, 36,967 bytes, sha256 5757682f7eae810c (data/b798_ferry.txt ; its texts data/b798_texts.txt).
+### The opening row relay 19be16cb at 2026-12-11T20:11:09Z ; the ceiling 8 h with the root`s wait apart, to 04:11:09Z before that wait ; the growth bound to begin by 2026-12-12T01:11:09Z ;
+### the delivery to begin by 2026-12-12T03:39:21Z ; this page at 2026-12-11T23:03:07Z, hour 2.87 of the clock, 2.44 with the root`s wait set apart.
+### THE HOURS ((3)(a), (9)): run to the root`s question 2.25 ; paused 0.00 (no pause asked) ; the root`s wait 1529 s (0.42 h), asked 2026-12-11T22:26:23.515Z, answered 2026-12-11T22:51:52.128Z, apart ; the build from the branch`s cut 20:50:03Z (hour 0.65) to the growth group`s read 2026-12-11T21:56:19Z (hour 1.75) ; the delivery begun at 2026-12-11T22:00:27Z (hour 1.82) ; the close begun at 2026-12-11T22:18:24Z (hour 2.12), the commit that added the close tools, before any run of them.
+
+## (1) b797 AT ITS WEIGHT AND THE CORRIGENDUM (data/b798_corrigendum.txt)
+  ### ### **b797 AT ITS WEIGHT: THE COUNT EQUAL TO THE BANKS ; THE CORRIGENDUM 3 LINES, (dz), (ea) AND (eb), ENTERED AS THE TEXTS GIVE THEM, NOT READ OTHERWISE BY THE BANKS ; OPEN TO THE AUTHOR`S STRIKE.**
+  the lines (dz), (ea) and (eb) entered in this act`s corrigendum bank with the seat`s read beneath each, with corrigenda row (115) ; in no ledger of the papers ; open to the author`s strike
+
+## THE COUNT OF (9), ONE DISPOSITION EACH, NONE SILENT
+  THE THREE GROUPS:
+    (4)(a) THE EDGE AND THE HALF-PLANE WITH NO ZERO, WITH THE CONTROL OF (4)(d): COMPILED at 3f5879dd, run 48875265769 ; FamBound.lean, FamEdgeControl.lean ; lines 251
+    (4)(b) THE SERIES OF THE LOGARITHMIC DERIVATIVE, THE TARGET: COMPILED at 37c86a43, run 48878597811 ; FamLogDeriv.lean ; lines 274
+    (4)(c) THE GROWTH BOUND: COMPILED at a3e9409b, run 48883587118 ; FamGrowth.lean ; lines 512
+  THE DISPATCHES, 3 of the cap 8 (the plan four to eight):
+    dispatch 1, edge+control, at 3f5879dd, run 48875265769, sent 2026-12-11T21:03:42Z: verdict KERNEL, build exit 0, sorry warnings 0, built ref EQUAL, names within the three 2380 of 2383, read 2026-12-11T21:07:26Z
+    dispatch 2, logderiv, at 37c86a43, run 48878597811, sent 2026-12-11T21:22:52Z: verdict KERNEL, build exit 0, sorry warnings 0, built ref EQUAL, names within the three 2405 of 2408, read 2026-12-11T21:26:09Z
+    dispatch 3, growth, at a3e9409b, run 48883587118, sent 2026-12-11T21:52:45Z: verdict KERNEL, build exit 0, sorry warnings 0, built ref EQUAL, names within the three 2429 of 2432, read 2026-12-11T21:56:19Z
+  THE FIVE STATEMENTS OF [T](1) TO [T](5):
+    [T](1) COMPILED -- every form has an edge, a real E > 1 with tail(E) < r(1), in the place of Bound.lean :370 at the control
+      exists_famEdge: SIDEExplicitFormula/Schema/ZQ/FamBound.lean :134, axioms [propext, Classical.choice, Quot.sound]
+      exists_famEdge_nat: SIDEExplicitFormula/Schema/ZQ/FamBound.lean :120, axioms [propext, Classical.choice, Quot.sound]
+      FamEdge: SIDEExplicitFormula/Schema/ZQ/FamBound.lean :30, axioms [propext, Classical.choice, Quot.sound]
+    [T](2) COMPILED -- on Re s >= E for an edge E: |Z(s) - r(1)| <= tail(E), r(1) - tail(E) <= |Z(s)| <= r(1) + tail(E) and Z(s) is not zero (Growth.lean :37, :75, :84 and LogDeriv.lean :341 at the control)
+      famZqFn_halfPlane: SIDEExplicitFormula/Schema/ZQ/FamBound.lean :206, axioms [propext, Classical.choice, Quot.sound]
+      famZqFn_sub_le: SIDEExplicitFormula/Schema/ZQ/FamBound.lean :140, axioms [propext, Classical.choice, Quot.sound]
+      famZqFn_norm_ge: SIDEExplicitFormula/Schema/ZQ/FamBound.lean :178, axioms [propext, Classical.choice, Quot.sound]
+      famZqFn_norm_le: SIDEExplicitFormula/Schema/ZQ/FamBound.lean :187, axioms [propext, Classical.choice, Quot.sound]
+      famZqFn_ne_zero_of_edge_le: SIDEExplicitFormula/Schema/ZQ/FamBound.lean :197, axioms [propext, Classical.choice, Quot.sound]
+    [T](3) COMPILED -- THE ACT`S ONE TARGET: (Q : BinForm) -> (ha : Q.a = 1) -> (hb : Q.b = 1) -> exists c : N -> R, exists sigma1, for every s with sigma1 <= Re s, LSeries c s = -(deriv Z s / Z s) (LogDeriv.lean :396 at the control) ; sigma1 any edge
+      exists_famLogDeriv: SIDEExplicitFormula/Schema/ZQ/FamLogDeriv.lean :266, axioms [propext, Classical.choice, Quot.sound]
+      famZqFn_logDeriv_of_edge: SIDEExplicitFormula/Schema/ZQ/FamLogDeriv.lean :253, axioms [propext, Classical.choice, Quot.sound]
+      famC: SIDEExplicitFormula/Schema/ZQ/FamLogDeriv.lean :27, axioms [propext, Classical.choice, Quot.sound]
+      famC_conv: SIDEExplicitFormula/Schema/ZQ/FamLogDeriv.lean :52, axioms [propext, Classical.choice, Quot.sound]
+      famC_summable: SIDEExplicitFormula/Schema/ZQ/FamLogDeriv.lean :206, axioms [propext, Classical.choice, Quot.sound]
+    [T](4) COMPILED -- an entire A equal to (1 - s) Z(s) off 1, and at every edge 3/2 + n: |A(s)| <= M |s + 2n + 2|^(2n + 3) on Re s >= 1 - E = -1/2 - n (Growth.lean :458 at the control, there E = 3/2, a = 2, N = 3)
+      exists_famGrowth: SIDEExplicitFormula/Schema/ZQ/FamGrowth.lean :499, axioms [propext, Classical.choice, Quot.sound]
+      famA_growth: SIDEExplicitFormula/Schema/ZQ/FamGrowth.lean :413, axioms [propext, Classical.choice, Quot.sound]
+      famA_eq: SIDEExplicitFormula/Schema/ZQ/FamGrowth.lean :52, axioms [propext, Classical.choice, Quot.sound]
+      famA_differentiable: SIDEExplicitFormula/Schema/ZQ/FamGrowth.lean :34, axioms [propext, Classical.choice, Quot.sound]
+    [T](5) COMPILED -- A CONTROL: at (1, 1, 6) the abscissa 3/2 is an edge, by zq_three_halves_tsum_lt and famR_control, so the family`s statements at the control`s own abscissa are the control`s
+      famEdge_control: SIDEExplicitFormula/Schema/ZQ/FamEdgeControl.lean :23, axioms [propext, Classical.choice, Quot.sound]
+      famZqFn_ne_zero_control: SIDEExplicitFormula/Schema/ZQ/FamEdgeControl.lean :31, axioms [propext, Classical.choice, Quot.sound]
+  THE ABSCISSA AND THE EXPONENT: for each form an edge E = 3/2 + n, n any natural number with tail(3/2) < 2^n, for then tail(3/2 + n) <= tail(3/2)/2^n < 1 <= r(1) (exists_famEdge_nat, famTail_le_half, famR_one_pos), and every larger 3/2 + m is an edge too (famEdge_mono) ; at the control n = 0 (famEdge_control) ; the growth bound at that edge has the exponent 2n + 3 = 2E and the shift 2n + 2 (famA_growth ; at n = 0 the control`s cube and 2)
+  THE DEFINITIONS OF Family.lean THE TARGETS ARE STATED OVER, AS THEY STAND AT v0.52 (Family.lean equal at a3e9409b to v0.52: YES, data/b798_files_differ.txt): BinForm (its fields a, b and c, with ha : Q.a = 1 and hb : Q.b = 1) ; famR (through famTailTerm, famTail and FamEdge) ; famBase (in famA, the entire multiple of [T](4)) ; control (in famEdge_control and famZqFn_ne_zero_control)
+  THE LINES: 1037 in four new files (the edge group 251, the target 274, the growth bound 512), beside the plan`s 1004 (its rows 1006) ; THE DISPATCHES: 3, beside the plan`s four to eight
+  THE TAG: CUT, v0.53 at a3e9409b, its object 2662d7a4, main brought from 1ea46d63 to it and read back, peeled equal at the clone and the remote (data/b798_SIDE-explicit-formula_push-b798-tier1b_push_out.txt, data/b798_axiom_prints.txt) ; the clone`s own main fast-forwarded to it by the standing route before the root (events (28)) ; no tag moved
+  THE FILES DIFFERING FROM v0.52: ## THE COUNT: files differing 5 ; new 4, of the act`s list 4 of 4 ; standing at v0.52 and differing 1, the print list or the imports 1 ; refusing the tag 0 ; the new files` lines 1037 (the plan 1004) ; Family.lean at a3e9409b equal to v0.52: YES ; CONTROLS 4 OF 4 AS WANTED | ## THE VERDICT: THE TAG MAY BE CUT AT a3e9409b BY (5)
+  THE PRINTS, ONE LINE A NAME (data/b798_axiom_prints.txt, run 48883587118 at a3e9409b), 71 names, outside the standard three by name: NONE
+    famTailTerm [propext, Classical.choice, Quot.sound]
+    famTail [propext, Classical.choice, Quot.sound]
+    FamEdge [propext, Classical.choice, Quot.sound]
+    famTailTerm_nonneg [propext, Classical.choice, Quot.sound]
+    famTailTerm_le [propext, Classical.choice, Quot.sound]
+    famTailTerm_summable [propext, Classical.choice, Quot.sound]
+    famTail_nonneg [propext, Classical.choice, Quot.sound]
+    famTail_eq [propext, Classical.choice, Quot.sound]
+    famTailTerm_anti [propext, Classical.choice, Quot.sound]
+    famTail_anti [propext, Classical.choice, Quot.sound]
+    famEdge_mono [propext, Classical.choice, Quot.sound]
+    famTailTerm_le_half [propext, Classical.choice, Quot.sound]
+    famTail_le_half [propext, Classical.choice, Quot.sound]
+    exists_famEdge_nat [propext, Classical.choice, Quot.sound]
+    exists_famEdge [propext, Classical.choice, Quot.sound]
+    famZqFn_sub_le [propext, Classical.choice, Quot.sound]
+    famZqFn_norm_ge [propext, Classical.choice, Quot.sound]
+    famZqFn_norm_le [propext, Classical.choice, Quot.sound]
+    famZqFn_ne_zero_of_edge_le [propext, Classical.choice, Quot.sound]
+    famZqFn_halfPlane [propext, Classical.choice, Quot.sound]
+    famEdge_control [propext, Classical.choice, Quot.sound]
+    famZqFn_ne_zero_control [propext, Classical.choice, Quot.sound]
+    famC [propext, Classical.choice, Quot.sound]
+    famC_le_one [propext, Classical.choice, Quot.sound]
+    famC_eq [propext, Classical.choice, Quot.sound]
+    famC_conv [propext, Classical.choice, Quot.sound]
+    famWt [propext, Classical.choice, Quot.sound]
+    famUt [propext, Classical.choice, Quot.sound]
+    famVt [propext, Classical.choice, Quot.sound]
+    famWt_nonneg [propext, Classical.choice, Quot.sound]
+    famUt_nonneg [propext, Classical.choice, Quot.sound]
+    famVt_nonneg [propext, Classical.choice, Quot.sound]
+    famUt_step [propext, Classical.choice, Quot.sound]
+    famUt_sum_eq [propext, Classical.choice, Quot.sound]
+    famWt_tQ_le [propext, Classical.choice, Quot.sound]
+    famUt_sum_le [propext, Classical.choice, Quot.sound]
+    famAc [propext, Classical.choice, Quot.sound]
+    famCc [propext, Classical.choice, Quot.sound]
+    famA_abscissa [propext, Classical.choice, Quot.sound]
+    famLogMul_norm [propext, Classical.choice, Quot.sound]
+    famVt_summable [propext, Classical.choice, Quot.sound]
+    famC_summable [propext, Classical.choice, Quot.sound]
+    famConv_eq [propext, Classical.choice, Quot.sound]
+    famZq_series [propext, Classical.choice, Quot.sound]
+    famDeriv [propext, Classical.choice, Quot.sound]
+    famZqFn_logDeriv_of_edge [propext, Classical.choice, Quot.sound]
+    exists_famLogDeriv [propext, Classical.choice, Quot.sound]
+    famA [propext, Classical.choice, Quot.sound]
+    famA_differentiable [propext, Classical.choice, Quot.sound]
+    famA_aux [propext, Classical.choice, Quot.sound]
+    famA_eq [propext, Classical.choice, Quot.sound]
+    famFE [propext, Classical.choice, Quot.sound]
+    famBase_cpow_norm [propext, Classical.choice, Quot.sound]
+    famBase_cpow_le [propext, Classical.choice, Quot.sound]
+    famLam0_bounded [propext, Classical.choice, Quot.sound]
+    famGamma_Icc_bound [propext, Classical.choice, Quot.sound]
+    famInvGamma_add_nat [propext, Classical.choice, Quot.sound]
+    famInvGamma_strip [propext, Classical.choice, Quot.sound]
+    famGamma_add_nat_le [propext, Classical.choice, Quot.sound]
+    famShift [propext, Classical.choice, Quot.sound]
+    famShift_zero [propext, Classical.choice, Quot.sound]
+    famShift_re [propext, Classical.choice, Quot.sound]
+    famShift_im [propext, Classical.choice, Quot.sound]
+    one_le_norm_famShift [propext, Classical.choice, Quot.sound]
+    norm_one_sub_le_famShift [propext, Classical.choice, Quot.sound]
+    norm_add_nat_le_famShift [propext, Classical.choice, Quot.sound]
+    famA_right [propext, Classical.choice, Quot.sound]
+    famA_left [propext, Classical.choice, Quot.sound]
+    famA_strip_bound [propext, Classical.choice, Quot.sound]
+    famA_growth [propext, Classical.choice, Quot.sound]
+    exists_famGrowth [propext, Classical.choice, Quot.sound]
+  THE SENTENCE OF (6), BY [T](7) FOR THE CASE THE BANKS SHOW (the target compiled, the tag cut, and the growth bound compiled):
+    "For every c ≥ 1 the zeta function of the form x² + xy + cy² is compiled with its continuation and its functional equation, a half-plane of the form's own on which it has no zero, the series of its logarithmic derivative on that half-plane and the growth bound of its entire multiple, at SIDE-explicit-formula v0.53; the zeros in the strip, the count and the explicit formula are compiled at the control, c = 6, and at no other form."
+  THE ORDER`S LINE OF (7): **WRITTEN: OPEN_TRAILS 20920 TO 20922 LINES, sha256 abda59c60feb0334 ; TEXTS 1 OF 1.**
+    read back: **READ BACK AT THE REMOTE MAIN b9be6879: 1 OF 1 EQUAL ; THE TIP THE ACT PUSHED YES.**
+    no registry row, no source row and no line of MAP_OF_LEAN written ((7))
+  THE THREE CORRIGENDUM LINES (dz), (ea) AND (eb): ENTERED, as (1) above
+  THE FOUR ENTRIES OF [W]: BANKED at data/b798_author_words.txt :3 to :6 by tools/standing/append.py at 20:10:15Z, in the opening row, before any clause resting on one ; none struck
+  THE LEADS OF [T](6):
+    (i) an edge without a numerical bound: tail(3/2 + n) <= tail(3/2)/2^n and r(1) >= 1: CHECKED AND USED: famTailTerm_le_half, famTail_le_half, exists_famEdge_nat ; no row, primitive or figure of Bound.lean
+    (ii) the statements over any edge, the existence apart: CHECKED AND USED: famZqFn_halfPlane, famZqFn_logDeriv_of_edge and famA_growth take the edge as a hypothesis ; exists_famEdge apart ; the control`s 3/2 an instance by famEdge_control
+    (iii) edges 3/2 + n: the gamma quotient on the left line a polynomial, the exponent 3 + 2n, the shift 2 + n, the power base^(-2 - 2n): CHECKED, USED IN PART AND STRUCK IN PART: the exponent 3 + 2n and the power base^(-2 - 2n) USED (famA_left, famA_growth) ; the shift 2 + n STRUCK: on Re s = -1/2 - n the factor |s + 2n + 1| of the gamma quotient exceeds |s + 2 + n| when n >= 1 ; the shift 2n + 2 taken (famShift, norm_add_nat_le_famShift), 2 at n = 0 (famShift_zero)
+    (iv) the recursion with r(1): the partial sums of the absolute series of c at an edge at most V/(r(1) - tail(E)): CHECKED AND USED: famC dividing by famR Q 1, famC_conv, famUt_sum_le, famC_summable
+    (v) what is form-free in name alone: the gamma and strip bounds written again with the edge a parameter ; Lam0_bounded the model: CHECKED AND USED: famGamma_Icc_bound, famInvGamma_add_nat, famInvGamma_strip, famBase_cpow_le written again ; famLam0_bounded on Lam0_bounded`s model ; ZQ.norm_inv_Gamma_le and ZQ.norm_le_of_sq called as they stand
+    (vi) the strip`s width: on a strip of width 2E - 1 the order allowed is still above exp(pi|t|) times a polynomial: CHECKED AND USED: width 2n + 2 = 2E - 1, the order exp(pi (n + 1) exp(|t|/(n + 1))), 1/(n + 1) < pi/(2n + 2) (famA_growth)
+    (vii) the entire function from the pair of FamFEPair.lean without the zeros` module: CHECKED AND USED for the function: famA built from famPair, the control`s aE not used ; Growth.lean imported for its form-free gamma bounds, and with it the zeros` module, whose statements are not used
+  THE LIST OF (3)(d): data/b798_writes_after_lock.txt, banked at step zero ; at a record close it runs from the root commit
+
+## THE CLAUSES OF (2), EACH WITH ITS USE OR NOT USED
+  (R396)(2)(a)   THE FOUR RUNS MOVED TO THE DEPOSIT ACT                         USED at step 2 (relay fdb847b5): amendment row 1 ; data/b798_remote_heads.txt read in the post-push suite`s place
+  (R396)(2)(b)   THE LATER PUSHES                                               USED: push-b798-preroot in the relay and the papers, moved forward, nothing deleted ; push-b798-tier1b in the kernel, pushed alone and then to main with the tag
+  (R396)(2)(c)   THE ARMS FOLLOW THE WORDS                                      USED at step zero: the worklist`s constants set to (R408)`s words ; no amendment row after row 1
+  (R396)(2)(d)   PROBE OUTPUT OUTSIDE THE TRACKED TREE                          USED: the seat`s readers and makers in the scratch folder, the runs` artifacts under RUNS on the data volume
+  (R396)(2)(e)   BANKS PUSHED, THE PUSH CHECK READ BEFORE EACH PUSH             USED: the push check read before each push ; it refused once with nothing pushed, a step row uncommitted (events (16))
+  (R396)(2)(f)   A ROW AFTER THE SEAL IN THE COUNTER`S FORM                     a record close takes no seal ; every row of the events and defects banks carries its actor and tag
+  (R396)(2)(g)   THE DEFAULT AT A REFUSAL OF THE CLOSE                          NOT USED: no refusal of the close met to this page
+  (R396)(2)(h)   THE HOST`S RESTART FLAG                                        USED at every commit: the flag read, clear at each
+  (R397)(2)(l)   THE PAPERS` COMMITS                                            USED: papers b9be6879, pushed and read back, its step row committed before the push
+  (R397)(2)(m)   THE CHAIN READ FIRST AFTER A SUMMARY                           KEPT at boundaries :10091 (its first call chain.py`s usage, events (10)), :11722 (events (24)) and :12583 (events (31)) ; BROKEN at :10776 (data/b798_defects.txt (d)) ; the restatement made after the chain read each time
+  (R399)(2)(p)   THE AMENDMENT ROWS FIRST                                       USED at step 2 (relay fdb847b5), straight after the opening row
+  (R399)(2)(r)   PROBE OUTPUT OUT OF THE TRACKED TREE                           USED: as (R396)(2)(d) above
+  (R399)(2)(s)   THE CHAIN READ FIRST, THE OPENING LINE OF THE PROGRESS NOTE    KEPT AND BROKEN as (R397)(2)(m) above
+  (R401)(2)(w)   A REPAIR IS A FORWARD COMMIT                                   USED: the kernel route at b5741363 ; the dispatch tool at 8eda6a51 ; the ledger tool at 1bad7686 ; the close tool after its page`s dry, with the rows after the root (events (35)) ; each before its next run
+  (R401)(2)(x)   A QUESTION THROUGH THE COMPOSER ALONE                          USED at the root alone, put as banked ; no question before it
+  (R401)(2)(y)   A TOOL`S SENTENCES SET AGAINST THEIR BANKS AT ITS DRY RUN      KEPT: the dispatch tool`s controls read each refusal against its name (defect (e)) ; the ledger tool`s dry held on its backticks control and its write waited on the mend ; the prints read 71 of 71
+  (R401)(2)(z)   AFTER A SUMMARY THE CHAIN READ IS THE NEXT CALL                KEPT AND BROKEN as (R397)(2)(m) above
+  (R401)(2)(aa)  NO LINE QUOTED THAT HOLDS A ZERO`S FIGURE                      KEPT: nothing computed at a zero ; this page screened for the figures
+  (R402)(2)(ac)  [U3] AND THE EIGHT LETTERS                                     USED: carried unchanged ; [U3] not met at a step ; no letter withdrawn, no pushed row rewritten
+  (R403)(2)(ae)  THE CONTINUATION AFTER A STOP                                  NOT USED: no stop ; the summaries met in this act were no stop
+  (R403)(2)(af)  EACH PART BANKED AND PUSHED BEFORE THE NEXT                    USED: as (R408)(2)(al) below ; the pre-root banks at c224f524 pushed with the root`s answer at 53ef5331 and not before the question (events (33))
+  (R404)(2)(t)   THE DELETE, NAMED                                              NOT USED: no branch deleted ; the act`s kernel branch stands
+  (R405)(2)(ah)  STEP ZERO WHOLE                                                USED: the step-zero banks committed at a6420b21 and pushed at 986763e6, before component 1
+  (R408)(2)(ak)  THE TOOLS OF b797                                              USED: the kernel route`s control, the price tool, the dispatch tool with its row before the send, the prints tool with its two modes, the ledger tool, the remote-heads and close tools, each under this act`s name and committed before its run ; the address scan`s letter N5
+  (R408)(2)(al)  THE PARTS BY (2)(af)                                           USED: component 1 pushed at b4a9c330, component 2 at b0f657d6, component 3 at 3dfad998 ; each dispatch`s row committed before its send ; the kernel`s remote read before each kernel commit, push and the tag
+
+## THE DEFAULTS OF (10), EACH AS USED
+  the root`s answer not ready at the closing       -> the recommended option                       READ BELOW, at (13)
+  the papers` captures                             -> staged after a masked read                   USED: the captures print the repository and the account by role ; the scans count host forms over every bank
+  the hour of (3)(b)                               -> the order of (3)(c)                          NOT USED: the three groups read by 2026-12-11T21:56:19Z (hour 1.75), the growth bound committed at 2026-12-11T21:43:20Z (hour 1.54), before 2026-12-12T01:11:09Z ; the delivery begun at 2026-12-11T22:00:27Z (hour 1.82), before 2026-12-12T03:39:21Z
+  a dispatch late at that hour                     -> read and printed, no tag on it               NOT USED: each of the three returned and was read before the next began
+  a stop of any kind                               -> (2)(ae), no question                         NOT USED: no stop
+  a doubt the composer cannot carry                -> the clause as written, the doubt an event    NOT USED: none met
+  a refusal of the close                           -> (R396)(2)(g)                                 NOT USED: none met to this page
+  a NOT CLEAR naming [U3] alone                    -> the record close`s words, an event, no question NOT USED: the card`s NOT CLEAR at step zero named its ritual, not [U3] (events (4))
+  a definition of Family.lean carrying no target   -> (4)(e), no question                          NOT USED: every target stated over Family.lean as it stands
+
+## THE READ-BACKS (each commit of the act against its remote`s main, read once per repository)
+  relay: remote main 4fe0129f (read) ; commits 43 ; at or under the remote 43 ; step rows 34, each among the commits True
+  PLACE-papers: remote main b9be6879 (read) ; commits 1 ; at or under the remote 1 ; step rows 1, each among the commits True
+  SIDE-explicit-formula: remote main a3e9409b (read) ; the act`s commits 3 ; at or under the remote 3
+  the gated repository: remote main 6cb5f3f1 ; the act`s commits after 6cb5f3f1: 0 (it takes no file at this act)
+  the remote heads: ### ### **THE REMOTE HEADS: REPOSITORIES 6, READ 6 ; REFS 19 ; EQUAL 19 ; NOT EQUAL 0 ; ABSENT 0 ; UNREAD 0 ; CONTROLS 7 OF 7 AS WANTED ; EACH REMOTE AT THE COMMITS WANTED**
+  the scans: ### ### **THE SCANS: BANKS 48 ; FERRY HITS 0 ; IDENTIFIER KINDS 0 BANKS ; HOST FORMS 0 ; PROFILE NAME 0 ; PROFILE PATHS 0 IN 0 BANKS ; CONTROLS 12 OF 12 AS WANTED ; 84 s ; WRITTEN.**
+
+## THE EVENTS AND DEFECTS
+  events 35 (data/b798_events.txt and the rows after the root) ; defects 7 (data/b798_defects.txt and the rows after the root), lettered a, b, c, d, e, f, g
+
+## THE NAVIGATOR`S EXPECTATIONS, EACH READ ON ITS OWN
+  (N1) HOLDS -- the theorem of [T](3), exists_famLogDeriv, in run 48878597811 at 37c86a43, build exit 0, sorry 0, read at 2026-12-11T21:26:09Z (hour 1.25) ; a test
+  (N2) HOLDS -- no definition of Family.lean changed and (4)(e) not used: Family.lean equal at a3e9409b to v0.52 YES ; files standing at v0.52 refusing the tag 0 (data/b798_files_differ.txt) ; a test
+  (N3) HOLDS -- the prints: 71 names, outside the three 0 (data/b798_axiom_prints.txt) ; a test
+  (N4) HOLDS -- the lines 1037, inside 600 to 1500 with the plan`s 1004 ; the edge group 251, under the plan`s 290 ; the growth group 512, over its 362 ; the dispatches 3, eight or fewer ; a test
+  (N5) HOLDS TO THIS PAGE -- questions put to the author but the root`s 0 ; commits not at their remote: NONE ; the kernel`s commits not at its remote: NONE ; the scans: ### ### **THE SCANS: BANKS 48 ; FERRY HITS 0 ; IDENTIFIER KINDS 0 BANKS ; HOST FORMS 0 ; PROFILE NAME 0 ; PROFILE PATHS 0 IN 0 BANKS ; CONTROLS 12 OF 12 AS WANTED ; 84 s ; WRITTEN.** ; the profile paths any scan counts stand in the hook`s own bank data/b798_hook_refusals.txt alone, written by the hook, unstaged ; a test
+
+## WHAT (11) LEAVES TO THE ACTS AFTER, EACH CARRIED BY ONE LINE
+  To the build`s next act, on the author`s word at the root: T1-c of the plan, the zeros as a configuration at the form`s edge and the count, from v0.53 ; no group of this act is left uncompiled.
+  To the navigator`s seat: no definition (4)(e) names ; no name (5) names ; the plan`s price for T1-c beside this act`s measured lines and hours (1037 lines, 3 dispatches, the build from the branch`s cut at 20:50:03Z to the growth group`s read at 21:56:19Z) ; lead (iii)`s shift, struck, the shift 2n + 2 taken in its place ; what the later modules of the control read at the abscissa 3/2 and at the cube, for the rulings of T1-c to T1-e, beside famA_growth`s exponent 2n + 3 at an edge 3/2 + n ; the keys of P1b for the next edition of Paths ; the read of "independent" pair by pair ; the stage count`s wording after the author`s read.
+  To a later papers act: the sentence of [T](7) where a paper is to take it, The Control at Discriminant −23 by its section on the family, on the author`s word.
+  To each paper`s next edition: its waiting items, and for the eleven papers of (R406)`s [L2] the place of the contribution statement.
+  To the author`s word: which papers and which kernels deposit, and when, each a decision of its own ([W4]) ; v0.53 deposits nothing at this act ((14)).
+  To later Lean acts: the six acts of the plan after this one ; the prints of W-ORD-PRINTS-TWELVE-KERNELS ; W-ORD-DETECTION-DUAL.
+  To the next act that edits tools: [U3] and the eight letters ; the scan`s line on the contribution statement ; the card`s ritual reader ; the keys tool`s foot.
+
+## THE ROOT ((13))
+  the root`s answer: "The build's next act, T1-c (Recommended)"
+  the act root: b798 d2b0b155619266184016a37a85a6e660e8b971ac179e1089d4b0fe97df6216af 5a39e0aa69cffcb5ec4eeacad244633eec42aba3a22edeed6f79e26b8edc82d0
+
+### ### **b798 CLOSED AS A RECORD CLOSE: GROUPS 3 OF 3 COMPILED ; THE TARGET exists_famLogDeriv COMPILED ; THE GROWTH BOUND exists_famGrowth COMPILED ; THE CONTROL COMPILED ; DISPATCHES 3 ; LINES 1037 ; THE TAG v0.53 AT a3e9409b ; PRINTS 71, OUTSIDE THE THREE 0 ; THE ORDER`S LINE 1 ; QUESTIONS BUT THE ROOT`S 0 ; THE PAGE AT HOUR 2.44 OF 8 WITH THE ROOT`S WAIT APART.**
