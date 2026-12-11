@@ -1,0 +1,204 @@
+# -*- coding: utf-8 -*-
+"""tools/b796_builder.py -- b796, (R406)(5): THE MAP'S BUILDER IN ITS CHECK MODE, WHICH WRITES NOTHING, OVER THE SEVEN EDITIONS
+TOGETHER IN THE PLACE OF THE PAPERS INSIDE, AGAINST THE KERNELS AT THE TAGS THE EDITIONS CITE.
+
+tools/b795_builder.py (b792's scratch ctl792.py, itself b790's) carried under this act's name ((R406)(2)(u)) and committed before any run,
+its count set from three to seven, as (5) has it. The gated clone's committed build_lean_map.py, read from its blob at the clone's HEAD,
+run in its `check` mode over:
+  (1) the clone at HEAD as it stands: THE POSITIVE CONTROL, REFUSED 0 wanted;
+  (2) THE TREATMENT OF (5): a copy of the clone's .md files under the scratch folder, each paper whose stem is a source's stem taken out
+      (A Place to Stand v7.5, The Instructions v5.3, The Third Identity Element v4.3, Index Arity v1.5, The Unconditional Surround v1.6,
+      Paths to the critical line v1.8 and the Alpoge paper v1.2, each inside), and the seven editions, each the blob at the papers' HEAD at
+      the editions bank's digest, put in;
+  (3) THE FIRING CONTROL: the treatment's copy with A Place to Stand v7.0 added beside v7.6 (b780's to b795's control), which must refuse
+      the row at :1883 K3 of v7.0 and no row of an edition.
+(5): where the builder reads a Grade cell against a list of grades and refuses one of the two grades of (4)(c), the refusal is printed
+and the paper carried; the builder is not edited at this act.
+Every line the builder prints opening REFUSED or NOTE is kept, and its verdict line. (5): it refuses no row: the act goes on; it refuses
+a row: the row's paper does not go to the author as an entry, the refusal is printed whole, and the closing carries it to the navigator.
+
+  python -X utf8 -I -u tools/b796_builder.py <scratch folder>     the copies made under that folder (each in a new folder, none removed);
+                                                                   one bank written, data/b796_builder_check.txt, mode x
+
+No paper, clone or kernel edited; nothing fetched; no git write. The papers' place read from the worklist; no path printed but the clone's
+own file names and the papers' paths inside their repository.
+"""
+import hashlib
+import io
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+
+T = os.path.dirname(os.path.abspath(__file__))
+RELAY = os.path.dirname(T)
+sys.path.insert(0, T)
+sys.path.insert(0, os.path.join(T, 'standing'))
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+import b796_worklist as K   # noqa: E402
+
+PP = K.PP
+CLONE = K.GATED_DIR
+KERN = 'D:/'
+BANK = os.path.join(RELAY, 'data', 'b796_builder_check.txt')
+STEM = re.compile(r'_v\d+(?:_\d+)*\.md$')
+V70 = 'day1/A_Place_to_Stand_v7_0.md'
+OUT = []
+
+
+def die(m):
+    sys.exit('### %s -- NOTHING WRITTEN' % m)
+
+
+def git(repo, *a):
+    return subprocess.run(['git', '-C', repo] + list(a), capture_output=True).stdout
+
+
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+def p(s=''):
+    OUT.append(s)
+    print(s)
+
+
+def stem(name):
+    return STEM.sub('', os.path.basename(name))
+
+
+def run(tag, folder, builder):
+    r = subprocess.run([sys.executable, '-X', 'utf8', '-I', '-u', builder, 'check', '--papers', folder, '--kernels', KERN],
+                       cwd=CLONE, capture_output=True)
+    out = (r.stdout + r.stderr).decode('utf-8', 'replace').replace('\r', '').split('\n')
+    ref = [l.strip() for l in out if l.startswith('  REFUSED')]
+    note = [l.strip() for l in out if l.lstrip().startswith('NOTE')]
+    ver = [l.strip() for l in out if l.startswith('### ### ')]
+    p('  (%s) exit %d ; REFUSED LINES %d ; NOTE LINES %d' % (tag, r.returncode, len(ref), len(note)))
+    for l in ref + note + ver:
+        p('      ' + l)
+    return r.returncode, ref, ver, note
+
+
+def main(argv):
+    if len(argv) != 1 or not os.path.isdir(argv[0]):
+        die('USAGE: b796_builder.py <scratch folder>')
+    SP = argv[0]
+    if os.path.abspath(SP).replace('\\', '/').lower().startswith(os.path.abspath(RELAY).replace('\\', '/').lower()):
+        die('THE COPIES GO UNDER THE SCRATCH FOLDER, NOT THE RELAY ((2)(r))')
+    if os.path.exists(BANK):
+        die('THE BANK STANDS')
+    stamp = time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())
+    eds = json.load(io.open(os.path.join(RELAY, 'data', 'b796_editions.json'), encoding='utf-8'))['papers']
+    if len(eds) != 7:
+        die('THE EDITIONS BANK NAMES %d PAPERS, NOT 7' % len(eds))
+    cl8 = git(CLONE, 'rev-parse', '--short=8', 'HEAD').decode().strip()
+    clb = git(CLONE, 'rev-parse', '--abbrev-ref', 'HEAD').decode().strip()
+    clean = git(CLONE, 'status', '--porcelain', '--untracked-files=all') == b''
+    if not clean:
+        die('THE GATED CLONE IS NOT CLEAN')
+    pp8 = git(PP, 'rev-parse', '--short=8', 'HEAD').decode().strip()
+    bblob = git(CLONE, 'show', 'HEAD:build_lean_map.py')
+    bwork = open(os.path.join(CLONE, 'build_lean_map.py'), 'rb').read()
+    if not bblob or bblob != bwork:
+        die('THE CLONE`S build_lean_map.py IS NOT ITS BLOB AT HEAD')
+    builder = os.path.join(SP, 'b796_build_lean_map_%s_%s.py' % (cl8, stamp))
+    with open(builder, 'xb') as fh:
+        fh.write(bblob)
+    inside = sorted(f for f in os.listdir(CLONE) if f.endswith('.md'))
+    papers_inside = [f for f in inside if STEM.search(f)]
+    byst = {}
+    for f in papers_inside:
+        byst.setdefault(stem(f), []).append(f)
+    if any(len(v) != 1 for v in byst.values()):
+        die('A STEM INSIDE STANDS IN MORE THAN ONE FILE')
+    rows, drop, extra = [], [], []
+    for n, e in enumerate(eds, 1):
+        blob = git(PP, 'show', 'HEAD:%s' % e['edition'])
+        if not blob or not sha(blob).startswith(e['comp_sha'][:16]):
+            die('[%d] THE EDITION AT THE PAPERS` HEAD NOT AT THE EDITIONS BANK`S DIGEST' % n)
+        name = os.path.basename(e['edition'])
+        if name in inside:
+            die('[%d] THE EDITION`S NAME ALREADY INSIDE' % n)
+        pred = byst.get(stem(e['source']), [None])[0]
+        rows.append((n, e['edition'], len(blob), sha(blob)[:16], pred))
+        if pred:
+            drop.append(pred)
+        extra.append((name, blob))
+    if len(set(drop)) != len(drop):
+        die('TWO EDITIONS TAKE ONE PAPER`S PLACE')
+    left = [f for f in papers_inside if f not in drop]
+    v70 = git(PP, 'show', 'HEAD:%s' % V70)
+    p('b796 -- (R406)(5): THE MAP`S BUILDER IN ITS CHECK MODE OVER THE SEVEN EDITIONS TOGETHER IN THE PLACE OF THE PAPERS INSIDE, '
+      'by tools/b796_builder.py (%s)' % time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()))
+    p()
+    p('### the clone`s committed build_lean_map.py, from its blob at the clone`s HEAD, in its check mode, which writes nothing; the copies')
+    p('### under the scratch folder alone; no paper, clone or kernel edited; the kernels read at their tags by the builder; every REFUSED and')
+    p('### NOTE line kept, and the builder`s verdict line.')
+    p()
+    p('## WHAT WAS RUN ON')
+    p('  the gated clone: HEAD %s on %s, clean %s ; its build_lean_map.py %d bytes, sha256 %s, its blob at HEAD ; papers inside %d' % (
+        cl8, clb, clean, len(bblob), sha(bblob)[:16], len(papers_inside)))
+    p('  the papers` HEAD %s ; %s sha256 %s (the firing control)' % (pp8, V70, sha(v70)[:16]))
+    p()
+    p('## THE SEVEN EDITIONS: n | the edition at the papers` HEAD | bytes | sha256 (the editions bank`s, EQUAL) | the paper inside whose place it takes')
+    for n, ed, nb, s16, pred in rows:
+        p('  [%d] | %s | %d | %s | %s' % (n, ed, nb, s16, pred or 'NONE INSIDE, A NEW ENTRY ((R400)(2)(v))'))
+    p('  taken out %d ; left inside %d (%s) ; put in %d' % (len(drop), len(left), ', '.join(left) or 'none', len(extra)))
+    p()
+
+    def copy_with(tag, more):
+        d = os.path.join(SP, 'b796_builder_%s_%s' % (stamp, tag))
+        os.makedirs(d)
+        k = 0
+        for f in inside:
+            if f not in drop:
+                with open(os.path.join(CLONE, f), 'rb') as a, open(os.path.join(d, f), 'xb') as b:
+                    b.write(a.read())
+                k += 1
+        for nm, text in more:
+            with open(os.path.join(d, nm), 'xb') as fh:
+                fh.write(text)
+        return d, k
+
+    p('## THE RUNS')
+    r1 = run('1 the clone at HEAD as it stands: THE POSITIVE CONTROL', CLONE, builder)
+    d2, k2 = copy_with('2', extra)
+    r2 = run('2 the seven editions put in, %d papers taken out, %d .md files of the clone kept: THE TREATMENT OF (5)' % (len(drop), k2), d2, builder)
+    d3, k3 = copy_with('3', extra + [(os.path.basename(V70), v70)])
+    r3 = run('3 the treatment`s copy with A Place to Stand v7.0 added beside v7.6: THE FIRING CONTROL, ON THE ROW AT :1883 AND ON NO ROW OF AN EDITION', d3, builder)
+    c1 = r1[0] == 0 and not r1[1]
+    c3 = r3[0] != 0 and len(r3[1]) == 1 and ':1883 K3' in r3[1][0] and 'A_Place_to_Stand_v7_0.md' in r3[1][0]
+    held = r2[0] == 0 and not r2[1]
+    names = [os.path.basename(e['edition']) for e in eds]
+    named = sorted(set(nm for l in r2[1] for nm in names if nm in l))
+    p()
+    p('## THE READING')
+    p('  (1) %s ; (3) %s' % ('AS WANTED, REFUSED 0' if c1 else 'NOT AS WANTED', 'AS WANTED, REFUSED 1 AT :1883 K3 OF v7.0, AS AT b780 TO b794' if c3 else 'NOT AS WANTED'))
+    if c1 and c3:
+        p('  (2) %s' % ('THE BUILDER REFUSES NO ROW OF THE SEVEN EDITIONS: THE ACT GOES ON ; (N2) HOLDS' if held else
+                        'THE BUILDER REFUSES %d ROWS, PRINTED WHOLE ABOVE, OF %s: EACH SUCH PAPER DOES NOT GO TO THE AUTHOR AS AN ENTRY ; (N2) DOES NOT HOLD' % (
+                            len(r2[1]), ', '.join(named) or 'NO EDITION BY NAME')))
+        p('  NOTE LINES: (1) %d ; (2) %d ; (3) %d, each printed above' % (len(r1[3]), len(r2[3]), len(r3[3])))
+    else:
+        p('  (2) NOT READ: A CONTROL NOT AS WANTED')
+    p()
+    p('### ### **THE BUILDER IN ITS CHECK MODE OVER THE SEVEN EDITIONS: THE POSITIVE CONTROL %s ; THE FIRING CONTROL %s ; THE SEVEN %s ; '
+      'NOTE LINES %d ; NOTHING WRITTEN BUT THIS BANK.**' % (
+          'AS WANTED' if c1 else 'NOT AS WANTED', 'AS WANTED' if c3 else 'NOT AS WANTED',
+          ('REFUSED 0, THE ACT GOES ON' if held else 'REFUSED %d (%s)' % (len(r2[1]), ', '.join(named))) if (c1 and c3) else 'NOT READ',
+          len(r2[3])))
+    txt = '\n'.join(OUT) + '\n'
+    for bad in ('Users', 'ECHOCH', 'AppData', 'hotmail'):
+        if bad in txt:
+            die('THE BANK WOULD HOLD A HOST FORM')
+    with io.open(BANK, 'x', encoding='utf-8', newline='\n') as fh:
+        fh.write(txt)
+    print('written data/b796_builder_check.txt')
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])
