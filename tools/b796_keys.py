@@ -360,15 +360,15 @@ def run(mode):
             [e['src'] for e in eds] == list(ORDER) and heads == list(ORDER)),
            ('each paper`s keys as its edition line counts them (%s)' % ', '.join('%d/%d' % (per[s], byp[s]['nkeys']) for s in ORDER if s in byp),
             all(s in byp and per[s] == byp[s]['nkeys'] for s in ORDER)),
-           ('each source at the papers` HEAD %s at part 2`s size and sha256, no CR, clean in the tree: %d of 3' % (
-               pp_head[:8], sum(1 for p in papers if p[0]['src_confirmed'] and p[0]['src_clean'])),
+           ('each source at the papers` HEAD %s at part 2`s size and sha256, no CR, clean in the tree: %d of %d' % (
+               pp_head[:8], sum(1 for p in papers if p[0]['src_confirmed'] and p[0]['src_clean']), N_PAPERS),
             all(p[0]['src_confirmed'] and p[0]['src_clean'] for p in papers)),
-           ('each edition`s name absent at HEAD and in the tree: %d of 3' % sum(1 for p in papers if p[0]['edition_absent']),
+           ('each edition`s name absent at HEAD and in the tree: %d of %d' % (sum(1 for p in papers if p[0]['edition_absent']), N_PAPERS),
             all(p[0]['edition_absent'] for p in papers)),
            ('each key found once but those returned under (4)(d): returned under (4)(b) %s' % (
                ', '.join('%s (%s)' % (i, r['source'].split('/')[-1]) for r in res for i in r['returned_b']) or 'none'),
             all(not r['returned_b'] for r in res) and len(res) == N_PAPERS),
-           ('THE COMPOSITIONS WITH EVERY KEY at part 2`s size and sha256: %d of 3' % sum(1 for r in res if r['full_equal']),
+           ('THE COMPOSITIONS WITH EVERY KEY at part 2`s size and sha256: %d of %d' % (sum(1 for r in res if r['full_equal']), N_PAPERS),
             sum(1 for r in res if r['full_equal']) == N_PAPERS),
            ('the files with no version in their names beside the sources (%d), each at the papers` HEAD and clean in the tree, not edited ((4)(f)): %s' % (
                len(KEEP), UNV0), UNV0 == 'CLEAN'),
