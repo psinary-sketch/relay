@@ -82,12 +82,13 @@ CLAUSES = (
     ('(R396)(2)(b)', 'THE LATER PUSHES', 'USED: push-b797-preroot in the relay and the papers, moved forward, nothing deleted ; push-b797-tier1 in the kernel, pushed alone and then to main'),
     ('(R396)(2)(c)', 'THE ARMS FOLLOW THE WORDS', 'USED at step zero: the worklist`s constants set to (R407)`s words ; no amendment row after row 1'),
     ('(R396)(2)(d)', 'PROBE OUTPUT OUTSIDE THE TRACKED TREE', 'USED: the seat`s readers and makers in the scratch folder, the runs` artifacts under RUNS on the data volume'),
-    ('(R396)(2)(e)', 'BANKS PUSHED, THE PUSH CHECK READ BEFORE EACH PUSH', 'USED: the push check read before each push ; it refused twice with nothing pushed, a step row uncommitted (events (17), (31))'),
+    ('(R396)(2)(e)', 'BANKS PUSHED, THE PUSH CHECK READ BEFORE EACH PUSH', 'USED: the push check read before each push ; it refused twice with nothing pushed, a step row uncommitted (events (17), (33))'),
     ('(R396)(2)(f)', 'A ROW AFTER THE SEAL IN THE COUNTER`S FORM', 'a record close takes no seal ; every row of the events and defects banks carries its actor and tag'),
-    ('(R396)(2)(g)', 'THE DEFAULT AT A REFUSAL OF THE CLOSE', 'NOT USED: no tool of the close refused to this page'),
+    ('(R396)(2)(g)', 'THE DEFAULT AT A REFUSAL OF THE CLOSE', 'NOT USED: the root route refused once, NO ROOT, the kernel`s local main behind its remote, nothing written (defect (i)) ; '
+     'mended by the standing `ff main` and run again, no question'),
     ('(R396)(2)(h)', 'THE HOST`S RESTART FLAG', 'USED at every commit: the flag read, clear at each'),
-    ('(R397)(2)(l)', 'THE PAPERS` COMMITS', 'USED: papers 02f9f1dc, pushed and read back, the step row committed before the push (after one refusal, events (31))'),
-    ('(R397)(2)(m)', 'THE CHAIN READ FIRST AFTER A SUMMARY', 'KEPT at boundaries :4616 and :5477 ; BROKEN at :6343 and :7426 (data/b797_defects.txt (f), (g)) ; the restatement made after the chain read'),
+    ('(R397)(2)(l)', 'THE PAPERS` COMMITS', 'USED: papers 02f9f1dc, pushed and read back, the step row committed before the push (after one refusal, events (33))'),
+    ('(R397)(2)(m)', 'THE CHAIN READ FIRST AFTER A SUMMARY', 'KEPT at boundaries :4616, :5477 and :8481 ; BROKEN at :6343 and :7426 (data/b797_defects.txt (f), (g)) ; the restatement made after the chain read'),
     ('(R399)(2)(p)', 'THE AMENDMENT ROWS FIRST', 'USED at step 2 (relay 709d7f47), straight after the opening row'),
     ('(R399)(2)(r)', 'PROBE OUTPUT OUT OF THE TRACKED TREE', 'USED: as (R396)(2)(d) above'),
     ('(R399)(2)(s)', 'THE CHAIN READ FIRST, THE OPENING LINE OF THE PROGRESS NOTE', 'KEPT AND BROKEN as (R397)(2)(m) above'),
@@ -97,7 +98,7 @@ CLAUSES = (
     ('(R401)(2)(z)', 'AFTER A SUMMARY THE CHAIN READ IS THE NEXT CALL', 'KEPT AND BROKEN as (R397)(2)(m) above'),
     ('(R401)(2)(aa)', 'NO LINE QUOTED THAT HOLDS A ZERO`S FIGURE', 'KEPT: nothing computed at a zero ; this page screened for the figures'),
     ('(R402)(2)(ac)', '[U3] AND THE EIGHT LETTERS', 'USED: carried unchanged ; [U3] not met at a step ; no letter withdrawn, no pushed row rewritten'),
-    ('(R403)(2)(ae)', 'THE CONTINUATION AFTER A STOP', 'NOT USED: no stop ; the four summaries of the session were no stop'),
+    ('(R403)(2)(ae)', 'THE CONTINUATION AFTER A STOP', 'NOT USED: no stop ; the five summaries met in this act were no stop'),
     ('(R403)(2)(af)', 'EACH PART BANKED AND PUSHED BEFORE THE NEXT', 'USED: as (R407)(2)(aj) below'),
     ('(R404)(2)(t)', 'THE DELETE, NAMED', 'NOT USED: no branch deleted ; the act`s kernel branch stands'),
     ('(R405)(2)(ah)', 'STEP ZERO WHOLE', 'USED: the step-zero banks committed at ea1bf126 and pushed at ce39039c, before component 1'),
@@ -113,7 +114,7 @@ DEFAULTS = (
     ('a dispatch late at that hour', 'read and printed, no tag on it', 'NOT USED: each of the four returned and was read before the next began'),
     ('a stop of any kind', '(2)(ae), no question', 'NOT USED: no stop'),
     ('a doubt the composer cannot carry', 'the clause as written, the doubt an event', 'NOT USED: none met'),
-    ('a refusal of the close', '(R396)(2)(g)', 'NOT USED'),
+    ('a refusal of the close', '(R396)(2)(g)', 'NOT USED: the root route`s one refusal mended by the standing route (defect (i))'),
     ('a NOT CLEAR naming [U3] alone', 'the record close`s words, an event, no question', 'NOT USED: the card`s NOT CLEAR at step zero named its ritual, not [U3] (events (5))'),
     ('a definition of Family.lean carrying no target', '(4)(f), no question', 'NOT USED: every target stated over Family.lean as it stands'),
 )
@@ -128,7 +129,7 @@ LEFT = (
     'To the author`s word: which papers and which kernels deposit, and when, each a decision of its own ([W4]) ; v0.52 deposits nothing at this act ((14)).',
     'To later Lean acts: the seven acts of the plan after this one ; the prints of W-ORD-PRINTS-TWELVE-KERNELS ; W-ORD-DETECTION-DUAL.',
     'To the next act that edits tools: [U3] and the eight letters ; the scan`s line on the contribution statement ; the card`s ritual reader ; the keys tool`s foot ; '
-    'b791`s prints reader, which reads an axioms line wrapped by Lean as absent (mended at b797 in its own copy, data/b797_defects.txt).',
+    'b791`s prints reader, which reads an axioms line wrapped by Lean as absent (mended at b797 in its own copy, data/b797_events.txt (32)).',
 )
 
 
@@ -290,7 +291,7 @@ def closing(mode):
     G += ['  THE DEFINITIONS OF Family.lean THE TARGETS ARE STATED OVER, AS THEY STAND AT v0.51 (Family.lean equal at %s, data/b797_files_differ.txt): %s' % (
               TAG_AT, ' ; '.join(FAMILY_DEFS)),
           '  THE LINES: %d in six new files, beside the plan`s 756 ; THE DISPATCHES: %d, beside the plan`s three to six' % (tlines, len(sends)),
-          '  THE TAG: CUT, %s at %s, its object %s, main fast-forwarded from %s and read back, peeled equal at the clone and the remote (data/b797_axiom_prints.txt) ; no tag moved'
+          '  THE TAG: CUT, %s at %s, its object %s, main fast-forwarded from %s and read back, peeled equal at the clone and the remote (data/b797_axiom_prints.txt) ; the clone`s own main fast-forwarded to it before the root (events (37)) ; no tag moved'
           % (TAG, TAG_AT, TAG_OBJ, BASE),
           '  THE FILES DIFFERING FROM v0.51: ' + C.foot('b797_files_differ.txt').replace('### ### ', '') if C.foot('b797_files_differ.txt') not in ('ABSENT', 'NO VERDICT LINE')
           else '  THE FILES DIFFERING FROM v0.51: ' + ' | '.join(l.strip() for l in lines_of('b797_files_differ.txt') if l.startswith('## THE COUNT') or l.startswith('## THE VERDICT'))]
