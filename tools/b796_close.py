@@ -105,7 +105,8 @@ CLAUSES = (
 DEFAULTS = (
     ('the root`s answer not ready at the closing', 'the recommended option', 'READ BELOW, at (14)'),
     ('the papers` captures', 'staged after a masked read', 'USED: each papers, relay and gated capture read masked before staging, host forms 0'),
-    ('over the ceiling', 'the order of (3)(c)', 'NOT USED AS A CARRY: the editions written by 07:16Z and pushed by 07:22Z, every gate read begun by 07:45Z, the close begun before 10:46:01Z'),
+    ('over the ceiling', 'the order of (3)(c)', 'NOT USED AS A CARRY: the editions written by 07:16Z and pushed by 07:22Z, every gate read begun by 07:45Z, the close begun at 08:06:42Z before 10:46:01Z ; '
+     'the ceiling passed at 11:03:25Z during the root`s wait, no paper left for (3)(c) to carry (data/b796_events.txt (35))'),
     ('a stop of any kind', '(2)(ae), no question', 'NOT USED: no stop'),
     ('a doubt the composer cannot carry', 'the clause as written, the doubt an event', 'USED: (6)(b)(vii) read at gates 2 to 6 for a paper put to this act`s gate and not yet entered, its predecessor inside (data/b796_events.txt)'),
     ('a refusal of the close', '(R396)(2)(g)', 'NOT USED'),
@@ -239,6 +240,7 @@ def closing(mode):
     df = tagged(('b796_defects.txt', 'b796_events_postseal.txt'), r'^    (?:DEFECT )?\(([a-z]+)\) ')
     rootw = [w for w in W if w['header'] == ROOT_HEADER]
     rans = rootw[-1]['answer'] if rootw else None
+    rw = rootw[-1] if rootw else None
     asked = [a for a in A if a['headers']]
     qasked = [a for a in asked if ROOT_HEADER not in a['headers']]
     bad_rows = [(b['repo'], c[:8], s) for b in backs for c, s in b['rows'] if s not in ('AT THE REMOTE MAIN', 'AN ANCESTOR OF THE REMOTE MAIN')]
@@ -261,7 +263,12 @@ def closing(mode):
          '### THE HOURS: run %.2f ; paused 0.00 (no pause asked) ; the editions written by 07:16Z (hour 0.21) and pushed by 07:22Z (hour 0.31) ; the last gate begun at 07:45Z (hour 0.70) ;'
          % C.hours(OPENING, now),
          '### no question before the root ; the close begun at %s (hour %.2f), the commit that added the close tools, before any run of them ; the close`s hour %s.' % (
-             begun, C.hours(OPENING, begun), 'KEPT' if C.ts(begun) <= C.ts(CLOSE_BY) else 'PASSED'), '',
+             begun, C.hours(OPENING, begun), 'KEPT' if C.ts(begun) <= C.ts(CLOSE_BY) else 'PASSED'),
+         '### THE ROOT`S WAIT, counted inside the ceiling by (3)(a): %s ; the ceiling`s end %s %s.' % (
+             ('asked %s (hour %.2f), answered %s (hour %.2f), %.0f s (%.2f h)' % (rw['ask'], C.hours(OPENING, rw['ask']), rw['end'], C.hours(OPENING, rw['end']), rw['wait'], rw['wait'] / 3600.0))
+             if rw and rw['ask'] and rw['end'] else 'NOT ANSWERED', CEILING_END,
+             ('PASSED DURING THE ROOT`S WAIT, no pause asked and no stop ; every part banked and pushed before it, no paper for (3)(c) to carry (data/b796_events.txt (35))'
+              if rw and rw['end'] and C.ts(rw['end']) > C.ts(CEILING_END) else ('PASSED' if C.ts(now) > C.ts(CEILING_END) else 'NOT PASSED'))), '',
          '## (1) b795 AT ITS WEIGHT AND THE CORRIGENDUM (data/b796_corrigendum.txt)', '  ' + C.foot('b796_corrigendum.txt'),
          '  the lines (ds) to (dw) entered in this act`s corrigendum bank with the seat`s read beneath each, with corrigenda row (113) ; open to the author`s strike', '',
          '## THE COUNT OF (10), ONE DISPOSITION EACH, NONE SILENT',
@@ -327,8 +334,9 @@ def closing(mode):
     G += ['  ' + x for x in LEFT]
     G += ['', '## THE ROOT ((14))', '  the root`s answer: "%s"' % (rans or 'NOT READY: the recommended option by (11)'), '  the act root: ' + act_root(), '',
           '### ### **b796 CLOSED AS A RECORD CLOSE: EDITIONS 7 BY 28 KEYS, EACH AT PART 2`S DIGEST ; CHECK (5) REFUSED 0 ; GATES 7 READ, ITEMS %d ; '
-          'b795`S ITEM AND TWO GRADES CLOSED %d, CARRIED %d ; ROWS OF (4)(c) 7 ; ENTERED %d OF 7 (%d WITHOUT A QUESTION), CARRIED %d ; LEDGER LINES 3 ; QUESTIONS %d ; THE PAGE AT HOUR %.2f OF 4.**'
-          % (sum(v or 0 for v in gi.values()), nclosed, len(B795_ITEMS) - nclosed, len(en), sum(1 for k in NOQ if k in en), 7 - len(en), nq, C.hours(OPENING, now))]
+          'b795`S ITEM AND TWO GRADES CLOSED %d, CARRIED %d ; ROWS OF (4)(c) 7 ; ENTERED %d OF 7 (%d WITHOUT A QUESTION), CARRIED %d ; LEDGER LINES 3 ; QUESTIONS %d ; THE PAGE AT HOUR %.2f OF 4%s.**'
+          % (sum(v or 0 for v in gi.values()), nclosed, len(B795_ITEMS) - nclosed, len(en), sum(1 for k in NOQ if k in en), 7 - len(en), nq, C.hours(OPENING, now),
+             ', THE CEILING PASSED DURING THE ROOT`S WAIT' if C.ts(now) > C.ts(CEILING_END) else '')]
     text = NL.join(G) + NL
     k, h, p = C.id_kinds(text)
     if k or h or p or C.path_forms(text) or C.ZERO_RX.search(text):
