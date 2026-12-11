@@ -29,3 +29,35 @@ b797 -- THE CONTROLS OF tools/b797_controls.py, appended by its control --bank
   AS WANTED a held read lets the run be read again, a plain read does not -- None
   AS WANTED a targets file standing is not written over: the next takes _2, then _3 -- ['b797_targets_ef_ffffffff.json', 'b797_targets_ef_ffffffff_2.json', 'b797_targets_ef_ffffffff_3.json']
 ### ### **THE CONTROLS: CASES 27 ; AS WANTED 27.**
+
+## THE CONTROLS OF tools/b797_controls.py (2026-12-11T15:28:12Z)
+  AS WANTED clean: the first dispatch, lattice in EF with the restore on -- None
+  AS WANTED refused: an item not ordered -- an item (R407) does not order: 'row99' (cont | control | lattice | prints | realaxis | theta)
+  AS WANTED refused: an item of b791 not ordered here -- an item (R407) does not order: 'family' (cont | control | lattice | prints | realaxis | theta)
+  AS WANTED refused: group 4 first sent past its hour 6, before the delivery`s -- the first dispatch of realaxis at 2026-12-11T21:00:00Z, past the hour 2026-12-11T20:36:42Z by which that part is begun ((R407)(3)(c))
+  AS WANTED refused: a joined item naming a part twice -- a joined item naming a part twice: 'lattice+lattice'
+  AS WANTED refused: the restore missing in EF -- the input restore None where SIDE-explicit-formula`s workflow carries it
+  AS WANTED refused: free memory under the hold -- free 2000 MB under the hold 2560
+  AS WANTED refused: a volume under the floor -- the volume C:/ under the floor 5000 MB
+  AS WANTED refused: past the cap -- dispatch 9 past the act`s 8 ((R407)(3))
+  AS WANTED refused: a number rowed already -- dispatch 1 rowed already
+  AS WANTED refused: not the next in the series -- dispatch 3 is not the next in the series (1 rowed)
+  AS WANTED refused: the kernel`s last run unread -- dispatch 1 (run 101) in SIDE-explicit-formula not yet read: one run read before the next is sent in a kernel
+  AS WANTED refused: a first dispatch past the hour -- the first dispatch of prints at 2026-12-11T22:00:00Z, past the hour 2026-12-11T21:30:42Z by which that part is begun ((R407)(3)(c))
+  AS WANTED refused: a joined item with a part not begun, past the hour -- the first dispatch of prints at 2026-12-11T22:00:00Z, past the hour 2026-12-11T21:30:42Z by which that part is begun ((R407)(3)(c))
+  AS WANTED refused: a kernel key not of the act (SK) -- ### NOT A KERNEL OF THIS ACT: 'SK' (EF)
+  AS WANTED clean: a begun item after the hour -- None
+  AS WANTED clean: group 2 first sent at 21:00Z, past group 4`s hour and before its own -- None
+  AS WANTED the row before the send: read clean where it names the send -- None
+  AS WANTED the row before the send: refused where none stands, where the commit, the branch, the targets or the item differ, and where two stand -- ['no row before the send for dispatch 2 committed at', "the row before the send for dispatch 2 names sha '", 'the row before the send for dispatch 2 names at_re', 'no row before the send for dispatch 2 committed at', 'the row before the send for dispatch 2 names targe', 'the row before the send for dispatch 2 names item ']
+  AS WANTED clean: a joined item of one kernel, each part once -- None
+  AS WANTED the commit the remote tip of the branch: read clean, and refused at another branch`s tip -- the commit aaaaaaaa is not the remote tip of main (push it by tools/push_gated.sh --branch first)
+  AS WANTED the act`s names: those printed and not at the base -- ['A.x', 'C.z']
+  AS WANTED a target that is no module of the tree refused -- ['SIDEExplicitFormula.Nope: no file SIDEExplicitFormula/Nope.lean in the tree']
+  AS WANTED each item`s clause line read in its committed bank -- [('cont', 17), ('control', 17), ('lattice', 17), ('prints', 19), ('realaxis', 17), ('theta', 17)]
+  AS WANTED a startup failure read NOT STARTED, and a run that succeeded or is queued not read so -- NOT STARTED
+  AS WANTED a cancelled run with no artifact read CANCELLED, NO ARTIFACT, a failed one not -- CANCELLED, NO ARTIFACT
+  AS WANTED a run queued 45 minutes with no job read HELD, one queued 10 minutes or holding a job not -- HELD IN GITHUB`S QUEUE, NO JOB
+  AS WANTED a held read lets the run be read again, a plain read does not -- None
+  AS WANTED a targets file standing is not written over: the next takes _2, then _3 -- ['b797_targets_ef_ffffffff.json', 'b797_targets_ef_ffffffff_2.json', 'b797_targets_ef_ffffffff_3.json']
+### ### **THE CONTROLS: CASES 29 ; AS WANTED 29.**
