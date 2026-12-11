@@ -81,23 +81,23 @@ CLAUSES = (
     ('(R396)(2)(b)', 'THE LATER PUSHES', 'USED: push-b794-preroot in the relay and the papers, push-b794-safe in the gated clone, each moved forward, nothing deleted'),
     ('(R396)(2)(c)', 'THE ARMS FOLLOW THE WORDS', 'USED at step zero: the worklist`s arms set to (R404)`s words ; no amendment row after row 1'),
     ('(R396)(2)(d)', 'PROBE OUTPUT OUTSIDE THE TRACKED TREE', 'USED: the seat`s readers in the scratch folder wrote nothing to a tree but their named banks'),
-    ('(R396)(2)(e)', 'BANKS PUSHED, THE PUSH CHECK READ BEFORE EACH PUSH', 'USED: the push check read CLEAR before each push ; a record close takes no lock'),
+    ('(R396)(2)(e)', 'BANKS PUSHED, THE PUSH CHECK READ BEFORE EACH PUSH', 'USED: the push check read before each push, CLEAR at each but one: the relay push of 03:08:13Z refused for a pushed bank rewritten, mended and pushed at 03:10:02Z (events (41)) ; a record close takes no lock'),
     ('(R396)(2)(f)', 'A ROW AFTER THE SEAL IN THE COUNTER`S FORM', 'a record close takes no seal ; every row of the events and defects banks carries its actor and tag'),
     ('(R396)(2)(g)', 'THE DEFAULT AT A REFUSAL OF THE CLOSE', 'NOT USED: no tool of the close refused to this page'),
-    ('(R396)(2)(h)', 'THE HOST`S RESTART FLAG', 'USED at every commit: the flag read, never set, no restart (scratch flagnow792.py)'),
+    ('(R396)(2)(h)', 'THE HOST`S RESTART FLAG', 'USED at every commit: the flag read ; read SET at 02:11:46Z, 02:12:03Z and 02:17:05Z, the act stopped at the commit boundary after relay d4c6fbe1 before the root ; read clear in the new session at 03:03Z (events (36), (38))'),
     ('(R397)(2)(l)', 'THE PAPERS` COMMITS', 'USED: papers 59415548, 8c1b7120 and d003355e, each pushed and read back, the step row committed before each push'),
     ('(R397)(2)(m)', 'THE CHAIN READ FIRST AFTER A SUMMARY', 'BROKEN at the summaries named in data/b794_defects.txt ; the restatement made after each'),
     ('(R399)(2)(p)', 'THE AMENDMENT ROWS FIRST', 'USED at step 2 (relay 3d9c8d72), straight after the opening row'),
     ('(R399)(2)(r)', 'PROBE OUTPUT OUT OF THE TRACKED TREE', 'USED: as (R396)(2)(d) above'),
     ('(R399)(2)(s)', 'THE CHAIN READ FIRST, THE OPENING LINE OF THE PROGRESS NOTE', 'BROKEN as (R397)(2)(m) above ; the progress note opens with the chain read`s command'),
     ('(R400)(2)(v)', 'A PAPER WITH NO PREDECESSOR INSIDE', 'USED at (6)(a): The Exclusion Argument and the Alpöge paper each put to the gate whole, each added on the author`s answer'),
-    ('(R401)(2)(w)', 'A REPAIR IS A FORWARD COMMIT', 'USED: tools/b794_prints.py mended at c33964c7 and tools/b794_safe.py at 931f5eb9, each before its next run'),
+    ('(R401)(2)(w)', 'A REPAIR IS A FORWARD COMMIT', 'USED: tools/b794_prints.py mended at c33964c7, tools/b794_safe.py at 931f5eb9 and this close tool after its dry of 03:20Z, each before its next run'),
     ('(R401)(2)(x)', 'A QUESTION THROUGH THE COMPOSER ALONE', 'USED: data/b794_put_1.json and the root`s, each put as banked'),
     ('(R401)(2)(y)', 'A TOOL`S SENTENCES SET AGAINST THEIR BANKS AT ITS DRY RUN', 'BROKEN ONCE: the first build of tools/b794_safe.py changed ARITY`s embedded line, caught by its own controls (23 of 25) before any entry'),
     ('(R401)(2)(z)', 'AFTER A SUMMARY THE CHAIN READ IS THE NEXT CALL', 'BROKEN as (R397)(2)(m) above'),
     ('(R401)(2)(aa)', 'NO LINE QUOTED THAT HOLDS A ZERO`S FIGURE', 'KEPT: no read or report of the act quotes one ; this page screened for the figures'),
     ('(R402)(2)(ac)', '[U3] AND THE EIGHT LETTERS', 'USED: carried unchanged ; [U3] not met at a step ; no letter withdrawn, no pushed row rewritten'),
-    ('(R403)(2)(ae)', 'THE CONTINUATION AFTER A STOP', 'NOT USED: no stop ; the act ran in one session (eacd15c7) ; the author`s pause of 18:57Z to 00:59Z was a word, not a stop'),
+    ('(R403)(2)(ae)', 'THE CONTINUATION AFTER A STOP', 'USED: the stop on the restart flag at 02:17Z ; the author`s word of 03:01:18Z continued the act in session 2d37d9db at the step after the last committed row (events (36), (37)) ; the author`s pause of 18:57Z to 00:59Z was a word, not a stop'),
     ('(R403)(2)(af)', 'EACH PART BANKED AND PUSHED BEFORE THE NEXT', 'USED: the editions (steps 5 to 9), each check of (5) (steps 11, 12, 14), each gate read (steps 17 to 37), each entry'),
     ('(R404)(2)(t)', 'THE DELETE, NAMED', 'NOT USED: no branch deleted ; the stage branches moved forward by the one-call tool and the entry tool'),
     ('(R404)(2)(u)', 'THE TOOLS OF b790 AND b792', 'USED: the keys, registry, builder, prints, gate, reference, entry, ledger-lines, waiting-items, remote-heads and close tools under this act`s name, each committed before its run'),
@@ -108,7 +108,7 @@ DEFAULTS = (
     ('the papers` captures', 'staged after a masked read', 'USED: each papers and gated capture read masked, host forms 0, before its add'),
     ('over the ceiling', 'the order of (3)(c)', 'NOT USED AS A CARRY: every gate read begun by 18:08Z, before hour 5 ; the ceiling passed at 00:33:30Z during the author`s pause, '
      'the entries and the close made after it on the author`s words "Go on" (data/b794_events.txt)'),
-    ('a stop of any kind', '(2)(ae), no question', 'NOT USED: no stop'),
+    ('a stop of any kind', '(2)(ae), no question', 'USED: the stop on the restart flag at 02:17Z, no question put ; continued on the author`s word (events (36), (37))'),
     ('a doubt the composer cannot carry', 'the clause as written, the doubt an event', 'USED: (6)(f)`s closing line for [K7], whose stage-two parts the seat did not read, written as read (data/b794_events.txt)'),
     ('a refusal of the close', '(R396)(2)(g)', 'NOT USED'),
     ('a NOT CLEAR naming [U3] alone', 'the record close`s words, an event, no question', 'NOT USED: none read'),
@@ -240,7 +240,7 @@ def closing(mode):
     sc = C.foot(SCANS + '.txt')
     rh = C.foot('b794_remote_heads.txt')
     ev = tagged(('b794_events.txt', 'b794_events_postseal.txt'), r'^    \((\d+)\) ')
-    df = tagged(('b794_defects.txt', 'b794_events_postseal.txt'), r'^    \(([a-z]+)\) ')
+    df = tagged(('b794_defects.txt', 'b794_events_postseal.txt'), r'^    (?:DEFECT )?\(([a-z]+)\) ')   # after the root the rows read "DEFECT (l)" (events (39), (41))
     rootw = [w for w in W if w['header'] == ROOT_HEADER]
     rans = rootw[-1]['answer'] if rootw else None
     asked = [a for a in A if a['headers']]
