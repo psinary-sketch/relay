@@ -385,7 +385,7 @@ def run(mode):
         '### each paper in (4)`s order: the source at HEAD by its blob, its size and sha256; the composition`s beside part 2`s expected; the',
         '### keys returned; no line of a paper printed. (N1): each composition`s digest equal to part 2`s with no key returned.',
         '### THE READING: b776`s reading %d carried (its lineage at tools/b776_keys.py); part 2 of (R405) uses no INSERT-AFTER, so it is not' % READING,
-        '### tested here. A version in any number of parts, dated 2026-12-10, the new above the old. (4)(c): no key changes a file, a line or a grade of a row.', '']
+        '### tested here. A version in any number of parts, dated %s, the new above the old. (4)(c): no key changes a file or a line of a row`s pin; AL-H1 sets one grade by hand.' % DATE, '']
     for r, _cb, _s in papers:
         W.append('## %s -> %s' % (r['source'], r['edition']))
         W.append('  the source: %s bytes, sha256 %s, %s lines ; confirmed %s, clean %s ; the edition`s name absent %s' % (
