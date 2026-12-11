@@ -1,0 +1,418 @@
+{
+ "act": "b798",
+ "block_keys": [
+  "act",
+  "kind",
+  "close",
+  "ceiling_hours",
+  "last_slice_begun_by_hour",
+  "paper_served",
+  "clauses",
+  "expectations",
+  "defaults",
+  "texts",
+  "root_question"
+ ],
+ "rows": [
+  {
+   "arm": "BLOCK",
+   "item": "act",
+   "state": "OK",
+   "detail": "block 'b798' ; asked 'b798' ; the ACT line 'b798'"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "ceiling_hours",
+   "state": "OK",
+   "detail": "block '8' ; (3)`s THE CEILING '8'"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "last_slice_begun_by_hour",
+   "state": "OK",
+   "detail": "block '5' ; (3)`s begun by hour '5'"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "paper_served",
+   "state": "OK",
+   "detail": "block 'The Control at Discriminant −23' ; THE PAPER THIS ACT SERVES 'The Control at Discriminant −23'"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (1) corrigendum",
+   "state": "OK",
+   "detail": "(1) b797 AT ITS WEIGHT, AND THE CORRIGENDUM. By its closing (data/b797"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (2) place",
+   "state": "OK",
+   "detail": "(2) THE ACT'S PLACE. By the author's answer at b797's root ([W1]) this"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (3) price",
+   "state": "OK",
+   "detail": "(3) STEP ZERO, THE PRICE AND THE CEILING. The amendment rows of (2), t"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (4) the build",
+   "state": "OK",
+   "detail": "(4) THE BUILD, by block [T], in three groups, each in new files, each "
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (5) the tag and the prints",
+   "state": "OK",
+   "detail": "(5) THE TAG AND THE PRINTS. Where the group of (4)(b) has compiled, wi"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (6) the sentence for each outcome",
+   "state": "OK",
+   "detail": "(6) THE SENTENCE FOR EACH OUTCOME, by [T](7), entered in the order's l"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (7) ledger line",
+   "state": "OK",
+   "detail": "(7) THE LEDGER LINE, a text of block [O], appended to OPEN_TRAILS, no "
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (8) the author's words",
+   "state": "OK",
+   "detail": "(8) THE AUTHOR'S WORDS of block [W] are banked as data/b798_author_wor"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (9) count",
+   "state": "OK",
+   "detail": "(9) THE COUNT, printed by the closing, one disposition for each, none "
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (10) defaults",
+   "state": "OK",
+   "detail": "(10) THE DEFAULTS. Where the root's answer is not ready at the closing"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (11) left to the acts after",
+   "state": "OK",
+   "detail": "(11) WHAT THIS ACT LEAVES TO THE ACTS AFTER, each named by one line of"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (12) block",
+   "state": "OK",
+   "detail": "(12) THE BLOCK, for the intake; its keys are the seat's to rename."
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (13) root",
+   "state": "OK",
+   "detail": "(13) THIS ACT'S ROOT. The root's prompt put once, one question: the bu"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (14) holds",
+   "state": "OK",
+   "detail": "(14) THE DRAFT stands at no version, and none is made at this act. Not"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "expectations",
+   "state": "OK",
+   "detail": "block N1 N2 N3 N4 N5 ; the ferry N1 N2 N3 N4 N5"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "default root_not_ready",
+   "state": "READ",
+   "detail": "root_not_ready=recommended"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "default papers_captures",
+   "state": "READ",
+   "detail": "papers_captures=stage_after_masked_read"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "default price_over_ceiling",
+   "state": "READ",
+   "detail": "price_over_ceiling=stop_building_at_the_hour_the_close_must_begin_and_deliver_the_last_green_commit"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "default dispatch_late",
+   "state": "READ",
+   "detail": "dispatch_late=read_and_print_the_result_with_no_tag"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "default stop_of_any_kind",
+   "state": "READ",
+   "detail": "stop_of_any_kind=clause_2ae_and_no_question"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "default close_refusal",
+   "state": "READ",
+   "detail": "close_refusal=R396_clause_2g"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "default u3_not_clear",
+   "state": "READ",
+   "detail": "u3_not_clear=event_and_carry_no_question"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "default definition_does_not_carry_a_target",
+   "state": "READ",
+   "detail": "definition_does_not_carry_a_target=stop_the_group_and_carry_it_to_the_navigator"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "text [C]",
+   "state": "OK",
+   "detail": "its head \"THE CORRIGENDUM, for data/b798_texts.txt and the act's corri\" ; closed True ; the file b798_texts.txt named in it True"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "text [O]",
+   "state": "OK",
+   "detail": "its head \"THE ORDER'S LINE, for data/b798_texts.txt: one line of OPEN_\" ; closed True ; the file b798_texts.txt named in it True"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "text [T]",
+   "state": "OK",
+   "detail": "its head 'THE TARGETS, for data/b798_texts.txt: what each group is to ' ; closed True ; the file b798_texts.txt named in it True"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "text [W]",
+   "state": "OK",
+   "detail": "its head \"THE AUTHOR'S WORDS, for data/b798_texts.txt, each with its t\" ; closed True ; the file b798_texts.txt named in it True"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "root_question",
+   "state": "OK",
+   "detail": "the root clause (13) ; parts 4 ; not in it NONE"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "close",
+   "state": "READ",
+   "detail": "a key no tool of this intake matches: 'RECORD'"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "kind",
+   "state": "READ",
+   "detail": "THE BUILD'S SECOND ACT T1-b IN ONE KERNEL, THREE GROUPS OF NEW LEAN FILES, ONE TARGET STATEMENT, A TAG WHERE IT COMPILES, ONE LEDGER LINE, NO PAPER WRITTEN, NO COMPUTATION, A RECORD CLOSE"
+  },
+  {
+   "arm": "HOLDS",
+   "item": "the holds clause",
+   "state": "OK",
+   "detail": ":50 (14) THE DRAFT stands at no version, and none is made at thi ; the second shape 0"
+  },
+  {
+   "arm": "PLACE",
+   "item": "the place clause",
+   "state": "OK",
+   "detail": ":13 (handoff.py`s PLACE, :61)"
+  },
+  {
+   "arm": "TITLE",
+   "item": "the title",
+   "state": "VACUOUS",
+   "detail": "no composed title (data/b798_findings.json not written before the record): the act`s 11 needles read against nothing"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b797_closing.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b797_defects.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b797_misses.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b797_corrigendum.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b797_events_postseal.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b797_price.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b791_family_plan.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "OPEN_TRAILS.md",
+   "state": "OK",
+   "detail": "PLACE-papers ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b791_family_census.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b791_design_points.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "CLAUDE.md",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b798_ferry.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b798_texts.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b797_hook_refusals.txt",
+   "state": "MISMATCH",
+   "detail": "relay ; NONE"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b798_closing.txt",
+   "state": "OK",
+   "detail": "relay ; THE ACT`S OWN, TO BE WRITTEN"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b797_axiom_prints.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b798_author_words.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b791_texts.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/standing_clauses_v9.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "tools/ferry_scan.py",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "tools/registration_gate.py",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "tools/standing/intake.py",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b797_dispatch_rows.json",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b731_logderiv_plan.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b733_count_plan.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "LINES",
+   "item": "OPEN_TRAILS :20920",
+   "state": "OK",
+   "detail": "the file OPEN_TRAILS.md`s lines 20920"
+  },
+  {
+   "arm": "LINES",
+   "item": "OPEN_TRAILS :20868",
+   "state": "OK",
+   "detail": "the file OPEN_TRAILS.md`s lines 20920"
+  }
+ ],
+ "mismatches": [
+  {
+   "arm": "PATHS",
+   "item": "data/b797_hook_refusals.txt",
+   "state": "MISMATCH",
+   "detail": "relay ; NONE"
+  }
+ ],
+ "vacuous": [
+  {
+   "arm": "TITLE",
+   "item": "the title",
+   "state": "VACUOUS",
+   "detail": "no composed title (data/b798_findings.json not written before the record): the act`s 11 needles read against nothing"
+  }
+ ]
+}
