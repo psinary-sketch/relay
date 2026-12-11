@@ -1,0 +1,202 @@
+b797 -- THE CLOSING PAGE, A RECORD CLOSE ((R407)(2), (R390)(2)), THE ONE CLOSING PAGE OF THE ACT (2026-12-11T16:55:58Z ; tools/b797_close.py closing)
+
+### The ruling (R407), delivered as one file, 31,526 bytes, sha256 7a8d87c141110bda (data/b797_ferry.txt ; its texts data/b797_texts.txt).
+### The opening row relay ab787ec3 at 2026-12-11T14:36:42Z ; the ceiling 8 h with the root`s wait apart, to 22:36:42Z before that wait ; group 4 to begin by 2026-12-11T20:36:42Z ;
+### the delivery to begin by 2026-12-11T21:30:42Z ; this page at 2026-12-11T16:55:58Z, hour 2.32 of the clock, 2.21 with the root`s wait set apart.
+### THE HOURS ((3)(a), (9)): run to the root`s question 2.03 ; paused 0.00 (no pause asked) ; the root`s wait 400 s (0.11 h), asked 2026-12-11T16:38:16.138Z, answered 2026-12-11T16:44:56.502Z, apart ; the build from the branch`s cut 15:16:22Z (hour 0.66) to group 4`s read 16:10:41Z (hour 1.57) ; the delivery begun at 16:13:25Z (hour 1.61) ; the close begun at 2026-12-11T16:30:26Z (hour 1.90), the commit that added the close tools, before any run of them.
+
+## (1) b796 AT ITS WEIGHT AND THE CORRIGENDUM (data/b797_corrigendum.txt)
+  ### ### **b796 AT ITS WEIGHT: THE COUNT EQUAL TO THE BANKS ; THE CORRIGENDUM 2 LINES, (dx) AND (dy), ENTERED AS THE TEXTS GIVE THEM, NOT READ OTHERWISE BY THE BANKS ; OPEN TO THE AUTHOR`S STRIKE.**
+  the lines (dx) and (dy) entered in this act`s corrigendum bank with the seat`s read beneath each, with corrigenda row (114) ; in no ledger of the papers ; open to the author`s strike
+
+## THE COUNT OF (9), ONE DISPOSITION EACH, NONE SILENT
+  THE FOUR GROUPS:
+    (4)(a) GROUP 1, THE LATTICE AND ITS CONVERGENCE: COMPILED at d5b39503, run 48815365834 ; FamLattice.lean ; lines 301
+    (4)(b) GROUP 2, THE THETA INVERSION: COMPILED at 2f71815c, run 48817125512 ; FamTheta.lean ; lines 103
+    (4)(c) GROUP 3, THE CONTINUATION, WITH THE CONTROL OF (4)(e): COMPILED at 63a7aa73, run 48819216387 ; FamFEPair.lean, FamCont.lean, FamControl.lean ; lines 489
+    (4)(d) GROUP 4, THE REAL AXIS BEYOND 1: COMPILED at 1ea46d63, run 48821120438 ; FamRealAxis.lean ; lines 66
+  THE DISPATCHES, 4 of the cap 8 (the plan three to six):
+    dispatch 1, lattice, at d5b39503, run 48815365834, sent 2026-12-11T15:35:57Z: verdict KERNEL, build exit 0, sorry warnings 0, built ref EQUAL, names within the three 2315 of 2318
+    dispatch 2, theta, at 2f71815c, run 48817125512, sent 2026-12-11T15:45:12Z: verdict KERNEL, build exit 0, sorry warnings 0, built ref EQUAL, names within the three 2319 of 2322
+    dispatch 3, cont+control, at 63a7aa73, run 48819216387, sent 2026-12-11T15:56:13Z: verdict KERNEL, build exit 0, sorry warnings 0, built ref EQUAL, names within the three 2355 of 2358
+    dispatch 4, realaxis, at 1ea46d63, run 48821120438, sent 2026-12-11T16:06:11Z: verdict KERNEL, build exit 0, sorry warnings 0, built ref EQUAL, names within the three 2358 of 2361
+  THE FIVE STATEMENTS OF [T](1) TO [T](5):
+    [T](1) COMPILED -- the series of famR Q k over k^s converges for Re s > 1, the field `summable` (Lattice.lean :239 at the control)
+      fam_summable: SIDEExplicitFormula/Schema/ZQ/FamLattice.lean :287, axioms [propext, Classical.choice, Quot.sound]
+      famR_eq_card: SIDEExplicitFormula/Schema/ZQ/FamLattice.lean :162, axioms [propext, Classical.choice, Quot.sound]
+      fam_half_le_qR: SIDEExplicitFormula/Schema/ZQ/FamLattice.lean :65, axioms [propext, Classical.choice, Quot.sound]
+    [T](2) COMPILED -- the theta inversion with 4/((4c - 1)u) (Theta.lean :124 at the control)
+      famThetaU_inversion_c: SIDEExplicitFormula/Schema/ZQ/FamTheta.lean :95, axioms [propext, Classical.choice, Quot.sound]
+      famThetaU_inversion: SIDEExplicitFormula/Schema/ZQ/FamTheta.lean :69, axioms [propext, Classical.choice, Quot.sound]
+    [T](3) COMPILED -- THE ACT`S ONE TARGET: (Q : BinForm) -> Q.a = 1 -> Q.b = 1 -> exists zq, FamContinuation Q zq (Continuation.lean :221 at the control)
+      exists_famContinuation: SIDEExplicitFormula/Schema/ZQ/FamCont.lean :239, axioms [propext, Classical.choice, Quot.sound]
+      famZqFn_continuation: SIDEExplicitFormula/Schema/ZQ/FamCont.lean :228, axioms [propext, Classical.choice, Quot.sound]
+    [T](4) COMPILED -- no zero on the real axis beyond 1 (RealAxis.lean :23 at the control)
+      famZqFn_ne_zero_of_real_one_lt: SIDEExplicitFormula/Schema/ZQ/FamRealAxis.lean :60, axioms [propext, Classical.choice, Quot.sound]
+      famContinuation_ne_zero_of_real_one_lt: SIDEExplicitFormula/Schema/ZQ/FamRealAxis.lean :30, axioms [propext, Classical.choice, Quot.sound]
+      famR_one_pos: SIDEExplicitFormula/Schema/ZQ/FamRealAxis.lean :22, axioms [propext, Classical.choice, Quot.sound]
+    [T](5) COMPILED -- A CONTROL: at (1, 1, 6) the family`s function is the control`s zqFn on Re s > 1 (Continuation.lean :122)
+      famZqFn_control: SIDEExplicitFormula/Schema/ZQ/FamControl.lean :21, axioms [propext, Classical.choice, Quot.sound]
+      famContinuation_control_agrees: SIDEExplicitFormula/Schema/ZQ/FamControl.lean :26, axioms [propext, Classical.choice, Quot.sound]
+  THE DEFINITIONS OF Family.lean THE TARGETS ARE STATED OVER, AS THEY STAND AT v0.51 (Family.lean equal at 1ea46d63, data/b797_files_differ.txt): BinForm (its fields a, b, c and its condition on the discriminant) ; BinForm.eval ; BinForm.disc ; famR ; famZ ; famBase ; FamContinuation (its five fields) ; control ; famZ_control
+  THE LINES: 959 in six new files, beside the plan`s 756 ; THE DISPATCHES: 4, beside the plan`s three to six
+  THE TAG: CUT, v0.52 at 1ea46d63, its object ae2333b8, main fast-forwarded from f2c238aa and read back, peeled equal at the clone and the remote (data/b797_axiom_prints.txt) ; the clone`s own main fast-forwarded to it before the root (events (37)) ; no tag moved
+  THE FILES DIFFERING FROM v0.51: ## THE COUNT: files differing 7 ; new 6, of the act`s list 6 of 6 ; standing at v0.51 and differing 1, the print list or the imports 1 ; refusing the tag 0 ; the new files` lines 959 (the plan 756) ; Family.lean at 1ea46d63 equal to v0.51: YES ; CONTROLS 4 OF 4 AS WANTED | ## THE VERDICT: THE TAG MAY BE CUT AT 1ea46d63 BY (5)
+  THE PRINTS, ONE LINE A NAME (data/b797_axiom_prints.txt, run 48821120438 at 1ea46d63), 72 names, outside the standard three by name: NONE
+    famD [propext, Classical.choice, Quot.sound]
+    famD_pos [propext, Classical.choice, Quot.sound]
+    fam_c_pos [propext, Classical.choice, Quot.sound]
+    famD_eq [propext, Classical.choice, Quot.sound]
+    fam_eval [propext]
+    famQR [propext, Classical.choice, Quot.sound]
+    famQR_eq [propext, Classical.choice, Quot.sound]
+    fam_two_mul_eval_ge [propext, Classical.choice, Quot.sound]
+    fam_half_le_qR [propext, Classical.choice, Quot.sound]
+    fam_eval_nonneg [propext, Classical.choice, Quot.sound]
+    famQR_nonneg [propext, Classical.choice, Quot.sound]
+    famQR_zero [propext, Classical.choice, Quot.sound]
+    fam_one_le_eval [propext, Classical.choice, Quot.sound]
+    fam_one_le_qR [propext, Classical.choice, Quot.sound]
+    famLattice_summable [propext, Classical.choice, Quot.sound]
+    famQN [propext]
+    famQN_cast [propext, Classical.choice, Quot.sound]
+    famBoxF [propext, Classical.choice, Quot.sound]
+    fam_mem_box [propext, Classical.choice, Quot.sound]
+    famSet_eq_boxF [propext, Classical.choice, Quot.sound]
+    famFibre_finite [propext, Classical.choice, Quot.sound]
+    famR_eq_card [propext, Classical.choice, Quot.sound]
+    famR_zero [propext, Classical.choice, Quot.sound]
+    famPreimage_boxF [propext, Classical.choice, Quot.sound]
+    famPreimage_zero [propext, Classical.choice, Quot.sound]
+    famHasSum_fiber [propext, Classical.choice, Quot.sound]
+    famLattice_rpow_summable [propext, Classical.choice, Quot.sound]
+    famR_term_summable [propext, Classical.choice, Quot.sound]
+    fam_summable [propext, Classical.choice, Quot.sound]
+    famThetaU [propext, Classical.choice, Quot.sound]
+    famThetaU_eq [propext, Classical.choice, Quot.sound]
+    famThetaU_inversion [propext, Classical.choice, Quot.sound]
+    famThetaU_inversion_c [propext, Classical.choice, Quot.sound]
+    famCC [propext, Classical.choice, Quot.sound]
+    famSqrtD_pos [propext, Classical.choice, Quot.sound]
+    famCC_pos [propext, Classical.choice, Quot.sound]
+    famCC_sq [propext, Classical.choice, Quot.sound]
+    famThetaC [propext, Classical.choice, Quot.sound]
+    famThetaU_continuousOn [propext, Classical.choice, Quot.sound]
+    famThetaC_continuousOn [propext, Classical.choice, Quot.sound]
+    famThetaU_sub_one [propext, Classical.choice, Quot.sound]
+    famThetaC_decay [propext, Classical.choice, Quot.sound]
+    famThetaC_feq [propext, Classical.choice, Quot.sound]
+    famPair [propext, Classical.choice, Quot.sound]
+    famPair_symm_f_modif [propext, Classical.choice, Quot.sound]
+    famPair_symm_Lambda [propext, Classical.choice, Quot.sound]
+    famPair_Lambda_one_sub [propext, Classical.choice, Quot.sound]
+    famLam [propext, Classical.choice, Quot.sound]
+    famLam_pos [propext, Classical.choice, Quot.sound]
+    fam_pi_mul_cc [propext, Classical.choice, Quot.sound]
+    famBase_eq [propext, Classical.choice, Quot.sound]
+    famBase_ne [propext, Classical.choice, Quot.sound]
+    famBase_cpow_ne [propext, Classical.choice, Quot.sound]
+    famHasSum_theta_sub_one [propext, Classical.choice, Quot.sound]
+    famPair_Lambda_eq_of_re [propext, Classical.choice, Quot.sound]
+    famPair_Lambda_eq [propext, Classical.choice, Quot.sound]
+    famZqFn [propext, Classical.choice, Quot.sound]
+    mul_famZqFn_eq [propext, Classical.choice, Quot.sound]
+    famZqFn_agrees [propext, Classical.choice, Quot.sound]
+    famZqFn_holomorphic [propext, Classical.choice, Quot.sound]
+    famZqFn_functional_equation [propext, Classical.choice, Quot.sound]
+    famThetaFr [propext, Classical.choice, Quot.sound]
+    famF_modif_real [propext, Classical.choice, Quot.sound]
+    famPair_Lambda0_real [propext, Classical.choice, Quot.sound]
+    famZqFn_real [propext, Classical.choice, Quot.sound]
+    famZqFn_continuation [propext, Classical.choice, Quot.sound]
+    exists_famContinuation [propext, Classical.choice, Quot.sound]
+    famZqFn_control [propext, Classical.choice, Quot.sound]
+    famContinuation_control_agrees [propext, Classical.choice, Quot.sound]
+    famR_one_pos [propext, Classical.choice, Quot.sound]
+    famContinuation_ne_zero_of_real_one_lt [propext, Classical.choice, Quot.sound]
+    famZqFn_ne_zero_of_real_one_lt [propext, Classical.choice, Quot.sound]
+  THE SENTENCE OF (6), BY [T](7) FOR THE CASE THE BANKS SHOW (group 3 compiled and the tag cut):
+    "For every c ≥ 1 the zeta function of the form x² + xy + cy² is compiled with its continuation and its functional equation, at SIDE-explicit-formula v0.52; the zeros, the count and the explicit formula are compiled at the control, c = 6, and at no other form."
+  THE ORDER`S LINE OF (7): **WRITTEN: OPEN_TRAILS 20918 TO 20920 LINES, sha256 264bafe69d0c0785 ; TEXTS 1 OF 1.**
+    read back: **READ BACK AT THE REMOTE MAIN 02f9f1dc: 1 OF 1 EQUAL ; THE TIP THE ACT PUSHED YES.**
+    no registry row, no source row and no line of MAP_OF_LEAN written ((7))
+  THE TWO CORRIGENDUM LINES (dx) AND (dy): ENTERED, as (1) above
+  THE FOUR ENTRIES OF [W]: BANKED at data/b797_author_words.txt :3 to :6 by tools/standing/append.py at 14:35:32Z, in the opening row, before any clause resting on one ; none struck
+  THE LEADS OF [T](6):
+    (i) the lower bound Q >= (m^2 + n^2)/2 by (m + n)^2/2 + (c - 1)n^2: CHECKED AND USED: fam_two_mul_eval_ge and fam_half_le_qR
+    (ii) the completed square (m + n/2)^2 + ((4c - 1)/4)n^2 and the even kernel at the shift n/2: CHECKED AND USED: famQR_eq ; famThetaU_eq by ZQ.dbl
+    (iii) famR a count of a set, zero where the set is not finite: each fibre`s finiteness proved before the count is used: CHECKED AND USED: famFibre_finite, famSet_eq_boxF and famR_eq_card, the box |m|, |n| <= 2k for every c
+    (iv) the count at 1: 2 for c >= 2, 6 at c = 1 ; [T](4) needs it not zero: CHECKED AND USED in the part [T](4) needs: famR_one_pos, 1 <= famR Q 1 by the pair (1, 0) ; the counts 2 and 6 NOT COMPILED, no statement needing them
+    (v) the scale 2/sqrt(4c - 1), its square times 4c - 1 equal to 4: CHECKED AND USED: famCC_sq, famThetaC_feq
+  THE LIST OF (3)(d): data/b797_writes_after_lock.txt, banked at step zero ; at a record close it runs from the root commit
+
+## THE CLAUSES OF (2), EACH WITH ITS USE OR NOT USED
+  (R396)(2)(a)   THE FOUR RUNS MOVED TO THE DEPOSIT ACT                         USED at step 2 (relay 709d7f47): amendment row 1 ; data/b797_remote_heads.txt read in the post-push suite`s place
+  (R396)(2)(b)   THE LATER PUSHES                                               USED: push-b797-preroot in the relay and the papers, moved forward, nothing deleted ; push-b797-tier1 in the kernel, pushed alone and then to main
+  (R396)(2)(c)   THE ARMS FOLLOW THE WORDS                                      USED at step zero: the worklist`s constants set to (R407)`s words ; no amendment row after row 1
+  (R396)(2)(d)   PROBE OUTPUT OUTSIDE THE TRACKED TREE                          USED: the seat`s readers and makers in the scratch folder, the runs` artifacts under RUNS on the data volume
+  (R396)(2)(e)   BANKS PUSHED, THE PUSH CHECK READ BEFORE EACH PUSH             USED: the push check read before each push ; it refused twice with nothing pushed, a step row uncommitted (events (17), (33))
+  (R396)(2)(f)   A ROW AFTER THE SEAL IN THE COUNTER`S FORM                     a record close takes no seal ; every row of the events and defects banks carries its actor and tag
+  (R396)(2)(g)   THE DEFAULT AT A REFUSAL OF THE CLOSE                          NOT USED: the root route refused once, NO ROOT, the kernel`s local main behind its remote, nothing written (defect (i)) ; mended by the standing `ff main` and run again, no question
+  (R396)(2)(h)   THE HOST`S RESTART FLAG                                        USED at every commit: the flag read, clear at each
+  (R397)(2)(l)   THE PAPERS` COMMITS                                            USED: papers 02f9f1dc, pushed and read back, the step row committed before the push (after one refusal, events (33))
+  (R397)(2)(m)   THE CHAIN READ FIRST AFTER A SUMMARY                           KEPT at boundaries :4616, :5477 and :8481 ; BROKEN at :6343 and :7426 (data/b797_defects.txt (f), (g)) ; the restatement made after the chain read
+  (R399)(2)(p)   THE AMENDMENT ROWS FIRST                                       USED at step 2 (relay 709d7f47), straight after the opening row
+  (R399)(2)(r)   PROBE OUTPUT OUT OF THE TRACKED TREE                           USED: as (R396)(2)(d) above
+  (R399)(2)(s)   THE CHAIN READ FIRST, THE OPENING LINE OF THE PROGRESS NOTE    KEPT AND BROKEN as (R397)(2)(m) above
+  (R401)(2)(w)   A REPAIR IS A FORWARD COMMIT                                   USED: the price tool at bdf9bd52 ; the dispatch tool at 2c2d93ba ; the prints tool at 8c56b804 ; each before its next run
+  (R401)(2)(x)   A QUESTION THROUGH THE COMPOSER ALONE                          USED at the root alone, put as banked ; no question before it
+  (R401)(2)(y)   A TOOL`S SENTENCES SET AGAINST THEIR BANKS AT ITS DRY RUN      KEPT: the prints tool`s dry read five names absent and held its write until mended ; the ledger tool`s dry 15 of 15 before its write
+  (R401)(2)(z)   AFTER A SUMMARY THE CHAIN READ IS THE NEXT CALL                KEPT AND BROKEN as (R397)(2)(m) above
+  (R401)(2)(aa)  NO LINE QUOTED THAT HOLDS A ZERO`S FIGURE                      KEPT: nothing computed at a zero ; this page screened for the figures
+  (R402)(2)(ac)  [U3] AND THE EIGHT LETTERS                                     USED: carried unchanged ; [U3] not met at a step ; no letter withdrawn, no pushed row rewritten
+  (R403)(2)(ae)  THE CONTINUATION AFTER A STOP                                  NOT USED: no stop ; the five summaries met in this act were no stop
+  (R403)(2)(af)  EACH PART BANKED AND PUSHED BEFORE THE NEXT                    USED: as (R407)(2)(aj) below
+  (R404)(2)(t)   THE DELETE, NAMED                                              NOT USED: no branch deleted ; the act`s kernel branch stands
+  (R405)(2)(ah)  STEP ZERO WHOLE                                                USED: the step-zero banks committed at ea1bf126 and pushed at ce39039c, before component 1
+  (R407)(2)(u)   THE TOOLS OF b791 AND b793                                     USED: the kernel route`s control, the price tool, the dispatch tool (b791`s, mended with b793`s row before the send), the prints and ledger tools, the remote-heads and close tools (b796`s form of b791`s), each under this act`s name and committed before its run ; the address scan`s letter N5
+  (R407)(2)(aj)  THE PARTS BY (2)(af)                                           USED: group 1 pushed at a225946b, group 2 at e97283b9, group 3 at 422fc95a, group 4 at 90a45a2f ; each dispatch`s row committed before its send ; the kernel`s remote read before each kernel commit, push and the tag
+
+## THE DEFAULTS OF (10), EACH AS USED
+  the root`s answer not ready at the closing       -> the recommended option                       READ BELOW, at (13)
+  the papers` captures                             -> staged after a masked read                   USED: the captures print the repository and the account by role ; the scans count host forms over every bank
+  the hour of (3)(b)                               -> the order of (3)(c)                          NOT USED: the four groups compiled by 16:10:41Z (hour 1.57), the delivery begun at 16:13:25Z (hour 1.61), before 21:30:42Z
+  a dispatch late at that hour                     -> read and printed, no tag on it               NOT USED: each of the four returned and was read before the next began
+  a stop of any kind                               -> (2)(ae), no question                         NOT USED: no stop
+  a doubt the composer cannot carry                -> the clause as written, the doubt an event    NOT USED: none met
+  a refusal of the close                           -> (R396)(2)(g)                                 NOT USED: the root route`s one refusal mended by the standing route (defect (i))
+  a NOT CLEAR naming [U3] alone                    -> the record close`s words, an event, no question NOT USED: the card`s NOT CLEAR at step zero named its ritual, not [U3] (events (5))
+  a definition of Family.lean carrying no target   -> (4)(f), no question                          NOT USED: every target stated over Family.lean as it stands
+
+## THE READ-BACKS (each commit of the act against its remote`s main, read once per repository)
+  relay: remote main 7365931c (read) ; commits 50 ; at or under the remote 50 ; step rows 38, each among the commits True
+  PLACE-papers: remote main 02f9f1dc (read) ; commits 1 ; at or under the remote 1 ; step rows 1, each among the commits True
+  SIDE-explicit-formula: remote main 1ea46d63 (read) ; the act`s commits 4 ; at or under the remote 4
+  the gated repository: remote main 6cb5f3f1 ; the act`s commits after 6cb5f3f1: 0 (it takes no file at this act)
+  the remote heads: ### ### **THE REMOTE HEADS: REPOSITORIES 6, READ 6 ; REFS 19 ; EQUAL 19 ; NOT EQUAL 0 ; ABSENT 0 ; UNREAD 0 ; CONTROLS 7 OF 7 AS WANTED ; EACH REMOTE AT THE COMMITS WANTED**
+  the scans: ### ### **THE SCANS: BANKS 49 ; FERRY HITS 0 ; IDENTIFIER KINDS 0 BANKS ; HOST FORMS 0 ; PROFILE NAME 0 ; PROFILE PATHS 0 IN 0 BANKS ; CONTROLS 12 OF 12 AS WANTED ; 79 s ; WRITTEN.**
+
+## THE EVENTS AND DEFECTS
+  events 37 (data/b797_events.txt and the rows after the root) ; defects 9 (data/b797_defects.txt and the rows after the root), lettered a, b, c, d, e, f, g, h, i
+
+## THE NAVIGATOR`S EXPECTATIONS, EACH READ ON ITS OWN
+  (N1) HOLDS -- the theorem of [T](3), exists_famContinuation, in run 48819216387 at 63a7aa73, build exit 0, sorry 0, at hour 1.41 ; a test
+  (N2) HOLDS -- no definition of Family.lean changed and (4)(f) not used: Family.lean equal at 1ea46d63 to v0.51 (data/b797_files_differ.txt) ; a test
+  (N3) HOLDS -- the prints: 72 names, outside the three 0 (data/b797_axiom_prints.txt) ; a test
+  (N4) HOLDS -- the lines 959, inside 500 to 1100 with the plan`s 756 ; the dispatches 4, eight or fewer ; a test
+  (N5) HOLDS TO THIS PAGE -- questions put to the author but the root`s 0 ; commits not at their remote: NONE ; the kernel`s commits not at its remote: NONE ; the scans: ### ### **THE SCANS: BANKS 49 ; FERRY HITS 0 ; IDENTIFIER KINDS 0 BANKS ; HOST FORMS 0 ; PROFILE NAME 0 ; PROFILE PATHS 0 IN 0 BANKS ; CONTROLS 12 OF 12 AS WANTED ; 79 s ; WRITTEN.** ; the profile paths any scan counts stand in the hook`s own bank data/b797_hook_refusals.txt alone, written by the hook, unstaged ; a test
+
+## WHAT (11) LEAVES TO THE ACTS AFTER, EACH CARRIED BY ONE LINE
+  To the build`s next act, on the author`s word at the root: T1-b of the plan, growth, the bound with the half-plane that depends on the form, and the logarithmic derivative, from v0.52 ; no group of this act is left uncompiled.
+  To the navigator`s seat: no definition (4)(f) names ; no name (5) names ; the plan`s price for T1-b beside this act`s measured lines and hours (959 lines, 4 dispatches, the build from the branch`s cut at 15:16:22Z to group 4`s read at 16:10:41Z) ; the counts 2 and 6 of [T](6)(iv), not compiled ; the text of the key P1b after the author`s read ; the read of "independent" pair by pair ; the stage count`s wording after the author`s read.
+  To a later papers act: the sentence of [T](7) where a paper is to take it, The Control at Discriminant −23 by its section on the family, on the author`s word.
+  To each paper`s next edition: its waiting items, and for the eleven papers of (R406)`s [L2] the place of the contribution statement.
+  To the author`s word: which papers and which kernels deposit, and when, each a decision of its own ([W4]) ; v0.52 deposits nothing at this act ((14)).
+  To later Lean acts: the seven acts of the plan after this one ; the prints of W-ORD-PRINTS-TWELVE-KERNELS ; W-ORD-DETECTION-DUAL.
+  To the next act that edits tools: [U3] and the eight letters ; the scan`s line on the contribution statement ; the card`s ritual reader ; the keys tool`s foot ; b791`s prints reader, which reads an axioms line wrapped by Lean as absent (mended at b797 in its own copy, data/b797_events.txt (32)).
+
+## THE ROOT ((13))
+  the root`s answer: "The build's next act, T1-b (Recommended)"
+  the act root: b797 5a39e0aa69cffcb5ec4eeacad244633eec42aba3a22edeed6f79e26b8edc82d0 c577b53ac6561f7de1719a6b9a01eda45acab791c108dbf7b15713d4d93bb596
+
+### ### **b797 CLOSED AS A RECORD CLOSE: GROUPS 4 OF 4 COMPILED ; THE TARGET exists_famContinuation COMPILED ; THE CONTROL COMPILED ; DISPATCHES 4 ; LINES 959 ; THE TAG v0.52 AT 1ea46d63 ; PRINTS 72, OUTSIDE THE THREE 0 ; THE ORDER`S LINE 1 ; QUESTIONS BUT THE ROOT`S 0 ; THE PAGE AT HOUR 2.21 OF 8 WITH THE ROOT`S WAIT APART.**
