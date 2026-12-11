@@ -963,9 +963,9 @@ DIFFERS_LINE = None   # ### LEFT EMPTY BY (R385)(6): no DIFFERS entry, (6) namin
 ERRATA_LINE = None   # ### b799: no ERRATA line ordered; (R409) writes [O] in OPEN_TRAILS and the corrigendum lines (ec) and (ed) in its own bank
 ERRATA_LINE_B769 = 1163   # ### b769's: E-2026-11-25-1 at ERRATA :1163 (group c3, PLACE-papers 5111e451), kept beside, read by nothing
 ERRATA_LINE_B764 = 1149   # ### b764 (R374)(9)(a): [E1], E-2026-11-21-1, at ERRATA's end from :1149, PLACE-papers 772d5cf0, kept beside
-C2_PLAN_FIRST = None   # ### (R409)(3)(a) to (c): the price table at step zero, the ceiling 6 hours from the opening row with the root's wait apart, the close priced from b798's step rows, the count group begun by hour 4 or the close's hour if sooner, the hour the close must begin printed; set as made
-C2_PLAN_FIRST = None   # ### (kept beside, a later line of this name carried as a stub from b798) the same value at b799
-C2_PLAN_FIRST = None   # ### (kept beside, a later line of this name carried as a stub from b798) the same value at b799
+C2_PLAN_FIRST = '26d92397'   # ### (R409)(3)(a) to (c): the price tool committed before its run at 26d92397 (step 7), run once with write at 23:41:14Z: the close 0.33 h from b798's step rows, the delivery begun by hour 5.46, the count group by hour 4.00, the build 544 lines at 1.78 to 3.28 h, the sum 4.47 h within 6, the ceiling 6.00 h, the cap 5 (data/b799_price.txt)
+C2_PLAN_FIRST = '26d92397'   # ### (kept beside, a later line of this name carried as a stub from b798) the same value at b799
+C2_PLAN_FIRST = '26d92397'   # ### (kept beside, a later line of this name carried as a stub from b798) the same value at b799
 C2_RELAY = None   # ### the last of Component 2's relay commits
 # ### (R366)(4): each tool of the map beside its banks -- (name, generator, the generator's commits before the bank, bank, the bank's commit)
 C2_MAP = (('the constellation rerun', 'tools/b799_constellation.py', ('3e112065', 'd2f78fab', '16ba8fbb', 'e4701c5f'),
@@ -2302,11 +2302,19 @@ NEW_LEAN_FILES_B797 = (('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/
 # ### names no path of a file that does not stand at a tag, so the citation check's skip of these has nothing to skip at step zero
 # ### (VACUOUS, b785's form). The seat may add a file to a group as the build needs it, entered here before its first commit.
 # ### (kernel, path, the part, the file it stands beside)
-NEW_LEAN_FILES = (('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/FamBound.lean', '(4)(a)', 'SIDEExplicitFormula/Schema/ZQ/Bound.lean'),
-                  ('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/FamEdgeControl.lean', '(4)(d)', 'SIDEExplicitFormula/Schema/ZQ/Bound.lean'),
-                  ('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/FamLogDeriv.lean', '(4)(b)', 'SIDEExplicitFormula/Schema/ZQ/LogDeriv.lean'),
-                  ('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/FamGrowth.lean', '(4)(c)', 'SIDEExplicitFormula/Schema/ZQ/Growth.lean'))
-MAX_DISPATCHES = 0        # ### b799 step zero, (R409)(3), (4), N4: the dispatch cap set at the price table before any dispatch, five or fewer by N4 and the plan's two to four for T1-c; 0 until then
+NEW_LEAN_FILES_B798 = (('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/FamBound.lean', '(4)(a)', 'SIDEExplicitFormula/Schema/ZQ/Bound.lean'),
+                       ('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/FamEdgeControl.lean', '(4)(d)', 'SIDEExplicitFormula/Schema/ZQ/Bound.lean'),
+                       ('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/FamLogDeriv.lean', '(4)(b)', 'SIDEExplicitFormula/Schema/ZQ/LogDeriv.lean'),
+                       ('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/FamGrowth.lean', '(4)(c)', 'SIDEExplicitFormula/Schema/ZQ/Growth.lean'))
+# ### b799 step zero, (R409)(3)(e): THE NEW LEAN FILES of (4), named here in one list at step zero, each beside the control's module it
+# ### follows ((4)(d): the control's own modules and the ten files of b797 and b798 stand as they are, this act's are new files beside them);
+# ### none stands at v0.53 (the kernel's Schema/ZQ folder listed at step zero); the ruling names no path of a file that does not stand at a
+# ### tag, so the citation check's skip of these has nothing to skip at step zero (VACUOUS, b785's form). The seat may add a file to a group
+# ### as the build needs it, entered here before its first commit. (kernel, path, the part, the file it stands beside)
+NEW_LEAN_FILES = (('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/FamZeros.lean', '(4)(a)', 'SIDEExplicitFormula/Schema/ZQ/Zeros.lean'),
+                  ('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/FamZerosControl.lean', '(4)(c)', 'SIDEExplicitFormula/Schema/ZQ/Zeros.lean'),
+                  ('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/FamCount.lean', '(4)(b)', 'SIDEExplicitFormula/Schema/ZQ/Count.lean'))
+MAX_DISPATCHES = 5        # ### b799 step zero, (R409)(3), (4), N4: the dispatch cap set at the price table (data/b799_price.txt, its foot) before any dispatch, five or fewer by N4 and the plan's two to four for T1-c
 MAX_DISPATCHES_B770 = 40        # ### b770 step zero, (R380)(4), (9), N1: at most 40 dispatches of SIDE-explicit-formula, as at b768 -- at most 36 with the restore on, and with the restore off the closing build and one repeat of it where it stopped under the hold; no cap by price row; no planted build
 MAX_DISPATCHES_B769 = 0        # ### b769 step zero, (R379)(9), N1: the dispatch cap 0, no dispatch of any kernel at this act; the kinds of b768's cap, its refused-send pins and its restore-off items not carried
 MAX_DISPATCHES_B768 = 40        # ### b768 step zero, (R378)(4), (9), N1: at most 40 dispatches of SIDE-explicit-formula -- at most 36 with the restore on, and with the restore off the closing build and one repeat of it where it stopped under the hold; the trial's kind of b767 not used; no cap by price row; no planted build
