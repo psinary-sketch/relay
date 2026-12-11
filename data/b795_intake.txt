@@ -1,0 +1,94 @@
+b795 -- THE INTAKE OF THE RULING`S BLOCK, (R382)(4) [S2], ONE DRY RUN OVER data/b795_ferry.txt (tools/standing/intake.py, 2026-12-11T05:04:18Z)
+
+### each mismatch between the ruling and what the tools match: the block`s keys, the holds clause (handoff.py`s HOLD), the place
+### clause (handoff.py`s PLACE), the title against the act`s TITLE_NEEDLES, each cited path and line; nothing written but this bank.
+
+
+## BLOCK
+  OK        act : block 'b795' ; asked 'b795' ; the ACT line 'b795'
+  OK        ceiling_hours : block '4' ; (3)`s THE CEILING '4'
+  OK        last_slice_begun_by_hour : block '2' ; (3)`s begun by hour '2'
+  OK        paper_served : block "The Alpöge Archive Beside Weil's Criterion and Its Control at Discriminant −23: What Each Shows That the Other Does Not" ; THE PAPER THIS ACT SERVES "The Alpöge Archive Beside Weil's Criterion and Its Control at Discriminant −23: What Each Shows That the Other Does Not"
+  OK        clause (1) corrigendum : (1) b794 AT ITS WEIGHT, AND THE CORRIGENDUM. By its closing (data/b794
+  OK        clause (2) place : (2) THE ACT'S PLACE. By the author's answer at b794's root ([W1]) this
+  OK        clause (3) price : (3) STEP ZERO, THE PRICE AND THE CEILING. The amendment rows of (2), t
+  OK        clause (4) the keys and the editions : (4) THE KEYS AND THE THREE EDITIONS, by part 2, in its order. (a) The 
+  OK        clause (5) one check and one read : (5) ONE CHECK OF THE EDITIONS AND ONE READ AT A SOURCE, each banked. (
+  OK        clause (6) the papers to the gate : (6) THE THREE PAPERS TO THE GATE, in this order: The Alpöge Archive Be
+  OK        clause (7) not taken up : (7) WHAT THIS ACT DOES NOT TAKE UP, each said by one line of the closi
+  OK        clause (8) the author's words : (8) THE AUTHOR'S WORDS of block [W] are banked as data/b795_author_wor
+  OK        clause (9) ledger lines : (9) THE LEDGER LINES, THE REGISTRY ROWS AND THE SOURCE ROWS, appended,
+  OK        clause (10) count : (10) THE COUNT, printed by the closing, one disposition for each, none
+  OK        clause (11) defaults : (11) THE DEFAULTS. Where the root's answer is not ready at the closing
+  OK        clause (12) left to the acts after : (12) WHAT THIS ACT LEAVES TO THE ACTS AFTER, each named by one line of
+  OK        clause (13) block : (13) THE BLOCK, for the intake; its keys are the seat's to rename.
+  OK        clause (14) root : (14) THIS ACT'S ROOT. The root's prompt put once, one question: the bu
+  OK        clause (15) holds : (15) THE DRAFT stands at no version, and none is made at this act. Not
+  OK        expectations : block N1 N2 N3 N4 N5 ; the ferry N1 N2 N3 N4 N5
+  READ      default root_not_ready : root_not_ready=recommended
+  READ      default papers_captures : papers_captures=stage_after_masked_read
+  READ      default price_over_ceiling : price_over_ceiling=carry_papers_whose_gate_read_is_not_begun_by_hour_2
+  READ      default stop_of_any_kind : stop_of_any_kind=clause_2ae_and_no_question
+  READ      default close_refusal : close_refusal=R396_clause_2g
+  READ      default u3_not_clear : u3_not_clear=event_and_carry_no_question
+  READ      default gate_answer_not_come : gate_answer_not_come=carry_the_papers_the_question_names
+  READ      default source_file_not_found : source_file_not_found=carry_the_item_and_no_question
+  OK        text [C] : its head "THE CORRIGENDUM, for data/b795_texts.txt and the act's corri" ; closed True ; the file b795_texts.txt named in it True
+  OK        text [L] : its head 'THE LEDGER LINES, for data/b795_texts.txt: three lines of OP' ; closed True ; the file b795_texts.txt named in it True
+  OK        text [S] : its head 'THE SOURCE ROWS, for data/b795_texts.txt and BIBLIOGRAPHY.md' ; closed True ; the file b795_texts.txt named in it True
+  OK        text [W] : its head "THE AUTHOR'S WORDS, for data/b795_texts.txt, each with its t" ; closed True ; the file b795_texts.txt named in it True
+  OK        root_question : the root clause (14) ; parts 3 ; not in it NONE
+  READ      close : a key no tool of this intake matches: 'RECORD'
+  READ      kind : A SHORT PAPERS ACT FOR THE ITEMS OF b794'S GATES, THREE EDITIONS BY 19 KEYS, ONE READ AT A SOURCE, THREE PAPERS TO THE GATE, THREE LEDGER LINES, TWO SOURCE ROWS, NO LEAN, NO COMPUTATION, A RECORD CLOSE
+
+## HOLDS
+  OK        the holds clause : :52 (15) THE DRAFT stands at no version, and none is made at thi ; the second shape 0
+
+## PLACE
+  OK        the place clause : :13 (handoff.py`s PLACE, :61)
+
+## TITLE
+  VACUOUS   the title : no composed title (data/b795_findings.json not written before the record): the act`s 11 needles read against nothing
+
+## PATHS
+  OK        data/b794_closing.txt : relay ; OK
+  OK        data/b794_misses.txt : relay ; OK
+  OK        data/b794_defects.txt : relay ; OK
+  OK        data/b794_gate_read_EPS.txt : relay ; OK
+  OK        data/b779_gate_read_SIL.txt : relay ; OK
+  OK        data/b788_gate_read_WSC.txt : relay ; OK
+  OK        tools/b775_gate.py : relay ; OK
+  OK        data/b792_sources.txt : relay ; OK
+  MISMATCH  GATE.md : neither ; NONE
+  OK        BIBLIOGRAPHY.md : PLACE-papers ; OK
+  OK        OPEN_TRAILS.md : PLACE-papers ; OK
+  OK        CLAUDE.md : relay ; OK
+  OK        data/b795_ferry.txt : relay ; OK
+  OK        data/b795_texts.txt : relay ; OK
+  OK        data/b795_keys.txt : relay ; OK
+  MISMATCH  data/b794_hook_refusals.txt : relay ; NONE
+  OK        data/b795_closing.txt : relay ; THE ACT`S OWN, TO BE WRITTEN
+  OK        data/b794_gate_read_THIRD.txt : relay ; OK
+  OK        data/b776_sources.txt : relay ; OK
+  OK        data/b794_waiting.txt : relay ; OK
+  OK        data/b795_author_words.txt : relay ; OK
+  OK        data/b779_author_words_preseal.txt : relay ; OK
+  OK        data/standing_clauses_v9.txt : relay ; OK
+  OK        tools/ferry_scan.py : relay ; OK
+  OK        tools/registration_gate.py : relay ; OK
+  OK        tools/standing/intake.py : relay ; OK
+  OK        REGISTRY.md : PLACE-papers ; OK
+  OK        data/b779_keys.txt : relay ; OK
+
+## LINES
+  OK        data/b779_author_words_preseal.txt :36 : the file`s lines 52
+  OK        data/b779_keys.txt :3 : the file`s lines 869
+  OK        OPEN_TRAILS :20703 : the file OPEN_TRAILS.md`s lines 20906
+  OK        OPEN_TRAILS :20703 : the file OPEN_TRAILS.md`s lines 20906
+
+## THE MISMATCHES, NAMED
+  (1) PATHS / GATE.md: neither ; NONE
+  (2) PATHS / data/b794_hook_refusals.txt: relay ; NONE
+  VACUOUS: TITLE / the title
+
+### ### **THE INTAKE OF b795`S RULING: MISMATCHES 2 ; THE BLOCK 11 KEYS, 25 OK, 10 READ ; THE HOLDS 1 OK ; THE PLACE 1 OK ; THE TITLE VACUOUS ; THE PATHS 26 OK, 2 MISMATCHED ; THE LINES 4 OK.**
