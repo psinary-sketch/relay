@@ -89,7 +89,7 @@ CLAUSES = (
     ('(R399)(2)(r)', 'PROBE OUTPUT OUT OF THE TRACKED TREE', 'USED: as (R396)(2)(d) above'),
     ('(R399)(2)(s)', 'THE CHAIN READ FIRST, THE OPENING LINE OF THE PROGRESS NOTE', 'KEPT AND BROKEN as (R397)(2)(m) above ; the progress note opens with the chain read`s command'),
     ('(R400)(2)(v)', 'A PAPER WITH NO PREDECESSOR INSIDE', 'NOT USED: each of the seven put to the gate in its predecessor`s place'),
-    ('(R401)(2)(w)', 'A REPAIR IS A FORWARD COMMIT', 'USED: tools/b796_keys.py mended at 6fa1d120 after its dry, before its write run'),
+    ('(R401)(2)(w)', 'A REPAIR IS A FORWARD COMMIT', 'USED: tools/b796_keys.py mended at 6fa1d120 after its dry, before its write run ; tools/b796_close.py at db9fbe9e and again after its second dry, each before its write'),
     ('(R401)(2)(x)', 'A QUESTION THROUGH THE COMPOSER ALONE', 'USED at the root alone, put as banked ; no question before it'),
     ('(R401)(2)(y)', 'A TOOL`S SENTENCES SET AGAINST THEIR BANKS AT ITS DRY RUN', 'KEPT: the carry of tools/b796_safe.py set its seven embedded gate-read lines after the act-name replacement, each asserted verbatim ; its controls 25 of 25'),
     ('(R401)(2)(z)', 'AFTER A SUMMARY THE CHAIN READ IS THE NEXT CALL', 'KEPT AND BROKEN as (R397)(2)(m) above'),
