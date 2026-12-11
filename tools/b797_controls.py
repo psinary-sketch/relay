@@ -24,6 +24,9 @@ kernel's remote is read from its own git config at each call and its account pri
   targets EF <rev> [<Module> ...]                     the target modules at rev, each a module of the tree; with none named, from its
                                                       print_targets.txt by tools/b770_controls.py targets_of; written to
                                                       data/b797_targets_ef_<sha8>.json for --targets-json
+  pre EF <sha> <n> <item> --at <branch> --targets-json <file> --restore on|off
+                                                      the dispatch's row before the send, written to data/b797_dispatch_pre.json,
+                                                      committed before the send ((R407)(2)(aj); carried from tools/b793_controls.py)
   dispatch EF <sha> <n> <item> --at <branch> --targets-json <file> --restore on|off
                                                       the holds, the cap, the series, the lane, the hour, the licences, the commit the
                                                       remote tip of the branch, the targets; then gh workflow run; the row; the run id
@@ -58,6 +61,7 @@ NL = '\n'
 ACT = 'b797'
 ROWS = os.path.join(D, 'b797_dispatch_rows.json')
 CONTROL_BANK = os.path.join(D, 'b797_controls_control.txt')
+PRE = os.path.join(D, 'b797_dispatch_pre.json')   # ### (R407)(2)(aj): the rows before the send, carried from tools/b793_controls.py
 RUNS = 'D:/b797-runs'      # ### the artifacts' folder on the data volume, outside every repository; one new empty folder a run
 RUNS_ROLE = 'RUNS'         # ### the name a row gives that folder
 FLOOR = 5000
@@ -259,6 +263,15 @@ def cmd_dispatch(k, sha, n, item, *rest):
     if why:
         sys.exit('### NOT DISPATCHED: %s' % why)
     target = ' '.join(tj['modules'])
+    ph, same = _pre_head()
+    why = pre_refusal(ph, k, n, item, full, branch, target) or (None if same else 'the row before the send not committed: the working data/b797_dispatch_pre.json differs from HEAD`s ((R407)(2)(aj))')
+    if why:
+        sys.exit('### NOT DISPATCHED: %s' % why)
+    pe = [x for x in ph if x.get('n') == int(n)][0]
+    already = _sent_since(k, branch, full, pe['at'])
+    if already:
+        sys.exit('### NOT DISPATCHED: a run of %s at %s on %s created since its row before the send: %s -- read it by rowsent, never sent again' % (
+            WORKFLOW, full[:8], branch, already))
     tree = B.module_files(repo, full)
     nt = DR.targets_refused(' '.join(_not_libs(tj['modules'], lean_libs(repo, full))), tree)
     if nt:
@@ -354,6 +367,67 @@ def cmd_rowsent(k, sha, n, item, run, *rest):
                        rowed_after_send=_now(), **_tree_or_libs(tj['modules'], libs, B.module_files(repo, full))))
     DR.write(ROWS, rows)
     print(dict((x, rows[-1].get(x)) for x in ('kind', 'kernel', 'item', 'n', 'at_ref', 'sha', 'run', 'at', 'rowed_after_send', 'libraries')))
+
+
+# ================================================================================ (R407)(2)(aj): the row before the send
+def pre_refusal(entries, k, n, item, sha, branch, target):
+    """why the send is refused for want of its row before the send, or None: the entry for dispatch n stands among `entries` (the bank at
+    the relay's HEAD) naming the same kernel, item, commit, branch and targets. Pure."""
+    e = [x for x in (entries or []) if isinstance(x, dict) and x.get('n') == int(n)]
+    if len(e) != 1:
+        return 'no row before the send for dispatch %s committed at the relay`s HEAD (%d rows of that number) ((R407)(2)(aj))' % (n, len(e))
+    e = e[0]
+    for key, want in (('kernel', KEYS.get(k, k)), ('item', item), ('sha', sha), ('at_ref', branch), ('target', target)):
+        if e.get(key) != want:
+            return 'the row before the send for dispatch %s names %s %r, the send %r ((R407)(2)(aj))' % (n, key, str(e.get(key))[:60], str(want)[:60])
+    return None
+
+
+def _pre_rows():
+    return json.load(io.open(PRE, encoding='utf-8')) if os.path.exists(PRE) else []
+
+
+def _pre_head():
+    """(the bank at the relay's HEAD, the working file equal to it)."""
+    r = subprocess.run(['git', '-C', RELAY, 'show', 'HEAD:data/b797_dispatch_pre.json'], capture_output=True)
+    if r.returncode != 0:
+        return [], False
+    w = open(PRE, 'rb').read() if os.path.exists(PRE) else b''
+    return json.loads(r.stdout.decode('utf-8') or '[]'), w.replace(b'\r', b'') == r.stdout.replace(b'\r', b'')
+
+
+def cmd_pre(k, sha, n, item, *rest):
+    rest = list(rest)
+    branch, tjp, restore = _opt(rest, '--at'), _opt(rest, '--targets-json'), _opt(rest, '--restore')
+    if not branch or not tjp:
+        sys.exit('### usage: pre <EF> <sha> <n> <item> --at <branch> --targets-json <file> [--restore on|off]')
+    repo = kpath(k)
+    full = git(repo, 'rev-parse', sha).strip()
+    tj = _tj(tjp)
+    if tj.get('kernel') != KEYS[k] or tj.get('rev') != full or tj.get('refused') or not tj.get('modules'):
+        sys.exit('### NO ROW: the targets file %r does not read %s at %s' % (tjp, KEYS[k], full[:8]))
+    read, dk, rows = DR.free(), B.disk(), _rows()
+    why = dispatch_refusal(k, item, int(n), rows, read, dk, restore=restore)
+    if why:
+        sys.exit('### NO ROW: %s' % why)
+    pre = _pre_rows()
+    if any(x.get('n') == int(n) for x in pre):
+        sys.exit('### NO ROW: a row before the send for dispatch %s stands already' % n)
+    pre.append(dict(n=int(n), kernel=KEYS[k], item=item, sha=full, at_ref=branch, restore=restore, target=' '.join(tj['modules']),
+                    targets_json=tjp, at=_now(), free_mb=read[0], free_at=read[1], sent=None))
+    with io.open(PRE + '.tmp', 'w', encoding='utf-8', newline='\n') as fh:
+        fh.write(json.dumps(pre, indent=1, ensure_ascii=False) + NL)
+    os.replace(PRE + '.tmp', PRE)
+    print('  the row before the send, dispatch %s, %s in %s at %s on %s, %d modules, at %s -- written to data/b797_dispatch_pre.json; commit it before the send' % (
+        n, item, KEYS[k], full[:8], branch, len(tj['modules']), pre[-1]['at']))
+
+
+def _sent_since(k, branch, full, at0):
+    """the runs of the workflow on the branch at the commit created at or after at0, by gh run list (the lane read before a send)."""
+    slug, _owner = remote(k)
+    lst = json.loads(subprocess.run(['gh', 'run', 'list', '--repo', slug, '--workflow', WORKFLOW, '--event', 'workflow_dispatch', '--branch', branch,
+                                     '--limit', '20', '--json', 'databaseId,createdAt,headSha'], capture_output=True, text=True, encoding='utf-8').stdout or '[]')
+    return sorted(x['databaseId'] for x in lst if x.get('headSha') == full and x.get('createdAt', '') >= at0)
 
 
 # ================================================================================ the reads
@@ -582,6 +656,18 @@ def controls():
     put('clean: a begun item after the hour', w is None, w)
     w = dispatch_refusal('EF', 'theta', 2, [d1, r1], rd, dk, now=mid, restore='on')
     put('clean: group 2 first sent at 21:00Z, past group 4`s hour and before its own', w is None, w)
+    tg = 'SIDEExplicitFormula.Schema.ZQ.FamLattice'
+    pe = [dict(n=2, kernel=KEYS['EF'], item='theta', sha='e' * 40, at_ref='push-b797-tier1', target=tg)]
+    p0 = pre_refusal(pe, 'EF', 2, 'theta', 'e' * 40, 'push-b797-tier1', tg)
+    p1 = pre_refusal([], 'EF', 2, 'theta', 'e' * 40, 'push-b797-tier1', tg)
+    p2 = pre_refusal(pe, 'EF', 2, 'theta', 'f' * 40, 'push-b797-tier1', tg)
+    p3 = pre_refusal(pe, 'EF', 2, 'theta', 'e' * 40, 'main', tg)
+    p4 = pre_refusal(pe + pe, 'EF', 2, 'theta', 'e' * 40, 'push-b797-tier1', tg)
+    p5 = pre_refusal(pe, 'EF', 2, 'theta', 'e' * 40, 'push-b797-tier1', tg + ' SIDEExplicitFormula.Schema.ZQ.FamTheta')
+    p6 = pre_refusal(pe, 'EF', 2, 'cont', 'e' * 40, 'push-b797-tier1', tg)
+    put('the row before the send: read clean where it names the send', p0 is None, p0)
+    put('the row before the send: refused where none stands, where the commit, the branch, the targets or the item differ, and where two stand',
+        all(x is not None for x in (p1, p2, p3, p4, p5, p6)), [str(x)[:50] for x in (p1, p2, p3, p4, p5, p6)])
     w = dispatch_refusal('EF', 'lattice+prints', 2, [d1, r1], rd, dk, now=early, restore='on')
     put('clean: a joined item of one kernel, each part once', w is None, w)
     sha = 'a' * 40
@@ -656,6 +742,8 @@ def main(argv):
         cmd_control(*a)
     elif c == 'targets' and len(a) >= 2:
         cmd_targets(*a)
+    elif c == 'pre' and len(a) >= 4:
+        cmd_pre(*a)
     elif c == 'dispatch' and len(a) >= 4:
         cmd_dispatch(*a)
     elif c == 'rowsent' and len(a) >= 5:
