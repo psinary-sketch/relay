@@ -634,7 +634,7 @@ def controls():
     for name, args in (('an item not ordered', ('EF', 'row99', 1, [], rd, dk, early, 'on')),
                        ('an item of b791 not ordered here', ('EF', 'family', 1, [], rd, dk, early, 'on')),
                        ('the growth bound first sent past its hour 5, before the delivery`s', ('EF', 'growth', 2, [d1, r1], rd, dk, mid, 'on')),
-                       ('a joined item naming a part twice', ('EF', 'edge+lattice', 1, [], rd, dk, early, 'on')),
+                       ('a joined item naming a part twice', ('EF', 'edge+edge', 1, [], rd, dk, early, 'on')),   # ### b798 defect (e): the carry left 'edge+lattice', refused as no item and not as a part twice
                        ('the restore missing in EF', ('EF', 'edge', 1, [], rd, dk, early, None)),
                        ('free memory under the hold', ('EF', 'edge', 1, [], (2000, early), dk, early, 'on')),
                        ('a volume under the floor', ('EF', 'edge', 1, [], rd, {'C:/': 4000, 'D:/': 600000}, early, 'on')),
