@@ -1,0 +1,643 @@
+b795 -- (S)(3) THE GATE, LINES (a) TO (e), FOR ALP (The Alpöge Archive Beside Weil's Criterion and Its Control at Discriminant −23: What Each Shows That the Other Does Not, phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_2.md) at 2026-12-11T05:32:22Z, by tools/b795_gate.py through tools/b775_gate.py`s readers
+### the edition: phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_2.md, 89884 bytes, sha256 c9103629f4270a00, at the papers` HEAD 4e80910e, equal to its working file and to the editions bank`s edition after (6)
+### line (c)`s matcher, two versions, each yield printed: b775`s PART_RX (tools/b775_gate.py :59), READ AT AN ABSTRACT: DOES NOT PASS 0 ; b776`s, a numbered table added as a part named beside an abstract, READ AT AN ABSTRACT: DOES NOT PASS 0 ; entries 32 and 32 ; entries whose kind moves 0
+### line (b)`s reach column, two readings, each yield printed: b775`s, by its text`s key and the row`s line in its edition (tools/b775_gate.py :180, :194), NOT IN THE REACH BANK 38 ; b776`s, by the declaration`s kernel, tag and full name in b775`s reach bank (relay data/b775_reach.json, any text`s entry), NOT IN THE REACH BANK 38 ; b775`s text of this paper none
+
+## (a) STANDARD
+  the title: The Alpöge Archive Beside Weil's Criterion and Its Control at Discriminant −23: What Each Shows That the Other Does Not
+  the head, for the read:
+    :1 # The Alpöge Archive Beside Weil's Criterion and Its Control at Discriminant −23: What Each Shows That the Other Does Not
+    :3 SIDE Door research laboratory
+    :5 v1.2, 2026-12-11
+    :7 ---
+    :9 In November 2026 a development in the Lean proof assistant was released whose final statement is the Riemann Hypothesis for the Riemann zeta function and for every Dirichlet L-function. We call it the Alpöge archive, and
+    :11 Three Lean developments are named in this paper, and each has its own definitions, statements and files. "The Alpöge archive" always means the development released in November 2026, and a statement of it is called the Al
+    :13 The criterion is the statement that Weil's quadratic form is nonnegative on a class of test functions; it is compiled as equivalent to the Riemann Hypothesis. The control is the zeta function of the quadratic form x² + x
+    :15 The Alpöge archive says that the zeros of ζ and of the Dirichlet L-functions are on the line. The criterion and its control say what a function must have for that to be so, by exhibiting a function that has everything ex
+    :17 Every compiled statement cited in this paper is compiled in this laboratory's kernels at their tags and is stated in the companion papers; the Correspondence in the back matter gives the file and line of each, and a read
+    :19 **How this paper stands to the laboratory's results.** The criterion, its control and every compiled statement cited below were established on their own grounds, in the companion papers and their kernels, and none of the
+    :21 The comparison has four parts.
+    :23 - **(A)** The Alpöge archive's final statement and the one statement on which the account of *A Place to Stand* rests are joined by a compiled theorem: the second follows from the first. No result of this laboratory take
+    :24 - **(B)** The control marks where the Alpöge archive's route stops, and at which input (Sections 3 to 6).
+    :25 - **(C)** The criterion is compiled window by window (T16, T17). In that form it is the quadratic form that Andrews, Connes and La Gatta compute at ζ, and the control is a function with the same functional equation at wh
+    :26 - **(D)** The order of a zero is a statement of its own beside its location. Neither the Alpöge archive's final statement nor the criterion gives it; the absence of an Euler product is not seen to remove it; and the stro
+  the back matter`s headings: :266 Correspondence ; :305 Statements with no Lean statement ; :341 The reach of each statement ; :351 Placement ; :366 Accounts by others, and what was read of each ; :378 Pins ; :382 Glossary ; :396 References
+  canon XXIV`s order: HOLDS ; present CORRESPONDENCE :266, GLOSSARY :382, REFERENCES :396 ; absent ERRATA
+  the back matter`s sections in other words than the canon`s, for the read: none
+  appendices none (before the Correspondence) ; Placement [351] (in the back matter) ; the contribution statement NOT LAST (at :398, the last line :432)
+  tables in the seven fixed columns 1 ; tables naming a Declaration in another form 0 []
+  banned stems outside the references 0
+  headings with a numeral or a number word, for the read: 3
+    :1 The Alpöge Archive Beside Weil's Criterion and Its Control at Discriminant −23: What Each Shows That the Other Does Not
+    :70 A family of characters is not a Dedekind zeta function without two corrections
+    :133 A second function, whose constituents all lie inside the Alpöge archive's theorem
+
+## (b) STATEMENTS
+  :272 T1 | claim: Weil positivity on classK is equivalent to the Riemann Hypothesis | grade: DERIVES | status: derived; equivalent to the Hypothesis
+    principal `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula v0.51 (f2c238aa), A TAG, ON MAIN ; SIDEExplicitFormula/Seam.lean :101 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem h2_sign_iff_rh : h2_sign ↔ RiemannHypothesis :=
+  :273 T2 | claim: The same at a primitive character other than the trivial one | grade: DERIVES | status: derived; an equivalence between two statements neither of which it proves
+    principal `SIDEExplicitFormula.GRHWeil.h2_sign_chi_iff_grh_chi` at SIDE-explicit-formula v0.51 (f2c238aa), A TAG, ON MAIN ; SIDEExplicitFormula/Chi/CriterionConverse.lean :270 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem h2_sign_chi_iff_grh_chi (χ : DirichletCharacter ℂ N) (hχ : χ.IsPrimitive) (h1 : χ ≠ 1) :
+      |     h2_sign_chi χ ↔ GRH_chi χ :=
+  :274 T3 | claim: The control has a zero in its configuration with real part not 1/2 | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero` at SIDE-explicit-formula v0.51 (f2c238aa), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/OffZero/SP4.lean :32 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_offline_zero : ∃ ρ ∈ zqZeroConfig.carrier, ρ.re ≠ 1 / 2 :=
+  :275 T4 | claim: The control's arithmetic side is negative at a test function of classK supported in [−log 1024, log 1024] | grade: DERIVES | status: derived; detected at the control
+    principal `SIDEExplicitFormula.Window.controlFailureExists` at SIDE-explicit-formula v0.51 (f2c238aa), A TAG, ON MAIN ; SIDEExplicitFormula/Window/ArithNeg.lean :31 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem controlFailureExists : B321.ControlFailureExists :=
+  :276 T5 | claim: The premise on Dirichlet L-functions, as one proposition | grade: definition | status: a hypothesis by design; the Alpöge archive's final statement
+    principal `SIDEExplicitFormula.DirichletHypothesis` at SIDE-explicit-formula v0.51 (f2c238aa), A TAG, ON MAIN ; SIDEExplicitFormula/Composition.lean :27 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | def DirichletHypothesis : Prop :=
+  :277 T6 | claim: Positivity for the family at q is the Hypothesis for each of its primitive characters | grade: DERIVES | status: derived; an equivalence
+    principal `SIDEExplicitFormula.Schema.Family.family_theorem` at SIDE-explicit-formula v0.51 (f2c238aa), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/Family.lean :213 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem family_theorem : h2_sign_cfg (familyConfig q) ↔ ∀ χ ∈ family q, GRH_chi χ.primitiveCharacter :=
+  :278 A | claim: Positivity on the two premises, the theorem of Section 2 (the criterion paper's C10) | grade: INTERFACES on two named premises: the Riemann Hypothesis and T5 | status: follows from the premises
+    principal `SIDEExplicitFormula.positivity_of_premises` at SIDE-explicit-formula v0.51 (f2c238aa), A TAG, ON MAIN ; SIDEExplicitFormula/Composition.lean :41 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem positivity_of_premises (H0 : RiemannHypothesis) (H : DirichletHypothesis) :
+      |     B321.h2_sign ∧ ∀ (q : ℕ) [NeZero q], Schema.h2_sign_cfg (Schema.Family.familyConfig q) :=
+    principal `SIDEExplicitFormula.familyConfig_h2_sign` at SIDE-explicit-formula v0.51 (f2c238aa), A TAG, ON MAIN ; SIDEExplicitFormula/Composition.lean :33 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem familyConfig_h2_sign (H : DirichletHypothesis) (q : ℕ) [NeZero q] :
+      |     Schema.h2_sign_cfg (Schema.Family.familyConfig q) :=
+  :279 T7 | claim: The control's arithmetic side is not nonnegative up to log 1024, nor up to any larger bound | grade: DERIVES | status: derived from T4
+    principal `SIDEExplicitFormula.control_not_positiveUpto` at SIDE-explicit-formula v0.51 (f2c238aa), A TAG, ON MAIN ; SIDEExplicitFormula/SupportPositivity.lean :62 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem control_not_positiveUpto : ¬ positiveUpto controlSide (Real.log 1024) :=
+    principal `SIDEExplicitFormula.control_not_positiveUpto_of_le` at SIDE-explicit-formula v0.51 (f2c238aa), A TAG, ON MAIN ; SIDEExplicitFormula/SupportPositivity.lean :70 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem control_not_positiveUpto_of_le {L : ℝ} (h : Real.log 1024 ≤ L) : ¬ positiveUpto controlSide L :=
+  :280 T8 | claim: The premise that the trivial summand drops the pole term is false | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Schema.Family.not_trivialSummandPremise` at SIDE-explicit-formula v0.51 (f2c238aa), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/FamilyPremises.lean :85 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem not_trivialSummandPremise : ¬ TrivialSummandPremise :=
+  :281 T9 | claim: The conductor premise holds where every nontrivial character is primitive, and at q = 3 | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Schema.Family.eulerFactorPremise_of_primitive` at SIDE-explicit-formula v0.51 (f2c238aa), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/FamilyPremises.lean :137 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem eulerFactorPremise_of_primitive (q : ℕ) [NeZero q] (h : ∀ χ : DirichletCharacter ℂ q, χ ≠ 1 → χ.IsPrimitive) :
+      |     EulerFactorPremise q :=
+    principal `SIDEExplicitFormula.Schema.Family.eulerFactorPremise_three` at SIDE-explicit-formula v0.51 (f2c238aa), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/FamilyPremises.lean :174 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem eulerFactorPremise_three : EulerFactorPremise 3 :=
+  :282 T10 | claim: The conductor premise is false at q = 6 | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Schema.Family.not_eulerFactorPremise_six` at SIDE-explicit-formula v0.51 (f2c238aa), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/FamilyPremises.lean :206 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem not_eulerFactorPremise_six : ¬ EulerFactorPremise 6 :=
+  :283 T11 | claim: The control has a zero in a stated box | grade: DERIVES | status: derived; the box's corners are definitions in Box.lean
+    principal `SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero_located` at SIDE-explicit-formula v0.51 (f2c238aa), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/OffZero/Located.lean :25 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_offline_zero_located :
+      |     ∃ ρ ∈ zqZeroConfig.carrier, x0 ≤ ρ.re ∧ ρ.re ≤ x1 ∧ y0 ≤ ρ.im ∧ ρ.im ≤ y1 :=
+  :284 T12 | claim: The control's coefficient at 48 | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Schema.ZQ.cQ_forty_eight` at SIDE-explicit-formula v0.51 (f2c238aa), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/Mechanism/CoeffSign.lean :281 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem cQ_forty_eight : cQ 48 = -(8 * Real.log 2) - 2 * Real.log 3 :=
+  :285 T13 | claim: 48 is the least index with a negative coefficient | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Window.cQ_least_negative` at SIDE-explicit-formula v0.51 (f2c238aa), A TAG, ON MAIN ; SIDEExplicitFormula/Window/CQLeast.lean :30 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem cQ_least_negative : Schema.ZQ.cQ 48 < 0 ∧ ∀ n : ℕ, n < 48 → 0 ≤ Schema.ZQ.cQ n :=
+  :286 T14 | claim: A zero off the line from the negative value of the arithmetic side, no zero located | grade: DERIVES | status: derived; the statement is T3's, proved by another road
+    principal `SIDEExplicitFormula.Schema.ZQ.zq_offline_from_coefficients` at SIDE-explicit-formula v0.51 (f2c238aa), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/FromCoefficients.lean :57 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_offline_from_coefficients : ∃ ρ ∈ zqZeroConfig.carrier, ρ.re ≠ 1 / 2 :=
+  :287 T15 | claim: For the form of each of eighteen fields of class number two: the least index at which the coefficient of log(Z_Q/2) is negative, and its value | grade: DERIVES for the table of coefficients as SIDE-explicit-formula defines them | status: derived; that the eighteen are all such fields is Stark's theorem, cited
+    principal `C2Walk.c2_least_negative` at SIDE-explicit-formula v0.51 (f2c238aa), A TAG, ON MAIN ; SIDEExplicitFormula/C2Theorem.lean :76 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem c2_least_negative (D : Int) (n0 : Nat) (v : Int) (q : Nat) (hw : (D, n0, v, q) ∈ walk) :
+      |     ((q : Int) * bL D n0 = v * 360360) ∧ bL D n0 < 0 ∧ ∀ n, n < n0 → 0 ≤ bL D n :=
+    principal `C2Walk.c2_value_law` at SIDE-explicit-formula v0.51 (f2c238aa), A TAG, ON MAIN ; SIDEExplicitFormula/C2Theorem.lean :72 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem c2_value_law : C2ValueLaw :=
+  :288 T16 | claim: Positivity on classK is positivity up to every support bound | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.positive_iff_forall_upto` at SIDE-explicit-formula v0.51 (f2c238aa), A TAG, ON MAIN ; SIDEExplicitFormula/SupportPositivity.lean :28 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem positive_iff_forall_upto (rhs : (ℝ → ℂ) → ℂ) :
+      |     (∀ k, B321.classK k → 0 ≤ rhs k) ↔ ∀ L, positiveUpto rhs L :=
+    principal `SIDEExplicitFormula.B321.h2_sign_iff_forall_upto` at SIDE-explicit-formula v0.51 (f2c238aa), A TAG, ON MAIN ; SIDEExplicitFormula/DetectionRegion.lean :47 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem h2_sign_iff_forall_upto : h2_sign ↔ ∀ L₀ : ℝ, h2_sign_upto L₀ :=
+  :289 T17 | claim: Positivity up to a bound passes to a smaller bound | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.positiveUpto_mono` at SIDE-explicit-formula v0.51 (f2c238aa), A TAG, ON MAIN ; SIDEExplicitFormula/SupportPositivity.lean :44 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem positiveUpto_mono {rhs : (ℝ → ℂ) → ℂ} {L L' : ℝ} (h : L ≤ L') :
+      |     positiveUpto rhs L' → positiveUpto rhs L :=
+  :290 T18 | claim: Within the scheme of configurations, positivity does not imply that every point has multiplicity one | grade: DERIVES of a statement about the scheme | status: derived, by a constructed configuration with a doubled point; not a statement about a zeta function
+    principal `SIDEExplicitFormula.Doubling.positivity_not_imp_simplicity` at SIDE-explicit-formula v0.51 (f2c238aa), A TAG, ON MAIN ; SIDEExplicitFormula/Doubling.lean :73 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem positivity_not_imp_simplicity : ¬ PositivityImpliesSimplicity :=
+  :291 T19 | claim: In a real family a + λb, a double zero at a point: the Wronskian vanishes and λ = −a/b | grade: DERIVES as real algebra | status: derived; a statement about four real numbers, applied on the page to a family of functions
+    principal `SIDEExplicitFormula.DerivativeWall.pencil_double_zero_iff` at SIDE-explicit-formula v0.51 (f2c238aa), A TAG, ON MAIN ; SIDEExplicitFormula/DerivativeWall.lean :70 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem pencil_double_zero_iff (a a' b b' lam : ℝ) (hb : b ≠ 0) :
+      |     (a + lam * b = 0 ∧ a' + lam * b' = 0) ↔ (wronskianAt a a' b b' = 0 ∧ lam = -a / b) :=
+  :292 T20 | claim: The simplicity statement reads: every nontrivial zero of ζ has analytic order one | grade: definition, checked by a statement true by unfolding | status: a statement named; neither it nor its negation is proved
+    principal `SIDEExplicitFormula.Simplicity.simplicity_iff` at SIDE-explicit-formula v0.51 (f2c238aa), A TAG, ON MAIN ; SIDEExplicitFormula/Simplicity.lean :34 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem simplicity_iff : simplicity ↔ ∀ ρ : ℂ, Zeta23.IsNontrivialZero ρ → Zeta23.zeroMult ρ = 1 :=
+  :293 T21 | claim: At least two thirds of the zeros in a dyadic range, with multiplicity, are simple and on the line, for all large heights | grade: definition | status: a hypothesis by design; carried from zeta23, where the file says it is compiled; not compiled here
+    principal `SIDEExplicitFormula.Simplicity.SimpleProportion` at SIDE-explicit-formula v0.51 (f2c238aa), A TAG, ON MAIN ; SIDEExplicitFormula/Simplicity.lean :40 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | structure SimpleProportion : Prop where
+  :294 T22 | claim: Under T21, the count with multiplicity less the simple zeros on the line is eventually at most a third of the count, plus ε | grade: INTERFACES on the named premise T21 | status: follows from the premise
+    principal `SIDEExplicitFormula.Simplicity.exceptional_mass_le_third` at SIDE-explicit-formula v0.51 (f2c238aa), A TAG, ON MAIN ; SIDEExplicitFormula/Simplicity.lean :54 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem exceptional_mass_le_third (hP : SimpleProportion) :
+      |     ∀ ε > 0, ∃ T₀ : ℝ, ∀ T ≥ T₀,
+      |       (Zeta23.Ncount T (2 * T) : ℝ) - (Zeta23.N0simple T (2 * T) : ℝ) ≤ (1 / 3 + ε) * (Zeta23.Ncount T (2 * T) : ℝ) :=
+  :295 T23 | claim: The balance form of the located statement is equivalent to the Riemann Hypothesis | grade: DERIVES | status: derived; equivalent to the Hypothesis; shows the premise is the Hypothesis restated
+    principal `SIDEExplicitFormula.B321.ch_iff_rh` at SIDE-explicit-formula v0.51 (f2c238aa), A TAG, ON MAIN ; SIDEExplicitFormula/H2Bridge.lean :71 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem ch_iff_rh : conservationHypothesis ↔ RiemannHypothesis :=
+  :296 T24 | claim: In a family with both symmetries, continuously differentiable near a simple zero on the line: every nearby zero of every nearby member is on the line, and every nearby member has one | grade: DERIVES, on its stated hypotheses on the family | status: derived; a statement about families
+    principal `SIDEExplicitFormula.Crossing.zeros_near_simple_zero_on_line` at SIDE-explicit-formula v0.51 (f2c238aa), A TAG, ON MAIN ; SIDEExplicitFormula/CrossingStability.lean :145 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zeros_near_simple_zero_on_line {G : ℝ × ℂ → ℂ}
+      |     (hsym : ∀ lam, LineSymmetric (fun s => G (lam, s))) {lam0 t : ℝ}
+      |     (hG : ContDiffAt ℝ 1 G (lam0, linePt t)) (hzero : G (lam0, linePt t) = 0)
+      |     (hinv : (fderiv ℝ G (lam0, linePt t) ∘L ContinuousLinearMap.inr ℝ ℝ ℂ).IsInvertible) :
+      |     ∀ᶠ v in 𝓝 (lam0, linePt t), G v = 0 → v.2.re = 1 / 2 :=
+    principal `SIDEExplicitFormula.Crossing.simple_zero_stays_on_line_of_contDiff` at SIDE-explicit-formula v0.51 (f2c238aa), A TAG, ON MAIN ; SIDEExplicitFormula/CrossingStability.lean :166 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem simple_zero_stays_on_line_of_contDiff {G : ℝ × ℂ → ℂ}
+      |     (hsym : ∀ lam, LineSymmetric (fun s => G (lam, s))) {lam0 t : ℝ}
+      |     (hG : ContDiffAt ℝ 1 G (lam0, linePt t)) (hzero : G (lam0, linePt t) = 0)
+      |     (hinv : (fderiv ℝ G (lam0, linePt t) ∘L ContinuousLinearMap.inr ℝ ℝ ℂ).IsInvertible) :
+      |     ∀ᶠ lam in 𝓝 lam0, ∃ ρ : ℂ, G (lam, ρ) = 0 ∧ ρ.re = 1 / 2 :=
+  :297 T25 | claim: The same with multiplicity, and the exit through a double zero | grade: INTERFACES on the named premise `HurwitzLocal` | status: holds on the premise, which is not discharged
+    principal `SIDEExplicitFormula.Crossing.simple_zero_stays_on_line` at SIDE-explicit-formula v0.51 (f2c238aa), A TAG, ON MAIN ; SIDEExplicitFormula/CrossingStability.lean :106 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem simple_zero_stays_on_line {F : ℝ → ℂ → ℂ} (hF : ∀ lam, LineSymmetric (F lam)) (hH : HurwitzLocal F)
+      |     {lam0 t : ℝ} (h0 : F lam0 (linePt t) = 0) (hs : deriv (F lam0) (linePt t) ≠ 0) :
+      |     ∃ r > 0, ∃ δ > 0, ∀ lam, |lam - lam0| < δ →
+      |       ∃ ρ ∈ Metric.ball (linePt t) r, F lam ρ = 0 ∧ ρ.re = 1 / 2 :=
+  :298 T26 | claim: A ledger of period 5 with the Davenport–Heilbronn sign pattern admits no pairing of the specified kind | grade: DERIVES of a statement about a model ledger | status: derived; the pairing's specification is a hypothesis by design, and the file asserts no instance of it
+    principal `SIDELvConservation.RegisterPentagon.dhModelLedger_no_pairing` at SIDE-lv-conservation v0.18.0 (3ab443b2), A TAG, ON MAIN ; SIDELvConservation/ZeroActingPairing.lean :132 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem dhModelLedger_no_pairing {lam_A lam_Z : ℕ → ℝ}
+      |     (P : ZeroActingPairing lam_A lam_Z dhModelLedger) : False :=
+  :299 T27 | claim: The sequence Λ(n)(1 + χ(n)), χ the quadratic character modulo 23, is nonnegative at every index, and the control's coefficient at 48 is negative | grade: DERIVES for the sequence as defined; the sequence is not identified with the Dedekind zeta function's in Lean | status: derived
+    principal `SIDEExplicitFormula.Schema.Field23.field23_beside_control` at SIDE-explicit-formula v0.51 (f2c238aa), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/Field23.lean :111 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem field23_beside_control : (∀ n : ℕ, 0 ≤ field23Coeff n) ∧ Schema.ZQ.cQ 48 < 0 :=
+  :300 T28 | claim: ζ and the control both carry the list of shared properties with the gamma factor's shape fixed, and over the functions carrying it ζ's zeros all lying on the line is not derivable | grade: DERIVES, for derivability as the file defines it | status: derived; rests on T3
+    principal `SIDEExplicitFormula.Schema.Barrier.barrier_at_zeta_T` at SIDE-explicit-formula v0.51 (f2c238aa), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/Barrier.lean :217 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem barrier_at_zeta_T :
+      |     ToolsT riemannZeta ∧ ToolsT SIDEExplicitFormula.Schema.ZQ.zqFn ∧
+      |       ¬ Derives ToolsTAgree AllOnLine riemannZeta :=
+  :301 T29 | claim: For a real sequence with a(1) = 1: the coefficients of the logarithmic derivative vanish off the prime powers exactly when the sequence is multiplicative | grade: DERIVES as a statement about sequences | status: derived
+    principal `SIDEExplicitFormula.Schema.ZQ.MultLogDeriv.lc_eq_zero_iff_mul` at SIDE-explicit-formula v0.51 (f2c238aa), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/MultLogDeriv.lean :350 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem lc_eq_zero_iff_mul (a : ℕ → ℝ) (ha1 : a 1 = 1) :
+      |     (∀ n : ℕ, 2 ≤ n → ¬ IsPrimePow n → lc a n = 0) ↔ ∀ m n, Nat.Coprime m n → a (m * n) = a m * a n :=
+  :302 T30 | claim: The theta function of x² + xy + 6y² satisfies a^(1/2)·θ(a) = (4/(23a))^(1/2)·θ(4/(23a)) for a > 0 | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Schema.ZQ.thetaU_inversion` at SIDE-explicit-formula v0.51 (f2c238aa), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/Theta.lean :124 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem thetaU_inversion {a : ℝ} (ha : 0 < a) :
+      |     a ^ (1 / 2 : ℝ) * thetaU a = (4 / (23 * a)) ^ (1 / 2 : ℝ) * thetaU (4 / (23 * a)) :=
+  :303 T31 | claim: The function F with F(it) = 2Φ(t) + 1 is holomorphic on the upper half-plane, has period 2, and satisfies F(−1/τ) = (−iτ)^(1/2)·F(τ) | grade: DERIVES of the law for Mathlib's theta function | status: derived
+    principal `SIDELvConservation.C4_modularity_at_Phi` at SIDE-lv-conservation v0.18.0 (3ab443b2), A TAG, ON MAIN ; SIDELvConservation/CouplingsAtPhi.lean :290 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.15.0 (803b29d6), run 46710880513, its print banked at sha256 ff0e5660ba5ad351
+      | theorem C4_modularity_at_Phi : C4_modularity Phi :=
+
+## (b) BESIDE IT ((R405)(5)(a)): THE BUILDER IN ITS CHECK MODE OVER THE THREE EDITIONS, BEFORE ANY GATE READ, relay data/b795_builder_check.txt, its foot: ### ### **THE BUILDER IN ITS CHECK MODE OVER THE THREE EDITIONS: THE POSITIVE CONTROL AS WANTED ; THE FIRING CONTROL AS WANTED ; THE THREE REFUSED 0, THE ACT GOES ON ; NOTE LINES 0 ; NOTHING WRITTEN BUT THIS BANK.**
+## (c) SOURCES, for the read
+  :400 READ AT AN ABSTRACT AND A PART NAMED BESIDE IT: FOR THE READ | Alpöge and Furman, More than two thirds of the zeros of the Riemann zeta function are simple and on the critical line, arXiv:2608.13637v2 (2026). A preprint. Read at text in this laboratory's record: the title, the abstract, Theorems A and 
+      :400 Read at text in this laboratory's record: the title, the abstract, Theorems A and B and the Lean statements.
+      :30 This paper uses the Alpöge archive in two ways only: its final statement is taken as a named premise in Section 2, and several of its intermediate statements are read at their source in Sections 3, 4 and 9.
+      :34 Every statement of the Alpöge archive read in this paper is read in the first of the three, and the other two are not read here.
+      :77 Both of those statements of the Alpöge archive were read at their source in the Alpöge archive's public mirror.
+  :401 READ AT AN ABSTRACT AND A PART NAMED BESIDE IT: FOR THE READ | Alpöge, an untitled note of four pages accompanying the release, 20 November 2026. Read whole.
+      :30 This paper uses the Alpöge archive in two ways only: its final statement is taken as a named premise in Section 2, and several of its intermediate statements are read at their source in Sections 3, 4 and 9.
+      :34 Every statement of the Alpöge archive read in this paper is read in the first of the three, and the other two are not read here.
+      :77 Both of those statements of the Alpöge archive were read at their source in the Alpöge archive's public mirror.
+      :83 **The step in its abstract form.** Beneath the statement for families the Alpöge archive has an abstract theorem with two inputs and one output.
+  :402 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY | Askianakis, Recombining earlier mathematics in an AI-assisted proof, arXiv:2612.00887v1 (2026). A preprint. Read whole.
+  :403 READ AT CONTENT, BY THE BIBLIOGRAPHY | W. D. Banks, *The Alpöge–Claude proof of the Riemann hypothesis*, arXiv:2612.09198v1 (5 December 2026). A preprint of 39 pages. Read whole at text on 9 December 2026, the list of references apart.
+      BIBLIOGRAPHY.md: | `2612.09198` | W. D. Banks, The Alpöge-Claude proof of the Riemann hypothesis, arXiv:2612.09198v1, 5 December 2026 | `READ-AT-CONTENT (NAVIGATOR-SIDE)` — The author's file of 9 December 2026 (20:34Z): 804,193 bytes, sha256 opening d3d48bc7930b92bf, 39 pages. READ AT TEXT, WHOLE, the list of refere
+  :404 A LINE SAYS WHERE IT WAS READ | E. Bombieri and A. Ghosh, *Around the Davenport–Heilbronn function*, Russian Math. Surveys 66:2 (2011), 221–270. Read at content in this laboratory's bank of its sentences (relay data/b755_literature.txt :77–:127): §5.1, Table 1 (p. 246) an
+      :404 Read at content in this laboratory's bank of its sentences (relay data/b755_literature.txt :77–:127): §5.1, Table 1 (p.
+      :404 Not re-read for this paper.
+  :405 NOT READ | E. Bombieri and J. Mueller, *On the zeros of certain Epstein zeta functions*, Forum Math. 20 (2008), 359–385. Cited as *The Control at Discriminant −23* cites it, through Lee (2012, p. 3) and Bombieri and Ghosh (2011, p. 229), who state its
+      :405 not read for this paper.
+  :406 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY | Eto, Reading Alpöge's proof of the Riemann hypothesis, version 1, 25 November 2026. A preprint. Read whole.
+  :407 A LINE SAYS WHERE IT WAS READ | Rubinstein (at whose behest), The Alpöge–Claude proof of the Riemann hypothesis explained for the Riemann zeta function, working drafts of 21 and 22 November 2026. Read at the head and searched by word; his public page as the author pasted 
+      :407 Read at the head and searched by word;
+      :337 preprints and a note, read whole, except Rubinstein's guide and Slijepčević's account, read at their heads and searched by word;
+      :376 Two longer accounts, Rubinstein's working guide and Slijepčević's, were read at their heads and searched by word for such a function, and none was found.
+  :408 A LINE SAYS WHERE IT WAS READ | Slijepčević, Alpöge's proof of the Riemann hypothesis for Dirichlet L-functions, 27 November 2026. A preprint. Read at the head and searched by word.
+      :408 Read at the head and searched by word.
+      :337 preprints and a note, read whole, except Rubinstein's guide and Slijepčević's account, read at their heads and searched by word;
+      :376 Two longer accounts, Rubinstein's working guide and Slijepčević's, were read at their heads and searched by word for such a function, and none was found.
+  :409 READ AT CONTENT, BY THE BIBLIOGRAPHY | K. Takamatsu, K. Murakami, S. Matsumoto and twelve others, *Pruned or Rewritten? Tracing Declarations Across Three Versions of a 17-Million-Line Lean Proof of the Riemann Hypothesis, Based on Eduinformatics*, arXiv:2611.38669v1 (28 November
+      BIBLIOGRAPHY.md: | `2611.38669` | K. Takamatsu, K. Murakami, S. Matsumoto, T. Akiyama, S. Matsumoto, K. Kunida, S. Takahashi, T. Matsuo, S. Hirokawa, K. Tsuruta, R. Kozaki, S. Nishida, K. Takamatsu, F. L. Gaol, M. Mori, Pruned or Rewritten? Tracing Declarations Across Three Versions of a 17-Million-Line Lean Proof o
+  :410 A LINE SAYS WHERE IT WAS READ | Titchmarsh, The Theory of the Riemann Zeta-Function, 2nd ed. (1986). Read at text for this paper: §4.12, Theorem 4.13 and the opening of §4.16.
+      :410 Read at text for this paper: §4.12, Theorem 4.13 and the opening of §4.16.
+      :333 Titchmarsh, §4.12 with its equation (4.12.4), Theorem 4.13's condition and the opening of §4.16, read at text |
+  :411 NOT READ | A. Weil, *Sur certains groupes d'opérateurs unitaires*, Acta Math. 111 (1964), 143–211. Read at text on 9 December 2026: the introduction (pp. 143–144), Chapter I no. 14 with Theorem 2 and the remark after its corollaries (pp. 161–162), and
+      :411 Read at text on 9 December 2026: the introduction (pp.
+      :411 Not read whole.
+  :412 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY | Zhang, A preliminary note on Alpöge's proposed proof of the generalized Riemann hypothesis, 22 November 2026. A preprint. Read whole.
+  :413 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY | Inside the Lean 4 Proof of the Generalized Riemann Hypothesis, a reader's guide of 20 November 2026 written by an AI system at a reader's prompt. Read whole.
+  :414 READ AT CONTENT, BY THE BIBLIOGRAPHY | Andrews, Connes and La Gatta, arXiv:2611.13129v1 (2026). A preprint. Read whole.
+      BIBLIOGRAPHY.md: | `2611.13129` | Andrews, Connes and La Gatta, arXiv:2611.13129v1 (9 November 2026), a preprint | `READ-AT-CONTENT (NAVIGATOR-SIDE)` — Read whole. Spectral Inertness; the registration of [REG]. Its last page carries its writers' contact details, which no bank of this act prints (part 3 of `(R389)`, 
+  :415 READ AT CONTENT, BY THE BIBLIOGRAPHY | Claude (Anthropic), More than two thirds of the zeros of the Riemann zeta function are simple and on the critical line, a paper dated 11 August 2026. A preprint. Read whole.
+      BIBLIOGRAPHY.md: | `ClaudeAnthropic2026` | Claude (Anthropic), More than two thirds of the zeros of the Riemann zeta function are simple and on the critical line, a paper dated 11 August 2026, 17 pages, a preprint | `READ-AT-CONTENT (NAVIGATOR-SIDE)` — the digest the monograph's analytic-row note of 22 September car
+      BIBLIOGRAPHY.md: | `2612.09198` | W. D. Banks, The Alpöge-Claude proof of the Riemann hypothesis, arXiv:2612.09198v1, 5 December 2026 | `READ-AT-CONTENT (NAVIGATOR-SIDE)` — The author's file of 9 December 2026 (20:34Z): 804,193 bytes, sha256 opening d3d48bc7930b92bf, 39 pages. READ AT TEXT, WHOLE, the list of refere
+  :416 READ AT AN ABSTRACT AND A PART NAMED BESIDE IT: FOR THE READ | B. Liu, *On a complete written proof of the Generalized Riemann Hypothesis for Dirichlet L-Functions*, arXiv:2611.38136v2 (1 December 2026). A preprint of about 700 pages. Read at text in part on 9 December 2026: the abstract, §1, §2.1, §3.
+      :416 Read at text in part on 9 December 2026: the abstract, §1, §2.1, §3.6 and Lemma 46.1;
+      :416 the rest searched by word and not read.
+  :417 READ AT AN ABSTRACT AND A PART NAMED BESIDE IT: FOR THE READ | B. Liu, *On the Generalized Riemann Hypothesis for Totally Real and CM Fields*, arXiv:2612.00545v1 (30 November 2026); an earlier edition is HexagonMath 2611.01371v3 (29 November 2026). A preprint. Read at text in part on 9 December 2026 in
+      :417 Read at text in part on 9 December 2026 in both editions: the abstract, §1, §3.5 and Lemma 23.1 with the opening of its proof;
+      :417 the rest not read.
+  :418 READ AT AN ABSTRACT AND A PART NAMED BESIDE IT: FOR THE READ | Axiom Math, *Report: The Extended Riemann Hypothesis for Dedekind zeta functions of totally real fields*, HexagonMath 2611.01389v1 (29 November 2026). A preprint of 73 pages. Read at text in part on 9 December 2026: the abstract, §1, §2.1, 
+      :418 Read at text in part on 9 December 2026: the abstract, §1, §2.1, Theorem 5.7 with its proof, §6.3, §6.4 and Appendix A.1 to A.3;
+      :418 the rest not read.
+  :419 NOT READ | J. Wang, *From Lean to a Natural-Language Proof of the Riemann Hypothesis: A Multi-Agent AI Approach Using a Proof Dependency Graph*, HexagonMath 2611.01238v2 (30 November 2026). A preprint of about 330 pages. Read at text in part on 9 Dece
+      :419 Read at text in part on 9 December 2026: Part I;
+      :419 the rest searched by word and not read.
+  :420 NOT READ | B. Naskręcki, *The announced proof of the Riemann hypothesis, read as mathematics*, a web site, edition 40 of 5 December 2026. Read at its opening page and at the opening page of its Chapter II on 9 December 2026; its notes and handouts not
+      :420 Read at its opening page and at the opening page of its Chapter II on 9 December 2026;
+      :420 its notes and handouts not read.
+  :421 NOT READ AT CONTENT, BY THE BIBLIOGRAPHY | A. Connes and D. Kastoris, *On eigenvalues of the Weil quadratic form*, arXiv:2612.11934v1 (7 December 2026). A preprint of 30 pages. Read whole at text on 9 December 2026; its proofs were read and not checked line by line.
+      BIBLIOGRAPHY.md: | ### **`crmath.780` (2025)** | ### **J.-P. Ramis, F. Richard-Jung, J. Thomann, *New eigenfunctions for the negative part of the Connes–Moscovici prolate spectrum*, Comptes Rendus Mathématique **363** (2025), 1065–1081; online 29 September 2025; DOI [10.5802/crmath.780](https://doi.org/10.5802/crmat
+      BIBLIOGRAPHY.md: | ### **`2006.13771`** | ### **Connes–Consani, *Weil positivity and Trace formula: the archimedean place*** — [arxiv.org/abs/2006.13771](https://arxiv.org/abs/2006.13771) | ### **ENTERS THE CORPUS WITH THIS FILE.** Title and authors **established at content** 2026-08-25 (b171); equation (14) and the
+  :422 A LINE SAYS WHERE IT WAS READ | Davenport and Heilbronn (1936). Read at its opening page; their theorem for class number above one is cited as Lee states it.
+      :422 Read at its opening page;
+  :423 NOT READ AT CONTENT, BY THE BIBLIOGRAPHY | Garunkštis, Zeros of the extended Selberg class zeta-functions and of their derivatives, arXiv:1904.03123v2 (2019). A preprint. Read whole.
+      BIBLIOGRAPHY.md: | `1904.03123` | Garunkštis, Zeros of the extended Selberg class zeta-functions and of their derivatives, arXiv:1904.03123v2 (30 October 2019), the preprint of the paper Simplicity of Riemann Zeros gives as Turkish Journal of Mathematics 43 (2019), 2921-2930 | `READ-AT-CONTENT (NAVIGATOR-SIDE)` — Re
+      BIBLIOGRAPHY.md: | `1904.03123` | R. Garunkštis, Zeros of the extended Selberg class zeta-functions and of their derivatives, arXiv:1904.03123v2 (30 October 2019), 12 pages | `READ-AT-CONTENT` — the abstract and the Introduction read at text by the seat on 9 December from the author’s PDF, by its text layer at pp. 1
+  :424 NOT READ | Hejhal (1987), and Bombieri and Hejhal (1987): cited as *The Control at Discriminant −23* cites them; not read for this paper.
+      :424 not read for this paper.
+  :425 NOT READ | Connes, Consani and Moscovici, arXiv:2511.22755v1; Suzuki, arXiv:2606.09096v4 and arXiv:2610.32704v1: preprints, cited as *Paths to the critical line* states them; not read for this paper.
+      :425 not read for this paper.
+  :426 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY | Lee, On the zeros of Epstein zeta functions, arXiv:1204.6297v1. A preprint. Read whole.
+  :427 READ AT AN ABSTRACT AND A PART NAMED BESIDE IT: FOR THE READ | Rodgers and Tao, The de Bruijn–Newman constant is non-negative, Forum Math. Pi 8 (2020). Read at text in its arXiv form: the abstract and §1 to Theorem 1.
+      :427 Read at text in its arXiv form: the abstract and §1 to Theorem 1.
+  :428 NOT READ AT CONTENT, BY THE BIBLIOGRAPHY | Baker (1971): cited as *The Control at Discriminant −23* cites it.
+      BIBLIOGRAPHY.md: | `Baker1971` | A. Baker (1971) | `TITLE-UNVERIFIED` — cited as the Epstein document’s §9.10 records the kernel citing it (C2Walk.lean, the docstring of `walk`), for the eighteen fields of class number 2; not read |
+  :429 READ AT AN ABSTRACT AND A PART NAMED BESIDE IT: FOR THE READ | Stark, On complex quadratic fields with class-number two, Math. Comp. 29 (1975). Read at text: the abstract and §1 with Theorems 1 and 2.
+      :429 Read at text: the abstract and §1 with Theorems 1 and 2.
+  :430 NOT READ | Weil's explicit formula and criterion, and Landau's theorem on Dirichlet series with coefficients of one sign: named as this laboratory's criterion paper cites them; not read for this paper.
+      :430 not read for this paper.
+  :432 TITLES IN ITALICS, NO AUTHOR NAMED | **Companion papers of this laboratory, cited by title.** *A Place to Stand*; the criterion paper; *The Control at Discriminant −23*; *The Instructions in the Specification of ξ(s), Stage by Stage*; *Paths to the critical line*; *The Residue
+
+## (c) BESIDE IT ((R405)(2)(u), b795`s gate reads, the reference tool run as b782`s (7) ran it): THE PAPER`S SECTION OF tools/b795_refcompare.py`S BANK, relay data/b795_refcompare.txt (20188 bytes, sha256 c8f9b392a65a8976), whole; no map of (R387), (R388) or (R390) holds a line for this paper, so each line reads NOT IN THE MAP; a line NOT IN THE MAP is read by the seat`s hand against BIBLIOGRAPHY.md and the source banks; [W10]`s lines are not items; [W11]`s are printed once
+  | ## THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION v1.2 (phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_2.md, its References from :396, the body to :265): ROWS 31 ; AGREES 0 ; DIFFERS 0 ; NOT IN THE MAP 31
+  |   :400 Alpöge and Furman, More than two thirds of | MAP - = - | THE LINE: READ AT TEXT | NOT IN THE MAP
+  |       BESIDE, FOR THE HAND READ: authors Alpöge, Furman ; source rows NONE FOUND ; BIBLIOGRAPHY.md lines none
+  |   :401 Alpöge, an untitled note of four pages accompanying | MAP - = - | THE LINE: READ WHOLE | NOT IN THE MAP
+  |       BESIDE, FOR THE HAND READ: authors Alpöge ; source rows b792:SR-27 BY ITS AUTHORS AND YEAR ; BIBLIOGRAPHY.md lines :488, :489, :490, :491, :492, :497
+  |   :402 Askianakis, Recombining earlier mathematics in an AI-assisted proof, | MAP - = - | THE LINE: READ WHOLE | NOT IN THE MAP
+  |       BESIDE, FOR THE HAND READ: authors Askianakis ; source rows NONE FOUND ; BIBLIOGRAPHY.md lines none
+  |   :403 W. D. Banks, *The Alpöge–Claude proof of the | MAP - = - | THE LINE: READ WHOLE | NOT IN THE MAP
+  |       BESIDE, FOR THE HAND READ: authors Banks ; source rows b792:SR-27 BY ITS arXiv NUMBER ; BIBLIOGRAPHY.md lines :489
+  |   :404 E. Bombieri and A. Ghosh, *Around the Davenport–Heilbronn | MAP - = - | THE LINE: READ | NOT IN THE MAP
+  |       BESIDE, FOR THE HAND READ: authors Bombieri, Ghosh ; source rows b776:SRC-6 BY ITS AUTHORS AND YEAR ; BIBLIOGRAPHY.md lines :288
+  |   :405 E. Bombieri and J. Mueller, *On the zeros | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :406 Eto, Reading Alpöge's proof of the Riemann hypothesis, | MAP - = - | THE LINE: READ WHOLE | NOT IN THE MAP
+  |       BESIDE, FOR THE HAND READ: authors Eto ; source rows NONE FOUND ; BIBLIOGRAPHY.md lines none
+  |   :407 Rubinstein (at whose behest), The Alpöge–Claude proof of | MAP - = - | THE LINE: READ | NOT IN THE MAP
+  |       BESIDE, FOR THE HAND READ: authors behest) ; source rows NONE FOUND ; BIBLIOGRAPHY.md lines none
+  |   :408 Slijepčević, Alpöge's proof of the Riemann hypothesis for | MAP - = - | THE LINE: READ | NOT IN THE MAP
+  |       BESIDE, FOR THE HAND READ: authors Slijepčević ; source rows NONE FOUND ; BIBLIOGRAPHY.md lines none
+  |   :409 K. Takamatsu, K. Murakami, S. Matsumoto and twelve | MAP - = - | THE LINE: READ WHOLE | NOT IN THE MAP
+  |       BESIDE, FOR THE HAND READ: authors Takamatsu, Murakami, Matsumoto, others ; source rows b792:SR-25 BY ITS arXiv NUMBER ; BIBLIOGRAPHY.md lines none
+  |   :410 Titchmarsh, The Theory of the Riemann Zeta-Function, 2nd | MAP - = - | THE LINE: READ AT TEXT | NOT IN THE MAP
+  |       BESIDE, FOR THE HAND READ: authors Titchmarsh ; source rows b776:SRC-44 BY ITS AUTHORS AND YEAR ; b777:SRC-R26 BY ITS AUTHORS ALONE, THE ROW`S WORK NAMING NO YEAR ; BIBLIOGRAPHY.md lines :188, :269, :285, :327, :373, :466
+  |   :411 A. Weil, *Sur certains groupes d'opérateurs unitaires*, Acta | MAP - = - | THE LINE: READ AT TEXT | NOT IN THE MAP
+  |       BESIDE, FOR THE HAND READ: authors Weil ; source rows b776:SRC-17 BY ITS AUTHORS ALONE, THE ROW`S WORK NAMING NO YEAR ; b792:SR-26 BY ITS AUTHORS AND YEAR ; BIBLIOGRAPHY.md lines :59, :61, :199, :283, :297, :300, :318, :321
+  |   :412 Zhang, A preliminary note on Alpöge's proposed proof | MAP - = - | THE LINE: READ WHOLE | NOT IN THE MAP
+  |       BESIDE, FOR THE HAND READ: authors Zhang ; source rows NONE FOUND ; BIBLIOGRAPHY.md lines none
+  |   :413 Inside the Lean 4 Proof of the Generalized | MAP - = - | THE LINE: READ WHOLE | NOT IN THE MAP
+  |       BESIDE, FOR THE HAND READ: authors Hypothesis ; source rows b776:SRC-43 BY ITS AUTHORS ALONE, THE ROW`S WORK NAMING NO YEAR ; b792:SR-25 BY ITS AUTHORS AND YEAR ; b792:SR-34 BY ITS AUTHORS AND YEAR ; BIBLIOGRAPHY.md lines :32, :270, :298, :320, :321, :326, :329, :349
+  |   :414 Andrews, Connes and La Gatta, arXiv:2611.13129v1 (2026). A | MAP - = - | THE LINE: READ WHOLE | NOT IN THE MAP
+  |       BESIDE, FOR THE HAND READ: authors Andrews ; source rows b779:SRC-U9 BY ITS arXiv NUMBER ; BIBLIOGRAPHY.md lines :406, :497
+  |   :415 Claude (Anthropic), More than two thirds of the | MAP - = - | THE LINE: READ WHOLE | NOT IN THE MAP
+  |       BESIDE, FOR THE HAND READ: authors (Anthropic) ; source rows b780:SRC-V2 BY ITS AUTHORS ALONE, THE LINE NAMING NO YEAR ; BIBLIOGRAPHY.md lines :426
+  |   :416 B. Liu, *On a complete written proof of | MAP - = - | THE LINE: READ AT TEXT | NOT IN THE MAP
+  |       BESIDE, FOR THE HAND READ: authors Liu ; source rows NONE FOUND ; BIBLIOGRAPHY.md lines none
+  |   :417 B. Liu, *On the Generalized Riemann Hypothesis for | MAP - = - | THE LINE: READ AT TEXT | NOT IN THE MAP
+  |       BESIDE, FOR THE HAND READ: authors Liu ; source rows NONE FOUND ; BIBLIOGRAPHY.md lines none
+  |   :418 Axiom Math, *Report: The Extended Riemann Hypothesis for | MAP - = - | THE LINE: READ AT TEXT | NOT IN THE MAP
+  |       BESIDE, FOR THE HAND READ: authors Math ; source rows b792:SR-34 BY ITS AUTHORS AND YEAR ; BIBLIOGRAPHY.md lines :51, :62, :215, :271, :272, :273, :284, :288
+  |   :419 J. Wang, *From Lean to a Natural-Language Proof | MAP - = - | THE LINE: READ AT TEXT | NOT IN THE MAP
+  |       BESIDE, FOR THE HAND READ: authors Wang ; source rows NONE FOUND ; BIBLIOGRAPHY.md lines none
+  |   :420 B. Naskręcki, *The announced proof of the Riemann | MAP - = - | THE LINE: READ | NOT IN THE MAP
+  |       BESIDE, FOR THE HAND READ: authors Naskręcki ; source rows b792:SR-32 BY ITS AUTHORS AND YEAR ; BIBLIOGRAPHY.md lines :491
+  |   :421 A. Connes and D. Kastoris, *On eigenvalues of | MAP - = - | THE LINE: READ WHOLE | NOT IN THE MAP
+  |       BESIDE, FOR THE HAND READ: authors Connes, Kastoris ; source rows b792:SR-29 BY ITS arXiv NUMBER ; BIBLIOGRAPHY.md lines :490, :497
+  |   :422 Davenport and Heilbronn (1936). Read at its opening | MAP - = - | THE LINE: READ | NOT IN THE MAP
+  |       BESIDE, FOR THE HAND READ: authors Davenport, states ; source rows NONE FOUND ; BIBLIOGRAPHY.md lines :285
+  |   :423 Garunkštis, Zeros of the extended Selberg class zeta-functions | MAP - = - | THE LINE: READ WHOLE | NOT IN THE MAP
+  |       BESIDE, FOR THE HAND READ: authors Garunkštis ; source rows b783:SRC-W3 BY ITS arXiv NUMBER ; b788:SR-8 BY ITS arXiv NUMBER ; BIBLIOGRAPHY.md lines :448, :469
+  |   :424 Hejhal (1987), and Bombieri and Hejhal (1987): cited | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :425 Connes, Consani and Moscovici, arXiv:2511.22755v1; Suzuki, arXiv:2606.09096v4 and | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :426 Lee, On the zeros of Epstein zeta functions, | MAP - = - | THE LINE: READ WHOLE | NOT IN THE MAP
+  |       BESIDE, FOR THE HAND READ: authors Lee ; source rows b776:SRC-4 BY ITS arXiv NUMBER ; b776:SRC-37 BY ITS AUTHORS ALONE, THE ROW`S WORK NAMING NO YEAR ; b777:SRC-R22 BY ITS arXiv NUMBER ; b792:SR-10 BY ITS AUTHORS ALONE, THE LINE NAMING NO YEAR ; BIBLIOGRAPHY.md lines :255, :286, :320, :370, :480
+  |   :427 Rodgers and Tao, The de Bruijn–Newman constant is | MAP - = - | THE LINE: READ AT TEXT | NOT IN THE MAP
+  |       BESIDE, FOR THE HAND READ: authors Rodgers, Tao ; source rows b780:SRC-V3 BY ITS AUTHORS AND YEAR ; BIBLIOGRAPHY.md lines :427
+  |   :428 Baker (1971): cited as *The Control at Discriminant | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :429 Stark, On complex quadratic fields with class-number two, | MAP - = - | THE LINE: READ AT TEXT | NOT IN THE MAP
+  |       BESIDE, FOR THE HAND READ: authors Stark ; source rows NONE FOUND ; BIBLIOGRAPHY.md lines :259, :285, :335, :466, :492
+  |   :430 Weil's explicit formula and criterion, and Landau's theorem | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   THE WORKS THE BODY NAMES (14; with no reference line 7) ; THE MATCHERS` YIELD: version 1 (one or two names beside a year, a possessive with a year, an arXiv number) 1, with no reference line 0 ; version 2 (and lists with particles, each name alone, works by a possessive, lists with no year) 14, with no reference line 7:
+  |     :25 Andrews and Connes and Gatta (no year) -- NO LINE HOLDS THEM ALL: Andrews at :414 ; Connes at :421, :425 ; Gatta NO REFERENCE LINE [v2]
+  |     :107 Davenport and Heilbronn (no year) -- NO LINE HOLDS THEM ALL: Davenport at :422 ; Heilbronn NO REFERENCE LINE [v2]
+  |     :143 Connes and Consani and Moscovici (no year) -- HAS A LINE AT :425 [v2]
+  |     :155 Connes and Kastoris (no year) -- HAS A LINE AT :421 [v2]
+  |     :179 Bombieri and Ghosh (no year) -- HAS A LINE AT :404 [v2]
+  |     :183 Bombieri and Mueller (no year) -- HAS A LINE AT :405 [v2]
+  |     :191 Rodgers and Tao (no year) -- NO LINE HOLDS THEM ALL: Rodgers at :427 ; Tao NO REFERENCE LINE [v2]
+  |     :192 Furman (no year) -- NO REFERENCE LINE [v2]
+  |     :192 Alpöge and Furman (no year) -- NO LINE HOLDS THEM ALL: Alpöge at :400, :401 ; Furman NO REFERENCE LINE [v2]
+  |     :194 Heilbronn and Epstein (no year) -- NO LINE HOLDS THEM ALL: Heilbronn NO REFERENCE LINE ; Epstein NO REFERENCE LINE [v2]
+  |     :194 Bombieri and Hejhal (no year) -- NO LINE HOLDS THEM ALL: Bombieri at :404, :405, :424 ; Hejhal NO REFERENCE LINE [v2]
+  |     :213 Alpöge (no year) -- HAS A LINE AT :400, :401 [v2]
+  |     :229 Weil 1964 -- HAS A LINE AT :411 [v1]
+  |     :237 Zhang (no year) -- HAS A LINE AT :412 [v2]
+  |   [W10] THE REFERENCE LINES NONE OF WHOSE BODY LINES NAMES ALL THEIR AUTHORS (10), each line existing, NOT ITEMS:
+  |     :402 Askianakis, Recombining earlier mathematics in an
+  |     :406 Eto, Reading Alpöge's proof of the
+  |     :408 Slijepčević, Alpöge's proof of the Riemann
+  |     :409 K. Takamatsu, K. Murakami, S. Matsumoto
+  |     :413 Inside the Lean 4 Proof of
+  |     :415 Claude (Anthropic), More than two thirds
+  |     :420 B. Naskręcki, *The announced proof of
+  |     :424 Hejhal (1987), and Bombieri and Hejhal
+  |     :425 Connes, Consani and Moscovici, arXiv:2511.22755v1; Suzuki,
+  |     :426 Lee, On the zeros of Epstein
+  |   [W11] THE LINES "Not read; named for the history" (0)
+  line (c)`s entries of a kind that says neither where it was read nor the paper read, for the read: 16 ; :402 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY ; :405 NOT READ ; :406 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY ; :411 NOT READ ; :412 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY ; :413 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY ; :419 NOT READ ; :420 NOT READ ; :421 NOT READ AT CONTENT, BY THE BIBLIOGRAPHY ; :423 NOT READ AT CONTENT, BY THE BIBLIOGRAPHY ; :424 NOT READ ; :425 NOT READ ; :426 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY ; :428 NOT READ AT CONTENT, BY THE BIBLIOGRAPHY ; :430 NOT READ ; :432 TITLES IN ITALICS, NO AUTHOR NAMED
+## (d) THE SUMMARY (b782`s line (d), carried): THE EDITION HOLDS NO LINE OPENING "**Summary" -- LINE (d) VACUOUS, NO POINTER TO READ; the head`s lines are printed under (a) for the read
+## (e) MUTUAL LIGHT: banked for the read, relay data/b795_sweep_ALP.txt; the papers inside at the clone`s ea7c9450, its own earlier edition (THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_1.md) set apart: *A Place to Stand* ; *Balance and Positivity: What the Euler Product's Symmetry Gives and What the Explicit Formula Asks* ; *Exhaustive Enumeration as a Mathematical Method* ; *Index Arity at the Critical Line* ; *Invariance Barriers in Analytic Number Theory* ; *Paths to the critical line* ; *Simplicity of Riemann Zeros* ; *The Silence of Foundations* ; *Spectral Inertness of the Product Formula* ; *The Control at Discriminant −23: the Zeta Function of the Principal Form x² + xy + 6y²* ; *The Exclusion Argument for ξ(s), Step by Step: Where Each Step Stands and What the Control at −23 Shows* ; *The Instructions in the Specification of ξ(s), Stage by Stage: Which Structures Bear on the Zeros and the Condition Each Carries* ; *The Level Curves of the Real Part of ξ: the Geometric Path to the Line, One Zero on Each Arc, and Where the Hadamard Sum Stops* ; *The Pair {2, 3} and the Seven Quadratic Fields of Conductor Dividing 24* ; *The Residue of the Riemann Hypothesis* ; *The Unconditional Surround of ξ* ; *The Third Identity Element of Arithmetic* ; *Weil positivity is equivalent to the Riemann Hypothesis: the criterion compiled in Lean, with a control it detects* ; *Which Structure Confines the Zeros? The Euler Product, the Class Zeta Functions at Class Numbers 2 and 3, and the Weil Form Beside the Dedekind Zeta* ; its verdict: THE SWEEP FOR TEXT ALP: PAPERS INSIDE 19 ; (i) DECLARATIONS BOTH CITE 77 ; (ii) POINTERS 43 (THE SECTION BENEATH NAMED 4, BY WORDS SHARED 32, THE HEAD 7) ; (iii) TERMS IN BOTH 35, NEAR 3 ; (iv) SENTENCES MATCHED 3 OF 685, CLAIMS MET 3 OF 16 ; THE ENTERING PAPER`S ROWS REFUSED 0 ; IT DECIDES NOTHING
+  b782`s (6)(b), carried: THE SWEEP`S SECTION AGAINST A PLACE TO STAND v7.5 (A_Place_to_Stand_v7_5.md), whole, 86 lines, for the read of each line that sets a sentence of this edition beside one of the monograph`s: where the two differ it is printed with both sentences, and it does not hold the edition back if the edition`s sentence is the one a compiled statement or a read source carries; the closing lists each such line for the monograph`s next edition
+  | ## AGAINST *A Place to Stand*
+  | ### (i) declarations cited by both: 8 (the entering cites 38, this paper 88)
+  |   `SIDEExplicitFormula.B321.ch_iff_rh` at SIDE-explicit-formula
+  |     E :295 T23 at v0.51 | claim: The balance form of the located statement is equivalent to the Riemann Hypothesis | grade: DERIVES | status: derived; equivalent to the Hypothesis; shows the premise is the Hypothesis restated
+  |     P :1879 K4 at v0.51 | claim: The premise of the syllogism (at the real part of every nontrivial zero the balance p^(−σ) = p^(−(1−σ)) holds at some prime) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: derived; it shows the premise is the Hypothesis in the account's own terms; its axioms are in the print of the build at v0.51
+  |   `SIDEExplicitFormula.Doubling.positivity_not_imp_simplicity` at SIDE-explicit-formula
+  |     E :290 T18 at v0.51 | claim: Within the scheme of configurations, positivity does not imply that every point has multiplicity one | grade: DERIVES of a statement about the scheme | status: derived, by a constructed configuration with a doubled point; not a statement about a zeta function
+  |     P :1957 P2 at v0.51 | claim: Within the schema, Weil positivity does not imply simplicity | grade: DERIVES | status: derived, by a configuration with a doubled point; simplicity is a statement apart from location; its axioms are in the print of the build at v0.51
+  |   `SIDEExplicitFormula.GRHWeil.h2_sign_chi_iff_grh_chi` at SIDE-explicit-formula
+  |     E :273 T2 at v0.51 | claim: The same at a primitive character other than the trivial one | grade: DERIVES | status: derived; an equivalence between two statements neither of which it proves
+  |     P :1876 K3 at v0.51 | claim: The same equivalence at every primitive Dirichlet character other than the trivial one | grade: DERIVES | status: derived for each primitive χ ≠ 1
+  |   `SIDEExplicitFormula.Schema.Family.family_theorem` at SIDE-explicit-formula
+  |     E :277 T6 at v0.51 | claim: Positivity for the family at q is the Hypothesis for each of its primitive characters | grade: DERIVES | status: derived; an equivalence
+  |     P :1878 K3 at v0.51 | claim: Weil positivity summed over the characters of a modulus holds exactly when the Hypothesis holds at each character's primitive inducer | grade: DERIVES | status: derived, as an equivalence between statements of which neither is proved
+  |   `SIDEExplicitFormula.Simplicity.SimpleProportion` at SIDE-explicit-formula
+  |     E :293 T21 at v0.51 | claim: At least two thirds of the zeros in a dyadic range, with multiplicity, are simple and on the line, for all large heights | grade: definition | status: a hypothesis by design; carried from zeta23, where the file says it is compiled; not compiled here
+  |     P :1958 P3 at v0.51 | claim: At most a third of the zeros, with multiplicity, fall outside the simple zeros on the line | grade: INTERFACES on the premise named, the two-thirds theorem | status: follows from the premise, which is carried from its source and discharged there, not in this kernel. The record names the source's theorem as `thmB₀_mult` (relay `data/b596_lemmas.txt` :140 to :146); ...
+  |   `SIDEExplicitFormula.Simplicity.exceptional_mass_le_third` at SIDE-explicit-formula
+  |     E :294 T22 at v0.51 | claim: Under T21, the count with multiplicity less the simple zeros on the line is eventually at most a third of the count, plus ε | grade: INTERFACES on the named premise T21 | status: follows from the premise
+  |     P :1958 P3 at v0.51 | claim: At most a third of the zeros, with multiplicity, fall outside the simple zeros on the line | grade: INTERFACES on the premise named, the two-thirds theorem | status: follows from the premise, which is carried from its source and discharged there, not in this kernel. The record names the source's theorem as `thmB₀_mult` (relay `data/b596_lemmas.txt` :140 to :146); ...
+  |   `SIDEExplicitFormula.Simplicity.simplicity_iff` at SIDE-explicit-formula
+  |     E :292 T20 at v0.51 | claim: The simplicity statement reads: every nontrivial zero of ζ has analytic order one | grade: definition, checked by a statement true by unfolding | status: a statement named; neither it nor its negation is proved
+  |     P :1956 P1 at v0.51 | claim: The simplicity statement: every nontrivial zero of ζ has multiplicity one | grade: definition, with its unfolding derived | status: a named premise of Part IV's strategy; not proved; its axioms are in the print of the build at v0.51
+  |   `SIDEExplicitFormula.Window.controlFailureExists` at SIDE-explicit-formula
+  |     E :275 T4 at v0.51 | claim: The control's arithmetic side is negative at a test function of classK supported in [−log 1024, log 1024] | grade: DERIVES | status: derived; detected at the control
+  |     P :1885 K9 at v0.51 | claim: A named test function of the class makes the arithmetic side of the control's explicit formula negative: the criterion detects the control | grade: DERIVES | status: derived: a function of the class, supported in \|u\| ≤ log 1024, at which the arithmetic side has negative real part. The declaration's name is the kernel's own
+  | ### (ii) pointers: the entering to this paper 8 ; this paper to the entering 0
+  |   E -> P, at (the head): The account the criterion serves is that of the monograph *A Place to Stand*.
+  |       beneath, the section of the paper pointed to, BY WORDS SHARED (3: account, criterion, monograph): On This Work
+  |       | :23 This monograph sets out what acts on the zeros of the Riemann zeta function and where the Riemann Hypothesis rests. Its result has three parts. *The specification:* the completed zeta function ξ is determined by the chain n² → θ → ξ with no free parameter, and what acts on its zeros is catalogued in...
+  |       | :25 Why the line stands at one half has an answer of its own. σ = 1/2 is the third of three fixed points: n ↦ −n fixes 0, n ↦ 1/n fixes 1, and the reflection σ ↦ 1 − σ fixes 1/2, where every prime power meets its reflection. In that sense, and in no algebraic one, 1/2 is a third identity element. The cr...
+  |       | :27 Each of the seven classes is checked. Six carry a condition that holds at σ = 1/2 alone, the spectral one by its definition, and the seventh contributes a constant; each is compiled as a statement about a real σ, and the step from the classes to the zeros of ξ is the located statement. Five derivati...
+  |   E -> P, at (the head): - **(A)** The Alpöge archive's final statement and the one statement on which the account of *A Place to Stand* rests are joined by a compiled theorem: the second follows from the first.
+  |       beneath, the section of the paper pointed to, BY WORDS SHARED (8: account, compiled, first, follows, rests, second, statement, theorem): 20.5 Scope
+  |       | :1143 The SIDE conditions are read here at primitive Dirichlet characters. What is compiled there is the criterion in both directions, its factorization over the characters of a modulus, and the classes' conditions (§20.1). Extensions to Hecke L-functions over number fields, automorphic L-functions, and s...
+  |       | :1145 ---
+  |       | :1147 *End of Part III*
+  |   E -> P, at 2. The Alpöge archive's final statement, read in the account's terms: **The account and its one premise.** *A Place to Stand* gives an account of where the zeros of ξ lie by enumeration.
+  |       beneath, the section of the paper pointed to, BY WORDS SHARED (5: account, enumeration, gives, premise, zeros): How to Read This Work
+  |       | :39 **How the page and the kernel are read together.** This work is written twice. The page gives the reasoning in ordinary mathematics: why each step holds and how the steps fit. The Lean kernels give the same statements exactly, each with every premise it uses written into it and checked against Mathl...
+  |       | :41 Six companion papers develop individual components of the account in standalone form, and each can be read and evaluated without the others. This monograph contains the whole account. The criterion and its control are stated in full in two further papers, *Weil Positivity Is Equivalent to the Rieman...
+  |       | :43 The six companion papers, each with the part of this monograph it develops:
+  |   E -> P, at 5. The sign of the coefficients: *A Place to Stand* names the Euler product as the ingredient that discerns in the comparison with the control, and says that the positivity which places zeros is carried by the prime side of the explicit formula, which the control's coefficients do not supply.
+  |       beneath, the section of the paper pointed to, BY WORDS SHARED (16: carried, coefficients, control, control's, discerns, euler, explicit, formula): 17.3 Zeros Wander
+  |       | :958 Two constraints press on the strip from opposite sides. From σ = 1 the Euler product forbids zeros: the classical zero-free region. From the line, the level curves cross at right angles at each simple zero, and the functional equation mirrors that to the other side. An off-line zero would have to si...
+  |       | :960 **Theorem (Davenport–Heilbronn 1936; Voronin 1976).** Let Q be a positive definite binary quadratic form with integer coefficients whose discriminant is the discriminant of an imaginary quadratic field of class number above 1. Then Z_Q(s) has infinitely many zeros in Re s > 1 (Davenport–Heilbronn), ...
+  |       | :962 The changed variable is the Euler product: mechanism class C₂ (Euler/multiplicative) in the catalogue, present in the specification of ζ and absent from the control's. This is the removal test: take one ingredient out of a specification and see whether the effect persists. Without the product, zeros...
+  |   E -> P, at 8. Location and order: *A Place to Stand* draws the conclusion in one sentence: the Euler product decides where zeros lie, not whether they are simple.
+  |       beneath, the section of the paper pointed to, BY WORDS SHARED (8: conclusion, draws, euler, product, simple, they, whether, zeros): Glossary
+  |       | :2095 **Arithmetic side** — In the explicit formula, the expression built from the pole, the primes and the real place. For a test function it equals the sum of the function's transform over the nontrivial zeros.
+  |       | :2097 **Balance equation** — p^(−σ) = p^(−(1−σ)), solved uniquely by σ = 1/2 for all primes p simultaneously. The equation expressing the third identity element.
+  |       | :2099 **classK** — The class of test functions of the located statement: even, twice continuously differentiable and compactly supported, and of the form h ∗ h̃ with h twice continuously differentiable and compactly supported.
+  |   E -> P, at Statements with no Lean statement: The account of *A Place to Stand* and its one premise (Section 2)
+  |       beneath, the section of the paper pointed to, NAMED (Section 2): 2.1 Definition
+  |       | :168 The three values 0, 1 and 1/2 are each the one fixed point of an involution: n ↦ −n fixes 0, n ↦ 1/n fixes 1, and σ ↦ 1 − σ fixes 1/2. The *Trivium* is the value σ = 1/2 taken as the third of these. In the coordinate w = σ − 1/2 the three sit at −1/2, 0 and +1/2, and the reflection exchanges the fir...
+  |   E -> P, at Placement: - ***A Place to Stand*** carries the whole account at length; Sections 5 and 8 cite its sentences on the Euler product.
+  |       beneath, the section of the paper pointed to, BY WORDS SHARED (3: account, carries, whole): 11.3 Falsification Criteria
+  |       | :564 The method is falsifiable in three ways:
+  |       | :566 **Direct:** A counterexample to the Mechanism Theorem in any determined system.
+  |       | :568 **Structural:** Discovery of a mechanism class not in the catalogue for any system where the catalogue was claimed exhaustive.
+  |   E -> P, at References (a reference entry): **Companion papers of this laboratory, cited by title.** *A Place to Stand*; the criterion paper; *The Control at Discriminant −23*; *The Instructions in the Specification of ξ(s), Stage by Stage*; *Paths to the critical line*; *The Residue of the Riemann Hypothesis*; *The Third Identity Element of Arithmetic*; *Which Structure Confines the Zeros?*; *Simplicity of Riemann Zeros*; *Balance and Posi...
+  |       beneath, the section of the paper pointed to, BY WORDS SHARED (29: arithmetic, cited, companion, control, criterion, critical, curves, discriminant): For readers of the deposited edition
+  |       | :2041 This section is for a reader of the edition deposited in July 2026 (v5.10.2). It says what that edition stated that does not stand, and what is true. Nothing here changes a compiled statement; each item is a correction of the monograph's wording to what its mathematics and its Lean support.
+  |       | :2043 **The edition called the account a proof; the account locates the Hypothesis at one statement.** The deposited edition headed its central statement "Theorem (Riemann's Theorem)", spoke throughout of "the proof", and in the same pages named one premise on which the syllogism rests (its §27.3). That p...
+  |       | :2045 **The five paths converge; they are not independent.** The edition said five traditions identify σ = 1/2 "through disjoint machinery". Each identifies σ = 1/2 inside its own machinery, and three of them obtain it from the same reflection σ ↦ 1 − σ. They are five convergent identifications of the lin...
+  | ### (iii) terms defined in both glossaries: 6 (the entering defines 11, this paper 49) ; near, for the read: 1
+  |   Arithmetic side  |  Arithmetic side
+  |     E :386 The pole term, minus the sum over prime powers, plus the archimedean term, of Weil's explicit formula at a test function.
+  |     P :2095 In the explicit formula, the expression built from the pole, the primes and the real place. For a test function it equals the sum of the function's transform over the nontrivial zeros.
+  |   classK  |  classK
+  |     E :387 The test functions of the criterion: even, twice continuously differentiable and of compact support, and of the form h ∗ h̃ with h twice continuously differentiable and of compact support.
+  |     P :2099 The class of test functions of the located statement: even, twice continuously differentiable and compactly supported, and of the form h ∗ h̃ with h twice continuously differentiable and compactly supported.
+  |   Control  |  Control
+  |     E :389 A function at which the statement under test is known to be false. Here the zeta function of x² + xy + 6y², the control at −23.
+  |     P :2111 A function at which the statement under test is known to be false, used to see whether a criterion or an argument tells it apart. This monograph's control is the Epstein zeta function of the form x² + xy + 6y², of discriminant −23: it has a functional equation, no Euler product, and a zero off the critical line (Chapter 17).
+  |   Detects  |  Detects / discerns
+  |     E :390 The criterion detects at a function when its form takes a negative value there and a zero off the line follows.
+  |     P :2117 The criterion *detects* a function when some test function of classK makes the arithmetic side of that function's explicit formula negative; the function then has a zero off the line. The criterion *discerns* two functions when it tells them apart in this way. A *discerning control* is a control the criterion detects.
+  |   Located statement  |  Located statement
+  |     E :391 The one premise of the account: that the list of instructions covers every way a zero of ξ could be placed. In its Weil form, Weil positivity on classK.
+  |     P :2147 The one statement to which the account of this monograph is carried: Weil positivity on classK. It is the step from the mechanism classes to the zeros of ξ, and it is compiled as equivalent to the Riemann Hypothesis (§27.3).
+  |   Simplicity statement  |  Simplicity statement
+  |     E :393 That every nontrivial zero of ζ has order one.
+  |     P :2179 Every nontrivial zero of ζ is simple; on the critical line, ξ′(ρ) ≠ 0 at every zero. A named premise of Part IV's strategy (§24.4). Its Lean name is `simplicity`.
+  |   NEAR: E :387 classK  |  P :2191 Weil positivity on classK
+  | 
+## b782`s (6)(c), carried: THE HEADINGS AND BOLD LEAD-INS, EACH READ FOR A COUNT THAT NAMES NOTHING: HEADINGS 19, BOLD LEAD-INS 66 ; WITH A COUNT WORD 16, listed for the seat`s read; one whose count names nothing is an item
+    :1 | HEADING | 23 | The Alpöge Archive Beside Weil's Criterion and Its Control at Discriminant −23: What Each Shows That the Other Does Not
+    :42 | LEAD-IN | Two, one | Two bases at one field.
+    :50 | LEAD-IN | one | The account and its one premise.
+    :56 | LEAD-IN | two | Positivity on the two premises.
+    :64 | LEAD-IN | Two | Two kinds of work.
+    :70 | HEADING | two | A family of characters is not a Dedekind zeta function without two corrections
+    :95 | LEAD-IN | seven | The seven conditions hold at the control.
+    :155 | LEAD-IN | one | Where the small eigenvalues at ζ come from, as now proved on one side.
+    :179 | LEAD-IN | one | The first row at the control: a model, a registered test and one certificate.
+    :190 | LEAD-IN | one | The geometry at one zero does not tell ξ from the control.
+    :209 | LEAD-IN | One, two | One index and two.
+    :343 | LEAD-IN | 2 | Section 2
+    :344 | LEAD-IN | 4 | Section 4
+    :345 | LEAD-IN | 7 | Section 7
+    :346 | LEAD-IN | 8 | Section 8
+    :347 | LEAD-IN | 9 | Section 9
+## b782`s (6)(c), carried: EACH SENTENCE OF THE BODY NAMING THE AUTHORS OF A REFERENCE LINE, BESIDE WHAT THE LINE SAYS WAS READ, for the seat`s read (a sentence that says a source lacks something, where the line does not say it was read whole, is an item): REFERENCE LINES 31 ; SENTENCES NAMING A SOURCE 155 ; WITH A VERB OF SAYING OR SHOWING 88 ; WITH A NEGATION, THE LINE NOT SAYING READ WHOLE 18 ; the authors read as tools/b779_refcompare.py`s (6), a name followed by a noun it names by eponym set aside
+    :9 [NAMES] In November 2026 a development in the Lean proof assistant was released whose final statement is the Riemann Hypothesis for the Riemann zeta function and for every Dirichlet L-function. || THE LINE :413 Inside the Lean 4 Proof of the | READ WHOLE | Read whole.
+    :9 [SAYS] We call it the Alpöge archive, and keep that name throughout. || THE LINE :401 Alpöge, an untitled note of four pages | READ WHOLE | Read whole.
+    :9 [SAYS] This paper reads the Alpöge archive beside a second object: Weil's positivity criterion compiled in Lean, together with a function at which the criterion's conclusion is false. || THE LINE :401 Alpöge, an untitled note of four pages | READ WHOLE | Read whole.
+    :11 [SAYS] "The Alpöge archive" always means the development released in November 2026, and a statement of it is called the Alpöge archive's. || THE LINE :401 Alpöge, an untitled note of four pages | READ WHOLE | Read whole.
+    :11 [NAMES] "SIDE-explicit-formula" is the Lean repository of this laboratory in which the criterion and its control are compiled, at its tag v0.51; || THE LINE :430 Weil's explicit formula and criterion, and Landau's | NO READ STATED | -
+    :11 [NAMES] Nothing of the Alpöge archive or of zeta23 is imported into SIDE-explicit-formula. || THE LINE :401 Alpöge, an untitled note of four pages | READ WHOLE | Read whole.
+    :13 [NAMES] it is compiled as equivalent to the Riemann Hypothesis. || THE LINE :413 Inside the Lean 4 Proof of the | READ WHOLE | Read whole.
+    :13 [NAMES] it is compiled as equivalent to the Riemann Hypothesis. || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :13 [NAMES ; NEGATION, NOT READ WHOLE] It has the same kind of functional equation as ζ, it has no Euler product, and it has a zero off the critical line. || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :13 [SAYS] Both are the subject of two companion papers of this laboratory, cited here by title: *Weil positivity is equivalent to the Riemann Hypothesis: the criterion compiled in Lean, with a control it detects*, called the criterion paper below, and *The Control at Discriminant −23*. || THE LINE :413 Inside the Lean 4 Proof of the | READ WHOLE | Read whole.
+    :15 [SAYS] The Alpöge archive says that the zeros of ζ and of the Dirichlet L-functions are on the line. || THE LINE :401 Alpöge, an untitled note of four pages | READ WHOLE | Read whole.
+    :19 [SAYS ; NEGATION] **How this paper stands to the laboratory's results.** The criterion, its control and every compiled statement cited below were established on their own grounds, in the companion papers and their kernels, and none of them uses the Alpöge archive. || THE LINE :401 Alpöge, an untitled note of four pages | READ WHOLE | Read whole.
+    :19 [NAMES] The archive is one of the bodies of work on the Hypothesis that this laboratory has surveyed, and this paper is the survey's result for it: a comparison and a contrast. || THE LINE :413 Inside the Lean 4 Proof of the | READ WHOLE | Read whole.
+    :23 [NAMES] - **(A)** The Alpöge archive's final statement and the one statement on which the account of *A Place to Stand* rests are joined by a compiled theorem: the second follows from the first. || THE LINE :401 Alpöge, an untitled note of four pages | READ WHOLE | Read whole.
+    :23 [NAMES ; NEGATION, NOT READ WHOLE] No result of this laboratory takes the first as true. || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :24 [NAMES] - **(B)** The control marks where the Alpöge archive's route stops, and at which input (Sections 3 to 6). || THE LINE :401 Alpöge, an untitled note of four pages | READ WHOLE | Read whole.
+    :25 [SAYS] In that form it is the quadratic form that Andrews, Connes and La Gatta compute at ζ, and the control is a function with the same functional equation at which that form is negative on a named window (Section 7). || THE LINE :414 Andrews, Connes and La Gatta, arXiv:2611.13129v1 (2026). | READ WHOLE | Read whole.
+    :26 [SAYS] Neither the Alpöge archive's final statement nor the criterion gives it; || THE LINE :401 Alpöge, an untitled note of four pages | READ WHOLE | Read whole.
+    :30 [SAYS] **The Alpöge archive.** Its entry file exports five theorems, stated through four definitions in Mathlib's own vocabulary; || THE LINE :401 Alpöge, an untitled note of four pages | READ WHOLE | Read whole.
+    :30 [SAYS] This paper uses the Alpöge archive in two ways only: its final statement is taken as a named premise in Section 2, and several of its intermediate statements are read at their source in Sections 3, 4 and 9. || THE LINE :401 Alpöge, an untitled note of four pages | READ WHOLE | Read whole.
+    :30 [SAYS] This paper uses the Alpöge archive in two ways only: its final statement is taken as a named premise in Section 2, and several of its intermediate statements are read at their source in Sections 3, 4 and 9. || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :34 [NAMES] and a condensed rewriting of 802 files, which became the main line of the community's repository on 25 November 2026 and is based on Sernau's shorter edition, described in its own repository as a rewriting of Alpöge's proof made with colleagues. || THE LINE :401 Alpöge, an untitled note of four pages | READ WHOLE | Read whole.
+    :34 [NAMES] and a condensed rewriting of 802 files, which became the main line of the community's repository on 25 November 2026 and is based on Sernau's shorter edition, described in its own repository as a rewriting of Alpöge's proof made with colleagues. || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :34 [SAYS ; NEGATION] Every statement of the Alpöge archive read in this paper is read in the first of the three, and the other two are not read here. || THE LINE :401 Alpöge, an untitled note of four pages | READ WHOLE | Read whole.
+    :36 [SAYS] Weil's explicit formula writes a sum over the nontrivial zeros of ζ, at a transform of k, as an arithmetic side: a term from the pole, minus a sum over prime powers, plus a term from the Gamma factor. || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :36 [NAMES] It is compiled as equivalent to the Riemann Hypothesis (T1), and the same equivalence is compiled at each primitive Dirichlet character other than the trivial one (T2). || THE LINE :413 Inside the Lean 4 Proof of the | READ WHOLE | Read whole.
+    :36 [NAMES] It is compiled as equivalent to the Riemann Hypothesis (T1), and the same equivalence is compiled at each primitive Dirichlet character other than the trivial one (T2). || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :38 [NAMES] *The Control at Discriminant −23* is the home of both, and *Which Structure Confines the Zeros?* sets the control beside ζ as a comparison in which one structure is changed. || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :40 [NAMES] It is a constituent of the control, and it is of degree two over ℚ, so it lies outside the Alpöge archive's final statement. || THE LINE :401 Alpöge, an untitled note of four pages | READ WHOLE | Read whole.
+    :46 [SAYS ; NEGATION] "none known" is not "none", since the Hypothesis for L(s, ψ) is not proved; || THE LINE :413 Inside the Lean 4 Proof of the | READ WHOLE | Read whole.
+    :50 [SAYS] The specification of ξ is read as a list of instructions; || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :54 [NAMES] SIDE-explicit-formula also carries it in a balance form, that the real part of every nontrivial zero satisfies p^(−σ) = p^(−(1−σ)) at some prime p, compiled as equivalent to the Hypothesis (T23); || THE LINE :413 Inside the Lean 4 Proof of the | READ WHOLE | Read whole.
+    :54 [NAMES] SIDE-explicit-formula also carries it in a balance form, that the real part of every nontrivial zero satisfies p^(−σ) = p^(−(1−σ)) at some prime p, compiled as equivalent to the Hypothesis (T23); || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :54 [SAYS] the file says of that form that it is the Hypothesis restated. || THE LINE :413 Inside the Lean 4 Proof of the | READ WHOLE | Read whole.
+    :56 [SAYS] **Positivity on the two premises.** The criterion paper compiles the inequality itself from two named premises: Mathlib's statement of the Riemann Hypothesis, and the same for every Dirichlet L-function (its C10; || THE LINE :413 Inside the Lean 4 Proof of the | READ WHOLE | Read whole.
+    :58 [SAYS] The second premise is one proposition, `DirichletHypothesis`, defined in SIDE-explicit-formula and taken there as a premise (T5): for each modulus and each character, every zero of Mathlib's Dirichlet L-function in the strip 0 < Re s < 1 has real part 1/2. || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :58 [SAYS] Set beside the archive's entry files, it is the archive's `DirichletLZerosOnLine` clause for clause, in the same order, and the first premise is Mathlib's `RiemannHypothesis`, which the archive's entry file states as its first theorem. || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :60 [SAYS] The theorem's proof is short and can be read whole: the half at ζ is the direction of the criterion from the Hypothesis to positivity (T1), and the half at each modulus is the family theorem (T6) with each character taken at its conductor. || THE LINE :413 Inside the Lean 4 Proof of the | READ WHOLE | Read whole.
+    :62 [NAMES ; NEGATION, NOT READ WHOLE] It is compiled whether or not either holds, no result of this laboratory takes either as true, and none waits on them. || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :62 [NAMES ; NEGATION, NOT READ WHOLE] If it does not stand, every statement of this paper stands as it does now. || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :64 [SAYS] This laboratory's criterion is an equivalence, compiled in files a reader can open and follow, which carries the Hypothesis to one named inequality; || THE LINE :413 Inside the Lean 4 Proof of the | READ WHOLE | Read whole.
+    :66 [NAMES ; NEGATION] **What it does not supply.** Each compiled form of the located statement is an equivalence with the Hypothesis. || THE LINE :413 Inside the Lean 4 Proof of the | READ WHOLE | Read whole.
+    :66 [SAYS ; NEGATION] Passing through an equivalence adds nothing to the Hypothesis, so the premises would give the account its conclusion and no information about the list. || THE LINE :413 Inside the Lean 4 Proof of the | READ WHOLE | Read whole.
+    :72 [SAYS] One would like to read the family of characters modulo q as the Dedekind zeta function of a cyclotomic field. || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :74 [SAYS] The premise that it can is false as first stated (T8). || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :77 [SAYS ; NEGATION] The Alpöge archive's route meets the same two places and treats each by a statement of its own: its step from a bound to a zero-free region admits the trivial character at level 1 alone (a family there is a finite list of Dirichlet characters with positive weights, not required to be primitive, in which each character is nontrivial or of level 1), and it passes from each primitive character to eve || THE LINE :401 Alpöge, an untitled note of four pages | READ WHOLE | Read whole.
+    :77 [SAYS] Both of those statements of the Alpöge archive were read at their source in the Alpöge archive's public mirror. || THE LINE :401 Alpöge, an untitled note of four pages | READ WHOLE | Read whole.
+    :81 [NAMES] The Alpöge archive passes from a one-sided bound on a smoothed sum over primes to a half-plane free of zeros. || THE LINE :401 Alpöge, an untitled note of four pages | READ WHOLE | Read whole.
+    :81 [SAYS ; NEGATION] The control is not such a family, so it is not an input to the step as the Alpöge archive states it for families. || THE LINE :401 Alpöge, an untitled note of four pages | READ WHOLE | Read whole.
+    :81 [SAYS ; NEGATION, NOT READ WHOLE] The control is not such a family, so it is not an input to the step as the Alpöge archive states it for families. || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :83 [NAMES] **The step in its abstract form.** Beneath the statement for families the Alpöge archive has an abstract theorem with two inputs and one output. || THE LINE :401 Alpöge, an untitled note of four pages | READ WHOLE | Read whole.
+    :95 [NAMES] **The seven conditions hold at the control.** Take the function to be the smoothed sum of the coefficients of −Z_Q′/Z_Q, with the main term the Alpöge archive's formula prescribes, and the set to be the zeros of Z_Q with positive real part. || THE LINE :401 Alpöge, an untitled note of four pages | READ WHOLE | Read whole.
+    :95 [NAMES ; NEGATION] Three follow from a theorem of the Alpöge archive's own, which takes any entire function that does not vanish at 1; || THE LINE :401 Alpöge, an untitled note of four pages | READ WHOLE | Read whole.
+    :95 [NAMES ; NEGATION, NOT READ WHOLE] For the last of the three, the sign of the residue at a real point, the compiled statement that the control has no zero on the real axis beyond 1 is used as well. || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :97 [SAYS] So the regularity that the Alpöge archive asks of a character is regularity the control has as well, and the abstract theorem applies to the control. || THE LINE :401 Alpöge, an untitled note of four pages | READ WHOLE | Read whole.
+    :97 [SAYS] So the regularity that the Alpöge archive asks of a character is regularity the control has as well, and the abstract theorem applies to the control. || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :109 [NAMES ; NEGATION] So the Alpöge archive's step distinguishes a character from the control, and it does so in its second input and not in its first. || THE LINE :401 Alpöge, an untitled note of four pages | READ WHOLE | Read whole.
+    :109 [NAMES] The second input is where the Alpöge archive uses the Euler product. || THE LINE :401 Alpöge, an untitled note of four pages | READ WHOLE | Read whole.
+    :113 [SAYS] The last step of the Alpöge archive's route, read at three functions. || THE LINE :401 Alpöge, an untitled note of four pages | READ WHOLE | Read whole.
+    :113 [NAMES] it is false at the control, as the table above sets out. || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :115 [NAMES] **The nearest function inside the Alpöge archive's theorem.** The Dedekind zeta function of ℚ(√−23). || THE LINE :401 Alpöge, an untitled note of four pages | READ WHOLE | Read whole.
+    :115 [NAMES] It is a product of ζ and a Dirichlet L-function, and at it the same smoothed sum obeys the bound if the Alpöge archive's theorem holds. || THE LINE :401 Alpöge, an untitled note of four pages | READ WHOLE | Read whole.
+    :117 [NAMES] **The Alpöge archive's host field.** The Alpöge archive's route passes through an auxiliary field. || THE LINE :401 Alpöge, an untitled note of four pages | READ WHOLE | Read whole.
+    :117 [NAMES] That the cubic class character therefore lies outside a host of the Alpöge archive's kind is this paper's inference; || THE LINE :401 Alpöge, an untitled note of four pages | READ WHOLE | Read whole.
+    :117 [SAYS] the Alpöge archive states nothing about discriminant −23. || THE LINE :401 Alpöge, an untitled note of four pages | READ WHOLE | Read whole.
+    :119 [SAYS ; NEGATION] A proof of the Hypothesis therefore uses a property the control lacks. || THE LINE :413 Inside the Lean 4 Proof of the | READ WHOLE | Read whole.
+    :119 [NAMES ; NEGATION, NOT READ WHOLE] The barrier is compiled for a list that fixes the shape of the gamma factor as that paper does: ζ and the control both carry the list, and over the functions that carry it ζ's having every zero on the line is not derivable (T28). || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :119 [SAYS ; NEGATION] Read beside the Alpöge archive, this says what to look for, and the present section and the next say where it is found: the regularity of the step's first input is shared, and the bound it starts from is one the control does not satisfy. || THE LINE :401 Alpöge, an untitled note of four pages | READ WHOLE | Read whole.
+    :119 [SAYS] This reads the Alpöge archive's route by the theorem; || THE LINE :401 Alpöge, an untitled note of four pages | READ WHOLE | Read whole.
+    :125 [NAMES] The duality between primes and zeros in the explicit formula holds for Epstein zeta functions as it does for ζ; || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :125 [SAYS ; NEGATION, NOT READ WHOLE] *A Place to Stand* names the Euler product as the ingredient that discerns in the comparison with the control, and says that the positivity which places zeros is carried by the prime side of the explicit formula, which the control's coefficients do not supply. || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :125 [SAYS ; NEGATION, NOT READ WHOLE] In the criterion it shows directly: SIDE-explicit-formula proves that the control has a zero off the line from the negative value of its arithmetic side at one test function, without locating any zero (T14). || THE LINE :430 Weil's explicit formula and criterion, and Landau's | NO READ STATED | -
+    :127 [SAYS] The same sign was written down as a requirement before the control was compiled. || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :127 [SAYS ; NEGATION, NOT READ WHOLE] In July 2026 this laboratory's repository SIDE-lv-conservation stated, as an interface and with no instance asserted, what a positive pairing acting on the zeros would have to satisfy; || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :135 [NAMES] Each of the four constituents is ζ or a Dirichlet L-function, so each is inside the Alpöge archive's final statement. || THE LINE :401 Alpöge, an untitled note of four pages | READ WHOLE | Read whole.
+    :135 [NAMES] that the eighteen are all such fields is the theorem of Baker and of Stark. || THE LINE :429 Stark, On complex quadratic fields with class-number | READ AT TEXT | Read at text: the abstract and §1 with Theorems 1 and 2.
+    :137 [NAMES ; NEGATION] The lesson is the one the control teaches at class number three, placed where the Alpöge archive's own theorem covers every piece: having every constituent's zeros on the line does not place the zeros of a sum. || THE LINE :401 Alpöge, an untitled note of four pages | READ WHOLE | Read whole.
+    :143 [SAYS] Andrews, Connes and La Gatta study it at ζ on functions supported in [1/λ, λ], and observe that its positivity for every λ is the Riemann Hypothesis. || THE LINE :413 Inside the Lean 4 Proof of the | READ WHOLE | Read whole.
+    :143 [SAYS] Andrews, Connes and La Gatta study it at ζ on functions supported in [1/λ, λ], and observe that its positivity for every λ is the Riemann Hypothesis. || THE LINE :414 Andrews, Connes and La Gatta, arXiv:2611.13129v1 (2026). | READ WHOLE | Read whole.
+    :145 [NAMES] The two statements "for every window" are each equivalent to the Hypothesis, and so to each other. || THE LINE :413 Inside the Lean 4 Proof of the | READ WHOLE | Read whole.
+    :147 [SAYS] A matching lower bound on the small eigenvalues would give the Hypothesis; || THE LINE :413 Inside the Lean 4 Proof of the | READ WHOLE | Read whole.
+    :147 [SAYS ; NEGATION, NOT READ WHOLE] it is a hypothesis of their paper, which they describe as tested and not proved. || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :151 [SAYS] At λ² = 50, where ζ shows 96 eigenvalues below 10⁻² as the source prints, the control shows 2 and the Dedekind zeta function 3; || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :153 [SAYS ; NEGATION] So the run of very small eigenvalues that Andrews, Connes and La Gatta find at ζ is absent at both functions. || THE LINE :414 Andrews, Connes and La Gatta, arXiv:2611.13129v1 (2026). | READ WHOLE | Read whole.
+    :155 [SAYS] **Where the small eigenvalues at ζ come from, as now proved on one side.** Connes and Kastoris prove an upper bound for the smallest eigenvalue of the form on [1/λ, λ] at ζ, of the size of the Fourier leakage of a prolate function times (log λ)³ (their Theorems 1.1 and 9.2). || THE LINE :421 A. Connes and D. Kastoris, *On eigenvalues | READ WHOLE | Read whole at text on 9 December 2026; its proofs were read and not checked line by line.
+    :155 [SAYS] **Where the small eigenvalues at ζ come from, as now proved on one side.** Connes and Kastoris prove an upper bound for the smallest eigenvalue of the form on [1/λ, λ] at ζ, of the size of the Fourier leakage of a prolate function times (log λ)³ (their Theorems 1.1 and 9.2). || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :155 [SAYS] The bound is one-sided, as they say. || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :157 [NAMES] Neither step uses the Euler product as a product; || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :177 [SAYS] The first row is classical: a zeta function of a form of class number above one has infinitely many zeros to the right of 1 (Davenport and Heilbronn) and inside the strip off the line (Voronin), as *Which Structure Confines the Zeros?* cites them. || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :179 [SAYS] For the Davenport–Heilbronn function Bombieri and Ghosh give the number of primes whose phases must align at real part 1 as 420; || THE LINE :404 E. Bombieri and A. Ghosh, *Around the | READ | Read at content in this laboratory's bank of its sentences (relay data/b755_literature.txt :77–:127): §5.1, Table 1 (p. 246) and §9 (p. 266), where the smallest right edge 1.067026 and the 420 primes are printed. Not re-read for this paper.
+    :179 [SAYS] For the Davenport–Heilbronn function Bombieri and Ghosh give the number of primes whose phases must align at real part 1 as 420; || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :183 [NAMES] The equation and the method of counting primes are Bombieri and Mueller's and Bombieri and Ghosh's. || THE LINE :404 E. Bombieri and A. Ghosh, *Around the | READ | Read at content in this laboratory's bank of its sentences (relay data/b755_literature.txt :77–:127): §5.1, Table 1 (p. 246) and §9 (p. 266), where the smallest right edge 1.067026 and the 420 primes are printed. Not re-read for this paper.
+    :183 [NAMES] The equation and the method of counting primes are Bombieri and Mueller's and Bombieri and Ghosh's. || THE LINE :405 E. Bombieri and J. Mueller, *On the | NO READ STATED | -
+    :185 [NAMES] **The third row.** That every nontrivial zero of ζ is simple is carried in this laboratory's papers as a statement of its own, the simplicity statement, beside the located statement. || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :185 [SAYS] SIDE-explicit-formula names it as a proposition over the zeros of Mathlib's ζ with their analytic order, and checks that it reads so (T20). || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :187 [NAMES] Neither does the Alpöge archive's final statement. || THE LINE :401 Alpöge, an untitled note of four pages | READ WHOLE | Read whole.
+    :188 [SAYS ; NEGATION] - **Removing the Euler product is not seen to remove it.** *The Residue of the Riemann Hypothesis* reports the zeros off the line whose derivative is on record, four at the Davenport–Heilbronn function and one at the control: each is simple, numerically, and no double zero was found at either function. || THE LINE :413 Inside the Lean 4 Proof of the | READ WHOLE | Read whole.
+    :189 [NAMES] - **Where simplicity bears on location.** *Simplicity of Riemann Zeros* follows simplicity as far as it goes toward the line. || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :189 [NAMES] With multiplicity counted, the line can lose zeros along a family only where two of them meet on it as a double zero; || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :189 [SAYS ; NEGATION, NOT READ WHOLE] that form is compiled on Hurwitz's theorem as a named premise, not discharged (T25). || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :189 [NAMES] Where the meetings can be is compiled as real algebra: in a family A + λB, a double zero at a point occurs exactly when the Wronskian of A and B vanishes there and λ takes one determined value (T19). || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :189 [SAYS] The published neighbour of these statements is Garunkštis's study of the family (1 − τ)(1 + √5/5^s)ζ(s) + τL(s, ψ₅), with ψ₅ a character modulo 5, whose members lie in the extended Selberg class, a class that contains the Davenport–Heilbronn function. || THE LINE :423 Garunkštis, Zeros of the extended Selberg class | READ WHOLE | Read whole.
+    :191 [SAYS] The Hypothesis is the statement Λ ≤ 0, and Rodgers and Tao proved Λ ≥ 0. || THE LINE :413 Inside the Lean 4 Proof of the | READ WHOLE | Read whole.
+    :191 [SAYS] The Hypothesis is the statement Λ ≤ 0, and Rodgers and Tao proved Λ ≥ 0. || THE LINE :427 Rodgers and Tao, The de Bruijn–Newman constant | READ AT TEXT | Read at text in its arXiv form: the abstract and §1 to Theorem 1.
+    :192 [SAYS] - **A proportion, taken as a premise.** A paper of August 2026 proves that at least two thirds of the nontrivial zeros of ζ, counted with multiplicity, are simple and on the line; || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :192 [NAMES] the theorem is also in Alpöge and Furman's paper of the same month and is formalised in the Lean project zeta23. || THE LINE :400 Alpöge and Furman, More than two thirds | READ AT TEXT | Read at text in this laboratory's record: the title, the abstract, Theorems A and B and the Lean statements.
+    :192 [NAMES] the theorem is also in Alpöge and Furman's paper of the same month and is formalised in the Lean project zeta23. || THE LINE :401 Alpöge, an untitled note of four pages | READ WHOLE | Read whole.
+    :192 [SAYS ; NEGATION, NOT READ WHOLE] SIDE-explicit-formula takes its statement as a named premise, not compiled there (T21), and derives under it that the zeros of a dyadic range that are not simple and on the line are eventually at most a third of the count (T22). || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :192 [SAYS] So this laboratory's repository treats zeta23 as it treats the Alpöge archive: a statement of another Lean development is named as a premise, and nothing is imported. || THE LINE :401 Alpöge, an untitled note of four pages | READ WHOLE | Read whole.
+    :192 [SAYS] So this laboratory's repository treats zeta23 as it treats the Alpöge archive: a statement of another Lean development is named as a premise, and nothing is imported. || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :194 [SAYS] **What a proportion can and cannot tell.** The paper of August 2026 says of its own results that they are lower bounds, and that its inputs hold also for Davenport–Heilbronn and Epstein zeta functions, for which the analogue of the Hypothesis is false. || THE LINE :413 Inside the Lean 4 Proof of the | READ WHOLE | Read whole.
+    :194 [SAYS] Beside it stands an older computation that *The Control at Discriminant −23* cites: for forms of class number two, Hejhal reports the proportion of zeros on the line in successive ranges of height, and Bombieri and Hejhal showed that the share tends to 1 under the Generalized Riemann Hypothesis and a hypothesis on the spacing of zeros. || THE LINE :413 Inside the Lean 4 Proof of the | READ WHOLE | Read whole.
+    :198 [SAYS] **Readings of the Alpöge archive by others.** The accounts of the Alpöge archive by others that this section cites were read for this paper whole or in part. || THE LINE :401 Alpöge, an untitled note of four pages | READ WHOLE | Read whole.
+    :200 [SAYS] **The Alpöge archive's statements read at content.** Some of the Alpöge archive's structures have fields named for published theorems that are filled by statements of the Alpöge archive's own. || THE LINE :401 Alpöge, an untitled note of four pages | READ WHOLE | Read whole.
+    :200 [SAYS ; NEGATION] This is a remark on how to cite the Alpöge archive: at the statement, and not by a field's name. || THE LINE :401 Alpöge, an untitled note of four pages | READ WHOLE | Read whole.
+    :204 [SAYS] - In Banks's account the last step starts from the sequence Λ(n)(1 − χ_d(n)) on a residue class, of which he writes that it is nonnegative (his (1.1)), and Landau's lemma is applied to an integrand that is nonnegative for large argument (his §3.2). || THE LINE :403 W. D. Banks, *The Alpöge–Claude proof of | READ WHOLE | Read whole at text on 9 December 2026, the list of references apart.
+    :204 [SAYS] His Lemma 3.1 puts the same sign at the zeros: the zeros of the functions L(s, ψ) enter the residues of the transform with one sign and the zeros of their quadratic twists with the other, and he names the sign as the point of the lemma. || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :205 [SAYS] - The Axiom Math report gives a reading of where the sign comes from in the archive's argument: after the main terms cancel, the quantity left on one side is the logarithm of an index, which is at least 0 because an index is at least 1, plus the defect in Hadamard's inequality for a Gram determinant, which is at least 0 (its §2.1, given there as a schematic identity). || THE LINE :418 Axiom Math, *Report: The Extended Riemann Hypothesis | READ AT TEXT | Read at text in part on 9 December 2026: the abstract, §1, §2.1, Theorem 5.7 with its proof, §6.3, §6.4 and Appendix A.1 to A.3; the rest not read.
+    :205 [SAYS] - The Axiom Math report gives a reading of where the sign comes from in the archive's argument: after the main terms cancel, the quantity left on one side is the logarithm of an index, which is at least 0 because an index is at least 1, plus the defect in Hadamard's inequality for a Gram determinant, which is at least 0 (its §2.1, given there as a schematic identity). || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :209 [NAMES] The Alpöge archive holds quantities of both kinds, in different places. || THE LINE :401 Alpöge, an untitled note of four pages | READ WHOLE | Read whole.
+    :211 [NAMES] The sort therefore holds at the archive as it does in that paper's table: a quantity in pairs is present in the route that reaches 1/2. || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :213 [SAYS] Alpöge's note describes the argument as a descendant of Stepanov's method for curves over finite fields, with the chain of lifts in the part that multiplicity plays there; || THE LINE :401 Alpöge, an untitled note of four pages | READ WHOLE | Read whole.
+    :213 [SAYS] Alpöge's note describes the argument as a descendant of Stepanov's method for curves over finite fields, with the chain of lifts in the part that multiplicity plays there; || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :213 [SAYS] that is his analogy, and Banks sets it out as a table of correspondences which he calls heuristic (his §2.2). || THE LINE :403 W. D. Banks, *The Alpöge–Claude proof of | READ WHOLE | Read whole at text on 9 December 2026, the list of references apart.
+    :213 [SAYS] that is his analogy, and Banks sets it out as a table of correspondences which he calls heuristic (his §2.2). || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :215 [SAYS] Banks also reads the rewritten edition's counterpart of the bounds in pairs: a second moment of the projections onto the translates must be bounded with the exact constant, so that the translates nearly form a tight frame, and in his words the whole argument sits at the case of equality in the Cauchy–Schwarz inequality (his §7.2). || THE LINE :403 W. D. Banks, *The Alpöge–Claude proof of | READ WHOLE | Read whole at text on 9 December 2026, the list of references apart.
+    :217 [NAMES] He marks his outlines of how the three proofs go as heuristic. || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :219 [NAMES] Wang's reconstruction lists the same two bounds among its candidates for new mathematics, in the form: for one word, the mean square distance of L*L from the identity is small; || THE LINE :419 J. Wang, *From Lean to a Natural-Language | READ AT TEXT | Read at text in part on 9 December 2026: Part I; in Part II the two entries on Gram bounds for lift words; in Part III §1, the opening of §2 and §19; the rest searched by word and not read.
+    :223 [NAMES] A quantity in one index and a quantity in two, at ζ in Weil's criterion, in the Alpöge archive's route, and at the control.* || THE LINE :401 Alpöge, an untitled note of four pages | READ WHOLE | Read whole.
+    :225 [SAYS] **The theta law on both sides, and what the control says of it.** The Alpöge archive contains a statement of the metaplectic cover of the real symplectic group in every finite dimension: a double cover, the element over the identity acting by −1, and the Gaussian e^(−π x·x) carried to a multiple c of itself over the compact subgroup, with c² times a determinant equal to 1. || THE LINE :401 Alpöge, an untitled note of four pages | READ WHOLE | Read whole.
+    :229 [NAMES ; NEGATION, NOT READ WHOLE] Both come from one representation, as Weil's memoir of 1964 sets out: a unitary representation of a central extension of the symplectic group, which reduces to an extension by ±1 whose class has order 2 and is in general not trivial (its introduction); || THE LINE :411 A. Weil, *Sur certains groupes d'opérateurs unitaires*, | READ AT TEXT | Read at text on 9 December 2026: the introduction (pp. 143–144), Chapter I no. 14 with Theorem 2 and the remark after its corollaries (pp. 161–162), and Chapter II no. 26 (pp. 173–174). Not read whole.
+    :229 [NAMES ; NEGATION, NOT READ WHOLE] Both come from one representation, as Weil's memoir of 1964 sets out: a unitary representation of a central extension of the symplectic group, which reduces to an extension by ±1 whose class has order 2 and is in general not trivial (its introduction); || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :231 [SAYS] Banks notes of the rewritten edition that for a pair of unitary groups the cover splits and the source fixes a splitting character in its data, so that each lift there is a map between forms on the unitary groups themselves (his §5); || THE LINE :403 W. D. Banks, *The Alpöge–Claude proof of | READ WHOLE | Read whole at text on 9 December 2026, the list of references apart.
+    :233 [NAMES ; NEGATION, NOT READ WHOLE] *The Third Identity Element of Arithmetic* also sets the argument π/4 of a sum of its own beside the phase of this representation, as a reading that no statement connects; || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :237 [SAYS] In the Alpöge archive's Lean a parameter m, the length of a chain, is confined to a window about √x by hypothesis, in three of the Alpöge archive's statements read at their source. || THE LINE :401 Alpöge, an untitled note of four pages | READ WHOLE | Read whole.
+    :237 [SAYS] Zhang's note derives the final bound from two errors of sizes x/m and m, up to small powers of x, and Alpöge's own note gives √X as the length of the chain for a sum of length X. || THE LINE :401 Alpöge, an untitled note of four pages | READ WHOLE | Read whole.
+    :237 [SAYS] Zhang's note derives the final bound from two errors of sizes x/m and m, up to small powers of x, and Alpöge's own note gives √X as the length of the chain for a sum of length X. || THE LINE :412 Zhang, A preliminary note on Alpöge's proposed | READ WHOLE | Read whole.
+    :237 [SAYS] Zhang's note derives the final bound from two errors of sizes x/m and m, up to small powers of x, and Alpöge's own note gives √X as the length of the chain for a sum of length X. || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :237 [NAMES] Banks locates the cap in the source of the rewritten edition: the budget of one lift falls like 1/m and a loss charged in each lift rises like m (his §9.1). || THE LINE :403 W. D. Banks, *The Alpöge–Claude proof of | READ WHOLE | Read whole at text on 9 December 2026, the list of references apart.
+    :239 [NAMES] This paper's observation is that the two errors are exchanged by m ↦ x/m, so the chain's length sits at that map's fixed point, as 1/2 sits at the fixed point of the reflection. || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :239 [NAMES] The approximate functional equation has the same form: the reflection exchanges two lengths whose product is fixed, balanced at their square root (Titchmarsh, §4.12 and §4.16). || THE LINE :410 Titchmarsh, The Theory of the Riemann Zeta-Function, | READ AT TEXT | Read at text for this paper: §4.12, Theorem 4.13 and the opening of §4.16.
+    :239 [SAYS ; NEGATION] Whether the Alpöge archive's two costs are the two sides of such an equation is not read in its statements or in the readers' accounts; || THE LINE :401 Alpöge, an untitled note of four pages | READ WHOLE | Read whole.
+    :239 [NAMES ; NEGATION] Banks's account of the cap uses no functional equation. || THE LINE :403 W. D. Banks, *The Alpöge–Claude proof of | READ WHOLE | Read whole at text on 9 December 2026, the list of references apart.
+    :241 [SAYS] **A stated extension to number fields, and where its scope falls at the field of the control.** A preprint by Liu of 30 November 2026 states the Riemann Hypothesis for the Dedekind zeta function of every totally real or CM field (its Theorem 1.1), by the same comparison of an upper and a lower bound on one automorphic family, ending in a one-sided bound for a prime remainder and a Mellin criterion || THE LINE :413 Inside the Lean 4 Proof of the | READ WHOLE | Read whole.
+    :241 [SAYS] **A stated extension to number fields, and where its scope falls at the field of the control.** A preprint by Liu of 30 November 2026 states the Riemann Hypothesis for the Dedekind zeta function of every totally real or CM field (its Theorem 1.1), by the same comparison of an upper and a lower bound on one automorphic family, ending in a one-sided bound for a prime remainder and a Mellin criterion || THE LINE :416 B. Liu, *On a complete written proof | READ AT TEXT | Read at text in part on 9 December 2026: the abstract, §1, §2.1, §3.6 and Lemma 46.1; the rest searched by word and not read.
+    :241 [SAYS] **A stated extension to number fields, and where its scope falls at the field of the control.** A preprint by Liu of 30 November 2026 states the Riemann Hypothesis for the Dedekind zeta function of every totally real or CM field (its Theorem 1.1), by the same comparison of an upper and a lower bound on one automorphic family, ending in a one-sided bound for a prime remainder and a Mellin criterion || THE LINE :417 B. Liu, *On the Generalized Riemann Hypothesis | READ AT TEXT | Read at text in part on 9 December 2026 in both editions: the abstract, §1, §3.5 and Lemma 23.1 with the opening of its proof; the rest not read.
+    :243 [NAMES] so L(s, ψ) is outside the criterion, as it is outside the preprint's statement for Artin factors (its Theorem 1.2(a)). || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :245 [SAYS] Now the control is Z(s) = (2/3)·(ζ_K(s) + 2·L(s, ψ)), as *The Control at Discriminant −23* states. || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :247 [SAYS ; NEGATION, NOT READ WHOLE] A report by Axiom Math of 29 November 2026 states the same conclusion for totally real fields and, by a factorization, for CM fields, and draws the same line from its side: over a CM field K its theorem is for the characters χ ∘ N, χ a Dirichlet character and N the norm to ℚ (its Theorem 1.4), which at ℚ(√−23) are not the class characters; || THE LINE :418 Axiom Math, *Report: The Extended Riemann Hypothesis | READ AT TEXT | Read at text in part on 9 December 2026: the abstract, §1, §2.1, Theorem 5.7 with its proof, §6.3, §6.4 and Appendix A.1 to A.3; the rest not read.
+    :251 [SAYS] The report's Lean development states three results of the literature as axioms in one file, and its seven final theorems depend on those three and Lean's standard three (its Appendix A); || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :253 [NAMES] **What the pair leaves outside.** The Alpöge archive's final statement holds nothing of degree above one. || THE LINE :401 Alpöge, an untitled note of four pages | READ WHOLE | Read whole.
+    :253 [NAMES ; NEGATION, NOT READ WHOLE] it is not compiled as an equivalence at an L-function of degree two. || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :257 [NAMES] The located statement follows from the Alpöge archive's final statement, by a compiled theorem that takes neither as true. || THE LINE :401 Alpöge, an untitled note of four pages | READ WHOLE | Read whole.
+    :257 [NAMES] The located statement follows from the Alpöge archive's final statement, by a compiled theorem that takes neither as true. || THE LINE :428 Baker (1971): cited as *The Control at | NO READ STATED | -
+    :258 [NAMES] The criterion's control marks where the Alpöge archive's route stops and at which input. || THE LINE :401 Alpöge, an untitled note of four pages | READ WHOLE | Read whole.
+## (f) THE AUTHOR`S WORD ((R405)(6)(d), (e)): an edition whose gate prints no item enters on the ruling`s delivery in its predecessor`s place ((6)(d)); the editions whose gates print an item are put together in the one question of (6)(e); no question before all three reads are banked ((6)(c)); the six lines of (6)(b) are the seat`s read; this tool enters nothing and decides nothing
+
+### ### **THE GATE FOR The Alpöge Archive Beside Weil's Criterion and Its Control at Discriminant −23: What Each Shows That the Other Does Not (ALP): (a) DOES NOT HOLD BY THE SCAN -- ORDER HOLDS, ABSENT ERRATA, IN OTHER WORDS 0, SEVEN COLUMNS 1, OTHER FORMS 0, STEMS 0, CONTRIBUTION NOT LAST ; (b) HOLDS -- ROWS 32, REFUSED 0, NOT ON MAIN 0, A COMMIT WITH NO TAG 0 ; (c) FOR THE READ -- A LINE SAYS WHERE IT WAS READ 5, NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY 5, NOT READ 7, NOT READ AT CONTENT, BY THE BIBLIOGRAPHY 3, READ AT AN ABSTRACT AND A PART NAMED BESIDE IT: FOR THE READ 7, READ AT CONTENT, BY THE BIBLIOGRAPHY 4, TITLES IN ITALICS, NO AUTHOR NAMED 1 ; (b) BESIDE IT, THE BUILDER: THE THREE REFUSED 0 ; (c) BESIDE IT, THE REFCOMPARE BANK: ROWS 31, NOT IN THE MAP 31 (SAYING READ 26), BODY WORKS 14 WITH NO REFERENCE LINE 7, [W10] NOT ITEMS 10, [W11] 0 ; LINE (c)`S ENTRIES OF ANOTHER KIND 16 ; (d) THE SUMMARY VACUOUS, NONE IN THE EDITION ; (e) THE SWEEP AGAINST 19 PAPER(S) INSIDE BANKED, ITS SECTION AGAINST A PLACE TO STAND v7.5 QUOTED, 86 LINES ; (6)(c) HEADINGS AND BOLD LEAD-INS WITH A COUNT WORD 16, SENTENCES NAMING A SOURCE 155, SAYING 88, WITH A NEGATION NOT READ WHOLE 18, FOR THE SEAT`S READ ; (f) THE ENTRY BY (6)(d) OR THE QUESTION OF (6)(e), AFTER ALL THREE READS.**
