@@ -73,7 +73,7 @@ def row37(line):
 def line36(R, full):
     a, b = READ_ROW
     words = ' '.join(x.strip() for x in R[a - 1:b])
-    if not words.startswith('[SR-36] E. C. Titchmarsh, The Theory of the Riemann Zeta-function') or '|' in words:
+    if not words.startswith('[SR-36] E. C. Titchmarsh, The Theory of the Riemann Zeta-function') or words.count('|') != words.count('|t|') * 2:   # ### a dated line, no table: the bars of |t| alone
         raise SystemExit('### THE READ`S BANK :%d TO :%d ARE NOT THE ROW [SR-36] IN THE SEAT`S WORDS' % (a, b))
     return ('- **2026-12-11, b795, `(R405)`(5)(b)** — `Titchmarsh1986` (its entry, :%d), %s (block [S] of `(R405)`, [SR-36] at relay '
             '`data/b795_texts.txt` :%d; the seat’s words at relay `data/b795_titchmarsh_read.txt` :%d to :%d; entered under `(R405)`(5)(b) and (9); '
@@ -121,7 +121,8 @@ def run(mode):
     add = NL.join(blocks) + NL
     new = bo + add.encode('utf-8')
     case(new.startswith(bo) and new.count(b'\n') == bo.count(b'\n') + len(blocks), 'the file a prefix of the composition, %d line ends added' % len(blocks))
-    case(paras[0][1].count('|') == 4 and paras[1][1].count('|') == 0, 'the row [SR-37] four cell bars; the dated line [SR-36] none')
+    case(paras[0][1].count('|') == 4 and not paras[1][1].startswith('|') and paras[1][1].count('|') == 2 * paras[1][1].count('|t|'),
+         'the row [SR-37] four cell bars; the dated line [SR-36] no cell, its bars those of |t| alone (the seat`s words, p. 78)')
     I = KT.ids()
     case(bool(I) and sum(add.lower().count(i.lower()) for i in I if i) == 0 and HM.count(add) == 0,
          'no identifier the keys tool reads (%d) and no host form in what is appended' % len([i for i in I if i]))
