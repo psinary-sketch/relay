@@ -43,7 +43,7 @@ RBANK = os.path.join(D, 'b798_ledgers_readback.txt')
 ORDER = 'W-ORD-ZQ-FAMILY'
 O_LINE, T7_LINE, C_LINES = 13, 9, (17, 18, 19)
 GROUPS = (('(4)(a)', 'the edge and the half-plane with no zero, with the control of (4)(d)', '3f5879dd', 48875265769),
-          ('(4)(b)', 'the logarithmic derivative`s series, the target', '37c86a43', 48878597811),
+          ('(4)(b)', 'the series of the logarithmic derivative, the target', '37c86a43', 48878597811),
           ('(4)(c)', 'the growth bound', 'a3e9409b', 48883587118))
 TAG, TAG_AT = 'v0.53', 'a3e9409b'
 NAMES, LINES, DISPATCHES = 71, 1037, 3      # ### data/b798_axiom_prints.txt (its count), data/b798_files_differ.txt (its count), data/b798_dispatch_rows.json
