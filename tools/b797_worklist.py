@@ -731,7 +731,7 @@ def next_line(pp=PP, act=NEXT_ACT, text=None):
 ACT_CURRENT = 'data/act_current.json'
 STANDING_DIR = 'tools/standing'         # ### the standing close toolset, versioned by tools/standing/VERSION, at v1.5.0 entering this act
 STANDING_COMMIT = 'd973955897'          # ### standing clauses v9 (b723's Component 1), binding this act whole (carried name)
-ACT_CURRENT_COMMIT = None         # ### data/act_current.json for b797 committed through the one-call tool, the scan in the call; its row the act's opening row
+ACT_CURRENT_COMMIT = 'ab787ec3'         # ### data/act_current.json for b797 committed through the one-call tool, the scan in the call; its row the act's opening row (step 1, 14:36:42Z, its parent 37fae9bc, b796's leftovers)
 STEPZERO = '37fae9bcf2fb22d01c527e92cbedd0f344682c2f'   # ### b796's push capture with its closing push appended and the address-scan banks its last two commits wrote, committed at b797's step zero by (R407)(1) after the chain read and before any bank of b797 (relay 37fae9bc, b796's closing phase, its step row 35); that commit's own scan append and b796's step row ride with the opening row
 # ### b766: b765's carried files, each committed alone through the one-call tool ((R376)(3)), in the order made: (commit, step, the files);
 # ### tools/mirror_prevbuild.json NOT CARRIED: its working bytes equal HEAD's (git status, 06:56Z), so no add and no commit; b765's eight
@@ -813,7 +813,7 @@ NEW_TOOLS = NEW_TOOLS + FOLD_FILES
 STANDING_VERSION = 'v1.40.11'            # ### entering; (R407)(2) orders the kernel route for b797 as b791's, a standing repair with its control planted before any kernel write; set when made
 STANDING_VERSION_ENTERING = 'v1.40.11'
 STANDING_VERSION = 'v1.40.11'   # ### (kept beside, a later line of this name carried as a stub from b796) the same value at b797
-STANDING_VERSION = 'v1.40.11'   # ### (kept beside, a later line of this name carried as a stub from b796) the same value at b797
+STANDING_VERSION = 'v1.40.12'   # ### b797 step zero: after the one standing repair (R407)(2) orders, the kernel route at relay 583a3a63 (step 4), its control AS WANTED at 67d9e603 (step 5)
 LEAN_TREES = (('D:/SIDE-explicit-formula', 'f2c238aa'), ('D:/SIDE-kernel', 'a635255e'), ('D:/SIDE-lv-conservation', '3ab443b2'), ('D:/SIDE-fano-darkness', '0f6ce5b1'), ('D:/SIDE-simplicity', '967f747c'))   # ### (R407)(2), (14): the act writes, builds and prints in SIDE-explicit-formula alone, every other kernel read; each main equal to its tracking ref at step zero (scratch wlfacts797.py), each at b793's tags: SIDE-explicit-formula v0.51 (f2c238aa), SIDE-kernel v1.12 (a635255e), SIDE-lv-conservation v0.18.0 (3ab443b2), SIDE-fano-darkness v0.1.0 (0f6ce5b1), SIDE-simplicity v0.1.2 (967f747c)
 GATED_DIR = 'D:/Leveled-Foundations-Safe'   # ### (R407)(14): the gated repository's clone beside the relay (Leveled-Foundations-Safe, private, at 6cb5f3f1 holding twenty papers), taking no file at this act, read so that the remote-heads read covers it
 # ### b764 step zero (17:3xZ, after the citation check's dry halted on two Lean paths): the trees are the pins (R374)'s SCOPE READ names for
