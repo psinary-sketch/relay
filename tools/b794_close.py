@@ -252,7 +252,10 @@ def closing(mode):
     gi = gate_items()
     en = entered()
     wt = waiting()
-    gtree = [x for x in gated['tree'] if x.endswith('.md') and not x.startswith('MAP_') and x != 'README.md']
+    # ### mended after the first dry (01:38Z): GATE.md is no paper; the questions counted one by one, a call's wait once (b790 trap)
+    gtree = [x for x in gated['tree'] if x.endswith('.md') and not x.startswith('MAP_') and x not in ('README.md', 'GATE.md')]
+    nq = sum(len(a['headers']) for a in qasked)
+    calls = sorted(set((w['ask'], w['end']) for w in W if w['ask'] and w['end'] and w['header'] != ROOT_HEADER))
     G = ['%s -- THE CLOSING PAGE, A RECORD CLOSE ((R404)(2), (R390)(2)), THE ONE CLOSING PAGE OF THE ACT (%s ; tools/b794_close.py closing)' % (ACT, now), '',
          '### The ruling (R404), delivered as three files: part 1, 31,895 bytes, sha256 49be106e8f2cb567 (data/b794_ferry.txt ; its texts data/b794_texts.txt) ;',
          '### part 2 dated 2026-12-10, the act`s date, 228,459 bytes, d41f84721314c5aa (data/b794_keys.txt) ; the dating of 2026-12-11 not banked.',
@@ -281,8 +284,9 @@ def closing(mode):
     for w in W:
         G.append('    put %d (%s): asked %s, answered %s, the wait %s ; the answer "%s"' % (w['k'], w['header'], w['ask'] or 'NOT ASKED', w['end'] or 'NONE',
                                                                                   '%.0f s (%.2f h)' % (w['wait'], w['wait'] / 3600.0) if w['wait'] else '-', w['answer'] or 'NONE'))
-    tw = sum(w['wait'] or 0 for w in W)
-    G += ['    the waits for the author`s answers, counted inside the ceiling ((3)(a)): %.0f s, %.2f h ; the pause of 18:57Z to 00:59Z beside them, the author`s own' % (tw, tw / 3600.0),
+    tw = sum(C.secs(a, e) for a, e in calls)
+    G += ['    the waits for the author`s answers, each call`s wait counted once, inside the ceiling ((3)(a)): %d call(s), %.0f s, %.2f h ; the pause of 18:57Z to 00:59Z beside them, the author`s own' % (
+              len(calls), tw, tw / 3600.0),
           '  THE PAPERS ENTERED: %d of 20 (%s) ; CARRIED 0 ; the gated repository at %s, %d papers inside, private by data/repo_visibility.txt and read private at each entry' % (
               len(en), ', '.join('%s %s' % (k, 'ADDED' if v == 'ADDED' else 'IN PLACE') for k, v in sorted(en.items(), key=lambda kv: ORDER.index(kv[0]))),
               (gated['remote'] or 'UNREAD')[:8], len(gtree))]
@@ -322,8 +326,8 @@ def closing(mode):
           '  (N4) HOLDS -- the print sentences FOUND 94 of 94, not found 0 (data/b794_print_sentences.txt) ; a control in part',
           '  (N5) %s -- the gate printed %s items against The Exclusion Argument and %s against the Alpöge paper ; a test' % (
               'HOLDS' if (gi.get('EXCL') or 0) >= 1 and (gi.get('ALP') or 0) >= 1 else 'DOES NOT HOLD', gi.get('EXCL'), gi.get('ALP')),
-          '  (N6) %s -- questions put before the root %d (at most three), headers %s ; commits not at their remote: %s ; the gated entries not at its remote: %s ; the scans: %s' % (
-              'HOLDS TO THIS PAGE' if not bad_rows and not bad_g and len(qasked) <= 3 and 'HOST FORMS 0' in sc else 'READ BELOW', len(qasked),
+          '  (N6) %s -- questions put before the root %d in %d call(s) (at most three), headers %s ; commits not at their remote: %s ; the gated entries not at its remote: %s ; the scans: %s' % (
+              'HOLDS TO THIS PAGE' if not bad_rows and not bad_g and nq <= 3 and 'HOST FORMS 0' in sc else 'READ BELOW', nq, len(qasked),
               ', '.join(h for a in qasked for h in a['headers']) or 'NONE', ', '.join('%s %s %s' % x for x in bad_rows) or 'NONE',
               ', '.join('%s %s' % x for x in bad_g) or 'NONE', sc), '',
           '## WHAT (12) LEAVES TO THE ACTS AFTER, EACH CARRIED BY ONE LINE']
@@ -332,7 +336,7 @@ def closing(mode):
     G += ['', '## THE ROOT ((14))', '  the root`s answer: "%s"' % (rans or 'NOT READY: the recommended option by (11)'), '  the act root: ' + act_root(), '',
           '### ### **b794 CLOSED AS A RECORD CLOSE: EDITIONS 20 BY 576 KEYS, EACH AT PART 2`S DIGEST ; FILE NAMES 5 TAKEN ; CHECKS (5) REFUSED 0, SAME 617, FOUND 94 ; GATES 20 READ, '
           'ITEMS %d IN 7 PAPERS ; ENTERED %d OF 20 (13 WITHOUT A QUESTION, 7 ON THE ANSWERS), CARRIED 0 ; LEDGER LINES 3 AND CLOSING LINES 2 ; QUESTIONS %d ; THE PAGE AT HOUR %.2f OF 8.**'
-          % (sum(v or 0 for v in gi.values()), len(en), len(qasked), C.hours(OPENING, now))]
+          % (sum(v or 0 for v in gi.values()), len(en), nq, C.hours(OPENING, now))]
     text = NL.join(G) + NL
     k, h, p = C.id_kinds(text)
     if k or h or p or C.path_forms(text) or C.ZERO_RX.search(text):
