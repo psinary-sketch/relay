@@ -82,7 +82,7 @@ CLOSE = max(C793, C796)
 
 PL = io.open(os.path.join(D, 'b791_family_plan.txt'), encoding='utf-8').read().split('\n')
 assert PL[61].startswith('  T1-a   1     groups 1, 2, 3, 4') and '756   3-6          6.0-8.1 INSIDE 10 h' in PL[61], PL[61]
-assert PL[24].startswith('  THE RANGES: 166-305 lines an hour'), PL[24][:40]
+assert PL[25].startswith('  THE RANGES: 166-305 lines an hour'), PL[25][:40]
 GROUPS = []
 for k, ln, name in ((1, 36, 'the lattice and convergence'), (2, 38, 'the theta inversion'), (3, 40, 'the continuation'), (4, 42, 'the real axis')):
     s = PL[ln]
@@ -136,7 +136,7 @@ L.append('    THE HOUR THE DELIVERY MUST BEGIN, (3)(c)`s hour of (b), for the ac
          'apart; each moves it by its own length)' % (CEIL, BEGIN_DELIVER, (T0 + DT.timedelta(hours=BEGIN_DELIVER)).isoformat()))
 L.append('    AT THAT HOUR the act stops building where it stands and delivers the last commit whose dispatch returned green ((3)(c), (10)).')
 L.append('')
-L.append('## THE BUILD, (4), BY THE PLAN`S OWN LINES (data/b791_family_plan.txt :25 the rates, :37 to :43 the groups, :62 T1-a)')
+L.append('## THE BUILD, (4), BY THE PLAN`S OWN LINES (data/b791_family_plan.txt :26 the rates, :37 to :43 the groups, :62 T1-a)')
 for g in GROUPS:
     L.append('  group %d, %s (plan :%d): %d lines, dispatches %s ; %.2f h at 166 lines an hour, %.2f h at 305' % (
         g['group'], g['name'], g['plan_line'], g['lines'], g['disp'], g['h_slow'], g['h_fast']))
