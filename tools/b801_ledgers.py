@@ -134,12 +134,12 @@ def ledgers(mode):
     idn = sum(low.count(x.lower()) for x in I) + low.count('github.com/')
     sc = C.screens()
     scr = sum(len(v) for v in C.screen_lines([line], sc).values())
-    ctl = [('the texts bank at its banked bytes (sha256 %s): [O] at :%d opening "%s," ; [T](7)`s sentence for the target compiled and the tag cut at :%d' % (
+    ctl = [('the texts bank at its banked bytes (sha256 %s): [O] at :%d opening "%s," ; [T](10)`s sentence for the target compiled and the tag cut at :%d' % (
                 TEXTS_SHA, O_LINE, ORDER, T7_LINE), otext.startswith(ORDER + ', THE BUILD\'S FOURTH ACT at b801 ') and bool(sent)),
            ('the banks the line names committed at the relay`s HEAD: %s ; named ahead, written at the close: %s' % (
                ', '.join('%s %s' % (p, 'YES' if ok else 'NO') for p, ok in rel_banks), ', '.join('%s %s' % (p, 'NOT YET' if not ok else 'STANDS') for p, ok in ahead)),
             all(ok for _p, ok in rel_banks)),
-           ('the tag %s peeled at the clone %s, wanted %s ; the two groups` commits in the kernel' % (TAG, tag_peel[:8], TAG_AT),
+           ('the tag %s peeled at the clone %s, wanted %s ; the four groups` commits in the kernel' % (TAG, tag_peel[:8], TAG_AT),
             tag_peel.startswith(TAG_AT) and grp_ok),
            ('[C]: (ef) once in data/b801_corrigendum.txt byte for byte (%s) ; in OPEN_TRAILS at HEAD %d ; written by this tool 0' % (
                 ', '.join('%s %d' % (h, k) for _n, h, k in c_in), len(c_ot)), all(k == 1 for _n, _h, k in c_in) and not c_ot),
