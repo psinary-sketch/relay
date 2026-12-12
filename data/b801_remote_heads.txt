@@ -1,0 +1,39 @@
+b801 -- THE REMOTE HEADS AFTER THE PUSHES, IN THE POST-PUSH SUITE`S PLACE ((R396)(2)(a) as (R411)(2) carries it, amendment row 1; b775`s reference) (read at 2026-12-12T16:08:52Z; one `git ls-remote --heads --tags origin` per repository; each repository by its role)
+
+## relay: the remote read, 8 refs
+  refs/heads/main: remote 8d0cc865 ; wanted 8d0cc865 (the read-back of b801_relay_push-b801-preroot_push_out.txt) ; local 8d0cc865 ; EQUAL
+## papers: the remote read, 12 refs
+  refs/heads/main: remote 764765d2 ; wanted 764765d2 (the read-back of b801_PLACE-papers_push-b801-preroot_push_out.txt) ; local 764765d2 ; EQUAL
+## the gated repository: the remote read, 1 refs
+  refs/heads/main: remote 6cb5f3f1 ; wanted 6cb5f3f1 (the head b797`s close read, no file at b798 to b801 ; local: the clone`s HEAD on push-b796-safe) ; local 6cb5f3f1 ; EQUAL
+## SIDE-explicit-formula: the remote read, 167 refs
+  refs/heads/main: remote 58d5eef0 ; wanted 58d5eef0 (the read-back of this act`s tag push ((R411)(5)) ; local: the clone`s main) ; local 58d5eef0 ; EQUAL
+  refs/tags/v0.55: remote 58d5eef0 ; wanted 58d5eef0 (this act`s tag at its last green commit) ; local 58d5eef0 ; EQUAL
+  refs/tags/v0.55 (object): remote beea68c5 ; wanted beea68c5 (its object, as this act`s push made it) ; local beea68c5 ; EQUAL
+  refs/heads/push-b801-tier1d: remote 58d5eef0 ; wanted 58d5eef0 (this act`s branch, not removed ((R411)(14))) ; local 58d5eef0 ; EQUAL
+  refs/heads/push-b799-tier1c: remote 1230a165 ; wanted 1230a165 (b799`s branch, not removed ((R411)(14))) ; local 1230a165 ; EQUAL
+  refs/tags/v0.54: remote 1230a165 ; wanted 1230a165 (the tag before, its commit, unmoved) ; local 1230a165 ; EQUAL
+  refs/tags/v0.54 (object): remote a6d8614f ; wanted a6d8614f (the tag before, its object, unmoved) ; local a6d8614f ; EQUAL
+## SIDE-kernel: the remote read, 38 refs
+  refs/heads/main: remote a635255e ; wanted a635255e (b793`s print-list commit, no commit at b801 ((R411)(14))) ; local a635255e ; EQUAL
+  refs/tags/v1.12: remote a635255e ; wanted a635255e (b793`s tag at that commit, unmoved at b801) ; local a635255e ; EQUAL
+  refs/tags/v1.12 (object): remote 1ab8a8d8 ; wanted 1ab8a8d8 (its object, as b793`s push made it, unmoved) ; local 1ab8a8d8 ; EQUAL
+  refs/tags/v1.11: remote 49a3193f ; wanted 49a3193f (the tag before, its commit, unmoved) ; local 49a3193f ; EQUAL
+  refs/tags/v1.11 (object): remote ae0e7be7 ; wanted ae0e7be7 (the tag before, its object, unmoved) ; local ae0e7be7 ; EQUAL
+## SIDE-lv-conservation: the remote read, 52 refs
+  refs/heads/main: remote 3ab443b2 ; wanted 3ab443b2 (b793`s print-list commit, no commit at b801 ((R411)(14))) ; local 3ab443b2 ; EQUAL
+  refs/tags/v0.18.0: remote 3ab443b2 ; wanted 3ab443b2 (b793`s tag at that commit, unmoved at b801) ; local 3ab443b2 ; EQUAL
+  refs/tags/v0.18.0 (object): remote 9f3ae161 ; wanted 9f3ae161 (its object, as b793`s push made it, unmoved) ; local 9f3ae161 ; EQUAL
+  refs/tags/v0.17.0: remote 385d1fbc ; wanted 385d1fbc (the tag before, its commit, unmoved) ; local 385d1fbc ; EQUAL
+  refs/tags/v0.17.0 (object): remote 1671bc54 ; wanted 1671bc54 (the tag before, its object, unmoved) ; local 1671bc54 ; EQUAL
+
+## THE PLANTED CONTROLS (the comparison and the reference, in memory and on b774`s banks)
+  an equal head: EQUAL (wanted EQUAL) AS WANTED
+  a moved head: NOT EQUAL (wanted NOT EQUAL) AS WANTED
+  a head absent at the remote: ABSENT (wanted ABSENT) AS WANTED
+  a tag read by its peeled commit: EQUAL (wanted EQUAL) AS WANTED
+  (d`) b774`s relay: the read-back 33f6e068, the last step row 7dde8b1e, the remote read 33f6e068: EQUAL ; NOT EQUAL (wanted EQUAL ; NOT EQUAL) AS WANTED
+  a capture file of two captures read by the later: 2026-01-01T01:00:00Z ; bbbbbbbb (wanted 2026-01-01T01:00:00Z ; bbbbbbbb) AS WANTED
+  a tag object moved, its peeled commit the same: EQUAL ; NOT EQUAL (wanted EQUAL ; NOT EQUAL) AS WANTED
+
+### ### **THE REMOTE HEADS: REPOSITORIES 6, READ 6 ; REFS 20 ; EQUAL 20 ; NOT EQUAL 0 ; ABSENT 0 ; UNREAD 0 ; CONTROLS 7 OF 7 AS WANTED ; EACH REMOTE AT THE COMMITS WANTED**
