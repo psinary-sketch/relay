@@ -886,49 +886,60 @@ def not_pole(x, d=1e-3):
     return sgn(x - d) == sgn(x + d)
 
 
+STEP_D = 0.05
+
+
+def pair(r):
+    """R and the sign of L(s, psi)'s real form at height r, from one evaluation."""
+    ctx.prec = PREC
+    s = acb(arb(1) / 2, arb(r))
+    zk = s.zeta() * s.dirichlet_l(chi(-23))
+    lp = CERT.zq(s, PREC) * 3 / 4 - zk / 2
+    q = zk / lp
+    v = CERT.logg_q(s).exp() * lp * ((arb.pi() * arb(r)).cosh() / arb.pi()).sqrt()
+    return float(q.real.mid()), (1 if float(v.real.mid()) > 0 else -1)
+
+
 def interval(k, allz, sgn_prev=None):
-    """the interval between consecutive zeros k and k + 1 of zeta_K: the sign of L(s, psi)'s real form at each end and R at the midpoint
-    (note (iii)); where the signs differ, a pole of R between (note (iv)): the pole by bisection on that sign to 1e-7, and the turning points of
-    R on each side of it, 1e-3 from the pole, by a grid of 12 steps refined, each read by the same sign as no pole's edge (the births of the
-    interval with a pole, each with its height and t*)."""
+    """the interval between consecutive zeros k and k + 1 of zeta_K (b800's search after (D-2)'s runs, in the place of notes (ii)-(iv)'s
+    one midpoint: R turns more than once in an interval, and an interval may hold more than one pole): a grid of steps at most STEP_D and at
+    least 6 points, R and the sign of L(s, psi)'s real form at each; a pole of R read between two points where that sign changes; a birth read
+    at each point where R's samples turn with the sign unchanged on both sides, its height and t* first read by the parabola through its
+    three samples (refined where the run needs it)."""
     a_, ka = allz[k]
     b_, kb = allz[k + 1]
-    sl = sgn_prev if sgn_prev is not None else sgn(a_)
-    sh = sgn(b_)
-    out = dict(k=k, lo=a_, hi=b_, kinds=[ka, kb], s_lo=sl, s_hi=sh, pole=sl != sh, mid=None, births=[])
-    if sl == sh:
-        out['mid'] = R(23, (a_ + b_) / 2)[0]
-        return out
-    lo, hi = a_, b_
-    while hi - lo > 1e-7:
-        m = (lo + hi) / 2
-        if sgn(m) == sl:
-            lo = m
-        else:
-            hi = m
-    p = (lo + hi) / 2
-    out['pole_at'] = p
-    for u, v in ((a_ + 1e-6, p - 1e-3), (p + 1e-3, b_ - 1e-6)):
-        if v - u < 2e-3:
+    n = max(6, int(math.ceil((b_ - a_) / STEP_D)))
+    h = (b_ - a_) / n
+    xs = [a_ + h * j for j in range(n + 1)]
+    vals = []
+    for j, x in enumerate(xs):
+        if j == 0 and sgn_prev is not None:
+            vals.append((0.0, sgn_prev))
             continue
-        for x, val, kd in turning_points(lambda r: R(23, r)[0], u, v, n=12, tol=1e-9):
-            if x - u > 1e-6 and v - x > 1e-6 and not_pole(x):
-                out['births'].append(dict(height=x, tstar=-val, kind=kd))
-    return out
+        r_, s_ = pair(x)
+        if (j == 0 and ka != 'none') or j == n:
+            r_ = 0.0                    # ### a zero of zeta_K: R vanishes there
+        vals.append((r_, s_))
+    poles = sum(1 for j in range(n) if vals[j][1] != vals[j + 1][1])
+    births = []
+    for j in range(1, n):
+        if not (vals[j - 1][1] == vals[j][1] == vals[j + 1][1]):
+            continue
+        r0, r1, r2 = vals[j - 1][0], vals[j][0], vals[j + 1][0]
+        if (r1 < r0 and r1 <= r2) or (r1 > r0 and r1 >= r2):
+            den = r0 - 2 * r1 + r2
+            dx = 0.5 * h * (r0 - r2) / den if den else 0.0
+            rv = r1 - (r0 - r2) ** 2 / (8 * den) if den else r1
+            births.append(dict(j=j, lo=xs[j - 1], hi=xs[j + 1], h_est=xs[j] + dx, t_est=-rv, kind='min' if r1 < r0 else 'max'))
+    return dict(k=k, lo=a_, hi=b_, kinds=[ka, kb], s_lo=vals[0][1], s_hi=vals[-1][1], n=n, poles=poles, births=births)
 
 
-def refine(iv):
-    """the turning point of R in an interval without a pole: eight interior points read first for a pole the ends' signs do not show; then
-    the extremum by golden section to 1e-9: dict(k, height, tstar, pole8)."""
-    a_, b_ = iv['lo'], iv['hi']
-    sg = [1 if realform(a_ + (b_ - a_) * j / 9)[0] > 0 else -1 for j in range(1, 9)]
-    if any(x != iv['s_lo'] for x in sg):
-        return dict(k=iv['k'], height=None, tstar=None, pole8=True)
-    sign = 1 if iv['mid'] < 0 else -1
-    x, v = golden_ext(lambda r: R(23, r)[0], a_ + 1e-9, b_ - 1e-9, sign, tol=1e-9)
-    if x - a_ < 1e-6 or b_ - x < 1e-6:
-        return dict(k=iv['k'], height=None, tstar=None, pole8=False, edge=True)     # ### the extremum at an end: no turning point inside
-    return dict(k=iv['k'], height=x, tstar=-v, pole8=False)
+def refine(b):
+    """a birth's turning point by golden section to 1e-9 inside its two grid steps: dict(height, tstar), None at an end of the bracket."""
+    x, v = golden_ext(lambda r: R(23, r)[0], b['lo'], b['hi'], 1 if b['kind'] == 'min' else -1, tol=1e-9)
+    if x - b['lo'] < 1e-6 or b['hi'] - x < 1e-6:
+        return dict(height=None, tstar=None)
+    return dict(height=x, tstar=-v)
 
 
 def pd_controls():
@@ -945,12 +956,10 @@ def pd_controls():
         ivs.append(iv)
     B = []
     for iv in ivs:
-        if not iv['pole']:
-            r = refine(iv)
-            if not r['pole8'] and r['height'] is not None:
-                B.append(dict(iv, **r))
-        else:
-            B += [dict(iv, **b) for b in iv['births']]
+        for b in iv['births']:
+            r = refine(b)
+            if r['height'] is not None:
+                B.append(dict(b, kinds=iv['kinds'], **r))
     pos = [b['tstar'] for b in B if b['tstar'] > 0]
     neg = [-b['tstar'] for b in B if b['tstar'] < 0]
     rp, rm = (min(pos) if pos else None), (min(neg) if neg else None)
@@ -965,8 +974,8 @@ def pd_controls():
     m1 = all(any(abs(x - y) < 0.01 for y in dx) for x in bx)
     m2 = all(any(abs(x - y) < 0.01 for y in bx) for x in dx)
     append(CTL, [
-        '## (D-1) -23 (%s): below height 20, zeros of zeta %d and of L(s, chi_-23) %d (the count theta/pi + S %.3f), intervals from height 2 %d, with a pole of R %d (each searched on both sides of its pole, note (iv)) ; births found %d (in intervals with a pole %d) ; room+ %s, room- %s ; the bank`s SEEN figures (data/b764_navigator_predictions.txt :11 and :17) to four significant figures: %s' % (
-            utc(), Z['n_zeta'], Z['n_chi'], Z['want'], len(ivs), sum(1 for i in ivs if i['pole']), len(B), sum(len(i['births']) for i in ivs), sig4(rp) if rp else '-', sig4(rm) if rm else '-', 'YES' if ok1 else 'NO'),
+        '## (D-1) -23 (%s): below height 20, zeros of zeta %d and of L(s, chi_-23) %d (the count theta/pi + S %.3f), intervals from height 2 %d, with a pole of R %d (poles %d), each on a grid of steps at most %s ; births found %d, each refined ; room+ %s, room- %s ; the bank`s SEEN figures (data/b764_navigator_predictions.txt :11 and :17) to four significant figures: %s' % (
+            utc(), Z['n_zeta'], Z['n_chi'], Z['want'], len(ivs), sum(1 for i in ivs if i['poles']), sum(i['poles'] for i in ivs), STEP_D, len(B), sig4(rp) if rp else '-', sig4(rm) if rm else '-', 'YES' if ok1 else 'NO'),
         '## (D-1) %s' % ('AS WANTED' if ok1 else 'FAILED'),
         '## (D-2) the births below 20 from the intervals (heights to the unit: %s) against the turning points of b789`s dips route over R and -R (every minimum it refines %d, of which at the edge of a pole of R by the sign of L(s, psi)`s real form %d, left: heights to the unit %s): each of the first within 0.01 of one of the second: %s ; each of the second within 0.01 of one of the first: %s' % (
             ', '.join(str(round(x)) for x in bx), len(raw), len(raw) - len(dx), ', '.join(str(round(x)) for x in dx), 'YES' if m1 else 'NO', 'YES' if m2 else 'NO'),
@@ -1007,51 +1016,57 @@ def pd(*a):
         put('pd_iv', iv)
         IV[k] = iv
         sp = iv['s_hi']
-    REF = dict((u['k'], u) for u in got('pd_ref'))
-    free = [IV[k] for k in sorted(IV) if not IV[k]['pole']]
-    PB = [dict(b, kinds=IV[k]['kinds']) for k in sorted(IV) if IV[k]['pole'] for b in IV[k]['births']]
+    REF = dict((u['key'], u) for u in got('pd_ref'))
+    BA = [(k, b) for k in sorted(IV) for b in IV[k]['births']]
 
-    def get(iv):
-        if iv['k'] not in REF:
+    def get(k, b):
+        key = '%d_%d' % (k, b['j'])
+        if key not in REF:
             if time.time() - t0 > BUDGET:
                 raise TimeoutError
-            r = refine(iv)
+            r = dict(refine(b), key=key)
             put('pd_ref', r)
-            REF[iv['k']] = r
-        return REF[iv['k']]
+            REF[key] = r
+        return REF[key]
     res = {}
     try:
         for side in (+1, -1):
-            cand = [b for b in free if (b['mid'] < 0 if side > 0 else b['mid'] > 0)]
+            cand = [(k, b) for k, b in BA if (b['t_est'] > 0 if side > 0 else b['t_est'] < 0)]
             for Tv in TS:
-                pv = [abs(b['tstar']) for b in PB if b['height'] < Tv and (b['tstar'] > 0 if side > 0 else b['tstar'] < 0)]
-                best = min(pv) if pv else None
-                for b in sorted([b for b in cand if b['hi'] <= Tv], key=lambda b: abs(b['mid'])):
-                    if best is not None and abs(b['mid']) >= best:
-                        break
-                    r = get(b)
-                    if r['pole8'] or r['height'] is None:
-                        continue
-                    if best is None or abs(r['tstar']) < best:
-                        best = abs(r['tstar'])
+                c = sorted([x for x in cand if x[1]['h_est'] < Tv], key=lambda x: abs(x[1]['t_est']))
+                best = None
+                if c:
+                    lim = 1.5 * abs(c[0][1]['t_est']) + 0.005
+                    for k, b in c:
+                        if abs(b['t_est']) > lim:
+                            break
+                        r = get(k, b)
+                        if r['height'] is None or r['height'] >= Tv or (r['tstar'] > 0) != (side > 0):
+                            continue
+                        if best is None or abs(r['tstar']) < best:
+                            best = abs(r['tstar'])
                 res[(side, Tv)] = best
-        for b in free:
-            if abs(b['mid']) < 1e-3:
-                get(b)
+        for k, b in BA:
+            if abs(b['t_est']) < 2e-3:
+                get(k, b)
     except TimeoutError:
         print('### refinements banked %d -- call `pd` again' % len(REF))
         return 3
-    small = [dict(b, **REF[b['k']]) for b in free if b['k'] in REF and REF[b['k']]['height'] is not None and abs(REF[b['k']]['tstar']) < 1e-3 and REF[b['k']]['height'] < 445]
-    small += [b for b in PB if abs(b['tstar']) < 1e-3 and b['height'] < 445]
+    small = []
+    for k, b in BA:
+        r = REF.get('%d_%d' % (k, b['j']))
+        if r and r['height'] is not None and abs(r['tstar']) < 1e-3 and r['height'] < 445:
+            small.append(dict(b, kinds=IV[k]['kinds'], **r))
     mixed = [b for b in small if set(b['kinds']) == {'zeta', 'L(chi_-23)'}]
-    pole8 = sum(1 for r in REF.values() if r['pole8'])
+    npole = sum(1 for k in IV if IV[k]['poles'])
     put('pd_final', dict(room=dict(('%d_%d' % (s_, int(t_)), v) for (s_, t_), v in res.items()), small=len(small), mixed=len(mixed),
-                         refined=len(REF), intervals=len(IV), poles=len(IV) - len(free), pole8=pole8, pole_births=len(PB)))
+                         refined=len(REF), intervals=len(IV), with_pole=npole, poles=sum(IV[k]['poles'] for k in IV), births=len(BA),
+                         points=sum(IV[k]['n'] for k in IV)))
     head = ['b800 -- (R410)(5), (P-d): THE ROOM AT -23, THE BIRTHS OF THE PENCIL BELOW HEIGHT 445, by tools/b800_pencil.py `pd` (t* to four significant figures, heights to the unit; the intervals and refinements data/b800_pu_pd_*.jsonl, quoted nowhere) (%s)' % utc(), '']
     rows = ['## THE ZEROS OF zeta_K BELOW 445: of zeta %d (by Arb, by index) ; of L(s, chi_-23) %d by the sign of its Hardy Z, against theta(445)/pi + S(445) = %.4f: %s' % (
                 Z['n_zeta'], Z['n_chi'], Z['want'], 'COMPLETE' if abs(Z['n_chi'] - Z['want']) < 0.05 else 'NOT COMPLETE'),
-            '## THE INTERVALS between consecutive zeros %d: with a pole of R by the ends` signs %d, each SEARCHED on both sides of its pole by a grid of 12 steps (note (iv)), births there %d ; without %d, each with one value of R at its midpoint ; refined %d (of which a pole found at the eight interior points %d, set aside, NOT SEARCHED), set aside by the midpoint`s |R| %d' % (
-                len(IV), len(IV) - len(free), len(PB), len(free), len(REF), pole8, len(free) - len(REF))]
+            '## THE SEARCH (b800`s grid, in the place of notes (ii)-(iv)`s one midpoint, after (D-2)): the intervals between consecutive zeros %d, each on a grid of steps at most %s and at least 6 points (points %d), R and the sign of L(s, psi)`s real form at each ; intervals with a pole of R %d (poles %d), every interval SEARCHED ; births read at the samples %d, each t* first by the parabola through its three samples ; refined by golden section to 1e-9 where the read |t*| is within 1.5 times the least on its side below T plus 0.005, or below 2e-3: %d ; a turning pair closer than one grid step NOT SEEN' % (
+                len(IV), STEP_D, sum(IV[k]['n'] for k in IV), npole, sum(IV[k]['poles'] for k in IV), len(BA), len(REF))]
     for side, nm in ((+1, 'room+'), (-1, 'room-')):
         rows.append('## %s(T): %s' % (nm, ' ; '.join('T = %d: %s' % (Tv, sig4(res[(side, Tv)]) if res.get((side, Tv)) else 'NONE FOUND') for Tv in TS)))
     rows.append('## THE BIRTHS WITH |t*| BELOW 1e-3 AND HEIGHT BELOW 445: %d ; with one parent a zero of zeta and the other a zero of L(s, chi_-23): %d ; heights %s' % (
@@ -1141,10 +1156,10 @@ def score(part, *a):
         st2 = all(sl[s_] is not None and -3.5 <= sl[s_] <= -1.5 for s_ in (1, -1))
         st3 = None if f['small'] < 5 else (5 * f['mixed'] >= 4 * f['small'])
         v = 'HELD' if (st1 and st2 and st3 is not False) else 'REFUTED (statement %s)' % ', '.join(str(i) for i, x in ((1, st1), (2, st2), (3, st3)) if x is False)
-        L = ['(P-d) %s: (1) room+(445) %s, room-(445) %s, each in [1e-8, 1e-4]: %s ; (2) the least-squares slope of log room on log T at 20 (the SEEN 0.1018, 0.0271), 50, 100, 200, 445: room+ %s, room- %s, each in [-3.5, -1.5]: %s ; (3) births with |t*| below 1e-3 %d, of the two kinds %d: %s ; searched: the intervals without a pole, %d of %d' % (
+        L = ['(P-d) %s: (1) room+(445) %s, room-(445) %s, each in [1e-8, 1e-4]: %s ; (2) the least-squares slope of log room on log T at 20 (the SEEN 0.1018, 0.0271), 50, 100, 200, 445: room+ %s, room- %s, each in [-3.5, -1.5]: %s ; (3) births with |t*| below 1e-3 %d, of the two kinds %d: %s ; searched: every interval, %d of %d, on the grid' % (
             v, sig4(room['1_445']) if room.get('1_445') else '-', sig4(room['-1_445']) if room.get('-1_445') else '-', 'YES' if st1 else 'NO',
             ('%.2f' % sl[1]) if sl[1] is not None else '-', ('%.2f' % sl[-1]) if sl[-1] is not None else '-', 'YES' if st2 else 'NO', f['small'], f['mixed'],
-            'NO CLAIM (under five)' if st3 is None else ('YES' if st3 else 'NO'), f['intervals'] - f['poles'], f['intervals'])]
+            'NO CLAIM (under five)' if st3 is None else ('YES' if st3 else 'NO'), f['intervals'], f['intervals'])]
     else:
         print('score: pe | pb | pa | pd')
         return 2
