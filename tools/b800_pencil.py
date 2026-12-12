@@ -196,6 +196,8 @@ def newton(dq, t, s, it=40, tol=1e-12):
         return s, False, 0
     for k in range(it):
         step = F(dq, t, s)[0] / d
+        if abs(step) > 2.0 or abs(s.real - step.real - 0.5) > 1.5:
+            return s, False, k + 1        # ### the corrector leaves the strip the evaluator serves (b667's T4 bound holds for |sigma - 1/2| <= 2)
         s = s - step
         if abs(step) < tol:
             return s, True, k + 1
