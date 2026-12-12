@@ -45,7 +45,8 @@ from flint import acb, arb, ctx    # noqa: E402
 
 CERT, P9 = LP.CERT, LP.P9
 ACT = 'b800'
-LP.pfx = lambda: 'b800_pu_lp_%d_' % LP.CUR['dq']     # ### b789's unit files untouched: this act's band units under its own prefix
+SH = [0.0]
+LP.pfx = lambda: 'b800_pu_lp_%d_%s' % (LP.CUR['dq'], 's%d_' % SH[0] if SH[0] else '')   # ### b789's unit files untouched: this act's band units under its own prefix, one for each tiling
 GENUS18 = {15: (-3, 5), 20: (-4, 5), 24: (-3, 8), 35: (-7, 5), 40: (-8, 5), 51: (-3, 17), 52: (-4, 13), 88: (-11, 8), 91: (-7, 13), 115: (-23, 5),
            123: (-3, 41), 148: (-4, 37), 187: (-11, 17), 232: (-8, 29), 235: (-47, 5), 267: (-3, 89), 403: (-31, 13), 427: (-7, 61)}
 LP.GENUS.update(GENUS18)           # ### in memory: b789's level-1 quotient and dips read at the eighteen ((P-e) BESIDE)
@@ -318,13 +319,28 @@ def kinds(pb, pa):
 
 
 # ================================================================================ THE LIST: THE LOWEST PAIR AT A FIELD
-def chain(dq, t_end, cap):
-    """b789's lowest_pair without its carry (setup has carried the engine, and at an even field set the evaluator)."""
+SHIFTS = (0.0, 1.0, 4.0, 7.0)
+
+
+def chain_any(dq, t_end, cap):
+    """the chain under b789's tiling, and where a band ends INCOMPLETE (its off-line zeros short of its count), again under a tiling whose
+    first band is shortened by 1, 4 or 7 (b800's mend after (T-5)'s first run: at -15 the lowest pair stands 0.04 above b789's band edge 12):
+    (state, bands, the pair, top, shift)."""
+    for sh in SHIFTS:
+        st, bands, z, top = chain(dq, t_end, cap, sh)
+        if st != 'INCOMPLETE':
+            return st, bands, z, top, sh
+    return st, bands, z, top, sh
+
+
+def chain(dq, t_end, cap, shift=0.0):
+    """b789's lowest_pair without its carry (setup has carried the engine, and at an even field set the evaluator); the first band shortened by shift."""
+    SH[0] = shift
     lo, bands = LP.T_START, []
     while True:
         if float(lo) >= cap - 1e-5:
             return 'BEYOND REACH', bands, None, float(lo)
-        hi = min(float(lo) + LP.W, cap)
+        hi = min(float(lo) + LP.W - (shift if not bands else 0.0), cap)
         hi_s = ('%.6f' % hi).rstrip('0').rstrip('.')
         r = LP.run_band(lo, hi_s, t_end)
         if isinstance(r, str):
@@ -343,13 +359,13 @@ def field_unit(dq, t_end, pause_route):
     t0 = time.time()
     ev = setup(dq)
     cap = max(8 * math.sqrt(dq), 40.0)
-    st, bands, z, top = chain(dq, t_end, cap)
+    st, bands, z, top, sh = chain_any(dq, t_end, cap)
     if st == 'BUDGET':
         return 'BUDGET'
     if st == 'BEYOND REACH':
-        return dict(dq=dq, state='BEYOND REACH', evaluator=ev, bands=len(bands), top=top, cap=cap)
+        return dict(dq=dq, state='BEYOND REACH', evaluator=ev, bands=len(bands), top=top, cap=cap, shift=sh)
     if st != 'FOUND':
-        return dict(dq=dq, state='NOT REACHED: THE BAND %s' % st, evaluator=ev, bands=len(bands), top=top, cap=cap)
+        return dict(dq=dq, state='NOT REACHED: THE BAND %s UNDER EACH TILING' % st, evaluator=ev, bands=len(bands), top=top, cap=cap, shift=sh)
     beta, gam = float(z['re']), float(z['im'])
     prev = [p for p in got(pause_route) if p['dq'] == dq]
     state = prev[-1]['state'] if prev else None
@@ -369,16 +385,16 @@ def field_unit(dq, t_end, pause_route):
     same = dip is not None and x is not None and abs(dip[0] - x) < 0.01
     return dict(dq=dq, state='FINISHED' if ok else 'NOT TRACED', evaluator=ev, bands=len(bands), cap=cap, beta=beta, gamma=gam, trace_end=tr['end'],
                 steps=tr['steps'], t_last=tr['t_last'], birth=x, tstar=ts, kind=kind, why=why, parents=[pb, pa], success=bool(ok and (is_zeta1(pb) or is_zeta1(pa))),
-                ratio=gam / math.sqrt(dq), dip=dip, dip_is_birth=same, trace_seconds=tr['seconds'], seconds=time.time() - t0)
+                ratio=gam / math.sqrt(dq), dip=dip, dip_is_birth=same, trace_seconds=tr['seconds'], seconds=time.time() - t0, shift=sh)
 
 
 def field_row(u):
     if u['state'] == 'BEYOND REACH' or u['state'].startswith('NOT REACHED'):
         return 'field -%d | %s | the evaluator %s | bands %d to height %d (cap %d) | %s' % (u['dq'], u['state'], u['evaluator'], u['bands'], round(u.get('top') or 0), round(u.get('cap') or 0), utc())
     pb, pa = u['parents']
-    return ('field -%d | %s | the evaluator %s | the lowest pair: height %d, real part %.4f | the trace from t = 1: %s, steps %d | the birth: height %s, t* %s | %s | '
+    return ('field -%d | %s | the evaluator %s | the list in %d bands, the first shortened by %s | the lowest pair: height %d, real part %.4f | the trace from t = 1: %s, steps %d | the birth: height %s, t* %s | %s | '
             'the parents: %s | the lowest zero of zeta a parent: %s | BESIDE: ratio %.2f ; the lowest dip in (-1, 0) by b789`s route %s, %s the birth | %s') % (
-        u['dq'], u['state'], u['evaluator'], round(u['gamma']), u['beta'], u['trace_end'], u['steps'], round(u['birth']) if u['birth'] is not None else '-',
+        u['dq'], u['state'], u['evaluator'], u['bands'], u.get('shift', 0.0), round(u['gamma']), u['beta'], u['trace_end'], u['steps'], round(u['birth']) if u['birth'] is not None else '-',
         sig4(u['tstar']) if u['tstar'] is not None else '-', u['why'], kinds(pb, pa), 'YES' if u['success'] else 'NO', u['ratio'],
         ('at height %d' % round(u['dip'][0])) if u['dip'] else 'NONE', 'IS' if u['dip_is_birth'] else 'IS NOT', utc())
 
@@ -531,14 +547,14 @@ def controls(part, *a):
         return 0
     if part == 't5':
         setup(15)
-        st, bands, z, top = chain(15, t0 + BUDGET, 40.0)
+        st, bands, z, top, sh = chain_any(15, t0 + BUDGET, 40.0)
         if st == 'BUDGET':
             print('### call `controls t5` again')
             return 3
         ok = st == 'FOUND' and abs(float(z['re']) - B713_LOW[0]) < 1e-6 and abs(float(z['im']) - B713_LOW[1]) < 1e-6
         append(CTL, [
-            '## (T-5) -15 (%s): the tool`s lowest pair %s, by b709`s band route over b667`s engine carried to sqrt(15), bands %d ; the record`s least-height off-line row (data/b713_list.txt :18) height %d, real part %.4f ; EQUAL at 1e-6: %s ; %d s' % (
-                utc(), ('height %d, real part %.4f' % (round(float(z['im'])), float(z['re']))) if z else st, len(bands), round(B713_LOW[1]), B713_LOW[0], 'YES' if ok else 'NO', int(time.time() - t0)),
+            '## (T-5) -15 (%s): the tool`s lowest pair %s, by b709`s band route over b667`s engine carried to sqrt(15), bands %d, the first shortened by %s ; the record`s least-height off-line row (data/b713_list.txt :18) height %d, real part %.4f ; EQUAL at 1e-6: %s ; %d s' % (
+                utc(), ('height %d, real part %.4f' % (round(float(z['im'])), float(z['re']))) if z else st, len(bands), sh, round(B713_LOW[1]), B713_LOW[0], 'YES' if ok else 'NO', int(time.time() - t0)),
             '## (T-5) %s' % ('AS WANTED' if ok else 'FAILED')])
         return 0
     if part == 'a':
