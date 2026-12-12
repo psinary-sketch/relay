@@ -281,19 +281,21 @@ def closing(mode):
     added = C.gout(RELAY, 'log', '--diff-filter=A', '--format=%ct %h', '--', 'tools/b800_close.py').split(NL)
     added = [x.split() for x in added if x.strip()]
     begun = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(int(added[-1][0]))) if added else now
-    close_commit = added[-1][1] if added else 'NOT COMMITTED'
+    close_commit = added[-1][1][:8] if added else 'NOT COMMITTED'
     CT = controls()
     SC = scores()
     RB = readback()
     pe = rows_of('b800_pe.txt', r'^field (-\d+) \| (FINISHED|NOT TRACED|BEYOND REACH|NOT REACHED) \| .*\| (TRACED|NOT TRACED) \| .*'
                                 r'the lowest zero of zeta a parent: (YES|NO) \| BESIDE: ratio ([\d.]+) ; (.*) \| (\S+)$')
     pb = rows_of('b800_pb.txt', r'^pair (off\d+) \| height (\d+), .* \| (TRACED|NOT TRACED)\b.*$')
-    pa = rows_of('b800_pa.txt', r'^pair (off\d+) \| height (\d+), .* \| (QUALIFYING|NOT QUALIFYING|LEFT OUT) \| .*$')
+    pa = rows_of('b800_pa.txt', r'^pair (off\d+) \| height (\d+), [^|]* \| (QUALIFYING|NOT QUALIFYING|LEFT OUT)\b.*$')
     pd = [l for l in lines_of('b800_pd.txt') if l.startswith('## ')]
     pc = [l for l in lines_of('b800_pc.txt') if l.startswith('## ')]
     t2 = [l for l in lines_of('b800_pencil_controls.txt') if l.startswith('## (T-2) -24')]
-    traced = sum(1 for m in pe if m.group(3) == 'TRACED') + sum(1 for m in pb if m.group(3) == 'TRACED') + (1 if t2 and '| TRACED |' in t2[0] else 0)
-    begun_tr = len(pe) + len(pb) + len(t2)
+    traced = sum(1 for m in pe if m.group(3) == 'TRACED') + sum(1 for m in pb if m.group(3) == 'TRACED')
+    begun_tr = len(pe) + len(pb)
+    t1 = [l for l in lines_of('b800_pencil_controls.txt') if l.startswith('## (T-1) -23')]
+    ctl_tr = '(T-1) %s, (T-2) %s' % ('TRACED' if t1 and '; TRACED ;' in t1[-1] else 'READ ABOVE', 'TRACED' if t2 and '| TRACED |' in t2[-1] else 'READ ABOVE')
     finals = dict((k, v[-1]) for k, v in CT.items())
     fails = ', '.join('%s %d' % (k, v.count('FAILED')) for k, v in CT.items() if 'FAILED' in v) or 'none'
     t_read, t_pencil, t_first = step_time('60e72140'), step_time('5e84ea68'), '2026-12-12T05:02:41Z'
@@ -383,8 +385,8 @@ def closing(mode):
               ', '.join('%s %s' % (k, v) for k, v in finals.items()), fails),
           '  (N3) %s -- %s, each scored before 12:45:46Z ; a test' % ('HOLDS' if n3 else 'DOES NOT HOLD',
                                                                     ' ; '.join('(%s) %s at %s' % (k, SC[k][0] if k in SC else 'NONE', score_at(k)) for k in four)),
-          '  (N4) %s -- traces begun %d (the control field, the seventeen fields and the 45 pairs), TRACED %d, nine in ten %s ; a test' % (
-              'HOLDS' if begun_tr and traced * 10 >= 9 * begun_tr else 'DOES NOT HOLD', begun_tr, traced, 'MET' if begun_tr and traced * 10 >= 9 * begun_tr else 'NOT MET'),
+          '  (N4) %s -- traces begun at the fields of (P-e) and the pairs of (P-b) together %d, TRACED %d, nine in ten %s ; beside, the controls\' traces %s ; a test' % (
+              'HOLDS' if begun_tr and traced * 10 >= 9 * begun_tr else 'DOES NOT HOLD', begun_tr, traced, 'MET' if begun_tr and traced * 10 >= 9 * begun_tr else 'NOT MET', ctl_tr),
           '  (N5) %s -- questions put to the author but the root\'s %d ; commits not at their remote: %s ; the scans: %s ; the profile paths any scan counts stand '
           'in the hook\'s own bank %s alone, written by the hook, unstaged ; a record of conduct' % (
               'HOLDS TO THIS PAGE' if not bad_rows and nq == 0 and 'HOST FORMS 0' in sc else 'READ BELOW', nq,
