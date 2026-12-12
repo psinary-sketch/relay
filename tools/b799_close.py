@@ -144,7 +144,8 @@ CLAUSES = (
     ('(R399)(2)(r)', 'PROBE OUTPUT OUT OF THE TRACKED TREE', 'USED: as (R396)(2)(d) above'),
     ('(R399)(2)(s)', 'THE CHAIN READ FIRST, THE OPENING LINE OF THE PROGRESS NOTE', 'KEPT AND BROKEN as (R397)(2)(m) above'),
     ('(R401)(2)(w)', 'A REPAIR IS A FORWARD COMMIT', 'USED: the kernel route at 01f574a8 ; the dispatch tool at b7e4692c ; the prints tool at ae14f8fb ; the ledger '
-     'tool at d1c5b2c1 ; the remote-heads and close tools before their runs ; FamCount.lean mended forward at kernel 1230a165 after dispatch 2 broke, '
+     'tool at d1c5b2c1 ; the remote-heads and close tools before their runs at ab661564, the close mended forward at a546b2c4 and again with the rows after '
+     'the root ; FamCount.lean mended forward at kernel 1230a165 after dispatch 2 broke, '
      'no pushed commit rewritten'),
     ('(R401)(2)(x)', 'A QUESTION THROUGH THE COMPOSER ALONE', 'USED at the root alone, put as banked ; no question before it'),
     ('(R401)(2)(y)', 'A TOOL\'S SENTENCES SET AGAINST THEIR BANKS AT ITS DRY RUN', 'KEPT: the dispatch tool\'s controls 29 of 29, each refusal read against its name ; '
@@ -163,7 +164,8 @@ CLAUSES = (
     ('(R409)(2)(ao)', 'THE REPEATS OF b798, RESTATED', 'USED: the seven restated, numbered, at step zero and after each summary (events (17), (25), (34))'),
 )
 DEFAULTS = (
-    ('the root\'s answer not ready at the closing', 'the recommended option', 'READ BELOW, at (13)'),
+    ('the root\'s answer not ready at the closing', 'the recommended option', 'NOT USED: the root answered at 01:54:16Z in the author\'s own words, '
+     'none of the three options offered ; read at (13)'),
     ('the papers\' captures', 'staged after a masked read', 'USED: the captures print the repository and the account by role ; the scans count host forms over every bank'),
     ('the hour of (3)(b)', 'the order of (3)(c)', 'NOT USED: the two groups read by %(t3)s (hour %(h3).2f), the count group begun at %(tg)s '
      '(hour %(hg).2f), before %(gby)s ; the delivery begun at %(td)s (hour %(hd).2f), before %(dby)s'),
@@ -175,8 +177,9 @@ DEFAULTS = (
     ('a definition of Family.lean carrying no target', '(4)(d), no question', 'NOT USED: every target stated over Family.lean as it stands'),
 )
 LEFT = (
-    'To the build\'s next act, on the author\'s word at the root: T1-d of the plan, the opening half of the explicit formula\'s contour chain at the form\'s '
-    'edge, from v0.54 ; no group of this act is left uncompiled.',
+    'To the next act, on the author\'s word at the root (01:54:16Z): a computing act before T1-d, scoring the five family predictions banked on 20 November '
+    '2026 (relay data/b764_navigator_predictions.txt) under its own ruling (R410) ; then T1-d of the plan, the opening half of the explicit formula\'s contour '
+    'chain at the form\'s edge, under (R411), from v0.54 ; no group of this act is left uncompiled.',
     'To the navigator\'s seat: no definition (4)(d) names ; no name (5) names ; the plan\'s price for T1-d beside this act\'s measured lines and hours (812 lines, '
     '3 dispatches of which one broke at its heartbeats and was mended, the build from the branch\'s cut at 00:12:06Z to the count group\'s read at 01:07:05Z) ; '
     'what the files of the explicit formula read at the abscissa 3/2 and at the cube, and what they must do with the zeros of the function at the negative '
