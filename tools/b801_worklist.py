@@ -472,12 +472,18 @@ PP_WRITTEN = PP_EDITED + PP_NAMED + PP_NEW   # ### b775, Component 4 (the Edit t
 # ### (word_rows) into the (W) bank and by tools/standing/cites.py's ferry_paths for a name in no tree. The entries (8) gives "on its item's
 # ### pass and not otherwise" are not rows here: each enters by its item's route ((R364)(3)(xvi), `amend.py pass`) on the pass.
 W_WORDS = (('relay/data/b801_address_scan_commits.txt', '(R411)(1): data/b801_address_scan_commits.txt, begun by b800`s last commits and appended by this act`s commits; the next act`s begun by this act`s closing route (the one-call tool`s scan after the closing commit, b764 [K19])'),
-           ('relay/data/b800_steps.json', '(R411)(1): b800`s step row 38 for f1817170, the commit of its leftovers under its closing phase, riding with the opening row'),
+           ('relay/data/b800_steps.json', '(R411)(1): b800`s step row 72 for c2eebd26, the commit of its leftovers under its closing phase, riding with the opening row'),
            ('relay/tools/acts/b801.py', '(R411)(2): tools/acts/b801.py, the act`s module, written from (R411)`s block by tools/standing/actfile.py new, G-ACTROOT-BANKED`s list naming this act`s own banks and no bank not yet written'),
            ('relay/data/act_current.json', '(R411)(3): data/act_current.json, from which the standing tools read the act'),
            ('relay/data/b675_corrigenda.txt', '(R411)(1): the corrigenda bank, one row for b800 appended (shared, additive)'),
-           ('PLACE-papers/FINDINGS.md', '(R411)(7): five entries, one for each prediction, in the form of b789`s entry for its registration, appended, read back at the papers` remote; no dated line rewritten'),
-           ('PLACE-papers/OPEN_TRAILS.md', '(R411)(7): [O], the one line of the scores, appended, read back at the papers` remote; no dated line rewritten'))
+           ('relay/tools/standing/*', '(R411)(2): the kernel route for the act in SIDE-explicit-formula, as b785 ordered it and b799 used it, a standing repair with its control planted, before any kernel write: tools/standing/commit.py and VERSION, a version commit of its own'),
+           ('SIDE-explicit-formula/*', '(R411)(4), (5): the new files of the four groups of (4) and of the control [T](8), each a file that does not stand at v0.54; the kernel`s list of imports and its print list; no file that stands at v0.54 edited beyond those; no definition of Family.lean changed; the tag v0.55 where the group of (4)(d) compiles'),
+           ('PLACE-papers/OPEN_TRAILS.md', '(R411)(7): [O], the order`s line with the outcome in the words of [T](10), appended, read back at the papers` remote; no dated line rewritten'))
+#   ### b801 step zero: (R411)'s (W) list, read from its clauses (the ruling gives no list in words of its own): the banks as
+#   ### data/b801_* and their generators as tools/b801_*.py; tools/acts/b801.py; data/act_current.json; b800's step row for its
+#   ### leftovers ((1)); data/b675_corrigenda.txt's row; the kernel route's standing repair ((2)); SIDE-explicit-formula's new files,
+#   ### its list of imports and its print list ((4), (5)); PLACE-papers' OPEN_TRAILS by [O] ((7)); no paper written, no registry
+#   ### row, no source row, no MAP_OF_LEAN line, no dated line rewritten, no other kernel written ((7), (14))
 #   ### b800 step zero: (R410)'s (W) list, read from its clauses (the ruling gives no list in words of its own): the banks as
 #   ### data/b800_* and their generators as tools/b800_*.py (the new computing tools of (5) PART A among them, each committed before
 #   ### its run); tools/acts/b800.py; data/act_current.json; b799's step row for its leftovers ((1)); data/b675_corrigenda.txt's row;
