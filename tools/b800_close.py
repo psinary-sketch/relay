@@ -145,7 +145,8 @@ DEFAULTS = (
     ('a term of the bank read two ways', '(4), the bank\'s words, no question', 'NOT USED: no term read otherwise than [P] (data/b800_readings_gates.txt)'),
 )
 LEFT = (
-    'To the build\'s next act, on the author\'s word at b799\'s root ([W1]): T1-d of the plan, under (R411), from v0.54.',
+    'To the build\'s next act, on the author\'s word at b799\'s root ([W1]) and the author\'s answer at this act\'s root (12:43:18Z, the recommended option): '
+    'T1-d of the plan, under (R411), from v0.54.',
     'To a later computing act, under a reading of its own: (P-c), closed NOT RUN by its reach, with the route its entry names, a route for the Weil form of a '
     'member by that member\'s zeros, which rests on a list of a general member\'s zeros and so on the count T1-c compiled for the family of forms and on its '
     'counterpart for the pencil, which no kernel holds.',
