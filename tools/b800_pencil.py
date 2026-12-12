@@ -1075,6 +1075,46 @@ def pd(*a):
     return 0
 
 
+def _offline_near(t, h, sp):
+    """a zero of the member t off the line by Newton from 18 starts near height h: s or None (within one mean spacing of h)."""
+    for d in (1e-4, 3e-4, 1e-3, 3e-3, 1e-2, 3e-2):
+        for dh in (0.0, 0.01 * sp, -0.01 * sp):
+            s, ok, k = newton(23, t, complex(0.5 + d, h + dh))
+            if ok and s.real - 0.5 > 1e-7 and abs(s.imag - h) <= sp:
+                return s
+    return None
+
+
+def pd_check(*a):
+    """[P](d)'s CHECK, NO SCORE: at the member t = room+(445) raised by a tenth of itself, and likewise on the negative side, a pair off the line
+    found by Newton within one mean spacing of the birth; beside it, its control, the same 18 starts at the member t* lowered by a tenth of itself."""
+    if not LP.free_ok():
+        return 6
+    f = got('pd_final')
+    if not f:
+        print('### (P-d) not finished')
+        return 2
+    room = f[-1]['room']
+    setup(23)
+    t0 = time.time()
+    REF = [u for u in got('pd_ref') if u['height'] is not None]
+    rows = []
+    for side, nm in ((1, 'room+'), (-1, 'room-')):
+        v = room.get('%d_445' % side)
+        if v is None:
+            rows.append('## THE CHECK OF [P](d), NO SCORE, %s: no birth on this side' % nm)
+            continue
+        b = min(REF, key=lambda u: abs(abs(u['tstar']) - v) + (0 if (u['tstar'] > 0) == (side > 0) else 9))
+        h, ts = b['height'], b['tstar']
+        sp = spacing(23, h)
+        up, dn = _offline_near(1.1 * ts, h, sp), _offline_near(0.9 * ts, h, sp)
+        rows.append('## THE CHECK OF [P](d), NO SCORE, %s(445) %s: the birth at height %d, t* %s ; at the member t = %s (raised by a tenth of itself) a zero off the line by Newton within one mean spacing of the birth: %s ; ITS CONTROL at t = %s (lowered by a tenth of itself), the same 18 starts: %s' % (
+            nm, sig4(v), round(h), sig4(ts), sig4(1.1 * ts), ('FOUND, height %d, real part %.4f' % (round(up.imag), up.real)) if up else 'NOT FOUND from 18 starts',
+            sig4(0.9 * ts), ('a zero off the line FOUND, height %d, real part %.4f' % (round(dn.imag), dn.real)) if dn else 'NONE off the line, as wanted'))
+    append(BANK['pd'], rows + ['## the check`s call %d s (%s)' % (int(time.time() - t0), utc())])
+    return 0
+
+
 # ================================================================================ (P-c) THE REACH READ, ITS LINE (i)
 def pc_reach(*a):
     rows = [l for l in read(BANK['pb']).split(NL) if l.startswith('pair ')]
@@ -1169,7 +1209,7 @@ def score(part, *a):
     return 0
 
 
-ROUTES = dict(controls=controls, price=price, pe=pe, pb=pb, pa=pa, pd=pd, pc_reach=pc_reach, score=score)
+ROUTES = dict(controls=controls, price=price, pe=pe, pb=pb, pa=pa, pd=pd, pd_check=pd_check, pc_reach=pc_reach, score=score)
 
 if __name__ == '__main__':
     fn = ROUTES.get(sys.argv[1] if len(sys.argv) > 1 else '')
