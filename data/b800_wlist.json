@@ -1,0 +1,69 @@
+{
+ "act": "b800",
+ "at": "2026-12-12T04:07:11Z",
+ "source": "kinds",
+ "patterns": [
+  "relay/data/b800_*",
+  "relay/tools/b800_*",
+  "relay/tools/acts/b800.py",
+  "relay/tools/standing/*",
+  "relay/data/act_current.json",
+  "relay/data/act_roots.txt",
+  "relay/data/b675_corrigenda.txt",
+  "relay/data/b801_rules.txt",
+  "relay/tools/mirror_prevbuild.json",
+  "relay/data/b799_*_push_out.txt",
+  "PLACE-papers/FINDINGS.md",
+  "PLACE-papers/OPEN_TRAILS.md",
+  "PLACE-papers/ERRATA.md",
+  "PLACE-papers/REGISTRY.md",
+  "PLACE-papers/BIBLIOGRAPHY.md",
+  "relay/data/b800_author_answers.txt",
+  "relay/data/b800_author_answers.json",
+  "relay/data/b800_answer_check.txt",
+  "relay/data/b800_author_words.txt",
+  "relay/data/b800_author_words_preseal.txt",
+  "relay/data/b800_address_scan_postlock.txt",
+  "relay/data/b800_address_scan_commits.txt",
+  "relay/data/b800_events_postseal.txt",
+  "relay/data/b799_steps.json"
+ ],
+ "sources": {
+  "data/b800_ferry.txt": "5a415055d6fd4777f36242c1f8ecedce6df95355290d2c4dc1ecca45779b8b57",
+  "data/b800_amendments.json": "ABSENT",
+  "tools/b800_worklist.py#PP_EDITED": "3b276f8f6fedfbf6d7e511bfc1f57aee3d5eeb0f2942f64861eab17f01ca6088",
+  "data/b800_face.txt": "ABSENT",
+  "tools/b800_face_blocks.txt": "ABSENT",
+  "tools/b800_worklist.py#W_WORDS": "11c6c01ff5288d3a9d32f8bcffd0f89d973e1359044cf055a380e980696565f8"
+ },
+ "word_rows": [
+  {
+   "pattern": "relay/data/b800_address_scan_commits.txt",
+   "clause": "(R410)(1): data/b800_address_scan_commits.txt, begun by b799`s last commits and appended by this act`s commits; the next act`s begun by this act`s closing route (the one-call tool`s scan after the closing commit, b764 [K19])"
+  },
+  {
+   "pattern": "relay/data/b799_steps.json",
+   "clause": "(R410)(1): b799`s step row 38 for f1817170, the commit of its leftovers under its closing phase, riding with the opening row"
+  },
+  {
+   "pattern": "relay/tools/acts/b800.py",
+   "clause": "(R410)(2): tools/acts/b800.py, the act`s module, written from (R410)`s block by tools/standing/actfile.py new, G-ACTROOT-BANKED`s list naming this act`s own banks and no bank not yet written"
+  },
+  {
+   "pattern": "relay/data/act_current.json",
+   "clause": "(R410)(3): data/act_current.json, from which the standing tools read the act"
+  },
+  {
+   "pattern": "relay/data/b675_corrigenda.txt",
+   "clause": "(R410)(1): the corrigenda bank, one row for b799 appended (shared, additive)"
+  },
+  {
+   "pattern": "PLACE-papers/FINDINGS.md",
+   "clause": "(R410)(7): five entries, one for each prediction, in the form of b789`s entry for its registration, appended, read back at the papers` remote; no dated line rewritten"
+  },
+  {
+   "pattern": "PLACE-papers/OPEN_TRAILS.md",
+   "clause": "(R410)(7): [O], the one line of the scores, appended, read back at the papers` remote; no dated line rewritten"
+  }
+ ]
+}
