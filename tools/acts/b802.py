@@ -2844,8 +2844,8 @@ def rebuild_wf_ok(S):
         and at(cl0_, 200).startswith('### ### **b801 CLOSED AS A RECORD CLOSE'),
         '%d line ends ; %d CR ; sha256 %s' % (cb0_.count(b'\n'), cb0_.count(b'\r'), _h.sha256(cb0_).hexdigest()[:8]), '1')
     aw0_ = raw_('D:/relay', K.PRE_RELAY, 'data/b801_author_answers.txt').decode('utf-8', 'replace').split(NL)
-    add('ruling (2), [W1]', 'the author`s answer at b801`s root: data/b801_author_answers.txt at the act`s start, 8 line ends, its one appended block: the prompt at :4, its first option at :5 "The build`s next act, T1-e (Recommended)", the result at :7 (transcript line 28055, 2026-12-12T16:48:16.805Z), the answer [W1] gives',
-        len(aw0_) == 9 and at(aw0_, 4).startswith('### PROMPT 1 (Next act)') and at(aw0_, 5).strip().startswith("OPTION 1 [RECOMMENDED]: The build's next act, T1-e (Recommended)")
+    add('ruling (2), [W1]', 'the author`s answer at b801`s root: data/b801_author_answers.txt at the act`s start, 7 line ends, its one appended block: the prompt at :4, its first option at :5 "The build`s next act, T1-e (Recommended)", the result at :7 (transcript line 28055, 2026-12-12T16:48:16.805Z), the answer [W1] gives',
+        len(aw0_) == 8 and at(aw0_, 4).startswith('### PROMPT 1 (Next act)') and at(aw0_, 5).strip().startswith("OPTION 1 [RECOMMENDED]: The build's next act, T1-e (Recommended)")
         and at(aw0_, 7).startswith('RESULT (transcript line 28055, 2026-12-12T16:48') and "The build's next act, T1-e" in at(aw0_, 7)
         and '[W1] 12 December 2026, 16:48Z, at b801\'s root: "The build\'s next act, T1-e (Recommended)"' in text,
         '%d lines' % len(aw0_), '1')
