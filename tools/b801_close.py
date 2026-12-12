@@ -149,7 +149,8 @@ CLAUSES = (
     ('(R396)(2)(c)', 'THE ARMS FOLLOW THE WORDS', 'USED at step zero: the worklist\'s constants set to (R411)\'s words ; no amendment row after row 1'),
     ('(R396)(2)(d)', 'PROBE OUTPUT OUTSIDE THE TRACKED TREE', 'USED: the seat\'s makers in the scratch folder (the print-list writer, the carries of the prints, '
      'ledger and close tools), the runs\' artifacts under RUNS on the data volume'),
-    ('(R396)(2)(e)', 'BANKS PUSHED, THE PUSH CHECK READ BEFORE EACH PUSH', 'USED: the push check read before each push, CLEAR in each capture'),
+    ('(R396)(2)(e)', 'BANKS PUSHED, THE PUSH CHECK READ BEFORE EACH PUSH', 'USED: the push check read before each push of a main, CLEAR in each capture ; '
+     'the kernel branch\'s first push refused at 14:31:29Z, NOTHING PUSHED, the call naming no scratch branch (data/b801_defects.txt (e)), sent again with it'),
     ('(R396)(2)(f)', 'A ROW AFTER THE SEAL IN THE COUNTER\'S FORM', 'a record close takes no seal ; every row of the events and defects banks carries its actor and tag'),
     ('(R396)(2)(g)', 'THE DEFAULT AT A REFUSAL OF THE CLOSE', 'NOT USED: no refusal of the close met to this page'),
     ('(R396)(2)(h)', 'THE HOST\'S RESTART FLAG', 'USED at every commit: the flag read, clear at each'),
