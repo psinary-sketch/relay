@@ -155,7 +155,7 @@ CLAUSES = (
     ('(R396)(2)(g)', 'THE DEFAULT AT A REFUSAL OF THE CLOSE', 'NOT USED: no refusal of the close met to this page'),
     ('(R396)(2)(h)', 'THE HOST\'S RESTART FLAG', 'USED at every commit: the flag read, clear at each'),
     ('(R397)(2)(l)', 'THE PAPERS\' COMMITS', 'USED: papers 764765d2, its step row committed before the push, pushed and read back'),
-    ('(R397)(2)(m)', 'THE CHAIN READ FIRST AFTER A SUMMARY', 'KEPT at boundaries :24501, :25289 and :25994 ; BROKEN at :23655 and :26915 (data/b801_defects.txt) ; '
+    ('(R397)(2)(m)', 'THE CHAIN READ FIRST AFTER A SUMMARY', 'KEPT at boundaries :24501, :25289, :25994 and :27863 ; BROKEN at :23655 and :26915 (data/b801_defects.txt) ; '
      'the restatement made after the chain read each time, before the next write'),
     ('(R399)(2)(p)', 'THE AMENDMENT ROWS FIRST', 'USED at step 2 (relay 8f195076), straight after the opening row'),
     ('(R399)(2)(r)', 'PROBE OUTPUT OUT OF THE TRACKED TREE', 'USED: as (R396)(2)(d) above'),
