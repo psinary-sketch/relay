@@ -839,7 +839,12 @@ GATED_DIR = 'D:/Leveled-Foundations-Safe'   # ### (R410)(14): the gated reposito
 # ### v1.18.0, (R364)(2)(ii): the act's banks whose comparative sentences the citation check reads, and a reading row for each word (tools/standing/cites.py
 # ### comparative_rows); set by the Edit tool as Components 2-4 write the banks, before the lock
 COMPARATIVE_BANKS = ('data/b800_corrigendum.txt', 'data/b800_price.txt', 'data/b800_defects.txt')
-COMPARATIVE_ROWS = ()   # ### comparative word in them ("at least" excepted by the reader), so no reading row; the check reads the three for one
+COMPARATIVE_ROWS = (   # ### b800 step zero: the one comparative word the check found (data/b800_citation_check.txt :93, UNREAD): "the largest field" in
+    # ### data/b800_price.txt :12, (R410)(3)(a)'s words for b789's field -907, the largest |D| of b789's thirteen; read against the thirteen rows of
+    # ### data/b789_lowest_pair.txt :3-:15, each field's |D| its figure
+    dict(at=('data/b800_price.txt', 12), word='largest', subject='907', figures=('table', 'data/b789_lowest_pair.txt', 3, r'^field -((\d+)) \|'),
+         note='the largest field of b789: -907 by |D| among the thirteen'),
+)
 #   ### the trees the ruling's Lean paths are read against: zq-b730's tip, and Mathlib at its pin (the ferry's "Mathlib at the pin: Analysis/Complex/AbsMax.lean :405, ...")
 # ### b770, before the lock (the Edit tool, 2026-11-27): v1.38.31 to v1.38.33's files by [K31] to [K33] (60e769a5, 75a8c747, 9432d7ce),
 # ### read by git diff --name-status 376e35db HEAD -- tools/standing/ (10:43:52Z and scratch armset770.py, 10:50:33Z): nine modified and
