@@ -955,9 +955,11 @@ def pd_controls():
     neg = [-b['tstar'] for b in B if b['tstar'] < 0]
     rp, rm = (min(pos) if pos else None), (min(neg) if neg else None)
     ok1 = rp is not None and rm is not None and sig4(rp) == sig4(SEEN_D[0]) and sig4(rm) == sig4(SEEN_D[1])
-    k1, a1, i1 = LP.dips(lambda t: R(23, t), 2.0, 20.0, -1e9, step=0.05, first=False)
-    k2, a2, i2 = LP.dips(lambda t: (-R(23, t)[0], 0.0), 2.0, 20.0, -1e9, step=0.05, first=False)
-    raw = sorted([x for x, v in k1] + [x for x, v in k2])
+    # ### every minimum the dips route refines (its third run, after its kept set, the minima below 0 alone, missed a birth of the other kind):
+    # ### R and -R scaled by 1e-6, a positive factor moving no turning point, so that the route's coarse cutoff 0.5 drops none
+    k1, a1, i1 = LP.dips(lambda t: (R(23, t)[0] * 1e-6, 0.0), 2.0, 20.0, -1e9, step=0.05, first=False)
+    k2, a2, i2 = LP.dips(lambda t: (-R(23, t)[0] * 1e-6, 0.0), 2.0, 20.0, -1e9, step=0.05, first=False)
+    raw = sorted([x for x, v in a1] + [x for x, v in a2])
     dx = [x for x in raw if not_pole(x)]
     bx = sorted(b['height'] for b in B)
     m1 = all(any(abs(x - y) < 0.01 for y in dx) for x in bx)
@@ -966,7 +968,7 @@ def pd_controls():
         '## (D-1) -23 (%s): below height 20, zeros of zeta %d and of L(s, chi_-23) %d (the count theta/pi + S %.3f), intervals from height 2 %d, with a pole of R %d (each searched on both sides of its pole, note (iv)) ; births found %d (in intervals with a pole %d) ; room+ %s, room- %s ; the bank`s SEEN figures (data/b764_navigator_predictions.txt :11 and :17) to four significant figures: %s' % (
             utc(), Z['n_zeta'], Z['n_chi'], Z['want'], len(ivs), sum(1 for i in ivs if i['pole']), len(B), sum(len(i['births']) for i in ivs), sig4(rp) if rp else '-', sig4(rm) if rm else '-', 'YES' if ok1 else 'NO'),
         '## (D-1) %s' % ('AS WANTED' if ok1 else 'FAILED'),
-        '## (D-2) the births below 20 from the intervals (heights to the unit: %s) against the turning points of b789`s dips route over R and -R (its minima %d, of which at the edge of a pole of R by the sign of L(s, psi)`s real form %d, left: heights to the unit %s): each of the first within 0.01 of one of the second: %s ; each of the second within 0.01 of one of the first: %s' % (
+        '## (D-2) the births below 20 from the intervals (heights to the unit: %s) against the turning points of b789`s dips route over R and -R (every minimum it refines %d, of which at the edge of a pole of R by the sign of L(s, psi)`s real form %d, left: heights to the unit %s): each of the first within 0.01 of one of the second: %s ; each of the second within 0.01 of one of the first: %s' % (
             ', '.join(str(round(x)) for x in bx), len(raw), len(raw) - len(dx), ', '.join(str(round(x)) for x in dx), 'YES' if m1 else 'NO', 'YES' if m2 else 'NO'),
         '## (D-2) %s ; %d s' % ('AS WANTED' if (m1 and m2) else 'FAILED', int(time.time() - t0))])
     return 0
