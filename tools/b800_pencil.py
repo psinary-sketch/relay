@@ -990,7 +990,7 @@ def pd(*a):
     small = [dict(b, **REF[b['k']]) for b in free if b['k'] in REF and REF[b['k']]['height'] is not None and abs(REF[b['k']]['tstar']) < 1e-3 and REF[b['k']]['height'] < 445]
     mixed = [b for b in small if set(b['kinds']) == {'zeta', 'L(chi_-23)'}]
     pole8 = sum(1 for r in REF.values() if r['pole8'])
-    put('pd_final', dict(room=dict(('%d_%d' % (s_, int(t_))), v) for (s_, t_), v in res.items()), small=len(small), mixed=len(mixed),
+    put('pd_final', dict(room=dict(('%d_%d' % (s_, int(t_)), v) for (s_, t_), v in res.items()), small=len(small), mixed=len(mixed),
                          refined=len(REF), intervals=len(IV), poles=len(IV) - len(free), pole8=pole8))
     head = ['b800 -- (R410)(5), (P-d): THE ROOM AT -23, THE BIRTHS OF THE PENCIL BELOW HEIGHT 445, by tools/b800_pencil.py `pd` (t* to four significant figures, heights to the unit; the intervals and refinements data/b800_pu_pd_*.jsonl, quoted nowhere) (%s)' % utc(), '']
     rows = ['## THE ZEROS OF zeta_K BELOW 445: of zeta %d (by Arb, by index) ; of L(s, chi_-23) %d by the sign of its Hardy Z, against theta(445)/pi + S(445) = %.4f: %s' % (
