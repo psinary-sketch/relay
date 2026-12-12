@@ -1,0 +1,84 @@
+b801 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b800_price.py -> tools/b801_price.py (2026-12-12T13:50:51Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b800 -> b801, b799 -> b800, R410 -> R411, R409 -> R410); 154 lines, 25 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b800_tool_repairs.txt AND data/b800_repairdiff_price.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b800; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b800_price.py
+  +++ tools/b801_price.py
+  @@ -2,1 +2,1 @@
+  -"""b800 step zero, (R410)(3)(a), (b), (c): THE PRICE TABLE, FROM BANKED TIMINGS, THE CLOSE PRICED BEFORE THE CEILING IS TAKEN.
+  +"""b801 step zero, (R411)(3)(a), (b), (c): THE PRICE TABLE, FROM BANKED TIMINGS, THE CLOSE PRICED BEFORE THE CEILING IS TAKEN.
+  @@ -4,2 +4,2 @@
+  -tools/b799_price.py carried by (R410)(2)(ap) (fold.py carry, data/b800_carry_price.txt) and its rows set here to (R410)'s parts, the build's
+  -rows of b799 having nothing to price at a computing act. THE RECORD CLOSE is priced from b799's step rows ((3)(b): "from b799's step rows"),
+  +tools/b800_price.py carried by (R411)(2)(ap) (fold.py carry, data/b801_carry_price.txt) and its rows set here to (R411)'s parts, the build's
+  +rows of b800 having nothing to price at a computing act. THE RECORD CLOSE is priced from b800's step rows ((3)(b): "from b800's step rows"),
+  @@ -7,2 +7,2 @@
+  -closing page (10acfc20, row 37), the root's wait read from data/b799_author_answers.json (the call's ts and result_ts) and set apart as
+  -(R410)(3)(a) sets it. THE LINES OF (7) (five entries of FINDINGS, the line [O] of OPEN_TRAILS, each read back) are priced by b799's own rows
+  +closing page (10acfc20, row 37), the root's wait read from data/b800_author_answers.json (the call's ts and result_ts) and set apart as
+  +(R411)(3)(a) sets it. THE LINES OF (7) (five entries of FINDINGS, the line [O] of OPEN_TRAILS, each read back) are priced by b800's own rows
+  @@ -15,1 +15,1 @@
+  -0. No dispatch is sent at this act ((2), (14)). Writes data/b800_price.txt and data/b800_price.json, each whole, once (mode x); `dry`
+  +0. No dispatch is sent at this act ((2), (14)). Writes data/b801_price.txt and data/b801_price.json, each whole, once (mode x); `dry`
+  @@ -18,1 +18,1 @@
+  -  python -X utf8 -u tools/b800_price.py dry|write
+  +  python -X utf8 -u tools/b801_price.py dry|write
+  @@ -68,1 +68,1 @@
+  -OPEN = rows('b800')[0]
+  +OPEN = rows('b801')[0]
+  @@ -75,2 +75,2 @@
+  -    rec799=span('b799', 29, 37),     # b799's record close: its close tool committed with the order's line read back (ab661564) to its closing page (10acfc20)
+  -    lines799=span('b799', 27, 29),   # b799's ledger line: its ledger tool's commit (d1c5b2c1) to the read-back of its one line (ab661564)
+  +    rec799=span('b800', 29, 37),     # b800's record close: its close tool committed with the order's line read back (ab661564) to its closing page (10acfc20)
+  +    lines799=span('b800', 27, 29),   # b800's ledger line: its ledger tool's commit (d1c5b2c1) to the read-back of its one line (ab661564)
+  @@ -80,1 +80,1 @@
+  -W799 = root_wait('b799')
+  +W799 = root_wait('b800')
+  @@ -93,1 +93,1 @@
+  -L.append("b800 -- STEP ZERO, (R410)(3)(a), (b), (c): THE PRICE TABLE, FROM BANKED TIMINGS, THE CLOSE PRICED BEFORE THE CEILING IS TAKEN (%sZ)" % NOW.isoformat())
+  +L.append("b801 -- STEP ZERO, (R411)(3)(a), (b), (c): THE PRICE TABLE, FROM BANKED TIMINGS, THE CLOSE PRICED BEFORE THE CEILING IS TAKEN (%sZ)" % NOW.isoformat())
+  @@ -95,3 +95,3 @@
+  -L.append("### written by tools/b800_price.py, committed before its run, from b799's step rows ((3)(b)), its root's wait read from its answers bank and")
+  -L.append("### set apart, b799's rows for its ledger line, the shares (3)(c) gives the runs, and the seat's estimates for the readings and the tools; its json")
+  -L.append("### data/b800_price.json written by the same run. An estimate is the seat's and printed so. THE OPENING ROW is the act's first step row, relay")
+  +L.append("### written by tools/b801_price.py, committed before its run, from b800's step rows ((3)(b)), its root's wait read from its answers bank and")
+  +L.append("### set apart, b800's rows for its ledger line, the shares (3)(c) gives the runs, and the seat's estimates for the readings and the tools; its json")
+  +L.append("### data/b801_price.json written by the same run. An estimate is the seat's and printed so. THE OPENING ROW is the act's first step row, relay")
+  @@ -101,2 +101,2 @@
+  -for k, what in (('rec799', "b799's record close: its close tool committed with the order's line read back, to its closing page"),
+  -                ('lines799', "b799's ledger line: its ledger tool's commit to the read-back of its one line at the papers' remote")):
+  +for k, what in (('rec799', "b800's record close: its close tool committed with the order's line read back, to its closing page"),
+  +                ('lines799', "b800's ledger line: its ledger tool's commit to the read-back of its one line at the papers' remote")):
+  @@ -104,1 +104,1 @@
+  -L.append("  the root's wait inside b799's close: asked %sZ, answered %sZ, %.2f h (data/b799_author_answers.json)" % W799)
+  +L.append("  the root's wait inside b800's close: asked %sZ, answered %sZ, %.2f h (data/b800_author_answers.json)" % W799)
+  @@ -106,1 +106,1 @@
+  -         "unit of height at the largest field (data/b789_closing.txt :250 ; data/b789_lowest_pair_price.txt), as (R410)(3)(a) reads it")
+  +         "unit of height at the largest field (data/b789_closing.txt :250 ; data/b789_lowest_pair_price.txt), as (R411)(3)(a) reads it")
+  @@ -109,2 +109,2 @@
+  -L.append("  b799's %.2f h less its root's wait %.2f h = THE PRICE %.2f h" % (LIKE['rec799']['h'], W799[2], CLOSE))
+  -L.append("  THE LINES OF (7) BEFORE IT: b799's one line %.2f h, times %d lines (five entries of FINDINGS and [O]) = %.2f h, the seat's scaling" % (
+  +L.append("  b800's %.2f h less its root's wait %.2f h = THE PRICE %.2f h" % (LIKE['rec799']['h'], W799[2], CLOSE))
+  +L.append("  THE LINES OF (7) BEFORE IT: b800's one line %.2f h, times %d lines (five entries of FINDINGS and [O]) = %.2f h, the seat's scaling" % (
+  @@ -127,1 +127,1 @@
+  -L.append("## THE CEILING AND THE HOURS ((R410)(3)(a)): 8 hours of the clock from the opening row, the root's wait apart, a pause at the author's word apart")
+  +L.append("## THE CEILING AND THE HOURS ((R411)(3)(a)): 8 hours of the clock from the opening row, the root's wait apart, a pause at the author's word apart")
+  @@ -137,1 +137,1 @@
+  -L.append("### ### **THE PRICE TABLE: STEP ZERO %.2f h SPENT ; THE RECORD CLOSE %.2f h (b799's, its root's wait apart) ; THE LINES OF (7) %.2f h, "
+  +L.append("### ### **THE PRICE TABLE: STEP ZERO %.2f h SPENT ; THE RECORD CLOSE %.2f h (b800's, its root's wait apart) ; THE LINES OF (7) %.2f h, "
+  @@ -143,1 +143,1 @@
+  -         root_waits=dict(b799=W799), close_record=dict(b799=CLOSE, price=CLOSE), lines_h=LINES, begin_lines_h=BEGIN_LINES_T,
+  +         root_waits=dict(b800=W799), close_record=dict(b800=CLOSE, price=CLOSE), lines_h=LINES, begin_lines_h=BEGIN_LINES_T,
+  @@ -148,1 +148,1 @@
+  -    for name, body in (('b800_price.txt', text), ('b800_price.json', json.dumps(J, indent=1) + NL)):
+  +    for name, body in (('b801_price.txt', text), ('b801_price.json', json.dumps(J, indent=1) + NL)):
+
+### ### **CARRIED tools/b801_price.py ; LINES 154 ; CHANGED BY THE SUBSTITUTION 25 ; REPAIR SPANS AT b800 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**
