@@ -1,0 +1,106 @@
+{
+ "opening": "bc6557f0156753843de154d65bd4e4b54aabbe43",
+ "opening_at": "2026-12-12T17:24:44Z",
+ "ceiling_h": 8.0,
+ "ceiling_taken_h": 8.0,
+ "spent_h": 0.29,
+ "paused_h": 0.0,
+ "like": {
+  "rec801": {
+   "act": "b801",
+   "a": 37,
+   "b": 45,
+   "at_a": "16:02:27",
+   "at_b": "17:04:31",
+   "ca": "17c7e4a1",
+   "cb": "79f94b81",
+   "h": 1.034,
+   "pa": "component 5",
+   "pb": "closing"
+  },
+  "del801": {
+   "act": "b801",
+   "a": 29,
+   "b": 36,
+   "at_a": "15:43:00",
+   "at_b": "15:56:25",
+   "ca": "bbe688ea",
+   "cb": "edc7963d",
+   "h": 0.224,
+   "pa": "component 4",
+   "pb": "component 5"
+  }
+ },
+ "root_waits": {
+  "b801": [
+   "16:13:07",
+   "16:48:16",
+   0.586
+  ]
+ },
+ "close_record": {
+  "b801": 0.45,
+  "price": 0.45
+ },
+ "deliver_h": 0.22,
+ "begin_deliver_h": 7.33,
+ "last_begin_h": 5.0,
+ "groups": [
+  {
+   "group": "(a)",
+   "name": "the lines, with the control [T](6)",
+   "control_file": "Lines.lean",
+   "control_lines": 351,
+   "lines": 233,
+   "h_slow": 1.4,
+   "h_fast": 0.76
+  },
+  {
+   "group": "(b)",
+   "name": "the zero sum",
+   "control_file": "ZeroSum.lean",
+   "control_lines": 158,
+   "lines": 105,
+   "h_slow": 0.63,
+   "h_fast": 0.34
+  },
+  {
+   "group": "(c)",
+   "name": "the full line",
+   "control_file": "FullLine.lean",
+   "control_lines": 213,
+   "lines": 141,
+   "h_slow": 0.85,
+   "h_fast": 0.46
+  },
+  {
+   "group": "(d)",
+   "name": "the explicit formula, the body and the target [T](5)",
+   "control_file": "Main.lean",
+   "control_lines": 212,
+   "lines": 141,
+   "h_slow": 0.85,
+   "h_fast": 0.46
+  }
+ ],
+ "plan_lines": 620,
+ "control_lines": 934,
+ "build_slow_h": 3.73,
+ "build_fast_h": 2.02,
+ "build801": {
+  "act": "b801",
+  "a": 13,
+  "b": 29,
+  "at_a": "14:18:45",
+  "at_b": "15:43:00",
+  "ca": "d9e20ffd",
+  "cb": "bbe688ea",
+  "h": 1.404,
+  "pa": "component 1",
+  "pb": "component 4"
+ },
+ "rate801": 1108,
+ "rest_step_zero_h": 0.4,
+ "sum_h": 5.09,
+ "dispatch_cap": 7
+}
