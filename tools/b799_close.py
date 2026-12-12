@@ -106,10 +106,10 @@ LEADS = (('(i)', 'the right side of the strip is the half-plane with no zero',
           'CHECKED AND USED: famRho_re_lt, a zero with Re rho >= E against famZqFn_ne_zero_of_edge_le'),
          ('(ii)', 'the left side by the functional equation, the gamma function without a pole at rho and at 1 - rho',
           'CHECKED AND USED: famRho_gamma_ne, famRho_gamma_one_sub (a whole number rho = 1 + m, m >= 1, is real and above 1, where Z is not zero, '
-          'by FamRealAxis.lean, in the place of Zeros.lean`s bound Re rho < 3/2), famRho_one_sub and famRho_re_gt'),
-         ('(iii)', 'the negative whole numbers inside a wider strip: outside the zero set, zeros of A, counted by Jensen`s bound with the rest',
+          'by FamRealAxis.lean, in the place of Zeros.lean\'s bound Re rho < 3/2), famRho_one_sub and famRho_re_gt'),
+         ('(iii)', 'the negative whole numbers inside a wider strip: outside the zero set, zeros of A, counted by Jensen\'s bound with the rest',
           'CHECKED AND USED: outside LambdaQZeros by its definition, so [T](1) and [T](2) untouched ; ZerosBound counts every zero of g in the '
-          'disc and the half window`s sum is taken over a part of them (famHalf_count), a bound from above ; what the explicit formula`s files do '
+          'disc and the half window\'s sum is taken over a part of them (famHalf_count), a bound from above ; what the explicit formula\'s files do '
           'with them carried to T1-d'),
          ('(iv)', 'finitely many in a window: the zeros of A in a compact set, A(1) minus the base',
           'CHECKED AND USED: famA_zero_finite, famA_one, famRho_finite_window'),
@@ -120,25 +120,25 @@ LEADS = (('(i)', 'the right side of the strip is the half-plane with no zero',
           'CHECKED AND USED: famA_lower, by famA_eq and famZqFn_halfPlane'),
          ('(vii)', 'the upper bound M|s + 2n + 2|^(2n + 3) by exists_famGrowth, |s + 2n + 2| at most |t| plus a constant of n',
           'CHECKED AND USED: famA_growth at the edge, |s + 2n + 2| <= |t| + 7(1 + n) on the outer disc, log(|t| + 7(1 + n)) <= '
-          '(log(7(1 + n)) + 1) log(|t| + 3) in the place of Count.lean`s log(|t| + 7) <= 2 log(|t| + 3)'),
-         ('(viii)', 'the halving over FamConfig by the reflection`s two fields and the finite window',
-          'CHECKED AND USED: fam_finsum_mult_mono and fam_N_le_two_mul_half, Count.lean :30 and :40`s proofs over FamConfig'),
-         ('(ix)', 'the orders via famA_eq ; under conjugation and the reflection by the family`s pair',
+          '(log(7(1 + n)) + 1) log(|t| + 3) in the place of Count.lean\'s log(|t| + 7) <= 2 log(|t| + 3)'),
+         ('(viii)', 'the halving over FamConfig by the reflection\'s two fields and the finite window',
+          'CHECKED AND USED: fam_finsum_mult_mono and fam_N_le_two_mul_half, Count.lean :30 and :40\'s proofs over FamConfig'),
+         ('(ix)', 'the orders via famA_eq ; under conjugation and the reflection by the family\'s pair',
           'CHECKED AND USED: famA_order_eq and famA_orderNat_eq by famA_eq ; famZq_order_conj, famZq_order_eq_Lam and famPairLam_order_one_sub '
           'over the pair of FamFEPair.lean'))
 CLAUSES = (
-    ('(R396)(2)(a)', 'THE FOUR RUNS MOVED TO THE DEPOSIT ACT', 'USED at step 2 (relay f8d5eaf7): amendment row 1 ; data/b799_remote_heads.txt read in the post-push suite`s place'),
+    ('(R396)(2)(a)', 'THE FOUR RUNS MOVED TO THE DEPOSIT ACT', 'USED at step 2 (relay f8d5eaf7): amendment row 1 ; data/b799_remote_heads.txt read in the post-push suite\'s place'),
     ('(R396)(2)(b)', 'THE LATER PUSHES', 'USED: push-b799-preroot in the relay and the papers, moved forward, nothing deleted ; push-b799-tier1c in the kernel, '
      'pushed alone and then to main with the tag'),
-    ('(R396)(2)(c)', 'THE ARMS FOLLOW THE WORDS', 'USED at step zero: the worklist`s constants set to (R409)`s words ; no amendment row after row 1'),
-    ('(R396)(2)(d)', 'PROBE OUTPUT OUTSIDE THE TRACKED TREE', 'USED: the seat`s readers and makers in the scratch folder, the runs` artifacts under RUNS on the data volume'),
+    ('(R396)(2)(c)', 'THE ARMS FOLLOW THE WORDS', 'USED at step zero: the worklist\'s constants set to (R409)\'s words ; no amendment row after row 1'),
+    ('(R396)(2)(d)', 'PROBE OUTPUT OUTSIDE THE TRACKED TREE', 'USED: the seat\'s readers and makers in the scratch folder, the runs\' artifacts under RUNS on the data volume'),
     ('(R396)(2)(e)', 'BANKS PUSHED, THE PUSH CHECK READ BEFORE EACH PUSH', 'USED: the push check read before each push ; it refused twice with nothing pushed, '
      'a step row uncommitted (defect (i))'),
-    ('(R396)(2)(f)', 'A ROW AFTER THE SEAL IN THE COUNTER`S FORM', 'a record close takes no seal ; every row of the events and defects banks carries its actor and tag'),
+    ('(R396)(2)(f)', 'A ROW AFTER THE SEAL IN THE COUNTER\'S FORM', 'a record close takes no seal ; every row of the events and defects banks carries its actor and tag'),
     ('(R396)(2)(g)', 'THE DEFAULT AT A REFUSAL OF THE CLOSE', 'NOT USED: no refusal of the close met to this page'),
-    ('(R396)(2)(h)', 'THE HOST`S RESTART FLAG', 'USED at every commit: the flag read, clear at each'),
-    ('(R397)(2)(l)', 'THE PAPERS` COMMITS', 'USED: papers 674681ef, pushed and read back, its step row committed before the push'),
-    ('(R397)(2)(m)', 'THE CHAIN READ FIRST AFTER A SUMMARY', 'KEPT at boundaries :13701 (events (7)), :14615 (events (14)) and :16148 (events (25)) ; '
+    ('(R396)(2)(h)', 'THE HOST\'S RESTART FLAG', 'USED at every commit: the flag read, clear at each'),
+    ('(R397)(2)(l)', 'THE PAPERS\' COMMITS', 'USED: papers 674681ef, pushed and read back, its step row committed before the push'),
+    ('(R397)(2)(m)', 'THE CHAIN READ FIRST AFTER A SUMMARY', 'KEPT at boundaries :13701 (events (7)), :14615 (events (14)), :16148 (events (25)) and :17485 (events (34)) ; '
      'BROKEN at :15367 (data/b799_defects.txt (b)) ; the restatement made after the chain read each time'),
     ('(R399)(2)(p)', 'THE AMENDMENT ROWS FIRST', 'USED at step 2 (relay f8d5eaf7), straight after the opening row'),
     ('(R399)(2)(r)', 'PROBE OUTPUT OUT OF THE TRACKED TREE', 'USED: as (R396)(2)(d) above'),
@@ -147,47 +147,47 @@ CLAUSES = (
      'tool at d1c5b2c1 ; the remote-heads and close tools before their runs ; FamCount.lean mended forward at kernel 1230a165 after dispatch 2 broke, '
      'no pushed commit rewritten'),
     ('(R401)(2)(x)', 'A QUESTION THROUGH THE COMPOSER ALONE', 'USED at the root alone, put as banked ; no question before it'),
-    ('(R401)(2)(y)', 'A TOOL`S SENTENCES SET AGAINST THEIR BANKS AT ITS DRY RUN', 'KEPT: the dispatch tool`s controls 29 of 29, each refusal read against its name ; '
-     'the files differing and the prints each dry before written, 4 of 4 controls each ; the ledger tool`s dry 15 of 15 before its write'),
+    ('(R401)(2)(y)', 'A TOOL\'S SENTENCES SET AGAINST THEIR BANKS AT ITS DRY RUN', 'KEPT: the dispatch tool\'s controls 29 of 29, each refusal read against its name ; '
+     'the files differing and the prints each dry before written, 4 of 4 controls each ; the ledger tool\'s dry 15 of 15 before its write'),
     ('(R401)(2)(z)', 'AFTER A SUMMARY THE CHAIN READ IS THE NEXT CALL', 'KEPT AND BROKEN as (R397)(2)(m) above'),
-    ('(R401)(2)(aa)', 'NO LINE QUOTED THAT HOLDS A ZERO`S FIGURE', 'KEPT: nothing computed at a zero ; this page screened for the figures'),
+    ('(R401)(2)(aa)', 'NO LINE QUOTED THAT HOLDS A ZERO\'S FIGURE', 'KEPT: nothing computed at a zero ; this page screened for the figures'),
     ('(R402)(2)(ac)', '[U3] AND THE EIGHT LETTERS', 'USED: carried unchanged ; [U3] not met at a step ; no letter withdrawn, no pushed row rewritten'),
     ('(R403)(2)(ae)', 'THE CONTINUATION AFTER A STOP', 'NOT USED: no stop ; the summaries met in this act were no stop'),
-    ('(R403)(2)(af)', 'EACH PART BANKED AND PUSHED BEFORE THE NEXT', 'USED: as (R409)(2)(an) below ; the pre-root banks pushed before the root`s question'),
-    ('(R404)(2)(t)', 'THE DELETE, NAMED', 'NOT USED: no branch deleted ; the act`s kernel branch stands'),
+    ('(R403)(2)(af)', 'EACH PART BANKED AND PUSHED BEFORE THE NEXT', 'USED: as (R409)(2)(an) below ; the pre-root banks pushed before the root\'s question'),
+    ('(R404)(2)(t)', 'THE DELETE, NAMED', 'NOT USED: no branch deleted ; the act\'s kernel branch stands'),
     ('(R405)(2)(ah)', 'STEP ZERO WHOLE', 'USED: the step-zero banks committed at bad194f3 and pushed at d4d35176, before component 1'),
-    ('(R409)(2)(am)', 'THE TOOLS OF b798', 'USED: the kernel route`s control, the price tool, the dispatch tool with its row before the send, the prints tool with its two '
-     'modes, the ledger tool, the remote-heads and close tools, each under this act`s name and committed before its run ; the address scan`s letter N5'),
-    ('(R409)(2)(an)', 'THE PARTS BY (2)(af)', 'USED: component 1 pushed at 3bc62ca7, component 2 at 8bdab7b7, component 3 with the pre-root banks ; each dispatch`s '
-     'row committed before its send ; the kernel`s remote read before each kernel commit, push and the tag'),
-    ('(R409)(2)(ao)', 'THE REPEATS OF b798, RESTATED', 'USED: the seven restated, numbered, at step zero and after each summary (events (17), (25))'),
+    ('(R409)(2)(am)', 'THE TOOLS OF b798', 'USED: the kernel route\'s control, the price tool, the dispatch tool with its row before the send, the prints tool with its two '
+     'modes, the ledger tool, the remote-heads and close tools, each under this act\'s name and committed before its run ; the address scan\'s letter N5'),
+    ('(R409)(2)(an)', 'THE PARTS BY (2)(af)', 'USED: component 1 pushed at 3bc62ca7, component 2 at 8bdab7b7, component 3 with the pre-root banks ; each dispatch\'s '
+     'row committed before its send ; the kernel\'s remote read before each kernel commit, push and the tag'),
+    ('(R409)(2)(ao)', 'THE REPEATS OF b798, RESTATED', 'USED: the seven restated, numbered, at step zero and after each summary (events (17), (25), (34))'),
 )
 DEFAULTS = (
-    ('the root`s answer not ready at the closing', 'the recommended option', 'READ BELOW, at (13)'),
-    ('the papers` captures', 'staged after a masked read', 'USED: the captures print the repository and the account by role ; the scans count host forms over every bank'),
+    ('the root\'s answer not ready at the closing', 'the recommended option', 'READ BELOW, at (13)'),
+    ('the papers\' captures', 'staged after a masked read', 'USED: the captures print the repository and the account by role ; the scans count host forms over every bank'),
     ('the hour of (3)(b)', 'the order of (3)(c)', 'NOT USED: the two groups read by %(t3)s (hour %(h3).2f), the count group begun at %(tg)s '
      '(hour %(hg).2f), before %(gby)s ; the delivery begun at %(td)s (hour %(hd).2f), before %(dby)s'),
     ('a dispatch late at that hour', 'read and printed, no tag on it', 'NOT USED: each of the three returned and was read before the next was sent'),
     ('a stop of any kind', '(2)(ae), no question', 'NOT USED: no stop'),
     ('a doubt the composer cannot carry', 'the clause as written, the doubt an event', 'NOT USED: none met'),
     ('a refusal of the close', '(R396)(2)(g)', 'NOT USED: none met to this page'),
-    ('a NOT CLEAR naming [U3] alone', 'the record close`s words, an event, no question', 'NOT USED: the card`s NOT CLEAR at step zero named its ritual, not [U3] (events (4))'),
+    ('a NOT CLEAR naming [U3] alone', 'the record close\'s words, an event, no question', 'NOT USED: the card\'s NOT CLEAR at step zero named its ritual, not [U3] (events (4))'),
     ('a definition of Family.lean carrying no target', '(4)(d), no question', 'NOT USED: every target stated over Family.lean as it stands'),
 )
 LEFT = (
-    'To the build`s next act, on the author`s word at the root: T1-d of the plan, the opening half of the explicit formula`s contour chain at the form`s '
+    'To the build\'s next act, on the author\'s word at the root: T1-d of the plan, the opening half of the explicit formula\'s contour chain at the form\'s '
     'edge, from v0.54 ; no group of this act is left uncompiled.',
-    'To the navigator`s seat: no definition (4)(d) names ; no name (5) names ; the plan`s price for T1-d beside this act`s measured lines and hours (812 lines, '
-    '3 dispatches of which one broke at its heartbeats and was mended, the build from the branch`s cut at 00:12:06Z to the count group`s read at 01:07:41Z) ; '
+    'To the navigator\'s seat: no definition (4)(d) names ; no name (5) names ; the plan\'s price for T1-d beside this act\'s measured lines and hours (812 lines, '
+    '3 dispatches of which one broke at its heartbeats and was mended, the build from the branch\'s cut at 00:12:06Z to the count group\'s read at 01:07:05Z) ; '
     'what the files of the explicit formula read at the abscissa 3/2 and at the cube, and what they must do with the zeros of the function at the negative '
-    'whole numbers inside a strip wider than the control`s (lead (iii)), for the rulings of T1-d and T1-e ; the keys of P1b for the next edition of Paths ; '
-    'the wording on Independence the author has read, for the next papers act ; the stage count`s wording after the author`s read.',
-    'To a later papers act: the sentence of [T](7) where a paper is to take it, The Control at Discriminant −23 by its section on the family, on the author`s word.',
-    'To each paper`s next edition: its waiting items, and for the eleven papers of (R406)`s [L2] the place of the contribution statement.',
-    'To the author`s word: which papers and which kernels deposit, and when, each a decision of its own ([W4]) ; v0.54 deposits nothing at this act ((14)).',
+    'whole numbers inside a strip wider than the control\'s (lead (iii)), for the rulings of T1-d and T1-e ; the keys of P1b for the next edition of Paths ; '
+    'the wording on Independence the author has read, for the next papers act ; the stage count\'s wording after the author\'s read.',
+    'To a later papers act: the sentence of [T](7) where a paper is to take it, The Control at Discriminant −23 by its section on the family, on the author\'s word.',
+    'To each paper\'s next edition: its waiting items, and for the eleven papers of (R406)\'s [L2] the place of the contribution statement.',
+    'To the author\'s word: which papers and which kernels deposit, and when, each a decision of its own ([W4]) ; v0.54 deposits nothing at this act ((14)).',
     'To later Lean acts: the five acts of the plan after this one ; the prints of W-ORD-PRINTS-TWELVE-KERNELS ; W-ORD-DETECTION-DUAL.',
-    'To the next act that edits tools: [U3] and the eight letters ; the scan`s line on the contribution statement ; the card`s ritual reader ; the keys tool`s foot ; '
-    'the citation readers` four halts (data/b799_defects.txt (f)).',
+    'To the next act that edits tools: [U3] and the eight letters ; the scan\'s line on the contribution statement ; the card\'s ritual reader ; the keys tool\'s foot ; '
+    'the citation readers\' four halts (data/b799_defects.txt (f)).',
 )
 
 
@@ -336,16 +336,16 @@ def closing(mode):
     refusing = differ_refusing()
     G = ['%s -- THE CLOSING PAGE, A RECORD CLOSE ((R409)(2), (R390)(2)), THE ONE CLOSING PAGE OF THE ACT (%s ; tools/b799_close.py closing)' % (ACT, now), '',
          '### The ruling (R409), delivered as one file, 36,660 bytes, sha256 38bae5de9a5f4777 (data/b799_ferry.txt ; its texts data/b799_texts.txt).',
-         '### The opening row relay 570473f4 at %s ; the ceiling 6 h with the root`s wait apart, to 05:26:11Z before that wait ; the count to begin by %s ;'
+         '### The opening row relay 570473f4 at %s ; the ceiling 6 h with the root\'s wait apart, to 05:26:11Z before that wait ; the count to begin by %s ;'
          % (OPENING, COUNT_BY),
-         '### the delivery to begin by %s ; this page at %s, hour %.2f of the clock, %.2f with the root`s wait set apart.' % (DELIVERY_BY, now, C.hours(OPENING, now), run_h),
-         '### THE HOURS ((3)(a), (9)): run to the root`s question %.2f ; paused 0.00 (no pause asked) ; the root`s wait %s, apart ; the build from the branch`s cut %s '
-         '(hour %.2f) to the count group`s read %s (hour %.2f) ; the delivery begun at %s (hour %.2f) ; the close begun at %s (hour %.2f), the commit that added the close '
+         '### the delivery to begin by %s ; this page at %s, hour %.2f of the clock, %.2f with the root\'s wait set apart.' % (DELIVERY_BY, now, C.hours(OPENING, now), run_h),
+         '### THE HOURS ((3)(a), (9)): run to the root\'s question %.2f ; paused 0.00 (no pause asked) ; the root\'s wait %s, apart ; the build from the branch\'s cut %s '
+         '(hour %.2f) to the count group\'s read %s (hour %.2f) ; the delivery begun at %s (hour %.2f) ; the close begun at %s (hour %.2f), the commit that added the close '
          'tool, before any run of it.' % (run_to_q, ('%.0f s (%.2f h), asked %s, answered %s' % (wait, wait / 3600.0, rw['ask'], rw['end'])) if rw and rw['end'] else 'NOT ANSWERED',
                                          BRANCH_CUT, C.hours(OPENING, BRANCH_CUT), t3, hrs['h3'], td, hrs['hd'], begun, C.hours(OPENING, begun)), '',
          '## (1) b798 AT ITS WEIGHT AND THE CORRIGENDUM (data/b799_corrigendum.txt)', '  ' + C.foot('b799_corrigendum.txt'),
-         '  the lines (ec) and (ed) entered in this act`s corrigendum bank with the seat`s read beneath each, with corrigenda row (116) ; in no ledger of the papers ; '
-         'open to the author`s strike', '',
+         '  the lines (ec) and (ed) entered in this act\'s corrigendum bank with the seat\'s read beneath each, with corrigenda row (116) ; in no ledger of the papers ; '
+         'open to the author\'s strike', '',
          '## THE COUNT OF (9), ONE DISPOSITION EACH, NONE SILENT', '  THE TWO GROUPS:']
     for i, (part, what, files, kc, n) in enumerate(GROUPS):
         r = rd.get(n)
@@ -370,10 +370,10 @@ def closing(mode):
     G += ['  THE EDGE AND THE DISC: ' + ABSCISSA,
           '  THE DEFINITIONS OF Family.lean THE TARGETS ARE STATED OVER, AS THEY STAND AT v0.53 (Family.lean equal at %s to v0.53: %s, data/b799_files_differ.txt): %s' % (
               TAG_AT, 'YES' if fam_equal else 'NOT READ', ' ; '.join(FAMILY_DEFS)),
-          '  THE LINES: %d in three new files (the zeros group with its control %d, the count group %d), beside the plan`s 544 (its rows 284 and 260) ; THE DISPATCHES: %d, '
-          'beside the plan`s two to four' % (tlines, l_zeros, l_count, len(sends)),
+          '  THE LINES: %d in three new files (the zeros group with its control %d, the count group %d), beside the plan\'s 544 (its rows 284 and 260) ; THE DISPATCHES: %d, '
+          'beside the plan\'s two to four' % (tlines, l_zeros, l_count, len(sends)),
           '  THE TAG: CUT, %s at %s, its object %s, main brought from %s to it and read back, peeled equal at the clone and the remote '
-          '(data/b799_SIDE-explicit-formula_push-b799-tier1c_push_out.txt, data/b799_axiom_prints.txt) ; the clone`s own main fast-forwarded to it by the standing route '
+          '(data/b799_SIDE-explicit-formula_push-b799-tier1c_push_out.txt, data/b799_axiom_prints.txt) ; the clone\'s own main fast-forwarded to it by the standing route '
           'before the root (events (32)) ; no tag moved' % (TAG, TAG_AT, TAG_OBJ, BASE)]
     G += ['  THE FILES DIFFERING FROM v0.53: ' + ' | '.join(l.strip() for l in differ.split(NL) if l.startswith('## THE COUNT') or l.startswith('## THE VERDICT'))]
     G += ['  THE PRINTS, ONE LINE A NAME (data/b799_axiom_prints.txt, run 48910104808 at %s), %d names, outside the standard three by name: %s' % (
@@ -381,7 +381,7 @@ def closing(mode):
     G += ['    %s %s' % (n, ax) for n, (ax, _f, _l) in P.items()]
     G += ['  THE SENTENCE OF (6), BY [T](7) FOR THE CASE THE BANKS SHOW (the target compiled and the tag cut):',
           '    "%s"' % SENT,
-          '  THE ORDER`S LINE OF (7): ' + C.foot('b799_ledgers.txt').replace('### ### ', ''),
+          '  THE ORDER\'S LINE OF (7): ' + C.foot('b799_ledgers.txt').replace('### ### ', ''),
           '    read back: ' + C.foot('b799_ledgers_readback.txt').replace('### ### ', ''),
           '    no registry row, no source row and no line of MAP_OF_LEAN written ((7))',
           '  THE TWO CORRIGENDUM LINES (ec) AND (ed): ENTERED, as (1) above',
@@ -394,19 +394,19 @@ def closing(mode):
     G += ['  %-14s %-62s %s' % c for c in CLAUSES]
     G += ['', '## THE DEFAULTS OF (10), EACH AS USED']
     G += ['  %-48s -> %-44s %s' % (a, b, c % hrs if '%(' in c else c) for a, b, c in DEFAULTS]
-    G += ['', '## THE READ-BACKS (each commit of the act against its remote`s main, read once per repository)']
+    G += ['', '## THE READ-BACKS (each commit of the act against its remote\'s main, read once per repository)']
     for b in backs:
         G.append('  %s: remote main %s (%s) ; commits %d ; at or under the remote %d ; step rows %d, each among the commits %s' % (
             b['repo'], (b['remote'] or 'UNREAD')[:8], b['how'], len(b['rows']), sum(1 for _c, s in b['rows'] if s not in ('NOT AT THE REMOTE', 'UNREAD')),
             b['step_rows'], b['step_rows_in']))
-    G.append('  SIDE-explicit-formula: remote main %s (%s) ; the act`s commits %d ; at or under the remote %d' % (
+    G.append('  SIDE-explicit-formula: remote main %s (%s) ; the act\'s commits %d ; at or under the remote %d' % (
         (krm or 'UNREAD')[:8], khow, len(krows), sum(1 for _c, s in krows if s in ('AT THE REMOTE MAIN', 'AN ANCESTOR OF THE REMOTE MAIN'))))
-    G.append('  the gated repository: remote main %s ; the act`s commits after %s: %d (it takes no file at this act)' % (
+    G.append('  the gated repository: remote main %s ; the act\'s commits after %s: %d (it takes no file at this act)' % (
         (gated['remote'] or 'UNREAD')[:8], GATED_AT, len(gated['rows'])))
     G += ['  the remote heads: ' + rh, '  the scans: ' + sc, '', '## THE EVENTS AND DEFECTS',
           '  events %d (data/b799_events.txt and the rows after the root) ; defects %d (data/b799_defects.txt and the rows after the root), lettered %s' % (
               len(ev), len(df), ', '.join(df)), '',
-          '## THE NAVIGATOR`S EXPECTATIONS, EACH READ ON ITS OWN',
+          '## THE NAVIGATOR\'S EXPECTATIONS, EACH READ ON ITS OWN',
           '  (N1) %s -- the theorem of [T](4), exists_famCount, in run %s at %s, build exit %s, sorry %s, read at %s (hour %.2f), inside the ceiling ; a test' % (
               'HOLDS' if 'exists_famCount' in P and ok_read(rd.get(3)) else 'DOES NOT HOLD',
               rd[3]['run'] if rd.get(3) else 'NONE', GROUPS[1][3], rd[3]['build_exit'] if rd.get(3) else '-', rd[3]['sorry_warnings'] if rd.get(3) else '-',
@@ -414,18 +414,18 @@ def closing(mode):
           '  (N2) %s -- no definition of Family.lean changed and (4)(d) not used: Family.lean equal at %s to v0.53 %s ; files standing at v0.53 refusing the tag %d '
           '(data/b799_files_differ.txt) ; a test' % ('HOLDS' if fam_equal and refusing == 0 else 'DOES NOT HOLD', TAG_AT, 'YES' if fam_equal else 'NOT READ', refusing),
           '  (N3) %s -- the prints: %d names, outside the three %d (data/b799_axiom_prints.txt) ; a test' % ('HOLDS' if not outside and P else 'DOES NOT HOLD', len(P), len(outside)),
-          '  (N4) %s -- the lines %d, between 350 and 900 with the plan`s 544 ; the dispatches %d, five or fewer ; a test' % (
+          '  (N4) %s -- the lines %d, between 350 and 900 with the plan\'s 544 ; the dispatches %d, five or fewer ; a test' % (
               'HOLDS' if 350 <= tlines <= 900 and len(sends) <= 5 else 'DOES NOT HOLD', tlines, len(sends)),
-          '  (N5) %s -- questions put to the author but the root`s %d ; commits not at their remote: %s ; the kernel`s commits not at its remote: %s ; the scans: %s ; '
-          'the profile paths any scan counts stand in the hook`s own bank %s alone, written by the hook, unstaged ; a test' % (
+          '  (N5) %s -- questions put to the author but the root\'s %d ; commits not at their remote: %s ; the kernel\'s commits not at its remote: %s ; the scans: %s ; '
+          'the profile paths any scan counts stand in the hook\'s own bank %s alone, written by the hook, unstaged ; a test' % (
               'HOLDS TO THIS PAGE' if not bad_rows and not bad_k and nq == 0 and 'HOST FORMS 0' in sc else 'READ BELOW', nq,
               ', '.join('%s %s %s' % x for x in bad_rows) or 'NONE', ', '.join('%s %s' % x for x in bad_k) or 'NONE', sc, HOOK_BANK), '',
           '## WHAT (11) LEAVES TO THE ACTS AFTER, EACH CARRIED BY ONE LINE']
     G += ['  ' + x for x in LEFT]
-    G += ['', '## THE ROOT ((13))', '  the root`s answer: "%s"' % (rans or 'NOT READY: the recommended option by (10)'), '  the act root: ' + act_root(), '',
+    G += ['', '## THE ROOT ((13))', '  the root\'s answer: "%s"' % (rans or 'NOT READY: the recommended option by (10)'), '  the act root: ' + act_root(), '',
           '### ### **b799 CLOSED AS A RECORD CLOSE: GROUPS 2 OF 2 COMPILED%s ; THE TARGET exists_famCount COMPILED ; THE CONTROL COMPILED ; '
-          'DISPATCHES %d, ONE BROKEN AND MENDED ; LINES %d ; THE TAG %s AT %s ; PRINTS %d, OUTSIDE THE THREE %d ; THE ORDER`S LINE 1 ; QUESTIONS BUT THE ROOT`S %d ; '
-          'THE PAGE AT HOUR %.2f OF 6 WITH THE ROOT`S WAIT APART.**'
+          'DISPATCHES %d, ONE BROKEN AND MENDED ; LINES %d ; THE TAG %s AT %s ; PRINTS %d, OUTSIDE THE THREE %d ; THE ORDER\'S LINE 1 ; QUESTIONS BUT THE ROOT\'S %d ; '
+          'THE PAGE AT HOUR %.2f OF 6 WITH THE ROOT\'S WAIT APART.**'
           % ('' if green else ' (READ ABOVE)', len(sends), tlines, TAG, TAG_AT, len(P), len(outside), nq, run_h)]
     text = NL.join(G) + NL
     k, h, p = C.id_kinds(text)
