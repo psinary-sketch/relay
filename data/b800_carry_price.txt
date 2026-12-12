@@ -1,0 +1,94 @@
+b800 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b799_price.py -> tools/b800_price.py (2026-12-12T04:12:20Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b799 -> b800, b798 -> b799, R409 -> R410, R408 -> R409); 169 lines, 30 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b799_tool_repairs.txt AND data/b799_repairdiff_price.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b799; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b799_price.py
+  +++ tools/b800_price.py
+  @@ -2,1 +2,1 @@
+  -"""b799 step zero, (R409)(3)(a), (b), (c): THE PRICE TABLE, FROM BANKED TIMINGS, THE CLOSE PRICED BEFORE THE CEILING IS TAKEN.
+  +"""b800 step zero, (R410)(3)(a), (b), (c): THE PRICE TABLE, FROM BANKED TIMINGS, THE CLOSE PRICED BEFORE THE CEILING IS TAKEN.
+  @@ -4,5 +4,5 @@
+  -tools/b798_price.py's form carried by (R409)(2)(am), its rows set to (R409)'s parts. THE RECORD CLOSE is priced from b798's step rows
+  -((3)(b): "from b798's step rows"), read by its two rows' times and commits, never typed: its close tools committed (28340888, row 33) to its
+  -closing page (0e800382, row 39), the root's wait read from data/b798_author_answers.json (the call's ts and result_ts) and set apart as
+  -(R409)(3)(a) sets it. THE DELIVERY (the files differing, the prints, the tag, [O]) is priced by b798's own rows from group (4)(c)'s read
+  -(row 24) to the ledger banks (row 32), the delivery b798 made in the same kernel by the same tools. THE BUILD is priced from the plan
+  +tools/b799_price.py's form carried by (R410)(2)(am), its rows set to (R410)'s parts. THE RECORD CLOSE is priced from b799's step rows
+  +((3)(b): "from b799's step rows"), read by its two rows' times and commits, never typed: its close tools committed (28340888, row 33) to its
+  +closing page (0e800382, row 39), the root's wait read from data/b799_author_answers.json (the call's ts and result_ts) and set apart as
+  +(R410)(3)(a) sets it. THE DELIVERY (the files differing, the prints, the tag, [O]) is priced by b799's own rows from group (4)(c)'s read
+  +(row 24) to the ledger banks (row 32), the delivery b799 made in the same kernel by the same tools. THE BUILD is priced from the plan
+  @@ -10,1 +10,1 @@
+  -((4): the zeros, then the count), their Tier 1 lines at the slower and the faster of the four control acts' rates, b798's measured rate
+  +((4): the zeros, then the count), their Tier 1 lines at the slower and the faster of the four control acts' rates, b799's measured rate
+  @@ -14,1 +14,1 @@
+  -0. The dispatch cap is set here before any dispatch: 5, (N4)'s. Writes data/b799_price.txt and data/b799_price.json, each whole, once
+  +0. The dispatch cap is set here before any dispatch: 5, (N4)'s. Writes data/b800_price.txt and data/b800_price.json, each whole, once
+  @@ -17,1 +17,1 @@
+  -  python -X utf8 -u tools/b799_price.py dry|write
+  +  python -X utf8 -u tools/b800_price.py dry|write
+  @@ -62,1 +62,1 @@
+  -OPEN = rows('b799')[0]
+  +OPEN = rows('b800')[0]
+  @@ -69,4 +69,4 @@
+  -    rec798=span('b798', 33, 39),     # b798's record close: its close and remote-heads tools committed (28340888) to its closing page (0e800382)
+  -    del798=span('b798', 24, 32),     # b798's delivery: group (4)(c)'s read (18fcd6a5) to the ledger banks of its order line (f6dfcfc8)
+  -    build798=span('b798', 11, 24),   # b798's build: the dispatch tool's commit (02916078) to group (4)(c)'s read (18fcd6a5)
+  -    disp798=span('b798', 14, 16),    # b798's first dispatch: the row before the send (148851d2) to the group read (8c08b7b6)
+  +    rec798=span('b799', 33, 39),     # b799's record close: its close and remote-heads tools committed (28340888) to its closing page (0e800382)
+  +    del798=span('b799', 24, 32),     # b799's delivery: group (4)(c)'s read (18fcd6a5) to the ledger banks of its order line (f6dfcfc8)
+  +    build798=span('b799', 11, 24),   # b799's build: the dispatch tool's commit (02916078) to group (4)(c)'s read (18fcd6a5)
+  +    disp798=span('b799', 14, 16),    # b799's first dispatch: the row before the send (148851d2) to the group read (8c08b7b6)
+  @@ -77,1 +77,1 @@
+  -W798 = root_wait('b798')
+  +W798 = root_wait('b799')
+  @@ -109,1 +109,1 @@
+  -L.append("b799 -- STEP ZERO, (R409)(3)(a), (b), (c): THE PRICE TABLE, FROM BANKED TIMINGS, THE CLOSE PRICED BEFORE THE CEILING IS TAKEN (%sZ)" % NOW.isoformat())
+  +L.append("b800 -- STEP ZERO, (R410)(3)(a), (b), (c): THE PRICE TABLE, FROM BANKED TIMINGS, THE CLOSE PRICED BEFORE THE CEILING IS TAKEN (%sZ)" % NOW.isoformat())
+  @@ -111,2 +111,2 @@
+  -L.append("### written by tools/b799_price.py, committed before its run, from b798's step rows ((3)(b)), its root's wait read from its answers bank and")
+  -L.append("### set apart, b798's rows for the delivery in the same kernel, and the plan's own lines for the build; its json data/b799_price.json written")
+  +L.append("### written by tools/b800_price.py, committed before its run, from b799's step rows ((3)(b)), its root's wait read from its answers bank and")
+  +L.append("### set apart, b799's rows for the delivery in the same kernel, and the plan's own lines for the build; its json data/b800_price.json written")
+  @@ -117,4 +117,4 @@
+  -for k, what in (('rec798', "b798's record close: its close and remote-heads tools committed to its closing page"),
+  -                ('del798', "b798's delivery: group (4)(c)'s read to the ledger banks of its order line (the files differing, the prints, the tag, [O])"),
+  -                ('build798', "b798's build: the dispatch tool's commit to group (4)(c)'s read, 1037 lines in three dispatches"),
+  -                ('disp798', "b798's first dispatch: the row before the send to the group's read")):
+  +for k, what in (('rec798', "b799's record close: its close and remote-heads tools committed to its closing page"),
+  +                ('del798', "b799's delivery: group (4)(c)'s read to the ledger banks of its order line (the files differing, the prints, the tag, [O])"),
+  +                ('build798', "b799's build: the dispatch tool's commit to group (4)(c)'s read, 1037 lines in three dispatches"),
+  +                ('disp798', "b799's first dispatch: the row before the send to the group's read")):
+  @@ -122,1 +122,1 @@
+  -L.append("  the root's wait inside b798's close: asked %sZ, answered %sZ, %.2f h (data/b798_author_answers.json)" % W798)
+  +L.append("  the root's wait inside b799's close: asked %sZ, answered %sZ, %.2f h (data/b799_author_answers.json)" % W798)
+  @@ -125,2 +125,2 @@
+  -L.append("  b798's %.2f h less its root's wait %.2f h = THE PRICE %.2f h" % (LIKE['rec798']['h'], W798[2], CLOSE))
+  -L.append("  THE DELIVERY BEFORE IT ((5), (7)): b798's own, %.2f h, the files differing, the print run, the tag and the order's line in the same kernel" % DELIVER)
+  +L.append("  b799's %.2f h less its root's wait %.2f h = THE PRICE %.2f h" % (LIKE['rec798']['h'], W798[2], CLOSE))
+  +L.append("  THE DELIVERY BEFORE IT ((5), (7)): b799's own, %.2f h, the files differing, the print run, the tag and the order's line in the same kernel" % DELIVER)
+  @@ -137,1 +137,1 @@
+  -L.append("  BESIDE, NOT USED: b798's measured rate, 1037 lines over %.2f h of building, about %d lines an hour (the seat's figure)" % (LIKE['build798']['h'], RATE798))
+  +L.append("  BESIDE, NOT USED: b799's measured rate, 1037 lines over %.2f h of building, about %d lines an hour (the seat's figure)" % (LIKE['build798']['h'], RATE798))
+  @@ -142,1 +142,1 @@
+  -L.append("## THE CEILING AND THE HOURS ((R409)(3)(a)): 6 hours of the clock from the opening row, the root's wait apart, a pause at the author's word apart")
+  +L.append("## THE CEILING AND THE HOURS ((R410)(3)(a)): 6 hours of the clock from the opening row, the root's wait apart, a pause at the author's word apart")
+  @@ -152,1 +152,1 @@
+  -L.append("### ### **THE PRICE TABLE: STEP ZERO %.2f h SPENT ; THE RECORD CLOSE %.2f h (b798's, its root's wait apart) ; THE DELIVERY %.2f h, "
+  +L.append("### ### **THE PRICE TABLE: STEP ZERO %.2f h SPENT ; THE RECORD CLOSE %.2f h (b799's, its root's wait apart) ; THE DELIVERY %.2f h, "
+  @@ -158,1 +158,1 @@
+  -         root_waits=dict(b798=W798), close_record=dict(b798=CLOSE, price=CLOSE), deliver_h=DELIVER,
+  +         root_waits=dict(b799=W798), close_record=dict(b799=CLOSE, price=CLOSE), deliver_h=DELIVER,
+  @@ -163,1 +163,1 @@
+  -    for name, body in (('b799_price.txt', text), ('b799_price.json', json.dumps(J, indent=1) + NL)):
+  +    for name, body in (('b800_price.txt', text), ('b800_price.json', json.dumps(J, indent=1) + NL)):
+
+### ### **CARRIED tools/b800_price.py ; LINES 169 ; CHANGED BY THE SUBSTITUTION 30 ; REPAIR SPANS AT b799 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**
