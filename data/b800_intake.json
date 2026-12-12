@@ -1,0 +1,658 @@
+{
+ "act": "b800",
+ "block_keys": [
+  "act",
+  "kind",
+  "close",
+  "ceiling_hours",
+  "last_slice_begun_by_hour",
+  "paper_served",
+  "clauses",
+  "expectations",
+  "defaults",
+  "texts",
+  "root_question"
+ ],
+ "rows": [
+  {
+   "arm": "BLOCK",
+   "item": "act",
+   "state": "OK",
+   "detail": "block 'b800' ; asked 'b800' ; the ACT line 'b800'"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "ceiling_hours",
+   "state": "OK",
+   "detail": "block '8' ; (3)`s THE CEILING '8'"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "last_slice_begun_by_hour",
+   "state": "OK",
+   "detail": "block '6' ; (3)`s begun by hour '6'"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "paper_served",
+   "state": "OK",
+   "detail": "block 'The Control at Discriminant −23' ; THE PAPER THIS ACT SERVES 'The Control at Discriminant −23'"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (1) corrigendum",
+   "state": "OK",
+   "detail": "(1) b799 AT ITS WEIGHT, AND THE CORRIGENDUM. By its closing (data/b799"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (2) place",
+   "state": "OK",
+   "detail": "(2) THE ACT'S PLACE. By the author's answer at b799's root ([W1]) and "
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (3) price, order and shares",
+   "state": "OK",
+   "detail": "(3) STEP ZERO, THE PRICE AND THE CEILING. The amendment rows of (2), t"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (4) the readings committed alone",
+   "state": "OK",
+   "detail": "(4) THE READINGS, COMMITTED ALONE. Block [P] is this act's reading of "
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (5) the runs",
+   "state": "OK",
+   "detail": "(5) THE RUNS."
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (6) the sentence for each outcome",
+   "state": "OK",
+   "detail": "(6) THE SENTENCE FOR EACH OUTCOME, by [P], each entered in FINDINGS by"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (7) ledger lines",
+   "state": "OK",
+   "detail": "(7) THE LEDGER LINES, appended, no dated line rewritten, each read bac"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (8) the author's words",
+   "state": "OK",
+   "detail": "(8) THE AUTHOR'S WORDS of block [W] are banked as data/b800_author_wor"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (9) count",
+   "state": "OK",
+   "detail": "(9) THE COUNT, printed by the closing, one disposition for each, none "
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (10) defaults",
+   "state": "OK",
+   "detail": "(10) THE DEFAULTS. Where the root's answer is not ready at the closing"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (11) left to the acts after",
+   "state": "OK",
+   "detail": "(11) WHAT THIS ACT LEAVES TO THE ACTS AFTER, each named by one line of"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (12) block",
+   "state": "OK",
+   "detail": "(12) THE BLOCK, for the intake; its keys are the seat's to rename."
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (13) root",
+   "state": "OK",
+   "detail": "(13) THIS ACT'S ROOT. The root's prompt put once, one question: the bu"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "clause (14) holds",
+   "state": "OK",
+   "detail": "(14) THE DRAFT stands at no version, and none is made at this act. Not"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "expectations",
+   "state": "OK",
+   "detail": "block N1 N2 N3 N4 N5 ; the ferry N1 N2 N3 N4 N5"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "default root_not_ready",
+   "state": "READ",
+   "detail": "root_not_ready=recommended"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "default papers_captures",
+   "state": "READ",
+   "detail": "papers_captures=stage_after_masked_read"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "default price_over_ceiling",
+   "state": "READ",
+   "detail": "price_over_ceiling=stop_the_run_at_its_unit_and_score_what_is_finished"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "default inside_a_run",
+   "state": "READ",
+   "detail": "inside_a_run=R397_clause_2j"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "default control_fails",
+   "state": "READ",
+   "detail": "control_fails=that_prediction_not_run_and_the_others_go_on"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "default stop_of_any_kind",
+   "state": "READ",
+   "detail": "stop_of_any_kind=clause_2ae_and_no_question"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "default close_refusal",
+   "state": "READ",
+   "detail": "close_refusal=R396_clause_2g"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "default u3_not_clear",
+   "state": "READ",
+   "detail": "u3_not_clear=event_and_carry_no_question"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "default bank_read_two_ways",
+   "state": "READ",
+   "detail": "bank_read_two_ways=the_bank_governs_and_no_question"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "text [C]",
+   "state": "OK",
+   "detail": "its head \"THE CORRIGENDUM, for data/b800_texts.txt and the act's corri\" ; closed True ; the file b800_texts.txt named in it True"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "text [O]",
+   "state": "OK",
+   "detail": "its head 'THE LEDGER LINE, for data/b800_texts.txt: one line of OPEN_T' ; closed True ; the file b800_texts.txt named in it True"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "text [P]",
+   "state": "OK",
+   "detail": "its head 'THE READINGS OF THE FIVE PREDICTIONS, for data/b800_texts.tx' ; closed True ; the file b800_texts.txt named in it True"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "text [W]",
+   "state": "OK",
+   "detail": "its head \"THE AUTHOR'S WORDS, for data/b800_texts.txt, each with its t\" ; closed True ; the file b800_texts.txt named in it True"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "root_question",
+   "state": "OK",
+   "detail": "the root clause (13) ; parts 4 ; not in it NONE"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "close",
+   "state": "READ",
+   "detail": "a key no tool of this intake matches: 'RECORD'"
+  },
+  {
+   "arm": "BLOCK",
+   "item": "kind",
+   "state": "READ",
+   "detail": "A COMPUTING ACT, FIVE BANKED PREDICTIONS SCORED EACH BY ITS OWN FALSIFIER, THE READINGS COMMITTED ALONE, NEW TOOLS BESIDE THOSE OF b789, FIVE ENTRIES OF FINDINGS AND ONE LEDGER LINE, NO LEAN, NO PAPER WRITTEN, A RECORD CLOSE"
+  },
+  {
+   "arm": "HOLDS",
+   "item": "the holds clause",
+   "state": "OK",
+   "detail": ":56 (14) THE DRAFT stands at no version, and none is made at thi ; the second shape 0"
+  },
+  {
+   "arm": "PLACE",
+   "item": "the place clause",
+   "state": "OK",
+   "detail": ":13 (handoff.py`s PLACE, :61)"
+  },
+  {
+   "arm": "TITLE",
+   "item": "the title",
+   "state": "VACUOUS",
+   "detail": "no composed title (data/b800_findings.json not written before the record): the act`s 11 needles read against nothing"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b799_closing.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b799_defects.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b799_misses.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b799_corrigendum.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b799_price.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b799_events.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b799_author_answers.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b764_navigator_predictions.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b789_ferry.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b789_texts.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "tools/b789_lowest_pair.py",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b789_closing.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b789_lowest_pair_controls.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b789_lowest_pair_price.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b789_registration_lowest_pair_c3.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b708_registrations.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b707_onset.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "tools/b707_onset.py",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b709_grid.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b709_pairs.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b725_interference.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b713_list.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b776_author_words_preseal.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b791_family_plan.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "OPEN_TRAILS.md",
+   "state": "OK",
+   "detail": "PLACE-papers ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "FINDINGS.md",
+   "state": "OK",
+   "detail": "PLACE-papers ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "tools/b709_pairs.py",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "tools/b667_epstein_certify.py",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "tools/b709_grid.py",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "CLAUDE.md",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b800_ferry.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b800_texts.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b799_hook_refusals.txt",
+   "state": "MISMATCH",
+   "detail": "relay ; NONE"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b800_closing.txt",
+   "state": "OK",
+   "detail": "relay ; THE ACT`S OWN, TO BE WRITTEN"
+  },
+  {
+   "arm": "PATHS",
+   "item": "tools/b789_ledgers.py",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/b800_author_words.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "data/standing_clauses_v9.txt",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "tools/ferry_scan.py",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "tools/registration_gate.py",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "PATHS",
+   "item": "tools/standing/intake.py",
+   "state": "OK",
+   "detail": "relay ; OK"
+  },
+  {
+   "arm": "LINES",
+   "item": "data/b789_lowest_pair_controls.txt :1",
+   "state": "OK",
+   "detail": "the file`s lines 24"
+  },
+  {
+   "arm": "LINES",
+   "item": "data/b789_registration_lowest_pair_c3.txt :4",
+   "state": "OK",
+   "detail": "the file`s lines 32"
+  },
+  {
+   "arm": "LINES",
+   "item": "data/b708_registrations.txt :8",
+   "state": "OK",
+   "detail": "the file`s lines 62"
+  },
+  {
+   "arm": "LINES",
+   "item": "data/b707_onset.txt :1",
+   "state": "OK",
+   "detail": "the file`s lines 39"
+  },
+  {
+   "arm": "LINES",
+   "item": "tools/b707_onset.py :1",
+   "state": "OK",
+   "detail": "the file`s lines 509"
+  },
+  {
+   "arm": "LINES",
+   "item": "data/b709_grid.txt :1",
+   "state": "OK",
+   "detail": "the file`s lines 4507"
+  },
+  {
+   "arm": "LINES",
+   "item": "data/b709_pairs.txt :1",
+   "state": "OK",
+   "detail": "the file`s lines 62"
+  },
+  {
+   "arm": "LINES",
+   "item": "data/b725_interference.txt :1",
+   "state": "OK",
+   "detail": "the file`s lines 106"
+  },
+  {
+   "arm": "LINES",
+   "item": "data/b713_list.txt :1",
+   "state": "OK",
+   "detail": "the file`s lines 74"
+  },
+  {
+   "arm": "LINES",
+   "item": "data/b776_author_words_preseal.txt :22",
+   "state": "OK",
+   "detail": "the file`s lines 60"
+  },
+  {
+   "arm": "LINES",
+   "item": "data/b791_family_plan.txt :72",
+   "state": "OK",
+   "detail": "the file`s lines 89"
+  },
+  {
+   "arm": "LINES",
+   "item": "OPEN_TRAILS.md :19089",
+   "state": "OK",
+   "detail": "the file`s lines 20924"
+  },
+  {
+   "arm": "LINES",
+   "item": "data/b789_closing.txt :250",
+   "state": "OK",
+   "detail": "the file`s lines 294"
+  },
+  {
+   "arm": "LINES",
+   "item": "tools/b789_lowest_pair.py :357",
+   "state": "OK",
+   "detail": "the file`s lines 620"
+  },
+  {
+   "arm": "LINES",
+   "item": "tools/b789_lowest_pair.py :261",
+   "state": "OK",
+   "detail": "the file`s lines 620"
+  },
+  {
+   "arm": "LINES",
+   "item": "data/b789_lowest_pair_controls.txt :2",
+   "state": "OK",
+   "detail": "the file`s lines 24"
+  },
+  {
+   "arm": "LINES",
+   "item": "data/b789_closing.txt :110",
+   "state": "OK",
+   "detail": "the file`s lines 294"
+  },
+  {
+   "arm": "LINES",
+   "item": "data/b709_pairs.txt :36",
+   "state": "OK",
+   "detail": "the file`s lines 62"
+  },
+  {
+   "arm": "LINES",
+   "item": "data/b725_interference.txt :30",
+   "state": "OK",
+   "detail": "the file`s lines 106"
+  },
+  {
+   "arm": "LINES",
+   "item": "data/b709_pairs.txt :59",
+   "state": "OK",
+   "detail": "the file`s lines 62"
+  },
+  {
+   "arm": "LINES",
+   "item": "data/b708_registrations.txt :34",
+   "state": "OK",
+   "detail": "the file`s lines 62"
+  },
+  {
+   "arm": "LINES",
+   "item": "data/b707_onset.txt :3",
+   "state": "OK",
+   "detail": "the file`s lines 39"
+  },
+  {
+   "arm": "LINES",
+   "item": "data/b709_grid.txt :441",
+   "state": "OK",
+   "detail": "the file`s lines 4507"
+  },
+  {
+   "arm": "LINES",
+   "item": "OPEN_TRAILS :19089",
+   "state": "OK",
+   "detail": "the file OPEN_TRAILS.md`s lines 20924"
+  },
+  {
+   "arm": "LINES",
+   "item": "OPEN_TRAILS :20924",
+   "state": "OK",
+   "detail": "the file OPEN_TRAILS.md`s lines 20924"
+  },
+  {
+   "arm": "LINES",
+   "item": "OPEN_TRAILS :19089",
+   "state": "OK",
+   "detail": "the file OPEN_TRAILS.md`s lines 20924"
+  }
+ ],
+ "mismatches": [
+  {
+   "arm": "PATHS",
+   "item": "data/b799_hook_refusals.txt",
+   "state": "MISMATCH",
+   "detail": "relay ; NONE"
+  }
+ ],
+ "vacuous": [
+  {
+   "arm": "TITLE",
+   "item": "the title",
+   "state": "VACUOUS",
+   "detail": "no composed title (data/b800_findings.json not written before the record): the act`s 11 needles read against nothing"
+  }
+ ]
+}
