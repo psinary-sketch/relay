@@ -9,8 +9,9 @@ sets it. THE DELIVERY IN THE KERNEL (the files differing, the prints, the tag, [
 in the kernel from b799's"): its group (4)(b)'s read (63181f54, row 23) to its order's line banked and read back (ab661564, row 29). THE BUILD
 is priced from the plan (data/b791_family_plan.txt :65, T1-d: 907 lines, 4 to 7 dispatches) at the slower and the faster of the plan's rates
 (:26, 166 and 305 lines an hour), split over the four groups of (4) in the proportion of the control's four files ((3)(a): 190, 190, 300 and
-335 lines), the split the seat's and printed so; b799's measured build (812 lines, the branch's cut 00:12:06Z to its group (4)(b)'s read) printed
-beside and not used. THE HOUR THE DELIVERY MUST BEGIN ((3)(b)) is printed; the rectangle's group (4)(d) is begun by hour 5, or by that hour where
+335 lines), the split the seat's and printed so; b799's measured build (812 lines, its dispatch tool's commit, b7e4692c, row 11, to its group (4)(b)'s
+read; the branch's cut 00:12:06Z is no step row, mended forward after the first run refused at its assert, nothing written) printed beside and
+not used. THE HOUR THE DELIVERY MUST BEGIN ((3)(b)) is printed; the rectangle's group (4)(d) is begun by hour 5, or by that hour where
 it is sooner, or carried to T1-e by one line ((3)(c)). The ceiling is 8 hours from the opening row; where the table's sum passes 8, the sum is
 the ceiling to 10 hours and no further ((3)(a)). The clock stops while the root's question waits; no pause stands at this table, the hours
 paused printed 0. THE DISPATCH CAP is set here before any dispatch: 8, (N4)'s "eight or fewer". Writes data/b801_price.txt and
@@ -85,8 +86,8 @@ assert LIKE['rec800']['at_a'] < W800[0] < W800[1] < LIKE['rec800']['at_b'], W800
 CLOSE = round(LIKE['rec800']['h'] - W800[2], 2)
 DELIVER = round(LIKE['del799']['h'], 2)
 R799 = rows('b799')
-cut = [k for k, x in enumerate(R799, 1) if x['at'] == '2026-12-12T00:12:06Z']
-assert len(cut) == 1, cut
+cut = [k for k, x in enumerate(R799, 1) if x['commit'].startswith('b7e4692c')]   # ### mended forward at step zero: the branch's cut 00:12:06Z is no step row; b799's dispatch tool's commit (row 11), as b799 priced b798's build
+assert cut == [11], cut
 B799 = span('b799', cut[0], 23)
 RATE799 = round(812 / B799['h'])
 
