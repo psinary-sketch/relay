@@ -473,13 +473,16 @@ PP_WRITTEN = PP_EDITED + PP_NAMED + PP_NEW   # ### b775, Component 4 (the Edit t
 # ### (word_rows) into the (W) bank and by tools/standing/cites.py's ferry_paths for a name in no tree. The entries (8) gives "on its item's
 # ### pass and not otherwise" are not rows here: each enters by its item's route ((R364)(3)(xvi), `amend.py pass`) on the pass.
 W_WORDS = (('relay/data/b802_address_scan_commits.txt', '(R412)(1): data/b802_address_scan_commits.txt, begun by b801`s last commits and appended by this act`s commits; the next act`s begun by this act`s closing route (the one-call tool`s scan after the closing commit, b764 [K19])'),
-           ('relay/data/b801_steps.json', '(R412)(1): b801`s step row 72 for c2eebd26, the commit of its leftovers under its closing phase, riding with the opening row'),
+           ('relay/data/b801_steps.json', '(R412)(1): b801`s step row 46 for b304240d, the commit of its leftovers under its closing phase, riding with the opening row'),
            ('relay/tools/acts/b802.py', '(R412)(2): tools/acts/b802.py, the act`s module, written from (R412)`s block by tools/standing/actfile.py new, G-ACTROOT-BANKED`s list naming this act`s own banks and no bank not yet written'),
            ('relay/data/act_current.json', '(R412)(3): data/act_current.json, from which the standing tools read the act'),
            ('relay/data/b675_corrigenda.txt', '(R412)(1): the corrigenda bank, one row for b801 appended (shared, additive)'),
-           ('relay/tools/standing/*', '(R412)(2): the kernel route for the act in SIDE-explicit-formula, as b785 ordered it and b799 used it, a standing repair with its control planted, before any kernel write: tools/standing/commit.py and VERSION, a version commit of its own'),
-           ('SIDE-explicit-formula/*', '(R412)(4), (5): the new files of the four groups of (4) and of the control [T](8), each a file that does not stand at v0.54; the kernel`s list of imports and its print list; no file that stands at v0.54 edited beyond those; no definition of Family.lean changed; the tag v0.55 where the group of (4)(d) compiles'),
-           ('PLACE-papers/OPEN_TRAILS.md', '(R412)(7): [O], the order`s line with the outcome in the words of [T](10), appended, read back at the papers` remote; no dated line rewritten'))
+           ('relay/tools/standing/*', '(R412)(2): the kernel route for the act in SIDE-explicit-formula, as b785 ordered it and b801 used it, a standing repair with its control planted, before any kernel write: tools/standing/commit.py and VERSION, a version commit of its own'),
+           ('SIDE-explicit-formula/*', '(R412)(4), (5): the new files of the four groups of (4) and of the control [T](6), each a file that does not stand at v0.55; the kernel`s list of imports and its print list; no file that stands at v0.55 edited beyond those; no definition of Family.lean changed; the tag v0.56 where the group of (4)(d) compiles'),
+           ('PLACE-papers/OPEN_TRAILS.md', '(R412)(7): [O], the order`s line with the outcome in the words of [T](8), appended, read back at the papers` remote; no dated line rewritten'))
+#   ### b802 step zero (amendment row 1, the Edit tool): W_WORDS set to (R412)'s clauses: b801's step row 46 for b304240d ((1)); the
+#   ### kernel route as b801 used it ((2)); the control [T](6), the files standing at v0.55, the tag v0.56 ((4), (5)); the outcome's
+#   ### words [T](8) ((7)); the banks as data/b802_* and their generators as tools/b802_*.py; no other kernel written ((14))
 #   ### b801 step zero: (R411)'s (W) list, read from its clauses (the ruling gives no list in words of its own): the banks as
 #   ### data/b801_* and their generators as tools/b801_*.py; tools/acts/b801.py; data/act_current.json; b800's step row for its
 #   ### leftovers ((1)); data/b675_corrigenda.txt's row; the kernel route's standing repair ((2)); SIDE-explicit-formula's new files,
