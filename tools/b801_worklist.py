@@ -2329,11 +2329,25 @@ NEW_LEAN_FILES_B798 = (('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/
 # ### none stands at v0.53 (the kernel's Schema/ZQ folder listed at step zero); the ruling names no path of a file that does not stand at a
 # ### tag, so the citation check's skip of these has nothing to skip at step zero (VACUOUS, b785's form). The seat may add a file to a group
 # ### as the build needs it, entered here before its first commit. (kernel, path, the part, the file it stands beside)
-NEW_LEAN_FILES = ()   # ### b800 step zero: (R410)(2), (5), (14): no Lean and no kernel commit at this act; no new Lean file
-NEW_LEAN_FILES_B799 = (('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/FamZeros.lean', '(4)(a)', 'SIDEExplicitFormula/Schema/ZQ/Zeros.lean'),
+# ### b801 step zero, (R411)(3)(e): THE NEW LEAN FILES of (4), named here in one list at step zero, each beside the control's module it
+# ### follows ((4)(f): the control's own modules, the vendored files of Zeta23, the files under Chi and the thirteen files of b797, b798 and
+# ### b799 stand as they are, this act's are new files beside them); none stands at v0.54 (the kernel's Schema/ZQ and Schema/ZQ/EF folders
+# ### listed at step zero); the ruling names no path of a file that does not stand at a tag, so the citation check's skip of these has
+# ### nothing to skip at step zero (VACUOUS, b785's form). The two widened bounds of [T](2) stand in a file of their own beside the two they
+# ### widen. The seat may add a file to a group as the build needs it, entered here before its first commit. (kernel, path, the part, the
+# ### file it stands beside)
+NEW_LEAN_FILES = (('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/EF/FamXi.lean', '(4)(a)', 'SIDEExplicitFormula/Schema/ZQ/EF/Xi.lean'),
+                  ('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/EF/FamWide.lean', '(4)(a)', 'SIDEExplicitFormula/Chi/GammaWide.lean'),
+                  ('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/EF/FamXiControl.lean', '(4)(e)', 'SIDEExplicitFormula/Schema/ZQ/EF/Xi.lean'),
+                  ('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/EF/FamLandau.lean', '(4)(b)', 'SIDEExplicitFormula/Schema/ZQ/EF/Landau.lean'),
+                  ('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/EF/FamHeights.lean', '(4)(c)', 'SIDEExplicitFormula/Schema/ZQ/EF/Heights.lean'),
+                  ('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/EF/FamContour.lean', '(4)(d)', 'SIDEExplicitFormula/Schema/ZQ/EF/Contour.lean'))
+NEW_LEAN_FILES_B800 = ()   # ### b800 step zero: (R410)(2), (5), (14): no Lean and no kernel commit at this act; no new Lean file
+NEW_LEAN_FILES_B799 =(('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/FamZeros.lean', '(4)(a)', 'SIDEExplicitFormula/Schema/ZQ/Zeros.lean'),
                        ('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/FamZerosControl.lean', '(4)(c)', 'SIDEExplicitFormula/Schema/ZQ/Zeros.lean'),
                        ('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/FamCount.lean', '(4)(b)', 'SIDEExplicitFormula/Schema/ZQ/Count.lean'))
-MAX_DISPATCHES = 0        # ### b800 step zero, (R410)(2), (14): "Nothing is built and no dispatch is sent"
+MAX_DISPATCHES = 8        # ### b801 step zero, (R411)(3), (4), N4: the dispatch cap set at the price table (data/b801_price.txt, its foot) before any dispatch, eight or fewer by N4 and the plan's four to seven for T1-d
+MAX_DISPATCHES_B800 = 0        # ### b800 step zero, (R410)(2), (14): "Nothing is built and no dispatch is sent"
 MAX_DISPATCHES_B799 = 5        # ### b799 step zero, (R409)(3), (4), N4: the dispatch cap set at the price table (data/b799_price.txt, its foot) before any dispatch, five or fewer by N4 and the plan's two to four for T1-c
 MAX_DISPATCHES_B770 = 40        # ### b770 step zero, (R380)(4), (9), N1: at most 40 dispatches of SIDE-explicit-formula, as at b768 -- at most 36 with the restore on, and with the restore off the closing build and one repeat of it where it stopped under the hold; no cap by price row; no planted build
 MAX_DISPATCHES_B769 = 0        # ### b769 step zero, (R379)(9), N1: the dispatch cap 0, no dispatch of any kernel at this act; the kinds of b768's cap, its refused-send pins and its restore-off items not carried
