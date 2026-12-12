@@ -104,6 +104,19 @@ def rows_of(nms, ax, dl):
     return rows, bad
 
 
+def closure_of():
+    """### b802 mend forward: the prints run's closure records, {name: (sorted axioms, the record's place)} (closure.jsonl.gz, read only)."""
+    import gzip
+    import json
+    out = {}
+    with gzip.open(os.path.join(RUN_DIR, 'closure.jsonl.gz'), 'rt', encoding='utf-8') as f:
+        for i, line in enumerate(f, 1):
+            r = json.loads(line)
+            if 'n' in r:
+                out[r['n']] = (sorted(r.get('a', [])), i)
+    return out
+
+
 def controls(nms, ax, dl):
     c = []
     ax1 = dict(ax)
@@ -197,8 +210,24 @@ def main():
     ax = axioms_of(axt)
     srcs = dict((p, git('show', '%s:%s' % (TIP, p))) for p in FILES)
     dl = decl_lines(srcs, nms)
-    ctl = controls(nms, ax, dl)
-    rows, bad = rows_of(nms, ax, dl)
+    # ### b802 mend forward (events (29), defect (k)): the axioms file of the prints run reaches none of the act's names (Lean's maxErrors);
+    # ### the rows FROM THE AXIOMS FILE are printed as read (each ABSENT, the cause read in the run's own files), and the SECOND READING, the
+    # ### closure of the same run (Lean.collectAxioms, CircuitClosure.lean :11), is printed beside them under its own name, with the planted
+    # ### controls run over it (where the rows pass) and its agreement with the axioms file on every name the file printed as a control.
+    rows_f, bad_f = rows_of(nms, ax, dl)
+    clo = closure_of()
+    agree = lambda a_: bool(a_) and all(n in clo and sorted(clo[n][0]) == sorted(p) for n, (p, _l) in a_.items())
+    planted = dict(ax)
+    if planted:
+        k0 = sorted(planted)[0]
+        planted[k0] = (planted[k0][0] + ['sorryAx'], planted[k0][1])
+    ctl = controls(nms, clo, dl) + [('the closure equal to the axioms file on every name the file printed (%d)' % len(ax), agree(ax)),
+                                    ('a printed name planted unequal to its closure caught', not agree(planted))]
+    rows, bad = rows_of(nms, clo, dl)
+    axl = open(os.path.join(RUN_DIR, 'Axioms.lean'), encoding='utf-8').read().replace('\r', '').split(NL)
+    first = next((i for i, l in enumerate(axl, 1) if l.strip() == '#print axioms %s' % nms[0]), None)
+    stop = [(i, l) for i, l in enumerate(axt.replace('\r', '').split(NL), 1) if 'maximum number of errors' in l]
+    imports = [l for l in axl if l.startswith('import ')]
     loc = git('for-each-ref', '--format=%(objectname) %(*objectname)', 'refs/tags/%s' % TAG).split()
     cap = open(CAPTURE, encoding='utf-8').read().replace('\r', '')
     pk = re.findall(r'(?m)^push_gated: tag %s peeled local ([0-9a-f]{40}) remote ([0-9a-f]{40})\s*$' % re.escape(TAG), cap)
@@ -207,26 +236,39 @@ def main():
     none_ = sum(1 for _n, p, _l, _d in rows if not p)
     nodecl = [n for n, _p, _l, d in rows if d is None]
     cok = sum(1 for _w, o in ctl if o)
-    L = ['b802 -- (R412)(5): THE PRINTS OF THE ACT`S STATEMENTS AT THE TAG %s, IN (P)`S FORM (tools/b802_prints.py)' % TAG, '',
-         '### the names: the %d lines %s appends to print_targets.txt against %s (%s; git, read only); their axioms from the prints run`s axioms file'
-         % (len(nms), TIP[:8], BASE_TAG, BASE[:8]),
-         '### (dispatch %d, run %d, RUNS/ef-%d, its ref.txt naming %s, its build exit %s; data/b802_dispatch_rows.json); each declaration`s line'
-         % (DISPATCH, RUN, RUN, TIP[:8], exit_),
-         '### in the act`s new files at %s. No paper`s cell is named at this act ((7)).' % TIP[:8], '',
-         '## THE CONTROLS, BEFORE THE ROWS']
+    absent_f = sum(1 for _n, w in bad_f if w == 'ABSENT')
+    L = ['b802 -- (R412)(5): THE PRINTS OF THE ACT`S STATEMENTS AT THE TAG %s, IN (P)`S FORM, AND THE SECOND READING OF THE SAME RUN (tools/b802_prints.py)' % TAG, '',
+         '### the names: the %d lines %s appends to print_targets.txt against %s (%s; git, read only); the prints run: dispatch %d, run %d,'
+         % (len(nms), TIP[:8], BASE_TAG, BASE[:8], DISPATCH, RUN),
+         '### RUNS/ef-%d, its ref.txt naming %s, its build exit %s (data/b802_dispatch_rows.json); each declaration`s line in the act`s new files'
+         % (RUN, TIP[:8], exit_),
+         '### at %s. THE FIRST READING is the run`s axioms file (b799`s form); THE SECOND READING is the same run`s closure (closure.jsonl.gz,' % TIP[:8],
+         '### Lean.collectAxioms, the traversal #print axioms makes; its line is the record`s place in the file), printed beside the first under its',
+         '### own name, not in its place. No paper`s cell is named at this act.', '',
+         '## THE CONTROLS, BEFORE THE ROWS (run over the second reading, where the rows pass; and the two readings against each other)']
     L += ['  %s: %s' % (w, 'AS WANTED' if o else 'NOT AS WANTED') for w, o in ctl]
     L += ['', '## SIDE-explicit-formula, the tag %s (object %s, peeled %s at the clone; at the remote %s)'
           % (TAG, (loc[0] if loc else 'NONE')[:8], (loc[1] if len(loc) == 2 else 'NONE')[:8], ', '.join(y[:8] for _x, y in pk) or 'NOT READ'),
-          '  THE ACT`S STATEMENTS OF (4)(a) TO (4)(d)']
+          '  THE FIRST READING, THE AXIOMS FILE: the act`s names printed %d of %d ; absent %d' % (len(nms) - len(bad_f), len(nms), absent_f),
+          '    the print file`s imports: %s ; the act`s first name at Axioms.lean :%s ; the print stopped: %s'
+          % (', '.join(l[7:] for l in imports), first if first else '?',
+             ('axioms.txt :%d "%s"' % (stop[0][0], stop[0][1].strip())) if stop else 'NO STOP LINE READ'),
+          '    the axioms file printed %d names, each also in the second reading (the control above)' % len(ax)]
+    for n, why in bad_f:
+        L.append('    %s: %s' % (n, why))
+    L += ['  THE SECOND READING, THE CLOSURE OF THE SAME RUN: THE ACT`S STATEMENTS OF (4)(a) TO (4)(d)']
     for n, p, ln, d in rows:
-        L.append('    %s: axioms %s, SIDE-explicit-formula at %s, run %d; read at %s :%s ; axioms file :%d'
+        L.append('    %s: axioms %s, SIDE-explicit-formula at %s, run %d; read at %s :%s ; closure record %d'
                  % (n, ('[%s]' % ', '.join(p)) if p else 'none', TIP[:8], RUN, d[0] if d else '?', d[1] if d else '?', ln))
     for n, why in bad:
         L.append('    %s: %s' % (n, why))
-    L += ['', '## THE COUNT: names %d ; printed %d ; within [propext, Classical.choice, Quot.sound] %d ; none %d ; outside or sorryAx %d ; absent %d ; '
-          'declaration line not read %d ; the tag %s peeled %s at the clone and at the remote: %s ; CONTROLS %d OF %d AS WANTED'
-          % (len(nms), len(rows), within, none_, sum(1 for _n, w in bad if w != 'ABSENT'), sum(1 for _n, w in bad if w == 'ABSENT'), len(nodecl),
-             TAG, TIP[:8], 'YES' if tag_ok else 'NO', cok, len(ctl))]
+    L += ['', '## THE COUNT: names %d ; THE AXIOMS FILE printed %d, absent %d ; THE CLOSURE read %d, within [propext, Classical.choice, Quot.sound] %d, '
+          'none %d, outside or sorryAx %d, absent %d ; declaration line not read %d ; the tag %s peeled %s at the clone and at the remote: %s ; '
+          'CONTROLS %d OF %d AS WANTED'
+          % (len(nms), len(nms) - len(bad_f), absent_f, len(rows), within, none_, sum(1 for _n, w in bad if w != 'ABSENT'),
+             sum(1 for _n, w in bad if w == 'ABSENT'), len(nodecl), TAG, TIP[:8], 'YES' if tag_ok else 'NO', cok, len(ctl)),
+          '## THE READING: the prints of (5) in b799`s form NOT OBTAINED for the act`s names (the axioms file stopped before them); by the second '
+          'reading, %d of %d within the three' % (within, len(nms))]
     t = NL.join(L) + NL
     print(t)
     if nodecl:
