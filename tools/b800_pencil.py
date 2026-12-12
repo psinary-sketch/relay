@@ -26,6 +26,7 @@ THE MEMBER, THE TRACE, THE BIRTHS ON THE LINE WITH THEIR PARENTS, THE LINE FUNCT
 ### THE GATES OF PART B: each run reads the controls bank and runs no test datum unless the controls that guard it read AS WANTED there.
 ### Routes: controls <t1|t2|t3|t4|t5|a|d> ; price <pe|pb|pa|pd> ; pe ; pb [procs] ; pa ; pd ; pc_reach ; score <pe|pb|pa|pd>.
 """
+import calendar
 import io
 import json
 import math
@@ -1116,13 +1117,58 @@ def pd_check(*a):
 
 
 # ================================================================================ (P-c) THE REACH READ, ITS LINE (i)
+ONSET_C = 6.838396011      # ### b709's onset at the SEEN pair's family (data/b709_grid.txt :441), the member t = 2
+LINES7 = '2026-12-12T11:33:46Z'   # ### the hour the lines of (7) begin by (data/b800_price.txt)
+
+
+def _r_rate(N=2000000):
+    """the representation counts r(n) of x^2 + xy + 6y^2 for n <= N by enumeration, timed: (N, seconds, total count)."""
+    t0 = time.time()
+    r = [0] * (N + 1)
+    ym = int(math.sqrt(4 * N / 23.0)) + 1
+    for y in range(-ym, ym + 1):
+        c = 6 * y * y
+        disc = y * y - 4 * (c - N)
+        if disc < 0:
+            continue
+        sq = math.sqrt(disc)
+        for x in range(int(math.floor((-y - sq) / 2)) - 1, int(math.ceil((-y + sq) / 2)) + 2):
+            n = x * x + x * y + c
+            if 0 < n <= N:
+                r[n] += 1
+    return N, time.time() - t0, sum(r)
+
+
 def pc_reach(*a):
+    """(P-c)'s reach read, its lines (i) to (iii), each printed and banked before any onset is computed; then the run's disposition."""
     rows = [l for l in read(BANK['pb']).split(NL) if l.startswith('pair ')]
     tr = [l for l in rows if '| TRACED |' in l]
     dist = lambda l: float(l.split('for 0 < t <= 2: ')[1].split(' ')[0])   # noqa: E731
     at01 = [l.split(' |')[0][5:] for l in tr if dist(l) >= 0.1]
     at45 = [l.split(' |')[0][5:] for l in tr if dist(l) >= 0.45]
-    print('(P-c) reach read (i): pairs traced %d ; whose path stands at 0.1 for some 0 < t <= 2: %d ; at 0.45: %d' % (len(tr), len(at01), len(at45)))
+    N, sec, tot = _r_rate()
+    rate = N / max(sec, 1e-9)
+    left = calendar.timegm(time.strptime(LINES7, '%Y-%m-%dT%H:%M:%SZ')) - time.time()
+    amax = math.log(rate * max(left, 1.0))
+    d0 = SEEN_23[0]
+    need = dict((d, ONSET_C * d0 / d) for d in (0.1, 0.05, 0.02))
+    st1 = len(at01) >= 3 and all(v <= amax for v in need.values())
+    st2 = len(at45) >= 3
+    L = ['b800 -- (R410)(5), (P-c): THE ONSET NEAR A BIRTH, THE REACH READ OF [P](c) BEFORE ANY ONSET IS COMPUTED, by tools/b800_pencil.py `pc_reach` (%s)' % utc(), '',
+         '## (i) from the traces of (P-b) (data/b800_pb.txt): pairs traced %d ; births whose pair stands at 0.1 from the line for some 0 < t <= 2, so passing 0.02 to 0.1 on its path: %d ; at 0.45: %d (%s) ; statement two wants three births or more at 0.3, 0.375 and 0.45: %s' % (
+             len(tr), len(at01), len(at45), ', '.join(at45) or 'NONE', 'REACHED' if st2 else 'NOT REACHED'),
+         '## (ii) the largest radius at which the coefficient sum can be run: it takes the terms n <= e^a ; the representation counts of the control`s form alone, the cheapest part of a reading, enumerated to n = %d in %.1f s (%d representations), %.3g terms a second ; the time to the hour the lines of (7) begin (%s) %d s, the whole of the act`s clock before them and more than (P-c)`s share ; so the radius reached by the enumeration alone at most %.1f, and a reading of the form costs more than its enumeration' % (
+             N, sec, tot, rate, LINES7, int(left), amax),
+         '## (iii) THE NAVIGATOR`S ESTIMATE ([P](c), workspace grade): the onset at d = 0.05 near radius 40 or beyond, terms to e^40 ; THE SEAT`S ARITHMETIC beside it, from b709`s onset at the SEEN pair`s family (radius %.2f at its distance %.4f at t = 2, data/b709_grid.txt :441) if statement one`s product held: the radius at d = 0.1 %.0f, at 0.05 %.0f, at 0.02 %.0f, each against the %.1f of (ii): %s' % (
+             ONSET_C, d0, need[0.1], need[0.05], need[0.02], amax, 'WITHIN' if all(v <= amax for v in need.values()) else 'BEYOND'),
+         '## THE DISPOSITION ((3)(c), PART E): statement one %s ; statement two %s ; no onset of a member computed, tools/b800_onset.py not written, the controls (O-1) and (O-2) not run (no run for them to guard)' % (
+             'within reach' if st1 else 'BEYOND REACH by (ii) and (iii)', 'within reach' if st2 else 'NOT REACHED by (i), %d birth%s at 0.45 where three are wanted' % (len(at45), '' if len(at45) == 1 else 's'))]
+    v = 'NOT RUN' if not (st1 or st2) else 'REACHABLE'
+    append(BANK['pc'], L + ['## (P-c) %s' % v])
+    print(NL.join(L + ['## (P-c) %s' % v]))
+    if v == 'NOT RUN':
+        append(BANK['score'], ['(P-c) NOT RUN: the onset of a member near the line stands beyond the radius the coefficient side reaches (data/b800_pc.txt (i) to (iii): births at 0.45 %d where three are wanted ; the radius statement one wants at d = 0.02 near %.0f, the enumeration`s reach %.1f) ; the call waits on a route by the member`s zeros | %s' % (
+            len(at45), need[0.02], amax, utc())])
     return 0
 
 
