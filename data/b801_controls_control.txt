@@ -1,0 +1,33 @@
+b801 -- THE CONTROLS OF tools/b801_controls.py, appended by its control --bank
+
+## THE CONTROLS OF tools/b801_controls.py (2026-12-12T14:21:56Z)
+  AS WANTED clean: the first dispatch, xi in EF with the restore on -- None
+  AS WANTED refused: an item not ordered -- an item (R411) does not order: 'row99' (contour | control | heights | landau | prints | xi)
+  AS WANTED refused: an item of b791 not ordered here -- an item (R411) does not order: 'family' (contour | control | heights | landau | prints | xi)
+  AS WANTED refused: the contour first sent past its hour 5, before the delivery`s -- the first dispatch of contour at 2026-12-12T19:00:00Z, past the hour 2026-12-12T18:36:06Z by which that part is begun ((R411)(3)(c))
+  AS WANTED refused: a joined item naming a part twice -- a joined item naming a part twice: 'xi+xi'
+  AS WANTED refused: the restore missing in EF -- the input restore None where SIDE-explicit-formula`s workflow carries it
+  AS WANTED refused: free memory under the hold -- free 2000 MB under the hold 2560
+  AS WANTED refused: a volume under the floor -- the volume C:/ under the floor 5000 MB
+  AS WANTED refused: past the cap -- dispatch 9 past the act`s 8 ((R411)(3))
+  AS WANTED refused: a number rowed already -- dispatch 1 rowed already
+  AS WANTED refused: not the next in the series -- dispatch 3 is not the next in the series (1 rowed)
+  AS WANTED refused: the kernel`s last run unread -- dispatch 1 (run 101) in SIDE-explicit-formula not yet read: one run read before the next is sent in a kernel
+  AS WANTED refused: a first dispatch past the hour -- the first dispatch of prints at 2026-12-12T21:00:00Z, past the hour 2026-12-12T20:58:18Z by which that part is begun ((R411)(3)(c))
+  AS WANTED refused: a joined item with a part not begun, past the hour -- the first dispatch of prints at 2026-12-12T21:00:00Z, past the hour 2026-12-12T20:58:18Z by which that part is begun ((R411)(3)(c))
+  AS WANTED refused: a kernel key not of the act (SK) -- ### NOT A KERNEL OF THIS ACT: 'SK' (EF)
+  AS WANTED clean: a begun item after the hour -- None
+  AS WANTED clean: the control first sent at 19:00Z, past the contour`s hour and before its own -- None
+  AS WANTED the row before the send: read clean where it names the send -- None
+  AS WANTED the row before the send: refused where none stands, where the commit, the branch, the targets or the item differ, and where two stand -- ['no row before the send for dispatch 2 committed at', "the row before the send for dispatch 2 names sha '", 'the row before the send for dispatch 2 names at_re', 'no row before the send for dispatch 2 committed at', 'the row before the send for dispatch 2 names targe', 'the row before the send for dispatch 2 names item ']
+  AS WANTED clean: a joined item of one kernel, each part once -- None
+  AS WANTED the commit the remote tip of the branch: read clean, and refused at another branch`s tip -- the commit aaaaaaaa is not the remote tip of main (push it by tools/push_gated.sh --branch first)
+  AS WANTED the act`s names: those printed and not at the base -- ['A.x', 'C.z']
+  AS WANTED a target that is no module of the tree refused -- ['SIDEExplicitFormula.Nope: no file SIDEExplicitFormula/Nope.lean in the tree']
+  AS WANTED each item`s clause line read in its committed bank -- [('contour', 17), ('control', 17), ('heights', 17), ('landau', 17), ('prints', 19), ('xi', 17)]
+  AS WANTED a startup failure read NOT STARTED, and a run that succeeded or is queued not read so -- NOT STARTED
+  AS WANTED a cancelled run with no artifact read CANCELLED, NO ARTIFACT, a failed one not -- CANCELLED, NO ARTIFACT
+  AS WANTED a run queued 45 minutes with no job read HELD, one queued 10 minutes or holding a job not -- HELD IN GITHUB`S QUEUE, NO JOB
+  AS WANTED a held read lets the run be read again, a plain read does not -- None
+  AS WANTED a targets file standing is not written over: the next takes _2, then _3 -- ['b801_targets_ef_ffffffff.json', 'b801_targets_ef_ffffffff_2.json', 'b801_targets_ef_ffffffff_3.json']
+### ### **THE CONTROLS: CASES 29 ; AS WANTED 29.**
