@@ -10,8 +10,8 @@ in the kernel from b799's"): its group (4)(b)'s read (63181f54, row 23) to its o
 is priced from the plan (data/b791_family_plan.txt :65, T1-d: 907 lines, 4 to 7 dispatches) at the slower and the faster of the plan's rates
 (:26, 166 and 305 lines an hour), split over the four groups of (4) in the proportion of the control's four files ((3)(a): 190, 190, 300 and
 335 lines), the split the seat's and printed so; b799's measured build (812 lines, its dispatch tool's commit, b7e4692c, row 11, to its group (4)(b)'s
-read; the branch's cut 00:12:06Z is no step row, mended forward after the first run refused at its assert, nothing written) printed beside and
-not used. THE HOUR THE DELIVERY MUST BEGIN ((3)(b)) is printed; the rectangle's group (4)(d) is begun by hour 5, or by that hour where
+read; the branch's cut 00:12:06Z is no step row, mended forward after the first run refused at its assert, nothing written; the second run refused at
+a group line's format, a replace set on the tuple, nothing written, mended forward again) printed beside and not used. THE HOUR THE DELIVERY MUST BEGIN ((3)(b)) is printed; the rectangle's group (4)(d) is begun by hour 5, or by that hour where
 it is sooner, or carried to T1-e by one line ((3)(c)). The ceiling is 8 hours from the opening row; where the table's sum passes 8, the sum is
 the ceiling to 10 hours and no further ((3)(a)). The clock stops while the root's question waits; no pause stands at this table, the hours
 paused printed 0. THE DISPATCH CAP is set here before any dispatch: 8, (N4)'s "eight or fewer". Writes data/b801_price.txt and
@@ -133,8 +133,8 @@ L.append("    AT THAT HOUR the act stops building where it stands and delivers w
 L.append('')
 L.append("## THE BUILD, (4), BY THE PLAN'S OWN LINES (data/b791_family_plan.txt :26 the rates, :65 T1-d), IN THE RULING'S ORDER, SPLIT BY THE CONTROL'S FILES")
 for g in GROUPS:
-    L.append('  group %s, %s (the control`s %s, %d lines): %d lines, the seat`s split ; %.2f h at 166 lines an hour, %.2f h at 305' % (
-        g['group'], g['name'], g['control_file'], g['control_lines'], g['lines'], g['h_slow'], g['h_fast']).replace('`', "'"))
+    L.append("  group %s, %s (the control's %s, %d lines): %d lines, the seat's split ; %.2f h at 166 lines an hour, %.2f h at 305" % (
+        g['group'], g['name'], g['control_file'], g['control_lines'], g['lines'], g['h_slow'], g['h_fast']))
 L.append("  THE FOUR GROUPS: the plan's %d lines (the control's %d) ; %.2f h at the slower rate, %.2f h at the faster ; the plan's 4 to 7 dispatches, "
          "THE CAP %d ((N4): eight or fewer)" % (PLAN_T1D, CTRL_LINES, BUILD_SLOW, BUILD_FAST, DISPATCH_CAP))
 L.append("  THE RECTANGLE'S GROUP (4)(d) BEGUN BY HOUR %.2f, %sZ: hour 5 or the delivery's hour %.2f, whichever is sooner ((3)(c)); not begun by then, "
