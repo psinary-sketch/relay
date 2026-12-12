@@ -1,0 +1,199 @@
+b802 -- THE CLOSING PAGE, A RECORD CLOSE ((R412)(2), (R390)(2)), THE ONE CLOSING PAGE OF THE ACT (2026-12-12T21:34:13Z ; tools/b802_close.py closing)
+
+### The ruling (R412), delivered as one file, 49,011 bytes, sha256 0f1972559039298e (data/b802_ferry.txt ; its texts data/b802_texts.txt).
+### The opening row relay bc6557f0 at 2026-12-12T17:24:44Z ; the ceiling 8 h with the root's wait apart, to 2026-12-13T01:24:44Z before that wait ; group (4)(d) to begin by 2026-12-12T22:24:44Z ;
+### the delivery to begin by 2026-12-13T00:44:32Z ; this page at 2026-12-12T21:34:13Z, hour 4.16 of the clock, 2.64 with the root's wait set apart.
+### THE HOURS ((3)(a), (9)): run to the root's question 2.56 ; paused 0.00 (no pause asked) ; the root's wait 5469 s (1.52 h), asked 2026-12-12T19:58:02.734Z, answered 2026-12-12T21:29:12.112Z, apart ; the build from the first kernel commit 2026-12-12T18:17:33Z (hour 0.88) to group (4)(d)'s read 2026-12-12T19:18:34Z (hour 1.90) ; group (4)(d) committed at 2026-12-12T19:02:11Z (hour 1.62) ; the delivery begun at 2026-12-12T19:19:52Z (hour 1.92) ; the close begun at 2026-12-12T19:49:23Z (hour 2.41), the commit that added the close tool, before any run of it.
+
+## (1) b801 AT ITS WEIGHT AND THE CORRIGENDUM (data/b802_corrigendum.txt)
+  ### ### **b801 AT ITS WEIGHT: THE COUNT EQUAL TO THE BANKS ; THE CORRIGENDUM 1 LINE, (eg), ENTERED AS THE TEXTS GIVE IT, NOT READ OTHERWISE BY THE BANKS ; OPEN TO THE AUTHOR'S STRIKE.**
+  the line (eg) entered in this act's corrigendum bank with the seat's read beside it, with corrigenda row (119) ; in no ledger of the papers ; open to the author's strike
+
+## THE COUNT OF (9), ONE DISPOSITION EACH, NONE SILENT
+  THE FOUR GROUPS:
+    (4)(a) THE LINES, WITH THE CONTROL ON THE BUILD OF [T](6): COMPILED at b05acdb9, run 49009683367, at its opening dispatch ; FamLines.lean, FamCoeffControl.lean ; lines 427
+    (4)(b) THE ZERO SUM: COMPILED at a27a5f02, run 49011090018, at its opening dispatch ; FamZeroSum.lean ; lines 230
+    (4)(c) THE FULL LINE: COMPILED at 78b29ace, run 49012638659, at its second dispatch, dispatch 3 broken before it ; FamFullLine.lean ; lines 227
+    (4)(d) THE EXPLICIT FORMULA, THE BODY AND THE TARGET: COMPILED at 36f4ff4e, run 49014610110, at its second dispatch, dispatch 5 broken before it ; FamMain.lean ; lines 241
+  THE DISPATCHES, 7 of the cap 7 (the plan three to five):
+    dispatch 1, lines+control, at b05acdb9, run 49009683367, sent 2026-12-12T18:24:02Z: verdict KERNEL, build exit 0, sorry warnings 0, errors 0, built ref EQUAL, read 2026-12-12T18:27:30Z
+    dispatch 2, zerosum, at a27a5f02, run 49011090018, sent 2026-12-12T18:37:29Z: verdict KERNEL, build exit 0, sorry warnings 0, errors 0, built ref EQUAL, read 2026-12-12T18:41:10Z
+    dispatch 3, fullline, at 928db6e1, run 49012027576, sent 2026-12-12T18:46:30Z: verdict BREAKS, build exit 1, sorry warnings 0, errors 13, built ref EQUAL, read 2026-12-12T18:48:33Z
+    dispatch 4, fullline, at 78b29ace, run 49012638659, sent 2026-12-12T18:52:31Z: verdict KERNEL, build exit 0, sorry warnings 0, errors 0, built ref EQUAL, read 2026-12-12T18:55:45Z
+    dispatch 5, main, at 4fccfc65, run 49013915247, sent 2026-12-12T19:05:07Z: verdict BREAKS, build exit 1, sorry warnings 0, errors 3, built ref EQUAL, read 2026-12-12T19:07:36Z
+    dispatch 6, main, at 36f4ff4e, run 49014610110, sent 2026-12-12T19:11:50Z: verdict KERNEL, build exit 0, sorry warnings 0, errors 0, built ref EQUAL, read 2026-12-12T19:18:34Z
+    dispatch 7, prints, at 2979048e, run 49015753030, sent 2026-12-12T19:22:53Z: verdict KERNEL, build exit 0, sorry warnings 0, errors 0, built ref EQUAL, read 2026-12-12T19:25:46Z
+  THE SIX STATEMENTS OF [T](1) TO [T](6) (names, files and lines from data/b802_axiom_prints.txt, read at 2979048e):
+    [T](1) COMPILED -- THE LINES: (i) the line of the coefficients, 1/(2 pi) times the integral of H(c + it)(-Z'/Z)(c + it) = the sum of famCc(m) m^(-1/2) k(log m), for every edge E of Q and c >= E ; (ii) the gamma line, for 1 < c <= 3/2 + n ; (iii) the constant's line, for 1/2 <= c <= 3/2 + n ; (iv) the bracket, psi(1/2 + ir) + psi(1/2 - ir) - 2 log q = famBracket Q r ; with the four named steps of (i)
+      famZq_prime_side_line: SIDEExplicitFormula/Schema/ZQ/EF/FamLines.lean :164
+      famGamma_line_shift: SIDEExplicitFormula/Schema/ZQ/EF/FamLines.lean :186
+      famConductor_line_shift: SIDEExplicitFormula/Schema/ZQ/EF/FamLines.lean :320
+      famZq_bracket: SIDEExplicitFormula/Schema/ZQ/EF/FamLines.lean :370
+      famNeg_logDeriv_eq: SIDEExplicitFormula/Schema/ZQ/EF/FamLines.lean :36
+      famZq_integrand_eq_tsum: SIDEExplicitFormula/Schema/ZQ/EF/FamLines.lean :42
+      famZq_per_n_line_integral: SIDEExplicitFormula/Schema/ZQ/EF/FamLines.lean :50
+      famZq_line_integral_swap: SIDEExplicitFormula/Schema/ZQ/EF/FamLines.lean :110
+    [T](2) COMPILED -- THE ZERO SUM: (i) for every configuration of FamConfig with famN Y t (t + 1) <= A0 log(|t| + 3), A0 >= 1, the sums of m(rho)/(1 + |gamma|^2) and of m(rho) h(gamma) converge absolutely ; (ii) along j + 6n + 7 <= R_j <= j + 6n + 8 the sums of m(rho) H(rho) over |Im rho| < R_j tend to the sum over the configuration famZeroConfig Q at the edge 3/2 + n
+      famZero_sum_inv_sq: SIDEExplicitFormula/Schema/ZQ/EF/FamZeroSum.lean :36
+      famZero_sum_summable: SIDEExplicitFormula/Schema/ZQ/EF/FamZeroSum.lean :92
+      famZq_zero_sum_limit: SIDEExplicitFormula/Schema/ZQ/EF/FamZeroSum.lean :161
+    [T](3) COMPILED -- THE FULL LINE at c = 3/2 + n: (i) Z'/Z bounded on Re s = c >= E ; |Lambda'/Lambda(c + it)| <= A + B log(2 + |t|) ; continuity ; the integrand famFline integrable ; (ii) the fold, the right vertical less the left = i times the integral of famFline from -R to R ; the truncated integrals' limit along R_j >= j ; (iii) 1/(2 pi) times the integral of famFline = the sum of m(rho) H(rho) over the configuration, less H(0) and H(1)
+      famNorm_logDeriv_zqFn_line_le: SIDEExplicitFormula/Schema/ZQ/EF/FamFullLine.lean :38
+      famNorm_logDeriv_famXi_line_le: SIDEExplicitFormula/Schema/ZQ/EF/FamFullLine.lean :63
+      famContinuous_logDeriv_famXi_line: SIDEExplicitFormula/Schema/ZQ/EF/FamFullLine.lean :86
+      famFline: SIDEExplicitFormula/Schema/ZQ/EF/FamFullLine.lean :103
+      integrable_famFline: SIDEExplicitFormula/Schema/ZQ/EF/FamFullLine.lean :108
+      famZq_verticals_eq: SIDEExplicitFormula/Schema/ZQ/EF/FamFullLine.lean :129
+      tendsto_interval_famFline: SIDEExplicitFormula/Schema/ZQ/EF/FamFullLine.lean :167
+      famZq_full_line_identity: SIDEExplicitFormula/Schema/ZQ/EF/FamFullLine.lean :176
+    [T](4) COMPILED -- THE EXPLICIT FORMULA: FamExplicitFormula Q (famZeroConfig Q ha hb hE) (famC Q) at every edge 3/2 + n, with the four named steps of lead (xiii): the integrand's split, the archimedean part's split and the values of H at 0 and 1
+      famFline_split: SIDEExplicitFormula/Schema/ZQ/EF/FamMain.lean :35
+      famArch_split: SIDEExplicitFormula/Schema/ZQ/EF/FamMain.lean :52
+      famHfn_zero_eq: SIDEExplicitFormula/Schema/ZQ/EF/FamMain.lean :101
+      famHfn_one_eq: SIDEExplicitFormula/Schema/ZQ/EF/FamMain.lean :108
+      famZq_explicitFormula: SIDEExplicitFormula/Schema/ZQ/EF/FamMain.lean :118
+    [T](5) COMPILED -- THE ACT'S ONE TARGET: (Q : BinForm) -> Q.a = 1 -> Q.b = 1 -> FamilyBody Q
+      familyBody_of_a_one_b_one: SIDEExplicitFormula/Schema/ZQ/EF/FamMain.lean :231
+    [T](6) COMPILED -- A CONTROL: famC control m = cQ m at every m, and famC control = cQ
+      famC_control: SIDEExplicitFormula/Schema/ZQ/EF/FamCoeffControl.lean :21
+      famC_control_fun: SIDEExplicitFormula/Schema/ZQ/EF/FamCoeffControl.lean :38
+  [T](5) PRINTED WHOLE AS COMPILED (SIDEExplicitFormula/Schema/ZQ/EF/FamMain.lean :231 at 2979048e, read by git show):
+    theorem familyBody_of_a_one_b_one : (Q : BinForm) → Q.a = 1 → Q.b = 1 → FamilyBody Q := by
+      intro Q ha hb
+      obtain ⟨n, hE⟩ := exists_famEdge_nat ha hb
+      unfold FamilyBody
+      exact ⟨famZqFn Q ha hb, famZeroConfig Q ha hb hE, famZqFn_continuation ha hb, famZeros_holds Q ha hb hE,
+        famCount_holds ha hb n hE,
+        fun _ => ⟨famC Q, ⟨_, famZqFn_logDeriv_of_edge ha hb hE⟩, famZq_explicitFormula ha hb n hE⟩⟩
+    its function famZqFn Q ha hb ; its configuration famZeroConfig Q ha hb hE at the edge 3/2 + n that exists_famEdge_nat gives ; its coefficients famC Q ; the five parts famZqFn_continuation, famZeros_holds, famCount_holds, famZqFn_logDeriv_of_edge at sigma1 = 3/2 + n, famZq_explicitFormula, all at that one n
+  IN ONE LINE EACH, AS COMPILED:
+    THE ABSCISSA OF THE LINES AND THE GAMMA LINE'S STRIP: the line of the coefficients at every abscissa c >= E, E an edge of the form of the kind 3/2 + n (famZq_prime_side_line, by famC_summable and famZqFn_logDeriv_of_edge) ; the gamma line moved from Re s = c to Re s = 1/2 across the strip 1/2 <= Re s <= c for 1 < c <= 3/2 + n (famGamma_line_shift), where the control's stops at 3/2
+    THE STRIP OF THE CONSTANT'S LINE: 1/2 <= c <= 3/2 + n (famConductor_line_shift), where Chi's conductor_line_shift holds for 1/2 <= c <= 2
+    THE ZERO SUM'S CLASS OF CONFIGURATIONS: FamConfig of Family.lean, every configuration of it with the local count famN Y t (t + 1) <= A0 log(|t| + 3) for some A0 >= 1 (famZero_sum_inv_sq, famZero_sum_summable), the strip read as |Im gamma| <= E - 1/2 ; no n named
+    THE HEIGHTS OF THE LIMIT: j + 6n + 7 <= R_j <= j + 6n + 8, the bounds of b801's good heights (famZq_zero_sum_limit) ; the truncated integrals along any R_j >= j (tendsto_interval_famFline) ; at the control n = 0 and the heights j + 7 to j + 8
+  THE DEFINITIONS OF Family.lean THE TARGETS ARE STATED OVER, AS THEY STAND AT v0.55 (Family.lean equal at 2979048e to v0.55: YES, data/b802_files_differ.txt): BinForm (with ha : Q.a = 1 and hb : Q.b = 1) ; FamEdge (the edge 3/2 + n) ; FamConfig (the zero sum's class ; famZeroConfig, its carrier and mult) ; famN (the local count) ; famBracket (famZq_bracket) ; famArch and famZeroSide (through FamExplicitFormula ; famArch_split) ; FamExplicitFormula (famZq_explicitFormula) ; FamilyBody (the target) ; control (the control of [T](6))
+  THE LINES: 1125 in five new files ((4)(a) 427, (4)(b) 230, (4)(c) 227, (4)(d) 241), beside the plan's 620 and the control's 934 ; THE DISPATCHES: 7, beside the plan's three to five
+  THE TAG: CUT, v0.56 at 2979048e, its object 3a38ee64, main brought from 58d5eef0 to it and read back, peeled equal at the clone and the remote (data/b802_SIDE-explicit-formula_push-b802-tier1e_push_out.txt, data/b802_axiom_prints.txt) ; the clone's own main fast-forwarded to it by the standing route before the root ; no tag moved ; cut after the second reading of the prints run and before the prints bank was written (events (29), (31))
+  THE FILES DIFFERING FROM v0.55: ## THE COUNT: files differing 6 ; new 5, of the act`s list 5 of 5 ; standing at v0.55 and differing 1, the print list or the imports 1 ; refusing the tag 0 ; the new files` lines 1125 ; Family.lean at 2979048e equal to v0.55: YES ; CONTROLS 4 OF 4 AS WANTED | ## THE VERDICT: THE TAG MAY BE CUT AT 2979048e BY (5)
+  THE PRINTS, ONE LINE A NAME (data/b802_axiom_prints.txt, run 49015753030 at 2979048e), 27 names: THE AXIOMS FILE printed 0, absent 27 (stopped at Lean's maxErrors before the act's names) ; THE CLOSURE OF THE SAME RUN read 27, outside the standard three or sorryAx by name: NONE
+    famNeg_logDeriv_eq: the axioms file ABSENT ; the closure [Classical.choice, Quot.sound, propext]
+    famZq_integrand_eq_tsum: the axioms file ABSENT ; the closure [Classical.choice, Quot.sound, propext]
+    famZq_per_n_line_integral: the axioms file ABSENT ; the closure [Classical.choice, Quot.sound, propext]
+    famZq_line_integral_swap: the axioms file ABSENT ; the closure [Classical.choice, Quot.sound, propext]
+    famZq_prime_side_line: the axioms file ABSENT ; the closure [Classical.choice, Quot.sound, propext]
+    famGamma_line_shift: the axioms file ABSENT ; the closure [Classical.choice, Quot.sound, propext]
+    famConductor_line_shift: the axioms file ABSENT ; the closure [Classical.choice, Quot.sound, propext]
+    famZq_bracket: the axioms file ABSENT ; the closure [Classical.choice, Quot.sound, propext]
+    famC_control: the axioms file ABSENT ; the closure [Classical.choice, Quot.sound, propext]
+    famC_control_fun: the axioms file ABSENT ; the closure [Classical.choice, Quot.sound, propext]
+    famZero_sum_inv_sq: the axioms file ABSENT ; the closure [Classical.choice, Quot.sound, propext]
+    famZero_sum_summable: the axioms file ABSENT ; the closure [Classical.choice, Quot.sound, propext]
+    famZq_zero_sum_limit: the axioms file ABSENT ; the closure [Classical.choice, Quot.sound, propext]
+    famNorm_logDeriv_zqFn_line_le: the axioms file ABSENT ; the closure [Classical.choice, Quot.sound, propext]
+    famNorm_logDeriv_famXi_line_le: the axioms file ABSENT ; the closure [Classical.choice, Quot.sound, propext]
+    famContinuous_logDeriv_famXi_line: the axioms file ABSENT ; the closure [Classical.choice, Quot.sound, propext]
+    famFline: the axioms file ABSENT ; the closure [Classical.choice, Quot.sound, propext]
+    integrable_famFline: the axioms file ABSENT ; the closure [Classical.choice, Quot.sound, propext]
+    famZq_verticals_eq: the axioms file ABSENT ; the closure [Classical.choice, Quot.sound, propext]
+    tendsto_interval_famFline: the axioms file ABSENT ; the closure [Classical.choice, Quot.sound, propext]
+    famZq_full_line_identity: the axioms file ABSENT ; the closure [Classical.choice, Quot.sound, propext]
+    famFline_split: the axioms file ABSENT ; the closure [Classical.choice, Quot.sound, propext]
+    famArch_split: the axioms file ABSENT ; the closure [Classical.choice, Quot.sound, propext]
+    famHfn_zero_eq: the axioms file ABSENT ; the closure [Classical.choice, Quot.sound, propext]
+    famHfn_one_eq: the axioms file ABSENT ; the closure [Classical.choice, Quot.sound, propext]
+    famZq_explicitFormula: the axioms file ABSENT ; the closure [Classical.choice, Quot.sound, propext]
+    familyBody_of_a_one_b_one: the axioms file ABSENT ; the closure [Classical.choice, Quot.sound, propext]
+  THE SENTENCE OF (6), BY [T](8) FOR THE CASE THE BANKS SHOW (the target compiled and the tag cut):
+    "For every c ≥ 1 the zeta function of the form x² + xy + cy² is compiled with its continuation and functional equation, its zeros as a configuration with their count in a window of height one, the series of its logarithmic derivative and its explicit formula, at SIDE-explicit-formula v0.56: the body of the family's statement holds at each of these forms; the statement for every positive definite binary form is a definition, proved at these forms and at no other."
+  THE ORDER'S LINE OF (7): **WRITTEN: OPEN_TRAILS 20928 TO 20930 LINES, sha256 10a30cd69d809808 ; TEXTS 1 OF 1.**
+    read back: **READ BACK AT THE REMOTE MAIN 9ea1a4b6: 1 OF 1 EQUAL ; THE TIP THE ACT PUSHED YES.**
+    no registry row, no source row and no line of MAP_OF_LEAN written ((7))
+  THE CORRIGENDUM LINE (eg): ENTERED, as (1) above
+  THE FOUR ENTRIES OF [W]: BANKED at data/b802_author_words.txt by tools/standing/append.py at 17:19:53Z, before any clause resting on one ; none struck
+  THE LEADS OF [T](7):
+    (i) what names no form, used as it stands: CHECKED AND USED: ZQ.EF.digamma_differentiableAt (FamLines.lean :198), ZQ.EF.continuous_digamma_comp (FamMain.lean :66), ZQ.EF.line_ne_one and line_ne_zero (FamFullLine.lean :74, :96), corner_re_im (:206), Hfn_mirror (FamMain.lean :44), continuous_Hfn_line and continuous_Hfn_reflect (FamFullLine.lean :120, :122), vertical_line_shift (FamLines.lean :266), GRHWeil.integrable_mul_of_decay_log (FamFullLine.lean :120), Zeta23.digamma_conj (FamLines.lean :377) ; none written again
+    (ii) where the four files read the abscissa 3/2: CHECKED AND USED: each 3/2 <= c read E <= c with famC_summable and famZqFn_logDeriv_of_edge (FamLines.lean :164) ; c <= 3/2 read c <= 3/2 + n (:186) ; c = 3/2 read c = 3/2 + n through FamFullLine.lean ; Main.lean's two read at the edge
+    (iii) the coefficient in the line's proof: CHECKED AND USED: famCc Q m in the one term's integral (FamLines.lean, 26 uses), cast from famC Q as cC from cQ
+    (iv) the gamma line on the wider strip: CHECKED AND USED: famHfn_decay and famDigamma_growth in the place of norm_paperFT_le_uniform and the narrow digamma bound, the majorant under 6 (1 + |t|)^(-3/2) by log_two_add_div_le (FamLines.lean :186 to :318)
+    (v) the constant's line: CHECKED AND USED: famConductor_line_shift (FamLines.lean :320) by the widened decay of H, for 1/2 <= c <= 3/2 + n
+    (vi) the other calls of the two narrow bounds: CHECKED AND USED: the widened bounds at Re s = E and 1 - E (FamFullLine.lean, FamMain.lean) ; the narrow norm_Hfn_le kept at FamMain.lean :57, where it reaches
+    (vii) the zero sum over the family's class: CHECKED AND USED: famZero_sum_inv_sq, a new theorem beside Wide.zero_sum_inv_sq_wide, with famLocalCount, famWindow and finite_window ; the convergence at every edge with exp((E - 1/2) Lambda) (FamZeroSum.lean :36 and :92)
+    (viii) the limit along the heights: CHECKED AND USED: the monotone step and the exhaustion from j + 6n + 7 <= R_j <= j + 6n + 8 ; famCount_holds in the place of zq_count_holds (FamZeroSum.lean :161)
+    (ix) the full-line identity: CHECKED AND USED: famZq_good_heights, famXi_ne_zero_on_horizontals, famZq_rectangle_identity, famZq_horizontal_vanish and the zero sum's limit, each called alone (FamFullLine.lean :176), exists_famContour not called ; the fold by logDeriv_famXi_one_sub
+    (x) the explicit formula: CHECKED AND USED: the split by logDeriv_famXi on Re s = E with famZqFn_ne_zero_of_edge_le, the three parts to the gamma line, the line of the coefficients and the constant's line (FamMain.lean :35 to :118) ; the bracket's logarithm equal on unfolding
+    (xi) the body: CHECKED AND USED: famZqFn_continuation, famZeros_holds, famCount_holds, famZqFn_logDeriv_of_edge at sigma1 = E and famZq_explicitFormula at one n from exists_famEdge_nat (FamMain.lean :231) ; the guard's hypothesis not used, so famR_one_pos not called
+    (xii) the control: CHECKED AND USED: famC_control by Nat.strong_induction_on from famR_control and rQ_one (FamCoeffControl.lean :21)
+    (xiii) long proofs cut into named steps: CHECKED AND USED: the line of the coefficients cut into four named steps (FamLines.lean :36 to :110), the explicit formula into four (famFline_split, famArch_split, famHfn_zero_eq, famHfn_one_eq) ; no dispatch broke at its heartbeats
+  THE LIST OF (3)(d): data/b802_writes_after_lock.txt, banked at step zero ; at a record close it runs from the root commit
+
+## THE CLAUSES OF (2), EACH WITH ITS USE OR NOT USED
+  (R396)(2)(a)   THE FOUR RUNS MOVED TO THE DEPOSIT ACT                         USED at step 2 (relay 729f2340): amendment row 1 ; data/b802_remote_heads.txt read in the post-push suite's place
+  (R396)(2)(b)   THE LATER PUSHES                                               USED: push-b802-preroot in the relay, moved forward, and in the papers, cut once at 9ea1a4b6 ; push-b802-tier1e in the kernel, pushed alone at each kernel commit and then to main with the tag ; nothing deleted
+  (R396)(2)(c)   THE ARMS FOLLOW THE WORDS                                      USED at step 2: the worklist's W_WORDS set to (R412)'s clauses with amendment row 1 ; no amendment row after row 1
+  (R396)(2)(d)   PROBE OUTPUT OUTSIDE THE TRACKED TREE                          USED: the seat's makers and readers in the scratch folder (the carries of the prints, ledger, remote-heads and close tools, the readers of the names, the closure and the transcript), the runs' artifacts under RUNS on the data volume
+  (R396)(2)(e)   BANKS PUSHED, THE PUSH CHECK READ BEFORE EACH PUSH             USED: the push check read before each push of a main, CLEAR in each capture that pushed ; the relay's push refused at 18:31:44Z and 18:33:05Z for an uncommitted step row, nothing pushed (defect (g)) ; the kernel branch's first push refused at the tool before any ref was read (defect (f))
+  (R396)(2)(f)   A ROW AFTER THE SEAL IN THE COUNTER'S FORM                     a record close takes no seal ; every row of the events and defects banks carries its actor and tag
+  (R396)(2)(g)   THE DEFAULT AT A REFUSAL OF THE CLOSE                          NOT USED: no refusal of the close met to this page
+  (R396)(2)(h)   THE HOST'S RESTART FLAG                                        USED at every commit: the flag read, clear at each
+  (R397)(2)(l)   THE PAPERS' COMMITS                                            USED: papers 9ea1a4b6, its step row committed before the push, pushed and read back
+  (R397)(2)(m)   THE CHAIN READ FIRST AFTER A SUMMARY                           KEPT at boundaries :29718, :30501 and :33035 ; BROKEN at :28896 (defect (a)) and at :31694, where no chain read and no restatement followed (defect (n))
+  (R399)(2)(p)   THE AMENDMENT ROWS FIRST                                       USED at step 2 (relay 729f2340), straight after the opening row
+  (R399)(2)(r)   PROBE OUTPUT OUT OF THE TRACKED TREE                           USED: as (R396)(2)(d) above
+  (R399)(2)(s)   THE CHAIN READ FIRST, THE OPENING LINE OF THE PROGRESS NOTE    KEPT AND BROKEN as (R397)(2)(m) above
+  (R401)(2)(w)   A REPAIR IS A FORWARD COMMIT                                   USED: FamFullLine.lean mended forward at 78b29ace, FamMain.lean at 36f4ff4e ; the act module's row at 9a9ef02a ; the prints tool at 77a92dc0 ; no pushed commit rewritten
+  (R401)(2)(x)   A QUESTION THROUGH THE COMPOSER ALONE                          USED at the root alone, put as banked ; no question before it
+  (R401)(2)(y)   A TOOL'S SENTENCES SET AGAINST THEIR BANKS AT ITS DRY RUN      KEPT for the prints tool (differ and prints, each dry before written), the ledger tool (dry 15 of 15 before its write) and this page, dry before written ; BROKEN for the list of (3)(d), written at its first run (defect (c))
+  (R401)(2)(z)   AFTER A SUMMARY THE CHAIN READ IS THE NEXT CALL                KEPT AND BROKEN as (R397)(2)(m) above
+  (R401)(2)(aa)  NO LINE QUOTED THAT HOLDS A ZERO'S FIGURE                      KEPT: nothing computed at a zero ; this page screened for the figures
+  (R402)(2)(ac)  [U3] AND THE EIGHT LETTERS                                     USED: carried unchanged ; the card's ritual NOT CLEAR at step zero entered as an event (events (4)) ; no letter withdrawn, no pushed row rewritten
+  (R403)(2)(ae)  THE CONTINUATION AFTER A STOP                                  NOT USED: no stop ; the summaries met in this act were no stop
+  (R403)(2)(af)  EACH PART BANKED AND PUSHED BEFORE THE NEXT                    USED and BROKEN as (R412)(2)(aw) below
+  (R404)(2)(t)   THE DELETE, NAMED                                              NOT USED: no branch deleted ; the act's kernel branch stands
+  (R405)(2)(ah)  STEP ZERO WHOLE                                                USED: the step-zero banks committed at 6b57501e (18:02:16Z, step 11), before component 1
+  (R412)(2)(av)  THE TOOLS                                                      USED: b801's kernel route with its control, dispatch tool, prints tool, ledger tool, price tool, remote-heads reader and close, each under this act's name and committed before its run ; the address scan's letter N5
+  (R412)(2)(aw)  THE PARTS BY (2)(af)                                           USED for components 1 to 3, the relay pushed and read back at 682f25ae, 2063197c and 7ad5b45a ; BROKEN for component 4 and the tag: the read of dispatch 6 banked at b024d6c1 under component 5's phase and the relay not pushed again until the pre-root banks (defect (o)) ; each dispatch's row committed before its send ; the kernel's remote read before each kernel commit, push and the tag
+  (R412)(2)(ax)  THE REPEATS, RESTATED                                          USED: restated, numbered, at step zero and after the summaries of :29718, :30501 and :33035 ; NOT after :31694 (defect (n))
+
+## THE DEFAULTS OF (10), EACH AS USED
+  the root's answer not ready at the closing       -> the recommended option                       NOT USED: the root answered at 2026-12-12T21:29:12.112Z ; read at (13)
+  the papers' captures                             -> staged after a masked read                   USED: the papers' push capture read before its stage, the repository and the account by role
+  the hour of (3)(b)                               -> the order of (3)(c)                          NOT USED: group (4)(d) committed at 2026-12-12T19:02:11Z (hour 1.62), begun at 18:58Z, before 2026-12-12T22:24:44Z ; the delivery begun at 2026-12-12T19:19:52Z (hour 1.92), before 2026-12-13T00:44:32Z
+  a dispatch late at that hour                     -> read and printed, no tag on it               NOT USED: each of the seven returned and was read before the next was sent
+  a stop of any kind                               -> (2)(ae), no question                         NOT USED: no stop
+  a doubt the composer cannot carry                -> the clause as written, the doubt an event    USED at events (26), (29) and (31): the joined item not sent before (5) licensed it ; the prints of (5) not obtained in b799's form with the cap spent, the act going on by (5) with the closure of the same run banked beside them under its own name ; no question
+  a refusal of the close                           -> (R396)(2)(g)                                 NOT USED: none met to this page
+  a NOT CLEAR naming [U3] alone                    -> the record close's words, an event, no question USED at events (4): the card's ritual NOT CLEAR at step zero entered as an event and carried, no question
+  a definition of Family.lean carrying no target   -> (4)(e), no question                          NOT USED: every target stated over Family.lean as it stands
+
+## THE READ-BACKS (each commit of the act against its remote's main, read once per repository)
+  relay: remote main a62ded92 (read) ; commits 42 ; at or under the remote 42 ; step rows 33, each among the commits True
+  PLACE-papers: remote main 9ea1a4b6 (read) ; commits 1 ; at or under the remote 1 ; step rows 1, each among the commits True
+  SIDE-explicit-formula: remote main 2979048e (read) ; the act's commits 7 ; at or under the remote 7
+  the gated repository: remote main 6cb5f3f1 ; the act's commits after 6cb5f3f1: 0 (it takes no file at this act)
+  the remote heads: ### ### **THE REMOTE HEADS: REPOSITORIES 6, READ 6 ; REFS 20 ; EQUAL 20 ; NOT EQUAL 0 ; ABSENT 0 ; UNREAD 0 ; CONTROLS 7 OF 7 AS WANTED ; EACH REMOTE AT THE COMMITS WANTED**
+  the scans: ### ### **THE SCANS: BANKS 53 ; FERRY HITS 0 ; IDENTIFIER KINDS 0 BANKS ; HOST FORMS 0 ; PROFILE NAME 0 ; PROFILE PATHS 0 IN 0 BANKS ; CONTROLS 12 OF 12 AS WANTED ; 77 s ; WRITTEN.**
+
+## THE EVENTS AND DEFECTS
+  events 35 (data/b802_events.txt and the rows after the root) ; defects 15 (data/b802_defects.txt and the rows after the root), lettered a, b, c, d, e, f, g, h, i, j, k, l, m, n, o
+
+## THE NAVIGATOR'S EXPECTATIONS, EACH READ ON ITS OWN
+  (N1) HOLDS -- the theorem of [T](5), familyBody_of_a_one_b_one, in run 49014610110 at 36f4ff4e, build exit 0, sorry 0, read at 2026-12-12T19:18:34Z (hour 1.90), inside the ceiling ; a test
+  (N2) HOLDS -- no definition of Family.lean changed: Family.lean equal at 2979048e to v0.55 YES ; files standing at v0.55 refusing the tag 0 (data/b802_files_differ.txt) ; a test
+  (N3) HOLDS BY THE SECOND READING, VACUOUS BY THE FIRST -- by THE AXIOMS FILE of the prints run 0 of the act's 27 names printed, so by that reading no new theorem is printed and the expectation is VACUOUS there ; by THE CLOSURE OF THE SAME RUN 27 of 27 within the three, outside or sorryAx 0, the closure equal to the axioms file on every name the file printed (data/b802_axiom_prints.txt) ; a test
+  (N4) HOLDS -- the lines 1125, between 800 and 1700 ; the dispatches 7, seven or fewer (at the cap) ; a test
+  (N5) HOLDS TO THIS PAGE -- questions put to the author but the root's 0 ; commits not at their remote: NONE ; the kernel's commits not at its remote: NONE ; the scans: ### ### **THE SCANS: BANKS 53 ; FERRY HITS 0 ; IDENTIFIER KINDS 0 BANKS ; HOST FORMS 0 ; PROFILE NAME 0 ; PROFILE PATHS 0 IN 0 BANKS ; CONTROLS 12 OF 12 AS WANTED ; 77 s ; WRITTEN.** ; the profile paths any scan counts stand in the hook's own bank data/b802_hook_refusals.txt alone, written by the hook, unstaged ; a test
+
+## WHAT (11) LEAVES TO THE ACTS AFTER, EACH CARRIED BY ONE LINE
+  To a papers act, on the author's word at the root: the sentence of [T](8), for The Control at Discriminant −23 by its section on the family, written from this act's banks ; with it the fixes of the deposit read the author approved on 12 December 2026 and the sentences beside the scores that b800's closing carries. The root's answer: "A papers act (Recommended)", as (13) reads it
+  To the build's next act, on the author's word: T2 of the plan, the forms x² + cy² ; no group of this act stands uncompiled.
+  To the navigator's seat: no definition (4)(e) names ; no name (5) names by an axiom beyond the three or sorryAx ; the prints of (5) in b799's form not obtained for the act's 27 names, the axioms file stopping at Lean's maxErrors before them, the closure of the same run banked beside them (defect (k)), for the navigator to say whether the prints of v0.56 are taken again ; the plan's price for T2 beside Tier 1's five acts as measured (this act: 1125 lines in five new files beside the plan's 620 and the control's 934 ; 7 dispatches beside the plan's three to five, two broken and mended and one the prints' ; the build from the first kernel commit at 18:17:33Z to group (4)(d)'s read at 19:18:34Z) ; the keys of P1b for the next edition of Paths ; the wording on Independence the author has read ; the stage count's wording after the author's read.
+  To each paper's next edition: its waiting items, and for the eleven papers of (R406)'s [L2] the place of the contribution statement.
+  To the author's word: which papers and which kernels deposit, and when, each a decision of its own ([W4]) ; v0.56 deposits nothing at this act ((14)).
+  To later Lean acts: the three acts of the plan after this one ; a later computing act for the prediction b800 did not run, by a route through the member's zeros ; the prints of W-ORD-PRINTS-TWELVE-KERNELS ; W-ORD-DETECTION-DUAL.
+  To the next act that edits tools: [U3] and the eight letters ; the scan's line on the contribution statement ; the card's ritual reader ; the keys tool's foot ; the citation readers' four halts (data/b799_defects.txt (f)) ; and, beside (11)'s list, the dispatch tool's targets for a prints run, which took the groups' module form at this act (defect (k)).
+
+## THE ROOT ((13))
+  the root's answer: "A papers act (Recommended)"
+  the act root: b802 932710888fd8c59b6b3eafbe8fc59035b3c4322c2f9aaed64c20034c80c647f9 2b4069b25ac2e8a27dcd560a1ce753b42170a4af4213f04f425ee49915ddd97c
+
+### ### **b802 CLOSED AS A RECORD CLOSE: GROUPS 4 OF 4 COMPILED ; THE TARGET familyBody_of_a_one_b_one COMPILED ; THE CONTROL COMPILED ; DISPATCHES 7, TWO BROKEN AND MENDED ; LINES 1125 ; THE TAG v0.56 AT 2979048e ; PRINTS 27 BY THE CLOSURE, OUTSIDE THE THREE 0, THE AXIOMS FILE 0 ; THE ORDER'S LINE 1 ; QUESTIONS BUT THE ROOT'S 0 ; THE PAGE AT HOUR 2.64 OF 8 WITH THE ROOT'S WAIT APART.**
