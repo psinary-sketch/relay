@@ -1,0 +1,74 @@
+b802 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b801_price.py -> tools/b802_price.py (2026-12-12T17:38:31Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b801 -> b802, b800 -> b801, R411 -> R412, R410 -> R411); 171 lines, 21 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b801_tool_repairs.txt AND data/b801_repairdiff_price.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b801; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b801_price.py
+  +++ tools/b802_price.py
+  @@ -2,1 +2,1 @@
+  -"""b801 step zero, (R411)(3)(a), (b), (c): THE PRICE TABLE, FROM BANKED TIMINGS, THE CLOSE PRICED BEFORE THE CEILING IS TAKEN.
+  +"""b802 step zero, (R412)(3)(a), (b), (c): THE PRICE TABLE, FROM BANKED TIMINGS, THE CLOSE PRICED BEFORE THE CEILING IS TAKEN.
+  @@ -4,4 +4,4 @@
+  -tools/b800_price.py carried by (R411)(2)(as) (fold.py carry, data/b801_carry_price.txt), the newest price tool that ran, and its rows set
+  -here to (R411)'s parts in b799's form for a build in one kernel. THE RECORD CLOSE is priced from the step rows of the newest record close,
+  -b800's ((3)(b)), read by its two rows' times and commits, never typed: its close tool carried and committed (ae2cbd07, row 64) to its closing
+  -page (fc00bf4b, row 71), the root's wait read from data/b800_author_answers.json (the call's ts and result_ts) and set apart as (R411)(3)(a)
+  +tools/b801_price.py carried by (R412)(2)(as) (fold.py carry, data/b802_carry_price.txt), the newest price tool that ran, and its rows set
+  +here to (R412)'s parts in b799's form for a build in one kernel. THE RECORD CLOSE is priced from the step rows of the newest record close,
+  +b801's ((3)(b)), read by its two rows' times and commits, never typed: its close tool carried and committed (ae2cbd07, row 64) to its closing
+  +page (fc00bf4b, row 71), the root's wait read from data/b801_author_answers.json (the call's ts and result_ts) and set apart as (R412)(3)(a)
+  @@ -17,2 +17,2 @@
+  -paused printed 0. THE DISPATCH CAP is set here before any dispatch: 8, (N4)'s "eight or fewer". Writes data/b801_price.txt and
+  -data/b801_price.json, each whole, once (mode x); `dry` writes nothing.
+  +paused printed 0. THE DISPATCH CAP is set here before any dispatch: 8, (N4)'s "eight or fewer". Writes data/b802_price.txt and
+  +data/b802_price.json, each whole, once (mode x); `dry` writes nothing.
+  @@ -20,1 +20,1 @@
+  -  python -X utf8 -u tools/b801_price.py dry|write
+  +  python -X utf8 -u tools/b802_price.py dry|write
+  @@ -72,1 +72,1 @@
+  -OPEN = rows('b801')[0]
+  +OPEN = rows('b802')[0]
+  @@ -79,1 +79,1 @@
+  -    rec800=span('b800', 64, 71),     # b800's record close: its close tool carried and committed (ae2cbd07) to its closing page (fc00bf4b)
+  +    rec800=span('b801', 64, 71),     # b801's record close: its close tool carried and committed (ae2cbd07) to its closing page (fc00bf4b)
+  @@ -84,1 +84,1 @@
+  -W800 = root_wait('b800')
+  +W800 = root_wait('b801')
+  @@ -113,1 +113,1 @@
+  -L.append("b801 -- STEP ZERO, (R411)(3)(a), (b), (c): THE PRICE TABLE, FROM BANKED TIMINGS, THE CLOSE PRICED BEFORE THE CEILING IS TAKEN (%sZ)" % NOW.isoformat())
+  +L.append("b802 -- STEP ZERO, (R412)(3)(a), (b), (c): THE PRICE TABLE, FROM BANKED TIMINGS, THE CLOSE PRICED BEFORE THE CEILING IS TAKEN (%sZ)" % NOW.isoformat())
+  @@ -115,2 +115,2 @@
+  -L.append("### written by tools/b801_price.py, committed before its run, from b800's step rows for the record close ((3)(b)), its root's wait read from its")
+  -L.append("### answers bank and set apart, b799's rows for the delivery in the kernel, and the plan's own lines for the build; its json data/b801_price.json")
+  +L.append("### written by tools/b802_price.py, committed before its run, from b801's step rows for the record close ((3)(b)), its root's wait read from its")
+  +L.append("### answers bank and set apart, b799's rows for the delivery in the kernel, and the plan's own lines for the build; its json data/b802_price.json")
+  @@ -121,1 +121,1 @@
+  -for k, what in (('rec800', "b800's record close: its close tool carried and committed, to its closing page"),
+  +for k, what in (('rec800', "b801's record close: its close tool carried and committed, to its closing page"),
+  @@ -124,1 +124,1 @@
+  -L.append("  the root's wait inside b800's close: asked %sZ, answered %sZ, %.2f h (data/b800_author_answers.json)" % W800)
+  +L.append("  the root's wait inside b801's close: asked %sZ, answered %sZ, %.2f h (data/b801_author_answers.json)" % W800)
+  @@ -128,1 +128,1 @@
+  -L.append("  b800's %.2f h less its root's wait %.2f h = THE PRICE %.2f h" % (LIKE['rec800']['h'], W800[2], CLOSE))
+  +L.append("  b801's %.2f h less its root's wait %.2f h = THE PRICE %.2f h" % (LIKE['rec800']['h'], W800[2], CLOSE))
+  @@ -144,1 +144,1 @@
+  -L.append("## THE CEILING AND THE HOURS ((R411)(3)(a)): 8 hours of the clock from the opening row, the root's wait apart, a pause at the author's word apart")
+  +L.append("## THE CEILING AND THE HOURS ((R412)(3)(a)): 8 hours of the clock from the opening row, the root's wait apart, a pause at the author's word apart")
+  @@ -154,1 +154,1 @@
+  -L.append("### ### **THE PRICE TABLE: STEP ZERO %.2f h SPENT ; THE RECORD CLOSE %.2f h (b800's, its root's wait apart) ; THE DELIVERY %.2f h, "
+  +L.append("### ### **THE PRICE TABLE: STEP ZERO %.2f h SPENT ; THE RECORD CLOSE %.2f h (b801's, its root's wait apart) ; THE DELIVERY %.2f h, "
+  @@ -160,1 +160,1 @@
+  -         root_waits=dict(b800=W800), close_record=dict(b800=CLOSE, price=CLOSE), deliver_h=DELIVER, begin_deliver_h=BEGIN_DELIVER_T,
+  +         root_waits=dict(b801=W800), close_record=dict(b801=CLOSE, price=CLOSE), deliver_h=DELIVER, begin_deliver_h=BEGIN_DELIVER_T,
+  @@ -165,1 +165,1 @@
+  -    for name, body in (('b801_price.txt', text), ('b801_price.json', json.dumps(J, indent=1) + NL)):
+  +    for name, body in (('b802_price.txt', text), ('b802_price.json', json.dumps(J, indent=1) + NL)):
+
+### ### **CARRIED tools/b802_price.py ; LINES 171 ; CHANGED BY THE SUBSTITUTION 21 ; REPAIR SPANS AT b801 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**
