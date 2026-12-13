@@ -1,0 +1,74 @@
+{
+ "act": "b807",
+ "at": "2026-12-13T19:45:39Z",
+ "source": "kinds",
+ "patterns": [
+  "relay/data/b807_*",
+  "relay/tools/b807_*",
+  "relay/tools/acts/b807.py",
+  "relay/tools/standing/*",
+  "relay/data/act_current.json",
+  "relay/data/act_roots.txt",
+  "relay/data/b675_corrigenda.txt",
+  "relay/data/b808_rules.txt",
+  "relay/tools/mirror_prevbuild.json",
+  "relay/data/b806_*_push_out.txt",
+  "PLACE-papers/FINDINGS.md",
+  "PLACE-papers/OPEN_TRAILS.md",
+  "PLACE-papers/ERRATA.md",
+  "PLACE-papers/REGISTRY.md",
+  "PLACE-papers/BIBLIOGRAPHY.md",
+  "relay/data/b807_author_answers.txt",
+  "relay/data/b807_author_answers.json",
+  "relay/data/b807_answer_check.txt",
+  "relay/data/b807_author_words.txt",
+  "relay/data/b807_author_words_preseal.txt",
+  "relay/data/b807_address_scan_postlock.txt",
+  "relay/data/b807_address_scan_commits.txt",
+  "relay/data/b807_events_postseal.txt",
+  "relay/data/b806_steps.json",
+  "SIDE-explicit-formula/*"
+ ],
+ "sources": {
+  "data/b807_ferry.txt": "5834c16d1879fea5ac448dbc5d6f718d735df7d8f6851309dfb7536085b795d1",
+  "data/b807_amendments.json": "ABSENT",
+  "tools/b807_worklist.py#PP_EDITED": "3b276f8f6fedfbf6d7e511bfc1f57aee3d5eeb0f2942f64861eab17f01ca6088",
+  "data/b807_face.txt": "ABSENT",
+  "tools/b807_face_blocks.txt": "ABSENT",
+  "tools/b807_worklist.py#W_WORDS": "fcd52d89c8f6f338782a7cfd8df2e0e5467333c34520b059d2e86b501fba1c39"
+ },
+ "word_rows": [
+  {
+   "pattern": "relay/data/b807_address_scan_commits.txt",
+   "clause": "(R417)(1): data/b807_address_scan_commits.txt, begun by b806`s last commits and appended by this act`s commits; the next act`s begun by this act`s closing route (the one-call tool`s scan after the closing commit, b764 [K19])"
+  },
+  {
+   "pattern": "relay/data/b806_steps.json",
+   "clause": "(R417)(1): b806`s step row 33 for 3dc62759, the commit of its two leftovers under its closing phase, riding with the opening row"
+  },
+  {
+   "pattern": "relay/tools/acts/b807.py",
+   "clause": "(R417)(2): tools/acts/b807.py, the act`s module, written from (R417)`s block by tools/standing/actfile.py new, G-ACTROOT-BANKED`s list naming this act`s own banks and no bank not yet written"
+  },
+  {
+   "pattern": "relay/data/act_current.json",
+   "clause": "(R417)(3): data/act_current.json, from which the standing tools read the act"
+  },
+  {
+   "pattern": "relay/data/b675_corrigenda.txt",
+   "clause": "(R417)(1): the corrigenda bank, one row for b806 appended (shared, additive)"
+  },
+  {
+   "pattern": "relay/tools/standing/*",
+   "clause": "(R417)(2): the kernel route for the act in SIDE-explicit-formula, as b785 ordered it and b805 used it, a standing repair with its control planted, before any kernel write: tools/standing/commit.py and VERSION, a version commit of its own"
+  },
+  {
+   "pattern": "SIDE-explicit-formula/*",
+   "clause": "(R417)(4), (5): the three new files of (4)(a) to (c), FamLatticeAll.lean beside FamLattice.lean, FamThetaAll.lean beside FamTheta.lean and EF/FamMainAll.lean beside EF/FamMain.lean; the kernel`s print list, and its list of imports where one is needed; no file standing at v0.58 edited beyond those two, FamShape.lean, FamLattice.lean, FamLatticeB0.lean, FamTheta.lean, FamThetaB0.lean, Family.lean, Theta.lean and the chain among them; no field of FamShape changed"
+  },
+  {
+   "pattern": "PLACE-papers/OPEN_TRAILS.md",
+   "clause": "(R417)(7): [O], the order`s line with the outcome in the words of [T](7), appended, read back at the papers` remote; no dated line rewritten"
+  }
+ ]
+}

@@ -1,0 +1,699 @@
+b807 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b806_worklist.py -> tools/b807_worklist.py (2026-12-13T19:41:17Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b806 -> b807, b805 -> b806, R416 -> R417, R415 -> R416); 2322 lines, 195 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b806_tool_repairs.txt AND data/b806_repairdiff_worklist.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b806; the seat reads this diff`s hunks alone
+
+### THE STUBS THE CARRY LEFT ((R364)(3)(ii), tools/standing/carry.py v1.34.0), each refusing itself when used until written for the act: 61
+  :94 the stage-one value PRE_PP
+  :95 the stage-one value PRE_RELAY
+  :96 the stage-one value PRE_PP_REMOTE_AT_START
+  :97 the stage-one value PRE_RELAY_REMOTE_AT_START
+  :98 the stage-one value B718_RELAY_HEAD
+  :99 the stage-one value B718_PP_HEAD
+  :100 the stage-one value DATE
+  :101 the stage-one value SESSION_ID
+  :102 the stage-one value SP
+  :107 the stage-one value SESSIONS_AFTER
+  :108 the stage-one value PREV_SESSION
+  :109 the stage-one value PREV_ANCHOR
+  :117 the stage-one value B711_ENTRY
+  :118 the stage-one value B711_WEIGHT
+  :119 the stage-one value B711_CORRIGENDUM
+  :121 the stage-one value B711_TRAIL
+  :122 the stage-one value B711_FACE
+  :123 the stage-one value MIRROR_ZIP
+  :130 the stage-one value TRAIL_ORDERS
+  :131 the stage-one value TRAIL_RESOLVED
+  :132 the stage-one value TRAIL_RETIRED
+  :284 the stage-one value SECTION_BANK
+  :315 the stage-one value COMPUTE_BANKS
+  :530 the stage-one value NEXT
+  :531 the stage-one value NEXT_ACT
+  :564 the stage-one value ACT_CURRENT_COMMIT
+  :565 the stage-one value STEPZERO
+  :604 the stage-one value STEPZERO_PREVBUILD
+  :615 the stage-one value STEPZERO_BANKS
+  :616 the stage-one value STEPZERO_BANKS
+  :617 the stage-one value STEPZERO_BANKS
+  :643 the stage-one value STANDING_VERSION
+  :644 the stage-one value STANDING_VERSION_ENTERING
+  :645 the stage-one value STANDING_VERSION
+  :646 the stage-one value STANDING_VERSION
+  :647 the stage-one value LEAN_TREES
+  :655 the stage-one value COMPARATIVE_BANKS
+  :696 the stage-one value B714_CLOSING
+  :697 the stage-one value B714_RECORD
+  :698 the stage-one value B714_ROOT
+  :699 the stage-one value B723_ROOT_BANKS
+  :701 the stage-one value C1_STANDING
+  :702 the stage-one value C1_STANDING
+  :703 the stage-one value C1_STANDING
+  :721 the stage-one value C1_RELAY
+  :722 the stage-one value C1_RELAY
+  :773 the stage-one value C1_PP
+  :774 the stage-one value C1_PP
+  :778 the stage-one value WEIGHT_LINE
+  :779 the stage-one value CORR_LINE
+  :780 the stage-one value WEIGHT_LINE
+  :781 the stage-one value CORR_LINE
+  :782 the stage-one value WEIGHT_LINE
+  :783 the stage-one value CORR_LINE
+  :789 the stage-one value C2_PLAN_FIRST
+  :790 the stage-one value C2_PLAN_FIRST
+  :791 the stage-one value C2_PLAN_FIRST
+  :792 the stage-one value C2_RELAY
+  :1971 the stage-one value C1_DEFECTS
+  :1998 the stage-one value SITTING_ITEMS
+  :2061 the stage-one value C4_LINE
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 168
+  :320 data/b729_read_calls.txt (the source line cited data/b729_read_calls.txt, data/b730_read_calls.txt, data/b805_read_calls.txt, data/b806_read_calls.txt)
+  :320 data/b730_read_calls.txt (the source line cited data/b729_read_calls.txt, data/b730_read_calls.txt, data/b805_read_calls.txt, data/b806_read_calls.txt)
+  :320 data/b806_read_calls.txt (the source line cited data/b729_read_calls.txt, data/b730_read_calls.txt, data/b805_read_calls.txt, data/b806_read_calls.txt)
+  :342 data/b806_address_scan.txt (the source line cited data/b805_address_scan.txt, data/b805_address_scan_commits.txt, data/b805_address_scan_postlock.txt)
+  :342 data/b806_address_scan_postlock.txt (the source line cited data/b805_address_scan.txt, data/b805_address_scan_commits.txt, data/b805_address_scan_postlock.txt)
+  :343 data/b806_arm_seconds.json (the source line cited data/b805_amendments.json, data/b805_arm_seconds.json, data/b805_arm_seconds.txt, data/b805_arm_seconds_act.json)
+  :343 data/b806_arm_seconds.txt (the source line cited data/b805_amendments.json, data/b805_arm_seconds.json, data/b805_arm_seconds.txt, data/b805_arm_seconds_act.json)
+  :343 data/b806_arm_seconds_act.json (the source line cited data/b805_amendments.json, data/b805_arm_seconds.json, data/b805_arm_seconds.txt, data/b805_arm_seconds_act.json)
+  :344 data/b806_arm_seconds_standing-a1.json (the source line cited data/b805_arm_seconds_standing-a1.json, data/b805_arm_seconds_standing-a2.json, data/b805_arm_seconds_standing-b1.json)
+  :344 data/b806_arm_seconds_standing-a2.json (the source line cited data/b805_arm_seconds_standing-a1.json, data/b805_arm_seconds_standing-a2.json, data/b805_arm_seconds_standing-b1.json)
+  :344 data/b806_arm_seconds_standing-b1.json (the source line cited data/b805_arm_seconds_standing-a1.json, data/b805_arm_seconds_standing-a2.json, data/b805_arm_seconds_standing-b1.json)
+  :345 data/b806_arm_seconds_standing-b2a.json (the source line cited data/b805_arm_seconds_standing-b2a.json, data/b805_arm_seconds_standing-b2b.json, data/b805_arm_seconds_standing-b2c.json)
+  :345 data/b806_arm_seconds_standing-b2b.json (the source line cited data/b805_arm_seconds_standing-b2a.json, data/b805_arm_seconds_standing-b2b.json, data/b805_arm_seconds_standing-b2c.json)
+  :345 data/b806_arm_seconds_standing-b2c.json (the source line cited data/b805_arm_seconds_standing-b2a.json, data/b805_arm_seconds_standing-b2b.json, data/b805_arm_seconds_standing-b2c.json)
+  :346 data/b806_arm_seconds_standing-b2d.json (the source line cited data/b805_arm_seconds_standing-b2d.json, data/b805_arm_seconds_standing-b3.json, data/b805_arm_seconds_standing-c.json)
+  :346 data/b806_arm_seconds_standing-b3.json (the source line cited data/b805_arm_seconds_standing-b2d.json, data/b805_arm_seconds_standing-b3.json, data/b805_arm_seconds_standing-c.json)
+  :346 data/b806_arm_seconds_standing-c.json (the source line cited data/b805_arm_seconds_standing-b2d.json, data/b805_arm_seconds_standing-b3.json, data/b805_arm_seconds_standing-c.json)
+  :347 data/b806_arms_prerun.txt (the source line cited data/b805_arms_prerun.txt, data/b805_arms_prerun_act.txt, data/b805_arms_prerun_standing-a1.txt)
+  :347 data/b806_arms_prerun_act.txt (the source line cited data/b805_arms_prerun.txt, data/b805_arms_prerun_act.txt, data/b805_arms_prerun_standing-a1.txt)
+  :347 data/b806_arms_prerun_standing-a1.txt (the source line cited data/b805_arms_prerun.txt, data/b805_arms_prerun_act.txt, data/b805_arms_prerun_standing-a1.txt)
+  :348 data/b806_arms_prerun_standing-a2.txt (the source line cited data/b805_arms_prerun_standing-a2.txt, data/b805_arms_prerun_standing-b1.txt, data/b805_arms_prerun_standing-b2a.txt)
+  :348 data/b806_arms_prerun_standing-b1.txt (the source line cited data/b805_arms_prerun_standing-a2.txt, data/b805_arms_prerun_standing-b1.txt, data/b805_arms_prerun_standing-b2a.txt)
+  :348 data/b806_arms_prerun_standing-b2a.txt (the source line cited data/b805_arms_prerun_standing-a2.txt, data/b805_arms_prerun_standing-b1.txt, data/b805_arms_prerun_standing-b2a.txt)
+  :349 data/b806_arms_prerun_standing-b2b.txt (the source line cited data/b805_arms_prerun_standing-b2b.txt, data/b805_arms_prerun_standing-b2c.txt, data/b805_arms_prerun_standing-b2d.txt)
+  :349 data/b806_arms_prerun_standing-b2c.txt (the source line cited data/b805_arms_prerun_standing-b2b.txt, data/b805_arms_prerun_standing-b2c.txt, data/b805_arms_prerun_standing-b2d.txt)
+  :349 data/b806_arms_prerun_standing-b2d.txt (the source line cited data/b805_arms_prerun_standing-b2b.txt, data/b805_arms_prerun_standing-b2c.txt, data/b805_arms_prerun_standing-b2d.txt)
+  :350 data/b806_arms_prerun_standing-b3.txt (the source line cited data/b805_arms_prerun_standing-b3.txt, data/b805_arms_prerun_standing-c.txt, data/b805_author_answers.json)
+  :350 data/b806_arms_prerun_standing-c.txt (the source line cited data/b805_arms_prerun_standing-b3.txt, data/b805_arms_prerun_standing-c.txt, data/b805_author_answers.json)
+  :351 data/b806_carry_acts.txt (the source line cited data/b805_author_answers.txt, data/b805_author_words_preseal.txt, data/b805_bank_hashes.json, data/b805_carry_acts.txt)
+  :352 data/b806_carry_carry.txt (the source line cited data/b805_carry_address_scan.txt, data/b805_carry_carry.txt, data/b805_carry_face.txt, data/b805_carry_lockgate.txt)
+  :352 data/b806_carry_face.txt (the source line cited data/b805_carry_address_scan.txt, data/b805_carry_carry.txt, data/b805_carry_face.txt, data/b805_carry_lockgate.txt)
+  :352 data/b806_carry_lockgate.txt (the source line cited data/b805_carry_address_scan.txt, data/b805_carry_carry.txt, data/b805_carry_face.txt, data/b805_carry_lockgate.txt)
+  :353 data/b806_ceiling.txt (the source line cited data/b805_carry_prepaths.txt, data/b805_carry_worklist.txt, data/b805_ceiling.txt, data/b805_census_stepzero.txt)
+  :353 data/b806_census_stepzero.txt (the source line cited data/b805_carry_prepaths.txt, data/b805_carry_worklist.txt, data/b805_ceiling.txt, data/b805_census_stepzero.txt)
+  :354 data/b806_citation_check.json (the source line cited data/b805_citation_check.json, data/b805_citation_check.txt, data/b805_close_dry.txt, data/b805_closing_dry.txt)
+  :354 data/b806_citation_check.txt (the source line cited data/b805_citation_check.json, data/b805_citation_check.txt, data/b805_close_dry.txt, data/b805_closing_dry.txt)
+  :354 data/b806_close_dry.txt (the source line cited data/b805_citation_check.json, data/b805_citation_check.txt, data/b805_close_dry.txt, data/b805_closing_dry.txt)
+  :354 data/b806_closing_dry.txt (the source line cited data/b805_citation_check.json, data/b805_citation_check.txt, data/b805_close_dry.txt, data/b805_closing_dry.txt)
+  :355 data/b806_commands.json (the source line cited data/b805_commands.json, data/b805_commands.txt, data/b805_controls.txt, data/b805_controls_control.txt)
+  :355 data/b806_commands.txt (the source line cited data/b805_commands.json, data/b805_commands.txt, data/b805_controls.txt, data/b805_controls_control.txt)
+  :355 data/b806_controls.txt (the source line cited data/b805_commands.json, data/b805_commands.txt, data/b805_controls.txt, data/b805_controls_control.txt)
+  :355 data/b806_controls_control.txt (the source line cited data/b805_commands.json, data/b805_commands.txt, data/b805_controls.txt, data/b805_controls_control.txt)
+  :356 data/b806_corrigendum.json (the source line cited data/b805_corrigendum.json, data/b805_corrigendum.txt, data/b805_corrigendum_landing.json, data/b805_defects.txt)
+  :356 data/b806_corrigendum_landing.json (the source line cited data/b805_corrigendum.json, data/b805_corrigendum.txt, data/b805_corrigendum_landing.json, data/b805_defects.txt)
+  :357 data/b806_dispatch_rows.json (the source line cited data/b805_dispatch_rows.json, data/b805_events.txt, data/b805_events_postseal.txt, data/b805_exercise_act.json)
+  :357 data/b806_exercise_act.json (the source line cited data/b805_dispatch_rows.json, data/b805_events.txt, data/b805_events_postseal.txt, data/b805_exercise_act.json)
+  :358 data/b806_exercise_standing-a1.json (the source line cited data/b805_exercise_standing-a1.json, data/b805_exercise_standing-a2.json, data/b805_exercise_standing-b1.json)
+  :358 data/b806_exercise_standing-a2.json (the source line cited data/b805_exercise_standing-a1.json, data/b805_exercise_standing-a2.json, data/b805_exercise_standing-b1.json)
+  :358 data/b806_exercise_standing-b1.json (the source line cited data/b805_exercise_standing-a1.json, data/b805_exercise_standing-a2.json, data/b805_exercise_standing-b1.json)
+  :359 data/b806_exercise_standing-b2a.json (the source line cited data/b805_exercise_standing-b2a.json, data/b805_exercise_standing-b2b.json, data/b805_exercise_standing-b2c.json)
+  :359 data/b806_exercise_standing-b2b.json (the source line cited data/b805_exercise_standing-b2a.json, data/b805_exercise_standing-b2b.json, data/b805_exercise_standing-b2c.json)
+  :359 data/b806_exercise_standing-b2c.json (the source line cited data/b805_exercise_standing-b2a.json, data/b805_exercise_standing-b2b.json, data/b805_exercise_standing-b2c.json)
+  :360 data/b806_exercise_standing-b2d.json (the source line cited data/b805_exercise_standing-b2d.json, data/b805_exercise_standing-b3.json, data/b805_exercise_standing-c.json)
+  :360 data/b806_exercise_standing-b3.json (the source line cited data/b805_exercise_standing-b2d.json, data/b805_exercise_standing-b3.json, data/b805_exercise_standing-c.json)
+  :360 data/b806_exercise_standing-c.json (the source line cited data/b805_exercise_standing-b2d.json, data/b805_exercise_standing-b3.json, data/b805_exercise_standing-c.json)
+  :361 data/b806_faces_census_stepzero.txt (the source line cited data/b805_faces_census_stepzero.txt, data/b805_ferry.txt, data/b805_ferry_scan.txt, data/b805_findings.json)
+  :361 data/b806_findings.json (the source line cited data/b805_faces_census_stepzero.txt, data/b805_ferry.txt, data/b805_ferry_scan.txt, data/b805_findings.json)
+  :362 data/b806_guard_dry.json (the source line cited data/b805_guard_dry.json, data/b805_guard_dry.txt, data/b805_hook_control.txt, data/b805_hook_refusals.txt)
+  :362 data/b806_guard_dry.txt (the source line cited data/b805_guard_dry.json, data/b805_guard_dry.txt, data/b805_hook_control.txt, data/b805_hook_refusals.txt)
+  :363 data/b806_kernel_bases.json (the source line cited data/b805_kernel_bases.json, data/b805_kernels_face.json, data/b805_ledgers_c2.json, data/b805_ledgers_c2.txt)
+  :363 data/b806_kernels_face.json (the source line cited data/b805_kernel_bases.json, data/b805_kernels_face.json, data/b805_ledgers_c2.json, data/b805_ledgers_c2.txt)
+  :363 data/b806_ledgers_c2.json (the source line cited data/b805_kernel_bases.json, data/b805_kernels_face.json, data/b805_ledgers_c2.json, data/b805_ledgers_c2.txt)
+  :363 data/b806_ledgers_c2.txt (the source line cited data/b805_kernel_bases.json, data/b805_kernels_face.json, data/b805_ledgers_c2.json, data/b805_ledgers_c2.txt)
+  :364 data/b806_ledgers_c2i.json (the source line cited data/b805_ledgers_c2i.json, data/b805_ledgers_c2i.txt, data/b805_ledgers_c2s.json, data/b805_ledgers_c2s.txt)
+  :364 data/b806_ledgers_c2i.txt (the source line cited data/b805_ledgers_c2i.json, data/b805_ledgers_c2i.txt, data/b805_ledgers_c2s.json, data/b805_ledgers_c2s.txt)
+  :364 data/b806_ledgers_c2s.json (the source line cited data/b805_ledgers_c2i.json, data/b805_ledgers_c2i.txt, data/b805_ledgers_c2s.json, data/b805_ledgers_c2s.txt)
+  :364 data/b806_ledgers_c2s.txt (the source line cited data/b805_ledgers_c2i.json, data/b805_ledgers_c2i.txt, data/b805_ledgers_c2s.json, data/b805_ledgers_c2s.txt)
+  :365 data/b806_ledgers_c3.json (the source line cited data/b805_ledgers_c3.json, data/b805_ledgers_c3.txt, data/b805_ledgers_c4.json, data/b805_ledgers_c4.txt)
+  :365 data/b806_ledgers_c3.txt (the source line cited data/b805_ledgers_c3.json, data/b805_ledgers_c3.txt, data/b805_ledgers_c4.json, data/b805_ledgers_c4.txt)
+  :365 data/b806_ledgers_c4.json (the source line cited data/b805_ledgers_c3.json, data/b805_ledgers_c3.txt, data/b805_ledgers_c4.json, data/b805_ledgers_c4.txt)
+  :365 data/b806_ledgers_c4.txt (the source line cited data/b805_ledgers_c3.json, data/b805_ledgers_c3.txt, data/b805_ledgers_c4.json, data/b805_ledgers_c4.txt)
+  :366 data/b806_li_index.json (the source line cited data/b805_li_index.json, data/b805_li_index.txt, data/b805_lockgate.json, data/b805_lockgate_notes.txt)
+  :366 data/b806_li_index.txt (the source line cited data/b805_li_index.json, data/b805_li_index.txt, data/b805_lockgate.json, data/b805_lockgate_notes.txt)
+  :366 data/b806_lockgate.json (the source line cited data/b805_li_index.json, data/b805_li_index.txt, data/b805_lockgate.json, data/b805_lockgate_notes.txt)
+  :366 data/b806_lockgate_notes.txt (the source line cited data/b805_li_index.json, data/b805_li_index.txt, data/b805_lockgate.json, data/b805_lockgate_notes.txt)
+  :367 data/b806_lsr_prerun_act.json (the source line cited data/b805_lsr_prerun_act.json, data/b805_lsr_prerun_standing-a1.json, data/b805_lsr_prerun_standing-a2.json)
+  :367 data/b806_lsr_prerun_standing-a1.json (the source line cited data/b805_lsr_prerun_act.json, data/b805_lsr_prerun_standing-a1.json, data/b805_lsr_prerun_standing-a2.json)
+  :367 data/b806_lsr_prerun_standing-a2.json (the source line cited data/b805_lsr_prerun_act.json, data/b805_lsr_prerun_standing-a1.json, data/b805_lsr_prerun_standing-a2.json)
+  :368 data/b806_lsr_prerun_standing-b1.json (the source line cited data/b805_lsr_prerun_standing-b1.json, data/b805_lsr_prerun_standing-b2a.json, data/b805_lsr_prerun_standing-b2b.json)
+  :368 data/b806_lsr_prerun_standing-b2a.json (the source line cited data/b805_lsr_prerun_standing-b1.json, data/b805_lsr_prerun_standing-b2a.json, data/b805_lsr_prerun_standing-b2b.json)
+  :368 data/b806_lsr_prerun_standing-b2b.json (the source line cited data/b805_lsr_prerun_standing-b1.json, data/b805_lsr_prerun_standing-b2a.json, data/b805_lsr_prerun_standing-b2b.json)
+  :369 data/b806_lsr_prerun_standing-b2c.json (the source line cited data/b805_lsr_prerun_standing-b2c.json, data/b805_lsr_prerun_standing-b2d.json, data/b805_lsr_prerun_standing-b3.json)
+  :369 data/b806_lsr_prerun_standing-b2d.json (the source line cited data/b805_lsr_prerun_standing-b2c.json, data/b805_lsr_prerun_standing-b2d.json, data/b805_lsr_prerun_standing-b3.json)
+  :369 data/b806_lsr_prerun_standing-b3.json (the source line cited data/b805_lsr_prerun_standing-b2c.json, data/b805_lsr_prerun_standing-b2d.json, data/b805_lsr_prerun_standing-b3.json)
+  :370 data/b806_lsr_prerun_standing-c.json (the source line cited data/b805_lsr_prerun_standing-c.json, data/b805_misses.txt, data/b805_names.txt, data/b805_needle_calls.txt)
+  :370 data/b806_names.txt (the source line cited data/b805_lsr_prerun_standing-c.json, data/b805_misses.txt, data/b805_names.txt, data/b805_needle_calls.txt)
+  :370 data/b806_needle_calls.txt (the source line cited data/b805_lsr_prerun_standing-c.json, data/b805_misses.txt, data/b805_names.txt, data/b805_needle_calls.txt)
+  :371 data/b806_orders.txt (the source line cited data/b805_orders.txt, data/b805_pathrefusal.txt, data/b805_pins_stepzero.txt, data/b805_plan.txt)
+  :371 data/b806_pathrefusal.txt (the source line cited data/b805_orders.txt, data/b805_pathrefusal.txt, data/b805_pins_stepzero.txt, data/b805_plan.txt)
+  :371 data/b806_pins_stepzero.txt (the source line cited data/b805_orders.txt, data/b805_pathrefusal.txt, data/b805_pins_stepzero.txt, data/b805_plan.txt)
+  :371 data/b806_plan.txt (the source line cited data/b805_orders.txt, data/b805_pathrefusal.txt, data/b805_pins_stepzero.txt, data/b805_plan.txt)
+  :372 data/b806_prelock.txt (the source line cited data/b805_prelock.txt, data/b805_prevdry_act.json, data/b805_prevdry_standing-a1.json)
+  :372 data/b806_prevdry_act.json (the source line cited data/b805_prelock.txt, data/b805_prevdry_act.json, data/b805_prevdry_standing-a1.json)
+  :372 data/b806_prevdry_standing-a1.json (the source line cited data/b805_prelock.txt, data/b805_prevdry_act.json, data/b805_prevdry_standing-a1.json)
+  :373 data/b806_prevdry_standing-a2.json (the source line cited data/b805_prevdry_standing-a2.json, data/b805_prevdry_standing-b1.json, data/b805_prevdry_standing-b3.json)
+  :373 data/b806_prevdry_standing-b1.json (the source line cited data/b805_prevdry_standing-a2.json, data/b805_prevdry_standing-b1.json, data/b805_prevdry_standing-b3.json)
+  :373 data/b806_prevdry_standing-b3.json (the source line cited data/b805_prevdry_standing-a2.json, data/b805_prevdry_standing-b1.json, data/b805_prevdry_standing-b3.json)
+  :374 data/b806_prevdry_standing-c.json (the source line cited data/b805_prevdry_standing-c.json, data/b805_prevrun_act.json, data/b805_prevrun_act.txt)
+  :374 data/b806_prevrun_act.json (the source line cited data/b805_prevdry_standing-c.json, data/b805_prevrun_act.json, data/b805_prevrun_act.txt)
+  :374 data/b806_prevrun_act.txt (the source line cited data/b805_prevdry_standing-c.json, data/b805_prevrun_act.json, data/b805_prevrun_act.txt)
+  :375 data/b806_prevrun_exercise_act.json (the source line cited data/b805_prevrun_exercise_act.json, data/b805_prevrun_exercise_standing-a1.json)
+  :375 data/b806_prevrun_exercise_standing-a1.json (the source line cited data/b805_prevrun_exercise_act.json, data/b805_prevrun_exercise_standing-a1.json)
+  :376 data/b806_prevrun_exercise_standing-a2.json (the source line cited data/b805_prevrun_exercise_standing-a2.json, data/b805_prevrun_exercise_standing-b1.json)
+  :376 data/b806_prevrun_exercise_standing-b1.json (the source line cited data/b805_prevrun_exercise_standing-a2.json, data/b805_prevrun_exercise_standing-b1.json)
+  :377 data/b806_prevrun_exercise_standing-b2a.json (the source line cited data/b805_prevrun_exercise_standing-b2a.json, data/b805_prevrun_exercise_standing-b2b.json)
+  :377 data/b806_prevrun_exercise_standing-b2b.json (the source line cited data/b805_prevrun_exercise_standing-b2a.json, data/b805_prevrun_exercise_standing-b2b.json)
+  :378 data/b806_prevrun_exercise_standing-b2c.json (the source line cited data/b805_prevrun_exercise_standing-b2c.json, data/b805_prevrun_exercise_standing-b2d.json)
+  :378 data/b806_prevrun_exercise_standing-b2d.json (the source line cited data/b805_prevrun_exercise_standing-b2c.json, data/b805_prevrun_exercise_standing-b2d.json)
+  :379 data/b806_prevrun_exercise_standing-b3.json (the source line cited data/b805_prevrun_exercise_standing-b3.json, data/b805_prevrun_exercise_standing-c.json)
+  :379 data/b806_prevrun_exercise_standing-c.json (the source line cited data/b805_prevrun_exercise_standing-b3.json, data/b805_prevrun_exercise_standing-c.json)
+  :380 data/b806_prevrun_standing-a1.json (the source line cited data/b805_prevrun_standing-a1.json, data/b805_prevrun_standing-a1.txt, data/b805_prevrun_standing-a2.json)
+  :380 data/b806_prevrun_standing-a1.txt (the source line cited data/b805_prevrun_standing-a1.json, data/b805_prevrun_standing-a1.txt, data/b805_prevrun_standing-a2.json)
+  :380 data/b806_prevrun_standing-a2.json (the source line cited data/b805_prevrun_standing-a1.json, data/b805_prevrun_standing-a1.txt, data/b805_prevrun_standing-a2.json)
+  :381 data/b806_prevrun_standing-a2.txt (the source line cited data/b805_prevrun_standing-a2.txt, data/b805_prevrun_standing-b1.json, data/b805_prevrun_standing-b1.txt)
+  :381 data/b806_prevrun_standing-b1.json (the source line cited data/b805_prevrun_standing-a2.txt, data/b805_prevrun_standing-b1.json, data/b805_prevrun_standing-b1.txt)
+  :381 data/b806_prevrun_standing-b1.txt (the source line cited data/b805_prevrun_standing-a2.txt, data/b805_prevrun_standing-b1.json, data/b805_prevrun_standing-b1.txt)
+  :382 data/b806_prevrun_standing-b2a.json (the source line cited data/b805_prevrun_standing-b2a.json, data/b805_prevrun_standing-b2a.txt, data/b805_prevrun_standing-b2b.json)
+  :382 data/b806_prevrun_standing-b2a.txt (the source line cited data/b805_prevrun_standing-b2a.json, data/b805_prevrun_standing-b2a.txt, data/b805_prevrun_standing-b2b.json)
+  :382 data/b806_prevrun_standing-b2b.json (the source line cited data/b805_prevrun_standing-b2a.json, data/b805_prevrun_standing-b2a.txt, data/b805_prevrun_standing-b2b.json)
+  :383 data/b806_prevrun_standing-b2b.txt (the source line cited data/b805_prevrun_standing-b2b.txt, data/b805_prevrun_standing-b2c.json, data/b805_prevrun_standing-b2c.txt)
+  :383 data/b806_prevrun_standing-b2c.json (the source line cited data/b805_prevrun_standing-b2b.txt, data/b805_prevrun_standing-b2c.json, data/b805_prevrun_standing-b2c.txt)
+  :383 data/b806_prevrun_standing-b2c.txt (the source line cited data/b805_prevrun_standing-b2b.txt, data/b805_prevrun_standing-b2c.json, data/b805_prevrun_standing-b2c.txt)
+  :384 data/b806_prevrun_standing-b2d.json (the source line cited data/b805_prevrun_standing-b2d.json, data/b805_prevrun_standing-b2d.txt, data/b805_prevrun_standing-b3.json)
+  :384 data/b806_prevrun_standing-b2d.txt (the source line cited data/b805_prevrun_standing-b2d.json, data/b805_prevrun_standing-b2d.txt, data/b805_prevrun_standing-b3.json)
+  :384 data/b806_prevrun_standing-b3.json (the source line cited data/b805_prevrun_standing-b2d.json, data/b805_prevrun_standing-b2d.txt, data/b805_prevrun_standing-b3.json)
+  :385 data/b806_prevrun_standing-b3.txt (the source line cited data/b805_prevrun_standing-b3.txt, data/b805_prevrun_standing-c.json, data/b805_prevrun_standing-c.txt)
+  :385 data/b806_prevrun_standing-c.json (the source line cited data/b805_prevrun_standing-b3.txt, data/b805_prevrun_standing-c.json, data/b805_prevrun_standing-c.txt)
+  :385 data/b806_prevrun_standing-c.txt (the source line cited data/b805_prevrun_standing-b3.txt, data/b805_prevrun_standing-c.json, data/b805_prevrun_standing-c.txt)
+  :386 data/b806_put_2.json (the source line cited data/b805_price.json, data/b805_price.txt, data/b805_put_1.json, data/b805_put_2.json, data/b805_put_3.json)
+  :386 data/b806_put_3.json (the source line cited data/b805_price.json, data/b805_price.txt, data/b805_put_1.json, data/b805_put_2.json, data/b805_put_3.json)
+  :387 data/b806_put_4.json (the source line cited data/b805_put_4.json, data/b805_put_5.json, data/b805_question.json, data/b805_readfirst.txt)
+  :387 data/b806_put_5.json (the source line cited data/b805_put_4.json, data/b805_put_5.json, data/b805_question.json, data/b805_readfirst.txt)
+  :387 data/b806_question.json (the source line cited data/b805_put_4.json, data/b805_put_5.json, data/b805_question.json, data/b805_readfirst.txt)
+  :388 data/b806_recut_inputs.json (the source line cited data/b805_readfirst_rows.json, data/b805_recut_inputs.json, data/b805_recut_inputs.txt, data/b805_reg_gate.txt)
+  :388 data/b806_recut_inputs.txt (the source line cited data/b805_readfirst_rows.json, data/b805_recut_inputs.json, data/b805_recut_inputs.txt, data/b805_reg_gate.txt)
+  :388 data/b806_reg_gate.txt (the source line cited data/b805_readfirst_rows.json, data/b805_recut_inputs.json, data/b805_recut_inputs.txt, data/b805_reg_gate.txt)
+  :389 data/b806_reg_termscan.txt (the source line cited data/b805_reg_termscan.txt, data/b805_registration_2026-11-26.txt, data/b805_regspec_run.txt)
+  :389 data/b806_registration_2026-11-26.txt (the source line cited data/b805_reg_termscan.txt, data/b805_registration_2026-11-26.txt, data/b805_regspec_run.txt)
+  :389 data/b806_regspec_run.txt (the source line cited data/b805_reg_termscan.txt, data/b805_registration_2026-11-26.txt, data/b805_regspec_run.txt)
+  :390 data/b806_repair_controls.txt (the source line cited data/b805_repair_controls.txt, data/b805_repairs.txt, data/b805_report.json, data/b805_report.txt)
+  :390 data/b806_repairs.txt (the source line cited data/b805_repair_controls.txt, data/b805_repairs.txt, data/b805_report.json, data/b805_report.txt)
+  :390 data/b806_report.json (the source line cited data/b805_repair_controls.txt, data/b805_repairs.txt, data/b805_report.json, data/b805_report.txt)
+  :390 data/b806_report.txt (the source line cited data/b805_repair_controls.txt, data/b805_repairs.txt, data/b805_report.json, data/b805_report.txt)
+  :391 data/b806_report_dry.txt (the source line cited data/b805_report_dry.txt, data/b805_reproduce.json, data/b805_reproduce.txt, data/b805_root_banks_dry.json)
+  :391 data/b806_reproduce.json (the source line cited data/b805_report_dry.txt, data/b805_reproduce.json, data/b805_reproduce.txt, data/b805_root_banks_dry.json)
+  :391 data/b806_reproduce.txt (the source line cited data/b805_report_dry.txt, data/b805_reproduce.json, data/b805_reproduce.txt, data/b805_root_banks_dry.json)
+  :391 data/b806_root_banks_dry.json (the source line cited data/b805_report_dry.txt, data/b805_reproduce.json, data/b805_reproduce.txt, data/b805_root_banks_dry.json)
+  :392 data/b806_root_banks_dry.txt (the source line cited data/b805_root_banks_dry.txt, data/b805_root_banks_parts.json, data/b805_rootprompt_remote.json)
+  :392 data/b806_rootprompt_remote.json (the source line cited data/b805_root_banks_dry.txt, data/b805_root_banks_parts.json, data/b805_rootprompt_remote.json)
+  :393 data/b806_rowgen_stepzero.txt (the source line cited data/b805_rowgen_stepzero.txt, data/b805_satisfiable.json, data/b805_scores.json, data/b805_scores_dry.txt)
+  :393 data/b806_satisfiable.json (the source line cited data/b805_rowgen_stepzero.txt, data/b805_satisfiable.json, data/b805_scores.json, data/b805_scores_dry.txt)
+  :393 data/b806_scores.json (the source line cited data/b805_rowgen_stepzero.txt, data/b805_satisfiable.json, data/b805_scores.json, data/b805_scores_dry.txt)
+  :393 data/b806_scores_dry.txt (the source line cited data/b805_rowgen_stepzero.txt, data/b805_satisfiable.json, data/b805_scores.json, data/b805_scores_dry.txt)
+  :394 data/b806_seal_hashes.json (the source line cited data/b805_seal_hashes.json, data/b805_sitting_agenda.json, data/b805_sitting_agenda.txt, data/b805_standing_dry.txt)
+  :394 data/b806_sitting_agenda.json (the source line cited data/b805_seal_hashes.json, data/b805_sitting_agenda.json, data/b805_sitting_agenda.txt, data/b805_standing_dry.txt)
+  :394 data/b806_sitting_agenda.txt (the source line cited data/b805_seal_hashes.json, data/b805_sitting_agenda.json, data/b805_sitting_agenda.txt, data/b805_standing_dry.txt)
+  :394 data/b806_standing_dry.txt (the source line cited data/b805_seal_hashes.json, data/b805_sitting_agenda.json, data/b805_sitting_agenda.txt, data/b805_standing_dry.txt)
+  :395 data/b806_standing_figures.json (the source line cited data/b805_standing_figures.json, data/b805_standing_figures.txt, data/b805_steps.json, data/b805_stepzero.txt)
+  :395 data/b806_standing_figures.txt (the source line cited data/b805_standing_figures.json, data/b805_standing_figures.txt, data/b805_steps.json, data/b805_stepzero.txt)
+  :396 data/b806_table_final.json (the source line cited data/b805_table_final.json, data/b805_table_final.txt, data/b805_targets_1b413384.json, data/b805_targets_5e1c7b72.json)
+  :396 data/b806_table_final.txt (the source line cited data/b805_table_final.json, data/b805_table_final.txt, data/b805_targets_1b413384.json, data/b805_targets_5e1c7b72.json)
+  :396 data/b806_targets_1b413384.json (the source line cited data/b805_table_final.json, data/b805_table_final.txt, data/b805_targets_1b413384.json, data/b805_targets_5e1c7b72.json)
+  :396 data/b806_targets_5e1c7b72.json (the source line cited data/b805_table_final.json, data/b805_table_final.txt, data/b805_targets_1b413384.json, data/b805_targets_5e1c7b72.json)
+  :397 data/b806_targets_97d7285b.json (the source line cited data/b805_targets_97d7285b.json, data/b805_targets_b34fdb2e.json, data/b805_targets_c8913190.json)
+  :397 data/b806_targets_b34fdb2e.json (the source line cited data/b805_targets_97d7285b.json, data/b805_targets_b34fdb2e.json, data/b805_targets_c8913190.json)
+  :397 data/b806_targets_c8913190.json (the source line cited data/b805_targets_97d7285b.json, data/b805_targets_b34fdb2e.json, data/b805_targets_c8913190.json)
+  :398 data/b806_targets_cc2f3ba8.json (the source line cited data/b805_targets_cc2f3ba8.json, data/b805_touch.txt, data/b805_wlist.json)
+  :398 data/b806_touch.txt (the source line cited data/b805_targets_cc2f3ba8.json, data/b805_touch.txt, data/b805_wlist.json)
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b806_worklist.py
+  +++ tools/b807_worklist.py
+  @@ -2,1 +2,1 @@
+  -"""b806_worklist.py -- THE ACT'S DATA, UNDER (R416). ### DATA AND READ-ONLY HELPERS ONLY; NOTHING HERE WRITES.
+  +"""b807_worklist.py -- THE ACT'S DATA, UNDER (R417). ### DATA AND READ-ONLY HELPERS ONLY; NOTHING HERE WRITES.
+  @@ -4,1 +4,1 @@
+  -### ### b806: LANE TWO, ACT TWO HUNDRED AND THIRTY-THREE, A PAPERS ACT AFTER TWO TIERS OF THE FAMILY'S BUILD: THREE EDITIONS BY
+  +### ### b807: LANE TWO, ACT TWO HUNDRED AND THIRTY-THREE, A PAPERS ACT AFTER TWO TIERS OF THE FAMILY'S BUILD: THREE EDITIONS BY
+  @@ -8,1 +8,1 @@
+  -### AND [L2], THE DATED LINES OF ERRATA AND THE REGISTRY ROWS ((9)). b805 at its weight and the corrigendum (em) ((1)); the act's
+  +### AND [L2], THE DATED LINES OF ERRATA AND THE REGISTRY ROWS ((9)). b806 at its weight and the corrigendum (em) ((1)); the act's
+  @@ -18,2 +18,2 @@
+  -### Carried by diff from b805_worklist.py by the standing carry template (data/b806_carry_worklist.txt, which holds no folder of the
+  -### profile, b805's SP line being a reader at import, and so is committed with step zero's banks); its stage one set at step zero with
+  +### Carried by diff from b806_worklist.py by the standing carry template (data/b807_carry_worklist.txt, which holds no folder of the
+  +### profile, b806's SP line being a reader at import, and so is committed with step zero's banks); its stage one set at step zero with
+  @@ -21,1 +21,1 @@
+  -### form); later stages by the seat's scripts and the Edit tool. (R416) was delivered in session 8cec01ca as three files by the
+  +### form); later stages by the seat's scripts and the Edit tool. (R417) was delivered in session 8cec01ca as three files by the
+  @@ -25,2 +25,2 @@
+  -### digest; part 1 and the dating of the act's date, 2026-12-13, banked byte for byte. The act runs in that session, the one b805
+  -### ran and closed in; one seat; the model unchanged. b805 closed at relay f3a6f4cd and PLACE-papers 4fb281fd, each equal to its
+  +### digest; part 1 and the dating of the act's date, 2026-12-13, banked byte for byte. The act runs in that session, the one b806
+  +### ran and closed in; one seat; the model unchanged. b806 closed at relay f3a6f4cd and PLACE-papers 4fb281fd, each equal to its
+  @@ -88,0 +88,1 @@
+  +from standing.carry import Carried as _Carried   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one values below refuse on use until written
+  @@ -93,9 +94,9 @@
+  -PRE_PP = '4fb281fd4382e6b0cbbcaeccac1892717407441f'    # ### PLACE-papers HEAD before the act's own commits: b805's last papers commit (the order's line at OPEN_TRAILS :20940), equal to origin/main at step zero
+  -PRE_RELAY = 'f3a6f4cda2c674697ae153740417b58d9ed19768'  # ### relay main before the act's own commits: b805's closing step row, pushed, equal to its remote; the relay's HEAD one commit ahead at 8e42c2ab, b805's leftovers committed at b806's step zero by (R416)(1) before any bank of b806
+  -PRE_PP_REMOTE_AT_START = '4fb281f'       # ### PLACE-papers origin/main at the act's start, read from the tracking ref (no remote read at step zero), equal to local
+  -PRE_RELAY_REMOTE_AT_START = 'f3a6f4cd'   # ### relay origin/main at the act's start, read from the tracking ref, one commit behind local (8e42c2ab, (R416)(1))
+  -B718_RELAY_HEAD = 'f3a6f4c'  # ### the names kept for the carried readers: the previous act's last relay head (b805's closing step row)
+  -B718_PP_HEAD = '4fb281f'     # ### the previous act's last PLACE-papers head (b805's order line)
+  -DATE = '2026-12-13'   # ### the act's date by the keys tool (the host clock's UTC date at its run), the dating of part 2 banked ((R416) PATHS); data/act_current.json's date the same
+  -SESSION_ID = '8cec01ca-ae9c-410a-b3c3-7c6dfb99b003'   # ### the transcript the ruling stands in: the author's word at line 47451 (2026-12-13T17:40:59Z) naming the three files of (R416) by their sizes and the openings of their sha256 (part 1, the ruling with its ferry and its texts, 31,400 bytes, 1527f89f540fdbd3; part 2, the keys, dated 2026-12-13, 52,662 bytes, 239858f13daafd69, and dated 2026-12-14, 52,662 bytes, ae944c5498b0fdfb, the act taking the one whose date is its own) and beginning the act; each found once where the author's fetches land at its size and full digest (no folder printed), copied to the seat's scratchpad and part 1 and the dating of 2026-12-13 banked byte for byte; the session b805 ran and closed in (relay f3a6f4cd, 2026-12-13T17:35Z), so no change of session; one seat, the model claude-opus-5-5 unchanged
+  -SP = __import__('os').path.join(__import__('tempfile').gettempdir(), 'claude', '0fa2f3b7e932577a', '8cec01ca-ae9c-410a-b3c3-7c6dfb99b003', 'scratchpad').replace(chr(92), '/')   # ### the seat's scratchpad as the harness names it (session 8cec01ca, where (R416) was delivered and this act runs, as b805 did), read at import from the host's temporary folder: b806 step zero (scratch wl806.py), written in the reader form, so that no folder of the profile is typed in this act's tool ((R416)(15), N4)
+  +PRE_PP = _Carried('b807`s PRE_PP')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  +PRE_RELAY = _Carried('b807`s PRE_RELAY')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  +PRE_PP_REMOTE_AT_START = _Carried('b807`s PRE_PP_REMOTE_AT_START')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  +PRE_RELAY_REMOTE_AT_START = _Carried('b807`s PRE_RELAY_REMOTE_AT_START')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  +B718_RELAY_HEAD = _Carried('b807`s B718_RELAY_HEAD')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  +B718_PP_HEAD = _Carried('b807`s B718_PP_HEAD')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  +DATE = _Carried('b807`s DATE')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  +SESSION_ID = _Carried('b807`s SESSION_ID')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  +SP = _Carried('b807`s SP')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  @@ -103,2 +104,2 @@
+  -ANCHOR = "The author's word for act b806, ruling (R416)."   # ### the act's capture anchor, as data/act_current.json: the opening of the author's word naming (R416) as files at transcript line 47451 (2026-12-13T17:40:59Z) of session 8cec01ca, the standing file-delivery form (b774's)
+  -RULING_ANCHOR = 'RULING (R416) BEGIN'    # ### the ruling's BEGIN line, the citation tool's ferry source
+  +ANCHOR = "The author's word for act b807, ruling (R417)."   # ### the act's capture anchor, as data/act_current.json: the opening of the author's word naming (R416) as files at transcript line 47451 (2026-12-13T17:40:59Z) of session 8cec01ca, the standing file-delivery form (b774's)
+  +RULING_ANCHOR = 'RULING (R417) BEGIN'    # ### the ruling's BEGIN line, the citation tool's ferry source
+  @@ -106,3 +107,3 @@
+  -SESSIONS_AFTER = ()   # ### none at step zero: a new session after a stop is named here by (R403)(2)(ae) as (R416)(2) keeps it, as b788 named its own
+  -PREV_SESSION = '8cec01ca-ae9c-410a-b3c3-7c6dfb99b003'   # ### b805's SESSION_ID: (R415) delivered in session 8cec01ca at line 43948 (2026-12-13T15:23:30Z) and the act run there to its closing (relay f3a6f4cd, 2026-12-13T17:35Z); (R416) delivered in the same session at line 47451
+  -PREV_ANCHOR = "The author's word for act b805, ruling (R415)."   # ### b805's anchor as its data/act_current.json held it (the author's word at line 43948 of session 8cec01ca, 2026-12-13T15:23:30Z); G-EDIT-ROUTE's window from b805's delivery to (R416)'s anchor, the author's word at line 47451 of the same session
+  +SESSIONS_AFTER = _Carried('b807`s SESSIONS_AFTER')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  +PREV_SESSION = _Carried('b807`s PREV_SESSION')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  +PREV_ANCHOR = _Carried('b807`s PREV_ANCHOR')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  @@ -113,1 +114,1 @@
+  -CITATION_BANK = 'b806_citation_check.txt'
+  +CITATION_BANK = 'b807_citation_check.txt'
+  @@ -116,3 +117,3 @@
+  -B711_ENTRY = 16786          # ### FINDINGS: the last entry head, b785's (PLACE-papers 9181c8c); b786 to b805 record closes wrote none, b800's five paragraphs the file's last (:16834 to :16842 at 4fb281fd)
+  -B711_WEIGHT = None          # ### FINDINGS: no weight line of b805's own; b805 at its weight stands in this act's banks ((R416)(1))
+  -B711_CORRIGENDUM = 16792    # ### FINDINGS: the last corrigendum paragraph within an entry, b785's for b784 at :16792
+  +B711_ENTRY = _Carried('b807`s B711_ENTRY')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  +B711_WEIGHT = _Carried('b807`s B711_WEIGHT')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  +B711_CORRIGENDUM = _Carried('b807`s B711_CORRIGENDUM')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  @@ -120,3 +121,3 @@
+  -B711_TRAIL = 20719          # ### OPEN_TRAILS: the last trail record, b785's (PLACE-papers 6b77fa5); b786 to b805 wrote none, their lines after it to :20940, b800's line at :20926, b803's [L1] to [L3] at :20932, :20934, :20936, b804's order line at :20938 and b805's at :20940 (OPEN_TRAILS at 4fb281fd)
+  -B711_FACE = 'data/b785_registration_2026-12-07.txt'   # ### the last face, b785's (tracked, locked at relay e85bb0f8); b786 to b805 record closes with none; (R416)(2) orders a record close in the words of (R390)(2)
+  -MIRROR_ZIP = (lambda _a, _p: next(_a.literal_eval(_n.value) for _n in _a.parse(open(_p, encoding='utf-8').read()).body if isinstance(_n, _a.Assign) and getattr(_n.targets[0], 'id', '') == 'MIRROR_ZIP'))(__import__('ast'), __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), 'b776_worklist.py'))   # ### the last export, b773's (its step [23], CLEAN, the root line in, 5,255,364 bytes, sha256 ad68bd62); b774 to b805 made none, the mirror moved to the deposit act by the author's word of 2026-12-01 and by (R396)(2)(a), standing at b806 by (R416)(2); read not written. b784 to b806 step zero: read at import from b776's worklist by its ast, where the value stands as a literal, so that no folder of the host is typed in this tool ((R416)(15))
+  +B711_TRAIL = _Carried('b807`s B711_TRAIL')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  +B711_FACE = _Carried('b807`s B711_FACE')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  +MIRROR_ZIP = _Carried('b807`s MIRROR_ZIP')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  @@ -129,3 +130,3 @@
+  -TRAIL_ORDERS = 20739        # ### OPEN_TRAILS: the last open-orders line, b785's in its trail record
+  -TRAIL_RESOLVED = 20774      # ### OPEN_TRAILS: b785's items for the author's strike, the last in a trail
+  -TRAIL_RETIRED = 20751       # ### OPEN_TRAILS: b785's count line of the author's prompts, the last in a trail
+  +TRAIL_ORDERS = _Carried('b807`s TRAIL_ORDERS')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  +TRAIL_RESOLVED = _Carried('b807`s TRAIL_RESOLVED')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  +TRAIL_RETIRED = _Carried('b807`s TRAIL_RETIRED')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  @@ -283,1 +284,1 @@
+  -SECTION_BANK = 'data/b770_ledgers_c4.txt'      # ### the last ledgers bank of the rulings tool's group form, b770's (b771 to b805 wrote none in that form), read not written
+  +SECTION_BANK = _Carried('b807`s SECTION_BANK')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  @@ -289,1 +290,1 @@
+  -RULES_747 = 'data/b806_rules.txt'                     # ### (R364)(3): the seat's reading of the corrigendum's repairs, each for the author's strike
+  +RULES_747 = 'data/b807_rules.txt'                     # ### (R364)(3): the seat's reading of the corrigendum's repairs, each for the author's strike
+  @@ -314,1 +315,1 @@
+  -COMPUTE_BANKS = ('data/b806_corrigendum.txt', 'data/b806_price.txt', 'data/b806_address_scan.txt')   # ### b806 computes nothing ((R416)'s block: NO LEAN, NO COMPUTATION; (15)); b803's three, a papers act with no computation
+  +COMPUTE_BANKS = _Carried('b807`s COMPUTE_BANKS')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  @@ -319,1 +320,1 @@
+  -              'data/b729_read_calls.txt', 'data/b730_read_calls.txt', 'data/b805_read_calls.txt', 'data/b806_read_calls.txt')
+  +              'data/b729_read_calls.txt', 'data/b730_read_calls.txt', 'data/b806_read_calls.txt', 'data/b807_read_calls.txt')
+  @@ -326,1 +327,1 @@
+  -CHAIN_HALVES = (('b624', 'b658'), ('b659', 'b806'))
+  +CHAIN_HALVES = (('b624', 'b658'), ('b659', 'b807'))
+  @@ -341,57 +342,57 @@
+  -    'data/b805_address_scan.txt', 'data/b805_address_scan_commits.txt', 'data/b805_address_scan_postlock.txt',
+  -    'data/b805_amendments.json', 'data/b805_arm_seconds.json', 'data/b805_arm_seconds.txt', 'data/b805_arm_seconds_act.json',
+  -    'data/b805_arm_seconds_standing-a1.json', 'data/b805_arm_seconds_standing-a2.json', 'data/b805_arm_seconds_standing-b1.json',
+  -    'data/b805_arm_seconds_standing-b2a.json', 'data/b805_arm_seconds_standing-b2b.json', 'data/b805_arm_seconds_standing-b2c.json',
+  -    'data/b805_arm_seconds_standing-b2d.json', 'data/b805_arm_seconds_standing-b3.json', 'data/b805_arm_seconds_standing-c.json',
+  -    'data/b805_arms_prerun.txt', 'data/b805_arms_prerun_act.txt', 'data/b805_arms_prerun_standing-a1.txt',
+  -    'data/b805_arms_prerun_standing-a2.txt', 'data/b805_arms_prerun_standing-b1.txt', 'data/b805_arms_prerun_standing-b2a.txt',
+  -    'data/b805_arms_prerun_standing-b2b.txt', 'data/b805_arms_prerun_standing-b2c.txt', 'data/b805_arms_prerun_standing-b2d.txt',
+  -    'data/b805_arms_prerun_standing-b3.txt', 'data/b805_arms_prerun_standing-c.txt', 'data/b805_author_answers.json',
+  -    'data/b805_author_answers.txt', 'data/b805_author_words_preseal.txt', 'data/b805_bank_hashes.json', 'data/b805_carry_acts.txt',
+  -    'data/b805_carry_address_scan.txt', 'data/b805_carry_carry.txt', 'data/b805_carry_face.txt', 'data/b805_carry_lockgate.txt',
+  -    'data/b805_carry_prepaths.txt', 'data/b805_carry_worklist.txt', 'data/b805_ceiling.txt', 'data/b805_census_stepzero.txt',
+  -    'data/b805_citation_check.json', 'data/b805_citation_check.txt', 'data/b805_close_dry.txt', 'data/b805_closing_dry.txt',
+  -    'data/b805_commands.json', 'data/b805_commands.txt', 'data/b805_controls.txt', 'data/b805_controls_control.txt',
+  -    'data/b805_corrigendum.json', 'data/b805_corrigendum.txt', 'data/b805_corrigendum_landing.json', 'data/b805_defects.txt',
+  -    'data/b805_dispatch_rows.json', 'data/b805_events.txt', 'data/b805_events_postseal.txt', 'data/b805_exercise_act.json',
+  -    'data/b805_exercise_standing-a1.json', 'data/b805_exercise_standing-a2.json', 'data/b805_exercise_standing-b1.json',
+  -    'data/b805_exercise_standing-b2a.json', 'data/b805_exercise_standing-b2b.json', 'data/b805_exercise_standing-b2c.json',
+  -    'data/b805_exercise_standing-b2d.json', 'data/b805_exercise_standing-b3.json', 'data/b805_exercise_standing-c.json',
+  -    'data/b805_faces_census_stepzero.txt', 'data/b805_ferry.txt', 'data/b805_ferry_scan.txt', 'data/b805_findings.json',
+  -    'data/b805_guard_dry.json', 'data/b805_guard_dry.txt', 'data/b805_hook_control.txt', 'data/b805_hook_refusals.txt',
+  -    'data/b805_kernel_bases.json', 'data/b805_kernels_face.json', 'data/b805_ledgers_c2.json', 'data/b805_ledgers_c2.txt',
+  -    'data/b805_ledgers_c2i.json', 'data/b805_ledgers_c2i.txt', 'data/b805_ledgers_c2s.json', 'data/b805_ledgers_c2s.txt',
+  -    'data/b805_ledgers_c3.json', 'data/b805_ledgers_c3.txt', 'data/b805_ledgers_c4.json', 'data/b805_ledgers_c4.txt',
+  -    'data/b805_li_index.json', 'data/b805_li_index.txt', 'data/b805_lockgate.json', 'data/b805_lockgate_notes.txt',
+  -    'data/b805_lsr_prerun_act.json', 'data/b805_lsr_prerun_standing-a1.json', 'data/b805_lsr_prerun_standing-a2.json',
+  -    'data/b805_lsr_prerun_standing-b1.json', 'data/b805_lsr_prerun_standing-b2a.json', 'data/b805_lsr_prerun_standing-b2b.json',
+  -    'data/b805_lsr_prerun_standing-b2c.json', 'data/b805_lsr_prerun_standing-b2d.json', 'data/b805_lsr_prerun_standing-b3.json',
+  -    'data/b805_lsr_prerun_standing-c.json', 'data/b805_misses.txt', 'data/b805_names.txt', 'data/b805_needle_calls.txt',
+  -    'data/b805_orders.txt', 'data/b805_pathrefusal.txt', 'data/b805_pins_stepzero.txt', 'data/b805_plan.txt',
+  -    'data/b805_prelock.txt', 'data/b805_prevdry_act.json', 'data/b805_prevdry_standing-a1.json',
+  -    'data/b805_prevdry_standing-a2.json', 'data/b805_prevdry_standing-b1.json', 'data/b805_prevdry_standing-b3.json',
+  -    'data/b805_prevdry_standing-c.json', 'data/b805_prevrun_act.json', 'data/b805_prevrun_act.txt',
+  -    'data/b805_prevrun_exercise_act.json', 'data/b805_prevrun_exercise_standing-a1.json',
+  -    'data/b805_prevrun_exercise_standing-a2.json', 'data/b805_prevrun_exercise_standing-b1.json',
+  -    'data/b805_prevrun_exercise_standing-b2a.json', 'data/b805_prevrun_exercise_standing-b2b.json',
+  -    'data/b805_prevrun_exercise_standing-b2c.json', 'data/b805_prevrun_exercise_standing-b2d.json',
+  -    'data/b805_prevrun_exercise_standing-b3.json', 'data/b805_prevrun_exercise_standing-c.json',
+  -    'data/b805_prevrun_standing-a1.json', 'data/b805_prevrun_standing-a1.txt', 'data/b805_prevrun_standing-a2.json',
+  -    'data/b805_prevrun_standing-a2.txt', 'data/b805_prevrun_standing-b1.json', 'data/b805_prevrun_standing-b1.txt',
+  -    'data/b805_prevrun_standing-b2a.json', 'data/b805_prevrun_standing-b2a.txt', 'data/b805_prevrun_standing-b2b.json',
+  -    'data/b805_prevrun_standing-b2b.txt', 'data/b805_prevrun_standing-b2c.json', 'data/b805_prevrun_standing-b2c.txt',
+  -    'data/b805_prevrun_standing-b2d.json', 'data/b805_prevrun_standing-b2d.txt', 'data/b805_prevrun_standing-b3.json',
+  -    'data/b805_prevrun_standing-b3.txt', 'data/b805_prevrun_standing-c.json', 'data/b805_prevrun_standing-c.txt',
+  -    'data/b805_price.json', 'data/b805_price.txt', 'data/b805_put_1.json', 'data/b805_put_2.json', 'data/b805_put_3.json',
+  -    'data/b805_put_4.json', 'data/b805_put_5.json', 'data/b805_question.json', 'data/b805_readfirst.txt',
+  -    'data/b805_readfirst_rows.json', 'data/b805_recut_inputs.json', 'data/b805_recut_inputs.txt', 'data/b805_reg_gate.txt',
+  -    'data/b805_reg_termscan.txt', 'data/b805_registration_2026-11-26.txt', 'data/b805_regspec_run.txt',
+  -    'data/b805_repair_controls.txt', 'data/b805_repairs.txt', 'data/b805_report.json', 'data/b805_report.txt',
+  -    'data/b805_report_dry.txt', 'data/b805_reproduce.json', 'data/b805_reproduce.txt', 'data/b805_root_banks_dry.json',
+  -    'data/b805_root_banks_dry.txt', 'data/b805_root_banks_parts.json', 'data/b805_rootprompt_remote.json',
+  -    'data/b805_rowgen_stepzero.txt', 'data/b805_satisfiable.json', 'data/b805_scores.json', 'data/b805_scores_dry.txt',
+  -    'data/b805_seal_hashes.json', 'data/b805_sitting_agenda.json', 'data/b805_sitting_agenda.txt', 'data/b805_standing_dry.txt',
+  -    'data/b805_standing_figures.json', 'data/b805_standing_figures.txt', 'data/b805_steps.json', 'data/b805_stepzero.txt',
+  -    'data/b805_table_final.json', 'data/b805_table_final.txt', 'data/b805_targets_1b413384.json', 'data/b805_targets_5e1c7b72.json',
+  -    'data/b805_targets_97d7285b.json', 'data/b805_targets_b34fdb2e.json', 'data/b805_targets_c8913190.json',
+  -    'data/b805_targets_cc2f3ba8.json', 'data/b805_touch.txt', 'data/b805_wlist.json')
+  +    'data/b806_address_scan.txt', 'data/b806_address_scan_commits.txt', 'data/b806_address_scan_postlock.txt',
+  +    'data/b806_amendments.json', 'data/b806_arm_seconds.json', 'data/b806_arm_seconds.txt', 'data/b806_arm_seconds_act.json',
+  +    'data/b806_arm_seconds_standing-a1.json', 'data/b806_arm_seconds_standing-a2.json', 'data/b806_arm_seconds_standing-b1.json',
+  +    'data/b806_arm_seconds_standing-b2a.json', 'data/b806_arm_seconds_standing-b2b.json', 'data/b806_arm_seconds_standing-b2c.json',
+  +    'data/b806_arm_seconds_standing-b2d.json', 'data/b806_arm_seconds_standing-b3.json', 'data/b806_arm_seconds_standing-c.json',
+  +    'data/b806_arms_prerun.txt', 'data/b806_arms_prerun_act.txt', 'data/b806_arms_prerun_standing-a1.txt',
+  +    'data/b806_arms_prerun_standing-a2.txt', 'data/b806_arms_prerun_standing-b1.txt', 'data/b806_arms_prerun_standing-b2a.txt',
+  +    'data/b806_arms_prerun_standing-b2b.txt', 'data/b806_arms_prerun_standing-b2c.txt', 'data/b806_arms_prerun_standing-b2d.txt',
+  +    'data/b806_arms_prerun_standing-b3.txt', 'data/b806_arms_prerun_standing-c.txt', 'data/b806_author_answers.json',
+  +    'data/b806_author_answers.txt', 'data/b806_author_words_preseal.txt', 'data/b806_bank_hashes.json', 'data/b806_carry_acts.txt',
+  +    'data/b806_carry_address_scan.txt', 'data/b806_carry_carry.txt', 'data/b806_carry_face.txt', 'data/b806_carry_lockgate.txt',
+  +    'data/b806_carry_prepaths.txt', 'data/b806_carry_worklist.txt', 'data/b806_ceiling.txt', 'data/b806_census_stepzero.txt',
+  +    'data/b806_citation_check.json', 'data/b806_citation_check.txt', 'data/b806_close_dry.txt', 'data/b806_closing_dry.txt',
+  +    'data/b806_commands.json', 'data/b806_commands.txt', 'data/b806_controls.txt', 'data/b806_controls_control.txt',
+  +    'data/b806_corrigendum.json', 'data/b806_corrigendum.txt', 'data/b806_corrigendum_landing.json', 'data/b806_defects.txt',
+  +    'data/b806_dispatch_rows.json', 'data/b806_events.txt', 'data/b806_events_postseal.txt', 'data/b806_exercise_act.json',
+  +    'data/b806_exercise_standing-a1.json', 'data/b806_exercise_standing-a2.json', 'data/b806_exercise_standing-b1.json',
+  +    'data/b806_exercise_standing-b2a.json', 'data/b806_exercise_standing-b2b.json', 'data/b806_exercise_standing-b2c.json',
+  +    'data/b806_exercise_standing-b2d.json', 'data/b806_exercise_standing-b3.json', 'data/b806_exercise_standing-c.json',
+  +    'data/b806_faces_census_stepzero.txt', 'data/b806_ferry.txt', 'data/b806_ferry_scan.txt', 'data/b806_findings.json',
+  +    'data/b806_guard_dry.json', 'data/b806_guard_dry.txt', 'data/b806_hook_control.txt', 'data/b806_hook_refusals.txt',
+  +    'data/b806_kernel_bases.json', 'data/b806_kernels_face.json', 'data/b806_ledgers_c2.json', 'data/b806_ledgers_c2.txt',
+  +    'data/b806_ledgers_c2i.json', 'data/b806_ledgers_c2i.txt', 'data/b806_ledgers_c2s.json', 'data/b806_ledgers_c2s.txt',
+  +    'data/b806_ledgers_c3.json', 'data/b806_ledgers_c3.txt', 'data/b806_ledgers_c4.json', 'data/b806_ledgers_c4.txt',
+  +    'data/b806_li_index.json', 'data/b806_li_index.txt', 'data/b806_lockgate.json', 'data/b806_lockgate_notes.txt',
+  +    'data/b806_lsr_prerun_act.json', 'data/b806_lsr_prerun_standing-a1.json', 'data/b806_lsr_prerun_standing-a2.json',
+  +    'data/b806_lsr_prerun_standing-b1.json', 'data/b806_lsr_prerun_standing-b2a.json', 'data/b806_lsr_prerun_standing-b2b.json',
+  +    'data/b806_lsr_prerun_standing-b2c.json', 'data/b806_lsr_prerun_standing-b2d.json', 'data/b806_lsr_prerun_standing-b3.json',
+  +    'data/b806_lsr_prerun_standing-c.json', 'data/b806_misses.txt', 'data/b806_names.txt', 'data/b806_needle_calls.txt',
+  +    'data/b806_orders.txt', 'data/b806_pathrefusal.txt', 'data/b806_pins_stepzero.txt', 'data/b806_plan.txt',
+  +    'data/b806_prelock.txt', 'data/b806_prevdry_act.json', 'data/b806_prevdry_standing-a1.json',
+  +    'data/b806_prevdry_standing-a2.json', 'data/b806_prevdry_standing-b1.json', 'data/b806_prevdry_standing-b3.json',
+  +    'data/b806_prevdry_standing-c.json', 'data/b806_prevrun_act.json', 'data/b806_prevrun_act.txt',
+  +    'data/b806_prevrun_exercise_act.json', 'data/b806_prevrun_exercise_standing-a1.json',
+  +    'data/b806_prevrun_exercise_standing-a2.json', 'data/b806_prevrun_exercise_standing-b1.json',
+  +    'data/b806_prevrun_exercise_standing-b2a.json', 'data/b806_prevrun_exercise_standing-b2b.json',
+  +    'data/b806_prevrun_exercise_standing-b2c.json', 'data/b806_prevrun_exercise_standing-b2d.json',
+  +    'data/b806_prevrun_exercise_standing-b3.json', 'data/b806_prevrun_exercise_standing-c.json',
+  +    'data/b806_prevrun_standing-a1.json', 'data/b806_prevrun_standing-a1.txt', 'data/b806_prevrun_standing-a2.json',
+  +    'data/b806_prevrun_standing-a2.txt', 'data/b806_prevrun_standing-b1.json', 'data/b806_prevrun_standing-b1.txt',
+  +    'data/b806_prevrun_standing-b2a.json', 'data/b806_prevrun_standing-b2a.txt', 'data/b806_prevrun_standing-b2b.json',
+  +    'data/b806_prevrun_standing-b2b.txt', 'data/b806_prevrun_standing-b2c.json', 'data/b806_prevrun_standing-b2c.txt',
+  +    'data/b806_prevrun_standing-b2d.json', 'data/b806_prevrun_standing-b2d.txt', 'data/b806_prevrun_standing-b3.json',
+  +    'data/b806_prevrun_standing-b3.txt', 'data/b806_prevrun_standing-c.json', 'data/b806_prevrun_standing-c.txt',
+  +    'data/b806_price.json', 'data/b806_price.txt', 'data/b806_put_1.json', 'data/b806_put_2.json', 'data/b806_put_3.json',
+  +    'data/b806_put_4.json', 'data/b806_put_5.json', 'data/b806_question.json', 'data/b806_readfirst.txt',
+  +    'data/b806_readfirst_rows.json', 'data/b806_recut_inputs.json', 'data/b806_recut_inputs.txt', 'data/b806_reg_gate.txt',
+  +    'data/b806_reg_termscan.txt', 'data/b806_registration_2026-11-26.txt', 'data/b806_regspec_run.txt',
+  +    'data/b806_repair_controls.txt', 'data/b806_repairs.txt', 'data/b806_report.json', 'data/b806_report.txt',
+  +    'data/b806_report_dry.txt', 'data/b806_reproduce.json', 'data/b806_reproduce.txt', 'data/b806_root_banks_dry.json',
+  +    'data/b806_root_banks_dry.txt', 'data/b806_root_banks_parts.json', 'data/b806_rootprompt_remote.json',
+  +    'data/b806_rowgen_stepzero.txt', 'data/b806_satisfiable.json', 'data/b806_scores.json', 'data/b806_scores_dry.txt',
+  +    'data/b806_seal_hashes.json', 'data/b806_sitting_agenda.json', 'data/b806_sitting_agenda.txt', 'data/b806_standing_dry.txt',
+  +    'data/b806_standing_figures.json', 'data/b806_standing_figures.txt', 'data/b806_steps.json', 'data/b806_stepzero.txt',
+  +    'data/b806_table_final.json', 'data/b806_table_final.txt', 'data/b806_targets_1b413384.json', 'data/b806_targets_5e1c7b72.json',
+  +    'data/b806_targets_97d7285b.json', 'data/b806_targets_b34fdb2e.json', 'data/b806_targets_c8913190.json',
+  +    'data/b806_targets_cc2f3ba8.json', 'data/b806_touch.txt', 'data/b806_wlist.json')
+  @@ -481,13 +482,13 @@
+  -W_WORDS = (('relay/data/b806_address_scan_commits.txt', '(R416)(1): data/b806_address_scan_commits.txt, begun by b805`s last commits and appended by this act`s commits; the next act`s begun by this act`s closing route (the one-call tool`s scan after the closing commit, b764 [K19])'),
+  -           ('relay/data/b805_steps.json', '(R416)(1): b805`s step row 35 for 8e42c2ab, the commit of its two leftovers under its closing phase, riding with the opening row'),
+  -           ('relay/data/b805_address_scan_commits.txt', '(R416)(1): the scan append of the commit of b805`s two leftovers (8e42c2ab), riding with the opening row'),
+  -           ('relay/tools/acts/b806.py', '(R416)(2): tools/acts/b806.py, the act`s module, written from (R416)`s block by tools/standing/actfile.py new, G-ACTROOT-BANKED`s list naming this act`s own banks and no bank not yet written'),
+  -           ('relay/data/act_current.json', '(R416)(3): data/act_current.json, from which the standing tools read the act'),
+  -           ('relay/data/b675_corrigenda.txt', '(R416)(1): the corrigenda bank, one row for b805 appended (shared, additive)'),
+  -           ('PLACE-papers/day1/*', '(R416)(4): the edition of A Place to Stand in day1/, a new versioned file beside its source at the name part 2 gives, which is not edited'),
+  -           ('PLACE-papers/phase1.5/*', '(R416)(4): the editions of The Control at Discriminant -23 in phase1.5/spectral/ and Paths to the Critical Line in phase1.5/proofs/, each a new versioned file beside its source at the name part 2 gives, which is not edited; no image line touched and no value of a zero written'),
+  -           ('PLACE-papers/REGISTRY.md', '(R416)(4)(e), (9)(c): the registry rows of the three editions with their blocks as b803 wrote them; no dated line rewritten'),
+  -           ('PLACE-papers/OPEN_TRAILS.md', '(R416)(9)(a): the ledger lines [L1] and [L2]; appended, no dated line rewritten'),
+  -           ('PLACE-papers/ERRATA.md', '(R416)(9)(b): a dated line for each edition written in the form of ERRATA`s dated lines of 13 December 2026 (:1529 to :1549), saying which deposited edition the paper has or that it has none; no entry filed; appended, no dated line rewritten'),
+  -           ('PLACE-papers/FINDINGS.md', '(R416)(2): the record close`s lines, appended where written, no dated line rewritten'),
+  -           ('Leveled-Foundations-Safe/*', '(R416)(6), (15): the gated repository, private: each paper that enters, an edition in its predecessor`s place (the predecessor removed in the same commit), the two generated maps rebuilt whole at the last entry ((6)(g)), committed, pushed by the gated push and read back at the remote; nothing else; no author identifier, nothing of the method documents'))
+  +W_WORDS = (('relay/data/b807_address_scan_commits.txt', '(R417)(1): data/b807_address_scan_commits.txt, begun by b806`s last commits and appended by this act`s commits; the next act`s begun by this act`s closing route (the one-call tool`s scan after the closing commit, b764 [K19])'),
+  +           ('relay/data/b806_steps.json', '(R417)(1): b806`s step row 35 for 8e42c2ab, the commit of its two leftovers under its closing phase, riding with the opening row'),
+  +           ('relay/data/b806_address_scan_commits.txt', '(R417)(1): the scan append of the commit of b806`s two leftovers (8e42c2ab), riding with the opening row'),
+  +           ('relay/tools/acts/b807.py', '(R417)(2): tools/acts/b807.py, the act`s module, written from (R417)`s block by tools/standing/actfile.py new, G-ACTROOT-BANKED`s list naming this act`s own banks and no bank not yet written'),
+  +           ('relay/data/act_current.json', '(R417)(3): data/act_current.json, from which the standing tools read the act'),
+  +           ('relay/data/b675_corrigenda.txt', '(R417)(1): the corrigenda bank, one row for b806 appended (shared, additive)'),
+  +           ('PLACE-papers/day1/*', '(R417)(4): the edition of A Place to Stand in day1/, a new versioned file beside its source at the name part 2 gives, which is not edited'),
+  +           ('PLACE-papers/phase1.5/*', '(R417)(4): the editions of The Control at Discriminant -23 in phase1.5/spectral/ and Paths to the Critical Line in phase1.5/proofs/, each a new versioned file beside its source at the name part 2 gives, which is not edited; no image line touched and no value of a zero written'),
+  +           ('PLACE-papers/REGISTRY.md', '(R417)(4)(e), (9)(c): the registry rows of the three editions with their blocks as b803 wrote them; no dated line rewritten'),
+  +           ('PLACE-papers/OPEN_TRAILS.md', '(R417)(9)(a): the ledger lines [L1] and [L2]; appended, no dated line rewritten'),
+  +           ('PLACE-papers/ERRATA.md', '(R417)(9)(b): a dated line for each edition written in the form of ERRATA`s dated lines of 13 December 2026 (:1529 to :1549), saying which deposited edition the paper has or that it has none; no entry filed; appended, no dated line rewritten'),
+  +           ('PLACE-papers/FINDINGS.md', '(R417)(2): the record close`s lines, appended where written, no dated line rewritten'),
+  +           ('Leveled-Foundations-Safe/*', '(R417)(6), (15): the gated repository, private: each paper that enters, an edition in its predecessor`s place (the predecessor removed in the same commit), the two generated maps rebuilt whole at the last entry ((6)(g)), committed, pushed by the gated push and read back at the remote; nothing else; no author identifier, nothing of the method documents'))
+  @@ -529,2 +530,2 @@
+  -NEXT = 'the act after this one, as the author answers at the root (the answers bank) ((R416)(14)): the build`s next act by the plan, Tier 3, after the navigator`s reading of what Tier 3 asks and under its own ruling (recommended where no gate of this act printed an item that changes what a paper says); or a papers act for what this act`s gates printed, under its own ruling, written by the navigator from this act`s banks (recommended where one did); or another the author names'
+  -NEXT_ACT = 'b807'
+  +NEXT = _Carried('b807`s NEXT')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  +NEXT_ACT = _Carried('b807`s NEXT_ACT')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  @@ -563,2 +564,2 @@
+  -ACT_CURRENT_COMMIT = None         # ### data/act_current.json for b806 committed through the one-call tool, the scan in the call; its row the act's opening row
+  -STEPZERO = '8e42c2ab69497fece93aaaa20710b04dce8e70cf'   # ### b805's closing push capture and the address-scan bank its last commit appended to, committed at b806's step zero by (R416)(1) after the chain read and before any bank of b806 (relay 8e42c2ab, b805's closing phase, its step row 35); that commit's own scan append and b805's step row ride with the opening row
+  +ACT_CURRENT_COMMIT = _Carried('b807`s ACT_CURRENT_COMMIT')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  +STEPZERO = _Carried('b807`s STEPZERO')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  @@ -582,1 +583,1 @@
+  -STEPZERO_CARRIED = ('data/b805_relay_push-b805-preroot_push_out.txt', 'data/b806_address_scan_commits.txt')   # ### b799: b798's push capture with its closing push appended and the scan bank its last commit wrote, left by b798's closing, committed at dc058bc8 under b798's closing phase by (R409)(1), after the chain read and before any bank of b799; that commit's scan append and b798's step row 40 ride with the opening row
+  +STEPZERO_CARRIED = ('data/b806_relay_push-b806-preroot_push_out.txt', 'data/b807_address_scan_commits.txt')   # ### b799: b798's push capture with its closing push appended and the scan bank its last commit wrote, left by b798's closing, committed at dc058bc8 under b798's closing phase by (R409)(1), after the chain read and before any bank of b799; that commit's scan append and b798's step row 40 ride with the opening row
+  @@ -603,1 +604,1 @@
+  -STEPZERO_PREVBUILD = None   # ### set from git status at step zero: tools/mirror_prevbuild.json read against HEAD
+  +STEPZERO_PREVBUILD = _Carried('b807`s STEPZERO_PREVBUILD')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  @@ -614,3 +615,3 @@
+  -STEPZERO_BANKS = None      # ### step zero's banks, one commit (data/b806_stepzero.txt among them); set at this act's step zero
+  -STEPZERO_BANKS = None   # ### (kept beside, a later line of this name carried as a stub from b805) the same value at b806
+  -STEPZERO_BANKS = None   # ### (kept beside, a later line of this name carried as a stub from b805) the same value at b806
+  +STEPZERO_BANKS = _Carried('b807`s STEPZERO_BANKS')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  +STEPZERO_BANKS = _Carried('b807`s STEPZERO_BANKS')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  +STEPZERO_BANKS = _Carried('b807`s STEPZERO_BANKS')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  @@ -640,1 +641,1 @@
+  -                          and f != 'report.tpl')) + ('acts/b806.py',)
+  +                          and f != 'report.tpl')) + ('acts/b807.py',)
+  @@ -642,5 +643,5 @@
+  -STANDING_VERSION = 'v1.40.18'            # ### entering; (R416) orders no standing repair; set at the close
+  -STANDING_VERSION_ENTERING = 'v1.40.18'
+  -STANDING_VERSION = 'v1.40.18'   # ### (kept beside, a later line of this name carried as a stub from b805) the same value at b806
+  -STANDING_VERSION = 'v1.40.18'   # ### (kept beside, a later line of this name carried as a stub from b805) the same value at b806
+  -LEAN_TREES = (('D:/SIDE-explicit-formula', '7ef68128'), ('D:/SIDE-kernel', 'a635255e'), ('D:/SIDE-lv-conservation', '3ab443b2'), ('D:/SIDE-fano-darkness', '0f6ce5b1'), ('D:/SIDE-simplicity', '967f747c'))   # ### (R416)(15): no kernel takes a commit at this act; each main equal to its tracking ref at step zero (scratch wl806.py): SIDE-explicit-formula v0.58 (7ef68128, b805's tag), SIDE-kernel v1.12 (a635255e), SIDE-lv-conservation v0.18.0 (3ab443b2), SIDE-fano-darkness v0.1.0 (0f6ce5b1), SIDE-simplicity v0.1.2 (967f747c); read by the re-pin reader of (4)(d) and the check of (5) and not written
+  +STANDING_VERSION = _Carried('b807`s STANDING_VERSION')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  +STANDING_VERSION_ENTERING = _Carried('b807`s STANDING_VERSION_ENTERING')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  +STANDING_VERSION = _Carried('b807`s STANDING_VERSION')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  +STANDING_VERSION = _Carried('b807`s STANDING_VERSION')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  +LEAN_TREES = _Carried('b807`s LEAN_TREES')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  @@ -654,1 +655,1 @@
+  -COMPARATIVE_BANKS = ('data/b806_corrigendum.txt', 'data/b806_price.txt', 'data/b806_defects.txt')
+  +COMPARATIVE_BANKS = _Carried('b807`s COMPARATIVE_BANKS')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  @@ -658,1 +659,1 @@
+  -    dict(at=('data/b806_price.txt', 12), word='largest', subject='907', figures=('table', 'data/b789_lowest_pair.txt', 3, r'^field -((\d+)) \|'),
+  +    dict(at=('data/b807_price.txt', 12), word='largest', subject='907', figures=('table', 'data/b789_lowest_pair.txt', 3, r'^field -((\d+)) \|'),
+  @@ -695,4 +696,4 @@
+  -B714_CLOSING = 'f3a6f4cd'    # ### b805's last pushed commit (its closing step row), the act's relay base; 8e42c2ab above it ((R416)(1))
+  -B714_RECORD = '36e2a951'     # ### the last record commit (relay), b805's closing page, a record close (its step row at f3a6f4cd)
+  -B714_ROOT = '8bca2de0b489bf9830c07b1ffa6782fdcab8d226d3fab6a1b096b7bcc7bfb98f'   # ### the last root, b805's, data/act_roots.txt's last row
+  -B723_ROOT_BANKS = '9d7c7c08'  # ### the last root commit, b805's, its act root line and banks committed before its closing page
+  +B714_CLOSING = _Carried('b807`s B714_CLOSING')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  +B714_RECORD = _Carried('b807`s B714_RECORD')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  +B714_ROOT = _Carried('b807`s B714_ROOT')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  +B723_ROOT_BANKS = _Carried('b807`s B723_ROOT_BANKS')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  @@ -700,3 +701,3 @@
+  -C1_STANDING = None           # ### (R416) orders no standing repair; set as made where one is
+  -C1_STANDING = None   # ### (kept beside, a later line of this name carried as a stub from b805) the same value at b806
+  -C1_STANDING = None   # ### (kept beside, a later line of this name carried as a stub from b805) the same value at b806
+  +C1_STANDING = _Carried('b807`s C1_STANDING')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  +C1_STANDING = _Carried('b807`s C1_STANDING')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  +C1_STANDING = _Carried('b807`s C1_STANDING')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  @@ -716,1 +717,1 @@
+  -DOORS = ('tools/b806_doors.py', '2bc7eca8', 'data/b806_doors.txt', 'c98beed0')   # ### (R367)(8)(v): the two passed descriptions sent by gh and each read back equal (tool step 48, bank step 50)
+  +DOORS = ('tools/b807_doors.py', '2bc7eca8', 'data/b807_doors.txt', 'c98beed0')   # ### (R367)(8)(v): the two passed descriptions sent by gh and each read back equal (tool step 48, bank step 50)
+  @@ -720,2 +721,2 @@
+  -C1_RELAY = None              # ### the corrigendum bank ((R416)(1), line (em)), set as made
+  -C1_RELAY = None   # ### (kept beside, a later line of this name carried as a stub from b805) the same value at b806
+  +C1_RELAY = _Carried('b807`s C1_RELAY')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  +C1_RELAY = _Carried('b807`s C1_RELAY')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  @@ -772,2 +773,2 @@
+  -C1_PP = None                 # ### PLACE-papers: the three editions with their REGISTRY rows, the ledger lines [L1] and [L2] and ERRATA's dated line of each edition written ((R416)(4), (9)); no entry of ERRATA and no source row at this act; set as made
+  -C1_PP = None   # ### (kept beside, a later line of this name carried as a stub from b805) the same value at b806
+  +C1_PP = _Carried('b807`s C1_PP')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  +C1_PP = _Carried('b807`s C1_PP')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  @@ -777,6 +778,6 @@
+  -WEIGHT_LINE = None   # ### FINDINGS: no weight line of its own ((R416)(1) b805 at its weight in this act's banks), set when written
+  -CORR_LINE = None     # ### FINDINGS: the corrigendum for b805 within this act's banks, set when written
+  -WEIGHT_LINE = None   # ### (kept beside, a later line of this name carried as a stub from b805) the same value at b806
+  -CORR_LINE = None   # ### (kept beside, a later line of this name carried as a stub from b805) the same value at b806
+  -WEIGHT_LINE = None   # ### (kept beside, a later line of this name carried as a stub from b805) the same value at b806
+  -CORR_LINE = None   # ### (kept beside, a later line of this name carried as a stub from b805) the same value at b806
+  +WEIGHT_LINE = _Carried('b807`s WEIGHT_LINE')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  +CORR_LINE = _Carried('b807`s CORR_LINE')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  +WEIGHT_LINE = _Carried('b807`s WEIGHT_LINE')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  +CORR_LINE = _Carried('b807`s CORR_LINE')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  +WEIGHT_LINE = _Carried('b807`s WEIGHT_LINE')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  +CORR_LINE = _Carried('b807`s CORR_LINE')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  @@ -788,4 +789,4 @@
+  -C2_PLAN_FIRST = None   # ### (R416)(3)(a) to (c): the price table at step zero, the ceiling 4 hours from the opening row with the root's wait apart, the close priced from b803's step rows, the editions written and pushed inside the opening hour, the last gate begun by hour 3, the hour the close must begin printed; set as made
+  -C2_PLAN_FIRST = None   # ### (kept beside, a later line of this name carried as a stub from b805) the same value at b806
+  -C2_PLAN_FIRST = None   # ### (kept beside, a later line of this name carried as a stub from b805) the same value at b806
+  -C2_RELAY = None   # ### the last of Component 2's relay commits
+  +C2_PLAN_FIRST = _Carried('b807`s C2_PLAN_FIRST')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  +C2_PLAN_FIRST = _Carried('b807`s C2_PLAN_FIRST')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  +C2_PLAN_FIRST = _Carried('b807`s C2_PLAN_FIRST')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  +C2_RELAY = _Carried('b807`s C2_RELAY')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  @@ -793,5 +794,5 @@
+  -C2_MAP = (('the constellation rerun', 'tools/b806_constellation.py', ('3e112065', 'd2f78fab', '16ba8fbb', 'e4701c5f'),
+  -           'data/b806_constellation_summary.txt', '069271bb'),
+  -          ('the reverse read', 'tools/b806_reverse.py', ('d2f78fab', '16ba8fbb'), 'data/b806_reverse_read.txt', '069271bb'),
+  -          ('what the two find beyond (3)', 'tools/b806_reverse.py', ('d2f78fab', '16ba8fbb'), 'data/b806_beyond_three.txt', '069271bb'))
+  -C2_WALK = ('tools/b806_coeffs.py', '3bdb6561', 'data/b806_walk.txt', '9a989df8')   # ### (generator, its commit, bank, the bank's commit)
+  +C2_MAP = (('the constellation rerun', 'tools/b807_constellation.py', ('3e112065', 'd2f78fab', '16ba8fbb', 'e4701c5f'),
+  +           'data/b807_constellation_summary.txt', '069271bb'),
+  +          ('the reverse read', 'tools/b807_reverse.py', ('d2f78fab', '16ba8fbb'), 'data/b807_reverse_read.txt', '069271bb'),
+  +          ('what the two find beyond (3)', 'tools/b807_reverse.py', ('d2f78fab', '16ba8fbb'), 'data/b807_beyond_three.txt', '069271bb'))
+  +C2_WALK = ('tools/b807_coeffs.py', '3bdb6561', 'data/b807_walk.txt', '9a989df8')   # ### (generator, its commit, bank, the bank's commit)
+  @@ -802,6 +803,6 @@
+  -C3_CANDS = (('(a)', 'tools/b806_closed.py', ('a7034608',), 'data/b806_cand_a.txt', '1b84e4b1'),
+  -            ('(h)', 'tools/b806_zlist.py', ('1b84e4b1',), 'data/b806_cand_h.txt', 'ea99215e'),
+  -            ('(c)', 'tools/b806_cands.py', ('ea99215e', '1b361013'), 'data/b806_cand_c.txt', 'b4668b52'),
+  -            ('(j)', 'tools/b806_cands.py', ('ea99215e', '1b361013'), 'data/b806_cand_j.txt', 'b4668b52'),
+  -            ('(k)', 'tools/b806_cands.py', ('ea99215e', '1b361013'), 'data/b806_cand_k.txt', 'b4668b52'),
+  -            ('(l)', 'tools/b806_cands.py', ('ea99215e', '1b361013'), 'data/b806_cand_l.txt', 'b4668b52'))
+  +C3_CANDS = (('(a)', 'tools/b807_closed.py', ('a7034608',), 'data/b807_cand_a.txt', '1b84e4b1'),
+  +            ('(h)', 'tools/b807_zlist.py', ('1b84e4b1',), 'data/b807_cand_h.txt', 'ea99215e'),
+  +            ('(c)', 'tools/b807_cands.py', ('ea99215e', '1b361013'), 'data/b807_cand_c.txt', 'b4668b52'),
+  +            ('(j)', 'tools/b807_cands.py', ('ea99215e', '1b361013'), 'data/b807_cand_j.txt', 'b4668b52'),
+  +            ('(k)', 'tools/b807_cands.py', ('ea99215e', '1b361013'), 'data/b807_cand_k.txt', 'b4668b52'),
+  +            ('(l)', 'tools/b807_cands.py', ('ea99215e', '1b361013'), 'data/b807_cand_l.txt', 'b4668b52'))
+  @@ -1088,1 +1089,1 @@
+  -    'corr': 'b805 at its weight and the corrigendum, (cd) to (cf), with the corrigenda bank`s row (102)',
+  +    'corr': 'b806 at its weight and the corrigendum, (cd) to (cf), with the corrigenda bank`s row (102)',
+  @@ -1105,1 +1106,1 @@
+  -    'c5_tools': 'the closing-line and ceiling tools committed before any run, with the act module set to (R416)',
+  +    'c5_tools': 'the closing-line and ceiling tools committed before any run, with the act module set to (R417)',
+  @@ -1142,5 +1143,5 @@
+  -    'handoff': 'b805 at its weight and the corrigendum by (R416)(1), one line each for (a) to (j), with the handoff page of (1)(f) written once by its tool',
+  -    'st010': 'the ledger tool for (R416)(1)(i) and (j) committed before any run of it',
+  -    'c1pp': 'the corrigendum lines of (R416)(1)(i) and (j) at the end of FINDINGS and OPEN_TRAILS by tools/b806_ledgers.py',
+  -    'st012': 'the ledger banks of (R416)(1)(i) and (j) after the papers commit 81445149, READ 23 AGREE 23 and CONTROLS 18 OF 18',
+  -    'st013': 'the composer of (R416)(4)(a) committed before any run of it, tools/b806_edition.py composing each of the eighteen texts by its keys',
+  +    'handoff': 'b806 at its weight and the corrigendum by (R417)(1), one line each for (a) to (j), with the handoff page of (1)(f) written once by its tool',
+  +    'st010': 'the ledger tool for (R417)(1)(i) and (j) committed before any run of it',
+  +    'c1pp': 'the corrigendum lines of (R417)(1)(i) and (j) at the end of FINDINGS and OPEN_TRAILS by tools/b807_ledgers.py',
+  +    'st012': 'the ledger banks of (R417)(1)(i) and (j) after the papers commit 81445149, READ 23 AGREE 23 and CONTROLS 18 OF 18',
+  +    'st013': 'the composer of (R417)(4)(a) committed before any run of it, tools/b807_edition.py composing each of the eighteen texts by its keys',
+  @@ -1148,2 +1149,2 @@
+  -    'st015': 'the eighteen compositions of (R416)(4)(a) at the papers HEAD 81445149',
+  -    'st016': 'the row tool of (R416)(4)(c) committed before any run of it, tools/b806_rows.py reading each Correspondence row of the eighteen',
+  +    'st015': 'the eighteen compositions of (R417)(4)(a) at the papers HEAD 81445149',
+  +    'st016': 'the row tool of (R417)(4)(c) committed before any run of it, tools/b807_rows.py reading each Correspondence row of the eighteen',
+  @@ -1152,3 +1153,3 @@
+  -    'st019': 'the rows of (R416)(4)(c) read again, 426 rows of the eighteen compositions AT their stated lines',
+  -    'st020': 'the fields tool of (R416)(4)(b) committed before any run of it',
+  -    'st021': 'the prints at the tags of (R416)(4)(b), 491 principal names, 345 found, 113 unreached at the three tags, 33 at other kernels read apart',
+  +    'st019': 'the rows of (R417)(4)(c) read again, 426 rows of the eighteen compositions AT their stated lines',
+  +    'st020': 'the fields tool of (R417)(4)(b) committed before any run of it',
+  +    'st021': 'the prints at the tags of (R417)(4)(b), 491 principal names, 345 found, 113 unreached at the three tags, 33 at other kernels read apart',
+  @@ -1156,2 +1157,2 @@
+  -    'st023': 'the prints at the tags of (R416)(4)(b) read again with the other kernels, 491 principal names, 370 found',
+  -    'st024': 'the write tool of (R416)(4)(a), (b) and (d) committed before any run of it',
+  +    'st023': 'the prints at the tags of (R417)(4)(b) read again with the other kernels, 491 principal names, 370 found',
+  +    'st024': 'the write tool of (R417)(4)(a), (b) and (d) committed before any run of it',
+  @@ -1247,1 +1248,1 @@
+  -    'st114': 'the restatement after the summary of 20:38Z with N2 and N3 ported to the wording of (R416)',
+  +    'st114': 'the restatement after the summary of 20:38Z with N2 and N3 ported to the wording of (R417)',
+  @@ -1274,1 +1275,1 @@
+  -    'st141': 'event 166 for the summary of 03:34Z restated before its row and the face tool written from b805s with its six carried sentences set',
+  +    'st141': 'event 166 for the summary of 03:34Z restated before its row and the face tool written from b806s with its six carried sentences set',
+  @@ -1277,1 +1278,1 @@
+  -    'st144': 'the N3 feet list set to this act banks, b805 feet kept beside, defect g prime, the summary of 04:06:11Z and the detached runs read',
+  +    'st144': 'the N3 feet list set to this act banks, b806 feet kept beside, defect g prime, the summary of 04:06:11Z and the detached runs read',
+  @@ -1285,1 +1286,1 @@
+  -    'st152': 'the face again by its committed tool, three hunks each read, sixty summaries and the defects to k prime and Component 4 to b7fb8068',
+  +    'st152': 'the face again by its committed tool, three hunks each read, sixty summaries and the defects to k prime and Component 4 to b7fb8078',
+  @@ -1757,2 +1758,2 @@
+  -REPAIRS_BANK = 'data/b806_repairs.txt'
+  -REPAIR_CONTROLS_BANK = 'data/b806_repair_controls.txt'
+  +REPAIRS_BANK = 'data/b807_repairs.txt'
+  +REPAIR_CONTROLS_BANK = 'data/b807_repair_controls.txt'
+  @@ -1952,1 +1953,1 @@
+  -ORDER_TAGS_B763 = (('v0.43', 'bcd4d4818520fc7a477c98e2c79548b80695725f', '819e4a832700038d103b4efc1e0ee0f1343f7c6e'),)   # ### b763's (R373)(8): W-ORD-SQUARES-AT-24 at main's read-back (data/b763_SIDE-explicit-formula_push-b763-squares_push_out.txt, 05:34Z); peels as before ((R374) N5)
+  +ORDER_TAGS_B763 = (('v0.43', 'bcd4d4818520fc7a477c98e2c79548b80795725f', '819e4a832700038d103b4efc1e0ee0f1343f7c6e'),)   # ### b763's (R373)(8): W-ORD-SQUARES-AT-24 at main's read-back (data/b763_SIDE-explicit-formula_push-b763-squares_push_out.txt, 05:34Z); peels as before ((R374) N5)
+  @@ -1970,1 +1971,1 @@
+  -C1_DEFECTS = ()   # ### the defects bank's commits
+  +C1_DEFECTS = _Carried('b807`s C1_DEFECTS')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  @@ -1988,1 +1989,1 @@
+  -C3_PUTS = (('(4)(d) the two archives', 'data/b806_put_1.json', '6d71764d'),)   # ### (subject, the put bank, the commit carrying it); b769: the one put of (R379)(4)(d), set from b768's two by the Edit tool at Component 3 (no reader in tools/acts/b769.py or tools/standing/, data/b769_events.txt (63))
+  +C3_PUTS = (('(4)(d) the two archives', 'data/b807_put_1.json', '6d71764d'),)   # ### (subject, the put bank, the commit carrying it); b769: the one put of (R379)(4)(d), set from b768's two by the Edit tool at Component 3 (no reader in tools/acts/b769.py or tools/standing/, data/b769_events.txt (63))
+  @@ -1997,1 +1998,1 @@
+  -SITTING_ITEMS = None          # ### no sitting at this act
+  +SITTING_ITEMS = _Carried('b807`s SITTING_ITEMS')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  @@ -2050,2 +2051,2 @@
+  -C4_READ = ('tools/b806_orders.py', '5b3d5a60', ('data/b806_orders_read.txt', 'data/b806_instruments_draft.txt'), 'f56557dd')   # ### the orders read and the two drafts
+  -C4_PUT = ('data/b806_put_1.json', '0803754c')   # ### the one put, three questions, and the answers pair by its route, all three passed as recommended (step 22)
+  +C4_READ = ('tools/b807_orders.py', '5b3d5a60', ('data/b807_orders_read.txt', 'data/b807_instruments_draft.txt'), 'f56557dd')   # ### the orders read and the two drafts
+  +C4_PUT = ('data/b807_put_1.json', '0803754c')   # ### the one put, three questions, and the answers pair by its route, all three passed as recommended (step 22)
+  @@ -2054,3 +2055,3 @@
+  -C4_HERE = ('v1.34.8', '5b7aa91e', 'data/b806_standing_v1348.txt')   # ### W-ORD-LABEL-READER's predicate and control, controls 11 of 11 (step 26)
+  -C4_MOVES = ('tools/b806_moves.py', '208eee6a', 'data/b806_orders_moves.txt', 'a26f30b9')   # ### the twelve status lines for this act's trail, controls 12 of 12 (steps 27, 28)
+  -C4_CEILING = ('tools/b806_ceiling.py', 'a26f30b9', 'data/b806_ceiling_c4.txt')   # ### the ceiling after Component 4: 17.53 h against 24 h, nothing carried
+  +C4_HERE = ('v1.34.8', '5b7aa91e', 'data/b807_standing_v1348.txt')   # ### W-ORD-LABEL-READER's predicate and control, controls 11 of 11 (step 26)
+  +C4_MOVES = ('tools/b807_moves.py', '208eee6a', 'data/b807_orders_moves.txt', 'a26f30b9')   # ### the twelve status lines for this act's trail, controls 12 of 12 (steps 27, 28)
+  +C4_CEILING = ('tools/b807_ceiling.py', 'a26f30b9', 'data/b807_ceiling_c4.txt')   # ### the ceiling after Component 4: 17.53 h against 24 h, nothing carried
+  @@ -2060,1 +2061,1 @@
+  -C4_LINE = None       # ### the act's record lines ((R416)(2), (9)), set as made
+  +C4_LINE = _Carried('b807`s C4_LINE')   # ### CARRIED STUB (tools/standing/carry.py v1.34.0): the stage-one value, written for the act at step zero
+  @@ -2088,1 +2089,1 @@
+  -REG_BANK = 'data/b806_registration.txt'   # ### b767 (R377)(6): H-GRADED-WINDOW, committed alone at REG_COMMIT; b766 left it None ((R376)(4))
+  +REG_BANK = 'data/b807_registration.txt'   # ### b767 (R377)(6): H-GRADED-WINDOW, committed alone at REG_COMMIT; b766 left it None ((R376)(4))
+  @@ -2095,1 +2096,1 @@
+  -LV_ROWS = 'data/b806_lv_rows.json'
+  +LV_ROWS = 'data/b807_lv_rows.json'
+  @@ -2295,1 +2296,1 @@
+  -DISPATCH_ROWS = 'data/b806_dispatch_rows.json'
+  +DISPATCH_ROWS = 'data/b807_dispatch_rows.json'
+  @@ -2304,1 +2305,1 @@
+  -SEALED = tuple(sorted(f for f in os.listdir(os.path.join(ROOT, 'tools')) if f.startswith('b806_') and f.endswith('.py') and f != 'b806_report.py')) + NEW_TOOLS + COMPUTE_TOOLS + REPAIRED_TOOLS
+  +SEALED = tuple(sorted(f for f in os.listdir(os.path.join(ROOT, 'tools')) if f.startswith('b807_') and f.endswith('.py') and f != 'b807_report.py')) + NEW_TOOLS + COMPUTE_TOOLS + REPAIRED_TOOLS
+  @@ -2310,1 +2311,1 @@
+  -            'G-MEMBRANE-WIRED', 'G-OFFSET-POST-HOC', 'G-POSTROOT-WRITES-NONE', 'G-PREDICTION-FIRST', 'G-R416-ENTERED',
+  +            'G-MEMBRANE-WIRED', 'G-OFFSET-POST-HOC', 'G-POSTROOT-WRITES-NONE', 'G-PREDICTION-FIRST', 'G-R417-ENTERED',
+  @@ -2319,2 +2320,2 @@
+  -SITTING_BANK = 'data/b806_sitting.txt'   # ### the record of the sitting, one row per item
+  -KERNEL_BASES = 'data/b806_kernel_bases.json'
+  +SITTING_BANK = 'data/b807_sitting.txt'   # ### the record of the sitting, one row per item
+  +KERNEL_BASES = 'data/b807_kernel_bases.json'
+
+### ### **CARRIED tools/b807_worklist.py ; LINES 2322 ; CHANGED BY THE SUBSTITUTION 195 ; REPAIR SPANS AT b806 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**
