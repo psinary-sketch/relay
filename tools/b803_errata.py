@@ -108,7 +108,7 @@ def entry_c(line, n):
             raise SystemExit('### [E-c]: A PART DOES NOT OPEN %s' % lb)
         paras.append('**%s**%s' % (lb, p[len(lb):]))
     on = filed_words.split(', on ', 1)[1]
-    filed = '**Filed:** %s, under %s, on %s' % (DATE, CLAUSE, on)
+    filed = '**Filed:** %s, under `(R413)`(9)(b), on %s' % (DATE, on)   # ### no key: (9)(b) alone
     return NL.join(['## E-%s-%d -- %s' % (DATE, n, title), '', filed] + sum([['', p] for p in paras], [])), filed_words, parts
 
 
