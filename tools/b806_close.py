@@ -69,7 +69,7 @@ CLAUSES = (
     ('(R396)(2)(g)', 'THE DEFAULT AT A REFUSAL OF THE CLOSE', 'NOT USED: no tool of the close refused to this page'),
     ('(R396)(2)(h)', 'THE HOST`S RESTART FLAG', 'USED at every commit: the flag read, clear at each'),
     ('(R397)(2)(l)', 'THE PAPERS` COMMITS', 'USED: papers 03914963, 794b9840 and 2716017f, each pushed and read back ; the step row committed before each push, the third after one refusal at the tool (defect (d))'),
-    ('(R397)(2)(m)', 'THE CHAIN READ FIRST AFTER A SUMMARY', 'KEPT at boundaries :48326, :49306 and :49930 ; BROKEN at :47550 (late, defect (a))'),
+    ('(R397)(2)(m)', 'THE CHAIN READ FIRST AFTER A SUMMARY', 'KEPT at boundaries :48326, :49306, :49930 and :51043 ; BROKEN at :47550 (late, defect (a))'),
     ('(R399)(2)(p)', 'THE AMENDMENT ROWS FIRST', 'USED at step 2 (relay 9b347c8e), straight after the opening row'),
     ('(R399)(2)(r)', 'PROBE OUTPUT OUT OF THE TRACKED TREE', 'USED: as (R396)(2)(d) above'),
     ('(R399)(2)(s)', 'THE CHAIN READ FIRST, THE OPENING LINE OF THE PROGRESS NOTE', 'KEPT AND BROKEN as (R397)(2)(m) above'),
@@ -90,7 +90,7 @@ CLAUSES = (
      'the synthetic rows run before the dry run, 14 AS WANTED, INSERT-AFTER and REMOVE-LINE among them ; the re-pin reader run ; the print sentences tool, the waiting-items tool and the source-row tool not run'),
     ('(R416)(2)(bi)', 'THE PARTS BY (2)(af)', 'USED: the editions at papers 03914963 with their registry rows at 794b9840 ; the re-pin reader and the builder`s check at 7334d5ee ; each gate read banked and pushed before the next began ; '
      'each entry pushed and read back ; the ledger lines and the dated lines at papers 2716017f'),
-    ('(R416)(2)(bj)', 'THE REPEATS RESTATED', 'USED in the restatement at step zero and after the summaries of 18:02:56Z, 18:28:32Z and 18:42:19Z ; after that of 17:42:13Z only after writes (defect (a))'),
+    ('(R416)(2)(bj)', 'THE REPEATS RESTATED', 'USED in the restatement at step zero and after the summaries of 18:02:56Z, 18:28:32Z, 18:42:19Z and 19:13:46Z ; after that of 17:42:13Z only after writes (defect (a))'),
 )
 DEFAULTS = (
     ('the root`s answer not ready at the closing', 'the recommended option', 'READ BELOW, at (14)'),
