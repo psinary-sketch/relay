@@ -1,0 +1,122 @@
+{
+ "opening": "2ce6aaa296bbef1bb6089f4d784af87fba729553",
+ "opening_at": "2026-12-13T19:46:07Z",
+ "ceiling_h": 6.0,
+ "ceiling_taken_h": 6.0,
+ "spent_h": 0.15,
+ "paused_h": 0.0,
+ "like": {
+  "rec805": {
+   "act": "b805",
+   "a": 30,
+   "b": 34,
+   "at_a": "17:15:33",
+   "at_b": "17:34:15",
+   "ca": "c8f4d738",
+   "cb": "36e2a951",
+   "h": 0.312,
+   "pa": "component 4",
+   "pb": "record"
+  },
+  "del805": {
+   "act": "b805",
+   "a": 20,
+   "b": 29,
+   "at_a": "16:35:50",
+   "at_b": "17:06:28",
+   "ca": "5c004f80",
+   "cb": "b0bcece3",
+   "h": 0.511,
+   "pa": "component 3",
+   "pb": "component 4"
+  },
+  "prints805": {
+   "act": "b805",
+   "a": 23,
+   "b": 24,
+   "at_a": "16:47:57",
+   "at_b": "16:54:06",
+   "ca": "13d3370f",
+   "cb": "819cbef6",
+   "h": 0.102,
+   "pa": "component 4",
+   "pb": "component 4"
+  },
+  "build805": {
+   "act": "b805",
+   "a": 10,
+   "b": 20,
+   "at_a": "15:59:36",
+   "at_b": "16:35:50",
+   "ca": "777408f7",
+   "cb": "5c004f80",
+   "h": 0.604,
+   "pa": "component 1",
+   "pb": "component 3"
+  },
+  "build802": {
+   "act": "b802",
+   "a": 12,
+   "b": 30,
+   "at_a": "18:05:08",
+   "at_b": "19:21:31",
+   "ca": "ee51a33b",
+   "cb": "b024d6c1",
+   "h": 1.273,
+   "pa": "component 1",
+   "pb": "component 5"
+  }
+ },
+ "root_waits": {
+  "b805": [
+   "17:22:48",
+   "17:23:40",
+   0.014
+  ]
+ },
+ "source_runs": [
+  {
+   "act": "b767",
+   "run": "45179932496",
+   "item": "trial-off",
+   "minutes": 119.9,
+   "build": 116.8,
+   "line": "2 | trial-off | restore off | lane source | sha f6f60590 on push-b767-proof | run 45179932496 | at 2026-11-23T13:02:08Z "
+  },
+  {
+   "act": "b767",
+   "run": "45236921224",
+   "item": "closing",
+   "minutes": 116.1,
+   "build": 113.1,
+   "line": "17 | closing   | restore off | lane source | sha 89fd5b54 on push-b767-proof | run 45236921224 | at 2026-11-23T18:18:08Z"
+  },
+  {
+   "act": "b768",
+   "run": "45521560784",
+   "item": "repeat",
+   "minutes": 128.6,
+   "build": 125.4,
+   "line": "14 | repeat    | restore off | lane source | sha ffefddc6 on push-b768-proof | run 45521560784 | at 2026-11-25T00:53:13Z"
+  }
+ ],
+ "source_h": 2.14,
+ "close_record": {
+  "b805": 0.3,
+  "price": 0.3
+ },
+ "deliver_h": 2.65,
+ "begin_deliver_h": 3.05,
+ "begin_deliver_at": "2026-12-13T22:49:07Z",
+ "last_begin_h": 3.05,
+ "last_begin_at": "2026-12-13T22:49:07Z",
+ "new_lines": 700,
+ "b805_lines": 448,
+ "rate805": 742,
+ "rate802": 884,
+ "build_slow_h": 1.27,
+ "build_fast_h": 0.94,
+ "rest_step_zero_h": 0.4,
+ "sum_h": 4.77,
+ "dispatch_cap": 6
+}
