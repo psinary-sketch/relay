@@ -3,6 +3,8 @@
 clone of SIDE-explicit-formula on the act's branch push-b804-iface. The edit is the hypothesis and what follows from it ((4)(e)):
   R1  a binder of the pair `(ha : Q.a = 1) (hb : Q.b = 1)` becomes `(hShape : FamShape Q)`
   R2  the arrow form `(ha : Q.a = 1) → (hb : Q.b = 1) →` becomes `(hShape : FamShape Q) →`
+  R2B the unnamed arrow form `Q.a = 1 → Q.b = 1 →` on a theorem's line becomes `FamShape Q →`, familyBody_of_a_one_b_one's excepted
+      (b804 defect (c): the plan of step zero listed it and the tool's first commit left it out; mended forward)
   R3  a hand-on `ha hb` (one space or a line break between) becomes `hShape`
   R4  a call of a field lemma `<field> hShape` becomes `hShape.<field>` (the eight fields of FamLattice.lean and FamTheta.lean)
   R5  in a control file of [T](3), `rfl rfl` becomes `(famShape_of_a_one_b_one rfl rfl)`
@@ -44,6 +46,7 @@ NOTE_CONTROL = ('SINCE ACT b804 ((R414)(4)(e), [T](3)): the statements here stan
 LB, RB = r"(?<![\w.'])", r"(?![\w'])"
 R1 = re.compile(r'\(ha : Q\.a = 1\) \(hb : Q\.b = 1\)')
 R2 = re.compile(r'\(ha : Q\.a = 1\) → \(hb : Q\.b = 1\) →')
+R2B = re.compile(r'^(theorem (?!familyBody_of_a_one_b_one )[^\n]*?)Q\.a = 1 → Q\.b = 1 →', re.M)   # ### b804 defect (c): the unnamed arrow form on a theorem's line, [T](5)'s own excepted
 R3 = re.compile(LB + r'ha(?: |\n[ \t]+)hb' + RB)
 R4 = re.compile(LB + r'(' + '|'.join(FIELDS) + r') hShape' + RB)
 R5 = re.compile(LB + r'rfl rfl' + RB)
@@ -118,6 +121,7 @@ def restate(path, t, pnames=()):
     n = {}
     t, n['R1'] = R1.subn('(hShape : FamShape Q)', t)
     t, n['R2'] = R2.subn('(hShape : FamShape Q) →', t)
+    t, n['R2B'] = R2B.subn(lambda m: m.group(1) + 'FamShape Q →', t)
     t, n['R3'] = R3.subn('hShape', t)
     t, n['R4'] = R4.subn(lambda m: 'hShape.' + m.group(1), t)
     n['R5'] = 0
@@ -164,6 +168,11 @@ def controls():
     out.append(('R1 and R3 on one line', n['R1'] == 1 and n['R3'] == 1 and '(hShape : FamShape Q) : P := y hShape' in t and not r, n))
     t, n, r = run(p, 'theorem e : (Q : BinForm) → (ha : Q.a = 1) → (hb : Q.b = 1) → P := fun Q ha hb => z Q ha\n    hb\n')
     out.append(('R2, and R3 across a line break', n['R2'] == 1 and n['R3'] == 2 and 'fun Q hShape => z Q hShape\n' in t, n))
+    t, n, r = run(p, 'theorem e : (Q : BinForm) → Q.a = 1 → Q.b = 1 → P :=\n  fun Q ha hb => z Q ha hb\n')
+    out.append(('R2B, the unnamed arrow form on a theorem`s line', n['R2B'] == 1 and n['R3'] == 2 and
+                'theorem e : (Q : BinForm) → FamShape Q → P :=\n  fun Q hShape => z Q hShape\n' in t and not r, n))
+    t, n, r = run(p, '* `(Q : BinForm) → Q.a = 1 → Q.b = 1 → F`\ntheorem familyBody_of_a_one_b_one : (Q : BinForm) → Q.a = 1 → Q.b = 1 → F := x\n')
+    out.append(('R2B not on a comment line nor on [T](5)`s statement, both left as residue', n['R2B'] == 0 and len(r) == 2, n))
     t, n, r = run(p, '  have h := ha hb\' x\n  exact hha hb\n')
     out.append(('R3 refused on hb\' and on hha, both left as residue', n['R3'] == 0 and len(r) == 2, (n, r)))
     t, n, r = run(p, '  exact (famLattice_summable ha hb (c := 1) h).congr (fun p => by simp only [famQN_cast ha hb])\n')
