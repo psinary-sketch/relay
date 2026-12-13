@@ -14,7 +14,7 @@ set beside the same read at the cited tag; one disposition each:
 and beside it (4)(d)'s test: the row cites its kernel's newest tag, AT THE NEWEST, or names another, CITES ANOTHER TAG. A row that
 cites another tag, or reads otherwise than SAME, is named with its paper and label for the closing, printed whole; then the paper does not go to the gate as an entry ((4)(d)).
 The controls run first, through the same function as the rows, as b793 ran them: a planted row whose name stands at no tag (GONE); a planted
-row whose line is off by one (MOVED); the two rows of the map at SIDE-kernel v1.11, written as rows (SAME). Where a control is not as wanted
+row whose line is off by one (MOVED); the two rows of the map at SIDE-kernel v1.12, written as rows (SAME). Where a control is not as wanted
 the rows are not read and the bank says so. Nothing is fetched; no paper, map or kernel is written; no folder of the host printed.
 
   python -X utf8 -u tools/b806_repin.py dry      prints the reading; writes nothing
@@ -208,18 +208,21 @@ def map_rows_at(B, kernel, tag):
 def controls(B, K, F, newest):
     """(lines, all as wanted)."""
     L, ok = [], True
-    mr = map_rows_at(B, 'SIDE-kernel', 'v1.11')
-    L.append('  the map`s rows at SIDE-kernel v1.11 (MAP_OF_LEAN.md at %s): %d -- %s' % (GD_REV, len(mr), '; '.join('%s at %s :%d' % x for x in mr)))
+    # ### b806, mended forward after the dry of 18:23:29Z: at 16354e7e the map holds no row at SIDE-kernel v1.11, each of its SIDE-kernel rows
+    # ### standing at v1.12; the control takes the map's first two rows at v1.12, the same four cases (GONE, MOVED, SAME, SAME)
+    mall = map_rows_at(B, 'SIDE-kernel', 'v1.12')
+    mr = mall[:2]
+    L.append('  the map`s rows at SIDE-kernel v1.12 (MAP_OF_LEAN.md at %s): %d, the first two taken -- %s' % (GD_REV, len(mall), '; '.join('%s at %s :%d' % x for x in mr)))
     ok &= len(mr) == 2
     cases = []
     if mr:
         full, path, line = mr[0]
-        cases.append(('GONE', 'a planted row whose name stands at no tag', ['P-1', 'planted', '`Planted793NoSuchDeclaration`', 'SIDE-kernel v1.11',
+        cases.append(('GONE', 'a planted row whose name stands at no tag', ['P-1', 'planted', '`Planted793NoSuchDeclaration`', 'SIDE-kernel v1.12',
                                                                               '`%s` :%d' % (path, line), '-', '-']))
         cases.append(('MOVED', 'a planted row whose line is off by one (%s stated at :%d, declared at :%d)' % (full, line + 1, line),
-                      ['P-2', 'planted', '`%s`' % full, 'SIDE-kernel v1.11', '`%s` :%d' % (path, line + 1), '-', '-']))
+                      ['P-2', 'planted', '`%s`' % full, 'SIDE-kernel v1.12', '`%s` :%d' % (path, line + 1), '-', '-']))
     for full, path, line in mr:
-        cases.append(('SAME', 'the map`s row %s at SIDE-kernel v1.11' % full, ['P-3', 'the map', '`%s`' % full, 'SIDE-kernel v1.11', '`%s` :%d' % (path, line), '-', '-']))
+        cases.append(('SAME', 'the map`s row %s at SIDE-kernel v1.12' % full, ['P-3', 'the map', '`%s`' % full, 'SIDE-kernel v1.12', '`%s` :%d' % (path, line), '-', '-']))
     for want, what, c in cases:
         ds, _why = dispose(B, K, F, c, None, newest)
         got = [d['disposition'] for d in ds]
