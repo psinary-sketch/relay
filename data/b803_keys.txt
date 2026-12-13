@@ -1,0 +1,611 @@
+PART 2 OF THE DELIVERY OF (R413): THE KEYS FOR ELEVEN PAPERS, IN THE FORM tools/b779_keys.py READS. Written against the editions of record at PLACE-papers 9ea1a4b6, each equal in bytes to the copy inside the gated repository at 6cb5f3f1. This file holds the keys of groups A, B, F, S and M.
+
+THE TWO GROUPS. Group A, the keys numbered H: fixes of fact, of a pointer, of a count, of a citation or of a repeated passage, each the recommendation of the candidates document as the author's word of 12 December 2026 took it ("recommendations fixes etc approved as far as consistent"), each read again at its place before it was written. Group B, the keys numbered G: wording of the navigator's on three matters the author has steered (where the Hypothesis stands, the five paths, the distributive law as an interface) on "separate" for the monograph's two strategies, and a title for the monograph's Chapter 26. Each item of group B opens with the words "wording shown to the author", ; the author's word of 12 December 2026, 18:01Z, approved it ("ok to apply all candidates recommendations"), with the wording on counts and on the paths re-cut under the same word. Group F, the keys numbered F, where the file holds it: the family's sentence for The Control at Discriminant −23, from the sentence (R412) wrote for the outcome where the target compiles, with its Correspondence row, its pin and one Placement line. Group S, the keys numbered S, where the file holds it: the two predictions of 20 November 2026 that b800 scored as held and that still inform a paper's body, each a paragraph with its row of standing; the two that were refuted go to the errata text of the ruling and to no paper's body, by the author's word of 12 December 2026. Group M, the keys numbered M, where the file holds it: in each paper of this file whose contribution statement is still its last line, two keys that move the line to the opening of the References and change no word of it, as the line [L2] of (R406) at OPEN_TRAILS :20916 holds for that paper's next edition.
+
+HOW A KEY IS APPLIED. As part 2 of the delivery of (R389) says it (data/b779_keys.txt :3), which this file takes whole: keys in the order of this file, each to the text as the keys before it have left it; REPLACE-PART on a run of characters, which may cross lines; REPLACE-LINE on the line that opens with the anchor; NEW may hold more than one line; found once, applied; found not once, returned with its id and its count. The kinds used here are REPLACE-PART, REPLACE-LINE, PARAGRAPH-AFTER and INSERT-AFTER, the last two as tools/b779_keys.py applies them (a blank line and NEW after the anchor's line; NEW as a new line straight after a table row). Key SI-H2 is of the kind REPLACE-LINE so that the line it replaces, which holds a web address, is not written out in this file. In keys BK-H23 and BK-H27, NEW is empty: the run is removed.
+
+EACH EDITION: the source, its size and sha256; the new file written beside it; the composition's expected size and sha256. 121 keys in 11 papers: 61 of group A, 24 of group B, and a version key or two for each paper.
+  phase1.5/proofs/THE_RESIDUE_OF_RH_v2_8.md : 54131 bytes, sha256 504555194475958956a7fa06cfee2c2598e419f76230c166a15209ea506d2634 -> phase1.5/proofs/THE_RESIDUE_OF_RH_v2_9.md : 54588 bytes, sha256 4fc845d365cae3b930596fbca6b4f5ae5370cea527b20af9d0110a18794eb39a ; keys 8
+  day1/Which_Structure_Confines_v3_1_4.md : 34373 bytes, sha256 ef15ec232200ec0041f6217174e64cedf97bd7a742d3952bbc05b7aa7cddbab7 -> day1/Which_Structure_Confines_v3_1_5.md : 35163 bytes, sha256 96a305f198bdbb6c04d50630aa5244d4ad24d556aedb342926a122a9fa236b9e ; keys 7
+  day1/Spectral_Inertness_v3_3.md : 19414 bytes, sha256 29c72811424e3e7729ff1eefe190c7a7086c281f20e4be3228d7ad7e334e223d -> day1/Spectral_Inertness_v3_4.md : 20402 bytes, sha256 9b8d85d27472c0635b9c63333b749f3d3ba2b13ec2494850fb0356334504d095 ; keys 9
+  day1/Silence_of_Foundations_v3_3.md : 31861 bytes, sha256 fbb418c035716e396a04ce999c47df07755ac95a40cf3e6c2a6fb87a5e7e2b64 -> day1/Silence_of_Foundations_v3_4.md : 31560 bytes, sha256 893d24228376badace777723d97ad948b7dc34ca9ad858cc654266a5b99aae0b ; keys 3
+  day1/Exhaustive_Enumeration_v3_4.md : 24393 bytes, sha256 b515e8176dc92d70473c8c585c05b2f35445f7b9a7143b7c960ae707903d7f72 -> day1/Exhaustive_Enumeration_v3_5.md : 24920 bytes, sha256 d5b0bc6171f65c5678e436dec6c6b42675911619b71c43b730dd4377d7a94f9b ; keys 9
+  day1/Third_Identity_Element_v4_4.md : 32224 bytes, sha256 8869d8b8ee2192746f299cda0e1091a91feb9bcd2fb0f5e9b608319c1a14d5bf -> day1/Third_Identity_Element_v4_5.md : 33103 bytes, sha256 7fdc8542114d42cfdee51b4a15749f9ea9375afb143dbf87012b1e92310cbb9c ; keys 13
+  phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE_v1_9.md : 75203 bytes, sha256 1ed2ecd9ec7d422ebaeadce4c49d6de28e4b2ea0a8b207aede70f0b28a972fd7 -> phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE_v1_10.md : 75491 bytes, sha256 08e1f2774b040e795007c61e539cfe86ca53d91344e255340a620b58c2b6ecfc ; keys 5
+  phase1.5/spectral/BALANCE_AND_POSITIVITY_v1_0_5.md : 27860 bytes, sha256 048bb70b558e1483eda411ea83443b826dd9aa4bc2296adb1e8c452e85fde5e9 -> phase1.5/spectral/BALANCE_AND_POSITIVITY_v1_0_6.md : 27998 bytes, sha256 283f0a98e3f96985cd7a0d0261bea6fa43c2c22f390391537d5608c99d00665a ; keys 4
+  day1/A_Place_to_Stand_v7_6.md : 301213 bytes, sha256 4da1b285643f28a9f355131effccd6d38c2e8f49d072477193193a575d90bb73 -> day1/A_Place_to_Stand_v7_7.md : 304225 bytes, sha256 1acbc713a5ffa9475d9b71ef8ffc2731aae9ceb4949931270ca53e81fee01f89 ; keys 47
+  phase1.5/spectral/THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_7.md : 78756 bytes, sha256 71140a78432fe86d56c07d967e6e2e7148454f84f1d1f49f2f59410e7b36340d -> phase1.5/spectral/THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_8.md : 81704 bytes, sha256 3df004d96bf59ab5af6c3b93594b39a46134346104861f19382f6bbcd3abd5a7 ; keys 11
+  phase1.5/simplicity/SIMPLICITY_OF_RIEMANN_ZEROS_v2_0_5.md : 24215 bytes, sha256 4cc591c7984cebbf2b31184177d7911aed072ecd3d273e074312897175a6216c -> phase1.5/simplicity/SIMPLICITY_OF_RIEMANN_ZEROS_v2_0_6.md : 25914 bytes, sha256 859171d5cb52239177eb5c4dcafaf7b88b824ee4e19991ecf0f31ce8f86178c6 ; keys 5
+
+The version keys are dated 2026-12-13. Where the act's date by the tool is another day, the seat takes the other dating of this part where the delivery holds it, and else writes no edition and says so in one line. Each composition was computed at the navigator's seat by the rule above, each anchor found once: a control on seen data and no test. The tool's own dry run is the check of record.
+
+WHAT THIS FILE LEAVES OUT, each for a reason the navigator's note gives: the Placement sections of fifteen papers (one decision for all); the relation (ST)³ in The Instructions and the wording on "independent" there and in Paths (they wait on the author's marks and on Tate read at the text); the internal vocabulary of the monograph's section on how the account was reached, the entries its References lack for two books, and the kernel's type of "seven named discriminants" in Chapter 7 and row B1 (each the author's to say); citations whose fix is the author's choice (the papers on three other problems in §28.3, the example in Paths §7, banks and ledgers cited by path). Two items of the candidates document fell away when read again at their place: the table of The Instructions' Formal Verification has a head that says what its counts count, and the sentence of its Remark runs on after the colon.
+
+==== phase1.5/proofs/THE_RESIDUE_OF_RH_v2_8.md ====
+
+KEY RE-H1 | REPLACE-PART | candidate 1: §8 says Theorem A stands in writing; the paper's own §7 and row F6 say its statement is compiled on five named premises | the paper, §7 and row F6 ; SIDE-lv-conservation v0.18.0 SIDELvConservation/TheoremA.lean :160, :1133, the statement read
+ANCHOR>>and the inequality for n up to T² by Theorem A, in writing. In the compiled statement the second is still assumed.<<ANCHOR
+NEW>>and the inequality for n up to T² by Theorem A, proved in Appendix A. Its statement is compiled with what it takes from computation and from the literature kept as hypotheses: the zeros to height T on the line, no zero of ordinate under 14, an explicit bound for the number of zeros to a given height, and the two symmetries of the multiplicity (F6). In the compiled statement R1 the second is still assumed, through F1.<<NEW
+
+KEY RE-H2 | REPLACE-PART | candidate 1: §9 says of Theorem A "not yet in Lean" | as the key before
+ANCHOR>>R1 is a conjunction whose parts are each met apart, the second in writing and not yet in Lean.<<ANCHOR
+NEW>>R1 is a conjunction whose parts are each met apart, the second by Theorem A (F6), though R1 itself still assumes it through F1.<<NEW
+
+KEY RE-H3 | REPLACE-PART | candidate 1: §9 proposes a compiled statement of Theorem A as work not done; it is done (F6), and the wider range alone is proposed | as the key before
+ANCHOR>>**Theorem A in Lean, and its range.** A compiled statement of Theorem A, with the bound on the count of zeros as its one named premise, would replace F1. The proof's margin suggests<<ANCHOR
+NEW>>**The range of Theorem A.** Theorem A is compiled, with its inputs from computation and the literature kept as hypotheses (§8, F6), and F1 stands unedited beside it. The proof's margin suggests<<NEW
+
+KEY RE-H4 | REPLACE-PART | candidate 1: the close of the same paragraph | as the key before
+ANCHOR>>Both are proposed here and not done.<<ANCHOR
+NEW>>The wider range is proposed here and not done.<<NEW
+
+KEY RE-H5 | REPLACE-PART | candidate 1: the table of reach says of Theorem A "Not compiled." | as the key before
+ANCHOR>>who found none that touch the result. Not compiled. |<<ANCHOR
+NEW>>who found none that touch the result; its statement is compiled, with its inputs from computation and the literature kept as hypotheses (§8, F6). |<<NEW
+
+KEY RE-M1 | REPLACE-PART | the contribution statement stands in the References and is not the last thing read: here it leaves the foot | the author's word of 9 December 2026 ; OPEN_TRAILS :20916, the line [L2] of (R406), whose trigger is this paper's next edition
+ANCHOR>>
+
+*Computational workflow assisted by various LLM instances. Mathematical content, strategies of argument, and editorial decisions are the author's.*<<ANCHOR
+NEW>><<NEW
+
+KEY RE-M2 | REPLACE-PART | the same word: the contribution statement opens the References | as the key before
+ANCHOR>>## References
+
+- E. Bombieri and J. C. Lagarias, *Complements t<<ANCHOR
+NEW>>## References
+
+*Computational workflow assisted by various LLM instances. Mathematical content, strategies of argument, and editorial decisions are the author's.*
+
+- E. Bombieri and J. C. Lagarias, *Complements t<<NEW
+
+KEY RE-V1 | REPLACE-PART | version | navigator 2026-12-13
+ANCHOR>>v2.8, 2026-12-10<<ANCHOR
+NEW>>v2.9, 2026-12-13<<NEW
+
+==== day1/Which_Structure_Confines_v3_1_4.md ====
+
+KEY WS-H1 | REPLACE-PART | candidate 5: "against 933 on two functions" stands with no explanation; the clause of The Alpöge Archive §7 is carried | The Alpöge Archive Beside Weil's Criterion v1.3, §7, the sentence read
+ANCHOR>>On the full window the control's form is negative from λ² = 28, against 933 on two functions.<<ANCHOR
+NEW>>On the full window the control's form has a negative eigenvalue from λ² = 28 on, against λ² near 933 on the family of two functions computed earlier and the compiled window λ² = 1024 (*The Alpöge Archive Beside Weil's Criterion*, §7).<<NEW
+
+KEY WS-H2 | REPLACE-PART | candidate 5: "seven function classes" beside a table of nine rows; the two rows not counted are named | the paper, the table of The Complete Record, nine rows, and the seven classes its Scope names
+ANCHOR>>The sample covers seven function classes, each containing infinitely many individual functions.<<ANCHOR
+NEW>>The sample covers seven function classes, each containing infinitely many individual functions. Two rows of the table are not counted among them: the product ζ(s + c/2) ζ(s − c/2), a construction that keeps the Euler product and drops the size bound, and the Selberg class, where the record is a conjecture.<<NEW
+
+KEY WS-G1 | REPLACE-PART | wording shown to the author, candidate 7: the distributive law listed as a source of constraints on the zeros, beside the collection's account of it as the interface that carries nothing in s | The Instructions v5.4, Internal (distributive law) and row n₄ ; A Place to Stand v7.6 §15.5, §15.6 ; The Exclusion Argument v1.2 ; The Silence of Foundations v3.3
+ANCHOR>>All zero-location constraints trace to ℚ's field structure — its additive group, multiplicative group, and distributive law.<<ANCHOR
+NEW>>All zero-location constraints trace to ℚ's field structure: to its additive group and its multiplicative group, the distributive law being the interface between the two, which carries nothing in s (*The Instructions in the Specification of ξ(s), Stage by Stage*, this collection).<<NEW
+
+KEY WS-G2 | REPLACE-PART | wording shown to the author, candidate 7: the sentence stands in the deposited edition, so the note for its readers takes a row | PLACE-papers outputs/DEPOSITED-v1.1.2/Which_Structure_Confines.md :119, read
+ANCHOR>>| "the one certified premise", and the closing line's "a proof of Theorem (RH)" | The monograph's criterion is compiled (E8). |<<ANCHOR
+NEW>>| "the one certified premise", and the closing line's "a proof of Theorem (RH)" | The monograph's criterion is compiled (E8). |
+| "All zero-location constraints trace to ℚ's field structure — its additive group, multiplicative group, and distributive law" | They trace to the additive and the multiplicative group. The distributive law is the interface between the two and carries nothing in s. |<<NEW
+
+KEY WS-M1 | REPLACE-PART | the contribution statement stands in the References and is not the last thing read: here it leaves the foot | the author's word of 9 December 2026 ; OPEN_TRAILS :20916, the line [L2] of (R406), whose trigger is this paper's next edition
+ANCHOR>>
+
+*Computational workflow assisted by various LLM instances. Mathematical content, strategies of argument, and editorial decisions are the author's.*<<ANCHOR
+NEW>><<NEW
+
+KEY WS-M2 | REPLACE-PART | the same word: the contribution statement opens the References | as the key before
+ANCHOR>>## References
+
+
+- *Spectral Inertness of the Product Formula*, a<<ANCHOR
+NEW>>## References
+
+*Computational workflow assisted by various LLM instances. Mathematical content, strategies of argument, and editorial decisions are the author's.*
+
+- *Spectral Inertness of the Product Formula*, a<<NEW
+
+KEY WS-V1 | REPLACE-PART | version | navigator 2026-12-13
+ANCHOR>>v3.1.4, 2026-12-10<<ANCHOR
+NEW>>v3.1.5, 2026-12-13<<NEW
+
+==== day1/Spectral_Inertness_v3_3.md ====
+
+KEY SI-H1 | REPLACE-PART | candidate 10: the letter Φ stands for two normalisations across the collection; one sentence says they give the same function of s | The Unconditional Surround v1.7 §2, its Φ and its integral, read ; the substitution u = t² checked on the page
+ANCHOR>>where Φ encodes the geometry of the compact subgroup C¹_ℚ as a function on ℝ₊.<<ANCHOR
+NEW>>where Φ encodes the geometry of the compact subgroup C¹_ℚ as a function on ℝ₊. Other papers of this collection write Φ(t) = Σ_{n ≥ 1} exp(−π n² t) and integrate it against t^(s/2 − 1) dt; with u = t² the integral here becomes that one, and Λ(s) is the same function.<<NEW
+
+KEY SI-H2 | REPLACE-LINE | candidate 9, ruled by the author on 12 December: the kernels are named alone; the line that holds a web address is replaced by the kernel's name and tag | the author's word of 12 December 2026 on the candidates of the deposit read ; the paper's Correspondence, whose rows name SIDE-kernel v1.12
+ANCHOR>>The kernel repository is publicly available.<<ANCHOR
+NEW>>The kernel is SIDE-kernel, read at the tag `v1.12`; the Correspondence gives each statement's file and line.<<NEW
+
+KEY SI-G1 | REPLACE-PART | wording shown to the author, candidate 7: the corollary's title and lead | as key WS-G1
+ANCHOR>>**Corollary (Three Sources).**
+All zero-location constraints in the Tate construction of ξ(s) trace to ℚ's field structure:<<ANCHOR
+NEW>>**Corollary (Two Sources and an Interface).**
+All zero-location constraints in the Tate construction of ξ(s) trace to ℚ's field structure, and within it to the two structures that carry s:<<NEW
+
+KEY SI-G2 | REPLACE-PART | wording shown to the author, candidate 7: the corollary's third member | as key WS-G1 ; Which Structure Confines v3.1.4, where the size bound stands with the Euler product
+ANCHOR>> **Distributive law** a(b+c) = ab+ac: the coupling produces the Ramanujan bound and the Dirichlet–Euler identity.<<ANCHOR
+NEW>> **Distributive law** a(b+c) = ab+ac: the interface between the two. It holds for all integers and does not involve s, so it is silent on where the zeros lie, as the product formula is (*The Instructions in the Specification of ξ(s), Stage by Stage*, this collection). The size bound on the coefficients stands with the Euler product (*Which Structure Confines the Zeros?*, this collection).<<NEW
+
+KEY SI-G3 | REPLACE-PART | wording shown to the author, candidate 7: the row that names the corollary | as key SI-G1
+ANCHOR>>| The Three Sources corollary and the Closure corollary |<<ANCHOR
+NEW>>| The corollary on the two sources and the interface, and the Closure corollary |<<NEW
+
+KEY SI-G4 | REPLACE-PART | wording shown to the author, candidate 7: the corollary stands in the deposited edition, so the note for its readers takes a row | PLACE-papers outputs/DEPOSITED-v1.1.2/Spectral_Inertness.md :69, read
+ANCHOR>>*The Silence of Foundations* surveys nine systems and carries no count of predictions. |<<ANCHOR
+NEW>>*The Silence of Foundations* surveys nine systems and carries no count of predictions. |
+| The Corollary (Three Sources): "Distributive law a(b+c) = ab+ac: the coupling produces the Ramanujan bound and the Dirichlet–Euler identity" | The distributive law is the interface between the additive and the multiplicative structure; it does not involve s and is silent on where the zeros lie. The corollary now names two sources and the interface, and the size bound stands with the Euler product. |<<NEW
+
+KEY SI-M1 | REPLACE-PART | the contribution statement stands in the References and is not the last thing read: here it leaves the foot | the author's word of 9 December 2026 ; OPEN_TRAILS :20916, the line [L2] of (R406), whose trigger is this paper's next edition
+ANCHOR>>
+
+*Computational workflow assisted by various LLM instances. Mathematical content, strategies of argument, and editorial decisions are the author's.*<<ANCHOR
+NEW>><<NEW
+
+KEY SI-M2 | REPLACE-PART | the same word: the contribution statement opens the References | as the key before
+ANCHOR>>## References
+
+
+- *The Silence of Foundations*, a companion pape<<ANCHOR
+NEW>>## References
+
+*Computational workflow assisted by various LLM instances. Mathematical content, strategies of argument, and editorial decisions are the author's.*
+
+- *The Silence of Foundations*, a companion pape<<NEW
+
+KEY SI-V1 | REPLACE-PART | version | navigator 2026-12-13
+ANCHOR>>v3.3, 2026-12-10<<ANCHOR
+NEW>>v3.4, 2026-12-13<<NEW
+
+==== day1/Silence_of_Foundations_v3_3.md ====
+
+KEY SF-H1 | REPLACE-LINE | candidate 15: the passage on the harmonic oscillator stands twice; the earlier one points to the later | the paper, Why and Scope and Falsification, both read
+ANCHOR>>**Scope.** The principle applies to interfaces between independent structures.<<ANCHOR
+NEW>>**Scope.** The principle applies to interfaces between independent structures. A system with one structure is outside it, and the two candidate counterexamples of that kind are worked under *Scope and Falsification* below.<<NEW
+
+KEY SF-H2 | REPLACE-PART | candidate 15: the one sentence the earlier passage held alone is kept, at the later place | as the key before
+ANCHOR>>The counterexample sharpens the scope rather than refuting the principle.<<ANCHOR
+NEW>>The counterexample sharpens the scope rather than refuting the principle. Under an alternative decomposition (kinetic vs. potential energy), the oscillator's Lagrangian L = T − V is itself an interface between two structures, and it is universal in form while silent about specific solutions, consistent with the principle.<<NEW
+
+KEY SF-V1 | REPLACE-PART | version | navigator 2026-12-13
+ANCHOR>>v3.3, 2026-12-11<<ANCHOR
+NEW>>v3.4, 2026-12-13<<NEW
+
+==== day1/Exhaustive_Enumeration_v3_4.md ====
+
+KEY EE-H1 | REPLACE-PART | candidate 13: "converge in" for translations that arrive at one object | the author's word of 12 December 2026 on the candidates of the deposit read
+ANCHOR>>The translations converge in a single object — the Tate integral:<<ANCHOR
+NEW>>The translations meet in a single object — the Tate integral:<<NEW
+
+KEY EE-H2 | REPLACE-PART | candidate 10: the letter Φ, as key SI-H1 | as key SI-H1
+ANCHOR>>where Λ(s) = π^(−s/2) Γ(s/2) ζ(s) and ξ(s) = ½ s(s − 1) Λ(s).<<ANCHOR
+NEW>>where Λ(s) = π^(−s/2) Γ(s/2) ζ(s) and ξ(s) = ½ s(s − 1) Λ(s). Other papers of this collection write Φ(t) = Σ_{n ≥ 1} exp(−π n² t) and integrate it against t^(s/2 − 1) dt; with u = t² the integral here becomes that one, and Λ(s) is the same function.<<NEW
+
+KEY EE-H3 | REPLACE-PART | candidate 12: "the count of seven" named among what is compiled; the kernel compiles the size of a type with seven constructors | SIDE-kernel v1.12 Bridge/TheBridgeComplete.lean :223-:228, the kernel's own note on the conjunct, read ; The Exclusion Argument v1.2 row E11
+ANCHOR>>The template and its parts are compiled: the exclusion principle, the count of seven under the companion paper's rule, the per-class conditions on σ, and Ostrowski's theorem.<<ANCHOR
+NEW>>The template and its parts are compiled: the exclusion principle, the catalogue as a type of seven classes, the per-class conditions on σ, and Ostrowski's theorem. That the classes number seven is the companion paper's rule for counting, argued there stage by stage; what the kernel compiles of it is the size of that type.<<NEW
+
+KEY EE-H4 | REPLACE-PART | candidate 12: row M5, its claim | as the key before
+ANCHOR>>| M5 | At ξ(s): the count of seven classes, the per-class conditions on a real σ, and Ostrowski's classification, together |<<ANCHOR
+NEW>>| M5 | At ξ(s): the seven classes as a defined type with its size, the per-class conditions on a real σ, and Ostrowski's classification, together |<<NEW
+
+KEY EE-H5 | REPLACE-PART | candidate 12: row M5, its grade, set as row E11 of The Exclusion Argument grades the sibling count | as key EE-H3
+ANCHOR>>| DERIVES as a conjunction; of the per-class conditions, C₁ to C₄ are each<<ANCHOR
+NEW>>| DERIVES as a conjunction; its count is the size of a type with seven constructors, by `decide`, and NOT THE CLAIM that the classes number seven; of the per-class conditions, C₁ to C₄ are each<<NEW
+
+KEY EE-H6 | REPLACE-PART | candidates 14 and 27: a paper outside the collection is cited with no word on where it stands | REGISTRY at PLACE-papers 9ea1a4b6, read 12 December: a method paper of the second phase
+ANCHOR>>- *The Global Section*, a paper of the programme.<<ANCHOR
+NEW>>- *The Global Section*, a paper of the programme's second phase, outside this collection.<<NEW
+
+KEY EE-M1 | REPLACE-PART | the contribution statement stands in the References and is not the last thing read: here it leaves the foot | the author's word of 9 December 2026 ; OPEN_TRAILS :20916, the line [L2] of (R406), whose trigger is this paper's next edition
+ANCHOR>>
+
+*Computational workflow assisted by various LLM instances. Mathematical content, strategies of argument, and editorial decisions are the author's.*<<ANCHOR
+NEW>><<NEW
+
+KEY EE-M2 | REPLACE-PART | the same word: the contribution statement opens the References | as the key before
+ANCHOR>>## References
+
+- *A Place to Stand*, the companion monograph.<<ANCHOR
+NEW>>## References
+
+*Computational workflow assisted by various LLM instances. Mathematical content, strategies of argument, and editorial decisions are the author's.*
+
+- *A Place to Stand*, the companion monograph.<<NEW
+
+KEY EE-V1 | REPLACE-PART | version | navigator 2026-12-13
+ANCHOR>>v3.4, 2026-12-10<<ANCHOR
+NEW>>v3.5, 2026-12-13<<NEW
+
+==== day1/Third_Identity_Element_v4_4.md ====
+
+KEY TI-H1 | REPLACE-PART | candidate 17: d is called the discriminant; the discriminants of the seven fields are −3, −8, −4, 8, 12, 24, −24 | The Pair {2, 3} v1.3 §3, the discriminants as given there
+ANCHOR>>Q(√d) for the quadratic field of discriminant d.<<ANCHOR
+NEW>>Q(√d) for the quadratic field with squarefree d, whose discriminant is d when d ≡ 1 (mod 4) and 4d otherwise.<<NEW
+
+KEY TI-H2 | REPLACE-PART | candidate 17 | as key TI-H1
+ANCHOR>>Each nontrivial discriminant d ∈ {−3, −2, −1, 2, 3, 6, −6} is one of<<ANCHOR
+NEW>>Each d ∈ {−3, −2, −1, 2, 3, 6, −6} is one of<<NEW
+
+KEY TI-H3 | REPLACE-PART | candidate 17: the table's column head | as key TI-H1
+ANCHOR>>| Class | Source | Discriminant d | Field |<<ANCHOR
+NEW>>| Class | Source | d | Field |<<NEW
+
+KEY TI-H4 | REPLACE-PART | candidate 17 | as key TI-H1
+ANCHOR>>The table uses each of the seven discriminants once.<<ANCHOR
+NEW>>The table uses each of the seven values of d once.<<NEW
+
+KEY TI-H5 | REPLACE-PART | candidate 17: the sentence that all divide 24 is said of the discriminants themselves | as key TI-H1
+ANCHOR>>The seven discriminants d ∈ {−3, −2, −1, 2, 3, 6, −6} all divide 24, so every Legendre symbol<<ANCHOR
+NEW>>The discriminants of the seven fields, −3, −8, −4, 8, 12, 24 and −24 for d = −3, −2, −1, 2, 3, 6, −6, all divide 24, so every Legendre symbol<<NEW
+
+KEY TI-H6 | REPLACE-PART | candidate 17 | as key TI-H1
+ANCHOR>>Each of the seven discriminants determines one nontrivial character χ_d<<ANCHOR
+NEW>>Each of the seven fields determines one nontrivial character χ_d<<NEW
+
+KEY TI-H7 | REPLACE-PART | candidate 16: an element is said to be the kernel of three characters, and characters to vanish on it; it lies in their kernels, where each takes the value +1 | The Pair {2, 3} v1.3 §5, the proof as given there
+ANCHOR>>each nontrivial element of (ℤ/2)³ is the kernel of exactly three nontrivial characters (the three characters that vanish on it) and is outside the kernel of the other four.<<ANCHOR
+NEW>>each nontrivial element of (ℤ/2)³ lies in the kernel of exactly three nontrivial characters (the three that take the value +1 on it) and outside the kernel of the other four.<<NEW
+
+KEY TI-H8 | REPLACE-PART | candidate 16 | as the key before
+ANCHOR>>Exactly three of the seven nontrivial characters vanish on [p] (have [p] in their kernel), giving χ_d(p) = +1.<<ANCHOR
+NEW>>Exactly three of the seven nontrivial characters have [p] in their kernel, giving χ_d(p) = +1.<<NEW
+
+KEY TI-H9 | REPLACE-PART | candidates 3 and 14: The Euler Specification stands outside the collection; the matter cited stands inside it | Invariance Barriers v2.6 §5, "One field, combined two ways", read
+ANCHOR>>| The Dedekind zeta function at class number above 1, and the class-resolved Euler product | *The Euler Specification* |<<ANCHOR
+NEW>>| The Dedekind zeta function at class number above 1, and the class-resolved Euler product | *Invariance Barriers in Analytic Number Theory*, §5, at the field ℚ(√−23) of class number 3 |<<NEW
+
+KEY TI-H10 | REPLACE-PART | candidate 18: a paper outside the collection is cited with no word on where it stands | REGISTRY at PLACE-papers 9ea1a4b6, read 12 December
+ANCHOR>>*The Arithmetic Origin of the Steane Code* develops both.<<ANCHOR
+NEW>>*The Arithmetic Origin of the Steane Code*, a paper of the programme's second phase outside this collection, develops both.<<NEW
+
+KEY TI-H11 | REPLACE-PART | candidate 18 | as the key before
+ANCHOR>>*Trivium [[7, 1, 3]] Code Verification* splits the seven coordinates<<ANCHOR
+NEW>>*Trivium [[7, 1, 3]] Code Verification*, a computation of the programme's second phase outside this collection, splits the seven coordinates<<NEW
+
+KEY TI-H12 | REPLACE-PART | candidates 16 and 17: both wordings stand in the deposited edition, so the note for its readers takes two rows | PLACE-papers outputs/DEPOSITED-v1.1.2/Third_Identity_Element.md :9, :172, :176, read
+ANCHOR>>The two counts agree because 5 = 2² + 1, a fact about the pair. |<<ANCHOR
+NEW>>The two counts agree because 5 = 2² + 1, a fact about the pair. |
+| "Q(√d) for the quadratic field of discriminant d", and "The seven discriminants d ∈ {−3, −2, −1, 2, 3, 6, −6} all divide 24" | d is the squarefree number under the root. The discriminants of the seven fields are −3, −8, −4, 8, 12, 24 and −24, and it is these that all divide 24. |
+| In the proof of the splitting proposition, a nontrivial element "is the kernel of exactly three nontrivial characters (the three characters that vanish on it)" | The element lies in the kernel of three characters, each of which takes the value +1 on it. The count and the proposition stand as they were. |<<NEW
+
+KEY TI-V1 | REPLACE-PART | version | navigator 2026-12-13
+ANCHOR>>v4.4, 2026-12-11<<ANCHOR
+NEW>>v4.5, 2026-12-13<<NEW
+
+==== phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE_v1_9.md ====
+
+KEY PA-H1 | REPLACE-PART | candidate 20: "the control" stands between ζ and the Davenport–Heilbronn function | the paper, §5 and §8, where it is "the control at −23"
+ANCHOR>>A test of the third point was run at the control. An average<<ANCHOR
+NEW>>A test of the third point was run at the control at −23. An average<<NEW
+
+KEY PA-H2 | REPLACE-PART | candidate 20: Theorem A's named premises are given as two; the statement has five | The Residue of the Riemann Hypothesis v2.8 row F6 ; SIDE-lv-conservation v0.18.0 SIDELvConservation/TheoremA.lean :160, the statement read
+ANCHOR>>an explicit bound for the number of zeros to a given height and the absence of zeros of ordinate under 14 are its named premises.<<ANCHOR
+NEW>>The compiled statement of Theorem A takes as hypotheses the zeros to height T on the line, the absence of zeros of ordinate under 14, an explicit bound for the number of zeros to a given height, and the two symmetries of the multiplicity, which hold when each zero is counted once (row F6 of that paper).<<NEW
+
+KEY PA-H3 | REPLACE-PART | candidate 20: a read that is owed is printed in a row; the row says what was read | the author's word of 12 December 2026 on the candidates of the deposit read
+ANCHOR>>a read of Mathlib at commit `5e932f97` on 22 July 2026; to be read again at the current commit |<<ANCHOR
+NEW>>a read of Mathlib at commit `5e932f97` on 22 July 2026 |<<NEW
+
+KEY PA-G1 | REPLACE-PART | wording shown to the author, candidate 20: the table of reach says where the Hypothesis stands in the form "does not decide it"; the form of The Exclusion Argument §1 is taken, with the end that is compiled named | The Exclusion Argument v1.2 §1 ; the criterion paper v3.5 row C10
+ANCHOR>>| it locates the Hypothesis and does not decide it |<<ANCHOR
+NEW>>| a location: it carries the question of the zeros to one named statement, Weil's inequality on the test class, compiled as equivalent to the Hypothesis in both directions (the criterion paper) |<<NEW
+
+KEY PA-V1 | REPLACE-PART | version | navigator 2026-12-13
+ANCHOR>>v1.9, 2026-12-11<<ANCHOR
+NEW>>v1.10, 2026-12-13<<NEW
+
+==== phase1.5/spectral/BALANCE_AND_POSITIVITY_v1_0_5.md ====
+
+KEY BA-G1 | REPLACE-PART | wording shown to the author, candidate 2: a second place that says where a Hypothesis stands, in the form "not proved"; the sentence says what is compiled at a character and points to the criterion paper | the paper, rows D1 and D2 ; the criterion paper v3.5
+ANCHOR>>What is compiled at a character is D1 and D2, and the Generalized Hypothesis at χ has the standing of the Hypothesis: equivalent to a compiled inequality, and not proved.<<ANCHOR
+NEW>>What is compiled at a character is D1 and D2: the inequality at χ is equivalent to the Generalized Hypothesis at χ, in both directions, and the same holds over the characters of a modulus. Where the Hypothesis stands is said in the criterion paper, *Weil Positivity Is Equivalent to the Riemann Hypothesis*.<<NEW
+
+KEY BA-M1 | REPLACE-PART | the contribution statement stands in the References and is not the last thing read: here it leaves the foot | the author's word of 9 December 2026 ; OPEN_TRAILS :20916, the line [L2] of (R406), whose trigger is this paper's next edition
+ANCHOR>>
+
+*Computational workflow assisted by various LLM instances. Mathematical content, strategies of argument, and editorial decisions are the author's.*<<ANCHOR
+NEW>><<NEW
+
+KEY BA-M2 | REPLACE-PART | the same word: the contribution statement opens the References | as the key before
+ANCHOR>>## References
+
+- E. Bombieri and J. C. Lagarias, *Complements t<<ANCHOR
+NEW>>## References
+
+*Computational workflow assisted by various LLM instances. Mathematical content, strategies of argument, and editorial decisions are the author's.*
+
+- E. Bombieri and J. C. Lagarias, *Complements t<<NEW
+
+KEY BA-V1 | REPLACE-PART | version | navigator 2026-12-13
+ANCHOR>>v1.0.5, 2026-12-10<<ANCHOR
+NEW>>v1.0.6, 2026-12-13<<NEW
+
+==== day1/A_Place_to_Stand_v7_6.md ====
+
+KEY BK-H1 | REPLACE-PART | candidate 22: a pointer to §15.3, which holds neither object named | the monograph, §15.3 read
+ANCHOR>>The scattering matrix and Maass form analysis (§15.3) concerns<<ANCHOR
+NEW>>The scattering matrix and Maass form analysis concerns<<NEW
+
+KEY BK-H2 | REPLACE-PART | candidate 22: a pointer to a Fano plane in Chapter 7, which has none; the sentence already cites The Pair {2, 3}, §5 | the monograph, Chapter 7 read
+ANCHOR>>form a line of the Fano plane of Chapter 7: the product<<ANCHOR
+NEW>>form a line of the Fano plane on the seven fields: the product<<NEW
+
+KEY BK-H3 | REPLACE-PART | candidate 22: the passage on Gonek's mean value stands in §22.8 | the monograph, §22.8 read
+ANCHOR>>(Gonek 1984; Chapter 23)<<ANCHOR
+NEW>>(Gonek 1984; §22.8)<<NEW
+
+KEY BK-H4 | REPLACE-PART | candidate 22: the run of record stands in §9 of The Level Curves, as the monograph's own pins say | The Level Curves v1.0.3 §9, read
+ANCHOR>>(*The Level Curves of the Real Part of ξ*, Chapter 6)<<ANCHOR
+NEW>>(*The Level Curves of the Real Part of ξ*, §9)<<NEW
+
+KEY BK-H5 | REPLACE-PART | candidate 22: row N20 points to §24.1; the two thirds stand in §24.4 | the monograph, §24.4 read
+ANCHOR>>are simple and on the critical line | §24.1 |<<ANCHOR
+NEW>>are simple and on the critical line | §24.4 |<<NEW
+
+KEY BK-H6 | REPLACE-PART | candidate 22: a pointer to Chapter 23 for an object the chapter does not define | the monograph, Chapter 23 read
+ANCHOR>>The landscape potential V(σ) = |ξ(σ + it₀)| of Chapter 23, taken<<ANCHOR
+NEW>>The landscape potential V(σ) = |ξ(σ + it₀)|, taken<<NEW
+
+KEY BK-H7 | REPLACE-PART | candidate 22: a pointer to a covering tower in §4.4, which names none | the monograph, §4.4 read
+ANCHOR>>requires the metaplectic lift — the covering tower of §4.4 — to detect.<<ANCHOR
+NEW>>requires the metaplectic lift to detect.<<NEW
+
+KEY BK-H8 | REPLACE-PART | candidate 22: "The companion paper" with no name | The Instructions v5.4, its table of the two stages side by side, read
+ANCHOR>>The companion paper develops this in full detail<<ANCHOR
+NEW>>The companion paper *The Instructions in the Specification of ξ(s), Stage by Stage* develops this in full detail<<NEW
+
+KEY BK-H9 | REPLACE-PART | candidate 23: a check at 750 sample points worded as holding for all σ > 1/2 | the monograph, §11.2 and its table of pins: 750 points, σ from 0.51 to 0.99
+ANCHOR>>keeps its sign for all σ > 1/2 on every curve, positive<<ANCHOR
+NEW>>keeps its sign at every sampled point with σ > 1/2 on every curve, positive<<NEW
+
+KEY BK-H10 | REPLACE-PART | candidate 23 | as the key before
+ANCHOR>>- V(σ) is strictly monotone for σ > 1/2 (increasing on 15 curves, decreasing on 15)<<ANCHOR
+NEW>>- V(σ) is strictly monotone along the sampled points with σ > 1/2 (increasing on 15 curves, decreasing on 15)<<NEW
+
+KEY BK-H11 | REPLACE-PART | candidate 24: simplicity called "the second located statement"; the glossary defines the located statement as the one statement | the monograph's glossary ; The Alpöge Archive v1.3, "the simplicity statement, beside the located statement"
+ANCHOR>>(simplicity is the second located statement, simplicity_iff; within the schema<<ANCHOR
+NEW>>(the simplicity statement, simplicity_iff, stands beside the located statement; within the schema<<NEW
+
+KEY BK-H12 | REPLACE-PART | candidate 24 | as the key before
+ANCHOR>>What the kernels hold beside it: simplicity is the second located statement (simplicity_iff), within the schema<<ANCHOR
+NEW>>What the kernels hold beside it: simplicity is compiled as a statement of its own (simplicity_iff), apart from the located statement, within the schema<<NEW
+
+KEY BK-H13 | REPLACE-PART | candidate 24 | as key BK-H11
+ANCHOR>>the simplicity statement (§24.4), the second located statement (simplicity_iff), a named premise.<<ANCHOR
+NEW>>the simplicity statement (§24.4; simplicity_iff), a named premise.<<NEW
+
+KEY BK-H14 | REPLACE-PART | candidate 27: One Page is the former title of the criterion paper | REGISTRY at PLACE-papers 9ea1a4b6 and the rename map, read 12 December
+ANCHOR>>(*One Page*)<<ANCHOR
+NEW>>(*Weil Positivity Is Equivalent to the Riemann Hypothesis*)<<NEW
+
+KEY BK-H15 | REPLACE-PART | candidate 27: a paper outside the companions is cited with no word on where it stands; the monograph's own phrase of §28.4 is used | REGISTRY at PLACE-papers 9ea1a4b6, read 12 December ; The Third Identity Element v4.4 searched for the reading cited and none found, so the citation stays with the paper named
+ANCHOR>>as *The Trivium Identity Subspace* gives it, with that correction.<<ANCHOR
+NEW>>as *The Trivium Identity Subspace* gives it, with that correction; that paper is not among this monograph's companions.<<NEW
+
+KEY BK-H16 | REPLACE-PART | candidate 27 | REGISTRY at PLACE-papers 9ea1a4b6, read 12 December
+ANCHOR>>the test set of *A Methodology for Determined Systems* are components<<ANCHOR
+NEW>>the test set of *A Methodology for Determined Systems*, which is not among this monograph's companions, are components<<NEW
+
+KEY BK-H17 | REPLACE-PART | candidate 27 | as the key before
+ANCHOR>>*Computed:* in *Trivium [[7, 1, 3]] Code Verification*, with the seven<<ANCHOR
+NEW>>*Computed:* in *Trivium [[7, 1, 3]] Code Verification*, a computation of the programme that is not among this monograph's companions, with the seven<<NEW
+
+KEY BK-H18 | REPLACE-PART | candidate 27 | as key BK-H16
+ANCHOR>>and which *The Case for Simplicity* expects to be exceeded at great height.<<ANCHOR
+NEW>>and which *The Case for Simplicity*, a paper of the programme that is not among this monograph's companions, expects to be exceeded at great height.<<NEW
+
+KEY BK-H19 | REPLACE-PART | candidate 28: "the discriminant" said of the number under the root | The Pair {2, 3} v1.3 §3
+ANCHOR>>by how many of −1, 2, 3 enter the discriminant.<<ANCHOR
+NEW>>by how many of −1, 2, 3 enter the number under the root.<<NEW
+
+KEY BK-H20 | REPLACE-PART | candidate 22: §28.1 says its list is that of §25.7 and gives another; the list of §25.7 is given | the monograph, §25.7 read
+ANCHOR>>the Spectral Inertness Theorem for complex s, Cartan's Theorem B for ℂ, the two interfaces as compiled objects that carry s, and the derivative-level statements of Part IV.<<ANCHOR
+NEW>>the Spectral Inertness Theorem on the idele classes, Cartan's Theorem B for ℂ, the identification of each class's compiled signature with the constraint a zero of ξ imposes, and the derivative-level statements of Part IV.<<NEW
+
+KEY BK-H21 | REPLACE-PART | candidate 25: history in the body; the chapter says what stands and Appendix R (R10) holds what the earlier edition stated | the author's rule of 11 December: bodies state what stands ; the monograph, R10 read
+ANCHOR>>An earlier edition of this work stated a theorem identifying the two, the Identity-Formation Bijection. It is withdrawn as a theorem, and what stands is this.<<ANCHOR
+NEW>>This chapter says what stands between the two; what an earlier edition stated is in Appendix R (R10).<<NEW
+
+KEY BK-H22 | REPLACE-PART | candidate 25: an editing note in a reading | as the key before
+ANCHOR>>The sentence "a verifiable fact, not an interpretation" is cut: the arithmetic is a fact and the significance is a reading.<<ANCHOR
+NEW>>The arithmetic is a fact and the significance is a reading.<<NEW
+
+KEY BK-H23 | REPLACE-PART | candidate 25: an editing note in a reading | as key BK-H21
+ANCHOR>> "Nine independent structural meanings" is cut.<<ANCHOR
+NEW>><<NEW
+
+KEY BK-H24 | REPLACE-PART | candidate 25: a planning note in a reading | as key BK-H21
+ANCHOR>> Not compiled. Material for Phase 2.<<ANCHOR
+NEW>> Not compiled.<<NEW
+
+KEY BK-H25 | REPLACE-PART | candidate 26: one sentence on genericity stands three times; it stays where §18.2 introduces it | the monograph, §18.2 and §18.3 read
+ANCHOR>>codimension-2 events are isolated points. In a determined system there is no parameter to move, so genericity cannot be invoked: whether the actual position is the generic one is a statement about that one function.<<ANCHOR
+NEW>>codimension-2 events are isolated points.<<NEW
+
+KEY BK-H26 | REPLACE-PART | candidate 26: the same sentence in Closure 5, which points back; and "reinforces the others" beside "No closure references another" | as the key before
+ANCHOR>>zero sets are transverse. In a determined system there is no parameter to move, so genericity cannot be invoked: whether the actual position is the generic one is a statement about that one function. This closure reinforces the others: in the absence of tunable parameters,<<ANCHOR
+NEW>>zero sets are transverse. A determined system has no parameter to move, so genericity cannot be invoked for it (§18.2). In the absence of tunable parameters,<<NEW
+
+KEY BK-H27 | REPLACE-PART | candidate 26: the sentence on simplicity's two Lean names stands seven times in Part IV and after; the second of two in the Part's opening goes | the monograph, Part IV read
+ANCHOR>> In the kernel simplicity is a statement of its own (simplicity_iff), which positivity does not give within the schema (positivity_not_imp_simplicity).<<ANCHOR
+NEW>><<NEW
+
+KEY BK-H28 | REPLACE-PART | candidate 26: the same, in §22.7 | as the key before
+ANCHOR>>; in the kernel simplicity is a statement of its own (simplicity_iff, the simplicity statement; positivity_not_imp_simplicity). The two strategies use<<ANCHOR
+NEW>>. The two strategies use<<NEW
+
+KEY BK-H29 | REPLACE-PART | candidate 29: a loose sentence ahead of the exact identity of the same section, which carries it | the monograph, §8.3 read: ζ(s)⁻¹ = Σ μ(n) n⁻ˢ follows two paragraphs on
+ANCHOR>>The Euler product ζ(s) = ∏_p (1 − p⁻ˢ)⁻¹ is the Möbius function in analytical continuation.<<ANCHOR
+NEW>>The Euler product is ζ(s) = ∏_p (1 − p⁻ˢ)⁻¹, for Re s > 1.<<NEW
+
+KEY BK-G1 | REPLACE-PART | wording shown to the author, candidate 21: the five paths, §19.1 step 8; the qualifier "not independent" is dropped and what is shared is said | the author's word of 12 December 2026 on the candidates of the deposit read, its second point
+ANCHOR>>**(8)** Five convergent paths — archimedean, multiplicative, differential, harmonic, geometric — all identify σ = 1/2.<<ANCHOR
+NEW>>**(8)** Five separate paths — archimedean, multiplicative, differential, harmonic, geometric — each identify σ = 1/2.<<NEW
+
+KEY BK-G2 | REPLACE-PART | wording shown to the author, candidate 21: the same step | as key BK-G1
+ANCHOR>>The paths are convergent, not independent: three share the involution σ ↦ 1 − σ, so their agreement is consilience about where the line is, and on its own it carries no weight against conspiracy.<<ANCHOR
+NEW>>The archimedean, the multiplicative and the geometric path rest on the same reflection σ ↦ 1 − σ (Chapter 16), so that the five meet at the line is consilience about where the line is, and on its own it carries no weight against conspiracy.<<NEW
+
+KEY BK-G3 | REPLACE-PART | wording shown to the author, candidate 21: §27.3, What stands without it | as key BK-G1
+ANCHOR>>the five identifications of σ = 1/2, convergent and not independent;<<ANCHOR
+NEW>>the five identifications of σ = 1/2, of which the archimedean, the multiplicative and the geometric rest on the same reflection σ ↦ 1 − σ;<<NEW
+
+KEY BK-G4 | REPLACE-PART | wording shown to the author, candidate 21: the note for readers of the deposited edition, its head | as key BK-G1
+ANCHOR>>**The five paths converge; they are not independent.**<<ANCHOR
+NEW>>**The five paths meet at the line, and the archimedean, the multiplicative and the geometric rest on one reflection.**<<NEW
+
+KEY BK-G5 | REPLACE-PART | wording shown to the author, candidate 21: the same note, its close | as key BK-G1
+ANCHOR>>They are five convergent identifications of the line.<<ANCHOR
+NEW>>They are five identifications of the line.<<NEW
+
+KEY BK-G6 | REPLACE-PART | wording shown to the author, candidate 21: the adjective a key left in bold | as key BK-G1
+ANCHOR>>five **convergent** identifications of σ = 1/2<<ANCHOR
+NEW>>five identifications of σ = 1/2<<NEW
+
+KEY BK-G7 | REPLACE-PART | wording shown to the author, candidate 21 | as key BK-G1
+ANCHOR>>Five **convergent** paths cover all seven mechanism classes.<<ANCHOR
+NEW>>Five paths cover all seven mechanism classes.<<NEW
+
+KEY BK-G8 | REPLACE-PART | wording shown to the author, candidate 21 | as key BK-G1
+ANCHOR>>Five **convergent** mathematical traditions,<<ANCHOR
+NEW>>Five mathematical traditions,<<NEW
+
+KEY BK-G9 | REPLACE-PART | wording shown to the author, candidate 21 | as key BK-G1
+ANCHOR>>Five **convergent** mathematical derivations<<ANCHOR
+NEW>>Five mathematical derivations<<NEW
+
+KEY BK-G10 | REPLACE-PART | wording shown to the author, candidate 21: the glossary's entry Path | as key BK-G1
+ANCHOR>>One of the five convergent identifications of the line σ = 1/2<<ANCHOR
+NEW>>One of the five identifications of the line σ = 1/2<<NEW
+
+KEY BK-G11 | REPLACE-PART | wording shown to the author, candidate 24: "independent" said of two strategies that share the catalogue and Conservation of Spectra; "separate", on the ruling of 11 December for Paths | the read on "independent" of 11 December ; the same sentences, which name what the strategies share
+ANCHOR>>the two strategies are independent, and each closes<<ANCHOR
+NEW>>the two strategies are separate, and each closes<<NEW
+
+KEY BK-G12 | REPLACE-PART | wording shown to the author, candidate 24 | as the key before
+ANCHOR>>The independence is in the method (the route<<ANCHOR
+NEW>>The separation is in the method (the route<<NEW
+
+KEY BK-G13 | REPLACE-PART | wording shown to the author, candidate 24 | as key BK-G11
+ANCHOR>>belongs to Part IV's independent strategy.<<ANCHOR
+NEW>>belongs to Part IV's separate strategy.<<NEW
+
+KEY BK-G14 | REPLACE-PART | wording shown to the author, candidate 29: the chapter's title promises what compiles; the chapter holds lessons | the monograph, Chapter 26 read: one section, What We Learned
+ANCHOR>># Chapter 26: What Compiles and What Doesn't<<ANCHOR
+NEW>># Chapter 26: Lessons from the Formal Verification<<NEW
+
+KEY BK-G15 | REPLACE-PART | wording shown to the author, candidate 21 under the author's word of 12 December on counts: the paths that rest on the reflection are named where the paths are introduced | the monograph §16.1, §16.2 and Paths to the Critical Line §2 read (the archimedean, the multiplicative and the level-curve routes)
+ANCHOR>>three of them obtain the line from the same reflection σ ↦ 1 − σ.<<ANCHOR
+NEW>>three of them rest on the same reflection σ ↦ 1 − σ: the archimedean path reads the line off it as the axis of the functional equation (§16.1), the multiplicative path balances each prime power under it (§16.2), and the geometric path runs through the functional equation (§16.5; *Paths to the Critical Line*, §2).<<NEW
+
+KEY BK-G16 | PARAGRAPH-AFTER | wording shown to the author, the References hold no entry for a companion paper: entries added, each with what the text cites it for | the author's word of 12 December 2026 (correct if obvious); the monograph's citing sentences read at their places
+ANCHOR>>*Computational workflow assisted by various LLM instances.<<ANCHOR
+NEW>>**Companion papers.** The papers of this programme cited in the text by title are by the author of this monograph (2026). Each stands beside the monograph in the programme's record, at the edition current with this one; the Correspondence gives the record. Each is listed with what the text cites it for.
+
+- *Balance and Positivity: What the Euler Product's Symmetry Gives and What the Explicit Formula Asks.* The balance of each Euler factor at σ = 1/2, with or without a character (§2, §6); the criterion measured at the characters of the seven fields; the Li coefficients by channel (§5).
+- *Exhaustive Enumeration as a Mathematical Method.* The method of Chapter 8.
+- *Index Arity at the Critical Line.* The positivity of the function-field case read as a pairing in two indices, and the same reading of the statistics of the zeros (§3).
+- *Invariance Barriers in Analytic Number Theory.* An argument that holds equally at the control cannot place zeros (§2; the general form, §6); a product without a functional equation does not confine (§5).
+- *Paths to the Critical Line.* The census of the routes to σ = 1/2, with the standing of each (§2, §3).
+- *Simplicity of Riemann Zeros.* The zeros of ζ′ beside the zeros of ζ, and what is compiled of it (§2).
+- *Spectral Inertness of the Product Formula.* What the product formula does not carry (Chapter 13).
+- *The Control at Discriminant −23: the Zeta Function of the Principal Form x² + xy + 6y².* The control, stated in full (§1).
+- *The Instructions in the Specification of ξ(s), Stage by Stage: Which Structures Bear on the Zeros and the Condition Each Carries.* The method applied to ξ, class by class (Chapter 15).
+- *The Level Curves of the Real Part of ξ: the Geometric Path to the Line, One Zero on Each Arc, and Where the Hadamard Sum Stops.* The geometric path (§16.5, Chapter 23) and the computation along the curves through the zeros on the line.
+- *The Pair {2, 3} and the Seven Quadratic Fields of Conductor Dividing 24.* The seven fields and their characters, with their Lean (§4, §5).
+- *The Residue of the Riemann Hypothesis.* Theorem A: with every zero to height T on the line, the Li coefficients are positive up to index T².
+- *The Silence of Foundations.* The Silence Principle across systems (Chapter 14).
+- *The Third Identity Element of Arithmetic.* The pair {2, 3} and σ = 1/2 as a fixed point (Part I).
+- *The Unconditional Surround of ξ.* The condition on σ that each class carries, compiled class by class (§6).
+- *Weil positivity is equivalent to the Riemann Hypothesis: the criterion compiled in Lean, with a control it detects.* The criterion in full, with its other forms and its reading by the width of the test function's support.
+- *Which Structure Confines the Zeros? The Euler Product, the Class Zeta Functions at Class Numbers 2 and 3, and the Weil Form Beside the Dedekind Zeta.* The Euler product at the control and among the class zeta functions of class numbers 2 and 3 (Chapter 17).<<NEW
+
+KEY BK-V1 | REPLACE-PART | version | navigator 2026-12-13
+ANCHOR>>**v7.6, 2026-12-11**<<ANCHOR
+NEW>>**v7.7, 2026-12-13**<<NEW
+
+KEY BK-V2 | REPLACE-PART | version | navigator 2026-12-13
+ANCHOR>>*v7.6, 2026-12-11*<<ANCHOR
+NEW>>*v7.7, 2026-12-13*<<NEW
+
+==== phase1.5/spectral/THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_7.md ====
+
+KEY CT-F1 | PARAGRAPH-AFTER | the family: the statement of §6 is now a theorem at every form x² + xy + cy², said after the paragraph that states it as a definition | (R412) [T](8), the sentence for the outcome where the target compiles, and relay data/b802_closing.txt
+ANCHOR>>This statement is compiled in Lean for every such form as one definition<<ANCHOR
+NEW>>**At every form x² + xy + cy² the statement is a theorem.** For each integer c ≥ 1 the form Q = (1, 1, c) is the principal form of discriminant 1 − 4c, and the four clauses above are compiled at it (`familyBody_of_a_one_b_one`); the control is the case c = 6. The proof is the proof at −23 with the form as a parameter, and the three places named below are met in this way. Each of these forms represents 1, so the recursion for c_Q(n) has its start and clause 4 applies. The edge of the strip is no longer 3/2 for every form: for each c there is a whole number n such that, at e = 3/2 + n, the terms of Z_Q(e) after the leading one sum to less than r_Q(1) (`exists_famEdge_nat`), and the strip of clause 2, the half-plane σ₁ = e of clause 4 and the explicit formula are proved at that edge. The theta inversion uses the shift n/2, as at −23. The explicit formula that a test of Weil's criterion uses is thereby compiled at each of these forms; no test at a form other than the control is made in this paper. For a form with b = 0, and for the general form, the statement remains a definition.<<NEW
+
+KEY CT-F2 | REPLACE-PART | the family: the Correspondence row of the definition says where it is a theorem | (R412) [T](8), the sentence for the outcome where the target compiles, and relay data/b802_closing.txt
+ANCHOR>>| definition | definition; a theorem at the control (next row) |<<ANCHOR
+NEW>>| definition | definition; a theorem at the control and at every form x² + xy + cy² (the rows below) |<<NEW
+
+KEY CT-F3 | INSERT-AFTER | the family: a Correspondence row for the theorem | (R412) [T](8), the sentence for the outcome where the target compiles, and relay data/b802_closing.txt ; the statement read at SIDE-explicit-formula v0.56, Schema/ZQ/EF/FamMain.lean :231, and Schema/ZQ/Family.lean :144
+ANCHOR>>| §6 | the statement holds at (1, 1, 6) |<<ANCHOR
+NEW>>| §6 | the statement holds at every form x² + xy + cy², c ≥ 1 | `Schema.ZQFamily.familyBody_of_a_one_b_one` | SIDE-explicit-formula v0.56 | `Schema/ZQ/EF/FamMain.lean` :231 | DERIVES | derived, from `famZqFn_continuation`, `famZeros_holds`, `famCount_holds`, `famZqFn_logDeriv_of_edge` and `famZq_explicitFormula`, at an edge 3/2 + n that `exists_famEdge_nat` supplies |<<NEW
+
+KEY CT-F4 | REPLACE-PART | the family: the reach table | (R412) [T](8), the sentence for the outcome where the target compiles, and relay data/b802_closing.txt
+ANCHOR>>as one compiled definition; a theorem at (1, 1, 6) |<<ANCHOR
+NEW>>as one compiled definition; a theorem at every form x² + xy + cy² with c ≥ 1, the control among them |<<NEW
+
+KEY CT-F5 | INSERT-AFTER | the family: the pin of the tag the new row cites | relay data/b802_axiom_prints.txt, its second reading (the closure of the prints run), and data/b802_dispatch_rows.json
+ANCHOR>>| SIDE-explicit-formula v0.51 |<<ANCHOR
+NEW>>| SIDE-explicit-formula v0.56 | `2979048e`; the build at the tag's commit, run 49015753030; the row of §6 for every form x² + xy + cy²; the axioms of that row read from the closure of the same run |<<NEW
+
+KEY CT-S1 | PARAGRAPH-AFTER | the prediction of 20 November on a pair off the line seen on the line, scored HELD at b800: beside the located zero | the author's word of 12 December 2026 on predictions in papers (in the body where still informative) ; relay data/b800_closing.txt and data/b800_scores.txt ; FINDINGS :16838
+ANCHOR>>The same theorem applies to each further zero of Z off the line<<ANCHOR
+NEW>>**A pair off the line, seen from the line.** The completed function, multiplied by a positive factor, is real on the line. A mirror pair close to the line leaves a mark on that real function: a local extremum at which it comes near 0 and does not cross. If the function is taken as quadratic about the extremum, with depth m and curvature c there, the pair stands at distance √(2m/c) from the line. The rule was formed at the pair near height 16 and registered before the other pairs were examined. Of the 45 further certified zeros off the line to height 325, each taken with its mirror, 24 have such an extremum within half a mean spacing of the pair's height, and at 23 of these the rule gives the pair's distance from the line within a factor of 1.5; the other 21 have no extremum that near, and the rule says nothing of them. This is a banked computation outside the proof.<<NEW
+
+KEY CT-S2 | INSERT-AFTER | the same: its row among the statements with no Lean statement | the author's word of 12 December 2026 on predictions in papers (in the body where still informative) ; relay data/b800_closing.txt and data/b800_scores.txt
+ANCHOR>>| 4 | 68 further zeros off the line to height 445 |<<ANCHOR
+NEW>>| 4 | a pair off the line seen from the line: the distance √(2m/c) within a factor of 1.5 at 23 of 24 pairs | banked under a registration: the prediction of 20 November 2026, scored as held on 12 December (relay data/b800_pa.txt; data/b800_scores.txt; FINDINGS :16838) |<<NEW
+
+KEY CT-F6 | REPLACE-PART | Placement: The Euler Specification stands outside the gate and its comparison is carried by Invariance Barriers §5, so the two bullets become one | the outside citations checked against REGISTRY on 12 December 2026 ; Invariance Barriers v2.6 :95 read
+ANCHOR>>- ***The Euler Specification*** sets the Epstein functions of the three forms beside the L-functions of the class group's characters. §1's identity is one line of that comparison.
+- ***Invariance Barriers in Analytic Number Theory*** uses ξ and this function as a pair that share analytic properties and differ on where the zeros are. §1's table gives the shared properties, and §4 the zero, as theorems.<<ANCHOR
+NEW>>- ***Invariance Barriers in Analytic Number Theory*** uses ξ and this function as a pair that share analytic properties and differ on where the zeros are. §1's table gives the shared properties, and §4 the zero, as theorems. Its §5, under One field, combined two ways, sets the Epstein functions of the three forms beside the L-functions of the class group's characters; §1's identity is one line of that comparison.<<NEW
+
+KEY CT-M1 | REPLACE-PART | the contribution statement stands in the References and is not the last thing read: here it leaves the foot | the author's word of 9 December 2026 ; OPEN_TRAILS :20916, the line [L2] of (R406), whose trigger is this paper's next edition
+ANCHOR>>
+
+*Computational workflow assisted by various LLM instances. Mathematical content, strategies of argument, and editorial decisions are the author's.*<<ANCHOR
+NEW>><<NEW
+
+KEY CT-M2 | REPLACE-PART | the same word: the contribution statement opens the References | as the key before
+ANCHOR>>### References
+
+- A. Baker, *Imaginary quadratic fields with cla<<ANCHOR
+NEW>>### References
+
+*Computational workflow assisted by various LLM instances. Mathematical content, strategies of argument, and editorial decisions are the author's.*
+
+- A. Baker, *Imaginary quadratic fields with cla<<NEW
+
+KEY CT-V1 | REPLACE-PART | version | navigator 2026-12-13
+ANCHOR>>v1.7, 2026-12-10<<ANCHOR
+NEW>>v1.8, 2026-12-13<<NEW
+
+==== phase1.5/simplicity/SIMPLICITY_OF_RIEMANN_ZEROS_v2_0_5.md ====
+
+KEY SM-S1 | PARAGRAPH-AFTER | the prediction of 20 November on the room along the pencil at −23, scored HELD at b800: a computed case beside the section on families, where it says how far the protection of simplicity reaches | the author's word of 12 December 2026 on predictions in papers (in the body where still informative) ; relay data/b800_closing.txt and data/b800_scores.txt ; FINDINGS :16840
+ANCHOR>>This is what simplicity gives toward location:<<ANCHOR
+NEW>>**How small the change must be: a computed case.** The protection is local: the size of change it covers belongs to the zero, and it need not be the same at every height. Take A = ζ_K for K = ℚ(√−23), whose zeros on the line are those of ζ and of L(s, χ₋₂₃), and B = L(s, ψ) for a class character ψ of order 3. The member A + 2B is 3/2 times the control of *The Control at Discriminant −23*, which has zeros off the line, so somewhere between t = 0 and t = 2 zeros of A + tB leave the line, each pair at a meeting point of the kind just described. A search on a grid between consecutive zeros of ζ_K below height 445 read the least |t| at which a pair has left the line below height T. It falls from about 10⁻¹ for t > 0 and 3 · 10⁻² for t < 0 at T = 20 to below 10⁻⁴ on both sides at T = 445, and the ten meeting points nearest t = 0 each lie between a zero of ζ and a zero of L(s, χ₋₂₃). The fall, its rate and the kind of the two zeros that meet were registered as a prediction before the search, and the prediction held; this is a banked computation and no Lean statement. In this family, then, the change from ζ_K that takes zeros off the line shrinks as the height grows: simplicity keeps each zero on the line under changes smaller than a bound, and the bound depends on the height.<<NEW
+
+KEY SM-S2 | INSERT-AFTER | the same: its row among the statements with no Lean statement | the author's word of 12 December 2026 on predictions in papers (in the body where still informative) ; relay data/b800_closing.txt and data/b800_scores.txt
+ANCHOR>>| The figures of §8 |<<ANCHOR
+NEW>>| The computed case of §4: the least change along ζ_K + t·L(s, ψ) at which a pair has left the line below a given height | banked under a registration: the prediction of 20 November 2026, scored as held on 12 December (relay data/b800_pd.txt; data/b800_scores.txt; FINDINGS :16840); a search on a grid, which does not see two turning points closer than one step |<<NEW
+
+KEY SM-M1 | REPLACE-PART | the contribution statement stands in the References and is not the last thing read: here it leaves the foot | the author's word of 9 December 2026 ; OPEN_TRAILS :20916, the line [L2] of (R406), whose trigger is this paper's next edition
+ANCHOR>>
+
+*Computational workflow assisted by various LLM instances. Mathematical content, strategies of argument, and editorial decisions are the author's.*<<ANCHOR
+NEW>><<NEW
+
+KEY SM-M2 | REPLACE-PART | the same word: the contribution statement opens the References | as the key before
+ANCHOR>>## References
+
+- A. Connes, C. Consani and H. Moscovici, *Zeta <<ANCHOR
+NEW>>## References
+
+*Computational workflow assisted by various LLM instances. Mathematical content, strategies of argument, and editorial decisions are the author's.*
+
+- A. Connes, C. Consani and H. Moscovici, *Zeta <<NEW
+
+KEY SM-V1 | REPLACE-PART | version | navigator 2026-12-13
+ANCHOR>>v2.0.5, 2026-12-10<<ANCHOR
+NEW>>v2.0.6, 2026-12-13<<NEW

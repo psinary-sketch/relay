@@ -1,0 +1,54 @@
+---- [C] THE CORRIGENDUM, for data/b803_texts.txt and the act's corrigendum bank; the author may strike a line.
+(eh) NO LINE. The navigator read b802's closing against (R412) and found no claim of that ruling that the banks read otherwise; the seat enters a line here where its own read finds one.
+---- end [C]
+
+---- [E] THE ENTRIES OF ERRATA, for data/b803_texts.txt and ERRATA.md by (9)(b): three texts, the entry numbers and the Filed lines the seat's to set.
+---- [E-a] goes with group A ----
+
+## E-<date>-<n> -- The Third Identity Element of Arithmetic: the number under the root called the discriminant, and an element called the kernel of three characters
+
+**Filed:** <date>, under <ruling and clause>, keys TI-H1 to TI-H8 and TI-H12.
+
+**What the lines say:** the deposited edition v2.3 writes "Q(√d) for the quadratic field of discriminant d" (:9) and "The seven discriminants d ∈ {−3, −2, −1, 2, 3, 6, −6} all divide 24" (:172); in the proof of the splitting proposition it says a nontrivial element of (ℤ/2)³ "is the kernel of exactly three nontrivial characters (the three characters that vanish on it)" (:176). The edition v4.4 carries the same wording.
+
+**What is true:** d is the squarefree number under the root. The discriminant of ℚ(√d) is d when d ≡ 1 (mod 4) and 4d otherwise, so the discriminants of the seven fields are −3, −8, −4, 8, 12, 24 and −24 for d = −3, −2, −1, 2, 3, 6, −6 (*The Pair {2, 3} and the Seven Quadratic Fields of Conductor Dividing 24*, §3). These all divide 24, so the sentence's conclusion stands. An element of the group lies in the kernel of three nontrivial characters, each of which takes the value +1 on it; a character with values ±1 does not vanish. The proposition and its count of 3 or 7 are as they were.
+
+**The correction:** the sentences re-cut by the keys named; two rows added to the paper's note for readers of the deposited edition.
+
+**Scope:** The Third Identity Element of Arithmetic. A Place to Stand says "discriminant" of the number under the root in Chapter 7 (key BK-H19 re-cuts it); its row B1 and one sentence of Chapter 7 name the kernel's type of "seven named discriminants" and are left for the author. Row I4 of the paper (`disc_divides_24`) was not opened at its Lean and is not changed.
+
+**Status:** corrected at v4.5.
+
+---- [E-b] goes with group B, and is filed if the author takes the wording of candidate 7 ----
+
+## E-<date>-<n> -- Spectral Inertness of the Product Formula and Which Structure Confines the Zeros?: the distributive law listed as a third source of constraints on where the zeros lie
+
+**Filed:** <date>, under <ruling and clause>, keys SI-G1 to SI-G4 and WS-G1, WS-G2.
+
+**What the lines say:** the deposited edition v2.3 of Spectral Inertness has a Corollary (Three Sources) whose third member reads "Distributive law a(b+c) = ab+ac: the coupling produces the Ramanujan bound and the Dirichlet–Euler identity" (:69); the deposited edition v2.3 of Which Structure Confines says "All zero-location constraints trace to ℚ's field structure — its additive group, multiplicative group, and distributive law" (:119). The editions v3.3 and v3.1.4 carry the same.
+
+**What is true:** in the collection's account the distributive law is the interface between the additive and the multiplicative structure. It holds for all integers and does not involve s, so it carries nothing about where the zeros lie: the fourth count of the formation is 0 (*The Instructions in the Specification of ξ(s), Stage by Stage*, its Internal (distributive law) paragraph; *A Place to Stand*, §15.5 and §15.6; *The Silence of Foundations*). The constraints trace to the two structures that carry s. The size bound on the coefficients stands with the Euler product, as Which Structure Confines itself treats it.
+
+**The correction:** the corollary retitled and its third member re-cut; the sentence of Which Structure Confines re-cut; one row added to each paper's note for readers of the deposited edition.
+
+**Scope:** the two papers named. The other papers of the collection already hold the distributive law as a silent interface.
+
+**Status:** corrected at Spectral Inertness v3.4 and Which Structure Confines v3.1.5.
+
+[E-c] TWO PREDICTIONS OF 20 NOVEMBER 2026 THAT THE COMPUTATION OF 12 DECEMBER 2026 REFUTED. Filed: with the papers act that takes these texts, on the author's word of 12 December 2026 (a prediction that simply failed goes to the errata and to no paper's body). What was predicted (relay data/b764_navigator_predictions.txt, read under relay data/b800_readings.txt): (P-e) that at nine or more of the seventeen fields of class number 2 other than the field of discriminant −24, the lowest zero of ζ is one of the two zeros on the line from which the lowest pair off the line of the principal form's zeta function is born; (P-b) that along ζ_K + t·L(s, ψ) at discriminant −23 the distance of a pair from the line at the control orders the values of t at which the pairs are born, with rank correlation −0.5 or stronger. What is true (relay data/b800_scores.txt; FINDINGS :16834, :16836): (P-e) at none of the seventeen fields is the lowest zero of ζ a parent of the lowest pair; (P-b) over the 45 pairs traced the rank correlation is −0.17. The correction: none to a paper. Scope: no edition of a paper stated either prediction; each stood in the relay's bank of predictions alone. Status: scored and closed at b800; the prediction (P-c) of the same bank was not run, its reach printed at relay data/b800_pc.txt, and waits on a route through the member's zeros.
+---- end [E]
+
+---- [L] THE LEDGER LINES, for data/b803_texts.txt: three lines of OPEN_TRAILS, their figures and dispositions set by the seat from the banks.
+[L1] THE FAMILY'S SENTENCE IN THE CONTROL PAPER, AND THE FIXES OF THE DEPOSIT READ, under (R413)(4) at b803 (relay data/b802_closing.txt; relay data/b803_closing.txt, the count). The Control at Discriminant −23 says in its section 6 that the statement for one form is a theorem at every form x² + xy + cy² with c ≥ 1 (familyBody_of_a_one_b_one, SIDE-explicit-formula v0.56, Schema/ZQ/EF/FamMain.lean :231, DERIVES, the statement read by the navigator at the tag), and that for a form with b = 0 and for the general form it remains a definition; the axioms of the row are read from the closure of the prints run, the prints in b799's form being not obtained at b802. Ten further papers take the fixes of the deposit read of 11 and 12 December 2026, groups A and B of part 2, on the author's words of 12 December. An edition the closing prints as NOT WRITTEN or carried stays open and is named there with its cause. Until the build is whole no sentence says the count and the explicit formula hold for every zeta function of a positive definite binary form.
+[L2] THE PLACE OF THE CONTRIBUTION STATEMENT, THE LINE [L2] OF (R406) AT OPEN_TRAILS :20916 CARRIED ON. At b803 seven of its eleven papers take the move with the edition they take for another cause: Balance and Positivity; Exhaustive Enumeration as a Mathematical Method; Simplicity of Riemann Zeros; Spectral Inertness of the Product Formula; The Control at Discriminant −23; The Residue of the Riemann Hypothesis; Which Structure Confines the Zeros?. Four take it at their next editions, each by two keys that move the line and change no word: Invariance Barriers in Analytic Number Theory; The Level Curves of the Real Part of ξ; The Pair {2, 3} and the Seven Quadratic Fields of Conductor Dividing 24; Weil Positivity Is Equivalent to the Riemann Hypothesis. A paper the closing prints as carried or not written stays among those that wait, and the seat sets the two counts from the banks. TRIGGER: each paper's next edition.
+[L3] THE PREDICTIONS OF 20 NOVEMBER 2026 AFTER THEIR SCORING AT b800 (FINDINGS :16834 to :16842), EACH WITH ITS PLACE, on the author's word of 12 December 2026: a prediction stands in a paper's body where it still informs, and one that simply failed goes to ERRATA. (P-d), held: Simplicity of Riemann Zeros, section 4, keys SM-S1 and SM-S2. (P-a), held: The Control at Discriminant −23, section 4, keys CT-S1 and CT-S2. (P-e) and (P-b), refuted: the entry [E-c] of ERRATA, and no paper's body; the figures b800 printed beside (P-e) with no score are written into no paper. (P-c), not run: no line; it waits on a route through the member's zeros. TRIGGER for (P-c): a computing act the author orders.
+---- end [L]
+
+---- [W] THE AUTHOR'S WORDS, for data/b803_texts.txt, each with its time and how it arrived; a strike removes the clause that rests on it.
+[W1] 12 December 2026, 21:29Z, by a choice at b802's root: "A papers act (Recommended)". As banked at relay data/b802_author_answers.txt. (2).
+[W2] 12 December 2026, 01:49Z, typed, on the navigator's document of candidates for the deposit read: "recommendations fixes etc approved as far as consistent. Citations are often to renamed docs. except, the kernels are named alone (candidate 9)." Taken as: group A of part 2; key SI-H2, by which no address of a kernel's repository stands in a paper's body.
+[W3] 12 December 2026, 18:01Z, typed, over the navigator's wordings of group B quoted back: "ok to apply all candidates recommendations". Taken as: group B of part 2, as re-cut under [W4].
+[W4] 12 December 2026, 18:01Z, typed, in the same message, on the standard of the papers. Of a sentence that counts premises and forms: it "just counts, doesnt explain, against standards"; "restate clearly in place of counts when theyre telling nothing load bearing or meaningful". Of "convergent": "any other obfuscation between the terms distinct usages will be an error in these pages". Of predictions: refuted and held go into the papers "only if still informative in the main body. in errata, if simply among failed 'predictions'/expectations." Of pointers and of the standard: "ok all edits that get to beautiful and clear standards and correct to pleasantly surprise peer review, we should aim to impress not just minimal corrections." Of the monograph's References holding no entry for a companion paper: "why would that be? correct if obvious." Taken as: the re-cut wordings of keys RE-H1, RE-H3, RE-H5, PA-H2 and PA-G1; (4)(d) and keys BK-G2 to BK-G4 and BK-G15; group S and the entry [E-c]; key BK-G16. The author has had the three paths of (4)(d), the two paragraphs of group S and the entry [E-c] before this delivery; INFERRED where no word has come back on them: that they stand unstruck.
+[W5] 9 December 2026, 20:19Z, typed, standing: the contribution statement goes in the References section of each paper and is not to be the last thing read. Taken as (R405) and (R406) took it: group M, and [L2].
+[W6] 10 December 2026, 03:56Z, typed, standing: entering the gated repository is not a staging for deposit; each deposit is a decision of its own.
+---- end [W]
