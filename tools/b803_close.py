@@ -81,7 +81,7 @@ CLAUSES = (
     ('(R399)(2)(r)', 'PROBE OUTPUT OUT OF THE TRACKED TREE', 'USED: as (R396)(2)(d) above'),
     ('(R399)(2)(s)', 'THE CHAIN READ FIRST, THE OPENING LINE OF THE PROGRESS NOTE', 'KEPT AND BROKEN as (R397)(2)(m) above'),
     ('(R400)(2)(v)', 'A PAPER WITH NO PREDECESSOR INSIDE', 'NOT USED: each of the eleven put to the gate in its predecessor`s place'),
-    ('(R401)(2)(w)', 'A REPAIR IS A FORWARD COMMIT', 'USED: tools/b803_errata.py mended at 40d52b74 after its dry, before its write run (events (25))'),
+    ('(R401)(2)(w)', 'A REPAIR IS A FORWARD COMMIT', 'USED: tools/b803_errata.py mended at 40d52b74 after its dry, before its write run (events (25)) ; tools/b803_close.py after its first closing dry, before its write'),
     ('(R401)(2)(x)', 'A QUESTION THROUGH THE COMPOSER ALONE', 'USED at the root alone, put as banked ; no question before it'),
     ('(R401)(2)(y)', 'A TOOL`S SENTENCES SET AGAINST THEIR BANKS AT ITS DRY RUN', 'KEPT: the carry of tools/b803_safe.py set its eleven embedded gate-read lines after the act-name replacement, each asserted verbatim ; its selftest 25 of 25'),
     ('(R401)(2)(z)', 'AFTER A SUMMARY THE CHAIN READ IS THE NEXT CALL', 'KEPT AND BROKEN as (R397)(2)(m) above'),
@@ -261,7 +261,8 @@ def closing(mode):
     ppcap = re.findall(CAP_RX, C.rd('b803_PLACE-papers_push-b803-preroot_push_out.txt'))
     erj = json.load(io.open(os.path.join(D, 'b803_errata.json'), encoding='utf-8'))
     llj = json.load(io.open(os.path.join(D, 'b803_ledgerlines.json'), encoding='utf-8'))
-    strike = [l for l in lines_of('b803_author_words.txt') if re.search(r'(?i)\bstrike|\bstruck', l) and not l.startswith('[W')]
+    # ### a word of the author's after block [W] that strikes: the block's own lines and its header (which says what a strike does) are not one
+    strike = [l for l in lines_of('b803_author_words.txt') if re.search(r'(?i)\bstrike|\bstruck', l) and not l.startswith(('[W', '----', '##'))]
     G = ['%s -- THE CLOSING PAGE, A RECORD CLOSE ((R413)(2), (R390)(2)), THE ONE CLOSING PAGE OF THE ACT (%s ; tools/b803_close.py closing)' % (ACT, now), '',
          '### The ruling (R413), delivered as three files: part 1, 41,123 bytes, sha256 5fa989e456133061 (data/b803_ferry.txt ; its texts data/b803_texts.txt) ;',
          '### part 2 dated 2026-12-13, the act`s date, 62,849 bytes, 4a33b5baeab52785 (data/b803_keys.txt) ; the dating of 2026-12-12 (3b51962ac29c54ff) not banked.',
