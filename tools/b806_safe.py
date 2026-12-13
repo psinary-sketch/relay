@@ -115,6 +115,7 @@ NOT_PAPERS = MAPS + ('GATE.md', 'README.md')
 KERNELS = os.path.dirname(RELAY)   # ### the kernels' clones stand beside the relay, each by its name (tools/b775_gate.py ROOT)
 PROFILE = re.compile(r'[A-Za-z]:[\\/]+Users[\\/]+[^\\/\s\'"]+', re.I)
 EDITION_RX = re.compile(r'^### the edition: (\S+), (\d+) bytes, sha256 ([0-9a-f]{16}),')
+MASK_HEAD = '### (R416)(6)(a), (15): THE MASK ON THE CONTROL`S LOCATED ZERO'   # ### b806: tools/b806_gate.py's line 2
 
 
 class Refused(SystemExit):
@@ -284,9 +285,12 @@ def gate_edition(key):
     if not os.path.isfile(p):
         die('THE GATE BANK OF %s NOT WRITTEN' % key)
     L = io.open(p, encoding='utf-8').read().split(NL)
-    m = EDITION_RX.match(L[1]) if len(L) > 1 else None
+    # ### b806: tools/b806_gate.py writes the line of (R416)(6)(a)'s mask as the bank's line 2, the edition then at line 3; the edition read
+    # ### at line 2, or at line 3 where line 2 is that mask line and no other
+    i = 2 if len(L) > 2 and L[1].startswith(MASK_HEAD) else 1
+    m = EDITION_RX.match(L[i]) if len(L) > i else None
     if not m:
-        die('THE GATE BANK OF %s DOES NOT NAME ITS EDITION AT ITS LINE 2' % key)
+        die('THE GATE BANK OF %s DOES NOT NAME ITS EDITION AT ITS LINE %d' % (key, i + 1))
     return m.group(1), int(m.group(2)), m.group(3)
 
 
