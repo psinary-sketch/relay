@@ -350,7 +350,9 @@ def closing(mode):
     three = dict((f, unaltered(Z + f)) for f in ('FamLattice.lean', 'FamTheta.lean', 'Family.lean'))
     census = [l.strip() for l in C.rd('b804_interface_census.txt').split(NL)]
     ci = census.index('## THE COUNT, BESIDE THE NAVIGATOR`S ((9))') if '## THE COUNT, BESIDE THE NAVIGATOR`S ((9))' in census else -1
-    shape_fields = [l.strip().split(' :', 1)[0] for l in show(Z + 'FamShape.lean') if re.match(r'^  [a-zA-Z_]+ :', l)]
+    # ### defect (k): a field's line `  name : type` and not the supply's `  name := proof` (the colon followed by no `=`), read inside the structure alone
+    sdl, _sln = decl('FamShape', Z + 'FamShape.lean', 'structure')
+    shape_fields = [l.strip().split(' :', 1)[0] for l in sdl if re.match(r'^  [a-zA-Z_]+ :(?!=)', l)]
     root_d = ('NOT USED: the root answered at %s ; read at (13)' % rw['end']) if rw and rw['end'] and rans else 'USED: the root not answered at this page'
     root_next = ('"%s", as (13) reads it' % rans) if rans else 'NOT READY at this page: the recommended option by (10), T2 under its own ruling'
     G = ['%s -- THE CLOSING PAGE, A RECORD CLOSE ((R414)(2), (R390)(2)), THE ONE CLOSING PAGE OF THE ACT (%s ; tools/b804_close.py closing)' % (ACT, now), '',
