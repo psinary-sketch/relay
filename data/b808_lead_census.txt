@@ -1,0 +1,202 @@
+b808 -- STEP ZERO, (R418)(3)(e): THE SEAT`S OWN CENSUS OF THE COUNT AT 1, THE TAIL, THE EDGE AND THE NINTH FIELD, AT v0.59 (210abede)
+
+### written by tools/b808_census.py, committed before its run; read by git show at the tag alone; comments stripped before a line is classified
+
+## THE PLANTED CONTROLS
+  control STMT  found [(2, '', 'TAIL/EDGE'), (6, 'ONE', ''), (8, 'ONE', 'TAIL/EDGE'), (12, 'ONE', '')] wanted [(2, '', 'TAIL/EDGE'), (6, 'ONE', ''), (8, 'ONE', 'TAIL/EDGE'), (12, 'ONE', '')]
+  control NINTH found [(6, 'FIELD'), (9, 'USE'), (12, 'DECL'), (13, 'READS'), (16, 'SUPPLY')] wanted [(6, 'FIELD'), (9, 'USE'), (12, 'DECL'), (13, 'READS'), (16, 'SUPPLY')]
+  control PROOF found [19] wanted [19] (the head comment and the line comment not counted)
+  CONTROLS 3 OF 3 AS WANTED
+
+## THE FILES READ: 32 (Schema/ZQ/Fam*.lean and Schema/ZQ/EF/Fam*.lean at 210abede)
+
+## (i) STATEMENT AND DEFINITION LINES THAT NAME THE COUNT AT 1, THE TAIL OR THE EDGE, FILE BY FILE (stripped text)
+  EF/FamContour.lean : 3 lines
+    :73 [TAIL/EDGE] (famMem_C) theorem famMem_C {Q : BinForm} (hShape : FamShape Q) {E : ℝ} (hE : FamEdge Q E) {ρ : ℂ}
+    :79 [TAIL/EDGE] (famZq_rectangle_identity) theorem famZq_rectangle_identity {Q : BinForm} (hShape : FamShape Q) (n : ℕ) (hE : FamEdge Q (3 / 2 + n))
+    :370 [TAIL/EDGE] (exists_famContour) ∃ n : ℕ, FamEdge Q (3 / 2 + n) ∧ ∃ R : ℕ → ℝ,
+  EF/FamFullLine.lean : 7 lines
+    :40 [TAIL/EDGE] (famNorm_logDeriv_zqFn_line_le) theorem famNorm_logDeriv_zqFn_line_le {Q : BinForm} (hShape : FamShape Q) {E : ℝ} (hE : FamEdge Q E) {c : ℝ}
+    :65 [TAIL/EDGE] (famNorm_logDeriv_famXi_line_le) theorem famNorm_logDeriv_famXi_line_le {Q : BinForm} (hShape : FamShape Q) (n : ℕ) (hE : FamEdge Q (3 / 2 + n))
+    :88 [TAIL/EDGE] (famContinuous_logDeriv_famXi_line) theorem famContinuous_logDeriv_famXi_line {Q : BinForm} (hShape : FamShape Q) (n : ℕ) (hE : FamEdge Q (3 / 2 + n))
+    :110 [TAIL/EDGE] (integrable_famFline) theorem integrable_famFline {Q : BinForm} (hShape : FamShape Q) (n : ℕ) (hE : FamEdge Q (3 / 2 + n))
+    :131 [TAIL/EDGE] (famZq_verticals_eq) theorem famZq_verticals_eq {Q : BinForm} (hShape : FamShape Q) (n : ℕ) (hE : FamEdge Q (3 / 2 + n))
+    :169 [TAIL/EDGE] (tendsto_interval_famFline) theorem tendsto_interval_famFline {Q : BinForm} (hShape : FamShape Q) (n : ℕ) (hE : FamEdge Q (3 / 2 + n))
+    :178 [TAIL/EDGE] (famZq_full_line_identity) theorem famZq_full_line_identity {Q : BinForm} (hShape : FamShape Q) (n : ℕ) (hE : FamEdge Q (3 / 2 + n))
+  EF/FamHeights.lean : 2 lines
+    :150 [TAIL/EDGE] (famZq_good_heights_at) theorem famZq_good_heights_at {Q : BinForm} (hShape : FamShape Q) (n : ℕ) (hE : FamEdge Q (3 / 2 + n)) :
+    :341 [TAIL/EDGE] (famZq_good_heights) theorem famZq_good_heights {Q : BinForm} (hShape : FamShape Q) (n : ℕ) (hE : FamEdge Q (3 / 2 + n)) :
+  EF/FamLandau.lean : 1 lines
+    :119 [TAIL/EDGE] (famZq_logDeriv_partial_fraction) theorem famZq_logDeriv_partial_fraction {Q : BinForm} (hShape : FamShape Q) (n : ℕ) (hE : FamEdge Q (3 / 2 + n)) :
+  EF/FamLines.lean : 4 lines
+    :38 [TAIL/EDGE] (famNeg_logDeriv_eq) theorem famNeg_logDeriv_eq {Q : BinForm} (hShape : FamShape Q) {E : ℝ} (hE : FamEdge Q E) {s : ℂ} (hs : E ≤ s.re) :
+    :44 [TAIL/EDGE] (famZq_integrand_eq_tsum) theorem famZq_integrand_eq_tsum {Q : BinForm} (hShape : FamShape Q) {E : ℝ} (hE : FamEdge Q E)
+    :112 [TAIL/EDGE] (famZq_line_integral_swap) theorem famZq_line_integral_swap {Q : BinForm} (hShape : FamShape Q) {E : ℝ} (hE : FamEdge Q E)
+    :166 [TAIL/EDGE] (famZq_prime_side_line) theorem famZq_prime_side_line {Q : BinForm} (hShape : FamShape Q) {E : ℝ} (hE : FamEdge Q E)
+  EF/FamMain.lean : 2 lines
+    :37 [TAIL/EDGE] (famFline_split) theorem famFline_split {Q : BinForm} (hShape : FamShape Q) {E : ℝ} (hE : FamEdge Q E) {k : ℝ → ℂ}
+    :120 [TAIL/EDGE] (famZq_explicitFormula) theorem famZq_explicitFormula {Q : BinForm} (hShape : FamShape Q) (n : ℕ) (hE : FamEdge Q (3 / 2 + n)) :
+  EF/FamMainAll.lean : 3 lines
+    :33 [ONE] (famShape_of_represents_one) theorem famShape_of_represents_one (Q : BinForm) (h : famR Q 1 ≠ 0) : FamShape Q where
+    :46 [ONE] (familyBody_of_represents_one) theorem familyBody_of_represents_one : (Q : BinForm) → famR Q 1 ≠ 0 → FamilyBody Q :=
+    :59 [ONE] (famR_one_formTwoOneOne) theorem famR_one_formTwoOneOne : famR formTwoOneOne 1 ≠ 0 := by
+  EF/FamXi.lean : 3 lines
+    :179 [TAIL/EDGE] (analyticOrderNatAt_famXi_config) theorem analyticOrderNatAt_famXi_config {Q : BinForm} (hShape : FamShape Q) {E : ℝ} (hE : FamEdge Q E) {ρ : ℂ}
+    :187 [TAIL/EDGE] (famXi_ne_zero_of_edge_le) theorem famXi_ne_zero_of_edge_le {Q : BinForm} (hShape : FamShape Q) {E : ℝ} (hE : FamEdge Q E) {s : ℂ}
+    :195 [TAIL/EDGE] (famXi_ne_zero_of_re_le) theorem famXi_ne_zero_of_re_le {Q : BinForm} (hShape : FamShape Q) {E : ℝ} (hE : FamEdge Q E) {s : ℂ}
+  EF/FamXiControl.lean : 1 lines
+    :33 [TAIL/EDGE] (famXi_control) FamEdge control (3 / 2 + ((0 : ℕ) : ℝ)) ∧ (1 : ℝ) - (3 / 2 + ((0 : ℕ) : ℝ)) = -1 / 2 := by
+  EF/FamZeroSum.lean : 1 lines
+    :163 [TAIL/EDGE] (famZq_zero_sum_limit) theorem famZq_zero_sum_limit {Q : BinForm} (hShape : FamShape Q) (n : ℕ) (hE : FamEdge Q (3 / 2 + n))
+  FamBound.lean : 28 lines
+    :26 [TAIL/EDGE] (famTailTerm) def famTailTerm (Q : BinForm) (σ : ℝ) (k : ℕ) : ℝ := if k = 1 then 0 else (famR Q k : ℝ) / (k : ℝ) ^ σ
+    :29 [TAIL/EDGE] (famTail) def famTail (Q : BinForm) (σ : ℝ) : ℝ := ∑' k : ℕ, famTailTerm Q σ k
+    :32 [ONE+TAIL/EDGE] (FamEdge) def FamEdge (Q : BinForm) (E : ℝ) : Prop := 1 < E ∧ famTail Q E < (famR Q 1 : ℝ)
+    :34 [TAIL/EDGE] (famTailTerm_nonneg) theorem famTailTerm_nonneg (Q : BinForm) (σ : ℝ) (k : ℕ) : 0 ≤ famTailTerm Q σ k := by
+    :40 [TAIL/EDGE] (famTailTerm_le) theorem famTailTerm_le (Q : BinForm) (σ : ℝ) (k : ℕ) : famTailTerm Q σ k ≤ (famR Q k : ℝ) / (k : ℝ) ^ σ := by
+    :46 [TAIL/EDGE] (famTailTerm_summable) theorem famTailTerm_summable {Q : BinForm} (hShape : FamShape Q) {σ : ℝ} (hσ : 1 < σ) :
+    :47 [TAIL/EDGE] (famTailTerm_summable) Summable (famTailTerm Q σ) :=
+    :50 [TAIL/EDGE] (famTail_nonneg) theorem famTail_nonneg (Q : BinForm) (σ : ℝ) : 0 ≤ famTail Q σ :=
+    :54 [TAIL/EDGE] (famTail_eq) theorem famTail_eq {Q : BinForm} (hShape : FamShape Q) {σ : ℝ} (hσ : 1 < σ) :
+    :55 [ONE+TAIL/EDGE] (famTail_eq) famTail Q σ = ∑' k : ℕ, (famR Q k : ℝ) / (k : ℝ) ^ σ - (famR Q 1 : ℝ) := by
+    :70 [TAIL/EDGE] (famTailTerm_anti) theorem famTailTerm_anti (Q : BinForm) {σ τ : ℝ} (h : σ ≤ τ) (k : ℕ) : famTailTerm Q τ k ≤ famTailTerm Q σ k := by
+    :81 [TAIL/EDGE] (famTail_anti) theorem famTail_anti {Q : BinForm} (hShape : FamShape Q) {σ τ : ℝ} (hσ : 1 < σ) (h : σ ≤ τ) :
+    :82 [TAIL/EDGE] (famTail_anti) famTail Q τ ≤ famTail Q σ :=
+    :87 [TAIL/EDGE] (famEdge_mono) theorem famEdge_mono {Q : BinForm} (hShape : FamShape Q) {E E' : ℝ} (hE : FamEdge Q E) (h : E ≤ E') :
+    :88 [TAIL/EDGE] (famEdge_mono) FamEdge Q E' :=
+    :93 [TAIL/EDGE] (famTailTerm_le_half) theorem famTailTerm_le_half (Q : BinForm) {σ : ℝ} (hσ : 3 / 2 ≤ σ) (k : ℕ) :
+    :94 [TAIL/EDGE] (famTailTerm_le_half) famTailTerm Q σ k ≤ famTailTerm Q (3 / 2) k / 2 ^ (σ - 3 / 2) := by
+    :115 [TAIL/EDGE] (famTail_le_half) theorem famTail_le_half {Q : BinForm} (hShape : FamShape Q) {σ : ℝ} (hσ : 3 / 2 ≤ σ) :
+    :116 [TAIL/EDGE] (famTail_le_half) famTail Q σ ≤ famTail Q (3 / 2) / 2 ^ (σ - 3 / 2) := by
+    :122 [TAIL/EDGE] (exists_famEdge_nat) theorem exists_famEdge_nat {Q : BinForm} (hShape : FamShape Q) : ∃ n : ℕ, FamEdge Q (3 / 2 + n) := by
+    :136 [TAIL/EDGE] (exists_famEdge) theorem exists_famEdge : (Q : BinForm) → FamShape Q → ∃ E : ℝ, FamEdge Q E := by
+    :143 [ONE+TAIL/EDGE] (famZqFn_sub_le) ‖famZqFn Q hShape s - (famR Q 1 : ℂ)‖ ≤ famTail Q E := by
+    :181 [ONE+TAIL/EDGE] (famZqFn_norm_ge) (famR Q 1 : ℝ) - famTail Q E ≤ ‖famZqFn Q hShape s‖ := by
+    :190 [ONE+TAIL/EDGE] (famZqFn_norm_le) ‖famZqFn Q hShape s‖ ≤ (famR Q 1 : ℝ) + famTail Q E := by
+    :199 [TAIL/EDGE] (famZqFn_ne_zero_of_edge_le) theorem famZqFn_ne_zero_of_edge_le {Q : BinForm} (hShape : FamShape Q) {E : ℝ} (hE : FamEdge Q E) (s : ℂ)
+    :208 [TAIL/EDGE] (famZqFn_halfPlane) theorem famZqFn_halfPlane {Q : BinForm} (hShape : FamShape Q) {E : ℝ} (hE : FamEdge Q E) (s : ℂ) (hs : E ≤ s.re) :
+    :209 [ONE+TAIL/EDGE] (famZqFn_halfPlane) ‖famZqFn Q hShape s - (famR Q 1 : ℂ)‖ ≤ famTail Q E ∧ 0 < (famR Q 1 : ℝ) - famTail Q E ∧
+    :210 [ONE+TAIL/EDGE] (famZqFn_halfPlane) (famR Q 1 : ℝ) - famTail Q E ≤ ‖famZqFn Q hShape s‖ ∧ ‖famZqFn Q hShape s‖ ≤ (famR Q 1 : ℝ) + famTail Q E ∧
+  FamCount.lean : 4 lines
+    :162 [TAIL/EDGE] (famA_lower) theorem famA_lower {Q : BinForm} (hShape : FamShape Q) {E : ℝ} (hE : FamEdge Q E) {c : ℂ} (hc : c.re = E) :
+    :163 [ONE+TAIL/EDGE] (famA_lower) (E - 1) * ((famR Q 1 : ℝ) - famTail Q E) ≤ ‖famA Q hShape c‖ := by
+    :183 [TAIL/EDGE] (famHalf_count) theorem famHalf_count {Q : BinForm} (hShape : FamShape Q) (n : ℕ) (hE : FamEdge Q (3 / 2 + n)) :
+    :377 [TAIL/EDGE] (famCount_holds) theorem famCount_holds {Q : BinForm} (hShape : FamShape Q) (n : ℕ) (hE : FamEdge Q (3 / 2 + n)) :
+  FamEdgeControl.lean : 1 lines
+    :25 [TAIL/EDGE] (famEdge_control) theorem famEdge_control : FamEdge control (3 / 2) := by
+  FamGrowth.lean : 7 lines
+    :242 [TAIL/EDGE] (famA_right) theorem famA_right {Q : BinForm} (hShape : FamShape Q) (n : ℕ) (hE : FamEdge Q (3 / 2 + n)) {s : ℂ}
+    :244 [ONE+TAIL/EDGE] (famA_right) ‖famA Q hShape s‖ ≤ ((famR Q 1 : ℝ) + famTail Q (3 / 2 + n)) * ‖s + (famShift n : ℂ)‖ ^ (2 * n + 3) := by
+    :261 [TAIL/EDGE] (famA_left) theorem famA_left {Q : BinForm} (hShape : FamShape Q) (n : ℕ) (hE : FamEdge Q (3 / 2 + n)) {s : ℂ}
+    :263 [ONE+TAIL/EDGE] (famA_left) ‖famA Q hShape s‖ ≤ famLam Q ^ (-(2 + 2 * (n : ℝ))) * ((famR Q 1 : ℝ) + famTail Q (3 / 2 + n))
+    :415 [TAIL/EDGE] (famA_growth) theorem famA_growth {Q : BinForm} (hShape : FamShape Q) (n : ℕ) (hE : FamEdge Q (3 / 2 + n)) :
+    :502 [TAIL/EDGE] (exists_famGrowth) (∀ s : ℂ, s ≠ 1 → A s = (1 - s) * famZqFn Q hShape s) ∧ (∃ n : ℕ, FamEdge Q (3 / 2 + n)) ∧
+    :503 [TAIL/EDGE] (exists_famGrowth) ∀ n : ℕ, FamEdge Q (3 / 2 + n) → ∃ M : ℝ, ∃ a : ℝ, ∃ N : ℕ, 0 ≤ M ∧
+  FamLatticeB0.lean : 1 lines
+    :282 [ONE] (famR_one_pos_b0) theorem famR_one_pos_b0 {Q : BinForm} (ha : Q.a = 1) (hb : Q.b = 0) : 1 ≤ famR Q 1 := by
+  FamLogDeriv.lean : 13 lines
+    :32 [ONE] (famC) ∑ d ∈ n.properDivisors, if _h' : d < n then famC Q d * (famR Q (n / d) : ℝ) else 0) / (famR Q 1 : ℝ)
+    :38 [ONE] (famC_eq) theorem famC_eq {Q : BinForm} (h1 : (famR Q 1 : ℝ) ≠ 0) {n : ℕ} (hn : 2 ≤ n) :
+    :39 [ONE] (famC_eq) (famR Q 1 : ℝ) * famC Q n = (famR Q n : ℝ) * Real.log n - ∑ d ∈ n.properDivisors, famC Q d * (famR Q (n / d) : ℝ) := by
+    :54 [ONE] (famC_conv) theorem famC_conv {Q : BinForm} (h1 : (famR Q 1 : ℝ) ≠ 0) {n : ℕ} (hn : n ≠ 0) :
+    :85 [ONE] (famUt_step) theorem famUt_step {Q : BinForm} (h1 : 0 < (famR Q 1 : ℝ)) (E : ℝ) {n : ℕ} (hn : 2 ≤ n) :
+    :86 [ONE] (famUt_step) (famR Q 1 : ℝ) * famUt Q E n ≤ famVt Q E n + ∑ d ∈ n.properDivisors, famUt Q E d * famWt Q E (n / d) := by
+    :131 [TAIL/EDGE] (famWt_tQ_le) ∑ k ∈ ZQ.tQ N, famWt Q E k ≤ famTail Q E := by
+    :142 [TAIL/EDGE] (famUt_sum_le) theorem famUt_sum_le {Q : BinForm} (hShape : FamShape Q) {E : ℝ} (hE : FamEdge Q E) (hv : Summable (famVt Q E))
+    :143 [ONE+TAIL/EDGE] (famUt_sum_le) (N : ℕ) : ∑ n ∈ Finset.range N, famUt Q E n ≤ (∑' k, famVt Q E k) / ((famR Q 1 : ℝ) - famTail Q E) := by
+    :208 [TAIL/EDGE] (famC_summable) theorem famC_summable {Q : BinForm} (hShape : FamShape Q) {E : ℝ} (hE : FamEdge Q E) {s : ℂ} (hs : E ≤ s.re) :
+    :228 [ONE] (famConv_eq) theorem famConv_eq {Q : BinForm} (h1 : (famR Q 1 : ℝ) ≠ 0) {n : ℕ} (hn : n ≠ 0) :
+    :238 [TAIL/EDGE] (famZq_series) theorem famZq_series {Q : BinForm} (hShape : FamShape Q) {E : ℝ} (hE : FamEdge Q E) {s : ℂ} (hs : E ≤ s.re) :
+    :255 [TAIL/EDGE] (famZqFn_logDeriv_of_edge) theorem famZqFn_logDeriv_of_edge {Q : BinForm} (hShape : FamShape Q) {E : ℝ} (hE : FamEdge Q E) :
+  FamRealAxis.lean : 1 lines
+    :24 [ONE] (famR_one_pos) theorem famR_one_pos {Q : BinForm} (hShape : FamShape Q) : 1 ≤ famR Q 1 :=
+  FamZeros.lean : 7 lines
+    :139 [TAIL/EDGE] (famRho_re_lt) theorem famRho_re_lt {Q : BinForm} (hShape : FamShape Q) {E : ℝ} (hE : FamEdge Q E) {ρ : ℂ}
+    :145 [TAIL/EDGE] (famRho_re_gt) theorem famRho_re_gt {Q : BinForm} (hShape : FamShape Q) {E : ℝ} (hE : FamEdge Q E) {ρ : ℂ}
+    :158 [TAIL/EDGE] (famZeros_strip) theorem famZeros_strip {Q : BinForm} (hShape : FamShape Q) {E : ℝ} (hE : FamEdge Q E) {ρ : ℂ}
+    :293 [TAIL/EDGE] (famRho_finite_window) theorem famRho_finite_window {Q : BinForm} (hShape : FamShape Q) {E : ℝ} (hE : FamEdge Q E) (T₁ T₂ : ℝ) :
+    :307 [TAIL/EDGE] (famZeroConfig) def famZeroConfig (Q : BinForm) (hShape : FamShape Q) {E : ℝ} (hE : FamEdge Q E) : FamConfig where
+    :317 [TAIL/EDGE] (famZeroConfig_edge) theorem famZeroConfig_edge (Q : BinForm) (hShape : FamShape Q) {E : ℝ} (hE : FamEdge Q E) :
+    :321 [TAIL/EDGE] (famZeros_holds) theorem famZeros_holds (Q : BinForm) (hShape : FamShape Q) {E : ℝ} (hE : FamEdge Q E) :
+  FamZerosControl.lean : 5 lines
+    :54 [TAIL/EDGE] (famZeroConfig_control_mult) (famZeroConfig control (famShape_of_a_one_b_one rfl rfl) famEdge_control).mult ρ = ZQ.zqZeroConfig.mult ρ := by
+    :64 [TAIL/EDGE] (famZeroConfig_control) (famZeroConfig control (famShape_of_a_one_b_one rfl rfl) famEdge_control).carrier = ZQ.zqZeroConfig.carrier ∧
+    :65 [TAIL/EDGE] (famZeroConfig_control) (∀ ρ ∈ ZQ.zqZeroConfig.carrier, (famZeroConfig control (famShape_of_a_one_b_one rfl rfl) famEdge_control).mult ρ = ZQ.zqZeroConfig.mult ρ) ∧
+    :66 [TAIL/EDGE] (famZeroConfig_control) (famZeroConfig control (famShape_of_a_one_b_one rfl rfl) famEdge_control).edge = 3 / 2 ∧
+    :67 [TAIL/EDGE] (famZeroConfig_control) 1 - (famZeroConfig control (famShape_of_a_one_b_one rfl rfl) famEdge_control).edge = -1 / 2 := by
+  Family.lean : 1 lines
+    :146 [ONE] (FamilyBody) (famR Q 1 ≠ 0 → ∃ c : ℕ → ℝ,
+  TOTAL STATEMENT AND DEFINITION LINES 95
+
+## (ii) LINES THAT USE THE NINTH FIELD, BY ITS NAME OR THROUGH famR_one_pos (stripped text), each with its kind
+  EF/FamMainAll.lean:42 SUPPLY (famShape_of_represents_one) famR_one_pos := Nat.one_le_iff_ne_zero.mpr h
+  EF/FamMainB0.lean:39 SUPPLY (famShape_of_a_one_b_zero) famR_one_pos := famR_one_pos_b0 ha hb
+  FamBound.lean:126 USE (exists_famEdge_nat) have h1 : (1 : ℝ) ≤ famR Q 1 := by exact_mod_cast famR_one_pos hShape
+  FamLogDeriv.lean:144 USE (famUt_sum_le) have h1 : (1 : ℝ) ≤ famR Q 1 := by exact_mod_cast famR_one_pos hShape
+  FamLogDeriv.lean:240 USE (famZq_series) have h1 : (1 : ℝ) ≤ famR Q 1 := by exact_mod_cast famR_one_pos hShape
+  FamRealAxis.lean:24 DECL (famR_one_pos) theorem famR_one_pos {Q : BinForm} (hShape : FamShape Q) : 1 ≤ famR Q 1 :=
+  FamRealAxis.lean:25 READS (famR_one_pos) hShape.famR_one_pos
+  FamRealAxis.lean:50 USE (famContinuation_ne_zero_of_real_one_lt) exact_mod_cast famR_one_pos hShape
+  FamShape.lean:48 FIELD (FamShape) famR_one_pos : 1 ≤ famR Q 1
+  FamShape.lean:60 SUPPLY (famShape_of_a_one_b_one) famR_one_pos := by
+  THE USES IN A PROOF (READS and USE): FamBound.lean :126, FamLogDeriv.lean :144, FamLogDeriv.lean :240, FamRealAxis.lean :25, FamRealAxis.lean :50
+  BESIDE THE NAVIGATOR`S [T](7)(i) (FamRealAxis.lean :24, FamRealAxis.lean :50, FamBound.lean :126, FamLogDeriv.lean :144, FamLogDeriv.lean :240): DIFFERENT: seat only [('FamRealAxis.lean', 25)] ; navigator only [('FamRealAxis.lean', 24)]
+
+## (iii) PROOF LINES THAT NAME THE COUNT AT 1, THE TAIL OR THE EDGE (stripped text), counted file by file (the size of the edits)
+  EF/FamCoeffControl.lean : 1 lines (of which 1 name the count at 1)
+  EF/FamLandau.lean : 1 lines (of which 1 name the count at 1)
+  EF/FamXiControl.lean : 1 lines (of which 0 name the count at 1)
+  FamBound.lean : 33 lines (of which 15 name the count at 1)
+  FamCount.lean : 1 lines (of which 1 name the count at 1)
+  FamEdgeControl.lean : 2 lines (of which 0 name the count at 1)
+  FamGrowth.lean : 14 lines (of which 14 name the count at 1)
+  FamLogDeriv.lean : 12 lines (of which 9 name the count at 1)
+  FamRealAxis.lean : 1 lines (of which 1 name the count at 1)
+  TOTAL PROOF LINES 66
+
+## (iv) BESIDE THE NAVIGATOR`S COUNTS ((R418)(3)(a)), raw text (comments kept, as a script over the text reads) and stripped
+  the count at 1, FamBound.lean : navigator 22 ; seat raw 22 ; seat stripped 22 ; difference raw-navigator +0
+  the count at 1, FamGrowth.lean : navigator 16 ; seat raw 16 ; seat stripped 16 ; difference raw-navigator +0
+  the count at 1, FamLogDeriv.lean : navigator 17 ; seat raw 17 ; seat stripped 17 ; difference raw-navigator +0
+  the count at 1, FamRealAxis.lean : navigator 3 ; seat raw 3 ; seat stripped 2 ; difference raw-navigator +0
+  the count at 1, FamCount.lean : navigator 2 ; seat raw 2 ; seat stripped 2 ; difference raw-navigator +0
+  the count at 1, EF/FamLandau.lean : navigator 1 ; seat raw 1 ; seat stripped 1 ; difference raw-navigator +0
+  the count at 1 in files the navigator did not name (raw): [('EF/FamCoeffControl.lean', 1), ('EF/FamMainAll.lean', 4), ('FamLatticeB0.lean', 1), ('FamShape.lean', 2), ('Family.lean', 2)]
+  the tail or the edge, FamBound.lean : navigator 51 ; seat raw 52 ; difference +1
+  the tail or the edge, other files : navigator 76 lines in 15 files ; seat raw 81 lines in 15 files ; difference +5 lines, +0 files
+    EF/FamContour.lean 3
+    EF/FamFullLine.lean 7
+    EF/FamHeights.lean 2
+    EF/FamLandau.lean 2
+    EF/FamLines.lean 4
+    EF/FamMain.lean 2
+    EF/FamXi.lean 3
+    EF/FamXiControl.lean 3
+    EF/FamZeroSum.lean 1
+    FamCount.lean 5
+    FamEdgeControl.lean 4
+    FamGrowth.lean 21
+    FamLogDeriv.lean 10
+    FamZeros.lean 8
+    FamZerosControl.lean 6
+
+## (v) FOR EACH FILE OF Schema/ZQ/EF AND FOR FamLogDeriv.lean: ARE ITS THEOREMS STEPS TO THE FOURTH CLAUSE ALONE?
+  the first three clauses rest on FamCont.lean, FamZeros.lean, FamCount.lean, FamBound.lean; their import closure at the tag:
+    FamBound.lean, FamCont.lean, FamCount.lean, FamFEPair.lean, FamGrowth.lean, FamLattice.lean, FamRealAxis.lean, FamShape.lean, FamTheta.lean, FamZeros.lean, Family.lean
+  EF/FamCoeffControl.lean : FOURTH CLAUSE ALONE ; in the closure NO ; its names in the seven files 0 ; names the control
+  EF/FamContour.lean : FOURTH CLAUSE ALONE ; in the closure NO ; its names in the seven files 0
+  EF/FamFullLine.lean : FOURTH CLAUSE ALONE ; in the closure NO ; its names in the seven files 0
+  EF/FamHeights.lean : FOURTH CLAUSE ALONE ; in the closure NO ; its names in the seven files 0
+  EF/FamLandau.lean : FOURTH CLAUSE ALONE ; in the closure NO ; its names in the seven files 0
+  EF/FamLines.lean : FOURTH CLAUSE ALONE ; in the closure NO ; its names in the seven files 0
+  EF/FamMain.lean : FOURTH CLAUSE ALONE ; in the closure NO ; its names in the seven files 0 ; STATES A FamilyBody (the assembly: clauses 1 to 3 by the chain, the fourth by this file`s steps)
+  EF/FamMainAll.lean : FOURTH CLAUSE ALONE ; in the closure NO ; its names in the seven files 0 ; STATES A FamilyBody (the assembly: clauses 1 to 3 by the chain, the fourth by this file`s steps)
+  EF/FamMainB0.lean : FOURTH CLAUSE ALONE ; in the closure NO ; its names in the seven files 0 ; STATES A FamilyBody (the assembly: clauses 1 to 3 by the chain, the fourth by this file`s steps)
+  EF/FamWide.lean : FOURTH CLAUSE ALONE ; in the closure NO ; its names in the seven files 0
+  EF/FamXi.lean : FOURTH CLAUSE ALONE ; in the closure NO ; its names in the seven files 0
+  EF/FamXiControl.lean : FOURTH CLAUSE ALONE ; in the closure NO ; its names in the seven files 0 ; names the control
+  EF/FamZeroSum.lean : FOURTH CLAUSE ALONE ; in the closure NO ; its names in the seven files 0
+  FamLogDeriv.lean : FOURTH CLAUSE ALONE ; in the closure NO ; its names in the seven files 0
+  FILES FOURTH CLAUSE ALONE 14 OF 14
+
+### ### **THE CENSUS: 32 FILES ; 95 STATEMENT AND DEFINITION LINES NAME THE COUNT AT 1, THE TAIL OR THE EDGE ; 66 PROOF LINES ; THE NINTH FIELD USED IN A PROOF AT 5 PLACES (NOT THE NAVIGATOR`S FIVE) ; 14 OF 14 FOURTH-CLAUSE FILES ALONE ; CONTROLS 3 OF 3**

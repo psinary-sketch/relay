@@ -1,0 +1,39 @@
+b808 -- STEP ZERO, (R418)(3)(f): THE DESIGN CHOSEN BETWEEN THE TWO OF [T](3), PRINTED BEFORE ANY KERNEL WRITE (2026-12-13T23:13Z)
+
+### written by the seat from data/b808_lead_census.txt (tools/b808_census.py, relay e16e4fa5) and from reads of v0.59 (210abede) by git show and
+### git grep alone; no kernel file is written before this bank is committed.
+
+## THE DESIGN: (A). THE NINTH FIELD LEAVES FamShape; FamShape (eight fields) HOLDS AT EVERY FORM BY ONE THEOREM; THE FOURTH CLAUSE'S FILES TAKE
+## THE BUNDLE AND THE HYPOTHESIS r(1) /= 0 BESIDE IT, WHERE THEY READ IT; familyBody_of_shape KEEPS ITS WORDS AND IS A STRONGER THEOREM.
+
+## THE GROUND, FROM THE CENSUS
+  (1) the ninth field is used in a proof at five places (census (ii)): FamRealAxis.lean :25 (the theorem famR_one_pos reading the field) and
+      :50, FamBound.lean :126, FamLogDeriv.lean :144 and :240; the navigator's [T](7)(i) gave the same five with :24 for :25 (the theorem's
+      own line, the field read on the line under it). Three are met by the leading value of [T](1) with no hypothesis (the real axis and
+      the edge); the two of FamLogDeriv.lean are in a file the census finds a step to the fourth clause alone.
+  (2) the fourth clause's files: 14 of 14 (FamLogDeriv.lean and the thirteen Fam*.lean of Schema/ZQ/EF) stand outside the import closure of
+      the files that prove the first three clauses (FamCont, FamZeros, FamCount, FamBound) and none of their names is used in the seven
+      files of the chain (census (v)). Their hypothesis r(1) /= 0 is reached, under (A), from FamilyBody's own antecedent: the fourth
+      clause of FamilyBody (Family.lean :146) is `famR Q 1 /= 0 -> ...`, so familyBody_of_shape (EF/FamMain.lean :234) hands that
+      hypothesis to the fourth clause's steps with its words unaltered, and the target of [T](4) is that theorem at the bundle of every
+      form: familyStatement_holds := fun Q => familyBody_of_shape Q (famShape_all Q).
+  (3) the supplies of the field are three (census (ii), SUPPLY): FamShape.lean :60 (famShape_of_a_one_b_one), EF/FamMainB0.lean :39
+      (famShape_of_a_one_b_zero) and EF/FamMainAll.lean :42 (famShape_of_represents_one); under (A) each loses its field's lines and keeps
+      its name and its words. famR_one_pos (FamRealAxis.lean :24) keeps its name and concludes r(1) >= 1 from the hypothesis r(1) /= 0.
+  (4) under (B) a second structure of the eight fields would be taken by the seven files: every `(hShape : FamShape Q)` of their statements
+      retyped (the census lists 95 statement and definition lines that name the count at 1, the tail or the edge, most of them with the
+      bundle on the same line), famZqFn, famPair, famZeroConfig and famA retyped, and the assembly given a second theorem beside
+      familyBody_of_shape, whose bundle would stay the nine. (A) retypes none of them: the bundle keeps its name and loses one field.
+  (5) no file outside the list of (4)(e) names FamShape or famR_one_pos at v0.59 but in a comment (FamLatticeAll.lean :6, FamLatticeB0.lean
+      :6, :13, :280, FamThetaAll.lean :6, FamThetaB0.lean :6, :64, read by git grep); famR_one_pos_b0 (FamLatticeB0.lean :282) stands with
+      its name and words and is no longer read by a supply.
+
+## THE FORM OF THE LEADING VALUE AND THE EDGE ((4)(a), [T](1), [T](2), [T](7)(iii) and (iv)), THE SEAT'S CHOICE, PRINTED HERE AS PLANNED
+  famLead Q := Nat.find of `exists k, 1 <= k /\ famR Q k /= 0`, witnessed at k = a by the pair (1, 0), in the new file FamLead.lean
+  (imports FamLatticeAll.lean for the finiteness of a fibre, before FamShape.lean, no cycle); the tail's term is the normal form of
+  [T](7)(iv): r(k)*(m/k)^sigma off k = m, so that the tail decreases in sigma and an edge stays an edge to its right as at v0.59;
+  FamEdge Q E := 1 < E /\ famTail Q E < r(m), which at m = 1 reads as v0.59's with (1/k)^sigma for 1/k^sigma; the half-plane with no zero
+  stated for m^s*Z(s) with r(m) leading, the lower bound of |Z(s)| carrying the factor m^(-sigma), the upper bound r(m) + tail(E) with no
+  factor. The navigator's lead (iv) is CHECKED AND USED; (iii) CHECKED AND USED; (ii) the new file before FamShape.lean, CHECKED AND USED.
+
+### ### **THE DESIGN: (A), THE NINTH FIELD OUT OF FamShape, THE BUNDLE OF EIGHT AT EVERY FORM, r(1) /= 0 FROM FamilyBody'S OWN ANTECEDENT IN THE FOURTH CLAUSE'S FILES ; GROUND: THE CENSUS, FIVE USES OF THE FIELD, THREE MET BY THE LEADING VALUE, TWO IN A FILE OF THE FOURTH CLAUSE ALONE, 14 OF 14 SUCH FILES ALONE**
