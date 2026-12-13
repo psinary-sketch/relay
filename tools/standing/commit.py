@@ -262,6 +262,18 @@ v1.40.17, (R414)(2), (4), (5), (14): THE KERNEL ROUTE FOR b804. KERNEL_ACTS and 
   push-b798-tier1b, push-b799-tier1c, push-b801-tier1d and push-b802-tier1e refused. The control that refuses an edit of a file standing at
   a tag is set in this commit to the list of (R414)(4)(e) and no wider one (tools/b804_prints.py EDITABLE, (2)(bb)).
 
+v1.40.18, (R415)(2), (4), (5), (14): THE KERNEL ROUTE FOR b805. KERNEL_ACTS and FF_ACTS named no b805, so each kernel write of (4) and (5)
+  was refused before anything was read. (2): "It writes, builds and prints in SIDE-explicit-formula and in no other kernel, by the kernel
+  route b785 ordered and b804 used, its control planted before any kernel write". b805 opens SIDE-explicit-formula alone in KERNEL_ACTS and
+  in FF_ACTS; SIDE-kernel, SIDE-lv-conservation, SIDE-fano-darkness and SIDE-dirichlet-mod-24 stay closed for b805, and NOCOMMIT_ACTS names
+  nothing for it. PUSHTO_ACTS, RDELETE_ACTS and FORCED_DELETES name nothing for b805 ((14) "no kernel branch is removed, no push is
+  forced"); no file is named for a conflicted merge; fold/record.tpl's STEP_REPOS already carries the kernel. Its control
+  (tools/b805_repair_controls.py ROUTE) plants a sixth kernel's name and reads it refused, reads the three other kernels refused for b805,
+  reads b785's, b791's, b793's, b797's, b798's, b799's, b801's, b802's and b804's openings unmoved, and reads the removal of push-b797-tier1,
+  push-b798-tier1b, push-b799-tier1c, push-b801-tier1d, push-b802-tier1e and push-b804-iface refused. The control that refuses an edit of a
+  file standing at a tag stands again whole in this commit, the print list and the list of imports its allowance (tools/b805_prints.py
+  ALLOWED_MODIFIED, (2)(be): "the lift of (R414)(14) ended at b804's close").
+
   python -X utf8 -u tools/standing/commit.py <relay|pp> <gate|lock|seal>
   python -X utf8 -u tools/standing/commit.py <relay|pp> branch push-<act>-<preroot|record|closing>
   python -X utf8 -u tools/standing/commit.py <relay|pp> forward push-<act>-preroot
@@ -319,7 +331,8 @@ KERNEL_ACTS = {'b757': ('SIDE-explicit-formula', 'SIDE-dirichlet-mod-24'),   # #
                'b799': ('SIDE-explicit-formula',),   # ### v1.40.14, (R409)(2) "It writes, builds and prints in SIDE-explicit-formula and in no other kernel": the new files of the two groups of (4) and of the control [T](5), the kernel's list of imports and its print list ((4)(d), (5)), the tag v0.54 of (5)
                'b801': ('SIDE-explicit-formula',),   # ### v1.40.15, (R411)(2) "It writes, builds and prints in SIDE-explicit-formula and in no other kernel": the new files of the four groups of (4) and of the control [T](8), the kernel's list of imports and its print list ((4)(f), (5)), the tag v0.55 of (5)
                'b802': ('SIDE-explicit-formula',),   # ### v1.40.16, (R412)(2) "It writes, builds and prints in SIDE-explicit-formula and in no other kernel": the new files of the four groups of (4) and of the control [T](6), the kernel's list of imports and its print list ((4)(e), (5)), the tag v0.56 of (5)
-               'b804': ('SIDE-explicit-formula',)}   # ### v1.40.17, (R414)(2) "It writes, builds and prints in SIDE-explicit-formula and in no other kernel": the new file of (4)(a), the files of (4)(e) edited in the hypothesis alone on the author's choice [W2], the kernel's list of imports and its print list ((4)(e), (5)), the tag v0.57 of (5)
+               'b804': ('SIDE-explicit-formula',),   # ### v1.40.17, (R414)(2) "It writes, builds and prints in SIDE-explicit-formula and in no other kernel": the new file of (4)(a), the files of (4)(e) edited in the hypothesis alone on the author's choice [W2], the kernel's list of imports and its print list ((4)(e), (5)), the tag v0.57 of (5)
+               'b805': ('SIDE-explicit-formula',)}   # ### v1.40.18, (R415)(2) "It writes, builds and prints in SIDE-explicit-formula and in no other kernel": the three new files of (4)(a) to (c), the kernel's list of imports and its print list ((4)(d), (5)), the tag v0.58 of (5)
 NAMED_CONFLICTS = {'b757': {'SIDE-explicit-formula': ('print_targets.txt',)},   # ### (R367)(4): "the one file this ruling names for (3)'s conflicted merge"
                    'b758': {'SIDE-explicit-formula': ('print_targets.txt',)}}   # ### v1.35.9, (R368)(5): "One file is named for a conflicted merge: print_targets.txt"
 # ### v1.36.0, (R368)(6)(i): `ff main`, a kernel's local main fast-forwarded to its remote's main, opened act by act by its own table and
@@ -343,7 +356,8 @@ FF_ACTS = {'b758': ('SIDE-dirichlet-mod-24', 'SIDE-explicit-formula'),
            'b799': ('SIDE-explicit-formula',),   # ### v1.40.14, (R409)(5): "AFTER THE TAG'S PUSH the clone's own main is brought forward by the standing route before the root route is read"
            'b801': ('SIDE-explicit-formula',),   # ### v1.40.15, (R411)(5): "AFTER THE TAG'S PUSH the clone's own main is brought forward by the standing route before the root route is read"
            'b802': ('SIDE-explicit-formula',),   # ### v1.40.16, (R412)(5): "AFTER THE TAG'S PUSH the clone's own main is brought forward by the standing route before the root route is read"
-           'b804': ('SIDE-explicit-formula',)}   # ### v1.40.17, (R414)(5): "AFTER THE TAG'S PUSH the clone's own main is brought forward by the standing route before the root route is read"
+           'b804': ('SIDE-explicit-formula',),   # ### v1.40.17, (R414)(5): "AFTER THE TAG'S PUSH the clone's own main is brought forward by the standing route before the root route is read"
+           'b805': ('SIDE-explicit-formula',)}   # ### v1.40.18, (R415)(5): "AFTER THE TAG'S PUSH the clone's own main is brought forward by the standing route before the root route is read"
 # ### v1.36.1, (R368)(6)(ii): `pushto <commit> <branch>`, a named commit pushed to a named non-main branch of a kernel, not forced, opened act by
 # ### act by its own table -- "It has no use in this act once (5) lands, zq-b730 staying at 1e658870; it is built for the acts after": none opened
 # ### v1.40.1, (R384)(4)(e): "the branch phase-1.5 takes one README line saying what it holds" -- SIDE-kernel alone, the line's commit made on
