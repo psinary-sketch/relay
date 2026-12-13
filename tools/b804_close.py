@@ -112,7 +112,7 @@ CLAUSES = (
     ('(R399)(2)(r)', 'PROBE OUTPUT OUT OF THE TRACKED TREE', 'USED: as (R396)(2)(d) above'),
     ('(R399)(2)(s)', 'THE CHAIN READ FIRST, THE OPENING LINE OF THE PROGRESS NOTE', 'KEPT AND BROKEN as (R397)(2)(m) above'),
     ('(R401)(2)(w)', 'A REPAIR IS A FORWARD COMMIT', 'USED: the census tool at a08b1f5f, the edit tool at 640b0be4, the prints tool at f780624d, the ledger tool '
-     'at 932b05e9 ; no kernel proof mended ; no pushed commit rewritten'),
+     'at 932b05e9, this close tool at 659273d8 (defect (k)) ; no kernel proof mended ; no pushed commit rewritten'),
     ('(R401)(2)(x)', 'A QUESTION THROUGH THE COMPOSER ALONE', 'USED at the root alone, put as banked ; no question before it'),
     ('(R401)(2)(y)', 'A TOOL`S SENTENCES SET AGAINST THEIR BANKS AT ITS DRY RUN', 'KEPT: the census, the edit tool, the prints tool (differ), the prints reader '
      'and the ledger tool each dry before written ; this page dry before written'),
