@@ -1659,6 +1659,172 @@
     ],
     "as_wanted": true
    }
+  },
+  "BAL": {
+   "stage": {
+    "at": "2026-12-13T01:24:46Z",
+    "rc": 0,
+    "edition": "phase1.5/spectral/BALANCE_AND_POSITIVITY_v1_0_6.md",
+    "name": "BALANCE_AND_POSITIVITY_v1_0_6.md",
+    "from_head": "7ef93001c1f31e5fa1d1a68929b6480bd3896e70",
+    "staged_equal": true,
+    "builders": [
+     {
+      "builder": "build_lean_map.py",
+      "rc": 0,
+      "verdict": "### ### **THE MAP OF LEAN: PAPERS 20 ; TABLES 27 ; ROWS 517 ; DECLARATIONS 358 ; CITATIONS 618, BY A SECOND METHOD 618, EQUAL ; REFUSED 0 ; WRITTEN.**",
+      "lines": [
+       "### ### **THE MAP OF LEAN: PAPERS 20 ; TABLES 27 ; ROWS 517 ; DECLARATIONS 358 ; CITATIONS 618, BY A SECOND METHOD 618, EQUAL ; REFUSED 0 ; WRITTEN.**"
+      ],
+      "as_wanted": true
+     },
+     {
+      "builder": "build_paper_map.py",
+      "rc": 0,
+      "verdict": "### ### **THE MAP BETWEEN PAPERS: PAPERS 20 ; POINTERS 753, INWARD 385, OUTWARD 368 ; BY A SECOND METHOD 753, EQUAL ; WRITTEN.**",
+      "lines": [
+       "  the yield: italic spans 685 ; title-like 379, and whole titles in another case 7 ; heads, lines of their own and steps 14 ; reference entries 382 (inward 52, outward 330, to the paper itself 0) ; short forms 6 ; ambiguous 0 ; rows 753 (inward 385, outward 368) ; by a second method 753",
+       "### ### **THE MAP BETWEEN PAPERS: PAPERS 20 ; POINTERS 753, INWARD 385, OUTWARD 368 ; BY A SECOND METHOD 753, EQUAL ; WRITTEN.**"
+      ],
+      "as_wanted": true
+     }
+    ],
+    "kind": "replacement",
+    "removed": {
+     "name": "BALANCE_AND_POSITIVITY_v1_0_5.md",
+     "bytes": 27860,
+     "sha256": "048bb70b558e1483eda411ea83443b826dd9aa4bc2296adb1e8c452e85fde5e9",
+     "blob": "8a7957ce70b4f7cf3abd58fc64b8db475974b731"
+    },
+    "word": {
+     "bank": "data/b803_ferry.txt",
+     "carrier": "data/b803_gate_read_BAL.txt",
+     "clause": "(6)(d)"
+    },
+    "gate_bank": "data/b803_gate_BAL.txt",
+    "placed": null,
+    "papers_in_index": [
+     "A_Place_to_Stand_v7_7.md",
+     "BALANCE_AND_POSITIVITY_v1_0_6.md",
+     "Exhaustive_Enumeration_v3_5.md",
+     "INDEX_ARITY_AT_THE_CRITICAL_LINE_v1_6.md",
+     "INVARIANCE_BARRIERS_v2_6.md",
+     "PATHS_TO_THE_CRITICAL_LINE_v1_10.md",
+     "SIMPLICITY_OF_RIEMANN_ZEROS_v2_0_6.md",
+     "Silence_of_Foundations_v3_4.md",
+     "Spectral_Inertness_v3_4.md",
+     "THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_3.md",
+     "THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_8.md",
+     "THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_2.md",
+     "THE_INSTRUCTIONS_IN_THE_SPECIFICATION_OF_XI_v5_4.md",
+     "THE_LEVEL_CURVES_OF_THE_REAL_PART_OF_XI_v1_0_3.md",
+     "THE_PAIR_TWO_THREE_AND_THE_SEVEN_QUADRATIC_FIELDS_v1_3.md",
+     "THE_RESIDUE_OF_RH_v2_9.md",
+     "THE_UNCONDITIONAL_SURROUND_v1_7.md",
+     "Third_Identity_Element_v4_5.md",
+     "WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_5.md",
+     "Which_Structure_Confines_v3_1_5.md"
+    ],
+    "papers_want": 20,
+    "maps_rebuilt_to_their_blobs": [
+     "MAP_OF_LEAN.md"
+    ],
+    "items": [
+     {
+      "name": "BALANCE_AND_POSITIVITY_v1_0_6.md",
+      "bytes": 27998,
+      "sha256": "283f0a98e3f96985cd7a0d0261bea6fa43c2c22f390391537d5608c99d00665a",
+      "blob": "ca35f6108cc15bc4bb4bf03c2972234eaa103574"
+     },
+     {
+      "name": "MAP_BETWEEN_PAPERS.md",
+      "bytes": 252381,
+      "sha256": "bc1a3828d3c535cd0f4f7b36f46607cd0d6df0b030e0c806e2b8856620e0e2f7",
+      "blob": "18fa4cb4cf1f5afda0e7989e9d3b5aab037db185"
+     },
+     {
+      "name": "MAP_OF_LEAN.md",
+      "bytes": 180667,
+      "sha256": "166985e86b84cea875710e5d064253bf39bc89edffbc238f779ae49fd1a49e35",
+      "blob": "0fd8b7c734f6a4e1001bc57fd428d383ee85ce69"
+     }
+    ]
+   },
+   "commit": {
+    "at": "2026-12-13T01:24:50Z",
+    "rc": 0,
+    "sha": "16354e7ee93f1127b5068103e58dd533e50b1fa0",
+    "parent": "7ef93001c1f31e5fa1d1a68929b6480bd3896e70",
+    "subject": "Entered by the gate: Balance and Positivity: What the Euler Product's Symmetry Gives and What the Explicit Formula Asks (BALANCE_AND_POSITIVITY_v1_0_6.md), in place of BALANCE_AND_POSITIVITY_v1_0_5.md, removed; MAP_OF_LEAN.md and MAP_BETWEEN_PAPERS.md rebuilt whole by the builders committed here",
+    "subject_equal": true,
+    "noreply": true,
+    "branch": "push-b803-safe"
+   },
+   "readback": {
+    "at": "2026-12-13T01:25:03Z",
+    "remote_main": "16354e7ee93f1127b5068103e58dd533e50b1fa0",
+    "equal": true,
+    "visibility": "PRIVATE",
+    "private": true,
+    "tree": [
+     "A_Place_to_Stand_v7_7.md",
+     "BALANCE_AND_POSITIVITY_v1_0_6.md",
+     "Exhaustive_Enumeration_v3_5.md",
+     "GATE.md",
+     "INDEX_ARITY_AT_THE_CRITICAL_LINE_v1_6.md",
+     "INVARIANCE_BARRIERS_v2_6.md",
+     "MAP_BETWEEN_PAPERS.md",
+     "MAP_OF_LEAN.md",
+     "PATHS_TO_THE_CRITICAL_LINE_v1_10.md",
+     "SIMPLICITY_OF_RIEMANN_ZEROS_v2_0_6.md",
+     "Silence_of_Foundations_v3_4.md",
+     "Spectral_Inertness_v3_4.md",
+     "THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_3.md",
+     "THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_8.md",
+     "THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_2.md",
+     "THE_INSTRUCTIONS_IN_THE_SPECIFICATION_OF_XI_v5_4.md",
+     "THE_LEVEL_CURVES_OF_THE_REAL_PART_OF_XI_v1_0_3.md",
+     "THE_PAIR_TWO_THREE_AND_THE_SEVEN_QUADRATIC_FIELDS_v1_3.md",
+     "THE_RESIDUE_OF_RH_v2_9.md",
+     "THE_UNCONDITIONAL_SURROUND_v1_7.md",
+     "Third_Identity_Element_v4_5.md",
+     "WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_5.md",
+     "Which_Structure_Confines_v3_1_5.md",
+     "build_lean_map.py",
+     "build_paper_map.py"
+    ],
+    "blobs": {
+     "BALANCE_AND_POSITIVITY_v1_0_6.md": "EQUAL",
+     "MAP_BETWEEN_PAPERS.md": "EQUAL",
+     "MAP_OF_LEAN.md": "EQUAL"
+    },
+    "extra": [],
+    "removed": "BALANCE_AND_POSITIVITY_v1_0_5.md",
+    "removed_absent": true,
+    "papers_inside": [
+     "A_Place_to_Stand_v7_7.md",
+     "BALANCE_AND_POSITIVITY_v1_0_6.md",
+     "Exhaustive_Enumeration_v3_5.md",
+     "INDEX_ARITY_AT_THE_CRITICAL_LINE_v1_6.md",
+     "INVARIANCE_BARRIERS_v2_6.md",
+     "PATHS_TO_THE_CRITICAL_LINE_v1_10.md",
+     "SIMPLICITY_OF_RIEMANN_ZEROS_v2_0_6.md",
+     "Silence_of_Foundations_v3_4.md",
+     "Spectral_Inertness_v3_4.md",
+     "THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_3.md",
+     "THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_8.md",
+     "THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_2.md",
+     "THE_INSTRUCTIONS_IN_THE_SPECIFICATION_OF_XI_v5_4.md",
+     "THE_LEVEL_CURVES_OF_THE_REAL_PART_OF_XI_v1_0_3.md",
+     "THE_PAIR_TWO_THREE_AND_THE_SEVEN_QUADRATIC_FIELDS_v1_3.md",
+     "THE_RESIDUE_OF_RH_v2_9.md",
+     "THE_UNCONDITIONAL_SURROUND_v1_7.md",
+     "Third_Identity_Element_v4_5.md",
+     "WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_5.md",
+     "Which_Structure_Confines_v3_1_5.md"
+    ],
+    "as_wanted": true
+   }
   }
  },
  "branch": {
@@ -1669,5 +1835,5 @@
   "branch": "push-b803-safe",
   "as_wanted": true
  },
- "at": "2026-12-13T01:23:14Z"
+ "at": "2026-12-13T01:25:03Z"
 }
