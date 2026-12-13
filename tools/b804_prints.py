@@ -92,8 +92,9 @@ def decls(rev, files):
     return out
 
 
-def statement(rev):
-    src = git('show', '%s:%sEF/FamMain.lean' % (rev, Z)).split(NL)
+def cut_statement(src):
+    """the statement of TARGET in the lines src, from `theorem` to the first `:=`, pure. b804 defect (d): the cut was at ':= ' and so missed
+    a `:=` at the line's end (a proof in term form), keeping the `:=` in the statement; cut at ':=' whatever follows it."""
     k = [i for i, l in enumerate(src) if re.match(r'^theorem %s\b' % TARGET, l)]
     if len(k) != 1:
         return None
@@ -103,7 +104,11 @@ def statement(rev):
         if ':=' in l:
             break
     t = ' '.join(x.strip() for x in s)
-    return t[:t.index(':= ')] .strip() if ':= ' in t else t
+    return t[:t.index(':=')].strip() if ':=' in t else t
+
+
+def statement(rev):
+    return cut_statement(git('show', '%s:%sEF/FamMain.lean' % (rev, Z)).split(NL))
 
 
 def cmd_differ(mode, tip):
@@ -128,7 +133,12 @@ def cmd_differ(mode, tip):
     new = sorted(n for n in d1 if n not in d0)
     s0, s1 = statement(BASE), statement(tip)
     ctl += [('a name of v0.56 planted absent caught', bool([n for n in list(d0) + ['planted_name_b804'] if n not in d1])),
-            ('the statement planted altered caught', s0 is not None and (s0 + ' ') != s1)]
+            ('the statement planted altered caught', s0 is not None and (s0 + ' ') != s1),
+            ('the statement read the same in tactic form and in term form (defect (d))',
+             cut_statement(['theorem %s : (Q : X) → P Q := by' % TARGET, '  intro Q']) == cut_statement(['theorem %s : (Q : X) → P Q :=' % TARGET, '  fun Q => h Q'])
+             == 'theorem %s : (Q : X) → P Q' % TARGET),
+            ('a statement planted altered in term form caught (defect (d))',
+             cut_statement(['theorem %s : (Q : X) → P Q := by' % TARGET]) != cut_statement(['theorem %s : (Q : X) → R Q :=' % TARGET, '  h']))]
     cok = sum(1 for _w, o in ctl if o)
     lines_new = sum(len(git('show', '%s:%s' % (tip, p)).rstrip(NL).split(NL)) for s, p, _w in rows if s == 'A')
     num = git('diff', '--numstat', '--no-renames', BASE, tip)
