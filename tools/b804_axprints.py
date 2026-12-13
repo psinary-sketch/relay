@@ -1,0 +1,193 @@
+# -*- coding: utf-8 -*-
+"""tools/b804_axprints.py -- (R414)(5), N3: THE PRINTS TAKEN BY NAME, one line for each name in the form of data/b799_axiom_prints.txt, read
+from the prints run's own axioms file BEFORE THE TAG ("A name that prints an axiom beyond the standard three, or sorryAx: no tag is cut on
+that commit"). Its parsing (joined, axioms_of, decl_lines, rows_of) carried from tools/b802_prints.py unchanged.
+
+THE NAMES ((5)): the act's new theorems (the lines the commit printed appends to print_targets.txt against v0.56), the 27 of b802 whose
+print the axioms file of v0.56 did not hold (the lines v0.56 appends against v0.55, 58d5eef0), and the theorem of [T](5),
+familyBody_of_a_one_b_one (one of the 27). THE RUN: dispatch 4, its ref.txt naming the commit, its build exit read. Where the axioms file
+stops before a name, the stop and what the lines before it read are printed. THE CLOSURE of the same run is read as a control beside the
+file (the two equal on every name both hold), not in its place.
+
+  dry <run> <sha>       print the bank; nothing written
+  write <run> <sha>     the same, written to data/b804_axiom_prints.txt where every control reads as wanted
+"""
+import gzip
+import io
+import json
+import os
+import re
+import subprocess
+import sys
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+T = os.path.dirname(os.path.abspath(__file__))
+D = os.path.join(os.path.dirname(T), 'data')
+EF = 'D:/SIDE-explicit-formula'
+BASE, BASE_TAG = '2979048e55c873fde4797719f5acb7eddafbe452', 'v0.56'
+B802_BASE = '58d5eef0692b9fe374a71d9bd2e291c539e5ca8d'   # ### v0.55, b802's base
+TARGET = 'SIDEExplicitFormula.Schema.ZQFamily.familyBody_of_a_one_b_one'
+Z = 'SIDEExplicitFormula/Schema/ZQ/'
+STD = ('propext', 'Classical.choice', 'Quot.sound')
+OUT = os.path.join(D, 'b804_axiom_prints.txt')
+NL = '\n'
+
+
+def git(*a):
+    r = subprocess.run(['git', '-C', EF] + list(a), capture_output=True, text=True, encoding='utf-8', errors='replace')
+    if r.returncode:
+        sys.exit('### git %s exit %d -- NOTHING WRITTEN' % (' '.join(a[:2]), r.returncode))
+    return r.stdout.replace('\r', '')
+
+
+def appended(old, new):
+    o = set(git('show', '%s:print_targets.txt' % old).split(NL))
+    return [x.strip() for x in git('show', '%s:print_targets.txt' % new).split(NL) if x.strip() and x not in o]
+
+
+def joined(text):
+    out = []
+    for i, l in enumerate(text.replace('\r', '').split(NL), 1):
+        if out and l[:1] == ' ' and out[-1][1].startswith("'") and '[' in out[-1][1] and not out[-1][1].rstrip().endswith(']'):
+            out[-1] = (out[-1][0], out[-1][1].rstrip() + ' ' + l.strip())
+        else:
+            out.append((i, l))
+    return out
+
+
+def axioms_of(text):
+    out = {}
+    for i, l in joined(text):
+        m = re.match(r"^'([^']+)' depends on axioms: \[([^\]]*)\]\s*$", l)
+        if m:
+            out[m.group(1)] = ([x.strip() for x in m.group(2).split(',') if x.strip()], i)
+            continue
+        m = re.match(r"^'([^']+)' does not depend on any axioms\s*$", l)
+        if m:
+            out[m.group(1)] = ([], i)
+    return out
+
+
+def decl_lines(srcs, nms):
+    out = {}
+    for n in nms:
+        short = n.split('Schema.ZQFamily.', 1)[1]
+        pat = re.compile(r'^\s*(?:@\[[^\]]*\]\s*)?(?:noncomputable\s+|private\s+|protected\s+)*(?:def|theorem|lemma|structure|abbrev|instance|class|inductive)\s+%s(?=[\s:({\[]|$)'
+                         % re.escape(short))
+        hit = [(p, i) for p, src in srcs.items() for i, l in enumerate(src.split(NL), 1) if pat.match(l)]
+        out[n] = hit[0] if len(hit) == 1 else None
+    return out
+
+
+def rows_of(nms, ax, dl):
+    rows, bad = [], []
+    for n in nms:
+        if n not in ax:
+            bad.append((n, 'ABSENT'))
+            continue
+        prof, ln = ax[n]
+        if 'sorryAx' in prof:
+            bad.append((n, 'sorryAx'))
+        elif not set(prof) <= set(STD):
+            bad.append((n, 'OUTSIDE THE THREE'))
+        rows.append((n, prof, ln, dl.get(n)))
+    return rows, bad
+
+
+def closure_of(run_dir):
+    out = {}
+    p = os.path.join(run_dir, 'closure.jsonl.gz')
+    if not os.path.exists(p):
+        return out
+    with gzip.open(p, 'rt', encoding='utf-8') as f:
+        for i, line in enumerate(f, 1):
+            r = json.loads(line)
+            if 'n' in r:
+                out[r['n']] = (sorted(r.get('a', [])), i)
+    return out
+
+
+def main():
+    a = sys.argv[1:]
+    if len(a) != 3 or a[0] not in ('dry', 'write'):
+        sys.exit(__doc__)
+    mode, run, tip = a[0], int(a[1]), git('rev-parse', a[2]).strip()
+    run_dir = 'D:/b804-runs/ef-%d/build-module-%d' % (run, run)
+    rows_d = json.load(io.open(os.path.join(D, 'b804_dispatch_rows.json'), encoding='utf-8'))
+    disp = [r for r in rows_d if r.get('kind') == 'dispatch' and r.get('run') == run]
+    if len(disp) != 1 or disp[0].get('sha') != tip:
+        sys.exit('### RUN %d IS NOT ONE DISPATCH OF THIS ACT AT %s -- NOTHING WRITTEN' % (run, tip[:8]))
+    ref = io.open(os.path.join(run_dir, 'ref.txt'), encoding='utf-8').read()
+    if tip not in ref:
+        sys.exit('### THE RUN`S ref.txt DOES NOT NAME %s -- NOTHING WRITTEN' % tip[:8])
+    exit_ = io.open(os.path.join(run_dir, 'build_exit.txt'), encoding='utf-8').read().strip()
+    axt = io.open(os.path.join(run_dir, 'axioms.txt'), encoding='utf-8').read()
+    new = appended(BASE, tip)
+    b802 = appended(B802_BASE, BASE)
+    nms = list(dict.fromkeys(new + b802 + [TARGET]))
+    ax = axioms_of(axt)
+    files = [p for p in git('ls-tree', '-r', '--name-only', tip, Z).split(NL)
+             if p.endswith('.lean') and (os.path.basename(p).startswith('Fam'))]
+    srcs = dict((p, git('show', '%s:%s' % (tip, p))) for p in files)
+    dl = decl_lines(srcs, nms)
+    rows, bad = rows_of(nms, ax, dl)
+    clo = closure_of(run_dir)
+    both = [n for n in nms if n in ax and n in clo]
+    agree = all(sorted(ax[n][0]) == clo[n][0] for n in both)
+    ctl = []
+    ax1 = dict(ax)
+    if nms[0] in ax1:
+        ax1[nms[0]] = (ax1[nms[0]][0] + ['sorryAx'], ax1[nms[0]][1])
+    ctl.append(('a name printing sorryAx caught', bool(rows_of(nms, ax1, dl)[1])))
+    ctl.append(('a name absent from the axioms file caught', bool(rows_of(nms, dict((k, v) for k, v in ax.items() if k != nms[-1]), dl)[1])))
+    ax3 = dict(ax)
+    if nms[1] in ax3:
+        ax3[nms[1]] = (['Classical.choice', 'Lean.ofReduceBool'], ax3[nms[1]][1])
+    ctl.append(('a name outside the three caught', bool(rows_of(nms, ax3, dl)[1])))
+    ctl.append(('the rows as read passed', not bad))
+    ctl.append(('the closure of the same run equal to the axioms file on every name both hold (%d of %d)' % (len(both), len(nms)), bool(both) and agree))
+    stop = [(i, l) for i, l in enumerate(axt.replace('\r', '').split(NL), 1) if 'maximum number of errors' in l]
+    errs = sum(1 for l in axt.split(NL) if ': error' in l)
+    cok = sum(1 for _w, o in ctl if o)
+    within = sum(1 for _n, p, _l, _d in rows if set(p) <= set(STD))
+    nodecl = [n for n, _p, _l, d in rows if d is None]
+    L = ['b804 -- (R414)(5): THE PRINTS TAKEN BY NAME, BEFORE THE TAG, IN THE FORM OF data/b799_axiom_prints.txt (tools/b804_axprints.py)', '',
+         '### the names: the %d lines %s appends to print_targets.txt against %s, the %d lines %s appends against v0.55 (58d5eef0), and [T](5)`s'
+         % (len(new), tip[:8], BASE_TAG, len(b802), BASE[:8]),
+         '### familyBody_of_a_one_b_one among them (git, read only); the prints run: dispatch %d, run %d, RUNS/ef-%d, its ref.txt naming %s, its build'
+         % (disp[0]['n'], run, run, tip[:8]),
+         '### exit %s, its targets the print list`s own names (data/b804_dispatch_rows.json); each declaration`s line in the chain`s files at %s. The'
+         % (exit_, tip[:8]),
+         '### closure of the same run is a control beside the axioms file, not in its place. No paper`s cell is named at this act ((7)).', '',
+         '## THE CONTROLS, BEFORE THE ROWS']
+    L += ['  %s: %s' % (w, 'AS WANTED' if o else 'NOT AS WANTED') for w, o in ctl]
+    L += ['', '## SIDE-explicit-formula at %s on push-b804-iface, before the tag v0.57' % tip[:8],
+          '  the axioms file: names printed %d ; error lines %d ; the print stopped: %s'
+          % (len(ax), errs, ('axioms.txt :%d "%s"' % (stop[0][0], stop[0][1].strip())) if stop else 'NO (no maxErrors line)'),
+          '  THE ACT`S NEW NAMES, B802`S 27 AND THE THEOREM OF [T](5)']
+    for n, p, ln, d in rows:
+        L.append('    %s: axioms %s, SIDE-explicit-formula at %s, run %d; read at %s :%s ; axioms file :%d'
+                 % (n, ('[%s]' % ', '.join(p)) if p else 'none', tip[:8], run, d[0] if d else '?', d[1] if d else '?', ln))
+    for n, why in bad:
+        L.append('    %s: %s' % (n, why))
+    L += ['', '## THE COUNT: names %d (new %d, b802`s %d) ; printed %d ; within [propext, Classical.choice, Quot.sound] %d ; outside or sorryAx %d ; '
+          'absent %d ; declaration line not read %d ; CONTROLS %d OF %d AS WANTED'
+          % (len(nms), len(new), len(b802), len(rows), within, sum(1 for _n, w in bad if w != 'ABSENT'), sum(1 for _n, w in bad if w == 'ABSENT'),
+             len(nodecl), cok, len(ctl)),
+          '## THE READING: %s' % ('every name printed within the three, none sorryAx: the tag may be cut at %s by (5)' % tip[:8]
+                                  if not bad and cok == len(ctl) else 'NO TAG IS CUT AT %s BY (5): a name absent, outside the three or sorryAx, or a control' % tip[:8])]
+    t = NL.join(L) + NL
+    print(t)
+    if nodecl:
+        print('### DECLARATION LINES NOT READ:', nodecl)
+    if cok != len(ctl):
+        sys.exit('### A CONTROL NOT AS WANTED -- NOTHING WRITTEN')
+    if mode == 'write':
+        with io.open(OUT, 'x', encoding='utf-8', newline='\n') as f:
+            f.write(t)
+        print('WROTE data/b804_axiom_prints.txt', len(L), 'lines')
+
+
+if __name__ == '__main__':
+    main()
