@@ -203,7 +203,14 @@ def run(mode):
     case(set(n for _s, n, _r in EDS) <= named <= allowed, 'the paper files the added lines name: %d, each an edition, its source or the file its '
          'row names (%d read from the rows` own cells, %d of them outside the one file with no version)%s' % (
              len(named), len(rowfiles), len(rowfiles - set(KEEP)), (' ; OUTSIDE ' + str(sorted(named - allowed))) if named - allowed else ''))
-    case(set(KEEP) <= rowfiles, 'the %d files with no version among the files the rows name, and %d beside them' % (len(KEEP), len(rowfiles - set(KEEP))))
+    # ### b803, (2)(ay) "the control is set with it in the same commit": the keys tool's KEEP holds 11 files with no version, one of them
+    # ### day1/Silence_of_Foundations_CORRESPONDENCE.md, kept beside its source for (4)(e) and named by no row; the control paper has no file with
+    # ### no version, its row naming phase1.5/spectral/THE_EPSTEIN_CONTROL_OBJECT_v0_2.md. b796's form (set(KEEP) <= rowfiles) read every KEEP
+    # ### file as a row's file; the control reads KEEP less the files no row names, and that the one so set apart is named by no row.
+    UNROWED = {'day1/Silence_of_Foundations_CORRESPONDENCE.md'}
+    case(set(KEEP) - UNROWED <= rowfiles and not (UNROWED & rowfiles) and UNROWED <= set(KEEP),
+         'the %d files with no version among the files the rows name (%d kept for (4)(e) and named by no row: %s), and %d beside them' % (
+             len(set(KEEP) - UNROWED), len(UNROWED), ', '.join(sorted(UNROWED)), len(rowfiles - set(KEEP))))
     case(I and len(I) >= 4, 'the identifiers read: %d (never printed)' % len(I))
 
     good = sum(1 for ok, _w in ctl if ok)
