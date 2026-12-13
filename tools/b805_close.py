@@ -487,7 +487,8 @@ def closing(mode):
         (krm or 'UNREAD')[:8], khow, len(krows), sum(1 for _c, s in krows if s in ('AT THE REMOTE MAIN', 'AN ANCESTOR OF THE REMOTE MAIN'))))
     G.append('  the gated repository: remote main %s ; the act`s commits after %s: %d (it takes no file at this act)' % (
         (gated['remote'] or 'UNREAD')[:8], GATED_AT, len(gated['rows'])))
-    G += ['  the remote heads: ' + rh, '  the scans: ' + sc, '', '## THE EVENTS AND DEFECTS',
+    G += ['  the remote heads: ' + rh, '    the bank read before the relay`s last push at its time (defect (b)) ; read again after the push by the tool`s `read`, '
+          'which writes nothing: 18 of 18 EQUAL, each remote at the commits wanted (events (27))', '  the scans: ' + sc, '', '## THE EVENTS AND DEFECTS',
           '  events %d (data/b805_events.txt and the rows after the root) ; defects %d (data/b805_defects.txt and the rows after the root), lettered %s' % (
               len(ev), len(df), ', '.join(df) or 'none'),
           '  the seat`s misses: data/b805_misses.txt, items (1) to (5)', '',
