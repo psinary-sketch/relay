@@ -41,9 +41,9 @@ LBANK, LJSON = os.path.join(D, 'b804_ledgers.txt'), os.path.join(D, 'b804_ledger
 RBANK = os.path.join(D, 'b804_ledgers_readback.txt')
 ORDER = 'W-ORD-ZQ-FAMILY'
 O_LINE, T7_LINE, C_LINES = 14, 10, (18, 19, 20, 21)
-GROUPS = (('(4)(a)', 'the bundle and Tier 1`s supply', '34ab423f', 49072160577),
+GROUPS = (('(4)(a)', "the bundle and Tier 1's supply", '34ab423f', 49072160577),   # ### defect (f): apostrophes, not backticks, in the papers' line
           ('(4)(b)', 'the continuation to the count restated, with its controls', 'c05de28d', 49073094119),
-          ('(4)(c)', 'the explicit formula`s chain restated, with its control', '92f43b55', 49073694061),
+          ('(4)(c)', "the explicit formula's chain restated, with its control", '92f43b55', 49073694061),
           ('(4)(d)', 'the target and the theorem of Tier 1 again, in the same dispatch', '92f43b55', 49073694061))
 TAG, TAG_AT = 'v0.57', '97cf6974'
 NAMES, LINES_ADDED, LINES_REMOVED, DISPATCHES = 30, 884, 769, 4   # ### data/b804_axiom_prints.txt (its count), data/b804_files_differ.txt (its count), data/b804_dispatch_rows.json
@@ -93,7 +93,7 @@ def ids():
 def compose(otext, sent):
     grp = '; '.join('%s %s, at %s (run %d)' % (c, w, at, run) for c, w, at, run in GROUPS)
     return (otext + ' The outcome, in the words of (R414)\'s [T](8): "%s" The four groups, each COMPILED in SIDE-explicit-formula with no sorry: %s. '
-            'The prints, taken by name: %d names, the act`s three new and the 27 of b804 with the theorem of [T](5) among them, each printed by the '
+            'The prints, taken by name: %d names, the act\'s three new and the 27 of b802 with the theorem of [T](5) among them, each printed by the '
             'axioms file of the prints run within propext, Classical.choice and Quot.sound, none sorryAx. Lines added %d and removed %d over 21 files '
             'of the list of (4)(e) and one new file; names of v0.56 absent at the tag 0; the statement of familyBody_of_a_one_b_one the same at v0.56 '
             'and at the tag; %d dispatches, none broken. The tag: %s at %s '
