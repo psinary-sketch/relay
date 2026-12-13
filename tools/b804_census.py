@@ -32,7 +32,7 @@ CONTROLS = (Z + 'FamControl.lean', Z + 'FamEdgeControl.lean', Z + 'FamZerosContr
 NAV_LIST = ('famQR_nonneg', 'fam_one_le_qR', 'famLattice_summable', 'famQN_cast', 'famR_eq_card', 'famHasSum_fiber', 'famR_term_summable',
             'fam_summable', 'famThetaU_inversion', 'famR_one_pos')
 NAV_USES = ((Z + 'FamLattice.lean', 32), (Z + 'FamLattice.lean', 38), (Z + 'FamLattice.lean', 44), (Z + 'FamRealAxis.lean', 25))
-BINDER = 'hS'
+BINDERS = ('hS', 'hShape', 'hFS')   # ### mended forward: hS found used at the first dry; each candidate read, the first unused taken
 NL = '\n'
 
 W = r"(?<![\w.'])%s(?![\w'])"
@@ -40,6 +40,7 @@ RE_HA, RE_HB = re.compile(W % 'ha'), re.compile(W % 'hb')
 RE_PAIR = re.compile(r"(?<![\w.'])ha hb(?![\w'])")
 RE_SHAPE = re.compile(r"\b[A-Za-z_][\w']*\.(a|b) = 1\b")
 RE_INTRO = re.compile(r"^\s*(?:intro|rintro)\b.*(?<![\w.'])ha hb(?![\w'])|\bfun\b[^=]*(?<![\w.'])ha hb(?![\w'])[^=]*=>")
+RE_INTRO_ONE = re.compile(r"(?<![\w.'])ha hb(?![\w'])(?=[^=]*=>)|(?<=intro )(.*?)(?<![\w.'])ha hb(?![\w'])")
 DECL = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?(?:noncomputable\s+|private\s+|protected\s+)*(def|theorem|lemma|structure|abbrev|instance|class|inductive)\s+([^\s:({\[]+)")
 
 
@@ -85,13 +86,11 @@ def strip_comments(src):
 def classify(line):
     """Returns (bind, handon, use): bind a bool; handon the count of `ha hb`; use the list of other tokens ha/hb found."""
     bind = bool(RE_SHAPE.search(line)) or bool(RE_INTRO.search(line))
-    rest = line
-    handon = 0
-    if not RE_INTRO.search(line):
-        handon = len(RE_PAIR.findall(line))
-        rest = RE_PAIR.sub(' ', line)
-    else:
-        rest = RE_PAIR.sub(' ', line)
+    # ### mended forward (b804 step zero, the first dry's control): the binder's own `ha hb` of an intro or a fun is taken out first, and every
+    # ### other `ha hb` on the line counted a hand-on (a fun applied to the pair on its own line was missed)
+    rest = RE_INTRO_ONE.sub(' ', line, count=1) if RE_INTRO.search(line) else line
+    handon = len(RE_PAIR.findall(rest))
+    rest = RE_PAIR.sub(' ', rest)
     if RE_SHAPE.search(line):
         rest = re.sub(r"\((ha|hb)\s*:", '(', rest)    # ### the binder's own name is no use
     use = RE_HA.findall(rest) + RE_HB.findall(rest)
@@ -170,7 +169,7 @@ def census(texts):
             hit = [n for n in chain if re.search(r"(?<![\w'])%s(?![\w'])" % re.escape(n), l)]
             if hit:
                 ctl_calls.append((p, i, l.strip(), sorted(hit)))
-    binder_used = [(p, i) for p in sorted(texts) for i, l in enumerate(stripped[p], 1) if re.search(W % BINDER, l)]
+    binder_used = dict((b, [(p, i) for p in sorted(texts) for i, l in enumerate(stripped[p], 1) if re.search(W % b, l)]) for b in BINDERS)
     return dict(per=per, uses=uses, decls=decls, early=early, ctl=ctl_calls, binder_used=binder_used, raw_named=raw_named)
 
 
@@ -205,8 +204,13 @@ def main():
     r = census(texts)
     ctl = controls()
     ctl.append(('the twenty-five files read at %s' % TAG, len(fs) == 25))
-    nav_found = [(p, i) for p, i in NAV_USES if any(u[0] == p and u[1] == i for u in r['uses'])]
-    ctl.append(('the navigator`s four places of use each found by the census (a control on seen data)', len(nav_found) == 4))
+    # ### mended forward (b804 step zero, the first dry): the navigator's words ([T](7)(i)) are three rewrites at FamLattice :32, :38, :44 and
+    # ### "through fam_eval at FamRealAxis.lean :25": the three are read USE and the fourth a hand-on to fam_eval, each in its own class
+    nav3 = [(p, i) for p, i in NAV_USES[:3] if any(u[0] == p and u[1] == i for u in r['uses'])]
+    p4, i4 = NAV_USES[3]
+    nav4 = i4 in r['per'][p4][1] and 'fam_eval' in strip_comments(texts[p4]).split(NL)[i4 - 1]
+    ctl.append(('the navigator`s three rewrites read USE by the census (a control on seen data)', len(nav3) == 3))
+    ctl.append(('the navigator`s place through fam_eval read HANDON to fam_eval (a control on seen data)', nav4))
     cok = sum(1 for _w, o in ctl if o)
     total_lines = sum(len(t.rstrip(NL).split(NL)) for t in texts.values())
     named = sum(v[3] for v in r['per'].values())
@@ -255,7 +259,11 @@ def main():
         L.append('  %s :%d [%s] %s' % (p[len(Z):], i, ', '.join(hit), l[:200]))
     if not r['ctl']:
         L.append('  NONE')
-    L += ['', '## (7) THE BINDER NAME %s, read for the restatement: %s' % (BINDER, ('USED AT ' + ' ; '.join('%s :%d' % (p[len(Z):], i) for p, i in r['binder_used'])) if r['binder_used'] else 'UNUSED IN THE TWENTY-FIVE FILES')]
+    L += ['', '## (7) THE BINDER NAME, read for the restatement (each candidate; the first unused taken)']
+    for b in BINDERS:
+        u = r['binder_used'][b]
+        L.append('  %s: %s' % (b, ('USED AT ' + ' ; '.join('%s :%d' % (p[len(Z):], i) for p, i in u)) if u else 'UNUSED IN THE TWENTY-FIVE FILES'))
+    L.append('  TAKEN: %s' % next((b for b in BINDERS if not r['binder_used'][b]), 'NONE'))
     nav_use_lines = ' ; '.join('%s :%d' % (p[len(Z):], i) for p, i in NAV_USES)
     extra = [(p, i) for p, i, _l, _u in r['uses'] if (p, i) not in NAV_USES]
     L += ['', '## THE COUNT, BESIDE THE NAVIGATOR`S ((9))',
