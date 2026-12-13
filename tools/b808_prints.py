@@ -123,8 +123,8 @@ def statements(rev):
 
 
 def cmd_differ(mode, tip):
-    tip = git('rev-parse', tip).strip()
-    base = git('rev-parse', BASE).strip()
+    tip = git('rev-parse', tip + '^{commit}').strip()   # ### mended forward at step zero: a tag's name peeled to its commit (its first dry at v0.59 printed the tag object b9c4b179)
+    base = git('rev-parse', BASE + '^{commit}').strip()
     raw = git('diff', '--name-status', '--no-renames', base, tip)
     st = [tuple(l.split('\t', 1)) for l in raw.split(NL) if l.strip()]
     rows, ref = differ_rows(st)
