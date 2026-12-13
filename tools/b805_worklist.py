@@ -2167,7 +2167,8 @@ NEW_LEAN_FILES_B800 = ()   # ### b800 step zero: (R410)(2), (5), (14): no Lean a
 NEW_LEAN_FILES_B799 =(('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/FamZeros.lean', '(4)(a)', 'SIDEExplicitFormula/Schema/ZQ/Zeros.lean'),
                        ('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/FamZerosControl.lean', '(4)(c)', 'SIDEExplicitFormula/Schema/ZQ/Zeros.lean'),
                        ('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/FamCount.lean', '(4)(b)', 'SIDEExplicitFormula/Schema/ZQ/Count.lean'))
-MAX_DISPATCHES = 8        # ### b804 step zero, (R414)(3), (4), N4: the dispatch cap set at the price table (data/b804_price.txt, its foot) before any dispatch, eight or fewer by N4
+MAX_DISPATCHES = 5        # ### b805 step zero, (R415)(3), (4), N4: the dispatch cap set at the price table (data/b805_price.txt, its foot) before any dispatch, five or fewer by N4 and the plan's three to five for T2
+MAX_DISPATCHES_B804 = 8        # ### b804 step zero, (R414)(3), (4), N4: the dispatch cap set at the price table (data/b804_price.txt, its foot) before any dispatch, eight or fewer by N4
 MAX_DISPATCHES_B802 = 7        # ### b802 step zero, (R412)(3), (4), N4: the dispatch cap set at the price table (data/b802_price.txt, its foot) before any dispatch, seven or fewer by N4 and the plan's three to five for T1-e
 MAX_DISPATCHES_B801 = 8       # ### b801 step zero, (R411)(3), (4), N4: the dispatch cap set at the price table (data/b801_price.txt, its foot) before any dispatch, eight or fewer by N4 and the plan's four to seven for T1-d
 MAX_DISPATCHES_B800 = 0        # ### b800 step zero, (R410)(2), (14): "Nothing is built and no dispatch is sent"
