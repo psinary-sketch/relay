@@ -1,0 +1,154 @@
+b804 -- (R414)(3)(e): THE SEAT`S OWN CENSUS OF THE PAIR a = 1 AND b = 1 IN THE TWENTY-FIVE FILES AT v0.56 (2979048e) (tools/b804_census.py)
+
+### SIDE-explicit-formula read by git show at 2979048e alone; comments stripped before a line is classified; the classes BIND, HANDON and USE as
+### the tool`s head defines them. A line may be in more than one class. Read by the text, not by what Lean elaborates: a use through a term
+### the text does not name (an instance found by unification, a definition unfolded) is not seen here, as the ruling`s own census says.
+
+## THE CONTROLS, BEFORE THE ROWS
+  a binder, an arrow statement and an intro read BIND (planted :1, :7, :8, :9): AS WANTED
+  `ha hb` handed on read HANDON (planted :2, :9): AS WANTED
+  a rewrite and a simp set read USE (planted :3, :5), the projection ha.symm among them: AS WANTED
+  a comment and a block naming the pair read nothing (planted :4, :6): AS WANTED
+  the two declarations binding the pair found (foo, baz): AS WANTED
+  the twenty-five files read at v0.56: AS WANTED
+  the navigator`s three rewrites read USE by the census (a control on seen data): AS WANTED
+  the navigator`s place through fam_eval read HANDON to fam_eval (a control on seen data): AS WANTED
+
+## (1) PER FILE: the lines that bind the pair (BIND) and the lines that hand it on (HANDON), each by its line number; USE counted
+  EF/FamCoeffControl.lean (42 lines): naming the pair 0 ; BIND 0 ; HANDON 0 ; USE 0
+  EF/FamContour.lean (403 lines): naming the pair 70 ; BIND 7 ; HANDON 60 ; USE 3
+    BIND   :37 :54 :71 :77 :213 :367 :381
+    HANDON :38 :39 :40 :43 :50 :55 :56 :57 :60 :67 :72 :73 :80 :82 :83 :85 :103 :105 :109 :111 :112 :113 :114 :117 :133 :134 :152 :157 :159 :167 :169 :170 :179 :192 :198 :199 :203 :205 :218 :219 :220 :221 :259 :266 :273 :274 :282 :309 :313 :372 :373 :375 :377 :379 :382 :383 :389 :395 :396 :398
+  EF/FamFullLine.lean (227 lines): naming the pair 60 ; BIND 8 ; HANDON 52 ; USE 0
+    BIND   :38 :63 :86 :103 :108 :129 :167 :176
+    HANDON :40 :44 :47 :49 :50 :65 :67 :73 :74 :77 :79 :88 :94 :95 :96 :97 :99 :104 :110 :119 :121 :123 :131 :132 :133 :136 :140 :141 :144 :147 :149 :151 :152 :156 :170 :172 :178 :179 :183 :184 :187 :189 :193 :194 :198 :199 :200 :204 :208 :214 :220 :221
+  EF/FamHeights.lean (367 lines): naming the pair 38 ; BIND 6 ; HANDON 32 ; USE 0
+    BIND   :148 :182 :184 :194 :195 :339
+    HANDON :152 :155 :156 :157 :180 :181 :183 :185 :186 :187 :188 :191 :198 :199 :220 :221 :246 :247 :272 :276 :280 :286 :289 :295 :300 :316 :322 :343 :344 :345 :348 :349
+  EF/FamLandau.lean (256 lines): naming the pair 26 ; BIND 4 ; HANDON 22 ; USE 0
+    BIND   :28 :44 :108 :117
+    HANDON :29 :40 :45 :53 :54 :55 :110 :111 :121 :122 :123 :124 :127 :160 :161 :162 :164 :178 :181 :186 :196 :199
+  EF/FamLines.lean (385 lines): naming the pair 16 ; BIND 4 ; HANDON 10 ; USE 2
+    BIND   :36 :42 :110 :164
+    HANDON :37 :38 :44 :47 :152 :166 :168 :170 :171 :177
+  EF/FamMain.lean (241 lines): naming the pair 35 ; BIND 4 ; HANDON 31 ; USE 0
+    BIND   :35 :118 :231 :232
+    HANDON :37 :39 :46 :48 :119 :137 :139 :142 :159 :160 :162 :164 :165 :167 :168 :170 :171 :174 :180 :182 :186 :197 :198 :199 :218 :220 :221 :233 :235 :236 :237
+  EF/FamWide.lean (264 lines): naming the pair 0 ; BIND 0 ; HANDON 0 ; USE 0
+  EF/FamXi.lean (228 lines): naming the pair 76 ; BIND 18 ; HANDON 59 ; USE 0
+    BIND   :34 :36 :40 :44 :48 :52 :57 :65 :86 :107 :128 :138 :148 :169 :177 :185 :193 :202
+    HANDON :34 :37 :38 :41 :42 :45 :46 :49 :50 :53 :54 :58 :59 :60 :66 :69 :87 :88 :89 :90 :91 :99 :100 :101 :108 :109 :111 :112 :113 :129 :133 :135 :139 :144 :145 :149 :152 :159 :163 :166 :170 :171 :172 :173 :174 :178 :179 :180 :186 :188 :190 :194 :198 :199 :203 :204 :205 :208 :213
+  EF/FamXiControl.lean (38 lines): naming the pair 0 ; BIND 0 ; HANDON 0 ; USE 0
+  EF/FamZeroSum.lean (230 lines): naming the pair 6 ; BIND 1 ; HANDON 5 ; USE 0
+    BIND   :161
+    HANDON :165 :166 :167 :171 :175
+  FamBound.lean (215 lines): naming the pair 41 ; BIND 13 ; HANDON 28 ; USE 0
+    BIND   :44 :52 :79 :85 :113 :120 :134 :135 :140 :178 :187 :197 :206
+    HANDON :46 :54 :81 :82 :87 :115 :116 :124 :125 :136 :141 :143 :173 :174 :179 :180 :182 :188 :189 :191 :192 :198 :200 :207 :208 :209 :210 :211
+  FamCont.lean (244 lines): naming the pair 52 ; BIND 14 ; HANDON 42 ; USE 0
+    BIND   :44 :82 :123 :130 :134 :140 :149 :168 :182 :200 :212 :228 :239 :240
+    HANDON :47 :48 :51 :83 :94 :99 :100 :102 :104 :105 :106 :120 :124 :125 :131 :135 :137 :140 :143 :144 :150 :156 :166 :169 :170 :174 :175 :183 :201 :203 :208 :209 :212 :213 :219 :228 :229 :230 :231 :232 :233 :240
+  FamControl.lean (32 lines): naming the pair 0 ; BIND 0 ; HANDON 0 ; USE 0
+  FamCount.lean (403 lines): naming the pair 57 ; BIND 11 ; HANDON 47 ; USE 0
+    BIND   :92 :104 :110 :112 :118 :123 :160 :181 :375 :394 :396
+    HANDON :93 :95 :96 :98 :105 :107 :110 :113 :114 :119 :120 :124 :128 :129 :136 :161 :165 :166 :172 :182 :183 :209 :210 :213 :218 :220 :222 :226 :229 :270 :280 :281 :299 :300 :308 :323 :325 :327 :366 :376 :377 :384 :385 :386 :397 :398 :399
+  FamEdgeControl.lean (36 lines): naming the pair 0 ; BIND 0 ; HANDON 0 ; USE 0
+  FamFEPair.lean (213 lines): naming the pair 34 ; BIND 9 ; HANDON 25 ; USE 0
+    BIND   :41 :57 :64 :107 :132 :165 :181 :193 :202
+    HANDON :48 :51 :59 :69 :71 :89 :116 :145 :172 :173 :176 :177 :178 :182 :194 :195 :196 :197 :198 :199 :203 :204 :205 :206 :207
+  FamGrowth.lean (512 lines): naming the pair 63 ; BIND 11 ; HANDON 53 ; USE 0
+    BIND   :31 :34 :52 :58 :80 :240 :259 :347 :413 :499 :503
+    HANDON :32 :34 :39 :53 :60 :61 :62 :81 :83 :84 :86 :87 :90 :91 :92 :105 :106 :108 :242 :251 :252 :253 :261 :283 :322 :323 :324 :329 :336 :337 :349 :352 :370 :374 :382 :384 :415 :416 :425 :429 :430 :435 :442 :477 :479 :482 :485 :490 :492 :494 :500 :504 :506
+  FamLattice.lean (301 lines): naming the pair 52 ; BIND 22 ; HANDON 27 ; USE 3
+    BIND   :30 :36 :42 :51 :59 :65 :73 :77 :85 :103 :108 :122 :137 :149 :156 :162 :169 :185 :199 :222 :275 :287
+    HANDON :53 :54 :60 :61 :67 :74 :79 :88 :105 :116 :123 :141 :153 :158 :163 :172 :180 :192 :207 :210 :214 :217 :236 :237 :265 :277 :291
+  FamLogDeriv.lean (274 lines): naming the pair 31 ; BIND 10 ; HANDON 21 ; USE 0
+    BIND   :128 :140 :173 :189 :206 :236 :243 :253 :266 :268
+    HANDON :137 :142 :146 :175 :191 :210 :238 :239 :240 :244 :247 :249 :250 :254 :257 :258 :259 :260 :267 :269 :270
+  FamRealAxis.lean (66 lines): naming the pair 9 ; BIND 3 ; HANDON 6 ; USE 0
+    BIND   :22 :30 :60
+    HANDON :23 :25 :52 :54 :61 :62
+  FamTheta.lean (103 lines): naming the pair 9 ; BIND 3 ; HANDON 6 ; USE 0
+    BIND   :25 :69 :95
+    HANDON :28 :43 :83 :84 :98 :99
+  FamZeros.lean (337 lines): naming the pair 128 ; BIND 29 ; HANDON 107 ; USE 0
+    BIND   :30 :34 :40 :62 :89 :96 :110 :113 :123 :137 :143 :156 :160 :179 :198 :209 :213 :217 :225 :234 :248 :266 :277 :291 :305 :315 :319 :329 :331
+    HANDON :31 :32 :35 :37 :41 :43 :63 :64 :71 :74 :80 :81 :83 :84 :85 :89 :97 :100 :102 :104 :110 :111 :113 :115 :123 :125 :134 :138 :140 :144 :146 :150 :152 :153 :157 :158 :160 :161 :162 :163 :177 :179 :180 :181 :182 :191 :192 :194 :199 :202 :204 :205 :210 :211 :214 :215 :217 :218 :219 :221 :223 :226 :228 :230 :232 :235 :236 :238 :249 :257 :260 :261 :264 :267 :272 :273 :277 :278 :279 :280 :281 :282 :283 :284 :285 :286 :287 :292 :295 :297 :298 :299 :300 :307 :308 :309 :310 :311 :312 :313 :316 :320 :323 :324 :330 :332 :333
+  FamZerosControl.lean (72 lines): naming the pair 0 ; BIND 0 ; HANDON 0 ; USE 0
+  Family.lean (227 lines): naming the pair 0 ; BIND 0 ; HANDON 0 ; USE 0
+
+## (2) THE PLACES OF USE: either hypothesis used by a rewrite, a simp set or a term of its own (USE), each line whole
+  EF/FamContour.lean :355 [hb] have hb : Tendsto b atTop (𝓝 0) := by
+  EF/FamContour.lean :360 [hb] exact ⟨squeeze_zero_norm (fun j => hint j (R j) (Or.inl rfl)) hb,
+  EF/FamContour.lean :361 [hb] squeeze_zero_norm (fun j => hint j (-(R j)) (Or.inr rfl)) hb⟩
+  EF/FamLines.lean :334 [hb] have hb : ∀ σ t : ℝ, 1 / 2 ≤ σ → σ ≤ c → ‖f (σ + t * I)‖ ≤ φ t := by
+  EF/FamLines.lean :353 [hb] have hshift := vertical_line_shift (f := f) (a := 1/2) (b := c) hc1 hfd hφi hb htop hbot
+  FamLattice.lean :32 [ha, hb] rw [ha, hb] at h
+  FamLattice.lean :38 [ha, hb] rw [ha, hb]
+  FamLattice.lean :44 [ha, hb] rw [ha, hb]
+
+## (3) THE DECLARATIONS WHOSE SIGNATURE BINDS THE PAIR: 165 (definitions 7)
+  DEFINITION EF/FamFullLine.lean :103 famFline
+  DEFINITION EF/FamXi.lean :34 famXi
+  DEFINITION FamCont.lean :130 famZqFn
+  DEFINITION FamCount.lean :110 famG
+  DEFINITION FamFEPair.lean :165 famPair
+  DEFINITION FamGrowth.lean :31 famA
+  DEFINITION FamZeros.lean :305 famZeroConfig
+
+## (4) THE STATEMENTS OF FamLattice.lean AND FamTheta.lean CALLED FROM A LATER FILE, WITH THE CALLING LINES
+  famD_pos (FamLattice.lean :24, theorem, the pair NOT BOUND) called at 4 line(s): FamFEPair.lean :25 ; FamFEPair.lean :32 ; FamFEPair.lean :36 ; FamFEPair.lean :135
+  fam_eval (FamLattice.lean :42, theorem, the pair BOUND) called at 1 line(s): FamRealAxis.lean :25
+  famQR_nonneg (FamLattice.lean :77, theorem, the pair BOUND) called at 1 line(s): FamFEPair.lean :51
+  famQR_zero (FamLattice.lean :81, theorem, the pair NOT BOUND) called at 1 line(s): FamFEPair.lean :73
+  fam_one_le_qR (FamLattice.lean :103, theorem, the pair BOUND) called at 1 line(s): FamFEPair.lean :89
+  famLattice_summable (FamLattice.lean :108, theorem, the pair BOUND) called at 4 line(s): FamCont.lean :48 ; FamFEPair.lean :48 ; FamFEPair.lean :69 ; FamFEPair.lean :71
+  famQN_cast (FamLattice.lean :122, theorem, the pair BOUND) called at 2 line(s): FamCont.lean :48 ; FamCont.lean :51
+  famR_eq_card (FamLattice.lean :162, theorem, the pair BOUND) called at 1 line(s): FamRealAxis.lean :23
+  famR_zero (FamLattice.lean :165, theorem, the pair NOT BOUND) called at 6 line(s): FamBound.lean :74 ; FamBound.lean :99 ; FamCont.lean :62 ; FamCont.lean :90 ; FamCont.lean :112 ; FamLogDeriv.lean :201
+  famHasSum_fiber (FamLattice.lean :199, theorem, the pair BOUND) called at 1 line(s): FamCont.lean :47
+  famR_term_summable (FamLattice.lean :275, theorem, the pair BOUND) called at 4 line(s): FamBound.lean :46 ; FamBound.lean :54 ; FamCont.lean :94 ; FamRealAxis.lean :54
+  fam_summable (FamLattice.lean :287, theorem, the pair BOUND) called at 5 line(s): FamBound.lean :143 ; FamCont.lean :120 ; FamCont.lean :229 ; FamLogDeriv.lean :175 ; FamLogDeriv.lean :239
+  famThetaU_inversion (FamTheta.lean :69, theorem, the pair BOUND) called at 1 line(s): FamFEPair.lean :145
+  the definitions of the two files read from later files (no field; each`s signature binding the pair: NONE): famBoxF, famD, famQN, famQR, famThetaU
+
+## (5) THE LIST OF [T](1) AS THE CENSUS GIVES IT, BESIDE THE NAVIGATOR`S
+  the census (the theorems of (4)): famD_pos, famHasSum_fiber, famLattice_summable, famQN_cast, famQR_nonneg, famQR_zero, famR_eq_card, famR_term_summable, famR_zero, famThetaU_inversion, fam_eval, fam_one_le_qR, fam_summable
+  the navigator`s ((i) to (ix) and (xi)): famQR_nonneg, fam_one_le_qR, famLattice_summable, famQN_cast, famR_eq_card, famHasSum_fiber, famR_term_summable, fam_summable, famThetaU_inversion, famR_one_pos
+  in the census and not the navigator`s: famD_pos, famQR_zero, famR_zero, fam_eval
+  in the navigator`s and not the census`s (4): famR_one_pos
+
+## (6) THE CONTROL FILES` CALLS OF A STATEMENT OF THE CHAIN THAT BINDS THE PAIR (how each supplies the pair, read before [T](3))
+  FamControl.lean :21 [famZqFn] theorem famZqFn_control (s : ℂ) (hs : 1 < s.re) : famZqFn control rfl rfl s = ZQ.zqFn s := by
+  FamControl.lean :22 [famZqFn_agrees] rw [famZqFn_agrees (Q := control) rfl rfl s hs, famZ_control, ZQ.zqFn_agrees s hs]
+  FamEdgeControl.lean :25 [famTail_eq] rw [famTail_eq (Q := control) rfl rfl (by norm_num), famR_control_fun, ZQ.rQ_one]
+  FamEdgeControl.lean :31 [famZqFn] theorem famZqFn_ne_zero_control (s : ℂ) (hs : 3 / 2 ≤ s.re) : famZqFn control rfl rfl s ≠ 0 :=
+  FamEdgeControl.lean :32 [famZqFn_ne_zero_of_edge_le] famZqFn_ne_zero_of_edge_le rfl rfl famEdge_control s hs
+  FamZerosControl.lean :25 [famZqFn] theorem famZqFn_control_eq (s : ℂ) (hs : s ≠ 1) : famZqFn control rfl rfl s = ZQ.zqFn s := by
+  FamZerosControl.lean :26 [famZqFn] have hagree : famZqFn control rfl rfl =ᶠ[nhds (2 : ℂ)] ZQ.zqFn := by
+  FamZerosControl.lean :33 [famZq_analyticOnNhd] have heq := (famZq_analyticOnNhd (Q := control) rfl rfl).eqOn_of_preconnected_of_eventuallyEq ZQ.zq_analyticOnNhd
+  FamZerosControl.lean :38 [famZqFn] theorem famZeros_control_carrier : LambdaQZeros (famZqFn control rfl rfl) = LambdaQZeros ZQ.zqFn := by
+  FamZerosControl.lean :42 [famRho_mem] obtain ⟨h0, h1, h2, h3⟩ := famRho_mem (Q := control) rfl rfl h
+  FamZerosControl.lean :47 [famZqFn] show ρ ≠ 0 ∧ ρ ≠ 1 ∧ (∀ n : ℕ, ρ ≠ -((n : ℂ) + 1)) ∧ famZqFn control rfl rfl ρ = 0
+  FamZerosControl.lean :52 [famZeroConfig] (famZeroConfig control rfl rfl famEdge_control).mult ρ = ZQ.zqZeroConfig.mult ρ := by
+  FamZerosControl.lean :53 [famZqFn] have e : famZqFn control rfl rfl =ᶠ[nhds ρ] ZQ.zqFn := by
+  FamZerosControl.lean :56 [famZqFn] show (analyticOrderAt (famZqFn control rfl rfl) ρ).toNat = (analyticOrderAt ZQ.zqFn ρ).toNat
+  FamZerosControl.lean :62 [famZeroConfig] (famZeroConfig control rfl rfl famEdge_control).carrier = ZQ.zqZeroConfig.carrier ∧
+  FamZerosControl.lean :63 [famZeroConfig] (∀ ρ ∈ ZQ.zqZeroConfig.carrier, (famZeroConfig control rfl rfl famEdge_control).mult ρ = ZQ.zqZeroConfig.mult ρ) ∧
+  FamZerosControl.lean :64 [famZeroConfig] (famZeroConfig control rfl rfl famEdge_control).edge = 3 / 2 ∧
+  FamZerosControl.lean :65 [famZeroConfig] 1 - (famZeroConfig control rfl rfl famEdge_control).edge = -1 / 2 := by
+  EF/FamXiControl.lean :24 [famXi] famXi control rfl rfl s = ZQ.EF.lamQ s := by
+  EF/FamXiControl.lean :25 [famXi_eq_mul] rw [famXi_eq_mul rfl rfl h0 hG, ZQ.EF.lamQ_eq_mul h0 hG, famBase_control, famZqFn_control_eq s h1]
+  EF/FamXiControl.lean :30 [famXi] (∀ s : ℂ, s ≠ 0 → s ≠ 1 → Complex.Gamma s ≠ 0 → famXi control rfl rfl s = ZQ.EF.lamQ s) ∧
+
+## (7) THE BINDER NAME, read for the restatement (each candidate; the first unused taken)
+  hS: USED AT EF/FamHeights.lean :195 ; EF/FamHeights.lean :284 ; EF/FamHeights.lean :293 ; FamLogDeriv.lean :87 ; FamLogDeriv.lean :145 ; FamLogDeriv.lean :164
+  hShape: UNUSED IN THE TWENTY-FIVE FILES
+  hFS: UNUSED IN THE TWENTY-FIVE FILES
+  TAKEN: hShape
+
+## THE COUNT, BESIDE THE NAVIGATOR`S ((9))
+  the twenty-five files 5716 lines (the navigator`s 5,716) ; lines naming the pair, raw 806, comments stripped 803 (the navigator`s 794) ;
+  declarations whose signature binds the pair 165, lines that bind 177 (the navigator`s 242 places of binding) ; lines that hand it on 633 ;
+  lines of use 8 (the navigator`s three rewrites and the one place: FamLattice.lean :32 ; FamLattice.lean :38 ; FamLattice.lean :44 ; FamRealAxis.lean :25) ; of use beyond the navigator`s four 5 (EF/FamContour.lean :355 ; EF/FamContour.lean :360 ; EF/FamContour.lean :361 ; EF/FamLines.lean :334 ; EF/FamLines.lean :353)
+  CONTROLS 8 OF 8 AS WANTED
