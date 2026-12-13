@@ -98,7 +98,7 @@ def compose(otext, sent):
             'the target of [T](4) and the control of [T](5) among them, each printed by the axioms file of the prints run within propext, '
             'Classical.choice and Quot.sound, none sorryAx. Lines written %d in three new files and %d in the print list; no file standing at v0.58 '
             'edited but the print list; names of v0.58 absent at the tag 0; the statement of familyBody_of_shape the same at v0.58 and at the tag; '
-            '%d dispatches, none broken. The tag: %s at %s, cut on %s (run %d) (relay data/b807_axiom_prints.txt, data/b807_files_differ.txt, data/b807_dispatch_rows.json).'
+            '%d dispatches, the run from source with the restore off (run 49164959202) stopped under the hold in its first part and the others KERNEL. The tag: %s at %s, cut on %s (run %d) (relay data/b807_axiom_prints.txt, data/b807_files_differ.txt, data/b807_dispatch_rows.json).'
             % (sent.replace('\u2019', "'"), grp, NAMES, NEW_LINES, LIST_LINES, DISPATCHES, TAG, TAG_AT, TAG_KIND, TAG_RUN))
 
 
