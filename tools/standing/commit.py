@@ -285,6 +285,18 @@ v1.40.19, (R417)(2), (4), (5), (14): THE KERNEL ROUTE FOR b807. KERNEL_ACTS and 
   push-b797-tier1, push-b798-tier1b, push-b799-tier1c, push-b801-tier1d, push-b802-tier1e, push-b804-iface and push-b805-t2 refused. The
   control that refuses an edit of a file standing at a tag stands whole in this commit, the print list and the list of imports its
   allowance, its base v0.58 (tools/b807_prints.py ALLOWED_MODIFIED, (2)(bk)).
+v1.40.20, (R418)(2), (4), (5), (14): THE KERNEL ROUTE FOR b808. KERNEL_ACTS and FF_ACTS named no b808, so each kernel write of (4) and (5)
+  was refused before anything was read. (2): "It writes, builds and prints in SIDE-explicit-formula and in no other kernel, by the kernel
+  route b785 ordered and b807 used". b808 opens SIDE-explicit-formula alone in KERNEL_ACTS and in FF_ACTS; SIDE-kernel,
+  SIDE-lv-conservation, SIDE-fano-darkness and SIDE-dirichlet-mod-24 stay closed for b808, and NOCOMMIT_ACTS names nothing for it.
+  PUSHTO_ACTS, RDELETE_ACTS and FORCED_DELETES name nothing for b808 ((14) "no kernel branch is removed, no push is forced"); no file is
+  named for a conflicted merge; fold/record.tpl's STEP_REPOS already carries the kernel. Its control (tools/b808_repair_controls.py ROUTE)
+  plants a sixth kernel's name and reads it refused, reads the three other kernels refused for b808, reads b785's, b791's, b793's, b797's,
+  b798's, b799's, b801's, b802's, b804's, b805's and b807's openings unmoved, and reads the removal of push-b797-tier1, push-b798-tier1b,
+  push-b799-tier1c, push-b801-tier1d, push-b802-tier1e, push-b804-iface, push-b805-t2 and push-b807-t3 refused. THE CONTROL THAT REFUSES
+  AN EDIT OF A FILE STANDING AT A TAG is set in this commit to the list of (R418)(4)(e) and no wider one, as b804 set it: the Fam files of
+  Schema/ZQ and Schema/ZQ/EF but the six lattice and theta files, Family.lean not edited, the print list, the list of imports and new files
+  beside them, its base v0.59 (tools/b808_prints.py EDITABLE and NOT_EDITABLE, (2)(bn)); it stands whole again at the act's close.
 
   python -X utf8 -u tools/standing/commit.py <relay|pp> <gate|lock|seal>
   python -X utf8 -u tools/standing/commit.py <relay|pp> branch push-<act>-<preroot|record|closing>
@@ -345,7 +357,8 @@ KERNEL_ACTS = {'b757': ('SIDE-explicit-formula', 'SIDE-dirichlet-mod-24'),   # #
                'b802': ('SIDE-explicit-formula',),   # ### v1.40.16, (R412)(2) "It writes, builds and prints in SIDE-explicit-formula and in no other kernel": the new files of the four groups of (4) and of the control [T](6), the kernel's list of imports and its print list ((4)(e), (5)), the tag v0.56 of (5)
                'b804': ('SIDE-explicit-formula',),   # ### v1.40.17, (R414)(2) "It writes, builds and prints in SIDE-explicit-formula and in no other kernel": the new file of (4)(a), the files of (4)(e) edited in the hypothesis alone on the author's choice [W2], the kernel's list of imports and its print list ((4)(e), (5)), the tag v0.57 of (5)
                'b805': ('SIDE-explicit-formula',),   # ### v1.40.18, (R415)(2) "It writes, builds and prints in SIDE-explicit-formula and in no other kernel": the three new files of (4)(a) to (c), the kernel's list of imports and its print list ((4)(d), (5)), the tag v0.58 of (5)
-               'b807': ('SIDE-explicit-formula',)}   # ### v1.40.19, (R417)(2) "It writes, builds and prints in SIDE-explicit-formula and in no other kernel": the three new files of (4)(a) to (c), the kernel's list of imports and its print list ((4)(d), (5)), the tag v0.59 of (5)
+               'b807': ('SIDE-explicit-formula',),   # ### v1.40.19, (R417)(2) "It writes, builds and prints in SIDE-explicit-formula and in no other kernel": the three new files of (4)(a) to (c), the kernel's list of imports and its print list ((4)(d), (5)), the tag v0.59 of (5)
+               'b808': ('SIDE-explicit-formula',)}   # ### v1.40.20, (R418)(2) "It writes, builds and prints in SIDE-explicit-formula and in no other kernel": the files of (4)(e) edited in place on the author's words [W1] and [W2], the new files beside them, the kernel's list of imports and its print list ((4)(e), (5)), the tag v0.60 of (5)
 NAMED_CONFLICTS = {'b757': {'SIDE-explicit-formula': ('print_targets.txt',)},   # ### (R367)(4): "the one file this ruling names for (3)'s conflicted merge"
                    'b758': {'SIDE-explicit-formula': ('print_targets.txt',)}}   # ### v1.35.9, (R368)(5): "One file is named for a conflicted merge: print_targets.txt"
 # ### v1.36.0, (R368)(6)(i): `ff main`, a kernel's local main fast-forwarded to its remote's main, opened act by act by its own table and
@@ -371,7 +384,8 @@ FF_ACTS = {'b758': ('SIDE-dirichlet-mod-24', 'SIDE-explicit-formula'),
            'b802': ('SIDE-explicit-formula',),   # ### v1.40.16, (R412)(5): "AFTER THE TAG'S PUSH the clone's own main is brought forward by the standing route before the root route is read"
            'b804': ('SIDE-explicit-formula',),   # ### v1.40.17, (R414)(5): "AFTER THE TAG'S PUSH the clone's own main is brought forward by the standing route before the root route is read"
            'b805': ('SIDE-explicit-formula',),   # ### v1.40.18, (R415)(5): "AFTER THE TAG'S PUSH the clone's own main is brought forward by the standing route before the root route is read"
-           'b807': ('SIDE-explicit-formula',)}   # ### v1.40.19, (R417)(5): "AFTER THE TAG'S PUSH the clone's own main is brought forward by the standing route before the root route is read"
+           'b807': ('SIDE-explicit-formula',),   # ### v1.40.19, (R417)(5): "AFTER THE TAG'S PUSH the clone's own main is brought forward by the standing route before the root route is read"
+           'b808': ('SIDE-explicit-formula',)}   # ### v1.40.20, (R418)(5): "AFTER THE TAG'S PUSH the clone's own main is brought forward by the standing route before the root route is read"
 # ### v1.36.1, (R368)(6)(ii): `pushto <commit> <branch>`, a named commit pushed to a named non-main branch of a kernel, not forced, opened act by
 # ### act by its own table -- "It has no use in this act once (5) lands, zq-b730 staying at 1e658870; it is built for the acts after": none opened
 # ### v1.40.1, (R384)(4)(e): "the branch phase-1.5 takes one README line saying what it holds" -- SIDE-kernel alone, the line's commit made on
