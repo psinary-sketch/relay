@@ -1,0 +1,78 @@
+b808 -- (R418)(5): THE FILES THAT DIFFER BETWEEN v0.59 (210abede) AND THE COMMIT TO BE TAGGED b969d759, WITH THE NAMES AND THE SIX STATEMENTS (tools/b808_prints.py)
+
+### git diff --name-status --no-renames 210abede b969d759 in SIDE-explicit-formula, read only; the list of (4)(e): the Fam files of Schema/ZQ and
+### Schema/ZQ/EF but the six lattice and theta files, Family.lean not edited, the print list, the kernel`s list of imports and new files
+### beside them. A file outside the list differing, a file removed, a name of v0.59 absent, or one of the six statements not the same: no tag is cut.
+
+## THE CONTROLS, BEFORE THE ROWS
+  Family.lean edited caught: AS WANTED
+  FamLattice.lean edited caught: AS WANTED
+  FamLatticeB0.lean edited caught: AS WANTED
+  FamLatticeAll.lean edited caught: AS WANTED
+  FamTheta.lean edited caught: AS WANTED
+  FamThetaB0.lean edited caught: AS WANTED
+  FamThetaAll.lean edited caught: AS WANTED
+  Theta.lean edited caught: AS WANTED
+  a file of the control (Schema/ZQ/Main.lean) edited caught: AS WANTED
+  a vendored file of Zeta23 edited caught: AS WANTED
+  a file under Chi edited caught: AS WANTED
+  a Fam file one folder down (Schema/ZQ/OffZero/FamPlanted.lean) caught: AS WANTED
+  a removed file caught: AS WANTED
+  a new file outside the list caught: AS WANTED
+  the chain`s files of (4)(e) edited admitted (FamShape, FamBound, FamCount, EF/FamMain, EF/FamLandau): AS WANTED
+  the print list and the list of imports edited admitted: AS WANTED
+  the act`s named new files admitted: AS WANTED
+  the rows as read passed: AS WANTED
+  a name of v0.59 planted absent caught: AS WANTED
+  each of the six found at v0.59: AS WANTED
+  a statement planted altered caught: AS WANTED
+
+## (i) THE FILES
+  M SIDEExplicitFormula/Schema/ZQ/EF/FamFullLine.lean -- STANDS AT v0.59, OF THE LIST OF (4)(e)
+  M SIDEExplicitFormula/Schema/ZQ/EF/FamLandau.lean -- STANDS AT v0.59, OF THE LIST OF (4)(e)
+  M SIDEExplicitFormula/Schema/ZQ/EF/FamLines.lean -- STANDS AT v0.59, OF THE LIST OF (4)(e)
+  M SIDEExplicitFormula/Schema/ZQ/EF/FamMain.lean -- STANDS AT v0.59, OF THE LIST OF (4)(e)
+  M SIDEExplicitFormula/Schema/ZQ/EF/FamMainAll.lean -- STANDS AT v0.59, OF THE LIST OF (4)(e)
+  M SIDEExplicitFormula/Schema/ZQ/EF/FamMainB0.lean -- STANDS AT v0.59, OF THE LIST OF (4)(e)
+  A SIDEExplicitFormula/Schema/ZQ/EF/FamStatement.lean -- NEW, ONE OF THE ACT`S NAMED NEW FILES
+  M SIDEExplicitFormula/Schema/ZQ/FamBound.lean -- STANDS AT v0.59, OF THE LIST OF (4)(e)
+  M SIDEExplicitFormula/Schema/ZQ/FamCount.lean -- STANDS AT v0.59, OF THE LIST OF (4)(e)
+  M SIDEExplicitFormula/Schema/ZQ/FamEdgeControl.lean -- STANDS AT v0.59, OF THE LIST OF (4)(e)
+  M SIDEExplicitFormula/Schema/ZQ/FamGrowth.lean -- STANDS AT v0.59, OF THE LIST OF (4)(e)
+  A SIDEExplicitFormula/Schema/ZQ/FamLead.lean -- NEW, ONE OF THE ACT`S NAMED NEW FILES
+  M SIDEExplicitFormula/Schema/ZQ/FamLogDeriv.lean -- STANDS AT v0.59, OF THE LIST OF (4)(e)
+  M SIDEExplicitFormula/Schema/ZQ/FamRealAxis.lean -- STANDS AT v0.59, OF THE LIST OF (4)(e)
+  M SIDEExplicitFormula/Schema/ZQ/FamShape.lean -- STANDS AT v0.59, OF THE LIST OF (4)(e)
+  M print_targets.txt -- STANDS AT v0.59, OF THE LIST OF (4)(e)
+  lines added 542, removed 173 (git diff --numstat 210abede b969d759) ; Family.lean the same blob at both: YES
+
+## (ii) THE NAMES: the family`s files at v0.59 32, at b969d759 34 ; names declared at v0.59 374, at b969d759 403 ; of v0.59 absent at b969d759 0 ; new at b969d759 29 (exists_famR_ne_zero, famC_eq_zero_of_famR_one, famLead, famLeadRatio, famLeadRatio_pos, famLead_control, famLead_eq, famLead_eq_one, famLead_eq_one_iff, famLead_formTwoOneThree, famLead_le, famLead_pos, famLead_pos_real, famLead_spec, famR_eq_zero_of_lt_famLead, famR_famLead_pos, famR_famLead_pos_real, famR_formTwoOneThree_one, famR_ne_zero_of_eval, famR_two_formTwoOneThree, famShape_all, fam_eval_one_zero, familyBody_control_two_one_three, familyStatement_holds, formTwoOneThree, formTwoOneThree_ne_one, one_le_famLead, one_le_famLead_real, one_lt_famLeadRatio)
+
+## (iii) THE SIX STATEMENTS OF (4)(e), EACH WHOLE AT BOTH
+  familyBody_of_a_one_b_one (SIDEExplicitFormula/Schema/ZQ/EF/FamMain.lean)
+    at v0.59: theorem familyBody_of_a_one_b_one : (Q : BinForm) → Q.a = 1 → Q.b = 1 → FamilyBody Q
+    at b969d759: theorem familyBody_of_a_one_b_one : (Q : BinForm) → Q.a = 1 → Q.b = 1 → FamilyBody Q
+    THE SAME: YES
+  familyBody_of_a_one_b_zero (SIDEExplicitFormula/Schema/ZQ/EF/FamMainB0.lean)
+    at v0.59: theorem familyBody_of_a_one_b_zero : (Q : BinForm) → Q.a = 1 → Q.b = 0 → FamilyBody Q
+    at b969d759: theorem familyBody_of_a_one_b_zero : (Q : BinForm) → Q.a = 1 → Q.b = 0 → FamilyBody Q
+    THE SAME: YES
+  familyBody_of_represents_one (SIDEExplicitFormula/Schema/ZQ/EF/FamMainAll.lean)
+    at v0.59: theorem familyBody_of_represents_one : (Q : BinForm) → famR Q 1 ≠ 0 → FamilyBody Q
+    at b969d759: theorem familyBody_of_represents_one : (Q : BinForm) → famR Q 1 ≠ 0 → FamilyBody Q
+    THE SAME: YES
+  familyBody_of_shape (SIDEExplicitFormula/Schema/ZQ/EF/FamMain.lean)
+    at v0.59: theorem familyBody_of_shape : (Q : BinForm) → FamShape Q → FamilyBody Q
+    at b969d759: theorem familyBody_of_shape : (Q : BinForm) → FamShape Q → FamilyBody Q
+    THE SAME: YES
+  familyBody_control_two_one_one (SIDEExplicitFormula/Schema/ZQ/EF/FamMainAll.lean)
+    at v0.59: theorem familyBody_control_two_one_one : FamilyBody formTwoOneOne
+    at b969d759: theorem familyBody_control_two_one_one : FamilyBody formTwoOneOne
+    THE SAME: YES
+  famC_control (SIDEExplicitFormula/Schema/ZQ/EF/FamCoeffControl.lean)
+    at v0.59: theorem famC_control (m : ℕ) : famC control m = ZQ.cQ m
+    at b969d759: theorem famC_control (m : ℕ) : famC control m = ZQ.cQ m
+    THE SAME: YES
+
+## THE COUNT: files differing 16 ; new 2 ; of the list 16 ; refusing the tag 0 ; names absent 0 ; the six the same 6 of 6 ; Family.lean unaltered YES ; CONTROLS 21 OF 21 AS WANTED
+## THE VERDICT: THE TAG MAY BE CUT AT b969d759 BY (5)
