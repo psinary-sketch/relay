@@ -263,7 +263,7 @@ def requirements(src, ctl):
     samples = [l for l in mem if re.match(r'^\d{4}-\d\d-\d\dT\S+ avail_mb=\d+$', l)]
     out.append(('(ii) THE HOLD KEPT, THE LOGGER BESIDE EVERY BUILD COMMAND', 'MET' if att_mem and len(att_mem) == len(att_bt) and samples else 'NOT MET',
                 'mem.log: %d ATTEMPT marks against build_times.txt`s %d attempt starts ; samples %d ; LOW %s' % (
-                    len(att_mem), len(att_bt), len(samples), ' '.join(l for l in mem if l.startswith('LOW')) or '-')))
+                    len(att_mem), len(att_bt), len(samples), ' '.join(l[4:] for l in mem if l.startswith('LOW ')) or '-')))
     starts = [l for l in bt if l.startswith('build start')]
     files0 = [l for l in ck if l.startswith('files under .lake/build before the build:')]
     out.append(('(iii) ONE RUN, ONE BUILD DIRECTORY THAT BEGINS EMPTY', 'MET' if len(starts) == 1 and files0 == ['files under .lake/build before the build: 0'] else 'NOT MET',
@@ -415,13 +415,14 @@ def closing(mode):
             G.append('    dispatch %d, %s, sent %s, the restore %s: NOT READ AT THIS PAGE' % (n, s['item'], s['at'], s['restore']))
             continue
         keep, chunks = run_lines(r['run'])
+        ran = [w for w in ('one', 'two', 'whole') if any(l.startswith('part %s' % w) for l in (af(r['run'], 'build_times.txt') or '').split(NL))]
         end = re.search(r'job (\[\d+/\d+\])', (r.get('ended_stopped') or [''])[0])
         G.append('    dispatch %d, %s, run %d, sent %s, the restore %s, the workflow at %s: %s ; build exit %s ; the job it reached %s ; LOW %s MB ; build %s min, run %s min ; '
                  'stops %d, restarts %d ; parts: %s%s' % (
                      n, s['item'], r['run'], s['at'], s['restore'], (r.get('workflow_sha') or '')[:8], r['verdict'], r['build_exit'],
                      end.group(1) if end else ('the whole target, exit 0' if r['verdict'] == 'KERNEL' else '-'), r.get('runner_low_mb'), r.get('build_min'),
                      r.get('run_min'), r.get('stops', 0), r.get('restarts_n', 0),
-                     'one, whole' if s['restore'] == 'on' else ('part one in %d chunks of 4, then part two' % chunks if chunks else 'part one, then part two'),
+                     ('the parts run: %s' % ', '.join(ran) or 'NONE') + (' (part one in %d chunks of 4)' % chunks if chunks else ''),
                      '' if r['verdict'] != 'KERNEL' else ' ; axioms file %s lines' % r.get('axioms_file_lines')))
         G += ['      ' + l for l in keep]
     G += ['  THE WORKFLOW`S DIFFERENCE FROM b969d759 at %s: %s ; no line of the comment before it rewritten: %s ; the lines its comment gained, whole:' % (
