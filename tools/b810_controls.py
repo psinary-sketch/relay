@@ -188,11 +188,15 @@ def tip_refusal_810(full, heads, branch, parent_of, files_between):
     if tip == full:
         return 'the branch %s stands at %s itself: the workflow`s edit is not on it' % (branch, full[:8])
     if parent_of(tip) != full:
-        return 'the branch %s`s tip %s is not a child of %s' % (branch, tip[:8], full[:8])
+        return 'the branch %s`s tip %s is not a descendant of %s' % (branch, tip[:8], full[:8])
     fs = files_between(full, tip)
     if fs != [WF]:
         return 'the branch %s`s tip %s differs from %s in %s, not in the one file %s alone ((R420)(4)(d))' % (branch, tip[:8], full[:8], fs, WF)
     return None
+
+
+def _is_ancestor(repo, a, b):
+    return subprocess.run(['git', '-C', repo, 'merge-base', '--is-ancestor', a, b], capture_output=True).returncode == 0
 
 
 def _parent(repo, tip):
@@ -298,7 +302,9 @@ def cmd_dispatch(k, sha, n, item, *rest):
         sys.exit('### NOT DISPATCHED: %s' % why)
     heads = heads_now(k)
     subprocess.run(['git', '-C', repo, 'fetch', '--quiet', 'origin', branch], capture_output=True)
-    why = tip_refusal_810(full, heads, branch, lambda x: _parent(repo, x), lambda a, b: _files(repo, a, b))
+    # ### b810 second trial ((4)(c), "one commit for each trial"): the tip read as standing on b969d759 where b969d759 is its ancestor; the
+    # ### files of b969d759..tip still the one file alone
+    why = tip_refusal_810(full, heads, branch, lambda x: full if _is_ancestor(repo, full, x) else _parent(repo, x), lambda a, b: _files(repo, a, b))
     if why:
         sys.exit('### NOT DISPATCHED: %s' % why)
     target = ' '.join(tj['modules'])
