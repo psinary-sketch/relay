@@ -1,0 +1,1856 @@
+{
+ "gated": "47586653",
+ "papers_rev": "22482fb3",
+ "newest": {
+  "SIDE-explicit-formula": {
+   "tag": "v0.60",
+   "commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "main": "0101b09b0bb9201def75bffcc67bdd9bdcfd1de7",
+   "tags": 62,
+   "relation": "PAST IT",
+   "local": true
+  },
+  "SIDE-kernel": {
+   "tag": "v1.12",
+   "commit": "a635255ef7bc56a8853571c77f76573b8659c7d1",
+   "main": "a635255ef7bc56a8853571c77f76573b8659c7d1",
+   "tags": 13,
+   "relation": "AT IT",
+   "local": true
+  }
+ },
+ "controls_as_wanted": true,
+ "rows": [
+  {
+   "name": "SIDEExplicitFormula.Schema.ZQ.zq_continuation",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/Schema/ZQ/Continuation.lean :221-:221"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/ZQ/Continuation.lean",
+   "cited_line": 221,
+   "full": "SIDEExplicitFormula.Schema.ZQ.zq_continuation",
+   "cited_stmt": [
+    "theorem zq_continuation : ZQContinuation zqFn where"
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/ZQ/Continuation.lean",
+   "new_line": 221,
+   "new_stmt": [
+    "theorem zq_continuation : ZQContinuation zqFn where"
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/Which_Structure_Confines_v3_1_6.md",
+   "line": 160,
+   "label": "E1",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "SIDEExplicitFormula.Schema.ZQ.EF.zq_explicit_formula_instance",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/Schema/ZQ/EF/Main.lean :198-:198"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/ZQ/EF/Main.lean",
+   "cited_line": 198,
+   "full": "SIDEExplicitFormula.Schema.ZQ.EF.zq_explicit_formula_instance",
+   "cited_stmt": [
+    "theorem zq_explicit_formula_instance (k : ℝ → ℂ) (hk : ContDiff ℝ 2 k) (hs : HasCompactSupport k)",
+    "    (he : ∀ x : ℝ, k (-x) = k x) :",
+    "    zeroSideQ zqZeroConfig k = B321.poleTerm k - primeTermQ (fun n => cQ n) k + archTermQ k :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/ZQ/EF/Main.lean",
+   "new_line": 198,
+   "new_stmt": [
+    "theorem zq_explicit_formula_instance (k : ℝ → ℂ) (hk : ContDiff ℝ 2 k) (hs : HasCompactSupport k)",
+    "    (he : ∀ x : ℝ, k (-x) = k x) :",
+    "    zeroSideQ zqZeroConfig k = B321.poleTerm k - primeTermQ (fun n => cQ n) k + archTermQ k :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/Which_Structure_Confines_v3_1_6.md",
+   "line": 161,
+   "label": "E2",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "SIDEExplicitFormula.Schema.ZQ.EF.zq_count_instance",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/Schema/ZQ/EF/Main.lean :194-:194"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/ZQ/EF/Main.lean",
+   "cited_line": 194,
+   "full": "SIDEExplicitFormula.Schema.ZQ.EF.zq_count_instance",
+   "cited_stmt": [
+    "theorem zq_count_instance : ∃ A₀ : ℝ, Wide.HCount zqZeroConfig A₀ :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/ZQ/EF/Main.lean",
+   "new_line": 194,
+   "new_stmt": [
+    "theorem zq_count_instance : ∃ A₀ : ℝ, Wide.HCount zqZeroConfig A₀ :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/Which_Structure_Confines_v3_1_6.md",
+   "line": 162,
+   "label": "E3",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "SIDEExplicitFormula.Schema.ZQ.zq_coeff_not_multiplicative",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/Schema/ZQ/Mechanism/NoEuler.lean :99-:99",
+    "SIDEExplicitFormula/Schema/ZQ/Mechanism/NoEuler.lean :112-:112"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/ZQ/Mechanism/NoEuler.lean",
+   "cited_line": 99,
+   "full": "SIDEExplicitFormula.Schema.ZQ.zq_coeff_not_multiplicative",
+   "cited_stmt": [
+    "theorem zq_coeff_not_multiplicative :",
+    "    ¬ ArithmeticFunction.IsMultiplicative (⟨fun n => (rQ n : ℝ) / 2, by simp [rQ_zero]⟩ : ArithmeticFunction ℝ) :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/ZQ/Mechanism/NoEuler.lean",
+   "new_line": 99,
+   "new_stmt": [
+    "theorem zq_coeff_not_multiplicative :",
+    "    ¬ ArithmeticFunction.IsMultiplicative (⟨fun n => (rQ n : ℝ) / 2, by simp [rQ_zero]⟩ : ArithmeticFunction ℝ) :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/Which_Structure_Confines_v3_1_6.md",
+   "line": 163,
+   "label": "E4",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "SIDEExplicitFormula.Schema.ZQ.zeta_isMultiplicative_control",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/Schema/ZQ/Mechanism/NoEuler.lean :99-:99",
+    "SIDEExplicitFormula/Schema/ZQ/Mechanism/NoEuler.lean :112-:112"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/ZQ/Mechanism/NoEuler.lean",
+   "cited_line": 112,
+   "full": "SIDEExplicitFormula.Schema.ZQ.zeta_isMultiplicative_control",
+   "cited_stmt": [
+    "theorem zeta_isMultiplicative_control : ArithmeticFunction.IsMultiplicative ArithmeticFunction.zeta :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/ZQ/Mechanism/NoEuler.lean",
+   "new_line": 112,
+   "new_stmt": [
+    "theorem zeta_isMultiplicative_control : ArithmeticFunction.IsMultiplicative ArithmeticFunction.zeta :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/Which_Structure_Confines_v3_1_6.md",
+   "line": 163,
+   "label": "E4",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "SIDEExplicitFormula.Schema.ZQ.cQ_not_nonneg",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/Schema/ZQ/Mechanism/CoeffSign.lean :291-:291",
+    "SIDEExplicitFormula/Schema/ZQ/Mechanism/CoeffSign.lean :301-:301"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/ZQ/Mechanism/CoeffSign.lean",
+   "cited_line": 291,
+   "full": "SIDEExplicitFormula.Schema.ZQ.cQ_not_nonneg",
+   "cited_stmt": [
+    "theorem cQ_not_nonneg : ¬ (∀ n : ℕ, 0 ≤ cQ n) :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/ZQ/Mechanism/CoeffSign.lean",
+   "new_line": 291,
+   "new_stmt": [
+    "theorem cQ_not_nonneg : ¬ (∀ n : ℕ, 0 ≤ cQ n) :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/Which_Structure_Confines_v3_1_6.md",
+   "line": 164,
+   "label": "E5",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "SIDEExplicitFormula.Schema.ZQ.vonMangoldt_nonneg_control",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/Schema/ZQ/Mechanism/CoeffSign.lean :291-:291",
+    "SIDEExplicitFormula/Schema/ZQ/Mechanism/CoeffSign.lean :301-:301"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/ZQ/Mechanism/CoeffSign.lean",
+   "cited_line": 301,
+   "full": "SIDEExplicitFormula.Schema.ZQ.vonMangoldt_nonneg_control",
+   "cited_stmt": [
+    "theorem vonMangoldt_nonneg_control (n : ℕ) : 0 ≤ ArithmeticFunction.vonMangoldt n :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/ZQ/Mechanism/CoeffSign.lean",
+   "new_line": 301,
+   "new_stmt": [
+    "theorem vonMangoldt_nonneg_control (n : ℕ) : 0 ≤ ArithmeticFunction.vonMangoldt n :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/Which_Structure_Confines_v3_1_6.md",
+   "line": 164,
+   "label": "E5",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/Schema/ZQ/OffZero/SP4.lean :32-:32"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/ZQ/OffZero/SP4.lean",
+   "cited_line": 32,
+   "full": "SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero",
+   "cited_stmt": [
+    "theorem zq_offline_zero : ∃ ρ ∈ zqZeroConfig.carrier, ρ.re ≠ 1 / 2 :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/ZQ/OffZero/SP4.lean",
+   "new_line": 32,
+   "new_stmt": [
+    "theorem zq_offline_zero : ∃ ρ ∈ zqZeroConfig.carrier, ρ.re ≠ 1 / 2 :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/Which_Structure_Confines_v3_1_6.md",
+   "line": 165,
+   "label": "E6",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "SIDEExplicitFormula.Schema.ZQ.zq_weil_positivity_fails",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/Schema/Wide/HalfScaleControl.lean :44-:44",
+    "SIDEExplicitFormula/Window/ArithNeg.lean :31-:31"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/Wide/HalfScaleControl.lean",
+   "cited_line": 44,
+   "full": "SIDEExplicitFormula.Schema.ZQ.zq_weil_positivity_fails",
+   "cited_stmt": [
+    "theorem zq_weil_positivity_fails :",
+    "    ¬ ∀ k : ℝ → ℂ, B321.classK k →",
+    "      0 ≤ B321.poleTerm k - primeTermQ (fun n => cQ n) k + archTermQ k :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/Wide/HalfScaleControl.lean",
+   "new_line": 44,
+   "new_stmt": [
+    "theorem zq_weil_positivity_fails :",
+    "    ¬ ∀ k : ℝ → ℂ, B321.classK k →",
+    "      0 ≤ B321.poleTerm k - primeTermQ (fun n => cQ n) k + archTermQ k :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/Which_Structure_Confines_v3_1_6.md",
+   "line": 166,
+   "label": "E7",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "SIDEExplicitFormula.Window.controlFailureExists",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/Schema/Wide/HalfScaleControl.lean :44-:44",
+    "SIDEExplicitFormula/Window/ArithNeg.lean :31-:31"
+   ],
+   "cited_path": "SIDEExplicitFormula/Window/ArithNeg.lean",
+   "cited_line": 31,
+   "full": "SIDEExplicitFormula.Window.controlFailureExists",
+   "cited_stmt": [
+    "theorem controlFailureExists : B321.ControlFailureExists :="
+   ],
+   "new_path": "SIDEExplicitFormula/Window/ArithNeg.lean",
+   "new_line": 31,
+   "new_stmt": [
+    "theorem controlFailureExists : B321.ControlFailureExists :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/Which_Structure_Confines_v3_1_6.md",
+   "line": 166,
+   "label": "E7",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "SIDEExplicitFormula.B321.h2_sign_iff_rh",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/Seam.lean :101-:101"
+   ],
+   "cited_path": "SIDEExplicitFormula/Seam.lean",
+   "cited_line": 101,
+   "full": "SIDEExplicitFormula.B321.h2_sign_iff_rh",
+   "cited_stmt": [
+    "theorem h2_sign_iff_rh : h2_sign ↔ RiemannHypothesis :="
+   ],
+   "new_path": "SIDEExplicitFormula/Seam.lean",
+   "new_line": 101,
+   "new_stmt": [
+    "theorem h2_sign_iff_rh : h2_sign ↔ RiemannHypothesis :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/Which_Structure_Confines_v3_1_6.md",
+   "line": 167,
+   "label": "E8",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "SIDEExplicitFormula.Schema.Wide.pc_online",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/Schema/Wide/PositiveControl.lean :124-:124",
+    "SIDEExplicitFormula/Schema/ZetaBox/Box.lean :21-:21"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/Wide/PositiveControl.lean",
+   "cited_line": 124,
+   "full": "SIDEExplicitFormula.Schema.Wide.pc_online",
+   "cited_stmt": [
+    "theorem pc_online : ∀ ρ ∈ pcConfig.carrier, ρ.re = 1 / 2 :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/Wide/PositiveControl.lean",
+   "new_line": 124,
+   "new_stmt": [
+    "theorem pc_online : ∀ ρ ∈ pcConfig.carrier, ρ.re = 1 / 2 :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/Which_Structure_Confines_v3_1_6.md",
+   "line": 168,
+   "label": "E9",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "SIDEExplicitFormula.Schema.ZetaBox.zeta_box",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/Schema/Wide/PositiveControl.lean :124-:124",
+    "SIDEExplicitFormula/Schema/ZetaBox/Box.lean :21-:21"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/ZetaBox/Box.lean",
+   "cited_line": 21,
+   "full": "SIDEExplicitFormula.Schema.ZetaBox.zeta_box",
+   "cited_stmt": [
+    "theorem zeta_box : ∃ ρ : ℂ, riemannZeta ρ = 0 ∧ ρ.re = 1 / 2 ∧ (12 : ℝ) < ρ.im ∧ ρ.im < 16 :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/ZetaBox/Box.lean",
+   "new_line": 21,
+   "new_stmt": [
+    "theorem zeta_box : ∃ ρ : ℂ, riemannZeta ρ = 0 ∧ ρ.re = 1 / 2 ∧ (12 : ℝ) < ρ.im ∧ ρ.im < 16 :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/Which_Structure_Confines_v3_1_6.md",
+   "line": 168,
+   "label": "E9",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "C2Walk.c2_least_negative",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/C2Theorem.lean :76-:76"
+   ],
+   "cited_path": "SIDEExplicitFormula/C2Theorem.lean",
+   "cited_line": 76,
+   "full": "C2Walk.c2_least_negative",
+   "cited_stmt": [
+    "theorem c2_least_negative (D : Int) (n0 : Nat) (v : Int) (q : Nat) (hw : (D, n0, v, q) ∈ walk) :",
+    "    ((q : Int) * bL D n0 = v * 360360) ∧ bL D n0 < 0 ∧ ∀ n, n < n0 → 0 ≤ bL D n :="
+   ],
+   "new_path": "SIDEExplicitFormula/C2Theorem.lean",
+   "new_line": 76,
+   "new_stmt": [
+    "theorem c2_least_negative (D : Int) (n0 : Nat) (v : Int) (q : Nat) (hw : (D, n0, v, q) ∈ walk) :",
+    "    ((q : Int) * bL D n0 = v * 360360) ∧ bL D n0 < 0 ∧ ∀ n, n < n0 → 0 ≤ bL D n :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/Which_Structure_Confines_v3_1_6.md",
+   "line": 169,
+   "label": "E10",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "techne_kernel_voice1.balance_theorem",
+   "role": "principal",
+   "kernel": "SIDE-kernel",
+   "cited_ref": "v1.12",
+   "newest": "v1.12",
+   "stated": [
+    "Kernel/Voice1.lean :22-:22"
+   ],
+   "cited_path": "Kernel/Voice1.lean",
+   "cited_line": 22,
+   "full": "techne_kernel_voice1.balance_theorem",
+   "cited_stmt": [
+    "theorem balance_theorem (p : Nat) (hp : Nat.Prime p) (s : Real) :",
+    "    (prime_as_real p hp) ^ (-s) = (prime_as_real p hp) ^ (-(1 - s))",
+    "    <-> s = 1 / 2 :="
+   ],
+   "new_path": "Kernel/Voice1.lean",
+   "new_line": 22,
+   "new_stmt": [
+    "theorem balance_theorem (p : Nat) (hp : Nat.Prime p) (s : Real) :",
+    "    (prime_as_real p hp) ^ (-s) = (prime_as_real p hp) ^ (-(1 - s))",
+    "    <-> s = 1 / 2 :="
+   ],
+   "new_commit": "a635255ef7bc56a8853571c77f76573b8659c7d1",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/Which_Structure_Confines_v3_1_6.md",
+   "line": 170,
+   "label": "E11",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "none_produce",
+   "role": "principal",
+   "kernel": "SIDE-kernel",
+   "cited_ref": "v1.12",
+   "newest": "v1.12",
+   "stated": [
+    "Bridge/TheBridgeComplete.lean :198-:198"
+   ],
+   "cited_path": "Bridge/TheBridgeComplete.lean",
+   "cited_line": 198,
+   "full": "none_produce",
+   "cited_stmt": [
+    "theorem none_produce :",
+    "    forall c : MechanismClass, ¬(produces_offline c) :="
+   ],
+   "new_path": "Bridge/TheBridgeComplete.lean",
+   "new_line": 198,
+   "new_stmt": [
+    "theorem none_produce :",
+    "    forall c : MechanismClass, ¬(produces_offline c) :="
+   ],
+   "new_commit": "a635255ef7bc56a8853571c77f76573b8659c7d1",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/Which_Structure_Confines_v3_1_6.md",
+   "line": 171,
+   "label": "E12",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "SIDEExplicitFormula.Schema.ZQFamily.familyStatement_holds",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/Schema/ZQ/EF/FamStatement.lean :43-:43"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/ZQ/EF/FamStatement.lean",
+   "cited_line": 43,
+   "full": "SIDEExplicitFormula.Schema.ZQFamily.familyStatement_holds",
+   "cited_stmt": [
+    "theorem familyStatement_holds : FamilyStatement :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/ZQ/EF/FamStatement.lean",
+   "new_line": 43,
+   "new_stmt": [
+    "theorem familyStatement_holds : FamilyStatement :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/Which_Structure_Confines_v3_1_6.md",
+   "line": 172,
+   "label": "E13",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "SIDEExplicitFormula.Schema.ZQFamily.familyBody_control_two_one_three",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/Schema/ZQ/EF/FamStatement.lean :94-:94",
+    "SIDEExplicitFormula/Schema/ZQ/EF/FamStatement.lean :65-:65"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/ZQ/EF/FamStatement.lean",
+   "cited_line": 94,
+   "full": "SIDEExplicitFormula.Schema.ZQFamily.familyBody_control_two_one_three",
+   "cited_stmt": [
+    "theorem familyBody_control_two_one_three : FamilyBody formTwoOneThree :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/ZQ/EF/FamStatement.lean",
+   "new_line": 94,
+   "new_stmt": [
+    "theorem familyBody_control_two_one_three : FamilyBody formTwoOneThree :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/Which_Structure_Confines_v3_1_6.md",
+   "line": 173,
+   "label": "E14",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "SIDEExplicitFormula.Schema.ZQFamily.famR_formTwoOneThree_one",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/Schema/ZQ/EF/FamStatement.lean :94-:94",
+    "SIDEExplicitFormula/Schema/ZQ/EF/FamStatement.lean :65-:65"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/ZQ/EF/FamStatement.lean",
+   "cited_line": 65,
+   "full": "SIDEExplicitFormula.Schema.ZQFamily.famR_formTwoOneThree_one",
+   "cited_stmt": [
+    "theorem famR_formTwoOneThree_one : famR formTwoOneThree 1 = 0 :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/ZQ/EF/FamStatement.lean",
+   "new_line": 65,
+   "new_stmt": [
+    "theorem famR_formTwoOneThree_one : famR formTwoOneThree 1 = 0 :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/Which_Structure_Confines_v3_1_6.md",
+   "line": 173,
+   "label": "E14",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "B321.classK",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/H2Sign.lean :24-:24"
+   ],
+   "cited_path": "SIDEExplicitFormula/H2Sign.lean",
+   "cited_line": 24,
+   "full": "SIDEExplicitFormula.B321.classK",
+   "cited_stmt": [
+    "def classK (k : ℝ → ℂ) : Prop :="
+   ],
+   "new_path": "SIDEExplicitFormula/H2Sign.lean",
+   "new_line": 24,
+   "new_stmt": [
+    "def classK (k : ℝ → ℂ) : Prop :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_6.md",
+   "line": 39,
+   "label": "C1",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "B321.h2_sign",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/H2Sign.lean :29-:29"
+   ],
+   "cited_path": "SIDEExplicitFormula/H2Sign.lean",
+   "cited_line": 29,
+   "full": "SIDEExplicitFormula.B321.h2_sign",
+   "cited_stmt": [
+    "def h2_sign : Prop :="
+   ],
+   "new_path": "SIDEExplicitFormula/H2Sign.lean",
+   "new_line": 29,
+   "new_stmt": [
+    "def h2_sign : Prop :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_6.md",
+   "line": 40,
+   "label": "C2",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "B321.b321_identity",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/OnePageStatement.lean :60-:60"
+   ],
+   "cited_path": "SIDEExplicitFormula/OnePageStatement.lean",
+   "cited_line": 60,
+   "full": "SIDEExplicitFormula.OnePage.b321_identity",
+   "cited_stmt": [
+    "theorem b321_identity (k : ℝ → ℂ) (hk : ContDiff ℝ 2 k) (hs : HasCompactSupport k) (he : ∀ x : ℝ, k (-x) = k x) :",
+    "    B321.zeroSide k = B321.b321Norm * (B321.poleTerm k - B321.primeSum k + B321.archTerm k) :="
+   ],
+   "new_path": "SIDEExplicitFormula/OnePageStatement.lean",
+   "new_line": 60,
+   "new_stmt": [
+    "theorem b321_identity (k : ℝ → ℂ) (hk : ContDiff ℝ 2 k) (hs : HasCompactSupport k) (he : ∀ x : ℝ, k (-x) = k x) :",
+    "    B321.zeroSide k = B321.b321Norm * (B321.poleTerm k - B321.primeSum k + B321.archTerm k) :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_6.md",
+   "line": 41,
+   "label": "C3",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "B321.h2_sign_iff_rh",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/OnePageStatement.lean :65-:65"
+   ],
+   "cited_path": "SIDEExplicitFormula/OnePageStatement.lean",
+   "cited_line": 65,
+   "full": "SIDEExplicitFormula.OnePage.h2_sign_iff_rh",
+   "cited_stmt": [
+    "theorem h2_sign_iff_rh : B321.h2_sign ↔ RiemannHypothesis :="
+   ],
+   "new_path": "SIDEExplicitFormula/OnePageStatement.lean",
+   "new_line": 65,
+   "new_stmt": [
+    "theorem h2_sign_iff_rh : B321.h2_sign ↔ RiemannHypothesis :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_6.md",
+   "line": 42,
+   "label": "T",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "GRHWeil.h2_sign_chi_iff_grh_chi",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/OnePageStatement.lean :69-:69"
+   ],
+   "cited_path": "SIDEExplicitFormula/OnePageStatement.lean",
+   "cited_line": 69,
+   "full": "SIDEExplicitFormula.OnePage.h2_sign_chi_iff_grh_chi",
+   "cited_stmt": [
+    "theorem h2_sign_chi_iff_grh_chi {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (hχ : χ.IsPrimitive) (h1 : χ ≠ 1) :",
+    "    GRHWeil.h2_sign_chi χ ↔ GRHWeil.GRH_chi χ :="
+   ],
+   "new_path": "SIDEExplicitFormula/OnePageStatement.lean",
+   "new_line": 69,
+   "new_stmt": [
+    "theorem h2_sign_chi_iff_grh_chi {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (hχ : χ.IsPrimitive) (h1 : χ ≠ 1) :",
+    "    GRHWeil.h2_sign_chi χ ↔ GRHWeil.GRH_chi χ :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_6.md",
+   "line": 43,
+   "label": "C4",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "Schema.h2_sign_cfg_iff_target",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/OnePageStatement.lean :74-:74"
+   ],
+   "cited_path": "SIDEExplicitFormula/OnePageStatement.lean",
+   "cited_line": 74,
+   "full": "SIDEExplicitFormula.OnePage.h2_sign_cfg_iff_target",
+   "cited_stmt": [
+    "theorem h2_sign_cfg_iff_target (C : Schema.WeilConfig) : Schema.h2_sign_cfg C ↔ C.target :="
+   ],
+   "new_path": "SIDEExplicitFormula/OnePageStatement.lean",
+   "new_line": 74,
+   "new_stmt": [
+    "theorem h2_sign_cfg_iff_target (C : Schema.WeilConfig) : Schema.h2_sign_cfg C ↔ C.target :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_6.md",
+   "line": 44,
+   "label": "C5",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "Schema.Family.family_theorem",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/Schema/Family.lean :213-:213"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/Family.lean",
+   "cited_line": 213,
+   "full": "SIDEExplicitFormula.Schema.Family.family_theorem",
+   "cited_stmt": [
+    "theorem family_theorem : h2_sign_cfg (familyConfig q) ↔ ∀ χ ∈ family q, GRH_chi χ.primitiveCharacter :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/Family.lean",
+   "new_line": 213,
+   "new_stmt": [
+    "theorem family_theorem : h2_sign_cfg (familyConfig q) ↔ ∀ χ ∈ family q, GRH_chi χ.primitiveCharacter :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_6.md",
+   "line": 45,
+   "label": "C6",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "LiCriterionBridge.li_nonneg_iff_rh",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/OnePageStatement.lean :78-:78"
+   ],
+   "cited_path": "SIDEExplicitFormula/OnePageStatement.lean",
+   "cited_line": 78,
+   "full": "SIDEExplicitFormula.OnePage.li_nonneg_iff_rh",
+   "cited_stmt": [
+    "theorem li_nonneg_iff_rh : (∀ n : ℕ, 0 ≤ LiWeil.LiCoeff n) ↔ RiemannHypothesis :="
+   ],
+   "new_path": "SIDEExplicitFormula/OnePageStatement.lean",
+   "new_line": 78,
+   "new_stmt": [
+    "theorem li_nonneg_iff_rh : (∀ n : ℕ, 0 ≤ LiWeil.LiCoeff n) ↔ RiemannHypothesis :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_6.md",
+   "line": 46,
+   "label": "C7",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "LiCriterionBridge.arith_limit_nonneg_iff_rh",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/OnePageStatement.lean :82-:82"
+   ],
+   "cited_path": "SIDEExplicitFormula/OnePageStatement.lean",
+   "cited_line": 82,
+   "full": "SIDEExplicitFormula.OnePage.arith_limit_nonneg_iff_rh",
+   "cited_stmt": [
+    "theorem arith_limit_nonneg_iff_rh :",
+    "    (∀ (n : ℕ) (L : ℂ), Filter.Tendsto (fun δ => Zeta23.EF.literatureRHS (LiWeil.symMember n δ)) (𝓝[>] 0) (𝓝 L) → 0 ≤ L.re) ↔",
+    "      RiemannHypothesis :="
+   ],
+   "new_path": "SIDEExplicitFormula/OnePageStatement.lean",
+   "new_line": 82,
+   "new_stmt": [
+    "theorem arith_limit_nonneg_iff_rh :",
+    "    (∀ (n : ℕ) (L : ℂ), Filter.Tendsto (fun δ => Zeta23.EF.literatureRHS (LiWeil.symMember n δ)) (𝓝[>] 0) (𝓝 L) → 0 ≤ L.re) ↔",
+    "      RiemannHypothesis :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_6.md",
+   "line": 47,
+   "label": "C8",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "B321.h2_sign_iff_forall_upto",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/OnePageStatement.lean :88-:88"
+   ],
+   "cited_path": "SIDEExplicitFormula/OnePageStatement.lean",
+   "cited_line": 88,
+   "full": "SIDEExplicitFormula.OnePage.h2_sign_iff_forall_upto",
+   "cited_stmt": [
+    "theorem h2_sign_iff_forall_upto : B321.h2_sign ↔ ∀ L₀ : ℝ, B321.h2_sign_upto L₀ :="
+   ],
+   "new_path": "SIDEExplicitFormula/OnePageStatement.lean",
+   "new_line": 88,
+   "new_stmt": [
+    "theorem h2_sign_iff_forall_upto : B321.h2_sign ↔ ∀ L₀ : ℝ, B321.h2_sign_upto L₀ :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_6.md",
+   "line": 48,
+   "label": "C9",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "positivity_of_premises",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/Composition.lean :41-:41"
+   ],
+   "cited_path": "SIDEExplicitFormula/Composition.lean",
+   "cited_line": 41,
+   "full": "SIDEExplicitFormula.positivity_of_premises",
+   "cited_stmt": [
+    "theorem positivity_of_premises (H0 : RiemannHypothesis) (H : DirichletHypothesis) :",
+    "    B321.h2_sign ∧ ∀ (q : ℕ) [NeZero q], Schema.h2_sign_cfg (Schema.Family.familyConfig q) :="
+   ],
+   "new_path": "SIDEExplicitFormula/Composition.lean",
+   "new_line": 41,
+   "new_stmt": [
+    "theorem positivity_of_premises (H0 : RiemannHypothesis) (H : DirichletHypothesis) :",
+    "    B321.h2_sign ∧ ∀ (q : ℕ) [NeZero q], Schema.h2_sign_cfg (Schema.Family.familyConfig q) :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_6.md",
+   "line": 49,
+   "label": "C10",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "ZQ.EF.zq_explicit_formula_instance",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/OnePageStatement.lean :104-:104"
+   ],
+   "cited_path": "SIDEExplicitFormula/OnePageStatement.lean",
+   "cited_line": 104,
+   "full": "SIDEExplicitFormula.OnePage.zq_explicit_formula_instance",
+   "cited_stmt": [
+    "theorem zq_explicit_formula_instance (k : ℝ → ℂ) (hk : ContDiff ℝ 2 k) (hs : HasCompactSupport k)",
+    "    (he : ∀ x : ℝ, k (-x) = k x) :",
+    "    Schema.zeroSideQ Schema.ZQ.zqZeroConfig k =",
+    "      B321.poleTerm k - Schema.primeTermQ (fun n => Schema.ZQ.cQ n) k + Schema.archTermQ k :="
+   ],
+   "new_path": "SIDEExplicitFormula/OnePageStatement.lean",
+   "new_line": 104,
+   "new_stmt": [
+    "theorem zq_explicit_formula_instance (k : ℝ → ℂ) (hk : ContDiff ℝ 2 k) (hs : HasCompactSupport k)",
+    "    (he : ∀ x : ℝ, k (-x) = k x) :",
+    "    Schema.zeroSideQ Schema.ZQ.zqZeroConfig k =",
+    "      B321.poleTerm k - Schema.primeTermQ (fun n => Schema.ZQ.cQ n) k + Schema.archTermQ k :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_6.md",
+   "line": 50,
+   "label": "C11",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "ZQ.zq_weil_positivity_fails",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/OnePageStatement.lean :115-:115"
+   ],
+   "cited_path": "SIDEExplicitFormula/OnePageStatement.lean",
+   "cited_line": 115,
+   "full": "SIDEExplicitFormula.OnePage.zq_weil_positivity_fails",
+   "cited_stmt": [
+    "theorem zq_weil_positivity_fails :",
+    "    ¬ ∀ k : ℝ → ℂ, B321.classK k → 0 ≤ B321.poleTerm k - Schema.primeTermQ (fun n => Schema.ZQ.cQ n) k + Schema.archTermQ k :="
+   ],
+   "new_path": "SIDEExplicitFormula/OnePageStatement.lean",
+   "new_line": 115,
+   "new_stmt": [
+    "theorem zq_weil_positivity_fails :",
+    "    ¬ ∀ k : ℝ → ℂ, B321.classK k → 0 ≤ B321.poleTerm k - Schema.primeTermQ (fun n => Schema.ZQ.cQ n) k + Schema.archTermQ k :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_6.md",
+   "line": 51,
+   "label": "C12",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "Window.controlFailureExists",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/Window/ArithNeg.lean :31-:31"
+   ],
+   "cited_path": "SIDEExplicitFormula/Window/ArithNeg.lean",
+   "cited_line": 31,
+   "full": "SIDEExplicitFormula.Window.controlFailureExists",
+   "cited_stmt": [
+    "theorem controlFailureExists : B321.ControlFailureExists :="
+   ],
+   "new_path": "SIDEExplicitFormula/Window/ArithNeg.lean",
+   "new_line": 31,
+   "new_stmt": [
+    "theorem controlFailureExists : B321.ControlFailureExists :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_6.md",
+   "line": 52,
+   "label": "C13",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "control_not_positiveUpto_of_le",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/SupportPositivity.lean :70-:70"
+   ],
+   "cited_path": "SIDEExplicitFormula/SupportPositivity.lean",
+   "cited_line": 70,
+   "full": "SIDEExplicitFormula.control_not_positiveUpto_of_le",
+   "cited_stmt": [
+    "theorem control_not_positiveUpto_of_le {L : ℝ} (h : Real.log 1024 ≤ L) : ¬ positiveUpto controlSide L :="
+   ],
+   "new_path": "SIDEExplicitFormula/SupportPositivity.lean",
+   "new_line": 70,
+   "new_stmt": [
+    "theorem control_not_positiveUpto_of_le {L : ℝ} (h : Real.log 1024 ≤ L) : ¬ positiveUpto controlSide L :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_6.md",
+   "line": 53,
+   "label": "C14",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "Schema.ZQ.zq_offline_from_coefficients",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/Schema/ZQ/FromCoefficients.lean :57-:57"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/ZQ/FromCoefficients.lean",
+   "cited_line": 57,
+   "full": "SIDEExplicitFormula.Schema.ZQ.zq_offline_from_coefficients",
+   "cited_stmt": [
+    "theorem zq_offline_from_coefficients : ∃ ρ ∈ zqZeroConfig.carrier, ρ.re ≠ 1 / 2 :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/ZQ/FromCoefficients.lean",
+   "new_line": 57,
+   "new_stmt": [
+    "theorem zq_offline_from_coefficients : ∃ ρ ∈ zqZeroConfig.carrier, ρ.re ≠ 1 / 2 :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_6.md",
+   "line": 54,
+   "label": "C15",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "ZQ.OffZero.zq_offline_zero",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/OnePageStatement.lean :111-:111"
+   ],
+   "cited_path": "SIDEExplicitFormula/OnePageStatement.lean",
+   "cited_line": 111,
+   "full": "SIDEExplicitFormula.OnePage.zq_offline_zero",
+   "cited_stmt": [
+    "theorem zq_offline_zero : ∃ ρ ∈ (Schema.ZQ.zqZeroConfig).carrier, ρ.re ≠ 1 / 2 :="
+   ],
+   "new_path": "SIDEExplicitFormula/OnePageStatement.lean",
+   "new_line": 111,
+   "new_stmt": [
+    "theorem zq_offline_zero : ∃ ρ ∈ (Schema.ZQ.zqZeroConfig).carrier, ρ.re ≠ 1 / 2 :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_6.md",
+   "line": 55,
+   "label": "C16",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "ZQ.OffZero.zq_li_nonneg_fails",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/OnePageStatement.lean :120-:120"
+   ],
+   "cited_path": "SIDEExplicitFormula/OnePageStatement.lean",
+   "cited_line": 120,
+   "full": "SIDEExplicitFormula.OnePage.zq_li_nonneg_fails",
+   "cited_stmt": [
+    "theorem zq_li_nonneg_fails : ¬ (∀ n : ℕ, 0 ≤ Schema.Wide.liCoeff Schema.ZQ.zqZeroConfig n) :="
+   ],
+   "new_path": "SIDEExplicitFormula/OnePageStatement.lean",
+   "new_line": 120,
+   "new_stmt": [
+    "theorem zq_li_nonneg_fails : ¬ (∀ n : ℕ, 0 ≤ Schema.Wide.liCoeff Schema.ZQ.zqZeroConfig n) :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_6.md",
+   "line": 56,
+   "label": "C17",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "ZQ.zq_coeff_not_multiplicative",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/OnePageStatement.lean :124-:124"
+   ],
+   "cited_path": "SIDEExplicitFormula/OnePageStatement.lean",
+   "cited_line": 124,
+   "full": "SIDEExplicitFormula.OnePage.zq_coeff_not_multiplicative",
+   "cited_stmt": [
+    "theorem zq_coeff_not_multiplicative :",
+    "    ¬ ArithmeticFunction.IsMultiplicative",
+    "      (⟨fun n => (Schema.rQ n : ℝ) / 2, by simp [Schema.rQ_zero]⟩ : ArithmeticFunction ℝ) :="
+   ],
+   "new_path": "SIDEExplicitFormula/OnePageStatement.lean",
+   "new_line": 124,
+   "new_stmt": [
+    "theorem zq_coeff_not_multiplicative :",
+    "    ¬ ArithmeticFunction.IsMultiplicative",
+    "      (⟨fun n => (Schema.rQ n : ℝ) / 2, by simp [Schema.rQ_zero]⟩ : ArithmeticFunction ℝ) :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_6.md",
+   "line": 57,
+   "label": "C18",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "ZQ.zeta_isMultiplicative_control",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/OnePageStatement.lean :130-:130"
+   ],
+   "cited_path": "SIDEExplicitFormula/OnePageStatement.lean",
+   "cited_line": 130,
+   "full": "SIDEExplicitFormula.OnePage.zeta_isMultiplicative_control",
+   "cited_stmt": [
+    "theorem zeta_isMultiplicative_control : ArithmeticFunction.IsMultiplicative ArithmeticFunction.zeta :="
+   ],
+   "new_path": "SIDEExplicitFormula/OnePageStatement.lean",
+   "new_line": 130,
+   "new_stmt": [
+    "theorem zeta_isMultiplicative_control : ArithmeticFunction.IsMultiplicative ArithmeticFunction.zeta :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_6.md",
+   "line": 58,
+   "label": "C19",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "Window.cQ_least_negative",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/Window/CQLeast.lean :30-:30"
+   ],
+   "cited_path": "SIDEExplicitFormula/Window/CQLeast.lean",
+   "cited_line": 30,
+   "full": "SIDEExplicitFormula.Window.cQ_least_negative",
+   "cited_stmt": [
+    "theorem cQ_least_negative : Schema.ZQ.cQ 48 < 0 ∧ ∀ n : ℕ, n < 48 → 0 ≤ Schema.ZQ.cQ n :="
+   ],
+   "new_path": "SIDEExplicitFormula/Window/CQLeast.lean",
+   "new_line": 30,
+   "new_stmt": [
+    "theorem cQ_least_negative : Schema.ZQ.cQ 48 < 0 ∧ ∀ n : ℕ, n < 48 → 0 ≤ Schema.ZQ.cQ n :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_6.md",
+   "line": 59,
+   "label": "C20",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "ZQ.vonMangoldt_nonneg_control",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/OnePageStatement.lean :138-:138"
+   ],
+   "cited_path": "SIDEExplicitFormula/OnePageStatement.lean",
+   "cited_line": 138,
+   "full": "SIDEExplicitFormula.OnePage.vonMangoldt_nonneg_control",
+   "cited_stmt": [
+    "theorem vonMangoldt_nonneg_control (n : ℕ) : 0 ≤ ArithmeticFunction.vonMangoldt n :="
+   ],
+   "new_path": "SIDEExplicitFormula/OnePageStatement.lean",
+   "new_line": 138,
+   "new_stmt": [
+    "theorem vonMangoldt_nonneg_control (n : ℕ) : 0 ≤ ArithmeticFunction.vonMangoldt n :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_6.md",
+   "line": 60,
+   "label": "C21",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "KeiperSign.liCoeff_one_pos",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/OnePageStatement.lean :94-:94"
+   ],
+   "cited_path": "SIDEExplicitFormula/OnePageStatement.lean",
+   "cited_line": 94,
+   "full": "SIDEExplicitFormula.OnePage.liCoeff_one_pos",
+   "cited_stmt": [
+    "theorem liCoeff_one_pos : 0 < LiWeil.LiCoeff 1 :="
+   ],
+   "new_path": "SIDEExplicitFormula/OnePageStatement.lean",
+   "new_line": 94,
+   "new_stmt": [
+    "theorem liCoeff_one_pos : 0 < LiWeil.LiCoeff 1 :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_6.md",
+   "line": 61,
+   "label": "C22",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "KeiperTwo.liCoeff_two_pos",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/KeiperGammaBound.lean :438-:438"
+   ],
+   "cited_path": "SIDEExplicitFormula/KeiperGammaBound.lean",
+   "cited_line": 438,
+   "full": "SIDEExplicitFormula.KeiperTwo.liCoeff_two_pos",
+   "cited_stmt": [
+    "theorem liCoeff_two_pos : 0 < LiWeil.LiCoeff 2 :="
+   ],
+   "new_path": "SIDEExplicitFormula/KeiperGammaBound.lean",
+   "new_line": 438,
+   "new_stmt": [
+    "theorem liCoeff_two_pos : 0 < LiWeil.LiCoeff 2 :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_6.md",
+   "line": 62,
+   "label": "C23",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "ZetaBox.zeta_box",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/OnePageStatement.lean :98-:98"
+   ],
+   "cited_path": "SIDEExplicitFormula/OnePageStatement.lean",
+   "cited_line": 98,
+   "full": "SIDEExplicitFormula.OnePage.zeta_box",
+   "cited_stmt": [
+    "theorem zeta_box : ∃ ρ : ℂ, riemannZeta ρ = 0 ∧ ρ.re = 1 / 2 ∧ (12 : ℝ) < ρ.im ∧ ρ.im < 16 :="
+   ],
+   "new_path": "SIDEExplicitFormula/OnePageStatement.lean",
+   "new_line": 98,
+   "new_stmt": [
+    "theorem zeta_box : ∃ ρ : ℂ, riemannZeta ρ = 0 ∧ ρ.re = 1 / 2 ∧ (12 : ℝ) < ρ.im ∧ ρ.im < 16 :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_6.md",
+   "line": 63,
+   "label": "C24",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "MechanismClass",
+   "role": "principal",
+   "kernel": "SIDE-kernel",
+   "cited_ref": "v1.12",
+   "newest": "v1.12",
+   "stated": [
+    "Bridge/TheBridgeComplete.lean :20-:20"
+   ],
+   "cited_path": "Bridge/TheBridgeComplete.lean",
+   "cited_line": 20,
+   "full": "MechanismClass",
+   "cited_stmt": [
+    "inductive MechanismClass where"
+   ],
+   "new_path": "Bridge/TheBridgeComplete.lean",
+   "new_line": 20,
+   "new_stmt": [
+    "inductive MechanismClass where"
+   ],
+   "new_commit": "a635255ef7bc56a8853571c77f76573b8659c7d1",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_6.md",
+   "line": 64,
+   "label": "C25",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "produces_offline",
+   "role": "principal",
+   "kernel": "SIDE-kernel",
+   "cited_ref": "v1.12",
+   "newest": "v1.12",
+   "stated": [
+    "Bridge/TheBridgeComplete.lean :157-:157"
+   ],
+   "cited_path": "Bridge/TheBridgeComplete.lean",
+   "cited_line": 157,
+   "full": "produces_offline",
+   "cited_stmt": [
+    "noncomputable def produces_offline : MechanismClass -> Prop",
+    "  | .C1_schwarz => ∃ σ : Real, σ ≠ 1 / 2 ∧ σ = 1 - σ",
+    "  | .C2_euler => ∃ σ : Real, σ ≠ 1 / 2 ∧ -σ = -(1 - σ)",
+    "  | .C3_functional_eq => ∃ σ : Real, σ ≠ 1 / 2 ∧ (1 - σ) = σ",
+    "  | .C4_modular => ∃ σ : Real, σ ≠ 1 / 2 ∧ 1 - σ = σ",
+    "  | .C5_spectral => ∃ σ : Real, σ ≠ 1 / 2 ∧ σ - 1 / 2 = 0",
+    "  | .C6_cauchy_riemann =>",
+    "      ∃ σ : Real, σ ≠ 1 / 2 ∧ techne_kernel_voice3b.zero_codimension σ = 1",
+    "  | .C7_hadamard => ∃ σ : Real, hadamard_contrib σ ≠ hadamard_contrib (1 / 2)",
+    ""
+   ],
+   "new_path": "Bridge/TheBridgeComplete.lean",
+   "new_line": 157,
+   "new_stmt": [
+    "noncomputable def produces_offline : MechanismClass -> Prop",
+    "  | .C1_schwarz => ∃ σ : Real, σ ≠ 1 / 2 ∧ σ = 1 - σ",
+    "  | .C2_euler => ∃ σ : Real, σ ≠ 1 / 2 ∧ -σ = -(1 - σ)",
+    "  | .C3_functional_eq => ∃ σ : Real, σ ≠ 1 / 2 ∧ (1 - σ) = σ",
+    "  | .C4_modular => ∃ σ : Real, σ ≠ 1 / 2 ∧ 1 - σ = σ",
+    "  | .C5_spectral => ∃ σ : Real, σ ≠ 1 / 2 ∧ σ - 1 / 2 = 0",
+    "  | .C6_cauchy_riemann =>",
+    "      ∃ σ : Real, σ ≠ 1 / 2 ∧ techne_kernel_voice3b.zero_codimension σ = 1",
+    "  | .C7_hadamard => ∃ σ : Real, hadamard_contrib σ ≠ hadamard_contrib (1 / 2)",
+    ""
+   ],
+   "new_commit": "a635255ef7bc56a8853571c77f76573b8659c7d1",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_6.md",
+   "line": 65,
+   "label": "C26",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "none_produce",
+   "role": "principal",
+   "kernel": "SIDE-kernel",
+   "cited_ref": "v1.12",
+   "newest": "v1.12",
+   "stated": [
+    "Bridge/TheBridgeComplete.lean :198-:198"
+   ],
+   "cited_path": "Bridge/TheBridgeComplete.lean",
+   "cited_line": 198,
+   "full": "none_produce",
+   "cited_stmt": [
+    "theorem none_produce :",
+    "    forall c : MechanismClass, ¬(produces_offline c) :="
+   ],
+   "new_path": "Bridge/TheBridgeComplete.lean",
+   "new_line": 198,
+   "new_stmt": [
+    "theorem none_produce :",
+    "    forall c : MechanismClass, ¬(produces_offline c) :="
+   ],
+   "new_commit": "a635255ef7bc56a8853571c77f76573b8659c7d1",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_6.md",
+   "line": 66,
+   "label": "C27",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "B321.ch_iff_rh",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/H2Bridge.lean :71-:71"
+   ],
+   "cited_path": "SIDEExplicitFormula/H2Bridge.lean",
+   "cited_line": 71,
+   "full": "SIDEExplicitFormula.B321.ch_iff_rh",
+   "cited_stmt": [
+    "theorem ch_iff_rh : conservationHypothesis ↔ RiemannHypothesis :="
+   ],
+   "new_path": "SIDEExplicitFormula/H2Bridge.lean",
+   "new_line": 71,
+   "new_stmt": [
+    "theorem ch_iff_rh : conservationHypothesis ↔ RiemannHypothesis :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_6.md",
+   "line": 67,
+   "label": "C28",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "Schema.Dedekind.dedekind_instance",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/Schema/Dedekind.lean :50-:50"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/Dedekind.lean",
+   "cited_line": 50,
+   "full": "SIDEExplicitFormula.Schema.Dedekind.dedekind_instance",
+   "cited_stmt": [
+    "theorem dedekind_instance :",
+    "    h2_sign_cfg (DedekindConfig q) ↔ zetaWeilConfig.target ∧ ∀ χ ∈ family q, GRH_chi χ.primitiveCharacter :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/Dedekind.lean",
+   "new_line": 50,
+   "new_stmt": [
+    "theorem dedekind_instance :",
+    "    h2_sign_cfg (DedekindConfig q) ↔ zetaWeilConfig.target ∧ ∀ χ ∈ family q, GRH_chi χ.primitiveCharacter :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_6.md",
+   "line": 68,
+   "label": "C29",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "Schema.Family.not_trivialSummandPremise",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/Schema/FamilyPremises.lean :85-:85"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/FamilyPremises.lean",
+   "cited_line": 85,
+   "full": "SIDEExplicitFormula.Schema.Family.not_trivialSummandPremise",
+   "cited_stmt": [
+    "theorem not_trivialSummandPremise : ¬ TrivialSummandPremise :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/FamilyPremises.lean",
+   "new_line": 85,
+   "new_stmt": [
+    "theorem not_trivialSummandPremise : ¬ TrivialSummandPremise :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_6.md",
+   "line": 69,
+   "label": "C30",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "Product.SaltCheck.product_sum_not_forced",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/SaltCheckProduct.lean :58-:58"
+   ],
+   "cited_path": "SIDEExplicitFormula/SaltCheckProduct.lean",
+   "cited_line": 58,
+   "full": "SIDEExplicitFormula.Product.SaltCheck.product_sum_not_forced",
+   "cited_stmt": [
+    "theorem product_sum_not_forced :",
+    "    ∃ C₁ C₂ : WeilConfig, h2_sign_cfg C₂ ∧ ¬ h2_sign_cfg (sum C₁ C₂) :="
+   ],
+   "new_path": "SIDEExplicitFormula/SaltCheckProduct.lean",
+   "new_line": 58,
+   "new_stmt": [
+    "theorem product_sum_not_forced :",
+    "    ∃ C₁ C₂ : WeilConfig, h2_sign_cfg C₂ ∧ ¬ h2_sign_cfg (sum C₁ C₂) :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_6.md",
+   "line": 70,
+   "label": "C31",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "Schema.online_imp_h2_sign_cfg",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/Schema/Config.lean :52-:52",
+    "SIDEExplicitFormula/Schema/Detector.lean :120-:120"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/Config.lean",
+   "cited_line": 52,
+   "full": "SIDEExplicitFormula.Schema.online_imp_h2_sign_cfg",
+   "cited_stmt": [
+    "theorem online_imp_h2_sign_cfg (C : WeilConfig) : online C → h2_sign_cfg C :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/Config.lean",
+   "new_line": 52,
+   "new_stmt": [
+    "theorem online_imp_h2_sign_cfg (C : WeilConfig) : online C → h2_sign_cfg C :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_6.md",
+   "line": 71,
+   "label": "C32",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "Schema.not_h2_sign_cfg_of_offline",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/Schema/Config.lean :52-:52",
+    "SIDEExplicitFormula/Schema/Detector.lean :120-:120"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/Detector.lean",
+   "cited_line": 120,
+   "full": "SIDEExplicitFormula.Schema.not_h2_sign_cfg_of_offline",
+   "cited_stmt": [
+    "theorem not_h2_sign_cfg_of_offline (C : WeilConfig) (ρ₀ : ℂ) (h₀ : ρ₀ ∈ C.carrier) (hoff : ρ₀.re ≠ 1 / 2) :",
+    "    ¬ h2_sign_cfg C :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/Detector.lean",
+   "new_line": 120,
+   "new_stmt": [
+    "theorem not_h2_sign_cfg_of_offline (C : WeilConfig) (ρ₀ : ℂ) (h₀ : ρ₀ ∈ C.carrier) (hoff : ρ₀.re ≠ 1 / 2) :",
+    "    ¬ h2_sign_cfg C :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_6.md",
+   "line": 71,
+   "label": "C32",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "Schema.DetectorDrops.drop_ef_witness",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/Schema/DetectorDrops.lean :68-:68",
+    "SIDEExplicitFormula/Schema/DetectorDrops.lean :173-:173",
+    "SIDEExplicitFormula/Schema/DetectorDrops.lean :106-:106",
+    "SIDEExplicitFormula/Schema/DetectorDrops.lean :139-:139",
+    "SIDEExplicitFormula/Schema/DetectorDrops.lean :148-:148"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/DetectorDrops.lean",
+   "cited_line": 68,
+   "full": "SIDEExplicitFormula.Schema.DetectorDrops.drop_ef_witness",
+   "cited_stmt": [
+    "theorem drop_ef_witness :",
+    "    (∀ ρ ∈ efFails.carrier, ρ.re = 1 / 2) ∧",
+    "      ¬ (∀ k : ℝ → ℂ, B321.classK k → 0 ≤ efFails.rhs k) ∧",
+    "      ¬ (∀ k : ℝ → ℂ, ContDiff ℝ 2 k → HasCompactSupport k → (∀ x : ℝ, k (-x) = k x) →",
+    "          (∑' ρ : efFails.carrier, (efFails.mult ρ : ℂ) * Zeta23.paperFT k (Zeta23.gammaOf ρ)) = efFails.rhs k) :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/DetectorDrops.lean",
+   "new_line": 68,
+   "new_stmt": [
+    "theorem drop_ef_witness :",
+    "    (∀ ρ ∈ efFails.carrier, ρ.re = 1 / 2) ∧",
+    "      ¬ (∀ k : ℝ → ℂ, B321.classK k → 0 ≤ efFails.rhs k) ∧",
+    "      ¬ (∀ k : ℝ → ℂ, ContDiff ℝ 2 k → HasCompactSupport k → (∀ x : ℝ, k (-x) = k x) →",
+    "          (∑' ρ : efFails.carrier, (efFails.mult ρ : ℂ) * Zeta23.paperFT k (Zeta23.gammaOf ρ)) = efFails.rhs k) :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_6.md",
+   "line": 72,
+   "label": "C33",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "drop_K4_witness",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/Schema/DetectorDrops.lean :68-:68",
+    "SIDEExplicitFormula/Schema/DetectorDrops.lean :173-:173",
+    "SIDEExplicitFormula/Schema/DetectorDrops.lean :106-:106",
+    "SIDEExplicitFormula/Schema/DetectorDrops.lean :139-:139",
+    "SIDEExplicitFormula/Schema/DetectorDrops.lean :148-:148"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/DetectorDrops.lean",
+   "cited_line": 173,
+   "full": "SIDEExplicitFormula.Schema.DetectorDrops.drop_K4_witness",
+   "cited_stmt": [
+    "theorem drop_K4_witness :",
+    "    online (Simplicity.SaltCheck.toyCfg 1 le_rfl) ∧",
+    "      ¬ (∀ k : ℝ → ℂ, classK_noK4 k → 0 ≤ (Simplicity.SaltCheck.toyCfg 1 le_rfl).rhs k) ∧",
+    "      classK_noK4 (-k0) ∧ ¬ B321.classK (-k0) :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/DetectorDrops.lean",
+   "new_line": 173,
+   "new_stmt": [
+    "theorem drop_K4_witness :",
+    "    online (Simplicity.SaltCheck.toyCfg 1 le_rfl) ∧",
+    "      ¬ (∀ k : ℝ → ℂ, classK_noK4 k → 0 ≤ (Simplicity.SaltCheck.toyCfg 1 le_rfl).rhs k) ∧",
+    "      classK_noK4 (-k0) ∧ ¬ B321.classK (-k0) :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_6.md",
+   "line": 72,
+   "label": "C33",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "drop_target_iff_holds",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/Schema/DetectorDrops.lean :68-:68",
+    "SIDEExplicitFormula/Schema/DetectorDrops.lean :173-:173",
+    "SIDEExplicitFormula/Schema/DetectorDrops.lean :106-:106",
+    "SIDEExplicitFormula/Schema/DetectorDrops.lean :139-:139",
+    "SIDEExplicitFormula/Schema/DetectorDrops.lean :148-:148"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/DetectorDrops.lean",
+   "cited_line": 106,
+   "full": "SIDEExplicitFormula.Schema.DetectorDrops.drop_target_iff_holds",
+   "cited_stmt": [
+    "theorem drop_target_iff_holds (C : WeilConfigNoTarget) :",
+    "    (∀ k : ℝ → ℂ, B321.classK k → 0 ≤ C.rhs k) ↔ ∀ ρ ∈ C.carrier, ρ.re = 1 / 2 :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/DetectorDrops.lean",
+   "new_line": 106,
+   "new_stmt": [
+    "theorem drop_target_iff_holds (C : WeilConfigNoTarget) :",
+    "    (∀ k : ℝ → ℂ, B321.classK k → 0 ≤ C.rhs k) ↔ ∀ ρ ∈ C.carrier, ρ.re = 1 / 2 :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_6.md",
+   "line": 72,
+   "label": "C33",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "drop_K2_holds",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/Schema/DetectorDrops.lean :68-:68",
+    "SIDEExplicitFormula/Schema/DetectorDrops.lean :173-:173",
+    "SIDEExplicitFormula/Schema/DetectorDrops.lean :106-:106",
+    "SIDEExplicitFormula/Schema/DetectorDrops.lean :139-:139",
+    "SIDEExplicitFormula/Schema/DetectorDrops.lean :148-:148"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/DetectorDrops.lean",
+   "cited_line": 139,
+   "full": "SIDEExplicitFormula.Schema.DetectorDrops.drop_K2_holds",
+   "cited_stmt": [
+    "theorem drop_K2_holds (C : WeilConfig) :",
+    "    (∀ k : ℝ → ℂ, classK_noK2 k → 0 ≤ C.rhs k) ↔ online C :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/DetectorDrops.lean",
+   "new_line": 139,
+   "new_stmt": [
+    "theorem drop_K2_holds (C : WeilConfig) :",
+    "    (∀ k : ℝ → ℂ, classK_noK2 k → 0 ≤ C.rhs k) ↔ online C :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_6.md",
+   "line": 72,
+   "label": "C33",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "drop_K3_holds",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/Schema/DetectorDrops.lean :68-:68",
+    "SIDEExplicitFormula/Schema/DetectorDrops.lean :173-:173",
+    "SIDEExplicitFormula/Schema/DetectorDrops.lean :106-:106",
+    "SIDEExplicitFormula/Schema/DetectorDrops.lean :139-:139",
+    "SIDEExplicitFormula/Schema/DetectorDrops.lean :148-:148"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/DetectorDrops.lean",
+   "cited_line": 148,
+   "full": "SIDEExplicitFormula.Schema.DetectorDrops.drop_K3_holds",
+   "cited_stmt": [
+    "theorem drop_K3_holds (C : WeilConfig) :",
+    "    (∀ k : ℝ → ℂ, classK_noK3 k → 0 ≤ C.rhs k) ↔ online C :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/DetectorDrops.lean",
+   "new_line": 148,
+   "new_stmt": [
+    "theorem drop_K3_holds (C : WeilConfig) :",
+    "    (∀ k : ℝ → ℂ, classK_noK3 k → 0 ≤ C.rhs k) ↔ online C :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_6.md",
+   "line": 72,
+   "label": "C33",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "Schema.ZQFamily.familyStatement_holds",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.60",
+   "newest": "v0.60",
+   "stated": [
+    "SIDEExplicitFormula/Schema/ZQ/EF/FamStatement.lean :43-:43"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/ZQ/EF/FamStatement.lean",
+   "cited_line": 43,
+   "full": "SIDEExplicitFormula.Schema.ZQFamily.familyStatement_holds",
+   "cited_stmt": [
+    "theorem familyStatement_holds : FamilyStatement :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/ZQ/EF/FamStatement.lean",
+   "new_line": 43,
+   "new_stmt": [
+    "theorem familyStatement_holds : FamilyStatement :="
+   ],
+   "new_commit": "b969d75992918fa9d243051f7f22d823e7976253",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_6.md",
+   "line": 73,
+   "label": "C34",
+   "refused": [],
+   "at_newest": true
+  }
+ ],
+ "unread_six_cell": [],
+ "named": 0
+}
