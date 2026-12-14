@@ -71,3 +71,39 @@ b810 -- THE CONTROLS OF tools/b810_controls.py, appended by its control --bank
   AS WANTED a held read lets the run be read again, a plain read does not -- None
   AS WANTED a targets file standing is not written over: the next takes _2, then _3 -- ['b810_targets_ef_ffffffff.json', 'b810_targets_ef_ffffffff_2.json', 'b810_targets_ef_ffffffff_3.json']
 ### ### **THE CONTROLS: CASES 33 ; AS WANTED 33.**
+
+## THE CONTROLS OF tools/b810_controls.py (2026-12-14T08:40:39Z)
+  AS WANTED clean: the first dispatch, a run from source in EF with the restore off -- None
+  AS WANTED refused: an item not ordered -- an item (R420) does not order: 'row99' (control | source)
+  AS WANTED refused: an item of b808 not ordered here -- an item (R420) does not order: 'lead' (control | source)
+  AS WANTED refused: a run from source with the restore on -- the restore 'on' for the item source, whose restore is off ((R420)(4)(e))
+  AS WANTED refused: the control with the restore off -- the restore 'off' for the item control, whose restore is on ((R420)(4)(e))
+  AS WANTED refused: the control before any run from source is read -- the control before any run from source is read ((R420)(4)(e): "after the edit", each read before the next is sent)
+  AS WANTED refused: a fifth run from source -- the item source at its cap of 4 ((R420)(4)(e))
+  AS WANTED refused: a second control -- the item control at its cap of 1 ((R420)(4)(e))
+  AS WANTED refused: a joined item -- the restore 'off' for the item control, whose restore is on ((R420)(4)(e))
+  AS WANTED refused: a joined item naming a part twice -- a joined item naming a part twice: 'source+source'
+  AS WANTED refused: the restore missing in EF -- the input restore None where SIDE-explicit-formula`s workflow carries it
+  AS WANTED refused: free memory under the hold -- free 2000 MB under the hold 2560
+  AS WANTED refused: a volume under the floor -- the volume C:/ under the floor 5000 MB
+  AS WANTED refused: past the cap -- dispatch 6 past the act`s 5 ((R420)(4)(e))
+  AS WANTED refused: a number rowed already -- dispatch 1 rowed already
+  AS WANTED refused: not the next in the series -- dispatch 3 is not the next in the series (1 rowed)
+  AS WANTED refused: the kernel`s last run unread -- dispatch 1 (run 101) in SIDE-explicit-formula not yet read: one run read before the next is sent in a kernel
+  AS WANTED refused: the first run from source past its hour 2 -- the first dispatch of source at 2026-12-14T09:00:00Z, past the hour 2026-12-14T08:26:22Z by which that item is begun ((R420)(3)(c))
+  AS WANTED refused: the control first sent past the close`s hour -- the first dispatch of control at 2026-12-14T12:00:22Z, past the hour 2026-12-14T11:50:22Z by which that item is begun ((R420)(3)(c))
+  AS WANTED refused: a kernel key not of the act (SK) -- ### NOT A KERNEL OF THIS ACT: 'SK' (EF)
+  AS WANTED clean: a second run from source after the hour, the item begun -- None
+  AS WANTED clean: the control after a run from source is read, before the close`s hour -- None
+  AS WANTED the row before the send: read clean where it names the send -- None
+  AS WANTED the row before the send: refused where none stands, where the commit, the branch, the targets or the item differ, and where two stand -- ['no row before the send for dispatch 2 committed at', "the row before the send for dispatch 2 names sha '", 'the row before the send for dispatch 2 names at_re', 'no row before the send for dispatch 2 committed at', 'the row before the send for dispatch 2 names targe', 'the row before the send for dispatch 2 names item ']
+  AS WANTED the commit: b969d759 under the branch`s one-file child read clean; refused for another ref, no branch, the branch at the base, a tip not its child, a second file -- ['the ref eeeeeeee is not b969d759, the co', 'the branch push-b810-source does not sta', 'the branch push-b810-source stands at b9', 'the branch push-b810-source`s tip cccccc', 'the branch push-b810-source`s tip cccccc']
+  AS WANTED the act`s names: those printed and not at the base -- ['A.x', 'C.z']
+  AS WANTED a target that is no module of the tree refused -- ['SIDEExplicitFormula.Nope: no file SIDEExplicitFormula/Nope.lean in the tree']
+  AS WANTED each item`s clause line read in its committed bank -- [('control', 17), ('source', 17)]
+  AS WANTED a startup failure read NOT STARTED, and a run that succeeded or is queued not read so -- NOT STARTED
+  AS WANTED a cancelled run with no artifact read CANCELLED, NO ARTIFACT, a failed one not -- CANCELLED, NO ARTIFACT
+  AS WANTED a run queued 45 minutes with no job read HELD, one queued 10 minutes or holding a job not -- HELD IN GITHUB`S QUEUE, NO JOB
+  AS WANTED a held read lets the run be read again, a plain read does not -- None
+  AS WANTED a targets file standing is not written over: the next takes _2, then _3 -- ['b810_targets_ef_ffffffff.json', 'b810_targets_ef_ffffffff_2.json', 'b810_targets_ef_ffffffff_3.json']
+### ### **THE CONTROLS: CASES 33 ; AS WANTED 33.**
