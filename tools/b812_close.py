@@ -43,6 +43,12 @@ OPENING = '2026-12-14T19:24:41Z'   # ### the opening row, step 1 (relay 75859937
 CEILING_END = '2026-12-14T21:31:53Z'   # ### 2.12 h, the price table's sum taken as the ceiling ((3)(b))
 GATE_BY, CLOSE_BY, EDITIONS_BY = '2026-12-14T20:24:41Z', '2026-12-14T21:02:29Z', '2026-12-14T19:54:41Z'   # ### data/b812_price.txt
 EDITIONS_AT, LAST_GATE_AT, LAST_ENTRY_AT = '2026-12-14T19:43:26Z', '2026-12-14T20:00:58Z', '2026-12-14T20:10:04Z'
+# ### the root ((14)) and the stop, from the transcript's stamps (data/b812_events_postseal.txt (32) to (34)): the question put at ROOT_ASK; the
+# ### dialog answered at the answers bank's time, SUPERSEDED; the author's stop at STOP_AT; the typed word, the answer of record, at ROOT_RECORD;
+# ### the word continuing the act by (2)(ae) at CONT_AT. The root's wait runs to the answer of record; the stop's part after it is a pause.
+ROOT_ASK, STOP_AT, ROOT_RECORD, CONT_AT = '2026-12-14T20:34:43Z', '2026-12-14T20:57:53Z', '2026-12-14T20:58:05Z', '2026-12-14T21:00:42Z'
+ROOT_WORD = ("A build act under the navigator's ruling: the criterion as an equivalence at every member of the control's family that represents 1, "
+             "by the widened detector with the strip's edge as a parameter. No plan act before it. The second detection from coefficients alone is not taken now.")
 SCANS = 'b812_close_scans'
 CLOSING = 'b812_closing.txt'
 HOOK_BANK = 'data/b812_hook_refusals.txt'
@@ -90,15 +96,15 @@ CLAUSES = (
     ('(R399)(2)(r)', 'PROBE OUTPUT OUT OF THE TRACKED TREE', 'USED: as (R396)(2)(d) above'),
     ('(R399)(2)(s)', 'THE CHAIN READ FIRST, THE OPENING LINE OF THE PROGRESS NOTE', 'as (R397)(2)(m) above ; no memory note read or written before the chain read'),
     ('(R400)(2)(v)', 'A PAPER WITH NO PREDECESSOR INSIDE', 'NOT USED: each of the two put to the gate in its predecessor`s place'),
-    ('(R401)(2)(w)', 'A REPAIR IS A FORWARD COMMIT', 'USED: this close, its sentence on (R397)(2)(m) set to the transcript`s stamped calls after each boundary, by a forward commit before any run of it ; the makers` counted replacements checked in the scratch folder before any write'),
-    ('(R401)(2)(x)', 'A QUESTION THROUGH THE COMPOSER ALONE', 'USED: the root`s question alone ; no question of (6)(e)'),
+    ('(R401)(2)(w)', 'A REPAIR IS A FORWARD COMMIT', 'USED twice: this close, its sentence on (R397)(2)(m) set to the transcript`s stamped calls after each boundary, by a forward commit before any run of it ; and its sentences on the root, the stop, (2)(ae) and the hours paused set to the rows after the root, before its closing run ; the makers` counted replacements checked in the scratch folder before any write'),
+    ('(R401)(2)(x)', 'A QUESTION THROUGH THE COMPOSER ALONE', 'USED: the root`s question alone, put as banked (data/b812_put_1.json) after the composer refused one clause of the first draft ; no question of (6)(e)'),
     ('(R401)(2)(y)', 'A TOOL`S SENTENCES SET AGAINST THEIR BANKS AT ITS DRY RUN', 'KEPT in the carries: the entry tool`s two words embedded from the gate reads, its controls 25 of 25 ; the ledger-line tool`s needles each counted in its bank, 21 of 21 ; '
      'the ERRATA tool`s form lines read at the papers` HEAD, 19 of 19'),
     ('(R401)(2)(z)', 'AFTER A SUMMARY THE CHAIN READ IS THE NEXT CALL', 'as (R397)(2)(m) above'),
     ('(R401)(2)(aa)', 'NO LINE QUOTED THAT HOLDS A ZERO`S FIGURE', 'KEPT: the mask of (6)(a) printed 0 lines, the gate and the sweep printing no line that states the control`s located zero ; '
      'the seat`s reads by hand (scratch rd812.py) masking each decimal of five or more places ; this page screened for the figures'),
     ('(R402)(2)(ac)', '[U3] AND THE EIGHT LETTERS', 'USED: carried unchanged ; the card read at step zero (events (4)) ; no letter withdrawn, no pushed row rewritten'),
-    ('(R403)(2)(ae)', 'THE CONTINUATION AFTER A STOP', 'NOT USED: no stop at this act'),
+    ('(R403)(2)(ae)', 'THE CONTINUATION AFTER A STOP', 'USED at 21:00:42Z: after the author`s stop at 20:57:53Z, the author`s word continued the act ; the chain read the next call, writes lost 0, no new boundary ; no question put (the rows after the root (33))'),
     ('(R403)(2)(af)', 'EACH PART BANKED AND PUSHED BEFORE THE NEXT', 'USED: as (R422)(2)(ca) below'),
     ('(R404)(2)(t)', 'THE DELETE, NAMED', 'NOT USED: no branch deleted ; the push branches moved forward by the one-call tool and the entry tool'),
     ('(R405)(2)(ah)', 'STEP ZERO WHOLE', 'USED: the price table, the list of (3)(d), the ferry scan, the intake, the read-first, the events, defects, misses and step-zero banks committed by 9bbc63d0 (step 6), before component 1'),
@@ -111,10 +117,10 @@ CLAUSES = (
     ('(R422)(2)(cb)', 'THE REPEATS RESTATED', 'USED in the restatement at step zero and after the summaries of :2289 and :3315'),
 )
 DEFAULTS = (
-    ('the root`s answer not ready at the closing', 'the recommended option', 'READ BELOW, at (14)'),
+    ('the root`s answer not ready at the closing', 'the recommended option', 'NOT USED: the author`s typed word is the answer of record, read below at (14)'),
     ('the papers` captures', 'staged after a masked read', 'USED with one slip: the gated and relay captures read masked before each stage ; the papers` first capture staged before its read, read masked before its commit (defect (c))'),
     ('over the ceiling', 'the order of (3)(c)', 'NOT USED: the editions written at 19:43:26Z and pushed at 19:48:14Z, the last gate begun at 20:00:58Z, the close begun before 21:02:29Z'),
-    ('a stop of any kind', '(2)(ae), no question', 'NOT USED: no stop'),
+    ('a stop of any kind', '(2)(ae), no question', 'USED: the author`s stop at 20:57:53Z, the act continued by (2)(ae) on the author`s word at 21:00:42Z, no question put (the rows after the root (33))'),
     ('a doubt the composer cannot carry', 'the clause as written, the doubt an event', 'NOT USED: no doubt entered as an event'),
     ('a refusal of the close', '(R396)(2)(g)', 'NOT USED'),
     ('a NOT CLEAR naming [U3] alone', 'the record close`s words, an event, no question', 'NOT USED: no NOT CLEAR entered'),
@@ -279,16 +285,17 @@ def closing(mode):
          '### The opening row relay 75859937 at %s ; the ceiling 2.12 h by (3)(b), to %s, the root`s wait apart ((3)(a)) ; the editions by %s ; the last gate to begin by %s ; the close priced to begin by %s ;'
          % (OPENING, CEILING_END, EDITIONS_BY, GATE_BY, CLOSE_BY),
          '### this page at %s, hour %.2f of the clock.' % (now, C.hours(OPENING, now)),
-         '### THE HOURS: paused 0.00 (no pause asked) ; the editions written at %s (hour %.2f) and pushed at the papers` first capture that reads DONE, %s (hour %.2f) ; the last gate begun at %s (hour %.2f) ;'
-         % (EDITIONS_AT[11:], C.hours(OPENING, EDITIONS_AT), ppcap[0] if ppcap else 'NONE', C.hours(OPENING, ppcap[0]) if ppcap else 0.0, LAST_GATE_AT[11:], C.hours(OPENING, LAST_GATE_AT)),
+         '### THE HOURS: paused %.0f s (%.2f h), the stop`s part after the root`s answer of record, %s to %s, at the author`s word ((3)(a)) ; the editions written at %s (hour %.2f) and pushed at the papers` first capture that reads DONE, %s (hour %.2f) ; the last gate begun at %s (hour %.2f) ;'
+         % (C.secs(ROOT_RECORD, CONT_AT), C.secs(ROOT_RECORD, CONT_AT) / 3600.0, ROOT_RECORD[11:], CONT_AT[11:],
+            EDITIONS_AT[11:], C.hours(OPENING, EDITIONS_AT), ppcap[0] if ppcap else 'NONE', C.hours(OPENING, ppcap[0]) if ppcap else 0.0, LAST_GATE_AT[11:], C.hours(OPENING, LAST_GATE_AT)),
          '### no question of (6)(e), the waits before the root %.0f s (%.2f h) ; the last entry at %s (hour %.2f) ; the close begun at %s (hour %.2f), the commit that added the close tools, '
          'before any run of them ; the close`s hour %s.' % (tw, tw / 3600.0, LAST_ENTRY_AT[11:], C.hours(OPENING, LAST_ENTRY_AT), begun, C.hours(OPENING, begun),
                                                          'KEPT' if C.ts(begun) <= C.ts(CLOSE_BY) else 'PASSED'),
-         '### THE ROOT`S WAIT, apart from the ceiling by (3)(a): %s.' % (
-             ('asked %s (hour %.2f), answered %s, %.0f s (%.2f h)' % (rw['ask'], C.hours(OPENING, rw['ask']), rw['end'], rw['wait'], rw['wait'] / 3600.0))
-             if rw and rw['ask'] and rw['end'] else 'NOT ANSWERED'),
-         '### THE HOURS RUN, the root`s wait set apart: %.2f of 2.12 ; paused 0.00.' % (
-             C.hours(OPENING, now) - ((rw['wait'] or 0) / 3600.0 if rw and rw['wait'] else 0.0)), '',
+         '### THE ROOT`S WAIT, apart from the ceiling by (3)(a): asked %s (hour %.2f) ; the dialog answered %s, SUPERSEDED ; the author`s typed word, the answer of record, %s ; %.0f s (%.2f h).' % (
+             ROOT_ASK[11:], C.hours(OPENING, ROOT_ASK), (rw['end'] or 'NONE')[11:] if rw else 'NONE', ROOT_RECORD[11:],
+             C.secs(ROOT_ASK, ROOT_RECORD), C.secs(ROOT_ASK, ROOT_RECORD) / 3600.0),
+         '### THE HOURS RUN, the root`s wait and the pause set apart: %.2f of 2.12 ; paused %.2f.' % (
+             C.hours(OPENING, now) - C.secs(ROOT_ASK, CONT_AT) / 3600.0, C.secs(ROOT_RECORD, CONT_AT) / 3600.0), '',
          '## (1) b811 AT ITS WEIGHT AND THE CORRIGENDUM (data/b812_corrigendum.txt)', '  ' + C.foot('b812_corrigendum.txt'),
          '  the lines (fb), (fc) and (fd) entered in this act`s corrigendum bank with the seat`s read beneath each, NOT READ OTHERWISE BY THE BANKS, with corrigenda row (129) ; open to the author`s strike', '',
          '## THE COUNT OF (10), ONE DISPOSITION EACH, NONE SILENT',
@@ -359,7 +366,12 @@ def closing(mode):
               ', '.join('%s %s' % x for x in bad_g) or 'NONE', sc), '',
           '## WHAT (12) LEAVES TO THE ACTS AFTER, EACH CARRIED BY ONE LINE']
     G += ['  ' + x for x in LEFT]
-    G += ['', '## THE ROOT ((14))', '  the root`s answer: "%s"' % (rans or 'NOT READY: the recommended option by (11)'), '  the act root: ' + act_root(), '',
+    G += ['', '## THE ROOT ((14))',
+          '  the root`s answer of record, the third option of (14) (another the author names), typed at %s and made the answer of record by the author`s word at %s '
+          '(data/b812_author_words_preseal.txt): "%s"' % (ROOT_RECORD[11:], CONT_AT[11:], ROOT_WORD),
+          '  the dialog`s answer at %s, SUPERSEDED (data/b812_author_answers.txt ; the rows after the root (32) to (34)): "%s"' % (
+              ((rw['end'] or 'NONE')[11:] if rw else 'NONE'), rans or 'NONE'),
+          '  the act root: ' + act_root(), '',
           '### ### **b812 CLOSED AS A RECORD CLOSE: EDITIONS %d OF 2 BY 4 KEYS, EACH AT PART 2`S DIGEST ; RE-PIN 59 OF 59 SAME ; CHECK (5) REFUSED 0 ; GATES 2 READ, ITEMS %d ; '
           'ENTERED %d OF 2 (%d WITHOUT A QUESTION, %d ON THE ANSWER), CARRIED %d ; LEDGER LINES %d ; ERRATA ENTRIES %d, DATED LINES %d ; QUESTIONS %d ; THE PAGE AT HOUR %.2f OF THE CLOCK.**'
           % (sum(1 for p in eds if p.get('comp_sha') == p.get('want_sha')), sum(v or 0 for v in gi.values()), len(en), sum(1 for k in NOQ if k in en),
