@@ -1,0 +1,58 @@
+b810 -- (R420)(4)(f): THE FILES THAT DIFFER BETWEEN v0.60 (b969d759) AND THE COMMIT TO BE BROUGHT TO MAIN 0101b09b, WITH THE NAMES AND THE SIX STATEMENTS (tools/b810_prints.py)
+
+### git diff --name-status --no-renames b969d759 0101b09b in SIDE-explicit-formula, read only; THE ONE FILE of (4)(d): .github/workflows/build-module.yml.
+### Any other file differing, a file added or removed, a name of v0.60 absent, or one of the six statements not the same: main is not moved. No tag is cut.
+
+## THE CONTROLS, BEFORE THE ROWS
+  Family.lean edited caught: AS WANTED
+  a Fam file edited caught (FamCount.lean): AS WANTED
+  the print list edited caught: AS WANTED
+  the list of imports edited caught: AS WANTED
+  lakefile.toml edited caught: AS WANTED
+  lake-manifest.json edited caught: AS WANTED
+  lean-toolchain edited caught: AS WANTED
+  a second workflow file edited caught: AS WANTED
+  a vendored file of Zeta23 edited caught: AS WANTED
+  a removed file caught: AS WANTED
+  a new file caught: AS WANTED
+  the one file removed caught: AS WANTED
+  the one file edited admitted: AS WANTED
+  the rows as read passed: AS WANTED
+  a name of v0.60 planted absent caught: AS WANTED
+  each of the six found at v0.60: AS WANTED
+  a statement planted altered caught: AS WANTED
+
+## (i) THE FILES
+  M .github/workflows/build-module.yml -- STANDS AT v0.60, THE ONE FILE OF (4)(d)
+  lines added 162, removed 21 (git diff --numstat b969d759 0101b09b)
+
+## (ii) THE NAMES: the family`s files at v0.60 34, at 0101b09b 34 ; names declared at v0.60 403, at 0101b09b 403 ; of v0.60 absent at 0101b09b 0 ; new at 0101b09b 0
+
+## (iii) THE SIX STATEMENTS, EACH WHOLE AT BOTH
+  familyBody_of_a_one_b_one (SIDEExplicitFormula/Schema/ZQ/EF/FamMain.lean)
+    at v0.60: theorem familyBody_of_a_one_b_one : (Q : BinForm) → Q.a = 1 → Q.b = 1 → FamilyBody Q
+    at 0101b09b: theorem familyBody_of_a_one_b_one : (Q : BinForm) → Q.a = 1 → Q.b = 1 → FamilyBody Q
+    THE SAME: YES
+  familyBody_of_a_one_b_zero (SIDEExplicitFormula/Schema/ZQ/EF/FamMainB0.lean)
+    at v0.60: theorem familyBody_of_a_one_b_zero : (Q : BinForm) → Q.a = 1 → Q.b = 0 → FamilyBody Q
+    at 0101b09b: theorem familyBody_of_a_one_b_zero : (Q : BinForm) → Q.a = 1 → Q.b = 0 → FamilyBody Q
+    THE SAME: YES
+  familyBody_of_represents_one (SIDEExplicitFormula/Schema/ZQ/EF/FamMainAll.lean)
+    at v0.60: theorem familyBody_of_represents_one : (Q : BinForm) → famR Q 1 ≠ 0 → FamilyBody Q
+    at 0101b09b: theorem familyBody_of_represents_one : (Q : BinForm) → famR Q 1 ≠ 0 → FamilyBody Q
+    THE SAME: YES
+  familyBody_of_shape (SIDEExplicitFormula/Schema/ZQ/EF/FamMain.lean)
+    at v0.60: theorem familyBody_of_shape : (Q : BinForm) → FamShape Q → FamilyBody Q
+    at 0101b09b: theorem familyBody_of_shape : (Q : BinForm) → FamShape Q → FamilyBody Q
+    THE SAME: YES
+  familyBody_control_two_one_one (SIDEExplicitFormula/Schema/ZQ/EF/FamMainAll.lean)
+    at v0.60: theorem familyBody_control_two_one_one : FamilyBody formTwoOneOne
+    at 0101b09b: theorem familyBody_control_two_one_one : FamilyBody formTwoOneOne
+    THE SAME: YES
+  famC_control (SIDEExplicitFormula/Schema/ZQ/EF/FamCoeffControl.lean)
+    at v0.60: theorem famC_control (m : ℕ) : famC control m = ZQ.cQ m
+    at 0101b09b: theorem famC_control (m : ℕ) : famC control m = ZQ.cQ m
+    THE SAME: YES
+
+## THE COUNT: files differing 1 ; the one file DIFFERS ; refusing the merge 0 ; names absent 0, new 0 ; the six the same 6 of 6 ; CONTROLS 17 OF 17 AS WANTED
+## THE VERDICT: MAIN MAY BE MOVED TO 0101b09b BY (4)(f), THE ONE FILE DIFFERING AND NOTHING ELSE ; NO TAG
