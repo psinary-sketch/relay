@@ -86,14 +86,14 @@ CLAUSES = (
     ('(R397)(2)(m)', 'THE CHAIN READ FIRST AFTER A SUMMARY', '%(chain)s'),
     ('(R399)(2)(p)', 'THE AMENDMENT ROWS FIRST', 'USED at step 2 (relay 19f99a92), straight after the opening row'),
     ('(R399)(2)(r)', 'PROBE OUTPUT OUT OF THE TRACKED TREE', 'USED: as (R396)(2)(d) above'),
-    ('(R399)(2)(s)', 'THE CHAIN READ FIRST, THE OPENING LINE OF THE PROGRESS NOTE', 'KEPT as (R397)(2)(m) above ; the progress note written at the record close'),
+    ('(R399)(2)(s)', 'THE CHAIN READ FIRST, THE OPENING LINE OF THE PROGRESS NOTE', 'AS (R397)(2)(m) above, kept and not kept at the boundaries it names ; the progress note written at the record close'),
     ('(R401)(2)(w)', 'A REPAIR IS A FORWARD COMMIT', '%(repairs)s'),
     ('(R401)(2)(x)', 'A QUESTION THROUGH THE COMPOSER ALONE', 'USED at the root alone, put as banked ; no question before it'),
     ('(R401)(2)(y)', 'A TOOL`S SENTENCES SET AGAINST THEIR BANKS AT ITS DRY RUN', 'KEPT: the dispatch tool`s controls 33 of 33 at each mend, the reader`s 12 of 12, '
      'the comparison tool`s 9 of 9, the remote-heads reader`s 7 of 7 ; the workflow`s build step run with lake stubbed in seven and in eight planted scenarios '
      'before each kernel commit ; the ledger tool`s dry HELD on its own control (a backtick in the papers` line) and mended forward before its write ; this page '
      'dry before written'),
-    ('(R401)(2)(z)', 'AFTER A SUMMARY THE CHAIN READ IS THE NEXT CALL', 'KEPT as (R397)(2)(m) above'),
+    ('(R401)(2)(z)', 'AFTER A SUMMARY THE CHAIN READ IS THE NEXT CALL', 'AS (R397)(2)(m) above, kept and not kept at the boundaries it names'),
     ('(R401)(2)(aa)', 'NO LINE QUOTED THAT HOLDS A ZERO`S FIGURE', 'KEPT: nothing computed at a zero ; this page screened for the figures'),
     ('(R402)(2)(ac)', '[U3] AND THE EIGHT LETTERS', 'USED: carried unchanged ; no letter withdrawn, no pushed row rewritten'),
     ('(R403)(2)(ae)', 'THE CONTINUATION AFTER A STOP', 'NOT USED: no stop of the act ; the summaries met were no stop, each continued by the chain read'),
@@ -109,7 +109,7 @@ CLAUSES = (
      'row written and the relay pushed and read back before the next ; each dispatch`s row committed before its send ; the kernel`s remote read before each '
      'kernel commit and again before its push'),
     ('(R420)(2)(bv)', 'THE REPEATS, RESTATED', 'USED: restated, numbered, at step zero and after each summary ; the chain read the next call after each but the first '
-     '(defect (a)) ; ONE Read above its limit, ONE redirect and ONE pipe sent and refused by the hook ; the tool committed before every run of it ; each wait on '
+     'and :68155 (defects (a), (j)) ; %(hook_kinds)s sent and refused by the hook ; the tool committed before every run of it ; each wait on '
      'a run sent to the background from its start, no second run beside it'),
 )
 DEFAULTS = (
@@ -429,7 +429,8 @@ def closing(mode):
         tip[:8], ' ; '.join('%s +%s -%s' % (p, a, b) for a, b, p in ns) or 'NONE', 'YES' if kept else 'NO')]
     G += ['    ' + x for x in blocks]
     G += ['  THE LIST OF FILES DIFFERING BEFORE THE MERGE (data/b810_files_differ.txt): %s' % (
-        C.foot('b810_files_differ.txt').replace('### ### ', '') if differ else 'NOT READ: no merge reached, by the merge`s cause below')]
+        (' | '.join(l[3:].strip() for l in differ.split(NL) if l.startswith(('## THE COUNT', '## THE VERDICT'))) or 'NO COUNT OR VERDICT LINE')
+        if differ else 'NOT READ: no merge reached, by the merge`s cause below')]   # ### mended b810: the bank`s foot is its COUNT and VERDICT lines
     G += ['    ' + l.strip() for l in differ.split(NL) if re.match(r'^  [AMDR] ', l)]
     G += ['  THE MERGE ((4)(f)): ' + merge_line,
           '  THE COMPARISON OF (5) (data/b810_print_comparison.txt, beside run %d): %s' % (CMP_RUN, cmp_foot.replace('### ### ', '') if cmp_foot != 'ABSENT'
@@ -445,13 +446,18 @@ def closing(mode):
     G += ['    %s %s: %s' % l for l in LEADS]
     G += ['  THE LIST OF (3)(d): data/b810_writes_after_lock.txt, banked at step zero ; at a record close it runs from the root commit',
           '', '## THE CLAUSES OF (2), EACH WITH ITS USE OR NOT USED']
-    chain = 'KEPT at :65481, :66206 and :67393 (events (12), (19), (29)) and at each boundary after them ; NOT KEPT at :64668 (events (4), defect (a))'
+    chain = ('KEPT at :65481, :66206 and :67393 (events (12), (19), (29)) ; NOT KEPT at :64668 (events (4), defect (a)) and at :68155, where the seat`s '
+             'progress note was written in its memory folder outside the relay before the chain read (events (31), defect (j))')
+    hk = [l.split(' | ')[1].strip() for l in lines_of('b810_hook_refusals.txt') if l.count(' | ') >= 2]
+    num = {1: 'ONE', 2: 'TWO', 3: 'THREE', 4: 'FOUR'}
+    hook_kinds = ', '.join('%s %s' % (num.get(hk.count(k), str(hk.count(k))), k) for k in sorted(set(hk), key=hk.index)) + \
+        ' (the hook`s bank, %d rows, by kind)' % len(hk)   # ### mended b810: counted from the bank, not written ahead
     repairs = ('USED: the reader`s route command after a refused push (864b1777, defect (f)) ; the dispatch tool`s commit check mended for one commit a trial '
                '(81ca399a) and its hour read from the table set again (29e8b77d) ; the ledger tool mended after its dry (4230eed5) ; the workflow`s order file written '
                'with LF before its commit (events (27)) ; this close tool mended forward %d time(s) after its first commit ; no pushed commit rewritten' % mends)
     papers = ('USED: the two ledger lines in one papers commit, its step row committed before the push, pushed and read back (%s)' % ', '.join(caps_pp)
               if caps_pp else 'NOT USED to this page: no papers commit')
-    dd = dict(merge_b=', then to main by the standing route' if merged else ' ; main not moved', chain=chain, repairs=repairs, papers=papers,
+    dd = dict(merge_b=', then to main by the standing route' if merged else ' ; main not moved', chain=chain, repairs=repairs, papers=papers, hook_kinds=hook_kinds,
               cmp_part='the comparison of (5)' if cmp_foot != 'ABSENT' else 'no comparison (no run from source completed)')
     G += ['  %-14s %-62s %s' % (a, b, c % dd if '%(' in c else c) for a, b, c in CLAUSES]
     G += ['', '## THE DEFAULTS OF (11), EACH AS USED']
@@ -484,16 +490,18 @@ def closing(mode):
           '  (N1) DOES NOT HOLD -- 0 of the six of b766`s stops building or ready at run 49164959202`s stop (data/b810_source_build.txt) ; a test',
           '  (N2) %s -- runs from source read %d of the cap 4, completed %s ; a test' % (
               'HOLDS' if done and all(r[1] == 'MET' for r in reqs) else 'DOES NOT HOLD', len(src_n), ', '.join('dispatch %d' % n for n in done) or 'NONE'),
-          '  (N3) %s -- %s ; a test' % (
-              ('HOLDS' if 'AGREE ON EVERY NAME' in cmp_foot else 'DOES NOT HOLD') if cmp_foot != 'ABSENT' else 'NOT TESTED',
-              cmp_foot.replace('### ### ', '') if cmp_foot != 'ABSENT' else 'no run from source completed, no axioms file to set beside run %d`s' % CMP_RUN),
+          '  (N3) %s -- %s%s ; a test' % (
+              ('HOLDS IN THE SAME NAMES AND THE SAME AXIOMS AT EVERY NAME' if 'AGREE ON EVERY NAME' in cmp_foot else 'DOES NOT HOLD') if cmp_foot != 'ABSENT' else 'NOT TESTED',
+              cmp_foot.replace('### ### ', '') if cmp_foot != 'ABSENT' else 'no run from source completed, no axioms file to set beside run %d`s' % CMP_RUN,
+              ''.join(' ; its figure: ' + l.strip()[len('(N3)`s figure: '):] for l in (C.rd('b810_print_comparison.txt').split(NL) if cmp_foot != 'ABSENT' else [])
+                      if l.strip().startswith('(N3)`s figure: '))),   # ### mended b810: (N3) names 2640, the entries read 2646, printed beside the verdict
           '  (N4) %s -- the control %s ; the workflow`s difference from b969d759 at %s: %s ; a test' % (
               ('HOLDS' if ctl_kernel and [p for _a, _b, p in ns] == [WORKFLOW] and any(r[0].startswith('(vii)') and r[1] == 'MET' for r in reqs) else 'DOES NOT HOLD')
               if ctl_n else 'NOT TESTED',
               ('run %d %s' % (reads[ctl_n[-1]]['run'], reads[ctl_n[-1]]['verdict'])) if ctl_n else 'NOT SENT', tip[:8], ', '.join(p for _a, _b, p in ns) or 'NONE'),
           '  (N5) %s -- questions put to the author but the root`s %d ; commits not at their remote: %s ; the kernel`s commits not under a remote head: %s ; the '
           'remote heads %s ; the scans: %s ; a host`s path in the hook`s bank committed at 56d96f99 (defect (i)) ; a test' % (
-              'DOES NOT HOLD' if bad_rows or bad_k or nq or 'HOST FORMS 0' not in sc else 'HOLDS TO THIS PAGE BUT FOR DEFECT (i)', nq,
+              'DOES NOT HOLD', nq,   # ### mended b810: defect (i), a host`s path in a committed bank, is a breach of (N5) itself
               ', '.join('%s %s %s' % x for x in bad_rows) or 'NONE', ', '.join('%s %s' % x for x in bad_k) or 'NONE', 'EQUAL' if rh_ok else 'READ BELOW', sc), '',
           '## WHAT (12) LEAVES TO THE ACTS AFTER, EACH CARRIED BY ONE LINE']
     G += ['  To the next act of a build that cuts a tag: %s' % ('the tag is cut on a run from source by this act`s route, dispatch %d`s ((6)(%s))' % (done[0], key)
