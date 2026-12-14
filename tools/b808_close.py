@@ -129,7 +129,7 @@ CLAUSES = (
     ('(R396)(2)(g)', 'THE DEFAULT AT A REFUSAL OF THE CLOSE', 'NOT USED: no refusal of the close met to this page'),
     ('(R396)(2)(h)', 'THE HOST`S RESTART FLAG', 'USED at every commit: the flag read, clear at each'),
     ('(R397)(2)(l)', 'THE PAPERS` COMMITS', 'USED: the order`s line in one papers commit (f8de9315), its step row committed before the push, pushed and read back'),
-    ('(R397)(2)(m)', 'THE CHAIN READ FIRST AFTER A SUMMARY', 'KEPT at :56847, :57518 and :58508 (events (16), (24), (33)) ; NOT KEPT at :55995 (events (7), defect (a))%(more_b)s'),
+    ('(R397)(2)(m)', 'THE CHAIN READ FIRST AFTER A SUMMARY', 'KEPT at :56847, :57518, :58508 and :59971 (events (16), (24), (33), (47)) ; NOT KEPT at :55995 (events (7), defect (a))%(more_b)s'),
     ('(R399)(2)(p)', 'THE AMENDMENT ROWS FIRST', 'USED at step 2 (relay e7c94e8f), straight after the opening row'),
     ('(R399)(2)(r)', 'PROBE OUTPUT OUT OF THE TRACKED TREE', 'USED: as (R396)(2)(d) above'),
     ('(R399)(2)(s)', 'THE CHAIN READ FIRST, THE OPENING LINE OF THE PROGRESS NOTE', 'KEPT as (R397)(2)(m) above ; the progress note written at the record close'),
