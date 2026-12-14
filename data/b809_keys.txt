@@ -1,0 +1,499 @@
+PART 2 OF THE DELIVERY OF (R419): THE KEYS FOR THREE PAPERS, IN THE FORM tools/b779_keys.py READS. Written against the editions of record at PLACE-papers f8de9315, each equal in bytes to the copy inside the gated repository at a47cd3c3.
+
+THE THREE GROUPS. Group F, in The Control at Discriminant −23: the section on the family, where the statement for every form is now a theorem; what the proof asks of a form; the form of Z₁ as a member; its Correspondence rows, its reach row and two rows among the statements with no Lean statement, one changed and one removed; the navigator's wording, written from the statements read at SIDE-explicit-formula v0.60 and from the banks of b807 and b808. Group R, in the same paper: the re-pin, every row that cites SIDE-explicit-formula at v0.58 moved to v0.60 with the pin; each such row outside the family's three edited files was read by a script at v0.60, its file unaltered between the two tags and its name at its line, and no line number changes; the rows of the three edited files are moved by keys of group F with their lines as read at v0.60. Group C, in A Place to Stand and Paths to the Critical Line: the row on the conjunction's count takes the wording of Exhaustive Enumeration's row M5, the reading b806 left for the next editions.
+
+HOW A KEY IS APPLIED. As part 2 of the delivery of (R389) says it (data/b779_keys.txt :3), which this file takes whole: keys in the order of this file, each to the text as the keys before it have left it; REPLACE-PART on a run of characters, which may cross lines; REPLACE-LINE on the line that opens with the anchor; INSERT-AFTER, NEW as new lines after the line that opens with the anchor, each anchor here a table row; REMOVE-LINE, the line that opens with the anchor removed, a table row here, and it carries no NEW; NEW may hold more than one line; found once, applied; found not once, returned with its id and its count.
+
+EACH EDITION: the source, its size and sha256; the new file written beside it; the composition's expected size and sha256. 118 keys in 3 papers: 17 of group F, 92 of group R, 5 of group C, and a version key or two for each paper.
+  phase1.5/spectral/THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_9.md : 84992 bytes, sha256 7275f1beb5f1e3d593e5ed39d565ab3fbe90a9db791b7fd62b575b668612abce -> phase1.5/spectral/THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_10.md : 88173 bytes, sha256 f7c6f917ca0c0db454f82ecd0490f487ee986be237bb4184c433b2a0e8e2c6ae ; keys 110
+  day1/A_Place_to_Stand_v7_8.md : 304343 bytes, sha256 1ccacbaf84ec90bb66b5755a0dcffe8e90c26ee752cad1091bcd8d78a05ea46b -> day1/A_Place_to_Stand_v7_9.md : 304694 bytes, sha256 b2d7bd41c7f8db778b104da6f988411458326ca67b5a88f81d3faff7c67bacd2 ; keys 5
+  phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE_v1_11.md : 75491 bytes, sha256 7b4be560062ffa0ecdb32a89ee42c17965d021fba52f392782ac1391f7cda55a -> phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE_v1_12.md : 75645 bytes, sha256 e23a3a0bbd4f437d7fcbe0a62bc666d9911fa92e6e0a70dba05b8e854ff45f05 ; keys 3
+
+The version keys are dated 2026-12-14. Where the act's date by the tool is another day, the seat takes the other dating of this part where the delivery holds it, and else writes no edition and says so in one line. Each composition was computed at the navigator's seat by the rule above, each anchor found once: a control on seen data and no test. The tool's own dry run is the check of record.
+
+WHAT THIS FILE LEAVES OUT: a sentence on the family in any paper other than The Control at Discriminant −23, Which Structure Confines and the criterion paper among them, each at its own next edition; the Correspondence of the criterion paper, whose labels C11 to C21 carry statements of this paper at their own tags; what an explicit formula reads at a form that does not represent 1, which no paper states; the title of Chapter 16 of A Place to Stand and the word in its Chapter 24, which are the author's to rule; and what part 2 of (R416) left out, each as it says there.
+
+==== phase1.5/spectral/THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_9.md ====
+
+KEY CT-F1 | REPLACE-PART | the definition and the theorem are told apart: the statement for all forms together is a theorem | relay data/b807_closing.txt and data/b808_closing.txt ; the statements read at SIDE-explicit-formula v0.60 (b969d759) ; Schema/ZQ/Family.lean :152 unaltered ; Schema/ZQ/EF/FamStatement.lean :43
+ANCHOR>>This statement is compiled in Lean for every such form as one definition (`FamilyBody`, and `FamilyStatement` for all forms together), and at Q = (1, 1, 6) it is a theorem (`familyBody_control`):<<ANCHOR
+NEW>>This statement is written in Lean as one definition (`FamilyBody` for one form, `FamilyStatement` for all forms together). It is a theorem for all forms together (`familyStatement_holds`), as the next paragraphs set out, and at Q = (1, 1, 6) it is the theorem of this section (`familyBody_control`):<<NEW
+
+KEY CT-F2 | REPLACE-LINE | the family: the statement is a theorem at every form, with the edge taken at the least value of the form | relay data/b807_closing.txt and data/b808_closing.txt ; the statements read at SIDE-explicit-formula v0.60 (b969d759) ; Schema/ZQ/EF/FamStatement.lean read whole at v0.60 ; Schema/ZQ/FamLead.lean :41, Schema/ZQ/FamBound.lean :32 to :39, :159, Schema/ZQ/FamThetaAll.lean :136, Schema/ZQ/EF/FamMainAll.lean :47
+ANCHOR>>**At every form x² + xy + cy² and at every form x² + cy² the statement is a theorem.**<<ANCHOR
+NEW>>**At every form the statement is a theorem.** The four clauses above are compiled at every positive definite binary form with integer coefficients (`familyStatement_holds`). No condition is put on the form: it need not be reduced or primitive. Clauses 1 to 3 hold at every form. Clause 4 holds at every form that represents 1 (`familyBody_of_represents_one`), which is where the recursion for c_Q(n) has its start. The proof is the proof at −23 with the form as a parameter. The edge of the strip belongs to the form. Let m be the least value Q takes at a pair other than the origin (`famLead`). There is a whole number n such that, at e = 3/2 + n, the terms of Z_Q(e) other than the term at m sum to less than that term (`exists_famEdge_nat`), and the strip of clause 2, the half-plane σ₁ = e of clause 4 and the explicit formula are proved at that edge. At −23, m = 1 and e = 3/2. The theta inversion is proved once for every form (`famThetaU_inversion_all`), one variable at a time, with the shift nb/(2a) that the completed square 4a·Q = (2ax + by)² + |D|y² gives. The forms with a = 1 were proved before the general case and stand as cases of it: the forms (1, 1, c), principal of discriminant 1 − 4c (`familyBody_of_a_one_b_one`), among them the control (1, 1, 6), and the forms (1, 0, c), principal of discriminant −4c (`familyBody_of_a_one_b_zero`). The explicit formula that a test of Weil's criterion uses is thereby compiled at every form that represents 1; no test at a form other than the control is made in this paper.<<NEW
+
+KEY CT-F3 | REPLACE-LINE | what the proof asks of a form: its definition and no more; the list of facts holds at every form; the step by equivalence of forms is no longer used and leaves | relay data/b807_closing.txt and data/b808_closing.txt ; the statements read at SIDE-explicit-formula v0.60 (b969d759) ; Schema/ZQ/FamShape.lean :32 read whole (eight fields) ; Schema/ZQ/EF/FamStatement.lean :31 ; Schema/ZQ/EF/FamMain.lean :237
+ANCHOR>>**What the proof asks of a form.**<<ANCHOR
+NEW>>**What the proof asks of a form.** Its definition, and no more. The continuation, the zeros, the count and the explicit formula are proved once (`familyBody_of_shape`) from a named list of facts about the form (`FamShape`): that it takes a value of at least 1 at every pair other than the origin, that its lattice sums converge, the Gaussian sum Σ exp(−t·Q(x, y)) for t > 0 and Σ r_Q(n) n^(−σ) for σ > 1, and regroup by the value of the form, and that its theta function θ(u) = Σ exp(−π u Q(x, y)) satisfies √u · θ(u) = (4/(|D|u))^(1/2) · θ(4/(|D|u)). Each fact on the list is compiled for every form, from a > 0 and D < 0 (`famShape_all`). So the analytic properties that ζ shares with the control in §1, the explicit formula apart, are properties of every lattice sum of this kind, and their proof uses no product over primes: it is one proof, and it holds alike at a form whose series is an Euler product up to its count of units, as x² + y², and at a form whose series is not, as the control. What distinguishes one form from another in this section is whether it represents 1. Where it does, the recursion for c_Q(n) starts, and clause 4 is asked and proved; where it does not, clause 4 is not asked and no explicit formula is compiled.<<NEW
+
+KEY CT-F4 | REPLACE-PART | the half-plane with no zero: the comparison at a form whose least value exceeds 1 | relay data/b807_closing.txt and data/b808_closing.txt ; the statements read at SIDE-explicit-formula v0.60 (b969d759) ; Schema/ZQ/FamBound.lean :32 to :39
+ANCHOR>>The statement for Q therefore carries the edge e of its strip and the abscissa σ₁ as quantities belonging to Q.<<ANCHOR
+NEW>>The statement for Q therefore carries the edge e of its strip and the abscissa σ₁ as quantities belonging to Q. Where the least value m of the form exceeds 1, the term at m takes the place of the term at 1: to the right of the edge it outweighs the others.<<NEW
+
+KEY CT-F5 | REPLACE-PART | the theta inversion: the general case is compiled | relay data/b807_closing.txt and data/b808_closing.txt ; the statements read at SIDE-explicit-formula v0.60 (b969d759) ; Schema/ZQ/FamThetaAll.lean :136
+ANCHOR>>The inversion Mathlib proves holds at every shift, so each case has its kernel in the library.<<ANCHOR
+NEW>>The inversion Mathlib proves holds at every shift, so each case has its kernel in the library, and the general case is compiled from it (`famThetaU_inversion_all`).<<NEW
+
+KEY CT-F6 | REPLACE-LINE | the other forms of discriminant −23: the form of Z₁ is a member at which the statement is compiled, as a control on the build | relay data/b807_closing.txt and data/b808_closing.txt ; the statements read at SIDE-explicit-formula v0.60 (b969d759) ; Schema/ZQ/EF/FamStatement.lean :47, :50, :65, :86, :94
+ANCHOR>>The other forms of discriminant −23, and the forms of the class-number-3 discriminants of Appendix A, are members of this family<<ANCHOR
+NEW>>The other forms of discriminant −23 are members of this family. At Q1 = 2x² + xy + 3y², whose series is the Z₁ of §1, the statement is compiled as a control on the build (`familyBody_control_two_one_three`). Q1 does not represent 1, since 8·Q1 = (4x + y)² + 23y² does not take the value 8, and its least value is 2, at (1, 0); so clauses 1 to 3 hold there and clause 4 is not asked. The two functions Z and Z₁, whose combinations in §1 are ζ_K and L(s, ψ), thus have their continuation, their zeros and their count from one proof. The forms of the class-number-3 discriminants of Appendix A are members in the same way, and the statement holds at each.<<NEW
+
+KEY CT-F7 | REPLACE-PART | the Correspondence row of the definition says the statement for all forms is a theorem | relay data/b807_closing.txt and data/b808_closing.txt ; the statements read at SIDE-explicit-formula v0.60 (b969d759)
+ANCHOR>>| definition | definition; a theorem at the control, at every form x² + xy + cy² and at every form x² + cy² (the rows below) |<<ANCHOR
+NEW>>| definition | definition; `FamilyStatement` is a theorem, `familyStatement_holds` (the rows below) |<<NEW
+
+KEY CT-F8 | REPLACE-PART | the row of the list of facts: its tag, its line, its eight fields | relay data/b807_closing.txt and data/b808_closing.txt ; the statements read at SIDE-explicit-formula v0.60 (b969d759) ; Schema/ZQ/FamShape.lean :32 read whole ; relay data/b808_design_points.txt (design (A))
+ANCHOR>>| SIDE-explicit-formula v0.58 | `Schema/ZQ/FamShape.lean` :28 | definition | definition: nine fields, the last that the form represents 1 |<<ANCHOR
+NEW>>| SIDE-explicit-formula v0.60 | `Schema/ZQ/FamShape.lean` :32 | definition | definition: eight fields; a ninth, that the form represents 1, stood in it from v0.57 to v0.59 and is since v0.60 the hypothesis of clause 4 alone |<<NEW
+
+KEY CT-F9 | REPLACE-PART | the row of the theorem from the list: its tag and line | relay data/b807_closing.txt and data/b808_closing.txt ; the statements read at SIDE-explicit-formula v0.60 (b969d759) ; Schema/ZQ/EF/FamMain.lean :237 read
+ANCHOR>>| SIDE-explicit-formula v0.58 | `Schema/ZQ/EF/FamMain.lean` :234 | DERIVES | derived, from `famZqFn_continuation`, `famZeros_holds`, `famCount_holds`, `famZqFn_logDeriv_of_edge` and `famZq_explicitFormula`, at an edge 3/2 + n that `exists_famEdge_nat` supplies |<<ANCHOR
+NEW>>| SIDE-explicit-formula v0.60 | `Schema/ZQ/EF/FamMain.lean` :237 | DERIVES | derived, from `famZqFn_continuation`, `famZeros_holds`, `famCount_holds`, and under the hypothesis of clause 4 `famZqFn_logDeriv_of_edge` and `famZq_explicitFormula`, at an edge 3/2 + n that `exists_famEdge_nat` supplies |<<NEW
+
+KEY CT-F10 | REPLACE-PART | the row of the list at x² + xy + cy²: its tag and line | relay data/b807_closing.txt and data/b808_closing.txt ; the statements read at SIDE-explicit-formula v0.60 (b969d759) ; Schema/ZQ/FamShape.lean :53
+ANCHOR>>| SIDE-explicit-formula v0.58 | `Schema/ZQ/FamShape.lean` :51 |<<ANCHOR
+NEW>>| SIDE-explicit-formula v0.60 | `Schema/ZQ/FamShape.lean` :53 |<<NEW
+
+KEY CT-F11 | REPLACE-PART | the row of the theorem at x² + xy + cy²: its tag and line | relay data/b807_closing.txt and data/b808_closing.txt ; the statements read at SIDE-explicit-formula v0.60 (b969d759) ; Schema/ZQ/EF/FamMain.lean :248
+ANCHOR>>| SIDE-explicit-formula v0.58 | `Schema/ZQ/EF/FamMain.lean` :245 |<<ANCHOR
+NEW>>| SIDE-explicit-formula v0.60 | `Schema/ZQ/EF/FamMain.lean` :248 |<<NEW
+
+KEY CT-F12 | REPLACE-PART | the row of the list at x² + cy²: its tag and line | relay data/b807_closing.txt and data/b808_closing.txt ; the statements read at SIDE-explicit-formula v0.60 (b969d759) ; Schema/ZQ/EF/FamMainB0.lean :32
+ANCHOR>>| SIDE-explicit-formula v0.58 | `Schema/ZQ/EF/FamMainB0.lean` :30 |<<ANCHOR
+NEW>>| SIDE-explicit-formula v0.60 | `Schema/ZQ/EF/FamMainB0.lean` :32 |<<NEW
+
+KEY CT-F13 | REPLACE-PART | the row of the theorem at x² + cy²: its tag and line | relay data/b807_closing.txt and data/b808_closing.txt ; the statements read at SIDE-explicit-formula v0.60 (b969d759) ; Schema/ZQ/EF/FamMainB0.lean :44
+ANCHOR>>| SIDE-explicit-formula v0.58 | `Schema/ZQ/EF/FamMainB0.lean` :43 |<<ANCHOR
+NEW>>| SIDE-explicit-formula v0.60 | `Schema/ZQ/EF/FamMainB0.lean` :44 |<<NEW
+
+KEY CT-F14 | INSERT-AFTER | nine Correspondence rows: the statement at every form, what it is proved from, and its two controls on the build | relay data/b807_closing.txt and data/b808_closing.txt ; the statements read at SIDE-explicit-formula v0.60 (b969d759) ; Schema/ZQ/EF/FamStatement.lean read whole at v0.60 ; Schema/ZQ/EF/FamMainAll.lean :35, :47, :71 ; Schema/ZQ/FamThetaAll.lean :136 ; Schema/ZQ/FamLead.lean :41 ; Schema/ZQ/FamBound.lean :39, :159 ; relay data/b807_axiom_prints.txt and data/b808_axiom_prints.txt
+ANCHOR>>| §6 | the statement holds at every form x² + cy², c ≥ 1 |<<ANCHOR
+NEW>>| §6 | the theta inversion at every form | `Schema.ZQFamily.famThetaU_inversion_all` | SIDE-explicit-formula v0.60 | `Schema/ZQ/FamThetaAll.lean` :136 | DERIVES | derived; one variable at a time, at the shift nb/(2a) |
+| §6 | the list of facts holds at every form | `Schema.ZQFamily.famShape_all` | SIDE-explicit-formula v0.60 | `Schema/ZQ/EF/FamStatement.lean` :31 | DERIVES | derived; its lattice facts are the statements of `Schema/ZQ/FamLatticeAll.lean` |
+| §6 | the least value of a form off the origin, and that the form takes it | `Schema.ZQFamily.famLead`; `famLead_spec` | SIDE-explicit-formula v0.60 | `Schema/ZQ/FamLead.lean` :41, :43 | definition; DERIVES | definition; derived; the definition is not in the print list of the build at v0.60, and the statement beside it is |
+| §6 | an edge of a form; one exists at some 3/2 + n | `Schema.ZQFamily.FamEdge`; `exists_famEdge_nat` | SIDE-explicit-formula v0.60 | `Schema/ZQ/FamBound.lean` :39, :159 | definition; DERIVES | definition; derived |
+| §6 | the statement holds at every form | `Schema.ZQFamily.familyStatement_holds` | SIDE-explicit-formula v0.60 | `Schema/ZQ/EF/FamStatement.lean` :43 | DERIVES | derived, from `familyBody_of_shape` at `famShape_all` |
+| §6 | the statement, its fourth clause with it, holds at every form that represents 1 | `Schema.ZQFamily.familyBody_of_represents_one` | SIDE-explicit-formula v0.60 | `Schema/ZQ/EF/FamMainAll.lean` :47 | DERIVES | derived, from `familyBody_of_shape`; its statement is unaltered from v0.59, where it stands at :46 |
+| §6 | the statement at 2x² + xy + y², a form with a > 1 that represents 1 | `Schema.ZQFamily.familyBody_control_two_one_one` | SIDE-explicit-formula v0.60 | `Schema/ZQ/EF/FamMainAll.lean` :71 | DERIVES | derived; a control on the build |
+| §6 | 2x² + xy + 3y² does not take the value 1, and its least value is 2 | `Schema.ZQFamily.famR_formTwoOneThree_one`; `famLead_formTwoOneThree` | SIDE-explicit-formula v0.60 | `Schema/ZQ/EF/FamStatement.lean` :65, :86 | DERIVES | derived |
+| §6 | the statement at 2x² + xy + 3y², the form of Z₁ | `Schema.ZQFamily.familyBody_control_two_one_three` | SIDE-explicit-formula v0.60 | `Schema/ZQ/EF/FamStatement.lean` :94 | DERIVES | derived, from `familyStatement_holds`; a control on the build, at a form that does not represent 1 |<<NEW
+
+KEY CT-F15 | REPLACE-PART | among the statements with no Lean statement: the form Q1 is now defined in Lean as a member of the family; the class group and the identities are not | relay data/b807_closing.txt and data/b808_closing.txt ; the statements read at SIDE-explicit-formula v0.60 (b969d759) ; Schema/ZQ/EF/FamStatement.lean :47
+ANCHOR>>(relay data/b725_interference.txt :8–:9); no Lean definition |<<ANCHOR
+NEW>>(relay data/b725_interference.txt :8–:9); the form Q1 is defined in Lean as a member of the family of §6 (`formTwoOneThree`); the class group, ζ_K, L(s, ψ) and the two identities have no Lean statement |<<NEW
+
+KEY CT-F16 | REMOVE-LINE | the step by equivalence of forms is no longer used by any sentence of the paper, and its row leaves | relay data/b807_closing.txt and data/b808_closing.txt ; the statements read at SIDE-explicit-formula v0.60 (b969d759) ; key CT-F3
+ANCHOR>>| 6 | a form that represents 1 is equivalent to x² + cy² or to x² + xy + cy²<<ANCHOR
+
+KEY CT-F17 | REPLACE-LINE | the reach table | relay data/b807_closing.txt and data/b808_closing.txt ; the statements read at SIDE-explicit-formula v0.60 (b969d759)
+ANCHOR>>| the statement for every form (§6) |<<ANCHOR
+NEW>>| the statement for every form (§6) | clauses 1 to 3 of §6's statement at every positive definite binary form with integer coefficients, and the explicit formula at every such form that represents 1, as one theorem | at a form that does not represent 1 no explicit formula is stated or compiled; no zero of any form other than the control is located, and no test of the criterion is made at one |<<NEW
+
+KEY CT-R0 | REPLACE-LINE | the pin: one tag for every row of the kernel | relay data/b808_axiom_prints.txt (the prints run at the tag's commit, its axioms file not stopped) ; git rev-list -n 1 v0.60
+ANCHOR>>| SIDE-explicit-formula v0.58 | `7ef68128`<<ANCHOR
+NEW>>| SIDE-explicit-formula v0.60 | `b969d759`; the build at the tag's commit, run 49186723588; every row of that kernel, the rows of §6 among them. Earlier editions of this paper cite these rows at v0.51 and at v0.58; each file a row names is unaltered between those tags and v0.60, apart from three files of §6's family, whose rows are read at v0.60 at the lines given; each tag stands |<<NEW
+
+KEY CT-R2 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/EpsteinZQ.lean :45, read by a script at the tag
+ANCHOR>>`Q0form` | SIDE-explicit-formula v0.58 | `Schema/EpsteinZQ.lean` :45 |<<ANCHOR
+NEW>>`Q0form` | SIDE-explicit-formula v0.60 | `Schema/EpsteinZQ.lean` :45 |<<NEW
+
+KEY CT-R3 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/EpsteinZQ.lean :48, read by a script at the tag
+ANCHOR>>`four_mul_Q0form` | SIDE-explicit-formula v0.58 | `Schema/EpsteinZQ.lean` :48 |<<ANCHOR
+NEW>>`four_mul_Q0form` | SIDE-explicit-formula v0.60 | `Schema/EpsteinZQ.lean` :48 |<<NEW
+
+KEY CT-R4 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/EpsteinZQ.lean :59, read by a script at the tag
+ANCHOR>>`rQ` | SIDE-explicit-formula v0.58 | `Schema/EpsteinZQ.lean` :59 |<<ANCHOR
+NEW>>`rQ` | SIDE-explicit-formula v0.60 | `Schema/EpsteinZQ.lean` :59 |<<NEW
+
+KEY CT-R5 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/EpsteinZQ.lean :69, read by a script at the tag
+ANCHOR>>`ZQ` | SIDE-explicit-formula v0.58 | `Schema/EpsteinZQ.lean` :69 |<<ANCHOR
+NEW>>`ZQ` | SIDE-explicit-formula v0.60 | `Schema/EpsteinZQ.lean` :69 |<<NEW
+
+KEY CT-R6 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, LiCriterionBridge.lean :179, read by a script at the tag
+ANCHOR>>`li_nonneg_iff_rh` | SIDE-explicit-formula v0.58 | `LiCriterionBridge.lean` :179 |<<ANCHOR
+NEW>>`li_nonneg_iff_rh` | SIDE-explicit-formula v0.60 | `LiCriterionBridge.lean` :179 |<<NEW
+
+KEY CT-R7 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, H2Sign.lean :24, read by a script at the tag
+ANCHOR>>`B321.classK` | SIDE-explicit-formula v0.58 | `H2Sign.lean` :24 |<<ANCHOR
+NEW>>`B321.classK` | SIDE-explicit-formula v0.60 | `H2Sign.lean` :24 |<<NEW
+
+KEY CT-R8 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, H2Sign.lean :29, read by a script at the tag
+ANCHOR>>`B321.h2_sign` | SIDE-explicit-formula v0.58 | `H2Sign.lean` :29 |<<ANCHOR
+NEW>>`B321.h2_sign` | SIDE-explicit-formula v0.60 | `H2Sign.lean` :29 |<<NEW
+
+KEY CT-R9 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Seam.lean :101, read by a script at the tag
+ANCHOR>>`h2_sign_iff_rh` | SIDE-explicit-formula v0.58 | `Seam.lean` :101 |<<ANCHOR
+NEW>>`h2_sign_iff_rh` | SIDE-explicit-formula v0.60 | `Seam.lean` :101 |<<NEW
+
+KEY CT-R10 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/Wide/HalfScaleControl.lean :44, read by a script at the tag
+ANCHOR>>`zq_weil_positivity_fails` | SIDE-explicit-formula v0.58 | `Schema/Wide/HalfScaleControl.lean` :44 |<<ANCHOR
+NEW>>`zq_weil_positivity_fails` | SIDE-explicit-formula v0.60 | `Schema/Wide/HalfScaleControl.lean` :44 |<<NEW
+
+KEY CT-R11 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/Wide/PositiveControl.lean :118, read by a script at the tag
+ANCHOR>>`pc_li_nonneg` | SIDE-explicit-formula v0.58 | `Schema/Wide/PositiveControl.lean` :118 |<<ANCHOR
+NEW>>`pc_li_nonneg` | SIDE-explicit-formula v0.60 | `Schema/Wide/PositiveControl.lean` :118 |<<NEW
+
+KEY CT-R12 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/Wide/PositiveControl.lean :124, read by a script at the tag
+ANCHOR>>`pc_online` | SIDE-explicit-formula v0.58 | `Schema/Wide/PositiveControl.lean` :124 |<<ANCHOR
+NEW>>`pc_online` | SIDE-explicit-formula v0.60 | `Schema/Wide/PositiveControl.lean` :124 |<<NEW
+
+KEY CT-R13 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/ZetaBox/Box.lean :21, read by a script at the tag
+ANCHOR>>`zeta_box` | SIDE-explicit-formula v0.58 | `Schema/ZetaBox/Box.lean` :21 |<<ANCHOR
+NEW>>`zeta_box` | SIDE-explicit-formula v0.60 | `Schema/ZetaBox/Box.lean` :21 |<<NEW
+
+KEY CT-R14 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, ControlFailureExists.lean :23, read by a script at the tag
+ANCHOR>>`B321.ControlFailureExists` | SIDE-explicit-formula v0.58 | `ControlFailureExists.lean` :23 |<<ANCHOR
+NEW>>`B321.ControlFailureExists` | SIDE-explicit-formula v0.60 | `ControlFailureExists.lean` :23 |<<NEW
+
+KEY CT-R15 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Window/ArithNeg.lean :31, read by a script at the tag
+ANCHOR>>`Window.controlFailureExists` | SIDE-explicit-formula v0.58 | `Window/ArithNeg.lean` :31 |<<ANCHOR
+NEW>>`Window.controlFailureExists` | SIDE-explicit-formula v0.60 | `Window/ArithNeg.lean` :31 |<<NEW
+
+KEY CT-R16 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/ZQ/FromCoefficients.lean :57, read by a script at the tag
+ANCHOR>>`Schema.ZQ.zq_offline_from_coefficients` | SIDE-explicit-formula v0.58 | `Schema/ZQ/FromCoefficients.lean` :57 |<<ANCHOR
+NEW>>`Schema.ZQ.zq_offline_from_coefficients` | SIDE-explicit-formula v0.60 | `Schema/ZQ/FromCoefficients.lean` :57 |<<NEW
+
+KEY CT-R17 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, SupportPositivity.lean :70, read by a script at the tag
+ANCHOR>>`control_not_positiveUpto_of_le` | SIDE-explicit-formula v0.58 | `SupportPositivity.lean` :70 |<<ANCHOR
+NEW>>`control_not_positiveUpto_of_le` | SIDE-explicit-formula v0.60 | `SupportPositivity.lean` :70 |<<NEW
+
+KEY CT-R18 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Window/Spline.lean :137, read by a script at the tag
+ANCHOR>>`contDiff_splineH` | SIDE-explicit-formula v0.58 | `Window/Spline.lean` :137 |<<ANCHOR
+NEW>>`contDiff_splineH` | SIDE-explicit-formula v0.60 | `Window/Spline.lean` :137 |<<NEW
+
+KEY CT-R19 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Window/Spline.lean :144, read by a script at the tag
+ANCHOR>>`splineH_eq_zero` | SIDE-explicit-formula v0.58 | `Window/Spline.lean` :144 |<<ANCHOR
+NEW>>`splineH_eq_zero` | SIDE-explicit-formula v0.60 | `Window/Spline.lean` :144 |<<NEW
+
+KEY CT-R20 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Window/Spline.lean :194, read by a script at the tag
+ANCHOR>>`windowKOf_classK` | SIDE-explicit-formula v0.58 | `Window/Spline.lean` :194 |<<ANCHOR
+NEW>>`windowKOf_classK` | SIDE-explicit-formula v0.60 | `Window/Spline.lean` :194 |<<NEW
+
+KEY CT-R21 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Window/Spline.lean :212, read by a script at the tag
+ANCHOR>>`windowKOf_eq_zero` | SIDE-explicit-formula v0.58 | `Window/Spline.lean` :212 |<<ANCHOR
+NEW>>`windowKOf_eq_zero` | SIDE-explicit-formula v0.60 | `Window/Spline.lean` :212 |<<NEW
+
+KEY CT-R22 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Window/Instance.lean :25, read by a script at the tag
+ANCHOR>>`windowK` | SIDE-explicit-formula v0.58 | `Window/Instance.lean` :25 |<<ANCHOR
+NEW>>`windowK` | SIDE-explicit-formula v0.60 | `Window/Instance.lean` :25 |<<NEW
+
+KEY CT-R23 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Window/Instance.lean :37, read by a script at the tag
+ANCHOR>>`windowK_classK` | SIDE-explicit-formula v0.58 | `Window/Instance.lean` :37 |<<ANCHOR
+NEW>>`windowK_classK` | SIDE-explicit-formula v0.60 | `Window/Instance.lean` :37 |<<NEW
+
+KEY CT-R24 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Window/Instance.lean :40, read by a script at the tag
+ANCHOR>>`windowK_eq_zero` | SIDE-explicit-formula v0.58 | `Window/Instance.lean` :40 |<<ANCHOR
+NEW>>`windowK_eq_zero` | SIDE-explicit-formula v0.60 | `Window/Instance.lean` :40 |<<NEW
+
+KEY CT-R25 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Window/PrimeFinite.lean :54, read by a script at the tag
+ANCHOR>>`primeTermQ_cQ_eq_finite_sum` | SIDE-explicit-formula v0.58 | `Window/PrimeFinite.lean` :54 |<<ANCHOR
+NEW>>`primeTermQ_cQ_eq_finite_sum` | SIDE-explicit-formula v0.60 | `Window/PrimeFinite.lean` :54 |<<NEW
+
+KEY CT-R26 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Window/KValues.lean :83, read by a script at the tag
+ANCHOR>>`windowK_log` | SIDE-explicit-formula v0.58 | `Window/KValues.lean` :83 |<<ANCHOR
+NEW>>`windowK_log` | SIDE-explicit-formula v0.60 | `Window/KValues.lean` :83 |<<NEW
+
+KEY CT-R27 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Window/KFast.lean :444, read by a script at the tag
+ANCHOR>>`windowK_log_eq_Kt` | SIDE-explicit-formula v0.58 | `Window/KFast.lean` :444 |<<ANCHOR
+NEW>>`windowK_log_eq_Kt` | SIDE-explicit-formula v0.60 | `Window/KFast.lean` :444 |<<NEW
+
+KEY CT-R28 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Window/CQValues.lean :240, read by a script at the tag
+ANCHOR>>`cQ_eq_comb` | SIDE-explicit-formula v0.58 | `Window/CQValues.lean` :240 |<<ANCHOR
+NEW>>`cQ_eq_comb` | SIDE-explicit-formula v0.60 | `Window/CQValues.lean` :240 |<<NEW
+
+KEY CT-R29 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Window/PoleSum.lean :44, read by a script at the tag
+ANCHOR>>`poleTerm_windowK_intH` | SIDE-explicit-formula v0.58 | `Window/PoleSum.lean` :44 |<<ANCHOR
+NEW>>`poleTerm_windowK_intH` | SIDE-explicit-formula v0.60 | `Window/PoleSum.lean` :44 |<<NEW
+
+KEY CT-R30 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Window/PoleComb.lean :55, read by a script at the tag
+ANCHOR>>`poleSum_comb` | SIDE-explicit-formula v0.58 | `Window/PoleComb.lean` :55 |<<ANCHOR
+NEW>>`poleSum_comb` | SIDE-explicit-formula v0.60 | `Window/PoleComb.lean` :55 |<<NEW
+
+KEY CT-R31 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, GaussArchQSteps.lean :630, read by a script at the tag
+ANCHOR>>`gaussArchQ` | SIDE-explicit-formula v0.58 | `GaussArchQSteps.lean` :630 |<<ANCHOR
+NEW>>`gaussArchQ` | SIDE-explicit-formula v0.60 | `GaussArchQSteps.lean` :630 |<<NEW
+
+KEY CT-R32 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Window/Arch.lean :24, read by a script at the tag
+ANCHOR>>`archTermQ_windowK` | SIDE-explicit-formula v0.58 | `Window/Arch.lean` :24 |<<ANCHOR
+NEW>>`archTermQ_windowK` | SIDE-explicit-formula v0.60 | `Window/Arch.lean` :24 |<<NEW
+
+KEY CT-R33 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Window/Arch.lean :66, read by a script at the tag
+ANCHOR>>`windowK_zero` | SIDE-explicit-formula v0.58 | `Window/Arch.lean` :66 |<<ANCHOR
+NEW>>`windowK_zero` | SIDE-explicit-formula v0.60 | `Window/Arch.lean` :66 |<<NEW
+
+KEY CT-R34 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Window/ArchComb.lean :26, read by a script at the tag
+ANCHOR>>`archJ_comb` | SIDE-explicit-formula v0.58 | `Window/ArchComb.lean` :26 |<<ANCHOR
+NEW>>`archJ_comb` | SIDE-explicit-formula v0.60 | `Window/ArchComb.lean` :26 |<<NEW
+
+KEY CT-R35 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Window/ArithComb.lean :104, read by a script at the tag
+ANCHOR>>`arith_eq_comb` | SIDE-explicit-formula v0.58 | `Window/ArithComb.lean` :104 |<<ANCHOR
+NEW>>`arith_eq_comb` | SIDE-explicit-formula v0.60 | `Window/ArithComb.lean` :104 |<<NEW
+
+KEY CT-R36 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Window/LogNat.lean :18, read by a script at the tag
+ANCHOR>>`logNat_bounds` | SIDE-explicit-formula v0.58 | `Window/LogNat.lean` :18 |<<ANCHOR
+NEW>>`logNat_bounds` | SIDE-explicit-formula v0.60 | `Window/LogNat.lean` :18 |<<NEW
+
+KEY CT-R37 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Window/LogConst.lean :18, read by a script at the tag
+ANCHOR>>`logPrime_bounds` | SIDE-explicit-formula v0.58 | `Window/LogConst.lean` :18 |<<ANCHOR
+NEW>>`logPrime_bounds` | SIDE-explicit-formula v0.60 | `Window/LogConst.lean` :18 |<<NEW
+
+KEY CT-R38 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Window/LogConst.lean :42, read by a script at the tag
+ANCHOR>>`gamma_bounds` | SIDE-explicit-formula v0.58 | `Window/LogConst.lean` :42 |<<ANCHOR
+NEW>>`gamma_bounds` | SIDE-explicit-formula v0.60 | `Window/LogConst.lean` :42 |<<NEW
+
+KEY CT-R39 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Window/LogConst.lean :83, read by a script at the tag
+ANCHOR>>`logPi_bounds` | SIDE-explicit-formula v0.58 | `Window/LogConst.lean` :83 |<<ANCHOR
+NEW>>`logPi_bounds` | SIDE-explicit-formula v0.60 | `Window/LogConst.lean` :83 |<<NEW
+
+KEY CT-R40 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Window/ArithJoin.lean :188, read by a script at the tag
+ANCHOR>>`arith_num` | SIDE-explicit-formula v0.58 | `Window/ArithJoin.lean` :188 |<<ANCHOR
+NEW>>`arith_num` | SIDE-explicit-formula v0.60 | `Window/ArithJoin.lean` :188 |<<NEW
+
+KEY CT-R41 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Window/ArithNeg.lean :21, read by a script at the tag
+ANCHOR>>`window_arith_neg` | SIDE-explicit-formula v0.58 | `Window/ArithNeg.lean` :21 |<<ANCHOR
+NEW>>`window_arith_neg` | SIDE-explicit-formula v0.60 | `Window/ArithNeg.lean` :21 |<<NEW
+
+KEY CT-R42 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/ZQ/OffZero/SP4.lean :32, read by a script at the tag
+ANCHOR>>`zq_offline_zero` | SIDE-explicit-formula v0.58 | `Schema/ZQ/OffZero/SP4.lean` :32 |<<ANCHOR
+NEW>>`zq_offline_zero` | SIDE-explicit-formula v0.60 | `Schema/ZQ/OffZero/SP4.lean` :32 |<<NEW
+
+KEY CT-R43 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/ZQ/OffZero/Located.lean :25, read by a script at the tag
+ANCHOR>>`zq_offline_zero_located` | SIDE-explicit-formula v0.58 | `Schema/ZQ/OffZero/Located.lean` :25 |<<ANCHOR
+NEW>>`zq_offline_zero_located` | SIDE-explicit-formula v0.60 | `Schema/ZQ/OffZero/Located.lean` :25 |<<NEW
+
+KEY CT-R44 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/ZQ/OffZero/MinModulus.lean :23, read by a script at the tag
+ANCHOR>>`min_modulus_zero` | SIDE-explicit-formula v0.58 | `Schema/ZQ/OffZero/MinModulus.lean` :23 |<<ANCHOR
+NEW>>`min_modulus_zero` | SIDE-explicit-formula v0.60 | `Schema/ZQ/OffZero/MinModulus.lean` :23 |<<NEW
+
+KEY CT-R45 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/ZQ/OffZero/Centre.lean :247, read by a script at the tag
+ANCHOR>>`lamM_centre_encl` | SIDE-explicit-formula v0.58 | `Schema/ZQ/OffZero/Centre.lean` :247 |<<ANCHOR
+NEW>>`lamM_centre_encl` | SIDE-explicit-formula v0.60 | `Schema/ZQ/OffZero/Centre.lean` :247 |<<NEW
+
+KEY CT-R46 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/ZQ/OffZero/Frontier.lean :140, read by a script at the tag
+ANCHOR>>`lamF_frontier_ge` | SIDE-explicit-formula v0.58 | `Schema/ZQ/OffZero/Frontier.lean` :140 |<<ANCHOR
+NEW>>`lamF_frontier_ge` | SIDE-explicit-formula v0.60 | `Schema/ZQ/OffZero/Frontier.lean` :140 |<<NEW
+
+KEY CT-R47 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/Wide/HalfScale.lean :277, read by a script at the tag
+ANCHOR>>`Wide.wide_detector` | SIDE-explicit-formula v0.58 | `Schema/Wide/HalfScale.lean` :277 |<<ANCHOR
+NEW>>`Wide.wide_detector` | SIDE-explicit-formula v0.60 | `Schema/Wide/HalfScale.lean` :277 |<<NEW
+
+KEY CT-R48 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/Detector.lean :99, read by a script at the tag
+ANCHOR>>`detector` | SIDE-explicit-formula v0.58 | `Schema/Detector.lean` :99 |<<ANCHOR
+NEW>>`detector` | SIDE-explicit-formula v0.60 | `Schema/Detector.lean` :99 |<<NEW
+
+KEY CT-R49 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/Wide/HalfScale.lean :167, read by a script at the tag
+ANCHOR>>`Wide.half_count` | SIDE-explicit-formula v0.58 | `Schema/Wide/HalfScale.lean` :167 |<<ANCHOR
+NEW>>`Wide.half_count` | SIDE-explicit-formula v0.60 | `Schema/Wide/HalfScale.lean` :167 |<<NEW
+
+KEY CT-R50 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/Wide/HalfScale.lean :255, read by a script at the tag
+ANCHOR>>`Wide.dil_classK` | SIDE-explicit-formula v0.58 | `Schema/Wide/HalfScale.lean` :255 |<<ANCHOR
+NEW>>`Wide.dil_classK` | SIDE-explicit-formula v0.60 | `Schema/Wide/HalfScale.lean` :255 |<<NEW
+
+KEY CT-R51 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/Wide/HalfScale.lean :263, read by a script at the tag
+ANCHOR>>`Wide.halfConfig_sum` | SIDE-explicit-formula v0.58 | `Schema/Wide/HalfScale.lean` :263 |<<ANCHOR
+NEW>>`Wide.halfConfig_sum` | SIDE-explicit-formula v0.60 | `Schema/Wide/HalfScale.lean` :263 |<<NEW
+
+KEY CT-R52 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/Wide/HalfScaleControl.lean :26, read by a script at the tag
+ANCHOR>>`zq_arith_side_re_neg` | SIDE-explicit-formula v0.58 | `Schema/Wide/HalfScaleControl.lean` :26 |<<ANCHOR
+NEW>>`zq_arith_side_re_neg` | SIDE-explicit-formula v0.60 | `Schema/Wide/HalfScaleControl.lean` :26 |<<NEW
+
+KEY CT-R53 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/ZQ/OffZero/SP4.lean :36, read by a script at the tag
+ANCHOR>>`zq_li_nonneg_fails` | SIDE-explicit-formula v0.58 | `Schema/ZQ/OffZero/SP4.lean` :36 |<<ANCHOR
+NEW>>`zq_li_nonneg_fails` | SIDE-explicit-formula v0.60 | `Schema/ZQ/OffZero/SP4.lean` :36 |<<NEW
+
+KEY CT-R54 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/ZQ/LogDeriv.lean :56, read by a script at the tag
+ANCHOR>>`rQ_one` | SIDE-explicit-formula v0.58 | `Schema/ZQ/LogDeriv.lean` :56 |<<ANCHOR
+NEW>>`rQ_one` | SIDE-explicit-formula v0.60 | `Schema/ZQ/LogDeriv.lean` :56 |<<NEW
+
+KEY CT-R55 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/ZQ/Mechanism/NoEuler.lean :81, read by a script at the tag
+ANCHOR>>`rQ_two` | SIDE-explicit-formula v0.58 | `Schema/ZQ/Mechanism/NoEuler.lean` :81 |<<ANCHOR
+NEW>>`rQ_two` | SIDE-explicit-formula v0.60 | `Schema/ZQ/Mechanism/NoEuler.lean` :81 |<<NEW
+
+KEY CT-R56 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/ZQ/Mechanism/NoEuler.lean :85, read by a script at the tag
+ANCHOR>>`rQ_three` | SIDE-explicit-formula v0.58 | `Schema/ZQ/Mechanism/NoEuler.lean` :85 |<<ANCHOR
+NEW>>`rQ_three` | SIDE-explicit-formula v0.60 | `Schema/ZQ/Mechanism/NoEuler.lean` :85 |<<NEW
+
+KEY CT-R57 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/ZQ/Mechanism/NoEuler.lean :89, read by a script at the tag
+ANCHOR>>`rQ_six` | SIDE-explicit-formula v0.58 | `Schema/ZQ/Mechanism/NoEuler.lean` :89 |<<ANCHOR
+NEW>>`rQ_six` | SIDE-explicit-formula v0.60 | `Schema/ZQ/Mechanism/NoEuler.lean` :89 |<<NEW
+
+KEY CT-R58 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/ZQ/Mechanism/NoEuler.lean :99, read by a script at the tag
+ANCHOR>>`zq_coeff_not_multiplicative` | SIDE-explicit-formula v0.58 | `Schema/ZQ/Mechanism/NoEuler.lean` :99 |<<ANCHOR
+NEW>>`zq_coeff_not_multiplicative` | SIDE-explicit-formula v0.60 | `Schema/ZQ/Mechanism/NoEuler.lean` :99 |<<NEW
+
+KEY CT-R59 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/ZQ/Mechanism/NoEuler.lean :112, read by a script at the tag
+ANCHOR>>`zeta_isMultiplicative_control` | SIDE-explicit-formula v0.58 | `Schema/ZQ/Mechanism/NoEuler.lean` :112 |<<ANCHOR
+NEW>>`zeta_isMultiplicative_control` | SIDE-explicit-formula v0.60 | `Schema/ZQ/Mechanism/NoEuler.lean` :112 |<<NEW
+
+KEY CT-R60 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/ZQ/MultLogDeriv.lean :350, read by a script at the tag
+ANCHOR>>`MultLogDeriv.lc_eq_zero_iff_mul` | SIDE-explicit-formula v0.58 | `Schema/ZQ/MultLogDeriv.lean` :350 |<<ANCHOR
+NEW>>`MultLogDeriv.lc_eq_zero_iff_mul` | SIDE-explicit-formula v0.60 | `Schema/ZQ/MultLogDeriv.lean` :350 |<<NEW
+
+KEY CT-R61 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/ZQ/MultLogDeriv.lean :216, read by a script at the tag
+ANCHOR>>`MultLogDeriv.rQ_half_not_multiplicative_of_lc` | SIDE-explicit-formula v0.58 | `Schema/ZQ/MultLogDeriv.lean` :216 |<<ANCHOR
+NEW>>`MultLogDeriv.rQ_half_not_multiplicative_of_lc` | SIDE-explicit-formula v0.60 | `Schema/ZQ/MultLogDeriv.lean` :216 |<<NEW
+
+KEY CT-R62 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/ZQ/LogDeriv.lean :71, read by a script at the tag
+ANCHOR>>`cQ_eq` | SIDE-explicit-formula v0.58 | `Schema/ZQ/LogDeriv.lean` :71 |<<ANCHOR
+NEW>>`cQ_eq` | SIDE-explicit-formula v0.60 | `Schema/ZQ/LogDeriv.lean` :71 |<<NEW
+
+KEY CT-R63 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/ZQ/Mechanism/CoeffSign.lean :240, read by a script at the tag
+ANCHOR>>`cQ_four` | SIDE-explicit-formula v0.58 | `Schema/ZQ/Mechanism/CoeffSign.lean` :240 |<<ANCHOR
+NEW>>`cQ_four` | SIDE-explicit-formula v0.60 | `Schema/ZQ/Mechanism/CoeffSign.lean` :240 |<<NEW
+
+KEY CT-R64 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/ZQ/Mechanism/CoeffSign.lean :247, read by a script at the tag
+ANCHOR>>`cQ_six` | SIDE-explicit-formula v0.58 | `Schema/ZQ/Mechanism/CoeffSign.lean` :247 |<<ANCHOR
+NEW>>`cQ_six` | SIDE-explicit-formula v0.60 | `Schema/ZQ/Mechanism/CoeffSign.lean` :247 |<<NEW
+
+KEY CT-R65 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/ZQ/Mechanism/CoeffSign.lean :253, read by a script at the tag
+ANCHOR>>`cQ_eight` | SIDE-explicit-formula v0.58 | `Schema/ZQ/Mechanism/CoeffSign.lean` :253 |<<ANCHOR
+NEW>>`cQ_eight` | SIDE-explicit-formula v0.60 | `Schema/ZQ/Mechanism/CoeffSign.lean` :253 |<<NEW
+
+KEY CT-R66 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/ZQ/Mechanism/CoeffSign.lean :259, read by a script at the tag
+ANCHOR>>`cQ_twelve` | SIDE-explicit-formula v0.58 | `Schema/ZQ/Mechanism/CoeffSign.lean` :259 |<<ANCHOR
+NEW>>`cQ_twelve` | SIDE-explicit-formula v0.60 | `Schema/ZQ/Mechanism/CoeffSign.lean` :259 |<<NEW
+
+KEY CT-R67 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/ZQ/Mechanism/CoeffSign.lean :266, read by a script at the tag
+ANCHOR>>`cQ_sixteen` | SIDE-explicit-formula v0.58 | `Schema/ZQ/Mechanism/CoeffSign.lean` :266 |<<ANCHOR
+NEW>>`cQ_sixteen` | SIDE-explicit-formula v0.60 | `Schema/ZQ/Mechanism/CoeffSign.lean` :266 |<<NEW
+
+KEY CT-R68 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/ZQ/Mechanism/CoeffSign.lean :272, read by a script at the tag
+ANCHOR>>`cQ_twenty_four` | SIDE-explicit-formula v0.58 | `Schema/ZQ/Mechanism/CoeffSign.lean` :272 |<<ANCHOR
+NEW>>`cQ_twenty_four` | SIDE-explicit-formula v0.60 | `Schema/ZQ/Mechanism/CoeffSign.lean` :272 |<<NEW
+
+KEY CT-R69 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/ZQ/Mechanism/CoeffSign.lean :281, read by a script at the tag
+ANCHOR>>`cQ_forty_eight` | SIDE-explicit-formula v0.58 | `Schema/ZQ/Mechanism/CoeffSign.lean` :281 |<<ANCHOR
+NEW>>`cQ_forty_eight` | SIDE-explicit-formula v0.60 | `Schema/ZQ/Mechanism/CoeffSign.lean` :281 |<<NEW
+
+KEY CT-R70 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/ZQ/Mechanism/CoeffSign.lean :291, read by a script at the tag
+ANCHOR>>`cQ_not_nonneg` | SIDE-explicit-formula v0.58 | `Schema/ZQ/Mechanism/CoeffSign.lean` :291 |<<ANCHOR
+NEW>>`cQ_not_nonneg` | SIDE-explicit-formula v0.60 | `Schema/ZQ/Mechanism/CoeffSign.lean` :291 |<<NEW
+
+KEY CT-R71 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Window/CQLeast.lean :30, read by a script at the tag
+ANCHOR>>`Window.cQ_least_negative` | SIDE-explicit-formula v0.58 | `Window/CQLeast.lean` :30 |<<ANCHOR
+NEW>>`Window.cQ_least_negative` | SIDE-explicit-formula v0.60 | `Window/CQLeast.lean` :30 |<<NEW
+
+KEY CT-R72 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/ZQ/Mechanism/CoeffSign.lean :301, read by a script at the tag
+ANCHOR>>`vonMangoldt_nonneg_control` | SIDE-explicit-formula v0.58 | `Schema/ZQ/Mechanism/CoeffSign.lean` :301 |<<ANCHOR
+NEW>>`vonMangoldt_nonneg_control` | SIDE-explicit-formula v0.60 | `Schema/ZQ/Mechanism/CoeffSign.lean` :301 |<<NEW
+
+KEY CT-R73 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/Field23.lean :77, read by a script at the tag
+ANCHOR>>`Field23.field23_instance` | SIDE-explicit-formula v0.58 | `Schema/Field23.lean` :77 |<<ANCHOR
+NEW>>`Field23.field23_instance` | SIDE-explicit-formula v0.60 | `Schema/Field23.lean` :77 |<<NEW
+
+KEY CT-R74 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/Field23.lean :111, read by a script at the tag
+ANCHOR>>`Field23.field23_beside_control` | SIDE-explicit-formula v0.58 | `Schema/Field23.lean` :111 |<<ANCHOR
+NEW>>`Field23.field23_beside_control` | SIDE-explicit-formula v0.60 | `Schema/Field23.lean` :111 |<<NEW
+
+KEY CT-R75 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, C2Theorem.lean :76, read by a script at the tag
+ANCHOR>>`C2Walk.c2_least_negative` | SIDE-explicit-formula v0.58 | `C2Theorem.lean` :76 |<<ANCHOR
+NEW>>`C2Walk.c2_least_negative` | SIDE-explicit-formula v0.60 | `C2Theorem.lean` :76 |<<NEW
+
+KEY CT-R76 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/ZQ/Continuation.lean :221, read by a script at the tag
+ANCHOR>>`zq_continuation` | SIDE-explicit-formula v0.58 | `Schema/ZQ/Continuation.lean` :221 |<<ANCHOR
+NEW>>`zq_continuation` | SIDE-explicit-formula v0.60 | `Schema/ZQ/Continuation.lean` :221 |<<NEW
+
+KEY CT-R77 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/ZQ/Zeros.lean :329, read by a script at the tag
+ANCHOR>>`zq_zeros` | SIDE-explicit-formula v0.58 | `Schema/ZQ/Zeros.lean` :329 |<<ANCHOR
+NEW>>`zq_zeros` | SIDE-explicit-formula v0.60 | `Schema/ZQ/Zeros.lean` :329 |<<NEW
+
+KEY CT-R78 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/ZQ/LogDeriv.lean :396, read by a script at the tag
+ANCHOR>>`zq_logDeriv` | SIDE-explicit-formula v0.58 | `Schema/ZQ/LogDeriv.lean` :396 |<<ANCHOR
+NEW>>`zq_logDeriv` | SIDE-explicit-formula v0.60 | `Schema/ZQ/LogDeriv.lean` :396 |<<NEW
+
+KEY CT-R79 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/ZQ/EF/Main.lean :25, read by a script at the tag
+ANCHOR>>`zq_explicitFormula` | SIDE-explicit-formula v0.58 | `Schema/ZQ/EF/Main.lean` :25 |<<ANCHOR
+NEW>>`zq_explicitFormula` | SIDE-explicit-formula v0.60 | `Schema/ZQ/EF/Main.lean` :25 |<<NEW
+
+KEY CT-R80 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/ZQ/Count.lean :338, read by a script at the tag
+ANCHOR>>`zq_count_holds` | SIDE-explicit-formula v0.58 | `Schema/ZQ/Count.lean` :338 |<<ANCHOR
+NEW>>`zq_count_holds` | SIDE-explicit-formula v0.60 | `Schema/ZQ/Count.lean` :338 |<<NEW
+
+KEY CT-R81 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/ZQ/EF/Main.lean :190, read by a script at the tag
+ANCHOR>>`zq_premises` | SIDE-explicit-formula v0.58 | `Schema/ZQ/EF/Main.lean` :190 |<<ANCHOR
+NEW>>`zq_premises` | SIDE-explicit-formula v0.60 | `Schema/ZQ/EF/Main.lean` :190 |<<NEW
+
+KEY CT-R82 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/ZQ/EF/Main.lean :194, read by a script at the tag
+ANCHOR>>`zq_count_instance` | SIDE-explicit-formula v0.58 | `Schema/ZQ/EF/Main.lean` :194 |<<ANCHOR
+NEW>>`zq_count_instance` | SIDE-explicit-formula v0.60 | `Schema/ZQ/EF/Main.lean` :194 |<<NEW
+
+KEY CT-R83 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/ZQ/EF/Main.lean :198, read by a script at the tag
+ANCHOR>>`zq_explicit_formula_instance` | SIDE-explicit-formula v0.58 | `Schema/ZQ/EF/Main.lean` :198 |<<ANCHOR
+NEW>>`zq_explicit_formula_instance` | SIDE-explicit-formula v0.60 | `Schema/ZQ/EF/Main.lean` :198 |<<NEW
+
+KEY CT-R84 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/ZQ/EF/Main.lean :205, read by a script at the tag
+ANCHOR>>`zq_li_nonneg_imp_online_instance` | SIDE-explicit-formula v0.58 | `Schema/ZQ/EF/Main.lean` :205 |<<ANCHOR
+NEW>>`zq_li_nonneg_imp_online_instance` | SIDE-explicit-formula v0.60 | `Schema/ZQ/EF/Main.lean` :205 |<<NEW
+
+KEY CT-R85 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/ZQ/Family.lean :37, :58, :62, read by a script at the tag
+ANCHOR>>`Schema.ZQFamily.BinForm`; `famR`; `famZ` | SIDE-explicit-formula v0.58 | `Schema/ZQ/Family.lean` :37, :58, :62 |<<ANCHOR
+NEW>>`Schema.ZQFamily.BinForm`; `famR`; `famZ` | SIDE-explicit-formula v0.60 | `Schema/ZQ/Family.lean` :37, :58, :62 |<<NEW
+
+KEY CT-R86 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/ZQ/Family.lean :144, :152, read by a script at the tag
+ANCHOR>>`Schema.ZQFamily.FamilyBody`; `FamilyStatement` | SIDE-explicit-formula v0.58 | `Schema/ZQ/Family.lean` :144, :152 |<<ANCHOR
+NEW>>`Schema.ZQFamily.FamilyBody`; `FamilyStatement` | SIDE-explicit-formula v0.60 | `Schema/ZQ/Family.lean` :144, :152 |<<NEW
+
+KEY CT-R87 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/ZQ/Family.lean :170, read by a script at the tag
+ANCHOR>>`Schema.ZQFamily.famR_control` | SIDE-explicit-formula v0.58 | `Schema/ZQ/Family.lean` :170 |<<ANCHOR
+NEW>>`Schema.ZQFamily.famR_control` | SIDE-explicit-formula v0.60 | `Schema/ZQ/Family.lean` :170 |<<NEW
+
+KEY CT-R88 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/ZQ/Family.lean :214, read by a script at the tag
+ANCHOR>>`Schema.ZQFamily.familyBody_control` | SIDE-explicit-formula v0.58 | `Schema/ZQ/Family.lean` :214 |<<ANCHOR
+NEW>>`Schema.ZQFamily.familyBody_control` | SIDE-explicit-formula v0.60 | `Schema/ZQ/Family.lean` :214 |<<NEW
+
+KEY CT-R89 | REPLACE-PART | the re-pin: the row reads the same at v0.60, its file unaltered since v0.58 and its name at its line | SIDE-explicit-formula v0.60, Schema/Wide/StripFree.lean :157, read by a script at the tag
+ANCHOR>>`Wide.li_nonneg_cfg_imp_online_ne_zero` | SIDE-explicit-formula v0.58 | `Schema/Wide/StripFree.lean` :157 |<<ANCHOR
+NEW>>`Wide.li_nonneg_cfg_imp_online_ne_zero` | SIDE-explicit-formula v0.60 | `Schema/Wide/StripFree.lean` :157 |<<NEW
+
+KEY CT-R90 | REPLACE-PART | the re-pin: the cell that names the build whose print holds the axioms | print_targets.txt at v0.60 :2224, :2225, :2242 ; relay data/b808_axiom_prints.txt (the axioms file of run 49186723588, 2640 names, not stopped) ; (R419)(4)(c) has the seat read the three lines of the axioms file before this key is applied
+ANCHOR>>`H2Sign.lean` :24 | definition | definition; its axioms are in the print of the build at v0.58<<ANCHOR
+NEW>>`H2Sign.lean` :24 | definition | definition; its axioms are in the print of the build at v0.60<<NEW
+
+KEY CT-R91 | REPLACE-PART | the re-pin: the cell that names the build whose print holds the axioms | print_targets.txt at v0.60 :2224, :2225, :2242 ; relay data/b808_axiom_prints.txt (the axioms file of run 49186723588, 2640 names, not stopped) ; (R419)(4)(c) has the seat read the three lines of the axioms file before this key is applied
+ANCHOR>>`H2Sign.lean` :29 | definition | definition; its axioms are in the print of the build at v0.58<<ANCHOR
+NEW>>`H2Sign.lean` :29 | definition | definition; its axioms are in the print of the build at v0.60<<NEW
+
+KEY CT-R92 | REPLACE-PART | the re-pin: the cell that names the build whose print holds the axioms | print_targets.txt at v0.60 :2224, :2225, :2242 ; relay data/b808_axiom_prints.txt (the axioms file of run 49186723588, 2640 names, not stopped) ; (R419)(4)(c) has the seat read the three lines of the axioms file before this key is applied
+ANCHOR>>`Window/Instance.lean` :25 | definition | definition; its axioms are in the print of the build at v0.58<<ANCHOR
+NEW>>`Window/Instance.lean` :25 | definition | definition; its axioms are in the print of the build at v0.60<<NEW
+
+KEY CT-V1 | REPLACE-PART | version | navigator 2026-12-14
+ANCHOR>>v1.9, 2026-12-13<<ANCHOR
+NEW>>v1.10, 2026-12-14<<NEW
+
+==== day1/A_Place_to_Stand_v7_8.md ====
+
+KEY BK-C1 | REPLACE-PART | row T9: the claim names what the count is | Exhaustive Enumeration v3.5, Correspondence row M5 ; relay data/b806_closing.txt, its reading for the next editions
+ANCHOR>>| T9 | The count, the per-class conditions and Ostrowski's theorem, as one conjunction |<<ANCHOR
+NEW>>| T9 | The seven classes as a defined type with its size, the per-class conditions and Ostrowski's theorem, as one conjunction |<<NEW
+
+KEY BK-C2 | REPLACE-PART | row T9: its grade | Exhaustive Enumeration v3.5, Correspondence row M5 ; relay data/b806_closing.txt, its reading for the next editions
+ANCHOR>>| DERIVES for what it states, with T8's grades for its middle part |<<ANCHOR
+NEW>>| DERIVES for what it states; its count is the size of a type with seven constructors, by `decide`, and NOT THE CLAIM that the classes number seven; T8's grades for its middle part |<<NEW
+
+KEY BK-C3 | REPLACE-PART | the body sentence beside the row, in §25.3 | Exhaustive Enumeration v3.5, Correspondence row M5 ; relay data/b806_closing.txt, its reading for the next editions
+ANCHOR>>The count, the per-class conditions and Ostrowski's theorem are compiled together as one conjunction (`structural_exhaustiveness_proved`).<<ANCHOR
+NEW>>The size of the type of classes, the per-class conditions and Ostrowski's theorem are compiled together as one conjunction (`structural_exhaustiveness_proved`). The size is seven because the type is defined with seven constructors; that the classes of the catalogue number seven is the monograph's argument and is not what Lean checks.<<NEW
+
+KEY BK-V1 | REPLACE-PART | version | navigator 2026-12-14
+ANCHOR>>**v7.8, 2026-12-13**<<ANCHOR
+NEW>>**v7.9, 2026-12-14**<<NEW
+
+KEY BK-V2 | REPLACE-PART | version | navigator 2026-12-14
+ANCHOR>>*v7.8, 2026-12-13*<<ANCHOR
+NEW>>*v7.9, 2026-12-14*<<NEW
+
+==== phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE_v1_11.md ====
+
+KEY PA-C1 | REPLACE-PART | row R9: the claim names what the count is | Exhaustive Enumeration v3.5, Correspondence row M5 ; relay data/b806_closing.txt, its reading for the next editions
+ANCHOR>>| R9 | the count, the per-class conditions and Ostrowski's theorem, as one conjunction |<<ANCHOR
+NEW>>| R9 | the seven classes as a defined type with its size, the per-class conditions and Ostrowski's theorem, as one conjunction |<<NEW
+
+KEY PA-C2 | REPLACE-PART | row R9: its grade | Exhaustive Enumeration v3.5, Correspondence row M5 ; relay data/b806_closing.txt, its reading for the next editions
+ANCHOR>>| DERIVES for what it states, with R10's grades for its middle part |<<ANCHOR
+NEW>>| DERIVES for what it states; its count is the size of a type with seven constructors, by `decide`, and NOT THE CLAIM that the classes number seven; R10's grades for its middle part |<<NEW
+
+KEY PA-V1 | REPLACE-PART | version | navigator 2026-12-14
+ANCHOR>>v1.11, 2026-12-13<<ANCHOR
+NEW>>v1.12, 2026-12-14<<NEW
