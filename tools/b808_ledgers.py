@@ -96,7 +96,7 @@ def compose(otext, sent):
     return (otext + ' The outcome, in the words of (R418)\'s [T](8): "%s" The four groups, each COMPILED in SIDE-explicit-formula with no sorry and each dispatched and read before the next: %s. '
             'Design (A): the field that the form represents 1 left the bundle FamShape, whose eight fields hold at every form (famShape_all); the fourth clause\'s files take the hypothesis r(1) /= 0 from FamilyBody\'s own antecedent. '
             'The prints, taken by name: %d names, the act\'s new theorems with the target of [T](4) and the control of [T](6)(i) among them, each printed by the axioms file of the prints run within propext, '
-            'Classical.choice and Quot.sound, none sorryAx. Lines added %d and removed %d between v0.59 and the tag, in fourteen files of the list of (4)(e) edited in place, two new files and the print list; Family.lean unaltered; '
+            'Classical.choice and Quot.sound, none sorryAx. Lines added %d and removed %d between v0.59 and the tag, in thirteen files of the list of (4)(e) edited in place, two new files and the print list; Family.lean unaltered; '
             'names of v0.59 absent at the tag 0; the six statements of (4)(e) the same at v0.59 and at the tag; '
             '%d dispatches, each with the restore on and each KERNEL; no run from source was sent, and the workflow\'s line that a tag is cut on a run with the restore off stays unmet. The tag: %s at %s, cut on %s (relay data/b808_axiom_prints.txt, data/b808_files_differ.txt, data/b808_dispatch_rows.json).'
             % (sent.replace('\u2019', "'"), grp, NAMES, NEW_LINES, OLD_LINES, DISPATCHES, TAG, TAG_AT, TAG_KIND))
