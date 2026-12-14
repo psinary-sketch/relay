@@ -379,8 +379,53 @@ def lines(rows, ctl, graphs, six, commit, sha):
     return L, ok == len(ctl)
 
 
+def route_append(pushed, at, commit, sha, pushed_at):
+    """b810 Component 1 (push refused 07:12:35Z, 'A PUSHED BANK REWRITTEN'): the bank was pushed at step zero with the route PENDING; the
+    route is APPENDED to that pushed text, every pushed line kept as it stands, the PENDING line read as superseded by the section below it.
+    Refuses where the pushed text does not end on the PENDING foot or where ROUTE is empty. Pure in its arguments."""
+    t = pushed.replace('\r', '')
+    body = [l for l in t.split(NL) if l.strip()]
+    if not ROUTE:
+        return None, 'ROUTE is empty'
+    if not body or 'THE ROUTE PENDING.**' not in body[-1] or not any(l.strip().startswith('PENDING: stated at Component 1') for l in body):
+        return None, 'the pushed bank does not end on its PENDING foot'
+    L = ['', '## THE ROUTE ((R420)(4)(b)), STATED AT COMPONENT 1 (%s), APPENDED to this bank as pushed at relay %s with the route PENDING; the' % (at, pushed_at),
+         '## PENDING line above stands as pushed and is superseded by this section; the read above is unchanged. By tools/b810_source_build.py,',
+         '## sha256 %s, committed at relay %s before its run.' % (sha[:16], commit)]
+    L += ['  ' + x for x in ROUTE]
+    L += ['', '### ### **THE ROUTE STATED ((R420)(4)(b)): [T](2)(ii), THE PART RUN AGAIN AFTER A STOP, CAP 6, BEFORE THE TRIAL.**']
+    return t.rstrip(NL) + NL + NL.join(L) + NL, None
+
+
+def main_route(a):
+    commit, sha = committed()
+    pushed_at = _git(ROOT, 'rev-parse', '--short=8', 'origin/main').stdout.decode().strip()
+    pushed = _git(ROOT, 'show', 'origin/main:' + BANK).stdout.decode('utf-8')
+    t, why = route_append(pushed, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), commit, sha, pushed_at)
+    # ### the controls of the append: a pushed text with no PENDING foot refused; the clean case keeps every pushed line as its head
+    _t2, w2 = route_append('## X' + NL + '### ### **THE READ ... THE ROUTE STATED.**' + NL, 'T', commit, sha, pushed_at)
+    print('  CONTROL: a pushed bank with no PENDING foot refused: %s -- %s' % (w2, 'AS WANTED' if w2 else 'NOT AS WANTED'))
+    if why or not w2:
+        sys.exit('### NOTHING WRITTEN: %s' % (why or 'the control not as wanted'))
+    keeps = t.startswith(pushed.replace('\r', '').rstrip(NL) + NL)
+    print('  CONTROL: the pushed text at origin/main (%s) is the head of the new text, an append: %s -- %s' % (pushed_at, keeps, 'AS WANTED' if keeps else 'NOT AS WANTED'))
+    if not keeps:
+        sys.exit('### NOTHING WRITTEN: not an append')
+    print(t[len(pushed.replace('\r', '').rstrip(NL)):])
+    if a == ['route', 'write']:
+        p = os.path.join(ROOT, *BANK.split('/'))
+        with open(p + '.part', 'w', encoding='utf-8', newline='') as f:
+            f.write(t)
+        os.replace(p + '.part', p)
+        print('WROTE', BANK, 'the pushed text and the route appended')
+    else:
+        print('DRY, NOTHING WRITTEN')
+
+
 def main():
     a = sys.argv[1:]
+    if a in (['route', 'dry'], ['route', 'write']):
+        return main_route(a)
     if a not in (['dry'], ['write']):
         sys.exit(__doc__)
     commit, sha = committed()
