@@ -25,6 +25,7 @@ THE ROUTE ((R420)(4)(b)): the seat's statement, in ROUTE below, written after th
 Refuses where this file differs from its blob at the relay's HEAD (committed before its run, N2). Written by the Write tool.
 """
 import hashlib
+import io
 import json
 import os
 import re
@@ -422,10 +423,94 @@ def main_route(a):
         print('DRY, NOTHING WRITTEN')
 
 
+TRIAL1 = 49237776631   # ### b810 dispatch 1, the first trial (route (ii)), read STOPPED UNDER THE HOLD at the cap
+ROUTE2 = (   # ### (R420)(4)(b): the route of the second trial, stated after the read of the first and before the second is sent
+    'THE ROUTE OF THE SECOND TRIAL, [T](2)(i) BESIDE (ii), AS (4)(b) NAMES IT WHERE THE READ SHOWS A PART THAT CANNOT FINISH ALONE. Part one',
+    'builds the closure of the target, read in the workflow from the import lines of the source at the ref (the reader`s own rule), in its',
+    'topological order, PART_SIZE = 4 modules at a time: no more than four modules are ready to lake at once. A chunk the logger stops is run',
+    'again one module at a time, each a restart within the same cap of 6, and a module stopped alone is run again alone. Part two, lake build',
+    'of the whole target, and the restore on stand as in the first trial; COMPLETED UNDER THE HOLD and the tests as before. The cut is',
+    'computed from the source at each run, so it holds as the kernel grows (the cost of (i) that b767`s cut by name carried).',
+    'ITS PREMISE: what stopped the first trial is the number of heavy modules ready together, not any one of them; at every one of its seven',
+    'stops the frontier held the same eighteen (KFast, C2Field.M235 and the sixteen Band and Far data modules of the Window folder, new since',
+    'b767), and lake started each of them at once; with four at most, and one at a time after a stop, the peak is that of the heaviest four,',
+    'then of the heaviest one. THE CONTROL OF THE PREMISE: the run`s own lines, each chunk`s attempts with its exit, stops and job, the',
+    'restarts against the cap, and [T](1)(iv) and (5) as for the first trial. The order checked before the commit against this reader`s',
+    'graph at b969d759: 530 modules, the closure of the 260 targets, equal as a set, no module before one of its imports; 133 chunks, the',
+    'heavy set in c039, c053 and c067 to c071 (three or four of it in each of c067 to c070).',
+    'THE RISK, named: one data module alone above the hold, which the cap ends stopped; or more than six chunks stopped. THE PRICE: 133',
+    'invocations of lake, each with its own start, beside a build of 530 modules at four at most.')
+
+
+def trial_read(run, runs):
+    """the read of a run of this act's route: each attempt's job, the kernel modules it built, and the frontier left at each stop within the
+    run's closure, with b767's seconds; from the artifact as text (the attempt logs under their own names) and the graph at the commit."""
+    ref = text(run, runs, 'ref.txt').split()
+    imports = graph(ref[0])
+    tg = [l.strip() for l in (text(run, runs, 'order.txt') or text(run, runs, 'part_one_modules.txt')).split(NL) if l.strip()]
+    clo = reach(imports, tg)
+    b767 = {}
+    for f in ('build_part_one.log', 'build.log'):
+        for n, N, v, m, s in read_log(text(DONE, 'D:/b767-runs', f)):
+            if v == 'Built' and s:
+                b767[m] = s
+    base = art(run, runs)
+    logs = sorted((os.path.getmtime(os.path.join(base, f)), f) for f in os.listdir(base) if re.match(r'build_part_one\.attempt\d+\.log$', f))
+    L, built = [], set()
+    for _t, f in sorted(logs, key=lambda x: int(re.search(r'attempt(\d+)', x[1]).group(1))):
+        jl = read_log(io.open(os.path.join(base, f), encoding='utf-8', errors='replace').read())
+        new = 0
+        for n, N, v, m, s in jl:
+            if v in ('Built', 'Replayed') and m in imports:
+                if v == 'Built' and m not in built:
+                    new += 1
+                built.add(m)
+        fr = frontier(dict((m, [x for x in imports[m] if x in clo]) for m in clo), built)
+        L.append('  %s: the highest job %s ; kernel modules built in it %d ; built so far %d of the closure %d ; the frontier at its end %d: %s' % (
+            f, max((n for n, _N, _v, _m, _s in jl), default=0), new, len(built & clo), len(clo), len(fr),
+            ', '.join('%s %s' % (short(m), int(b767[m]) if m in b767 else '-') for m in sorted(fr, key=lambda x: -b767.get(x, 0)))))
+    return L
+
+
+def main_trial2(a):
+    commit, sha = committed()
+    body = text(TRIAL1, 'D:/b810-runs', 'build_times.txt')
+    rl = trial_read(TRIAL1, 'D:/b810-runs')
+    L = ['', '## THE FIRST TRIAL READ, AND THE ROUTE OF THE SECOND ((R420)(4)(b), (e)), APPENDED (%s) by tools/b810_source_build.py, sha256 %s, committed at' % (
+        time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), sha[:16]),
+         '## relay %s before its run; the lines above stand as pushed.' % commit,
+         '  RUN %d (dispatch 1, b969d759, the restore off, route (ii)): its build`s times, whole:' % TRIAL1]
+    L += ['    ' + x for x in body.replace('\r', '').split(NL) if x.strip()]
+    L += ['  ITS ATTEMPTS AGAINST THE GRAPH (each the seconds of a frontier module at b767`s completed run where it built there):'] + ['  ' + x for x in rl]
+    L += ['  THE FIRST ROUTE`S PREMISE (a) REFUTED: a second attempt does not meet fewer heavy modules ready at once; the six restarts built 16, 1,',
+          '  24, 1, 6 and 1 kernel modules, each stopped within 1.5 to 3 minutes with the same heavy set at the frontier. Premise (b) is not',
+          '  tested by a stop; the restarts replayed what the attempts before had built, no module was built twice.', '']
+    L += ['  ' + x for x in ROUTE2]
+    L += ['', '### ### **THE FIRST TRIAL STOPPED UNDER THE HOLD AT THE CAP ; THE ROUTE OF THE SECOND STATED ((R420)(4)(b)): [T](2)(i) BESIDE (ii), FOUR AT A TIME.**']
+    p = os.path.join(ROOT, *BANK.split('/'))
+    old = io.open(p, encoding='utf-8').read().replace('\r', '')
+    pushed = _git(ROOT, 'show', 'origin/main:' + BANK).stdout.decode('utf-8').replace('\r', '')
+    if old != pushed:
+        sys.exit('### THE WORKING BANK IS NOT ITS PUSHED FORM -- NOTHING WRITTEN')
+    if 'THE ROUTE OF THE SECOND TRIAL' in old:
+        sys.exit('### THE SECOND ROUTE STANDS IN THE BANK ALREADY -- NOTHING WRITTEN')
+    t = old.rstrip(NL) + NL + NL.join(L) + NL
+    print(NL.join(L))
+    if a == ['trial2', 'write']:
+        with open(p + '.part', 'w', encoding='utf-8', newline='') as f:
+            f.write(t)
+        os.replace(p + '.part', p)
+        print('WROTE', BANK, 'the pushed text and the second route appended')
+    else:
+        print('DRY, NOTHING WRITTEN')
+
+
 def main():
     a = sys.argv[1:]
     if a in (['route', 'dry'], ['route', 'write']):
         return main_route(a)
+    if a in (['trial2', 'dry'], ['trial2', 'write']):
+        return main_trial2(a)
     if a not in (['dry'], ['write']):
         sys.exit(__doc__)
     commit, sha = committed()
