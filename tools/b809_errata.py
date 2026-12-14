@@ -92,7 +92,12 @@ def run(mode):
     case(er.endswith(b'\n') and not er.endswith(b'\n\n'), 'ERRATA.md ends with one line end (its last line :%d)' % er.count(b'\n'))
     ers = er.decode('utf-8')
     EL = ers.split(NL)
-    case('b809' not in ers, 'ERRATA.md holds no line of b809')
+    # ### b809 mend after its first dry: the act's name read as a word, not a substring -- ERRATA :111 holds the hash 2b234fcd...1b809750...,
+    # ### whose letters b809 are no line of this act; the planted pair shows the word test passes that shape and refuses a dated line of b809
+    ACT_RX = re.compile(r'\bb809\b')
+    case(not ACT_RX.search(ers) and not ACT_RX.search('`2b234fcdb1b809750d`') and bool(ACT_RX.search('(2026-12-14, b809, `(R419)`(9)(b))')),
+         'ERRATA.md holds no line of b809 (the name read as a word: %d substring hit(s), each inside a longer token) ; PLANTED: a hash holding '
+         'the letters passes, a dated line of b809 is found' % ers.count('b809'))
     case(EL[1550].startswith('**Dated line (2026-12-13, b806, `(R416)`(9)(b)) — THE CONTROL AT DISCRIMINANT −23 v1.9: NO DEPOSITED EDITION.**')
          and EL[1554].startswith('**Dated line (2026-12-13, b806, `(R416)`(9)(b)) — PATHS TO THE CRITICAL LINE v1.11: NO DEPOSITED EDITION.**'),
          'ERRATA :1551 and :1555 the form`s first and last lines, as (9)(b) names them')
