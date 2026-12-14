@@ -1,0 +1,33 @@
+b810 -- THE COMPARISON OF THE TWO PRINTS, (R420)(5): THE AXIOMS FILE OF RUN 49245329701 (FROM SOURCE) BESIDE THAT OF RUN 49186723588 (RESTORED), NAME BY NAME (2026-12-14T11:16:53Z)
+
+### by tools/b810_print_comparison.py, sha256 3b0eae2fad5b0be9, committed at relay 56ed67bd before its run; both artifacts read as text from the data volume`s
+### run folders of b808 and b810, nothing of them run; an entry Lean wraps read whole (data/b809_misses.txt (1))
+
+## THE TWO FILES
+  restored run 49186723588: built b969d759 at leanprover/lean4:v4.34.0-rc1 ; lines 2884 ; sha256 ba732f5c2cf85a0b ; entries 2646, of them wrapped 119, with no axiom 94 ; error lines 0 ; names printed twice 0
+  run from source 49245329701: built b969d759 at leanprover/lean4:v4.34.0-rc1 ; lines 2884 ; sha256 ba732f5c2cf85a0b ; entries 2646, of them wrapped 119, with no axiom 94 ; error lines 0 ; names printed twice 0
+  the run from source`s memory log: COMPLETED UNDER THE HOLD 2026-12-14T11:01:52Z restarts 0 of cap 6 | LOW 4235
+  the files EQUAL BYTE FOR BYTE (carriage returns aside): True
+  (N3)`s figure: 2640 names ; the restored file`s entries read: 2646 ; the two DIFFER (the count read governs; the navigator`s figure printed beside it)
+
+## THE COUNT
+  names in both 2646 ; only in the restored run 0 ; only in the run from source 0 ; in both with a different list 0 ; error lines 0 and 0
+
+## EACH NAME THAT DIFFERS (0)
+  none
+
+## THE ERROR LINES
+  none in either file
+
+## THE CONTROLS
+  AS WANTED two equal files read AGREE -- (2, True)
+  AS WANTED a name absent from one file caught -- ['A.y']
+  AS WANTED a name whose list differs caught -- ['A.x']
+  AS WANTED a wrapped entry read whole, equal to its one-line form -- (1, ('propext', 'Classical.choice', 'Quot.sound'))
+  AS WANTED a wrapped entry differing only in a continuation line caught (a head-line reader reads both as [propext,) -- ['A.x']
+  AS WANTED an error line counted, the files not read AGREE -- ["error: unknown constant 'A.z'"]
+  AS WANTED a name printed twice caught -- ['A.x']
+  AS WANTED PLANTED: the restored file beside itself AGREE, every entry read -- (2646, 119)
+  AS WANTED PLANTED: the restored file with one name removed and one wrapped entry`s last axiom removed: both caught, nothing else -- (['SIDEExplicitFormula.Schema.liCoeffCfg'], ['SIDEExplicitFormula.Schema.norm_lt_norm_sub_one_of_re_lt_half'], [])
+
+### ### **THE TWO PRINTS AGREE ON EVERY NAME: names 2646 and 2646, differing 0 ; CONTROLS 9 OF 9 AS WANTED.**
