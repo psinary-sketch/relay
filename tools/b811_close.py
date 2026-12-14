@@ -68,7 +68,7 @@ CLAUSES = (
     ('(R396)(2)(b)', 'THE LATER PUSHES', 'USED: push-b811-preroot in the relay and the papers, push-b811-safe in the gated clone (made at 47586653 by the entry tool), each moved forward, nothing deleted'),
     ('(R396)(2)(c)', 'THE ARMS FOLLOW THE WORDS', 'USED at step zero: the worklist`s arms set to (R421)`s words ; no amendment row after row 1'),
     ('(R396)(2)(d)', 'PROBE OUTPUT OUTSIDE THE TRACKED TREE', 'USED: the seat`s readers and makers in the scratch folder, nothing written to a tree but the named banks and the act`s tools'),
-    ('(R396)(2)(e)', 'BANKS PUSHED, THE PUSH CHECK READ BEFORE EACH PUSH', 'USED: the push check read before each push, CLEAR at each ; a record close takes no lock'),
+    ('(R396)(2)(e)', 'BANKS PUSHED, THE PUSH CHECK READ BEFORE EACH PUSH', 'USED: the push check read before each push, CLEAR at each but the relay`s first, at 14:51:08Z, REFUSED (exit 13, a step row uncommitted, nothing pushed) and sent again CLEAR at 14:51:45Z after the rows` commit (data/b811_relay_push-b811-preroot_push_out.txt :3 to :7) ; a record close takes no lock'),
     ('(R396)(2)(f)', 'A ROW AFTER THE SEAL IN THE COUNTER`S FORM', 'a record close takes no seal ; every row of the events and defects banks carries its actor and tag'),
     ('(R396)(2)(g)', 'THE DEFAULT AT A REFUSAL OF THE CLOSE', 'NOT USED: no tool of the close refused to this page'),
     ('(R396)(2)(h)', 'THE HOST`S RESTART FLAG', 'USED at every commit and route: SET TWICE -- record root refused at 16:24:28Z (RebootPending 16:23:12Z) and 9fdb7007`s row at 16:51:43Z (RebootPending 16:51:00Z), each a stop at its commit boundary for the author`s word (events (37), (41)) ; the author`s word on the flag at 18:37:27Z (events (42)) ; clear at every other read'),
@@ -78,7 +78,7 @@ CLAUSES = (
     ('(R399)(2)(r)', 'PROBE OUTPUT OUT OF THE TRACKED TREE', 'USED: as (R396)(2)(d) above'),
     ('(R399)(2)(s)', 'THE CHAIN READ FIRST, THE OPENING LINE OF THE PROGRESS NOTE', 'KEPT as (R397)(2)(m) above'),
     ('(R400)(2)(v)', 'A PAPER WITH NO PREDECESSOR INSIDE', 'NOT USED: each of the two put to the gate in its predecessor`s place'),
-    ('(R401)(2)(w)', 'A REPAIR IS A FORWARD COMMIT', 'USED once: this close, its sentences on the flag, on (2)(ae), on the stop default, on the ceiling and on this clause set to the banks after its dry run of 18:58:59Z, by a forward commit before any further run ; the makers` counted replacements mended in the scratch folder before any write (events)'),
+    ('(R401)(2)(w)', 'A REPAIR IS A FORWARD COMMIT', 'USED twice, each by a forward commit before any further run: this close, its sentences on the flag, on (2)(ae), on the stop default, on the ceiling and on this clause set to the banks after its dry run of 18:58:59Z (relay 1c19e23a), and its sentence on the push check of (R396)(2)(e) after its dry run of 19:01:44Z ; the makers` counted replacements mended in the scratch folder before any write (events)'),
     ('(R401)(2)(x)', 'A QUESTION THROUGH THE COMPOSER ALONE', 'USED: the one question of (6)(e) put at 15:21:31Z as banked (data/b811_put_1.json), and the root`s'),
     ('(R401)(2)(y)', 'A TOOL`S SENTENCES SET AGAINST THEIR BANKS AT ITS DRY RUN', 'KEPT in the carries: the entry tool`s two words embedded from the gate read and the answers bank and asserted at the carry, '
      'its controls 25 of 25 ; the ledger-line tool`s needles each counted in its bank, 22 of 22 ; the ERRATA tool`s form lines read at the papers` HEAD, 18 of 18'),
