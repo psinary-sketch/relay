@@ -1,0 +1,88 @@
+b810 -- THE INTAKE OF THE RULING`S BLOCK, (R382)(4) [S2], ONE DRY RUN OVER data/b810_ferry.txt (tools/standing/intake.py, 2026-12-14T06:56:49Z)
+
+### each mismatch between the ruling and what the tools match: the block`s keys, the holds clause (handoff.py`s HOLD), the place
+### clause (handoff.py`s PLACE), the title against the act`s TITLE_NEEDLES, each cited path and line; nothing written but this bank.
+
+
+## BLOCK
+  OK        act : block 'b810' ; asked 'b810' ; the ACT line 'b810'
+  OK        ceiling_hours : block '5' ; (3)`s THE CEILING '5'
+  OK        last_slice_begun_by_hour : block '2' ; (3)`s begun by hour '2'
+  OK        paper_served : block 'The Control at Discriminant −23' ; THE PAPER THIS ACT SERVES 'The Control at Discriminant −23'
+  OK        clause (1) corrigendum : (1) b809 AT ITS WEIGHT, WHAT THE KERNEL HOLDS, AND THE CORRIGENDUM. By
+  OK        clause (2) place : (2) THE ACT'S PLACE. By the author's answer at b809's root ([W1]) this
+  OK        clause (3) price : (3) STEP ZERO, THE PRICE AND THE CEILING. The amendment rows of (2), t
+  OK        clause (4) the route and its trial : (4) THE ROUTE AND ITS TRIAL, by block [T]. (a) THE REQUIREMENTS of [T]
+  OK        clause (5) the comparison of the prints : (5) THE COMPARISON OF THE TWO PRINTS, where a run from source complete
+  OK        clause (6) the sentence for each outcome : (6) THE SENTENCE FOR EACH OUTCOME, entered in the ledger line [O1] of 
+  OK        clause (7) ledger lines : (7) THE LEDGER LINES, texts of block [O], appended to OPEN_TRAILS, no 
+  OK        clause (8) the order closes : (8) THE ORDER W-ORD-ZQ-FAMILY CLOSES, on the navigator's ruling, which
+  OK        clause (9) the author's words : (9) THE AUTHOR'S WORDS of block [W] are banked as data/b810_author_wor
+  OK        clause (10) count : (10) THE COUNT, printed by the closing, one disposition for each, none
+  OK        clause (11) defaults : (11) THE DEFAULTS. Where the root's answer is not ready at the closing
+  OK        clause (12) left to the acts after : (12) WHAT THIS ACT LEAVES TO THE ACTS AFTER, each named by one line of
+  OK        clause (13) block : (13) THE BLOCK, for the intake; its keys are the seat's to rename.
+  OK        clause (14) root : (14) THIS ACT'S ROOT. The root's prompt put once, one question: the pa
+  OK        clause (15) holds : (15) THE DRAFT stands at no version, and none is made at this act. Not
+  OK        expectations : block N1 N2 N3 N4 N5 ; the ferry N1 N2 N3 N4 N5
+  READ      default root_not_ready : root_not_ready=recommended
+  READ      default papers_captures : papers_captures=stage_after_masked_read
+  READ      default price_over_ceiling : price_over_ceiling=send_no_further_run_at_the_hour_the_close_must_begin_and_leave_main_where_it_stands
+  READ      default dispatch_late : dispatch_late=read_and_print_the_result_with_nothing_merged
+  READ      default stop_of_any_kind : stop_of_any_kind=clause_2ae_and_no_question
+  READ      default close_refusal : close_refusal=R396_clause_2g
+  READ      default u3_not_clear : u3_not_clear=event_and_carry_no_question
+  READ      default route_needs_more_than_the_one_file : route_needs_more_than_the_one_file=not_taken_and_carried_to_the_root
+  OK        text [C] : its head "THE CORRIGENDUM, for data/b810_texts.txt and the act's corri" ; closed True ; the file b810_texts.txt named in it True
+  OK        text [O] : its head 'THE LEDGER LINES, for data/b810_texts.txt: two lines of OPEN' ; closed True ; the file b810_texts.txt named in it True
+  OK        text [T] : its head 'THE TEXTS OF THE ROUTE, for data/b810_texts.txt.' ; closed True ; the file b810_texts.txt named in it True
+  OK        text [W] : its head "THE AUTHOR'S WORDS, for data/b810_texts.txt, each with its t" ; closed True ; the file b810_texts.txt named in it True
+  OK        root_question : the root clause (14) ; parts 3 ; not in it NONE
+  READ      close : a key no tool of this intake matches: 'RECORD'
+  READ      kind : A TOOLS ACT IN ONE KERNEL, THE WORKFLOW'S FILE ALONE EDITED, THE KERNEL BUILT FROM ITS SOURCE AT THE COMMIT OF v0.60 UNDER THE HOLD, ITS PRINTS COMPARED WITH THE RESTORED RUN'S, NO LEAN WRITTEN, NO TAG CUT, TWO LEDGER LINES, NO PAPER WRITTEN, NO COMPUTATION, A RECORD CLOSE
+
+## HOLDS
+  OK        the holds clause : :52 (15) THE DRAFT stands at no version, and none is made at thi ; the second shape 0
+
+## PLACE
+  OK        the place clause : :13 (handoff.py`s PLACE, :61)
+
+## TITLE
+  VACUOUS   the title : no composed title (data/b810_findings.json not written before the record): the act`s 11 needles read against nothing
+
+## PATHS
+  OK        data/b809_closing.txt : relay ; OK
+  OK        data/b809_author_answers.txt : relay ; OK
+  OK        data/b809_misses.txt : relay ; OK
+  OK        data/b809_defects.txt : relay ; OK
+  OK        data/b808_closing.txt : relay ; OK
+  OK        data/b807_closing.txt : relay ; OK
+  OK        data/b807_events.txt : relay ; OK
+  OK        data/b767_source_build.txt : relay ; OK
+  OK        OPEN_TRAILS.md : PLACE-papers ; OK
+  OK        CLAUDE.md : relay ; OK
+  OK        data/b810_ferry.txt : relay ; OK
+  OK        data/b810_texts.txt : relay ; OK
+  OK        data/b810_closing.txt : relay ; THE ACT`S OWN, TO BE WRITTEN
+  OK        tools/b767_source_build.py : relay ; OK
+  OK        data/b810_source_build.txt : relay ; THE ACT`S OWN, TO BE WRITTEN
+  OK        data/b810_print_comparison.txt : relay ; THE ACT`S OWN, TO BE WRITTEN
+  OK        data/b810_author_words.txt : relay ; OK
+  OK        data/b806_closing.txt : relay ; OK
+  OK        data/b804_closing.txt : relay ; OK
+  OK        data/standing_clauses_v9.txt : relay ; OK
+  OK        tools/ferry_scan.py : relay ; OK
+  OK        tools/registration_gate.py : relay ; OK
+  OK        tools/standing/intake.py : relay ; OK
+
+## LINES
+  OK        OPEN_TRAILS :20950 : the file OPEN_TRAILS.md`s lines 20952
+  OK        OPEN_TRAILS :17716 : the file OPEN_TRAILS.md`s lines 20952
+  OK        OPEN_TRAILS :20868 : the file OPEN_TRAILS.md`s lines 20952
+  OK        OPEN_TRAILS :17716 : the file OPEN_TRAILS.md`s lines 20952
+
+## THE MISMATCHES, NAMED
+  NONE
+  VACUOUS: TITLE / the title
+
+### ### **THE INTAKE OF b810`S RULING: MISMATCHES 0 ; THE BLOCK 11 KEYS, 25 OK, 10 READ ; THE HOLDS 1 OK ; THE PLACE 1 OK ; THE TITLE VACUOUS ; THE PATHS 23 OK ; THE LINES 4 OK.**

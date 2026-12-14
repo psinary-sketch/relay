@@ -1,0 +1,51 @@
+b810 -- THE BUILD FROM SOURCE: THE READ OF THE STOPPED RUN 49164959202 AND OF b767`S COMPLETED RUN 45236921224 BESIDE IT, (R420)(3)(e); THE ROUTE, (4)(b); no dispatch (2026-12-14T06:55:20Z)
+
+### the tool tools/b810_source_build.py, sha256 5368e785061d9a83, committed at relay 609f9d1d before its run; the artifacts read as text under the data volume`s run folders of
+### b807 and b767, nothing of them run; the kernel`s import graph at each commit built read by predicate through git cat-file, no line of a
+### kernel file printed; the hold 2560 MB (the workflow`s HOLD_MB, .github/workflows/build-module.yml :66 at b969d759)
+
+## RUN 49164959202 -- b807`s dispatch 4, the prints at 210abede (v0.59), the restore off
+  built 210abede at leanprover/lean4:v4.34.0-rc1 ; the exit file 143, part one`s 143 ; build start 2026-12-13T21:18:23Z | part one start 2026-12-13T21:18:23Z modules 184 | part one end 2026-12-13T21:32:56Z | build end 2026-12-13T21:32:56Z ; the build 14.6 min
+  THE CACHE`S RECORD: restore input: off | key: kernel-build-53d2bb027224477c11c4d5bc3265c5a2442dbed3fd8e54ae81aadf2f02e3ed10-210abede9dd08eded148b0c1dad8b61c099df8c0 | restore hit: none | restored key: none | files under .lake/build before the build: 0 | build completed under the hold: false | key present before the save: none | save step: skipped
+  THE MEMORY LOG: 172 samples, the first 14864 MB at 2026-12-13T21:18:23Z ; THE LOW 2519 MB at 2026-12-13T21:32:55Z ; STOP 2026-12-13T21:32:55Z avail_mb=2519 beneath the hold 2560 ; marks PART ONE 2026-12-13T21:18:23Z
+  THE BUILD LOGS: part one the highest job 8931 of 9219 ; part two NOT RUN ; modules built or replayed 226 ; kernel modules named 226 ; the seconds of the kernel`s modules built, summed 2523 s (42.0 min of compiling, run several at once)
+  THE TARGET: 258 modules (dispatch row 4), its closure 528 of the kernel`s 540 ; part one 184 by name, its closure 527, the Window modules in it 83, built in part one 34
+  b767`S ROUTE`S PREMISE AT 210abede (no module of part one reaching a Window module by its imports): DOES NOT HOLD, 4 of part one`s modules reach the folder: DerivativeWall, Schema.Field23, Schema.ZQ.FromCoefficients, SupportPositivity
+  the heaviest kernel modules built, by their seconds: C2Field.M187 179s, Window.Coeffs 177s, Hadamard.General.Factorization 126s, Window.AutoData1 94s, Window.AutoData0 86s, Window.LogData 67s, Chi.Main 54s, Window.KData 48s, Lc.LiCriterion.Basic 40s, Zeta23.FromPNTPlus.ZetaBounds 37s, C2Field.M148 36s, TwoPropertyWindow 34s
+  THE LAST JOBS BEFORE THE STOP: [8924/9217] Window.ArchClosed 7s ; [8925/9217] Schema.Wide.StripFree 7s ; [8926/9217] Chi.FullLineAssembly 6s ; [8927/9218] Window.LogNatBase 4s ; [8928/9218] Window.ArchLam 26s ; [8929/9218] Window.ArithData 4s ; [8930/9219] Schema.Wide.PositiveControl 23s ; [8931/9219] Chi.Main 54s
+  THE DESCENT OF FREE MEMORY before the last sample, by window: the last 600 s: low 2519, high 13989, 118 samples ; the last 300 s: low 2519, high 10069, 58 samples ; the last 120 s: low 2519, high 4545, 23 samples ; the last 60 s: low 2519, high 4405, 12 samples
+  THE MODULES BUILDING, OR READY, AT THE STOP, within the closure of part one`s modules (527) (10): in the Window folder (5) ArchBasis, FarClosed, FarKernel, KFast, LogNatData ; outside it (5) C2Field.M232, Chi.CriterionForward, KeiperGammaBound, SquaresAt24, TransversalityWidth
+  (N1) THE SIX OF b766`S STOPS AT THIS STOP: C2Field.M235 NOT READY (an import not built) ; Schema.ZQ.OffZero.Nodes0 NOT READY (an import not built) ; Schema.ZQ.OffZero.Nodes1 NOT READY (an import not built) ; Schema.ZQ.OffZero.Nodes2 NOT READY (an import not built) ; Schema.ZQ.OffZero.Nodes3 NOT READY (an import not built) ; Schema.ZQ.OffZero.Omega NOT READY (an import not built)
+  (N1) REFUTED: 0 of the six building or ready at the stop, against at least 4
+
+## RUN 45236921224 -- b767`s dispatch 17, the closing build at 89fd5b54 by route (i), the restore off
+  built 89fd5b54 at leanprover/lean4:v4.34.0-rc1 ; the exit file 0, part one`s 0 ; build start 2026-11-23T18:19:45Z | part one start 2026-11-23T18:19:45Z modules 113 | part one end 2026-11-23T19:59:41Z | part two start 2026-11-23T19:59:41Z | build end 2026-11-23T20:12:51Z ; the build 113.1 min
+  THE CACHE`S RECORD: restore input: off | key: kernel-build-53d2bb027224477c11c4d5bc3265c5a2442dbed3fd8e54ae81aadf2f02e3ed10-89fd5b54941b246d707bd2e9708a8a24e222ba5c | restore hit: none | restored key: none | files under .lake/build before the build: 0 | build completed under the hold: true | key present before the save: none | save step: skipped
+  THE MEMORY LOG: 1355 samples, the first 14737 MB at 2026-11-23T18:19:45Z ; THE LOW 2692 MB at 2026-11-23T18:32:09Z ; no STOP line ; marks PART ONE 2026-11-23T18:19:45Z | PART TWO 2026-11-23T19:59:41Z
+  THE BUILD LOGS: part one the highest job 9088 of 9088 ; part two the highest job 9121 of 9121 ; modules built or replayed 415 ; kernel modules named 415 ; the seconds of the kernel`s modules built, summed 9228 s (153.8 min of compiling, run several at once)
+  THE TARGET: 140 modules (dispatch row 17), its closure 415 of the kernel`s 442 ; part one 113 by name, its closure 382, the Window modules in it 0, built in part one 0
+  b767`S ROUTE`S PREMISE AT 89fd5b54 (no module of part one reaching a Window module by its imports): HOLDS
+  the heaviest kernel modules built, by their seconds: Window.KFast 416s, C2Field.M235 204s, Window.Coeffs 177s, Window.CQValues 176s, C2Field.M187 169s, C2Field.P403.W039 159s, C2Field.P403.W038 154s, C2Field.P403.W040 149s, C2Field.P403.W037 148s, C2Field.P403.W036 142s, C2Field.P403.W035 137s, C2Field.P403.W034 132s
+
+## WHAT GREW BETWEEN THE TWO COMMITS, AND THE TRIAL`S COMMIT
+  the kernel`s modules in the libraries` folders: 442 at 89fd5b54, 540 at 210abede, 542 at b969d759 (v0.60) ; the closure of the run`s target: 415 at 89fd5b54, 528 at 210abede ; lake`s job count 9121 at 89fd5b54 (part two`s), 9219 at 210abede (part one`s)
+  the files differing between 210abede and b969d759: 16, of them .lean 15, the workflow`s file NOT AMONG THEM
+
+## THE CONTROLS
+  run 49164959202: the commit built is 210abede, its dispatch row`s (n 4): 210abede -- AS WANTED
+  run 49164959202: its target read from its own dispatch row, each module a module of the kernel at 210abede: modules 258, not of the kernel 0 -- AS WANTED
+  run 49164959202: part one`s modules (out/part_one_modules.txt) are the target`s modules outside the Window folder, in order: part one 184 ; the target outside the folder 184 -- AS WANTED
+  run 49164959202: each kernel module its logs name resolves to a file at 210abede, and lies in the closure of its target: named 226, unresolved 0, outside the closure 0 -- AS WANTED
+  run 49164959202: the memory log carries a STOP line beneath the hold 2560, part one`s exit not 0, part two not run: STOP 2026-12-13T21:32:55Z avail_mb=2519 beneath the hold 2560 ; part one exit 143 ; the build log NOT RUN -- AS WANTED
+  run 45236921224: the commit built is 89fd5b54, its dispatch row`s (n 17): 89fd5b54 -- AS WANTED
+  run 45236921224: its target read from its own dispatch row, each module a module of the kernel at 89fd5b54: modules 140, not of the kernel 0 -- AS WANTED
+  run 45236921224: part one`s modules (out/part_one_modules.txt) are the target`s modules outside the Window folder, in order: part one 113 ; the target outside the folder 113 -- AS WANTED
+  run 45236921224: each kernel module its logs name resolves to a file at 89fd5b54, and lies in the closure of its target: named 415, unresolved 0, outside the closure 0 -- AS WANTED
+  run 45236921224: exit 0, part one exit 0, no STOP line, the cache`s record from source: exit 0 ; part one 0 ; STOP 0 ; files before the build 0 -- AS WANTED
+  PLANTED: C2Field.M232 taken as built in run 49164959202`s set: it leaves the frontier, and the frontier gains only modules importing it: in it False ; gained C2Field.M235 -- AS WANTED
+  (N1)`s NEEDLE: the six of b766`s stops read from data/b767_source_build.txt :18 (the yield printed): yield 6 of the line`s count 6: C2Field.M235, Schema.ZQ.OffZero.Nodes0, Schema.ZQ.OffZero.Nodes1, Schema.ZQ.OffZero.Nodes2, Schema.ZQ.OffZero.Nodes3, Schema.ZQ.OffZero.Omega -- AS WANTED
+
+## THE ROUTE ((R420)(4)(b))
+  PENDING: stated at Component 1, after this read and before the trial, in this same bank written again whole
+
+### ### **THE READ: run 49164959202 stopped at part one`s job 8931 of 9219, LOW 2519 MB ; run 45236921224 completed, 9121 jobs ; CONTROLS 12 OF 12 AS WANTED ; THE ROUTE PENDING.**
