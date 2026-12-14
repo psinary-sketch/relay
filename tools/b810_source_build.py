@@ -53,7 +53,32 @@ PREFIXES = ('SIDEExplicitFormula', 'Zeta23', 'Lc', 'Hadamard', 'FunctionsOfOneCo
 SRC = (('SIDEExplicitFormula/', ''), ('Zeta23/', ''), ('Vendored/Bulka/', 'Vendored/Bulka/'))   # ### lakefile.toml, carried from b767
 WINDOW = 'SIDEExplicitFormula.Window.'
 SEF = 'SIDEExplicitFormula.'
-ROUTE = ()   # ### (R420)(4)(b): set at Component 1, after this read, committed before the write that banks it
+ROUTE = (   # ### (R420)(4)(b): set at Component 1 (07:07Z), after the read of step zero (06:55:20Z), committed before the write that banks it
+    'THE ROUTE CHOSEN, [T](2)(ii): THE PART RUN AGAIN AFTER A STOP, WITHIN ONE RUN, THE RESTORE OFF. The workflow keeps b767`s two parts (part one',
+    'the target`s modules outside SIDEExplicitFormula/Window/ by name, part two the target as now), under the same hold of 2,560 MB and the same',
+    'memory logger beside every build command; where the logger stops lake inside a part, that part`s command is run again in the same build',
+    'directory once the logger`s next sample reads free memory at or above the hold and no lake or lean process stands, until it exits with no',
+    'stop or the run`s restarts reach RESTART_CAP, 6; each attempt`s log is kept under its own name, each restart is a line RESTART of the memory',
+    'log and of the build`s times, a stop at the cap a line END STOPPED, and the last pass, lake build of the whole target, exiting 0 with no stop',
+    'writes the line COMPLETED UNDER THE HOLD, which the four tests of a completed build read with no STOP line after it; a lock file lake leaves',
+    'under the build directory when it is stopped is removed before the restart and the removal printed. With the restore on, one part and no',
+    'restart, as before. The workflow`s file alone changes, on push-b810-source cut from b969d759 ((R420)(4)(c), (d)).',
+    'ITS PREMISE: (a) a second attempt has fewer modules ready at once, since those the stopped attempt finished are not built again (at b807`s',
+    'stop 226 modules of part one`s closure of 527 were built and 10 stood ready, above); (b) a module stopped while compiling leaves nothing',
+    'lake takes for built. THE CONTROL OF THE PREMISE: [T](1)(iv), the last pass of all lake`s build of the whole target, exit 0, with no STOP',
+    'line after its start, and the axioms step after it, which imports every module of the target; and (5), the axioms file set beside the',
+    'restored run`s 2,640 names.',
+    'WHY: the read shows b767`s cut by name no longer parting the kernel: four of part one`s modules reach the Window folder at 210abede and',
+    'part one built 34 Window modules before the stop, so route (i) needs a new cut, made again as the kernel grows; route (ii) needs no list',
+    'of heavy modules. b807`s stop fell with ten modules ready, KFast among them (416 s at b767`s completed run) beside C2Field.M232 and lighter',
+    'modules, free memory falling from 4,545 to 2,519 MB in the last minute: a load of several modules at once, which a second attempt meets',
+    'with fewer beside it.',
+    'NOT CHOSEN: (i) more parts by name, the cut of b767 failing at 210abede and to be made again as the kernel grows; (iii) fewer jobs at',
+    'once: lake at the pin (v4.34.0-rc1) is not on this host and nothing is fetched from the web, so its help and source are not read and no',
+    'line rests on a job limit; (iv) another runner: not taken at this act ((11), (15)), carried to the root where no route completes.',
+    'THE RISK, named: a part whose heaviest modules stand ready together at every attempt stops each time and reaches the cap, ending stopped;',
+    'each attempt`s highest job and low say which, and (6)(c) is then the outcome. THE PRICE: a completed run from source took 113.1 and 116.8',
+    'min of build at b767 and 125.4 at b768 with 442 modules or fewer; at v0.60, with 542, more, each restart`s wait beside it (misses (1)).')
 
 
 def utc():
