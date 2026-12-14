@@ -96,7 +96,7 @@ CLAUSES = (
     ('(R399)(2)(r)', 'PROBE OUTPUT OUT OF THE TRACKED TREE', 'USED: as (R396)(2)(d) above'),
     ('(R399)(2)(s)', 'THE CHAIN READ FIRST, THE OPENING LINE OF THE PROGRESS NOTE', 'as (R397)(2)(m) above ; no memory note read or written before the chain read'),
     ('(R400)(2)(v)', 'A PAPER WITH NO PREDECESSOR INSIDE', 'NOT USED: each of the two put to the gate in its predecessor`s place'),
-    ('(R401)(2)(w)', 'A REPAIR IS A FORWARD COMMIT', 'USED twice: this close, its sentence on (R397)(2)(m) set to the transcript`s stamped calls after each boundary, by a forward commit before any run of it ; and its sentences on the root, the stop, (2)(ae) and the hours paused set to the rows after the root, before its closing run ; the makers` counted replacements checked in the scratch folder before any write'),
+    ('(R401)(2)(w)', 'A REPAIR IS A FORWARD COMMIT', 'USED three times: this close, its sentence on (R397)(2)(m) set to the transcript`s stamped calls after each boundary, by a forward commit before any run of it ; its sentences on the root, the stop, (2)(ae) and the hours paused set to the rows after the root, before its closing run ; and, after its dry run of 21:13:26Z, the name b811 in (2)(bz)`s line, where a placeholder of the maker stood as an escape, and b811`s item in (12), where the act-name rename had set b812 ; the makers` counted replacements checked in the scratch folder before any write'),
     ('(R401)(2)(x)', 'A QUESTION THROUGH THE COMPOSER ALONE', 'USED: the root`s question alone, put as banked (data/b812_put_1.json) after the composer refused one clause of the first draft ; no question of (6)(e)'),
     ('(R401)(2)(y)', 'A TOOL`S SENTENCES SET AGAINST THEIR BANKS AT ITS DRY RUN', 'KEPT in the carries: the entry tool`s two words embedded from the gate reads, its controls 25 of 25 ; the ledger-line tool`s needles each counted in its bank, 21 of 21 ; '
      'the ERRATA tool`s form lines read at the papers` HEAD, 19 of 19'),
@@ -108,8 +108,8 @@ CLAUSES = (
     ('(R403)(2)(af)', 'EACH PART BANKED AND PUSHED BEFORE THE NEXT', 'USED: as (R422)(2)(ca) below'),
     ('(R404)(2)(t)', 'THE DELETE, NAMED', 'NOT USED: no branch deleted ; the push branches moved forward by the one-call tool and the entry tool'),
     ('(R405)(2)(ah)', 'STEP ZERO WHOLE', 'USED: the price table, the list of (3)(d), the ferry scan, the intake, the read-first, the events, defects, misses and step-zero banks committed by 9bbc63d0 (step 6), before component 1'),
-    ('(R422)(2)(bz)', 'THE TOOLS OF \x01', 'USED: the keys, registry, builder, re-pin, gate, reference, entry, ledger-line, ERRATA, remote-heads and close tools under this act`s name, each committed before its run ; '
-     'the synthetic rows run before the dry run, 14 AS WANTED, REPLACE-PART among them ; the re-pin reader as \x01 set it, the act and the two editions renamed and nothing else ; '
+    ('(R422)(2)(bz)', 'THE TOOLS OF b811', 'USED: the keys, registry, builder, re-pin, gate, reference, entry, ledger-line, ERRATA, remote-heads and close tools under this act`s name, each committed before its run ; '
+     'the synthetic rows run before the dry run, 14 AS WANTED, REPLACE-PART among them ; the re-pin reader as b811 set it, the act and the two editions renamed and nothing else ; '
      'the print sentences tool, the waiting-items tool and the source-row tool not run'),
     ('(R422)(2)(ca)', 'THE PARTS BY (2)(af)', 'USED: the editions at papers 782b44e6 with their registry rows at fbd66d5e, pushed at 19:48:14Z ; the re-pin reader and the builder`s check at df3f2bb0 ; '
      'gate 1`s read pushed (9bca5b84) before gate 2 began at 20:00:58Z, gate 2`s at 7f33b38b ; each entry pushed and read back, its banks pushed before the next ; '
@@ -138,7 +138,7 @@ NOT_TAKEN = (
     'The path of the host in the relay`s history (data/b810_defects.txt (i)): the author`s to rule ; no act rewrites it without the author`s word.',
 )
 LEFT = (
-    'To the navigator`s seat: THE ITEMS OF THIS ACT`S GATES: NONE (both reads ITEMS 0, the read by hand of every sentence on the family among them) ; b812`s ITEM 1 met by key WS-G1 at Which Structure`s :104.',
+    'To the navigator`s seat: THE ITEMS OF THIS ACT`S GATES: NONE (both reads ITEMS 0, the read by hand of every sentence on the family among them) ; b811`s ITEM 1 met by key WS-G1 at Which Structure`s :104.',
     'To the navigator`s seat: each row (4)(d) or (5) names: NONE (the re-pin reader 59 of 59 SAME over 49 rows, the builder REFUSED 0) ; what (7) holds at the seat ; the seat`s miss (1) '
     '(data/b812_misses.txt) ; the reading of the record, before any ruling, on the criterion run at a second member of the family.',
     'To each paper`s next edition: its waiting items ; none added by this act`s gates.',
