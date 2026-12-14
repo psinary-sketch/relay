@@ -151,9 +151,9 @@ def compose(L, F):
     figs = '; '.join(run_words(n, disp[n], reads[n]) for n in src + ctl)
     if unread:
         figs += '; dispatched and not read at this line: %s' % ', '.join('dispatch %d' % n for n in unread)
-    merged = (' The workflow`s edit merged on the kernel`s main at %s, which differs from b969d759 in %s alone; no tag cut and none moved, v0.60 at b969d759.'
+    merged = (' The workflow\'s edit merged on the kernel\'s main at %s, which differs from b969d759 in %s alone; no tag cut and none moved, v0.60 at b969d759.'
               % (main[:8], WF) if main != BASE else
-              ' The kernel`s main not moved, at b969d759; the branch push-b810-source stands at %s, named in the closing; no tag cut and none moved.'
+              ' The kernel\'s main not moved, at b969d759; the branch push-b810-source stands at %s, named in the closing; no tag cut and none moved.'
               % g(EF, 'rev-parse', 'push-b810-source')[0].strip()[:8])
     line1 = (L[O1_LINE - 1] + ' The outcome, in the words of (R420)(6)(%s): "%s"%s The runs: %s.%s' % (key, sent, tail, figs, merged))
     line2 = L[O2_LINE - 1]
