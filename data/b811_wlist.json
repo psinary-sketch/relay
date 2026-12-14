@@ -1,0 +1,92 @@
+{
+ "act": "b811",
+ "at": "2026-12-14T14:35:20Z",
+ "source": "kinds",
+ "patterns": [
+  "relay/data/b811_*",
+  "relay/tools/b811_*",
+  "relay/tools/acts/b811.py",
+  "relay/tools/standing/*",
+  "relay/data/act_current.json",
+  "relay/data/act_roots.txt",
+  "relay/data/b675_corrigenda.txt",
+  "relay/data/b812_rules.txt",
+  "relay/tools/mirror_prevbuild.json",
+  "relay/data/b810_*_push_out.txt",
+  "PLACE-papers/FINDINGS.md",
+  "PLACE-papers/OPEN_TRAILS.md",
+  "PLACE-papers/ERRATA.md",
+  "PLACE-papers/REGISTRY.md",
+  "PLACE-papers/BIBLIOGRAPHY.md",
+  "relay/data/b811_author_answers.txt",
+  "relay/data/b811_author_answers.json",
+  "relay/data/b811_answer_check.txt",
+  "relay/data/b811_author_words.txt",
+  "relay/data/b811_author_words_preseal.txt",
+  "relay/data/b811_address_scan_postlock.txt",
+  "relay/data/b811_address_scan_commits.txt",
+  "relay/data/b811_events_postseal.txt",
+  "relay/data/b810_steps.json",
+  "relay/data/b810_address_scan_commits.txt",
+  "PLACE-papers/day1/*",
+  "Leveled-Foundations-Safe/*"
+ ],
+ "sources": {
+  "data/b811_ferry.txt": "eca33e2fdb7471104df81197e38281379bea54dfdea2af63ef7f01cd5dde82c7",
+  "data/b811_amendments.json": "ABSENT",
+  "tools/b811_worklist.py#PP_EDITED": "3b276f8f6fedfbf6d7e511bfc1f57aee3d5eeb0f2942f64861eab17f01ca6088",
+  "data/b811_face.txt": "ABSENT",
+  "tools/b811_face_blocks.txt": "ABSENT",
+  "tools/b811_worklist.py#W_WORDS": "e20f2691a76d87ce8003a389cb09060af8a93fe83e8e50fd902afcddd19e9f5e"
+ },
+ "word_rows": [
+  {
+   "pattern": "relay/data/b811_address_scan_commits.txt",
+   "clause": "(R421)(1): data/b811_address_scan_commits.txt, begun by this act`s first commits and appended by this act`s commits; the next act`s begun by this act`s closing route (the one-call tool`s scan after the closing commit, b764 [K19])"
+  },
+  {
+   "pattern": "relay/data/b810_steps.json",
+   "clause": "(R421)(1): b810`s step row 51 for 56fe593f, the commit of its two leftovers under its closing phase, riding with the opening row"
+  },
+  {
+   "pattern": "relay/data/b810_address_scan_commits.txt",
+   "clause": "(R421)(1): the scan append of the commit of b810`s two leftovers (56fe593f), riding with the opening row"
+  },
+  {
+   "pattern": "relay/tools/acts/b811.py",
+   "clause": "(R421)(2): tools/acts/b811.py, the act`s module, written from (R421)`s block by tools/standing/actfile.py new, G-ACTROOT-BANKED`s list naming this act`s own banks and no bank not yet written"
+  },
+  {
+   "pattern": "relay/data/act_current.json",
+   "clause": "(R421)(3): data/act_current.json, from which the standing tools read the act"
+  },
+  {
+   "pattern": "relay/data/b675_corrigenda.txt",
+   "clause": "(R421)(1): the corrigenda bank, one row for b810 appended (shared, additive)"
+  },
+  {
+   "pattern": "PLACE-papers/day1/*",
+   "clause": "(R421)(4): the editions of Which Structure Confines the Zeros? and Weil Positivity Is Equivalent to the Riemann Hypothesis in day1/, each a new versioned file beside its source at the name part 2 gives, which is not edited; no image line touched and no value of a zero written"
+  },
+  {
+   "pattern": "PLACE-papers/REGISTRY.md",
+   "clause": "(R421)(4)(e), (9)(c): the registry rows of the two editions with their blocks as b803 wrote them; no dated line rewritten"
+  },
+  {
+   "pattern": "PLACE-papers/OPEN_TRAILS.md",
+   "clause": "(R421)(9)(a): the ledger line [L1]; appended, no dated line rewritten"
+  },
+  {
+   "pattern": "PLACE-papers/ERRATA.md",
+   "clause": "(R421)(9)(b): a dated line for each edition written in the form of ERRATA`s dated lines of 14 December 2026 (:1557 to :1561), saying which deposited edition the paper has or that it has none; no entry filed; appended, no dated line rewritten"
+  },
+  {
+   "pattern": "PLACE-papers/FINDINGS.md",
+   "clause": "(R421)(2): the record close`s lines, appended where written, no dated line rewritten"
+  },
+  {
+   "pattern": "Leveled-Foundations-Safe/*",
+   "clause": "(R421)(6), (15): the gated repository, private: each paper that enters, an edition in its predecessor`s place (the predecessor removed in the same commit), the two generated maps rebuilt whole at the last entry ((6)(g)), committed, pushed by the gated push and read back at the remote; nothing else; no author identifier, nothing of the method documents"
+  }
+ ]
+}
