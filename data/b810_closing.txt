@@ -1,0 +1,167 @@
+b810 -- THE CLOSING PAGE, A RECORD CLOSE ((R420)(2), (R390)(2)), THE ONE CLOSING PAGE OF THE ACT (2026-12-14T14:02:22Z ; tools/b810_close.py closing)
+
+### The ruling (R420), delivered as one file, 37,943 bytes, sha256 1c89bd73f8d3cc34 (data/b810_ferry.txt ; its texts data/b810_texts.txt).
+### The opening row relay e0299ffa at 2026-12-14T06:26:22Z ; the ceiling 5 h, the seat`s table set again on the trial`s read to 6.00 h ((3)(a), data/b810_price.txt, its second section), ending 2026-12-14T12:26:22Z before the root`s wait ; the close begun by 2026-12-14T11:50:22Z ;
+### this page at 2026-12-14T14:02:22Z, hour 7.60 of the clock, 5.41 with the root`s wait set apart.
+### THE HOURS ((3)(a), (10)), EACH APART: run to the root`s question 5.23 ; paused 0.00 (no pause asked) ; the root`s wait 7887 s (2.19 h), asked 2026-12-14T11:40:06.111Z, answered 2026-12-14T13:51:32.698Z ; the close begun at 2026-12-14T08:55:15Z (hour 2.48), the commit that added this tool, before any run of it.
+### THE WAITS ON THE RUNS, each from its send to its read row: dispatch 1 07:44:22 to 08:14:27, 0.50 h ; dispatch 2 08:33:57 to 11:03:39, 2.50 h ; dispatch 3 11:09:36 to 11:14:21, 0.08 h
+
+## (1) b809 AT ITS WEIGHT AND THE CORRIGENDUM (data/b810_corrigendum.txt)
+  ### ### **ITEMS 52: EVENTS 45, DEFECTS 7 (THE ONE ROW AFTER THE ROOT (45) AMONG THEM) ; CLAIM 14, CLOSE 38 ; REPEAT 41 ; NEW 11 ; b809 AT ITS WEIGHT: THE COUNT EQUAL TO THE BANKS ; THE CORRIGENDUM 3 LINES, (ev) TO (ex), ENTERED AS THE TEXTS GIVE THEM, NOT READ OTHERWISE BY THE BANKS (THE GENERATOR'S RENAMING IN (ev) NOT READ BY THEM) ; OPEN TO THE AUTHOR'S STRIKE.**
+  the lines (ev), (ew) and (ex) entered in this act`s corrigendum bank with the seat`s reads beside them, with corrigenda row (127) ; in no ledger of the papers ; open to the author`s strike ; b809`s leftovers committed at relay 642dcc84 before the delivery`s bank (events (2))
+
+## THE COUNT OF (10), ONE DISPOSITION EACH, NONE SILENT
+  THE READ OF (3)(e) (data/b810_source_build.txt), in its figures, each foot as banked:
+    **THE READ: run 49164959202 stopped at part one`s job 8931 of 9219, LOW 2519 MB ; run 45236921224 completed, 9121 jobs ; CONTROLS 12 OF 12 AS WANTED ; THE ROUTE PENDING.**
+    **THE ROUTE STATED ((R420)(4)(b)): [T](2)(ii), THE PART RUN AGAIN AFTER A STOP, CAP 6, BEFORE THE TRIAL.**
+    **THE FIRST TRIAL STOPPED UNDER THE HOLD AT THE CAP ; THE ROUTE OF THE SECOND STATED ((R420)(4)(b)): [T](2)(i) BESIDE (ii), FOUR AT A TIME.**
+    run 49164959202 (b807`s, v0.59, the restore off) STOPPED at part one`s job 8931 of 9219, LOW 2519 MB, 226 modules built of 527 ; run 45236921224 (b767`s, completed) beside it, 113.1 min, LOW 2692 MB, no STOP (events (13))
+  THE ROUTES STATED UNDER (4)(b), each before its trial, with its premise and its control:
+    [T](2)(ii), THE PART RUN AGAIN AFTER A STOP WITHIN THE RUN, THE CAP 6, for dispatch 1 (relay 0fa3c8fb, the bank`s section THE ROUTE STATED): its trial STOPPED UNDER THE HOLD, run 49237776631
+    [T](2)(i) BESIDE (ii), THE CLOSURE OF THE TARGET IN TOPOLOGICAL ORDER FOUR MODULES AT A TIME, A STOPPED CHUNK RUN AGAIN ONE MODULE AT A TIME, THE CAP 6, for dispatch 2 (relay 58d35e8b, the bank`s section THE ROUTE OF THE SECOND TRIAL): its trial KERNEL, run 49245329701
+    the first`s premise (a), that a second attempt meets fewer heavy modules ready at once, REFUTED by its own control: six restarts, each stopped with the same heavy set at the frontier ; the second`s premise, that the number ready together and not any one module stops the build, HELD by its control: the run completed by [T](1)
+  EACH REQUIREMENT OF [T](1), read in run 49245329701 (completed) and the control run 49272496209:
+    (i) NOTHING RESTORED                                       MET      cache_kernel.txt: restore input: off | restore hit: none | restored key: none | files under .lake/build before the build: 0
+    (ii) THE HOLD KEPT, THE LOGGER BESIDE EVERY BUILD COMMAND  MET      mem.log: 134 ATTEMPT marks against build_times.txt`s 134 attempt starts ; samples 1749 ; LOW 4235
+    (iii) ONE RUN, ONE BUILD DIRECTORY THAT BEGINS EMPTY       MET      build_times.txt: build start 2026-12-14T08:35:48Z ; files under .lake/build before the build: 0 ; the run 49245329701, one artifact
+    (iv) THE WHOLE TARGET, THE LAST PASS UNSTOPPED             MET      build_exit.txt 0 ; part two attempt 1 end 2026-12-14T11:01:52Z exit 0 stops 0 job [9235/9236] ; COMPLETED UNDER THE HOLD 2026-12-14T11:01:52Z restarts 0 of cap 6 ; STOP lines after it 0
+    (v) EVERY STOP SHOWN                                       MET      restarts.txt "stops 0 ; restarts 0 of cap 6 ; ended stopped 0 ; completed 1" ; mem.log STOP 0, RESTART 0 ; build_times.txt RESTART 0 ; each RESTART line with its time, the sample and the job
+    (vi) A CAP                                                 MET      restarts.txt "stops 0 ; restarts 0 of cap 6 ; ended stopped 0 ; completed 1" ; RESTART_CAP "6" in the job`s env
+    (vii) THE RESTORE ON UNCHANGED                             MET      run 49272496209 build_times.txt: part whole attempt 1 start 2026-12-14T11:11:30Z ; restarts.txt "stops 0 ; restarts 0 of cap 0 ; ended stopped 0 ; completed 1"
+    (viii) THE PRINTS AFTER                                    MET      axioms.txt 2884 lines, its first "'SIDEExplicitFormula.Schema.liCoeffCfg' depends on axioms: [propext, Classical.choice, Quo" ; closure_log.txt its first "closure records 9834 ; programme modules 530"
+    the test after the edit, as it stands at 0101b09b (.github/workflows/build-module.yml), whole:
+      :333 if [ -f out/build_part_one_exit.txt ] && { [ "$(cat out/build_part_one_exit.txt)" != "0" ] || grep -q '^END STOPPED ' out/mem.log; }; then
+      :357 if [ "$(cat out/build_exit.txt)" = "0" ] && awk '/^COMPLETED UNDER THE HOLD /{c=NR} /^STOP /{s=NR} END{exit !(c>0 && s<c)}' out/mem.log; then ok=true; else ok=false; fi
+      :403 if [ "$(cat out/build_exit.txt)" = "0" ] && awk '/^COMPLETED UNDER THE HOLD /{c=NR} /^STOP /{s=NR} END{exit !(c>0 && s<c)}' out/mem.log; then
+      :415 elif [ "$(cat out/build_exit.txt)" = "0" ] && awk '/^COMPLETED UNDER THE HOLD /{c=NR} /^STOP /{s=NR} END{exit !(c>0 && s<c)}' out/mem.log; then
+      :430 elif [ "$(cat out/build_exit.txt)" = "0" ] && awk '/^COMPLETED UNDER THE HOLD /{c=NR} /^STOP /{s=NR} END{exit !(c>0 && s<c)}' out/mem.log; then
+  THE DISPATCHES, 3 of the cap 5 (4 from source at most, 1 with the restore on):
+    dispatch 1, source, run 49237776631, sent 2026-12-14T07:44:22Z, the restore off, the workflow at 36284676: STOPPED UNDER THE HOLD ; build exit 143 ; the job it reached [8979/9183] ; LOW 1808 MB ; build 27.8 min, run 30.1 min ; stops 7, restarts 6 ; parts: the parts run: one
+      build start 2026-12-14T07:46:18Z
+      part one start 2026-12-14T07:46:18Z modules 186
+      RESTART 1 2026-12-14T08:02:19Z avail_mb=15047 part one after attempt 1, its job [8950/9233] ; STOP 2026-12-14T08:02:13Z avail_mb=2417 beneath the hold 2560
+      RESTART 2 2026-12-14T08:03:59Z avail_mb=15177 part one after attempt 2, its job [8948/9188] ; STOP 2026-12-14T08:03:54Z avail_mb=2491 beneath the hold 2560
+      RESTART 3 2026-12-14T08:05:45Z avail_mb=15167 part one after attempt 3, its job [8948/9187] ; STOP 2026-12-14T08:05:39Z avail_mb=2247 beneath the hold 2560
+      RESTART 4 2026-12-14T08:08:36Z avail_mb=15184 part one after attempt 4, its job [8970/9180] ; STOP 2026-12-14T08:08:30Z avail_mb=2500 beneath the hold 2560
+      RESTART 5 2026-12-14T08:10:21Z avail_mb=15102 part one after attempt 5, its job [8973/9186] ; STOP 2026-12-14T08:10:16Z avail_mb=1808 beneath the hold 2560
+      RESTART 6 2026-12-14T08:12:23Z avail_mb=15081 part one after attempt 6, its job [8978/9183] ; STOP 2026-12-14T08:12:18Z avail_mb=2445 beneath the hold 2560
+      END STOPPED part one attempt 7 2026-12-14T08:14:08Z restarts 6 of cap 6 job [8979/9183] ; STOP 2026-12-14T08:14:08Z avail_mb=2084 beneath the hold 2560
+      part one end 2026-12-14T08:14:08Z
+      build end 2026-12-14T08:14:08Z
+    dispatch 2, source, run 49245329701, sent 2026-12-14T08:33:57Z, the restore off, the workflow at 0101b09b: KERNEL ; build exit 0 ; the job it reached the whole target, exit 0 ; LOW 4235 MB ; build 146.1 min, run 149.7 min ; stops 0, restarts 0 ; parts: the parts run: one, two (part one in 133 chunks of 4) ; axioms file 2884 lines
+      build start 2026-12-14T08:35:48Z
+      part one start 2026-12-14T08:35:48Z modules 530 by the topological order, 4 at a time ; the closure of the target 530 modules, in 149 layers, the widest 35
+      part one end 2026-12-14T11:01:48Z chunks 133
+      part two start 2026-12-14T11:01:48Z
+      COMPLETED UNDER THE HOLD 2026-12-14T11:01:52Z restarts 0 of cap 6
+      build end 2026-12-14T11:01:52Z
+    dispatch 3, control, run 49272496209, sent 2026-12-14T11:09:36Z, the restore on, the workflow at 0101b09b: KERNEL ; build exit 0 ; the job it reached the whole target, exit 0 ; LOW 13096 MB ; build 1.3 min, run 4.7 min ; stops 0, restarts 0 ; parts: the parts run: whole ; axioms file 2884 lines
+      build start 2026-12-14T11:11:30Z
+      part whole attempt 1 end 2026-12-14T11:12:47Z exit 0 stops 0 job [9236/9236]
+      COMPLETED UNDER THE HOLD 2026-12-14T11:12:47Z restarts 0 of cap 0
+      build end 2026-12-14T11:12:47Z
+  THE WORKFLOW`S DIFFERENCE FROM b969d759 at 0101b09b: .github/workflows/build-module.yml +162 -21 ; no line of the comment before it rewritten: YES ; the lines its comment gained, whole:
+    :30 # From b810 ((R420)(4), the route [T](2)(ii) of relay data/b810_source_build.txt): with the restore off, a part that the memory logger
+    :31 # stops is run again in the same build directory, within the same run, once no lake or lean process stands and the logger's first sample
+    :32 # after the stop reads free memory at or above the hold; a lock file lake leaves under .lake is removed first and named. The restarts of
+    :33 # one run are capped by RESTART_CAP, 6; each attempt's log is kept under its own name (out/<log>.attempt<k>.log, the last attempt's copied
+    :34 # to out/<log>.log), and each attempt, each stop, each restart and a stop at the cap (END STOPPED) is a line of the memory log and of the
+    :35 # build's times, with their count in out/restarts.txt. A build completed under the hold is one whose last pass, lake build of the whole
+    :36 # target, exits 0 with no stop during it; it writes COMPLETED UNDER THE HOLD to the memory log, and each test of whether the build
+    :37 # completed reads that line with no STOP line after it. With the restore on, the build is one part with no restart, as before.
+    :38 # From b810, its second trial (route [T](2)(i) beside (ii), relay data/b810_source_build.txt, after run 49237776631 stopped seven times with
+    :39 # the same heavy modules ready at each stop): with the restore off, part one no longer takes the target's modules outside the Window folder
+    :40 # by name; it builds the closure of the target, read from the import lines of the source at the ref, in its topological order, PART_SIZE
+    :41 # modules at a time (out/order.txt, out/chunks.txt, each chunk's attempts under out/part_one/, all of them joined in out/build_part_one.log),
+    :42 # so that no more than PART_SIZE modules are ready to lake at once; a chunk that the logger stops is run again one module at a time, each a
+    :43 # restart within the same cap. Part two and the restore on are as above.
+  THE LIST OF FILES DIFFERING BEFORE THE MERGE (data/b810_files_differ.txt): THE COUNT: files differing 1 ; the one file DIFFERS ; refusing the merge 0 ; names absent 0, new 0 ; the six the same 6 of 6 ; CONTROLS 17 OF 17 AS WANTED | THE VERDICT: MAIN MAY BE MOVED TO 0101b09b BY (4)(f), THE ONE FILE DIFFERING AND NOTHING ELSE ; NO TAG
+    M .github/workflows/build-module.yml -- STANDS AT v0.60, THE ONE FILE OF (4)(d)
+  THE MERGE ((4)(f)): MADE: the kernel`s main moved from b969d759 to 0101b09b by the standing route, read back at the remote ; no tag cut and none moved
+  THE COMPARISON OF (5) (data/b810_print_comparison.txt, beside run 49186723588): **THE TWO PRINTS AGREE ON EVERY NAME: names 2646 and 2646, differing 0 ; CONTROLS 9 OF 9 AS WANTED.**
+    the names that differ: NONE
+  THE SENTENCE OF (6)(a): "SIDE-explicit-formula at b969d759, the commit of the tag v0.60, was built from its source in one run with nothing restored, under the runner's memory hold, and the axioms that run prints agree name by name with those of the restored run on which the tag's prints were read."
+  THE LEDGER LINES OF (7): **WRITTEN: OPEN_TRAILS 20952 TO 20956 LINES, sha256 148418f15b46d862 ; TEXTS 2 OF 2.**
+    read back: **READ BACK AT THE REMOTE MAIN 20912766: 2 OF 2 EQUAL ; THE TIP THE ACT PUSHED YES.**
+    no registry row, no source row and no line of a paper written ((7))
+  THE CORRIGENDUM LINES (ev), (ew), (ex): ENTERED, as (1) above
+  THE ENTRIES OF [W], [W1] TO [W3]: BANKED at data/b810_author_words.txt by tools/standing/append.py at 06:20:30Z, before any clause resting on one ; none struck
+  THE LEADS OF [T](3):
+    (i) THE SIX OF b766`S STOPS AT b807`S STOP: CHECKED AND STRUCK: 0 of the six building or ready at run 49164959202`s stop, each with an import not built ; (N1) REFUTED (data/b810_source_build.txt ; misses (2))
+    (ii) A RUN FROM A BRANCH BUILDS THE COMMIT ITS REF NAMES: CHECKED AND USED: each run`s workflow read at push-b810-source`s tip (36284676, then 0101b09b) and its built ref b969d759, EQUAL in every read row ; no commit on main for the trial
+    (iii) THE RESTART AFTER THE LOGGER`S SAMPLE ABOVE THE HOLD: CHECKED AND USED, its place moved: the wait reads the logger`s own samples in out/mem.log, no lake or lean left and the last sample after the STOP at or above the hold, inside the part`s loop (run_part) and not the logger`s, so that the logger stays as it was ; each RESTART line carries the sample it waited for
+    (iv) EACH ATTEMPT`S LOG UNDER ITS OWN NAME: CHECKED AND USED: build_part_one.attempt1.log to .attempt7.log in run 49237776631, each read for the job it reached ; in the second route each chunk`s attempts under out/part_one/ by the chunk`s name
+  THE LIST OF (3)(d): data/b810_writes_after_lock.txt, banked at step zero ; at a record close it runs from the root commit
+
+## THE CLAUSES OF (2), EACH WITH ITS USE OR NOT USED
+  (R396)(2)(a)   THE FOUR RUNS MOVED TO THE DEPOSIT ACT                         USED at step 2 (relay 19f99a92): amendment row 1 ; data/b810_remote_heads.txt read in the post-push suite`s place
+  (R396)(2)(b)   THE LATER PUSHES                                               USED: push-b810-preroot in the relay, moved forward before each push ; push-b810-source in the kernel, pushed alone at each kernel commit, then to main by the standing route ; nothing deleted
+  (R396)(2)(c)   THE ARMS FOLLOW THE WORDS                                      USED at step zero: the worklist set to (R420) at stage one, the W list banked ; no amendment row after row 1
+  (R396)(2)(d)   PROBE OUTPUT OUTSIDE THE TRACKED TREE                          USED: the seat`s makers, simulations and readers in the scratch folder (wfsim810.py, wfsim810b.py, order810.py, the waits), the runs` artifacts under RUNS on the data volume
+  (R396)(2)(e)   BANKS PUSHED, THE PUSH CHECK READ BEFORE EACH PUSH             USED: the push check read before each push of the relay ; ONE relay push REFUSED at the tool (07:12:35Z: a step row not committed and a pushed bank rewritten, defects (f), (g)), nothing pushed, mended forward
+  (R396)(2)(f)   A ROW AFTER THE SEAL IN THE COUNTER`S FORM                     a record close takes no seal ; every row of the events and defects banks carries its actor and tag
+  (R396)(2)(g)   THE DEFAULT AT A REFUSAL OF THE CLOSE                          NOT USED: no refusal of the close met to this page
+  (R396)(2)(h)   THE HOST`S RESTART FLAG                                        USED at every commit: the flag read, clear at each
+  (R397)(2)(l)   THE PAPERS` COMMITS                                            USED: the two ledger lines in one papers commit, its step row committed before the push, pushed and read back (b810_PLACE-papers_push-b810-preroot_push_out.txt)
+  (R397)(2)(m)   THE CHAIN READ FIRST AFTER A SUMMARY                           KEPT at :65481, :66206 and :67393 (events (12), (19), (29)) ; NOT KEPT at :64668 (events (4), defect (a)) and at :68155, where the seat`s progress note was written in its memory folder outside the relay before the chain read (events (31), defect (j))
+  (R399)(2)(p)   THE AMENDMENT ROWS FIRST                                       USED at step 2 (relay 19f99a92), straight after the opening row
+  (R399)(2)(r)   PROBE OUTPUT OUT OF THE TRACKED TREE                           USED: as (R396)(2)(d) above
+  (R399)(2)(s)   THE CHAIN READ FIRST, THE OPENING LINE OF THE PROGRESS NOTE    AS (R397)(2)(m) above, kept and not kept at the boundaries it names ; the progress note written at the record close
+  (R401)(2)(w)   A REPAIR IS A FORWARD COMMIT                                   USED: the reader`s route command after a refused push (864b1777, defect (f)) ; the dispatch tool`s commit check mended for one commit a trial (81ca399a) and its hour read from the table set again (29e8b77d) ; the ledger tool mended after its dry (4230eed5) ; the workflow`s order file written with LF before its commit (events (27)) ; this close tool mended forward 2 time(s) after its first commit ; no pushed commit rewritten
+  (R401)(2)(x)   A QUESTION THROUGH THE COMPOSER ALONE                          USED at the root alone, put as banked ; no question before it
+  (R401)(2)(y)   A TOOL`S SENTENCES SET AGAINST THEIR BANKS AT ITS DRY RUN      KEPT: the dispatch tool`s controls 33 of 33 at each mend, the reader`s 12 of 12, the comparison tool`s 9 of 9, the remote-heads reader`s 7 of 7 ; the workflow`s build step run with lake stubbed in seven and in eight planted scenarios before each kernel commit ; the ledger tool`s dry HELD on its own control (a backtick in the papers` line) and mended forward before its write ; this page dry before written
+  (R401)(2)(z)   AFTER A SUMMARY THE CHAIN READ IS THE NEXT CALL                AS (R397)(2)(m) above, kept and not kept at the boundaries it names
+  (R401)(2)(aa)  NO LINE QUOTED THAT HOLDS A ZERO`S FIGURE                      KEPT: nothing computed at a zero ; this page screened for the figures
+  (R402)(2)(ac)  [U3] AND THE EIGHT LETTERS                                     USED: carried unchanged ; no letter withdrawn, no pushed row rewritten
+  (R403)(2)(ae)  THE CONTINUATION AFTER A STOP                                  NOT USED: no stop of the act ; the summaries met were no stop, each continued by the chain read
+  (R403)(2)(af)  EACH PART BANKED AND PUSHED BEFORE THE NEXT                    USED as (R420)(2)(bu) below
+  (R404)(2)(t)   THE DELETE, NAMED                                              NOT USED: no branch deleted ; the act`s kernel branch stands
+  (R405)(2)(ah)  STEP ZERO WHOLE                                                USED: the step-zero banks committed and the relay pushed and read back at f12a41f8, before component 1
+  (R420)(2)(bt)  THE TOOLS                                                      USED: b808`s kernel route with its control set to the one file (4e63656c), the dispatch tool (baa9397d, mended at 81ca399a and 29e8b77d), b767`s reader carried (609f9d1d, its route command 864b1777 and its trial2 command e4b38fb2), the price tool (d33914e9) and the re-price beside it (29e8b77d), the comparison tool (0808c772), the ledger tool (91e602b1, mended 4230eed5), the remote-heads reader (6fbd5634) and this close ; each under this act`s name and committed before its run ; the control refusing an edit of a file standing at a tag set to the one file of (4)(d) in the route`s commit (4e63656c)
+  (R420)(2)(bu)  THE PARTS BY (2)(af)                                           USED: the read of (3)(e), each route`s statement, each dispatch with its read and the comparison of (5), each banked, its step row written and the relay pushed and read back before the next ; each dispatch`s row committed before its send ; the kernel`s remote read before each kernel commit and again before its push
+  (R420)(2)(bv)  THE REPEATS, RESTATED                                          USED: restated, numbered, at step zero and after each summary ; the chain read the next call after each but the first and :68155 (defects (a), (j)) ; ONE READ, ONE REDIR, TWO PIPE (the hook`s bank, 4 rows, by kind) sent and refused by the hook ; the tool committed before every run of it ; each wait on a run sent to the background from its start, no second run beside it
+
+## THE DEFAULTS OF (11), EACH AS USED
+  the root`s answer not ready at the closing                 -> the recommended option                             NOT USED: the root answered at 2026-12-14T13:51:32.698Z ; read at (14)
+  the papers` captures                                       -> staged after a masked read                         USED: the papers` push capture read masked before its stage
+  the hour of (3)(b)                                         -> the order of (3)(c)                                NOT REACHED: the close begun at 2026-12-14T08:55:15Z, before 2026-12-14T11:50:22Z ; no run sent after the close began
+  a dispatch late at that hour                               -> read and printed, nothing merged on it             NOT USED: every dispatch read before the close`s hour
+  a stop of any kind                                         -> (2)(ae), no question                               NOT USED: no stop of the act
+  a refusal of the close                                     -> (R396)(2)(g)                                       NOT USED: none met to this page
+  a NOT CLEAR naming [U3] alone                              -> the record close`s words, an event, no question    NOT USED: none met to this page
+  a doubt the composer cannot carry                          -> the clause as written, the doubt an event          NOT USED: no doubt entered as an event
+  a route needing a second file, a larger runner or a setting -> not taken, said in one line, carried to the root   NOT USED: the one file sufficed
+
+## THE READ-BACKS (each commit of the act against its remote, read once per repository)
+  relay: remote main 6198cb1f (read) ; commits 61 ; at or under the remote 61 ; step rows 46, each among the commits True
+  PLACE-papers: remote main 20912766 (read) ; commits 1 ; at or under the remote 1 ; step rows 1, each among the commits True
+  SIDE-explicit-formula: remote main 0101b09b, push-b810-source 0101b09b (read) ; the act`s commits 2 ; under a remote head 2 ; main local 0101b09b
+  the gated repository: remote main 47586653 ; the act`s commits after 47586653: 0 (it takes no file at this act)
+  the remote heads: ### ### **THE REMOTE HEADS: REPOSITORIES 6, READ 6 ; REFS 19 ; EQUAL 19 ; NOT EQUAL 0 ; ABSENT 0 ; UNREAD 0 ; CONTROLS 7 OF 7 AS WANTED ; EACH REMOTE AT THE COMMITS WANTED**
+  the scans: ### ### **THE SCANS: BANKS 46 ; FERRY HITS 0 ; IDENTIFIER KINDS 0 BANKS ; HOST FORMS 0 ; PROFILE NAME 0 ; PROFILE PATHS 0 IN 0 BANKS ; CONTROLS 12 OF 12 AS WANTED ; 65 s ; WRITTEN.**
+
+## THE EVENTS AND DEFECTS
+  events 39 (data/b810_events.txt and the rows after the root) ; defects 11 (data/b810_defects.txt and the rows after the root), lettered a, b, c, d, e, f, g, h, i, j, k
+  the hook`s own bank: data/b810_hook_refusals.txt, its rows 4 ; committed once at relay 56d96f99 and pushed (defects (h), (i)), not staged again ; its line names a path under the relay`s folder
+  the seat`s misses: data/b810_misses.txt
+
+## THE NAVIGATOR`S EXPECTATIONS, EACH READ ON ITS OWN
+  (N1) DOES NOT HOLD -- 0 of the six of b766`s stops building or ready at run 49164959202`s stop (data/b810_source_build.txt) ; a test
+  (N2) HOLDS -- runs from source read 2 of the cap 4, completed dispatch 2 ; a test
+  (N3) HOLDS IN THE SAME NAMES AND THE SAME AXIOMS AT EVERY NAME -- **THE TWO PRINTS AGREE ON EVERY NAME: names 2646 and 2646, differing 0 ; CONTROLS 9 OF 9 AS WANTED.** ; its figure: 2640 names ; the restored file`s entries read: 2646 ; the two DIFFER (the count read governs; the navigator`s figure printed beside it) ; a test
+  (N4) HOLDS -- the control run 49272496209 KERNEL ; the workflow`s difference from b969d759 at 0101b09b: .github/workflows/build-module.yml ; a test
+  (N5) DOES NOT HOLD -- questions put to the author but the root`s 0 ; commits not at their remote: NONE ; the kernel`s commits not under a remote head: NONE ; the remote heads EQUAL ; the scans: ### ### **THE SCANS: BANKS 46 ; FERRY HITS 0 ; IDENTIFIER KINDS 0 BANKS ; HOST FORMS 0 ; PROFILE NAME 0 ; PROFILE PATHS 0 IN 0 BANKS ; CONTROLS 12 OF 12 AS WANTED ; 65 s ; WRITTEN.** ; a host`s path in the hook`s bank committed at 56d96f99 (defect (i)) ; a test
+
+## WHAT (12) LEAVES TO THE ACTS AFTER, EACH CARRIED BY ONE LINE
+  To the next act of a build that cuts a tag: the tag is cut on a run from source by this act`s route, dispatch 2`s ((6)(a))
+  To the navigator`s seat: no name (5) names ; the seat`s misses (data/b810_misses.txt) ; whether the deposited edition of A Place to Stand states the conjunction`s count as the claim ; whether a papers act should say in the pins of the papers that cite SIDE-explicit-formula that the build at v0.60 was made from source in this act`s run, and at which editions
+  To each paper`s next edition: its waiting items ; for Which Structure Confines the Zeros? and the criterion paper, the family`s statement as a theorem
+  To the author`s word: the title of Chapter 16 of A Place to Stand ; which papers and which kernels deposit, and when, each a decision of its own ([W3]) ; the marks on the read of "independent" ; the six matters of the deposit map
+  To later Lean acts: what the explicit formula would read at a form that does not represent 1 ; a later computing act for the prediction b800 did not run ; the prints of W-ORD-PRINTS-TWELVE-KERNELS ; W-ORD-DETECTION-DUAL
+  To the next act that edits the relay`s tools: the citation route`s template ; the mask of the gate`s and the sweep`s form ; [U3] and the eight letters ; the reference comparison ; the scan`s line on the contribution statement ; the card`s ritual reader ; the keys tool`s foot ; the citation readers` four halts ; the order of the tag and the prints by name ; the reader of a wrapped entry of the axioms file made the prints reader`s own ; an unstage route in the one-call tool (defect (h))
+
+## THE ROOT ((14))
+  the root`s answer: "The papers' next editions (Recommended)"
+  the act root: b810 936d4eb6968f01628d77212fc238ba88dd65305bb45b69e66d7f63b7425784d0 c180752edb113fb5946ac8ee6979e60c07e1b7558ef6c82d113efe1b07bac1b4
+
+### ### **b810 CLOSED AS A RECORD CLOSE: THE OUTCOME (6)(a) ; DISPATCHES 3 (FROM SOURCE 2, COMPLETED 1 ; THE CONTROL KERNEL) ; [T](1) MET 8 OF 8 ; THE MERGE MADE AT 0101b09b ; THE COMPARISON AGREE ON EVERY NAME ; NO TAG CUT, NONE MOVED ; THE LEDGER LINES 2 ; QUESTIONS BUT THE ROOT`S 0 ; THE PAGE AT HOUR 5.41 OF 6.00 WITH THE ROOT`S WAIT APART.**
