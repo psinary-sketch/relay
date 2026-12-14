@@ -11,3 +11,11 @@ push_gated: visibility -> relay PUBLIC (relay data/repo_visibility.txt) ; the pu
 push_gated: REFUSED AT THE TOOL -- THE STEP BANK data/b810_steps.json CARRIES AN UNCOMMITTED ROW (commit the step rows before the push). NOTHING IS PUSHED
 push_gated: REFUSED AT THE TOOL -- A PUSHED BANK REWRITTEN: data/b810_source_build.txt differs from its pushed form other than by an append (write the corrected form to a new bank at a suffixed path, data/b810_source_build_2.txt, with a dated note naming the pushed one). NOTHING IS PUSHED
 push_gated: REFUSED AT THE TOOL (pushcheck exit 13). NOTHING IS PUSHED
+push_gated: capture on -> /d/relay/tools/../data/b810_relay_push-b810-preroot_push_out.txt (2026-12-14T07:16:32Z)
+push_gated: visibility -> relay PUBLIC (relay data/repo_visibility.txt) ; the push date 2026-12-14
+push_gated: pushcheck CLEAR -- branch push-b810-preroot stands; data/b810_steps.json committed
+push_gated: repo /d/relay ; branch push-b810-preroot ; tip ed9f601f36f016023be4e8861bcd14ba810a6fda ; checkout before main
+To https://github.com/<account>/relay.git
+   f12a41f80..ed9f601f3  push-b810-preroot -> main
+push_gated: main read back at the remote: ed9f601f36f016023be4e8861bcd14ba810a6fda
+push_gated: DONE -- main and 0 tag(s) pushed and read back
