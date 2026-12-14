@@ -35,6 +35,7 @@ kernel's remote is read from its own git config at each call and its account pri
   read EF <n> <run>                                   the run's read row: exit, stop, errors, axioms, the act's names against the base
   compare EF <run_a> <run_b>                          two runs' axioms files line for line
 """
+import datetime as DT
 import hashlib
 import io
 import json
@@ -74,6 +75,10 @@ RESTORE_KERNELS = ('EF',)  # ### the input restore stands in SIDE-explicit-formu
 OPENING = '2026-12-14T06:26:22Z'       # ### the opening row, relay e0299ffa (step 1)
 LAST_BEGUN = {'source': '2026-12-14T08:26:22Z',    # ### (R420)(3)(c): the trial begun by hour 2 (data/b810_price.txt)
               'control': '2026-12-14T10:50:22Z'}   # ### (R420)(3)(b), (c): at the close's hour no further run is sent
+# ### (R420)(3)(a): the table set again on the trial's read (tools/b810_reprice.py) moves the close's hour; the control is begun by it
+_RP = os.path.join(D, 'b810_reprice.json')
+if os.path.exists(_RP):
+    LAST_BEGUN['control'] = json.load(open(_RP, encoding='utf-8'))['control_by_at']
 FERRY = 'data/b810_ferry.txt'
 ITEMS = {'source': ('EF', FERRY, "Each run from source is dispatched from the act's branch with the ref b969d759, the commit of v0.60"),
          'control': ('EF', FERRY, 'One run with the restore on, from the same branch at the same ref, after the edit')}
@@ -679,7 +684,8 @@ def controls():
         out.append((name, bool(ok), det))
 
     rd, dk = (4000, '2026-12-11T16:00:00Z'), {'C:/': 16000, 'D:/': 600000}
-    early, late, mid = '2026-12-14T07:30:00Z', '2026-12-14T11:00:00Z', '2026-12-14T09:00:00Z'
+    early, mid = '2026-12-14T07:30:00Z', '2026-12-14T09:00:00Z'
+    late = (DT.datetime.strptime(LAST_BEGUN['control'][:19], '%Y-%m-%dT%H:%M:%S') + DT.timedelta(minutes=10)).isoformat() + 'Z'   # ### past the close's hour as read
     d1 = dict(kind='dispatch', kernel=KEYS['EF'], item='source', n=1, run=101)
     r1 = dict(kind='read', kernel=KEYS['EF'], n=1, run=101, item='source')
     clean = dispatch_refusal('EF', 'source', 1, [], rd, dk, now=early, restore='off')
