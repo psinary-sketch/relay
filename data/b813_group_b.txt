@@ -1,0 +1,41 @@
+b813 -- GROUP (b) OF (R423)(4): THE TWO HALVES OVER THE FAMILY'S CONFIGURATION, WITH THEIR EQUIVALENCE AND THE POSITIVE CONTROL, [T](2) AND [T](5)(ii)
+
+### read from the kernel's tree at SIDE-explicit-formula 99726c5f (the act's branch push-b813-criterion) and from the artifacts of
+### dispatch 3 (RUNS/ef-49464053327) by tools/b813_controls.py read; the row in data/b813_dispatch_rows.json. Line counts by
+### tools/standing/peek.py count.
+
+## THE DISPOSITION: COMPILED at SIDE-explicit-formula 99726c5f, dispatch 3, run 49464053327
+  dispatch 3, at 99726c5f, the restore on: KERNEL; the exit file 0; the built ref equal; COMPLETED UNDER THE HOLD 2026-12-15T04:35:49Z
+    restarts 0 of cap 0; no stop; sorry warnings 0; the log: "[3828/3829] Built SIDEExplicitFormula.Schema.ZQ.Criterion.Halves (1.9s)",
+    "[3829/3829] Built SIDEExplicitFormula.Schema.ZQ.Criterion.PositiveControl (1.6s)", "Build completed successfully (3829 jobs)"
+  THE FILES: Schema/ZQ/Criterion/Halves.lean 76 lines ; Schema/ZQ/Criterion/PositiveControl.lean 55 lines ; the print list 9 lines added ;
+    no file standing at v0.60 edited ; no list of imports edited (no root file imports the family's modules)
+
+## THE PRINTS: NOT READ AT THIS DISPATCH, TAKEN AT THE RUN FROM SOURCE BY (5)(iii)
+  As at group (a) (data/b813_group_a.txt): the print imports the two targets alone, stopped at maxErrors 100 after 89 names (101 error
+  lines), before the act's 38 names at the list's end; the read's NOT COMPILED is its label for "no axioms line".
+
+## [T](2), EACH STATEMENT AS COMPILED, file SIDEExplicitFormula/Schema/ZQ/Criterion/Halves.lean at 99726c5f
+  :28 [T](2)(i)   fam_detector (Z : FamConfig) {A₀ : ℝ} (hc : famHCount Z A₀) (ρ₀ : ℂ) (h₀ : ρ₀ ∈ Z.carrier) (hoff : ρ₀.re ≠ 1 / 2) :
+                    ∃ k : ℝ → ℂ, B321.classK k ∧ (famZeroSide Z k).re < 0
+  :41 [T](2)(ii)  fam_online_nonneg (Z : FamConfig) (hon : ∀ ρ ∈ Z.carrier, ρ.re = 1 / 2) :
+                    ∀ k : ℝ → ℂ, B321.classK k → 0 ≤ famZeroSide Z k                  (ComplexOrder ; no count, no edge)
+  :65 [T](2)(iii) fam_config_criterion (Z : FamConfig) {A₀ : ℝ} (hc : famHCount Z A₀) :
+                    (∀ k : ℝ → ℂ, B321.classK k → 0 ≤ famZeroSide Z k) ↔ ∀ ρ ∈ Z.carrier, ρ.re = 1 / 2
+
+## [T](5)(ii), THE POSITIVE CONTROL, A CONTROL, file SIDEExplicitFormula/Schema/ZQ/Criterion/PositiveControl.lean at 99726c5f
+  :27 fam_pc_online : ∀ ρ ∈ (ofWide Wide.pcConfig).carrier, ρ.re = 1 / 2                 (Wide.pc_online, read as the family's)
+  :31 fam_pc_count : famHCount (ofWide Wide.pcConfig) 2                                  (Wide.pc_count, read as the family's)
+  :35 fam_pc_no_offline : ¬ ∃ ρ ∈ (ofWide Wide.pcConfig).carrier, ρ.re ≠ 1 / 2          (the detector's hypothesis met nowhere)
+  :40 fam_pc_nonneg : ∀ k : ℝ → ℂ, B321.classK k → 0 ≤ famZeroSide (ofWide Wide.pcConfig) k      (by [T](2)(ii))
+  :44 fam_pc_no_negative : ¬ ∃ k : ℝ → ℂ, B321.classK k ∧ (famZeroSide (ofWide Wide.pcConfig) k).re < 0
+  :50 fam_pc_criterion : ∀ k : ℝ → ℂ, B321.classK k → 0 ≤ famZeroSide (ofWide Wide.pcConfig) k   (by [T](2)(iii) with the count)
+
+## THE LEADS OF [T](6) MET IN THIS GROUP
+  (v) [T](2)(ii) AS Schema/Config.lean :52's PROOF: CHECKED AND USED; the proof carried with famZeroSide in the schema's zero side's place,
+      no summability asked (tsum_nonneg).
+  (vi) [T](2)(i) AS wide_detector's PROOF: CHECKED AND USED; scWeil, the schema's detector at scMap N ρ₀, the sum carried back by
+      scConfig_sum, with N from exists_scale.
+  (vii) THE ORDER OF ℂ: CHECKED AND USED; ComplexOrder opened for the file (scoped), negative real part refuting 0 ≤ z through
+      Complex.nonneg_iff, as Schema/Detector.lean :127 has it (the lead named Complex.le_def, which HalfScaleControl.lean :49 uses; both
+      read the real part).
