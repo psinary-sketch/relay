@@ -1,0 +1,92 @@
+{
+ "act": "b814",
+ "at": "2026-12-15T14:56:56Z",
+ "source": "kinds",
+ "patterns": [
+  "relay/data/b814_*",
+  "relay/tools/b814_*",
+  "relay/tools/acts/b814.py",
+  "relay/tools/standing/*",
+  "relay/data/act_current.json",
+  "relay/data/act_roots.txt",
+  "relay/data/b675_corrigenda.txt",
+  "relay/data/b815_rules.txt",
+  "relay/tools/mirror_prevbuild.json",
+  "relay/data/b813_*_push_out.txt",
+  "PLACE-papers/FINDINGS.md",
+  "PLACE-papers/OPEN_TRAILS.md",
+  "PLACE-papers/ERRATA.md",
+  "PLACE-papers/REGISTRY.md",
+  "PLACE-papers/BIBLIOGRAPHY.md",
+  "relay/data/b814_author_answers.txt",
+  "relay/data/b814_author_answers.json",
+  "relay/data/b814_answer_check.txt",
+  "relay/data/b814_author_words.txt",
+  "relay/data/b814_author_words_preseal.txt",
+  "relay/data/b814_address_scan_postlock.txt",
+  "relay/data/b814_address_scan_commits.txt",
+  "relay/data/b814_events_postseal.txt",
+  "relay/data/b813_steps.json",
+  "PLACE-papers/day1/*",
+  "PLACE-papers/phase1.5/*",
+  "Leveled-Foundations-Safe/*"
+ ],
+ "sources": {
+  "data/b814_ferry.txt": "3572fe1e500ef76b447a7c892ab5d485b3edb10439a09ec1d5a065b2d7cb3533",
+  "data/b814_amendments.json": "ABSENT",
+  "tools/b814_worklist.py#PP_EDITED": "3b276f8f6fedfbf6d7e511bfc1f57aee3d5eeb0f2942f64861eab17f01ca6088",
+  "data/b814_face.txt": "ABSENT",
+  "tools/b814_face_blocks.txt": "ABSENT",
+  "tools/b814_worklist.py#W_WORDS": "3b97edcdef06b441332c9c9e3b2edad9d1cce148990190eae57bd66f1496cf17"
+ },
+ "word_rows": [
+  {
+   "pattern": "relay/data/b814_address_scan_commits.txt",
+   "clause": "(R424)(1): data/b814_address_scan_commits.txt, begun by b813`s closing route and appended by the commit of b813`s leftovers (77246949) and by this act`s commits; the next act`s begun by this act`s closing route (the one-call tool`s scan after the closing commit, b764 [K19])"
+  },
+  {
+   "pattern": "relay/data/b813_steps.json",
+   "clause": "(R424)(1): b813`s step row 39 for 77246949, the commit of its leftovers under its closing phase, riding with the opening row"
+  },
+  {
+   "pattern": "relay/tools/acts/b814.py",
+   "clause": "(R424)(2): tools/acts/b814.py, the act`s module, written from (R424)`s block by tools/standing/actfile.py new, G-ACTROOT-BANKED`s list naming this act`s own banks and no bank not yet written"
+  },
+  {
+   "pattern": "relay/data/act_current.json",
+   "clause": "(R424)(3): data/act_current.json, from which the standing tools read the act"
+  },
+  {
+   "pattern": "relay/data/b675_corrigenda.txt",
+   "clause": "(R424)(1): the corrigenda bank, one row for b813 appended (shared, additive)"
+  },
+  {
+   "pattern": "PLACE-papers/day1/*",
+   "clause": "(R424)(4): the editions in day1/ (the criterion paper, Which Structure Confines the Zeros?, Spectral Inertness, The Instructions, A Place to Stand, Silence of Foundations, Exhaustive Enumeration, Third Identity Element), each a new versioned file beside its source at the name part 2 gives, which is not edited; no image line touched and no value of a zero written"
+  },
+  {
+   "pattern": "PLACE-papers/phase1.5/*",
+   "clause": "(R424)(4): the editions in phase1.5/ (the control paper, Invariance Barriers, Paths to the Critical Line, the Alpoge paper, The Exclusion Argument, The Unconditional Surround, Balance and Positivity, the Pair paper, Index Arity, The Residue of RH, The Level Curves, Simplicity of Riemann Zeros), each a new versioned file beside its source at the name part 2 gives, which is not edited; no image line touched and no value of a zero written"
+  },
+  {
+   "pattern": "PLACE-papers/REGISTRY.md",
+   "clause": "(R424)(4)(e), (9)(c): the registry rows of the twenty editions with their blocks as b803 wrote them; no dated line rewritten"
+  },
+  {
+   "pattern": "PLACE-papers/OPEN_TRAILS.md",
+   "clause": "(R424)(9)(a): the ledger line [L1]; appended, no dated line rewritten"
+  },
+  {
+   "pattern": "PLACE-papers/ERRATA.md",
+   "clause": "(R424)(9)(b): a dated line for each edition written in the form of ERRATA`s dated lines of 14 December 2026 (:1567 to :1569), saying which deposited edition the paper has or that it has none and what the kernel holds at v0.61; no entry filed; appended, no dated line rewritten"
+  },
+  {
+   "pattern": "PLACE-papers/FINDINGS.md",
+   "clause": "(R424)(2): the record close`s lines, appended where written, no dated line rewritten"
+  },
+  {
+   "pattern": "Leveled-Foundations-Safe/*",
+   "clause": "(R424)(6), (15): the gated repository, private: each paper that enters, an edition in its predecessor`s place (the predecessor removed in the same commit), the two generated maps rebuilt whole at the last entry ((6)(g)), committed, pushed by the gated push and read back at the remote; nothing else; no author identifier, nothing of the method documents"
+  }
+ ]
+}
