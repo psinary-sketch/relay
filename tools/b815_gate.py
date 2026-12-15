@@ -21,8 +21,8 @@ from each edition's own head. Committed before any run.
 (c) BESIDE IT ((R425)(2)(cf)): the paper's section of tools/b815_refcompare.py's bank (relay data/b815_refcompare.txt), quoted whole.
 (d) THE SUMMARY (b782's line (d), carried). An edition with no Summary prints its line (d) VACUOUS.
 (e) MUTUAL LIGHT: b775's sweep of the paper against each paper then inside the gated repository's clone other than its own earlier
-    edition; banked; it decides nothing. Its section against A Place to Stand v7.10 is quoted whole in the gate bank, for the read (v7.9 inside
-    until its edition v7.10 enters; at v7.10's own gate it is set apart).
+    edition; banked; it decides nothing. Its section against A Place to Stand v7.10 is quoted whole in the gate bank, for the read (v7.10 inside
+    until its edition v7.11 enters; at v7.11's own gate v7.10 is set apart).
 b782's (6)(c), carried: the count words of headings and bold lead-ins, and the sentences naming a reference line's authors, for the read.
 (R425)(6)(a), (15) THE MASK: a line of the gate's bank or the sweep's that states a figure of the control's located zero beyond four places
     (its figures by their first five places, or within a thousandth of its real part), or its height to a place beyond the unit (within five
@@ -374,7 +374,7 @@ def check(key, bank):
                             'sweep against it' if key == 'APTS' else
                             '  b782`s (6)(b), carried: A Place to Stand v7.10 (%s) NOT INSIDE THE CLONE: no line of the sweep against it') % APTS_FILE)
     else:
-        sweep_lines.append('  b782`s (6)(b), carried: THE SWEEP`S SECTION AGAINST A PLACE TO STAND v7.9 (%s), whole, %d lines, for the read of each line that sets a '
+        sweep_lines.append('  b782`s (6)(b), carried: THE SWEEP`S SECTION AGAINST A PLACE TO STAND v7.10 (%s), whole, %d lines, for the read of each line that sets a '
                            'sentence of this edition beside one of the monograph`s: where the two differ it is printed with both sentences, and it does '
                            'not hold the edition back if the edition`s sentence is the one a compiled statement or a read source carries; the closing '
                            'lists each such line for the monograph`s next edition' % (APTS_FILE, len(ap)))
@@ -415,7 +415,7 @@ def check(key, bank):
             'A NEGATION NOT READ WHOLE %d, FOR THE SEAT`S READ ; (f) THE ENTRY BY (6)(d) OR THE QUESTION OF (6)(e), AFTER THE SEVEN READS.**' % (
                 'THE SEVEN REFUSED 0' if (bft and BUILDER_OK in bft) else 'NOT READ', rs['rows'], rs['notmap'], rs['said_read'], rs['works'], rs['works_none'],
                 rs['w10'], rs['w11'], len(notpass), ('POINTERS %d FOR THE SEAT`S READ' % len(sp)) if sp is not None else 'VACUOUS, NONE IN THE EDITION',
-                len(inside), ('ITS SECTION AGAINST A PLACE TO STAND v7.9 QUOTED, %d LINES' % len(ap)) if ap else ('A PLACE TO STAND v7.9 SET APART, ITS OWN EARLIER EDITION' if key == 'APTS' else 'A PLACE TO STAND v7.9 NOT INSIDE'),
+                len(inside), ('ITS SECTION AGAINST A PLACE TO STAND v7.10 QUOTED, %d LINES' % len(ap)) if ap else ('A PLACE TO STAND v7.10 SET APART, ITS OWN EARLIER EDITION' if key == 'APTS' else 'A PLACE TO STAND v7.10 NOT INSIDE'),   # ### b815 repair after gate 1: the labels named v7.9 (defect (f))
                 len(cc), len(sd), len(sv), len(sn)))
     reach = G.jload(G.REACH)
     lb = G.line_b(key, text, G.Kern(ROOT), reach)
