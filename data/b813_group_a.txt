@@ -1,0 +1,61 @@
+b813 -- GROUP (a) OF (R423)(4): THE SCALE MAP WITH A WHOLE FACTOR, AND THE FAMILY'S CONFIGURATION CARRIED TO THE SCHEMA'S STRIP WITH ITS COUNT, [T](1)
+
+### read from the kernel's tree at SIDE-explicit-formula 7733d691 (the act's branch push-b813-criterion) and from the artifacts of dispatches
+### 1 and 2 (RUNS/ef-49461063065, RUNS/ef-49462223720) by tools/b813_controls.py read; the rows in data/b813_dispatch_rows.json.
+
+## THE DISPOSITION: COMPILED at SIDE-explicit-formula 7733d691, dispatch 2, run 49462223720
+  dispatch 1, run 49461063065, at a50ae2d5, the restore on: BREAKS; the exit file 1; one error, Scale.lean :242:13 (`nlinarith` on 1 ≤ N (N + 1) A₀); sorry warnings 0
+  dispatch 2, run 49462223720, at 7733d691 (the mend, no statement changed), the restore on: KERNEL; the exit file 0; the built ref equal;
+    COMPLETED UNDER THE HOLD 2026-12-15T04:22:10Z restarts 0 of cap 0; no stop; sorry warnings 0; the log: "[3825/3825] Built
+    SIDEExplicitFormula.Schema.ZQ.Criterion.Scale (4.0s)", "Build completed successfully (3825 jobs)"; warnings only (deprecated names;
+    the unreached fallbacks of three `first` blocks, at :245, :249, :314)
+  THE FILE: SIDEExplicitFormula/Schema/ZQ/Criterion/Scale.lean, 370 lines; the print list 29 lines added; no file standing at v0.60 edited
+
+## THE PRINTS: NOT READ AT THIS DISPATCH, TAKEN AT THE RUN FROM SOURCE BY (5)(iii)
+  The workflow's axioms print imports the target module alone and prints every name of the print list (2678); the names outside the
+  target's closure each raise an unknown-constant error, and the print stopped at Lean's limit (axioms.txt :196, "maximum number of
+  errors (100; from option `maxErrors`) reached, exiting") after 89 names, before the 29 of this group, which stand at the list's end.
+  The read's label NOT COMPILED for each of the 29 is its label for "no axioms line"; the build's exit 0 and the log's Built line are
+  what this bank reads as compiled. b808 took its prints at a dispatch whose targets were the print list's own modules
+  (data/b808_axiom_prints.txt :4); this act takes them at the run from source, as (5)(iii) orders.
+
+## [T](1), EACH STATEMENT AS COMPILED, file SIDEExplicitFormula/Schema/ZQ/Criterion/Scale.lean at 7733d691
+  :33  def scMap (N : ℕ) (s : ℂ) : ℂ := 1 / 2 + (s - 1 / 2) / N
+  :36  def scInv (N : ℕ) (w : ℂ) : ℂ := 1 / 2 + N * (w - 1 / 2)
+  :38  scInv_scMap {N} (hN : N ≠ 0) (s) : scInv N (scMap N s) = s
+  :44  scMap_injective (hN : N ≠ 0) : Function.Injective (scMap N)
+  :66  scMap_reflect N s : scMap N (Zeta23.reflect s) = Zeta23.reflect (scMap N s)                      (keeps the reflection)
+  :74  gammaOf_scMap N s : Zeta23.gammaOf (scMap N s) = Zeta23.gammaOf s / N                             (divides γ by N)
+  :79  scMap_re_half_iff (hN : N ≠ 0) s : (scMap N s).re = 1 / 2 ↔ s.re = 1 / 2                         (keeps the line)
+  :91  scMap_re_ne (hN : N ≠ 0) (h : s.re ≠ 1 / 2) : (scMap N s).re ≠ 1 / 2                             (keeps points off it)
+  :106 scMap_strip (hN : N ≠ 0) (hE : 2 * E - 1 ≤ N) (h : 1 - E < s.re ∧ s.re < E) : 0 ≤ (scMap N s).re ∧ (scMap N s).re ≤ 1
+  :124 def scConfig (Z : FamConfig) (N : ℕ) (hN : N ≠ 0) (hE : 2 * Z.edge - 1 ≤ N) : Zeta23.ZeroConfig
+         carrier := scMap N '' Z.carrier ; mult := fun w => Z.mult (scInv N w)                        (multiplicities by the inverse)
+  :165 scConfig_N Z hN hE T₁ T₂ : (scConfig Z N hN hE).N T₁ T₂ = famN Z (N * T₁) (N * T₂)
+  :205 famN_range Z t n : famN Z t (t + n) = ∑ j ∈ Finset.range n, famN Z (t + j) (t + j + 1)
+  :225 scale_log_le N t j (0 ≤ j) (j + 1 ≤ N) : Real.log (|N t + j| + 3) ≤ (N + 1) * Real.log (|t| + 3)
+  :238 scCount Z hN hE (hc : famHCount Z A₀) : B321.HCount (scConfig Z N hN hE) (N * (N + 1) * A₀)   (the count, its constant named)
+  :264 def scWeil Z hN hE hc : WeilConfig                                                              (the image with its own zero sum as rhs)
+  :273 exists_scale (Z : FamConfig) : ∃ N : ℕ, N ≠ 0 ∧ 2 * Z.edge - 1 ≤ N                             (such an N exists)
+  :282 def dilN (N : ℕ) (k : ℝ → ℂ) : ℝ → ℂ := fun x => (N : ℂ) * k ((N : ℝ) * x)
+  :285 paperFT_dilN (hN : N ≠ 0) k z : Zeta23.paperFT (dilN N k) z = Zeta23.paperFT k (z / N)
+  :326 dilN_weilTest (hN : N ≠ 0) h : dilN N (Zeta23.EF.weilTest h h) = Zeta23.EF.weilTest (dilN N h) (dilN N h)
+  :349 dilN_classK (hN : N ≠ 0) (hk : B321.classK k) : B321.classK (dilN N k)                          (stays in classK)
+  :358 scConfig_sum Z hN hE k : (∑' w : (scConfig Z N hN hE).carrier, ((scConfig Z N hN hE).mult w : ℂ) * Zeta23.paperFT k (Zeta23.gammaOf w))
+         = ∑' ρ : Z.carrier, (Z.mult ρ : ℂ) * Zeta23.paperFT (dilN N k) (Zeta23.gammaOf ρ)             (the image's sum at k is Z's at the dilate)
+  beside them: scMap_eq :47, scMap_re :53, scMap_im :57, scMap_im_mul :61, scMap_im_mem :95, scMap_mem :149, scConfig_window :154,
+  famN_split :174, famN_self :195, nat_succ_le_pow :215, dilN_even :306, dilN_contDiff :310, dilN_hasCompactSupport :316
+
+## (4)(e): THE COUNT'S CONSTANT, BOTH PRINTED
+  THE NAVIGATOR'S ([T](1), [T](6)(ii)): N (1 + log (N + 1)) A₀, through |N t + j| + 3 ≤ (N + 1)(|t| + 3) and 1 ≤ log (|t| + 3).
+  THE SEAT'S, COMPILED (scCount :238): N (N + 1) A₀, through |N t + j| + 3 ≤ (|t| + 3)^(N + 1) (scale_log_le :225, by
+  n + 1 ≤ u^n for u ≥ 2, nat_succ_le_pow :215). WHY: the power bound needs no lemma on log (|t| + 3) ≥ 1 (pc_one_le_log stands in
+  Schema/Wide/PositiveControl.lean, outside this group's imports) and its constant is a polynomial in N; the criterion asks only that
+  some count holds, so the larger constant costs nothing downstream. The navigator's constant is not compiled.
+
+## THE LEADS OF [T](6) MET IN THIS GROUP
+  (i) ROUTE A: CHECKED AND USED (data/b813_route_read.txt).
+  (ii) THE COUNT UNDER A WHOLE FACTOR: the split into N unit windows CHECKED AND USED (famN_range :205, by induction with famN_split);
+       the bound through (N + 1)(|t| + 3) CHECKED AND STRUCK in favour of (|t| + 3)^(N + 1), as above.
+  (iii) AN N EXISTS: CHECKED AND USED (exists_scale :273, exists_nat_ge, N = n + 1 ≥ 1, no case on E ≤ 1/2 needed).
+  (iv) THE DILATE: CHECKED AND USED; the constant 4 of dil_weilTest is (N : ℂ) * N in dilN_weilTest :326.
