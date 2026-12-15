@@ -1,0 +1,92 @@
+{
+ "act": "b816",
+ "at": "2026-12-15T23:16:59Z",
+ "source": "kinds",
+ "patterns": [
+  "relay/data/b816_*",
+  "relay/tools/b816_*",
+  "relay/tools/acts/b816.py",
+  "relay/tools/standing/*",
+  "relay/data/act_current.json",
+  "relay/data/act_roots.txt",
+  "relay/data/b675_corrigenda.txt",
+  "relay/data/b817_rules.txt",
+  "relay/tools/mirror_prevbuild.json",
+  "relay/data/b815_*_push_out.txt",
+  "PLACE-papers/FINDINGS.md",
+  "PLACE-papers/OPEN_TRAILS.md",
+  "PLACE-papers/ERRATA.md",
+  "PLACE-papers/REGISTRY.md",
+  "PLACE-papers/BIBLIOGRAPHY.md",
+  "relay/data/b816_author_answers.txt",
+  "relay/data/b816_author_answers.json",
+  "relay/data/b816_answer_check.txt",
+  "relay/data/b816_author_words.txt",
+  "relay/data/b816_author_words_preseal.txt",
+  "relay/data/b816_address_scan_postlock.txt",
+  "relay/data/b816_address_scan_commits.txt",
+  "relay/data/b816_events_postseal.txt",
+  "relay/data/b815_address_scan_commits.txt",
+  "relay/data/b815_steps.json",
+  "PLACE-papers/day1/A_Place_to_Stand_v7_12.md",
+  "Leveled-Foundations-Safe/*"
+ ],
+ "sources": {
+  "data/b816_ferry.txt": "24277cabb5c066e965b8f03f6456279c3df1c9d8ccfd3bcb84c774a9493fc114",
+  "data/b816_amendments.json": "ABSENT",
+  "tools/b816_worklist.py#PP_EDITED": "3b276f8f6fedfbf6d7e511bfc1f57aee3d5eeb0f2942f64861eab17f01ca6088",
+  "data/b816_face.txt": "ABSENT",
+  "tools/b816_face_blocks.txt": "ABSENT",
+  "tools/b816_worklist.py#W_WORDS": "a7e96c6f9e1aa0bd68fe3ca7a6d3430ff8e28288403592fc138861f28316ca01"
+ },
+ "word_rows": [
+  {
+   "pattern": "relay/data/b815_address_scan_commits.txt",
+   "clause": "(R426)(1): data/b815_address_scan_commits.txt, b815`s own bank, appended by b815`s last step-row commit and by the commit of b815`s leftovers (4af23f70), committed under its own name with the opening row"
+  },
+  {
+   "pattern": "relay/data/b816_address_scan_commits.txt",
+   "clause": "(R426)(1): data/b816_address_scan_commits.txt, begun by this act`s commits; the next act`s begun by this act`s closing route (the one-call tool`s scan after the closing commit, b764 [K19])"
+  },
+  {
+   "pattern": "relay/data/b815_steps.json",
+   "clause": "(R426)(1): b815`s step row 40 for 4af23f70, the commit of its leftovers under its closing phase, riding with the opening row"
+  },
+  {
+   "pattern": "relay/tools/acts/b816.py",
+   "clause": "(R426)(2): tools/acts/b816.py, the act`s module, written from (R426)`s block by tools/standing/actfile.py new, G-ACTROOT-BANKED`s list naming this act`s own banks and no bank not yet written"
+  },
+  {
+   "pattern": "relay/data/act_current.json",
+   "clause": "(R426)(3): data/act_current.json, from which the standing tools read the act"
+  },
+  {
+   "pattern": "relay/data/b675_corrigenda.txt",
+   "clause": "(R426)(1): the corrigenda bank, one row for b815 appended (shared, additive)"
+  },
+  {
+   "pattern": "PLACE-papers/day1/A_Place_to_Stand_v7_12.md",
+   "clause": "(R426)(4): the one edition, a new versioned file beside its source at the name part 2 gives, which is not edited; no image line touched and no value of a zero written"
+  },
+  {
+   "pattern": "PLACE-papers/REGISTRY.md",
+   "clause": "(R426)(4)(e), (9)(d): the registry row of the edition written with its block as b815 wrote them; no dated line rewritten"
+  },
+  {
+   "pattern": "PLACE-papers/OPEN_TRAILS.md",
+   "clause": "(R426)(9)(a): the ledger line [L1]; appended, no dated line rewritten"
+  },
+  {
+   "pattern": "PLACE-papers/ERRATA.md",
+   "clause": "(R426)(9)(b): a dated line for the edition written in the form of ERRATA`s dated lines of 15 December 2026 (:1611 to :1623); no entry filed ((9)(c)); appended, no dated line rewritten"
+  },
+  {
+   "pattern": "PLACE-papers/FINDINGS.md",
+   "clause": "(R426)(2): the record close`s lines, appended where written, no dated line rewritten"
+  },
+  {
+   "pattern": "Leveled-Foundations-Safe/*",
+   "clause": "(R426)(6), (15): the gated repository, private: the edition that enters, in its predecessor`s place (the predecessor removed in the same commit), the two generated maps rebuilt whole at the entry ((6)(g)), committed, pushed by the gated push and read back at the remote; nothing else; no author identifier, nothing of the method documents"
+  }
+ ]
+}
