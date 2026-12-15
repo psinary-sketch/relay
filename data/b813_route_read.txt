@@ -1,0 +1,35 @@
+b813 -- STEP ZERO, (R423)(3)(f): THE SEAT READS BEFORE IT WRITES, AND WHICH ROUTE OF [T](6)(i) IT TAKES, AND WHY (2026-12-15T03:44Z)
+
+### Read in SIDE-explicit-formula at main 0101b09b (v0.60 at b969d759 the same in these files): Schema/Wide/HalfScale.lean whole (:1-:288,
+### read at step zero after the summary of the session, and before it), Schema/Config.lean :1-:77 (the clause's :20 to :75 within it),
+### Schema/Detector.lean :1-:30 and :95-:129 (the clause's :99 to :125 within it); beside them Schema/ZQ/Family.lean :1-:200 (FamConfig :82,
+### ofWide :93, famWindow :104, famN :107, famHCount :110, famZeroSide :123, FamExplicitFormula :135), Zeta23/Defs.lean :121-:162 (gammaOf,
+### reflect, ZeroConfig with its CLOSED strip 0 <= Re <= 1, window, N) and RestBound.lean :44 (HCount). No Lean written before this bank.
+
+## WHAT THE READ FINDS
+  (1) HalfScale's route is fixed to WideConfig: halfConfig takes a WideConfig, whose strip is -1/2 < Re < 3/2 (Wide/Config.lean :28), and
+      maps it by s -> 1/2 + (s - 1/2)/2 into the schema's closed strip; half_count splits a window of height two into two windows of height
+      one (wide_N_two) and bounds each by log(|2t + j| + 3) <= 2 log(|t| + 3); the dilate x -> 2 k(2x) stays in classK (dil_classK) and
+      carries the half-scale sum to the wide one (halfConfig_sum); wide_detector calls Schema/Detector.lean :99 at halfWeil, a WeilConfig
+      whose rhs is its own zero sum, so ef holds by rfl.
+  (2) The family's configuration has its strip a parameter, 1 - edge < Re < edge (Family.lean :82), and the edge of famZeroConfig is
+      3/2 + n for the n of exists_famEdge_nat (FamBound.lean :159), not 3/2 in general. A FamConfig of edge above 3/2 is no WideConfig.
+  (3) The detector (Detector.lean :99) asks a WeilConfig, a configuration of the schema's closed strip with the count HCount; its window
+      kWindow lies in classK; online_imp_h2_sign_cfg (Config.lean :52) is the forward half, its proof reading only that each point is on
+      the line, the multiplicity's cast nonnegative and paperFT (weilTest h h) at a real ordinate equal to normSq: it asks nothing of the
+      strip or the count.
+
+## THE ROUTE TAKEN: ROUTE A, ONE MAP WITH A WHOLE FACTOR N
+  The map s -> 1/2 + (s - 1/2)/N for a whole N >= 1 with 2 edge - 1 <= N carries a FamConfig into the schema's closed strip (the image's
+  real part lies within (edge - 1/2)/N <= 1/2 of the line), keeping the line, the reflection and the multiplicities; the count passes over
+  N unit windows by induction on the number of windows (a window split at an interior height, as wide_N_two splits at t + 1), each bounded
+  by log(|N t + j| + 3) <= (N + 1) log(|t| + 3) through (|t| + 3)^(N + 1) >= N |t| + N + 3, the constant N (N + 1) A0; the dilate
+  x -> N k(N x) stays in classK and carries the scaled sum to the family's term by term. The positive control and the half on the line
+  read the family's configuration directly ((3) above).
+  WHY NOT ROUTE B (HalfScale's own lemmas applied j times): each lemma of HalfScale is stated over WideConfig, and a FamConfig of edge above
+  3/2 is not one ((1), (2)); route B would restate halfConfig, half_count and halfConfig_sum over FamConfig and add an induction on j over
+  the halvings, the same new lines as route A and an induction more, with 2^j in place of N. No file standing at v0.60 is edited by either
+  route ((14)); route A writes each lemma it needs anew in Schema/ZQ/Criterion/Scale.lean, beside HalfScale.lean, which it imports and does
+  not edit.
+
+### ### **THE ROUTE READ: ROUTE A, ONE MAP WITH A WHOLE FACTOR N, FOR THE STRIP OF A FAMILY'S CONFIGURATION IS A PARAMETER AND HALFSCALE'S LEMMAS ARE STATED OVER WIDECONFIG ALONE ; READ BEFORE ANY LEAN WRITTEN.**

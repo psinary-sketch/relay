@@ -1,0 +1,80 @@
+b813 -- STEP ZERO, (R423)(3)(d): THE FILES WRITTEN AFTER THE LOCK, EACH WITH THE STEP THAT WRITES IT (2026-12-15T03:45Z)
+
+### Written by the seat at step zero, before any score reads it, from b812's bank (data/b812_writes_after_lock.txt). (3)(d): "THE FILES
+### WRITTEN AFTER THE LOCK: banked at step zero as b812 banked its own". b812's form, the newest record close, its rows set to this act's
+### names and its evidence to b812's own close (its ledger tools c015e55c, row 19; the papers commit 025b4133, row 20, banked 4fcc833d, row
+### 21; the close begun with the remote-heads reader a8d7cda4, row 22; its events c2116cb1, row 23; the remote heads and close scans
+### 588f8d98, row 24; the root question and its answer efd6ee67, row 25; the act root 671084c1 by the root route 921902a1, row 26; the close
+### tool repaired forward f573dd40 and 2408a6cd, rows 27 and 28; the closing page ebf01c1c, row 29; its closing push capture d3761025, row
+### 30, committed under b812's closing phase at b813's step zero; read from data/b812_steps.json and each commit's subject at step zero).
+### A score reads a change outside this list alone. An answer of the author's that orders a repair to a standing tool amends this list by
+### one row, entered with the answer's time, before the repair is committed; (R423) orders the kernel route's repair at step zero ((2)(cc),
+### relay 9914043e, before this list), and no other.
+
+## THE LOCK AT A RECORD CLOSE, AS READ
+  (R423)(2) sets a record close "in the words of (R390)(2), as b812's was" (data/b813_ferry.txt :13); (R390)(2): "No face is composed, no
+  pass in an earlier act's mode runs, no score reader runs" (data/b780_ferry.txt :13). The standing tools read the lock as
+  data/<act>_lockgate.json standing with no closing written; a record close writes no lock gate: b810, b811 and b812 tracked no lockgate,
+  face or seal hashes, and b812's close ran component 3, root, record, closing (data/b812_steps.json rows 22 to 30), its act root line
+  riding with its record commit 921902a1. THE POINT THIS LIST RUNS FROM is the root commit, at which tools/standing's root route fixes the
+  act's banks by their hashes, to the closing commit; "before the lock" read as before that commit. Where this act takes a lock after all (a
+  lock gate written on an answer of the author's), the same list stands from that lock, and the rows marked LOCK ONLY engage.
+
+## THE LIST: path | the step and the tool that writes it | the evidence
+  data/act_roots.txt | the root: the act root appended by tools/standing's root route (one line, chained from b812's 671084c1) | b812 record 921902a1 ; b808 its record route in parts
+  data/b813_act_root.json | the root: the root route | b812 921902a1
+  data/b813_act_root.txt | the root: the root route | b812 921902a1
+  data/b813_root_banks_parts.json | the root: the root route computed in parts | b808 2f0a353b
+  data/b813_root_banks.json | the root: the root route, the banks it reads with their hashes, where it writes them whole | b801 f8f3e0c1
+  data/b813_root_banks.txt | the root: the same | b801 f8f3e0c1
+  data/b813_bank_hashes.json | the root route; and the record answers route, which writes it beside the answers pair | b812 efd6ee67 ; b783 events (73)
+  data/b813_events.txt | the root: the root commit or the commit before it carries the events bank's last hand rows | b812 588f8d98, efd6ee67, 921902a1
+  data/b813_defects.txt | the root: the root commit or the commit before it carries the defects bank's last hand rows | b812 c2116cb1, 921902a1
+  data/b813_misses.txt | the root: the commit before it carries the seat's misses' last rows | b812 588f8d98
+  data/b813_steps.json | tools/standing/commit.py, a row after each commit of the act (a step-rows commit writes none of its own) | b812 ebf01c1c, d3761025
+  data/b813_address_scan_commits.txt | tools/standing/commit.py, its scan appended at every commit; standing.act.by_design | b812 efd6ee67, ebf01c1c, d3761025
+  data/b813_relay_push-b813-preroot_push_out.txt | tools/push_gated.sh, the capture of each relay push of push-b813-preroot (the root and closing pushes among them; where the one-call tool moves the stage branch forward nothing is deleted, (2)(t)) | b812 588f8d98, efd6ee67, 921902a1
+  data/b813_relay_push-b813-record_push_out.txt | tools/push_gated.sh, the capture of a relay push on push-b813-record where the record is pushed on that branch (b783 trap) | b785 closing
+  data/b813_PLACE-papers_push-b813-<word>_push_out.txt | tools/push_gated.sh, the capture of each papers push, where one is made ((7)'s ledger line is pushed before the root) | b812 4fcc833d
+  data/b813_SIDE-explicit-formula_push-b813-<word>_push_out.txt | tools/push_gated.sh, the capture of each kernel push, where one is captured so; the kernel's commits, the tag v0.61 and main brought forward fall before the root ((4), (5)) | b808 (its kernel pushes before its root)
+  data/b813_remote_heads.txt | the close: one read of each remote's head after the last push, standing in the post-push suite's place by amendment row 1 ((2), (R396)(2)(a)) | b812 588f8d98
+  data/b813_author_answers.txt | tools/standing/fold.py record answers (the pre-root route), the root question's answer appended; standing.act.answer_banks | b812 efd6ee67
+  data/b813_author_answers.json | the same | b812 efd6ee67
+  data/b813_answer_check.txt | the same, the answer check's output | standing.act.answer_banks
+  data/b813_question.json | the root question banked by the composer (tools/standing/rootprompt.py put) | b788 c126a0c7
+  data/b813_put_<n>.json | the composer's bank of each question put (tools/standing/rootprompt.py put), the root's of (13) | b812 efd6ee67 ; b796 0b09a9cd
+  data/b813_author_words.txt | tools/standing/append.py words, a word of the author's after the root; standing.act.by_design | (R360)(3)(ii)
+  data/b813_author_words_preseal.txt | tools/standing/append.py preseal; standing.act.by_design | (R360)(3)(ii)
+  data/b813_events_postseal.txt | tools/standing/append.py events, what is found after the root, each row with its actor and tag in the counter's form ((R396)(2)(f)); standing.act.by_design | b812 (its four rows after the root) ; b808 2f0a353b
+  data/b813_hook_refusals.txt | tools/standing/hook.py, a row at each refusal; never staged where it holds a path of the host's profile | standing.act.post_lock_appended
+  data/b813_card.txt | tools/standing/card.py write, the state card after a row | (R382)(4) [S4]
+  data/b813_wlist.json | tools/standing/wlist.py bank, after an amendment row or a change of W_WORDS | (R361)(3)(ii)
+  data/b813_amendments.json | an amendment row on an author's answer (this list's own amendment among them); row 1, (R396)(2)(a), written straight after the opening row by (2)(p) | relay f9ca8dff
+  data/b813_closing.txt | the close tool of this act (tools/b813_close.py, committed before its run), the one closing page ((2)) | b812 closing ebf01c1c
+  data/b813_address_scan_postlock.txt | LOCK ONLY: the act's scan after a lock (tools/b813_address_scan.py scan --bank); standing.act.by_design | (R374)(5) [K11]
+  tools/mirror_prevbuild.json | LOCK ONLY: standing.act.post_lock_appended names it; the mirror is the deposit act's (amendment row 1), so no write is foreseen | standing.act :190
+
+## NOT A ROW OF THIS LIST, AND SO A CHANGE INSIDE THE SPAN IF IT COMES
+  a mend of the act's own close tool after the root: b800 mended tools/b800_close.py at 082beb96, after its root, banked with a post-seal row;
+  b801 mended tools/b801_close.py at 124cdcdc after its root, banked with its rows after the root; b806 mended tools/b806_close.py at d2c3e0b6,
+  after its root (row 30) and with its act root, banked with its events after the root; b811 mended tools/b811_close.py forward at 1c19e23a
+  and f116fd02 after its root; b812 mended tools/b812_close.py forward at f573dd40 and 2408a6cd after its root (rows 27 and 28), each
+  committed before its next run; such a mend after the root at this act is an event of the act, not a write this list allows.
+  A kernel commit, a dispatch, a tag, the kernel's main brought forward or the ledger line of (7) after the root: (4), (5) and (7) fall
+  before the root; one after it is an event.
+
+## WRITTEN AFTER THE CLOSING COMMIT, AND SO OUTSIDE THE SPAN (named so that no score reads them as changes inside it)
+  data/b813_relay_push-b813-preroot_push_out.txt, its closing push appended | tools/push_gated.sh, the closing push's capture, committed at b814's step zero | b812 closing (ebf01c1c pushed after, its capture committed at b813's step zero d3761025)
+  data/b813_address_scan_commits.txt, its closing step row's scan appended | tools/standing/commit.py, the step row's scan after the closing commit | b812 (its closing step row's scan, committed at d3761025)
+  data/b814_address_scan_commits.txt | tools/standing/commit.py, the closing route's scan after the closing commit, begun for b814 | b764 [K19]
+
+## NOT WRITTEN BY THIS CLOSE ((R390)(2) as (R423)(2) carries it; b810, b811 and b812 wrote none of them)
+  the face; the gate commit's banks; the lock gate; the seal hashes; the command banks; the mirror's banks; the Project set's banks; the
+  pass in an earlier act's mode; the post-push suite (each of the last four moved to the deposit act by amendment row 1). The standing dry
+  bank is written at step zero beside the kernel route's repair (relay 9914043e), and not by the close. The events and defects banks
+  (data/b813_events.txt, data/b813_defects.txt) are edited by hand up to the root commit, which carries them, and not after it: an event
+  after the root goes to data/b813_events_postseal.txt by append.py. PLACE-papers takes its one commit for the ledger line of (7), pushed and
+  read back there; the gated repository takes no file ((14)). SIDE-explicit-formula takes the act's commits on push-b813-criterion, the
+  tag v0.61 where (5)(iv) holds, and main brought forward, all before the root ((4), (5)); no kernel branch removed, no push forced ((14)).
+  No paper is written and no source row entered ((14)). Probe output stays out of the tracked tree ((2)(r)): a run's scratch, a second run
+  of a check and any trial print go to the seat's scratch folder and to no path of this list.
