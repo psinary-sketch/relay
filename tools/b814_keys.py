@@ -386,7 +386,9 @@ def run(mode):
     UNV0 = 'CLEAN' if all(blob(f) is not None and E.git(PP, 'status', '--porcelain', '--', f).strip() == '' for f in KEEP) else 'NOT CLEAN'
     TODAY = E.utc()[:10]
     per = dict((s, sum(1 for k in keys if k['paper'] == s)) for s in ORDER)
-    gc = dict((g, sum(1 for k in keys if re.search(r'-%s\d+$' % g, k['id']))) for g in 'FRSV')   # ### part 2's groups by the keys' ids
+    gc = dict((g, sum(1 for k in keys if re.search(r'-%s\d' % g, k['id']))) for g in 'FRSV')   # ### part 2's groups by the keys' ids
+    # ### b814 mend: the first form, -<G>\d+$, read 359 of group R (dry 15:21:03Z); part 2's ids WS-R0a, WS-R0b, WS-R0c carry a letter after
+    # ### the digit; -<G>\d is the registry tool's own matcher (kinds())
     ctl = [('part 2 at its delivered bytes (%d bytes, sha256 %s; wanted %d, %s)' % (len(pb), E.sha(pb)[:16], PART2_BYTES, PART2_SHA),
             len(pb) == PART2_BYTES and E.sha(pb)[:16] == PART2_SHA),
            ('part 2 parsed: %d edition lines, %d heads, %d keys, %d kinds, ids unique within each paper %s (an id standing in two papers: %s), '
@@ -431,6 +433,10 @@ def run(mode):
     ctl += [('SYNTHETIC: %s' % w, ok) for w, ok in syn]
     # ### (2)(cf): a failed synthetic row of a stoppable kind stops its kind and carries its papers; it does not hold the others
     held = [(w, c) for w, c in ctl if not (w.startswith('SYNTHETIC: ') and syn_kind(w[len('SYNTHETIC: '):]) in STOPPED)]
+    # ### b814 mend, (R424)(4)(a), "one row a paper. They agree: the edition is written. They differ: nothing is written for that paper, and
+    # ### the closing prints both digests": a composition that differs is not written (the write takes EQUAL alone) and does not hold the
+    # ### others; the carried form held every edition on one (dry 15:21:03Z: the control paper one byte over, nineteen equal)
+    held = [(w, c) for w, c in held if not w.startswith('THE COMPOSITIONS WITH EVERY KEY')]
     ctl += [('PLANTED VERSION: %s (%s)' % (w, got), got is want) for w, got, want in version_planted()]
     ok = all(c for _w, c in held)
     W = ['%s -- (R424)(4)(a) TO (e): PART 2`S KEYS APPLIED, READ %s by tools/b814_keys.py %s; the papers` repository at HEAD %s' % (
@@ -471,9 +477,9 @@ def run(mode):
     n_eq = sum(1 for p in papers if p[0].get('verdict') == 'EQUAL')
     n_d = sum(1 for p in papers if p[0].get('verdict') == 'COMPOSED UNDER (4)(d)')
     W += ['', '### ### **KEYS %d IN %d PAPERS (GROUP F %d ; GROUP R %d ; GROUP S %d ; VERSION %d) ; APPLIED %d ; RETURNED UNDER (4)(b) %d ; RETURNED UNDER (4)(d) %d ; EDITIONS EQUAL TO PART 2 %d, '
-          'COMPOSED UNDER (4)(d) %d ; CARRIED BY (2)(cf) %d ; CONTROLS %d OF %d AS WANTED ; %s.**' % (N_KEYS, N_PAPERS, gc['F'], gc['R'], gc['S'], gc['V'],
+          'COMPOSED UNDER (4)(d) %d ; CARRIED BY (2)(cf) %d ; NOT WRITTEN, DIFFERING FROM PART 2 BY (4)(a) %d ; CONTROLS %d OF %d AS WANTED ; %s.**' % (N_KEYS, N_PAPERS, gc['F'], gc['R'], gc['S'], gc['V'],
               sum(1 for r in res for x in r['rows'] if x['verdict'] == 'APPLIED'), sum(len(r['returned_b']) for r in res),
-              sum(len(r['returned_d']) for r in res), n_eq, n_d, NC, sum(1 for _w, c in ctl if c), len(ctl),
+              sum(len(r['returned_d']) for r in res), n_eq, n_d, NC, sum(1 for p in papers if p[0].get('verdict') == 'DIFFERS'), sum(1 for _w, c in ctl if c), len(ctl),
               ('WRITTEN' if mode == 'write' else 'DRY, NOTHING WRITTEN') if ok else 'HELD')]
     print(NL.join(W))
     if mode == 'dry':

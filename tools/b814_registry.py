@@ -41,14 +41,18 @@ REG = 'REGISTRY.md'
 BANK_TXT, BANK_JSON = os.path.join(D, 'b814_registry.txt'), os.path.join(D, 'b814_registry.json')
 # ### (5)'s order: (source, edition, the row's ID as REGISTRY's row-update reader names it at the papers' HEAD 0528671c, read by scratch
 # ### rows790.py; a control reads each again)
-_EJ = json.load(open(os.path.join(D, 'b814_editions.json'), encoding='utf-8'))['papers']
+# ### b814 mend, (R424)(4)(a) and (9)(c) "the registry rows of the editions written": the editions bank's papers whose verdict is EQUAL,
+# ### each with its row ID by its source; a paper not written (DIFFERS by (4)(a)) takes no block
+_EJ_ALL = json.load(open(os.path.join(D, 'b814_editions.json'), encoding='utf-8'))['papers']
+_EJ = [p for p in _EJ_ALL if p.get('verdict') == 'EQUAL']
 # ### (4)'s order, part 2's: (source, edition, the row's ID as REGISTRY's row-update reader names it at the papers' HEAD ac4ea525, the twenty
 # ### rows read by scratch regrows814.py; a control reads each again)
 RIDS = ('1.5c-24', 'd1-8', 'd1-3', '1.5h-8', 'd1-4', '1.5a-5', '1.5a-12', '1.5a-9', '1.5a-6', '1.5c-16',
         'd1-5', '1.5e-7', '1.5a-7', 'd1-1', '1.5a-8', '1.5g-4', 'd1-7', 'd1-2', 'd1-6', '1.5b-6')
+RIDMAP = dict(zip(KT.ORDER, RIDS))
 # ### part 2 labels one key of each paper `version`, and two of A Place to Stand's (PS-V1 at its head, PS-V2 at its foot)
 NV = {'day1/A_Place_to_Stand_v7_9.md': 2}
-EDS = tuple((p['source'], p['edition'], r) for p, r in zip(_EJ, RIDS))
+EDS = tuple((p['source'], p['edition'], RIDMAP[p['source']]) for p in _EJ)
 VERS = tuple(LG.version_of(p['edition']) for p in _EJ)
 # ### (4)(e): the files with no version in their names beside the sources; the keys tool's KEEP
 KEEP = KT.KEEP
@@ -117,7 +121,8 @@ def run(mode):
 
     eds = json.load(open(os.path.join(D, 'b814_editions.json'), encoding='utf-8'))
     byp = {p['source']: p for p in eds['papers']}
-    case([p['source'] for p in eds['papers']] == [s for s, _n, _r in EDS], 'the editions bank names the twenty sources in (4)`s order')
+    case([p['source'] for p in eds['papers']] == list(KT.ORDER) and [p['source'] for p in eds['papers'] if p.get('verdict') == 'EQUAL'] == [s for s, _n, _r in EDS],
+         'the editions bank names the twenty sources in (4)`s order, %d of them written (EQUAL), each taking a block' % len(EDS))
     rows = LG.update_rows(reg)
     case(all(n not in rows for _s, n, _r in EDS), 'PLANTED: REGISTRY at HEAD, without the blocks: the reader names none of the twenty editions')
     blocks, recs, named_ok, rowfiles, trows = [], [], True, set(), []
