@@ -1,0 +1,78 @@
+b813 -- (R423)(5): THE FILES THAT DIFFER BETWEEN v0.60 (b969d759) AND THE COMMIT TO BE TAGGED 9644ae03, WITH THE NAMES AND THE SIX STATEMENTS (tools/b813_prints.py)
+
+### git diff --name-status --no-renames b969d759 9644ae03 in SIDE-explicit-formula, read only; the allowance of (2)(cc) and (14): the print list and
+### the kernel`s list of imports modified, the five named new files of Criterion/ added, no other file differing and none removed.
+### A file outside the allowance differing, a file removed, a name of v0.60 absent, or one of the six statements not the same: no tag is cut.
+
+## THE CONTROLS, BEFORE THE ROWS
+  Family.lean edited caught: AS WANTED
+  FamLattice.lean edited caught: AS WANTED
+  FamLatticeB0.lean edited caught: AS WANTED
+  FamLatticeAll.lean edited caught: AS WANTED
+  FamTheta.lean edited caught: AS WANTED
+  FamThetaB0.lean edited caught: AS WANTED
+  FamThetaAll.lean edited caught: AS WANTED
+  Theta.lean edited caught: AS WANTED
+  a file of the control (Schema/ZQ/Main.lean) edited caught: AS WANTED
+  a vendored file of Zeta23 edited caught: AS WANTED
+  a file under Chi edited caught: AS WANTED
+  a Fam file one folder down (Schema/ZQ/OffZero/FamPlanted.lean) caught: AS WANTED
+  a removed file caught: AS WANTED
+  a new file outside the list caught: AS WANTED
+  a Fam file of the chain edited caught (EF/FamMain.lean): AS WANTED
+  a file of Schema/Wide edited caught (HalfScale.lean): AS WANTED
+  Schema/Config.lean edited caught: AS WANTED
+  the workflow file edited caught: AS WANTED
+  the workflow file differing from main`s caught: AS WANTED
+  the workflow file as main holds it admitted: AS WANTED
+  a second workflow file admitted with main`s blob caught: AS WANTED
+  the workflow at v0.60 read differing from main`s (the scope line): AS WANTED
+  a new file in Criterion/ not named caught: AS WANTED
+  the print list and the list of imports edited admitted: AS WANTED
+  the act`s five named new files admitted: AS WANTED
+  the rows as read passed: AS WANTED
+  a name of v0.60 planted absent caught: AS WANTED
+  each of the six found at v0.60: AS WANTED
+  a statement planted altered caught: AS WANTED
+
+## (i) THE FILES
+  M .github/workflows/build-module.yml -- STANDS AT v0.60 AND DIFFERS AS THE KERNEL`S MAIN 0101b09b HOLDS IT, THE BLOB THE SAME AT BOTH ((5)(i)`S ALLOWANCE)
+  A SIDEExplicitFormula/Schema/ZQ/Criterion/Control.lean -- NEW, ONE OF THE ACT`S FIVE NAMED NEW FILES
+  A SIDEExplicitFormula/Schema/ZQ/Criterion/Criterion.lean -- NEW, ONE OF THE ACT`S FIVE NAMED NEW FILES
+  A SIDEExplicitFormula/Schema/ZQ/Criterion/Halves.lean -- NEW, ONE OF THE ACT`S FIVE NAMED NEW FILES
+  A SIDEExplicitFormula/Schema/ZQ/Criterion/PositiveControl.lean -- NEW, ONE OF THE ACT`S FIVE NAMED NEW FILES
+  A SIDEExplicitFormula/Schema/ZQ/Criterion/Scale.lean -- NEW, ONE OF THE ACT`S FIVE NAMED NEW FILES
+  M print_targets.txt -- STANDS AT v0.60, THE ALLOWANCE (THE PRINT LIST OR THE LIST OF IMPORTS)
+  the workflow file`s blob: at v0.60 c1fd1a54 ; at main 0101b09b bdb24a0d ; at 9644ae03 bdb24a0d ; the tip`s the same as main`s: YES
+  lines added 826, removed 21 (git diff --numstat b969d759 9644ae03) ; Family.lean the same blob at both: YES
+
+## (ii) THE NAMES: the family`s files at v0.60 34, at 9644ae03 39 ; names declared at v0.60 403, at 9644ae03 451 ; of v0.60 absent at 9644ae03 0 ; new at 9644ae03 48 (dilN, dilN_classK, dilN_contDiff, dilN_even, dilN_hasCompactSupport, dilN_weilTest, exists_scale, famN_range, famN_self, famN_split, famR_control_one_ne_zero, fam_config_criterion, fam_control_offline, fam_criterion_control, fam_criterion_of_represents_one, fam_detector, fam_online_nonneg, fam_pc_count, fam_pc_criterion, fam_pc_no_negative, fam_pc_no_offline, fam_pc_nonneg, fam_pc_online, fam_weil_criterion, gammaOf_scMap, nat_succ_le_pow, paperFT_dilN, scConfig, scConfig_N, scConfig_sum, scConfig_window, scCount, scInv, scInv_scMap, scMap, scMap_eq, scMap_im, scMap_im_mem, scMap_im_mul, scMap_injective, scMap_mem, scMap_re, scMap_re_half_iff, scMap_re_ne, scMap_reflect, scMap_strip, scWeil, scale_log_le)
+
+## (iii) THE SIX STATEMENTS b808 NAMED, EACH WHOLE AT BOTH
+  familyBody_of_a_one_b_one (SIDEExplicitFormula/Schema/ZQ/EF/FamMain.lean)
+    at v0.60: theorem familyBody_of_a_one_b_one : (Q : BinForm) → Q.a = 1 → Q.b = 1 → FamilyBody Q
+    at 9644ae03: theorem familyBody_of_a_one_b_one : (Q : BinForm) → Q.a = 1 → Q.b = 1 → FamilyBody Q
+    THE SAME: YES
+  familyBody_of_a_one_b_zero (SIDEExplicitFormula/Schema/ZQ/EF/FamMainB0.lean)
+    at v0.60: theorem familyBody_of_a_one_b_zero : (Q : BinForm) → Q.a = 1 → Q.b = 0 → FamilyBody Q
+    at 9644ae03: theorem familyBody_of_a_one_b_zero : (Q : BinForm) → Q.a = 1 → Q.b = 0 → FamilyBody Q
+    THE SAME: YES
+  familyBody_of_represents_one (SIDEExplicitFormula/Schema/ZQ/EF/FamMainAll.lean)
+    at v0.60: theorem familyBody_of_represents_one : (Q : BinForm) → famR Q 1 ≠ 0 → FamilyBody Q
+    at 9644ae03: theorem familyBody_of_represents_one : (Q : BinForm) → famR Q 1 ≠ 0 → FamilyBody Q
+    THE SAME: YES
+  familyBody_of_shape (SIDEExplicitFormula/Schema/ZQ/EF/FamMain.lean)
+    at v0.60: theorem familyBody_of_shape : (Q : BinForm) → FamShape Q → FamilyBody Q
+    at 9644ae03: theorem familyBody_of_shape : (Q : BinForm) → FamShape Q → FamilyBody Q
+    THE SAME: YES
+  familyBody_control_two_one_one (SIDEExplicitFormula/Schema/ZQ/EF/FamMainAll.lean)
+    at v0.60: theorem familyBody_control_two_one_one : FamilyBody formTwoOneOne
+    at 9644ae03: theorem familyBody_control_two_one_one : FamilyBody formTwoOneOne
+    THE SAME: YES
+  famC_control (SIDEExplicitFormula/Schema/ZQ/EF/FamCoeffControl.lean)
+    at v0.60: theorem famC_control (m : ℕ) : famC control m = ZQ.cQ m
+    at 9644ae03: theorem famC_control (m : ℕ) : famC control m = ZQ.cQ m
+    THE SAME: YES
+
+## THE COUNT: files differing 7 ; new 5 ; of the list 7 ; refusing the tag 0 ; names absent 0 ; the six the same 6 of 6 ; Family.lean unaltered YES ; CONTROLS 29 OF 29 AS WANTED
+## THE VERDICT: THE TAG MAY BE CUT AT 9644ae03 BY (5)
