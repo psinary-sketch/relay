@@ -38,6 +38,12 @@ import hostmask as HM          # noqa: E402
 
 ACT, NL = 'b814', '\n'
 BANK = os.path.join(D, 'b814_refcompare.txt')
+# ### b814 mend, THE AUTHOR'S WORD [W9] (15:55:20Z): with --accepted, The Control at Discriminant -23 v1.11 alone
+# ### (data/b814_editions_accepted.json), banked apart, for its gate; the comparison as kept
+ACC = '--accepted' in sys.argv
+if ACC:
+    BANK = os.path.join(D, 'b814_refcompare_accepted.txt')
+NED = 1 if ACC else 19
 MAPS = (('b777', '(R387)'), ('b778', '(R388)'), ('b780', '(R390)'))
 HIST = 'named for the history'
 STOPW = {'the', 'of', 'a', 'an', 'and', 'on', 'in', 'to', 'v'}
@@ -129,7 +135,11 @@ def run(mode):
     # ### b814: the nineteen editions written by keys, in part 2's order (the editions bank's papers whose verdict is EQUAL; the control
     # ### paper's composition differs by (4)(a) and is written nowhere)
     eds = [e for e in json.load(open(os.path.join(D, 'b814_editions.json'), encoding='utf-8'))['papers'] if e.get('verdict') == 'EQUAL']
-    case(len(eds) == 19 and len(set(e['edition'] for e in eds)) == 19,
+    if ACC:
+        eds = [e for e in json.load(open(os.path.join(D, 'b814_editions_accepted.json'), encoding='utf-8'))['papers']
+               if e.get('verdict') == 'ACCEPTED BY THE AUTHOR`S WORD [W9]' and e.get('read_back')]
+    case(len(eds) == NED and len(set(e['edition'] for e in eds)) == NED,
+         'the control paper`s edition v1.11, accepted by the author`s word [W9]' if ACC else
          'the nineteen editions written in part 2`s order, each EQUAL to part 2`s digest')
     laid, mapread = [], []
     for act, rl in MAPS:
@@ -188,7 +198,7 @@ def run(mode):
         papers.append((e, title, mp, res, t, pr))
         table.append('  %s | %s | %s' % (e['edition'], version(e['edition']), ('%s %s %s :%d' % (pr[0][1], pr[0][2]['label'], pr[0][2]['version'],
                                                                                            pr[0][2]['line'])) if pr else 'NO MAP LINE PAIRS'))
-    case(len(papers) == 19, 'nineteen papers compared')
+    case(len(papers) == NED, '%s compared' % ('one paper' if ACC else 'nineteen papers'))
     # ### planted controls on the first paper
     if papers:
         e0, t0n, mp0, res0, t0, _pr0 = papers[0]
@@ -211,9 +221,9 @@ def run(mode):
             pr_ = RC.compare(NL.join(L), mp0, banks)
             case(any(w[1] == 'Zzyzx' and w[4] for w in pr_['works']), 'PLANTED: a work the body names by author and year with no reference line printed')
         # ### b814: the first paper of this act's bank is Weil Positivity Is Equivalent to the Riemann Hypothesis, part 2's first written
-        case(not pairs(dict(label='PATHS'), t0n, e0['edition']) and pairs(dict(label='Positivity'), t0n, e0['edition']),
-             'PLANTED: the label PATHS does not pair with the first paper (Weil Positivity Is Equivalent to the Riemann Hypothesis), the label '
-             'Positivity does')
+        lab = 'Control' if ACC else 'Positivity'
+        case(not pairs(dict(label='PATHS'), t0n, e0['edition']) and pairs(dict(label=lab), t0n, e0['edition']),
+             'PLANTED: the label PATHS does not pair with the first paper (%s), the label %s does' % (t0n, lab))
     case(RW.find_rows('- A. Watkins, *A t*, 2004. Read whole.', ['Watkins'], [('b0', 'SRC-1', 'Watkins, A t (2004)')]) == [('b0', 'SRC-1', 'BY ITS AUTHORS AND YEAR')],
          'PLANTED: find_rows reads a row by its authors and year')
     stamp = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
@@ -274,6 +284,8 @@ def run(mode):
                                                      'WRITTEN' if mode == 'write' else 'DRY'))
     out += ['', verdict]
     text = NL.join(out)
+    if ACC:
+        text = text.replace('EACH REFERENCE LINE OF THE NINETEEN PAPERS', 'EACH REFERENCE LINE OF THE CONTROL PAPER`S EDITION v1.11, ACCEPTED BY THE AUTHOR`S WORD [W9],')
     print(HM.mask(text))
     if good != len(ctl):
         sys.exit('### A CONTROL NOT AS WANTED -- NOTHING WRITTEN')
@@ -284,8 +296,8 @@ def run(mode):
         sys.exit('### A HOST FORM OR AN IDENTIFIER IN THE BANK, OR NO IDENTIFIER READ -- NOTHING WRITTEN')
     with open(BANK, 'x', encoding='utf-8', newline='\n') as fh:
         fh.write(text + NL)
-    print('written data/b814_refcompare.txt (%d bytes, sha256 %s) ; identifiers read %d, in the bank 0 ; host forms 0' % (
-        len((text + NL).encode('utf-8')), sha(text + NL)[:16], len(I)))
+    print('written data/%s (%d bytes, sha256 %s) ; identifiers read %d, in the bank 0 ; host forms 0' % (
+        os.path.basename(BANK), len((text + NL).encode('utf-8')), sha(text + NL)[:16], len(I)))
     return 0
 
 

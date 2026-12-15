@@ -81,8 +81,15 @@ def run(tag, folder, builder):
 
 
 def main(argv):
+    global BANK
+    # ### b814 mend, THE AUTHOR'S WORD [W9] (15:55:20Z): "run ... the builder's check over it": with --twenty, the nineteen editions and The
+    # ### Control at Discriminant -23 v1.11 (data/b814_editions_accepted.json) together in the place of the papers inside, banked apart
+    TW = '--twenty' in argv
+    argv = [a for a in argv if a != '--twenty']
+    if TW:
+        BANK = os.path.join(RELAY, 'data', 'b814_builder_check_twenty.txt')
     if len(argv) != 1 or not os.path.isdir(argv[0]):
-        die('USAGE: b814_builder.py <scratch folder>')
+        die('USAGE: b814_builder.py [--twenty] <scratch folder>')
     SP = argv[0]
     if os.path.abspath(SP).replace('\\', '/').lower().startswith(os.path.abspath(RELAY).replace('\\', '/').lower()):
         die('THE COPIES GO UNDER THE SCRATCH FOLDER, NOT THE RELAY ((2)(r))')
@@ -93,6 +100,12 @@ def main(argv):
            if e.get('verdict') == 'EQUAL']   # ### (5): the editions written, nineteen; the control paper's composition differs by (4)(a)
     if len(eds) != 19:
         die('THE EDITIONS BANK NAMES %d EDITIONS WRITTEN, NOT 19' % len(eds))
+    if TW:
+        acc = [e for e in json.load(io.open(os.path.join(RELAY, 'data', 'b814_editions_accepted.json'), encoding='utf-8'))['papers']
+               if e.get('verdict') == 'ACCEPTED BY THE AUTHOR`S WORD [W9]' and e.get('read_back')]
+        if len(acc) != 1:
+            die('THE ACCEPTED EDITIONS BANK NAMES %d EDITIONS, NOT 1' % len(acc))
+        eds = acc + eds   # ### (6)'s order: the control paper first
     cl8 = git(CLONE, 'rev-parse', '--short=8', 'HEAD').decode().strip()
     clb = git(CLONE, 'rev-parse', '--abbrev-ref', 'HEAD').decode().strip()
     clean = git(CLONE, 'status', '--porcelain', '--untracked-files=all') == b''
@@ -190,12 +203,15 @@ def main(argv):
           ('REFUSED 0, THE ACT GOES ON' if held else 'REFUSED %d (%s)' % (len(r2[1]), ', '.join(named))) if (c1 and c3) else 'NOT READ',
           len(r2[3])))
     txt = '\n'.join(OUT) + '\n'
+    if TW:
+        txt = txt.replace('THE NINETEEN', 'THE TWENTY').replace('the nineteen editions', 'the twenty editions').replace(
+            '(the editions bank`s, EQUAL)', '(the editions bank`s, EQUAL, and [W9]`s accepted)')
     for bad in ('Users', 'ECHOCH', 'AppData', 'hotmail'):
         if bad in txt:
             die('THE BANK WOULD HOLD A HOST FORM')
     with io.open(BANK, 'x', encoding='utf-8', newline='\n') as fh:
         fh.write(txt)
-    print('written data/b814_builder_check.txt')
+    print('written %s' % ('data/b814_builder_check_twenty.txt' if TW else 'data/b814_builder_check.txt'))
 
 
 if __name__ == '__main__':

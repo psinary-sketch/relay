@@ -522,9 +522,103 @@ def run(mode):
     return 0 if all(r['read_back'] and r['source_unchanged'] for r in wrote) else 1
 
 
+# ### b814 mend, THE AUTHOR'S WORD [W9] (15:55:20Z, data/b814_author_words.txt): "The composition the keys tool made of The Control at
+# ### Discriminant -23 with all 120 keys, 95724 bytes, sha256 opening c84aa36a00909796, is accepted as the edition v1.11 in the place of part
+# ### 2's digest ... Write it". The one paper, composed as run() composes it, written where its composition reads at the word's size and
+# ### digest, with every key applied; the difference from part 2's digest read as events (21) read it (one blank line); banked apart.
+ACCEPT = dict(src='phase1.5/spectral/THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_10.md', bytes=95724, sha='c84aa36a00909796')
+ABANK, AJSON = os.path.join(D, 'b814_editions_accepted.txt'), os.path.join(D, 'b814_editions_accepted.json')
+
+
+def accept(mode):
+    t0 = E.utc()
+    pb = open(PART2, 'rb').read()
+    eds, _heads, keys, _left = parse(pb.decode('utf-8'))
+    I = ids()
+    pp_head = E.git(PP, 'rev-parse', 'HEAD').strip()
+    src = ACCEPT['src']
+    e = [x for x in eds if x['src'] == src][0]
+    ks = [k for k in keys if k['paper'] == src]
+    sb = blob(src)
+    st_ = sb.decode('utf-8')
+    comp, rows = compose(st_, ks)
+    cb = comp.encode('utf-8')
+    r = dict(source=src, edition=e['new'], keys=len(ks), named_keys=e['nkeys'], src_bytes=len(sb), src_sha=E.sha(sb),
+             want_bytes=e['new_bytes'], want_sha=e['new_sha'], comp_bytes=len(cb), comp_sha=E.sha(cb), comp_lines=comp.count(NL),
+             src_lines=st_.count(NL), rows=rows, returned=[x['id'] for x in rows if x['verdict'] != 'APPLIED'])
+    L = comp.split(NL)
+    one = [i for i in range(len(L)) if L[i] == '' and E.sha(NL.join(L[:i] + L[i + 1:]).encode('utf-8')) == e['new_sha']]
+    vk = [k for k in ks if k['item'].split(',')[0] == 'version']
+    r['version_keys'], r['version_ok'] = len(vk), version_ok(vk, e['new'], src)
+    iv_s, iv_c = idvec(st_, I), idvec(comp, I)
+    ctl = [('part 2 at its delivered bytes (%d, %s)' % (len(pb), E.sha(pb)[:16]), len(pb) == PART2_BYTES and E.sha(pb)[:16] == PART2_SHA),
+           ('the source %s at the papers` HEAD %s at part 2`s size and sha256, no CR, clean in the tree' % (src, pp_head[:8]),
+            len(sb) == e['src_bytes'] and E.sha(sb) == e['src_sha'] and b'\r' not in sb and E.git(PP, 'status', '--porcelain', '--', src).strip() == ''),
+           ('the edition`s name %s absent at HEAD and in the tree' % e['new'], blob(e['new']) is None and not os.path.exists(os.path.join(PP, *e['new'].split('/')))),
+           ('its keys %d as its edition line names them (%d), every one applied, none returned (%s)' % (len(ks), e['nkeys'], ', '.join(r['returned']) or 'none'),
+            len(ks) == e['nkeys'] == 120 and not r['returned']),
+           ('[W9]: the composition at the word`s size and digest: %d bytes, %s ; the word %d, %s' % (r['comp_bytes'], r['comp_sha'][:16], ACCEPT['bytes'], ACCEPT['sha']),
+            r['comp_bytes'] == ACCEPT['bytes'] and r['comp_sha'].startswith(ACCEPT['sha'])),
+           ('events (21)`s reading: one blank line taken from the composition gives part 2`s digest (%s, %d bytes): at the composition`s line(s) %s, '
+            'the next non-blank line opening %r' % (e['new_sha'][:16], e['new_bytes'], ', '.join(':%d' % (i + 1) for i in one) or 'none',
+                                                   (next((L[j] for j in range(one[0] + 1, len(L)) if L[j].strip()), '')[:40] if one else '-')),
+            len(one) >= 1 and r['comp_bytes'] == e['new_bytes'] + 1),
+           ('the version keys %d, OK %s' % (len(vk), version_ok(vk, e['new'], src)), len(vk) == 1 and version_ok(vk, e['new'], src)),
+           ('identifiers risen from source to edition 0 (%d read, never printed)' % len(I), len(I) >= 4 and all(b <= a for a, b in zip(iv_s, iv_c))),
+           ('the card`s screens: the edition flags no more lines than its source (%d/%d)' % (E.screened(comp)[0], E.screened(st_)[0]),
+            E.screened(comp)[0] <= E.screened(st_)[0])]
+    ok = all(c for _w, c in ctl)
+    r['verdict'] = 'ACCEPTED BY THE AUTHOR`S WORD [W9]' if ok else 'NOT ACCEPTED'
+    W = ['%s -- THE AUTHOR`S WORD [W9] (15:55:20Z): THE CONTROL AT DISCRIMINANT -23, ITS COMPOSITION WITH ALL 120 KEYS ACCEPTED AS THE EDITION '
+         'v1.11 IN THE PLACE OF PART 2`S DIGEST, read %s by tools/b814_keys.py %s; the papers` repository at HEAD %s' % (ACT, t0, mode, pp_head[:8]), '',
+         '## %s -> %s' % (src, e['new']),
+         '  the source: %d bytes, sha256 %s, %d lines' % (r['src_bytes'], r['src_sha'][:16], r['src_lines']),
+         '  THE COMPOSITION WITH EVERY KEY: %d bytes, %d lines, sha256 %s ; part 2`s %d bytes, %s ; the word`s %d bytes, %s' % (
+             r['comp_bytes'], r['comp_lines'], r['comp_sha'][:16], r['want_bytes'], r['want_sha'][:16], ACCEPT['bytes'], ACCEPT['sha'])]
+    W += ['    %-10s %-13s part 2 :%-4d count %s ; line %s ; %s' % (x['id'], x['kind'], x['at'], x['count'], x['line'], x['verdict'])
+          for x in rows if x['kind'] == 'INSERT-AFTER']
+    W += ['', '## THE CONTROLS'] + ['  %-160s %s' % (w, 'AS WANTED' if c else 'NOT AS WANTED') for w, c in ctl]
+    W += ['', '### ### **[W9]: THE CONTROL AT DISCRIMINANT -23 v1.11, KEYS %d APPLIED %d RETURNED %d ; THE COMPOSITION %d BYTES, %s, AT THE WORD`S DIGEST '
+          '%s ; ONE BLANK LINE FROM PART 2`S %s ; CONTROLS %d OF %d AS WANTED ; %s.**' % (
+              len(ks), sum(1 for x in rows if x['verdict'] == 'APPLIED'), len(r['returned']), r['comp_bytes'], r['comp_sha'][:16],
+              'YES' if ctl[4][1] else 'NO', e['new_sha'][:16], sum(1 for _w, c in ctl if c), len(ctl),
+              ('WRITTEN' if mode == 'accept-write' else 'DRY, NOTHING WRITTEN') if ok else 'HELD')]
+    print(NL.join(W))
+    if mode != 'accept-write':
+        return 0 if ok else 1
+    if not ok:
+        E.die('A CONTROL NOT AS WANTED')
+    for p in (ABANK, AJSON):
+        if os.path.exists(p):
+            E.die('%s STANDS ALREADY' % os.path.basename(p))
+    import hostmask as HM
+    sect = NL.join(W)
+    if E.idcount(sect, I) or E.screened(sect)[0] or HM.count(sect):
+        E.die('AN IDENTIFIER, THE ACCOUNT, A HOST FORM OR A SCREENED LINE IN THE BANK')
+    dst = os.path.join(PP, *e['new'].split('/'))
+    with open(dst, 'xb') as f:
+        f.write(cb)
+    back = open(dst, 'rb').read()
+    r['read_back'] = E.sha(back) == r['comp_sha'] and len(back) == r['comp_bytes']
+    r['source_unchanged'] = E.git(PP, 'status', '--porcelain', '--', src).strip() == '' and E.sha(blob(src)) == r['src_sha']
+    r['written_at'] = E.utc()
+    W += ['', '## THE WRITE: %s | %d | %s | read back %s | the source unchanged %s | %s' % (
+        e['new'], r['comp_bytes'], r['comp_sha'][:16], 'EQUAL' if r['read_back'] else 'DIFFERS', r['source_unchanged'], r['written_at'])]
+    with open(ABANK, 'x', encoding='utf-8', newline='\n') as f:
+        f.write(NL.join(W) + NL)
+    J = dict(act=ACT, at=E.utc(), pp_head=pp_head, part2_sha256=E.sha(pb), word='[W9] 2026-12-15T15:55:20Z', controls=[[w, c] for w, c in ctl], papers=[r])
+    with open(AJSON, 'x', encoding='utf-8', newline='\n') as f:
+        f.write(json.dumps(J, ensure_ascii=False, indent=1) + NL)
+    print(W[-1])
+    print('written %s in the papers` repository; data/b814_editions_accepted.txt and .json' % e['new'])
+    return 0 if r['read_back'] and r['source_unchanged'] else 1
+
+
 def main(argv):
     if len(argv) == 1 and argv[0] in ('dry', 'write'):
         return run(argv[0])
+    if len(argv) == 1 and argv[0] in ('accept-dry', 'accept-write'):
+        return accept(argv[0])
     if argv == ['synthetic']:
         syn = synthetic()
         for w, ok in syn:

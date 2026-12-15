@@ -64,6 +64,12 @@ GATE_CTRL = GATE_NEW = GATE
 NEW_ENTRY = ()   # ### b814: no new entry; each edition in its source's place inside
 CTRL_ENTRY = ()
 FIVE = tuple(i for i, (s, n, _r) in enumerate(EDS, 1) if re.sub(r'_v\d+(?:_\d+)*\.md$', '', s) != re.sub(r'_v\d+(?:_\d+)*\.md$', '', n))
+# ### b814 mend, THE AUTHOR'S WORD [W9] (15:55:20Z): The Control at Discriminant -23 v1.11, its composition accepted in the place of part 2's
+# ### digest, written by tools/b814_keys.py accept-write (data/b814_editions_accepted.json); its one block appended after the nineteen as
+# ### block [20], banked apart (accept-dry, accept-write). Set by main() before run().
+ACCEPTED = False
+AJSON = os.path.join(D, 'b814_editions_accepted.json')
+START = 1
 
 
 def kinds(rows):
@@ -121,12 +127,18 @@ def run(mode):
 
     eds = json.load(open(os.path.join(D, 'b814_editions.json'), encoding='utf-8'))
     byp = {p['source']: p for p in eds['papers']}
-    case([p['source'] for p in eds['papers']] == list(KT.ORDER) and [p['source'] for p in eds['papers'] if p.get('verdict') == 'EQUAL'] == [s for s, _n, _r in EDS],
-         'the editions bank names the twenty sources in (4)`s order, %d of them written (EQUAL), each taking a block' % len(EDS))
+    if ACCEPTED:
+        acc = json.load(open(AJSON, encoding='utf-8'))['papers']
+        byp.update({p['source']: p for p in acc})
+        case([p['source'] for p in acc] == [s for s, _n, _r in EDS] and all(p.get('verdict') == 'ACCEPTED BY THE AUTHOR`S WORD [W9]' and p.get('read_back')
+                                                                             for p in acc),
+             '[W9]: the accepted editions bank names the control paper alone, ACCEPTED BY THE AUTHOR`S WORD [W9], read back EQUAL at its write')
+    case([p['source'] for p in eds['papers']] == list(KT.ORDER) and (ACCEPTED or [p['source'] for p in eds['papers'] if p.get('verdict') == 'EQUAL'] == [s for s, _n, _r in EDS]),
+         'the editions bank names the twenty sources in (4)`s order, %d of them written here, each taking a block' % len(EDS))
     rows = LG.update_rows(reg)
     case(all(n not in rows for _s, n, _r in EDS), 'PLANTED: REGISTRY at HEAD, without the blocks: the reader names none of the twenty editions')
     blocks, recs, named_ok, rowfiles, trows = [], [], True, set(), []
-    for i, ((src, new, rid), ver, nk) in enumerate(zip(EDS, VERS, N_KEYS), 1):
+    for i, ((src, new, rid), ver, nk) in enumerate(zip(EDS, VERS, N_KEYS), START):
         pb = byp.get(src) or {}
         text, stext = LG.at_head(new), LG.at_head(src)
         eq = text is not None and pb.get('edition') == new and LG.sha(text) == pb.get('comp_sha') and len(text.encode('utf-8')) == pb.get('comp_bytes')
@@ -151,8 +163,14 @@ def run(mode):
              '[%d] the edition`s title and version line read from its own head (%s at :%s)' % (i, LG.version_of(new), LG.version_line(text, ver) if text else '-'))
         kk = [r for r in pb.get('rows', [])]
         nv, ns = pb.get('version_keys'), 0   # ### the keys tool's own count of its version keys (part 2 labels them `version`)
-        case(nv == NV.get(src, 1) and pb.get('version_ok') is True and pb.get('want_sha') == pb.get('comp_sha'),
-             '[%d] its version keys %d read OK, and the edition at part 2`s digest' % (i, nv))
+        if ACCEPTED:
+            nv = sum(1 for r in pb.get('rows', []) if any(k['id'] == r['id'] and k['item'].split(',')[0] == 'version'
+                                                          for k in KT.parse(open(KT.PART2, encoding='utf-8').read())[2] if k['paper'] == src))
+            case(nv == 1 and pb.get('comp_sha', '').startswith('c84aa36a00909796') and pb.get('comp_bytes') == 95724,
+                 '[%d] its version key %d, and the edition at the digest [W9] accepts (95724 bytes, c84aa36a00909796)' % (i, nv))
+        else:
+            case(nv == NV.get(src, 1) and pb.get('version_ok') is True and pb.get('want_sha') == pb.get('comp_sha'),
+                 '[%d] its version keys %d read OK, and the edition at part 2`s digest' % (i, nv))
         kc = kinds(pb.get('rows', []))
         ek = ('**Keys of part 2 applied:** %d of %d (group F %d ; group R %d ; group S %d ; version %d); '
               'the edition at part 2\'s sha256, opening %s. **By `(R424)`(4)(c):** group F the criterion at every positive definite binary '
@@ -162,6 +180,12 @@ def run(mode):
               'sentences on its pin; a paper with no key of group F takes the re-pin alone; no key touches an image line and none writes '
               'a value of a zero (relay `data/b814_keys.txt`, `data/b814_editions.txt`).' % (
                   na, pb.get('keys') or 0, kc['F'], kc['R'], kc['S'], kc['V'], (pb.get('comp_sha') or '-')[:16]))
+        if ACCEPTED:
+            ek = ek.replace("the edition at part 2's sha256, opening %s." % (pb.get('comp_sha') or '-')[:16],
+                            "the edition at its composition's sha256, opening %s, accepted by the author's word [W9] (2026-12-15) in the place "
+                            "of part 2's, opening %s, from which it differs by one blank line before Theorem 6." % (
+                                (pb.get('comp_sha') or '-')[:16], (pb.get('want_sha') or '-')[:16]), 1).replace(
+                '`data/b814_editions.txt`)', '`data/b814_editions.txt`, `data/b814_editions_accepted.txt`)', 1)
         tl = ('**Dated note (2026-12-10, b794, `(R404)`(4)(e), block [E]):** the file name before, `%s`; the file name now, `%s`. The earlier '
               'file is the same paper at its earlier edition and stays unedited as history; the name says the paper\'s title of the day '
               '([W3]), the navigator\'s proposal and the author\'s to strike.' % (src, new)) if i in FIVE else ''
@@ -204,7 +228,7 @@ def run(mode):
     case(not twice, 'REGISTRY.md: no other added line already at HEAD or added twice%s' % ((' ; lines ' + str(twice[:12])) if twice else ''))
     kl = [i for i, l in enumerate(AL) if l.startswith('**Keys of part 2 applied:**')]
     pl = list(AL)
-    pl.insert(kl[1] + 1, AL[kl[0]]) if len(kl) > 1 else None
+    pl.insert((kl[1] if len(kl) > 1 else kl[0]) + 1, AL[kl[0]]) if kl else None   # ### b814 [W9]: one block, its keys line planted within it
     case(len(kl) == len(recs) and len(dup(pl)) == 2, 'PLANTED: block [1]`s keys line copied into block [2] is refused (lines %s)' % dup(pl))
     named = set(re.findall(r'`((?:day1|phase1\.5|phase2)/[^`\s:]+\.md)', add))
     allowed = set(s for s, _n, _r in EDS) | set(n for _s, n, _r in EDS) | rowfiles
@@ -218,7 +242,10 @@ def run(mode):
     # ### b814, (2)(cf): KEEP holds fourteen files (scratch keep814.py); thirteen are their rows' files, and
     # ### day1/Silence_of_Foundations_CORRESPONDENCE.md, kept beside its source for (4)(e), is named by no row (scratch regrows814.py), as at b803
     UNROWED = {'day1/Silence_of_Foundations_CORRESPONDENCE.md'}
-    case(set(KEEP) - UNROWED <= rowfiles and not (UNROWED & rowfiles) and UNROWED <= set(KEEP),
+    if ACCEPTED:   # ### b814 [W9]: the control paper's row names its v0_2 file and no file with no version (b803's note above)
+        case(not (set(KEEP) & rowfiles), 'the control paper`s row names none of the %d files with no version (%s)' % (len(KEEP), ', '.join(sorted(rowfiles))))
+    else:
+        case(set(KEEP) - UNROWED <= rowfiles and not (UNROWED & rowfiles) and UNROWED <= set(KEEP),
          'the %d files with no version among the files the rows name (%d kept for (4)(e) and named by no row: %s), and %d beside them' % (
              len(set(KEEP) - UNROWED), len(UNROWED), ', '.join(sorted(UNROWED)), len(rowfiles - set(KEEP))))
     case(I and len(I) >= 4, 'the identifiers read: %d (never printed)' % len(I))
@@ -269,6 +296,15 @@ def run(mode):
 
 
 def main(argv):
+    global ACCEPTED, EDS, VERS, N_KEYS, BANK_TXT, BANK_JSON, START
+    if argv[:1] in (['accept-dry'], ['accept-write']):
+        acc = json.load(open(AJSON, encoding='utf-8'))['papers']
+        ACCEPTED, START = True, 20
+        EDS = tuple((p['source'], p['edition'], RIDMAP[p['source']]) for p in acc)
+        VERS = tuple(LG.version_of(p['edition']) for p in acc)
+        N_KEYS = tuple(p['keys'] for p in acc)
+        BANK_TXT, BANK_JSON = os.path.join(D, 'b814_registry_accepted.txt'), os.path.join(D, 'b814_registry_accepted.json')
+        return run(argv[0][len('accept-'):])
     if argv[:1] == ['dry']:
         return run('dry')
     if argv[:1] == ['write']:

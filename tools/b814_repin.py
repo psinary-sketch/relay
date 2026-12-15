@@ -34,6 +34,15 @@ PP_REV = subprocess.run(['git', '-C', PP, 'rev-parse', 'HEAD'], capture_output=T
 EDS = [e for e in json.load(io.open('D:/relay/data/b814_editions.json', encoding='utf-8'))['papers']
        if e.get('verdict') == 'EQUAL']   # ### (4)(d): the editions written, nineteen; the control paper's composition differs by (4)(a)
 N_EDS = 19
+# ### b814 mend, THE AUTHOR'S WORD [W9] (15:55:20Z): "run the re-pin reader ... over it": with --accepted, the one edition of
+# ### data/b814_editions_accepted.json, The Control at Discriminant -23 v1.11, read the same way and banked apart (_accepted)
+ACC = '--accepted' in sys.argv
+if ACC:
+    EDS = [e for e in json.load(io.open('D:/relay/data/b814_editions_accepted.json', encoding='utf-8'))['papers']
+           if e.get('verdict') == 'ACCEPTED BY THE AUTHOR`S WORD [W9]' and e.get('read_back')]
+    N_EDS = 1
+LABEL = 'THE CONTROL PAPER`S EDITION v1.11, ACCEPTED BY THE AUTHOR`S WORD [W9],' if ACC else 'THE NINETEEN EDITIONS'
+SFX = '_accepted' if ACC else ''
 ROOT = 'D:/'
 NL = '\n'
 if hasattr(sys.stdout, 'reconfigure'):
@@ -235,6 +244,7 @@ def controls(B, K, F, newest):
 
 
 def main(argv):
+    argv = [a for a in argv if a != '--accepted']
     if argv not in (['dry'], ['bank']):
         print(__doc__)
         return 2
@@ -332,15 +342,15 @@ def main(argv):
     H.append('### ### **b814 THE RE-PIN READER OVER THE NINETEEN EDITIONS: CONTROLS %s ; ROWS %d ; DISPOSITIONS %d: SAME %d, MOVED %d, STATEMENT DIFFERS %d, GONE %d, UNREAD %d ; CITING ANOTHER TAG %d ; UNREAD ROWS OF A SIX-CELL TABLE %d ; NAMED %d ; (N2) IN ITS PART %s.**' % (
         'AS WANTED' if cok else 'NOT AS WANTED', len(rows), len(allrows), cnt.get('SAME', 0), cnt.get('MOVED', 0), cnt.get('STATEMENT DIFFERS', 0),
         cnt.get('GONE', 0), cnt.get('UNREAD', 0), len(other), len(alpo), len(named), 'HOLDS' if held else 'DOES NOT HOLD'))
-    text = NL.join(H) + NL
+    text = (NL.join(H) + NL).replace('THE NINETEEN EDITIONS', LABEL).replace('the nineteen editions', LABEL.lower() if ACC else 'the nineteen editions')
     if argv == ['bank']:
-        with io.open('D:/relay/data/b814_repin.txt', 'x', encoding='utf-8', newline='\n') as fh:
+        with io.open('D:/relay/data/b814_repin%s.txt' % SFX, 'x', encoding='utf-8', newline='\n') as fh:
             fh.write(text)
-        with io.open('D:/relay/data/b814_repin_rows.json', 'x', encoding='utf-8', newline='\n') as fh:
+        with io.open('D:/relay/data/b814_repin_rows%s.json' % SFX, 'x', encoding='utf-8', newline='\n') as fh:
             fh.write(json.dumps(dict(gated=GD_REV, papers_rev=PP_REV, newest=newest, controls_as_wanted=cok, rows=allrows,
                                      unread_six_cell=[dict(where=w, paper=f, line=ln, label=c[0]) for w, f, ln, c in alpo], named=len(named)),
                                 indent=1, ensure_ascii=False) + NL)
-        print('written data/b814_repin.txt and data/b814_repin_rows.json')
+        print('written data/b814_repin%s.txt and data/b814_repin_rows%s.json' % (SFX, SFX))
     else:
         sys.stdout.write(text if len(text) < 60000 else NL.join(H[:80] + ['...'] + H[-6:]) + NL)
     return 0 if cok else 1
