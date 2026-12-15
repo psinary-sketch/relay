@@ -30,10 +30,10 @@ NL = '\n'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SELF = 'tools/b813_print_comparison.py'
 BANK = 'data/b813_print_comparison.txt'
-RESTORED = 49245329701   # ### (R423)(5)(iii): b813's run from source (dispatch 2, b969d759, the restore off)
-RESTORED_DIR = 'D:/b813-runs'
+RESTORED = 49245329701   # ### (R423)(5)(iii): b810's run from source (dispatch 2, b969d759, the restore off)
+RESTORED_DIR = 'D:/b810-runs'   # ### b810's run folder: the carry's shift of b810 to b813 had moved it (scratch mk_pc813.py), set back by hand
 SOURCE_DIR = 'D:/b813-runs'
-N3_NAMES = 2646   # ### (R423)(5)(iii): "2646 entries, data/b813_print_comparison.txt", printed beside the count read
+N3_NAMES = 2646   # ### (R423)(5)(iii): "2646 entries, data/b810_print_comparison.txt", printed beside the count read
 HEAD = re.compile(r"^'(.+?)' (depends on axioms: \[(.*)|does not depend on any axioms)\s*$")
 
 
@@ -176,10 +176,10 @@ def main(a):
     rref = (read(os.path.join(art(RESTORED_DIR, RESTORED), 'ref.txt')) or '').split()
     c = compare(rt, st)
     h = lambda t: hashlib.sha256(t.replace('\r', '').encode('utf-8')).hexdigest()   # noqa: E731
-    L = ['b813 -- THE COMPARISON OF THE TWO PRINTS, (R423)(5): THE AXIOMS FILE OF RUN %d (FROM SOURCE) BESIDE THAT OF RUN %d (RESTORED), NAME BY NAME (%s)' % (
+    L = ['b813 -- THE COMPARISON OF THE TWO PRINTS, (R423)(5): THE AXIOMS FILE OF RUN %d (FROM SOURCE) BESIDE THAT OF RUN %d (b810`S RUN FROM SOURCE), NAME BY NAME (%s)' % (
         run, RESTORED, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())), '',
          '### by tools/b813_print_comparison.py, sha256 %s, committed at relay %s before its run; both artifacts read as text from the data volume`s' % (sha[:16], commit),
-         '### run folders of b808 and b813, nothing of them run; an entry Lean wraps read whole (data/b809_misses.txt (1))', '',
+         '### run folders of b810 and b813, nothing of them run; an entry Lean wraps read whole (data/b809_misses.txt (1))', '',
          '## THE TWO FILES',
          '  restored run %d: built %s at %s ; lines %d ; sha256 %s ; entries %d, of them wrapped %d, with no axiom %d ; error lines %d ; names printed twice %d' % (
              RESTORED, (rref or ['-'])[0][:8], (rref or ['-', '-'])[-1], len(rt.replace('\r', '').rstrip(NL).split(NL)), h(rt)[:16], len(c['a']), c['wrapped_a'],
