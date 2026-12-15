@@ -1,0 +1,43 @@
+b813 -- GROUP (c) OF (R423)(4): THE CRITERION AT A FORM WITH ITS EXPLICIT FORMULA, THE TARGET AND THE CONTROL AT THE CONTROL'S FORM, [T](3), [T](4) AND [T](5)(i)
+
+### read from the kernel's tree at SIDE-explicit-formula 9644ae03 (the act's branch push-b813-criterion) and from the artifacts of
+### dispatch 4 (RUNS/ef-49465722806) by tools/b813_controls.py read; the row in data/b813_dispatch_rows.json. Line counts by
+### tools/standing/peek.py count. Group (c) begun at 04:40Z, inside the bound of (3)(c) (06:14:37Z).
+
+## THE DISPOSITION: COMPILED at SIDE-explicit-formula 9644ae03, dispatch 4, run 49465722806
+  dispatch 4, at 9644ae03, the restore on: KERNEL; the exit file 0; the built ref equal; COMPLETED UNDER THE HOLD 2026-12-15T04:50:28Z
+    restarts 0 of cap 0; no stop; sorry warnings 0; the log: "[3883/3884] Built SIDEExplicitFormula.Schema.ZQ.Criterion.Criterion (2.2s)",
+    "[3884/3884] Built SIDEExplicitFormula.Schema.ZQ.Criterion.Control (2.2s)", "Build completed successfully (3884 jobs)"
+  THE FILES: Schema/ZQ/Criterion/Criterion.lean 60 lines ; Schema/ZQ/Criterion/Control.lean 59 lines ; the print list 5 lines added ;
+    no file standing at v0.60 edited ; no list of imports edited
+
+## THE PRINTS: NOT READ AT THIS DISPATCH, TAKEN AT THE RUN FROM SOURCE BY (5)(iii)
+  As at groups (a) and (b): the print stopped at maxErrors 100 after 89 names, before the act's 43 names at the list's end.
+
+## [T](3), file SIDEExplicitFormula/Schema/ZQ/Criterion/Criterion.lean at 9644ae03
+  :38 fam_weil_criterion (Q : BinForm) (Z : FamConfig) (c : ℕ → ℝ) (hef : FamExplicitFormula Q Z c) {A₀ : ℝ} (hc : famHCount Z A₀) :
+        (∀ k : ℝ → ℂ, B321.classK k → 0 ≤ B321.poleTerm k - primeTermQ c k + famArch Q k) ↔ ∀ ρ ∈ Z.carrier, ρ.re = 1 / 2
+
+## [T](4), THE ACT'S ONE TARGET STATEMENT, file SIDEExplicitFormula/Schema/ZQ/Criterion/Criterion.lean at 9644ae03
+  :50 fam_criterion_of_represents_one (Q : BinForm) (h : famR Q 1 ≠ 0) :
+        (∀ k : ℝ → ℂ, B321.classK k → 0 ≤ B321.poleTerm k - primeTermQ (famC Q) k + famArch Q k) ↔
+          ∀ ρ ∈ LambdaQZeros (famZqFn Q (famShape_of_represents_one Q h)), ρ.re = 1 / 2
+  THE HYPOTHESES IT BINDS: one, h : famR Q 1 ≠ 0 (the form represents 1). STATED AT THE NAMED OBJECTS AND OVER NO WITNESS: famZqFn
+  (FamCont.lean :132), famC (FamLogDeriv.lean :34), famArch (Family.lean :131), LambdaQZeros (Schema/EpsteinZQ.lean :92), the bundle
+  famShape_of_represents_one (EF/FamMainAll.lean :35); no edge stands in the statement. The proof takes famZeroConfig at an edge from
+  exists_famEdge_nat (FamBound.lean :159), famCount_holds (FamCount.lean :387) and famZq_explicitFormula (EF/FamMain.lean :123).
+  It is the statement of [T](4) in the kernel's words as the ruling gives them, word for word.
+
+## [T](5)(i), THE CONTROL AT (1, 1, 6), A CONTROL, file SIDEExplicitFormula/Schema/ZQ/Criterion/Control.lean at 9644ae03
+  :29 famR_control_one_ne_zero : famR control 1 ≠ 0                                       (famR_control, ZQ.rQ_one)
+  :35 fam_control_offline : ∃ ρ ∈ LambdaQZeros (famZqFn control (famShape_of_represents_one control famR_control_one_ne_zero)), ρ.re ≠ 1 / 2
+                                                                                          (zq_offline_zero, carried by famZeros_control_carrier)
+  :47 fam_criterion_control : ¬ ∀ k : ℝ → ℂ, B321.classK k → 0 ≤ B321.poleTerm k - primeTermQ (fun n => ZQ.cQ n) k + archTermQ k
+  WORD FOR WORD: zq_weil_positivity_fails (Schema/Wide/HalfScaleControl.lean :44-:46) reads
+    ¬ ∀ k : ℝ → ℂ, B321.classK k → 0 ≤ B321.poleTerm k - primeTermQ (fun n => cQ n) k + archTermQ k
+  in the namespace Schema.ZQ, where cQ is ZQ.cQ; the inequality is the same. zq_weil_positivity_fails is not used: Control.lean reaches it
+  from fam_criterion_of_represents_one, famC_control_fun (EF/FamCoeffControl.lean :38) and famArch_control (Family.lean :192).
+
+## THE LEAD OF [T](6) MET IN THIS GROUP
+  (viii) THE EDGE IN [T](4): CHECKED AND USED; famZeroConfig's edge implicit with its proof, its carrier LambdaQZeros by definition, the
+  statement's right side written with LambdaQZeros, no edge in it.
