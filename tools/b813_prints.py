@@ -1,0 +1,207 @@
+# -*- coding: utf-8 -*-
+"""b813_prints.py -- (R423)(5), (2)(cc), (14): THE CONTROL THAT REFUSES AN EDIT OF A FILE STANDING AT A TAG, STANDING WHOLE, ITS ALLOWANCE
+THE PRINT LIST AND THE LIST OF IMPORTS ((2)(cc): "THE CONTROL THAT REFUSES AN EDIT OF A FILE STANDING AT A TAG stands whole: the print list
+and the list of imports are its allowance"; (14): "No file of the kernel that stands at v0.60 is edited beyond its print list and its list
+of imports, and the workflow file is not edited"), AND THE THREE PRINTS BEFORE THE TAG: (i) THE FILES THAT DIFFER BETWEEN v0.60 AND THE
+COMMIT TO BE TAGGED, (ii) THE NAMES DECLARED AT v0.60 IN THE FAMILY'S FILES AND THE CRITERION'S AND AT THE COMMIT, (iii) THE SIX STATEMENTS
+b808 named, EACH WHOLE AT BOTH.
+
+Carried from tools/b808_prints.py ((R423)(2)(cc): "the tool that lists the files differing and the names declared"), the base set to v0.60
+at b969d759 ((R423)(5)) and the act to b813. THE ALLOWANCE: a file standing at v0.60 modified only where it is print_targets.txt or
+SIDEExplicitFormula.lean; a file added only where it is one of the five new files of tools/b813_worklist.py NEW_LEAN_FILES (all in
+SIDEExplicitFormula/Schema/ZQ/Criterion/, (3)(e)); no file removed. Any other file differing, a name of v0.60 absent, or one of the six
+statements not the same: no tag is cut. Set in the commit that plants the kernel route ((2)(cc)), before any run. Read only in the kernel
+(git show, git diff).
+
+  python -X utf8 -u tools/b813_prints.py differ dry <tip>     prints (i) to (iii), writes nothing
+  python -X utf8 -u tools/b813_prints.py differ write <tip>   writes data/b813_files_differ.txt (whole, by a scratch name moved over it)
+"""
+import fnmatch
+import os
+import re
+import subprocess
+import sys
+
+T = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(T)
+D = os.path.join(ROOT, 'data')
+sys.path.insert(0, T)
+import b813_worklist as K   # noqa: E402
+
+ACT = 'b813'
+EF = 'D:/SIDE-explicit-formula'
+BASE, BASE_TAG = 'b969d759', 'v0.60'
+Z = 'SIDEExplicitFormula/Schema/ZQ/'
+FILES = [p for k, p, _part, _beside in K.NEW_LEAN_FILES if k == EF]
+C = Z + 'Criterion/'   # ### (3)(e): the folder of the act's new files
+ALLOWED_MODIFIED = ('print_targets.txt', 'SIDEExplicitFormula.lean')   # ### (2)(cc), (14): the print list and the kernel's list of imports, the allowance
+CHAIN = (Z + 'Fam*.lean', Z + 'Family.lean', Z + 'EF/Fam*.lean', C + '*.lean')   # ### the family's files, and the act's new files in Criterion/
+SIX = (('familyBody_of_a_one_b_one', 'EF/FamMain.lean'), ('familyBody_of_a_one_b_zero', 'EF/FamMainB0.lean'),
+       ('familyBody_of_represents_one', 'EF/FamMainAll.lean'), ('familyBody_of_shape', 'EF/FamMain.lean'),
+       ('familyBody_control_two_one_one', 'EF/FamMainAll.lean'), ('famC_control', 'EF/FamCoeffControl.lean'))   # ### b808's six ((R418)(4)(e), [T](5)), read word for word at v0.60 and at the commit ((R423)(14))
+OUT_DIFF = os.path.join(D, 'b813_files_differ.txt')
+NL = '\n'
+
+
+def git(*a):
+    r = subprocess.run(['git', '-C', EF] + list(a), capture_output=True, text=True, encoding='utf-8', errors='replace')
+    if r.returncode:
+        sys.exit('### git %s exit %d -- NOTHING WRITTEN' % (' '.join(a[:2]), r.returncode))
+    return r.stdout.replace('\r', '')
+
+
+def editable(p):
+    """(2)(cc), (14): no file standing at v0.60 is editable; the allowance is ALLOWED_MODIFIED alone, read in differ_rows."""
+    return False
+
+
+def differ_rows(st):
+    """st: [(status, path)]; returns (rows, refusals): a file added that is not one of the act's five named new files, a file modified that
+    is not the print list or the list of imports, or any removed file, refuses the tag ((2)(cc), (14))."""
+    rows, ref = [], []
+    for s, p in st:
+        if s == 'A':
+            ok = p in FILES
+            rows.append((s, p, 'NEW, ONE OF THE ACT`S FIVE NAMED NEW FILES' if ok else 'NEW, NOT ONE OF THE ACT`S NAMED NEW FILES'))
+        elif s == 'M':
+            ok = p in ALLOWED_MODIFIED
+            rows.append((s, p, ('STANDS AT %s, THE ALLOWANCE (THE PRINT LIST OR THE LIST OF IMPORTS)' % BASE_TAG) if ok else ('STANDS AT %s AND DIFFERS, OUTSIDE THE ALLOWANCE' % BASE_TAG)))
+        else:
+            ok = False
+            rows.append((s, p, 'STANDS AT %s, STATUS %s' % (BASE_TAG, s)))
+        if not ok:
+            ref.append(p)
+    return rows, ref
+
+
+DECL = re.compile(r'^\s*(?:@\[[^\]]*\]\s*)?(?:noncomputable\s+|private\s+|protected\s+)*(?:def|theorem|lemma|structure|abbrev|instance|class|inductive)\s+([^\s:({\[]+)')
+
+
+def chain_files(rev):
+    out = []
+    for p in git('ls-tree', '-r', '--name-only', rev, Z).split(NL):
+        if p and any(fnmatch.fnmatchcase(p, g) and '/' not in p[len(g.rsplit('/', 1)[0]) + 1:] for g in CHAIN):
+            out.append(p)
+    return sorted(out)
+
+
+def decls(rev, files):
+    out = {}
+    for p in files:
+        for i, l in enumerate(git('show', '%s:%s' % (rev, p)).split(NL), 1):
+            m = DECL.match(l)
+            if m:
+                out.setdefault(m.group(1), []).append((p, i))
+    return out
+
+
+def cut_statement(src, name):
+    """the statement of name in the lines src, from `theorem` to the first `:=`, pure (cut at ':=' whatever follows it, b804 defect (d))."""
+    k = [i for i, l in enumerate(src) if re.match(r'^theorem %s\b' % re.escape(name), l)]
+    if len(k) != 1:
+        return None
+    s = []
+    for l in src[k[0]:]:
+        s.append(l)
+        if ':=' in l:
+            break
+    t = ' '.join(x.strip() for x in s)
+    return t[:t.index(':=')].strip() if ':=' in t else t
+
+
+def statements(rev):
+    cache, out = {}, []
+    for name, f in SIX:
+        if f not in cache:
+            r = subprocess.run(['git', '-C', EF, 'show', '%s:%s%s' % (rev, Z, f)], capture_output=True, text=True, encoding='utf-8', errors='replace')
+            cache[f] = r.stdout.replace('\r', '').split(NL) if r.returncode == 0 else []
+        out.append(cut_statement(cache[f], name))
+    return out
+
+
+def cmd_differ(mode, tip):
+    tip = git('rev-parse', tip + '^{commit}').strip()   # ### mended forward at step zero: a tag's name peeled to its commit (its first dry at v0.59 printed the tag object b9c4b179)
+    base = git('rev-parse', BASE + '^{commit}').strip()
+    raw = git('diff', '--name-status', '--no-renames', base, tip)
+    st = [tuple(l.split('\t', 1)) for l in raw.split(NL) if l.strip()]
+    rows, ref = differ_rows(st)
+    ctl = [('Family.lean edited caught', bool(differ_rows(st + [('M', Z + 'Family.lean')])[1])),
+           ('FamLattice.lean edited caught', bool(differ_rows(st + [('M', Z + 'FamLattice.lean')])[1])),
+           ('FamLatticeB0.lean edited caught', bool(differ_rows(st + [('M', Z + 'FamLatticeB0.lean')])[1])),
+           ('FamLatticeAll.lean edited caught', bool(differ_rows(st + [('M', Z + 'FamLatticeAll.lean')])[1])),
+           ('FamTheta.lean edited caught', bool(differ_rows(st + [('M', Z + 'FamTheta.lean')])[1])),
+           ('FamThetaB0.lean edited caught', bool(differ_rows(st + [('M', Z + 'FamThetaB0.lean')])[1])),
+           ('FamThetaAll.lean edited caught', bool(differ_rows(st + [('M', Z + 'FamThetaAll.lean')])[1])),
+           ('Theta.lean edited caught', bool(differ_rows(st + [('M', Z + 'Theta.lean')])[1])),
+           ('a file of the control (Schema/ZQ/Main.lean) edited caught', bool(differ_rows(st + [('M', Z + 'Main.lean')])[1])),
+           ('a vendored file of Zeta23 edited caught', bool(differ_rows(st + [('M', 'Zeta23/Planted.lean')])[1])),
+           ('a file under Chi edited caught', bool(differ_rows(st + [('M', 'SIDEExplicitFormula/Chi/LiForward.lean')])[1])),
+           ('a Fam file one folder down (Schema/ZQ/OffZero/FamPlanted.lean) caught', bool(differ_rows(st + [('M', Z + 'OffZero/FamPlanted.lean')])[1])),
+           ('a removed file caught', bool(differ_rows(st + [('D', Z + 'FamCount.lean')])[1])),
+           ('a new file outside the list caught', bool(differ_rows(st + [('A', Z + 'Planted.lean')])[1])),
+           ('a Fam file of the chain edited caught (EF/FamMain.lean)', bool(differ_rows(st + [('M', Z + 'EF/FamMain.lean')])[1])),
+           ('a file of Schema/Wide edited caught (HalfScale.lean)', bool(differ_rows(st + [('M', 'SIDEExplicitFormula/Schema/Wide/HalfScale.lean')])[1])),
+           ('Schema/Config.lean edited caught', bool(differ_rows(st + [('M', 'SIDEExplicitFormula/Schema/Config.lean')])[1])),
+           ('the workflow file edited caught', bool(differ_rows(st + [('M', '.github/workflows/build-module.yml')])[1])),
+           ('a new file in Criterion/ not named caught', bool(differ_rows(st + [('A', C + 'Planted.lean')])[1])),
+           ('the print list and the list of imports edited admitted', not differ_rows([('M', 'print_targets.txt'), ('M', 'SIDEExplicitFormula.lean')])[1]),
+           ('the act`s five named new files admitted', len(FILES) == 5 and all(p.startswith(C) for p in FILES) and not differ_rows([('A', p) for p in FILES])[1]),
+           ('the rows as read passed', not ref)]
+    f0, f1 = chain_files(base), chain_files(tip)
+    d0, d1 = decls(base, f0), decls(tip, f1)
+    absent = sorted(n for n in d0 if n not in d1)
+    new = sorted(n for n in d1 if n not in d0)
+    s0, s1 = statements(base), statements(tip)
+    same = [a is not None and a == b for a, b in zip(s0, s1)]
+    ctl += [('a name of v0.60 planted absent caught', bool([n for n in list(d0) + ['planted_name_b813'] if n not in d1])),
+            ('each of the six found at v0.60', all(a is not None for a in s0)),
+            ('a statement planted altered caught', s0[0] is not None and (s0[0] + ' ') != s1[0])]
+    cok = sum(1 for _w, o in ctl if o)
+    num = git('diff', '--numstat', '--no-renames', base, tip)
+    add = sum(int(x.split('\t')[0]) for x in num.split(NL) if x.strip() and x.split('\t')[0].isdigit())
+    rem = sum(int(x.split('\t')[1]) for x in num.split(NL) if x.strip() and x.split('\t')[1].isdigit())
+    fam_same = git('rev-parse', '%s:%sFamily.lean' % (base, Z)).strip() == git('rev-parse', '%s:%sFamily.lean' % (tip, Z)).strip()
+    L = ['b813 -- (R423)(5): THE FILES THAT DIFFER BETWEEN %s (%s) AND THE COMMIT TO BE TAGGED %s, WITH THE NAMES AND THE SIX STATEMENTS (tools/b813_prints.py)'
+         % (BASE_TAG, base[:8], tip[:8]), '',
+         '### git diff --name-status --no-renames %s %s in SIDE-explicit-formula, read only; the allowance of (2)(cc) and (14): the print list and' % (base[:8], tip[:8]),
+         '### the kernel`s list of imports modified, the five named new files of Criterion/ added, no other file differing and none removed.',
+         '### A file outside the allowance differing, a file removed, a name of %s absent, or one of the six statements not the same: no tag is cut.' % BASE_TAG, '',
+         '## THE CONTROLS, BEFORE THE ROWS']
+    L += ['  %s: %s' % (w, 'AS WANTED' if o else 'NOT AS WANTED') for w, o in ctl]
+    L += ['', '## (i) THE FILES']
+    for s, p, w in rows:
+        L.append('  %s %s -- %s' % (s, p, w))
+    L += ['  lines added %d, removed %d (git diff --numstat %s %s) ; Family.lean the same blob at both: %s' % (add, rem, base[:8], tip[:8], 'YES' if fam_same else 'NO'),
+          '', '## (ii) THE NAMES: the family`s files at %s %d, at %s %d ; names declared at %s %d, at %s %d ; of %s absent at %s %d%s ; new at %s %d%s'
+          % (BASE_TAG, len(f0), tip[:8], len(f1), BASE_TAG, len(d0), tip[:8], len(d1), BASE_TAG, tip[:8], len(absent),
+             (' (%s)' % ', '.join(absent)) if absent else '', tip[:8], len(new), (' (%s)' % ', '.join(new)) if new else ''),
+          '', '## (iii) THE SIX STATEMENTS b808 NAMED, EACH WHOLE AT BOTH']
+    for (name, f), a, b, ok_ in zip(SIX, s0, s1, same):
+        L += ['  %s (%s%s)' % (name, Z, f), '    at %s: %s' % (BASE_TAG, a), '    at %s: %s' % (tip[:8], b), '    THE SAME: %s' % ('YES' if ok_ else 'NO')]
+    ok = not ref and not absent and all(same) and fam_same and cok == len(ctl)
+    L += ['', '## THE COUNT: files differing %d ; new %d ; of the list %d ; refusing the tag %d%s ; names absent %d ; the six the same %d of 6 ; '
+          'Family.lean unaltered %s ; CONTROLS %d OF %d AS WANTED' % (len(rows), sum(1 for r in rows if r[0] == 'A'), sum(1 for r in rows if r[1] not in ref),
+                                                                     len(ref), (' (%s)' % ', '.join(ref)) if ref else '', len(absent), sum(same),
+                                                                     'YES' if fam_same else 'NO', cok, len(ctl)),
+          '## THE VERDICT: %s' % ('THE TAG MAY BE CUT AT %s BY (5)' % tip[:8] if ok else 'NO TAG IS CUT: (5) FAILED, OR A CONTROL')]
+    t = NL.join(L) + NL
+    print(t)
+    if cok != len(ctl):
+        sys.exit('### A CONTROL NOT AS WANTED -- NOTHING WRITTEN')
+    if mode == 'write':
+        tmp = OUT_DIFF + '.part'
+        with open(tmp, 'w', encoding='utf-8', newline='') as f:
+            f.write(t)
+        os.replace(tmp, OUT_DIFF)
+        print('WROTE data/b813_files_differ.txt', len(L), 'lines')
+
+
+def main():
+    a = sys.argv[1:]
+    if a[:1] == ['differ'] and len(a) == 3 and a[1] in ('dry', 'write'):
+        return cmd_differ(a[1], a[2])
+    sys.exit(__doc__)
+
+
+if __name__ == '__main__':
+    main()
