@@ -8,7 +8,9 @@ b808 named, EACH WHOLE AT BOTH.
 
 Carried from tools/b808_prints.py ((R423)(2)(cc): "the tool that lists the files differing and the names declared"), the base set to v0.60
 at b969d759 ((R423)(5)) and the act to b813. THE ALLOWANCE: a file standing at v0.60 modified only where it is print_targets.txt or
-SIDEExplicitFormula.lean; a file added only where it is one of the five new files of tools/b813_worklist.py NEW_LEAN_FILES (all in
+SIDEExplicitFormula.lean, or where it is the workflow file and its blob at the tip is the kernel's main's ((5)(i): "other than the print
+list, the list of imports and the workflow file as main holds it"; mended forward at component 3, before any run against a tip, the
+controls set with it); a file added only where it is one of the five new files of tools/b813_worklist.py NEW_LEAN_FILES (all in
 SIDEExplicitFormula/Schema/ZQ/Criterion/, (3)(e)); no file removed. Any other file differing, a name of v0.60 absent, or one of the six
 statements not the same: no tag is cut. Set in the commit that plants the kernel route ((2)(cc)), before any run. Read only in the kernel
 (git show, git diff).
@@ -39,6 +41,8 @@ CHAIN = (Z + 'Fam*.lean', Z + 'Family.lean', Z + 'EF/Fam*.lean', C + '*.lean')  
 SIX = (('familyBody_of_a_one_b_one', 'EF/FamMain.lean'), ('familyBody_of_a_one_b_zero', 'EF/FamMainB0.lean'),
        ('familyBody_of_represents_one', 'EF/FamMainAll.lean'), ('familyBody_of_shape', 'EF/FamMain.lean'),
        ('familyBody_control_two_one_one', 'EF/FamMainAll.lean'), ('famC_control', 'EF/FamCoeffControl.lean'))   # ### b808's six ((R418)(4)(e), [T](5)), read word for word at v0.60 and at the commit ((R423)(14))
+WF = '.github/workflows/build-module.yml'
+MAIN = '0101b09b'   # ### the kernel's main at the act's start and at every remote read of this act (differs from v0.60 in WF alone, (R423) scope line)
 OUT_DIFF = os.path.join(D, 'b813_files_differ.txt')
 NL = '\n'
 
@@ -55,14 +59,19 @@ def editable(p):
     return False
 
 
-def differ_rows(st):
+def differ_rows(st, wf_main=False):
     """st: [(status, path)]; returns (rows, refusals): a file added that is not one of the act's five named new files, a file modified that
-    is not the print list or the list of imports, or any removed file, refuses the tag ((2)(cc), (14))."""
+    is not the print list or the list of imports, or any removed file, refuses the tag ((2)(cc), (14)). MENDED FORWARD at component 3, before
+    any run against a tip: (5)(i) names a third allowance, "the workflow file as main holds it"; the workflow file is admitted where
+    `wf_main` is true, that is where its blob at the tip equals its blob at the kernel's main MAIN, and refused otherwise."""
     rows, ref = [], []
     for s, p in st:
         if s == 'A':
             ok = p in FILES
             rows.append((s, p, 'NEW, ONE OF THE ACT`S FIVE NAMED NEW FILES' if ok else 'NEW, NOT ONE OF THE ACT`S NAMED NEW FILES'))
+        elif s == 'M' and p == WF and wf_main:
+            ok = True
+            rows.append((s, p, 'STANDS AT %s AND DIFFERS AS THE KERNEL`S MAIN %s HOLDS IT, THE BLOB THE SAME AT BOTH ((5)(i)`S ALLOWANCE)' % (BASE_TAG, MAIN)))
         elif s == 'M':
             ok = p in ALLOWED_MODIFIED
             rows.append((s, p, ('STANDS AT %s, THE ALLOWANCE (THE PRINT LIST OR THE LIST OF IMPORTS)' % BASE_TAG) if ok else ('STANDS AT %s AND DIFFERS, OUTSIDE THE ALLOWANCE' % BASE_TAG)))
@@ -124,7 +133,11 @@ def cmd_differ(mode, tip):
     base = git('rev-parse', BASE + '^{commit}').strip()
     raw = git('diff', '--name-status', '--no-renames', base, tip)
     st = [tuple(l.split('\t', 1)) for l in raw.split(NL) if l.strip()]
-    rows, ref = differ_rows(st)
+    wf_tip = git('rev-parse', '%s:%s' % (tip, WF)).strip()
+    wf_main_blob = git('rev-parse', '%s:%s' % (MAIN, WF)).strip()
+    wf_base = git('rev-parse', '%s:%s' % (base, WF)).strip()
+    wf_same = wf_tip == wf_main_blob
+    rows, ref = differ_rows(st, wf_same)
     ctl = [('Family.lean edited caught', bool(differ_rows(st + [('M', Z + 'Family.lean')])[1])),
            ('FamLattice.lean edited caught', bool(differ_rows(st + [('M', Z + 'FamLattice.lean')])[1])),
            ('FamLatticeB0.lean edited caught', bool(differ_rows(st + [('M', Z + 'FamLatticeB0.lean')])[1])),
@@ -143,6 +156,10 @@ def cmd_differ(mode, tip):
            ('a file of Schema/Wide edited caught (HalfScale.lean)', bool(differ_rows(st + [('M', 'SIDEExplicitFormula/Schema/Wide/HalfScale.lean')])[1])),
            ('Schema/Config.lean edited caught', bool(differ_rows(st + [('M', 'SIDEExplicitFormula/Schema/Config.lean')])[1])),
            ('the workflow file edited caught', bool(differ_rows(st + [('M', '.github/workflows/build-module.yml')])[1])),
+           ('the workflow file differing from main`s caught', bool(differ_rows([('M', WF)], False)[1])),
+           ('the workflow file as main holds it admitted', not differ_rows([('M', WF)], True)[1]),
+           ('a second workflow file admitted with main`s blob caught', bool(differ_rows([('M', '.github/workflows/planted.yml')], True)[1])),
+           ('the workflow at v0.60 read differing from main`s (the scope line)', wf_base != wf_main_blob),
            ('a new file in Criterion/ not named caught', bool(differ_rows(st + [('A', C + 'Planted.lean')])[1])),
            ('the print list and the list of imports edited admitted', not differ_rows([('M', 'print_targets.txt'), ('M', 'SIDEExplicitFormula.lean')])[1]),
            ('the act`s five named new files admitted', len(FILES) == 5 and all(p.startswith(C) for p in FILES) and not differ_rows([('A', p) for p in FILES])[1]),
@@ -171,7 +188,9 @@ def cmd_differ(mode, tip):
     L += ['', '## (i) THE FILES']
     for s, p, w in rows:
         L.append('  %s %s -- %s' % (s, p, w))
-    L += ['  lines added %d, removed %d (git diff --numstat %s %s) ; Family.lean the same blob at both: %s' % (add, rem, base[:8], tip[:8], 'YES' if fam_same else 'NO'),
+    L += ['  the workflow file`s blob: at %s %s ; at main %s %s ; at %s %s ; the tip`s the same as main`s: %s'
+          % (BASE_TAG, wf_base[:8], MAIN, wf_main_blob[:8], tip[:8], wf_tip[:8], 'YES' if wf_same else 'NO'),
+          '  lines added %d, removed %d (git diff --numstat %s %s) ; Family.lean the same blob at both: %s' % (add, rem, base[:8], tip[:8], 'YES' if fam_same else 'NO'),
           '', '## (ii) THE NAMES: the family`s files at %s %d, at %s %d ; names declared at %s %d, at %s %d ; of %s absent at %s %d%s ; new at %s %d%s'
           % (BASE_TAG, len(f0), tip[:8], len(f1), BASE_TAG, len(d0), tip[:8], len(d1), BASE_TAG, tip[:8], len(absent),
              (' (%s)' % ', '.join(absent)) if absent else '', tip[:8], len(new), (' (%s)' % ', '.join(new)) if new else ''),
