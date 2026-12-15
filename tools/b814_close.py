@@ -145,7 +145,9 @@ def done_captures(name):
 
 def pushchecks(name):
     t = C.rd(name) if os.path.isfile(os.path.join(D, name)) else ''
-    return t.count('pushcheck CLEAR'), len(re.findall(r'pushcheck REFUSED|REFUSED at exit', t)), len(done_captures(name))
+    # ### a refused push reads "REFUSED AT THE TOOL (pushcheck exit 13)" (the papers` capture :4) ; matched by its exit, once a refusal
+    # ### (mended after the closing dry of 18:42:12Z, whose matcher read 0 against events (24))
+    return t.count('pushcheck CLEAR'), len(re.findall(r'\(pushcheck exit \d+\)', t)), len(done_captures(name))
 
 
 def scans(mode):
