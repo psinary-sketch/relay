@@ -1,0 +1,107 @@
+b815 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b814_registry.py -> tools/b815_registry.py (2026-12-15T20:48:54Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b814 -> b815, b813 -> b814, R424 -> R425, R423 -> R424); 317 lines, 32 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b814_tool_repairs.txt AND data/b814_repairdiff_registry.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b814; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b814_registry.py
+  +++ tools/b815_registry.py
+  @@ -2,1 +2,1 @@
+  -"""tools/b814_registry.py -- b814, (R424)(4)(e), (9)(c): ONE REGISTRY BLOCK FOR EACH EDITION WRITTEN, AS b803 WROTE THEM.
+  +"""tools/b815_registry.py -- b815, (R425)(4)(e), (9)(c): ONE REGISTRY BLOCK FOR EACH EDITION WRITTEN, AS b803 WROTE THEM.
+  @@ -4,1 +4,1 @@
+  -tools/b812_registry.py under this act's name for the twenty editions ((R424)(2)(cf)), written from b812's copy at the relay's HEAD by scratch
+  +tools/b812_registry.py under this act's name for the twenty editions ((R425)(2)(cf)), written from b812's copy at the relay's HEAD by scratch
+  @@ -7,1 +7,1 @@
+  -of (R424)(6) in one form (each edition in the place of its source inside the gated repository); the keys sentence of (4)(c), with each
+  +of (R425)(6) in one form (each edition in the place of its source inside the gated repository); the keys sentence of (4)(c), with each
+  @@ -13,1 +13,1 @@
+  -          bytes a prefix of its new), read it back, and bank data/b814_registry.txt and .json (mode x)
+  +          bytes a prefix of its new), read it back, and bank data/b815_registry.txt and .json (mode x)
+  @@ -31,2 +31,2 @@
+  -import b814_worklist as K          # noqa: E402
+  -import b814_keys as KT             # noqa: E402
+  +import b815_worklist as K          # noqa: E402
+  +import b815_keys as KT             # noqa: E402
+  @@ -38,2 +38,2 @@
+  -ACT, DATE = 'b814', '2026-12-15'
+  -PARTS = (('data/b814_keys.txt', 'e5e05769496c8f97'), ('data/b814_texts.txt', '129ab0a8'))
+  +ACT, DATE = 'b815', '2026-12-15'
+  +PARTS = (('data/b815_keys.txt', 'e5e05769496c8f97'), ('data/b815_texts.txt', '129ab0a8'))
+  @@ -41,1 +41,1 @@
+  -BANK_TXT, BANK_JSON = os.path.join(D, 'b814_registry.txt'), os.path.join(D, 'b814_registry.json')
+  +BANK_TXT, BANK_JSON = os.path.join(D, 'b815_registry.txt'), os.path.join(D, 'b815_registry.json')
+  @@ -44,1 +44,1 @@
+  -# ### b814 mend, (R424)(4)(a) and (9)(c) "the registry rows of the editions written": the editions bank's papers whose verdict is EQUAL,
+  +# ### b815 mend, (R425)(4)(a) and (9)(c) "the registry rows of the editions written": the editions bank's papers whose verdict is EQUAL,
+  @@ -46,1 +46,1 @@
+  -_EJ_ALL = json.load(open(os.path.join(D, 'b814_editions.json'), encoding='utf-8'))['papers']
+  +_EJ_ALL = json.load(open(os.path.join(D, 'b815_editions.json'), encoding='utf-8'))['papers']
+  @@ -60,1 +60,1 @@
+  -GATE = ('The edition goes to the gate of `(R424)`(6) at this act; its source is the edition the gated repository holds, and the edition '
+  +GATE = ('The edition goes to the gate of `(R425)`(6) at this act; its source is the edition the gated repository holds, and the edition '
+  @@ -64,1 +64,1 @@
+  -NEW_ENTRY = ()   # ### b814: no new entry; each edition in its source's place inside
+  +NEW_ENTRY = ()   # ### b815: no new entry; each edition in its source's place inside
+  @@ -67,2 +67,2 @@
+  -# ### b814 mend, THE AUTHOR'S WORD [W9] (15:55:20Z): The Control at Discriminant -23 v1.11, its composition accepted in the place of part 2's
+  -# ### digest, written by tools/b814_keys.py accept-write (data/b814_editions_accepted.json); its one block appended after the nineteen as
+  +# ### b815 mend, THE AUTHOR'S WORD [W9] (15:55:20Z): The Control at Discriminant -23 v1.11, its composition accepted in the place of part 2's
+  +# ### digest, written by tools/b815_keys.py accept-write (data/b815_editions_accepted.json); its one block appended after the nineteen as
+  @@ -71,1 +71,1 @@
+  -AJSON = os.path.join(D, 'b814_editions_accepted.json')
+  +AJSON = os.path.join(D, 'b815_editions_accepted.json')
+  @@ -88,2 +88,2 @@
+  -    tag = '<!-- b814 (R424)(4)(e) ROW UPDATE, %s, EDITION [%d] -->' % (DATE, n)
+  -    L = [tag, '', '## Row update — %s (%s; b814, under the author\'s ruling `(R424)`(4)(e): the edition written beside its file, the copy of '
+  +    tag = '<!-- b815 (R425)(4)(e) ROW UPDATE, %s, EDITION [%d] -->' % (DATE, n)
+  +    L = [tag, '', '## Row update — %s (%s; b815, under the author\'s ruling `(R425)`(4)(e): the edition written beside its file, the copy of '
+  @@ -93,1 +93,1 @@
+  -         'relay `data/b814_editions.json`. %s' % (new, ver, GATE_NEW if n in NEW_ENTRY else GATE_CTRL if n in CTRL_ENTRY else GATE), '',
+  +         'relay `data/b815_editions.json`. %s' % (new, ver, GATE_NEW if n in NEW_ENTRY else GATE_CTRL if n in CTRL_ENTRY else GATE), '',
+  @@ -98,1 +98,1 @@
+  -         '', ekeys] + (['', tline] if tline else []) + ['', tag, '', '*Appended by b814. No row above is edited. Nothing deposits.*']
+  +         '', ekeys] + (['', tline] if tline else []) + ['', tag, '', '*Appended by b815. No row above is edited. Nothing deposits.*']
+  @@ -128,1 +128,1 @@
+  -    eds = json.load(open(os.path.join(D, 'b814_editions.json'), encoding='utf-8'))
+  +    eds = json.load(open(os.path.join(D, 'b815_editions.json'), encoding='utf-8'))
+  @@ -176,1 +176,1 @@
+  -              'the edition at part 2\'s sha256, opening %s. **By `(R424)`(4)(c):** group F the criterion at every positive definite binary '
+  +              'the edition at part 2\'s sha256, opening %s. **By `(R425)`(4)(c):** group F the criterion at every positive definite binary '
+  @@ -181,1 +181,1 @@
+  -              'a value of a zero (relay `data/b814_keys.txt`, `data/b814_editions.txt`).' % (
+  +              'a value of a zero (relay `data/b815_keys.txt`, `data/b815_editions.txt`).' % (
+  @@ -188,1 +188,1 @@
+  -                '`data/b814_editions.txt`)', '`data/b814_editions.txt`, `data/b814_editions_accepted.txt`)', 1)
+  +                '`data/b815_editions.txt`)', '`data/b815_editions.txt`, `data/b815_editions_accepted.txt`)', 1)
+  @@ -218,2 +218,2 @@
+  -    tags = ['<!-- b814 (R424)(4)(e) ROW UPDATE, %s, EDITION [%d] -->' % (DATE, r['n']) for r in recs]
+  -    foot = '*Appended by b814. No row above is edited. Nothing deposits.*'
+  +    tags = ['<!-- b815 (R425)(4)(e) ROW UPDATE, %s, EDITION [%d] -->' % (DATE, r['n']) for r in recs]
+  +    foot = '*Appended by b815. No row above is edited. Nothing deposits.*'
+  @@ -231,1 +231,1 @@
+  -    pl.insert((kl[1] if len(kl) > 1 else kl[0]) + 1, AL[kl[0]]) if kl else None   # ### b814 [W9]: one block, its keys line planted within it
+  +    pl.insert((kl[1] if len(kl) > 1 else kl[0]) + 1, AL[kl[0]]) if kl else None   # ### b815 [W9]: one block, its keys line planted within it
+  @@ -242,1 +242,1 @@
+  -    # ### b814, (2)(cf): KEEP holds fourteen files (scratch keep814.py); thirteen are their rows' files, and
+  +    # ### b815, (2)(cf): KEEP holds fourteen files (scratch keep814.py); thirteen are their rows' files, and
+  @@ -245,1 +245,1 @@
+  -    if ACCEPTED:   # ### b814 [W9]: the control paper's row names its v0_2 file and no file with no version (b803's note above)
+  +    if ACCEPTED:   # ### b815 [W9]: the control paper's row names its v0_2 file and no file with no version (b803's note above)
+  @@ -254,1 +254,1 @@
+  -    W = ['b814 -- (R424)(4)(e), (9)(c): ONE REGISTRY BLOCK FOR EACH EDITION WRITTEN, AS b803 WROTE THEM, by tools/b814_registry.py %s (%s); the '
+  +    W = ['b815 -- (R425)(4)(e), (9)(c): ONE REGISTRY BLOCK FOR EACH EDITION WRITTEN, AS b803 WROTE THEM, by tools/b815_registry.py %s (%s); the '
+  @@ -294,1 +294,1 @@
+  -    print('written REGISTRY.md in the papers` working copy ; data/b814_registry.txt ; data/b814_registry.json')
+  +    print('written REGISTRY.md in the papers` working copy ; data/b815_registry.txt ; data/b815_registry.json')
+  @@ -306,1 +306,1 @@
+  -        BANK_TXT, BANK_JSON = os.path.join(D, 'b814_registry_accepted.txt'), os.path.join(D, 'b814_registry_accepted.json')
+  +        BANK_TXT, BANK_JSON = os.path.join(D, 'b815_registry_accepted.txt'), os.path.join(D, 'b815_registry_accepted.json')
+
+### ### **CARRIED tools/b815_registry.py ; LINES 317 ; CHANGED BY THE SUBSTITUTION 32 ; REPAIR SPANS AT b814 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**

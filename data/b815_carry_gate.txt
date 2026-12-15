@@ -1,0 +1,143 @@
+b815 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b814_gate.py -> tools/b815_gate.py (2026-12-15T21:08:43Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b814 -> b815, b813 -> b814, R424 -> R425, R423 -> R424); 622 lines, 46 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b814_tool_repairs.txt AND data/b814_repairdiff_gate.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b814; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b814_gate.py
+  +++ tools/b815_gate.py
+  @@ -2,1 +2,1 @@
+  -"""tools/b814_gate.py -- b814, (R424)(6)(a) AND (b) AND b775's PART 2 (S)(3): THE GATE, LINES (a) TO (e), FOR THE NINETEEN EDITIONS WRITTEN,
+  +"""tools/b815_gate.py -- b815, (R425)(6)(a) AND (b) AND b775's PART 2 (S)(3): THE GATE, LINES (a) TO (e), FOR THE NINETEEN EDITIONS WRITTEN,
+  @@ -4,1 +4,1 @@
+  -EARLIER EDITION, WHICH IS SET APART. tools/b812_gate.py carried under this act's name ((R424)(2)(cf)) by scratch mk_c2_814.py (exact
+  +EARLIER EDITION, WHICH IS SET APART. tools/b812_gate.py carried under this act's name ((R425)(2)(cf)) by scratch mk_c2_814.py (exact
+  @@ -6,1 +6,1 @@
+  -Each edition (data/b814_editions.json, its papers whose verdict is EQUAL) is read at the papers' HEAD; each takes the place of its
+  +Each edition (data/b815_editions.json, its papers whose verdict is EQUAL) is read at the papers' HEAD; each takes the place of its
+  @@ -10,3 +10,3 @@
+  -  python -X utf8 -I -u tools/b814_gate.py controls              the planted controls, each naming what it plants
+  -  python -X utf8 -I -u tools/b814_gate.py check <KEY> [--bank]   KEY one of ORDER; --bank writes data/b814_gate_<KEY>.txt and
+  -                                                                 data/b814_sweep_<KEY>.txt (mode x), refused where an earlier paper of
+  +  python -X utf8 -I -u tools/b815_gate.py controls              the planted controls, each naming what it plants
+  +  python -X utf8 -I -u tools/b815_gate.py check <KEY> [--bank]   KEY one of ORDER; --bank writes data/b815_gate_<KEY>.txt and
+  +                                                                 data/b815_sweep_<KEY>.txt (mode x), refused where an earlier paper of
+  @@ -18,1 +18,1 @@
+  -(b) BESIDE IT ((5)): the foot of the one builder bank of this act (relay data/b814_builder_check.txt, tools/b814_builder.py), the Lean map
+  +(b) BESIDE IT ((5)): the foot of the one builder bank of this act (relay data/b815_builder_check.txt, tools/b815_builder.py), the Lean map
+  @@ -21,1 +21,1 @@
+  -(c) BESIDE IT ((R424)(2)(cf)): the paper's section of tools/b814_refcompare.py's bank (relay data/b814_refcompare.txt), quoted whole.
+  +(c) BESIDE IT ((R425)(2)(cf)): the paper's section of tools/b815_refcompare.py's bank (relay data/b815_refcompare.txt), quoted whole.
+  @@ -27,1 +27,1 @@
+  -(R424)(6)(a), (15) THE MASK: a line of the gate's bank or the sweep's that states a figure of the control's located zero beyond four places
+  +(R425)(6)(a), (15) THE MASK: a line of the gate's bank or the sweep's that states a figure of the control's located zero beyond four places
+  @@ -54,2 +54,2 @@
+  -import b814_worklist as K         # noqa: E402
+  -import b814_refcompare as RF      # noqa: E402
+  +import b815_worklist as K         # noqa: E402
+  +import b815_refcompare as RF      # noqa: E402
+  @@ -59,1 +59,1 @@
+  -ACT = 'b814'
+  +ACT = 'b815'
+  @@ -70,2 +70,2 @@
+  -# ### b814 mend, THE AUTHOR'S WORD [W9] (15:55:20Z, data/b814_author_words.txt): The Control at Discriminant -23 v1.11, its composition
+  -# ### accepted in the place of part 2's digest and written by tools/b814_keys.py accept-write (data/b814_editions_accepted.json), goes to the
+  +# ### b815 mend, THE AUTHOR'S WORD [W9] (15:55:20Z, data/b815_author_words.txt): The Control at Discriminant -23 v1.11, its composition
+  +# ### accepted in the place of part 2's digest and written by tools/b815_keys.py accept-write (data/b815_editions_accepted.json), goes to the
+  @@ -74,1 +74,1 @@
+  -ORDER = ('EPS',) + PART2   # ### (R424)(6)'s order: the control paper, then Weil Positivity and Which Structure, then the seventeen in part 2's
+  +ORDER = ('EPS',) + PART2   # ### (R425)(6)'s order: the control paper, then Weil Positivity and Which Structure, then the seventeen in part 2's
+  @@ -76,1 +76,1 @@
+  -COMPANIONS = ()   # ### (R424)(6)(a): each of the twenty in the place of its predecessor inside; no new entry at this act
+  +COMPANIONS = ()   # ### (R425)(6)(a): each of the twenty in the place of its predecessor inside; no new entry at this act
+  @@ -78,1 +78,1 @@
+  -_EJ = [e for e in json.load(io.open(os.path.join(RELAY, 'data', 'b814_editions.json'), encoding='utf-8'))['papers'] if e.get('verdict') == 'EQUAL']
+  +_EJ = [e for e in json.load(io.open(os.path.join(RELAY, 'data', 'b815_editions.json'), encoding='utf-8'))['papers'] if e.get('verdict') == 'EQUAL']
+  @@ -80,1 +80,1 @@
+  -_AJ = [e for e in json.load(io.open(os.path.join(RELAY, 'data', 'b814_editions_accepted.json'), encoding='utf-8'))['papers']
+  +_AJ = [e for e in json.load(io.open(os.path.join(RELAY, 'data', 'b815_editions_accepted.json'), encoding='utf-8'))['papers']
+  @@ -82,2 +82,2 @@
+  -EDITIONS = dict((k, e['edition']) for k, e in zip(PART2, _EJ))   # ### data/b814_editions.json, zipped with part 2's order (a control reads the stems)
+  -EDITIONS['EPS'] = _AJ[0]['edition']   # ### data/b814_editions_accepted.json, its one paper
+  +EDITIONS = dict((k, e['edition']) for k, e in zip(PART2, _EJ))   # ### data/b815_editions.json, zipped with part 2's order (a control reads the stems)
+  +EDITIONS['EPS'] = _AJ[0]['edition']   # ### data/b815_editions_accepted.json, its one paper
+  @@ -105,2 +105,2 @@
+  -REFBANK = 'data/b814_refcompare.txt'
+  -REFBANKS = {'EPS': 'data/b814_refcompare_accepted.txt'}   # ### [W9]: the control paper's edition compared by tools/b814_refcompare.py --accepted
+  +REFBANK = 'data/b815_refcompare.txt'
+  +REFBANKS = {'EPS': 'data/b815_refcompare_accepted.txt'}   # ### [W9]: the control paper's edition compared by tools/b815_refcompare.py --accepted
+  @@ -114,3 +114,3 @@
+  -# ### [W9]: (5)'s check over the twenty editions together (tools/b814_builder.py --twenty), read beside every gate from EPS on; the bank of
+  -# ### the nineteen (data/b814_builder_check.txt) stands beside the three gates banked before the word
+  -BUILDER = 'data/b814_builder_check_twenty.txt'
+  +# ### [W9]: (5)'s check over the twenty editions together (tools/b815_builder.py --twenty), read beside every gate from EPS on; the bank of
+  +# ### the nineteen (data/b815_builder_check.txt) stands beside the three gates banked before the word
+  +BUILDER = 'data/b815_builder_check_twenty.txt'
+  @@ -118,1 +118,1 @@
+  -# ### (R424)(6)(a): "a line of a paper which states a figure of a zero of the control, or of an eigenvalue at its windows, beyond four places
+  +# ### (R425)(6)(a): "a line of a paper which states a figure of a zero of the control, or of an eigenvalue at its windows, beyond four places
+  @@ -130,3 +130,3 @@
+  -    """b814: the nineteen editions of data/b814_editions.json and [W9]'s of data/b814_editions_accepted.json, in (R424)(6)'s order"""
+  -    eb = [e for e in json.load(io.open(rel('data/b814_editions.json'), encoding='utf-8'))['papers'] if e.get('verdict') == 'EQUAL']
+  -    eb += [e for e in json.load(io.open(rel('data/b814_editions_accepted.json'), encoding='utf-8'))['papers']
+  +    """b815: the nineteen editions of data/b815_editions.json and [W9]'s of data/b815_editions_accepted.json, in (R425)(6)'s order"""
+  +    eb = [e for e in json.load(io.open(rel('data/b815_editions.json'), encoding='utf-8'))['papers'] if e.get('verdict') == 'EQUAL']
+  +    eb += [e for e in json.load(io.open(rel('data/b815_editions_accepted.json'), encoding='utf-8'))['papers']
+  @@ -244,1 +244,1 @@
+  -    L[0] = 'b814 -- (S)(3) THE GATE, LINES (a) TO (e), FOR %s (%s, %s) at %s, by tools/b814_gate.py through tools/b775_gate.py`s readers' % (
+  +    L[0] = 'b815 -- (S)(3) THE GATE, LINES (a) TO (e), FOR %s (%s, %s) at %s, by tools/b815_gate.py through tools/b775_gate.py`s readers' % (
+  @@ -252,1 +252,1 @@
+  -    fl = ('## (f) THE AUTHOR`S WORD ((R424)(6)(d), (e)): an edition whose gate prints no item enters on the ruling`s delivery in its '
+  +    fl = ('## (f) THE AUTHOR`S WORD ((R425)(6)(d), (e)): an edition whose gate prints no item enters on the ruling`s delivery in its '
+  @@ -271,1 +271,1 @@
+  -# ### (R424)(6)(a), (15): THE MASK ON THE CONTROL'S LOCATED ZERO. The figures are read at run from the Control edition's own lines that
+  +# ### (R425)(6)(a), (15): THE MASK ON THE CONTROL'S LOCATED ZERO. The figures are read at run from the Control edition's own lines that
+  @@ -275,1 +275,1 @@
+  -ZMARK = (' [(R424)(6)(a), (15): A LINE STATING A FIGURE OF THE CONTROL`S LOCATED ZERO BEYOND FOUR PLACES, OR ITS HEIGHT BEYOND THE UNIT, '
+  +ZMARK = (' [(R425)(6)(a), (15): A LINE STATING A FIGURE OF THE CONTROL`S LOCATED ZERO BEYOND FOUR PLACES, OR ITS HEIGHT BEYOND THE UNIT, '
+  @@ -321,1 +321,1 @@
+  -        if os.path.exists(rel('data/b814_gate_%s.txt' % k)):
+  +        if os.path.exists(rel('data/b815_gate_%s.txt' % k)):
+  @@ -337,1 +337,1 @@
+  -        die('(R424)(6)`S ORDER: %s PUT TO THE GATE BEFORE %s' % (', '.join(earlier), key))
+  +        die('(R425)(6)`S ORDER: %s PUT TO THE GATE BEFORE %s' % (', '.join(earlier), key))
+  @@ -385,2 +385,2 @@
+  -    SL[0] = ('b814 -- (S)(5) THE SWEEP FOR MUTUAL LIGHT, FOR %s (%s) AGAINST THE %d PAPER(S) INSIDE THE GATED REPOSITORY`S CLONE AT %s OTHER THAN '
+  -             'ITS OWN EARLIER EDITION (%s, set apart), at %s, by tools/b814_gate.py through tools/b775_sweep.py`s report (the claims of (S)(5)(iv): '
+  +    SL[0] = ('b815 -- (S)(5) THE SWEEP FOR MUTUAL LIGHT, FOR %s (%s) AGAINST THE %d PAPER(S) INSIDE THE GATED REPOSITORY`S CLONE AT %s OTHER THAN '
+  +             'ITS OWN EARLIER EDITION (%s, set apart), at %s, by tools/b815_gate.py through tools/b775_sweep.py`s report (the claims of (S)(5)(iv): '
+  @@ -391,1 +391,1 @@
+  -    sweep_lines = ['## (e) MUTUAL LIGHT: banked for the read, relay data/b814_sweep_%s.txt; the papers inside at the clone`s %s, its own earlier '
+  +    sweep_lines = ['## (e) MUTUAL LIGHT: banked for the read, relay data/b815_sweep_%s.txt; the papers inside at the clone`s %s, its own earlier '
+  @@ -410,1 +410,1 @@
+  -    sd, nref = BG.said_lines(RF.bulleted(text)[0])   # ### b786: A Place to Stand's References are paragraphs, read in their own form (tools/b814_refcompare.py bulleted)
+  +    sd, nref = BG.said_lines(RF.bulleted(text)[0])   # ### b786: A Place to Stand's References are paragraphs, read in their own form (tools/b815_refcompare.py bulleted)
+  @@ -423,1 +423,1 @@
+  -    cbes = ['## (c) BESIDE IT ((R424)(2)(cf), b814`s gate reads, the reference tool run as b782`s (7) ran it): THE PAPER`S SECTION OF tools/b814_refcompare.py`S '
+  +    cbes = ['## (c) BESIDE IT ((R425)(2)(cf), b815`s gate reads, the reference tool run as b782`s (7) ran it): THE PAPER`S SECTION OF tools/b815_refcompare.py`S '
+  @@ -432,1 +432,1 @@
+  -    bline = ['## (b) BESIDE IT ((R424)(5)): THE BUILDER IN ITS CHECK MODE OVER THE TWENTY EDITIONS, BEFORE THIS GATE READ, relay %s, its foot: %s' % (
+  +    bline = ['## (b) BESIDE IT ((R425)(5)): THE BUILDER IN ITS CHECK MODE OVER THE TWENTY EDITIONS, BEFORE THIS GATE READ, relay %s, its foot: %s' % (
+  @@ -457,1 +457,1 @@
+  -    out = out.split(NL, 1)[0] + NL + ('### (R424)(6)(a), (15): THE MASK ON THE CONTROL`S LOCATED ZERO, the lines printed by their number and not quoted: '
+  +    out = out.split(NL, 1)[0] + NL + ('### (R425)(6)(a), (15): THE MASK ON THE CONTROL`S LOCATED ZERO, the lines printed by their number and not quoted: '
+  @@ -466,1 +466,1 @@
+  -        for nm, s in (('data/b814_gate_%s.txt' % key, out), ('data/b814_sweep_%s.txt' % key, srep)):
+  +        for nm, s in (('data/b815_gate_%s.txt' % key, out), ('data/b815_sweep_%s.txt' % key, srep)):
+  @@ -496,1 +496,1 @@
+  -         lambda: sp.split(NL)[0].startswith('b814 -- (S)(3) THE GATE, LINES (a) TO (e), FOR PX (A Paper') and '## (d) THE SUMMARY: planted' in sp
+  +         lambda: sp.split(NL)[0].startswith('b815 -- (S)(3) THE GATE, LINES (a) TO (e), FOR PX (A Paper') and '## (d) THE SUMMARY: planted' in sp
+  @@ -498,1 +498,1 @@
+  -         and 'THE GATE FOR A Paper (PX):' in sp and 'THE AUTHOR`S WORD ((R424)(6)(d), (e))' in sp)
+  +         and 'THE GATE FOR A Paper (PX):' in sp and 'THE AUTHOR`S WORD ((R425)(6)(d), (e))' in sp)
+  @@ -584,1 +584,1 @@
+  -    case('(R424)(6)(a): the Control`s own edition`s lines stating its closed square by figures of five or more places: %d lines, %d figures by their first '
+  +    case('(R425)(6)(a): the Control`s own edition`s lines stating its closed square by figures of five or more places: %d lines, %d figures by their first '
+
+### ### **CARRIED tools/b815_gate.py ; LINES 622 ; CHANGED BY THE SUBSTITUTION 46 ; REPAIR SPANS AT b814 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**
