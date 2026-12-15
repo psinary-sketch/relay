@@ -108,24 +108,31 @@ def version(path):
     return 'v' + m.group(1).replace('_', '.')
 
 
+def upper(title):
+    """the heading's capitals; xi and xi(s) kept in small letters, Riemann's capital Xi being another function (b814 mend after the dry of
+    18:26:53Z)"""
+    return title.upper().replace('Ξ(S)', 'ξ(s)').replace('Ξ', 'ξ')
+
+
 def dated(P, PL):
     key, title, kind, dep, when, at, row, rowline = P
+    title_h = upper(title)
     path = GT.EDITIONS[key]
     v = version(path)
     commit = EDEPS if key == 'EPS' else ED19
     accepted = ', its composition accepted in the place of part 2\'s digest by the author\'s word [W9]' if key == 'EPS' else ''
     if dep:
-        h = '**Dated line (%s, b814, `(R424)`(9)(b)) — %s %s: ITS DEPOSITED EDITION IS %s.**' % (DATE, title.upper(), v, dep)
+        h = '**Dated line (%s, b814, `(R424)`(9)(b)) — %s %s: ITS DEPOSITED EDITION IS %s.**' % (DATE, title_h, v, dep)
         body = ('%s %s (`%s`, the papers\' %s) is written by part 2\'s keys of `(R424)`%s; its deposited edition is %s, %s, the one its own '
                 'section "For readers of the deposited edition" names (`%s:%d`), and REGISTRY row %s gives that version (`REGISTRY.md:%d`).'
                 % (title, v, path, commit, accepted, dep, when, path, at, row, rowline))
     elif at:
         sec = PL[at - 1].lstrip('#').strip()
-        h = '**Dated line (%s, b814, `(R424)`(9)(b)) — %s %s: NO DEPOSITED EDITION.**' % (DATE, title.upper(), v)
+        h = '**Dated line (%s, b814, `(R424)`(9)(b)) — %s %s: NO DEPOSITED EDITION.**' % (DATE, title_h, v)
         body = ('%s %s (`%s`, the papers\' %s) is written by part 2\'s keys of `(R424)`%s; the paper has none: its own section "%s" (`%s:%d`) '
                 'names no deposit, and REGISTRY row %s, read with its row updates, names no deposit.' % (title, v, path, commit, accepted, sec, path, at, row))
     else:
-        h = '**Dated line (%s, b814, `(R424)`(9)(b)) — %s %s: NO DEPOSITED EDITION.**' % (DATE, title.upper(), v)
+        h = '**Dated line (%s, b814, `(R424)`(9)(b)) — %s %s: NO DEPOSITED EDITION.**' % (DATE, title_h, v)
         body = ('%s %s (`%s`, the papers\' %s) is written by part 2\'s keys of `(R424)`%s; the paper has none: it holds no section for readers of '
                 'an earlier edition and names no deposit, and REGISTRY row %s, read with its row updates, names no deposit.' % (title, v, path, commit, accepted, row))
     said = KERNEL if kind == 'F' else CORRECTION if kind == 'C' else REPIN % version(GT.EARLIER[key])
@@ -220,7 +227,9 @@ def run(mode):
     case(bool(I) and sum(add.lower().count(i.lower()) for i in I if i) == 0 and HM.count(add) == 0,
          'no identifier the keys tool reads (%d) and no host form in what is appended' % len([i for i in I if i]))
     case(not re.search(r'\d+\.\d{5,}', add), 'no figure with five or more places in what is appended (no value of a zero)')
-    PLb = git('show', '%s:%s' % (ED19, GT.EDITIONS['RES']))[1].decode('utf-8').split(NL)
+    case('Ξ' not in add and upper('The Unconditional Surround of ξ') == 'THE UNCONDITIONAL SURROUND OF ξ'
+         and add.count('ξ(s)') >= 2, 'no capital Xi in what is appended, xi(s) kept in the headings ; PLANTED: a title with xi keeps it')
+    PLb =git('show', '%s:%s' % (ED19, GT.EDITIONS['RES']))[1].decode('utf-8').split(NL)
     case(not (PLb[278].startswith('## For readers of the deposited edition')), 'PLANTED (negative): The Residue`s :279 is not a deposited edition`s heading (the check can fail)')
     cells_bad = [c.strip() for c in RL[89].split('|')]
     case(cells_bad[4] != 'v2.3', 'PLANTED (negative): REGISTRY :90 read for v2.3 fails (the row check can fail)')
@@ -229,7 +238,7 @@ def run(mode):
     print('b814 -- (R424)(9)(b): THE DATED LINES OF ERRATA, %s (%s)' % (mode, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
     print()
     for p in lines:
-        print('  ' + p[:200])
+        print('  ' + (p if mode != 'write' else p[:200]))   # ### the dry prints each line whole, for the read by hand before the write
     print()
     for ok, w in ctl:
         print('  %s %s' % ('AS WANTED' if ok else 'NOT AS WANTED', w))
