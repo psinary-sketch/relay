@@ -322,7 +322,7 @@ def closing(mode):
         ('(R396)(2)(g)', 'THE DEFAULT AT A REFUSAL OF THE CLOSE', 'NOT USED: no tool of the close refused to this page'),
         ('(R396)(2)(h)', 'THE HOST`S RESTART FLAG', 'USED at every commit and route: read by the one-call tool at each commit, none set'),
         ('(R397)(2)(l)', 'THE PAPERS` COMMITS', 'USED: papers %s, each pushed and read back ; the step rows committed before each push' % ', '.join(pp_commits)),
-        ('(R397)(2)(m)', 'THE CHAIN READ FIRST AFTER A SUMMARY', 'KEPT at :11599, :12510, :14590, :15820 and :18950 (events (19), (27), (32) and the rows after (37)) ; NOT KEPT at '
+        ('(R397)(2)(m)', 'THE CHAIN READ FIRST AFTER A SUMMARY', 'KEPT at :11599, :12510, :14590, :15820, :18950 and :19708 (events (19), (27), (32), (39) and (44)) ; NOT KEPT at '
          ':10734 (defect (a)), :13598 (one read-only Grep before it, defect (d)) and :17566 (writes before it, defect (e)) ; writes lost 0 at each'),
         ('(R399)(2)(p)', 'THE AMENDMENT ROWS FIRST', 'USED at step 2 (relay c9394e2e), straight after the opening row'),
         ('(R399)(2)(r)', 'PROBE OUTPUT OUT OF THE TRACKED TREE', 'USED: as (R396)(2)(d) above'),
