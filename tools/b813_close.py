@@ -91,7 +91,7 @@ CLAUSES = (
     ('(R396)(2)(g)', 'THE DEFAULT AT A REFUSAL OF THE CLOSE', 'NOT USED: no refusal of the close met to this page'),
     ('(R396)(2)(h)', 'THE HOST`S RESTART FLAG', 'USED at every commit: the flag read, none set'),
     ('(R397)(2)(l)', 'THE PAPERS` COMMITS', 'USED: %(pp_commit)s'),
-    ('(R397)(2)(m)', 'THE CHAIN READ FIRST AFTER A SUMMARY', 'KEPT at :6783 and :8051 (events (25), (35)) ; NOT KEPT at :4475, :5178 and :5961 (defects (a), (b), (c))%(more_b)s'),
+    ('(R397)(2)(m)', 'THE CHAIN READ FIRST AFTER A SUMMARY', 'KEPT at :6783, :8051 and :8494 (events (25), (35), (37)) ; NOT KEPT at :4475, :5178 and :5961 (defects (a), (b), (c))%(more_b)s'),
     ('(R399)(2)(p)', 'THE AMENDMENT ROWS FIRST', 'USED at step 2 (relay f9ca8dff), straight after the opening row'),
     ('(R399)(2)(r)', 'PROBE OUTPUT OUT OF THE TRACKED TREE', 'USED: as (R396)(2)(d) above'),
     ('(R399)(2)(s)', 'THE CHAIN READ FIRST, THE OPENING LINE OF THE PROGRESS NOTE', 'KEPT and NOT KEPT as (R397)(2)(m) above ; the progress note written at the record close'),
@@ -115,8 +115,8 @@ CLAUSES = (
      'begun ; each dispatch`s row committed before its send ; the kernel`s remote read before each kernel commit, before each push and before the tag ; the '
      'relay pushed and read back after step zero, after each group, after the run from source was sent, after the tag and after the ledger line'),
     ('(R423)(2)(ce)', 'THE REPEATS, RESTATED', 'USED: restated, numbered, at step zero and after each summary from :6783 ; the chain read the next call after '
-     ':6783 and :8051, not after the three summaries of step zero (defects (a) to (c)) ; the step-rows words refused twice and sent in the tool`s form (events '
-     '(22), (28)) ; a capture staged before its masked read twice (defects (f), (g)) ; ONE pipe refused by the hook (03:44:28Z) ; the tool committed before every '
+     ':6783, :8051 and :8494, not after the three summaries of step zero (defects (a) to (c)) ; the step-rows words refused three times and sent in the tool`s form (events '
+     '(22), (28), (40)) ; a capture staged before its masked read twice (defects (f), (g)) ; ONE pipe refused by the hook (03:44:28Z) ; the tool committed before every '
      'run of it'),
 )
 DEFAULTS = (
