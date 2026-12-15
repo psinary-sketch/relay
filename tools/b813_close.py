@@ -482,7 +482,11 @@ def closing(mode):
               ndiff, refusing, '; '.join(wf_rows) or 'NONE', fam_same, absent_n, six),
           '  (N3) %s -- by THE AXIOMS FILE ITSELF of the run from source, %d of %d names within the three, outside or sorryAx %d (data/b813_axiom_prints.txt) ; '
           'b810`s names: %s ; a test' % (
-              'HOLDS' if len(P) == 43 and not outside and 'AGREE ON EVERY NAME' in c_foot else 'DOES NOT HOLD (READ THE LINE)', len(P) - len(outside), len(P),
+              # (N3) asks that every name of b810's run reads the same axioms here: read from the comparison's count, every one of the 2646 in both with
+              # the same list and none missing, the names only in this run being the act's own 43; the foot reads DIFFER for those 43 alone (mended b813)
+              'HOLDS' if len(P) == 43 and not outside and (c_foot.startswith('**THE TWO PRINTS AGREE ON EVERY NAME') or c_both.startswith(
+                  'names in both 2646 ; only in the restored run 0 ; only in the run from source %d ; in both with a different list 0' % len(P)))
+              else 'DOES NOT HOLD (READ THE LINE)', len(P) - len(outside), len(P),
               len(outside), c_foot),
           '  (N4) %s -- the lines the act wrote %d, %s 400 and 1,800 ; the dispatches %d, %s ; a test' % (
               'HOLDS' if 400 <= act_lines <= 1800 and len(sends) <= 6 else 'DOES NOT HOLD', act_lines, 'between' if 400 <= act_lines <= 1800 else 'NOT between',
