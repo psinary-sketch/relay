@@ -50,8 +50,9 @@ CHANGE = {
             'opens its References with the contribution statement and lists the note that accompanied the archive\'s release (WP-K7, WP-K8). '
             'Its gate printed no item (relay `data/b817_gate_read_OPP.txt`); its text is otherwise as it stood in v3.8, its version lines apart.'),
     'ARITY': ('The edition says in its table\'s row for ζ in §3 what is compiled of the positivity, Weil\'s, a form on pairs, and of its '
-              'equivalence (A1), the same criterion at each binary form that represents 1 (A3) and the negative verdict at the control among '
-              'them (A2), and names the criterion paper for where the Hypothesis stands (key IA-H1). Its gate printed no item (relay '
+              'equivalence (A1), the same criterion compiled at each binary form that represents 1, with the negative verdict at the control '
+              'among them (A3), whose zero off the line A2 holds, and names the criterion paper for where the Hypothesis stands (key IA-H1); '
+              'the verdict is set beside A3 here, where the row cites A2 (the seat\'s note of its gate read). Its gate printed no item (relay '
               '`data/b817_gate_read_ARITY.txt`); its text is otherwise as it stood in v1.8, its version lines apart.'),
 }
 # ### (key, the title as the dated lines give it, the deposited edition or None, its date as said, the line of its own section that names the
