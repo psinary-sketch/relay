@@ -1,0 +1,25 @@
+b818 -- SIDE-meta AT v0.3 BUILT AT THE SEAT AND ITS CITED NAME PRINTED, (R428)(5)(c) (2026-12-16)
+
+### by tools/b818_meta.py run --write at 2026-12-16T04:54:46Z: the files of the tag read from git`s blobs at 6bb7b23b into the run folder`s
+### source tree, outside every tracked tree; each module built in import order with the toolchain the pin names to an olean in the
+### run folder; the axioms printed from tools/b818_meta_check.lean with the search path that folder. No commit, no checkout.
+
+  THE TAG: v0.3 peeled 6bb7b23b ; WANTED 6bb7b23b ; EQUAL
+  THE KERNEL`S HEAD: a80bc3a5 ; the files that differ from the tag: README.md
+  THE TREE BEFORE: CLEAN
+  THE TOOLCHAIN PIN: leanprover/lean4:v4.29.0-rc8 ; AS READ (its pin, installed at the seat)
+  THE FILE: SIDEMeta/Meta/SIDESystem.lean at 6bb7b23b, 6652 bytes, 152 lines, sha256 6002705624855ae0 ; imports none
+  THE FILE: SIDEMeta/Meta/MechanismClasses.lean at 6bb7b23b, 5769 bytes, 138 lines, sha256 748f584addb9ae37 ; imports none
+  THE FILE: SIDEMeta/Meta/Kappa.lean at 6bb7b23b, 3947 bytes, 98 lines, sha256 7e2b37329b0a6786 ; imports import SIDEMeta.Meta.SIDESystem
+  THE FILE: SIDEMeta.lean at 6bb7b23b, 144 bytes, 6 lines, sha256 abce29fb4334918a ; imports import SIDEMeta.Meta.SIDESystem, import SIDEMeta.Meta.MechanismClasses, import SIDEMeta.Meta.Kappa
+  THE LEAN THE PIN RESOLVES: Lean (version 4.29.0-rc8, x86_64-w64-windows-gnu, commit 513160ea59dfd60defec325636bbc5215a8a6e7e, Release) ; AS PINNED
+  THE BUILD: lean SIDEMeta/Meta/SIDESystem.lean -o <the run folder>/SIDEMeta/Meta/SIDESystem.olean ; exit 0 ; 43.3 s ; output lines 0 ; the olean 67880 bytes
+  THE BUILD: lean SIDEMeta/Meta/MechanismClasses.lean -o <the run folder>/SIDEMeta/Meta/MechanismClasses.olean ; exit 0 ; 1.4 s ; output lines 0 ; the olean 251496 bytes
+  THE BUILD: lean SIDEMeta/Meta/Kappa.lean -o <the run folder>/SIDEMeta/Meta/Kappa.olean ; exit 0 ; 0.9 s ; output lines 0 ; the olean 12856 bytes
+  THE BUILD: lean SIDEMeta.lean -o <the run folder>/SIDEMeta.olean ; exit 0 ; 0.9 s ; output lines 0 ; the olean 1592 bytes
+  THE CHECK: lean tools/b818_meta_check.lean, the search path the run folder ; exit 0 ; 0.9 s ; output lines 1
+    | 'SIDEMeta.SIDESystem' does not depend on any axioms
+  THE CITED NAME, in (P)`s form:
+    SIDEMeta.SIDESystem: axioms none, SIDE-meta at 6bb7b23b, built at the seat; read at SIDEMeta/Meta/SIDESystem.lean :99
+### VERDICT: BUILT, EXIT 0 ; PRINTED 1 OF 1 ; WITHIN THE THREE STANDARD AXIOMS 1 OF 1 ; ERROR OR sorryAx LINES 0 ; THE CHECK EXIT 0
+  THE TREE AFTER: CLEAN ; no commit, no checkout, no file written in it
