@@ -1,0 +1,110 @@
+b821 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b820_registry.py -> tools/b821_registry.py (2026-12-16T15:09:34Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b820 -> b821, b819 -> b820, R430 -> R431, R429 -> R430); 343 lines, 33 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b820_tool_repairs.txt AND data/b820_repairdiff_registry.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b820; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b820_registry.py
+  +++ tools/b821_registry.py
+  @@ -2,1 +2,1 @@
+  -"""tools/b820_registry.py -- b820, (R430)(4)(d), (9)(d): ONE REGISTRY BLOCK FOR EACH EDITION WRITTEN, AS b817 WROTE ITS OWN.
+  +"""tools/b821_registry.py -- b821, (R431)(4)(d), (9)(d): ONE REGISTRY BLOCK FOR EACH EDITION WRITTEN, AS b817 WROTE ITS OWN.
+  @@ -4,2 +4,2 @@
+  -b820 ((R430)(2)(cx), "the registry tool ... under this act's name and committed before its run"): copied from tools/b817_registry.py by
+  -scratch carry820.py, the module and file names alone substituted (data/b820_carry_registry.txt), then set by the Edit tool: the parts'
+  +b821 ((R431)(2)(cx), "the registry tool ... under this act's name and committed before its run"): copied from tools/b817_registry.py by
+  +scratch carry820.py, the module and file names alone substituted (data/b821_carry_registry.txt), then set by the Edit tool: the parts'
+  @@ -8,1 +8,1 @@
+  -version keys in A Place to Stand (PS-V1, PS-V2) and one in each other paper; the keys sentence by groups L, N, M and V in (R430)(4)(c)'s
+  +version keys in A Place to Stand (PS-V1, PS-V2) and one in each other paper; the keys sentence by groups L, N, M and V in (R431)(4)(c)'s
+  @@ -11,1 +11,1 @@
+  -the block's tag, foot and gate sentence under (R430). The lines below "b817 ((R427)(2)(co))" are b817's words, kept as history.
+  +the block's tag, foot and gate sentence under (R431). The lines below "b817 ((R427)(2)(co))" are b817's words, kept as history.
+  @@ -28,1 +28,1 @@
+  -          bytes a prefix of its new), read it back, and bank data/b820_registry.txt and .json (mode x)
+  +          bytes a prefix of its new), read it back, and bank data/b821_registry.txt and .json (mode x)
+  @@ -46,2 +46,2 @@
+  -import b820_worklist as K          # noqa: E402
+  -import b820_keys as KT             # noqa: E402
+  +import b821_worklist as K          # noqa: E402
+  +import b821_keys as KT             # noqa: E402
+  @@ -53,2 +53,2 @@
+  -ACT, DATE = 'b820', '2026-12-16'
+  -PARTS = (('data/b820_keys.txt', '1fb386993875773f'), ('data/b820_texts.txt', 'dc3a48ef'))   # ### b820: the delivery's two banked parts
+  +ACT, DATE = 'b821', '2026-12-16'
+  +PARTS = (('data/b821_keys.txt', '1fb386993875773f'), ('data/b821_texts.txt', 'dc3a48ef'))   # ### b821: the delivery's two banked parts
+  @@ -56,1 +56,1 @@
+  -BANK_TXT, BANK_JSON = os.path.join(D, 'b820_registry.txt'), os.path.join(D, 'b820_registry.json')
+  +BANK_TXT, BANK_JSON = os.path.join(D, 'b821_registry.txt'), os.path.join(D, 'b821_registry.json')
+  @@ -61,1 +61,1 @@
+  -_EJ_ALL = json.load(open(os.path.join(D, 'b820_editions.json'), encoding='utf-8'))['papers']
+  +_EJ_ALL = json.load(open(os.path.join(D, 'b821_editions.json'), encoding='utf-8'))['papers']
+  @@ -68,1 +68,1 @@
+  -# ### b820: the twenty rows' IDs in part 2's order (tools/b820_keys.py ORDER), each b814's for the same paper (tools/b814_registry.py RIDS)
+  +# ### b821: the twenty rows' IDs in part 2's order (tools/b821_keys.py ORDER), each b814's for the same paper (tools/b814_registry.py RIDS)
+  @@ -79,1 +79,1 @@
+  -GATE = ('The edition goes to the gate of `(R430)`(6) at this act; its source is the edition the gated repository holds, and the edition '
+  +GATE = ('The edition goes to the gate of `(R431)`(6) at this act; its source is the edition the gated repository holds, and the edition '
+  @@ -87,1 +87,1 @@
+  -# ### digest, written by tools/b820_keys.py accept-write (data/b820_editions_accepted.json); its one block appended after the nineteen as
+  +# ### digest, written by tools/b821_keys.py accept-write (data/b821_editions_accepted.json); its one block appended after the nineteen as
+  @@ -90,1 +90,1 @@
+  -AJSON = os.path.join(D, 'b820_editions_accepted.json')
+  +AJSON = os.path.join(D, 'b821_editions_accepted.json')
+  @@ -95,1 +95,1 @@
+  -    c = dict(L=0, N=0, M=0, V=0)   # ### b820: part 2's groups
+  +    c = dict(L=0, N=0, M=0, V=0)   # ### b821: part 2's groups
+  @@ -107,2 +107,2 @@
+  -    tag = '<!-- b820 (R430)(4)(d) ROW UPDATE, %s, EDITION [%d] -->' % (DATE, n)
+  -    L = [tag, '', '## Row update — %s (%s; b820, under the author\'s ruling `(R430)`(4)(d): the edition written beside its file, the copy of '
+  +    tag = '<!-- b821 (R431)(4)(d) ROW UPDATE, %s, EDITION [%d] -->' % (DATE, n)
+  +    L = [tag, '', '## Row update — %s (%s; b821, under the author\'s ruling `(R431)`(4)(d): the edition written beside its file, the copy of '
+  @@ -112,1 +112,1 @@
+  -         'relay `data/b820_editions.json`. %s' % (new, ver, GATE_NEW if n in NEW_ENTRY else GATE_CTRL if n in CTRL_ENTRY else GATE), '',
+  +         'relay `data/b821_editions.json`. %s' % (new, ver, GATE_NEW if n in NEW_ENTRY else GATE_CTRL if n in CTRL_ENTRY else GATE), '',
+  @@ -117,1 +117,1 @@
+  -         '', ekeys] + (['', tline] if tline else []) + ['', tag, '', '*Appended by b820. No row above is edited. Nothing deposits.*']
+  +         '', ekeys] + (['', tline] if tline else []) + ['', tag, '', '*Appended by b821. No row above is edited. Nothing deposits.*']
+  @@ -147,1 +147,1 @@
+  -    eds = json.load(open(os.path.join(D, 'b820_editions.json'), encoding='utf-8'))
+  +    eds = json.load(open(os.path.join(D, 'b821_editions.json'), encoding='utf-8'))
+  @@ -194,1 +194,1 @@
+  -        # ### b820: the groups in (R430)(4)(c)'s words, each named where the paper holds a key of it
+  +        # ### b821: the groups in (R431)(4)(c)'s words, each named where the paper holds a key of it
+  @@ -201,1 +201,1 @@
+  -                  'entry of ERRATA by `(R430)`(9)(c), no sentence of the body changed by it')) if kc[g]]
+  +                  'entry of ERRATA by `(R431)`(9)(c), no sentence of the body changed by it')) if kc[g]]
+  @@ -204,1 +204,1 @@
+  -              'the edition at part 2\'s sha256, opening %s. **By `(R430)`(4)(c):** %s; no key changes a grade, a declaration, a tag or a pin, '
+  +              'the edition at part 2\'s sha256, opening %s. **By `(R431)`(4)(c):** %s; no key changes a grade, a declaration, a tag or a pin, '
+  @@ -206,1 +206,1 @@
+  -              'line and none writes a value of a zero (relay `data/b820_keys.txt`, `data/b820_editions.txt`).' % (
+  +              'line and none writes a value of a zero (relay `data/b821_keys.txt`, `data/b821_editions.txt`).' % (
+  @@ -213,1 +213,1 @@
+  -                '`data/b820_editions.txt`)', '`data/b820_editions.txt`, `data/b820_editions_accepted.txt`)', 1)
+  +                '`data/b821_editions.txt`)', '`data/b821_editions.txt`, `data/b821_editions_accepted.txt`)', 1)
+  @@ -243,2 +243,2 @@
+  -    tags = ['<!-- b820 (R430)(4)(d) ROW UPDATE, %s, EDITION [%d] -->' % (DATE, r['n']) for r in recs]
+  -    foot = '*Appended by b820. No row above is edited. Nothing deposits.*'
+  +    tags = ['<!-- b821 (R431)(4)(d) ROW UPDATE, %s, EDITION [%d] -->' % (DATE, r['n']) for r in recs]
+  +    foot = '*Appended by b821. No row above is edited. Nothing deposits.*'
+  @@ -269,1 +269,1 @@
+  -    UNROWED = {'day1/Silence_of_Foundations_CORRESPONDENCE.md'}   # ### b820: as at b814, kept for (4)(d) and named by no row
+  +    UNROWED = {'day1/Silence_of_Foundations_CORRESPONDENCE.md'}   # ### b821: as at b814, kept for (4)(d) and named by no row
+  @@ -280,1 +280,1 @@
+  -    W = ['b820 -- (R430)(4)(d), (9)(d): ONE REGISTRY BLOCK FOR EACH EDITION WRITTEN, AS b817 WROTE ITS OWN, by tools/b820_registry.py %s (%s); the '
+  +    W = ['b821 -- (R431)(4)(d), (9)(d): ONE REGISTRY BLOCK FOR EACH EDITION WRITTEN, AS b817 WROTE ITS OWN, by tools/b821_registry.py %s (%s); the '
+  @@ -320,1 +320,1 @@
+  -    print('written REGISTRY.md in the papers` working copy ; data/b820_registry.txt ; data/b820_registry.json')
+  +    print('written REGISTRY.md in the papers` working copy ; data/b821_registry.txt ; data/b821_registry.json')
+  @@ -332,1 +332,1 @@
+  -        BANK_TXT, BANK_JSON = os.path.join(D, 'b820_registry_accepted.txt'), os.path.join(D, 'b820_registry_accepted.json')
+  +        BANK_TXT, BANK_JSON = os.path.join(D, 'b821_registry_accepted.txt'), os.path.join(D, 'b821_registry_accepted.json')
+
+### ### **CARRIED tools/b821_registry.py ; LINES 343 ; CHANGED BY THE SUBSTITUTION 33 ; REPAIR SPANS AT b820 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**
