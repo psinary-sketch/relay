@@ -1,0 +1,86 @@
+b822 -- THE INTAKE OF THE RULING`S BLOCK, (R382)(4) [S2], ONE DRY RUN OVER data/b822_ferry.txt (tools/standing/intake.py, 2026-12-16T18:51:33Z)
+
+### each mismatch between the ruling and what the tools match: the block`s keys, the holds clause (handoff.py`s HOLD), the place
+### clause (handoff.py`s PLACE), the title against the act`s TITLE_NEEDLES, each cited path and line; nothing written but this bank.
+
+
+## BLOCK
+  OK        act : block 'b822' ; asked 'b822' ; the ACT line 'b822'
+  OK        ceiling_hours : block '4' ; (3)`s THE CEILING '4'
+  OK        last_slice_begun_by_hour : block '3' ; (3)`s begun by hour '3'
+  OK        paper_served : block 'A Place to Stand' ; THE PAPER THIS ACT SERVES 'A Place to Stand'
+  OK        clause (1) corrigendum : (1) b821 AT ITS WEIGHT, AND THE CORRIGENDUM. By the seat's report of i
+  OK        clause (2) place : (2) THE ACT'S PLACE. By (R431)(11), the root's answer not being ready 
+  OK        clause (3) price : (3) STEP ZERO, THE PRICE AND THE CEILING. The amendment rows of (2), t
+  OK        clause (4) the keys and the editions : (4) THE KEYS AND THE EDITIONS, by part 2, in its order. (a) The keys t
+  OK        clause (5) three checks : (5) THREE CHECKS OF THE EDITIONS, banked. (a) THE RE-PIN READER over t
+  OK        clause (6) the papers to the gate : (6) THE PAPERS TO THE GATE, in the order of part 2. (a) Each paper is 
+  OK        clause (7) the search of the twenty : (7) THE SEARCH OF THE TWENTY, after the gates and before (9), by a scr
+  OK        clause (8) the author's words : (8) THE AUTHOR'S WORDS of block [W] are banked as data/b822_author_wor
+  OK        clause (9) ledger line, errata line and registry rows : (9) THE LEDGER LINE, THE LINES OF ERRATA AND THE REGISTRY ROWS, append
+  OK        clause (10) count : (10) THE COUNT, printed by the closing, one disposition for each, none
+  OK        clause (11) defaults : (11) THE DEFAULTS. Where the root's answer is not ready at the closing
+  OK        clause (12) not taken up and left to the acts after : (12) WHAT THIS ACT DOES NOT TAKE UP, AND WHAT IT LEAVES TO THE ACTS AF
+  OK        clause (13) block : (13) THE BLOCK, for the intake; its keys are the seat's to rename.
+  OK        clause (14) root : (14) THIS ACT'S ROOT. The root's prompt put once, before the closing p
+  OK        clause (15) holds : (15) THE DRAFT stands at no version, and none is made at this act. Not
+  OK        expectations : block N1 N2 N3 N4 N5 ; the ferry N1 N2 N3 N4 N5
+  READ      default root_not_ready : root_not_ready=recommended
+  READ      default papers_captures : papers_captures=stage_after_masked_read
+  READ      default price_over_ceiling : price_over_ceiling=carry_papers_whose_gate_read_is_not_begun_by_hour_3
+  READ      default stop_of_any_kind : stop_of_any_kind=clause_2ae_and_no_question
+  READ      default close_refusal : close_refusal=R396_clause_2g
+  READ      default u3_not_clear : u3_not_clear=event_and_carry_no_question
+  READ      default gate_answer_not_come : gate_answer_not_come=carry_the_papers_the_question_names
+  OK        text [C] : its head "THE CORRIGENDUM, for data/b822_texts.txt and the act's corri" ; closed True ; the file b822_texts.txt named in it True
+  OK        text [E] : its head 'THE ONE DATED LINE OF ERRATA, for data/b822_texts.txt, filed' ; closed True ; the file b822_texts.txt named in it True
+  OK        text [L] : its head 'THE LEDGER LINE, for data/b822_texts.txt: one line of OPEN_T' ; closed True ; the file b822_texts.txt named in it True
+  OK        text [W] : its head "THE AUTHOR'S WORDS, for data/b822_texts.txt, each with its t" ; closed True ; the file b822_texts.txt named in it True
+  OK        root_question : the root clause (14) ; parts 3 ; not in it NONE
+  READ      close : a key no tool of this intake matches: 'RECORD'
+  READ      kind : A SHORT PAPERS ACT FOR THE ITEMS OF b821's GATES AND FOR REMNANTS OF ORDERS AND EARLIER EDITIONS, 8 PAPERS BY 31 KEYS, EACH TO THE GATE, ONE DATED LINE OF ERRATA, ONE LEDGER LINE, NO RECORD OPENED, NOTHING DEPOSITED, NO LEAN, NO COMPUTATION, A RECORD CLOSE
+
+## HOLDS
+  OK        the holds clause : :52 (15) THE DRAFT stands at no version, and none is made at thi ; the second shape 0
+
+## PLACE
+  OK        the place clause : :13 (handoff.py`s PLACE, :61)
+
+## TITLE
+  VACUOUS   the title : no composed title (data/b822_findings.json not written before the record): the act`s 11 needles read against nothing
+
+## PATHS
+  OK        data/b821_gate_read_INV.txt : relay ; OK
+  OK        data/b821_gate_read_BAL.txt : relay ; OK
+  OK        data/b821_gate_read_EXCL.txt : relay ; OK
+  OK        data/b821_closing.txt : relay ; OK
+  OK        CLAUDE.md : relay ; OK
+  OK        data/b822_ferry.txt : relay ; OK
+  OK        data/b822_texts.txt : relay ; OK
+  OK        data/b822_keys.txt : relay ; OK
+  OK        data/b822_address_scan_commits.txt : relay ; OK
+  OK        data/b822_hook_refusals.txt : relay ; OK
+  OK        data/b822_closing.txt : relay ; THE ACT`S OWN, TO BE WRITTEN
+  OK        data/b810_misses.txt : relay ; OK
+  OK        data/b822_remnants.txt : relay ; THE ACT`S OWN, TO BE WRITTEN
+  OK        data/b822_author_words.txt : relay ; OK
+  OK        ERRATA.md : PLACE-papers ; OK
+  OK        data/b811_author_words_preseal.txt : relay ; OK
+  OK        data/standing_clauses_v9.txt : relay ; OK
+  OK        tools/ferry_scan.py : relay ; OK
+  OK        tools/registration_gate.py : relay ; OK
+  OK        tools/standing/intake.py : relay ; OK
+  OK        data/repo_visibility.txt : relay ; OK
+  OK        OPEN_TRAILS.md : PLACE-papers ; OK
+  OK        REGISTRY.md : PLACE-papers ; OK
+  OK        data/b779_keys.txt : relay ; OK
+
+## LINES
+  OK        data/b779_keys.txt :3 : the file`s lines 869
+  OK        OPEN_TRAILS :20978 : the file OPEN_TRAILS.md`s lines 20978
+
+## THE MISMATCHES, NAMED
+  NONE
+  VACUOUS: TITLE / the title
+
+### ### **THE INTAKE OF b822`S RULING: MISMATCHES 0 ; THE BLOCK 11 KEYS, 25 OK, 9 READ ; THE HOLDS 1 OK ; THE PLACE 1 OK ; THE TITLE VACUOUS ; THE PATHS 24 OK ; THE LINES 2 OK.**
