@@ -73,7 +73,14 @@ C6C = "An edition whose gate prints no item enters on this ruling's delivery"   
 WORDS = {
     # ### (R430)(6)(d): the fourteen editions whose gate reads print no item, on the ruling's delivery: the needle the clause's own
     # ### sentence, standing once in the ferry; the carrier the seat's own gate read, holding its line THE ITEMS: 0 once (embedded by
-    # ### scratch mk_safe820.py from each bank). No key under (6)(e) yet: the six papers whose gate reads print an item wait on its question.
+    # ### scratch mk_safe820.py from each bank). (6)(e): the six papers whose gate reads print an item, on the author's answer to the one
+    # ### question (data/b820_put_1.json, put 10:59:32Z), "Enter each, items carried (Recommended)" (11:48:54Z), banked by fold.py record answers.
+    'SIMP': (ANSWERS, 'data/b820_put_1.json', 'Do the six enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
+    'RES': (ANSWERS, 'data/b820_put_1.json', 'Do the six enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
+    'ARITY': (ANSWERS, 'data/b820_put_1.json', 'Do the six enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
+    'INV': (ANSWERS, 'data/b820_put_1.json', 'Do the six enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
+    'LEVEL': (ANSWERS, 'data/b820_put_1.json', 'Do the six enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
+    'US': (ANSWERS, 'data/b820_put_1.json', 'Do the six enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
     'PAIR': (FERRY, 'data/b820_gate_read_PAIR.txt', C6C, '(6)(d)',
         "## THE ITEMS: 0 -- the read by hand of keys PR-L1, PR-L2, PR-L3 and PR-V1 of The Pair {2, 3} and the Seven Quadratic Fields of Conductor Dividing 24 v1.5, each beside the print banks it rests on (relay data/b820_gate_read_PAIR.txt, this bank); one note of the seat carried to the navigator, no item by (6)(b)'s kinds"),
     'THIRD': (FERRY, 'data/b820_gate_read_THIRD.txt', C6C, '(6)(d)',
