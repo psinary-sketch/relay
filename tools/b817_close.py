@@ -369,7 +369,7 @@ def closing(mode):
         ('(R427)(2)(cp)', 'THE PARTS BY (2)(af)', 'USED: the editions at papers 0fc03312 and 717e944f, pushed at %s, the re-pin and the builder`s check banked and the relay pushed at %s ; the gate reads '
          'each pushed (%s) ; the entries pushed and read back at the gated remote ; NOT KEPT at two ends: the entries` relay banks (ca6330ce) and the plan`s bank (66f1efec) were each committed '
          'and not pushed before the next part began, the relay next pushed at %s (defect (j)) ; the lines of (9) at papers 3be5b773, pushed and read back' % (
-             ppcap[0][11:] if ppcap else 'NONE', rlcap[1][11:] if len(rlcap) > 1 else 'NONE', ', '.join(x[11:] for x in rlcap[2:4]), rlcap[-1][11:] if rlcap else 'NONE')),
+             ppcap[0][11:] if ppcap else 'NONE', rlcap[1][11:] if len(rlcap) > 1 else 'NONE', ', '.join(x[11:] for x in rlcap[2:4]), rlcap[4][11:] if len(rlcap) > 4 else 'NONE')),   # ### the fifth DONE capture, which carried both parts' banks (defect (j)); the mend after the dry of 03:21:07Z read the latest
         ('(R427)(2)(cq)', 'THE REPEATS RESTATED', 'USED in the restatement at step zero and after each summary ; met again in kind: a needle typed from the act before (defect (a)), a one-line check '
          'with no catch (defect (b)), a mask printing a fragment of the profile (defect (c)), a planted label of the act before (defect (d)), the chain read after a write (defect (f)), a scratch '
          'run before it was written (defect (g)) ; a pushed bank corrected beside it (defect (e))'),
