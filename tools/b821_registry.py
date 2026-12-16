@@ -272,7 +272,14 @@ def run(mode):
     # ### file as a row's file; the control reads KEEP less the files no row names, and that the one so set apart is named by no row.
     # ### b817, (2)(co): KEEP holds fourteen files (scratch keep814.py); thirteen are their rows' files, and
     # ### day1/Silence_of_Foundations_CORRESPONDENCE.md, kept beside its source for (4)(e), is named by no row (scratch regrows814.py), as at b803
-    UNROWED = {'day1/Silence_of_Foundations_CORRESPONDENCE.md'}   # ### b821: as at b814, kept for (4)(d) and named by no row
+    # ### b821 mend, (R431)(2)(da) "their counts set to 10 papers": the keys tool's KEEP holds b820's fifteen files for twenty papers; the ten rows
+    # ### of this act name six of them (scratch rowfiles821.py at the papers' c8f08c35: 1.5b-6, 1.5a-8, 1.5h-8, d1-1, 1.5c-16 and 1.5a-5 each its
+    # ### file with no version; 1.5g-4, 1.5e-7, 1.5a-9 and 1.5c-24 a file with a version or another name). The nine below are kept for (4)(d)
+    # ### and named by no row of this act: the eight of the ten papers this act does not edit, and the CORRESPONDENCE file as at b814. The dry of
+    # ### 15:15:12Z read b820's one-file set NOT AS WANTED (14 files against the ten rows' 6), nothing written.
+    UNROWED = {'day1/Silence_of_Foundations_CORRESPONDENCE.md', 'day1/Exhaustive_Enumeration.md', 'day1/Silence_of_Foundations.md',
+               'day1/Spectral_Inertness.md', 'day1/Third_Identity_Element.md', 'day1/Which_Structure_Confines.md',
+               'phase1.5/proofs/INDEX_ARITY_AT_THE_CRITICAL_LINE.md', 'phase1.5/proofs/THE_UNCONDITIONAL_SURROUND.md', 'day1/ONE_PAGE_PROOF.md'}
     # ### b817's line, as history: UNROWED = set()   # ### b817: the two files with no version beside the sources are each its row's file, day1/ONE_PAGE_PROOF.md d1-8's and INDEX_ARITY_AT_THE_CRITICAL_LINE.md 1.5a-7's (read by the control below)
     if ACCEPTED:   # ### b817 [W9]: the control paper's row names its v0_2 file and no file with no version (b803's note above)
         case(not (set(KEEP) & rowfiles), 'the control paper`s row names none of the %d files with no version (%s)' % (len(KEEP), ', '.join(sorted(rowfiles))))
