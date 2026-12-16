@@ -128,6 +128,21 @@ def change(key, keys):
     return s
 
 
+def body_of(text):
+    """b822 mend: the edition less its References section (from the heading '## References' to the next heading of level 2 or the end), a
+    cited source's DOI being no deposit of the paper (The Pair v1.7 :149); returns the text and the count of lines set aside"""
+    L = text.split(NL)
+    out, skip, n = [], False, 0
+    for l in L:
+        if l.startswith('## '):
+            skip = l.strip() == '## References'
+        if skip:
+            n += 1
+            continue
+        out.append(l)
+    return NL.join(out), n
+
+
 def block(TL, name):
     """the lines of block [name] of the texts, between its marker and the next, trailing blanks off"""
     a = TL.index('---- [%s] ----' % name)
@@ -212,10 +227,10 @@ def run(mode):
         else:
             h = '**Dated line (%s, b822, `(R432)`(9)(b)) — %s %s: NO DEPOSITED EDITION.**' % (DATE, title_h, v)
             heads = [j for j, l in enumerate(PL) if l.startswith('#') and ('For readers of' in l or l.lstrip('#').strip() == 'Errata')]
-            whole = pb.decode('utf-8')
+            whole, nref = body_of(pb.decode('utf-8'))
             case(not heads and not DEPOSIT_RX.search(NOTDEP_RX.sub('', whole)),
                  '%s: no section for readers of an earlier edition or of errata, and no deposit named in the whole edition ("not deposited" set '
-                 'aside: %d)' % (key, len(NOTDEP_RX.findall(whole))))
+                 'aside: %d ; the References section`s %d lines set aside, a source`s DOI being no deposit of the paper)' % (key, len(NOTDEP_RX.findall(whole)), nref))
             body = ('%s %s (`%s`, the papers\' %s) is written by part 2\'s keys of `(R432)`; the paper has none: it holds no section for readers '
                     'of an earlier edition and names no deposit, and REGISTRY row %s, read with its row updates, names no deposit.' % (title, v, path, ED, row))
             rows_of = [l for l in RL if re.search(r'(\(|\| )%s(;|\s\|)' % re.escape(row), l)]
@@ -239,6 +254,9 @@ def run(mode):
     case(not EL[D1_AT].startswith('## %s -- ' % D1_ENTRY), 'PLANTED (negative): the line after :%d is not the heading (the heading check can fail)' % D1_AT)
     cells_bad = [c.strip() for c in RL[89].split('|')]
     case(cells_bad[1] != 'd1-1', 'PLANTED (negative): REGISTRY :90 read as row d1-1 fails (the row check can fail)')
+    case(DEPOSIT_RX.search(body_of('x\nthe DOI of this paper\n## References\n- a source, DOI 10.1\n## Glossary\ny')[0])
+         and not DEPOSIT_RX.search(body_of('x\n## References\n- a source, DOI 10.1\n## Glossary\ny')[0]),
+         'PLANTED: a DOI in a body line found, and one in the References section alone set aside')
     case(DEPOSIT_RX.search('DOI 10.1') and DEPOSIT_RX.search('the edition Deposited') and DEPOSIT_RX.search('Zenodo')
          and not DEPOSIT_RX.search('doing different work'), 'PLANTED: the deposit pattern finds DOI, deposited and Zenodo and not "doing"')
     print('b822 -- (R432)(9)(b): THE DATED LINES OF ERRATA, %s (%s)' % (mode, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
