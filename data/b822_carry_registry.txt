@@ -1,0 +1,132 @@
+b822 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b821_registry.py -> tools/b822_registry.py (2026-12-16T19:02:01Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b821 -> b822, b820 -> b821, R431 -> R432, R430 -> R431); 356 lines, 42 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b821_tool_repairs.txt AND data/b821_repairdiff_registry.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b821; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b821_registry.py
+  +++ tools/b822_registry.py
+  @@ -2,1 +2,1 @@
+  -"""tools/b821_registry.py -- b821, (R431)(4)(d), (9)(d): ONE REGISTRY BLOCK FOR EACH EDITION WRITTEN, AS b820 WROTE ITS OWN.
+  +"""tools/b822_registry.py -- b822, (R432)(4)(d), (9)(d): ONE REGISTRY BLOCK FOR EACH EDITION WRITTEN, AS b821 WROTE ITS OWN.
+  @@ -4,4 +4,4 @@
+  -b821 ((R431)(2)(da), "the registry tool ... each under this act's name and committed before its run"): carried from tools/b820_registry.py
+  -by tools/standing/fold.py carry (data/b821_carry_registry.txt; the substitution shifts every act name and ruling in the comments by one act,
+  -so that b820's paragraph below reads b821 and (R431) where b820 wrote b820 and (R430)), then set by the Edit tool: the parts' digests (part 2
+  -34a72663, the texts 352b3fa8); the ten rows' IDs in part 2's order, each the ID b820's dated lines of ERRATA name for the same paper, read
+  +b822 ((R432)(2)(da), "the registry tool ... each under this act's name and committed before its run"): carried from tools/b821_registry.py
+  +by tools/standing/fold.py carry (data/b822_carry_registry.txt; the substitution shifts every act name and ruling in the comments by one act,
+  +so that b821's paragraph below reads b822 and (R432) where b821 wrote b821 and (R431)), then set by the Edit tool: the parts' digests (part 2
+  +34a72663, the texts 352b3fa8); the ten rows' IDs in part 2's order, each the ID b821's dated lines of ERRATA name for the same paper, read
+  @@ -9,1 +9,1 @@
+  -by groups P, M and V in (R431)(4)(c)'s words, the one Status cell of the row F1 of Balance and Positivity named; UNROWED as b820 had it.
+  +by groups P, M and V in (R432)(4)(c)'s words, the one Status cell of the row F1 of Balance and Positivity named; UNROWED as b821 had it.
+  @@ -11,2 +11,2 @@
+  -b820's paragraph, as carried ((R431)(2)(cx) reads (R430)(2)(cx)), "the registry tool ... under this act's name and committed before its run"): copied from tools/b817_registry.py by
+  -scratch carry820.py, the module and file names alone substituted (data/b821_carry_registry.txt), then set by the Edit tool: the parts'
+  +b821's paragraph, as carried ((R432)(2)(cx) reads (R431)(2)(cx)), "the registry tool ... under this act's name and committed before its run"): copied from tools/b817_registry.py by
+  +scratch carry820.py, the module and file names alone substituted (data/b822_carry_registry.txt), then set by the Edit tool: the parts'
+  @@ -15,1 +15,1 @@
+  -version keys in A Place to Stand (PS-V1, PS-V2) and one in each other paper; the keys sentence by groups L, N, M and V in (R431)(4)(c)'s
+  +version keys in A Place to Stand (PS-V1, PS-V2) and one in each other paper; the keys sentence by groups L, N, M and V in (R432)(4)(c)'s
+  @@ -18,1 +18,1 @@
+  -the block's tag, foot and gate sentence under (R431). The lines below "b817 ((R427)(2)(co))" are b817's words, kept as history.
+  +the block's tag, foot and gate sentence under (R432). The lines below "b817 ((R427)(2)(co))" are b817's words, kept as history.
+  @@ -35,1 +35,1 @@
+  -          bytes a prefix of its new), read it back, and bank data/b821_registry.txt and .json (mode x)
+  +          bytes a prefix of its new), read it back, and bank data/b822_registry.txt and .json (mode x)
+  @@ -53,2 +53,2 @@
+  -import b821_worklist as K          # noqa: E402
+  -import b821_keys as KT             # noqa: E402
+  +import b822_worklist as K          # noqa: E402
+  +import b822_keys as KT             # noqa: E402
+  @@ -60,2 +60,2 @@
+  -ACT, DATE = 'b821', '2026-12-16'
+  -PARTS = (('data/b821_keys.txt', '34a72663b16a194c'), ('data/b821_texts.txt', '352b3fa8'))   # ### b821: the delivery's two banked parts
+  +ACT, DATE = 'b822', '2026-12-16'
+  +PARTS = (('data/b822_keys.txt', '34a72663b16a194c'), ('data/b822_texts.txt', '352b3fa8'))   # ### b822: the delivery's two banked parts
+  @@ -63,1 +63,1 @@
+  -BANK_TXT, BANK_JSON = os.path.join(D, 'b821_registry.txt'), os.path.join(D, 'b821_registry.json')
+  +BANK_TXT, BANK_JSON = os.path.join(D, 'b822_registry.txt'), os.path.join(D, 'b822_registry.json')
+  @@ -68,1 +68,1 @@
+  -_EJ_ALL = json.load(open(os.path.join(D, 'b821_editions.json'), encoding='utf-8'))['papers']
+  +_EJ_ALL = json.load(open(os.path.join(D, 'b822_editions.json'), encoding='utf-8'))['papers']
+  @@ -75,2 +75,2 @@
+  -# ### b821: the twenty rows' IDs in part 2's order (tools/b821_keys.py ORDER), each b814's for the same paper (tools/b814_registry.py RIDS)
+  -# ### b821: the ten rows' IDs in part 2's order (tools/b821_keys.py ORDER), each b820's for the same paper (b820's dated lines of ERRATA,
+  +# ### b822: the twenty rows' IDs in part 2's order (tools/b822_keys.py ORDER), each b814's for the same paper (tools/b814_registry.py RIDS)
+  +# ### b822: the ten rows' IDs in part 2's order (tools/b822_keys.py ORDER), each b821's for the same paper (b821's dated lines of ERRATA,
+  @@ -87,1 +87,1 @@
+  -GATE = ('The edition goes to the gate of `(R431)`(6) at this act; its source is the edition the gated repository holds, and the edition '
+  +GATE = ('The edition goes to the gate of `(R432)`(6) at this act; its source is the edition the gated repository holds, and the edition '
+  @@ -95,1 +95,1 @@
+  -# ### digest, written by tools/b821_keys.py accept-write (data/b821_editions_accepted.json); its one block appended after the nineteen as
+  +# ### digest, written by tools/b822_keys.py accept-write (data/b822_editions_accepted.json); its one block appended after the nineteen as
+  @@ -98,1 +98,1 @@
+  -AJSON = os.path.join(D, 'b821_editions_accepted.json')
+  +AJSON = os.path.join(D, 'b822_editions_accepted.json')
+  @@ -103,1 +103,1 @@
+  -    c = dict(P=0, M=0, V=0)   # ### b821: part 2's groups, (R431)(2)(da) "the groups P, M and V"
+  +    c = dict(P=0, M=0, V=0)   # ### b822: part 2's groups, (R432)(2)(da) "the groups P, M and V"
+  @@ -115,2 +115,2 @@
+  -    tag = '<!-- b821 (R431)(4)(d) ROW UPDATE, %s, EDITION [%d] -->' % (DATE, n)
+  -    L = [tag, '', '## Row update — %s (%s; b821, under the author\'s ruling `(R431)`(4)(d): the edition written beside its file, the copy of '
+  +    tag = '<!-- b822 (R432)(4)(d) ROW UPDATE, %s, EDITION [%d] -->' % (DATE, n)
+  +    L = [tag, '', '## Row update — %s (%s; b822, under the author\'s ruling `(R432)`(4)(d): the edition written beside its file, the copy of '
+  @@ -120,1 +120,1 @@
+  -         'relay `data/b821_editions.json`. %s' % (new, ver, GATE_NEW if n in NEW_ENTRY else GATE_CTRL if n in CTRL_ENTRY else GATE), '',
+  +         'relay `data/b822_editions.json`. %s' % (new, ver, GATE_NEW if n in NEW_ENTRY else GATE_CTRL if n in CTRL_ENTRY else GATE), '',
+  @@ -125,1 +125,1 @@
+  -         '', ekeys] + (['', tline] if tline else []) + ['', tag, '', '*Appended by b821. No row above is edited. Nothing deposits.*']
+  +         '', ekeys] + (['', tline] if tline else []) + ['', tag, '', '*Appended by b822. No row above is edited. Nothing deposits.*']
+  @@ -155,1 +155,1 @@
+  -    eds = json.load(open(os.path.join(D, 'b821_editions.json'), encoding='utf-8'))
+  +    eds = json.load(open(os.path.join(D, 'b822_editions.json'), encoding='utf-8'))
+  @@ -202,1 +202,1 @@
+  -        # ### b821: the groups in (R431)(4)(c)'s words, each named where the paper holds a key of it
+  +        # ### b822: the groups in (R432)(4)(c)'s words, each named where the paper holds a key of it
+  @@ -204,1 +204,1 @@
+  -            ('P', 'group P the wording: from the items of b820\'s gates and the seat\'s notes, and on the author\'s answer'),
+  +            ('P', 'group P the wording: from the items of b821\'s gates and the seat\'s notes, and on the author\'s answer'),
+  @@ -206,1 +206,1 @@
+  -                  'filed word for word as an entry of ERRATA by `(R431)`(9)(c)')) if kc[g]]
+  +                  'filed word for word as an entry of ERRATA by `(R432)`(9)(c)')) if kc[g]]
+  @@ -209,1 +209,1 @@
+  -              'the edition at part 2\'s sha256, opening %s. **By `(R431)`(4)(c):** %s; no key changes a grade, a declaration, a tag or a pin, '
+  +              'the edition at part 2\'s sha256, opening %s. **By `(R432)`(4)(c):** %s; no key changes a grade, a declaration, a tag or a pin, '
+  @@ -211,2 +211,2 @@
+  -              'of a Correspondence, no key touches an image line and none writes a value of a zero (relay `data/b821_keys.txt`, '
+  -              '`data/b821_editions.txt`).' % (
+  +              'of a Correspondence, no key touches an image line and none writes a value of a zero (relay `data/b822_keys.txt`, '
+  +              '`data/b822_editions.txt`).' % (
+  @@ -219,1 +219,1 @@
+  -                '`data/b821_editions.txt`)', '`data/b821_editions.txt`, `data/b821_editions_accepted.txt`)', 1)
+  +                '`data/b822_editions.txt`)', '`data/b822_editions.txt`, `data/b822_editions_accepted.txt`)', 1)
+  @@ -249,2 +249,2 @@
+  -    tags = ['<!-- b821 (R431)(4)(d) ROW UPDATE, %s, EDITION [%d] -->' % (DATE, r['n']) for r in recs]
+  -    foot = '*Appended by b821. No row above is edited. Nothing deposits.*'
+  +    tags = ['<!-- b822 (R432)(4)(d) ROW UPDATE, %s, EDITION [%d] -->' % (DATE, r['n']) for r in recs]
+  +    foot = '*Appended by b822. No row above is edited. Nothing deposits.*'
+  @@ -275,1 +275,1 @@
+  -    # ### b821 mend, (R431)(2)(da) "their counts set to 10 papers": the keys tool's KEEP holds b820's fifteen files for twenty papers; the ten rows
+  +    # ### b822 mend, (R432)(2)(da) "their counts set to 10 papers": the keys tool's KEEP holds b821's fifteen files for twenty papers; the ten rows
+  @@ -279,1 +279,1 @@
+  -    # ### 15:15:12Z read b820's one-file set NOT AS WANTED (14 files against the ten rows' 6), nothing written.
+  +    # ### 15:15:12Z read b821's one-file set NOT AS WANTED (14 files against the ten rows' 6), nothing written.
+  @@ -293,1 +293,1 @@
+  -    W = ['b821 -- (R431)(4)(d), (9)(d): ONE REGISTRY BLOCK FOR EACH EDITION WRITTEN, AS b817 WROTE ITS OWN, by tools/b821_registry.py %s (%s); the '
+  +    W = ['b822 -- (R432)(4)(d), (9)(d): ONE REGISTRY BLOCK FOR EACH EDITION WRITTEN, AS b817 WROTE ITS OWN, by tools/b822_registry.py %s (%s); the '
+  @@ -333,1 +333,1 @@
+  -    print('written REGISTRY.md in the papers` working copy ; data/b821_registry.txt ; data/b821_registry.json')
+  +    print('written REGISTRY.md in the papers` working copy ; data/b822_registry.txt ; data/b822_registry.json')
+  @@ -345,1 +345,1 @@
+  -        BANK_TXT, BANK_JSON = os.path.join(D, 'b821_registry_accepted.txt'), os.path.join(D, 'b821_registry_accepted.json')
+  +        BANK_TXT, BANK_JSON = os.path.join(D, 'b822_registry_accepted.txt'), os.path.join(D, 'b822_registry_accepted.json')
+
+### ### **CARRIED tools/b822_registry.py ; LINES 356 ; CHANGED BY THE SUBSTITUTION 42 ; REPAIR SPANS AT b821 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**
