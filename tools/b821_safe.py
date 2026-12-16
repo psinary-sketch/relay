@@ -88,6 +88,11 @@ WORDS = {
         "## THE ITEMS: 0 -- the read by hand of keys PA-M1 and PA-V1 of Paths to the critical line v1.16, the section taken out read bullet by bullet as [E3] gives it beside the place each names; one note for the navigator, carried to the item of Balance and Positivity (relay data/b821_gate_read_PATHS.txt, this bank); appended after the ten gates were banked, as the carrier of its entry by (6)(d)"),
     'EPS': (FERRY, 'data/b821_gate_read_EPS.txt', C6C, '(6)(d)',
         "## THE ITEMS: 0 -- the read by hand of keys CT-M1 and CT-V1 of The Control at Discriminant −23 v1.14, the section taken out read sentence by sentence as [E4] gives it beside the place each names, no figure of the paper quoted (relay data/b821_gate_read_EPS.txt, this bank); appended after the ten gates were banked, as the carrier of its entry by (6)(d)"),
+    # ### (R431)(6)(e): the three papers whose gate reads print an item, on the author's answer to the one question (data/b821_put_1.json,
+    # ### put 16:33:51Z), "Enter each, items carried (Recommended)" (16:39:24Z), banked by fold.py record answers.
+    'INV': (ANSWERS, 'data/b821_put_1.json', 'Do the three enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
+    'BAL': (ANSWERS, 'data/b821_put_1.json', 'Do the three enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
+    'EXCL': (ANSWERS, 'data/b821_put_1.json', 'Do the three enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
 }
 
 # ### a word typed by the author in place of a menu's answer: none at this act yet; '_T' is the planted control's alone (selftest (24))
