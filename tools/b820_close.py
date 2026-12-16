@@ -268,10 +268,37 @@ def gfile(gated, name):
     return '%d bytes, sha256 %s' % (len(b), hashlib.sha256(b).hexdigest()[:16])
 
 
+def typed_root_answer():
+    """the author's typed answer after the root's call was declined (data/b820_author_answers.txt, by `record answers`): (answer, its
+    transcript time) of the last message after the root's CALL block that is not the harness's interrupt line; (None, None) where none"""
+    L = lines_of('b820_author_answers.txt')
+    at = [i for i, l in enumerate(L) if l.startswith('### PROMPT 1 (%s)' % ROOT_HEADER)]
+    if not at:
+        return None, None
+    msgs = [re.match(r'^### THE AUTHOR`S MESSAGE \(transcript line (\d+)\), verbatim: (.*)$', l) for l in L[at[-1]:]]
+    msgs = [m for m in msgs if m and not m.group(2).startswith('[Request interrupted')]
+    if not msgs:
+        return None, None
+    n, text = int(msgs[-1].group(1)), msgs[-1].group(2).strip()
+    tline = ''
+    with io.open(C.transcripts()[0], encoding='utf-8', errors='replace') as fh:
+        for i, raw in enumerate(fh, 1):
+            if i == n:
+                tline = raw
+                break
+    m = re.search(r'"timestamp":\s*"(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z)"', tline)
+    return text, (m.group(1) if m else None)
+
+
 def closing(mode):
     now = C.utc()
     backs, gated = C.read_backs()
     W, A = C.waits()
+    for w in W:   # ### the root's call declined and answered in the author's own words (mended forward at the root, events (43))
+        if w['header'] == ROOT_HEADER and not w['answer']:
+            ta, tt = typed_root_answer()
+            if ta and tt:
+                w['answer'], w['end'], w['wait'] = '%s (typed after the call was declined)' % ta, tt, C.secs(w['ask'], tt)
     sc = C.foot(SCANS + '.txt')
     rh = C.foot('b820_remote_heads.txt')
     ev = tagged(('b820_events.txt',), r'^    \((\d+)\) ')
