@@ -1,0 +1,58 @@
+b816 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b815_remote_heads.py -> tools/b816_remote_heads.py (2026-12-16T00:25:10Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b815 -> b816, b814 -> b815, R425 -> R426, R424 -> R425); 259 lines, 16 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b815_tool_repairs.txt AND data/b815_repairdiff_remote_heads.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b815; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b815_remote_heads.py
+  +++ tools/b816_remote_heads.py
+  @@ -2,3 +2,3 @@
+  -"""tools/b815_remote_heads.py -- (R425)(2), (R396)(2)(a) as (R425)(2) carries it, amendment row 1 (data/b815_amendments.json): one read of
+  -each remote's head standing in the post-push suite's place; b814's reader under this act's name ((R425)(2)(ci), "the remote-heads reader"),
+  -b775's reference kept (each pushed repository read against the commit its last push read back), set for b815's repositories.
+  +"""tools/b816_remote_heads.py -- (R426)(2), (R396)(2)(a) as (R426)(2) carries it, amendment row 1 (data/b816_amendments.json): one read of
+  +each remote's head standing in the post-push suite's place; b815's reader under this act's name ((R426)(2)(ci), "the remote-heads reader"),
+  +b775's reference kept (each pushed repository read against the commit its last push read back), set for b816's repositories.
+  @@ -9,2 +9,2 @@
+  -  SIDE-explicit-formula: no commit and no tag at this act ((R425)(15)); main at 9644ae03, the read-back of b813's last push of the
+  -    kernel's main; b813's branch push-b813-criterion against the read-back of b813's last push of it, no kernel branch removed ((R425)(15));
+  +  SIDE-explicit-formula: no commit and no tag at this act ((R426)(15)); main at 9644ae03, the read-back of b813's last push of the
+  +    kernel's main; b813's branch push-b813-criterion against the read-back of b813's last push of it, no kernel branch removed ((R426)(15));
+  @@ -12,1 +12,1 @@
+  -  SIDE-kernel and SIDE-lv-conservation: no commit and no tag at this act ((R425)(15)); main at the commit of its latest tag (b793's),
+  +  SIDE-kernel and SIDE-lv-conservation: no commit and no tag at this act ((R426)(15)); main at the commit of its latest tag (b793's),
+  @@ -18,1 +18,1 @@
+  -Run at the close after the record's pushes. The bank is written once: `read --bank` refuses where data/b815_remote_heads.txt stands.
+  +Run at the close after the record's pushes. The bank is written once: `read --bank` refuses where data/b816_remote_heads.txt stands.
+  @@ -20,3 +20,3 @@
+  -Usage: python -X utf8 -u tools/b815_remote_heads.py read           (prints; writes nothing)
+  -       python -X utf8 -u tools/b815_remote_heads.py read --bank    (writes data/b815_remote_heads.txt, LF, no BOM)
+  -       python -X utf8 -u tools/b815_remote_heads.py control        (the seven planted controls alone; no remote read)
+  +Usage: python -X utf8 -u tools/b816_remote_heads.py read           (prints; writes nothing)
+  +       python -X utf8 -u tools/b816_remote_heads.py read --bank    (writes data/b816_remote_heads.txt, LF, no BOM)
+  +       python -X utf8 -u tools/b816_remote_heads.py control        (the seven planted controls alone; no remote read)
+  @@ -37,1 +37,1 @@
+  -import b815_worklist as K  # noqa: E402
+  +import b816_worklist as K  # noqa: E402
+  @@ -39,1 +39,1 @@
+  -ACT = 'b815'
+  +ACT = 'b816'
+  @@ -126,1 +126,1 @@
+  -            ('refs/tags/%s' % NEW_TAG, 'commit', NEW_AT, sha_or_none(EF_PATH, '%s^{commit}' % NEW_TAG), 'the tag of (R423)(5), unmoved at b815 ((R425)(15))'),
+  +            ('refs/tags/%s' % NEW_TAG, 'commit', NEW_AT, sha_or_none(EF_PATH, '%s^{commit}' % NEW_TAG), 'the tag of (R423)(5), unmoved at b816 ((R426)(15))'),
+  @@ -132,2 +132,2 @@
+  -        refs = [('refs/heads/main', 'commit', head, sha_or_none(kpath, 'refs/heads/main'), 'the tag`s commit, no commit at b815 ((R425)(15))'),
+  -                ('refs/tags/%s' % tag, 'commit', head, sha_or_none(kpath, '%s^{commit}' % tag), 'the tag at that commit, unmoved at b815'),
+  +        refs = [('refs/heads/main', 'commit', head, sha_or_none(kpath, 'refs/heads/main'), 'the tag`s commit, no commit at b816 ((R426)(15))'),
+  +                ('refs/tags/%s' % tag, 'commit', head, sha_or_none(kpath, '%s^{commit}' % tag), 'the tag at that commit, unmoved at b816'),
+  @@ -206,1 +206,1 @@
+  -    L = ['%s -- THE REMOTE HEADS AFTER THE PUSHES, IN THE POST-PUSH SUITE`S PLACE ((R396)(2)(a) as (R425)(2) carries it, amendment row 1; b775`s '
+  +    L = ['%s -- THE REMOTE HEADS AFTER THE PUSHES, IN THE POST-PUSH SUITE`S PLACE ((R396)(2)(a) as (R426)(2) carries it, amendment row 1; b775`s '
+
+### ### **CARRIED tools/b816_remote_heads.py ; LINES 259 ; CHANGED BY THE SUBSTITUTION 16 ; REPAIR SPANS AT b815 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**
