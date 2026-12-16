@@ -67,7 +67,7 @@ BANK, TXT = 'data/b816_safe.json', 'data/b816_safe.txt'
 ANSWERS = 'data/b816_author_answers.txt'
 WORDSBANK = 'data/b816_author_words.txt'
 FERRY = 'data/b816_ferry.txt'
-C6C = "An edition whose gate prints no item enters on this ruling's delivery"   # ### (R426)(6)(d), once in the ferry
+C6C = "Where the gate prints no item, the edition enters on this ruling's delivery"   # ### (R426)(6)(d), once in the ferry (:21); b816: set from this ferry's words, b815's sentence found 0 times (control (4), defect (g))
 # ### the key's word: (the words bank, the bank that carries it -- the composer's question --, the needle, the clause). The key enters only where
 # ### its needle stands once in its words bank and the carrying bank stands.
 WORDS = {
