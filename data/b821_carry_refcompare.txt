@@ -1,0 +1,65 @@
+b821 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b820_refcompare.py -> tools/b821_refcompare.py (2026-12-16T15:43:29Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b820 -> b821, b819 -> b820, R430 -> R431, R429 -> R430); 314 lines, 18 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b820_tool_repairs.txt AND data/b820_repairdiff_refcompare.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b820; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b820_refcompare.py
+  +++ tools/b821_refcompare.py
+  @@ -2,1 +2,1 @@
+  -"""tools/b820_refcompare.py -- b820, (R430)(2)(cx), the gate reads of the papers acts before this one, the reference tool run as b782's (7)
+  +"""tools/b821_refcompare.py -- b821, (R431)(2)(cx), the gate reads of the papers acts before this one, the reference tool run as b782's (7)
+  @@ -4,1 +4,1 @@
+  -of (R430)(4), each EQUAL, The Control at Discriminant -23 among them (no --accepted route used at this act) -- tools/refcompare.py's
+  +of (R431)(4), each EQUAL, The Control at Discriminant -23 among them (no --accepted route used at this act) -- tools/refcompare.py's
+  @@ -12,1 +12,1 @@
+  -  write   the same, then bank data/b820_refcompare.txt (mode x)
+  +  write   the same, then bank data/b821_refcompare.txt (mode x)
+  @@ -35,2 +35,2 @@
+  -import b820_worklist as K      # noqa: E402
+  -import b820_keys as KT         # noqa: E402
+  +import b821_worklist as K      # noqa: E402
+  +import b821_keys as KT         # noqa: E402
+  @@ -40,2 +40,2 @@
+  -ACT, NL = 'b820', '\n'
+  -BANK = os.path.join(D, 'b820_refcompare.txt')
+  +ACT, NL = 'b821', '\n'
+  +BANK = os.path.join(D, 'b821_refcompare.txt')
+  @@ -43,1 +43,1 @@
+  -# ### (data/b820_editions_accepted.json), banked apart, for its gate; the comparison as kept
+  +# ### (data/b821_editions_accepted.json), banked apart, for its gate; the comparison as kept
+  @@ -46,2 +46,2 @@
+  -    BANK = os.path.join(D, 'b820_refcompare_accepted.txt')
+  -NED = 1 if ACC else 20   # ### b820: the twenty editions written
+  +    BANK = os.path.join(D, 'b821_refcompare_accepted.txt')
+  +NED = 1 if ACC else 20   # ### b821: the twenty editions written
+  @@ -136,1 +136,1 @@
+  -    # ### b820: the twenty editions written by keys, in part 2's order (the editions bank's papers whose verdict is EQUAL, the control
+  +    # ### b821: the twenty editions written by keys, in part 2's order (the editions bank's papers whose verdict is EQUAL, the control
+  @@ -138,1 +138,1 @@
+  -    eds = [e for e in json.load(open(os.path.join(D, 'b820_editions.json'), encoding='utf-8'))['papers'] if e.get('verdict') == 'EQUAL']
+  +    eds = [e for e in json.load(open(os.path.join(D, 'b821_editions.json'), encoding='utf-8'))['papers'] if e.get('verdict') == 'EQUAL']
+  @@ -140,1 +140,1 @@
+  -        eds = [e for e in json.load(open(os.path.join(D, 'b820_editions_accepted.json'), encoding='utf-8'))['papers']
+  +        eds = [e for e in json.load(open(os.path.join(D, 'b821_editions_accepted.json'), encoding='utf-8'))['papers']
+  @@ -224,2 +224,2 @@
+  -        # ### b817 mend (defect (d)), carried: the label is the first paper's own. b820: the first paper of part 2 is The Pair {2, 3} and the
+  -        # ### Seven Quadratic Fields (data/b820_editions.json, its first row), its title holding the word "Pair"
+  +        # ### b817 mend (defect (d)), carried: the label is the first paper's own. b821: the first paper of part 2 is The Pair {2, 3} and the
+  +        # ### Seven Quadratic Fields (data/b821_editions.json, its first row), its title holding the word "Pair"
+  @@ -233,2 +233,2 @@
+  -    out = ['%s -- (R430)(2)(cx), AS b782`S (7) RAN IT: EACH REFERENCE LINE OF THE TWENTY PAPERS SET BESIDE THE MAPS OF (R387), (R388) AND (R390) BY '
+  -           'tools/refcompare.py`s COMPARISON, AS KEPT, through tools/b820_refcompare.py %s (%s); the papers` HEAD %s' % (ACT, mode, stamp, phead), '',
+  +    out = ['%s -- (R431)(2)(cx), AS b782`S (7) RAN IT: EACH REFERENCE LINE OF THE TWENTY PAPERS SET BESIDE THE MAPS OF (R387), (R388) AND (R390) BY '
+  +           'tools/refcompare.py`s COMPARISON, AS KEPT, through tools/b821_refcompare.py %s (%s); the papers` HEAD %s' % (ACT, mode, stamp, phead), '',
+  @@ -282,1 +282,1 @@
+  -    verdict = ('### ### **REFCOMPARE FOR b820: PAPERS %d ; ROWS %d ; AGREES %d ; DIFFERS %d ; NOT IN THE MAP %d (SAYING READ %d, NO SOURCE ROW FOUND %d, '
+  +    verdict = ('### ### **REFCOMPARE FOR b821: PAPERS %d ; ROWS %d ; AGREES %d ; DIFFERS %d ; NOT IN THE MAP %d (SAYING READ %d, NO SOURCE ROW FOUND %d, '
+
+### ### **CARRIED tools/b821_refcompare.py ; LINES 314 ; CHANGED BY THE SUBSTITUTION 18 ; REPAIR SPANS AT b820 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**
