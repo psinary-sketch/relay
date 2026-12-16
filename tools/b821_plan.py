@@ -724,6 +724,7 @@ def matters(A, comp, B, rows, C, D, tot, pk, E):
 KEYS820 = os.path.join(RELAY, 'data', 'b821_keys.txt')
 EDS820 = os.path.join(RELAY, 'data', 'b821_editions.json')
 SCAN820 = os.path.join(RELAY, 'data', 'b821_reader_scan.txt')
+PLANT_NOW = False   # ### b821 mend: the route scan2 sets it (the planted control over the twenty as they stand inside now)
 K5 = ('A PRIVATE REPOSITORY', 'A PATH OF THE PAPERS` REPOSITORY', 'A LEDGER OR A CATALOGUE OF THE PAPERS', 'AN ACT BY ITS NUMBER',
       'A RULING BY ITS NUMBER')
 APART = ('A BANK OR TOOL OF THE RELAY (APART, NO HIT)', 'AN ID OF ERRATA (APART, NO HIT)', 'A LABEL (R10) TO (R12) OF THE PAPERS` OWN (APART, NO HIT)')
@@ -836,7 +837,7 @@ def toks_of(s, P):
 
 def scan820(write_it):
     if write_it and os.path.exists(SCAN820):
-        sys.exit('### data/b821_reader_scan.txt STANDS: THE ROUTE WRITES ONCE')
+        sys.exit('### data/%s STANDS: THE ROUTE WRITES ONCE' % os.path.basename(SCAN820))
     I = idents()
     acct = Z.RU.account()
     if not I or not acct:
@@ -919,9 +920,44 @@ def scan820(write_it):
             out('  %-13s | %s | %s :%d | %s | %s' % ('AS WANTED' if good else 'NOT AS WANTED', k['id'], os.path.basename(k['paper']), ln, kd, t))
     out('  THE KEYS OF GROUPS P AND M WHOSE ANCHOR HOLDS NO TOKEN OF THE FIVE KINDS THAT ITS NEW TEXT DROPS: %d -- %s' % (len(none_), ', '.join(none_)))
     out('### ### **THE CONTROL OF (5)(c): KEYS OF GROUPS P AND M %d ; TAKING OUT A TOKEN OF THE FIVE KINDS %d ; TOKENS %d, FOUND AT THEIR LINES %d ; %s.**' % (
-        len(LK), nk, nwant, nfound, 'AS WANTED' if cok and nfound == nwant and nk else 'NOT AS WANTED -- THE SCAN NOT READ'))
+        len(LK), nk, nwant, nfound, 'AS WANTED' if cok and nfound == nwant and nk else (
+            'CANNOT FIRE: NO KEY OF THIS ACT TAKES OUT A TOKEN OF THE FIVE KINDS -- READ BY THE PLANTED CONTROL BELOW' if PLANT_NOW and nk == 0
+            else 'NOT AS WANTED -- THE SCAN NOT READ')))
     out('')
-    cok = cok and nfound == nwant and nk > 0
+    if PLANT_NOW and nk == 0:
+        # ### b821 mend, (R431)(5)(c) "Its control is run before it against the twenty as they stand inside now": the keys' control cannot fire
+        # ### at this act (the first run, 15:32:06Z, data/b821_reader_scan.txt, read it 0 of 12 keys and TABLE D NOT READ); in its place each of
+        # ### the twenty as it stands inside now takes, at one line of its body, one token of each of the five kinds read at the run, and the scan
+        # ### must hit that line with each kind and token, none of them on that line before the plant
+        plant_toks = [(K5[0], priv[0]), (K5[1], '%s/planted/X_v1_0.md' % ('phase1.5' if 'phase1.5' in tops else tops[0])),
+                      (K5[2], [x for x in files if x == 'REGISTRY.md'][0] if 'REGISTRY.md' in files else files[0]), (K5[3], 'b505'), (K5[4], '(R426)')]
+        suffix = ' ' + ' '.join(t for _k, t in plant_toks)
+        pw, pf, pok = 0, 0, True
+        for f in inside:
+            L0 = NOW[f].split(NL)
+            j = next((i for i in range(20, len(L0)) if L0[i].strip() and not L0[i].lstrip().startswith(('|', '#', '```', '<!--'))), None)
+            if j is None:
+                pok = False
+                out('  NOT AS WANTED | %s | no line of its body after :20 to plant on' % f)
+                continue
+            before = set((kd, t) for ln, kd, ts in w_scan(NOW[f], P)[0] if ln == j + 1 for t in ts)
+            L1 = list(L0)
+            L1[j] = L1[j] + suffix
+            got = set((kd, t) for ln, kd, ts in w_scan(NL.join(L1), P)[0] if ln == j + 1 for t in ts)
+            for kd, t in plant_toks:
+                pw += 1
+                good = (kd, t) in got and (kd, t) not in before
+                pf += good
+                pok &= good
+            out('  %-13s | %s :%d | the five planted tokens found %d of 5' % (
+                'AS WANTED' if all((kd, t) in got and (kd, t) not in before for kd, t in plant_toks) else 'NOT AS WANTED', f, j + 1,
+                sum(1 for kd, t in plant_toks if (kd, t) in got and (kd, t) not in before)))
+        out('### ### **THE PLANTED CONTROL OF (5)(c) OVER THE TWENTY AS THEY STAND INSIDE NOW: PAPERS %d ; TOKENS %d, FOUND AT THEIR LINES %d ; %s.**' % (
+            len(inside), pw, pf, 'AS WANTED' if pok and pw == 5 * len(inside) == 100 and pf == pw else 'NOT AS WANTED -- THE SCAN NOT READ'))
+        out('')
+        cok = cok and pok and pw == pf == 100
+    else:
+        cok = cok and nfound == nwant and nk > 0
     D = dict(hits=0, papers=0, apart={})
     if cok:
         out('## TABLE D, WIDENED, OVER THE TWENTY AS THEY WOULD STAND INSIDE AFTER THIS ACT: paper | edition | hits ; each hit by line, kind and token ; apart, by kind and count')
@@ -972,7 +1008,7 @@ def scan820(write_it):
     if write_it:
         with io.open(SCAN820, 'x', encoding='utf-8', newline='\n') as f:
             f.write(t)
-        print('written data/b821_reader_scan.txt, %d lines, sha256 %s' % (len(OUT), sha(t.encode('utf-8'))[:16]))
+        print('written data/%s, %d lines, sha256 %s' % (os.path.basename(SCAN820), len(OUT), sha(t.encode('utf-8'))[:16]))
 
 
 # ---------------------------------------------------------------- the routes
@@ -1059,6 +1095,11 @@ if __name__ == '__main__':
             scan820(False)
         elif sys.argv[1:] == ['scan', 'write']:
             scan820(True)
+        elif sys.argv[1:] in (['scan2'], ['scan2', 'write']):
+            # ### b821 mend: the planted control of (5)(c) over the twenty as they stand inside now, banked apart; the first bank stands
+            PLANT_NOW = True
+            SCAN820 = os.path.join(RELAY, 'data', 'b821_reader_scan2.txt')
+            scan820(sys.argv[2:] == ['write'])
         else:
             print(__doc__.split('THE SOURCES')[0])
     except SystemExit:
