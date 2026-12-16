@@ -1,0 +1,240 @@
+b817 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b816_close.py -> tools/b817_close.py (2026-12-16T02:47:25Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b816 -> b817, b815 -> b816, R426 -> R427, R425 -> R426); 466 lines, 84 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b816_tool_repairs.txt AND data/b816_repairdiff_close.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b816; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b816_close.py
+  +++ tools/b817_close.py
+  @@ -2,1 +2,1 @@
+  -"""tools/b816_close.py -- b816, (R426)(2): THE RECORD CLOSE, AND THE COUNT OF (10).
+  +"""tools/b817_close.py -- b817, (R427)(2): THE RECORD CLOSE, AND THE COUNT OF (10).
+  @@ -4,1 +4,1 @@
+  -b815's close (tools/b815_close.py) carried under this act's name by tools/standing/fold.py carry ((R426)(2)(cl)) and set by hand for this
+  +b816's close (tools/b816_close.py) carried under this act's name by tools/standing/fold.py carry ((R427)(2)(cl)) and set by hand for this
+  @@ -6,2 +6,2 @@
+  -with its act-level names set to this act's at import; b816's keys tool read for its identifiers alone (the planted control of the identifier
+  -scan). The scans() route is b815's unchanged, its words (R426). The act root read from data/act_roots.txt; the events and defects counted over
+  +with its act-level names set to this act's at import; b817's keys tool read for its identifiers alone (the planted control of the identifier
+  +scan). The scans() route is b816's unchanged, its words (R427). The act root read from data/act_roots.txt; the events and defects counted over
+  @@ -10,1 +10,1 @@
+  -CHANGED FROM b815's: one paper, A Place to Stand v7.12 in the place of v7.11 (the gate tool's ORDER, the ERRATA tool's PAPERS), its title and
+  +CHANGED FROM b816's: one paper, A Place to Stand v7.12 in the place of v7.11 (the gate tool's ORDER, the ERRATA tool's PAPERS), its title and
+  @@ -14,2 +14,2 @@
+  -step rows (data/b816_steps.json) and tools' stamps, as each comment names; the clauses of (R426)(2) with their uses at this act; the
+  -expectations (N1) to (N4) of (R426). The push checks counted from the three captures; the root's question, answer and wait read from the
+  +step rows (data/b817_steps.json) and tools' stamps, as each comment names; the clauses of (R427)(2) with their uses at this act; the
+  +expectations (N1) to (N4) of (R427). The push checks counted from the three captures; the root's question, answer and wait read from the
+  @@ -19,2 +19,2 @@
+  -  python -X utf8 -u tools/b816_close.py scans dry|bank
+  -  python -X utf8 -u tools/b816_close.py closing dry|write
+  +  python -X utf8 -u tools/b817_close.py scans dry|bank
+  +  python -X utf8 -u tools/b817_close.py closing dry|write
+  @@ -38,4 +38,4 @@
+  -import b816_worklist as K   # noqa: E402
+  -import b816_keys as KT      # noqa: E402  (its identifiers alone, for the planted control)
+  -import b816_gate as GT      # noqa: E402  (ORDER, EDITIONS, EARLIER: the one paper and its edition)
+  -import b816_errata as ER    # noqa: E402  (PAPERS: the short title and the deposit, read at the dated line)
+  +import b817_worklist as K   # noqa: E402
+  +import b817_keys as KT      # noqa: E402  (its identifiers alone, for the planted control)
+  +import b817_gate as GT      # noqa: E402  (ORDER, EDITIONS, EARLIER: the one paper and its edition)
+  +import b817_errata as ER    # noqa: E402  (PAPERS: the short title and the deposit, read at the dated line)
+  @@ -44,1 +44,1 @@
+  -ACT = 'b816'
+  +ACT = 'b817'
+  @@ -47,2 +47,2 @@
+  -CEILING_END = '2026-12-16T01:17:54Z'    # ### 2 h by (3)(a), the root's wait apart (data/b816_price.txt)
+  -GATE_BY, CLOSE_BY = '2026-12-16T00:17:54Z', '2026-12-16T00:52:06Z'   # ### data/b816_price.txt: hour 1.00 and hour 1.57
+  +CEILING_END = '2026-12-16T01:17:54Z'    # ### 2 h by (3)(a), the root's wait apart (data/b817_price.txt)
+  +GATE_BY, CLOSE_BY = '2026-12-16T00:17:54Z', '2026-12-16T00:52:06Z'   # ### data/b817_price.txt: hour 1.00 and hour 1.57
+  @@ -52,1 +52,1 @@
+  -GATE_AT = '2026-12-15T23:57:30Z'        # ### the gate's check begun, its stamp (data/b816_gate_APTS.txt :1; events (24))
+  +GATE_AT = '2026-12-15T23:57:30Z'        # ### the gate's check begun, its stamp (data/b817_gate_APTS.txt :1; events (24))
+  @@ -54,4 +54,4 @@
+  -SCANS = 'b816_close_scans'
+  -CLOSING = 'b816_closing.txt'
+  -HOOK_BANK = 'data/b816_hook_refusals.txt'
+  -GATED_AT = 'b5b9459f'   # ### the gated repository's main at the act's start (b815's last entry)
+  +SCANS = 'b817_close_scans'
+  +CLOSING = 'b817_closing.txt'
+  +HOOK_BANK = 'data/b817_hook_refusals.txt'
+  +GATED_AT = 'b5b9459f'   # ### the gated repository's main at the act's start (b816's last entry)
+  @@ -64,3 +64,3 @@
+  -RELAY_CAP = 'b816_relay_push-b816-preroot_push_out.txt'
+  -PP_CAP = 'b816_PLACE-papers_push-b816-preroot_push_out.txt'
+  -SAFE_CAP = 'b816_Leveled-Foundations-Safe_push-b816-safe_push_out.txt'
+  +RELAY_CAP = 'b817_relay_push-b817-preroot_push_out.txt'
+  +PP_CAP = 'b817_PLACE-papers_push-b817-preroot_push_out.txt'
+  +SAFE_CAP = 'b817_Leveled-Foundations-Safe_push-b817-safe_push_out.txt'
+  @@ -74,1 +74,1 @@
+  -GROUPS = dict(J='GROUP J, the four sentences b815`s gate printed as items, in A Place to Stand',
+  +GROUPS = dict(J='GROUP J, the four sentences b816`s gate printed as items, in A Place to Stand',
+  @@ -76,1 +76,1 @@
+  -B815_ITEMS = ':717 (§15.1), :1035 (§19.1, step (9)), :1590 (§28.4) and :1748 (the view of the layers) of v7.11 (data/b815_gate_read_APTS.txt :78 to :84)'
+  +B815_ITEMS = ':717 (§15.1), :1035 (§19.1, step (9)), :1590 (§28.4) and :1748 (the view of the layers) of v7.11 (data/b816_gate_read_APTS.txt :78 to :84)'
+  @@ -78,2 +78,2 @@
+  -    'What (R425)(7) names, each as it says there ((7)).',
+  -    'The row for ζ in the table of §3 of Index Arity at the Critical Line, printed for the author`s sight by b815`s gate read as no item: it stands as it '
+  +    'What (R426)(7) names, each as it says there ((7)).',
+  +    'The row for ζ in the table of §3 of Index Arity at the Critical Line, printed for the author`s sight by b816`s gate read as no item: it stands as it '
+  @@ -81,1 +81,1 @@
+  -    'The lines b815`s closing printed from Invariance Barriers and The Instructions, each no item, which take no key ((7)).',
+  +    'The lines b816`s closing printed from Invariance Barriers and The Instructions, each no item, which take no key ((7)).',
+  @@ -86,1 +86,1 @@
+  -    'To the navigator`s seat: THE ITEMS OF THIS ACT`S GATE: NONE (data/b816_gate_read_APTS.txt, THE ITEMS: 0) ; each row (4)(d) or (5) names: NONE (the '
+  +    'To the navigator`s seat: THE ITEMS OF THIS ACT`S GATE: NONE (data/b817_gate_read_APTS.txt, THE ITEMS: 0) ; each row (4)(d) or (5) names: NONE (the '
+  @@ -88,1 +88,1 @@
+  -    'data/b816_misses.txt, part 2`s head naming b816`s gate for b815`s and (11) citing [W7] for [W6].',
+  +    'data/b817_misses.txt, part 2`s head naming b817`s gate for b816`s and (11) citing [W7] for [W6].',
+  @@ -94,1 +94,1 @@
+  -    'To later Lean acts and to the next act that edits tools: what (R421)(12), (R423)(11), (R424)(12) and b815`s closing leave to each, as they say there ; '
+  +    'To later Lean acts and to the next act that edits tools: what (R421)(12), (R423)(11), (R424)(12) and b816`s closing leave to each, as they say there ; '
+  @@ -96,1 +96,1 @@
+  -    '(events (21)) ; the entry tool`s needle for (6)(d) carried from b815`s ferry (defect (g)) ; a pushed bank edited in place, refused by the push tool '
+  +    '(events (21)) ; the entry tool`s needle for (6)(d) carried from b816`s ferry (defect (g)) ; a pushed bank edited in place, refused by the push tool '
+  @@ -125,1 +125,1 @@
+  -    # ### a refused push reads "REFUSED AT THE TOOL (pushcheck exit 13)" ; matched by its exit, once a refusal (b815's mend)
+  +    # ### a refused push reads "REFUSED AT THE TOOL (pushcheck exit 13)" ; matched by its exit, once a refusal (b816's mend)
+  @@ -138,1 +138,1 @@
+  -    L = ['%s -- (R426)(2): THE FERRY SCAN AND THE IDENTIFIER SCAN OVER EVERY BANK THE ACT WRITES (%s; tools/b816_close.py scans)' % (ACT, C.utc()), '',
+  +    L = ['%s -- (R427)(2): THE FERRY SCAN AND THE IDENTIFIER SCAN OVER EVERY BANK THE ACT WRITES (%s; tools/b817_close.py scans)' % (ACT, C.utc()), '',
+  @@ -195,1 +195,1 @@
+  -    for l in lines_of('b816_keys.txt'):
+  +    for l in lines_of('b817_keys.txt'):
+  @@ -205,1 +205,1 @@
+  -        m = [re.match(r'^## THE ITEMS: (\d+)', l) for l in lines_of('b816_gate_read_%s.txt' % k)]
+  +        m = [re.match(r'^## THE ITEMS: (\d+)', l) for l in lines_of('b817_gate_read_%s.txt' % k)]
+  @@ -214,1 +214,1 @@
+  -    for l in lines_of('b816_safe.txt'):
+  +    for l in lines_of('b817_safe.txt'):
+  @@ -226,1 +226,1 @@
+  -    hit = [l for l in lines_of('b816_safe.txt') if 'MAP OF LEAN' in l]
+  +    hit = [l for l in lines_of('b817_safe.txt') if 'MAP OF LEAN' in l]
+  @@ -228,1 +228,1 @@
+  -        return 'NO MAPS LINE IN data/b816_safe.txt'
+  +        return 'NO MAPS LINE IN data/b817_safe.txt'
+  @@ -242,3 +242,3 @@
+  -    rh = C.foot('b816_remote_heads.txt')
+  -    ev = tagged(('b816_events.txt',), r'^    \((\d+)\) ')
+  -    df = tagged(('b816_defects.txt',), r'^    \(([a-z]+)\) ')
+  +    rh = C.foot('b817_remote_heads.txt')
+  +    ev = tagged(('b817_events.txt',), r'^    \((\d+)\) ')
+  +    df = tagged(('b817_defects.txt',), r'^    \(([a-z]+)\) ')
+  @@ -260,1 +260,1 @@
+  -    added = C.gout(RELAY, 'log', '--format=%ct %h', '--', 'tools/b816_close.py').split(NL)
+  +    added = C.gout(RELAY, 'log', '--format=%ct %h', '--', 'tools/b817_close.py').split(NL)
+  @@ -264,1 +264,1 @@
+  -    ej = json.load(io.open(os.path.join(D, 'b816_editions.json'), encoding='utf-8'))
+  +    ej = json.load(io.open(os.path.join(D, 'b817_editions.json'), encoding='utf-8'))
+  @@ -266,1 +266,1 @@
+  -    syn = [l for l in lines_of('b816_editions.txt') if l.strip().startswith('SYNTHETIC:')]
+  +    syn = [l for l in lines_of('b817_editions.txt') if l.strip().startswith('SYNTHETIC:')]
+  @@ -269,3 +269,3 @@
+  -    erj = json.load(io.open(os.path.join(D, 'b816_errata.json'), encoding='utf-8'))
+  -    llj = json.load(io.open(os.path.join(D, 'b816_ledgerlines.json'), encoding='utf-8'))
+  -    amend = json.load(io.open(os.path.join(D, 'b816_amendments.json'), encoding='utf-8'))
+  +    erj = json.load(io.open(os.path.join(D, 'b817_errata.json'), encoding='utf-8'))
+  +    llj = json.load(io.open(os.path.join(D, 'b817_ledgerlines.json'), encoding='utf-8'))
+  +    amend = json.load(io.open(os.path.join(D, 'b817_amendments.json'), encoding='utf-8'))
+  @@ -280,2 +280,2 @@
+  -    repin_same = bool(re.search(r'DISPOSITIONS (\d+): SAME \1,', C.foot('b816_repin.txt')))
+  -    builder_zero = 'THE ONE EDITION REFUSED 0' in C.foot('b816_builder_check.txt')
+  +    repin_same = bool(re.search(r'DISPOSITIONS (\d+): SAME \1,', C.foot('b817_repin.txt')))
+  +    builder_zero = 'THE ONE EDITION REFUSED 0' in C.foot('b817_builder_check.txt')
+  @@ -301,3 +301,3 @@
+  -         'data/b816_remote_heads.txt read in the post-push suite`s place ; THE STANDING RULE TO MIRROR AFTER THE LAST PUSH TAKES THIS EXCEPTION: no mirror built at this act'),
+  -        ('(R396)(2)(b)', 'THE LATER PUSHES', 'USED: push-b816-preroot in the relay and the papers, push-b816-safe in the gated clone (made by the entry tool), each moved forward, nothing deleted'),
+  -        ('(R396)(2)(c)', 'THE ARMS FOLLOW THE WORDS', 'USED at step zero: the worklist`s arms set to (R426)`s words ; amendment rows %d' % n_amend),
+  +         'data/b817_remote_heads.txt read in the post-push suite`s place ; THE STANDING RULE TO MIRROR AFTER THE LAST PUSH TAKES THIS EXCEPTION: no mirror built at this act'),
+  +        ('(R396)(2)(b)', 'THE LATER PUSHES', 'USED: push-b817-preroot in the relay and the papers, push-b817-safe in the gated clone (made by the entry tool), each moved forward, nothing deleted'),
+  +        ('(R396)(2)(c)', 'THE ARMS FOLLOW THE WORDS', 'USED at step zero: the worklist`s arms set to (R427)`s words ; amendment rows %d' % n_amend),
+  @@ -317,1 +317,1 @@
+  -         'data/b816_events_2.txt, the pushed lines restored (events (27)) ; this close tool mended forward %d time(s) after its first commit ; no pushed commit rewritten' % mends),
+  +         'data/b817_events_2.txt, the pushed lines restored (events (27)) ; this close tool mended forward %d time(s) after its first commit ; no pushed commit rewritten' % mends),
+  @@ -321,1 +321,1 @@
+  -             re.search(r'CONTROLS (\d+ OF \d+)', C.foot('b816_ledgerlines.txt')).group(1), re.search(r'CONTROLS (\d+ OF \d+)', C.foot('b816_errata.txt')).group(1))),
+  +             re.search(r'CONTROLS (\d+ OF \d+)', C.foot('b817_ledgerlines.txt')).group(1), re.search(r'CONTROLS (\d+ OF \d+)', C.foot('b817_errata.txt')).group(1))),
+  @@ -327,1 +327,1 @@
+  -        ('(R403)(2)(af)', 'EACH PART BANKED AND PUSHED BEFORE THE NEXT', 'USED: as (R426)(2)(cm) below'),
+  +        ('(R403)(2)(af)', 'EACH PART BANKED AND PUSHED BEFORE THE NEXT', 'USED: as (R427)(2)(cm) below'),
+  @@ -331,1 +331,1 @@
+  -        ('(R426)(2)(cl)', 'THE TOOLS OF b815', 'USED: the keys, registry, builder, re-pin, gate, reference, entry, ledger-line, ERRATA, remote-heads and close tools under this act`s '
+  +        ('(R427)(2)(cl)', 'THE TOOLS OF b816', 'USED: the keys, registry, builder, re-pin, gate, reference, entry, ledger-line, ERRATA, remote-heads and close tools under this act`s '
+  @@ -335,1 +335,1 @@
+  -        ('(R426)(2)(cm)', 'THE PARTS BY (2)(af)', 'USED: the edition at papers 2d9f93c6 with its registry row at 7af2ff0b, pushed at %s, with the re-pin reader and the builder`s check '
+  +        ('(R427)(2)(cm)', 'THE PARTS BY (2)(af)', 'USED: the edition at papers 2d9f93c6 with its registry row at 7af2ff0b, pushed at %s, with the re-pin reader and the builder`s check '
+  @@ -338,1 +338,1 @@
+  -        ('(R426)(2)(cn)', 'THE REPEATS RESTATED', 'USED in the restatement at step zero and after each summary ; met again in kind: a traceback printing a host folder (defects (e) and (h)), the chain read '
+  +        ('(R427)(2)(cn)', 'THE REPEATS RESTATED', 'USED in the restatement at step zero and after each summary ; met again in kind: a traceback printing a host folder (defects (e) and (h)), the chain read '
+  @@ -341,3 +341,3 @@
+  -    G = ['%s -- THE CLOSING PAGE, A RECORD CLOSE ((R426)(2), (R390)(2)), THE ONE CLOSING PAGE OF THE ACT (%s ; tools/b816_close.py closing)' % (ACT, now), '',
+  -         '### The ruling (R426), delivered as three files: part 1, 31,738 bytes, sha256 24277cabb5c066e9 (data/b816_ferry.txt ; its texts data/b816_texts.txt) ;',
+  -         '### part 2 dated 2026-12-15, the act`s date, 5,167 bytes, 4d7357a2becf7036 (data/b816_keys.txt) ; the dating of 2026-12-16 (c44a5559926c6f51) not banked.',
+  +    G = ['%s -- THE CLOSING PAGE, A RECORD CLOSE ((R427)(2), (R390)(2)), THE ONE CLOSING PAGE OF THE ACT (%s ; tools/b817_close.py closing)' % (ACT, now), '',
+  +         '### The ruling (R427), delivered as three files: part 1, 31,738 bytes, sha256 24277cabb5c066e9 (data/b817_ferry.txt ; its texts data/b817_texts.txt) ;',
+  +         '### part 2 dated 2026-12-15, the act`s date, 5,167 bytes, 4d7357a2becf7036 (data/b817_keys.txt) ; the dating of 2026-12-16 (c44a5559926c6f51) not banked.',
+  @@ -357,1 +357,1 @@
+  -         '## (1) b815 AT ITS WEIGHT AND THE CORRIGENDUM (data/b816_corrigendum.txt)', '  ' + C.foot('b816_corrigendum.txt'),
+  +         '## (1) b816 AT ITS WEIGHT AND THE CORRIGENDUM (data/b817_corrigendum.txt)', '  ' + C.foot('b817_corrigendum.txt'),
+  @@ -359,1 +359,1 @@
+  -         'open to the author`s strike ; b815`s leftovers committed at relay 4af23f70 (events (3))', '',
+  +         'open to the author`s strike ; b816`s leftovers committed at relay 4af23f70 (events (3))', '',
+  @@ -361,1 +361,1 @@
+  -         '  THE 6 KEYS OF PART 2 IN THE ONE PAPER, BY GROUP: %s ; IN ALL %d (data/b816_keys.txt, read by its KEY lines)' % (
+  +         '  THE 6 KEYS OF PART 2 IN THE ONE PAPER, BY GROUP: %s ; IN ALL %d (data/b817_keys.txt, read by its KEY lines)' % (
+  @@ -371,2 +371,2 @@
+  -    G += ['    ' + (feet('b816_editions.txt')[0] if feet('b816_editions.txt') else 'NO VERDICT LINE'),
+  -          '    ' + (feet('b816_editions.txt')[-1] if feet('b816_editions.txt') else 'NO VERDICT LINE'),
+  +    G += ['    ' + (feet('b817_editions.txt')[0] if feet('b817_editions.txt') else 'NO VERDICT LINE'),
+  +          '    ' + (feet('b817_editions.txt')[-1] if feet('b817_editions.txt') else 'NO VERDICT LINE'),
+  @@ -374,4 +374,4 @@
+  -          '  THE REGISTRY ROW of (9)(d): ' + C.foot('b816_registry.txt') + ' (papers 7af2ff0b)',
+  -          '  THE RE-PIN READER OF (4)(d): ' + C.foot('b816_repin.txt'),
+  -          '  THE BUILDER`S CHECK OF (5): ' + C.foot('b816_builder_check.txt') + ' ; ROWS NAMED 0',
+  -          '  THE GATE, WITH ITS ITEMS (data/b816_gate_read_<key>.txt, the line THE ITEMS):']
+  +          '  THE REGISTRY ROW of (9)(d): ' + C.foot('b817_registry.txt') + ' (papers 7af2ff0b)',
+  +          '  THE RE-PIN READER OF (4)(d): ' + C.foot('b817_repin.txt'),
+  +          '  THE BUILDER`S CHECK OF (5): ' + C.foot('b817_builder_check.txt') + ' ; ROWS NAMED 0',
+  +          '  THE GATE, WITH ITS ITEMS (data/b817_gate_read_<key>.txt, the line THE ITEMS):']
+  @@ -381,1 +381,1 @@
+  -    G += ['      b815`s four items, %s, each re-cut by a key of group J and read in its paragraph' % B815_ITEMS,
+  +    G += ['      b816`s four items, %s, each re-cut by a key of group J and read in its paragraph' % B815_ITEMS,
+  @@ -383,1 +383,1 @@
+  -          '"independence", 71 on 62 lines, set beside the list of b815`s gate read sentence by sentence ; one heading not named there by number (:373, §8.1`s head) read '
+  +          '"independence", 71 on 62 lines, set beside the list of b816`s gate read sentence by sentence ; one heading not named there by number (:373, §8.1`s head) read '
+  @@ -394,3 +394,3 @@
+  -          '  THE TWO MAPS ((6)(g)): REBUILT WHOLE at the entry by the builders committed there: %s (data/b816_safe.txt)' % maps_line(),
+  -          '  THE LEDGER LINE [L1]: ENTERED at OPEN_TRAILS %s, papers f89e4d31 -- %s' % (', '.join(':%d' % r['ot_line'] for r in llj['rows']), C.foot('b816_ledgerlines.txt')),
+  -          '  THE DATED LINE OF ERRATA ((9)(b)) -- %s' % C.foot('b816_errata.txt'),
+  +          '  THE TWO MAPS ((6)(g)): REBUILT WHOLE at the entry by the builders committed there: %s (data/b817_safe.txt)' % maps_line(),
+  +          '  THE LEDGER LINE [L1]: ENTERED at OPEN_TRAILS %s, papers f89e4d31 -- %s' % (', '.join(':%d' % r['ot_line'] for r in llj['rows']), C.foot('b817_ledgerlines.txt')),
+  +          '  THE DATED LINE OF ERRATA ((9)(b)) -- %s' % C.foot('b817_errata.txt'),
+  @@ -401,1 +401,1 @@
+  -          '  THE ENTRIES OF [W]: the six delivered ([W1] to [W6]) BANKED at data/b816_author_words.txt :3 to :8 by tools/standing/append.py at 23:17:09Z (its head), before any clause '
+  +          '  THE ENTRIES OF [W]: the six delivered ([W1] to [W6]) BANKED at data/b817_author_words.txt :3 to :8 by tools/standing/append.py at 23:17:09Z (its head), before any clause '
+  @@ -403,1 +403,1 @@
+  -          '  THE LIST OF (3)(d): data/b816_writes_after_lock.txt, banked at step zero ; at a record close it runs from the root commit',
+  +          '  THE LIST OF (3)(d): data/b817_writes_after_lock.txt, banked at step zero ; at a record close it runs from the root commit',
+  @@ -419,1 +419,1 @@
+  -          '  events %d (data/b816_events.txt, its tags at (19) to (24) corrected in data/b816_events_2.txt) ; defects %d (data/b816_defects.txt), lettered %s ; each defect`s '
+  +          '  events %d (data/b817_events.txt, its tags at (19) to (24) corrected in data/b817_events_2.txt) ; defects %d (data/b817_defects.txt), lettered %s ; each defect`s '
+  @@ -421,1 +421,1 @@
+  -          '  the misses: data/b816_misses.txt, none at step zero ; (1) part 2`s head naming b816`s gate for b815`s ; (2) (11) citing [W7] for [W6]', '',
+  +          '  the misses: data/b817_misses.txt, none at step zero ; (1) part 2`s head naming b817`s gate for b816`s ; (2) (11) citing [W7] for [W6]', '',
+  @@ -423,1 +423,1 @@
+  -          '  (N1) %s -- %d of 1 composition equal to part 2`s digest, keys returned %d (data/b816_editions.txt) ; a control, as the ruling says' % (
+  +          '  (N1) %s -- %d of 1 composition equal to part 2`s digest, keys returned %d (data/b817_editions.txt) ; a control, as the ruling says' % (
+  @@ -425,1 +425,1 @@
+  -          '  (N2) %s -- the gate printed %s item(s) against A Place to Stand v7.12, the read by hand of (6)(b) among its reads (data/b816_gate_read_APTS.txt) ; the test with weight' % (
+  +          '  (N2) %s -- the gate printed %s item(s) against A Place to Stand v7.12, the read by hand of (6)(b) among its reads (data/b817_gate_read_APTS.txt) ; the test with weight' % (
+  @@ -438,1 +438,1 @@
+  -          '### ### **b816 CLOSED AS A RECORD CLOSE: EDITIONS %d OF 1 BY 6 KEYS, AT PART 2`S DIGEST ; RE-PIN SAME AT EVERY ROW ; CHECK (5) REFUSED 0 ; THE GATE READ, '
+  +          '### ### **b817 CLOSED AS A RECORD CLOSE: EDITIONS %d OF 1 BY 6 KEYS, AT PART 2`S DIGEST ; RE-PIN SAME AT EVERY ROW ; CHECK (5) REFUSED 0 ; THE GATE READ, '
+
+### ### **CARRIED tools/b817_close.py ; LINES 466 ; CHANGED BY THE SUBSTITUTION 84 ; REPAIR SPANS AT b816 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**
