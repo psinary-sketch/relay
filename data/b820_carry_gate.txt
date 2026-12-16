@@ -1,0 +1,118 @@
+b820 -- THE CARRY BY COPY ((R430)(2)(cx)): tools/b817_gate.py -> tools/b820_gate.py (2026-12-16T08:56:49Z)
+
+### b817`s tool copied under this act`s name, the module and file names alone substituted (b817_ -> b820_, the quoted act name b817 ->
+### b820); 591 lines, 25 changed by the substitution; the comments and every other word as b817 wrote them. b819 and b818 held no such tool,
+### so tools/standing/fold.py carry, which reads the act before alone, does not reach it. Each label and needle of b817 is found by the
+### search below and set from (R430)`s own words by the Edit tool before any run, each hit read; the edits are the carried file against this copy.
+
+## THE SUBSTITUTION`S CHANGED LINES (line ; old -> new)
+  :2  """tools/b817_gate.py -- b817, (R427)(6)(a) AND (b) AND b775's PART 2 (S)(3): THE GATE, LINES (a) TO (e), FOR THE TWO EDITIONS WRITTEN (b817: the counts in the text below are those of the acts before,
+     -> """tools/b820_gate.py -- b817, (R427)(6)(a) AND (b) AND b775's PART 2 (S)(3): THE GATE, LINES (a) TO (e), FOR THE TWO EDITIONS WRITTEN (b817: the counts in the text below are those of the acts before,
+  :6  Each edition (data/b817_editions.json, its papers whose verdict is EQUAL) is read at the papers' HEAD; each takes the place of its
+     -> Each edition (data/b820_editions.json, its papers whose verdict is EQUAL) is read at the papers' HEAD; each takes the place of its
+  :10  python -X utf8 -I -u tools/b817_gate.py controls              the planted controls, each naming what it plants
+     -> python -X utf8 -I -u tools/b820_gate.py controls              the planted controls, each naming what it plants
+  :11  python -X utf8 -I -u tools/b817_gate.py check <KEY> [--bank]   KEY one of ORDER; --bank writes data/b817_gate_<KEY>.txt and
+     -> python -X utf8 -I -u tools/b820_gate.py check <KEY> [--bank]   KEY one of ORDER; --bank writes data/b820_gate_<KEY>.txt and
+  :12  data/b817_sweep_<KEY>.txt (mode x), refused where an earlier paper of
+     -> data/b820_sweep_<KEY>.txt (mode x), refused where an earlier paper of
+  :18  (b) BESIDE IT ((5)): the foot of the one builder bank of this act (relay data/b817_builder_check.txt, tools/b817_builder.py), the Lean map
+     -> (b) BESIDE IT ((5)): the foot of the one builder bank of this act (relay data/b820_builder_check.txt, tools/b820_builder.py), the Lean map
+  :21  (c) BESIDE IT ((R427)(2)(co)): the paper's section of tools/b817_refcompare.py's bank (relay data/b817_refcompare.txt), quoted whole.
+     -> (c) BESIDE IT ((R427)(2)(co)): the paper's section of tools/b820_refcompare.py's bank (relay data/b820_refcompare.txt), quoted whole.
+  :54  import b817_worklist as K         # noqa: E402
+     -> import b820_worklist as K         # noqa: E402
+  :55  import b817_refcompare as RF      # noqa: E402
+     -> import b820_refcompare as RF      # noqa: E402
+  :59  ACT = 'b817'
+     -> ACT = 'b820'
+  :68  _EJ = [e for e in json.load(io.open(os.path.join(RELAY, 'data', 'b817_editions.json'), encoding='utf-8'))['papers'] if e.get('verdict') == 'EQUAL']
+     -> _EJ = [e for e in json.load(io.open(os.path.join(RELAY, 'data', 'b820_editions.json'), encoding='utf-8'))['papers'] if e.get('verdict') == 'EQUAL']
+  :70  EDITIONS = dict((k, e['edition']) for k, e in zip(PART2, _EJ))   # ### data/b817_editions.json, zipped with part 2's order (a control reads the stems)
+     -> EDITIONS = dict((k, e['edition']) for k, e in zip(PART2, _EJ))   # ### data/b820_editions.json, zipped with part 2's order (a control reads the stems)
+  :80  REFBANK = 'data/b817_refcompare.txt'
+     -> REFBANK = 'data/b820_refcompare.txt'
+  :89  # ### [W9]: (5)'s check over the twenty editions together (tools/b817_builder.py --twenty), read beside every gate from EPS on; the bank of
+     -> # ### [W9]: (5)'s check over the twenty editions together (tools/b820_builder.py --twenty), read beside every gate from EPS on; the bank of
+  :90  # ### the nineteen (data/b817_builder_check.txt) stands beside the three gates banked before the word
+     -> # ### the nineteen (data/b820_builder_check.txt) stands beside the three gates banked before the word
+  :91  BUILDER = 'data/b817_builder_check.txt'   # ### b817: (5)'s one bank over the two editions
+     -> BUILDER = 'data/b820_builder_check.txt'   # ### b817: (5)'s one bank over the two editions
+  :105  """b817: the nineteen editions of data/b817_editions.json and [W9]'s of data/b817_editions_accepted.json, in (R427)(6)'s order"""
+     -> """b817: the nineteen editions of data/b820_editions.json and [W9]'s of data/b820_editions_accepted.json, in (R427)(6)'s order"""
+  :106  eb = [e for e in json.load(io.open(rel('data/b817_editions.json'), encoding='utf-8'))['papers'] if e.get('verdict') == 'EQUAL']
+     -> eb = [e for e in json.load(io.open(rel('data/b820_editions.json'), encoding='utf-8'))['papers'] if e.get('verdict') == 'EQUAL']
+  :217  L[0] = 'b817 -- (S)(3) THE GATE, LINES (a) TO (e), FOR %s (%s, %s) at %s, by tools/b817_gate.py through tools/b775_gate.py`s readers' % (
+     -> L[0] = 'b817 -- (S)(3) THE GATE, LINES (a) TO (e), FOR %s (%s, %s) at %s, by tools/b820_gate.py through tools/b775_gate.py`s readers' % (
+  :294  if os.path.exists(rel('data/b817_gate_%s.txt' % k)):
+     -> if os.path.exists(rel('data/b820_gate_%s.txt' % k)):
+  :359  'ITS OWN EARLIER EDITION (%s, set apart), at %s, by tools/b817_gate.py through tools/b775_sweep.py`s report (the claims of (S)(5)(iv): '
+     -> 'ITS OWN EARLIER EDITION (%s, set apart), at %s, by tools/b820_gate.py through tools/b775_sweep.py`s report (the claims of (S)(5)(iv): '
+  :364  sweep_lines = ['## (e) MUTUAL LIGHT: banked for the read, relay data/b817_sweep_%s.txt; the papers inside at the clone`s %s, its own earlier '
+     -> sweep_lines = ['## (e) MUTUAL LIGHT: banked for the read, relay data/b820_sweep_%s.txt; the papers inside at the clone`s %s, its own earlier '
+  :383  sd, nref = BG.said_lines(RF.bulleted(text)[0])   # ### b786: A Place to Stand's References are paragraphs, read in their own form (tools/b817_refcompare.py bulleted)
+     -> sd, nref = BG.said_lines(RF.bulleted(text)[0])   # ### b786: A Place to Stand's References are paragraphs, read in their own form (tools/b820_refcompare.py bulleted)
+  :396  cbes = ['## (c) BESIDE IT ((R427)(2)(co), b817`s gate reads, the reference tool run as b782`s (7) ran it): THE PAPER`S SECTION OF tools/b817_refcompare.py`S '
+     -> cbes = ['## (c) BESIDE IT ((R427)(2)(co), b817`s gate reads, the reference tool run as b782`s (7) ran it): THE PAPER`S SECTION OF tools/b820_refcompare.py`S '
+  :439  for nm, s in (('data/b817_gate_%s.txt' % key, out), ('data/b817_sweep_%s.txt' % key, srep)):
+     -> for nm, s in (('data/b820_gate_%s.txt' % key, out), ('data/b820_sweep_%s.txt' % key, srep)):
+
+## THE HITS TO READ (line ; text), a name of b817, b816, R427 or R426, or a count, an order, a group, part 2`s digest or the date
+  :2  """tools/b820_gate.py -- b817, (R427)(6)(a) AND (b) AND b775's PART 2 (S)(3): THE GATE, LINES (a) TO (e), FOR THE TWO EDITIONS WRITTEN (b817: the counts in the text below are those of the acts before, carried; the tool i
+  :3  IN (6)'S ORDER (part 2's, The Control at Discriminant -23 taking no edition by (4)(a)), EACH AGAINST THE PAPERS THEN INSIDE OTHER THAN ITS OWN
+  :4  EARLIER EDITION, WHICH IS SET APART. tools/b812_gate.py carried under this act's name ((R427)(2)(co)) by scratch mk_c2_814.py (exact
+  :11  python -X utf8 -I -u tools/b820_gate.py check <KEY> [--bank]   KEY one of ORDER; --bank writes data/b820_gate_<KEY>.txt and
+  :21  (c) BESIDE IT ((R427)(2)(co)): the paper's section of tools/b820_refcompare.py's bank (relay data/b820_refcompare.txt), quoted whole.
+  :27  (R427)(6)(a), (15) THE MASK: a line of the gate's bank or the sweep's that states a figure of the control's located zero beyond four places
+  :61  # ### b817: (R427)(6)'s two papers in part 2's order: the criterion paper v3.9 (OPP, b794's key) and Index Arity at the Critical Line
+  :63  PART2 = ('OPP', 'ARITY')
+  :64  PART2_STEMS = ('WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS', 'INDEX_ARITY_AT_THE_CRITICAL_LINE')
+  :65  ORDER = PART2
+  :66  COMPANIONS = ()   # ### (R427)(6)(a): each of the two editions in the place of its predecessor inside; no new entry at this act
+  :67  IDX = dict((k, i) for i, k in enumerate(ORDER))
+  :69  ACC_VERDICT = 'ACCEPTED BY THE AUTHOR`S WORD [W9]'   # ### b816's, not used at b817
+  :70  EDITIONS = dict((k, e['edition']) for k, e in zip(PART2, _EJ))   # ### data/b820_editions.json, zipped with part 2's order (a control reads the stems)
+  :71  TITLES = dict((k, PM.title_of(io.open(os.path.join(K.PP, *EDITIONS[k].split('/')), encoding='utf-8').read()) or k) for k in ORDER)   # ### each edition's own head
+  :73  # ### b817: the two predecessors inside the gated clone at c018ce0f, each the source part 2 names
+  :76  # ### data/b775_ferry.txt :8 (b794's keys, tools/b794_gate.py :78); b817: the two papers alone
+  :78  APTS_FILE = 'A_Place_to_Stand_v7_12.md'                          # ### b817: A Place to Stand v7.12, inside since b816 (the clone at c018ce0f); no edition of it at this act, so each gate quotes its section against it
+  :79  CONTROL_FILE = 'phase1.5/spectral/THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_12.md'   # ### b817: the mask's figures: the Control's edition inside (v1.12, the clone at c018ce0f), unedited
+  :81  REFBANKS = {}   # ### b817: one refcompare bank for the two papers
+  :91  BUILDER = 'data/b820_builder_check.txt'   # ### b817: (5)'s one bank over the two editions
+  :93  # ### (R427)(6)(a): "a line of a paper which states a figure of a zero of the control, or of an eigenvalue at its windows, beyond four places
+  :105  """b817: the nineteen editions of data/b820_editions.json and [W9]'s of data/b820_editions_accepted.json, in (R427)(6)'s order"""
+  :108  return [by[EDITIONS[k]] for k in ORDER if EDITIONS[k] in by]
+  :217  L[0] = 'b817 -- (S)(3) THE GATE, LINES (a) TO (e), FOR %s (%s, %s) at %s, by tools/b820_gate.py through tools/b775_gate.py`s readers' % (
+  :224  die('THE MARKERS (d) TO (f) NOT ON THREE LINES IN ORDER')
+  :225  fl = ('## (f) THE AUTHOR`S WORD ((R427)(6)(d), (e)): an edition whose gate prints no item enters on the ruling`s delivery in its '
+  :244  # ### (R427)(6)(a), (15): THE MASK ON THE CONTROL'S LOCATED ZERO. The figures are read at run from the Control edition's own lines that
+  :248  ZMARK = (' [(R427)(6)(a), (15): A LINE STATING A FIGURE OF THE CONTROL`S LOCATED ZERO BEYOND FOUR PLACES, OR ITS HEIGHT BEYOND THE UNIT, '
+  :293  for k in ORDER[:ORDER.index(key)]:
+  :306  if key not in ORDER:
+  :307  die('THE KEY %s IS NOT ONE OF %s' % (key, ', '.join(ORDER)))
+  :310  die('(R427)(6)`S ORDER: %s PUT TO THE GATE BEFORE %s' % (', '.join(earlier), key))
+  :358  SL[0] = ('b817 -- (S)(5) THE SWEEP FOR MUTUAL LIGHT, FOR %s (%s) AGAINST THE %d PAPER(S) INSIDE THE GATED REPOSITORY`S CLONE AT %s OTHER THAN '
+  :379  more = ['## b782`s (6)(c), carried: THE HEADINGS AND BOLD LEAD-INS, EACH READ FOR A COUNT THAT NAMES NOTHING: HEADINGS %d, BOLD LEAD-INS %d ; WITH A COUNT WORD '
+  :396  cbes = ['## (c) BESIDE IT ((R427)(2)(co), b817`s gate reads, the reference tool run as b782`s (7) ran it): THE PAPER`S SECTION OF tools/b820_refcompare.py`S '
+  :405  bline = ['## (b) BESIDE IT ((R427)(5)): THE BUILDER IN ITS CHECK MODE OVER THE TWO EDITIONS, BEFORE THIS GATE READ, relay %s, its foot: %s' % (
+  :409  '%d PAPER(S) INSIDE BANKED, %s ; (6)(c) HEADINGS AND BOLD LEAD-INS WITH A COUNT WORD %d, SENTENCES NAMING A SOURCE %d, SAYING %d, WITH '
+  :413  len(inside), ('ITS SECTION AGAINST A PLACE TO STAND v7.12 QUOTED, %d LINES' % len(ap)) if ap else ('A PLACE TO STAND v7.12 SET APART, ITS OWN EARLIER EDITION' if key == 'APTS' else 'A PLACE TO STAND v7.12 NOT INSIDE'),  
+  :430  out = out.split(NL, 1)[0] + NL + ('### (R427)(6)(a), (15): THE MASK ON THE CONTROL`S LOCATED ZERO, the lines printed by their number and not quoted: '
+  :469  lambda: sp.split(NL)[0].startswith('b817 -- (S)(3) THE GATE, LINES (a) TO (e), FOR PX (A Paper') and '## (d) THE SUMMARY: planted' in sp
+  :471  and 'THE GATE FOR A Paper (PX):' in sp and 'THE AUTHOR`S WORD ((R427)(6)(d), (e))' in sp)
+  :490  lambda: ORDER == PART2 == ('OPP', 'ARITY')
+  :491  and len(set(ORDER)) == 2 and COMPANIONS == ()
+  :492  and [os.path.basename(EDITIONS[k]).rsplit('_v', 1)[0] for k in PART2] == list(PART2_STEMS)
+  :493  and sorted(EARLIER) == sorted(ORDER) and len(EARLIER) == 2)
+  :499  lambda: all(EARLIER[k] in names_in for k in ORDER if k not in COMPANIONS and os.path.basename(EDITIONS[k]) not in names_in)
+  :500  and all(EARLIER[k].rsplit('_v', 1)[0] == os.path.basename(e['source']).rsplit('_v', 1)[0] for k in ORDER if k not in COMPANIONS
+  :502  and all(os.path.basename(EDITIONS[k]) not in names_in for k in ORDER)
+  :509  lambda: all(sum(1 for e in eds if e['edition'] == EDITIONS[k]) == 1 for k in ORDER) and len(eds) == 2
+  :510  and [e['edition'] for e in eds] == [EDITIONS[k] for k in ORDER]
+  :512  and all(os.path.basename(e['source']) == EARLIER[k] for k in ORDER for e in eds if e['edition'] == EDITIONS[k]))
+  :517  secs = [ref_section(k, path=EDITIONS[k]) for k in ORDER]
+  :532  case('(5) PLANTED: a builder foot reading THE TWO EDITIONS REFUSED 0 lets the gate go on ; one reading REFUSED 1 does not, nor b816`s twenty`s foot',
+  :546  and sorted(B775_KEY) == sorted(ORDER))
+  :553  case('(R427)(6)(a): the Control`s own edition`s lines stating its closed square by figures of five or more places: %d lines, %d figures by their first '
+
+### ### **CARRIED tools/b820_gate.py ; LINES 591 ; CHANGED BY THE SUBSTITUTION 25 ; HITS TO READ 56.**
