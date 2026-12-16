@@ -1,0 +1,128 @@
+b817 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b816_registry.py -> tools/b817_registry.py (2026-12-16T01:36:30Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b816 -> b817, b815 -> b816, R426 -> R427, R425 -> R426); 324 lines, 40 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b816_tool_repairs.txt AND data/b816_repairdiff_registry.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b816; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b816_registry.py
+  +++ tools/b817_registry.py
+  @@ -2,1 +2,1 @@
+  -"""tools/b816_registry.py -- b816, (R426)(4)(f), (9)(d): ONE REGISTRY BLOCK FOR EACH EDITION WRITTEN, AS b803 WROTE THEM.
+  +"""tools/b817_registry.py -- b817, (R427)(4)(f), (9)(d): ONE REGISTRY BLOCK FOR EACH EDITION WRITTEN, AS b803 WROTE THEM.
+  @@ -4,2 +4,2 @@
+  -b816 ((R426)(2)(cl)): carried from tools/b815_registry.py by tools/standing/fold.py carry (the act names' substitution, which also shifts
+  -the act names in the comments below by one act: a comment's "b816 mend" or "b815's [W9]" was written at the act before it), then set by hand
+  +b817 ((R427)(2)(cl)): carried from tools/b816_registry.py by tools/standing/fold.py carry (the act names' substitution, which also shifts
+  +the act names in the comments below by one act: a comment's "b817 mend" or "b816's [W9]" was written at the act before it), then set by hand
+  @@ -7,1 +7,1 @@
+  -and V, KEEP the keys tool's one with none set apart, the [W9] branch carried from b814 unrouted. The text below is b815's where it names
+  +and V, KEEP the keys tool's one with none set apart, the [W9] branch carried from b814 unrouted. The text below is b816's where it names
+  @@ -10,1 +10,1 @@
+  -tools/b812_registry.py under this act's name for the twenty editions ((R426)(2)(cl)), written from b812's copy at the relay's HEAD by scratch
+  +tools/b812_registry.py under this act's name for the twenty editions ((R427)(2)(cl)), written from b812's copy at the relay's HEAD by scratch
+  @@ -13,1 +13,1 @@
+  -of (R426)(6) in one form (each edition in the place of its source inside the gated repository); the keys sentence of (4)(c), with each
+  +of (R427)(6) in one form (each edition in the place of its source inside the gated repository); the keys sentence of (4)(c), with each
+  @@ -19,1 +19,1 @@
+  -          bytes a prefix of its new), read it back, and bank data/b816_registry.txt and .json (mode x)
+  +          bytes a prefix of its new), read it back, and bank data/b817_registry.txt and .json (mode x)
+  @@ -37,2 +37,2 @@
+  -import b816_worklist as K          # noqa: E402
+  -import b816_keys as KT             # noqa: E402
+  +import b817_worklist as K          # noqa: E402
+  +import b817_keys as KT             # noqa: E402
+  @@ -44,2 +44,2 @@
+  -ACT, DATE = 'b816', '2026-12-15'
+  -PARTS = (('data/b816_keys.txt', '4d7357a2becf7036'), ('data/b816_texts.txt', '0acd1cc1'))
+  +ACT, DATE = 'b817', '2026-12-15'
+  +PARTS = (('data/b817_keys.txt', '4d7357a2becf7036'), ('data/b817_texts.txt', '0acd1cc1'))
+  @@ -47,1 +47,1 @@
+  -BANK_TXT, BANK_JSON = os.path.join(D, 'b816_registry.txt'), os.path.join(D, 'b816_registry.json')
+  +BANK_TXT, BANK_JSON = os.path.join(D, 'b817_registry.txt'), os.path.join(D, 'b817_registry.json')
+  @@ -50,1 +50,1 @@
+  -# ### b816 mend, (R426)(4)(a) and (9)(c) "the registry rows of the editions written": the editions bank's papers whose verdict is EQUAL,
+  +# ### b817 mend, (R427)(4)(a) and (9)(c) "the registry rows of the editions written": the editions bank's papers whose verdict is EQUAL,
+  @@ -52,1 +52,1 @@
+  -_EJ_ALL = json.load(open(os.path.join(D, 'b816_editions.json'), encoding='utf-8'))['papers']
+  +_EJ_ALL = json.load(open(os.path.join(D, 'b817_editions.json'), encoding='utf-8'))['papers']
+  @@ -56,1 +56,1 @@
+  -# ### b816: the one row's ID taken from b815's map for the same paper (A Place to Stand d1-1, REGISTRY :83 and b815's row update at
+  +# ### b817: the one row's ID taken from b816's map for the same paper (A Place to Stand d1-1, REGISTRY :83 and b816's row update at
+  @@ -67,1 +67,1 @@
+  -GATE = ('The edition goes to the gate of `(R426)`(6) at this act; its source is the edition the gated repository holds, and the edition '
+  +GATE = ('The edition goes to the gate of `(R427)`(6) at this act; its source is the edition the gated repository holds, and the edition '
+  @@ -71,1 +71,1 @@
+  -NEW_ENTRY = ()   # ### b816: no new entry; each edition in its source's place inside
+  +NEW_ENTRY = ()   # ### b817: no new entry; each edition in its source's place inside
+  @@ -74,2 +74,2 @@
+  -# ### b816 mend, THE AUTHOR'S WORD [W9] (15:55:20Z): The Control at Discriminant -23 v1.11, its composition accepted in the place of part 2's
+  -# ### digest, written by tools/b816_keys.py accept-write (data/b816_editions_accepted.json); its one block appended after the nineteen as
+  +# ### b817 mend, THE AUTHOR'S WORD [W9] (15:55:20Z): The Control at Discriminant -23 v1.11, its composition accepted in the place of part 2's
+  +# ### digest, written by tools/b817_keys.py accept-write (data/b817_editions_accepted.json); its one block appended after the nineteen as
+  @@ -78,1 +78,1 @@
+  -AJSON = os.path.join(D, 'b816_editions_accepted.json')
+  +AJSON = os.path.join(D, 'b817_editions_accepted.json')
+  @@ -83,1 +83,1 @@
+  -    c = dict(J=0, V=0)   # ### b816: part 2's groups
+  +    c = dict(J=0, V=0)   # ### b817: part 2's groups
+  @@ -95,2 +95,2 @@
+  -    tag = '<!-- b816 (R426)(4)(e) ROW UPDATE, %s, EDITION [%d] -->' % (DATE, n)
+  -    L = [tag, '', '## Row update — %s (%s; b816, under the author\'s ruling `(R426)`(4)(e): the edition written beside its file, the copy of '
+  +    tag = '<!-- b817 (R427)(4)(e) ROW UPDATE, %s, EDITION [%d] -->' % (DATE, n)
+  +    L = [tag, '', '## Row update — %s (%s; b817, under the author\'s ruling `(R427)`(4)(e): the edition written beside its file, the copy of '
+  @@ -100,1 +100,1 @@
+  -         'relay `data/b816_editions.json`. %s' % (new, ver, GATE_NEW if n in NEW_ENTRY else GATE_CTRL if n in CTRL_ENTRY else GATE), '',
+  +         'relay `data/b817_editions.json`. %s' % (new, ver, GATE_NEW if n in NEW_ENTRY else GATE_CTRL if n in CTRL_ENTRY else GATE), '',
+  @@ -105,1 +105,1 @@
+  -         '', ekeys] + (['', tline] if tline else []) + ['', tag, '', '*Appended by b816. No row above is edited. Nothing deposits.*']
+  +         '', ekeys] + (['', tline] if tline else []) + ['', tag, '', '*Appended by b817. No row above is edited. Nothing deposits.*']
+  @@ -135,1 +135,1 @@
+  -    eds = json.load(open(os.path.join(D, 'b816_editions.json'), encoding='utf-8'))
+  +    eds = json.load(open(os.path.join(D, 'b817_editions.json'), encoding='utf-8'))
+  @@ -183,1 +183,1 @@
+  -              'the edition at part 2\'s sha256, opening %s. **By `(R426)`(4)(c):** group J the four sentences the gate of b815 printed as '
+  +              'the edition at part 2\'s sha256, opening %s. **By `(R427)`(4)(c):** group J the four sentences the gate of b816 printed as '
+  @@ -187,2 +187,2 @@
+  -              '§9.3 states it; no key touches an image line and none writes a value of a zero (relay `data/b816_keys.txt`, '
+  -              '`data/b816_editions.txt`, `data/b815_gate_read_APTS.txt`).' % (
+  +              '§9.3 states it; no key touches an image line and none writes a value of a zero (relay `data/b817_keys.txt`, '
+  +              '`data/b817_editions.txt`, `data/b816_gate_read_APTS.txt`).' % (
+  @@ -195,1 +195,1 @@
+  -                '`data/b816_editions.txt`)', '`data/b816_editions.txt`, `data/b816_editions_accepted.txt`)', 1)
+  +                '`data/b817_editions.txt`)', '`data/b817_editions.txt`, `data/b817_editions_accepted.txt`)', 1)
+  @@ -225,2 +225,2 @@
+  -    tags = ['<!-- b816 (R426)(4)(e) ROW UPDATE, %s, EDITION [%d] -->' % (DATE, r['n']) for r in recs]
+  -    foot = '*Appended by b816. No row above is edited. Nothing deposits.*'
+  +    tags = ['<!-- b817 (R427)(4)(e) ROW UPDATE, %s, EDITION [%d] -->' % (DATE, r['n']) for r in recs]
+  +    foot = '*Appended by b817. No row above is edited. Nothing deposits.*'
+  @@ -238,1 +238,1 @@
+  -    pl.insert((kl[1] if len(kl) > 1 else kl[0]) + 1, AL[kl[0]]) if kl else None   # ### b816 [W9]: one block, its keys line planted within it
+  +    pl.insert((kl[1] if len(kl) > 1 else kl[0]) + 1, AL[kl[0]]) if kl else None   # ### b817 [W9]: one block, its keys line planted within it
+  @@ -249,1 +249,1 @@
+  -    # ### b816, (2)(cl): KEEP holds fourteen files (scratch keep814.py); thirteen are their rows' files, and
+  +    # ### b817, (2)(cl): KEEP holds fourteen files (scratch keep814.py); thirteen are their rows' files, and
+  @@ -251,2 +251,2 @@
+  -    UNROWED = set()   # ### b816: the one file with no version beside the source is its row's file (read by the control below)
+  -    if ACCEPTED:   # ### b816 [W9]: the control paper's row names its v0_2 file and no file with no version (b803's note above)
+  +    UNROWED = set()   # ### b817: the one file with no version beside the source is its row's file (read by the control below)
+  +    if ACCEPTED:   # ### b817 [W9]: the control paper's row names its v0_2 file and no file with no version (b803's note above)
+  @@ -261,1 +261,1 @@
+  -    W = ['b816 -- (R426)(4)(e), (9)(c): ONE REGISTRY BLOCK FOR EACH EDITION WRITTEN, AS b803 WROTE THEM, by tools/b816_registry.py %s (%s); the '
+  +    W = ['b817 -- (R427)(4)(e), (9)(c): ONE REGISTRY BLOCK FOR EACH EDITION WRITTEN, AS b803 WROTE THEM, by tools/b817_registry.py %s (%s); the '
+  @@ -301,1 +301,1 @@
+  -    print('written REGISTRY.md in the papers` working copy ; data/b816_registry.txt ; data/b816_registry.json')
+  +    print('written REGISTRY.md in the papers` working copy ; data/b817_registry.txt ; data/b817_registry.json')
+  @@ -307,1 +307,1 @@
+  -    if argv[:1] in (['accept-dry'], ['accept-write']) and False:   # ### b816: b815's [W9] branch, carried and unrouted
+  +    if argv[:1] in (['accept-dry'], ['accept-write']) and False:   # ### b817: b816's [W9] branch, carried and unrouted
+  @@ -313,1 +313,1 @@
+  -        BANK_TXT, BANK_JSON = os.path.join(D, 'b816_registry_accepted.txt'), os.path.join(D, 'b816_registry_accepted.json')
+  +        BANK_TXT, BANK_JSON = os.path.join(D, 'b817_registry_accepted.txt'), os.path.join(D, 'b817_registry_accepted.json')
+
+### ### **CARRIED tools/b817_registry.py ; LINES 324 ; CHANGED BY THE SUBSTITUTION 40 ; REPAIR SPANS AT b816 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**

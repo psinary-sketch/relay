@@ -1,0 +1,101 @@
+b817 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b816_keys.py -> tools/b817_keys.py (2026-12-16T01:34:08Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b816 -> b817, b815 -> b816, R426 -> R427, R425 -> R426); 622 lines, 31 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b816_tool_repairs.txt AND data/b816_repairdiff_keys.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b816; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b816_keys.py
+  +++ tools/b817_keys.py
+  @@ -2,1 +2,1 @@
+  -"""tools/b816_keys.py -- b816, (R426)(4)(a) to (e): PART 2'S 6 KEYS APPLIED TO THE ONE SOURCE, THE EDITION A NEW FILE BESIDE IT.
+  +"""tools/b817_keys.py -- b817, (R427)(4)(a) to (e): PART 2'S 6 KEYS APPLIED TO THE ONE SOURCE, THE EDITION A NEW FILE BESIDE IT.
+  @@ -4,3 +4,3 @@
+  -b816 ((R426)(2)(cl)): carried from tools/b815_keys.py by tools/standing/fold.py carry (the act names' substitution, which also shifts the act
+  -names in the comments below by one act: a comment's "b816 mend" or "b815's [W9]" was written at the act before it), then set by hand: part 2
+  -of (R426) dated 2026-12-15 (data/b816_keys.txt, 5,167 bytes, sha256 4d7357a2becf7036); N_PAPERS 1, N_KEYS 6, N_VERSION 2 (A Place to Stand,
+  +b817 ((R427)(2)(cl)): carried from tools/b816_keys.py by tools/standing/fold.py carry (the act names' substitution, which also shifts the act
+  +names in the comments below by one act: a comment's "b817 mend" or "b816's [W9]" was written at the act before it), then set by hand: part 2
+  +of (R427) dated 2026-12-15 (data/b817_keys.txt, 5,167 bytes, sha256 4d7357a2becf7036); N_PAPERS 1, N_KEYS 6, N_VERSION 2 (A Place to Stand,
+  @@ -12,1 +12,1 @@
+  -it, the synthetic and planted controls, the reading of version keys in any number of parts); part 2 of (R426) takes part 2 of (R389)'s rule
+  +it, the synthetic and planted controls, the reading of version keys in any number of parts); part 2 of (R427) takes part 2 of (R389)'s rule
+  @@ -24,1 +24,1 @@
+  -           source unchanged; data/b816_editions.txt and .json
+  +           source unchanged; data/b817_editions.txt and .json
+  @@ -50,1 +50,1 @@
+  -import b816_worklist as K   # noqa: E402
+  +import b817_worklist as K   # noqa: E402
+  @@ -53,2 +53,2 @@
+  -ACT, NL, PP = 'b816', '\n', K.PP
+  -PART2, PART2_SHA, PART2_BYTES = os.path.join(D, 'b816_keys.txt'), '4d7357a2becf7036', 5167
+  +ACT, NL, PP = 'b817', '\n', K.PP
+  +PART2, PART2_SHA, PART2_BYTES = os.path.join(D, 'b817_keys.txt'), '4d7357a2becf7036', 5167
+  @@ -56,2 +56,2 @@
+  -GROUPS = dict(J=4, V=2)   # ### b816: part 2's head :7, by the ids' groups ((R426)(2)(cl): J and V)
+  -EBANK, EJSON = os.path.join(D, 'b816_editions.txt'), os.path.join(D, 'b816_editions.json')
+  +GROUPS = dict(J=4, V=2)   # ### b817: part 2's head :7, by the ids' groups ((R427)(2)(cl): J and V)
+  +EBANK, EJSON = os.path.join(D, 'b817_editions.txt'), os.path.join(D, 'b817_editions.json')
+  @@ -60,2 +60,2 @@
+  -# ### (R426)(4): part 2's order (its edition lines and its heads)
+  -ORDER = ('day1/A_Place_to_Stand_v7_11.md',)   # ### b816: part 2's one source, data/b816_keys.txt :8
+  +# ### (R427)(4): part 2's order (its edition lines and its heads)
+  +ORDER = ('day1/A_Place_to_Stand_v7_11.md',)   # ### b817: part 2's one source, data/b817_keys.txt :8
+  @@ -63,1 +63,1 @@
+  -RETURNED = {}   # ### b816: no key is returned but under (4)(b)
+  +RETURNED = {}   # ### b817: no key is returned but under (4)(b)
+  @@ -65,1 +65,1 @@
+  -# ### b816: the one beside A Place to Stand, of b815's four
+  +# ### b817: the one beside A Place to Stand, of b816's four
+  @@ -67,1 +67,1 @@
+  -STOPPABLE = ('REPLACE-PART',)   # ### (R426)(2)(cl): the one kind used here; a synthetic row of it that fails stops the keys
+  +STOPPABLE = ('REPLACE-PART',)   # ### (R427)(2)(cl): the one kind used here; a synthetic row of it that fails stops the keys
+  @@ -106,1 +106,1 @@
+  -    import b816_address_scan as SC
+  +    import b817_address_scan as SC
+  @@ -343,1 +343,1 @@
+  -        # ### part 2 of (R426) labels A Place to Stand's two "version, at the head" and "version, at the foot" (PS-V1, PS-V2)
+  +        # ### part 2 of (R427) labels A Place to Stand's two "version, at the head" and "version, at the foot" (PS-V1, PS-V2)
+  @@ -364,1 +364,1 @@
+  -        ks[1]['anchor'] = ks[1]['anchor'] + ' b816 planted'
+  +        ks[1]['anchor'] = ks[1]['anchor'] + ' b817 planted'
+  @@ -370,2 +370,2 @@
+  -    gc = dict((g, sum(1 for k in keys if re.search(r'-%s\d' % g, k['id']))) for g in 'JV')   # ### part 2's groups by the keys' ids (b816: J, V)
+  -    # ### b816 mend: the first form, -<G>\d+$, read 359 of group R (dry 15:21:03Z); part 2's ids WS-R0a, WS-R0b, WS-R0c carry a letter after
+  +    gc = dict((g, sum(1 for k in keys if re.search(r'-%s\d' % g, k['id']))) for g in 'JV')   # ### part 2's groups by the keys' ids (b817: J, V)
+  +    # ### b817 mend: the first form, -<G>\d+$, read 359 of group R (dry 15:21:03Z); part 2's ids WS-R0a, WS-R0b, WS-R0c carry a letter after
+  @@ -421,1 +421,1 @@
+  -    # ### b816 mend, (R426)(4)(a), "one row a paper. They agree: the edition is written. They differ: nothing is written for that paper, and
+  +    # ### b817 mend, (R427)(4)(a), "one row a paper. They agree: the edition is written. They differ: nothing is written for that paper, and
+  @@ -427,1 +427,1 @@
+  -    W = ['%s -- (R426)(4)(a) TO (e): PART 2`S KEYS APPLIED, READ %s by tools/b816_keys.py %s; the papers` repository at HEAD %s' % (
+  +    W = ['%s -- (R427)(4)(a) TO (e): PART 2`S KEYS APPLIED, READ %s by tools/b817_keys.py %s; the papers` repository at HEAD %s' % (
+  @@ -431,1 +431,1 @@
+  -        '### THE READING: b776`s reading %d carried (its lineage at tools/b776_keys.py), tools/b779_keys.py`s; part 2 of (R426) uses REPLACE-PART alone, '
+  +        '### THE READING: b776`s reading %d carried (its lineage at tools/b776_keys.py), tools/b779_keys.py`s; part 2 of (R427) uses REPLACE-PART alone, '
+  @@ -506,1 +506,1 @@
+  -    print('written the editions in the papers` repository; data/b816_editions.txt and .json')
+  +    print('written the editions in the papers` repository; data/b817_editions.txt and .json')
+  @@ -510,3 +510,3 @@
+  -# ### b816: WHAT FOLLOWS IS b815'S ACCEPTANCE BRANCH, CARRIED BY THE SUBSTITUTION AND NOT USED AT THIS ACT; no mode routes to it (main below),
+  -# ### and the names in it read b815 where they say b816 (the word is b815's [W9] at data/b815_author_words.txt). Its text as b815 wrote it:
+  -# ### b815 mend, THE AUTHOR'S WORD [W9] (15:55:20Z, data/b815_author_words.txt): "The composition the keys tool made of The Control at
+  +# ### b817: WHAT FOLLOWS IS b816'S ACCEPTANCE BRANCH, CARRIED BY THE SUBSTITUTION AND NOT USED AT THIS ACT; no mode routes to it (main below),
+  +# ### and the names in it read b816 where they say b817 (the word is b816's [W9] at data/b816_author_words.txt). Its text as b816 wrote it:
+  +# ### b816 mend, THE AUTHOR'S WORD [W9] (15:55:20Z, data/b816_author_words.txt): "The composition the keys tool made of The Control at
+  @@ -517,1 +517,1 @@
+  -ABANK, AJSON = os.path.join(D, 'b816_editions_accepted.txt'), os.path.join(D, 'b816_editions_accepted.json')
+  +ABANK, AJSON = os.path.join(D, 'b817_editions_accepted.txt'), os.path.join(D, 'b817_editions_accepted.json')
+  @@ -560,1 +560,1 @@
+  -         'v1.11 IN THE PLACE OF PART 2`S DIGEST, read %s by tools/b816_keys.py %s; the papers` repository at HEAD %s' % (ACT, t0, mode, pp_head[:8]), '',
+  +         'v1.11 IN THE PLACE OF PART 2`S DIGEST, read %s by tools/b817_keys.py %s; the papers` repository at HEAD %s' % (ACT, t0, mode, pp_head[:8]), '',
+  @@ -600,1 +600,1 @@
+  -    print('written %s in the papers` repository; data/b816_editions_accepted.txt and .json' % e['new'])
+  +    print('written %s in the papers` repository; data/b817_editions_accepted.txt and .json' % e['new'])
+
+### ### **CARRIED tools/b817_keys.py ; LINES 622 ; CHANGED BY THE SUBSTITUTION 31 ; REPAIR SPANS AT b816 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**
