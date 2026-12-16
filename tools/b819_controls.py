@@ -161,7 +161,7 @@ def dispatch_refusal(k, item, n, rows, read, dk, now=None, restore=None, names=N
         return 'dispatch %d rowed already' % n
     if n != 1 + len(disp):
         return 'dispatch %d is not the next in the series (%d rowed)' % (n, len(disp))
-    why = course_refusal(parts[0], n, rows)
+    why = course_refusal(item, n, rows)   # ### b819 mend: the whole item, so a joined item of both courses is refused (control run 1, 36 of 37)
     if why:
         return why
     if (k in NAMES_KERNELS) != bool(names):
