@@ -1,0 +1,86 @@
+b817 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b816_errata.py -> tools/b817_errata.py (2026-12-16T02:32:25Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b816 -> b817, b815 -> b816, R426 -> R427, R425 -> R426); 187 lines, 27 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b816_tool_repairs.txt AND data/b816_repairdiff_errata.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b816; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b816_errata.py
+  +++ tools/b817_errata.py
+  @@ -2,2 +2,2 @@
+  -"""tools/b816_errata.py -- b816, (R426)(9)(b) AND (c): ONE DATED LINE, FOR THE EDITION A PLACE TO STAND v7.12, APPENDED TO ERRATA.md; NO ENTRY.
+  -From tools/b815_errata.py, carried by tools/standing/fold.py carry and set by hand for this act ((R426)(2)(cl)): its dated line's form and
+  +"""tools/b817_errata.py -- b817, (R427)(9)(b) AND (c): ONE DATED LINE, FOR THE EDITION A PLACE TO STAND v7.12, APPENDED TO ERRATA.md; NO ENTRY.
+  +From tools/b816_errata.py, carried by tools/standing/fold.py carry and set by hand for this act ((R427)(2)(cl)): its dated line's form and
+  @@ -9,1 +9,1 @@
+  -THE DATED LINE, in the form of ERRATA :1611 (A Place to Stand v7.11, b815): the deposited edition v5.10.2, the line of the paper's own section
+  +THE DATED LINE, in the form of ERRATA :1611 (A Place to Stand v7.11, b816): the deposited edition v5.10.2, the line of the paper's own section
+  @@ -11,1 +11,1 @@
+  -(d1-1, :83); then the sentence of what the edition changes, by its keys as part 2's head and (R426)(4)(c) name them, and "No entry is filed by
+  +(d1-1, :83); then the sentence of what the edition changes, by its keys as part 2's head and (R427)(4)(c) name them, and "No entry is filed by
+  @@ -13,1 +13,1 @@
+  -errread816.py (masked by (15) whole). The date is the act's, 2026-12-15 (data/b816_misses.txt, step zero, the second reading).
+  +errread816.py (masked by (15) whole). The date is the act's, 2026-12-15 (data/b817_misses.txt, step zero, the second reading).
+  @@ -15,1 +15,1 @@
+  -  python -X utf8 -I -u tools/b816_errata.py dry|write    write: ERRATA.md in the papers' repository; data/b816_errata.txt and .json
+  +  python -X utf8 -I -u tools/b817_errata.py dry|write    write: ERRATA.md in the papers' repository; data/b817_errata.txt and .json
+  @@ -35,3 +35,3 @@
+  -import b816_worklist as K   # noqa: E402
+  -import b816_keys as KT      # noqa: E402
+  -import b816_gate as GT      # noqa: E402
+  +import b817_worklist as K   # noqa: E402
+  +import b817_keys as KT      # noqa: E402
+  +import b817_gate as GT      # noqa: E402
+  @@ -44,1 +44,1 @@
+  -ED1 = '2d9f93c6'   # ### the papers' commit of the edition v7.12 (data/b816_steps.json, step 7)
+  +ED1 = '2d9f93c6'   # ### the papers' commit of the edition v7.12 (data/b817_steps.json, step 7)
+  @@ -46,1 +46,1 @@
+  -    'APTS': ('The edition re-cuts the four sentences that b815\'s gate printed as calling the seven classes, or the constraints they are, '
+  +    'APTS': ('The edition re-cuts the four sentences that b816\'s gate printed as calling the seven classes, or the constraints they are, '
+  @@ -51,2 +51,2 @@
+  -             '(PS-J4). Its gate printed no item (relay `data/b816_gate_read_APTS.txt`); its text is otherwise as it stood in v7.11, its version '
+  -             'lines apart. Its deposited edition is read for the word by the navigator before an entry on it is drafted, as `(R426)`(7) leaves it.'),
+  +             '(PS-J4). Its gate printed no item (relay `data/b817_gate_read_APTS.txt`); its text is otherwise as it stood in v7.11, its version '
+  +             'lines apart. Its deposited edition is read for the word by the navigator before an entry on it is drafted, as `(R427)`(7) leaves it.'),
+  @@ -76,1 +76,1 @@
+  -    """the heading's capitals; xi and xi(s) kept in small letters (b815's mend)"""
+  +    """the heading's capitals; xi and xi(s) kept in small letters (b816's mend)"""
+  @@ -84,2 +84,2 @@
+  -    h = '**Dated line (%s, b816, `(R426)`(9)(b)) — %s %s: ITS DEPOSITED EDITION IS %s.**' % (DATE, upper(title), v, dep)
+  -    body = ('%s %s (`%s`, the papers\' %s) is written by part 2\'s keys of `(R426)`; its deposited edition is %s, %s, the one its own '
+  +    h = '**Dated line (%s, b817, `(R427)`(9)(b)) — %s %s: ITS DEPOSITED EDITION IS %s.**' % (DATE, upper(title), v, dep)
+  +    body = ('%s %s (`%s`, the papers\' %s) is written by part 2\'s keys of `(R427)`; its deposited edition is %s, %s, the one its own '
+  @@ -104,6 +104,6 @@
+  -    ACT_RX = re.compile(r'\bb816\b')
+  -    case(not ACT_RX.search(ers) and bool(ACT_RX.search('(2026-12-15, b816, `(R426)`(9)(b))')) and not ACT_RX.search('`2b234fcdb816750d`'),
+  -         'ERRATA.md holds no line of b816 (the name read as a word: %d substring hit(s)) ; PLANTED: a dated line of b816 is found, a hash '
+  -         'holding the letters passes' % ers.count('b816'))
+  -    case(EL[1610].startswith('**Dated line (2026-12-15, b815, `(R425)`(9)(b)) — A PLACE TO STAND v7.11: ITS DEPOSITED EDITION IS v5.10.2.**')
+  -         and EL[1622].startswith('**Dated line (2026-12-15, b815, `(R425)`(9)(b)) — INVARIANCE BARRIERS v2.8: NO DEPOSITED EDITION.**'),
+  +    ACT_RX = re.compile(r'\bb817\b')
+  +    case(not ACT_RX.search(ers) and bool(ACT_RX.search('(2026-12-15, b817, `(R427)`(9)(b))')) and not ACT_RX.search('`2b234fcdb817750d`'),
+  +         'ERRATA.md holds no line of b817 (the name read as a word: %d substring hit(s)) ; PLANTED: a dated line of b817 is found, a hash '
+  +         'holding the letters passes' % ers.count('b817'))
+  +    case(EL[1610].startswith('**Dated line (2026-12-15, b816, `(R426)`(9)(b)) — A PLACE TO STAND v7.11: ITS DEPOSITED EDITION IS v5.10.2.**')
+  +         and EL[1622].startswith('**Dated line (2026-12-15, b816, `(R426)`(9)(b)) — INVARIANCE BARRIERS v2.8: NO DEPOSITED EDITION.**'),
+  @@ -147,1 +147,1 @@
+  -    print('b816 -- (R426)(9)(b): THE DATED LINE OF ERRATA, %s (%s)' % (mode, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  +    print('b817 -- (R427)(9)(b): THE DATED LINE OF ERRATA, %s (%s)' % (mode, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  @@ -169,1 +169,1 @@
+  -    bank = ['b816 -- (R426)(9)(b), (c): THE ONE DATED LINE APPENDED TO ERRATA.md BY tools/b816_errata.py write, NO ENTRY FILED (%s)' % stamp, '',
+  +    bank = ['b817 -- (R427)(9)(b), (c): THE ONE DATED LINE APPENDED TO ERRATA.md BY tools/b817_errata.py write, NO ENTRY FILED (%s)' % stamp, '',
+  @@ -175,1 +175,1 @@
+  -    with io.open(os.path.join(RELAY, 'data', 'b816_errata.txt'), 'x', encoding='utf-8', newline='\n') as f:
+  +    with io.open(os.path.join(RELAY, 'data', 'b817_errata.txt'), 'x', encoding='utf-8', newline='\n') as f:
+  @@ -177,2 +177,2 @@
+  -    with io.open(os.path.join(RELAY, 'data', 'b816_errata.json'), 'x', encoding='utf-8', newline='\n') as f:
+  -        json.dump(dict(act='b816', rows=rows, before=sha(er), after=sha(new), read_back=eq), f, indent=1)
+  +    with io.open(os.path.join(RELAY, 'data', 'b817_errata.json'), 'x', encoding='utf-8', newline='\n') as f:
+  +        json.dump(dict(act='b817', rows=rows, before=sha(er), after=sha(new), read_back=eq), f, indent=1)
+
+### ### **CARRIED tools/b817_errata.py ; LINES 187 ; CHANGED BY THE SUBSTITUTION 27 ; REPAIR SPANS AT b816 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**

@@ -1,0 +1,100 @@
+b817 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b816_ledgerlines.py -> tools/b817_ledgerlines.py (2026-12-16T02:33:39Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b816 -> b817, b815 -> b816, R426 -> R427, R425 -> R426); 191 lines, 34 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b816_tool_repairs.txt AND data/b816_repairdiff_ledgerlines.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b816; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b816_ledgerlines.py
+  +++ tools/b817_ledgerlines.py
+  @@ -2,2 +2,2 @@
+  -"""tools/b816_ledgerlines.py -- b816, (R426)(9)(a): THE LEDGER LINE [L1] OF BLOCK [L], APPENDED TO OPEN_TRAILS.md.
+  -From tools/b815_ledgerlines.py, its form kept, under this act's name ((R426)(2)(cl)); written by the Write tool and committed before its run.
+  +"""tools/b817_ledgerlines.py -- b817, (R427)(9)(a): THE LEDGER LINE [L1] OF BLOCK [L], APPENDED TO OPEN_TRAILS.md.
+  +From tools/b816_ledgerlines.py, its form kept, under this act's name ((R427)(2)(cl)); written by the Write tool and committed before its run.
+  @@ -5,1 +5,1 @@
+  -CHANGED FROM b815's: (a) the texts bank is data/b816_texts.txt, its line [L1] at :7. (b) (9)(a) says the line's "figures and
+  +CHANGED FROM b816's: (a) the texts bank is data/b817_texts.txt, its line [L1] at :7. (b) (9)(a) says the line's "figures and
+  @@ -9,1 +9,1 @@
+  -repository at c018ce0f. (c) The line names (R426) in its words; the suffix is kept for a line that does not. (d) The sources of the
+  +repository at c018ce0f. (c) The line names (R427) in its words; the suffix is kept for a line that does not. (d) The sources of the
+  @@ -14,1 +14,1 @@
+  -  python -X utf8 -I -u tools/b816_ledgerlines.py dry|write    write: OPEN_TRAILS.md in the papers' repository; data/b816_ledgerlines.txt
+  +  python -X utf8 -I -u tools/b817_ledgerlines.py dry|write    write: OPEN_TRAILS.md in the papers' repository; data/b817_ledgerlines.txt
+  @@ -35,3 +35,3 @@
+  -import b816_worklist as K   # noqa: E402
+  -import b816_keys as KT      # noqa: E402
+  -import b816_gate as GT      # noqa: E402
+  +import b817_worklist as K   # noqa: E402
+  +import b817_keys as KT      # noqa: E402
+  +import b817_gate as GT      # noqa: E402
+  @@ -41,1 +41,1 @@
+  -TEXTS = os.path.join(RELAY, 'data', 'b816_texts.txt')
+  +TEXTS = os.path.join(RELAY, 'data', 'b817_texts.txt')
+  @@ -44,1 +44,1 @@
+  -SUFFIX = ' Entered at b816 under `(R426)`(9).'
+  +SUFFIX = ' Entered at b817 under `(R427)`(9).'
+  @@ -53,8 +53,8 @@
+  -    'data/b816_gate_read_APTS.txt': ('## THE ITEMS: 0', 1),
+  -    'data/b816_safe.txt': ('APTS ENTERED IN PLACE OF ITS EARLIER EDITION, THE MAPS REBUILT WHOLE, THE REMOTE`S MAIN READ BACK EQUAL, 20 PAPERS INSIDE, THE REPOSITORY PRIVATE.', 1),
+  -    'data/b816_editions.txt': ('### ### **EDITIONS WRITTEN 1 OF 1, EACH A NEW FILE BESIDE ITS SOURCE ; READ BACK EQUAL 1 ; SOURCES UNCHANGED 1.**', 1),
+  -    'data/b816_editions.txt#keys': ('KEYS 6 IN 1 PAPERS (GROUP J 4 ; VERSION 2) ; APPLIED 6 ; RETURNED UNDER (4)(b) 0', 1),
+  -    'data/b816_editions.txt#equal': ('EDITIONS EQUAL TO PART 2 1, COMPOSED UNDER (4)(d) 0', 1),
+  -    'data/b816_editions.txt#synthetic': ('SYNTHETIC: REPLACE-PART across lines', 1),
+  -    'data/b816_repin.txt': ('ROWS 67 ; DISPOSITIONS 91: SAME 91, MOVED 0, STATEMENT DIFFERS 0, GONE 0, UNREAD 0', 1),
+  -    'data/b816_builder_check.txt': ('THE ONE EDITION REFUSED 0, THE ACT GOES ON', 1),
+  +    'data/b817_gate_read_APTS.txt': ('## THE ITEMS: 0', 1),
+  +    'data/b817_safe.txt': ('APTS ENTERED IN PLACE OF ITS EARLIER EDITION, THE MAPS REBUILT WHOLE, THE REMOTE`S MAIN READ BACK EQUAL, 20 PAPERS INSIDE, THE REPOSITORY PRIVATE.', 1),
+  +    'data/b817_editions.txt': ('### ### **EDITIONS WRITTEN 1 OF 1, EACH A NEW FILE BESIDE ITS SOURCE ; READ BACK EQUAL 1 ; SOURCES UNCHANGED 1.**', 1),
+  +    'data/b817_editions.txt#keys': ('KEYS 6 IN 1 PAPERS (GROUP J 4 ; VERSION 2) ; APPLIED 6 ; RETURNED UNDER (4)(b) 0', 1),
+  +    'data/b817_editions.txt#equal': ('EDITIONS EQUAL TO PART 2 1, COMPOSED UNDER (4)(d) 0', 1),
+  +    'data/b817_editions.txt#synthetic': ('SYNTHETIC: REPLACE-PART across lines', 1),
+  +    'data/b817_repin.txt': ('ROWS 67 ; DISPOSITIONS 91: SAME 91, MOVED 0, STATEMENT DIFFERS 0, GONE 0, UNREAD 0', 1),
+  +    'data/b817_builder_check.txt': ('THE ONE EDITION REFUSED 0, THE ACT GOES ON', 1),
+  @@ -63,7 +63,7 @@
+  -    'L1': (" THE SEAT'S FIGURES FROM THE BANKS at b816: the 6 keys of part 2 applied in the one paper (group J 4, the version keys 2), none "
+  -           "returned, the composition equal to part 2's digest, the synthetic rows of (R426)(2)(cl) as wanted (relay `data/b816_editions.txt`); "
+  -           "the re-pin reader found each of the 91 citations of 67 rows the same at the tags they cite (relay `data/b816_repin.txt`), and the "
+  -           "map's builder in its check mode refused no row (relay `data/b816_builder_check.txt`). The gate read of A Place to Stand v7.12 printed "
+  -           "no item, the read by hand of (R426)(6)(b) among its reads: the four sentences of group J each read in its paragraph, and every "
+  -           "sentence saying the word set beside the list of b815's gate read (relay `data/b816_gate_read_APTS.txt`); it entered without a "
+  -           "question in the place of v7.11, and the twenty stand inside the gated repository at its %s (relay `data/b816_safe.txt`). No edition "
+  +    'L1': (" THE SEAT'S FIGURES FROM THE BANKS at b817: the 6 keys of part 2 applied in the one paper (group J 4, the version keys 2), none "
+  +           "returned, the composition equal to part 2's digest, the synthetic rows of (R427)(2)(cl) as wanted (relay `data/b817_editions.txt`); "
+  +           "the re-pin reader found each of the 91 citations of 67 rows the same at the tags they cite (relay `data/b817_repin.txt`), and the "
+  +           "map's builder in its check mode refused no row (relay `data/b817_builder_check.txt`). The gate read of A Place to Stand v7.12 printed "
+  +           "no item, the read by hand of (R427)(6)(b) among its reads: the four sentences of group J each read in its paragraph, and every "
+  +           "sentence saying the word set beside the list of b816's gate read (relay `data/b817_gate_read_APTS.txt`); it entered without a "
+  +           "question in the place of v7.11, and the twenty stand inside the gated repository at its %s (relay `data/b817_safe.txt`). No edition "
+  @@ -91,1 +91,1 @@
+  -        if '(R426)' not in p:
+  +        if '(R427)' not in p:
+  @@ -93,1 +93,1 @@
+  -        out.append((k, p + ' (relay `data/b816_texts.txt` :%d)' % AT[k]))
+  +        out.append((k, p + ' (relay `data/b817_texts.txt` :%d)' % AT[k]))
+  @@ -108,2 +108,2 @@
+  -    case(all('b816' in p and '(R426)' in p for _k, p in paras), 'the paragraph names b816 and (R426)')
+  -    case(all(SUFFIX not in D[k] for k in D), 'it does not take the suffix, naming (R426) in its own words')
+  +    case(all('b817' in p and '(R427)' in p for _k, p in paras), 'the paragraph names b817 and (R427)')
+  +    case(all(SUFFIX not in D[k] for k in D), 'it does not take the suffix, naming (R427) in its own words')
+  @@ -147,1 +147,1 @@
+  -    print('b816 -- (R426)(9)(a): THE LEDGER LINE FOR OPEN_TRAILS.md, %s (%s)' % (mode, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  +    print('b817 -- (R427)(9)(a): THE LEDGER LINE FOR OPEN_TRAILS.md, %s (%s)' % (mode, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  @@ -173,1 +173,1 @@
+  -    bank = ['b816 -- (R426)(9)(a): THE LEDGER LINE [L1] APPENDED TO OPEN_TRAILS.md BY tools/b816_ledgerlines.py write (%s)' % stamp, '',
+  +    bank = ['b817 -- (R427)(9)(a): THE LEDGER LINE [L1] APPENDED TO OPEN_TRAILS.md BY tools/b817_ledgerlines.py write (%s)' % stamp, '',
+  @@ -179,1 +179,1 @@
+  -    with io.open(os.path.join(RELAY, 'data', 'b816_ledgerlines.txt'), 'x', encoding='utf-8', newline='\n') as f:
+  +    with io.open(os.path.join(RELAY, 'data', 'b817_ledgerlines.txt'), 'x', encoding='utf-8', newline='\n') as f:
+  @@ -181,2 +181,2 @@
+  -    with io.open(os.path.join(RELAY, 'data', 'b816_ledgerlines.json'), 'x', encoding='utf-8', newline='\n') as f:
+  -        json.dump(dict(act='b816', rows=rows, before=sha(ot), after=sha(new), read_back=eq), f, indent=1)
+  +    with io.open(os.path.join(RELAY, 'data', 'b817_ledgerlines.json'), 'x', encoding='utf-8', newline='\n') as f:
+  +        json.dump(dict(act='b817', rows=rows, before=sha(ot), after=sha(new), read_back=eq), f, indent=1)
+
+### ### **CARRIED tools/b817_ledgerlines.py ; LINES 191 ; CHANGED BY THE SUBSTITUTION 34 ; REPAIR SPANS AT b816 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**
