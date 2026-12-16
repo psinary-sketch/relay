@@ -339,7 +339,7 @@ def closing(mode):
     dated = [r for r in erj['rows'] if r['item'].startswith('dated')]
     entries = [r for r in erj['rows'] if r['item'].startswith('entry')]
     filed = [r for r in entries if r.get('filed') in (True, 'True')]
-    run_h = C.hours(OPENING, now) - (wait + qwait) / 3600.0
+    run_h = C.hours(OPENING, now) - wait / 3600.0   # ### the root's wait apart alone; (6)(e)'s counted inside the ceiling by (3)(a) (mended forward after the first dry)
     run_to_q = C.hours(OPENING, ask) if ask else C.hours(OPENING, now)
     last_gate = max(x for x in gb.values() if x) if any(gb.values()) else None
     scripts_ok = len(sc_rows) == 4 and all(r[7] == 'EQUAL' and r[8].startswith('NO HIT') for r in sc_rows)
@@ -411,8 +411,8 @@ def closing(mode):
          'data/b820_texts.txt) ; the keys dated 2026-12-16, the act`s date, 50,731 bytes, 1fb386993875773f (data/b820_keys.txt) ; the dating of 2026-12-17 (6f63a0ee75536631) not banked.',
          '### The opening row relay a9f2c7a8 at %s ; the ceiling 6 h by (3)(a), to %s, the root`s wait apart ; the copy before the keys` dry run ; the last gate begun by %s ; '
          'the close priced to begin by %s ;' % (OPENING, CEILING_END, LAST_GATE_BY[11:], CLOSE_BY[11:]),
-         '### this page at %s, hour %.2f of the clock, %.2f with the waits set apart (the root`s, and (6)(e)`s counted inside the ceiling by (3)(a) and set apart here alone).' % (
-             now, C.hours(OPENING, now), C.hours(OPENING, now) - wait / 3600.0),
+         '### this page at %s, hour %.2f of the clock, %.2f with the root`s wait set apart (the wait of (6)(e) counted inside the ceiling by (3)(a)).' % (
+             now, C.hours(OPENING, now), run_h),
          '### THE HOURS ((3)(a), (10)): run to the root`s question %.2f ; PAUSED 0.00 (no pause asked) ; step zero whole at %s (hour %.2f) ; the copy of (7) at %s (hour %.2f) ; '
          'the editions committed at %s (hour %.2f) and pushed at %s ; the gates begun at %s to %s (hours %.2f to %.2f) ; the lines of (9) at %s (hour %.2f) ; the close begun at %s (hour %.2f), '
          'the commit that added the close tool, before any run of it ; the close`s hour %s.' % (
@@ -516,7 +516,7 @@ def closing(mode):
           '  the act root: ' + act_root(), '',
           '### ### **b820 CLOSED AS A RECORD CLOSE: SCRIPTS %d COPIED ; EDITIONS %d OF 20 BY 74 KEYS, AT PART 2`S DIGESTS ; RE-PIN SAME AT EVERY ROW ; CHECK (5)(b) REFUSED 0 ; '
           'THE READER`S SCAN HITS %s ; THE GATES READ, ITEMS %d IN %d PAPERS ; ENTERED %d OF 20, %d WITHOUT A QUESTION AND %d ON THE ANSWER OF (6)(e), CARRIED %d ; LEDGER LINES %d ; '
-          'ERRATA DATED LINES %d, ENTRIES FILED %d OF 9 ; QUESTIONS BUT THE ROOT`S %d ; THE PAGE AT HOUR %.2f OF 6 WITH THE WAITS APART.**' % (
+          'ERRATA DATED LINES %d, ENTRIES FILED %d OF 9 ; QUESTIONS BUT THE ROOT`S %d ; THE PAGE AT HOUR %.2f OF 6 WITH THE ROOT`S WAIT APART.**' % (
               sum(1 for r in sc_rows if r[7] == 'EQUAL'), written, rs_hits, n_items, len(with_items), len(en), sum(1 for k in en if k not in QE),
               sum(1 for k in QE if k in en), carried, len(llj['rows']), len(dated), len(filed), nq, run_h)]
     text = NL.join(G) + NL
