@@ -105,7 +105,7 @@ DEFAULTS = (
     ('the papers` captures', 'staged after a masked read', 'USED: each push capture read masked straight after its push, before it was staged'),
     ('over the ceiling', 'the order of (3)(c)', None),
     ('a stop of any kind', '(2)(ae), no question', 'USED in kind: the word given again at 14:47:30Z, 15:02:52Z and 15:37:25Z, each read as continuing the open act, no step run again ; no stop'),
-    ('a doubt the composer cannot carry', 'the clause as written, the doubt an event', 'USED: the card`s ritual NOT CLEAR at step zero and once after :56300, each entered as an event, the act going on'),
+    ('a doubt the composer cannot carry', 'the clause as written, the doubt an event', 'USED: the card`s ritual NOT CLEAR at step zero and after :55011 and :56300, each entered as an event, the act going on (events (6), (38), (43))'),
     ('a refusal of the close', '(R396)(2)(g)', 'NOT USED'),
     ('a NOT CLEAR naming [U3] alone', 'the record close`s words, an event, no question', 'NOT USED: no NOT CLEAR named [U3]'),
     ('the answer of (6)(e) not come', '(6)(f)', None),
@@ -407,7 +407,7 @@ def closing(mode):
         ('(R396)(2)(g)', 'THE DEFAULT AT A REFUSAL OF THE CLOSE', 'NOT USED: no tool of the close refused to this page'),
         ('(R396)(2)(h)', 'THE HOST`S RESTART FLAG', 'USED at every commit and route: read by the one-call tool at each commit, none set'),
         ('(R397)(2)(l)', 'THE PAPERS` COMMITS', 'USED: papers %s, each pushed and read back ; the step rows committed before each push' % ', '.join(pp_commits)),
-        ('(R397)(2)(m)', 'THE CHAIN READ FIRST AFTER A SUMMARY', 'KEPT at :50744, :51475, :52174, :53191, :54088, :55011 and :56300 ; writes lost 0 at each'),
+        ('(R397)(2)(m)', 'THE CHAIN READ FIRST AFTER A SUMMARY', 'KEPT at :50744, :51475, :52174, :53191, :54088, :55011, :56300 and :57150 ; writes lost 0 at each'),
         ('(R399)(2)(p)', 'THE AMENDMENT ROWS FIRST', 'USED at step 2 (relay 48fe42d2), straight after the opening row'),
         ('(R399)(2)(r)', 'PROBE OUTPUT OUT OF THE TRACKED TREE', 'USED: as (R396)(2)(d) above'),
         ('(R399)(2)(s)', 'THE CHAIN READ FIRST, THE OPENING LINE OF THE PROGRESS NOTE', 'as (R397)(2)(m) above ; no memory note read or written before the chain read'),
@@ -432,8 +432,8 @@ def closing(mode):
         ('(R431)(2)(db)', 'THE PARTS BY (2)(af)', 'USED: the editions at papers c8f08c35 and 78692261, pushed at %s ; the three checks banked and pushed ; each gate read banked and pushed before the next ; '
          'each entry read back at the gated remote (%d captures DONE), its banks committed, its step row written and the relay pushed before the next ; the lines of (9) at papers 058e610b, '
          'pushed and read back ; relay captures DONE %d' % (ppcap[0][11:] if ppcap else 'NONE', len(sfcap), len(rlcap))),
-        ('(R431)(2)(dc)', 'THE REPEATS RESTATED', 'USED in the restatement at step zero and after each summary ; met again in kind: a restatement out of its form (defect (a) and after :56300), '
-         'a check typed before its subject was read (defects (b), (e)), a second git write in one message refused by the hook ; no pushed bank edited in place'),
+        ('(R431)(2)(dc)', 'THE REPEATS RESTATED', 'USED in the restatement at step zero and after each summary ; met again in kind: a restatement out of its form (defects (a), (f)), '
+         'a check typed before its subject was read (defects (b), (e)), a second git write in one message refused by the hook (defect (g)), a push before its step row refused by the tool (defect (h)) ; no pushed bank edited in place'),
     )
     G = ['%s -- THE CLOSING PAGE, A RECORD CLOSE ((R431)(2), (R390)(2)), THE ONE CLOSING PAGE OF THE ACT (%s ; tools/b821_close.py closing)' % (ACT, now), '',
          '### The ruling (R431), delivered as three files: the ruling with its ferry and its texts, 54,733 bytes, sha256 688545f1e79030db (data/b821_ferry.txt ; its texts '
