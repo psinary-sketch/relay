@@ -301,6 +301,8 @@ def sec_head():
     mp = (git(GD, 'show', 'HEAD:MAP_OF_LEAN.md') or '').split(NL)
     mrow = [(i, l) for i, l in enumerate(mp, 1) if NAME.split('.')[-1] in l and 'grh' in l.lower()]
     tag_eq = bool(pk) and pk.startswith(c8)
+    # ### b819 mend: the row reads "(BALANCE_AND_POSITIVITY_v1_0_7.md :140), T1 |" (data/b818_print_rows.txt :30, read), not "| T1 |"
+    t1ok = len(rows8) >= 30 and NAME in rows8[30 - 1] and '), T1 |' in rows8[30 - 1] and rows8[30 - 1].rstrip().endswith('| WAITS')
     reads = [
         ('THE TAG AT THE REMOTE (one ls-remote): %s peeled %s ; main %s ; the commit the map cites %s (data/b818_print_list.json, the gated map`s row %s)' % (
             TAGS['HEAD'], (pk or 'ABSENT')[:8], (refs.get('refs/heads/main') or '-')[:8], c8,
@@ -308,11 +310,11 @@ def sec_head():
         ('THE LAKEFILE AT THE TAG`S COMMIT: lakefile.lean, its libraries %s, its globs %s ; a root file %s.lean at the commit: %s' % (
             libs, [g.strip() for g in globs], FOLDER, 'PRESENT' if root is not None else 'NONE'), libs == [FOLDER] and root is None and any('submodules' in g for g in globs)),
         ('THE LINE OF THE WORKFLOW AT main THAT WRITES THE IMPORTS: %s' % ('; '.join(':%d %s' % x for x in imp) or 'NOT FOUND'), len(imp) == 1),
-        ('b818`S RUN %s: %s ; %s' % (B818_RUN, mask(b8[58 - 1].strip())[:240] if len(b8) >= 58 else 'NOT READ', b8[60 - 1].strip()[:120] if len(b8) >= 60 else 'NOT READ'),
+        ('b818`S RUN %s: %s ; %s' % (B818_RUN, mask(b8[58 - 1].strip())[:600] if len(b8) >= 58 else 'NOT READ', b8[60 - 1].strip()[:120] if len(b8) >= 60 else 'NOT READ'),
          len(b8) >= 60 and 'object file' in b8[58 - 1] and 'of module %s does not exist' % FOLDER in b8[58 - 1] and b8[60 - 1].strip().startswith(NAME + ': NOT PRINTED')),
         ('THE NAME: declared at %s :%d at the tag (b818`s list) ; in print_targets.txt at the tag at %s ; cited by the row T1 of Balance and Positivity (data/b818_print_rows.txt :30: %s)' % (
-            path, line, ', '.join(':%d' % i for i in ptl) or 'NOT FOUND', 'WAITS' if len(rows8) >= 30 and NAME in rows8[30 - 1] and '| T1 |' in rows8[30 - 1] and rows8[30 - 1].rstrip().endswith('WAITS') else 'NOT AS READ'),
-         path == 'SIDEGRHTransfer/GRHBridge.lean' and line == 139 and ptl == [21] and len(rows8) >= 30 and NAME in rows8[30 - 1]),
+            path, line, ', '.join(':%d' % i for i in ptl) or 'NOT FOUND', 'T1, WAITS' if t1ok else 'NOT AS READ'),
+         path == 'SIDEGRHTransfer/GRHBridge.lean' and line == 139 and ptl == [21] and t1ok),
     ]
     L = ['## (R429)(4): THE NAME AND ITS CAUSE, %s in %s at %s' % (NAME, KEYS['HEAD'], TAGS['HEAD'])]
     for w, ok in reads:

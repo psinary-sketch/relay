@@ -39,3 +39,43 @@ b819 -- THE CONTROLS OF tools/b819_controls.py, appended by its control --bank
   AS WANTED a run queued 45 minutes with no job read HELD, one queued 10 minutes not -- HELD IN GITHUB`S QUEUE, NO JOB
   AS WANTED a targets file standing is not written over: the next takes _2 -- ['b819_targets_gt_ffffffff.json', 'b819_targets_gt_ffffffff_2.json']
 ### ### **THE CONTROLS: CASES 37 ; AS WANTED 36.**
+
+## THE CONTROLS OF tools/b819_controls.py (2026-12-16T06:31:45Z)
+  AS WANTED clean: dispatch 1, printsGT, before its hour -- None
+  AS WANTED clean: dispatch 2, printsGT2, after run 1 built and printed no line of the name, before the close`s hour -- None
+  AS WANTED clean: dispatch 2 after run 1`s build refused (exit not 0) -- None
+  AS WANTED refused: an item not ordered -- an item (R429) does not order: 'row99' (printsGT | printsGT2)
+  AS WANTED refused: an item of b818 not ordered here -- an item (R429) does not order: 'printsAR' (printsGT | printsGT2)
+  AS WANTED refused: a joined item naming a part twice -- a joined item naming a part twice: 'printsGT+printsGT'
+  AS WANTED refused: a joined item of both courses -- the item printsGT+printsGT2 is not dispatch 1`s ((R429)(5)(a), (d): printsGT is dispatch 1, printsGT2 dispatch 2)
+  AS WANTED refused: the second course as dispatch 1 -- the item printsGT2 is not dispatch 1`s ((R429)(5)(a), (d): printsGT is dispatch 1, printsGT2 dispatch 2)
+  AS WANTED refused: the first course as dispatch 2 -- the item printsGT is not dispatch 2`s ((R429)(5)(a), (d): printsGT is dispatch 1, printsGT2 dispatch 2)
+  AS WANTED refused: the second course where run 1 printed the name -- the second course where dispatch 1`s run 101 printed the name`s line: (5)(c)`s last case not met ((R429)(5)(d))
+  AS WANTED refused: the second course before run 1 is read -- the second course before dispatch 1`s run 101 is read ((R429)(5)(c), (d))
+  AS WANTED refused: the second course on run 1 read HELD alone -- the second course before dispatch 1`s run 101 is read ((R429)(5)(c), (d))
+  AS WANTED refused: the second course after a refused dispatch 1 ((11)) -- the second course with dispatch 1 refused: a refused dispatch takes no other route ((R429)(11))
+  AS WANTED refused: names given -- the input names 'SIDEGRHTransfer.a,SIDEGRHTransfer.b' where SIDE-grh-transfer`s workflow does not take it ((R429)(5)(a))
+  AS WANTED refused: free memory under the hold -- free 2000 MB under the hold 2560
+  AS WANTED refused: a volume under the floor -- the volume C:/ under the floor 5000 MB
+  AS WANTED refused: past the cap -- dispatch 3 past the act`s 2 ((R429)(15))
+  AS WANTED refused: a number rowed already -- dispatch 1 rowed already
+  AS WANTED refused: not the next in the series -- dispatch 3 past the act`s 2 ((R429)(15))
+  AS WANTED refused: a third run after both courses -- dispatch 3 past the act`s 2 ((R429)(15))
+  AS WANTED refused: dispatch 1 past hour 1.00 -- dispatch 1 of SIDE-grh-transfer at 2026-12-16T07:20:00Z, past its hour 2026-12-16T07:01:31Z ((R429)(3)(c))
+  AS WANTED refused: dispatch 2 past the close`s hour -- dispatch 2 of SIDE-grh-transfer at 2026-12-16T07:50:00Z, past its hour 2026-12-16T07:36:19Z ((R429)(3)(c))
+  AS WANTED refused: a kernel key not of the act (EF) -- ### NOT A KERNEL OF THIS ACT: 'EF' (GT)
+  AS WANTED refused: a kernel key not of the act (AR) -- ### NOT A KERNEL OF THIS ACT: 'AR' (GT)
+  AS WANTED refused: a kernel key not of the act (LM) -- ### NOT A KERNEL OF THIS ACT: 'LM' (GT)
+  AS WANTED the cited tag peeled to the commit: read clean annotated and lightweight, the branch`s tip another commit -- (None, None)
+  AS WANTED the cited tag: refused at another commit (THE TAG READS ANOTHER COMMIT), a tag absent and a branch absent -- ['THE TAG READS ANOTHER COMMIT: v0.1.1 at the remote', 'the tag v9.9.9 does not stand at the remote', 'the branch push-b819-preroot does not stand at the']
+  AS WANTED the row before the send: read clean where it names the send -- None
+  AS WANTED the row before the send: refused where none stands, where the commit, the branch, the targets, the names or the item differ, and where two stand -- ['no row before the send for dispatch 1 committed at', "the row before the send for dispatch 1 names sha '", 'the row before the send for dispatch 1 names at_re', 'no row before the send for dispatch 1 committed at', 'the row before the send for dispatch 1 names targe', 'the row before the send for dispatch 1 names names', 'the row before the send for dispatch 1 names item ']
+  AS WANTED the act`s names: those printed and not in the list at the tag -- ['A.x', 'C.z']
+  AS WANTED a target that is no module of the tree refused -- ['SIDEGRHTransfer.Nope: no file SIDEGRHTransfer/Nope.lean in the tree']
+  AS WANTED b818`s target, the library`s name with no root file, refused as no module of the tree ((R429)(4), (fs)) -- ['SIDEGRHTransfer: no file SIDEGRHTransfer.lean in the tree']
+  AS WANTED the folder`s modules at the tag`s commit read by git, every one a module of the tree, the module of (5)(d) among them -- 14: CharacterCodim CharacterModular CharacterSpectral CharacterSymmetry CharacterTopological CharacterTransfer GRHBridge Voice1Vendored Voice2Vendored Voice3Vendored Voice3bVendored Voice5Vendored Voice6Vendored Voice7Vendored
+  AS WANTED each item`s clause line read in its committed bank (the ferry`s (5), (a) and (d)) -- [('printsGT', 19), ('printsGT2', 19)]
+  AS WANTED a startup failure read NOT STARTED, and a run that succeeded or is queued not read so -- NOT STARTED
+  AS WANTED a run queued 45 minutes with no job read HELD, one queued 10 minutes not -- HELD IN GITHUB`S QUEUE, NO JOB
+  AS WANTED a targets file standing is not written over: the next takes _2 -- ['b819_targets_gt_ffffffff.json', 'b819_targets_gt_ffffffff_2.json']
+### ### **THE CONTROLS: CASES 37 ; AS WANTED 37.**
