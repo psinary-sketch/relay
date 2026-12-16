@@ -220,8 +220,9 @@ def run(mode):
             L.insert(2, 'As Zzyzx 1901 showed, a planted work.')
             pr_ = RC.compare(NL.join(L), mp0, banks)
             case(any(w[1] == 'Zzyzx' and w[4] for w in pr_['works']), 'PLANTED: a work the body names by author and year with no reference line printed')
-        # ### b817: the first paper of this act's bank is A Place to Stand, part 2's first written
-        lab = 'Control' if ACC else 'Place'
+        # ### b817 mend (defect (d)): the first paper of this act's bank is the criterion paper, part 2's first written, its title opening
+        # ### "Weil positivity"; the carried label 'Place' was b816's paper's (its first run of 01:58:54Z, 15 of 16, nothing written)
+        lab = 'Control' if ACC else 'Weil'
         case(not pairs(dict(label='PATHS'), t0n, e0['edition']) and pairs(dict(label=lab), t0n, e0['edition']),
              'PLANTED: the label PATHS does not pair with the first paper (%s), the label %s does' % (t0n, lab))
     case(RW.find_rows('- A. Watkins, *A t*, 2004. Read whole.', ['Watkins'], [('b0', 'SRC-1', 'Watkins, A t (2004)')]) == [('b0', 'SRC-1', 'BY ITS AUTHORS AND YEAR')],
