@@ -1,0 +1,62 @@
+b821 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b820_repin.py -> tools/b821_repin.py (2026-12-16T15:24:39Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b820 -> b821, b819 -> b820, R430 -> R431, R429 -> R430); 365 lines, 16 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b820_tool_repairs.txt AND data/b820_repairdiff_repin.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b820; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b820_repin.py
+  +++ tools/b821_repin.py
+  @@ -1,1 +1,1 @@
+  -"""b820 (R430)(5)(a): THE RE-PIN READER OVER THE TWENTY EDITIONS. ((R430)(2)(cx): "THE RE-PIN READER is run over the 20 editions, its list
+  +"""b821 (R431)(5)(a): THE RE-PIN READER OVER THE TWENTY EDITIONS. ((R431)(2)(cx): "THE RE-PIN READER is run over the 20 editions, its list
+  @@ -3,2 +3,2 @@
+  -alone substituted (data/b820_carry_repin.txt); then by the Edit tool N_EDS 20, the label THE TWENTY EDITIONS, and the bank's head, the line
+  -of the rows named and its foot under (R430)(5)(a) and (N3). The lines below are b817's words, kept as history.)
+  +alone substituted (data/b821_carry_repin.txt); then by the Edit tool N_EDS 20, the label THE TWENTY EDITIONS, and the bank's head, the line
+  +of the rows named and its foot under (R431)(5)(a) and (N3). The lines below are b817's words, kept as history.)
+  @@ -7,1 +7,1 @@
+  -editions written (relay data/b820_editions.json, its papers whose verdict is EQUAL; The Control at Discriminant -23 not written by (4)(a)), at the papers' HEAD (read at the run and printed; relay data/b820_editions.json, the blob at its digest) read by the row
+  +editions written (relay data/b821_editions.json, its papers whose verdict is EQUAL; The Control at Discriminant -23 not written by (4)(a)), at the papers' HEAD (read at the run and printed; relay data/b821_editions.json, the blob at its digest) read by the row
+  @@ -24,2 +24,2 @@
+  -  python -X utf8 -u tools/b820_repin.py dry      prints the reading; writes nothing
+  -  python -X utf8 -u tools/b820_repin.py bank     the same, written to data/b820_repin.txt and data/b820_repin_rows.json (mode x)
+  +  python -X utf8 -u tools/b821_repin.py dry      prints the reading; writes nothing
+  +  python -X utf8 -u tools/b821_repin.py bank     the same, written to data/b821_repin.txt and data/b821_repin_rows.json (mode x)
+  @@ -38,1 +38,1 @@
+  -EDS = [e for e in json.load(io.open('D:/relay/data/b820_editions.json', encoding='utf-8'))['papers']
+  +EDS = [e for e in json.load(io.open('D:/relay/data/b821_editions.json', encoding='utf-8'))['papers']
+  @@ -40,1 +40,1 @@
+  -N_EDS = 20   # ### b820 ((R430)(2)(cx), (5)(a)): the twenty editions written, each EQUAL to part 2; the count and the label set, nothing else
+  +N_EDS = 20   # ### b821 ((R431)(2)(cx), (5)(a)): the twenty editions written, each EQUAL to part 2; the count and the label set, nothing else
+  @@ -42,1 +42,1 @@
+  -# ### data/b820_editions_accepted.json, The Control at Discriminant -23 v1.11, read the same way and banked apart (_accepted)
+  +# ### data/b821_editions_accepted.json, The Control at Discriminant -23 v1.11, read the same way and banked apart (_accepted)
+  @@ -45,1 +45,1 @@
+  -    EDS = [e for e in json.load(io.open('D:/relay/data/b820_editions_accepted.json', encoding='utf-8'))['papers']
+  +    EDS = [e for e in json.load(io.open('D:/relay/data/b821_editions_accepted.json', encoding='utf-8'))['papers']
+  @@ -48,1 +48,1 @@
+  -LABEL = 'THE CONTROL PAPER`S EDITION v1.11, ACCEPTED BY THE AUTHOR`S WORD [W9],' if ACC else 'THE TWENTY EDITIONS'   # ### b820
+  +LABEL = 'THE CONTROL PAPER`S EDITION v1.11, ACCEPTED BY THE AUTHOR`S WORD [W9],' if ACC else 'THE TWENTY EDITIONS'   # ### b821
+  @@ -281,1 +281,1 @@
+  -    H = ['b820 -- (R430)(5)(a): THE RE-PIN READER OVER THE NINETEEN EDITIONS, EACH CORRESPONDENCE ROW READ AT ITS KERNEL`S NEWEST TAG (tools/b820_repin.py, %s)' % time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+  +    H = ['b821 -- (R431)(5)(a): THE RE-PIN READER OVER THE NINETEEN EDITIONS, EACH CORRESPONDENCE ROW READ AT ITS KERNEL`S NEWEST TAG (tools/b821_repin.py, %s)' % time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+  @@ -346,1 +346,1 @@
+  -    H.append('### ### **b820 THE RE-PIN READER OVER THE NINETEEN EDITIONS: CONTROLS %s ; ROWS %d ; DISPOSITIONS %d: SAME %d, MOVED %d, STATEMENT DIFFERS %d, GONE %d, UNREAD %d ; CITING ANOTHER TAG %d ; UNREAD ROWS OF A SIX-CELL TABLE %d ; NAMED %d ; (N3) IN ITS PART %s.**' % (
+  +    H.append('### ### **b821 THE RE-PIN READER OVER THE NINETEEN EDITIONS: CONTROLS %s ; ROWS %d ; DISPOSITIONS %d: SAME %d, MOVED %d, STATEMENT DIFFERS %d, GONE %d, UNREAD %d ; CITING ANOTHER TAG %d ; UNREAD ROWS OF A SIX-CELL TABLE %d ; NAMED %d ; (N3) IN ITS PART %s.**' % (
+  @@ -351,1 +351,1 @@
+  -        with io.open('D:/relay/data/b820_repin%s.txt' % SFX, 'x', encoding='utf-8', newline='\n') as fh:
+  +        with io.open('D:/relay/data/b821_repin%s.txt' % SFX, 'x', encoding='utf-8', newline='\n') as fh:
+  @@ -353,1 +353,1 @@
+  -        with io.open('D:/relay/data/b820_repin_rows%s.json' % SFX, 'x', encoding='utf-8', newline='\n') as fh:
+  +        with io.open('D:/relay/data/b821_repin_rows%s.json' % SFX, 'x', encoding='utf-8', newline='\n') as fh:
+  @@ -357,1 +357,1 @@
+  -        print('written data/b820_repin%s.txt and data/b820_repin_rows%s.json' % (SFX, SFX))
+  +        print('written data/b821_repin%s.txt and data/b821_repin_rows%s.json' % (SFX, SFX))
+
+### ### **CARRIED tools/b821_repin.py ; LINES 365 ; CHANGED BY THE SUBSTITUTION 16 ; REPAIR SPANS AT b820 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**

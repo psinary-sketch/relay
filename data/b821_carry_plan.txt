@@ -1,0 +1,94 @@
+b821 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b820_plan.py -> tools/b821_plan.py (2026-12-16T15:27:20Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b820 -> b821, b819 -> b820, R430 -> R431, R429 -> R430); 1058 lines, 30 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b820_tool_repairs.txt AND data/b820_repairdiff_plan.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b820; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b820_plan.py
+  +++ tools/b821_plan.py
+  @@ -2,4 +2,4 @@
+  -"""tools/b820_plan.py -- b820, (R430)(5)(c): THE READER'S SCAN, BY THE PLAN TOOL'S TABLE D WITH ITS KINDS WIDENED, ITS CONTROL FIRST, AND
+  -TABLE E. (R430)(2)(cx): "the plan tool for its table D and its table E alone", copied from tools/b817_plan.py by scratch carry820.py, the
+  -module and file names alone substituted (data/b820_carry_plan.txt), then by the Edit tool: the route `write` (tables A to E, which read
+  -Zenodo's and the host's public pages) refused at this act by (R430)(15) ("no page is read there by this act"); a route of its own, `scan`,
+  +"""tools/b821_plan.py -- b821, (R431)(5)(c): THE READER'S SCAN, BY THE PLAN TOOL'S TABLE D WITH ITS KINDS WIDENED, ITS CONTROL FIRST, AND
+  +TABLE E. (R431)(2)(cx): "the plan tool for its table D and its table E alone", copied from tools/b817_plan.py by scratch carry820.py, the
+  +module and file names alone substituted (data/b821_carry_plan.txt), then by the Edit tool: the route `write` (tables A to E, which read
+  +Zenodo's and the host's public pages) refused at this act by (R431)(15) ("no page is read there by this act"); a route of its own, `scan`,
+  @@ -8,2 +8,2 @@
+  -  python -X utf8 -I -u tools/b820_plan.py scan          the controls of D and E, the control of (5)(c), then table D and table E; prints
+  -  python -X utf8 -I -u tools/b820_plan.py scan write    the same, written once to data/b820_reader_scan.txt (mode x)
+  +  python -X utf8 -I -u tools/b821_plan.py scan          the controls of D and E, the control of (5)(c), then table D and table E; prints
+  +  python -X utf8 -I -u tools/b821_plan.py scan write    the same, written once to data/b821_reader_scan.txt (mode x)
+  @@ -16,1 +16,1 @@
+  -takes out for one of those kinds": each key of group L of part 2 (data/b820_keys.txt) whose anchor holds a token of the five kinds that
+  +takes out for one of those kinds": each key of group L of part 2 (data/b821_keys.txt) whose anchor holds a token of the five kinds that
+  @@ -18,1 +18,1 @@
+  -twenty as they would stand inside after this act, each paper inside replaced by its edition (data/b820_editions.json, the blob at the
+  +twenty as they would stand inside after this act, each paper inside replaced by its edition (data/b821_editions.json, the blob at the
+  @@ -26,3 +26,3 @@
+  -  python -X utf8 -I -u tools/b820_plan.py controls      each table's control alone, nothing asked of a server, nothing written
+  -  python -X utf8 -I -u tools/b820_plan.py write         the controls first, then tables A to E and the list of matters, each table's control
+  -                                                         run before it; data/b820_deposit_plan.txt written once (the route refuses where it
+  +  python -X utf8 -I -u tools/b821_plan.py controls      each table's control alone, nothing asked of a server, nothing written
+  +  python -X utf8 -I -u tools/b821_plan.py write         the controls first, then tables A to E and the list of matters, each table's control
+  +                                                         run before it; data/b821_deposit_plan.txt written once (the route refuses where it
+  @@ -48,1 +48,1 @@
+  -  M  the matters (M1) to (M7) of block [P] read from data/b820_texts.txt, each printed with its stake, its options and the recommendation as
+  +  M  the matters (M1) to (M7) of block [P] read from data/b821_texts.txt, each printed with its stake, its options and the recommendation as
+  @@ -75,1 +75,1 @@
+  -ACT, NL = 'b820', '\n'
+  +ACT, NL = 'b821', '\n'
+  @@ -80,2 +80,2 @@
+  -BANK = os.path.join(RELAY, 'data', 'b820_deposit_plan.txt')
+  -TEXTS = os.path.join(RELAY, 'data', 'b820_texts.txt')
+  +BANK = os.path.join(RELAY, 'data', 'b821_deposit_plan.txt')
+  +TEXTS = os.path.join(RELAY, 'data', 'b821_texts.txt')
+  @@ -654,1 +654,1 @@
+  -        'block [P]`s matters read from data/b820_texts.txt: seven, (M1) to (M7) in order'
+  +        'block [P]`s matters read from data/b821_texts.txt: seven, (M1) to (M7) in order'
+  @@ -718,4 +718,4 @@
+  -# ---------------------------------------------------------------- b820: (R430)(5)(c), THE READER'S SCAN
+  -KEYS820 = os.path.join(RELAY, 'data', 'b820_keys.txt')
+  -EDS820 = os.path.join(RELAY, 'data', 'b820_editions.json')
+  -SCAN820 = os.path.join(RELAY, 'data', 'b820_reader_scan.txt')
+  +# ---------------------------------------------------------------- b821: (R431)(5)(c), THE READER'S SCAN
+  +KEYS820 = os.path.join(RELAY, 'data', 'b821_keys.txt')
+  +EDS820 = os.path.join(RELAY, 'data', 'b821_editions.json')
+  +SCAN820 = os.path.join(RELAY, 'data', 'b821_reader_scan.txt')
+  @@ -834,1 +834,1 @@
+  -        sys.exit('### data/b820_reader_scan.txt STANDS: THE ROUTE WRITES ONCE')
+  +        sys.exit('### data/b821_reader_scan.txt STANDS: THE ROUTE WRITES ONCE')
+  @@ -839,2 +839,2 @@
+  -    out('b820 -- (R430)(5)(c): THE READER`S SCAN BY THE PLAN TOOL`S TABLE D WITH ITS KINDS WIDENED, ITS CONTROL FIRST, AND TABLE E '
+  -        '(tools/b820_plan.py scan%s, begun %s). Nothing asked of a server; no page read; no paper written.' % (' write' if write_it else '', utc()))
+  +    out('b821 -- (R431)(5)(c): THE READER`S SCAN BY THE PLAN TOOL`S TABLE D WITH ITS KINDS WIDENED, ITS CONTROL FIRST, AND TABLE E '
+  +        '(tools/b821_plan.py scan%s, begun %s). Nothing asked of a server; no page read; no paper written.' % (' write' if write_it else '', utc()))
+  @@ -953,1 +953,1 @@
+  -    out('### ### **b820 (R430)(5)(c): THE PLANTED CONTROLS %s ; THE CONTROL OF (5)(c) %s ; TABLE D %s ; TABLE E %s ; (N4) IN ITS PART %s.**' % (
+  +    out('### ### **b821 (R431)(5)(c): THE PLANTED CONTROLS %s ; THE CONTROL OF (5)(c) %s ; TABLE D %s ; TABLE E %s ; (N4) IN ITS PART %s.**' % (
+  @@ -964,1 +964,1 @@
+  -        print('written data/b820_reader_scan.txt, %d lines, sha256 %s' % (len(OUT), sha(t.encode('utf-8'))[:16]))
+  +        print('written data/b821_reader_scan.txt, %d lines, sha256 %s' % (len(OUT), sha(t.encode('utf-8'))[:16]))
+  @@ -984,1 +984,1 @@
+  -        sys.exit('### data/b820_deposit_plan.txt STANDS: THE ROUTE WRITES ONCE; NOTHING ASKED')
+  +        sys.exit('### data/b821_deposit_plan.txt STANDS: THE ROUTE WRITES ONCE; NOTHING ASKED')
+  @@ -989,1 +989,1 @@
+  -    out('b817 -- (R427)(7): THE PLAN FOR THE DEPOSIT OF THE GATED SET (tools/b820_plan.py write, begun %s). Nothing deposits; nothing is '
+  +    out('b817 -- (R427)(7): THE PLAN FOR THE DEPOSIT OF THE GATED SET (tools/b821_plan.py write, begun %s). Nothing deposits; nothing is '
+  @@ -1037,1 +1037,1 @@
+  -    print('written data/b820_deposit_plan.txt, %d lines, sha256 %s' % (len(OUT), sha(t.encode('utf-8'))[:16]))
+  +    print('written data/b821_deposit_plan.txt, %d lines, sha256 %s' % (len(OUT), sha(t.encode('utf-8'))[:16]))
+  @@ -1045,2 +1045,2 @@
+  -            # ### b820: (R430)(15) "no page is read there by this act"; (2)(cx) "for its table D and its table E alone"
+  -            sys.exit('### b820: THE ROUTE write READS THE PUBLIC PAGES OF TABLES B AND C: REFUSED AT THIS ACT BY (R430)(15) AND (2)(cx); NOTHING ASKED')
+  +            # ### b821: (R431)(15) "no page is read there by this act"; (2)(cx) "for its table D and its table E alone"
+  +            sys.exit('### b821: THE ROUTE write READS THE PUBLIC PAGES OF TABLES B AND C: REFUSED AT THIS ACT BY (R431)(15) AND (2)(cx); NOTHING ASKED')
+
+### ### **CARRIED tools/b821_plan.py ; LINES 1058 ; CHANGED BY THE SUBSTITUTION 30 ; REPAIR SPANS AT b820 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**
