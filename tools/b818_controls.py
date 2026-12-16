@@ -393,6 +393,10 @@ def cmd_pre(k, sha, n, item, *rest):
     if tj.get('kernel') != KEYS[k] or tj.get('rev') != full or tj.get('refused') or not tj.get('modules'):
         sys.exit('### NO ROW: the targets file %r does not read %s at %s' % (tjp, KEYS[k], full[:8]))
     read, dk, rows = DR.free(), B.disk(), _rows()
+    # ### b818 mend ((R428)(2)(cs): "The dispatches of the ten kernels ... may stand out together, each sent after its own row"): the rows
+    # ### before the send not yet sent count in the series and in one a kernel, so the ten rows are written, committed and pushed together
+    sent = set(r.get('n') for r in rows if r.get('kind') in ('dispatch', 'dispatch_refused'))
+    rows = rows + [dict(kind='dispatch', kernel=x.get('kernel'), n=x.get('n'), run=None, item=x.get('item')) for x in _pre_rows() if x.get('n') not in sent]
     why = dispatch_refusal(k, item, int(n), rows, read, dk, restore=restore, names=names) or names_ok(names, cited_names(k))
     if why:
         sys.exit('### NO ROW: %s' % why)
