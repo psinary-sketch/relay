@@ -209,7 +209,8 @@ def closing(mode):
     reads = [r for r in rows if r.get('kind') == 'read']
     used2 = any(r.get('item') == 'printsGT2' for r in disp + refused)
     pb = lines_of('b819_axiom_prints.txt')
-    head = [l.strip() for l in pb if l.startswith('  THE ') and ('AS (4) SAYS' in l or 'NOT AS (4) SAYS' in l)]
+    # ### b819 mend: every line of the head ending in its verdict, "b818`S RUN" among them (the dry read 4 of the 5)
+    head = [l.strip() for l in pb if l.startswith('  ') and re.search(r' -- (NOT )?AS \(4\) SAYS$', l.rstrip())]
     nline = [l.strip() for l in pb if l.startswith('    %s: ' % NAME)]
     unk = [l.strip() for l in pb if l.startswith('  THE LINES PRINTING A NAME AS UNKNOWN')]
     tgt = [l.strip() for l in pb if l.startswith('  THE TARGET SENT: ')]
