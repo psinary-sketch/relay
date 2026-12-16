@@ -76,10 +76,16 @@ WORDS = {
     # ### (R432)(6)(d): the three editions whose gate reads print no item, on the ruling's delivery: the needle the clause's own
     # ### sentence, standing once in the ferry (:21); the carrier the seat's own gate read, holding its line "## THE ITEMS: 0" once, written
     # ### there when the read was banked (relay data/b822_gate_read_INV.txt, _PAIR.txt, _SIMP.txt). (6)(e): the five papers whose gate reads
-    # ### print an item (BAL, APTS, PATHS, RES, US) wait on the one question.
+    # ### print an item (BAL, APTS, PATHS, RES, US) enter on the author's answer to the one question (data/b822_put_1.json, banked by
+    # ### fold.py record answers in data/b822_author_answers.txt :20, the result of 2026-12-16T20:18:29Z).
     'INV': (FERRY, 'data/b822_gate_read_INV.txt', C6C, '(6)(d)', '## THE ITEMS: 0'),
     'PAIR': (FERRY, 'data/b822_gate_read_PAIR.txt', C6C, '(6)(d)', '## THE ITEMS: 0'),
     'SIMP': (FERRY, 'data/b822_gate_read_SIMP.txt', C6C, '(6)(d)', '## THE ITEMS: 0'),
+    'BAL': (ANSWERS, 'data/b822_put_1.json', 'Do the five enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
+    'APTS': (ANSWERS, 'data/b822_put_1.json', 'Do the five enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
+    'PATHS': (ANSWERS, 'data/b822_put_1.json', 'Do the five enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
+    'RES': (ANSWERS, 'data/b822_put_1.json', 'Do the five enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
+    'US': (ANSWERS, 'data/b822_put_1.json', 'Do the five enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
 }
 
 # ### a word typed by the author in place of a menu's answer: none at this act yet; '_T' is the planted control's alone (selftest (24))
