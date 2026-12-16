@@ -1,0 +1,128 @@
+b823 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b822_ledgerlines.py -> tools/b823_ledgerlines.py (2026-12-16T23:16:30Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b822 -> b823, b821 -> b822, R432 -> R433, R431 -> R432); 222 lines, 44 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b822_tool_repairs.txt AND data/b822_repairdiff_ledgerlines.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b822; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b822_ledgerlines.py
+  +++ tools/b823_ledgerlines.py
+  @@ -2,2 +2,2 @@
+  -"""tools/b822_ledgerlines.py -- b822, (R432)(9)(a): THE LEDGER LINE [L1] OF BLOCK [L], APPENDED TO OPEN_TRAILS.md.
+  -b821's ledger-lines tool under this act's name ((R432)(2)(dd)), written whole for this act by the Write tool; its form kept; committed
+  +"""tools/b823_ledgerlines.py -- b823, (R433)(9)(a): THE LEDGER LINE [L1] OF BLOCK [L], APPENDED TO OPEN_TRAILS.md.
+  +b822's ledger-lines tool under this act's name ((R433)(2)(dd)), written whole for this act by the Write tool; its form kept; committed
+  @@ -6,1 +6,1 @@
+  -CHANGED FROM b821's: (a) the texts bank is data/b822_texts.txt, its line [L1] at :13, its sha256 opening 8e5aca06. (b) THE SEAT'S FIGURES,
+  +CHANGED FROM b822's: (a) the texts bank is data/b823_texts.txt, its line [L1] at :13, its sha256 opening 8e5aca06. (b) THE SEAT'S FIGURES,
+  @@ -9,1 +9,1 @@
+  -with no remnant (data/b822_remnants.txt, in the place of b821's rows of its (7)); the three gates printing no item and their entries without
+  +with no remnant (data/b823_remnants.txt, in the place of b822's rows of its (7)); the three gates printing no item and their entries without
+  @@ -11,1 +11,1 @@
+  -7a52104b; the dated lines of ERRATA with [D1], no entry filed, read from data/b822_errata.json. (c) The sources of the figures each read at
+  +7a52104b; the dated lines of ERRATA with [D1], no entry filed, read from data/b823_errata.json. (c) The sources of the figures each read at
+  @@ -13,1 +13,1 @@
+  -of their predecessors at the tip, and the predecessors inside before the entries (cf3b29ad). (e) OPEN_TRAILS.md ends at :20978, b821's
+  +of their predecessors at the tip, and the predecessors inside before the entries (cf3b29ad). (e) OPEN_TRAILS.md ends at :20978, b822's
+  @@ -16,1 +16,1 @@
+  -  python -X utf8 -I -u tools/b822_ledgerlines.py dry|write    write: OPEN_TRAILS.md in the papers' repository; data/b822_ledgerlines.txt
+  +  python -X utf8 -I -u tools/b823_ledgerlines.py dry|write    write: OPEN_TRAILS.md in the papers' repository; data/b823_ledgerlines.txt
+  @@ -37,3 +37,3 @@
+  -import b822_worklist as K   # noqa: E402
+  -import b822_keys as KT      # noqa: E402
+  -import b822_gate as GT      # noqa: E402
+  +import b823_worklist as K   # noqa: E402
+  +import b823_keys as KT      # noqa: E402
+  +import b823_gate as GT      # noqa: E402
+  @@ -43,1 +43,1 @@
+  -TEXTS = os.path.join(RELAY, 'data', 'b822_texts.txt')
+  +TEXTS = os.path.join(RELAY, 'data', 'b823_texts.txt')
+  @@ -46,1 +46,1 @@
+  -SUFFIX = ' Entered at b822 under `(R432)`(9).'
+  +SUFFIX = ' Entered at b823 under `(R433)`(9).'
+  @@ -58,7 +58,7 @@
+  -    'data/b822_editions.txt': ('### ### **EDITIONS WRITTEN 8 OF 8, EACH A NEW FILE BESIDE ITS SOURCE ; READ BACK EQUAL 8 ; SOURCES UNCHANGED 8.**', 1),
+  -    'data/b822_editions.txt#keys': ('KEYS 31 IN 8 PAPERS (GROUP Q 22 ; VERSION 9) ; APPLIED 31 ; RETURNED UNDER (4)(b) 0 ; RETURNED UNDER (4)(d) 0 ; EDITIONS EQUAL TO PART 2 8, COMPOSED UNDER (4)(d) 0', 1),
+  -    'data/b822_repin.txt': ('ROWS 258 ; DISPOSITIONS 330: SAME 330, MOVED 0, STATEMENT DIFFERS 0, GONE 0, UNREAD 0 ; CITING ANOTHER TAG 0', 1),
+  -    'data/b822_builder_check.txt': ('THE EIGHT EDITIONS REFUSED 0, THE ACT GOES ON', 1),
+  -    'data/b822_reader_scan.txt': ('THE PLANTED CONTROLS AS WANTED ; THE CONTROL OF (5)(c) AS WANTED ; TABLE D HITS 0 ; TABLE E STRINGS 0', 1),
+  -    'data/b822_remnants.txt': ('### ### **THE SEARCH OF THE TWENTY: PAPERS 20 ; PLACES 36 ; NOTES OR PINS 18 ; OWN READING 8 ; REMNANTS 0 ; NONE OF THE THREE 10.**', 1),
+  -    'data/b822_author_answers.txt': ('Do the five enter the gated repository?"="Enter each, items carried (Recommended)"', 1),
+  +    'data/b823_editions.txt': ('### ### **EDITIONS WRITTEN 8 OF 8, EACH A NEW FILE BESIDE ITS SOURCE ; READ BACK EQUAL 8 ; SOURCES UNCHANGED 8.**', 1),
+  +    'data/b823_editions.txt#keys': ('KEYS 31 IN 8 PAPERS (GROUP Q 22 ; VERSION 9) ; APPLIED 31 ; RETURNED UNDER (4)(b) 0 ; RETURNED UNDER (4)(d) 0 ; EDITIONS EQUAL TO PART 2 8, COMPOSED UNDER (4)(d) 0', 1),
+  +    'data/b823_repin.txt': ('ROWS 258 ; DISPOSITIONS 330: SAME 330, MOVED 0, STATEMENT DIFFERS 0, GONE 0, UNREAD 0 ; CITING ANOTHER TAG 0', 1),
+  +    'data/b823_builder_check.txt': ('THE EIGHT EDITIONS REFUSED 0, THE ACT GOES ON', 1),
+  +    'data/b823_reader_scan.txt': ('THE PLANTED CONTROLS AS WANTED ; THE CONTROL OF (5)(c) AS WANTED ; TABLE D HITS 0 ; TABLE E STRINGS 0', 1),
+  +    'data/b823_remnants.txt': ('### ### **THE SEARCH OF THE TWENTY: PAPERS 20 ; PLACES 36 ; NOTES OR PINS 18 ; OWN READING 8 ; REMNANTS 0 ; NONE OF THE THREE 10.**', 1),
+  +    'data/b823_author_answers.txt': ('Do the five enter the gated repository?"="Enter each, items carried (Recommended)"', 1),
+  @@ -67,1 +67,1 @@
+  -    NEEDLES['data/b822_safe.txt#%s' % _k] = ('%s %s' % (_k, ENTERED), 1)
+  +    NEEDLES['data/b823_safe.txt#%s' % _k] = ('%s %s' % (_k, ENTERED), 1)
+  @@ -69,1 +69,1 @@
+  -        NEEDLES['data/b822_gate_read_%s.txt' % _k] = ('## THE ITEMS: 0', 1)
+  +        NEEDLES['data/b823_gate_read_%s.txt' % _k] = ('## THE ITEMS: 0', 1)
+  @@ -73,1 +73,1 @@
+  -    j = json.load(io.open(os.path.join(RELAY, 'data', 'b822_errata.json'), encoding='utf-8'))
+  +    j = json.load(io.open(os.path.join(RELAY, 'data', 'b823_errata.json'), encoding='utf-8'))
+  @@ -81,9 +81,9 @@
+  -    return (" THE SEAT'S FIGURES FROM THE BANKS at b822: the 31 keys of part 2 applied in the eight papers (group Q 22, the version keys 9), "
+  -            "none returned, each composition equal to part 2's digest (relay `data/b822_editions.txt`); the re-pin reader found each of the 330 "
+  -            "citations of 258 rows the same at the tags they cite (relay `data/b822_repin.txt`), the map's builder in its check mode refused no "
+  -            "row (relay `data/b822_builder_check.txt`), and the reader's scan printed no hit, its planted controls as wanted (relay "
+  -            "`data/b822_reader_scan.txt`). The gates of three editions printed no item and each entered without a question; the gates of five "
+  -            "printed six items, and on the author's answer to the question of `(R432)`(6)(e) the five entered, their items carried to a short "
+  -            "papers act (relay `data/b822_author_answers.txt`); the twenty stand inside the gated repository at its %s (relay "
+  -            "`data/b822_safe.txt`). The search of `(R432)`(7) read 36 places in the twenty and found no remnant (relay `data/b822_remnants.txt`). "
+  -            "The dated lines of ERRATA %d, [D1] among them, and no entry filed (relay `data/b822_errata.txt`). No edition is struck." % (GATED, ndl))
+  +    return (" THE SEAT'S FIGURES FROM THE BANKS at b823: the 31 keys of part 2 applied in the eight papers (group Q 22, the version keys 9), "
+  +            "none returned, each composition equal to part 2's digest (relay `data/b823_editions.txt`); the re-pin reader found each of the 330 "
+  +            "citations of 258 rows the same at the tags they cite (relay `data/b823_repin.txt`), the map's builder in its check mode refused no "
+  +            "row (relay `data/b823_builder_check.txt`), and the reader's scan printed no hit, its planted controls as wanted (relay "
+  +            "`data/b823_reader_scan.txt`). The gates of three editions printed no item and each entered without a question; the gates of five "
+  +            "printed six items, and on the author's answer to the question of `(R433)`(6)(e) the five entered, their items carried to a short "
+  +            "papers act (relay `data/b823_author_answers.txt`); the twenty stand inside the gated repository at its %s (relay "
+  +            "`data/b823_safe.txt`). The search of `(R433)`(7) read 36 places in the twenty and found no remnant (relay `data/b823_remnants.txt`). "
+  +            "The dated lines of ERRATA %d, [D1] among them, and no entry filed (relay `data/b823_errata.txt`). No edition is struck." % (GATED, ndl))
+  @@ -109,1 +109,1 @@
+  -        if '(R432)' not in p:
+  +        if '(R433)' not in p:
+  @@ -111,1 +111,1 @@
+  -        out.append((k, p + ' (relay `data/b822_texts.txt` :%d)' % AT[k]))
+  +        out.append((k, p + ' (relay `data/b823_texts.txt` :%d)' % AT[k]))
+  @@ -124,2 +124,2 @@
+  -    case(j.get('act') == 'b822' and j.get('read_back') is True and ndl == 9 and ne == 0
+  -         and git('cat-file', '-e', 'HEAD:data/b822_errata.json', repo=RELAY)[0] == 0,
+  +    case(j.get('act') == 'b823' and j.get('read_back') is True and ndl == 9 and ne == 0
+  +         and git('cat-file', '-e', 'HEAD:data/b823_errata.json', repo=RELAY)[0] == 0,
+  @@ -131,2 +131,2 @@
+  -    case(all('b822' in p and '(R432)' in p for _k, p in paras), 'the paragraph names b822 and (R432)')
+  -    case(all(SUFFIX not in D[k] for k in D), 'it does not take the suffix, naming (R432) in its own words')
+  +    case(all('b823' in p and '(R433)' in p for _k, p in paras), 'the paragraph names b823 and (R433)')
+  +    case(all(SUFFIX not in D[k] for k in D), 'it does not take the suffix, naming (R433) in its own words')
+  @@ -144,1 +144,1 @@
+  -        t = io.open(os.path.join(RELAY, 'data', 'b822_gate_read_%s.txt' % k), encoding='utf-8').read()
+  +        t = io.open(os.path.join(RELAY, 'data', 'b823_gate_read_%s.txt' % k), encoding='utf-8').read()
+  @@ -157,1 +157,1 @@
+  -         'OPEN_TRAILS.md ends with one line end, its last line :%d (wanted :%d, b821`s ledger line)' % (ot.count(b'\n'), OT_END))
+  +         'OPEN_TRAILS.md ends with one line end, its last line :%d (wanted :%d, b822`s ledger line)' % (ot.count(b'\n'), OT_END))
+  @@ -178,1 +178,1 @@
+  -    print('b822 -- (R432)(9)(a): THE LEDGER LINE FOR OPEN_TRAILS.md, %s (%s)' % (mode, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  +    print('b823 -- (R433)(9)(a): THE LEDGER LINE FOR OPEN_TRAILS.md, %s (%s)' % (mode, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  @@ -204,1 +204,1 @@
+  -    bank = ['b822 -- (R432)(9)(a): THE LEDGER LINE [L1] APPENDED TO OPEN_TRAILS.md BY tools/b822_ledgerlines.py write (%s)' % stamp, '',
+  +    bank = ['b823 -- (R433)(9)(a): THE LEDGER LINE [L1] APPENDED TO OPEN_TRAILS.md BY tools/b823_ledgerlines.py write (%s)' % stamp, '',
+  @@ -210,1 +210,1 @@
+  -    with io.open(os.path.join(RELAY, 'data', 'b822_ledgerlines.txt'), 'x', encoding='utf-8', newline='\n') as f:
+  +    with io.open(os.path.join(RELAY, 'data', 'b823_ledgerlines.txt'), 'x', encoding='utf-8', newline='\n') as f:
+  @@ -212,2 +212,2 @@
+  -    with io.open(os.path.join(RELAY, 'data', 'b822_ledgerlines.json'), 'x', encoding='utf-8', newline='\n') as f:
+  -        json.dump(dict(act='b822', rows=rows, before=sha(ot), after=sha(new), read_back=eq), f, indent=1)
+  +    with io.open(os.path.join(RELAY, 'data', 'b823_ledgerlines.json'), 'x', encoding='utf-8', newline='\n') as f:
+  +        json.dump(dict(act='b823', rows=rows, before=sha(ot), after=sha(new), read_back=eq), f, indent=1)
+
+### ### **CARRIED tools/b823_ledgerlines.py ; LINES 222 ; CHANGED BY THE SUBSTITUTION 44 ; REPAIR SPANS AT b822 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**

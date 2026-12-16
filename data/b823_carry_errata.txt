@@ -1,0 +1,111 @@
+b823 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b822_errata.py -> tools/b823_errata.py (2026-12-16T23:13:40Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b822 -> b823, b821 -> b822, R432 -> R433, R431 -> R432); 310 lines, 36 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b822_tool_repairs.txt AND data/b822_repairdiff_errata.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b822; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b822_errata.py
+  +++ tools/b823_errata.py
+  @@ -2,2 +2,2 @@
+  -"""tools/b822_errata.py -- b822, (R432)(9)(b): A DATED LINE FOR EACH OF THE EIGHT EDITIONS AND THE DATED LINE [D1], APPENDED TO ERRATA.md.
+  -b821's tool for ERRATA under this act's name ((R432)(2)(dd)), written whole by the Write tool from tools/b821_errata.py, its form kept;
+  +"""tools/b823_errata.py -- b823, (R433)(9)(b): A DATED LINE FOR EACH OF THE EIGHT EDITIONS AND THE DATED LINE [D1], APPENDED TO ERRATA.md.
+  +b822's tool for ERRATA under this act's name ((R433)(2)(dd)), written whole by the Write tool from tools/b822_errata.py, its form kept;
+  @@ -6,1 +6,1 @@
+  -(9)(b): "For each edition this act writes, a dated line in ERRATA.md in the form of its dated lines of b821, saying which deposited edition
+  +(9)(b): "For each edition this act writes, a dated line in ERRATA.md in the form of its dated lines of b822, saying which deposited edition
+  @@ -12,3 +12,3 @@
+  -CHANGED FROM b821's: the eight papers of part 2 (data/b822_keys.txt, sha256 opening 5be09ced614e995f, the keys of 2026-12-16), the texts
+  -bank data/b822_texts.txt (sha256 opening 8e5aca06); the editions' papers commit 1009fa3a; part 2's groups Q and V (22 and 9), REPLACE-PART
+  -and REPLACE-LINE; no group M and no entry filed (b821's [E1] to [E4] and their account checks are gone); the form's dated lines are b821's,
+  +CHANGED FROM b822's: the eight papers of part 2 (data/b823_keys.txt, sha256 opening 5be09ced614e995f, the keys of 2026-12-16), the texts
+  +bank data/b823_texts.txt (sha256 opening 8e5aca06); the editions' papers commit 1009fa3a; part 2's groups Q and V (22 and 9), REPLACE-PART
+  +and REPLACE-LINE; no group M and no entry filed (b822's [E1] to [E4] and their account checks are gone); the form's dated lines are b822's,
+  @@ -16,1 +16,1 @@
+  -five gates, entered on the author's answer to the question of (R432)(6)(e).
+  +five gates, entered on the author's answer to the question of (R433)(6)(e).
+  @@ -18,1 +18,1 @@
+  -  python -X utf8 -I -u tools/b822_errata.py dry|write    write: ERRATA.md in the papers' repository; data/b822_errata.txt and .json
+  +  python -X utf8 -I -u tools/b823_errata.py dry|write    write: ERRATA.md in the papers' repository; data/b823_errata.txt and .json
+  @@ -38,3 +38,3 @@
+  -import b822_worklist as K   # noqa: E402
+  -import b822_keys as KT      # noqa: E402
+  -import b822_gate as GT      # noqa: E402
+  +import b823_worklist as K   # noqa: E402
+  +import b823_keys as KT      # noqa: E402
+  +import b823_gate as GT      # noqa: E402
+  @@ -48,1 +48,1 @@
+  -KEYS = os.path.join(RELAY, 'data', 'b822_keys.txt')
+  +KEYS = os.path.join(RELAY, 'data', 'b823_keys.txt')
+  @@ -50,1 +50,1 @@
+  -TEXTS = os.path.join(RELAY, 'data', 'b822_texts.txt')
+  +TEXTS = os.path.join(RELAY, 'data', 'b823_texts.txt')
+  @@ -60,1 +60,1 @@
+  -# ### (the short title, the deposited edition or None, the REGISTRY row, the row's line (deposited) or None): b821's and b820's table
+  +# ### (the short title, the deposited edition or None, the REGISTRY row, the row's line (deposited) or None): b822's and b820's table
+  @@ -110,1 +110,1 @@
+  -    t = io.open(os.path.join(RELAY, 'data', 'b822_gate_read_%s.txt' % key), encoding='utf-8').read()
+  +    t = io.open(os.path.join(RELAY, 'data', 'b823_gate_read_%s.txt' % key), encoding='utf-8').read()
+  @@ -122,2 +122,2 @@
+  -        s += (' Its gate printed no item, and it entered the gated repository by `(R432)`(6)(d) (relay `data/b822_gate_read_%s.txt`, '
+  -              '`data/b822_safe.txt`).' % key)
+  +        s += (' Its gate printed no item, and it entered the gated repository by `(R433)`(6)(d) (relay `data/b823_gate_read_%s.txt`, '
+  +              '`data/b823_safe.txt`).' % key)
+  @@ -126,1 +126,1 @@
+  -              'author\'s answer to the question of `(R432)`(6)(e) (relay `data/b822_gate_read_%s.txt`, `data/b822_author_answers.txt`).'
+  +              'author\'s answer to the question of `(R433)`(6)(e) (relay `data/b823_gate_read_%s.txt`, `data/b823_author_answers.txt`).'
+  @@ -132,1 +132,1 @@
+  -    """b822 mend: the edition less its References section (from the heading '## References' to the next heading of level 2 or the end), a
+  +    """b823 mend: the edition less its References section (from the heading '## References' to the next heading of level 2 or the end), a
+  @@ -182,6 +182,6 @@
+  -    case(not re.search(r'\bb822\b', ers) and ers.count('## E-2026-12-16-13 -- ') == 1 and not re.search(r'## E-2026-12-16-1[4-9] -- ', ers),
+  -         'ERRATA.md holds no line of b822; E-2026-12-16-13 stands once and none above it (no entry filed at this act)')
+  -    case(EL[1895].startswith('**Dated line (2026-12-16, b821, `(R431)`(9)(b)) — SIMPLICITY OF RIEMANN ZEROS v2.0.9: NO DEPOSITED EDITION.**')
+  -         and EL[1903].startswith('**Dated line (2026-12-16, b821, `(R431)`(9)(b)) — A PLACE TO STAND v7.14: ITS DEPOSITED EDITION IS v5.10.2.**')
+  -         and EL[1913].startswith('**Dated line (2026-12-16, b821, `(R431)`(9)(b)) — THE CONTROL AT DISCRIMINANT'),
+  -         'ERRATA :1896, :1904 and :1914 the form`s dated lines of b821')
+  +    case(not re.search(r'\bb823\b', ers) and ers.count('## E-2026-12-16-13 -- ') == 1 and not re.search(r'## E-2026-12-16-1[4-9] -- ', ers),
+  +         'ERRATA.md holds no line of b823; E-2026-12-16-13 stands once and none above it (no entry filed at this act)')
+  +    case(EL[1895].startswith('**Dated line (2026-12-16, b822, `(R432)`(9)(b)) — SIMPLICITY OF RIEMANN ZEROS v2.0.9: NO DEPOSITED EDITION.**')
+  +         and EL[1903].startswith('**Dated line (2026-12-16, b822, `(R432)`(9)(b)) — A PLACE TO STAND v7.14: ITS DEPOSITED EDITION IS v5.10.2.**')
+  +         and EL[1913].startswith('**Dated line (2026-12-16, b822, `(R432)`(9)(b)) — THE CONTROL AT DISCRIMINANT'),
+  +         'ERRATA :1896, :1904 and :1914 the form`s dated lines of b822')
+  @@ -196,1 +196,1 @@
+  -    case(len(D1) == 1 and D1[0].startswith('2026-12-16, under `(R432)`(9)(b), on the entry %s: ' % D1_ENTRY),
+  +    case(len(D1) == 1 and D1[0].startswith('2026-12-16, under `(R433)`(9)(b), on the entry %s: ' % D1_ENTRY),
+  @@ -223,2 +223,2 @@
+  -            h = '**Dated line (%s, b822, `(R432)`(9)(b)) — %s %s: ITS DEPOSITED EDITION IS %s.**' % (DATE, title_h, v, depv)
+  -            body = ('%s %s (`%s`, the papers\' %s) is written by part 2\'s keys of `(R432)`; its deposited edition is %s, deposited in July 2026, '
+  +            h = '**Dated line (%s, b823, `(R433)`(9)(b)) — %s %s: ITS DEPOSITED EDITION IS %s.**' % (DATE, title_h, v, depv)
+  +            body = ('%s %s (`%s`, the papers\' %s) is written by part 2\'s keys of `(R433)`; its deposited edition is %s, deposited in July 2026, '
+  @@ -228,1 +228,1 @@
+  -            h = '**Dated line (%s, b822, `(R432)`(9)(b)) — %s %s: NO DEPOSITED EDITION.**' % (DATE, title_h, v)
+  +            h = '**Dated line (%s, b823, `(R433)`(9)(b)) — %s %s: NO DEPOSITED EDITION.**' % (DATE, title_h, v)
+  @@ -234,1 +234,1 @@
+  -            body = ('%s %s (`%s`, the papers\' %s) is written by part 2\'s keys of `(R432)`; the paper has none: it holds no section for readers '
+  +            body = ('%s %s (`%s`, the papers\' %s) is written by part 2\'s keys of `(R433)`; the paper has none: it holds no section for readers '
+  @@ -262,1 +262,1 @@
+  -    print('b822 -- (R432)(9)(b): THE DATED LINES OF ERRATA, %s (%s)' % (mode, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  +    print('b823 -- (R433)(9)(b): THE DATED LINES OF ERRATA, %s (%s)' % (mode, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  @@ -290,1 +290,1 @@
+  -    bank = ['b822 -- (R432)(9)(b): THE EIGHT DATED LINES AND [D1] APPENDED TO ERRATA.md BY tools/b822_errata.py write (%s)' % stamp, '',
+  +    bank = ['b823 -- (R433)(9)(b): THE EIGHT DATED LINES AND [D1] APPENDED TO ERRATA.md BY tools/b823_errata.py write (%s)' % stamp, '',
+  @@ -294,1 +294,1 @@
+  -    bank += ['  no entry filed at this act ((R432)(9)(b))']
+  +    bank += ['  no entry filed at this act ((R433)(9)(b))']
+  @@ -298,1 +298,1 @@
+  -    with io.open(os.path.join(RELAY, 'data', 'b822_errata.txt'), 'x', encoding='utf-8', newline='\n') as f:
+  +    with io.open(os.path.join(RELAY, 'data', 'b823_errata.txt'), 'x', encoding='utf-8', newline='\n') as f:
+  @@ -300,2 +300,2 @@
+  -    with io.open(os.path.join(RELAY, 'data', 'b822_errata.json'), 'x', encoding='utf-8', newline='\n') as f:
+  -        json.dump(dict(act='b822', rows=rows, before=sha(er), after=sha(new), read_back=eq), f, indent=1, ensure_ascii=False)
+  +    with io.open(os.path.join(RELAY, 'data', 'b823_errata.json'), 'x', encoding='utf-8', newline='\n') as f:
+  +        json.dump(dict(act='b823', rows=rows, before=sha(er), after=sha(new), read_back=eq), f, indent=1, ensure_ascii=False)
+
+### ### **CARRIED tools/b823_errata.py ; LINES 310 ; CHANGED BY THE SUBSTITUTION 36 ; REPAIR SPANS AT b822 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**
