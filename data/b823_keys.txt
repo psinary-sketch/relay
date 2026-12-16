@@ -1,0 +1,82 @@
+PART 2 OF THE DELIVERY OF (R433): THE KEYS OF THE REPAIR ACT AFTER b822, FOR 5 PAPERS, IN THE FORM tools/b779_keys.py READS. Written against the editions of record at PLACE-papers ac6ad79a, each equal in bytes to the copy inside the gated repository at 7a52104b.
+
+THE GROUP. Group R, 8 keys, of two sorts. FROM THE ITEMS OF b822's GATES, six keys. The Status cell of the row for the earlier finite-range statement, in five papers, states the hypothesis of the theorem proved in its place as The Residue of the Riemann Hypothesis states its Theorem A, "every zero of ζ in the strip with ordinate at most T in absolute value is on the line"; the cells of the editions b822 entered left out the words "in the strip", so that read at their words they took in the zeros at the negative even integers (BP-R4, PS-R1, PA-R1, RR-R1, US-R1). In Balance and Positivity, §4 says that the two quantities λ_Z(n) and λ_A(n) are computed from the Taylor coefficients at s = 1, as the formulas above the sentence make them, and not that they are those coefficients (BP-R1). FROM THE NOTE BESIDE THE ITEMS, two keys, INFERRED and open to the author's strike. In Balance and Positivity, §5 stated the theorem in two paragraphs after b822; the paragraph on the compiled statement F1 now ends by naming the theorem of the next paragraph and its range, and the next paragraph states the theorem once, with its hypothesis as The Residue states it and with the third premise of F1 named as the premise its proof does not use (BP-R2, BP-R3). Every new sentence on the theorem was set beside the line of The Residue of the Riemann Hypothesis that opens "*Theorem A.*", character by character, by the generator.
+
+HOW A KEY IS APPLIED. As part 2 of the delivery of (R389) says it (data/b779_keys.txt :3), which this file takes whole: keys in the order of this file, each to the text as the keys before it have left it; REPLACE-PART on a run of characters; found once, applied; found not once, returned with its id and its count. Every key of this file is a REPLACE-PART and none holds a line end. In Balance and Positivity the order matters: BP-R2 and BP-R3 are applied before BP-R4, and BP-R4's anchor is found once at each point of the order.
+
+EACH EDITION: the source, its size and sha256; the new file written beside it; the composition's expected size and sha256. 14 keys in 5 papers: group R 8, and the version keys 6, one a paper and two in the monograph, at its head and at its foot.
+  phase1.5/spectral/BALANCE_AND_POSITIVITY_v1_0_10.md : 27048 bytes, sha256 bb7226680e2de8846bde89cccda2d51e89b4f2531a9b93ce6d5f9bf40118dd46 -> phase1.5/spectral/BALANCE_AND_POSITIVITY_v1_0_11.md : 26859 bytes, sha256 aabdbbb0704a119a8aec69ec35e39d450db216c9fa8ca4920cda7ce821c9e174 ; keys 5
+  day1/A_Place_to_Stand_v7_15.md : 308725 bytes, sha256 0ed1cf7fb1160a9fcb325b2eb71913f971bbbc06321d813a67deb851a199ef2e -> day1/A_Place_to_Stand_v7_16.md : 308738 bytes, sha256 cfac6216dc00cc8b524651690e0ec33ee3baf4c820bbd250593dd9557b5db214 ; keys 3
+  phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE_v1_17.md : 75565 bytes, sha256 0a32b0e0e55450f88f737751a927ea0b8c3036901b3c083db10e8b911b7eacad -> phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE_v1_18.md : 75578 bytes, sha256 413fce94d20820aee4adffef5a53288278a1e26aa1a650a76186659c2d0475e8 ; keys 2
+  phase1.5/proofs/THE_RESIDUE_OF_RH_v2_13.md : 52307 bytes, sha256 0ffddaec9f258ee5f6fdadfdb0f77731713bce3a5a8ffa847d24b9469bc74121 -> phase1.5/proofs/THE_RESIDUE_OF_RH_v2_14.md : 52320 bytes, sha256 0af37ec93ff9c926ba7d2a634bf04f8466ef271299843ebef295211be1f4065f ; keys 2
+  phase1.5/proofs/THE_UNCONDITIONAL_SURROUND_v1_10.md : 38270 bytes, sha256 3ff76821d4a8843c2eeb863a92bddd97ae22bc72b28a4b25a32e97a3cfe282c8 -> phase1.5/proofs/THE_UNCONDITIONAL_SURROUND_v1_11.md : 38283 bytes, sha256 2fbdf6660227c9f6fd2f72e0e9d1aa55dc48bcb89e47751b0a48f70171cd7ef7 ; keys 2
+
+The version keys are dated 2026-12-16. Where the act's date is another day, the seat takes the other dating of this part where the delivery holds it, and else writes no edition and says so in one line. Each composition was computed at the navigator's seat by the rule above, each anchor found once: a control on seen data and no test. The tool's own dry run is the check of record.
+
+WHAT THIS FILE LEAVES OUT: what part 2 of (R432) left out, each as it says there. The fifteen papers inside the gate that this file does not name take no edition.
+
+==== phase1.5/spectral/BALANCE_AND_POSITIVITY_v1_0_10.md ====
+
+KEY BP-R1 | REPLACE-PART | section 4: the two quantities are computed from the Taylor coefficients, as the formulas above the sentence make them | the items of b822's gates (relay data/b822_gate_read_BAL.txt ; data/b822_gate_read_APTS.txt ; data/b822_gate_read_PATHS.txt ; data/b822_gate_read_RES.txt ; data/b822_gate_read_US.txt) ; the words of The Residue's own statement of its Theorem A ; the navigator's wording, the author may strike it
+ANCHOR>>The same two quantities are the Taylor coefficients at s = 1 of log((s − 1)ζ(s)) and of log s + log Γ(s/2) − (s/2) log π, written λ_Z(n) and λ_A(n). The split is Voros's:<<ANCHOR
+NEW>>The same two quantities, written λ_Z(n) and λ_A(n), are computed from the Taylor coefficients at s = 1 of log((s − 1)ζ(s)) and of log s + log Γ(s/2) − (s/2) log π. The split is Voros's:<<NEW
+
+KEY BP-R2 | REPLACE-PART | section 5: the paragraph on the compiled statement F1 ends by naming the theorem the next paragraph states, so that section 5 states it once | the note beside the items in b822's gate read of Balance and Positivity, that section 5 states the theorem in two paragraphs (relay data/b822_gate_read_BAL.txt) ; the author's word of 16 December 2026, 18:18Z ; INFERRED, the navigator's wording, the author may strike it
+ANCHOR>>What is proved in its place is this: if T ≥ 14 and every zero of ζ in the strip with ordinate at most T in absolute value is on the line, then λ_n > 0 for every 1 ≤ n ≤ T². This is Theorem A of *The Residue of the Riemann Hypothesis*, proved there in writing and compiled on named premises, the bound on the count of zeros among them. It does not use the third premise above, and its range is T², where F1 was stated for 2T².<<ANCHOR
+NEW>>What is proved in its place is the theorem of the next paragraph, whose range is T², where F1 was stated for 2T².<<NEW
+
+KEY BP-R3 | REPLACE-PART | section 5: the theorem stated once, with its hypothesis as The Residue states it | the note beside the items in b822's gate read of Balance and Positivity, that section 5 states the theorem in two paragraphs (relay data/b822_gate_read_BAL.txt) ; the author's word of 16 December 2026, 18:18Z ; INFERRED, the navigator's wording, the author may strike it
+ANCHOR>>**A finite range, proved in writing.** For T ≥ 14, if every zero to height T is on the line then λ_n > 0 for every n up to T². The proof is in *The Residue of the Riemann Hypothesis*, Appendix A; it pairs each zero off the line with its reflection and compares two sums by an explicit count of zeros, and it does not use the premise above.<<ANCHOR
+NEW>>**A finite range, proved in writing.** If T ≥ 14 and every zero of ζ in the strip with ordinate at most T in absolute value is on the line, then λ_n > 0 for every 1 ≤ n ≤ T². This is Theorem A of *The Residue of the Riemann Hypothesis*, and its proof is in that paper's Appendix A; the proof pairs each zero off the line with its reflection and compares two sums by an explicit count of zeros, and it does not use the third premise of F1.<<NEW
+
+KEY BP-R4 | REPLACE-PART | the Status cell of the row for the earlier finite-range statement: the hypothesis of the theorem said as The Residue states it, the zeros in the strip | the items of b822's gates (relay data/b822_gate_read_BAL.txt ; data/b822_gate_read_APTS.txt ; data/b822_gate_read_PATHS.txt ; data/b822_gate_read_RES.txt ; data/b822_gate_read_US.txt) ; the words of The Residue's own statement of its Theorem A ; the navigator's wording, the author may strike it
+ANCHOR>>when every zero of ζ with ordinate at most T in absolute value is on the line, T ≥ 14<<ANCHOR
+NEW>>when every zero of ζ in the strip with ordinate at most T in absolute value is on the line, T ≥ 14<<NEW
+
+KEY BP-V1 | REPLACE-PART | version | navigator 2026-12-16
+ANCHOR>>v1.0.10, 2026-12-16<<ANCHOR
+NEW>>v1.0.11, 2026-12-16<<NEW
+
+==== day1/A_Place_to_Stand_v7_15.md ====
+
+KEY PS-R1 | REPLACE-PART | the Status cell of the row for the earlier finite-range statement: the hypothesis of the theorem said as The Residue states it, the zeros in the strip | the items of b822's gates (relay data/b822_gate_read_BAL.txt ; data/b822_gate_read_APTS.txt ; data/b822_gate_read_PATHS.txt ; data/b822_gate_read_RES.txt ; data/b822_gate_read_US.txt) ; the words of The Residue's own statement of its Theorem A ; the navigator's wording, the author may strike it
+ANCHOR>>when every zero of ζ with ordinate at most T in absolute value is on the line, T ≥ 14<<ANCHOR
+NEW>>when every zero of ζ in the strip with ordinate at most T in absolute value is on the line, T ≥ 14<<NEW
+
+KEY PS-V1 | REPLACE-PART | version, at the head | navigator 2026-12-16
+ANCHOR>>**v7.15, 2026-12-16**<<ANCHOR
+NEW>>**v7.16, 2026-12-16**<<NEW
+
+KEY PS-V2 | REPLACE-PART | version, at the foot | navigator 2026-12-16
+ANCHOR>>*v7.15, 2026-12-16*<<ANCHOR
+NEW>>*v7.16, 2026-12-16*<<NEW
+
+==== phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE_v1_17.md ====
+
+KEY PA-R1 | REPLACE-PART | the Status cell of the row for the earlier finite-range statement: the hypothesis of the theorem said as The Residue states it, the zeros in the strip | the items of b822's gates (relay data/b822_gate_read_BAL.txt ; data/b822_gate_read_APTS.txt ; data/b822_gate_read_PATHS.txt ; data/b822_gate_read_RES.txt ; data/b822_gate_read_US.txt) ; the words of The Residue's own statement of its Theorem A ; the navigator's wording, the author may strike it
+ANCHOR>>when every zero of ζ with ordinate at most T in absolute value is on the line, T ≥ 14<<ANCHOR
+NEW>>when every zero of ζ in the strip with ordinate at most T in absolute value is on the line, T ≥ 14<<NEW
+
+KEY PA-V1 | REPLACE-PART | version | navigator 2026-12-16
+ANCHOR>>v1.17, 2026-12-16<<ANCHOR
+NEW>>v1.18, 2026-12-16<<NEW
+
+==== phase1.5/proofs/THE_RESIDUE_OF_RH_v2_13.md ====
+
+KEY RR-R1 | REPLACE-PART | the Status cell of the row for the earlier finite-range statement: the hypothesis of the theorem said as The Residue states it, the zeros in the strip | the items of b822's gates (relay data/b822_gate_read_BAL.txt ; data/b822_gate_read_APTS.txt ; data/b822_gate_read_PATHS.txt ; data/b822_gate_read_RES.txt ; data/b822_gate_read_US.txt) ; the words of The Residue's own statement of its Theorem A ; the navigator's wording, the author may strike it
+ANCHOR>>when every zero of ζ with ordinate at most T in absolute value is on the line, T ≥ 14<<ANCHOR
+NEW>>when every zero of ζ in the strip with ordinate at most T in absolute value is on the line, T ≥ 14<<NEW
+
+KEY RR-V1 | REPLACE-PART | version | navigator 2026-12-16
+ANCHOR>>v2.13, 2026-12-16<<ANCHOR
+NEW>>v2.14, 2026-12-16<<NEW
+
+==== phase1.5/proofs/THE_UNCONDITIONAL_SURROUND_v1_10.md ====
+
+KEY US-R1 | REPLACE-PART | the Status cell of the row for the earlier finite-range statement: the hypothesis of the theorem said as The Residue states it, the zeros in the strip | the items of b822's gates (relay data/b822_gate_read_BAL.txt ; data/b822_gate_read_APTS.txt ; data/b822_gate_read_PATHS.txt ; data/b822_gate_read_RES.txt ; data/b822_gate_read_US.txt) ; the words of The Residue's own statement of its Theorem A ; the navigator's wording, the author may strike it
+ANCHOR>>when every zero of ζ with ordinate at most T in absolute value is on the line, T ≥ 14<<ANCHOR
+NEW>>when every zero of ζ in the strip with ordinate at most T in absolute value is on the line, T ≥ 14<<NEW
+
+KEY US-V1 | REPLACE-PART | version | navigator 2026-12-16
+ANCHOR>>v1.10, 2026-12-16<<ANCHOR
+NEW>>v1.11, 2026-12-16<<NEW
