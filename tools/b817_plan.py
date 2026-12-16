@@ -628,7 +628,8 @@ def matters_text():
 
 def ctl_m():
     M = matters_text()
-    return (M is not None and len(M) == 7 and [x[:4] for x in M] == ['(M%d' % k for k in range(1, 8)]), \
+    # ### b817 mend (defect (h)): the first run (02:24Z) compared four characters, "(M1)", with three, "(M1", and failed on a text it had read
+    return (M is not None and len(M) == 7 and [x[:4] for x in M] == ['(M%d)' % k for k in range(1, 8)]), \
         'block [P]`s matters read from data/b817_texts.txt: seven, (M1) to (M7) in order'
 
 
