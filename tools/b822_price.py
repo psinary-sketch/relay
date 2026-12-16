@@ -82,7 +82,7 @@ assert LIKE['gtools821']['cb'] == 'd6013e2b', LIKE['gtools821']
 assert LIKE['gates821']['ca'] == 'd6013e2b' and LIKE['gates821']['cb'] == '013236ed', LIKE['gates821']
 assert LIKE['q821']['ca'] == 'a230da75' and LIKE['q821']['cb'] == '1dc57813', LIKE['q821']
 assert LIKE['ent821']['ca'] == '1dc57813' and LIKE['ent821']['cb'] == '07e4de8d', LIKE['ent821']
-assert LIKE['ledger821']['ca'] == '07e4de8d' and LIKE['ledger821']['cb'] == '058e610b', LIKE['ledger821']
+assert LIKE['ledger821']['ca'] == '07e4de8d' and LIKE['ledger821']['cb'] == '558709a9', LIKE['ledger821']   # ### mended forward at b822 step zero: row 42 is the ledger-line bank's commit 558709a9 (058e610b, row 41, the papers' commit); the first run refused here, nothing written
 assert LIKE['rec821']['ca'] == 'f0e866c7' and LIKE['rec821']['cb'] == '2d159671', LIKE['rec821']
 CLOSE = round(LIKE['rec821']['hx'] - ROOT_WAIT['b821'] / 3600.0, 2)
 CLOSE_ACT = 'b821'
