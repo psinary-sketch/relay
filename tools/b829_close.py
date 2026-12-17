@@ -245,7 +245,7 @@ def price():
          '### every figure read at the run: the census`s lines by file and column from data/b825_census.json (268 rows, its columns A, B, C, D), the act`s',
          '### Lean lines by git diff --numstat %s %s over its four new files ; the lines to write are the census`s (B) and (C) lines of the files that' % (BASE, tip[:8]),
          '### stand at a form in each place ; (A) rows are called as they stand and (D) rows are not wanted. An estimate is the seat`s and printed so.', '',
-         '## WHAT THIS ACT WROTE, BESIDE THE CENSUS`S ROWS IT STANDS IN THE PLACE OF']]
+         '## WHAT THIS ACT WROTE, BESIDE THE CENSUS`S ROWS IT STANDS IN THE PLACE OF']
     for g, fs in DONE:
         gr = [x for x in GROUPS if x[0] == g][0]
         L.append('  %s %s: Lean lines %d ; the census at %s: (B) and (C) %d lines (A %d, B %d, C %d, D %d)' % (
