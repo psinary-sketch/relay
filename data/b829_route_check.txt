@@ -1,0 +1,85 @@
+b829 -- THE ROUTE CHECK, (R439)(5)(i), by tools/b829_route_check.py at SIDE-explicit-formula dc7a3fed (the branch push-b829-psi)
+
+## THE CONTROL: code hits 1 (want 1, line 3), comment mentions 2 (want 2), binder groups ['{E : ℝ}', '(h : 1 < E)'] (want 2) -- AS WANTED
+
+## SIDEExplicitFormula/Schema/Field23/Psi/Completed.lean -- 212 lines, 14 theorems
+  psi_famBase_eq  :53  hypotheses (none)
+  psiLam_differentiable  :66  hypotheses (none)
+  psiFn_differentiable  :71  hypotheses (none)
+  psi_Lambda0_one_sub  :81  hypotheses {Q : BinForm} (hShape : FamShape Q) (s : ℂ)
+  psiLam_one_sub  :89  hypotheses (s : ℂ)
+  psiLam_eq_half_sub_Lambda  :96  hypotheses {s : ℂ} (_h0 : s ≠ 0) (_h1 : s ≠ 1)
+  psiFn_eq_half_sub_famZqFn  :104  hypotheses {s : ℂ} (_h1 : s ≠ 1)
+  psiA_term  :114  hypotheses (s : ℂ) (n : ℕ)
+  psiA_hasSum  :126  hypotheses {s : ℂ} (hs : 1 < s.re)
+  psiFn_LSeries  :139  hypotheses {s : ℂ} (hs : 1 < s.re)
+  psiLam_real  :157  hypotheses (x : ℝ)
+  psiLam_real_im  :166  hypotheses (x : ℝ)
+  psi_conj_of_real  :172  hypotheses {F : ℂ → ℂ} (hF : Differentiable ℂ F) (hR : ∀ x : ℝ, (F (x : ℂ)).im = 0) (s : ℂ)
+  psiLam_conj  :207  hypotheses (s : ℂ)
+
+## SIDEExplicitFormula/Schema/Field23/Psi/Edge.lean -- 249 lines, 15 theorems
+  absTailTerm_nonneg  :47  hypotheses (a : ℕ → ℝ) (σ : ℝ) (k : ℕ)
+  psi_div_le_div  :54  hypotheses {a b c : ℝ} (ha : 0 ≤ a) (hc : 0 < c) (h : c ≤ b)
+  psiA_abs_le  :61  hypotheses (k : ℕ)
+  psi_absTailTerm_le  :69  hypotheses (σ : ℝ) (k : ℕ)
+  psi_absTail_summable  :83  hypotheses {σ : ℝ} (hσ : 1 < σ)
+  psi_absTailTerm_le_pow  :95  hypotheses (n : ℕ) (k : ℕ)
+  psi_absTail_le_pow  :118  hypotheses (n : ℕ)
+  psi_exists_edge_nat  :125  hypotheses (none)
+  psi_exists_edge  :136  hypotheses (none)
+  psiFn_sub_one_le  :143  hypotheses {E : ℝ} (hE : 1 < E) (s : ℂ) (hs : E ≤ s.re)
+  psiFn_norm_bounds  :180  hypotheses {E : ℝ} (hE : SignedEdge psiA E) (s : ℂ) (hs : E ≤ s.re)
+  psiFn_ne_zero_of_edge_le  :196  hypotheses {E : ℝ} (hE : SignedEdge psiA E) {s : ℂ} (hs : E ≤ s.re)
+  psiLam_ne_zero_of_edge_le  :205  hypotheses {E : ℝ} (hE : SignedEdge psiA E) {s : ℂ} (hs : E ≤ s.re)
+  psiLam_ne_zero_of_re_le  :212  hypotheses {E : ℝ} (hE : SignedEdge psiA E) {s : ℂ} (hs : s.re ≤ 1 - E)
+  signedEdge_control_iff  :222  hypotheses (E : ℝ)
+
+## SIDEExplicitFormula/Schema/Field23/Psi/Config.lean -- 162 lines, 14 theorems
+  psiLam_analyticAt  :40  hypotheses (z : ℂ)
+  psiLam_order_ne_top  :44  hypotheses {E : ℝ} (hE : SignedEdge psiA E) (ρ : ℂ)
+  psiLam_order_cast  :52  hypotheses {E : ℝ} (hE : SignedEdge psiA E) (ρ : ℂ)
+  psi_one_le_mult  :57  hypotheses {E : ℝ} (hE : SignedEdge psiA E) {ρ : ℂ} (h : psiLam ρ = 0)
+  psi_zero_strip  :67  hypotheses {E : ℝ} (hE : SignedEdge psiA E) {ρ : ℂ} (h : psiLam ρ = 0)
+  psi_reflect_zero  :78  hypotheses {ρ : ℂ} (h : psiLam ρ = 0)
+  psiLam_order_one_sub  :82  hypotheses (w : ℂ)
+  psiLam_order_conj  :92  hypotheses (ρ : ℂ)
+  psi_mult_reflect  :100  hypotheses (ρ : ℂ)
+  psi_zero_finite  :110  hypotheses {E : ℝ} (hE : SignedEdge psiA E) {K : Set ℂ} (hK : IsCompact K)
+  psi_finite_window  :121  hypotheses {E : ℝ} (hE : SignedEdge psiA E) (T₁ T₂ : ℝ)
+  psiConfig_spec  :144  hypotheses {E : ℝ} (hE : SignedEdge psiA E)
+  psiConfig_mem_iff  :150  hypotheses {E : ℝ} (hE : SignedEdge psiA E) (s : ℂ)
+  psi_exists_config  :154  hypotheses (none)
+
+## SIDEExplicitFormula/Schema/Field23/Psi/LogDeriv.lean -- 245 lines, 16 theorems
+  psiWt_nonneg  :48  hypotheses (E : ℝ) (k : ℕ)
+  psiUt_nonneg  :51  hypotheses (E : ℝ) (k : ℕ)
+  psiVt_nonneg  :54  hypotheses (E : ℝ) (k : ℕ)
+  psi_Ut_step  :59  hypotheses (E : ℝ) {n : ℕ} (hn : 2 ≤ n)
+  psi_Ut_sum_eq  :88  hypotheses (E : ℝ) (N : ℕ)
+  psi_Wt_tQ_le  :100  hypotheses {E : ℝ} (hE : 1 < E) (N : ℕ)
+  psi_Ut_sum_le  :111  hypotheses {E : ℝ} (hE : SignedEdge psiA E) (hv : Summable (psiVt E)) (N : ℕ)
+  psi_Vt_le  :140  hypotheses (E : ℝ) (k : ℕ)
+  psi_Vt_summable  :154  hypotheses {E : ℝ} (hE : 1 < E)
+  psi_lc_summable  :168  hypotheses {E : ℝ} (hE : SignedEdge psiA E) {s : ℂ} (hs : E ≤ s.re)
+  psi_conv_eq  :192  hypotheses {n : ℕ} (hn : n ≠ 0)
+  psiA_LSeriesSummable  :203  hypotheses {s : ℂ} (hs : 1 < s.re)
+  psiA_abscissa  :206  hypotheses {E : ℝ} (hE : 1 < E) {s : ℂ} (hs : E ≤ s.re)
+  psi_series  :214  hypotheses {E : ℝ} (hE : SignedEdge psiA E) {s : ℂ} (hs : E ≤ s.re)
+  psiFn_deriv  :221  hypotheses {E : ℝ} (hE : 1 < E) {s : ℂ} (hs : E ≤ s.re)
+  psiFn_logDeriv_of_edge  :232  hypotheses {E : ℝ} (hE : SignedEdge psiA E) (s : ℂ) (hs : E ≤ s.re)
+
+## THE FAMILY`S STATEMENTS OF THE REAL AXIS BEYOND 1 AND ITS CARRIER, NAMED IN THE CODE OF THE NEW FILES (comments blanked)
+  famContinuation_ne_zero_of_real_one_lt: NO
+  famZqFn_ne_zero_of_real_one_lt: NO
+  famXi_ne_zero_of_real_one_lt: NO
+  LambdaQZeros: NO
+
+## THE SAME NAMES IN COMMENTS (prose, not a YES of (5)(i)), printed apart: 1
+  LambdaQZeros  Config.lean:20  (`LambdaQZeros`, FamZeros.lean :112) excludes `0`, `1` and the negative whole numbers; this one excludes nothing.
+
+## THE CARRIER OF THE CONFIGURATION OF [T](3), AS STATED: YES
+  the field: carrier := {s : ℂ | psiLam s = 0}
+  the statement: theorem psiConfig_mem_iff {E : ℝ} (hE : SignedEdge psiA E) (s : ℂ) : s ∈ (psiConfig hE).carrier ↔ psiLam s = 0 := Iff.rfl
+
+### THE ROUTE CHECK: theorems 59 in 4 files ; the real axis beyond 1 named in code: NO ; LambdaQZeros in code: NO ; the carrier the zero set: YES ; comment mentions 1
