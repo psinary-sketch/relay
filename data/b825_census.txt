@@ -1,0 +1,369 @@
+b825 -- THE CENSUS OF THE CHAIN FOR THE CRITERION AT L(s, psi), (R435)(4)(c), [T](3): A BANK AND NO LEAN
+
+### the declarations and their lengths listed by tools/b825_census.py list from the files at v0.61 (9644ae03), data/b825_census_list.json;
+### the column of each row, its read and its phrase are the seat`s, entered in data/b825_census_columns.json and copied here as entered;
+### the closing parts are the seat`s, entered in data/b825_census_seat.json. The tool says of no row what its column is.
+
+## THE FILES (25)
+  Schema/ZQ/FamShape.lean                                       65 lines (named, named, closure)
+  Schema/ZQ/FamCont.lean                                       246 lines (named, named, closure)
+  Schema/ZQ/FamBound.lean                                      281 lines (named, named, closure)
+  Schema/ZQ/FamGrowth.lean                                     517 lines (named, named, closure)
+  Schema/ZQ/FamRealAxis.lean                                    66 lines (named, named, closure)
+  Schema/ZQ/FamLead.lean                                       110 lines (named)
+  Schema/ZQ/FamZeros.lean                                      339 lines (named, named, closure)
+  Schema/ZQ/FamCount.lean                                      415 lines (named, named, closure)
+  Schema/ZQ/FamLogDeriv.lean                                   301 lines (named, named, closure)
+  Schema/ZQ/EF/FamCoeffControl.lean                             42 lines (EF Fam)
+  Schema/ZQ/EF/FamContour.lean                                 405 lines (EF Fam, EF Fam, closure)
+  Schema/ZQ/EF/FamFullLine.lean                                236 lines (EF Fam, EF Fam, closure)
+  Schema/ZQ/EF/FamHeights.lean                                 369 lines (EF Fam, EF Fam, closure)
+  Schema/ZQ/EF/FamLandau.lean                                  266 lines (EF Fam, EF Fam, closure)
+  Schema/ZQ/EF/FamLines.lean                                   392 lines (EF Fam, EF Fam, closure)
+  Schema/ZQ/EF/FamMain.lean                                    253 lines (EF Fam, EF Fam, closure)
+  Schema/ZQ/EF/FamMainAll.lean                                  76 lines (EF Fam, EF Fam, closure)
+  Schema/ZQ/EF/FamMainB0.lean                                   64 lines (EF Fam)
+  Schema/ZQ/EF/FamStatement.lean                                99 lines (EF Fam)
+  Schema/ZQ/EF/FamWide.lean                                    264 lines (EF Fam)
+  Schema/ZQ/EF/FamXi.lean                                      230 lines (EF Fam, EF Fam, closure)
+  Schema/ZQ/EF/FamXiControl.lean                                40 lines (EF Fam)
+  Schema/ZQ/EF/FamZeroSum.lean                                 232 lines (EF Fam, EF Fam, closure)
+  Schema/ZQ/Criterion/Criterion.lean                            60 lines (closure)
+  Schema/ZQ/FamFEPair.lean                                     215 lines (closure)
+
+## [T](4)(iii) THE CONTROL, BEFORE THE READ: theorems listed 240 ; in the print list 240 ; listed and not printed 0 ; printed under the files` namespaces and not listed 169
+
+## THE ROWS: file :line kind name (length) | column | read | phrase
+  Schema/ZQ/FamShape.lean :32 structure FamShape (21) | B | READ WHOLE | a hypothesis on a single form, satisfied by each of the two forms of psiLam; at psiA the analogues (summability, inversion) follow by subtracting the two forms' fields
+  Schema/ZQ/FamShape.lean :53 theorem famShape_of_a_one_b_one (10) | D | READ WHOLE | Tier 1 supply only for a=b=1; formTwoOneThree has a=2, so psiLam takes FamShape from famShape_all (FamStatement.lean:31) instead; still serves the control
+  Schema/ZQ/FamCont.lean :29 def famLam (2) | B | READ WHOLE | depends only on D; control and formTwoOneThree share D = 23, so one base serves psiLam
+  Schema/ZQ/FamCont.lean :31 theorem famLam_pos (1) | B | READ WHOLE | discriminant only; shared D = 23
+  Schema/ZQ/FamCont.lean :33 theorem fam_pi_mul_cc (3) | B | READ WHOLE | discriminant only; shared D = 23
+  Schema/ZQ/FamCont.lean :38 theorem famBase_eq (2) | B | READ WHOLE | discriminant only; shared D = 23
+  Schema/ZQ/FamCont.lean :40 theorem famBase_ne (1) | B | READ WHOLE | discriminant only; shared D = 23
+  Schema/ZQ/FamCont.lean :42 theorem famBase_cpow_ne (2) | B | READ WHOLE | discriminant only; shared D = 23
+  Schema/ZQ/FamCont.lean :46 theorem famHasSum_theta_sub_one (37) | B | READ WHOLE | linear in the theta series; at psiA the two '-1's cancel, giving sum psiA k e^{-lam k t} = (theta_C - theta_F)/2
+  Schema/ZQ/FamCont.lean :84 theorem famPair_Lambda_eq_of_re (40) | B | READ WHOLE | result is linear: subtracting the two forms' identities gives it for psiLam (Lambda poles cancel, Lambda0 difference); the norm_natCast step at :98 is per-form and is not needed for the difference
+  Schema/ZQ/FamCont.lean :125 theorem famPair_Lambda_eq (6) | D | READ WHOLE | concerns the pole terms -1/s - 1/(1-s), which cancel in psiLam = (Lambda0_C - Lambda0_F)/2
+  Schema/ZQ/FamCont.lean :132 def famZqFn (3) | B | READ WHOLE | linear in Lambda0 with a shared base (D = 23); at psiLam the polar corrections cancel, leaving famBase^s Gamma(s)^{-1} psiLam(s)
+  Schema/ZQ/FamCont.lean :136 theorem mul_famZqFn_eq (6) | B | READ WHOLE | linear identity; for the difference the pole terms drop out and it reads famBase^(-s)Gamma(s)*psiZ(s) = psiLam(s)
+  Schema/ZQ/FamCont.lean :142 theorem famZqFn_agrees (8) | B | READ WHOLE | linear: difference of the two agreements gives agreement with the psiA series
+  Schema/ZQ/FamCont.lean :151 theorem famZqFn_holomorphic (18) | B | READ WHOLE | by the same proof the difference is holomorphic, and on all of C since the 1/(1-s) terms cancel
+  Schema/ZQ/FamCont.lean :170 theorem famZqFn_functional_equation (8) | B | READ WHOLE | only through the functional equation, which is linear; psiLam(s) = psiLam(1-s) by subtraction (same base)
+  Schema/ZQ/FamCont.lean :180 def famThetaFr (4) | B | READ WHOLE | linear in theta; in the difference the subtracted 1 and t^{-1} cancel
+  Schema/ZQ/FamCont.lean :184 theorem famF_modif_real (16) | B | READ WHOLE | linear in theta
+  Schema/ZQ/FamCont.lean :202 theorem famPair_Lambda0_real (12) | B | READ WHOLE | a difference of two real values is real
+  Schema/ZQ/FamCont.lean :214 theorem famZqFn_real (14) | B | READ WHOLE | linear; the psi analogue is real at every real x (no exclusion of 1 needed)
+  Schema/ZQ/FamCont.lean :230 theorem famZqFn_continuation (7) | B | READ WHOLE | each field transfers linearly; a psi version needs FamContinuation restated with psiA coefficients (and holomorphy everywhere)
+  Schema/ZQ/FamCont.lean :241 theorem exists_famContinuation (6) | B | READ WHOLE | linear, as famZqFn_continuation
+  Schema/ZQ/FamBound.lean :32 def famTailTerm (3) | C | READ WHOLE | Uses r(k) >= 0 (made nonnegative so the tail is a majorant, see line 45); at psiA a tail of |psiA k| with m = 1 is wanted.
+  Schema/ZQ/FamBound.lean :36 def famTail (2) | C | READ WHOLE | Nonnegativity of the terms (counts >= 0, line 45); at psiA it has to be redefined with |psiA k|.
+  Schema/ZQ/FamBound.lean :39 def FamEdge (2) | C | READ WHOLE | Leading coefficient is a count r(m) >= 1 (used at line 160); at psiA m = 1 and psiA 1 = 1, so the analogue needs the |psiA| tail to be < 1.
+  Schema/ZQ/FamBound.lean :41 theorem famTailTerm_nonneg (5) | C | READ WHOLE | famR Q k >= 0 (Nat.cast_nonneg), line 45; false for signed psiA.
+  Schema/ZQ/FamBound.lean :47 theorem famTailTerm_le (9) | C | READ WHOLE | r(m)/m^sigma >= 0 (Nat.cast_nonneg), line 52.
+  Schema/ZQ/FamBound.lean :57 theorem famTailTerm_summable (4) | C | READ WHOLE | Comparison test needs nonneg terms (famTailTerm_nonneg), line 59; at psiA |psiA| <= (r_c + r_2)/2 gives summability by a new short argument.
+  Schema/ZQ/FamBound.lean :62 theorem famTail_nonneg (2) | B | READ WHOLE | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famTailTerm_nonneg
+  Schema/ZQ/FamBound.lean :66 theorem famTail_eq (18) | B | READ WHOLE | Linear in the coefficients; m = 1 at psiA, and summability of psiA/k^sigma follows from both forms' summability.
+  Schema/ZQ/FamBound.lean :85 theorem famTailTerm_anti (13) | C | READ WHOLE | Multiplies the inequality by r(k) >= 0 (Nat.cast_nonneg), line 96.
+  Schema/ZQ/FamBound.lean :98 theorem famTail_anti (4) | B | READ WHOLE | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famTailTerm_anti
+  Schema/ZQ/FamBound.lean :104 theorem famEdge_mono (4) | B | READ WHOLE | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famTail_anti
+  Schema/ZQ/FamBound.lean :110 theorem famTailTerm_le_half (42) | C | READ WHOLE | r(k) >= 0 (Nat.cast_nonneg), line 140; vanishing below the leading value, line 118.
+  Schema/ZQ/FamBound.lean :152 theorem famTail_le_half (6) | B | READ WHOLE | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famTailTerm_le_half
+  Schema/ZQ/FamBound.lean :159 theorem exists_famEdge_nat (12) | C | READ WHOLE | 1 <= r(m), the leading coefficient a positive whole number (famR_famLead_pos), line 160; at psiA psiA 1 = 1 has to be supplied directly.
+  Schema/ZQ/FamBound.lean :173 theorem exists_famEdge (6) | B | READ WHOLE | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches exists_famEdge_nat
+  Schema/ZQ/FamBound.lean :179 theorem famZqFn_sub_le (51) | C | READ WHOLE | The norm of a coefficient equals the count, |r(k)| = r(k) (Complex.norm_natCast), line 211; with |psiA k| in the tail the same bound goes through.
+  Schema/ZQ/FamBound.lean :231 theorem famZqFn_norm_ge (10) | C | READ WHOLE | |r(m)| = r(m) since it is a count (norm_natCast), line 234; also takes on famZqFn_sub_le.
+  Schema/ZQ/FamBound.lean :242 theorem famZqFn_norm_le (17) | C | READ WHOLE | |r(m)| = r(m) (count), line 245; the leading value m >= 1 is a whole number, line 254.
+  Schema/ZQ/FamBound.lean :260 theorem famZqFn_ne_zero_of_edge_le (7) | B | READ WHOLE | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famZqFn_norm_ge
+  Schema/ZQ/FamBound.lean :270 theorem famZqFn_halfPlane (11) | B | READ WHOLE | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famZqFn_sub_le, famZqFn_norm_ge, exists_famEdge_nat
+  Schema/ZQ/FamGrowth.lean :36 def famA (3) | B | READ WHOLE | Linear in the pair; for control minus formTwoOneThree (same discriminant -23, same base) the -1 and Gamma(s+1) polar terms cancel, leaving base^s (1-s) Gamma(s)^-1 times the Lambda0 difference; at psiLam the (1-s) factor is not needed, since there is no pole
+  Schema/ZQ/FamGrowth.lean :39 theorem famA_differentiable (12) | B | READ WHOLE | Closure under differences; the difference of the two Lambda0 is entire
+  Schema/ZQ/FamGrowth.lean :52 theorem famA_aux (4) | A | READ WHOLE | Pure ring identity
+  Schema/ZQ/FamGrowth.lean :57 theorem famA_eq (4) | B | READ WHOLE | Linear identity; at psiLam it holds with no exclusion at s=1, since there is no pole
+  Schema/ZQ/FamGrowth.lean :63 theorem famFE (8) | B | READ WHOLE | Through the functional equation only; the difference of two pairs with the same base and sign satisfies the same equation
+  Schema/ZQ/FamGrowth.lean :71 theorem famBase_cpow_norm (2) | B | READ WHOLE | Concerns the base only; control and formTwoOneThree have the same discriminant, so the same base
+  Schema/ZQ/FamGrowth.lean :74 theorem famBase_cpow_le (8) | B | READ WHOLE | Base only, no coefficients
+  Schema/ZQ/FamGrowth.lean :85 theorem famLam0_bounded (31) | B | READ WHOLE | Mellin domination; the difference of two f_modif's is integrable the same way
+  Schema/ZQ/FamGrowth.lean :116 theorem famGamma_Icc_bound (15) | A | READ WHOLE | Gamma fact, no form
+  Schema/ZQ/FamGrowth.lean :132 theorem famInvGamma_add_nat (22) | A | READ WHOLE | Gamma recurrence fact
+  Schema/ZQ/FamGrowth.lean :155 theorem famInvGamma_strip (30) | A | READ WHOLE | Reflection formula plus recurrence, no form
+  Schema/ZQ/FamGrowth.lean :186 theorem famGamma_add_nat_le (17) | A | READ WHOLE | Gamma recurrence fact
+  Schema/ZQ/FamGrowth.lean :204 def famShift (2) | A | READ WHOLE | Real number
+  Schema/ZQ/FamGrowth.lean :206 theorem famShift_zero (3) | A | READ WHOLE | Arithmetic
+  Schema/ZQ/FamGrowth.lean :210 theorem famShift_re (2) | A | READ WHOLE | Arithmetic
+  Schema/ZQ/FamGrowth.lean :213 theorem famShift_im (2) | A | READ WHOLE | Arithmetic
+  Schema/ZQ/FamGrowth.lean :216 theorem one_le_norm_famShift (7) | A | READ WHOLE | Arithmetic
+  Schema/ZQ/FamGrowth.lean :224 theorem norm_one_sub_le_famShift (6) | A | READ WHOLE | Arithmetic
+  Schema/ZQ/FamGrowth.lean :231 theorem norm_add_nat_le_famShift (12) | A | READ WHOLE | Arithmetic
+  Schema/ZQ/FamGrowth.lean :245 theorem famA_right (18) | C | READ WHOLE | Line 255: hR0 by Nat.cast_nonneg of famR Q (famLead Q) and famTail_nonneg; line 258: famZqFn_norm_le gives the bound r(m)+tail. At psiA the Dirichlet-series bound on Re s >= E wants a new argument (e.g. |psiA n| <= average of the two counts); the edge's 1 < E (hE.1) is all that is used of FamEdge here
+  Schema/ZQ/FamGrowth.lean :264 theorem famA_left (87) | B | READ WHOLE | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famZqFn_norm_le at 1 - s
+  Schema/ZQ/FamGrowth.lean :352 theorem famA_strip_bound (63) | B | READ WHOLE | A-priori order from Lambda0 bounded by the Mellin integral; linear in the pair
+  Schema/ZQ/FamGrowth.lean :418 theorem famA_growth (86) | C | READ WHOLE | Line 476: hR0 by Nat.cast_nonneg of famR Q (famLead Q); lines 479-491: M = (r(m)+tail)(1 + lam^-(2+2n)) from famA_right/famA_left. The PL part carries over as B once a right-line bound for psiLam is supplied
+  Schema/ZQ/FamGrowth.lean :504 theorem exists_famGrowth (12) | B | READ AT ITS USES OF THE FORM | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches exists_famEdge_nat
+  Schema/ZQ/FamRealAxis.lean :28 theorem famR_one_pos (3) | D | READ WHOLE | the leading index at psiLam is 1 and psiA 1 = 1 a value (famR_formTwoOneThree_one beside the control`s count 2): the count-built leading value and its lemmas are not wanted
+  Schema/ZQ/FamRealAxis.lean :32 theorem famContinuation_ne_zero_of_real_one_lt (27) | C | READ WHOLE | all coefficients >= 0, lines 50-51, plus the leading count > 0, line 52; fails at psiA (both signs), so the real axis beyond 1 wants a new argument (e.g. psiA 1 = 1 dominating the tail for x large, not for all x > 1)
+  Schema/ZQ/FamRealAxis.lean :60 theorem famZqFn_ne_zero_of_real_one_lt (4) | B | READ AT ITS USES OF THE FORM | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famContinuation_ne_zero_of_real_one_lt
+  Schema/ZQ/FamLead.lean :23 theorem famR_ne_zero_of_eval (6) | D | READ WHOLE | the leading index at psiLam is 1 and psiA 1 = 1 a value (famR_formTwoOneThree_one beside the control`s count 2): the count-built leading value and its lemmas are not wanted
+  Schema/ZQ/FamLead.lean :30 theorem fam_eval_one_zero (3) | D | READ WHOLE | form-only fact; at psiA the leading index 1 with psiA 1 = 1 is known directly
+  Schema/ZQ/FamLead.lean :34 theorem exists_famR_ne_zero (6) | D | READ WHOLE | the leading index at psiLam is 1 and psiA 1 = 1 a value (famR_formTwoOneThree_one beside the control`s count 2): the count-built leading value and its lemmas are not wanted
+  Schema/ZQ/FamLead.lean :41 def famLead (2) | D | READ WHOLE | the leading index at psiLam is 1 and psiA 1 = 1 a value (famR_formTwoOneThree_one beside the control`s count 2): the count-built leading value and its lemmas are not wanted
+  Schema/ZQ/FamLead.lean :43 theorem famLead_spec (2) | D | READ WHOLE | the leading index at psiLam is 1 and psiA 1 = 1 a value (famR_formTwoOneThree_one beside the control`s count 2): the count-built leading value and its lemmas are not wanted
+  Schema/ZQ/FamLead.lean :46 theorem one_le_famLead (2) | D | READ WHOLE | the leading index at psiLam is 1 and psiA 1 = 1 a value (famR_formTwoOneThree_one beside the control`s count 2): the count-built leading value and its lemmas are not wanted
+  Schema/ZQ/FamLead.lean :49 theorem famLead_pos (2) | D | READ WHOLE | the leading index at psiLam is 1 and psiA 1 = 1 a value (famR_formTwoOneThree_one beside the control`s count 2): the count-built leading value and its lemmas are not wanted
+  Schema/ZQ/FamLead.lean :52 theorem famLead_pos_real (2) | D | READ WHOLE | the leading index at psiLam is 1 and psiA 1 = 1 a value (famR_formTwoOneThree_one beside the control`s count 2): the count-built leading value and its lemmas are not wanted
+  Schema/ZQ/FamLead.lean :55 theorem one_le_famLead_real (2) | D | READ WHOLE | the leading index at psiLam is 1 and psiA 1 = 1 a value (famR_formTwoOneThree_one beside the control`s count 2): the count-built leading value and its lemmas are not wanted
+  Schema/ZQ/FamLead.lean :59 theorem famR_famLead_pos (3) | D | READ WHOLE | the leading index at psiLam is 1 and psiA 1 = 1 a value (famR_formTwoOneThree_one beside the control`s count 2): the count-built leading value and its lemmas are not wanted
+  Schema/ZQ/FamLead.lean :62 theorem famR_famLead_pos_real (2) | D | READ WHOLE | the leading index at psiLam is 1 and psiA 1 = 1 a value (famR_formTwoOneThree_one beside the control`s count 2): the count-built leading value and its lemmas are not wanted
+  Schema/ZQ/FamLead.lean :66 theorem famR_eq_zero_of_lt_famLead (8) | D | READ WHOLE | the leading index at psiLam is 1 and psiA 1 = 1 a value (famR_formTwoOneThree_one beside the control`s count 2): the count-built leading value and its lemmas are not wanted
+  Schema/ZQ/FamLead.lean :75 theorem famLead_le (3) | D | READ WHOLE | the leading index at psiLam is 1 and psiA 1 = 1 a value (famR_formTwoOneThree_one beside the control`s count 2): the count-built leading value and its lemmas are not wanted
+  Schema/ZQ/FamLead.lean :79 theorem famLead_eq (6) | D | READ WHOLE | the leading index at psiLam is 1 and psiA 1 = 1 a value (famR_formTwoOneThree_one beside the control`s count 2): the count-built leading value and its lemmas are not wanted
+  Schema/ZQ/FamLead.lean :86 theorem famLead_eq_one_iff (8) | D | READ WHOLE | the leading index at psiLam is 1 and psiA 1 = 1 a value (famR_formTwoOneThree_one beside the control`s count 2): the count-built leading value and its lemmas are not wanted
+  Schema/ZQ/FamLead.lean :94 theorem famLead_eq_one (2) | D | READ WHOLE | the leading index at psiLam is 1 and psiA 1 = 1 a value (famR_formTwoOneThree_one beside the control`s count 2): the count-built leading value and its lemmas are not wanted
+  Schema/ZQ/FamLead.lean :98 def famLeadRatio (2) | D | READ WHOLE | the leading index at psiLam is 1 and psiA 1 = 1 a value (famR_formTwoOneThree_one beside the control`s count 2): the count-built leading value and its lemmas are not wanted
+  Schema/ZQ/FamLead.lean :100 theorem famLeadRatio_pos (2) | D | READ WHOLE | the leading index at psiLam is 1 and psiA 1 = 1 a value (famR_formTwoOneThree_one beside the control`s count 2): the count-built leading value and its lemmas are not wanted
+  Schema/ZQ/FamLead.lean :103 theorem one_lt_famLeadRatio (4) | D | READ WHOLE | the leading index at psiLam is 1 and psiA 1 = 1 a value (famR_formTwoOneThree_one beside the control`s count 2): the count-built leading value and its lemmas are not wanted
+  Schema/ZQ/FamZeros.lean :32 theorem famZq_differentiableAt (3) | B | READ WHOLE | holomorphy off the pole; psiLam is entire, stronger
+  Schema/ZQ/FamZeros.lean :36 theorem famZq_analyticOnNhd (4) | B | READ WHOLE | analyticity off the pole; holds for psiLam everywhere
+  Schema/ZQ/FamZeros.lean :42 theorem famZq_conj_of_one_lt_re (21) | B | READ WHOLE | needs real coefficients only; psiA real (line 61 uses conj_natCast, swap for real cast)
+  Schema/ZQ/FamZeros.lean :64 theorem famZq_conj (27) | B | READ WHOLE | real coefficients + identity theorem; psiLam entire so on all of C
+  Schema/ZQ/FamZeros.lean :91 theorem famA_one (5) | D | READ WHOLE | concerns the pole: famA's nonvanishing at 1 comes from the polar part, absent at psiLam
+  Schema/ZQ/FamZeros.lean :98 theorem famA_zero_finite (14) | D | READ WHOLE | its witness that famA is not zero is the pole`s value at 1; at psiLam a nonvanishing point far right (psiA 1 = 1 beyond the edge) serves
+  Schema/ZQ/FamZeros.lean :112 theorem famRho_mem (2) | B | READ WHOLE | definitional unfolding of the zero set
+  Schema/ZQ/FamZeros.lean :115 theorem famRho_gamma_ne (7) | B | READ WHOLE | uses rho != 0 and not a negative integer only
+  Schema/ZQ/FamZeros.lean :125 theorem famRho_gamma_one_sub (14) | B | READ WHOLE | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famZqFn_ne_zero_of_real_one_lt (the real axis beyond 1)
+  Schema/ZQ/FamZeros.lean :139 theorem famRho_re_lt (5) | B | READ WHOLE | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches FamEdge and famZqFn_ne_zero_of_edge_le
+  Schema/ZQ/FamZeros.lean :145 theorem famRho_re_gt (12) | B | READ WHOLE | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches the edge and famRho_gamma_one_sub
+  Schema/ZQ/FamZeros.lean :158 theorem famZeros_strip (4) | B | READ WHOLE | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famRho_re_gt, famRho_re_lt
+  Schema/ZQ/FamZeros.lean :162 theorem famRho_conj (18) | B | READ WHOLE | needs real coefficients via famZq_conj, line 179
+  Schema/ZQ/FamZeros.lean :181 theorem famRho_one_sub (18) | B | READ WHOLE | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famZqFn_ne_zero_of_real_one_lt
+  Schema/ZQ/FamZeros.lean :200 theorem famZq_order_ne_top (10) | B | READ WHOLE | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches Z(2) != 0 from the real axis beyond 1
+  Schema/ZQ/FamZeros.lean :211 theorem famZq_order_cast (3) | B | READ WHOLE | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famZq_order_ne_top
+  Schema/ZQ/FamZeros.lean :215 theorem famZq_analyticAt (3) | B | READ WHOLE | analyticity; psiLam entire
+  Schema/ZQ/FamZeros.lean :219 theorem famRho_one_le_mult (7) | B | READ WHOLE | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famZq_order_cast
+  Schema/ZQ/FamZeros.lean :227 theorem famZq_order_conj (8) | B | READ WHOLE | real coefficients via famZq_conj, line 232
+  Schema/ZQ/FamZeros.lean :236 theorem famPairLam_analyticAt (9) | B | READ WHOLE | linear in Lambda0; at psiLam the polar parts cancel and it is entire
+  Schema/ZQ/FamZeros.lean :246 theorem famQpow_differentiable (2) | B | READ WHOLE | both forms have discriminant -23, same famBase
+  Schema/ZQ/FamZeros.lean :250 theorem famZq_order_eq_Lam (18) | B | READ WHOLE | linear relation Z = base^s/Gamma * Lambda, holds for the difference
+  Schema/ZQ/FamZeros.lean :268 theorem famPairLam_order_one_sub (10) | B | READ WHOLE | functional equation only
+  Schema/ZQ/FamZeros.lean :279 theorem famRho_mult_reflect (12) | B | READ WHOLE | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famRho_one_sub
+  Schema/ZQ/FamZeros.lean :293 theorem famRho_finite_window (13) | B | READ WHOLE | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches the edge, and famA_zero_finite (D, the pole)
+  Schema/ZQ/FamZeros.lean :307 def famZeroConfig (10) | B | READ WHOLE | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches the strip and the window
+  Schema/ZQ/FamZeros.lean :317 theorem famZeroConfig_edge (2) | B | READ WHOLE | definitional
+  Schema/ZQ/FamZeros.lean :321 theorem famZeros_holds (8) | B | READ WHOLE | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famZq_order_cast
+  Schema/ZQ/FamZeros.lean :331 theorem exists_famZeros (7) | B | READ WHOLE | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches exists_famEdge_nat
+  Schema/ZQ/FamCount.lean :41 theorem fam_finsum_mult_mono (9) | A | READ WHOLE | pure finite-sum monotonicity over FamConfig; no form, no coefficients
+  Schema/ZQ/FamCount.lean :51 theorem fam_N_le_two_mul_half (45) | A | READ WHOLE | over FamConfig only; at psiLam needs a FamConfig whose reflect fields come from psiLam's functional equation (shared s↦1−s symmetry, same discriminant −23)
+  Schema/ZQ/FamCount.lean :97 theorem famA_order_eq (12) | B | READ WHOLE | only the identity famA = (1−s)·Z; at psiLam (entire, no pole) the same proof works with (1−s)·psiLam, or the step is unneeded
+  Schema/ZQ/FamCount.lean :109 theorem famA_orderNat_eq (4) | B | READ WHOLE | corollary of famA_order_eq; linear/structural
+  Schema/ZQ/FamCount.lean :115 def famG (2) | B | READ WHOLE | definition by composition; replace famA by the psiLam analogue
+  Schema/ZQ/FamCount.lean :117 theorem famComp_affine (5) | B | READ WHOLE | needs only that the function is entire; psiLam is entire
+  Schema/ZQ/FamCount.lean :123 theorem famG_analyticAt (3) | B | READ WHOLE | entireness only
+  Schema/ZQ/FamCount.lean :128 theorem analyticOrderNatAt_famG (18) | B | READ WHOLE | general order transport; form only as index
+  Schema/ZQ/FamCount.lean :146 theorem famCentre_re (4) | A | READ WHOLE | complex arithmetic
+  Schema/ZQ/FamCount.lean :151 theorem famCentre_im (4) | A | READ WHOLE | complex arithmetic
+  Schema/ZQ/FamCount.lean :156 theorem famKappa_re (3) | A | READ WHOLE | complex arithmetic
+  Schema/ZQ/FamCount.lean :160 theorem famKappa_im (3) | A | READ WHOLE | complex arithmetic
+  Schema/ZQ/FamCount.lean :166 theorem famA_lower (22) | B | READ WHOLE | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches the edge (tail below the leading coefficient)
+  Schema/ZQ/FamCount.lean :188 def famHalf (5) | A | READ WHOLE | definition over FamConfig
+  Schema/ZQ/FamCount.lean :193 theorem famHalf_count (193) | B | READ WHOLE | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famA_lower and famA_growth
+  Schema/ZQ/FamCount.lean :387 theorem famCount_holds (16) | B | READ WHOLE | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famHalf_count
+  Schema/ZQ/FamCount.lean :406 theorem exists_famCount (9) | B | READ AT ITS USES OF THE FORM | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches exists_famEdge_nat
+  Schema/ZQ/FamLogDeriv.lean :34 def famC (6) | B | READ WHOLE | pure recursion on a coefficient sequence with a(1) != 0; at psiA restate over a real sequence (psiA 1 = 1), same definition
+  Schema/ZQ/FamLogDeriv.lean :40 theorem famC_le_one (2) | B | READ WHOLE | definitional; holds for the recursion on any sequence
+  Schema/ZQ/FamLogDeriv.lean :44 theorem famC_eq_zero_of_famR_one (5) | D | READ WHOLE | concerns forms not representing 1; psiA 1 = 1, so the degenerate case never arises at psiLam
+  Schema/ZQ/FamLogDeriv.lean :49 theorem famC_eq (14) | B | READ WHOLE | algebraic identity of the recursion; same proof for any real sequence with a(1) != 0
+  Schema/ZQ/FamLogDeriv.lean :65 theorem famC_conv (12) | B | READ WHOLE | convolution identity holds for any real sequence with a(1) != 0
+  Schema/ZQ/FamLogDeriv.lean :78 def famWt (2) | C | READ WHOLE | used as an absolute series term; serves as |a(k)|/k^E only because r(k) >= 0; at psiA replace by |psiA k|/k^E
+  Schema/ZQ/FamLogDeriv.lean :81 def famUt (2) | B | READ WHOLE | already in absolute value; carries over with psiA's c
+  Schema/ZQ/FamLogDeriv.lean :84 def famVt (2) | C | READ WHOLE | serves as an absolute majorant only because r(k) >= 0; at psiA needs |psiA k| log k / k^E
+  Schema/ZQ/FamLogDeriv.lean :86 theorem famWt_nonneg (2) | C | READ WHOLE | nonnegativity of famR counts, line 87 (Nat.cast_nonneg); false for psiA of both signs
+  Schema/ZQ/FamLogDeriv.lean :89 theorem famUt_nonneg (2) | B | READ WHOLE | absolute value; same proof at psiA
+  Schema/ZQ/FamLogDeriv.lean :92 theorem famVt_nonneg (2) | C | READ WHOLE | nonnegativity of famR counts, line 93 (Nat.cast_nonneg)
+  Schema/ZQ/FamLogDeriv.lean :96 theorem famUt_step (33) | C | READ WHOLE | r(n/d) >= 0 at line 104, r(n) log n >= 0 at lines 99/110, r(1) > 0 at line 107; at psiA |psiA| would replace psiA (|psiA 1| = 1 still works)
+  Schema/ZQ/FamLogDeriv.lean :129 theorem famUt_sum_eq (10) | B | READ WHOLE | uses only famC_le_one; same at psiA
+  Schema/ZQ/FamLogDeriv.lean :141 theorem famWt_tQ_le (12) | B | READ WHOLE | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famTailTerm_nonneg
+  Schema/ZQ/FamLogDeriv.lean :154 theorem famUt_sum_le (31) | B | READ WHOLE | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famWt_nonneg, famVt_nonneg (its r(1) >= 1 is psiA 1 = 1, a value)
+  Schema/ZQ/FamLogDeriv.lean :186 abbrev famAc (2) | B | READ WHOLE | coercion; at psiA the complex coefficients psiA k
+  Schema/ZQ/FamLogDeriv.lean :189 abbrev famCc (2) | B | READ WHOLE | coercion
+  Schema/ZQ/FamLogDeriv.lean :191 theorem famA_abscissa (8) | B | READ AT ITS USES OF THE FORM | absolute summability of psiA follows linearly from the two forms' summability (|psiA| <= (r1+r2)/2)
+  Schema/ZQ/FamLogDeriv.lean :200 theorem famLogMul_norm (5) | C | READ WHOLE | r(n) >= 0 at line 204; at psiA the norm is |psiA n| log n
+  Schema/ZQ/FamLogDeriv.lean :207 theorem famVt_summable (16) | B | READ WHOLE | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famLogMul_norm
+  Schema/ZQ/FamLogDeriv.lean :224 theorem famC_summable (28) | B | READ WHOLE | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famUt_sum_le
+  Schema/ZQ/FamLogDeriv.lean :252 theorem famConv_eq (9) | B | READ WHOLE | algebraic identity, any sequence with a(1) != 0
+  Schema/ZQ/FamLogDeriv.lean :262 theorem famZq_series (7) | B | READ WHOLE | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famC_summable
+  Schema/ZQ/FamLogDeriv.lean :270 theorem famDeriv (8) | B | READ WHOLE | linear: psiLam agrees with L(psiA) on Re s > 1 by difference of the two agreements
+  Schema/ZQ/FamLogDeriv.lean :280 theorem famZqFn_logDeriv_of_edge (10) | B | READ WHOLE | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famZqFn_ne_zero_of_edge_le
+  Schema/ZQ/FamLogDeriv.lean :293 theorem exists_famLogDeriv (8) | B | READ WHOLE | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches exists_famEdge
+  Schema/ZQ/EF/FamCoeffControl.lean :21 theorem famC_control (16) | D | READ WHOLE | a control-only fact (agreement of two recursions at (1,1,6)); not needed at psiLam
+  Schema/ZQ/EF/FamCoeffControl.lean :38 theorem famC_control_fun (2) | D | READ WHOLE | a control-only fact; not needed at psiLam
+  Schema/ZQ/EF/FamContour.lean :39 theorem famXi_residue_zero (16) | D | READ WHOLE | About the pole at 0; psiLam has no polar part (the two -1/s terms cancel), so the residue -1 has nothing to match at psiLam.
+  Schema/ZQ/EF/FamContour.lean :56 theorem famXi_residue_one (16) | D | READ WHOLE | About the pole at 1; psiLam is entire, so there is no pole at 1.
+  Schema/ZQ/EF/FamContour.lean :73 theorem famMem_C (4) | D | READ WHOLE | The exclusion is there because 0 and 1 are poles of Λ_Q. At psiLam they are ordinary points, and a zero there would be counted in the sum, so a carrier that excludes them is not what is wanted.
+  Schema/ZQ/EF/FamContour.lean :79 theorem famZq_rectangle_identity (136) | B | READ WHOLE | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famXi_ne_zero_of_re_le on the vertical sides; at psiLam its statement drops -H(0) - H(1)
+  Schema/ZQ/EF/FamContour.lean :215 theorem famZq_horizontal_vanish (150) | B | READ WHOLE | The form enters only through the Gamma-factor decomposition of Λ'/Λ and the reflection s ↦ 1−s. Both hold at psiLam (same discriminant, so the same famLam, if control and formTwoOneThree share D = −23); the bounds are hypotheses.
+  Schema/ZQ/EF/FamContour.lean :369 theorem exists_famContour (37) | B | READ WHOLE | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches exists_famEdge_nat
+  Schema/ZQ/EF/FamFullLine.lean :43 theorem famNorm_logDeriv_zqFn_line_le (25) | B | READ WHOLE | proof is generic over any Dirichlet series with absolutely convergent log-derivative coefficients; any count-dependence sits upstream in FamEdge (famTail < famR(famLead), FamBound.lean:39) and in famC_summable / famZqFn_logDeriv_of_edge
+  Schema/ZQ/EF/FamFullLine.lean :69 theorem famNorm_logDeriv_famXi_line_le (23) | B | READ WHOLE | same proof at psiLam: control and formTwoOneThree both have D = 23, so famLam and the gamma factor are common and log famLam is one constant; nonvanishing on the line comes from the edge hypothesis upstream
+  Schema/ZQ/EF/FamFullLine.lean :93 theorem famContinuous_logDeriv_famXi_line (16) | B | READ WHOLE | analyticity plus nonvanishing on the line; at psiLam (entire) the off-0/1 side conditions are not needed, so it is easier; nonvanishing comes from the edge
+  Schema/ZQ/EF/FamFullLine.lean :110 def famFline (3) | B | READ WHOLE | definition is the same with psiLam in the place of famXi Q
+  Schema/ZQ/EF/FamFullLine.lean :115 theorem integrable_famFline (21) | B | READ WHOLE | log-growth bound times 1/(1+t^2) decay; the form enters only via the two line lemmas
+  Schema/ZQ/EF/FamFullLine.lean :136 theorem famZq_verticals_eq (37) | B | READ WHOLE | uses Lambda(1-s) = Lambda(s) only; psiLam is self-dual as a difference of two self-dual Lambdas
+  Schema/ZQ/EF/FamFullLine.lean :174 theorem tendsto_interval_famFline (9) | B | READ WHOLE | dominated convergence from integrability; nothing form-specific
+  Schema/ZQ/EF/FamFullLine.lean :184 theorem famZq_full_line_identity (50) | B | READ WHOLE | limit argument carries over, but at psiLam (entire, no polar part) the -H(0) - H(1) terms (from the poles, via the rectangle identity at L202) drop; the statement must be restated without them
+  Schema/ZQ/EF/FamHeights.lean :33 theorem famLocalCount (21) | A | READ WHOLE | stated over an abstract FamConfig; callable for a psiLam zero configuration
+  Schema/ZQ/EF/FamHeights.lean :55 theorem famSum_mult_windows (45) | A | READ WHOLE | pure window bookkeeping over a configuration
+  Schema/ZQ/EF/FamHeights.lean :100 theorem famCard_le_sum_mult (6) | A | READ WHOLE | config multiplicities >= 1; no form coefficient involved
+  Schema/ZQ/EF/FamHeights.lean :107 theorem famIm_mem_of_ball (8) | A | READ WHOLE | plane geometry
+  Schema/ZQ/EF/FamHeights.lean :117 theorem famHeights_ball (9) | A | READ WHOLE | plane geometry
+  Schema/ZQ/EF/FamHeights.lean :126 theorem famLogDeriv_le_of_sep (22) | A | READ WHOLE | generic partial-fraction estimate for any f
+  Schema/ZQ/EF/FamHeights.lean :150 theorem famZq_good_heights_at (189) | B | READ WHOLE | combinatorial proof is the same at psiLam once a Landau partial fraction and a unit-window zero count are supplied; any count/leading-coefficient dependence is upstream (FamLandau, FamCount, FamEdge)
+  Schema/ZQ/EF/FamHeights.lean :341 theorem famZq_good_heights (28) | B | READ WHOLE | re-indexing of the previous theorem; no use of the form
+  Schema/ZQ/EF/FamLandau.lean :33 theorem famMem_zeroSet_of_im (15) | B | READ WHOLE | generic in the function; same proof at psiLam's Z (no use of coefficients)
+  Schema/ZQ/EF/FamLandau.lean :49 theorem famZq_norm_le_famA (15) | D | READ WHOLE | exists to strip the pole at s = 1 via (1 - s); psiLam is entire with no polar term, so a growth bound is wanted on its own function directly
+  Schema/ZQ/EF/FamLandau.lean :65 theorem famLandau_im_ge (11) | A | READ WHOLE | names no form
+  Schema/ZQ/EF/FamLandau.lean :77 theorem famLandau_re_ge (10) | A | READ WHOLE | names no form
+  Schema/ZQ/EF/FamLandau.lean :88 theorem famLandau_norm_add_le (24) | A | READ WHOLE | names no form
+  Schema/ZQ/EF/FamLandau.lean :113 theorem famLandau_zero_mem (6) | B | READ WHOLE | generic in the function; no coefficient used
+  Schema/ZQ/EF/FamLandau.lean :122 theorem famZq_logDeriv_partial_fraction (144) | B | READ WHOLE | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famZqFn_norm_ge at the centre, under FamEdge
+  Schema/ZQ/EF/FamLines.lean :41 theorem famNeg_logDeriv_eq (7) | B | READ AT ITS USES OF THE FORM | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famZqFn_logDeriv_of_edge
+  Schema/ZQ/EF/FamLines.lean :49 theorem famZq_integrand_eq_tsum (7) | B | READ AT ITS USES OF THE FORM | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famNeg_logDeriv_eq
+  Schema/ZQ/EF/FamLines.lean :57 theorem famZq_per_n_line_integral (59) | B | READ AT ITS USES OF THE FORM | linear in the coefficients famCc Q n, one term at a time
+  Schema/ZQ/EF/FamLines.lean :117 theorem famZq_line_integral_swap (52) | B | READ AT ITS USES OF THE FORM | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famC_summable
+  Schema/ZQ/EF/FamLines.lean :171 theorem famZq_prime_side_line (21) | B | READ AT ITS USES OF THE FORM | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famZq_integrand_eq_tsum, famZq_line_integral_swap
+  Schema/ZQ/EF/FamLines.lean :193 theorem famGamma_line_shift (133) | A | READ AT ITS USES OF THE FORM | names no form: the Gamma line on the strip
+  Schema/ZQ/EF/FamLines.lean :327 theorem famConductor_line_shift (50) | A | READ AT ITS USES OF THE FORM | names no form: the constant`s line
+  Schema/ZQ/EF/FamLines.lean :377 theorem famZq_bracket (13) | B | READ AT ITS USES OF THE FORM | the form only through its discriminant, -23 at both forms
+  Schema/ZQ/EF/FamMain.lean :40 theorem famFline_split (16) | B | READ WHOLE | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famZqFn_ne_zero_of_edge_le
+  Schema/ZQ/EF/FamMain.lean :57 theorem famArch_split (48) | B | READ WHOLE | form enters only via the discriminant's base, equal for both forms; digamma and test-function integrability only
+  Schema/ZQ/EF/FamMain.lean :106 theorem famHfn_zero_eq (6) | D | READ WHOLE | used only to rewrite the pole term at s=0; psiLam has no pole term (callable as A, but not needed)
+  Schema/ZQ/EF/FamMain.lean :113 theorem famHfn_one_eq (7) | D | READ WHOLE | used only to rewrite the pole term at s=1; psiLam has no pole term (callable as A, but not needed)
+  Schema/ZQ/EF/FamMain.lean :123 theorem famZq_explicitFormula (111) | B | READ WHOLE | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches the edge and famC_summable; at psiLam its statement has no pole term
+  Schema/ZQ/EF/FamMain.lean :237 theorem familyBody_of_shape (12) | B | READ WHOLE | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches exists_famEdge_nat and famCount_holds
+  Schema/ZQ/EF/FamMain.lean :248 theorem familyBody_of_a_one_b_one (5) | D | READ WHOLE | a control-family supply (a=1,b=1); 2x^2+xy+3y^2 has a=2 and psiLam is not a form
+  Schema/ZQ/EF/FamMainAll.lean :35 theorem famShape_of_represents_one (10) | D | READ WHOLE | superseded by famShape_all (no hypothesis); its hypothesis fails at formTwoOneThree
+  Schema/ZQ/EF/FamMainAll.lean :47 theorem familyBody_of_represents_one (4) | D | READ WHOLE | per-form body (continuation with pole, zeros, EF of one form); superseded by familyStatement_holds; psiLam needs its own body
+  Schema/ZQ/EF/FamMainAll.lean :51 def formTwoOneOne (2) | D | READ WHOLE | control-only form, not an ingredient of psiLam
+  Schema/ZQ/EF/FamMainAll.lean :54 theorem famD_formTwoOneOne (5) | D | READ WHOLE | control-only fact
+  Schema/ZQ/EF/FamMainAll.lean :60 theorem famR_one_formTwoOneOne (9) | D | READ WHOLE | control-only fact
+  Schema/ZQ/EF/FamMainAll.lean :71 theorem familyBody_control_two_one_one (4) | D | READ WHOLE | control on the build at a form not in psiLam
+  Schema/ZQ/EF/FamMainB0.lean :32 theorem famShape_of_a_one_b_zero (10) | D | READ WHOLE | tier supply superseded by famShape_all; neither psiLam form has b = 0
+  Schema/ZQ/EF/FamMainB0.lean :44 theorem familyBody_of_a_one_b_zero (4) | D | READ WHOLE | per-form body at a tier not used by psiLam; superseded by familyStatement_holds
+  Schema/ZQ/EF/FamMainB0.lean :48 def formOneZeroOne (2) | D | READ WHOLE | control-only form
+  Schema/ZQ/EF/FamMainB0.lean :51 theorem famThetaU_inversion_control_b0 (11) | D | READ WHOLE | control-only check of the inversion's wording at D = 4
+  Schema/ZQ/EF/FamStatement.lean :31 theorem famShape_all (11) | B | READ WHOLE | called separately at control and formTwoOneThree to build famPair of each; psiLam is formed linearly afterwards
+  Schema/ZQ/EF/FamStatement.lean :43 theorem familyStatement_holds (4) | B | READ AT ITS USES OF THE FORM | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches familyBody_of_shape
+  Schema/ZQ/EF/FamStatement.lean :47 def formTwoOneThree (2) | A | READ WHOLE | the second form of psiLam's definition; callable as it stands
+  Schema/ZQ/EF/FamStatement.lean :50 theorem formTwoOneThree_ne_one (14) | A | READ WHOLE | supports psiA 1 = 1 (second form never represents 1)
+  Schema/ZQ/EF/FamStatement.lean :65 theorem famR_formTwoOneThree_one (12) | A | READ WHOLE | gives psiA 1 = (2 - 0)/2 = 1 together with the control's r(1) = 2
+  Schema/ZQ/EF/FamStatement.lean :78 theorem famR_two_formTwoOneThree (7) | D | READ WHOLE | used only for the second form's leading value; psiLam's leading coefficient is psiA 1 = 1
+  Schema/ZQ/EF/FamStatement.lean :86 theorem famLead_formTwoOneThree (6) | D | READ WHOLE | leading value of one form alone; not psiLam's leading coefficient
+  Schema/ZQ/EF/FamStatement.lean :94 theorem familyBody_control_two_one_three (4) | D | READ WHOLE | per-form control body; psiLam is built from Lambda0 of famPair, not from this body, and has its own zeros
+  Schema/ZQ/EF/FamWide.lean :29 theorem famHfn_decay (57) | A | READ WHOLE | A test-function bound on a strip; it involves no form.
+  Schema/ZQ/EF/FamWide.lean :87 theorem famDigamma_growth (176) | A | READ WHOLE | A digamma bound; it involves no form and applies to psiLam's Gamma factor as it stands.
+  Schema/ZQ/EF/FamXi.lean :36 def famXi (2) | B | READ WHOLE | linear in theta; at psiLam the analogue is (Lambda_ctrl - Lambda_other)/2, entire since the poles cancel
+  Schema/ZQ/EF/FamXi.lean :38 theorem famXi_eq_mul (3) | B | READ WHOLE | linear in Z; base common (D = -23 for both)
+  Schema/ZQ/EF/FamXi.lean :42 theorem famXi_eq (3) | D | READ WHOLE | concerns the polar part; at psiLam the polar parts cancel, psiLam = (Lambda0 diff)/2
+  Schema/ZQ/EF/FamXi.lean :46 theorem famXi_one_sub (3) | B | READ WHOLE | functional equation, linear: difference of two symmetric functions is symmetric
+  Schema/ZQ/EF/FamXi.lean :50 theorem famXi_analyticAt (3) | B | READ WHOLE | linear; at psiLam stronger (entire), hypotheses z != 0,1 superfluous
+  Schema/ZQ/EF/FamXi.lean :54 theorem famXi_differentiableAt (3) | B | READ WHOLE | linear; at psiLam everywhere
+  Schema/ZQ/EF/FamXi.lean :59 theorem famXi_fe_analytic (7) | B | READ WHOLE | functional equation and analyticity, both linear
+  Schema/ZQ/EF/FamXi.lean :67 theorem famXi_eventuallyEq_mul (6) | B | READ WHOLE | linear in Z, common base
+  Schema/ZQ/EF/FamXi.lean :73 theorem famQpow_neg_hasDerivAt (3) | B | READ WHOLE | depends only on the discriminant; callable at the control since both forms share D = -23
+  Schema/ZQ/EF/FamXi.lean :77 theorem log_famBase (2) | B | READ WHOLE | discriminant only, common to both forms
+  Schema/ZQ/EF/FamXi.lean :80 theorem logDeriv_famQpow_neg (6) | B | READ WHOLE | discriminant only, common to both forms
+  Schema/ZQ/EF/FamXi.lean :88 theorem logDeriv_famXi (20) | B | READ WHOLE | linear in Z with common base; s != 1 only for Z's pole, superfluous at psi (entire)
+  Schema/ZQ/EF/FamXi.lean :109 theorem logDeriv_famXi_one_sub (20) | B | READ WHOLE | functional equation only
+  Schema/ZQ/EF/FamXi.lean :130 theorem famXi_ne_zero_of_real_one_lt (9) | B | READ WHOLE | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famZqFn_ne_zero_of_real_one_lt
+  Schema/ZQ/EF/FamXi.lean :140 theorem famXi_neg_nat_ne_zero (9) | B | READ WHOLE | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famXi_ne_zero_of_real_one_lt
+  Schema/ZQ/EF/FamXi.lean :150 theorem famXi_eq_zero_iff (20) | B | READ WHOLE | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famXi_neg_nat_ne_zero; 0 and 1 excluded as poles, which psiLam lacks
+  Schema/ZQ/EF/FamXi.lean :171 theorem analyticOrderNatAt_famXi (7) | B | READ WHOLE | product with nonvanishing analytic factors, no coefficient property
+  Schema/ZQ/EF/FamXi.lean :179 theorem analyticOrderNatAt_famXi_config (7) | B | READ WHOLE | definitional; the edge enters only as the configuration's index
+  Schema/ZQ/EF/FamXi.lean :187 theorem famXi_ne_zero_of_edge_le (7) | B | READ WHOLE | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches FamEdge, famZqFn_ne_zero_of_edge_le
+  Schema/ZQ/EF/FamXi.lean :195 theorem famXi_ne_zero_of_re_le (8) | B | READ WHOLE | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famXi_ne_zero_of_edge_le
+  Schema/ZQ/EF/FamXi.lean :204 theorem famXi_ne_zero_on_horizontals (24) | B | READ WHOLE | product and functional equation only; hypothesis supplies the zero-freeness
+  Schema/ZQ/EF/FamXiControl.lean :25 theorem famXi_control_eq (4) | D | READ WHOLE | a control-only fact identifying the family's completed function with the control's; not needed at psiLam
+  Schema/ZQ/EF/FamXiControl.lean :31 theorem famXi_control (8) | D | READ WHOLE | a control-only fact (edge 3/2 and rectangle at the control); not needed at psiLam
+  Schema/ZQ/EF/FamZeroSum.lean :38 theorem famZero_sum_inv_sq (56) | A | READ WHOLE | stated over any FamConfig; callable for a psiLam configuration given its local count
+  Schema/ZQ/EF/FamZeroSum.lean :94 theorem famZero_sum_summable (67) | A | READ WHOLE | stated over any FamConfig; callable for a psiLam configuration with a strip and local count
+  Schema/ZQ/EF/FamZeroSum.lean :163 theorem famZq_zero_sum_limit (68) | B | READ WHOLE | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famCount_holds
+  Schema/ZQ/Criterion/Criterion.lean :38 theorem fam_weil_criterion (11) | B | READ WHOLE | proof rewrites by the explicit formula only; at psiLam the same proof works with an explicit formula whose arithmetic side has no poleTerm (the statement must drop B321.poleTerm)
+  Schema/ZQ/Criterion/Criterion.lean :50 theorem fam_criterion_of_represents_one (10) | B | READ WHOLE | B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famShape_of_represents_one, famZq_explicitFormula (its famR Q 1 != 0 is psiA 1 = 1 at psiLam); stated again at psiLam with no pole term
+  Schema/ZQ/FamFEPair.lean :25 def famCC (2) | B | READ WHOLE | Depends only on D; control and (2,1,3) both have D = 23, so the two forms share one constant and the difference is linear.
+  Schema/ZQ/FamFEPair.lean :27 theorem famSqrtD_pos (1) | B | READ WHOLE | A fact about the discriminant only, which is the same D = 23 for both forms.
+  Schema/ZQ/FamFEPair.lean :29 theorem famCC_pos (1) | B | READ WHOLE | A fact about the discriminant only, which is shared by both forms.
+  Schema/ZQ/FamFEPair.lean :32 theorem famCC_sq (8) | B | READ WHOLE | Algebra in D alone; D is the same for both forms.
+  Schema/ZQ/FamFEPair.lean :41 def famThetaC (2) | B | READ WHOLE | Linear in the theta series; the psiLam theta is (theta_c - theta_2)/2 with the common famCC.
+  Schema/ZQ/FamFEPair.lean :43 theorem famThetaU_continuousOn (15) | B | READ WHOLE | Applied to each form separately (each has Q >= 0, line 53), and a difference of continuous functions is continuous.
+  Schema/ZQ/FamFEPair.lean :59 theorem famThetaC_continuousOn (5) | B | READ WHOLE | Linear: continuity of each form's theta gives continuity of the difference.
+  Schema/ZQ/FamFEPair.lean :66 theorem famThetaU_sub_one (43) | B | READ WHOLE | the lower bound 0 <= theta - 1 holds at each of the two forms; psiLam is formed from their pairs linearly afterwards
+  Schema/ZQ/FamFEPair.lean :109 theorem famThetaC_decay (23) | B | READ WHOLE | Linear: at psiLam the constant term is 0 and the difference of the two O(x^r) statements is O(x^r); the nonnegativity at line 122 is only used per form.
+  Schema/ZQ/FamFEPair.lean :134 theorem famThetaC_feq (32) | B | READ WHOLE | Linear in theta and uses only the functional equation; both forms have the same scaling famCC (D = 23).
+  Schema/ZQ/FamFEPair.lean :167 def famPair (15) | B | READ WHOLE | psiLam is defined from famPair at each of the two forms as it stands; a direct pair for psiLam would have f0 = g0 = 0 (no pole).
+  Schema/ZQ/FamFEPair.lean :183 theorem famPair_symm_f_modif (12) | B | READ WHOLE | Self-duality through the functional equation only (eps = 1, f = g); it holds the same way for each form.
+  Schema/ZQ/FamFEPair.lean :195 theorem famPair_symm_Lambda (8) | B | READ WHOLE | Uses only the functional equation; in psiLam (built from Lambda0) the pole terms cancel.
+  Schema/ZQ/FamFEPair.lean :204 theorem famPair_Lambda_one_sub (8) | B | READ WHOLE | Only through the functional equation; Lambda0 differs from Lambda by the symmetric pole part, so the Lambda0 of each form, and so psiLam, is symmetric.
+
+## THE TOTALS: rows 268, lines 4471
+  (A) rows 37, lines 918 (20.5% of the lines)
+  (B) rows 160, lines 2916 (65.2% of the lines)
+  (C) rows 21, lines 347 (7.8% of the lines)
+  (D) rows 50, lines 290 (6.5% of the lines)
+  UNPLACED (the rows the seat could place in no column) 0, lines 0
+  (A) and (B) together: lines 3834 of 4471
+  the files not reached: none
+  entries naming no row (stray): 0 []
+  THE SEAT`S RULE FOR (C): a row is (C) where its own statement or proof uses that the coefficients are counts (nonnegative, whole, |r(k)| = r(k), a count >= 1 at the leading value); a row whose own proof uses none and reaches a (C) row only through a named callee is entered (B) with its phrase opening B THROUGH C and the callee named, since its proof is copied at psiLam once the callee`s replacement stands. Both figures are printed: (B) THROUGH C rows 52, lines 1296; read with them as (C), the totals move by that much.
+
+## THE ROWS OF COLUMN (C), AGAIN TOGETHER, EACH WITH THE CLASSICAL ARGUMENT THE SEAT WOULD PUT IN ITS PLACE
+  Schema/ZQ/FamBound.lean :32 famTailTerm (3) -- Uses r(k) >= 0 (made nonnegative so the tail is a majorant, see line 45); at psiA a tail of |psiA k| with m = 1 is wanted.
+      IN ITS PLACE: the term |psiA k| (1/k)^sigma at m = 1
+  Schema/ZQ/FamBound.lean :36 famTail (2) -- Nonnegativity of the terms (counts >= 0, line 45); at psiA it has to be redefined with |psiA k|.
+      IN ITS PLACE: the tail Sum_{k>=2} |psiA k| k^-sigma, summable since |psiA k| <= (r0(k) + r1(k))/2
+  Schema/ZQ/FamBound.lean :39 FamEdge (2) -- Leading coefficient is a count r(m) >= 1 (used at line 160); at psiA m = 1 and psiA 1 = 1, so the analogue needs the |psiA| tail to be < 1.
+      IN ITS PLACE: an edge E > 1 with the |psiA| tail below psiA 1 = 1
+  Schema/ZQ/FamBound.lean :41 famTailTerm_nonneg (5) -- famR Q k >= 0 (Nat.cast_nonneg), line 45; false for signed psiA.
+      IN ITS PLACE: abs_nonneg in the place of Nat.cast_nonneg
+  Schema/ZQ/FamBound.lean :47 famTailTerm_le (9) -- r(m)/m^sigma >= 0 (Nat.cast_nonneg), line 52.
+      IN ITS PLACE: the same bound with |psiA k|
+  Schema/ZQ/FamBound.lean :57 famTailTerm_summable (4) -- Comparison test needs nonneg terms (famTailTerm_nonneg), line 59; at psiA |psiA| <= (r_c + r_2)/2 gives summability by a new short argument.
+      IN ITS PLACE: comparison with (r0 + r1)/2 k^-sigma, both forms` counts summable (FamShape at each form)
+  Schema/ZQ/FamBound.lean :85 famTailTerm_anti (13) -- Multiplies the inequality by r(k) >= 0 (Nat.cast_nonneg), line 96.
+      IN ITS PLACE: the same monotonicity with |psiA k| >= 0
+  Schema/ZQ/FamBound.lean :110 famTailTerm_le_half (42) -- r(k) >= 0 (Nat.cast_nonneg), line 140; vanishing below the leading value, line 118.
+      IN ITS PLACE: the same geometric bound with |psiA k|, m = 1
+  Schema/ZQ/FamBound.lean :159 exists_famEdge_nat (12) -- 1 <= r(m), the leading coefficient a positive whole number (famR_famLead_pos), line 160; at psiA psiA 1 = 1 has to be supplied directly.
+      IN ITS PLACE: the edge from the |psiA| tail decaying geometrically below psiA 1 = 1
+  Schema/ZQ/FamBound.lean :179 famZqFn_sub_le (51) -- The norm of a coefficient equals the count, |r(k)| = r(k) (Complex.norm_natCast), line 211; with |psiA k| in the tail the same bound goes through.
+      IN ITS PLACE: the triangle inequality with |psiA k| in the place of |r(k)| = r(k)
+  Schema/ZQ/FamBound.lean :231 famZqFn_norm_ge (10) -- |r(m)| = r(m) since it is a count (norm_natCast), line 234; also takes on famZqFn_sub_le.
+      IN ITS PLACE: |psiA 1| = 1 in the place of |r(m)| = r(m)
+  Schema/ZQ/FamBound.lean :242 famZqFn_norm_le (17) -- |r(m)| = r(m) (count), line 245; the leading value m >= 1 is a whole number, line 254.
+      IN ITS PLACE: the same, |psiA 1| = 1 and m = 1
+  Schema/ZQ/FamGrowth.lean :245 famA_right (18) -- Line 255: hR0 by Nat.cast_nonneg of famR Q (famLead Q) and famTail_nonneg; line 258: famZqFn_norm_le gives the bound r(m)+tail. At psiA the Dirichlet-series bound on Re s >= E wants a new argument (e.g. |psiA n| <= average of the two counts); the edge's 1 < E (hE.1) is all that is used of FamEdge here
+      IN ITS PLACE: the right-line bound 1 + tail_|psiA|(E), nonnegative by abs_nonneg
+  Schema/ZQ/FamGrowth.lean :418 famA_growth (86) -- Line 476: hR0 by Nat.cast_nonneg of famR Q (famLead Q); lines 479-491: M = (r(m)+tail)(1 + lam^-(2+2n)) from famA_right/famA_left. The PL part carries over as B once a right-line bound for psiLam is supplied
+      IN ITS PLACE: M from 1 + tail_|psiA|; the Phragmen-Lindelof part unchanged
+  Schema/ZQ/FamRealAxis.lean :32 famContinuation_ne_zero_of_real_one_lt (27) -- all coefficients >= 0, lines 50-51, plus the leading count > 0, line 52; fails at psiA (both signs), so the real axis beyond 1 wants a new argument (e.g. psiA 1 = 1 dominating the tail for x large, not for all x > 1)
+      IN ITS PLACE: the Euler product of L(s, psi) (Hecke), which gives L(x, psi) != 0 for real x > 1; cited, not compiled; without it, nonvanishing only beyond the absolute edge
+  Schema/ZQ/FamLogDeriv.lean :78 famWt (2) -- used as an absolute series term; serves as |a(k)|/k^E only because r(k) >= 0; at psiA replace by |psiA k|/k^E
+      IN ITS PLACE: |psiA k| k^-E
+  Schema/ZQ/FamLogDeriv.lean :84 famVt (2) -- serves as an absolute majorant only because r(k) >= 0; at psiA needs |psiA k| log k / k^E
+      IN ITS PLACE: |psiA k| log k k^-E
+  Schema/ZQ/FamLogDeriv.lean :86 famWt_nonneg (2) -- nonnegativity of famR counts, line 87 (Nat.cast_nonneg); false for psiA of both signs
+      IN ITS PLACE: abs_nonneg
+  Schema/ZQ/FamLogDeriv.lean :92 famVt_nonneg (2) -- nonnegativity of famR counts, line 93 (Nat.cast_nonneg)
+      IN ITS PLACE: abs_nonneg with log k >= 0
+  Schema/ZQ/FamLogDeriv.lean :96 famUt_step (33) -- r(n/d) >= 0 at line 104, r(n) log n >= 0 at lines 99/110, r(1) > 0 at line 107; at psiA |psiA| would replace psiA (|psiA 1| = 1 still works)
+      IN ITS PLACE: the same induction with |psiA|, |psiA 1| = 1; or, classically, |lc psiA n| <= 2 Lambda(n) from the Euler product (cited)
+  Schema/ZQ/FamLogDeriv.lean :200 famLogMul_norm (5) -- r(n) >= 0 at line 204; at psiA the norm is |psiA n| log n
+      IN ITS PLACE: |psiA n| log n in the place of r(n) log n
+
+## THE SEAT`S PRICE FOR THE BUILD OF [T](3)
+  THREE TO FIVE ACTS, 2,500 TO 4,500 LINES of new Lean: a signed bundle in FamShape`s place (the two forms` pairs subtracted, one base and one Gamma factor at discriminant -23, no pole), the (A) rows called as they stand, the (B) rows stated again at psiLam with their proofs copied and the pole terms dropped (the larger part of the lines), the (C) rows rewritten with |psiA n| majorants and psiA 1 = 1 as the leading coefficient; and two inputs the kernel does not hold, the real axis beyond 1 and the point s = 1, each either on a named premise (the Euler product of L(s, psi) and L(1, psi) != 0, both Hecke`s, cited) at the grade INTERFACES, or replaced by a carrier that excludes nothing at 0 and 1 and an edge taken beyond every real zero. The seat`s figure, not the navigator`s; no act of the record has built a signed Dirichlet series in this chain, so the upper figure is the one to plan on.
+
+## THE THREE SENTENCES
+  (1) NOT KNOWN AT THE KERNEL; NO CLASSICALLY. psiLam is Gamma(s)(sqrt23/2pi)^s L(s, psi) up to its normalisation, entire; classically L(1, psi) != 0 for a nontrivial class character (Hecke, the Kronecker limit formula at an imaginary quadratic field) and the functional equation carries psiLam(1) to psiLam(0), so neither is a zero. No statement of psiLam(0) or psiLam(1) is compiled, and the kernel`s carrier LambdaQZeros excludes 0 and 1 by definition because they are poles of each form`s Lambda (famRho_mem, FamZeros.lean :112; famMem_C, EF/FamContour.lean :73). At psiLam that ground is gone: the carrier would be the whole zero set of psiLam with no exclusion at 0 and 1 (the negative integers excluded where Gamma`s poles meet L`s trivial zeros), or the exclusion kept on a lemma psiLam(1) != 0 resting on the cited L(1, psi) != 0.
+  (2) NO, NOT BY THE SAME PROOF AS COMPILED. The kernel`s edge (FamEdge, FamBound.lean :39) is a tail of counts below the count at the leading value, proved with |r(k)| = r(k) and r(k) >= 0 (norm_natCast at FamBound.lean :211, :234, :245; Nat.cast_nonneg at :45, :52, :96, :140) and r(m) >= 1 (:160). The argument carries in substance, a dominant first term psiA 1 = 1 over the tail Sum_{n>=2} |psiA n| n^-sigma, finite since |psiA n| <= (r0(n) + r1(n))/2; but the statements change (the tail of |psiA|) and the proofs are written again. The left edge follows by the functional equation as at a form (B). What the same proof does not give is the real axis between 1 and the edge (famContinuation_ne_zero_of_real_one_lt rests on every coefficient >= 0, FamRealAxis.lean :50-:52): at psiLam that wants the Euler product, cited, or an edge past it.
+  (3) YES, OF THE LEADING COEFFICIENT. FamLogDeriv.lean asks of it that a(1) != 0 for the recursion famC (:34, dividing by r(1)) and a(1) >= 1 for the bound famUt_sum_le (:157, through famR_one_pos), with the leading index 1 (famWt_tQ_le :143, famLead_eq_one); psiA 1 = 1 meets each. It asks more of the other coefficients: that they are >= 0, in famWt_nonneg, famVt_nonneg, famUt_step and famLogMul_norm (:87, :93, :104, :204), the (C) rows of the file, each met at psiA by |psiA n| in the majorants.
+
+### ### **THE CENSUS: ROWS 268 ; LINES 4471 ; (A) 918 ; (B) 2916 ; (C) 347 ; (D) 290 ; UNPLACED 0 ; FILES NOT REACHED 0 ; STRAY 0.**
