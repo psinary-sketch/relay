@@ -1,0 +1,110 @@
+b826 -- THE CARRY BY DIFF (tools/standing/carry.py): tools/b823_ledgerlines.py -> tools/b826_ledgerlines.py (2026-12-17T15:19:34Z)
+
+### the substitution alone (b823 -> b826, R433 -> R436); 218 lines, 38 changed
+### SHIFTED PAST WHAT EXISTS: :2 b826_ledgerlines; :15 b826_ledgerlines; :200 b826_ledgerlines
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b823_ledgerlines.py
+  +++ tools/b826_ledgerlines.py
+  @@ -2,1 +2,1 @@
+  -"""tools/b823_ledgerlines.py -- b823, (R433)(9)(a): THE LEDGER LINE [L1] OF BLOCK [L], APPENDED TO OPEN_TRAILS.md.
+  +"""tools/b826_ledgerlines.py -- b826, (R436)(9)(a): THE LEDGER LINE [L1] OF BLOCK [L], APPENDED TO OPEN_TRAILS.md.
+  @@ -6,1 +6,1 @@
+  -CHANGED FROM b822's: (a) the texts bank is data/b823_texts.txt, its line [L1] at :8, its sha256 opening 7aa00003. (b) THE SEAT'S FIGURES,
+  +CHANGED FROM b822's: (a) the texts bank is data/b826_texts.txt, its line [L1] at :8, its sha256 opening 7aa00003. (b) THE SEAT'S FIGURES,
+  @@ -10,1 +10,1 @@
+  -2dd3b097; the five dated lines of ERRATA, no entry filed, read from data/b823_errata.json. No search of (7) at this act and no question of
+  +2dd3b097; the five dated lines of ERRATA, no entry filed, read from data/b826_errata.json. No search of (7) at this act and no question of
+  @@ -15,1 +15,1 @@
+  -  python -X utf8 -I -u tools/b823_ledgerlines.py dry|write    write: OPEN_TRAILS.md in the papers' repository; data/b823_ledgerlines.txt
+  +  python -X utf8 -I -u tools/b826_ledgerlines.py dry|write    write: OPEN_TRAILS.md in the papers' repository; data/b826_ledgerlines.txt
+  @@ -36,3 +36,3 @@
+  -import b823_worklist as K   # noqa: E402
+  -import b823_keys as KT      # noqa: E402
+  -import b823_gate as GT      # noqa: E402
+  +import b826_worklist as K   # noqa: E402
+  +import b826_keys as KT      # noqa: E402
+  +import b826_gate as GT      # noqa: E402
+  @@ -42,1 +42,1 @@
+  -TEXTS = os.path.join(RELAY, 'data', 'b823_texts.txt')
+  +TEXTS = os.path.join(RELAY, 'data', 'b826_texts.txt')
+  @@ -45,1 +45,1 @@
+  -SUFFIX = ' Entered at b823 under `(R433)`(9).'
+  +SUFFIX = ' Entered at b826 under `(R436)`(9).'
+  @@ -57,6 +57,6 @@
+  -    'data/b823_editions.txt': ('### ### **EDITIONS WRITTEN 5 OF 5, EACH A NEW FILE BESIDE ITS SOURCE ; READ BACK EQUAL 5 ; SOURCES UNCHANGED 5.**', 1),
+  -    'data/b823_editions.txt#keys': ('KEYS 14 IN 5 PAPERS (GROUP R 8 ; VERSION 6) ; APPLIED 14 ; RETURNED UNDER (4)(b) 0 ; RETURNED UNDER (4)(d) 0 ; EDITIONS EQUAL TO PART 2 5, COMPOSED UNDER (4)(d) 0', 1),
+  -    'data/b823_repin.txt': ('ROWS 198 ; DISPOSITIONS 251: SAME 251, MOVED 0, STATEMENT DIFFERS 0, GONE 0, UNREAD 0 ; CITING ANOTHER TAG 0', 1),
+  -    'data/b823_builder_check.txt': ('THE FIVE EDITIONS REFUSED 0, THE ACT GOES ON', 1),
+  -    'data/b823_reader_scan.txt': ('THE PLANTED CONTROLS AS WANTED ; THE CONTROL OF (5)(c) AS WANTED ; TABLE D HITS 0 ; TABLE E STRINGS 0', 1),
+  -    'data/b823_cells.txt': ('READINGS 24 ; SAME 24 ; DIFFERS 0 ; CONTROLS 10 OF 10 AS WANTED', 1),
+  +    'data/b826_editions.txt': ('### ### **EDITIONS WRITTEN 5 OF 5, EACH A NEW FILE BESIDE ITS SOURCE ; READ BACK EQUAL 5 ; SOURCES UNCHANGED 5.**', 1),
+  +    'data/b826_editions.txt#keys': ('KEYS 14 IN 5 PAPERS (GROUP R 8 ; VERSION 6) ; APPLIED 14 ; RETURNED UNDER (4)(b) 0 ; RETURNED UNDER (4)(d) 0 ; EDITIONS EQUAL TO PART 2 5, COMPOSED UNDER (4)(d) 0', 1),
+  +    'data/b826_repin.txt': ('ROWS 198 ; DISPOSITIONS 251: SAME 251, MOVED 0, STATEMENT DIFFERS 0, GONE 0, UNREAD 0 ; CITING ANOTHER TAG 0', 1),
+  +    'data/b826_builder_check.txt': ('THE FIVE EDITIONS REFUSED 0, THE ACT GOES ON', 1),
+  +    'data/b826_reader_scan.txt': ('THE PLANTED CONTROLS AS WANTED ; THE CONTROL OF (5)(c) AS WANTED ; TABLE D HITS 0 ; TABLE E STRINGS 0', 1),
+  +    'data/b826_cells.txt': ('READINGS 24 ; SAME 24 ; DIFFERS 0 ; CONTROLS 10 OF 10 AS WANTED', 1),
+  @@ -65,2 +65,2 @@
+  -    NEEDLES['data/b823_safe.txt#%s' % _k] = ('%s %s' % (_k, ENTERED), 1)
+  -    NEEDLES['data/b823_gate_read_%s.txt' % _k] = ('## THE ITEMS: 0 -- in ', 1)
+  +    NEEDLES['data/b826_safe.txt#%s' % _k] = ('%s %s' % (_k, ENTERED), 1)
+  +    NEEDLES['data/b826_gate_read_%s.txt' % _k] = ('## THE ITEMS: 0 -- in ', 1)
+  @@ -70,1 +70,1 @@
+  -    j = json.load(io.open(os.path.join(RELAY, 'data', 'b823_errata.json'), encoding='utf-8'))
+  +    j = json.load(io.open(os.path.join(RELAY, 'data', 'b826_errata.json'), encoding='utf-8'))
+  @@ -78,8 +78,8 @@
+  -    return (" THE SEAT'S FIGURES FROM THE BANKS at b823: the 14 keys of part 2 applied in the five papers (group R 8, the version keys 6), "
+  -            "none returned, each composition equal to part 2's digest (relay `data/b823_editions.txt`); the re-pin reader found each of the 251 "
+  -            "citations of 198 rows the same at the tags they cite (relay `data/b823_repin.txt`), the map's builder in its check mode refused none "
+  -            "of the five editions (relay `data/b823_builder_check.txt`), and the reader's scan printed no hit, its planted controls as wanted "
+  -            "(relay `data/b823_reader_scan.txt`). The 24 readings of the five cells and of the paragraph against The Residue's Theorem A were "
+  -            "each the same (relay `data/b823_cells.txt`). The gates of the five editions printed no item, and each entered without a question; "
+  -            "the twenty stand inside the gated repository at its %s (relay `data/b823_safe.txt`). The dated lines of ERRATA %d, and no entry "
+  -            "filed (relay `data/b823_errata.txt`). No edition is struck." % (GATED, ndl))
+  +    return (" THE SEAT'S FIGURES FROM THE BANKS at b826: the 14 keys of part 2 applied in the five papers (group R 8, the version keys 6), "
+  +            "none returned, each composition equal to part 2's digest (relay `data/b826_editions.txt`); the re-pin reader found each of the 251 "
+  +            "citations of 198 rows the same at the tags they cite (relay `data/b826_repin.txt`), the map's builder in its check mode refused none "
+  +            "of the five editions (relay `data/b826_builder_check.txt`), and the reader's scan printed no hit, its planted controls as wanted "
+  +            "(relay `data/b826_reader_scan.txt`). The 24 readings of the five cells and of the paragraph against The Residue's Theorem A were "
+  +            "each the same (relay `data/b826_cells.txt`). The gates of the five editions printed no item, and each entered without a question; "
+  +            "the twenty stand inside the gated repository at its %s (relay `data/b826_safe.txt`). The dated lines of ERRATA %d, and no entry "
+  +            "filed (relay `data/b826_errata.txt`). No edition is struck." % (GATED, ndl))
+  @@ -105,1 +105,1 @@
+  -        if '(R433)' not in p:
+  +        if '(R436)' not in p:
+  @@ -107,1 +107,1 @@
+  -        out.append((k, p + ' (relay `data/b823_texts.txt` :%d)' % AT[k]))
+  +        out.append((k, p + ' (relay `data/b826_texts.txt` :%d)' % AT[k]))
+  @@ -120,2 +120,2 @@
+  -    case(j.get('act') == 'b823' and j.get('read_back') is True and ndl == 5 and ne == 0
+  -         and git('cat-file', '-e', 'HEAD:data/b823_errata.json', repo=RELAY)[0] == 0,
+  +    case(j.get('act') == 'b826' and j.get('read_back') is True and ndl == 5 and ne == 0
+  +         and git('cat-file', '-e', 'HEAD:data/b826_errata.json', repo=RELAY)[0] == 0,
+  @@ -127,2 +127,2 @@
+  -    case(all('b823' in p and '(R433)' in p for _k, p in paras), 'the paragraph names b823 and (R433)')
+  -    case(all(SUFFIX not in D[k] for k in D), 'it does not take the suffix, naming (R433) in its own words')
+  +    case(all('b826' in p and '(R436)' in p for _k, p in paras), 'the paragraph names b826 and (R436)')
+  +    case(all(SUFFIX not in D[k] for k in D), 'it does not take the suffix, naming (R436) in its own words')
+  @@ -140,1 +140,1 @@
+  -        t = io.open(os.path.join(RELAY, 'data', 'b823_gate_read_%s.txt' % k), encoding='utf-8').read()
+  +        t = io.open(os.path.join(RELAY, 'data', 'b826_gate_read_%s.txt' % k), encoding='utf-8').read()
+  @@ -174,1 +174,1 @@
+  -    print('b823 -- (R433)(9)(a): THE LEDGER LINE FOR OPEN_TRAILS.md, %s (%s)' % (mode, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  +    print('b826 -- (R436)(9)(a): THE LEDGER LINE FOR OPEN_TRAILS.md, %s (%s)' % (mode, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  @@ -200,1 +200,1 @@
+  -    bank = ['b823 -- (R433)(9)(a): THE LEDGER LINE [L1] APPENDED TO OPEN_TRAILS.md BY tools/b823_ledgerlines.py write (%s)' % stamp, '',
+  +    bank = ['b826 -- (R436)(9)(a): THE LEDGER LINE [L1] APPENDED TO OPEN_TRAILS.md BY tools/b826_ledgerlines.py write (%s)' % stamp, '',
+  @@ -206,1 +206,1 @@
+  -    with io.open(os.path.join(RELAY, 'data', 'b823_ledgerlines.txt'), 'x', encoding='utf-8', newline='\n') as f:
+  +    with io.open(os.path.join(RELAY, 'data', 'b826_ledgerlines.txt'), 'x', encoding='utf-8', newline='\n') as f:
+  @@ -208,2 +208,2 @@
+  -    with io.open(os.path.join(RELAY, 'data', 'b823_ledgerlines.json'), 'x', encoding='utf-8', newline='\n') as f:
+  -        json.dump(dict(act='b823', rows=rows, before=sha(ot), after=sha(new), read_back=eq), f, indent=1)
+  +    with io.open(os.path.join(RELAY, 'data', 'b826_ledgerlines.json'), 'x', encoding='utf-8', newline='\n') as f:
+  +        json.dump(dict(act='b826', rows=rows, before=sha(ot), after=sha(new), read_back=eq), f, indent=1)
+
+### ### **CARRIED tools/b826_ledgerlines.py ; LINES 218 ; CHANGED 38 ; SHIFTED 3 (WRITTEN BY --shifted) ; CITES OF AN ABSENT BANK 0**

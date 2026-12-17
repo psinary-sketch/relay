@@ -1,0 +1,82 @@
+b826 -- THE CARRY BY DIFF (tools/standing/carry.py): tools/b823_errata.py -> tools/b826_errata.py (2026-12-17T15:19:33Z)
+
+### the substitution alone (b823 -> b826, R433 -> R436); 280 lines, 25 changed
+### SHIFTED PAST WHAT EXISTS: :2 b826_errata; :15 b826_errata; :260 b826_errata
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b823_errata.py
+  +++ tools/b826_errata.py
+  @@ -2,1 +2,1 @@
+  -"""tools/b823_errata.py -- b823, (R433)(9)(b): A DATED LINE FOR EACH OF THE FIVE EDITIONS, APPENDED TO ERRATA.md.
+  +"""tools/b826_errata.py -- b826, (R436)(9)(b): A DATED LINE FOR EACH OF THE FIVE EDITIONS, APPENDED TO ERRATA.md.
+  @@ -10,2 +10,2 @@
+  -CHANGED FROM b822's: the five papers of part 2 (data/b823_keys.txt, 12007 bytes, sha256 opening f97bcabe713320ca, the keys dated
+  -2026-12-16), the texts bank data/b823_texts.txt (sha256 opening 7aa00003); the editions' papers commit faf336d5; part 2's groups R and V
+  +CHANGED FROM b822's: the five papers of part 2 (data/b826_keys.txt, 12007 bytes, sha256 opening f97bcabe713320ca, the keys dated
+  +2026-12-16), the texts bank data/b826_texts.txt (sha256 opening 7aa00003); the editions' papers commit faf336d5; part 2's groups R and V
+  @@ -15,1 +15,1 @@
+  -  python -X utf8 -I -u tools/b823_errata.py dry|write    write: ERRATA.md in the papers' repository; data/b823_errata.txt and .json
+  +  python -X utf8 -I -u tools/b826_errata.py dry|write    write: ERRATA.md in the papers' repository; data/b826_errata.txt and .json
+  @@ -35,3 +35,3 @@
+  -import b823_worklist as K   # noqa: E402
+  -import b823_keys as KT      # noqa: E402
+  -import b823_gate as GT      # noqa: E402
+  +import b826_worklist as K   # noqa: E402
+  +import b826_keys as KT      # noqa: E402
+  +import b826_gate as GT      # noqa: E402
+  @@ -45,1 +45,1 @@
+  -KEYS = os.path.join(RELAY, 'data', 'b823_keys.txt')
+  +KEYS = os.path.join(RELAY, 'data', 'b826_keys.txt')
+  @@ -47,1 +47,1 @@
+  -TEXTS = os.path.join(RELAY, 'data', 'b823_texts.txt')
+  +TEXTS = os.path.join(RELAY, 'data', 'b826_texts.txt')
+  @@ -102,1 +102,1 @@
+  -    t = io.open(os.path.join(RELAY, 'data', 'b823_gate_read_%s.txt' % key), encoding='utf-8').read()
+  +    t = io.open(os.path.join(RELAY, 'data', 'b826_gate_read_%s.txt' % key), encoding='utf-8').read()
+  @@ -114,2 +114,2 @@
+  -        s += (' Its gate printed no item, and it entered the gated repository by `(R433)`(6)(d) (relay `data/b823_gate_read_%s.txt`, '
+  -              '`data/b823_safe.txt`).' % key)
+  +        s += (' Its gate printed no item, and it entered the gated repository by `(R436)`(6)(d) (relay `data/b826_gate_read_%s.txt`, '
+  +              '`data/b826_safe.txt`).' % key)
+  @@ -117,1 +117,1 @@
+  -        s += (' Its gate printed %d item%s, which the closing carries to a short papers act (relay `data/b823_gate_read_%s.txt`).'
+  +        s += (' Its gate printed %d item%s, which the closing carries to a short papers act (relay `data/b826_gate_read_%s.txt`).'
+  @@ -160,2 +160,2 @@
+  -    case(not re.search(r'\bb823\b', ers) and ers.count('## E-2026-12-16-13 -- ') == 1 and not re.search(r'## E-2026-12-1[67]-(1[4-9]|[2-9]\d) -- ', ers),
+  -         'ERRATA.md holds no line of b823; E-2026-12-16-13 stands once and none above it (no entry filed at this act)')
+  +    case(not re.search(r'\bb826\b', ers) and ers.count('## E-2026-12-16-13 -- ') == 1 and not re.search(r'## E-2026-12-1[67]-(1[4-9]|[2-9]\d) -- ', ers),
+  +         'ERRATA.md holds no line of b826; E-2026-12-16-13 stands once and none above it (no entry filed at this act)')
+  @@ -193,2 +193,2 @@
+  -            h = '**Dated line (%s, b823, `(R433)`(9)(b)) — %s %s: ITS DEPOSITED EDITION IS %s.**' % (DATE, title_h, v, depv)
+  -            body = ('%s %s (`%s`, the papers\' %s) is written by part 2\'s keys of `(R433)`; its deposited edition is %s, deposited in July 2026, '
+  +            h = '**Dated line (%s, b826, `(R436)`(9)(b)) — %s %s: ITS DEPOSITED EDITION IS %s.**' % (DATE, title_h, v, depv)
+  +            body = ('%s %s (`%s`, the papers\' %s) is written by part 2\'s keys of `(R436)`; its deposited edition is %s, deposited in July 2026, '
+  @@ -198,1 +198,1 @@
+  -            h = '**Dated line (%s, b823, `(R433)`(9)(b)) — %s %s: NO DEPOSITED EDITION.**' % (DATE, title_h, v)
+  +            h = '**Dated line (%s, b826, `(R436)`(9)(b)) — %s %s: NO DEPOSITED EDITION.**' % (DATE, title_h, v)
+  @@ -204,1 +204,1 @@
+  -            body = ('%s %s (`%s`, the papers\' %s) is written by part 2\'s keys of `(R433)`; the paper has none: it holds no section for readers '
+  +            body = ('%s %s (`%s`, the papers\' %s) is written by part 2\'s keys of `(R436)`; the paper has none: it holds no section for readers '
+  @@ -234,1 +234,1 @@
+  -    print('b823 -- (R433)(9)(b): THE DATED LINES OF ERRATA, %s (%s)' % (mode, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  +    print('b826 -- (R436)(9)(b): THE DATED LINES OF ERRATA, %s (%s)' % (mode, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  @@ -260,1 +260,1 @@
+  -    bank = ['b823 -- (R433)(9)(b): THE FIVE DATED LINES APPENDED TO ERRATA.md BY tools/b823_errata.py write (%s)' % stamp, '',
+  +    bank = ['b826 -- (R436)(9)(b): THE FIVE DATED LINES APPENDED TO ERRATA.md BY tools/b826_errata.py write (%s)' % stamp, '',
+  @@ -264,1 +264,1 @@
+  -    bank += ['  no entry filed at this act and no line [D1] ((R433)(9)(b))']
+  +    bank += ['  no entry filed at this act and no line [D1] ((R436)(9)(b))']
+  @@ -268,1 +268,1 @@
+  -    with io.open(os.path.join(RELAY, 'data', 'b823_errata.txt'), 'x', encoding='utf-8', newline='\n') as f:
+  +    with io.open(os.path.join(RELAY, 'data', 'b826_errata.txt'), 'x', encoding='utf-8', newline='\n') as f:
+  @@ -270,2 +270,2 @@
+  -    with io.open(os.path.join(RELAY, 'data', 'b823_errata.json'), 'x', encoding='utf-8', newline='\n') as f:
+  -        json.dump(dict(act='b823', rows=rows, before=sha(er), after=sha(new), read_back=eq), f, indent=1, ensure_ascii=False)
+  +    with io.open(os.path.join(RELAY, 'data', 'b826_errata.json'), 'x', encoding='utf-8', newline='\n') as f:
+  +        json.dump(dict(act='b826', rows=rows, before=sha(er), after=sha(new), read_back=eq), f, indent=1, ensure_ascii=False)
+
+### ### **CARRIED tools/b826_errata.py ; LINES 280 ; CHANGED 25 ; SHIFTED 3 (WRITTEN BY --shifted) ; CITES OF AN ABSENT BANK 0**
