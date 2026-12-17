@@ -1,0 +1,83 @@
+b828 -- THE CARRY BY DIFF (tools/standing/carry.py): tools/b827_refcompare.py -> tools/b828_refcompare.py (2026-12-17T19:30:37Z)
+
+### the substitution alone (b827 -> b828, R437 -> R438); 326 lines, 26 changed
+### SHIFTED PAST WHAT EXISTS: :2 b828_refcompare; :246 b828_refcompare
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b827_refcompare.py
+  +++ tools/b828_refcompare.py
+  @@ -2,4 +2,4 @@
+  -"""tools/b827_refcompare.py -- b827, (R437)(2)(cx), the gate reads of the papers acts before this one, the reference tool run as b782's (7)
+  -ran it: b827, (R437)(2)(ds): carried from tools/b826_refcompare.py by tools/standing/carry.py (data/b827_carry_refcompare.txt; b826 ->
+  -b827, R436 -> R437), then by scratch mk_gate827.py the label (2)(ds); its count 3 and its labels as b826 set them. b826's paragraph, as
+  -carried: b827, (R437)(2)(dp): carried from tools/b823_refcompare.py by tools/standing/carry.py (data/b827_carry_refcompare.txt), then by
+  +"""tools/b828_refcompare.py -- b828, (R438)(2)(cx), the gate reads of the papers acts before this one, the reference tool run as b782's (7)
+  +ran it: b828, (R438)(2)(ds): carried from tools/b826_refcompare.py by tools/standing/carry.py (data/b828_carry_refcompare.txt; b826 ->
+  +b828, R436 -> R438), then by scratch mk_gate827.py the label (2)(ds); its count 3 and its labels as b826 set them. b826's paragraph, as
+  +carried: b828, (R438)(2)(dp): carried from tools/b823_refcompare.py by tools/standing/carry.py (data/b828_carry_refcompare.txt), then by
+  @@ -7,1 +7,1 @@
+  -b827, (R437)(2)(dg): carried from tools/b822_refcompare.py by tools/standing/fold.py carry (data/b827_carry_refcompare.txt), then by
+  +b828, (R438)(2)(dg): carried from tools/b822_refcompare.py by tools/standing/fold.py carry (data/b828_carry_refcompare.txt), then by
+  @@ -9,1 +9,1 @@
+  -b827, (R437)(2)(dd): carried from tools/b822_refcompare.py by tools/standing/fold.py carry (data/b827_carry_refcompare.txt), then by
+  +b828, (R438)(2)(dd): carried from tools/b822_refcompare.py by tools/standing/fold.py carry (data/b828_carry_refcompare.txt), then by
+  @@ -11,1 +11,1 @@
+  -b827, (R437)(2)(da): carried from tools/b822_refcompare.py by tools/standing/fold.py carry (data/b827_carry_refcompare.txt), then by the
+  +b828, (R438)(2)(da): carried from tools/b822_refcompare.py by tools/standing/fold.py carry (data/b828_carry_refcompare.txt), then by the
+  @@ -14,1 +14,1 @@
+  -of (R437)(4), each EQUAL, The Control at Discriminant -23 among them (no --accepted route used at this act) -- tools/refcompare.py's
+  +of (R438)(4), each EQUAL, The Control at Discriminant -23 among them (no --accepted route used at this act) -- tools/refcompare.py's
+  @@ -22,1 +22,1 @@
+  -  write   the same, then bank data/b827_refcompare.txt (mode x)
+  +  write   the same, then bank data/b828_refcompare.txt (mode x)
+  @@ -45,2 +45,2 @@
+  -import b827_worklist as K      # noqa: E402
+  -import b827_keys as KT         # noqa: E402
+  +import b828_worklist as K      # noqa: E402
+  +import b828_keys as KT         # noqa: E402
+  @@ -50,2 +50,2 @@
+  -ACT, NL = 'b827', '\n'
+  -BANK = os.path.join(D, 'b827_refcompare.txt')
+  +ACT, NL = 'b828', '\n'
+  +BANK = os.path.join(D, 'b828_refcompare.txt')
+  @@ -53,1 +53,1 @@
+  -# ### (data/b827_editions_accepted.json), banked apart, for its gate; the comparison as kept
+  +# ### (data/b828_editions_accepted.json), banked apart, for its gate; the comparison as kept
+  @@ -56,2 +56,2 @@
+  -    BANK = os.path.join(D, 'b827_refcompare_accepted.txt')
+  -NED = 1 if ACC else 3   # ### b827, (R437)(2)(ds): the three editions written (b823's line: 5, (2)(dg))
+  +    BANK = os.path.join(D, 'b828_refcompare_accepted.txt')
+  +NED = 1 if ACC else 3   # ### b828, (R438)(2)(ds): the three editions written (b823's line: 5, (2)(dg))
+  @@ -146,1 +146,1 @@
+  -    # ### b827, (R437)(2)(da): the ten editions written by keys, in part 2's order (the editions bank's papers whose verdict is EQUAL, the
+  +    # ### b828, (R438)(2)(da): the ten editions written by keys, in part 2's order (the editions bank's papers whose verdict is EQUAL, the
+  @@ -148,1 +148,1 @@
+  -    eds = [e for e in json.load(open(os.path.join(D, 'b827_editions.json'), encoding='utf-8'))['papers'] if e.get('verdict') == 'EQUAL']
+  +    eds = [e for e in json.load(open(os.path.join(D, 'b828_editions.json'), encoding='utf-8'))['papers'] if e.get('verdict') == 'EQUAL']
+  @@ -150,1 +150,1 @@
+  -        eds = [e for e in json.load(open(os.path.join(D, 'b827_editions_accepted.json'), encoding='utf-8'))['papers']
+  +        eds = [e for e in json.load(open(os.path.join(D, 'b828_editions_accepted.json'), encoding='utf-8'))['papers']
+  @@ -234,3 +234,3 @@
+  -        # ### b817 mend (defect (d)), carried: the label is the first paper's own. b827, (R437)(2)(da): the first paper of part 2 is Simplicity of
+  -        # ### Riemann Zeros (data/b827_editions.json, its first row), its title holding the word "Simplicity" (b822's line read "Pair")
+  -        # ### b827, (R437)(2)(dd): the first paper of part 2 is Invariance Barriers in Analytic Number Theory (data/b827_editions.json, its
+  +        # ### b817 mend (defect (d)), carried: the label is the first paper's own. b828, (R438)(2)(da): the first paper of part 2 is Simplicity of
+  +        # ### Riemann Zeros (data/b828_editions.json, its first row), its title holding the word "Simplicity" (b822's line read "Pair")
+  +        # ### b828, (R438)(2)(dd): the first paper of part 2 is Invariance Barriers in Analytic Number Theory (data/b828_editions.json, its
+  @@ -238,1 +238,1 @@
+  -        lab = 'Control' if ACC else 'Structure'   # ### b827: the first paper of part 2 is Which Structure Confines the Zeros? (data/b827_editions.json, its first row)
+  +        lab = 'Control' if ACC else 'Structure'   # ### b828: the first paper of part 2 is Which Structure Confines the Zeros? (data/b828_editions.json, its first row)
+  @@ -245,2 +245,2 @@
+  -    out = ['%s -- (R437)(2)(cx), AS b782`S (7) RAN IT: EACH REFERENCE LINE OF THE THREE PAPERS SET BESIDE THE MAPS OF (R387), (R388) AND (R390) BY '
+  -           'tools/refcompare.py`s COMPARISON, AS KEPT, through tools/b827_refcompare.py %s (%s); the papers` HEAD %s' % (ACT, mode, stamp, phead), '',
+  +    out = ['%s -- (R438)(2)(cx), AS b782`S (7) RAN IT: EACH REFERENCE LINE OF THE THREE PAPERS SET BESIDE THE MAPS OF (R387), (R388) AND (R390) BY '
+  +           'tools/refcompare.py`s COMPARISON, AS KEPT, through tools/b828_refcompare.py %s (%s); the papers` HEAD %s' % (ACT, mode, stamp, phead), '',
+  @@ -294,1 +294,1 @@
+  -    verdict = ('### ### **REFCOMPARE FOR b827: PAPERS %d ; ROWS %d ; AGREES %d ; DIFFERS %d ; NOT IN THE MAP %d (SAYING READ %d, NO SOURCE ROW FOUND %d, '
+  +    verdict = ('### ### **REFCOMPARE FOR b828: PAPERS %d ; ROWS %d ; AGREES %d ; DIFFERS %d ; NOT IN THE MAP %d (SAYING READ %d, NO SOURCE ROW FOUND %d, '
+
+### ### **CARRIED tools/b828_refcompare.py ; LINES 326 ; CHANGED 26 ; SHIFTED 2 (WRITTEN BY --shifted) ; CITES OF AN ABSENT BANK 0**
