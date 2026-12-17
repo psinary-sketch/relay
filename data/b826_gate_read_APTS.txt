@@ -1,0 +1,120 @@
+b826 -- (R436)(6)(a), (b): THE SEAT'S READ OF THE GATE OF A PLACE TO STAND v7.17 (day1/A_Place_to_Stand_v7_17.md, 313,666 bytes, sha256 f392ec781368162f, the papers' 596296d0), IN THE PLACE OF v7.16 INSIDE (2026-12-17)
+
+### the builder bank: relay data/b826_builder_check.txt (THE THREE EDITIONS REFUSED 0); the refcompare bank: relay data/b826_refcompare.txt; the gate
+### bank: relay data/b826_gate_APTS.txt (tools/b826_gate.py check APTS --bank, 14:49:18Z, the tool at relay b1765513, its controls 22 of 22 at
+### 14:37Z); the sweep bank: relay data/b826_sweep_APTS.txt. The third and last gate of component 2, against the 19 papers inside at the gated
+### clone's 2dd3b097, v7.16 set apart by its file name. BEGUN AT 14:49:18Z, HOUR 0.92 OF (3), WITHIN THE HOUR 2.00 OF (3)(c) (15:54:14Z).
+### HOW READ: the keys PS-C1 to PS-C8, PS-M1, PS-M2, PS-V1 and PS-V2 (relay data/b826_keys.txt :146 to :200); the edition by the Read tool at
+### :935 to :976 (Chapter 17 whole, §17.4 the keys' new section among it) and :1874 to :1880 (the Correspondence's opening), and by scratch
+### line826.py at :1006 (§18.3), :1415 (§25.2) and :1522 (§27.2); by the Grep tool on "§17", "Chapter 17", "removal test", "One variable
+### changed", "v0.62" and "ec8ac85", and each place found printed by scratch sent826.py sentence by sentence (:50, :56, :286, :474, :524, :640,
+### :806, :992, :1006, :1065, :1069, :1378, :1542, :1554, :1892, :2003, :2117, :2127, :2181, :2231); the six rows through relay
+### data/b826_rows.txt (SAME 24). A Place to Stand was not read whole at this gate; the places pointing to Chapter 17 were found by search, which
+### shows presence and not absence (as the ferry's :88 says of the navigator's read). The gate's mask took 1 line in this bank (:898) and 1 in
+### the sweep's, printed by number and not quoted ((15)).
+
+## (a) STANDARD: DOES NOT HOLD BY THE SCAN -- canon XXIV's order HOLDS (Correspondence :1874, ERRATA :2051, Glossary :2109, References :2209);
+##     appendices before the Correspondence, the contribution statement at :2211 NOT LAST, one back-matter heading in other words (:2051); each
+##     as at v7.16, no key touches them. NOT AN ITEM.
+## (b) STATEMENTS: HOLDS -- refused 0; K14 and K15 at v0.62 (FamSide.lean :233, :242; ClassChar.lean :159, :198, :203, :221), each of the four
+##     readings of (5)(d) SAME (data/b826_rows.txt). NOT AN ITEM.
+## (c) SOURCES: refcompare ROWS 17, DIFFERS 1 (:2220, *Simplicity of Riemann Zeros*, a companion's line no key wrote, the map's row b776:SRC-30
+##     read as no row), NOT IN THE MAP 16; no key touches a reference line. NOT AN ITEM; printed beside, below.
+## (d), (e): as the gate bank prints them; the sweep banked, it decides nothing. NO ITEM.
+
+## THE READ BY HAND OF (6)(b): EACH SENTENCE THE KEYS WROTE
+##   PS-C1, :954, §17.2: "Both functions have a functional equation of one shape, and the control has no Euler product. Beside ζ it differs in
+##     more than that: it is a function of degree two, with the gamma factor and the conductor of the field ℚ(√−23). The comparison in which
+##     the prime weights alone change is made inside that field (§17.4)." "Both functions" has the table's two columns (:948); "the control" is
+##     named at :944; the second sentence is (4)(c)'s own words; §17.4 is :968, and states the comparison. HELD. NOT AN ITEM.
+##   PS-C2, :962, §17.3: "The ingredient taken out is the Euler product:". HELD. NOT AN ITEM.
+##   PS-C3, :968 to :970, §17.4, its heading and first paragraph: the three functions with one gamma factor and one conductor, ζ_K = ζ(s)L(s, χ),
+##     L(s, ψ), and the control (2/3)(ζ_K + 2L(s, ψ)) (the identities of *Which Structure Confines the Zeros?* :92 solved for Z_Q0; :206 there
+##     the same); "In Lean the arithmetic side at the field, ζ's summed with that of χ, is the pole term, minus the prime term with weights
+##     Λ(n)(1 + χ(n)), plus the control's archimedean term; so it differs from the control's arithmetic side in the prime term alone
+##     (`field23_minus_control`)" (FamSide.lean :233, :242); "The identities joining the three functions are classical and are not stated in
+##     Lean, and the criterion is not compiled at L(s, ψ)." Lean and classical told apart. HELD. NOT AN ITEM.
+##   PS-M1, :972, §17.4, its second paragraph: "The weights of ζ_K are nonnegative at every index. The coefficients of L(s, ψ), half the
+##     difference of the representation numbers of the control's form and of 2x² + xy + 3y², are multiplicative, and the coefficients of its
+##     logarithmic derivative are −log 2 at 2 and 2 log 2 at 8 (`lc_psiA_both_signs`): carried on the prime powers, and of both signs. The
+##     control's coefficients are not multiplicative; its logarithmic derivative has the coefficient 2 log 6 at 6, which is no prime power, and
+##     a negative coefficient at 48. So of the three it is multiplicativity, and not the sign of the coefficients one index at a time, that sets
+##     apart the function with a zero off the line. No zero off the line is known for ζ_K or for L(s, ψ). In Lean the multiplicativity of the
+##     class character's sequence is the statement at the pair 2, 3; at every coprime pair it is classical."
+##     - A LEAN NAME CITED FOR L(s, ψ): `lc_psiA_both_signs` is cited for "the coefficients of its [L(s, ψ)'s] logarithmic derivative"; it states
+##       lc psiA 2 < 0 and 0 < lc psiA 8 of the kernel's half-difference sequence (ClassChar.lean :203), which K15's grade cell says is not
+##       identified with L(s, ψ)'s in Lean; the values −log 2 and 2 log 2 are `lc_psiA_values` (:198), not cited. The paragraph's last sentence
+##       keeps multiplicativity's Lean and classical parts apart, and the paragraph before keeps the identities joining the three functions
+##       classical, but this sentence, read with its citation, gives L(s, ψ)'s coefficients as compiled, the kind of (6)(b) ("that the sequence
+##       of half-differences is the coefficient sequence of L(s, ψ)"), as at AL-C3 of this act's second gate. ITEM 1.
+##     - "2 log 6 at 6" and "a negative coefficient at 48": `cQ_six` (CoeffSign.lean :247) and K11/T12's statements, given as no new citation.
+##       HELD.
+##     - "So of the three it is multiplicativity ...": group M's reading, INFERRED from [W7], the author's to strike; it locates no zero. NOT AN
+##       ITEM.
+##   PS-C4, :1006, §18.3, Closure 2: "At the control's own field the two arithmetic sides differ in the prime term alone, in Lean (§17.4)." The
+##     paragraph before names one arithmetic side, the control's; "the two" are the field's and the control's, as "own field" and §17.4 give
+##     them. HELD; printed beside, below. "The comparison across families is an observation;" HELD. NOT AN ITEM.
+##   PS-C5, :1415, §25.2: "At the control's field the kernel compiles the comparison with the prime weights alone changed: the arithmetic side at
+##     ℚ(√−23), ζ's summed with that of the quadratic character modulo 23, has the control's pole term and the control's archimedean term
+##     (`field23_rhs_fam`). It compiles the coefficients of the class character's L-function at six indices, as half the difference of two
+##     representation numbers: they are multiplicative at the pair 2, 3, and the coefficients of their logarithmic derivative take both signs
+##     (`psiA_values`, `lc_psiA_both_signs`)."
+##     - THE FIRST SENTENCE: the field's side as the kernel defines it. HELD.
+##     - THE SECOND: "the kernel ... compiles the coefficients of the class character's L-function": what is compiled is the half-difference
+##       sequence (`psiA_values`), and its identification with L(s, ψ)'s is classical (K15's grade cell). The sentence gives L(s, ψ)'s
+##       coefficients as compiled. ITEM 2. (Its multiplicativity at the pair 2, 3 is `psiA_mul_where_control_not`, :221, not cited beside the
+##       two names; printed beside, below.)
+##   PS-M2, :1522, §27.2, A control: "At the control's field the two properties are seen apart: the class character's L-function has
+##     multiplicative coefficients and a logarithmic derivative of both signs (K15), so of the two it is multiplicativity that the control alone
+##     lacks there." K15 cited for L(s, ψ)'s coefficients and logarithmic derivative, where K15 states them of the half-difference sequence and
+##     its grade cell says the identification is not in Lean. ITEM 3. "the control alone lacks there": of ζ_K, L(s, ψ) and the control, the
+##     control alone lacks multiplicativity. HELD.
+##   PS-C6, :1898 and :1899, the rows K14 and K15: each cell read by (5)(d), four readings SAME at each; each grade cell says what is not stated
+##     in Lean. NOT AN ITEM.
+##   PS-C7, :2027, Pins and reproduction: "rows K14 and K15 at `v0.62`, `ec8ac85`, which adds three Lean files and alters no file another row
+##     names". HELD. NOT AN ITEM.
+##   PS-C8, :2181, the glossary's Removal test: "The control has the functional equation and no Euler product, and it has a zero off the line;
+##     at its own field the comparison changes the prime weights alone (§17.4)." HELD. NOT AN ITEM.
+##   PS-V1 and PS-V2, the head and the foot, "v7.17, 2026-12-17". NOT AN ITEM.
+##   A SENTENCE THAT SAYS WHERE THE HYPOTHESIS STANDS, THAT THE CRITERION IS COMPILED AT L(s, ψ), THAT POSITIVITY HOLDS OR FAILS AT THE FIELD, OR
+##     THAT A ZERO OF ζ_K OR L(s, ψ) IS LOCATED OR SHUT OUT: none written by a key; :970 says the criterion is not compiled at L(s, ψ), :972 that
+##     no zero off the line is known for either. NOT AN ITEM.
+##   THE SENTENCE AT THE CENTRE OF THE PROGRAMME: no key rewrites it. NOT AN ITEM.
+
+## THE READ BY HAND OF (6)(b): EACH PLACE THAT POINTS TO A SENTENCE OR SECTION A KEY CHANGED, §17.3 AND CHAPTER 17 AMONG THEM
+##   No place names §17.3 by its number. Chapter 17 is named at :50, :56, :286, :474, :524, :640, :806, :992, :1065, :1069, :1378, :1542, :1554,
+##     :2003, :2127, :2181 and :2231, and §17 at :954, :1006, :2117 and :2181. Each sends its reader to Chapter 17 for: the controlled
+##     experiment; the control at −23 keeping the functional equation, lacking the Euler product and having a zero off the line; the criterion
+##     detecting it; the Davenport–Heilbronn and Voronin theorem (N10, :2003); the class zeta functions (§17.1); or the comparison at the
+##     field (§17.4). Chapter 17 still holds each (:944, :952, :958, :960, :962, :964, :966, :968 to :972). The removal test is named at :962,
+##     :970, :1069, :1892 and :2181; :962 and :2181 still define it as the one-ingredient test, and :970 adds the comparison at the field. None
+##     sends its reader to Chapter 17 for what it no longer holds. NOT AN ITEM.
+##   The sentence PS-C1 replaced, "Same mathematical framework. One variable changed. Different outcome.", and the words PS-C2 replaced, "The
+##     changed variable": no place in the paper quotes either (the Grep tool on "One variable changed", "changed variable", "one variable": none
+##     but the line the key wrote). NOT AN ITEM.
+##   IN THE OTHER PAPERS: no paper names a section of A Place to Stand that a key changed (the sweep of the two other gates, and *Which
+##     Structure Confines the Zeros?* :88's pointer to the Alpöge paper's §7, not to this monograph). NOT AN ITEM.
+
+## BESIDE THE ITEMS, FOR THE NAVIGATOR, NO ITEM
+##   SENTENCES NO KEY WROTE THAT TELL THE COMPARISON WITH ζ AS ONE THING CHANGED: :962 "This is the removal test: take one ingredient out of a
+##     specification and see whether the effect persists."; :964 "The Euler product (C₂) is the ingredient that discerns." and "Remove the
+##     product and nothing confines the zeros."; :966 "remove the suspected cause, observe whether the effect persists. The experiment at the
+##     control confirms that the Euler product is the discriminating structural ingredient."; :1006 "The discriminating variable is identified
+##     and its effect is confirmed empirically."; :1542 "The discriminating variable is identified"; :1554 "the Euler product is in the
+##     specification of ζ and not in the control's"; :2181 the glossary's "take one ingredient out of a specification".
+##   SENTENCES NO KEY WROTE THAT GIVE THE SIGN AND MULTIPLICATIVITY AS ONE PROPERTY: none found; :964 and :1522 name them as two.
+##   PS-C4's "the two arithmetic sides" (:1006) names no second side in its paragraph; the reader takes them from "own field" and §17.4.
+##   PS-M1 cites `lc_psiA_both_signs` for values that `lc_psiA_values` states; PS-C5 cites no name for the multiplicativity at the pair 2, 3.
+##   The Correspondence's opening (:1876) has no sentence on the two tags; the sentence stands at Pins and reproduction (:2027), PS-C7's, and the
+##     rows K14 and K15 carry v0.62 in their own cells.
+##   The refcompare bank's DIFFERS at :2220, a companion's line no key wrote: the map (R390) pairs *Simplicity of Riemann Zeros* with rows that
+##     read as no row. For the navigator.
+##   The items 1 to 3 are of one kind, the kind of the second gate's items 1, 2, 4, 5 and 6 and the first gate's item 2: a row or a name at v0.62
+##     cited for L(s, ψ) or ζ_K, where it states the kernel's sequence or configuration and its grade cell says the identification is not
+##     stated in Lean. The seat edits no paper.
+
+## THE ITEMS: 3 -- in A Place to Stand v7.17: (1) :972, PS-M1, `lc_psiA_both_signs` cited for L(s, ψ)'s logarithmic derivative; (2) :1415, PS-C5,
+##   the kernel said to compile the coefficients of the class character's L-function; (3) :1522, PS-M2, K15 cited for L(s, ψ)'s coefficients and
+##   logarithmic derivative.
+
+### ### **THE GATE OF A PLACE TO STAND v7.17: (a) DOES NOT HOLD BY THE SCAN, READ AS AT v7.16 ; (b) K14 AND K15 (5)(d) SAME, REFUSED 0 ; (c) REFCOMPARE 17, DIFFERS 1 AT A LINE NO KEY WROTE ; THE READ BY HAND OF THE TWELVE KEYS' SENTENCES AND OF EACH PLACE POINTING TO THEM, CHAPTER 17 AND THE REMOVAL TEST AMONG THEM: PS-C1 TO PS-C4, PS-C6 TO PS-C8, PS-V1 AND PS-V2 HELD ; PS-M1, PS-C5 AND PS-M2 GIVE L(s, ψ)'S COEFFICIENTS AS COMPILED ; NO PLACE SENDS ITS READER TO CHAPTER 17 FOR WHAT IT NO LONGER HOLDS ; ITEMS 3 ; FOR THE QUESTION OF (6)(e).**
