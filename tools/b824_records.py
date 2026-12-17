@@ -122,10 +122,24 @@ PROFILE_RX = PL.HOST_RX[:5]
 DRIVE_RX = PL.HOST_RX[5]
 
 
+def scan_ids(I):
+    """### b824 mend (events (22)): the plan's e_scan reads its four slots as name, ORCID, address, previous name; KT.ids() gives five, the
+    fourth the name again in another case, so the slot `prev` read the name and the previous name was read by no slot (the first kernels
+    run, 01:17Z, printed the name's lines as PRIVATE NAME). The slots are set here: the name, the ORCID, the address, and the first entry
+    after them that is none of the three in another case."""
+    if len(I) <= 4 and not any(x.lower() == I[0].lower() for x in I[1:]):
+        return list(I)
+    head = list(I[:3])
+    rest = [x for x in I[3:] if x.lower() not in [h.lower() for h in head]]
+    return head + rest[:1]
+
+
 def scan_text(text, I, acct):
     """{kind: [lines]}: the plan's e_scan (table E's kinds, the byline in a file's first fifteen lines apart), its kind `host` split into
-    the folder of a host's profile (Users, home, AppData, .claude) and a bare drive path with a backslash, each counted on its own"""
-    K = PL.e_scan(text, I, acct)
+    the folder of a host's profile (Users, home, AppData, .claude) and a bare drive path with a backslash, each counted on its own; its
+    kind `private_name` is the previous name (scan_ids), renamed `previous_name`"""
+    K = PL.e_scan(text, scan_ids(I), acct)
+    K['previous_name'] = K.pop('private_name')
     prof, drive = [], []
     for k in K.pop('host'):
         l = text.split(NL)[k - 1]
@@ -138,7 +152,7 @@ def scan_text(text, I, acct):
     return K
 
 
-HIT_KINDS = ('host_folder', 'address', 'account', 'private_name', 'name_outside_byline')
+HIT_KINDS = ('host_folder', 'address', 'account', 'previous_name', 'name_outside_byline')
 
 
 def hits_of(K):
@@ -150,10 +164,14 @@ def ctl_scan():
     t = '# T\n\nby Planted Person (0000-0001-2345-6789)\nx\n' + 'y\n' * 14 + 'C:\\Users\\Someone\\x and /c/Users/x\nwrite to a@b.org\n' \
         'github.com/acctplanted/z\nthe oldplanted name\nPlanted Person again\nclean\nD:\\data\\x'
     K = scan_text(t, I, 'acctplanted')
-    ok = (K['byline'] == [3] and K['host_folder'] == [19] and K['address'] == [20] and K['account'] == [21] and K['private_name'] == [22]
-          and K['name_outside_byline'] == [23] and K['drive_path'] == [19, 25] and not scan_text('clean\nlines\n', I, 'acctplanted')['address'])
-    return ok, 'planted, none real: a byline, a host folder in both forms, an address, an account, a private name, the name outside the ' \
-               'byline, a bare drive path, each on its line, and two clean lines read clean'
+    I5 = ['Planted Person', '0000-0001-2345-6789', 'planted@example.org', 'PLANTED PERSON', 'oldplanted']
+    K5 = scan_text(t, I5, 'acctplanted')
+    ok = (K['byline'] == [3] and K['host_folder'] == [19] and K['address'] == [20] and K['account'] == [21] and K['previous_name'] == [22]
+          and K['name_outside_byline'] == [23] and K['drive_path'] == [19, 25] and not scan_text('clean\nlines\n', I, 'acctplanted')['address']
+          and K5['previous_name'] == [22] and K5['byline'] == [3] and K5['name_outside_byline'] == [23])
+    return ok, 'planted, none real: a byline, a host folder in both forms, an address, an account, a previous name, the name outside the ' \
+               'byline, a bare drive path, each on its line, and two clean lines read clean; the same with five identifiers, the name twice ' \
+               'in two cases, the previous name read on its own line alone'
 
 
 # ---------------------------------------------------------------- the gated map
@@ -234,7 +252,7 @@ def zip_files(b):
 def licence_of(files):
     for f in sorted(files):
         if '/' not in f and re.match(r'(?i)^(licen[cs]e|copying)(\.\w+)?$', f):
-            first = [l.strip() for l in files[f].decode('utf-8', 'replace').split(NL) if l.strip()]
+            first = [l.strip().lstrip('﻿') for l in files[f].decode('utf-8', 'replace').split(NL) if l.strip().lstrip('﻿')]
             return '%s (%s)' % ((first[0][:80] if first else 'AN EMPTY FILE'), f)
     return 'NO LICENCE FILE'
 
