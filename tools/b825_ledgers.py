@@ -4,7 +4,7 @@ it stands, with "its figures and its outcome set by the seat from the banks" aft
 the banks show, the two groups each with its commit and run, the census's count, the prints, the comparison with b813's run from source, the lines, the
 dispatches and the tag. Every figure is read from its bank at the run, none typed: the prints and their count (data/b825_axiom_prints.txt),
 the comparison (data/b825_print_comparison.txt), the lines (data/b825_files_differ.txt), the dispatches and the run from source
-(data/b825_dispatch_rows.json), the tag peeled at the kernel's clone. [C]: the corrigendum lines (fe) and (ff) stand in
+(data/b825_dispatch_rows.json), the tag peeled at the kernel's clone. [C]: the corrigendum line (gd) stands in
 data/b825_corrigendum.txt ((7): "The corrigendum lines of (1) go to the act's corrigendum bank and to no ledger of the papers"); this tool
 reads them there and writes them nowhere. No registry row, no source row and no line of MAP_OF_LEAN ((7)).
 
@@ -240,7 +240,7 @@ def ledgers(mode):
              ACT, utc(), mode, pp_head[:8]),
          '### [O]: the block [O] (data/b825_texts.txt :%d) whole, its figures and its outcome after it, the outcome in [T](6)`s words (:%d), one line'
          % (O_LINE, T7_LINE),
-         '### at OPEN_TRAILS` end, a blank line before it; each figure read from its bank. [C]: (fe) and (ff) stand in data/b825_corrigendum.txt, as (7)',
+         '### at OPEN_TRAILS` end, a blank line before it; each figure read from its bank. [C]: (gd) stands in data/b825_corrigendum.txt, as (7)',
          '### places them; none written here. No folder, file name or path of the author`s. No registry row, no source row and no line of MAP_OF_LEAN ((7)).', '',
          '## THE CONTROLS']
     P += ['  %-160s %s' % (w, 'AS WANTED' if o else 'NOT AS WANTED') for w, o in ctl]
