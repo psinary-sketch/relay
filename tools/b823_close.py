@@ -107,13 +107,13 @@ DEFAULTS = (
     ('over the ceiling', 'the order of (3)(c)', None),
     ('a stop of any kind', '(2)(ae), no question', 'NOT USED: no stop ; the word not given again'),
     ('a doubt the composer cannot carry', 'the clause as written, the doubt an event', 'USED: the card`s ritual NOT CLEAR after the summaries of :64887 and :65943, '
-     'the restatement NOT FOUND, each entered as an event, the act going on ; CLEAR after :66886'),
+     'the restatement NOT FOUND, each entered as an event, the act going on ; CLEAR after :66886 ; NOT CLEAR again after :67859, an event (30)'),
     ('a refusal of the close', '(R396)(2)(g)', 'NOT USED'),
     ('a NOT CLEAR naming [U3] alone', 'the record close`s words, an event, no question', 'NOT USED: no NOT CLEAR named [U3]'),
     ('the answer of (6)(e) not come', '(6)(f)', 'NOT USED: no question of (6)(e), each gate printing no item'),
     ('the host`s restart flag', 'an event, the act going on ([W6])', 'NOT USED: the flag read at each commit, none set'),
 )
-CHAIN_READS = ':64887 and :65943'
+CHAIN_READS = ':64887, :65943 and :67859'
 
 
 def done_captures(name):
