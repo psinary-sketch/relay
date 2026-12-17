@@ -1,0 +1,161 @@
+b828 -- THE CARRY BY DIFF (tools/standing/carry.py): tools/b827_plan.py -> tools/b828_plan.py (2026-12-17T19:23:14Z)
+
+### the substitution alone (b827 -> b828, R437 -> R438); 1131 lines, 59 changed
+### SHIFTED PAST WHAT EXISTS: :2 b828_plan; :34 b828_plan; :35 b828_plan; :52 b828_plan; :53 b828_plan; :867 b828_plan; :1057 b828_plan
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b827_plan.py
+  +++ tools/b828_plan.py
+  @@ -2,5 +2,5 @@
+  -"""tools/b827_plan.py -- b827, (R437)(5)(c): THE READER'S SCAN, BY THE PLAN TOOL'S TABLE D WITH ITS KINDS WIDENED, ITS CONTROL FIRST, AND
+  -TABLE E. b827, (R437)(2)(ds) "the plan tool for its table D and its table E": carried from tools/b826_plan.py by tools/standing/carry.py
+  -(data/b827_carry_plan.txt; b826 -> b827, R436 -> R437), then by scratch mk_checks827.py: the keys control of (5)(c) set to the keys of
+  -group R (part 2 of (R437) holding groups R and V); the twenty after the act read with this act's three editions in their sources' places
+  -and the other seventeen as they stand inside, as b826 set it; the route `scan` with its planted control; the bank data/b827_reader_scan.txt.
+  +"""tools/b828_plan.py -- b828, (R438)(5)(c): THE READER'S SCAN, BY THE PLAN TOOL'S TABLE D WITH ITS KINDS WIDENED, ITS CONTROL FIRST, AND
+  +TABLE E. b828, (R438)(2)(ds) "the plan tool for its table D and its table E": carried from tools/b826_plan.py by tools/standing/carry.py
+  +(data/b828_carry_plan.txt; b826 -> b828, R436 -> R438), then by scratch mk_checks827.py: the keys control of (5)(c) set to the keys of
+  +group R (part 2 of (R438) holding groups R and V); the twenty after the act read with this act's three editions in their sources' places
+  +and the other seventeen as they stand inside, as b826 set it; the route `scan` with its planted control; the bank data/b828_reader_scan.txt.
+  @@ -8,4 +8,4 @@
+  -TABLE E. b827, (R437)(2)(dp) "the plan tool for its table D and its table E": carried from tools/b823_plan.py by tools/standing/carry.py
+  -(data/b827_carry_plan.txt), then by the Edit tool: the twenty after the act read with this act's three editions in their sources' places
+  -and the other seventeen as they stand inside; the keys control of (5)(c) set to the keys of groups C and M (part 2 of (R437) holding groups
+  -C, M and V); the route `scan` with the planted control beside the keys control, as b823 ran it; the bank data/b827_reader_scan.txt. b823's
+  +TABLE E. b828, (R438)(2)(dp) "the plan tool for its table D and its table E": carried from tools/b823_plan.py by tools/standing/carry.py
+  +(data/b828_carry_plan.txt), then by the Edit tool: the twenty after the act read with this act's three editions in their sources' places
+  +and the other seventeen as they stand inside; the keys control of (5)(c) set to the keys of groups C and M (part 2 of (R438) holding groups
+  +C, M and V); the route `scan` with the planted control beside the keys control, as b823 ran it; the bank data/b828_reader_scan.txt. b823's
+  @@ -13,3 +13,3 @@
+  -b827, (R437)(2)(dg) "the plan tool for its table D and its table E": carried from tools/b822_plan.py by tools/standing/fold.py
+  -carry (data/b827_carry_plan.txt), then by scratch mk_checks823.py: the twenty after the act read with this act's five editions in their
+  -sources' places and the other fifteen as they stand inside; the keys control of (5)(c) set to the keys of group R (part 2 of (R437) holding
+  +b828, (R438)(2)(dg) "the plan tool for its table D and its table E": carried from tools/b822_plan.py by tools/standing/fold.py
+  +carry (data/b828_carry_plan.txt), then by scratch mk_checks823.py: the twenty after the act read with this act's five editions in their
+  +sources' places and the other fifteen as they stand inside; the keys control of (5)(c) set to the keys of group R (part 2 of (R438) holding
+  @@ -17,4 +17,4 @@
+  -data/b827_reader_scan.txt. b822's paragraph, as carried:
+  -b827, (R437)(2)(dd) "the plan tool for its table D and its table E as b822 mended it": carried from tools/b822_plan.py by
+  -tools/standing/fold.py carry (data/b827_carry_plan.txt), then by the Edit tool: the twenty after the act read with this act's eight editions
+  -in their sources' places and the other twelve as they stand inside; the keys control of (5)(c) set to the keys of group Q (part 2 of (R437)
+  +data/b828_reader_scan.txt. b822's paragraph, as carried:
+  +b828, (R438)(2)(dd) "the plan tool for its table D and its table E as b822 mended it": carried from tools/b822_plan.py by
+  +tools/standing/fold.py carry (data/b828_carry_plan.txt), then by the Edit tool: the twenty after the act read with this act's eight editions
+  +in their sources' places and the other twelve as they stand inside; the keys control of (5)(c) set to the keys of group Q (part 2 of (R438)
+  @@ -23,4 +23,4 @@
+  -that could not fire); the bank data/b827_reader_scan.txt. b822's paragraph, as carried:
+  -b827, (R437)(2)(da) "the plan tool for its table D and its table E alone": carried from tools/b822_plan.py by tools/standing/fold.py
+  -carry (data/b827_carry_plan.txt), then by the Edit tool in its route `scan` alone: "THE READER'S SCAN of (R432)(5)(c), with the kinds it had
+  -there, over the twenty papers as they would stand inside after this act" ((R437)(5)(c)), the ten of this act's editions in their sources'
+  +that could not fire); the bank data/b828_reader_scan.txt. b822's paragraph, as carried:
+  +b828, (R438)(2)(da) "the plan tool for its table D and its table E alone": carried from tools/b822_plan.py by tools/standing/fold.py
+  +carry (data/b828_carry_plan.txt), then by the Edit tool in its route `scan` alone: "THE READER'S SCAN of (R432)(5)(c), with the kinds it had
+  +there, over the twenty papers as they would stand inside after this act" ((R438)(5)(c)), the ten of this act's editions in their sources'
+  @@ -28,4 +28,4 @@
+  -groups P and M, part 2 of (R437) holding no group L. b822's paragraph, as carried (the substitution reads b827 and (R437) where b822 wrote
+  -b822 and (R432)): (R437)(2)(cx): "the plan tool for its table D and its table E alone", copied from tools/b817_plan.py by scratch carry820.py, the
+  -module and file names alone substituted (data/b827_carry_plan.txt), then by the Edit tool: the route `write` (tables A to E, which read
+  -Zenodo's and the host's public pages) refused at this act by (R437)(15) ("no page is read there by this act"); a route of its own, `scan`,
+  +groups P and M, part 2 of (R438) holding no group L. b822's paragraph, as carried (the substitution reads b828 and (R438) where b822 wrote
+  +b822 and (R432)): (R438)(2)(cx): "the plan tool for its table D and its table E alone", copied from tools/b817_plan.py by scratch carry820.py, the
+  +module and file names alone substituted (data/b828_carry_plan.txt), then by the Edit tool: the route `write` (tables A to E, which read
+  +Zenodo's and the host's public pages) refused at this act by (R438)(15) ("no page is read there by this act"); a route of its own, `scan`,
+  @@ -34,2 +34,2 @@
+  -  python -X utf8 -I -u tools/b827_plan.py scan          the controls of D and E, the control of (5)(c), then table D and table E; prints
+  -  python -X utf8 -I -u tools/b827_plan.py scan write    the same, written once to data/b827_reader_scan.txt (mode x)
+  +  python -X utf8 -I -u tools/b828_plan.py scan          the controls of D and E, the control of (5)(c), then table D and table E; prints
+  +  python -X utf8 -I -u tools/b828_plan.py scan write    the same, written once to data/b828_reader_scan.txt (mode x)
+  @@ -42,1 +42,1 @@
+  -takes out for one of those kinds": each key of group L of part 2 (data/b827_keys.txt) whose anchor holds a token of the five kinds that
+  +takes out for one of those kinds": each key of group L of part 2 (data/b828_keys.txt) whose anchor holds a token of the five kinds that
+  @@ -44,1 +44,1 @@
+  -twenty as they would stand inside after this act, each paper inside replaced by its edition (data/b827_editions.json, the blob at the
+  +twenty as they would stand inside after this act, each paper inside replaced by its edition (data/b828_editions.json, the blob at the
+  @@ -52,3 +52,3 @@
+  -  python -X utf8 -I -u tools/b827_plan.py controls      each table's control alone, nothing asked of a server, nothing written
+  -  python -X utf8 -I -u tools/b827_plan.py write         the controls first, then tables A to E and the list of matters, each table's control
+  -                                                         run before it; data/b827_deposit_plan.txt written once (the route refuses where it
+  +  python -X utf8 -I -u tools/b828_plan.py controls      each table's control alone, nothing asked of a server, nothing written
+  +  python -X utf8 -I -u tools/b828_plan.py write         the controls first, then tables A to E and the list of matters, each table's control
+  +                                                         run before it; data/b828_deposit_plan.txt written once (the route refuses where it
+  @@ -74,1 +74,1 @@
+  -  M  the matters (M1) to (M7) of block [P] read from data/b827_texts.txt, each printed with its stake, its options and the recommendation as
+  +  M  the matters (M1) to (M7) of block [P] read from data/b828_texts.txt, each printed with its stake, its options and the recommendation as
+  @@ -101,1 +101,1 @@
+  -ACT, NL = 'b827', '\n'
+  +ACT, NL = 'b828', '\n'
+  @@ -106,2 +106,2 @@
+  -BANK = os.path.join(RELAY, 'data', 'b827_deposit_plan.txt')
+  -TEXTS = os.path.join(RELAY, 'data', 'b827_texts.txt')
+  +BANK = os.path.join(RELAY, 'data', 'b828_deposit_plan.txt')
+  +TEXTS = os.path.join(RELAY, 'data', 'b828_texts.txt')
+  @@ -680,1 +680,1 @@
+  -        'block [P]`s matters read from data/b827_texts.txt: seven, (M1) to (M7) in order'
+  +        'block [P]`s matters read from data/b828_texts.txt: seven, (M1) to (M7) in order'
+  @@ -744,5 +744,5 @@
+  -# ---------------------------------------------------------------- b827: (R437)(5)(c), THE READER'S SCAN
+  -KEYS820 = os.path.join(RELAY, 'data', 'b827_keys.txt')
+  -EDS820 = os.path.join(RELAY, 'data', 'b827_editions.json')
+  -SCAN820 = os.path.join(RELAY, 'data', 'b827_reader_scan.txt')
+  -PLANT_NOW = False   # ### b827 mend: the route scan2 sets it (the planted control over the twenty as they stand inside now)
+  +# ---------------------------------------------------------------- b828: (R438)(5)(c), THE READER'S SCAN
+  +KEYS820 = os.path.join(RELAY, 'data', 'b828_keys.txt')
+  +EDS820 = os.path.join(RELAY, 'data', 'b828_editions.json')
+  +SCAN820 = os.path.join(RELAY, 'data', 'b828_reader_scan.txt')
+  +PLANT_NOW = False   # ### b828 mend: the route scan2 sets it (the planted control over the twenty as they stand inside now)
+  @@ -866,2 +866,2 @@
+  -    out('b827 -- (R437)(5)(c): THE READER`S SCAN BY THE PLAN TOOL`S TABLE D WITH ITS KINDS WIDENED, ITS CONTROL FIRST, AND TABLE E '
+  -        '(tools/b827_plan.py scan%s, begun %s). Nothing asked of a server; no page read; no paper written.' % (' write' if write_it else '', utc()))
+  +    out('b828 -- (R438)(5)(c): THE READER`S SCAN BY THE PLAN TOOL`S TABLE D WITH ITS KINDS WIDENED, ITS CONTROL FIRST, AND TABLE E '
+  +        '(tools/b828_plan.py scan%s, begun %s). Nothing asked of a server; no page read; no paper written.' % (' write' if write_it else '', utc()))
+  @@ -889,1 +889,1 @@
+  -    # ### b827, (R437)(5)(c) "over the twenty papers as they would stand inside after this act": ten take this act's edition, the other ten
+  +    # ### b828, (R438)(5)(c) "over the twenty papers as they would stand inside after this act": ten take this act's edition, the other ten
+  @@ -908,1 +908,1 @@
+  -    ok_in = ok_in and len(inside) == 20 and len(AFTER) == 20 and nkept == 17 and len(eds) == 3   # ### b827 ((R437)(2)(ds)): three editions, seventeen kept
+  +    ok_in = ok_in and len(inside) == 20 and len(AFTER) == 20 and nkept == 17 and len(eds) == 3   # ### b828 ((R438)(2)(ds)): three editions, seventeen kept
+  @@ -914,2 +914,2 @@
+  -    # ### b827, (R437)(5)(c) "Its control is run before it against the twenty as they stand inside now": the keys of groups P and M (part 2
+  -    # ### of (R437) has no group L), each whose anchor holds a token of the five kinds that its new text does not
+  +    # ### b828, (R438)(5)(c) "Its control is run before it against the twenty as they stand inside now": the keys of groups P and M (part 2
+  +    # ### of (R438) has no group L), each whose anchor holds a token of the five kinds that its new text does not
+  @@ -918,1 +918,1 @@
+  -    LK = [k for k in l_keys() if re.search(r'-R\d+$', k['id'])]   # ### b827: group R, (R437)(2)(ds) "the groups R and V"; the version keys apart
+  +    LK = [k for k in l_keys() if re.search(r'-R\d+$', k['id'])]   # ### b828: group R, (R438)(2)(ds) "the groups R and V"; the version keys apart
+  @@ -949,2 +949,2 @@
+  -        # ### b827 mend, (R437)(5)(c) "Its control is run before it against the twenty as they stand inside now": the keys' control cannot fire
+  -        # ### at this act (the first run, 15:32:06Z, data/b827_reader_scan.txt, read it 0 of 12 keys and TABLE D NOT READ); in its place each of
+  +        # ### b828 mend, (R438)(5)(c) "Its control is run before it against the twenty as they stand inside now": the keys' control cannot fire
+  +        # ### at this act (the first run, 15:32:06Z, data/b828_reader_scan.txt, read it 0 of 12 keys and TABLE D NOT READ); in its place each of
+  @@ -1021,1 +1021,1 @@
+  -    out('### ### **b827 (R437)(5)(c): THE PLANTED CONTROLS %s ; THE CONTROL OF (5)(c) %s ; TABLE D %s ; TABLE E %s ; (N4) IN ITS PART %s.**' % (
+  +    out('### ### **b828 (R438)(5)(c): THE PLANTED CONTROLS %s ; THE CONTROL OF (5)(c) %s ; TABLE D %s ; TABLE E %s ; (N4) IN ITS PART %s.**' % (
+  @@ -1052,1 +1052,1 @@
+  -        sys.exit('### data/b827_deposit_plan.txt STANDS: THE ROUTE WRITES ONCE; NOTHING ASKED')
+  +        sys.exit('### data/b828_deposit_plan.txt STANDS: THE ROUTE WRITES ONCE; NOTHING ASKED')
+  @@ -1057,1 +1057,1 @@
+  -    out('b817 -- (R427)(7): THE PLAN FOR THE DEPOSIT OF THE GATED SET (tools/b827_plan.py write, begun %s). Nothing deposits; nothing is '
+  +    out('b817 -- (R427)(7): THE PLAN FOR THE DEPOSIT OF THE GATED SET (tools/b828_plan.py write, begun %s). Nothing deposits; nothing is '
+  @@ -1105,1 +1105,1 @@
+  -    print('written data/b827_deposit_plan.txt, %d lines, sha256 %s' % (len(OUT), sha(t.encode('utf-8'))[:16]))
+  +    print('written data/b828_deposit_plan.txt, %d lines, sha256 %s' % (len(OUT), sha(t.encode('utf-8'))[:16]))
+  @@ -1113,2 +1113,2 @@
+  -            # ### b827: (R437)(15) "no page is read there by this act"; (2)(cx) "for its table D and its table E alone"
+  -            sys.exit('### b827: THE ROUTE write READS THE PUBLIC PAGES OF TABLES B AND C: REFUSED AT THIS ACT BY (R437)(15) AND (2)(cx); NOTHING ASKED')
+  +            # ### b828: (R438)(15) "no page is read there by this act"; (2)(cx) "for its table D and its table E alone"
+  +            sys.exit('### b828: THE ROUTE write READS THE PUBLIC PAGES OF TABLES B AND C: REFUSED AT THIS ACT BY (R438)(15) AND (2)(cx); NOTHING ASKED')
+  @@ -1116,1 +1116,1 @@
+  -            # ### b827: the planted control beside the keys control of group Q; the bank data/b827_reader_scan.txt
+  +            # ### b828: the planted control beside the keys control of group Q; the bank data/b828_reader_scan.txt
+  @@ -1120,1 +1120,1 @@
+  -            # ### b827 mend: the planted control of (5)(c) over the twenty as they stand inside now, banked apart; the first bank stands
+  +            # ### b828 mend: the planted control of (5)(c) over the twenty as they stand inside now, banked apart; the first bank stands
+  @@ -1122,1 +1122,1 @@
+  -            SCAN820 = os.path.join(RELAY, 'data', 'b827_reader_scan2.txt')
+  +            SCAN820 = os.path.join(RELAY, 'data', 'b828_reader_scan2.txt')
+
+### ### **CARRIED tools/b828_plan.py ; LINES 1131 ; CHANGED 59 ; SHIFTED 7 (WRITTEN BY --shifted) ; CITES OF AN ABSENT BANK 0**
