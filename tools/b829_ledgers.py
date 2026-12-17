@@ -51,7 +51,7 @@ O_LINE, T8_LINE, C_LINES = 14, 10, (18, 19)
 BRANCH = 'push-b829-psi'
 # ### (part, what, the kernel commit of the group, the dispatch item, the extra words)
 GROUPS = (('(4)(a)', 'the completed function psiLam, half the difference of the two forms\' completed functions, entire with their functional equation, real on the real line, and psiFn its Dirichlet series for Re s > 1, with the control of [T](5)(i)', '5cdac7b4', 'completed', ''),
-          ('(4)(b)', 'the signed edge of psiA, its existence, and psiFn and psiLam with no zero for Re s at least the edge and psiLam with none for Re s at most one less the edge, with the control of [T](5)(ii)', '043afef3', 'edge', ''),
+          ('(4)(b)', 'the signed edge of psiA, its existence, and psiFn and psiLam with no zero for Re s at least the edge and psiLam with none for Re s at most 1 minus the edge, with the control of [T](5)(ii)', '043afef3', 'edge', ''),
           ('(4)(c)', 'psiConfig, a configuration of the family whose carrier is every zero of psiLam with none excluded and whose multiplicity is the order of vanishing, with the statement that s is in the carrier exactly when psiLam s = 0', '4a775e64', 'config', ''),
           ('(4)(d)', 'the series of lc psiA, absolutely convergent for Re s at least the edge with sum minus psiFn\' over psiFn, the control of [T](5)(iv) cited', 'dc7a3fed', 'logderiv',
            ', after one dispatch that broke at 1da64f12 and its mend'))
