@@ -164,7 +164,7 @@ L.append("  THE FASTER FIGURE: the seat's %d lines added at the faster of b802's
 L.append("  THE MIDDLE FIGURE: the same lines at the slower of the two, %.2f h" % BUILD_MID)
 L.append("  THE SLOWER FIGURE, THE SEAT'S OWN: %.2f h for new mathematics written with no local compile and repaired by dispatch, each dispatch read in about %.2f h (b813's dispatch 2), printed so" % (SEAT_BUILD, LIKE['disp813']['h']))
 L.append("  THE CENSUS ((4)(c)): the seat's %.2f h, worked while a dispatch or the run from source is out ((3)(c)); %s" % (
-    CENSUS_H, 'INSIDE THE RUN FROM SOURCE`S %.2f h, so not added to the sum' % SOURCE if CENSUS_INSIDE else 'LONGER THAN THE RUN FROM SOURCE, the excess added'))
+    CENSUS_H, 'INSIDE THE RUN FROM SOURCE\'S %.2f h, so not added to the sum' % SOURCE if CENSUS_INSIDE else 'LONGER THAN THE RUN FROM SOURCE, the excess added'))
 L.append("  THE DISPATCHES: one a group with the restore on, a repair dispatch where one fails, and the one run from source with the restore off, THE CAP %d (the worklist's MAX_DISPATCHES)" % DISPATCH_CAP)
 L.append("  THE CENSUS BEGUN BY HOUR %.2f, %sZ: hour 3 or the hour of (b) %.2f, whichever is sooner ((3)(c))" % (LAST_BEGIN_T, clock(LAST_BEGIN_T), SEND_T))
 L.append("  STEP ZERO, SPENT %.2f h to this table ; THE REST OF STEP ZERO the seat's %.2f h in the sum, printed so" % (SPENT, REST_SZ))
