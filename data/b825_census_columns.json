@@ -1,0 +1,1342 @@
+{
+ "Schema/ZQ/FamShape.lean:FamShape": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "a hypothesis on a single form, satisfied by each of the two forms of psiLam; at psiA the analogues (summability, inversion) follow by subtracting the two forms' fields"
+ },
+ "Schema/ZQ/FamShape.lean:famShape_of_a_one_b_one": {
+  "col": "D",
+  "read": "READ WHOLE",
+  "note": "Tier 1 supply only for a=b=1; formTwoOneThree has a=2, so psiLam takes FamShape from famShape_all (FamStatement.lean:31) instead; still serves the control"
+ },
+ "Schema/ZQ/FamCont.lean:famLam": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "depends only on D; control and formTwoOneThree share D = 23, so one base serves psiLam"
+ },
+ "Schema/ZQ/FamCont.lean:famLam_pos": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "discriminant only; shared D = 23"
+ },
+ "Schema/ZQ/FamCont.lean:fam_pi_mul_cc": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "discriminant only; shared D = 23"
+ },
+ "Schema/ZQ/FamCont.lean:famBase_eq": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "discriminant only; shared D = 23"
+ },
+ "Schema/ZQ/FamCont.lean:famBase_ne": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "discriminant only; shared D = 23"
+ },
+ "Schema/ZQ/FamCont.lean:famBase_cpow_ne": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "discriminant only; shared D = 23"
+ },
+ "Schema/ZQ/FamCont.lean:famHasSum_theta_sub_one": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "linear in the theta series; at psiA the two '-1's cancel, giving sum psiA k e^{-lam k t} = (theta_C - theta_F)/2"
+ },
+ "Schema/ZQ/FamCont.lean:famPair_Lambda_eq_of_re": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "result is linear: subtracting the two forms' identities gives it for psiLam (Lambda poles cancel, Lambda0 difference); the norm_natCast step at :98 is per-form and is not needed for the difference"
+ },
+ "Schema/ZQ/FamCont.lean:famPair_Lambda_eq": {
+  "col": "D",
+  "read": "READ WHOLE",
+  "note": "concerns the pole terms -1/s - 1/(1-s), which cancel in psiLam = (Lambda0_C - Lambda0_F)/2"
+ },
+ "Schema/ZQ/FamCont.lean:famZqFn": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "linear in Lambda0 with a shared base (D = 23); at psiLam the polar corrections cancel, leaving famBase^s Gamma(s)^{-1} psiLam(s)"
+ },
+ "Schema/ZQ/FamCont.lean:mul_famZqFn_eq": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "linear identity; for the difference the pole terms drop out and it reads famBase^(-s)Gamma(s)*psiZ(s) = psiLam(s)"
+ },
+ "Schema/ZQ/FamCont.lean:famZqFn_agrees": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "linear: difference of the two agreements gives agreement with the psiA series"
+ },
+ "Schema/ZQ/FamCont.lean:famZqFn_holomorphic": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "by the same proof the difference is holomorphic, and on all of C since the 1/(1-s) terms cancel"
+ },
+ "Schema/ZQ/FamCont.lean:famZqFn_functional_equation": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "only through the functional equation, which is linear; psiLam(s) = psiLam(1-s) by subtraction (same base)"
+ },
+ "Schema/ZQ/FamCont.lean:famThetaFr": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "linear in theta; in the difference the subtracted 1 and t^{-1} cancel"
+ },
+ "Schema/ZQ/FamCont.lean:famF_modif_real": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "linear in theta"
+ },
+ "Schema/ZQ/FamCont.lean:famPair_Lambda0_real": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "a difference of two real values is real"
+ },
+ "Schema/ZQ/FamCont.lean:famZqFn_real": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "linear; the psi analogue is real at every real x (no exclusion of 1 needed)"
+ },
+ "Schema/ZQ/FamCont.lean:famZqFn_continuation": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "each field transfers linearly; a psi version needs FamContinuation restated with psiA coefficients (and holomorphy everywhere)"
+ },
+ "Schema/ZQ/FamCont.lean:exists_famContinuation": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "linear, as famZqFn_continuation"
+ },
+ "Schema/ZQ/FamBound.lean:famTailTerm": {
+  "col": "C",
+  "read": "READ WHOLE",
+  "note": "Uses r(k) >= 0 (made nonnegative so the tail is a majorant, see line 45); at psiA a tail of |psiA k| with m = 1 is wanted."
+ },
+ "Schema/ZQ/FamBound.lean:famTail": {
+  "col": "C",
+  "read": "READ WHOLE",
+  "note": "Nonnegativity of the terms (counts >= 0, line 45); at psiA it has to be redefined with |psiA k|."
+ },
+ "Schema/ZQ/FamBound.lean:FamEdge": {
+  "col": "C",
+  "read": "READ WHOLE",
+  "note": "Leading coefficient is a count r(m) >= 1 (used at line 160); at psiA m = 1 and psiA 1 = 1, so the analogue needs the |psiA| tail to be < 1."
+ },
+ "Schema/ZQ/FamBound.lean:famTailTerm_nonneg": {
+  "col": "C",
+  "read": "READ WHOLE",
+  "note": "famR Q k >= 0 (Nat.cast_nonneg), line 45; false for signed psiA."
+ },
+ "Schema/ZQ/FamBound.lean:famTailTerm_le": {
+  "col": "C",
+  "read": "READ WHOLE",
+  "note": "r(m)/m^sigma >= 0 (Nat.cast_nonneg), line 52."
+ },
+ "Schema/ZQ/FamBound.lean:famTailTerm_summable": {
+  "col": "C",
+  "read": "READ WHOLE",
+  "note": "Comparison test needs nonneg terms (famTailTerm_nonneg), line 59; at psiA |psiA| <= (r_c + r_2)/2 gives summability by a new short argument."
+ },
+ "Schema/ZQ/FamBound.lean:famTail_nonneg": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famTailTerm_nonneg"
+ },
+ "Schema/ZQ/FamBound.lean:famTail_eq": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "Linear in the coefficients; m = 1 at psiA, and summability of psiA/k^sigma follows from both forms' summability."
+ },
+ "Schema/ZQ/FamBound.lean:famTailTerm_anti": {
+  "col": "C",
+  "read": "READ WHOLE",
+  "note": "Multiplies the inequality by r(k) >= 0 (Nat.cast_nonneg), line 96."
+ },
+ "Schema/ZQ/FamBound.lean:famTail_anti": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famTailTerm_anti"
+ },
+ "Schema/ZQ/FamBound.lean:famEdge_mono": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famTail_anti"
+ },
+ "Schema/ZQ/FamBound.lean:famTailTerm_le_half": {
+  "col": "C",
+  "read": "READ WHOLE",
+  "note": "r(k) >= 0 (Nat.cast_nonneg), line 140; vanishing below the leading value, line 118."
+ },
+ "Schema/ZQ/FamBound.lean:famTail_le_half": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famTailTerm_le_half"
+ },
+ "Schema/ZQ/FamBound.lean:exists_famEdge_nat": {
+  "col": "C",
+  "read": "READ WHOLE",
+  "note": "1 <= r(m), the leading coefficient a positive whole number (famR_famLead_pos), line 160; at psiA psiA 1 = 1 has to be supplied directly."
+ },
+ "Schema/ZQ/FamBound.lean:exists_famEdge": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches exists_famEdge_nat"
+ },
+ "Schema/ZQ/FamBound.lean:famZqFn_sub_le": {
+  "col": "C",
+  "read": "READ WHOLE",
+  "note": "The norm of a coefficient equals the count, |r(k)| = r(k) (Complex.norm_natCast), line 211; with |psiA k| in the tail the same bound goes through."
+ },
+ "Schema/ZQ/FamBound.lean:famZqFn_norm_ge": {
+  "col": "C",
+  "read": "READ WHOLE",
+  "note": "|r(m)| = r(m) since it is a count (norm_natCast), line 234; also takes on famZqFn_sub_le."
+ },
+ "Schema/ZQ/FamBound.lean:famZqFn_norm_le": {
+  "col": "C",
+  "read": "READ WHOLE",
+  "note": "|r(m)| = r(m) (count), line 245; the leading value m >= 1 is a whole number, line 254."
+ },
+ "Schema/ZQ/FamBound.lean:famZqFn_ne_zero_of_edge_le": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famZqFn_norm_ge"
+ },
+ "Schema/ZQ/FamBound.lean:famZqFn_halfPlane": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famZqFn_sub_le, famZqFn_norm_ge, exists_famEdge_nat"
+ },
+ "Schema/ZQ/FamGrowth.lean:famA": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "Linear in the pair; for control minus formTwoOneThree (same discriminant -23, same base) the -1 and Gamma(s+1) polar terms cancel, leaving base^s (1-s) Gamma(s)^-1 times the Lambda0 difference; at psiLam the (1-s) factor is not needed, since there is no pole"
+ },
+ "Schema/ZQ/FamGrowth.lean:famA_differentiable": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "Closure under differences; the difference of the two Lambda0 is entire"
+ },
+ "Schema/ZQ/FamGrowth.lean:famA_aux": {
+  "col": "A",
+  "read": "READ WHOLE",
+  "note": "Pure ring identity"
+ },
+ "Schema/ZQ/FamGrowth.lean:famA_eq": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "Linear identity; at psiLam it holds with no exclusion at s=1, since there is no pole"
+ },
+ "Schema/ZQ/FamGrowth.lean:famFE": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "Through the functional equation only; the difference of two pairs with the same base and sign satisfies the same equation"
+ },
+ "Schema/ZQ/FamGrowth.lean:famBase_cpow_norm": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "Concerns the base only; control and formTwoOneThree have the same discriminant, so the same base"
+ },
+ "Schema/ZQ/FamGrowth.lean:famBase_cpow_le": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "Base only, no coefficients"
+ },
+ "Schema/ZQ/FamGrowth.lean:famLam0_bounded": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "Mellin domination; the difference of two f_modif's is integrable the same way"
+ },
+ "Schema/ZQ/FamGrowth.lean:famGamma_Icc_bound": {
+  "col": "A",
+  "read": "READ WHOLE",
+  "note": "Gamma fact, no form"
+ },
+ "Schema/ZQ/FamGrowth.lean:famInvGamma_add_nat": {
+  "col": "A",
+  "read": "READ WHOLE",
+  "note": "Gamma recurrence fact"
+ },
+ "Schema/ZQ/FamGrowth.lean:famInvGamma_strip": {
+  "col": "A",
+  "read": "READ WHOLE",
+  "note": "Reflection formula plus recurrence, no form"
+ },
+ "Schema/ZQ/FamGrowth.lean:famGamma_add_nat_le": {
+  "col": "A",
+  "read": "READ WHOLE",
+  "note": "Gamma recurrence fact"
+ },
+ "Schema/ZQ/FamGrowth.lean:famShift": {
+  "col": "A",
+  "read": "READ WHOLE",
+  "note": "Real number"
+ },
+ "Schema/ZQ/FamGrowth.lean:famShift_zero": {
+  "col": "A",
+  "read": "READ WHOLE",
+  "note": "Arithmetic"
+ },
+ "Schema/ZQ/FamGrowth.lean:famShift_re": {
+  "col": "A",
+  "read": "READ WHOLE",
+  "note": "Arithmetic"
+ },
+ "Schema/ZQ/FamGrowth.lean:famShift_im": {
+  "col": "A",
+  "read": "READ WHOLE",
+  "note": "Arithmetic"
+ },
+ "Schema/ZQ/FamGrowth.lean:one_le_norm_famShift": {
+  "col": "A",
+  "read": "READ WHOLE",
+  "note": "Arithmetic"
+ },
+ "Schema/ZQ/FamGrowth.lean:norm_one_sub_le_famShift": {
+  "col": "A",
+  "read": "READ WHOLE",
+  "note": "Arithmetic"
+ },
+ "Schema/ZQ/FamGrowth.lean:norm_add_nat_le_famShift": {
+  "col": "A",
+  "read": "READ WHOLE",
+  "note": "Arithmetic"
+ },
+ "Schema/ZQ/FamGrowth.lean:famA_right": {
+  "col": "C",
+  "read": "READ WHOLE",
+  "note": "Line 255: hR0 by Nat.cast_nonneg of famR Q (famLead Q) and famTail_nonneg; line 258: famZqFn_norm_le gives the bound r(m)+tail. At psiA the Dirichlet-series bound on Re s >= E wants a new argument (e.g. |psiA n| <= average of the two counts); the edge's 1 < E (hE.1) is all that is used of FamEdge here"
+ },
+ "Schema/ZQ/FamGrowth.lean:famA_left": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famZqFn_norm_le at 1 - s"
+ },
+ "Schema/ZQ/FamGrowth.lean:famA_strip_bound": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "A-priori order from Lambda0 bounded by the Mellin integral; linear in the pair"
+ },
+ "Schema/ZQ/FamGrowth.lean:famA_growth": {
+  "col": "C",
+  "read": "READ WHOLE",
+  "note": "Line 476: hR0 by Nat.cast_nonneg of famR Q (famLead Q); lines 479-491: M = (r(m)+tail)(1 + lam^-(2+2n)) from famA_right/famA_left. The PL part carries over as B once a right-line bound for psiLam is supplied"
+ },
+ "Schema/ZQ/FamGrowth.lean:exists_famGrowth": {
+  "col": "B",
+  "read": "READ AT ITS USES OF THE FORM",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches exists_famEdge_nat"
+ },
+ "Schema/ZQ/FamRealAxis.lean:famR_one_pos": {
+  "col": "D",
+  "read": "READ WHOLE",
+  "note": "the leading index at psiLam is 1 and psiA 1 = 1 a value (famR_formTwoOneThree_one beside the control`s count 2): the count-built leading value and its lemmas are not wanted"
+ },
+ "Schema/ZQ/FamRealAxis.lean:famContinuation_ne_zero_of_real_one_lt": {
+  "col": "C",
+  "read": "READ WHOLE",
+  "note": "all coefficients >= 0, lines 50-51, plus the leading count > 0, line 52; fails at psiA (both signs), so the real axis beyond 1 wants a new argument (e.g. psiA 1 = 1 dominating the tail for x large, not for all x > 1)"
+ },
+ "Schema/ZQ/FamRealAxis.lean:famZqFn_ne_zero_of_real_one_lt": {
+  "col": "B",
+  "read": "READ AT ITS USES OF THE FORM",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famContinuation_ne_zero_of_real_one_lt"
+ },
+ "Schema/ZQ/FamLead.lean:famR_ne_zero_of_eval": {
+  "col": "D",
+  "read": "READ WHOLE",
+  "note": "the leading index at psiLam is 1 and psiA 1 = 1 a value (famR_formTwoOneThree_one beside the control`s count 2): the count-built leading value and its lemmas are not wanted"
+ },
+ "Schema/ZQ/FamLead.lean:fam_eval_one_zero": {
+  "col": "D",
+  "read": "READ WHOLE",
+  "note": "form-only fact; at psiA the leading index 1 with psiA 1 = 1 is known directly"
+ },
+ "Schema/ZQ/FamLead.lean:exists_famR_ne_zero": {
+  "col": "D",
+  "read": "READ WHOLE",
+  "note": "the leading index at psiLam is 1 and psiA 1 = 1 a value (famR_formTwoOneThree_one beside the control`s count 2): the count-built leading value and its lemmas are not wanted"
+ },
+ "Schema/ZQ/FamLead.lean:famLead": {
+  "col": "D",
+  "read": "READ WHOLE",
+  "note": "the leading index at psiLam is 1 and psiA 1 = 1 a value (famR_formTwoOneThree_one beside the control`s count 2): the count-built leading value and its lemmas are not wanted"
+ },
+ "Schema/ZQ/FamLead.lean:famLead_spec": {
+  "col": "D",
+  "read": "READ WHOLE",
+  "note": "the leading index at psiLam is 1 and psiA 1 = 1 a value (famR_formTwoOneThree_one beside the control`s count 2): the count-built leading value and its lemmas are not wanted"
+ },
+ "Schema/ZQ/FamLead.lean:one_le_famLead": {
+  "col": "D",
+  "read": "READ WHOLE",
+  "note": "the leading index at psiLam is 1 and psiA 1 = 1 a value (famR_formTwoOneThree_one beside the control`s count 2): the count-built leading value and its lemmas are not wanted"
+ },
+ "Schema/ZQ/FamLead.lean:famLead_pos": {
+  "col": "D",
+  "read": "READ WHOLE",
+  "note": "the leading index at psiLam is 1 and psiA 1 = 1 a value (famR_formTwoOneThree_one beside the control`s count 2): the count-built leading value and its lemmas are not wanted"
+ },
+ "Schema/ZQ/FamLead.lean:famLead_pos_real": {
+  "col": "D",
+  "read": "READ WHOLE",
+  "note": "the leading index at psiLam is 1 and psiA 1 = 1 a value (famR_formTwoOneThree_one beside the control`s count 2): the count-built leading value and its lemmas are not wanted"
+ },
+ "Schema/ZQ/FamLead.lean:one_le_famLead_real": {
+  "col": "D",
+  "read": "READ WHOLE",
+  "note": "the leading index at psiLam is 1 and psiA 1 = 1 a value (famR_formTwoOneThree_one beside the control`s count 2): the count-built leading value and its lemmas are not wanted"
+ },
+ "Schema/ZQ/FamLead.lean:famR_famLead_pos": {
+  "col": "D",
+  "read": "READ WHOLE",
+  "note": "the leading index at psiLam is 1 and psiA 1 = 1 a value (famR_formTwoOneThree_one beside the control`s count 2): the count-built leading value and its lemmas are not wanted"
+ },
+ "Schema/ZQ/FamLead.lean:famR_famLead_pos_real": {
+  "col": "D",
+  "read": "READ WHOLE",
+  "note": "the leading index at psiLam is 1 and psiA 1 = 1 a value (famR_formTwoOneThree_one beside the control`s count 2): the count-built leading value and its lemmas are not wanted"
+ },
+ "Schema/ZQ/FamLead.lean:famR_eq_zero_of_lt_famLead": {
+  "col": "D",
+  "read": "READ WHOLE",
+  "note": "the leading index at psiLam is 1 and psiA 1 = 1 a value (famR_formTwoOneThree_one beside the control`s count 2): the count-built leading value and its lemmas are not wanted"
+ },
+ "Schema/ZQ/FamLead.lean:famLead_le": {
+  "col": "D",
+  "read": "READ WHOLE",
+  "note": "the leading index at psiLam is 1 and psiA 1 = 1 a value (famR_formTwoOneThree_one beside the control`s count 2): the count-built leading value and its lemmas are not wanted"
+ },
+ "Schema/ZQ/FamLead.lean:famLead_eq": {
+  "col": "D",
+  "read": "READ WHOLE",
+  "note": "the leading index at psiLam is 1 and psiA 1 = 1 a value (famR_formTwoOneThree_one beside the control`s count 2): the count-built leading value and its lemmas are not wanted"
+ },
+ "Schema/ZQ/FamLead.lean:famLead_eq_one_iff": {
+  "col": "D",
+  "read": "READ WHOLE",
+  "note": "the leading index at psiLam is 1 and psiA 1 = 1 a value (famR_formTwoOneThree_one beside the control`s count 2): the count-built leading value and its lemmas are not wanted"
+ },
+ "Schema/ZQ/FamLead.lean:famLead_eq_one": {
+  "col": "D",
+  "read": "READ WHOLE",
+  "note": "the leading index at psiLam is 1 and psiA 1 = 1 a value (famR_formTwoOneThree_one beside the control`s count 2): the count-built leading value and its lemmas are not wanted"
+ },
+ "Schema/ZQ/FamLead.lean:famLeadRatio": {
+  "col": "D",
+  "read": "READ WHOLE",
+  "note": "the leading index at psiLam is 1 and psiA 1 = 1 a value (famR_formTwoOneThree_one beside the control`s count 2): the count-built leading value and its lemmas are not wanted"
+ },
+ "Schema/ZQ/FamLead.lean:famLeadRatio_pos": {
+  "col": "D",
+  "read": "READ WHOLE",
+  "note": "the leading index at psiLam is 1 and psiA 1 = 1 a value (famR_formTwoOneThree_one beside the control`s count 2): the count-built leading value and its lemmas are not wanted"
+ },
+ "Schema/ZQ/FamLead.lean:one_lt_famLeadRatio": {
+  "col": "D",
+  "read": "READ WHOLE",
+  "note": "the leading index at psiLam is 1 and psiA 1 = 1 a value (famR_formTwoOneThree_one beside the control`s count 2): the count-built leading value and its lemmas are not wanted"
+ },
+ "Schema/ZQ/FamZeros.lean:famZq_differentiableAt": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "holomorphy off the pole; psiLam is entire, stronger"
+ },
+ "Schema/ZQ/FamZeros.lean:famZq_analyticOnNhd": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "analyticity off the pole; holds for psiLam everywhere"
+ },
+ "Schema/ZQ/FamZeros.lean:famZq_conj_of_one_lt_re": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "needs real coefficients only; psiA real (line 61 uses conj_natCast, swap for real cast)"
+ },
+ "Schema/ZQ/FamZeros.lean:famZq_conj": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "real coefficients + identity theorem; psiLam entire so on all of C"
+ },
+ "Schema/ZQ/FamZeros.lean:famA_one": {
+  "col": "D",
+  "read": "READ WHOLE",
+  "note": "concerns the pole: famA's nonvanishing at 1 comes from the polar part, absent at psiLam"
+ },
+ "Schema/ZQ/FamZeros.lean:famA_zero_finite": {
+  "col": "D",
+  "read": "READ WHOLE",
+  "note": "its witness that famA is not zero is the pole`s value at 1; at psiLam a nonvanishing point far right (psiA 1 = 1 beyond the edge) serves"
+ },
+ "Schema/ZQ/FamZeros.lean:famRho_mem": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "definitional unfolding of the zero set"
+ },
+ "Schema/ZQ/FamZeros.lean:famRho_gamma_ne": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "uses rho != 0 and not a negative integer only"
+ },
+ "Schema/ZQ/FamZeros.lean:famRho_gamma_one_sub": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famZqFn_ne_zero_of_real_one_lt (the real axis beyond 1)"
+ },
+ "Schema/ZQ/FamZeros.lean:famRho_re_lt": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches FamEdge and famZqFn_ne_zero_of_edge_le"
+ },
+ "Schema/ZQ/FamZeros.lean:famRho_re_gt": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches the edge and famRho_gamma_one_sub"
+ },
+ "Schema/ZQ/FamZeros.lean:famZeros_strip": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famRho_re_gt, famRho_re_lt"
+ },
+ "Schema/ZQ/FamZeros.lean:famRho_conj": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "needs real coefficients via famZq_conj, line 179"
+ },
+ "Schema/ZQ/FamZeros.lean:famRho_one_sub": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famZqFn_ne_zero_of_real_one_lt"
+ },
+ "Schema/ZQ/FamZeros.lean:famZq_order_ne_top": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches Z(2) != 0 from the real axis beyond 1"
+ },
+ "Schema/ZQ/FamZeros.lean:famZq_order_cast": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famZq_order_ne_top"
+ },
+ "Schema/ZQ/FamZeros.lean:famZq_analyticAt": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "analyticity; psiLam entire"
+ },
+ "Schema/ZQ/FamZeros.lean:famRho_one_le_mult": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famZq_order_cast"
+ },
+ "Schema/ZQ/FamZeros.lean:famZq_order_conj": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "real coefficients via famZq_conj, line 232"
+ },
+ "Schema/ZQ/FamZeros.lean:famPairLam_analyticAt": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "linear in Lambda0; at psiLam the polar parts cancel and it is entire"
+ },
+ "Schema/ZQ/FamZeros.lean:famQpow_differentiable": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "both forms have discriminant -23, same famBase"
+ },
+ "Schema/ZQ/FamZeros.lean:famZq_order_eq_Lam": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "linear relation Z = base^s/Gamma * Lambda, holds for the difference"
+ },
+ "Schema/ZQ/FamZeros.lean:famPairLam_order_one_sub": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "functional equation only"
+ },
+ "Schema/ZQ/FamZeros.lean:famRho_mult_reflect": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famRho_one_sub"
+ },
+ "Schema/ZQ/FamZeros.lean:famRho_finite_window": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches the edge, and famA_zero_finite (D, the pole)"
+ },
+ "Schema/ZQ/FamZeros.lean:famZeroConfig": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches the strip and the window"
+ },
+ "Schema/ZQ/FamZeros.lean:famZeroConfig_edge": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "definitional"
+ },
+ "Schema/ZQ/FamZeros.lean:famZeros_holds": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famZq_order_cast"
+ },
+ "Schema/ZQ/FamZeros.lean:exists_famZeros": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches exists_famEdge_nat"
+ },
+ "Schema/ZQ/FamCount.lean:fam_finsum_mult_mono": {
+  "col": "A",
+  "read": "READ WHOLE",
+  "note": "pure finite-sum monotonicity over FamConfig; no form, no coefficients"
+ },
+ "Schema/ZQ/FamCount.lean:fam_N_le_two_mul_half": {
+  "col": "A",
+  "read": "READ WHOLE",
+  "note": "over FamConfig only; at psiLam needs a FamConfig whose reflect fields come from psiLam's functional equation (shared s↦1−s symmetry, same discriminant −23)"
+ },
+ "Schema/ZQ/FamCount.lean:famA_order_eq": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "only the identity famA = (1−s)·Z; at psiLam (entire, no pole) the same proof works with (1−s)·psiLam, or the step is unneeded"
+ },
+ "Schema/ZQ/FamCount.lean:famA_orderNat_eq": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "corollary of famA_order_eq; linear/structural"
+ },
+ "Schema/ZQ/FamCount.lean:famG": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "definition by composition; replace famA by the psiLam analogue"
+ },
+ "Schema/ZQ/FamCount.lean:famComp_affine": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "needs only that the function is entire; psiLam is entire"
+ },
+ "Schema/ZQ/FamCount.lean:famG_analyticAt": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "entireness only"
+ },
+ "Schema/ZQ/FamCount.lean:analyticOrderNatAt_famG": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "general order transport; form only as index"
+ },
+ "Schema/ZQ/FamCount.lean:famCentre_re": {
+  "col": "A",
+  "read": "READ WHOLE",
+  "note": "complex arithmetic"
+ },
+ "Schema/ZQ/FamCount.lean:famCentre_im": {
+  "col": "A",
+  "read": "READ WHOLE",
+  "note": "complex arithmetic"
+ },
+ "Schema/ZQ/FamCount.lean:famKappa_re": {
+  "col": "A",
+  "read": "READ WHOLE",
+  "note": "complex arithmetic"
+ },
+ "Schema/ZQ/FamCount.lean:famKappa_im": {
+  "col": "A",
+  "read": "READ WHOLE",
+  "note": "complex arithmetic"
+ },
+ "Schema/ZQ/FamCount.lean:famA_lower": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches the edge (tail below the leading coefficient)"
+ },
+ "Schema/ZQ/FamCount.lean:famHalf": {
+  "col": "A",
+  "read": "READ WHOLE",
+  "note": "definition over FamConfig"
+ },
+ "Schema/ZQ/FamCount.lean:famHalf_count": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famA_lower and famA_growth"
+ },
+ "Schema/ZQ/FamCount.lean:famCount_holds": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famHalf_count"
+ },
+ "Schema/ZQ/FamCount.lean:exists_famCount": {
+  "col": "B",
+  "read": "READ AT ITS USES OF THE FORM",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches exists_famEdge_nat"
+ },
+ "Schema/ZQ/FamLogDeriv.lean:famC": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "pure recursion on a coefficient sequence with a(1) != 0; at psiA restate over a real sequence (psiA 1 = 1), same definition"
+ },
+ "Schema/ZQ/FamLogDeriv.lean:famC_le_one": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "definitional; holds for the recursion on any sequence"
+ },
+ "Schema/ZQ/FamLogDeriv.lean:famC_eq_zero_of_famR_one": {
+  "col": "D",
+  "read": "READ WHOLE",
+  "note": "concerns forms not representing 1; psiA 1 = 1, so the degenerate case never arises at psiLam"
+ },
+ "Schema/ZQ/FamLogDeriv.lean:famC_eq": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "algebraic identity of the recursion; same proof for any real sequence with a(1) != 0"
+ },
+ "Schema/ZQ/FamLogDeriv.lean:famC_conv": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "convolution identity holds for any real sequence with a(1) != 0"
+ },
+ "Schema/ZQ/FamLogDeriv.lean:famWt": {
+  "col": "C",
+  "read": "READ WHOLE",
+  "note": "used as an absolute series term; serves as |a(k)|/k^E only because r(k) >= 0; at psiA replace by |psiA k|/k^E"
+ },
+ "Schema/ZQ/FamLogDeriv.lean:famUt": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "already in absolute value; carries over with psiA's c"
+ },
+ "Schema/ZQ/FamLogDeriv.lean:famVt": {
+  "col": "C",
+  "read": "READ WHOLE",
+  "note": "serves as an absolute majorant only because r(k) >= 0; at psiA needs |psiA k| log k / k^E"
+ },
+ "Schema/ZQ/FamLogDeriv.lean:famWt_nonneg": {
+  "col": "C",
+  "read": "READ WHOLE",
+  "note": "nonnegativity of famR counts, line 87 (Nat.cast_nonneg); false for psiA of both signs"
+ },
+ "Schema/ZQ/FamLogDeriv.lean:famUt_nonneg": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "absolute value; same proof at psiA"
+ },
+ "Schema/ZQ/FamLogDeriv.lean:famVt_nonneg": {
+  "col": "C",
+  "read": "READ WHOLE",
+  "note": "nonnegativity of famR counts, line 93 (Nat.cast_nonneg)"
+ },
+ "Schema/ZQ/FamLogDeriv.lean:famUt_step": {
+  "col": "C",
+  "read": "READ WHOLE",
+  "note": "r(n/d) >= 0 at line 104, r(n) log n >= 0 at lines 99/110, r(1) > 0 at line 107; at psiA |psiA| would replace psiA (|psiA 1| = 1 still works)"
+ },
+ "Schema/ZQ/FamLogDeriv.lean:famUt_sum_eq": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "uses only famC_le_one; same at psiA"
+ },
+ "Schema/ZQ/FamLogDeriv.lean:famWt_tQ_le": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famTailTerm_nonneg"
+ },
+ "Schema/ZQ/FamLogDeriv.lean:famUt_sum_le": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famWt_nonneg, famVt_nonneg (its r(1) >= 1 is psiA 1 = 1, a value)"
+ },
+ "Schema/ZQ/FamLogDeriv.lean:famAc": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "coercion; at psiA the complex coefficients psiA k"
+ },
+ "Schema/ZQ/FamLogDeriv.lean:famCc": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "coercion"
+ },
+ "Schema/ZQ/FamLogDeriv.lean:famA_abscissa": {
+  "col": "B",
+  "read": "READ AT ITS USES OF THE FORM",
+  "note": "absolute summability of psiA follows linearly from the two forms' summability (|psiA| <= (r1+r2)/2)"
+ },
+ "Schema/ZQ/FamLogDeriv.lean:famLogMul_norm": {
+  "col": "C",
+  "read": "READ WHOLE",
+  "note": "r(n) >= 0 at line 204; at psiA the norm is |psiA n| log n"
+ },
+ "Schema/ZQ/FamLogDeriv.lean:famVt_summable": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famLogMul_norm"
+ },
+ "Schema/ZQ/FamLogDeriv.lean:famC_summable": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famUt_sum_le"
+ },
+ "Schema/ZQ/FamLogDeriv.lean:famConv_eq": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "algebraic identity, any sequence with a(1) != 0"
+ },
+ "Schema/ZQ/FamLogDeriv.lean:famZq_series": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famC_summable"
+ },
+ "Schema/ZQ/FamLogDeriv.lean:famDeriv": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "linear: psiLam agrees with L(psiA) on Re s > 1 by difference of the two agreements"
+ },
+ "Schema/ZQ/FamLogDeriv.lean:famZqFn_logDeriv_of_edge": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famZqFn_ne_zero_of_edge_le"
+ },
+ "Schema/ZQ/FamLogDeriv.lean:exists_famLogDeriv": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches exists_famEdge"
+ },
+ "Schema/ZQ/EF/FamCoeffControl.lean:famC_control": {
+  "col": "D",
+  "read": "READ WHOLE",
+  "note": "a control-only fact (agreement of two recursions at (1,1,6)); not needed at psiLam"
+ },
+ "Schema/ZQ/EF/FamCoeffControl.lean:famC_control_fun": {
+  "col": "D",
+  "read": "READ WHOLE",
+  "note": "a control-only fact; not needed at psiLam"
+ },
+ "Schema/ZQ/EF/FamContour.lean:famXi_residue_zero": {
+  "col": "D",
+  "read": "READ WHOLE",
+  "note": "About the pole at 0; psiLam has no polar part (the two -1/s terms cancel), so the residue -1 has nothing to match at psiLam."
+ },
+ "Schema/ZQ/EF/FamContour.lean:famXi_residue_one": {
+  "col": "D",
+  "read": "READ WHOLE",
+  "note": "About the pole at 1; psiLam is entire, so there is no pole at 1."
+ },
+ "Schema/ZQ/EF/FamContour.lean:famMem_C": {
+  "col": "D",
+  "read": "READ WHOLE",
+  "note": "The exclusion is there because 0 and 1 are poles of Λ_Q. At psiLam they are ordinary points, and a zero there would be counted in the sum, so a carrier that excludes them is not what is wanted."
+ },
+ "Schema/ZQ/EF/FamContour.lean:famZq_rectangle_identity": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famXi_ne_zero_of_re_le on the vertical sides; at psiLam its statement drops -H(0) - H(1)"
+ },
+ "Schema/ZQ/EF/FamContour.lean:famZq_horizontal_vanish": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "The form enters only through the Gamma-factor decomposition of Λ'/Λ and the reflection s ↦ 1−s. Both hold at psiLam (same discriminant, so the same famLam, if control and formTwoOneThree share D = −23); the bounds are hypotheses."
+ },
+ "Schema/ZQ/EF/FamContour.lean:exists_famContour": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches exists_famEdge_nat"
+ },
+ "Schema/ZQ/EF/FamFullLine.lean:famNorm_logDeriv_zqFn_line_le": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "proof is generic over any Dirichlet series with absolutely convergent log-derivative coefficients; any count-dependence sits upstream in FamEdge (famTail < famR(famLead), FamBound.lean:39) and in famC_summable / famZqFn_logDeriv_of_edge"
+ },
+ "Schema/ZQ/EF/FamFullLine.lean:famNorm_logDeriv_famXi_line_le": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "same proof at psiLam: control and formTwoOneThree both have D = 23, so famLam and the gamma factor are common and log famLam is one constant; nonvanishing on the line comes from the edge hypothesis upstream"
+ },
+ "Schema/ZQ/EF/FamFullLine.lean:famContinuous_logDeriv_famXi_line": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "analyticity plus nonvanishing on the line; at psiLam (entire) the off-0/1 side conditions are not needed, so it is easier; nonvanishing comes from the edge"
+ },
+ "Schema/ZQ/EF/FamFullLine.lean:famFline": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "definition is the same with psiLam in the place of famXi Q"
+ },
+ "Schema/ZQ/EF/FamFullLine.lean:integrable_famFline": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "log-growth bound times 1/(1+t^2) decay; the form enters only via the two line lemmas"
+ },
+ "Schema/ZQ/EF/FamFullLine.lean:famZq_verticals_eq": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "uses Lambda(1-s) = Lambda(s) only; psiLam is self-dual as a difference of two self-dual Lambdas"
+ },
+ "Schema/ZQ/EF/FamFullLine.lean:tendsto_interval_famFline": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "dominated convergence from integrability; nothing form-specific"
+ },
+ "Schema/ZQ/EF/FamFullLine.lean:famZq_full_line_identity": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "limit argument carries over, but at psiLam (entire, no polar part) the -H(0) - H(1) terms (from the poles, via the rectangle identity at L202) drop; the statement must be restated without them"
+ },
+ "Schema/ZQ/EF/FamHeights.lean:famLocalCount": {
+  "col": "A",
+  "read": "READ WHOLE",
+  "note": "stated over an abstract FamConfig; callable for a psiLam zero configuration"
+ },
+ "Schema/ZQ/EF/FamHeights.lean:famSum_mult_windows": {
+  "col": "A",
+  "read": "READ WHOLE",
+  "note": "pure window bookkeeping over a configuration"
+ },
+ "Schema/ZQ/EF/FamHeights.lean:famCard_le_sum_mult": {
+  "col": "A",
+  "read": "READ WHOLE",
+  "note": "config multiplicities >= 1; no form coefficient involved"
+ },
+ "Schema/ZQ/EF/FamHeights.lean:famIm_mem_of_ball": {
+  "col": "A",
+  "read": "READ WHOLE",
+  "note": "plane geometry"
+ },
+ "Schema/ZQ/EF/FamHeights.lean:famHeights_ball": {
+  "col": "A",
+  "read": "READ WHOLE",
+  "note": "plane geometry"
+ },
+ "Schema/ZQ/EF/FamHeights.lean:famLogDeriv_le_of_sep": {
+  "col": "A",
+  "read": "READ WHOLE",
+  "note": "generic partial-fraction estimate for any f"
+ },
+ "Schema/ZQ/EF/FamHeights.lean:famZq_good_heights_at": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "combinatorial proof is the same at psiLam once a Landau partial fraction and a unit-window zero count are supplied; any count/leading-coefficient dependence is upstream (FamLandau, FamCount, FamEdge)"
+ },
+ "Schema/ZQ/EF/FamHeights.lean:famZq_good_heights": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "re-indexing of the previous theorem; no use of the form"
+ },
+ "Schema/ZQ/EF/FamLandau.lean:famMem_zeroSet_of_im": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "generic in the function; same proof at psiLam's Z (no use of coefficients)"
+ },
+ "Schema/ZQ/EF/FamLandau.lean:famZq_norm_le_famA": {
+  "col": "D",
+  "read": "READ WHOLE",
+  "note": "exists to strip the pole at s = 1 via (1 - s); psiLam is entire with no polar term, so a growth bound is wanted on its own function directly"
+ },
+ "Schema/ZQ/EF/FamLandau.lean:famLandau_im_ge": {
+  "col": "A",
+  "read": "READ WHOLE",
+  "note": "names no form"
+ },
+ "Schema/ZQ/EF/FamLandau.lean:famLandau_re_ge": {
+  "col": "A",
+  "read": "READ WHOLE",
+  "note": "names no form"
+ },
+ "Schema/ZQ/EF/FamLandau.lean:famLandau_norm_add_le": {
+  "col": "A",
+  "read": "READ WHOLE",
+  "note": "names no form"
+ },
+ "Schema/ZQ/EF/FamLandau.lean:famLandau_zero_mem": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "generic in the function; no coefficient used"
+ },
+ "Schema/ZQ/EF/FamLandau.lean:famZq_logDeriv_partial_fraction": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famZqFn_norm_ge at the centre, under FamEdge"
+ },
+ "Schema/ZQ/EF/FamLines.lean:famNeg_logDeriv_eq": {
+  "col": "B",
+  "read": "READ AT ITS USES OF THE FORM",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famZqFn_logDeriv_of_edge"
+ },
+ "Schema/ZQ/EF/FamLines.lean:famZq_integrand_eq_tsum": {
+  "col": "B",
+  "read": "READ AT ITS USES OF THE FORM",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famNeg_logDeriv_eq"
+ },
+ "Schema/ZQ/EF/FamLines.lean:famZq_per_n_line_integral": {
+  "col": "B",
+  "read": "READ AT ITS USES OF THE FORM",
+  "note": "linear in the coefficients famCc Q n, one term at a time"
+ },
+ "Schema/ZQ/EF/FamLines.lean:famZq_line_integral_swap": {
+  "col": "B",
+  "read": "READ AT ITS USES OF THE FORM",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famC_summable"
+ },
+ "Schema/ZQ/EF/FamLines.lean:famZq_prime_side_line": {
+  "col": "B",
+  "read": "READ AT ITS USES OF THE FORM",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famZq_integrand_eq_tsum, famZq_line_integral_swap"
+ },
+ "Schema/ZQ/EF/FamLines.lean:famGamma_line_shift": {
+  "col": "A",
+  "read": "READ AT ITS USES OF THE FORM",
+  "note": "names no form: the Gamma line on the strip"
+ },
+ "Schema/ZQ/EF/FamLines.lean:famConductor_line_shift": {
+  "col": "A",
+  "read": "READ AT ITS USES OF THE FORM",
+  "note": "names no form: the constant`s line"
+ },
+ "Schema/ZQ/EF/FamLines.lean:famZq_bracket": {
+  "col": "B",
+  "read": "READ AT ITS USES OF THE FORM",
+  "note": "the form only through its discriminant, -23 at both forms"
+ },
+ "Schema/ZQ/EF/FamMain.lean:famFline_split": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famZqFn_ne_zero_of_edge_le"
+ },
+ "Schema/ZQ/EF/FamMain.lean:famArch_split": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "form enters only via the discriminant's base, equal for both forms; digamma and test-function integrability only"
+ },
+ "Schema/ZQ/EF/FamMain.lean:famHfn_zero_eq": {
+  "col": "D",
+  "read": "READ WHOLE",
+  "note": "used only to rewrite the pole term at s=0; psiLam has no pole term (callable as A, but not needed)"
+ },
+ "Schema/ZQ/EF/FamMain.lean:famHfn_one_eq": {
+  "col": "D",
+  "read": "READ WHOLE",
+  "note": "used only to rewrite the pole term at s=1; psiLam has no pole term (callable as A, but not needed)"
+ },
+ "Schema/ZQ/EF/FamMain.lean:famZq_explicitFormula": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches the edge and famC_summable; at psiLam its statement has no pole term"
+ },
+ "Schema/ZQ/EF/FamMain.lean:familyBody_of_shape": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches exists_famEdge_nat and famCount_holds"
+ },
+ "Schema/ZQ/EF/FamMain.lean:familyBody_of_a_one_b_one": {
+  "col": "D",
+  "read": "READ WHOLE",
+  "note": "a control-family supply (a=1,b=1); 2x^2+xy+3y^2 has a=2 and psiLam is not a form"
+ },
+ "Schema/ZQ/EF/FamMainAll.lean:famShape_of_represents_one": {
+  "col": "D",
+  "read": "READ WHOLE",
+  "note": "superseded by famShape_all (no hypothesis); its hypothesis fails at formTwoOneThree"
+ },
+ "Schema/ZQ/EF/FamMainAll.lean:familyBody_of_represents_one": {
+  "col": "D",
+  "read": "READ WHOLE",
+  "note": "per-form body (continuation with pole, zeros, EF of one form); superseded by familyStatement_holds; psiLam needs its own body"
+ },
+ "Schema/ZQ/EF/FamMainAll.lean:formTwoOneOne": {
+  "col": "D",
+  "read": "READ WHOLE",
+  "note": "control-only form, not an ingredient of psiLam"
+ },
+ "Schema/ZQ/EF/FamMainAll.lean:famD_formTwoOneOne": {
+  "col": "D",
+  "read": "READ WHOLE",
+  "note": "control-only fact"
+ },
+ "Schema/ZQ/EF/FamMainAll.lean:famR_one_formTwoOneOne": {
+  "col": "D",
+  "read": "READ WHOLE",
+  "note": "control-only fact"
+ },
+ "Schema/ZQ/EF/FamMainAll.lean:familyBody_control_two_one_one": {
+  "col": "D",
+  "read": "READ WHOLE",
+  "note": "control on the build at a form not in psiLam"
+ },
+ "Schema/ZQ/EF/FamMainB0.lean:famShape_of_a_one_b_zero": {
+  "col": "D",
+  "read": "READ WHOLE",
+  "note": "tier supply superseded by famShape_all; neither psiLam form has b = 0"
+ },
+ "Schema/ZQ/EF/FamMainB0.lean:familyBody_of_a_one_b_zero": {
+  "col": "D",
+  "read": "READ WHOLE",
+  "note": "per-form body at a tier not used by psiLam; superseded by familyStatement_holds"
+ },
+ "Schema/ZQ/EF/FamMainB0.lean:formOneZeroOne": {
+  "col": "D",
+  "read": "READ WHOLE",
+  "note": "control-only form"
+ },
+ "Schema/ZQ/EF/FamMainB0.lean:famThetaU_inversion_control_b0": {
+  "col": "D",
+  "read": "READ WHOLE",
+  "note": "control-only check of the inversion's wording at D = 4"
+ },
+ "Schema/ZQ/EF/FamStatement.lean:famShape_all": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "called separately at control and formTwoOneThree to build famPair of each; psiLam is formed linearly afterwards"
+ },
+ "Schema/ZQ/EF/FamStatement.lean:familyStatement_holds": {
+  "col": "B",
+  "read": "READ AT ITS USES OF THE FORM",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches familyBody_of_shape"
+ },
+ "Schema/ZQ/EF/FamStatement.lean:formTwoOneThree": {
+  "col": "A",
+  "read": "READ WHOLE",
+  "note": "the second form of psiLam's definition; callable as it stands"
+ },
+ "Schema/ZQ/EF/FamStatement.lean:formTwoOneThree_ne_one": {
+  "col": "A",
+  "read": "READ WHOLE",
+  "note": "supports psiA 1 = 1 (second form never represents 1)"
+ },
+ "Schema/ZQ/EF/FamStatement.lean:famR_formTwoOneThree_one": {
+  "col": "A",
+  "read": "READ WHOLE",
+  "note": "gives psiA 1 = (2 - 0)/2 = 1 together with the control's r(1) = 2"
+ },
+ "Schema/ZQ/EF/FamStatement.lean:famR_two_formTwoOneThree": {
+  "col": "D",
+  "read": "READ WHOLE",
+  "note": "used only for the second form's leading value; psiLam's leading coefficient is psiA 1 = 1"
+ },
+ "Schema/ZQ/EF/FamStatement.lean:famLead_formTwoOneThree": {
+  "col": "D",
+  "read": "READ WHOLE",
+  "note": "leading value of one form alone; not psiLam's leading coefficient"
+ },
+ "Schema/ZQ/EF/FamStatement.lean:familyBody_control_two_one_three": {
+  "col": "D",
+  "read": "READ WHOLE",
+  "note": "per-form control body; psiLam is built from Lambda0 of famPair, not from this body, and has its own zeros"
+ },
+ "Schema/ZQ/EF/FamWide.lean:famHfn_decay": {
+  "col": "A",
+  "read": "READ WHOLE",
+  "note": "A test-function bound on a strip; it involves no form."
+ },
+ "Schema/ZQ/EF/FamWide.lean:famDigamma_growth": {
+  "col": "A",
+  "read": "READ WHOLE",
+  "note": "A digamma bound; it involves no form and applies to psiLam's Gamma factor as it stands."
+ },
+ "Schema/ZQ/EF/FamXi.lean:famXi": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "linear in theta; at psiLam the analogue is (Lambda_ctrl - Lambda_other)/2, entire since the poles cancel"
+ },
+ "Schema/ZQ/EF/FamXi.lean:famXi_eq_mul": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "linear in Z; base common (D = -23 for both)"
+ },
+ "Schema/ZQ/EF/FamXi.lean:famXi_eq": {
+  "col": "D",
+  "read": "READ WHOLE",
+  "note": "concerns the polar part; at psiLam the polar parts cancel, psiLam = (Lambda0 diff)/2"
+ },
+ "Schema/ZQ/EF/FamXi.lean:famXi_one_sub": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "functional equation, linear: difference of two symmetric functions is symmetric"
+ },
+ "Schema/ZQ/EF/FamXi.lean:famXi_analyticAt": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "linear; at psiLam stronger (entire), hypotheses z != 0,1 superfluous"
+ },
+ "Schema/ZQ/EF/FamXi.lean:famXi_differentiableAt": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "linear; at psiLam everywhere"
+ },
+ "Schema/ZQ/EF/FamXi.lean:famXi_fe_analytic": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "functional equation and analyticity, both linear"
+ },
+ "Schema/ZQ/EF/FamXi.lean:famXi_eventuallyEq_mul": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "linear in Z, common base"
+ },
+ "Schema/ZQ/EF/FamXi.lean:famQpow_neg_hasDerivAt": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "depends only on the discriminant; callable at the control since both forms share D = -23"
+ },
+ "Schema/ZQ/EF/FamXi.lean:log_famBase": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "discriminant only, common to both forms"
+ },
+ "Schema/ZQ/EF/FamXi.lean:logDeriv_famQpow_neg": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "discriminant only, common to both forms"
+ },
+ "Schema/ZQ/EF/FamXi.lean:logDeriv_famXi": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "linear in Z with common base; s != 1 only for Z's pole, superfluous at psi (entire)"
+ },
+ "Schema/ZQ/EF/FamXi.lean:logDeriv_famXi_one_sub": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "functional equation only"
+ },
+ "Schema/ZQ/EF/FamXi.lean:famXi_ne_zero_of_real_one_lt": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famZqFn_ne_zero_of_real_one_lt"
+ },
+ "Schema/ZQ/EF/FamXi.lean:famXi_neg_nat_ne_zero": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famXi_ne_zero_of_real_one_lt"
+ },
+ "Schema/ZQ/EF/FamXi.lean:famXi_eq_zero_iff": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famXi_neg_nat_ne_zero; 0 and 1 excluded as poles, which psiLam lacks"
+ },
+ "Schema/ZQ/EF/FamXi.lean:analyticOrderNatAt_famXi": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "product with nonvanishing analytic factors, no coefficient property"
+ },
+ "Schema/ZQ/EF/FamXi.lean:analyticOrderNatAt_famXi_config": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "definitional; the edge enters only as the configuration's index"
+ },
+ "Schema/ZQ/EF/FamXi.lean:famXi_ne_zero_of_edge_le": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches FamEdge, famZqFn_ne_zero_of_edge_le"
+ },
+ "Schema/ZQ/EF/FamXi.lean:famXi_ne_zero_of_re_le": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famXi_ne_zero_of_edge_le"
+ },
+ "Schema/ZQ/EF/FamXi.lean:famXi_ne_zero_on_horizontals": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "product and functional equation only; hypothesis supplies the zero-freeness"
+ },
+ "Schema/ZQ/EF/FamXiControl.lean:famXi_control_eq": {
+  "col": "D",
+  "read": "READ WHOLE",
+  "note": "a control-only fact identifying the family's completed function with the control's; not needed at psiLam"
+ },
+ "Schema/ZQ/EF/FamXiControl.lean:famXi_control": {
+  "col": "D",
+  "read": "READ WHOLE",
+  "note": "a control-only fact (edge 3/2 and rectangle at the control); not needed at psiLam"
+ },
+ "Schema/ZQ/EF/FamZeroSum.lean:famZero_sum_inv_sq": {
+  "col": "A",
+  "read": "READ WHOLE",
+  "note": "stated over any FamConfig; callable for a psiLam configuration given its local count"
+ },
+ "Schema/ZQ/EF/FamZeroSum.lean:famZero_sum_summable": {
+  "col": "A",
+  "read": "READ WHOLE",
+  "note": "stated over any FamConfig; callable for a psiLam configuration with a strip and local count"
+ },
+ "Schema/ZQ/EF/FamZeroSum.lean:famZq_zero_sum_limit": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famCount_holds"
+ },
+ "Schema/ZQ/Criterion/Criterion.lean:fam_weil_criterion": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "proof rewrites by the explicit formula only; at psiLam the same proof works with an explicit formula whose arithmetic side has no poleTerm (the statement must drop B321.poleTerm)"
+ },
+ "Schema/ZQ/Criterion/Criterion.lean:fam_criterion_of_represents_one": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "B THROUGH C: its own proof uses no count property and copies at psiLam; it reaches famShape_of_represents_one, famZq_explicitFormula (its famR Q 1 != 0 is psiA 1 = 1 at psiLam); stated again at psiLam with no pole term"
+ },
+ "Schema/ZQ/FamFEPair.lean:famCC": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "Depends only on D; control and (2,1,3) both have D = 23, so the two forms share one constant and the difference is linear."
+ },
+ "Schema/ZQ/FamFEPair.lean:famSqrtD_pos": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "A fact about the discriminant only, which is the same D = 23 for both forms."
+ },
+ "Schema/ZQ/FamFEPair.lean:famCC_pos": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "A fact about the discriminant only, which is shared by both forms."
+ },
+ "Schema/ZQ/FamFEPair.lean:famCC_sq": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "Algebra in D alone; D is the same for both forms."
+ },
+ "Schema/ZQ/FamFEPair.lean:famThetaC": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "Linear in the theta series; the psiLam theta is (theta_c - theta_2)/2 with the common famCC."
+ },
+ "Schema/ZQ/FamFEPair.lean:famThetaU_continuousOn": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "Applied to each form separately (each has Q >= 0, line 53), and a difference of continuous functions is continuous."
+ },
+ "Schema/ZQ/FamFEPair.lean:famThetaC_continuousOn": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "Linear: continuity of each form's theta gives continuity of the difference."
+ },
+ "Schema/ZQ/FamFEPair.lean:famThetaU_sub_one": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "the lower bound 0 <= theta - 1 holds at each of the two forms; psiLam is formed from their pairs linearly afterwards"
+ },
+ "Schema/ZQ/FamFEPair.lean:famThetaC_decay": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "Linear: at psiLam the constant term is 0 and the difference of the two O(x^r) statements is O(x^r); the nonnegativity at line 122 is only used per form."
+ },
+ "Schema/ZQ/FamFEPair.lean:famThetaC_feq": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "Linear in theta and uses only the functional equation; both forms have the same scaling famCC (D = 23)."
+ },
+ "Schema/ZQ/FamFEPair.lean:famPair": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "psiLam is defined from famPair at each of the two forms as it stands; a direct pair for psiLam would have f0 = g0 = 0 (no pole)."
+ },
+ "Schema/ZQ/FamFEPair.lean:famPair_symm_f_modif": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "Self-duality through the functional equation only (eps = 1, f = g); it holds the same way for each form."
+ },
+ "Schema/ZQ/FamFEPair.lean:famPair_symm_Lambda": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "Uses only the functional equation; in psiLam (built from Lambda0) the pole terms cancel."
+ },
+ "Schema/ZQ/FamFEPair.lean:famPair_Lambda_one_sub": {
+  "col": "B",
+  "read": "READ WHOLE",
+  "note": "Only through the functional equation; Lambda0 differs from Lambda by the symmetric pole part, so the Lambda0 of each form, and so psiLam, is symmetric."
+ }
+}

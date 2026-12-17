@@ -278,6 +278,8 @@ def cmd_write():
     L.append('  (A) and (B) together: lines %d of %d' % (tot['A'][1] + tot['B'][1], lines))
     L.append('  the files not reached: %s' % (', '.join(not_reached) or 'none'))
     L.append('  entries naming no row (stray): %d %s' % (len(stray), stray[:10]))
+    if seat.get('rule'):
+        L.append('  %s' % seat['rule'])
     L += ['', '## THE ROWS OF COLUMN (C), AGAIN TOGETHER, EACH WITH THE CLASSICAL ARGUMENT THE SEAT WOULD PUT IN ITS PLACE']
     repl = seat.get('replacements', {})
     for r in rows:

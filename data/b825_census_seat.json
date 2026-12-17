@@ -1,0 +1,30 @@
+{
+ "rule": "THE SEAT`S RULE FOR (C): a row is (C) where its own statement or proof uses that the coefficients are counts (nonnegative, whole, |r(k)| = r(k), a count >= 1 at the leading value); a row whose own proof uses none and reaches a (C) row only through a named callee is entered (B) with its phrase opening B THROUGH C and the callee named, since its proof is copied at psiLam once the callee`s replacement stands. Both figures are printed: (B) THROUGH C rows 52, lines 1296; read with them as (C), the totals move by that much.",
+ "replacements": {
+  "Schema/ZQ/FamBound.lean:famTailTerm": "the term |psiA k| (1/k)^sigma at m = 1",
+  "Schema/ZQ/FamBound.lean:famTail": "the tail Sum_{k>=2} |psiA k| k^-sigma, summable since |psiA k| <= (r0(k) + r1(k))/2",
+  "Schema/ZQ/FamBound.lean:FamEdge": "an edge E > 1 with the |psiA| tail below psiA 1 = 1",
+  "Schema/ZQ/FamBound.lean:famTailTerm_nonneg": "abs_nonneg in the place of Nat.cast_nonneg",
+  "Schema/ZQ/FamBound.lean:famTailTerm_le": "the same bound with |psiA k|",
+  "Schema/ZQ/FamBound.lean:famTailTerm_summable": "comparison with (r0 + r1)/2 k^-sigma, both forms` counts summable (FamShape at each form)",
+  "Schema/ZQ/FamBound.lean:famTailTerm_anti": "the same monotonicity with |psiA k| >= 0",
+  "Schema/ZQ/FamBound.lean:famTailTerm_le_half": "the same geometric bound with |psiA k|, m = 1",
+  "Schema/ZQ/FamBound.lean:exists_famEdge_nat": "the edge from the |psiA| tail decaying geometrically below psiA 1 = 1",
+  "Schema/ZQ/FamBound.lean:famZqFn_sub_le": "the triangle inequality with |psiA k| in the place of |r(k)| = r(k)",
+  "Schema/ZQ/FamBound.lean:famZqFn_norm_ge": "|psiA 1| = 1 in the place of |r(m)| = r(m)",
+  "Schema/ZQ/FamBound.lean:famZqFn_norm_le": "the same, |psiA 1| = 1 and m = 1",
+  "Schema/ZQ/FamGrowth.lean:famA_right": "the right-line bound 1 + tail_|psiA|(E), nonnegative by abs_nonneg",
+  "Schema/ZQ/FamGrowth.lean:famA_growth": "M from 1 + tail_|psiA|; the Phragmen-Lindelof part unchanged",
+  "Schema/ZQ/FamRealAxis.lean:famContinuation_ne_zero_of_real_one_lt": "the Euler product of L(s, psi) (Hecke), which gives L(x, psi) != 0 for real x > 1; cited, not compiled; without it, nonvanishing only beyond the absolute edge",
+  "Schema/ZQ/FamLogDeriv.lean:famWt": "|psiA k| k^-E",
+  "Schema/ZQ/FamLogDeriv.lean:famVt": "|psiA k| log k k^-E",
+  "Schema/ZQ/FamLogDeriv.lean:famWt_nonneg": "abs_nonneg",
+  "Schema/ZQ/FamLogDeriv.lean:famVt_nonneg": "abs_nonneg with log k >= 0",
+  "Schema/ZQ/FamLogDeriv.lean:famUt_step": "the same induction with |psiA|, |psiA 1| = 1; or, classically, |lc psiA n| <= 2 Lambda(n) from the Euler product (cited)",
+  "Schema/ZQ/FamLogDeriv.lean:famLogMul_norm": "|psiA n| log n in the place of r(n) log n"
+ },
+ "price": "THREE TO FIVE ACTS, 2,500 TO 4,500 LINES of new Lean: a signed bundle in FamShape`s place (the two forms` pairs subtracted, one base and one Gamma factor at discriminant -23, no pole), the (A) rows called as they stand, the (B) rows stated again at psiLam with their proofs copied and the pole terms dropped (the larger part of the lines), the (C) rows rewritten with |psiA n| majorants and psiA 1 = 1 as the leading coefficient; and two inputs the kernel does not hold, the real axis beyond 1 and the point s = 1, each either on a named premise (the Euler product of L(s, psi) and L(1, psi) != 0, both Hecke`s, cited) at the grade INTERFACES, or replaced by a carrier that excludes nothing at 0 and 1 and an edge taken beyond every real zero. The seat`s figure, not the navigator`s; no act of the record has built a signed Dirichlet series in this chain, so the upper figure is the one to plan on.",
+ "zero_at_0_or_1": "NOT KNOWN AT THE KERNEL; NO CLASSICALLY. psiLam is Gamma(s)(sqrt23/2pi)^s L(s, psi) up to its normalisation, entire; classically L(1, psi) != 0 for a nontrivial class character (Hecke, the Kronecker limit formula at an imaginary quadratic field) and the functional equation carries psiLam(1) to psiLam(0), so neither is a zero. No statement of psiLam(0) or psiLam(1) is compiled, and the kernel`s carrier LambdaQZeros excludes 0 and 1 by definition because they are poles of each form`s Lambda (famRho_mem, FamZeros.lean :112; famMem_C, EF/FamContour.lean :73). At psiLam that ground is gone: the carrier would be the whole zero set of psiLam with no exclusion at 0 and 1 (the negative integers excluded where Gamma`s poles meet L`s trivial zeros), or the exclusion kept on a lemma psiLam(1) != 0 resting on the cited L(1, psi) != 0.",
+ "strip_edge": "NO, NOT BY THE SAME PROOF AS COMPILED. The kernel`s edge (FamEdge, FamBound.lean :39) is a tail of counts below the count at the leading value, proved with |r(k)| = r(k) and r(k) >= 0 (norm_natCast at FamBound.lean :211, :234, :245; Nat.cast_nonneg at :45, :52, :96, :140) and r(m) >= 1 (:160). The argument carries in substance, a dominant first term psiA 1 = 1 over the tail Sum_{n>=2} |psiA n| n^-sigma, finite since |psiA n| <= (r0(n) + r1(n))/2; but the statements change (the tail of |psiA|) and the proofs are written again. The left edge follows by the functional equation as at a form (B). What the same proof does not give is the real axis between 1 and the edge (famContinuation_ne_zero_of_real_one_lt rests on every coefficient >= 0, FamRealAxis.lean :50-:52): at psiLam that wants the Euler product, cited, or an edge past it.",
+ "recursion_start": "YES, OF THE LEADING COEFFICIENT. FamLogDeriv.lean asks of it that a(1) != 0 for the recursion famC (:34, dividing by r(1)) and a(1) >= 1 for the bound famUt_sum_le (:157, through famR_one_pos), with the leading index 1 (famWt_tQ_le :143, famLead_eq_one); psiA 1 = 1 meets each. It asks more of the other coefficients: that they are >= 0, in famWt_nonneg, famVt_nonneg, famUt_step and famLogMul_norm (:87, :93, :104, :204), the (C) rows of the file, each met at psiA by |psiA n| in the majorants."
+}
