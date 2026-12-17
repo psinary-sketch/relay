@@ -329,7 +329,10 @@ def run(mode):
     # ### below are KEEP's fifteen less those five, b822's eight with INVARIANCE_BARRIERS.md and SIMPLICITY_OF_RIEMANN_ZEROS.md, whose rows this act writes none of
     # ### b828: the three rows of this act name two of KEEP (d1-3 day1/Which_Structure_Confines.md and d1-1 day1/A_Place_to_Stand.md, each its
     # ### file with no version; 1.5a-12 a file with a version); the thirteen below are KEEP's fifteen less those two (scratch mk_reg826.py)
-    UNROWED = set(KEEP) - {'day1/Which_Structure_Confines.md', 'day1/A_Place_to_Stand.md'}
+    # ### b828 mend, before its write: the dry of 19:12:26Z read b827's set NOT AS WANTED (KEEP less two, against this act's two rows); the
+    # ### two rows of this act name one of KEEP (d1-3 day1/Which_Structure_Confines.md, its file with no version; 1.5a-12 a file with a
+    # ### version); the fourteen below are KEEP's fifteen less that one
+    UNROWED = set(KEEP) - {'day1/Which_Structure_Confines.md'}
     # ### b817's line, as history: UNROWED = set()   # ### b817: the two files with no version beside the sources are each its row's file, day1/ONE_PAGE_PROOF.md d1-8's and INDEX_ARITY_AT_THE_CRITICAL_LINE.md 1.5a-7's (read by the control below)
     if ACCEPTED:   # ### b817 [W9]: the control paper's row names its v0_2 file and no file with no version (b803's note above)
         case(not (set(KEEP) & rowfiles), 'the control paper`s row names none of the %d files with no version (%s)' % (len(KEEP), ', '.join(sorted(rowfiles))))
