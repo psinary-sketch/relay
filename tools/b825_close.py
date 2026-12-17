@@ -91,12 +91,12 @@ CLAUSES = (
      'amendment row after row 1'),
     ('(R396)(2)(d)', 'PROBE OUTPUT OUTSIDE THE TRACKED TREE', 'USED: the seat`s makers and readers in the scratch folder (the carries, the census join, the transcript '
      'readers), the runs` artifacts under RUNS on the data volume'),
-    ('(R396)(2)(e)', 'BANKS PUSHED, THE PUSH CHECK READ BEFORE EACH PUSH', 'USED: the push check read before each push of a main'),
+    ('(R396)(2)(e)', 'BANKS PUSHED, THE PUSH CHECK READ BEFORE EACH PUSH', 'USED: the push check read before each push of a main ; it refused the relay`s push of 12:46:47Z for a pushed line of the defects bank rewritten at 01c1b3f7, nothing pushed, the bank set back and defect (e) appended (events (48), defects (e))'),
     ('(R396)(2)(f)', 'A ROW AFTER THE SEAL IN THE COUNTER`S FORM', 'a record close takes no seal ; every row of the events and defects banks carries its actor and tag'),
     ('(R396)(2)(g)', 'THE DEFAULT AT A REFUSAL OF THE CLOSE', 'NOT USED: no refusal of the close met to this page'),
     ('(R396)(2)(h)', 'THE HOST`S RESTART FLAG', 'USED at every commit: the flag read, none set'),
     ('(R397)(2)(l)', 'THE PAPERS` COMMITS', 'USED: %(pp_commit)s'),
-    ('(R397)(2)(m)', 'THE CHAIN READ FIRST AFTER A SUMMARY', 'KEPT at :72529, :73395, :74040 and :74875 ; NOT KEPT at :75787 (two reads before it) and :76877 '
+    ('(R397)(2)(m)', 'THE CHAIN READ FIRST AFTER A SUMMARY', 'KEPT at :72529, :73395, :74040, :74875 and :77765 (events (42)) ; NOT KEPT at :75787 (two reads before it) and :76877 '
      '(defects (c), (d))%(more_b)s'),
     ('(R399)(2)(p)', 'THE AMENDMENT ROWS FIRST', 'USED at step 2 (relay ee6adac4), straight after the opening row'),
     ('(R399)(2)(r)', 'PROBE OUTPUT OUT OF THE TRACKED TREE', 'USED: as (R396)(2)(d) above'),
@@ -122,8 +122,9 @@ CLAUSES = (
     ('(R435)(2)(dn)', 'THE PARTS BY (2)(af)', 'USED: the two built groups each its own kernel commit and dispatches with the restore on, each read before the next was '
      'sent ; each dispatch`s row committed before its send ; the kernel`s remote read before each kernel commit, before each push and before the tag ; the census '
      'worked while dispatches were out ; the relay pushed and read back after step zero, after group (a), after the census, %(dn_more)s'),
-    ('(R435)(2)(do)', 'THE REPEATS, RESTATED', 'USED: restated, numbered, at step zero and after each summary ; the chain read the next call at four of six '
-     'boundaries (defects (c), (d)) ; the step-rows words refused once and sent in the tool`s form (events (27)) ; one pipe, one redirect, one read above 200 '
+    ('(R435)(2)(do)', 'THE REPEATS, RESTATED', 'USED: restated, numbered, at step zero and after each summary ; the chain read the next call at five of seven '
+     'boundaries (defects (c), (d)) ; the step-rows words refused twice and sent in the tool`s form (events (27), (48)) ; a pushed line rewritten, '
+     'appended new lines to pushed banks repeated in kind (defects (e)) ; one pipe, one redirect, one read above 200 '
      'and one PowerShell pipe refused by the hook (events (9), (12), (17), (25)) ; the tool committed before every run of it'),
 )
 DEFAULTS = (
@@ -391,8 +392,10 @@ def closing(mode):
                'after group (b) and after the run from source was sent')
     repairs = ('USED: group (b) mended forward three times on the act`s branch, at a905a443, 1c33d4b7 and ec8ac850, after dispatches 2 to 4 broke (events (30), '
                '(34), (36)), no statement of [T](2) changed ; the price tool mended at fa4442d6 before its next run (events (15)) ; the census tool mended at 6bebe66c '
-               'before its next run (events (38)) ; the ledger tool`s two wording lines mended by the Edit tool before its commit ; events (31) corrected forward by '
-               'defects (d) ; this close tool mended forward %d time(s) after its first commit ; no pushed commit rewritten' % mends)
+               'before its next run (events (38)) ; the ledger tool`s two wording lines mended by the Edit tool before its commit, and its header at 97bda36d before its '
+               'write (events (47)) ; the prints tool at 59ee4bb3 and the comparison at a68c90ab, each before its next run (events (44), (45)) ; events (31) corrected '
+               'forward by defects (d) ; this close tool mended forward %d time(s) after its first commit ; no pushed commit rewritten ; NOT KEPT at 01c1b3f7, '
+               'a pushed line of the defects bank reworded in place, refused at the push, set back to its pushed bytes and named by defects (e)' % mends)
     root_d = ('NOT USED: the root answered at %s ; read at (13)' % rw['end']) if rw and rw['end'] and rans else 'USED: the root not answered at this page'
     root_next = ('"%s", as (13) reads it' % rans) if rans else 'NOT READY at this page: the recommended option by (10), a papers act under its own ruling'
     src_d = ('NOT USED: the run from source returned KERNEL, completed under the hold with no stop after it' if src_ok
@@ -502,7 +505,9 @@ def closing(mode):
           '  events %d (data/b825_events.txt and the rows after the root) ; defects %d (data/b825_defects.txt and the rows after the root), lettered %s' % (
               len(ev), len(df), ', '.join(df) or 'none'),
           '  the hook`s own bank: %s, its rows %d' % (HOOK_BANK, len([l for l in lines_of('b825_hook_refusals.txt') if l.strip()])),
-          '  the seat`s misses: data/b825_misses.txt', '',
+          '  the seat`s misses: data/b825_misses.txt',
+          '  the stems: the scans (12:44:39Z) read data/b825_defects.txt in its reworded form, stems 0 ; set back to its pushed bytes after them, '
+          'the bank holds one banned stem at :17, in defect (c)`s last sentence as pushed at f9dd588f (defects (e)), named here by its place and not printed', '',
           '## THE NAVIGATOR`S EXPECTATIONS, EACH READ ON ITS OWN']
     half = cs[1] / 2.0 if cs else 0
     ab = (cs[2] + cs[3]) if cs else -1
