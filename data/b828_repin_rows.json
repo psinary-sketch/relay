@@ -1,0 +1,2320 @@
+{
+ "gated": "47586653",
+ "papers_rev": "0d23adea",
+ "newest": {
+  "SIDE-explicit-formula": {
+   "tag": "v0.62",
+   "commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "main": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "tags": 64,
+   "relation": "AT IT",
+   "local": true
+  },
+  "SIDE-kernel": {
+   "tag": "v1.12",
+   "commit": "a635255ef7bc56a8853571c77f76573b8659c7d1",
+   "main": "a635255ef7bc56a8853571c77f76573b8659c7d1",
+   "tags": 13,
+   "relation": "AT IT",
+   "local": true
+  },
+  "SIDE-lv-conservation": {
+   "tag": "v0.18.0",
+   "commit": "3ab443b29f2633932663f7619e497844b116ec50",
+   "main": "3ab443b29f2633932663f7619e497844b116ec50",
+   "tags": 21,
+   "relation": "AT IT",
+   "local": true
+  }
+ },
+ "controls_as_wanted": true,
+ "rows": [
+  {
+   "name": "SIDEExplicitFormula.Schema.ZQ.zq_continuation",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Schema/ZQ/Continuation.lean :221-:221"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/ZQ/Continuation.lean",
+   "cited_line": 221,
+   "full": "SIDEExplicitFormula.Schema.ZQ.zq_continuation",
+   "cited_stmt": [
+    "theorem zq_continuation : ZQContinuation zqFn where"
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/ZQ/Continuation.lean",
+   "new_line": 221,
+   "new_stmt": [
+    "theorem zq_continuation : ZQContinuation zqFn where"
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/Which_Structure_Confines_v3_1_12.md",
+   "line": 161,
+   "label": "E1",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "SIDEExplicitFormula.Schema.ZQ.EF.zq_explicit_formula_instance",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Schema/ZQ/EF/Main.lean :198-:198"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/ZQ/EF/Main.lean",
+   "cited_line": 198,
+   "full": "SIDEExplicitFormula.Schema.ZQ.EF.zq_explicit_formula_instance",
+   "cited_stmt": [
+    "theorem zq_explicit_formula_instance (k : ℝ → ℂ) (hk : ContDiff ℝ 2 k) (hs : HasCompactSupport k)",
+    "    (he : ∀ x : ℝ, k (-x) = k x) :",
+    "    zeroSideQ zqZeroConfig k = B321.poleTerm k - primeTermQ (fun n => cQ n) k + archTermQ k :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/ZQ/EF/Main.lean",
+   "new_line": 198,
+   "new_stmt": [
+    "theorem zq_explicit_formula_instance (k : ℝ → ℂ) (hk : ContDiff ℝ 2 k) (hs : HasCompactSupport k)",
+    "    (he : ∀ x : ℝ, k (-x) = k x) :",
+    "    zeroSideQ zqZeroConfig k = B321.poleTerm k - primeTermQ (fun n => cQ n) k + archTermQ k :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/Which_Structure_Confines_v3_1_12.md",
+   "line": 162,
+   "label": "E2",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "SIDEExplicitFormula.Schema.ZQ.EF.zq_count_instance",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Schema/ZQ/EF/Main.lean :194-:194"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/ZQ/EF/Main.lean",
+   "cited_line": 194,
+   "full": "SIDEExplicitFormula.Schema.ZQ.EF.zq_count_instance",
+   "cited_stmt": [
+    "theorem zq_count_instance : ∃ A₀ : ℝ, Wide.HCount zqZeroConfig A₀ :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/ZQ/EF/Main.lean",
+   "new_line": 194,
+   "new_stmt": [
+    "theorem zq_count_instance : ∃ A₀ : ℝ, Wide.HCount zqZeroConfig A₀ :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/Which_Structure_Confines_v3_1_12.md",
+   "line": 163,
+   "label": "E3",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "SIDEExplicitFormula.Schema.ZQ.zq_coeff_not_multiplicative",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Schema/ZQ/Mechanism/NoEuler.lean :99-:99",
+    "SIDEExplicitFormula/Schema/ZQ/Mechanism/NoEuler.lean :112-:112"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/ZQ/Mechanism/NoEuler.lean",
+   "cited_line": 99,
+   "full": "SIDEExplicitFormula.Schema.ZQ.zq_coeff_not_multiplicative",
+   "cited_stmt": [
+    "theorem zq_coeff_not_multiplicative :",
+    "    ¬ ArithmeticFunction.IsMultiplicative (⟨fun n => (rQ n : ℝ) / 2, by simp [rQ_zero]⟩ : ArithmeticFunction ℝ) :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/ZQ/Mechanism/NoEuler.lean",
+   "new_line": 99,
+   "new_stmt": [
+    "theorem zq_coeff_not_multiplicative :",
+    "    ¬ ArithmeticFunction.IsMultiplicative (⟨fun n => (rQ n : ℝ) / 2, by simp [rQ_zero]⟩ : ArithmeticFunction ℝ) :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/Which_Structure_Confines_v3_1_12.md",
+   "line": 164,
+   "label": "E4",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "SIDEExplicitFormula.Schema.ZQ.zeta_isMultiplicative_control",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Schema/ZQ/Mechanism/NoEuler.lean :99-:99",
+    "SIDEExplicitFormula/Schema/ZQ/Mechanism/NoEuler.lean :112-:112"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/ZQ/Mechanism/NoEuler.lean",
+   "cited_line": 112,
+   "full": "SIDEExplicitFormula.Schema.ZQ.zeta_isMultiplicative_control",
+   "cited_stmt": [
+    "theorem zeta_isMultiplicative_control : ArithmeticFunction.IsMultiplicative ArithmeticFunction.zeta :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/ZQ/Mechanism/NoEuler.lean",
+   "new_line": 112,
+   "new_stmt": [
+    "theorem zeta_isMultiplicative_control : ArithmeticFunction.IsMultiplicative ArithmeticFunction.zeta :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/Which_Structure_Confines_v3_1_12.md",
+   "line": 164,
+   "label": "E4",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "SIDEExplicitFormula.Schema.ZQ.cQ_not_nonneg",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Schema/ZQ/Mechanism/CoeffSign.lean :291-:291",
+    "SIDEExplicitFormula/Schema/ZQ/Mechanism/CoeffSign.lean :301-:301"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/ZQ/Mechanism/CoeffSign.lean",
+   "cited_line": 291,
+   "full": "SIDEExplicitFormula.Schema.ZQ.cQ_not_nonneg",
+   "cited_stmt": [
+    "theorem cQ_not_nonneg : ¬ (∀ n : ℕ, 0 ≤ cQ n) :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/ZQ/Mechanism/CoeffSign.lean",
+   "new_line": 291,
+   "new_stmt": [
+    "theorem cQ_not_nonneg : ¬ (∀ n : ℕ, 0 ≤ cQ n) :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/Which_Structure_Confines_v3_1_12.md",
+   "line": 165,
+   "label": "E5",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "SIDEExplicitFormula.Schema.ZQ.vonMangoldt_nonneg_control",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Schema/ZQ/Mechanism/CoeffSign.lean :291-:291",
+    "SIDEExplicitFormula/Schema/ZQ/Mechanism/CoeffSign.lean :301-:301"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/ZQ/Mechanism/CoeffSign.lean",
+   "cited_line": 301,
+   "full": "SIDEExplicitFormula.Schema.ZQ.vonMangoldt_nonneg_control",
+   "cited_stmt": [
+    "theorem vonMangoldt_nonneg_control (n : ℕ) : 0 ≤ ArithmeticFunction.vonMangoldt n :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/ZQ/Mechanism/CoeffSign.lean",
+   "new_line": 301,
+   "new_stmt": [
+    "theorem vonMangoldt_nonneg_control (n : ℕ) : 0 ≤ ArithmeticFunction.vonMangoldt n :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/Which_Structure_Confines_v3_1_12.md",
+   "line": 165,
+   "label": "E5",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Schema/ZQ/OffZero/SP4.lean :32-:32"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/ZQ/OffZero/SP4.lean",
+   "cited_line": 32,
+   "full": "SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero",
+   "cited_stmt": [
+    "theorem zq_offline_zero : ∃ ρ ∈ zqZeroConfig.carrier, ρ.re ≠ 1 / 2 :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/ZQ/OffZero/SP4.lean",
+   "new_line": 32,
+   "new_stmt": [
+    "theorem zq_offline_zero : ∃ ρ ∈ zqZeroConfig.carrier, ρ.re ≠ 1 / 2 :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/Which_Structure_Confines_v3_1_12.md",
+   "line": 166,
+   "label": "E6",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "SIDEExplicitFormula.Schema.ZQ.zq_weil_positivity_fails",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Schema/Wide/HalfScaleControl.lean :44-:44",
+    "SIDEExplicitFormula/Window/ArithNeg.lean :31-:31"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/Wide/HalfScaleControl.lean",
+   "cited_line": 44,
+   "full": "SIDEExplicitFormula.Schema.ZQ.zq_weil_positivity_fails",
+   "cited_stmt": [
+    "theorem zq_weil_positivity_fails :",
+    "    ¬ ∀ k : ℝ → ℂ, B321.classK k →",
+    "      0 ≤ B321.poleTerm k - primeTermQ (fun n => cQ n) k + archTermQ k :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/Wide/HalfScaleControl.lean",
+   "new_line": 44,
+   "new_stmt": [
+    "theorem zq_weil_positivity_fails :",
+    "    ¬ ∀ k : ℝ → ℂ, B321.classK k →",
+    "      0 ≤ B321.poleTerm k - primeTermQ (fun n => cQ n) k + archTermQ k :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/Which_Structure_Confines_v3_1_12.md",
+   "line": 167,
+   "label": "E7",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "SIDEExplicitFormula.Window.controlFailureExists",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Schema/Wide/HalfScaleControl.lean :44-:44",
+    "SIDEExplicitFormula/Window/ArithNeg.lean :31-:31"
+   ],
+   "cited_path": "SIDEExplicitFormula/Window/ArithNeg.lean",
+   "cited_line": 31,
+   "full": "SIDEExplicitFormula.Window.controlFailureExists",
+   "cited_stmt": [
+    "theorem controlFailureExists : B321.ControlFailureExists :="
+   ],
+   "new_path": "SIDEExplicitFormula/Window/ArithNeg.lean",
+   "new_line": 31,
+   "new_stmt": [
+    "theorem controlFailureExists : B321.ControlFailureExists :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/Which_Structure_Confines_v3_1_12.md",
+   "line": 167,
+   "label": "E7",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "SIDEExplicitFormula.B321.h2_sign_iff_rh",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Seam.lean :101-:101"
+   ],
+   "cited_path": "SIDEExplicitFormula/Seam.lean",
+   "cited_line": 101,
+   "full": "SIDEExplicitFormula.B321.h2_sign_iff_rh",
+   "cited_stmt": [
+    "theorem h2_sign_iff_rh : h2_sign ↔ RiemannHypothesis :="
+   ],
+   "new_path": "SIDEExplicitFormula/Seam.lean",
+   "new_line": 101,
+   "new_stmt": [
+    "theorem h2_sign_iff_rh : h2_sign ↔ RiemannHypothesis :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/Which_Structure_Confines_v3_1_12.md",
+   "line": 168,
+   "label": "E8",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "SIDEExplicitFormula.Schema.Wide.pc_online",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Schema/Wide/PositiveControl.lean :124-:124",
+    "SIDEExplicitFormula/Schema/ZetaBox/Box.lean :21-:21"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/Wide/PositiveControl.lean",
+   "cited_line": 124,
+   "full": "SIDEExplicitFormula.Schema.Wide.pc_online",
+   "cited_stmt": [
+    "theorem pc_online : ∀ ρ ∈ pcConfig.carrier, ρ.re = 1 / 2 :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/Wide/PositiveControl.lean",
+   "new_line": 124,
+   "new_stmt": [
+    "theorem pc_online : ∀ ρ ∈ pcConfig.carrier, ρ.re = 1 / 2 :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/Which_Structure_Confines_v3_1_12.md",
+   "line": 169,
+   "label": "E9",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "SIDEExplicitFormula.Schema.ZetaBox.zeta_box",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Schema/Wide/PositiveControl.lean :124-:124",
+    "SIDEExplicitFormula/Schema/ZetaBox/Box.lean :21-:21"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/ZetaBox/Box.lean",
+   "cited_line": 21,
+   "full": "SIDEExplicitFormula.Schema.ZetaBox.zeta_box",
+   "cited_stmt": [
+    "theorem zeta_box : ∃ ρ : ℂ, riemannZeta ρ = 0 ∧ ρ.re = 1 / 2 ∧ (12 : ℝ) < ρ.im ∧ ρ.im < 16 :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/ZetaBox/Box.lean",
+   "new_line": 21,
+   "new_stmt": [
+    "theorem zeta_box : ∃ ρ : ℂ, riemannZeta ρ = 0 ∧ ρ.re = 1 / 2 ∧ (12 : ℝ) < ρ.im ∧ ρ.im < 16 :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/Which_Structure_Confines_v3_1_12.md",
+   "line": 169,
+   "label": "E9",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "C2Walk.c2_least_negative",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/C2Theorem.lean :76-:76"
+   ],
+   "cited_path": "SIDEExplicitFormula/C2Theorem.lean",
+   "cited_line": 76,
+   "full": "C2Walk.c2_least_negative",
+   "cited_stmt": [
+    "theorem c2_least_negative (D : Int) (n0 : Nat) (v : Int) (q : Nat) (hw : (D, n0, v, q) ∈ walk) :",
+    "    ((q : Int) * bL D n0 = v * 360360) ∧ bL D n0 < 0 ∧ ∀ n, n < n0 → 0 ≤ bL D n :="
+   ],
+   "new_path": "SIDEExplicitFormula/C2Theorem.lean",
+   "new_line": 76,
+   "new_stmt": [
+    "theorem c2_least_negative (D : Int) (n0 : Nat) (v : Int) (q : Nat) (hw : (D, n0, v, q) ∈ walk) :",
+    "    ((q : Int) * bL D n0 = v * 360360) ∧ bL D n0 < 0 ∧ ∀ n, n < n0 → 0 ≤ bL D n :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/Which_Structure_Confines_v3_1_12.md",
+   "line": 170,
+   "label": "E10",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "techne_kernel_voice1.balance_theorem",
+   "role": "principal",
+   "kernel": "SIDE-kernel",
+   "cited_ref": "v1.12",
+   "newest": "v1.12",
+   "stated": [
+    "Kernel/Voice1.lean :22-:22"
+   ],
+   "cited_path": "Kernel/Voice1.lean",
+   "cited_line": 22,
+   "full": "techne_kernel_voice1.balance_theorem",
+   "cited_stmt": [
+    "theorem balance_theorem (p : Nat) (hp : Nat.Prime p) (s : Real) :",
+    "    (prime_as_real p hp) ^ (-s) = (prime_as_real p hp) ^ (-(1 - s))",
+    "    <-> s = 1 / 2 :="
+   ],
+   "new_path": "Kernel/Voice1.lean",
+   "new_line": 22,
+   "new_stmt": [
+    "theorem balance_theorem (p : Nat) (hp : Nat.Prime p) (s : Real) :",
+    "    (prime_as_real p hp) ^ (-s) = (prime_as_real p hp) ^ (-(1 - s))",
+    "    <-> s = 1 / 2 :="
+   ],
+   "new_commit": "a635255ef7bc56a8853571c77f76573b8659c7d1",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/Which_Structure_Confines_v3_1_12.md",
+   "line": 171,
+   "label": "E11",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "none_produce",
+   "role": "principal",
+   "kernel": "SIDE-kernel",
+   "cited_ref": "v1.12",
+   "newest": "v1.12",
+   "stated": [
+    "Bridge/TheBridgeComplete.lean :198-:198"
+   ],
+   "cited_path": "Bridge/TheBridgeComplete.lean",
+   "cited_line": 198,
+   "full": "none_produce",
+   "cited_stmt": [
+    "theorem none_produce :",
+    "    forall c : MechanismClass, ¬(produces_offline c) :="
+   ],
+   "new_path": "Bridge/TheBridgeComplete.lean",
+   "new_line": 198,
+   "new_stmt": [
+    "theorem none_produce :",
+    "    forall c : MechanismClass, ¬(produces_offline c) :="
+   ],
+   "new_commit": "a635255ef7bc56a8853571c77f76573b8659c7d1",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/Which_Structure_Confines_v3_1_12.md",
+   "line": 172,
+   "label": "E12",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "SIDEExplicitFormula.Schema.ZQFamily.familyStatement_holds",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Schema/ZQ/EF/FamStatement.lean :43-:43"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/ZQ/EF/FamStatement.lean",
+   "cited_line": 43,
+   "full": "SIDEExplicitFormula.Schema.ZQFamily.familyStatement_holds",
+   "cited_stmt": [
+    "theorem familyStatement_holds : FamilyStatement :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/ZQ/EF/FamStatement.lean",
+   "new_line": 43,
+   "new_stmt": [
+    "theorem familyStatement_holds : FamilyStatement :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/Which_Structure_Confines_v3_1_12.md",
+   "line": 173,
+   "label": "E13",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "SIDEExplicitFormula.Schema.ZQFamily.familyBody_control_two_one_three",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Schema/ZQ/EF/FamStatement.lean :94-:94",
+    "SIDEExplicitFormula/Schema/ZQ/EF/FamStatement.lean :65-:65"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/ZQ/EF/FamStatement.lean",
+   "cited_line": 94,
+   "full": "SIDEExplicitFormula.Schema.ZQFamily.familyBody_control_two_one_three",
+   "cited_stmt": [
+    "theorem familyBody_control_two_one_three : FamilyBody formTwoOneThree :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/ZQ/EF/FamStatement.lean",
+   "new_line": 94,
+   "new_stmt": [
+    "theorem familyBody_control_two_one_three : FamilyBody formTwoOneThree :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/Which_Structure_Confines_v3_1_12.md",
+   "line": 174,
+   "label": "E14",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "SIDEExplicitFormula.Schema.ZQFamily.famR_formTwoOneThree_one",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Schema/ZQ/EF/FamStatement.lean :94-:94",
+    "SIDEExplicitFormula/Schema/ZQ/EF/FamStatement.lean :65-:65"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/ZQ/EF/FamStatement.lean",
+   "cited_line": 65,
+   "full": "SIDEExplicitFormula.Schema.ZQFamily.famR_formTwoOneThree_one",
+   "cited_stmt": [
+    "theorem famR_formTwoOneThree_one : famR formTwoOneThree 1 = 0 :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/ZQ/EF/FamStatement.lean",
+   "new_line": 65,
+   "new_stmt": [
+    "theorem famR_formTwoOneThree_one : famR formTwoOneThree 1 = 0 :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/Which_Structure_Confines_v3_1_12.md",
+   "line": 174,
+   "label": "E14",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "SIDEExplicitFormula.Schema.ZQFamily.fam_criterion_of_represents_one",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Schema/ZQ/Criterion/Criterion.lean :50-:50",
+    "SIDEExplicitFormula/Schema/ZQ/Criterion/Control.lean :47-:47"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/ZQ/Criterion/Criterion.lean",
+   "cited_line": 50,
+   "full": "SIDEExplicitFormula.Schema.ZQFamily.fam_criterion_of_represents_one",
+   "cited_stmt": [
+    "theorem fam_criterion_of_represents_one (Q : BinForm) (h : famR Q 1 ≠ 0) :",
+    "    (∀ k : ℝ → ℂ, B321.classK k → 0 ≤ B321.poleTerm k - primeTermQ (famC Q) k + famArch Q k) ↔",
+    "      ∀ ρ ∈ LambdaQZeros (famZqFn Q (famShape_of_represents_one Q h)), ρ.re = 1 / 2 :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/ZQ/Criterion/Criterion.lean",
+   "new_line": 50,
+   "new_stmt": [
+    "theorem fam_criterion_of_represents_one (Q : BinForm) (h : famR Q 1 ≠ 0) :",
+    "    (∀ k : ℝ → ℂ, B321.classK k → 0 ≤ B321.poleTerm k - primeTermQ (famC Q) k + famArch Q k) ↔",
+    "      ∀ ρ ∈ LambdaQZeros (famZqFn Q (famShape_of_represents_one Q h)), ρ.re = 1 / 2 :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/Which_Structure_Confines_v3_1_12.md",
+   "line": 175,
+   "label": "E15",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "SIDEExplicitFormula.Schema.ZQFamily.fam_criterion_control",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Schema/ZQ/Criterion/Criterion.lean :50-:50",
+    "SIDEExplicitFormula/Schema/ZQ/Criterion/Control.lean :47-:47"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/ZQ/Criterion/Control.lean",
+   "cited_line": 47,
+   "full": "SIDEExplicitFormula.Schema.ZQFamily.fam_criterion_control",
+   "cited_stmt": [
+    "theorem fam_criterion_control :",
+    "    ¬ ∀ k : ℝ → ℂ, B321.classK k →",
+    "      0 ≤ B321.poleTerm k - primeTermQ (fun n => ZQ.cQ n) k + archTermQ k :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/ZQ/Criterion/Control.lean",
+   "new_line": 47,
+   "new_stmt": [
+    "theorem fam_criterion_control :",
+    "    ¬ ∀ k : ℝ → ℂ, B321.classK k →",
+    "      0 ≤ B321.poleTerm k - primeTermQ (fun n => ZQ.cQ n) k + archTermQ k :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/Which_Structure_Confines_v3_1_12.md",
+   "line": 175,
+   "label": "E15",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "SIDEExplicitFormula.Schema.Field23.field23_rhs_fam",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.62",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Schema/Field23/FamSide.lean :233-:233",
+    "SIDEExplicitFormula/Schema/Field23/FamSide.lean :242-:242",
+    "SIDEExplicitFormula/Schema/Field23/FamSide.lean :249-:249"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/Field23/FamSide.lean",
+   "cited_line": 233,
+   "full": "SIDEExplicitFormula.Schema.Field23.field23_rhs_fam",
+   "cited_stmt": [
+    "theorem field23_rhs_fam {k : ℝ → ℂ} (hk : classK k) :",
+    "    field23Config.rhs k = poleTerm k - primeTermQ c23 k + ZQFamily.famArch ZQFamily.control k :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/Field23/FamSide.lean",
+   "new_line": 233,
+   "new_stmt": [
+    "theorem field23_rhs_fam {k : ℝ → ℂ} (hk : classK k) :",
+    "    field23Config.rhs k = poleTerm k - primeTermQ c23 k + ZQFamily.famArch ZQFamily.control k :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/Which_Structure_Confines_v3_1_12.md",
+   "line": 176,
+   "label": "E16",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "SIDEExplicitFormula.Schema.Field23.field23_minus_control",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.62",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Schema/Field23/FamSide.lean :233-:233",
+    "SIDEExplicitFormula/Schema/Field23/FamSide.lean :242-:242",
+    "SIDEExplicitFormula/Schema/Field23/FamSide.lean :249-:249"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/Field23/FamSide.lean",
+   "cited_line": 242,
+   "full": "SIDEExplicitFormula.Schema.Field23.field23_minus_control",
+   "cited_stmt": [
+    "theorem field23_minus_control {k : ℝ → ℂ} (hk : classK k) :",
+    "    field23Config.rhs k - (poleTerm k - primeTermQ (ZQFamily.famC ZQFamily.control) k + ZQFamily.famArch ZQFamily.control k)",
+    "      = primeTermQ (ZQFamily.famC ZQFamily.control) k - primeTermQ c23 k :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/Field23/FamSide.lean",
+   "new_line": 242,
+   "new_stmt": [
+    "theorem field23_minus_control {k : ℝ → ℂ} (hk : classK k) :",
+    "    field23Config.rhs k - (poleTerm k - primeTermQ (ZQFamily.famC ZQFamily.control) k + ZQFamily.famArch ZQFamily.control k)",
+    "      = primeTermQ (ZQFamily.famC ZQFamily.control) k - primeTermQ c23 k :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/Which_Structure_Confines_v3_1_12.md",
+   "line": 176,
+   "label": "E16",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "SIDEExplicitFormula.Schema.Field23.field23_one_sign_fam",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.62",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Schema/Field23/FamSide.lean :233-:233",
+    "SIDEExplicitFormula/Schema/Field23/FamSide.lean :242-:242",
+    "SIDEExplicitFormula/Schema/Field23/FamSide.lean :249-:249"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/Field23/FamSide.lean",
+   "cited_line": 249,
+   "full": "SIDEExplicitFormula.Schema.Field23.field23_one_sign_fam",
+   "cited_stmt": [
+    "theorem field23_one_sign_fam : (∀ n : ℕ, 0 ≤ c23 n) ∧ ZQFamily.famC ZQFamily.control 48 < 0 :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/Field23/FamSide.lean",
+   "new_line": 249,
+   "new_stmt": [
+    "theorem field23_one_sign_fam : (∀ n : ℕ, 0 ≤ c23 n) ∧ ZQFamily.famC ZQFamily.control 48 < 0 :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/Which_Structure_Confines_v3_1_12.md",
+   "line": 176,
+   "label": "E16",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "SIDEExplicitFormula.Schema.Field23.psiA_values",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.62",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Schema/Field23/ClassChar.lean :159-:159",
+    "SIDEExplicitFormula/Schema/Field23/ClassChar.lean :198-:198",
+    "SIDEExplicitFormula/Schema/Field23/ClassChar.lean :203-:203",
+    "SIDEExplicitFormula/Schema/Field23/ClassChar.lean :221-:221"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/Field23/ClassChar.lean",
+   "cited_line": 159,
+   "full": "SIDEExplicitFormula.Schema.Field23.psiA_values",
+   "cited_stmt": [
+    "theorem psiA_values :",
+    "    psiA 1 = 1 ∧ psiA 2 = -1 ∧ psiA 3 = -1 ∧ psiA 4 = 0 ∧ psiA 6 = 1 ∧ psiA 8 = 1 :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/Field23/ClassChar.lean",
+   "new_line": 159,
+   "new_stmt": [
+    "theorem psiA_values :",
+    "    psiA 1 = 1 ∧ psiA 2 = -1 ∧ psiA 3 = -1 ∧ psiA 4 = 0 ∧ psiA 6 = 1 ∧ psiA 8 = 1 :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/Which_Structure_Confines_v3_1_12.md",
+   "line": 177,
+   "label": "E17",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "SIDEExplicitFormula.Schema.Field23.lc_psiA_values",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.62",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Schema/Field23/ClassChar.lean :159-:159",
+    "SIDEExplicitFormula/Schema/Field23/ClassChar.lean :198-:198",
+    "SIDEExplicitFormula/Schema/Field23/ClassChar.lean :203-:203",
+    "SIDEExplicitFormula/Schema/Field23/ClassChar.lean :221-:221"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/Field23/ClassChar.lean",
+   "cited_line": 198,
+   "full": "SIDEExplicitFormula.Schema.Field23.lc_psiA_values",
+   "cited_stmt": [
+    "theorem lc_psiA_values :",
+    "    lc psiA 2 = -Real.log 2 ∧ lc psiA 3 = -Real.log 3 ∧ lc psiA 4 = -Real.log 2 ∧ lc psiA 8 = 2 * Real.log 2 :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/Field23/ClassChar.lean",
+   "new_line": 198,
+   "new_stmt": [
+    "theorem lc_psiA_values :",
+    "    lc psiA 2 = -Real.log 2 ∧ lc psiA 3 = -Real.log 3 ∧ lc psiA 4 = -Real.log 2 ∧ lc psiA 8 = 2 * Real.log 2 :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/Which_Structure_Confines_v3_1_12.md",
+   "line": 177,
+   "label": "E17",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "SIDEExplicitFormula.Schema.Field23.lc_psiA_both_signs",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.62",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Schema/Field23/ClassChar.lean :159-:159",
+    "SIDEExplicitFormula/Schema/Field23/ClassChar.lean :198-:198",
+    "SIDEExplicitFormula/Schema/Field23/ClassChar.lean :203-:203",
+    "SIDEExplicitFormula/Schema/Field23/ClassChar.lean :221-:221"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/Field23/ClassChar.lean",
+   "cited_line": 203,
+   "full": "SIDEExplicitFormula.Schema.Field23.lc_psiA_both_signs",
+   "cited_stmt": [
+    "theorem lc_psiA_both_signs : lc psiA 2 < 0 ∧ 0 < lc psiA 8 :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/Field23/ClassChar.lean",
+   "new_line": 203,
+   "new_stmt": [
+    "theorem lc_psiA_both_signs : lc psiA 2 < 0 ∧ 0 < lc psiA 8 :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/Which_Structure_Confines_v3_1_12.md",
+   "line": 177,
+   "label": "E17",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "SIDEExplicitFormula.Schema.Field23.psiA_mul_where_control_not",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.62",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Schema/Field23/ClassChar.lean :159-:159",
+    "SIDEExplicitFormula/Schema/Field23/ClassChar.lean :198-:198",
+    "SIDEExplicitFormula/Schema/Field23/ClassChar.lean :203-:203",
+    "SIDEExplicitFormula/Schema/Field23/ClassChar.lean :221-:221"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/Field23/ClassChar.lean",
+   "cited_line": 221,
+   "full": "SIDEExplicitFormula.Schema.Field23.psiA_mul_where_control_not",
+   "cited_stmt": [
+    "theorem psiA_mul_where_control_not :",
+    "    (psiA 6 = psiA 2 * psiA 3 ∧ lc psiA 6 = 0) ∧",
+    "      ((rQ 6 : ℝ) / 2 ≠ ((rQ 2 : ℝ) / 2) * ((rQ 3 : ℝ) / 2) ∧ cQ 6 ≠ 0) :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/Field23/ClassChar.lean",
+   "new_line": 221,
+   "new_stmt": [
+    "theorem psiA_mul_where_control_not :",
+    "    (psiA 6 = psiA 2 * psiA 3 ∧ lc psiA 6 = 0) ∧",
+    "      ((rQ 6 : ℝ) / 2 ≠ ((rQ 2 : ℝ) / 2) * ((rQ 3 : ℝ) / 2) ∧ cQ 6 ≠ 0) :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "day1/Which_Structure_Confines_v3_1_12.md",
+   "line": 177,
+   "label": "E17",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "h2_sign_iff_rh",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Seam.lean :101-:101"
+   ],
+   "cited_path": "SIDEExplicitFormula/Seam.lean",
+   "cited_line": 101,
+   "full": "SIDEExplicitFormula.B321.h2_sign_iff_rh",
+   "cited_stmt": [
+    "theorem h2_sign_iff_rh : h2_sign ↔ RiemannHypothesis :="
+   ],
+   "new_path": "SIDEExplicitFormula/Seam.lean",
+   "new_line": 101,
+   "new_stmt": [
+    "theorem h2_sign_iff_rh : h2_sign ↔ RiemannHypothesis :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_8.md",
+   "line": 272,
+   "label": "T1",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "h2_sign_chi_iff_grh_chi",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Chi/CriterionConverse.lean :270-:270"
+   ],
+   "cited_path": "SIDEExplicitFormula/Chi/CriterionConverse.lean",
+   "cited_line": 270,
+   "full": "SIDEExplicitFormula.GRHWeil.h2_sign_chi_iff_grh_chi",
+   "cited_stmt": [
+    "theorem h2_sign_chi_iff_grh_chi (χ : DirichletCharacter ℂ N) (hχ : χ.IsPrimitive) (h1 : χ ≠ 1) :",
+    "    h2_sign_chi χ ↔ GRH_chi χ :="
+   ],
+   "new_path": "SIDEExplicitFormula/Chi/CriterionConverse.lean",
+   "new_line": 270,
+   "new_stmt": [
+    "theorem h2_sign_chi_iff_grh_chi (χ : DirichletCharacter ℂ N) (hχ : χ.IsPrimitive) (h1 : χ ≠ 1) :",
+    "    h2_sign_chi χ ↔ GRH_chi χ :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_8.md",
+   "line": 273,
+   "label": "T2",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "zq_offline_zero",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Schema/ZQ/OffZero/SP4.lean :32-:32"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/ZQ/OffZero/SP4.lean",
+   "cited_line": 32,
+   "full": "SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero",
+   "cited_stmt": [
+    "theorem zq_offline_zero : ∃ ρ ∈ zqZeroConfig.carrier, ρ.re ≠ 1 / 2 :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/ZQ/OffZero/SP4.lean",
+   "new_line": 32,
+   "new_stmt": [
+    "theorem zq_offline_zero : ∃ ρ ∈ zqZeroConfig.carrier, ρ.re ≠ 1 / 2 :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_8.md",
+   "line": 274,
+   "label": "T3",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "controlFailureExists",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Window/ArithNeg.lean :31-:31"
+   ],
+   "cited_path": "SIDEExplicitFormula/Window/ArithNeg.lean",
+   "cited_line": 31,
+   "full": "SIDEExplicitFormula.Window.controlFailureExists",
+   "cited_stmt": [
+    "theorem controlFailureExists : B321.ControlFailureExists :="
+   ],
+   "new_path": "SIDEExplicitFormula/Window/ArithNeg.lean",
+   "new_line": 31,
+   "new_stmt": [
+    "theorem controlFailureExists : B321.ControlFailureExists :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_8.md",
+   "line": 275,
+   "label": "T4",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "DirichletHypothesis",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Composition.lean :27-:27"
+   ],
+   "cited_path": "SIDEExplicitFormula/Composition.lean",
+   "cited_line": 27,
+   "full": "SIDEExplicitFormula.DirichletHypothesis",
+   "cited_stmt": [
+    "def DirichletHypothesis : Prop :="
+   ],
+   "new_path": "SIDEExplicitFormula/Composition.lean",
+   "new_line": 27,
+   "new_stmt": [
+    "def DirichletHypothesis : Prop :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_8.md",
+   "line": 276,
+   "label": "T5",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "family_theorem",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Schema/Family.lean :213-:213"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/Family.lean",
+   "cited_line": 213,
+   "full": "SIDEExplicitFormula.Schema.Family.family_theorem",
+   "cited_stmt": [
+    "theorem family_theorem : h2_sign_cfg (familyConfig q) ↔ ∀ χ ∈ family q, GRH_chi χ.primitiveCharacter :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/Family.lean",
+   "new_line": 213,
+   "new_stmt": [
+    "theorem family_theorem : h2_sign_cfg (familyConfig q) ↔ ∀ χ ∈ family q, GRH_chi χ.primitiveCharacter :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_8.md",
+   "line": 277,
+   "label": "T6",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "positivity_of_premises",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Composition.lean :41-:41",
+    "SIDEExplicitFormula/Composition.lean :33-:33"
+   ],
+   "cited_path": "SIDEExplicitFormula/Composition.lean",
+   "cited_line": 41,
+   "full": "SIDEExplicitFormula.positivity_of_premises",
+   "cited_stmt": [
+    "theorem positivity_of_premises (H0 : RiemannHypothesis) (H : DirichletHypothesis) :",
+    "    B321.h2_sign ∧ ∀ (q : ℕ) [NeZero q], Schema.h2_sign_cfg (Schema.Family.familyConfig q) :="
+   ],
+   "new_path": "SIDEExplicitFormula/Composition.lean",
+   "new_line": 41,
+   "new_stmt": [
+    "theorem positivity_of_premises (H0 : RiemannHypothesis) (H : DirichletHypothesis) :",
+    "    B321.h2_sign ∧ ∀ (q : ℕ) [NeZero q], Schema.h2_sign_cfg (Schema.Family.familyConfig q) :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_8.md",
+   "line": 278,
+   "label": "A",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "familyConfig_h2_sign",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Composition.lean :41-:41",
+    "SIDEExplicitFormula/Composition.lean :33-:33"
+   ],
+   "cited_path": "SIDEExplicitFormula/Composition.lean",
+   "cited_line": 33,
+   "full": "SIDEExplicitFormula.familyConfig_h2_sign",
+   "cited_stmt": [
+    "theorem familyConfig_h2_sign (H : DirichletHypothesis) (q : ℕ) [NeZero q] :",
+    "    Schema.h2_sign_cfg (Schema.Family.familyConfig q) :="
+   ],
+   "new_path": "SIDEExplicitFormula/Composition.lean",
+   "new_line": 33,
+   "new_stmt": [
+    "theorem familyConfig_h2_sign (H : DirichletHypothesis) (q : ℕ) [NeZero q] :",
+    "    Schema.h2_sign_cfg (Schema.Family.familyConfig q) :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_8.md",
+   "line": 278,
+   "label": "A",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "control_not_positiveUpto",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/SupportPositivity.lean :62-:62",
+    "SIDEExplicitFormula/SupportPositivity.lean :70-:70"
+   ],
+   "cited_path": "SIDEExplicitFormula/SupportPositivity.lean",
+   "cited_line": 62,
+   "full": "SIDEExplicitFormula.control_not_positiveUpto",
+   "cited_stmt": [
+    "theorem control_not_positiveUpto : ¬ positiveUpto controlSide (Real.log 1024) :="
+   ],
+   "new_path": "SIDEExplicitFormula/SupportPositivity.lean",
+   "new_line": 62,
+   "new_stmt": [
+    "theorem control_not_positiveUpto : ¬ positiveUpto controlSide (Real.log 1024) :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_8.md",
+   "line": 279,
+   "label": "T7",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "control_not_positiveUpto_of_le",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/SupportPositivity.lean :62-:62",
+    "SIDEExplicitFormula/SupportPositivity.lean :70-:70"
+   ],
+   "cited_path": "SIDEExplicitFormula/SupportPositivity.lean",
+   "cited_line": 70,
+   "full": "SIDEExplicitFormula.control_not_positiveUpto_of_le",
+   "cited_stmt": [
+    "theorem control_not_positiveUpto_of_le {L : ℝ} (h : Real.log 1024 ≤ L) : ¬ positiveUpto controlSide L :="
+   ],
+   "new_path": "SIDEExplicitFormula/SupportPositivity.lean",
+   "new_line": 70,
+   "new_stmt": [
+    "theorem control_not_positiveUpto_of_le {L : ℝ} (h : Real.log 1024 ≤ L) : ¬ positiveUpto controlSide L :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_8.md",
+   "line": 279,
+   "label": "T7",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "not_trivialSummandPremise",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Schema/FamilyPremises.lean :85-:85"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/FamilyPremises.lean",
+   "cited_line": 85,
+   "full": "SIDEExplicitFormula.Schema.Family.not_trivialSummandPremise",
+   "cited_stmt": [
+    "theorem not_trivialSummandPremise : ¬ TrivialSummandPremise :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/FamilyPremises.lean",
+   "new_line": 85,
+   "new_stmt": [
+    "theorem not_trivialSummandPremise : ¬ TrivialSummandPremise :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_8.md",
+   "line": 280,
+   "label": "T8",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "eulerFactorPremise_of_primitive",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Schema/FamilyPremises.lean :137-:137",
+    "SIDEExplicitFormula/Schema/FamilyPremises.lean :174-:174"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/FamilyPremises.lean",
+   "cited_line": 137,
+   "full": "SIDEExplicitFormula.Schema.Family.eulerFactorPremise_of_primitive",
+   "cited_stmt": [
+    "theorem eulerFactorPremise_of_primitive (q : ℕ) [NeZero q] (h : ∀ χ : DirichletCharacter ℂ q, χ ≠ 1 → χ.IsPrimitive) :",
+    "    EulerFactorPremise q :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/FamilyPremises.lean",
+   "new_line": 137,
+   "new_stmt": [
+    "theorem eulerFactorPremise_of_primitive (q : ℕ) [NeZero q] (h : ∀ χ : DirichletCharacter ℂ q, χ ≠ 1 → χ.IsPrimitive) :",
+    "    EulerFactorPremise q :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_8.md",
+   "line": 281,
+   "label": "T9",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "eulerFactorPremise_three",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Schema/FamilyPremises.lean :137-:137",
+    "SIDEExplicitFormula/Schema/FamilyPremises.lean :174-:174"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/FamilyPremises.lean",
+   "cited_line": 174,
+   "full": "SIDEExplicitFormula.Schema.Family.eulerFactorPremise_three",
+   "cited_stmt": [
+    "theorem eulerFactorPremise_three : EulerFactorPremise 3 :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/FamilyPremises.lean",
+   "new_line": 174,
+   "new_stmt": [
+    "theorem eulerFactorPremise_three : EulerFactorPremise 3 :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_8.md",
+   "line": 281,
+   "label": "T9",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "not_eulerFactorPremise_six",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Schema/FamilyPremises.lean :206-:206"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/FamilyPremises.lean",
+   "cited_line": 206,
+   "full": "SIDEExplicitFormula.Schema.Family.not_eulerFactorPremise_six",
+   "cited_stmt": [
+    "theorem not_eulerFactorPremise_six : ¬ EulerFactorPremise 6 :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/FamilyPremises.lean",
+   "new_line": 206,
+   "new_stmt": [
+    "theorem not_eulerFactorPremise_six : ¬ EulerFactorPremise 6 :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_8.md",
+   "line": 282,
+   "label": "T10",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "zq_offline_zero_located",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Schema/ZQ/OffZero/Located.lean :25-:25"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/ZQ/OffZero/Located.lean",
+   "cited_line": 25,
+   "full": "SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero_located",
+   "cited_stmt": [
+    "theorem zq_offline_zero_located :",
+    "    ∃ ρ ∈ zqZeroConfig.carrier, x0 ≤ ρ.re ∧ ρ.re ≤ x1 ∧ y0 ≤ ρ.im ∧ ρ.im ≤ y1 :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/ZQ/OffZero/Located.lean",
+   "new_line": 25,
+   "new_stmt": [
+    "theorem zq_offline_zero_located :",
+    "    ∃ ρ ∈ zqZeroConfig.carrier, x0 ≤ ρ.re ∧ ρ.re ≤ x1 ∧ y0 ≤ ρ.im ∧ ρ.im ≤ y1 :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_8.md",
+   "line": 283,
+   "label": "T11",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "cQ_forty_eight",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Schema/ZQ/Mechanism/CoeffSign.lean :281-:281"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/ZQ/Mechanism/CoeffSign.lean",
+   "cited_line": 281,
+   "full": "SIDEExplicitFormula.Schema.ZQ.cQ_forty_eight",
+   "cited_stmt": [
+    "theorem cQ_forty_eight : cQ 48 = -(8 * Real.log 2) - 2 * Real.log 3 :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/ZQ/Mechanism/CoeffSign.lean",
+   "new_line": 281,
+   "new_stmt": [
+    "theorem cQ_forty_eight : cQ 48 = -(8 * Real.log 2) - 2 * Real.log 3 :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_8.md",
+   "line": 284,
+   "label": "T12",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "cQ_least_negative",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Window/CQLeast.lean :30-:30"
+   ],
+   "cited_path": "SIDEExplicitFormula/Window/CQLeast.lean",
+   "cited_line": 30,
+   "full": "SIDEExplicitFormula.Window.cQ_least_negative",
+   "cited_stmt": [
+    "theorem cQ_least_negative : Schema.ZQ.cQ 48 < 0 ∧ ∀ n : ℕ, n < 48 → 0 ≤ Schema.ZQ.cQ n :="
+   ],
+   "new_path": "SIDEExplicitFormula/Window/CQLeast.lean",
+   "new_line": 30,
+   "new_stmt": [
+    "theorem cQ_least_negative : Schema.ZQ.cQ 48 < 0 ∧ ∀ n : ℕ, n < 48 → 0 ≤ Schema.ZQ.cQ n :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_8.md",
+   "line": 285,
+   "label": "T13",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "zq_offline_from_coefficients",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Schema/ZQ/FromCoefficients.lean :57-:57"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/ZQ/FromCoefficients.lean",
+   "cited_line": 57,
+   "full": "SIDEExplicitFormula.Schema.ZQ.zq_offline_from_coefficients",
+   "cited_stmt": [
+    "theorem zq_offline_from_coefficients : ∃ ρ ∈ zqZeroConfig.carrier, ρ.re ≠ 1 / 2 :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/ZQ/FromCoefficients.lean",
+   "new_line": 57,
+   "new_stmt": [
+    "theorem zq_offline_from_coefficients : ∃ ρ ∈ zqZeroConfig.carrier, ρ.re ≠ 1 / 2 :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_8.md",
+   "line": 286,
+   "label": "T14",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "c2_least_negative",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/C2Theorem.lean :76-:76",
+    "SIDEExplicitFormula/C2Theorem.lean :72-:72"
+   ],
+   "cited_path": "SIDEExplicitFormula/C2Theorem.lean",
+   "cited_line": 76,
+   "full": "C2Walk.c2_least_negative",
+   "cited_stmt": [
+    "theorem c2_least_negative (D : Int) (n0 : Nat) (v : Int) (q : Nat) (hw : (D, n0, v, q) ∈ walk) :",
+    "    ((q : Int) * bL D n0 = v * 360360) ∧ bL D n0 < 0 ∧ ∀ n, n < n0 → 0 ≤ bL D n :="
+   ],
+   "new_path": "SIDEExplicitFormula/C2Theorem.lean",
+   "new_line": 76,
+   "new_stmt": [
+    "theorem c2_least_negative (D : Int) (n0 : Nat) (v : Int) (q : Nat) (hw : (D, n0, v, q) ∈ walk) :",
+    "    ((q : Int) * bL D n0 = v * 360360) ∧ bL D n0 < 0 ∧ ∀ n, n < n0 → 0 ≤ bL D n :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_8.md",
+   "line": 287,
+   "label": "T15",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "c2_value_law",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/C2Theorem.lean :76-:76",
+    "SIDEExplicitFormula/C2Theorem.lean :72-:72"
+   ],
+   "cited_path": "SIDEExplicitFormula/C2Theorem.lean",
+   "cited_line": 72,
+   "full": "C2Walk.c2_value_law",
+   "cited_stmt": [
+    "theorem c2_value_law : C2ValueLaw :="
+   ],
+   "new_path": "SIDEExplicitFormula/C2Theorem.lean",
+   "new_line": 72,
+   "new_stmt": [
+    "theorem c2_value_law : C2ValueLaw :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_8.md",
+   "line": 287,
+   "label": "T15",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "positive_iff_forall_upto",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/SupportPositivity.lean :28-:28",
+    "SIDEExplicitFormula/DetectionRegion.lean :47-:47"
+   ],
+   "cited_path": "SIDEExplicitFormula/SupportPositivity.lean",
+   "cited_line": 28,
+   "full": "SIDEExplicitFormula.positive_iff_forall_upto",
+   "cited_stmt": [
+    "theorem positive_iff_forall_upto (rhs : (ℝ → ℂ) → ℂ) :",
+    "    (∀ k, B321.classK k → 0 ≤ rhs k) ↔ ∀ L, positiveUpto rhs L :="
+   ],
+   "new_path": "SIDEExplicitFormula/SupportPositivity.lean",
+   "new_line": 28,
+   "new_stmt": [
+    "theorem positive_iff_forall_upto (rhs : (ℝ → ℂ) → ℂ) :",
+    "    (∀ k, B321.classK k → 0 ≤ rhs k) ↔ ∀ L, positiveUpto rhs L :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_8.md",
+   "line": 288,
+   "label": "T16",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "h2_sign_iff_forall_upto",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/SupportPositivity.lean :28-:28",
+    "SIDEExplicitFormula/DetectionRegion.lean :47-:47"
+   ],
+   "cited_path": "SIDEExplicitFormula/DetectionRegion.lean",
+   "cited_line": 47,
+   "full": "SIDEExplicitFormula.B321.h2_sign_iff_forall_upto",
+   "cited_stmt": [
+    "theorem h2_sign_iff_forall_upto : h2_sign ↔ ∀ L₀ : ℝ, h2_sign_upto L₀ :="
+   ],
+   "new_path": "SIDEExplicitFormula/DetectionRegion.lean",
+   "new_line": 47,
+   "new_stmt": [
+    "theorem h2_sign_iff_forall_upto : h2_sign ↔ ∀ L₀ : ℝ, h2_sign_upto L₀ :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_8.md",
+   "line": 288,
+   "label": "T16",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "positiveUpto_mono",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/SupportPositivity.lean :44-:44"
+   ],
+   "cited_path": "SIDEExplicitFormula/SupportPositivity.lean",
+   "cited_line": 44,
+   "full": "SIDEExplicitFormula.positiveUpto_mono",
+   "cited_stmt": [
+    "theorem positiveUpto_mono {rhs : (ℝ → ℂ) → ℂ} {L L' : ℝ} (h : L ≤ L') :",
+    "    positiveUpto rhs L' → positiveUpto rhs L :="
+   ],
+   "new_path": "SIDEExplicitFormula/SupportPositivity.lean",
+   "new_line": 44,
+   "new_stmt": [
+    "theorem positiveUpto_mono {rhs : (ℝ → ℂ) → ℂ} {L L' : ℝ} (h : L ≤ L') :",
+    "    positiveUpto rhs L' → positiveUpto rhs L :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_8.md",
+   "line": 289,
+   "label": "T17",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "positivity_not_imp_simplicity",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Doubling.lean :73-:73"
+   ],
+   "cited_path": "SIDEExplicitFormula/Doubling.lean",
+   "cited_line": 73,
+   "full": "SIDEExplicitFormula.Doubling.positivity_not_imp_simplicity",
+   "cited_stmt": [
+    "theorem positivity_not_imp_simplicity : ¬ PositivityImpliesSimplicity :="
+   ],
+   "new_path": "SIDEExplicitFormula/Doubling.lean",
+   "new_line": 73,
+   "new_stmt": [
+    "theorem positivity_not_imp_simplicity : ¬ PositivityImpliesSimplicity :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_8.md",
+   "line": 290,
+   "label": "T18",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "pencil_double_zero_iff",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/DerivativeWall.lean :70-:70"
+   ],
+   "cited_path": "SIDEExplicitFormula/DerivativeWall.lean",
+   "cited_line": 70,
+   "full": "SIDEExplicitFormula.DerivativeWall.pencil_double_zero_iff",
+   "cited_stmt": [
+    "theorem pencil_double_zero_iff (a a' b b' lam : ℝ) (hb : b ≠ 0) :",
+    "    (a + lam * b = 0 ∧ a' + lam * b' = 0) ↔ (wronskianAt a a' b b' = 0 ∧ lam = -a / b) :="
+   ],
+   "new_path": "SIDEExplicitFormula/DerivativeWall.lean",
+   "new_line": 70,
+   "new_stmt": [
+    "theorem pencil_double_zero_iff (a a' b b' lam : ℝ) (hb : b ≠ 0) :",
+    "    (a + lam * b = 0 ∧ a' + lam * b' = 0) ↔ (wronskianAt a a' b b' = 0 ∧ lam = -a / b) :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_8.md",
+   "line": 291,
+   "label": "T19",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "Simplicity.simplicity_iff",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Simplicity.lean :34-:34"
+   ],
+   "cited_path": "SIDEExplicitFormula/Simplicity.lean",
+   "cited_line": 34,
+   "full": "SIDEExplicitFormula.Simplicity.simplicity_iff",
+   "cited_stmt": [
+    "theorem simplicity_iff : simplicity ↔ ∀ ρ : ℂ, Zeta23.IsNontrivialZero ρ → Zeta23.zeroMult ρ = 1 :="
+   ],
+   "new_path": "SIDEExplicitFormula/Simplicity.lean",
+   "new_line": 34,
+   "new_stmt": [
+    "theorem simplicity_iff : simplicity ↔ ∀ ρ : ℂ, Zeta23.IsNontrivialZero ρ → Zeta23.zeroMult ρ = 1 :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_8.md",
+   "line": 292,
+   "label": "T20",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "Simplicity.SimpleProportion",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Simplicity.lean :40-:40"
+   ],
+   "cited_path": "SIDEExplicitFormula/Simplicity.lean",
+   "cited_line": 40,
+   "full": "SIDEExplicitFormula.Simplicity.SimpleProportion",
+   "cited_stmt": [
+    "structure SimpleProportion : Prop where"
+   ],
+   "new_path": "SIDEExplicitFormula/Simplicity.lean",
+   "new_line": 40,
+   "new_stmt": [
+    "structure SimpleProportion : Prop where"
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_8.md",
+   "line": 293,
+   "label": "T21",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "Simplicity.exceptional_mass_le_third",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Simplicity.lean :54-:54"
+   ],
+   "cited_path": "SIDEExplicitFormula/Simplicity.lean",
+   "cited_line": 54,
+   "full": "SIDEExplicitFormula.Simplicity.exceptional_mass_le_third",
+   "cited_stmt": [
+    "theorem exceptional_mass_le_third (hP : SimpleProportion) :",
+    "    ∀ ε > 0, ∃ T₀ : ℝ, ∀ T ≥ T₀,",
+    "      (Zeta23.Ncount T (2 * T) : ℝ) - (Zeta23.N0simple T (2 * T) : ℝ) ≤ (1 / 3 + ε) * (Zeta23.Ncount T (2 * T) : ℝ) :="
+   ],
+   "new_path": "SIDEExplicitFormula/Simplicity.lean",
+   "new_line": 54,
+   "new_stmt": [
+    "theorem exceptional_mass_le_third (hP : SimpleProportion) :",
+    "    ∀ ε > 0, ∃ T₀ : ℝ, ∀ T ≥ T₀,",
+    "      (Zeta23.Ncount T (2 * T) : ℝ) - (Zeta23.N0simple T (2 * T) : ℝ) ≤ (1 / 3 + ε) * (Zeta23.Ncount T (2 * T) : ℝ) :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_8.md",
+   "line": 294,
+   "label": "T22",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "B321.ch_iff_rh",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/H2Bridge.lean :71-:71"
+   ],
+   "cited_path": "SIDEExplicitFormula/H2Bridge.lean",
+   "cited_line": 71,
+   "full": "SIDEExplicitFormula.B321.ch_iff_rh",
+   "cited_stmt": [
+    "theorem ch_iff_rh : conservationHypothesis ↔ RiemannHypothesis :="
+   ],
+   "new_path": "SIDEExplicitFormula/H2Bridge.lean",
+   "new_line": 71,
+   "new_stmt": [
+    "theorem ch_iff_rh : conservationHypothesis ↔ RiemannHypothesis :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_8.md",
+   "line": 295,
+   "label": "T23",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "Crossing.zeros_near_simple_zero_on_line",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/CrossingStability.lean :145-:145",
+    "SIDEExplicitFormula/CrossingStability.lean :166-:166"
+   ],
+   "cited_path": "SIDEExplicitFormula/CrossingStability.lean",
+   "cited_line": 145,
+   "full": "SIDEExplicitFormula.Crossing.zeros_near_simple_zero_on_line",
+   "cited_stmt": [
+    "theorem zeros_near_simple_zero_on_line {G : ℝ × ℂ → ℂ}",
+    "    (hsym : ∀ lam, LineSymmetric (fun s => G (lam, s))) {lam0 t : ℝ}",
+    "    (hG : ContDiffAt ℝ 1 G (lam0, linePt t)) (hzero : G (lam0, linePt t) = 0)",
+    "    (hinv : (fderiv ℝ G (lam0, linePt t) ∘L ContinuousLinearMap.inr ℝ ℝ ℂ).IsInvertible) :",
+    "    ∀ᶠ v in 𝓝 (lam0, linePt t), G v = 0 → v.2.re = 1 / 2 :="
+   ],
+   "new_path": "SIDEExplicitFormula/CrossingStability.lean",
+   "new_line": 145,
+   "new_stmt": [
+    "theorem zeros_near_simple_zero_on_line {G : ℝ × ℂ → ℂ}",
+    "    (hsym : ∀ lam, LineSymmetric (fun s => G (lam, s))) {lam0 t : ℝ}",
+    "    (hG : ContDiffAt ℝ 1 G (lam0, linePt t)) (hzero : G (lam0, linePt t) = 0)",
+    "    (hinv : (fderiv ℝ G (lam0, linePt t) ∘L ContinuousLinearMap.inr ℝ ℝ ℂ).IsInvertible) :",
+    "    ∀ᶠ v in 𝓝 (lam0, linePt t), G v = 0 → v.2.re = 1 / 2 :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_8.md",
+   "line": 296,
+   "label": "T24",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "Crossing.simple_zero_stays_on_line_of_contDiff",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/CrossingStability.lean :145-:145",
+    "SIDEExplicitFormula/CrossingStability.lean :166-:166"
+   ],
+   "cited_path": "SIDEExplicitFormula/CrossingStability.lean",
+   "cited_line": 166,
+   "full": "SIDEExplicitFormula.Crossing.simple_zero_stays_on_line_of_contDiff",
+   "cited_stmt": [
+    "theorem simple_zero_stays_on_line_of_contDiff {G : ℝ × ℂ → ℂ}",
+    "    (hsym : ∀ lam, LineSymmetric (fun s => G (lam, s))) {lam0 t : ℝ}",
+    "    (hG : ContDiffAt ℝ 1 G (lam0, linePt t)) (hzero : G (lam0, linePt t) = 0)",
+    "    (hinv : (fderiv ℝ G (lam0, linePt t) ∘L ContinuousLinearMap.inr ℝ ℝ ℂ).IsInvertible) :",
+    "    ∀ᶠ lam in 𝓝 lam0, ∃ ρ : ℂ, G (lam, ρ) = 0 ∧ ρ.re = 1 / 2 :="
+   ],
+   "new_path": "SIDEExplicitFormula/CrossingStability.lean",
+   "new_line": 166,
+   "new_stmt": [
+    "theorem simple_zero_stays_on_line_of_contDiff {G : ℝ × ℂ → ℂ}",
+    "    (hsym : ∀ lam, LineSymmetric (fun s => G (lam, s))) {lam0 t : ℝ}",
+    "    (hG : ContDiffAt ℝ 1 G (lam0, linePt t)) (hzero : G (lam0, linePt t) = 0)",
+    "    (hinv : (fderiv ℝ G (lam0, linePt t) ∘L ContinuousLinearMap.inr ℝ ℝ ℂ).IsInvertible) :",
+    "    ∀ᶠ lam in 𝓝 lam0, ∃ ρ : ℂ, G (lam, ρ) = 0 ∧ ρ.re = 1 / 2 :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_8.md",
+   "line": 296,
+   "label": "T24",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "Crossing.simple_zero_stays_on_line",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/CrossingStability.lean :106-:106"
+   ],
+   "cited_path": "SIDEExplicitFormula/CrossingStability.lean",
+   "cited_line": 106,
+   "full": "SIDEExplicitFormula.Crossing.simple_zero_stays_on_line",
+   "cited_stmt": [
+    "theorem simple_zero_stays_on_line {F : ℝ → ℂ → ℂ} (hF : ∀ lam, LineSymmetric (F lam)) (hH : HurwitzLocal F)",
+    "    {lam0 t : ℝ} (h0 : F lam0 (linePt t) = 0) (hs : deriv (F lam0) (linePt t) ≠ 0) :",
+    "    ∃ r > 0, ∃ δ > 0, ∀ lam, |lam - lam0| < δ →",
+    "      ∃ ρ ∈ Metric.ball (linePt t) r, F lam ρ = 0 ∧ ρ.re = 1 / 2 :="
+   ],
+   "new_path": "SIDEExplicitFormula/CrossingStability.lean",
+   "new_line": 106,
+   "new_stmt": [
+    "theorem simple_zero_stays_on_line {F : ℝ → ℂ → ℂ} (hF : ∀ lam, LineSymmetric (F lam)) (hH : HurwitzLocal F)",
+    "    {lam0 t : ℝ} (h0 : F lam0 (linePt t) = 0) (hs : deriv (F lam0) (linePt t) ≠ 0) :",
+    "    ∃ r > 0, ∃ δ > 0, ∀ lam, |lam - lam0| < δ →",
+    "      ∃ ρ ∈ Metric.ball (linePt t) r, F lam ρ = 0 ∧ ρ.re = 1 / 2 :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_8.md",
+   "line": 297,
+   "label": "T25",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "dhModelLedger_no_pairing",
+   "role": "principal",
+   "kernel": "SIDE-lv-conservation",
+   "cited_ref": "v0.18.0",
+   "newest": "v0.18.0",
+   "stated": [
+    "SIDELvConservation/ZeroActingPairing.lean :132-:132"
+   ],
+   "cited_path": "SIDELvConservation/ZeroActingPairing.lean",
+   "cited_line": 132,
+   "full": "SIDELvConservation.RegisterPentagon.dhModelLedger_no_pairing",
+   "cited_stmt": [
+    "theorem dhModelLedger_no_pairing {lam_A lam_Z : ℕ → ℝ}",
+    "    (P : ZeroActingPairing lam_A lam_Z dhModelLedger) : False :="
+   ],
+   "new_path": "SIDELvConservation/ZeroActingPairing.lean",
+   "new_line": 132,
+   "new_stmt": [
+    "theorem dhModelLedger_no_pairing {lam_A lam_Z : ℕ → ℝ}",
+    "    (P : ZeroActingPairing lam_A lam_Z dhModelLedger) : False :="
+   ],
+   "new_commit": "3ab443b29f2633932663f7619e497844b116ec50",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_8.md",
+   "line": 298,
+   "label": "T26",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "field23_beside_control",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Schema/Field23.lean :111-:111"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/Field23.lean",
+   "cited_line": 111,
+   "full": "SIDEExplicitFormula.Schema.Field23.field23_beside_control",
+   "cited_stmt": [
+    "theorem field23_beside_control : (∀ n : ℕ, 0 ≤ field23Coeff n) ∧ Schema.ZQ.cQ 48 < 0 :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/Field23.lean",
+   "new_line": 111,
+   "new_stmt": [
+    "theorem field23_beside_control : (∀ n : ℕ, 0 ≤ field23Coeff n) ∧ Schema.ZQ.cQ 48 < 0 :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_8.md",
+   "line": 299,
+   "label": "T27",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "barrier_at_zeta_T",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Schema/Barrier.lean :217-:217"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/Barrier.lean",
+   "cited_line": 217,
+   "full": "SIDEExplicitFormula.Schema.Barrier.barrier_at_zeta_T",
+   "cited_stmt": [
+    "theorem barrier_at_zeta_T :",
+    "    ToolsT riemannZeta ∧ ToolsT SIDEExplicitFormula.Schema.ZQ.zqFn ∧",
+    "      ¬ Derives ToolsTAgree AllOnLine riemannZeta :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/Barrier.lean",
+   "new_line": 217,
+   "new_stmt": [
+    "theorem barrier_at_zeta_T :",
+    "    ToolsT riemannZeta ∧ ToolsT SIDEExplicitFormula.Schema.ZQ.zqFn ∧",
+    "      ¬ Derives ToolsTAgree AllOnLine riemannZeta :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_8.md",
+   "line": 300,
+   "label": "T28",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "lc_eq_zero_iff_mul",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Schema/ZQ/MultLogDeriv.lean :350-:350"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/ZQ/MultLogDeriv.lean",
+   "cited_line": 350,
+   "full": "SIDEExplicitFormula.Schema.ZQ.MultLogDeriv.lc_eq_zero_iff_mul",
+   "cited_stmt": [
+    "theorem lc_eq_zero_iff_mul (a : ℕ → ℝ) (ha1 : a 1 = 1) :",
+    "    (∀ n : ℕ, 2 ≤ n → ¬ IsPrimePow n → lc a n = 0) ↔ ∀ m n, Nat.Coprime m n → a (m * n) = a m * a n :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/ZQ/MultLogDeriv.lean",
+   "new_line": 350,
+   "new_stmt": [
+    "theorem lc_eq_zero_iff_mul (a : ℕ → ℝ) (ha1 : a 1 = 1) :",
+    "    (∀ n : ℕ, 2 ≤ n → ¬ IsPrimePow n → lc a n = 0) ↔ ∀ m n, Nat.Coprime m n → a (m * n) = a m * a n :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_8.md",
+   "line": 301,
+   "label": "T29",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "Schema.ZQ.thetaU_inversion",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Schema/ZQ/Theta.lean :124-:124"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/ZQ/Theta.lean",
+   "cited_line": 124,
+   "full": "SIDEExplicitFormula.Schema.ZQ.thetaU_inversion",
+   "cited_stmt": [
+    "theorem thetaU_inversion {a : ℝ} (ha : 0 < a) :",
+    "    a ^ (1 / 2 : ℝ) * thetaU a = (4 / (23 * a)) ^ (1 / 2 : ℝ) * thetaU (4 / (23 * a)) :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/ZQ/Theta.lean",
+   "new_line": 124,
+   "new_stmt": [
+    "theorem thetaU_inversion {a : ℝ} (ha : 0 < a) :",
+    "    a ^ (1 / 2 : ℝ) * thetaU a = (4 / (23 * a)) ^ (1 / 2 : ℝ) * thetaU (4 / (23 * a)) :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_8.md",
+   "line": 302,
+   "label": "T30",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "C4_modularity_at_Phi",
+   "role": "principal",
+   "kernel": "SIDE-lv-conservation",
+   "cited_ref": "v0.18.0",
+   "newest": "v0.18.0",
+   "stated": [
+    "SIDELvConservation/CouplingsAtPhi.lean :290-:290"
+   ],
+   "cited_path": "SIDELvConservation/CouplingsAtPhi.lean",
+   "cited_line": 290,
+   "full": "SIDELvConservation.C4_modularity_at_Phi",
+   "cited_stmt": [
+    "theorem C4_modularity_at_Phi : C4_modularity Phi :="
+   ],
+   "new_path": "SIDELvConservation/CouplingsAtPhi.lean",
+   "new_line": 290,
+   "new_stmt": [
+    "theorem C4_modularity_at_Phi : C4_modularity Phi :="
+   ],
+   "new_commit": "3ab443b29f2633932663f7619e497844b116ec50",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_8.md",
+   "line": 303,
+   "label": "T31",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "Schema.ZQFamily.fam_criterion_of_represents_one",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.61",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Schema/ZQ/Criterion/Criterion.lean :50-:50"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/ZQ/Criterion/Criterion.lean",
+   "cited_line": 50,
+   "full": "SIDEExplicitFormula.Schema.ZQFamily.fam_criterion_of_represents_one",
+   "cited_stmt": [
+    "theorem fam_criterion_of_represents_one (Q : BinForm) (h : famR Q 1 ≠ 0) :",
+    "    (∀ k : ℝ → ℂ, B321.classK k → 0 ≤ B321.poleTerm k - primeTermQ (famC Q) k + famArch Q k) ↔",
+    "      ∀ ρ ∈ LambdaQZeros (famZqFn Q (famShape_of_represents_one Q h)), ρ.re = 1 / 2 :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/ZQ/Criterion/Criterion.lean",
+   "new_line": 50,
+   "new_stmt": [
+    "theorem fam_criterion_of_represents_one (Q : BinForm) (h : famR Q 1 ≠ 0) :",
+    "    (∀ k : ℝ → ℂ, B321.classK k → 0 ≤ B321.poleTerm k - primeTermQ (famC Q) k + famArch Q k) ↔",
+    "      ∀ ρ ∈ LambdaQZeros (famZqFn Q (famShape_of_represents_one Q h)), ρ.re = 1 / 2 :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_8.md",
+   "line": 304,
+   "label": "T32",
+   "refused": [],
+   "at_newest": false
+  },
+  {
+   "name": "Schema.Field23.field23_rhs_fam",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.62",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Schema/Field23/FamSide.lean :233-:233",
+    "SIDEExplicitFormula/Schema/Field23/FamSide.lean :242-:242"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/Field23/FamSide.lean",
+   "cited_line": 233,
+   "full": "SIDEExplicitFormula.Schema.Field23.field23_rhs_fam",
+   "cited_stmt": [
+    "theorem field23_rhs_fam {k : ℝ → ℂ} (hk : classK k) :",
+    "    field23Config.rhs k = poleTerm k - primeTermQ c23 k + ZQFamily.famArch ZQFamily.control k :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/Field23/FamSide.lean",
+   "new_line": 233,
+   "new_stmt": [
+    "theorem field23_rhs_fam {k : ℝ → ℂ} (hk : classK k) :",
+    "    field23Config.rhs k = poleTerm k - primeTermQ c23 k + ZQFamily.famArch ZQFamily.control k :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_8.md",
+   "line": 305,
+   "label": "T33",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "Schema.Field23.field23_minus_control",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.62",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Schema/Field23/FamSide.lean :233-:233",
+    "SIDEExplicitFormula/Schema/Field23/FamSide.lean :242-:242"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/Field23/FamSide.lean",
+   "cited_line": 242,
+   "full": "SIDEExplicitFormula.Schema.Field23.field23_minus_control",
+   "cited_stmt": [
+    "theorem field23_minus_control {k : ℝ → ℂ} (hk : classK k) :",
+    "    field23Config.rhs k - (poleTerm k - primeTermQ (ZQFamily.famC ZQFamily.control) k + ZQFamily.famArch ZQFamily.control k)",
+    "      = primeTermQ (ZQFamily.famC ZQFamily.control) k - primeTermQ c23 k :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/Field23/FamSide.lean",
+   "new_line": 242,
+   "new_stmt": [
+    "theorem field23_minus_control {k : ℝ → ℂ} (hk : classK k) :",
+    "    field23Config.rhs k - (poleTerm k - primeTermQ (ZQFamily.famC ZQFamily.control) k + ZQFamily.famArch ZQFamily.control k)",
+    "      = primeTermQ (ZQFamily.famC ZQFamily.control) k - primeTermQ c23 k :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_8.md",
+   "line": 305,
+   "label": "T33",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "Schema.Field23.psiA_values",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.62",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Schema/Field23/ClassChar.lean :159-:159",
+    "SIDEExplicitFormula/Schema/Field23/ClassChar.lean :198-:198",
+    "SIDEExplicitFormula/Schema/Field23/ClassChar.lean :203-:203",
+    "SIDEExplicitFormula/Schema/Field23/ClassChar.lean :221-:221"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/Field23/ClassChar.lean",
+   "cited_line": 159,
+   "full": "SIDEExplicitFormula.Schema.Field23.psiA_values",
+   "cited_stmt": [
+    "theorem psiA_values :",
+    "    psiA 1 = 1 ∧ psiA 2 = -1 ∧ psiA 3 = -1 ∧ psiA 4 = 0 ∧ psiA 6 = 1 ∧ psiA 8 = 1 :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/Field23/ClassChar.lean",
+   "new_line": 159,
+   "new_stmt": [
+    "theorem psiA_values :",
+    "    psiA 1 = 1 ∧ psiA 2 = -1 ∧ psiA 3 = -1 ∧ psiA 4 = 0 ∧ psiA 6 = 1 ∧ psiA 8 = 1 :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_8.md",
+   "line": 306,
+   "label": "T34",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "Schema.Field23.lc_psiA_values",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.62",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Schema/Field23/ClassChar.lean :159-:159",
+    "SIDEExplicitFormula/Schema/Field23/ClassChar.lean :198-:198",
+    "SIDEExplicitFormula/Schema/Field23/ClassChar.lean :203-:203",
+    "SIDEExplicitFormula/Schema/Field23/ClassChar.lean :221-:221"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/Field23/ClassChar.lean",
+   "cited_line": 198,
+   "full": "SIDEExplicitFormula.Schema.Field23.lc_psiA_values",
+   "cited_stmt": [
+    "theorem lc_psiA_values :",
+    "    lc psiA 2 = -Real.log 2 ∧ lc psiA 3 = -Real.log 3 ∧ lc psiA 4 = -Real.log 2 ∧ lc psiA 8 = 2 * Real.log 2 :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/Field23/ClassChar.lean",
+   "new_line": 198,
+   "new_stmt": [
+    "theorem lc_psiA_values :",
+    "    lc psiA 2 = -Real.log 2 ∧ lc psiA 3 = -Real.log 3 ∧ lc psiA 4 = -Real.log 2 ∧ lc psiA 8 = 2 * Real.log 2 :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_8.md",
+   "line": 306,
+   "label": "T34",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "Schema.Field23.lc_psiA_both_signs",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.62",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Schema/Field23/ClassChar.lean :159-:159",
+    "SIDEExplicitFormula/Schema/Field23/ClassChar.lean :198-:198",
+    "SIDEExplicitFormula/Schema/Field23/ClassChar.lean :203-:203",
+    "SIDEExplicitFormula/Schema/Field23/ClassChar.lean :221-:221"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/Field23/ClassChar.lean",
+   "cited_line": 203,
+   "full": "SIDEExplicitFormula.Schema.Field23.lc_psiA_both_signs",
+   "cited_stmt": [
+    "theorem lc_psiA_both_signs : lc psiA 2 < 0 ∧ 0 < lc psiA 8 :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/Field23/ClassChar.lean",
+   "new_line": 203,
+   "new_stmt": [
+    "theorem lc_psiA_both_signs : lc psiA 2 < 0 ∧ 0 < lc psiA 8 :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_8.md",
+   "line": 306,
+   "label": "T34",
+   "refused": [],
+   "at_newest": true
+  },
+  {
+   "name": "Schema.Field23.psiA_mul_where_control_not",
+   "role": "principal",
+   "kernel": "SIDE-explicit-formula",
+   "cited_ref": "v0.62",
+   "newest": "v0.62",
+   "stated": [
+    "SIDEExplicitFormula/Schema/Field23/ClassChar.lean :159-:159",
+    "SIDEExplicitFormula/Schema/Field23/ClassChar.lean :198-:198",
+    "SIDEExplicitFormula/Schema/Field23/ClassChar.lean :203-:203",
+    "SIDEExplicitFormula/Schema/Field23/ClassChar.lean :221-:221"
+   ],
+   "cited_path": "SIDEExplicitFormula/Schema/Field23/ClassChar.lean",
+   "cited_line": 221,
+   "full": "SIDEExplicitFormula.Schema.Field23.psiA_mul_where_control_not",
+   "cited_stmt": [
+    "theorem psiA_mul_where_control_not :",
+    "    (psiA 6 = psiA 2 * psiA 3 ∧ lc psiA 6 = 0) ∧",
+    "      ((rQ 6 : ℝ) / 2 ≠ ((rQ 2 : ℝ) / 2) * ((rQ 3 : ℝ) / 2) ∧ cQ 6 ≠ 0) :="
+   ],
+   "new_path": "SIDEExplicitFormula/Schema/Field23/ClassChar.lean",
+   "new_line": 221,
+   "new_stmt": [
+    "theorem psiA_mul_where_control_not :",
+    "    (psiA 6 = psiA 2 * psiA 3 ∧ lc psiA 6 = 0) ∧",
+    "      ((rQ 6 : ℝ) / 2 ≠ ((rQ 2 : ℝ) / 2) * ((rQ 3 : ℝ) / 2) ∧ cQ 6 ≠ 0) :="
+   ],
+   "new_commit": "ec8ac850ff05ff28e3fd72fe0117118baee8d10b",
+   "disposition": "SAME",
+   "where": "EDITION",
+   "paper": "phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_8.md",
+   "line": 306,
+   "label": "T34",
+   "refused": [],
+   "at_newest": true
+  }
+ ],
+ "unread_six_cell": [],
+ "named": 0
+}
