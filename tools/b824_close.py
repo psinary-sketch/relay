@@ -230,6 +230,7 @@ def closing(mode):
     qasked = [a for a in asked if ROOT_HEADER not in a['headers']]
     nq = sum(len(a['headers']) for a in qasked)
     bad_rows = [(b['repo'], c[:8], s) for b in backs for c, s in b['rows'] if s not in ('AT THE REMOTE MAIN', 'AN ANCESTOR OF THE REMOTE MAIN')]
+    rh_commits = [r['commit'][:8] for r in C.jl('b824_steps.json')['rows'] if 'the remote heads read after the act-root push' in r.get('subject', '')]
     led = [(f,) + deletions(f) for f in ('REGISTRY.md', 'OPEN_TRAILS.md', 'BIBLIOGRAPHY.md', 'FINDINGS.md', 'ERRATA.md')]
     wait = rw['wait'] if rw and rw['wait'] else 0.0
     ask = rw['ask'] if rw else None
@@ -237,7 +238,7 @@ def closing(mode):
     added = [x.split() for x in added if x.strip()]
     begun = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(int(added[-1][0]))) if added else now
     mends = len(added) - 1 if added else 0
-    repairs = ['%s %s' % (r['repo'], r['commit'][:8]) for r in steps if re.search(r'\bmended\b', r.get('subject', ''))]
+    repairs = ['%s %s' % (r['repo'], r['commit'][:8]) for r in steps if re.search(r'records tool mended\b', r.get('subject', ''))]
     KR = jl('b824_records_kernels.json')['rows']
     PR = jl('b824_records_papers.json')['rows']
     MR = jl('b824_records_monograph.json')['row']
@@ -386,8 +387,9 @@ def closing(mode):
               'HOLDS' if not CK['absent'] and all(c['present'] for _t, c in calls) else 'DOES NOT HOLD', CK['present'], len(CK['absent']),
               sum(1 for _t, c in calls if c['present']), len(calls)),
           '  (N5) %s -- questions put before the root %d ; tables NOT READ by (3)(c) 0 ; commits not at their remote: %s ; the scans: %s' % (
-              'HOLDS TO THIS PAGE' if not bad_rows and nq == 0 and 'HOST FORMS 0' in sc and 'PROFILE PATHS 0' in sc else 'READ BELOW', nq,
-              ', '.join('%s %s %s' % x for x in bad_rows) or 'NONE', sc), '',
+              'HOLDS TO THIS PAGE' if all(c in rh_commits for _r, c, _s in bad_rows) and nq == 0 and 'HOST FORMS 0' in sc and 'PROFILE PATHS 0' in sc else 'READ BELOW', nq,
+              (', '.join('%s %s %s' % x for x in bad_rows) + ' (after the act-root push: the remote heads` commit, which goes to the remote with this page`s closing push)')
+              if bad_rows else 'NONE', sc), '',
           '## WHAT (12) LEAVES TO THE ACTS AFTER, EACH CARRIED BY ONE LINE']
     G += ['  ' + x for x in LEFT]
     G += ['', '## THE ROOT ((14))',
