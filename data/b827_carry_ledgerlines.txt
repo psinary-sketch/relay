@@ -1,0 +1,121 @@
+b827 -- THE CARRY BY DIFF (tools/standing/carry.py): tools/b826_ledgerlines.py -> tools/b827_ledgerlines.py (2026-12-17T17:44:43Z)
+
+### the substitution alone (b826 -> b827, R436 -> R437); 224 lines, 43 changed
+### SHIFTED PAST WHAT EXISTS: :2 b827_ledgerlines; :15 b827_ledgerlines; :206 b827_ledgerlines
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b826_ledgerlines.py
+  +++ tools/b827_ledgerlines.py
+  @@ -2,2 +2,2 @@
+  -"""tools/b826_ledgerlines.py -- b826, (R436)(9)(a): THE LEDGER LINE [L1] OF BLOCK [L], APPENDED TO OPEN_TRAILS.md.
+  -b823's ledger-lines tool under this act's name, carried by tools/standing/carry.py (data/b826_carry_ledgerlines.txt) and set by scratch
+  +"""tools/b827_ledgerlines.py -- b827, (R437)(9)(a): THE LEDGER LINE [L1] OF BLOCK [L], APPENDED TO OPEN_TRAILS.md.
+  +b823's ledger-lines tool under this act's name, carried by tools/standing/carry.py (data/b827_carry_ledgerlines.txt) and set by scratch
+  @@ -6,1 +6,1 @@
+  -CHANGED FROM b823's: (a) the texts bank is data/b826_texts.txt, its line [L1] at :7, its sha256 opening b0be87cd. (b) THE SEAT'S FIGURES,
+  +CHANGED FROM b823's: (a) the texts bank is data/b827_texts.txt, its line [L1] at :7, its sha256 opening b0be87cd. (b) THE SEAT'S FIGURES,
+  @@ -11,1 +11,1 @@
+  -dated lines of ERRATA, no entry filed, read from data/b826_errata.json. (c) The sources of the figures each read at the relay's HEAD,
+  +dated lines of ERRATA, no entry filed, read from data/b827_errata.json. (c) The sources of the figures each read at the relay's HEAD,
+  @@ -15,1 +15,1 @@
+  -  python -X utf8 -I -u tools/b826_ledgerlines.py dry|write    write: OPEN_TRAILS.md in the papers' repository; data/b826_ledgerlines.txt
+  +  python -X utf8 -I -u tools/b827_ledgerlines.py dry|write    write: OPEN_TRAILS.md in the papers' repository; data/b827_ledgerlines.txt
+  @@ -36,3 +36,3 @@
+  -import b826_worklist as K   # noqa: E402
+  -import b826_keys as KT      # noqa: E402
+  -import b826_gate as GT      # noqa: E402
+  +import b827_worklist as K   # noqa: E402
+  +import b827_keys as KT      # noqa: E402
+  +import b827_gate as GT      # noqa: E402
+  @@ -42,1 +42,1 @@
+  -TEXTS = os.path.join(RELAY, 'data', 'b826_texts.txt')
+  +TEXTS = os.path.join(RELAY, 'data', 'b827_texts.txt')
+  @@ -45,1 +45,1 @@
+  -SUFFIX = ' Entered at b826 under `(R436)`(9).'
+  +SUFFIX = ' Entered at b827 under `(R437)`(9).'
+  @@ -57,8 +57,8 @@
+  -    'data/b826_editions.txt': ('### ### **EDITIONS WRITTEN 3 OF 3, EACH A NEW FILE BESIDE ITS SOURCE ; READ BACK EQUAL 3 ; SOURCES UNCHANGED 3.**', 1),
+  -    'data/b826_editions.txt#keys': ('KEYS 41 IN 3 PAPERS (GROUP C 30 ; GROUP M 7 ; VERSION 4) ; APPLIED 41 ; RETURNED UNDER (4)(b) 0 ; RETURNED UNDER (4)(d) 0 ; EDITIONS EQUAL TO PART 2 3, COMPOSED UNDER (4)(d) 0', 1),
+  -    'data/b826_repin.txt': ('ROWS 121 ; DISPOSITIONS 170: SAME 170, MOVED 0, STATEMENT DIFFERS 0, GONE 0, UNREAD 0 ; CITING ANOTHER TAG 87', 1),
+  -    'data/b826_builder_check.txt': ('THE THREE EDITIONS REFUSED 0, THE ACT GOES ON', 1),
+  -    'data/b826_reader_scan.txt': ('THE PLANTED CONTROLS AS WANTED ; THE CONTROL OF (5)(c) AS WANTED ; TABLE D HITS 0 ; TABLE E STRINGS 0', 1),
+  -    'data/b826_rows.txt': ('ROWS 6 OF 6 ; READINGS 24 ; SAME 24 ; DIFFERS 0', 1),
+  -    'data/b826_refcompare.txt': ('PAPERS 3 ; ROWS 69 ; AGREES 0 ; DIFFERS 1', 1),
+  -    'data/b826_author_answers.txt': ('Do the three enter the gated repository?"="Enter each, items carried (Recommended)"', 1),
+  +    'data/b827_editions.txt': ('### ### **EDITIONS WRITTEN 3 OF 3, EACH A NEW FILE BESIDE ITS SOURCE ; READ BACK EQUAL 3 ; SOURCES UNCHANGED 3.**', 1),
+  +    'data/b827_editions.txt#keys': ('KEYS 41 IN 3 PAPERS (GROUP C 30 ; GROUP M 7 ; VERSION 4) ; APPLIED 41 ; RETURNED UNDER (4)(b) 0 ; RETURNED UNDER (4)(d) 0 ; EDITIONS EQUAL TO PART 2 3, COMPOSED UNDER (4)(d) 0', 1),
+  +    'data/b827_repin.txt': ('ROWS 121 ; DISPOSITIONS 170: SAME 170, MOVED 0, STATEMENT DIFFERS 0, GONE 0, UNREAD 0 ; CITING ANOTHER TAG 87', 1),
+  +    'data/b827_builder_check.txt': ('THE THREE EDITIONS REFUSED 0, THE ACT GOES ON', 1),
+  +    'data/b827_reader_scan.txt': ('THE PLANTED CONTROLS AS WANTED ; THE CONTROL OF (5)(c) AS WANTED ; TABLE D HITS 0 ; TABLE E STRINGS 0', 1),
+  +    'data/b827_rows.txt': ('ROWS 6 OF 6 ; READINGS 24 ; SAME 24 ; DIFFERS 0', 1),
+  +    'data/b827_refcompare.txt': ('PAPERS 3 ; ROWS 69 ; AGREES 0 ; DIFFERS 1', 1),
+  +    'data/b827_author_answers.txt': ('Do the three enter the gated repository?"="Enter each, items carried (Recommended)"', 1),
+  @@ -68,2 +68,2 @@
+  -    NEEDLES['data/b826_safe.txt#%s' % _k] = ('%s %s' % (_k, ENTERED), 1)
+  -    NEEDLES['data/b826_gate_read_%s.txt' % _k] = ('## THE ITEMS: %d -- in ' % WANT_ITEMS[_k], 1)
+  +    NEEDLES['data/b827_safe.txt#%s' % _k] = ('%s %s' % (_k, ENTERED), 1)
+  +    NEEDLES['data/b827_gate_read_%s.txt' % _k] = ('## THE ITEMS: %d -- in ' % WANT_ITEMS[_k], 1)
+  @@ -73,1 +73,1 @@
+  -    j = json.load(io.open(os.path.join(RELAY, 'data', 'b826_errata.json'), encoding='utf-8'))
+  +    j = json.load(io.open(os.path.join(RELAY, 'data', 'b827_errata.json'), encoding='utf-8'))
+  @@ -81,7 +81,7 @@
+  -    return (" THE SEAT'S FIGURES FROM THE BANKS at b826: the 41 keys of part 2 applied in the three papers (group C 30, group M 7, the version "
+  -            "keys 4), none returned, each composition equal to part 2's digest (relay `data/b826_editions.txt`); the re-pin reader found each of "
+  -            "the 170 citations of 121 rows the same at the tags they cite (relay `data/b826_repin.txt`), the map's builder in its check mode "
+  -            "refused none of the three editions (relay `data/b826_builder_check.txt`), and the reader's scan printed no hit, its planted controls "
+  -            "as wanted (relay `data/b826_reader_scan.txt`). The 24 readings of the six rows at v0.62 were each the same (relay "
+  -            "`data/b826_rows.txt`), and the comparison of the reference lines printed one difference, at a line no key wrote (relay "
+  -            "`data/b826_refcompare.txt`). The gates of the three editions printed items, 2, 6 and 3, nine of the eleven a row or a name at v0.62 "
+  +    return (" THE SEAT'S FIGURES FROM THE BANKS at b827: the 41 keys of part 2 applied in the three papers (group C 30, group M 7, the version "
+  +            "keys 4), none returned, each composition equal to part 2's digest (relay `data/b827_editions.txt`); the re-pin reader found each of "
+  +            "the 170 citations of 121 rows the same at the tags they cite (relay `data/b827_repin.txt`), the map's builder in its check mode "
+  +            "refused none of the three editions (relay `data/b827_builder_check.txt`), and the reader's scan printed no hit, its planted controls "
+  +            "as wanted (relay `data/b827_reader_scan.txt`). The 24 readings of the six rows at v0.62 were each the same (relay "
+  +            "`data/b827_rows.txt`), and the comparison of the reference lines printed one difference, at a line no key wrote (relay "
+  +            "`data/b827_refcompare.txt`). The gates of the three editions printed items, 2, 6 and 3, nine of the eleven a row or a name at v0.62 "
+  @@ -89,3 +89,3 @@
+  -            "author's answer to the one question, each entered with its items carried to a short papers act (relay `data/b826_author_answers.txt`), "
+  -            "and the twenty stand inside the gated repository at its %s (relay `data/b826_safe.txt`). The dated lines of ERRATA %d, and no entry "
+  -            "filed (relay `data/b826_errata.txt`). No edition is struck." % (GATED, ndl))
+  +            "author's answer to the one question, each entered with its items carried to a short papers act (relay `data/b827_author_answers.txt`), "
+  +            "and the twenty stand inside the gated repository at its %s (relay `data/b827_safe.txt`). The dated lines of ERRATA %d, and no entry "
+  +            "filed (relay `data/b827_errata.txt`). No edition is struck." % (GATED, ndl))
+  @@ -111,1 +111,1 @@
+  -        if '(R436)' not in p:
+  +        if '(R437)' not in p:
+  @@ -113,1 +113,1 @@
+  -        out.append((k, p + ' (relay `data/b826_texts.txt` :%d)' % AT[k]))
+  +        out.append((k, p + ' (relay `data/b827_texts.txt` :%d)' % AT[k]))
+  @@ -126,2 +126,2 @@
+  -    case(j.get('act') == 'b826' and j.get('read_back') is True and ndl == 3 and ne == 0
+  -         and git('cat-file', '-e', 'HEAD:data/b826_errata.json', repo=RELAY)[0] == 0,
+  +    case(j.get('act') == 'b827' and j.get('read_back') is True and ndl == 3 and ne == 0
+  +         and git('cat-file', '-e', 'HEAD:data/b827_errata.json', repo=RELAY)[0] == 0,
+  @@ -133,2 +133,2 @@
+  -    case(all('b826' in p and '(R436)' in p for _k, p in paras), 'the paragraph names b826 and (R436)')
+  -    case(all(SUFFIX not in D[k] for k in D), 'it does not take the suffix, naming (R436) in its own words')
+  +    case(all('b827' in p and '(R437)' in p for _k, p in paras), 'the paragraph names b827 and (R437)')
+  +    case(all(SUFFIX not in D[k] for k in D), 'it does not take the suffix, naming (R437) in its own words')
+  @@ -146,1 +146,1 @@
+  -        t = io.open(os.path.join(RELAY, 'data', 'b826_gate_read_%s.txt' % k), encoding='utf-8').read()
+  +        t = io.open(os.path.join(RELAY, 'data', 'b827_gate_read_%s.txt' % k), encoding='utf-8').read()
+  @@ -180,1 +180,1 @@
+  -    print('b826 -- (R436)(9)(a): THE LEDGER LINE FOR OPEN_TRAILS.md, %s (%s)' % (mode, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  +    print('b827 -- (R437)(9)(a): THE LEDGER LINE FOR OPEN_TRAILS.md, %s (%s)' % (mode, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  @@ -206,1 +206,1 @@
+  -    bank = ['b826 -- (R436)(9)(a): THE LEDGER LINE [L1] APPENDED TO OPEN_TRAILS.md BY tools/b826_ledgerlines.py write (%s)' % stamp, '',
+  +    bank = ['b827 -- (R437)(9)(a): THE LEDGER LINE [L1] APPENDED TO OPEN_TRAILS.md BY tools/b827_ledgerlines.py write (%s)' % stamp, '',
+  @@ -212,1 +212,1 @@
+  -    with io.open(os.path.join(RELAY, 'data', 'b826_ledgerlines.txt'), 'x', encoding='utf-8', newline='\n') as f:
+  +    with io.open(os.path.join(RELAY, 'data', 'b827_ledgerlines.txt'), 'x', encoding='utf-8', newline='\n') as f:
+  @@ -214,2 +214,2 @@
+  -    with io.open(os.path.join(RELAY, 'data', 'b826_ledgerlines.json'), 'x', encoding='utf-8', newline='\n') as f:
+  -        json.dump(dict(act='b826', rows=rows, before=sha(ot), after=sha(new), read_back=eq), f, indent=1)
+  +    with io.open(os.path.join(RELAY, 'data', 'b827_ledgerlines.json'), 'x', encoding='utf-8', newline='\n') as f:
+  +        json.dump(dict(act='b827', rows=rows, before=sha(ot), after=sha(new), read_back=eq), f, indent=1)
+
+### ### **CARRIED tools/b827_ledgerlines.py ; LINES 224 ; CHANGED 43 ; SHIFTED 3 (WRITTEN BY --shifted) ; CITES OF AN ABSENT BANK 0**
