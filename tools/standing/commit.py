@@ -331,6 +331,18 @@ v1.40.23, (R435)(2), (4), (5), (14): THE KERNEL ROUTE FOR b825. KERNEL_ACTS and 
   ((2)(dm)), its allowance the print list and the list of imports, the three new files of (3)(e) in Schema/Field23/ beside them, no other
   file added, modified or removed, Schema/Field23.lean not edited, its base v0.61 at 9644ae03 (tools/b825_prints.py, set in this commit);
   the tag v0.62 of (5) alone.
+v1.40.24, (R439)(2), (4), (5), (14): THE KERNEL ROUTE FOR b829. KERNEL_ACTS named no b829, so each kernel write of (4) was refused before
+  anything was read. (2): "It writes, builds and prints in SIDE-explicit-formula and in no other kernel, by the kernel route b785 ordered and
+  b825 used, its control planted before any kernel write". b829 opens SIDE-explicit-formula alone in KERNEL_ACTS and NOT in FF_ACTS: (2)
+  "main is not written at this act and no tag is cut at it", so the clone's main is not brought forward; SIDE-kernel, SIDE-lv-conservation,
+  SIDE-fano-darkness and SIDE-dirichlet-mod-24 stay closed for b829, and NOCOMMIT_ACTS names nothing for it. PUSHTO_ACTS, RDELETE_ACTS and
+  FORCED_DELETES name nothing for b829 ((14) "no kernel branch is removed, no push is forced"); no file is named for a conflicted merge. Its
+  control (tools/b829_repair_controls.py ROUTE) plants a sixth kernel's name and reads it refused, reads the three other kernels refused for
+  b829 and the fast-forward refused at the four, reads b785's to b825's openings unmoved, and reads the removal of push-b797-tier1 to
+  push-b825-field and the act's own push-b829-psi refused. THE CONTROL THAT REFUSES AN EDIT OF A FILE STANDING AT A TAG stands whole
+  ((2)(dy)), its allowance the print list and the list of imports, the four new files of (3)(e) in Schema/Field23/Psi/ beside them, no
+  other file added, modified or removed, Schema/Field23.lean and b825's three files of Schema/Field23/ not edited, its base v0.62 at
+  ec8ac850 (tools/b829_prints.py, set in this commit); no tag ((5)(iv)).
 
   python -X utf8 -u tools/standing/commit.py <relay|pp> <gate|lock|seal>
   python -X utf8 -u tools/standing/commit.py <relay|pp> branch push-<act>-<preroot|record|closing>
@@ -395,7 +407,8 @@ KERNEL_ACTS = {'b757': ('SIDE-explicit-formula', 'SIDE-dirichlet-mod-24'),   # #
                'b808': ('SIDE-explicit-formula',),   # ### v1.40.20, (R418)(2) "It writes, builds and prints in SIDE-explicit-formula and in no other kernel": the files of (4)(e) edited in place on the author's words [W1] and [W2], the new files beside them, the kernel's list of imports and its print list ((4)(e), (5)), the tag v0.60 of (5)
                'b810': ('SIDE-explicit-formula',),   # ### v1.40.21, (R420)(2) "It edits the workflow's file in SIDE-explicit-formula, dispatches builds of that kernel and of no other, and writes no Lean": the one file of (4)(d) on the act's branch and its merge by (4)(f); no tag
                'b813': ('SIDE-explicit-formula',),   # ### v1.40.22, (R423)(2) "It writes, builds and prints in SIDE-explicit-formula and in no other kernel": the five new files of (4) in Schema/ZQ/Criterion/, the kernel's print list and, where one is needed, its list of imports ((5), (14)), the tag v0.61 of (5)
-               'b825': ('SIDE-explicit-formula',)}   # ### v1.40.23, (R435)(2) "It writes, builds and prints in SIDE-explicit-formula and in no other kernel": the three new files of (4)(a) and (b) in Schema/Field23/, the kernel's print list and, where one is needed, its list of imports ((4)(d), (14)), the tag v0.62 of (5)
+               'b825': ('SIDE-explicit-formula',),   # ### v1.40.23, (R435)(2) "It writes, builds and prints in SIDE-explicit-formula and in no other kernel": the three new files of (4)(a) and (b) in Schema/Field23/, the kernel's print list and, where one is needed, its list of imports ((4)(d), (14)), the tag v0.62 of (5)
+               'b829': ('SIDE-explicit-formula',)}   # ### v1.40.24, (R439)(2) "It writes, builds and prints in SIDE-explicit-formula and in no other kernel": the new files of (4) in Schema/Field23/Psi/ on the branch of the build push-b829-psi cut from v0.62, the kernel's print list and, where one is needed, its list of imports ((4)(e), (14)); no tag and main not written ((2), (5)(iv)), so no row in FF_ACTS
 NAMED_CONFLICTS = {'b757': {'SIDE-explicit-formula': ('print_targets.txt',)},   # ### (R367)(4): "the one file this ruling names for (3)'s conflicted merge"
                    'b758': {'SIDE-explicit-formula': ('print_targets.txt',)}}   # ### v1.35.9, (R368)(5): "One file is named for a conflicted merge: print_targets.txt"
 # ### v1.36.0, (R368)(6)(i): `ff main`, a kernel's local main fast-forwarded to its remote's main, opened act by act by its own table and
