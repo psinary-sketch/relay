@@ -1,0 +1,45 @@
+b825 -- STEP ZERO, (R435)(3)(f): THE SEAT READS BEFORE IT WRITES, THE SEARCH OF MATHLIB AT THE KERNEL'S PIN FOR THE TWO DUPLICATION FORMULAS, AND WHICH ROUTE OF [T](5)(iv) IT TAKES FOR [T](2), AND WHY (2026-12-17T04:08Z)
+
+### Read in SIDE-explicit-formula at main 9644ae03 (v0.61 itself): Schema/Field23.lean whole (:1-:117); Schema/Instances.lean :1-:71 (zetaWeilConfig
+### :27, chiWeilConfig :53); GRHWeil.lean :1-:110 (parity :47, gammaBracket_chi, archTerm_chi, primeSum_chi :61); Schema/ZQ/Family.lean :1-:260
+### (control :55, famR :58, famBracket :127, famArch :131, FamExplicitFormula :135, famR_control_fun :176, famArch_control :192);
+### Schema/ZQ/MultLogDeriv.lean whole (:1-:358: lc :36, lc_eq, lc_le_one, cQ_eq_lc :195, rQ_half_not_multiplicative_of_lc :216,
+### mul_of_lc_coprime :249, lc_eq_zero_iff_mul :350); B321Identity.lean :1-:60 (primeSum :33, archTerm); Schema/EpsteinZQ.lean :50-:129
+### (primeTermQ :112); Chi/Statement.lean :51-:67 (gammaBracket_chi_of_even, gammaBracket_chi_of_not_even); Chi/Main.lean :1-:60 and
+### :297-:426 (the integrability of the character's Γ part and the summability of its prime lines); Chi/FullLine.lean :78
+### (integrable_mul_of_decay_log); Chi/VerticalLine.lean :27, :213 (logDeriv_comp_add_one, analyticAt_gammaFactor);
+### Zeta23/WeilEF/GammaRBracket.lean :1-:140 (logDeriv_Gammaℝ, its proof :69-:109); Zeta23/WeilEF/XiLogDeriv.lean :46
+### (differentiableAt_Gammaℝ). The Mathlib of the kernel's pin (de5ce8a9) searched in the kernel's .lake/packages/mathlib by name and
+### by statement. No Lean written before this bank.
+
+## WHAT THE READ FINDS
+  (1) THE DIGAMMA FUNCTION AT THE PIN HAS NO DUPLICATION FORMULA. Mathlib/Analysis/SpecialFunctions/Gamma/Digamma.lean states
+      digamma_def (digamma = logDeriv Gamma), digamma_zero, digamma_one, digamma_one_half, digamma_apply_add_one and meromorphic_digamma,
+      and no other identity: ROUTE A of [T](5)(iv) is NOT MET.
+  (2) THE GAMMA FUNCTION AT THE PIN HAS ITS DUPLICATION FORMULA, in two forms: Complex.Gamma_mul_Gamma_add_half (Gamma/Beta.lean :559),
+      Gamma s * Gamma (s + 1/2) = Gamma (2 s) * 2^(1 - 2 s) * √π, and Complex.Gammaℝ_mul_Gammaℝ_add_one (Gamma/Deligne.lean :122),
+      Gammaℝ s * Gammaℝ (s + 1) = Gammaℂ s, with Gammaℂ_def (:53) Gammaℂ s = 2 (2π)^(-s) Gamma s. The kernel holds logDeriv_Gammaℝ
+      (GammaRBracket.lean, re s > 0: logDeriv Gammaℝ s = -(log π)/2 + (1/2) ψ(s/2)), whose proof by logDeriv_mul, logDeriv_comp and the
+      derivative of a constant's power is the template for the logarithmic derivative of the two sides; Mathlib's logDeriv_mul,
+      logDeriv_comp, logDeriv_const_mul and Complex.Gamma_ne_zero_of_re_pos, Gammaℝ_ne_zero_of_re_pos stand at the pin.
+  (3) THE PARITY OF chi23: Mathlib's quadraticChar_neg_one (QuadraticChar/Basic.lean :258) gives the value at -1 as χ₄ of the field's
+      size, and χ₄_nat_three_mod_four gives -1 at 23; GRHWeil's gammaBracket_chi_of_not_even then gives the bracket
+      log(23/π) + Re ψ(3/4 + ir/2), as [T](5)(iii) says.
+  (4) THE TWO INTEGRALS: Chi/Main.lean :297-:389 proves the integrability of paperFT k against the logarithmic derivative of a Γ factor
+      on the critical line by integrable_mul_of_decay_log (Chi/FullLine.lean :78) with norm_Hfn_le, paperFT_eq_Hfn_half and
+      norm_logDeriv_gammaFactor_le; gammaFactor_bracket turns that integrand into the bracket at any character, the trivial character's
+      bracket (parity 0, conductor 1) being ζ's. [T](5)(v)'s lead is CHECKED: the sum is under one integral by integral_add on these.
+  (5) THE TWO SERIES: Chi/Main.lean :409-:426 and ParitySplit's prime-window pattern sum the prime lines over the finite support a
+      test function of compact support leaves; chi23 is real-valued and k even, so the character's two terms make 2 chi23(n) k(log n)
+      ([T](5)(vi) CHECKED in the reading; its compile is the group's).
+
+## THE ROUTE TAKEN FOR [T](2): ROUTE B, THE DIGAMMA DUPLICATION PROVED FROM THE GAMMA FUNCTION'S
+  The logarithmic derivative of Gamma_mul_Gamma_add_half at z with re z > 0 gives ψ(z) + ψ(z + 1/2) = 2 ψ(2z) - 2 log 2, the three
+  Gamma values at z, z + 1/2 and 2z nonzero and differentiable there; at z = 1/4 + ir/2 the real parts give the brackets' sum of [T](2)(i)
+  with -log π + log(23/π) - 2 log 2 = -2 log(2π/√23). It is written in a new file, Schema/Field23/Duplication.lean, and the
+  archimedean and prime sums with field23_rhs_fam in Schema/Field23/FamSide.lean; [T](1) in Schema/Field23/ClassChar.lean. The grade aimed
+  at is DERIVES, with membership of the test class as the hypothesis on k. ROUTE C (the formula a named premise) stands as the default of
+  (10) where route B does not compile inside the group's share of the hours. WHY NOT ROUTE A: (1). No file standing at v0.61 is edited by
+  the route ((14)); Field23.lean is imported and not edited.
+
+### ### **THE ROUTE READ: ROUTE B, THE DIGAMMA DUPLICATION FROM Complex.Gamma_mul_Gamma_add_half, FOR MATHLIB AT THE PIN STATES NONE FOR THE DIGAMMA FUNCTION ; THE TWO INTEGRALS BY CHI/MAIN'S PATTERN, THE TWO SERIES BY THEIR FINITE SUPPORT ; READ BEFORE ANY LEAN WRITTEN.**
