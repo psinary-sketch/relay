@@ -1,0 +1,218 @@
+b827 -- THE CARRY BY DIFF (tools/standing/carry.py): tools/b826_close.py -> tools/b827_close.py (2026-12-17T17:54:18Z)
+
+### the substitution alone (b826 -> b827, R436 -> R437); 563 lines, 77 changed
+### SHIFTED PAST WHAT EXISTS: :2 b827_close; :19 b827_close; :20 b827_close; :146 b827_close; :331 b827_close; :437 b827_close
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b826_close.py
+  +++ tools/b827_close.py
+  @@ -2,1 +2,1 @@
+  -"""tools/b826_close.py -- b826, (R436)(2): THE RECORD CLOSE, AND THE COUNT OF (10).
+  +"""tools/b827_close.py -- b827, (R437)(2): THE RECORD CLOSE, AND THE COUNT OF (10).
+  @@ -4,2 +4,2 @@
+  -b823's close (tools/b823_close.py) carried under this act's name by tools/standing/carry.py ((R436)(2)(dp), "the close"; bank
+  -data/b826_carry_close.txt) and set by scratch mk_close826.py (exact replacements, each count printed): b790's close (tools/b790_close.py)
+  +b823's close (tools/b823_close.py) carried under this act's name by tools/standing/carry.py ((R437)(2)(dp), "the close"; bank
+  +data/b827_carry_close.txt) and set by scratch mk_close826.py (exact replacements, each count printed): b790's close (tools/b790_close.py)
+  @@ -7,1 +7,1 @@
+  -b826's keys tool read for its identifiers alone (the planted control of the identifier scan). The scans() route is b823's unchanged.
+  +b827's keys tool read for its identifiers alone (the planted control of the identifier scan). The scans() route is b823's unchanged.
+  @@ -10,2 +10,2 @@
+  -groups C, M and V read from data/b826_editions.txt's foot; the reader's scan from data/b826_reader_scan.txt's foot; the check of (5)(d)
+  -from data/b826_rows.txt's foot (the six rows at v0.62); no search of (7) ((7) NOT USED); each gate's items from its read's line
+  +groups C, M and V read from data/b827_editions.txt's foot; the reader's scan from data/b827_reader_scan.txt's foot; the check of (5)(d)
+  +from data/b827_rows.txt's foot (the six rows at v0.62); no search of (7) ((7) NOT USED); each gate's items from its read's line
+  @@ -13,2 +13,2 @@
+  -and its answer, the entries on it read from data/b826_safe.txt's verdict lines; the three dated lines of ERRATA from
+  -data/b826_errata.json, no entry filed; the ledger line from its json bank; the repairs read from the step rows' subjects; the twenty
+  +and its answer, the entries on it read from data/b827_safe.txt's verdict lines; the three dated lines of ERRATA from
+  +data/b827_errata.json, no entry filed; the ledger line from its json bank; the repairs read from the step rows' subjects; the twenty
+  @@ -19,2 +19,2 @@
+  -  python -X utf8 -u tools/b826_close.py scans dry|bank
+  -  python -X utf8 -u tools/b826_close.py closing dry|write
+  +  python -X utf8 -u tools/b827_close.py scans dry|bank
+  +  python -X utf8 -u tools/b827_close.py closing dry|write
+  @@ -39,3 +39,3 @@
+  -import b826_worklist as K   # noqa: E402
+  -import b826_keys as KT      # noqa: E402  (its identifiers alone, for the planted control)
+  -import b826_gate as GT      # noqa: E402  (ORDER, EDITIONS, EARLIER, TITLES: the three papers and their editions)
+  +import b827_worklist as K   # noqa: E402
+  +import b827_keys as KT      # noqa: E402  (its identifiers alone, for the planted control)
+  +import b827_gate as GT      # noqa: E402  (ORDER, EDITIONS, EARLIER, TITLES: the three papers and their editions)
+  @@ -44,1 +44,1 @@
+  -ACT = 'b826'
+  +ACT = 'b827'
+  @@ -47,2 +47,2 @@
+  -CEILING_END = '2026-12-17T16:59:38Z'    # ### 3.09 h by (3)(b), the root's wait apart (data/b826_price.txt)
+  -LAST_GATE_BY, CLOSE_BY = '2026-12-17T15:54:14Z', '2026-12-17T16:12:14Z'   # ### data/b826_price.txt: hours 2.00 and 2.30
+  +CEILING_END = '2026-12-17T16:59:38Z'    # ### 3.09 h by (3)(b), the root's wait apart (data/b827_price.txt)
+  +LAST_GATE_BY, CLOSE_BY = '2026-12-17T15:54:14Z', '2026-12-17T16:12:14Z'   # ### data/b827_price.txt: hours 2.00 and 2.30
+  @@ -52,4 +52,4 @@
+  -SCANS = 'b826_close_scans'
+  -CLOSING = 'b826_closing.txt'
+  -HOOK_BANK = 'data/b826_hook_refusals.txt'
+  -GATED_AT = '2dd3b097'   # ### the gated repository's main at the act's start (b823's last entry; (R436)'s scope read)
+  +SCANS = 'b827_close_scans'
+  +CLOSING = 'b827_closing.txt'
+  +HOOK_BANK = 'data/b827_hook_refusals.txt'
+  +GATED_AT = '2dd3b097'   # ### the gated repository's main at the act's start (b823's last entry; (R437)'s scope read)
+  @@ -62,3 +62,3 @@
+  -RELAY_CAP = 'b826_relay_push-b826-preroot_push_out.txt'
+  -PP_CAP = 'b826_PLACE-papers_push-b826-preroot_push_out.txt'
+  -SAFE_CAP = 'b826_Leveled-Foundations-Safe_push-b826-safe_push_out.txt'
+  +RELAY_CAP = 'b827_relay_push-b827-preroot_push_out.txt'
+  +PP_CAP = 'b827_PLACE-papers_push-b827-preroot_push_out.txt'
+  +SAFE_CAP = 'b827_Leveled-Foundations-Safe_push-b827-safe_push_out.txt'
+  @@ -74,3 +74,3 @@
+  -    'Which Structure Confines the Zeros? v3.1.10 :9, :54, :143 and :147, sentences that tell the comparison with ζ as one thing changed ; its 2 log 6 resting on cQ_six, not named ; WS-M1`s "carried on the prime powers" classical and unmarked (data/b826_gate_read_WSC.txt)',
+  -    'The Alpöge Archive Beside Weil`s Criterion v1.6 :125, one thing changed ; :174, the table`s row ; :202, agreeing with Section 5 ; AL-M2`s bound verified on the page and read at no source (data/b826_gate_read_ALP.txt)',
+  -    'A Place to Stand v7.17 :962, :964, :966, :1006, :1542, :1554 and :2181, the removal test told as one thing changed ; :1006 "the two arithmetic sides" naming no second side ; PS-M1 citing lc_psiA_both_signs for values lc_psiA_values states ; the reference line :2220, DIFFERS, no key`s (data/b826_gate_read_APTS.txt)',
+  +    'Which Structure Confines the Zeros? v3.1.10 :9, :54, :143 and :147, sentences that tell the comparison with ζ as one thing changed ; its 2 log 6 resting on cQ_six, not named ; WS-M1`s "carried on the prime powers" classical and unmarked (data/b827_gate_read_WSC.txt)',
+  +    'The Alpöge Archive Beside Weil`s Criterion v1.6 :125, one thing changed ; :174, the table`s row ; :202, agreeing with Section 5 ; AL-M2`s bound verified on the page and read at no source (data/b827_gate_read_ALP.txt)',
+  +    'A Place to Stand v7.17 :962, :964, :966, :1006, :1542, :1554 and :2181, the removal test told as one thing changed ; :1006 "the two arithmetic sides" naming no second side ; PS-M1 citing lc_psiA_both_signs for values lc_psiA_values states ; the reference line :2220, DIFFERS, no key`s (data/b827_gate_read_APTS.txt)',
+  @@ -146,1 +146,1 @@
+  -    L = ['%s -- (R436)(2): THE FERRY SCAN AND THE IDENTIFIER SCAN OVER EVERY BANK THE ACT WRITES (%s; tools/b826_close.py scans)' % (ACT, C.utc()), '',
+  +    L = ['%s -- (R437)(2): THE FERRY SCAN AND THE IDENTIFIER SCAN OVER EVERY BANK THE ACT WRITES (%s; tools/b827_close.py scans)' % (ACT, C.utc()), '',
+  @@ -214,1 +214,1 @@
+  -        L = lines_of('b826_gate_read_%s.txt' % k)
+  +        L = lines_of('b827_gate_read_%s.txt' % k)
+  @@ -222,1 +222,1 @@
+  -    """{key: the stamp of the gate's check} from the first line of data/b826_gate_<key>.txt"""
+  +    """{key: the stamp of the gate's check} from the first line of data/b827_gate_<key>.txt"""
+  @@ -225,1 +225,1 @@
+  -        L = lines_of('b826_gate_%s.txt' % k)
+  +        L = lines_of('b827_gate_%s.txt' % k)
+  @@ -234,1 +234,1 @@
+  -    for l in lines_of('b826_safe.txt'):
+  +    for l in lines_of('b827_safe.txt'):
+  @@ -279,1 +279,1 @@
+  -    """the author's typed answer after the root's call was declined (data/b826_author_answers.txt, by `record answers`): (answer, its
+  +    """the author's typed answer after the root's call was declined (data/b827_author_answers.txt, by `record answers`): (answer, its
+  @@ -281,1 +281,1 @@
+  -    L = lines_of('b826_author_answers.txt')
+  +    L = lines_of('b827_author_answers.txt')
+  @@ -310,4 +310,4 @@
+  -    rh = C.foot('b826_remote_heads.txt')
+  -    ev = tagged(('b826_events.txt',), r'^    \((\d+)\) ')
+  -    df = tagged(('b826_defects.txt',), r'^    \(([a-z]+)\) ')
+  -    steps = C.jl('b826_steps.json')['rows']
+  +    rh = C.foot('b827_remote_heads.txt')
+  +    ev = tagged(('b827_events.txt',), r'^    \((\d+)\) ')
+  +    df = tagged(('b827_defects.txt',), r'^    \(([a-z]+)\) ')
+  +    steps = C.jl('b827_steps.json')['rows']
+  @@ -331,1 +331,1 @@
+  -    added = C.gout(RELAY, 'log', '--format=%ct %h', '--', 'tools/b826_close.py').split(NL)
+  +    added = C.gout(RELAY, 'log', '--format=%ct %h', '--', 'tools/b827_close.py').split(NL)
+  @@ -336,1 +336,1 @@
+  -    ej = json.load(io.open(os.path.join(D, 'b826_editions.json'), encoding='utf-8'))
+  +    ej = json.load(io.open(os.path.join(D, 'b827_editions.json'), encoding='utf-8'))
+  @@ -338,1 +338,1 @@
+  -    syn = [l for l in lines_of('b826_editions.txt') if l.strip().startswith('SYNTHETIC:')]
+  +    syn = [l for l in lines_of('b827_editions.txt') if l.strip().startswith('SYNTHETIC:')]
+  @@ -343,3 +343,3 @@
+  -    erj = json.load(io.open(os.path.join(D, 'b826_errata.json'), encoding='utf-8'))
+  -    llj = json.load(io.open(os.path.join(D, 'b826_ledgerlines.json'), encoding='utf-8'))
+  -    amend = json.load(io.open(os.path.join(D, 'b826_amendments.json'), encoding='utf-8'))
+  +    erj = json.load(io.open(os.path.join(D, 'b827_errata.json'), encoding='utf-8'))
+  +    llj = json.load(io.open(os.path.join(D, 'b827_ledgerlines.json'), encoding='utf-8'))
+  +    amend = json.load(io.open(os.path.join(D, 'b827_amendments.json'), encoding='utf-8'))
+  @@ -351,1 +351,1 @@
+  -    ed_foot = foot_with('b826_editions.txt', 'EDITIONS WRITTEN')
+  +    ed_foot = foot_with('b827_editions.txt', 'EDITIONS WRITTEN')
+  @@ -354,2 +354,2 @@
+  -    keys_foot = [l.strip() for l in lines_of('b826_editions.txt') if 'KEYS 41 IN 3 PAPERS' in l]
+  -    keys_foot = keys_foot[-1] if keys_foot else 'NO LINE WITH KEYS 41 IN data/b826_editions.txt'
+  +    keys_foot = [l.strip() for l in lines_of('b827_editions.txt') if 'KEYS 41 IN 3 PAPERS' in l]
+  +    keys_foot = keys_foot[-1] if keys_foot else 'NO LINE WITH KEYS 41 IN data/b827_editions.txt'
+  @@ -359,1 +359,1 @@
+  -    repin_foot = C.foot('b826_repin.txt')
+  +    repin_foot = C.foot('b827_repin.txt')
+  @@ -361,1 +361,1 @@
+  -    builder_foot = C.foot('b826_builder_check.txt')
+  +    builder_foot = C.foot('b827_builder_check.txt')
+  @@ -363,1 +363,1 @@
+  -    rs = foot_with('b826_reader_scan.txt', 'TABLE D HITS')
+  +    rs = foot_with('b827_reader_scan.txt', 'TABLE D HITS')
+  @@ -369,1 +369,1 @@
+  -    cells = foot_with('b826_rows.txt', 'READINGS')
+  +    cells = foot_with('b827_rows.txt', 'READINGS')
+  @@ -398,3 +398,3 @@
+  -         'data/b826_remote_heads.txt read in the post-push suite`s place ; no mirror built at this act'),
+  -        ('(R396)(2)(b)', 'THE LATER PUSHES', 'USED: push-b826-preroot in the relay and the papers, push-b826-safe in the gated clone (made by the entry tool), each moved forward, nothing deleted'),
+  -        ('(R396)(2)(c)', 'THE ARMS FOLLOW THE WORDS', 'USED at step zero: the worklist`s arms set to (R436)`s words, the W list banked from them ; amendment rows %d' % n_amend),
+  +         'data/b827_remote_heads.txt read in the post-push suite`s place ; no mirror built at this act'),
+  +        ('(R396)(2)(b)', 'THE LATER PUSHES', 'USED: push-b827-preroot in the relay and the papers, push-b827-safe in the gated clone (made by the entry tool), each moved forward, nothing deleted'),
+  +        ('(R396)(2)(c)', 'THE ARMS FOLLOW THE WORDS', 'USED at step zero: the worklist`s arms set to (R437)`s words, the W list banked from them ; amendment rows %d' % n_amend),
+  @@ -417,2 +417,2 @@
+  -            (re.search(r'CONTROLS (\d+ OF \d+)', C.foot('b826_ledgerlines.txt')) or re.search('(.*)', 'UNREAD')).group(1),
+  -            (re.search(r'CONTROLS (\d+ OF \d+)', C.foot('b826_errata.txt')) or re.search('(.*)', 'UNREAD')).group(1))),
+  +            (re.search(r'CONTROLS (\d+ OF \d+)', C.foot('b827_ledgerlines.txt')) or re.search('(.*)', 'UNREAD')).group(1),
+  +            (re.search(r'CONTROLS (\d+ OF \d+)', C.foot('b827_errata.txt')) or re.search('(.*)', 'UNREAD')).group(1))),
+  @@ -423,1 +423,1 @@
+  -        ('(R403)(2)(af)', 'EACH PART BANKED AND PUSHED BEFORE THE NEXT', 'USED: as (R436)(2)(dh) below'),
+  +        ('(R403)(2)(af)', 'EACH PART BANKED AND PUSHED BEFORE THE NEXT', 'USED: as (R437)(2)(dh) below'),
+  @@ -427,1 +427,1 @@
+  -        ('(R436)(2)(dp)', 'THE TOOLS OF b823', 'USED: the keys, registry, builder (check mode), re-pin, plan (tables D and E), gate, reference, entry, ERRATA, ledger-line, remote-heads and close tools under this act`s name, '
+  +        ('(R437)(2)(dp)', 'THE TOOLS OF b823', 'USED: the keys, registry, builder (check mode), re-pin, plan (tables D and E), gate, reference, entry, ERRATA, ledger-line, remote-heads and close tools under this act`s name, '
+  @@ -430,1 +430,1 @@
+  -        ('(R436)(2)(dq)', 'THE PARTS BY (2)(af)', 'USED: the editions at papers 34549357 and 596296d0, pushed at %s ; the four checks banked and pushed ; each gate read banked and pushed before the next ; '
+  +        ('(R437)(2)(dq)', 'THE PARTS BY (2)(af)', 'USED: the editions at papers 34549357 and 596296d0, pushed at %s ; the four checks banked and pushed ; each gate read banked and pushed before the next ; '
+  @@ -433,1 +433,1 @@
+  -        ('(R436)(2)(dr)', 'THE REPEATS RESTATED ; THE TURN NOT ENDED AT A RESTATEMENT ; THE ROOT BEFORE THE PAGE', 'USED in the restatement at step zero and after the summaries read, each followed in the same turn by the next write ; '
+  +        ('(R437)(2)(dr)', 'THE REPEATS RESTATED ; THE TURN NOT ENDED AT A RESTATEMENT ; THE ROOT BEFORE THE PAGE', 'USED in the restatement at step zero and after the summaries read, each followed in the same turn by the next write ; '
+  @@ -437,3 +437,3 @@
+  -    G = ['%s -- THE CLOSING PAGE, A RECORD CLOSE ((R436)(2), (R390)(2)), THE ONE CLOSING PAGE OF THE ACT (%s ; tools/b826_close.py closing)' % (ACT, now), '',
+  -         '### The ruling (R436), delivered as three files: the ruling with its ferry and its texts, 41,559 bytes, sha256 22cd2d41ae5ccf54 (data/b826_ferry.txt ; its texts '
+  -         'data/b826_texts.txt) ; the keys dated 2026-12-17, the act`s date, 44,797 bytes, 325587ea46d509d0 (data/b826_keys.txt) ; the dating of 2026-12-18 (6c59b8664fe1bd18) not banked.',
+  +    G = ['%s -- THE CLOSING PAGE, A RECORD CLOSE ((R437)(2), (R390)(2)), THE ONE CLOSING PAGE OF THE ACT (%s ; tools/b827_close.py closing)' % (ACT, now), '',
+  +         '### The ruling (R437), delivered as three files: the ruling with its ferry and its texts, 41,559 bytes, sha256 22cd2d41ae5ccf54 (data/b827_ferry.txt ; its texts '
+  +         'data/b827_texts.txt) ; the keys dated 2026-12-17, the act`s date, 44,797 bytes, 325587ea46d509d0 (data/b827_keys.txt) ; the dating of 2026-12-18 (6c59b8664fe1bd18) not banked.',
+  @@ -453,1 +453,1 @@
+  -         '## (1) b825 AT ITS WEIGHT AND THE CORRIGENDUM (data/b826_corrigendum.txt)', '  ' + C.foot('b826_corrigendum.txt'),
+  +         '## (1) b825 AT ITS WEIGHT AND THE CORRIGENDUM (data/b827_corrigendum.txt)', '  ' + C.foot('b827_corrigendum.txt'),
+  @@ -464,1 +464,1 @@
+  -          '  THE REGISTRY ROWS of (9)(c): ' + C.foot('b826_registry.txt') + ' (papers 596296d0)',
+  +          '  THE REGISTRY ROWS of (9)(c): ' + C.foot('b827_registry.txt') + ' (papers 596296d0)',
+  @@ -468,2 +468,2 @@
+  -          '  THE SIX ROWS SET BESIDE THE KERNEL AT v0.62, (5)(d), four readings each (data/b826_rows.txt): ' + cells,
+  -          '  THE GATES, EACH WITH ITS ITEMS (data/b826_gate_read_<key>.txt, the line THE ITEMS):']
+  +          '  THE SIX ROWS SET BESIDE THE KERNEL AT v0.62, (5)(d), four readings each (data/b827_rows.txt): ' + cells,
+  +          '  THE GATES, EACH WITH ITS ITEMS (data/b827_gate_read_<key>.txt, the line THE ITEMS):']
+  @@ -473,1 +473,1 @@
+  -                                                                         'UNREAD' if n is None else n, (' (data/b826_gate_read_%s.txt :%d)' % (k, ln)) if ln else ''))
+  +                                                                         'UNREAD' if n is None else n, (' (data/b827_gate_read_%s.txt :%d)' % (k, ln)) if ln else ''))
+  @@ -478,1 +478,1 @@
+  -          '  THE QUESTION OF (6)(e): PUT ONCE for the three after the three reads were banked, through the composer (data/b826_put_1.json) ; the answer "Enter each, items carried (Recommended)" ; entered on it: %s' % (' ; '.join(TITLES[k] for k in ORDER if k in en) or 'NONE'),
+  +          '  THE QUESTION OF (6)(e): PUT ONCE for the three after the three reads were banked, through the composer (data/b827_put_1.json) ; the answer "Enter each, items carried (Recommended)" ; entered on it: %s' % (' ; '.join(TITLES[k] for k in ORDER if k in en) or 'NONE'),
+  @@ -487,2 +487,2 @@
+  -          '  THE LEDGER LINE [L1]: ENTERED at OPEN_TRAILS %s, papers a78ba66c -- %s' % (', '.join(':%s' % r['ot_line'] for r in llj['rows']), C.foot('b826_ledgerlines.txt')),
+  -          '  THE DATED LINES OF ERRATA ((9)(b)), %d, papers a78ba66c -- %s' % (len(dated), C.foot('b826_errata.txt')),
+  +          '  THE LEDGER LINE [L1]: ENTERED at OPEN_TRAILS %s, papers a78ba66c -- %s' % (', '.join(':%s' % r['ot_line'] for r in llj['rows']), C.foot('b827_ledgerlines.txt')),
+  +          '  THE DATED LINES OF ERRATA ((9)(b)), %d, papers a78ba66c -- %s' % (len(dated), C.foot('b827_errata.txt')),
+  @@ -492,1 +492,1 @@
+  -          '  THE ENTRIES OF [W]: the seven delivered ([W1], [W2], [W3], [W4], [W7], [W5], [W6]) BANKED at data/b826_author_words.txt :3 to :9 by tools/standing/append.py at 13:53:50Z, before any clause '
+  +          '  THE ENTRIES OF [W]: the seven delivered ([W1], [W2], [W3], [W4], [W7], [W5], [W6]) BANKED at data/b827_author_words.txt :3 to :9 by tools/standing/append.py at 13:53:50Z, before any clause '
+  @@ -494,1 +494,1 @@
+  -          '  THE LIST OF (3)(d): data/b826_writes_after_lock.txt, banked at step zero ; at a record close it runs from the root commit',
+  +          '  THE LIST OF (3)(d): data/b827_writes_after_lock.txt, banked at step zero ; at a record close it runs from the root commit',
+  @@ -510,1 +510,1 @@
+  -          '  events %d (data/b826_events.txt) ; defects %d (data/b826_defects.txt), lettered %s ; each defect`s event in the events bank beside the step it met' % (
+  +          '  events %d (data/b827_events.txt) ; defects %d (data/b827_defects.txt), lettered %s ; each defect`s event in the events bank beside the step it met' % (
+  @@ -512,1 +512,1 @@
+  -          '  the misses: data/b826_misses.txt, none found at step zero, none after', '',
+  +          '  the misses: data/b827_misses.txt, none found at step zero, none after', '',
+  @@ -514,1 +514,1 @@
+  -          '  (N1) %s -- %d of 3 compositions equal to part 2`s digests, keys returned %d (data/b826_editions.txt)' % (
+  +          '  (N1) %s -- %d of 3 compositions equal to part 2`s digests, keys returned %d (data/b827_editions.txt)' % (
+  @@ -527,1 +527,1 @@
+  -    G += ['  the items, each by its line: %s' % (' ; '.join('%s, data/b826_gate_read_%s.txt :%d' % (TITLES[k], k, gi[k][1]) for k in with_items) or 'NONE')]
+  +    G += ['  the items, each by its line: %s' % (' ; '.join('%s, data/b827_gate_read_%s.txt :%d' % (TITLES[k], k, gi[k][1]) for k in with_items) or 'NONE')]
+  @@ -536,1 +536,1 @@
+  -          '### ### **b826 CLOSED AS A RECORD CLOSE: EDITIONS %d OF 3 BY 41 KEYS, AT PART 2`S DIGESTS ; RE-PIN SAME AT EVERY ROW ; CHECK (5)(b) REFUSED 0 ; '
+  +          '### ### **b827 CLOSED AS A RECORD CLOSE: EDITIONS %d OF 3 BY 41 KEYS, AT PART 2`S DIGESTS ; RE-PIN SAME AT EVERY ROW ; CHECK (5)(b) REFUSED 0 ; '
+
+### ### **CARRIED tools/b827_close.py ; LINES 563 ; CHANGED 77 ; SHIFTED 6 (WRITTEN BY --shifted) ; CITES OF AN ABSENT BANK 0**
