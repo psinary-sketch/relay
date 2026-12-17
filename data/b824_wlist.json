@@ -1,0 +1,71 @@
+{
+ "act": "b824",
+ "at": "2026-12-17T00:44:38Z",
+ "source": "kinds",
+ "patterns": [
+  "relay/data/b824_*",
+  "relay/tools/b824_*",
+  "relay/tools/acts/b824.py",
+  "relay/tools/standing/*",
+  "relay/data/act_current.json",
+  "relay/data/act_roots.txt",
+  "relay/data/b675_corrigenda.txt",
+  "relay/data/b825_rules.txt",
+  "relay/tools/mirror_prevbuild.json",
+  "relay/data/b823_*_push_out.txt",
+  "PLACE-papers/FINDINGS.md",
+  "PLACE-papers/OPEN_TRAILS.md",
+  "relay/data/b824_author_answers.txt",
+  "relay/data/b824_author_answers.json",
+  "relay/data/b824_answer_check.txt",
+  "relay/data/b824_author_words.txt",
+  "relay/data/b824_author_words_preseal.txt",
+  "relay/data/b824_address_scan_postlock.txt",
+  "relay/data/b824_address_scan_commits.txt",
+  "relay/data/b824_events_postseal.txt",
+  "relay/data/b823_steps.json",
+  "relay/data/b825_address_scan_commits.txt"
+ ],
+ "sources": {
+  "data/b824_ferry.txt": "b51b30b87d6ab53a756ddbbe62e43d30d5a57a0dfe09d2f01dfb173241e8470c",
+  "data/b824_amendments.json": "ABSENT",
+  "tools/b824_worklist.py#PP_EDITED": "6af5cb14afabce75b55c4a51a066b1731477b00dcf174f0797bff7305b0fad13",
+  "data/b824_face.txt": "ABSENT",
+  "tools/b824_face_blocks.txt": "ABSENT",
+  "tools/b824_worklist.py#W_WORDS": "3fd937cb10077e0cb2dff5cbd825cbaed575effee6f200c96ec5c09853c557dc"
+ },
+ "word_rows": [
+  {
+   "pattern": "relay/data/b823_steps.json",
+   "clause": "(R434)(1): b823`s step rows for fb01823e and 20afb4af, the commit of its leftovers under its closing phase and its step row, riding with the opening row"
+  },
+  {
+   "pattern": "relay/data/b824_address_scan_commits.txt",
+   "clause": "(R434)(1): data/b824_address_scan_commits.txt, begun by b823`s closing route (the one-call tool`s scan after b823`s closing commit) and by the commits of b823`s leftovers, appended by this act`s commits"
+  },
+  {
+   "pattern": "relay/data/b825_address_scan_commits.txt",
+   "clause": "(R434)(2): the next act`s address-scan bank, begun by this act`s closing route (the one-call tool`s scan after the closing commit, b764 [K19])"
+  },
+  {
+   "pattern": "relay/tools/acts/b824.py",
+   "clause": "(R434)(2): tools/acts/b824.py, the act`s module, written from (R434)`s block by tools/standing/actfile.py new, G-ACTROOT-BANKED`s list naming this act`s own banks and no bank not yet written"
+  },
+  {
+   "pattern": "relay/data/act_current.json",
+   "clause": "(R434)(3): data/act_current.json, from which the standing tools read the act"
+  },
+  {
+   "pattern": "relay/data/b675_corrigenda.txt",
+   "clause": "(R434)(1): the corrigenda bank, one row for b823 appended (shared, additive)"
+  },
+  {
+   "pattern": "PLACE-papers/OPEN_TRAILS.md",
+   "clause": "(R434)(9): the ledger line [L1]; appended, no dated line rewritten"
+  },
+  {
+   "pattern": "PLACE-papers/FINDINGS.md",
+   "clause": "(R434)(2): the record close`s lines, appended where written, no dated line rewritten"
+  }
+ ]
+}
