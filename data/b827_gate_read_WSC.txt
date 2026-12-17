@@ -1,0 +1,75 @@
+b827 -- (R437)(6)(a), (b): THE SEAT'S READ OF THE GATE OF WHICH STRUCTURE CONFINES THE ZEROS? v3.1.11 (day1/Which_Structure_Confines_v3_1_11.md, 45,932 bytes, sha256 e34ea09220231f15, the papers' 38e2a992), IN THE PLACE OF v3.1.10 INSIDE (2026-12-17)
+
+### the builder bank: relay data/b827_builder_check.txt (THE THREE EDITIONS REFUSED 0); the refcompare bank: relay data/b827_refcompare.txt (tools/b827_refcompare.py
+### write, 17:08:11Z); the gate bank: relay data/b827_gate_WSC.txt (tools/b827_gate.py check WSC --bank, 17:08:35Z, the tool at relay f9ee8fc2, its
+### controls 22 of 22 before it); the sweep bank: relay data/b827_sweep_WSC.txt. The first gate of component 2, against the papers inside at the
+### gated clone's 4e86408c, v3.1.10 set apart by its file name. BEGUN AT 17:08:35Z, BEFORE THE HOUR OF THE LAST GATE (18:27:52Z).
+### HOW READ: the keys WS-R1 to WS-R4 and WS-V1 (relay data/b827_keys.txt :18 to :36); the edition by the Read tool at :1 to :10 (the head and the
+### opening paragraph), :52 to :55 (The result), :84 to :106 (The Figure and the Mechanism, its list and the paragraph after it); the sentences of
+### WS-R1 and WS-R2 beside their row and name through relay data/b827_sentences.txt (SAME at each reading); SIDE-explicit-formula at v0.62 by git
+### grep for `cQ_six`; each place in the papers that names *Which Structure Confines the Zeros?*, by the Grep tool over the papers' tree. The
+### gate's mask took 0 lines in either bank.
+
+## (a) STANDARD: DOES NOT HOLD BY THE SCAN -- canon XXIV's order HOLDS (Correspondence :155, ERRATA :220, Glossary :235, References :249); the
+##     contribution statement at :251 NOT LAST, and one back-matter heading in other words (:220), each as at v3.1.10 and v3.1.9; no key touches
+##     either. NOT AN ITEM.
+## (b) STATEMENTS: HOLDS -- rows 17, refused 0, as at v3.1.10; no key of this act touches a row. NOT AN ITEM.
+## (c) SOURCES: refcompare ROWS 21, NOT IN THE MAP 21; no key touches a reference line. NOT AN ITEM.
+## (d) THE SUMMARY: VACUOUS, the edition holds no line opening "**Summary"; its opening paragraph (:9) is read under (6)(b) below.
+## (e) MUTUAL LIGHT: banked; it decides nothing. NO ITEM.
+
+## THE READ BY HAND OF (6)(b): EACH SENTENCE THE KEYS WROTE
+##   WS-R1, :9, the opening paragraph: "At the field of this function the comparison holds everything but the prime weights fixed: the arithmetic
+##     side at ℚ(√−23), ζ's summed with that of the quadratic character modulo 23, has this function's pole term and this function's archimedean
+##     term, and it differs from this function's arithmetic side in the prime term alone (`field23_minus_control`, at `v0.62`)."
+##     - AGAINST THE STATEMENT: `field23_minus_control` (FamSide.lean :242): the field's side less the control's (its pole term, its prime term,
+##       its archimedean term) is the difference of the two prime terms (data/b827_sentences.txt, WS-R1, SAME). HELD.
+##     - GRAMMAR AND ANTECEDENT: "this function" is the paragraph's own name for the Epstein function of the principal form ("which this function
+##       shares with ξ", "at this one function", earlier in :9). b826's item 1 (the control without its antecedent) is answered. NOT AN ITEM.
+##     - ζ_K OR L(s, ψ): the sentence names neither. NOT AN ITEM.
+##   WS-R2, :54, The result: "The comparison in which the prime weights alone change is made inside that field, between the Epstein function and
+##     the field's Dedekind zeta function, and at discriminant −23 it is compiled for the arithmetic side that classically is that zeta function's
+##     (below, under The figure)."
+##     - WHAT IS COMPILED AND WHAT IS CLASSICAL: the compiled comparison is said of the arithmetic side the kernel holds, and its being the
+##       Dedekind zeta function's is said as classical in the same sentence, as row E16's grade has it (:176). b826's item 2 is answered. HELD.
+##     - GRAMMAR AND ANTECEDENT: "that zeta function's" has "the field's Dedekind zeta function" in the same sentence. NOT AN ITEM.
+##     - THE PLACE IT POINTS TO: "below, under The figure": the subsection The figure, :86 to :88, below :54; :88 states the compiled identity
+##       and that the sum's identification with ζ_K is classical and not stated in Lean. AGREES. NOT AN ITEM.
+##   WS-R3, :103, line six of What is compiled at Q0: "... where Q0's sequence is not multiplicative and its coefficient at 6 is 2 log 6
+##     (`psiA_mul_where_control_not`, `cQ_six`)."
+##     - AGAINST THE STATEMENT: `cQ_six : cQ 6 = 2 * Real.log 6` (Schema/ZQ/Mechanism/CoeffSign.lean :247 at v0.62, by git grep); the line's
+##       value now stands beside the name that states it. :96 gives "the last line at `v0.62`", and `cQ_six` stands at v0.62. HELD. NOT AN ITEM.
+##   WS-R4, :105, the paragraph after the list: "L(s, ψ) has multiplicative coefficients and not the sign: the coefficients of its logarithmic
+##     derivative are carried on the prime powers, classically, and take both signs, in Lean at 2 and 8."
+##     - "carried on the prime powers, classically": now marked classical in its own sentence, as b826's read asked beside its items. HELD.
+##     - "and take both signs, in Lean at 2 and 8": the subject is the coefficients of L(s, ψ)'s logarithmic derivative, and the sentence says
+##       that their two signs are in Lean at 2 and 8. What Lean holds at 2 and 8 is the sign of the logarithmic derivative of the sequence
+##       (r₀(n) − r₁(n))/2 (`lc_psiA_both_signs`, ClassChar.lean :203); that this sequence is L(s, ψ)'s coefficient sequence is classical and not
+##       stated in Lean (row E17's grade, :177: "the sequence is not identified with the coefficients of L(s, ψ) in Lean"; line six, :103,
+##       "which classically is the coefficient sequence of L(s, ψ)"). The word "classically" in the sentence qualifies the support on the prime
+##       powers and not the identification. Read alone, the sentence gives as in Lean a statement about L(s, ψ), which says more than its row.
+##       ITEM 1.
+##     - The needle of (5)(d) part (2), a "classical" in the same sentence as the name, would pass this sentence; (5)(d) read the eleven keys
+##       that take an item and not this one, and the hand read finds what the needle cannot.
+##   WS-V1, :5, "v3.1.11, 2026-12-17". NOT AN ITEM.
+##   A SENTENCE THAT SAYS WHERE THE HYPOTHESIS STANDS: none written by a key. NOT AN ITEM.
+##   A SENTENCE THAT SAYS THE CRITERION IS COMPILED AT L(s, ψ), THAT POSITIVITY HOLDS OR FAILS AT THE FIELD, OR THAT A ZERO OF ζ_K OR L(s, ψ) IS
+##     LOCATED OR SHUT OUT: none; :105 keeps "No zero off the line is known for ζ_K or for L(s, ψ), and “none known” is not “none”". NOT AN ITEM.
+
+## THE READ BY HAND OF (6)(b): EACH PLACE THAT POINTS TO A SENTENCE OR SECTION A KEY CHANGED
+##   IN THIS PAPER: :54 points to The figure (:86 to :88); :96 to "the last line" (:103), whose names stand at v0.62; :105 to lines four and six
+##     (:101, :103). Each agrees with the sentence it points to. NOT AN ITEM.
+##   IN THE OTHER PAPERS, *Which Structure Confines the Zeros?* by name, at their current editions (the Grep tool): A Place to Stand v7.18, The
+##     Alpöge Archive v1.7, The Pair {2, 3} v1.7, The Control at Discriminant −23 v1.14, Weil Positivity v3.10, Spectral Inertness v3.6,
+##     Exhaustive Enumeration v3.7. Each of this act's keys adds words inside a sentence and removes no statement, section or row that a place
+##     could send its reader to; b826's read of the same places found none naming a section a key changed. NOT AN ITEM.
+
+## BESIDE THE ITEMS, FOR THE NAVIGATOR, NO ITEM
+##   :9 and :54 keep the sentences no key wrote that tell the comparison with ζ as one thing changed ("differ in one structure"; "One ingredient
+##     removed. Outcome changed."), as b826's read printed them.
+
+## THE ITEMS: 1 -- in Which Structure Confines the Zeros? v3.1.11: (1) :105, WS-R4, "take both signs, in Lean at 2 and 8" said of the
+##   coefficients of L(s, ψ)'s logarithmic derivative, where Lean holds the sign for the sequence whose identification with L(s, ψ)'s is
+##   classical (:103, :177).
+
+### ### **THE GATE OF WHICH STRUCTURE CONFINES THE ZEROS? v3.1.11: (a) DOES NOT HOLD BY THE SCAN, READ AS AT v3.1.10 ; (b) ROWS 17, REFUSED 0 ; (c) REFCOMPARE 21 NOT IN THE MAP, NO KEY TOUCHES A REFERENCE ; (d) VACUOUS ; THE READ BY HAND OF THE FIVE KEYS' SENTENCES AND OF EACH PLACE POINTING TO THEM: WS-R1, WS-R2, WS-R3 AND WS-V1 HELD, b826'S TWO ITEMS ANSWERED ; WS-R4 GIVES THE SIGN OF L(s, ψ)'S COEFFICIENTS AS IN LEAN ; NO PLACE SENDS ITS READER HERE FOR WHAT IT NO LONGER HOLDS ; ITEMS 1 ; FOR THE QUESTION OF (6)(e).**
