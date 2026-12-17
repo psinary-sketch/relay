@@ -1,0 +1,227 @@
+b826 -- (R436)(5)(d): THE SIX ROWS SET BESIDE THE KERNEL AT v0.62, by scratch rows826.py (2026-12-17T14:30:37Z), one bank
+
+### the editions at the papers` HEAD 596296d0; SIDE-explicit-formula at the tag v0.62, commit ec8ac850, read from the kernel`s clone (git show, no
+### fetch). Each row`s Claim cell; each declaration it names, whole with its docstring, at the file and line the row gives; four
+### readings, SAME or DIFFERS, each with the needles it read. A DIFFERS stops no paper: printed with both runs of words, an item of that
+### paper`s gate by (6)(b). No zero`s value stands in any row or statement read here; nothing computed.
+
+## THE DEFINITIONS THE READINGS REST ON, at v0.62
+  SIDEExplicitFormula/Schema/Field23/FamSide.lean :183
+    def c23 (n : ℕ) : ℝ := ArithmeticFunction.vonMangoldt n * (1 + ((quadraticChar (ZMod 23) (n : ZMod 23) : ℤ) : ℝ))
+  SIDEExplicitFormula/Schema/Field23/ClassChar.lean :40
+    def psiA (n : ℕ) : ℝ := ((famR ZQFamily.control n : ℝ) - (famR formTwoOneThree n : ℝ)) / 2
+  SIDEExplicitFormula/Schema/Field23.lean :67
+    def field23Config : WeilConfig :=
+      Product.sum zetaWeilConfig (chiWeilConfig chi23 chi23_isPrimitive chi23_ne_one)
+
+## THE PLANTED CONTROLS, BEFORE THE ROWS, THROUGH THE SAME FUNCTIONS
+  AS WANTED     | (1) field23_rhs_fam stated at :234, declared at :233
+  AS WANTED     | (1) the right line with the tag cell v0.61
+  AS WANTED     | (1) field23_rhs_fam at :233 with v0.62 (SAME wanted)
+  AS WANTED     | (2) a hypothesis added beside membership of the class
+  AS WANTED     | (2) a hypothesis on a statement of the coefficients
+  AS WANTED     | (3) the prime term`s sign turned in the claim
+  AS WANTED     | (3) the statement`s weights another sequence
+  AS WANTED     | (3) the value at 4 changed in the claim
+  AS WANTED     | (3) the claim and statements as they stand (SAME wanted)
+  AS WANTED     | (4) a grade cell that identifies the configuration as compiled
+  AS WANTED     | (4) a grade cell that identifies the sequence
+  ### **THE PLANTED CONTROLS 11 OF 11 AS WANTED**
+
+## E16 | day1/Which_Structure_Confines_v3_1_10.md :176 | THE ARITHMETIC SIDE
+  THE CLAIM CELL: For every test function of classK, the arithmetic side at the field ℚ(√−23), ζ's summed with that of the quadratic character modulo 23, is the pole term, minus the prime term with weights Λ(n)(1 + χ(n)), plus the archimedean term of Q0; so it differs from the arithmetic side of Q0 in the prime term alone. The field's weights are nonnegative at every n, and Q0's weight at 48 is negative
+  THE DECLARATION CELL: `SIDEExplicitFormula.Schema.Field23.field23_rhs_fam`; `SIDEExplicitFormula.Schema.Field23.field23_minus_control`; `SIDEExplicitFormula.Schema.Field23.field23_one_sign_fam`
+  THE KERNEL AND TAG CELL: SIDE-explicit-formula `v0.62` ; THE FILE CELL: SIDEExplicitFormula/Schema/Field23/FamSide.lean :233, :242, :249
+  THE GRADE CELL: DERIVES for the field's configuration as the kernel defines it, ζ's summed with the character's; that this is the configuration of the Dedekind zeta function is not stated in Lean
+  THE CELL BESIDE IT: derived; an identity between two arithmetic sides, which decides no inequality and locates no zero
+  -- field23_rhs_fam, whole at v0.62, SIDEExplicitFormula/Schema/Field23/FamSide.lean :233:
+      /-- **[T](2) THE FIELD'S ARITHMETIC SIDE IN THE FAMILY'S FORM**: for every `k` of the test class,
+      `field23Config.rhs k = poleTerm k − primeTermQ c23 k + famArch control k`: the control's pole term and archimedean term, the field's
+      prime weights. -/
+      theorem field23_rhs_fam {k : ℝ → ℂ} (hk : classK k) :
+          field23Config.rhs k = poleTerm k - primeTermQ c23 k + ZQFamily.famArch ZQFamily.control k := by
+        have hz : zetaWeilConfig.rhs k = poleTerm k - primeSum k + archTerm k := rfl
+        have hc : (chiWeilConfig chi23 chi23_isPrimitive chi23_ne_one).rhs k = archTerm_chi chi23 k - primeSum_chi chi23 k := rfl
+        rw [field23_rhs, hz, hc, ← arch_sum_23 hk.2.1 hk.2.2.1, ← prime_sum_23 hk]
+        ring
+  -- field23_minus_control, whole at v0.62, SIDEExplicitFormula/Schema/Field23/FamSide.lean :242:
+      /-- **[T](2), ITS COROLLARY**: the field's arithmetic side less the control's, as [T](0) writes it, is the difference of the prime terms
+      alone: `primeTermQ (famC control) k − primeTermQ c23 k`. -/
+      theorem field23_minus_control {k : ℝ → ℂ} (hk : classK k) :
+          field23Config.rhs k - (poleTerm k - primeTermQ (ZQFamily.famC ZQFamily.control) k + ZQFamily.famArch ZQFamily.control k)
+            = primeTermQ (ZQFamily.famC ZQFamily.control) k - primeTermQ c23 k := by
+        rw [field23_rhs_fam hk]
+        ring
+  -- field23_one_sign_fam, whole at v0.62, SIDEExplicitFormula/Schema/Field23/FamSide.lean :249:
+      /-- **[T](2), THE ONE SIGN IN THE FAMILY'S VOCABULARY**: `c23 n ≥ 0` at every `n`, and `famC control 48 < 0`. -/
+      theorem field23_one_sign_fam : (∀ n : ℕ, 0 ≤ c23 n) ∧ ZQFamily.famC ZQFamily.control 48 < 0 := by
+        refine ⟨c23_nonneg, ?_⟩
+        rw [ZQFamily.famC_control]
+        exact Window.cQ_least_negative.1
+  (1) EACH NAME AT ITS FILE AND LINE: SAME -- field23_rhs_fam at :233 FOUND; field23_minus_control at :242 FOUND; field23_one_sign_fam at :249 FOUND ; the tag cell names v0.62 True
+  (2) THE HYPOTHESIS: SAME -- field23_rhs_fam: binders "{k : ℝ → ℂ} (hk : classK k)" AS (5)(d) READS ; field23_minus_control: binders "{k : ℝ → ℂ} (hk : classK k)" AS (5)(d) READS ; field23_one_sign_fam: binders "NONE" AS (5)(d) READS
+  (3) THE CLAIM AGAINST THE STATEMENT: SAME -- in the statement: "field23Config.rhs k = poleTerm k - primeTermQ c23 k + ZQFamily.famArch ZQFamily.control k" FOUND ; "field23Config.rhs k - (poleTerm k - primeTermQ (ZQFamily.famC ZQFamily.control) k + ZQFamily.famArch ZQFamily.control k)" FOUND ; "= primeTermQ (ZQFamily.famC ZQFamily.control) k - primeTermQ c23 k" FOUND ; in the claim: "the pole term, minus the prime term with weights Λ(n)(1 + χ(n)), plus the" FOUND ; "archimedean term" FOUND ; "in the prime term alone" FOUND ; "ζ's summed with that of the quadratic character" FOUND ; the definitions: c23 := Λ(n)(1 + χ(n)) at v0.62 AS READ ; field23Config := ζ`s configuration summed with χ`s AS READ
+  (4) THE GRADE CELL: SAME -- the identification named as not in Lean True ; asserted as compiled: NONE
+
+## E17 | day1/Which_Structure_Confines_v3_1_10.md :177 | THE COEFFICIENTS
+  THE CLAIM CELL: With r₀ and r₁ the representation numbers of Q0 and of 2x² + xy + 3y², the sequence (r₀(n) − r₁(n))/2 is 1, −1, −1, 0, 1, 1 at n = 1, 2, 3, 4, 6, 8; the coefficients of its logarithmic derivative are −log 2, −log 3, −log 2, 2 log 2 at 2, 3, 4, 8, and 0 at 6; it is multiplicative at the pair 2, 3, where Q0's sequence is not
+  THE DECLARATION CELL: `SIDEExplicitFormula.Schema.Field23.psiA_values`; `SIDEExplicitFormula.Schema.Field23.lc_psiA_values`; `SIDEExplicitFormula.Schema.Field23.lc_psiA_both_signs`; `SIDEExplicitFormula.Schema.Field23.psiA_mul_where_control_not`
+  THE KERNEL AND TAG CELL: SIDE-explicit-formula `v0.62` ; THE FILE CELL: SIDEExplicitFormula/Schema/Field23/ClassChar.lean :159, :198, :203, :221
+  THE GRADE CELL: DERIVES as statements about the sequence at the indices named; the sequence is not identified with the coefficients of L(s, ψ) in Lean
+  THE CELL BESIDE IT: derived; that the sequence is L(s, ψ)'s, and so multiplicative at every coprime pair, is classical
+  -- psiA_values, whole at v0.62, SIDEExplicitFormula/Schema/Field23/ClassChar.lean :159:
+      /-- **[T](1)(a), THE VALUES IN ONE STATEMENT.** -/
+      theorem psiA_values :
+          psiA 1 = 1 ∧ psiA 2 = -1 ∧ psiA 3 = -1 ∧ psiA 4 = 0 ∧ psiA 6 = 1 ∧ psiA 8 = 1 :=
+        ⟨psiA_one, psiA_two, psiA_three, psiA_four, psiA_six, psiA_eight⟩
+  -- lc_psiA_values, whole at v0.62, SIDEExplicitFormula/Schema/Field23/ClassChar.lean :198:
+      /-- **[T](1)(b), THE PRIME SIDE'S VALUES IN ONE STATEMENT.** -/
+      theorem lc_psiA_values :
+          lc psiA 2 = -Real.log 2 ∧ lc psiA 3 = -Real.log 3 ∧ lc psiA 4 = -Real.log 2 ∧ lc psiA 8 = 2 * Real.log 2 :=
+        ⟨lc_psiA_two, lc_psiA_three, lc_psiA_four, lc_psiA_eight⟩
+  -- lc_psiA_both_signs, whole at v0.62, SIDEExplicitFormula/Schema/Field23/ClassChar.lean :203:
+      /-- **[T](1)(b), BOTH SIGNS**: `lc psiA 2 < 0 < lc psiA 8`. -/
+      theorem lc_psiA_both_signs : lc psiA 2 < 0 ∧ 0 < lc psiA 8 := by
+        have h2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
+        rw [lc_psiA_two, lc_psiA_eight]
+        constructor <;> linarith
+  -- psiA_mul_where_control_not, whole at v0.62, SIDEExplicitFormula/Schema/Field23/ClassChar.lean :221:
+      /-- **[T](1)(c), MULTIPLICATIVE WHERE THE CONTROL IS NOT**, in one statement beside the kernel's own: `psiA 6 = psiA 2 · psiA 3` and
+      `lc psiA 6 = 0`, while `rQ 6/2 ≠ (rQ 2/2)·(rQ 3/2)` (`rQ_six_ne`) and `cQ 6 ≠ 0` (`cQ_six`). -/
+      theorem psiA_mul_where_control_not :
+          (psiA 6 = psiA 2 * psiA 3 ∧ lc psiA 6 = 0) ∧
+            ((rQ 6 : ℝ) / 2 ≠ ((rQ 2 : ℝ) / 2) * ((rQ 3 : ℝ) / 2) ∧ cQ 6 ≠ 0) :=
+        ⟨⟨psiA_six_mul, lc_psiA_six⟩, ⟨rQ_six_ne, cQ_six_ne_zero⟩⟩
+  (1) EACH NAME AT ITS FILE AND LINE: SAME -- psiA_values at :159 FOUND; lc_psiA_values at :198 FOUND; lc_psiA_both_signs at :203 FOUND; psiA_mul_where_control_not at :221 FOUND ; the tag cell names v0.62 True
+  (2) THE HYPOTHESIS: SAME -- psiA_values: binders "NONE" AS (5)(d) READS ; lc_psiA_values: binders "NONE" AS (5)(d) READS ; lc_psiA_both_signs: binders "NONE" AS (5)(d) READS ; psiA_mul_where_control_not: binders "NONE" AS (5)(d) READS
+  (3) THE CLAIM AGAINST THE STATEMENT: SAME -- in the statement: "psiA 1 = 1 ∧ psiA 2 = -1 ∧ psiA 3 = -1 ∧ psiA 4 = 0 ∧ psiA 6 = 1 ∧ psiA 8 = 1" FOUND ; "lc psiA 2 = -Real.log 2 ∧ lc psiA 3 = -Real.log 3 ∧ lc psiA 4 = -Real.log 2 ∧ lc psiA 8 = 2 * Real.log 2" FOUND ; "lc psiA 2 < 0 ∧ 0 < lc psiA 8" FOUND ; "(psiA 6 = psiA 2 * psiA 3 ∧ lc psiA 6 = 0)" FOUND ; "((rQ 6 : ℝ) / 2 ≠ ((rQ 2 : ℝ) / 2) * ((rQ 3 : ℝ) / 2) ∧ cQ 6 ≠ 0)" FOUND ; in the claim: "is 1, −1, −1, 0, 1, 1 at n = 1, 2, 3, 4, 6, 8" FOUND ; "are −log 2, −log 3, −log 2, 2 log 2 at 2, 3, 4, 8, and 0 at 6" FOUND ; "multiplicative at the pair 2, 3, where" FOUND ; "the two forms named, the control`s and 2x² + xy + 3y²" FOUND ; the definitions: psiA := (r_control − r_(2,1,3))/2 at v0.62 AS READ
+  (4) THE GRADE CELL: SAME -- the identification named as not in Lean and as classical True ; asserted as compiled: NONE
+
+## T33 | phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_6.md :305 | THE ARITHMETIC SIDE
+  THE CLAIM CELL: For every test function of classK, the arithmetic side at the field ℚ(√−23), ζ's summed with that of the quadratic character χ modulo 23, is the pole term, minus the prime term with weights Λ(n)(1 + χ(n)), plus the control's archimedean term; so it differs from the control's arithmetic side in the prime term alone
+  THE DECLARATION CELL: `Schema.Field23.field23_rhs_fam`; `Schema.Field23.field23_minus_control`
+  THE KERNEL AND TAG CELL: SIDE-explicit-formula v0.62 ; THE FILE CELL: Schema/Field23/FamSide.lean :233, :242
+  THE GRADE CELL: DERIVES for the field's configuration as the kernel defines it; that it is the Dedekind zeta function's is not stated in Lean
+  THE CELL BESIDE IT: derived; an identity between two arithmetic sides, which decides no inequality and locates no zero
+  -- field23_rhs_fam, whole at v0.62, SIDEExplicitFormula/Schema/Field23/FamSide.lean :233:
+      /-- **[T](2) THE FIELD'S ARITHMETIC SIDE IN THE FAMILY'S FORM**: for every `k` of the test class,
+      `field23Config.rhs k = poleTerm k − primeTermQ c23 k + famArch control k`: the control's pole term and archimedean term, the field's
+      prime weights. -/
+      theorem field23_rhs_fam {k : ℝ → ℂ} (hk : classK k) :
+          field23Config.rhs k = poleTerm k - primeTermQ c23 k + ZQFamily.famArch ZQFamily.control k := by
+        have hz : zetaWeilConfig.rhs k = poleTerm k - primeSum k + archTerm k := rfl
+        have hc : (chiWeilConfig chi23 chi23_isPrimitive chi23_ne_one).rhs k = archTerm_chi chi23 k - primeSum_chi chi23 k := rfl
+        rw [field23_rhs, hz, hc, ← arch_sum_23 hk.2.1 hk.2.2.1, ← prime_sum_23 hk]
+        ring
+  -- field23_minus_control, whole at v0.62, SIDEExplicitFormula/Schema/Field23/FamSide.lean :242:
+      /-- **[T](2), ITS COROLLARY**: the field's arithmetic side less the control's, as [T](0) writes it, is the difference of the prime terms
+      alone: `primeTermQ (famC control) k − primeTermQ c23 k`. -/
+      theorem field23_minus_control {k : ℝ → ℂ} (hk : classK k) :
+          field23Config.rhs k - (poleTerm k - primeTermQ (ZQFamily.famC ZQFamily.control) k + ZQFamily.famArch ZQFamily.control k)
+            = primeTermQ (ZQFamily.famC ZQFamily.control) k - primeTermQ c23 k := by
+        rw [field23_rhs_fam hk]
+        ring
+  (1) EACH NAME AT ITS FILE AND LINE: SAME -- field23_rhs_fam at :233 FOUND; field23_minus_control at :242 FOUND ; the tag cell names v0.62 True
+  (2) THE HYPOTHESIS: SAME -- field23_rhs_fam: binders "{k : ℝ → ℂ} (hk : classK k)" AS (5)(d) READS ; field23_minus_control: binders "{k : ℝ → ℂ} (hk : classK k)" AS (5)(d) READS
+  (3) THE CLAIM AGAINST THE STATEMENT: SAME -- in the statement: "field23Config.rhs k = poleTerm k - primeTermQ c23 k + ZQFamily.famArch ZQFamily.control k" FOUND ; "field23Config.rhs k - (poleTerm k - primeTermQ (ZQFamily.famC ZQFamily.control) k + ZQFamily.famArch ZQFamily.control k)" FOUND ; "= primeTermQ (ZQFamily.famC ZQFamily.control) k - primeTermQ c23 k" FOUND ; in the claim: "the pole term, minus the prime term with weights Λ(n)(1 + χ(n)), plus the" FOUND ; "archimedean term" FOUND ; "in the prime term alone" FOUND ; "ζ's summed with that of the quadratic character" FOUND ; the definitions: c23 := Λ(n)(1 + χ(n)) at v0.62 AS READ ; field23Config := ζ`s configuration summed with χ`s AS READ
+  (4) THE GRADE CELL: SAME -- the identification named as not in Lean True ; asserted as compiled: NONE
+
+## T34 | phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_6.md :306 | THE COEFFICIENTS
+  THE CLAIM CELL: Half the difference of the representation numbers of x² + xy + 6y² and of 2x² + xy + 3y² is 1, −1, −1, 0, 1, 1 at n = 1, 2, 3, 4, 6, 8; the coefficients of its logarithmic derivative are −log 2, −log 3, −log 2, 2 log 2 at 2, 3, 4, 8, and 0 at 6; it is multiplicative at the pair 2, 3, where the control's sequence is not
+  THE DECLARATION CELL: `Schema.Field23.psiA_values`; `Schema.Field23.lc_psiA_values`; `Schema.Field23.lc_psiA_both_signs`; `Schema.Field23.psiA_mul_where_control_not`
+  THE KERNEL AND TAG CELL: SIDE-explicit-formula v0.62 ; THE FILE CELL: Schema/Field23/ClassChar.lean :159, :198, :203, :221
+  THE GRADE CELL: DERIVES as statements about the sequence at the indices named; the sequence is not identified with the coefficients of L(s, ψ) in Lean
+  THE CELL BESIDE IT: derived; that the sequence is L(s, ψ)'s, and so multiplicative at every coprime pair, is classical
+  -- psiA_values, whole at v0.62, SIDEExplicitFormula/Schema/Field23/ClassChar.lean :159:
+      /-- **[T](1)(a), THE VALUES IN ONE STATEMENT.** -/
+      theorem psiA_values :
+          psiA 1 = 1 ∧ psiA 2 = -1 ∧ psiA 3 = -1 ∧ psiA 4 = 0 ∧ psiA 6 = 1 ∧ psiA 8 = 1 :=
+        ⟨psiA_one, psiA_two, psiA_three, psiA_four, psiA_six, psiA_eight⟩
+  -- lc_psiA_values, whole at v0.62, SIDEExplicitFormula/Schema/Field23/ClassChar.lean :198:
+      /-- **[T](1)(b), THE PRIME SIDE'S VALUES IN ONE STATEMENT.** -/
+      theorem lc_psiA_values :
+          lc psiA 2 = -Real.log 2 ∧ lc psiA 3 = -Real.log 3 ∧ lc psiA 4 = -Real.log 2 ∧ lc psiA 8 = 2 * Real.log 2 :=
+        ⟨lc_psiA_two, lc_psiA_three, lc_psiA_four, lc_psiA_eight⟩
+  -- lc_psiA_both_signs, whole at v0.62, SIDEExplicitFormula/Schema/Field23/ClassChar.lean :203:
+      /-- **[T](1)(b), BOTH SIGNS**: `lc psiA 2 < 0 < lc psiA 8`. -/
+      theorem lc_psiA_both_signs : lc psiA 2 < 0 ∧ 0 < lc psiA 8 := by
+        have h2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
+        rw [lc_psiA_two, lc_psiA_eight]
+        constructor <;> linarith
+  -- psiA_mul_where_control_not, whole at v0.62, SIDEExplicitFormula/Schema/Field23/ClassChar.lean :221:
+      /-- **[T](1)(c), MULTIPLICATIVE WHERE THE CONTROL IS NOT**, in one statement beside the kernel's own: `psiA 6 = psiA 2 · psiA 3` and
+      `lc psiA 6 = 0`, while `rQ 6/2 ≠ (rQ 2/2)·(rQ 3/2)` (`rQ_six_ne`) and `cQ 6 ≠ 0` (`cQ_six`). -/
+      theorem psiA_mul_where_control_not :
+          (psiA 6 = psiA 2 * psiA 3 ∧ lc psiA 6 = 0) ∧
+            ((rQ 6 : ℝ) / 2 ≠ ((rQ 2 : ℝ) / 2) * ((rQ 3 : ℝ) / 2) ∧ cQ 6 ≠ 0) :=
+        ⟨⟨psiA_six_mul, lc_psiA_six⟩, ⟨rQ_six_ne, cQ_six_ne_zero⟩⟩
+  (1) EACH NAME AT ITS FILE AND LINE: SAME -- psiA_values at :159 FOUND; lc_psiA_values at :198 FOUND; lc_psiA_both_signs at :203 FOUND; psiA_mul_where_control_not at :221 FOUND ; the tag cell names v0.62 True
+  (2) THE HYPOTHESIS: SAME -- psiA_values: binders "NONE" AS (5)(d) READS ; lc_psiA_values: binders "NONE" AS (5)(d) READS ; lc_psiA_both_signs: binders "NONE" AS (5)(d) READS ; psiA_mul_where_control_not: binders "NONE" AS (5)(d) READS
+  (3) THE CLAIM AGAINST THE STATEMENT: SAME -- in the statement: "psiA 1 = 1 ∧ psiA 2 = -1 ∧ psiA 3 = -1 ∧ psiA 4 = 0 ∧ psiA 6 = 1 ∧ psiA 8 = 1" FOUND ; "lc psiA 2 = -Real.log 2 ∧ lc psiA 3 = -Real.log 3 ∧ lc psiA 4 = -Real.log 2 ∧ lc psiA 8 = 2 * Real.log 2" FOUND ; "lc psiA 2 < 0 ∧ 0 < lc psiA 8" FOUND ; "(psiA 6 = psiA 2 * psiA 3 ∧ lc psiA 6 = 0)" FOUND ; "((rQ 6 : ℝ) / 2 ≠ ((rQ 2 : ℝ) / 2) * ((rQ 3 : ℝ) / 2) ∧ cQ 6 ≠ 0)" FOUND ; in the claim: "is 1, −1, −1, 0, 1, 1 at n = 1, 2, 3, 4, 6, 8" FOUND ; "are −log 2, −log 3, −log 2, 2 log 2 at 2, 3, 4, 8, and 0 at 6" FOUND ; "multiplicative at the pair 2, 3, where" FOUND ; "the two forms named, the control`s and 2x² + xy + 3y²" FOUND ; the definitions: psiA := (r_control − r_(2,1,3))/2 at v0.62 AS READ
+  (4) THE GRADE CELL: SAME -- the identification named as not in Lean and as classical True ; asserted as compiled: NONE
+
+## K14 | day1/A_Place_to_Stand_v7_17.md :1898 | THE ARITHMETIC SIDE
+  THE CLAIM CELL: For every test function of the class, the arithmetic side at the field ℚ(√−23), ζ's summed with that of the quadratic character χ modulo 23, is the pole term, minus the prime term with weights Λ(n)(1 + χ(n)), plus the control's archimedean term; so it differs from the control's arithmetic side in the prime term alone
+  THE DECLARATION CELL: `SIDEExplicitFormula.Schema.Field23.field23_rhs_fam`; `SIDEExplicitFormula.Schema.Field23.field23_minus_control`
+  THE KERNEL AND TAG CELL: SIDE-explicit-formula v0.62 ; THE FILE CELL: `SIDEExplicitFormula/Schema/Field23/FamSide.lean` :233; :242
+  THE GRADE CELL: DERIVES for the field's configuration as the kernel defines it; that it is the Dedekind zeta function's is not stated in Lean
+  THE CELL BESIDE IT: derived; an identity between two arithmetic sides, which decides no inequality and locates no zero
+  -- field23_rhs_fam, whole at v0.62, SIDEExplicitFormula/Schema/Field23/FamSide.lean :233:
+      /-- **[T](2) THE FIELD'S ARITHMETIC SIDE IN THE FAMILY'S FORM**: for every `k` of the test class,
+      `field23Config.rhs k = poleTerm k − primeTermQ c23 k + famArch control k`: the control's pole term and archimedean term, the field's
+      prime weights. -/
+      theorem field23_rhs_fam {k : ℝ → ℂ} (hk : classK k) :
+          field23Config.rhs k = poleTerm k - primeTermQ c23 k + ZQFamily.famArch ZQFamily.control k := by
+        have hz : zetaWeilConfig.rhs k = poleTerm k - primeSum k + archTerm k := rfl
+        have hc : (chiWeilConfig chi23 chi23_isPrimitive chi23_ne_one).rhs k = archTerm_chi chi23 k - primeSum_chi chi23 k := rfl
+        rw [field23_rhs, hz, hc, ← arch_sum_23 hk.2.1 hk.2.2.1, ← prime_sum_23 hk]
+        ring
+  -- field23_minus_control, whole at v0.62, SIDEExplicitFormula/Schema/Field23/FamSide.lean :242:
+      /-- **[T](2), ITS COROLLARY**: the field's arithmetic side less the control's, as [T](0) writes it, is the difference of the prime terms
+      alone: `primeTermQ (famC control) k − primeTermQ c23 k`. -/
+      theorem field23_minus_control {k : ℝ → ℂ} (hk : classK k) :
+          field23Config.rhs k - (poleTerm k - primeTermQ (ZQFamily.famC ZQFamily.control) k + ZQFamily.famArch ZQFamily.control k)
+            = primeTermQ (ZQFamily.famC ZQFamily.control) k - primeTermQ c23 k := by
+        rw [field23_rhs_fam hk]
+        ring
+  (1) EACH NAME AT ITS FILE AND LINE: SAME -- field23_rhs_fam at :233 FOUND; field23_minus_control at :242 FOUND ; the tag cell names v0.62 True
+  (2) THE HYPOTHESIS: SAME -- field23_rhs_fam: binders "{k : ℝ → ℂ} (hk : classK k)" AS (5)(d) READS ; field23_minus_control: binders "{k : ℝ → ℂ} (hk : classK k)" AS (5)(d) READS
+  (3) THE CLAIM AGAINST THE STATEMENT: SAME -- in the statement: "field23Config.rhs k = poleTerm k - primeTermQ c23 k + ZQFamily.famArch ZQFamily.control k" FOUND ; "field23Config.rhs k - (poleTerm k - primeTermQ (ZQFamily.famC ZQFamily.control) k + ZQFamily.famArch ZQFamily.control k)" FOUND ; "= primeTermQ (ZQFamily.famC ZQFamily.control) k - primeTermQ c23 k" FOUND ; in the claim: "the pole term, minus the prime term with weights Λ(n)(1 + χ(n)), plus the" FOUND ; "archimedean term" FOUND ; "in the prime term alone" FOUND ; "ζ's summed with that of the quadratic character" FOUND ; the definitions: c23 := Λ(n)(1 + χ(n)) at v0.62 AS READ ; field23Config := ζ`s configuration summed with χ`s AS READ
+  (4) THE GRADE CELL: SAME -- the identification named as not in Lean True ; asserted as compiled: NONE
+
+## K15 | day1/A_Place_to_Stand_v7_17.md :1899 | THE COEFFICIENTS
+  THE CLAIM CELL: Half the difference of the representation numbers of x² + xy + 6y² and of 2x² + xy + 3y² is 1, −1, −1, 0, 1, 1 at n = 1, 2, 3, 4, 6, 8; the coefficients of its logarithmic derivative are −log 2, −log 3, −log 2, 2 log 2 at 2, 3, 4, 8, and 0 at 6; it is multiplicative at the pair 2, 3, where the control's sequence is not
+  THE DECLARATION CELL: `SIDEExplicitFormula.Schema.Field23.psiA_values`; `SIDEExplicitFormula.Schema.Field23.lc_psiA_values`; `SIDEExplicitFormula.Schema.Field23.lc_psiA_both_signs`; `SIDEExplicitFormula.Schema.Field23.psiA_mul_where_control_not`
+  THE KERNEL AND TAG CELL: SIDE-explicit-formula v0.62 ; THE FILE CELL: `SIDEExplicitFormula/Schema/Field23/ClassChar.lean` :159; :198; :203; :221
+  THE GRADE CELL: DERIVES as statements about the sequence at the indices named; the sequence is not identified with the coefficients of L(s, ψ) in Lean
+  THE CELL BESIDE IT: derived; that the sequence is L(s, ψ)'s, and so multiplicative at every coprime pair, is classical
+  -- psiA_values, whole at v0.62, SIDEExplicitFormula/Schema/Field23/ClassChar.lean :159:
+      /-- **[T](1)(a), THE VALUES IN ONE STATEMENT.** -/
+      theorem psiA_values :
+          psiA 1 = 1 ∧ psiA 2 = -1 ∧ psiA 3 = -1 ∧ psiA 4 = 0 ∧ psiA 6 = 1 ∧ psiA 8 = 1 :=
+        ⟨psiA_one, psiA_two, psiA_three, psiA_four, psiA_six, psiA_eight⟩
+  -- lc_psiA_values, whole at v0.62, SIDEExplicitFormula/Schema/Field23/ClassChar.lean :198:
+      /-- **[T](1)(b), THE PRIME SIDE'S VALUES IN ONE STATEMENT.** -/
+      theorem lc_psiA_values :
+          lc psiA 2 = -Real.log 2 ∧ lc psiA 3 = -Real.log 3 ∧ lc psiA 4 = -Real.log 2 ∧ lc psiA 8 = 2 * Real.log 2 :=
+        ⟨lc_psiA_two, lc_psiA_three, lc_psiA_four, lc_psiA_eight⟩
+  -- lc_psiA_both_signs, whole at v0.62, SIDEExplicitFormula/Schema/Field23/ClassChar.lean :203:
+      /-- **[T](1)(b), BOTH SIGNS**: `lc psiA 2 < 0 < lc psiA 8`. -/
+      theorem lc_psiA_both_signs : lc psiA 2 < 0 ∧ 0 < lc psiA 8 := by
+        have h2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
+        rw [lc_psiA_two, lc_psiA_eight]
+        constructor <;> linarith
+  -- psiA_mul_where_control_not, whole at v0.62, SIDEExplicitFormula/Schema/Field23/ClassChar.lean :221:
+      /-- **[T](1)(c), MULTIPLICATIVE WHERE THE CONTROL IS NOT**, in one statement beside the kernel's own: `psiA 6 = psiA 2 · psiA 3` and
+      `lc psiA 6 = 0`, while `rQ 6/2 ≠ (rQ 2/2)·(rQ 3/2)` (`rQ_six_ne`) and `cQ 6 ≠ 0` (`cQ_six`). -/
+      theorem psiA_mul_where_control_not :
+          (psiA 6 = psiA 2 * psiA 3 ∧ lc psiA 6 = 0) ∧
+            ((rQ 6 : ℝ) / 2 ≠ ((rQ 2 : ℝ) / 2) * ((rQ 3 : ℝ) / 2) ∧ cQ 6 ≠ 0) :=
+        ⟨⟨psiA_six_mul, lc_psiA_six⟩, ⟨rQ_six_ne, cQ_six_ne_zero⟩⟩
+  (1) EACH NAME AT ITS FILE AND LINE: SAME -- psiA_values at :159 FOUND; lc_psiA_values at :198 FOUND; lc_psiA_both_signs at :203 FOUND; psiA_mul_where_control_not at :221 FOUND ; the tag cell names v0.62 True
+  (2) THE HYPOTHESIS: SAME -- psiA_values: binders "NONE" AS (5)(d) READS ; lc_psiA_values: binders "NONE" AS (5)(d) READS ; lc_psiA_both_signs: binders "NONE" AS (5)(d) READS ; psiA_mul_where_control_not: binders "NONE" AS (5)(d) READS
+  (3) THE CLAIM AGAINST THE STATEMENT: SAME -- in the statement: "psiA 1 = 1 ∧ psiA 2 = -1 ∧ psiA 3 = -1 ∧ psiA 4 = 0 ∧ psiA 6 = 1 ∧ psiA 8 = 1" FOUND ; "lc psiA 2 = -Real.log 2 ∧ lc psiA 3 = -Real.log 3 ∧ lc psiA 4 = -Real.log 2 ∧ lc psiA 8 = 2 * Real.log 2" FOUND ; "lc psiA 2 < 0 ∧ 0 < lc psiA 8" FOUND ; "(psiA 6 = psiA 2 * psiA 3 ∧ lc psiA 6 = 0)" FOUND ; "((rQ 6 : ℝ) / 2 ≠ ((rQ 2 : ℝ) / 2) * ((rQ 3 : ℝ) / 2) ∧ cQ 6 ≠ 0)" FOUND ; in the claim: "is 1, −1, −1, 0, 1, 1 at n = 1, 2, 3, 4, 6, 8" FOUND ; "are −log 2, −log 3, −log 2, 2 log 2 at 2, 3, 4, 8, and 0 at 6" FOUND ; "multiplicative at the pair 2, 3, where" FOUND ; "the two forms named, the control`s and 2x² + xy + 3y²" FOUND ; the definitions: psiA := (r_control − r_(2,1,3))/2 at v0.62 AS READ
+  (4) THE GRADE CELL: SAME -- the identification named as not in Lean and as classical True ; asserted as compiled: NONE
+
+## THE COUNT: E16 SAME/SAME/SAME/SAME ; E17 SAME/SAME/SAME/SAME ; T33 SAME/SAME/SAME/SAME ; T34 SAME/SAME/SAME/SAME ; K14 SAME/SAME/SAME/SAME ; K15 SAME/SAME/SAME/SAME
+### ### **b826 (R436)(5)(d): ROWS 6 OF 6 ; READINGS 24 ; SAME 24 ; DIFFERS 0 ; THE PLANTED CONTROLS 11 OF 11 AS WANTED ; (N4) IN ITS OPENING PART HOLDS.**
