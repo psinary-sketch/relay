@@ -78,13 +78,13 @@ DEFAULTS = (
     ('over the ceiling', 'the order of (3)(c)', None),
     ('a page of Zenodo that does not answer', 'NOT READ with its cause, no other route', 'NOT USED: each page read answered HTTP 200'),
     ('a stop of any kind', '(2)(ae), no question', 'NOT USED: no stop ; the word not given again'),
-    ('a doubt the composer cannot carry', 'the clause as written, the doubt an event', 'USED: the card`s ritual NOT CLEAR after the summaries of :69735 and :70339, '
-     'the restatement NOT FOUND, each entered as an event (events (16), (20)), the act going on'),
+    ('a doubt the composer cannot carry', 'the clause as written, the doubt an event', 'USED: the card`s ritual NOT CLEAR after the summaries of :69735, :70339 and :71593, '
+     'the restatement NOT FOUND, each entered as an event (events (16), (20), (26)), the act going on'),
     ('a refusal of the close', '(R396)(2)(g)', 'NOT USED'),
     ('a NOT CLEAR naming [U3] alone', 'the record close`s words, an event, no question', 'NOT USED: no NOT CLEAR named [U3]'),
     ('the host`s restart flag', 'an event, the act going on ([W6])', 'NOT USED: the flag read at each commit, none set'),
 )
-CHAIN_READS = ':69076, :69735 and :70339'
+CHAIN_READS = ':69076, :69735 and :70339, the next call each time ; at :71593 the second call, the composer`s usage printed first (defects (b))'
 
 
 def done_captures(name):
@@ -297,7 +297,7 @@ def closing(mode):
         ('(R396)(2)(g)', 'THE DEFAULT AT A REFUSAL OF THE CLOSE', 'NOT USED: no tool of the close refused to this page'),
         ('(R396)(2)(h)', 'THE HOST`S RESTART FLAG', 'USED at every commit: read by the one-call tool, none set'),
         ('(R397)(2)(l)', 'THE PAPERS` COMMITS', 'USED: papers %s, pushed and read back ; the step rows committed before the push (the first push refused for an uncommitted row, nothing pushed)' % ', '.join(pp_commits)),
-        ('(R397)(2)(m)', 'THE CHAIN READ FIRST AFTER A SUMMARY', 'KEPT at %s, the chain read the next call each time ; writes lost 0' % CHAIN_READS),
+        ('(R397)(2)(m)', 'THE CHAIN READ FIRST AFTER A SUMMARY', 'USED at %s ; writes lost 0 at each' % CHAIN_READS),
         ('(R399)(2)(p)', 'THE AMENDMENT ROWS FIRST', 'USED at step 2 (relay cc001c96), straight after the opening row'),
         ('(R399)(2)(r)', 'PROBE OUTPUT OUT OF THE TRACKED TREE', 'USED: as (R396)(2)(d) above'),
         ('(R399)(2)(s)', 'THE CHAIN READ FIRST, THE OPENING LINE OF THE PROGRESS NOTE', 'as (R397)(2)(m) above'),
@@ -319,7 +319,7 @@ def closing(mode):
         ('(R434)(2)(dk)', 'THE PARTS', 'USED: (4)(a) at %s, (4)(b) at %s, (4)(c) at %s, (5) at %s, (6) at %s, (7) at %s, each committed, its step row written, the relay pushed and read back before the next ; '
          '(9) at %s, the papers pushed and read back ; relay captures DONE %d, papers %d' % tuple([(x or 'NONE')[11:] for x in (t_k, t_p, t_m, t_r, t_c, t_q, t_l)] + [len(rlcap), len(ppcap)])),
         ('(R434)(2)(dl)', 'THE REPEATS RESTATED ; THE TURN NOT ENDED AT A RESTATEMENT ; THE ROOT BEFORE THE PAGE', 'USED in the restatement at step zero and after each summary, each followed in the same turn by the next write ; '
-         'met again in kind: a tool run before its commit (defects (a)) ; the root`s question put through the composer before this page'),
+         'met again in kind: a tool run before its commit (defects (a)) and the chain read the second call after a summary (defects (b)) ; the root`s question put through the composer before this page'),
     )
     G = ['%s -- THE CLOSING PAGE, A RECORD CLOSE ((R434)(2), (R390)(2)), THE ONE CLOSING PAGE OF THE ACT (%s ; tools/b824_close.py closing)' % (ACT, now), '',
          '### The ruling (R434), delivered as one file: the ruling with its ferry and its texts, 43,062 bytes, sha256 b51b30b87d6ab53a (data/b824_ferry.txt ; its texts data/b824_texts.txt).',
