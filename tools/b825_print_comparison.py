@@ -2,7 +2,7 @@
 """tools/b825_print_comparison.py -- (R435)(5)(iii): THE AXIOMS FILE OF THIS ACT'S RUN FROM SOURCE SET BESIDE THE AXIOMS FILE OF b813'S RUN
 FROM SOURCE 49468161447, NAME BY NAME. Carried from tools/b813_print_comparison.py (scratch mk_pc813.py); its reference, named RESTORED in
 b813's code and kept so, is now b813's run from source. Committed before its run (a dry run counted as a run). Reads two artifacts as text:
-  the reference: run 49468161447 (b825's run from source, the restore off, 2689 entries), under the data volume's folder of b825's runs;
+  the reference: run 49468161447 (b813's run from source, the restore off, 2689 entries), under the data volume's folder of b813's runs;
   the run from source: the run named at the call, under the folder of b825's runs. A name of this act's run that the reference lacks is
   printed as absent from the reference: the act's new names are read there, each to print the standard three or fewer.
 THE READ OF AN ENTRY: a head line opens with the name in single quotes, then "depends on axioms: [" or "does not depend on any axioms";
@@ -30,10 +30,10 @@ NL = '\n'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SELF = 'tools/b825_print_comparison.py'
 BANK = 'data/b825_print_comparison.txt'
-RESTORED = 49468161447   # ### (R435)(5)(iii): b825's run from source (data/b825_closing.txt :23), named in (5)(iii)
-RESTORED_DIR = 'D:/b825-runs'   # ### b825's run folder (scratch mk_ax825.py)
+RESTORED = 49468161447   # ### (R435)(5)(iii): b813's run from source (data/b813_closing.txt :23), named in (5)(iii)
+RESTORED_DIR = 'D:/b813-runs'   # ### b813's run folder; mended after the control found no file where the maker mk_ax825.py had shifted b813 to b825
 SOURCE_DIR = 'D:/b825-runs'
-N3_NAMES = 2689   # ### data/b825_misses.txt (v): "2689 entries (data/b825_print_comparison.txt)", printed beside the count read
+N3_NAMES = 2689   # ### data/b825_misses.txt (v): "2689 entries (data/b813_print_comparison.txt)", printed beside the count read
 HEAD = re.compile(r"^'(.+?)' (depends on axioms: \[(.*)|does not depend on any axioms)\s*$")
 
 
