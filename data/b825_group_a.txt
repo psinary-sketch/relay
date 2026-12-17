@@ -1,0 +1,48 @@
+b825 -- GROUP (a) OF (R435)(4): THE CLASS CHARACTER'S COEFFICIENTS, [T](1), WITH THE CONTROL OF [T](4)(i)
+
+### read from the kernel's tree at SIDE-explicit-formula edbf5140 (the act's branch push-b825-field) and from the artifacts of dispatch 1
+### (RUNS/ef-49976187379) by tools/b825_controls.py read; the row in data/b825_dispatch_rows.json. Line count by tools/standing/peek.py count.
+### Group (a) begun at 04:19Z, inside the bound of (3)(c) (07:21:39Z).
+
+## THE DISPOSITION: COMPILED at SIDE-explicit-formula edbf5140, dispatch 1, run 49976187379
+  dispatch 1, at edbf5140, the restore on: KERNEL; the exit file 0; the built ref equal; COMPLETED UNDER THE HOLD 2026-12-17T04:34:14Z
+    restarts 0 of cap 0; no stop; sorry warnings 0; errors 0; the log: "[3983/3983] Built SIDEExplicitFormula.Schema.Field23.ClassChar (4.7s)",
+    with lint warnings only (tactics of a `first` never executed, two deprecated names, Set.mem_setOf_eq and if_neg)
+  THE FILES: Schema/Field23/ClassChar.lean 252 lines, new ; the print list 28 lines added ; no file standing at v0.61 edited ; no list of
+    imports edited (the workflow imports the target as a module)
+
+## THE PRINTS: NOT READ AT THIS DISPATCH, TAKEN AT THE RUN FROM SOURCE BY (5)(iii)
+  As at b813's groups: the print stopped at maxErrors 100 (101 error lines, the first an unknown constant of a module the one-target build
+  does not hold) after 89 names, before the act's 28 names at the list's end; each of the 28 reads NO AXIOMS LINE at this dispatch.
+
+## [T](1), file SIDEExplicitFormula/Schema/Field23/ClassChar.lean at edbf5140
+  :40  psiA (n : ℕ) : ℝ := ((famR ZQFamily.control n : ℝ) - (famR formTwoOneThree n : ℝ)) / 2
+  (a) :159 psiA_values : psiA 1 = 1 ∧ psiA 2 = -1 ∧ psiA 3 = -1 ∧ psiA 4 = 0 ∧ psiA 6 = 1 ∧ psiA 8 = 1
+      the second form's counts, famR213_two to famR213_eight (:74-:126): 2 at 2, 3, 4, 6 and 8, each by bound213 (:49, from
+      8·(2x² + xy + 3y²) = (4x + y)² + 23y²) and a reading of the fifteen pairs |y| ≤ 1, |x| ≤ 2 by interval_cases; at 1 the kernel's
+      famR_formTwoOneThree_one; the control's counts the kernel's rQ_one, rQ_two, rQ_three, rQ_four, rQ_six, rQ_eight by famR_control
+  (b) :198 lc_psiA_values : lc psiA 2 = -Real.log 2 ∧ lc psiA 3 = -Real.log 3 ∧ lc psiA 4 = -Real.log 2 ∧ lc psiA 8 = 2 * Real.log 2
+      :203 lc_psiA_both_signs : lc psiA 2 < 0 ∧ 0 < lc psiA 8
+  (c) :221 psiA_mul_where_control_not : (psiA 6 = psiA 2 * psiA 3 ∧ lc psiA 6 = 0) ∧
+            ((rQ 6 : ℝ) / 2 ≠ ((rQ 2 : ℝ) / 2) * ((rQ 3 : ℝ) / 2) ∧ cQ 6 ≠ 0)
+  (d) :246 psiA_beside_field_and_control : (∀ n : ℕ, 0 ≤ field23Coeff n) ∧ cQ 48 < 0 ∧ lc psiA 2 < 0 ∧ 0 < lc psiA 8
+  THE CONTROL OF [T](4)(i), a control: :229 control_lc_two_sequences : lc (fun k => (rQ k : ℝ) / 2) 2 = 0 ∧
+            lc (fun k => (rQ k : ℝ) / 2) 6 = 2 * Real.log 6 ∧ lc (fun k => (rQ k : ℝ) / 2) 6 ≠ 0 ∧ lc psiA 6 = 0
+      by cQ_eq_lc with cQ_two and cQ_six: one probe, two verdicts at two sequences of the same field.
+  THE OPTIONAL CHECK of [T](1), lc psiA = 0 at the non-prime-powers from 2 to 30: NOT MET (not stated at this act; the values past 8
+      want the second form's counts to 30, which this file does not compile).
+  THE STATEMENTS: in the ruling's mathematics, their Lean wording the seat's; (d) and the control use cQ where [T](0) names famC control,
+      one fact by famC_control (data/b825_misses.txt (iv)).
+
+## THE VALUES, EACH WITH THE NAVIGATOR'S BESIDE IT ((4)(e), (9))
+  psiA 1 = 1 SAME ; psiA 2 = −1 SAME ; psiA 3 = −1 SAME ; psiA 4 = 0 SAME ; psiA 6 = 1 SAME ; psiA 8 = 1 SAME
+  the second form's counts at 1, 2, 3, 4, 6, 8: 0, 2, 2, 2, 2, 2 SAME ; the control's 2, 0, 0, 2, 4, 4 SAME (the kernel's)
+  lc psiA 2 = −log 2 SAME ; lc psiA 3 = −log 3 SAME ; lc psiA 4 = −log 2 SAME ; lc psiA 8 = 2 log 2 SAME ; lc psiA 6 = 0 SAME
+  the pairs of [T](5)(i): (±1, 0) at 2 ; (0, ±1) at 3 ; (1, −1), (−1, 1) at 4 ; (1, 1), (−1, −1) at 6 ; (±2, 0) at 8: each the Finset the
+      proof reads, SAME. [T](5)(i) and (ii) CHECKED AND USED.
+
+## WHAT THE FILE IS AND IS NOT (its head)
+  Finite facts about two counts. Hecke's theorem, that psiA is the coefficient sequence of L(s, ψ) and so multiplicative at every coprime
+  pair, is cited in the head and is the hypothesis of no theorem. Nothing locates a zero; nothing proves or refutes the Hypothesis.
+
+### ### **GROUP (a): COMPILED AT edbf5140, DISPATCH 1, RUN 49976187379, KERNEL, SORRY 0 ; 28 THEOREMS ; THE VALUES OF psiA AND lc psiA 11 OF 11 SAME, THE TWO FORMS' COUNTS 12 OF 12 SAME ; THE OPTIONAL CHECK NOT MET ; PRINTS AT THE RUN FROM SOURCE.**
