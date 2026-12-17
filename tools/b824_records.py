@@ -996,7 +996,12 @@ def part_checks(I, acct):
     out('### ### **(6)(d): ERRATA.md LINES %d ; LINES WITH A KIND OF TABLE D %d: %s.**' % (eb.count(b'\n'), len(HD), ' ; '.join('%s %d' % kv for kv in sorted(dk.items())) or 'NONE'))
     out('')
     out('## (6)(e) THE RELAY AS THE PLACE THE PAPERS` BANKS ARE READ: the scan of (c) over the relay`s tree at its remote head %s, by kind and count' % ((rh or '')[:8] or 'NOT READ'))
-    tk, tf, nfiles = {}, {}, 0
+    tk, tf, nfiles, fk, ownf = {}, {}, 0, {}, set()
+    OWN = own_folders()
+    ok, what = ctl_forms()
+    out('  THE PLANTED CONTROL OF THE FORMS: %s -- %s' % (what, 'AS WANTED' if ok else 'NOT AS WANTED'))
+    if not ok:
+        raise RuntimeError('the forms` control not as wanted')
     if rh:
         _r, ls = git(RELAY, 'ls-tree', '-r', '--name-only', rh)
         L = [x for x in ls.split(NL) if x]
@@ -1010,37 +1015,95 @@ def part_checks(I, acct):
             body = pr.stdout.read(int(hd[2]))
             pr.stdout.read(1)
             nfiles += 1
-            K = scan_text(body.decode('utf-8', 'replace'), I, acct)
+            txt = body.decode('utf-8', 'replace')
+            K = scan_text(txt, I, acct)
             for k, v in K.items():
                 if v:
                     tk[k] = tk.get(k, 0) + len(v)
                     tf.setdefault(k, []).append(f)
+            if K['host_folder']:
+                TL = txt.split(NL)
+                for x in K['host_folder']:
+                    l = TL[x - 1]
+                    for n, rx in FORMS:
+                        if rx.search(l):
+                            fk[n] = fk.get(n, 0) + 1
+                    if any(m.group(1).lower() in OWN for m in USER_RX.finditer(l)):
+                        fk['own'] = fk.get('own', 0) + 1
+                        ownf.add(f)
         pr.stdin.close()
         pr.wait()
     for k in sorted(tk):
         fl = tf[k]
         out('  %s: lines %d in files %d%s' % (k.replace('_', ' ').upper(), tk[k], len(fl),
                                               (' -- ' + ', '.join(fl[:40]) + ((' and %d more' % (len(fl) - 40)) if len(fl) > 40 else '')) if k == 'host_folder' else ''))
+    out('  A FOLDER OF A HOST BY ITS FORM (a line may carry more than one form): %s' % (' ; '.join('%s %d' % (n, fk.get(n, 0)) for n, _rx in FORMS)))
+    out('  OF THOSE, THE LINES THAT CARRY THIS HOST`S OWN PROFILE FOLDER BY NAME (long or short form, the name held in memory and never printed): '
+        'lines %d in files %d%s' % (fk.get('own', 0), len(ownf), (' -- ' + ', '.join(sorted(ownf)[:40]) + ((' and %d more' % (len(ownf) - 40)) if len(ownf) > 40 else ''))
+                                   if ownf else ''))
     hist = history_line()
     out('  THE PATH OF A HOST IN THE RELAY`S HISTORY, held for the author`s word since 14 December 2026: %s' % hist)
-    out('### ### **(6)(e): THE RELAY`S TREE AT %s, FILES %d ; A FOLDER OF A HOST %d LINE(S) IN %d FILE(S) ; THE HISTORY`S PATH LOCATED BY ITS BANK`S LINE, NOTHING QUOTED ; '
-        'NO HISTORY REWRITTEN, NO COURSE PROPOSED.**' % ((rh or '')[:8], nfiles, tk.get('host_folder', 0), len(tf.get('host_folder', []))))
+    out('### ### **(6)(e): THE RELAY`S TREE AT %s, FILES %d ; A FOLDER OF A HOST %d LINE(S) IN %d FILE(S), THE HOST`S OWN PROFILE FOLDER BY NAME %d LINE(S) IN %d FILE(S) ; '
+        'THE HISTORY`S PATH %s ; NOTHING QUOTED ; NO HISTORY REWRITTEN, NO COURSE PROPOSED.**' % (
+            (rh or '')[:8], nfiles, tk.get('host_folder', 0), len(tf.get('host_folder', [])), fk.get('own', 0), len(ownf),
+            'NOT READ' if hist.startswith('NOT READ') else 'LOCATED BY ITS BANK`S LINE'))
     return dict(a=[dict(file=f, reading=w) for f, w in A], equal=ne, differs=nd, d_tot=tot, relay_paths=len(paths), present=sum(pres.values()),
                 absent=[p for p in paths if not pres[p]], paper_hits=ph, file_hits=fh, errata_hit=eh, kernel_hits=kh, errata_d=dk,
-                relay_files=nfiles, relay_kinds=tk, relay_host_files=tf.get('host_folder', []), history=hist)
+                relay_files=nfiles, relay_kinds=tk, relay_host_files=tf.get('host_folder', []), relay_forms=fk, relay_own_files=sorted(ownf), history=hist)
 
 
 HISTORY_RX = re.compile(r'(?i)(path of a host|host`s path|host path|folder of the host)[^\n]{0,80}(history)')
 
 
 def history_line():
-    """the line of the relay`s banks that locates the path of a host in the relay`s history: the bank and line, nothing quoted"""
-    _r, ls = git(RELAY, 'grep', '-n', '-I', '-i', '-E', 'path of a host in the relay.s (public )?history', 'HEAD', '--', 'data/b81*', 'data/b80*', 'data/b79*')
+    """the line of the relay`s banks that locates the path of a host in the relay`s history: the bank and line, nothing quoted.
+    ### b824 mend (events (23)): the first run searched "path of a host" and read NOT READ; the banks write "the path of the host in the
+    relay`s history (data/<bank>", so the naming is searched in both articles and the bank it cites is read for its line"""
+    _r, ls = git(RELAY, 'grep', '-n', '-I', '-i', '-E', r'path of (a|the) host in the relay.s (public )?history \(data/', 'HEAD', '--',
+                 'data/b81*', 'data/b80*', 'data/b79*')
     H = [l for l in ls.split(NL) if l]
     if not H:
-        return 'NOT READ: no bank of b790 to b819 names it in the words searched'
-    first = sorted(H, key=lambda l: l.split(':')[1])[0].split(':')
-    return 'named first at relay %s :%s (of %d lines in those banks naming it, the earliest bank by name)' % (first[1], first[2], len(H))
+        return 'NOT READ: no bank of b790 to b819 names it with the bank that holds it'
+    first = sorted(H, key=lambda l: (l.split(':')[1], int(l.split(':')[2])))[0]
+    _h, path, ln = first.split(':')[:3]
+    m = re.search(r'(?i)path of (?:a|the) host in the relay.s (?:public )?history \((data/[\w.\-]+)', first)
+    bank = m.group(1) if m else None
+    if not bank:
+        return 'NOT READ: relay %s :%s names it, the bank it cites not read' % (path, ln)
+    _r, b = git(RELAY, 'grep', '-n', '-I', '-i', '-E', r'host.*histor|histor.*host', 'HEAD', '--', bank)
+    B = [l.split(':')[2] for l in b.split(NL) if l]
+    return ('relay %s :%s (%d line(s) of that bank), the bank relay %s :%s cites; named in %d line(s) of the banks of b790 to b819' % (
+        bank, ', :'.join(B), len(B), path, ln, len(H))) if B else 'NOT READ: relay %s :%s cites %s, which holds no such line' % (path, ln, bank)
+
+
+FORMS = (('a drive`s Users folder', PL.HOST_RX[0]), ('a /Users/ folder', PL.HOST_RX[1]), ('a /home/ folder', PL.HOST_RX[2]),
+         ('an AppData folder', PL.HOST_RX[3]), ('a .claude folder', PL.HOST_RX[4]))
+USER_RX = re.compile(r'(?i)(?:[A-Z]:[\\/]+|/(?:[a-z]/)?)(?:Users|home|Documents and Settings)[\\/]+([^\\/\s`\'"<>)]+)')
+
+
+def own_folders():
+    """the folder names of this host's own profile, long and short, lowercase; held in memory, never printed"""
+    h = os.path.basename(os.path.expanduser('~')).lower()
+    S = {h, h.replace(' ', '')}
+    try:
+        import ctypes
+        buf = ctypes.create_unicode_buffer(512)
+        if ctypes.windll.kernel32.GetShortPathNameW(os.path.expanduser('~'), buf, 512):
+            S.add(os.path.basename(buf.value).lower())
+    except Exception:
+        pass
+    return {x for x in S if x}
+
+
+def ctl_forms():
+    own = {'plantedhost', 'planted~1'}
+    t = ['C:\\Users\\PlantedHost\\x', '/c/Users/PLANTED~1/y', '/home/other/z', 'see AppData/Local', '~/.claude/projects', 'clean']
+    F = [[n for n, rx in FORMS if rx.search(l)] for l in t]
+    O = [bool(m and m.group(1).lower() in own) for m in (USER_RX.search(l) for l in t)]
+    ok = (F[0] == ['a drive`s Users folder'] and F[1] == ['a /Users/ folder'] and F[2] == ['a /home/ folder'] and F[3] == ['an AppData folder']
+          and F[4] == ['a .claude folder'] and F[5] == [] and O == [True, True, False, False, False, False])
+    return ok, 'planted, none real: a host folder in each of five forms read by its form, a planted profile name read in its long and short ' \
+               'forms as the host`s own and another user`s folder and a bare .claude folder not, a clean line read clean'
 
 
 # ---------------------------------------------------------------- (7) the matters
@@ -1076,7 +1139,8 @@ def part_matters(I, acct):
             ', '.join(sorted(set(os.path.splitext(f['key'])[1] for f in MR.get('public_files') or []))) or 'NOT READ'), None),
         'Q4': ('(6)(c) over ERRATA.md: %s ; (6)(d): %s' % ('A HIT' if CK['errata_hit'] else 'NO HIT', ' ; '.join('%s %d' % kv for kv in sorted(CK['errata_d'].items())) or 'NONE'),
                not CK['errata_hit']),
-        'Q5': ('(6)(e): the relay`s tree, files %d, A FOLDER OF A HOST in %d file(s) ; the history`s path: %s' % (CK['relay_files'], len(CK['relay_host_files']), CK['history']),
+        'Q5': ('(6)(e): the relay`s tree, files %d, A FOLDER OF A HOST in %d file(s), this host`s own profile folder by name in %d file(s) ; the history`s path: %s' % (
+            CK['relay_files'], len(CK['relay_host_files']), len(CK.get('relay_own_files') or []), CK['history']),
                len(CK['relay_host_files']) == 0),
         'Q6': ('the monograph`s public record today: the kind %s ; the date %s ; the language %s ; keywords %d ; communities %d' % (
             pub.get('resource_type') or 'NOT READ', pub.get('date') or 'NOT READ', pub.get('language') or 'NONE GIVEN', len(pub.get('keywords') or []),
@@ -1118,7 +1182,8 @@ def part_matters(I, acct):
 
 # ---------------------------------------------------------------- the routes
 CONTROLS = (('the scan of (6)(c)', ctl_scan), ('the gated map', ctl_map), ('the kernels` archives', ctl_kernel), ('the papers', ctl_paper),
-            ('the monograph`s readings', ctl_mono), ('the documentation`s words', ctl_docs), ('table D (the plan tool`s own)', PL.ctl_d))
+            ('the monograph`s readings', ctl_mono), ('the documentation`s words', ctl_docs), ('table D (the plan tool`s own)', PL.ctl_d),
+            ('the forms of a host folder', ctl_forms))
 
 
 def controls():
