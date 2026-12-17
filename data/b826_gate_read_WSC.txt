@@ -1,0 +1,127 @@
+b826 -- (R436)(6)(a), (b): THE SEAT'S READ OF THE GATE OF WHICH STRUCTURE CONFINES THE ZEROS? v3.1.10 (day1/Which_Structure_Confines_v3_1_10.md, 45,817 bytes, sha256 8c3174db869d0a92, the papers' 596296d0), IN THE PLACE OF v3.1.9 INSIDE (2026-12-17)
+
+### the builder bank: relay data/b826_builder_check.txt (THE THREE EDITIONS REFUSED 0); the refcompare bank: relay data/b826_refcompare.txt (tools/b826_refcompare.py
+### write, 14:35:45Z); the gate bank: relay data/b826_gate_WSC.txt (tools/b826_gate.py check WSC --bank, 14:38:54Z, the tool at relay b1765513, its
+### controls 22 of 22 before it); the sweep bank: relay data/b826_sweep_WSC.txt. The first gate of component 2, against the 19 papers inside at the
+### gated clone's 2dd3b097, v3.1.9 set apart by its file name. BEGUN AT 14:38:54Z, HOUR 0.75 OF (3), WITHIN THE HOUR 2.00 OF (3)(c) (15:54:14Z).
+### HOW READ: the keys WS-C1 to WS-C10, WS-M1 and WS-V1 (relay data/b826_keys.txt :18 to :69); the edition by the Read tool at :5 to :16 (the
+### opening paragraph), :38 to :54 (The result), :84 to :108 (The Figure and the Mechanism, its list and the paragraph after it), :109 to :154 (the
+### sections after it to the Correspondence), :155 to :160, :178 to :207 and :220 to :234 (the back matter the keys write); the six rows through
+### relay data/b826_rows.txt (SAME 24); SIDE-explicit-formula at v0.62 by git grep for the control's coefficient at 6; each place in the papers that
+### names *Which Structure Confines the Zeros?*, by the Grep tool over the papers' tree at its current editions. The gate's mask took 0 lines in either bank.
+
+## (a) STANDARD: DOES NOT HOLD BY THE SCAN -- canon XXIV's order HOLDS (Correspondence :155, ERRATA :220, Glossary :235, References :249); the
+##     contribution statement at :251 NOT LAST, as at v3.1.9, and one back-matter heading in other words (:220), as at v3.1.9; no key touches
+##     either. NOT AN ITEM.
+## (b) STATEMENTS: HOLDS -- rows 17, refused 0; E16 and E17 added at v0.62 (FamSide.lean :233, :242, :249; ClassChar.lean :159, :198, :203,
+##     :221), each of the four readings of (5)(d) SAME (data/b826_rows.txt). NOT AN ITEM.
+## (c) SOURCES: refcompare ROWS 21, NOT IN THE MAP 21 (SAYING READ 13); no key touches a reference line. NOT AN ITEM.
+## (d) THE SUMMARY: VACUOUS, the edition holds no line opening "**Summary"; its opening paragraph (:9) is read under (6)(b) below.
+## (e) MUTUAL LIGHT: banked; it decides nothing. NO ITEM.
+
+## THE READ BY HAND OF (6)(b): EACH SENTENCE THE KEYS WROTE
+##   WS-C1, :9, the opening paragraph: "At the field of this function the comparison holds everything but the prime weights fixed: the arithmetic
+##     side at ℚ(√−23), ζ's summed with that of the quadratic character modulo 23, has the control's pole term and the control's archimedean term,
+##     and it differs from the control's arithmetic side in the prime term alone (`field23_minus_control`, at `v0.62`)."
+##     - AGAINST THE STATEMENT: `field23_rhs_fam` and `field23_minus_control` (FamSide.lean :233, :242): the field's side is poleTerm, minus
+##       primeTermQ c23, plus famArch control, and less the control's side it is the difference of the prime terms. HELD.
+##     - GRAMMAR AND ANTECEDENT: "the control" has no antecedent in the opening paragraph. The paragraph names the function "an Epstein zeta function",
+##       "one member of the family, the principal form x² + xy + 6y²", "this function" and "the Epstein function", and never "the control"; the
+##       paper's first use of the word before :9 is none (its body uses it from :88 on, "the control's form", and :105, :143, :147). A reader of the
+##       opening paragraph meets "the control's pole term" with nothing it names. ITEM 1.
+##   WS-C2, :54, The result: "Beside ζ the Epstein function differs in more than the product: it is a function of degree two, with the gamma
+##     factor and the conductor of its field. The comparison in which the prime weights alone change is made inside that field, between the
+##     Epstein function and the field's Dedekind zeta function, and at discriminant −23 it is compiled (below, under The figure)."
+##     - THE FIRST SENTENCE: the ruling's own words at (4)(c) ("the control is a function of degree two with the gamma factor and the conductor of
+##       its field"); classical, given as no compiled statement. NOT AN ITEM.
+##     - THE SECOND SENTENCE GIVES AS COMPILED WHAT IS CLASSICAL HERE: it says the comparison "between the Epstein function and the field's
+##       Dedekind zeta function" "is compiled". What is compiled at v0.62 is the comparison with the kernel's field configuration, ζ's summed
+##       with the quadratic character's (`field23_rhs_fam`, `field23_minus_control`); that this sum is the Dedekind zeta function's is classical
+##       and not stated in Lean, as the place the sentence points to says (:88, "That the sum is the arithmetic side of ζ_K = ζ(s)L(s, χ) is
+##       classical and is not stated in Lean") and as row E16's grade says (:176). The sentence read alone lets a reader take that the
+##       comparison with ζ_K is compiled, which (6)(b) names as an item ("a sentence that gives as compiled what is classical here, that the sum of
+##       the two configurations is the Dedekind zeta function's"). The pointer goes to the qualifying sentence. ITEM 2.
+##     - THE PLACE IT POINTS TO: "below, under The figure": the subsection The figure is :86, below :54; it holds WS-C3's sentence. HELD.
+##   WS-C3, :88, The figure: "That is compiled, and it is no substitution: the arithmetic side at the field itself, ζ's summed with that of the
+##     quadratic character modulo 23, has Q0's pole term and Q0's archimedean term, the two gamma factors joined by the duplication formula, and its
+##     prime weights are Λ(n)(1 + χ(n)); so the field's arithmetic side less Q0's is the difference of the two prime terms, at every test function
+##     of classK (`field23_rhs_fam`, `field23_minus_control`, at `v0.62`). That the sum is the arithmetic side of ζ_K = ζ(s)L(s, χ) is classical
+##     and is not stated in Lean."
+##     - AGAINST THE STATEMENT: the two names as in WS-C1; the duplication formula is the third new file of v0.62 (Duplication.lean), which the
+##       ruling's scope read names among the four files differing; c23 := vonMangoldt n * (1 + quadraticChar ...) (data/b826_rows.txt). HELD.
+##     - GRAMMAR AND ANTECEDENT: "That is compiled" has the sentence before it ("Everything archimedean is identical between the two ... and the
+##       prime weights alone differ"). NOT AN ITEM.
+##   WS-C4, :96, What is compiled at Q0: "... about the Epstein zeta function of Q0, about ζ or, in the last line, about the field of Q0, ... the
+##     last line at `v0.62` (`ec8ac85`)": the last line is :103, WS-C5's, the only line naming a v0.62 declaration. HELD. NOT AN ITEM.
+##   WS-C5, :103, the list's sixth line, read sentence by sentence against the statements:
+##     - "its arithmetic side has Q0's pole term and archimedean term and differs from Q0's in the prime term alone (`field23_minus_control`)". HELD.
+##     - "the field's prime weights Λ(n)(1 + χ(n)) are nonnegative at every n, and Q0's weight at 48 is negative (`field23_one_sign_fam`)":
+##       (∀ n, 0 ≤ c23 n) ∧ famC control 48 < 0 (FamSide.lean :249). HELD.
+##     - "the sequence (r₀(n) − r₁(n))/2, which classically is the coefficient sequence of L(s, ψ), takes the values 1, −1, −1, 0, 1, 1 at
+##       n = 1, 2, 3, 4, 6, 8 (`psiA_values`)": ClassChar.lean :159; the identification marked classical. HELD.
+##     - "The coefficients of its logarithmic derivative are −log 2, −log 3, −log 2 and 2 log 2 at 2, 3, 4 and 8, of both signs (`lc_psiA_values`,
+##       `lc_psiA_both_signs`)": :198, :203. HELD.
+##     - "At the pair 2, 3 the sequence is multiplicative and its logarithmic derivative has the coefficient 0 at 6, where Q0's sequence is not
+##       multiplicative and its coefficient at 6 is 2 log 6 (`psiA_mul_where_control_not`)": the name cited states cQ 6 ≠ 0 (:221); the value
+##       2 log 6 is `cQ_six : cQ 6 = 2 * Real.log 6` (Schema/ZQ/Mechanism/CoeffSign.lean :247, at v0.62 and at v0.61), which the cited name's
+##       proof uses (ClassChar.lean :216). The sentence states a compiled value by a name that states less; it says no more than the kernel at
+##       v0.62. NOT AN ITEM; printed beside, below.
+##   WS-M1, :105, the paragraph after the list: "Line four names what differs beside ζ: ... Line six shows the two apart at one field, where three
+##     functions have one gamma factor and one conductor. The Dedekind zeta function ζ_K has both properties. L(s, ψ) has multiplicative
+##     coefficients and not the sign: the coefficients of its logarithmic derivative are carried on the prime powers and take both signs. Z_Q0 has
+##     neither. So it is multiplicativity, and not the sign of the coefficients one index at a time, that sets apart the one function of the three
+##     with a zero off the line. No zero off the line is known for ζ_K or for L(s, ψ), and “none known” is not “none”."
+##     - THE COUNT OF LINES: the list at :98 to :103 holds six lines; line four is :101 (multiplicative coefficients and nonnegative coefficients
+##       of the logarithmic derivative, lacking), line six is :103 (the field). HELD.
+##     - WHAT IS COMPILED AND WHAT IS CLASSICAL: "L(s, ψ) has multiplicative coefficients" and "ζ_K has both properties" are classical, and line
+##       six, to which the sentence sends the reader, marks the sequence's identification with L(s, ψ)'s as classical; the both signs of the
+##       sequence's logarithmic derivative are compiled (`lc_psiA_both_signs`); Z_Q0's lack of both is compiled (E4, E5). The paragraph gives
+##       neither classical fact as compiled. NOT AN ITEM.
+##     - "carried on the prime powers": classical (the Euler product of L(s, ψ), which the row at :188 states as classical), not compiled, and
+##       given as no compiled statement; the compiled instance is the coefficient 0 at 6. NOT AN ITEM; printed beside, below.
+##     - "So it is multiplicativity ... that sets apart": group M's reading, INFERRED from [W7], the author's to strike ((4)(c)); it locates no
+##       zero and says no zero is shut out ("No zero off the line is known ... “none known” is not “none”"). NOT AN ITEM.
+##   WS-C6, :157: the tags, "for rows E16 and E17 at tag `v0.62` (`ec8ac85`)". HELD (data/b826_rows.txt). NOT AN ITEM.
+##   WS-C7, :157: "Rows E16 and E17 are statements about the field of Q0; the tag `v0.62` was cut on a run of the same kind, it adds three Lean
+##     files to `v0.61`, and no file that a row at `v0.61` names is altered by it." "the same kind" has the sentence before it ("cut on a build of
+##     the kernel from its source in one run, with nothing restored from an earlier build, after the axioms the run prints were read"), and b825's
+##     closing gives v0.62 so; the ruling's scope read gives four files differing, three new Lean files and the print list. HELD. NOT AN ITEM.
+##   WS-C8, :176 and :177, the rows E16 and E17: each cell read by (5)(d), four readings SAME at each (data/b826_rows.txt); each grade cell says
+##     what is not stated in Lean. NOT AN ITEM.
+##   WS-C9, :188: the two classical identities, marked classical, with the paper where they are stated (*Invariance Barriers in Analytic Number
+##     Theory*, §5, inside the gate). NOT AN ITEM.
+##   WS-C10, :203: "E16 is an identity between two arithmetic sides the kernel holds; it makes the comparison of the section The figure one in
+##     which the prime weights alone differ, and it decides no inequality at either function. E17 is a finite statement about two counts at six
+##     indices. Neither locates a zero, and the criterion is not compiled at L(s, ψ)." HELD. NOT AN ITEM.
+##   WS-V1, :5, "v3.1.10, 2026-12-17". NOT AN ITEM.
+##   A SENTENCE THAT SAYS WHERE THE HYPOTHESIS STANDS: none written by a key; :226, which no key wrote, names the criterion paper. NOT AN ITEM.
+##   A SENTENCE THAT SAYS THE CRITERION IS COMPILED AT L(s, ψ), THAT POSITIVITY HOLDS OR FAILS AT THE FIELD, OR THAT A ZERO OF ζ_K OR L(s, ψ) IS
+##     LOCATED OR SHUT OUT: none; :203 and :105 say the reverse. NOT AN ITEM.
+##   THE SENTENCE AT THE CENTRE OF THE PROGRAMME: no key rewrites it; :149 stands as at v3.1.9. NOT AN ITEM.
+
+## THE READ BY HAND OF (6)(b): EACH PLACE THAT POINTS TO A SENTENCE OR SECTION A KEY CHANGED
+##   IN THIS PAPER: :54 points to The figure (:86), which holds WS-C3's sentence; :96 points to "the last line" (:103); :105 to lines four and six
+##     (:101, :103); :203 to "the section The figure" (:86 to :88), whose comparison E16 makes one in prime weights alone. Each agrees with the
+##     sentence it points to. NOT AN ITEM.
+##   IN THE OTHER PAPERS, *Which Structure Confines the Zeros?* by name, at their current editions: A Place to Stand v7.17 :50 and :2231
+##     (Chapter 17 of the monograph, the paper named whole); Exhaustive Enumeration :147 and :187; Spectral Inertness :69; Weil Positivity :87
+##     ("Weil's form read with the control's prime weights and with those of the field's zeta function", which The figure still holds); The
+##     Control at Discriminant −23 :580 (its own §5); The Alpöge Archive v1.6 :177 (the classical theorems as this paper cites them, which
+##     :41 and :183 still hold); The Pair {2, 3} :89. None names a section of this paper a key changed, and none sends its reader here for what
+##     it no longer holds. NOT AN ITEM.
+
+## BESIDE THE ITEMS, FOR THE NAVIGATOR, NO ITEM
+##   SENTENCES NO KEY WROTE THAT TELL THE COMPARISON WITH ζ AS ONE THING CHANGED: :9 "This paper compares functions that share the functional
+##     equation of ζ and differ in one structure."; :54 "Same pipeline. Same analytic machinery. One ingredient removed. Outcome changed." (WS-C2's
+##     sentences follow it and say what else differs); :143 "The experiment at the control identifies the axiom whose removal changes the
+##     outcome."; :147 "removing the multiplicative constraint is the structural change after which off-line zeros appear" and "the experiment
+##     removes one such component and exhibits the outcome".
+##   SENTENCES NO KEY WROTE THAT GIVE THE SIGN AND MULTIPLICATIVITY AS ONE PROPERTY: none found; :101 and :147 give them as two.
+##   WS-C5's "its coefficient at 6 is 2 log 6" rests on `cQ_six` (CoeffSign.lean :247), which the line does not name beside
+##     `psiA_mul_where_control_not`; WS-M1's "carried on the prime powers" is classical, unmarked in its own sentence. The seat edits no paper.
+
+## THE ITEMS: 2 -- in Which Structure Confines the Zeros? v3.1.10: (1) :9, WS-C1, "the control" with no antecedent in the opening paragraph;
+##   (2) :54, WS-C2, the comparison "between the Epstein function and the field's Dedekind zeta function" said to be compiled, where the sum's
+##   identification with ζ_K is classical (:88, :176).
+
+### ### **THE GATE OF WHICH STRUCTURE CONFINES THE ZEROS? v3.1.10: (a) DOES NOT HOLD BY THE SCAN, READ AS AT v3.1.9 ; (b) ROWS 17, REFUSED 0, E16 AND E17 (5)(d) SAME ; (c) REFCOMPARE 21 NOT IN THE MAP, NO KEY TOUCHES A REFERENCE ; (d) VACUOUS ; THE READ BY HAND OF THE TWELVE KEYS' SENTENCES AND OF EACH PLACE POINTING TO THEM: WS-C3 TO WS-C10, WS-M1 AND WS-V1 HELD ; WS-C1 "THE CONTROL" WITHOUT ITS ANTECEDENT ; WS-C2 GIVES THE COMPARISON WITH ζ_K AS COMPILED ; NO PLACE SENDS ITS READER HERE FOR WHAT IT NO LONGER HOLDS ; ITEMS 2 ; FOR THE QUESTION OF (6)(e).**

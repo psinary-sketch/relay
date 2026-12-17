@@ -1,0 +1,548 @@
+b826 -- (S)(5) THE SWEEP FOR MUTUAL LIGHT, FOR WSC (Which Structure Confines the Zeros? The Euler Product, the Class Zeta Functions at Class Numbers 2 and 3, and the Weil Form Beside the Dedekind Zeta) AGAINST THE 19 PAPER(S) INSIDE THE GATED REPOSITORY`S CLONE AT 2dd3b097 OTHER THAN ITS OWN EARLIER EDITION (Which_Structure_Confines_v3_1_9.md, set apart), at 2026-12-17T14:38:52Z, by tools/b826_gate.py through tools/b775_sweep.py`s report (the claims of (S)(5)(iv): relay data/b775_claims.txt). It prints; it decides nothing.
+  a paper inside carrying the entering title, left out of the sweep: 1
+
+## AGAINST *A Place to Stand*
+### (i) declarations cited by both: 6 (the entering cites 28, this paper 90)
+  `SIDEExplicitFormula.Schema.ZQ.zq_continuation` at SIDE-explicit-formula
+    E :161 E1 at v0.61 | claim: Z_Q0 continues to the plane and has the functional equation | grade: DERIVES | status: derived at this function; for the family of binary forms with integer coefficients, row E13; in more variables, classical (Poisson summation on the lattice)
+    P :1884 K6 at v0.61 | claim: The control, the Epstein zeta function of x² + xy + 6y², continues to the plane away from s = 1, with its functional equation | grade: DERIVES | status: derived: convergence for Re s > 1, agreement with the series, holomorphy off s = 1, the functional equation in the strip, real values on the real axis
+  `SIDEExplicitFormula.Schema.ZQFamily.fam_criterion_of_represents_one` at SIDE-explicit-formula
+    E :175 E15 at v0.61 | claim: At each positive definite binary quadratic form with integer coefficients that represents 1: Weil positivity on classK, on the arithmetic side of the form's explicit formula, holds exactly when every zero of Z_Q away from 0, 1 and the negative integers has real part 1/2 | grade: DERIVES | status: derived; an equivalence at each form; the second declaration reads it at Q0 and returns the inequality of row E7
+    P :1891 K13 at v0.61 | claim: At each positive definite binary form with integer coefficients that represents 1, Weil's inequality on the arithmetic side of the form's explicit formula holds on the test class exactly when every zero of the form's Epstein zeta function away from 0, 1 and the negative integers has real part 1/2 | grade: DERIVES | status: derived; an equivalence at each form, which decides neither side; read at the control it returns the failure compiled there (*The Control at Discriminant −23*, Theorem 6)
+  `SIDEExplicitFormula.Schema.ZQFamily.familyStatement_holds` at SIDE-explicit-formula
+    E :173 E13 at v0.61 | claim: At every positive definite binary quadratic form with integer coefficients: Z_Q continues to the plane with its functional equation, its zeros form a configuration with multiplicities, and the local count of zeros holds; at each such form that represents 1, the explicit formula holds | grade: DERIVES | status: derived; the statement is the definition `FamilyStatement` (SIDEExplicitFormula/Schema/ZQ/Family.lean :152), given in full in *The Control at Discriminant −23*, §6
+    P :1890 K12 at v0.61 | claim: At every positive definite binary form with integer coefficients the Epstein zeta function continues with its functional equation and its zeros have the local count; at each such form that represents 1 the explicit formula holds | grade: DERIVES | status: derived; the properties the control shares with ζ, at every form
+  `SIDEExplicitFormula.Window.controlFailureExists` at SIDE-explicit-formula
+    E :167 E7 at v0.61 | claim: The criterion detects Z_Q0: Weil positivity on classK does not hold on the arithmetic side of its explicit formula, at a named test function supported within log 1024 | grade: DERIVES | status: derived
+    P :1887 K9 at v0.61 | claim: A named test function of the class makes the arithmetic side of the control's explicit formula negative: the criterion detects the control | grade: DERIVES | status: derived: a function of the class, supported in \|u\| ≤ log 1024, at which the arithmetic side has negative real part. The declaration's name is the kernel's own
+  `none_produce` at SIDE-kernel
+    E :172 E12 at v1.12 | claim: The per-class conditions on a real σ | grade: DERIVES for C₁ to C₄, each the equation σ = 1 − σ on a real σ; ENCODES-CONCLUSION for C₅, whose condition is defined as σ − 1/2 = 0; for C₆, DERIVES at the level of the model, from a count of active real constraints, one on the line and two off it; ENCODES-CONCLUSION for C₇ | status: derived as stated
+    P :1904 T8 at v1.12 | claim: No class's signature holds at a real σ ≠ 1/2 | grade: DERIVES for C₁ to C₄; ENCODES-CONCLUSION for C₅, whose condition is defined as σ − 1/2 = 0; DERIVES at the level of the model for C₆; ENCODES-CONCLUSION for C₇ | status: derived as real algebra for four classes; for C₅ it holds by the condition's definition; for C₆ from a count of active real constraints, the identification with the two conditions of a zero of ξ stand...
+  `techne_kernel_voice1.balance_theorem` at SIDE-kernel
+    E :171 E11 at v1.12 | claim: For a prime p and real σ, p^(−σ) = p^(−(1−σ)) exactly when σ = 1/2 | grade: DERIVES | status: derived
+    P :1903 T7 at v1.12 | claim: The balance theorem: for a prime p and real s, p^(−s) = p^(−(1−s)) if and only if s = 1/2 | grade: DERIVES | status: derived
+### (ii) pointers: the entering to this paper 1 ; this paper to the entering 2
+  E -> P, at Spectral inertness: This paper develops the controlled comparison, the experiment at the control, of the account of the companion monograph *A Place to Stand* (2026), whose criterion is compiled: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (16: account, classk, companion, comparison, compiled, control, controlled, criterion): For readers of the edition deposited in July 2026
+      | :2045 This section is for a reader of the edition deposited in July 2026 (v5.10.2). It says what that edition stated that does not stand, and what is true. Nothing here changes a compiled statement; each item is a correction of the monograph's wording to what its mathematics and its Lean support.
+      | :2047 **The edition called the account a proof; the account locates the Hypothesis at one statement.** The deposited edition headed its central statement "Theorem (Riemann's Theorem)", spoke throughout of "the proof", and in the same pages named one premise on which the syllogism rests (its §27.3). That p...
+      | :2049 **The five paths meet at the line, and the archimedean, the multiplicative and the geometric rest on one reflection.** The edition said five traditions identify σ = 1/2 "through disjoint machinery". Each identifies σ = 1/2 inside its own machinery, and three of them obtain it from the same reflectio...
+  P -> E, at How to Read This Work: - *Which Structure Confines the Zeros?*: the Euler product at the control and among the class zeta functions of class numbers 2 and 3 (Chapter 17).
+      beneath, the section of the paper pointed to, BY WORDS SHARED (7: class, control, euler, functions, numbers, product, zeta): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v3.1.10, 2026-12-17
+      | :7 ---
+  P -> E, at References (a reference entry): *Which Structure Confines the Zeros? The Euler Product, the Class Zeta Functions at Class Numbers 2 and 3, and the Weil Form Beside the Dedekind Zeta.* The Euler product at the control and among the class zeta functions of class numbers 2 and 3 (Chapter 17).
+      beneath, the section of the paper pointed to, BY WORDS SHARED (14: beside, class, confines, control, dedekind, euler, form, functions): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v3.1.10, 2026-12-17
+      | :7 ---
+### (iii) terms defined in both glossaries: 0 (the entering defines 9, this paper 49) ; near, for the read: 0
+
+## AGAINST *Balance and Positivity: What the Euler Product's Symmetry Gives and What the Explicit Formula Asks*
+### (i) declarations cited by both: 2 (the entering cites 28, this paper 21)
+  `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula
+    E :168 E8 at v0.61 | claim: For ζ the same inequality is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+    P :121 P1 at v0.61 | claim: Weil positivity on classK is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+  `SIDEExplicitFormula.Schema.ZQFamily.fam_criterion_of_represents_one` at SIDE-explicit-formula
+    E :175 E15 at v0.61 | claim: At each positive definite binary quadratic form with integer coefficients that represents 1: Weil positivity on classK, on the arithmetic side of the form's explicit formula, holds exactly when every zero of Z_Q away from 0, 1 and the negative integers has real part 1/2 | grade: DERIVES | status: derived; an equivalence at each form; the second declaration reads it at Q0 and returns the inequality of row E7
+    P :125 P5 at v0.61 | claim: At each positive definite binary form with integer coefficients that represents 1, Weil's inequality on the arithmetic side of the form's explicit formula holds on the test class exactly when every zero of the form's Epstein zeta function away from 0, 1 and the negative integers has real part 1/2 | grade: DERIVES | status: derived; an equivalence at each form, which decides neither side; read at the control it returns the failure compiled there (*The Control at Discriminant −23*, Theorem 6)
+### (ii) pointers: the entering to this paper 2 ; this paper to the entering 0
+  E -> P, at The balance identity: *Balance and Positivity* sets this identity beside Weil's inequality and says why the identity does not give the inequality.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (7: beside, does, give, inequality, says, sets, weil's): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v1.0.11, 2026-12-16
+      | :7 *Each Euler factor is symmetric about the line Re s = 1/2. The Riemann Hypothesis asks for more: that the primes, assembled, stay under the pole and archimedean terms of the explicit formula for every test function.*
+  E -> P, at References (a reference entry): *Balance and Positivity*, a companion paper.
+      beneath, the section of the paper pointed to, THE HEAD (no place named, fewer than three words shared): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v1.0.11, 2026-12-16
+      | :7 *Each Euler factor is symmetric about the line Re s = 1/2. The Riemann Hypothesis asks for more: that the primes, assembled, stay under the pole and archimedean terms of the explicit formula for every test function.*
+### (iii) terms defined in both glossaries: 0 (the entering defines 9, this paper 5) ; near, for the read: 0
+
+## AGAINST *Exhaustive Enumeration as a Mathematical Method*
+### (i) declarations cited by both: 3 (the entering cites 28, this paper 9)
+  `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula
+    E :168 E8 at v0.61 | claim: For ζ the same inequality is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+    P :130 M7 at v0.61 | claim: The second completeness condition at ξ(s): Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+  `SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero` at SIDE-explicit-formula
+    E :166 E6 at v0.61 | claim: Z_Q0 has a zero off the line | grade: DERIVES | status: derived; for the family, classical (Davenport–Heilbronn 1936; Voronin 1976)
+    P :131 M8 at v0.61 | claim: The Epstein zeta function of x² + xy + 6y² has a zero off the line | grade: DERIVES | status: derived; the control
+  `techne_kernel_voice1.balance_theorem` at SIDE-kernel
+    E :171 E11 at v1.12 | claim: For a prime p and real σ, p^(−σ) = p^(−(1−σ)) exactly when σ = 1/2 | grade: DERIVES | status: derived
+    P :126 M3 at v1.12 | claim: For a prime p and real σ, p^(−σ) = p^(−(1−σ)) exactly when σ = 1/2 | grade: DERIVES | status: derived
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 2
+  P -> E, at Related compiled instances of the template, developed elsewhere: *Which Structure Confines the Zeros?*, this collection
+      beneath, the section of the paper pointed to, THE HEAD (no place named, fewer than three words shared): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v3.1.10, 2026-12-17
+      | :7 ---
+  P -> E, at References (a reference entry): *Which Structure Confines the Zeros?*, a companion paper.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (3: confines, structure, zeros): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v3.1.10, 2026-12-17
+      | :7 ---
+### (iii) terms defined in both glossaries: 3 (the entering defines 9, this paper 13) ; near, for the read: 0
+  ζ(s)  |  ζ(s)
+    E :239 Riemann zeta function
+    P :166 Riemann zeta function
+  ξ(s)  |  ξ(s)
+    E :240 ½ s(s − 1) π^(−s/2) Γ(s/2) ζ(s)
+    P :167 ½ s(s − 1) π^(−s/2) Γ(s/2) ζ(s)
+  σ  |  σ
+    E :241 Real part of s
+    P :169 Real part of s
+
+## AGAINST *Index Arity at the Critical Line*
+### (i) declarations cited by both: 2 (the entering cites 28, this paper 19)
+  `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula
+    E :168 E8 at v0.61 | claim: For ζ the same inequality is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+    P :92 A1 at v0.61 | claim: Weil positivity on classK is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+  `SIDEExplicitFormula.Schema.ZQFamily.fam_criterion_of_represents_one` at SIDE-explicit-formula
+    E :175 E15 at v0.61 | claim: At each positive definite binary quadratic form with integer coefficients that represents 1: Weil positivity on classK, on the arithmetic side of the form's explicit formula, holds exactly when every zero of Z_Q away from 0, 1 and the negative integers has real part 1/2 | grade: DERIVES | status: derived; an equivalence at each form; the second declaration reads it at Q0 and returns the inequality of row E7
+    P :94 A3 at v0.61 | claim: At each positive definite binary form with integer coefficients that represents 1, Weil's inequality on the arithmetic side of the form's explicit formula holds on the test class exactly when every zero of the form's Epstein zeta function away from 0, 1 and the negative integers has real part 1/2 | grade: DERIVES | status: derived; an equivalence at each form, which decides neither side; read at the control it returns the failure compiled there (*The Control at Discriminant −23*, Theorem 6)
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 0
+### (iii) terms defined in both glossaries: 0 (the entering defines 9, this paper 4) ; near, for the read: 0
+
+## AGAINST *Invariance Barriers in Analytic Number Theory*
+### (i) declarations cited by both: 6 (the entering cites 28, this paper 30)
+  `SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero` at SIDE-explicit-formula
+    E :166 E6 at v0.61 | claim: Z_Q0 has a zero off the line | grade: DERIVES | status: derived; for the family, classical (Davenport–Heilbronn 1936; Voronin 1976)
+    P :150 D1 at v0.61 | claim: Z has a zero in its configuration with real part different from 1/2 | grade: DERIVES | status: derived
+  `SIDEExplicitFormula.Schema.ZQ.zeta_isMultiplicative_control` at SIDE-explicit-formula
+    E :164 E4 at v0.61 | claim: The coefficients of Z_Q0 are not multiplicative; those of ζ are | grade: DERIVES; the second restates Mathlib's statement | status: derived
+    P :154 D5 at v0.61 | claim: The coefficients of ζ are multiplicative | grade: DERIVES | status: derived; Mathlib's statement
+  `SIDEExplicitFormula.Schema.ZQ.zq_coeff_not_multiplicative` at SIDE-explicit-formula
+    E :164 E4 at v0.61 | claim: The coefficients of Z_Q0 are not multiplicative; those of ζ are | grade: DERIVES; the second restates Mathlib's statement | status: derived
+    P :153 D4 at v0.61 | claim: r(n)/2 is not multiplicative | grade: DERIVES | status: derived
+  `SIDEExplicitFormula.Schema.ZQ.zq_continuation` at SIDE-explicit-formula
+    E :161 E1 at v0.61 | claim: Z_Q0 continues to the plane and has the functional equation | grade: DERIVES | status: derived at this function; for the family of binary forms with integer coefficients, row E13; in more variables, classical (Poisson summation on the lattice)
+    P :145 A1 at v0.61 | claim: Z: the series converges on Re s > 1, continues holomorphically away from 1, satisfies the functional equation with (2π/√23)^(−s) Γ(s), and is real on the real axis | grade: DERIVES | status: derived
+  `SIDEExplicitFormula.Schema.ZQFamily.fam_criterion_of_represents_one` at SIDE-explicit-formula
+    E :175 E15 at v0.61 | claim: At each positive definite binary quadratic form with integer coefficients that represents 1: Weil positivity on classK, on the arithmetic side of the form's explicit formula, holds exactly when every zero of Z_Q away from 0, 1 and the negative integers has real part 1/2 | grade: DERIVES | status: derived; an equivalence at each form; the second declaration reads it at Q0 and returns the inequality of row E7
+    P :160 E3 at v0.61 | claim: At each positive definite binary form with integer coefficients that represents 1, Weil's inequality on the arithmetic side of the form's explicit formula holds on the test class exactly when every zero of the form's Epstein zeta function away from 0, 1 and the negative integers has real part 1/2 | grade: DERIVES | status: derived; an equivalence at each form, which decides neither side; read at the control it returns the failure compiled there (*The Control at Discriminant −23*, Theorem 6)
+  `SIDEExplicitFormula.Schema.ZQFamily.familyStatement_holds` at SIDE-explicit-formula
+    E :173 E13 at v0.61 | claim: At every positive definite binary quadratic form with integer coefficients: Z_Q continues to the plane with its functional equation, its zeros form a configuration with multiplicities, and the local count of zeros holds; at each such form that represents 1, the explicit formula holds | grade: DERIVES | status: derived; the statement is the definition `FamilyStatement` (SIDEExplicitFormula/Schema/ZQ/Family.lean :152), given in full in *The Control at Discriminant −23*, §6
+    P :159 E2 at v0.61 | claim: At every positive definite binary form with integer coefficients the Epstein zeta function continues with its functional equation and its zeros have the local count; at each such form that represents 1 the explicit formula holds | grade: DERIVES | status: derived; the properties the control shares with ζ, at every form
+### (ii) pointers: the entering to this paper 4 ; this paper to the entering 0
+  E -> P, at Why the Functional Equation Is Insufficient: *Invariance Barriers in Analytic Number Theory* proves this for a stated list of six analytic properties that ζ and Z_Q0 share.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (4: list, properties, proves, share): 4. Where the two functions part
+      | :65 **A zero off the line.** The completed function of Z has a zero with real part different from 1/2. This is compiled (D1): a closed square away from the line, on whose boundary the completed function is at least 10^(−12) in modulus while at the centre it is at most 6 · 10^(−13), so a zero lies inside...
+      | :67 **No Euler product.** r(2) = r(3) = 0 and r(6) = 4, so r(n)/2 is not multiplicative, while the coefficients of ζ are. Both are compiled (D4, D5). The class number of ℚ(√−23) is 3, and Z is the zeta function of one ideal class and not of the field.
+      | :69 The list T is silent on multiplicativity. That is the property the two functions do not share, and it is the property a proof must use.
+  E -> P, at Statements with no Lean statement: classical; the identities at this field are stated, with what was read of their sources, in *Invariance Barriers in Analytic Number Theory*, §5
+      beneath, the section of the paper pointed to, NAMED (§5): 5. The Euler product taken apart
+      | :73 "The Euler product" names more than one property, and the control does not lack all of them. This section sets ζ and Z among five other functions to show which part is absent at Z and what each part does when it stands without the others.
+      | :75 **Multiplicative coefficients and a product are one property.** For an absolutely convergent series Σ a(n) n^(−s) with a(1) = 1, the coefficients are multiplicative exactly when the series is a product over the primes of series in p^(−s). That multiplicative coefficients give a product is a theorem ...
+      | :77 | Function | Multiplicative coefficients | Functional equation | Zeros |
+  E -> P, at The reach of each statement: The field's data combined by class characters gives ζ_K and L(s, ψ), each with an Euler product; combined by forms it gives the Epstein functions, and Z_Q0 = (2/3)(ζ_K + 2 L(s, ψ)). The located zero belongs to the sum. Stated with its identities in *Invariance Barriers in Analytic Number Theory*, §5
+      beneath, the section of the paper pointed to, NAMED (§5): 5. The Euler product taken apart
+      | :73 "The Euler product" names more than one property, and the control does not lack all of them. This section sets ζ and Z among five other functions to show which part is absent at Z and what each part does when it stands without the others.
+      | :75 **Multiplicative coefficients and a product are one property.** For an absolutely convergent series Σ a(n) n^(−s) with a(1) = 1, the coefficients are multiplicative exactly when the series is a product over the primes of series in p^(−s). That multiplicative coefficients give a product is a theorem ...
+      | :77 | Function | Multiplicative coefficients | Functional equation | Zeros |
+  E -> P, at References (a reference entry): *Invariance Barriers in Analytic Number Theory*, a companion paper.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (5: analytic, barriers, invariance, number, theory): (the head)
+### (iii) terms defined in both glossaries: 0 (the entering defines 9, this paper 6) ; near, for the read: 0
+
+## AGAINST *Paths to the critical line*
+### (i) declarations cited by both: 7 (the entering cites 28, this paper 42)
+  `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula
+    E :168 E8 at v0.61 | claim: For ζ the same inequality is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+    P :242 §1, §2 at v0.61 | claim: Weil positivity on the named class is equivalent to the Riemann Hypothesis | grade: DERIVES | status: derived; the statement it concerns is equivalent to the Hypothesis
+  `SIDEExplicitFormula.Schema.ZQ.cQ_not_nonneg` at SIDE-explicit-formula
+    E :165 E5 at v0.61 | claim: The coefficients of the logarithmic derivative of Z_Q0 are not all nonnegative; the von Mangoldt function is nonnegative | grade: DERIVES; the second restates Mathlib's statement | status: derived
+    P :271 §5, §6 at v0.61 | claim: the coefficients of −Z′/Z at the control are not all nonnegative | grade: DERIVES | status: derived
+  `SIDEExplicitFormula.Schema.ZQ.zq_coeff_not_multiplicative` at SIDE-explicit-formula
+    E :164 E4 at v0.61 | claim: The coefficients of Z_Q0 are not multiplicative; those of ζ are | grade: DERIVES; the second restates Mathlib's statement | status: derived
+    P :245 §2, §3 at v0.61 | claim: the control's coefficients are not multiplicative | grade: DERIVES | status: derived; r(n)/2 is not multiplicative, at 2 and 3
+  `SIDEExplicitFormula.Schema.ZQ.zq_weil_positivity_fails` at SIDE-explicit-formula
+    E :167 E7 at v0.61 | claim: The criterion detects Z_Q0: Weil positivity on classK does not hold on the arithmetic side of its explicit formula, at a named test function supported within log 1024 | grade: DERIVES | status: derived
+    P :251 §2, §3 at v0.61 | claim: Weil's form is negative at a test function at the control | grade: DERIVES | status: derived; the criterion detects at the control
+  `SIDEExplicitFormula.Schema.ZQFamily.fam_criterion_of_represents_one` at SIDE-explicit-formula
+    E :175 E15 at v0.61 | claim: At each positive definite binary quadratic form with integer coefficients that represents 1: Weil positivity on classK, on the arithmetic side of the form's explicit formula, holds exactly when every zero of Z_Q away from 0, 1 and the negative integers has real part 1/2 | grade: DERIVES | status: derived; an equivalence at each form; the second declaration reads it at Q0 and returns the inequality of row E7
+    P :252 §2, §6 at v0.61 | claim: At each positive definite binary form with integer coefficients that represents 1, Weil's inequality on the arithmetic side of the form's explicit formula holds on the test class exactly when every zero of the form's Epstein zeta function away from 0, 1 and the negative integers has real part 1/2 | grade: DERIVES | status: derived; an equivalence at each form, which decides neither side; read at the control it returns the failure compiled there (*The Control at Discriminant −23*, Theorem 6)
+  `none_produce` at SIDE-kernel
+    E :172 E12 at v1.12 | claim: The per-class conditions on a real σ | grade: DERIVES for C₁ to C₄, each the equation σ = 1 − σ on a real σ; ENCODES-CONCLUSION for C₅, whose condition is defined as σ − 1/2 = 0; for C₆, DERIVES at the level of the model, from a count of active real constraints, one on the line and two off it; ENCODES-CONCLUSION for C₇ | status: derived as stated
+    P :259 R10 at v1.12 | claim: no class produces a zero off the line | grade: DERIVES of a model statement | status: derived for the model: six classes carry a condition on a real σ that holds at 1/2 alone, the seventh a constant
+  `techne_kernel_voice1.balance_theorem` at SIDE-kernel
+    E :171 E11 at v1.12 | claim: For a prime p and real σ, p^(−σ) = p^(−(1−σ)) exactly when σ = 1/2 | grade: DERIVES | status: derived
+    P :244 R2 at v1.12 | claim: each prime power is balanced exactly at 1/2 | grade: DERIVES | status: derived; a statement about prime powers
+### (ii) pointers: the entering to this paper 1 ; this paper to the entering 0
+  E -> P, at Spectral inertness: The routes to the line, each with its standing at this control, are set out in the companion census *Paths to the Critical Line*.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (4: census, control, routes, standing): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v1.18, 2026-12-16
+      | :7 *A census of routes to the Riemann Hypothesis, each with what it establishes, its premise and its standing.*
+### (iii) terms defined in both glossaries: 0 (the entering defines 9, this paper 10) ; near, for the read: 0
+
+## AGAINST *Simplicity of Riemann Zeros*
+### (i) declarations cited by both: 0 (the entering cites 28, this paper 29)
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 0
+### (iii) terms defined in both glossaries: 0 (the entering defines 9, this paper 5) ; near, for the read: 0
+
+## AGAINST *The Silence of Foundations*
+### (i) declarations cited by both: 5 (the entering cites 28, this paper 15)
+  `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula
+    E :168 E8 at v0.61 | claim: For ζ the same inequality is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+    P :175 S13 at v0.61 | claim: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+  `SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero` at SIDE-explicit-formula
+    E :166 E6 at v0.61 | claim: Z_Q0 has a zero off the line | grade: DERIVES | status: derived; for the family, classical (Davenport–Heilbronn 1936; Voronin 1976)
+    P :173 S11 at v0.61 | claim: The Epstein zeta function of x² + xy + 6y² has a zero off the line | grade: DERIVES | status: derived; the control
+  `SIDEExplicitFormula.Schema.ZQ.zq_coeff_not_multiplicative` at SIDE-explicit-formula
+    E :164 E4 at v0.61 | claim: The coefficients of Z_Q0 are not multiplicative; those of ζ are | grade: DERIVES; the second restates Mathlib's statement | status: derived
+    P :174 S12 at v0.61 | claim: The coefficients of that function are not multiplicative | grade: DERIVES | status: derived
+  `none_produce` at SIDE-kernel
+    E :172 E12 at v1.12 | claim: The per-class conditions on a real σ | grade: DERIVES for C₁ to C₄, each the equation σ = 1 − σ on a real σ; ENCODES-CONCLUSION for C₅, whose condition is defined as σ − 1/2 = 0; for C₆, DERIVES at the level of the model, from a count of active real constraints, one on the line and two off it; ENCODES-CONCLUSION for C₇ | status: derived as stated
+    P :172 S10 at v1.12 | claim: For the classes C₁ to C₄, the class's condition is the equation σ = 1 − σ on a real σ; for C₅ it is defined as σ − 1/2 = 0 | grade: DERIVES for C₁ to C₄, each the equation σ = 1 − σ on a real σ; ENCODES-CONCLUSION for C₅, whose condition is defined as σ − 1/2 = 0; for C₆, at the level of its count of constraints; ENCODES-CONCLUSION for C₇ | status: derived as stated
+  `techne_kernel_voice1.balance_theorem` at SIDE-kernel
+    E :171 E11 at v1.12 | claim: For a prime p and real σ, p^(−σ) = p^(−(1−σ)) exactly when σ = 1/2 | grade: DERIVES | status: derived
+    P :171 S9 at v1.12 | claim: For a prime p and real σ, p^(−σ) = p^(−(1−σ)) exactly when σ = 1/2 | grade: DERIVES | status: derived
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 0
+### (iii) terms defined in both glossaries: 2 (the entering defines 9, this paper 15) ; near, for the read: 0
+  ξ(s)  |  ξ(s)
+    E :240 ½ s(s − 1) π^(−s/2) Γ(s/2) ζ(s)
+    P :205 ½ s(s − 1) π^(−s/2) Γ(s/2) ζ(s)
+  σ  |  σ
+    E :241 Real part of s
+    P :208 Real part of s
+
+## AGAINST *Spectral Inertness of the Product Formula*
+### (i) declarations cited by both: 4 (the entering cites 28, this paper 10)
+  `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula
+    E :168 E8 at v0.61 | claim: For ζ the same inequality is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+    P :138 P8 at v0.61 | claim: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+  `SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero` at SIDE-explicit-formula
+    E :166 E6 at v0.61 | claim: Z_Q0 has a zero off the line | grade: DERIVES | status: derived; for the family, classical (Davenport–Heilbronn 1936; Voronin 1976)
+    P :136 P6 at v0.61 | claim: The Epstein zeta function of x² + xy + 6y² has a zero off the line | grade: DERIVES | status: derived; the control
+  `SIDEExplicitFormula.Schema.ZQ.zq_coeff_not_multiplicative` at SIDE-explicit-formula
+    E :164 E4 at v0.61 | claim: The coefficients of Z_Q0 are not multiplicative; those of ζ are | grade: DERIVES; the second restates Mathlib's statement | status: derived
+    P :137 P7 at v0.61 | claim: The coefficients of that function are not multiplicative | grade: DERIVES | status: derived
+  `SIDEExplicitFormula.Schema.ZQFamily.fam_criterion_of_represents_one` at SIDE-explicit-formula
+    E :175 E15 at v0.61 | claim: At each positive definite binary quadratic form with integer coefficients that represents 1: Weil positivity on classK, on the arithmetic side of the form's explicit formula, holds exactly when every zero of Z_Q away from 0, 1 and the negative integers has real part 1/2 | grade: DERIVES | status: derived; an equivalence at each form; the second declaration reads it at Q0 and returns the inequality of row E7
+    P :139 P9 at v0.61 | claim: At each positive definite binary form with integer coefficients that represents 1, Weil's inequality on the arithmetic side of the form's explicit formula holds on the test class exactly when every zero of the form's Epstein zeta function away from 0, 1 and the negative integers has real part 1/2 | grade: DERIVES | status: derived; an equivalence at each form, which decides neither side; read at the control it returns the failure compiled there (*The Control at Discriminant −23*, Theorem 6)
+### (ii) pointers: the entering to this paper 2 ; this paper to the entering 1
+  E -> P, at Spectral inertness: The product formula ∏_v |x|_v = 1 is spectrally inert in the Tate construction (*Spectral Inertness of the Product Formula*, this collection): it builds the integration domain but introduces no constraint depending on the spectral parameter s.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (11: builds, constraint, construction, depending, domain, inert, integration, introduces): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v3.6, 2026-12-16
+      | :7 ---
+  E -> P, at References (a reference entry): *Spectral Inertness of the Product Formula*, a companion paper.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (5: companion, formula, inertness, product, spectral): Consequences
+      | :65 **Corollary (Two Sources and an Interface).**
+      | :66 All zero-location constraints in the Tate construction of ξ(s) trace to ℚ's field structure, and within it to the two structures that carry s:
+      | :67 **Additive structure** (ℚ, +): Poisson summation produces the functional equation ξ(s) = ξ(1−s).
+  P -> E, at Consequences: The size bound on the coefficients stands with the Euler product (*Which Structure Confines the Zeros?*, this collection).
+      beneath, the section of the paper pointed to, BY WORDS SHARED (6: bound, coefficients, euler, product, size, stands): For readers of the edition deposited in July 2026
+      | :222 The edition deposited as v2.3 on 24 July 2026 said the following, which this edition replaces.
+      | :224 | The deposited edition said | What is true |
+      | :225 |:--|:--|
+### (iii) terms defined in both glossaries: 4 (the entering defines 9, this paper 12) ; near, for the read: 0
+  ζ(s)  |  ζ(s)
+    E :239 Riemann zeta function
+    P :174 Riemann zeta function
+  ξ(s)  |  ξ(s)
+    E :240 ½ s(s − 1) π^(−s/2) Γ(s/2) ζ(s)
+    P :173 ½ s(s − 1) Λ(s), Riemann's entire function
+  σ  |  σ
+    E :241 Real part of s
+    P :180 Real part of s
+  S  |  s
+    E :247 the Selberg class, in the section Extensions; the non-principal prime sum, in the section The mechanism
+    P :179 Spectral parameter (s = σ + it)
+
+## AGAINST *The Alpöge Archive Beside Weil's Criterion and Its Control at Discriminant −23: What Each Shows That the Other Does Not*
+### (i) declarations cited by both: 5 (the entering cites 28, this paper 39)
+  `C2Walk.c2_least_negative` at SIDE-explicit-formula
+    E :170 E10 at v0.61 | claim: At each of the eighteen imaginary quadratic fields of class number 2: the least n at which the coefficient of log(Z_Q/2) is negative, and its value there | grade: DERIVES for the table of coefficients as the kernel defines them from the form's representation numbers | status: derived; that the eighteen fields are all those of class number 2 is classical (Baker 1971; Stark 1975, Theorem 1, read at text)
+    P :287 T15 at v0.61 | claim: For the form of each of eighteen fields of class number two: the least index at which the coefficient of log(Z_Q/2) is negative, and its value | grade: DERIVES for the table of coefficients as SIDE-explicit-formula defines them | status: derived; that the eighteen are all such fields is Stark's theorem, cited
+  `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula
+    E :168 E8 at v0.61 | claim: For ζ the same inequality is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+    P :272 T1 at v0.61 | claim: Weil positivity on classK is equivalent to the Riemann Hypothesis | grade: DERIVES | status: derived; equivalent to the Hypothesis
+  `SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero` at SIDE-explicit-formula
+    E :166 E6 at v0.61 | claim: Z_Q0 has a zero off the line | grade: DERIVES | status: derived; for the family, classical (Davenport–Heilbronn 1936; Voronin 1976)
+    P :274 T3 at v0.61 | claim: The control has a zero in its configuration with real part not 1/2 | grade: DERIVES | status: derived
+  `SIDEExplicitFormula.Schema.ZQFamily.fam_criterion_of_represents_one` at SIDE-explicit-formula
+    E :175 E15 at v0.61 | claim: At each positive definite binary quadratic form with integer coefficients that represents 1: Weil positivity on classK, on the arithmetic side of the form's explicit formula, holds exactly when every zero of Z_Q away from 0, 1 and the negative integers has real part 1/2 | grade: DERIVES | status: derived; an equivalence at each form; the second declaration reads it at Q0 and returns the inequality of row E7
+    P :304 T32 at v0.61 | claim: At each positive definite binary form with integer coefficients that represents 1, Weil's inequality on the arithmetic side of the form's explicit formula holds on the test class exactly when every zero of the form's Epstein zeta function away from 0, 1 and the negative integers has real part 1/2 | grade: DERIVES | status: derived; an equivalence at each form, which decides neither side; read at the control it returns the failure compiled there (*The Control at Discriminant −23*, Theorem 6)
+  `SIDEExplicitFormula.Window.controlFailureExists` at SIDE-explicit-formula
+    E :167 E7 at v0.61 | claim: The criterion detects Z_Q0: Weil positivity on classK does not hold on the arithmetic side of its explicit formula, at a named test function supported within log 1024 | grade: DERIVES | status: derived
+    P :275 T4 at v0.61 | claim: The control's arithmetic side is negative at a test function of classK supported in [−log 1024, log 1024] | grade: DERIVES | status: derived; detected at the control
+### (ii) pointers: the entering to this paper 1 ; this paper to the entering 2
+  E -> P, at The figure: On the full window the control's form has a negative eigenvalue from λ² = 28 on, against λ² near 933 on the family of two functions computed earlier and the compiled window λ² = 1024 (*The Alpöge Archive Beside Weil's Criterion*, §7).
+      beneath, the section of the paper pointed to, NAMED (§7): 7. The criterion window by window
+      | :141 **The window form.** Weil positivity on classK holds if and only if, for every bound L, it holds on the test functions of classK that vanish outside [−L, L] (T16). Positivity on a window passes to every smaller window (T17). At the control, positivity does not hold on the window L = log 1024 (T7), n...
+      | :143 **The same form in recent work.** *Paths to the critical line* places the Weil form restricted to a window in its literature: for each window it is the form of a self-adjoint operator with discrete spectrum bounded below, in the work of Connes, Consani and Moscovici and of Suzuki. Andrews, Connes an...
+      | :145 Two differences should be stated. Our window is on k, the autocorrelation; theirs is on the function itself. Our class is twice continuously differentiable; theirs is square integrable. The two statements "for every window" are each equivalent to the Hypothesis, and so to each other. That the two fo...
+  P -> E, at 1. The objects: *The Control at Discriminant −23* is the home of both, and *Which Structure Confines the Zeros?* sets the control beside ζ as a comparison in which one structure is changed.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (5: beside, both, changed, comparison, discriminant): The result
+      | :40 **Theorem (Davenport–Heilbronn 1936; Voronin 1976 for the Epstein case).**
+      | :41 Let Q be a positive definite binary quadratic form with integer coefficients whose discriminant is the discriminant D of an imaginary quadratic field of class number above 1. Then Z_Q(s) has infinitely many zeros in Re s > 1 (Davenport–Heilbronn), and for any 1/2 < σ1 < σ2 < 1 and T large it has at ...
+      | :44 | Property | Riemann ζ | Epstein Z_Q |
+  P -> E, at 8. Location and order: The first row is classical: a zeta function of a form of class number above one has infinitely many zeros to the right of 1 (Davenport and Heilbronn) and inside the strip off the line (Voronin), as *Which Structure Confines the Zeros?* cites them.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (17: above, cites, class, classical, davenport, form, function, heilbronn): Statements with no Lean statement
+      | :181 | Claim | Where it stands |
+      | :182 |:--|:--|
+      | :183 | For class number above 1: infinitely many zeros in Re s > 1, and at least cT zeros in any strip strictly between 1/2 and 1 | classical: Davenport–Heilbronn 1936 and Voronin 1976, as stated in Lee 2012; of the originals, the two notes of Davenport and Heilbronn are read at their opening pages and V...
+### (iii) terms defined in both glossaries: 0 (the entering defines 9, this paper 11) ; near, for the read: 0
+
+## AGAINST *The Control at Discriminant −23: the Zeta Function of the Principal Form x² + xy + 6y²*
+### (i) declarations cited by both: 19 (the entering cites 28, this paper 121)
+  `C2Walk.c2_least_negative` at SIDE-explicit-formula
+    E :170 E10 at v0.61 | claim: At each of the eighteen imaginary quadratic fields of class number 2: the least n at which the coefficient of log(Z_Q/2) is negative, and its value there | grade: DERIVES for the table of coefficients as the kernel defines them from the form's representation numbers | status: derived; that the eighteen fields are all those of class number 2 is classical (Baker 1971; Stark 1975, Theorem 1, read at text)
+    P :479 §5 at v0.61 | claim: least negative index and value at the eighteen fields of class number 2 | grade: DERIVES | status: derived, on the list of fields as written; that the list is complete is carried from a source
+  `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula
+    E :168 E8 at v0.61 | claim: For ζ the same inequality is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+    P :409 §2 at v0.61 | claim: it is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+  `SIDEExplicitFormula.Schema.Wide.pc_online` at SIDE-explicit-formula
+    E :169 E9 at v0.61 | claim: The same schema where the conclusion is true: two points on the line; a zero of ζ on the line between heights 12 and 16 | grade: DERIVES | status: derived
+    P :412 §2 at v0.61 | claim: two points on the line: the conclusion drawn | grade: DERIVES | status: derived
+  `SIDEExplicitFormula.Schema.ZQ.EF.zq_count_instance` at SIDE-explicit-formula
+    E :163 E3 at v0.61 | claim: The local count of zeros holds for Z_Q0 | grade: DERIVES | status: derived
+    P :486 §6 at v0.61 | claim: the count at the instance | grade: DERIVES | status: derived
+  `SIDEExplicitFormula.Schema.ZQ.EF.zq_explicit_formula_instance` at SIDE-explicit-formula
+    E :162 E2 at v0.61 | claim: The explicit formula holds for Z_Q0 | grade: DERIVES | status: derived
+    P :487 §6 at v0.61 | claim: the explicit formula at the instance | grade: DERIVES | status: derived
+  `SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero` at SIDE-explicit-formula
+    E :166 E6 at v0.61 | claim: Z_Q0 has a zero off the line | grade: DERIVES | status: derived; for the family, classical (Davenport–Heilbronn 1936; Voronin 1976)
+    P :442 T3 at v0.61 | claim: a zero of Z off the line | grade: DERIVES | status: derived
+  `SIDEExplicitFormula.Schema.ZQ.cQ_not_nonneg` at SIDE-explicit-formula
+    E :165 E5 at v0.61 | claim: The coefficients of the logarithmic derivative of Z_Q0 are not all nonnegative; the von Mangoldt function is nonnegative | grade: DERIVES; the second restates Mathlib's statement | status: derived
+    P :474 §5 at v0.61 | claim: the c(n) are not all nonnegative | grade: DERIVES | status: derived
+  `SIDEExplicitFormula.Schema.ZQ.vonMangoldt_nonneg_control` at SIDE-explicit-formula
+    E :165 E5 at v0.61 | claim: The coefficients of the logarithmic derivative of Z_Q0 are not all nonnegative; the von Mangoldt function is nonnegative | grade: DERIVES; the second restates Mathlib's statement | status: derived
+    P :476 §5 at v0.61 | claim: Λ(n) ≥ 0 | grade: DERIVES | status: derived; Mathlib's statement
+  `SIDEExplicitFormula.Schema.ZQ.zeta_isMultiplicative_control` at SIDE-explicit-formula
+    E :164 E4 at v0.61 | claim: The coefficients of Z_Q0 are not multiplicative; those of ζ are | grade: DERIVES; the second restates Mathlib's statement | status: derived
+    P :463 §5 at v0.61 | claim: ζ's coefficients are multiplicative | grade: DERIVES | status: derived; Mathlib's statement
+  `SIDEExplicitFormula.Schema.ZQ.zq_coeff_not_multiplicative` at SIDE-explicit-formula
+    E :164 E4 at v0.61 | claim: The coefficients of Z_Q0 are not multiplicative; those of ζ are | grade: DERIVES; the second restates Mathlib's statement | status: derived
+    P :462 §5 at v0.61 | claim: r(n)/2 is not multiplicative | grade: DERIVES | status: derived
+  `SIDEExplicitFormula.Schema.ZQ.zq_continuation` at SIDE-explicit-formula
+    E :161 E1 at v0.61 | claim: Z_Q0 continues to the plane and has the functional equation | grade: DERIVES | status: derived at this function; for the family of binary forms with integer coefficients, row E13; in more variables, classical (Poisson summation on the lattice)
+    P :480 §6 at v0.61 | claim: continuation and functional equation | grade: DERIVES | status: derived
+  `SIDEExplicitFormula.Schema.ZQ.zq_weil_positivity_fails` at SIDE-explicit-formula
+    E :167 E7 at v0.61 | claim: The criterion detects Z_Q0: Weil positivity on classK does not hold on the arithmetic side of its explicit formula, at a named test function supported within log 1024 | grade: DERIVES | status: derived
+    P :410 T1 at v0.61 | claim: W_Z ≥ 0 does not hold on the test class | grade: DERIVES | status: derived; the criterion detects at the control
+  `SIDEExplicitFormula.Schema.ZQFamily.famR_formTwoOneThree_one` at SIDE-explicit-formula
+    E :174 E14 at v0.61 | claim: The same at 2x² + xy + 3y², the form of Z_Q1, which does not represent 1 | grade: DERIVES | status: derived, from row E13; no explicit formula is stated at this form
+    P :506 §6 at v0.61 | claim: 2x² + xy + 3y² does not take the value 1, and its least value is 2 | grade: DERIVES | status: derived
+  `SIDEExplicitFormula.Schema.ZQFamily.fam_criterion_control` at SIDE-explicit-formula
+    E :175 E15 at v0.61 | claim: At each positive definite binary quadratic form with integer coefficients that represents 1: Weil positivity on classK, on the arithmetic side of the form's explicit formula, holds exactly when every zero of Z_Q away from 0, 1 and the negative integers has real part 1/2 | grade: DERIVES | status: derived; an equivalence at each form; the second declaration reads it at Q0 and returns the inequality of row E7
+    P :510 §6 at v0.61 | claim: the criterion read at (1, 1, 6) returns Theorem 1's inequality | grade: DERIVES | status: derived, from Theorem 6 and the located zero, and not from Theorem 1; a control on the build
+  `SIDEExplicitFormula.Schema.ZQFamily.fam_criterion_of_represents_one` at SIDE-explicit-formula
+    E :175 E15 at v0.61 | claim: At each positive definite binary quadratic form with integer coefficients that represents 1: Weil positivity on classK, on the arithmetic side of the form's explicit formula, holds exactly when every zero of Z_Q away from 0, 1 and the negative integers has real part 1/2 | grade: DERIVES | status: derived; an equivalence at each form; the second declaration reads it at Q0 and returns the inequality of row E7
+    P :509 T6 at v0.61 | claim: the criterion at every form that represents 1 | grade: DERIVES | status: derived; stated at the form's own function, with the one hypothesis that the form represents 1; at each form, equivalent to the location of that form's zeros
+  `SIDEExplicitFormula.Schema.ZQFamily.familyBody_control_two_one_three` at SIDE-explicit-formula
+    E :174 E14 at v0.61 | claim: The same at 2x² + xy + 3y², the form of Z_Q1, which does not represent 1 | grade: DERIVES | status: derived, from row E13; no explicit formula is stated at this form
+    P :507 §6 at v0.61 | claim: the statement at 2x² + xy + 3y², the form of Z₁ | grade: DERIVES | status: derived, from `familyStatement_holds`; a control on the build, at a form that does not represent 1
+  `SIDEExplicitFormula.Schema.ZQFamily.familyStatement_holds` at SIDE-explicit-formula
+    E :173 E13 at v0.61 | claim: At every positive definite binary quadratic form with integer coefficients: Z_Q continues to the plane with its functional equation, its zeros form a configuration with multiplicities, and the local count of zeros holds; at each such form that represents 1, the explicit formula holds | grade: DERIVES | status: derived; the statement is the definition `FamilyStatement` (SIDEExplicitFormula/Schema/ZQ/Family.lean :152), given in full in *The Control at Discriminant −23*, §6
+    P :503 §6 at v0.61 | claim: the statement holds at every form | grade: DERIVES | status: derived, from `familyBody_of_shape` at `famShape_all`
+  `SIDEExplicitFormula.Schema.ZetaBox.zeta_box` at SIDE-explicit-formula
+    E :169 E9 at v0.61 | claim: The same schema where the conclusion is true: two points on the line; a zero of ζ on the line between heights 12 and 16 | grade: DERIVES | status: derived
+    P :413 §2, §7 at v0.61 | claim: a zero of ζ on the line, 12 < Im < 16 | grade: DERIVES | status: derived
+  `SIDEExplicitFormula.Window.controlFailureExists` at SIDE-explicit-formula
+    E :167 E7 at v0.61 | claim: The criterion detects Z_Q0: Weil positivity on classK does not hold on the arithmetic side of its explicit formula, at a named test function supported within log 1024 | grade: DERIVES | status: derived
+    P :415 T2 at v0.61 | claim: its proof | grade: DERIVES | status: derived; the criterion detects at the control
+### (ii) pointers: the entering to this paper 3 ; this paper to the entering 1
+  E -> P, at What is compiled at Q0: Each line below is a theorem in Lean about the Epstein zeta function of Q0, about ζ or, in the last line, about the field of Q0, binding no premise, at SIDE-explicit-formula `v0.61` (`9644ae0`), the last line at `v0.62` (`ec8ac85`); *The Control at Discriminant −23* gives the statements in full.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (3: full, gives, statements): Placement
+      | :577 This paper is the account of one function, used across the programme as the case where the conclusion is false.
+      | :579 - ***Weil positivity is equivalent to the Riemann Hypothesis: the criterion compiled in Lean, with a control it detects*** states Weil positivity on the test class and its equivalence with the location of zeros, at ζ and at primitive Dirichlet characters. §2 to §4 here supply the case where the ineq...
+      | :580 - ***Which Structure Confines*** compares families with and without an Euler product. §5 supplies the compiled statements of what this member lacks.
+  E -> P, at Correspondence: derived; the statement is the definition `FamilyStatement` (SIDEExplicitFormula/Schema/ZQ/Family.lean :152), given in full in *The Control at Discriminant −23*, §6
+      beneath, the section of the paper pointed to, NAMED (§6): 6. The explicit formula and the count at the control and at its family
+      | :249 Detection from a zero uses three facts about Z: its zeros form a configuration, the count holds, and the explicit formula holds. Detection from the coefficients uses the definition of the c(n). Each is a theorem for this form, compiled with no hypothesis.
+      | :251 **Continuation and functional equation.** The series Σ r(n) n^(−s) converges absolutely on Re s > 1 and agrees there with a function holomorphic away from s = 1 and real on the real axis, and (2π/√23)^(−s) Γ(s) Z(s) is unchanged by s ↦ 1 − s on the strip. The proof builds Λ from the theta function Σ...
+      | :253 **The zeros.** The zeros of Z away from 0, 1 and the trivial zeros −1, −2, …, each with its order, lie in −1/2 < Re s < 3/2, are closed under ρ ↦ 1 − ρ̄ with equal orders, and are finitely many in each window of ordinates.
+  E -> P, at References (a reference entry): A. Baker, *Imaginary quadratic fields with class number 2*, Ann. of Math. (2) 94 (1971), 139–152. Not read; named with Stark's paper in the kernel's file (C2Walk.lean, the docstring of `walk`), and cited as *The Control at Discriminant −23* cites it, through Watkins (2004).
+      beneath, the section of the paper pointed to, BY WORDS SHARED (13: baker, cited, cites, class, fields, imaginary, lean, math): References
+      | :599 *Computational workflow assisted by various LLM instances. Mathematical content, strategies of argument, and editorial decisions are the author's.*
+      | :601 - A. Baker, *Imaginary quadratic fields with class number 2*, Ann. of Math. (2) 94 (1971), 139–152. Cited through Watkins (2004), who states the classification.
+      | :602 - P. T. Bateman and E. Grosswald, *On Epstein's zeta function*, Acta Arith. 9 (1964), 365–373. Cited through Stark (1967, §1), who states the result.
+  P -> E, at Placement: - ***Which Structure Confines*** compares families with and without an Euler product.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (4: compares, euler, families, product): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v3.1.10, 2026-12-17
+      | :7 ---
+### (iii) terms defined in both glossaries: 0 (the entering defines 9, this paper 7) ; near, for the read: 0
+
+## AGAINST *The Exclusion Argument for ξ(s), Step by Step: Where Each Step Stands and What the Control at −23 Shows*
+### (i) declarations cited by both: 5 (the entering cites 28, this paper 20)
+  `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula
+    E :168 E8 at v0.61 | claim: For ζ the same inequality is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+    P :146 E6 at v0.61 | claim: Weil positivity on the test class is equivalent to the Riemann Hypothesis | grade: DERIVES | status: derived; equivalent to the Hypothesis
+  `SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero` at SIDE-explicit-formula
+    E :166 E6 at v0.61 | claim: Z_Q0 has a zero off the line | grade: DERIVES | status: derived; for the family, classical (Davenport–Heilbronn 1936; Voronin 1976)
+    P :153 E13 at v0.61 | claim: The control has a zero with real part not 1/2 | grade: DERIVES | status: derived
+  `SIDEExplicitFormula.Schema.ZQFamily.fam_criterion_of_represents_one` at SIDE-explicit-formula
+    E :175 E15 at v0.61 | claim: At each positive definite binary quadratic form with integer coefficients that represents 1: Weil positivity on classK, on the arithmetic side of the form's explicit formula, holds exactly when every zero of Z_Q away from 0, 1 and the negative integers has real part 1/2 | grade: DERIVES | status: derived; an equivalence at each form; the second declaration reads it at Q0 and returns the inequality of row E7
+    P :158 E18 at v0.61 | claim: At each positive definite binary form with integer coefficients that represents 1, Weil's inequality on the arithmetic side of the form's explicit formula holds on the test class exactly when every zero of the form's Epstein zeta function away from 0, 1 and the negative integers has real part 1/2 | grade: DERIVES | status: derived; an equivalence at each form, which decides neither side; read at the control it returns the failure compiled there (*The Control at Discriminant −23*, Theorem 6)
+  `none_produce` at SIDE-kernel
+    E :172 E12 at v1.12 | claim: The per-class conditions on a real σ | grade: DERIVES for C₁ to C₄, each the equation σ = 1 − σ on a real σ; ENCODES-CONCLUSION for C₅, whose condition is defined as σ − 1/2 = 0; for C₆, DERIVES at the level of the model, from a count of active real constraints, one on the line and two off it; ENCODES-CONCLUSION for C₇ | status: derived as stated
+    P :144 E4 at v1.12 | claim: No class's condition holds off 1/2 | grade: DERIVES of a model statement | status: derived for the conditions as defined; about σ and about no function
+  `techne_kernel_voice1.balance_theorem` at SIDE-kernel
+    E :171 E11 at v1.12 | claim: For a prime p and real σ, p^(−σ) = p^(−(1−σ)) exactly when σ = 1/2 | grade: DERIVES | status: derived
+    P :152 E12 at v1.12 | claim: The balance at a prime holds exactly at 1/2 | grade: DERIVES | status: derived
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 0
+### (iii) terms defined in both glossaries: 0 (the entering defines 9, this paper 9) ; near, for the read: 0
+
+## AGAINST *The Instructions in the Specification of ξ(s), Stage by Stage: Which Structures Bear on the Zeros and the Condition Each Carries*
+### (i) declarations cited by both: 3 (the entering cites 28, this paper 13)
+  `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula
+    E :168 E8 at v0.61 | claim: For ζ the same inequality is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+    P :223 C12 at v0.61 | claim: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+  `SIDEExplicitFormula.Schema.ZQ.zq_coeff_not_multiplicative` at SIDE-explicit-formula
+    E :164 E4 at v0.61 | claim: The coefficients of Z_Q0 are not multiplicative; those of ζ are | grade: DERIVES; the second restates Mathlib's statement | status: derived
+    P :224 C13 at v0.61 | claim: The coefficients of the Epstein zeta function of x² + xy + 6y² are not multiplicative | grade: DERIVES | status: derived
+  `none_produce` at SIDE-kernel
+    E :172 E12 at v1.12 | claim: The per-class conditions on a real σ | grade: DERIVES for C₁ to C₄, each the equation σ = 1 − σ on a real σ; ENCODES-CONCLUSION for C₅, whose condition is defined as σ − 1/2 = 0; for C₆, DERIVES at the level of the model, from a count of active real constraints, one on the line and two off it; ENCODES-CONCLUSION for C₇ | status: derived as stated
+    P :215 C4 at v1.12 | claim: The per-class conditions on a real σ | grade: DERIVES for C₁ to C₄, each the equation σ = 1 − σ on a real σ; ENCODES-CONCLUSION for C₅, whose condition is defined as σ − 1/2 = 0; for C₆, DERIVES at the level of the model, from a count of active real constraints, one on the line and two off it; ENCODES-CONCLUSION for C₇, whose contribution is defined constant in σ | status: derived as stated; that C₆ and C₇ are these conditions at ξ(s) is on the page
+### (ii) pointers: the entering to this paper 3 ; this paper to the entering 0
+  E -> P, at Spectral inertness: All zero-location constraints trace to ℚ's field structure: to its additive group and its multiplicative group, the distributive law being the interface between the two, which carries nothing in s (*The Instructions in the Specification of ξ(s), Stage by Stage*, this collection).
+      beneath, the section of the paper pointed to, BY WORDS SHARED (10: additive, carries, collection, constraints, distributive, group, interface, multiplicative): The Formation
+      | :143 **Statement (Structural Count).**
+      | :144 Under the relation of the Definition, the specification n² → θ → ξ has seven mechanism classes, with formation (n₁, n₂, n₃, n₄) = (2, 3, 2, 0).
+      | :147 *The count, stage by stage.*
+  E -> P, at Spectral inertness: All zero-location constraints trace to ℚ's field structure: to its additive group and its multiplicative group, the distributive law being the interface between the two, which carries nothing in s (*The Instructions in the Specification of ξ(s), Stage by Stage*, this collection).
+      beneath, the section of the paper pointed to, BY WORDS SHARED (10: additive, carries, collection, constraints, distributive, group, interface, multiplicative): The Formation
+      | :143 **Statement (Structural Count).**
+      | :144 Under the relation of the Definition, the specification n² → θ → ξ has seven mechanism classes, with formation (n₁, n₂, n₃, n₄) = (2, 3, 2, 0).
+      | :147 *The count, stage by stage.*
+  E -> P, at References (a reference entry): *The Instructions in the Specification of ξ(s), Stage by Stage: Which Structures Bear on the Zeros and the Condition Each Carries*, a companion paper, formerly *The Seven Mechanism Classes of ξ(s)*.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (13: bear, carries, classes, companion, condition, formerly, instructions, mechanism): (the head)
+      | :3 *Formerly* The Seven Mechanism Classes of ξ(s).
+      | :5 SIDE Door research laboratory
+      | :7 v5.7, 2026-12-16
+### (iii) terms defined in both glossaries: 3 (the entering defines 9, this paper 14) ; near, for the read: 0
+  ζ(s)  |  ζ(s)
+    E :239 Riemann zeta function
+    P :253 Riemann zeta function
+  ξ(s)  |  ξ(s)
+    E :240 ½ s(s − 1) π^(−s/2) Γ(s/2) ζ(s)
+    P :252 ½ s(s − 1) π^(−s/2) Γ(s/2) ζ(s)
+  σ  |  σ
+    E :241 Real part of s
+    P :255 Real part of s
+
+## AGAINST *The Level Curves of the Real Part of ξ: the Geometric Path to the Line, One Zero on Each Arc, and Where the Hadamard Sum Stops*
+### (i) declarations cited by both: 0 (the entering cites 28, this paper 12)
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 0
+### (iii) terms defined in both glossaries: 0 (the entering defines 9, this paper 5) ; near, for the read: 0
+
+## AGAINST *The Pair {2, 3} and the Seven Quadratic Fields of Conductor Dividing 24*
+### (i) declarations cited by both: 1 (the entering cites 28, this paper 20)
+  `SIDEExplicitFormula.Schema.ZQFamily.fam_criterion_of_represents_one` at SIDE-explicit-formula
+    E :175 E15 at v0.61 | claim: At each positive definite binary quadratic form with integer coefficients that represents 1: Weil positivity on classK, on the arithmetic side of the form's explicit formula, holds exactly when every zero of Z_Q away from 0, 1 and the negative integers has real part 1/2 | grade: DERIVES | status: derived; an equivalence at each form; the second declaration reads it at Q0 and returns the inequality of row E7
+    P :114 W1 at v0.61 | claim: At each positive definite binary form with integer coefficients that represents 1, Weil's inequality on the arithmetic side of the form's explicit formula holds on the test class exactly when every zero of the form's Epstein zeta function away from 0, 1 and the negative integers has real part 1/2 | grade: DERIVES | status: derived; an equivalence at each form, which decides neither side; read at the control it returns the failure compiled there (*The Control at Discriminant −23*, Theorem 6)
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 1
+  P -> E, at 8. Where this touches the account of ξ, and what is not carried: - The field of §6, of discriminant −24, is one of the eighteen imaginary quadratic fields of class number 2 at which *Which Structure Confines the Zeros?* sets the zeta function of the principal class beside the field's (its row E10).
+      beneath, the section of the paper pointed to, BY WORDS SHARED (11: class, discriminant, eighteen, field, field's, fields, function, imaginary): Correspondence
+      | :157 The Lean for each statement is in SIDE-explicit-formula at tag `v0.61` (`9644ae0`), for rows E16 and E17 at tag `v0.62` (`ec8ac85`), and SIDE-kernel at tag `v1.12` (`a635255`). To check a row, open the file at the tag and print the axioms of the name. The axiom profile of the rows is read from the b...
+      | :159 | Label | Claim | Declaration | Kernel and tag | File and line | Grade | Status |
+      | :160 |:--|:--|:--|:--|:--|:--|:--|
+### (iii) terms defined in both glossaries: 0 (the entering defines 9, this paper 5) ; near, for the read: 0
+
+## AGAINST *The Residue of the Riemann Hypothesis*
+### (i) declarations cited by both: 5 (the entering cites 28, this paper 43)
+  `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula
+    E :168 E8 at v0.61 | claim: For ζ the same inequality is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+    P :211 A1 at v0.61 | claim: Weil positivity on classK is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+  `SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero` at SIDE-explicit-formula
+    E :166 E6 at v0.61 | claim: Z_Q0 has a zero off the line | grade: DERIVES | status: derived; for the family, classical (Davenport–Heilbronn 1936; Voronin 1976)
+    P :220 C1 at v0.61 | claim: The control has a zero off the line | grade: DERIVES | status: derived
+  `SIDEExplicitFormula.Schema.ZQ.cQ_not_nonneg` at SIDE-explicit-formula
+    E :165 E5 at v0.61 | claim: The coefficients of the logarithmic derivative of Z_Q0 are not all nonnegative; the von Mangoldt function is nonnegative | grade: DERIVES; the second restates Mathlib's statement | status: derived
+    P :221 C2 at v0.61 | claim: The coefficients of the control's logarithmic derivative are not all nonnegative; the von Mangoldt function is nonnegative | grade: DERIVES; the second restates Mathlib's statement | status: derived
+  `SIDEExplicitFormula.Schema.ZQ.vonMangoldt_nonneg_control` at SIDE-explicit-formula
+    E :165 E5 at v0.61 | claim: The coefficients of the logarithmic derivative of Z_Q0 are not all nonnegative; the von Mangoldt function is nonnegative | grade: DERIVES; the second restates Mathlib's statement | status: derived
+    P :221 C2 at v0.61 | claim: The coefficients of the control's logarithmic derivative are not all nonnegative; the von Mangoldt function is nonnegative | grade: DERIVES; the second restates Mathlib's statement | status: derived
+  `SIDEExplicitFormula.Schema.ZetaBox.zeta_box` at SIDE-explicit-formula
+    E :169 E9 at v0.61 | claim: The same schema where the conclusion is true: two points on the line; a zero of ζ on the line between heights 12 and 16 | grade: DERIVES | status: derived
+    P :226 Z1 at v0.61 | claim: ζ has a zero on the line with ordinate between 12 and 16 | grade: DERIVES | status: derived
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 0
+### (iii) terms defined in both glossaries: 0 (the entering defines 9, this paper 9) ; near, for the read: 0
+
+## AGAINST *The Unconditional Surround of ξ*
+### (i) declarations cited by both: 4 (the entering cites 28, this paper 54)
+  `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula
+    E :168 E8 at v0.61 | claim: For ζ the same inequality is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+    P :155 A1 at v0.61 | claim: Weil positivity on classK is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+  `SIDEExplicitFormula.Schema.ZQFamily.fam_criterion_of_represents_one` at SIDE-explicit-formula
+    E :175 E15 at v0.61 | claim: At each positive definite binary quadratic form with integer coefficients that represents 1: Weil positivity on classK, on the arithmetic side of the form's explicit formula, holds exactly when every zero of Z_Q away from 0, 1 and the negative integers has real part 1/2 | grade: DERIVES | status: derived; an equivalence at each form; the second declaration reads it at Q0 and returns the inequality of row E7
+    P :189 Z6 at v0.61 | claim: At each positive definite binary form with integer coefficients that represents 1, Weil's inequality on the arithmetic side of the form's explicit formula holds on the test class exactly when every zero of the form's Epstein zeta function away from 0, 1 and the negative integers has real part 1/2 | grade: DERIVES | status: derived; an equivalence at each form, which decides neither side; read at the control it returns the failure compiled there (*The Control at Discriminant −23*, Theorem 6)
+  `none_produce` at SIDE-kernel
+    E :172 E12 at v1.12 | claim: The per-class conditions on a real σ | grade: DERIVES for C₁ to C₄, each the equation σ = 1 − σ on a real σ; ENCODES-CONCLUSION for C₅, whose condition is defined as σ − 1/2 = 0; for C₆, DERIVES at the level of the model, from a count of active real constraints, one on the line and two off it; ENCODES-CONCLUSION for C₇ | status: derived as stated
+    P :169 F7 at v1.12 | claim: No class's condition holds at a σ other than 1/2 | grade: DERIVES of a model statement | status: derived for the conditions as defined; a statement about σ and about no function; the axioms of `produces_offline` are in the print of the build at v1.12
+  `techne_kernel_voice1.balance_theorem` at SIDE-kernel
+    E :171 E11 at v1.12 | claim: For a prime p and real σ, p^(−σ) = p^(−(1−σ)) exactly when σ = 1/2 | grade: DERIVES | status: derived
+    P :165 F3 at v1.12 | claim: For every prime p, p^(−σ) = p^(−(1−σ)) exactly at σ = 1/2 | grade: DERIVES | status: derived; a statement about a real σ
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 0
+### (iii) terms defined in both glossaries: 0 (the entering defines 9, this paper 11) ; near, for the read: 0
+
+## AGAINST *The Third Identity Element of Arithmetic*
+### (i) declarations cited by both: 2 (the entering cites 28, this paper 16)
+  `SIDEExplicitFormula.B321.h2_sign_iff_rh` at SIDE-explicit-formula
+    E :168 E8 at v0.61 | claim: For ζ the same inequality is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+    P :198 I8 at v0.61 | claim: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis | grade: DERIVES | status: equivalent to the Hypothesis
+  `techne_kernel_voice1.balance_theorem` at SIDE-kernel
+    E :171 E11 at v1.12 | claim: For a prime p and real σ, p^(−σ) = p^(−(1−σ)) exactly when σ = 1/2 | grade: DERIVES | status: derived
+    P :189 I1 at v1.12 | claim: For a prime p and real σ, p^(−σ) = p^(−(1−σ)) exactly when σ = 1/2 | grade: DERIVES | status: derived
+### (ii) pointers: the entering to this paper 0 ; this paper to the entering 0
+### (iii) terms defined in both glossaries: 3 (the entering defines 9, this paper 11) ; near, for the read: 0
+  ζ(s)  |  ζ(s)
+    E :239 Riemann zeta function
+    P :242 Riemann zeta function
+  ξ(s)  |  ξ(s)
+    E :240 ½ s(s − 1) π^(−s/2) Γ(s/2) ζ(s)
+    P :243 ½ s(s − 1) Λ(s), where Λ(s) = π^(−s/2) Γ(s/2) ζ(s) is the completed zeta function
+  σ  |  σ
+    E :241 Real part of s
+    P :241 Real part of s
+
+## AGAINST *Weil positivity is equivalent to the Riemann Hypothesis: the criterion compiled in Lean, with a control it detects*
+### (i) declarations cited by both: 4 (the entering cites 28, this paper 41)
+  `SIDEExplicitFormula.Schema.ZQFamily.fam_criterion_of_represents_one` at SIDE-explicit-formula
+    E :175 E15 at v0.61 | claim: At each positive definite binary quadratic form with integer coefficients that represents 1: Weil positivity on classK, on the arithmetic side of the form's explicit formula, holds exactly when every zero of Z_Q away from 0, 1 and the negative integers has real part 1/2 | grade: DERIVES | status: derived; an equivalence at each form; the second declaration reads it at Q0 and returns the inequality of row E7
+    P :78 C35 at v0.61 | claim: at each positive definite binary quadratic form with integer coefficients that represents 1: the inequality on the arithmetic side of the form's explicit formula holds on the class exactly when every zero of its Epstein zeta function away from 0, 1 and the negative integers has real part 1/2 | grade: DERIVES | status: derived; stated at the form's own function, with the one hypothesis that the form represents 1; equivalent, at each form, to the location of that form's zeros; read at Z it returns C12 (`fam_criterion...
+  `SIDEExplicitFormula.Schema.ZQFamily.familyStatement_holds` at SIDE-explicit-formula
+    E :173 E13 at v0.61 | claim: At every positive definite binary quadratic form with integer coefficients: Z_Q continues to the plane with its functional equation, its zeros form a configuration with multiplicities, and the local count of zeros holds; at each such form that represents 1, the explicit formula holds | grade: DERIVES | status: derived; the statement is the definition `FamilyStatement` (SIDEExplicitFormula/Schema/ZQ/Family.lean :152), given in full in *The Control at Discriminant −23*, §6
+    P :77 C34 at v0.61 | claim: at every positive definite binary quadratic form with integer coefficients: continuation, functional equation, the zeros as a configuration and the local count; at each such form that represents 1, the explicit formula | grade: DERIVES | status: derived; the statement is the definition `FamilyStatement` (`SIDEExplicitFormula/Schema/ZQ/Family.lean` :152); *The Control at Discriminant −23*, §6, gives it in full
+  `SIDEExplicitFormula.Window.controlFailureExists` at SIDE-explicit-formula
+    E :167 E7 at v0.61 | claim: The criterion detects Z_Q0: Weil positivity on classK does not hold on the arithmetic side of its explicit formula, at a named test function supported within log 1024 | grade: DERIVES | status: derived
+    P :56 C13 at v0.61 | claim: the detecting test function at Z, vanishing outside [−log 1024, log 1024] | grade: DERIVES | status: derived; detected at the control from its coefficients
+  `none_produce` at SIDE-kernel
+    E :172 E12 at v1.12 | claim: The per-class conditions on a real σ | grade: DERIVES for C₁ to C₄, each the equation σ = 1 − σ on a real σ; ENCODES-CONCLUSION for C₅, whose condition is defined as σ − 1/2 = 0; for C₆, DERIVES at the level of the model, from a count of active real constraints, one on the line and two off it; ENCODES-CONCLUSION for C₇ | status: derived as stated
+    P :70 C27 at v1.12 | claim: no class's condition holds | grade: DERIVES of a model statement | status: derived for the conditions as defined; a statement about σ and about no function
+### (ii) pointers: the entering to this paper 1 ; this paper to the entering 1
+  E -> P, at For readers of the edition deposited in July 2026: At one Epstein function the comparison is compiled (E1 to E7), and across the families tested it is observed. For ζ the criterion is compiled as equivalent to the Riemann Hypothesis (E8); where the Hypothesis stands is stated in *Weil Positivity Is Equivalent to the Riemann Hypothesis*.
+      beneath, the section of the paper pointed to, THE HEAD (no place named, fewer than three words shared): (the head)
+      | :3 SIDE Door research laboratory
+      | :5 v3.10, 2026-12-16
+      | :7 **The statement.** Let h be a twice continuously differentiable function on the real line with compact support. Let k = h ∗ h̃ be its autocorrelation, where h̃(x) is the complex conjugate of h(−x), and suppose k is even. Write k̂(z) = ∫ k(u) e^{izu} du, Λ for the von Mangoldt function and ψ = Γ′/Γ. ...
+  P -> E, at Placement: - ***Which Structure Confines the Zeros?*** sets the control among families with and without an Euler product: the record across function classes, the closed form at class number 2, and Weil's form read with the control's prime weights and with those of the field's zeta function.
+      beneath, the section of the paper pointed to, BY WORDS SHARED (14: class, control, control's, euler, field's, form, function, number): The figure
+      | :88 At the two onset windows of the principal form Q0 = x² + xy + 6y² of discriminant −23 and class number 3, a = 6.838396011 and a = 10.38532711, the Weil form was read twice: with Q0's prime weights, and with those of the Dedekind zeta function ζ_K of K = ℚ(√−23), which carries an Euler product. Every...
+### (iii) terms defined in both glossaries: 0 (the entering defines 9, this paper 11) ; near, for the read: 0
+
+## (iv) THE CORRECTED CLAIMS (data/b775_claims.txt, 16 claims): the entering paper`s sentences 383, matched 1, claims met 1 ; the needles are the seat`s reading of each claim`s left-hand side, and a second matcher counts the sentences naming its subject alone, not printed
+  (C1) the needles: proof of the riemann hypothesis ; \bproves? the (?:riemann )?hypothesis ; certified premise ; rests on (?:a|one) (?:single )?(?:certified )?premise ; matched 1 ; the subject (\bprov\w*|\bproof\b) named in 8 sentence(s)
+      :232 "the one certified premise", and the closing line's "a proof of Theorem (RH)"
+      THE CLAIM AS MADE: The monograph is a proof of the Riemann Hypothesis, or rests on one certified premise | WHAT STANDS: The criterion is compiled: Weil positivity on classK is equivalent to the Hypothesis; where the Hypothesis stands is stated in one place | ITS HOME: Weil Positivity Is Equivalent to the Riemann Hypothesis
+  (C2) the needles: \b(?:route|path|register)s?\b[^.]{0,80}\b(?:closes|closed|reach(?:es)? the (?:critical )?line|places? the zeros) ; matched 0 ; the subject (\broutes?\b|\bpaths?\b|\bregisters?\b) named in 2 sentence(s)
+  (C3) the needles: monoton\w*[^.]{0,120}\bequivalent ; \bequivalent[^.]{0,120}monoton\w* ; matched 0 ; the subject (monoton) named in 0 sentence(s)
+  (C4) the needles: seven (?:mechanism )?classes[^.]{0,160}(?:seven )?(?:quadratic )?fields ; quadratic fields[^.]{0,160}seven (?:mechanism )?classes ; \bone object\b ; \bpair(?:ed|ing)\b[^.]{0,80}\b(?:classes|fields)\b ; matched 0 ; the subject (quadratic fields?|mechanism class) named in 5 sentence(s)
+  (C5) the needles: (?:conservation of spectra|spectral(?:ly)? inert\w*)[^.]{0,160}\b(?:lean|compiled|verified|formali[sz]ed)\b ; \b(?:lean|compiled|verified|formali[sz]ed)\b[^.]{0,160}(?:conservation of spectra|spectral(?:ly)? inert\w*) ; matched 0 ; the subject (conservation of spectra|spectral(?:ly)? inert) named in 1 sentence(s)
+  (C6) the needles: barrier[^.]{0,120}(?:\bZFC\b|formal system|unprovab|cannot be proved|independen) ; (?:\bZFC\b|formal system)[^.]{0,120}barrier ; formal system ; cannot be proved ; unprovab\w* ; matched 0 ; the subject (barrier|\bZFC\b|formal system) named in 3 sentence(s)
+  (C7) the needles: criterion[^.]{0,120}\b(?:prov\w*|refut\w*|fails?)\b[^.]{0,80}\bcontrol ; control[^.]{0,80}\brefut\w* ; matched 0 ; the subject (\bcontrol\b) named in 10 sentence(s)
+  (C8) the needles: \b34\s*(?:to|\u2013|-)\s*60\b ; widths?[^.]{0,60}\b34\b ; matched 0 ; the subject (\bwidths?\b) named in 0 sentence(s)
+  (C9) the needles: li coefficients?[^.]{0,160}\b(?:lean|compiled|derived|finite range|first \d) ; \u03bb_n\s*(?:>|\u2265)\s*0[^.]{0,100}(?:n\s*\u2264|up to|lean) ; matched 0 ; the subject (li coefficient|λ_n) named in 0 sentence(s)
+  (C10) the needles: \b(?:every|all|each) (?:nontrivial )?zeros?[^.]{0,40}\b(?:is|are) (?:proved )?simple ; simplicity[^.]{0,60}\b(?:is proved|proved|established|a theorem|derived)\b ; matched 0 ; the subject (simpl(?:e|icity)) named in 1 sentence(s)
+  (C11) the needles: conductor (?:of|is) 24 ; \bmodulus 24 ; conductor[^.]{0,60}\ball seven ; matched 0 ; the subject (conductor|modulus) named in 4 sentence(s)
+  (C12) the needles: braid group[^.]{0,120}universal ; universal central extension ; matched 0 ; the subject (braid|central extension) named in 0 sentence(s)
+  (C13) the needles: five times ; \bfive tests?\b ; correlation study ; tested[^.]{0,60}known answers ; matched 0 ; the subject (\btests?\b|\btested\b|correlation) named in 16 sentence(s)
+  (C14) the needles: \bone identification ; single identification ; count of (?:the )?classes[^.]{0,80}\b(?:finding|result|theorem) ; \b(?:finding|result)[^.]{0,80}count of (?:the )?classes ; exhaustive catalogue[^.]{0,120}identification ; matched 0 ; the subject (catalogue|identification|count of (?:the )?classes) named in 0 sentence(s)
+  (C15) the needles: finite euler product ; \bno (?:analytic |meromorphic )?continuation ; matched 0 ; the subject (euler product) named in 38 sentence(s)
+  (C16) the needles: fix(?:es|ed)? (?:each|every) point ; \bpointwise\b ; fixes the (?:critical )?line ; matched 0 ; the subject (\bfix(?:es|ed)?\b) named in 2 sentence(s)
+
+### ### **THE SWEEP FOR TEXT WSC: PAPERS INSIDE 19 ; (i) DECLARATIONS BOTH CITE 83 ; (ii) POINTERS 28 (THE SECTION BENEATH NAMED 4, BY WORDS SHARED 21, THE HEAD 3) ; (iii) TERMS IN BOTH 15, NEAR 0 ; (iv) SENTENCES MATCHED 1 OF 383, CLAIMS MET 1 OF 16 ; THE ENTERING PAPER`S ROWS REFUSED 0 ; IT DECIDES NOTHING.**
