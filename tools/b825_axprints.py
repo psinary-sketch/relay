@@ -76,7 +76,7 @@ def axioms_of(text):
 def decl_lines(srcs, nms):
     out = {}
     for n in nms:
-        short = n.split('Schema.ZQFamily.', 1)[1]
+        short = n.split('Schema.Field23.', 1)[1] if 'Schema.Field23.' in n else n.rsplit('.', 1)[-1]   # ### b825: the act's names stand under Schema.Field23 (b813's under Schema.ZQFamily), mended after its first dry stopped on the split
         pat = re.compile(r'^\s*(?:@\[[^\]]*\]\s*)?(?:noncomputable\s+|private\s+|protected\s+)*(?:def|theorem|lemma|structure|abbrev|instance|class|inductive)\s+%s(?=[\s:({\[]|$)'
                          % re.escape(short))
         hit = [(p, i) for p, src in srcs.items() for i, l in enumerate(src.split(NL), 1) if pat.match(l)]
@@ -156,7 +156,7 @@ def main():
     within = sum(1 for _n, p, _l, _d in rows if set(p) <= set(STD))
     nodecl = [n for n, _p, _l, d in rows if d is None]
     L = ['b825 -- (R435)(5)(iii): THE PRINTS TAKEN BY NAME FROM THE RUN FROM SOURCE AT THE COMMIT TO BE TAGGED, READ BEFORE THE TAG, IN THE FORM OF data/b808_axiom_prints.txt (tools/b825_axprints.py)', '',
-         '### the names: the %d lines %s appends to print_targets.txt against %s (%s), [T](4)`s fam_criterion_of_represents_one among them'
+         '### the names: the %d lines %s appends to print_targets.txt against %s (%s), [T](2)`s field23_rhs_fam among them'
          % (len(new), tip[:8], BASE_TAG, BASE[:8]),
          '### (git, read only); the run from source: dispatch %d, run %d, RUNS/ef-%d, its ref.txt naming %s, its build'
          % (disp[0]['n'], run, run, tip[:8]),
