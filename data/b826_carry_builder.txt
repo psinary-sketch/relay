@@ -1,0 +1,89 @@
+b826 -- THE CARRY BY DIFF (tools/standing/carry.py): tools/b823_builder.py -> tools/b826_builder.py (2026-12-17T14:24:34Z)
+
+### the substitution alone (b823 -> b826, R433 -> R436); 241 lines, 28 changed
+### SHIFTED PAST WHAT EXISTS: :2 b826_builder; :32 b826_builder; :107 b826_builder; :162 b826_builder
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b823_builder.py
+  +++ tools/b826_builder.py
+  @@ -2,3 +2,3 @@
+  -"""tools/b823_builder.py -- b823, (R433)(5)(b): THE MAP'S BUILDER IN ITS CHECK MODE, WHICH WRITES NOTHING, OVER THE FIVE EDITIONS, each in
+  -the place of its predecessor among the twenty inside, against the kernels at the tags the editions cite. b823, (R433)(2)(dg): carried from
+  -tools/b822_builder.py by tools/standing/fold.py carry (data/b823_carry_builder.txt), then by scratch mk_checks823.py the count 5 and the
+  +"""tools/b826_builder.py -- b826, (R436)(5)(b): THE MAP'S BUILDER IN ITS CHECK MODE, WHICH WRITES NOTHING, OVER THE FIVE EDITIONS, each in
+  +the place of its predecessor among the twenty inside, against the kernels at the tags the editions cite. b826, (R436)(2)(dg): carried from
+  +tools/b822_builder.py by tools/standing/fold.py carry (data/b826_carry_builder.txt), then by scratch mk_checks823.py the count 5 and the
+  @@ -6,2 +6,2 @@
+  -edited. b822's paragraph, as carried: b823, (R433)(2)(dd): carried from
+  -tools/b822_builder.py by tools/standing/fold.py carry (data/b823_carry_builder.txt), then by the Edit tool the count 8 and the bank's labels
+  +edited. b822's paragraph, as carried: b826, (R436)(2)(dd): carried from
+  +tools/b822_builder.py by tools/standing/fold.py carry (data/b826_carry_builder.txt), then by the Edit tool the count 8 and the bank's labels
+  @@ -9,2 +9,2 @@
+  -paragraph, as carried: b823, (R433)(2)(da): carried from
+  -tools/b822_builder.py by tools/standing/fold.py carry (data/b823_carry_builder.txt), then by the Edit tool the count 10 and the bank's labels
+  +paragraph, as carried: b826, (R436)(2)(da): carried from
+  +tools/b822_builder.py by tools/standing/fold.py carry (data/b826_carry_builder.txt), then by the Edit tool the count 10 and the bank's labels
+  @@ -12,3 +12,3 @@
+  -paragraph, as carried (the substitution reads b823 and (R433) where b822 wrote b822 and (R432)): (R433)(2)(cx): copied from
+  -tools/b817_builder.py by scratch carry820.py, the module and file names alone substituted (data/b823_carry_builder.txt); then by the Edit
+  -tool the count 20, the bank's head under (R433)(5)(b) and its labels (THE TWENTY EDITIONS; the firing control's v7.0 added beside the
+  +paragraph, as carried (the substitution reads b826 and (R436) where b822 wrote b822 and (R432)): (R436)(2)(cx): copied from
+  +tools/b817_builder.py by scratch carry820.py, the module and file names alone substituted (data/b826_carry_builder.txt); then by the Edit
+  +tool the count 20, the bank's head under (R436)(5)(b) and its labels (THE TWENTY EDITIONS; the firing control's v7.0 added beside the
+  @@ -21,1 +21,1 @@
+  -((R427)(2)(co)) and committed before any run, its count the nineteen editions written (relay data/b823_editions.json, its papers whose
+  +((R427)(2)(co)) and committed before any run, its count the nineteen editions written (relay data/b826_editions.json, its papers whose
+  @@ -32,2 +32,2 @@
+  -  python -X utf8 -I -u tools/b823_builder.py <scratch folder>     the copies made under that folder (each in a new folder, none removed);
+  -                                                                   one bank written, data/b823_builder_check.txt, mode x
+  +  python -X utf8 -I -u tools/b826_builder.py <scratch folder>     the copies made under that folder (each in a new folder, none removed);
+  +                                                                   one bank written, data/b826_builder_check.txt, mode x
+  @@ -53,1 +53,1 @@
+  -import b823_worklist as K   # noqa: E402
+  +import b826_worklist as K   # noqa: E402
+  @@ -58,1 +58,1 @@
+  -BANK = os.path.join(RELAY, 'data', 'b823_builder_check.txt')
+  +BANK = os.path.join(RELAY, 'data', 'b826_builder_check.txt')
+  @@ -101,1 +101,1 @@
+  -    # ### Control at Discriminant -23 v1.11 (data/b823_editions_accepted.json) together in the place of the papers inside, banked apart
+  +    # ### Control at Discriminant -23 v1.11 (data/b826_editions_accepted.json) together in the place of the papers inside, banked apart
+  @@ -105,1 +105,1 @@
+  -        BANK = os.path.join(RELAY, 'data', 'b823_builder_check_twenty.txt')
+  +        BANK = os.path.join(RELAY, 'data', 'b826_builder_check_twenty.txt')
+  @@ -107,1 +107,1 @@
+  -        die('USAGE: b823_builder.py [--twenty] <scratch folder>')
+  +        die('USAGE: b826_builder.py [--twenty] <scratch folder>')
+  @@ -114,1 +114,1 @@
+  -    eds = [e for e in json.load(io.open(os.path.join(RELAY, 'data', 'b823_editions.json'), encoding='utf-8'))['papers']
+  +    eds = [e for e in json.load(io.open(os.path.join(RELAY, 'data', 'b826_editions.json'), encoding='utf-8'))['papers']
+  @@ -116,1 +116,1 @@
+  -    if len(eds) != 5:   # ### b823 ((R433)(2)(dg), (5)(b)): the five editions written; the count and the bank's labels set, nothing else
+  +    if len(eds) != 5:   # ### b826 ((R436)(2)(dg), (5)(b)): the five editions written; the count and the bank's labels set, nothing else
+  @@ -119,1 +119,1 @@
+  -        acc = [e for e in json.load(io.open(os.path.join(RELAY, 'data', 'b823_editions_accepted.json'), encoding='utf-8'))['papers']
+  +        acc = [e for e in json.load(io.open(os.path.join(RELAY, 'data', 'b826_editions_accepted.json'), encoding='utf-8'))['papers']
+  @@ -134,1 +134,1 @@
+  -    builder = os.path.join(SP, 'b823_build_lean_map_%s_%s.py' % (cl8, stamp))
+  +    builder = os.path.join(SP, 'b826_build_lean_map_%s_%s.py' % (cl8, stamp))
+  @@ -161,2 +161,2 @@
+  -    p('b823 -- (R433)(5)(b): THE MAP`S BUILDER IN ITS CHECK MODE OVER THE NINETEEN EDITIONS TOGETHER IN THE PLACE OF THE PAPERS INSIDE, '
+  -      'by tools/b823_builder.py (%s)' % time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()))
+  +    p('b826 -- (R436)(5)(b): THE MAP`S BUILDER IN ITS CHECK MODE OVER THE NINETEEN EDITIONS TOGETHER IN THE PLACE OF THE PAPERS INSIDE, '
+  +      'by tools/b826_builder.py (%s)' % time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()))
+  @@ -180,1 +180,1 @@
+  -        d = os.path.join(SP, 'b823_builder_%s_%s' % (stamp, tag))
+  +        d = os.path.join(SP, 'b826_builder_%s_%s' % (stamp, tag))
+  @@ -224,2 +224,2 @@
+  -        'beside the edition v7.10', 'beside the edition v7.16')   # ### b823: the labels of the bank set for this act's five editions; A Place to Stand v7.16 takes v7.15's place, beside which the firing control adds v7.0
+  -    # ### b822's line, as history (carried as b823): ... 'THE TEN EDITIONS' ... .replace('beside the edition v7.10', 'beside the edition v7.14')
+  +        'beside the edition v7.10', 'beside the edition v7.16')   # ### b826: the labels of the bank set for this act's five editions; A Place to Stand v7.16 takes v7.15's place, beside which the firing control adds v7.0
+  +    # ### b822's line, as history (carried as b826): ... 'THE TEN EDITIONS' ... .replace('beside the edition v7.10', 'beside the edition v7.14')
+  @@ -236,1 +236,1 @@
+  -    print('written %s' % ('data/b823_builder_check_twenty.txt' if TW else 'data/b823_builder_check.txt'))
+  +    print('written %s' % ('data/b826_builder_check_twenty.txt' if TW else 'data/b826_builder_check.txt'))
+
+### ### **CARRIED tools/b826_builder.py ; LINES 241 ; CHANGED 28 ; SHIFTED 4 (WRITTEN BY --shifted) ; CITES OF AN ABSENT BANK 0**
