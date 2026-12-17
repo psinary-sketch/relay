@@ -1,0 +1,69 @@
+b825 -- GROUP (b) OF (R435)(4): THE FIELD'S ARITHMETIC SIDE IN THE FAMILY'S FORM, [T](2), WITH THE CONTROL OF [T](4)(ii)
+
+### read from the kernel's tree at SIDE-explicit-formula ec8ac850 (the act's branch push-b825-field) and from the artifacts of dispatches 2 to 5
+### (RUNS/ef-<run>) by tools/b825_controls.py read; the rows in data/b825_dispatch_rows.json. Line counts by tools/standing/peek.py count.
+### Group (b) begun at 04:48Z, inside the bound of (3)(c) (07:21:39Z).
+
+## THE DISPOSITION: COMPILED at SIDE-explicit-formula ec8ac850, dispatch 5, run 49983611170
+  dispatch 5, at ec8ac850, the restore on: KERNEL; the exit file 0; the built ref equal; COMPLETED UNDER THE HOLD 2026-12-17T05:27:59Z
+    restarts 0 of cap 0; no stop; sorry warnings 0; errors 0; lint warnings only (tactics of a `first` never executed, if_neg deprecated)
+  THE DISPATCHES BEFORE IT, each BREAKS with sorry 0, the restore on, each read before the next was sent:
+    dispatch 2, 519de303, run 49979705685: Duplication.lean :139:16, the unknown identifier re_ofNat_mul; FamSide.lean not reached
+    dispatch 3, a905a443, run 49981382802: Duplication.lean :138:59, unsolved goals: simp turned the cast of log 2 back into Complex.log 2
+      and left (Complex.log 2).re = Real.log 2
+    dispatch 4, 1c33d4b7, run 49982392668: Duplication.lean built; FamSide.lean :52:56, the unknown identifier chi4_nat_three_mod_four
+      (Mathlib's name is under ZMod.), the unsolved goal it left at :48, and dsimp with nothing to do at :213 and :219
+  THE FILES: Schema/Field23/Duplication.lean 158 lines and Schema/Field23/FamSide.lean 262 lines, new ; the print list 27 lines added
+    (7 for Duplication.lean, 20 for FamSide.lean) ; no file standing at v0.61 edited ; no list of imports edited (the workflow imports the
+    target as a module)
+
+## THE PRINTS: NOT READ AT THIS DISPATCH, TAKEN AT THE RUN FROM SOURCE BY (5)(iii)
+  As at group (a): the print stopped at maxErrors 100 (101 error lines, the first an unknown constant of a module the two-target build does
+  not hold), before the act's names at the list's end; each of the act's 55 names reads NO AXIOMS LINE at this dispatch.
+
+## THE ROUTE AND THE GRADE ((3)(f), [T](5)(iv), (4)(d))
+  ROUTE B: Mathlib at the pin states no duplication formula of the digamma function (data/b825_route_read.txt); it states Legendre's for the
+  Gamma function, Complex.Gamma_mul_Gamma_add_half (Beta.lean :559). The digamma formula is proved from it by the logarithmic derivative
+  (digamma_add_digamma_add_half). No premise is named. THE GRADE OF [T](2): DERIVES. THE HYPOTHESIS ON k: membership of B321.classK alone;
+  the archimedean step takes less, ContDiff R 2 k with compact support (arch_sum_23).
+
+## [T](2), files SIDEExplicitFormula/Schema/Field23/Duplication.lean and FamSide.lean at ec8ac850
+  Duplication.lean
+  :59  digamma_add_digamma_add_half {z} (hz : 0 < z.re) : digamma z + digamma (z + 1/2) = 2 * digamma (2*z) - 2 * Complex.log 2
+  :120 digamma_re_dup (r : ℝ) : (digamma (1/4 + I*r/2)).re + (digamma (3/4 + I*r/2)).re = 2 * (digamma (1/2 + I*r)).re - 2 * Real.log 2
+  :149 log_brackets_23 : -Real.log π + Real.log (23/π) - 2 * Real.log 2 = -2 * Real.log (2π/√23)
+       with :35 ne_neg_nat_of_re_pos, :44 differentiableAt_Gamma_of_re_pos, :48 two_cpow_ne_zero, :53 hasDerivAt_two_cpow
+  FamSide.lean
+  (o) :48 chi23_neg_one : chi23 (-1) = -1 ; :56 chi23_not_even ; :63 parity_chi23 : parity chi23 = 1 ;
+      :69 gammaBracket_chi23 (r) : gammaBracket_chi chi23 r = (digamma (3/4 + I*r/2)).re + Real.log (23/π)
+  (i) :98 bracket_sum_23 (r) : Zeta23.EF.gammaBracket r + gammaBracket_chi chi23 r = famBracket control r ; with :86 control_neg_disc
+  (ii) :165 arch_sum_23 (hk : ContDiff ℝ 2 k) (hkc : HasCompactSupport k) : archTerm k + archTerm_chi chi23 k = famArch control k ;
+      with :110 integrable_paperFT_mul_digamma_re, :133 re_quarter, :136 im_quarter_le, :142 integrable_paperFT_gammaBracket,
+      :153 integrable_paperFT_gammaBracket_chi23
+  (iii) :183 def c23 n := Λ(n) * (1 + ((quadraticChar (ZMod 23) n : ℤ) : ℝ)) ; :199 chi23_conj ;
+      :207 prime_sum_23 (hk : classK k) : primeSum k + primeSum_chi chi23 k = primeTermQ c23 k
+  [T](2) :233 field23_rhs_fam (hk : classK k) : field23Config.rhs k = poleTerm k - primeTermQ c23 k + famArch control k
+      :242 field23_minus_control (hk : classK k) : field23Config.rhs k - (poleTerm k - primeTermQ (famC control) k + famArch control k)
+            = primeTermQ (famC control) k - primeTermQ c23 k
+      :249 field23_one_sign_fam : (∀ n, 0 ≤ c23 n) ∧ famC control 48 < 0
+  THE CONTROL OF [T](4)(ii), a control: :186 c23_cast (n) : ((c23 n : ℝ) : ℂ) = field23Coeff n ; :193 c23_nonneg, read from the compiled
+      field23_coeff_nonneg through c23_cast and not proved a second time ; :256 field23_rhs_archTermQ (hk : classK k) :
+      field23Config.rhs k = poleTerm k - primeTermQ c23 k + archTermQ k, by famArch_control (Family.lean :192).
+  THE STATEMENTS: in the ruling's mathematics; their Lean wording the seat's. The one-sign statement reads famC control 48 < 0 through
+      famC_control and Window.cQ_least_negative (data/b825_misses.txt (iv)).
+
+## THE LEADS OF [T](5) BEARING ON THIS GROUP
+  (iii) THE PARITY OF chi23: CHECKED AND USED (quadraticChar_neg_one with ZMod.chi4_nat_three_mod_four, 23 leaving 3 on division by 4).
+  (iv) THE DUPLICATION FORMULA: route A CHECKED AND STRUCK (Mathlib at the pin has no digamma duplication); route B CHECKED AND USED; route C
+      NOT MET (no premise needed). The log terms: CHECKED AND USED (log_brackets_23).
+  (v) ONE INTEGRAL: CHECKED AND USED (each integrand integrable by GRHWeil.integrable_mul_of_decay_log, the bound of the digamma function on
+      the strip 1/4 ≤ re ≤ 2 by GRHWeil.digamma_growth_strip_wide, the pattern of FamMain.famArch_split).
+  (vi) ONE SERIES: CHECKED AND USED (each prime sum summable by GRHWeil.summable_mul_log_of_bounded_support; chi23 real, k even).
+  (vii) THE ORDER OF THE COMPLEX NUMBERS: CHECKED AND USED, opened in the file's head as scoped (ComplexOrder) for c23_nonneg.
+
+## WHAT THE FILES ARE AND ARE NOT (their heads)
+  An identity between two arithmetic sides the kernel already holds; it decides no inequality and does not say the two configurations have
+  the same zeros. That the schema's sum is the Dedekind zeta function of the field is cited and the hypothesis of no theorem. Nothing locates
+  a zero; nothing proves or refutes the Hypothesis.
+
+### ### **GROUP (b): COMPILED AT ec8ac850, DISPATCH 5, RUN 49983611170, KERNEL, SORRY 0 ; DISPATCHES 2 TO 5, THREE BREAKS BEFORE IT ; 27 THEOREMS AND ONE DEF ; 420 LINES ; ROUTE B ; THE GRADE DERIVES, ON classK ALONE ; PRINTS AT THE RUN FROM SOURCE.**
