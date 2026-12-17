@@ -320,6 +320,17 @@ v1.40.22, (R423)(2), (4), (5), (14): THE KERNEL ROUTE FOR b813. KERNEL_ACTS and 
   push-b810-source and the act's own push-b813-criterion refused. THE CONTROL THAT REFUSES AN EDIT OF A FILE STANDING AT A TAG stands whole
   ((2)(cc)), its allowance the print list and the list of imports, the five new files of (3)(e) in Schema/ZQ/Criterion/ beside them, no other
   file added, modified or removed, its base v0.60 at b969d759 (tools/b813_prints.py, set in this commit); the tag v0.61 of (5) alone.
+v1.40.23, (R435)(2), (4), (5), (14): THE KERNEL ROUTE FOR b825. KERNEL_ACTS and FF_ACTS named no b825, so each kernel write of (4) and (5)
+  was refused before anything was read. (2): "It writes, builds and prints in SIDE-explicit-formula and in no other kernel, by the kernel
+  route b785 ordered and b813 used, its control planted before any kernel write". b825 opens SIDE-explicit-formula alone in KERNEL_ACTS and
+  in FF_ACTS; SIDE-kernel, SIDE-lv-conservation, SIDE-fano-darkness and SIDE-dirichlet-mod-24 stay closed for b825, and NOCOMMIT_ACTS names
+  nothing for it. PUSHTO_ACTS, RDELETE_ACTS and FORCED_DELETES name nothing for b825 ((14) "no kernel branch is removed, no push is forced");
+  no file is named for a conflicted merge. Its control (tools/b825_repair_controls.py ROUTE) plants a sixth kernel's name and reads it
+  refused, reads the three other kernels refused for b825, reads b785's to b813's openings unmoved, and reads the removal of push-b797-tier1
+  to push-b813-criterion and the act's own push-b825-field refused. THE CONTROL THAT REFUSES AN EDIT OF A FILE STANDING AT A TAG stands whole
+  ((2)(dm)), its allowance the print list and the list of imports, the three new files of (3)(e) in Schema/Field23/ beside them, no other
+  file added, modified or removed, Schema/Field23.lean not edited, its base v0.61 at 9644ae03 (tools/b825_prints.py, set in this commit);
+  the tag v0.62 of (5) alone.
 
   python -X utf8 -u tools/standing/commit.py <relay|pp> <gate|lock|seal>
   python -X utf8 -u tools/standing/commit.py <relay|pp> branch push-<act>-<preroot|record|closing>
@@ -383,7 +394,8 @@ KERNEL_ACTS = {'b757': ('SIDE-explicit-formula', 'SIDE-dirichlet-mod-24'),   # #
                'b807': ('SIDE-explicit-formula',),   # ### v1.40.19, (R417)(2) "It writes, builds and prints in SIDE-explicit-formula and in no other kernel": the three new files of (4)(a) to (c), the kernel's list of imports and its print list ((4)(d), (5)), the tag v0.59 of (5)
                'b808': ('SIDE-explicit-formula',),   # ### v1.40.20, (R418)(2) "It writes, builds and prints in SIDE-explicit-formula and in no other kernel": the files of (4)(e) edited in place on the author's words [W1] and [W2], the new files beside them, the kernel's list of imports and its print list ((4)(e), (5)), the tag v0.60 of (5)
                'b810': ('SIDE-explicit-formula',),   # ### v1.40.21, (R420)(2) "It edits the workflow's file in SIDE-explicit-formula, dispatches builds of that kernel and of no other, and writes no Lean": the one file of (4)(d) on the act's branch and its merge by (4)(f); no tag
-               'b813': ('SIDE-explicit-formula',)}   # ### v1.40.22, (R423)(2) "It writes, builds and prints in SIDE-explicit-formula and in no other kernel": the five new files of (4) in Schema/ZQ/Criterion/, the kernel's print list and, where one is needed, its list of imports ((5), (14)), the tag v0.61 of (5)
+               'b813': ('SIDE-explicit-formula',),   # ### v1.40.22, (R423)(2) "It writes, builds and prints in SIDE-explicit-formula and in no other kernel": the five new files of (4) in Schema/ZQ/Criterion/, the kernel's print list and, where one is needed, its list of imports ((5), (14)), the tag v0.61 of (5)
+               'b825': ('SIDE-explicit-formula',)}   # ### v1.40.23, (R435)(2) "It writes, builds and prints in SIDE-explicit-formula and in no other kernel": the three new files of (4)(a) and (b) in Schema/Field23/, the kernel's print list and, where one is needed, its list of imports ((4)(d), (14)), the tag v0.62 of (5)
 NAMED_CONFLICTS = {'b757': {'SIDE-explicit-formula': ('print_targets.txt',)},   # ### (R367)(4): "the one file this ruling names for (3)'s conflicted merge"
                    'b758': {'SIDE-explicit-formula': ('print_targets.txt',)}}   # ### v1.35.9, (R368)(5): "One file is named for a conflicted merge: print_targets.txt"
 # ### v1.36.0, (R368)(6)(i): `ff main`, a kernel's local main fast-forwarded to its remote's main, opened act by act by its own table and
@@ -412,7 +424,8 @@ FF_ACTS = {'b758': ('SIDE-dirichlet-mod-24', 'SIDE-explicit-formula'),
            'b807': ('SIDE-explicit-formula',),   # ### v1.40.19, (R417)(5): "AFTER THE TAG'S PUSH the clone's own main is brought forward by the standing route before the root route is read"
            'b808': ('SIDE-explicit-formula',),   # ### v1.40.20, (R418)(5): "AFTER THE TAG'S PUSH the clone's own main is brought forward by the standing route before the root route is read"
            'b810': ('SIDE-explicit-formula',),   # ### v1.40.21, (R420)(4)(f): main brought to the branch's commit by the standing route where (4)(f) is met, the clone's own main forward after the push
-           'b813': ('SIDE-explicit-formula',)}   # ### v1.40.22, (R423)(5): "After the tag's push the clone's main is brought forward by the standing route before the root route"
+           'b813': ('SIDE-explicit-formula',),   # ### v1.40.22, (R423)(5): "After the tag's push the clone's main is brought forward by the standing route before the root route"
+           'b825': ('SIDE-explicit-formula',)}   # ### v1.40.23, (R435)(5): "AFTER THE TAG'S PUSH the clone's own main is brought forward by the standing route before the root route is read"
 # ### v1.36.1, (R368)(6)(ii): `pushto <commit> <branch>`, a named commit pushed to a named non-main branch of a kernel, not forced, opened act by
 # ### act by its own table -- "It has no use in this act once (5) lands, zq-b730 staying at 1e658870; it is built for the acts after": none opened
 # ### v1.40.1, (R384)(4)(e): "the branch phase-1.5 takes one README line saying what it holds" -- SIDE-kernel alone, the line's commit made on
