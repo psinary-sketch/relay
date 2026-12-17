@@ -1,0 +1,122 @@
+b826 -- (R436)(6)(a), (b): THE SEAT'S READ OF THE GATE OF THE ALPÖGE ARCHIVE BESIDE WEIL'S CRITERION v1.6 (phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_6.md, 95,176 bytes, sha256 5dd6e37b41aecb90, the papers' 596296d0), IN THE PLACE OF v1.5 INSIDE (2026-12-17)
+
+### the builder bank: relay data/b826_builder_check.txt (THE THREE EDITIONS REFUSED 0); the refcompare bank: relay data/b826_refcompare.txt; the gate
+### bank: relay data/b826_gate_ALP.txt (tools/b826_gate.py check ALP --bank, 14:43:58Z, the tool at relay b1765513, its controls 22 of 22 at
+### 14:37Z); the sweep bank: relay data/b826_sweep_ALP.txt. The second gate of component 2, against the 19 papers inside at the gated clone's
+### 2dd3b097, v1.5 set apart by its file name. BEGUN AT 14:43:58Z, HOUR 0.83 OF (3), WITHIN THE HOUR 2.00 OF (3)(c) (15:54:14Z).
+### HOW READ: the keys AL-C1 to AL-C12, AL-M1 to AL-M4 and AL-V1 (relay data/b826_keys.txt :73 to :142); the edition by the Read tool at :113 to
+### :132 (Sections 4 and 5) and :139 to :196 (Sections 7 and 8), by scratch line826.py at :202 and :253 (Section 9), and by the Grep tool at
+### each line a key wrote (:11, :15, :40, :115, :131, :151, :153, :165, :174, :253, :262, :268, :305, :306, :334, :384) and on "Section 5",
+### "one property", "seen twice", "T33" and "T34"; SIDE-explicit-formula at v0.62 by git grep for the pole term (FamSide.lean :7, :18, :231,
+### :234, :235); the six rows through relay data/b826_rows.txt (SAME 24); the prints of v0.62 at relay data/b825_axiom_prints.txt; each place in
+### the other papers that names this paper by a section, by the Grep tool. The gate's mask took 0 lines in either bank.
+
+## (a) STANDARD: DOES NOT HOLD BY THE SCAN -- canon XXIV's order HOLDS (Correspondence :266, Glossary :386, References :400); ERRATA ABSENT, the
+##     paper having no deposited edition; Placement in the back matter (:355); the contribution statement at :402 NOT LAST; each as at v1.5,
+##     no key touches them. NOT AN ITEM.
+## (b) STATEMENTS: HOLDS -- rows read with T33 and T34 at v0.62 (FamSide.lean :233, :242; ClassChar.lean :159, :198, :203, :221), refused 0;
+##     each of the four readings of (5)(d) SAME at T33 and T34 (data/b826_rows.txt). NOT AN ITEM.
+## (c) SOURCES: refcompare ROWS 31, NOT IN THE MAP 31; no key touches a reference line. NOT AN ITEM.
+## (d) THE SUMMARY: as the gate bank prints it; the opening paragraphs (:9 to :26) read under (6)(b) at the lines the keys wrote.
+## (e) MUTUAL LIGHT: banked; it decides nothing. NO ITEM.
+
+## THE READ BY HAND OF (6)(b): EACH SENTENCE THE KEYS WROTE
+##   AL-C1, :11: "at its tag v0.61, with the statements at the field of the control that v0.62 adds (T33, T34)". HELD. NOT AN ITEM.
+##   AL-C2, :15: "by exhibiting a function whose zeros leave the line and whose arithmetic side differs from that of its own field in the prime
+##     weights alone (T33)": T33 states it of the field's configuration as the kernel defines it, which the sentence names "its own field" and
+##     does not name as ζ_K. HELD. NOT AN ITEM.
+##   AL-C3, :40, Section 1: "Its coefficients are half the difference of the representation numbers of the control's form and of 2x² + xy + 3y²;
+##     they are compiled at six indices, with the coefficients of its logarithmic derivative, which take both signs (T34)."
+##     - "Its" is L(s, ψ)'s. The sentence states as fact that L(s, ψ)'s coefficients are the half-differences, and says that they, L(s, ψ)'s
+##       coefficients, are compiled. What is compiled is the half-difference sequence at six indices (`psiA_values`, `lc_psiA_values`,
+##       `lc_psiA_both_signs`); that it is L(s, ψ)'s is classical, and T34's own grade cell says so ("the sequence is not identified with the
+##       coefficients of L(s, ψ) in Lean"). The sentence gives as compiled what is classical here, a kind (6)(b) names ("that the sequence of
+##       half-differences is the coefficient sequence of L(s, ψ)"). ITEM 1.
+##   AL-C4, :115, Section 4: "It is compiled at the arithmetic sides as well: the field's, ζ's summed with that of χ, has the control's pole term
+##     and the control's archimedean term, so the two sides differ in the prime term alone (T33)." "It" has the sentence before it ("The
+##     difference between it and the control is compiled at the level of coefficients"); the field's side is named as the kernel defines it, and
+##     the paragraph's last sentence keeps the identification with ζ_K classical. HELD. NOT AN ITEM.
+##   AL-M1, :131: "They are two properties, and the field of the control shows them apart." "They" has the bold lead-in "The sign and
+##     multiplicativity." HELD; group M, INFERRED from [W7], the author's to strike. NOT AN ITEM.
+##   AL-M2, :131: the class character's sequence "is multiplicative, at the pair 2, 3 in Lean and at every coprime pair classically, and the
+##     coefficients of its logarithmic derivative are −log 2 at 2 and 2 log 2 at 8 (T34). So multiplicativity gives the support on the prime
+##     powers and does not give the sign. What the product over the prime ideals gives beside the support is a bound: each coefficient of the
+##     logarithmic derivative of L(s, ψ) is at most the field's Λ(n)(1 + χ(n)) in absolute value, which is classical and is not stated in Lean.
+##     Of the three functions at the field, the sign sets ζ_K apart from the other two, multiplicativity sets the control apart from the other
+##     two, and the zero off the line is the control's."
+##     - Lean and classical told apart in the sentence; the values at 2 and 8 by `lc_psiA_values`; the support by T29 (`lc_eq_zero_iff_mul`).
+##       HELD.
+##     - THE BOUND: given as classical and not stated in Lean, as (4)(c) orders. Read on the page by the seat: at a split prime p, with ψ's values
+##       at the two primes above it cube roots of unity, the coefficient at pᵏ is log p times a sum of two such roots' k-th powers, at most
+##       2 log p, which is Λ(pᵏ)(1 + χ(pᵏ)) as χ(p) = 1; at an inert p the prime above it is principal, ψ is 1 there, and the coefficient is
+##       2 log p at even k and 0 at odd, the field's; at 23 the prime above it is principal and the coefficient is log 23, the field's. It holds
+##       on the page; no source of it was read ((R436)'s ferry :88). NOT AN ITEM; printed beside, below.
+##     - "the sign sets ζ_K apart ..., multiplicativity sets the control apart ...": group M's reading, the author's to strike; it locates no
+##       zero. NOT AN ITEM.
+##   AL-C5, :151, Section 7: "the Dedekind zeta function of ℚ(√−23), the latter taken with the control's pole and archimedean terms, which are its
+##     own (T33, compiled after the test)". "its own" is the Dedekind zeta function's, and T33 is cited for it. T33 states the terms of the
+##     kernel's field configuration, ζ's summed with the quadratic character's; that this is ζ_K's is classical (T33's grade cell; :115's last
+##     sentence). The sentence, read with its citation, gives as compiled that the sum is the Dedekind zeta function's. ITEM 2.
+##   AL-C6, :153, Section 7: "what the two functions share and ζ lacks is the pole and archimedean terms of the field, compiled as shared (T33)".
+##     - THE POLE TERM: at v0.62 ζ's arithmetic side is `poleTerm k − primeSum k + archTerm k` (FamSide.lean :235), the same `poleTerm` as the
+##       field's (`field23_rhs_fam`, :234) and the control's (:243). ζ does not lack the pole term the two functions share; it lacks the
+##       archimedean term alone. The sentence says more than the statement at v0.62, and against it. (v1.5 read "the control's pole and
+##       archimedean terms" in the same place; the key rewrote the sentence and kept "and ζ lacks".) ITEM 3.
+##     - "compiled as shared (T33)": as the kernel defines the field's side. HELD.
+##   AL-C7, :165, Section 7: "The Dedekind zeta function's form, whose pole and archimedean terms are the control's (T33), is positive at every
+##     window computed." T33 cited for the Dedekind zeta function's terms, as at AL-C5. ITEM 4.
+##   AL-M3, :174, Section 8's table, the row "to the line": "a prime-power side: coefficients of the logarithmic derivative carried on the prime
+##     powers, of one sign or bounded by a sequence of one sign, used through positivity or through a bound | the controls of Sections 4 and 6".
+##     The row names what an argument uses, as :177 ("The second row is the subject of Sections 4 to 7") and the column "By" read it; it states
+##     no theorem and locates no zero. NOT AN ITEM; printed beside, below, as a place a reader may take otherwise.
+##   AL-C8, :253, Section 9: "it is not compiled at the L-function of a nontrivial character of a class group; at the cubic character of the
+##     control's field what is compiled is the coefficients at six indices and the two signs of the prime side (T34)." The first clause HELD
+##     (the criterion is not compiled at L(s, ψ)). The second gives the cubic character's coefficients as compiled, where what is compiled is the
+##     half-difference sequence and its identification with L(s, ψ)'s is classical (T34's grade cell), as at AL-C3. ITEM 5.
+##   AL-C9, :262, Section 10: "A function at which the conclusion is false says which, when it is set beside a function that differs from it in
+##     that property alone: the control beside the Dedekind zeta function of its field, whose arithmetic sides differ in the prime term alone
+##     (T33)." T33 cited for the arithmetic side of the Dedekind zeta function, as at AL-C5. ITEM 6.
+##   AL-C10, :268: "Rows T33 and T34 are at v0.62, which adds three Lean files to v0.61 and alters no file that another row names; their
+##     statements were read at v0.62 on 17 December 2026, and the print of the build at v0.62 holds a line for each of their names, on propext,
+##     Classical.choice and Quot.sound." The six names each on the three, SIDE-explicit-formula at ec8ac850 (data/b825_axiom_prints.txt :33,
+##     :40, :41, :44, :70, :71). HELD. NOT AN ITEM.
+##   AL-C11, :305 and :306, the rows T33 and T34: each cell read by (5)(d), four readings SAME at each (data/b826_rows.txt); each grade cell says
+##     what is not stated in Lean. NOT AN ITEM.
+##   AL-M4, :334: the bound's row, "classical, from the product over the prime ideals", its arithmetic as read under AL-M2. NOT AN ITEM.
+##   AL-C12, :384: "and for rows T33 and T34 at tag v0.62, commit `ec8ac85`". HELD. NOT AN ITEM.
+##   AL-V1, :5, "v1.6, 2026-12-17". NOT AN ITEM.
+##   A SENTENCE THAT SAYS WHERE THE HYPOTHESIS STANDS, THAT THE CRITERION IS COMPILED AT L(s, ψ), THAT POSITIVITY HOLDS OR FAILS AT THE FIELD, OR
+##     THAT A ZERO OF ζ_K OR L(s, ψ) IS LOCATED OR SHUT OUT: none written by a key; :253 says the criterion is not compiled at a class
+##     character. NOT AN ITEM.
+##   THE SENTENCE AT THE CENTRE OF THE PROGRAMME: no key rewrites it. NOT AN ITEM.
+
+## THE READ BY HAND OF (6)(b): EACH PLACE THAT POINTS TO A SENTENCE OR SECTION A KEY CHANGED
+##   IN THIS PAPER: :202, Section 9, "Section 5 places the difference between ζ and the control at one sign": Section 5 still does (:123, :125,
+##     "This is the input at which the control leaves any argument that uses one sign of the prime-power side"); AL-M2's last sentence speaks of
+##     the three functions at the field. It agrees. NOT AN ITEM; printed beside, below. :177 "The second row is the subject of Sections 4 to 7":
+##     AL-M3's row, still those sections' subject. :334 "(Section 5)": the bound, stated at :131. Each agrees. NOT AN ITEM.
+##   IN THE OTHER PAPERS: Which Structure Confines the Zeros? v3.1.10 :88 names this paper's §7 for the compiled window λ² = 1024 and the
+##     onset λ² = 28 and near 933, which :165 still holds. No other paper names a section of it a key changed. NOT AN ITEM.
+
+## BESIDE THE ITEMS, FOR THE NAVIGATOR, NO ITEM
+##   SENTENCES NO KEY WROTE THAT TELL THE COMPARISON WITH ζ AS ONE THING CHANGED: :125 "*A Place to Stand* names the Euler product as the
+##     ingredient that discerns in the comparison with the control"; :125 "what is particular to ζ is that the prime side has one sign".
+##   SENTENCES NO KEY WROTE THAT GIVE THE SIGN AND MULTIPLICATIVITY AS ONE PROPERTY: :131's "and the same index is where the sign is lost" (v1.5's,
+##     kept before AL-M2) joins the two at the control's index 48, which AL-M2 then tells apart. None other found.
+##   :202 "Section 5 places the difference between ζ and the control at one sign": it agrees with :123 to :125; beside :131's last sentence (at
+##     the field, multiplicativity sets the control apart) a reader meets the sign as the difference from ζ and multiplicativity as the
+##     difference at the field.
+##   :174, AL-M3's row: "Zeros are confined | to the line | By a prime-power side ... of one sign or bounded by a sequence of one sign": ζ_K and,
+##     by AL-M2's bound, L(s, ψ) carry the property the row names; the row names the property an argument uses and no theorem, as v1.5's
+##     row did for "one sign".
+##   AL-M2's and AL-M4's bound: held on the page by the seat at each kind of prime; read at no source.
+##   The items 1, 2, 4, 5 and 6 are of one kind: a row at v0.62 cited for ζ_K or for L(s, ψ), where the row states it of the kernel's sequence or
+##     configuration and its grade cell says the identification is not stated in Lean; the paper states the identification as classical at
+##     :113, :115 and :305 to :306. Item 3 is of another kind: a sentence against the kernel's pole term. The seat edits no paper.
+
+## THE ITEMS: 6 -- in The Alpöge Archive Beside Weil's Criterion v1.6: (1) :40, AL-C3, L(s, ψ)'s coefficients given as compiled at six indices;
+##   (2) :151, AL-C5, (4) :165, AL-C7, and (6) :262, AL-C9, T33 cited for the Dedekind zeta function's pole and archimedean terms or arithmetic
+##   side; (3) :153, AL-C6, "ζ lacks" the pole term the field and the control share, where the kernel gives ζ the same pole term (FamSide.lean
+##   :235); (5) :253, AL-C8, the cubic character's coefficients given as compiled.
+
+### ### **THE GATE OF THE ALPÖGE ARCHIVE BESIDE WEIL'S CRITERION v1.6: (a) DOES NOT HOLD BY THE SCAN, READ AS AT v1.5 ; (b) T33 AND T34 (5)(d) SAME, REFUSED 0 ; (c) REFCOMPARE 31 NOT IN THE MAP, NO KEY TOUCHES A REFERENCE ; THE READ BY HAND OF THE SEVENTEEN KEYS' SENTENCES AND OF EACH PLACE POINTING TO THEM: AL-C1, AL-C2, AL-C4, AL-C10 TO AL-C12, AL-M1 TO AL-M4 AND AL-V1 HELD ; AL-C3 AND AL-C8 GIVE L(s, ψ)'S COEFFICIENTS AS COMPILED ; AL-C5, AL-C7 AND AL-C9 CITE T33 FOR ζ_K ; AL-C6 SAYS ζ LACKS THE SHARED POLE TERM, AGAINST FamSide.lean :235 ; NO PLACE SENDS ITS READER HERE FOR WHAT IT NO LONGER HOLDS ; ITEMS 6 ; FOR THE QUESTION OF (6)(e).**
