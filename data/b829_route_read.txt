@@ -1,0 +1,51 @@
+b829 -- STEP ZERO, (R439)(3)(f): THE ROUTE READ, THE OBJECTS EACH GROUP OF (4) CALLS, IN THE ORDER OF (4), WITH THE CENSUS ROWS AND THE ANALOGUES OF Chi/ (2026-12-17T21:58Z)
+
+### Read by six read-only readers of one workflow (the census whole; the family's files of the pair and the continuation; the family's edge, zeros
+### and logarithmic derivative; Schema/Field23/ at v0.62; the folder Chi/ at v0.62; the generator of b564), each returning name, kind, file, line,
+### statement and note; each statement this bank uses checked by the seat at its file and line by the Read tool at the kernel's working tree at
+### ec8ac850 (v0.62), the lines marked CHECKED. The readers' notes are the seat's to use or strike; none is entered here unread. No Lean ran.
+
+## (a) THE COMPLETED FUNCTION, [T](1)
+  famPair Q hShape : WeakFEPair ℂ, f = g = famThetaC Q, k = 1, ε = 1, f₀ = g₀ = 1 | Schema/ZQ/FamFEPair.lean :167 | census :301 (B) | Mathlib's WeakFEPair, not StrongFEPair: Λ carries the two pole terms
+  famShape_all (Q) : FamShape Q, no hypothesis | Schema/ZQ/EF/FamStatement.lean :31 | census :253 (B) | the bundle at each of the two forms
+  famPair_Lambda_eq : Λ s = Λ₀ s − 1/s − 1/(1 − s), every s | Schema/ZQ/FamCont.lean :125 CHECKED | census :47 (D) | the polar part, the same at both forms, cancels in the difference
+  famPair_Lambda_eq_of_re : Re s > 1 → Λ s = Γ(s)·famBase^(−s)·famZ Q s | FamCont.lean :84 CHECKED | census :46 (B)
+  famPair_Lambda_one_sub : Λ (1 − s) = Λ s, every s | Schema/ZQ/FamFEPair.lean :204 | census :304 (B) | with :125 at s and 1 − s, Λ₀ (1 − s) = Λ₀ s at every s (Lean's 1/0 = 0 on both sides)
+  differentiable_Λ₀ (Mathlib, WeakFEPair) and Complex.differentiable_one_div_Gamma | used at FamCont.lean :157-:158 CHECKED | lead [T](6)(i)
+  famZqFn Q hShape s = famBase^s·(Γ(s)⁻¹·(Λ₀ s − 1/(1 − s)) − Γ(s + 1)⁻¹) | FamCont.lean :132 CHECKED | census :48 (B) | the control of [T](5)(i): the difference over the two forms at one base
+  famZqFn_agrees : Re s > 1 → famZqFn Q hShape s = famZ Q s | FamCont.lean :142 CHECKED | census :50 (B)
+  famPair_Lambda0_real : ∃ L : ℝ, Λ₀ x = L, every real x | FamCont.lean :202 CHECKED | census :55 (B)
+  famBase Q = 2π/√(−disc Q) as a complex number; famBase_ne | Schema/ZQ/Family.lean :65; FamCont.lean :40 | census :43 (B) | one base at the two forms, disc −23 at each (the form of control_neg_disc, Schema/Field23/FamSide.lean :86 CHECKED)
+  psiA n = (famR control n − famR formTwoOneThree n)/2 : ℝ | Schema/Field23/ClassChar.lean :40 CHECKED | the sequence; no bound |psiA| ≤ (r₀ + r₁)/2 stands at v0.62 (the reader's grep of ClassChar.lean, checked: none)
+  famZq_conj (Schwarz reflection off 1, identity theorem from Re s > 1) | Schema/ZQ/FamZeros.lean :64 CHECKED | census :128 (B) | at psiLam, entire and real on the line, the identity theorem on the whole plane from the real points near 0
+  Chi/ analogue: Chi/ZeroConfig.lean :178 reflect_eq_conj_one_sub (no χ, callable); the conjugation of χ pairs χ with χ⁻¹ (:243), not wanted at a real sequence
+
+## (b) THE EDGE AND THE TWO HALF-PLANES, [T](2)
+  FamEdge Q E := 1 < E ∧ famTail Q E < famR Q (famLead Q) | Schema/ZQ/FamBound.lean :39 CHECKED | census :61 (C) | the control of [T](5)(ii) reads SignedEdge at the casts of famR control against it
+  famTailTerm Q σ k := if k = famLead Q then 0 else r(k)·(famLead/k)^σ ; famTail := Σ' | FamBound.lean :32, :36 CHECKED | census :59, :60 (C)
+  famZqFn_sub_le : |m^s·Z(s) − r(m)| ≤ famTail Q E on Re s ≥ E | FamBound.lean :179 CHECKED | census :74 (C) | at psiA m = 1, |psiFn s − 1| ≤ absTail psiA E by the triangle inequality with |psiA k|
+  exists_famEdge_nat : ∃ n, FamEdge Q (3/2 + n), by the tail at σ ≤ tail(3/2)/q^(σ − 3/2) | FamBound.lean :159, :152 CHECKED | census :72 (C) | at psiA q = 2 (lead [T](6)(iv))
+  famLead Q, famR_famLead_pos | Schema/ZQ/FamLead.lean | census :106-:124 (D) | at the control famLead control = 1 (the control represents 1: famR control 1 = 2), so FamEdge control E reads famTail control E < 2
+  Chi/ analogue: none; the edge is the family's own (the χ chain reads nonvanishing at Re s ≥ 1 from Mathlib's L-function)
+
+## (c) THE CONFIGURATION OF THE ZEROS, NONE EXCLUDED, [T](3)
+  FamConfig : edge, carrier, mult, one_le_mult, strip (1 − edge < Re ρ < edge), reflect_mem (Zeta23.reflect), mult_reflect, finite_window | Schema/ZQ/Family.lean :82 | census (Family.lean not a census file) | the structure psiConfig fills
+  famZeroConfig (carrier LambdaQZeros, mult analyticOrderNatAt) | Schema/ZQ/FamZeros.lean :307 | census :150 (B THROUGH C) | its carrier excludes 0, 1 and the negative integers by LambdaQZeros' definition (FamZeros.lean :112-:113 CHECKED): not the carrier wanted
+  famA_zero_finite : the zeros of an entire function in a compact set are finite, the witness famA 1 ≠ 0 | FamZeros.lean :98 CHECKED | census :130 (D) | its proof (accumulation point, identity theorem on the plane) copies at psiLam with the witness psiLam(E) ≠ 0 of (b)
+  famRho_finite_window, famPairLam_order_one_sub | FamZeros.lean :293, :268 | census :149, :147 (B) | leads [T](6)(vi)
+  Zeta23.reflect ρ = 1 − conj ρ | Chi/ZeroConfig.lean :178 reflect_eq_conj_one_sub | the reflection a FamConfig asks for is ρ ↦ 1 − conj ρ: at psiLam by (ii) and (iv) of [T](1) together
+  Chi/ analogue: chiZeroConfig (Chi/ZeroConfig.lean :225): carrier the zeros in the open strip, mult the analytic order, not the zero function at the point 2, finite windows by local finiteness on a compact box; the pattern, rewritten at psiLam with the point E in the place of 2
+
+## (d) THE SERIES OF THE LOGARITHMIC DERIVATIVE, [T](4)
+  lc (a real sequence's logarithmic-derivative coefficients) | Schema/ZQ/MultLogDeriv.lean :36 | the reader: generic in a, a 1 = 1, no positivity
+  cQ_eq_lc | MultLogDeriv.lean :195 | the control's halved counts; the control of [T](5)(iv), cited and not proved again
+  famZqFn_logDeriv_of_edge | Schema/ZQ/FamLogDeriv.lean :280 | census :195 (B THROUGH C)
+  famUt_step, famWt_nonneg, famVt_nonneg, famLogMul_norm | FamLogDeriv.lean :96, :86, :92, :200 | census :182, :179, :181, :189 (C) | each with |psiA| in the majorants (lead [T](6)(viii))
+
+## WHAT CARRIES
+  The (B) rows of FamCont.lean carry at psiLam by subtraction at one base; their pole terms drop. The (C) rows of FamBound.lean are rewritten with
+  |psiA k| and psiA 1 = 1. The finiteness in a window copies famA_zero_finite's proof with the edge's point as the witness. The real axis between 1
+  and the edge (census :366) is not wanted: the carrier is the whole zero set and the strip comes from the two half-planes of (b). The generator of
+  b564 (tools/b564_generic_gen.py) instantiates Zeta23's ZeroConfig statements at a configuration; it is hard-coded to χ and is not run at this act.
+
+### ### **THE ROUTE READ: READERS 6 OF 6 ; OBJECTS (a) 12, (b) 6, (c) 6, (d) 4 ; CHECKED AT THEIR LINES 15 ; NO PREMISE NAMED BY ANY ROW.**
