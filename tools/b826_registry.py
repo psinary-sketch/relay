@@ -188,7 +188,7 @@ def run(mode):
                                                                              for p in acc),
              '[W9]: the accepted editions bank names the control paper alone, ACCEPTED BY THE AUTHOR`S WORD [W9], read back EQUAL at its write')
     case([p['source'] for p in eds['papers']] == list(KT.ORDER) and (ACCEPTED or [p['source'] for p in eds['papers'] if p.get('verdict') == 'EQUAL'] == [s for s, _n, _r in EDS]),
-         'the editions bank names the five sources of (4), %d of them written here, each taking a block' % len(EDS))
+         'the editions bank names the three sources of (4), %d of them written here, each taking a block' % len(EDS))
     rows = LG.update_rows(reg)
     case(all(n not in rows for _s, n, _r in EDS), 'PLANTED: REGISTRY at HEAD, without the block: the reader names no edition of this act')
     blocks, recs, named_ok, rowfiles, trows = [], [], True, set(), []
@@ -228,7 +228,7 @@ def run(mode):
         kc = kinds(pb.get('rows', []))
         # ### b826: the groups in (R436)(4)(c)'s words, each named where the paper holds a key of it
         gparts = [w for g, w in (
-            ('C', 'group C the comparison at the field of discriminant -23 as compiled at SIDE-explicit-formula v0.62 (field23_rhs_fam, '
+            ('C', 'group C the comparison at the field of discriminant −23 as compiled at SIDE-explicit-formula v0.62 (field23_rhs_fam, '
                   'field23_minus_control): the field\'s arithmetic side and the control\'s have one pole term and one archimedean term and '
                   'differ in the prime term alone, what else the control differs in beside the zeta function, and the class character\'s '
                   'coefficients at six indices, with two rows at v0.62'),
@@ -237,7 +237,7 @@ def run(mode):
         ek = ('**Keys of part 2 applied:** %d of %d (group C %d ; group M %d ; version %d); '
               'the edition at part 2\'s sha256, opening %s. **By `(R436)`(4)(c):** %s; no key changes a grade, a declaration, a file, a line or a tag of a row that stands, '
               'six rows being added, two a paper, and the line of pins extended in two papers, '
-              'no key says where the Hypothesis stands, that the criterion is compiled at L(s, psi), or that positivity holds or fails at the field, '
+              'no key says where the Hypothesis stands, that the criterion is compiled at L(s, ψ), or that positivity holds or fails at the field, '
               'no key touches an image line and none writes a value of a zero '
               '(relay `data/b826_keys.txt`, `data/b826_editions.txt`).' % (
                   na, pb.get('keys') or 0, kc['C'], kc['M'], kc['V'], (pb.get('comp_sha') or '-')[:16], gk))
