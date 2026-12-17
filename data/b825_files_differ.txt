@@ -1,0 +1,79 @@
+b825 -- (R435)(5): THE FILES THAT DIFFER BETWEEN v0.61 (9644ae03) AND THE COMMIT TO BE TAGGED ec8ac850, WITH THE NAMES AND THE SIX STATEMENTS (tools/b825_prints.py)
+
+### git diff --name-status --no-renames 9644ae03 ec8ac850 in SIDE-explicit-formula, read only; the allowance of (2)(dm) and (14): the print list and
+### the kernel`s list of imports modified, the three named new files of Field23/ added, no other file differing and none removed.
+### A file outside the allowance differing, a file removed, a name of v0.61 absent, or one of the six statements not the same: no tag is cut.
+
+## THE CONTROLS, BEFORE THE ROWS
+  Family.lean edited caught: AS WANTED
+  FamLattice.lean edited caught: AS WANTED
+  FamLatticeB0.lean edited caught: AS WANTED
+  FamLatticeAll.lean edited caught: AS WANTED
+  FamTheta.lean edited caught: AS WANTED
+  FamThetaB0.lean edited caught: AS WANTED
+  FamThetaAll.lean edited caught: AS WANTED
+  Theta.lean edited caught: AS WANTED
+  a file of the control (Schema/ZQ/Main.lean) edited caught: AS WANTED
+  a vendored file of Zeta23 edited caught: AS WANTED
+  a file under Chi edited caught: AS WANTED
+  a Fam file one folder down (Schema/ZQ/OffZero/FamPlanted.lean) caught: AS WANTED
+  a removed file caught: AS WANTED
+  a new file outside the list caught: AS WANTED
+  a Fam file of the chain edited caught (EF/FamMain.lean): AS WANTED
+  a file of Schema/Wide edited caught (HalfScale.lean): AS WANTED
+  Schema/Config.lean edited caught: AS WANTED
+  the workflow file edited caught: AS WANTED
+  the workflow file differing from main`s caught: AS WANTED
+  the workflow file as main holds it admitted: AS WANTED
+  a second workflow file admitted with main`s blob caught: AS WANTED
+  the workflow at v0.61 read the same as main`s (main at the tag at step zero): AS WANTED
+  Schema/Field23.lean edited caught ((3)(e): not edited): AS WANTED
+  Schema/Instances.lean edited caught: AS WANTED
+  GRHWeil.lean edited caught: AS WANTED
+  a file of Criterion/ edited caught (Criterion.lean): AS WANTED
+  a new file in Field23/ not named caught: AS WANTED
+  the print list and the list of imports edited admitted: AS WANTED
+  the act`s three named new files admitted: AS WANTED
+  the rows as read passed: AS WANTED
+  a name of v0.61 planted absent caught: AS WANTED
+  each of the six found at v0.61: AS WANTED
+  a statement planted altered caught: AS WANTED
+
+## (i) THE FILES
+  A SIDEExplicitFormula/Schema/Field23/ClassChar.lean -- NEW, ONE OF THE ACT`S THREE NAMED NEW FILES
+  A SIDEExplicitFormula/Schema/Field23/Duplication.lean -- NEW, ONE OF THE ACT`S THREE NAMED NEW FILES
+  A SIDEExplicitFormula/Schema/Field23/FamSide.lean -- NEW, ONE OF THE ACT`S THREE NAMED NEW FILES
+  M print_targets.txt -- STANDS AT v0.61, THE ALLOWANCE (THE PRINT LIST OR THE LIST OF IMPORTS)
+  the workflow file`s blob: at v0.61 bdb24a0d ; at main 9644ae03 bdb24a0d ; at ec8ac850 bdb24a0d ; the tip`s the same as main`s: YES
+  lines added 727, removed 0 (git diff --numstat 9644ae03 ec8ac850) ; Family.lean the same blob at both: YES
+
+## (ii) THE NAMES: the family`s files at v0.61 39, at ec8ac850 39 ; names declared at v0.61 451, at ec8ac850 451 ; of v0.61 absent at ec8ac850 0 ; new at ec8ac850 0
+
+## (iii) THE SIX STATEMENTS b808 NAMED, EACH WHOLE AT BOTH
+  familyBody_of_a_one_b_one (SIDEExplicitFormula/Schema/ZQ/EF/FamMain.lean)
+    at v0.61: theorem familyBody_of_a_one_b_one : (Q : BinForm) → Q.a = 1 → Q.b = 1 → FamilyBody Q
+    at ec8ac850: theorem familyBody_of_a_one_b_one : (Q : BinForm) → Q.a = 1 → Q.b = 1 → FamilyBody Q
+    THE SAME: YES
+  familyBody_of_a_one_b_zero (SIDEExplicitFormula/Schema/ZQ/EF/FamMainB0.lean)
+    at v0.61: theorem familyBody_of_a_one_b_zero : (Q : BinForm) → Q.a = 1 → Q.b = 0 → FamilyBody Q
+    at ec8ac850: theorem familyBody_of_a_one_b_zero : (Q : BinForm) → Q.a = 1 → Q.b = 0 → FamilyBody Q
+    THE SAME: YES
+  familyBody_of_represents_one (SIDEExplicitFormula/Schema/ZQ/EF/FamMainAll.lean)
+    at v0.61: theorem familyBody_of_represents_one : (Q : BinForm) → famR Q 1 ≠ 0 → FamilyBody Q
+    at ec8ac850: theorem familyBody_of_represents_one : (Q : BinForm) → famR Q 1 ≠ 0 → FamilyBody Q
+    THE SAME: YES
+  familyBody_of_shape (SIDEExplicitFormula/Schema/ZQ/EF/FamMain.lean)
+    at v0.61: theorem familyBody_of_shape : (Q : BinForm) → FamShape Q → FamilyBody Q
+    at ec8ac850: theorem familyBody_of_shape : (Q : BinForm) → FamShape Q → FamilyBody Q
+    THE SAME: YES
+  familyBody_control_two_one_one (SIDEExplicitFormula/Schema/ZQ/EF/FamMainAll.lean)
+    at v0.61: theorem familyBody_control_two_one_one : FamilyBody formTwoOneOne
+    at ec8ac850: theorem familyBody_control_two_one_one : FamilyBody formTwoOneOne
+    THE SAME: YES
+  famC_control (SIDEExplicitFormula/Schema/ZQ/EF/FamCoeffControl.lean)
+    at v0.61: theorem famC_control (m : ℕ) : famC control m = ZQ.cQ m
+    at ec8ac850: theorem famC_control (m : ℕ) : famC control m = ZQ.cQ m
+    THE SAME: YES
+
+## THE COUNT: files differing 4 ; new 3 ; of the list 4 ; refusing the tag 0 ; names absent 0 ; the six the same 6 of 6 ; Family.lean unaltered YES ; CONTROLS 33 OF 33 AS WANTED
+## THE VERDICT: THE TAG MAY BE CUT AT ec8ac850 BY (5)
