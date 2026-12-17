@@ -1,0 +1,76 @@
+b826 -- THE CARRY BY DIFF (tools/standing/carry.py): tools/b823_refcompare.py -> tools/b826_refcompare.py (2026-12-17T14:32:54Z)
+
+### the substitution alone (b823 -> b826, R433 -> R436); 322 lines, 23 changed
+### SHIFTED PAST WHAT EXISTS: :2 b826_refcompare; :242 b826_refcompare
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b823_refcompare.py
+  +++ tools/b826_refcompare.py
+  @@ -2,2 +2,2 @@
+  -"""tools/b823_refcompare.py -- b823, (R433)(2)(cx), the gate reads of the papers acts before this one, the reference tool run as b782's (7)
+  -ran it: b823, (R433)(2)(dg): carried from tools/b822_refcompare.py by tools/standing/fold.py carry (data/b823_carry_refcompare.txt), then by
+  +"""tools/b826_refcompare.py -- b826, (R436)(2)(cx), the gate reads of the papers acts before this one, the reference tool run as b782's (7)
+  +ran it: b826, (R436)(2)(dg): carried from tools/b822_refcompare.py by tools/standing/fold.py carry (data/b826_carry_refcompare.txt), then by
+  @@ -5,1 +5,1 @@
+  -b823, (R433)(2)(dd): carried from tools/b822_refcompare.py by tools/standing/fold.py carry (data/b823_carry_refcompare.txt), then by
+  +b826, (R436)(2)(dd): carried from tools/b822_refcompare.py by tools/standing/fold.py carry (data/b826_carry_refcompare.txt), then by
+  @@ -7,1 +7,1 @@
+  -b823, (R433)(2)(da): carried from tools/b822_refcompare.py by tools/standing/fold.py carry (data/b823_carry_refcompare.txt), then by the
+  +b826, (R436)(2)(da): carried from tools/b822_refcompare.py by tools/standing/fold.py carry (data/b826_carry_refcompare.txt), then by the
+  @@ -10,1 +10,1 @@
+  -of (R433)(4), each EQUAL, The Control at Discriminant -23 among them (no --accepted route used at this act) -- tools/refcompare.py's
+  +of (R436)(4), each EQUAL, The Control at Discriminant -23 among them (no --accepted route used at this act) -- tools/refcompare.py's
+  @@ -18,1 +18,1 @@
+  -  write   the same, then bank data/b823_refcompare.txt (mode x)
+  +  write   the same, then bank data/b826_refcompare.txt (mode x)
+  @@ -41,2 +41,2 @@
+  -import b823_worklist as K      # noqa: E402
+  -import b823_keys as KT         # noqa: E402
+  +import b826_worklist as K      # noqa: E402
+  +import b826_keys as KT         # noqa: E402
+  @@ -46,2 +46,2 @@
+  -ACT, NL = 'b823', '\n'
+  -BANK = os.path.join(D, 'b823_refcompare.txt')
+  +ACT, NL = 'b826', '\n'
+  +BANK = os.path.join(D, 'b826_refcompare.txt')
+  @@ -49,1 +49,1 @@
+  -# ### (data/b823_editions_accepted.json), banked apart, for its gate; the comparison as kept
+  +# ### (data/b826_editions_accepted.json), banked apart, for its gate; the comparison as kept
+  @@ -52,2 +52,2 @@
+  -    BANK = os.path.join(D, 'b823_refcompare_accepted.txt')
+  -NED = 1 if ACC else 5   # ### b823, (R433)(2)(dg): the five editions written (b822's line: 8, (2)(dd))
+  +    BANK = os.path.join(D, 'b826_refcompare_accepted.txt')
+  +NED = 1 if ACC else 5   # ### b826, (R436)(2)(dg): the five editions written (b822's line: 8, (2)(dd))
+  @@ -142,1 +142,1 @@
+  -    # ### b823, (R433)(2)(da): the ten editions written by keys, in part 2's order (the editions bank's papers whose verdict is EQUAL, the
+  +    # ### b826, (R436)(2)(da): the ten editions written by keys, in part 2's order (the editions bank's papers whose verdict is EQUAL, the
+  @@ -144,1 +144,1 @@
+  -    eds = [e for e in json.load(open(os.path.join(D, 'b823_editions.json'), encoding='utf-8'))['papers'] if e.get('verdict') == 'EQUAL']
+  +    eds = [e for e in json.load(open(os.path.join(D, 'b826_editions.json'), encoding='utf-8'))['papers'] if e.get('verdict') == 'EQUAL']
+  @@ -146,1 +146,1 @@
+  -        eds = [e for e in json.load(open(os.path.join(D, 'b823_editions_accepted.json'), encoding='utf-8'))['papers']
+  +        eds = [e for e in json.load(open(os.path.join(D, 'b826_editions_accepted.json'), encoding='utf-8'))['papers']
+  @@ -230,3 +230,3 @@
+  -        # ### b817 mend (defect (d)), carried: the label is the first paper's own. b823, (R433)(2)(da): the first paper of part 2 is Simplicity of
+  -        # ### Riemann Zeros (data/b823_editions.json, its first row), its title holding the word "Simplicity" (b822's line read "Pair")
+  -        # ### b823, (R433)(2)(dd): the first paper of part 2 is Invariance Barriers in Analytic Number Theory (data/b823_editions.json, its
+  +        # ### b817 mend (defect (d)), carried: the label is the first paper's own. b826, (R436)(2)(da): the first paper of part 2 is Simplicity of
+  +        # ### Riemann Zeros (data/b826_editions.json, its first row), its title holding the word "Simplicity" (b822's line read "Pair")
+  +        # ### b826, (R436)(2)(dd): the first paper of part 2 is Invariance Barriers in Analytic Number Theory (data/b826_editions.json, its
+  @@ -234,1 +234,1 @@
+  -        lab = 'Control' if ACC else 'Balance'   # ### b823: the first paper of part 2 is Balance and Positivity (data/b823_editions.json, its first row)
+  +        lab = 'Control' if ACC else 'Balance'   # ### b826: the first paper of part 2 is Balance and Positivity (data/b826_editions.json, its first row)
+  @@ -241,2 +241,2 @@
+  -    out = ['%s -- (R433)(2)(cx), AS b782`S (7) RAN IT: EACH REFERENCE LINE OF THE FIVE PAPERS SET BESIDE THE MAPS OF (R387), (R388) AND (R390) BY '
+  -           'tools/refcompare.py`s COMPARISON, AS KEPT, through tools/b823_refcompare.py %s (%s); the papers` HEAD %s' % (ACT, mode, stamp, phead), '',
+  +    out = ['%s -- (R436)(2)(cx), AS b782`S (7) RAN IT: EACH REFERENCE LINE OF THE FIVE PAPERS SET BESIDE THE MAPS OF (R387), (R388) AND (R390) BY '
+  +           'tools/refcompare.py`s COMPARISON, AS KEPT, through tools/b826_refcompare.py %s (%s); the papers` HEAD %s' % (ACT, mode, stamp, phead), '',
+  @@ -290,1 +290,1 @@
+  -    verdict = ('### ### **REFCOMPARE FOR b823: PAPERS %d ; ROWS %d ; AGREES %d ; DIFFERS %d ; NOT IN THE MAP %d (SAYING READ %d, NO SOURCE ROW FOUND %d, '
+  +    verdict = ('### ### **REFCOMPARE FOR b826: PAPERS %d ; ROWS %d ; AGREES %d ; DIFFERS %d ; NOT IN THE MAP %d (SAYING READ %d, NO SOURCE ROW FOUND %d, '
+
+### ### **CARRIED tools/b826_refcompare.py ; LINES 322 ; CHANGED 23 ; SHIFTED 2 (WRITTEN BY --shifted) ; CITES OF AN ABSENT BANK 0**
