@@ -393,11 +393,11 @@ def check(key, bank):
                    'edition (%s) set apart: %s ; its verdict: %s' % (key, h[:8], EARLIER.get(key, EARLIER_NONE), ' ; '.join('*%s*' % p[1] for p in inside) or 'NONE',
                                                                      sverdict)]
     if ap is None:
-        sweep_lines.append(('  b782`s (6)(b), carried: A Place to Stand v7.13 (%s) IS THIS EDITION`S OWN EARLIER EDITION, SET APART: no line of the '
+        sweep_lines.append(('  b782`s (6)(b), carried: A Place to Stand v7.16 (%s) IS THIS EDITION`S OWN EARLIER EDITION, SET APART: no line of the '
                             'sweep against it' if key == 'APTS' else
-                            '  b782`s (6)(b), carried: A Place to Stand v7.13 (%s) NOT INSIDE THE CLONE: no line of the sweep against it') % APTS_FILE)
+                            '  b782`s (6)(b), carried: A Place to Stand v7.16 (%s) NOT INSIDE THE CLONE: no line of the sweep against it') % APTS_FILE)
     else:
-        sweep_lines.append('  b782`s (6)(b), carried: THE SWEEP`S SECTION AGAINST A PLACE TO STAND v7.13 (%s), whole, %d lines, for the read of each line that sets a '
+        sweep_lines.append('  b782`s (6)(b), carried: THE SWEEP`S SECTION AGAINST A PLACE TO STAND v7.16 (%s), whole, %d lines, for the read of each line that sets a '
                            'sentence of this edition beside one of the monograph`s: where the two differ it is printed with both sentences, and it does '
                            'not hold the edition back if the edition`s sentence is the one a compiled statement or a read source carries; the closing '
                            'lists each such line for the monograph`s next edition' % (APTS_FILE, len(ap)))
@@ -523,7 +523,7 @@ def controls():
     ins = PM.papers_in(gd)
     names_in = [p[0] for p in ins]
     case('(6)(a): each of the three editions` earlier edition inside the gated clone by its file name, its stem its source`s ; no '
-         'edition`s name inside before its entry ; A Place to Stand v7.15 inside',
+         'edition`s name inside before its entry ; A Place to Stand v7.16 inside',
          lambda: all(EARLIER[k] in names_in for k in ORDER if k not in COMPANIONS and os.path.basename(EDITIONS[k]) not in names_in)
          and all(EARLIER[k].rsplit('_v', 1)[0] == os.path.basename(e['source']).rsplit('_v', 1)[0] for k in ORDER if k not in COMPANIONS
                  for e in papers_bank() if e['edition'] == EDITIONS[k])
@@ -536,9 +536,9 @@ def controls():
          'source the earlier edition inside',
          lambda: all(sum(1 for e in eds if e['edition'] == EDITIONS[k]) == 1 for k in ORDER) and len(eds) == 3
          and [e['edition'] for e in eds] == [EDITIONS[k] for k in ORDER]
-         and [e['verdict'] for e in eds] == ['EQUAL'] * 5 and all(e['want_sha'] == e['comp_sha'] for e in eds)
+         and [e['verdict'] for e in eds] == ['EQUAL'] * 3 and all(e['want_sha'] == e['comp_sha'] for e in eds)
          and all(os.path.basename(e['source']) == EARLIER[k] for k in ORDER for e in eds if e['edition'] == EDITIONS[k]))
-    case('A Place to Stand v7.15`s section found in a planted sweep with another paper`s beside it ; not inside reads None',
+    case('A Place to Stand v7.16`s section found in a planted sweep with another paper`s beside it ; not inside reads None',
          lambda: apts_section('x\n\n## AGAINST *Other*\n  o\n## AGAINST *The Book*\n### (i) one\n  b\n\n## (iv) THE CORRECTED CLAIMS\n  c',
                               [('O.md', 'Other', ''), (APTS_FILE, 'The Book', '')]) == ['## AGAINST *The Book*', '### (i) one', '  b', '']
          and apts_section('## AGAINST *X*', [('O.md', 'X', '')]) is None)
@@ -547,7 +547,8 @@ def controls():
          'rows each AGREES, DIFFERS or NOT IN THE MAP, its body works, [W10] and [W11] read ; rows %s' % ', '.join(str(s['rows']) for s in secs),
          lambda: len(secs) == 3 and all(s['rows'] == s['agrees'] + s['differs'] + s['notmap'] and s['rows'] > 0 and s['works'] >= s['works_none']
                                         for s in secs))
-    pt_bank = ('x\n## BALANCE_AND_POSITIVITY v9.0.1 (p/a.md, its References from :9, the body to :8): ROWS 2 ; AGREES 0 ; DIFFERS 0 ; NOT IN THE MAP 2\n'
+    # ### b826: the planted bank keyed to part 2's first paper (b823's read BAL and BALANCE_AND_POSITIVITY; the controls' run of 14:36Z raised KeyError)
+    pt_bank = ('x\n## Which_Structure_Confines v9.0.1 (p/a.md, its References from :9, the body to :8): ROWS 2 ; AGREES 0 ; DIFFERS 0 ; NOT IN THE MAP 2\n'
                '  :10 A. B | MAP - = - | THE LINE: READ WHOLE | NOT IN THE MAP\n      BESIDE, FOR THE HAND READ: x\n'
                '  :11 C. D | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP\n'
                '  THE WORKS THE BODY NAMES (3; with no reference line 1) ; yield:\n'
@@ -555,8 +556,8 @@ def controls():
                '  [W11] THE LINES "Not read; named for the history" (0)\n\n## A_Place_to_Stand v1.0.1 (p/b.md, x): ROWS 1\n')
     case('the refcompare bank PLANTED: a section read with each count ; another edition`s name refused ; a paper with no section refused',
          lambda: (lambda s: (s['rows'], s['notmap'], s['works'], s['works_none'], s['w10'], s['w11'], s['said_read']) == (2, 2, 3, 1, 1, 0, 1))(
-             ref_section('BAL', pt_bank, 'p/a.md')) and BG._refused(lambda: ref_section('BAL', pt_bank, 'p/z.md'))
-         and BG._refused(lambda: ref_section('BAL', 'x\n## A_Place_to_Stand v1.0.1 (p/b.md, x): ROWS 1\n')))
+             ref_section('WSC', pt_bank, 'p/a.md')) and BG._refused(lambda: ref_section('WSC', pt_bank, 'p/z.md'))
+         and BG._refused(lambda: ref_section('WSC', 'x\n## A_Place_to_Stand v1.0.1 (p/b.md, x): ROWS 1\n')))
     case('(5) PLANTED: a builder foot reading THE THREE EDITIONS REFUSED 0 lets the gate go on ; one reading REFUSED 1 does not, nor b817`s two`s '
          'foot, nor b822`s twenty`s, nor b822`s eight`s ; this act`s bank`s own foot lets it go on',
          lambda: BUILDER_OK in builder_foot('ALP', '### ### **THE BUILDER: x ; THE THREE EDITIONS REFUSED 0, THE ACT GOES ON ; y.**\n')[0]
