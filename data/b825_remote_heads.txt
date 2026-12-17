@@ -1,0 +1,38 @@
+b825 -- THE REMOTE HEADS AFTER THE PUSHES, IN THE POST-PUSH SUITE`S PLACE ((R396)(2)(a) as (R435)(2) carries it; b775`s reference) (read at 2026-12-17T12:57:53Z; one `git ls-remote --heads --tags origin` per repository; each repository by its role)
+
+## relay: the remote read, 8 refs
+  refs/heads/main: remote 4cd32c48 ; wanted 4cd32c48 (the read-back of b825_relay_push-b825-preroot_push_out.txt) ; local 4cd32c48 ; EQUAL
+  refs/heads/push-b825-* (absent): remote NONE ; wanted NONE (no branch of this act at the remote) ; local NONE ; EQUAL
+## papers: the remote read, 12 refs
+  refs/heads/main: remote 7c1dbfe7 ; wanted 7c1dbfe7 (the read-back of b825_PLACE-papers_push-b825-preroot_push_out.txt) ; local 7c1dbfe7 ; EQUAL
+  refs/heads/push-b825-* (absent): remote NONE ; wanted NONE (no branch of this act at the remote) ; local NONE ; EQUAL
+## the gated repository: the remote read, 1 refs
+  refs/heads/main: remote 2dd3b097 ; wanted 2dd3b097 (the read-back of NO PUSH AT THIS ACT ((14)): the clone`s HEAD ; local: the clone`s HEAD) ; local 2dd3b097 ; EQUAL
+  refs/heads/push-b825-* (absent): remote NONE ; wanted NONE (no branch of this act at the remote) ; local NONE ; EQUAL
+## SIDE-explicit-formula: the remote read, 189 refs
+  refs/heads/main: remote ec8ac850 ; wanted ec8ac850 (the read-back of b825_SIDE-explicit-formula_push-b825-field_push_out.txt, the tag`s push by push_gated`s main form) ; local ec8ac850 ; EQUAL
+  refs/heads/push-b825-field: remote ec8ac850 ; wanted ec8ac850 (the read-back of b825_SIDE-explicit-formula_push-b825-field_push_out.txt, the branch kept) ; local ec8ac850 ; EQUAL
+  refs/tags/v0.62: remote ec8ac850 ; wanted ec8ac850 (the tag of (R435)(5), at the commit of group (b)) ; local ec8ac850 ; EQUAL
+  refs/tags/v0.62: remote a9526fe2 ; wanted a9526fe2 (its object as the clone holds it) ; local a9526fe2 ; EQUAL
+  refs/tags/v0.61: remote 9644ae03 ; wanted 9644ae03 (the tag before, its commit, unmoved) ; local 9644ae03 ; EQUAL
+  refs/tags/v0.61: remote 289d2e1a ; wanted 289d2e1a (the tag before, its object, unmoved) ; local 289d2e1a ; EQUAL
+  refs/tags/: remote 64 tags ; wanted NONE (the remote`s tag names equal to the clone`s) ; local refs/tag ; EQUAL
+## SIDE-kernel: the remote read, 38 refs
+  refs/heads/main: remote a635255e ; wanted a635255e (the clone`s main, no commit at b825 ((R435)(14))) ; local a635255e ; EQUAL
+  refs/tags/: remote 13 tags ; wanted NONE (the remote`s tag names equal to the clone`s, no tag at b825) ; local refs/tag ; EQUAL
+## SIDE-lv-conservation: the remote read, 52 refs
+  refs/heads/main: remote 3ab443b2 ; wanted 3ab443b2 (the clone`s main, no commit at b825 ((R435)(14))) ; local 3ab443b2 ; EQUAL
+  refs/tags/: remote 21 tags ; wanted NONE (the remote`s tag names equal to the clone`s, no tag at b825) ; local refs/tag ; EQUAL
+
+## THE PLANTED CONTROLS (the comparison and the reference, in memory and on b774`s banks)
+  an equal head: EQUAL (wanted EQUAL) AS WANTED
+  a moved head: NOT EQUAL (wanted NOT EQUAL) AS WANTED
+  a head absent at the remote: ABSENT (wanted ABSENT) AS WANTED
+  a tag read by its peeled commit: EQUAL (wanted EQUAL) AS WANTED
+  (d`) b774`s relay: the read-back 33f6e068, the last step row 7dde8b1e, the remote read 33f6e068: EQUAL ; NOT EQUAL (wanted EQUAL ; NOT EQUAL) AS WANTED
+  a capture file of two captures read by the later: 2026-01-01T01:00:00Z ; bbbbbbbb (wanted 2026-01-01T01:00:00Z ; bbbbbbbb) AS WANTED
+  a tag object moved, its peeled commit the same: EQUAL ; NOT EQUAL (wanted EQUAL ; NOT EQUAL) AS WANTED
+  a branch of the act wanted absent, then planted at the remote: EQUAL ; NOT EQUAL (wanted EQUAL ; NOT EQUAL) AS WANTED
+  the tag set: equal, then a tag added at the remote: EQUAL ; NOT EQUAL (wanted EQUAL ; NOT EQUAL) AS WANTED
+
+### ### **THE REMOTE HEADS: REPOSITORIES 6, READ 6 ; REFS 17 ; EQUAL 17 ; NOT EQUAL 0 ; ABSENT 0 ; UNREAD 0 ; CONTROLS 9 OF 9 AS WANTED ; EACH REMOTE AT THE COMMITS WANTED**
