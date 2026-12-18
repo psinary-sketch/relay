@@ -1,2 +1,3 @@
 2026-12-18T09:05:31Z | PIPE | Bash | "python -X utf8 -u tools/standing/card.py ritual b832 dc0da2e3-7505-4125-9869-d1d10349e350 2>&1 | tail -c 1500" | a Bash command carrying a pipe outside quotes
 2026-12-18T09:23:18Z | PIPE | PowerShell | "Get-Process python*, git* -ErrorAction SilentlyContinue | Select-Object Id, ProcessName, CPU, StartTime | Format-Table -AutoSize | Out-String -Width 200" | a PowerShell command carrying a pipe outside quotes
+2026-12-18T10:01:15Z | LIMIT | Bash | "python -X utf8 -u tools/standing/fold.py citation ferry" | the citation route (fold.py citation ...) sent with timeout 300000, beneath the limit the tool prints (600000 ms; the host`s default 120000 ms) -- send it again with timeout 600000
