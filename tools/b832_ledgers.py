@@ -50,6 +50,10 @@ BRANCH, TIP, BASE, TAG = 'push-b829-psi', '4a5ce557', 'ec8ac850', 'v0.63'
 REF = 49986107085   # ### b825's run from source
 HELD = None   # ### no tag cut: the clause of (4) that held it, in the seat's words, set by a mend committed before the run where the banks show it
 PRINTS, COMP, STMTS, ROWS = 'data/b832_axiom_prints.txt', 'data/b832_print_comparison.txt', 'data/b832_statements.txt', 'data/b832_dispatch_rows.json'
+# ### mended at b832 after the tag was cut: the bank of (5) with the tag is data/b832_statements_tagged.txt, the untagged bank pushed and kept
+# ### (a pushed bank is never rewritten); read where it stands
+if os.path.isfile(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data', 'b832_statements_tagged.txt')):
+    STMTS = 'data/b832_statements_tagged.txt'
 NAMED_BANKS = (PRINTS, COMP, STMTS, ROWS)
 NAMED_AHEAD = ('data/b832_closing.txt',)   # ### [O]'s own words name the closing page, written at this act's close after the line
 

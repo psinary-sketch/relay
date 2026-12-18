@@ -267,6 +267,14 @@ def main():
         if a[0] == 'write':
             if not ok:
                 sys.exit('### THE BANK NOT WHOLE -- NOTHING WRITTEN')
+            if tag:
+                # ### mended at b832 after the tag was cut: data/b832_statements.txt was pushed, and a pushed bank is never rewritten
+                # ### (tools/standing/pushcheck.py); the form with the tag is a bank of its own, written once (mode x)
+                out = os.path.join(D, 'b832_statements_tagged.txt')
+                with open(out, 'x', encoding='utf-8', newline='') as f:
+                    f.write(t)
+                print('WROTE data/b832_statements_tagged.txt', t.count(NL), 'lines')
+                return
             tmp = OUT + '.part'
             with open(tmp, 'w', encoding='utf-8', newline='') as f:
                 f.write(t)
