@@ -392,7 +392,7 @@ def decls(path, at):
 def prints():
     P = {}
     for l in lines_of('b831_axiom_prints.txt'):
-        m = re.match(r'^    (SIDEExplicitFormula\.\S+)( \[b830\])?: axioms (?:\[([^\]]*)\]|none), .*; read at (\S+) :(\d+) ; axioms file :(\d+)$', l)
+        m = re.match(r'^    (SIDEExplicitFormula\.\S+)( \[b831\])?: axioms (?:\[([^\]]*)\]|none), .*; read at (\S+) :(\d+) ; axioms file :(\d+)$', l)
         if m:
             P[m.group(1)] = (sorted(x.strip() for x in (m.group(3) or '').split(',') if x.strip()), m.group(4), int(m.group(5)), int(m.group(6)), bool(m.group(2)))
     feet = [l for l in lines_of('b831_axiom_prints.txt') if l.startswith('## THE COUNT') or l.startswith('## THE READING') or 'the print stopped' in l]
@@ -460,7 +460,7 @@ def closing(mode):
     req_lean = sum(a for a, _d, p in act_ns if p.endswith(('Rectangle.lean', 'Lines.lean', 'ZeroSum.lean', 'FullLine.lean')))
     pl, pf = price()
     pp_caps = [p for p in os.listdir(D) if p.startswith('b831_PLACE-papers_') and p.endswith('_push_out.txt')]
-    pp_branch = ('the papers` push branch push-b830-preroot for the ledger line (%s)' % ', '.join(pp_caps)) if pp_caps else 'NO PAPERS PUSH TO THIS PAGE'
+    pp_branch = ('the papers` push branch push-b831-preroot for the ledger line (%s)' % ', '.join(pp_caps)) if pp_caps else 'NO PAPERS PUSH TO THIS PAGE'
     pp_commit = ('the ledger line in one papers commit (9616d3b3), its step row committed before the push, pushed and read back (%s)' % C.foot(
         'b831_ledgers_readback.txt').replace('### ### ', '')) if os.path.isfile(os.path.join(D, 'b831_ledgers_readback.txt')) else 'NOT YET at this page'
     repairs = ('USED: group (b) mended forward once on the branch of the build, at 470b53c4 after dispatch 2 broke at 72d8db8c (events (15)), and group (c) at '
@@ -521,7 +521,7 @@ def closing(mode):
     G += ['  THE PRINTS, ONE LINE A NAME (data/b831_axiom_prints.txt, dispatch 6, the axioms file itself), %d names, outside the three or sorryAx: %s:' % (
         len(P), ', '.join(outside) or 'NONE')]
     G += ['    ' + l.strip() for l in pfeet]
-    G += ['    %s%s: [%s] ; %s :%d ; axioms file :%d' % (n, ' [b830]' if v[4] else '', ', '.join(v[0]), v[1], v[2], v[3]) for n, v in P.items()]
+    G += ['    %s%s: [%s] ; %s :%d ; axioms file :%d' % (n, ' [b831]' if v[4] else '', ', '.join(v[0]), v[1], v[2], v[3]) for n, v in P.items()]
     G += ['  THE LINES WRITTEN: %d in the kernel (Lean %d in the six new files, the print list %d), git diff --numstat %s %s ; between v0.62 and the head +%d -%d' % (
         act_lines, lean_lines, act_lines - lean_lines, ACT_BASE, tip[:8], ladd, lrem)]
     G += ['    %s +%d -%d' % (p, a, d) for a, d, p in act_ns]
@@ -586,7 +586,7 @@ def closing(mode):
     nprint = ('no name (5)(iii) names, %d of %d within the three' % (len(P) - len(outside), len(P))) if not outside else ('the names (5)(iii) names: %s' % ', '.join(outside))
     G += ['  ' + (x % dict(remain=remain, nprint=nprint) if '%(' in x else x) for x in LEFT]
     G += ['', '## THE ROOT ((13))', '  the root`s answer: "%s"' % (rans or 'NOT READY: the recommended option by (10)'), '  the act root: ' + act_root(), '',
-          '### ### **b830 CLOSED AS A RECORD CLOSE: GROUPS %d OF 4 COMPILED, THE TWO REQUIRED %s ; THE ROUTE %s ; DISPATCHES %d, TWO BROKE AND MENDED ; LINES %d ; '
+          '### ### **b831 CLOSED AS A RECORD CLOSE: GROUPS %d OF 4 COMPILED, THE TWO REQUIRED %s ; THE ROUTE %s ; DISPATCHES %d, TWO BROKE AND MENDED ; LINES %d ; '
           'PRINTS %d BY THE AXIOMS FILE, OUTSIDE THE THREE %d ; NO RUN FROM SOURCE, NO TAG ; THE BRANCH %s AT %s %s ; THE PRICE %d TO %d ACTS, %d TO %d LINES ; '
           'THE LEDGER LINE 1 ; QUESTIONS BUT THE ROOT`S %d ; THE PAGE AT HOUR %.2f OF %.2f WITH THE ROOT`S WAIT APART.**'
           % (sum(1 for g in GROUPS if ok_read(rd.get(g[4]))), 'COMPILED' if req else 'NOT ALL COMPILED', 'KEPT' if kept else 'LEFT', len(sends), act_lines, len(P),
