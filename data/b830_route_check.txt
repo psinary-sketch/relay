@@ -1,0 +1,63 @@
+b830 -- THE ROUTE CHECK, (R440)(5)(i), by tools/b830_route_check.py at SIDE-explicit-formula 8ba2ccd0 (the branch push-b829-psi)
+
+## THE CONTROL: code hits 1 (want 1, line 3), comment mentions 2 (want 2), binder groups ['{E : ℝ}', '(h : 1 < E)'] (want 2) ; the count at another configuration read NO (want NO), at psiConfig read YES (want YES) -- AS WANTED
+
+## SIDEExplicitFormula/Schema/Field23/Psi/Growth.lean -- 312 lines, 10 theorems
+  psi_cpow_ne_zero  :42  hypotheses (s : ℂ)
+  psi_cpow_mul_psiFn  :46  hypotheses {s : ℂ} (hG : Complex.Gamma s ≠ 0)
+  psiFn_FE  :61  hypotheses {z : ℂ} (hG : Complex.Gamma z ≠ 0) (hG' : Complex.Gamma (1 - z) ≠ 0)
+  psi_absTail_nonneg  :68  hypotheses (σ : ℝ)
+  psiFn_right  :72  hypotheses (n : ℕ) (hE : SignedEdge psiA (3 / 2 + n)) {s : ℂ} (hs : 3 / 2 + (n : ℝ) ≤ s.re)
+  psiFn_left  :85  hypotheses (n : ℕ) (hE : SignedEdge psiA (3 / 2 + n)) {s : ℂ} (hs : s.re = -1 / 2 - (n : ℝ))
+  psiLam_bounded  :157  hypotheses (a b : ℝ) (hab : a ≤ b)
+  psiFn_strip_bound  :183  hypotheses (n : ℕ)
+  psiFn_growth  :215  hypotheses (n : ℕ) (hE : SignedEdge psiA (3 / 2 + n))
+  psi_exists_growth  :303  hypotheses (none)
+
+## SIDEExplicitFormula/Schema/Field23/Psi/Count.lean -- 386 lines, 16 theorems
+  psiGam_differentiable  :51  hypotheses (none)
+  psiFn_eq_mul  :59  hypotheses (none)
+  psiFn_order_ne_top  :66  hypotheses {E : ℝ} (hE : SignedEdge psiA E) (ρ : ℂ)
+  psi_order_le  :75  hypotheses (ρ : ℂ)
+  psi_order_eq  :83  hypotheses {ρ : ℂ} (hρ : ∀ m : ℕ, ρ ≠ -m)
+  psi_orderNat_le  :91  hypotheses {E : ℝ} (hE : SignedEdge psiA E) (ρ : ℂ)
+  psiFn_zero_of_psiLam  :101  hypotheses {ρ : ℂ} (h : psiLam ρ = 0)
+  psi_zero_not_psiLam  :106  hypotheses {ρ : ℂ} (h : psiFn ρ = 0) (h' : psiLam ρ ≠ 0)
+  psiComp_affine  :117  hypotheses (c₀ κ z : ℂ)
+  psiG_analyticAt  :122  hypotheses (c₀ κ u z : ℂ)
+  analyticOrderNatAt_psiG  :126  hypotheses {c₀ κ u w : ℂ} (hκ : κ ≠ 0) (hu : u ≠ 0)
+  psiFn_lower  :145  hypotheses {E : ℝ} (hE : SignedEdge psiA E) {c : ℂ} (hc : c.re = E)
+  psiFn_zero_finite  :149  hypotheses {E : ℝ} (hE : SignedEdge psiA E) {K : Set ℂ} (hK : IsCompact K)
+  psiHalf_count  :164  hypotheses (n : ℕ) (hE : SignedEdge psiA (3 / 2 + n))
+  psiCount_holds  :362  hypotheses (n : ℕ) (hE : SignedEdge psiA (3 / 2 + n))
+  psi_exists_count  :379  hypotheses (none)
+
+## SIDEExplicitFormula/Schema/Field23/Psi/Landau.lean -- 242 lines, 5 theorems
+  psiFn_logDeriv_partial_fraction  :44  hypotheses (n : ℕ) (hE : SignedEdge psiA (3 / 2 + n))
+  psi_ne_neg_nat_of_im  :179  hypotheses {ρ : ℂ} (h1 : 1 ≤ |ρ.im|)
+  psi_zero_of_im  :185  hypotheses {ρ : ℂ} (h1 : 1 ≤ |ρ.im|) (hz : psiFn ρ = 0)
+  psi_orderNat_of_im  :191  hypotheses {ρ : ℂ} (h1 : 1 ≤ |ρ.im|)
+  psi_logDeriv_partial_fraction  :201  hypotheses (n : ℕ) (hE : SignedEdge psiA (3 / 2 + n))
+
+## SIDEExplicitFormula/Schema/Field23/Psi/Heights.lean -- 275 lines, 4 theorems
+  psiLandau_zero_mem  :38  hypotheses {n : ℕ} (hE : SignedEdge psiA (3 / 2 + n)) {t : ℝ} (ht : 6 * (1 + (n : ℝ)) ≤ |t|) {ρ : ℂ} (hρ : ρ ∈ Metric.closedBall (((2 + (n : ℝ) : ℝ) : ℂ) + t * I) (22 / 25 * (91 / 50 * (1 + (n : ℝ))))) (hz : psiFn ρ = 0)
+  psi_good_heights_at  :46  hypotheses (n : ℕ) (hE : SignedEdge psiA (3 / 2 + n))
+  psi_good_heights  :237  hypotheses (n : ℕ) (hE : SignedEdge psiA (3 / 2 + n))
+  psi_good_heights_psiLam  :263  hypotheses (n : ℕ) (hE : SignedEdge psiA (3 / 2 + n))
+
+## THE FAMILY`S STATEMENTS OF THE REAL AXIS BEYOND 1 AND ITS CARRIER, NAMED IN THE CODE OF THE NEW FILES (comments blanked)
+  famContinuation_ne_zero_of_real_one_lt: NO
+  famZqFn_ne_zero_of_real_one_lt: NO
+  famXi_ne_zero_of_real_one_lt: NO
+  LambdaQZeros: NO
+
+## THE SAME NAMES IN COMMENTS (prose, not a YES of (5)(i)), printed apart: 0
+
+## THE COUNT STATED AT psiConfig OF Config.lean: YES
+  (a) Count.lean imports Psi.Config: YES
+  (b) psiCount_holds states famHCount (psiConfig hE) A₀: YES ; psi_exists_count states it: YES
+      psiCount_holds: theorem psiCount_holds (n : ℕ) (hE : SignedEdge psiA (3 / 2 + n)) : ∃ A₀ : ℝ, famHCount (psiConfig hE) A₀
+      psi_exists_count: theorem psi_exists_count : ∃ E : ℝ, ∃ hE : SignedEdge psiA E, ∃ A₀ : ℝ, famHCount (psiConfig hE) A₀
+  (c) Config.lean defines psiConfig: YES ; its field: carrier := {s : ℂ | psiLam s = 0} ; a new file defining a psiConfig of its own: NONE
+
+### THE ROUTE CHECK: theorems 35 in 4 files ; the real axis beyond 1 named in code: NO ; LambdaQZeros in code: NO ; the count at psiConfig: YES ; comment mentions 0
