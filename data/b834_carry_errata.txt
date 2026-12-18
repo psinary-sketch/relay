@@ -1,0 +1,100 @@
+b834 -- THE CARRY BY DIFF (tools/standing/carry.py): tools/b833_errata.py -> tools/b834_errata.py (2026-12-18T20:14:53Z)
+
+### the substitution alone (b833 -> b834, R443 -> R444); 291 lines, 32 changed
+### SHIFTED PAST WHAT EXISTS: :2 b834_errata; :25 b834_errata; :271 b834_errata
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b833_errata.py
+  +++ tools/b834_errata.py
+  @@ -2,2 +2,2 @@
+  -"""tools/b833_errata.py -- b833, (R443)(9)(b): A DATED LINE FOR EACH OF THE THREE EDITIONS, APPENDED TO ERRATA.md.
+  -b828's tool for ERRATA under this act's name, carried by tools/standing/carry.py (data/b833_carry_errata.txt; b828 -> b833, R438 -> R443)
+  +"""tools/b834_errata.py -- b834, (R444)(9)(b): A DATED LINE FOR EACH OF THE THREE EDITIONS, APPENDED TO ERRATA.md.
+  +b828's tool for ERRATA under this act's name, carried by tools/standing/carry.py (data/b834_carry_errata.txt; b828 -> b834, R438 -> R444)
+  @@ -10,2 +10,2 @@
+  -CHANGED FROM b828's: b827's three papers, two of them two editions on and A Place to Stand one (data/b833_keys.txt, 46360 bytes, sha256
+  -opening a977ccb3aed53246, the keys dated 2026-12-18), the texts bank data/b833_texts.txt (sha256 opening a6ffe241); the editions'
+  +CHANGED FROM b828's: b827's three papers, two of them two editions on and A Place to Stand one (data/b834_keys.txt, 46360 bytes, sha256
+  +opening a977ccb3aed53246, the keys dated 2026-12-18), the texts bank data/b834_texts.txt (sha256 opening a6ffe241); the editions'
+  @@ -14,2 +14,2 @@
+  -carried: CHANGED FROM b827's: two of b827's three papers one edition on (data/b833_keys.txt, 6472 bytes, sha256 opening f9a2e5937b2544f4, the keys
+  -dated 2026-12-17), the texts bank data/b833_texts.txt (sha256 opening 799178b0); the editions' papers commit ce1383f0; part 2's groups S
+  +carried: CHANGED FROM b827's: two of b827's three papers one edition on (data/b834_keys.txt, 6472 bytes, sha256 opening f9a2e5937b2544f4, the keys
+  +dated 2026-12-17), the texts bank data/b834_texts.txt (sha256 opening 799178b0); the editions' papers commit ce1383f0; part 2's groups S
+  @@ -17,2 +17,2 @@
+  -printing items 0 and 0, each edition entered by (6)(d), no question put. b827's words, as carried: CHANGED FROM b826's: the same three papers one edition on (data/b833_keys.txt, 14872 bytes, sha256 opening 62f94aea37057802, the keys
+  -dated 2026-12-17), the texts bank data/b833_texts.txt (sha256 opening 39a12ed6); the editions' papers commit 4098b43c; part 2's groups R
+  +printing items 0 and 0, each edition entered by (6)(d), no question put. b827's words, as carried: CHANGED FROM b826's: the same three papers one edition on (data/b834_keys.txt, 14872 bytes, sha256 opening 62f94aea37057802, the keys
+  +dated 2026-12-17), the texts bank data/b834_texts.txt (sha256 opening 39a12ed6); the editions' papers commit 4098b43c; part 2's groups R
+  @@ -20,1 +20,1 @@
+  -printing items 1, 1 and 0, WSC and ALP entered by (6)(e) on the author's answer (data/b833_put_1.json, data/b833_author_answers.txt) and
+  +printing items 1, 1 and 0, WSC and ALP entered by (6)(e) on the author's answer (data/b834_put_1.json, data/b834_author_answers.txt) and
+  @@ -25,1 +25,1 @@
+  -  python -X utf8 -I -u tools/b833_errata.py dry|write    write: ERRATA.md in the papers' repository; data/b833_errata.txt and .json
+  +  python -X utf8 -I -u tools/b834_errata.py dry|write    write: ERRATA.md in the papers' repository; data/b834_errata.txt and .json
+  @@ -45,3 +45,3 @@
+  -import b833_worklist as K   # noqa: E402
+  -import b833_keys as KT      # noqa: E402
+  -import b833_gate as GT      # noqa: E402
+  +import b834_worklist as K   # noqa: E402
+  +import b834_keys as KT      # noqa: E402
+  +import b834_gate as GT      # noqa: E402
+  @@ -54,2 +54,2 @@
+  -ED = 'aa465fa9'   # ### the papers' commit of the three editions (b833 step 7)
+  -KEYS = os.path.join(RELAY, 'data', 'b833_keys.txt')
+  +ED = 'aa465fa9'   # ### the papers' commit of the three editions (b834 step 7)
+  +KEYS = os.path.join(RELAY, 'data', 'b834_keys.txt')
+  @@ -57,1 +57,1 @@
+  -TEXTS = os.path.join(RELAY, 'data', 'b833_texts.txt')
+  +TEXTS = os.path.join(RELAY, 'data', 'b834_texts.txt')
+  @@ -111,1 +111,1 @@
+  -    t = io.open(os.path.join(RELAY, 'data', 'b833_gate_read_%s.txt' % key), encoding='utf-8').read()
+  +    t = io.open(os.path.join(RELAY, 'data', 'b834_gate_read_%s.txt' % key), encoding='utf-8').read()
+  @@ -123,2 +123,2 @@
+  -        s += (' Its gate printed no item, and it entered the gated repository by `(R443)`(6)(d) (relay `data/b833_gate_read_%s.txt`, '
+  -              '`data/b833_safe.txt`).' % key)
+  +        s += (' Its gate printed no item, and it entered the gated repository by `(R444)`(6)(d) (relay `data/b834_gate_read_%s.txt`, '
+  +              '`data/b834_safe.txt`).' % key)
+  @@ -127,1 +127,1 @@
+  -              'author\'s answer to the question of `(R443)`(6)(e) (relay `data/b833_gate_read_%s.txt`, `data/b833_author_answers.txt`).'
+  +              'author\'s answer to the question of `(R444)`(6)(e) (relay `data/b834_gate_read_%s.txt`, `data/b834_author_answers.txt`).'
+  @@ -170,1 +170,1 @@
+  -    case(not re.search(r'\bb833\b', ers) and ers.count('## E-2026-12-16-13 -- ') == 1 and not re.search(r'## E-2026-12-1[67]-(1[4-9]|[2-9]\d) -- ', ers)
+  +    case(not re.search(r'\bb834\b', ers) and ers.count('## E-2026-12-16-13 -- ') == 1 and not re.search(r'## E-2026-12-1[67]-(1[4-9]|[2-9]\d) -- ', ers)
+  @@ -172,1 +172,1 @@
+  -         'ERRATA.md holds no line of b833; E-2026-12-16-13 stands once and none above it (no entry filed at this act)')
+  +         'ERRATA.md holds no line of b834; E-2026-12-16-13 stands once and none above it (no entry filed at this act)')
+  @@ -204,2 +204,2 @@
+  -            h = '**Dated line (%s, b833, `(R443)`(9)(b)) — %s %s: ITS DEPOSITED EDITION IS %s.**' % (DATE, title_h, v, depv)
+  -            body = ('%s %s (`%s`, the papers\' %s) is written by part 2\'s keys of `(R443)`; its deposited edition is %s, deposited in July 2026, '
+  +            h = '**Dated line (%s, b834, `(R444)`(9)(b)) — %s %s: ITS DEPOSITED EDITION IS %s.**' % (DATE, title_h, v, depv)
+  +            body = ('%s %s (`%s`, the papers\' %s) is written by part 2\'s keys of `(R444)`; its deposited edition is %s, deposited in July 2026, '
+  @@ -209,1 +209,1 @@
+  -            h = '**Dated line (%s, b833, `(R443)`(9)(b)) — %s %s: NO DEPOSITED EDITION.**' % (DATE, title_h, v)
+  +            h = '**Dated line (%s, b834, `(R444)`(9)(b)) — %s %s: NO DEPOSITED EDITION.**' % (DATE, title_h, v)
+  @@ -215,1 +215,1 @@
+  -            body = ('%s %s (`%s`, the papers\' %s) is written by part 2\'s keys of `(R443)`; the paper has none: it holds no section for readers '
+  +            body = ('%s %s (`%s`, the papers\' %s) is written by part 2\'s keys of `(R444)`; the paper has none: it holds no section for readers '
+  @@ -245,1 +245,1 @@
+  -    print('b833 -- (R443)(9)(b): THE DATED LINES OF ERRATA, %s (%s)' % (mode, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  +    print('b834 -- (R444)(9)(b): THE DATED LINES OF ERRATA, %s (%s)' % (mode, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  @@ -271,1 +271,1 @@
+  -    bank = ['b833 -- (R443)(9)(b): THE THREE DATED LINES APPENDED TO ERRATA.md BY tools/b833_errata.py write (%s)' % stamp, '',
+  +    bank = ['b834 -- (R444)(9)(b): THE THREE DATED LINES APPENDED TO ERRATA.md BY tools/b834_errata.py write (%s)' % stamp, '',
+  @@ -275,1 +275,1 @@
+  -    bank += ['  no entry filed at this act and no line [D1] ((R443)(9)(b))']
+  +    bank += ['  no entry filed at this act and no line [D1] ((R444)(9)(b))']
+  @@ -279,1 +279,1 @@
+  -    with io.open(os.path.join(RELAY, 'data', 'b833_errata.txt'), 'x', encoding='utf-8', newline='\n') as f:
+  +    with io.open(os.path.join(RELAY, 'data', 'b834_errata.txt'), 'x', encoding='utf-8', newline='\n') as f:
+  @@ -281,2 +281,2 @@
+  -    with io.open(os.path.join(RELAY, 'data', 'b833_errata.json'), 'x', encoding='utf-8', newline='\n') as f:
+  -        json.dump(dict(act='b833', rows=rows, before=sha(er), after=sha(new), read_back=eq), f, indent=1, ensure_ascii=False)
+  +    with io.open(os.path.join(RELAY, 'data', 'b834_errata.json'), 'x', encoding='utf-8', newline='\n') as f:
+  +        json.dump(dict(act='b834', rows=rows, before=sha(er), after=sha(new), read_back=eq), f, indent=1, ensure_ascii=False)
+
+### ### **CARRIED tools/b834_errata.py ; LINES 291 ; CHANGED 32 ; SHIFTED 3 (WRITTEN BY --shifted) ; CITES OF AN ABSENT BANK 0**

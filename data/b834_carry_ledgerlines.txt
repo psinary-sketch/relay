@@ -1,0 +1,138 @@
+b834 -- THE CARRY BY DIFF (tools/standing/carry.py): tools/b833_ledgerlines.py -> tools/b834_ledgerlines.py (2026-12-18T20:16:30Z)
+
+### the substitution alone (b833 -> b834, R443 -> R444); 237 lines, 49 changed
+### SHIFTED PAST WHAT EXISTS: :2 b834_ledgerlines; :23 b834_ledgerlines; :219 b834_ledgerlines
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b833_ledgerlines.py
+  +++ tools/b834_ledgerlines.py
+  @@ -2,3 +2,3 @@
+  -"""tools/b833_ledgerlines.py -- b833, (R443)(9)(a): THE LEDGER LINE [L1] OF BLOCK [L], APPENDED TO OPEN_TRAILS.md.
+  -b828's ledger-lines tool under this act's name, carried by tools/standing/carry.py (data/b833_carry_ledgerlines.txt; b828 -> b833,
+  -R438 -> R443) and set by scratch mk_ledger833.py (exact replacements, each count printed); its form kept; committed before its run.
+  +"""tools/b834_ledgerlines.py -- b834, (R444)(9)(a): THE LEDGER LINE [L1] OF BLOCK [L], APPENDED TO OPEN_TRAILS.md.
+  +b828's ledger-lines tool under this act's name, carried by tools/standing/carry.py (data/b834_carry_ledgerlines.txt; b828 -> b834,
+  +R438 -> R444) and set by scratch mk_ledger833.py (exact replacements, each count printed); its form kept; committed before its run.
+  @@ -6,1 +6,1 @@
+  -CHANGED FROM b828's: (a) the texts bank is data/b833_texts.txt, its line [L1] at :9, its sha256 opening a6ffe241. (b) THE SEAT'S
+  +CHANGED FROM b828's: (a) the texts bank is data/b834_texts.txt, its line [L1] at :9, its sha256 opening a6ffe241. (b) THE SEAT'S
+  @@ -11,1 +11,1 @@
+  -three dated lines of ERRATA, read from data/b833_errata.json. (c) Each entry by its own read-back line in data/b833_safe.txt. (d) The
+  +three dated lines of ERRATA, read from data/b834_errata.json. (c) Each entry by its own read-back line in data/b834_safe.txt. (d) The
+  @@ -13,1 +13,1 @@
+  -entries (6b4e434e). (e) OPEN_TRAILS.md ends at :21000, b832's line. b828's words, as carried: CHANGED FROM b827's: (a) the texts bank is data/b833_texts.txt, its line [L1] at :7, its sha256 opening 799178b0. (b) THE SEAT'S FIGURES,
+  +entries (6b4e434e). (e) OPEN_TRAILS.md ends at :21000, b832's line. b828's words, as carried: CHANGED FROM b827's: (a) the texts bank is data/b834_texts.txt, its line [L1] at :7, its sha256 opening 799178b0. (b) THE SEAT'S FIGURES,
+  @@ -18,1 +18,1 @@
+  -entry filed, read from data/b833_errata.json. (c) The sources of the figures each read at the relay's HEAD, holding its disposition line
+  +entry filed, read from data/b834_errata.json. (c) The sources of the figures each read at the relay's HEAD, holding its disposition line
+  @@ -23,1 +23,1 @@
+  -  python -X utf8 -I -u tools/b833_ledgerlines.py dry|write    write: OPEN_TRAILS.md in the papers' repository; data/b833_ledgerlines.txt
+  +  python -X utf8 -I -u tools/b834_ledgerlines.py dry|write    write: OPEN_TRAILS.md in the papers' repository; data/b834_ledgerlines.txt
+  @@ -44,3 +44,3 @@
+  -import b833_worklist as K   # noqa: E402
+  -import b833_keys as KT      # noqa: E402
+  -import b833_gate as GT      # noqa: E402
+  +import b834_worklist as K   # noqa: E402
+  +import b834_keys as KT      # noqa: E402
+  +import b834_gate as GT      # noqa: E402
+  @@ -50,1 +50,1 @@
+  -TEXTS = os.path.join(RELAY, 'data', 'b833_texts.txt')
+  +TEXTS = os.path.join(RELAY, 'data', 'b834_texts.txt')
+  @@ -53,1 +53,1 @@
+  -SUFFIX = ' Entered at b833 under `(R443)`(9).'
+  +SUFFIX = ' Entered at b834 under `(R444)`(9).'
+  @@ -61,1 +61,1 @@
+  -THREE = ('WSC', 'ALP', 'APTS')   # ### b833: the three keys
+  +THREE = ('WSC', 'ALP', 'APTS')   # ### b834: the three keys
+  @@ -65,12 +65,12 @@
+  -    'data/b833_editions.txt': ('### ### **EDITIONS WRITTEN 3 OF 3, EACH A NEW FILE BESIDE ITS SOURCE ; READ BACK EQUAL 3 ; SOURCES UNCHANGED 3.**', 1),
+  -    'data/b833_editions.txt#keys': ('KEYS 32 IN 3 PAPERS (GROUP T 28 ; VERSION 4) ; APPLIED 32 ; RETURNED UNDER (4)(b) 0 ; RETURNED UNDER (4)(d) 0 ; EDITIONS EQUAL TO PART 2 3, COMPOSED UNDER (4)(d) 0', 1),
+  -    'data/b833_repin.txt': ('ROWS 130 ; DISPOSITIONS 200: SAME 200, MOVED 0, STATEMENT DIFFERS 0, GONE 0, UNREAD 0', 1),
+  -    'data/b833_builder_check.txt': ('THE THREE EDITIONS REFUSED 0, THE ACT GOES ON', 1),
+  -    'data/b833_reader_scan.txt': ('THE PLANTED CONTROLS AS WANTED ; THE CONTROL OF (5)(c) AS WANTED ; TABLE D HITS 0 ; TABLE E STRINGS 0', 1),
+  -    'data/b833_reader_scan.txt#cannot': ('CANNOT FIRE: NO KEY OF THIS ACT TAKES OUT A TOKEN OF THE FIVE KINDS -- READ BY THE PLANTED CONTROL BELOW', 1),
+  -    'data/b833_sentences.txt': ('(5)(d): KEYS 28 (STATING A COMPILED THING 12, READ AT THREE PARTS ; STATING NONE 16, READ AT (i)) ; READINGS 52 ; SAME 52 ; DIFFERS 0 ; UNREAD 0', 1),
+  -    'data/b833_refcompare.txt': ('PAPERS 3 ; ROWS 69 ; AGREES 0 ; DIFFERS 1 ;', 1),
+  -    'data/b833_search.txt': ('(7): WS LINES 20, ITEMS 0 ; AL LINES 29, ITEMS 0 ; PS LINES 22, ITEMS 0 ; UNREAD 0', 1),
+  -    'data/b833_safe.txt#WSC': ('WSC ' + ENTERED, 1),
+  -    'data/b833_safe.txt#ALP': ('ALP ' + ENTERED, 1),
+  -    'data/b833_safe.txt#APTS': ('APTS ' + ENTERED, 1),
+  +    'data/b834_editions.txt': ('### ### **EDITIONS WRITTEN 3 OF 3, EACH A NEW FILE BESIDE ITS SOURCE ; READ BACK EQUAL 3 ; SOURCES UNCHANGED 3.**', 1),
+  +    'data/b834_editions.txt#keys': ('KEYS 32 IN 3 PAPERS (GROUP T 28 ; VERSION 4) ; APPLIED 32 ; RETURNED UNDER (4)(b) 0 ; RETURNED UNDER (4)(d) 0 ; EDITIONS EQUAL TO PART 2 3, COMPOSED UNDER (4)(d) 0', 1),
+  +    'data/b834_repin.txt': ('ROWS 130 ; DISPOSITIONS 200: SAME 200, MOVED 0, STATEMENT DIFFERS 0, GONE 0, UNREAD 0', 1),
+  +    'data/b834_builder_check.txt': ('THE THREE EDITIONS REFUSED 0, THE ACT GOES ON', 1),
+  +    'data/b834_reader_scan.txt': ('THE PLANTED CONTROLS AS WANTED ; THE CONTROL OF (5)(c) AS WANTED ; TABLE D HITS 0 ; TABLE E STRINGS 0', 1),
+  +    'data/b834_reader_scan.txt#cannot': ('CANNOT FIRE: NO KEY OF THIS ACT TAKES OUT A TOKEN OF THE FIVE KINDS -- READ BY THE PLANTED CONTROL BELOW', 1),
+  +    'data/b834_sentences.txt': ('(5)(d): KEYS 28 (STATING A COMPILED THING 12, READ AT THREE PARTS ; STATING NONE 16, READ AT (i)) ; READINGS 52 ; SAME 52 ; DIFFERS 0 ; UNREAD 0', 1),
+  +    'data/b834_refcompare.txt': ('PAPERS 3 ; ROWS 69 ; AGREES 0 ; DIFFERS 1 ;', 1),
+  +    'data/b834_search.txt': ('(7): WS LINES 20, ITEMS 0 ; AL LINES 29, ITEMS 0 ; PS LINES 22, ITEMS 0 ; UNREAD 0', 1),
+  +    'data/b834_safe.txt#WSC': ('WSC ' + ENTERED, 1),
+  +    'data/b834_safe.txt#ALP': ('ALP ' + ENTERED, 1),
+  +    'data/b834_safe.txt#APTS': ('APTS ' + ENTERED, 1),
+  @@ -80,1 +80,1 @@
+  -    NEEDLES['data/b833_gate_read_%s.txt' % _k] = ('## THE ITEMS: %d -- the gate of ' % WANT_ITEMS[_k], 1)
+  +    NEEDLES['data/b834_gate_read_%s.txt' % _k] = ('## THE ITEMS: %d -- the gate of ' % WANT_ITEMS[_k], 1)
+  @@ -84,1 +84,1 @@
+  -    j = json.load(io.open(os.path.join(RELAY, 'data', 'b833_errata.json'), encoding='utf-8'))
+  +    j = json.load(io.open(os.path.join(RELAY, 'data', 'b834_errata.json'), encoding='utf-8'))
+  @@ -92,4 +92,4 @@
+  -    return (" THE SEAT'S FIGURES FROM THE BANKS at b833: the 32 keys of part 2 applied in the three papers (group T 28, the version keys 4), "
+  -            "none returned, each composition equal to part 2's digest (relay `data/b833_editions.txt`); the re-pin reader found each of the 200 "
+  -            "citations of 130 rows the same at the tags they cite, the nine rows at v0.63 among them (relay `data/b833_repin.txt`), the map's "
+  -            "builder in its check mode refused none of the three editions (relay `data/b833_builder_check.txt`), and the reader's scan printed no "
+  +    return (" THE SEAT'S FIGURES FROM THE BANKS at b834: the 32 keys of part 2 applied in the three papers (group T 28, the version keys 4), "
+  +            "none returned, each composition equal to part 2's digest (relay `data/b834_editions.txt`); the re-pin reader found each of the 200 "
+  +            "citations of 130 rows the same at the tags they cite, the nine rows at v0.63 among them (relay `data/b834_repin.txt`), the map's "
+  +            "builder in its check mode refused none of the three editions (relay `data/b834_builder_check.txt`), and the reader's scan printed no "
+  @@ -97,2 +97,2 @@
+  -            "token, and was read by its planted control instead (relay `data/b833_reader_scan.txt`). The 52 readings of the sentences the 28 keys "
+  -            "of group T wrote, each set beside its row, were each the same (relay `data/b833_sentences.txt`); the comparison of the reference lines "
+  +            "token, and was read by its planted control instead (relay `data/b834_reader_scan.txt`). The 52 readings of the sentences the 28 keys "
+  +            "of group T wrote, each set beside its row, were each the same (relay `data/b834_sentences.txt`); the comparison of the reference lines "
+  @@ -100,2 +100,2 @@
+  -            "`data/b833_refcompare.txt`); and the search of the three editions printed 71 lines, 20, 29 and 22, none an item (relay "
+  -            "`data/b833_search.txt`). The gates of the three editions printed no item, the read by hand finding each sentence saying what is "
+  +            "`data/b834_refcompare.txt`); and the search of the three editions printed 71 lines, 20, 29 and 22, none an item (relay "
+  +            "`data/b834_search.txt`). The gates of the three editions printed no item, the read by hand finding each sentence saying what is "
+  @@ -103,1 +103,1 @@
+  -            "repository at its %s (relay `data/b833_safe.txt`). The dated lines of ERRATA %d, and no entry filed (relay `data/b833_errata.txt`). "
+  +            "repository at its %s (relay `data/b834_safe.txt`). The dated lines of ERRATA %d, and no entry filed (relay `data/b834_errata.txt`). "
+  @@ -124,1 +124,1 @@
+  -        if '(R443)' not in p:
+  +        if '(R444)' not in p:
+  @@ -126,1 +126,1 @@
+  -        out.append((k, p + ' (relay `data/b833_texts.txt` :%d)' % AT[k]))
+  +        out.append((k, p + ' (relay `data/b834_texts.txt` :%d)' % AT[k]))
+  @@ -139,2 +139,2 @@
+  -    case(j.get('act') == 'b833' and j.get('read_back') is True and ndl == 3 and ne == 0
+  -         and git('cat-file', '-e', 'HEAD:data/b833_errata.json', repo=RELAY)[0] == 0,
+  +    case(j.get('act') == 'b834' and j.get('read_back') is True and ndl == 3 and ne == 0
+  +         and git('cat-file', '-e', 'HEAD:data/b834_errata.json', repo=RELAY)[0] == 0,
+  @@ -146,2 +146,2 @@
+  -    case(all('b833' in p and '(R443)' in p for _k, p in paras), 'the paragraph names b833 and (R443)')
+  -    case(all(SUFFIX not in D[k] for k in D), 'it does not take the suffix, naming (R443) in its own words')
+  +    case(all('b834' in p and '(R444)' in p for _k, p in paras), 'the paragraph names b834 and (R444)')
+  +    case(all(SUFFIX not in D[k] for k in D), 'it does not take the suffix, naming (R444) in its own words')
+  @@ -159,1 +159,1 @@
+  -        t = io.open(os.path.join(RELAY, 'data', 'b833_gate_read_%s.txt' % k), encoding='utf-8').read()
+  +        t = io.open(os.path.join(RELAY, 'data', 'b834_gate_read_%s.txt' % k), encoding='utf-8').read()
+  @@ -193,1 +193,1 @@
+  -    print('b833 -- (R443)(9)(a): THE LEDGER LINE FOR OPEN_TRAILS.md, %s (%s)' % (mode, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  +    print('b834 -- (R444)(9)(a): THE LEDGER LINE FOR OPEN_TRAILS.md, %s (%s)' % (mode, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  @@ -219,1 +219,1 @@
+  -    bank = ['b833 -- (R443)(9)(a): THE LEDGER LINE [L1] APPENDED TO OPEN_TRAILS.md BY tools/b833_ledgerlines.py write (%s)' % stamp, '',
+  +    bank = ['b834 -- (R444)(9)(a): THE LEDGER LINE [L1] APPENDED TO OPEN_TRAILS.md BY tools/b834_ledgerlines.py write (%s)' % stamp, '',
+  @@ -225,1 +225,1 @@
+  -    with io.open(os.path.join(RELAY, 'data', 'b833_ledgerlines.txt'), 'x', encoding='utf-8', newline='\n') as f:
+  +    with io.open(os.path.join(RELAY, 'data', 'b834_ledgerlines.txt'), 'x', encoding='utf-8', newline='\n') as f:
+  @@ -227,2 +227,2 @@
+  -    with io.open(os.path.join(RELAY, 'data', 'b833_ledgerlines.json'), 'x', encoding='utf-8', newline='\n') as f:
+  -        json.dump(dict(act='b833', rows=rows, before=sha(ot), after=sha(new), read_back=eq), f, indent=1)
+  +    with io.open(os.path.join(RELAY, 'data', 'b834_ledgerlines.json'), 'x', encoding='utf-8', newline='\n') as f:
+  +        json.dump(dict(act='b834', rows=rows, before=sha(ot), after=sha(new), read_back=eq), f, indent=1)
+
+### ### **CARRIED tools/b834_ledgerlines.py ; LINES 237 ; CHANGED 49 ; SHIFTED 3 (WRITTEN BY --shifted) ; CITES OF AN ABSENT BANK 0**
