@@ -366,6 +366,13 @@ v1.40.26, (R441)(2), (4), (5), (14): THE KERNEL ROUTE FOR b831, THE BRANCH OF TH
   ((2)(ee)), its allowance the print list and the list of imports, the new files of (4) in Schema/Field23/Psi/ beside them, b829's and
   b830's eight at their 8ba2ccd0 blobs alone, its base v0.62 at ec8ac850 (tools/b831_prints.py, carried before the first dispatch); no tag
   ((5)(iv)).
+v1.40.27, (R442)(2), (4)(iv), (14): THE KERNEL ROUTE FOR b832, THE TAG AND MAIN BROUGHT FORWARD. KERNEL_ACTS and FF_ACTS named no b832.
+  (2): "It builds and prints in SIDE-explicit-formula and in no other kernel, by the kernel route b785 ordered and b825 used for its own
+  tag". b832 opens SIDE-explicit-formula alone in KERNEL_ACTS and in FF_ACTS ((4)(iv): main brought forward to 4a5ce557 by tools/push_gated.sh
+  from push-b829-psi with the tag v0.63, "AFTER THE TAG'S PUSH the clone's own main is brought forward by the standing route"); no commit is
+  made in the kernel ((14) "No file of the kernel is edited at this act"), so CONTINUED_BRANCHES takes no b832 row and push-b829-psi stays
+  refused as HEAD for a commit of b832. The other kernels stay closed for b832 and NOCOMMIT_ACTS, PUSHTO_ACTS, RDELETE_ACTS and FORCED_DELETES
+  name nothing for it ((14) "no tag is moved, no kernel branch is removed, no push is forced"). No refusal's code is changed.
 
   python -X utf8 -u tools/standing/commit.py <relay|pp> <gate|lock|seal>
   python -X utf8 -u tools/standing/commit.py <relay|pp> branch push-<act>-<preroot|record|closing>
@@ -433,7 +440,8 @@ KERNEL_ACTS = {'b757': ('SIDE-explicit-formula', 'SIDE-dirichlet-mod-24'),   # #
                'b825': ('SIDE-explicit-formula',),   # ### v1.40.23, (R435)(2) "It writes, builds and prints in SIDE-explicit-formula and in no other kernel": the three new files of (4)(a) and (b) in Schema/Field23/, the kernel's print list and, where one is needed, its list of imports ((4)(d), (14)), the tag v0.62 of (5)
                'b829': ('SIDE-explicit-formula',),   # ### v1.40.24, (R439)(2) "It writes, builds and prints in SIDE-explicit-formula and in no other kernel": the new files of (4) in Schema/Field23/Psi/ on the branch of the build push-b829-psi cut from v0.62, the kernel's print list and, where one is needed, its list of imports ((4)(e), (14)); no tag and main not written ((2), (5)(iv)), so no row in FF_ACTS
                'b830': ('SIDE-explicit-formula',),   # ### v1.40.25, (R440)(2) "It writes, builds and prints in SIDE-explicit-formula and in no other kernel": the new files of (4) in Schema/Field23/Psi/ on the branch of the build push-b829-psi continued from dc7a3fed (CONTINUED_BRANCHES), the kernel's print list and, where one is needed, its list of imports ((4)(e), (14)); no tag and main not written ((2), (5)(iv)), so no row in FF_ACTS
-               'b831': ('SIDE-explicit-formula',)}   # ### v1.40.26, (R441)(2) "It writes, builds and prints in SIDE-explicit-formula and in no other kernel": the new files of (4) in Schema/Field23/Psi/ on the branch of the build push-b829-psi continued from 8ba2ccd0 (CONTINUED_BRANCHES), the kernel's print list and, where one is needed, its list of imports ((4), (14)); no tag and main not written ((2), (5)(iv)), so no row in FF_ACTS
+               'b831': ('SIDE-explicit-formula',),   # ### v1.40.26, (R441)(2) "It writes, builds and prints in SIDE-explicit-formula and in no other kernel": the new files of (4) in Schema/Field23/Psi/ on the branch of the build push-b829-psi continued from 8ba2ccd0 (CONTINUED_BRANCHES), the kernel's print list and, where one is needed, its list of imports ((4), (14)); no tag and main not written ((2), (5)(iv)), so no row in FF_ACTS
+               'b832': ('SIDE-explicit-formula',)}   # ### v1.40.27, (R442)(2) "It builds and prints in SIDE-explicit-formula and in no other kernel": the run from source at push-b829-psi's head 4a5ce557, the tag v0.63 of (4)(iv) and main brought forward to it by tools/push_gated.sh; no file of the kernel edited ((14))
 # ### v1.40.25, (R440)(2): the branch of an earlier act an act's ruling continues, admitted as HEAD for a commit or a merge and for the
 # ### switch for that act alone; never cut again and never deleted (kernel_branch_refusal and kernel_delete_args read the push-<act>-* form alone)
 CONTINUED_BRANCHES = {'b830': ('push-b829-psi',),   # ### (R440)(2): "this act's kernel commits go to the branch of the build, push-b829-psi, continued from its head as b829 left it"
@@ -467,7 +475,8 @@ FF_ACTS = {'b758': ('SIDE-dirichlet-mod-24', 'SIDE-explicit-formula'),
            'b808': ('SIDE-explicit-formula',),   # ### v1.40.20, (R418)(5): "AFTER THE TAG'S PUSH the clone's own main is brought forward by the standing route before the root route is read"
            'b810': ('SIDE-explicit-formula',),   # ### v1.40.21, (R420)(4)(f): main brought to the branch's commit by the standing route where (4)(f) is met, the clone's own main forward after the push
            'b813': ('SIDE-explicit-formula',),   # ### v1.40.22, (R423)(5): "After the tag's push the clone's main is brought forward by the standing route before the root route"
-           'b825': ('SIDE-explicit-formula',)}   # ### v1.40.23, (R435)(5): "AFTER THE TAG'S PUSH the clone's own main is brought forward by the standing route before the root route is read"
+           'b825': ('SIDE-explicit-formula',),   # ### v1.40.23, (R435)(5): "AFTER THE TAG'S PUSH the clone's own main is brought forward by the standing route before the root route is read"
+           'b832': ('SIDE-explicit-formula',)}   # ### v1.40.27, (R442)(4)(iv): "AFTER THE TAG'S PUSH the clone's own main is brought forward by the standing route before the root route is read"
 # ### v1.36.1, (R368)(6)(ii): `pushto <commit> <branch>`, a named commit pushed to a named non-main branch of a kernel, not forced, opened act by
 # ### act by its own table -- "It has no use in this act once (5) lands, zq-b730 staying at 1e658870; it is built for the acts after": none opened
 # ### v1.40.1, (R384)(4)(e): "the branch phase-1.5 takes one README line saying what it holds" -- SIDE-kernel alone, the line's commit made on
