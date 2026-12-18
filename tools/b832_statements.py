@@ -145,7 +145,7 @@ def body_calls(src, ds, name, known):
     t = t[t.index(':=') + 2:] if ':=' in t else ''
     seen = []
     for w in IDENT.findall(t):
-        for cand in (w, w.rsplit('.', 1)[-1]):
+        for cand in [w] + w.split('.'):   # ### mended at its first control: a dotted call (foo.trans, Psi.psiLam) read by each of its parts
             if cand in known and cand != name and cand not in seen:
                 seen.append(cand)
                 break
