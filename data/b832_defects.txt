@@ -18,3 +18,7 @@ b832 -- THE ACT'S DEFECTS, LETTERED AS FOUND, EACH TAGGED CLAIM OR CLOSE ((R332)
     (c) THE SEAT'S [CLOSE ; NEW]: THE PRESEAL APPEND AFTER act_current. tools/standing/append.py b832 preseal was run after
         data/act_current.json named b832 and before the act's worklist was carried, so its session read stopped on the absent
         tools/b832_worklist.py after the bank was appended; b831 ran its preseal before act_current named it. The bank stands as appended.
+    (d) THE SEAT'S [CLOSE ; NEW]: A PUSHED BANK EDITED IN PLACE. The corrigendum's ITEMS foot was written into the last line of
+        data/b832_corrigendum.txt at relay 7cec36ca, a bank pushed at b8a42441, where b825 and b831 wrote their feet before their first
+        push. The push at 10:06:11Z was refused by pushcheck (events (21)), nothing pushed; the line set back and the foot appended, no
+        pushed commit rewritten.
