@@ -1,0 +1,188 @@
+b833 -- THE CARRY BY DIFF (tools/standing/carry.py): tools/b828_gate.py -> tools/b833_gate.py (2026-12-18T16:27:20Z)
+
+### the substitution alone (b828 -> b833, R438 -> R443); 636 lines, 66 changed
+### SHIFTED PAST WHAT EXISTS: :2 b833_gate; :44 b833_gate; :45 b833_gate; :55 b833_refcompare; :90 b833_refcompare; :254 b833_gate; :396 b833_gate; :420 b833_refcompare; :433 b833_refcompare
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b828_gate.py
+  +++ tools/b833_gate.py
+  @@ -2,1 +2,1 @@
+  -"""tools/b828_gate.py -- b828, (R438)(6)(a) AND (b) AND b775's PART 2 (S)(3): THE GATE, LINES (a) TO (e), FOR THE TWO EDITIONS WRITTEN,
+  +"""tools/b833_gate.py -- b833, (R443)(6)(a) AND (b) AND b775's PART 2 (S)(3): THE GATE, LINES (a) TO (e), FOR THE TWO EDITIONS WRITTEN,
+  @@ -4,3 +4,3 @@
+  -THEN INSIDE OTHER THAN ITS OWN EARLIER EDITION, WHICH IS SET APART. b828, (R438)(2)(dv): carried from tools/b827_gate.py by
+  -tools/standing/carry.py (data/b828_carry_gate.txt; b827 -> b828, R437 -> R438), then by scratch mk_gate828.py: part 2's two papers one
+  -edition on, each earlier edition inside the gated clone at ad802dd6 (WSC v3.1.11, ALP v1.7; data/b828_builder_check.txt :12 and :13), A
+  +THEN INSIDE OTHER THAN ITS OWN EARLIER EDITION, WHICH IS SET APART. b833, (R443)(2)(dv): carried from tools/b827_gate.py by
+  +tools/standing/carry.py (data/b833_carry_gate.txt; b827 -> b833, R437 -> R443), then by scratch mk_gate828.py: part 2's two papers one
+  +edition on, each earlier edition inside the gated clone at ad802dd6 (WSC v3.1.11, ALP v1.7; data/b833_builder_check.txt :12 and :13), A
+  @@ -9,3 +9,3 @@
+  -THAN ITS OWN EARLIER EDITION, WHICH IS SET APART. b828, (R438)(2)(ds): carried from tools/b826_gate.py by tools/standing/carry.py
+  -(data/b828_carry_gate.txt; b826 -> b828, R436 -> R438), then by scratch mk_gate827.py: the same three papers of part 2 one edition on,
+  -each earlier edition inside the gated clone at 4e86408c (WSC v3.1.10, ALP v1.6, APTS v7.17; data/b828_builder_check.txt :12 to :14),
+  +THAN ITS OWN EARLIER EDITION, WHICH IS SET APART. b833, (R443)(2)(ds): carried from tools/b826_gate.py by tools/standing/carry.py
+  +(data/b833_carry_gate.txt; b826 -> b833, R436 -> R443), then by scratch mk_gate827.py: the same three papers of part 2 one edition on,
+  +each earlier edition inside the gated clone at 4e86408c (WSC v3.1.10, ALP v1.6, APTS v7.17; data/b833_builder_check.txt :12 to :14),
+  @@ -13,1 +13,1 @@
+  -labels (2)(ds); its readers unchanged. b826's paragraph, as carried: b828, (R438)(2)(dp): carried from tools/b823_gate.py by
+  +labels (2)(ds); its readers unchanged. b826's paragraph, as carried: b833, (R443)(2)(dp): carried from tools/b823_gate.py by
+  @@ -15,1 +15,1 @@
+  -(data/b828_carry_gate.txt), then by scratch mk_gate826.py: part 2's three in its order (WSC, ALP, APTS; data/b828_keys.txt :8 to :10),
+  +(data/b833_carry_gate.txt), then by scratch mk_gate826.py: part 2's three in its order (WSC, ALP, APTS; data/b833_keys.txt :8 to :10),
+  @@ -21,2 +21,2 @@
+  -ITS OWN EARLIER EDITION, WHICH IS SET APART. b828, (R438)(2)(dg): carried from tools/b822_gate.py by tools/standing/fold.py carry (data/b828_carry_gate.txt), then by scratch
+  -mk_gate823.py: part 2's five in its order (BAL, APTS, PATHS, RES, US; data/b828_keys.txt :8 to :12), each with its earlier edition inside the
+  +ITS OWN EARLIER EDITION, WHICH IS SET APART. b833, (R443)(2)(dg): carried from tools/b822_gate.py by tools/standing/fold.py carry (data/b833_carry_gate.txt), then by scratch
+  +mk_gate823.py: part 2's five in its order (BAL, APTS, PATHS, RES, US; data/b833_keys.txt :8 to :12), each with its earlier edition inside the
+  @@ -25,2 +25,2 @@
+  -b828, (R438)(2)(dd): carried from tools/b822_gate.py by tools/standing/fold.py carry
+  -(data/b828_carry_gate.txt), then set by scratch mk_gate822.py: the order, the stems, the predecessors inside at cf3b29ad, b775's text keys for
+  +b833, (R443)(2)(dd): carried from tools/b822_gate.py by tools/standing/fold.py carry
+  +(data/b833_carry_gate.txt), then set by scratch mk_gate822.py: the order, the stems, the predecessors inside at cf3b29ad, b775's text keys for
+  @@ -32,2 +32,2 @@
+  -EARLIER EDITION, WHICH IS SET APART. b828, (R438)(2)(da): carried from tools/b822_gate.py by tools/standing/fold.py carry
+  -(data/b828_carry_gate.txt), then by the Edit tool the order, the stems, the predecessors inside at da3f3b6f, b775's text keys for the ten,
+  +EARLIER EDITION, WHICH IS SET APART. b833, (R443)(2)(da): carried from tools/b822_gate.py by tools/standing/fold.py carry
+  +(data/b833_carry_gate.txt), then by the Edit tool the order, the stems, the predecessors inside at da3f3b6f, b775's text keys for the ten,
+  @@ -36,2 +36,2 @@
+  -words follow as carried, its counts there b822's: b828: tools/b817_gate.py carried under this act's name ((R438)(2)(cx)) by scratch carry820.py, its
+  -module and file names alone substituted, and set by the Edit tool from (R438)'s words: the order, the stems, the predecessors inside and
+  +words follow as carried, its counts there b822's: b833: tools/b817_gate.py carried under this act's name ((R443)(2)(cx)) by scratch carry820.py, its
+  +module and file names alone substituted, and set by the Edit tool from (R443)'s words: the order, the stems, the predecessors inside and
+  @@ -40,1 +40,1 @@
+  -Each edition (data/b828_editions.json, its papers whose verdict is EQUAL) is read at the papers' HEAD; each takes the place of its
+  +Each edition (data/b833_editions.json, its papers whose verdict is EQUAL) is read at the papers' HEAD; each takes the place of its
+  @@ -44,3 +44,3 @@
+  -  python -X utf8 -I -u tools/b828_gate.py controls              the planted controls, each naming what it plants
+  -  python -X utf8 -I -u tools/b828_gate.py check <KEY> [--bank]   KEY one of ORDER; --bank writes data/b828_gate_<KEY>.txt and
+  -                                                                 data/b828_sweep_<KEY>.txt (mode x), refused where an earlier paper of
+  +  python -X utf8 -I -u tools/b833_gate.py controls              the planted controls, each naming what it plants
+  +  python -X utf8 -I -u tools/b833_gate.py check <KEY> [--bank]   KEY one of ORDER; --bank writes data/b833_gate_<KEY>.txt and
+  +                                                                 data/b833_sweep_<KEY>.txt (mode x), refused where an earlier paper of
+  @@ -52,1 +52,1 @@
+  -(b) BESIDE IT ((5)): the foot of the one builder bank of this act (relay data/b828_builder_check.txt, tools/b828_builder.py), the Lean map
+  +(b) BESIDE IT ((5)): the foot of the one builder bank of this act (relay data/b833_builder_check.txt, tools/b833_builder.py), the Lean map
+  @@ -55,1 +55,1 @@
+  -(c) BESIDE IT ((R438)(2)(cx)): the paper's section of tools/b828_refcompare.py's bank (relay data/b828_refcompare.txt), quoted whole.
+  +(c) BESIDE IT ((R443)(2)(cx)): the paper's section of tools/b833_refcompare.py's bank (relay data/b833_refcompare.txt), quoted whole.
+  @@ -61,1 +61,1 @@
+  -(R438)(6)(a), (15) THE MASK: a line of the gate's bank or the sweep's that states a figure of the control's located zero beyond four places
+  +(R443)(6)(a), (15) THE MASK: a line of the gate's bank or the sweep's that states a figure of the control's located zero beyond four places
+  @@ -64,1 +64,1 @@
+  -    closed square (the Control's v1.12, CONTROL_FILE, its source at this act and inside, which no key edits: (R438)(4)(d), no anchor of that
+  +    closed square (the Control's v1.12, CONTROL_FILE, its source at this act and inside, which no key edits: (R443)(4)(d), no anchor of that
+  @@ -89,2 +89,2 @@
+  -import b828_worklist as K         # noqa: E402
+  -import b828_refcompare as RF      # noqa: E402
+  +import b833_worklist as K         # noqa: E402
+  +import b833_refcompare as RF      # noqa: E402
+  @@ -94,3 +94,3 @@
+  -ACT = 'b828'
+  -# ### b828, (R438)(6) "in the order of part 2" and (2)(da): the editions bank's ten papers written (EQUAL), each in its order
+  -# ### (data/b828_editions.json; tools/b828_keys.py ORDER); the keys are b822's gate keys for the same papers, The Control at Discriminant -23
+  +ACT = 'b833'
+  +# ### b833, (R443)(6) "in the order of part 2" and (2)(da): the editions bank's ten papers written (EQUAL), each in its order
+  +# ### (data/b833_editions.json; tools/b833_keys.py ORDER); the keys are b822's gate keys for the same papers, The Control at Discriminant -23
+  @@ -99,1 +99,1 @@
+  -PART2 = ('WSC', 'ALP')   # ### b828: part 2's order, data/b828_keys.txt :8 and :9
+  +PART2 = ('WSC', 'ALP')   # ### b833: part 2's order, data/b833_keys.txt :8 and :9
+  @@ -102,1 +102,1 @@
+  -COMPANIONS = ()   # ### (R438)(6)(a): each of the ten editions in the place of its predecessor inside; no new entry at this act
+  +COMPANIONS = ()   # ### (R443)(6)(a): each of the ten editions in the place of its predecessor inside; no new entry at this act
+  @@ -104,3 +104,3 @@
+  -_EJ = [e for e in json.load(io.open(os.path.join(RELAY, 'data', 'b828_editions.json'), encoding='utf-8'))['papers'] if e.get('verdict') == 'EQUAL']
+  -ACC_VERDICT = 'ACCEPTED BY THE AUTHOR`S WORD [W9]'   # ### b814's, not used at b828
+  -EDITIONS = dict((k, e['edition']) for k, e in zip(PART2, _EJ))   # ### data/b828_editions.json, zipped with part 2's order (a control reads the stems)
+  +_EJ = [e for e in json.load(io.open(os.path.join(RELAY, 'data', 'b833_editions.json'), encoding='utf-8'))['papers'] if e.get('verdict') == 'EQUAL']
+  +ACC_VERDICT = 'ACCEPTED BY THE AUTHOR`S WORD [W9]'   # ### b814's, not used at b833
+  +EDITIONS = dict((k, e['edition']) for k, e in zip(PART2, _EJ))   # ### data/b833_editions.json, zipped with part 2's order (a control reads the stems)
+  @@ -109,1 +109,1 @@
+  -# ### b828: the ten predecessors inside the gated clone at da3f3b6f, each the source part 2 names (data/b828_builder_check.txt :12 to :21,
+  +# ### b833: the ten predecessors inside the gated clone at da3f3b6f, each the source part 2 names (data/b833_builder_check.txt :12 to :21,
+  @@ -111,1 +111,1 @@
+  -EARLIER = {'WSC': 'Which_Structure_Confines_v3_1_11.md', 'ALP': 'THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_7.md'}   # ### b828: the clone at ad802dd6 (data/b828_builder_check.txt :12 and :13)
+  +EARLIER = {'WSC': 'Which_Structure_Confines_v3_1_11.md', 'ALP': 'THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_7.md'}   # ### b833: the clone at ad802dd6 (data/b833_builder_check.txt :12 and :13)
+  @@ -115,5 +115,5 @@
+  -B775_KEY = {'WSC': 'P4', 'ALP': 'none'}   # ### b828: b814's for the same two (tools/b814_gate.py :99 to :101; ALP had no text at b775)
+  -APTS_FILE = 'A_Place_to_Stand_v7_18.md'                          # ### b828: A Place to Stand v7.18, inside (the clone at ad802dd6); no edition of it at this act
+  -CONTROL_FILE = 'phase1.5/spectral/THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_14.md'   # ### b828: the mask's figures: the Control's v1.14, inside since b822, no key of this act edits it
+  -REFBANK = 'data/b828_refcompare.txt'
+  -REFBANKS = {}   # ### b828: one refcompare bank for the ten papers
+  +B775_KEY = {'WSC': 'P4', 'ALP': 'none'}   # ### b833: b814's for the same two (tools/b814_gate.py :99 to :101; ALP had no text at b775)
+  +APTS_FILE = 'A_Place_to_Stand_v7_18.md'                          # ### b833: A Place to Stand v7.18, inside (the clone at ad802dd6); no edition of it at this act
+  +CONTROL_FILE = 'phase1.5/spectral/THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_14.md'   # ### b833: the mask's figures: the Control's v1.14, inside since b822, no key of this act edits it
+  +REFBANK = 'data/b833_refcompare.txt'
+  +REFBANKS = {}   # ### b833: one refcompare bank for the ten papers
+  @@ -127,4 +127,4 @@
+  -# ### b828: (5)(b)'s one bank over the ten editions, its foot read (data/b828_builder_check.txt :38): "... THE TEN EDITIONS REFUSED 0, THE ACT GOES ON ; ..."
+  -BUILDER = 'data/b828_builder_check.txt'
+  -BUILDER_OK = 'THE TWO EDITIONS REFUSED 0, THE ACT GOES ON'   # ### b828: data/b828_builder_check.txt :30
+  -# ### (R438)(6)(a): "a line of a paper which states a figure of a zero of the control, or of an eigenvalue at its windows, beyond four places
+  +# ### b833: (5)(b)'s one bank over the ten editions, its foot read (data/b833_builder_check.txt :38): "... THE TEN EDITIONS REFUSED 0, THE ACT GOES ON ; ..."
+  +BUILDER = 'data/b833_builder_check.txt'
+  +BUILDER_OK = 'THE TWO EDITIONS REFUSED 0, THE ACT GOES ON'   # ### b833: data/b833_builder_check.txt :30
+  +# ### (R443)(6)(a): "a line of a paper which states a figure of a zero of the control, or of an eigenvalue at its windows, beyond four places
+  @@ -142,2 +142,2 @@
+  -    """b828: the ten editions of data/b828_editions.json, in (R438)(6)'s order"""
+  -    eb = [e for e in json.load(io.open(rel('data/b828_editions.json'), encoding='utf-8'))['papers'] if e.get('verdict') == 'EQUAL']
+  +    """b833: the ten editions of data/b833_editions.json, in (R443)(6)'s order"""
+  +    eb = [e for e in json.load(io.open(rel('data/b833_editions.json'), encoding='utf-8'))['papers'] if e.get('verdict') == 'EQUAL']
+  @@ -254,1 +254,1 @@
+  -    L[0] = 'b828 -- (S)(3) THE GATE, LINES (a) TO (e), FOR %s (%s, %s) at %s, by tools/b828_gate.py through tools/b775_gate.py`s readers' % (
+  +    L[0] = 'b833 -- (S)(3) THE GATE, LINES (a) TO (e), FOR %s (%s, %s) at %s, by tools/b833_gate.py through tools/b775_gate.py`s readers' % (
+  @@ -262,1 +262,1 @@
+  -    fl = ('## (f) THE AUTHOR`S WORD ((R438)(6)(d), (e)): an edition whose gate prints no item enters on the ruling`s delivery in its '
+  +    fl = ('## (f) THE AUTHOR`S WORD ((R443)(6)(d), (e)): an edition whose gate prints no item enters on the ruling`s delivery in its '
+  @@ -281,1 +281,1 @@
+  -# ### (R438)(6)(a), (15): THE MASK ON THE CONTROL'S LOCATED ZERO. The figures are read at run from the Control edition's own lines that
+  +# ### (R443)(6)(a), (15): THE MASK ON THE CONTROL'S LOCATED ZERO. The figures are read at run from the Control edition's own lines that
+  @@ -285,1 +285,1 @@
+  -ZMARK = (' [(R438)(6)(a), (15): A LINE STATING A FIGURE OF THE CONTROL`S LOCATED ZERO BEYOND FOUR PLACES, OR ITS HEIGHT BEYOND THE UNIT, '
+  +ZMARK = (' [(R443)(6)(a), (15): A LINE STATING A FIGURE OF THE CONTROL`S LOCATED ZERO BEYOND FOUR PLACES, OR ITS HEIGHT BEYOND THE UNIT, '
+  @@ -331,1 +331,1 @@
+  -        if os.path.exists(rel('data/b828_gate_%s.txt' % k)):
+  +        if os.path.exists(rel('data/b833_gate_%s.txt' % k)):
+  @@ -347,1 +347,1 @@
+  -        die('(R438)(6)`S ORDER: %s PUT TO THE GATE BEFORE %s' % (', '.join(earlier), key))
+  +        die('(R443)(6)`S ORDER: %s PUT TO THE GATE BEFORE %s' % (', '.join(earlier), key))
+  @@ -395,2 +395,2 @@
+  -    SL[0] = ('b828 -- (S)(5) THE SWEEP FOR MUTUAL LIGHT, FOR %s (%s) AGAINST THE %d PAPER(S) INSIDE THE GATED REPOSITORY`S CLONE AT %s OTHER THAN '
+  -             'ITS OWN EARLIER EDITION (%s, set apart), at %s, by tools/b828_gate.py through tools/b775_sweep.py`s report (the claims of (S)(5)(iv): '
+  +    SL[0] = ('b833 -- (S)(5) THE SWEEP FOR MUTUAL LIGHT, FOR %s (%s) AGAINST THE %d PAPER(S) INSIDE THE GATED REPOSITORY`S CLONE AT %s OTHER THAN '
+  +             'ITS OWN EARLIER EDITION (%s, set apart), at %s, by tools/b833_gate.py through tools/b775_sweep.py`s report (the claims of (S)(5)(iv): '
+  @@ -401,1 +401,1 @@
+  -    sweep_lines = ['## (e) MUTUAL LIGHT: banked for the read, relay data/b828_sweep_%s.txt; the papers inside at the clone`s %s, its own earlier '
+  +    sweep_lines = ['## (e) MUTUAL LIGHT: banked for the read, relay data/b833_sweep_%s.txt; the papers inside at the clone`s %s, its own earlier '
+  @@ -420,1 +420,1 @@
+  -    sd, nref = BG.said_lines(RF.bulleted(text)[0])   # ### b786: A Place to Stand's References are paragraphs, read in their own form (tools/b828_refcompare.py bulleted)
+  +    sd, nref = BG.said_lines(RF.bulleted(text)[0])   # ### b786: A Place to Stand's References are paragraphs, read in their own form (tools/b833_refcompare.py bulleted)
+  @@ -433,1 +433,1 @@
+  -    cbes = ['## (c) BESIDE IT ((R438)(2)(cx), b817`s gate reads carried, the reference tool run as b782`s (7) ran it): THE PAPER`S SECTION OF tools/b828_refcompare.py`S '
+  +    cbes = ['## (c) BESIDE IT ((R443)(2)(cx), b817`s gate reads carried, the reference tool run as b782`s (7) ran it): THE PAPER`S SECTION OF tools/b833_refcompare.py`S '
+  @@ -442,1 +442,1 @@
+  -    bline = ['## (b) BESIDE IT ((R438)(5)(b)): THE BUILDER IN ITS CHECK MODE OVER THE THREE EDITIONS, BEFORE THIS GATE READ, relay %s, its foot: %s' % (
+  +    bline = ['## (b) BESIDE IT ((R443)(5)(b)): THE BUILDER IN ITS CHECK MODE OVER THE THREE EDITIONS, BEFORE THIS GATE READ, relay %s, its foot: %s' % (
+  @@ -467,1 +467,1 @@
+  -    out = out.split(NL, 1)[0] + NL + ('### (R438)(6)(a), (15): THE MASK ON THE CONTROL`S LOCATED ZERO, the lines printed by their number and not quoted: '
+  +    out = out.split(NL, 1)[0] + NL + ('### (R443)(6)(a), (15): THE MASK ON THE CONTROL`S LOCATED ZERO, the lines printed by their number and not quoted: '
+  @@ -476,1 +476,1 @@
+  -        for nm, s in (('data/b828_gate_%s.txt' % key, out), ('data/b828_sweep_%s.txt' % key, srep)):
+  +        for nm, s in (('data/b833_gate_%s.txt' % key, out), ('data/b833_sweep_%s.txt' % key, srep)):
+  @@ -506,1 +506,1 @@
+  -         lambda: sp.split(NL)[0].startswith('b828 -- (S)(3) THE GATE, LINES (a) TO (e), FOR PX (A Paper') and '## (d) THE SUMMARY: planted' in sp
+  +         lambda: sp.split(NL)[0].startswith('b833 -- (S)(3) THE GATE, LINES (a) TO (e), FOR PX (A Paper') and '## (d) THE SUMMARY: planted' in sp
+  @@ -508,1 +508,1 @@
+  -         and 'THE GATE FOR A Paper (PX):' in sp and 'THE AUTHOR`S WORD ((R438)(6)(d), (e))' in sp)
+  +         and 'THE GATE FOR A Paper (PX):' in sp and 'THE AUTHOR`S WORD ((R443)(6)(d), (e))' in sp)
+  @@ -559,1 +559,1 @@
+  -    # ### b828: the planted bank keyed to part 2's first paper (b823's read BAL and BALANCE_AND_POSITIVITY; the controls' run of 14:36Z raised KeyError)
+  +    # ### b833: the planted bank keyed to part 2's first paper (b823's read BAL and BALANCE_AND_POSITIVITY; the controls' run of 14:36Z raised KeyError)
+  @@ -598,1 +598,1 @@
+  -    case('(R438)(6)(a): the Control`s own edition`s lines stating its closed square by figures of five or more places: %d lines, %d figures by their first '
+  +    case('(R443)(6)(a): the Control`s own edition`s lines stating its closed square by figures of five or more places: %d lines, %d figures by their first '
+
+### ### **CARRIED tools/b833_gate.py ; LINES 636 ; CHANGED 66 ; SHIFTED 9 (WRITTEN BY --shifted) ; CITES OF AN ABSENT BANK 0**
