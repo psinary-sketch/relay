@@ -1,0 +1,76 @@
+{
+ "act": "b830",
+ "at": "2026-12-18T00:35:37Z",
+ "source": "kinds",
+ "patterns": [
+  "relay/data/b830_*",
+  "relay/tools/b830_*",
+  "relay/tools/acts/b830.py",
+  "relay/tools/standing/*",
+  "relay/data/act_current.json",
+  "relay/data/act_roots.txt",
+  "relay/data/b675_corrigenda.txt",
+  "relay/data/b831_rules.txt",
+  "relay/tools/mirror_prevbuild.json",
+  "relay/data/b829_*_push_out.txt",
+  "PLACE-papers/FINDINGS.md",
+  "PLACE-papers/OPEN_TRAILS.md",
+  "relay/data/b830_author_answers.txt",
+  "relay/data/b830_author_answers.json",
+  "relay/data/b830_answer_check.txt",
+  "relay/data/b830_author_words.txt",
+  "relay/data/b830_author_words_preseal.txt",
+  "relay/data/b830_address_scan_postlock.txt",
+  "relay/data/b830_address_scan_commits.txt",
+  "relay/data/b830_events_postseal.txt",
+  "relay/data/b830_relay_push-b829-preroot_push_out.txt",
+  "relay/data/b831_address_scan_commits.txt",
+  "SIDE-explicit-formula/*"
+ ],
+ "sources": {
+  "data/b830_ferry.txt": "99d6dc53200cebcc8c9b968b2eb2899df5204d62de105962d8aedb9462217493",
+  "data/b830_amendments.json": "ABSENT",
+  "tools/b830_worklist.py#PP_EDITED": "5cc0375b84c08f7dff0a1d56b96bcab6fa6b2cf5dfc36911d8c95794290c08ac",
+  "data/b830_face.txt": "ABSENT",
+  "tools/b830_face_blocks.txt": "ABSENT",
+  "tools/b830_worklist.py#W_WORDS": "6813b59eca799ca05505ee7812606e1a898c9fc572440c7da8805ad8d598ef52"
+ },
+ "word_rows": [
+  {
+   "pattern": "relay/data/b830_relay_push-b829-preroot_push_out.txt",
+   "clause": "(R440)(1): b829`s relay push capture of 00:30Z, the push of its leftovers at b830`s step zero, riding with the opening row"
+  },
+  {
+   "pattern": "relay/data/b830_address_scan_commits.txt",
+   "clause": "(R440)(1): data/b830_address_scan_commits.txt, begun by b829`s closing route and by the commits of b829`s leftovers, appended by this act`s commits"
+  },
+  {
+   "pattern": "relay/data/b831_address_scan_commits.txt",
+   "clause": "(R440)(2): the next act`s address-scan bank, begun by this act`s closing route (the one-call tool`s scan after the closing commit, b764 [K19])"
+  },
+  {
+   "pattern": "relay/tools/acts/b830.py",
+   "clause": "(R440)(2): tools/acts/b830.py, the act`s module, written from (R440)`s block by tools/standing/actfile.py new, G-ACTROOT-BANKED`s list naming this act`s own banks and no bank not yet written"
+  },
+  {
+   "pattern": "relay/data/act_current.json",
+   "clause": "(R440)(3): data/act_current.json, from which the standing tools read the act"
+  },
+  {
+   "pattern": "relay/data/b675_corrigenda.txt",
+   "clause": "(R440)(1): the corrigenda bank, one row for b829 appended (shared, additive)"
+  },
+  {
+   "pattern": "relay/tools/standing/*",
+   "clause": "(R440)(2)(eb): the kernel route for the act in SIDE-explicit-formula, as b785 ordered it and b829 used it, its control set to the list of new files of (3)(e) as b829 set it, its version commit with it"
+  },
+  {
+   "pattern": "SIDE-explicit-formula/*",
+   "clause": "(R440)(4), (5), (14): the new files of NEW_LEAN_FILES in SIDEExplicitFormula/Schema/Field23/Psi/, the kernel`s print list (print_targets.txt) and, where one is needed, its list of imports, on the branch of the build push-b829-psi continued from dc7a3fed; no file standing at v0.62 and none of b829`s four edited beyond those two, the workflow file not edited, main not written, no tag"
+  },
+  {
+   "pattern": "PLACE-papers/OPEN_TRAILS.md",
+   "clause": "(R440)(7): the ledger line, a text of block [O] with the outcome in the words of [T](8), appended, read back at the papers` remote; no dated line rewritten"
+  }
+ ]
+}
