@@ -182,11 +182,14 @@ def closing(mode):
          '(data/b832_price.txt) ;' % (OPENING, CEILING_H, RETURN_BY, CLOSE_BY),
          '### this page at %s, hour %.2f of the clock, %.2f with the root`s wait set apart ; the close begun at %s (hour %.2f), the commit that added '
          'this tool, before any run of it ; the tool mended forward %d time(s) after it.' % (now, C.hours(OPENING, now), run_h, begun, C.hours(OPENING, begun), mends),
-         '### THE ROOT`S WAIT: %s.' % (('%.0f s (%.2f h), asked %s, answered %s' % (wait, wait / 3600.0, rw['ask'], rw['end'])) if rw and rw['end'] else 'NOT ANSWERED'),
+         '### THE ROOT`S WAIT: %s ; the close begun at hour %.2f with the wait set apart, against the hour %.2f by which it was to begin.' % (
+             ('%.0f s (%.2f h), asked %s, answered %s' % (wait, wait / 3600.0, rw['ask'], rw['end'])) if rw and rw['end'] else 'NOT ANSWERED',
+             C.hours(OPENING, begun) - wait / 3600.0, C.hours(OPENING, CLOSE_BY)),
          '',
          '## (1) b831 AT ITS WEIGHT AND THE CORRIGENDUM (data/b832_corrigendum.txt)', '  ' + C.foot('b832_corrigendum.txt'), '',
          '## THE COUNT OF (9), ONE DISPOSITION EACH, NONE SILENT',
-         '  (4)(i) THE FILES DIFFERING BETWEEN v0.62 AND %s (data/b832_files_differ.txt): DONE ; %s' % (TIP, C.foot('b832_files_differ.txt').replace('### ### ', '')),
+         '  (4)(i) THE FILES DIFFERING BETWEEN v0.62 AND %s (data/b832_files_differ.txt): DONE ; %s | %s' % (   # ### mended: the list's own feet are its '## THE COUNT' and '## THE VERDICT' lines, not a '### ###' line
+             TIP, grab('b832_files_differ.txt', '## THE COUNT').replace('## ', ''), grab('b832_files_differ.txt', '## THE VERDICT').replace('## ', '')),
          '  (4)(ii) THE RUN FROM SOURCE, ONE, THE RESTORE OFF: SENT %s (hour %.2f), %d dispatch(es) of the cap 1 ; %s' % (
              SENT_AT, C.hours(OPENING, SENT_AT), len(sends),
              ('run %d at %s: verdict %s, build exit %s, errors %s, sorry warnings %s, built ref %s, stops %s, restarts %s, "%s", stops after it %s, targets %s, '
