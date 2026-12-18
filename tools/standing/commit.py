@@ -355,6 +355,17 @@ v1.40.25, (R440)(2), (4), (5), (14): THE KERNEL ROUTE FOR b830, THE BRANCH OF TH
   THE CONTROL THAT REFUSES AN EDIT OF A FILE STANDING AT A TAG stands whole ((2)(eb)), its allowance the print list and the list of imports,
   the four new files of (3)(e) in Schema/Field23/Psi/ beside them, b829's four at their dc7a3fed blobs alone, its base v0.62 at ec8ac850
   (tools/b830_prints.py, carried before this commit); no tag ((5)(iv)).
+v1.40.26, (R441)(2), (4), (5), (14): THE KERNEL ROUTE FOR b831, THE BRANCH OF THE BUILD CONTINUED AGAIN. KERNEL_ACTS named no b831, so each
+  kernel write of (4) was refused before anything was read; and CONTINUED_BRANCHES named push-b829-psi for b830 alone, so it was refused as
+  HEAD for b831 ((2): "this act's kernel commits go to the branch of the build, push-b829-psi, continued from its head as b830 left it").
+  b831 opens SIDE-explicit-formula alone in KERNEL_ACTS and NOT in FF_ACTS ((2): main is not written at this act and no tag is cut at it);
+  CONTINUED_BRANCHES takes b831's row beside b830's, push-b829-psi; the other kernels stay closed for b831 and NOCOMMIT_ACTS, PUSHTO_ACTS,
+  RDELETE_ACTS and FORCED_DELETES name nothing for it ((14)). No refusal's code is changed. Its control (tools/b831_repair_controls.py
+  ROUTE) reads push-b829-psi refused as a branch to cut, admitted as HEAD for b831 and for b829, refused as HEAD for b832, its local and
+  remote removal refused, b785's to b830's openings unmoved. THE CONTROL THAT REFUSES AN EDIT OF A FILE STANDING AT A TAG stands whole
+  ((2)(ee)), its allowance the print list and the list of imports, the new files of (4) in Schema/Field23/Psi/ beside them, b829's and
+  b830's eight at their 8ba2ccd0 blobs alone, its base v0.62 at ec8ac850 (tools/b831_prints.py, carried before the first dispatch); no tag
+  ((5)(iv)).
 
   python -X utf8 -u tools/standing/commit.py <relay|pp> <gate|lock|seal>
   python -X utf8 -u tools/standing/commit.py <relay|pp> branch push-<act>-<preroot|record|closing>
@@ -421,10 +432,12 @@ KERNEL_ACTS = {'b757': ('SIDE-explicit-formula', 'SIDE-dirichlet-mod-24'),   # #
                'b813': ('SIDE-explicit-formula',),   # ### v1.40.22, (R423)(2) "It writes, builds and prints in SIDE-explicit-formula and in no other kernel": the five new files of (4) in Schema/ZQ/Criterion/, the kernel's print list and, where one is needed, its list of imports ((5), (14)), the tag v0.61 of (5)
                'b825': ('SIDE-explicit-formula',),   # ### v1.40.23, (R435)(2) "It writes, builds and prints in SIDE-explicit-formula and in no other kernel": the three new files of (4)(a) and (b) in Schema/Field23/, the kernel's print list and, where one is needed, its list of imports ((4)(d), (14)), the tag v0.62 of (5)
                'b829': ('SIDE-explicit-formula',),   # ### v1.40.24, (R439)(2) "It writes, builds and prints in SIDE-explicit-formula and in no other kernel": the new files of (4) in Schema/Field23/Psi/ on the branch of the build push-b829-psi cut from v0.62, the kernel's print list and, where one is needed, its list of imports ((4)(e), (14)); no tag and main not written ((2), (5)(iv)), so no row in FF_ACTS
-               'b830': ('SIDE-explicit-formula',)}   # ### v1.40.25, (R440)(2) "It writes, builds and prints in SIDE-explicit-formula and in no other kernel": the new files of (4) in Schema/Field23/Psi/ on the branch of the build push-b829-psi continued from dc7a3fed (CONTINUED_BRANCHES), the kernel's print list and, where one is needed, its list of imports ((4)(e), (14)); no tag and main not written ((2), (5)(iv)), so no row in FF_ACTS
+               'b830': ('SIDE-explicit-formula',),   # ### v1.40.25, (R440)(2) "It writes, builds and prints in SIDE-explicit-formula and in no other kernel": the new files of (4) in Schema/Field23/Psi/ on the branch of the build push-b829-psi continued from dc7a3fed (CONTINUED_BRANCHES), the kernel's print list and, where one is needed, its list of imports ((4)(e), (14)); no tag and main not written ((2), (5)(iv)), so no row in FF_ACTS
+               'b831': ('SIDE-explicit-formula',)}   # ### v1.40.26, (R441)(2) "It writes, builds and prints in SIDE-explicit-formula and in no other kernel": the new files of (4) in Schema/Field23/Psi/ on the branch of the build push-b829-psi continued from 8ba2ccd0 (CONTINUED_BRANCHES), the kernel's print list and, where one is needed, its list of imports ((4), (14)); no tag and main not written ((2), (5)(iv)), so no row in FF_ACTS
 # ### v1.40.25, (R440)(2): the branch of an earlier act an act's ruling continues, admitted as HEAD for a commit or a merge and for the
 # ### switch for that act alone; never cut again and never deleted (kernel_branch_refusal and kernel_delete_args read the push-<act>-* form alone)
-CONTINUED_BRANCHES = {'b830': ('push-b829-psi',)}   # ### (R440)(2): "this act's kernel commits go to the branch of the build, push-b829-psi, continued from its head as b829 left it"
+CONTINUED_BRANCHES = {'b830': ('push-b829-psi',),   # ### (R440)(2): "this act's kernel commits go to the branch of the build, push-b829-psi, continued from its head as b829 left it"
+                      'b831': ('push-b829-psi',)}   # ### v1.40.26, (R441)(2): the same branch, continued from its head as b830 left it (8ba2ccd0)
 NAMED_CONFLICTS = {'b757': {'SIDE-explicit-formula': ('print_targets.txt',)},   # ### (R367)(4): "the one file this ruling names for (3)'s conflicted merge"
                    'b758': {'SIDE-explicit-formula': ('print_targets.txt',)}}   # ### v1.35.9, (R368)(5): "One file is named for a conflicted merge: print_targets.txt"
 # ### v1.36.0, (R368)(6)(i): `ff main`, a kernel's local main fast-forwarded to its remote's main, opened act by act by its own table and
