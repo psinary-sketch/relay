@@ -1,0 +1,92 @@
+b831 -- STEP ZERO, (R441)(3)(f): THE ROUTE READ (2026-12-18T05:20Z)
+
+### Written by the seat before any kernel write of this act. READ BEFORE THIS BANK: the eight files of b829 and b830 on push-b829-psi at
+### 8ba2ccd0 (Psi/Completed, Edge, Config, LogDeriv, Growth, Count, Landau, Heights) at each statement called below; data/b825_census.txt
+### at its rows :199 to :204 (FamContour), :205 to :211 (FamFullLine), :228 to :235 (FamLines), :236 to :242 (FamMain), :286 to :288
+### (FamZeroSum), :289 to :290 (Criterion/Criterion), with :261 to :262 (FamWide, column (A)); those files at v0.62 (ec8ac850) at each
+### declaration a row of column (B) or (C) names: FamContour :79 and :215 whole, FamLines :41 to :190, FamZeroSum :88 to :232,
+### FamFullLine whole, FamMain :36 to :235, Criterion/Criterion whole; Chi/Contour.lean whole (the rectangle at an entire function, the
+### template named by the census row :202's "copies"); and data/b830_remaining_price.txt :26, the line on the good heights at psiLam.
+### Each statement below names no hypothesis about the function: the bound variables are an edge (SignedEdge psiA (3/2 + n)), a test
+### function k with k in C_c^2 (and even where the formula wants it), the abscissa c = 3/2 + n and heights.
+
+## WHAT THE PRICE BANK SAYS OF THE LEAD ON THE CONTOUR (data/b830_remaining_price.txt :26, as it stands)
+  "psi_good_heights_psiLam (Heights.lean :263) states psiLam(s) /= 0 on the horizontals of the good heights, beside the bound on
+  psiFn'/psiFn there ; a bound on psiLam'/psiLam there (psiFn'/psiFn plus Gamma'/Gamma less the logarithm of the base) is not stated at
+  this act and stands inside the rectangle's row above" (its backtick possessive printed here as an apostrophe). THE SEAT'S CHECK: psiFn = psiGam * psiLam (Count.lean, psiFn_eq_mul) with
+  psiGam s = B^s Gamma(s)^-1, so on Gamma(s) /= 0 and psiFn(s) /= 0, logDeriv psiLam s = logDeriv psiFn s - log B + digamma s, the sign
+  of the lead read as psiFn'/psiFn plus Gamma'/Gamma less log B: THE LEAD STANDS, and is written at group (a) as its first statement.
+
+## (4)(a) GROUP (a), REQUIRED: Psi/Rectangle.lean, [T](1)
+  (a1) logDeriv_psiLam: on 0 < Re s with psiFn s /= 0, logDeriv psiLam s = -log B + digamma s + logDeriv psiFn s.
+       IN PLACE OF: the family's logDeriv_famXi (FamXi.lean, read at :60 to :134; a lemma of the rows :202, :203, :206, :236).
+       CALLS (b829/b830): psiFn_eq_mul, psiGam_differentiable (Count.lean), psi_cpow_ne_zero (Growth.lean :42), psiLam_differentiable,
+       psiFn_differentiable (Completed.lean :66, :71). (A): none.
+  (a2) logDeriv_psiLam_one_sub: at every s, logDeriv psiLam (1 - s) = -logDeriv psiLam s.
+       IN PLACE OF: logDeriv_famXi_one_sub (FamXi.lean :109), with no condition s /= 0, 1 (psiLam is entire).
+       CALLS: psiLam_one_sub (Completed.lean :89), psiLam_differentiable. (A): none.
+  (a3) psi_rectangle_identity, [T](1)(i): at c = 3/2 + n, R > 0, psiLam /= 0 on the horizontals Im s = +-R, 1 - c <= Re s <= c:
+       there is a finite Z with Z = {rho in (psiConfig hE).carrier, -R < Im rho < R} and RectangleIntegral' (H * psiLam'/psiLam)
+       (1 - c - iR) (c + iR) = sum over Z of mult * H(rho). NO TERM AT 0 OR 1.
+       IN PLACE OF: census :202 famZq_rectangle_identity (B; its statement drops -H(0) - H(1)), :199 and :200 (D, the residues: no
+       counterpart, psiLam has no pole), :201 (D, famMem_C: no counterpart, a zero at 0 or 1 is counted). The proof is Chi/Contour.lean's
+       rectangle_identity_chi (an entire function, the no-pole form rectangleIntegral'_mul_logDeriv, Zeta23/Analytic/RectangleLogDeriv
+       :368) at psiLam.
+       CALLS: psiConfig, psiConfig_mem_iff, psi_finite_window (Config.lean :133, :150, :121), psi_zero_strip (Config.lean :67),
+       psiLam_ne_zero_of_edge_le, psiLam_ne_zero_of_re_le (Edge.lean :205, :212), psiLam_analyticAt (Config.lean :40). (A): none;
+       Hfn_differentiable as the family's rectangle calls it.
+  (a4) psi_horizontal_vanish, [T](1)(ii): along the R_j of psi_good_heights_psiLam, the integrals of H * psiLam'/psiLam along
+       Im s = +-R_j, 1 - c <= Re s <= c, tend to 0.
+       IN PLACE OF: census :203 famZq_horizontal_vanish (B), its proof with (a1) in the place of logDeriv_famXi on the right half
+       1/2 <= Re s <= c and (a2) in the place of logDeriv_famXi_one_sub on the left half.
+       CALLS: psi_good_heights_psiLam (Heights.lean :263, its bound on psiFn'/psiFn and psiLam /= 0 on the horizontals).
+       (A) AS THEY STAND: famHfn_decay (FamWide :29, census :261), famDigamma_growth (FamWide :87, census :262).
+  (a5) psi_good_heights_rect, [T](1)(iii): at each R_j, psiLam /= 0 on Im s = +-R_j for all 1 - c <= Re s <= c: the right part from
+       psi_good_heights_psiLam, the left part by psiLam_one_sub (and psiLam_conj for the sign of the height where wanted).
+       IN PLACE OF: the family's famXi_ne_zero_on_horizontals as FamFullLine :203 calls it (inside census :211's proof).
+       CALLS: psi_good_heights_psiLam, psiLam_one_sub, psiLam_conj (Completed.lean :207). (A): none.
+  (a6) exists_psiContour: IN PLACE OF census :204 exists_famContour (B), only where the group's hours allow; else struck, it
+       being called by nothing below.
+
+## (4)(b) GROUP (b), REQUIRED: Psi/Lines.lean, Psi/ZeroSum.lean, Psi/FullLine.lean, [T](2)
+  (b1) psi_prime_side_line, [T](2)(i): on Re s = c >= E, E an edge, (1/2pi) integral of H(c+it)(-psiFn'/psiFn)(c+it) dt =
+       sum lc psiA(n) n^(-1/2) k(log n).
+       IN PLACE OF: census :228 famNeg_logDeriv_eq, :229 famZq_integrand_eq_tsum, :231 famZq_line_integral_swap, :232
+       famZq_prime_side_line (B), with no hypothesis famR Q 1 /= 0 (psiA 1 = 1 is a theorem of b829, not a hypothesis).
+       CALLS: psiFn_logDeriv_of_edge, psi_lc_summable (LogDeriv.lean :232, :168). (A) AS IT STANDS: famZq_per_n_line_integral (census
+       :230, column (B), stated over a BinForm's coefficients: the seat writes it again over psiCc, the proof as it stands).
+  (b2) psi_zero_sum_limit, [T](2)(ii): along R_j with j + 6n + 7 <= R_j <= j + 6n + 8, the sums of mult * H over the points of
+       (psiConfig hE) with |Im| < R_j tend to the tsum over the configuration.
+       IN PLACE OF: census :288 famZq_zero_sum_limit (B), its proof with psiCount_holds in the place of famCount_holds.
+       CALLS: psiCount_holds (Count.lean :362), psiConfig. (A) AS THEY STAND: famZero_sum_inv_sq (:286), famZero_sum_summable (:287).
+  (b3) the line statements at psiLam: psi_norm_logDeriv_psiFn_line_le, psi_norm_logDeriv_psiLam_line_le,
+       psi_continuous_logDeriv_psiLam_line, psiFline, integrable_psiFline, psi_verticals_eq, tendsto_interval_psiFline.
+       IN PLACE OF: census :205 to :211 (B), each with psiLam in the place of famXi Q, (a1)/(a2) in the place of the family's two
+       logDeriv lemmas, no off-0/1 condition.
+       CALLS: psi_lc_summable, psiFn_logDeriv_of_edge, psiFn_ne_zero_of_edge_le (Edge.lean :196), psiLam_ne_zero_of_edge_le.
+       (A): famHfn_decay, famDigamma_growth.
+  (b4) psi_full_line_identity, [T](2)(iii): (1/2pi) integral of psiFline = tsum over (psiConfig hE) of mult * H(rho). NO -H(0) - H(1).
+       IN PLACE OF: census :211 famZq_full_line_identity (B; the statement restated without the pole terms).
+       CALLS: (a3), (a4), (a5), (b2), (b3), psi_good_heights_psiLam.
+
+## (4)(c) GROUP (c), WHERE THE HOURS ALLOW: Psi/Formula.lean, [T](3)
+  (c1) psiFline_split, psiArch_split: IN PLACE OF census :236 famFline_split, :237 famArch_split (B), at the control's base
+       (one base at both forms, psi_famBase_eq, Completed.lean :53).
+  (c2) psi_explicitFormula: famZeroSide (psiConfig hE) k = -primeTermQ (lc psiA) k + famArch control k, for k in C_c^2 even.
+       IN PLACE OF: census :240 famZq_explicitFormula (B; the statement has no pole term), :238 and :239 (D, no counterpart).
+       CALLS: (b1), (b4), psi_exists_growth (Growth.lean :303) for the edge where an edge is taken.
+       (A) AS THEY STAND: famGamma_line_shift (:233), famConductor_line_shift (:234); famZq_bracket (:235, B) called at the control.
+
+## (4)(d) GROUP (d), WHERE THE HOURS ALLOW: Psi/Criterion.lean, [T](4)
+  (d1) psi_weil_criterion: the arithmetic side -primeTermQ (lc psiA) k + famArch control k is >= 0 at every member of classK exactly
+       when every point of the configuration has real part 1/2.
+       IN PLACE OF: census :289 fam_weil_criterion (B; its statement drops B321.poleTerm) and :290 fam_criterion_of_represents_one (B;
+       stated at psiLam over its zeros, the edge from psi_exists_growth, the count psiCount_holds). :241, :242 (familyBody_*):
+       no counterpart at this act.
+       CALLS: (c2), psiCount_holds, psi_exists_growth. AS IT STANDS: fam_config_criterion (Criterion/Halves.lean :65, over any FamConfig
+       with the local count; no census row of it is read by this bank's grep, and so none is cited).
+
+## WHAT THIS READ DOES NOT DO
+  It writes no kernel file. It orders nothing: [T](6)'s leads stay workspace grade and only the one above is checked. Where a statement
+  of [T](1) to [T](4) is written in another Lean wording, its file prints both and says why. A step that wants a premise stops its group
+  and is carried to the navigator by the closing.
