@@ -1,0 +1,86 @@
+{
+ "act": "b831",
+ "at": "2026-12-18T04:29:21Z",
+ "source": "kinds",
+ "patterns": [
+  "relay/data/b831_*",
+  "relay/tools/b831_*",
+  "relay/tools/acts/b831.py",
+  "relay/tools/standing/*",
+  "relay/data/act_current.json",
+  "relay/data/act_roots.txt",
+  "relay/data/b675_corrigenda.txt",
+  "relay/data/b832_rules.txt",
+  "relay/tools/mirror_prevbuild.json",
+  "relay/data/b830_*_push_out.txt",
+  "PLACE-papers/FINDINGS.md",
+  "PLACE-papers/OPEN_TRAILS.md",
+  "relay/data/b831_author_answers.txt",
+  "relay/data/b831_author_answers.json",
+  "relay/data/b831_answer_check.txt",
+  "relay/data/b831_author_words.txt",
+  "relay/data/b831_author_words_preseal.txt",
+  "relay/data/b831_address_scan_postlock.txt",
+  "relay/data/b831_address_scan_commits.txt",
+  "relay/data/b831_events_postseal.txt",
+  "relay/data/b830_relay_push-b830-preroot_push_out.txt",
+  "relay/data/b830_hook_refusals.txt",
+  "relay/data/b830_bank_hashes.json",
+  "relay/data/b832_address_scan_commits.txt",
+  "SIDE-explicit-formula/*"
+ ],
+ "sources": {
+  "data/b831_ferry.txt": "587d9a963e33b82ba7e5c526e5680375675e3d733fb5cc668cf7f7ac9e121149",
+  "data/b831_amendments.json": "ABSENT",
+  "tools/b831_worklist.py#PP_EDITED": "5cc0375b84c08f7dff0a1d56b96bcab6fa6b2cf5dfc36911d8c95794290c08ac",
+  "data/b831_face.txt": "ABSENT",
+  "tools/b831_face_blocks.txt": "ABSENT",
+  "tools/b831_worklist.py#W_WORDS": "0f120af4175640f8568ff937dc03bca39e698bc0c4c3a73caa30c9e4ad08df01"
+ },
+ "word_rows": [
+  {
+   "pattern": "relay/data/b830_relay_push-b830-preroot_push_out.txt",
+   "clause": "(R441)(1): b830`s relay push capture of 04:23Z, the push of its leftovers at b831`s step zero, riding with the opening row"
+  },
+  {
+   "pattern": "relay/data/b830_hook_refusals.txt",
+   "clause": "(R441)(1): b830`s refusals bank, left untracked at its close (b829 committed its own with its closing page), committed with the opening row as written, not edited"
+  },
+  {
+   "pattern": "relay/data/b830_bank_hashes.json",
+   "clause": "(R441)(1): b830`s bank-hashes bank, left untracked at its close, committed with the opening row as written, not edited"
+  },
+  {
+   "pattern": "relay/data/b831_address_scan_commits.txt",
+   "clause": "(R441)(1): data/b831_address_scan_commits.txt, begun by b830`s closing route and by the commits of b830`s leftovers, appended by this act`s commits"
+  },
+  {
+   "pattern": "relay/data/b832_address_scan_commits.txt",
+   "clause": "(R441)(2): the next act`s address-scan bank, begun by this act`s closing route (the one-call tool`s scan after the closing commit, b764 [K19])"
+  },
+  {
+   "pattern": "relay/tools/acts/b831.py",
+   "clause": "(R441)(2): tools/acts/b831.py, the act`s module, written from (R441)`s block by tools/standing/actfile.py new, G-ACTROOT-BANKED`s list naming this act`s own banks and no bank not yet written"
+  },
+  {
+   "pattern": "relay/data/act_current.json",
+   "clause": "(R441)(3): data/act_current.json, from which the standing tools read the act"
+  },
+  {
+   "pattern": "relay/data/b675_corrigenda.txt",
+   "clause": "(R441)(1): the corrigenda bank, one row for b830 appended (shared, additive)"
+  },
+  {
+   "pattern": "relay/tools/standing/*",
+   "clause": "(R441)(2)(ee): the kernel route for the act in SIDE-explicit-formula, as b785 ordered it and b830 used it, its control set to the list of new files of (3)(e) as b830 set it, its version commit with it"
+  },
+  {
+   "pattern": "SIDE-explicit-formula/*",
+   "clause": "(R441)(4), (5), (14): the new files of NEW_LEAN_FILES in SIDEExplicitFormula/Schema/Field23/Psi/, the kernel`s print list (print_targets.txt) and, where one is needed, its list of imports, on the branch of the build push-b829-psi continued from 8ba2ccd0; no file standing at v0.62 and none of the eight of b829 and b830 edited beyond those two, the workflow file not edited, main not written, no tag"
+  },
+  {
+   "pattern": "PLACE-papers/OPEN_TRAILS.md",
+   "clause": "(R441)(7): the ledger line, a text of block [O] with the outcome in the words of [T](8), appended, read back at the papers` remote; no dated line rewritten"
+  }
+ ]
+}
