@@ -66,7 +66,7 @@ NEEDLES = {
     'data/b834_sentences.txt': ('(5)(d): KEYS 34 (STATING A COMPILED THING 24, READ AT THREE PARTS ; STATING NONE 10, READ AT (i)) ; READINGS 82 ; SAME 77 ; DIFFERS 5 ; UNREAD 0', 1),
     'data/b834_refcompare.txt': ('PAPERS 7 ; ROWS 165 ; AGREES 14 ; DIFFERS 24 ;', 1),
     'data/b834_search.txt': ('(7): CP LINES 8, ITEMS 0, BESIDE 0 ; CT LINES 12, ITEMS 0, BESIDE 0 ; IB LINES 8, ITEMS 0, BESIDE 1 ; PA LINES 7, ITEMS 0, BESIDE 0 ; WS LINES 14, ITEMS 0, BESIDE 0 ; AL LINES 15, ITEMS 0, BESIDE 1 ; PS LINES 17, ITEMS 0, BESIDE 0 ; UNREAD 0', 1),
-    'data/b834_author_answers.txt': ('Enter each, items carried (Recommended)', 1),
+    'data/b834_author_answers.txt': ('"="Enter each, items carried (Recommended)"', 1),   # ### the RESULT line (:18); the option list (:10) holds the words too
     CAPTURE + '#EPS': ('   e260b8c..cebbed0  push-b834-safe -> main', 1),
     CAPTURE + '#WSC': ('   d5e11f0..10aebbc  push-b834-safe -> main', 1),
 }
