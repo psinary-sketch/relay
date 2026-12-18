@@ -117,8 +117,8 @@ DEFAULTS = (
     ('the answer of (6)(e) not come', '(6)(f)', 'NOT USED: the question of (6)(e) put at 19:47:28Z and answered at 19:51:07Z, 219 s after'),
     ('the host`s restart flag', 'an event, the act going on ([W6])', 'NOT USED: the flag read at each commit, none set'),
 )
-CHAIN_READS = ('the boundaries met :115973, :116898, :117549, :118089, :118830 and :120010 ; KEPT at each, the chain read the first call with a time '
-               '(events (14) and (37)) ; at :115973 block [W] read from the ferry before its bank (defect (a))')
+CHAIN_READS = ('the boundaries met :115973, :116898, :117549, :118089, :118830, :120010 and :121054 ; KEPT at each, the chain read the first call with a time '
+               '(events (14), (37) and (40)) ; at :115973 block [W] read from the ferry before its bank (defect (a))')
 
 
 def done_captures(name):
