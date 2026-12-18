@@ -54,6 +54,7 @@ DEPOSIT_RX = re.compile(r'(?i:deposit|zenodo)|\bDOI\b')
 NOTDEP_RX = re.compile(r'not deposited', re.I)
 ROWDEP_RX = re.compile(r'Zenodo|DOI|PUBLISHED|deposited as')
 WANT_ORDER = ['OPP', 'EPS', 'INV', 'PATHS', 'WSC', 'ALP', 'APTS']
+HEAD_ONLY = ('OPP',)   # ### a paper whose deposited-edition section names its edition by the month alone (b820's line :1673)
 WANT_ITEMS = [1, 2, 2, 0, 0, 1, 0]   # ### the seven gate reads' THE ITEMS lines (data/b834_gate_read_<KEY>.txt)
 ER_LINES = 2058   # ### ERRATA.md's last line before this act, b833's dated line for A Place to Stand v7.19
 # ### (the short title, the deposited edition or None, the REGISTRY row, the row's line (deposited) or None): the last dated lines of the
@@ -195,8 +196,14 @@ def run(mode):
                     e += 1
                 sect = list(range(j, e))
             at = next((x + 1 for x in sect if depv in PL[x]), None)
-            case(j is not None and at is not None, '%s: its one heading For readers of the edition deposited in July 2026 at :%s, its section naming %s at :%s'
-                 % (key, j + 1 if j is not None else None, depv, at))
+            named = at is not None
+            if j is not None and not named and key in HEAD_ONLY:
+                # ### b834's mend: the criterion paper's section names the edition by its month alone, at v3.10 as at v3.11; b820's line
+                # ### (ERRATA :1673) cited the heading (:93), REGISTRY row d1-8 giving v1.0; the heading cited here in that form
+                at = j + 1
+            case(j is not None and at is not None, '%s: its one heading For readers of the edition deposited in July 2026 at :%s, its section %s'
+                 % (key, j + 1 if j is not None else None, ('naming %s at :%s' % (depv, at)) if named else
+                    ('naming no version, the heading cited as b820`s line cites it (HEAD_ONLY), the version from REGISTRY' if at else 'naming no version')))
             cells = [c.strip() for c in RL[rowline - 1].split('|')]
             case(len(cells) > 5 and cells[1] == row and depv in RL[rowline - 1],
                  '%s: REGISTRY :%d is row %s and gives the version %s' % (key, rowline, row, depv))
