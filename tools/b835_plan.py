@@ -926,8 +926,9 @@ def scan820(write_it):
         if not (eq and dg):
             out('  INSIDE %s: equal to its source at the papers` HEAD %s ; its edition at the editions bank`s digest %s' % (f, eq, dg))
     ok_in = ok_in and len(inside) == 20 and len(AFTER) == 20 and nkept == 14 and len(eds) == 6   # ### b835 ((R445)(2)(eq)): six editions, fourteen kept
-    out('  THE TWENTY: inside at the gated HEAD %s %d ; the two of this act each equal in bytes to its source at the papers` HEAD %s and each with '
-        'its edition at the editions bank`s digest, the other %d standing as they are: %s' % (ch.strip(), len(inside), pph.strip(), nkept,
+    # ### b835 mend, after its dry scan of 23:52:29Z printed "the two" (b834 defects (b), repeated): the count read from the editions bank
+    out('  THE TWENTY: inside at the gated HEAD %s %d ; the %d of this act each equal in bytes to its source at the papers` HEAD %s and each with '
+        'its edition at the editions bank`s digest, the other %d standing as they are: %s' % (ch.strip(), len(inside), len(eds), pph.strip(), nkept,
                                                                                                'AS WANTED' if ok_in else 'NOT AS WANTED'))
     out('')
     # ### THE CONTROL OF (5)(c)
