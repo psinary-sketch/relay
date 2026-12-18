@@ -7,7 +7,9 @@ b834's own: carried from tools/b833_safe.py by tools/standing/carry.py (data/b83
 words below are b833's and earlier acts' with the act names shifted by the substitution, and stand as history) and set by hand for the
 seven keys of tools/b834_gate.py: WORDS holds PATHS, WSC and APTS under (6)(d), each gate read printing no item; OPP, EPS, INV and ALP,
 whose gate reads print items, take a word only on the answer to the one question of (6)(e); the controls that read one paper set to The
-Alpoge Archive v1.10 (101953 bytes, e2fe6e0061717d35); the counts of (19) set to seven. No placing.
+Alpoge Archive v1.10 (101953 bytes, e2fe6e0061717d35); the counts of (19) set to seven. No placing. After the answer of 19:51:07Z
+("Enter each, items carried (Recommended)"), WORDS takes OPP, EPS, INV and ALP under (6)(e), and the title check of (23) reads a title in
+any case and with ö as o, as the composer writes it.
 
 b834, (R444)(2)(ds): carried from tools/b826_safe.py by tools/standing/carry.py (data/b834_carry_safe.txt; b826 -> b834, R436 -> R444)
 and set by scratch mk_safe827.py (exact replacements, each count printed), and committed before any run of it; every route refuses where
@@ -98,6 +100,13 @@ WORDS = {
         '## THE ITEMS: 0 -- the gate of Which Structure v3.1.14 prints no item; by (6)(d) it enters without a question.'),
     'APTS': (FERRY, 'data/b834_gate_read_APTS.txt', C6C, '(6)(d)',
         '## THE ITEMS: 0 -- the gate of A Place to Stand v7.20 prints no item; by (6)(d) it enters without a question.'),
+    # ### b834, (R444)(6)(e): OPP, EPS, INV and ALP, each gate read printing items, on the author's answer to the one question
+    # ### (data/b834_put_1.json, put 19:47:28Z, answered 19:51:07Z), banked by fold.py record answers in data/b834_author_answers.txt,
+    # ### the needle the question's last sentence with the answer, standing once there.
+    'OPP': (ANSWERS, 'data/b834_put_1.json', 'Do the four enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
+    'EPS': (ANSWERS, 'data/b834_put_1.json', 'Do the four enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
+    'INV': (ANSWERS, 'data/b834_put_1.json', 'Do the four enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
+    'ALP': (ANSWERS, 'data/b834_put_1.json', 'Do the four enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
 }
 
 # ### a word typed by the author in place of a menu's answer: none at this act yet; '_T' is the planted control's alone (selftest (24))
@@ -711,8 +720,8 @@ def selftest(*a):
             return False
         q = json.load(io.open(cp, encoding='utf-8'))['questions']
 
-        def plain(s):   # ### the composer's questions write the minus sign and ξ in ASCII
-            return s.replace('−', '-').replace('ξ', 'xi')
+        def plain(s):   # ### the composer's questions write the minus sign and ξ in ASCII; b834: and ö, and a title in its own case
+            return s.replace('−', '-').replace('ξ', 'xi').replace('ö', 'o').lower()
         return len([x for x in q if WORDS[k][2].split('"="')[0] in x['question']
                     and plain(TITLES[k].split(':')[0][:30]) in plain(x['question'])]) == 1
     case('(23) each key in WORDS carried: a (6)(d) key by the line THE ITEMS: 0 once in the bank beside its gate read; a (6)(e) key by its composer question: one question of its bank, holding the needle`s question and the paper`s title; no needle '
