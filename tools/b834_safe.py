@@ -516,10 +516,18 @@ def readback(key):
     R = jl()
     e = (R.get('entries') or {}).get(key) or {}
     c, s = e.get('commit') or {}, e.get('stage') or {}
+    # ### b834: a read-back whose remote read came back empty (rc of ls-remote not 0: github.com refused the connection, 19:58Z-19:59Z) may
+    # ### be made again; the earlier read is kept in the bank under 'readback_empty', and its section in the .txt bank stands as appended
+    prior = e.get('readback')
+    if prior and not prior.get('as_wanted') and prior.get('remote_main') == '':
+        e.setdefault('readback_empty', []).append(prior)
+        e.pop('readback')
     if not c.get('sha') or e.get('readback'):
         die('NO COMMIT OF %s IN THE BANK, OR ITS READ-BACK MADE ALREADY' % key)
     rc, out, _e = git(CLONE, 'ls-remote', 'origin', 'refs/heads/main')
     remote = (out.split() or [''])[0]
+    if rc != 0 or not remote:
+        die('THE REMOTE`S MAIN NOT READ (ls-remote exit %d): NOTHING RECORDED; THE READ-BACK MAY BE MADE AGAIN' % rc)
     rcv, ov, _ev = run(['gh', 'repo', 'view', '%s/%s' % (o, NAME), '--json', 'name,visibility,isPrivate'])
     v = json.loads(ov) if rcv == 0 and ov.strip() else {}
     blobs = []
