@@ -1,0 +1,577 @@
+b832 -- (R442)(5): THE BANK OF THE BUILD`S STATEMENTS, READ FROM SIDEExplicitFormula/Schema/Field23/Psi/ AT 4a5ce557 (tools/b832_statements.py)
+
+### THE COMMIT TO BE TAGGED: 4a5ce55796b9203c29f73a484268dbfb09c5cd25, the head of the branch of the build push-b829-psi; NO TAG AT THE WRITING (the head names it where it is cut).
+### Read only, by git show at the commit, in the order the build wrote the files: 14 files, 133 declarations. Each statement is cut at its first `:=`.
+### The bank says of no statement what its grade is: the grade is the navigator`s read, written in the papers act`s keys. No figure of a zero is printed.
+
+## (ii), (iii) THE STATEMENTS A PAPER MAY CITE, EACH WHOLE WITH ITS DOCSTRING, ITS HYPOTHESES AND THE ROUTE CHECKS
+
+### THE DEFINITION PSILAM
+  def psiLam -- SIDEExplicitFormula/Schema/Field23/Psi/Completed.lean :43-:43
+    | /-- **The completed function**: half the difference of the two forms' `Λ₀` at `s`. -/
+    def psiLam (s : ℂ) : ℂ
+    THE HYPOTHESES AS THE FILE BINDS THEM: (s : ℂ)
+
+### THE DEFINITION PSIFN
+  def psiFn -- SIDEExplicitFormula/Schema/Field23/Psi/Completed.lean :48-:48
+    | /-- **The function of the series**: `famBase^s · Γ(s)⁻¹ · psiLam s`. -/
+    def psiFn (s : ℂ) : ℂ
+    THE HYPOTHESES AS THE FILE BINDS THEM: (s : ℂ)
+
+### THE FUNCTIONAL EQUATION
+  theorem psiLam_one_sub -- SIDEExplicitFormula/Schema/Field23/Psi/Completed.lean :89-:89
+    | /-- **(ii)** `psiLam (1 − s) = psiLam s` at every `s`. -/
+    theorem psiLam_one_sub (s : ℂ) : psiLam (1 - s) = psiLam s
+    THE HYPOTHESES AS THE FILE BINDS THEM: (s : ℂ)
+  theorem psiFn_FE -- SIDEExplicitFormula/Schema/Field23/Psi/Growth.lean :61-:63
+    | /-- **(i) THE FUNCTIONAL EQUATION OF `psiFn`**, in the form of the family's `famFE`, wherever `Γ(z)` and `Γ(1 − z)` are not `0`. -/
+    theorem psiFn_FE {z : ℂ} (hG : Complex.Gamma z ≠ 0) (hG' : Complex.Gamma (1 - z) ≠ 0) :
+        famBase ZQFamily.control ^ (-z) * Complex.Gamma z * psiFn z
+          = famBase ZQFamily.control ^ (-(1 - z)) * Complex.Gamma (1 - z) * psiFn (1 - z)
+    THE HYPOTHESES AS THE FILE BINDS THEM: {z : ℂ} ; (hG : Complex.Gamma z ≠ 0) ; (hG' : Complex.Gamma (1 - z) ≠ 0)
+
+### THE SERIES FOR RE S > 1
+  theorem psi_series -- SIDEExplicitFormula/Schema/Field23/Psi/LogDeriv.lean :214-:215
+    theorem psi_series {E : ℝ} (hE : SignedEdge psiA E) {s : ℂ} (hs : E ≤ s.re) :
+        LSeries psiCc s * LSeries psiAc s = LSeries (LSeries.logMul psiAc) s
+    THE HYPOTHESES AS THE FILE BINDS THEM: {E : ℝ} ; (hE : SignedEdge psiA E) ; {s : ℂ} ; (hs : E ≤ s.re)
+  theorem psiFn_LSeries -- SIDEExplicitFormula/Schema/Field23/Psi/Completed.lean :139-:141
+    | /-- **(iii)** For `Re s > 1` the series `Σ psiA(n) n^(−s)` converges absolutely and `psiFn s` is its sum. -/
+    theorem psiFn_LSeries {s : ℂ} (hs : 1 < s.re) :
+        Summable (fun n => ‖LSeries.term (fun n => (psiA n : ℂ)) s n‖) ∧
+          psiFn s = LSeries (fun n => (psiA n : ℂ)) s
+    THE HYPOTHESES AS THE FILE BINDS THEM: {s : ℂ} ; (hs : 1 < s.re)
+
+### THE EXISTENCE OF AN EDGE
+  theorem psi_exists_edge -- SIDEExplicitFormula/Schema/Field23/Psi/Edge.lean :136-:136
+    | /-- **(ii) THERE IS AN EDGE.** -/
+    theorem psi_exists_edge : ∃ E : ℝ, SignedEdge psiA E
+    THE HYPOTHESES AS THE FILE BINDS THEM: NONE (no binder before the statement`s colon)
+
+### THE TWO HALF-PLANES WITH NO ZERO
+  theorem psiLam_ne_zero_of_edge_le -- SIDEExplicitFormula/Schema/Field23/Psi/Edge.lean :205-:205
+    | /-- **(iv)** At an edge `E`, `psiLam s ≠ 0` where `Re s ≥ E`. -/
+    theorem psiLam_ne_zero_of_edge_le {E : ℝ} (hE : SignedEdge psiA E) {s : ℂ} (hs : E ≤ s.re) : psiLam s ≠ 0
+    THE HYPOTHESES AS THE FILE BINDS THEM: {E : ℝ} ; (hE : SignedEdge psiA E) ; {s : ℂ} ; (hs : E ≤ s.re)
+  theorem psiLam_ne_zero_of_re_le -- SIDEExplicitFormula/Schema/Field23/Psi/Edge.lean :212-:212
+    | /-- **(iv)** At an edge `E`, `psiLam s ≠ 0` where `Re s ≤ 1 − E`. -/
+    theorem psiLam_ne_zero_of_re_le {E : ℝ} (hE : SignedEdge psiA E) {s : ℂ} (hs : s.re ≤ 1 - E) : psiLam s ≠ 0
+    THE HYPOTHESES AS THE FILE BINDS THEM: {E : ℝ} ; (hE : SignedEdge psiA E) ; {s : ℂ} ; (hs : s.re ≤ 1 - E)
+
+### THE CONFIGURATION WITH ITS MEMBERSHIP STATEMENT
+  def psiConfig -- SIDEExplicitFormula/Schema/Field23/Psi/Config.lean :133-:134
+    | /-- **THE CONFIGURATION OF THE ZEROS, NONE EXCLUDED**, at an edge `E` of `psiA`. -/
+    def psiConfig {E : ℝ} (hE : SignedEdge psiA E) : FamConfig where
+      edge
+    THE HYPOTHESES AS THE FILE BINDS THEM: {E : ℝ} ; (hE : SignedEdge psiA E)
+  theorem psiConfig_mem_iff -- SIDEExplicitFormula/Schema/Field23/Psi/Config.lean :150-:150
+    | /-- **[T](3), BESIDE IT**: `s` is in the carrier exactly when `psiLam s = 0`, with no condition on `s`. -/
+    theorem psiConfig_mem_iff {E : ℝ} (hE : SignedEdge psiA E) (s : ℂ) : s ∈ (psiConfig hE).carrier ↔ psiLam s = 0
+    THE HYPOTHESES AS THE FILE BINDS THEM: {E : ℝ} ; (hE : SignedEdge psiA E) ; (s : ℂ)
+
+### THE ORDERS OF THE TWO FUNCTIONS SET BESIDE EACH OTHER
+  theorem psi_order_eq -- SIDEExplicitFormula/Schema/Field23/Psi/Count.lean :83-:83
+    | /-- **(i) THE ORDERS**: the two are equal where `ρ` is not `0` and not a negative whole number. -/
+    theorem psi_order_eq {ρ : ℂ} (hρ : ∀ m : ℕ, ρ ≠ -m) : analyticOrderAt psiLam ρ = analyticOrderAt psiFn ρ
+    THE HYPOTHESES AS THE FILE BINDS THEM: {ρ : ℂ} ; (hρ : ∀ m : ℕ, ρ ≠ -m)
+
+### THE COUNT
+  theorem psi_exists_count -- SIDEExplicitFormula/Schema/Field23/Psi/Count.lean :379-:379
+    | /-- **[T](2), BESIDE IT, IN ONE STATEMENT**: there are an edge `E`, an `hE : SignedEdge psiA E` and an `A₀` with
+    | `famHCount (psiConfig hE) A₀`. -/
+    theorem psi_exists_count : ∃ E : ℝ, ∃ hE : SignedEdge psiA E, ∃ A₀ : ℝ, famHCount (psiConfig hE) A₀
+    THE HYPOTHESES AS THE FILE BINDS THEM: NONE (no binder before the statement`s colon)
+  theorem psiCount_holds -- SIDEExplicitFormula/Schema/Field23/Psi/Count.lean :362-:362
+    | /-- **[T](2) THE COUNT** at an edge `3/2 + n`: `famHCount (psiConfig hE) A₀`, the zeros of `psiLam`, every one, none excluded, with
+    | height between `t` and `t + 1`, counted with their orders, at most `A₀ log(|t| + 3)` at every real `t`, `A₀ ≥ 1`. -/
+    theorem psiCount_holds (n : ℕ) (hE : SignedEdge psiA (3 / 2 + n)) : ∃ A₀ : ℝ, famHCount (psiConfig hE) A₀
+    THE HYPOTHESES AS THE FILE BINDS THEM: (n : ℕ) ; (hE : SignedEdge psiA (3 / 2 + n))
+
+### THE EXPLICIT FORMULA WITH NO POLE TERM
+  theorem psi_explicitFormula -- SIDEExplicitFormula/Schema/Field23/Psi/Formula.lean :60-:62
+    | /-- **[T](3) THE EXPLICIT FORMULA AT `psiLam`, NO POLE TERM**, at the edge `3/2 + n`: for `k ∈ C_c²` even,
+    | `famZeroSide (psiConfig hE) k = −primeTermQ (lc psiA) k + famArch control k`. -/
+    theorem psi_explicitFormula (n : ℕ) (hE : SignedEdge psiA (3 / 2 + n)) :
+        ∀ k : ℝ → ℂ, ContDiff ℝ 2 k → HasCompactSupport k → (∀ x : ℝ, k (-x) = k x) →
+          famZeroSide (psiConfig hE) k = -primeTermQ (lc psiA) k + famArch ZQFamily.control k
+    THE HYPOTHESES AS THE FILE BINDS THEM: (n : ℕ) ; (hE : SignedEdge psiA (3 / 2 + n))
+
+### THE CRITERION
+  theorem psi_criterion -- SIDEExplicitFormula/Schema/Field23/Psi/Criterion.lean :42-:44
+    | /-- **[T](4) THE CRITERION AT `psiLam`**: the arithmetic side `−primeTermQ (lc psiA) k + famArch control k` is at least `0` at every
+    | member of classK exactly when every zero of `psiLam` has real part `1/2`. No edge stands in the statement. -/
+    theorem psi_criterion :
+        (∀ k : ℝ → ℂ, B321.classK k → 0 ≤ -primeTermQ (lc psiA) k + famArch ZQFamily.control k) ↔
+          ∀ s : ℂ, psiLam s = 0 → s.re = 1 / 2
+    THE HYPOTHESES AS THE FILE BINDS THEM: NONE (no binder before the statement`s colon)
+
+### THE STATEMENT OF THE THREE ARITHMETIC SIDES AT THE FIELD
+  theorem field23_psi_sides -- SIDEExplicitFormula/Schema/Field23/Psi/Criterion.lean :56-:59
+    | /-- **BESIDE THE CRITERION, THE TWO ARITHMETIC SIDES IN ONE STATEMENT**: for every `k` of classK, the field's side is
+    | `poleTerm k − primeTermQ c23 k + famArch control k`, and it less the side at `psiLam` is
+    | `poleTerm k − primeTermQ c23 k + primeTermQ (lc psiA) k`. -/
+    theorem field23_psi_sides {k : ℝ → ℂ} (hk : B321.classK k) :
+        field23Config.rhs k = B321.poleTerm k - primeTermQ c23 k + famArch ZQFamily.control k ∧
+          field23Config.rhs k - (-primeTermQ (lc psiA) k + famArch ZQFamily.control k)
+            = B321.poleTerm k - primeTermQ c23 k + primeTermQ (lc psiA) k
+    THE HYPOTHESES AS THE FILE BINDS THEM: {k : ℝ → ℂ} ; (hk : B321.classK k)
+
+### THE THREE READINGS OF THE ROUTE CHECKS, EACH BY ITS BANK AND LINE (the same three for each statement above)
+  b829: relay data/b829_route_check.txt :85 -- ### THE ROUTE CHECK: theorems 59 in 4 files ; the real axis beyond 1 named in code: NO ; LambdaQZeros in code: NO ; the carrier the zero set: YES ; comment mentions 1
+  b830: relay data/b830_route_check.txt :63 -- ### THE ROUTE CHECK: theorems 35 in 4 files ; the real axis beyond 1 named in code: NO ; LambdaQZeros in code: NO ; the count at psiConfig: YES ; comment mentions 0
+  b831: relay data/b831_route_check.txt :54 -- ### THE ROUTE CHECK: theorems 25 in 6 files (0 not at this commit) ; sums over psiConfig YES ; a term at 0 or 1 NONE ; the citation YES ; the criterion`s hypotheses NONE
+
+## (iv) THE NAMES OF THE BUILD THE CRITERION`S PROOF BODY CALLS (psi_criterion, read from the file, comments stripped)
+  theorem psi_exists_count -- SIDEExplicitFormula/Schema/Field23/Psi/Count.lean :379
+  theorem psi_exists_edge_nat -- SIDEExplicitFormula/Schema/Field23/Psi/Edge.lean :125
+  def psiConfig -- SIDEExplicitFormula/Schema/Field23/Psi/Config.lean :133
+  theorem psi_famZeroSide_edge -- SIDEExplicitFormula/Schema/Field23/Psi/Criterion.lean :36
+  theorem psi_explicitFormula -- SIDEExplicitFormula/Schema/Field23/Psi/Formula.lean :60
+  names 5
+
+## (i) EVERY DECLARATION, EACH TO ITS `:=`, IN THE ORDER OF THE FILES AS THE BUILD WROTE THEM
+
+### SIDEExplicitFormula/Schema/Field23/Psi/Completed.lean -- 212 lines, 16 declarations
+  [1] def psiLam -- :43-:43
+    def psiLam (s : ℂ) : ℂ
+  [2] def psiFn -- :48-:48
+    def psiFn (s : ℂ) : ℂ
+  [3] theorem psi_famBase_eq -- :53-:53
+    theorem psi_famBase_eq : famBase formTwoOneThree = famBase ZQFamily.control
+  [4] theorem psiLam_differentiable -- :66-:66
+    theorem psiLam_differentiable : Differentiable ℂ psiLam
+  [5] theorem psiFn_differentiable -- :71-:71
+    theorem psiFn_differentiable : Differentiable ℂ psiFn
+  [6] theorem psi_Lambda0_one_sub -- :81-:82
+    theorem psi_Lambda0_one_sub {Q : BinForm} (hShape : FamShape Q) (s : ℂ) :
+        (famPair Q hShape).Λ₀ (1 - s) = (famPair Q hShape).Λ₀ s
+  [7] theorem psiLam_one_sub -- :89-:89
+    theorem psiLam_one_sub (s : ℂ) : psiLam (1 - s) = psiLam s
+  [8] theorem psiLam_eq_half_sub_Lambda -- :96-:98
+    theorem psiLam_eq_half_sub_Lambda {s : ℂ} (_h0 : s ≠ 0) (_h1 : s ≠ 1) :
+        psiLam s = ((famPair ZQFamily.control (famShape_all ZQFamily.control)).Λ s -
+          (famPair formTwoOneThree (famShape_all formTwoOneThree)).Λ s) / 2
+  [9] theorem psiFn_eq_half_sub_famZqFn -- :104-:106
+    theorem psiFn_eq_half_sub_famZqFn {s : ℂ} (_h1 : s ≠ 1) :
+        psiFn s = (famZqFn ZQFamily.control (famShape_all ZQFamily.control) s -
+          famZqFn formTwoOneThree (famShape_all formTwoOneThree) s) / 2
+  [10] theorem psiA_term -- :114-:117
+    theorem psiA_term (s : ℂ) (n : ℕ) :
+        LSeries.term (fun n => (psiA n : ℂ)) s n =
+          (LSeries.term (fun k => (famR ZQFamily.control k : ℂ)) s n -
+            LSeries.term (fun k => (famR formTwoOneThree k : ℂ)) s n) / 2
+  [11] theorem psiA_hasSum -- :126-:127
+    theorem psiA_hasSum {s : ℂ} (hs : 1 < s.re) :
+        HasSum (LSeries.term (fun n => (psiA n : ℂ)) s) ((famZ ZQFamily.control s - famZ formTwoOneThree s) / 2)
+  [12] theorem psiFn_LSeries -- :139-:141
+    theorem psiFn_LSeries {s : ℂ} (hs : 1 < s.re) :
+        Summable (fun n => ‖LSeries.term (fun n => (psiA n : ℂ)) s n‖) ∧
+          psiFn s = LSeries (fun n => (psiA n : ℂ)) s
+  [13] theorem psiLam_real -- :157-:157
+    theorem psiLam_real (x : ℝ) : ∃ L : ℝ, psiLam (x : ℂ) = (L : ℂ)
+  [14] theorem psiLam_real_im -- :166-:166
+    theorem psiLam_real_im (x : ℝ) : (psiLam (x : ℂ)).im = 0
+  [15] theorem psi_conj_of_real -- :172-:173
+    theorem psi_conj_of_real {F : ℂ → ℂ} (hF : Differentiable ℂ F) (hR : ∀ x : ℝ, (F (x : ℂ)).im = 0) (s : ℂ) :
+        F (conj s) = conj (F s)
+  [16] theorem psiLam_conj -- :207-:207
+    theorem psiLam_conj (s : ℂ) : psiLam (conj s) = conj (psiLam s)
+
+### SIDEExplicitFormula/Schema/Field23/Psi/Edge.lean -- 249 lines, 18 declarations
+  [17] def absTailTerm -- :39-:39
+    def absTailTerm (a : ℕ → ℝ) (σ : ℝ) (k : ℕ) : ℝ
+  [18] def absTail -- :42-:42
+    def absTail (a : ℕ → ℝ) (σ : ℝ) : ℝ
+  [19] def SignedEdge -- :45-:45
+    def SignedEdge (a : ℕ → ℝ) (E : ℝ) : Prop
+  [20] theorem absTailTerm_nonneg -- :47-:47
+    theorem absTailTerm_nonneg (a : ℕ → ℝ) (σ : ℝ) (k : ℕ) : 0 ≤ absTailTerm a σ k
+  [21] theorem psi_div_le_div -- :54-:54
+    theorem psi_div_le_div {a b c : ℝ} (ha : 0 ≤ a) (hc : 0 < c) (h : c ≤ b) : a / b ≤ a / c
+  [22] theorem psiA_abs_le -- :61-:62
+    theorem psiA_abs_le (k : ℕ) :
+        |psiA k| ≤ ((famR ZQFamily.control k : ℝ) + (famR formTwoOneThree k : ℝ)) / 2
+  [23] theorem psi_absTailTerm_le -- :69-:70
+    theorem psi_absTailTerm_le (σ : ℝ) (k : ℕ) :
+        absTailTerm psiA σ k ≤ (((famR ZQFamily.control k : ℝ) + (famR formTwoOneThree k : ℝ)) / 2) / (k : ℝ) ^ σ
+  [24] theorem psi_absTail_summable -- :83-:83
+    theorem psi_absTail_summable {σ : ℝ} (hσ : 1 < σ) : Summable (absTailTerm psiA σ)
+  [25] theorem psi_absTailTerm_le_pow -- :95-:96
+    theorem psi_absTailTerm_le_pow (n : ℕ) (k : ℕ) :
+        absTailTerm psiA (3 / 2 + n) k ≤ absTailTerm psiA (3 / 2) k / 2 ^ n
+  [26] theorem psi_absTail_le_pow -- :118-:118
+    theorem psi_absTail_le_pow (n : ℕ) : absTail psiA (3 / 2 + n) ≤ absTail psiA (3 / 2) / 2 ^ n
+  [27] theorem psi_exists_edge_nat -- :125-:125
+    theorem psi_exists_edge_nat : ∃ n : ℕ, SignedEdge psiA (3 / 2 + n)
+  [28] theorem psi_exists_edge -- :136-:136
+    theorem psi_exists_edge : ∃ E : ℝ, SignedEdge psiA E
+  [29] theorem psiFn_sub_one_le -- :143-:144
+    theorem psiFn_sub_one_le {E : ℝ} (hE : 1 < E) (s : ℂ) (hs : E ≤ s.re) :
+        ‖psiFn s - 1‖ ≤ absTail psiA E
+  [30] theorem psiFn_norm_bounds -- :180-:181
+    theorem psiFn_norm_bounds {E : ℝ} (hE : SignedEdge psiA E) (s : ℂ) (hs : E ≤ s.re) :
+        1 - absTail psiA E ≤ ‖psiFn s‖ ∧ ‖psiFn s‖ ≤ 1 + absTail psiA E ∧ 0 < 1 - absTail psiA E
+  [31] theorem psiFn_ne_zero_of_edge_le -- :196-:196
+    theorem psiFn_ne_zero_of_edge_le {E : ℝ} (hE : SignedEdge psiA E) {s : ℂ} (hs : E ≤ s.re) : psiFn s ≠ 0
+  [32] theorem psiLam_ne_zero_of_edge_le -- :205-:205
+    theorem psiLam_ne_zero_of_edge_le {E : ℝ} (hE : SignedEdge psiA E) {s : ℂ} (hs : E ≤ s.re) : psiLam s ≠ 0
+  [33] theorem psiLam_ne_zero_of_re_le -- :212-:212
+    theorem psiLam_ne_zero_of_re_le {E : ℝ} (hE : SignedEdge psiA E) {s : ℂ} (hs : s.re ≤ 1 - E) : psiLam s ≠ 0
+  [34] theorem signedEdge_control_iff -- :222-:223
+    theorem signedEdge_control_iff (E : ℝ) :
+        SignedEdge (fun k => (famR ZQFamily.control k : ℝ)) E ↔ FamEdge ZQFamily.control E
+
+### SIDEExplicitFormula/Schema/Field23/Psi/Config.lean -- 162 lines, 15 declarations
+  [35] theorem psiLam_analyticAt -- :40-:40
+    theorem psiLam_analyticAt (z : ℂ) : AnalyticAt ℂ psiLam z
+  [36] theorem psiLam_order_ne_top -- :44-:44
+    theorem psiLam_order_ne_top {E : ℝ} (hE : SignedEdge psiA E) (ρ : ℂ) : analyticOrderAt psiLam ρ ≠ ⊤
+  [37] theorem psiLam_order_cast -- :52-:53
+    theorem psiLam_order_cast {E : ℝ} (hE : SignedEdge psiA E) (ρ : ℂ) :
+        ((analyticOrderNatAt psiLam ρ : ℕ) : ENat) = analyticOrderAt psiLam ρ
+  [38] theorem psi_one_le_mult -- :57-:58
+    theorem psi_one_le_mult {E : ℝ} (hE : SignedEdge psiA E) {ρ : ℂ} (h : psiLam ρ = 0) :
+        1 ≤ analyticOrderNatAt psiLam ρ
+  [39] theorem psi_zero_strip -- :67-:67
+    theorem psi_zero_strip {E : ℝ} (hE : SignedEdge psiA E) {ρ : ℂ} (h : psiLam ρ = 0) : 1 - E < ρ.re ∧ ρ.re < E
+  [40] theorem psi_reflect_zero -- :78-:78
+    theorem psi_reflect_zero {ρ : ℂ} (h : psiLam ρ = 0) : psiLam (Zeta23.reflect ρ) = 0
+  [41] theorem psiLam_order_one_sub -- :82-:82
+    theorem psiLam_order_one_sub (w : ℂ) : analyticOrderAt psiLam (1 - w) = analyticOrderAt psiLam w
+  [42] theorem psiLam_order_conj -- :92-:92
+    theorem psiLam_order_conj (ρ : ℂ) : analyticOrderAt psiLam (conj ρ) = analyticOrderAt psiLam ρ
+  [43] theorem psi_mult_reflect -- :100-:100
+    theorem psi_mult_reflect (ρ : ℂ) : analyticOrderNatAt psiLam (Zeta23.reflect ρ) = analyticOrderNatAt psiLam ρ
+  [44] theorem psi_zero_finite -- :110-:111
+    theorem psi_zero_finite {E : ℝ} (hE : SignedEdge psiA E) {K : Set ℂ} (hK : IsCompact K) :
+        (K ∩ {ρ : ℂ | psiLam ρ = 0}).Finite
+  [45] theorem psi_finite_window -- :121-:122
+    theorem psi_finite_window {E : ℝ} (hE : SignedEdge psiA E) (T₁ T₂ : ℝ) :
+        ({ρ : ℂ | psiLam ρ = 0} ∩ {ρ : ℂ | T₁ < ρ.im ∧ ρ.im ≤ T₂}).Finite
+  [46] def psiConfig -- :133-:134
+    def psiConfig {E : ℝ} (hE : SignedEdge psiA E) : FamConfig where
+      edge
+  [47] theorem psiConfig_spec -- :144-:146
+    theorem psiConfig_spec {E : ℝ} (hE : SignedEdge psiA E) :
+        (psiConfig hE).edge = E ∧ (psiConfig hE).carrier = {s : ℂ | psiLam s = 0} ∧
+          ∀ ρ ∈ (psiConfig hE).carrier, ((psiConfig hE).mult ρ : ENat) = analyticOrderAt psiLam ρ
+  [48] theorem psiConfig_mem_iff -- :150-:150
+    theorem psiConfig_mem_iff {E : ℝ} (hE : SignedEdge psiA E) (s : ℂ) : s ∈ (psiConfig hE).carrier ↔ psiLam s = 0
+  [49] theorem psi_exists_config -- :154-:156
+    theorem psi_exists_config :
+        ∃ E : ℝ, ∃ Z : FamConfig, Z.edge = E ∧ (∀ s : ℂ, s ∈ Z.carrier ↔ psiLam s = 0) ∧
+          ∀ ρ ∈ Z.carrier, (Z.mult ρ : ENat) = analyticOrderAt psiLam ρ
+
+### SIDEExplicitFormula/Schema/Field23/Psi/LogDeriv.lean -- 245 lines, 21 declarations
+  [50] def psiWt -- :40-:40
+    def psiWt (E : ℝ) (k : ℕ) : ℝ
+  [51] def psiUt -- :43-:43
+    def psiUt (E : ℝ) (k : ℕ) : ℝ
+  [52] def psiVt -- :46-:46
+    def psiVt (E : ℝ) (k : ℕ) : ℝ
+  [53] theorem psiWt_nonneg -- :48-:48
+    theorem psiWt_nonneg (E : ℝ) (k : ℕ) : 0 ≤ psiWt E k
+  [54] theorem psiUt_nonneg -- :51-:51
+    theorem psiUt_nonneg (E : ℝ) (k : ℕ) : 0 ≤ psiUt E k
+  [55] theorem psiVt_nonneg -- :54-:54
+    theorem psiVt_nonneg (E : ℝ) (k : ℕ) : 0 ≤ psiVt E k
+  [56] theorem psi_Ut_step -- :59-:60
+    theorem psi_Ut_step (E : ℝ) {n : ℕ} (hn : 2 ≤ n) :
+        psiUt E n ≤ psiVt E n + ∑ d ∈ n.properDivisors, psiUt E d * psiWt E (n / d)
+  [57] theorem psi_Ut_sum_eq -- :88-:89
+    theorem psi_Ut_sum_eq (E : ℝ) (N : ℕ) :
+        ∑ n ∈ Finset.range N, psiUt E n = ∑ n ∈ ZQ.tQ N, psiUt E n
+  [58] theorem psi_Wt_tQ_le -- :100-:100
+    theorem psi_Wt_tQ_le {E : ℝ} (hE : 1 < E) (N : ℕ) : ∑ k ∈ ZQ.tQ N, psiWt E k ≤ absTail psiA E
+  [59] theorem psi_Ut_sum_le -- :111-:112
+    theorem psi_Ut_sum_le {E : ℝ} (hE : SignedEdge psiA E) (hv : Summable (psiVt E)) (N : ℕ) :
+        ∑ n ∈ Finset.range N, psiUt E n ≤ (∑' k, psiVt E k) / (1 - absTail psiA E)
+  [60] theorem psi_Vt_le -- :140-:141
+    theorem psi_Vt_le (E : ℝ) (k : ℕ) :
+        psiVt E k ≤ (famVt ZQFamily.control E k + famVt formTwoOneThree E k) / 2
+  [61] theorem psi_Vt_summable -- :154-:154
+    theorem psi_Vt_summable {E : ℝ} (hE : 1 < E) : Summable (psiVt E)
+  [62] abbrev psiAc -- :162-:162
+    abbrev psiAc (k : ℕ) : ℂ
+  [63] abbrev psiCc -- :165-:165
+    abbrev psiCc (k : ℕ) : ℂ
+  [64] theorem psi_lc_summable -- :168-:169
+    theorem psi_lc_summable {E : ℝ} (hE : SignedEdge psiA E) {s : ℂ} (hs : E ≤ s.re) :
+        Summable (fun n => ‖LSeries.term psiCc s n‖)
+  [65] theorem psi_conv_eq -- :192-:192
+    theorem psi_conv_eq {n : ℕ} (hn : n ≠ 0) : (psiCc ⍟ psiAc) n = LSeries.logMul psiAc n
+  [66] theorem psiA_LSeriesSummable -- :203-:203
+    theorem psiA_LSeriesSummable {s : ℂ} (hs : 1 < s.re) : LSeriesSummable psiAc s
+  [67] theorem psiA_abscissa -- :206-:206
+    theorem psiA_abscissa {E : ℝ} (hE : 1 < E) {s : ℂ} (hs : E ≤ s.re) : LSeries.abscissaOfAbsConv psiAc < s.re
+  [68] theorem psi_series -- :214-:215
+    theorem psi_series {E : ℝ} (hE : SignedEdge psiA E) {s : ℂ} (hs : E ≤ s.re) :
+        LSeries psiCc s * LSeries psiAc s = LSeries (LSeries.logMul psiAc) s
+  [69] theorem psiFn_deriv -- :221-:222
+    theorem psiFn_deriv {E : ℝ} (hE : 1 < E) {s : ℂ} (hs : E ≤ s.re) :
+        deriv psiFn s = -LSeries (LSeries.logMul psiAc) s
+  [70] theorem psiFn_logDeriv_of_edge -- :232-:234
+    theorem psiFn_logDeriv_of_edge {E : ℝ} (hE : SignedEdge psiA E) (s : ℂ) (hs : E ≤ s.re) :
+        Summable (fun n => ‖LSeries.term (fun n => (lc psiA n : ℂ)) s n‖) ∧
+          LSeries (fun n => (lc psiA n : ℂ)) s = -(deriv psiFn s / psiFn s)
+
+### SIDEExplicitFormula/Schema/Field23/Psi/Growth.lean -- 312 lines, 10 declarations
+  [71] theorem psi_cpow_ne_zero -- :42-:42
+    theorem psi_cpow_ne_zero (s : ℂ) : famBase ZQFamily.control ^ s ≠ 0
+  [72] theorem psi_cpow_mul_psiFn -- :46-:47
+    theorem psi_cpow_mul_psiFn {s : ℂ} (hG : Complex.Gamma s ≠ 0) :
+        famBase ZQFamily.control ^ (-s) * Complex.Gamma s * psiFn s = psiLam s
+  [73] theorem psiFn_FE -- :61-:63
+    theorem psiFn_FE {z : ℂ} (hG : Complex.Gamma z ≠ 0) (hG' : Complex.Gamma (1 - z) ≠ 0) :
+        famBase ZQFamily.control ^ (-z) * Complex.Gamma z * psiFn z
+          = famBase ZQFamily.control ^ (-(1 - z)) * Complex.Gamma (1 - z) * psiFn (1 - z)
+  [74] theorem psi_absTail_nonneg -- :68-:68
+    theorem psi_absTail_nonneg (σ : ℝ) : 0 ≤ absTail psiA σ
+  [75] theorem psiFn_right -- :72-:73
+    theorem psiFn_right (n : ℕ) (hE : SignedEdge psiA (3 / 2 + n)) {s : ℂ} (hs : 3 / 2 + (n : ℝ) ≤ s.re) :
+        ‖psiFn s‖ ≤ (1 + absTail psiA (3 / 2 + n)) * ‖s + (famShift n : ℂ)‖ ^ (2 * n + 2)
+  [76] theorem psiFn_left -- :85-:87
+    theorem psiFn_left (n : ℕ) (hE : SignedEdge psiA (3 / 2 + n)) {s : ℂ} (hs : s.re = -1 / 2 - (n : ℝ)) :
+        ‖psiFn s‖ ≤ famLam ZQFamily.control ^ (-(2 + 2 * (n : ℝ))) * (1 + absTail psiA (3 / 2 + n))
+          * ‖s + (famShift n : ℂ)‖ ^ (2 * n + 2)
+  [77] theorem psiLam_bounded -- :157-:158
+    theorem psiLam_bounded (a b : ℝ) (hab : a ≤ b) :
+        ∃ L : ℝ, 0 ≤ L ∧ ∀ s : ℂ, a ≤ s.re → s.re ≤ b → ‖psiLam s‖ ≤ L
+  [78] theorem psiFn_strip_bound -- :183-:185
+    theorem psiFn_strip_bound (n : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ s : ℂ,
+        -1 / 2 - (n : ℝ) ≤ s.re → s.re ≤ 3 / 2 + (n : ℝ) → 1 ≤ |s.im| →
+        ‖psiFn s‖ ≤ C * Real.exp (Real.pi * |s.im|) * ‖s + (famShift n : ℂ)‖ ^ (2 * n + 2)
+  [79] theorem psiFn_growth -- :215-:217
+    theorem psiFn_growth (n : ℕ) (hE : SignedEdge psiA (3 / 2 + n)) :
+        ∃ M : ℝ, 0 ≤ M ∧ ∀ s : ℂ, -1 / 2 - (n : ℝ) ≤ s.re →
+          ‖psiFn s‖ ≤ M * ‖s + (famShift n : ℂ)‖ ^ (2 * n + 2)
+  [80] theorem psi_exists_growth -- :303-:305
+    theorem psi_exists_growth : (∃ n : ℕ, SignedEdge psiA (3 / 2 + n)) ∧
+        ∀ n : ℕ, SignedEdge psiA (3 / 2 + n) → ∃ M : ℝ, ∃ N : ℕ, 0 ≤ M ∧
+          ∀ s : ℂ, -1 / 2 - (n : ℝ) ≤ s.re → ‖psiFn s‖ ≤ M * ‖s + (famShift n : ℂ)‖ ^ N
+
+### SIDEExplicitFormula/Schema/Field23/Psi/Count.lean -- 386 lines, 18 declarations
+  [81] def psiGam -- :49-:49
+    def psiGam (s : ℂ) : ℂ
+  [82] theorem psiGam_differentiable -- :51-:51
+    theorem psiGam_differentiable : Differentiable ℂ psiGam
+  [83] theorem psiFn_eq_mul -- :59-:59
+    theorem psiFn_eq_mul : psiFn = psiGam * psiLam
+  [84] theorem psiFn_order_ne_top -- :66-:66
+    theorem psiFn_order_ne_top {E : ℝ} (hE : SignedEdge psiA E) (ρ : ℂ) : analyticOrderAt psiFn ρ ≠ ⊤
+  [85] theorem psi_order_le -- :75-:75
+    theorem psi_order_le (ρ : ℂ) : analyticOrderAt psiLam ρ ≤ analyticOrderAt psiFn ρ
+  [86] theorem psi_order_eq -- :83-:83
+    theorem psi_order_eq {ρ : ℂ} (hρ : ∀ m : ℕ, ρ ≠ -m) : analyticOrderAt psiLam ρ = analyticOrderAt psiFn ρ
+  [87] theorem psi_orderNat_le -- :91-:92
+    theorem psi_orderNat_le {E : ℝ} (hE : SignedEdge psiA E) (ρ : ℂ) :
+        analyticOrderNatAt psiLam ρ ≤ analyticOrderNatAt psiFn ρ
+  [88] theorem psiFn_zero_of_psiLam -- :101-:101
+    theorem psiFn_zero_of_psiLam {ρ : ℂ} (h : psiLam ρ = 0) : psiFn ρ = 0
+  [89] theorem psi_zero_not_psiLam -- :106-:106
+    theorem psi_zero_not_psiLam {ρ : ℂ} (h : psiFn ρ = 0) (h' : psiLam ρ ≠ 0) : ∃ m : ℕ, ρ = -m
+  [90] def psiG -- :115-:115
+    def psiG (c₀ κ u z : ℂ) : ℂ
+  [91] theorem psiComp_affine -- :117-:117
+    theorem psiComp_affine (c₀ κ z : ℂ) : AnalyticAt ℂ (fun z : ℂ => psiFn (c₀ + κ * z)) z
+  [92] theorem psiG_analyticAt -- :122-:122
+    theorem psiG_analyticAt (c₀ κ u z : ℂ) : AnalyticAt ℂ (psiG c₀ κ u) z
+  [93] theorem analyticOrderNatAt_psiG -- :126-:127
+    theorem analyticOrderNatAt_psiG {c₀ κ u w : ℂ} (hκ : κ ≠ 0) (hu : u ≠ 0) :
+        analyticOrderNatAt (psiG c₀ κ u) w = analyticOrderNatAt psiFn (c₀ + κ * w)
+  [94] theorem psiFn_lower -- :145-:145
+    theorem psiFn_lower {E : ℝ} (hE : SignedEdge psiA E) {c : ℂ} (hc : c.re = E) : 1 - absTail psiA E ≤ ‖psiFn c‖
+  [95] theorem psiFn_zero_finite -- :149-:150
+    theorem psiFn_zero_finite {E : ℝ} (hE : SignedEdge psiA E) {K : Set ℂ} (hK : IsCompact K) :
+        (K ∩ {ρ : ℂ | psiFn ρ = 0}).Finite
+  [96] theorem psiHalf_count -- :164-:165
+    theorem psiHalf_count (n : ℕ) (hE : SignedEdge psiA (3 / 2 + n)) :
+        ∃ A₁ : ℝ, ∀ t : ℝ, famHalf (psiConfig hE) t ≤ A₁ * Real.log (|t| + 3)
+  [97] theorem psiCount_holds -- :362-:362
+    theorem psiCount_holds (n : ℕ) (hE : SignedEdge psiA (3 / 2 + n)) : ∃ A₀ : ℝ, famHCount (psiConfig hE) A₀
+  [98] theorem psi_exists_count -- :379-:379
+    theorem psi_exists_count : ∃ E : ℝ, ∃ hE : SignedEdge psiA E, ∃ A₀ : ℝ, famHCount (psiConfig hE) A₀
+
+### SIDEExplicitFormula/Schema/Field23/Psi/Landau.lean -- 242 lines, 5 declarations
+  [99] theorem psiFn_logDeriv_partial_fraction -- :44-:50
+    theorem psiFn_logDeriv_partial_fraction (n : ℕ) (hE : SignedEdge psiA (3 / 2 + n)) :
+        ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, 6 * (1 + (n : ℝ)) ≤ |t| →
+        ∃ Z : Finset ℂ,
+          (↑Z = {ρ ∈ Metric.closedBall (((2 + (n : ℝ) : ℝ) : ℂ) + t * I) (22 / 25 * (91 / 50 * (1 + (n : ℝ)))) | psiFn ρ = 0}) ∧
+          ((∑ ρ ∈ Z, (analyticOrderNatAt psiFn ρ : ℝ)) ≤ C * Real.log (|t| + 3)) ∧
+          ∀ s ∈ Metric.closedBall (((2 + (n : ℝ) : ℝ) : ℂ) + t * I) (3 / 2 + (n : ℝ)), psiFn s ≠ 0 →
+            ‖logDeriv psiFn s - ∑ ρ ∈ Z, (analyticOrderNatAt psiFn ρ : ℂ) / (s - ρ)‖ ≤ C * Real.log (|t| + 3)
+  [100] theorem psi_ne_neg_nat_of_im -- :179-:179
+    theorem psi_ne_neg_nat_of_im {ρ : ℂ} (h1 : 1 ≤ |ρ.im|) : ∀ m : ℕ, ρ ≠ -m
+  [101] theorem psi_zero_of_im -- :185-:185
+    theorem psi_zero_of_im {ρ : ℂ} (h1 : 1 ≤ |ρ.im|) (hz : psiFn ρ = 0) : psiLam ρ = 0
+  [102] theorem psi_orderNat_of_im -- :191-:191
+    theorem psi_orderNat_of_im {ρ : ℂ} (h1 : 1 ≤ |ρ.im|) : analyticOrderNatAt psiLam ρ = analyticOrderNatAt psiFn ρ
+  [103] theorem psi_logDeriv_partial_fraction -- :201-:207
+    theorem psi_logDeriv_partial_fraction (n : ℕ) (hE : SignedEdge psiA (3 / 2 + n)) :
+        ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, 6 * (1 + (n : ℝ)) ≤ |t| →
+        ∃ Z : Finset ℂ,
+          (↑Z = {ρ ∈ Metric.closedBall (((2 + (n : ℝ) : ℝ) : ℂ) + t * I) (22 / 25 * (91 / 50 * (1 + (n : ℝ)))) | psiLam ρ = 0}) ∧
+          ((∑ ρ ∈ Z, (analyticOrderNatAt psiLam ρ : ℝ)) ≤ C * Real.log (|t| + 3)) ∧
+          ∀ s ∈ Metric.closedBall (((2 + (n : ℝ) : ℝ) : ℂ) + t * I) (3 / 2 + (n : ℝ)), psiLam s ≠ 0 →
+            ‖logDeriv psiFn s - ∑ ρ ∈ Z, (analyticOrderNatAt psiLam ρ : ℂ) / (s - ρ)‖ ≤ C * Real.log (|t| + 3)
+
+### SIDEExplicitFormula/Schema/Field23/Psi/Heights.lean -- 275 lines, 4 declarations
+  [104] theorem psiLandau_zero_mem -- :38-:40
+    theorem psiLandau_zero_mem {n : ℕ} (hE : SignedEdge psiA (3 / 2 + n)) {t : ℝ} (ht : 6 * (1 + (n : ℝ)) ≤ |t|) {ρ : ℂ}
+        (hρ : ρ ∈ Metric.closedBall (((2 + (n : ℝ) : ℝ) : ℂ) + t * I) (22 / 25 * (91 / 50 * (1 + (n : ℝ)))))
+        (hz : psiFn ρ = 0) : ρ ∈ (psiConfig hE).carrier
+  [105] theorem psi_good_heights_at -- :46-:50
+    theorem psi_good_heights_at (n : ℕ) (hE : SignedEdge psiA (3 / 2 + n)) :
+        ∃ C : ℝ, 0 < C ∧ ∀ j : ℕ, 6 * n + 7 ≤ j →
+        ∃ R : ℝ, (j : ℝ) ≤ R ∧ R ≤ (j : ℝ) + 1 ∧
+        ∀ s : ℂ, (s.im = R ∨ s.im = -R) → 1 / 2 ≤ s.re → s.re ≤ 2 + (n : ℝ) →
+          psiFn s ≠ 0 ∧ ‖logDeriv psiFn s‖ ≤ C * (Real.log ((j : ℝ) + 3)) ^ 2
+  [106] theorem psi_good_heights -- :237-:241
+    theorem psi_good_heights (n : ℕ) (hE : SignedEdge psiA (3 / 2 + n)) :
+        ∃ Cg : ℝ, 0 < Cg ∧ ∃ R : ℕ → ℝ, ∀ j : ℕ,
+        (j : ℝ) + ((6 * n + 7 : ℕ) : ℝ) ≤ R j ∧ R j ≤ (j : ℝ) + ((6 * n + 7 : ℕ) : ℝ) + 1 ∧
+        ∀ s : ℂ, (s.im = R j ∨ s.im = -R j) → 1 / 2 ≤ s.re → s.re ≤ 2 + (n : ℝ) →
+          psiFn s ≠ 0 ∧ ‖logDeriv psiFn s‖ ≤ Cg * (Real.log ((j : ℝ) + ((6 * n + 7 : ℕ) : ℝ) + 3)) ^ 2
+  [107] theorem psi_good_heights_psiLam -- :263-:267
+    theorem psi_good_heights_psiLam (n : ℕ) (hE : SignedEdge psiA (3 / 2 + n)) :
+        ∃ Cg : ℝ, 0 < Cg ∧ ∃ R : ℕ → ℝ, ∀ j : ℕ,
+        (j : ℝ) + ((6 * n + 7 : ℕ) : ℝ) ≤ R j ∧ R j ≤ (j : ℝ) + ((6 * n + 7 : ℕ) : ℝ) + 1 ∧
+        ∀ s : ℂ, (s.im = R j ∨ s.im = -R j) → 1 / 2 ≤ s.re → s.re ≤ 2 + (n : ℝ) →
+          psiLam s ≠ 0 ∧ ‖logDeriv psiFn s‖ ≤ Cg * (Real.log ((j : ℝ) + ((6 * n + 7 : ℕ) : ℝ) + 3)) ^ 2
+
+### SIDEExplicitFormula/Schema/Field23/Psi/Rectangle.lean -- 367 lines, 7 declarations
+  [108] theorem psiLam_ne_zero_of_psiFn -- :55-:55
+    theorem psiLam_ne_zero_of_psiFn {s : ℂ} (h : psiFn s ≠ 0) : psiLam s ≠ 0
+  [109] theorem psiLam_eventuallyEq_mul -- :60-:61
+    theorem psiLam_eventuallyEq_mul {s : ℂ} (hs : 0 < s.re) :
+        psiLam =ᶠ[𝓝 s] fun u => famBase ZQFamily.control ^ (-u) * Complex.Gamma u * psiFn u
+  [110] theorem logDeriv_psiLam -- :67-:68
+    theorem logDeriv_psiLam {s : ℂ} (hs : 0 < s.re) (hz : psiFn s ≠ 0) :
+        logDeriv psiLam s = -(Real.log (famLam ZQFamily.control) : ℂ) + Complex.digamma s + logDeriv psiFn s
+  [111] theorem logDeriv_psiLam_one_sub -- :86-:86
+    theorem logDeriv_psiLam_one_sub (s : ℂ) : logDeriv psiLam (1 - s) = -logDeriv psiLam s
+  [112] theorem psi_rectangle_identity -- :104-:111
+    theorem psi_rectangle_identity {E : ℝ} (hE : SignedEdge psiA E) {k : ℝ → ℂ}
+        (hk : ContDiff ℝ 2 k) (hkc : HasCompactSupport k) {c : ℝ} (hc : E ≤ c) {R : ℝ} (hR : 0 ≤ R)
+        (hgood : ∀ s : ℂ, (s.im = R ∨ s.im = -R) → 1 - c ≤ s.re → s.re ≤ c → psiLam s ≠ 0) :
+        ∃ Z : Finset ℂ,
+          ((Z : Set ℂ) = {ρ : ℂ | ρ ∈ (psiConfig hE).carrier ∧ -R < ρ.im ∧ ρ.im < R}) ∧
+          RectangleIntegral' (fun s => Hfn k s * logDeriv psiLam s)
+              ((1 - c : ℝ) - R * I) ((c : ℝ) + R * I)
+            = ∑ ρ ∈ Z, ((psiConfig hE).mult ρ : ℂ) * Hfn k ρ
+  [113] theorem psi_horizontals -- :185-:190
+    theorem psi_horizontals (n : ℕ) (hE : SignedEdge psiA (3 / 2 + n)) {c : ℝ} (hc : c = 3 / 2 + (n : ℝ)) :
+        ∃ R : ℕ → ℝ, (∀ j : ℕ, (j : ℝ) + ((6 * n + 7 : ℕ) : ℝ) ≤ R j ∧ R j ≤ (j : ℝ) + ((6 * n + 7 : ℕ) : ℝ) + 1 ∧
+          ∀ s : ℂ, (s.im = R j ∨ s.im = -R j) → 1 - c ≤ s.re → s.re ≤ c → psiLam s ≠ 0) ∧
+        ∀ k : ℝ → ℂ, ContDiff ℝ 2 k → HasCompactSupport k →
+          Tendsto (fun j : ℕ => HIntegral (fun s => Hfn k s * logDeriv psiLam s) (1 - c) c (R j)) atTop (𝓝 0) ∧
+          Tendsto (fun j : ℕ => HIntegral (fun s => Hfn k s * logDeriv psiLam s) (1 - c) c (-(R j))) atTop (𝓝 0)
+  [114] theorem psi_contour -- :349-:357
+    theorem psi_contour (n : ℕ) (hE : SignedEdge psiA (3 / 2 + n)) {c : ℝ} (hc : c = 3 / 2 + (n : ℝ)) :
+        ∃ R : ℕ → ℝ, (∀ j : ℕ, (j : ℝ) + ((6 * n + 7 : ℕ) : ℝ) ≤ R j ∧ R j ≤ (j : ℝ) + ((6 * n + 7 : ℕ) : ℝ) + 1) ∧
+        ∀ k : ℝ → ℂ, ContDiff ℝ 2 k → HasCompactSupport k →
+          (∀ j : ℕ, ∃ Z : Finset ℂ,
+            ((Z : Set ℂ) = {ρ : ℂ | ρ ∈ (psiConfig hE).carrier ∧ -R j < ρ.im ∧ ρ.im < R j}) ∧
+            RectangleIntegral' (fun s => Hfn k s * logDeriv psiLam s) ((1 - c : ℝ) - R j * I) ((c : ℝ) + R j * I)
+              = ∑ ρ ∈ Z, ((psiConfig hE).mult ρ : ℂ) * Hfn k ρ) ∧
+          Tendsto (fun j : ℕ => HIntegral (fun s => Hfn k s * logDeriv psiLam s) (1 - c) c (R j)) atTop (𝓝 0) ∧
+          Tendsto (fun j : ℕ => HIntegral (fun s => Hfn k s * logDeriv psiLam s) (1 - c) c (-(R j))) atTop (𝓝 0)
+
+### SIDEExplicitFormula/Schema/Field23/Psi/Lines.lean -- 185 lines, 5 declarations
+  [115] theorem psiNeg_logDeriv_eq -- :36-:37
+    theorem psiNeg_logDeriv_eq {E : ℝ} (hE : SignedEdge psiA E) {s : ℂ} (hs : E ≤ s.re) :
+        -logDeriv psiFn s = LSeries psiCc s
+  [116] theorem psi_integrand_eq_tsum -- :42-:44
+    theorem psi_integrand_eq_tsum {E : ℝ} (hE : SignedEdge psiA E) {k : ℝ → ℂ} {c : ℝ} (hc1 : E ≤ c) (t : ℝ) :
+        Hfn k (c + t * I) * (-logDeriv psiFn (c + t * I))
+          = ∑' n : ℕ, paperFT (tilt k (c - 1/2)) t * LSeries.term psiCc (c + t * I) n
+  [117] theorem psi_per_n_line_integral -- :49-:52
+    theorem psi_per_n_line_integral {k : ℝ → ℂ} (hk : ContDiff ℝ 2 k) (hkc : HasCompactSupport k) {c : ℝ} (n : ℕ) :
+        (1 / (2 * Real.pi) : ℂ) * ∫ t : ℝ,
+            paperFT (tilt k (c - 1/2)) t * LSeries.term psiCc (c + t * I) n
+          = psiCc n * ((1 / Real.sqrt n : ℝ) : ℂ) * k (Real.log n)
+  [118] theorem psi_line_integral_swap -- :109-:112
+    theorem psi_line_integral_swap {E : ℝ} (hE : SignedEdge psiA E)
+        {k : ℝ → ℂ} (hk : ContDiff ℝ 2 k) (hkc : HasCompactSupport k) {c : ℝ} (hc1 : E ≤ c) :
+        ∫ t : ℝ, (∑' n : ℕ, paperFT (tilt k (c - 1/2)) t * LSeries.term psiCc (c + t * I) n)
+          = ∑' n : ℕ, ∫ t : ℝ, paperFT (tilt k (c - 1/2)) t * LSeries.term psiCc (c + t * I) n
+  [119] theorem psi_prime_side_line -- :163-:166
+    theorem psi_prime_side_line {E : ℝ} (hE : SignedEdge psiA E)
+        {k : ℝ → ℂ} (hk : ContDiff ℝ 2 k) (hkc : HasCompactSupport k) {c : ℝ} (hc1 : E ≤ c) :
+        (1 / (2 * Real.pi) : ℂ) * ∫ t : ℝ, Hfn k (c + t * I) * (-logDeriv psiFn (c + t * I))
+          = ∑' n : ℕ, psiCc n * ((1 / Real.sqrt n : ℝ) : ℂ) * k (Real.log n)
+
+### SIDEExplicitFormula/Schema/Field23/Psi/ZeroSum.lean -- 99 lines, 1 declarations
+  [120] theorem psi_zero_sum_limit -- :34-:40
+    theorem psi_zero_sum_limit (n : ℕ) (hE : SignedEdge psiA (3 / 2 + n))
+        {k : ℝ → ℂ} (hk : ContDiff ℝ 2 k) (hkc : HasCompactSupport k)
+        {R : ℕ → ℝ} (hR : ∀ j : ℕ, (j : ℝ) + ((6 * n + 7 : ℕ) : ℝ) ≤ R j ∧ R j ≤ (j : ℝ) + ((6 * n + 7 : ℕ) : ℝ) + 1)
+        {Z : ℕ → Finset ℂ}
+        (hZ : ∀ j : ℕ, ((Z j : Set ℂ) = {ρ : ℂ | ρ ∈ (psiConfig hE).carrier ∧ -R j < ρ.im ∧ ρ.im < R j})) :
+        Tendsto (fun j : ℕ => ∑ ρ ∈ Z j, ((psiConfig hE).mult ρ : ℂ) * Hfn k ρ) atTop
+          (𝓝 (∑' ρ : (psiConfig hE).carrier, ((psiConfig hE).mult ρ : ℂ) * Hfn k ρ))
+
+### SIDEExplicitFormula/Schema/Field23/Psi/FullLine.lean -- 204 lines, 8 declarations
+  [121] theorem psi_norm_logDeriv_psiFn_line_le -- :38-:39
+    theorem psi_norm_logDeriv_psiFn_line_le {E : ℝ} (hE : SignedEdge psiA E) {c : ℝ} (hc : E ≤ c) :
+        ∃ M : ℝ, 0 ≤ M ∧ ∀ t : ℝ, ‖logDeriv psiFn ((c : ℂ) + t * I)‖ ≤ M
+  [122] theorem psi_norm_logDeriv_psiLam_line_le -- :57-:59
+    theorem psi_norm_logDeriv_psiLam_line_le (n : ℕ) (hE : SignedEdge psiA (3 / 2 + n))
+        {c : ℝ} (hc : c = 3 / 2 + (n : ℝ)) : ∃ A B : ℝ, 0 ≤ A ∧ 0 ≤ B ∧
+        ∀ t : ℝ, ‖logDeriv psiLam ((c : ℂ) + t * I)‖ ≤ A + B * Real.log (2 + |t|)
+  [123] theorem psi_continuous_logDeriv_psiLam_line -- :79-:81
+    theorem psi_continuous_logDeriv_psiLam_line (n : ℕ) (hE : SignedEdge psiA (3 / 2 + n))
+        {c : ℝ} (hc : c = 3 / 2 + (n : ℝ)) :
+        Continuous (fun t : ℝ => logDeriv psiLam ((c : ℂ) + t * I))
+  [124] def psiFline -- :94-:94
+    def psiFline (k : ℝ → ℂ) (c : ℝ) (t : ℝ) : ℂ
+  [125] theorem integrable_psiFline -- :98-:100
+    theorem integrable_psiFline (n : ℕ) (hE : SignedEdge psiA (3 / 2 + n))
+        {k : ℝ → ℂ} (hk : ContDiff ℝ 2 k) (hkc : HasCompactSupport k) {c : ℝ} (hc : c = 3 / 2 + (n : ℝ)) :
+        Integrable (psiFline k c)
+  [126] theorem psi_verticals_eq -- :119-:123
+    theorem psi_verticals_eq (n : ℕ) (hE : SignedEdge psiA (3 / 2 + n))
+        {k : ℝ → ℂ} (hk : ContDiff ℝ 2 k) (hkc : HasCompactSupport k) {c : ℝ} (hc : c = 3 / 2 + (n : ℝ)) (R : ℝ) :
+        VIntegral (fun s => Hfn k s * logDeriv psiLam s) c (-R) R
+          - VIntegral (fun s => Hfn k s * logDeriv psiLam s) (1 - c) (-R) R
+          = I • ∫ t in (-R)..R, psiFline k c t
+  [127] theorem tendsto_interval_psiFline -- :155-:158
+    theorem tendsto_interval_psiFline (n : ℕ) (hE : SignedEdge psiA (3 / 2 + n))
+        {k : ℝ → ℂ} (hk : ContDiff ℝ 2 k) (hkc : HasCompactSupport k) {c : ℝ} (hc : c = 3 / 2 + (n : ℝ))
+        {R : ℕ → ℝ} (hR : ∀ j : ℕ, (j : ℝ) ≤ R j) :
+        Tendsto (fun j : ℕ => ∫ t in (-R j)..R j, psiFline k c t) atTop (𝓝 (∫ t, psiFline k c t))
+  [128] theorem psi_full_line_identity -- :165-:168
+    theorem psi_full_line_identity (n : ℕ) (hE : SignedEdge psiA (3 / 2 + n))
+        {k : ℝ → ℂ} (hk : ContDiff ℝ 2 k) (hkc : HasCompactSupport k) {c : ℝ} (hc : c = 3 / 2 + (n : ℝ)) :
+        (1 / (2 * Real.pi) : ℂ) * ∫ t : ℝ, psiFline k c t
+          = ∑' ρ : (psiConfig hE).carrier, ((psiConfig hE).mult ρ : ℂ) * Hfn k ρ
+
+### SIDEExplicitFormula/Schema/Field23/Psi/Formula.lean -- 170 lines, 2 declarations
+  [129] theorem psiFline_split -- :42-:47
+    theorem psiFline_split {E : ℝ} (hE : SignedEdge psiA E) {k : ℝ → ℂ}
+        (heven : ∀ x : ℝ, k (-x) = k x) {c : ℝ} (hc : E ≤ c) (t : ℝ) :
+        psiFline k c t
+          = (Hfn k ((c : ℂ) + t * I) + Hfn k (1 - c - t * I)) * Complex.digamma ((c : ℂ) + t * I)
+            + 2 * (Hfn k ((c : ℂ) + t * I) * logDeriv psiFn ((c : ℂ) + t * I))
+            + Hfn k ((c : ℂ) + t * I) * (-(2 * (Real.log (famLam ZQFamily.control) : ℂ)))
+  [130] theorem psi_explicitFormula -- :60-:62
+    theorem psi_explicitFormula (n : ℕ) (hE : SignedEdge psiA (3 / 2 + n)) :
+        ∀ k : ℝ → ℂ, ContDiff ℝ 2 k → HasCompactSupport k → (∀ x : ℝ, k (-x) = k x) →
+          famZeroSide (psiConfig hE) k = -primeTermQ (lc psiA) k + famArch ZQFamily.control k
+
+### SIDEExplicitFormula/Schema/Field23/Psi/Criterion.lean -- 66 lines, 3 declarations
+  [131] theorem psi_famZeroSide_edge -- :36-:37
+    theorem psi_famZeroSide_edge {E E' : ℝ} (hE : SignedEdge psiA E) (hE' : SignedEdge psiA E') (k : ℝ → ℂ) :
+        famZeroSide (psiConfig hE) k = famZeroSide (psiConfig hE') k
+  [132] theorem psi_criterion -- :42-:44
+    theorem psi_criterion :
+        (∀ k : ℝ → ℂ, B321.classK k → 0 ≤ -primeTermQ (lc psiA) k + famArch ZQFamily.control k) ↔
+          ∀ s : ℂ, psiLam s = 0 → s.re = 1 / 2
+  [133] theorem field23_psi_sides -- :56-:59
+    theorem field23_psi_sides {k : ℝ → ℂ} (hk : B321.classK k) :
+        field23Config.rhs k = B321.poleTerm k - primeTermQ c23 k + famArch ZQFamily.control k ∧
+          field23Config.rhs k - (-primeTermQ (lc psiA) k + famArch ZQFamily.control k)
+            = B321.poleTerm k - primeTermQ c23 k + primeTermQ (lc psiA) k
+
+### ### **THE STATEMENTS BANK: FILES 14 ; DECLARATIONS 133 ; CITABLE ITEMS 12, NAMES 17, NOT FOUND 0 ; ROUTE READINGS 3 OF 3 ; THE CRITERION`S CALLS 5 ; AT 4a5ce557 ; NO TAG.**
