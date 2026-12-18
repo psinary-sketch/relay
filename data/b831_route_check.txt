@@ -1,0 +1,54 @@
+b831 -- THE ROUTE CHECK, (R441)(5), by tools/b831_route_check.py at SIDE-explicit-formula 4a5ce557 (the branch push-b829-psi)
+
+## THE CONTROL: another configuration with a pole term read sums NO, poles ['poleTerm'] (want NO, [poleTerm]) ; psiConfig with the pole in a comment read sums YES, poles [] (want YES, []) ; a head without the citation NO, with it YES (want NO, YES) -- AS WANTED
+
+## SIDEExplicitFormula/Schema/Field23/Psi/Rectangle.lean -- 367 lines, 7 theorems
+  psiLam_ne_zero_of_psiFn  :55  hypotheses {s : ℂ} (h : psiFn s ≠ 0)
+  psiLam_eventuallyEq_mul  :60  hypotheses {s : ℂ} (hs : 0 < s.re)
+  logDeriv_psiLam  :67  hypotheses {s : ℂ} (hs : 0 < s.re) (hz : psiFn s ≠ 0)
+  logDeriv_psiLam_one_sub  :86  hypotheses (s : ℂ)
+  psi_rectangle_identity  :104  hypotheses {E : ℝ} (hE : SignedEdge psiA E) {k : ℝ → ℂ} (hk : ContDiff ℝ 2 k) (hkc : HasCompactSupport k) {c : ℝ} (hc : E ≤ c) {R : ℝ} (hR : 0 ≤ R) (hgood : ∀ s : ℂ, (s.im = R ∨ s.im = -R) → 1 - c ≤ s.re → s.re ≤ c → psiLam s ≠ 0)
+      a sum over zeros in the statement, over psiConfig: YES
+  psi_horizontals  :185  hypotheses (n : ℕ) (hE : SignedEdge psiA (3 / 2 + n)) {c : ℝ} (hc : c = 3 / 2 + (n : ℝ))
+  psi_contour  :349  hypotheses (n : ℕ) (hE : SignedEdge psiA (3 / 2 + n)) {c : ℝ} (hc : c = 3 / 2 + (n : ℝ))
+      a sum over zeros in the statement, over psiConfig: YES
+
+## SIDEExplicitFormula/Schema/Field23/Psi/Lines.lean -- 185 lines, 5 theorems
+  psiNeg_logDeriv_eq  :36  hypotheses {E : ℝ} (hE : SignedEdge psiA E) {s : ℂ} (hs : E ≤ s.re)
+  psi_integrand_eq_tsum  :42  hypotheses {E : ℝ} (hE : SignedEdge psiA E) {k : ℝ → ℂ} {c : ℝ} (hc1 : E ≤ c) (t : ℝ)
+  psi_per_n_line_integral  :49  hypotheses {k : ℝ → ℂ} (hk : ContDiff ℝ 2 k) (hkc : HasCompactSupport k) {c : ℝ} (n : ℕ)
+  psi_line_integral_swap  :109  hypotheses {E : ℝ} (hE : SignedEdge psiA E) {k : ℝ → ℂ} (hk : ContDiff ℝ 2 k) (hkc : HasCompactSupport k) {c : ℝ} (hc1 : E ≤ c)
+  psi_prime_side_line  :163  hypotheses {E : ℝ} (hE : SignedEdge psiA E) {k : ℝ → ℂ} (hk : ContDiff ℝ 2 k) (hkc : HasCompactSupport k) {c : ℝ} (hc1 : E ≤ c)
+
+## SIDEExplicitFormula/Schema/Field23/Psi/ZeroSum.lean -- 99 lines, 1 theorems
+  psi_zero_sum_limit  :34  hypotheses (n : ℕ) (hE : SignedEdge psiA (3 / 2 + n)) {k : ℝ → ℂ} (hk : ContDiff ℝ 2 k) (hkc : HasCompactSupport k) {R : ℕ → ℝ} (hR : ∀ j : ℕ, (j : ℝ) + ((6 * n + 7 : ℕ) : ℝ) ≤ R j ∧ R j ≤ (j : ℝ) + ((6 * n + 7 : ℕ) : ℝ) + 1) {Z : ℕ → Finset ℂ} (hZ : ∀ j : ℕ, ((Z j : Set ℂ) = {ρ : ℂ | ρ ∈ (psiConfig hE).carrier ∧ -R j < ρ.im ∧ ρ.im < R j}))
+      a sum over zeros in the statement, over psiConfig: YES
+
+## SIDEExplicitFormula/Schema/Field23/Psi/FullLine.lean -- 204 lines, 7 theorems
+  psi_norm_logDeriv_psiFn_line_le  :38  hypotheses {E : ℝ} (hE : SignedEdge psiA E) {c : ℝ} (hc : E ≤ c)
+  psi_norm_logDeriv_psiLam_line_le  :57  hypotheses (n : ℕ) (hE : SignedEdge psiA (3 / 2 + n)) {c : ℝ} (hc : c = 3 / 2 + (n : ℝ))
+  psi_continuous_logDeriv_psiLam_line  :79  hypotheses (n : ℕ) (hE : SignedEdge psiA (3 / 2 + n)) {c : ℝ} (hc : c = 3 / 2 + (n : ℝ))
+  integrable_psiFline  :98  hypotheses (n : ℕ) (hE : SignedEdge psiA (3 / 2 + n)) {k : ℝ → ℂ} (hk : ContDiff ℝ 2 k) (hkc : HasCompactSupport k) {c : ℝ} (hc : c = 3 / 2 + (n : ℝ))
+  psi_verticals_eq  :119  hypotheses (n : ℕ) (hE : SignedEdge psiA (3 / 2 + n)) {k : ℝ → ℂ} (hk : ContDiff ℝ 2 k) (hkc : HasCompactSupport k) {c : ℝ} (hc : c = 3 / 2 + (n : ℝ)) (R : ℝ)
+  tendsto_interval_psiFline  :155  hypotheses (n : ℕ) (hE : SignedEdge psiA (3 / 2 + n)) {k : ℝ → ℂ} (hk : ContDiff ℝ 2 k) (hkc : HasCompactSupport k) {c : ℝ} (hc : c = 3 / 2 + (n : ℝ)) {R : ℕ → ℝ} (hR : ∀ j : ℕ, (j : ℝ) ≤ R j)
+  psi_full_line_identity  :165  hypotheses (n : ℕ) (hE : SignedEdge psiA (3 / 2 + n)) {k : ℝ → ℂ} (hk : ContDiff ℝ 2 k) (hkc : HasCompactSupport k) {c : ℝ} (hc : c = 3 / 2 + (n : ℝ))
+      a sum over zeros in the statement, over psiConfig: YES
+
+## SIDEExplicitFormula/Schema/Field23/Psi/Formula.lean -- 170 lines, 2 theorems
+  psiFline_split  :42  hypotheses {E : ℝ} (hE : SignedEdge psiA E) {k : ℝ → ℂ} (heven : ∀ x : ℝ, k (-x) = k x) {c : ℝ} (hc : E ≤ c) (t : ℝ)
+  psi_explicitFormula  :60  hypotheses (n : ℕ) (hE : SignedEdge psiA (3 / 2 + n))
+      a sum over zeros in the statement, over psiConfig: YES
+
+## SIDEExplicitFormula/Schema/Field23/Psi/Criterion.lean -- 66 lines, 3 theorems
+  psi_famZeroSide_edge  :36  hypotheses {E E' : ℝ} (hE : SignedEdge psiA E) (hE' : SignedEdge psiA E') (k : ℝ → ℂ)
+      a sum over zeros in the statement, over psiConfig: YES
+  psi_criterion  :42  hypotheses (none)
+  field23_psi_sides  :56  hypotheses {k : ℝ → ℂ} (hk : B321.classK k)
+      a term at 0 or 1 in the statement: poleTerm (APART: the field`s side, by the ruling`s word)
+
+## (i)(a) THE SUMS OVER ZEROS: statements with one 6 ; over psiConfig 6 ; not over psiConfig 0 
+## (i)(b) A TERM AT 0 OR 1 IN A STATEMENT: 0  ; printed apart (the field`s side) 1 field23_psi_sides
+## (ii) Formula.lean`s head cites famZq_explicitFormula: YES
+## (iii) psi_criterion: hypotheses (none) ; statement theorem psi_criterion : (∀ k : ℝ → ℂ, B321.classK k → 0 ≤ -primeTermQ (lc psiA) k + famArch ZQFamily.control k) ↔ ∀ s : ℂ, psiLam s = 0 → s.re = 1 / 2
+
+### THE ROUTE CHECK: theorems 25 in 6 files (0 not at this commit) ; sums over psiConfig YES ; a term at 0 or 1 NONE ; the citation YES ; the criterion`s hypotheses NONE
