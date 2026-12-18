@@ -91,7 +91,8 @@ CL829 = io.open(os.path.join(D, 'b829_closing.txt'), encoding='utf-8').read().sp
 mw = re.search(r"the root`s wait (\d+) s \(([0-9.]+) h\), asked (\S+), answered (\S+), apart", CL829[5])
 assert mw, CL829[5][:200]
 W829 = (mw.group(3)[11:19], mw.group(4)[11:19], round(int(mw.group(1)) / 3600.0, 3))
-assert LIKE['rec829']['at_a'] < W829[0] < W829[1] < LIKE['rec829']['at_b'], W829
+_r829 = rows('b829')
+assert t(_r829[30]['at']) < t(mw.group(3)) < t(mw.group(4)) < t(_r829[37]['at']), W829   # ### full stamps: b829's close runs past midnight (mended b830 step zero)
 NS = subprocess.run(['git', '-C', 'D:/SIDE-explicit-formula', 'diff', '--numstat', 'ec8ac850', 'dc7a3fed'], capture_output=True, text=True, check=True).stdout
 B829 = [(int(a), p) for a, _, p in (l.split('\t') for l in NS.split(NL) if l.strip()) if p.endswith('.lean')]
 assert len(B829) == 4 and all('/Schema/Field23/Psi/' in p for _, p in B829), B829
