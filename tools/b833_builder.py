@@ -1,0 +1,255 @@
+# -*- coding: utf-8 -*-
+"""tools/b833_builder.py -- b833, (R443)(5)(b): THE MAP'S BUILDER IN ITS CHECK MODE, WHICH WRITES NOTHING, OVER THE THREE EDITIONS, each in
+the place of its predecessor among the twenty inside, against the kernels at the tags the editions cite. b833, (R443)(2)(ek): carried from
+tools/b828_builder.py by tools/standing/carry.py (data/b833_carry_builder.txt; b828 -> b833, R438 -> R443), then by scratch
+mk_checks833.py the count 3, the label THE THREE EDITIONS and the label (2)(ek); A Place to Stand v7.19 taking v7.18's place, beside which
+the firing control adds v7.0 as at b827; the builder reads SIDE-explicit-formula at v0.61, v0.62 and v0.63 from the kernel's clone as each
+row cites and holds no list of tags of its own; nothing else of it edited. b828's paragraph, as carried: b833, (R443)(2)(dv): carried from
+tools/b827_builder.py by tools/standing/carry.py (data/b833_carry_builder.txt; b827 -> b833, R437 -> R443), then by scratch
+mk_checks828.py the count 2, the label THE TWO EDITIONS and the label (2)(dv); A Place to Stand v7.18 standing inside unedited at this act,
+beside which the firing control adds v7.0 as at b827; nothing else of it edited. b827's paragraph, as carried: b833, (R443)(2)(ds): carried from
+tools/b826_builder.py by tools/standing/carry.py (data/b833_carry_builder.txt; b826 -> b833, R436 -> R443), then by scratch
+mk_checks827.py the label (2)(ds) and the edition v7.18 beside which the firing control adds v7.0, v7.18 taking v7.17's place; the count
+3 as b826 set it; nothing else of it edited. b826's paragraph, as carried: b833, (R443)(2)(dp): carried from
+tools/b823_builder.py by tools/standing/carry.py (data/b833_carry_builder.txt), then by the Edit tool the count 3 and the bank's labels (THE
+THREE EDITIONS; the firing control's v7.0 added beside the edition v7.17, which takes v7.16's place); nothing else of it edited, the
+builder reading SIDE-explicit-formula at v0.61 and v0.62 from the kernel's clone as each row cites. b823's paragraph, as carried: b833,
+(R443)(2)(dg): carried from
+tools/b822_builder.py by tools/standing/fold.py carry (data/b833_carry_builder.txt), then by scratch mk_checks823.py the count 5 and the
+bank's labels (THE FIVE EDITIONS; the firing control's v7.0 added beside the edition v7.16, which takes v7.15's place); nothing else of it
+edited. b822's paragraph, as carried: b833, (R443)(2)(dd): carried from
+tools/b822_builder.py by tools/standing/fold.py carry (data/b833_carry_builder.txt), then by the Edit tool the count 8 and the bank's labels
+(THE EIGHT EDITIONS; the firing control's v7.0 added beside the edition v7.15, which takes v7.14's place); nothing else of it edited. b822's
+paragraph, as carried: b833, (R443)(2)(da): carried from
+tools/b822_builder.py by tools/standing/fold.py carry (data/b833_carry_builder.txt), then by the Edit tool the count 10 and the bank's labels
+(THE TEN EDITIONS; the firing control's v7.0 added beside the edition v7.14, which takes v7.13's place); nothing else of it edited. b822's
+paragraph, as carried (the substitution reads b833 and (R443) where b822 wrote b822 and (R432)): (R443)(2)(cx): copied from
+tools/b817_builder.py by scratch carry820.py, the module and file names alone substituted (data/b833_carry_builder.txt); then by the Edit
+tool the count 20, the bank's head under (R443)(5)(b) and its labels (THE TWENTY EDITIONS; the firing control's v7.0 added beside the
+edition v7.13, which takes v7.12's place). "The seat edits nothing of the builder": the gated clone's build_lean_map.py runs from its blob.
+The lines below are b817's words, kept as history.
+b817, (R427)(5): THE MAP'S BUILDER IN ITS CHECK MODE, WHICH WRITES NOTHING, OVER THE NINETEEN EDITIONS
+TOGETHER IN THE PLACE OF THE PAPERS INSIDE, AGAINST THE KERNELS AT THE TAGS THE EDITIONS CITE.
+
+tools/b812_builder.py (b811's, b809's, b806's, b803's, b796's, b795's, b792's scratch ctl792.py, itself b790's) carried under this act's name
+((R427)(2)(co)) and committed before any run, its count the nineteen editions written (relay data/b833_editions.json, its papers whose
+verdict is EQUAL; The Control at Discriminant -23 not written by (4)(a), its edition of record staying inside). The gated clone's
+committed build_lean_map.py, read from its blob at the clone's HEAD, run in its `check` mode over:
+  (1) the clone at HEAD as it stands: THE POSITIVE CONTROL, REFUSED 0 wanted;
+  (2) THE TREATMENT OF (5): a copy of the clone's .md files under the scratch folder, each paper whose stem is a written edition's source's
+      stem taken out, and the nineteen editions, each the blob at the papers' HEAD at the editions bank's digest, put in; SIDE-explicit-formula
+      read at the tags the editions cite, v0.61 alone for each after its re-pin. The builder reads each tag from the kernel's clone and holds
+      no list of tags of its own: v0.61 stands there at 9644ae03, and no configuration is set ((5));
+  (3) THE FIRING CONTROL: the treatment's copy with A Place to Stand v7.0 added beside the edition v7.10 (b780's to b812's control), which
+      must refuse the row at :1883 K3 of v7.0 and no row of an edition.
+
+  python -X utf8 -I -u tools/b833_builder.py <scratch folder>     the copies made under that folder (each in a new folder, none removed);
+                                                                   one bank written, data/b833_builder_check.txt, mode x
+
+No paper, clone or kernel edited; nothing fetched; no git write. The papers' place read from the worklist; no path printed but the clone's
+own file names and the papers' paths inside their repository.
+"""
+import hashlib
+import io
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+
+T = os.path.dirname(os.path.abspath(__file__))
+RELAY = os.path.dirname(T)
+sys.path.insert(0, T)
+sys.path.insert(0, os.path.join(T, 'standing'))
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+import b833_worklist as K   # noqa: E402
+
+PP = K.PP
+CLONE = K.GATED_DIR
+KERN = 'D:/'
+BANK = os.path.join(RELAY, 'data', 'b833_builder_check.txt')
+STEM = re.compile(r'_v\d+(?:_\d+)*\.md$')
+V70 = 'day1/A_Place_to_Stand_v7_0.md'
+OUT = []
+
+
+def die(m):
+    sys.exit('### %s -- NOTHING WRITTEN' % m)
+
+
+def git(repo, *a):
+    return subprocess.run(['git', '-C', repo] + list(a), capture_output=True).stdout
+
+
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+def p(s=''):
+    OUT.append(s)
+    print(s)
+
+
+def stem(name):
+    return STEM.sub('', os.path.basename(name))
+
+
+def run(tag, folder, builder):
+    r = subprocess.run([sys.executable, '-X', 'utf8', '-I', '-u', builder, 'check', '--papers', folder, '--kernels', KERN],
+                       cwd=CLONE, capture_output=True)
+    out = (r.stdout + r.stderr).decode('utf-8', 'replace').replace('\r', '').split('\n')
+    ref = [l.strip() for l in out if l.startswith('  REFUSED')]
+    note = [l.strip() for l in out if l.lstrip().startswith('NOTE')]
+    ver = [l.strip() for l in out if l.startswith('### ### ')]
+    p('  (%s) exit %d ; REFUSED LINES %d ; NOTE LINES %d' % (tag, r.returncode, len(ref), len(note)))
+    for l in ref + note + ver:
+        p('      ' + l)
+    return r.returncode, ref, ver, note
+
+
+def main(argv):
+    global BANK
+    # ### b817 mend, THE AUTHOR'S WORD [W9] (15:55:20Z): "run ... the builder's check over it": with --twenty, the nineteen editions and The
+    # ### Control at Discriminant -23 v1.11 (data/b833_editions_accepted.json) together in the place of the papers inside, banked apart
+    TW = '--twenty' in argv
+    argv = [a for a in argv if a != '--twenty']
+    if TW:
+        BANK = os.path.join(RELAY, 'data', 'b833_builder_check_twenty.txt')
+    if len(argv) != 1 or not os.path.isdir(argv[0]):
+        die('USAGE: b833_builder.py [--twenty] <scratch folder>')
+    SP = argv[0]
+    if os.path.abspath(SP).replace('\\', '/').lower().startswith(os.path.abspath(RELAY).replace('\\', '/').lower()):
+        die('THE COPIES GO UNDER THE SCRATCH FOLDER, NOT THE RELAY ((2)(r))')
+    if os.path.exists(BANK):
+        die('THE BANK STANDS')
+    stamp = time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())
+    eds = [e for e in json.load(io.open(os.path.join(RELAY, 'data', 'b833_editions.json'), encoding='utf-8'))['papers']
+           if e.get('verdict') == 'EQUAL']   # ### (5): the editions written, nineteen; the control paper's composition differs by (4)(a)
+    if len(eds) != 3:   # ### b833 ((R443)(2)(ek), (5)(b)): the three editions written; the count and the bank's labels set, nothing else
+        die('THE EDITIONS BANK NAMES %d EDITIONS WRITTEN, NOT 3' % len(eds))
+    if TW:
+        acc = [e for e in json.load(io.open(os.path.join(RELAY, 'data', 'b833_editions_accepted.json'), encoding='utf-8'))['papers']
+               if e.get('verdict') == 'ACCEPTED BY THE AUTHOR`S WORD [W9]' and e.get('read_back')]
+        if len(acc) != 1:
+            die('THE ACCEPTED EDITIONS BANK NAMES %d EDITIONS, NOT 1' % len(acc))
+        eds = acc + eds   # ### (6)'s order: the control paper first
+    cl8 = git(CLONE, 'rev-parse', '--short=8', 'HEAD').decode().strip()
+    clb = git(CLONE, 'rev-parse', '--abbrev-ref', 'HEAD').decode().strip()
+    clean = git(CLONE, 'status', '--porcelain', '--untracked-files=all') == b''
+    if not clean:
+        die('THE GATED CLONE IS NOT CLEAN')
+    pp8 = git(PP, 'rev-parse', '--short=8', 'HEAD').decode().strip()
+    bblob = git(CLONE, 'show', 'HEAD:build_lean_map.py')
+    bwork = open(os.path.join(CLONE, 'build_lean_map.py'), 'rb').read()
+    if not bblob or bblob != bwork:
+        die('THE CLONE`S build_lean_map.py IS NOT ITS BLOB AT HEAD')
+    builder = os.path.join(SP, 'b833_build_lean_map_%s_%s.py' % (cl8, stamp))
+    with open(builder, 'xb') as fh:
+        fh.write(bblob)
+    inside = sorted(f for f in os.listdir(CLONE) if f.endswith('.md'))
+    papers_inside = [f for f in inside if STEM.search(f)]
+    byst = {}
+    for f in papers_inside:
+        byst.setdefault(stem(f), []).append(f)
+    if any(len(v) != 1 for v in byst.values()):
+        die('A STEM INSIDE STANDS IN MORE THAN ONE FILE')
+    rows, drop, extra = [], [], []
+    for n, e in enumerate(eds, 1):
+        blob = git(PP, 'show', 'HEAD:%s' % e['edition'])
+        if not blob or not sha(blob).startswith(e['comp_sha'][:16]):
+            die('[%d] THE EDITION AT THE PAPERS` HEAD NOT AT THE EDITIONS BANK`S DIGEST' % n)
+        name = os.path.basename(e['edition'])
+        if name in inside:
+            die('[%d] THE EDITION`S NAME ALREADY INSIDE' % n)
+        pred = byst.get(stem(e['source']), [None])[0]
+        rows.append((n, e['edition'], len(blob), sha(blob)[:16], pred))
+        if pred:
+            drop.append(pred)
+        extra.append((name, blob))
+    if len(set(drop)) != len(drop):
+        die('TWO EDITIONS TAKE ONE PAPER`S PLACE')
+    left = [f for f in papers_inside if f not in drop]
+    v70 = git(PP, 'show', 'HEAD:%s' % V70)
+    p('b833 -- (R443)(5)(b): THE MAP`S BUILDER IN ITS CHECK MODE OVER THE NINETEEN EDITIONS TOGETHER IN THE PLACE OF THE PAPERS INSIDE, '
+      'by tools/b833_builder.py (%s)' % time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()))
+    p()
+    p('### the clone`s committed build_lean_map.py, from its blob at the clone`s HEAD, in its check mode, which writes nothing; the copies')
+    p('### under the scratch folder alone; no paper, clone or kernel edited; the kernels read at their tags by the builder; every REFUSED and')
+    p('### NOTE line kept, and the builder`s verdict line.')
+    p()
+    p('## WHAT WAS RUN ON')
+    p('  the gated clone: HEAD %s on %s, clean %s ; its build_lean_map.py %d bytes, sha256 %s, its blob at HEAD ; papers inside %d' % (
+        cl8, clb, clean, len(bblob), sha(bblob)[:16], len(papers_inside)))
+    p('  the papers` HEAD %s ; %s sha256 %s (the firing control)' % (pp8, V70, sha(v70)[:16]))
+    p()
+    p('## THE NINETEEN EDITIONS: n | the edition at the papers` HEAD | bytes | sha256 (the editions bank`s, EQUAL) | the paper inside whose place it takes')
+    for n, ed, nb, s16, pred in rows:
+        p('  [%d] | %s | %d | %s | %s' % (n, ed, nb, s16, pred or 'NONE INSIDE, A NEW ENTRY ((R400)(2)(v))'))
+    p('  taken out %d ; left inside %d (%s) ; put in %d' % (len(drop), len(left), ', '.join(left) or 'none', len(extra)))
+    p()
+
+    def copy_with(tag, more):
+        d = os.path.join(SP, 'b833_builder_%s_%s' % (stamp, tag))
+        os.makedirs(d)
+        k = 0
+        for f in inside:
+            if f not in drop:
+                with open(os.path.join(CLONE, f), 'rb') as a, open(os.path.join(d, f), 'xb') as b:
+                    b.write(a.read())
+                k += 1
+        for nm, text in more:
+            with open(os.path.join(d, nm), 'xb') as fh:
+                fh.write(text)
+        return d, k
+
+    p('## THE RUNS')
+    r1 = run('1 the clone at HEAD as it stands: THE POSITIVE CONTROL', CLONE, builder)
+    d2, k2 = copy_with('2', extra)
+    r2 = run('2 the nineteen editions put in, %d papers taken out, %d .md files of the clone kept: THE TREATMENT OF (5)' % (len(drop), k2), d2, builder)
+    d3, k3 = copy_with('3', extra + [(os.path.basename(V70), v70)])
+    r3 = run('3 the treatment`s copy with A Place to Stand v7.0 added beside the edition v7.10: THE FIRING CONTROL, ON THE ROW AT :1883 AND ON NO ROW OF AN EDITION', d3, builder)
+    c1 = r1[0] == 0 and not r1[1]
+    c3 = r3[0] != 0 and len(r3[1]) == 1 and ':1883 K3' in r3[1][0] and 'A_Place_to_Stand_v7_0.md' in r3[1][0]
+    held = r2[0] == 0 and not r2[1]
+    names = [os.path.basename(e['edition']) for e in eds]
+    named = sorted(set(nm for l in r2[1] for nm in names if nm in l))
+    p()
+    p('## THE READING')
+    p('  (1) %s ; (3) %s' % ('AS WANTED, REFUSED 0' if c1 else 'NOT AS WANTED', 'AS WANTED, REFUSED 1 AT :1883 K3 OF v7.0, AS AT b780 TO b812' if c3 else 'NOT AS WANTED'))
+    if c1 and c3:
+        p('  (2) %s' % ('THE BUILDER REFUSES NO ROW OF THE NINETEEN EDITIONS: THE ACT GOES ON ; (N2) HOLDS' if held else
+                        'THE BUILDER REFUSES %d ROWS, PRINTED WHOLE ABOVE, OF %s: EACH SUCH PAPER DOES NOT GO TO THE AUTHOR AS AN ENTRY ; (N2) DOES NOT HOLD' % (
+                            len(r2[1]), ', '.join(named) or 'NO EDITION BY NAME')))
+        p('  NOTE LINES: (1) %d ; (2) %d ; (3) %d, each printed above' % (len(r1[3]), len(r2[3]), len(r3[3])))
+    else:
+        p('  (2) NOT READ: A CONTROL NOT AS WANTED')
+    p()
+    p('### ### **THE BUILDER IN ITS CHECK MODE OVER THE NINETEEN EDITIONS: THE POSITIVE CONTROL %s ; THE FIRING CONTROL %s ; THE NINETEEN %s ; '
+      'NOTE LINES %d ; NOTHING WRITTEN BUT THIS BANK.**' % (
+          'AS WANTED' if c1 else 'NOT AS WANTED', 'AS WANTED' if c3 else 'NOT AS WANTED',
+          ('REFUSED 0, THE ACT GOES ON' if held else 'REFUSED %d (%s)' % (len(r2[1]), ', '.join(named))) if (c1 and c3) else 'NOT READ',
+          len(r2[3])))
+    txt = '\n'.join(OUT) + '\n'
+    txt = txt.replace('THE NINETEEN EDITIONS', 'THE THREE EDITIONS').replace('THE NINETEEN', 'THE THREE EDITIONS').replace(
+        'the nineteen editions', 'the three editions').replace(
+        '; (N2) HOLDS', '; (5)(b) THE ACT GOES ON ; (N3) IN ITS PART HOLDS').replace('; (N2) DOES NOT HOLD', '; (5)(b) CARRIED BY THE CLOSING ; (N3) DOES NOT HOLD').replace(
+        'beside the edition v7.10', 'beside the edition v7.19')   # ### b833: the labels of the bank set for this act's three editions; A Place to Stand v7.19 takes v7.18's place, beside which the firing control adds v7.0
+    # ### b823's line, as history (carried as b833): ... 'THE FIVE EDITIONS' ... .replace('beside the edition v7.10', 'beside the edition v7.16')
+    # ### b822's line, as history (carried as b833): ... 'THE TEN EDITIONS' ... .replace('beside the edition v7.10', 'beside the edition v7.14')
+    # ### b822's line, as history: ... 'THE TWENTY EDITIONS' ... .replace('beside the edition v7.10', 'beside the edition v7.13')
+    # ### b817's line, as history: .replace('THE NINETEEN EDITIONS', 'THE TWO EDITIONS') ... .replace('beside the edition v7.10', 'beside the edition v7.12')
+    if TW:
+        txt = txt.replace('THE NINETEEN', 'THE TWENTY').replace('the nineteen editions', 'the twenty editions').replace(
+            '(the editions bank`s, EQUAL)', '(the editions bank`s, EQUAL, and [W9]`s accepted)')
+    for bad in ('Users', 'ECHOCH', 'AppData', 'hotmail'):
+        if bad in txt:
+            die('THE BANK WOULD HOLD A HOST FORM')
+    with io.open(BANK, 'x', encoding='utf-8', newline='\n') as fh:
+        fh.write(txt)
+    print('written %s' % ('data/b833_builder_check_twenty.txt' if TW else 'data/b833_builder_check.txt'))
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])
