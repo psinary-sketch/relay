@@ -132,8 +132,8 @@ CLAUSES = (
      'its run ; the branch of the build continued from dc7a3fed, main not written, no tag'),
     ('(R440)(2)(ec)', 'THE PARTS BY (2)(af)', 'USED: the four groups each its own kernel commit and dispatch with the restore on, each read before the next was '
      'begun ; each dispatch`s row committed before its send ; the kernel`s remote read before each kernel commit and before each push ; each part ended with its '
-     'bank committed, its step row written and the relay pushed and read back (e216b395, d9b229ae, 256ceebb, 24e4fb9d), two pushes that printed no read-back '
-     'line read at the remote by one ls-remote (events (25), (29))'),
+     'bank committed, its step row written and the relay pushed and read back (e216b395, d9b229ae, 256ceebb, 24e4fb9d), two pushes whose read-back line '
+     'the console did not show read again at the remote by one ls-remote, the line standing in each capture (events (25), (29), (33), (38))'),
     ('(R440)(2)(ed)', 'THE REPEATS, RESTATED', 'USED: restated, numbered, at step zero and after each summary, the card`s ritual NOT CLEAR at three boundaries '
      '(events (5), (22), (32)) ; b829`s letters (b) and (d) read at each call (data/b830_defects.txt) ; a step-rows commit naming the kernel`s row or staged '
      'with a capture wrote a row of its own twice, each row then committed in the tool`s words (events (17), (20)) ; each tool committed before every run of it'),
@@ -175,11 +175,12 @@ LEFT = (
     'To the sweep before the records: what (R439)(11) leaves to it, and the glossary entries for the field`s symbols in the three papers that tell the '
     'comparison at the field ([W7]).',
     'To the navigator`s seat: no step (4)(e) names ; the route check`s reading, kept, with no mention in prose ; %(nprint)s ; the seat`s misses '
-    '(data/b830_misses.txt) ; the act`s Lean over (N4)`s 800 by the two groups of where the hours allow (events (30)) ; the good heights at psiLam, in the price bank.',
+    '(data/b830_misses.txt) ; the act`s Lean over (N4)`s 800 by the two groups of where the hours allow (events (30)) ; the good heights at psiLam, in the price bank ; the one ferry hit of the '
+    'close scans, a stem of Rule 3 at data/b830_route_read.txt :74 in a statement of mathematics, read by hand and not reworded (events (37)).',
     'To the author`s word: each deposit ([W4]) ; the hits of b824`s scan in seven kernels` trees and the thirteen kernels with no licence file at their tags ; the '
     'path of a host in the relay`s history.',
     'To the next act that edits tools: what b829`s closing leaves to it ; a step-rows commit naming the kernel`s row, or staged with a capture, writes a row '
-    'of its own (events (17), (20)) ; the push tool twice printed no read-back line after the remote`s update line (events (25), (29)) ; the card`s ritual '
+    'of its own (events (17), (20)) ; the console twice did not show the push tool`s read-back line, which stands in each capture (events (25), (29), (33), (38)) ; the card`s ritual '
     'does not find a restatement sent in the turn of the summary (events (5), (22), (32)).',
 )
 
@@ -500,7 +501,7 @@ def closing(mode):
     G += ['    ' + l.strip() for l in pfeet]
     G += ['    %s%s: [%s] ; %s :%d ; axioms file :%d' % (n, ' [b830]' if v[4] else '', ', '.join(v[0]), v[1], v[2], v[3]) for n, v in P.items()]
     G += ['  THE LINES WRITTEN: %d in the kernel (Lean %d in the four new files, the print list %d), git diff --numstat %s %s ; between v0.62 and the head +%d -%d' % (
-        act_lines, lean_lines, act_lines - lean_lines, BASE, tip[:8], ladd, lrem)]
+        act_lines, lean_lines, act_lines - lean_lines, ACT_BASE, tip[:8], ladd, lrem)]
     G += ['    %s +%d -%d' % (p, a, d) for a, d, p in act_ns]
     G += ['    BESIDE THE CENSUS`S ROWS THEY STAND IN THE PLACE OF (data/%s):' % PRICE_BANK]
     G += ['    ' + l.strip() for l in pl if l.startswith('  (4)(') or l.startswith('  apart') or l.startswith('  not wanted') or l.startswith('  THE ACT`S LEAN')]
