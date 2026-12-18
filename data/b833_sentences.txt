@@ -1,0 +1,573 @@
+b833 -- (R443)(5)(d): EACH SENTENCE A KEY WROTE SET BESIDE ITS ROW, EVERY KEY OF GROUP T (28), by b828`s scratch under this act`s name
+
+### the editions read at the papers` HEAD 245b7b08; the rows` Claim and Grade cells from each edition`s own table (E18 to E20, T35 to T37, K16 to K18);
+### each row`s declarations at data/b832_statements_tagged.txt part (ii); part (i) the seat`s read by hand with its reason; parts (ii) and (iii)
+### by needle, sentence by sentence, set so before the run, the needles printed. A key that states no compiled thing reads (i) alone. A DIFFERS
+### stops no paper: it is an item of that paper`s gate by (6)(b). No zero`s value in any line here.
+
+## THE PLANTED CONTROLS, RUN FIRST
+  AS WANTED | (ii): a sentence naming L(s, ψ) beside a compiled declaration without "classical" reads DIFFERS
+  AS WANTED | (ii): the same with "classically" reads SAME
+  AS WANTED | (ii): a sentence naming L(s, ψ) with nothing compiled beside it reads VACUOUS
+  AS WANTED | (iii): a body sentence "the criterion at Λ_ψ decides neither side" reads DIFFERS
+  AS WANTED | (iii): the criterion at Λ_ψ stated without exactly when reads DIFFERS
+  AS WANTED | (iii): the criterion at Λ_ψ stated with exactly when reads SAME
+  AS WANTED | (iii): a row whose Status cell says neither side is asserted reads SAME
+  AS WANTED | (iii): the same words in a row`s Claim cell read DIFFERS
+  AS WANTED | (iii): a two-cell row of the reach table saying "Neither side of E20 is asserted" reads DIFFERS
+  AS WANTED | the unit reader takes the key`s sentence alone, not its neighbour
+  AS WANTED | the unit reader takes a table row whole
+  AS WANTED | the statements of the ten declarations of the nine rows read from the bank`s part (ii)
+  AS WANTED | rests_on: a sentence naming psi_criterion rests on the third row
+
+## THE NINE ROWS, EACH WITH THE STATEMENTS OF ITS DECLARATIONS (data/b832_statements_tagged.txt, part (ii))
+  ROW E18 | day1/Which_Structure_Confines_v3_1_13.md :178
+    Claim: Λ_ψ, half the difference of the completed functions of Q0 and of 2x² + xy + 3y², the poles cancelling, is entire and satisfies Λ_ψ(1 − s) = Λ_ψ(s); for Re s > 1 the function (2π/√23)^s Γ(s)^(−1) Λ_ψ(s) is the sum of Σ a(n) n^(−s), with a(n) half the difference of the two forms' representation numbers
+    Grade: DERIVES for the function as the kernel defines it from the two forms; that it is the completed L-function of ψ is not stated in Lean
+    STATEMENT psiLam (bank :10): def psiLam -- SIDEExplicitFormula/Schema/Field23/Psi/Completed.lean :43-:43 / | /-- **The completed function**: half the difference of the two forms' `Λ₀` at `s`. -/ / def psiLam (s : ℂ) : ℂ / THE HYPOTHESES AS THE FILE BINDS THEM: (s : ℂ)
+    STATEMENT psiFn (bank :16): def psiFn -- SIDEExplicitFormula/Schema/Field23/Psi/Completed.lean :48-:48 / | /-- **The function of the series**: `famBase^s · Γ(s)⁻¹ · psiLam s`. -/ / def psiFn (s : ℂ) : ℂ / THE HYPOTHESES AS THE FILE BINDS THEM: (s : ℂ)
+    STATEMENT psiLam_differentiable (bank :141): [4] theorem psiLam_differentiable -- :66-:66 / theorem psiLam_differentiable : Differentiable ℂ psiLam
+    STATEMENT psiLam_one_sub (bank :22): theorem psiLam_one_sub -- SIDEExplicitFormula/Schema/Field23/Psi/Completed.lean :89-:89 / | /-- **(ii)** `psiLam (1 − s) = psiLam s` at every `s`. -/ / theorem psiLam_one_sub (s : ℂ) : psiLam (1 - s) = psiLam s / THE HYPOTHESES AS THE FILE BINDS THEM: (s : ℂ)
+    STATEMENT psiFn_LSeries (bank :38): theorem psiFn_LSeries -- SIDEExplicitFormula/Schema/Field23/Psi/Completed.lean :139-:141 / | /-- **(iii)** For `Re s > 1` the series `Σ psiA(n) n^(−s)` converges absolutely and `psiFn s` is its sum. -/ / theorem psiFn_LSeries {s : ℂ} (hs : 1 < s.re) : / Summable (fun n => ‖LSeries.term (fun n => (psiA n : ℂ)) s n‖) ∧ / psiFn s = LSeries (fun n => (psiA n : ℂ)) s / THE HYPOTHESES AS THE FILE BINDS THEM: {s : ℂ} ; (hs : 1 < s.re)
+  ROW E19 | day1/Which_Structure_Confines_v3_1_13.md :179
+    Claim: The explicit formula at Λ_ψ, with no pole term: for every even, twice continuously differentiable k of compact support, the sum of the transform of k over the zeros of Λ_ψ, each with its order and none set aside, is minus the prime term whose weights are the coefficients of the logarithmic derivative of the sequence a, plus the archimedean term of Q0
+    Grade: DERIVES at each edge 3/2 + n of the sequence, a real E > 1 at which the tail Σ \|a(m)\| m^(−E) over m ≥ 2 is below a(1) = 1; an edge of that form exists, by the third declaration, and the sum over the zeros is the same at every edge
+    STATEMENT psi_explicitFormula (bank :91): theorem psi_explicitFormula -- SIDEExplicitFormula/Schema/Field23/Psi/Formula.lean :60-:62 / | /-- **[T](3) THE EXPLICIT FORMULA AT `psiLam`, NO POLE TERM**, at the edge `3/2 + n`: for `k ∈ C_c²` even, / | `famZeroSide (psiConfig hE) k = −primeTermQ (lc psiA) k + famArch control k`. -/ / theorem psi_explicitFormula (n : ℕ) (hE : SignedEdge psiA (3 / 2 + n)) : / ∀ k : ℝ → ℂ, ContDiff ℝ 2 k → HasCompactSupport k → (∀ x : ℝ, k (-x) = k x) → / famZeroSide (psiConfig hE) k = -primeTermQ (lc psiA) k + famArch ZQFamily.control k / THE HYPOTHESES AS THE FILE BINDS THEM: (n : ℕ) ; (hE : SignedEdge psiA (3 / 2 + n))
+    STATEMENT psiConfig_mem_iff (bank :67): theorem psiConfig_mem_iff -- SIDEExplicitFormula/Schema/Field23/Psi/Config.lean :150-:150 / | /-- **[T](3), BESIDE IT**: `s` is in the carrier exactly when `psiLam s = 0`, with no condition on `s`. -/ / theorem psiConfig_mem_iff {E : ℝ} (hE : SignedEdge psiA E) (s : ℂ) : s ∈ (psiConfig hE).carrier ↔ psiLam s = 0 / THE HYPOTHESES AS THE FILE BINDS THEM: {E : ℝ} ; (hE : SignedEdge psiA E) ; (s : ℂ)
+    STATEMENT psi_exists_edge_nat (bank :126): theorem psi_exists_edge_nat -- SIDEExplicitFormula/Schema/Field23/Psi/Edge.lean :125
+  ROW E20 | day1/Which_Structure_Confines_v3_1_13.md :180
+    Claim: The criterion at Λ_ψ: the arithmetic side of that formula is at least 0 at every test function of classK exactly when every zero of Λ_ψ has real part 1/2. Beside it, for every test function of the class, the arithmetic side at the field less the one at Λ_ψ is the pole term, minus the field's prime term, plus the prime term at Λ_ψ
+    Grade: DERIVES
+    STATEMENT psi_criterion (bank :100): theorem psi_criterion -- SIDEExplicitFormula/Schema/Field23/Psi/Criterion.lean :42-:44 / | /-- **[T](4) THE CRITERION AT `psiLam`**: the arithmetic side `−primeTermQ (lc psiA) k + famArch control k` is at least `0` at every / | member of classK exactly when every zero of `psiLam` has real part `1/2`. No edge stands in the statement. -/ / theorem psi_criterion : / (∀ k : ℝ → ℂ, B321.classK k → 0 ≤ -primeTermQ (lc psiA) k + famArch ZQFamily.control k) ↔ / ∀ s : ℂ, psiLam s = 0 → s.re = 1 / 2 / THE HYPOTHESES AS THE FILE BINDS THEM: NONE (no binder before the statement`s colon)
+    STATEMENT field23_psi_sides (bank :109): theorem field23_psi_sides -- SIDEExplicitFormula/Schema/Field23/Psi/Criterion.lean :56-:59 / | /-- **BESIDE THE CRITERION, THE TWO ARITHMETIC SIDES IN ONE STATEMENT**: for every `k` of classK, the field's side is / | `poleTerm k − primeTermQ c23 k + famArch control k`, and it less the side at `psiLam` is / | `poleTerm k − primeTermQ c23 k + primeTermQ (lc psiA) k`. -/ / theorem field23_psi_sides {k : ℝ → ℂ} (hk : B321.classK k) : / field23Config.rhs k = B321.poleTerm k - primeTermQ c23 k + famArch ZQFamily.control k ∧ / field23Config.rhs k - (-primeTermQ (lc psiA) k + famArch ZQFamily.control k) / = B321.poleTerm k - primeTermQ c23 k + primeTermQ (lc psiA) k / THE HYPOTHESES AS THE FILE BINDS THEM: {k : ℝ → ℂ} ; (hk : B321.classK k)
+  ROW T35 | phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_9.md :307
+    Claim: Λ_ψ, half the difference of the completed functions of the control's form and of 2x² + xy + 3y², the poles cancelling, is entire and satisfies Λ_ψ(1 − s) = Λ_ψ(s); for Re s > 1 the function (2π/√23)^s Γ(s)^(−1) Λ_ψ(s) is the sum of Σ a(n) n^(−s), with a(n) half the difference of the two forms' representation numbers
+    Grade: DERIVES for the function as the kernel defines it from the two forms; that it is the completed L-function of ψ is not stated in Lean
+    the statements as printed under row E18 above (the same declarations)
+  ROW T36 | phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_9.md :308
+    Claim: The explicit formula at Λ_ψ, with no pole term: for every even, twice continuously differentiable k of compact support, the sum of the transform of k over the zeros of Λ_ψ, each with its order and none set aside, is minus the prime term whose weights are the coefficients of the logarithmic derivative of the sequence a, plus the archimedean term of the control's form
+    Grade: DERIVES at each edge 3/2 + n of the sequence, a real E > 1 at which the tail Σ \|a(m)\| m^(−E) over m ≥ 2 is below a(1) = 1; an edge of that form exists, by the third declaration, and the sum over the zeros is the same at every edge
+    the statements as printed under row E19 above (the same declarations)
+  ROW T37 | phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_9.md :309
+    Claim: The criterion at Λ_ψ: the arithmetic side of that formula is at least 0 at every test function of classK exactly when every zero of Λ_ψ has real part 1/2. Beside it, for every test function of the class, the arithmetic side at the field less the one at Λ_ψ is the pole term, minus the field's prime term, plus the prime term at Λ_ψ
+    Grade: DERIVES
+    the statements as printed under row E20 above (the same declarations)
+  ROW K16 | day1/A_Place_to_Stand_v7_19.md :1900
+    Claim: Λ_ψ, half the difference of the completed functions of the control's form and of 2x² + xy + 3y², the poles cancelling, is entire and satisfies Λ_ψ(1 − s) = Λ_ψ(s); for Re s > 1 the function (2π/√23)^s Γ(s)^(−1) Λ_ψ(s) is the sum of Σ a(n) n^(−s), with a(n) half the difference of the two forms' representation numbers
+    Grade: DERIVES for the function as the kernel defines it from the two forms; that it is the completed L-function of ψ is not stated in Lean
+    the statements as printed under row E18 above (the same declarations)
+  ROW K17 | day1/A_Place_to_Stand_v7_19.md :1901
+    Claim: The explicit formula at Λ_ψ, with no pole term: for every even, twice continuously differentiable k of compact support, the sum of the transform of k over the zeros of Λ_ψ, each with its order and none set aside, is minus the prime term whose weights are the coefficients of the logarithmic derivative of the sequence a, plus the archimedean term of the control's form
+    Grade: DERIVES at each edge 3/2 + n of the sequence, a real E > 1 at which the tail Σ \|a(m)\| m^(−E) over m ≥ 2 is below a(1) = 1; an edge of that form exists, by the third declaration, and the sum over the zeros is the same at every edge
+    the statements as printed under row E19 above (the same declarations)
+  ROW K18 | day1/A_Place_to_Stand_v7_19.md :1902
+    Claim: The criterion at Λ_ψ: the arithmetic side of that formula is at least 0 at every test function of the class exactly when every zero of Λ_ψ has real part 1/2. Beside it, for every test function of the class, the arithmetic side at the field less the one at Λ_ψ is the pole term, minus the field's prime term, plus the prime term at Λ_ψ
+    Grade: DERIVES
+    the statements as printed under row E20 above (the same declarations)
+
+## WS-T1 | day1/Which_Structure_Confines_v3_1_13.md :9
+  :9 BODY: At the field of this function the comparison holds everything but the prime weights fixed: the arithmetic side at ℚ(√−23), ζ's summed with that of the quadratic character modulo 23, has this function's pole term and this function's archimedean term, and it differs from this function's arithmetic side in the prime term alone (`field23_minus_control`, at `v0.62`).
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :9 BODY: At a third function of that field the criterion is compiled in both directions and with no hypothesis: for the entire function Λ_ψ, classically the completed L-function of a class character of order 3, Weil positivity on classK, on an arithmetic side with no pole term, holds exactly when every zero of Λ_ψ has real part 1/2 (`psi_criterion`, at `v0.63`).
+    (ii) SAME -- names completed L-function ; "classical" in the same sentence True
+    (iii) SAME -- the criterion stated with "in both directions"
+  :9 BODY: So at one field the criterion stands on both sides of the comparison: at the function without the Euler product its inequality fails, and at a function that classically has one it carries the whole question of where the zeros lie to one named inequality.
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :9 BODY: The Euler product is the part of ζ's specification that this function lacks, and the criterion discerns the two functions: at the Epstein function it detects the zero off the line, and for ζ it is equivalent to the Riemann Hypothesis.
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  RESTS ON ROW E20 (the edition`s table :180) -- Claim: The criterion at Λ_ψ: the arithmetic side of that formula is at least 0 at every test function of classK exactly when every zero of Λ_ψ has real part 1/2. Beside it, for every test function of the class, the arithmetic side at the field less the one at Λ_ψ is the pole term, minus the field's prime term, plus the prime term at Λ_ψ
+    Grade: DERIVES
+  (i) SAME -- the criterion at Λ_ψ given as compiled in both directions and with no hypothesis, its arithmetic side with no pole term, as E20 and psi_criterion give it (no binder); Λ_ψ the completed L-function said classically in the sentence; the comparison sentence (fails at the function without the Euler product, carries the question at Λ_ψ) gives nothing compiled beyond E7/E15 and E20; field23_minus_control at v0.62 as E16
+  READINGS: (i) SAME ; (ii) SAME ; (iii) SAME
+
+## WS-T2 | day1/Which_Structure_Confines_v3_1_13.md :96 | STATES NO COMPILED THING (tag): (i) ALONE
+  :96 BODY: Each line below is a theorem in Lean about the Epstein zeta function of Q0, about ζ or, in the last line, about the field of Q0, binding no premise, at SIDE-explicit-formula `v0.61` (`9644ae0`), the last line at `v0.62` (`ec8ac85`) and, where it gives the criterion at Λ_ψ, at `v0.63` (`4a5ce55`); *The Control at Discriminant −23* gives the statements in full.
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  RESTS ON ROW E20 (the edition`s table :180) -- Claim: The criterion at Λ_ψ: the arithmetic side of that formula is at least 0 at every test function of classK exactly when every zero of Λ_ψ has real part 1/2. Beside it, for every test function of the class, the arithmetic side at the field less the one at Λ_ψ is the pole term, minus the field's prime term, plus the prime term at Λ_ψ
+    Grade: DERIVES
+  (i) SAME -- the tag sentence: the lines at v0.61, the last at v0.62 and where it gives the criterion at Λ_ψ at v0.63 (4a5ce55), as the re-pin bank reads them; no premise bound (psi_criterion binds none)
+  READINGS COUNTED: (i) alone ; the needles (ii) SAME, (iii) SAME printed and not counted
+
+## WS-T3 | day1/Which_Structure_Confines_v3_1_13.md :103
+  :103 BODY: At the pair 2, 3 the sequence is multiplicative and its logarithmic derivative has the coefficient 0 at 6, where Q0's sequence is not multiplicative and its coefficient at 6 is 2 log 6 (`psiA_mul_where_control_not`, `cQ_six`).
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :103 BODY: At the function of that sequence the criterion is compiled.
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :103 BODY: Let Λ_ψ be half the difference of the completed functions of Q0 and of 2x² + xy + 3y².
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :103 BODY: It is entire, Λ_ψ(1 − s) = Λ_ψ(s), and for Re s > 1 the function (2π/√23)^s Γ(s)^(−1) Λ_ψ(s) is the sum of the sequence's Dirichlet series (`psiLam_one_sub`, `psiFn_LSeries`); classically Λ_ψ is the completed L-function of ψ.
+    (ii) SAME -- names completed L-function ; "classical" in the same sentence True
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :103 BODY: Its explicit formula has no pole term: the sum over its zeros, each with its order and none set aside, is minus the prime term whose weights are the coefficients of the sequence's logarithmic derivative, plus Q0's archimedean term (`psi_explicitFormula`).
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :103 BODY: Weil positivity on classK on that arithmetic side holds exactly when every zero of Λ_ψ has real part 1/2, in both directions and with no hypothesis (`psi_criterion`): what `h2_sign_iff_rh` is for ζ, here at a function of degree two.
+    (ii) VACUOUS
+    (iii) SAME -- the criterion stated with "exactly when"
+  :103 BODY: The field's arithmetic side less this one is the pole term, minus the field's prime term, plus this one's prime term (`field23_psi_sides`).
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  RESTS ON ROW E18 (the edition`s table :178) -- Claim: Λ_ψ, half the difference of the completed functions of Q0 and of 2x² + xy + 3y², the poles cancelling, is entire and satisfies Λ_ψ(1 − s) = Λ_ψ(s); for Re s > 1 the function (2π/√23)^s Γ(s)^(−1) Λ_ψ(s) is the sum of Σ a(n) n^(−s), with a(n) half the difference of the two forms' representation numbers
+    Grade: DERIVES for the function as the kernel defines it from the two forms; that it is the completed L-function of ψ is not stated in Lean
+  RESTS ON ROW E19 (the edition`s table :179) -- Claim: The explicit formula at Λ_ψ, with no pole term: for every even, twice continuously differentiable k of compact support, the sum of the transform of k over the zeros of Λ_ψ, each with its order and none set aside, is minus the prime term whose weights are the coefficients of the logarithmic derivative of the sequence a, plus the archimedean term of Q0
+    Grade: DERIVES at each edge 3/2 + n of the sequence, a real E > 1 at which the tail Σ \|a(m)\| m^(−E) over m ≥ 2 is below a(1) = 1; an edge of that form exists, by the third declaration, and the sum over the zeros is the same at every edge
+  RESTS ON ROW E20 (the edition`s table :180) -- Claim: The criterion at Λ_ψ: the arithmetic side of that formula is at least 0 at every test function of classK exactly when every zero of Λ_ψ has real part 1/2. Beside it, for every test function of the class, the arithmetic side at the field less the one at Λ_ψ is the pole term, minus the field's prime term, plus the prime term at Λ_ψ
+    Grade: DERIVES
+  (i) SAME -- each compiled thing named by its declaration and given no more than E17 to E20 and the statements: the functional equation and the series at Re s > 1 (psiLam_one_sub, psiFn_LSeries), the explicit formula with no pole term (psi_explicitFormula), the criterion exactly when, in both directions, no hypothesis (psi_criterion), the two sides (field23_psi_sides); the identification said classically in its sentence
+  READINGS: (i) SAME ; (ii) SAME ; (iii) SAME
+
+## WS-T4 | day1/Which_Structure_Confines_v3_1_13.md :105
+  :105 BODY: No zero off the line is known for ζ_K or for L(s, ψ), and “none known” is not “none”.
+    (ii) VACUOUS -- names L(s, ψ), nothing compiled beside it
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :105 BODY: For L(s, ψ) the criterion says what the question is.
+    (ii) VACUOUS -- names L(s, ψ), nothing compiled beside it
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :105 BODY: With Λ_ψ classically its completed function, where its zeros lie is carried whole to one inequality on classK, whose arithmetic side has Q0's archimedean term, no pole term and prime weights of both signs.
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :105 BODY: So one criterion is compiled at two functions of this field, whose arithmetic sides differ in the pole term and the prime term alone.
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :105 BODY: At Z_Q0 its inequality fails, from the coefficients alone.
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :105 BODY: At Λ_ψ the sign of the weights cannot give it, the weights having both signs; a proof of it there must use something Z_Q0 lacks, and the two arithmetic sides differ in the pole term and the prime term alone.
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :105 BODY: Classically the prime term at Λ_ψ is that of a multiplicative sequence; Z_Q0's is not.
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  RESTS ON ROW E18 (the edition`s table :178) -- Claim: Λ_ψ, half the difference of the completed functions of Q0 and of 2x² + xy + 3y², the poles cancelling, is entire and satisfies Λ_ψ(1 − s) = Λ_ψ(s); for Re s > 1 the function (2π/√23)^s Γ(s)^(−1) Λ_ψ(s) is the sum of Σ a(n) n^(−s), with a(n) half the difference of the two forms' representation numbers
+    Grade: DERIVES for the function as the kernel defines it from the two forms; that it is the completed L-function of ψ is not stated in Lean
+  RESTS ON ROW E19 (the edition`s table :179) -- Claim: The explicit formula at Λ_ψ, with no pole term: for every even, twice continuously differentiable k of compact support, the sum of the transform of k over the zeros of Λ_ψ, each with its order and none set aside, is minus the prime term whose weights are the coefficients of the logarithmic derivative of the sequence a, plus the archimedean term of Q0
+    Grade: DERIVES at each edge 3/2 + n of the sequence, a real E > 1 at which the tail Σ \|a(m)\| m^(−E) over m ≥ 2 is below a(1) = 1; an edge of that form exists, by the third declaration, and the sum over the zeros is the same at every edge
+  (i) SAME -- no compiled thing given beyond E20 and E17: the question carried to one inequality whose weights take both signs (lc_psiA_both_signs, E17); that a proof at Λ_ψ must use something Z_Q0 lacks follows from the failure at Z_Q0 (E7) and the two sides differing in the pole and prime terms alone (E16, field23_psi_sides); the multiplicativity of Λ_ψ`s prime term said classically
+  READINGS: (i) SAME ; (ii) SAME ; (iii) SAME
+
+## WS-T5 | day1/Which_Structure_Confines_v3_1_13.md :157 | STATES NO COMPILED THING (tag): (i) ALONE
+  :157 BODY: The Lean for each statement is in SIDE-explicit-formula at tag `v0.61` (`9644ae0`), for rows E16 and E17 at tag `v0.62` (`ec8ac85`), for rows E18 to E20 at tag `v0.63` (`4a5ce55`), and SIDE-kernel at tag `v1.12` (`a635255`).
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  RESTS ON ROW E18 (the edition`s table :178) -- Claim: Λ_ψ, half the difference of the completed functions of Q0 and of 2x² + xy + 3y², the poles cancelling, is entire and satisfies Λ_ψ(1 − s) = Λ_ψ(s); for Re s > 1 the function (2π/√23)^s Γ(s)^(−1) Λ_ψ(s) is the sum of Σ a(n) n^(−s), with a(n) half the difference of the two forms' representation numbers
+    Grade: DERIVES for the function as the kernel defines it from the two forms; that it is the completed L-function of ψ is not stated in Lean
+  RESTS ON ROW E20 (the edition`s table :180) -- Claim: The criterion at Λ_ψ: the arithmetic side of that formula is at least 0 at every test function of classK exactly when every zero of Λ_ψ has real part 1/2. Beside it, for every test function of the class, the arithmetic side at the field less the one at Λ_ψ is the pole term, minus the field's prime term, plus the prime term at Λ_ψ
+    Grade: DERIVES
+  (i) SAME -- the tag line: rows E18 to E20 at v0.63 (4a5ce55), as the re-pin bank reads them
+  READINGS COUNTED: (i) alone ; the needles (ii) SAME, (iii) SAME printed and not counted
+
+## WS-T6 | day1/Which_Structure_Confines_v3_1_13.md :157 | STATES NO COMPILED THING (tag): (i) ALONE
+  :157 BODY: Rows E16 and E17 are statements about the field of Q0; the tag `v0.62` was cut on a run of the same kind, it adds three Lean files to `v0.61`, and no file that a row at `v0.61` names is altered by it.
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :157 BODY: Rows E18 to E20 are statements about one function of that field, the kernel's `psiLam`, written Λ_ψ here; the tag `v0.63` was cut on a run of the same kind, after each name of the three rows was read in the axioms that run prints, it adds fourteen Lean files to `v0.62`, and no Lean file that another row names is altered by it.
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  RESTS ON ROW E18 (the edition`s table :178) -- Claim: Λ_ψ, half the difference of the completed functions of Q0 and of 2x² + xy + 3y², the poles cancelling, is entire and satisfies Λ_ψ(1 − s) = Λ_ψ(s); for Re s > 1 the function (2π/√23)^s Γ(s)^(−1) Λ_ψ(s) is the sum of Σ a(n) n^(−s), with a(n) half the difference of the two forms' representation numbers
+    Grade: DERIVES for the function as the kernel defines it from the two forms; that it is the completed L-function of ψ is not stated in Lean
+  RESTS ON ROW E20 (the edition`s table :180) -- Claim: The criterion at Λ_ψ: the arithmetic side of that formula is at least 0 at every test function of classK exactly when every zero of Λ_ψ has real part 1/2. Beside it, for every test function of the class, the arithmetic side at the field less the one at Λ_ψ is the pole term, minus the field's prime term, plus the prime term at Λ_ψ
+    Grade: DERIVES
+  (i) SAME -- the tag: fourteen Lean files added to v0.62 and none another row names altered (data/b832_files_differ.txt, 14 new); the names read in the run`s axioms print before the tag (data/b832_axiom_prints.txt); psiLam the kernel`s
+  READINGS COUNTED: (i) alone ; the needles (ii) SAME, (iii) SAME printed and not counted
+
+## WS-T7 | day1/Which_Structure_Confines_v3_1_13.md :177
+  :177 ROW: | E17 | With r₀ and r₁ the representation numbers of Q0 and of 2x² + xy + 3y², the sequence (r₀(n) − r₁(n))/2 is 1, −1, −1, 0, 1, 1 at n = 1, 2, 3, 4, 6, 8; the coefficients of its logarithmic derivative are −log 2, −log 3, −log 2, 2 log 2 at 2, 3, 4, 8, and 0 at 6; it is multiplicative at the pair 2, 3, where Q0's sequence is not | `SIDEExplicitFormula.Schema.Field23.psiA_values`; `SIDEExplicitFormula.Schema.Field23.lc_psiA_values`; `SIDEExplicitFormula.Schema.Field23.lc_psiA_both_signs`; `SIDEExplicitFormula.Schema.Field23.psiA_mul_where_control_not` | SIDE-explicit-formula `v0.62` | SIDEExplicitFormula/Schema/Field23/ClassChar.lean :159, :198, :203, :221 | DERIVES as statements about the sequence at the indices named; the sequence is not identified with the coefficients of L(s, ψ) in Lean | derived; that the sequence is L(s, ψ)'s, and so multiplicative at every coprime pair, is classical |
+    (ii) SAME -- names L(s, ψ) ; "classical" in the same sentence True
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :178 ROW: | E18 | Λ_ψ, half the difference of the completed functions of Q0 and of 2x² + xy + 3y², the poles cancelling, is entire and satisfies Λ_ψ(1 − s) = Λ_ψ(s); for Re s > 1 the function (2π/√23)^s Γ(s)^(−1) Λ_ψ(s) is the sum of Σ a(n) n^(−s), with a(n) half the difference of the two forms' representation numbers | `SIDEExplicitFormula.Schema.Field23.psiLam`; `SIDEExplicitFormula.Schema.Field23.psiFn`; `SIDEExplicitFormula.Schema.Field23.psiLam_differentiable`; `SIDEExplicitFormula.Schema.Field23.psiLam_one_sub`; `SIDEExplicitFormula.Schema.Field23.psiFn_LSeries` | SIDE-explicit-formula `v0.63` | SIDEExplicitFormula/Schema/Field23/Psi/Completed.lean :43, :48, :66, :89, :139 | DERIVES for the function as the kernel defines it from the two forms; that it is the completed L-function of ψ is not stated in Lean | derived; that Λ_ψ is the completed L-function of ψ, and its zeros the nontrivial zeros of L(s, ψ), is classical |
+    (ii) SAME -- names L(s, ψ), completed L-function ; "classical" in the same sentence True
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :179 ROW: | E19 | The explicit formula at Λ_ψ, with no pole term: for every even, twice continuously differentiable k of compact support, the sum of the transform of k over the zeros of Λ_ψ, each with its order and none set aside, is minus the prime term whose weights are the coefficients of the logarithmic derivative of the sequence a, plus the archimedean term of Q0 | `SIDEExplicitFormula.Schema.Field23.psi_explicitFormula`; `SIDEExplicitFormula.Schema.Field23.psiConfig_mem_iff`; `SIDEExplicitFormula.Schema.Field23.psi_exists_edge_nat` | SIDE-explicit-formula `v0.63` | SIDEExplicitFormula/Schema/Field23/Psi/Formula.lean :60; SIDEExplicitFormula/Schema/Field23/Psi/Config.lean :150; SIDEExplicitFormula/Schema/Field23/Psi/Edge.lean :125 | DERIVES at each edge 3/2 + n of the sequence, a real E > 1 at which the tail Σ \|a(m)\| m^(−E) over m ≥ 2 is below a(1) = 1; an edge of that form exists, by the third declaration, and the sum over the zeros is the same at every edge | derived; an identity between a sum over the zeros and an arithmetic side |
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :180 ROW: | E20 | The criterion at Λ_ψ: the arithmetic side of that formula is at least 0 at every test function of classK exactly when every zero of Λ_ψ has real part 1/2. Beside it, for every test function of the class, the arithmetic side at the field less the one at Λ_ψ is the pole term, minus the field's prime term, plus the prime term at Λ_ψ | `SIDEExplicitFormula.Schema.Field23.psi_criterion`; `SIDEExplicitFormula.Schema.Field23.field23_psi_sides` | SIDE-explicit-formula `v0.63` | SIDEExplicitFormula/Schema/Field23/Psi/Criterion.lean :42, :56 | DERIVES | derived, with no hypothesis; it is the equivalence in both directions, and neither side is asserted; that Λ_ψ is the completed L-function of ψ, and its zeros the nontrivial zeros of L(s, ψ), is classical, so that classically the right side says every nontrivial zero of L(s, ψ) is on the line |
+    (ii) SAME -- names L(s, ψ), completed L-function ; "classical" in the same sentence True
+    (iii) SAME -- the criterion stated with "exactly when"
+  RESTS ON ROW E18 (the edition`s table :178) -- Claim: Λ_ψ, half the difference of the completed functions of Q0 and of 2x² + xy + 3y², the poles cancelling, is entire and satisfies Λ_ψ(1 − s) = Λ_ψ(s); for Re s > 1 the function (2π/√23)^s Γ(s)^(−1) Λ_ψ(s) is the sum of Σ a(n) n^(−s), with a(n) half the difference of the two forms' representation numbers
+    Grade: DERIVES for the function as the kernel defines it from the two forms; that it is the completed L-function of ψ is not stated in Lean
+  RESTS ON ROW E19 (the edition`s table :179) -- Claim: The explicit formula at Λ_ψ, with no pole term: for every even, twice continuously differentiable k of compact support, the sum of the transform of k over the zeros of Λ_ψ, each with its order and none set aside, is minus the prime term whose weights are the coefficients of the logarithmic derivative of the sequence a, plus the archimedean term of Q0
+    Grade: DERIVES at each edge 3/2 + n of the sequence, a real E > 1 at which the tail Σ \|a(m)\| m^(−E) over m ≥ 2 is below a(1) = 1; an edge of that form exists, by the third declaration, and the sum over the zeros is the same at every edge
+  RESTS ON ROW E20 (the edition`s table :180) -- Claim: The criterion at Λ_ψ: the arithmetic side of that formula is at least 0 at every test function of classK exactly when every zero of Λ_ψ has real part 1/2. Beside it, for every test function of the class, the arithmetic side at the field less the one at Λ_ψ is the pole term, minus the field's prime term, plus the prime term at Λ_ψ
+    Grade: DERIVES
+  (i) SAME -- rows E18 to E20 set beside their statements: E18 the definition, differentiability, functional equation and series (Re s > 1); E19 the explicit formula at each edge 3/2 + n with the edge`s existence (psi_exists_edge_nat) and the carrier the zeros (psiConfig_mem_iff); E20 psi_criterion with no binder and field23_psi_sides; each Grade DERIVES, E18`s saying the identification is not stated in Lean
+  READINGS: (i) SAME ; (ii) SAME ; (iii) SAME
+
+## WS-T8 | day1/Which_Structure_Confines_v3_1_13.md :192 | STATES NO COMPILED THING (what is classical): (i) ALONE
+  :192 ROW: | Λ_ψ, half the difference of the completed functions of the two forms of discriminant −23, is the completed L-function of the class character ψ, and its zeros are the nontrivial zeros of L(s, ψ) | classical, from L(s, ψ) = (Z_Q0 − Z_Q1)/2 with the forms' completed functions; cited and not stated in Lean, and the hypothesis of no compiled statement; the identities at this field are stated, with what was read of their sources, in *Invariance Barriers in Analytic Number Theory*, §5 |
+    (ii) SAME -- names L(s, ψ), completed L-function ; "classical" in the same sentence True
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :193 ROW: | The class zeta functions keep the Ramanujan size bound; the shifted product drops it | a written derivation |
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  RESTS ON ROW E18 (the edition`s table :178) -- Claim: Λ_ψ, half the difference of the completed functions of Q0 and of 2x² + xy + 3y², the poles cancelling, is entire and satisfies Λ_ψ(1 − s) = Λ_ψ(s); for Re s > 1 the function (2π/√23)^s Γ(s)^(−1) Λ_ψ(s) is the sum of Σ a(n) n^(−s), with a(n) half the difference of the two forms' representation numbers
+    Grade: DERIVES for the function as the kernel defines it from the two forms; that it is the completed L-function of ψ is not stated in Lean
+  (i) SAME -- the identification set among the statements with no Lean statement, cited as classical and the hypothesis of no compiled statement, as E18`s Grade cell has it
+  READINGS COUNTED: (i) alone ; the needles (ii) SAME, (iii) SAME printed and not counted
+
+## WS-T9 | day1/Which_Structure_Confines_v3_1_13.md :207 | STATES NO COMPILED THING (reach): (i) ALONE
+  :207 ROW: | Rows E16 and E17 | The field of Q0. E16 is an identity between two arithmetic sides the kernel holds; it makes the comparison of the section The figure one in which the prime weights alone differ, and it decides no inequality at either function. E17 is a finite statement about two counts at six indices. Neither locates a zero. |
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :208 ROW: | Rows E18 to E20 | One function, Λ_ψ, classically the completed L-function of ψ. Row E20 is at Λ_ψ what row E8 is at ζ: it carries the question of where the zeros lie to one inequality, here with no pole term and prime weights of both signs. Beside rows E7 and E15 it puts the criterion at two functions of one field with one archimedean term. Neither side of E20 is asserted, and the identification with L(s, ψ) is classical. |
+    (ii) SAME -- names L(s, ψ), completed L-function ; "classical" in the same sentence True
+    (iii) DIFFERS -- the words "Neither side of E20 is asserted" outside the Status cell
+  RESTS ON ROW E18 (the edition`s table :178) -- Claim: Λ_ψ, half the difference of the completed functions of Q0 and of 2x² + xy + 3y², the poles cancelling, is entire and satisfies Λ_ψ(1 − s) = Λ_ψ(s); for Re s > 1 the function (2π/√23)^s Γ(s)^(−1) Λ_ψ(s) is the sum of Σ a(n) n^(−s), with a(n) half the difference of the two forms' representation numbers
+    Grade: DERIVES for the function as the kernel defines it from the two forms; that it is the completed L-function of ψ is not stated in Lean
+  RESTS ON ROW E20 (the edition`s table :180) -- Claim: The criterion at Λ_ψ: the arithmetic side of that formula is at least 0 at every test function of classK exactly when every zero of Λ_ψ has real part 1/2. Beside it, for every test function of the class, the arithmetic side at the field less the one at Λ_ψ is the pole term, minus the field's prime term, plus the prime term at Λ_ψ
+    Grade: DERIVES
+  (i) SAME -- the reach of E18 to E20 given no wider than E20 (one function, the question carried to one inequality, no pole term, weights of both signs); the identification classical
+  READINGS COUNTED: (i) alone ; the needles (ii) SAME, (iii) DIFFERS printed and not counted
+
+## WS-T10 | day1/Which_Structure_Confines_v3_1_13.md :252 | STATES NO COMPILED THING (glossary): (i) ALONE
+  :252 ROW: | S | the Selberg class, in the section Extensions; the non-principal prime sum, in the section The mechanism |
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :253 ROW: | K, ζ_K | K is the field ℚ(√−23), of class number 3. ζ_K is its Dedekind zeta function, ζ(s)L(s, χ) with χ the quadratic character modulo 23; it is half the sum of the zeta functions of the three reduced forms of discriminant −23 |
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :254 ROW: | ψ, L(s, ψ) | ψ is a character of order 3 of the class group of K, and L(s, ψ) its L-function, a product over the prime ideals of K. ψ and its conjugate give one L-function, (Z_Q0 − Z_Q1)/2. χ is a character of integers modulo 23; ψ is a character of ideal classes |
+    (ii) VACUOUS -- names L(s, ψ), nothing compiled beside it
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :255 ROW: | Λ_ψ | half the difference of the completed functions of Q0 and of 2x² + xy + 3y²: entire, with Λ_ψ(1 − s) = Λ_ψ(s); the kernel's `psiLam`. Classically the completed L-function of ψ |
+    (ii) SAME -- names completed L-function ; "classical" in the same sentence True
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :256 ROW: | Λ(n) | the von Mangoldt function: log p at a power of a prime p, and 0 elsewhere; the prime weights of ζ. It shares a letter with Λ_ψ and nothing else |
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :257 ROW: | θ, θ_Q | the Jacobi theta function and the theta function of the form Q; the completed function is the Mellin transform of each |
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :258 ROW: | λ² | names the window [1/λ, λ] of the Weil form, in the section The figure; no relation to Λ(n) or to Λ_ψ |
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  RESTS ON ROW E18 (the edition`s table :178) -- Claim: Λ_ψ, half the difference of the completed functions of Q0 and of 2x² + xy + 3y², the poles cancelling, is entire and satisfies Λ_ψ(1 − s) = Λ_ψ(s); for Re s > 1 the function (2π/√23)^s Γ(s)^(−1) Λ_ψ(s) is the sum of Σ a(n) n^(−s), with a(n) half the difference of the two forms' representation numbers
+    Grade: DERIVES for the function as the kernel defines it from the two forms; that it is the completed L-function of ψ is not stated in Lean
+  (i) SAME -- the glossary: Λ_ψ as E18 defines it, the kernel`s psiLam, classically the completed L-function of ψ; K, ζ_K, ψ, Λ(n), θ and λ² each with its use in this paper; ψ and its conjugate giving one L-function (Z_Q0 − Z_Q1)/2 is the classical identity WS-T8`s row cites
+  READINGS COUNTED: (i) alone ; the needles (ii) SAME, (iii) SAME printed and not counted
+
+## AL-T1 | phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_9.md :11 | STATES NO COMPILED THING (tag): (i) ALONE
+  :11 BODY: "The Alpöge archive" always means the development released in November 2026, and a statement of it is called the Alpöge archive's. "SIDE-explicit-formula" is the Lean repository of this laboratory in which the criterion and its control are compiled, at its tag v0.61, with the statements at the field of the control that v0.62 adds (T33, T34) and the criterion at the class character's function that v0.63 adds (T35 to T37); "compiled" with no owner named always means compiled there.
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  RESTS ON ROW T35 (the edition`s table :307) -- Claim: Λ_ψ, half the difference of the completed functions of the control's form and of 2x² + xy + 3y², the poles cancelling, is entire and satisfies Λ_ψ(1 − s) = Λ_ψ(s); for Re s > 1 the function (2π/√23)^s Γ(s)^(−1) Λ_ψ(s) is the sum of Σ a(n) n^(−s), with a(n) half the difference of the two forms' representation numbers
+    Grade: DERIVES for the function as the kernel defines it from the two forms; that it is the completed L-function of ψ is not stated in Lean
+  RESTS ON ROW T37 (the edition`s table :309) -- Claim: The criterion at Λ_ψ: the arithmetic side of that formula is at least 0 at every test function of classK exactly when every zero of Λ_ψ has real part 1/2. Beside it, for every test function of the class, the arithmetic side at the field less the one at Λ_ψ is the pole term, minus the field's prime term, plus the prime term at Λ_ψ
+    Grade: DERIVES
+  (i) SAME -- the tags of the paper`s rows: T33, T34 at v0.62 and T35 to T37 at v0.63, as the re-pin bank reads them
+  READINGS COUNTED: (i) alone ; the needles (ii) SAME, (iii) SAME printed and not counted
+
+## AL-T2 | phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_9.md :40
+  :40 BODY: Classically its coefficients are half the difference of the representation numbers of the control's form and of 2x² + xy + 3y²; that sequence is compiled at six indices, with the coefficients of its logarithmic derivative, which take both signs (T34).
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :40 BODY: The criterion is compiled at this function.
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :40 BODY: With Λ_ψ half the difference of the completed functions of the control's form and of 2x² + xy + 3y², entire, with Λ_ψ(1 − s) = Λ_ψ(s) and classically the completed L-function of ψ (T35), the explicit formula has no pole term (T36), and Weil positivity on classK on its arithmetic side holds exactly when every zero of Λ_ψ has real part 1/2, in both directions and with no hypothesis (T37).
+    (ii) SAME -- names completed L-function ; "classical" in the same sentence True
+    (iii) SAME -- the criterion stated with "exactly when"
+  :40 BODY: Here the two bodies of work part: the archive's final statement does not reach this function, and the criterion carries the whole question of where its zeros lie to one named inequality.
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  RESTS ON ROW T35 (the edition`s table :307) -- Claim: Λ_ψ, half the difference of the completed functions of the control's form and of 2x² + xy + 3y², the poles cancelling, is entire and satisfies Λ_ψ(1 − s) = Λ_ψ(s); for Re s > 1 the function (2π/√23)^s Γ(s)^(−1) Λ_ψ(s) is the sum of Σ a(n) n^(−s), with a(n) half the difference of the two forms' representation numbers
+    Grade: DERIVES for the function as the kernel defines it from the two forms; that it is the completed L-function of ψ is not stated in Lean
+  RESTS ON ROW T36 (the edition`s table :308) -- Claim: The explicit formula at Λ_ψ, with no pole term: for every even, twice continuously differentiable k of compact support, the sum of the transform of k over the zeros of Λ_ψ, each with its order and none set aside, is minus the prime term whose weights are the coefficients of the logarithmic derivative of the sequence a, plus the archimedean term of the control's form
+    Grade: DERIVES at each edge 3/2 + n of the sequence, a real E > 1 at which the tail Σ \|a(m)\| m^(−E) over m ≥ 2 is below a(1) = 1; an edge of that form exists, by the third declaration, and the sum over the zeros is the same at every edge
+  RESTS ON ROW T37 (the edition`s table :309) -- Claim: The criterion at Λ_ψ: the arithmetic side of that formula is at least 0 at every test function of classK exactly when every zero of Λ_ψ has real part 1/2. Beside it, for every test function of the class, the arithmetic side at the field less the one at Λ_ψ is the pole term, minus the field's prime term, plus the prime term at Λ_ψ
+    Grade: DERIVES
+  (i) SAME -- the sequence compiled at six indices with its logarithmic derivative`s coefficients of both signs (T34); Λ_ψ`s definition and functional equation (T35), the explicit formula with no pole term (T36), the criterion exactly when, in both directions, no hypothesis (T37), each no more than its row; the identification classical in its sentence; that the archive`s final statement does not reach this function is the ruling`s (4)(c) sentence, no compiled claim
+  READINGS: (i) SAME ; (ii) SAME ; (iii) SAME
+
+## AL-T3 | phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_9.md :253
+  :253 BODY: The criterion is compiled at ζ and at Dirichlet characters and detects at the control; as an equivalence it is compiled also at the Epstein zeta function of each binary form that represents 1 (T32), and at the cubic character of the control's field, for the entire function that classically is the completed L(s, ψ) (T37); it is compiled at the L-function of no other nontrivial character of a class group.
+    (ii) SAME -- names L(s, ψ) ; "classical" in the same sentence True
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  RESTS ON ROW T37 (the edition`s table :309) -- Claim: The criterion at Λ_ψ: the arithmetic side of that formula is at least 0 at every test function of classK exactly when every zero of Λ_ψ has real part 1/2. Beside it, for every test function of the class, the arithmetic side at the field less the one at Λ_ψ is the pole term, minus the field's prime term, plus the prime term at Λ_ψ
+    Grade: DERIVES
+  (i) SAME -- the criterion as an equivalence at the forms that represent 1 (T32) and at the function that classically is the completed L(s, ψ) (T37); at no other nontrivial class group character, which no row of the paper and no statement of the bank gives
+  READINGS: (i) SAME ; (ii) SAME ; (iii) SAME
+
+## AL-T4 | phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_9.md :268 | STATES NO COMPILED THING (tag): (i) ALONE
+  :268 BODY: Rows T33 and T34 are at v0.62, which adds three Lean files to v0.61 and alters no file that another row names; their statements were read at v0.62 on 17 December 2026, and the print of the build at v0.62 holds a line for each of their names, on propext, Classical.choice and Quot.sound.
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :268 BODY: Rows T35 to T37 are at v0.63, which adds fourteen Lean files to v0.62 and alters no Lean file that another row names; their statements were read at v0.63 on 18 December 2026, and the print of the build at v0.63, a build of the kernel from its source in one run, holds a line for each of their names on the same three.
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :268 BODY: The statements of T1 to T26 were read at SIDE-explicit-formula v0.47 and those of T27 to T29 at v0.49; rows T30 and T31 were added on 9 December 2026 and their statements read at v0.49 and at SIDE-lv-conservation v0.17.0, as T26's was.
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  RESTS ON ROW T35 (the edition`s table :307) -- Claim: Λ_ψ, half the difference of the completed functions of the control's form and of 2x² + xy + 3y², the poles cancelling, is entire and satisfies Λ_ψ(1 − s) = Λ_ψ(s); for Re s > 1 the function (2π/√23)^s Γ(s)^(−1) Λ_ψ(s) is the sum of Σ a(n) n^(−s), with a(n) half the difference of the two forms' representation numbers
+    Grade: DERIVES for the function as the kernel defines it from the two forms; that it is the completed L-function of ψ is not stated in Lean
+  RESTS ON ROW T37 (the edition`s table :309) -- Claim: The criterion at Λ_ψ: the arithmetic side of that formula is at least 0 at every test function of classK exactly when every zero of Λ_ψ has real part 1/2. Beside it, for every test function of the class, the arithmetic side at the field less the one at Λ_ψ is the pole term, minus the field's prime term, plus the prime term at Λ_ψ
+    Grade: DERIVES
+  (i) SAME -- the tag: fourteen Lean files added to v0.62, none another row names altered (data/b832_files_differ.txt); the statements read at v0.63 on 18 December 2026 (data/b832_statements_tagged.txt); the run`s axioms print holds each name within propext, Classical.choice and Quot.sound (data/b832_axiom_prints.txt)
+  READINGS COUNTED: (i) alone ; the needles (ii) SAME, (iii) SAME printed and not counted
+
+## AL-T5 | phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_9.md :306
+  :306 ROW: | T34 | Half the difference of the representation numbers of x² + xy + 6y² and of 2x² + xy + 3y² is 1, −1, −1, 0, 1, 1 at n = 1, 2, 3, 4, 6, 8; the coefficients of its logarithmic derivative are −log 2, −log 3, −log 2, 2 log 2 at 2, 3, 4, 8, and 0 at 6; it is multiplicative at the pair 2, 3, where the control's sequence is not | `Schema.Field23.psiA_values`; `Schema.Field23.lc_psiA_values`; `Schema.Field23.lc_psiA_both_signs`; `Schema.Field23.psiA_mul_where_control_not` | SIDE-explicit-formula v0.62 | Schema/Field23/ClassChar.lean :159, :198, :203, :221 | DERIVES as statements about the sequence at the indices named; the sequence is not identified with the coefficients of L(s, ψ) in Lean | derived; that the sequence is L(s, ψ)'s, and so multiplicative at every coprime pair, is classical |
+    (ii) SAME -- names L(s, ψ) ; "classical" in the same sentence True
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :307 ROW: | T35 | Λ_ψ, half the difference of the completed functions of the control's form and of 2x² + xy + 3y², the poles cancelling, is entire and satisfies Λ_ψ(1 − s) = Λ_ψ(s); for Re s > 1 the function (2π/√23)^s Γ(s)^(−1) Λ_ψ(s) is the sum of Σ a(n) n^(−s), with a(n) half the difference of the two forms' representation numbers | `Schema.Field23.psiLam`; `Schema.Field23.psiFn`; `Schema.Field23.psiLam_differentiable`; `Schema.Field23.psiLam_one_sub`; `Schema.Field23.psiFn_LSeries` | SIDE-explicit-formula v0.63 | Schema/Field23/Psi/Completed.lean :43, :48, :66, :89, :139 | DERIVES for the function as the kernel defines it from the two forms; that it is the completed L-function of ψ is not stated in Lean | derived; that Λ_ψ is the completed L-function of ψ, and its zeros the nontrivial zeros of L(s, ψ), is classical |
+    (ii) SAME -- names L(s, ψ), completed L-function ; "classical" in the same sentence True
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :308 ROW: | T36 | The explicit formula at Λ_ψ, with no pole term: for every even, twice continuously differentiable k of compact support, the sum of the transform of k over the zeros of Λ_ψ, each with its order and none set aside, is minus the prime term whose weights are the coefficients of the logarithmic derivative of the sequence a, plus the archimedean term of the control's form | `Schema.Field23.psi_explicitFormula`; `Schema.Field23.psiConfig_mem_iff`; `Schema.Field23.psi_exists_edge_nat` | SIDE-explicit-formula v0.63 | Schema/Field23/Psi/Formula.lean :60; Schema/Field23/Psi/Config.lean :150; Schema/Field23/Psi/Edge.lean :125 | DERIVES at each edge 3/2 + n of the sequence, a real E > 1 at which the tail Σ \|a(m)\| m^(−E) over m ≥ 2 is below a(1) = 1; an edge of that form exists, by the third declaration, and the sum over the zeros is the same at every edge | derived; an identity between a sum over the zeros and an arithmetic side |
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :309 ROW: | T37 | The criterion at Λ_ψ: the arithmetic side of that formula is at least 0 at every test function of classK exactly when every zero of Λ_ψ has real part 1/2. Beside it, for every test function of the class, the arithmetic side at the field less the one at Λ_ψ is the pole term, minus the field's prime term, plus the prime term at Λ_ψ | `Schema.Field23.psi_criterion`; `Schema.Field23.field23_psi_sides` | SIDE-explicit-formula v0.63 | Schema/Field23/Psi/Criterion.lean :42, :56 | DERIVES | derived, with no hypothesis; it is the equivalence in both directions, and neither side is asserted; that Λ_ψ is the completed L-function of ψ, and its zeros the nontrivial zeros of L(s, ψ), is classical, so that classically the right side says every nontrivial zero of L(s, ψ) is on the line |
+    (ii) SAME -- names L(s, ψ), completed L-function ; "classical" in the same sentence True
+    (iii) SAME -- the criterion stated with "exactly when"
+  RESTS ON ROW T35 (the edition`s table :307) -- Claim: Λ_ψ, half the difference of the completed functions of the control's form and of 2x² + xy + 3y², the poles cancelling, is entire and satisfies Λ_ψ(1 − s) = Λ_ψ(s); for Re s > 1 the function (2π/√23)^s Γ(s)^(−1) Λ_ψ(s) is the sum of Σ a(n) n^(−s), with a(n) half the difference of the two forms' representation numbers
+    Grade: DERIVES for the function as the kernel defines it from the two forms; that it is the completed L-function of ψ is not stated in Lean
+  RESTS ON ROW T36 (the edition`s table :308) -- Claim: The explicit formula at Λ_ψ, with no pole term: for every even, twice continuously differentiable k of compact support, the sum of the transform of k over the zeros of Λ_ψ, each with its order and none set aside, is minus the prime term whose weights are the coefficients of the logarithmic derivative of the sequence a, plus the archimedean term of the control's form
+    Grade: DERIVES at each edge 3/2 + n of the sequence, a real E > 1 at which the tail Σ \|a(m)\| m^(−E) over m ≥ 2 is below a(1) = 1; an edge of that form exists, by the third declaration, and the sum over the zeros is the same at every edge
+  RESTS ON ROW T37 (the edition`s table :309) -- Claim: The criterion at Λ_ψ: the arithmetic side of that formula is at least 0 at every test function of classK exactly when every zero of Λ_ψ has real part 1/2. Beside it, for every test function of the class, the arithmetic side at the field less the one at Λ_ψ is the pole term, minus the field's prime term, plus the prime term at Λ_ψ
+    Grade: DERIVES
+  (i) SAME -- rows T35 to T37 with the same claims, grades and statements as E18 to E20, the declarations by their short names
+  READINGS: (i) SAME ; (ii) SAME ; (iii) SAME
+
+## AL-T6 | phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_9.md :337 | STATES NO COMPILED THING (what is classical): (i) ALONE
+  :337 ROW: | Λ_ψ, half the difference of the completed functions of the two forms of discriminant −23, is the completed L-function of the class character ψ, and its zeros are the nontrivial zeros of L(s, ψ) (Section 1) | classical, from L(s, ψ) being half the difference of the zeta functions of the two forms, each with its completed function; cited and not stated in Lean, and the hypothesis of no compiled statement; the identities at this field are stated, with what was read of their sources, in *Invariance Barriers in Analytic Number Theory*, §5 |
+    (ii) SAME -- names L(s, ψ), completed L-function ; "classical" in the same sentence True
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :338 ROW: | Each coefficient of the logarithmic derivative of L(s, ψ) is at most Λ(n)(1 + χ(n)) in absolute value (Section 5) | classical, from the product over the prime ideals: at a power pᵏ of a prime that splits the coefficient is log p times the sum of the k-th powers of two cube roots of unity, at most 2 log p; at an inert or ramified prime it equals the field's |
+    (ii) VACUOUS -- names L(s, ψ), nothing compiled beside it
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  RESTS ON ROW T35 (the edition`s table :307) -- Claim: Λ_ψ, half the difference of the completed functions of the control's form and of 2x² + xy + 3y², the poles cancelling, is entire and satisfies Λ_ψ(1 − s) = Λ_ψ(s); for Re s > 1 the function (2π/√23)^s Γ(s)^(−1) Λ_ψ(s) is the sum of Σ a(n) n^(−s), with a(n) half the difference of the two forms' representation numbers
+    Grade: DERIVES for the function as the kernel defines it from the two forms; that it is the completed L-function of ψ is not stated in Lean
+  (i) SAME -- the identification set among the statements with no Lean statement, classical, the hypothesis of no compiled statement, as T35`s Grade cell has it
+  READINGS COUNTED: (i) alone ; the needles (ii) SAME, (iii) SAME printed and not counted
+
+## AL-T7 | phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_9.md :351 | STATES NO COMPILED THING (reach): (i) ALONE
+  :351 BODY: - **Section 1** on the class character's function reaches one function of degree two, in both directions and with no hypothesis.
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :351 BODY: Neither side is asserted, and that the function is the completed L(s, ψ) is classical.
+    (ii) VACUOUS -- names L(s, ψ), nothing compiled beside it
+    (iii) DIFFERS -- the words "Neither side is asserted" in the body sentence
+  :352 BODY: - **Section 2** reaches ζ and Dirichlet characters, on its premises.
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  (i) SAME -- the reach of Section 1 given no wider than T37: one function of degree two, both directions, no hypothesis; the identification classical
+  READINGS COUNTED: (i) alone ; the needles (ii) SAME, (iii) DIFFERS printed and not counted
+
+## AL-T10 | phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_9.md :131
+  :131 BODY: Of the three functions at the field, the sign sets ζ_K apart from the other two, multiplicativity sets the control apart from the other two, and the zero off the line is the control's. The criterion is compiled at the control and at the class character's function, on arithmetic sides that differ in the pole term and the prime term alone (T33 with T37).
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :131 BODY: At the control its inequality fails (T4).
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :131 BODY: At the class character's function the weights have both signs (T34), so an argument that starts from one sign of the prime side, as the archive's last step does, does not begin there; the criterion states the question there all the same (T37).
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  RESTS ON ROW T37 (the edition`s table :309) -- Claim: The criterion at Λ_ψ: the arithmetic side of that formula is at least 0 at every test function of classK exactly when every zero of Λ_ψ has real part 1/2. Beside it, for every test function of the class, the arithmetic side at the field less the one at Λ_ψ is the pole term, minus the field's prime term, plus the prime term at Λ_ψ
+    Grade: DERIVES
+  (i) SAME -- the criterion compiled at the control (T32 at the form that represents 1) and at Λ_ψ (T37), the sides differing in the pole and prime terms alone (T33 with T37); the failure at the control (T4); the weights of both signs (T34); that a one-sign argument does not begin at Λ_ψ is the ruling`s (4)(c) sentence and follows from T34
+  READINGS: (i) SAME ; (ii) SAME ; (iii) SAME
+
+## AL-T8 | phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_9.md :389 | STATES NO COMPILED THING (tag): (i) ALONE
+  :389 BODY: SIDE-explicit-formula at tag v0.61, commit `9644ae0`, for rows T33 and T34 at tag v0.62, commit `ec8ac85`, and for rows T35 to T37 at tag v0.63, commit `4a5ce55`.
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  RESTS ON ROW T35 (the edition`s table :307) -- Claim: Λ_ψ, half the difference of the completed functions of the control's form and of 2x² + xy + 3y², the poles cancelling, is entire and satisfies Λ_ψ(1 − s) = Λ_ψ(s); for Re s > 1 the function (2π/√23)^s Γ(s)^(−1) Λ_ψ(s) is the sum of Σ a(n) n^(−s), with a(n) half the difference of the two forms' representation numbers
+    Grade: DERIVES for the function as the kernel defines it from the two forms; that it is the completed L-function of ψ is not stated in Lean
+  RESTS ON ROW T37 (the edition`s table :309) -- Claim: The criterion at Λ_ψ: the arithmetic side of that formula is at least 0 at every test function of classK exactly when every zero of Λ_ψ has real part 1/2. Beside it, for every test function of the class, the arithmetic side at the field less the one at Λ_ψ is the pole term, minus the field's prime term, plus the prime term at Λ_ψ
+    Grade: DERIVES
+  (i) SAME -- the pins: T33, T34 at v0.62 (ec8ac85) and T35 to T37 at v0.63 (4a5ce55)
+  READINGS COUNTED: (i) alone ; the needles (ii) SAME, (iii) SAME printed and not counted
+
+## AL-T9 | phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_9.md :403 | STATES NO COMPILED THING (glossary): (i) ALONE
+  :403 BODY: In Section 4, by the Alpöge archive's usage, a stretch of the real line on which its bound is asked.
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :404 BODY: - **ζ_K, χ.** ζ_K is the Dedekind zeta function of K = ℚ(√−23), ζ(s)L(s, χ) with χ the quadratic character modulo 23; it is half the sum of the zeta functions of the three reduced forms of discriminant −23.
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :405 BODY: - **ψ, L(s, ψ).** ψ is a character of order 3 of the class group of K, and L(s, ψ) its L-function, a product over the prime ideals of K; ψ and its conjugate give one L-function, half the difference of the zeta functions of the control's form and of 2x² + xy + 3y². χ is a character of integers modulo 23; ψ is a character of ideal classes.
+    (ii) VACUOUS -- names L(s, ψ), nothing compiled beside it
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :406 BODY: - **Λ, in three uses.** Λ(n) is the von Mangoldt function, log p at a power of a prime p and 0 elsewhere, the prime weights of ζ.
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :406 BODY: Λ_ψ is half the difference of the completed functions of the same two forms: entire, with Λ_ψ(1 − s) = Λ_ψ(s), the kernel's `psiLam`, classically the completed L-function of ψ.
+    (ii) SAME -- names completed L-function ; "classical" in the same sentence True
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :406 BODY: In Section 8, Λ alone is de Bruijn's constant.
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :406 BODY: The three share a letter and nothing else.
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :407 BODY: - **λ.** In Section 7, λ names the window [1/λ, λ] of Andrews, Connes and La Gatta, and λ² the window in this paper's variable.
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :407 BODY: In Section 8, λ is the parameter of a family A + λB.
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :408 BODY: - **θ.** In Section 4, the exponent of the Alpöge archive's bound.
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :408 BODY: In row T30, the theta function of the control's form.
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  RESTS ON ROW T35 (the edition`s table :307) -- Claim: Λ_ψ, half the difference of the completed functions of the control's form and of 2x² + xy + 3y², the poles cancelling, is entire and satisfies Λ_ψ(1 − s) = Λ_ψ(s); for Re s > 1 the function (2π/√23)^s Γ(s)^(−1) Λ_ψ(s) is the sum of Σ a(n) n^(−s), with a(n) half the difference of the two forms' representation numbers
+    Grade: DERIVES for the function as the kernel defines it from the two forms; that it is the completed L-function of ψ is not stated in Lean
+  (i) SAME -- the glossary: Λ in three uses (Λ(n), Λ_ψ as T35 defines it, de Bruijn`s constant), λ and θ each with its section; ζ_K, χ and ψ as classically defined; the identification of Λ_ψ classical
+  READINGS COUNTED: (i) alone ; the needles (ii) SAME, (iii) SAME printed and not counted
+
+## PS-T1 | day1/A_Place_to_Stand_v7_19.md :970
+  :970 BODY: The identities joining the three functions are classical and are not stated in Lean.
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :970 BODY: At the second of the three the criterion is compiled.
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :970 BODY: Let Λ_ψ be half the difference of the completed functions of the control's form and of 2x² + xy + 3y²: it is entire, Λ_ψ(1 − s) = Λ_ψ(s), and classically it is the completed L-function of ψ.
+    (ii) VACUOUS -- names completed L-function, nothing compiled beside it
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :970 BODY: Weil's inequality on its arithmetic side, which has no pole term, the prime term of the class character's sequence and the control's archimedean term, holds on classK exactly when every zero of Λ_ψ has real part 1/2, in both directions and with no hypothesis (`psi_criterion`).
+    (ii) VACUOUS
+    (iii) SAME -- the criterion stated with "exactly when"
+  :970 BODY: So the removal test at this field has the criterion on both sides of it: at the control, where the product is absent, the inequality fails; at the function that classically has the product, it is the one statement to which the question of where the zeros lie is carried.
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  RESTS ON ROW K16 (the edition`s table :1900) -- Claim: Λ_ψ, half the difference of the completed functions of the control's form and of 2x² + xy + 3y², the poles cancelling, is entire and satisfies Λ_ψ(1 − s) = Λ_ψ(s); for Re s > 1 the function (2π/√23)^s Γ(s)^(−1) Λ_ψ(s) is the sum of Σ a(n) n^(−s), with a(n) half the difference of the two forms' representation numbers
+    Grade: DERIVES for the function as the kernel defines it from the two forms; that it is the completed L-function of ψ is not stated in Lean
+  RESTS ON ROW K18 (the edition`s table :1902) -- Claim: The criterion at Λ_ψ: the arithmetic side of that formula is at least 0 at every test function of the class exactly when every zero of Λ_ψ has real part 1/2. Beside it, for every test function of the class, the arithmetic side at the field less the one at Λ_ψ is the pole term, minus the field's prime term, plus the prime term at Λ_ψ
+    Grade: DERIVES
+  (i) SAME -- Λ_ψ as K16 defines it, classically the completed L-function of ψ; the criterion exactly when, in both directions, no hypothesis, its side with no pole term (K17, K18, psi_criterion); the removal test sentence gives nothing compiled beyond K9 (the failure at the control) and K18
+  READINGS: (i) SAME ; (ii) SAME ; (iii) SAME
+
+## PS-T2 | day1/A_Place_to_Stand_v7_19.md :1149
+  :1149 BODY: Such extensions are not claimed in this monograph.
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :1149 BODY: What is compiled beyond the Dirichlet characters is the criterion alone: at the Epstein zeta function of each binary form that represents 1, and at one function that classically is a Hecke L-function, the completed L-function of the class character of order 3 of ℚ(√−23) (§17.4).
+    (ii) SAME -- names Hecke L-function, completed L-function ; "classical" in the same sentence True
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :1149 BODY: The classes' conditions are not read at either.
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  (i) SAME -- read in its paragraph: at the Dirichlet characters the criterion, its factorization and the classes` conditions are compiled; beyond them the criterion alone (K13 at the forms that represent 1, K18 at Λ_ψ), the classes` conditions read at neither; Λ_ψ classically a Hecke L-function
+  READINGS: (i) SAME ; (ii) SAME ; (iii) SAME
+
+## PS-T3 | day1/A_Place_to_Stand_v7_19.md :1415
+  :1415 BODY: It compiles, at six indices, half the difference of the representation numbers of the control's form and of 2x² + xy + 3y², which classically is the coefficient sequence of the class character's L-function (`psiA_values`): the sequence is multiplicative at the pair 2, 3 (`psiA_mul_where_control_not`), and the coefficients of its logarithmic derivative take both signs (`lc_psiA_both_signs`).
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :1415 BODY: For the function of that sequence, half the difference of the two forms' completed functions and classically the completed L-function of the class character, the kernel compiles the functional equation (`psiLam_one_sub`), the explicit formula with no pole term (`psi_explicitFormula`) and the criterion in both directions, with no hypothesis: Weil's inequality on that arithmetic side holds on classK exactly when every zero of the function has real part 1/2 (`psi_criterion`).
+    (ii) SAME -- names completed L-function ; "classical" in the same sentence True
+    (iii) SAME -- the criterion stated with "in both directions"
+  RESTS ON ROW K16 (the edition`s table :1900) -- Claim: Λ_ψ, half the difference of the completed functions of the control's form and of 2x² + xy + 3y², the poles cancelling, is entire and satisfies Λ_ψ(1 − s) = Λ_ψ(s); for Re s > 1 the function (2π/√23)^s Γ(s)^(−1) Λ_ψ(s) is the sum of Σ a(n) n^(−s), with a(n) half the difference of the two forms' representation numbers
+    Grade: DERIVES for the function as the kernel defines it from the two forms; that it is the completed L-function of ψ is not stated in Lean
+  RESTS ON ROW K17 (the edition`s table :1901) -- Claim: The explicit formula at Λ_ψ, with no pole term: for every even, twice continuously differentiable k of compact support, the sum of the transform of k over the zeros of Λ_ψ, each with its order and none set aside, is minus the prime term whose weights are the coefficients of the logarithmic derivative of the sequence a, plus the archimedean term of the control's form
+    Grade: DERIVES at each edge 3/2 + n of the sequence, a real E > 1 at which the tail Σ \|a(m)\| m^(−E) over m ≥ 2 is below a(1) = 1; an edge of that form exists, by the third declaration, and the sum over the zeros is the same at every edge
+  RESTS ON ROW K18 (the edition`s table :1902) -- Claim: The criterion at Λ_ψ: the arithmetic side of that formula is at least 0 at every test function of the class exactly when every zero of Λ_ψ has real part 1/2. Beside it, for every test function of the class, the arithmetic side at the field less the one at Λ_ψ is the pole term, minus the field's prime term, plus the prime term at Λ_ψ
+    Grade: DERIVES
+  (i) SAME -- the sequence at six indices, multiplicative at 2, 3, its logarithmic derivative`s coefficients of both signs (K15); the functional equation, the explicit formula with no pole term and the criterion exactly when, in both directions, no hypothesis (K16 to K18), each by its declaration; the identifications classical in their sentences
+  READINGS: (i) SAME ; (ii) SAME ; (iii) SAME
+
+## PS-T4 | day1/A_Place_to_Stand_v7_19.md :1876 | STATES NO COMPILED THING (tag): (i) ALONE
+  :1876 BODY: Rows K14 and K15 cite SIDE-explicit-formula at v0.62, which adds three Lean files to v0.61 and alters no file another row names.
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :1876 BODY: Rows K16 to K18 cite it at v0.63, which adds fourteen Lean files to v0.62 and alters no Lean file another row names; v0.63 was cut on a build of the kernel from its source in one run, after each name of the three rows was read in the axioms that run prints.
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :1876 BODY: A grade says how the statement stands to the claim beside it: DERIVES, the statement proves the claim; INTERFACES, it proves the claim on a premise that is named; ENCODES-CONCLUSION, the conclusion is built into a definition; NOT THE CLAIM, the statement says something else.
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  RESTS ON ROW K16 (the edition`s table :1900) -- Claim: Λ_ψ, half the difference of the completed functions of the control's form and of 2x² + xy + 3y², the poles cancelling, is entire and satisfies Λ_ψ(1 − s) = Λ_ψ(s); for Re s > 1 the function (2π/√23)^s Γ(s)^(−1) Λ_ψ(s) is the sum of Σ a(n) n^(−s), with a(n) half the difference of the two forms' representation numbers
+    Grade: DERIVES for the function as the kernel defines it from the two forms; that it is the completed L-function of ψ is not stated in Lean
+  RESTS ON ROW K18 (the edition`s table :1902) -- Claim: The criterion at Λ_ψ: the arithmetic side of that formula is at least 0 at every test function of the class exactly when every zero of Λ_ψ has real part 1/2. Beside it, for every test function of the class, the arithmetic side at the field less the one at Λ_ψ is the pole term, minus the field's prime term, plus the prime term at Λ_ψ
+    Grade: DERIVES
+  (i) SAME -- the tag: fourteen Lean files added to v0.62, none another row names altered; v0.63 cut on a run from source after each name was read in its axioms print (data/b832_files_differ.txt, data/b832_axiom_prints.txt)
+  READINGS COUNTED: (i) alone ; the needles (ii) SAME, (iii) SAME printed and not counted
+
+## PS-T5 | day1/A_Place_to_Stand_v7_19.md :1899
+  :1899 ROW: | K15 | Half the difference of the representation numbers of x² + xy + 6y² and of 2x² + xy + 3y² is 1, −1, −1, 0, 1, 1 at n = 1, 2, 3, 4, 6, 8; the coefficients of its logarithmic derivative are −log 2, −log 3, −log 2, 2 log 2 at 2, 3, 4, 8, and 0 at 6; it is multiplicative at the pair 2, 3, where the control's sequence is not | `SIDEExplicitFormula.Schema.Field23.psiA_values`; `SIDEExplicitFormula.Schema.Field23.lc_psiA_values`; `SIDEExplicitFormula.Schema.Field23.lc_psiA_both_signs`; `SIDEExplicitFormula.Schema.Field23.psiA_mul_where_control_not` | SIDE-explicit-formula v0.62 | `SIDEExplicitFormula/Schema/Field23/ClassChar.lean` :159; :198; :203; :221 | DERIVES as statements about the sequence at the indices named; the sequence is not identified with the coefficients of L(s, ψ) in Lean | derived; that the sequence is L(s, ψ)'s, and so multiplicative at every coprime pair, is classical |
+    (ii) SAME -- names L(s, ψ) ; "classical" in the same sentence True
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :1900 ROW: | K16 | Λ_ψ, half the difference of the completed functions of the control's form and of 2x² + xy + 3y², the poles cancelling, is entire and satisfies Λ_ψ(1 − s) = Λ_ψ(s); for Re s > 1 the function (2π/√23)^s Γ(s)^(−1) Λ_ψ(s) is the sum of Σ a(n) n^(−s), with a(n) half the difference of the two forms' representation numbers | `SIDEExplicitFormula.Schema.Field23.psiLam`; `SIDEExplicitFormula.Schema.Field23.psiFn`; `SIDEExplicitFormula.Schema.Field23.psiLam_differentiable`; `SIDEExplicitFormula.Schema.Field23.psiLam_one_sub`; `SIDEExplicitFormula.Schema.Field23.psiFn_LSeries` | SIDE-explicit-formula v0.63 | `SIDEExplicitFormula/Schema/Field23/Psi/Completed.lean` :43; :48; :66; :89; :139 | DERIVES for the function as the kernel defines it from the two forms; that it is the completed L-function of ψ is not stated in Lean | derived; that Λ_ψ is the completed L-function of ψ, and its zeros the nontrivial zeros of L(s, ψ), is classical |
+    (ii) SAME -- names L(s, ψ), completed L-function ; "classical" in the same sentence True
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :1901 ROW: | K17 | The explicit formula at Λ_ψ, with no pole term: for every even, twice continuously differentiable k of compact support, the sum of the transform of k over the zeros of Λ_ψ, each with its order and none set aside, is minus the prime term whose weights are the coefficients of the logarithmic derivative of the sequence a, plus the archimedean term of the control's form | `SIDEExplicitFormula.Schema.Field23.psi_explicitFormula`; `SIDEExplicitFormula.Schema.Field23.psiConfig_mem_iff`; `SIDEExplicitFormula.Schema.Field23.psi_exists_edge_nat` | SIDE-explicit-formula v0.63 | `SIDEExplicitFormula/Schema/Field23/Psi/Formula.lean` :60; `SIDEExplicitFormula/Schema/Field23/Psi/Config.lean` :150; `SIDEExplicitFormula/Schema/Field23/Psi/Edge.lean` :125 | DERIVES at each edge 3/2 + n of the sequence, a real E > 1 at which the tail Σ \|a(m)\| m^(−E) over m ≥ 2 is below a(1) = 1; an edge of that form exists, by the third declaration, and the sum over the zeros is the same at every edge | derived; an identity between a sum over the zeros and an arithmetic side |
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :1902 ROW: | K18 | The criterion at Λ_ψ: the arithmetic side of that formula is at least 0 at every test function of the class exactly when every zero of Λ_ψ has real part 1/2. Beside it, for every test function of the class, the arithmetic side at the field less the one at Λ_ψ is the pole term, minus the field's prime term, plus the prime term at Λ_ψ | `SIDEExplicitFormula.Schema.Field23.psi_criterion`; `SIDEExplicitFormula.Schema.Field23.field23_psi_sides` | SIDE-explicit-formula v0.63 | `SIDEExplicitFormula/Schema/Field23/Psi/Criterion.lean` :42; :56 | DERIVES | derived, with no hypothesis; it is the equivalence in both directions, and neither side is asserted; that Λ_ψ is the completed L-function of ψ, and its zeros the nontrivial zeros of L(s, ψ), is classical, so that classically the right side says every nontrivial zero of L(s, ψ) is on the line |
+    (ii) SAME -- names L(s, ψ), completed L-function ; "classical" in the same sentence True
+    (iii) SAME -- the criterion stated with "exactly when"
+  RESTS ON ROW K16 (the edition`s table :1900) -- Claim: Λ_ψ, half the difference of the completed functions of the control's form and of 2x² + xy + 3y², the poles cancelling, is entire and satisfies Λ_ψ(1 − s) = Λ_ψ(s); for Re s > 1 the function (2π/√23)^s Γ(s)^(−1) Λ_ψ(s) is the sum of Σ a(n) n^(−s), with a(n) half the difference of the two forms' representation numbers
+    Grade: DERIVES for the function as the kernel defines it from the two forms; that it is the completed L-function of ψ is not stated in Lean
+  RESTS ON ROW K17 (the edition`s table :1901) -- Claim: The explicit formula at Λ_ψ, with no pole term: for every even, twice continuously differentiable k of compact support, the sum of the transform of k over the zeros of Λ_ψ, each with its order and none set aside, is minus the prime term whose weights are the coefficients of the logarithmic derivative of the sequence a, plus the archimedean term of the control's form
+    Grade: DERIVES at each edge 3/2 + n of the sequence, a real E > 1 at which the tail Σ \|a(m)\| m^(−E) over m ≥ 2 is below a(1) = 1; an edge of that form exists, by the third declaration, and the sum over the zeros is the same at every edge
+  RESTS ON ROW K18 (the edition`s table :1902) -- Claim: The criterion at Λ_ψ: the arithmetic side of that formula is at least 0 at every test function of the class exactly when every zero of Λ_ψ has real part 1/2. Beside it, for every test function of the class, the arithmetic side at the field less the one at Λ_ψ is the pole term, minus the field's prime term, plus the prime term at Λ_ψ
+    Grade: DERIVES
+  (i) SAME -- rows K16 to K18 with the same claims, grades and statements as E18 to E20 (K18 says "of the class" for classK, the paper`s own name)
+  READINGS: (i) SAME ; (ii) SAME ; (iii) SAME
+
+## PS-T6 | day1/A_Place_to_Stand_v7_19.md :2030 | STATES NO COMPILED THING (tag): (i) ALONE
+  :2030 ROW: | SIDE-explicit-formula | `v0.61`, `9644ae0`; rows K14 and K15 at `v0.62`, `ec8ac85`, which adds three Lean files and alters no file another row names; rows K16 to K18 at `v0.63`, `4a5ce55`, which adds fourteen Lean files and alters no Lean file another row names | Lean 4 v4.34.0-rc1 | `de5ce8a9a6` | none |
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  RESTS ON ROW K16 (the edition`s table :1900) -- Claim: Λ_ψ, half the difference of the completed functions of the control's form and of 2x² + xy + 3y², the poles cancelling, is entire and satisfies Λ_ψ(1 − s) = Λ_ψ(s); for Re s > 1 the function (2π/√23)^s Γ(s)^(−1) Λ_ψ(s) is the sum of Σ a(n) n^(−s), with a(n) half the difference of the two forms' representation numbers
+    Grade: DERIVES for the function as the kernel defines it from the two forms; that it is the completed L-function of ψ is not stated in Lean
+  RESTS ON ROW K18 (the edition`s table :1902) -- Claim: The criterion at Λ_ψ: the arithmetic side of that formula is at least 0 at every test function of the class exactly when every zero of Λ_ψ has real part 1/2. Beside it, for every test function of the class, the arithmetic side at the field less the one at Λ_ψ is the pole term, minus the field's prime term, plus the prime term at Λ_ψ
+    Grade: DERIVES
+  (i) SAME -- the pins: K14, K15 at v0.62 (ec8ac85), K16 to K18 at v0.63 (4a5ce55)
+  READINGS COUNTED: (i) alone ; the needles (ii) SAME, (iii) SAME printed and not counted
+
+## PS-T7 | day1/A_Place_to_Stand_v7_19.md :2122 | STATES NO COMPILED THING (glossary): (i) ALONE
+  :2122 BODY: **Class character's function, Λ_ψ** — At the field K = ℚ(√−23): ζ_K is the Dedekind zeta function, ζ(s)L(s, χ) with χ the quadratic character modulo 23; ψ is a character of order 3 of the class group of K, and L(s, ψ) its L-function, a product over the prime ideals of K.
+    (ii) VACUOUS -- names L(s, ψ), nothing compiled beside it
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :2122 BODY: Λ_ψ is half the difference of the completed functions of the control's form and of 2x² + xy + 3y²: entire, with Λ_ψ(1 − s) = Λ_ψ(s), the kernel's `psiLam`, and classically the completed L-function of ψ. χ is a character of integers modulo 23; ψ is a character of ideal classes (§17.4).
+    (ii) SAME -- names completed L-function ; "classical" in the same sentence True
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :2124 BODY: **Closure** — One of the five results of §18.3, each shutting one way the search of Chapter 15 could have fallen short.
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  RESTS ON ROW K16 (the edition`s table :1900) -- Claim: Λ_ψ, half the difference of the completed functions of the control's form and of 2x² + xy + 3y², the poles cancelling, is entire and satisfies Λ_ψ(1 − s) = Λ_ψ(s); for Re s > 1 the function (2π/√23)^s Γ(s)^(−1) Λ_ψ(s) is the sum of Σ a(n) n^(−s), with a(n) half the difference of the two forms' representation numbers
+    Grade: DERIVES for the function as the kernel defines it from the two forms; that it is the completed L-function of ψ is not stated in Lean
+  (i) SAME -- the glossary entry: ζ_K, χ, ψ as classically defined; Λ_ψ as K16 defines it, the kernel`s psiLam, classically the completed L-function of ψ
+  READINGS COUNTED: (i) alone ; the needles (ii) SAME, (iii) SAME printed and not counted
+
+## PS-T8 | day1/A_Place_to_Stand_v7_19.md :2170 | STATES NO COMPILED THING (glossary): (i) ALONE
+  :2170 BODY: **Λ and λ, in their uses** — Λ(n) is the von Mangoldt function, log p at a power of a prime p and 0 elsewhere, the prime weights of ζ.
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :2170 BODY: Λ₀ is Mathlib's completed zeta function, the entire function with ξ(s) = ½ s(s − 1) Λ₀(s) + ½.
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :2170 BODY: Λ_ψ is the class character's function.
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :2170 BODY: Λ alone, in Part IV, is the constant of de Bruijn and Newman. λ_n are Li's coefficients (§27.3), and λ elsewhere is an eigenvalue, of the Trivium matrix in Chapter 5 and of the Laplacian in §15.3.
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :2170 BODY: The letters are shared and the objects are not.
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  :2172 BODY: **Mechanism class** — One of the seven kinds of structure in the specification of ξ, each with its own condition on σ: for six classes the condition holds at σ = 1/2 alone, the seventh selects no value of σ, and no class alone places a zero (Chapter 16).
+    (ii) VACUOUS
+    (iii) VACUOUS -- states no criterion at Λ_ψ and holds none of the words
+  RESTS ON ROW K16 (the edition`s table :1900) -- Claim: Λ_ψ, half the difference of the completed functions of the control's form and of 2x² + xy + 3y², the poles cancelling, is entire and satisfies Λ_ψ(1 − s) = Λ_ψ(s); for Re s > 1 the function (2π/√23)^s Γ(s)^(−1) Λ_ψ(s) is the sum of Σ a(n) n^(−s), with a(n) half the difference of the two forms' representation numbers
+    Grade: DERIVES for the function as the kernel defines it from the two forms; that it is the completed L-function of ψ is not stated in Lean
+  (i) SAME -- the glossary entry: Λ(n), Λ₀ (Mathlib`s completed zeta, with ξ(s) = ½ s(s − 1) Λ₀(s) + ½), Λ_ψ, de Bruijn and Newman`s Λ, Li`s λ_n and λ as an eigenvalue, each with its place
+  READINGS COUNTED: (i) alone ; the needles (ii) SAME, (iii) SAME printed and not counted
+
+## THE NEEDLE OF (iii) READING DIFFERS AT ANY KEY, THOSE READ AT (i) ALONE AMONG THEM, FOR THE GATE OF (6) AND THE NAVIGATOR: 2
+  WS-T9 | day1/Which_Structure_Confines_v3_1_13.md :208 ROW | the words "Neither side of E20 is asserted" outside the Status cell (a key read at (i) alone: printed here, not counted; (4)(c) has the limit said once a paper, in the Status cell)
+  AL-T7 | phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_9.md :351 BODY | the words "Neither side is asserted" in the body sentence (a key read at (i) alone: printed here, not counted; (4)(c) has the limit said once a paper, in the Status cell)
+
+## THE COUNT BY KEY:WS-T1 SAME/SAME/SAME ; WS-T2 SAME ; WS-T3 SAME/SAME/SAME ; WS-T4 SAME/SAME/SAME ; WS-T5 SAME ; WS-T6 SAME ; WS-T7 SAME/SAME/SAME ; WS-T8 SAME ; WS-T9 SAME ; WS-T10 SAME ; AL-T1 SAME ; AL-T2 SAME/SAME/SAME ; AL-T3 SAME/SAME/SAME ; AL-T4 SAME ; AL-T5 SAME/SAME/SAME ; AL-T6 SAME ; AL-T7 SAME ; AL-T10 SAME/SAME/SAME ; AL-T8 SAME ; AL-T9 SAME ; PS-T1 SAME/SAME/SAME ; PS-T2 SAME/SAME/SAME ; PS-T3 SAME/SAME/SAME ; PS-T4 SAME ; PS-T5 SAME/SAME/SAME ; PS-T6 SAME ; PS-T7 SAME ; PS-T8 SAME
+
+### ### **(5)(d): KEYS 28 (STATING A COMPILED THING 12, READ AT THREE PARTS ; STATING NONE 16, READ AT (i)) ; READINGS 52 ; SAME 52 ; DIFFERS 0 ; UNREAD 0 ; PLANTED CONTROLS 13 OF 13 AS WANTED ; (N4) IN ITS PART HOLDS.**
