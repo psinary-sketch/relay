@@ -256,7 +256,8 @@ def price():
           '  THE ACT`S LEAN LINES %d AGAINST THE CENSUS`S %d LINES OF (B) AND (C) AT THOSE FILES: THE RATIO %.2f' % (act_lean, done_bc, ratio), '',
           '## WHAT REMAINS, IN (11)`S ORDER, THE ORDER THE SEAT WOULD TAKE IT']
     for k, (w, fs, n, a) in enumerate(rem, 1):
-        L.append('  %d. %s: the census at %s, (B) and (C) %d lines to write, (A) %d lines called as they stand' % (k, w, ', '.join(f.split('/')[-1] for f in fs), n, a))
+        L.append(('  %d. %s: the census at %s, (B) and (C) %d lines to write, (A) %d lines called as they stand' % (k, w, ', '.join(f.split('/')[-1] for f in fs), n, a))
+                 if fs else '  %d. %s: no census file stands in its place, no line of new Lean to write' % (k, w))
     L += ['', '## THE PRICE',
           '  LINES: the lower figure %d, the upper figure %d, the one to plan on (the census`s %d lines of (B) and (C) that remain, whole and at this act`s ratio %.2f)' % (lower, upper, whole, ratio),
           '  ACTS OF THE BUILD: %d TO %d (no census line of (B) or (C) remains to write ; the run from source and the tag v0.63 an act of its own ; this act wrote '
