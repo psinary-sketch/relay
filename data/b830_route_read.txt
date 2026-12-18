@@ -1,0 +1,81 @@
+b830 -- STEP ZERO, (R440)(3)(f): THE ROUTE READ, THE OBJECTS EACH GROUP OF (4) WILL WRITE, IN THE ORDER OF (4), WITH THE CENSUS ROWS THEY STAND IN THE PLACE OF, THE STATEMENTS OF b829 THEY CALL AND THE ROWS OF COLUMN (A) CALLED AS THEY STAND (2026-12-18T01:19Z)
+
+### Read by the seat with the Read tool, no reader delegated: b829's four files on push-b829-psi at dc7a3fed at each statement called
+### (Psi/Completed.lean :43-:152, Psi/Edge.lean :36-:65 and :118-:250, Psi/Config.lean :36-:163); data/b825_census.txt at the rows of
+### FamGrowth.lean (:79-:102, :342-:344), FamCount.lean (:154-:170), EF/FamLandau.lean (:221-:227) and EF/FamHeights.lean (:213-:220); the two
+### required groups' files at v0.62 whole (Schema/ZQ/FamGrowth.lean :1-:518, Schema/ZQ/FamCount.lean :1-:416); data/b829_route_read.txt at its
+### Chi/ lines (:21, :29, :36, :37) and Chi/CountByIntegral.lean at its declarations (:27, :32, :39, :52, :67). Nothing here is compiled; each
+### statement below is the seat's plan, set at its file and line when written and printed again by the route check of (5)(i).
+
+## THE PREMISES THE ROUTE DOES NOT TAKE ((4)(e))
+  No statement below binds an Euler product, a multiplicativity, a value or a nonvanishing at s = 1 or s = 0, or a nonvanishing on the real
+  axis. The hypotheses bound are the variables, an edge (SignedEdge psiA (3/2 + n), b829's Edge.lean :45), a bound on Gamma off the real axis
+  where famInvGamma_strip binds one (|Im s| >= 1), and membership of the carrier of psiConfig (Config.lean :133).
+
+## (a) THE GROWTH IN VERTICAL STRIPS, [T](1): Schema/Field23/Psi/Growth.lean, new
+  psi_cpow_ne_zero, psi_cpow_mul_psiFn: famBase^(-s) Gamma(s) psiFn(s) = psiLam(s) where Gamma(s) is not 0 | census :79 famA (B), :82 famA_eq (B):
+      no factor 1 - s is put in ([T](6)(i)); the rows famA, famA_aux, famA_eq fall away | b829: psiFn (Completed.lean :48), famBase_ne
+  psiFn_FE, [T](1)(i): famBase^(-z) Gamma(z) psiFn(z) = famBase^(-(1-z)) Gamma(1-z) psiFn(1-z) where Gamma(z) and Gamma(1-z) are not 0, in the
+      form of famFE (FamGrowth.lean :63) with no condition at 0 or 1 | census :83 famFE (B) | b829: psiLam_one_sub (Completed.lean :89)
+  psi_absTail_nonneg | none; the tail's sign, by absTailTerm_nonneg (Edge.lean :47)
+  psiFn_right: |psiFn(s)| <= (1 + absTail psiA (3/2+n)) |s + famShift n|^(2n+2) on Re s >= 3/2 + n | census :98 famA_right (C) and :342: the
+      count at the leading value and the tail replaced by 1 + absTail ([T](6)(ii)) | b829: psiFn_norm_bounds (Edge.lean :180)
+  psiFn_left, [T](1)(ii): on Re s = -1/2 - n, |psiFn(s)| <= famLam^(-(2+2n)) (1 + absTail) |s + famShift n|^(2n+2) | census :99 famA_left (B
+      through C): its proof copied, reaching psiFn_norm_bounds at 1 - s ([T](6)(iii)) | (A) called: famGamma_add_nat_le (:186),
+      norm_add_nat_le_famShift (:231); (B) called as they stand at the control's base: famBase_cpow_norm (:71)
+  psiLam_bounded: psiLam bounded on each vertical strip a <= Re s <= b | census :86 famLam0_bounded (B), called at each of the two pairs as
+      it stands; psiLam linear in the pair ([T](1)(iii))
+  psiFn_strip_bound, [T](1)(iii): on -1/2 - n <= Re s <= 3/2 + n with |Im s| >= 1, |psiFn(s)| <= C exp(pi|Im s|) |s + famShift n|^(2n+2) |
+      census :100 famA_strip_bound (B) | (A) called: famInvGamma_strip (:155); (B) called: famBase_cpow_le (:74); one_le_norm_famShift (:216)
+  psiFn_growth, [T](1) and [T](1)(iv): at SignedEdge psiA (3/2 + n), M >= 0 with |psiFn(s)| <= M |s + famShift n|^(2n+2) on Re s >= -1/2 - n,
+      by Phragmen-Lindelof on the strip of width 2n + 2 | census :101 famA_growth (C) and :344: M = (1 + absTail)(1 + famLam^(-(2+2n))) | the
+      exponent N = 2n + 2, one less than the family's 2n + 3, the factor 1 - s absent | b829: psiFn_differentiable (Completed.lean :71)
+  psi_exists_growth: an edge 3/2 + n exists, and at every such edge M >= 0 and a whole N with the bound | census :102 exists_famGrowth (B) |
+      b829: psi_exists_edge_nat (Edge.lean :125)
+
+## (b) THE COUNT IN A WINDOW OF UNIT HEIGHT, [T](2): Schema/Field23/Psi/Count.lean, new
+  psiFn_order_ne_top: the order of psiFn is finite at every point, psiFn not 0 at the edge | the pattern of psiLam_order_ne_top (Config.lean
+      :44) | b829: psiFn_ne_zero_of_edge_le (Edge.lean :196)
+  psi_order_le, [T](2)(i): at every complex rho, the order of psiLam is at most that of psiFn | census :156 famA_order_eq (B): the identity
+      psiFn = (famBase^s Gamma(s)^(-1)) psiLam in the place of famA = (1 - s) Z ([T](6)(iv)) | b829: psiLam_analyticAt (Config.lean :40)
+  psi_order_eq, [T](2)(i): equal where rho is not 0 and not a negative whole number (rho /= -m for every whole m) | the same row
+  psi_orderNat_le: the same in whole numbers, both orders finite at an edge | census :157 famA_orderNat_eq (B) | b829: psiLam_order_cast (:52)
+  psiFn_zero_of_psiLam and psi_zero_not_psiLam, THE CONTROL OF [T](5)(iii): a zero of psiLam is a zero of psiFn; a zero of psiFn that is not
+      a zero of psiLam is 0 or a negative whole number, and nowhere else
+  psiG, psiComp_affine, psiG_analyticAt, analyticOrderNatAt_psiG | census :158-:161 (B, entireness only, [T](6)(vi)) | b829: psiFn_differentiable
+  psiFn_lower, [T](2)(ii): on Re c = E of an edge, 1 - absTail psiA E <= |psiFn(c)|, no factor E - 1 ([T](6)(v)) | census :166 famA_lower (B
+      through C) | b829: psiFn_norm_bounds (Edge.lean :180), stated again in this form for the count's proof
+  psiFn_zero_finite: the zeros of psiFn in a compact set are finitely many | the pattern of psi_zero_finite (Config.lean :110) at psiFn
+  psiHalf_count, [T](2)(iii): famHalf (psiConfig hE) t <= A1 log(|t| + 3) at every t, by Jensen's bound (Zeta23.ZerosBound) for
+      g(z) = psiFn(c0 + kappa z)/psiFn(c0) with c0 = E + (t + 1/2) i, kappa = (13/10)(1 + n), radii 87/100 and 95/100, the growth of (a) with
+      N = 2n + 2, the lower bound (ii) at the centre, the multiplicity of the configuration at most the order of psiFn by (i) | census :168
+      famHalf_count (B through C) | (A) called as they stand: famHalf (:188), famCentre_re (:146), famCentre_im (:151), famKappa_re (:156),
+      famKappa_im (:160); b829: psiConfig (Config.lean :133), psi_zero_strip (:67)
+  psiCount_holds, [T](2): for every n and every hE : SignedEdge psiA (3/2 + n) there is A0 with famHCount (psiConfig hE) A0 | census :169
+      famCount_holds (B) | (A) called as it stands: fam_N_le_two_mul_half (FamCount.lean :51), the halving over a configuration ([T](2)(iv))
+  psi_exists_count, [T](2) BESIDE IT: there are E, hE : SignedEdge psiA E and A0 with famHCount (psiConfig hE) A0 | census :170
+      exists_famCount (B) | b829: psi_exists_edge_nat (Edge.lean :125)
+
+## (c) THE PARTIAL FRACTION, [T](3): Schema/Field23/Psi/Landau.lean, new, where the hour of (3)(c) has not come
+  the statement of famZq_logDeriv_partial_fraction (EF/FamLandau.lean :122, census :227, B through C) at psiFn and the zeros of psiLam with
+      |Im| >= 1, through famMem_zeroSet_of_im (:221, B) and famLandau_im_ge, famLandau_re_ge, famLandau_norm_add_le (:223-:225, A) as they
+      stand; famZq_norm_le_famA (:222, D) falls away, the growth of (a) being stated at psiFn itself ([T](6)(vii))
+
+## (d) THE GOOD HEIGHTS, [T](4): Schema/Field23/Psi/Heights.lean, new, where it still has not come
+  the statement of famZq_good_heights_at (EF/FamHeights.lean :150, census :219, B) at psiFn, its combinatorial proof over the configuration
+      with famLocalCount, famSum_mult_windows, famCard_le_sum_mult, famIm_mem_of_ball, famHeights_ball, famLogDeriv_le_of_sep (:213-:218, A)
+      called as they stand, once (b) and (c) stand
+
+## THE CHAIN AT A DIRICHLET CHARACTER, READ FOR THE GROWTH AND THE COUNT (data/b829_route_read.txt; Chi/CountByIntegral.lean)
+  b829's route read names Chi/ analogues for the reflection (Chi/ZeroConfig.lean :178, called by b829 as Zeta23.reflect) and the
+  configuration (chiZeroConfig, :225), and none for the edge, the chain reading nonvanishing at Re s >= 1 from Mathlib's L-function (:29).
+  Chi/CountByIntegral.lean sets the order of the completed L-function equal to that of the L-function where Re rho > 0 (:67) and reads the
+  zero set through completedLFunction_ne_zero_of_re_nonpos (:39), at a primitive character. That passage rests on the L-function's own
+  nonvanishing; the route here does not call it: the orders of (b)(i) are stated at every rho with no condition on Re rho, the gap of the
+  two functions located at 0 and the negative whole numbers by the inverse of Gamma alone, and the count is made through psiFn bounding the
+  configuration's multiplicities from above.
+
+## THE PRICE OF THE TWO REQUIRED GROUPS, AS READ
+  (a) some 230 lines in the place of the census's 404 at FamGrowth.lean (the rows famA, famA_aux, famA_eq, famA_differentiable falling away);
+  (b) some 270 lines in the place of the census's 415 at FamCount.lean; together some 500, within (N4)'s 350 to 800, as the price table set
+  ((3)(a), data/b830_price.txt).
