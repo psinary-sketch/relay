@@ -1,0 +1,2 @@
+2026-12-17T20:40:24Z | PIPE | Bash | "git status --short | head -30; git log --oneline -5; git rev-parse origin/main; python -X utf8 -u -c \"\nL=open('data/b829_ferry.txt',encoding='utf-8').read().split(chr(10))\nfor i,l in enumerate(L,1): print(':%d %d %s'%(i,len(l),l[:110]))\n\"" | a Bash command carrying a pipe outside quotes
+2026-12-17T21:00:52Z | READ | Read | "D:\\relay\\tools\\b825_prints.py" | a Read call with limit 231, above 200

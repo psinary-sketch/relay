@@ -1,0 +1,401 @@
+b829 -- THE CLOSING PAGE, A RECORD CLOSE ((R439)(2), (R390)(2)), THE ONE CLOSING PAGE OF THE ACT (2026-12-17T23:59:42Z ; tools/b829_close.py closing)
+
+### The ruling (R439), delivered as one file, 49,347 bytes, sha256 1626ba9fb02af7a7 (data/b829_ferry.txt ; its texts data/b829_texts.txt).
+### The opening row relay b8a803a4 at 2026-12-17T20:46:47Z ; the ceiling 6 h taken to 7.46 by the seat`s table with the root`s wait apart ; the last group begun by 2026-12-18T00:46:47Z (hour 4.00) and the close by 2026-12-18T02:49:11Z (hour 6.04) (data/b829_price.txt) ;
+### this page at 2026-12-17T23:59:42Z, hour 3.22 of the clock, 3.19 with the root`s wait set apart.
+### THE HOURS ((3)(a), (9)): run to the root`s question 3.00 ; paused 0.00 (no pause asked) ; the root`s wait 104 s (0.03 h), asked 2026-12-17T23:46:38.973Z, answered 2026-12-17T23:48:22.904Z, apart ; group (4)(d) begun at 2026-12-17T22:38:44Z (hour 1.87) and read green at 2026-12-17T23:19:04Z (hour 2.54) ; the close begun at 2026-12-17T23:38:28Z (hour 2.86), the commit that added the close tool, before any run of it.
+
+## (1) b828 AT ITS WEIGHT AND THE CORRIGENDUM (data/b829_corrigendum.txt)
+  ### ### **ITEMS 33: EVENTS 30, DEFECTS 3 ; CLAIM 11, CLOSE 22 ; REPEAT 29 ; NEW 4 ; EACH ROW TAGGED IN BOTH FIELDS, COUNTED FROM b828`S EVENTS AND DEFECTS BANKS AS THEY STAND ; b828 AT ITS WEIGHT: THE COUNT AS THE PAGE GIVES IT ; THE CORRIGENDUM 2 LINES, (gl) AND (gm), ENTERED AS THE TEXTS GIVE THEM, AS THEIR BANKS READ THEM ; OPEN TO THE AUTHOR'S STRIKE.**
+  the lines (gl) and (gm) entered in this act`s corrigendum bank, in no ledger of the papers ; open to the author`s strike ; b828`s leftovers committed and pushed before the opening row (events (3)) ; the folder Chi/ counted at 23 files and 4671 lines at v0.62 where the ruling says 22 (events (7))
+
+## THE COUNT OF (9), ONE DISPOSITION EACH, NONE SILENT
+  THE GROUPS OF (4):
+    (4)(a) THE COMPLETED FUNCTION psiLam AND psiFn, ENTIRE, THE FUNCTIONAL EQUATION, THE SERIES FOR Re s > 1, REAL ON THE REAL LINE, [T](1) WITH THE CONTROL [T](5)(i): COMPILED at 5cdac7b4, run 50166607612, dispatch 1 ; files 2, lines +226 -0 (git diff --numstat ec8ac850 5cdac7b4), the new file SIDEExplicitFormula/Schema/Field23/Psi/Completed.lean
+    (4)(b) THE EDGE AND THE TWO HALF-PLANES WITH NO ZERO, [T](2) WITH THE CONTROL [T](5)(ii): COMPILED at 043afef3, run 50170902753, dispatch 2 ; files 2, lines +264 -0 (git diff --numstat 5cdac7b4 043afef3), the new file SIDEExplicitFormula/Schema/Field23/Psi/Edge.lean
+    (4)(c) THE CONFIGURATION OF THE ZEROS, NONE EXCLUDED, psiConfig, [T](3) WITH THE CONTROL [T](5)(iii) READ BY THE ROUTE CHECK: COMPILED at 4a775e64, run 50174241624, dispatch 3 ; files 2, lines +176 -0 (git diff --numstat 043afef3 4a775e64), the new file SIDEExplicitFormula/Schema/Field23/Psi/Config.lean
+    (4)(d) THE SERIES OF THE LOGARITHMIC DERIVATIVE BEYOND THE EDGE, [T](4) WITH THE CONTROL [T](5)(iv) CITED: COMPILED at dc7a3fed, run 50181076884, dispatch 5 (dispatch 4 broke on it and was mended forward) ; files 2, lines +261 -0 (git diff --numstat 4a775e64 dc7a3fed), the new file SIDEExplicitFormula/Schema/Field23/Psi/LogDeriv.lean
+    no group STOPPED AT A STEP THAT WANTS A PREMISE, none STOPPED AT THE HOUR, none NOT BEGUN
+  THE DISPATCHES, 5 of the cap 8, none a run from source:
+    dispatch 1, completed, at 5cdac7b4, run 50166607612, sent 2026-12-17T21:53:18Z, the restore on: verdict KERNEL, build exit 0, errors [], sorry warnings 0, built ref EQUAL, build 1.9 min, run 6.2 min, read 2026-12-17T21:59:32Z
+    dispatch 2, edge, at 043afef3, run 50170902753, sent 2026-12-17T22:16:09Z, the restore on: verdict KERNEL, build exit 0, errors [], sorry warnings 0, built ref EQUAL, build 0.1 min, run 3.9 min, read 2026-12-17T22:20:02Z
+    dispatch 3, config, at 4a775e64, run 50174241624, sent 2026-12-17T22:34:45Z, the restore on: verdict KERNEL, build exit 0, errors [], sorry warnings 0, built ref EQUAL, build 0.1 min, run 4.0 min, read 2026-12-17T22:38:44Z
+    dispatch 4, logderiv, at 1da64f12, run 50177969052, sent 2026-12-17T22:56:09Z, the restore on: verdict BREAKS, build exit 1, errors ['error: SIDEExplicitFormula/Schema/Field23/Psi/LogDeriv.lean:201:80: Tactic `rewrite` failed: Did not find an occurrence of the pattern', 'error: build failed'], sorry warnings 0, built ref EQUAL, build 0.1 min, run 2.5 min, read 2026-12-17T22:58:41Z
+    dispatch 5, logderiv, at dc7a3fed, run 50181076884, sent 2026-12-17T23:14:35Z, the restore on: verdict KERNEL, build exit 0, errors [], sorry warnings 0, built ref EQUAL, build 0.2 min, run 4.5 min, read 2026-12-17T23:19:04Z
+  THE STATEMENTS OF [T](1) TO [T](4), EVERY DECLARATION OF THE FOUR NEW FILES TO ITS `:=`, AS COMPILED AT dc7a3fed (read by git show):
+    [T](1) def psiLam, Completed.lean :43:
+      def psiLam (s : ℂ) : ℂ
+    [T](1) def psiFn, Completed.lean :48:
+      def psiFn (s : ℂ) : ℂ
+    [T](1) theorem psi_famBase_eq, Completed.lean :53:
+      theorem psi_famBase_eq : famBase formTwoOneThree = famBase ZQFamily.control
+    [T](1) theorem psiLam_differentiable, Completed.lean :66:
+      theorem psiLam_differentiable : Differentiable ℂ psiLam
+    [T](1) theorem psiFn_differentiable, Completed.lean :71:
+      theorem psiFn_differentiable : Differentiable ℂ psiFn
+    [T](1) theorem psi_Lambda0_one_sub, Completed.lean :81:
+      theorem psi_Lambda0_one_sub {Q : BinForm} (hShape : FamShape Q) (s : ℂ) :
+          (famPair Q hShape).Λ₀ (1 - s) = (famPair Q hShape).Λ₀ s
+    [T](1) theorem psiLam_one_sub, Completed.lean :89:
+      theorem psiLam_one_sub (s : ℂ) : psiLam (1 - s) = psiLam s
+    [T](1) theorem psiLam_eq_half_sub_Lambda, Completed.lean :96:
+      theorem psiLam_eq_half_sub_Lambda {s : ℂ} (_h0 : s ≠ 0) (_h1 : s ≠ 1) :
+          psiLam s = ((famPair ZQFamily.control (famShape_all ZQFamily.control)).Λ s -
+            (famPair formTwoOneThree (famShape_all formTwoOneThree)).Λ s) / 2
+    [T](1) theorem psiFn_eq_half_sub_famZqFn, Completed.lean :104:
+      theorem psiFn_eq_half_sub_famZqFn {s : ℂ} (_h1 : s ≠ 1) :
+          psiFn s = (famZqFn ZQFamily.control (famShape_all ZQFamily.control) s -
+            famZqFn formTwoOneThree (famShape_all formTwoOneThree) s) / 2
+    [T](1) theorem psiA_term, Completed.lean :114:
+      theorem psiA_term (s : ℂ) (n : ℕ) :
+          LSeries.term (fun n => (psiA n : ℂ)) s n =
+            (LSeries.term (fun k => (famR ZQFamily.control k : ℂ)) s n -
+              LSeries.term (fun k => (famR formTwoOneThree k : ℂ)) s n) / 2
+    [T](1) theorem psiA_hasSum, Completed.lean :126:
+      theorem psiA_hasSum {s : ℂ} (hs : 1 < s.re) :
+          HasSum (LSeries.term (fun n => (psiA n : ℂ)) s) ((famZ ZQFamily.control s - famZ formTwoOneThree s) / 2)
+    [T](1) theorem psiFn_LSeries, Completed.lean :139:
+      theorem psiFn_LSeries {s : ℂ} (hs : 1 < s.re) :
+          Summable (fun n => ‖LSeries.term (fun n => (psiA n : ℂ)) s n‖) ∧
+            psiFn s = LSeries (fun n => (psiA n : ℂ)) s
+    [T](1) theorem psiLam_real, Completed.lean :157:
+      theorem psiLam_real (x : ℝ) : ∃ L : ℝ, psiLam (x : ℂ) = (L : ℂ)
+    [T](1) theorem psiLam_real_im, Completed.lean :166:
+      theorem psiLam_real_im (x : ℝ) : (psiLam (x : ℂ)).im = 0
+    [T](1) theorem psi_conj_of_real, Completed.lean :172:
+      theorem psi_conj_of_real {F : ℂ → ℂ} (hF : Differentiable ℂ F) (hR : ∀ x : ℝ, (F (x : ℂ)).im = 0) (s : ℂ) :
+          F (conj s) = conj (F s)
+    [T](1) theorem psiLam_conj, Completed.lean :207:
+      theorem psiLam_conj (s : ℂ) : psiLam (conj s) = conj (psiLam s)
+    [T](2) def absTailTerm, Edge.lean :39:
+      def absTailTerm (a : ℕ → ℝ) (σ : ℝ) (k : ℕ) : ℝ
+    [T](2) def absTail, Edge.lean :42:
+      def absTail (a : ℕ → ℝ) (σ : ℝ) : ℝ
+    [T](2) def SignedEdge, Edge.lean :45:
+      def SignedEdge (a : ℕ → ℝ) (E : ℝ) : Prop
+    [T](2) theorem absTailTerm_nonneg, Edge.lean :47:
+      theorem absTailTerm_nonneg (a : ℕ → ℝ) (σ : ℝ) (k : ℕ) : 0 ≤ absTailTerm a σ k
+    [T](2) theorem psi_div_le_div, Edge.lean :54:
+      theorem psi_div_le_div {a b c : ℝ} (ha : 0 ≤ a) (hc : 0 < c) (h : c ≤ b) : a / b ≤ a / c
+    [T](2) theorem psiA_abs_le, Edge.lean :61:
+      theorem psiA_abs_le (k : ℕ) :
+          |psiA k| ≤ ((famR ZQFamily.control k : ℝ) + (famR formTwoOneThree k : ℝ)) / 2
+    [T](2) theorem psi_absTailTerm_le, Edge.lean :69:
+      theorem psi_absTailTerm_le (σ : ℝ) (k : ℕ) :
+          absTailTerm psiA σ k ≤ (((famR ZQFamily.control k : ℝ) + (famR formTwoOneThree k : ℝ)) / 2) / (k : ℝ) ^ σ
+    [T](2) theorem psi_absTail_summable, Edge.lean :83:
+      theorem psi_absTail_summable {σ : ℝ} (hσ : 1 < σ) : Summable (absTailTerm psiA σ)
+    [T](2) theorem psi_absTailTerm_le_pow, Edge.lean :95:
+      theorem psi_absTailTerm_le_pow (n : ℕ) (k : ℕ) :
+          absTailTerm psiA (3 / 2 + n) k ≤ absTailTerm psiA (3 / 2) k / 2 ^ n
+    [T](2) theorem psi_absTail_le_pow, Edge.lean :118:
+      theorem psi_absTail_le_pow (n : ℕ) : absTail psiA (3 / 2 + n) ≤ absTail psiA (3 / 2) / 2 ^ n
+    [T](2) theorem psi_exists_edge_nat, Edge.lean :125:
+      theorem psi_exists_edge_nat : ∃ n : ℕ, SignedEdge psiA (3 / 2 + n)
+    [T](2) theorem psi_exists_edge, Edge.lean :136:
+      theorem psi_exists_edge : ∃ E : ℝ, SignedEdge psiA E
+    [T](2) theorem psiFn_sub_one_le, Edge.lean :143:
+      theorem psiFn_sub_one_le {E : ℝ} (hE : 1 < E) (s : ℂ) (hs : E ≤ s.re) :
+          ‖psiFn s - 1‖ ≤ absTail psiA E
+    [T](2) theorem psiFn_norm_bounds, Edge.lean :180:
+      theorem psiFn_norm_bounds {E : ℝ} (hE : SignedEdge psiA E) (s : ℂ) (hs : E ≤ s.re) :
+          1 - absTail psiA E ≤ ‖psiFn s‖ ∧ ‖psiFn s‖ ≤ 1 + absTail psiA E ∧ 0 < 1 - absTail psiA E
+    [T](2) theorem psiFn_ne_zero_of_edge_le, Edge.lean :196:
+      theorem psiFn_ne_zero_of_edge_le {E : ℝ} (hE : SignedEdge psiA E) {s : ℂ} (hs : E ≤ s.re) : psiFn s ≠ 0
+    [T](2) theorem psiLam_ne_zero_of_edge_le, Edge.lean :205:
+      theorem psiLam_ne_zero_of_edge_le {E : ℝ} (hE : SignedEdge psiA E) {s : ℂ} (hs : E ≤ s.re) : psiLam s ≠ 0
+    [T](2) theorem psiLam_ne_zero_of_re_le, Edge.lean :212:
+      theorem psiLam_ne_zero_of_re_le {E : ℝ} (hE : SignedEdge psiA E) {s : ℂ} (hs : s.re ≤ 1 - E) : psiLam s ≠ 0
+    [T](2) theorem signedEdge_control_iff, Edge.lean :222:
+      theorem signedEdge_control_iff (E : ℝ) :
+          SignedEdge (fun k => (famR ZQFamily.control k : ℝ)) E ↔ FamEdge ZQFamily.control E
+    [T](3) theorem psiLam_analyticAt, Config.lean :40:
+      theorem psiLam_analyticAt (z : ℂ) : AnalyticAt ℂ psiLam z
+    [T](3) theorem psiLam_order_ne_top, Config.lean :44:
+      theorem psiLam_order_ne_top {E : ℝ} (hE : SignedEdge psiA E) (ρ : ℂ) : analyticOrderAt psiLam ρ ≠ ⊤
+    [T](3) theorem psiLam_order_cast, Config.lean :52:
+      theorem psiLam_order_cast {E : ℝ} (hE : SignedEdge psiA E) (ρ : ℂ) :
+          ((analyticOrderNatAt psiLam ρ : ℕ) : ENat) = analyticOrderAt psiLam ρ
+    [T](3) theorem psi_one_le_mult, Config.lean :57:
+      theorem psi_one_le_mult {E : ℝ} (hE : SignedEdge psiA E) {ρ : ℂ} (h : psiLam ρ = 0) :
+          1 ≤ analyticOrderNatAt psiLam ρ
+    [T](3) theorem psi_zero_strip, Config.lean :67:
+      theorem psi_zero_strip {E : ℝ} (hE : SignedEdge psiA E) {ρ : ℂ} (h : psiLam ρ = 0) : 1 - E < ρ.re ∧ ρ.re < E
+    [T](3) theorem psi_reflect_zero, Config.lean :78:
+      theorem psi_reflect_zero {ρ : ℂ} (h : psiLam ρ = 0) : psiLam (Zeta23.reflect ρ) = 0
+    [T](3) theorem psiLam_order_one_sub, Config.lean :82:
+      theorem psiLam_order_one_sub (w : ℂ) : analyticOrderAt psiLam (1 - w) = analyticOrderAt psiLam w
+    [T](3) theorem psiLam_order_conj, Config.lean :92:
+      theorem psiLam_order_conj (ρ : ℂ) : analyticOrderAt psiLam (conj ρ) = analyticOrderAt psiLam ρ
+    [T](3) theorem psi_mult_reflect, Config.lean :100:
+      theorem psi_mult_reflect (ρ : ℂ) : analyticOrderNatAt psiLam (Zeta23.reflect ρ) = analyticOrderNatAt psiLam ρ
+    [T](3) theorem psi_zero_finite, Config.lean :110:
+      theorem psi_zero_finite {E : ℝ} (hE : SignedEdge psiA E) {K : Set ℂ} (hK : IsCompact K) :
+          (K ∩ {ρ : ℂ | psiLam ρ = 0}).Finite
+    [T](3) theorem psi_finite_window, Config.lean :121:
+      theorem psi_finite_window {E : ℝ} (hE : SignedEdge psiA E) (T₁ T₂ : ℝ) :
+          ({ρ : ℂ | psiLam ρ = 0} ∩ {ρ : ℂ | T₁ < ρ.im ∧ ρ.im ≤ T₂}).Finite
+    [T](3) def psiConfig, Config.lean :133:
+      def psiConfig {E : ℝ} (hE : SignedEdge psiA E) : FamConfig
+    [T](3) theorem psiConfig_spec, Config.lean :144:
+      theorem psiConfig_spec {E : ℝ} (hE : SignedEdge psiA E) :
+          (psiConfig hE).edge = E ∧ (psiConfig hE).carrier = {s : ℂ | psiLam s = 0} ∧
+            ∀ ρ ∈ (psiConfig hE).carrier, ((psiConfig hE).mult ρ : ENat) = analyticOrderAt psiLam ρ
+    [T](3) theorem psiConfig_mem_iff, Config.lean :150:
+      theorem psiConfig_mem_iff {E : ℝ} (hE : SignedEdge psiA E) (s : ℂ) : s ∈ (psiConfig hE).carrier ↔ psiLam s = 0
+    [T](3) theorem psi_exists_config, Config.lean :154:
+      theorem psi_exists_config :
+          ∃ E : ℝ, ∃ Z : FamConfig, Z.edge = E ∧ (∀ s : ℂ, s ∈ Z.carrier ↔ psiLam s = 0) ∧
+            ∀ ρ ∈ Z.carrier, (Z.mult ρ : ENat) = analyticOrderAt psiLam ρ
+    [T](4) def psiWt, LogDeriv.lean :40:
+      def psiWt (E : ℝ) (k : ℕ) : ℝ
+    [T](4) def psiUt, LogDeriv.lean :43:
+      def psiUt (E : ℝ) (k : ℕ) : ℝ
+    [T](4) def psiVt, LogDeriv.lean :46:
+      def psiVt (E : ℝ) (k : ℕ) : ℝ
+    [T](4) theorem psiWt_nonneg, LogDeriv.lean :48:
+      theorem psiWt_nonneg (E : ℝ) (k : ℕ) : 0 ≤ psiWt E k
+    [T](4) theorem psiUt_nonneg, LogDeriv.lean :51:
+      theorem psiUt_nonneg (E : ℝ) (k : ℕ) : 0 ≤ psiUt E k
+    [T](4) theorem psiVt_nonneg, LogDeriv.lean :54:
+      theorem psiVt_nonneg (E : ℝ) (k : ℕ) : 0 ≤ psiVt E k
+    [T](4) theorem psi_Ut_step, LogDeriv.lean :59:
+      theorem psi_Ut_step (E : ℝ) {n : ℕ} (hn : 2 ≤ n) :
+          psiUt E n ≤ psiVt E n + ∑ d ∈ n.properDivisors, psiUt E d * psiWt E (n / d)
+    [T](4) theorem psi_Ut_sum_eq, LogDeriv.lean :88:
+      theorem psi_Ut_sum_eq (E : ℝ) (N : ℕ) :
+          ∑ n ∈ Finset.range N, psiUt E n = ∑ n ∈ ZQ.tQ N, psiUt E n
+    [T](4) theorem psi_Wt_tQ_le, LogDeriv.lean :100:
+      theorem psi_Wt_tQ_le {E : ℝ} (hE : 1 < E) (N : ℕ) : ∑ k ∈ ZQ.tQ N, psiWt E k ≤ absTail psiA E
+    [T](4) theorem psi_Ut_sum_le, LogDeriv.lean :111:
+      theorem psi_Ut_sum_le {E : ℝ} (hE : SignedEdge psiA E) (hv : Summable (psiVt E)) (N : ℕ) :
+          ∑ n ∈ Finset.range N, psiUt E n ≤ (∑' k, psiVt E k) / (1 - absTail psiA E)
+    [T](4) theorem psi_Vt_le, LogDeriv.lean :140:
+      theorem psi_Vt_le (E : ℝ) (k : ℕ) :
+          psiVt E k ≤ (famVt ZQFamily.control E k + famVt formTwoOneThree E k) / 2
+    [T](4) theorem psi_Vt_summable, LogDeriv.lean :154:
+      theorem psi_Vt_summable {E : ℝ} (hE : 1 < E) : Summable (psiVt E)
+    [T](4) abbrev psiAc, LogDeriv.lean :162:
+      abbrev psiAc (k : ℕ) : ℂ
+    [T](4) abbrev psiCc, LogDeriv.lean :165:
+      abbrev psiCc (k : ℕ) : ℂ
+    [T](4) theorem psi_lc_summable, LogDeriv.lean :168:
+      theorem psi_lc_summable {E : ℝ} (hE : SignedEdge psiA E) {s : ℂ} (hs : E ≤ s.re) :
+          Summable (fun n => ‖LSeries.term psiCc s n‖)
+    [T](4) theorem psi_conv_eq, LogDeriv.lean :192:
+      theorem psi_conv_eq {n : ℕ} (hn : n ≠ 0) : (psiCc ⍟ psiAc) n = LSeries.logMul psiAc n
+    [T](4) theorem psiA_LSeriesSummable, LogDeriv.lean :203:
+      theorem psiA_LSeriesSummable {s : ℂ} (hs : 1 < s.re) : LSeriesSummable psiAc s
+    [T](4) theorem psiA_abscissa, LogDeriv.lean :206:
+      theorem psiA_abscissa {E : ℝ} (hE : 1 < E) {s : ℂ} (hs : E ≤ s.re) : LSeries.abscissaOfAbsConv psiAc < s.re
+    [T](4) theorem psi_series, LogDeriv.lean :214:
+      theorem psi_series {E : ℝ} (hE : SignedEdge psiA E) {s : ℂ} (hs : E ≤ s.re) :
+          LSeries psiCc s * LSeries psiAc s = LSeries (LSeries.logMul psiAc) s
+    [T](4) theorem psiFn_deriv, LogDeriv.lean :221:
+      theorem psiFn_deriv {E : ℝ} (hE : 1 < E) {s : ℂ} (hs : E ≤ s.re) :
+          deriv psiFn s = -LSeries (LSeries.logMul psiAc) s
+    [T](4) theorem psiFn_logDeriv_of_edge, LogDeriv.lean :232:
+      theorem psiFn_logDeriv_of_edge {E : ℝ} (hE : SignedEdge psiA E) (s : ℂ) (hs : E ≤ s.re) :
+          Summable (fun n => ‖LSeries.term (fun n => (lc psiA n : ℂ)) s n‖) ∧
+            LSeries (fun n => (lc psiA n : ℂ)) s = -(deriv psiFn s / psiFn s)
+  THE CONTROLS OF [T](5):
+    [T](5)(i): psiLam_eq_half_sub_Lambda and psiFn_eq_half_sub_famZqFn (Completed.lean) -- COMPILED
+    [T](5)(ii): signedEdge_control_iff (Edge.lean) -- COMPILED
+    [T](5)(iii): psiConfig_mem_iff, read by the route check (the carrier the zero set: YES) (Config.lean) -- COMPILED
+    [T](5)(iv): cited in LogDeriv.lean`s head, cQ_eq_lc (MultLogDeriv.lean :195) and famZqFn_logDeriv_of_edge (FamLogDeriv.lean :280), proved nowhere again (LogDeriv.lean) -- COMPILED
+  THE ROUTE CHECK OF (5)(i) (data/b829_route_check.txt): theorems 59 in 4 files ; the real axis beyond 1 named in code: NO ; LambdaQZeros in code: NO ; the carrier the zero set: YES ; mentions in prose 1, printed apart there ; THE ROUTE KEPT
+    famContinuation_ne_zero_of_real_one_lt: NO
+    famZqFn_ne_zero_of_real_one_lt: NO
+    famXi_ne_zero_of_real_one_lt: NO
+    LambdaQZeros: NO
+    LambdaQZeros  Config.lean:20  (`LambdaQZeros`, FamZeros.lean :112) excludes `0`, `1` and the negative whole numbers; this one excludes nothing.
+  THE FILES DIFFERING FROM v0.62 OF (5)(ii) (data/b829_files_differ.txt): THE COUNT: files differing 5 ; new 4 ; of the list 5 ; refusing the tag 0 ; names absent 0 ; the six the same 6 of 6 ; Family.lean unaltered YES ; CONTROLS 39 OF 39 AS WANTED | THE VERDICT: NO FILE STANDING AT v0.62 DIFFERS BEYOND THE ALLOWANCE: THE BRANCH OF THE BUILD AT dc7a3fed MAY BE CONTINUED ((5)(ii)); NO TAG AT THIS ACT ((5)(iv))
+    A SIDEExplicitFormula/Schema/Field23/Psi/Completed.lean -- NEW, ONE OF THE ACT`S NAMED NEW FILES OF Psi/
+    A SIDEExplicitFormula/Schema/Field23/Psi/Config.lean -- NEW, ONE OF THE ACT`S NAMED NEW FILES OF Psi/
+    A SIDEExplicitFormula/Schema/Field23/Psi/Edge.lean -- NEW, ONE OF THE ACT`S NAMED NEW FILES OF Psi/
+    A SIDEExplicitFormula/Schema/Field23/Psi/LogDeriv.lean -- NEW, ONE OF THE ACT`S NAMED NEW FILES OF Psi/
+    M print_targets.txt -- STANDS AT v0.62, THE ALLOWANCE (THE PRINT LIST OR THE LIST OF IMPORTS)
+  THE PRINTS, ONE LINE A NAME (data/b829_axiom_prints.txt, dispatch 5, the axioms file itself), 59 names, outside the three or sorryAx: NONE:
+    the axioms file: names printed 2797 ; error lines 0 ; the print stopped: NO (no maxErrors line)
+    ## THE COUNT: names 59 (new 59, the target NONE (no one target at this act)) ; printed 59 ; within [propext, Classical.choice, Quot.sound] 59 ; outside or sorryAx 0 ; absent 0 ; declaration line not read 0 ; CONTROLS 6 OF 6 AS WANTED
+    ## THE READING: every name printed within the three, none sorryAx, at dc7a3fed
+    SIDEExplicitFormula.Schema.Field23.psi_famBase_eq: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/Completed.lean :53 ; axioms file :3001
+    SIDEExplicitFormula.Schema.Field23.psiLam_differentiable: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/Completed.lean :66 ; axioms file :3002
+    SIDEExplicitFormula.Schema.Field23.psiFn_differentiable: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/Completed.lean :71 ; axioms file :3003
+    SIDEExplicitFormula.Schema.Field23.psi_Lambda0_one_sub: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/Completed.lean :81 ; axioms file :3004
+    SIDEExplicitFormula.Schema.Field23.psiLam_one_sub: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/Completed.lean :89 ; axioms file :3005
+    SIDEExplicitFormula.Schema.Field23.psiLam_eq_half_sub_Lambda: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/Completed.lean :96 ; axioms file :3006
+    SIDEExplicitFormula.Schema.Field23.psiFn_eq_half_sub_famZqFn: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/Completed.lean :104 ; axioms file :3009
+    SIDEExplicitFormula.Schema.Field23.psiA_term: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/Completed.lean :114 ; axioms file :3012
+    SIDEExplicitFormula.Schema.Field23.psiA_hasSum: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/Completed.lean :126 ; axioms file :3013
+    SIDEExplicitFormula.Schema.Field23.psiFn_LSeries: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/Completed.lean :139 ; axioms file :3014
+    SIDEExplicitFormula.Schema.Field23.psiLam_real: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/Completed.lean :157 ; axioms file :3015
+    SIDEExplicitFormula.Schema.Field23.psiLam_real_im: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/Completed.lean :166 ; axioms file :3016
+    SIDEExplicitFormula.Schema.Field23.psi_conj_of_real: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/Completed.lean :172 ; axioms file :3017
+    SIDEExplicitFormula.Schema.Field23.psiLam_conj: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/Completed.lean :207 ; axioms file :3018
+    SIDEExplicitFormula.Schema.Field23.absTailTerm_nonneg: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/Edge.lean :47 ; axioms file :3019
+    SIDEExplicitFormula.Schema.Field23.psi_div_le_div: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/Edge.lean :54 ; axioms file :3020
+    SIDEExplicitFormula.Schema.Field23.psiA_abs_le: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/Edge.lean :61 ; axioms file :3021
+    SIDEExplicitFormula.Schema.Field23.psi_absTailTerm_le: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/Edge.lean :69 ; axioms file :3022
+    SIDEExplicitFormula.Schema.Field23.psi_absTail_summable: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/Edge.lean :83 ; axioms file :3023
+    SIDEExplicitFormula.Schema.Field23.psi_absTailTerm_le_pow: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/Edge.lean :95 ; axioms file :3024
+    SIDEExplicitFormula.Schema.Field23.psi_absTail_le_pow: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/Edge.lean :118 ; axioms file :3025
+    SIDEExplicitFormula.Schema.Field23.psi_exists_edge_nat: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/Edge.lean :125 ; axioms file :3026
+    SIDEExplicitFormula.Schema.Field23.psi_exists_edge: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/Edge.lean :136 ; axioms file :3027
+    SIDEExplicitFormula.Schema.Field23.psiFn_sub_one_le: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/Edge.lean :143 ; axioms file :3028
+    SIDEExplicitFormula.Schema.Field23.psiFn_norm_bounds: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/Edge.lean :180 ; axioms file :3029
+    SIDEExplicitFormula.Schema.Field23.psiFn_ne_zero_of_edge_le: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/Edge.lean :196 ; axioms file :3030
+    SIDEExplicitFormula.Schema.Field23.psiLam_ne_zero_of_edge_le: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/Edge.lean :205 ; axioms file :3031
+    SIDEExplicitFormula.Schema.Field23.psiLam_ne_zero_of_re_le: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/Edge.lean :212 ; axioms file :3034
+    SIDEExplicitFormula.Schema.Field23.signedEdge_control_iff: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/Edge.lean :222 ; axioms file :3035
+    SIDEExplicitFormula.Schema.Field23.psiLam_analyticAt: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/Config.lean :40 ; axioms file :3036
+    SIDEExplicitFormula.Schema.Field23.psiLam_order_ne_top: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/Config.lean :44 ; axioms file :3037
+    SIDEExplicitFormula.Schema.Field23.psiLam_order_cast: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/Config.lean :52 ; axioms file :3038
+    SIDEExplicitFormula.Schema.Field23.psi_one_le_mult: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/Config.lean :57 ; axioms file :3039
+    SIDEExplicitFormula.Schema.Field23.psi_zero_strip: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/Config.lean :67 ; axioms file :3040
+    SIDEExplicitFormula.Schema.Field23.psi_reflect_zero: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/Config.lean :78 ; axioms file :3041
+    SIDEExplicitFormula.Schema.Field23.psiLam_order_one_sub: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/Config.lean :82 ; axioms file :3042
+    SIDEExplicitFormula.Schema.Field23.psiLam_order_conj: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/Config.lean :92 ; axioms file :3043
+    SIDEExplicitFormula.Schema.Field23.psi_mult_reflect: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/Config.lean :100 ; axioms file :3044
+    SIDEExplicitFormula.Schema.Field23.psi_zero_finite: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/Config.lean :110 ; axioms file :3045
+    SIDEExplicitFormula.Schema.Field23.psi_finite_window: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/Config.lean :121 ; axioms file :3046
+    SIDEExplicitFormula.Schema.Field23.psiConfig_spec: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/Config.lean :144 ; axioms file :3047
+    SIDEExplicitFormula.Schema.Field23.psiConfig_mem_iff: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/Config.lean :150 ; axioms file :3048
+    SIDEExplicitFormula.Schema.Field23.psi_exists_config: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/Config.lean :154 ; axioms file :3049
+    SIDEExplicitFormula.Schema.Field23.psiWt_nonneg: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/LogDeriv.lean :48 ; axioms file :3050
+    SIDEExplicitFormula.Schema.Field23.psiUt_nonneg: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/LogDeriv.lean :51 ; axioms file :3051
+    SIDEExplicitFormula.Schema.Field23.psiVt_nonneg: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/LogDeriv.lean :54 ; axioms file :3052
+    SIDEExplicitFormula.Schema.Field23.psi_Ut_step: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/LogDeriv.lean :59 ; axioms file :3053
+    SIDEExplicitFormula.Schema.Field23.psi_Ut_sum_eq: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/LogDeriv.lean :88 ; axioms file :3054
+    SIDEExplicitFormula.Schema.Field23.psi_Wt_tQ_le: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/LogDeriv.lean :100 ; axioms file :3055
+    SIDEExplicitFormula.Schema.Field23.psi_Ut_sum_le: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/LogDeriv.lean :111 ; axioms file :3056
+    SIDEExplicitFormula.Schema.Field23.psi_Vt_le: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/LogDeriv.lean :140 ; axioms file :3057
+    SIDEExplicitFormula.Schema.Field23.psi_Vt_summable: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/LogDeriv.lean :154 ; axioms file :3058
+    SIDEExplicitFormula.Schema.Field23.psi_lc_summable: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/LogDeriv.lean :168 ; axioms file :3059
+    SIDEExplicitFormula.Schema.Field23.psi_conv_eq: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/LogDeriv.lean :192 ; axioms file :3060
+    SIDEExplicitFormula.Schema.Field23.psiA_LSeriesSummable: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/LogDeriv.lean :203 ; axioms file :3061
+    SIDEExplicitFormula.Schema.Field23.psiA_abscissa: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/LogDeriv.lean :206 ; axioms file :3062
+    SIDEExplicitFormula.Schema.Field23.psi_series: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/LogDeriv.lean :214 ; axioms file :3063
+    SIDEExplicitFormula.Schema.Field23.psiFn_deriv: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/LogDeriv.lean :221 ; axioms file :3064
+    SIDEExplicitFormula.Schema.Field23.psiFn_logDeriv_of_edge: [Classical.choice, Quot.sound, propext] ; SIDEExplicitFormula/Schema/Field23/Psi/LogDeriv.lean :232 ; axioms file :3065
+  THE LINES WRITTEN: 927 in the kernel (Lean 868 in the four new files, the print list 59), git diff --numstat ec8ac850 dc7a3fed ; between v0.62 and the head +927 -0
+    SIDEExplicitFormula/Schema/Field23/Psi/Completed.lean +212 -0
+    SIDEExplicitFormula/Schema/Field23/Psi/Config.lean +162 -0
+    SIDEExplicitFormula/Schema/Field23/Psi/Edge.lean +249 -0
+    SIDEExplicitFormula/Schema/Field23/Psi/LogDeriv.lean +245 -0
+    print_targets.txt +59 -0
+    BESIDE THE CENSUS`S ROWS THEY STAND IN THE PLACE OF (data/b829_remaining_price.txt):
+    (4)(a) Completed.lean: Lean lines 212 ; the census at FamShape.lean, FamCont.lean, FamFEPair.lean: (B) and (C) 386 lines (A 0, B 386, C 0, D 16)
+    (4)(b) Edge.lean: Lean lines 249 ; the census at FamBound.lean: (B) and (C) 228 lines (A 0, B 58, C 170, D 0)
+    (4)(c) Config.lean: Lean lines 162 ; the census at FamZeros.lean: (B) and (C) 257 lines (A 0, B 257, C 0, D 19)
+    (4)(d) LogDeriv.lean: Lean lines 245 ; the census at FamLogDeriv.lean: (B) and (C) 235 lines (A 0, B 189, C 46, D 5)
+    apart: FamXi.lean, the zero set of a form, (B) and (C) 169 lines, not rewritten (the carrier is the zero set of psiLam)
+    not wanted: FamRealAxis.lean, the real axis beyond 1, (B) and (C) 31 lines
+    THE ACT`S LEAN LINES 868 AGAINST THE CENSUS`S 1106 LINES OF (B) AND (C) AT THOSE FILES: THE RATIO 0.78
+  THE BRANCH OF THE BUILD: push-b829-psi at dc7a3fed, at the remote dc7a3fed ; its green dispatches 1, 2, 3 and 5 (runs 50166607612, 50170902753, 50174241624, 50181076884) ; main at ec8ac850, not written ; v0.62 at ec8ac850 and v0.61 at 9644ae03, unmoved ; v0.63 NOT CUT ; no run from source sent
+  THE SENTENCE OF (6), BY [T](8) FOR THE CASE THE BANKS SHOW (the three required groups and the fourth compiled, the route kept):
+    "On the branch of the build in SIDE-explicit-formula, from v0.62, the kernel compiles, for the two forms of discriminant −23: half the difference of their completed functions is entire and satisfies their functional equation, and for Re s > 1 it is the completed Dirichlet series of the half-difference of their counts; there is an edge beyond which that series has no zero, and the completed function has none to the right of the edge or to the left of its reflection; and its zeros, every one, with none excluded, form a configuration of the family's kind; and the series of its logarithmic derivative converges beyond the edge. No statement takes a premise. Classically the function is the completed L-function of a class character of order 3. The count of the zeros, the explicit formula and the criterion are not compiled; no zero is located and no inequality is decided."
+  THE LEDGER LINE OF (7): **WRITTEN: OPEN_TRAILS 20992 TO 20994 LINES, sha256 e630889cf5fff18a ; TEXTS 1 OF 1.**
+    read back: **READ BACK AT THE REMOTE MAIN 3719623c: 1 OF 1 EQUAL ; THE TIP THE ACT PUSHED YES.**
+    no registry row, no source row and no line of MAP_OF_LEAN written ((7))
+  THE CORRIGENDUM LINES (gl) AND (gm): ENTERED, as (1) above
+  THE SIX ENTRIES OF [W]: BANKED at data/b829_author_words.txt by tools/standing/append.py before any clause resting on one ; none struck
+  THE LEADS OF [T](6):
+    (i) ENTIRE: CHECKED AND USED: differentiable_Λ₀ of each pair and Complex.differentiable_one_div_Gamma (Completed.lean :67, :75)
+    (ii) THE FUNCTIONAL EQUATION: CHECKED AND USED: famPair_Lambda_one_sub at each form (psi_Lambda0_one_sub, Completed.lean :83)
+    (iii) THE SERIES: CHECKED AND USED IN ANOTHER FORM: the two forms` series subtracted term by term (psiA_term, psiA_hasSum) and psiFn read as their half-difference by famZqFn_agrees at each form (psiFn_LSeries, Completed.lean :139), no Gamma value divided by
+    (iv) THE TAIL AND AN EDGE: CHECKED AND USED: |psiA k| <= (r0(k) + r1(k))/2 (psiA_abs_le), the tail`s geometric decay from 3/2 (psi_absTail_le_pow) and the edge at 3/2 + n (psi_exists_edge_nat, Edge.lean :125)
+    (v) THE HALF-PLANES OF psiLam: CHECKED AND USED IN ANOTHER FORM: a zero of psiLam is a zero of psiFn by its definition (psiLam_ne_zero_of_edge_le, Edge.lean :205), no factor`s nonvanishing needed ; the left one by psiLam_one_sub (:212)
+    (vi) NOT THE ZERO FUNCTION, FINITELY MANY IN A WINDOW, THE ORDER UNDER REFLECTION: CHECKED AND USED: psiLam(E) ≠ 0 the witness ; famA_zero_finite`s proof by an accumulation point copied at psiLam (psi_zero_finite, Config.lean :110) ; famRho_finite_window and famPairLam_order_one_sub not called, the order under reflection proved at psiLam (psiLam_order_one_sub, :82)
+    (vii) WHAT THE ROUTE LEAVES BEHIND: CHECKED AND USED: none of the three statements of the real axis named in code, LambdaQZeros not the carrier (data/b829_route_check.txt) ; the zeros of psiFn at 0, −1, −2, … carried to the act that counts by psiFn
+    (viii) FOR [T](4): CHECKED AND USED: famUt_step`s induction with |psiA| in the majorants (psi_Ut_step, LogDeriv.lean :59) ; the bound |lc psiA(n)| <= Λ(n)(1 + χ(n)) not stated
+    (ix) THE CHAIN AT A DIRICHLET CHARACTER: CHECKED AND USED IN PART: Zeta23.reflect and Zeta23.analyticOrderAt_conj_conj called as they stand (Config.lean :78, :96) ; chiZeroConfig`s pattern rewritten with the point E in the place of 2
+    (x) THE ORDER OF THE COMPLEX NUMBERS: NOT MET: no theorem of the act wanted it
+  THE SEAT`S PRICE FOR WHAT REMAINS (data/b829_remaining_price.txt): **THE PRICE: 2 TO 4 ACTS ; 1536 TO 1957 LINES OF NEW LEAN ; THIS ACT 868 LEAN LINES AGAINST 1106 OF THE CENSUS (RATIO 0.78) ; FILES NOT IN THE CENSUS 0.**
+    1. the bound on a right line and the growth in vertical strips: the census at FamGrowth.lean, (B) and (C) 334 lines to write, (A) 122 lines called as they stand
+    2. the count of the zeros in a window of unit height, the criterion`s one hypothesis (fam_config_criterion, Criterion/Halves.lean :65): the census at FamCount.lean, (B) and (C) 284 lines to write, (A) 73 lines called as they stand
+    3. the partial fraction and the good heights: the census at FamLandau.lean, FamHeights.lean, (B) and (C) 382 lines to write, (A) 156 lines called as they stand
+    4. the rectangle with its horizontals, no residue at 0 or at 1: the census at FamContour.lean, (B) and (C) 323 lines to write, (A) 0 lines called as they stand
+    5. the lines, the sum over the zeros and the full line: the census at FamLines.lean, FamZeroSum.lean, FamFullLine.lean, (B) and (C) 411 lines to write, (A) 306 lines called as they stand
+    6. the explicit formula with no pole term: the census at FamMain.lean, FamStatement.lean, (B) and (C) 202 lines to write, (A) 28 lines called as they stand
+    7. the criterion of [T](7), with the run from source and the tag v0.63: the census at Criterion.lean, (B) and (C) 21 lines to write, (A) 0 lines called as they stand
+    LINES: the lower figure 1536 (the remaining 1957 lines at the ratio 0.78), the upper figure 1957, the one to plan on
+    ACTS: 2 TO 4 (the lines at this act`s 868 Lean lines an act, the upper with one act more for the criterion`s run from source and the tag v0.63)
+    THE NEXT ACT OPENS WITH: the bound on a right line and the growth in vertical strips ; then the count of the zeros in a window of unit height, the criterion`s one hypothesis (fam_config_criterion, Criterion/Halves.lean :65)
+  THE LIST OF (3)(d): data/b829_writes_after_lock.txt, banked at step zero ; at a record close it runs from the root commit
+
+## THE CLAUSES OF (2), EACH WITH ITS USE OR NOT USED
+  (R396)(2)(a)   THE FOUR RUNS MOVED TO THE DEPOSIT ACT                         USED at step 2 (relay a32b0ab6): amendment row 1 ; data/b829_remote_heads.txt read in the post-push suite`s place, SIDE-explicit-formula among the repositories
+  (R396)(2)(b)   THE LATER PUSHES                                               USED: push-b829-preroot in the relay, brought forward to main before each push ; the papers` push branch push-b829-preroot for the ledger line (b829_PLACE-papers_push-b829-preroot_push_out.txt) ; push-b829-psi in the kernel, pushed alone with scratch at each kernel commit, not to main ; nothing deleted
+  (R396)(2)(c)   THE ARMS FOLLOW THE WORDS                                      USED at step zero: the worklist`s W_WORDS set to (R439)`s clauses, the W list banked with amendment row 1
+  (R396)(2)(d)   PROBE OUTPUT OUTSIDE THE TRACKED TREE                          USED: the seat`s makers and readers in the scratch folder (the carries, the census sums, the dispatch waits), the runs` artifacts under RUNS on the data volume
+  (R396)(2)(e)   BANKS PUSHED, THE PUSH CHECK READ BEFORE EACH PUSH             USED: the push check read before each push of a main ; it refused the papers` push of 23:31:44Z for step row 31 uncommitted, nothing pushed (events (33), defects (d))
+  (R396)(2)(f)   A ROW AFTER THE SEAL IN THE COUNTER`S FORM                     a record close takes no seal ; every row of the events and defects banks carries its actor and tag
+  (R396)(2)(g)   THE DEFAULT AT A REFUSAL OF THE CLOSE                          NOT USED: no refusal of the close met to this page
+  (R396)(2)(h)   THE HOST`S RESTART FLAG                                        USED at every commit: the flag read, none set
+  (R397)(2)(l)   THE PAPERS` COMMITS                                            USED: the ledger line in one papers commit (3719623c), its step row committed before the push, pushed and read back (**READ BACK AT THE REMOTE MAIN 3719623c: 1 OF 1 EQUAL ; THE TIP THE ACT PUSHED YES.**)
+  (R397)(2)(m)   THE CHAIN READ FIRST AFTER A SUMMARY                           KEPT at every boundary of the act (:92862, :93683, :94390, :95711 and after), writes lost 0 at each
+  (R399)(2)(p)   THE AMENDMENT ROWS FIRST                                       USED at step 2 (relay a32b0ab6), straight after the opening row
+  (R399)(2)(r)   PROBE OUTPUT OUT OF THE TRACKED TREE                           USED: as (R396)(2)(d) above
+  (R399)(2)(s)   THE CHAIN READ FIRST, THE OPENING LINE OF THE PROGRESS NOTE    KEPT as (R397)(2)(m) above ; the progress note written at the record close
+  (R400)(2)(v)   A PAPER WITH NO PREDECESSOR INSIDE                             NOT USED: no paper put to the gate ; the gated repository takes no file ((14))
+  (R401)(2)(w)   A REPAIR IS A FORWARD COMMIT                                   USED: group (d) mended forward once on the branch of the build, at dc7a3fed after dispatch 4 broke at 1da64f12 (events (28)), no statement of [T](4) changed ; LogDeriv.lean mended before its commit (events (26)) ; the ledger tool`s wording mended at fe743960 before its write (events (33)) ; this close tool mended forward 1 time(s) after its first commit ; no pushed commit rewritten
+  (R401)(2)(x)   A QUESTION THROUGH THE COMPOSER ALONE                          USED at the root alone, put as banked ; no question before it
+  (R401)(2)(y)   A TOOL`S SENTENCES SET AGAINST THEIR BANKS AT ITS DRY RUN      KEPT: the dispatch tool (controls 32 of 32), the differ (39 of 39), the route check`s control, the prints tool (6 of 6), the ledger tool (20 of 20) and the remote-heads reader each run against its controls ; this page dry before written
+  (R401)(2)(z)   AFTER A SUMMARY THE CHAIN READ IS THE NEXT CALL                KEPT as (R397)(2)(m) above
+  (R401)(2)(aa)  NO LINE QUOTED THAT HOLDS A ZERO`S FIGURE                      KEPT: nothing computed at a zero ; this page screened for the figures
+  (R402)(2)(ac)  [U3] AND THE EIGHT LETTERS                                     USED: carried unchanged ; no letter withdrawn, no pushed row rewritten
+  (R403)(2)(ae)  THE CONTINUATION AFTER A STOP                                  NOT USED: no stop ; the summaries met in this act were no stop
+  (R403)(2)(af)  EACH PART BANKED AND PUSHED BEFORE THE NEXT                    USED as (R439)(2)(dz) below, with defects (c)
+  (R404)(2)(t)   THE DELETE, NAMED                                              NOT USED: no branch deleted ; the branch of the build stands
+  (R405)(2)(ah)  STEP ZERO WHOLE                                                USED: step zero`s banks committed at ca1e92b6 (21:28:46Z, step 8) and pushed, before component 1
+  (R439)(2)(dy)  THE TOOLS AND THE BRANCH OF THE BUILD                          USED: b825`s kernel route with its control, the dispatch tool (f897b01e), the differ (b829_prints.py, 20ed8b46), the price tool (d25810ac), the prints tool, the ledger tool and the remote-heads reader (c536e917, the ledger tool mended at fe743960 before its write) and this close, each under this act`s name and committed before its run ; the route check by one new tool (2c4dfe8c) ; the branch of the build push-b829-psi cut from ec8ac850 at step zero, main not written, no tag
+  (R439)(2)(dz)  THE PARTS BY (2)(af)                                           USED: the four groups each its own kernel commit and dispatch with the restore on, each read before the next was begun ; each dispatch`s row committed before its send ; the kernel`s remote read before each kernel commit and before each push ; NOT KEPT at parts (a) to (c), the relay not pushed between them (defects (c)), pushed at 22:45:49Z and after part (d) at 23:22:50Z, after the ledger line`s step rows
+  (R439)(2)(ea)  THE REPEATS, RESTATED                                          USED: restated, numbered, at step zero and after each summary ; the step-rows words refused once (defects (b)) ; a step row uncommitted at a push (defects (d)) ; the tool committed before every run of it
+
+## THE DEFAULTS OF (10), EACH AS USED
+  the root`s answer not ready at the closing               -> the recommended option                       NOT USED: the root answered at 2026-12-17T23:48:22.904Z ; read at (13)
+  the papers` captures                                     -> staged after a masked read                   USED: the papers` push capture read masked before its stage, the repository and the account by role
+  the price over the ceiling                               -> stop building at the hour the close must begin NOT USED: the last group begun at 22:38:44Z, before 00:46:47Z ; the close begun before 02:49:11Z
+  a dispatch late at that hour                             -> read and printed                             NOT USED: every dispatch returned and was read before the next was sent
+  a stop of any kind                                       -> (2)(ae), no question                         NOT USED: no stop
+  a refusal of the close                                   -> (R396)(2)(g)                                 NOT USED: none met to this page
+  a NOT CLEAR naming [U3] alone                            -> the record close`s words, an event, no question NOT USED: none met to this page
+  a doubt the composer cannot carry                        -> the clause as written, the doubt an event    USED: the card`s ritual NOT CLEAR on the restatement not recorded, at the act`s start and after each summary, entered as events (4), (16), (22), (31) ; the act went on
+  a target that cannot be stated, or a step that wants a premise -> (4)(e), the group stopped and carried, no question NOT USED: [T](1) to [T](4) stated over the definitions as they stand at v0.62, no step wanted a premise
+  the host`s restart flag                                  -> an event, on by [W5]                         NOT USED: the flag never set at this act
+
+## THE READ-BACKS (each commit of the act against its remote, read once per repository)
+  relay: remote main 8bc53962 (read) ; commits 40 ; at or under the remote 40 ; step rows 31, each among the commits True
+  PLACE-papers: remote main 3719623c (read) ; commits 1 ; at or under the remote 1 ; step rows 1, each among the commits True
+  SIDE-explicit-formula: the remote branch push-b829-psi dc7a3fed ; the act`s commits 5 ; at or under it 5
+  the gated repository: remote main 6b4e434e ; the act`s commits after 6b4e434e: 0 (it takes no file at this act)
+  the remote heads: ### ### **THE REMOTE HEADS: REPOSITORIES 6, READ 6 ; REFS 16 ; EQUAL 16 ; NOT EQUAL 0 ; ABSENT 0 ; UNREAD 0 ; CONTROLS 9 OF 9 AS WANTED ; EACH REMOTE AT THE COMMITS WANTED**
+  the scans: ### ### **THE SCANS: BANKS 54 ; FERRY HITS 0 ; IDENTIFIER KINDS 0 BANKS ; HOST FORMS 0 ; PROFILE NAME 0 ; PROFILE PATHS 0 IN 0 BANKS ; CONTROLS 12 OF 12 AS WANTED ; 92 s ; WRITTEN.**
+
+## THE EVENTS AND DEFECTS
+  events 35 (data/b829_events.txt and the rows after the root) ; defects 4 (data/b829_defects.txt and the rows after the root), lettered a, b, c, d
+  the hook`s own bank: data/b829_hook_refusals.txt, its rows 2
+  the seat`s misses: data/b829_misses.txt
+
+## THE NAVIGATOR`S EXPECTATIONS, EACH READ ON ITS OWN
+  (N1) HOLDS -- group (a) COMPILED with its control ; each statement of [T](1) binds its variables alone, the series a half-plane Re s > 1 and the control s ≠ 0, s ≠ 1 as [T](5)(i) asks ; the helper psi_conj_of_real is stated over a general F with its hypotheses, discharged at psiLam ; a test
+  (N2) HOLDS -- group (b) COMPILED with its control signedEdge_control_iff ; a test
+  (N3) HOLDS -- group (c) COMPILED ; the route check: the three names of the real axis beyond 1 NO, LambdaQZeros NO, the carrier YES ; a test
+  (N4) HOLDS -- the Lean of the three required groups 623 lines (Completed.lean, Edge.lean, Config.lean), between 500 and 1,500 YES ; registered before its data ; a test
+  (N5) HOLDS -- files differing 5, beyond the print list and the new files: NONE ; by THE AXIOMS FILE ITSELF 59 of 59 new names within the three, outside or sorryAx 0 ; a test
+  (N6) HOLDS TO THIS PAGE -- questions put to the author but the root`s 0 ; commits not at their remote: NONE ; the kernel`s commits not at its branch: NONE ; the scans: ### ### **THE SCANS: BANKS 54 ; FERRY HITS 0 ; IDENTIFIER KINDS 0 BANKS ; HOST FORMS 0 ; PROFILE NAME 0 ; PROFILE PATHS 0 IN 0 BANKS ; CONTROLS 12 OF 12 AS WANTED ; 92 s ; WRITTEN.** ; a test
+
+## WHAT (11) LEAVES TO THE ACTS AFTER, EACH CARRIED BY ONE LINE
+  To the acts of the build after this one, each under its own ruling, in the order of the seat`s price above: 1. the bound on a right line and the growth in vertical strips ; 2. the count of the zeros in a window of unit height, the criterion`s one hypothesis (fam_config_criterion, Criterion/Halves.lean :65) ; 3. the partial fraction and the good heights ; 4. the rectangle with its horizontals, no residue at 0 or at 1 ; 5. the lines, the sum over the zeros and the full line ; 6. the explicit formula with no pole term ; 7. the criterion of [T](7), with the run from source and the tag v0.63.
+  What a paper may say after this act: nothing it does not say now ; the three papers that tell the comparison at the field go on saying that the criterion is not compiled at L(s, psi) ; no paper cites a branch.
+  To the sweep before the records: what (R438)(12) leaves to it.
+  To the navigator`s seat: no step (4)(e) names ; the route check`s reading, kept, with its one mention in prose (Config.lean :20) ; no name (5)(iii) names, 59 of 59 within the three ; the seat`s misses (data/b829_misses.txt) ; two helper theorems whose hypotheses reach beyond variables and an edge, each discharged inside the act: psi_Ut_sum_le binds Summable (psiVt E), which psi_lc_summable discharges by psi_Vt_summable, and psi_conj_of_real is stated over a general F with its hypotheses.
+  To the author`s word: each deposit ([W4]) ; the hits of b824`s scan in seven kernels` trees and the thirteen kernels with no licence file at their tags ; the path of a host in the relay`s history.
+  To the next act that edits tools: what b828`s closing leaves to it ; the one-call tool reads "the step rows for relay X and PLACE-papers Y" as no step-rows commit and writes a row of its own (defects (d)).
+
+## THE ROOT ((13))
+  the root`s answer: "Next build act, same route (Recommended)"
+  the act root: NOT YET MADE
+
+### ### **b829 CLOSED AS A RECORD CLOSE: GROUPS 4 OF 4 COMPILED, THE THREE REQUIRED COMPILED ; THE ROUTE KEPT ; DISPATCHES 5, ONE BROKE AND MENDED ; LINES 927 ; PRINTS 59 BY THE AXIOMS FILE, OUTSIDE THE THREE 0 ; NO RUN FROM SOURCE, NO TAG ; THE BRANCH push-b829-psi AT dc7a3fed MAY BE CONTINUED ; THE PRICE 2 TO 4 ACTS, 1536 TO 1957 LINES ; THE LEDGER LINE 1 ; QUESTIONS BUT THE ROOT`S 0 ; THE PAGE AT HOUR 3.19 OF 7.46 WITH THE ROOT`S WAIT APART.**
