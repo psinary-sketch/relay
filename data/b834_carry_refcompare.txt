@@ -1,0 +1,87 @@
+b834 -- THE CARRY BY DIFF (tools/standing/carry.py): tools/b833_refcompare.py -> tools/b834_refcompare.py (2026-12-18T19:05:07Z)
+
+### the substitution alone (b833 -> b834, R443 -> R444); 328 lines, 28 changed
+### SHIFTED PAST WHAT EXISTS: :2 b834_refcompare; :248 b834_refcompare
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b833_refcompare.py
+  +++ tools/b834_refcompare.py
+  @@ -2,6 +2,6 @@
+  -"""tools/b833_refcompare.py -- b833, (R443)(2)(cx), the gate reads of the papers acts before this one, the reference tool run as b782's (7)
+  -ran it: b833, (R443)(2)(ek): carried from tools/b828_refcompare.py by tools/standing/carry.py (data/b833_carry_refcompare.txt; b828 ->
+  -b833, R438 -> R443), then by scratch mk_gate833.py its count 3 and its labels (THE THREE PAPERS), the label (2)(ek). b828's set its count
+  -2; b827's paragraph, as carried: b833, (R443)(2)(ds): carried from tools/b826_refcompare.py by tools/standing/carry.py (data/b833_carry_refcompare.txt; b826 ->
+  -b833, R436 -> R443), then by scratch mk_gate827.py the label (2)(ds); its count 3 and its labels as b826 set them. b826's paragraph, as
+  -carried: b833, (R443)(2)(dp): carried from tools/b823_refcompare.py by tools/standing/carry.py (data/b833_carry_refcompare.txt), then by
+  +"""tools/b834_refcompare.py -- b834, (R444)(2)(cx), the gate reads of the papers acts before this one, the reference tool run as b782's (7)
+  +ran it: b834, (R444)(2)(ek): carried from tools/b828_refcompare.py by tools/standing/carry.py (data/b834_carry_refcompare.txt; b828 ->
+  +b834, R438 -> R444), then by scratch mk_gate833.py its count 3 and its labels (THE THREE PAPERS), the label (2)(ek). b828's set its count
+  +2; b827's paragraph, as carried: b834, (R444)(2)(ds): carried from tools/b826_refcompare.py by tools/standing/carry.py (data/b834_carry_refcompare.txt; b826 ->
+  +b834, R436 -> R444), then by scratch mk_gate827.py the label (2)(ds); its count 3 and its labels as b826 set them. b826's paragraph, as
+  +carried: b834, (R444)(2)(dp): carried from tools/b823_refcompare.py by tools/standing/carry.py (data/b834_carry_refcompare.txt), then by
+  @@ -9,1 +9,1 @@
+  -b833, (R443)(2)(dg): carried from tools/b822_refcompare.py by tools/standing/fold.py carry (data/b833_carry_refcompare.txt), then by
+  +b834, (R444)(2)(dg): carried from tools/b822_refcompare.py by tools/standing/fold.py carry (data/b834_carry_refcompare.txt), then by
+  @@ -11,1 +11,1 @@
+  -b833, (R443)(2)(dd): carried from tools/b822_refcompare.py by tools/standing/fold.py carry (data/b833_carry_refcompare.txt), then by
+  +b834, (R444)(2)(dd): carried from tools/b822_refcompare.py by tools/standing/fold.py carry (data/b834_carry_refcompare.txt), then by
+  @@ -13,1 +13,1 @@
+  -b833, (R443)(2)(da): carried from tools/b822_refcompare.py by tools/standing/fold.py carry (data/b833_carry_refcompare.txt), then by the
+  +b834, (R444)(2)(da): carried from tools/b822_refcompare.py by tools/standing/fold.py carry (data/b834_carry_refcompare.txt), then by the
+  @@ -16,1 +16,1 @@
+  -of (R443)(4), each EQUAL, The Control at Discriminant -23 among them (no --accepted route used at this act) -- tools/refcompare.py's
+  +of (R444)(4), each EQUAL, The Control at Discriminant -23 among them (no --accepted route used at this act) -- tools/refcompare.py's
+  @@ -24,1 +24,1 @@
+  -  write   the same, then bank data/b833_refcompare.txt (mode x)
+  +  write   the same, then bank data/b834_refcompare.txt (mode x)
+  @@ -47,2 +47,2 @@
+  -import b833_worklist as K      # noqa: E402
+  -import b833_keys as KT         # noqa: E402
+  +import b834_worklist as K      # noqa: E402
+  +import b834_keys as KT         # noqa: E402
+  @@ -52,2 +52,2 @@
+  -ACT, NL = 'b833', '\n'
+  -BANK = os.path.join(D, 'b833_refcompare.txt')
+  +ACT, NL = 'b834', '\n'
+  +BANK = os.path.join(D, 'b834_refcompare.txt')
+  @@ -55,1 +55,1 @@
+  -# ### (data/b833_editions_accepted.json), banked apart, for its gate; the comparison as kept
+  +# ### (data/b834_editions_accepted.json), banked apart, for its gate; the comparison as kept
+  @@ -58,2 +58,2 @@
+  -    BANK = os.path.join(D, 'b833_refcompare_accepted.txt')
+  -NED = 1 if ACC else 3   # ### b833, (R443)(2)(ek): the three editions written (b823's line: 5, (2)(dg))
+  +    BANK = os.path.join(D, 'b834_refcompare_accepted.txt')
+  +NED = 1 if ACC else 3   # ### b834, (R444)(2)(ek): the three editions written (b823's line: 5, (2)(dg))
+  @@ -148,1 +148,1 @@
+  -    # ### b833, (R443)(2)(da): the ten editions written by keys, in part 2's order (the editions bank's papers whose verdict is EQUAL, the
+  +    # ### b834, (R444)(2)(da): the ten editions written by keys, in part 2's order (the editions bank's papers whose verdict is EQUAL, the
+  @@ -150,1 +150,1 @@
+  -    eds = [e for e in json.load(open(os.path.join(D, 'b833_editions.json'), encoding='utf-8'))['papers'] if e.get('verdict') == 'EQUAL']
+  +    eds = [e for e in json.load(open(os.path.join(D, 'b834_editions.json'), encoding='utf-8'))['papers'] if e.get('verdict') == 'EQUAL']
+  @@ -152,1 +152,1 @@
+  -        eds = [e for e in json.load(open(os.path.join(D, 'b833_editions_accepted.json'), encoding='utf-8'))['papers']
+  +        eds = [e for e in json.load(open(os.path.join(D, 'b834_editions_accepted.json'), encoding='utf-8'))['papers']
+  @@ -236,3 +236,3 @@
+  -        # ### b817 mend (defect (d)), carried: the label is the first paper's own. b833, (R443)(2)(da): the first paper of part 2 is Simplicity of
+  -        # ### Riemann Zeros (data/b833_editions.json, its first row), its title holding the word "Simplicity" (b822's line read "Pair")
+  -        # ### b833, (R443)(2)(dd): the first paper of part 2 is Invariance Barriers in Analytic Number Theory (data/b833_editions.json, its
+  +        # ### b817 mend (defect (d)), carried: the label is the first paper's own. b834, (R444)(2)(da): the first paper of part 2 is Simplicity of
+  +        # ### Riemann Zeros (data/b834_editions.json, its first row), its title holding the word "Simplicity" (b822's line read "Pair")
+  +        # ### b834, (R444)(2)(dd): the first paper of part 2 is Invariance Barriers in Analytic Number Theory (data/b834_editions.json, its
+  @@ -240,1 +240,1 @@
+  -        lab = 'Control' if ACC else 'Structure'   # ### b833: the first paper of part 2 is Which Structure Confines the Zeros? (data/b833_editions.json, its first row)
+  +        lab = 'Control' if ACC else 'Structure'   # ### b834: the first paper of part 2 is Which Structure Confines the Zeros? (data/b834_editions.json, its first row)
+  @@ -247,2 +247,2 @@
+  -    out = ['%s -- (R443)(2)(cx), AS b782`S (7) RAN IT: EACH REFERENCE LINE OF THE THREE PAPERS SET BESIDE THE MAPS OF (R387), (R388) AND (R390) BY '
+  -           'tools/refcompare.py`s COMPARISON, AS KEPT, through tools/b833_refcompare.py %s (%s); the papers` HEAD %s' % (ACT, mode, stamp, phead), '',
+  +    out = ['%s -- (R444)(2)(cx), AS b782`S (7) RAN IT: EACH REFERENCE LINE OF THE THREE PAPERS SET BESIDE THE MAPS OF (R387), (R388) AND (R390) BY '
+  +           'tools/refcompare.py`s COMPARISON, AS KEPT, through tools/b834_refcompare.py %s (%s); the papers` HEAD %s' % (ACT, mode, stamp, phead), '',
+  @@ -296,1 +296,1 @@
+  -    verdict = ('### ### **REFCOMPARE FOR b833: PAPERS %d ; ROWS %d ; AGREES %d ; DIFFERS %d ; NOT IN THE MAP %d (SAYING READ %d, NO SOURCE ROW FOUND %d, '
+  +    verdict = ('### ### **REFCOMPARE FOR b834: PAPERS %d ; ROWS %d ; AGREES %d ; DIFFERS %d ; NOT IN THE MAP %d (SAYING READ %d, NO SOURCE ROW FOUND %d, '
+
+### ### **CARRIED tools/b834_refcompare.py ; LINES 328 ; CHANGED 28 ; SHIFTED 2 (WRITTEN BY --shifted) ; CITES OF AN ABSENT BANK 0**
