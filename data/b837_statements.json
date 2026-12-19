@@ -1,0 +1,125 @@
+{
+ "act": "b837",
+ "at": "2026-12-19T17:47:47Z",
+ "pp_head": "2b61965a807ae2f6eb5f54b7eb22443238096e7e",
+ "tag": "v0.63",
+ "tag_commit": "4a5ce55796b9203c29f73a484268dbfb09c5cd25",
+ "source": "day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_13.md",
+ "edition": "day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_14.md",
+ "comp_bytes": 34657,
+ "comp_sha": "676a403acb35191efac8911a6a2b7502ddde682838bd9d96c390ea1da9ec6d9d",
+ "edition_bytes": 36135,
+ "edition_sha": "e9ddbae8fec5a08d9df71cc55c4673a4cfcad7a1153694dbcbe30de5dfe4ab61",
+ "parts": [
+  {
+   "name": "classK",
+   "label": "C1",
+   "decl": "B321.classK",
+   "row_line": 45,
+   "tag": "SIDE-explicit-formula v0.63",
+   "file": "SIDEExplicitFormula/H2Sign.lean",
+   "line": 24,
+   "block": "def classK (k : ℝ → ℂ) : Prop :=",
+   "why": null
+  },
+  {
+   "name": "h2_sign_iff_rh",
+   "label": "T",
+   "decl": "B321.h2_sign_iff_rh",
+   "row_line": 48,
+   "tag": "SIDE-explicit-formula v0.63",
+   "file": "SIDEExplicitFormula/OnePageStatement.lean",
+   "line": 65,
+   "block": "theorem h2_sign_iff_rh : B321.h2_sign ↔ RiemannHypothesis :=",
+   "why": null
+  },
+  {
+   "name": "controlFailureExists",
+   "label": "C13",
+   "decl": "Window.controlFailureExists",
+   "row_line": 58,
+   "tag": "SIDE-explicit-formula v0.63",
+   "file": "SIDEExplicitFormula/Window/ArithNeg.lean",
+   "line": 31,
+   "block": "theorem controlFailureExists : B321.ControlFailureExists :=",
+   "why": null
+  },
+  {
+   "name": "fam_criterion_of_represents_one",
+   "label": "C35",
+   "decl": "Schema.ZQFamily.fam_criterion_of_represents_one",
+   "row_line": 80,
+   "tag": "SIDE-explicit-formula v0.63",
+   "file": "SIDEExplicitFormula/Schema/ZQ/Criterion/Criterion.lean",
+   "line": 50,
+   "block": "theorem fam_criterion_of_represents_one (Q : BinForm) (h : famR Q 1 ≠ 0) :\n    (∀ k : ℝ → ℂ, B321.classK k → 0 ≤ B321.poleTerm k - primeTermQ (famC Q) k + famArch Q k) ↔\n      ∀ ρ ∈ LambdaQZeros (famZqFn Q (famShape_of_represents_one Q h)), ρ.re = 1 / 2 :=",
+   "why": null
+  },
+  {
+   "name": "psi_criterion",
+   "label": "C41",
+   "decl": "Schema.Field23.psi_criterion",
+   "row_line": 86,
+   "tag": "SIDE-explicit-formula v0.63",
+   "file": "SIDEExplicitFormula/Schema/Field23/Psi/Criterion.lean",
+   "line": 42,
+   "block": "theorem psi_criterion :\n    (∀ k : ℝ → ℂ, B321.classK k → 0 ≤ -primeTermQ (lc psiA) k + famArch ZQFamily.control k) ↔\n      ∀ s : ℂ, psiLam s = 0 → s.re = 1 / 2 :=",
+   "why": null
+  }
+ ],
+ "missing": [],
+ "controls": [
+  [
+   "the tag v0.63 at its commit 4a5ce557 (read 4a5ce557)",
+   true
+  ],
+  [
+   "(a): the criterion paper`s composition with every key at part 2`s size and sha256 (34657 bytes, 676a403acb35191e ; part 2 34657, 676a403acb35191e)",
+   true
+  ],
+  [
+   "classK: the statement equals the file`s text at the tag from its line to its first sign, character for character (32 characters)",
+   true
+  ],
+  [
+   "h2_sign_iff_rh: the statement equals the file`s text at the tag from its line to its first sign, character for character (60 characters)",
+   true
+  ],
+  [
+   "controlFailureExists: the statement equals the file`s text at the tag from its line to its first sign, character for character (59 characters)",
+   true
+  ],
+  [
+   "fam_criterion_of_represents_one: the statement equals the file`s text at the tag from its line to its first sign, character for character (256 characters)",
+   true
+  ],
+  [
+   "psi_criterion: the statement equals the file`s text at the tag from its line to its first sign, character for character (163 characters)",
+   true
+  ],
+  [
+   "the five found by the paper`s rows: 5 of 5 (named by no row: none)",
+   true
+  ],
+  [
+   "no statement holds a figure (15) forbids: 0 held",
+   true
+  ],
+  [
+   "THE CONTROL ((4)(e)), before the table is set: fam_criterion_of_represents_one`s block read back from the composition with the table, written to a scratch file outside every repository, equals the file`s text at the tag, character for character (256 characters ; the file`s 256)",
+   true
+  ],
+  [
+   "PLANTED: the same block with one character changed reads DIFFERS (True)",
+   true
+  ],
+  [
+   "the edition`s text less the table equals the composition (the table the one change)",
+   true
+  ],
+  [
+   "the table set after the last row of the Correspondence and before the heading of the Placement (the table`s 38 lines, :88 to :125 of the edition)",
+   true
+  ]
+ ]
+}

@@ -1,0 +1,95 @@
+b837 -- (R447)(4)(e): THE FIVE STATEMENTS PRINTED WHOLE IN THE CRITERION PAPER, read 2026-12-19T17:47:46Z by tools/b837_statements.py bank; the papers` repository at HEAD 2b61965a; SIDE-explicit-formula at v0.63 4a5ce557
+
+## THE PARTS, in the order of the paper`s rows: label | declaration | file :line at SIDE-explicit-formula v0.63 | the row`s line in the composition | printed
+  C1 | B321.classK | SIDEExplicitFormula/H2Sign.lean :24 | :45 | PRINTED
+  T | B321.h2_sign_iff_rh | SIDEExplicitFormula/OnePageStatement.lean :65 | :48 | PRINTED
+  C13 | Window.controlFailureExists | SIDEExplicitFormula/Window/ArithNeg.lean :31 | :58 | PRINTED
+  C35 | Schema.ZQFamily.fam_criterion_of_represents_one | SIDEExplicitFormula/Schema/ZQ/Criterion/Criterion.lean :50 | :80 | PRINTED
+  C41 | Schema.Field23.psi_criterion | SIDEExplicitFormula/Schema/Field23/Psi/Criterion.lean :42 | :86 | PRINTED
+
+## EACH STATEMENT BESIDE THE LINES OF THE FILE IT WAS COPIED FROM (the file at SIDE-explicit-formula v0.63, its lines numbered; the statement as printed)
+
+### C1 `B321.classK`, SIDEExplicitFormula/H2Sign.lean :24 to :24
+  file :24 | def classK (k : ℝ → ℂ) : Prop :=
+  printed  | def classK (k : ℝ → ℂ) : Prop :=
+
+### T `B321.h2_sign_iff_rh`, SIDEExplicitFormula/OnePageStatement.lean :65 to :65
+  file :65 | theorem h2_sign_iff_rh : B321.h2_sign ↔ RiemannHypothesis :=
+  printed  | theorem h2_sign_iff_rh : B321.h2_sign ↔ RiemannHypothesis :=
+
+### C13 `Window.controlFailureExists`, SIDEExplicitFormula/Window/ArithNeg.lean :31 to :31
+  file :31 | theorem controlFailureExists : B321.ControlFailureExists :=
+  printed  | theorem controlFailureExists : B321.ControlFailureExists :=
+
+### C35 `Schema.ZQFamily.fam_criterion_of_represents_one`, SIDEExplicitFormula/Schema/ZQ/Criterion/Criterion.lean :50 to :52
+  file :50 | theorem fam_criterion_of_represents_one (Q : BinForm) (h : famR Q 1 ≠ 0) :
+  file :51 |     (∀ k : ℝ → ℂ, B321.classK k → 0 ≤ B321.poleTerm k - primeTermQ (famC Q) k + famArch Q k) ↔
+  file :52 |       ∀ ρ ∈ LambdaQZeros (famZqFn Q (famShape_of_represents_one Q h)), ρ.re = 1 / 2 := by
+  printed  | theorem fam_criterion_of_represents_one (Q : BinForm) (h : famR Q 1 ≠ 0) :
+  printed  |     (∀ k : ℝ → ℂ, B321.classK k → 0 ≤ B321.poleTerm k - primeTermQ (famC Q) k + famArch Q k) ↔
+  printed  |       ∀ ρ ∈ LambdaQZeros (famZqFn Q (famShape_of_represents_one Q h)), ρ.re = 1 / 2 :=
+
+### C41 `Schema.Field23.psi_criterion`, SIDEExplicitFormula/Schema/Field23/Psi/Criterion.lean :42 to :44
+  file :42 | theorem psi_criterion :
+  file :43 |     (∀ k : ℝ → ℂ, B321.classK k → 0 ≤ -primeTermQ (lc psiA) k + famArch ZQFamily.control k) ↔
+  file :44 |       ∀ s : ℂ, psiLam s = 0 → s.re = 1 / 2 := by
+  printed  | theorem psi_criterion :
+  printed  |     (∀ k : ℝ → ℂ, B321.classK k → 0 ≤ -primeTermQ (lc psiA) k + famArch ZQFamily.control k) ↔
+  printed  |       ∀ s : ℂ, psiLam s = 0 → s.re = 1 / 2 :=
+
+## THE TABLE AS SET (its lines, between the Correspondence`s last row and the Placement`s heading)
+  | ### The statements, printed whole
+  | 
+  | Each statement is copied from the kernel at the tag of its row, from the declaration's opening word to the sign that opens its proof.
+  | 
+  | **C1** · `B321.classK` · `SIDEExplicitFormula/H2Sign.lean` :24, SIDE-explicit-formula v0.63
+  | 
+  | ```lean
+  | def classK (k : ℝ → ℂ) : Prop :=
+  | ```
+  | 
+  | **T** · `B321.h2_sign_iff_rh` · `SIDEExplicitFormula/OnePageStatement.lean` :65, SIDE-explicit-formula v0.63
+  | 
+  | ```lean
+  | theorem h2_sign_iff_rh : B321.h2_sign ↔ RiemannHypothesis :=
+  | ```
+  | 
+  | **C13** · `Window.controlFailureExists` · `SIDEExplicitFormula/Window/ArithNeg.lean` :31, SIDE-explicit-formula v0.63
+  | 
+  | ```lean
+  | theorem controlFailureExists : B321.ControlFailureExists :=
+  | ```
+  | 
+  | **C35** · `Schema.ZQFamily.fam_criterion_of_represents_one` · `SIDEExplicitFormula/Schema/ZQ/Criterion/Criterion.lean` :50, SIDE-explicit-formula v0.63
+  | 
+  | ```lean
+  | theorem fam_criterion_of_represents_one (Q : BinForm) (h : famR Q 1 ≠ 0) :
+  |     (∀ k : ℝ → ℂ, B321.classK k → 0 ≤ B321.poleTerm k - primeTermQ (famC Q) k + famArch Q k) ↔
+  |       ∀ ρ ∈ LambdaQZeros (famZqFn Q (famShape_of_represents_one Q h)), ρ.re = 1 / 2 :=
+  | ```
+  | 
+  | **C41** · `Schema.Field23.psi_criterion` · `SIDEExplicitFormula/Schema/Field23/Psi/Criterion.lean` :42, SIDE-explicit-formula v0.63
+  | 
+  | ```lean
+  | theorem psi_criterion :
+  |     (∀ k : ℝ → ℂ, B321.classK k → 0 ≤ -primeTermQ (lc psiA) k + famArch ZQFamily.control k) ↔
+  |       ∀ s : ℂ, psiLam s = 0 → s.re = 1 / 2 :=
+  | ```
+  | 
+
+## THE CONTROLS
+  the tag v0.63 at its commit 4a5ce557 (read 4a5ce557)                                                                                                                       AS WANTED
+  (a): the criterion paper`s composition with every key at part 2`s size and sha256 (34657 bytes, 676a403acb35191e ; part 2 34657, 676a403acb35191e)                         AS WANTED
+  classK: the statement equals the file`s text at the tag from its line to its first sign, character for character (32 characters)                                           AS WANTED
+  h2_sign_iff_rh: the statement equals the file`s text at the tag from its line to its first sign, character for character (60 characters)                                   AS WANTED
+  controlFailureExists: the statement equals the file`s text at the tag from its line to its first sign, character for character (59 characters)                             AS WANTED
+  fam_criterion_of_represents_one: the statement equals the file`s text at the tag from its line to its first sign, character for character (256 characters)                 AS WANTED
+  psi_criterion: the statement equals the file`s text at the tag from its line to its first sign, character for character (163 characters)                                   AS WANTED
+  the five found by the paper`s rows: 5 of 5 (named by no row: none)                                                                                                         AS WANTED
+  no statement holds a figure (15) forbids: 0 held                                                                                                                           AS WANTED
+  THE CONTROL ((4)(e)), before the table is set: fam_criterion_of_represents_one`s block read back from the composition with the table, written to a scratch file outside every repository, equals the file`s text at the tag, character for character (256 characters ; the file`s 256) AS WANTED
+  PLANTED: the same block with one character changed reads DIFFERS (True)                                                                                                    AS WANTED
+  the edition`s text less the table equals the composition (the table the one change)                                                                                        AS WANTED
+  the table set after the last row of the Correspondence and before the heading of the Placement (the table`s 38 lines, :88 to :125 of the edition)                          AS WANTED
+
+### ### **THE CRITERION PAPER day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_13.md -> day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_14.md: THE COMPOSITION 34657 bytes, sha256 676a403acb35191e (PART 2`S) ; THE EDITION WITH THE TABLE 36135 bytes, sha256 e9ddbae8fec5a08d ; STATEMENTS PRINTED 5 OF 5 ; NOT PRINTED 0 ; NAMED BY NO ROW 0 ; CONTROLS 13 OF 13 AS WANTED ; BANKED.**
