@@ -246,10 +246,14 @@ def run(mode):
     prb = block_from(pl, cr[0]) if cr else None
     ctl.append(('PLANTED: the same block with one character changed reads DIFFERS (%s)' % (prb != ks), bool(cr) and prb is not None and prb != ks))
     ctl.append(('the edition`s text less the table equals the composition (the table the one change)', ed.replace(NL.join(table(out, missing)) + NL, '', 1) == full))
-    ctl.append(('the table set after the last row of the Correspondence and before the heading of the Placement',
-                ed.split(NL)[ed.split(NL).index(HEADING) - 2].startswith('| ') and ed.split(NL)[ed.split(NL).index(HEADING) + len(table(out, missing))] == '## Placement'))
+    # ### counted in lines of the joined table (a part's block holds several lines; the dry of 17:44:59Z counted its items and read NOT AS WANTED)
+    TL = NL.join(table(out, missing)).split(NL)
+    EL = ed.split(NL)
+    hi = EL.index(HEADING)
+    ctl.append(('the table set after the last row of the Correspondence and before the heading of the Placement (the table`s %d lines, :%d to :%d of the edition)' % (
+        len(TL), hi + 1, hi + len(TL)), EL[hi - 2].startswith('| ') and EL[hi - 1] == '' and EL[hi:hi + len(TL)] == TL and EL[hi + len(TL)] == '## Placement'))
     W += ['', '## THE TABLE AS SET (its lines, between the Correspondence`s last row and the Placement`s heading)']
-    W += ['  | %s' % x for x in table(out, missing)]
+    W += ['  | %s' % x for x in TL]
     W += ['', '## THE CONTROLS']
     W += ['  %-170s %s' % (w, 'AS WANTED' if c else 'NOT AS WANTED') for w, c in ctl]
     allok = all(c for _w, c in ctl)
