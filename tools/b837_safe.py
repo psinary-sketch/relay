@@ -121,6 +121,13 @@ WORDS = {
         '## THE ITEMS: 0 -- the gate of The Pair {2, 3} and the Seven Quadratic Fields v1.9 prints no item; by (6)(d) it enters without a question.'),
     'US': (FERRY, 'data/b837_gate_read_US.txt', C6C, '(6)(d)',
         '## THE ITEMS: 0 -- the gate of The Unconditional Surround of ξ v1.13 prints no item; by (6)(d) it enters without a question.'),
+    # ### b837, (R447)(6)(e): the five whose gate reads print an item, on the author`s answer to the one question (data/b837_put_1.json, put
+    # ### 20:46:33Z, answered 20:51:40Z, banked by fold.py record answers in data/b837_author_answers.txt, the needle once there)
+    'APTS': (ANSWERS, 'data/b837_put_1.json', 'Do the five enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
+    'EXCL': (ANSWERS, 'data/b837_put_1.json', 'Do the five enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
+    'SEVEN': (ANSWERS, 'data/b837_put_1.json', 'Do the five enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
+    'OPP': (ANSWERS, 'data/b837_put_1.json', 'Do the five enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
+    'WSC': (ANSWERS, 'data/b837_put_1.json', 'Do the five enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
 }
 
 # ### a word typed by the author in place of a menu's answer: none at this act yet; '_T' is the planted control's alone (selftest (24))
