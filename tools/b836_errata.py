@@ -142,7 +142,8 @@ def group(i):
 def change(key, keys):
     """b836: each key of group X by its words and id; the keys of groups S and R counted; a paper with no key of group X says that its rows
     are cited at v0.63 and that its text is otherwise as it stood ((9)(b))"""
-    X = [(i, d) for i, d in keys if group(i) == 'X']
+    # ### b836: part 2 names CT-X2 and CT-X5 by their section alone ("6: ...", "6, ..."); the line says §6
+    X = [(i, re.sub(r'^(\d+)([:,] )', '§\\1\\2', d)) for i, d in keys if group(i) == 'X']
     nS = sum(1 for i, _d in keys if group(i) == 'S')
     nR = sum(1 for i, _d in keys if group(i) == 'R')
     nV = sum(1 for i, _d in keys if group(i) == 'V')
@@ -158,10 +159,10 @@ def change(key, keys):
     if X:
         s = ('The edition takes %d key%s of group X of part 2%s: %s' % (len(X), '' if len(X) == 1 else 's', vk,
                                                                        '; '.join('%s (%s)' % (d, i) for i, d in X)))
-        s += ('; and %s.' % ' and '.join(pins)) if pins else '.'
+        s += ('. Beside them it takes %s.' % '; and '.join(pins)) if pins else '.'
     else:
         s = ('The edition takes the pins and the re-pin alone%s: %s; its rows of SIDE-explicit-formula are cited at v0.63, and its text is '
-             'otherwise as it stood.' % (vk, ' and '.join(pins)))
+             'otherwise as it stood.' % (vk, '; and '.join(pins)))
     n = items_of(key)
     if n == 0:
         s += (' Its gate printed no item, and it entered the gated repository by `(R446)`(6)(d) (relay `data/b836_gate_read_%s.txt`, '
