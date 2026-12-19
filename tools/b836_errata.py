@@ -159,7 +159,7 @@ def change(key, keys):
     if X:
         s = ('The edition takes %d key%s of group X of part 2%s: %s' % (len(X), '' if len(X) == 1 else 's', vk,
                                                                        '; '.join('%s (%s)' % (d, i) for i, d in X)))
-        s += ('. Beside them it takes %s.' % '; and '.join(pins)) if pins else '.'
+        s += ('. Beside %s it takes %s.' % ('it' if len(X) == 1 else 'them', '; and '.join(pins))) if pins else '.'
     else:
         s = ('The edition takes the pins and the re-pin alone%s: %s; its rows of SIDE-explicit-formula are cited at v0.63, and its text is '
              'otherwise as it stood.' % (vk, '; and '.join(pins)))
