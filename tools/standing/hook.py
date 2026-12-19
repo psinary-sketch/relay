@@ -737,10 +737,56 @@ def judge(tool, inp, relay=RELAY, ctx=None):
     return None
 
 
-def refuse(kind, detail, tool, inp, relay=RELAY):
-    stamp = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+HOST_PATH = '<host path>'   # ### v1.40.28, (R446)(3)(f), b836: the words written in the place of each folder of the host and each path under its profile
+
+
+def _profile_heads():
+    """v1.40.28, (R446)(3)(f), b836: the host's profile folder in the long form and in the short form the host gives it (Windows'
+    GetShortPathNameW), read at run time and never typed; a failure of the short read leaves the long form alone."""
+    home = os.path.expanduser('~')
+    heads = [home]
+    try:
+        import ctypes
+        buf = ctypes.create_unicode_buffer(1024)
+        if ctypes.windll.kernel32.GetShortPathNameW(home, buf, 1024) and buf.value not in heads:
+            heads.append(buf.value)
+    except Exception:  # noqa: BLE001
+        pass
+    return heads
+
+
+def profile_mask(s):
+    """v1.40.28, (R446)(3)(f), b836 ((R445)'s defect (i), b833's (d)): the refusal row held a path under the host's profile in its short
+    form, which hostmask.py (the papers` repository's folders alone) does not read. Each path under the profile, in the long and the short
+    form, in each spelling (forward slashes, back slashes, back slashes doubled as a json string holds them, git bash's /c/... form), is
+    written HOST_PATH to the end of its run of path characters; each profile folder's name standing alone is written HOST_PATH; any other
+    drive's Users folder with a name after it likewise. Any other text is returned as it is; the hook never fails on it."""
+    if not isinstance(s, str):
+        return s
+    try:
+        forms, names = set(), set()
+        for h in _profile_heads():
+            p = h.replace('\\', '/').rstrip('/')
+            forms |= {p, p.replace('/', '\\'), p.replace('/', '\\\\')}
+            if len(p) > 2 and p[1] == ':':
+                forms |= {'/' + p[0].lower() + p[2:], '/' + p[0].upper() + p[2:]}
+            names.add(os.path.basename(p))
+        tail = r'''[^\s"'`|;,)<>]*'''
+        for f in sorted(forms, key=len, reverse=True):
+            s = re.sub(re.escape(f) + tail, lambda _m: HOST_PATH, s, flags=re.I)
+        s = re.sub(r'(?:[A-Za-z]:|/[A-Za-z])(?:\\\\|\\|/)Users(?:\\\\|\\|/)' + tail, lambda _m: HOST_PATH, s, flags=re.I)
+        for n in sorted(names, key=len, reverse=True):
+            if len(n) >= 3:
+                s = re.sub(r'(?<![A-Za-z0-9_])' + re.escape(n) + r'(?![A-Za-z0-9_])', lambda _m: HOST_PATH, s, flags=re.I)
+    except Exception:  # noqa: BLE001
+        pass
+    return s
+
+
+def refusal_row(stamp, kind, detail, tool, inp):
+    """v1.40.28: the refusal bank's row as refuse() writes it, masked by hostmask.py and then by profile_mask, so the control reads the
+    writer's own composition."""
     shown = inp.get('command') if tool != 'Read' else inp.get('file_path')
-    reason = 'REFUSED %s: %s. ROW ENFORCED: %s' % (kind, detail, ROWS[kind])
     shown_s = json.dumps(shown, ensure_ascii=False)
     try:   # ### v1.38.32, (R380)(8) [K32], b770: the row masked by tools/standing/hostmask.py, loaded by its path, before its cut; the hook never fails on it
         import importlib.util as _ilu
@@ -750,13 +796,62 @@ def refuse(kind, detail, tool, inp, relay=RELAY):
         shown_s, detail = _hm.mask(shown_s), _hm.mask(detail)
     except Exception:  # noqa: BLE001
         pass
+    shown_s, detail = profile_mask(shown_s), profile_mask(detail)   # ### v1.40.28, (R446)(3)(f): after the papers' mask, before the cut
+    return '%s | %s | %s | %s | %s\n' % (stamp, kind, tool, shown_s[:300], detail)
+
+
+def refuse(kind, detail, tool, inp, relay=RELAY):
+    stamp = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    reason = 'REFUSED %s: %s. ROW ENFORCED: %s' % (kind, detail, ROWS[kind])
+    row = refusal_row(stamp, kind, detail, tool, inp)
     try:
         with open(refusals_path(relay), 'a', encoding='utf-8', newline='\n') as f:
-            f.write('%s | %s | %s | %s | %s\n' % (stamp, kind, tool, shown_s[:300],
-                                                   detail))
+            f.write(row)
     except OSError:
         pass
     return reason
+
+
+def maskcontrol():
+    """v1.40.28, (R446)(3)(f): THE TWO CONTROLS, no path printed. (1) A refused command planted with a path under the profile in each form
+    (long and short, each spelling) is written through refusal_row to a bank in a temporary folder and read back: no form of the profile and
+    no profile folder name stands in it, and HOST_PATH stands once for each planted path. (2) A refused command with no path is written the
+    same way and read back word for word. Counts alone printed."""
+    import tempfile
+    heads = _profile_heads()
+    planted = []
+    for h in heads:
+        p = h.replace('\\', '/').rstrip('/')
+        sp = [p + '/x/a.py', p.replace('/', '\\') + '\\x\\a.py', '/' + p[0].lower() + p[2:] + '/x/a.py']
+        planted += [('Bash', {'command': 'python -X utf8 -u "%s" dry' % q}) for q in sp] + [('Read', {'file_path': p.replace('/', '\\') + '\\x\\a.py'})]
+    clean = ('Bash', {'command': 'git status --short && git log --oneline -3'})
+    d = tempfile.mkdtemp(prefix='hookmask_')
+    bank = os.path.join(d, 'refusals.txt')
+    try:
+        with open(bank, 'w', encoding='utf-8', newline='\n') as f:
+            for tool, inp in planted:
+                f.write(refusal_row('2026-01-01T00:00:00Z', 'PIPE', 'a planted refusal', tool, inp))
+            f.write(refusal_row('2026-01-01T00:00:00Z', 'PIPE', 'a clean refusal', clean[0], clean[1]))
+        back = open(bank, encoding='utf-8').read().split('\n')
+    finally:
+        for f_ in os.listdir(d):
+            os.remove(os.path.join(d, f_))
+        os.rmdir(d)
+    rows, crow = back[:len(planted)], back[len(planted)]
+    names = [os.path.basename(h.replace('\\', '/').rstrip('/')) for h in heads]
+    left = sum(1 for r in rows for h in heads for f_ in (h, h.replace('\\', '/'), h.replace('\\', '\\\\')) if f_.lower() in r.lower())
+    left += sum(1 for r in rows for n in names if n.lower() in r.lower())
+    masked = sum(r.count(HOST_PATH) for r in rows)
+    field = crow.split(' | ')[3] if crow.count(' | ') >= 4 else ''
+    word = json.loads(field) == clean[1]['command'] if field else False
+    ok1 = left == 0 and masked == len(planted) and len(heads) == 2
+    ok2 = word and HOST_PATH not in crow
+    print('### hook.py maskcontrol ((R446)(3)(f), v1.40.28): THE PROFILE`S FORMS READ %d (the long form and the short form the host gives) ; '
+          '(1) PLANTED ROWS %d, each a refused command or a Read holding a path under the profile (long and short, forward and back slashes, '
+          'git bash`s form) ; FORMS LEFT AFTER THE MASK %d ; <host path> WRITTEN %d -> %s ; (2) A REFUSED COMMAND WITH NO PATH READ BACK WORD '
+          'FOR WORD %s -> %s' % (len(heads), len(planted), left, masked, 'AS WANTED' if ok1 else 'NOT AS WANTED', word,
+                                 'AS WANTED' if ok2 else 'NOT AS WANTED'))
+    return ok1 and ok2
 
 
 def hook():
@@ -948,5 +1043,7 @@ if __name__ == '__main__':
         sys.exit(excludes())
     if len(sys.argv) > 1 and sys.argv[1] == 'control':
         control()
+    elif len(sys.argv) > 1 and sys.argv[1] == 'maskcontrol':   # ### v1.40.28, (R446)(3)(f)
+        sys.exit(0 if maskcontrol() else 1)
     else:
         hook()
