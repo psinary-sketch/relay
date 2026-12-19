@@ -1,0 +1,439 @@
+b837 -- (S)(3) THE GATE, LINES (a) TO (e), FOR INV (Invariance Barriers in Analytic Number Theory, phase1.5/method/INVARIANCE_BARRIERS_v2_15.md) at 2026-12-19T18:54:18Z, by tools/b837_gate.py through tools/b775_gate.py`s readers
+### (R447)(6)(a), (15): THE MASK ON THE CONTROL`S LOCATED ZERO, the lines printed by their number and not quoted: in this bank 0 ; in the sweep`s bank 0
+### (R447)(2)(ew): THE SCAN`S EXPECTATION OF THE CONTRIBUTION STATEMENT, NOT LAST, ITS TWO CONTROLS RUN BEFORE THIS READ: (1) a text whose last line is the statement reads LAST, A FAULT, AS WANTED ; (2) a text where it stands under the heading of the References reads NOT LAST, PASSES, AS WANTED ; beside them, a text where it stands twice: A FAULT, AS WANTED
+### the edition: phase1.5/method/INVARIANCE_BARRIERS_v2_15.md, 40747 bytes, sha256 f4701b3ec4676395, at the papers` HEAD bb37a1f1, equal to its working file and to the editions bank`s edition after (6)
+### line (c)`s matcher, two versions, each yield printed: b775`s PART_RX (tools/b775_gate.py :59), READ AT AN ABSTRACT: DOES NOT PASS 0 ; b776`s, a numbered table added as a part named beside an abstract, READ AT AN ABSTRACT: DOES NOT PASS 0 ; entries 18 and 18 ; entries whose kind moves 0
+### line (b)`s reach column, two readings, each yield printed: b775`s, by its text`s key and the row`s line in its edition (tools/b775_gate.py :180, :194), NOT IN THE REACH BANK 46 ; b776`s, by the declaration`s kernel, tag and full name in b775`s reach bank (relay data/b775_reach.json, any text`s entry), NOT IN THE REACH BANK 46 ; b775`s text of this paper P18
+
+## (a) STANDARD
+  the title: Invariance Barriers in Analytic Number Theory
+  the head, for the read:
+    :1 # Invariance Barriers in Analytic Number Theory
+  the back matter`s headings: :135 Correspondence ; :167 Statements with no Lean statement ; :187 Glossary ; :203 References
+  canon XXIV`s order: HOLDS ; present CORRESPONDENCE :135, GLOSSARY :187, REFERENCES :203 ; absent ERRATA
+  the back matter`s sections in other words than the canon`s, for the read: none
+  appendices none (before the Correspondence) ; Placement none (in the back matter) ; the contribution statement NOT LAST (at :205, the last line :224, THE WANTED READING BY (R447)(2)(ew))
+  tables in the seven fixed columns 1 ; tables naming a Declaration in another form 0 []
+  banned stems outside the references 0
+  headings with a numeral or a number word, for the read: 3
+    :3 Six Tools on Which ζ and an Epstein Zeta Function Agree
+    :36 The six properties at the two functions
+    :63 Where the two functions part
+
+## (b) STATEMENTS
+  :141 B1 | claim: Agreement with a difference on P shows that P is not determined by the relation | grade: DERIVES | status: derived, for any type, relation and property; not usable at ζ and Z without the Hypothesis (§6)
+    principal `InvarianceBarrier.invariance_barrier` at SIDE-kernel v1.12 (a635255e), A TAG, ON MAIN ; Kernel/Cascade/InvarianceBarrier.lean :39 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem invariance_barrier
+      |     {agree : α → α → Prop} {P : α → Prop} {x y : α}
+      |     (h_agree : agree x y) (h_diverge : ¬ (P x ↔ P y)) :
+      |     ¬ DeterminedBy agree P :=
+  :142 B2 | claim: One agreeing object without P shows that the relation does not derive P | grade: DERIVES | status: derived, for any type, relation and property; its instance at ζ and Z is the written argument of §2
+    principal `InvarianceBarrier.derivability_barrier` at SIDE-kernel v1.12 (a635255e), A TAG, ON MAIN ; Kernel/Cascade/InvarianceBarrier.lean :60 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | theorem derivability_barrier
+      |     {agree : α → α → Prop} {P : α → Prop} {x y : α}
+      |     (h_agree : agree x y) (h_fail : ¬ P y) :
+      |     ¬ Derives agree P x :=
+    principal `InvarianceBarrier.Derives` at SIDE-kernel v1.12 (a635255e), A TAG, ON MAIN ; Kernel/Cascade/InvarianceBarrier.lean :50 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v1.9 (4705c562), run 46701732874, its print banked at sha256 c949f7850fc4aa16
+      | def Derives (agree : α → α → Prop) (P : α → Prop) (x : α) : Prop :=
+  :143 B3 | claim: For any relation holding between a two-point control on the line and the zeros of Z, no rule respecting it decides whether every member is on the line | grade: DERIVES, with the relation as a hypothesis | status: derived
+    principal `SIDEExplicitFormula.CeilingWitness.ceiling_of_related` at SIDE-explicit-formula v0.63 (4a5ce557), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/CeilingWitness.lean :46 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem ceiling_of_related (r : WideConfig → WideConfig → Prop) (h : r pcConfig zqZeroConfig) :
+      |     ¬ ∃ D : WideConfig → Prop, (∀ x y, r x y → (D x ↔ D y)) ∧ ∀ Z, D Z ↔ AllOnLine Z :=
+    principal `SIDEExplicitFormula.CeilingWitness.allOnLine_separates` at SIDE-explicit-formula v0.63 (4a5ce557), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/CeilingWitness.lean :41 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem allOnLine_separates : AllOnLine pcConfig ∧ ¬ AllOnLine zqZeroConfig :=
+  :144 B4 | claim: The compiled list holds of ζ and of Z, and does not derive "every zero on the line" at ζ | grade: DERIVES, for five properties: T1 without the coefficients required real, T2, T3, real values on the real axis, T5. The gamma factor of T3 is q^(−s) Γ_ℝ(s) or q^(−s) Γ(s) for a positive q, with Γ_ℝ(s) = π^(−s/2) Γ(s/2); ζ carries the first at q = 1 and Z the second at q = 2π/√23 | status: derived; T4 and T6 are not in the compiled list
+    principal `SIDEExplicitFormula.Schema.Barrier.barrier_at_zeta_T` at SIDE-explicit-formula v0.63 (4a5ce557), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/Barrier.lean :217 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem barrier_at_zeta_T :
+      |     ToolsT riemannZeta ∧ ToolsT SIDEExplicitFormula.Schema.ZQ.zqFn ∧
+      |       ¬ Derives ToolsTAgree AllOnLine riemannZeta :=
+    principal `SIDEExplicitFormula.Schema.Barrier.gammaShape_zeta` at SIDE-explicit-formula v0.63 (4a5ce557), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/Barrier.lean :206 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem gammaShape_zeta : GammaShape Gammaℝ :=
+    principal `SIDEExplicitFormula.Schema.Barrier.gammaShape_control` at SIDE-explicit-formula v0.63 (4a5ce557), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/Barrier.lean :210 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem gammaShape_control :
+      |     GammaShape (fun s => SIDEExplicitFormula.Schema.qBase ^ (-s) * Complex.Gamma s) :=
+  :145 A1 | claim: Z: the series converges on Re s > 1, continues holomorphically away from 1, satisfies the functional equation with (2π/√23)^(−s) Γ(s), and is real on the real axis | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Schema.ZQ.zq_continuation` at SIDE-explicit-formula v0.63 (4a5ce557), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/Continuation.lean :221 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_continuation : ZQContinuation zqFn where
+    principal `SIDEExplicitFormula.Schema.ZQContinuation` at SIDE-explicit-formula v0.63 (4a5ce557), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/EpsteinZQ.lean :80 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | structure ZQContinuation (zq : ℂ → ℂ) : Prop where
+  :146 A2 | claim: Z: the zeros with their orders lie in −1/2 < Re s < 3/2, are closed under ρ ↦ 1 − ρ̄ and are finite in each window | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Schema.ZQ.zq_zeros` at SIDE-explicit-formula v0.63 (4a5ce557), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/Zeros.lean :329 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_zeros : ZQZeros zqFn zqZeroConfig where
+    principal `SIDEExplicitFormula.Schema.ZQ.zqZeroConfig` at SIDE-explicit-formula v0.63 (4a5ce557), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/Zeros.lean :319 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | def zqZeroConfig : WideConfig where
+  :147 A3 | claim: Z: at most A log(\|t\| + 3) zeros with ordinate in (t, t + 1] | grade: DERIVES | status: derived; A exists and no value is claimed
+    principal `SIDEExplicitFormula.Schema.ZQ.zq_count_holds` at SIDE-explicit-formula v0.63 (4a5ce557), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/Count.lean :338 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_count_holds : ∃ A₀ : ℝ, Wide.HCount zqZeroConfig A₀ :=
+  :148 A4 | claim: ζ: the same count | grade: DERIVES | status: derived; its axioms are in the print of the build at v0.61
+    principal `Zeta23.RvM.zetaZeroConfig_local_count` at SIDE-explicit-formula v0.63 (4a5ce557), A TAG, ON MAIN ; Zeta23/RvM/LocalCount.lean :310 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zetaZeroConfig_local_count : ∃ A₀ : ℝ, 1 ≤ A₀ ∧ ∀ t : ℝ,
+      |     (zetaZeroConfig.N t (t + 1) : ℝ) ≤ A₀ * Real.log (|t| + 3) :=
+  :149 A5 | claim: ξ is entire of order at most 1 | grade: DERIVES | status: derived; the work of N. Bulka, vendored unaltered under its licence; its axioms are in the print of the build at v0.61
+    principal `LiCriterion.xi_order_le_one` at SIDE-explicit-formula v0.63 (4a5ce557), A TAG, ON MAIN ; Vendored/Bulka/Lc/LiCriterion/XiOrderBridge.lean :74 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem xi_order_le_one : Hadamard.order riemannXi ≤ 1 :=
+    principal `LiCriterion.XiGrowth.riemannXi_order_le_one` at SIDE-explicit-formula v0.63 (4a5ce557), A TAG, ON MAIN ; Vendored/Bulka/Lc/LiCriterion/XiGrowth.lean :617 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem riemannXi_order_le_one : Hadamard.order riemannXi ≤ 1 :=
+  :150 D1 | claim: Z has a zero in its configuration with real part different from 1/2 | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero` at SIDE-explicit-formula v0.63 (4a5ce557), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/OffZero/SP4.lean :32 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_offline_zero : ∃ ρ ∈ zqZeroConfig.carrier, ρ.re ≠ 1 / 2 :=
+  :151 D2 | claim: Some Li coefficient of Z is negative | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Schema.ZQ.OffZero.zq_li_nonneg_fails` at SIDE-explicit-formula v0.63 (4a5ce557), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/OffZero/SP4.lean :36 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_li_nonneg_fails : ¬ (∀ n : ℕ, 0 ≤ Wide.liCoeff zqZeroConfig n) :=
+  :152 D3 | claim: The arithmetic side of Weil's formula at Z is negative at some test function | grade: DERIVES | status: derived; the criterion detects at the control
+    principal `SIDEExplicitFormula.Schema.ZQ.zq_arith_side_re_neg` at SIDE-explicit-formula v0.63 (4a5ce557), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/Wide/HalfScaleControl.lean :26 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_arith_side_re_neg :
+      |     ∃ k : ℝ → ℂ, B321.classK k ∧
+      |       (B321.poleTerm k - primeTermQ (fun n => cQ n) k + archTermQ k).re < 0 :=
+  :153 D4 | claim: r(n)/2 is not multiplicative | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Schema.ZQ.zq_coeff_not_multiplicative` at SIDE-explicit-formula v0.63 (4a5ce557), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/Mechanism/NoEuler.lean :99 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_coeff_not_multiplicative :
+      |     ¬ ArithmeticFunction.IsMultiplicative (⟨fun n => (rQ n : ℝ) / 2, by simp [rQ_zero]⟩ : ArithmeticFunction ℝ) :=
+  :154 D5 | claim: The coefficients of ζ are multiplicative | grade: DERIVES | status: derived; Mathlib's statement
+    principal `SIDEExplicitFormula.Schema.ZQ.zeta_isMultiplicative_control` at SIDE-explicit-formula v0.63 (4a5ce557), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/Mechanism/NoEuler.lean :112 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zeta_isMultiplicative_control : ArithmeticFunction.IsMultiplicative ArithmeticFunction.zeta :=
+  :155 D6 | claim: The coefficient of −Z′/Z at 6 is 2 log 6 | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Schema.ZQ.cQ_six` at SIDE-explicit-formula v0.63 (4a5ce557), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/Mechanism/CoeffSign.lean :247 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem cQ_six : cQ 6 = 2 * Real.log 6 :=
+  :156 D7 | claim: For real a with a(1) = 1: a is multiplicative exactly when the coefficients of the logarithmic derivative of Σ a(n) n^(−s) vanish at every n ≥ 2 that is not a prime power | grade: DERIVES | status: derived; the coefficients are defined by their recursion, and no series or convergence enters the statement; at Z it gives D4 a second proof from D6 (`rQ_half_not_multiplicative_of_lc`, :216)
+    principal `SIDEExplicitFormula.Schema.ZQ.MultLogDeriv.lc_eq_zero_iff_mul` at SIDE-explicit-formula v0.63 (4a5ce557), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/MultLogDeriv.lean :350 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem lc_eq_zero_iff_mul (a : ℕ → ℝ) (ha1 : a 1 = 1) :
+      |     (∀ n : ℕ, 2 ≤ n → ¬ IsPrimePow n → lc a n = 0) ↔ ∀ m n, Nat.Coprime m n → a (m * n) = a m * a n :=
+    principal `SIDEExplicitFormula.Schema.ZQ.MultLogDeriv.lc_eq_zero_of_not_isPrimePow` at SIDE-explicit-formula v0.63 (4a5ce557), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/MultLogDeriv.lean :174 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem lc_eq_zero_of_not_isPrimePow (a : ℕ → ℝ) (ha1 : a 1 = 1)
+      |     (hmul : ∀ m n, Nat.Coprime m n → a (m * n) = a m * a n) :
+      |     ∀ n : ℕ, 2 ≤ n → ¬ IsPrimePow n → lc a n = 0 :=
+    principal `SIDEExplicitFormula.Schema.ZQ.MultLogDeriv.mul_of_lc_eq_zero` at SIDE-explicit-formula v0.63 (4a5ce557), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/MultLogDeriv.lean :345 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem mul_of_lc_eq_zero (a : ℕ → ℝ) (ha1 : a 1 = 1) (hz : ∀ n : ℕ, 2 ≤ n → ¬ IsPrimePow n → lc a n = 0) :
+      |     ∀ m n, Nat.Coprime m n → a (m * n) = a m * a n :=
+  :157 D8 | claim: At the field of discriminant −23: ζ's configuration summed with that of the quadratic character modulo 23 is Weil-positive exactly when the Hypothesis holds for ζ and for the character; its prime-side coefficient Λ(n)(1 + χ(n)) is nonnegative for every n, where Z's is negative at 48 | grade: DERIVES | status: derived; the configuration is the sum of the two; that it is the configuration of the field's Dedekind zeta function is classical and is not stated in Lean, Mathlib carrying no Dedekind zeta function
+    principal `SIDEExplicitFormula.Schema.Field23.field23_instance` at SIDE-explicit-formula v0.63 (4a5ce557), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/Field23.lean :77 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem field23_instance : h2_sign_cfg field23Config ↔ RiemannHypothesis ∧ GRH_chi chi23 :=
+    principal `SIDEExplicitFormula.Schema.Field23.field23_beside_control` at SIDE-explicit-formula v0.63 (4a5ce557), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/Field23.lean :111 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem field23_beside_control : (∀ n : ℕ, 0 ≤ field23Coeff n) ∧ Schema.ZQ.cQ 48 < 0 :=
+  :158 D9 | claim: For every test function of classK, the arithmetic side at the field ℚ(√−23), ζ's summed with that of the quadratic character χ modulo 23, is the pole term, minus the prime term with weights Λ(n)(1 + χ(n)), plus the control's archimedean term; so it differs from the control's arithmetic side in the prime term alone | grade: DERIVES for the field's configuration as the kernel defines it; that it is the Dedekind zeta function's is classical and is not stated in Lean | status: derived; an identity between two arithmetic sides
+    principal `SIDEExplicitFormula.Schema.Field23.field23_rhs_fam` at SIDE-explicit-formula v0.63 (4a5ce557), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/Field23/FamSide.lean :233 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem field23_rhs_fam {k : ℝ → ℂ} (hk : classK k) :
+      |     field23Config.rhs k = poleTerm k - primeTermQ c23 k + ZQFamily.famArch ZQFamily.control k :=
+    principal `SIDEExplicitFormula.Schema.Field23.field23_minus_control` at SIDE-explicit-formula v0.63 (4a5ce557), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/Field23/FamSide.lean :242 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem field23_minus_control {k : ℝ → ℂ} (hk : classK k) :
+      |     field23Config.rhs k - (poleTerm k - primeTermQ (ZQFamily.famC ZQFamily.control) k + ZQFamily.famArch ZQFamily.control k)
+      |       = primeTermQ (ZQFamily.famC ZQFamily.control) k - primeTermQ c23 k :=
+  :159 D10 | claim: Half the difference of the representation numbers of x² + xy + 6y² and of 2x² + xy + 3y² is 1, −1, −1, 0, 1, 1 at n = 1, 2, 3, 4, 6, 8; the coefficients of its logarithmic derivative are −log 2, −log 3, −log 2, 2 log 2 at 2, 3, 4, 8, and 0 at 6; it is multiplicative at the pair 2, 3, where the control's sequence is not | grade: DERIVES as statements about the sequence at the indices named; the sequence is not identified with the coefficients of L(s, ψ) in Lean | status: derived; that the sequence is L(s, ψ)'s, and so multiplicative at every coprime pair, is classical
+    principal `SIDEExplicitFormula.Schema.Field23.psiA_values` at SIDE-explicit-formula v0.63 (4a5ce557), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/Field23/ClassChar.lean :159 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem psiA_values :
+      |     psiA 1 = 1 ∧ psiA 2 = -1 ∧ psiA 3 = -1 ∧ psiA 4 = 0 ∧ psiA 6 = 1 ∧ psiA 8 = 1 :=
+    principal `SIDEExplicitFormula.Schema.Field23.lc_psiA_values` at SIDE-explicit-formula v0.63 (4a5ce557), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/Field23/ClassChar.lean :198 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem lc_psiA_values :
+      |     lc psiA 2 = -Real.log 2 ∧ lc psiA 3 = -Real.log 3 ∧ lc psiA 4 = -Real.log 2 ∧ lc psiA 8 = 2 * Real.log 2 :=
+    principal `SIDEExplicitFormula.Schema.Field23.lc_psiA_both_signs` at SIDE-explicit-formula v0.63 (4a5ce557), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/Field23/ClassChar.lean :203 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem lc_psiA_both_signs : lc psiA 2 < 0 ∧ 0 < lc psiA 8 :=
+    principal `SIDEExplicitFormula.Schema.Field23.psiA_mul_where_control_not` at SIDE-explicit-formula v0.63 (4a5ce557), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/Field23/ClassChar.lean :221 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem psiA_mul_where_control_not :
+      |     (psiA 6 = psiA 2 * psiA 3 ∧ lc psiA 6 = 0) ∧
+      |       ((rQ 6 : ℝ) / 2 ≠ ((rQ 2 : ℝ) / 2) * ((rQ 3 : ℝ) / 2) ∧ cQ 6 ≠ 0) :=
+  :160 D11 | claim: Λ_ψ, half the difference of the completed functions of the control's form and of 2x² + xy + 3y², the poles cancelling, is entire and satisfies Λ_ψ(1 − s) = Λ_ψ(s); for Re s > 1 the function (2π/√23)^s Γ(s)^(−1) Λ_ψ(s) is the sum of Σ a(n) n^(−s), with a(n) half the difference of the two forms' representation numbers | grade: DERIVES for the function as the kernel defines it from the two forms; that it is the completed L-function of ψ is not stated in Lean | status: derived; that Λ_ψ is the completed L-function of ψ, and its zeros the nontrivial zeros of L(s, ψ), is classical
+    principal `SIDEExplicitFormula.Schema.Field23.psiLam` at SIDE-explicit-formula v0.63 (4a5ce557), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/Field23/Psi/Completed.lean :43 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | def psiLam (s : ℂ) : ℂ :=
+    principal `SIDEExplicitFormula.Schema.Field23.psiFn` at SIDE-explicit-formula v0.63 (4a5ce557), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/Field23/Psi/Completed.lean :48 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | def psiFn (s : ℂ) : ℂ :=
+    principal `SIDEExplicitFormula.Schema.Field23.psiLam_differentiable` at SIDE-explicit-formula v0.63 (4a5ce557), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/Field23/Psi/Completed.lean :66 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem psiLam_differentiable : Differentiable ℂ psiLam :=
+    principal `SIDEExplicitFormula.Schema.Field23.psiLam_one_sub` at SIDE-explicit-formula v0.63 (4a5ce557), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/Field23/Psi/Completed.lean :89 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem psiLam_one_sub (s : ℂ) : psiLam (1 - s) = psiLam s :=
+    principal `SIDEExplicitFormula.Schema.Field23.psiFn_LSeries` at SIDE-explicit-formula v0.63 (4a5ce557), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/Field23/Psi/Completed.lean :139 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem psiFn_LSeries {s : ℂ} (hs : 1 < s.re) :
+      |     Summable (fun n => ‖LSeries.term (fun n => (psiA n : ℂ)) s n‖) ∧
+      |       psiFn s = LSeries (fun n => (psiA n : ℂ)) s :=
+  :161 D12 | claim: The explicit formula at Λ_ψ, with no pole term: for every even, twice continuously differentiable k of compact support, the sum of the transform of k over the zeros of Λ_ψ, each with its order and none set aside, is minus the prime term whose weights are the coefficients of the logarithmic derivative of the sequence a, plus the archimedean term of the control's form | grade: DERIVES at each edge 3/2 + n of the sequence, a real E > 1 at which the tail Σ \|a(m)\| m^(−E) over m ≥ 2 is below a(1) = 1; an edge of that form exists, by the third declaration, and the sum over the zeros is the same at every edge | status: derived; an identity between a sum over the zeros and an arithmetic side
+    principal `SIDEExplicitFormula.Schema.Field23.psi_explicitFormula` at SIDE-explicit-formula v0.63 (4a5ce557), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/Field23/Psi/Formula.lean :60 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem psi_explicitFormula (n : ℕ) (hE : SignedEdge psiA (3 / 2 + n)) :
+      |     ∀ k : ℝ → ℂ, ContDiff ℝ 2 k → HasCompactSupport k → (∀ x : ℝ, k (-x) = k x) →
+      |       famZeroSide (psiConfig hE) k = -primeTermQ (lc psiA) k + famArch ZQFamily.control k :=
+    principal `SIDEExplicitFormula.Schema.Field23.psiConfig_mem_iff` at SIDE-explicit-formula v0.63 (4a5ce557), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/Field23/Psi/Config.lean :150 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem psiConfig_mem_iff {E : ℝ} (hE : SignedEdge psiA E) (s : ℂ) : s ∈ (psiConfig hE).carrier ↔ psiLam s = 0 :=
+    principal `SIDEExplicitFormula.Schema.Field23.psi_exists_edge_nat` at SIDE-explicit-formula v0.63 (4a5ce557), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/Field23/Psi/Edge.lean :125 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem psi_exists_edge_nat : ∃ n : ℕ, SignedEdge psiA (3 / 2 + n) :=
+  :162 D13 | claim: The criterion at Λ_ψ: the arithmetic side of that formula is at least 0 at every test function of classK exactly when every zero of Λ_ψ has real part 1/2. Beside it, for every test function of the class, the arithmetic side at the field less the one at Λ_ψ is the pole term, minus the field's prime term, plus the prime term at Λ_ψ | grade: DERIVES | status: derived, with no hypothesis; it is the equivalence in both directions, and neither side is asserted; that Λ_ψ is the completed L-function of ψ, and its zeros the nontrivial zeros of L(s, ψ), is classical, so that classically the right side says every nontrivial zero of L(s, ψ) is on the line
+    principal `SIDEExplicitFormula.Schema.Field23.psi_criterion` at SIDE-explicit-formula v0.63 (4a5ce557), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/Field23/Psi/Criterion.lean :42 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem psi_criterion :
+      |     (∀ k : ℝ → ℂ, B321.classK k → 0 ≤ -primeTermQ (lc psiA) k + famArch ZQFamily.control k) ↔
+      |       ∀ s : ℂ, psiLam s = 0 → s.re = 1 / 2 :=
+    principal `SIDEExplicitFormula.Schema.Field23.field23_psi_sides` at SIDE-explicit-formula v0.63 (4a5ce557), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/Field23/Psi/Criterion.lean :56 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem field23_psi_sides {k : ℝ → ℂ} (hk : B321.classK k) :
+      |     field23Config.rhs k = B321.poleTerm k - primeTermQ c23 k + famArch ZQFamily.control k ∧
+      |       field23Config.rhs k - (-primeTermQ (lc psiA) k + famArch ZQFamily.control k)
+      |         = B321.poleTerm k - primeTermQ c23 k + primeTermQ (lc psiA) k :=
+  :163 E1 | claim: Z has an explicit formula for every even, twice differentiable, compactly supported test function | grade: DERIVES | status: derived
+    principal `SIDEExplicitFormula.Schema.ZQ.EF.zq_explicitFormula` at SIDE-explicit-formula v0.63 (4a5ce557), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/EF/Main.lean :25 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem zq_explicitFormula : ZQExplicitFormula zqZeroConfig (fun n => cQ n) :=
+  :164 E2 | claim: At every positive definite binary form with integer coefficients the Epstein zeta function continues with its functional equation and its zeros have the local count; at each such form that represents 1 the explicit formula holds | grade: DERIVES | status: derived; the properties the control shares with ζ, at every form
+    principal `SIDEExplicitFormula.Schema.ZQFamily.familyStatement_holds` at SIDE-explicit-formula v0.63 (4a5ce557), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/EF/FamStatement.lean :43 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem familyStatement_holds : FamilyStatement :=
+  :165 E3 | claim: At each positive definite binary form with integer coefficients that represents 1, Weil's inequality on the arithmetic side of the form's explicit formula holds on the test class exactly when every zero of the form's Epstein zeta function away from 0, 1 and the negative integers has real part 1/2 | grade: DERIVES | status: derived for every form that represents 1, a condition on the form; at each such form the inequality holds exactly when that form's zeros lie on the line; at the control both sides are compiled: a zero lies off the line and the inequality fails (*The Control at Discriminant −23*, Theorem 6)
+    principal `SIDEExplicitFormula.Schema.ZQFamily.fam_criterion_of_represents_one` at SIDE-explicit-formula v0.63 (4a5ce557), A TAG, ON MAIN ; SIDEExplicitFormula/Schema/ZQ/Criterion/Criterion.lean :50 ; the reach: NOT IN THE REACH BANK
+      the record: the build and axiom print at v0.47 (f1bb361f), run 46696087455, its print banked at sha256 d4628d97cc4965ef
+      | theorem fam_criterion_of_represents_one (Q : BinForm) (h : famR Q 1 ≠ 0) :
+      |     (∀ k : ℝ → ℂ, B321.classK k → 0 ≤ B321.poleTerm k - primeTermQ (famC Q) k + famArch Q k) ↔
+      |       ∀ ρ ∈ LambdaQZeros (famZqFn Q (famShape_of_represents_one Q h)), ρ.re = 1 / 2 :=
+
+## (b) BESIDE IT ((R447)(5)(b)): THE BUILDER IN ITS CHECK MODE OVER THE SEVENTEEN EDITIONS, BEFORE THIS GATE READ, relay data/b837_builder_check.txt, its foot: ### ### **THE BUILDER IN ITS CHECK MODE OVER THE SEVENTEEN EDITIONS: THE POSITIVE CONTROL AS WANTED ; THE FIRING CONTROL AS WANTED ; THE SEVENTEEN EDITIONS REFUSED 0, THE ACT GOES ON ; NOTE LINES 0 ; NOTHING WRITTEN BUT THIS BANK.**
+## (c) SOURCES, for the read
+  :207 NOT READ | T. Baker, J. Gill and R. Solovay, *Relativizations of the P =? NP question*, SIAM J. Comput. 4 (1975), 431–442. Named for the pattern; not read.
+      :207 not read.
+      :131 The form of argument, in which two objects agree on everything a class of methods can use, is that of the oracle results of Baker, Gill and Solovay in complexity theory, which is named here for the pattern and was not read for this edition.
+  :208 NOT READ | E. Bombieri and D. A. Hejhal, *Sur les zéros des fonctions zêta d'Epstein*, C. R. Acad. Sci. Paris Sér. I Math. 304 (1987), 213–217. Not read; cited as *The Control at Discriminant −23* reports it, there through Hejhal (1987, §IX).
+      :208 Not read;
+  :209 A LINE SAYS WHERE IT WAS READ | T. M. Apostol, *Introduction to Analytic Number Theory*, Springer, 1976.
+      :181 that multiplicative coefficients give a product is Apostol's Theorem 11.7 (§11.5, page 231), from his Theorem 11.6 (page 230), read at the text;
+  :210 A LINE SAYS WHERE IT WAS READ | H. Davenport and H. Heilbronn, *On the zeros of certain Dirichlet series*, J. London Math. Soc. 11 (1936), 181–185 and 307–312. Read at text: the opening page of each note.
+      :210 Read at text: the opening page of each note.
+  :211 A LINE SAYS WHERE IT WAS READ | H. G. Diamond, H. L. Montgomery and U. M. A. Vorhauer, *Beurling primes with large oscillation*, Math. Ann. 334 (2006), 1–36.
+      :180 Diamond, Montgomery and Vorhauer, Theorem 1, read at its text: for 1/2 < θ < 1 and a > (4/e)(1 − θ) there is a system of Beurling primes whose zeta function is analytic for σ ≥ θ apart from a simple pole at 1, with infinitely many zeros on the curve and none t
+  :212 NOT READ | P. Epstein, *Zur Theorie allgemeiner Zetafunctionen*, Math. Ann. 56 (1903), 615–644. Not read; the title is given as it is cited and has not been verified at the work.
+      :212 Not read;
+  :213 A LINE SAYS WHERE IT WAS READ | S. Lang, *Algebraic Number Theory*, 2nd ed., Graduate Texts in Mathematics 110, Springer, 1994.
+      :175 Lang, *Algebraic Number Theory*, Chapter VIII, §2 (page 160) and §3 (pages 162–163), read at its text |
+  :214 READ AT CONTENT, BY THE BIBLIOGRAPHY | J. Tate, Fourier analysis in number fields and Hecke's zeta-functions, thesis, Princeton (1950); in Cassels and Fröhlich, *Algebraic Number Theory*, 1967. Read whole.
+      BIBLIOGRAPHY.md: | `Ostrowski1916` · `Tate1950` · `Størmer1897` · `ArtinWhaples1945` · `Cartan1951` · `DavenportHeilbronn1936` · `Voronin1976` | the classical component theorems | ### **`STANDARD-AT-TEXT`**, all named in `A_Place_to_Stand` |
+      BIBLIOGRAPHY.md: | `Tate1950` | Tate, the thesis (Princeton, 1950) | `READ-AT-CONTENT (NAVIGATOR-SIDE)` — Read whole, 3 Dec (relay `data/b776_sources.txt`, SRC-32); the author’s file as b776 found it: 5,196,775 bytes, sha256 `0c40f263e8ab7924d1f0a8c7e40d81d464aec6620b8ec14101f21f7b07e6f0c8` |
+  :215 READ AT CONTENT, BY THE BIBLIOGRAPHY | Y. Lee, *On the Zeros of Epstein Zeta Functions*, arXiv:1204.6297v1 (2012).
+      BIBLIOGRAPHY.md: | `1204.6297` | Y. Lee, *On the Zeros of Epstein Zeta Functions*, arXiv:1204.6297v1 [math.NT] (2012) | `READ-AT-CONTENT` — read in full at b751 (relay `data/b751_literature.txt`, S1, its sha256 there); the Epstein document’s §5 states the classical theorems in its statements |
+      BIBLIOGRAPHY.md: | `1204.6297` | Lee, On the zeros of Epstein zeta functions, arXiv:1204.6297v1 (2012) | `READ-AT-CONTENT` — Bank: relay data/b751_literature.txt :22-:24 (read in full at b751); data/b755_literature.txt T2 (relay `data/b776_sources.txt`, SRC-4) |
+  :216 A LINE SAYS WHERE IT WAS READ | J.-M. Couveignes and B. Edixhoven (eds.), *Computational Aspects of Modular Forms and Galois Representations*, arXiv:math/0605244v3.
+      :178 Mordell 1917, as stated in Couveignes and Edixhoven (eds.), *Computational Aspects of Modular Forms and Galois Representations*, Chapter 1, §1.5, displays (1.5.4) and (1.5.5), read at its text in the arXiv edition: the product over primes of (1 − τ(p)p^(−s) + 
+  :217 A LINE SAYS WHERE IT WAS READ | L. J. Mordell, *On Mr. Ramanujan's empirical expansions of modular functions*, Proc. Cambridge Philos. Soc. 19 (1917). Cited through the preceding.
+      :217 Cited through the preceding.
+      :178 Mordell 1917, as stated in Couveignes and Edixhoven (eds.), *Computational Aspects of Modular Forms and Galois Representations*, Chapter 1, §1.5, displays (1.5.4) and (1.5.5), read at its text in the arXiv edition: the product over primes of (1 − τ(p)p^(−s) + 
+  :218 NOT READ | H. S. A. Potter and E. C. Titchmarsh, *The zeros of Epstein's zeta-functions*, Proc. London Math. Soc. (2) 39 (1935), 372–384. Not read; cited as *The Control at Discriminant −23* reports it, there through Stark (1967, §1).
+      :218 Not read;
+  :219 NOT READ | S. M. Voronin, *The zeros of zeta-functions of quadratic forms* (Russian), Trudy Mat. Inst. Steklov. 142 (1976), 135–147. Not read; cited as Titchmarsh's treatise states the theorem (second edition, note 10.27).
+      :219 Not read;
+  :220 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY | N. Bulka, *li-criterion-rh-equivalence-lean* (Apache 2.0), a Lean library, vendored in SIDE-explicit-formula; for the order of ξ.
+  :221 CITED THROUGH A PAPER READ | H. Hamburger, *Über die Riemannsche Funktionalgleichung der ζ-Funktion*, Math. Z. 10 (1921), 240–254; 11 (1922), 224–245; 13 (1922), 283–311. Cited through Titchmarsh's treatise, §2.13 and its bibliography, which state the theorem and credi
+      :221 Cited through Titchmarsh's treatise, §2.13 and its bibliography, which state the theorem and credit it;
+      :221 the papers themselves not read.
+  :222 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY | G. Hiary and A. Saraeb, *Functional Equations Characterize Dirichlet Characters*, arXiv:2607.00332v1 (2026). Read whole.
+  :223 A LINE SAYS WHERE IT WAS READ | E. C. Titchmarsh, *The Theory of the Riemann Zeta-Function*, 2nd ed., revised by D. R. Heath-Brown, Oxford, 1986. Read at §2.13, §10.25 and note 10.27.
+      :223 Read at §2.13, §10.25 and note 10.27.
+  :224 TITLES IN ITALICS, NO AUTHOR NAMED | *A Place to Stand*; *The Control at Discriminant −23*; *Index Arity at the Critical Line*; *The Unconditional Surround of ξ*; *The Residue of the Riemann Hypothesis*.
+
+## (c) BESIDE IT ((R447)(2)(cx), b817`s gate reads carried, the reference tool run as b782`s (7) ran it): THE PAPER`S SECTION OF tools/b837_refcompare.py`S BANK, relay data/b837_refcompare.txt (91650 bytes, sha256 3a3b187441f3c048), whole; no map of (R387), (R388) or (R390) holds a line for this paper, so each line reads NOT IN THE MAP; a line NOT IN THE MAP is read by the seat`s hand against BIBLIOGRAPHY.md and the source banks; [W10]`s lines are not items; [W11]`s are printed once
+  | ## INVARIANCE_BARRIERS v2.15 (phase1.5/method/INVARIANCE_BARRIERS_v2_15.md, its References from :203, the body to :134): ROWS 18 ; AGREES 0 ; DIFFERS 0 ; NOT IN THE MAP 18
+  |   :207 T. Baker, J. Gill and R. Solovay, *Relativizations | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :208 E. Bombieri and D. A. Hejhal, *Sur les | MAP - = - | THE LINE: NOT READ | NOT IN THE MAP
+  |   :209 T. M. Apostol, *Introduction to Analytic Number Theory*, | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :210 H. Davenport and H. Heilbronn, *On the zeros | MAP - = - | THE LINE: READ AT TEXT | NOT IN THE MAP
+  |       BESIDE, FOR THE HAND READ: authors Davenport, Heilbronn ; source rows b776:SRC-9 BY ITS AUTHORS AND YEAR ; b785:SR-1 BY ITS AUTHORS AND YEAR ; BIBLIOGRAPHY.md lines :285, :288, :290, :426, :465, :466
+  |   :211 H. G. Diamond, H. L. Montgomery and U. | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :212 P. Epstein, *Zur Theorie allgemeiner Zetafunctionen*, Math. Ann. | MAP - = - | THE LINE: NOT READ | NOT IN THE MAP
+  |   :213 S. Lang, *Algebraic Number Theory*, 2nd ed., Graduate | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :214 J. Tate, Fourier analysis in number fields and | MAP - = - | THE LINE: READ WHOLE | NOT IN THE MAP
+  |       BESIDE, FOR THE HAND READ: authors Tate, fields, zeta-functions, thesis, Cassels, Fröhlich ; source rows NONE FOUND ; BIBLIOGRAPHY.md lines none
+  |   :215 Y. Lee, *On the Zeros of Epstein Zeta | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :216 J.-M. Couveignes and B. Edixhoven (eds.), *Computational Aspects | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :217 L. J. Mordell, *On Mr. Ramanujan's empirical expansions | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :218 H. S. A. Potter and E. C. Titchmarsh, | MAP - = - | THE LINE: NOT READ | NOT IN THE MAP
+  |   :219 S. M. Voronin, *The zeros of zeta-functions of | MAP - = - | THE LINE: NOT READ ; ITS CARRIER :223 | NOT IN THE MAP
+  |   :220 N. Bulka, *li-criterion-rh-equivalence-lean* (Apache 2.0), a Lean library, | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :221 H. Hamburger, *Über die Riemannsche Funktionalgleichung der ζ-Funktion*, | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   :222 G. Hiary and A. Saraeb, *Functional Equations Characterize | MAP - = - | THE LINE: READ WHOLE | NOT IN THE MAP
+  |       BESIDE, FOR THE HAND READ: authors Hiary, Saraeb ; source rows b776:SRC-45 BY ITS arXiv NUMBER ; BIBLIOGRAPHY.md lines :328
+  |   :223 E. C. Titchmarsh, *The Theory of the Riemann | MAP - = - | THE LINE: READ | NOT IN THE MAP
+  |       BESIDE, FOR THE HAND READ: authors Titchmarsh ; source rows b776:SRC-44 BY ITS AUTHORS AND YEAR ; b777:SRC-R26 BY ITS AUTHORS ALONE, THE ROW`S WORK NAMING NO YEAR ; BIBLIOGRAPHY.md lines :188, :269, :285, :327, :373, :466, :511
+  |   :224 *A Place to Stand*; *The Control at Discriminant | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  |   THE WORKS THE BODY NAMES (7; with no reference line 0) ; THE MATCHERS` YIELD: version 1 (one or two names beside a year, a possessive with a year, an arXiv number) 5, with no reference line 0 ; version 2 (and lists with particles, each name alone, works by a possessive, lists with no year) 7, with no reference line 0:
+  |     :84 Diamond and Montgomery and Vorhauer (no year) -- HAS A LINE AT :211 [v2]
+  |     :127 Potter and Titchmarsh 1935 -- HAS A LINE AT :218 [v1]
+  |     :127 Davenport and Heilbronn 1936 -- HAS A LINE AT :210 [v1]
+  |     :127 Voronin 1976 -- HAS A LINE AT :219 [v1]
+  |     :127 Bombieri and Hejhal 1987 -- HAS A LINE AT :208 [v1]
+  |     :129 Hiary and Saraeb 2026 -- HAS A LINE AT :222 [v1]
+  |     :131 Baker and Gill and Solovay (no year) -- HAS A LINE AT :207 [v2]
+  |   [W10] THE REFERENCE LINES NONE OF WHOSE BODY LINES NAMES ALL THEIR AUTHORS (5), each line existing, NOT ITEMS:
+  |     :213 S. Lang, *Algebraic Number Theory*, 2nd
+  |     :214 J. Tate, Fourier analysis in number
+  |     :215 Y. Lee, *On the Zeros of
+  |     :216 J.-M. Couveignes and B. Edixhoven (eds.),
+  |     :217 L. J. Mordell, *On Mr. Ramanujan's
+  |   [W11] THE LINES "Not read; named for the history" (0)
+  line (c)`s entries of a kind that says neither where it was read nor the paper read, for the read: 8 ; :207 NOT READ ; :208 NOT READ ; :212 NOT READ ; :218 NOT READ ; :219 NOT READ ; :220 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY ; :222 NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY ; :224 TITLES IN ITALICS, NO AUTHOR NAMED
+## (d) THE SUMMARY (b782`s line (d), carried): THE EDITION HOLDS NO LINE OPENING "**Summary" -- LINE (d) VACUOUS, NO POINTER TO READ; the head`s lines are printed under (a) for the read
+## (e) MUTUAL LIGHT: banked for the read, relay data/b837_sweep_INV.txt; the papers inside at the clone`s 34827532, its own earlier edition (INVARIANCE_BARRIERS_v2_14.md) set apart: *A Place to Stand* ; *Balance and Positivity: What the Euler Product's Symmetry Gives and What the Explicit Formula Asks* ; *Exhaustive Enumeration as a Mathematical Method* ; *Index Arity at the Critical Line* ; *Paths to the critical line* ; *Simplicity of Riemann Zeros* ; *The Silence of Foundations* ; *Spectral Inertness of the Product Formula* ; *The Alpöge Archive Beside Weil's Criterion and Its Control at Discriminant −23: What Each Shows That the Other Does Not* ; *The Control at Discriminant −23: the Zeta Function of the Principal Form x² + xy + 6y²* ; *The Exclusion Argument for ξ(s), Step by Step: Where Each Step Stands and What the Control at −23 Shows* ; *The Instructions in the Specification of ξ(s), Stage by Stage: Which Structures Bear on the Zeros and the Condition Each Carries* ; *The Level Curves of the Real Part of ξ: the Geometric Path to the Line, One Zero on Each Arc, and Where the Hadamard Sum Stops* ; *The Pair {2, 3} and the Seven Quadratic Fields of Conductor Dividing 24* ; *The Residue of the Riemann Hypothesis* ; *The Unconditional Surround of ξ* ; *The Third Identity Element of Arithmetic* ; *Weil positivity is equivalent to the Riemann Hypothesis: the criterion compiled in Lean, with a control it detects* ; *Which Structure Confines the Zeros? The Euler Product, the Class Zeta Functions at Class Numbers 2 and 3, and the Weil Form Beside the Dedekind Zeta* ; its verdict: THE SWEEP FOR TEXT INV: PAPERS INSIDE 19 ; (i) DECLARATIONS BOTH CITE 140 ; (ii) POINTERS 43 (THE SECTION BENEATH NAMED 23, BY WORDS SHARED 19, THE HEAD 1) ; (iii) TERMS IN BOTH 26, NEAR 0 ; (iv) SENTENCES MATCHED 2 OF 367, CLAIMS MET 2 OF 16 ; THE ENTERING PAPER`S ROWS REFUSED 0 ; IT DECIDES NOTHING
+  b782`s (6)(b), carried: THE SWEEP`S SECTION AGAINST A PLACE TO STAND v7.22 (A_Place_to_Stand_v7_22.md), whole, 104 lines, for the read of each line that sets a sentence of this edition beside one of the monograph`s: where the two differ it is printed with both sentences, and it does not hold the edition back if the edition`s sentence is the one a compiled statement or a read source carries; the closing lists each such line for the monograph`s next edition
+  | ## AGAINST *A Place to Stand*
+  | ### (i) declarations cited by both: 20 (the entering cites 46, this paper 106)
+  |   `SIDEExplicitFormula.Schema.Field23.field23_minus_control` at SIDE-explicit-formula
+  |     E :158 D9 at v0.63 | claim: For every test function of classK, the arithmetic side at the field ℚ(√−23), ζ's summed with that of the quadratic character χ modulo 23, is the pole term, minus the prime term with weights Λ(n)(1 + χ(n)), plus the control's archimedean term; so it differs from the control's arithmetic side in the p... | grade: DERIVES for the field's configuration as the kernel defines it; that it is the Dedekind zeta function's is classical and is not stated in Lean | status: derived; an identity between two arithmetic sides
+  |     P :1898 K14 at v0.63 | claim: For every test function of the class, the arithmetic side at the field ℚ(√−23), ζ's summed with that of the quadratic character χ modulo 23, is the pole term, minus the prime term with weights Λ(n)(1 + χ(n)), plus the control's archimedean term; so it differs from the control's arithmetic side in th... | grade: DERIVES for the field's configuration as the kernel defines it; that it is the Dedekind zeta function's is classical and is not stated in Lean | status: derived; an identity between two arithmetic sides
+  |   `SIDEExplicitFormula.Schema.Field23.field23_psi_sides` at SIDE-explicit-formula
+  |     E :162 D13 at v0.63 | claim: The criterion at Λ_ψ: the arithmetic side of that formula is at least 0 at every test function of classK exactly when every zero of Λ_ψ has real part 1/2. Beside it, for every test function of the class, the arithmetic side at the field less the one at Λ_ψ is the pole term, minus the field's prime t... | grade: DERIVES | status: derived, with no hypothesis; it is the equivalence in both directions, and neither side is asserted; that Λ_ψ is the completed L-function of ψ, and its zeros the nontrivial zeros of L(s, ψ), is classi...
+  |     P :1902 K18 at v0.63 | claim: The criterion at Λ_ψ: the arithmetic side of that formula is at least 0 at every test function of the class exactly when every zero of Λ_ψ has real part 1/2. Beside it, for every test function of the class, the arithmetic side at the field less the one at Λ_ψ is the pole term, minus the field's prim... | grade: DERIVES | status: derived, with no hypothesis; it is the equivalence in both directions, and neither side is asserted; that Λ_ψ is the completed L-function of ψ, and its zeros the nontrivial zeros of L(s, ψ), is classi...
+  |   `SIDEExplicitFormula.Schema.Field23.field23_rhs_fam` at SIDE-explicit-formula
+  |     E :158 D9 at v0.63 | claim: For every test function of classK, the arithmetic side at the field ℚ(√−23), ζ's summed with that of the quadratic character χ modulo 23, is the pole term, minus the prime term with weights Λ(n)(1 + χ(n)), plus the control's archimedean term; so it differs from the control's arithmetic side in the p... | grade: DERIVES for the field's configuration as the kernel defines it; that it is the Dedekind zeta function's is classical and is not stated in Lean | status: derived; an identity between two arithmetic sides
+  |     P :1898 K14 at v0.63 | claim: For every test function of the class, the arithmetic side at the field ℚ(√−23), ζ's summed with that of the quadratic character χ modulo 23, is the pole term, minus the prime term with weights Λ(n)(1 + χ(n)), plus the control's archimedean term; so it differs from the control's arithmetic side in th... | grade: DERIVES for the field's configuration as the kernel defines it; that it is the Dedekind zeta function's is classical and is not stated in Lean | status: derived; an identity between two arithmetic sides
+  |   `SIDEExplicitFormula.Schema.Field23.lc_psiA_both_signs` at SIDE-explicit-formula
+  |     E :159 D10 at v0.63 | claim: Half the difference of the representation numbers of x² + xy + 6y² and of 2x² + xy + 3y² is 1, −1, −1, 0, 1, 1 at n = 1, 2, 3, 4, 6, 8; the coefficients of its logarithmic derivative are −log 2, −log 3, −log 2, 2 log 2 at 2, 3, 4, 8, and 0 at 6; it is multiplicative at the pair 2, 3, where the contr... | grade: DERIVES as statements about the sequence at the indices named; the sequence is not identified with the coefficients of L(s, ψ) in Lean | status: derived; that the sequence is L(s, ψ)'s, and so multiplicative at every coprime pair, is classical
+  |     P :1899 K15 at v0.63 | claim: Half the difference of the representation numbers of x² + xy + 6y² and of 2x² + xy + 3y² is 1, −1, −1, 0, 1, 1 at n = 1, 2, 3, 4, 6, 8; the coefficients of its logarithmic derivative are −log 2, −log 3, −log 2, 2 log 2 at 2, 3, 4, 8, and 0 at 6; it is multiplicative at the pair 2, 3, where the contr... | grade: DERIVES as statements about the sequence at the indices named; the sequence is not identified with the coefficients of L(s, ψ) in Lean | status: derived; that the sequence is L(s, ψ)'s, and so multiplicative at every coprime pair, is classical
+  |   `SIDEExplicitFormula.Schema.Field23.lc_psiA_values` at SIDE-explicit-formula
+  |     E :159 D10 at v0.63 | claim: Half the difference of the representation numbers of x² + xy + 6y² and of 2x² + xy + 3y² is 1, −1, −1, 0, 1, 1 at n = 1, 2, 3, 4, 6, 8; the coefficients of its logarithmic derivative are −log 2, −log 3, −log 2, 2 log 2 at 2, 3, 4, 8, and 0 at 6; it is multiplicative at the pair 2, 3, where the contr... | grade: DERIVES as statements about the sequence at the indices named; the sequence is not identified with the coefficients of L(s, ψ) in Lean | status: derived; that the sequence is L(s, ψ)'s, and so multiplicative at every coprime pair, is classical
+  |     P :1899 K15 at v0.63 | claim: Half the difference of the representation numbers of x² + xy + 6y² and of 2x² + xy + 3y² is 1, −1, −1, 0, 1, 1 at n = 1, 2, 3, 4, 6, 8; the coefficients of its logarithmic derivative are −log 2, −log 3, −log 2, 2 log 2 at 2, 3, 4, 8, and 0 at 6; it is multiplicative at the pair 2, 3, where the contr... | grade: DERIVES as statements about the sequence at the indices named; the sequence is not identified with the coefficients of L(s, ψ) in Lean | status: derived; that the sequence is L(s, ψ)'s, and so multiplicative at every coprime pair, is classical
+  |   `SIDEExplicitFormula.Schema.Field23.psiA_mul_where_control_not` at SIDE-explicit-formula
+  |     E :159 D10 at v0.63 | claim: Half the difference of the representation numbers of x² + xy + 6y² and of 2x² + xy + 3y² is 1, −1, −1, 0, 1, 1 at n = 1, 2, 3, 4, 6, 8; the coefficients of its logarithmic derivative are −log 2, −log 3, −log 2, 2 log 2 at 2, 3, 4, 8, and 0 at 6; it is multiplicative at the pair 2, 3, where the contr... | grade: DERIVES as statements about the sequence at the indices named; the sequence is not identified with the coefficients of L(s, ψ) in Lean | status: derived; that the sequence is L(s, ψ)'s, and so multiplicative at every coprime pair, is classical
+  |     P :1899 K15 at v0.63 | claim: Half the difference of the representation numbers of x² + xy + 6y² and of 2x² + xy + 3y² is 1, −1, −1, 0, 1, 1 at n = 1, 2, 3, 4, 6, 8; the coefficients of its logarithmic derivative are −log 2, −log 3, −log 2, 2 log 2 at 2, 3, 4, 8, and 0 at 6; it is multiplicative at the pair 2, 3, where the contr... | grade: DERIVES as statements about the sequence at the indices named; the sequence is not identified with the coefficients of L(s, ψ) in Lean | status: derived; that the sequence is L(s, ψ)'s, and so multiplicative at every coprime pair, is classical
+  |   `SIDEExplicitFormula.Schema.Field23.psiA_values` at SIDE-explicit-formula
+  |     E :159 D10 at v0.63 | claim: Half the difference of the representation numbers of x² + xy + 6y² and of 2x² + xy + 3y² is 1, −1, −1, 0, 1, 1 at n = 1, 2, 3, 4, 6, 8; the coefficients of its logarithmic derivative are −log 2, −log 3, −log 2, 2 log 2 at 2, 3, 4, 8, and 0 at 6; it is multiplicative at the pair 2, 3, where the contr... | grade: DERIVES as statements about the sequence at the indices named; the sequence is not identified with the coefficients of L(s, ψ) in Lean | status: derived; that the sequence is L(s, ψ)'s, and so multiplicative at every coprime pair, is classical
+  |     P :1899 K15 at v0.63 | claim: Half the difference of the representation numbers of x² + xy + 6y² and of 2x² + xy + 3y² is 1, −1, −1, 0, 1, 1 at n = 1, 2, 3, 4, 6, 8; the coefficients of its logarithmic derivative are −log 2, −log 3, −log 2, 2 log 2 at 2, 3, 4, 8, and 0 at 6; it is multiplicative at the pair 2, 3, where the contr... | grade: DERIVES as statements about the sequence at the indices named; the sequence is not identified with the coefficients of L(s, ψ) in Lean | status: derived; that the sequence is L(s, ψ)'s, and so multiplicative at every coprime pair, is classical
+  |   `SIDEExplicitFormula.Schema.Field23.psiConfig_mem_iff` at SIDE-explicit-formula
+  |     E :161 D12 at v0.63 | claim: The explicit formula at Λ_ψ, with no pole term: for every even, twice continuously differentiable k of compact support, the sum of the transform of k over the zeros of Λ_ψ, each with its order and none set aside, is minus the prime term whose weights are the coefficients of the logarithmic derivativ... | grade: DERIVES at each edge 3/2 + n of the sequence, a real E > 1 at which the tail Σ \|a(m)\| m^(−E) over m ≥ 2 is below a(1) = 1; an edge of that form exists, by the third declaration, and the sum over the zeros is the same at every edge | status: derived; an identity between a sum over the zeros and an arithmetic side
+  |     P :1901 K17 at v0.63 | claim: The explicit formula at Λ_ψ, with no pole term: for every even, twice continuously differentiable k of compact support, the sum of the transform of k over the zeros of Λ_ψ, each with its order and none set aside, is minus the prime term whose weights are the coefficients of the logarithmic derivativ... | grade: DERIVES at each edge 3/2 + n of the sequence, a real E > 1 at which the tail Σ \|a(m)\| m^(−E) over m ≥ 2 is below a(1) = 1; an edge of that form exists, by the third declaration, and the sum over the zeros is the same at every edge | status: derived; an identity between a sum over the zeros and an arithmetic side
+  |   `SIDEExplicitFormula.Schema.Field23.psiFn` at SIDE-explicit-formula
+  |     E :160 D11 at v0.63 | claim: Λ_ψ, half the difference of the completed functions of the control's form and of 2x² + xy + 3y², the poles cancelling, is entire and satisfies Λ_ψ(1 − s) = Λ_ψ(s); for Re s > 1 the function (2π/√23)^s Γ(s)^(−1) Λ_ψ(s) is the sum of Σ a(n) n^(−s), with a(n) half the difference of the two forms' repre... | grade: DERIVES for the function as the kernel defines it from the two forms; that it is the completed L-function of ψ is not stated in Lean | status: derived; that Λ_ψ is the completed L-function of ψ, and its zeros the nontrivial zeros of L(s, ψ), is classical
+  |     P :1900 K16 at v0.63 | claim: Λ_ψ, half the difference of the completed functions of the control's form and of 2x² + xy + 3y², the poles cancelling, is entire and satisfies Λ_ψ(1 − s) = Λ_ψ(s); for Re s > 1 the function (2π/√23)^s Γ(s)^(−1) Λ_ψ(s) is the sum of Σ a(n) n^(−s), with a(n) half the difference of the two forms' repre... | grade: DERIVES for the function as the kernel defines it from the two forms; that it is the completed L-function of ψ is not stated in Lean | status: derived; that Λ_ψ is the completed L-function of ψ, and its zeros the nontrivial zeros of L(s, ψ), is classical
+  |   `SIDEExplicitFormula.Schema.Field23.psiFn_LSeries` at SIDE-explicit-formula
+  |     E :160 D11 at v0.63 | claim: Λ_ψ, half the difference of the completed functions of the control's form and of 2x² + xy + 3y², the poles cancelling, is entire and satisfies Λ_ψ(1 − s) = Λ_ψ(s); for Re s > 1 the function (2π/√23)^s Γ(s)^(−1) Λ_ψ(s) is the sum of Σ a(n) n^(−s), with a(n) half the difference of the two forms' repre... | grade: DERIVES for the function as the kernel defines it from the two forms; that it is the completed L-function of ψ is not stated in Lean | status: derived; that Λ_ψ is the completed L-function of ψ, and its zeros the nontrivial zeros of L(s, ψ), is classical
+  |     P :1900 K16 at v0.63 | claim: Λ_ψ, half the difference of the completed functions of the control's form and of 2x² + xy + 3y², the poles cancelling, is entire and satisfies Λ_ψ(1 − s) = Λ_ψ(s); for Re s > 1 the function (2π/√23)^s Γ(s)^(−1) Λ_ψ(s) is the sum of Σ a(n) n^(−s), with a(n) half the difference of the two forms' repre... | grade: DERIVES for the function as the kernel defines it from the two forms; that it is the completed L-function of ψ is not stated in Lean | status: derived; that Λ_ψ is the completed L-function of ψ, and its zeros the nontrivial zeros of L(s, ψ), is classical
+  |   `SIDEExplicitFormula.Schema.Field23.psiLam` at SIDE-explicit-formula
+  |     E :160 D11 at v0.63 | claim: Λ_ψ, half the difference of the completed functions of the control's form and of 2x² + xy + 3y², the poles cancelling, is entire and satisfies Λ_ψ(1 − s) = Λ_ψ(s); for Re s > 1 the function (2π/√23)^s Γ(s)^(−1) Λ_ψ(s) is the sum of Σ a(n) n^(−s), with a(n) half the difference of the two forms' repre... | grade: DERIVES for the function as the kernel defines it from the two forms; that it is the completed L-function of ψ is not stated in Lean | status: derived; that Λ_ψ is the completed L-function of ψ, and its zeros the nontrivial zeros of L(s, ψ), is classical
+  |     P :1900 K16 at v0.63 | claim: Λ_ψ, half the difference of the completed functions of the control's form and of 2x² + xy + 3y², the poles cancelling, is entire and satisfies Λ_ψ(1 − s) = Λ_ψ(s); for Re s > 1 the function (2π/√23)^s Γ(s)^(−1) Λ_ψ(s) is the sum of Σ a(n) n^(−s), with a(n) half the difference of the two forms' repre... | grade: DERIVES for the function as the kernel defines it from the two forms; that it is the completed L-function of ψ is not stated in Lean | status: derived; that Λ_ψ is the completed L-function of ψ, and its zeros the nontrivial zeros of L(s, ψ), is classical
+  |   `SIDEExplicitFormula.Schema.Field23.psiLam_differentiable` at SIDE-explicit-formula
+  |     E :160 D11 at v0.63 | claim: Λ_ψ, half the difference of the completed functions of the control's form and of 2x² + xy + 3y², the poles cancelling, is entire and satisfies Λ_ψ(1 − s) = Λ_ψ(s); for Re s > 1 the function (2π/√23)^s Γ(s)^(−1) Λ_ψ(s) is the sum of Σ a(n) n^(−s), with a(n) half the difference of the two forms' repre... | grade: DERIVES for the function as the kernel defines it from the two forms; that it is the completed L-function of ψ is not stated in Lean | status: derived; that Λ_ψ is the completed L-function of ψ, and its zeros the nontrivial zeros of L(s, ψ), is classical
+  |     P :1900 K16 at v0.63 | claim: Λ_ψ, half the difference of the completed functions of the control's form and of 2x² + xy + 3y², the poles cancelling, is entire and satisfies Λ_ψ(1 − s) = Λ_ψ(s); for Re s > 1 the function (2π/√23)^s Γ(s)^(−1) Λ_ψ(s) is the sum of Σ a(n) n^(−s), with a(n) half the difference of the two forms' repre... | grade: DERIVES for the function as the kernel defines it from the two forms; that it is the completed L-function of ψ is not stated in Lean | status: derived; that Λ_ψ is the completed L-function of ψ, and its zeros the nontrivial zeros of L(s, ψ), is classical
+  |   `SIDEExplicitFormula.Schema.Field23.psiLam_one_sub` at SIDE-explicit-formula
+  |     E :160 D11 at v0.63 | claim: Λ_ψ, half the difference of the completed functions of the control's form and of 2x² + xy + 3y², the poles cancelling, is entire and satisfies Λ_ψ(1 − s) = Λ_ψ(s); for Re s > 1 the function (2π/√23)^s Γ(s)^(−1) Λ_ψ(s) is the sum of Σ a(n) n^(−s), with a(n) half the difference of the two forms' repre... | grade: DERIVES for the function as the kernel defines it from the two forms; that it is the completed L-function of ψ is not stated in Lean | status: derived; that Λ_ψ is the completed L-function of ψ, and its zeros the nontrivial zeros of L(s, ψ), is classical
+  |     P :1900 K16 at v0.63 | claim: Λ_ψ, half the difference of the completed functions of the control's form and of 2x² + xy + 3y², the poles cancelling, is entire and satisfies Λ_ψ(1 − s) = Λ_ψ(s); for Re s > 1 the function (2π/√23)^s Γ(s)^(−1) Λ_ψ(s) is the sum of Σ a(n) n^(−s), with a(n) half the difference of the two forms' repre... | grade: DERIVES for the function as the kernel defines it from the two forms; that it is the completed L-function of ψ is not stated in Lean | status: derived; that Λ_ψ is the completed L-function of ψ, and its zeros the nontrivial zeros of L(s, ψ), is classical
+  |   `SIDEExplicitFormula.Schema.Field23.psi_criterion` at SIDE-explicit-formula
+  |     E :162 D13 at v0.63 | claim: The criterion at Λ_ψ: the arithmetic side of that formula is at least 0 at every test function of classK exactly when every zero of Λ_ψ has real part 1/2. Beside it, for every test function of the class, the arithmetic side at the field less the one at Λ_ψ is the pole term, minus the field's prime t... | grade: DERIVES | status: derived, with no hypothesis; it is the equivalence in both directions, and neither side is asserted; that Λ_ψ is the completed L-function of ψ, and its zeros the nontrivial zeros of L(s, ψ), is classi...
+  |     P :1902 K18 at v0.63 | claim: The criterion at Λ_ψ: the arithmetic side of that formula is at least 0 at every test function of the class exactly when every zero of Λ_ψ has real part 1/2. Beside it, for every test function of the class, the arithmetic side at the field less the one at Λ_ψ is the pole term, minus the field's prim... | grade: DERIVES | status: derived, with no hypothesis; it is the equivalence in both directions, and neither side is asserted; that Λ_ψ is the completed L-function of ψ, and its zeros the nontrivial zeros of L(s, ψ), is classi...
+  |   `SIDEExplicitFormula.Schema.Field23.psi_exists_edge_nat` at SIDE-explicit-formula
+  |     E :161 D12 at v0.63 | claim: The explicit formula at Λ_ψ, with no pole term: for every even, twice continuously differentiable k of compact support, the sum of the transform of k over the zeros of Λ_ψ, each with its order and none set aside, is minus the prime term whose weights are the coefficients of the logarithmic derivativ... | grade: DERIVES at each edge 3/2 + n of the sequence, a real E > 1 at which the tail Σ \|a(m)\| m^(−E) over m ≥ 2 is below a(1) = 1; an edge of that form exists, by the third declaration, and the sum over the zeros is the same at every edge | status: derived; an identity between a sum over the zeros and an arithmetic side
+  |     P :1901 K17 at v0.63 | claim: The explicit formula at Λ_ψ, with no pole term: for every even, twice continuously differentiable k of compact support, the sum of the transform of k over the zeros of Λ_ψ, each with its order and none set aside, is minus the prime term whose weights are the coefficients of the logarithmic derivativ... | grade: DERIVES at each edge 3/2 + n of the sequence, a real E > 1 at which the tail Σ \|a(m)\| m^(−E) over m ≥ 2 is below a(1) = 1; an edge of that form exists, by the third declaration, and the sum over the zeros is the same at every edge | status: derived; an identity between a sum over the zeros and an arithmetic side
+  |   `SIDEExplicitFormula.Schema.Field23.psi_explicitFormula` at SIDE-explicit-formula
+  |     E :161 D12 at v0.63 | claim: The explicit formula at Λ_ψ, with no pole term: for every even, twice continuously differentiable k of compact support, the sum of the transform of k over the zeros of Λ_ψ, each with its order and none set aside, is minus the prime term whose weights are the coefficients of the logarithmic derivativ... | grade: DERIVES at each edge 3/2 + n of the sequence, a real E > 1 at which the tail Σ \|a(m)\| m^(−E) over m ≥ 2 is below a(1) = 1; an edge of that form exists, by the third declaration, and the sum over the zeros is the same at every edge | status: derived; an identity between a sum over the zeros and an arithmetic side
+  |     P :1901 K17 at v0.63 | claim: The explicit formula at Λ_ψ, with no pole term: for every even, twice continuously differentiable k of compact support, the sum of the transform of k over the zeros of Λ_ψ, each with its order and none set aside, is minus the prime term whose weights are the coefficients of the logarithmic derivativ... | grade: DERIVES at each edge 3/2 + n of the sequence, a real E > 1 at which the tail Σ \|a(m)\| m^(−E) over m ≥ 2 is below a(1) = 1; an edge of that form exists, by the third declaration, and the sum over the zeros is the same at every edge | status: derived; an identity between a sum over the zeros and an arithmetic side
+  |   `SIDEExplicitFormula.Schema.ZQ.zq_continuation` at SIDE-explicit-formula
+  |     E :145 A1 at v0.63 | claim: Z: the series converges on Re s > 1, continues holomorphically away from 1, satisfies the functional equation with (2π/√23)^(−s) Γ(s), and is real on the real axis | grade: DERIVES | status: derived
+  |     P :1890 K6 at v0.63 | claim: The control, the Epstein zeta function of x² + xy + 6y², continues to the plane away from s = 1, with its functional equation | grade: DERIVES | status: derived: convergence for Re s > 1, agreement with the series, holomorphy off s = 1, the functional equation in the strip, real values on the real axis
+  |   `SIDEExplicitFormula.Schema.ZQContinuation` at SIDE-explicit-formula
+  |     E :145 A1 at v0.63 | claim: Z: the series converges on Re s > 1, continues holomorphically away from 1, satisfies the functional equation with (2π/√23)^(−s) Γ(s), and is real on the real axis | grade: DERIVES | status: derived
+  |     P :1890 K6 at v0.63 | claim: The control, the Epstein zeta function of x² + xy + 6y², continues to the plane away from s = 1, with its functional equation | grade: DERIVES | status: derived: convergence for Re s > 1, agreement with the series, holomorphy off s = 1, the functional equation in the strip, real values on the real axis
+  |   `SIDEExplicitFormula.Schema.ZQFamily.fam_criterion_of_represents_one` at SIDE-explicit-formula
+  |     E :165 E3 at v0.63 | claim: At each positive definite binary form with integer coefficients that represents 1, Weil's inequality on the arithmetic side of the form's explicit formula holds on the test class exactly when every zero of the form's Epstein zeta function away from 0, 1 and the negative integers has real part 1/2 | grade: DERIVES | status: derived for every form that represents 1, a condition on the form; at each such form the inequality holds exactly when that form's zeros lie on the line; at the control both sides are compiled: a zero...
+  |     P :1897 K13 at v0.63 | claim: At each positive definite binary form with integer coefficients that represents 1, Weil's inequality on the arithmetic side of the form's explicit formula holds on the test class exactly when every zero of the form's Epstein zeta function away from 0, 1 and the negative integers has real part 1/2 | grade: DERIVES | status: derived for every form that represents 1, a condition on the form; at each such form the inequality holds exactly when that form's zeros lie on the line; at the control both sides are compiled: a zero...
+  |   `SIDEExplicitFormula.Schema.ZQFamily.familyStatement_holds` at SIDE-explicit-formula
+  |     E :164 E2 at v0.63 | claim: At every positive definite binary form with integer coefficients the Epstein zeta function continues with its functional equation and its zeros have the local count; at each such form that represents 1 the explicit formula holds | grade: DERIVES | status: derived; the properties the control shares with ζ, at every form
+  |     P :1896 K12 at v0.63 | claim: At every positive definite binary form with integer coefficients the Epstein zeta function continues with its functional equation and its zeros have the local count; at each such form that represents 1 the explicit formula holds | grade: DERIVES | status: derived; the properties the control shares with ζ, at every form
+  | ### (ii) pointers: the entering to this paper 2 ; this paper to the entering 4
+  |   E -> P, at 7. What the theorem reaches: **Where it sits in the account of ξ.** *A Place to Stand* reads the specification of ξ as several instructions, each with its own condition on σ, six of them singling out σ = 1/2, with the zeros placed by all of them together.
+  |       beneath, the section of the paper pointed to, BY WORDS SHARED (8: account, condition, instructions, reads, specification, them, together, zeros): 27.3 The Located Statement
+  |       | :1550 The account of this monograph is carried to one statement. This section says what the statement is, where the account meets it, whose work it rests on, what is compiled beside it, and what stands without it.
+  |       | :1552 **The statement.** Weil positivity on classK (`h2_sign`): for every test function k of the class, the arithmetic side of the explicit formula is nonnegative. It is equivalent to the Riemann Hypothesis, and the equivalence is compiled in both directions (`h2_sign_iff_rh`). In the account's own terms ...
+  |       | :1554 **Where the account meets it.** The catalogue leaves out no source, each stage at its standing (Chapter 15), and no class of it couples Re ξ to Im ξ at a point off the line (the per-class exclusion). The zeros themselves belong to the whole specification: no class alone produces one, on the line or ...
+  |   E -> P, at References (a reference entry): *A Place to Stand*; *The Control at Discriminant −23*; *Index Arity at the Critical Line*; *The Unconditional Surround of ξ*; *The Residue of the Riemann Hypothesis*.
+  |       beneath, the section of the paper pointed to, BY WORDS SHARED (13: arity, control, critical, discriminant, hypothesis, index, line, place): References
+  |       | :2218 *Computational workflow assisted by various LLM instances. Mathematical content, strategies of argument, and editorial decisions are the author's.*
+  |       | :2220 **Companion papers.** The papers of this programme cited in the text by title are by the author of this monograph (2026). Each stands beside the monograph in the programme's record, at the edition current with this one; the Correspondence gives the record. Each is listed with what the text cites it ...
+  |       | :2222 - *Balance and Positivity: What the Euler Product's Symmetry Gives and What the Explicit Formula Asks.* The balance of each Euler factor at σ = 1/2, with or without a character (§2, §6); the criterion measured at the characters of the seven fields; the Li coefficients by channel (§5).
+  |   P -> E, at 13.3 Sealing Spectra: It does not show that the product confines by itself: a product without a functional equation can have zeros far from any line (*Invariance Barriers in Analytic Number Theory*, §5), and the zeros of ζ are placed, if they are, by the whole specification in concert.
+  |       beneath, the section of the paper pointed to, NAMED (§5): 5. The Euler product taken apart
+  |       | :73 "The Euler product" names more than one property, and the control does not lack all of them. This section sets ζ and Z among five other functions to show which part is absent at Z and what each part does when it stands without the others.
+  |       | :75 **Multiplicative coefficients and a product are one property.** For an absolutely convergent series Σ a(n) n^(−s) with a(1) = 1, the coefficients are multiplicative exactly when the series is a product over the primes of series in p^(−s). That multiplicative coefficients give a product is a theorem ...
+  |       | :77 | Function | Multiplicative coefficients | Functional equation | Zeros |
+  |   P -> E, at 19.2 The Account's Architecture: The test is read as the Euler product being necessary to the confinement, in concert with the rest of the specification: a product without a functional equation does not confine either (*Invariance Barriers in Analytic Number Theory*, §5).
+  |       beneath, the section of the paper pointed to, NAMED (§5): 5. The Euler product taken apart
+  |       | :73 "The Euler product" names more than one property, and the control does not lack all of them. This section sets ζ and Z among five other functions to show which part is absent at Z and what each part does when it stands without the others.
+  |       | :75 **Multiplicative coefficients and a product are one property.** For an absolutely convergent series Σ a(n) n^(−s) with a(1) = 1, the coefficients are multiplicative exactly when the series is a product over the primes of series in p^(−s). That multiplicative coefficients give a product is a theorem ...
+  |       | :77 | Function | Multiplicative coefficients | Functional equation | Zeros |
+  |   P -> E, at 24.4 The Convergence: The companion *Invariance Barriers in Analytic Number Theory* gives the theorem behind the second question (its §2, and the general form in its §6); the first is the remark made here, which *Index Arity at the Critical Line* (§3) makes of the statistics of the zeros.
+  |       beneath, the section of the paper pointed to, NAMED (§2): 2. The statement
+  |       | :17 Let Z(s) = Σ (x² + xy + 6y²)^(−s), summed over the integer pairs (x, y) other than (0, 0). This is the Epstein zeta function of the principal quadratic form of discriminant −23. It equals Σ r(n) n^(−s), where r(n) counts the representations of n by the form.
+  |       | :19 Call the following list **T**. For a function F given on Re s > 1:
+  |       | :21 - **T1, a Dirichlet series with real coefficients.** F(s) = Σ a(n) n^(−s), absolutely convergent on Re s > 1, with every a(n) real.
+  |   P -> E, at References (a reference entry): *Invariance Barriers in Analytic Number Theory.* An argument that holds equally at the control cannot place zeros (§2; the general form, §6); a product without a functional equation does not confine (§5).
+  |       beneath, the section of the paper pointed to, NAMED (§2): 2. The statement
+  |       | :17 Let Z(s) = Σ (x² + xy + 6y²)^(−s), summed over the integer pairs (x, y) other than (0, 0). This is the Epstein zeta function of the principal quadratic form of discriminant −23. It equals Σ r(n) n^(−s), where r(n) counts the representations of n by the form.
+  |       | :19 Call the following list **T**. For a function F given on Re s > 1:
+  |       | :21 - **T1, a Dirichlet series with real coefficients.** F(s) = Σ a(n) n^(−s), absolutely convergent on Re s > 1, with every a(n) real.
+  | ### (iii) terms defined in both glossaries: 3 (the entering defines 7, this paper 51) ; near, for the read: 0
+  |   Epstein zeta function  |  Epstein zeta function
+  |     E :193 The Dirichlet series Σ Q(x, y)^(−s) of a positive definite quadratic form Q, summed over the integer pairs other than (0, 0).
+  |     P :2150 Z_Q(s) = Σ' Q(m)⁻ˢ for a positive definite quadratic form Q. Satisfies a functional equation but generally lacks an Euler product. When the discriminant of Q is that of an imaginary quadratic field of class number above 1, it has zeros off the critical line (Davenport–Heilbronn 1936; Voronin 1976).
+  |   The control  |  Control
+  |     E :195 The name used here for Z: an object as close to ζ as can be arranged at which the Hypothesis is known to be false.
+  |     P :2132 A function at which the statement under test is known to be false, used to see whether a criterion or an argument tells it apart. This monograph's control is the Epstein zeta function of the form x² + xy + 6y², of discriminant −23: it has a functional equation, no Euler product, and a zero off the critical line (Chapter 17).
+  |   The field's functions: ζ_K / L(s / ψ) / Λ_ψ  |  Class character's function / Λ_ψ
+  |     E :197 K = ℚ(√−23). ζ_K is its Dedekind zeta function, ζ(s)L(s, χ) with χ the quadratic character modulo 23. ψ is a character of order 3 of the class group of K, and L(s, ψ) its L-function, a product over the prime ideals of K. Λ_ψ is half the difference of the completed functions of x² + xy + 6y² and of 2x² + xy + 3y²: entire, with Λ_ψ(1 − s) = Λ_ψ(s) (in the kernel: `psiLam`); classically it is the com...
+  |     P :2122 At the field K = ℚ(√−23): ζ_K is the Dedekind zeta function, ζ(s)L(s, χ) with χ the quadratic character modulo 23; ψ is a character of order 3 of the class group of K, and L(s, ψ) its L-function, a product over the prime ideals of K. Λ_ψ is half the difference of the completed functions of the control's form and of 2x² + xy + 3y²: entire, with Λ_ψ(1 − s) = Λ_ψ(s), the kernel's `psiLam`, and classi...
+  | 
+## b782`s (6)(c), carried: THE HEADINGS AND BOLD LEAD-INS, EACH READ FOR A COUNT THAT NAMES NOTHING: HEADINGS 14, BOLD LEAD-INS 31 ; WITH A COUNT WORD 6, listed for the seat`s read; one whose count names nothing is an item
+    :3 | HEADING | Six | Six Tools on Which ζ and an Epstein Zeta Function Agree
+    :24 | LEAD-IN | 1 | T4, growth of order at most 1.
+    :36 | HEADING | six, two | The six properties at the two functions
+    :63 | HEADING | two | Where the two functions part
+    :75 | LEAD-IN | one | Multiplicative coefficients and a product are one property.
+    :95 | LEAD-IN | One, two | One field, combined two ways.
+## b782`s (6)(c), carried: EACH SENTENCE OF THE BODY NAMING THE AUTHORS OF A REFERENCE LINE, BESIDE WHAT THE LINE SAYS WAS READ, for the seat`s read (a sentence that says a source lacks something, where the line does not say it was read whole, is an item): REFERENCE LINES 18 ; SENTENCES NAMING A SOURCE 17 ; WITH A VERB OF SAYING OR SHOWING 12 ; WITH A NEGATION, THE LINE NOT SAYING READ WHOLE 2 ; the authors read as tools/b779_refcompare.py`s (6), a name followed by a noun it names by eponym set aside
+    :43 [NAMES] Bulka's library as vendored in the kernel; || THE LINE :220 N. Bulka, *li-criterion-rh-equivalence-lean* (Apache 2.0), a Lean | NO READ STATED | -
+    :65 [SAYS] Davenport and Heilbronn proved in 1936 that such a function has infinitely many zeros with Re s > 1. || THE LINE :210 H. Davenport and H. Heilbronn, *On the | READ AT TEXT | Read at text: the opening page of each note.
+    :75 [SAYS] That multiplicative coefficients give a product is a theorem of Euler's, in Apostol's text as Theorem 11.7. || THE LINE :209 T. M. Apostol, *Introduction to Analytic Number | NO READ STATED | -
+    :84 [SAYS ; NEGATION, NOT READ WHOLE] | The zeta function of a system of Beurling primes built by Diamond, Montgomery and Vorhauer | yes | none is stated; || THE LINE :211 H. G. Diamond, H. L. Montgomery and | NO READ STATED | -
+    :123 [SAYS] **Where it sits in the account of ξ.** *A Place to Stand* reads the specification of ξ as several instructions, each with its own condition on σ, six of them singling out σ = 1/2, with the zeros placed by all of them together. || THE LINE :224 *A Place to Stand*; *The Control at | NO READ STATED | -
+    :127 [NAMES] Potter and Titchmarsh (1935) studied the zeros of Epstein zeta functions on the line. || THE LINE :218 H. S. A. Potter and E. C. | NOT READ | Not read; cited as *The Control at Discriminant −23* reports it, there through Stark (1967, §1).
+    :127 [NAMES] Potter and Titchmarsh (1935) studied the zeros of Epstein zeta functions on the line. || THE LINE :223 E. C. Titchmarsh, *The Theory of the | READ | Read at §2.13, §10.25 and note 10.27.
+    :127 [SAYS] Davenport and Heilbronn (1936) proved zeros to the right of 1 when the class number exceeds 1. || THE LINE :210 H. Davenport and H. Heilbronn, *On the | READ AT TEXT | Read at text: the opening page of each note.
+    :127 [SAYS] Voronin (1976) proved zeros inside the strip and off the line, and Bombieri and Hejhal (1987) showed that the share of zeros on the line tends to 1 under the Generalized Riemann Hypothesis and a hypothesis on the spacing of zeros, as *The Control at Discriminant −23* reports it. || THE LINE :208 E. Bombieri and D. A. Hejhal, *Sur | NOT READ | Not read; cited as *The Control at Discriminant −23* reports it, there through Hejhal (1987, §IX).
+    :127 [SAYS] Voronin (1976) proved zeros inside the strip and off the line, and Bombieri and Hejhal (1987) showed that the share of zeros on the line tends to 1 under the Generalized Riemann Hypothesis and a hypothesis on the spacing of zeros, as *The Control at Discriminant −23* reports it. || THE LINE :219 S. M. Voronin, *The zeros of zeta-functions | NOT READ | Not read; cited as Titchmarsh's treatise states the theorem (second edition, note 10.27).
+    :127 [SAYS] The theorems of Davenport and Heilbronn and of Voronin are cited here as Titchmarsh's treatise states them (second edition, note 10.27). || THE LINE :210 H. Davenport and H. Heilbronn, *On the | READ AT TEXT | Read at text: the opening page of each note.
+    :127 [SAYS] The theorems of Davenport and Heilbronn and of Voronin are cited here as Titchmarsh's treatise states them (second edition, note 10.27). || THE LINE :219 S. M. Voronin, *The zeros of zeta-functions | NOT READ | Not read; cited as Titchmarsh's treatise states the theorem (second edition, note 10.27).
+    :127 [SAYS] The theorems of Davenport and Heilbronn and of Voronin are cited here as Titchmarsh's treatise states them (second edition, note 10.27). || THE LINE :223 E. C. Titchmarsh, *The Theory of the | READ | Read at §2.13, §10.25 and note 10.27.
+    :129 [NAMES] For ζ itself the statement is classical and complete: a Dirichlet series with ζ's own functional equation, its gamma factor and its constant, and a growth condition, is a constant multiple of ζ (Hamburger; || THE LINE :221 H. Hamburger, *Über die Riemannsche Funktionalgleichung der | NO READ STATED | -
+    :129 [NAMES] in Titchmarsh's treatise, §2.13). || THE LINE :223 E. C. Titchmarsh, *The Theory of the | READ | Read at §2.13, §10.25 and note 10.27.
+    :129 [SAYS ; NEGATION] Hiary and Saraeb (2026) prove that a Dirichlet series whose coefficients are periodic, vanish exactly at the residues not prime to the modulus and are roots of unity elsewhere, and whose completed form, with those of a stated set of its powers, satisfies a functional equation of the form a primitive character's has, is the L-function of a primitive character, and so has an Euler product; || THE LINE :222 G. Hiary and A. Saraeb, *Functional Equations | READ WHOLE | Read whole.
+    :131 [SAYS ; NEGATION, NOT READ WHOLE] The form of argument, in which two objects agree on everything a class of methods can use, is that of the oracle results of Baker, Gill and Solovay in complexity theory, which is named here for the pattern and was not read for this edition. || THE LINE :207 T. Baker, J. Gill and R. Solovay, | NO READ STATED | -
+## (f) THE AUTHOR`S WORD ((R447)(6)(d), (e)): an edition whose gate prints no item enters on the ruling`s delivery in its predecessor`s place ((6)(d)); the editions whose gates print an item are put together in the one question of (6)(e); no question before the seventeen reads are banked ((6)(c)); the readings of (6)(b), (i) to (vi) of (R405)(6)(b) and (x) of (R421)(6)(b), are the seat`s read; this tool enters nothing and decides nothing
+
+### ### **THE GATE FOR Invariance Barriers in Analytic Number Theory (INV): (a) DOES NOT HOLD BY THE SCAN -- ORDER HOLDS, ABSENT ERRATA, IN OTHER WORDS 0, SEVEN COLUMNS 1, OTHER FORMS 0, STEMS 0, CONTRIBUTION NOT LAST ; (b) HOLDS -- ROWS 25, REFUSED 0, NOT ON MAIN 0, A COMMIT WITH NO TAG 0 ; (c) FOR THE READ -- A LINE SAYS WHERE IT WAS READ 7, CITED THROUGH A PAPER READ 1, NO LINE SAYS WHERE IT WAS READ, IN THE PAPER OR THE BIBLIOGRAPHY 2, NOT READ 5, READ AT CONTENT, BY THE BIBLIOGRAPHY 2, TITLES IN ITALICS, NO AUTHOR NAMED 1 ; (b) BESIDE IT, THE BUILDER: THE SEVENTEEN EDITIONS REFUSED 0 ; (c) BESIDE IT, THE REFCOMPARE BANK: ROWS 18, NOT IN THE MAP 18 (SAYING READ 4), BODY WORKS 7 WITH NO REFERENCE LINE 0, [W10] NOT ITEMS 5, [W11] 0 ; LINE (c)`S ENTRIES OF ANOTHER KIND 8 ; (d) THE SUMMARY VACUOUS, NONE IN THE EDITION ; (e) THE SWEEP AGAINST 19 PAPER(S) INSIDE BANKED, ITS SECTION AGAINST A PLACE TO STAND v7.22 QUOTED, 104 LINES ; (6)(c) HEADINGS AND BOLD LEAD-INS WITH A COUNT WORD 6, SENTENCES NAMING A SOURCE 17, SAYING 12, WITH A NEGATION NOT READ WHOLE 2, FOR THE SEAT`S READ ; (f) THE ENTRY BY (6)(d) OR THE QUESTION OF (6)(e), AFTER THE SEVENTEEN READS.**
