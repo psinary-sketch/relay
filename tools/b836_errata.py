@@ -56,6 +56,9 @@ DEP_HEAD = '## For readers of the edition deposited in July 2026'
 DEPOSIT_RX = re.compile(r'(?i:deposit|zenodo)|\bDOI\b')
 NOTDEP_RX = re.compile(r'not deposited', re.I)
 ROWDEP_RX = re.compile(r'Zenodo|DOI|PUBLISHED|deposited as')
+# ### b836's mend, b821's carried (tools/b821_errata.py :61, :296 to :297): REGISTRY :218, row 1.5g-4 of The Level Curves, holds the clause
+# ### "currency → wave (...)" naming the DOIs of the monograph and of two kernels, none of this paper; that clause set aside for LEVEL alone
+LEVEL_CURRENCY = re.compile(r'currency → wave \([^)]*\)')
 WANT_ORDER = ['APTS', 'BAL', 'ARITY', 'INV', 'PATHS', 'SIMP', 'SI', 'ALP', 'EPS', 'EXCL', 'PAIR', 'US', 'OPP', 'WSC', 'EXH', 'SIL',
               'SEVEN', 'LEVEL', 'RES', 'THIRD']
 HEAD_ONLY = ('OPP',)   # ### a paper whose deposited-edition section names its edition by the month alone (b820's line :1673)
@@ -277,6 +280,8 @@ def run(mode):
                 body = ('%s %s (`%s`, the papers\' %s) is written by part 2\'s keys of `(R446)`; the paper has none: it holds no section for readers '
                         'of an earlier edition and names no deposit, and REGISTRY row %s, read with its row updates, names no deposit.' % (title, v, path, ED, row))
             rows_of = [l for l in RL if re.search(r'(\(|\| )%s(;|\s\|)' % re.escape(row), l)]
+            if key == 'LEVEL':
+                rows_of = [LEVEL_CURRENCY.sub('', l) for l in rows_of]
             case(bool(rows_of) and not any(ROWDEP_RX.search(l) for l in rows_of),
                  '%s: REGISTRY row %s with its row updates (%d lines) names no deposit' % (key, row, len(rows_of)))
         lines.append(h + ' ' + body + ' ' + change(key, PK[key]) + ' No entry is filed by this line.')
@@ -305,6 +310,9 @@ def run(mode):
     case(DEPOSIT_RX.search(body_of('x\nthe DOI of this paper\n## References\n- a source, DOI 10.1\n## Glossary\ny')[0])
          and not DEPOSIT_RX.search(body_of('x\n## References\n- a source, DOI 10.1\n## Glossary\ny')[0]),
          'PLANTED: a DOI in a body line found, and one in the References section alone set aside')
+    case(not ROWDEP_RX.search(LEVEL_CURRENCY.sub('', 'a + currency → wave (monograph/DOI 1, kernel/DOI 2).'))
+         and ROWDEP_RX.search(LEVEL_CURRENCY.sub('', 'a + currency → wave (x). this paper DOI 3')),
+         'PLANTED: the currency clause`s DOIs set aside for LEVEL, a DOI outside it still found')
     case(DEPOSIT_RX.search('DOI 10.1') and DEPOSIT_RX.search('the edition Deposited') and DEPOSIT_RX.search('Zenodo')
          and not DEPOSIT_RX.search('doing different work'), 'PLANTED: the deposit pattern finds DOI, deposited and Zenodo and not "doing"')
     print('b836 -- (R446)(9)(b): THE DATED LINES OF ERRATA, %s (%s)' % (mode, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
