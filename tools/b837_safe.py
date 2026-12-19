@@ -758,7 +758,7 @@ def selftest(*a):
             # ### "ξ(s)" read as "xi" on both sides, the thirty characters of the title still wanted in the question
             return s.replace('−', '-').replace('ξ(s)', 'xi').replace('ξ', 'xi').replace('ö', 'o').lower().replace('xi(s)', 'xi')
         return len([x for x in q if WORDS[k][2].split('"="')[0] in x['question']
-                    and plain(TITLES[k].split(':')[0][:30]) in plain(x['question'])]) == 1
+                    and plain(TITLES[k].split(':')[0])[:30] in plain(x['question'])]) == 1   # ### b837: plain before the cut, so the cut falls past "(s)"
     case('(23) each key in WORDS carried: a (6)(d) key by the line THE ITEMS: 0 once in the bank beside its gate read; a (6)(e) key by its composer question: one question of its bank, holding the needle`s question and the paper`s title; no needle '
          'carries "Do not enter" or "Stay out" (keys now: %s)' % (', '.join(k for k in ORDER if k in WORDS) or 'none'),
          lambda: all(carried(k) for k in WORDS) and not any('Do not enter' in WORDS[k][2] or 'Stay out' in WORDS[k][2] for k in WORDS))
