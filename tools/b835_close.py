@@ -385,7 +385,7 @@ def closing(mode):
     e_hits = int(e_hits.group(1)) if e_hits else None
     rs_ctl = 'AS WANTED' if 'THE PLANTED CONTROLS AS WANTED' in rs and 'THE CONTROL OF (5)(c) AS WANTED' in rs else 'NOT AS WANTED'
     cells = foot_with('b835_sentences.txt', 'READINGS')
-    m_c = re.search(r'READINGS (\d+) ; SAME (\d+) ; VACUOUS (\d+) \([^)]*\) ; DIFFERS (\d+)', cells)
+    m_c = re.search(r'READINGS (\d+) ; SAME (\d+) ; VACUOUS (\d+) .*? ; DIFFERS (\d+)', cells)
     c_read, c_same, c_vac, c_diff = (int(m_c.group(1)), int(m_c.group(2)), int(m_c.group(3)), int(m_c.group(4))) if m_c else (None, None, None, None)
     dated = [r for r in erj['rows'] if r['item'].startswith('dated')]
     entries = [r for r in erj['rows'] if r['item'].startswith('entry')]
@@ -544,8 +544,10 @@ def closing(mode):
               c_read, c_same, c_vac, c_diff, rs_hits, rs_ctl, e_hits),
           '  (N5) %s -- the search of (7): %s' % ('HOLDS' if '(N5) HOLDS' in C.foot('b835_search.txt') else 'DOES NOT HOLD', C.foot('b835_search.txt')),
           '  (N6) %s -- questions put before the root %d ; papers carried by (3)(c) %d ; commits not at their remote: %s ; the gated entries not at their remote: %s ; the scans: %s' % (
-              'HOLDS TO THIS PAGE' if not bad_rows and not bad_g and nq == 0 and carried == 0 and 'HOST FORMS 0' in sc else
-              ('DOES NOT HOLD IN ITS FIRST PART: the one question of (6)(e) came before the root`s, as (6)(e) orders' if nq else 'READ BELOW'), nq, carried,
+              'HOLDS TO THIS PAGE' if not bad_rows and not bad_g and nq == 0 and carried == 0 and 'HOST FORMS 0' in sc and 'PROFILE PATHS 0' in sc else
+              ('DOES NOT HOLD IN ITS FIRST PART: a question of (6)(e) came before the root`s' if nq else
+               'DOES NOT HOLD IN ITS LAST PART: data/b835_hook_refusals.txt holds the profile`s folder in two refused commands, a folder of the host (defect (i)) ; its other parts hold'
+               if not bad_rows and not bad_g and carried == 0 and 'HOST FORMS 0' in sc else 'READ BELOW'), nq, carried,
               ', '.join('%s %s %s' % x for x in bad_rows) or 'NONE', ', '.join('%s %s' % x for x in bad_g) or 'NONE', sc), '',
           '## WHAT (12) LEAVES TO THE ACTS AFTER, EACH CARRIED BY ONE LINE']
     G += ['  ' + x for x in LEFT]
