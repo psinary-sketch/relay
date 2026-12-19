@@ -1,0 +1,145 @@
+b835 -- THE CARRY BY DIFF (tools/standing/carry.py): tools/b834_ledgerlines.py -> tools/b835_ledgerlines.py (2026-12-19T00:53:48Z)
+
+### the substitution alone (b834 -> b835, R444 -> R445); 240 lines, 52 changed
+### SHIFTED PAST WHAT EXISTS: :2 b835_ledgerlines; :17 b835_ledgerlines; :222 b835_ledgerlines
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b834_ledgerlines.py
+  +++ tools/b835_ledgerlines.py
+  @@ -2,3 +2,3 @@
+  -"""tools/b834_ledgerlines.py -- b834, (R444)(9)(a): THE LEDGER LINE [L1] OF BLOCK [L], APPENDED TO OPEN_TRAILS.md.
+  -b833's ledger-lines tool under this act's name, carried by tools/standing/carry.py (b833 -> b834, R443 -> R444, --shifted) and set by
+  -hand (Edit); its form kept; committed before its run. Its history before b834 stands in tools/b833_ledgerlines.py's docstring.
+  +"""tools/b835_ledgerlines.py -- b835, (R445)(9)(a): THE LEDGER LINE [L1] OF BLOCK [L], APPENDED TO OPEN_TRAILS.md.
+  +b833's ledger-lines tool under this act's name, carried by tools/standing/carry.py (b833 -> b835, R443 -> R445, --shifted) and set by
+  +hand (Edit); its form kept; committed before its run. Its history before b835 stands in tools/b833_ledgerlines.py's docstring.
+  @@ -6,1 +6,1 @@
+  -CHANGED FROM b833's: (a) the texts bank is data/b834_texts.txt, its line [L1] at :7, its sha256 opening 07498166. (b) THE SEAT'S
+  +CHANGED FROM b833's: (a) the texts bank is data/b835_texts.txt, its line [L1] at :7, its sha256 opening 07498166. (b) THE SEAT'S
+  @@ -11,2 +11,2 @@
+  -inside at a1c07ba7; the seven dated lines of ERRATA, read from data/b834_errata.json. (c) Five entries by their own read-back lines in
+  -data/b834_safe.txt; EPS's and WSC's by the gated push capture, the next push moving main from each one's commit (e260b8c..cebbed0,
+  +inside at a1c07ba7; the seven dated lines of ERRATA, read from data/b835_errata.json. (c) Five entries by their own read-back lines in
+  +data/b835_safe.txt; EPS's and WSC's by the gated push capture, the next push moving main from each one's commit (e260b8c..cebbed0,
+  @@ -17,1 +17,1 @@
+  -  python -X utf8 -I -u tools/b834_ledgerlines.py dry|write    write: OPEN_TRAILS.md in the papers' repository; data/b834_ledgerlines.txt
+  +  python -X utf8 -I -u tools/b835_ledgerlines.py dry|write    write: OPEN_TRAILS.md in the papers' repository; data/b835_ledgerlines.txt
+  @@ -38,3 +38,3 @@
+  -import b834_worklist as K   # noqa: E402
+  -import b834_keys as KT      # noqa: E402
+  -import b834_gate as GT      # noqa: E402
+  +import b835_worklist as K   # noqa: E402
+  +import b835_keys as KT      # noqa: E402
+  +import b835_gate as GT      # noqa: E402
+  @@ -44,1 +44,1 @@
+  -TEXTS = os.path.join(RELAY, 'data', 'b834_texts.txt')
+  +TEXTS = os.path.join(RELAY, 'data', 'b835_texts.txt')
+  @@ -47,1 +47,1 @@
+  -SUFFIX = ' Entered at b834 under `(R444)`(9).'
+  +SUFFIX = ' Entered at b835 under `(R445)`(9).'
+  @@ -55,1 +55,1 @@
+  -SEVEN = tuple(GT.ORDER)   # ### b834: the seven keys
+  +SEVEN = tuple(GT.ORDER)   # ### b835: the seven keys
+  @@ -57,1 +57,1 @@
+  -CAPTURE = 'data/b834_Leveled-Foundations-Safe_push-b834-safe_push_out.txt'
+  +CAPTURE = 'data/b835_Leveled-Foundations-Safe_push-b835-safe_push_out.txt'
+  @@ -60,12 +60,12 @@
+  -    'data/b834_editions.txt': ('### ### **EDITIONS WRITTEN 7 OF 7, EACH A NEW FILE BESIDE ITS SOURCE ; READ BACK EQUAL 7 ; SOURCES UNCHANGED 7.**', 1),
+  -    'data/b834_editions.txt#keys': ('KEYS 42 IN 7 PAPERS (GROUP U 34 ; VERSION 8) ; APPLIED 42 ; RETURNED UNDER (4)(b) 0 ; RETURNED UNDER (4)(d) 0 ; EDITIONS EQUAL TO PART 2 7, COMPOSED UNDER (4)(d) 0', 1),
+  -    'data/b834_repin.txt': ('ROWS 358 ; DISPOSITIONS 486: SAME 486, MOVED 0, STATEMENT DIFFERS 0, GONE 0, UNREAD 0', 1),
+  -    'data/b834_builder_check.txt': ('THE SEVEN EDITIONS REFUSED 0, THE ACT GOES ON', 1),
+  -    'data/b834_reader_scan.txt': ('THE PLANTED CONTROLS AS WANTED ; THE CONTROL OF (5)(c) AS WANTED ; TABLE D HITS 0 ; TABLE E STRINGS 0', 1),
+  -    'data/b834_reader_scan.txt#cannot': ('CANNOT FIRE: NO KEY OF THIS ACT TAKES OUT A TOKEN OF THE FIVE KINDS -- READ BY THE PLANTED CONTROL BELOW', 1),
+  -    'data/b834_sentences.txt': ('(5)(d): KEYS 34 (STATING A COMPILED THING 24, READ AT THREE PARTS ; STATING NONE 10, READ AT (i)) ; READINGS 82 ; SAME 77 ; DIFFERS 5 ; UNREAD 0', 1),
+  -    'data/b834_refcompare.txt': ('PAPERS 7 ; ROWS 165 ; AGREES 14 ; DIFFERS 24 ;', 1),
+  -    'data/b834_search.txt': ('(7): CP LINES 8, ITEMS 0, BESIDE 0 ; CT LINES 12, ITEMS 0, BESIDE 0 ; IB LINES 8, ITEMS 0, BESIDE 1 ; PA LINES 7, ITEMS 0, BESIDE 0 ; WS LINES 14, ITEMS 0, BESIDE 0 ; AL LINES 15, ITEMS 0, BESIDE 1 ; PS LINES 17, ITEMS 0, BESIDE 0 ; UNREAD 0', 1),
+  -    'data/b834_author_answers.txt': ('"="Enter each, items carried (Recommended)"', 1),   # ### the RESULT line (:18); the option list (:10) holds the words too
+  -    CAPTURE + '#EPS': ('   e260b8c..cebbed0  push-b834-safe -> main', 1),
+  -    CAPTURE + '#WSC': ('   d5e11f0..10aebbc  push-b834-safe -> main', 1),
+  +    'data/b835_editions.txt': ('### ### **EDITIONS WRITTEN 7 OF 7, EACH A NEW FILE BESIDE ITS SOURCE ; READ BACK EQUAL 7 ; SOURCES UNCHANGED 7.**', 1),
+  +    'data/b835_editions.txt#keys': ('KEYS 42 IN 7 PAPERS (GROUP U 34 ; VERSION 8) ; APPLIED 42 ; RETURNED UNDER (4)(b) 0 ; RETURNED UNDER (4)(d) 0 ; EDITIONS EQUAL TO PART 2 7, COMPOSED UNDER (4)(d) 0', 1),
+  +    'data/b835_repin.txt': ('ROWS 358 ; DISPOSITIONS 486: SAME 486, MOVED 0, STATEMENT DIFFERS 0, GONE 0, UNREAD 0', 1),
+  +    'data/b835_builder_check.txt': ('THE SEVEN EDITIONS REFUSED 0, THE ACT GOES ON', 1),
+  +    'data/b835_reader_scan.txt': ('THE PLANTED CONTROLS AS WANTED ; THE CONTROL OF (5)(c) AS WANTED ; TABLE D HITS 0 ; TABLE E STRINGS 0', 1),
+  +    'data/b835_reader_scan.txt#cannot': ('CANNOT FIRE: NO KEY OF THIS ACT TAKES OUT A TOKEN OF THE FIVE KINDS -- READ BY THE PLANTED CONTROL BELOW', 1),
+  +    'data/b835_sentences.txt': ('(5)(d): KEYS 34 (STATING A COMPILED THING 24, READ AT THREE PARTS ; STATING NONE 10, READ AT (i)) ; READINGS 82 ; SAME 77 ; DIFFERS 5 ; UNREAD 0', 1),
+  +    'data/b835_refcompare.txt': ('PAPERS 7 ; ROWS 165 ; AGREES 14 ; DIFFERS 24 ;', 1),
+  +    'data/b835_search.txt': ('(7): CP LINES 8, ITEMS 0, BESIDE 0 ; CT LINES 12, ITEMS 0, BESIDE 0 ; IB LINES 8, ITEMS 0, BESIDE 1 ; PA LINES 7, ITEMS 0, BESIDE 0 ; WS LINES 14, ITEMS 0, BESIDE 0 ; AL LINES 15, ITEMS 0, BESIDE 1 ; PS LINES 17, ITEMS 0, BESIDE 0 ; UNREAD 0', 1),
+  +    'data/b835_author_answers.txt': ('"="Enter each, items carried (Recommended)"', 1),   # ### the RESULT line (:18); the option list (:10) holds the words too
+  +    CAPTURE + '#EPS': ('   e260b8c..cebbed0  push-b835-safe -> main', 1),
+  +    CAPTURE + '#WSC': ('   d5e11f0..10aebbc  push-b835-safe -> main', 1),
+  @@ -74,1 +74,1 @@
+  -    NEEDLES['data/b834_safe.txt#%s' % _k] = (_k + ' ' + ENTERED, 1)
+  +    NEEDLES['data/b835_safe.txt#%s' % _k] = (_k + ' ' + ENTERED, 1)
+  @@ -77,1 +77,1 @@
+  -    NEEDLES['data/b834_gate_read_%s.txt' % _k] = ('## THE ITEMS: %d -- ' % WANT_ITEMS[_k], 1)
+  +    NEEDLES['data/b835_gate_read_%s.txt' % _k] = ('## THE ITEMS: %d -- ' % WANT_ITEMS[_k], 1)
+  @@ -81,1 +81,1 @@
+  -    j = json.load(io.open(os.path.join(RELAY, 'data', 'b834_errata.json'), encoding='utf-8'))
+  +    j = json.load(io.open(os.path.join(RELAY, 'data', 'b835_errata.json'), encoding='utf-8'))
+  @@ -89,4 +89,4 @@
+  -    return (" THE SEAT'S FIGURES FROM THE BANKS at b834: the 42 keys of part 2 applied in the seven papers (group U 34, the version keys 8), "
+  -            "none returned, each composition equal to part 2's digest (relay `data/b834_editions.txt`); the re-pin reader found each of the 486 "
+  -            "citations of 358 rows the same at the tags they cite, at v0.61, v0.62 and v0.63 (relay `data/b834_repin.txt`), the map's "
+  -            "builder in its check mode refused none of the seven editions (relay `data/b834_builder_check.txt`), and the reader's scan printed no "
+  +    return (" THE SEAT'S FIGURES FROM THE BANKS at b835: the 42 keys of part 2 applied in the seven papers (group U 34, the version keys 8), "
+  +            "none returned, each composition equal to part 2's digest (relay `data/b835_editions.txt`); the re-pin reader found each of the 486 "
+  +            "citations of 358 rows the same at the tags they cite, at v0.61, v0.62 and v0.63 (relay `data/b835_repin.txt`), the map's "
+  +            "builder in its check mode refused none of the seven editions (relay `data/b835_builder_check.txt`), and the reader's scan printed no "
+  @@ -94,1 +94,1 @@
+  -            "token, and was read by its planted control instead (relay `data/b834_reader_scan.txt`). Of the 82 readings of the sentences the 34 keys "
+  +            "token, and was read by its planted control instead (relay `data/b835_reader_scan.txt`). Of the 82 readings of the sentences the 34 keys "
+  @@ -97,3 +97,3 @@
+  -            "`data/b834_sentences.txt`); the comparison of the reference lines printed 24 differences among 165 rows, each read at its paper's gate "
+  -            "(relay `data/b834_refcompare.txt`); and the search of the seven editions printed 81 lines, none an item and 2 printed beside the items "
+  -            "(relay `data/b834_search.txt`). The gates printed 6 items in four papers: one in the criterion paper, two in The Control at "
+  +            "`data/b835_sentences.txt`); the comparison of the reference lines printed 24 differences among 165 rows, each read at its paper's gate "
+  +            "(relay `data/b835_refcompare.txt`); and the search of the seven editions printed 81 lines, none an item and 2 printed beside the items "
+  +            "(relay `data/b835_search.txt`). The gates printed 6 items in four papers: one in the criterion paper, two in The Control at "
+  @@ -104,2 +104,2 @@
+  -            "items carried\" (relay `data/b834_put_1.json`, `data/b834_author_answers.txt`), the six items carried by the closing. The twenty "
+  -            "stand inside the gated repository at its %s, the two maps rebuilt there (relay `data/b834_safe.txt`; the entries of The Control at "
+  +            "items carried\" (relay `data/b835_put_1.json`, `data/b835_author_answers.txt`), the six items carried by the closing. The twenty "
+  +            "stand inside the gated repository at its %s, the two maps rebuilt there (relay `data/b835_safe.txt`; the entries of The Control at "
+  @@ -107,1 +107,1 @@
+  -            "commit). The dated lines of ERRATA %d, and no entry filed (relay `data/b834_errata.txt`). No edition is struck." % (GATED, ndl))
+  +            "commit). The dated lines of ERRATA %d, and no entry filed (relay `data/b835_errata.txt`). No edition is struck." % (GATED, ndl))
+  @@ -127,1 +127,1 @@
+  -        if '(R444)' not in p:
+  +        if '(R445)' not in p:
+  @@ -129,1 +129,1 @@
+  -        out.append((k, p + ' (relay `data/b834_texts.txt` :%d)' % AT[k]))
+  +        out.append((k, p + ' (relay `data/b835_texts.txt` :%d)' % AT[k]))
+  @@ -142,2 +142,2 @@
+  -    case(j.get('act') == 'b834' and j.get('read_back') is True and ndl == 7 and ne == 0
+  -         and git('cat-file', '-e', 'HEAD:data/b834_errata.json', repo=RELAY)[0] == 0,
+  +    case(j.get('act') == 'b835' and j.get('read_back') is True and ndl == 7 and ne == 0
+  +         and git('cat-file', '-e', 'HEAD:data/b835_errata.json', repo=RELAY)[0] == 0,
+  @@ -149,2 +149,2 @@
+  -    case(all('b834' in p and '(R444)' in p for _k, p in paras), 'the paragraph names b834 and (R444)')
+  -    case(all(SUFFIX not in D[k] for k in D), 'it does not take the suffix, naming (R444) in its own words')
+  +    case(all('b835' in p and '(R445)' in p for _k, p in paras), 'the paragraph names b835 and (R445)')
+  +    case(all(SUFFIX not in D[k] for k in D), 'it does not take the suffix, naming (R445) in its own words')
+  @@ -162,1 +162,1 @@
+  -        t = io.open(os.path.join(RELAY, 'data', 'b834_gate_read_%s.txt' % k), encoding='utf-8').read()
+  +        t = io.open(os.path.join(RELAY, 'data', 'b835_gate_read_%s.txt' % k), encoding='utf-8').read()
+  @@ -196,1 +196,1 @@
+  -    print('b834 -- (R444)(9)(a): THE LEDGER LINE FOR OPEN_TRAILS.md, %s (%s)' % (mode, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  +    print('b835 -- (R445)(9)(a): THE LEDGER LINE FOR OPEN_TRAILS.md, %s (%s)' % (mode, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  @@ -222,1 +222,1 @@
+  -    bank = ['b834 -- (R444)(9)(a): THE LEDGER LINE [L1] APPENDED TO OPEN_TRAILS.md BY tools/b834_ledgerlines.py write (%s)' % stamp, '',
+  +    bank = ['b835 -- (R445)(9)(a): THE LEDGER LINE [L1] APPENDED TO OPEN_TRAILS.md BY tools/b835_ledgerlines.py write (%s)' % stamp, '',
+  @@ -228,1 +228,1 @@
+  -    with io.open(os.path.join(RELAY, 'data', 'b834_ledgerlines.txt'), 'x', encoding='utf-8', newline='\n') as f:
+  +    with io.open(os.path.join(RELAY, 'data', 'b835_ledgerlines.txt'), 'x', encoding='utf-8', newline='\n') as f:
+  @@ -230,2 +230,2 @@
+  -    with io.open(os.path.join(RELAY, 'data', 'b834_ledgerlines.json'), 'x', encoding='utf-8', newline='\n') as f:
+  -        json.dump(dict(act='b834', rows=rows, before=sha(ot), after=sha(new), read_back=eq), f, indent=1)
+  +    with io.open(os.path.join(RELAY, 'data', 'b835_ledgerlines.json'), 'x', encoding='utf-8', newline='\n') as f:
+  +        json.dump(dict(act='b835', rows=rows, before=sha(ot), after=sha(new), read_back=eq), f, indent=1)
+
+### ### **CARRIED tools/b835_ledgerlines.py ; LINES 240 ; CHANGED 52 ; SHIFTED 3 (WRITTEN BY --shifted) ; CITES OF AN ABSENT BANK 0**
