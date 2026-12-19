@@ -1,0 +1,111 @@
+b837 -- THE CARRY BY DIFF (tools/standing/carry.py): tools/b836_errata.py -> tools/b837_errata.py (2026-12-19T21:45:11Z)
+
+### the substitution alone (b836 -> b837, R446 -> R447); 365 lines, 35 changed
+### SHIFTED PAST WHAT EXISTS: :2 b837_errata; :21 b837_errata; :345 b837_errata
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b836_errata.py
+  +++ tools/b837_errata.py
+  @@ -2,2 +2,2 @@
+  -"""tools/b836_errata.py -- b836, (R446)(9)(b): A DATED LINE FOR EACH OF THE TWENTY EDITIONS, APPENDED TO ERRATA.md.
+  -b835's tool for ERRATA under this act's name, carried by tools/standing/carry.py (data/b836_carry_errata.txt; b835 -> b836, R445 -> R446,
+  +"""tools/b837_errata.py -- b837, (R447)(9)(b): A DATED LINE FOR EACH OF THE TWENTY EDITIONS, APPENDED TO ERRATA.md.
+  +b835's tool for ERRATA under this act's name, carried by tools/standing/carry.py (data/b837_carry_errata.txt; b835 -> b837, R445 -> R447,
+  @@ -12,2 +12,2 @@
+  -CHANGED FROM b835's: the twenty papers of part 2 in (6)'s order (data/b836_keys.txt, 251046 bytes, sha256 opening 5fc144c6726156aa, the
+  -keys dated 2026-12-19), the texts bank data/b836_texts.txt (sha256 opening 94691bbf); the editions' papers commit d201d15d, the papers'
+  +CHANGED FROM b835's: the twenty papers of part 2 in (6)'s order (data/b837_keys.txt, 251046 bytes, sha256 opening 5fc144c6726156aa, the
+  +keys dated 2026-12-19), the texts bank data/b837_texts.txt (sha256 opening 94691bbf); the editions' papers commit d201d15d, the papers'
+  @@ -19,1 +19,1 @@
+  -items 0 at each of the twenty: each entered by (6)(d) (data/b836_gate_read_<KEY>.txt, data/b836_safe.txt).
+  +items 0 at each of the twenty: each entered by (6)(d) (data/b837_gate_read_<KEY>.txt, data/b837_safe.txt).
+  @@ -21,1 +21,1 @@
+  -  python -X utf8 -I -u tools/b836_errata.py dry|write    write: ERRATA.md in the papers' repository; data/b836_errata.txt and .json
+  +  python -X utf8 -I -u tools/b837_errata.py dry|write    write: ERRATA.md in the papers' repository; data/b837_errata.txt and .json
+  @@ -41,3 +41,3 @@
+  -import b836_worklist as K   # noqa: E402
+  -import b836_keys as KT      # noqa: E402
+  -import b836_gate as GT      # noqa: E402
+  +import b837_worklist as K   # noqa: E402
+  +import b837_keys as KT      # noqa: E402
+  +import b837_gate as GT      # noqa: E402
+  @@ -50,2 +50,2 @@
+  -ED = 'd201d15d'   # ### the papers' commit of the twenty editions (b836, step 8 of data/b836_steps.json), an ancestor of the papers' HEAD dec20483
+  -KEYS = os.path.join(RELAY, 'data', 'b836_keys.txt')
+  +ED = 'd201d15d'   # ### the papers' commit of the twenty editions (b837, step 8 of data/b837_steps.json), an ancestor of the papers' HEAD dec20483
+  +KEYS = os.path.join(RELAY, 'data', 'b837_keys.txt')
+  @@ -53,1 +53,1 @@
+  -TEXTS = os.path.join(RELAY, 'data', 'b836_texts.txt')
+  +TEXTS = os.path.join(RELAY, 'data', 'b837_texts.txt')
+  @@ -59,1 +59,1 @@
+  -# ### b836's mend, b821's carried (tools/b821_errata.py :61, :296 to :297): REGISTRY :218, row 1.5g-4 of The Level Curves, holds the clause
+  +# ### b837's mend, b821's carried (tools/b821_errata.py :61, :296 to :297): REGISTRY :218, row 1.5g-4 of The Level Curves, holds the clause
+  @@ -65,1 +65,1 @@
+  -WANT_ITEMS = [0] * 20   # ### the twenty gate reads' THE ITEMS lines (data/b836_gate_read_<KEY>.txt)
+  +WANT_ITEMS = [0] * 20   # ### the twenty gate reads' THE ITEMS lines (data/b837_gate_read_<KEY>.txt)
+  @@ -67,1 +67,1 @@
+  -WANT_GROUPS = dict(X=22, S=34, R=362, V=21)   # ### (R446)(4)(c)
+  +WANT_GROUPS = dict(X=22, S=34, R=362, V=21)   # ### (R447)(4)(c)
+  @@ -132,1 +132,1 @@
+  -    t = io.open(os.path.join(RELAY, 'data', 'b836_gate_read_%s.txt' % key), encoding='utf-8').read()
+  +    t = io.open(os.path.join(RELAY, 'data', 'b837_gate_read_%s.txt' % key), encoding='utf-8').read()
+  @@ -143,1 +143,1 @@
+  -    """b836: each key of group X by its words and id; the keys of groups S and R counted; a paper with no key of group X says that its rows
+  +    """b837: each key of group X by its words and id; the keys of groups S and R counted; a paper with no key of group X says that its rows
+  @@ -145,1 +145,1 @@
+  -    # ### b836: part 2 names CT-X2 and CT-X5 by their section alone ("6: ...", "6, ..."); the line says §6
+  +    # ### b837: part 2 names CT-X2 and CT-X5 by their section alone ("6: ...", "6, ..."); the line says §6
+  @@ -168,2 +168,2 @@
+  -        s += (' Its gate printed no item, and it entered the gated repository by `(R446)`(6)(d) (relay `data/b836_gate_read_%s.txt`, '
+  -              '`data/b836_safe.txt`).' % key)
+  +        s += (' Its gate printed no item, and it entered the gated repository by `(R447)`(6)(d) (relay `data/b837_gate_read_%s.txt`, '
+  +              '`data/b837_safe.txt`).' % key)
+  @@ -172,1 +172,1 @@
+  -              'author\'s answer to the question of `(R446)`(6)(e) (relay `data/b836_gate_read_%s.txt`, `data/b836_author_answers.txt`).'
+  +              'author\'s answer to the question of `(R447)`(6)(e) (relay `data/b837_gate_read_%s.txt`, `data/b837_author_answers.txt`).'
+  @@ -217,1 +217,1 @@
+  -    case(not re.search(r'\bb836\b', ers) and ers.count('## E-2026-12-16-13 -- ') == 1 and not re.search(r'## E-2026-12-1[67]-(1[4-9]|[2-9]\d) -- ', ers)
+  +    case(not re.search(r'\bb837\b', ers) and ers.count('## E-2026-12-16-13 -- ') == 1 and not re.search(r'## E-2026-12-1[67]-(1[4-9]|[2-9]\d) -- ', ers)
+  @@ -219,1 +219,1 @@
+  -         'ERRATA.md holds no line of b836; E-2026-12-16-13 stands once and none above it (no entry filed at this act)')
+  +         'ERRATA.md holds no line of b837; E-2026-12-16-13 stands once and none above it (no entry filed at this act)')
+  @@ -248,1 +248,1 @@
+  -                # ### b836's mend: the criterion paper's section names the edition by its month alone, at v3.10 as at v3.11; b820's line
+  +                # ### b837's mend: the criterion paper's section names the edition by its month alone, at v3.10 as at v3.11; b820's line
+  @@ -257,2 +257,2 @@
+  -            h = '**Dated line (%s, b836, `(R446)`(9)(b)) — %s %s: ITS DEPOSITED EDITION IS %s.**' % (DATE, title_h, v, depv)
+  -            body = ('%s %s (`%s`, the papers\' %s) is written by part 2\'s keys of `(R446)`; its deposited edition is %s, deposited in July 2026, '
+  +            h = '**Dated line (%s, b837, `(R447)`(9)(b)) — %s %s: ITS DEPOSITED EDITION IS %s.**' % (DATE, title_h, v, depv)
+  +            body = ('%s %s (`%s`, the papers\' %s) is written by part 2\'s keys of `(R447)`; its deposited edition is %s, deposited in July 2026, '
+  @@ -262,1 +262,1 @@
+  -            h = '**Dated line (%s, b836, `(R446)`(9)(b)) — %s %s: NO DEPOSITED EDITION.**' % (DATE, title_h, v)
+  +            h = '**Dated line (%s, b837, `(R447)`(9)(b)) — %s %s: NO DEPOSITED EDITION.**' % (DATE, title_h, v)
+  @@ -274,1 +274,1 @@
+  -                body = ('%s %s (`%s`, the papers\' %s) is written by part 2\'s keys of `(R446)`; the paper has none: its own section "%s" (`%s:%d`) '
+  +                body = ('%s %s (`%s`, the papers\' %s) is written by part 2\'s keys of `(R447)`; the paper has none: its own section "%s" (`%s:%d`) '
+  @@ -281,1 +281,1 @@
+  -                body = ('%s %s (`%s`, the papers\' %s) is written by part 2\'s keys of `(R446)`; the paper has none: it holds no section for readers '
+  +                body = ('%s %s (`%s`, the papers\' %s) is written by part 2\'s keys of `(R447)`; the paper has none: it holds no section for readers '
+  @@ -319,1 +319,1 @@
+  -    print('b836 -- (R446)(9)(b): THE DATED LINES OF ERRATA, %s (%s)' % (mode, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  +    print('b837 -- (R447)(9)(b): THE DATED LINES OF ERRATA, %s (%s)' % (mode, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  @@ -345,1 +345,1 @@
+  -    bank = ['b836 -- (R446)(9)(b): THE TWENTY DATED LINES APPENDED TO ERRATA.md BY tools/b836_errata.py write (%s)' % stamp, '',
+  +    bank = ['b837 -- (R447)(9)(b): THE TWENTY DATED LINES APPENDED TO ERRATA.md BY tools/b837_errata.py write (%s)' % stamp, '',
+  @@ -349,1 +349,1 @@
+  -    bank += ['  no entry filed at this act and no line [D1] ((R446)(9)(b))']
+  +    bank += ['  no entry filed at this act and no line [D1] ((R447)(9)(b))']
+  @@ -353,1 +353,1 @@
+  -    with io.open(os.path.join(RELAY, 'data', 'b836_errata.txt'), 'x', encoding='utf-8', newline='\n') as f:
+  +    with io.open(os.path.join(RELAY, 'data', 'b837_errata.txt'), 'x', encoding='utf-8', newline='\n') as f:
+  @@ -355,2 +355,2 @@
+  -    with io.open(os.path.join(RELAY, 'data', 'b836_errata.json'), 'x', encoding='utf-8', newline='\n') as f:
+  -        json.dump(dict(act='b836', rows=rows, before=sha(er), after=sha(new), read_back=eq), f, indent=1, ensure_ascii=False)
+  +    with io.open(os.path.join(RELAY, 'data', 'b837_errata.json'), 'x', encoding='utf-8', newline='\n') as f:
+  +        json.dump(dict(act='b837', rows=rows, before=sha(er), after=sha(new), read_back=eq), f, indent=1, ensure_ascii=False)
+
+### ### **CARRIED tools/b837_errata.py ; LINES 365 ; CHANGED 35 ; SHIFTED 3 (WRITTEN BY --shifted) ; CITES OF AN ABSENT BANK 0**
