@@ -1,0 +1,53 @@
+b835 -- THE CARRY BY DIFF (tools/standing/carry.py): tools/b834_remote_heads.py -> tools/b835_remote_heads.py (2026-12-19T01:27:23Z)
+
+### the substitution alone (b834 -> b835, R444 -> R445); 233 lines, 15 changed
+### SHIFTED PAST WHAT EXISTS: :2 b835_remote_heads; :21 b835_remote_heads; :22 b835_remote_heads; :23 b835_remote_heads
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b834_remote_heads.py
+  +++ tools/b835_remote_heads.py
+  @@ -2,3 +2,3 @@
+  -"""tools/b834_remote_heads.py -- (R444)(2), (10), (R396)(2)(a) as (R444)(2) carries it, amendment row 1 (data/b834_amendments.json): one
+  -read of each remote's head standing in the post-push suite's place; b819's reader under this act's name ((R444)(2)(ek), "the remote-heads
+  -reader"), b775's reference kept (each pushed repository read against the commit its last push read back), set for b834's repositories.
+  +"""tools/b835_remote_heads.py -- (R445)(2), (10), (R396)(2)(a) as (R445)(2) carries it, amendment row 1 (data/b835_amendments.json): one
+  +read of each remote's head standing in the post-push suite's place; b819's reader under this act's name ((R445)(2)(ek), "the remote-heads
+  +reader"), b775's reference kept (each pushed repository read against the commit its last push read back), set for b835's repositories.
+  @@ -10,2 +10,2 @@
+  -  each: no branch push-b834-* at the remote (the push branches are local; push_gated sends each to main).
+  -No kernel is read: (R444)(15), no kernel takes a commit, no tag is cut or moved and no kernel branch is removed at this act, and no
+  +  each: no branch push-b835-* at the remote (the push branches are local; push_gated sends each to main).
+  +No kernel is read: (R445)(15), no kernel takes a commit, no tag is cut or moved and no kernel branch is removed at this act, and no
+  @@ -13,1 +13,1 @@
+  -and ninth (a branch of the act wanted absent; the tag set), their act's name set to b834. No path, remote address or account is printed
+  +and ninth (a branch of the act wanted absent; the tag set), their act's name set to b835. No path, remote address or account is printed
+  @@ -19,1 +19,1 @@
+  -Run at the close after the record's pushes. The bank is written once: `read --bank` refuses where data/b834_remote_heads.txt stands.
+  +Run at the close after the record's pushes. The bank is written once: `read --bank` refuses where data/b835_remote_heads.txt stands.
+  @@ -21,3 +21,3 @@
+  -Usage: python -X utf8 -u tools/b834_remote_heads.py read           (prints; writes nothing)
+  -       python -X utf8 -u tools/b834_remote_heads.py read --bank    (writes data/b834_remote_heads.txt, LF, no BOM)
+  -       python -X utf8 -u tools/b834_remote_heads.py control        (the planted controls alone; no remote read)
+  +Usage: python -X utf8 -u tools/b835_remote_heads.py read           (prints; writes nothing)
+  +       python -X utf8 -u tools/b835_remote_heads.py read --bank    (writes data/b835_remote_heads.txt, LF, no BOM)
+  +       python -X utf8 -u tools/b835_remote_heads.py control        (the planted controls alone; no remote read)
+  @@ -38,1 +38,1 @@
+  -import b834_worklist as K  # noqa: E402
+  +import b835_worklist as K  # noqa: E402
+  @@ -40,1 +40,1 @@
+  -ACT = 'b834'
+  +ACT = 'b835'
+  @@ -170,2 +170,2 @@
+  -        compare({'refs/heads/main': a}, 'refs/heads/push-b834-', '', '', 'prefix')[1],
+  -        compare({'refs/heads/push-b834-preroot': a}, 'refs/heads/push-b834-', '', '', 'prefix')[1]), 'EQUAL ; NOT EQUAL'))
+  +        compare({'refs/heads/main': a}, 'refs/heads/push-b835-', '', '', 'prefix')[1],
+  +        compare({'refs/heads/push-b835-preroot': a}, 'refs/heads/push-b835-', '', '', 'prefix')[1]), 'EQUAL ; NOT EQUAL'))
+  @@ -180,1 +180,1 @@
+  -    L = ['%s -- THE REMOTE HEADS AFTER THE PUSHES, IN THE POST-PUSH SUITE`S PLACE ((R396)(2)(a) as (R444)(2) carries it; b775`s '
+  +    L = ['%s -- THE REMOTE HEADS AFTER THE PUSHES, IN THE POST-PUSH SUITE`S PLACE ((R396)(2)(a) as (R445)(2) carries it; b775`s '
+
+### ### **CARRIED tools/b835_remote_heads.py ; LINES 233 ; CHANGED 15 ; SHIFTED 4 (WRITTEN BY --shifted) ; CITES OF AN ABSENT BANK 0**
