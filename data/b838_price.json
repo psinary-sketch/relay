@@ -1,0 +1,627 @@
+{
+ "opening": "f3ad25263c137f0dc915e56f6d0db10e2e7ca6ac",
+ "opening_at": "2026-12-19T23:32:06Z",
+ "ceiling_h": 5.0,
+ "ceiling_taken_h": 5.79,
+ "spent_h": 0.22,
+ "paused_h": 0.0,
+ "like": {
+  "rest837": {
+   "act": "b837",
+   "a": 2,
+   "b": 5,
+   "at_a": "17:11:58",
+   "at_b": "17:30:48",
+   "ca": "4c4cb5a0",
+   "cb": "e62c6eee",
+   "h": 0.31
+  },
+  "bank837": {
+   "act": "b837",
+   "a": 64,
+   "b": 65,
+   "at_a": "22:20:38",
+   "at_b": "22:31:29",
+   "ca": "dd1e6991",
+   "cb": "4046b177",
+   "h": 0.18
+  },
+  "ledger837": {
+   "act": "b837",
+   "a": 58,
+   "b": 61,
+   "at_a": "21:47:29",
+   "at_b": "21:59:10",
+   "ca": "68135f0d",
+   "cb": "c013cce2",
+   "h": 0.19
+  },
+  "rec837": {
+   "act": "b837",
+   "a": 61,
+   "b": 69,
+   "at_a": "21:59:10",
+   "at_b": "23:00:51",
+   "ca": "c013cce2",
+   "cb": "644bc959",
+   "h": 1.03
+  }
+ },
+ "close_h": 1.01,
+ "ledger_h": 0.19,
+ "begin_close_h": 4.59,
+ "axioms_h": 0.25,
+ "axioms_begin_h": 4.0,
+ "build_h": 3.81,
+ "build_calls_s": 5262,
+ "overhead_s": 24,
+ "fallback_s": 26,
+ "banks": 13,
+ "todo": 112,
+ "closure": 135,
+ "priced": [
+  {
+   "module": "Zeta23.Taper.Norms",
+   "s": 414,
+   "how": "b475 390 s + 24 s"
+  },
+  {
+   "module": "Zeta23.Taper.Strip",
+   "s": 41,
+   "how": "b475 17 s + 24 s"
+  },
+  {
+   "module": "Zeta23.Taper.Params",
+   "s": 51,
+   "how": "b475 27 s + 24 s"
+  },
+  {
+   "module": "Zeta23.Tail.Basic",
+   "s": 26,
+   "how": "no time at b475: b837`s median 26 s"
+  },
+  {
+   "module": "Zeta23.Tail.Grid",
+   "s": 26,
+   "how": "no time at b475: b837`s median 26 s"
+  },
+  {
+   "module": "Zeta23.Tail.Count",
+   "s": 26,
+   "how": "no time at b475: b837`s median 26 s"
+  },
+  {
+   "module": "Zeta23.Tail.RankOne",
+   "s": 26,
+   "how": "no time at b475: b837`s median 26 s"
+  },
+  {
+   "module": "Zeta23.Tail",
+   "s": 26,
+   "how": "no time at b475: b837`s median 26 s"
+  },
+  {
+   "module": "Zeta23.Taper.Decay",
+   "s": 57,
+   "how": "b475 33 s + 24 s"
+  },
+  {
+   "module": "Zeta23.Taper.Fourier",
+   "s": 57,
+   "how": "b475 33 s + 24 s"
+  },
+  {
+   "module": "Zeta23.Taper",
+   "s": 52,
+   "how": "b475 28 s + 24 s"
+  },
+  {
+   "module": "Zeta23.Tail.Package",
+   "s": 52,
+   "how": "b475 28 s + 24 s"
+  },
+  {
+   "module": "Zeta23.ZeroSide",
+   "s": 44,
+   "how": "b475 20 s + 24 s"
+  },
+  {
+   "module": "Zeta23.Poisson",
+   "s": 53,
+   "how": "b475 29 s + 24 s"
+  },
+  {
+   "module": "Zeta23.ExplicitFormula",
+   "s": 26,
+   "how": "no time at b475: b837`s median 26 s"
+  },
+  {
+   "module": "Zeta23.ExplicitFormula.Bridge",
+   "s": 43,
+   "how": "b475 19 s + 24 s"
+  },
+  {
+   "module": "Zeta23.FromPNTPlus.EulerMaclaurin",
+   "s": 26,
+   "how": "no time at b475: b837`s median 26 s"
+  },
+  {
+   "module": "Zeta23.FromPNTPlus.Mertens",
+   "s": 26,
+   "how": "no time at b475: b837`s median 26 s"
+  },
+  {
+   "module": "Zeta23.Chebyshev",
+   "s": 50,
+   "how": "b475 26 s + 24 s"
+  },
+  {
+   "module": "Zeta23.Main",
+   "s": 51,
+   "how": "b475 27 s + 24 s"
+  },
+  {
+   "module": "Zeta23.PrimeSideB",
+   "s": 26,
+   "how": "no time at b475: b837`s median 26 s"
+  },
+  {
+   "module": "Zeta23.PrimeSideA.Defs",
+   "s": 51,
+   "how": "b475 27 s + 24 s"
+  },
+  {
+   "module": "Zeta23.PrimeSideA.Basic",
+   "s": 62,
+   "how": "b475 38 s + 24 s"
+  },
+  {
+   "module": "Zeta23.PrimeSideB.Concrete",
+   "s": 50,
+   "how": "b475 26 s + 24 s"
+  },
+  {
+   "module": "Zeta23.PrimeSideB.PPKernel",
+   "s": 55,
+   "how": "b475 31 s + 24 s"
+  },
+  {
+   "module": "Zeta23.PrimeSideA.MuMu",
+   "s": 60,
+   "how": "b475 36 s + 24 s"
+  },
+  {
+   "module": "Zeta23.PrimeSideA.CrossMuPCore",
+   "s": 57,
+   "how": "b475 33 s + 24 s"
+  },
+  {
+   "module": "Zeta23.PrimeSideA.CrossMuP",
+   "s": 55,
+   "how": "b475 31 s + 24 s"
+  },
+  {
+   "module": "Zeta23.PiFacts",
+   "s": 60,
+   "how": "b475 36 s + 24 s"
+  },
+  {
+   "module": "Zeta23.PrimeSideA.EndsCore",
+   "s": 55,
+   "how": "b475 31 s + 24 s"
+  },
+  {
+   "module": "Zeta23.Defs.LeafIntegrals",
+   "s": 26,
+   "how": "no time at b475: b837`s median 26 s"
+  },
+  {
+   "module": "Zeta23.PrimeSideA.EndsE1",
+   "s": 72,
+   "how": "b475 48 s + 24 s"
+  },
+  {
+   "module": "Zeta23.PrimeSideA.EndsWeighted",
+   "s": 54,
+   "how": "b475 30 s + 24 s"
+  },
+  {
+   "module": "Zeta23.PrimeSideA.EndsNu",
+   "s": 61,
+   "how": "b475 37 s + 24 s"
+  },
+  {
+   "module": "Zeta23.PrimeSideA.EndsE2",
+   "s": 57,
+   "how": "b475 33 s + 24 s"
+  },
+  {
+   "module": "Zeta23.PrimeSideA.Ends",
+   "s": 53,
+   "how": "b475 29 s + 24 s"
+  },
+  {
+   "module": "Zeta23.PrimeSideA",
+   "s": 115,
+   "how": "b475 91 s + 24 s"
+  },
+  {
+   "module": "Zeta23.PrimeSideB.PPOffDiag",
+   "s": 53,
+   "how": "b475 29 s + 24 s"
+  },
+  {
+   "module": "Zeta23.PrimeSideB.PP",
+   "s": 62,
+   "how": "b475 38 s + 24 s"
+  },
+  {
+   "module": "Zeta23.PrimeSideB.Traces",
+   "s": 53,
+   "how": "b475 29 s + 24 s"
+  },
+  {
+   "module": "Zeta23.PrimeSideA.Bridge",
+   "s": 51,
+   "how": "b475 27 s + 24 s"
+  },
+  {
+   "module": "Zeta23.PrimeSideB.Final",
+   "s": 50,
+   "how": "b475 26 s + 24 s"
+  },
+  {
+   "module": "Zeta23.MV",
+   "s": 40,
+   "how": "b475 16 s + 24 s"
+  },
+  {
+   "module": "Zeta23.MV.Spacing",
+   "s": 26,
+   "how": "no time at b475: b837`s median 26 s"
+  },
+  {
+   "module": "Zeta23.MV.Quadratic",
+   "s": 26,
+   "how": "no time at b475: b837`s median 26 s"
+  },
+  {
+   "module": "Zeta23.MV.EigenIdentity",
+   "s": 26,
+   "how": "no time at b475: b837`s median 26 s"
+  },
+  {
+   "module": "Zeta23.MV.Eigen",
+   "s": 26,
+   "how": "no time at b475: b837`s median 26 s"
+  },
+  {
+   "module": "Zeta23.MV.Duality",
+   "s": 52,
+   "how": "b475 28 s + 24 s"
+  },
+  {
+   "module": "Zeta23.MV.Final",
+   "s": 51,
+   "how": "b475 27 s + 24 s"
+  },
+  {
+   "module": "Zeta23.GammaFacts",
+   "s": 26,
+   "how": "no time at b475: b837`s median 26 s"
+  },
+  {
+   "module": "Zeta23.GammaFacts.Series",
+   "s": 26,
+   "how": "no time at b475: b837`s median 26 s"
+  },
+  {
+   "module": "Zeta23.Analytic.Stirling",
+   "s": 26,
+   "how": "no time at b475: b837`s median 26 s"
+  },
+  {
+   "module": "Zeta23.GammaFacts.Mu",
+   "s": 26,
+   "how": "no time at b475: b837`s median 26 s"
+  },
+  {
+   "module": "Zeta23.GammaFacts.IntMu",
+   "s": 26,
+   "how": "no time at b475: b837`s median 26 s"
+  },
+  {
+   "module": "Zeta23.GammaFacts.StirlingVert",
+   "s": 26,
+   "how": "no time at b475: b837`s median 26 s"
+  },
+  {
+   "module": "Zeta23.GammaFacts.Complete",
+   "s": 39,
+   "how": "b475 15 s + 24 s"
+  },
+  {
+   "module": "Zeta23.RvM.Defs",
+   "s": 40,
+   "how": "b475 16 s + 24 s"
+  },
+  {
+   "module": "Zeta23.Prelude.InstancePriorities",
+   "s": 26,
+   "how": "no time at b475: b837`s median 26 s"
+  },
+  {
+   "module": "Zeta23.FromPNTPlus.StrongPNTPrefix",
+   "s": 26,
+   "how": "no time at b475: b837`s median 26 s"
+  },
+  {
+   "module": "Zeta23.FromPNTPlus.Auxiliary",
+   "s": 26,
+   "how": "no time at b475: b837`s median 26 s"
+  },
+  {
+   "module": "Zeta23.FromPNTPlus.Sobolev",
+   "s": 26,
+   "how": "no time at b475: b837`s median 26 s"
+  },
+  {
+   "module": "Zeta23.FromPNTPlus.Fourier",
+   "s": 26,
+   "how": "no time at b475: b837`s median 26 s"
+  },
+  {
+   "module": "Zeta23.FromPNTPlus.Mathlib.Analysis.SpecialFunctions.Log.Basic",
+   "s": 26,
+   "how": "no time at b475: b837`s median 26 s"
+  },
+  {
+   "module": "Zeta23.FromPNTPlus.Rectangle",
+   "s": 26,
+   "how": "no time at b475: b837`s median 26 s"
+  },
+  {
+   "module": "Zeta23.FromPNTPlus.Tactic.AdditiveCombination",
+   "s": 26,
+   "how": "no time at b475: b837`s median 26 s"
+  },
+  {
+   "module": "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+   "s": 26,
+   "how": "no time at b475: b837`s median 26 s"
+  },
+  {
+   "module": "Zeta23.FromPNTPlus.ZetaBounds",
+   "s": 26,
+   "how": "no time at b475: b837`s median 26 s"
+  },
+  {
+   "module": "Zeta23.RvM.ZetaGrowth",
+   "s": 26,
+   "how": "no time at b475: b837`s median 26 s"
+  },
+  {
+   "module": "Zeta23.RvM.Halving",
+   "s": 40,
+   "how": "b475 16 s + 24 s"
+  },
+  {
+   "module": "Zeta23.RvM.LocalCount",
+   "s": 55,
+   "how": "b475 31 s + 24 s"
+  },
+  {
+   "module": "Zeta23.WeilEF.XiLogDeriv",
+   "s": 40,
+   "how": "b475 16 s + 24 s"
+  },
+  {
+   "module": "Zeta23.Analytic.RectangleLogDeriv",
+   "s": 26,
+   "how": "no time at b475: b837`s median 26 s"
+  },
+  {
+   "module": "Zeta23.RvM.GammaSide",
+   "s": 45,
+   "how": "b475 21 s + 24 s"
+  },
+  {
+   "module": "Zeta23.RvM.BacklundDefs",
+   "s": 26,
+   "how": "no time at b475: b837`s median 26 s"
+  },
+  {
+   "module": "Zeta23.RvM.ReZeroCount",
+   "s": 68,
+   "how": "b475 44 s + 24 s"
+  },
+  {
+   "module": "Zeta23.RvM.Backlund",
+   "s": 44,
+   "how": "b475 20 s + 24 s"
+  },
+  {
+   "module": "Zeta23.RvM.CountByIntegral",
+   "s": 41,
+   "how": "b475 17 s + 24 s"
+  },
+  {
+   "module": "Zeta23.FromPNTPlus.ZetaConj",
+   "s": 26,
+   "how": "no time at b475: b837`s median 26 s"
+  },
+  {
+   "module": "Zeta23.RvM.Fold",
+   "s": 42,
+   "how": "b475 18 s + 24 s"
+  },
+  {
+   "module": "Zeta23.RvM.NcountWindow",
+   "s": 40,
+   "how": "b475 16 s + 24 s"
+  },
+  {
+   "module": "Zeta23.RvM.MainTerm",
+   "s": 59,
+   "how": "b475 35 s + 24 s"
+  },
+  {
+   "module": "Zeta23.RvM.Statement",
+   "s": 40,
+   "how": "b475 16 s + 24 s"
+  },
+  {
+   "module": "Zeta23.WeilEF.ZeroSummability",
+   "s": 43,
+   "how": "b475 19 s + 24 s"
+  },
+  {
+   "module": "Zeta23.WeilEF.GammaRBracket",
+   "s": 26,
+   "how": "no time at b475: b837`s median 26 s"
+  },
+  {
+   "module": "Zeta23.WeilEF.VerticalLine",
+   "s": 48,
+   "how": "b475 24 s + 24 s"
+  },
+  {
+   "module": "Zeta23.WeilEF.Landau",
+   "s": 53,
+   "how": "b475 29 s + 24 s"
+  },
+  {
+   "module": "Zeta23.WeilEF.GoodHeights",
+   "s": 56,
+   "how": "b475 32 s + 24 s"
+  },
+  {
+   "module": "Zeta23.WeilEF.Contour",
+   "s": 43,
+   "how": "b475 19 s + 24 s"
+  },
+  {
+   "module": "Zeta23.WeilEF.FullLine",
+   "s": 49,
+   "how": "b475 25 s + 24 s"
+  },
+  {
+   "module": "Zeta23.WeilEF.Horizontal",
+   "s": 49,
+   "how": "b475 25 s + 24 s"
+  },
+  {
+   "module": "Zeta23.WeilEF.ZeroSumLimit",
+   "s": 41,
+   "how": "b475 17 s + 24 s"
+  },
+  {
+   "module": "Zeta23.WeilEF.FullLineAssembly",
+   "s": 42,
+   "how": "b475 18 s + 24 s"
+  },
+  {
+   "module": "Zeta23.WeilEF.Main",
+   "s": 44,
+   "how": "b475 20 s + 24 s"
+  },
+  {
+   "module": "Zeta23.Final",
+   "s": 51,
+   "how": "b475 27 s + 24 s"
+  },
+  {
+   "module": "Zeta23.ZeroSide.RankTraceMult",
+   "s": 26,
+   "how": "no time at b475: b837`s median 26 s"
+  },
+  {
+   "module": "Zeta23.ZeroSide.Mult",
+   "s": 41,
+   "how": "b475 17 s + 24 s"
+  },
+  {
+   "module": "Zeta23.Assembly.SeamMult",
+   "s": 41,
+   "how": "b475 17 s + 24 s"
+  },
+  {
+   "module": "Zeta23.Assembly.Certificate",
+   "s": 41,
+   "how": "b475 17 s + 24 s"
+  },
+  {
+   "module": "Zeta23.Assembly.CertificateC3",
+   "s": 43,
+   "how": "b475 19 s + 24 s"
+  },
+  {
+   "module": "Zeta23.ZeroSide.Final",
+   "s": 51,
+   "how": "b475 27 s + 24 s"
+  },
+  {
+   "module": "Zeta23.ThmD.Functional",
+   "s": 26,
+   "how": "no time at b475: b837`s median 26 s"
+  },
+  {
+   "module": "Zeta23.ThmD.AssemblyD",
+   "s": 53,
+   "how": "b475 29 s + 24 s"
+  },
+  {
+   "module": "Zeta23.ThmD.Window",
+   "s": 83,
+   "how": "b475 59 s + 24 s"
+  },
+  {
+   "module": "Zeta23.ThmD.PP",
+   "s": 59,
+   "how": "b475 35 s + 24 s"
+  },
+  {
+   "module": "Zeta23.ThmD.Traces",
+   "s": 95,
+   "how": "b475 71 s + 24 s"
+  },
+  {
+   "module": "Zeta23.ThmD.WindowCore",
+   "s": 59,
+   "how": "b475 35 s + 24 s"
+  },
+  {
+   "module": "Zeta23.ThmD.PsiC",
+   "s": 57,
+   "how": "b475 33 s + 24 s"
+  },
+  {
+   "module": "Zeta23.ThmD.WindowLocalHyps",
+   "s": 53,
+   "how": "b475 29 s + 24 s"
+  },
+  {
+   "module": "Zeta23.ThmD.BridgeD",
+   "s": 55,
+   "how": "b475 31 s + 24 s"
+  },
+  {
+   "module": "Zeta23.ThmD.Concrete",
+   "s": 54,
+   "how": "b475 30 s + 24 s"
+  },
+  {
+   "module": "Zeta23.ThmD.Limit",
+   "s": 53,
+   "how": "b475 29 s + 24 s"
+  },
+  {
+   "module": "Zeta23.FinalMult",
+   "s": 56,
+   "how": "b475 32 s + 24 s"
+  }
+ ],
+ "rest_sz_h": 0.31,
+ "sum_h": 5.79,
+ "dispatch_cap": 0
+}
