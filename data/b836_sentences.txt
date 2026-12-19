@@ -1,0 +1,353 @@
+b836 -- (R446)(5)(d): EACH CELL AND EACH SENTENCE A KEY OF GROUP X WROTE SET BESIDE ITS ROW AND BESIDE THE KERNEL, EVERY KEY OF THE GROUP (22), by b835`s scratch under this act`s name, set to (R446)(5)(d)`s parts
+
+### the editions read at the papers` HEAD dec20483, each key placed by part 2`s keys replayed over its source and the composition checked equal
+### to the edition; each row`s Claim, Grade and Status cells from the edition`s own Correspondence; part (i) the seat`s read by hand with its
+### reason, the three statements of the kernel printed beside it; part (ii) at every key, NOT APPLICABLE where the key names none of the
+### names, counted apart; part (iii) the words at every key and the labels at each body sentence and glossary entry. A DIFFERS stops no
+### paper: it is an item of that paper`s gate by (6)(b). No zero`s value in any line here; a decimal figure other than a version or a real
+### part to four places masked <figure>.
+
+## THE PLANTED CONTROLS, RUN FIRST
+  AS WANTED | (ii) body: ζ_K named beside a label in brackets without "classical" reads DIFFERS
+  AS WANTED | (ii) body: the same with "classically" reads SAME
+  AS WANTED | (ii) body: L(s, ψ) with nothing compiled beside it reads NOT APPLICABLE
+  AS WANTED | (ii) cell: a Grade cell naming the Dedekind zeta function without "classical" reads DIFFERS
+  AS WANTED | (ii) cell: the same cell with "is classical and" reads SAME
+  AS WANTED | (ii) cell: a Status cell naming no name reads NOT APPLICABLE
+  AS WANTED | (iii) words: "the one hypothesis that the form represents 1" reads DIFFERS
+  AS WANTED | (iii) words: "neither side is asserted" reads DIFFERS
+  AS WANTED | (iii) words: "decides neither side" reads DIFFERS
+  AS WANTED | (iii) words: "the Hypothesis holds" (the Riemann Hypothesis, capital) reads SAME
+  AS WANTED | (iii) words: the cell in (4)(c)`s wording reads SAME
+  AS WANTED | (iii) labels: a label as the subject of a clause reads DIFFERS
+  AS WANTED | (iii) labels: a Lean name outside brackets reads DIFFERS
+  AS WANTED | (iii) labels: the meaning in words with its labels in brackets reads SAME
+  AS WANTED | (i) needles: (4)(c)`s wording reads (a), (b) and (c) present
+  AS WANTED | (i) needles: the wording before the keys ("the one hypothesis ... neither side is asserted") reads (a) absent
+  AS WANTED | the unit reader takes the key`s sentence alone, not its neighbour
+  AS WANTED | the unit reader takes a table row whole and names the cell the span touches
+  AS WANTED | the mask: a figure of five places masked, a real part to four places and a version kept
+  AS WANTED | the replay: each of the twenty compositions equal to the edition at HEAD and at part 2`s digest (20 of 20)
+  AS WANTED | the Correspondence read in each of the twenty editions (rows: 72, 19, 9, 17, 25, 43, 26, 14, 10, 38, 118, 18, 13, 11, 14, 32, 38, 11, 42, 20)
+
+## THE KERNEL AT SIDE-explicit-formula v0.63 (4a5ce557), READ ONCE: each statement from its declaration line to the line that opens its proof
+  fam_criterion_of_represents_one at SIDEExplicitFormula/Schema/ZQ/Criterion/Criterion.lean :50 ; declared on that line True ; figures masked 0
+      theorem fam_criterion_of_represents_one (Q : BinForm) (h : famR Q 1 ≠ 0) :
+      (∀ k : ℝ → ℂ, B321.classK k → 0 ≤ B321.poleTerm k - primeTermQ (famC Q) k + famArch Q k) ↔
+      ∀ ρ ∈ LambdaQZeros (famZqFn Q (famShape_of_represents_one Q h)), ρ.re = 1 / 2 := by
+  fam_control_offline at SIDEExplicitFormula/Schema/ZQ/Criterion/Control.lean :35 ; declared on that line True ; figures masked 0
+      theorem fam_control_offline :
+      ∃ ρ ∈ LambdaQZeros (famZqFn control (famShape_of_represents_one control famR_control_one_ne_zero)), ρ.re ≠ 1 / 2 := by
+  fam_criterion_control at SIDEExplicitFormula/Schema/ZQ/Criterion/Control.lean :47 ; declared on that line True ; figures masked 0
+      theorem fam_criterion_control :
+      ¬ ∀ k : ℝ → ℂ, B321.classK k →
+      0 ≤ B321.poleTerm k - primeTermQ (fun n => ZQ.cQ n) k + archTermQ k := by
+  ### THE READING OF THE KERNEL: the first statement holds for every Q : BinForm with the condition famR Q 1 ≠ 0 (that Q represents 1) and
+  ### is an equivalence: the inequality at every k of class K exactly when every zero of that form`s function has real part 1/2; the second
+  ### and third are theorems at the control: a zero with real part not 1/2, and the inequality not holding at every k. No statement says of
+  ### a form other than the control that its inequality holds or fails.
+
+## (4)(c): THE CORRESPONDENCE ROWS OF EACH SOURCE AND EDITION SET BESIDE EACH OTHER: the label, the Claim, the Declaration and the grade`s own word EQUAL; the cells the keys changed counted by column
+  A_Place_to_Stand_v7_22.md | rows 72 -> 72 | label, Claim, Declaration, grade`s word: EQUAL | cells changed by column: Kernel and tag 24, Status 2
+  BALANCE_AND_POSITIVITY_v1_0_12.md | rows 19 -> 19 | label, Claim, Declaration, grade`s word: EQUAL | cells changed by column: Kernel and tag 12, Status 1
+  Exhaustive_Enumeration_v3_8.md | rows 9 -> 9 | label, Claim, Declaration, grade`s word: EQUAL | cells changed by column: Kernel and tag 2
+  INDEX_ARITY_AT_THE_CRITICAL_LINE_v1_11.md | rows 17 -> 17 | label, Claim, Declaration, grade`s word: EQUAL | cells changed by column: Kernel and tag 6, Status 1
+  INVARIANCE_BARRIERS_v2_14.md | rows 25 -> 25 | label, Claim, Declaration, grade`s word: EQUAL | cells changed by column: Kernel and tag 20, Status 1
+  PATHS_TO_THE_CRITICAL_LINE_v1_20.md | rows 43 -> 43 | label, Claim, Declaration, grade`s word: EQUAL | cells changed by column: Kernel and tag 15, Status 2
+  SIMPLICITY_OF_RIEMANN_ZEROS_v2_0_11.md | rows 26 -> 26 | label, Claim, Declaration, grade`s word: EQUAL | cells changed by column: Kernel and tag 23
+  Silence_of_Foundations_v3_7.md | rows 14 -> 14 | label, Claim, Declaration, grade`s word: EQUAL | cells changed by column: Kernel and tag 4
+  Spectral_Inertness_v3_7.md | rows 10 -> 10 | label, Claim, Declaration, grade`s word: EQUAL | cells changed by column: Kernel and tag 4, Status 1
+  THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_12.md | rows 38 -> 38 | label, Claim, Declaration, grade`s word: EQUAL | cells changed by column: Grade 1, Kernel and tag 33, Status 1
+  THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_17.md | rows 118 -> 118 | label, Claim, Declaration, grade`s word: EQUAL | cells changed by column: Kernel and tag 114, Status 1
+  THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_7.md | rows 18 -> 18 | label, Claim, Declaration, grade`s word: EQUAL | cells changed by column: Kernel and tag 9, Status 1
+  THE_INSTRUCTIONS_IN_THE_SPECIFICATION_OF_XI_v5_8.md | rows 13 -> 13 | label, Claim, Declaration, grade`s word: EQUAL | cells changed by column: Kernel and tag 3
+  THE_LEVEL_CURVES_OF_THE_REAL_PART_OF_XI_v1_0_7.md | rows 11 -> 11 | label, Claim, Declaration, grade`s word: EQUAL | cells changed by column: Kernel and tag 8
+  THE_PAIR_TWO_THREE_AND_THE_SEVEN_QUADRATIC_FIELDS_v1_8.md | rows 14 -> 14 | label, Claim, Declaration, grade`s word: EQUAL | cells changed by column: Kernel and tag 1, Status 1
+  THE_RESIDUE_OF_RH_v2_15.md | rows 32 -> 32 | label, Claim, Declaration, grade`s word: EQUAL | cells changed by column: Kernel and tag 12
+  THE_UNCONDITIONAL_SURROUND_v1_12.md | rows 38 -> 38 | label, Claim, Declaration, grade`s word: EQUAL | cells changed by column: Kernel and tag 16, Status 1
+  Third_Identity_Element_v4_8.md | rows 11 -> 11 | label, Claim, Declaration, grade`s word: EQUAL | cells changed by column: Kernel and tag 2
+  WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_13.md | rows 42 -> 42 | label, Claim, Declaration, grade`s word: EQUAL | cells changed by column: Kernel and tag 36, Status 1
+  Which_Structure_Confines_v3_1_16.md | rows 20 -> 20 | label, Claim, Declaration, grade`s word: EQUAL | cells changed by column: Kernel and tag 15, Status 1
+  ### NO KEY CHANGED THE WORD OF A GRADE, A CLAIM OR A DECLARATION
+  ### A STATUS CELL CHANGED BY NO KEY OF GROUP X, each with the keys whose span meets its line and the words that differ (a reading for the gate of (6)):
+    A_Place_to_Stand_v7_22.md row S3a :1956 | keys PS-R19 | v0.61), -> v0.63),
+    PATHS_TO_THE_CRITICAL_LINE_v1_20.md row N4 :266 | keys PA-R10 | v0.61, -> v0.63,
+    (2 such cells)
+
+## THE THIRTEEN PAPERS OF THE STATUS CELL: does a row of the paper`s own name fam_criterion_control?
+  BP-X1 | BALANCE_AND_POSITIVITY_v1_0_12.md | NO: the read of the kernel above is the read of this part
+  IA-X1 | INDEX_ARITY_AT_THE_CRITICAL_LINE_v1_11.md | NO: the read of the kernel above is the read of this part
+  SI-X1 | Spectral_Inertness_v3_7.md | NO: the read of the kernel above is the read of this part
+  EX-X1 | THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_7.md | NO: the read of the kernel above is the read of this part
+  PT-X1 | THE_PAIR_TWO_THREE_AND_THE_SEVEN_QUADRATIC_FIELDS_v1_8.md | NO: the read of the kernel above is the read of this part
+  US-X1 | THE_UNCONDITIONAL_SURROUND_v1_12.md | NO: the read of the kernel above is the read of this part
+  PS-X1 | A_Place_to_Stand_v7_22.md | NO: the read of the kernel above is the read of this part
+  IB-X1 | INVARIANCE_BARRIERS_v2_14.md | NO: the read of the kernel above is the read of this part
+  PA-X1 | PATHS_TO_THE_CRITICAL_LINE_v1_20.md | NO: the read of the kernel above is the read of this part
+  AL-X1 | THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_12.md | NO: the read of the kernel above is the read of this part
+  CP-X1 | WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_13.md | NO: the read of the kernel above is the read of this part
+  CT-X1 | THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_17.md | YES, row §6
+  WS-X1 | Which_Structure_Confines_v3_1_16.md | YES, row E15
+
+## PS-X1 | A_Place_to_Stand_v7_22.md :1897
+  :1897 ROW K13, the cell the key wrote: Status
+    CELL Status: derived for every form that represents 1, a condition on the form; at each such form the inequality holds exactly when that form's zeros lie on the line; at the control both sides are compiled: a zero lies off the line and the inequality fails (*The Control at Discriminant −23*, Theorem 6)
+    (ii) NOT APPLICABLE -- names none of the names
+    (i) needles: (a) every form with the condition that it represents 1 PRESENT ; (b) the inequality exactly when that form`s zeros lie on the line PRESENT ; (c) at the control both sides compiled, a zero off the line and the inequality failing PRESENT
+  (iii) words in what the key wrote: SAME -- none of "hypothesis", "decides neither side", "neither side is asserted" in what the key wrote
+  ITS ROW K13 (the edition`s table :1897) -- Claim: At each positive definite binary form with integer coefficients that represents 1, Weil's inequality on the arithmetic side of the form's explicit formula holds on the test class exactly when every zero of the form's Epstein zeta function away from 0, 1 and the negative integers has real part 1/2
+    Grade: DERIVES
+    Status: derived for every form that represents 1, a condition on the form; at each such form the inequality holds exactly when that form's zeros lie on the line; at the control both sides are compiled: a zero lies off the line and the inequality fails (*The Control at Discriminant −23*, Theorem 6)
+  (i) SAME -- the cell against the kernel printed above: (a) "every form that represents 1, a condition on the form" is the statement`s Q : BinForm with h : famR Q 1 ≠ 0; (b) "holds exactly when that form`s zeros lie on the line" is its ↔ with ρ.re = 1 / 2 at every zero of famZqFn Q; (c) at the control both are theorems, fam_control_offline (a zero with ρ.re ≠ 1 / 2) and fam_criterion_control (the inequality not holding at every k of classK), the latter reached from the family`s statement at the control with its terms rewritten by famC_control_fun and famArch_control (Control.lean :52 to :54), so "the inequality fails" is the family`s inequality at that form; (d) no form other than the control is said to hold or fail; the cell gives nothing beyond the three statements
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME (the words; no body sentence or entry)
+
+## BP-X1 | BALANCE_AND_POSITIVITY_v1_0_12.md :125
+  :125 ROW P5, the cell the key wrote: Status
+    CELL Status: derived for every form that represents 1, a condition on the form; at each such form the inequality holds exactly when that form's zeros lie on the line; at the control both sides are compiled: a zero lies off the line and the inequality fails (*The Control at Discriminant −23*, Theorem 6)
+    (ii) NOT APPLICABLE -- names none of the names
+    (i) needles: (a) every form with the condition that it represents 1 PRESENT ; (b) the inequality exactly when that form`s zeros lie on the line PRESENT ; (c) at the control both sides compiled, a zero off the line and the inequality failing PRESENT
+  (iii) words in what the key wrote: SAME -- none of "hypothesis", "decides neither side", "neither side is asserted" in what the key wrote
+  ITS ROW P5 (the edition`s table :125) -- Claim: At each positive definite binary form with integer coefficients that represents 1, Weil's inequality on the arithmetic side of the form's explicit formula holds on the test class exactly when every zero of the form's Epstein zeta function away from 0, 1 and the negative integers has real part 1/2
+    Grade: DERIVES
+    Status: derived for every form that represents 1, a condition on the form; at each such form the inequality holds exactly when that form's zeros lie on the line; at the control both sides are compiled: a zero lies off the line and the inequality fails (*The Control at Discriminant −23*, Theorem 6)
+  (i) SAME -- the cell against the kernel printed above: (a) "every form that represents 1, a condition on the form" is the statement`s Q : BinForm with h : famR Q 1 ≠ 0; (b) "holds exactly when that form`s zeros lie on the line" is its ↔ with ρ.re = 1 / 2 at every zero of famZqFn Q; (c) at the control both are theorems, fam_control_offline (a zero with ρ.re ≠ 1 / 2) and fam_criterion_control (the inequality not holding at every k of classK), the latter reached from the family`s statement at the control with its terms rewritten by famC_control_fun and famArch_control (Control.lean :52 to :54), so "the inequality fails" is the family`s inequality at that form; (d) no form other than the control is said to hold or fail; the cell gives nothing beyond the three statements
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME (the words; no body sentence or entry)
+
+## IA-X1 | INDEX_ARITY_AT_THE_CRITICAL_LINE_v1_11.md :94
+  :94 ROW A3, the cell the key wrote: Status
+    CELL Status: derived for every form that represents 1, a condition on the form; at each such form the inequality holds exactly when that form's zeros lie on the line; at the control both sides are compiled: a zero lies off the line and the inequality fails (*The Control at Discriminant −23*, Theorem 6)
+    (ii) NOT APPLICABLE -- names none of the names
+    (i) needles: (a) every form with the condition that it represents 1 PRESENT ; (b) the inequality exactly when that form`s zeros lie on the line PRESENT ; (c) at the control both sides compiled, a zero off the line and the inequality failing PRESENT
+  (iii) words in what the key wrote: SAME -- none of "hypothesis", "decides neither side", "neither side is asserted" in what the key wrote
+  ITS ROW A3 (the edition`s table :94) -- Claim: At each positive definite binary form with integer coefficients that represents 1, Weil's inequality on the arithmetic side of the form's explicit formula holds on the test class exactly when every zero of the form's Epstein zeta function away from 0, 1 and the negative integers has real part 1/2
+    Grade: DERIVES
+    Status: derived for every form that represents 1, a condition on the form; at each such form the inequality holds exactly when that form's zeros lie on the line; at the control both sides are compiled: a zero lies off the line and the inequality fails (*The Control at Discriminant −23*, Theorem 6)
+  (i) SAME -- the cell against the kernel printed above: (a) "every form that represents 1, a condition on the form" is the statement`s Q : BinForm with h : famR Q 1 ≠ 0; (b) "holds exactly when that form`s zeros lie on the line" is its ↔ with ρ.re = 1 / 2 at every zero of famZqFn Q; (c) at the control both are theorems, fam_control_offline (a zero with ρ.re ≠ 1 / 2) and fam_criterion_control (the inequality not holding at every k of classK), the latter reached from the family`s statement at the control with its terms rewritten by famC_control_fun and famArch_control (Control.lean :52 to :54), so "the inequality fails" is the family`s inequality at that form; (d) no form other than the control is said to hold or fail; the cell gives nothing beyond the three statements
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME (the words; no body sentence or entry)
+
+## IB-X1 | INVARIANCE_BARRIERS_v2_14.md :165
+  :165 ROW E3, the cell the key wrote: Status
+    CELL Status: derived for every form that represents 1, a condition on the form; at each such form the inequality holds exactly when that form's zeros lie on the line; at the control both sides are compiled: a zero lies off the line and the inequality fails (*The Control at Discriminant −23*, Theorem 6)
+    (ii) NOT APPLICABLE -- names none of the names
+    (i) needles: (a) every form with the condition that it represents 1 PRESENT ; (b) the inequality exactly when that form`s zeros lie on the line PRESENT ; (c) at the control both sides compiled, a zero off the line and the inequality failing PRESENT
+  (iii) words in what the key wrote: SAME -- none of "hypothesis", "decides neither side", "neither side is asserted" in what the key wrote
+  ITS ROW E3 (the edition`s table :165) -- Claim: At each positive definite binary form with integer coefficients that represents 1, Weil's inequality on the arithmetic side of the form's explicit formula holds on the test class exactly when every zero of the form's Epstein zeta function away from 0, 1 and the negative integers has real part 1/2
+    Grade: DERIVES
+    Status: derived for every form that represents 1, a condition on the form; at each such form the inequality holds exactly when that form's zeros lie on the line; at the control both sides are compiled: a zero lies off the line and the inequality fails (*The Control at Discriminant −23*, Theorem 6)
+  (i) SAME -- the cell against the kernel printed above: (a) "every form that represents 1, a condition on the form" is the statement`s Q : BinForm with h : famR Q 1 ≠ 0; (b) "holds exactly when that form`s zeros lie on the line" is its ↔ with ρ.re = 1 / 2 at every zero of famZqFn Q; (c) at the control both are theorems, fam_control_offline (a zero with ρ.re ≠ 1 / 2) and fam_criterion_control (the inequality not holding at every k of classK), the latter reached from the family`s statement at the control with its terms rewritten by famC_control_fun and famArch_control (Control.lean :52 to :54), so "the inequality fails" is the family`s inequality at that form; (d) no form other than the control is said to hold or fail; the cell gives nothing beyond the three statements
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME (the words; no body sentence or entry)
+
+## IB-X2 | INVARIANCE_BARRIERS_v2_14.md :197
+  :197 BODY: Λ_ψ is half the difference of the completed functions of x² + xy + 6y² and of 2x² + xy + 3y²: entire, with Λ_ψ(1 − s) = Λ_ψ(s) (in the kernel: `psiLam`); classically it is the completed L-function of ψ.
+    (ii) SAME -- names completed L-function ; "classical" in the same sentence True
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) words in what the key wrote: SAME -- none of "hypothesis", "decides neither side", "neither side is asserted" in what the key wrote
+  ITS ROW D11 (the edition`s table :160) -- Claim: Λ_ψ, half the difference of the completed functions of the control's form and of 2x² + xy + 3y², the poles cancelling, is entire and satisfies Λ_ψ(1 − s) = Λ_ψ(s); for Re s > 1 the function (2π/√23)^s Γ(s)^(−1) Λ_ψ(s) is the sum of Σ a(n) n^(−s), with a(n) half the difference of the two forms' representation numbers
+    Grade: DERIVES for the function as the kernel defines it from the two forms; that it is the completed L-function of ψ is not stated in Lean
+    Status: derived; that Λ_ψ is the completed L-function of ψ, and its zeros the nontrivial zeros of L(s, ψ), is classical
+  (i) SAME -- the sentence gives as compiled what row C39 of the criterion paper carries at v0.63 and no more: psiLam half the difference of the two forms` completed functions, entire (psiLam_differentiable), with Λ_ψ(1 − s) = Λ_ψ(s) (psiLam_one_sub); its being the completed L-function of ψ is said as classical; the paper`s own row D11 carries the same declarations
+  READINGS: (i) SAME ; (ii) SAME ; (iii) SAME (the words; the labels at its body sentences and entries)
+
+## PA-X1 | PATHS_TO_THE_CRITICAL_LINE_v1_20.md :252
+  :252 ROW §2, §6, the cell the key wrote: Status
+    CELL Status: derived for every form that represents 1, a condition on the form; at each such form the inequality holds exactly when that form's zeros lie on the line; at the control both sides are compiled: a zero lies off the line and the inequality fails (*The Control at Discriminant −23*, Theorem 6)
+    (ii) NOT APPLICABLE -- names none of the names
+    (i) needles: (a) every form with the condition that it represents 1 PRESENT ; (b) the inequality exactly when that form`s zeros lie on the line PRESENT ; (c) at the control both sides compiled, a zero off the line and the inequality failing PRESENT
+  (iii) words in what the key wrote: SAME -- none of "hypothesis", "decides neither side", "neither side is asserted" in what the key wrote
+  ITS ROW §2, §6 (the edition`s table :252) -- Claim: At each positive definite binary form with integer coefficients that represents 1, Weil's inequality on the arithmetic side of the form's explicit formula holds on the test class exactly when every zero of the form's Epstein zeta function away from 0, 1 and the negative integers has real part 1/2
+    Grade: DERIVES
+    Status: derived for every form that represents 1, a condition on the form; at each such form the inequality holds exactly when that form's zeros lie on the line; at the control both sides are compiled: a zero lies off the line and the inequality fails (*The Control at Discriminant −23*, Theorem 6)
+  (i) SAME -- the cell against the kernel printed above: (a) "every form that represents 1, a condition on the form" is the statement`s Q : BinForm with h : famR Q 1 ≠ 0; (b) "holds exactly when that form`s zeros lie on the line" is its ↔ with ρ.re = 1 / 2 at every zero of famZqFn Q; (c) at the control both are theorems, fam_control_offline (a zero with ρ.re ≠ 1 / 2) and fam_criterion_control (the inequality not holding at every k of classK), the latter reached from the family`s statement at the control with its terms rewritten by famC_control_fun and famArch_control (Control.lean :52 to :54), so "the inequality fails" is the family`s inequality at that form; (d) no form other than the control is said to hold or fail; the cell gives nothing beyond the three statements
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME (the words; no body sentence or entry)
+
+## PA-X2 | PATHS_TO_THE_CRITICAL_LINE_v1_20.md :351
+  :351 BODY: Λ_ψ is half the difference of the completed functions of x² + xy + 6y² and of 2x² + xy + 3y²: entire, with Λ_ψ(1 − s) = Λ_ψ(s) (in the kernel: `psiLam`); classically it is the completed L-function of ψ.
+    (ii) SAME -- names completed L-function ; "classical" in the same sentence True
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) words in what the key wrote: SAME -- none of "hypothesis", "decides neither side", "neither side is asserted" in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- the sentence gives as compiled what row C39 of the criterion paper carries at v0.63 and no more: psiLam half the difference of the two forms` completed functions, entire (psiLam_differentiable), with Λ_ψ(1 − s) = Λ_ψ(s) (psiLam_one_sub); its being the completed L-function of ψ is said as classical; this paper has no row of psiLam, and the Lean name stands in brackets as the kernel`s name only
+  READINGS: (i) SAME ; (ii) SAME ; (iii) SAME (the words; the labels at its body sentences and entries)
+
+## SZ-X1 | SIMPLICITY_OF_RIEMANN_ZEROS_v2_0_11.md :153
+  :153 ENTRY: **The field's functions: ζ_K, L(s, ψ).** K = ℚ(√−23).
+    (ii) NOT APPLICABLE -- names L(s, ψ), ζ_K, nothing compiled beside it
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :153 BODY: ζ_K is its Dedekind zeta function, ζ(s)L(s, χ) with χ the quadratic character modulo 23. ψ is a character of order 3 of the class group of K, and L(s, ψ) its L-function, a product over the prime ideals of K.
+    (ii) NOT APPLICABLE -- names Dedekind zeta, L(s, ψ), product over the prime ideals, ζ_K, nothing compiled beside it
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :153 BODY: Both are classical.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :155 ENTRY: **Schema; configuration.** The setting in SIDE-explicit-formula in which the criterion is stated: a set of points with multiplicities, a target, and a positivity condition on it.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) words in what the key wrote: SAME -- none of "hypothesis", "decides neither side", "neither side is asserted" in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- the entry gives nothing as compiled: it names ζ_K, ζ(s)L(s, χ), ψ and L(s, ψ) as products over prime ideals and says both are classical; no Lean name and no label; the neighbouring entry it stands beside (:155) is unchanged text
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME (the words; the labels at its body sentences and entries)
+
+## SI-X1 | Spectral_Inertness_v3_7.md :139
+  :139 ROW P9, the cell the key wrote: Status
+    CELL Status: derived for every form that represents 1, a condition on the form; at each such form the inequality holds exactly when that form's zeros lie on the line; at the control both sides are compiled: a zero lies off the line and the inequality fails (*The Control at Discriminant −23*, Theorem 6)
+    (ii) NOT APPLICABLE -- names none of the names
+    (i) needles: (a) every form with the condition that it represents 1 PRESENT ; (b) the inequality exactly when that form`s zeros lie on the line PRESENT ; (c) at the control both sides compiled, a zero off the line and the inequality failing PRESENT
+  (iii) words in what the key wrote: SAME -- none of "hypothesis", "decides neither side", "neither side is asserted" in what the key wrote
+  ITS ROW P9 (the edition`s table :139) -- Claim: At each positive definite binary form with integer coefficients that represents 1, Weil's inequality on the arithmetic side of the form's explicit formula holds on the test class exactly when every zero of the form's Epstein zeta function away from 0, 1 and the negative integers has real part 1/2
+    Grade: DERIVES
+    Status: derived for every form that represents 1, a condition on the form; at each such form the inequality holds exactly when that form's zeros lie on the line; at the control both sides are compiled: a zero lies off the line and the inequality fails (*The Control at Discriminant −23*, Theorem 6)
+  (i) SAME -- the cell against the kernel printed above: (a) "every form that represents 1, a condition on the form" is the statement`s Q : BinForm with h : famR Q 1 ≠ 0; (b) "holds exactly when that form`s zeros lie on the line" is its ↔ with ρ.re = 1 / 2 at every zero of famZqFn Q; (c) at the control both are theorems, fam_control_offline (a zero with ρ.re ≠ 1 / 2) and fam_criterion_control (the inequality not holding at every k of classK), the latter reached from the family`s statement at the control with its terms rewritten by famC_control_fun and famArch_control (Control.lean :52 to :54), so "the inequality fails" is the family`s inequality at that form; (d) no form other than the control is said to hold or fail; the cell gives nothing beyond the three statements
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME (the words; no body sentence or entry)
+
+## AL-X1 | THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_12.md :304
+  :304 ROW T32, the cell the key wrote: Status
+    CELL Status: derived for every form that represents 1, a condition on the form; at each such form the inequality holds exactly when that form's zeros lie on the line; at the control both sides are compiled: a zero lies off the line and the inequality fails (*The Control at Discriminant −23*, Theorem 6)
+    (ii) NOT APPLICABLE -- names none of the names
+    (i) needles: (a) every form with the condition that it represents 1 PRESENT ; (b) the inequality exactly when that form`s zeros lie on the line PRESENT ; (c) at the control both sides compiled, a zero off the line and the inequality failing PRESENT
+  (iii) words in what the key wrote: SAME -- none of "hypothesis", "decides neither side", "neither side is asserted" in what the key wrote
+  ITS ROW T32 (the edition`s table :304) -- Claim: At each positive definite binary form with integer coefficients that represents 1, Weil's inequality on the arithmetic side of the form's explicit formula holds on the test class exactly when every zero of the form's Epstein zeta function away from 0, 1 and the negative integers has real part 1/2
+    Grade: DERIVES
+    Status: derived for every form that represents 1, a condition on the form; at each such form the inequality holds exactly when that form's zeros lie on the line; at the control both sides are compiled: a zero lies off the line and the inequality fails (*The Control at Discriminant −23*, Theorem 6)
+  (i) SAME -- the cell against the kernel printed above: (a) "every form that represents 1, a condition on the form" is the statement`s Q : BinForm with h : famR Q 1 ≠ 0; (b) "holds exactly when that form`s zeros lie on the line" is its ↔ with ρ.re = 1 / 2 at every zero of famZqFn Q; (c) at the control both are theorems, fam_control_offline (a zero with ρ.re ≠ 1 / 2) and fam_criterion_control (the inequality not holding at every k of classK), the latter reached from the family`s statement at the control with its terms rewritten by famC_control_fun and famArch_control (Control.lean :52 to :54), so "the inequality fails" is the family`s inequality at that form; (d) no form other than the control is said to hold or fail; the cell gives nothing beyond the three statements
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME (the words; no body sentence or entry)
+
+## AL-X2 | THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_12.md :299
+  :299 ROW T27, the cell the key wrote: Grade
+    CELL Grade: DERIVES for the sequence as defined; that the sequence is the Dedekind zeta function's is classical and is not stated in Lean
+    (ii) SAME -- names Dedekind zeta ; "classical" in the same cell True
+  (iii) words in what the key wrote: SAME -- none of "hypothesis", "decides neither side", "neither side is asserted" in what the key wrote
+  ITS ROW T27 (the edition`s table :299) -- Claim: The sequence Λ(n)(1 + χ(n)), χ the quadratic character modulo 23, is nonnegative at every index, and the control's coefficient at 48 is negative
+    Grade: DERIVES for the sequence as defined; that the sequence is the Dedekind zeta function's is classical and is not stated in Lean
+    Status: derived
+  (i) SAME -- the Grade cell gives as compiled the sequence Λ(n)(1 + χ(n)) as the kernel defines it, which row T27`s declaration states nonnegative, and no more; that it is the Dedekind zeta function`s sequence is said as classical and as not stated in Lean
+  READINGS: (i) SAME ; (ii) SAME ; (iii) SAME (the words; no body sentence or entry)
+
+## CT-X1 | THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_17.md :514
+  :514 ROW T6, the cell the key wrote: Status
+    CELL Status: derived for every form that represents 1, a condition on the form; at each such form the inequality holds exactly when that form's zeros lie on the line; at the control both sides are compiled: a zero lies off the line and the inequality fails
+    (ii) NOT APPLICABLE -- names none of the names
+    (i) needles: (a) every form with the condition that it represents 1 PRESENT ; (b) the inequality exactly when that form`s zeros lie on the line PRESENT ; (c) at the control both sides compiled, a zero off the line and the inequality failing PRESENT
+  (iii) words in what the key wrote: SAME -- none of "hypothesis", "decides neither side", "neither side is asserted" in what the key wrote
+  ITS ROW T6 (the edition`s table :514) -- Claim: the criterion at every form that represents 1
+    Grade: DERIVES
+    Status: derived for every form that represents 1, a condition on the form; at each such form the inequality holds exactly when that form's zeros lie on the line; at the control both sides are compiled: a zero lies off the line and the inequality fails
+  (i) SAME -- the cell against the kernel printed above: (a) "every form that represents 1, a condition on the form" is the statement`s Q : BinForm with h : famR Q 1 ≠ 0; (b) "holds exactly when that form`s zeros lie on the line" is its ↔ with ρ.re = 1 / 2 at every zero of famZqFn Q; (c) at the control both are theorems, fam_control_offline (a zero with ρ.re ≠ 1 / 2) and fam_criterion_control (the inequality not holding at every k of classK), the latter reached from the family`s statement at the control with its terms rewritten by famC_control_fun and famArch_control (Control.lean :52 to :54), so "the inequality fails" is the family`s inequality at that form; (d) no form other than the control is said to hold or fail; the cell gives nothing beyond the three statements
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME (the words; no body sentence or entry)
+
+## CT-X2 | THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_17.md :295
+  :295 BODY: The two functions Z and Z₁, whose combinations in §1 are classically ζ_K and L(s, ψ), thus have their continuation, their zeros and their count from one proof.
+    (ii) NOT APPLICABLE -- names L(s, ψ), ζ_K, nothing compiled beside it
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) words in what the key wrote: SAME -- none of "hypothesis", "decides neither side", "neither side is asserted" in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- the sentence says Z and Z₁ have their continuation, zeros and count from one proof: rows §6 :508 (familyStatement_holds, every form) and :512 (the statement at 2x² + xy + 3y², the form of Z₁); their combinations being ζ_K and L(s, ψ) is said "classically"; (ii)`s needle reads NOT APPLICABLE here because the sentence holds no compiled mark, a vacuous reading of that part, and by hand the identification is said as classical in the same sentence
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME (the words; the labels at its body sentences and entries)
+
+## CT-X3 | THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_17.md :599
+  :599 BODY: Λ_ψ is half the difference of the completed functions of x² + xy + 6y² and of 2x² + xy + 3y²: entire, with Λ_ψ(1 − s) = Λ_ψ(s) (in the kernel: `psiLam`); classically it is the completed L-function of ψ.
+    (ii) SAME -- names completed L-function ; "classical" in the same sentence True
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) words in what the key wrote: SAME -- none of "hypothesis", "decides neither side", "neither side is asserted" in what the key wrote
+  ITS ROW §5 (the edition`s table :481) -- Claim: Λ_ψ, half the difference of the completed functions of the control's form and of 2x² + xy + 3y², the poles cancelling, is entire and satisfies Λ_ψ(1 − s) = Λ_ψ(s); for Re s > 1 the function (2π/√23)^s Γ(s)^(−1) Λ_ψ(s) is the sum of Σ a(n) n^(−s), with a(n) half the difference of the two forms' representation numbers
+    Grade: DERIVES for the function as the kernel defines it from the two forms; that it is the completed L-function of ψ is not stated in Lean
+    Status: derived; that Λ_ψ is the completed L-function of ψ, and its zeros the nontrivial zeros of L(s, ψ), is classical
+  (i) SAME -- the sentence gives as compiled what row C39 of the criterion paper carries at v0.63 and no more: psiLam half the difference of the two forms` completed functions, entire (psiLam_differentiable), with Λ_ψ(1 − s) = Λ_ψ(s) (psiLam_one_sub); its being the completed L-function of ψ is said as classical; the paper`s own row §5 :481
+  READINGS: (i) SAME ; (ii) SAME ; (iii) SAME (the words; the labels at its body sentences and entries)
+
+## CT-X4 | THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_17.md :584
+  :584 ENTRY: - ***Weil positivity is equivalent to the Riemann Hypothesis: the criterion compiled in Lean, with a control it detects*** states Weil positivity on the test class and proves that it holds exactly when the zeros lie on the line, at ζ, at primitive Dirichlet characters, at every form of this paper's family that represents 1, and at the function Λ_ψ of this paper's field. §2 to §4 here supply the case where the inequality is false.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :584 BODY: That paper's Correspondence carries this paper's Theorems 1 to 3 and the statements of §5 and §6 under its labels C11 to C21, the family's statement under C34, Theorem 6 under C35, and §5's statements at the field under C36 to C41.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) words in what the key wrote: SAME -- none of "hypothesis", "decides neither side", "neither side is asserted" in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- the line`s labels read against the criterion paper`s edition: C11 to C21 carry Theorems 1 to 3 and §5, §6 statements (C12 zq_weil_positivity_fails, C13 controlFailureExists, C16 zq_offline_zero), C34 familyStatement_holds (the family`s statement, here §6 :508), C35 fam_criterion_of_represents_one (Theorem 6, here T6 :514), C36 to C41 the field`s rows (here §5 :477 to :483); "at every form ... that represents 1" is C35 and "at the function Λ_ψ" is C41 psi_criterion; the clause "at ζ, at primitive Dirichlet characters" stood in the anchor and the key carried it: at the characters the compiled statement is of ζ`s configuration summed with theirs (C29), a reading for the gate and not a word of this key
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME (the words; the labels at its body sentences and entries)
+
+## CT-X5 | THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_17.md :300
+  :300 BODY: It names Z_Q as continued, its zeros and its coefficients, and its one condition is that Q represents 1.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) words in what the key wrote: SAME -- none of "hypothesis", "decides neither side", "neither side is asserted" in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- the statement fam_criterion_of_represents_one has one condition beyond its form, h : famR Q 1 ≠ 0, that Q represents 1; the sentence says that and no more
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME (the words; the labels at its body sentences and entries)
+
+## EX-X1 | THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_7.md :158
+  :158 ROW E18, the cell the key wrote: Status
+    CELL Status: derived for every form that represents 1, a condition on the form; at each such form the inequality holds exactly when that form's zeros lie on the line; at the control both sides are compiled: a zero lies off the line and the inequality fails (*The Control at Discriminant −23*, Theorem 6)
+    (ii) NOT APPLICABLE -- names none of the names
+    (i) needles: (a) every form with the condition that it represents 1 PRESENT ; (b) the inequality exactly when that form`s zeros lie on the line PRESENT ; (c) at the control both sides compiled, a zero off the line and the inequality failing PRESENT
+  (iii) words in what the key wrote: SAME -- none of "hypothesis", "decides neither side", "neither side is asserted" in what the key wrote
+  ITS ROW E18 (the edition`s table :158) -- Claim: At each positive definite binary form with integer coefficients that represents 1, Weil's inequality on the arithmetic side of the form's explicit formula holds on the test class exactly when every zero of the form's Epstein zeta function away from 0, 1 and the negative integers has real part 1/2
+    Grade: DERIVES
+    Status: derived for every form that represents 1, a condition on the form; at each such form the inequality holds exactly when that form's zeros lie on the line; at the control both sides are compiled: a zero lies off the line and the inequality fails (*The Control at Discriminant −23*, Theorem 6)
+  (i) SAME -- the cell against the kernel printed above: (a) "every form that represents 1, a condition on the form" is the statement`s Q : BinForm with h : famR Q 1 ≠ 0; (b) "holds exactly when that form`s zeros lie on the line" is its ↔ with ρ.re = 1 / 2 at every zero of famZqFn Q; (c) at the control both are theorems, fam_control_offline (a zero with ρ.re ≠ 1 / 2) and fam_criterion_control (the inequality not holding at every k of classK), the latter reached from the family`s statement at the control with its terms rewritten by famC_control_fun and famArch_control (Control.lean :52 to :54), so "the inequality fails" is the family`s inequality at that form; (d) no form other than the control is said to hold or fail; the cell gives nothing beyond the three statements
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME (the words; no body sentence or entry)
+
+## PT-X1 | THE_PAIR_TWO_THREE_AND_THE_SEVEN_QUADRATIC_FIELDS_v1_8.md :114
+  :114 ROW W1, the cell the key wrote: Status
+    CELL Status: derived for every form that represents 1, a condition on the form; at each such form the inequality holds exactly when that form's zeros lie on the line; at the control both sides are compiled: a zero lies off the line and the inequality fails (*The Control at Discriminant −23*, Theorem 6)
+    (ii) NOT APPLICABLE -- names none of the names
+    (i) needles: (a) every form with the condition that it represents 1 PRESENT ; (b) the inequality exactly when that form`s zeros lie on the line PRESENT ; (c) at the control both sides compiled, a zero off the line and the inequality failing PRESENT
+  (iii) words in what the key wrote: SAME -- none of "hypothesis", "decides neither side", "neither side is asserted" in what the key wrote
+  ITS ROW W1 (the edition`s table :114) -- Claim: At each positive definite binary form with integer coefficients that represents 1, Weil's inequality on the arithmetic side of the form's explicit formula holds on the test class exactly when every zero of the form's Epstein zeta function away from 0, 1 and the negative integers has real part 1/2
+    Grade: DERIVES
+    Status: derived for every form that represents 1, a condition on the form; at each such form the inequality holds exactly when that form's zeros lie on the line; at the control both sides are compiled: a zero lies off the line and the inequality fails (*The Control at Discriminant −23*, Theorem 6)
+  (i) SAME -- the cell against the kernel printed above: (a) "every form that represents 1, a condition on the form" is the statement`s Q : BinForm with h : famR Q 1 ≠ 0; (b) "holds exactly when that form`s zeros lie on the line" is its ↔ with ρ.re = 1 / 2 at every zero of famZqFn Q; (c) at the control both are theorems, fam_control_offline (a zero with ρ.re ≠ 1 / 2) and fam_criterion_control (the inequality not holding at every k of classK), the latter reached from the family`s statement at the control with its terms rewritten by famC_control_fun and famArch_control (Control.lean :52 to :54), so "the inequality fails" is the family`s inequality at that form; (d) no form other than the control is said to hold or fail; the cell gives nothing beyond the three statements
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME (the words; no body sentence or entry)
+
+## US-X1 | THE_UNCONDITIONAL_SURROUND_v1_12.md :189
+  :189 ROW Z6, the cell the key wrote: Status
+    CELL Status: derived for every form that represents 1, a condition on the form; at each such form the inequality holds exactly when that form's zeros lie on the line; at the control both sides are compiled: a zero lies off the line and the inequality fails (*The Control at Discriminant −23*, Theorem 6)
+    (ii) NOT APPLICABLE -- names none of the names
+    (i) needles: (a) every form with the condition that it represents 1 PRESENT ; (b) the inequality exactly when that form`s zeros lie on the line PRESENT ; (c) at the control both sides compiled, a zero off the line and the inequality failing PRESENT
+  (iii) words in what the key wrote: SAME -- none of "hypothesis", "decides neither side", "neither side is asserted" in what the key wrote
+  ITS ROW Z6 (the edition`s table :189) -- Claim: At each positive definite binary form with integer coefficients that represents 1, Weil's inequality on the arithmetic side of the form's explicit formula holds on the test class exactly when every zero of the form's Epstein zeta function away from 0, 1 and the negative integers has real part 1/2
+    Grade: DERIVES
+    Status: derived for every form that represents 1, a condition on the form; at each such form the inequality holds exactly when that form's zeros lie on the line; at the control both sides are compiled: a zero lies off the line and the inequality fails (*The Control at Discriminant −23*, Theorem 6)
+  (i) SAME -- the cell against the kernel printed above: (a) "every form that represents 1, a condition on the form" is the statement`s Q : BinForm with h : famR Q 1 ≠ 0; (b) "holds exactly when that form`s zeros lie on the line" is its ↔ with ρ.re = 1 / 2 at every zero of famZqFn Q; (c) at the control both are theorems, fam_control_offline (a zero with ρ.re ≠ 1 / 2) and fam_criterion_control (the inequality not holding at every k of classK), the latter reached from the family`s statement at the control with its terms rewritten by famC_control_fun and famArch_control (Control.lean :52 to :54), so "the inequality fails" is the family`s inequality at that form; (d) no form other than the control is said to hold or fail; the cell gives nothing beyond the three statements
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME (the words; no body sentence or entry)
+
+## CP-X1 | WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_13.md :80
+  :80 ROW C35, the cell the key wrote: Status
+    CELL Status: derived for every form that represents 1, a condition on the form; at each such form the inequality holds exactly when that form's zeros lie on the line; at the control both sides are compiled: a zero lies off the line and the inequality fails (C12; `fam_criterion_control`, `SIDEExplicitFormula/Schema/ZQ/Criterion/Control.lean` :47); *The Control at Discriminant −23*, §6, Theorem 6
+    (ii) NOT APPLICABLE -- names none of the names
+    (i) needles: (a) every form with the condition that it represents 1 PRESENT ; (b) the inequality exactly when that form`s zeros lie on the line PRESENT ; (c) at the control both sides compiled, a zero off the line and the inequality failing PRESENT
+  (iii) words in what the key wrote: SAME -- none of "hypothesis", "decides neither side", "neither side is asserted" in what the key wrote
+  ITS ROW C35 (the edition`s table :80) -- Claim: at each positive definite binary quadratic form with integer coefficients that represents 1: the inequality on the arithmetic side of the form's explicit formula holds on the class exactly when every zero of its Epstein zeta function away from 0, 1 and the negative integers has real part 1/2
+    Grade: DERIVES
+    Status: derived for every form that represents 1, a condition on the form; at each such form the inequality holds exactly when that form's zeros lie on the line; at the control both sides are compiled: a zero lies off the line and the inequality fails (C12; `fam_criterion_control`, `SIDEExplicitFormula/Schema/ZQ/Criterion/Control.lean` :47); *The Control at Discriminant −23*, §6, Theorem 6
+  (i) SAME -- the cell against the kernel printed above: (a) "every form that represents 1, a condition on the form" is the statement`s Q : BinForm with h : famR Q 1 ≠ 0; (b) "holds exactly when that form`s zeros lie on the line" is its ↔ with ρ.re = 1 / 2 at every zero of famZqFn Q; (c) at the control both are theorems, fam_control_offline (a zero with ρ.re ≠ 1 / 2) and fam_criterion_control (the inequality not holding at every k of classK), the latter reached from the family`s statement at the control with its terms rewritten by famC_control_fun and famArch_control (Control.lean :52 to :54), so "the inequality fails" is the family`s inequality at that form; (d) no form other than the control is said to hold or fail; the cell gives nothing beyond the three statements; its brackets cite C12 and fam_criterion_control :47: C12 is zq_weil_positivity_fails, whose inequality fam_criterion_control states word for word (Control.lean :44 to :46)
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME (the words; no body sentence or entry)
+
+## CP-X2 | WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_13.md :116
+  :116 BODY: Λ_ψ is half the difference of the completed functions of x² + xy + 6y² and of 2x² + xy + 3y²: entire, with Λ_ψ(1 − s) = Λ_ψ(s) (in the kernel: `psiLam`); classically it is the completed L-function of ψ.
+    (ii) SAME -- names completed L-function ; "classical" in the same sentence True
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) words in what the key wrote: SAME -- none of "hypothesis", "decides neither side", "neither side is asserted" in what the key wrote
+  ITS ROW C39 (the edition`s table :84) -- Claim: Λ_ψ, half the difference of the completed functions of the control's form and of 2x² + xy + 3y², the poles cancelling, is entire and satisfies Λ_ψ(1 − s) = Λ_ψ(s); for Re s > 1 the function (2π/√23)^s Γ(s)^(−1) Λ_ψ(s) is the sum of Σ a(n) n^(−s), with a(n) half the difference of the two forms' representation numbers
+    Grade: DERIVES for the function as the kernel defines it from the two forms; that it is the completed L-function of ψ is not stated in Lean
+    Status: derived; that Λ_ψ is the completed L-function of ψ, and its zeros the nontrivial zeros of L(s, ψ), is classical
+  (i) SAME -- the sentence gives as compiled what row C39 of the criterion paper carries at v0.63 and no more: psiLam half the difference of the two forms` completed functions, entire (psiLam_differentiable), with Λ_ψ(1 − s) = Λ_ψ(s) (psiLam_one_sub); its being the completed L-function of ψ is said as classical; the paper`s own row C39
+  READINGS: (i) SAME ; (ii) SAME ; (iii) SAME (the words; the labels at its body sentences and entries)
+
+## WS-X1 | Which_Structure_Confines_v3_1_16.md :175
+  :175 ROW E15, the cell the key wrote: Status
+    CELL Status: derived for every form that represents 1, a condition on the form; at each such form the inequality holds exactly when that form's zeros lie on the line; at the control both sides are compiled: a zero lies off the line and the inequality fails (the second declaration reads it at Q0: row E7)
+    (ii) NOT APPLICABLE -- names none of the names
+    (i) needles: (a) every form with the condition that it represents 1 PRESENT ; (b) the inequality exactly when that form`s zeros lie on the line PRESENT ; (c) at the control both sides compiled, a zero off the line and the inequality failing PRESENT
+  (iii) words in what the key wrote: SAME -- none of "hypothesis", "decides neither side", "neither side is asserted" in what the key wrote
+  ITS ROW E15 (the edition`s table :175) -- Claim: At each positive definite binary quadratic form with integer coefficients that represents 1: Weil positivity on classK, on the arithmetic side of the form's explicit formula, holds exactly when every zero of Z_Q away from 0, 1 and the negative integers has real part 1/2
+    Grade: DERIVES
+    Status: derived for every form that represents 1, a condition on the form; at each such form the inequality holds exactly when that form's zeros lie on the line; at the control both sides are compiled: a zero lies off the line and the inequality fails (the second declaration reads it at Q0: row E7)
+  (i) SAME -- the cell against the kernel printed above: (a) "every form that represents 1, a condition on the form" is the statement`s Q : BinForm with h : famR Q 1 ≠ 0; (b) "holds exactly when that form`s zeros lie on the line" is its ↔ with ρ.re = 1 / 2 at every zero of famZqFn Q; (c) at the control both are theorems, fam_control_offline (a zero with ρ.re ≠ 1 / 2) and fam_criterion_control (the inequality not holding at every k of classK), the latter reached from the family`s statement at the control with its terms rewritten by famC_control_fun and famArch_control (Control.lean :52 to :54), so "the inequality fails" is the family`s inequality at that form; (d) no form other than the control is said to hold or fail; the cell gives nothing beyond the three statements; "the second declaration reads it at Q0: row E7": the row`s second declaration is fam_criterion_control, and row E7 is zq_weil_positivity_fails, the same inequality word for word (Control.lean :44 to :46)
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME (the words; no body sentence or entry)
+
+## A NEEDLE READING DIFFERS AT ANY SENTENCE, CELL OR ENTRY, FOR THE GATE OF (6) AND THE NAVIGATOR: 0
+
+## THE COUNT BY KEY: PS-X1 SAME/NOT APPLICABLE/SAME ; BP-X1 SAME/NOT APPLICABLE/SAME ; IA-X1 SAME/NOT APPLICABLE/SAME ; IB-X1 SAME/NOT APPLICABLE/SAME ; IB-X2 SAME/SAME/SAME ; PA-X1 SAME/NOT APPLICABLE/SAME ; PA-X2 SAME/SAME/SAME ; SZ-X1 SAME/NOT APPLICABLE/SAME ; SI-X1 SAME/NOT APPLICABLE/SAME ; AL-X1 SAME/NOT APPLICABLE/SAME ; AL-X2 SAME/SAME/SAME ; CT-X1 SAME/NOT APPLICABLE/SAME ; CT-X2 SAME/NOT APPLICABLE/SAME ; CT-X3 SAME/SAME/SAME ; CT-X4 SAME/NOT APPLICABLE/SAME ; CT-X5 SAME/NOT APPLICABLE/SAME ; EX-X1 SAME/NOT APPLICABLE/SAME ; PT-X1 SAME/NOT APPLICABLE/SAME ; US-X1 SAME/NOT APPLICABLE/SAME ; CP-X1 SAME/NOT APPLICABLE/SAME ; CP-X2 SAME/SAME/SAME ; WS-X1 SAME/NOT APPLICABLE/SAME
+
+### ### **(5)(d): KEYS OF GROUP X 22 ; READINGS 66 (THREE PARTS A KEY) ; SAME 49 ; DIFFERS 0 ; NOT APPLICABLE 17 (at (ii), counted apart) ; UNREAD 0 ; THE KERNEL READ AT v0.63 3 OF 3 ; (4)(c) ROWS EQUAL ; FIGURES MASKED 0 ; PLANTED CONTROLS 21 OF 21 AS WANTED ; (N4) IN ITS PART HOLDS.**
