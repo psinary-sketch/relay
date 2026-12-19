@@ -259,9 +259,12 @@ def run(mode):
     for i, ((src, new, rid), ver, nk) in enumerate(zip(EDS, VERS, N_KEYS), START):
         pb = byp.get(src) or {}
         text, stext = LG.at_head(new), LG.at_head(src)
-        eq = text is not None and pb.get('edition') == new and LG.sha(text) == pb.get('comp_sha') and len(text.encode('utf-8')) == pb.get('comp_bytes')
+        # ### b837 (R447)(4)(e): the criterion paper's edition is its composition with the table of the five statements, at the digest
+        # ### the editions bank gives as edition_sha (data/b837_statements.json); every other edition at its composition's
+        esha_, ebytes_ = pb.get('edition_sha', pb.get('comp_sha')), pb.get('edition_bytes', pb.get('comp_bytes'))
+        eq = text is not None and pb.get('edition') == new and LG.sha(text) == esha_ and len(text.encode('utf-8')) == ebytes_
         case(eq, '[%d] %s at the papers` HEAD equal to the editions bank`s edition (%s bytes, sha256 %s)' % (
-            i, new.split('/')[-1], pb.get('comp_bytes'), (pb.get('comp_sha') or '-')[:16]))
+            i, new.split('/')[-1], ebytes_, (esha_ or '-')[:16]))
         case(stext is not None and LG.sha(stext) == pb.get('src_sha'), '[%d] its source at HEAD unchanged (sha256 %s)' % (i, (pb.get('src_sha') or '-')[:16]))
         na = sum(1 for r in pb.get('rows', []) if r.get('verdict') == 'APPLIED')
         case(na == pb.get('keys') == nk and not pb.get('returned'), '[%d] the keys: %d of %s APPLIED, none returned (part 2 names %d)' % (i, na, pb.get('keys'), nk))
@@ -304,6 +307,12 @@ def run(mode):
               'no key touches an image line and none writes a value of a zero '
               '(relay `data/b837_keys.txt`, `data/b837_editions.txt`).' % (
                   na, pb.get('keys') or 0, kc['Y'], kc['V'], (pb.get('comp_sha') or '-')[:16], gk))
+        if pb.get('statements_table'):   # ### b837 (R447)(4)(e), by the author's word [W16]
+            ek = ek.replace("the edition at part 2's sha256, opening %s." % (pb.get('comp_sha') or '-')[:16],
+                            "the composition at part 2's sha256, opening %s; the edition, with the five statements printed whole from the kernel "
+                            "at the tag of their rows by `(R447)`(4)(e) ([W16]), at sha256 opening %s." % (
+                                (pb.get('comp_sha') or '-')[:16], (pb.get('edition_sha') or '-')[:16]), 1).replace(
+                '`data/b837_editions.txt`)', '`data/b837_editions.txt`, `data/b837_statements.txt`)', 1)
         if ACCEPTED:
             ek = ek.replace("the edition at part 2's sha256, opening %s." % (pb.get('comp_sha') or '-')[:16],
                             "the edition at its composition's sha256, opening %s, accepted by the author's word [W9] (2026-12-15) in the place "
