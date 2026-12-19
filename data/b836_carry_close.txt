@@ -1,0 +1,242 @@
+b836 -- THE CARRY BY DIFF (tools/standing/carry.py): tools/b835_close.py -> tools/b836_close.py (2026-12-19T07:28:12Z)
+
+### the substitution alone (b835 -> b836, R445 -> R446); 590 lines, 85 changed
+### SHIFTED PAST WHAT EXISTS: :2 b836_close; :16 b836_close; :17 b836_close; :147 b836_close; :349 b836_close; :458 b836_close
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b835_close.py
+  +++ tools/b836_close.py
+  @@ -2,1 +2,1 @@
+  -"""tools/b835_close.py -- b835, (R445)(2): THE RECORD CLOSE, AND THE COUNT OF (10).
+  +"""tools/b836_close.py -- b836, (R446)(2): THE RECORD CLOSE, AND THE COUNT OF (10).
+  @@ -4,4 +4,4 @@
+  -b834's close (tools/b834_close.py) carried under this act's name by tools/standing/carry.py ((R445)(2)(eq), "the close"; b834 -> b835,
+  -R444 -> R445, --shifted) and set by hand (Edit): b790's close (tools/b790_close.py) read as a module, its helpers and its scan arms used
+  -unchanged in what they read, with its act-level names set to this act's at import; b835's keys tool read for its identifiers alone. The
+  -scans() route is b834's unchanged. Its history before b835 stands in tools/b834_close.py's docstring.
+  +b834's close (tools/b834_close.py) carried under this act's name by tools/standing/carry.py ((R446)(2)(eq), "the close"; b834 -> b836,
+  +R444 -> R446, --shifted) and set by hand (Edit): b790's close (tools/b790_close.py) read as a module, its helpers and its scan arms used
+  +unchanged in what they read, with its act-level names set to this act's at import; b836's keys tool read for its identifiers alone. The
+  +scans() route is b834's unchanged. Its history before b836 stands in tools/b834_close.py's docstring.
+  @@ -9,2 +9,2 @@
+  -CHANGED AT b835 FROM b834's (carried b834 -> b835, R444 -> R445): six papers by 23 keys in part 2's order, groups W and version (16
+  -and 7); the check of (5)(d) from data/b835_sentences.txt's foot (the 16 keys of group W, 36 readings, its VACUOUS readings read apart);
+  +CHANGED AT b836 FROM b834's (carried b834 -> b836, R444 -> R446): six papers by 23 keys in part 2's order, groups W and version (16
+  +and 7); the check of (5)(d) from data/b836_sentences.txt's foot (the 16 keys of group W, 36 readings, its VACUOUS readings read apart);
+  @@ -13,1 +13,1 @@
+  -(3.00 h, the close by hour 2.49, 01:49:48Z, the root's wait apart); the clauses of (2) as (R445)(2) names them, (eq), (er) and (es).
+  +(3.00 h, the close by hour 2.49, 01:49:48Z, the root's wait apart); the clauses of (2) as (R446)(2) names them, (eq), (er) and (es).
+  @@ -16,2 +16,2 @@
+  -  python -X utf8 -u tools/b835_close.py scans dry|bank
+  -  python -X utf8 -u tools/b835_close.py closing dry|write
+  +  python -X utf8 -u tools/b836_close.py scans dry|bank
+  +  python -X utf8 -u tools/b836_close.py closing dry|write
+  @@ -36,3 +36,3 @@
+  -import b835_worklist as K   # noqa: E402
+  -import b835_keys as KT      # noqa: E402  (its identifiers alone, for the planted control)
+  -import b835_gate as GT      # noqa: E402  (ORDER, EDITIONS, EARLIER, TITLES: the six papers and their editions)
+  +import b836_worklist as K   # noqa: E402
+  +import b836_keys as KT      # noqa: E402  (its identifiers alone, for the planted control)
+  +import b836_gate as GT      # noqa: E402  (ORDER, EDITIONS, EARLIER, TITLES: the six papers and their editions)
+  @@ -41,1 +41,1 @@
+  -ACT = 'b835'
+  +ACT = 'b836'
+  @@ -44,2 +44,2 @@
+  -CEILING_END = '2026-12-19T02:20:24Z'    # ### 3.00 h by (3)(a), the root's wait apart (data/b835_price.txt)
+  -LAST_GATE_BY, CLOSE_BY = '2026-12-19T01:20:24Z', '2026-12-19T01:49:48Z'   # ### data/b835_price.txt: hours 2.00 and 2.49, the root's wait apart
+  +CEILING_END = '2026-12-19T02:20:24Z'    # ### 3.00 h by (3)(a), the root's wait apart (data/b836_price.txt)
+  +LAST_GATE_BY, CLOSE_BY = '2026-12-19T01:20:24Z', '2026-12-19T01:49:48Z'   # ### data/b836_price.txt: hours 2.00 and 2.49, the root's wait apart
+  @@ -49,4 +49,4 @@
+  -SCANS = 'b835_close_scans'
+  -CLOSING = 'b835_closing.txt'
+  -HOOK_BANK = 'data/b835_hook_refusals.txt'
+  -GATED_AT = 'a1c07ba7'   # ### the gated repository's main at the act's start (b834's last entry; (R445)'s scope read)
+  +SCANS = 'b836_close_scans'
+  +CLOSING = 'b836_closing.txt'
+  +HOOK_BANK = 'data/b836_hook_refusals.txt'
+  +GATED_AT = 'a1c07ba7'   # ### the gated repository's main at the act's start (b834's last entry; (R446)'s scope read)
+  @@ -59,3 +59,3 @@
+  -RELAY_CAP = 'b835_relay_push-b835-preroot_push_out.txt'
+  -PP_CAP = 'b835_PLACE-papers_push-b835-preroot_push_out.txt'
+  -SAFE_CAP = 'b835_Leveled-Foundations-Safe_push-b835-safe_push_out.txt'
+  +RELAY_CAP = 'b836_relay_push-b836-preroot_push_out.txt'
+  +PP_CAP = 'b836_PLACE-papers_push-b836-preroot_push_out.txt'
+  +SAFE_CAP = 'b836_Leveled-Foundations-Safe_push-b836-safe_push_out.txt'
+  @@ -74,1 +74,1 @@
+  -        L = io.open(os.path.join(D, 'b835_gate_read_%s.txt' % k), encoding='utf-8').read().split('\n')
+  +        L = io.open(os.path.join(D, 'b836_gate_read_%s.txt' % k), encoding='utf-8').read().split('\n')
+  @@ -85,1 +85,1 @@
+  -            out.append('%s (data/b835_gate_read_%s.txt :%d) %s' % (k, k, i + 1, l[5:].strip()[:260]))
+  +            out.append('%s (data/b836_gate_read_%s.txt :%d) %s' % (k, k, i + 1, l[5:].strip()[:260]))
+  @@ -103,1 +103,1 @@
+  -    'To the navigator`s seat: each item of this act`s gates: NONE ; each DIFFERS of (5)(d): NONE, 7 readings VACUOUS (data/b835_sentences.txt) ; each row (5) names: NONE ; each line of (7) read as an item: NONE, 3 printed beside the items (data/b835_search.txt) ; each hit of the reader`s scan: NONE ; the places printed beside the gates` items, below ((12)).',
+  +    'To the navigator`s seat: each item of this act`s gates: NONE ; each DIFFERS of (5)(d): NONE, 7 readings VACUOUS (data/b836_sentences.txt) ; each row (5) names: NONE ; each line of (7) read as an item: NONE, 3 printed beside the items (data/b836_search.txt) ; each hit of the reader`s scan: NONE ; the places printed beside the gates` items, below ((12)).',
+  @@ -147,1 +147,1 @@
+  -    L = ['%s -- (R445)(2): THE FERRY SCAN AND THE IDENTIFIER SCAN OVER EVERY BANK THE ACT WRITES (%s; tools/b835_close.py scans)' % (ACT, C.utc()), '',
+  +    L = ['%s -- (R446)(2): THE FERRY SCAN AND THE IDENTIFIER SCAN OVER EVERY BANK THE ACT WRITES (%s; tools/b836_close.py scans)' % (ACT, C.utc()), '',
+  @@ -215,1 +215,1 @@
+  -        L = lines_of('b835_gate_read_%s.txt' % k)
+  +        L = lines_of('b836_gate_read_%s.txt' % k)
+  @@ -223,1 +223,1 @@
+  -    """{key: the stamp of the gate's check} from the first line of data/b835_gate_<key>.txt"""
+  +    """{key: the stamp of the gate's check} from the first line of data/b836_gate_<key>.txt"""
+  @@ -226,1 +226,1 @@
+  -        L = lines_of('b835_gate_%s.txt' % k)
+  +        L = lines_of('b836_gate_%s.txt' % k)
+  @@ -234,1 +234,1 @@
+  -    (b)) is read as entered where its commit in data/b835_safe.json is the main the gated push capture read back once (its DONE block)."""
+  +    (b)) is read as entered where its commit in data/b836_safe.json is the main the gated push capture read back once (its DONE block)."""
+  @@ -236,1 +236,1 @@
+  -    for l in lines_of('b835_safe.txt'):
+  +    for l in lines_of('b836_safe.txt'):
+  @@ -240,1 +240,1 @@
+  -    sj = json.load(io.open(os.path.join(D, 'b835_safe.json'), encoding='utf-8'))
+  +    sj = json.load(io.open(os.path.join(D, 'b836_safe.json'), encoding='utf-8'))
+  @@ -246,1 +246,1 @@
+  -        elif k not in out and sha_ and any(re.search(r'\b%s\.\.[0-9a-f]{7}\s+push-b835-safe -> main' % sha_[:7], blk)
+  +        elif k not in out and sha_ and any(re.search(r'\b%s\.\.[0-9a-f]{7}\s+push-b836-safe -> main' % sha_[:7], blk)
+  @@ -248,1 +248,1 @@
+  -            # ### b835's mend: its own read-back met an empty remote; a DONE push moved the gated main from its commit (EPS, defect (e))
+  +            # ### b836's mend: its own read-back met an empty remote; a DONE push moved the gated main from its commit (EPS, defect (e))
+  @@ -297,1 +297,1 @@
+  -    """the author's typed answer after the root's call was declined (data/b835_author_answers.txt, by `record answers`): (answer, its
+  +    """the author's typed answer after the root's call was declined (data/b836_author_answers.txt, by `record answers`): (answer, its
+  @@ -299,1 +299,1 @@
+  -    L = lines_of('b835_author_answers.txt')
+  +    L = lines_of('b836_author_answers.txt')
+  @@ -328,4 +328,4 @@
+  -    rh = C.foot('b835_remote_heads.txt')
+  -    ev = tagged(('b835_events.txt',), r'^    \((\d+)\) ')
+  -    df = tagged(('b835_defects.txt',), r'^    \(([a-z]+)\) ')
+  -    steps = C.jl('b835_steps.json')['rows']
+  +    rh = C.foot('b836_remote_heads.txt')
+  +    ev = tagged(('b836_events.txt',), r'^    \((\d+)\) ')
+  +    df = tagged(('b836_defects.txt',), r'^    \(([a-z]+)\) ')
+  +    steps = C.jl('b836_steps.json')['rows']
+  @@ -349,1 +349,1 @@
+  -    added = C.gout(RELAY, 'log', '--format=%ct %h', '--', 'tools/b835_close.py').split(NL)
+  +    added = C.gout(RELAY, 'log', '--format=%ct %h', '--', 'tools/b836_close.py').split(NL)
+  @@ -354,1 +354,1 @@
+  -    ej = json.load(io.open(os.path.join(D, 'b835_editions.json'), encoding='utf-8'))
+  +    ej = json.load(io.open(os.path.join(D, 'b836_editions.json'), encoding='utf-8'))
+  @@ -356,1 +356,1 @@
+  -    syn = [l for l in lines_of('b835_editions.txt') if l.strip().startswith('SYNTHETIC:')]
+  +    syn = [l for l in lines_of('b836_editions.txt') if l.strip().startswith('SYNTHETIC:')]
+  @@ -361,3 +361,3 @@
+  -    erj = json.load(io.open(os.path.join(D, 'b835_errata.json'), encoding='utf-8'))
+  -    llj = json.load(io.open(os.path.join(D, 'b835_ledgerlines.json'), encoding='utf-8'))
+  -    amend = json.load(io.open(os.path.join(D, 'b835_amendments.json'), encoding='utf-8'))
+  +    erj = json.load(io.open(os.path.join(D, 'b836_errata.json'), encoding='utf-8'))
+  +    llj = json.load(io.open(os.path.join(D, 'b836_ledgerlines.json'), encoding='utf-8'))
+  +    amend = json.load(io.open(os.path.join(D, 'b836_amendments.json'), encoding='utf-8'))
+  @@ -369,1 +369,1 @@
+  -    ed_foot = foot_with('b835_editions.txt', 'EDITIONS WRITTEN')
+  +    ed_foot = foot_with('b836_editions.txt', 'EDITIONS WRITTEN')
+  @@ -372,2 +372,2 @@
+  -    keys_foot = [l.strip() for l in lines_of('b835_editions.txt') if 'KEYS 23 IN 6 PAPERS' in l]
+  -    keys_foot = keys_foot[-1] if keys_foot else 'NO LINE WITH KEYS 23 IN data/b835_editions.txt'
+  +    keys_foot = [l.strip() for l in lines_of('b836_editions.txt') if 'KEYS 23 IN 6 PAPERS' in l]
+  +    keys_foot = keys_foot[-1] if keys_foot else 'NO LINE WITH KEYS 23 IN data/b836_editions.txt'
+  @@ -377,1 +377,1 @@
+  -    repin_foot = C.foot('b835_repin.txt')
+  +    repin_foot = C.foot('b836_repin.txt')
+  @@ -379,1 +379,1 @@
+  -    builder_foot = C.foot('b835_builder_check.txt')
+  +    builder_foot = C.foot('b836_builder_check.txt')
+  @@ -381,1 +381,1 @@
+  -    rs = foot_with('b835_reader_scan.txt', 'TABLE D HITS')
+  +    rs = foot_with('b836_reader_scan.txt', 'TABLE D HITS')
+  @@ -387,1 +387,1 @@
+  -    cells = foot_with('b835_sentences.txt', 'READINGS')
+  +    cells = foot_with('b836_sentences.txt', 'READINGS')
+  @@ -418,3 +418,3 @@
+  -         'data/b835_remote_heads.txt read in the post-push suite`s place ; no mirror built at this act'),
+  -        ('(R396)(2)(b)', 'THE LATER PUSHES', 'USED: push-b835-preroot in the relay and the papers, push-b835-safe in the gated clone (made by the entry tool), each moved forward, nothing deleted'),
+  -        ('(R396)(2)(c)', 'THE ARMS FOLLOW THE WORDS', 'USED at step zero: the worklist`s arms set to (R445)`s words, the W list banked from them ; amendment rows %d' % n_amend),
+  +         'data/b836_remote_heads.txt read in the post-push suite`s place ; no mirror built at this act'),
+  +        ('(R396)(2)(b)', 'THE LATER PUSHES', 'USED: push-b836-preroot in the relay and the papers, push-b836-safe in the gated clone (made by the entry tool), each moved forward, nothing deleted'),
+  +        ('(R396)(2)(c)', 'THE ARMS FOLLOW THE WORDS', 'USED at step zero: the worklist`s arms set to (R446)`s words, the W list banked from them ; amendment rows %d' % n_amend),
+  @@ -435,1 +435,1 @@
+  -        ('(R401)(2)(x)', 'A QUESTION THROUGH THE COMPOSER ALONE', 'USED: the root`s question alone (data/b835_put_1.json), composed, banked and put as banked ; no question of (6)(e)'),
+  +        ('(R401)(2)(x)', 'A QUESTION THROUGH THE COMPOSER ALONE', 'USED: the root`s question alone (data/b836_put_1.json), composed, banked and put as banked ; no question of (6)(e)'),
+  @@ -437,2 +437,2 @@
+  -            (re.search(r'CONTROLS (\d+ OF \d+)', C.foot('b835_ledgerlines.txt')) or re.search('(.*)', 'UNREAD')).group(1),
+  -            (re.search(r'CONTROLS (\d+ OF \d+)', C.foot('b835_errata.txt')) or re.search('(.*)', 'UNREAD')).group(1))),
+  +            (re.search(r'CONTROLS (\d+ OF \d+)', C.foot('b836_ledgerlines.txt')) or re.search('(.*)', 'UNREAD')).group(1),
+  +            (re.search(r'CONTROLS (\d+ OF \d+)', C.foot('b836_errata.txt')) or re.search('(.*)', 'UNREAD')).group(1))),
+  @@ -443,1 +443,1 @@
+  -        ('(R403)(2)(af)', 'EACH PART BANKED AND PUSHED BEFORE THE NEXT', 'USED: as (R445)(2)(er) below'),
+  +        ('(R403)(2)(af)', 'EACH PART BANKED AND PUSHED BEFORE THE NEXT', 'USED: as (R446)(2)(er) below'),
+  @@ -447,1 +447,1 @@
+  -        ('(R445)(2)(eq)', 'THE TOOLS OF b834', 'USED: the keys, registry, builder (check mode), re-pin, plan (tables D and E), gate, reference, entry, ERRATA, ledger-line, remote-heads and close tools under this act`s name, '
+  +        ('(R446)(2)(eq)', 'THE TOOLS OF b834', 'USED: the keys, registry, builder (check mode), re-pin, plan (tables D and E), gate, reference, entry, ERRATA, ledger-line, remote-heads and close tools under this act`s name, '
+  @@ -451,1 +451,1 @@
+  -        ('(R445)(2)(er)', 'THE PARTS BY (2)(af)', 'USED: the editions at papers 8b81691f and 0d4f6794, pushed at %s ; the four checks banked and the relay pushed ; the search and each of the six gate reads '
+  +        ('(R446)(2)(er)', 'THE PARTS BY (2)(af)', 'USED: the editions at papers 8b81691f and 0d4f6794, pushed at %s ; the four checks banked and the relay pushed ; the search and each of the six gate reads '
+  @@ -454,1 +454,1 @@
+  -        ('(R445)(2)(es)', 'THE REPEATS RESTATED ; THE TURN NOT ENDED AT A RESTATEMENT ; THE ROOT BEFORE THE PAGE', 'USED in the restatement at step zero and after the summaries, each followed in the same turn by the next write ; '
+  +        ('(R446)(2)(es)', 'THE REPEATS RESTATED ; THE TURN NOT ENDED AT A RESTATEMENT ; THE ROOT BEFORE THE PAGE', 'USED in the restatement at step zero and after the summaries, each followed in the same turn by the next write ; '
+  @@ -458,3 +458,3 @@
+  -    G = ['%s -- THE CLOSING PAGE, A RECORD CLOSE ((R445)(2), (R390)(2)), THE ONE CLOSING PAGE OF THE ACT (%s ; tools/b835_close.py closing)' % (ACT, now), '',
+  -         '### The ruling (R445), delivered as three files: the ruling with its ferry and its texts, 48,431 bytes, sha256 3a67225fe6d7dac1 (data/b835_ferry.txt ; its texts '
+  -         'data/b835_texts.txt) ; the keys dated 2026-12-18, the act`s date, 19,304 bytes, fe5809e0b153fe58 (data/b835_keys.txt) ; the dating of 2026-12-19 (5073a9d9d22af794) not banked.',
+  +    G = ['%s -- THE CLOSING PAGE, A RECORD CLOSE ((R446)(2), (R390)(2)), THE ONE CLOSING PAGE OF THE ACT (%s ; tools/b836_close.py closing)' % (ACT, now), '',
+  +         '### The ruling (R446), delivered as three files: the ruling with its ferry and its texts, 48,431 bytes, sha256 3a67225fe6d7dac1 (data/b836_ferry.txt ; its texts '
+  +         'data/b836_texts.txt) ; the keys dated 2026-12-18, the act`s date, 19,304 bytes, fe5809e0b153fe58 (data/b836_keys.txt) ; the dating of 2026-12-19 (5073a9d9d22af794) not banked.',
+  @@ -474,1 +474,1 @@
+  -         '## (1) b834 AT ITS WEIGHT AND THE CORRIGENDUM (data/b835_corrigendum.txt)', '  ' + C.foot('b835_corrigendum.txt'),
+  +         '## (1) b834 AT ITS WEIGHT AND THE CORRIGENDUM (data/b836_corrigendum.txt)', '  ' + C.foot('b836_corrigendum.txt'),
+  @@ -485,1 +485,1 @@
+  -          '  THE REGISTRY ROWS of (9)(c): ' + C.foot('b835_registry.txt') + ' (papers 0d4f6794, pushed and read back at 23:47:37Z)',
+  +          '  THE REGISTRY ROWS of (9)(c): ' + C.foot('b836_registry.txt') + ' (papers 0d4f6794, pushed and read back at 23:47:37Z)',
+  @@ -489,2 +489,2 @@
+  -          '  EACH SENTENCE AND CELL THE 16 KEYS OF GROUP W WROTE SET BESIDE ITS ROW, (5)(d), three parts for a body sentence and (i) and (ii) for a cell, part (ii) at every key (data/b835_sentences.txt): ' + cells,
+  -          '  THE GATES, EACH WITH ITS ITEMS (data/b835_gate_read_<key>.txt, the line THE ITEMS):']
+  +          '  EACH SENTENCE AND CELL THE 16 KEYS OF GROUP W WROTE SET BESIDE ITS ROW, (5)(d), three parts for a body sentence and (i) and (ii) for a cell, part (ii) at every key (data/b836_sentences.txt): ' + cells,
+  +          '  THE GATES, EACH WITH ITS ITEMS (data/b836_gate_read_<key>.txt, the line THE ITEMS):']
+  @@ -494,1 +494,1 @@
+  -                                                                         'UNREAD' if n is None else n, (' (data/b835_gate_read_%s.txt :%d)' % (k, ln)) if ln else ''))
+  +                                                                         'UNREAD' if n is None else n, (' (data/b836_gate_read_%s.txt :%d)' % (k, ln)) if ln else ''))
+  @@ -497,2 +497,2 @@
+  -    G += ['  THE SEARCH OF (7), its lines and its items a paper at a time (data/b835_search.txt): ' + C.foot('b835_search.txt'),
+  -          '  THE REFERENCE COMPARE beside the gates (data/b835_refcompare.txt): ' + C.foot('b835_refcompare.txt')]
+  +    G += ['  THE SEARCH OF (7), its lines and its items a paper at a time (data/b836_search.txt): ' + C.foot('b836_search.txt'),
+  +          '  THE REFERENCE COMPARE beside the gates (data/b836_refcompare.txt): ' + C.foot('b836_refcompare.txt')]
+  @@ -509,2 +509,2 @@
+  -          '  THE LEDGER LINE [L1]: ENTERED at OPEN_TRAILS %s, papers 5e3ff845 -- %s' % (', '.join(':%s' % r['ot_line'] for r in llj['rows']), C.foot('b835_ledgerlines.txt')),
+  -          '  THE DATED LINES OF ERRATA ((9)(b)), %d, papers ee72220e -- %s' % (len(dated), C.foot('b835_errata.txt')),
+  +          '  THE LEDGER LINE [L1]: ENTERED at OPEN_TRAILS %s, papers 5e3ff845 -- %s' % (', '.join(':%s' % r['ot_line'] for r in llj['rows']), C.foot('b836_ledgerlines.txt')),
+  +          '  THE DATED LINES OF ERRATA ((9)(b)), %d, papers ee72220e -- %s' % (len(dated), C.foot('b836_errata.txt')),
+  @@ -514,1 +514,1 @@
+  -          '  THE ENTRIES OF [W]: the twelve delivered ([W1], [W2], [W3], [W4], [W11], [W8], [W9], [W10], [W12], [W13], [W5], [W6]) BANKED at data/b835_author_words.txt :3 to :14 by tools/standing/append.py at 23:18:59Z, before any clause '
+  +          '  THE ENTRIES OF [W]: the twelve delivered ([W1], [W2], [W3], [W4], [W11], [W8], [W9], [W10], [W12], [W13], [W5], [W6]) BANKED at data/b836_author_words.txt :3 to :14 by tools/standing/append.py at 23:18:59Z, before any clause '
+  @@ -516,1 +516,1 @@
+  -          '  THE LIST OF (3)(d): data/b835_writes_after_lock.txt, banked at step zero ; at a record close it runs from the root commit',
+  +          '  THE LIST OF (3)(d): data/b836_writes_after_lock.txt, banked at step zero ; at a record close it runs from the root commit',
+  @@ -532,1 +532,1 @@
+  -          '  events %d (data/b835_events.txt) ; defects %d (data/b835_defects.txt), lettered %s ; each defect`s event in the events bank beside the step it met' % (
+  +          '  events %d (data/b836_events.txt) ; defects %d (data/b836_defects.txt), lettered %s ; each defect`s event in the events bank beside the step it met' % (
+  @@ -534,1 +534,1 @@
+  -          '  the misses: data/b835_misses.txt, none found at step zero, none after', '',
+  +          '  the misses: data/b836_misses.txt, none found at step zero, none after', '',
+  @@ -536,1 +536,1 @@
+  -          '  (N1) %s -- %d of 6 compositions equal to part 2`s digests, keys returned %d (data/b835_editions.txt)' % (
+  +          '  (N1) %s -- %d of 6 compositions equal to part 2`s digests, keys returned %d (data/b836_editions.txt)' % (
+  @@ -545,1 +545,1 @@
+  -          '  (N5) %s -- the search of (7): %s' % ('HOLDS' if '(N5) HOLDS' in C.foot('b835_search.txt') else 'DOES NOT HOLD', C.foot('b835_search.txt')),
+  +          '  (N5) %s -- the search of (7): %s' % ('HOLDS' if '(N5) HOLDS' in C.foot('b836_search.txt') else 'DOES NOT HOLD', C.foot('b836_search.txt')),
+  @@ -549,1 +549,1 @@
+  -               'DOES NOT HOLD IN ITS LAST PART: data/b835_hook_refusals.txt holds the profile`s folder in two refused commands, a folder of the host (defect (i)) ; its other parts hold'
+  +               'DOES NOT HOLD IN ITS LAST PART: data/b836_hook_refusals.txt holds the profile`s folder in two refused commands, a folder of the host (defect (i)) ; its other parts hold'
+  @@ -554,1 +554,1 @@
+  -    G += ['  the items, each by its line: %s' % (' ; '.join('%s, data/b835_gate_read_%s.txt :%d' % (TITLES[k], k, gi[k][1]) for k in with_items) or 'NONE')]
+  +    G += ['  the items, each by its line: %s' % (' ; '.join('%s, data/b836_gate_read_%s.txt :%d' % (TITLES[k], k, gi[k][1]) for k in with_items) or 'NONE')]
+  @@ -563,1 +563,1 @@
+  -          '### ### **b835 CLOSED AS A RECORD CLOSE: EDITIONS %d OF 6 BY 23 KEYS, AT PART 2`S DIGESTS ; RE-PIN SAME AT EVERY ROW ; CHECK (5)(b) REFUSED 0 ; '
+  +          '### ### **b836 CLOSED AS A RECORD CLOSE: EDITIONS %d OF 6 BY 23 KEYS, AT PART 2`S DIGESTS ; RE-PIN SAME AT EVERY ROW ; CHECK (5)(b) REFUSED 0 ; '
+
+### ### **CARRIED tools/b836_close.py ; LINES 590 ; CHANGED 85 ; SHIFTED 6 (WRITTEN BY --shifted) ; CITES OF AN ABSENT BANK 0**
