@@ -5,9 +5,10 @@ ENTRY'S REBUILD THE ONE (6)(g) NAMES; COMMITTED, PUSHED BY THE GATED PUSH AND RE
 
 b836's own: carried from tools/b834_safe.py by tools/standing/carry.py (data/b836_carry_safe.txt; b834 -> b836, R444 -> R446; the carried
 words below are b834's and earlier acts' with the act names shifted by the substitution, and stand as history) and set by hand for the
-six keys of tools/b836_gate.py: WORDS holds OPP, EPS, INV, WSC, ALP and APTS under (6)(d), each gate read printing no item (relay
+twenty keys of tools/b836_gate.py by scratch mk_safe836.py: WORDS holds the twenty under (6)(d), each gate read printing no item (relay
 data/b836_gate_read_<KEY>.txt, "## THE ITEMS: 0"); no question of (6)(e) put; (6)(e) kept for its controls. The controls that read one paper
-set to The Alpoge Archive v1.11 (102047 bytes, 8e2926f45c2aa88a); the counts of (19) set to six. No placing.
+set to The Alpoge Archive v1.12 (101966 bytes, c9151278d01bce85); the counts of (19) to (21) set to twenty. No placing. (b835`s words, as carried: set for
+the six keys OPP, EPS, INV, WSC, ALP and APTS, the controls at The Alpoge Archive v1.11 (102047 bytes, 8e2926f45c2aa88a).)
 
 b834's words, as carried: set by hand for the seven keys of b834's gate: WORDS held PATHS, WSC and APTS under (6)(d) and OPP, EPS, INV and
 ALP under (6)(e) on the answer of 19:51:07Z ("Enter each, items carried (Recommended)"); the title check of (23) reads a title in any case
@@ -92,21 +93,49 @@ C6C = "An edition whose gate prints no item enters on this ruling's delivery"   
 # ### the key's word: (the words bank, the bank that carries it -- the composer's question --, the needle, the clause). The key enters only where
 # ### its needle stands once in its words bank and the carrying bank stands.
 WORDS = {
-    # ### b836, (R446)(6)(d): the six, each gate read printing no item, on the ruling's delivery: the needle the clause's own sentence,
-    # ### standing once in the ferry; the carrier the seat's own gate read, holding its line "## THE ITEMS: 0" once (relay
-    # ### data/b836_gate_read_OPP.txt :35, _EPS :38, _INV :38, _WSC :38, _ALP :39, _APTS :39). No question of (6)(e) put.
-    'OPP': (FERRY, 'data/b836_gate_read_OPP.txt', C6C, '(6)(d)',
-        '## THE ITEMS: 0 -- the gate of the criterion paper v3.12 prints no item; by (6)(d) it enters without a question.'),
-    'EPS': (FERRY, 'data/b836_gate_read_EPS.txt', C6C, '(6)(d)',
-        '## THE ITEMS: 0 -- the gate of the Control v1.16 prints no item; by (6)(d) it enters without a question.'),
-    'INV': (FERRY, 'data/b836_gate_read_INV.txt', C6C, '(6)(d)',
-        '## THE ITEMS: 0 -- the gate of Invariance Barriers v2.13 prints no item; by (6)(d) it enters without a question.'),
-    'WSC': (FERRY, 'data/b836_gate_read_WSC.txt', C6C, '(6)(d)',
-        '## THE ITEMS: 0 -- the gate of Which Structure v3.1.15 prints no item; by (6)(d) it enters without a question.'),
-    'ALP': (FERRY, 'data/b836_gate_read_ALP.txt', C6C, '(6)(d)',
-        '## THE ITEMS: 0 -- the gate of Alpöge archive v1.11 prints no item; by (6)(d) it enters without a question.'),
+    # ### b836, (R446)(6)(d): the twenty, each gate read printing no item, on the ruling`s delivery: the needle the clause`s own sentence,
+    # ### standing once in the ferry; the carrier the seat`s own gate read, holding its line "## THE ITEMS: 0" once (relay
+    # ### data/b836_gate_read_<KEY>.txt, committed and pushed at gates 1 to 20 of component 2). No question of (6)(e) put.
     'APTS': (FERRY, 'data/b836_gate_read_APTS.txt', C6C, '(6)(d)',
-        '## THE ITEMS: 0 -- the gate of A Place to Stand v7.21 prints no item; by (6)(d) it enters without a question.'),
+        '## THE ITEMS: 0 -- the gate of A Place to Stand v7.22 prints no item; by (6)(d) it enters without a question.'),
+    'BAL': (FERRY, 'data/b836_gate_read_BAL.txt', C6C, '(6)(d)',
+        '## THE ITEMS: 0 -- the gate of Balance and Positivity v1.0.12 prints no item; by (6)(d) it enters without a question.'),
+    'ARITY': (FERRY, 'data/b836_gate_read_ARITY.txt', C6C, '(6)(d)',
+        '## THE ITEMS: 0 -- the gate of Index Arity at the Critical Line v1.11 prints no item; by (6)(d) it enters without a question.'),
+    'INV': (FERRY, 'data/b836_gate_read_INV.txt', C6C, '(6)(d)',
+        '## THE ITEMS: 0 -- the gate of Invariance Barriers v2.14 prints no item; by (6)(d) it enters without a question.'),
+    'PATHS': (FERRY, 'data/b836_gate_read_PATHS.txt', C6C, '(6)(d)',
+        '## THE ITEMS: 0 -- the gate of Paths to the Critical Line v1.20 prints no item; by (6)(d) it enters without a question.'),
+    'SIMP': (FERRY, 'data/b836_gate_read_SIMP.txt', C6C, '(6)(d)',
+        '## THE ITEMS: 0 -- the gate of Simplicity of Riemann Zeros v2.0.11 prints no item; by (6)(d) it enters without a question.'),
+    'SI': (FERRY, 'data/b836_gate_read_SI.txt', C6C, '(6)(d)',
+        '## THE ITEMS: 0 -- the gate of Spectral Inertness v3.7 prints no item; by (6)(d) it enters without a question.'),
+    'ALP': (FERRY, 'data/b836_gate_read_ALP.txt', C6C, '(6)(d)',
+        '## THE ITEMS: 0 -- the gate of the Alpöge archive v1.12 prints no item; by (6)(d) it enters without a question.'),
+    'EPS': (FERRY, 'data/b836_gate_read_EPS.txt', C6C, '(6)(d)',
+        '## THE ITEMS: 0 -- the gate of The Control at Discriminant −23 v1.17 prints no item; by (6)(d) it enters without a question.'),
+    'EXCL': (FERRY, 'data/b836_gate_read_EXCL.txt', C6C, '(6)(d)',
+        '## THE ITEMS: 0 -- the gate of The Exclusion Argument v1.7 prints no item; by (6)(d) it enters without a question.'),
+    'PAIR': (FERRY, 'data/b836_gate_read_PAIR.txt', C6C, '(6)(d)',
+        '## THE ITEMS: 0 -- the gate of The Pair {2, 3} v1.8 prints no item; by (6)(d) it enters without a question.'),
+    'US': (FERRY, 'data/b836_gate_read_US.txt', C6C, '(6)(d)',
+        '## THE ITEMS: 0 -- the gate of The Unconditional Surround v1.12 prints no item; by (6)(d) it enters without a question.'),
+    'OPP': (FERRY, 'data/b836_gate_read_OPP.txt', C6C, '(6)(d)',
+        '## THE ITEMS: 0 -- the gate of the criterion paper v3.13 prints no item; by (6)(d) it enters without a question.'),
+    'WSC': (FERRY, 'data/b836_gate_read_WSC.txt', C6C, '(6)(d)',
+        '## THE ITEMS: 0 -- the gate of Which Structure Confines the Zeros? v3.1.16 prints no item; by (6)(d) it enters without a question.'),
+    'EXH': (FERRY, 'data/b836_gate_read_EXH.txt', C6C, '(6)(d)',
+        '## THE ITEMS: 0 -- the gate of Exhaustive Enumeration v3.8 prints no item; by (6)(d) it enters without a question.'),
+    'SIL': (FERRY, 'data/b836_gate_read_SIL.txt', C6C, '(6)(d)',
+        '## THE ITEMS: 0 -- the gate of The Silence of Foundations v3.7 prints no item; by (6)(d) it enters without a question.'),
+    'SEVEN': (FERRY, 'data/b836_gate_read_SEVEN.txt', C6C, '(6)(d)',
+        '## THE ITEMS: 0 -- the gate of The Instructions in the Specification of ξ(s) v5.8 prints no item; by (6)(d) it enters without a question.'),
+    'LEVEL': (FERRY, 'data/b836_gate_read_LEVEL.txt', C6C, '(6)(d)',
+        '## THE ITEMS: 0 -- the gate of The Level Curves v1.0.7 prints no item; by (6)(d) it enters without a question.'),
+    'RES': (FERRY, 'data/b836_gate_read_RES.txt', C6C, '(6)(d)',
+        '## THE ITEMS: 0 -- the gate of The Residue of the Riemann Hypothesis v2.15 prints no item; by (6)(d) it enters without a question.'),
+    'THIRD': (FERRY, 'data/b836_gate_read_THIRD.txt', C6C, '(6)(d)',
+        '## THE ITEMS: 0 -- the gate of The Third Identity Element v4.8 prints no item; by (6)(d) it enters without a question.'),
 }
 
 # ### a word typed by the author in place of a menu's answer: none at this act yet; '_T' is the planted control's alone (selftest (24))
@@ -633,8 +662,8 @@ def selftest(*a):
     path, n, s16 = gate_edition('ALP')
     ed = edition('ALP')[1]
     case('(6) ALP`s edition read from its gate bank`s line 2, at the papers` HEAD, equal to its working file, its size and digest the gate`s '
-         'and the editions bank`s (102047 bytes, 8e2926f45c2aa88a; b836: relay data/b836_gate_ALP.txt :3)', lambda: path == EDITIONS['ALP'] and len(ed) == n == 102047
-         and sha(ed).startswith(s16) and s16 == '8e2926f45c2aa88a')
+         'and the editions bank`s (101966 bytes, c9151278d01bce85; b836: relay data/b836_gate_ALP.txt :3)', lambda: path == EDITIONS['ALP'] and len(ed) == n == 101966
+         and sha(ed).startswith(s16) and s16 == 'c9151278d01bce85')
     case('(7) PLANTED: the edition with one byte changed refused, by its digest', lambda: not check_edition(ed[:-1] + b'X', ed[:-1] + b'X', n, s16))
     case('(8) PLANTED: a working file unlike its blob refused', lambda: not check_edition(ed, ed + b'\n', n, s16))
     case('(9) the identifier scan reads a planted needle and the edition clean', lambda: not BG.ids_hit(ed.decode('utf-8'))
@@ -691,13 +720,13 @@ def selftest(*a):
          and restore_set_ok(['?? N.md', ' D E.md', ' M ' + M0], 'N.md', 'E.md') and restore_set_ok(['?? N.md', ' D E.md'], 'N.md', 'E.md')
          and not restore_set_ok(['A  N.md', ' D E.md', ' M ' + M0], 'N.md', 'E.md') and not restore_set_ok(['?? N.md', ' D E.md', ' M Z.md'], 'N.md', 'E.md')
          and not restore_set_ok(['?? N.md', ' M ' + M0], 'N.md', 'E.md'))
-    case('(19) the six keys are the gate tool`s, in (6)`s order, with its titles, papers and earlier editions; no new entry, each key`s '
+    case('(19) the twenty keys are the gate tool`s, in (6)`s order, with its titles, papers and earlier editions; no new entry, each key`s '
          'earlier edition a paper`s name and no two the same',
-         lambda: ORDER == GT.ORDER and len(ORDER) == 6 and TITLES == GT.TITLES
+         lambda: ORDER == GT.ORDER and len(ORDER) == 20 and TITLES == GT.TITLES
          and EDITIONS == GT.EDITIONS and EARLIER == GT.EARLIER and set(EARLIER) == set(ORDER) and COMPANIONS == ()
-         and all(EARLIER[k].endswith('.md') and EARLIER[k] not in NOT_PAPERS for k in EARLIER) and len(set(EARLIER.values())) == 6)
+         and all(EARLIER[k].endswith('.md') and EARLIER[k] not in NOT_PAPERS for k in EARLIER) and len(set(EARLIER.values())) == 20)
     case('(20) (S)(4) PLANTED, the addition b782 made, kept as a control: the changed set the new file and the maps moved, no removal; a set with '
-         'a removal refused; one paper more than the parent`s; each of the six editions read with its earlier edition, none with none',
+         'a removal refused; one paper more than the parent`s; each of the twenty editions read with its earlier edition, none with none',
          lambda: changed_want('N.md', None) == sorted(['N.md'] + list(MAPS)) and changed_ok(['N.md', M0, M1], 'N.md', None)
          and not changed_ok(['N.md', 'E.md', M0], 'N.md', None) and papers_want(['GATE.md', 'P.md', 'Q.md'] + list(MAPS), None) == 3
          and all(earlier_state(k)[0] == EARLIER.get(k) for k in ORDER) and [k for k in ORDER if earlier_state(k)[0] is None] == [])
@@ -710,7 +739,7 @@ def selftest(*a):
         M = list(SL)
         M[n - 1] = M[n - 1] + ' ' + s
         return NL.join(M)
-    case('(21) each of the six papers at the papers` HEAD read, none empty; the screen passing each, none carrying an identifier kind; no '
+    case('(21) each of the twenty papers at the papers` HEAD read, none empty; the screen passing each, none carrying an identifier kind; no '
          'placing at this act (placed now: %s)' % (', '.join(sorted(PLACED)) or 'none'),
          lambda: all(b for b in blobs6) and all(ids_screen(k, b.decode('utf-8')) == [] for k, b in zip(ORDER, blobs6))
          and all(BG.ids_hit(b.decode('utf-8')) == [] for k, b in zip(ORDER, blobs6)) and PLACED == {})
