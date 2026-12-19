@@ -754,7 +754,9 @@ def selftest(*a):
         q = json.load(io.open(cp, encoding='utf-8'))['questions']
 
         def plain(s):   # ### the composer's questions write the minus sign and ξ in ASCII; b837: and ö, and a title in its own case
-            return s.replace('−', '-').replace('ξ', 'xi').replace('ö', 'o').lower()
+            # ### b837 (defects (o)): the question of (6)(e) named The Exclusion Argument "for Xi, Step by Step", its title's "(s)" left out;
+            # ### "ξ(s)" read as "xi" on both sides, the thirty characters of the title still wanted in the question
+            return s.replace('−', '-').replace('ξ(s)', 'xi').replace('ξ', 'xi').replace('ö', 'o').lower().replace('xi(s)', 'xi')
         return len([x for x in q if WORDS[k][2].split('"="')[0] in x['question']
                     and plain(TITLES[k].split(':')[0][:30]) in plain(x['question'])]) == 1
     case('(23) each key in WORDS carried: a (6)(d) key by the line THE ITEMS: 0 once in the bank beside its gate read; a (6)(e) key by its composer question: one question of its bank, holding the needle`s question and the paper`s title; no needle '
