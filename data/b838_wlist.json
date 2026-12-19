@@ -1,0 +1,81 @@
+{
+ "act": "b838",
+ "at": "2026-12-19T23:31:44Z",
+ "source": "kinds",
+ "patterns": [
+  "relay/data/b838_*",
+  "relay/tools/b838_*",
+  "relay/tools/acts/b838.py",
+  "relay/tools/standing/*",
+  "relay/data/act_current.json",
+  "relay/data/act_roots.txt",
+  "relay/data/b675_corrigenda.txt",
+  "relay/data/b839_rules.txt",
+  "relay/tools/mirror_prevbuild.json",
+  "relay/data/b837_*_push_out.txt",
+  "PLACE-papers/FINDINGS.md",
+  "PLACE-papers/OPEN_TRAILS.md",
+  "relay/data/b838_author_answers.txt",
+  "relay/data/b838_author_answers.json",
+  "relay/data/b838_answer_check.txt",
+  "relay/data/b838_author_words.txt",
+  "relay/data/b838_author_words_preseal.txt",
+  "relay/data/b838_address_scan_postlock.txt",
+  "relay/data/b838_address_scan_commits.txt",
+  "relay/data/b838_events_postseal.txt",
+  "relay/data/b837_relay_push-b837-preroot_push_out.txt",
+  "relay/data/b837_address_scan_commits.txt",
+  "relay/data/b839_address_scan_commits.txt",
+  "zeta23 clone/.lake"
+ ],
+ "sources": {
+  "data/b838_ferry.txt": "dcbdeac491480037e4bafcaef0ce2824865821ee8b043a273ee7ba68c556e21c",
+  "data/b838_amendments.json": "ABSENT",
+  "tools/b838_worklist.py#PP_EDITED": "023bf48109eeaf5f43c88c7c2a608a5bba4f4daee1e51941a3e875cf7dc963e4",
+  "data/b838_face.txt": "ABSENT",
+  "tools/b838_face_blocks.txt": "ABSENT",
+  "tools/b838_worklist.py#W_WORDS": "5899b8eb1b34b930977433497068b3d01c18eba9699bb8cf574e5ebda2955246"
+ },
+ "word_rows": [
+  {
+   "pattern": "relay/data/b837_relay_push-b837-preroot_push_out.txt",
+   "clause": "(R448)(1): b837`s relay push capture, its pushes at its close and of 23:25Z (the push of its leftovers at b838`s step zero), riding with the opening row"
+  },
+  {
+   "pattern": "relay/data/b837_address_scan_commits.txt",
+   "clause": "(R448)(1): b837`s per-commit scan bank, its later appends riding with the opening row"
+  },
+  {
+   "pattern": "relay/data/b838_address_scan_commits.txt",
+   "clause": "(R448)(1): data/b838_address_scan_commits.txt, begun by b837`s closing route and by the commits of b837`s leftovers, appended by this act`s commits"
+  },
+  {
+   "pattern": "relay/data/b839_address_scan_commits.txt",
+   "clause": "(R448)(2): the next act`s address-scan bank, begun by this act`s closing route (the one-call tool`s scan after the closing commit, b764 [K19])"
+  },
+  {
+   "pattern": "relay/tools/acts/b838.py",
+   "clause": "(R448)(2): tools/acts/b838.py, the act`s module, written from (R448)`s block by tools/standing/actfile.py new, G-ACTROOT-BANKED`s list naming this act`s own banks and no bank not yet written"
+  },
+  {
+   "pattern": "relay/data/act_current.json",
+   "clause": "(R448)(3): data/act_current.json, from which the standing tools read the act"
+  },
+  {
+   "pattern": "relay/data/b675_corrigenda.txt",
+   "clause": "(R448)(1): the corrigenda bank, one row for b837 appended (shared, additive)"
+  },
+  {
+   "pattern": "zeta23 clone/.lake",
+   "clause": "(R448)(4), (5): the build products of the outside project`s modules (the closure of its main theorem), in that project`s own clone, kept on D: outside every repository by OPEN_TRAILS :13095, one module a call, detached, alone on the host; nothing of the clone`s tracked files written; nothing fetched"
+  },
+  {
+   "pattern": "PLACE-papers/OPEN_TRAILS.md",
+   "clause": "(R448)(9): the ledger line [L1], appended to the order W-ORD-ZETA23-SERIAL-BUILD in the sentence of (7) for the outcome the build`s bank shows; appended, no dated line rewritten"
+  },
+  {
+   "pattern": "PLACE-papers/FINDINGS.md",
+   "clause": "(R448)(2): the record close`s lines, appended where written, no dated line rewritten"
+  }
+ ]
+}
