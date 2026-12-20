@@ -74,3 +74,16 @@ EVENT | 2026-12-20T01:05:55Z | THE SEAT: THE LINE OF (5)(c) PRINTED TO THE AUTHO
 EVENT | 2026-12-20T01:06:00Z | THE WAIT FOR 5,000 MB FREE ; module Zeta23.Poisson ; free_mb 5919 ; at_once False
 EVENT | 2026-12-20T01:06:00Z | THE WAIT ENDED ; module Zeta23.Poisson ; free_mb 5919 ; seconds 0
 ### AT THE STOP OF Zeta23.Poisson AT 2,560 MB (2026-12-20T01:06:04Z): MODULES BUILT AT THIS ACT 13 OF 112 ; IN ALL 32 OF 131 SINCE b628 (19 AT b837) ; SECONDS OF CALLS 3463 ; THE LAST RECORD: EVENT | 2026-12-20T01:06:00Z | THE WAIT ENDED ; module Zeta23.Poisson ; free_mb 5919 ; seconds 0
+CALL | 2026-12-20T01:06:00Z | Zeta23.Poisson | 52 s | exit 0 | least free 2220 MB | floor 1024 MB | BUILT | LEAN_NUM_THREADS=1 | free at start 5917 MB
+EVENT | 2026-12-20T01:08:01Z | DRIVER START ; mode run ; modules 135 ; built 37 ; todo 98 ; free_mb 5911 ; lean_num_threads 1
+CALL | 2026-12-20T01:08:01Z | Zeta23.ExplicitFormula | 30 s | exit 0 | least free 3952 MB | floor 2560 MB | BUILT | LEAN_NUM_THREADS=1 | free at start 5912 MB
+CALL | 2026-12-20T01:08:31Z | Zeta23.ExplicitFormula.Bridge | 28 s | exit 0 | least free 4055 MB | floor 2560 MB | BUILT | LEAN_NUM_THREADS=1 | free at start 6028 MB
+CALL | 2026-12-20T01:08:59Z | Zeta23.FromPNTPlus.EulerMaclaurin | 58 s | exit 0 | least free 4505 MB | floor 2560 MB | BUILT | LEAN_NUM_THREADS=1 | free at start 6069 MB
+CALL | 2026-12-20T01:09:57Z | Zeta23.FromPNTPlus.Mertens | 28 s | exit 0 | least free 3859 MB | floor 2560 MB | BUILT | LEAN_NUM_THREADS=1 | free at start 5812 MB
+CALL | 2026-12-20T01:10:25Z | Zeta23.Chebyshev | 36 s | exit 0 | least free 3663 MB | floor 2560 MB | BUILT | LEAN_NUM_THREADS=1 | free at start 5844 MB
+CALL | 2026-12-20T01:11:01Z | Zeta23.Main | 44 s | exit 1 | least free 2354 MB | floor 2560 MB | STOPPED AT THE FLOOR | LEAN_NUM_THREADS=1 | free at start 5958 MB
+EVENT | 2026-12-20T01:11:46Z | LOWERED ATTEMPT OWED ; module Zeta23.Main
+EVENT | 2026-12-20T01:11:53Z | THE SEAT: THE LINE OF (5)(c) PRINTED TO THE AUTHOR, BY (5)(d) ; module Zeta23.Main ; line the module Zeta23.Main is next, at the lowered floor of 1,024 MB; programs the author can close on the host give it room; its call begins at the first reading of 5,000 MB free or more, read once a minute
+EVENT | 2026-12-20T01:11:57Z | THE WAIT FOR 5,000 MB FREE ; module Zeta23.Main ; free_mb 5860 ; at_once False
+EVENT | 2026-12-20T01:11:57Z | THE WAIT ENDED ; module Zeta23.Main ; free_mb 5860 ; seconds 0
+### AT THE STOP OF Zeta23.Main AT 2,560 MB (2026-12-20T01:12:02Z): MODULES BUILT AT THIS ACT 19 OF 112 ; IN ALL 38 OF 131 SINCE b628 (19 AT b837) ; SECONDS OF CALLS 3739 ; THE LAST RECORD: EVENT | 2026-12-20T01:11:57Z | THE WAIT ENDED ; module Zeta23.Main ; free_mb 5860 ; seconds 0
