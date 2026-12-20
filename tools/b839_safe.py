@@ -7,7 +7,8 @@ b839's own: carried from tools/b837_safe.py by tools/standing/carry.py (b837 -> 
 and earlier acts' with the act names shifted by the substitution, and stand as history) and set for the 14 keys of tools/b839_gate.py
 whose gate reads print no item, by scratch mk_safe839.py: WORDS holds the 14 under (6)(d) (relay data/b839_gate_read_<KEY>.txt, "## THE
 ITEMS: 0"); the 3 whose gate reads print an item (APTS, BAL, RES) wait on the one question of (6)(e). EW_HEAD set to the line b839`s gate writes,
-(R449)(2)(fc). The controls that read one paper set to The Alpoge Archive v1.14 (102256 bytes, 9b8e2c7e8c87bf76); the counts of (19) to (21) stand at
+(R449)(2)(fc). On the answer of (6)(e) (data/b839_put_2.json, answered 13:25:48Z, "Enter each, items carried (Recommended)") the three set
+under (6)(e) by the same scratch, a later commit. The controls that read one paper set to The Alpoge Archive v1.14 (102256 bytes, 9b8e2c7e8c87bf76); the counts of (19) to (21) stand at
 seventeen. No placing. (b837`s words, as carried: the twelve under (6)(d), the five on the answer, the controls at The Alpoge Archive v1.13
 (101949 bytes, 690022900c525998).)
 
@@ -126,6 +127,11 @@ WORDS = {
         '## THE ITEMS: 0 -- the gate of Weil Positivity Is Equivalent to the Riemann Hypothesis v3.15 prints no item; by (6)(d) it enters without a question.'),
     'WSC': (FERRY, 'data/b839_gate_read_WSC.txt', C6C, '(6)(d)',
         '## THE ITEMS: 0 -- the gate of Which Structure Confines the Zeros? v3.1.18 prints no item; by (6)(d) it enters without a question.'),
+    # ### b839, (R449)(6)(e): the 3 whose gate reads print an item, on the author`s answer to the one question (data/b839_put_2.json, put
+    # ### 09:45:38Z, answered 13:25:48Z, banked by fold.py record answers in data/b839_author_answers.txt, the needle once there)
+    'APTS': (ANSWERS, 'data/b839_put_2.json', 'Do the three enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
+    'BAL': (ANSWERS, 'data/b839_put_2.json', 'Do the three enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
+    'RES': (ANSWERS, 'data/b839_put_2.json', 'Do the three enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
 }
 
 # ### a word typed by the author in place of a menu's answer: none at this act yet; '_T' is the planted control's alone (selftest (24))
