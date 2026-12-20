@@ -157,7 +157,9 @@ def run(mode):
     case(BL[514].startswith('## §17') and not any(l.startswith('## §18') for l in BL), '§17 at :515 the last section')
     case(BL[528].startswith('*The further reads of works this file holds already') and all(FORM_RX.match(BL[i]) for i in (530, 531)),
          'the list of dated lines under its head at :529, its lines :531 and :532 in b839`s form')
-    case('b842' not in bs and '(R452)' not in bs, 'no line naming b842 or (R452) in the file')
+    case(not re.search(r'(?<![0-9a-f])b842(?![0-9a-f])|\(R452\)', bs), 'no line naming b842 or (R452) in the file (b842 bounded, a digest`s letters read apart)')
+    case(re.search(r'b842', '`03b842a2`') and not re.search(r'(?<![0-9a-f])b842(?![0-9a-f])', '`03b842a2`') and re.search(r'(?<![0-9a-f])b842(?![0-9a-f])', ', b842, '),
+         'PLANTED: the bounded match reads a digest holding b842 as no name, and the act`s name in a line as one')
     want = fileof(TL[AT_TEXTS - 1])
     got = find({want})
     found = want in got
