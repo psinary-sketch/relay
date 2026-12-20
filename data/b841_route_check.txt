@@ -1,0 +1,80 @@
+b841 -- THE ROUTE CHECK AND THE FILES DIFFERING, (R451)(5)(i) and (ii), by tools/b841_route_check.py at SIDE-lv-conservation c4297e16 (the branch push-b841-determination)
+
+## THE CONTROLS: theorems [('t1', 5, ['(h : P)', '{n : Nat}'], 'n = n')] (want t1 at :5, two groups, the statement n = n) ; the def of a Prop FOUND ; opaque at [4] (want [4]) ; axiom 0, sorry 0, instance 0 in code (want 0 each, two in comments) ; the axioms reader {'A.x': ('propext', 'sorryAx'), 'A.y': ()} (want A.x with sorryAx, A.y none) -- AS WANTED
+
+## (5)(i) THE NEW THEOREMS OF SIDELvConservation/DeterminationAtPhi.lean at c4297e16 -- 393 lines, 14 theorems, each with its hypotheses as the file binds them
+  norm_heatTerm  SIDELvConservation/DeterminationAtPhi.lean :58
+      hypotheses: (m : ℝ) (τ : ℂ)
+      statement : ‖Complex.exp (Real.pi * Complex.I * (m : ℂ) * τ)‖ = Real.exp (-Real.pi * m * τ.im)
+  heat_summable  SIDELvConservation/DeterminationAtPhi.lean :67
+      hypotheses: {Φ : ℝ → ℂ} {μ : ℤ → ℝ} (hs : ∀ t : ℝ, 0 < t → HasSum (fun n : ℤ => ((Real.exp (-Real.pi * μ n * t) : ℝ) : ℂ)) (2 * Φ t + 1)) {t : ℝ} (ht : 0 < t)
+      statement : Summable (fun n : ℤ => Real.exp (-Real.pi * μ n * t))
+  heatLift_differentiableOn  SIDELvConservation/DeterminationAtPhi.lean :75
+      hypotheses: {μ : ℤ → ℝ} (hμ : ∀ n, 0 ≤ μ n) {δ : ℝ} (hsum : Summable (fun n : ℤ => Real.exp (-Real.pi * μ n * δ)))
+      statement : DifferentiableOn ℂ (heatLift μ) {τ : ℂ | δ < τ.im}
+  heatLift_axis  SIDELvConservation/DeterminationAtPhi.lean :90
+      hypotheses: {Φ : ℝ → ℂ} {μ : ℤ → ℝ} (hs : ∀ t : ℝ, 0 < t → HasSum (fun n : ℤ => ((Real.exp (-Real.pi * μ n * t) : ℝ) : ℂ)) (2 * Φ t + 1)) {t : ℝ} (ht : 0 < t)
+      statement : heatLift μ (Complex.I * t) = 2 * Φ t + 1
+  norm_heatLift_le  SIDELvConservation/DeterminationAtPhi.lean :103
+      hypotheses: {μ : ℤ → ℝ} {τ : ℂ} (hsum : Summable (fun n : ℤ => Real.exp (-Real.pi * μ n * τ.im)))
+      statement : ‖heatLift μ τ‖ ≤ ∑' n : ℤ, Real.exp (-Real.pi * μ n * τ.im)
+  eq_heatLift_of_axis  SIDELvConservation/DeterminationAtPhi.lean :116
+      hypotheses: {μ : ℤ → ℝ} (hμ : ∀ n, 0 ≤ μ n) (hsum : ∀ t : ℝ, 0 < t → Summable (fun n : ℤ => Real.exp (-Real.pi * μ n * t))) {F : ℂ → ℂ} (hF : ∀ τ : ℂ, 0 < τ.im → DifferentiableAt ℂ F τ) (hax : ∀ t : ℝ, 0 < t → F (Complex.I * t) = heatLift μ (Complex.I * t))
+      statement : ∀ τ : ℂ, 0 < τ.im → F τ = heatLift μ τ
+  C4_C5_growth  SIDELvConservation/DeterminationAtPhi.lean :165
+      hypotheses: (Φ : ℝ → ℂ) (h5 : C5_input Φ) (F : ℂ → ℂ) (hF1 : ∀ τ : ℂ, 0 < τ.im → DifferentiableAt ℂ F τ) (hF2 : ∀ t : ℝ, 0 < t → F (Complex.I * t) = 2 * Φ t + 1) (hF3 : ∀ τ : ℂ, F (2 + τ) = F τ) (hF4 : ∀ τ : ℂ, 0 < τ.im → F (-1 / τ) = (-Complex.I * τ) ^ (1 / 2 : ℂ) * F τ)
+      statement : ∃ B : ℝ, ∀ τ : ℂ, 0 < τ.im → ‖F τ‖ ≤ B * max 1 (τ.im ^ (-(1 / 2 : ℝ)))
+  jacobiTheta_I_mul_ofReal  SIDELvConservation/DeterminationAtPhi.lean :241
+      hypotheses: (t : ℝ)
+      statement : jacobiTheta (Complex.I * t) = (evenKernel 0 t : ℂ)
+  not_integrableOn_Ioi_of_tendsto  SIDELvConservation/DeterminationAtPhi.lean :249
+      hypotheses: {f : ℝ → ℂ} {L : ℂ} (hL : L ≠ 0) (hf : Filter.Tendsto f Filter.atTop (nhds L))
+      statement : ¬ IntegrableOn f (Ioi 0)
+  tendsto_evenKernel_zero_atTop  SIDELvConservation/DeterminationAtPhi.lean :270
+      hypotheses: (none)
+      statement : Filter.Tendsto (fun t : ℝ => (evenKernel 0 t : ℂ)) Filter.atTop (nhds 1)
+  couplings_determine_Phi  SIDELvConservation/DeterminationAtPhi.lean :294
+      hypotheses: (hH : HeckeThetaUnique) (Φ : ℝ → ℂ) (h2 : C2_halfplane_nonvanishing Φ) (h4 : C4_modularity Φ) (h5 : C5_input Φ)
+      statement : ∀ t : ℝ, 0 < t → Φ t = Phi t
+  C4_clauses_at_theta  SIDELvConservation/DeterminationAtPhi.lean :335
+      hypotheses: (none)
+      statement : (∀ τ : ℂ, 0 < τ.im → DifferentiableAt ℂ jacobiTheta τ) ∧ (∀ t : ℝ, 0 < t → jacobiTheta (Complex.I * t) = 2 * Phi t + 1) ∧ (∀ τ : ℂ, jacobiTheta (2 + τ) = jacobiTheta τ) ∧ (∀ τ : ℂ, 0 < τ.im → jacobiTheta (-1 / τ) = (-Complex.I * τ) ^ (1 / 2 : ℂ) * jacobiTheta τ)
+  hecke_hypotheses_at_theta  SIDELvConservation/DeterminationAtPhi.lean :357
+      hypotheses: (none)
+      statement : (∀ τ : ℂ, 0 < τ.im → DifferentiableAt ℂ jacobiTheta τ) ∧ (∀ τ : ℂ, jacobiTheta (2 + τ) = jacobiTheta τ) ∧ (∀ τ : ℂ, 0 < τ.im → jacobiTheta (-1 / τ) = (-Complex.I * τ) ^ (1 / 2 : ℂ) * jacobiTheta τ) ∧ ∃ B : ℝ, ∀ τ : ℂ, 0 < τ.im → ‖jacobiTheta τ‖ ≤ B * max 1 (τ.im ^ (-(1 / 2 : ℝ)))
+  C4_alone_does_not_determine  SIDELvConservation/DeterminationAtPhi.lean :369
+      hypotheses: (none)
+      statement : C4_modularity (fun t => (2 * (evenKernel 0 t : ℂ) - 1) / 2) ∧ ∃ t : ℝ, 0 < t ∧ (2 * (evenKernel 0 t : ℂ) - 1) / 2 ≠ Phi t
+
+## (5)(i) THE HYPOTHESES OF couplings_determine_Phi EXACTLY THE PREMISE AND THE THREE CONDITIONS AT ONE FUNCTION: YES
+  as compiled: theorem couplings_determine_Phi (hH : HeckeThetaUnique) (Φ : ℝ → ℂ) (h2 : C2_halfplane_nonvanishing Φ) (h4 : C4_modularity Φ) (h5 : C5_input Φ) : ∀ t : ℝ, 0 < t → Φ t = Phi t
+  as wanted  : theorem couplings_determine_Phi (hH : HeckeThetaUnique) (Φ : ℝ → ℂ) (h2 : C2_halfplane_nonvanishing Φ) (h4 : C4_modularity Φ) (h5 : C5_input Φ) : ∀ t : ℝ, 0 < t → Φ t = Phi t
+
+## (5)(i) THE PREMISE HeckeThetaUnique DECLARED BY `def` WITH TYPE Prop: YES
+  def HeckeThetaUnique : Prop :=
+    ∀ F : ℂ → ℂ,
+      (∀ τ : ℂ, 0 < τ.im → DifferentiableAt ℂ F τ) →
+      (∀ τ : ℂ, F (2 + τ) = F τ) →
+      (∀ τ : ℂ, 0 < τ.im → F (-1 / τ) = (-Complex.I * τ) ^ (1 / 2 : ℂ) * F τ) →
+      (∃ B : ℝ, ∀ τ : ℂ, 0 < τ.im → ‖F τ‖ ≤ B * max 1 (τ.im ^ (-(1 / 2 : ℝ)))) →
+      ∃ c : ℂ, ∀ τ : ℂ, 0 < τ.im → F τ = c * jacobiTheta τ
+
+## (5)(i) THE NEW FILE DECLARES, IN ITS CODE (comments blanked):
+  axiom: NO
+  opaque: NO
+  instance: NO
+  sorry: NO
+
+## (5)(i) THE CONTROL OF [T](4)(ii), hecke_hypotheses_at_theta, COMPILES (the premise`s hypotheses met by the theta function): YES
+  at SIDELvConservation/DeterminationAtPhi.lean :357 ; its axioms at the last green dispatch [propext, Classical.choice, Quot.sound]
+
+## THE NEW FILE`S LINES AT EACH GROUP`S COMMIT (for the navigator`s (N4), the two required groups being (a) and (b))
+  (a) the premise and the bound at 1a93ce6d: 236 lines
+  (b) the determination at 9b623bdd: 330 lines
+  (c) the two controls at c4297e16: 393 lines
+
+## (5)(ii) THE FILES DIFFERING BETWEEN v0.18.0 (3ab443b2) AND c4297e16: 2
+  A  SIDELvConservation/DeterminationAtPhi.lean
+  M  print_targets.txt
+
+### ### **b841 THE ROUTE CHECK: theorems 14 ; the hypotheses exact YES ; the premise a def of a Prop YES ; axiom NO ; opaque NO ; instance NO ; sorry NO ; the control YES ; files differing 2, beyond the allowance 0.**
