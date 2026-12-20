@@ -112,3 +112,11 @@ EVENT | 2026-12-20T01:21:46Z | THE SEAT: THE LINE OF (5)(c) PRINTED TO THE AUTHO
 EVENT | 2026-12-20T01:21:51Z | THE WAIT FOR 5,000 MB FREE ; module Zeta23.PrimeSideB.Concrete ; free_mb 6026 ; at_once False
 EVENT | 2026-12-20T01:21:51Z | THE WAIT ENDED ; module Zeta23.PrimeSideB.Concrete ; free_mb 6026 ; seconds 0
 ### AT THE STOP OF Zeta23.PrimeSideB.Concrete AT 2,560 MB (2026-12-20T01:21:55Z): MODULES BUILT AT THIS ACT 23 OF 112 ; IN ALL 42 OF 131 SINCE b628 (19 AT b837) ; SECONDS OF CALLS 4061 ; THE LAST RECORD: EVENT | 2026-12-20T01:21:51Z | THE WAIT ENDED ; module Zeta23.PrimeSideB.Concrete ; free_mb 6026 ; seconds 0
+CALL | 2026-12-20T01:21:51Z | Zeta23.PrimeSideB.Concrete | 50 s | exit 0 | least free 2286 MB | floor 1024 MB | BUILT | LEAN_NUM_THREADS=1 | free at start 6024 MB
+EVENT | 2026-12-20T01:23:53Z | DRIVER START ; mode run ; modules 135 ; built 47 ; todo 88 ; free_mb 5948 ; lean_num_threads 1
+CALL | 2026-12-20T01:23:53Z | Zeta23.PrimeSideB.PPKernel | 36 s | exit 1 | least free 2545 MB | floor 2560 MB | STOPPED AT THE FLOOR | LEAN_NUM_THREADS=1 | free at start 5948 MB
+EVENT | 2026-12-20T01:24:29Z | LOWERED ATTEMPT OWED ; module Zeta23.PrimeSideB.PPKernel
+EVENT | 2026-12-20T01:24:35Z | THE SEAT: THE LINE OF (5)(c) PRINTED TO THE AUTHOR, BY (5)(d) ; module Zeta23.PrimeSideB.PPKernel ; line the module Zeta23.PrimeSideB.PPKernel is next, at the lowered floor of 1,024 MB; programs the author can close on the host give it room; its call begins at the first reading of 5,000 MB free or more, read once a minute
+EVENT | 2026-12-20T01:24:40Z | THE WAIT FOR 5,000 MB FREE ; module Zeta23.PrimeSideB.PPKernel ; free_mb 5846 ; at_once False
+EVENT | 2026-12-20T01:24:40Z | THE WAIT ENDED ; module Zeta23.PrimeSideB.PPKernel ; free_mb 5846 ; seconds 0
+### AT THE STOP OF Zeta23.PrimeSideB.PPKernel AT 2,560 MB (2026-12-20T01:24:45Z): MODULES BUILT AT THIS ACT 24 OF 112 ; IN ALL 43 OF 131 SINCE b628 (19 AT b837) ; SECONDS OF CALLS 4147 ; THE LAST RECORD: EVENT | 2026-12-20T01:24:40Z | THE WAIT ENDED ; module Zeta23.PrimeSideB.PPKernel ; free_mb 5846 ; seconds 0
