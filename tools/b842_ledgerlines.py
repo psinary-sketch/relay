@@ -1,0 +1,195 @@
+# -*- coding: utf-8 -*-
+"""tools/b842_ledgerlines.py -- b842, (R452)(9): THIS ACT'S LEDGER LINE [L1] TO OPEN_TRAILS.md.
+
+b842's own: carried from tools/b840_ledgerlines.py by scratch carry842.py (data/b842_carry_ledgerlines.txt; b840 -> b842, b839 -> b841,
+R450 -> R452, R449 -> R451; b841, a Lean act, holds none of the papers act's tools) and set at step zero by the seat (Write, after the carry;
+(R452)(2)(fl)) to this act's name, counts and page: one mode, own, since b841's [L1] stands at OPEN_TRAILS.md :21024 already and no line is
+carried into this act ((R452)(9): "Where b841's ledger line is not entered when this act opens, it is entered ahead of these" -- it was).
+Its form is b840's -- the paragraph the line of block [L] with the seat's figures read from the banks by needles each found once, the
+texts' line cited, appended to OPEN_TRAILS.md after one blank line, no dated line rewritten, the file read back, each control able to fail
+and a control not as wanted holding the whole write.
+
+  own  (R452)(9): this act's [L1] of data/b842_texts.txt (:13) with its figures from this act's banks: the dated line of (4)(e), the keys
+       and editions, the statements of (4)(f), the re-pin reader, the builder's check, the reader's scan, the check of (5)(d), the search
+       of (7), the twenty gate reads, the entries, the answers where the question of (6)(e) was put, the registry blocks and this act's
+       dated lines of ERRATA; so it runs after the registry and ERRATA writes. OPEN_TRAILS.md ending at b841's [L1] (:21024). Each needle
+       of a bank not yet written at step zero is b840's needle at this act's counts (20 papers, 260 keys, the groups B and V), read against
+       its bank at component 4 and set there by the Edit tool, committed before its run; at step zero the dry run prints each needle's bank
+       ABSENT and the write is refused. Banks data/b842_ledgerlines.txt and .json.
+
+  python -X utf8 -I -u tools/b842_ledgerlines.py own dry|write
+
+No identifier or host form in what it appends; no value of a zero; no git write; nothing fetched.
+"""
+import calendar
+import glob
+import hashlib
+import io
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+
+T = os.path.dirname(os.path.abspath(__file__))
+RELAY = os.path.dirname(T)
+sys.path.insert(0, T)
+sys.path.insert(0, os.path.join(T, 'standing'))
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+import b842_worklist as K   # noqa: E402
+import hostmask as HM       # noqa: E402
+
+NL = '\n'
+OT = 'OPEN_TRAILS.md'
+D = os.path.join(RELAY, 'data')
+OT_END = 21024
+OT_LAST = "[L1] THE DETERMINATION OF Φ BY THREE OF THE KERNEL'S CONDITIONS"
+TEXTS_SHA = 'aed14a49'
+L1_HEAD = '[L1] THE PAPERS ACT AFTER THE SHORT LEAN ACT: TWENTY GATED PAPERS'
+NPAPERS = 20
+
+
+def sha(b):
+    return hashlib.sha256(b if isinstance(b, bytes) else b.encode('utf-8')).hexdigest()
+
+
+def git(*a, repo=None):
+    r = subprocess.run(['git', '-C', repo or K.PP] + list(a), capture_output=True)
+    return r.returncode, r.stdout
+
+
+def rd(name):
+    p = os.path.join(D, name)
+    return io.open(p, encoding='utf-8').read() if os.path.isfile(p) else None
+
+
+def own(case):
+    """b842's [L1] composed: the texts' line :13 with the seat's figures from this act's banks, each by a needle found once"""
+    TXB = rd('b842_texts.txt')
+    TX = TXB.split(NL)
+    case(sha(TXB.encode('utf-8')).startswith(TEXTS_SHA), 'b842`s texts at their banked bytes (%s)' % TEXTS_SHA)
+    case(TX[11].startswith('---- [L] THE LEDGER LINE') and TX[13] == '---- end [L]' and TX[12].startswith(L1_HEAD),
+         'b842`s block [L] at :12 to :14, its [L1] at :13')
+
+    def one(bank, rx, what):
+        t = rd(bank)
+        if t is None:
+            case(False, '%s: ABSENT (%s)' % (bank, what))
+            return None
+        m = re.findall(rx, t)
+        case(len(m) == 1, '%s: %s found once (%d)' % (bank, what, len(m)))
+        return m[0] if m else None
+    bib = one('b842_sources.txt', r'BIBLIOGRAPHY\.md :(\d+) TO :\d+ ; READ BACK EQUAL', 'the dated line of (4)(e)')
+    keys = one('b842_editions.txt', r'KEYS (\d+) IN 20 PAPERS \(GROUP B (\d+) ; VERSION (\d+)\) ; APPLIED (\d+) ; RETURNED UNDER \(4\)\(b\) 0 ; RETURNED UNDER \(4\)\(d\) 0', 'the keys')
+    eds = one('b842_editions.txt', r'EDITIONS WRITTEN (\d+) OF 20, EACH A NEW FILE BESIDE ITS SOURCE ; READ BACK EQUAL (\d+)', 'the editions')
+    stm = one('b842_statements.txt', r'STATEMENTS SET (\d+) OF 2', 'the statements of (4)(f)')
+    rp = one('b842_repin.txt', r'ROWS (\d+) ; DISPOSITIONS (\d+): SAME (\d+), MOVED 0, STATEMENT DIFFERS 0, GONE 0, UNREAD 0', 'the re-pin reader')
+    bc = one('b842_builder_check.txt', r'THE TWENTY EDITIONS REFUSED (\d+), THE ACT GOES ON', 'the builder`s check')
+    sc = one('b842_reader_scan.txt', r'TABLE D HITS (\d+) ; TABLE E STRINGS (\d+) ;', 'the reader`s scan')
+    se = one('b842_sentences.txt', r'READINGS (\d+) \(FIVE PARTS A KEY\) ; SAME (\d+) ; DIFFERS (\d+) ; NOT APPLICABLE (\d+)', 'the check of (5)(d)')
+    sr = one('b842_search.txt', r'; LINES (\d+) ; ITEMS (\d+) ; NO ITEM (\d+) ; BESIDE (\d+) ; UNREAD 0', 'the search of (7)')
+    rg = one('b842_registry.txt', r'REGISTRY BLOCKS (\d+), EACH NAMING ITS EDITION THE COPY OF RECORD', 'the registry blocks')
+    eo = one('b842_errata.txt', r'DATED LINES (\d+) ; ENTRIES FILED 0 ; ERRATA\.md :(\d+) TO :(\d+) ; READ BACK EQUAL', 'this act`s dated lines')
+    IT = {}
+    for p in sorted(glob.glob(os.path.join(D, 'b842_gate_read_*.txt'))):
+        k = os.path.basename(p)[len('b842_gate_read_'):-4]
+        m = re.findall(r'^## THE ITEMS: (\d+) ', io.open(p, encoding='utf-8').read(), re.M)
+        case(len(m) == 1, 'the gate read of %s: its line THE ITEMS once (%s)' % (k, m))
+        IT[k] = int(m[0]) if m else None
+    case(len(IT) == NPAPERS, 'the gate reads: %d of %d banked' % (len(IT), NPAPERS))
+    SF = rd('b842_safe.txt') or ''
+    ent = re.findall(r'### ### \*\*(\w+) ENTERED IN PLACE OF ITS EARLIER EDITION, THE MAPS REBUILT WHOLE, THE REMOTE`S MAIN READ BACK EQUAL, 20 PAPERS INSIDE, THE REPOSITORY PRIVATE\.\*\*', SF)
+    mains = re.findall(r'THE READ-BACK: the remote`s main ([0-9a-f]{8}), equal to the commit True', SF)
+    case(len(ent) == len(mains) and len(ent) > 0, 'the entries bank: %d entered, each read back (%s)' % (len(ent), ', '.join(ent)))
+    AN = rd('b842_author_answers.txt') or ''
+    t0 = re.findall(r'^### CALL tool-use id \S+ \(session \S+ transcript line \d+, (\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)\.\d+Z\)', AN, re.M)
+    t1 = re.findall(r'^RESULT \(transcript line \d+, (\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)\.\d+Z\)', AN, re.M)
+    case(len(t0) == len(t1) and len(t0) <= 1, 'the answers bank: the question of (6)(e) put %d time(s), answered %d' % (len(t0), len(t1)))
+    if None in (bib, keys, eds, stm, rp, bc, sc, se, sr, rg, eo) or None in IT.values() or len(IT) != NPAPERS or not mains:
+        return []
+    ts = lambda s: calendar.timegm(time.strptime(s, '%Y-%m-%dT%H:%M:%S'))
+    wait = ts(t1[0]) - ts(t0[0]) if t0 and t1 else 0
+    ni = sum(IT.values())
+    with_items = sorted(k for k, v in IT.items() if v)
+    carried = NPAPERS - len(ent)
+    F = (" THE SEAT'S FIGURES FROM THE BANKS: the dated line of BIBLIOGRAPHY.md for [SR-47] at :%s, entered and read back at the papers' remote "
+         "before a key (relay `data/b842_sources.txt`); the %s keys of part 2 applied in the twenty papers (group B %s, the version keys %s), none "
+         "returned, each composition equal to part 2's digest, %s editions written beside their sources and read back equal (relay "
+         "`data/b842_editions.txt`); the two statements of (4)(f) set, %s of 2 (relay `data/b842_statements.txt`); the re-pin reader read %s "
+         "dispositions of %s rows, each SAME (relay `data/b842_repin.txt`); the map's builder in its check mode refused %s of the twenty; the "
+         "reader's scan printed %s hits in table D and %s strings of table E (relay `data/b842_reader_scan.txt`); of the %s readings of (5)(d), "
+         "%s SAME, %s DIFFERS and %s NOT APPLICABLE (relay `data/b842_sentences.txt`); the search of the twenty printed %s lines and %s items "
+         "(relay `data/b842_search.txt`); the gates printed %d item(s) in %d paper(s)%s; %d entered, %d carried%s; the gated repository at %s, "
+         "twenty papers, private, the two maps rebuilt (relay `data/b842_safe.txt`); %s registry blocks (relay `data/b842_registry.txt`) and %s "
+         "dated lines of ERRATA at :%s to :%s (relay `data/b842_errata.txt`). Entered under `(R452)`(9)." % (
+             bib, keys[0], keys[1], keys[2], eds[0], stm, rp[1], rp[0], bc, sc[0], sc[1], se[0], se[1], se[2], se[3], sr[0], sr[1],
+             ni, len(with_items), (' (%s)' % ', '.join(with_items)) if with_items else '', len(ent), carried,
+             (', the question of (6)(e) its wait %d s set apart from the ceiling (relay `data/b842_author_answers.txt`)' % wait) if t0 else '',
+             mains[-1], rg, eo[0], eo[1], eo[2]))
+    return [('L1', 13, TX[12] + F + ' (relay `data/b842_texts.txt` :13)')]
+
+
+def run_own(how):
+    ctl = []
+
+    def case(ok, w):
+        ctl.append((bool(ok), w))
+    paras = own(case)
+    rc, ot = git('show', 'HEAD:%s' % OT)
+    work = open(os.path.join(K.PP, OT), 'rb').read()
+    case(rc == 0 and work == ot, 'OPEN_TRAILS.md: its working file its blob at the papers` HEAD')
+    OL = ot.decode('utf-8').split(NL)
+    case(ot.count(b'\n') == OT_END and OL[OT_END - 1].startswith(OT_LAST),
+         'OPEN_TRAILS.md ends at :%d with b841`s [L1] (%d line ends)' % (OT_END, ot.count(b'\n')))
+    case('Entered under `(R452)`(9)' not in ot.decode('utf-8'), 'OPEN_TRAILS.md holds no line of (R452)(9)')
+    case(not OL[OT_END - 3].startswith(OT_LAST), 'PLANTED (negative): :%d read as b841`s [L1] fails' % (OT_END - 2))
+    case('`a` b`'.count('`') % 2 == 1, 'PLANTED: an odd count of code marks is found')
+    if paras:
+        case(len(paras) == 1 and paras[0][2].startswith(L1_HEAD) and paras[0][2].count('Entered under `(R452)`(9)') == 1,
+             'one paragraph, [L1], the clause of (9) once')
+    add = ''.join(NL + p + NL for _k, _n, p in paras)
+    case(all(p.count('`') % 2 == 0 for _k, _n, p in paras), 'each paragraph`s code spans closed')
+    case(HM.count(add) == 0 and not re.search(r'\d+\.\d{5,}', add), 'no host form and no figure of five places or more in what is appended')
+    new = ot + add.encode('utf-8')
+    case(new.startswith(ot) and (not paras or new.count(b'\n') == ot.count(b'\n') + 2), 'the file a prefix of the composition, 2 line ends added (1 line)')
+    print('b842 -- (R452)(9): THIS ACT`S LEDGER LINE FOR OPEN_TRAILS.md, mode own, %s (%s)' % (how, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+    print()
+    for _k, _n, p in paras:
+        print('  ' + p)
+    print()
+    for ok, w in ctl:
+        print('  %s %s' % ('AS WANTED' if ok else 'NOT AS WANTED', w))
+    good = sum(1 for ok, _w in ctl if ok)
+    if good != len(ctl) or not paras:
+        print('### ### **LEDGER LINES %d ; CONTROLS %d OF %d AS WANTED ; %s -- NOTHING WRITTEN.**' % (len(paras), good, len(ctl), 'DRY' if how != 'write' else 'REFUSED'))
+        return 1 if how == 'write' else 0
+    if how != 'write':
+        print('### ### **LEDGER LINES %d ; CONTROLS %d OF %d AS WANTED ; DRY.**' % (len(paras), good, len(ctl)))
+        return 0
+    p = os.path.join(K.PP, OT)
+    with open(p + '.tmp', 'wb') as f:
+        f.write(new)
+    os.replace(p + '.tmp', p)
+    eq = open(p, 'rb').read() == new
+    n = ot.count(b'\n') + 2
+    rows = [dict(key='L1', texts_line=13, ot_line=n, sha=sha(paras[0][2])[:16])]
+    stamp = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+    bank = ['b842 -- (R452)(9): THIS ACT`S LEDGER LINE [L1] APPENDED TO OPEN_TRAILS.md BY tools/b842_ledgerlines.py own write (%s)' % stamp, '',
+            '### OPEN_TRAILS.md: %d bytes, sha256 %s before; %d bytes, sha256 %s after; read back %s' % (len(ot), sha(ot)[:16], len(new), sha(new)[:16], 'EQUAL' if eq else 'DIFFERS'), '',
+            "  [L1] b842`s texts :13 -> OPEN_TRAILS.md :%d, sha256 %s" % (n, rows[0]['sha'])]
+    bank += [''] + ['  %s %s' % ('AS WANTED' if ok else 'NOT AS WANTED', w) for ok, w in ctl]
+    bank += ['', '### ### **LEDGER LINES 1 ; OPEN_TRAILS.md :%d ; READ BACK %s ; CONTROLS %d OF %d AS WANTED.**' % (n, 'EQUAL' if eq else 'DIFFERS', good, len(ctl))]
+    with io.open(os.path.join(D, 'b842_ledgerlines.txt'), 'x', encoding='utf-8', newline='\n') as f:
+        f.write(NL.join(bank) + NL)
+    with io.open(os.path.join(D, 'b842_ledgerlines.json'), 'x', encoding='utf-8', newline='\n') as f:
+        json.dump(dict(act='b842', mode='own', rows=rows, before=sha(ot), after=sha(new), read_back=eq), f, indent=1)
+    print(NL.join(bank))
+    return 0 if eq else 1
+
+
+if __name__ == '__main__':
+    if len(sys.argv) == 3 and sys.argv[1] == 'own' and sys.argv[2] in ('dry', 'write'):
+        sys.exit(run_own(sys.argv[2]))
+    sys.exit(__doc__)

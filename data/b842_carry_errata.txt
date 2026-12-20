@@ -1,0 +1,104 @@
+b842 -- THE CARRY BY DIFF ((R452)(2)(fl), b840`s tool under this act`s name; the standing carry reaches the previous act alone and b841 holds none of these tools): tools/b840_errata.py -> tools/b842_errata.py (2026-12-20T23:12:29Z)
+
+### b840`s tool carried by the act names` substitution alone (b840 -> b842, b839 -> b841, R450 -> R452, R449 -> R451; scratch carry842.py); 344 lines, 28 lines changed by the substitution;
+### the seat reads the carried tool through this diff, the lines still naming an earlier act and the lines holding a count of b840`s, by offset and limit, before any run;
+### each setting to this act`s counts (20 papers, 260 keys, the groups B and V) is a later commit of its own, named in its words.
+
+### LINES STILL NAMING AN ACT OR RULING BEFORE b841 (read against this act before any run): 7
+  :5 set at step zero by the seat (Write, after the carry; (R452)(2)(ff)): the carried file was b837's tool shifted twice and never run at b841,
+  :6 its figures and checks b837's own (seventeen papers of group Y, ERRATA ending at :2124); its form is kept -- one dated line a paper in the
+  :7 form of b837's dated lines (ERRATA :2124 to :2158), the deposited edition read from the paper's own section and from REGISTRY, the keys of
+  :16 data/b841_texts.txt). ERRATA.md ending at b837's dated line for Which Structure Confines (:2158). Banks
+  :60 # ### (the short title, the deposited edition or None, the REGISTRY row, the row's line (deposited) or None): b837's INFO, with Balance and
+  :61 # ### Positivity (row 1.5c-16, b836's line ERRATA :2088), The Residue (row 1.5a-8, :2122) and The Third Identity Element (row d1-6,
+  :89 last_rx=r'^\*\*Dated line \(2026-12-19, b837, `\(R447\)`\(9\)\(b\)\) — WHICH STRUCTURE CONFINES THE ZEROS\? v3\.1\.17: ITS DEPOSITED EDITION IS v2\.3\.\*\*',
+
+### LINES HOLDING A COUNT OR GROUP OF b840`s FORM (7, 26, 18, seven, group A): 10
+  :20 of group A; ERRATA.md ending at the last carried line. Banks data/b842_errata.txt and .json. Its modules are carried at
+  :69 'SIL': ('The Silence of Foundations', 'v2.3', 'd1-7', 89),
+  :73 'SEVEN': ('The Instructions in the Specification of ξ(s)', 'v3.3', 'd1-5', 87),
+  :75 'PAIR': ('The Pair {2, 3} and the Seven Quadratic Fields of Conductor Dividing 24', None, '1.5e-7', None),
+  :86 keys_sha='c43e9f5d43e65e2c', n_keys=266, groups=dict(Z=248, V=18),
+  :87 order=['APTS', 'BAL', 'INV', 'PATHS', 'SIMP', 'SIL', 'ALP', 'EPS', 'EXCL', 'SEVEN', 'LEVEL', 'PAIR', 'RES', 'US', 'THIRD', 'OPP', 'WSC'],
+  :88 items=dict(APTS=2, BAL=1, RES=2), theta=('APTS', 'SEVEN', 'PAIR', 'THIRD'), ed='434aa661',
+  :92 act='b842', ruling='R452', date='2026-12-20', prose='A', entered='',
+  :93 keys_sha='0c088e0ad820b266', n_keys=26, groups=dict(A=18, V=8),
+  :178 case(group('PS-Z1') == 'Z' and group('BP-A2') == 'A' and group('EE-V1') == 'V' and group('PS-1') is None,
+
+### THE DIFF OF THE SUBSTITUTION:
+  --- tools/b840_errata.py
+  +++ tools/b842_errata.py
+  @@ -2,4 +2,4 @@
+  -"""tools/b840_errata.py -- b840, (R450)(9)(a) and (b): THE DATED LINES OF ERRATA.md, b839's CARRIED AND THEN THIS ACT'S OWN.
+  -
+  -b840's own: carried from tools/b839_errata.py by the standing carry template (data/b840_carry_errata.txt; b839 -> b840, R449 -> R450) and
+  -set at step zero by the seat (Write, after the carry; (R450)(2)(ff)): the carried file was b837's tool shifted twice and never run at b839,
+  +"""tools/b842_errata.py -- b842, (R452)(9)(a) and (b): THE DATED LINES OF ERRATA.md, b841's CARRIED AND THEN THIS ACT'S OWN.
+  +
+  +b842's own: carried from tools/b841_errata.py by the standing carry template (data/b842_carry_errata.txt; b841 -> b842, R451 -> R452) and
+  +set at step zero by the seat (Write, after the carry; (R452)(2)(ff)): the carried file was b837's tool shifted twice and never run at b841,
+  @@ -11,10 +11,10 @@
+  -  carried  (R450)(9)(a): the seventeen dated lines b839 carried, for the editions b839 wrote, in the words of (R449)(9)(b): from b839's own
+  -           modules and banks (tools/b839_keys.py, tools/b839_gate.py, data/b839_keys.txt, data/b839_gate_read_<KEY>.txt,
+  -           data/b839_author_answers.txt), the keys of prose those of group Z, each heading naming b839 and (R449) and saying it is entered at
+  -           b840 by (R450)(9)(a); the lines of A Place to Stand, The Instructions, The Pair and The Third Identity Element saying that the
+  -           earlier editions gave the theta function's law under the whole modular group, and what is true, in b839's own words ([L1] of
+  -           data/b839_texts.txt). ERRATA.md ending at b837's dated line for Which Structure Confines (:2158). Banks
+  -           data/b840_errata_carried.txt and .json.
+  -  own      (R450)(9)(b): a dated line for each edition this act writes, from b840's modules and banks (tools/b840_keys.py,
+  -           tools/b840_gate.py, data/b840_keys.txt, data/b840_gate_read_<KEY>.txt, data/b840_author_answers.txt), the keys of prose those
+  -           of group A; ERRATA.md ending at the last carried line. Banks data/b840_errata.txt and .json. Its modules are carried at
+  +  carried  (R452)(9)(a): the seventeen dated lines b841 carried, for the editions b841 wrote, in the words of (R451)(9)(b): from b841's own
+  +           modules and banks (tools/b841_keys.py, tools/b841_gate.py, data/b841_keys.txt, data/b841_gate_read_<KEY>.txt,
+  +           data/b841_author_answers.txt), the keys of prose those of group Z, each heading naming b841 and (R451) and saying it is entered at
+  +           b842 by (R452)(9)(a); the lines of A Place to Stand, The Instructions, The Pair and The Third Identity Element saying that the
+  +           earlier editions gave the theta function's law under the whole modular group, and what is true, in b841's own words ([L1] of
+  +           data/b841_texts.txt). ERRATA.md ending at b837's dated line for Which Structure Confines (:2158). Banks
+  +           data/b842_errata_carried.txt and .json.
+  +  own      (R452)(9)(b): a dated line for each edition this act writes, from b842's modules and banks (tools/b842_keys.py,
+  +           tools/b842_gate.py, data/b842_keys.txt, data/b842_gate_read_<KEY>.txt, data/b842_author_answers.txt), the keys of prose those
+  +           of group A; ERRATA.md ending at the last carried line. Banks data/b842_errata.txt and .json. Its modules are carried at
+  @@ -25 +25 @@
+  -  python -X utf8 -I -u tools/b840_errata.py carried|own dry|write
+  +  python -X utf8 -I -u tools/b842_errata.py carried|own dry|write
+  @@ -45 +45 @@
+  -import b840_worklist as K   # noqa: E402
+  +import b842_worklist as K   # noqa: E402
+  @@ -84,2 +84,2 @@
+  -        act='b839', ruling='R449', date='2026-12-20', prose='Z',
+  -        entered=', entered at b840 by `(R450)`(9)(a)',
+  +        act='b841', ruling='R451', date='2026-12-20', prose='Z',
+  +        entered=', entered at b842 by `(R452)`(9)(a)',
+  @@ -90 +90 @@
+  -        bank='b840_errata_carried'),
+  +        bank='b842_errata_carried'),
+  @@ -92 +92 @@
+  -        act='b840', ruling='R450', date='2026-12-20', prose='A', entered='',
+  +        act='b842', ruling='R452', date='2026-12-20', prose='A', entered='',
+  @@ -95,2 +95,2 @@
+  -        last_rx=r'^\*\*Dated line \(2026-12-20, b839, `\(R449\)`\(9\)\(b\), entered at b840 by `\(R450\)`\(9\)\(a\)\) — WHICH STRUCTURE CONFINES THE ZEROS\? v3\.1\.18: ',
+  -        bank='b840_errata'),
+  +        last_rx=r'^\*\*Dated line \(2026-12-20, b841, `\(R451\)`\(9\)\(b\), entered at b842 by `\(R452\)`\(9\)\(a\)\) — WHICH STRUCTURE CONFINES THE ZEROS\? v3\.1\.18: ',
+  +        bank='b842_errata'),
+  @@ -143 +143 @@
+  -        print('%s -- (R450)(9): THE DATED LINES OF ERRATA, mode %s: NOT RUNNABLE: %s (%s)' % (A, mode, type(e).__name__, str(e)[:160]))
+  +        print('%s -- (R452)(9): THE DATED LINES OF ERRATA, mode %s: NOT RUNNABLE: %s (%s)' % (A, mode, type(e).__name__, str(e)[:160]))
+  @@ -192 +192 @@
+  -        rc_, out_ = git('log', '--diff-filter=A', '--abbrev=8', '--format=%h', '--', GT.EDITIONS[k])   # ### b840: 8 places, ERRATA's form (:1459 on)
+  +        rc_, out_ = git('log', '--diff-filter=A', '--abbrev=8', '--format=%h', '--', GT.EDITIONS[k])   # ### b842: 8 places, ERRATA's form (:1459 on)
+  @@ -205 +205 @@
+  -    case(('b840 by `(R450)`(9)(a)' not in ers) if mode == 'carried' else ('(%s, b840, `(R450)`(9)(b))' % C['date'] not in ers),
+  +    case(('b842 by `(R452)`(9)(a)' not in ers) if mode == 'carried' else ('(%s, b842, `(R452)`(9)(b))' % C['date'] not in ers),
+  @@ -296 +296 @@
+  -    print('%s -- (R450)(9)(%s): THE DATED LINES OF ERRATA, mode %s, %s (%s)' % ('b840', 'a' if mode == 'carried' else 'b', mode, how, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  +    print('%s -- (R452)(9)(%s): THE DATED LINES OF ERRATA, mode %s, %s (%s)' % ('b842', 'a' if mode == 'carried' else 'b', mode, how, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  @@ -323,2 +323,2 @@
+  -    bank = ['b840 -- (R450)(9)(%s): THE %d DATED LINES (%s) APPENDED TO ERRATA.md BY tools/b840_errata.py %s write (%s)' % (
+  -        'a' if mode == 'carried' else 'b', len(rows), 'b839`s, carried' if mode == 'carried' else 'this act`s own', mode, stamp), '',
+  +    bank = ['b842 -- (R452)(9)(%s): THE %d DATED LINES (%s) APPENDED TO ERRATA.md BY tools/b842_errata.py %s write (%s)' % (
+  +        'a' if mode == 'carried' else 'b', len(rows), 'b841`s, carried' if mode == 'carried' else 'this act`s own', mode, stamp), '',
+  @@ -335 +335 @@
+  -        json.dump(dict(act='b840', mode=mode, rows=rows, before=sha(er), after=sha(new), read_back=eq), f, indent=1, ensure_ascii=False)
+  +        json.dump(dict(act='b842', mode=mode, rows=rows, before=sha(er), after=sha(new), read_back=eq), f, indent=1, ensure_ascii=False)
+
+### ### **CARRIED tools/b842_errata.py ; LINES 344 ; CHANGED BY THE SUBSTITUTION 28 ; NAMING AN EARLIER ACT 7 ; COUNT LINES 10 ; THE SEAT READS EACH BEFORE ANY RUN.**
