@@ -420,3 +420,11 @@ EVENT | 2026-12-20T03:39:08Z | THE SEAT: THE LINE OF (5)(c) PRINTED TO THE AUTHO
 EVENT | 2026-12-20T03:39:13Z | THE WAIT FOR 5,000 MB FREE ; module Zeta23.ThmD.WindowLocalHyps ; free_mb 5502 ; at_once False
 EVENT | 2026-12-20T03:39:13Z | THE WAIT ENDED ; module Zeta23.ThmD.WindowLocalHyps ; free_mb 5502 ; seconds 0
 ### AT THE STOP OF Zeta23.ThmD.WindowLocalHyps AT 2,560 MB (2026-12-20T03:39:19Z): MODULES BUILT AT THIS ACT 107 OF 112 ; IN ALL 126 OF 131 SINCE b628 (19 AT b837) ; SECONDS OF CALLS 9421 ; THE LAST RECORD: EVENT | 2026-12-20T03:39:13Z | THE WAIT ENDED ; module Zeta23.ThmD.WindowLocalHyps ; free_mb 5502 ; seconds 0
+CALL | 2026-12-20T03:39:13Z | Zeta23.ThmD.WindowLocalHyps | 52 s | exit 0 | least free 2042 MB | floor 1024 MB | BUILT | LEAN_NUM_THREADS=1 | free at start 5500 MB
+EVENT | 2026-12-20T03:41:30Z | DRIVER START ; mode run ; modules 135 ; built 131 ; todo 4 ; free_mb 5628 ; lean_num_threads 1
+CALL | 2026-12-20T03:41:30Z | Zeta23.ThmD.BridgeD | 36 s | exit 1 | least free 2487 MB | floor 2560 MB | STOPPED AT THE FLOOR | LEAN_NUM_THREADS=1 | free at start 5627 MB
+EVENT | 2026-12-20T03:42:06Z | LOWERED ATTEMPT OWED ; module Zeta23.ThmD.BridgeD
+EVENT | 2026-12-20T03:42:17Z | THE SEAT: THE LINE OF (5)(c) PRINTED TO THE AUTHOR, BY (5)(d) ; module Zeta23.ThmD.BridgeD ; line the module Zeta23.ThmD.BridgeD is next, at the lowered floor of 1,024 MB; programs the author can close on the host give it room; its call begins at the first reading of 5,000 MB free or more, read once a minute
+EVENT | 2026-12-20T03:42:23Z | THE WAIT FOR 5,000 MB FREE ; module Zeta23.ThmD.BridgeD ; free_mb 5817 ; at_once False
+EVENT | 2026-12-20T03:42:23Z | THE WAIT ENDED ; module Zeta23.ThmD.BridgeD ; free_mb 5817 ; seconds 0
+### AT THE STOP OF Zeta23.ThmD.BridgeD AT 2,560 MB (2026-12-20T03:42:32Z): MODULES BUILT AT THIS ACT 108 OF 112 ; IN ALL 127 OF 131 SINCE b628 (19 AT b837) ; SECONDS OF CALLS 9509 ; THE LAST RECORD: EVENT | 2026-12-20T03:42:23Z | THE WAIT ENDED ; module Zeta23.ThmD.BridgeD ; free_mb 5817 ; seconds 0
