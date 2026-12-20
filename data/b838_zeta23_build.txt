@@ -27,3 +27,16 @@ EVENT | 2026-12-20T00:47:13Z | THE SEAT: THE LINE OF (5)(c) PRINTED TO THE AUTHO
 EVENT | 2026-12-20T00:47:18Z | THE WAIT FOR 5,000 MB FREE ; module Zeta23.Taper.Params ; free_mb 5975 ; at_once False
 EVENT | 2026-12-20T00:47:18Z | THE WAIT ENDED ; module Zeta23.Taper.Params ; free_mb 5975 ; seconds 0
 ### AT THE STOP OF Zeta23.Taper.Params AT 2,560 MB (2026-12-20T00:47:23Z): MODULES BUILT AT THIS ACT 2 OF 112 ; IN ALL 21 OF 131 SINCE b628 (19 AT b837) ; SECONDS OF CALLS 2849 ; THE LAST RECORD: EVENT | 2026-12-20T00:47:18Z | THE WAIT ENDED ; module Zeta23.Taper.Params ; free_mb 5975 ; seconds 0
+CALL | 2026-12-20T00:47:18Z | Zeta23.Taper.Params | 50 s | exit 0 | least free 1794 MB | floor 1024 MB | BUILT | LEAN_NUM_THREADS=1 | free at start 5973 MB
+EVENT | 2026-12-20T00:49:23Z | DRIVER START ; mode run ; modules 135 ; built 26 ; todo 109 ; free_mb 5766 ; lean_num_threads 1
+CALL | 2026-12-20T00:49:23Z | Zeta23.Tail.Basic | 22 s | exit 0 | least free 4306 MB | floor 2560 MB | BUILT | LEAN_NUM_THREADS=1 | free at start 5765 MB
+CALL | 2026-12-20T00:49:45Z | Zeta23.Tail.Grid | 24 s | exit 0 | least free 4300 MB | floor 2560 MB | BUILT | LEAN_NUM_THREADS=1 | free at start 5829 MB
+CALL | 2026-12-20T00:50:09Z | Zeta23.Tail.Count | 26 s | exit 0 | least free 4173 MB | floor 2560 MB | BUILT | LEAN_NUM_THREADS=1 | free at start 5866 MB
+CALL | 2026-12-20T00:50:35Z | Zeta23.Tail.RankOne | 26 s | exit 0 | least free 4106 MB | floor 2560 MB | BUILT | LEAN_NUM_THREADS=1 | free at start 5893 MB
+CALL | 2026-12-20T00:51:01Z | Zeta23.Tail | 30 s | exit 0 | least free 4017 MB | floor 2560 MB | BUILT | LEAN_NUM_THREADS=1 | free at start 6006 MB
+CALL | 2026-12-20T00:51:31Z | Zeta23.Taper.Decay | 44 s | exit 1 | least free 2396 MB | floor 2560 MB | STOPPED AT THE FLOOR | LEAN_NUM_THREADS=1 | free at start 6052 MB
+EVENT | 2026-12-20T00:52:15Z | LOWERED ATTEMPT OWED ; module Zeta23.Taper.Decay
+EVENT | 2026-12-20T00:52:24Z | THE SEAT: THE LINE OF (5)(c) PRINTED TO THE AUTHOR, BY (5)(d) ; module Zeta23.Taper.Decay ; line the module Zeta23.Taper.Decay is next, at the lowered floor of 1,024 MB; programs the author can close on the host give it room; its call begins at the first reading of 5,000 MB free or more, read once a minute
+EVENT | 2026-12-20T00:52:28Z | THE WAIT FOR 5,000 MB FREE ; module Zeta23.Taper.Decay ; free_mb 5748 ; at_once False
+EVENT | 2026-12-20T00:52:28Z | THE WAIT ENDED ; module Zeta23.Taper.Decay ; free_mb 5748 ; seconds 0
+### AT THE STOP OF Zeta23.Taper.Decay AT 2,560 MB (2026-12-20T00:52:33Z): MODULES BUILT AT THIS ACT 8 OF 112 ; IN ALL 27 OF 131 SINCE b628 (19 AT b837) ; SECONDS OF CALLS 3071 ; THE LAST RECORD: EVENT | 2026-12-20T00:52:28Z | THE WAIT ENDED ; module Zeta23.Taper.Decay ; free_mb 5748 ; seconds 0
