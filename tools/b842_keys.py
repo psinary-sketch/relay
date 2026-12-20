@@ -626,10 +626,24 @@ def run(mode):
     if E.idcount(sect, I) or E.screened(sect)[0] or HM.count(sect):
         E.die('AN IDENTIFIER, THE ACCOUNT, A HOST FORM OR A SCREENED LINE IN THE BANK')
     wrote = []
-    # ### b842 (R452)(2)(fl): b837's reader of statements runs at (4)(f) as its own step (tools/b842_statements.py), not here; this step stays out
+    # ### b842 (R452)(4)(f), b837's step restored: the criterion paper's edition is its composition (at part 2's digest, by (a)) with the two
+    # ### statements set by tools/b842_statements.py, held to that reader's bank (data/b842_statements.json) before any edition is written
+    import b842_statements as ST
+    SJ = json.load(open(ST.BJSON, encoding='utf-8'))
+    for r, cb, _s in papers:
+        if r['source'] == ST.CRIT:
+            if r['verdict'] != 'EQUAL' or r['comp_sha'] != SJ['comp_sha'] or r['comp_bytes'] != SJ['comp_bytes'] or SJ['set'] != 2:
+                E.die('THE CRITERION PAPER`S COMPOSITION IS NOT THE ONE THE STATEMENTS BANK READ, OR NOT BOTH STATEMENTS SET')
+            ed_, _p = ST.edition_text(cb.decode('utf-8'))
+            eb_ = ed_.encode('utf-8')
+            if E.sha(eb_) != SJ['edition_sha'] or len(eb_) != SJ['edition_bytes']:
+                E.die('THE CRITERION PAPER WITH THE TWO STATEMENTS IS NOT AT THE STATEMENTS BANK`S DIGEST')
     for r, cb, _s in papers:
         if r['verdict'] not in ('EQUAL', 'COMPOSED UNDER (4)(d)'):
             continue
+        if r['source'] == ST.CRIT:
+            cb = ST.edition_text(cb.decode('utf-8'))[0].encode('utf-8')
+            r['edition_bytes'], r['edition_sha'], r['statements_set'] = len(cb), E.sha(cb), True
         dst = os.path.join(PP, *r['edition'].split('/'))
         with open(dst, 'xb') as f:
             f.write(cb)
@@ -640,7 +654,9 @@ def run(mode):
         wrote.append(r)
     W += ['', '## THE WRITE: edition | bytes | sha256 | read back | the source unchanged | at']
     W += ['  %s | %d | %s | %s | %s | %s' % (r['edition'], r.get('edition_bytes', r['comp_bytes']), r.get('edition_sha', r['comp_sha'])[:16], 'EQUAL' if r['read_back'] else 'DIFFERS',
-                                          r['source_unchanged'], r['written_at']) for r in wrote]
+                                          r['source_unchanged'], r['written_at'])
+          + (' | (4)(f): the composition at part 2`s %d bytes, %s ; the edition with the two statements %d bytes, %s (data/b842_statements.txt)' % (
+              r['comp_bytes'], r['comp_sha'][:16], r['edition_bytes'], r['edition_sha'][:16]) if r.get('statements_set') else '') for r in wrote]
     W += ['', '### ### **EDITIONS WRITTEN %d OF %d, EACH A NEW FILE BESIDE ITS SOURCE ; READ BACK EQUAL %d ; SOURCES UNCHANGED %d.**' % (
         len(wrote), N_PAPERS, sum(1 for r in wrote if r['read_back']), sum(1 for r in wrote if r['source_unchanged']))]
     with open(EBANK, 'x', encoding='utf-8', newline='\n') as f:
