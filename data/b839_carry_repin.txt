@@ -1,0 +1,140 @@
+b839 -- THE CARRY BY DIFF (tools/standing/carry.py): tools/b837_repin.py -> tools/b839_repin.py (2026-12-20T06:28:36Z)
+
+### the substitution alone (b837 -> b839, R447 -> R449); 450 lines, 46 changed
+### SHIFTED PAST WHAT EXISTS: :78 b839_repin; :79 b839_repin; :357 b839_repin
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b837_repin.py
+  +++ tools/b839_repin.py
+  @@ -1,2 +1,2 @@
+  -"""b837 (R447)(5)(a): THE RE-PIN READER OVER THE SEVENTEEN EDITIONS. b837, (R447)(2)(ew): "the re-pin reader and the builder run as b836 set them, at v0.63 for SIDE-explicit-formula and at the tag each
+  -other kernel's rows cite": carried from tools/b836_repin.py by tools/standing/carry.py (data/b837_carry_repin.txt; b836 -> b837, R446 -> R447),
+  +"""b839 (R449)(5)(a): THE RE-PIN READER OVER THE SEVENTEEN EDITIONS. b839, (R449)(2)(ew): "the re-pin reader and the builder run as b836 set them, at v0.63 for SIDE-explicit-formula and at the tag each
+  +other kernel's rows cite": carried from tools/b836_repin.py by tools/standing/carry.py (data/b839_carry_repin.txt; b836 -> b839, R446 -> R449),
+  @@ -6,2 +6,2 @@
+  -b837 (R447)(5)(a): THE RE-PIN READER OVER THE TWENTY EDITIONS. b837, (R447)(2)(et): carried from tools/b835_repin.py by
+  -tools/standing/carry.py (data/b837_carry_repin.txt; b835 -> b837, R445 -> R447), then by scratch mk_checks836.py N_EDS 20, the label
+  +b839 (R449)(5)(a): THE RE-PIN READER OVER THE TWENTY EDITIONS. b839, (R449)(2)(et): carried from tools/b835_repin.py by
+  +tools/standing/carry.py (data/b839_carry_repin.txt; b835 -> b839, R445 -> R449), then by scratch mk_checks836.py N_EDS 20, the label
+  @@ -15,2 +15,2 @@
+  -b837 (R447)(5)(a): THE RE-PIN READER OVER THE SIX EDITIONS. b837, (R447)(2)(eq): carried from tools/b834_repin.py by
+  -tools/standing/carry.py (data/b837_carry_repin.txt; b834 -> b837, R444 -> R447), then by scratch mk_checks835.py N_EDS 6, the label THE
+  +b839 (R449)(5)(a): THE RE-PIN READER OVER THE SIX EDITIONS. b839, (R449)(2)(eq): carried from tools/b834_repin.py by
+  +tools/standing/carry.py (data/b839_carry_repin.txt; b834 -> b839, R444 -> R449), then by scratch mk_checks835.py N_EDS 6, the label THE
+  @@ -20,2 +20,2 @@
+  -b837 (R447)(5)(a): THE RE-PIN READER OVER THE SEVEN EDITIONS. b837, (R447)(2)(en): carried from tools/b833_repin.py by
+  -tools/standing/carry.py (data/b837_carry_repin.txt; b833 -> b837, R443 -> R447), then by scratch mk_checks834.py N_EDS 7, the label THE
+  +b839 (R449)(5)(a): THE RE-PIN READER OVER THE SEVEN EDITIONS. b839, (R449)(2)(en): carried from tools/b833_repin.py by
+  +tools/standing/carry.py (data/b839_carry_repin.txt; b833 -> b839, R443 -> R449), then by scratch mk_checks834.py N_EDS 7, the label THE
+  @@ -25,2 +25,2 @@
+  -b837 (R447)(5)(a): THE RE-PIN READER OVER THE THREE EDITIONS. b837, (R447)(2)(ek): carried from tools/b828_repin.py by
+  -tools/standing/carry.py (data/b837_carry_repin.txt; b828 -> b837, R438 -> R447), then by scratch mk_checks833.py N_EDS 3, the label THE
+  +b839 (R449)(5)(a): THE RE-PIN READER OVER THE THREE EDITIONS. b839, (R449)(2)(ek): carried from tools/b828_repin.py by
+  +tools/standing/carry.py (data/b839_carry_repin.txt; b828 -> b839, R438 -> R449), then by scratch mk_checks833.py N_EDS 3, the label THE
+  @@ -31,2 +31,2 @@
+  -b837 (R447)(5)(a): THE RE-PIN READER OVER THE TWO EDITIONS. b837, (R447)(2)(dv): carried from tools/b827_repin.py by
+  -tools/standing/carry.py (data/b837_carry_repin.txt; b827 -> b837, R437 -> R447), then by scratch mk_checks828.py N_EDS 2, the label THE TWO
+  +b839 (R449)(5)(a): THE RE-PIN READER OVER THE TWO EDITIONS. b839, (R449)(2)(dv): carried from tools/b827_repin.py by
+  +tools/standing/carry.py (data/b839_carry_repin.txt; b827 -> b839, R437 -> R449), then by scratch mk_checks828.py N_EDS 2, the label THE TWO
+  @@ -35,2 +35,2 @@
+  -b837 (R447)(5)(a): THE RE-PIN READER OVER THE THREE EDITIONS. b837, (R447)(2)(ds): carried from tools/b826_repin.py by
+  -tools/standing/carry.py (data/b837_carry_repin.txt; b826 -> b837, R436 -> R447), then by scratch mk_checks827.py the labels (2)(dp) set to
+  +b839 (R449)(5)(a): THE RE-PIN READER OVER THE THREE EDITIONS. b839, (R449)(2)(ds): carried from tools/b826_repin.py by
+  +tools/standing/carry.py (data/b839_carry_repin.txt; b826 -> b839, R436 -> R449), then by scratch mk_checks827.py the labels (2)(dp) set to
+  @@ -39,1 +39,1 @@
+  -(b837, (R447)(2)(dp): "THE RE-PIN READER is run over the 3 editions
+  +(b839, (R449)(2)(dp): "THE RE-PIN READER is run over the 3 editions
+  @@ -42,1 +42,1 @@
+  -tools/b823_repin.py by tools/standing/carry.py (data/b837_carry_repin.txt), then by the Edit tool: N_EDS 3, the label THE THREE EDITIONS,
+  +tools/b823_repin.py by tools/standing/carry.py (data/b839_carry_repin.txt), then by the Edit tool: N_EDS 3, the label THE THREE EDITIONS,
+  @@ -46,1 +46,1 @@
+  -paragraph, as carried: (b837, (R447)(2)(dg): "THE RE-PIN READER is run over the 5 editions, its list
+  +paragraph, as carried: (b839, (R449)(2)(dg): "THE RE-PIN READER is run over the 5 editions, its list
+  @@ -48,2 +48,2 @@
+  -(data/b837_carry_repin.txt), then by scratch mk_checks823.py N_EDS 5 and the label THE FIVE EDITIONS. b822's paragraph, as carried:
+  -(b837, (R447)(2)(dd): "THE RE-PIN READER is run over the 8 editions, its list
+  +(data/b839_carry_repin.txt), then by scratch mk_checks823.py N_EDS 5 and the label THE FIVE EDITIONS. b822's paragraph, as carried:
+  +(b839, (R449)(2)(dd): "THE RE-PIN READER is run over the 8 editions, its list
+  @@ -51,2 +51,2 @@
+  -(data/b837_carry_repin.txt), then by the Edit tool N_EDS 8 and the label THE EIGHT EDITIONS. b822's paragraph, as carried:
+  -(b837, (R447)(2)(da) "THE RE-PIN READER is run over the 10 editions, its list
+  +(data/b839_carry_repin.txt), then by the Edit tool N_EDS 8 and the label THE EIGHT EDITIONS. b822's paragraph, as carried:
+  +(b839, (R449)(2)(da) "THE RE-PIN READER is run over the 10 editions, its list
+  @@ -54,2 +54,2 @@
+  -(data/b837_carry_repin.txt), then by the Edit tool N_EDS 10 and the label THE TEN EDITIONS. b822's paragraph, as carried (the substitution
+  -reads b837 and (R447) where b822 wrote b822 and (R432)): (R447)(2)(cx): "THE RE-PIN READER is run over the 20 editions, its list
+  +(data/b839_carry_repin.txt), then by the Edit tool N_EDS 10 and the label THE TEN EDITIONS. b822's paragraph, as carried (the substitution
+  +reads b839 and (R449) where b822 wrote b822 and (R432)): (R449)(2)(cx): "THE RE-PIN READER is run over the 20 editions, its list
+  @@ -57,2 +57,2 @@
+  -alone substituted (data/b837_carry_repin.txt); then by the Edit tool N_EDS 20, the label THE TWENTY EDITIONS, and the bank's head, the line
+  -of the rows named and its foot under (R447)(5)(a) and (N3). The lines below are b817's words, kept as history.)
+  +alone substituted (data/b839_carry_repin.txt); then by the Edit tool N_EDS 20, the label THE TWENTY EDITIONS, and the bank's head, the line
+  +of the rows named and its foot under (R449)(5)(a) and (N3). The lines below are b817's words, kept as history.)
+  @@ -61,1 +61,1 @@
+  -editions written (relay data/b837_editions.json, its papers whose verdict is EQUAL; The Control at Discriminant -23 not written by (4)(a)), at the papers' HEAD (read at the run and printed; relay data/b837_editions.json, the blob at its digest) read by the row
+  +editions written (relay data/b839_editions.json, its papers whose verdict is EQUAL; The Control at Discriminant -23 not written by (4)(a)), at the papers' HEAD (read at the run and printed; relay data/b839_editions.json, the blob at its digest) read by the row
+  @@ -78,2 +78,2 @@
+  -  python -X utf8 -u tools/b837_repin.py dry      prints the reading; writes nothing
+  -  python -X utf8 -u tools/b837_repin.py bank     the same, written to data/b837_repin.txt and data/b837_repin_rows.json (mode x)
+  +  python -X utf8 -u tools/b839_repin.py dry      prints the reading; writes nothing
+  +  python -X utf8 -u tools/b839_repin.py bank     the same, written to data/b839_repin.txt and data/b839_repin_rows.json (mode x)
+  @@ -92,1 +92,1 @@
+  -EDS = [e for e in json.load(io.open('D:/relay/data/b837_editions.json', encoding='utf-8'))['papers']
+  +EDS = [e for e in json.load(io.open('D:/relay/data/b839_editions.json', encoding='utf-8'))['papers']
+  @@ -94,1 +94,1 @@
+  -N_EDS = 17   # ### b837 ((R447)(2)(ew), (5)(a)): the seventeen editions written, each EQUAL to part 2; the count and the label set, nothing else
+  +N_EDS = 17   # ### b839 ((R449)(2)(ew), (5)(a)): the seventeen editions written, each EQUAL to part 2; the count and the label set, nothing else
+  @@ -96,1 +96,1 @@
+  -# ### data/b837_editions_accepted.json, The Control at Discriminant -23 v1.11, read the same way and banked apart (_accepted)
+  +# ### data/b839_editions_accepted.json, The Control at Discriminant -23 v1.11, read the same way and banked apart (_accepted)
+  @@ -99,1 +99,1 @@
+  -    EDS = [e for e in json.load(io.open('D:/relay/data/b837_editions_accepted.json', encoding='utf-8'))['papers']
+  +    EDS = [e for e in json.load(io.open('D:/relay/data/b839_editions_accepted.json', encoding='utf-8'))['papers']
+  @@ -102,1 +102,1 @@
+  -LABEL = 'THE CONTROL PAPER`S EDITION v1.11, ACCEPTED BY THE AUTHOR`S WORD [W9],' if ACC else 'THE SEVENTEEN EDITIONS'   # ### b837
+  +LABEL = 'THE CONTROL PAPER`S EDITION v1.11, ACCEPTED BY THE AUTHOR`S WORD [W9],' if ACC else 'THE SEVENTEEN EDITIONS'   # ### b839
+  @@ -130,1 +130,1 @@
+  -        if raw is None or not hashlib.sha256(raw).hexdigest().startswith(e.get('edition_sha', e['comp_sha'])[:16]):   # ### b837 (4)(e)
+  +        if raw is None or not hashlib.sha256(raw).hexdigest().startswith(e.get('edition_sha', e['comp_sha'])[:16]):   # ### b839 (4)(e)
+  @@ -294,1 +294,1 @@
+  -    # ### b837, (R447)(2)(ew) as b835 set it: "a control of each run and printed before its run over the editions: a row planted at v0.63 with a wrong line
+  +    # ### b839, (R449)(2)(ew) as b835 set it: "a control of each run and printed before its run over the editions: a row planted at v0.63 with a wrong line
+  @@ -306,1 +306,1 @@
+  -    # ### b837, (R447)(2)(ew): "a row planted at v0.61 reads as a row not at the newest tag" -- psi_criterion cited at SIDE-explicit-formula
+  +    # ### b839, (R449)(2)(ew): "a row planted at v0.61 reads as a row not at the newest tag" -- psi_criterion cited at SIDE-explicit-formula
+  @@ -317,1 +317,1 @@
+  -    return L, ok and len(cases) == 6   # ### b837: b806's four, the two at v0.63, and beside them the one at v0.61
+  +    return L, ok and len(cases) == 6   # ### b839: b806's four, the two at v0.63, and beside them the one at v0.61
+  @@ -321,1 +321,1 @@
+  -    """b837, (R447)(5)(a) and (2)(ew): a row is named where it reads otherwise than SAME, or where it cites SIDE-explicit-formula at a tag
+  +    """b839, (R449)(5)(a) and (2)(ew): a row is named where it reads otherwise than SAME, or where it cites SIDE-explicit-formula at a tag
+  @@ -357,1 +357,1 @@
+  -    H = ['b837 -- (R447)(5)(a): THE RE-PIN READER OVER THE NINETEEN EDITIONS, EACH CORRESPONDENCE ROW READ AT ITS KERNEL`S NEWEST TAG (tools/b837_repin.py, %s)' % time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+  +    H = ['b839 -- (R449)(5)(a): THE RE-PIN READER OVER THE NINETEEN EDITIONS, EACH CORRESPONDENCE ROW READ AT ITS KERNEL`S NEWEST TAG (tools/b839_repin.py, %s)' % time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+  @@ -385,1 +385,1 @@
+  -    # ### b837, (R447)(2)(ew): ONE TAG, v0.63 at 4a5ce557, the newest at the kernel's remote and in its clone
+  +    # ### b839, (R449)(2)(ew): ONE TAG, v0.63 at 4a5ce557, the newest at the kernel's remote and in its clone
+  @@ -423,1 +423,1 @@
+  -    # ### b837, (R447)(2)(ew) and (5)(a): a row is named where it reads otherwise than SAME, or where it cites SIDE-explicit-formula at
+  +    # ### b839, (R449)(2)(ew) and (5)(a): a row is named where it reads otherwise than SAME, or where it cites SIDE-explicit-formula at
+  @@ -427,1 +427,1 @@
+  -    H += ['', '## (5)(a) THE ROWS NAMED FOR THE CLOSING (reading otherwise than SAME at the tag the row cites, set beside the newest, or citing SIDE-explicit-formula at a tag other than v0.63; (R447)(2)(ew)): %d' % len(named)]
+  +    H += ['', '## (5)(a) THE ROWS NAMED FOR THE CLOSING (reading otherwise than SAME at the tag the row cites, set beside the newest, or citing SIDE-explicit-formula at a tag other than v0.63; (R449)(2)(ew)): %d' % len(named)]
+  @@ -431,1 +431,1 @@
+  -    H.append('### ### **b837 THE RE-PIN READER OVER THE NINETEEN EDITIONS: CONTROLS %s ; ROWS %d ; DISPOSITIONS %d: SAME %d, MOVED %d, STATEMENT DIFFERS %d, GONE %d, UNREAD %d ; CITING ANOTHER TAG %d ; UNREAD ROWS OF A SIX-CELL TABLE %d ; NAMED %d ; (N3) IN ITS PART %s.**' % (
+  +    H.append('### ### **b839 THE RE-PIN READER OVER THE NINETEEN EDITIONS: CONTROLS %s ; ROWS %d ; DISPOSITIONS %d: SAME %d, MOVED %d, STATEMENT DIFFERS %d, GONE %d, UNREAD %d ; CITING ANOTHER TAG %d ; UNREAD ROWS OF A SIX-CELL TABLE %d ; NAMED %d ; (N3) IN ITS PART %s.**' % (
+  @@ -436,1 +436,1 @@
+  -        with io.open('D:/relay/data/b837_repin%s.txt' % SFX, 'x', encoding='utf-8', newline='\n') as fh:
+  +        with io.open('D:/relay/data/b839_repin%s.txt' % SFX, 'x', encoding='utf-8', newline='\n') as fh:
+  @@ -438,1 +438,1 @@
+  -        with io.open('D:/relay/data/b837_repin_rows%s.json' % SFX, 'x', encoding='utf-8', newline='\n') as fh:
+  +        with io.open('D:/relay/data/b839_repin_rows%s.json' % SFX, 'x', encoding='utf-8', newline='\n') as fh:
+  @@ -442,1 +442,1 @@
+  -        print('written data/b837_repin%s.txt and data/b837_repin_rows%s.json' % (SFX, SFX))
+  +        print('written data/b839_repin%s.txt and data/b839_repin_rows%s.json' % (SFX, SFX))
+
+### ### **CARRIED tools/b839_repin.py ; LINES 450 ; CHANGED 46 ; SHIFTED 3 (WRITTEN BY --shifted) ; CITES OF AN ABSENT BANK 0**
