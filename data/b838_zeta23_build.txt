@@ -253,3 +253,11 @@ EVENT | 2026-12-20T02:21:04Z | THE SEAT: THE LINE OF (5)(c) PRINTED TO THE AUTHO
 EVENT | 2026-12-20T02:21:08Z | THE WAIT FOR 5,000 MB FREE ; module Zeta23.MV.Spacing ; free_mb 5674 ; at_once False
 EVENT | 2026-12-20T02:21:08Z | THE WAIT ENDED ; module Zeta23.MV.Spacing ; free_mb 5674 ; seconds 0
 ### AT THE STOP OF Zeta23.MV.Spacing AT 2,560 MB (2026-12-20T02:21:13Z): MODULES BUILT AT THIS ACT 43 OF 112 ; IN ALL 62 OF 131 SINCE b628 (19 AT b837) ; SECONDS OF CALLS 6071 ; THE LAST RECORD: EVENT | 2026-12-20T02:21:08Z | THE WAIT ENDED ; module Zeta23.MV.Spacing ; free_mb 5674 ; seconds 0
+CALL | 2026-12-20T02:21:08Z | Zeta23.MV.Spacing | 66 s | exit 0 | least free 1533 MB | floor 1024 MB | BUILT | LEAN_NUM_THREADS=1 | free at start 5673 MB
+EVENT | 2026-12-20T02:23:31Z | DRIVER START ; mode run ; modules 135 ; built 67 ; todo 68 ; free_mb 5686 ; lean_num_threads 1
+CALL | 2026-12-20T02:23:31Z | Zeta23.MV.Quadratic | 36 s | exit 1 | least free 2503 MB | floor 2560 MB | STOPPED AT THE FLOOR | LEAN_NUM_THREADS=1 | free at start 5686 MB
+EVENT | 2026-12-20T02:24:08Z | LOWERED ATTEMPT OWED ; module Zeta23.MV.Quadratic
+EVENT | 2026-12-20T02:24:16Z | THE SEAT: THE LINE OF (5)(c) PRINTED TO THE AUTHOR, BY (5)(d) ; module Zeta23.MV.Quadratic ; line the module Zeta23.MV.Quadratic is next, at the lowered floor of 1,024 MB; programs the author can close on the host give it room; its call begins at the first reading of 5,000 MB free or more, read once a minute
+EVENT | 2026-12-20T02:24:20Z | THE WAIT FOR 5,000 MB FREE ; module Zeta23.MV.Quadratic ; free_mb 5525 ; at_once False
+EVENT | 2026-12-20T02:24:20Z | THE WAIT ENDED ; module Zeta23.MV.Quadratic ; free_mb 5525 ; seconds 0
+### AT THE STOP OF Zeta23.MV.Quadratic AT 2,560 MB (2026-12-20T02:24:25Z): MODULES BUILT AT THIS ACT 44 OF 112 ; IN ALL 63 OF 131 SINCE b628 (19 AT b837) ; SECONDS OF CALLS 6173 ; THE LAST RECORD: EVENT | 2026-12-20T02:24:20Z | THE WAIT ENDED ; module Zeta23.MV.Quadratic ; free_mb 5525 ; seconds 0
