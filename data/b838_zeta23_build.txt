@@ -388,3 +388,11 @@ EVENT | 2026-12-20T03:26:03Z | THE SEAT: THE LINE OF (5)(c) PRINTED TO THE AUTHO
 EVENT | 2026-12-20T03:26:08Z | THE WAIT FOR 5,000 MB FREE ; module Zeta23.ThmD.PP ; free_mb 5878 ; at_once False
 EVENT | 2026-12-20T03:26:08Z | THE WAIT ENDED ; module Zeta23.ThmD.PP ; free_mb 5878 ; seconds 0
 ### AT THE STOP OF Zeta23.ThmD.PP AT 2,560 MB (2026-12-20T03:26:14Z): MODULES BUILT AT THIS ACT 103 OF 112 ; IN ALL 122 OF 131 SINCE b628 (19 AT b837) ; SECONDS OF CALLS 9007 ; THE LAST RECORD: EVENT | 2026-12-20T03:26:08Z | THE WAIT ENDED ; module Zeta23.ThmD.PP ; free_mb 5878 ; seconds 0
+CALL | 2026-12-20T03:26:08Z | Zeta23.ThmD.PP | 60 s | exit 0 | least free 1818 MB | floor 1024 MB | BUILT | LEAN_NUM_THREADS=1 | free at start 5876 MB
+EVENT | 2026-12-20T03:28:26Z | DRIVER START ; mode run ; modules 135 ; built 127 ; todo 8 ; free_mb 5745 ; lean_num_threads 1
+CALL | 2026-12-20T03:28:26Z | Zeta23.ThmD.Traces | 36 s | exit 1 | least free 2403 MB | floor 2560 MB | STOPPED AT THE FLOOR | LEAN_NUM_THREADS=1 | free at start 5746 MB
+EVENT | 2026-12-20T03:29:02Z | LOWERED ATTEMPT OWED ; module Zeta23.ThmD.Traces
+EVENT | 2026-12-20T03:29:23Z | THE SEAT: THE LINE OF (5)(c) PRINTED TO THE AUTHOR, BY (5)(d) ; module Zeta23.ThmD.Traces ; line the module Zeta23.ThmD.Traces is next, at the lowered floor of 1,024 MB; programs the author can close on the host give it room; its call begins at the first reading of 5,000 MB free or more, read once a minute
+EVENT | 2026-12-20T03:29:28Z | THE WAIT FOR 5,000 MB FREE ; module Zeta23.ThmD.Traces ; free_mb 5715 ; at_once False
+EVENT | 2026-12-20T03:29:28Z | THE WAIT ENDED ; module Zeta23.ThmD.Traces ; free_mb 5715 ; seconds 0
+### AT THE STOP OF Zeta23.ThmD.Traces AT 2,560 MB (2026-12-20T03:29:35Z): MODULES BUILT AT THIS ACT 104 OF 112 ; IN ALL 123 OF 131 SINCE b628 (19 AT b837) ; SECONDS OF CALLS 9103 ; THE LAST RECORD: EVENT | 2026-12-20T03:29:28Z | THE WAIT ENDED ; module Zeta23.ThmD.Traces ; free_mb 5715 ; seconds 0
