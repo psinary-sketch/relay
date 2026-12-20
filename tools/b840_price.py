@@ -91,10 +91,10 @@ LIKE = dict(
     ent839=span('b839', 39, 53),      # b839's fourteen entries before its question
     rec839=span('b839', 57, 59),      # b839's close tool set and its record close to its closing page, the root's wait inside
 )
-CHK = (('rest839', 'ac468f8b', 'aeca3061'), ('tools839', 'a3293cc9', '435c1b30'), ('carried837', 'c23af3a1', 'c013cce2'),
+CHK = (('rest839', 'ac468f8b', 'aeca3061'), ('tools839', 'b23fa702', '435c1b30'), ('carried837', 'c23af3a1', 'c013cce2'),
        ('eds839', 'f07875e0', '3965aad3'), ('chk839', '3965aad3', '368c41bc'), ('srch839', '368c41bc', '70e3feb4'),
        ('gtool839', '70e3feb4', 'a92e4c56'), ('gates839', 'a92e4c56', 'd57325a8'), ('etool839', 'd57325a8', '8fc5da80'),
-       ('ent839', '8fc5da80', '8a61ddaa'), ('rec839', 'a3293cc9', 'be4e46d2'))
+       ('ent839', '8fc5da80', '8a61ddaa'), ('rec839', 'b23fa702', 'be4e46d2'))
 for k, a_, b_ in CHK:
     assert LIKE[k]['ca'] == a_ and LIKE[k]['cb'] == b_, (k, LIKE[k])
 CLOSE = round(LIKE['rec839']['hx'] - ROOT_WAIT_839 / 3600.0, 2)
