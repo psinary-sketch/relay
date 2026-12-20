@@ -261,3 +261,12 @@ EVENT | 2026-12-20T02:24:16Z | THE SEAT: THE LINE OF (5)(c) PRINTED TO THE AUTHO
 EVENT | 2026-12-20T02:24:20Z | THE WAIT FOR 5,000 MB FREE ; module Zeta23.MV.Quadratic ; free_mb 5525 ; at_once False
 EVENT | 2026-12-20T02:24:20Z | THE WAIT ENDED ; module Zeta23.MV.Quadratic ; free_mb 5525 ; seconds 0
 ### AT THE STOP OF Zeta23.MV.Quadratic AT 2,560 MB (2026-12-20T02:24:25Z): MODULES BUILT AT THIS ACT 44 OF 112 ; IN ALL 63 OF 131 SINCE b628 (19 AT b837) ; SECONDS OF CALLS 6173 ; THE LAST RECORD: EVENT | 2026-12-20T02:24:20Z | THE WAIT ENDED ; module Zeta23.MV.Quadratic ; free_mb 5525 ; seconds 0
+CALL | 2026-12-20T02:24:20Z | Zeta23.MV.Quadratic | 68 s | exit 0 | least free 1826 MB | floor 1024 MB | BUILT | LEAN_NUM_THREADS=1 | free at start 5523 MB
+EVENT | 2026-12-20T02:26:43Z | DRIVER START ; mode run ; modules 135 ; built 68 ; todo 67 ; free_mb 5605 ; lean_num_threads 1
+CALL | 2026-12-20T02:26:43Z | Zeta23.MV.EigenIdentity | 30 s | exit 0 | least free 3981 MB | floor 2560 MB | BUILT | LEAN_NUM_THREADS=1 | free at start 5605 MB
+CALL | 2026-12-20T02:27:13Z | Zeta23.MV.Eigen | 32 s | exit 1 | least free 2548 MB | floor 2560 MB | STOPPED AT THE FLOOR | LEAN_NUM_THREADS=1 | free at start 5508 MB
+EVENT | 2026-12-20T02:27:45Z | LOWERED ATTEMPT OWED ; module Zeta23.MV.Eigen
+EVENT | 2026-12-20T02:27:52Z | THE SEAT: THE LINE OF (5)(c) PRINTED TO THE AUTHOR, BY (5)(d) ; module Zeta23.MV.Eigen ; line the module Zeta23.MV.Eigen is next, at the lowered floor of 1,024 MB; programs the author can close on the host give it room; its call begins at the first reading of 5,000 MB free or more, read once a minute
+EVENT | 2026-12-20T02:27:56Z | THE WAIT FOR 5,000 MB FREE ; module Zeta23.MV.Eigen ; free_mb 5562 ; at_once False
+EVENT | 2026-12-20T02:27:56Z | THE WAIT ENDED ; module Zeta23.MV.Eigen ; free_mb 5562 ; seconds 0
+### AT THE STOP OF Zeta23.MV.Eigen AT 2,560 MB (2026-12-20T02:28:01Z): MODULES BUILT AT THIS ACT 46 OF 112 ; IN ALL 65 OF 131 SINCE b628 (19 AT b837) ; SECONDS OF CALLS 6303 ; THE LAST RECORD: EVENT | 2026-12-20T02:27:56Z | THE WAIT ENDED ; module Zeta23.MV.Eigen ; free_mb 5562 ; seconds 0
