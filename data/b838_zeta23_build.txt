@@ -163,3 +163,11 @@ EVENT | 2026-12-20T01:42:22Z | THE SEAT: THE LINE OF (5)(c) PRINTED TO THE AUTHO
 EVENT | 2026-12-20T01:42:26Z | THE WAIT FOR 5,000 MB FREE ; module Zeta23.PrimeSideA.EndsE1 ; free_mb 5743 ; at_once False
 EVENT | 2026-12-20T01:42:26Z | THE WAIT ENDED ; module Zeta23.PrimeSideA.EndsE1 ; free_mb 5743 ; seconds 0
 ### AT THE STOP OF Zeta23.PrimeSideA.EndsE1 AT 2,560 MB (2026-12-20T01:42:31Z): MODULES BUILT AT THIS ACT 31 OF 112 ; IN ALL 50 OF 131 SINCE b628 (19 AT b837) ; SECONDS OF CALLS 4739 ; THE LAST RECORD: EVENT | 2026-12-20T01:42:26Z | THE WAIT ENDED ; module Zeta23.PrimeSideA.EndsE1 ; free_mb 5743 ; seconds 0
+CALL | 2026-12-20T01:42:26Z | Zeta23.PrimeSideA.EndsE1 | 90 s | exit 0 | least free 1599 MB | floor 1024 MB | BUILT | LEAN_NUM_THREADS=1 | free at start 5742 MB
+EVENT | 2026-12-20T01:44:54Z | DRIVER START ; mode run ; modules 135 ; built 55 ; todo 80 ; free_mb 5807 ; lean_num_threads 1
+CALL | 2026-12-20T01:44:54Z | Zeta23.PrimeSideA.EndsWeighted | 52 s | exit 1 | least free 2374 MB | floor 2560 MB | STOPPED AT THE FLOOR | LEAN_NUM_THREADS=1 | free at start 5808 MB
+EVENT | 2026-12-20T01:45:46Z | LOWERED ATTEMPT OWED ; module Zeta23.PrimeSideA.EndsWeighted
+EVENT | 2026-12-20T01:45:54Z | THE SEAT: THE LINE OF (5)(c) PRINTED TO THE AUTHOR, BY (5)(d) ; module Zeta23.PrimeSideA.EndsWeighted ; line the module Zeta23.PrimeSideA.EndsWeighted is next, at the lowered floor of 1,024 MB; programs the author can close on the host give it room; its call begins at the first reading of 5,000 MB free or more, read once a minute
+EVENT | 2026-12-20T01:45:59Z | THE WAIT FOR 5,000 MB FREE ; module Zeta23.PrimeSideA.EndsWeighted ; free_mb 5829 ; at_once False
+EVENT | 2026-12-20T01:45:59Z | THE WAIT ENDED ; module Zeta23.PrimeSideA.EndsWeighted ; free_mb 5829 ; seconds 0
+### AT THE STOP OF Zeta23.PrimeSideA.EndsWeighted AT 2,560 MB (2026-12-20T01:46:03Z): MODULES BUILT AT THIS ACT 32 OF 112 ; IN ALL 51 OF 131 SINCE b628 (19 AT b837) ; SECONDS OF CALLS 4881 ; THE LAST RECORD: EVENT | 2026-12-20T01:45:59Z | THE WAIT ENDED ; module Zeta23.PrimeSideA.EndsWeighted ; free_mb 5829 ; seconds 0
