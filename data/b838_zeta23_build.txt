@@ -144,3 +144,12 @@ EVENT | 2026-12-20T01:33:41Z | THE SEAT: THE LINE OF (5)(c) PRINTED TO THE AUTHO
 EVENT | 2026-12-20T01:33:45Z | THE WAIT FOR 5,000 MB FREE ; module Zeta23.PrimeSideA.CrossMuP ; free_mb 6117 ; at_once False
 EVENT | 2026-12-20T01:33:45Z | THE WAIT ENDED ; module Zeta23.PrimeSideA.CrossMuP ; free_mb 6117 ; seconds 0
 ### AT THE STOP OF Zeta23.PrimeSideA.CrossMuP AT 2,560 MB (2026-12-20T01:33:49Z): MODULES BUILT AT THIS ACT 27 OF 112 ; IN ALL 46 OF 131 SINCE b628 (19 AT b837) ; SECONDS OF CALLS 4457 ; THE LAST RECORD: EVENT | 2026-12-20T01:33:45Z | THE WAIT ENDED ; module Zeta23.PrimeSideA.CrossMuP ; free_mb 6117 ; seconds 0
+CALL | 2026-12-20T01:33:45Z | Zeta23.PrimeSideA.CrossMuP | 54 s | exit 0 | least free 2132 MB | floor 1024 MB | BUILT | LEAN_NUM_THREADS=1 | free at start 6113 MB
+EVENT | 2026-12-20T01:35:49Z | DRIVER START ; mode run ; modules 135 ; built 51 ; todo 84 ; free_mb 5370 ; lean_num_threads 1
+CALL | 2026-12-20T01:35:49Z | Zeta23.PiFacts | 54 s | exit 0 | least free 3281 MB | floor 2560 MB | BUILT | LEAN_NUM_THREADS=1 | free at start 5370 MB
+CALL | 2026-12-20T01:36:43Z | Zeta23.PrimeSideA.EndsCore | 34 s | exit 1 | least free 2546 MB | floor 2560 MB | STOPPED AT THE FLOOR | LEAN_NUM_THREADS=1 | free at start 5546 MB
+EVENT | 2026-12-20T01:37:17Z | LOWERED ATTEMPT OWED ; module Zeta23.PrimeSideA.EndsCore
+EVENT | 2026-12-20T01:37:25Z | THE SEAT: THE LINE OF (5)(c) PRINTED TO THE AUTHOR, BY (5)(d) ; module Zeta23.PrimeSideA.EndsCore ; line the module Zeta23.PrimeSideA.EndsCore is next, at the lowered floor of 1,024 MB; programs the author can close on the host give it room; its call begins at the first reading of 5,000 MB free or more, read once a minute
+EVENT | 2026-12-20T01:37:30Z | THE WAIT FOR 5,000 MB FREE ; module Zeta23.PrimeSideA.EndsCore ; free_mb 5602 ; at_once False
+EVENT | 2026-12-20T01:37:30Z | THE WAIT ENDED ; module Zeta23.PrimeSideA.EndsCore ; free_mb 5602 ; seconds 0
+### AT THE STOP OF Zeta23.PrimeSideA.EndsCore AT 2,560 MB (2026-12-20T01:37:34Z): MODULES BUILT AT THIS ACT 29 OF 112 ; IN ALL 48 OF 131 SINCE b628 (19 AT b837) ; SECONDS OF CALLS 4599 ; THE LAST RECORD: EVENT | 2026-12-20T01:37:30Z | THE WAIT ENDED ; module Zeta23.PrimeSideA.EndsCore ; free_mb 5602 ; seconds 0
