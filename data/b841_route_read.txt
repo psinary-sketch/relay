@@ -1,0 +1,81 @@
+b841 -- (R451)(3)(f): THE ROUTE READ, BEFORE A LINE OF THE BUILD IS WRITTEN (2026-12-20)
+
+### Mathlib at the kernel`s pin de5ce8a9 (lakefile.lean at v0.18.0), read from a shallow fetch of that one commit into the seat`s scratch
+### folder (its commit date read 2026-08-11T00:21:07Z), by git grep and git show; no toolchain was run for this bank. The kernel`s files read at
+### v0.18.0 (3ab443b2) by git show. Each lead of [T](6): FOUND AS GIVEN, FOUND UNDER ANOTHER NAME (with the name), or NOT FOUND.
+
+## THE PIN: lakefile.lean at v0.18.0 requires mathlib @ "de5ce8a9" -> EQUAL TO THE FETCH ; lean-toolchain leanprover/lean4:v4.34.0-rc1
+
+## THE KERNEL AT v0.18.0
+  SIDELvConservation/CouplingsAtPhi.lean | 396 line ends, sha256 556b2974 | read whole by the seat: C2_halfplane_nonvanishing :67, C4_modularity :99, C5_input :111 (definitions); C2_halfplane_nonvanishing_at_Phi :181, C5_input_at_Phi :237, C4_modularity_at_Phi :290 (discharges); the namespace SIDELvConservation, open Complex HurwitzZeta Set MeasureTheory
+  SIDELvConservation/T1_MellinFactorization.lean | 77 line ends, sha256 fa03717a | Phi at :26
+  SIDELvConservation/T2_SDarkness.lean | 108 line ends, sha256 3e2d973c | completedRiemannZeta_eq_mellinPhi at :66 (cited by C2 at Phi)
+    :67-:68  def C2_halfplane_nonvanishing : Coupling := fun (Φ : ℝ → ℂ) => ∀ s : ℂ, 1 < s.re → mellin Φ (s / 2) ≠ 0
+    :99-:104  def C4_modularity : Coupling := fun (Φ : ℝ → ℂ) => ∃ F : ℂ → ℂ, (∀ τ : ℂ, 0 < τ.im → DifferentiableAt ℂ F τ) ∧ (∀ t : ℝ, 0 < t → F (Complex.I * t) = 2 * Φ t + 1) ∧ (∀ τ : ℂ, F (2 + τ) = F τ) ∧ (∀ τ : ℂ, 0 < τ.im → F (-1 / τ) = (-Complex.I * τ) ^ (1 / 2 : ℂ) * F τ)
+    :111-:113  def C5_input : Coupling := fun (Φ : ℝ → ℂ) => ∃ μ : ℤ → ℝ, (∀ n : ℤ, 0 ≤ μ n) ∧ ∀ t : ℝ, 0 < t → HasSum (fun n : ℤ => ((Real.exp (-Real.pi * μ n * t) : ℝ) : ℂ)) (2 * Φ t + 1)
+    T1 :26  noncomputable def Phi : ℝ → ℂ := fun t => ((evenKernel 0 t : ℂ) - 1) / 2
+
+## THE LEADS OF [T](6) AND THE NAMES THE STEPS USE, AT THE PIN
+  [Step 1] differentiableOn_tsum_of_summable_norm -> FOUND AS GIVEN (1 declaration)
+      Mathlib/Analysis/Complex/LocallyUniformLimit.lean:171  [namespaces opened above: Complex]
+        theorem differentiableOn_tsum_of_summable_norm {u : ι → ℝ} (hu : Summable u) (hf : ∀ i : ι, DifferentiableOn ℂ (F i) U) (hU : IsOpen U) (hF_le : ∀ (i : ι) (w : ℂ), w ∈ U → ‖F i w‖ ≤ u i) : DifferentiableOn ℂ (fun w : ℂ => ∑' i : ι, F i w) U := by
+  [Step 1] norm_tsum_le_tsum_norm -> FOUND AS GIVEN (1 declaration)
+      Mathlib/Analysis/Normed/Group/InfiniteSum.lean:149  [namespaces opened above: none]
+        theorem norm_tsum_le_tsum_norm {f : ι → E} (hf : Summable fun i => ‖f i‖) : ‖∑' i, f i‖ ≤ ∑' i, ‖f i‖ :=
+  [Step 2] AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq -> FOUND AS GIVEN (1 declaration)
+      Mathlib/Analysis/Analytic/IsolatedZeros.lean:238  [namespaces opened above: HasSum, HasFPowerSeriesAt, AnalyticAt, AnalyticOnNhd]
+        theorem eqOn_of_preconnected_of_frequently_eq (hf : AnalyticOnNhd 𝕜 f U) (hg : AnalyticOnNhd 𝕜 g U) (hU : IsPreconnected U) (h₀ : z₀ ∈ U) (hfg : ∃ᶠ z in 𝓝[≠] z₀, f z = g z) : EqOn f g U := by
+  [Step 2] DifferentiableOn.analyticOnNhd -> FOUND AS GIVEN (1 declaration)
+      Mathlib/Analysis/Complex/CauchyIntegral.lean:631  [namespaces opened above: Complex]
+        theorem _root_.DifferentiableOn.analyticOnNhd {s : Set ℂ} {f : ℂ → E} (hd : DifferentiableOn ℂ f s) (hs : IsOpen s) : AnalyticOnNhd ℂ f s := fun _z hz => hd.analyticAt (hs.mem_nhds hz)
+  [Step 2] the right half-plane convex, so preconnected -> FOUND AS GIVEN (1 declaration)
+      Mathlib/Analysis/Convex/PathConnected.lean:95  [namespaces opened above: Path]
+        protected theorem Convex.isPreconnected {s : Set E} (h : Convex ℝ s) : IsPreconnected s :=
+  [Step 5] MeasureTheory.integral_undef -> FOUND AS GIVEN (5 declarations)
+      Mathlib/MeasureTheory/Integral/Bochner/Basic.lean:202  [namespaces opened above: MeasureTheory]
+        theorem integral_undef {f : α → G} (h : ¬Integrable f μ) : ∫ a, f a ∂μ = 0 := by
+      Mathlib/MeasureTheory/Integral/CircleAverage.lean:62  [namespaces opened above: Real]
+        theorem circleAverage.integral_undef (hf : ¬CircleIntegrable f c R) : circleAverage f c R = 0 := by
+      Mathlib/MeasureTheory/Integral/CircleIntegral.lean:477  [namespaces opened above: CircleIntegrable, circleIntegral]
+        theorem integral_undef {f : ℂ → E} {c : ℂ} {R : ℝ} (hf : ¬CircleIntegrable f c R) : (∮ z in C(c, R), f z) = 0 :=
+      Mathlib/MeasureTheory/Integral/IntervalIntegral/Basic.lean:709  [namespaces opened above: IntervalIntegrable, intervalIntegral]
+        nonrec theorem integral_undef (h : ¬IntervalIntegrable f μ a b) : ∫ x in a..b, f x ∂μ = 0 := by
+  [Step 5] the definition of mellin -> FOUND AS GIVEN (1 declaration)
+      Mathlib/Analysis/MellinTransform.lean:91  [namespaces opened above: none]
+        def mellin (f : ℝ → E) (s : ℂ) : E :=
+  [Step 5] the decay of evenKernel 0 t - 1 -> FOUND AS GIVEN (1 declaration)
+      Mathlib/NumberTheory/LSeries/HurwitzZetaEven.lean:223  [namespaces opened above: HurwitzZeta]
+        lemma isBigO_atTop_evenKernel_sub (a : UnitAddCircle) : ∃ p : ℝ, 0 < p ∧ (evenKernel a · - (if a = 0 then 1 else 0)) =O[atTop] (rexp <| -p * ·) := by
+  [Step 4] evenKernel (the kernel of Phi) -> FOUND AS GIVEN (1 declaration)
+      Mathlib/NumberTheory/LSeries/HurwitzZetaEven.lean:65  [namespaces opened above: HurwitzZeta]
+        @[irreducible] def evenKernel (a : UnitAddCircle) (x : ℝ) : ℝ :=
+  [Step 4] evenKernel_def (the bridge C4 at Phi uses) -> FOUND AS GIVEN (1 declaration)
+      Mathlib/NumberTheory/LSeries/HurwitzZetaEven.lean:77  [namespaces opened above: HurwitzZeta]
+        lemma evenKernel_def (a x : ℝ) : ↑(evenKernel ↑a x) = cexp (-π * a ^ 2 * x) * jacobiTheta₂ (a * I * x) (I * x) := by
+  [Step 4] hasSum_int_evenKernel (C5 at Phi) -> FOUND AS GIVEN (1 declaration)
+      Mathlib/NumberTheory/LSeries/HurwitzZetaEven.lean:163  [namespaces opened above: HurwitzZeta]
+        lemma hasSum_int_evenKernel (a : ℝ) {t : ℝ} (ht : 0 < t) : HasSum (fun n : ℤ ↦ rexp (-π * (n + a) ^ 2 * t)) (evenKernel a t) := by
+  [[T](1)] jacobiTheta -> FOUND AS GIVEN (1 declaration)
+      Mathlib/NumberTheory/ModularForms/JacobiTheta/OneVariable.lean:29  [namespaces opened above: none]
+        noncomputable def jacobiTheta (τ : ℂ) : ℂ := ∑' n : ℤ, cexp (π * I * (n : ℂ) ^ 2 * τ)
+  [Step 4] jacobiTheta_eq_jacobiTheta₂ (C4 at Phi) -> FOUND AS GIVEN (1 declaration)
+      Mathlib/NumberTheory/ModularForms/JacobiTheta/OneVariable.lean:31  [namespaces opened above: none]
+        lemma jacobiTheta_eq_jacobiTheta₂ (τ : ℂ) : jacobiTheta τ = jacobiTheta₂ 0 τ :=
+  [[T](4)] jacobiTheta_two_add (C4 at Phi) -> FOUND AS GIVEN (1 declaration)
+      Mathlib/NumberTheory/ModularForms/JacobiTheta/OneVariable.lean:34  [namespaces opened above: none]
+        theorem jacobiTheta_two_add (τ : ℂ) : jacobiTheta (2 + τ) = jacobiTheta τ := by
+  [[T](4)] jacobiTheta_S_smul (C4 at Phi) -> FOUND AS GIVEN (1 declaration)
+      Mathlib/NumberTheory/ModularForms/JacobiTheta/OneVariable.lean:43  [namespaces opened above: none]
+        theorem jacobiTheta_S_smul (τ : ℍ) : jacobiTheta ↑(ModularGroup.S • τ) = (-I * τ) ^ (1 / 2 : ℂ) * jacobiTheta τ := by
+  [[T](4)] differentiableAt_jacobiTheta (C4 at Phi) -> FOUND AS GIVEN (1 declaration)
+      Mathlib/NumberTheory/ModularForms/JacobiTheta/OneVariable.lean:121  [namespaces opened above: none]
+        theorem differentiableAt_jacobiTheta {τ : ℂ} (hτ : 0 < im τ) : DifferentiableAt ℂ jacobiTheta τ := by
+  [Step 3] the complex power at a positive real (Step 3) -> FOUND AS GIVEN (1 declaration)
+      Mathlib/Analysis/SpecialFunctions/Pow/Real.lean:282  [namespaces opened above: Real, Complex]
+        theorem ofReal_cpow {x : ℝ} (hx : 0 ≤ x) (y : ℝ) : ((x ^ y : ℝ) : ℂ) = (x : ℂ) ^ (y : ℂ) := by
+
+## data/b538_couplings.txt, the lines on the families each coupling leaves (read whole, 12 line ends)
+  :4 C2_halfplane_nonvanishing   CouplingsAtPhi.lean:72-73     UP TO A FAMILY  -- a condition on mellin Φ on 1 < re s, not on the values of Φ
+  :6 C4_modularity               CouplingsAtPhi.lean:108-113   UP TO A FAMILY  -- Φ = (F(i t) - 1)/2 for some F holomorphic on ℍ with the T- and S-laws; no growth condition at the cusps, so F is not pinned
+  :7 C5_input                    CouplingsAtPhi.lean:120-122   UP TO A FAMILY  -- 2Φ + 1 a heat trace of some non-negative spectrum μ; μ free
+  :12 ### Whether the seven JOINTLY pin Φ to Phi (a Hamburger-type uniqueness) is not decided here.
