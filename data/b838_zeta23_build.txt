@@ -187,3 +187,11 @@ EVENT | 2026-12-20T01:52:45Z | THE SEAT: THE LINE OF (5)(c) PRINTED TO THE AUTHO
 EVENT | 2026-12-20T01:52:50Z | THE WAIT FOR 5,000 MB FREE ; module Zeta23.PrimeSideA.EndsE2 ; free_mb 5859 ; at_once False
 EVENT | 2026-12-20T01:52:50Z | THE WAIT ENDED ; module Zeta23.PrimeSideA.EndsE2 ; free_mb 5859 ; seconds 0
 ### AT THE STOP OF Zeta23.PrimeSideA.EndsE2 AT 2,560 MB (2026-12-20T01:52:54Z): MODULES BUILT AT THIS ACT 34 OF 112 ; IN ALL 53 OF 131 SINCE b628 (19 AT b837) ; SECONDS OF CALLS 5115 ; THE LAST RECORD: EVENT | 2026-12-20T01:52:50Z | THE WAIT ENDED ; module Zeta23.PrimeSideA.EndsE2 ; free_mb 5859 ; seconds 0
+CALL | 2026-12-20T01:52:50Z | Zeta23.PrimeSideA.EndsE2 | 68 s | exit 0 | least free 1849 MB | floor 1024 MB | BUILT | LEAN_NUM_THREADS=1 | free at start 5857 MB
+EVENT | 2026-12-20T01:55:12Z | DRIVER START ; mode run ; modules 135 ; built 58 ; todo 77 ; free_mb 5594 ; lean_num_threads 1
+CALL | 2026-12-20T01:55:12Z | Zeta23.PrimeSideA.Ends | 42 s | exit 1 | least free 2403 MB | floor 2560 MB | STOPPED AT THE FLOOR | LEAN_NUM_THREADS=1 | free at start 5594 MB
+EVENT | 2026-12-20T01:55:54Z | LOWERED ATTEMPT OWED ; module Zeta23.PrimeSideA.Ends
+EVENT | 2026-12-20T01:56:01Z | THE SEAT: THE LINE OF (5)(c) PRINTED TO THE AUTHOR, BY (5)(d) ; module Zeta23.PrimeSideA.Ends ; line the module Zeta23.PrimeSideA.Ends is next, at the lowered floor of 1,024 MB; programs the author can close on the host give it room; its call begins at the first reading of 5,000 MB free or more, read once a minute
+EVENT | 2026-12-20T01:56:05Z | THE WAIT FOR 5,000 MB FREE ; module Zeta23.PrimeSideA.Ends ; free_mb 5839 ; at_once False
+EVENT | 2026-12-20T01:56:05Z | THE WAIT ENDED ; module Zeta23.PrimeSideA.Ends ; free_mb 5839 ; seconds 0
+### AT THE STOP OF Zeta23.PrimeSideA.Ends AT 2,560 MB (2026-12-20T01:56:10Z): MODULES BUILT AT THIS ACT 35 OF 112 ; IN ALL 54 OF 131 SINCE b628 (19 AT b837) ; SECONDS OF CALLS 5225 ; THE LAST RECORD: EVENT | 2026-12-20T01:56:05Z | THE WAIT ENDED ; module Zeta23.PrimeSideA.Ends ; free_mb 5839 ; seconds 0
