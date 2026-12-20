@@ -1,0 +1,239 @@
+b840 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b839_close.py -> tools/b840_close.py (2026-12-20T15:35:00Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b839 -> b840, b838 -> b839, R449 -> R450, R448 -> R449); 522 lines, 87 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b839_tool_repairs.txt AND data/b839_repairdiff_close.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b839; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b839_close.py
+  +++ tools/b840_close.py
+  @@ -2,3 +2,3 @@
+  -"""tools/b839_close.py -- b839, (R449)(2): THE RECORD CLOSE, AND THE COUNT OF (10).
+  -b839's own: carried from tools/b837_close.py (data/b839_carry_close.txt) and set by scratch splice_close839.py at the close: the constants
+  -to b839's opening row, ceiling and hours (data/b839_price.txt) ; the texts of (11) and (12) for (R449) ; closing() written for this act on the
+  +"""tools/b840_close.py -- b840, (R450)(2): THE RECORD CLOSE, AND THE COUNT OF (10).
+  +b840's own: carried from tools/b837_close.py (data/b840_carry_close.txt) and set by scratch splice_close839.py at the close: the constants
+  +to b840's opening row, ceiling and hours (data/b840_price.txt) ; the texts of (11) and (12) for (R450) ; closing() written for this act on the
+  @@ -6,1 +6,1 @@
+  -the clauses (2)(ew), (ex), (ey) and (3)(g); (12) as (R449) names it. The words below are b836's as carried.
+  +the clauses (2)(ew), (ex), (ey) and (3)(g); (12) as (R450) names it. The words below are b836's as carried.
+  @@ -8,4 +8,4 @@
+  -b835's close (tools/b835_close.py) carried under this act's name by tools/standing/carry.py ((R449)(2)(et), "the close"; b835 -> b839,
+  -R445 -> R449, --shifted) and set by hand (Edit): b790's close (tools/b790_close.py) read as a module, its helpers and its scan arms used
+  -unchanged in what they read, with its act-level names set to this act's at import; b839's keys tool read for its identifiers alone. The
+  -scans() route is b835's unchanged. Its history before b839 stands in tools/b835_close.py's docstring.
+  +b835's close (tools/b835_close.py) carried under this act's name by tools/standing/carry.py ((R450)(2)(et), "the close"; b835 -> b840,
+  +R445 -> R450, --shifted) and set by hand (Edit): b790's close (tools/b790_close.py) read as a module, its helpers and its scan arms used
+  +unchanged in what they read, with its act-level names set to this act's at import; b840's keys tool read for its identifiers alone. The
+  +scans() route is b835's unchanged. Its history before b840 stands in tools/b835_close.py's docstring.
+  @@ -13,2 +13,2 @@
+  -CHANGED AT b839 FROM b835's (carried by tools/standing/carry.py --shifted, data/b839_carry_close.txt; set by the Edit tool): twenty papers
+  -by 439 keys in part 2's order, groups X, S, R and V (22, 34, 362 and 21); the check of (5)(d) from data/b839_sentences.txt's foot (the 22
+  +CHANGED AT b840 FROM b835's (carried by tools/standing/carry.py --shifted, data/b840_carry_close.txt; set by the Edit tool): twenty papers
+  +by 439 keys in part 2's order, groups X, S, R and V (22, 34, 362 and 21); the check of (5)(d) from data/b840_sentences.txt's foot (the 22
+  @@ -18,1 +18,1 @@
+  -7.38, 11:24:01Z, the root's wait apart); the clauses of (2) as (R449)(2) names them, (et), (eu) and (ev). Committed before any run.
+  +7.38, 11:24:01Z, the root's wait apart); the clauses of (2) as (R450)(2) names them, (et), (eu) and (ev). Committed before any run.
+  @@ -20,2 +20,2 @@
+  -  python -X utf8 -u tools/b839_close.py scans dry|bank
+  -  python -X utf8 -u tools/b839_close.py closing dry|write
+  +  python -X utf8 -u tools/b840_close.py scans dry|bank
+  +  python -X utf8 -u tools/b840_close.py closing dry|write
+  @@ -40,3 +40,3 @@
+  -import b839_worklist as K   # noqa: E402
+  -import b839_keys as KT      # noqa: E402  (its identifiers alone, for the planted control)
+  -import b839_gate as GT      # noqa: E402  (ORDER, EDITIONS, EARLIER, TITLES: the twenty papers and their editions)
+  +import b840_worklist as K   # noqa: E402
+  +import b840_keys as KT      # noqa: E402  (its identifiers alone, for the planted control)
+  +import b840_gate as GT      # noqa: E402  (ORDER, EDITIONS, EARLIER, TITLES: the twenty papers and their editions)
+  @@ -45,1 +45,1 @@
+  -ACT = 'b839'
+  +ACT = 'b840'
+  @@ -47,3 +47,3 @@
+  -OPENING = '2026-12-20T05:20:51Z'        # ### b839: the opening row, step 1 (relay 0eeafa76)
+  -CEILING_END = '2026-12-20T14:55:39Z'    # ### 9.58 h by (3)(b), the price table's sum, the root's wait apart (data/b839_price.txt)
+  -LAST_GATE_BY, CLOSE_BY = '2026-12-20T11:20:51Z', '2026-12-20T13:55:03Z'   # ### data/b839_price.txt: hours 6.00 and 8.57, the root's wait apart
+  +OPENING = '2026-12-20T05:20:51Z'        # ### b840: the opening row, step 1 (relay 0eeafa76)
+  +CEILING_END = '2026-12-20T14:55:39Z'    # ### 9.58 h by (3)(b), the price table's sum, the root's wait apart (data/b840_price.txt)
+  +LAST_GATE_BY, CLOSE_BY = '2026-12-20T11:20:51Z', '2026-12-20T13:55:03Z'   # ### data/b840_price.txt: hours 6.00 and 8.57, the root's wait apart
+  @@ -52,5 +52,5 @@
+  -ERRATA_AT = None                        # ### b839: the lines of (9) NOT MADE, carried by the closing (the ceiling)
+  -SCANS = 'b839_close_scans'
+  -CLOSING = 'b839_closing.txt'
+  -HOOK_BANK = 'data/b839_hook_refusals.txt'
+  -GATED_AT = '494fbfdc'   # ### b839: the gated repository's main at the act's start ((R449)'s scope read)
+  +ERRATA_AT = None                        # ### b840: the lines of (9) NOT MADE, carried by the closing (the ceiling)
+  +SCANS = 'b840_close_scans'
+  +CLOSING = 'b840_closing.txt'
+  +HOOK_BANK = 'data/b840_hook_refusals.txt'
+  +GATED_AT = '494fbfdc'   # ### b840: the gated repository's main at the act's start ((R450)'s scope read)
+  @@ -63,3 +63,3 @@
+  -RELAY_CAP = 'b839_relay_push-b839-preroot_push_out.txt'
+  -PP_CAP = 'b839_PLACE-papers_push-b839-preroot_push_out.txt'
+  -SAFE_CAP = 'b839_Leveled-Foundations-Safe_push-b839-safe_push_out.txt'
+  +RELAY_CAP = 'b840_relay_push-b840-preroot_push_out.txt'
+  +PP_CAP = 'b840_PLACE-papers_push-b840-preroot_push_out.txt'
+  +SAFE_CAP = 'b840_Leveled-Foundations-Safe_push-b840-safe_push_out.txt'
+  @@ -78,1 +78,1 @@
+  -        L = io.open(os.path.join(D, 'b839_gate_read_%s.txt' % k), encoding='utf-8').read().split('\n')
+  +        L = io.open(os.path.join(D, 'b840_gate_read_%s.txt' % k), encoding='utf-8').read().split('\n')
+  @@ -89,1 +89,1 @@
+  -            out.append('%s (data/b839_gate_read_%s.txt :%d) %s' % (k, k, i + 1, l[5:].strip()[:260]))
+  +            out.append('%s (data/b840_gate_read_%s.txt :%d) %s' % (k, k, i + 1, l[5:].strip()[:260]))
+  @@ -101,2 +101,2 @@
+  -    'THE LINES OF (9), NOT MADE AT THIS ACT, the ceiling their cause: the wait of the question of (6)(e), 3.67 h inside the ceiling ((3)(a)), left 0.34 h to the hour the close must begin, and the author`s word at 13:46Z ("go on") took the close before them: (9)(a) [L1] to OPEN_TRAILS ; (9)(b) the dated lines of ERRATA for the seventeen editions, those of A Place to Stand, The Instructions, The Pair and The Third Identity Element saying the earlier editions gave the law under the whole modular group ; (9)(d) [L2] to W-ORD-EPSTEIN-CLASSICAL ; (9)(e) [L3] to W-ORD-ZETA23-SERIAL-BUILD, in the sentence READ, THE AXIOMS EQUAL (data/b839_zeta23_axioms.txt :28) -- each to the next act, by the texts of data/b839_texts.txt as delivered. The registry rows of (9)(c) were MADE at component 1 (papers 0a39e263).',
+  -    'FOR THE NAVIGATOR`S SEAT, BEFORE THE RECORDS: a whole read of each of the twenty at the editions this act leaves inside ; each item of this act`s gates, five, by its line below, each carried by its line ((6)(e), the answer "Enter each, items carried") ; each DIFFERS of (5)(d), 4 (data/b839_sentences.txt) ; each line of (7) printed (data/b839_search.txt) ; each hit of the reader`s scan: NONE ; the places printed beside the gates` items, each by its gate read and line under THE GATES above ((12)).',
+  +    'THE LINES OF (9), NOT MADE AT THIS ACT, the ceiling their cause: the wait of the question of (6)(e), 3.67 h inside the ceiling ((3)(a)), left 0.34 h to the hour the close must begin, and the author`s word at 13:46Z ("go on") took the close before them: (9)(a) [L1] to OPEN_TRAILS ; (9)(b) the dated lines of ERRATA for the seventeen editions, those of A Place to Stand, The Instructions, The Pair and The Third Identity Element saying the earlier editions gave the law under the whole modular group ; (9)(d) [L2] to W-ORD-EPSTEIN-CLASSICAL ; (9)(e) [L3] to W-ORD-ZETA23-SERIAL-BUILD, in the sentence READ, THE AXIOMS EQUAL (data/b840_zeta23_axioms.txt :28) -- each to the next act, by the texts of data/b840_texts.txt as delivered. The registry rows of (9)(c) were MADE at component 1 (papers 0a39e263).',
+  +    'FOR THE NAVIGATOR`S SEAT, BEFORE THE RECORDS: a whole read of each of the twenty at the editions this act leaves inside ; each item of this act`s gates, five, by its line below, each carried by its line ((6)(e), the answer "Enter each, items carried") ; each DIFFERS of (5)(d), 4 (data/b840_sentences.txt) ; each line of (7) printed (data/b840_search.txt) ; each hit of the reader`s scan: NONE ; the places printed beside the gates` items, each by its gate read and line under THE GATES above ((12)).',
+  @@ -147,1 +147,1 @@
+  -    L = ['%s -- (R449)(2): THE FERRY SCAN AND THE IDENTIFIER SCAN OVER EVERY BANK THE ACT WRITES (%s; tools/b839_close.py scans)' % (ACT, C.utc()), '',
+  +    L = ['%s -- (R450)(2): THE FERRY SCAN AND THE IDENTIFIER SCAN OVER EVERY BANK THE ACT WRITES (%s; tools/b840_close.py scans)' % (ACT, C.utc()), '',
+  @@ -215,1 +215,1 @@
+  -        L = lines_of('b839_gate_read_%s.txt' % k)
+  +        L = lines_of('b840_gate_read_%s.txt' % k)
+  @@ -223,1 +223,1 @@
+  -    """{key: the stamp of the gate's check} from the first line of data/b839_gate_<key>.txt"""
+  +    """{key: the stamp of the gate's check} from the first line of data/b840_gate_<key>.txt"""
+  @@ -226,1 +226,1 @@
+  -        L = lines_of('b839_gate_%s.txt' % k)
+  +        L = lines_of('b840_gate_%s.txt' % k)
+  @@ -234,1 +234,1 @@
+  -    (b)) is read as entered where its commit in data/b839_safe.json is the main the gated push capture read back once (its DONE block)."""
+  +    (b)) is read as entered where its commit in data/b840_safe.json is the main the gated push capture read back once (its DONE block)."""
+  @@ -236,1 +236,1 @@
+  -    for l in lines_of('b839_safe.txt'):
+  +    for l in lines_of('b840_safe.txt'):
+  @@ -240,1 +240,1 @@
+  -    sj = json.load(io.open(os.path.join(D, 'b839_safe.json'), encoding='utf-8'))
+  +    sj = json.load(io.open(os.path.join(D, 'b840_safe.json'), encoding='utf-8'))
+  @@ -246,1 +246,1 @@
+  -        elif k not in out and sha_ and any(re.search(r'\b%s\.\.[0-9a-f]{7}\s+push-b839-safe -> main' % sha_[:7], blk)
+  +        elif k not in out and sha_ and any(re.search(r'\b%s\.\.[0-9a-f]{7}\s+push-b840-safe -> main' % sha_[:7], blk)
+  @@ -248,1 +248,1 @@
+  -            # ### b839's mend: its own read-back met an empty remote; a DONE push moved the gated main from its commit (EPS, defect (e))
+  +            # ### b840's mend: its own read-back met an empty remote; a DONE push moved the gated main from its commit (EPS, defect (e))
+  @@ -297,1 +297,1 @@
+  -    """the author's typed answer after the root's call was declined (data/b839_author_answers.txt, by `record answers`): (answer, its
+  +    """the author's typed answer after the root's call was declined (data/b840_author_answers.txt, by `record answers`): (answer, its
+  @@ -299,1 +299,1 @@
+  -    L = lines_of('b839_author_answers.txt')
+  +    L = lines_of('b840_author_answers.txt')
+  @@ -319,1 +319,1 @@
+  -    """b839's page, written for this act on the carried helpers: each figure read from the bank it names; the lines of (9) carried."""
+  +    """b840's page, written for this act on the carried helpers: each figure read from the bank it names; the lines of (9) carried."""
+  @@ -329,3 +329,3 @@
+  -    ev = tagged(('b839_events.txt',), r'^    \((\d+)\) ')
+  -    df = tagged(('b839_defects.txt',), r'^    \(([a-z]+)\) ')
+  -    steps = C.jl('b839_steps.json')['rows']
+  +    ev = tagged(('b840_events.txt',), r'^    \((\d+)\) ')
+  +    df = tagged(('b840_defects.txt',), r'^    \(([a-z]+)\) ')
+  +    steps = C.jl('b840_steps.json')['rows']
+  @@ -346,1 +346,1 @@
+  -    added = C.gout(RELAY, 'log', '--format=%ct %h', '--', 'tools/b839_close.py').split(NL)
+  +    added = C.gout(RELAY, 'log', '--format=%ct %h', '--', 'tools/b840_close.py').split(NL)
+  @@ -349,1 +349,1 @@
+  -    eds = json.load(io.open(os.path.join(D, 'b839_editions.json'), encoding='utf-8'))['papers']
+  +    eds = json.load(io.open(os.path.join(D, 'b840_editions.json'), encoding='utf-8'))['papers']
+  @@ -352,2 +352,2 @@
+  -    keys_foot = foot_with('b839_editions.txt', 'KEYS 266 IN 17 PAPERS')
+  -    ed_foot = foot_with('b839_editions.txt', 'EDITIONS WRITTEN')
+  +    keys_foot = foot_with('b840_editions.txt', 'KEYS 266 IN 17 PAPERS')
+  +    ed_foot = foot_with('b840_editions.txt', 'EDITIONS WRITTEN')
+  @@ -355,4 +355,4 @@
+  -    ax = [l.strip() for l in lines_of('b839_zeta23_axioms.txt') if l.strip().startswith('READ, THE AXIOMS') or l.strip().startswith('NOT READ')]
+  -    ax = ax[-1] if ax else 'NO OUTCOME LINE IN data/b839_zeta23_axioms.txt'
+  -    ax_lists = [l.strip() for l in lines_of('b839_zeta23_axioms.txt') if 'depends on axioms' in l]
+  -    mask_foot = foot_with('b839_hook_mask_control.txt', 'THE TWO CONTROLS')
+  +    ax = [l.strip() for l in lines_of('b840_zeta23_axioms.txt') if l.strip().startswith('READ, THE AXIOMS') or l.strip().startswith('NOT READ')]
+  +    ax = ax[-1] if ax else 'NO OUTCOME LINE IN data/b840_zeta23_axioms.txt'
+  +    ax_lists = [l.strip() for l in lines_of('b840_zeta23_axioms.txt') if 'depends on axioms' in l]
+  +    mask_foot = foot_with('b840_hook_mask_control.txt', 'THE TWO CONTROLS')
+  @@ -363,1 +363,1 @@
+  -    repin_foot = C.foot('b839_repin.txt')
+  +    repin_foot = C.foot('b840_repin.txt')
+  @@ -365,1 +365,1 @@
+  -    builder_foot = C.foot('b839_builder_check.txt')
+  +    builder_foot = C.foot('b840_builder_check.txt')
+  @@ -367,1 +367,1 @@
+  -    rs = foot_with('b839_reader_scan.txt', 'TABLE D HITS')
+  +    rs = foot_with('b840_reader_scan.txt', 'TABLE D HITS')
+  @@ -369,1 +369,1 @@
+  -    cells = foot_with('b839_sentences.txt', 'READINGS')
+  +    cells = foot_with('b840_sentences.txt', 'READINGS')
+  @@ -372,3 +372,3 @@
+  -    src_foot = C.foot('b839_sources.txt')
+  -    srb = C.foot('b839_sources_readback.txt')
+  -    search_foot = C.foot('b839_search.txt')
+  +    src_foot = C.foot('b840_sources.txt')
+  +    srb = C.foot('b840_sources_readback.txt')
+  +    search_foot = C.foot('b840_search.txt')
+  @@ -391,2 +391,2 @@
+  -        ('(R396)(2)(b)', 'THE LATER PUSHES', 'USED: push-b839-preroot in the relay and the papers, push-b839-safe in the gated clone, each moved forward, nothing deleted'),
+  -        ('(R396)(2)(c)', 'THE ARMS FOLLOW THE WORDS', 'USED at step zero: the worklist`s arms set to (R449)`s words, the W list banked from them'),
+  +        ('(R396)(2)(b)', 'THE LATER PUSHES', 'USED: push-b840-preroot in the relay and the papers, push-b840-safe in the gated clone, each moved forward, nothing deleted'),
+  +        ('(R396)(2)(c)', 'THE ARMS FOLLOW THE WORDS', 'USED at step zero: the worklist`s arms set to (R450)`s words, the W list banked from them'),
+  @@ -405,1 +405,1 @@
+  -        ('(R401)(2)(x)', 'A QUESTION THROUGH THE COMPOSER ALONE', 'USED: the question of (6)(e) (data/b839_put_2.json ; put 1 banked with a miscount and never put) and the root`s, each composed and banked before it was put'),
+  +        ('(R401)(2)(x)', 'A QUESTION THROUGH THE COMPOSER ALONE', 'USED: the question of (6)(e) (data/b840_put_2.json ; put 1 banked with a miscount and never put) and the root`s, each composed and banked before it was put'),
+  @@ -411,1 +411,1 @@
+  -        ('(R403)(2)(af)', 'EACH PART BANKED AND PUSHED BEFORE THE NEXT', 'USED: as (R449)(2)(fd)'),
+  +        ('(R403)(2)(af)', 'EACH PART BANKED AND PUSHED BEFORE THE NEXT', 'USED: as (R450)(2)(fd)'),
+  @@ -414,5 +414,5 @@
+  -        ('(R449)(2)(fc)', 'THE TOOLS OF b837', 'USED: the keys, registry, builder (check mode), re-pin, plan, gate, reference, entry and close tools under this act`s name, each committed before its run ; the ERRATA, ledger-line and remote-heads tools NOT RUN, (9) carried'),
+  -        ('(R449)(2)(fd)', 'THE PARTS BY (2)(af)', 'USED: each gate read and each entry banked with its step row and the relay pushed before the next ; the three entries on the answer each committed with the open step row, the relay pushed after the third'),
+  -        ('(R449)(2)(fe)', 'THE REPEATS RESTATED ; THE ROOT BEFORE THE PAGE', 'USED in the restatements at step zero and after the summaries ; the root`s question put through the composer before this page'),
+  -        ('(R449)(3)(f)', 'THE HOOK, ITS TWO CONTROLS', 'USED at step zero: %s (data/b839_hook_mask_control.txt)' % ('AS WANTED' if mask_ok else 'NOT AS WANTED')),
+  -        ('(R449)(3)(g)', 'THE READ OF THE AXIOMS', 'USED at step zero (relay b788ed7b): ' + ax),
+  +        ('(R450)(2)(fc)', 'THE TOOLS OF b837', 'USED: the keys, registry, builder (check mode), re-pin, plan, gate, reference, entry and close tools under this act`s name, each committed before its run ; the ERRATA, ledger-line and remote-heads tools NOT RUN, (9) carried'),
+  +        ('(R450)(2)(fd)', 'THE PARTS BY (2)(af)', 'USED: each gate read and each entry banked with its step row and the relay pushed before the next ; the three entries on the answer each committed with the open step row, the relay pushed after the third'),
+  +        ('(R450)(2)(fe)', 'THE REPEATS RESTATED ; THE ROOT BEFORE THE PAGE', 'USED in the restatements at step zero and after the summaries ; the root`s question put through the composer before this page'),
+  +        ('(R450)(3)(f)', 'THE HOOK, ITS TWO CONTROLS', 'USED at step zero: %s (data/b840_hook_mask_control.txt)' % ('AS WANTED' if mask_ok else 'NOT AS WANTED')),
+  +        ('(R450)(3)(g)', 'THE READ OF THE AXIOMS', 'USED at step zero (relay b788ed7b): ' + ax),
+  @@ -420,3 +420,3 @@
+  -    G = ['%s -- THE CLOSING PAGE, A RECORD CLOSE ((R449)(2), (R390)(2)), THE ONE CLOSING PAGE OF THE ACT (%s ; tools/b839_close.py closing)' % (ACT, now), '',
+  -         '### The ruling (R449), delivered as three files: the ruling with its ferry and its texts, 76,964 bytes, sha256 3dd5f3a0bcee0257 (data/b839_ferry.txt ; its texts data/b839_texts.txt) ; '
+  -         'the keys dated 2026-12-20, the act`s date, 133,424 bytes, c43e9f5d43e65e2c (data/b839_keys.txt) ; the dating of 2026-12-21 (97cd6c43d798c21b) not banked.',
+  +    G = ['%s -- THE CLOSING PAGE, A RECORD CLOSE ((R450)(2), (R390)(2)), THE ONE CLOSING PAGE OF THE ACT (%s ; tools/b840_close.py closing)' % (ACT, now), '',
+  +         '### The ruling (R450), delivered as three files: the ruling with its ferry and its texts, 76,964 bytes, sha256 3dd5f3a0bcee0257 (data/b840_ferry.txt ; its texts data/b840_texts.txt) ; '
+  +         'the keys dated 2026-12-20, the act`s date, 133,424 bytes, c43e9f5d43e65e2c (data/b840_keys.txt) ; the dating of 2026-12-21 (97cd6c43d798c21b) not banked.',
+  @@ -431,1 +431,1 @@
+  -         '## (1) b837 AND b838 AT THEIR WEIGHT AND THE CORRIGENDUM (data/b839_corrigendum.txt)', '  ' + C.foot('b839_corrigendum.txt'), '',
+  +         '## (1) b837 AND b839 AT THEIR WEIGHT AND THE CORRIGENDUM (data/b840_corrigendum.txt)', '  ' + C.foot('b840_corrigendum.txt'), '',
+  @@ -440,1 +440,1 @@
+  -          '  THE SYNTHETIC ROWS OF (2)(fc) AND THE SCAN`S TWO CONTROLS: as data/b839_editions.txt and each gate bank`s line 3 print them, each AS WANTED',
+  +          '  THE SYNTHETIC ROWS OF (2)(fc) AND THE SCAN`S TWO CONTROLS: as data/b840_editions.txt and each gate bank`s line 3 print them, each AS WANTED',
+  @@ -443,1 +443,1 @@
+  -          '  THE REGISTRY ROWS of (9)(c): ' + C.foot('b839_registry.txt') + ' (papers 0a39e263)',
+  +          '  THE REGISTRY ROWS of (9)(c): ' + C.foot('b840_registry.txt') + ' (papers 0a39e263)',
+  @@ -447,3 +447,3 @@
+  -          '  THE CHECK OF (5)(d), each sentence of each key with its readings (data/b839_sentences.txt): ' + cells,
+  -          '  THE SEARCH OF (7) (data/b839_search.txt): ' + search_foot,
+  -          '  THE GATES, EACH WITH ITS ITEMS (data/b839_gate_read_<key>.txt, the line THE ITEMS):']
+  +          '  THE CHECK OF (5)(d), each sentence of each key with its readings (data/b840_sentences.txt): ' + cells,
+  +          '  THE SEARCH OF (7) (data/b840_search.txt): ' + search_foot,
+  +          '  THE GATES, EACH WITH ITS ITEMS (data/b840_gate_read_<key>.txt, the line THE ITEMS):']
+  @@ -463,3 +463,3 @@
+  -          '  THE CORRIGENDUM LINES (hp) TO (hu): ENTERED in data/b839_corrigendum.txt, as (1) above',
+  -          '  THE ENTRIES OF [W]: banked at data/b839_author_words.txt before any clause resting on one ; none struck',
+  -          '  THE LIST OF (3)(d): data/b839_writes_after_lock.txt, banked at step zero',
+  +          '  THE CORRIGENDUM LINES (hp) TO (hu): ENTERED in data/b840_corrigendum.txt, as (1) above',
+  +          '  THE ENTRIES OF [W]: banked at data/b840_author_words.txt before any clause resting on one ; none struck',
+  +          '  THE LIST OF (3)(d): data/b840_writes_after_lock.txt, banked at step zero',
+  @@ -477,2 +477,2 @@
+  -          '  events %d (data/b839_events.txt) ; defects %d (data/b839_defects.txt), lettered %s' % (len(ev), len(df), ', '.join(df)),
+  -          '  the misses: data/b839_misses.txt', '',
+  +          '  events %d (data/b840_events.txt) ; defects %d (data/b840_defects.txt), lettered %s' % (len(ev), len(df), ', '.join(df)),
+  +          '  the misses: data/b840_misses.txt', '',
+  @@ -491,1 +491,1 @@
+  -    G += ['  the items, each by its line: %s' % (' ; '.join('%s, data/b839_gate_read_%s.txt :%d' % (TITLES[k], k, gi[k][1]) for k in with_items) or 'NONE')]
+  +    G += ['  the items, each by its line: %s' % (' ; '.join('%s, data/b840_gate_read_%s.txt :%d' % (TITLES[k], k, gi[k][1]) for k in with_items) or 'NONE')]
+  @@ -496,1 +496,1 @@
+  -          '### ### **b839 CLOSED AS A RECORD CLOSE: EDITIONS %d OF 17 BY 266 KEYS AT PART 2`S DIGESTS ; [S] ENTERED AND READ BACK ; THE AXIOMS %s ; RE-PIN SAME %s ; CHECK (5)(b) REFUSED 0 %s ; '
+  +          '### ### **b840 CLOSED AS A RECORD CLOSE: EDITIONS %d OF 17 BY 266 KEYS AT PART 2`S DIGESTS ; [S] ENTERED AND READ BACK ; THE AXIOMS %s ; RE-PIN SAME %s ; CHECK (5)(b) REFUSED 0 %s ; '
+
+### ### **CARRIED tools/b840_close.py ; LINES 522 ; CHANGED BY THE SUBSTITUTION 87 ; REPAIR SPANS AT b839 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**

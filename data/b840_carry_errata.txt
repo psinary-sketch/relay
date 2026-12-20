@@ -1,0 +1,131 @@
+b840 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b839_errata.py -> tools/b840_errata.py (2026-12-20T15:38:46Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b839 -> b840, b838 -> b839, R449 -> R450, R448 -> R449); 367 lines, 43 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b839_tool_repairs.txt AND data/b839_repairdiff_errata.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b839; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b839_errata.py
+  +++ tools/b840_errata.py
+  @@ -2,2 +2,2 @@
+  -"""tools/b839_errata.py -- b839, (R449)(9)(b): A DATED LINE FOR EACH OF THE SEVENTEEN EDITIONS, APPENDED TO ERRATA.md.
+  -b839's own: carried from tools/b836_errata.py (data/b839_carry_errata.txt) and set by the Edit tool for the seventeen papers of part 2 dated
+  +"""tools/b840_errata.py -- b840, (R450)(9)(b): A DATED LINE FOR EACH OF THE SEVENTEEN EDITIONS, APPENDED TO ERRATA.md.
+  +b840's own: carried from tools/b836_errata.py (data/b840_carry_errata.txt) and set by the Edit tool for the seventeen papers of part 2 dated
+  @@ -7,1 +7,1 @@
+  -b835's tool for ERRATA under this act's name, carried by tools/standing/carry.py (data/b839_carry_errata.txt; b835 -> b839, R445 -> R449,
+  +b835's tool for ERRATA under this act's name, carried by tools/standing/carry.py (data/b840_carry_errata.txt; b835 -> b840, R445 -> R450,
+  @@ -16,2 +16,2 @@
+  -CHANGED FROM b835's: the twenty papers of part 2 in (6)'s order (data/b839_keys.txt, 251046 bytes, sha256 opening 5fc144c6726156aa, the
+  -keys dated 2026-12-19), the texts bank data/b839_texts.txt (sha256 opening 94691bbf); the editions' papers commit d201d15d, the papers'
+  +CHANGED FROM b835's: the twenty papers of part 2 in (6)'s order (data/b840_keys.txt, 251046 bytes, sha256 opening 5fc144c6726156aa, the
+  +keys dated 2026-12-19), the texts bank data/b840_texts.txt (sha256 opening 94691bbf); the editions' papers commit d201d15d, the papers'
+  @@ -23,1 +23,1 @@
+  -items 0 at each of the twenty: each entered by (6)(d) (data/b839_gate_read_<KEY>.txt, data/b839_safe.txt).
+  +items 0 at each of the twenty: each entered by (6)(d) (data/b840_gate_read_<KEY>.txt, data/b840_safe.txt).
+  @@ -25,1 +25,1 @@
+  -  python -X utf8 -I -u tools/b839_errata.py dry|write    write: ERRATA.md in the papers' repository; data/b839_errata.txt and .json
+  +  python -X utf8 -I -u tools/b840_errata.py dry|write    write: ERRATA.md in the papers' repository; data/b840_errata.txt and .json
+  @@ -45,3 +45,3 @@
+  -import b839_worklist as K   # noqa: E402
+  -import b839_keys as KT      # noqa: E402
+  -import b839_gate as GT      # noqa: E402
+  +import b840_worklist as K   # noqa: E402
+  +import b840_keys as KT      # noqa: E402
+  +import b840_gate as GT      # noqa: E402
+  @@ -54,4 +54,4 @@
+  -ED = '1f07b51e'   # ### b839: the papers' commit of the seventeen editions (events (27), step 9), an ancestor of the papers' HEAD bb37a1f1
+  -KEYS = os.path.join(RELAY, 'data', 'b839_keys.txt')
+  -KEYS_SHA = 'b933d1eb879f1048'   # ### b839: part 2 dated 2026-12-19
+  -TEXTS = os.path.join(RELAY, 'data', 'b839_texts.txt')
+  +ED = '1f07b51e'   # ### b840: the papers' commit of the seventeen editions (events (27), step 9), an ancestor of the papers' HEAD bb37a1f1
+  +KEYS = os.path.join(RELAY, 'data', 'b840_keys.txt')
+  +KEYS_SHA = 'b933d1eb879f1048'   # ### b840: part 2 dated 2026-12-19
+  +TEXTS = os.path.join(RELAY, 'data', 'b840_texts.txt')
+  @@ -63,1 +63,1 @@
+  -# ### b839's mend, b821's carried (tools/b821_errata.py :61, :296 to :297): REGISTRY :218, row 1.5g-4 of The Level Curves, holds the clause
+  +# ### b840's mend, b821's carried (tools/b821_errata.py :61, :296 to :297): REGISTRY :218, row 1.5g-4 of The Level Curves, holds the clause
+  @@ -67,1 +67,1 @@
+  -              'WSC']   # ### b839: the seventeen of part 2 in (6)'s order
+  +              'WSC']   # ### b840: the seventeen of part 2 in (6)'s order
+  @@ -69,4 +69,4 @@
+  -ITEMED = ('APTS', 'EXCL', 'SEVEN', 'OPP', 'WSC')   # ### b839: the five gate reads printing one item each, entered on the answer of (6)(e)
+  -WANT_ITEMS = [1 if k in ITEMED else 0 for k in WANT_ORDER]   # ### the seventeen gate reads' THE ITEMS lines (data/b839_gate_read_<KEY>.txt)
+  -ER_LINES = 2124   # ### b839: ERRATA.md's last line before this act, b836's dated line for The Third Identity Element v4.8
+  -WANT_GROUPS = dict(Y=58, V=18)   # ### (R449)(4)(c): 58 keys of group Y and 18 version keys
+  +ITEMED = ('APTS', 'EXCL', 'SEVEN', 'OPP', 'WSC')   # ### b840: the five gate reads printing one item each, entered on the answer of (6)(e)
+  +WANT_ITEMS = [1 if k in ITEMED else 0 for k in WANT_ORDER]   # ### the seventeen gate reads' THE ITEMS lines (data/b840_gate_read_<KEY>.txt)
+  +ER_LINES = 2124   # ### b840: ERRATA.md's last line before this act, b836's dated line for The Third Identity Element v4.8
+  +WANT_GROUPS = dict(Y=58, V=18)   # ### (R450)(4)(c): 58 keys of group Y and 18 version keys
+  @@ -134,1 +134,1 @@
+  -    t = io.open(os.path.join(RELAY, 'data', 'b839_gate_read_%s.txt' % key), encoding='utf-8').read()
+  +    t = io.open(os.path.join(RELAY, 'data', 'b840_gate_read_%s.txt' % key), encoding='utf-8').read()
+  @@ -145,1 +145,1 @@
+  -    """b839: each key of group X by its words and id; the keys of groups S and R counted; a paper with no key of group X says that its rows
+  +    """b840: each key of group X by its words and id; the keys of groups S and R counted; a paper with no key of group X says that its rows
+  @@ -147,1 +147,1 @@
+  -    # ### b836's: part 2 named CT-X2 and CT-X5 by their section alone ("6: ...", "6, ..."); the line says §6. b839: the keys of group Y
+  +    # ### b836's: part 2 named CT-X2 and CT-X5 by their section alone ("6: ...", "6, ..."); the line says §6. b840: the keys of group Y
+  @@ -171,2 +171,2 @@
+  -        s += (' Its gate printed no item, and it entered the gated repository by `(R449)`(6)(d) (relay `data/b839_gate_read_%s.txt`, '
+  -              '`data/b839_safe.txt`).' % key)
+  +        s += (' Its gate printed no item, and it entered the gated repository by `(R450)`(6)(d) (relay `data/b840_gate_read_%s.txt`, '
+  +              '`data/b840_safe.txt`).' % key)
+  @@ -175,1 +175,1 @@
+  -              'author\'s answer to the question of `(R449)`(6)(e) (relay `data/b839_gate_read_%s.txt`, `data/b839_author_answers.txt`).'
+  +              'author\'s answer to the question of `(R450)`(6)(e) (relay `data/b840_gate_read_%s.txt`, `data/b840_author_answers.txt`).'
+  @@ -220,1 +220,1 @@
+  -    case(not re.search(r'\bb839\b', ers) and ers.count('## E-2026-12-16-13 -- ') == 1 and not re.search(r'## E-2026-12-1[67]-(1[4-9]|[2-9]\d) -- ', ers)
+  +    case(not re.search(r'\bb840\b', ers) and ers.count('## E-2026-12-16-13 -- ') == 1 and not re.search(r'## E-2026-12-1[67]-(1[4-9]|[2-9]\d) -- ', ers)
+  @@ -222,1 +222,1 @@
+  -         'ERRATA.md holds no line of b839; E-2026-12-16-13 stands once and none above it (no entry filed at this act)')
+  +         'ERRATA.md holds no line of b840; E-2026-12-16-13 stands once and none above it (no entry filed at this act)')
+  @@ -224,1 +224,1 @@
+  -         'ERRATA :2124 the form`s dated line of b836 (b839: the form is b836`s, (R449)(9)(b))')
+  +         'ERRATA :2124 the form`s dated line of b836 (b840: the form is b836`s, (R450)(9)(b))')
+  @@ -249,1 +249,1 @@
+  -                # ### b839's mend: the criterion paper's section names the edition by its month alone, at v3.10 as at v3.11; b820's line
+  +                # ### b840's mend: the criterion paper's section names the edition by its month alone, at v3.10 as at v3.11; b820's line
+  @@ -258,2 +258,2 @@
+  -            h = '**Dated line (%s, b839, `(R449)`(9)(b)) — %s %s: ITS DEPOSITED EDITION IS %s.**' % (DATE, title_h, v, depv)
+  -            body = ('%s %s (`%s`, the papers\' %s) is written by part 2\'s keys of `(R449)`; its deposited edition is %s, deposited in July 2026, '
+  +            h = '**Dated line (%s, b840, `(R450)`(9)(b)) — %s %s: ITS DEPOSITED EDITION IS %s.**' % (DATE, title_h, v, depv)
+  +            body = ('%s %s (`%s`, the papers\' %s) is written by part 2\'s keys of `(R450)`; its deposited edition is %s, deposited in July 2026, '
+  @@ -263,1 +263,1 @@
+  -            h = '**Dated line (%s, b839, `(R449)`(9)(b)) — %s %s: NO DEPOSITED EDITION.**' % (DATE, title_h, v)
+  +            h = '**Dated line (%s, b840, `(R450)`(9)(b)) — %s %s: NO DEPOSITED EDITION.**' % (DATE, title_h, v)
+  @@ -275,1 +275,1 @@
+  -                body = ('%s %s (`%s`, the papers\' %s) is written by part 2\'s keys of `(R449)`; the paper has none: its own section "%s" (`%s:%d`) '
+  +                body = ('%s %s (`%s`, the papers\' %s) is written by part 2\'s keys of `(R450)`; the paper has none: its own section "%s" (`%s:%d`) '
+  @@ -282,1 +282,1 @@
+  -                body = ('%s %s (`%s`, the papers\' %s) is written by part 2\'s keys of `(R449)`; the paper has none: it holds no section for readers '
+  +                body = ('%s %s (`%s`, the papers\' %s) is written by part 2\'s keys of `(R450)`; the paper has none: it holds no section for readers '
+  @@ -293,2 +293,2 @@
+  -         'b839: each of the seventeen takes keys of group Y and its line names them; none says it takes the pins alone')
+  -    case(sum(1 for l in lines if 'on the author\'s answer to the question of `(R449)`(6)(e)' in l) == 5 and all(
+  +         'b840: each of the seventeen takes keys of group Y and its line names them; none says it takes the pins alone')
+  +    case(sum(1 for l in lines if 'on the author\'s answer to the question of `(R450)`(6)(e)' in l) == 5 and all(
+  @@ -321,1 +321,1 @@
+  -    print('b839 -- (R449)(9)(b): THE DATED LINES OF ERRATA, %s (%s)' % (mode, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  +    print('b840 -- (R450)(9)(b): THE DATED LINES OF ERRATA, %s (%s)' % (mode, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  @@ -347,1 +347,1 @@
+  -    bank = ['b839 -- (R449)(9)(b): THE SEVENTEEN DATED LINES APPENDED TO ERRATA.md BY tools/b839_errata.py write (%s)' % stamp, '',
+  +    bank = ['b840 -- (R450)(9)(b): THE SEVENTEEN DATED LINES APPENDED TO ERRATA.md BY tools/b840_errata.py write (%s)' % stamp, '',
+  @@ -351,1 +351,1 @@
+  -    bank += ['  no entry filed at this act and no line [D1] ((R449)(9)(b))']
+  +    bank += ['  no entry filed at this act and no line [D1] ((R450)(9)(b))']
+  @@ -355,1 +355,1 @@
+  -    with io.open(os.path.join(RELAY, 'data', 'b839_errata.txt'), 'x', encoding='utf-8', newline='\n') as f:
+  +    with io.open(os.path.join(RELAY, 'data', 'b840_errata.txt'), 'x', encoding='utf-8', newline='\n') as f:
+  @@ -357,2 +357,2 @@
+  -    with io.open(os.path.join(RELAY, 'data', 'b839_errata.json'), 'x', encoding='utf-8', newline='\n') as f:
+  -        json.dump(dict(act='b839', rows=rows, before=sha(er), after=sha(new), read_back=eq), f, indent=1, ensure_ascii=False)
+  +    with io.open(os.path.join(RELAY, 'data', 'b840_errata.json'), 'x', encoding='utf-8', newline='\n') as f:
+  +        json.dump(dict(act='b840', rows=rows, before=sha(er), after=sha(new), read_back=eq), f, indent=1, ensure_ascii=False)
+
+### ### **CARRIED tools/b840_errata.py ; LINES 367 ; CHANGED BY THE SUBSTITUTION 43 ; REPAIR SPANS AT b839 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**

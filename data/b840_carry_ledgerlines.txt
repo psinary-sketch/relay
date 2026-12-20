@@ -1,0 +1,164 @@
+b840 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b839_ledgerlines.py -> tools/b840_ledgerlines.py (2026-12-20T15:36:53Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b839 -> b840, b838 -> b839, R449 -> R450, R448 -> R449); 291 lines, 58 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b839_tool_repairs.txt AND data/b839_repairdiff_ledgerlines.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b839; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b839_ledgerlines.py
+  +++ tools/b840_ledgerlines.py
+  @@ -2,3 +2,3 @@
+  -"""tools/b839_ledgerlines.py -- b839, (R449)(9)(a) and (d): THE LEDGER LINES [L1] AND [L2] OF BLOCK [L], APPENDED TO OPEN_TRAILS.md.
+  -b839's own: carried from b836's and set by the Edit tool: the texts at a06a555e, [L1] at :10 and [L2] at :11; OPEN_TRAILS ending at
+  -:21008; the gated tip 494fbfdc, 34827532 before; seventeen papers, five items; each needle b839's bank's own foot; [L2] given the sentence
+  +"""tools/b840_ledgerlines.py -- b840, (R450)(9)(a) and (d): THE LEDGER LINES [L1] AND [L2] OF BLOCK [L], APPENDED TO OPEN_TRAILS.md.
+  +b840's own: carried from b836's and set by the Edit tool: the texts at a06a555e, [L1] at :10 and [L2] at :11; OPEN_TRAILS ending at
+  +:21008; the gated tip 494fbfdc, 34827532 before; seventeen papers, five items; each needle b840's bank's own foot; [L2] given the sentence
+  @@ -6,2 +6,2 @@
+  -b835's ledger-lines tool under this act's name, carried by tools/standing/carry.py (data/b839_carry_ledgerlines.txt; b835 -> b839,
+  -R445 -> R449, --shifted) and set by hand (Edit); its form kept; committed before its run. Its history before b835 stands in
+  +b835's ledger-lines tool under this act's name, carried by tools/standing/carry.py (data/b840_carry_ledgerlines.txt; b835 -> b840,
+  +R445 -> R450, --shifted) and set by hand (Edit); its form kept; committed before its run. Its history before b835 stands in
+  @@ -10,1 +10,1 @@
+  -CHANGED FROM b835's: (a) the texts bank is data/b839_texts.txt, its line [L1] at :11, its sha256 opening 94691bbf. (b) THE SEAT'S
+  +CHANGED FROM b835's: (a) the texts bank is data/b840_texts.txt, its line [L1] at :11, its sha256 opening 94691bbf. (b) THE SEAT'S
+  @@ -17,1 +17,1 @@
+  -from data/b839_errata.json. (c) Twenty entries by their own read-back lines in data/b839_safe.txt. (d) The gated tree's check reads the
+  +from data/b840_errata.json. (c) Twenty entries by their own read-back lines in data/b840_safe.txt. (d) The gated tree's check reads the
+  @@ -21,1 +21,1 @@
+  -  python -X utf8 -I -u tools/b839_ledgerlines.py dry|write    write: OPEN_TRAILS.md in the papers' repository; data/b839_ledgerlines.txt
+  +  python -X utf8 -I -u tools/b840_ledgerlines.py dry|write    write: OPEN_TRAILS.md in the papers' repository; data/b840_ledgerlines.txt
+  @@ -42,3 +42,3 @@
+  -import b839_worklist as K   # noqa: E402
+  -import b839_keys as KT      # noqa: E402
+  -import b839_gate as GT      # noqa: E402
+  +import b840_worklist as K   # noqa: E402
+  +import b840_keys as KT      # noqa: E402
+  +import b840_gate as GT      # noqa: E402
+  @@ -48,1 +48,1 @@
+  -TEXTS = os.path.join(RELAY, 'data', 'b839_texts.txt')
+  +TEXTS = os.path.join(RELAY, 'data', 'b840_texts.txt')
+  @@ -50,2 +50,2 @@
+  -AT = {'L1': 10, 'L2': 11}   # ### b839: [L1] at the texts' :10 and [L2] at :11 (Grep, 21:5xZ); [L2] is (9)(d)'s line for the order
+  -SUFFIX = ' Entered at b839 under `(R449)`(9).'
+  +AT = {'L1': 10, 'L2': 11}   # ### b840: [L1] at the texts' :10 and [L2] at :11 (Grep, 21:5xZ); [L2] is (9)(d)'s line for the order
+  +SUFFIX = ' Entered at b840 under `(R450)`(9).'
+  @@ -53,1 +53,1 @@
+  -OT_END = 21008   # ### b839: b836's ledger line, read at the papers' HEAD bb37a1f1 (scratch l9read837.py)
+  +OT_END = 21008   # ### b840: b836's ledger line, read at the papers' HEAD bb37a1f1 (scratch l9read837.py)
+  @@ -55,3 +55,3 @@
+  -GATED = '494fbfdc'   # ### b839: the gated tip after the seventeenth entry and the maps
+  -BEFORE = '34827532'   # ### b839: the gated tip before this act's entries
+  -BUILD = os.path.join(RELAY, 'data', 'b839_zeta23_build.txt')
+  +GATED = '494fbfdc'   # ### b840: the gated tip after the seventeenth entry and the maps
+  +BEFORE = '34827532'   # ### b840: the gated tip before this act's entries
+  +BUILD = os.path.join(RELAY, 'data', 'b840_zeta23_build.txt')
+  @@ -61,1 +61,1 @@
+  -SEVEN = tuple(GT.ORDER)   # ### b839: the seventeen keys (the name kept from b834's form)
+  +SEVEN = tuple(GT.ORDER)   # ### b840: the seventeen keys (the name kept from b834's form)
+  @@ -66,10 +66,10 @@
+  -    'data/b839_editions.txt': ('### ### **EDITIONS WRITTEN 17 OF 17, EACH A NEW FILE BESIDE ITS SOURCE ; READ BACK EQUAL 17 ; SOURCES UNCHANGED 17.**', 1),
+  -    'data/b839_editions.txt#keys': ('KEYS 76 IN 17 PAPERS (GROUP Y 58 ; VERSION 18) ; APPLIED 76 ; RETURNED UNDER (4)(b) 0 ; RETURNED UNDER (4)(d) 0 ; EDITIONS EQUAL TO PART 2 17, COMPOSED UNDER (4)(d) 0', 1),
+  -    'data/b839_repin.txt': ('ROWS 528 ; DISPOSITIONS 687: SAME 687, MOVED 0, STATEMENT DIFFERS 0, GONE 0, UNREAD 0 ; CITING ANOTHER TAG 0', 1),
+  -    'data/b839_builder_check.txt': ('THE SEVENTEEN EDITIONS REFUSED 0, THE ACT GOES ON', 1),
+  -    'data/b839_reader_scan.txt': ('THE PLANTED CONTROLS AS WANTED ; THE CONTROL OF (5)(c) AS WANTED ; TABLE D HITS 0 ; TABLE E STRINGS 0', 1),
+  -    'data/b839_reader_scan.txt#cannot': ('CANNOT FIRE: NO KEY OF THIS ACT TAKES OUT A TOKEN OF THE FIVE KINDS -- READ BY THE PLANTED CONTROL BELOW', 1),
+  -    'data/b839_sentences.txt': ('(5)(d): KEYS OF GROUP Y 58 ; READINGS 174 (THREE PARTS A KEY) ; SAME 89 ; DIFFERS 3 ; NOT APPLICABLE 82 (at (i) 27, at (ii) 55, counted apart) ; UNREAD 0', 1),
+  -    'data/b839_refcompare.txt': ('PAPERS 17 ; ROWS 275 ; AGREES 22 ; DIFFERS 29 ;', 1),
+  -    'data/b839_search.txt': ('; LINES 25 ; ITEMS 0 ; BESIDE 25 ; UNREAD 0 ;', 1),
+  -    'data/b839_statements.txt': ('; STATEMENTS PRINTED 5 OF 5 ; NOT PRINTED 0 ; NAMED BY NO ROW 0 ; CONTROLS 13 OF 13 AS WANTED ; BANKED.**', 1),
+  +    'data/b840_editions.txt': ('### ### **EDITIONS WRITTEN 17 OF 17, EACH A NEW FILE BESIDE ITS SOURCE ; READ BACK EQUAL 17 ; SOURCES UNCHANGED 17.**', 1),
+  +    'data/b840_editions.txt#keys': ('KEYS 76 IN 17 PAPERS (GROUP Y 58 ; VERSION 18) ; APPLIED 76 ; RETURNED UNDER (4)(b) 0 ; RETURNED UNDER (4)(d) 0 ; EDITIONS EQUAL TO PART 2 17, COMPOSED UNDER (4)(d) 0', 1),
+  +    'data/b840_repin.txt': ('ROWS 528 ; DISPOSITIONS 687: SAME 687, MOVED 0, STATEMENT DIFFERS 0, GONE 0, UNREAD 0 ; CITING ANOTHER TAG 0', 1),
+  +    'data/b840_builder_check.txt': ('THE SEVENTEEN EDITIONS REFUSED 0, THE ACT GOES ON', 1),
+  +    'data/b840_reader_scan.txt': ('THE PLANTED CONTROLS AS WANTED ; THE CONTROL OF (5)(c) AS WANTED ; TABLE D HITS 0 ; TABLE E STRINGS 0', 1),
+  +    'data/b840_reader_scan.txt#cannot': ('CANNOT FIRE: NO KEY OF THIS ACT TAKES OUT A TOKEN OF THE FIVE KINDS -- READ BY THE PLANTED CONTROL BELOW', 1),
+  +    'data/b840_sentences.txt': ('(5)(d): KEYS OF GROUP Y 58 ; READINGS 174 (THREE PARTS A KEY) ; SAME 89 ; DIFFERS 3 ; NOT APPLICABLE 82 (at (i) 27, at (ii) 55, counted apart) ; UNREAD 0', 1),
+  +    'data/b840_refcompare.txt': ('PAPERS 17 ; ROWS 275 ; AGREES 22 ; DIFFERS 29 ;', 1),
+  +    'data/b840_search.txt': ('; LINES 25 ; ITEMS 0 ; BESIDE 25 ; UNREAD 0 ;', 1),
+  +    'data/b840_statements.txt': ('; STATEMENTS PRINTED 5 OF 5 ; NOT PRINTED 0 ; NAMED BY NO ROW 0 ; CONTROLS 13 OF 13 AS WANTED ; BANKED.**', 1),
+  @@ -78,1 +78,1 @@
+  -    NEEDLES['data/b839_safe.txt#%s' % _k] = ('### ### **' + _k + ' ' + ENTERED, 1)
+  +    NEEDLES['data/b840_safe.txt#%s' % _k] = ('### ### **' + _k + ' ' + ENTERED, 1)
+  @@ -81,1 +81,1 @@
+  -    NEEDLES['data/b839_gate_read_%s.txt' % _k] = ('## THE ITEMS: %d -- ' % WANT_ITEMS[_k], 1)
+  +    NEEDLES['data/b840_gate_read_%s.txt' % _k] = ('## THE ITEMS: %d -- ' % WANT_ITEMS[_k], 1)
+  @@ -88,1 +88,1 @@
+  -        t = io.open(os.path.join(RELAY, 'data', 'b839_gate_read_%s.txt' % k), encoding='utf-8').read()
+  +        t = io.open(os.path.join(RELAY, 'data', 'b840_gate_read_%s.txt' % k), encoding='utf-8').read()
+  @@ -96,1 +96,1 @@
+  -    j = json.load(io.open(os.path.join(RELAY, 'data', 'b839_errata.json'), encoding='utf-8'))
+  +    j = json.load(io.open(os.path.join(RELAY, 'data', 'b840_errata.json'), encoding='utf-8'))
+  @@ -103,1 +103,1 @@
+  -    """b839: the build's bank as committed: modules built, seconds of calls, the module it stands at and its stops at the hold"""
+  +    """b840: the build's bank as committed: modules built, seconds of calls, the module it stands at and its stops at the hold"""
+  @@ -118,3 +118,3 @@
+  -    return (" THE SEAT'S FIGURES FROM THE BANKS at b839: the 76 keys of part 2 applied in the seventeen papers (group Y 58, the version keys "
+  -            "18), none returned, each composition equal to part 2's digest (relay `data/b839_editions.txt`); the criterion paper's edition prints "
+  -            "the five statements whole, each copied from the kernel at the tag of its row, its control equal (relay `data/b839_statements.txt`); "
+  +    return (" THE SEAT'S FIGURES FROM THE BANKS at b840: the 76 keys of part 2 applied in the seventeen papers (group Y 58, the version keys "
+  +            "18), none returned, each composition equal to part 2's digest (relay `data/b840_editions.txt`); the criterion paper's edition prints "
+  +            "the five statements whole, each copied from the kernel at the tag of its row, its control equal (relay `data/b840_statements.txt`); "
+  @@ -122,2 +122,2 @@
+  -            "none at another tag (relay `data/b839_repin.txt`), the map's builder in its check mode refused none of the seventeen editions (relay "
+  -            "`data/b839_builder_check.txt`), and the reader's scan printed no hit over the twenty, its planted controls as wanted; its control on "
+  +            "none at another tag (relay `data/b840_repin.txt`), the map's builder in its check mode refused none of the seventeen editions (relay "
+  +            "`data/b840_builder_check.txt`), and the reader's scan printed no hit over the twenty, its planted controls as wanted; its control on "
+  @@ -125,1 +125,1 @@
+  -            "`data/b839_reader_scan.txt`). Of the 174 readings of the cells, sentences and entries the 58 keys of group Y wrote, each set beside "
+  +            "`data/b840_reader_scan.txt`). Of the 174 readings of the cells, sentences and entries the 58 keys of group Y wrote, each set beside "
+  @@ -127,3 +127,3 @@
+  -            "gate (relay `data/b839_sentences.txt`); the comparison of the reference lines printed 29 differences among 275 rows, each read at its "
+  -            "paper's gate (relay `data/b839_refcompare.txt`); and the search of the twenty printed 25 lines, none an item and each printed beside "
+  -            "the items for the navigator (relay `data/b839_search.txt`). The gates printed one item in each of five papers (A Place to Stand, The "
+  +            "gate (relay `data/b840_sentences.txt`); the comparison of the reference lines printed 29 differences among 275 rows, each read at its "
+  +            "paper's gate (relay `data/b840_refcompare.txt`); and the search of the twenty printed 25 lines, none an item and each printed beside "
+  +            "the items for the navigator (relay `data/b840_search.txt`). The gates printed one item in each of five papers (A Place to Stand, The "
+  @@ -134,1 +134,1 @@
+  -            "(relay `data/b839_safe.txt`). The dated lines of ERRATA %d, and no entry filed (relay `data/b839_errata.txt`). No edition is struck."
+  +            "(relay `data/b840_safe.txt`). The dated lines of ERRATA %d, and no entry filed (relay `data/b840_errata.txt`). No edition is struck."
+  @@ -165,2 +165,2 @@
+  -        p = line + F[k]   # ### b839: F a dict, one figures' text a line
+  -        if '(R449)' not in p:
+  +        p = line + F[k]   # ### b840: F a dict, one figures' text a line
+  +        if '(R450)' not in p:
+  @@ -168,1 +168,1 @@
+  -        out.append((k, p + ' (relay `data/b839_texts.txt` :%d)' % AT[k]))
+  +        out.append((k, p + ' (relay `data/b840_texts.txt` :%d)' % AT[k]))
+  @@ -181,2 +181,2 @@
+  -    case(j.get('act') == 'b839' and j.get('read_back') is True and ndl == 17 and ne == 0
+  -         and git('cat-file', '-e', 'HEAD:data/b839_errata.json', repo=RELAY)[0] == 0,
+  +    case(j.get('act') == 'b840' and j.get('read_back') is True and ndl == 17 and ne == 0
+  +         and git('cat-file', '-e', 'HEAD:data/b840_errata.json', repo=RELAY)[0] == 0,
+  @@ -188,1 +188,1 @@
+  -    case(git('cat-file', '-e', 'HEAD:data/b839_zeta23_build.txt', repo=RELAY)[0] == 0 and nbm == 19 and secs == 7930
+  +    case(git('cat-file', '-e', 'HEAD:data/b840_zeta23_build.txt', repo=RELAY)[0] == 0 and nbm == 19 and secs == 7930
+  @@ -198,2 +198,2 @@
+  -    case(all('b839' in p and '(R449)' in p for _k, p in paras), 'each paragraph names b839 and (R449)')
+  -    case(all(SUFFIX not in D[k] for k in D), 'neither takes the suffix, each naming (R449) in its own words')
+  +    case(all('b840' in p and '(R450)' in p for _k, p in paras), 'each paragraph names b840 and (R450)')
+  +    case(all(SUFFIX not in D[k] for k in D), 'neither takes the suffix, each naming (R450) in its own words')
+  @@ -213,1 +213,1 @@
+  -        t = io.open(os.path.join(RELAY, 'data', 'b839_gate_read_%s.txt' % k), encoding='utf-8').read()
+  +        t = io.open(os.path.join(RELAY, 'data', 'b840_gate_read_%s.txt' % k), encoding='utf-8').read()
+  @@ -247,1 +247,1 @@
+  -    print('b839 -- (R449)(9)(a): THE LEDGER LINE FOR OPEN_TRAILS.md, %s (%s)' % (mode, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  +    print('b840 -- (R450)(9)(a): THE LEDGER LINE FOR OPEN_TRAILS.md, %s (%s)' % (mode, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  @@ -273,1 +273,1 @@
+  -    bank = ['b839 -- (R449)(9)(a), (d): THE LEDGER LINES [L1] AND [L2] APPENDED TO OPEN_TRAILS.md BY tools/b839_ledgerlines.py write (%s)' % stamp, '',
+  +    bank = ['b840 -- (R450)(9)(a), (d): THE LEDGER LINES [L1] AND [L2] APPENDED TO OPEN_TRAILS.md BY tools/b840_ledgerlines.py write (%s)' % stamp, '',
+  @@ -279,1 +279,1 @@
+  -    with io.open(os.path.join(RELAY, 'data', 'b839_ledgerlines.txt'), 'x', encoding='utf-8', newline='\n') as f:
+  +    with io.open(os.path.join(RELAY, 'data', 'b840_ledgerlines.txt'), 'x', encoding='utf-8', newline='\n') as f:
+  @@ -281,2 +281,2 @@
+  -    with io.open(os.path.join(RELAY, 'data', 'b839_ledgerlines.json'), 'x', encoding='utf-8', newline='\n') as f:
+  -        json.dump(dict(act='b839', rows=rows, before=sha(ot), after=sha(new), read_back=eq), f, indent=1)
+  +    with io.open(os.path.join(RELAY, 'data', 'b840_ledgerlines.json'), 'x', encoding='utf-8', newline='\n') as f:
+  +        json.dump(dict(act='b840', rows=rows, before=sha(ot), after=sha(new), read_back=eq), f, indent=1)
+
+### ### **CARRIED tools/b840_ledgerlines.py ; LINES 291 ; CHANGED BY THE SUBSTITUTION 58 ; REPAIR SPANS AT b839 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**
