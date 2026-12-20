@@ -18,3 +18,12 @@ EVENT | 2026-12-20T00:33:55Z | THE SEAT: THE LINE OF (5)(c) PRINTED TO THE AUTHO
 EVENT | 2026-12-20T00:34:03Z | THE WAIT FOR 5,000 MB FREE ; module Zeta23.Taper.Norms ; free_mb 5587 ; at_once False
 EVENT | 2026-12-20T00:34:03Z | THE WAIT ENDED ; module Zeta23.Taper.Norms ; free_mb 5587 ; seconds 0
 ### AT THE STOP OF Zeta23.Taper.Norms AT 2,560 MB (2026-12-20T00:34:09Z): MODULES BUILT AT THIS ACT 0 OF 112 ; IN ALL 19 OF 131 SINCE b628 (19 AT b837) ; SECONDS OF CALLS 2083 ; THE LAST RECORD: EVENT | 2026-12-20T00:34:03Z | THE WAIT ENDED ; module Zeta23.Taper.Norms ; free_mb 5587 ; seconds 0
+CALL | 2026-12-20T00:34:03Z | Zeta23.Taper.Norms | 696 s | exit 0 | least free 2186 MB | floor 1024 MB | BUILT | LEAN_NUM_THREADS=1 | free at start 5587 MB
+EVENT | 2026-12-20T00:45:51Z | DRIVER START ; mode run ; modules 135 ; built 24 ; todo 111 ; free_mb 6166 ; lean_num_threads 1
+CALL | 2026-12-20T00:45:51Z | Zeta23.Taper.Strip | 26 s | exit 0 | least free 4278 MB | floor 2560 MB | BUILT | LEAN_NUM_THREADS=1 | free at start 6166 MB
+CALL | 2026-12-20T00:46:17Z | Zeta23.Taper.Params | 44 s | exit 1 | least free 2459 MB | floor 2560 MB | STOPPED AT THE FLOOR | LEAN_NUM_THREADS=1 | free at start 6125 MB
+EVENT | 2026-12-20T00:47:02Z | LOWERED ATTEMPT OWED ; module Zeta23.Taper.Params
+EVENT | 2026-12-20T00:47:13Z | THE SEAT: THE LINE OF (5)(c) PRINTED TO THE AUTHOR, BY (5)(d) ; module Zeta23.Taper.Params ; line the module Zeta23.Taper.Params is next, at the lowered floor of 1,024 MB; programs the author can close on the host give it room; its call begins at the first reading of 5,000 MB free or more, read once a minute
+EVENT | 2026-12-20T00:47:18Z | THE WAIT FOR 5,000 MB FREE ; module Zeta23.Taper.Params ; free_mb 5975 ; at_once False
+EVENT | 2026-12-20T00:47:18Z | THE WAIT ENDED ; module Zeta23.Taper.Params ; free_mb 5975 ; seconds 0
+### AT THE STOP OF Zeta23.Taper.Params AT 2,560 MB (2026-12-20T00:47:23Z): MODULES BUILT AT THIS ACT 2 OF 112 ; IN ALL 21 OF 131 SINCE b628 (19 AT b837) ; SECONDS OF CALLS 2849 ; THE LAST RECORD: EVENT | 2026-12-20T00:47:18Z | THE WAIT ENDED ; module Zeta23.Taper.Params ; free_mb 5975 ; seconds 0
