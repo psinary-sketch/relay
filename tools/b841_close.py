@@ -439,8 +439,8 @@ def closing(mode):
           '  (N2) %s -- couplings_determine_Phi COMPILED at run %s with exactly the hypotheses [T](2) lists ; the route check YES at the premise`s declaration and NO at each of axiom, opaque, instance and sorry' % (
               'HOLDS' if n2 else 'DOES NOT HOLD', gr['determination']['run'] if gr['determination'] else '-'),
           '  (N3) HOLDS -- compiled on the premise as the navigator worded it, with no change to its hypotheses (the premise printed whole above)',
-          '  (N4) %s -- the new file at the commit of group (b), the two required groups: %d lines ; on its lines of code, comments and blank lines set apart, %d: %s' % (
-              'HOLDS' if 300 <= rb_lines <= 700 else 'DOES NOT HOLD', rb_lines, rb_code, 'HOLDS' if 300 <= rb_code <= 700 else 'DOES NOT HOLD'),
+          '  (N4) %s ON THE FILE`S LINES, %s ON ITS LINES OF CODE -- the new file at the commit of group (b), the two required groups: %d lines ; on its lines of code, comments and blank lines set apart, %d ; the expectation does not say which count it means, so both are printed' % (
+              'HOLDS' if 300 <= rb_lines <= 700 else 'DOES NOT HOLD', 'HOLDS' if 300 <= rb_code <= 700 else 'DOES NOT HOLD', rb_lines, rb_code),
           '  (N5) %s -- questions but the root`s %d ; commits not at their remote: %s ; kernel: %s ; the scans: %s' % (
               'HOLDS' if not qw and not bad_rows and not bad_k and ' IDENTIFIER KINDS 0 BANKS ; HOST FORMS 0 ' in sc else 'DOES NOT HOLD', len(qw),
               ', '.join('%s %s %s' % x for x in bad_rows) or 'NONE', ', '.join('%s %s' % x for x in bad_k) or 'NONE', sc[:170]), '',
