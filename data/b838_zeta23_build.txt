@@ -65,3 +65,12 @@ EVENT | 2026-12-20T01:02:37Z | THE SEAT: THE LINE OF (5)(c) PRINTED TO THE AUTHO
 EVENT | 2026-12-20T01:02:42Z | THE WAIT FOR 5,000 MB FREE ; module Zeta23.Tail.Package ; free_mb 5991 ; at_once False
 EVENT | 2026-12-20T01:02:42Z | THE WAIT ENDED ; module Zeta23.Tail.Package ; free_mb 5991 ; seconds 0
 ### AT THE STOP OF Zeta23.Tail.Package AT 2,560 MB (2026-12-20T01:02:46Z): MODULES BUILT AT THIS ACT 11 OF 112 ; IN ALL 30 OF 131 SINCE b628 (19 AT b837) ; SECONDS OF CALLS 3349 ; THE LAST RECORD: EVENT | 2026-12-20T01:02:42Z | THE WAIT ENDED ; module Zeta23.Tail.Package ; free_mb 5991 ; seconds 0
+CALL | 2026-12-20T01:02:42Z | Zeta23.Tail.Package | 48 s | exit 0 | least free 2260 MB | floor 1024 MB | BUILT | LEAN_NUM_THREADS=1 | free at start 5989 MB
+EVENT | 2026-12-20T01:04:43Z | DRIVER START ; mode run ; modules 135 ; built 35 ; todo 100 ; free_mb 5706 ; lean_num_threads 1
+CALL | 2026-12-20T01:04:43Z | Zeta23.ZeroSide | 32 s | exit 0 | least free 3643 MB | floor 2560 MB | BUILT | LEAN_NUM_THREADS=1 | free at start 5706 MB
+CALL | 2026-12-20T01:05:15Z | Zeta23.Poisson | 34 s | exit 1 | least free 2559 MB | floor 2560 MB | STOPPED AT THE FLOOR | LEAN_NUM_THREADS=1 | free at start 5811 MB
+EVENT | 2026-12-20T01:05:49Z | LOWERED ATTEMPT OWED ; module Zeta23.Poisson
+EVENT | 2026-12-20T01:05:55Z | THE SEAT: THE LINE OF (5)(c) PRINTED TO THE AUTHOR, BY (5)(d) ; module Zeta23.Poisson ; line the module Zeta23.Poisson is next, at the lowered floor of 1,024 MB; programs the author can close on the host give it room; its call begins at the first reading of 5,000 MB free or more, read once a minute
+EVENT | 2026-12-20T01:06:00Z | THE WAIT FOR 5,000 MB FREE ; module Zeta23.Poisson ; free_mb 5919 ; at_once False
+EVENT | 2026-12-20T01:06:00Z | THE WAIT ENDED ; module Zeta23.Poisson ; free_mb 5919 ; seconds 0
+### AT THE STOP OF Zeta23.Poisson AT 2,560 MB (2026-12-20T01:06:04Z): MODULES BUILT AT THIS ACT 13 OF 112 ; IN ALL 32 OF 131 SINCE b628 (19 AT b837) ; SECONDS OF CALLS 3463 ; THE LAST RECORD: EVENT | 2026-12-20T01:06:00Z | THE WAIT ENDED ; module Zeta23.Poisson ; free_mb 5919 ; seconds 0
