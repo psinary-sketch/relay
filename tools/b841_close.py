@@ -390,7 +390,7 @@ def closing(mode):
                      ('[T](4)(ii)', 'hecke_hypotheses_at_theta'), ('[T](4)(ii), its clauses', 'C4_clauses_at_theta')):
         if nm in th:
             ln, g_, s_ = th[nm]
-            G.append('    %s %s :%d: theorem %s %s : %s' % (tag_, NEW_FILE, ln, nm, ' '.join(g_), s_))
+            G.append('    %s %s :%d: theorem %s%s : %s' % (tag_, NEW_FILE, ln, nm, (' ' + ' '.join(g_)) if g_ else '', s_))
         else:
             G.append('    %s %s: NOT COMPILED' % (tag_, nm))
     G += ['  THE PREMISE AS COMPILED AND AS THE NAVIGATOR WORDED IT: the same four hypotheses and the same conclusion as [T](1) gives them ; no second wording',
@@ -409,7 +409,8 @@ def closing(mode):
                                        'function: Φ(t) is the sum of e^(−πn²t) over n ≥ 1 for every t > 0 ; the statement`s grade is INTERFACES on that premise ; it places no '
                                        'zero. The premise, HeckeThetaUnique, is cited and not proved here.' if compiled and main_ok and tag_ok else
                                        'NOT COMPILED BY THE CLOSE OR IN PART: the groups as above'),
-          '  THE LEDGER LINE OF (9): %s ; %s' % (('[L1] ENTERED, OPEN_TRAILS.md :%d, sha256 %s, papers %s' % (lo['lines'][0]['line'], lo['lines'][0]['sha256'][:16], lo.get('pp_head', '')[:8]))
+          '  THE LEDGER LINE OF (9): %s ; %s' % (('[L1] ENTERED, OPEN_TRAILS.md :%d, sha256 %s, written over the papers` HEAD %s and committed at %s' % (
+                                                      lo['lines'][0]['line'], lo['lines'][0]['sha256'][:16], lo.get('pp_head', '')[:8], ', '.join(reversed(pp_commits)) or 'NONE'))
                                                   if lo.get('lines') else 'NOT ENTERED', lrb),
           '  THE REGISTRY ROW FOR v0.19.0: NOT WRITTEN, b793 having written none for v0.18.0 beyond its ledger line (data/b793_closing.txt :125, REGISTRY.md +0 -0)',
           '  THE CORRIGENDUM LINES (id) AND (ie): ENTERED in data/b841_corrigendum.txt and as row 158 of data/b675_corrigenda.txt, in no ledger of the papers',
