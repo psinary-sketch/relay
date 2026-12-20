@@ -120,3 +120,11 @@ EVENT | 2026-12-20T01:24:35Z | THE SEAT: THE LINE OF (5)(c) PRINTED TO THE AUTHO
 EVENT | 2026-12-20T01:24:40Z | THE WAIT FOR 5,000 MB FREE ; module Zeta23.PrimeSideB.PPKernel ; free_mb 5846 ; at_once False
 EVENT | 2026-12-20T01:24:40Z | THE WAIT ENDED ; module Zeta23.PrimeSideB.PPKernel ; free_mb 5846 ; seconds 0
 ### AT THE STOP OF Zeta23.PrimeSideB.PPKernel AT 2,560 MB (2026-12-20T01:24:45Z): MODULES BUILT AT THIS ACT 24 OF 112 ; IN ALL 43 OF 131 SINCE b628 (19 AT b837) ; SECONDS OF CALLS 4147 ; THE LAST RECORD: EVENT | 2026-12-20T01:24:40Z | THE WAIT ENDED ; module Zeta23.PrimeSideB.PPKernel ; free_mb 5846 ; seconds 0
+CALL | 2026-12-20T01:24:40Z | Zeta23.PrimeSideB.PPKernel | 54 s | exit 0 | least free 1910 MB | floor 1024 MB | BUILT | LEAN_NUM_THREADS=1 | free at start 5844 MB
+EVENT | 2026-12-20T01:26:43Z | DRIVER START ; mode run ; modules 135 ; built 48 ; todo 87 ; free_mb 6014 ; lean_num_threads 1
+CALL | 2026-12-20T01:26:43Z | Zeta23.PrimeSideA.MuMu | 48 s | exit 1 | least free 2521 MB | floor 2560 MB | STOPPED AT THE FLOOR | LEAN_NUM_THREADS=1 | free at start 6014 MB
+EVENT | 2026-12-20T01:27:31Z | LOWERED ATTEMPT OWED ; module Zeta23.PrimeSideA.MuMu
+EVENT | 2026-12-20T01:27:37Z | THE SEAT: THE LINE OF (5)(c) PRINTED TO THE AUTHOR, BY (5)(d) ; module Zeta23.PrimeSideA.MuMu ; line the module Zeta23.PrimeSideA.MuMu is next, at the lowered floor of 1,024 MB; programs the author can close on the host give it room; its call begins at the first reading of 5,000 MB free or more, read once a minute
+EVENT | 2026-12-20T01:27:42Z | THE WAIT FOR 5,000 MB FREE ; module Zeta23.PrimeSideA.MuMu ; free_mb 6117 ; at_once False
+EVENT | 2026-12-20T01:27:42Z | THE WAIT ENDED ; module Zeta23.PrimeSideA.MuMu ; free_mb 6117 ; seconds 0
+### AT THE STOP OF Zeta23.PrimeSideA.MuMu AT 2,560 MB (2026-12-20T01:27:46Z): MODULES BUILT AT THIS ACT 25 OF 112 ; IN ALL 44 OF 131 SINCE b628 (19 AT b837) ; SECONDS OF CALLS 4249 ; THE LAST RECORD: EVENT | 2026-12-20T01:27:42Z | THE WAIT ENDED ; module Zeta23.PrimeSideA.MuMu ; free_mb 6117 ; seconds 0
