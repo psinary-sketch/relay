@@ -87,3 +87,12 @@ EVENT | 2026-12-20T01:11:53Z | THE SEAT: THE LINE OF (5)(c) PRINTED TO THE AUTHO
 EVENT | 2026-12-20T01:11:57Z | THE WAIT FOR 5,000 MB FREE ; module Zeta23.Main ; free_mb 5860 ; at_once False
 EVENT | 2026-12-20T01:11:57Z | THE WAIT ENDED ; module Zeta23.Main ; free_mb 5860 ; seconds 0
 ### AT THE STOP OF Zeta23.Main AT 2,560 MB (2026-12-20T01:12:02Z): MODULES BUILT AT THIS ACT 19 OF 112 ; IN ALL 38 OF 131 SINCE b628 (19 AT b837) ; SECONDS OF CALLS 3739 ; THE LAST RECORD: EVENT | 2026-12-20T01:11:57Z | THE WAIT ENDED ; module Zeta23.Main ; free_mb 5860 ; seconds 0
+CALL | 2026-12-20T01:11:57Z | Zeta23.Main | 50 s | exit 0 | least free 2213 MB | floor 1024 MB | BUILT | LEAN_NUM_THREADS=1 | free at start 5859 MB
+EVENT | 2026-12-20T01:13:44Z | DRIVER START ; mode run ; modules 135 ; built 43 ; todo 92 ; free_mb 5908 ; lean_num_threads 1
+CALL | 2026-12-20T01:13:44Z | Zeta23.PrimeSideB | 34 s | exit 0 | least free 3703 MB | floor 2560 MB | BUILT | LEAN_NUM_THREADS=1 | free at start 5908 MB
+CALL | 2026-12-20T01:14:18Z | Zeta23.PrimeSideA.Defs | 34 s | exit 1 | least free 2456 MB | floor 2560 MB | STOPPED AT THE FLOOR | LEAN_NUM_THREADS=1 | free at start 5732 MB
+EVENT | 2026-12-20T01:14:52Z | LOWERED ATTEMPT OWED ; module Zeta23.PrimeSideA.Defs
+EVENT | 2026-12-20T01:15:46Z | THE SEAT: THE LINE OF (5)(c) PRINTED TO THE AUTHOR, BY (5)(d) ; module Zeta23.PrimeSideA.Defs ; line the module Zeta23.PrimeSideA.Defs is next, at the lowered floor of 1,024 MB; programs the author can close on the host give it room; its call begins at the first reading of 5,000 MB free or more, read once a minute
+EVENT | 2026-12-20T01:15:50Z | THE WAIT FOR 5,000 MB FREE ; module Zeta23.PrimeSideA.Defs ; free_mb 5925 ; at_once False
+EVENT | 2026-12-20T01:15:50Z | THE WAIT ENDED ; module Zeta23.PrimeSideA.Defs ; free_mb 5925 ; seconds 0
+### AT TWENTY MODULES BUILT AT THIS ACT AND THE STOP OF Zeta23.PrimeSideA.Defs AT 2,560 MB (2026-12-20T01:15:55Z): MODULES BUILT AT THIS ACT 21 OF 112 ; IN ALL 40 OF 131 SINCE b628 (19 AT b837) ; SECONDS OF CALLS 3857 ; THE LAST RECORD: EVENT | 2026-12-20T01:15:50Z | THE WAIT ENDED ; module Zeta23.PrimeSideA.Defs ; free_mb 5925 ; seconds 0
