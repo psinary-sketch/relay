@@ -286,3 +286,8 @@ EVENT | 2026-12-20T02:34:15Z | THE SEAT: THE LINE OF (5)(c) PRINTED TO THE AUTHO
 EVENT | 2026-12-20T02:34:20Z | THE WAIT FOR 5,000 MB FREE ; module Zeta23.MV.Final ; free_mb 5569 ; at_once False
 EVENT | 2026-12-20T02:34:20Z | THE WAIT ENDED ; module Zeta23.MV.Final ; free_mb 5569 ; seconds 0
 ### AT THE STOP OF Zeta23.MV.Final AT 2,560 MB (2026-12-20T02:34:24Z): MODULES BUILT AT THIS ACT 48 OF 112 ; IN ALL 67 OF 131 SINCE b628 (19 AT b837) ; SECONDS OF CALLS 6505 ; THE LAST RECORD: EVENT | 2026-12-20T02:34:20Z | THE WAIT ENDED ; module Zeta23.MV.Final ; free_mb 5569 ; seconds 0
+CALL | 2026-12-20T02:34:20Z | Zeta23.MV.Final | 58 s | exit 0 | least free 1942 MB | floor 1024 MB | BUILT | LEAN_NUM_THREADS=1 | free at start 5567 MB
+EVENT | 2026-12-20T02:36:39Z | DRIVER START ; mode run ; modules 135 ; built 72 ; todo 63 ; free_mb 5618 ; lean_num_threads 1
+CALL | 2026-12-20T02:36:39Z | Zeta23.GammaFacts | 30 s | exit 0 | least free 3765 MB | floor 2560 MB | BUILT | LEAN_NUM_THREADS=1 | free at start 5619 MB
+CALL | 2026-12-20T02:37:09Z | Zeta23.GammaFacts.Series | 30 s | exit 0 | least free 3769 MB | floor 2560 MB | BUILT | LEAN_NUM_THREADS=1 | free at start 5557 MB
+### AT FIFTY MODULES BUILT AT THIS ACT (2026-12-20T02:37:44Z): MODULES BUILT AT THIS ACT 51 OF 112 ; IN ALL 70 OF 131 SINCE b628 (19 AT b837) ; SECONDS OF CALLS 6623 ; THE LAST RECORD: CALL | 2026-12-20T02:37:09Z | Zeta23.GammaFacts.Series | 30 s | exit 0 | least free 3769 MB | floor 2560 MB | BUILT | LEAN_NUM_THREADS=1 | free at start 5557 MB
