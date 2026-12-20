@@ -116,7 +116,10 @@ DEFAULTS = (
 )
 STOPS = 'NOT USED: no stop'   # ### set at the close where a stop is met
 DOUBTS = 'NOT USED'           # ### set at the close where a doubt is entered as an event
-CHAIN_READS = 'SET AT THE CLOSE: each boundary met after the word with the chain read beside it'
+CHAIN_READS = ('the boundaries met after the word, :163551 (15:20:46Z) and :164229 (15:47:33Z) at step zero, :165469 (16:39:32Z) and :166759 '
+               '(17:35:06Z), each with the chain read by scratch chainhead839.py, writes lost 0 at each ; after :164229 and :165469 the chain read '
+               'or the restatement`s whole reads came after writes (defects (b), (k)) ; after :166759 the chain read, the whole reads and the '
+               'restatement came before the next write (events (23))')   # ### b840: set at the close by the Edit tool, committed before its run
 
 def done_captures(name):
     """the stamps of the captures in a push bank whose block reads DONE (a refused push read apart)"""
