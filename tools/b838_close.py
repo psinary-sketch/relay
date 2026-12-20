@@ -64,7 +64,7 @@ def gated_inside():
     rows = []
     for l in out.decode('utf-8').split(NL):
         p = l.split(None, 4)
-        if len(p) == 5 and p[1] == 'blob' and p[4].lower().endswith(('.md', '.tex', '.pdf')) and not p[4].startswith('MAP_'):
+        if len(p) == 5 and p[1] == 'blob' and p[4].lower().endswith('.md') and re.search(r'_v\d+(_\d+)*\.md$', p[4]):   # a paper: its edition in its name (GATE.md and the maps are not papers)
             b = git(K.GATED_DIR, 'cat-file', 'blob', p[2])[1]
             rows.append((p[4], int(p[3]), hashlib.sha256(b).hexdigest()))
     head = git(K.GATED_DIR, 'rev-parse', 'HEAD')[1].decode().strip()
