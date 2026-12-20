@@ -1,0 +1,378 @@
+b840 -- (R450)(5)(d): EACH CELL AND EACH SENTENCE A KEY OF GROUP A WROTE SET BESIDE ITS ROW AND BESIDE THE KERNEL, EVERY KEY OF THE GROUP (18), by b837`s scratch under this act`s name, set to (R450)(5)(d)`s four parts
+
+### the editions read at the papers` HEAD fd9d0ed9, each key placed by part 2`s keys replayed over its source and the composition checked equal
+### to part 2`s digest and to the edition; each row`s Claim, Grade and Status cells from the edition`s own Correspondence; part (i) the
+### seat`s read by hand with its reason, the statements of the kernel printed beside it, NOT APPLICABLE where the needle of (i) finds
+### nothing compiled, counted apart; part (ii) at every unit, NOT APPLICABLE where it names none of the names; part (iii) the labels at each
+### body sentence and glossary entry, and at every key the needle of "places, confines or decides the zeros by itself", each hit read by
+### hand; part (iv) the seven by name and letter, and "instruction" with "class", each hit not read by its needle read by hand. A DIFFERS
+### stops no paper: it is an item of that paper`s gate by (6)(b). No zero`s value in any line here; a decimal figure other than a version
+### or a real part to four places masked <figure>.
+
+## THE PLANTED CONTROLS, RUN FIRST
+  AS WANTED | (ii) body: ζ_K named beside a label in brackets without "classical" reads DIFFERS
+  AS WANTED | (ii) body: the same with "classically" reads SAME
+  AS WANTED | (ii) body: the same citing its source (Hecke 1917) reads SAME
+  AS WANTED | (ii) body: L(Δ, s) beside a Lean name without "classical" or a source reads DIFFERS
+  AS WANTED | (ii) body: L(s, ψ) with nothing compiled beside it reads NOT APPLICABLE
+  AS WANTED | (ii) cell: a Grade cell naming the Dedekind zeta function without "classical" reads DIFFERS
+  AS WANTED | (ii) cell: the same cell with "is classical and" reads SAME
+  AS WANTED | (ii) cell: a Status cell naming no name reads NOT APPLICABLE
+  AS WANTED | (iii) alone: "The functional equation by itself confines the zeros to the strip." is a hit
+  AS WANTED | (iii) alone: "The Euler product places the zeros in the strip." (no "by itself") is no hit
+  AS WANTED | (iii) alone v3: "the arithmetic sides differ in the prime term alone" is a hit of v3 and of no v2
+  AS WANTED | (iii) labels: a label as the subject of a clause reads DIFFERS
+  AS WANTED | (iii) labels: a Lean name outside brackets reads DIFFERS
+  AS WANTED | (iii) labels: the meaning in words with its labels in brackets reads SAME
+  AS WANTED | (iv) letters: "the theta function's law (C₄)" reads SAME
+  AS WANTED | (iv) letters: "the Euler product (C₄)" reads CHECK, the name of C2
+  AS WANTED | (iv) letters: "the modular law (C₄)" reads CHECK, the letter not after its name
+  AS WANTED | (iv) letters: in The Exclusion Argument "the Hadamard product (C7)" reads SAME and a row label C14 reads none
+  AS WANTED | (iv) letters: "C₂ (Euler product) + C₃ (functional equation)" reads SAME twice, the letter and then its name
+  AS WANTED | (iv) letters: "C₂ (functional equation)" reads CHECK
+  AS WANTED | (iv) letters: "(C₁ to C₇)" reads SAME twice, a range
+  AS WANTED | (iv) class: "each class is a set of instructions" reads SAME in the sentence
+  AS WANTED | (iv) class: "the class of the instruction" with nothing above reads CHECK
+  AS WANTED | (iv) class: a sentence with "instruction" and no "class" reads none
+  AS WANTED | the unit reader takes the key`s sentence alone, not its neighbour
+  AS WANTED | the unit reader takes a table row whole and names the cell the span touches
+  AS WANTED | the mask: a figure of five places masked, a real part to four places and a version kept
+  AS WANTED | the replay: each of the seven compositions at part 2`s digest and equal to the edition at HEAD (7 of 7)
+  AS WANTED | the Correspondence read in each of the seven editions (rows: 73, 19, 14, 14, 32, 11, 20)
+
+## THE KERNEL, READ ONCE AT THE TAGS THE PAPERS CITE: each statement from its declaration line to the line that opens its proof (a definition whole, to its blank line)
+  none_produce at SIDE-kernel v1.12, Bridge/TheBridgeComplete.lean :198 ; declared on that line True ; figures masked 0
+      theorem none_produce :
+          forall c : MechanismClass, ¬(produces_offline c) := by
+  produces_offline at SIDE-kernel v1.12, Bridge/TheBridgeComplete.lean :157 ; declared on that line True ; figures masked 0
+      noncomputable def produces_offline : MechanismClass -> Prop
+        | .C1_schwarz => ∃ σ : Real, σ ≠ 1 / 2 ∧ σ = 1 - σ
+        | .C2_euler => ∃ σ : Real, σ ≠ 1 / 2 ∧ -σ = -(1 - σ)
+        | .C3_functional_eq => ∃ σ : Real, σ ≠ 1 / 2 ∧ (1 - σ) = σ
+        | .C4_modular => ∃ σ : Real, σ ≠ 1 / 2 ∧ 1 - σ = σ
+        | .C5_spectral => ∃ σ : Real, σ ≠ 1 / 2 ∧ σ - 1 / 2 = 0
+        | .C6_cauchy_riemann =>
+            ∃ σ : Real, σ ≠ 1 / 2 ∧ techne_kernel_voice3b.zero_codimension σ = 1
+        | .C7_hadamard => ∃ σ : Real, hadamard_contrib σ ≠ hadamard_contrib (1 / 2)
+  partialPositivity_finiteRange at SIDE-lv-conservation v0.18.0, SIDELvConservation/PartialPositivity.lean :140 ; declared on that line True ; figures masked 0
+      theorem partialPositivity_finiteRange
+          (T : ℝ) (lam : ℕ → ℝ) (low : Finset NontrivialZero) (tail : ℕ → ℝ)
+          (hV : VerifiedZerosTo T) (hEF : ExplicitFormulaDecomp lam low tail T)
+          (hTail : TailBoundPremise low tail T) :
+          ∀ n : ℕ, 1 ≤ n → n ≤ N₀ T → 0 ≤ lam n := by
+  TailBoundPremise at SIDE-lv-conservation v0.18.0, SIDELvConservation/PartialPositivity.lean :131 ; declared on that line True ; figures masked 0
+      def TailBoundPremise (low : Finset NontrivialZero) (tail : ℕ → ℝ) (T : ℝ) : Prop :=
+        ∀ n : ℕ, 1 ≤ n → n ≤ N₀ T → - (∑ z ∈ low, blTerm z n) ≤ tail n
+  residue_irreducible at SIDE-lv-conservation v0.18.0, SIDELvConservation/ZeroActingPartial.lean :111 ; declared on that line True ; figures masked 0
+      theorem residue_irreducible
+          {lam_A lam_Z lam : ℕ → ℝ} {low : Finset NontrivialZero} {tail : ℕ → ℝ} {T : ℝ}
+          (hZero : NontrivialZeroExistsInStrip)
+          (hdecomp : ∀ n, lam n = lam_A n + lam_Z n)
+          (hV : VerifiedZerosTo T) (hEF : ExplicitFormulaDecomp lam low tail T)
+          (hTail : TailBoundPremise low tail T)
+          (inequalityToPositivity : Register4_channelInequality lam_A lam_Z → Register4_positivity lam)
+          (liCriterion : Register4_positivity lam → RiemannHypothesis) :
+          (¬ RealizesXiZeros certifiedInputSpectrum)
+          ∧ PartialChannelInequality lam_A lam_Z (N₀ T)
+          ∧ (∀ ledger : ℕ → ℝ, ZeroActingPairing lam_A lam_Z ledger → RiemannHypothesis) :=
+  psi_criterion at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Schema/Field23/Psi/Criterion.lean :42 ; declared on that line True ; figures masked 0
+      theorem psi_criterion :
+          (∀ k : ℝ → ℂ, B321.classK k → 0 ≤ -primeTermQ (lc psiA) k + famArch ZQFamily.control k) ↔
+            ∀ s : ℂ, psiLam s = 0 → s.re = 1 / 2 := by
+  zq_weil_positivity_fails at SIDE-explicit-formula v0.63, SIDEExplicitFormula/OnePageStatement.lean :115 ; declared on that line True ; figures masked 0
+      theorem zq_weil_positivity_fails :
+          ¬ ∀ k : ℝ → ℂ, B321.classK k → 0 ≤ B321.poleTerm k - Schema.primeTermQ (fun n => Schema.ZQ.cQ n) k + Schema.archTermQ k :=
+  zq_offline_zero at SIDE-explicit-formula v0.63, SIDEExplicitFormula/OnePageStatement.lean :111 ; declared on that line True ; figures masked 0
+      theorem zq_offline_zero : ∃ ρ ∈ (Schema.ZQ.zqZeroConfig).carrier, ρ.re ≠ 1 / 2 :=
+
+## (iv): THE PAPERS` OWN TABLES OF THE SEVEN, read from each edition (a cell that is a letter, the name in the next cell), set beside (4)(c)`s names
+  (4)(c)`s names: C1 the real coefficients ; C2 the Euler product ; C3 the functional equation ; C4 the theta function's law ; C5 the spectral reading ; C6 the Cauchy–Riemann equations ; C7 the Hadamard product
+
+## (4)(c): THE CORRESPONDENCE ROWS OF EACH SOURCE AND EDITION SET BESIDE EACH OTHER, BY LABEL: the Claim, the Declaration and the grade`s own word; the cells the keys changed counted by column
+  A_Place_to_Stand_v7_25.md | rows 73 -> 73 | Claim, Declaration, grade`s word: CHANGED at K3 :1884, K3 :1885, T8 :1915, T8 :1916, T8 :1917, T8 :1918, T8 :1919, T8 :1920, T8 :1921, T8 :1922, I5 :1937, L1 :1944 | cells changed by column: Claim 12, Declaration 12, File and line 12, Grade 8, Status 11
+  BALANCE_AND_POSITIVITY_v1_0_14.md | rows 19 -> 19 | Claim, Declaration, grade`s word: EQUAL | cells changed by column: none
+  THE_INSTRUCTIONS_IN_THE_SPECIFICATION_OF_XI_v5_11.md | rows 14 -> 14 | Claim, Declaration, grade`s word: EQUAL | cells changed by column: none
+  THE_PAIR_TWO_THREE_AND_THE_SEVEN_QUADRATIC_FIELDS_v1_11.md | rows 14 -> 14 | Claim, Declaration, grade`s word: EQUAL | cells changed by column: none
+  THE_RESIDUE_OF_RH_v2_17.md | rows 32 -> 32 | Claim, Declaration, grade`s word: EQUAL | cells changed by column: none
+  Third_Identity_Element_v4_10.md | rows 11 -> 11 | Claim, Declaration, grade`s word: EQUAL | cells changed by column: none
+  Which_Structure_Confines_v3_1_19.md | rows 20 -> 20 | Claim, Declaration, grade`s word: EQUAL | cells changed by column: none
+
+## PS-A1 | A_Place_to_Stand_v7_25.md :591 | the summary of Part III, on Chapter 15: what each compiled exclusion is, and where the step to the zeros of ξ stands | the wording for the items of b839's gates, for the author's read of 20 December 2026 ((R450), [W20]), the items of the ga
+  WHAT THE KEY WROTE: and checks each: for each the kernel compiles an exclusion, a statement about a real σ that names no zero. That none of the seven couples the two conditions of a zero of ξ off the line is the step from those exclusions to ξ's zeros, and that step is the located statement (§<figure>).
+  :591 BODY: Chapter 15 builds that enumeration — seven instructions, their place count closed by Ostrowski — and checks each: for each the kernel compiles an exclusion, a statement about a real σ that names no zero.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :591 BODY: That none of the seven couples the two conditions of a zero of ξ off the line is the step from those exclusions to ξ's zeros, and that step is the located statement (§<figure>).
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- none_produce (v1.12 :198) with produces_offline (:157): for each of the seven the negation of a condition on a real σ (σ ≠ 1/2 with an equation in σ, or hadamard_contrib at σ against 1/2), naming no zero, as the sentence says; the step to ξ`s zeros is given to the located statement, not as compiled
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE
+
+## PS-A2 | A_Place_to_Stand_v7_25.md :1037 | §<figure>, step (7): the two instructions named by their objects | the wording for the items of b839's gates, for the author's read of 20 December 2026 ((R450), [W20]), the places printed beside the items, the monograph, place 1
+  WHAT THE KEY WROTE: The theta function's law (C₄) and the spectral reading (C₅) each identify σ = 1/2, as conditions on a real σ.
+  :1037 BODY: The theta function's law (C₄) and the spectral reading (C₅) each identify σ = 1/2, as conditions on a real σ.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+    (iv) letter C4 after "the theta function's law": SAME -- the name of (4)(c) before its letter
+    (iv) letter C5 after "tion's law (c₄) and the spectral reading": SAME -- the name of (4)(c) before its letter
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) NOT APPLICABLE -- the needle of (i) finds no row, no label in brackets, no Lean name, no tag and none of the words compiled, derived, Lean, kernel, formalized, proved in: names nothing compiled [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) NOT APPLICABLE ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) SAME
+
+## PS-A3 | A_Place_to_Stand_v7_25.md :2337 | References: the version read and its date | the wording for the items of b839's gates, for the author's read of 20 December 2026 ((R450), [W20]), the places printed beside the items, The Pair, the date of the version read
+  WHAT THE KEY WROTE: arXiv:<figure>, posted in 2017 and read in its version 2 of 14 February 2020, a preprint.
+  :2337 BODY: Fourier interpolation on the real line. arXiv:<figure>, posted in 2017 and read in its version 2 of 14 February 2020, a preprint.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) NOT APPLICABLE -- the needle of (i) finds no row, no label in brackets, no Lean name, no tag and none of the words compiled, derived, Lean, kernel, formalized, proved in: names nothing compiled [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) NOT APPLICABLE ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE
+
+## BP-A1 | BALANCE_AND_POSITIVITY_v1_0_14.md :80 | §5, the compiled statement on a range read at its text: the label in brackets | the wording for the items of b839's gates, for the author's read of 20 December 2026 ((R450), [W20]), the places printed beside the items, Balance and Positivit
+  WHAT THE KEY WROTE: whose range is T², where the kernel's statement (F1) was for 2T².
+  :80 BODY: What is proved in its place is the theorem of the next paragraph, whose range is T², where the kernel's statement (F1) was for 2T².
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  ITS ROW F1 (the edition`s table :134) -- Claim: λ_n ≥ 0 for n ≤ 2T²
+    Declaration: `SIDELvConservation.PartialPositivity.partialPositivity_finiteRange`
+    Grade: ENCODES-CONCLUSION: its third premise is the conclusion given its second
+    Status: not a derivation; what is proved in its place is λ_n > 0 for 1 ≤ n ≤ T² when every zero of ζ in the strip with ordinate at most T in absolute value is on the line, T ≥ 14 (the theorem of positivity on the range n ≤ T² of *The Residue of the Riemann Hypothesis*)
+  (i) SAME -- partialPositivity_finiteRange (v0.18.0 PartialPositivity.lean :140): on VerifiedZerosTo T, ExplicitFormulaDecomp and TailBoundPremise (:131, minus the finite sum over low at most the tail), 0 ≤ λ_n for 1 ≤ n ≤ N₀ T, with N₀ T = ⌊2T²⌋ (:81): the kernel`s statement is for n up to ⌊2T²⌋, as "was for 2T²" says, row F1`s Claim with it
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE
+
+## BP-A2 | BALANCE_AND_POSITIVITY_v1_0_14.md :82 | §5, the range proved in writing: the premise it does not use, said in the sentence | the wording for the items of b839's gates, for the author's read of 20 December 2026 ((R450), [W20]), the items of the gates, item 3
+  WHAT THE KEY WROTE: and it does not use the premise that the tail is at least minus the finite sum, the third premise of the kernel's statement on the range to 2T² (F1).
+  :82 BODY: This is the theorem of positivity on the range n ≤ T² of *The Residue of the Riemann Hypothesis*, and its proof is in that paper's Appendix A; the proof pairs each zero off the line with its reflection and compares two sums by an explicit count of zeros, and it does not use the premise that the tail is at least minus the finite sum, the third premise of the kernel's statement on the range to 2T² (F1).
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- a label in brackets straight after a formula`s sign: "² (F1" ; in what the key wrote: F1 ; THE SEAT`S READ: SAME -- "(F1)" closes the phrase "the kernel`s statement on the range to 2T²", the statement`s label as the paper writes its labels throughout ("(F1, §7)", "(F1)" after a noun); after a space and at the sentence`s close it reads as the statement`s label, not as a factor of T²; printed beside the items for the navigator
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  ITS ROW F1 (the edition`s table :134) -- Claim: λ_n ≥ 0 for n ≤ 2T²
+    Declaration: `SIDELvConservation.PartialPositivity.partialPositivity_finiteRange`
+    Grade: ENCODES-CONCLUSION: its third premise is the conclusion given its second
+    Status: not a derivation; what is proved in its place is λ_n > 0 for 1 ≤ n ≤ T² when every zero of ζ in the strip with ordinate at most T in absolute value is on the line, T ≥ 14 (the theorem of positivity on the range n ≤ T² of *The Residue of the Riemann Hypothesis*)
+  (i) SAME -- partialPositivity_finiteRange (v0.18.0 PartialPositivity.lean :140): on VerifiedZerosTo T, ExplicitFormulaDecomp and TailBoundPremise (:131, minus the finite sum over low at most the tail), 0 ≤ λ_n for 1 ≤ n ≤ N₀ T, with N₀ T = ⌊2T²⌋ (:81): its third premise is TailBoundPremise, the tail at least minus the finite sum, as the key says; that the written proof does not use it is said of the proof of The Residue, Appendix A, not of the kernel
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE
+
+## IN-A1 | THE_INSTRUCTIONS_IN_THE_SPECIFICATION_OF_XI_v5_11.md :267 | Glossary, Mechanism class: one scope with the row above it | the wording for the items of b839's gates, for the author's read of 20 December 2026 ((R450), [W20]), the places printed beside the items, The Instructions
+  WHAT THE KEY WROTE: ; each class is one instruction of the specification, named by its object. The word class
+  :267 ROW Mechanism class, the cell the key wrote: 1
+    CELL 1: one of the seven kinds of structure in the specification of ξ, each with its own condition on σ (for six classes it holds at σ = 1/2 alone, the seventh selects no value of σ, and no class alone places a zero); each class is one instruction of the specification, named by its object. The word class is used here for a class of derivation chains, and not for an ideal class, a residue class or the test class of the criterion
+    (ii) NOT APPLICABLE -- names none of the names
+    (iv) "instruction" with "class": CHECK -- neither the sentence nor the paper above says how class and instruction stand
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (iv) THE HITS NOT READ BY THE NEEDLE, READ BY HAND: :267 class neither the sentence nor the paper above says how class and instruction stand
+    THE SEAT`S READ: SAME -- "each class is one instruction of the specification, named by its object" says how class and instruction stand, in the cell itself
+  (i) NOT APPLICABLE -- what the key wrote, "each class is one instruction of the specification, named by its object" and the start of the next sentence, gives nothing as compiled; the conditions on σ before it stood in the source
+  READINGS: (i) NOT APPLICABLE ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) SAME
+
+## IN-A2 | THE_INSTRUCTIONS_IN_THE_SPECIFICATION_OF_XI_v5_11.md :280 | References: the author's initials as the preprint gives them | the wording for the items of b839's gates, for the author's read of 20 December 2026 ((R450), [W20]), the places printed beside the items, The Pair, the name as the source gives
+  WHAT THE KEY WROTE: - S. S. Gelbart and S. D. Miller,
+  :280 ENTRY: - S.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :280 BODY: S.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :280 BODY: Gelbart and S.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :280 BODY: D.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :280 BODY: Miller, *Riemann's zeta function and beyond*, arXiv:math/0309478v1 (2003), a preprint.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) NOT APPLICABLE -- the needle of (i) finds no row, no label in brackets, no Lean name, no tag and none of the words compiled, derived, Lean, kernel, formalized, proved in: names nothing compiled [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) NOT APPLICABLE ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE
+
+## PT-A1 | THE_PAIR_TWO_THREE_AND_THE_SEVEN_QUADRATIC_FIELDS_v1_11.md :150 | References: the entry in its place by surname | the wording for the items of b839's gates, for the author's read of 20 December 2026 ((R450), [W20]), the places printed beside the items, The Pair
+  WHAT THE KEY WROTE: - S. S. Gelbart and S. D. Miller, *Riemann's zeta function and beyond*, arXiv:math/0309478v1 (2003), a preprint. Read at text: §<figure>. / - S. Lang, *Algebraic Number Theory*, 2nd ed., Graduate Texts in Mathematics 110, Springer, 1994. / 
+  :150 ENTRY: - S.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :150 BODY: S.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :150 BODY: Gelbart and S.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :150 BODY: D.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :150 BODY: Miller, *Riemann's zeta function and beyond*, arXiv:math/0309478v1 (2003), a preprint.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :150 BODY: Read at text: §<figure>.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :151 ENTRY: - S.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :151 BODY: Lang, *Algebraic Number Theory*, 2nd ed., Graduate Texts in Mathematics 110, Springer, 1994.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) NOT APPLICABLE -- the needle of (i) finds no row, no label in brackets, no Lean name, no tag and none of the words compiled, derived, Lean, kernel, formalized, proved in: names nothing compiled [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) NOT APPLICABLE ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE
+
+## PT-A2 | THE_PAIR_TWO_THREE_AND_THE_SEVEN_QUADRATIC_FIELDS_v1_11.md :154 | References: the version read and its date | the wording for the items of b839's gates, for the author's read of 20 December 2026 ((R450), [W20]), the places printed beside the items, The Pair
+  WHAT THE KEY WROTE: arXiv:<figure>, posted in 2017 and read in its version 2 of 14 February 2020, a preprint.
+  :154 BODY: Viazovska, *Fourier interpolation on the real line*, arXiv:<figure>, posted in 2017 and read in its version 2 of 14 February 2020, a preprint.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) NOT APPLICABLE -- the needle of (i) finds no row, no label in brackets, no Lean name, no tag and none of the words compiled, derived, Lean, kernel, formalized, proved in: names nothing compiled [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) NOT APPLICABLE ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE
+
+## RS-A1 | THE_RESIDUE_OF_RH_v2_17.md :142 | §8, the premises of the compiled conjunction: the labels in brackets | the wording for the items of b839's gates, for the author's read of 20 December 2026 ((R450), [W20]), the places printed beside the items, The Residue, §8, in the form o
+  WHAT THE KEY WROTE: The compiled statement (R1) has seven premises: that ζ has a zero strictly inside the strip; that λ = λ_A + λ_Z; the three premises of the kernel's own statement of positivity on a range (F1, §7);
+  :142 BODY: The compiled statement (R1) has seven premises: that ζ has a zero strictly inside the strip; that λ = λ_A + λ_Z; the three premises of the kernel's own statement of positivity on a range (F1, §7); that the inequality gives the nonnegativity of λ; and Li's criterion.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  ITS ROW F1 (the edition`s table :232) -- Claim: λ_n ≥ 0 for 1 ≤ n ≤ ⌊2T²⌋
+    Declaration: `SIDELvConservation.PartialPositivity.partialPositivity_finiteRange`
+    Grade: ENCODES-CONCLUSION: its third premise is the conclusion given its second
+    Status: not a derivation; what is proved in its place is λ_n > 0 for 1 ≤ n ≤ T² when every zero of ζ in the strip with ordinate at most T in absolute value is on the line, T ≥ 14 (the theorem of §7, proved in Appendix A; row F6)
+  ITS ROW R1 (the edition`s table :238) -- Claim: The spectrum of the squares, the inequality on a range and the Hypothesis from a zero-acting pairing, in one statement
+    Declaration: `SIDELvConservation.RegisterPentagon.residue_irreducible`
+    Grade: INTERFACES on the seven premises of section 8; its middle conclusion ENCODES-CONCLUSION through F1
+    Status: the first and third conclusions hold on their premises; the middle is assumed; that neither part alone gives the Hypothesis is this paper's reading, compiled at its smallest case (R2, R3)
+  (i) SAME -- residue_irreducible (v0.18.0 ZeroActingPartial.lean :111): seven premises, hZero, hdecomp, and VerifiedZerosTo, ExplicitFormulaDecomp and TailBoundPremise (the three of partialPositivity_finiteRange), the inequality-to-positivity map and Li`s criterion; three conclusions, the second PartialChannelInequality on N₀ T: seven premises, three of them F1`s, as the sentence counts them
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE
+
+## RS-A2 | THE_RESIDUE_OF_RH_v2_17.md :145 | §8, the middle conclusion: the label in brackets | the wording for the items of b839's gates, for the author's read of 20 December 2026 ((R450), [W20]), the places printed beside the items, The Residue, §8, in the form of items 4 and 5
+  WHAT THE KEY WROTE: This member rests on those three premises (F1), and with them
+  :145 BODY: This member rests on those three premises (F1), and with them it is assumed and not derived;
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  ITS ROW F1 (the edition`s table :232) -- Claim: λ_n ≥ 0 for 1 ≤ n ≤ ⌊2T²⌋
+    Declaration: `SIDELvConservation.PartialPositivity.partialPositivity_finiteRange`
+    Grade: ENCODES-CONCLUSION: its third premise is the conclusion given its second
+    Status: not a derivation; what is proved in its place is λ_n > 0 for 1 ≤ n ≤ T² when every zero of ζ in the strip with ordinate at most T in absolute value is on the line, T ≥ 14 (the theorem of §7, proved in Appendix A; row F6)
+  (i) SAME -- residue_irreducible (v0.18.0 ZeroActingPartial.lean :111): seven premises, hZero, hdecomp, and VerifiedZerosTo, ExplicitFormulaDecomp and TailBoundPremise (the three of partialPositivity_finiteRange), the inequality-to-positivity map and Li`s criterion; three conclusions, the second PartialChannelInequality on N₀ T: the middle member on those three premises, "assumed and not derived" as row R1`s Grade says (ENCODES-CONCLUSION through F1); that the proof of a conclusion uses or does not use a premise is the row R1`s Grade and Status, not read in the proof, for the navigator
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE
+
+## RS-A3 | THE_RESIDUE_OF_RH_v2_17.md :148 | §8, the two conclusions that use none of the three premises: the label in brackets | the wording for the items of b839's gates, for the author's read of 20 December 2026 ((R450), [W20]), the places printed beside the items, The Residue, §8,
+  WHAT THE KEY WROTE: use none of those three premises (F1).
+  :148 BODY: The first and third conclusions use none of those three premises (F1).
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  ITS ROW F1 (the edition`s table :232) -- Claim: λ_n ≥ 0 for 1 ≤ n ≤ ⌊2T²⌋
+    Declaration: `SIDELvConservation.PartialPositivity.partialPositivity_finiteRange`
+    Grade: ENCODES-CONCLUSION: its third premise is the conclusion given its second
+    Status: not a derivation; what is proved in its place is λ_n > 0 for 1 ≤ n ≤ T² when every zero of ζ in the strip with ordinate at most T in absolute value is on the line, T ≥ 14 (the theorem of §7, proved in Appendix A; row F6)
+  (i) SAME -- residue_irreducible (v0.18.0 ZeroActingPartial.lean :111): seven premises, hZero, hdecomp, and VerifiedZerosTo, ExplicitFormulaDecomp and TailBoundPremise (the three of partialPositivity_finiteRange), the inequality-to-positivity map and Li`s criterion; three conclusions, the second PartialChannelInequality on N₀ T: the first and third conclusions, as row R1`s Status says ("hold on their premises"); that the proof of a conclusion uses or does not use a premise is the row R1`s Grade and Status, not read in the proof, for the navigator
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE
+
+## RS-A4 | THE_RESIDUE_OF_RH_v2_17.md :150 | §8, what the compiled conjunction still assumes: the labels in brackets | the wording for the items of b839's gates, for the author's read of 20 December 2026 ((R450), [W20]), the places printed beside the items, The Residue, §8, in the for
+  WHAT THE KEY WROTE: In the compiled conjunction (R1) the second is still assumed, through the three premises of the kernel's own statement of positivity on a range (F1).
+  :150 BODY: In the compiled conjunction (R1) the second is still assumed, through the three premises of the kernel's own statement of positivity on a range (F1).
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  ITS ROW F1 (the edition`s table :232) -- Claim: λ_n ≥ 0 for 1 ≤ n ≤ ⌊2T²⌋
+    Declaration: `SIDELvConservation.PartialPositivity.partialPositivity_finiteRange`
+    Grade: ENCODES-CONCLUSION: its third premise is the conclusion given its second
+    Status: not a derivation; what is proved in its place is λ_n > 0 for 1 ≤ n ≤ T² when every zero of ζ in the strip with ordinate at most T in absolute value is on the line, T ≥ 14 (the theorem of §7, proved in Appendix A; row F6)
+  ITS ROW R1 (the edition`s table :238) -- Claim: The spectrum of the squares, the inequality on a range and the Hypothesis from a zero-acting pairing, in one statement
+    Declaration: `SIDELvConservation.RegisterPentagon.residue_irreducible`
+    Grade: INTERFACES on the seven premises of section 8; its middle conclusion ENCODES-CONCLUSION through F1
+    Status: the first and third conclusions hold on their premises; the middle is assumed; that neither part alone gives the Hypothesis is this paper's reading, compiled at its smallest case (R2, R3)
+  (i) SAME -- residue_irreducible (v0.18.0 ZeroActingPartial.lean :111): seven premises, hZero, hdecomp, and VerifiedZerosTo, ExplicitFormulaDecomp and TailBoundPremise (the three of partialPositivity_finiteRange), the inequality-to-positivity map and Li`s criterion; three conclusions, the second PartialChannelInequality on N₀ T: the second still assumed through F1`s three premises, row R1`s Grade
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE
+
+## RS-A5 | THE_RESIDUE_OF_RH_v2_17.md :156 | §9, Difficulty at a conjunction: the conjunction and what it assumes, said in the sentence | the wording for the items of b839's gates, for the author's read of 20 December 2026 ((R450), [W20]), the items of the gates, item 4
+  WHAT THE KEY WROTE: The compiled statement of §8 (R1) is a conjunction whose parts are each met apart, the second by the theorem of positivity on the range n ≤ T² (§7; F6), though the conjunction itself still takes that second part as assumed, through the three premises of the kernel's own statement of positivity on a range (F1).
+  :156 ENTRY: **Difficulty at a conjunction.** The compiled statement of §8 (R1) is a conjunction whose parts are each met apart, the second by the theorem of positivity on the range n ≤ T² (§7; F6), though the conjunction itself still takes that second part as assumed, through the three premises of the kernel's own statement of positivity on a range (F1).
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- a label in brackets straight after a formula`s sign: "² (§" ; none of them in what the key wrote: each stood in the source ; THE SEAT`S READ: SAME -- "(§7; F6)" after "n ≤ T²" stood in the source sentence word for word (the key changed "R1" to its words, "assumes it" and "F1."); a section and a row cited for the range, not a factor; no key wrote it
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  ITS ROW F1 (the edition`s table :232) -- Claim: λ_n ≥ 0 for 1 ≤ n ≤ ⌊2T²⌋
+    Declaration: `SIDELvConservation.PartialPositivity.partialPositivity_finiteRange`
+    Grade: ENCODES-CONCLUSION: its third premise is the conclusion given its second
+    Status: not a derivation; what is proved in its place is λ_n > 0 for 1 ≤ n ≤ T² when every zero of ζ in the strip with ordinate at most T in absolute value is on the line, T ≥ 14 (the theorem of §7, proved in Appendix A; row F6)
+  ITS ROW F6 (the edition`s table :233) -- Claim: The theorem of positivity on the range n ≤ T²: for T ≥ 14 and 1 ≤ n ≤ T², every limit of the symmetric partial sums of λ_n over the zeros is positive
+    Declaration: `SIDELvConservation.TheoremA.theoremA`, proving `SIDELvConservation.TheoremA.TheoremAStatement`
+    Grade: INTERFACES on five named premises: the zeros to height T on the line (`VerifiedZerosTo`), no zero of ordinate under 14 in absolute value (`NoZeroBelow14`), the bound on the count (`ZeroCountBound`), and the multiplicity's symmetries under ρ ↦ 1 − ρ̄ and ρ ↦ ρ̄
+    Status: holds on the premises; the second and third are classical and are not in the kernel, the last two hold for multiplicity 1; that the limit exists is not asserted; F1 stands unedited beside it
+  ITS ROW R1 (the edition`s table :238) -- Claim: The spectrum of the squares, the inequality on a range and the Hypothesis from a zero-acting pairing, in one statement
+    Declaration: `SIDELvConservation.RegisterPentagon.residue_irreducible`
+    Grade: INTERFACES on the seven premises of section 8; its middle conclusion ENCODES-CONCLUSION through F1
+    Status: the first and third conclusions hold on their premises; the middle is assumed; that neither part alone gives the Hypothesis is this paper's reading, compiled at its smallest case (R2, R3)
+  (i) SAME -- residue_irreducible (v0.18.0 ZeroActingPartial.lean :111): seven premises, hZero, hdecomp, and VerifiedZerosTo, ExplicitFormulaDecomp and TailBoundPremise (the three of partialPositivity_finiteRange), the inequality-to-positivity map and Li`s criterion; three conclusions, the second PartialChannelInequality on N₀ T: what the key wrote (the statement named, the second taken as assumed through F1`s three premises) is row R1`s Grade; "met apart, the second by the theorem of positivity on the range n ≤ T² (§7; F6)" stood in the source, no key`s writing
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE
+
+## RS-A6 | THE_RESIDUE_OF_RH_v2_17.md :158 | §9, the range of the theorem of positivity: the kernel's own statement named by what it is | the wording for the items of b839's gates, for the author's read of 20 December 2026 ((R450), [W20]), the items of the gates, item 5
+  WHAT THE KEY WROTE: and the kernel's own statement of positivity on a range (F1), which derives nothing (§7), stands unedited beside it.
+  :158 ENTRY: **The range of the theorem of positivity.** The theorem of §7 is compiled, with its inputs from computation and the literature kept as hypotheses (§8, F6), and the kernel's own statement of positivity on a range (F1), which derives nothing (§7), stands unedited beside it.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  ITS ROW F1 (the edition`s table :232) -- Claim: λ_n ≥ 0 for 1 ≤ n ≤ ⌊2T²⌋
+    Declaration: `SIDELvConservation.PartialPositivity.partialPositivity_finiteRange`
+    Grade: ENCODES-CONCLUSION: its third premise is the conclusion given its second
+    Status: not a derivation; what is proved in its place is λ_n > 0 for 1 ≤ n ≤ T² when every zero of ζ in the strip with ordinate at most T in absolute value is on the line, T ≥ 14 (the theorem of §7, proved in Appendix A; row F6)
+  ITS ROW F6 (the edition`s table :233) -- Claim: The theorem of positivity on the range n ≤ T²: for T ≥ 14 and 1 ≤ n ≤ T², every limit of the symmetric partial sums of λ_n over the zeros is positive
+    Declaration: `SIDELvConservation.TheoremA.theoremA`, proving `SIDELvConservation.TheoremA.TheoremAStatement`
+    Grade: INTERFACES on five named premises: the zeros to height T on the line (`VerifiedZerosTo`), no zero of ordinate under 14 in absolute value (`NoZeroBelow14`), the bound on the count (`ZeroCountBound`), and the multiplicity's symmetries under ρ ↦ 1 − ρ̄ and ρ ↦ ρ̄
+    Status: holds on the premises; the second and third are classical and are not in the kernel, the last two hold for multiplicity 1; that the limit exists is not asserted; F1 stands unedited beside it
+  (i) SAME -- partialPositivity_finiteRange (v0.18.0 PartialPositivity.lean :140): on VerifiedZerosTo T, ExplicitFormulaDecomp and TailBoundPremise (:131, minus the finite sum over low at most the tail), 0 ≤ λ_n for 1 ≤ n ≤ N₀ T, with N₀ T = ⌊2T²⌋ (:81): row F1`s Grade, ENCODES-CONCLUSION, its third premise the conclusion given its second, which "derives nothing" says
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE
+
+## TI-A1 | Third_Identity_Element_v4_10.md :250 | Glossary, Mechanism class: the catalogue's name for an instruction, as the Framing reads it | the wording for the items of b839's gates, for the author's read of 20 December 2026 ((R450), [W20]), the places printed beside the items, The Thi
+  WHAT THE KEY WROTE: | Mechanism class | the catalogue's and the kernel's name for an instruction, one of the seven kinds of structure
+  :250 ROW Mechanism class, the cells the key wrote: 0, 1
+    CELL 0: Mechanism class
+    (ii) NOT APPLICABLE -- names none of the names
+    CELL 1: the catalogue's and the kernel's name for an instruction, one of the seven kinds of structure in the specification of ξ, each with its own condition on σ: for six classes the condition holds at σ = 1/2 alone, the seventh selects no value of σ, and no class alone places a zero
+    (ii) NOT APPLICABLE -- names none of the names
+    (iv) "instruction" with "class": CHECK -- neither the sentence nor the paper above says how class and instruction stand
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (iv) THE HITS NOT READ BY THE NEEDLE, READ BY HAND: :250 class neither the sentence nor the paper above says how class and instruction stand
+    THE SEAT`S READ: SAME -- "the catalogue`s and the kernel`s name for an instruction" says how they stand (b839 read US-Z5`s words so)
+  (i) SAME -- MechanismClass is the kernel`s type of the seven, the type of produces_offline (v1.12 :157), C1_schwarz to C7_hadamard: "the kernel`s name for an instruction"; the conditions on σ after it stood in the source
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) SAME
+
+## TI-A2 | Third_Identity_Element_v4_10.md :265 | References: the version read and its date | the wording for the items of b839's gates, for the author's read of 20 December 2026 ((R450), [W20]), the places printed beside the items, The Pair, the date of the version read
+  WHAT THE KEY WROTE: arXiv:<figure>, posted in 2017 and read in its version 2 of 14 February 2020, a preprint.
+  :265 BODY: Viazovska, *Fourier interpolation on the real line*, arXiv:<figure>, posted in 2017 and read in its version 2 of 14 February 2020, a preprint.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) NOT APPLICABLE -- the needle of (i) finds no row, no label in brackets, no Lean name, no tag and none of the words compiled, derived, Lean, kernel, formalized, proved in: names nothing compiled [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) NOT APPLICABLE ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE
+
+## WS-A1 | Which_Structure_Confines_v3_1_19.md :208 | the reach of rows E18 to E20: what holds at each end, as the Status cell of E20 says it | the wording for the items of b839's gates, for the author's read of 20 December 2026 ((R450), [W20]), the places printed beside the items, Which Struc
+  WHAT THE KEY WROTE: Row E20 is an equivalence at Λ_ψ, and at the control, a form of the same field, both sides are compiled: a zero lies off the line and the inequality fails. The identification of Λ_ψ with the completed L-function of ψ is classical.
+  :208 ROW Rows E18 to E20, the cell the key wrote: 1
+    CELL 1: One function, Λ_ψ, classically the completed L-function of ψ. Row E20 is at Λ_ψ what row E8 is at ζ: it carries the question of where the zeros lie to one inequality, here with no pole term and prime weights of both signs. Beside rows E7 and E15 it puts the criterion at two functions of one field with one archimedean term. Row E20 is an equivalence at Λ_ψ, and at the control, a form of the same field, both sides are compiled: a zero lies off the line and the inequality fails. The identification of Λ_ψ with the completed L-function of ψ is classical.
+    (ii) NOT APPLICABLE -- names completed L-function in a row that names no declaration and no tag: beside nothing compiled
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- psi_criterion (v0.63 Criterion.lean :42) is the iff of the arithmetic side at least 0 on classK with every zero of psiLam on Re = 1/2, no hypothesis; at the control zq_offline_zero (:111, a zero of the configuration off the line) and zq_weil_positivity_fails (:115) are compiled; that Λ_ψ is the completed L-function is said classical; zq_offline_zero (v0.63 OnePageStatement.lean :111) and zq_weil_positivity_fails (:115): both compiled at the control, as said
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE
+
+## THE KEYS THE NEEDLE OF (i) READS NOT APPLICABLE, EACH READ BY THE SEAT BESIDE ITS TEXT: 6 -- PS-A2, PS-A3, IN-A2, PT-A1, PT-A2, TI-A2
+
+## THE NEEDLE OF (iii)`s SECOND CLAUSE, EACH VERSION`S YIELD IN SENTENCES OVER THE 18: v1 (a verb of placing, the zeros, alone) 0 ; v2 (the verb and alone) 0 ; v3 (alone) 0 ; keys with a hit of v3 0 (none)
+
+## A READING DIFFERS AT ANY SENTENCE, CELL, ENTRY OR KEY, FOR THE GATE OF (6) AND THE NAVIGATOR: 0
+
+## THE COUNT BY KEY: PS-A1 SA/NA/SA/NA ; PS-A2 NA/NA/SA/SA ; PS-A3 NA/NA/SA/NA ; BP-A1 SA/NA/SA/NA ; BP-A2 SA/NA/SA/NA ; IN-A1 NA/NA/SA/SA ; IN-A2 NA/NA/SA/NA ; PT-A1 NA/NA/SA/NA ; PT-A2 NA/NA/SA/NA ; RS-A1 SA/NA/SA/NA ; RS-A2 SA/NA/SA/NA ; RS-A3 SA/NA/SA/NA ; RS-A4 SA/NA/SA/NA ; RS-A5 SA/NA/SA/NA ; RS-A6 SA/NA/SA/NA ; TI-A1 SA/NA/SA/SA ; TI-A2 NA/NA/SA/NA ; WS-A1 SA/NA/SA/NA
+
+### ### **(5)(d): KEYS OF GROUP A 18 ; READINGS 72 (FOUR PARTS A KEY) ; SAME 32 ; DIFFERS 0 ; NOT APPLICABLE 40 (at (i) 7, of them by its needle 6 ; at (ii) 18 ; at (iii) 0 ; at (iv) 15 ; counted apart) ; UNREAD 0 ; THE KERNEL READ 8 OF 8 ; FIGURES MASKED 11 ; PLANTED CONTROLS 29 OF 29 AS WANTED ; (N4) IN ITS PART HOLDS.**
