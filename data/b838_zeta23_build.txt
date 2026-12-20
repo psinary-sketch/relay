@@ -136,3 +136,11 @@ EVENT | 2026-12-20T01:30:39Z | THE SEAT: THE LINE OF (5)(c) PRINTED TO THE AUTHO
 EVENT | 2026-12-20T01:30:44Z | THE WAIT FOR 5,000 MB FREE ; module Zeta23.PrimeSideA.CrossMuPCore ; free_mb 6001 ; at_once False
 EVENT | 2026-12-20T01:30:44Z | THE WAIT ENDED ; module Zeta23.PrimeSideA.CrossMuPCore ; free_mb 6001 ; seconds 0
 ### AT THE STOP OF Zeta23.PrimeSideA.CrossMuPCore AT 2,560 MB (2026-12-20T01:30:48Z): MODULES BUILT AT THIS ACT 26 OF 112 ; IN ALL 45 OF 131 SINCE b628 (19 AT b837) ; SECONDS OF CALLS 4355 ; THE LAST RECORD: EVENT | 2026-12-20T01:30:44Z | THE WAIT ENDED ; module Zeta23.PrimeSideA.CrossMuPCore ; free_mb 6001 ; seconds 0
+CALL | 2026-12-20T01:30:44Z | Zeta23.PrimeSideA.CrossMuPCore | 56 s | exit 0 | least free 2296 MB | floor 1024 MB | BUILT | LEAN_NUM_THREADS=1 | free at start 5999 MB
+EVENT | 2026-12-20T01:32:46Z | DRIVER START ; mode run ; modules 135 ; built 50 ; todo 85 ; free_mb 6018 ; lean_num_threads 1
+CALL | 2026-12-20T01:32:46Z | Zeta23.PrimeSideA.CrossMuP | 46 s | exit 1 | least free 2543 MB | floor 2560 MB | STOPPED AT THE FLOOR | LEAN_NUM_THREADS=1 | free at start 6018 MB
+EVENT | 2026-12-20T01:33:32Z | LOWERED ATTEMPT OWED ; module Zeta23.PrimeSideA.CrossMuP
+EVENT | 2026-12-20T01:33:41Z | THE SEAT: THE LINE OF (5)(c) PRINTED TO THE AUTHOR, BY (5)(d) ; module Zeta23.PrimeSideA.CrossMuP ; line the module Zeta23.PrimeSideA.CrossMuP is next, at the lowered floor of 1,024 MB; programs the author can close on the host give it room; its call begins at the first reading of 5,000 MB free or more, read once a minute
+EVENT | 2026-12-20T01:33:45Z | THE WAIT FOR 5,000 MB FREE ; module Zeta23.PrimeSideA.CrossMuP ; free_mb 6117 ; at_once False
+EVENT | 2026-12-20T01:33:45Z | THE WAIT ENDED ; module Zeta23.PrimeSideA.CrossMuP ; free_mb 6117 ; seconds 0
+### AT THE STOP OF Zeta23.PrimeSideA.CrossMuP AT 2,560 MB (2026-12-20T01:33:49Z): MODULES BUILT AT THIS ACT 27 OF 112 ; IN ALL 46 OF 131 SINCE b628 (19 AT b837) ; SECONDS OF CALLS 4457 ; THE LAST RECORD: EVENT | 2026-12-20T01:33:45Z | THE WAIT ENDED ; module Zeta23.PrimeSideA.CrossMuP ; free_mb 6117 ; seconds 0
