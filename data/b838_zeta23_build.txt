@@ -244,3 +244,12 @@ EVENT | 2026-12-20T02:17:27Z | THE SEAT: THE LINE OF (5)(c) PRINTED TO THE AUTHO
 EVENT | 2026-12-20T02:17:31Z | THE WAIT FOR 5,000 MB FREE ; module Zeta23.PrimeSideB.Final ; free_mb 5904 ; at_once False
 EVENT | 2026-12-20T02:17:31Z | THE WAIT ENDED ; module Zeta23.PrimeSideB.Final ; free_mb 5904 ; seconds 0
 ### AT THE STOP OF Zeta23.PrimeSideB.Final AT 2,560 MB (2026-12-20T02:17:36Z): MODULES BUILT AT THIS ACT 41 OF 112 ; IN ALL 60 OF 131 SINCE b628 (19 AT b837) ; SECONDS OF CALLS 5945 ; THE LAST RECORD: EVENT | 2026-12-20T02:17:31Z | THE WAIT ENDED ; module Zeta23.PrimeSideB.Final ; free_mb 5904 ; seconds 0
+CALL | 2026-12-20T02:17:31Z | Zeta23.PrimeSideB.Final | 60 s | exit 0 | least free 2049 MB | floor 1024 MB | BUILT | LEAN_NUM_THREADS=1 | free at start 5898 MB
+EVENT | 2026-12-20T02:19:52Z | DRIVER START ; mode run ; modules 135 ; built 65 ; todo 70 ; free_mb 5559 ; lean_num_threads 1
+CALL | 2026-12-20T02:19:52Z | Zeta23.MV | 30 s | exit 0 | least free 3706 MB | floor 2560 MB | BUILT | LEAN_NUM_THREADS=1 | free at start 5559 MB
+CALL | 2026-12-20T02:20:22Z | Zeta23.MV.Spacing | 36 s | exit 1 | least free 2427 MB | floor 2560 MB | STOPPED AT THE FLOOR | LEAN_NUM_THREADS=1 | free at start 5596 MB
+EVENT | 2026-12-20T02:20:58Z | LOWERED ATTEMPT OWED ; module Zeta23.MV.Spacing
+EVENT | 2026-12-20T02:21:04Z | THE SEAT: THE LINE OF (5)(c) PRINTED TO THE AUTHOR, BY (5)(d) ; module Zeta23.MV.Spacing ; line the module Zeta23.MV.Spacing is next, at the lowered floor of 1,024 MB; programs the author can close on the host give it room; its call begins at the first reading of 5,000 MB free or more, read once a minute
+EVENT | 2026-12-20T02:21:08Z | THE WAIT FOR 5,000 MB FREE ; module Zeta23.MV.Spacing ; free_mb 5674 ; at_once False
+EVENT | 2026-12-20T02:21:08Z | THE WAIT ENDED ; module Zeta23.MV.Spacing ; free_mb 5674 ; seconds 0
+### AT THE STOP OF Zeta23.MV.Spacing AT 2,560 MB (2026-12-20T02:21:13Z): MODULES BUILT AT THIS ACT 43 OF 112 ; IN ALL 62 OF 131 SINCE b628 (19 AT b837) ; SECONDS OF CALLS 6071 ; THE LAST RECORD: EVENT | 2026-12-20T02:21:08Z | THE WAIT ENDED ; module Zeta23.MV.Spacing ; free_mb 5674 ; seconds 0
