@@ -328,7 +328,7 @@ def run(mode):
         if pb.get('statements_set'):   # ### b842 (R452)(4)(f): the two definitions printed whole
             ek = ek.replace("the edition at part 2's sha256, opening %s." % (pb.get('comp_sha') or '-')[:16],
                             "the composition at part 2's sha256, opening %s; the edition, with the definitions `B321.classK` and "
-                            "`B321.ControlFailureExists` printed whole from the kernel at the tag of their rows by `(R452)`(4)(f), at sha256 opening %s." % (
+                            "`B321.ControlFailureExists`, printed whole from the kernel at the tag of their rows by `(R452)`(4)(f), at sha256 opening %s." % (
                                 (pb.get('comp_sha') or '-')[:16], (pb.get('edition_sha') or '-')[:16]), 1).replace(
                 '`data/b842_editions.txt`)', '`data/b842_editions.txt`, `data/b842_statements.txt`)', 1)
         if ACCEPTED:
