@@ -189,7 +189,7 @@ def run(mode, how):
         case(all(v is not None for v in IT.values()), 'each gate read holds its line THE ITEMS once: %s' % IT)
     eds = {}
     for k in order:
-        rc_, out_ = git('log', '--diff-filter=A', '--format=%h', '--', GT.EDITIONS[k])
+        rc_, out_ = git('log', '--diff-filter=A', '--abbrev=8', '--format=%h', '--', GT.EDITIONS[k])   # ### b840: 8 places, ERRATA's form (:1459 on)
         hs = out_.decode().split()
         eds[k] = hs[-1][:8] if hs else None
     ED = eds[order[0]]
