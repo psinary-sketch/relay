@@ -76,10 +76,10 @@ DEFAULTS = (
 )
 STOPS = 'NOT USED: no stop'   # ### set at the close where a stop is met
 DOUBTS = 'NOT USED'           # ### set at the close where a doubt is entered as an event
-CHAIN_READS = ('the boundaries met after the word, :167909 (18:37:06Z) and :168541 (18:53:11Z) at step zero, :169400 (19:42:06Z) at component 1 '
-               'and :170320 (20:32:34Z) at component 2, each with the chain read by scratch chainhead839.py, writes lost 0 at each ; after :168541 a '
-               'write came before the restatement (defect (a)) ; after :169400 and :170320 the chain read, the whole reads and the restatement came '
-               'before the next write (events (22))')   # ### b841: set at the close by the Edit tool, committed before its run
+CHAIN_READS = ('the boundaries met after the word, :167909 (18:37:06Z) and :168541 (18:53:11Z) at step zero, :169400 (19:42:06Z) at component 1'
+               ', :170320 (20:32:34Z) at component 2 and :171376 (22:13:46Z) in the root`s wait, each with the chain read by scratch chainhead839.py, writes lost 0 at each ; after :168541 a '
+               'write came before the restatement (defect (a)) ; after :169400, :170320 and :171376 the chain read, the whole reads and the restatement came '
+               'before the next write (events (22), (31))')   # ### b841: set at the close by the Edit tool, committed before its run
 
 
 def scans(mode):
