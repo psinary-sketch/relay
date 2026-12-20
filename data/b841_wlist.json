@@ -1,0 +1,91 @@
+{
+ "act": "b841",
+ "at": "2026-12-20T18:42:39Z",
+ "source": "kinds",
+ "patterns": [
+  "relay/data/b841_*",
+  "relay/tools/b841_*",
+  "relay/tools/acts/b841.py",
+  "relay/tools/standing/*",
+  "relay/data/act_current.json",
+  "relay/data/act_roots.txt",
+  "relay/data/b675_corrigenda.txt",
+  "relay/data/b842_rules.txt",
+  "relay/tools/mirror_prevbuild.json",
+  "relay/data/b840_*_push_out.txt",
+  "PLACE-papers/FINDINGS.md",
+  "PLACE-papers/OPEN_TRAILS.md",
+  "relay/data/b841_route_read.txt",
+  "relay/data/b841_author_answers.txt",
+  "relay/data/b841_author_answers.json",
+  "relay/data/b841_answer_check.txt",
+  "relay/data/b841_author_words.txt",
+  "relay/data/b841_author_words_preseal.txt",
+  "relay/data/b841_address_scan_postlock.txt",
+  "relay/data/b841_address_scan_commits.txt",
+  "relay/data/b841_events_postseal.txt",
+  "relay/data/b840_relay_push-b840-preroot_push_out.txt",
+  "relay/data/b842_address_scan_commits.txt",
+  "SIDE-lv-conservation/SIDELvConservation/DeterminationAtPhi.lean",
+  "SIDE-lv-conservation/print_targets.txt",
+  "SIDE-lv-conservation/lakefile.lean"
+ ],
+ "sources": {
+  "data/b841_ferry.txt": "82e3549fc9fb88c973520a43fa3413b5fcb21bdb548ca75ed52673a29cfc3e70",
+  "data/b841_amendments.json": "ABSENT",
+  "tools/b841_worklist.py#PP_EDITED": "6af5cb14afabce75b55c4a51a066b1731477b00dcf174f0797bff7305b0fad13",
+  "data/b841_face.txt": "ABSENT",
+  "tools/b841_face_blocks.txt": "ABSENT",
+  "tools/b841_worklist.py#W_WORDS": "795f8d594d16197ac8ab5e99903ecebc9bb77c6f4d2376c1fb0f742bccc99cf4"
+ },
+ "word_rows": [
+  {
+   "pattern": "relay/data/b840_relay_push-b840-preroot_push_out.txt",
+   "clause": "(R451)(1): b840`s relay push capture, its pushes at its close (the last, of its act root and step row, 2dd965ce), riding with the opening row"
+  },
+  {
+   "pattern": "relay/data/b841_address_scan_commits.txt",
+   "clause": "(R451)(1): data/b841_address_scan_commits.txt, begun by b840`s closing route and by the commits of b840`s close, appended by this act`s commits"
+  },
+  {
+   "pattern": "relay/data/b842_address_scan_commits.txt",
+   "clause": "(R451)(2): the next act`s address-scan bank, begun by this act`s closing route (the one-call tool`s scan after the closing commit, b764 [K19])"
+  },
+  {
+   "pattern": "relay/tools/acts/b841.py",
+   "clause": "(R451)(2): tools/acts/b841.py, the act`s module, written from (R451)`s block by tools/standing/actfile.py new, G-ACTROOT-BANKED`s list naming this act`s own banks and no bank not yet written"
+  },
+  {
+   "pattern": "relay/data/act_current.json",
+   "clause": "(R451)(3): data/act_current.json, from which the standing tools read the act"
+  },
+  {
+   "pattern": "relay/data/b675_corrigenda.txt",
+   "clause": "(R451)(1): the corrigenda bank, one row for b841 appended (shared, additive)"
+  },
+  {
+   "pattern": "relay/tools/standing/*",
+   "clause": "(R451)(2)(fi): the kernel route for the act in SIDE-lv-conservation, as b793 ran it, with its control planted before any kernel write"
+  },
+  {
+   "pattern": "SIDE-lv-conservation/SIDELvConservation/DeterminationAtPhi.lean",
+   "clause": "(R451)(3)(e), (4): the one new file, groups (4)(a) to (4)(c), on push-b841-determination cut from v0.18.0, each group its own commit and dispatch with the restore on"
+  },
+  {
+   "pattern": "SIDE-lv-conservation/print_targets.txt",
+   "clause": "(R451)(4)(d), (5)(iii): the print list, each new theorem added by name; the one file standing at v0.18.0 the act may edit, with the list of imports"
+  },
+  {
+   "pattern": "SIDE-lv-conservation/lakefile.lean",
+   "clause": "(R451)(4)(d): the list of imports, where the seat finds one is needed for the new file to build; no other line of it"
+  },
+  {
+   "pattern": "PLACE-papers/OPEN_TRAILS.md",
+   "clause": "(R451)(9): [L1], appended in the sentence of (7) for the outcome the banks show, read back at the papers` remote; no dated line rewritten"
+  },
+  {
+   "pattern": "PLACE-papers/FINDINGS.md",
+   "clause": "(R451)(2): the record close`s lines, appended where written, no dated line rewritten"
+  }
+ ]
+}
