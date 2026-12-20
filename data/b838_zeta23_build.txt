@@ -444,3 +444,11 @@ EVENT | 2026-12-20T03:48:50Z | THE SEAT: THE LINE OF (5)(c) PRINTED TO THE AUTHO
 EVENT | 2026-12-20T03:48:56Z | THE WAIT FOR 5,000 MB FREE ; module Zeta23.ThmD.Limit ; free_mb 5737 ; at_once False
 EVENT | 2026-12-20T03:48:56Z | THE WAIT ENDED ; module Zeta23.ThmD.Limit ; free_mb 5737 ; seconds 0
 ### AT THE STOP OF Zeta23.ThmD.Limit AT 2,560 MB (2026-12-20T03:49:02Z): MODULES BUILT AT THIS ACT 110 OF 112 ; IN ALL 129 OF 131 SINCE b628 (19 AT b837) ; SECONDS OF CALLS 9683 ; THE LAST RECORD: EVENT | 2026-12-20T03:48:56Z | THE WAIT ENDED ; module Zeta23.ThmD.Limit ; free_mb 5737 ; seconds 0
+CALL | 2026-12-20T03:48:56Z | Zeta23.ThmD.Limit | 54 s | exit 0 | least free 1889 MB | floor 1024 MB | BUILT | LEAN_NUM_THREADS=1 | free at start 5735 MB
+EVENT | 2026-12-20T03:51:14Z | DRIVER START ; mode run ; modules 135 ; built 134 ; todo 1 ; free_mb 5553 ; lean_num_threads 1
+CALL | 2026-12-20T03:51:14Z | Zeta23.FinalMult | 36 s | exit 1 | least free 2329 MB | floor 2560 MB | STOPPED AT THE FLOOR | LEAN_NUM_THREADS=1 | free at start 5551 MB
+EVENT | 2026-12-20T03:51:50Z | LOWERED ATTEMPT OWED ; module Zeta23.FinalMult
+EVENT | 2026-12-20T03:52:04Z | THE SEAT: THE LINE OF (5)(c) PRINTED TO THE AUTHOR, BY (5)(d) ; module Zeta23.FinalMult ; line the module Zeta23.FinalMult is next, at the lowered floor of 1,024 MB; programs the author can close on the host give it room; its call begins at the first reading of 5,000 MB free or more, read once a minute
+EVENT | 2026-12-20T03:52:09Z | THE WAIT FOR 5,000 MB FREE ; module Zeta23.FinalMult ; free_mb 5466 ; at_once False
+EVENT | 2026-12-20T03:52:09Z | THE WAIT ENDED ; module Zeta23.FinalMult ; free_mb 5466 ; seconds 0
+### AT THE STOP OF Zeta23.FinalMult AT 2,560 MB (2026-12-20T03:52:17Z): MODULES BUILT AT THIS ACT 111 OF 112 ; IN ALL 130 OF 131 SINCE b628 (19 AT b837) ; SECONDS OF CALLS 9773 ; THE LAST RECORD: EVENT | 2026-12-20T03:52:09Z | THE WAIT ENDED ; module Zeta23.FinalMult ; free_mb 5466 ; seconds 0
