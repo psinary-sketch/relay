@@ -142,8 +142,12 @@ def run(mode):
     case(new.startswith(ot) and new.count(b'\n') == ot.count(b'\n') + 2, 'the file a prefix of the composition, 2 line ends added')
     case(HM.count(add) == 0, 'no host form in what is appended')
     case(not any(len(c) > 4 for c in re.findall(r'\d+\.(\d+)', add)), 'no figure with five or more places in what is appended')
-    case(HM.count(os.path.join(os.path.expanduser('~'), 'x')) > 0, 'PLANTED: the host`s own profile form, built at run time and never printed, '
+    case(HM.count(os.path.join(HM.paths()[0], 'x')) > 0, 'PLANTED: the papers` repository`s own path, read at run time and never printed, '
          'counted by the mask (the check can fire)')
+    home = os.path.expanduser('~').replace('\\', '/').lower()
+    case(home not in add.replace('\\', '/').lower(), 'no form of the profile folder in what is appended')
+    case(home in (os.path.join(os.path.expanduser('~'), 'x')).replace('\\', '/').lower(),
+         'PLANTED: the profile folder`s own form found by that check (the check can fire)')
     print('b838 -- (R448)(9): THE LEDGER LINE FOR OPEN_TRAILS.md, %s (%s)' % (mode, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
     print()
     print('  [L1] %d characters ; %s' % (len(p), p))
