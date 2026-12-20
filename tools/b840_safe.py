@@ -117,6 +117,9 @@ WORDS = {
         '## THE ITEMS: 0 -- the gate of The Third Identity Element of Arithmetic v4.10 prints no item; by (6)(d) it enters without a question.'),
     'WSC': (FERRY, 'data/b840_gate_read_WSC.txt', C6C, '(6)(d)',
         '## THE ITEMS: 0 -- the gate of Which Structure Confines the Zeros? v3.1.19 prints no item; by (6)(d) it enters without a question.'),
+    # ### b840, (R450)(6)(e): the 1 whose gate read prints an item, on the author`s answer to the one question (data/b840_put_1.json,
+    # ### banked by fold.py record answers in data/b840_author_answers.txt, the needle once there)
+    'RES': (ANSWERS, 'data/b840_put_1.json', 'Does it enter the gated repository?"="Enter it, item carried (Recommended)"', '(6)(e)'),
 }
 
 # ### a word typed by the author in place of a menu's answer: none at this act yet; '_T' is the planted control's alone (selftest (24))
