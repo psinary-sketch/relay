@@ -219,3 +219,11 @@ EVENT | 2026-12-20T02:06:05Z | THE SEAT: THE LINE OF (5)(c) PRINTED TO THE AUTHO
 EVENT | 2026-12-20T02:06:09Z | THE WAIT FOR 5,000 MB FREE ; module Zeta23.PrimeSideB.PP ; free_mb 5770 ; at_once False
 EVENT | 2026-12-20T02:06:09Z | THE WAIT ENDED ; module Zeta23.PrimeSideB.PP ; free_mb 5770 ; seconds 0
 ### AT THE STOP OF Zeta23.PrimeSideB.PP AT 2,560 MB (2026-12-20T02:06:14Z): MODULES BUILT AT THIS ACT 38 OF 112 ; IN ALL 57 OF 131 SINCE b628 (19 AT b837) ; SECONDS OF CALLS 5621 ; THE LAST RECORD: EVENT | 2026-12-20T02:06:09Z | THE WAIT ENDED ; module Zeta23.PrimeSideB.PP ; free_mb 5770 ; seconds 0
+CALL | 2026-12-20T02:06:09Z | Zeta23.PrimeSideB.PP | 76 s | exit 0 | least free 1864 MB | floor 1024 MB | BUILT | LEAN_NUM_THREADS=1 | free at start 5766 MB
+EVENT | 2026-12-20T02:08:37Z | DRIVER START ; mode run ; modules 135 ; built 62 ; todo 73 ; free_mb 5553 ; lean_num_threads 1
+CALL | 2026-12-20T02:08:37Z | Zeta23.PrimeSideB.Traces | 38 s | exit 1 | least free 2523 MB | floor 2560 MB | STOPPED AT THE FLOOR | LEAN_NUM_THREADS=1 | free at start 5553 MB
+EVENT | 2026-12-20T02:09:15Z | LOWERED ATTEMPT OWED ; module Zeta23.PrimeSideB.Traces
+EVENT | 2026-12-20T02:09:22Z | THE SEAT: THE LINE OF (5)(c) PRINTED TO THE AUTHOR, BY (5)(d) ; module Zeta23.PrimeSideB.Traces ; line the module Zeta23.PrimeSideB.Traces is next, at the lowered floor of 1,024 MB; programs the author can close on the host give it room; its call begins at the first reading of 5,000 MB free or more, read once a minute
+EVENT | 2026-12-20T02:09:26Z | THE WAIT FOR 5,000 MB FREE ; module Zeta23.PrimeSideB.Traces ; free_mb 5611 ; at_once False
+EVENT | 2026-12-20T02:09:26Z | THE WAIT ENDED ; module Zeta23.PrimeSideB.Traces ; free_mb 5611 ; seconds 0
+### AT THE STOP OF Zeta23.PrimeSideB.Traces AT 2,560 MB (2026-12-20T02:09:31Z): MODULES BUILT AT THIS ACT 39 OF 112 ; IN ALL 58 OF 131 SINCE b628 (19 AT b837) ; SECONDS OF CALLS 5735 ; THE LAST RECORD: EVENT | 2026-12-20T02:09:26Z | THE WAIT ENDED ; module Zeta23.PrimeSideB.Traces ; free_mb 5611 ; seconds 0
