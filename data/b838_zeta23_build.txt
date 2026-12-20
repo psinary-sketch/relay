@@ -57,3 +57,11 @@ EVENT | 2026-12-20T00:59:35Z | THE SEAT: THE LINE OF (5)(c) PRINTED TO THE AUTHO
 EVENT | 2026-12-20T00:59:39Z | THE WAIT FOR 5,000 MB FREE ; module Zeta23.Taper ; free_mb 5813 ; at_once False
 EVENT | 2026-12-20T00:59:39Z | THE WAIT ENDED ; module Zeta23.Taper ; free_mb 5813 ; seconds 0
 ### AT THE STOP OF Zeta23.Taper AT 2,560 MB (2026-12-20T00:59:44Z): MODULES BUILT AT THIS ACT 10 OF 112 ; IN ALL 29 OF 131 SINCE b628 (19 AT b837) ; SECONDS OF CALLS 3255 ; THE LAST RECORD: EVENT | 2026-12-20T00:59:39Z | THE WAIT ENDED ; module Zeta23.Taper ; free_mb 5813 ; seconds 0
+CALL | 2026-12-20T00:59:39Z | Zeta23.Taper | 48 s | exit 0 | least free 2143 MB | floor 1024 MB | BUILT | LEAN_NUM_THREADS=1 | free at start 5812 MB
+EVENT | 2026-12-20T01:01:41Z | DRIVER START ; mode run ; modules 135 ; built 34 ; todo 101 ; free_mb 5853 ; lean_num_threads 1
+CALL | 2026-12-20T01:01:41Z | Zeta23.Tail.Package | 46 s | exit 1 | least free 2391 MB | floor 2560 MB | STOPPED AT THE FLOOR | LEAN_NUM_THREADS=1 | free at start 5853 MB
+EVENT | 2026-12-20T01:02:27Z | LOWERED ATTEMPT OWED ; module Zeta23.Tail.Package
+EVENT | 2026-12-20T01:02:37Z | THE SEAT: THE LINE OF (5)(c) PRINTED TO THE AUTHOR, BY (5)(d) ; module Zeta23.Tail.Package ; line the module Zeta23.Tail.Package is next, at the lowered floor of 1,024 MB; programs the author can close on the host give it room; its call begins at the first reading of 5,000 MB free or more, read once a minute
+EVENT | 2026-12-20T01:02:42Z | THE WAIT FOR 5,000 MB FREE ; module Zeta23.Tail.Package ; free_mb 5991 ; at_once False
+EVENT | 2026-12-20T01:02:42Z | THE WAIT ENDED ; module Zeta23.Tail.Package ; free_mb 5991 ; seconds 0
+### AT THE STOP OF Zeta23.Tail.Package AT 2,560 MB (2026-12-20T01:02:46Z): MODULES BUILT AT THIS ACT 11 OF 112 ; IN ALL 30 OF 131 SINCE b628 (19 AT b837) ; SECONDS OF CALLS 3349 ; THE LAST RECORD: EVENT | 2026-12-20T01:02:42Z | THE WAIT ENDED ; module Zeta23.Tail.Package ; free_mb 5991 ; seconds 0
