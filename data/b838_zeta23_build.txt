@@ -356,3 +356,11 @@ EVENT | 2026-12-20T03:13:09Z | THE SEAT: THE LINE OF (5)(c) PRINTED TO THE AUTHO
 EVENT | 2026-12-20T03:13:15Z | THE WAIT FOR 5,000 MB FREE ; module Zeta23.ZeroSide.Final ; free_mb 5855 ; at_once False
 EVENT | 2026-12-20T03:13:15Z | THE WAIT ENDED ; module Zeta23.ZeroSide.Final ; free_mb 5855 ; seconds 0
 ### AT THE STOP OF Zeta23.ZeroSide.Final AT 2,560 MB (2026-12-20T03:13:21Z): MODULES BUILT AT THIS ACT 99 OF 112 ; IN ALL 118 OF 131 SINCE b628 (19 AT b837) ; SECONDS OF CALLS 8607 ; THE LAST RECORD: EVENT | 2026-12-20T03:13:15Z | THE WAIT ENDED ; module Zeta23.ZeroSide.Final ; free_mb 5855 ; seconds 0
+CALL | 2026-12-20T03:13:15Z | Zeta23.ZeroSide.Final | 52 s | exit 0 | least free 2136 MB | floor 1024 MB | BUILT | LEAN_NUM_THREADS=1 | free at start 5853 MB
+EVENT | 2026-12-20T03:15:29Z | DRIVER START ; mode run ; modules 135 ; built 123 ; todo 12 ; free_mb 5716 ; lean_num_threads 1
+CALL | 2026-12-20T03:15:29Z | Zeta23.ThmD.Functional | 36 s | exit 1 | least free 2428 MB | floor 2560 MB | STOPPED AT THE FLOOR | LEAN_NUM_THREADS=1 | free at start 5715 MB
+EVENT | 2026-12-20T03:16:06Z | LOWERED ATTEMPT OWED ; module Zeta23.ThmD.Functional
+EVENT | 2026-12-20T03:16:14Z | THE SEAT: THE LINE OF (5)(c) PRINTED TO THE AUTHOR, BY (5)(d) ; module Zeta23.ThmD.Functional ; line the module Zeta23.ThmD.Functional is next, at the lowered floor of 1,024 MB; programs the author can close on the host give it room; its call begins at the first reading of 5,000 MB free or more, read once a minute
+EVENT | 2026-12-20T03:16:22Z | THE WAIT FOR 5,000 MB FREE ; module Zeta23.ThmD.Functional ; free_mb 5640 ; at_once False
+EVENT | 2026-12-20T03:16:22Z | THE WAIT ENDED ; module Zeta23.ThmD.Functional ; free_mb 5640 ; seconds 0
+### AT THE STOP OF Zeta23.ThmD.Functional AT 2,560 MB (2026-12-20T03:16:28Z): MODULES BUILT AT THIS ACT 100 OF 112 ; IN ALL 119 OF 131 SINCE b628 (19 AT b837) ; SECONDS OF CALLS 8695 ; THE LAST RECORD: EVENT | 2026-12-20T03:16:22Z | THE WAIT ENDED ; module Zeta23.ThmD.Functional ; free_mb 5640 ; seconds 0
