@@ -373,6 +373,15 @@ v1.40.27, (R442)(2), (4)(iv), (14): THE KERNEL ROUTE FOR b832, THE TAG AND MAIN 
   made in the kernel ((14) "No file of the kernel is edited at this act"), so CONTINUED_BRANCHES takes no b832 row and push-b829-psi stays
   refused as HEAD for a commit of b832. The other kernels stay closed for b832 and NOCOMMIT_ACTS, PUSHTO_ACTS, RDELETE_ACTS and FORCED_DELETES
   name nothing for it ((14) "no tag is moved, no kernel branch is removed, no push is forced"). No refusal's code is changed.
+v1.40.29, (R451)(2)(fi), (4), (6), (15): THE KERNEL ROUTE FOR b841, A BUILD ON A BRANCH IN SIDE-lv-conservation, ITS MAIN BY FAST-FORWARD.
+  KERNEL_ACTS and FF_ACTS named no b841, so each kernel write of (4) was refused before anything was read. (15): "The one kernel this act
+  writes is SIDE-lv-conservation, on the branch of (2)(fi), and its main by fast-forward under (6) alone; no other kernel takes a commit, a
+  dispatch or a tag." b841 opens SIDE-lv-conservation alone in KERNEL_ACTS, its commits on push-b841-determination cut from v0.18.0
+  (3ab443b2), and in FF_ACTS ((6): "main is moved by fast-forward to the branch's head", the clone's own main following the remote's after
+  that push). CONTINUED_BRANCHES takes no b841 row: the branch is the act's own push-<act>-* branch. The other kernels stay closed for b841;
+  NOCOMMIT_ACTS, PUSHTO_ACTS, RDELETE_ACTS and FORCED_DELETES name nothing for it ((15) "no tag is moved, no kernel branch is removed, no
+  push is forced and no pushed commit is rewritten; the deletes of (2)(t) of (R404) ... are the act's whole allowance"). No refusal's code is
+  changed.
 
   python -X utf8 -u tools/standing/commit.py <relay|pp> <gate|lock|seal>
   python -X utf8 -u tools/standing/commit.py <relay|pp> branch push-<act>-<preroot|record|closing>
@@ -441,7 +450,8 @@ KERNEL_ACTS = {'b757': ('SIDE-explicit-formula', 'SIDE-dirichlet-mod-24'),   # #
                'b829': ('SIDE-explicit-formula',),   # ### v1.40.24, (R439)(2) "It writes, builds and prints in SIDE-explicit-formula and in no other kernel": the new files of (4) in Schema/Field23/Psi/ on the branch of the build push-b829-psi cut from v0.62, the kernel's print list and, where one is needed, its list of imports ((4)(e), (14)); no tag and main not written ((2), (5)(iv)), so no row in FF_ACTS
                'b830': ('SIDE-explicit-formula',),   # ### v1.40.25, (R440)(2) "It writes, builds and prints in SIDE-explicit-formula and in no other kernel": the new files of (4) in Schema/Field23/Psi/ on the branch of the build push-b829-psi continued from dc7a3fed (CONTINUED_BRANCHES), the kernel's print list and, where one is needed, its list of imports ((4)(e), (14)); no tag and main not written ((2), (5)(iv)), so no row in FF_ACTS
                'b831': ('SIDE-explicit-formula',),   # ### v1.40.26, (R441)(2) "It writes, builds and prints in SIDE-explicit-formula and in no other kernel": the new files of (4) in Schema/Field23/Psi/ on the branch of the build push-b829-psi continued from 8ba2ccd0 (CONTINUED_BRANCHES), the kernel's print list and, where one is needed, its list of imports ((4), (14)); no tag and main not written ((2), (5)(iv)), so no row in FF_ACTS
-               'b832': ('SIDE-explicit-formula',)}   # ### v1.40.27, (R442)(2) "It builds and prints in SIDE-explicit-formula and in no other kernel": the run from source at push-b829-psi's head 4a5ce557, the tag v0.63 of (4)(iv) and main brought forward to it by tools/push_gated.sh; no file of the kernel edited ((14))
+               'b832': ('SIDE-explicit-formula',),   # ### v1.40.27, (R442)(2) "It builds and prints in SIDE-explicit-formula and in no other kernel": the run from source at push-b829-psi's head 4a5ce557, the tag v0.63 of (4)(iv) and main brought forward to it by tools/push_gated.sh; no file of the kernel edited ((14))
+               'b841': ('SIDE-lv-conservation',)}   # ### v1.40.29, (R451)(15) "The one kernel this act writes is SIDE-lv-conservation, on the branch of (2)(fi)": the new file of (3)(e) on push-b841-determination cut from v0.18.0, the print list and, where one is needed, the list of imports ((4)(d)), the tag v0.19.0 of (6)
 # ### v1.40.25, (R440)(2): the branch of an earlier act an act's ruling continues, admitted as HEAD for a commit or a merge and for the
 # ### switch for that act alone; never cut again and never deleted (kernel_branch_refusal and kernel_delete_args read the push-<act>-* form alone)
 CONTINUED_BRANCHES = {'b830': ('push-b829-psi',),   # ### (R440)(2): "this act's kernel commits go to the branch of the build, push-b829-psi, continued from its head as b829 left it"
@@ -476,7 +486,8 @@ FF_ACTS = {'b758': ('SIDE-dirichlet-mod-24', 'SIDE-explicit-formula'),
            'b810': ('SIDE-explicit-formula',),   # ### v1.40.21, (R420)(4)(f): main brought to the branch's commit by the standing route where (4)(f) is met, the clone's own main forward after the push
            'b813': ('SIDE-explicit-formula',),   # ### v1.40.22, (R423)(5): "After the tag's push the clone's main is brought forward by the standing route before the root route"
            'b825': ('SIDE-explicit-formula',),   # ### v1.40.23, (R435)(5): "AFTER THE TAG'S PUSH the clone's own main is brought forward by the standing route before the root route is read"
-           'b832': ('SIDE-explicit-formula',)}   # ### v1.40.27, (R442)(4)(iv): "AFTER THE TAG'S PUSH the clone's own main is brought forward by the standing route before the root route is read"
+           'b832': ('SIDE-explicit-formula',),   # ### v1.40.27, (R442)(4)(iv): "AFTER THE TAG'S PUSH the clone's own main is brought forward by the standing route before the root route is read"
+           'b841': ('SIDE-lv-conservation',)}   # ### v1.40.29, (R451)(6): "main is moved by fast-forward to the branch's head", the clone's own main following the remote's after that push
 # ### v1.36.1, (R368)(6)(ii): `pushto <commit> <branch>`, a named commit pushed to a named non-main branch of a kernel, not forced, opened act by
 # ### act by its own table -- "It has no use in this act once (5) lands, zq-b730 staying at 1e658870; it is built for the acts after": none opened
 # ### v1.40.1, (R384)(4)(e): "the branch phase-1.5 takes one README line saying what it holds" -- SIDE-kernel alone, the line's commit made on
@@ -517,6 +528,8 @@ FORCED_DELETES = {'b766': {'SIDE-explicit-formula': ('push-b765-planted',)}}
 # ### names nothing for b791
 # ### v1.40.11, (R403)(15): "no kernel branch is removed, no push is forced" -- neither table is given b793, nor PUSHTO_ACTS; NOCOMMIT_ACTS
 # ### names nothing for b793; the deletes of (2)(t), the act's own merged local push-b793-* branches, go by kernel_delete_args as before
+# ### v1.40.29, (R451)(15): "no tag is moved, no kernel branch is removed, no push is forced" -- neither table is given b841, nor PUSHTO_ACTS;
+# ### NOCOMMIT_ACTS names nothing for b841; the deletes of (2)(t), the act's own merged local push-b841-* branches, by kernel_delete_args
 NOCOMMIT_ACTS = {'b783': ('SIDE-fano-darkness',)}
 NOREPLY ='@users.noreply.github.com'
 REPOS.update(KERNELS)
