@@ -478,7 +478,7 @@ def closing(mode):
         disp = 'WRITTEN' if p.get('comp_sha') == p.get('want_sha') else 'NOT WRITTEN: ' + str(p.get('verdict'))
         G.append('    %-66s keys %3s ; composition %s, part 2 %s ; %s' % (p['edition'].split('/')[-1], p.get('keys'), str(p.get('comp_sha'))[:16], str(p.get('want_sha'))[:16], disp))
     G += ['    ' + ed_foot,
-          '  THE SYNTHETIC ROWS OF (2)(ff) AND THE SCAN`S TWO CONTROLS: as data/b842_editions.txt and each gate bank`s line 3 print them',
+          '  THE SYNTHETIC ROWS OF (2)(fl) AND THE SCAN`S TWO CONTROLS: as data/b842_editions.txt and each gate bank`s line 3 print them',
           '  THE HOOK`S TWO CONTROLS ((3)(f)): ' + mask_foot,
           '  THE RE-PIN READER OF (5)(a): ' + repin_foot,
           '  THE BUILDER`S CHECK OF (5)(b): ' + builder_foot,
