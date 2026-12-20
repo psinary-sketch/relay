@@ -221,7 +221,7 @@ def run(mode):
                 text.count('\n## Placement\n') == 1 and undo(text.replace('\n## Placement\n', '\n## Placemen\n', 1)) != full))
     ctl.append(('no figure (15) forbids in either block', not any(p['figure'] for p in parts)))
     ctl.append(('the close of each body found by the reader`s rule', all(p['why'] is None for p in parts)))
-    rr = whole('def f : Prop :=\n  x\nfoo bar\n', 1, 'f')
+    rr = whole('def f : Prop :=\n  x\n\nfoo bar\n', 1, 'f')   # ### b842 mend: the plant had no blank line, so its body ran to the file's end (dry 23:44:58Z)
     ctl.append(('PLANTED: a body whose next line opens no declaration is not set (its lines printed)', rr[1] is not None))
     good = all(c for _w, c in ctl)
     nset = sum(1 for p in parts if p['why'] is None and not p['figure']) if good else 0
