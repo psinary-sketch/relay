@@ -214,7 +214,7 @@ def run(mode, how):
         if os.path.exists(ap):
             t = io.open(ap, encoding='utf-8').read()
             L = [l for l in t.split(NL) if l.startswith('## THE ITEMS AFTER THE AMENDMENT: ')]
-            return int(L[0].split()[5]) if len(L) == 1 else None
+            return int(L[0].split()[6]) if len(L) == 1 else None
         t = io.open(gp, encoding='utf-8').read()
         L = [l for l in t.split(NL) if l.startswith('## THE ITEMS: ')]
         return int(L[0].split()[3]) if len(L) == 1 else None
