@@ -1,7 +1,11 @@
 # -*- coding: utf-8 -*-
-"""b844, (R454)(6): set by scratch mk_gate843.py: part 2's seventeen (b843's twenty less EXH, SI and THIRD, which take no key and go to no
-gate), A Place to Stand v7.26 inside until the entries and its edition v7.27 set apart, the mask's Control file the source v1.20, the
-builder's needle THE SEVENTEEN EDITIONS REFUSED 0 (data/b844_builder_check.txt :45), the controls' counts set to seventeen.
+"""b844, (R454)(6) and (5)(b): set by scratch mk_gate844.py: part 2's twenty (b842's twenty), A Place to Stand v7.27 inside until the
+entries and its edition v7.28 set apart, the mask's Control file the source v1.21, the controls' counts set to twenty; the builder's needle
+set from (5)(b): its bank refuses E15 of The Exclusion Argument alone, so that paper goes to no gate and each other goes on (builder_ok).
+
+b844, (R454)(6): set by scratch mk_gate843.py: part 2's twenty (b843's twenty less EXH, SI and THIRD, which take no key and go to no
+gate), A Place to Stand v7.27 inside until the entries and its edition v7.27 set apart, the mask's Control file the source v1.20, the
+builder's needle THE TWENTY EDITIONS REFUSED 0 (data/b844_builder_check.txt :45), the controls' counts set to twenty.
 
 b844, (R454)(6): set by scratch mk_gate842.py after the carry: part 2's twenty of this act under b836's keys for the same twenty
 (tools/b836_gate.py :132 to :172), each earlier edition the source part 2 names (data/b844_editions.json), A Place to Stand v7.25 inside
@@ -14,21 +18,21 @@ edition inside the gated clone at a39fb060 (data/b844_builder_check.txt :12 to :
 its edition v7.25 set apart, the mask's Control file the edition v1.19, the builder's needle THE SEVEN EDITIONS REFUSED 0 (:35); b843's
 clause letter (2)(fc) read as (2)(ff), the clause of this act's tools and of the scan's NOT LAST. Its readers unchanged.
 
-b844, (R454)(2)(fc), (6): set by scratch mk_gate839.py after the carry: part 2's seventeen of this act under b814's keys (BAL, RES and
+b844, (R454)(2)(fc), (6): set by scratch mk_gate839.py after the carry: part 2's twenty of this act under b814's keys (BAL, RES and
 THIRD in, EXH, ARITY and SI the three kept), each earlier edition inside the gated clone at 494fbfdc (data/b844_builder_check.txt :12
 to :28), A Place to Stand v7.23 inside until the entries and its edition v7.24 set apart, the mask's Control file the edition v1.19, the
 builder's needle at the bank's foot (:45); the carry's label "(R454)(2)(ew)", b837's clause letter under this ruling's number, read as
 (2)(fc), the clause of this act's tools and of the scan's NOT LAST. Its readers unchanged.
 
-tools/b844_gate.py -- b844, (R454)(6)(a) AND (b) AND b775's PART 2 (S)(3): THE GATE, LINES (a) TO (e), FOR THE SEVENTEEN EDITIONS
+tools/b844_gate.py -- b844, (R454)(6)(a) AND (b) AND b775's PART 2 (S)(3): THE GATE, LINES (a) TO (e), FOR THE TWENTY EDITIONS
 WRITTEN, IN THE ORDER OF PART 2 (A Place to Stand the first, Which Structure Confines the Zeros? the last), EACH AGAINST THE PAPERS THEN
 INSIDE OTHER THAN ITS OWN EARLIER EDITION, WHICH IS SET APART. b844, (R454)(2)(ew): carried from tools/b836_gate.py by
-tools/standing/carry.py (data/b844_carry_gate.txt; b836 -> b844, R446 -> R454), then by scratch mk_gate837.py: part 2's seventeen papers
+tools/standing/carry.py (data/b844_carry_gate.txt; b836 -> b844, R446 -> R454), then by scratch mk_gate837.py: part 2's twenty papers
 under b814's keys for the same papers (PART2, the editions bank's order, which is ORDER), each earlier edition inside the gated clone at
 34827532 (data/b844_builder_check.txt :12 to :28), A Place to Stand v7.22 inside until the entries and its edition v7.23 set apart at its
-own gate, b775's text keys for the seventeen as b814's gate held them, the mask's Control file the edition v1.18, the builder's needle at
+own gate, b775's text keys for the twenty as b814's gate held them, the mask's Control file the edition v1.18, the builder's needle at
 this act's bank's foot (:45), each edition held to its edition_sha where the editions bank gives one (the criterion paper, (4)(e)), the
-controls' counts set to seventeen. THE STANDARD'S SCAN OF THE CONTRIBUTION STATEMENT ((R454)(2)(ew)): b775's line (a)
+controls' counts set to twenty. THE STANDARD'S SCAN OF THE CONTRIBUTION STATEMENT ((R454)(2)(ew)): b775's line (a)
 (tools/b775_gate.py :127, :148, unedited) is read through line_a() of this tool, which takes NOT LAST as the wanted reading and LAST as a
 fault, and the statement standing more than once as a fault; its two controls (a text whose last line is the statement reads LAST and is
 a fault; a text where it stands under the heading of the References reads NOT LAST and passes) run and printed at the head of each gate
@@ -165,20 +169,20 @@ ACT = 'b844'
 # ### b844: part 2's order (data/b844_editions.json), under b814's keys for the same seven (tools/b814_gate.py :61 to :62); the
 # ### thirteen others kept inside (data/b844_builder_check.txt :19)
 # ### b844: part 2's twenty in its order (data/b844_editions.json), under b836's keys for the same twenty (tools/b836_gate.py :132 to :141)
-# ### b844: part 2's seventeen in its order, b843's twenty less EXH, SI and THIRD (no key, no gate)
-PART2 = ('APTS', 'BAL', 'ARITY', 'INV', 'PATHS', 'SIMP', 'SIL', 'ALP', 'EPS', 'EXCL', 'SEVEN', 'LEVEL', 'PAIR',
-         'RES', 'US', 'OPP', 'WSC')
-PART2_STEMS = ('A_Place_to_Stand', 'BALANCE_AND_POSITIVITY', 'INDEX_ARITY_AT_THE_CRITICAL_LINE',
+# ### b844: part 2's twenty in its order (tools/b844_keys.py ORDER), b842's twenty, each taking an edition ((R454)(2)(fr))
+PART2 = ('APTS', 'BAL', 'EXH', 'ARITY', 'INV', 'PATHS', 'SIMP', 'SIL', 'SI', 'ALP', 'EPS', 'EXCL', 'SEVEN', 'LEVEL', 'PAIR',
+         'RES', 'US', 'THIRD', 'OPP', 'WSC')
+PART2_STEMS = ('A_Place_to_Stand', 'BALANCE_AND_POSITIVITY', 'Exhaustive_Enumeration', 'INDEX_ARITY_AT_THE_CRITICAL_LINE',
                'INVARIANCE_BARRIERS', 'PATHS_TO_THE_CRITICAL_LINE', 'SIMPLICITY_OF_RIEMANN_ZEROS',
-               'Silence_of_Foundations', 'THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION',
+               'Silence_of_Foundations', 'Spectral_Inertness', 'THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION',
                'THE_CONTROL_AT_DISCRIMINANT_MINUS_23', 'THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP',
                'THE_INSTRUCTIONS_IN_THE_SPECIFICATION_OF_XI', 'THE_LEVEL_CURVES_OF_THE_REAL_PART_OF_XI',
                'THE_PAIR_TWO_THREE_AND_THE_SEVEN_QUADRATIC_FIELDS', 'THE_RESIDUE_OF_RH', 'THE_UNCONDITIONAL_SURROUND',
-               'WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS',
+               'Third_Identity_Element', 'WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS',
                'Which_Structure_Confines')
 # ### b844, (R454)(6): "THE PAPERS TO THE GATE, in the order of part 2"
 ORDER = PART2
-COMPANIONS = ()   # ### (R454)(6)(a): each of the seventeen editions in the place of its predecessor inside; no new entry at this act
+COMPANIONS = ()   # ### (R454)(6)(a): each of the twenty editions in the place of its predecessor inside; no new entry at this act
 IDX = dict((k, i) for i, k in enumerate(ORDER))
 _EJ = [e for e in json.load(io.open(os.path.join(RELAY, 'data', 'b844_editions.json'), encoding='utf-8'))['papers'] if e.get('verdict') == 'EQUAL']
 ACC_VERDICT = 'ACCEPTED BY THE AUTHOR`S WORD [W9]'   # ### b814's, not used at b844
@@ -194,13 +198,13 @@ EARLIER_NONE = 'none inside'
 # ### Exclusion Argument had no text at b775
 # ### b844: b814's for the same seven (tools/b814_gate.py :99 to :102), each with its text at b775
 # ### b844: b836's for the same twenty (tools/b836_gate.py :170 to :172)
-B775_KEY = {'APTS': 'P3', 'BAL': 'P14', 'ARITY': 'P12', 'INV': 'P18', 'PATHS': 'P10', 'SIMP': 'P15', 'SIL': 'P8',
+B775_KEY = {'APTS': 'P3', 'BAL': 'P14', 'EXH': 'P5', 'ARITY': 'P12', 'INV': 'P18', 'PATHS': 'P10', 'SIMP': 'P15', 'SIL': 'P8', 'SI': 'P6',
             'ALP': 'none', 'EPS': 'P2', 'EXCL': 'none', 'SEVEN': 'P7', 'LEVEL': 'P16', 'PAIR': 'P17', 'RES': 'P13', 'US': 'P11',
-            'OPP': 'P1', 'WSC': 'P4'}   # ### b844: b843's less EXH (P5), SI (P6) and THIRD (P9)
-APTS_FILE = 'A_Place_to_Stand_v7_26.md'                          # ### b844: A Place to Stand v7.26, inside until the entries; its edition v7.27 set apart at its own gate
-CONTROL_FILE = 'phase1.5/spectral/THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_20.md'   # ### b844: the mask's figures: the Control's edition v1.19 as it stands ((R454)(15)); no key of this act writes a figure of a zero
+            'THIRD': 'P9', 'OPP': 'P1', 'WSC': 'P4'}   # ### b844: b842's twenty (tools/b842_gate.py), EXH (P5), SI (P6) and THIRD (P9) again
+APTS_FILE = 'A_Place_to_Stand_v7_27.md'                          # ### b844: A Place to Stand v7.27, inside until the entries; its edition v7.28 set apart at its own gate
+CONTROL_FILE = 'phase1.5/spectral/THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_21.md'   # ### b844: the mask's figures: the Control's source v1.21 as it stands ((R454)(15)); no key of this act writes a figure of a zero
 REFBANK = 'data/b844_refcompare.txt'
-REFBANKS = {}   # ### b844: one refcompare bank for the seventeen papers
+REFBANKS = {}   # ### b844: one refcompare bank for the twenty papers
 REF_STEM = dict((k, os.path.basename(v).rsplit('_v', 1)[0]) for k, v in EDITIONS.items())
 REF_HEAD = re.compile(r'^## (\S+) (v[\d.]+|\?) \((\S+), its References from :(\d+), the body to :(\d+)\): ROWS (\d+) ; AGREES (\d+) ; '
                       r'DIFFERS (\d+) ; NOT IN THE MAP (\d+)$')
@@ -210,7 +214,25 @@ REF_W11 = re.compile(r'^  \[W11\] THE LINES "Not read; named for the history" \(
 REF_READ = re.compile(r'\| THE LINE: (READ[^|]*?) \| NOT IN THE MAP$')
 # ### b844: (5)(b)'s one bank over the ten editions, its foot read (data/b844_builder_check.txt :38): "... THE TEN EDITIONS REFUSED 0, THE ACT GOES ON ; ..."
 BUILDER = 'data/b844_builder_check.txt'
-BUILDER_OK = 'THE SEVENTEEN EDITIONS REFUSED 0, THE ACT GOES ON'   # ### b844: data/b844_builder_check.txt :45
+BUILDER_OK = 'THE TWENTY EDITIONS REFUSED 0, THE ACT GOES ON'   # ### b844: the foot b843's builder wrote for a clean check, set to twenty
+# ### b844, (R454)(5)(b): "It refuses a row: the row's paper does not go to the gate as an entry, the refusal is printed whole, and the
+# ### closing carries the row to the navigator." The bank (data/b844_builder_check.txt :37 to :39) refuses E15 of The Exclusion Argument
+# ### alone in the treatment, its positive control AS WANTED (:46); that paper goes to no gate, and each other goes on (scratch mk_gate844.py)
+REFUSED_PAPER = {'EXCL': 'THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_12.md'}
+
+
+def builder_ok(key, ft, bt):
+    """(5)(b): the builder's bank lets KEY's gate go on: its clean foot, or its treatment refusing the rows of REFUSED_PAPER's papers alone,
+    with the positive control AS WANTED, KEY not among them"""
+    if ft and BUILDER_OK in ft:
+        return True
+    if not ft or not bt or key in REFUSED_PAPER or 'THE POSITIVE CONTROL AS WANTED' not in ft:
+        return False
+    a, z = bt.find('(2 the twenty editions put in'), bt.find('(3 the treatment')
+    if a < 0 or z < a:
+        return False
+    ref = [l.split()[1] for l in bt[a:z].split(NL) if l.strip().startswith('REFUSED ')]
+    return bool(ref) and set(ref) == set(REFUSED_PAPER.values())
 # ### (R454)(6)(a): "a line of a paper which states a figure of a zero of the control, or of an eigenvalue at its windows, beyond four places
 # ### is printed by its number and not quoted"; at the control paper's own gate (EPS), whose §4, §7, §8, Correspondence and reach table hold
 # ### such lines, every line holding a figure of five or more places is so printed (set by check())
@@ -394,7 +416,7 @@ def splice(rep, key, title, frame, sweep_lines, tail):
         die('THE MARKERS (d) TO (f) NOT ON THREE LINES IN ORDER')
     fl = ('## (f) THE AUTHOR`S WORD ((R454)(6)(d), (e)): an edition whose gate prints no item enters on the ruling`s delivery in its '
           'predecessor`s place ((6)(d)); the editions whose gates print an item are put together in the one question of (6)(e); no question '
-          'before the seventeen reads are banked ((6)(c)); the readings of (6)(b), (i) to (vi) of (R405)(6)(b) and (x) of (R421)(6)(b), are the seat`s read; '
+          'before the twenty reads are banked ((6)(c)); the readings of (6)(b), (i) to (vi) of (R405)(6)(b) and (x) of (R421)(6)(b), are the seat`s read; '
           'this tool enters nothing and decides nothing')
     L[i:i + 3] = frame + sweep_lines + [fl]
     if not L[-1].endswith(V_MARK) or L[-1].count(V_MARK) != 1:
@@ -464,7 +486,7 @@ def done_before(key):
         if os.path.exists(rel('data/b844_gate_%s.txt' % k)):
             continue
         ft, _t = builder_foot(k)
-        if ft is not None and BUILDER_OK not in ft:
+        if k in REFUSED_PAPER or (ft is not None and not builder_ok(k, ft, _t)):   # ### b844, (5)(b): the refused row's paper goes to no gate
             continue
         out.append(k)
     return out
@@ -479,8 +501,8 @@ def check(key, bank):
     if bank and earlier:
         die('(R454)(6)`S ORDER: %s PUT TO THE GATE BEFORE %s' % (', '.join(earlier), key))
     bft, _bt = builder_foot(key)
-    if bank and (bft is None or BUILDER_OK not in bft):
-        die('(6)(a): THE BUILDER BANK %s ABSENT OR NOT READING %s: NO GATE' % (BUILDER, BUILDER_OK))
+    if bank and (bft is None or not builder_ok(key, bft, _bt)):   # ### b844, (5)(b)
+        die('(6)(a): THE BUILDER BANK %s ABSENT, NOT READING %s, OR REFUSING A ROW OF THIS PAPER OR OF A PAPER NOT NAMED BY (5)(b)`S READ: NO GATE' % (BUILDER, BUILDER_OK))
     eds = papers_bank()
     mine = [e for e in eds if e['edition'] == EDITIONS[key]]
     if len(mine) != 1:
@@ -535,11 +557,11 @@ def check(key, bank):
                    'edition (%s) set apart: %s ; its verdict: %s' % (key, h[:8], EARLIER.get(key, EARLIER_NONE), ' ; '.join('*%s*' % p[1] for p in inside) or 'NONE',
                                                                      sverdict)]
     if ap is None:
-        sweep_lines.append(('  b782`s (6)(b), carried: A Place to Stand v7.26 (%s) IS THIS EDITION`S OWN EARLIER EDITION, SET APART: no line of the '
+        sweep_lines.append(('  b782`s (6)(b), carried: A Place to Stand v7.27 (%s) IS THIS EDITION`S OWN EARLIER EDITION, SET APART: no line of the '
                             'sweep against it' if key == 'APTS' else
-                            '  b782`s (6)(b), carried: A Place to Stand v7.26 (%s) NOT INSIDE THE CLONE: no line of the sweep against it') % APTS_FILE)
+                            '  b782`s (6)(b), carried: A Place to Stand v7.27 (%s) NOT INSIDE THE CLONE: no line of the sweep against it') % APTS_FILE)
     else:
-        sweep_lines.append('  b782`s (6)(b), carried: THE SWEEP`S SECTION AGAINST A PLACE TO STAND v7.26 (%s), whole, %d lines, for the read of each line that sets a '
+        sweep_lines.append('  b782`s (6)(b), carried: THE SWEEP`S SECTION AGAINST A PLACE TO STAND v7.27 (%s), whole, %d lines, for the read of each line that sets a '
                            'sentence of this edition beside one of the monograph`s: where the two differ it is printed with both sentences, and it does '
                            'not hold the edition back if the edition`s sentence is the one a compiled statement or a read source carries; the closing '
                            'lists each such line for the monograph`s next edition' % (APTS_FILE, len(ap)))
@@ -572,15 +594,15 @@ def check(key, bank):
     cbes += ['  | ' + l for l in rs['lines']]
     cbes.append('  line (c)`s entries of a kind that says neither where it was read nor the paper read, for the read: %d%s' % (
         len(notpass), ''.join(' ; :%d %s' % (e['line'], e['kind']) for e in notpass)))
-    bline = ['## (b) BESIDE IT ((R454)(5)(b)): THE BUILDER IN ITS CHECK MODE OVER THE SEVENTEEN EDITIONS, BEFORE THIS GATE READ, relay %s, its foot: %s' % (
+    bline = ['## (b) BESIDE IT ((R454)(5)(b)): THE BUILDER IN ITS CHECK MODE OVER THE TWENTY EDITIONS, BEFORE THIS GATE READ, relay %s, its foot: %s' % (
         BUILDER, bft or 'NO BUILDER BANK (A CHECK RUN WITHOUT --bank)')]
     tail = (' ; (b) BESIDE IT, THE BUILDER: %s ; (c) BESIDE IT, THE REFCOMPARE BANK: ROWS %d, NOT IN THE MAP %d (SAYING READ %d), BODY WORKS %d WITH '
             'NO REFERENCE LINE %d, [W10] NOT ITEMS %d, [W11] %d ; LINE (c)`S ENTRIES OF ANOTHER KIND %d ; (d) THE SUMMARY %s ; (e) THE SWEEP AGAINST '
             '%d PAPER(S) INSIDE BANKED, %s ; (6)(c) HEADINGS AND BOLD LEAD-INS WITH A COUNT WORD %d, SENTENCES NAMING A SOURCE %d, SAYING %d, WITH '
-            'A NEGATION NOT READ WHOLE %d, FOR THE SEAT`S READ ; (f) THE ENTRY BY (6)(d) OR THE QUESTION OF (6)(e), AFTER THE SEVENTEEN READS.**' % (
-                'THE SEVENTEEN EDITIONS REFUSED 0' if (bft and BUILDER_OK in bft) else 'NOT READ', rs['rows'], rs['notmap'], rs['said_read'], rs['works'], rs['works_none'],
+            'A NEGATION NOT READ WHOLE %d, FOR THE SEAT`S READ ; (f) THE ENTRY BY (6)(d) OR THE QUESTION OF (6)(e), AFTER THE TWENTY READS.**' % (
+                'THE TWENTY EDITIONS REFUSED 0' if (bft and BUILDER_OK in bft) else ('REFUSED 1, AT THE EXCLUSION ARGUMENT`S ROW E15 ALONE, WHICH GOES TO NO GATE; THIS PAPER GOES ON BY (5)(b)' if builder_ok(key, bft, _bt) else 'NOT READ'), rs['rows'], rs['notmap'], rs['said_read'], rs['works'], rs['works_none'],
                 rs['w10'], rs['w11'], len(notpass), ('POINTERS %d FOR THE SEAT`S READ' % len(sp)) if sp is not None else 'VACUOUS, NONE IN THE EDITION',
-                len(inside), ('ITS SECTION AGAINST A PLACE TO STAND v7.26 QUOTED, %d LINES' % len(ap)) if ap else ('A PLACE TO STAND v7.26 SET APART, ITS OWN EARLIER EDITION' if key == 'APTS' else 'A PLACE TO STAND v7.26 NOT INSIDE'),   # ### b817 repair after gate 1: the labels named v7.9 (defect (f))
+                len(inside), ('ITS SECTION AGAINST A PLACE TO STAND v7.27 QUOTED, %d LINES' % len(ap)) if ap else ('A PLACE TO STAND v7.27 SET APART, ITS OWN EARLIER EDITION' if key == 'APTS' else 'A PLACE TO STAND v7.27 NOT INSIDE'),   # ### b817 repair after gate 1: the labels named v7.9 (defect (f))
                 len(cc), len(sd), len(sv), len(sn)))
     reach = G.jload(G.REACH)
     lb = G.line_b(key, text, G.Kern(ROOT), reach)
@@ -663,16 +685,16 @@ def controls():
          lambda: srep.startswith(SWEEP_HEAD) and 'PAPERS INSIDE 0, SO (i) TO (iii) ARE VACUOUS' in srep)
     case('PLANTED: a report carrying a planted identifier of the live needles refused',
          lambda: G.needles_in('by Planted Author Name', dict(name='Planted Author Name')) == ['name'])
-    case('the order of (6): part 2`s seventeen in part 2`s order, A Place to Stand the first and Which Structure Confines the Zeros? the last ; '
-         'each edition the stem part 2 gives, in the editions bank`s order ; the seventeen each with an earlier edition inside, no new entry',
-         lambda: len(PART2) == 17 and ORDER == PART2 and len(set(ORDER)) == 17 and ORDER[0] == 'APTS' and ORDER[-1] == 'WSC' and COMPANIONS == ()
+    case('the order of (6): part 2`s twenty in part 2`s order, A Place to Stand the first and Which Structure Confines the Zeros? the last ; '
+         'each edition the stem part 2 gives, in the editions bank`s order ; the twenty each with an earlier edition inside, no new entry',
+         lambda: len(PART2) == 20 and ORDER == PART2 and len(set(ORDER)) == 20 and ORDER[0] == 'APTS' and ORDER[-1] == 'WSC' and COMPANIONS == ()
          and [os.path.basename(EDITIONS[k]).rsplit('_v', 1)[0] for k in PART2] == list(PART2_STEMS)
-         and sorted(EARLIER) == sorted(ORDER) and len(EARLIER) == 17)
+         and sorted(EARLIER) == sorted(ORDER) and len(EARLIER) == 20)
     gd, st, h, om = clone_state()
     ins = PM.papers_in(gd)
     names_in = [p[0] for p in ins]
-    case('(6)(a): each of the seventeen editions` earlier edition inside the gated clone by its file name, its stem its source`s ; no '
-         'edition`s name inside before its entry ; A Place to Stand v7.26 inside',
+    case('(6)(a): each of the twenty editions` earlier edition inside the gated clone by its file name, its stem its source`s ; no '
+         'edition`s name inside before its entry ; A Place to Stand v7.27 inside',
          lambda: all(EARLIER[k] in names_in for k in ORDER if k not in COMPANIONS and os.path.basename(EDITIONS[k]) not in names_in)
          and all(EARLIER[k].rsplit('_v', 1)[0] == os.path.basename(e['source']).rsplit('_v', 1)[0] for k in ORDER if k not in COMPANIONS
                  for e in papers_bank() if e['edition'] == EDITIONS[k])
@@ -681,20 +703,20 @@ def controls():
                  for k in COMPANIONS) and APTS_FILE in names_in)
     case('the gated clone clean and at its remote`s main', lambda: st == '' and h == om and len(h) == 40)
     eds = papers_bank()
-    case('papers_bank() holds each of the seventeen papers of the keys once, in (6)`s order, found by its path, each EQUAL to part 2`s digest ; each '
+    case('papers_bank() holds each of the twenty papers of the keys once, in (6)`s order, found by its path, each EQUAL to part 2`s digest ; each '
          'source the earlier edition inside',
-         lambda: all(sum(1 for e in eds if e['edition'] == EDITIONS[k]) == 1 for k in ORDER) and len(eds) == 17
+         lambda: all(sum(1 for e in eds if e['edition'] == EDITIONS[k]) == 1 for k in ORDER) and len(eds) == 20
          and [e['edition'] for e in eds] == [EDITIONS[k] for k in ORDER]
-         and [e['verdict'] for e in eds] == ['EQUAL'] * 17 and all(e['want_sha'] == e['comp_sha'] for e in eds)
+         and [e['verdict'] for e in eds] == ['EQUAL'] * 20 and all(e['want_sha'] == e['comp_sha'] for e in eds)
          and all(os.path.basename(e['source']) == EARLIER[k] for k in ORDER for e in eds if e['edition'] == EDITIONS[k]))
-    case('A Place to Stand v7.26`s section found in a planted sweep with another paper`s beside it ; not inside reads None',
+    case('A Place to Stand v7.27`s section found in a planted sweep with another paper`s beside it ; not inside reads None',
          lambda: apts_section('x\n\n## AGAINST *Other*\n  o\n## AGAINST *The Book*\n### (i) one\n  b\n\n## (iv) THE CORRECTED CLAIMS\n  c',
                               [('O.md', 'Other', ''), (APTS_FILE, 'The Book', '')]) == ['## AGAINST *The Book*', '### (i) one', '  b', '']
          and apts_section('## AGAINST *X*', [('O.md', 'X', '')]) is None)
     secs = [ref_section(k, path=EDITIONS[k]) for k in ORDER]
-    case('the refcompare bank: one section for each of the seventeen papers, naming its edition, its '
+    case('the refcompare bank: one section for each of the twenty papers, naming its edition, its '
          'rows each AGREES, DIFFERS or NOT IN THE MAP, its body works, [W10] and [W11] read ; rows %s' % ', '.join(str(s['rows']) for s in secs),
-         lambda: len(secs) == 17 and all(s['rows'] == s['agrees'] + s['differs'] + s['notmap'] and s['rows'] > 0 and s['works'] >= s['works_none']
+         lambda: len(secs) == 20 and all(s['rows'] == s['agrees'] + s['differs'] + s['notmap'] and s['rows'] > 0 and s['works'] >= s['works_none']
                                         for s in secs))
     # ### b844: the planted bank keyed to part 2's first paper (b823's read BAL and BALANCE_AND_POSITIVITY; the controls' run of 14:36Z raised KeyError)
     pt_bank = ('x\n## Which_Structure_Confines v9.0.1 (p/a.md, its References from :9, the body to :8): ROWS 2 ; AGREES 0 ; DIFFERS 0 ; NOT IN THE MAP 2\n'
@@ -707,18 +729,19 @@ def controls():
          lambda: (lambda s: (s['rows'], s['notmap'], s['works'], s['works_none'], s['w10'], s['w11'], s['said_read']) == (2, 2, 3, 1, 1, 0, 1))(
              ref_section('WSC', pt_bank, 'p/a.md')) and BG._refused(lambda: ref_section('WSC', pt_bank, 'p/z.md'))
          and BG._refused(lambda: ref_section('WSC', 'x\n## A_Place_to_Stand v1.0.1 (p/b.md, x): ROWS 1\n')))
-    case('(5) PLANTED: a builder foot reading THE SEVENTEEN EDITIONS REFUSED 0 lets the gate go on ; one reading REFUSED 1 does not, nor b840`s seven`s, '
+    case('(5) PLANTED: a builder foot reading THE TWENTY EDITIONS REFUSED 0 lets the gate go on ; one reading REFUSED 1 does not, nor b840`s seven`s, '
          'nor b843`s twenty`s, nor b835`s six`s, nor b833`s three`s, nor b828`s two`s foot, nor b822`s eight`s ; this act`s bank`s own foot lets it go on',
-         lambda: BUILDER_OK in builder_foot('APTS', '### ### **THE BUILDER: x ; THE SEVENTEEN EDITIONS REFUSED 0, THE ACT GOES ON ; y.**\n')[0]
-         and BUILDER_OK not in builder_foot('APTS', '### ### **THE BUILDER: x ; THE SEVENTEEN EDITIONS REFUSED 1 ; y.**\n')[0]
+         lambda: BUILDER_OK in builder_foot('APTS', '### ### **THE BUILDER: x ; THE TWENTY EDITIONS REFUSED 0, THE ACT GOES ON ; y.**\n')[0]
+         and BUILDER_OK not in builder_foot('APTS', '### ### **THE BUILDER: x ; THE TWENTY EDITIONS REFUSED 1 ; y.**\n')[0]
          and BUILDER_OK not in builder_foot('APTS', '### ### **THE BUILDER: x ; THE SEVEN EDITIONS REFUSED 0, THE ACT GOES ON ; y.**\n')[0]
          and BUILDER_OK not in builder_foot('APTS', '### ### **THE BUILDER: x ; THE SIX EDITIONS REFUSED 0, THE ACT GOES ON ; y.**\n')[0]
-         and BUILDER_OK not in builder_foot('APTS', '### ### **THE BUILDER: x ; THE TWENTY EDITIONS REFUSED 0, THE ACT GOES ON ; y.**\n')[0]
+         and BUILDER_OK not in builder_foot('APTS', '### ### **THE BUILDER: x ; THE SEVEN' + 'TEEN EDITIONS REFUSED 0, THE ACT GOES ON ; y.**\n')[0]
          and BUILDER_OK not in builder_foot('APTS', '### ### **THE BUILDER: x ; THE THREE EDITIONS REFUSED 0, THE ACT GOES ON ; y.**\n')[0]
          and BUILDER_OK not in builder_foot('APTS', '### ### **THE BUILDER: x ; THE FIVE EDITIONS REFUSED 0, THE ACT GOES ON ; y.**\n')[0]
          and BUILDER_OK not in builder_foot('APTS', '### ### **THE BUILDER: x ; THE EIGHT EDITIONS REFUSED 0, THE ACT GOES ON ; y.**\n')[0]
          and BUILDER_OK not in builder_foot('APTS', '### ### **THE BUILDER: x ; THE TWO EDITIONS REFUSED 0, THE ACT GOES ON ; y.**\n')[0]
-         and BUILDER_OK in (builder_foot('APTS')[0] or ''))
+         and builder_ok('APTS', *builder_foot('APTS')) and not builder_ok('EXCL', *builder_foot('APTS'))
+         and not builder_ok('APTS', builder_foot('APTS')[0], (builder_foot('APTS')[1] or '').replace('REFUSED THE_EXCLUSION', 'REFUSED THE_RESIDUE')))
     pc = BG.count_lines('# The Paper\n\n## 4. The two channels\n\n**The three facts.** text\n\n## 5. Notation\n')
     case('(6)(c) PLANTED: headings and bold lead-ins read, a section`s own number set aside, each count word listed',
          lambda: [(x[0], x[1], x[3]) for x in pc if x[3]] == [(3, 'HEADING', ['two']), (5, 'LEAD-IN', ['three'])])
@@ -727,10 +750,10 @@ def controls():
     gs, gn = BG.said_lines(gt)
     case('(6)(c) PLANTED: a sentence naming a source by its authors read, a verb of saying marked, a negation where the line is not read whole marked',
          lambda: gn == 2 and [(x[0], x[2]['authors'], x[4], x[5] and x[3] != 'READ WHOLE') for x in gs] == [(5, ['Spira'], True, False), (5, ['Lee'], True, True)])
-    case('B775_KEY names the texts of b775`s ferry :8 the seventeen papers held, as b843`s gate held them less three ; fifteen '
+    case('B775_KEY names the texts of b775`s ferry :8 the twenty papers held, as b842`s gate held them ; eighteen '
          'texts, each once, the paper on the Alpöge archive and The Exclusion Argument without one (they had none at b775)',
          lambda: sorted(B775_KEY) == sorted(ORDER) and B775_KEY['WSC'] == 'P4' and B775_KEY['APTS'] == 'P3' and B775_KEY['OPP'] == 'P1'
-         and sorted(v for v in B775_KEY.values() if v != 'none') == sorted(['P%d' % i for i in range(1, 19) if i not in (5, 6, 9)])
+         and sorted(v for v in B775_KEY.values() if v != 'none') == sorted(['P%d' % i for i in range(1, 19)])
          and [k for k in ORDER if B775_KEY[k] == 'none'] == ['ALP', 'EXCL'])
     case('PLANTED: the set-apart reader takes the earlier edition by its file name alone, and refuses a second paper bearing the title',
          lambda: (lambda ins_, et_, k_: [p[0] for p in ins_ if PM.fold(p[1]) == PM.fold(et_) or p[0] == EARLIER[k_]])(

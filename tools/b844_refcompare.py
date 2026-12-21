@@ -1,13 +1,15 @@
 # -*- coding: utf-8 -*-
-"""b844, (R454)(6): set by scratch mk_gate843.py: its count 17 and its labels, the seventeen of this act.
+"""b844, (R454)(6): set by scratch mk_gate844.py: its count 20 and its labels, the twenty of this act.
+
+b844, (R454)(6): set by scratch mk_gate843.py: its count 17 and its labels, the twenty of this act.
 
 b844, (R454)(6): set by scratch mk_gate842.py after the carry: its count 20 and its labels, the twenty of this act; the first paper of
 part 2 A Place to Stand, its label "Place", as at b840.
 
 b844, (R454)(2)(ff): set by scratch mk_gate840.py after the carry: its count 7 and its labels, the seven of this act. b844, (R454)(2)(fc): set by scratch mk_gate839.py after the carry: the carry's label "(R454)(2)(ew)" read as (2)(fc); its count 17
-stands, the seventeen of this act. tools/b844_refcompare.py -- b844, (R454)(2)(cx), the gate reads of the papers acts before this one, the reference tool run as b782's (7)
+stands, the twenty of this act. tools/b844_refcompare.py -- b844, (R454)(2)(cx), the gate reads of the papers acts before this one, the reference tool run as b782's (7)
 ran it: b844, (R454)(2)(ew): carried from tools/b836_refcompare.py by tools/standing/carry.py (data/b844_carry_refcompare.txt; b836 ->
-b844, R446 -> R454), then by scratch mk_gate837.py its count 17 and its labels (THE SEVENTEEN PAPERS), each edition held to its
+b844, R446 -> R454), then by scratch mk_gate837.py its count 17 and its labels (THE TWENTY PAPERS), each edition held to its
 edition_sha where the editions bank gives one (the criterion paper, (4)(e)); the first paper of part 2 A Place to Stand, its label
 "Place", as at b836. b836's paragraph, as carried (its b836 read as b844): b844, (R454)(2)(et): carried from tools/b835_refcompare.py by tools/standing/carry.py (data/b844_carry_refcompare.txt; b835 ->
 b844, R445 -> R454), then by scratch mk_gate836.py its count 20 and its labels (THE TWENTY PAPERS); the first paper of part 2 A Place to
@@ -71,7 +73,7 @@ BANK = os.path.join(D, 'b844_refcompare.txt')
 ACC = '--accepted' in sys.argv
 if ACC:
     BANK = os.path.join(D, 'b844_refcompare_accepted.txt')
-NED = 1 if ACC else 17   # ### b844, (R454)(6): the seventeen editions written
+NED = 1 if ACC else 20   # ### b844, (R454)(6): the twenty editions written
 MAPS = (('b777', '(R387)'), ('b778', '(R388)'), ('b780', '(R390)'))
 HIST = 'named for the history'
 STOPW = {'the', 'of', 'a', 'an', 'and', 'on', 'in', 'to', 'v'}
@@ -168,7 +170,7 @@ def run(mode):
                if e.get('verdict') == 'ACCEPTED BY THE AUTHOR`S WORD [W9]' and e.get('read_back')]
     case(len(eds) == NED and len(set(e['edition'] for e in eds)) == NED,
          'the control paper`s edition v1.11, accepted by the author`s word [W9]' if ACC else
-         'the seventeen editions written by part 2 in its order, each EQUAL to part 2`s digest')
+         'the twenty editions written by part 2 in its order, each EQUAL to part 2`s digest')
     laid, mapread = [], []
     for act, rl in MAPS:
         tx, dg = RW.texts_at_digest(act)
@@ -226,7 +228,7 @@ def run(mode):
         papers.append((e, title, mp, res, t, pr))
         table.append('  %s | %s | %s' % (e['edition'], version(e['edition']), ('%s %s %s :%d' % (pr[0][1], pr[0][2]['label'], pr[0][2]['version'],
                                                                                            pr[0][2]['line'])) if pr else 'NO MAP LINE PAIRS'))
-    case(len(papers) == NED, '%s compared' % ('one paper' if ACC else 'the seventeen papers'))
+    case(len(papers) == NED, '%s compared' % ('one paper' if ACC else 'the twenty papers'))
     # ### planted controls on the first paper
     if papers:
         e0, t0n, mp0, res0, t0, _pr0 = papers[0]
@@ -259,7 +261,7 @@ def run(mode):
          'PLANTED: find_rows reads a row by its authors and year')
     stamp = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
     phead = subprocess.run(['git', '-C', K.PP, 'rev-parse', '--short=8', 'HEAD'], capture_output=True).stdout.decode().strip()
-    out = ['%s -- (R454)(2)(cx), AS b782`S (7) RAN IT: EACH REFERENCE LINE OF THE SEVENTEEN PAPERS SET BESIDE THE MAPS OF (R387), (R388) AND (R390) BY '
+    out = ['%s -- (R454)(2)(cx), AS b782`S (7) RAN IT: EACH REFERENCE LINE OF THE TWENTY PAPERS SET BESIDE THE MAPS OF (R387), (R388) AND (R390) BY '
            'tools/refcompare.py`s COMPARISON, AS KEPT, through tools/b844_refcompare.py %s (%s); the papers` HEAD %s' % (ACT, mode, stamp, phead), '',
            '### THE KEPT VERDICT: AGREES or DIFFERS for a line a map holds; NOT IN THE MAP for one no map holds, which (6)(b) gives to the seat`s hand',
            '### read against BIBLIOGRAPHY.md and the source banks, printed beside each such line and outside every verdict. Opening words only of',
