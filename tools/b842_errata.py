@@ -13,7 +13,7 @@ gate's items and the route of entry said, no entry filed, each control able to f
        the version keys (21), 260 in twenty papers; the lines of The Instructions and of A Place to Stand saying that the earlier editions
        gave the one global step as an argument with no support named, and what the edition says (GLOBAL, its words read against the two
        editions at component 4 and set there by the Edit tool if they differ). The gate tool's keys for the three papers b840's INFO did
-       not hold are EXH, IDX and SPEC. Banks data/b842_errata.txt and .json. Its modules are carried at components 2 and 3; before then
+       not hold are EXH, ARITY and SI (IDX and SPEC at step zero, b842 defects (h)). Banks data/b842_errata.txt and .json. Its modules are carried at components 2 and 3; before then
        its dry run prints NOT RUNNABLE with the module it lacks.
 
 The papers' commit of the editions is read from the papers' history (the commit that added each edition), never typed.
@@ -59,8 +59,8 @@ INFO = {
     'APTS': ('A Place to Stand', 'v5.10.2', 'd1-1', 83),
     'BAL': ('Balance and Positivity', None, '1.5c-16', None),
     'EXH': ('Exhaustive Enumeration', 'v2.3', 'd1-2', 84),
-    'IDX': ('Index Arity at the Critical Line', None, '1.5a-7', None),
-    'SPEC': ('Spectral Inertness', 'v2.3', 'd1-4', 86),
+    'ARITY': ('Index Arity at the Critical Line', None, '1.5a-7', None),   # ### b842 defects (h): the gate tool's key, not IDX as set at step zero
+    'SI': ('Spectral Inertness', 'v2.3', 'd1-4', 86),   # ### b842 defects (h): the gate tool's key, not SPEC as set at step zero
     'INV': ('Invariance Barriers in Analytic Number Theory', None, '1.5h-8', None),
     'PATHS': ('Paths to the critical line', None, '1.5a-5', None),
     'SIMP': ('Simplicity of Riemann Zeros', None, '1.5b-6', None),
