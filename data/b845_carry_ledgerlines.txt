@@ -1,0 +1,149 @@
+b845 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b844_ledgerlines.py -> tools/b845_ledgerlines.py (2026-12-21T22:35:31Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b844 -> b845, b843 -> b844, R454 -> R455, R453 -> R454); 207 lines, 53 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b844_tool_repairs.txt AND data/b844_repairdiff_ledgerlines.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b844; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b844_ledgerlines.py
+  +++ tools/b845_ledgerlines.py
+  @@ -2,1 +2,1 @@
+  -"""tools/b844_ledgerlines.py -- b844, (R454)(9): THIS ACT'S LEDGER LINE [L1] TO OPEN_TRAILS.md.
+  +"""tools/b845_ledgerlines.py -- b845, (R455)(9): THIS ACT'S LEDGER LINE [L1] TO OPEN_TRAILS.md.
+  @@ -4,3 +4,3 @@
+  -b844's own: carried from tools/b843_ledgerlines.py by the standing carry (data/b844_carry_ledgerlines.txt; b843 -> b844, b842 -> b843,
+  -R453 -> R454, R452 -> R453) and set at step zero by scratch setledger844.py ((R454)(2)(fr)) to this act's name, counts and page: one mode,
+  -own; b843's [L1] stands at OPEN_TRAILS.md :21028 already. Its form is b843's -- the paragraph the line of block [L] with the seat's figures
+  +b845's own: carried from tools/b844_ledgerlines.py by the standing carry (data/b845_carry_ledgerlines.txt; b844 -> b845, b842 -> b844,
+  +R454 -> R455, R452 -> R454) and set at step zero by scratch setledger844.py ((R455)(2)(fr)) to this act's name, counts and page: one mode,
+  +own; b844's [L1] stands at OPEN_TRAILS.md :21028 already. Its form is b844's -- the paragraph the line of block [L] with the seat's figures
+  @@ -10,1 +10,1 @@
+  -  own  (R454)(9): this act's [L1] of data/b844_texts.txt (:22) with its figures from this act's banks: the keys and editions, the re-pin
+  +  own  (R455)(9): this act's [L1] of data/b845_texts.txt (:22) with its figures from this act's banks: the keys and editions, the re-pin
+  @@ -16,1 +16,1 @@
+  -       write is refused. Banks data/b844_ledgerlines.txt and .json.
+  +       write is refused. Banks data/b845_ledgerlines.txt and .json.
+  @@ -18,1 +18,1 @@
+  -  python -X utf8 -I -u tools/b844_ledgerlines.py own dry|write
+  +  python -X utf8 -I -u tools/b845_ledgerlines.py own dry|write
+  @@ -39,1 +39,1 @@
+  -import b844_worklist as K   # noqa: E402
+  +import b845_worklist as K   # noqa: E402
+  @@ -48,1 +48,1 @@
+  -L1_HEAD = '[L1] THE PAPERS ACT AFTER b843: TWENTY GATED PAPERS'
+  +L1_HEAD = '[L1] THE PAPERS ACT AFTER b844: TWENTY GATED PAPERS'
+  @@ -67,2 +67,2 @@
+  -    """b844's [L1] composed: the texts' line :22 with the seat's figures from this act's banks, each by a needle found once"""
+  -    TXB = rd('b844_texts.txt')
+  +    """b845's [L1] composed: the texts' line :22 with the seat's figures from this act's banks, each by a needle found once"""
+  +    TXB = rd('b845_texts.txt')
+  @@ -70,1 +70,1 @@
+  -    case(sha(TXB.encode('utf-8')).startswith(TEXTS_SHA), 'b844`s texts at their banked bytes (%s)' % TEXTS_SHA)
+  +    case(sha(TXB.encode('utf-8')).startswith(TEXTS_SHA), 'b845`s texts at their banked bytes (%s)' % TEXTS_SHA)
+  @@ -72,1 +72,1 @@
+  -         'b844`s block [L] at :21 to :23, its [L1] at :22')
+  +         'b845`s block [L] at :21 to :23, its [L1] at :22')
+  @@ -82,7 +82,7 @@
+  -    keys = one('b844_editions.txt', r'KEYS (\d+) IN 20 PAPERS \(GROUP D (\d+) ; GROUP G (\d+) ; VERSION (\d+)\) ; APPLIED (\d+) ; RETURNED UNDER \(4\)\(b\) 0 ; RETURNED UNDER \(4\)\(d\) 0', 'the keys')
+  -    eds = one('b844_editions.txt', r'EDITIONS WRITTEN (\d+) OF 20, EACH A NEW FILE BESIDE ITS SOURCE ; READ BACK EQUAL (\d+)', 'the editions')
+  -    # ### b844: the two needles set from the banks as written (b842's defect (k)): the re-pin reader's verdict line reads MOVED 1, row E15 of
+  -    # ### The Exclusion Argument (data/b844_repin.txt :955, :954); the builder's treatment run refuses that one row (data/b844_builder_check.txt :37, :38)
+  -    rp = one('b844_repin.txt', r'ROWS (\d+) ; DISPOSITIONS (\d+): SAME (\d+), MOVED (\d+), STATEMENT DIFFERS 0, GONE 0, UNREAD 0', 'the re-pin reader')
+  -    bc = one('b844_builder_check.txt', r'THE TREATMENT OF \(5\)\) exit \d ; REFUSED LINES (\d+) ; NOTE LINES 0', 'the builder`s check')
+  -    case(rd('b844_builder_check.txt') is not None and rd('b844_builder_check.txt').count('REFUSED THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_12.md :155 E15: ') == 2,
+  +    keys = one('b845_editions.txt', r'KEYS (\d+) IN 20 PAPERS \(GROUP D (\d+) ; GROUP G (\d+) ; VERSION (\d+)\) ; APPLIED (\d+) ; RETURNED UNDER \(4\)\(b\) 0 ; RETURNED UNDER \(4\)\(d\) 0', 'the keys')
+  +    eds = one('b845_editions.txt', r'EDITIONS WRITTEN (\d+) OF 20, EACH A NEW FILE BESIDE ITS SOURCE ; READ BACK EQUAL (\d+)', 'the editions')
+  +    # ### b845: the two needles set from the banks as written (b842's defect (k)): the re-pin reader's verdict line reads MOVED 1, row E15 of
+  +    # ### The Exclusion Argument (data/b845_repin.txt :955, :954); the builder's treatment run refuses that one row (data/b845_builder_check.txt :37, :38)
+  +    rp = one('b845_repin.txt', r'ROWS (\d+) ; DISPOSITIONS (\d+): SAME (\d+), MOVED (\d+), STATEMENT DIFFERS 0, GONE 0, UNREAD 0', 'the re-pin reader')
+  +    bc = one('b845_builder_check.txt', r'THE TREATMENT OF \(5\)\) exit \d ; REFUSED LINES (\d+) ; NOTE LINES 0', 'the builder`s check')
+  +    case(rd('b845_builder_check.txt') is not None and rd('b845_builder_check.txt').count('REFUSED THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_12.md :155 E15: ') == 2,
+  @@ -90,6 +90,6 @@
+  -    sc = one('b844_reader_scan.txt', r'TABLE D HITS (\d+) ; TABLE E STRINGS (\d+) ;', 'the reader`s scan')
+  -    se = one('b844_sentences.txt', r'READINGS (\d+) \(FIVE PARTS A KEY\) ; SAME (\d+) ; DIFFERS (\d+) \(at .*?\) ; NOT APPLICABLE (\d+)', 'the check of (5)(d)')
+  -    gl = one('b844_glossary.txt', r'ENTRIES (\d+) ; SAME (\d+) ; DIFFERS (\d+) ; TWICE (\d+) ; NO USE (\d+)', 'the comparison of (5)(e)')
+  -    sr = one('b844_search.txt', r'; LINES (\d+) ; ITEMS (\d+) ; NO ITEM (\d+) ; BESIDE (\d+) ; UNREAD 0', 'the search of (7)')
+  -    rg = one('b844_registry.txt', r'REGISTRY BLOCKS (\d+), EACH NAMING ITS EDITION THE COPY OF RECORD', 'the registry blocks')
+  -    eo = one('b844_errata.txt', r'DATED LINES (\d+) ; ENTRIES FILED 0 ; ERRATA\.md :(\d+) TO :(\d+) ; READ BACK EQUAL', 'this act`s dated lines')
+  +    sc = one('b845_reader_scan.txt', r'TABLE D HITS (\d+) ; TABLE E STRINGS (\d+) ;', 'the reader`s scan')
+  +    se = one('b845_sentences.txt', r'READINGS (\d+) \(FIVE PARTS A KEY\) ; SAME (\d+) ; DIFFERS (\d+) \(at .*?\) ; NOT APPLICABLE (\d+)', 'the check of (5)(d)')
+  +    gl = one('b845_glossary.txt', r'ENTRIES (\d+) ; SAME (\d+) ; DIFFERS (\d+) ; TWICE (\d+) ; NO USE (\d+)', 'the comparison of (5)(e)')
+  +    sr = one('b845_search.txt', r'; LINES (\d+) ; ITEMS (\d+) ; NO ITEM (\d+) ; BESIDE (\d+) ; UNREAD 0', 'the search of (7)')
+  +    rg = one('b845_registry.txt', r'REGISTRY BLOCKS (\d+), EACH NAMING ITS EDITION THE COPY OF RECORD', 'the registry blocks')
+  +    eo = one('b845_errata.txt', r'DATED LINES (\d+) ; ENTRIES FILED 0 ; ERRATA\.md :(\d+) TO :(\d+) ; READ BACK EQUAL', 'this act`s dated lines')
+  @@ -97,4 +97,4 @@
+  -    # ### b844: the gate reads are nineteen, The Exclusion Argument going to no gate ((R454)(5)(b)); an amendment bank of (6)(b) beside a
+  -    # ### read (data/b844_gate_read_<KEY>_amend.txt) gives that paper's items after it, the read banked standing unedited
+  -    for p in sorted(glob.glob(os.path.join(D, 'b844_gate_read_*.txt'))):
+  -        k = os.path.basename(p)[len('b844_gate_read_'):-4]
+  +    # ### b845: the gate reads are nineteen, The Exclusion Argument going to no gate ((R455)(5)(b)); an amendment bank of (6)(b) beside a
+  +    # ### read (data/b845_gate_read_<KEY>_amend.txt) gives that paper's items after it, the read banked standing unedited
+  +    for p in sorted(glob.glob(os.path.join(D, 'b845_gate_read_*.txt'))):
+  +        k = os.path.basename(p)[len('b845_gate_read_'):-4]
+  @@ -106,1 +106,1 @@
+  -        ap = os.path.join(D, 'b844_gate_read_%s_amend.txt' % k)
+  +        ap = os.path.join(D, 'b845_gate_read_%s_amend.txt' % k)
+  @@ -112,1 +112,1 @@
+  -    SF = rd('b844_safe.txt') or ''
+  +    SF = rd('b845_safe.txt') or ''
+  @@ -116,1 +116,1 @@
+  -    AN = rd('b844_author_answers.txt') or ''
+  +    AN = rd('b845_author_answers.txt') or ''
+  @@ -129,2 +129,2 @@
+  -         "`data/b844_editions.txt`); the re-pin reader read %s "
+  -         "dispositions of %s rows, %s SAME and %s MOVED, row E15 of The Exclusion Argument (relay `data/b844_repin.txt`); the map's builder in "
+  +         "`data/b845_editions.txt`); the re-pin reader read %s "
+  +         "dispositions of %s rows, %s SAME and %s MOVED, row E15 of The Exclusion Argument (relay `data/b845_repin.txt`); the map's builder in "
+  @@ -132,6 +132,6 @@
+  -         "enter (relay `data/b844_builder_check.txt`); the "
+  -         "reader's scan printed %s hits in table D and %s strings of table E (relay `data/b844_reader_scan.txt`); of the %s readings of (5)(d), "
+  -         "%s SAME, %s DIFFERS and %s NOT APPLICABLE (relay `data/b844_sentences.txt`); the Glossary comparison of (5)(e) read %s entries, %s SAME and %s DIFFERS (relay `data/b844_glossary.txt`); the search of the twenty as they would stand inside printed %s lines and %s items "
+  -         "(relay `data/b844_search.txt`); the gates printed %d item(s) in %d paper(s)%s; %d entered, %d carried%s; the gated repository at %s, "
+  -         "twenty papers, private, the two maps rebuilt (relay `data/b844_safe.txt`); %s registry blocks (relay `data/b844_registry.txt`) and %s "
+  -         "dated lines of ERRATA at :%s to :%s (relay `data/b844_errata.txt`). Entered under `(R454)`(9)." % (
+  +         "enter (relay `data/b845_builder_check.txt`); the "
+  +         "reader's scan printed %s hits in table D and %s strings of table E (relay `data/b845_reader_scan.txt`); of the %s readings of (5)(d), "
+  +         "%s SAME, %s DIFFERS and %s NOT APPLICABLE (relay `data/b845_sentences.txt`); the Glossary comparison of (5)(e) read %s entries, %s SAME and %s DIFFERS (relay `data/b845_glossary.txt`); the search of the twenty as they would stand inside printed %s lines and %s items "
+  +         "(relay `data/b845_search.txt`); the gates printed %d item(s) in %d paper(s)%s; %d entered, %d carried%s; the gated repository at %s, "
+  +         "twenty papers, private, the two maps rebuilt (relay `data/b845_safe.txt`); %s registry blocks (relay `data/b845_registry.txt`) and %s "
+  +         "dated lines of ERRATA at :%s to :%s (relay `data/b845_errata.txt`). Entered under `(R455)`(9)." % (
+  @@ -140,1 +140,1 @@
+  -             (', the question of (6)(e) its wait %d s set apart from the ceiling (relay `data/b844_author_answers.txt`)' % wait) if t0 else '',
+  +             (', the question of (6)(e) its wait %d s set apart from the ceiling (relay `data/b845_author_answers.txt`)' % wait) if t0 else '',
+  @@ -142,1 +142,1 @@
+  -    return [('L1', 22, TX[21] + F + ' (relay `data/b844_texts.txt` :22)')]
+  +    return [('L1', 22, TX[21] + F + ' (relay `data/b845_texts.txt` :22)')]
+  @@ -156,3 +156,3 @@
+  -         'OPEN_TRAILS.md ends at :%d with b843`s [L1] (%d line ends)' % (OT_END, ot.count(b'\n')))
+  -    case('Entered under `(R454)`(9)' not in ot.decode('utf-8'), 'OPEN_TRAILS.md holds no line of (R454)(9)')
+  -    case(not OL[OT_END - 3].startswith(OT_LAST), 'PLANTED (negative): :%d read as b843`s [L1] fails' % (OT_END - 2))
+  +         'OPEN_TRAILS.md ends at :%d with b844`s [L1] (%d line ends)' % (OT_END, ot.count(b'\n')))
+  +    case('Entered under `(R455)`(9)' not in ot.decode('utf-8'), 'OPEN_TRAILS.md holds no line of (R455)(9)')
+  +    case(not OL[OT_END - 3].startswith(OT_LAST), 'PLANTED (negative): :%d read as b844`s [L1] fails' % (OT_END - 2))
+  @@ -161,1 +161,1 @@
+  -        case(len(paras) == 1 and paras[0][2].startswith(L1_HEAD) and paras[0][2].count('Entered under `(R454)`(9)') == 1,
+  +        case(len(paras) == 1 and paras[0][2].startswith(L1_HEAD) and paras[0][2].count('Entered under `(R455)`(9)') == 1,
+  @@ -168,1 +168,1 @@
+  -    print('b844 -- (R454)(9): THIS ACT`S LEDGER LINE FOR OPEN_TRAILS.md, mode own, %s (%s)' % (how, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  +    print('b845 -- (R455)(9): THIS ACT`S LEDGER LINE FOR OPEN_TRAILS.md, mode own, %s (%s)' % (how, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  @@ -190,1 +190,1 @@
+  -    bank = ['b844 -- (R454)(9): THIS ACT`S LEDGER LINE [L1] APPENDED TO OPEN_TRAILS.md BY tools/b844_ledgerlines.py own write (%s)' % stamp, '',
+  +    bank = ['b845 -- (R455)(9): THIS ACT`S LEDGER LINE [L1] APPENDED TO OPEN_TRAILS.md BY tools/b845_ledgerlines.py own write (%s)' % stamp, '',
+  @@ -192,1 +192,1 @@
+  -            "  [L1] b844`s texts :22 -> OPEN_TRAILS.md :%d, sha256 %s" % (n, rows[0]['sha'])]
+  +            "  [L1] b845`s texts :22 -> OPEN_TRAILS.md :%d, sha256 %s" % (n, rows[0]['sha'])]
+  @@ -195,1 +195,1 @@
+  -    with io.open(os.path.join(D, 'b844_ledgerlines.txt'), 'x', encoding='utf-8', newline='\n') as f:
+  +    with io.open(os.path.join(D, 'b845_ledgerlines.txt'), 'x', encoding='utf-8', newline='\n') as f:
+  @@ -197,2 +197,2 @@
+  -    with io.open(os.path.join(D, 'b844_ledgerlines.json'), 'x', encoding='utf-8', newline='\n') as f:
+  -        json.dump(dict(act='b844', mode='own', rows=rows, before=sha(ot), after=sha(new), read_back=eq), f, indent=1)
+  +    with io.open(os.path.join(D, 'b845_ledgerlines.json'), 'x', encoding='utf-8', newline='\n') as f:
+  +        json.dump(dict(act='b845', mode='own', rows=rows, before=sha(ot), after=sha(new), read_back=eq), f, indent=1)
+
+### ### **CARRIED tools/b845_ledgerlines.py ; LINES 207 ; CHANGED BY THE SUBSTITUTION 53 ; REPAIR SPANS AT b844 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**
