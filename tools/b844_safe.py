@@ -1,5 +1,8 @@
 # -*- coding: utf-8 -*-
-"""b844, (R454)(6)(d): set by scratch mk_safe843.py: the counts of (19), (20) and (21) to seventeen; the cites at :109 and :756 b843`s.
+"""b844, (R454)(6)(d), set at its gates` close by scratch mk_safe844.py and the Edit tool: WORDS the fifteen whose gate reads print no item
+(APTS, BAL, EXH, ARITY, PATHS, SIMP, SIL, SI, ALP, EPS, LEVEL, PAIR, THIRD, OPP, WSC); SEVEN, INV, RES and US wait on (6)(e); EXCL takes no
+word ((5)(b)); the counts of (19), (20) and (21) set to twenty. The earlier line below, as written at step zero:
+b844, (R454)(6)(d): set by scratch mk_safe843.py: the counts of (19), (20) and (21) to seventeen; the cites at :109 and :756 b843`s.
 
 b844's own: carried from tools/b840_safe.py by scratch carry842.py (b840 -> b844, b839 -> b843, R450 -> R454, R449 -> R453; the carried
 words below are b840's and earlier acts' with the act names shifted by the substitution, and stand as history) and set by scratch
@@ -115,11 +118,15 @@ SHORTQ = {   # ### b843 defects (e): each paper's short name as the question of 
 WORDS = {
     # ### b844, (R454)(6)(d): the 15, each gate read printing no item, on the ruling`s delivery: the needle the clause`s own sentence,
     # ### standing once in the ferry; the carrier the seat`s own gate read, holding its line "## THE ITEMS: 0" once (relay
-    # ### data/b844_gate_read_<KEY>.txt, committed at relay 162c5e48). The 2 whose gate read prints an item (APTS, BAL) wait on the one
-    # ### question of (6)(e), set below on its answer (data/b844_put_1.json).
-    'ARITY': (FERRY, 'data/b844_gate_read_ARITY.txt', C6C, '(6)(d)',
+    # ### data/b844_gate_read_<KEY>.txt). The 4 whose gate read or its amendment prints an item (SEVEN; INV and RES by
+    # ### data/b844_gate_read_<KEY>_amend.txt; US) wait on the one question of (6)(e); EXCL goes to no gate ((5)(b)) and takes no word.
+    'APTS': (FERRY, 'data/b844_gate_read_APTS.txt', C6C, '(6)(d)',
         '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
-    'INV': (FERRY, 'data/b844_gate_read_INV.txt', C6C, '(6)(d)',
+    'BAL': (FERRY, 'data/b844_gate_read_BAL.txt', C6C, '(6)(d)',
+        '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
+    'EXH': (FERRY, 'data/b844_gate_read_EXH.txt', C6C, '(6)(d)',
+        '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
+    'ARITY': (FERRY, 'data/b844_gate_read_ARITY.txt', C6C, '(6)(d)',
         '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
     'PATHS': (FERRY, 'data/b844_gate_read_PATHS.txt', C6C, '(6)(d)',
         '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
@@ -127,30 +134,22 @@ WORDS = {
         '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
     'SIL': (FERRY, 'data/b844_gate_read_SIL.txt', C6C, '(6)(d)',
         '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
+    'SI': (FERRY, 'data/b844_gate_read_SI.txt', C6C, '(6)(d)',
+        '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
     'ALP': (FERRY, 'data/b844_gate_read_ALP.txt', C6C, '(6)(d)',
         '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
     'EPS': (FERRY, 'data/b844_gate_read_EPS.txt', C6C, '(6)(d)',
-        '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
-    'EXCL': (FERRY, 'data/b844_gate_read_EXCL.txt', C6C, '(6)(d)',
-        '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
-    'SEVEN': (FERRY, 'data/b844_gate_read_SEVEN.txt', C6C, '(6)(d)',
         '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
     'LEVEL': (FERRY, 'data/b844_gate_read_LEVEL.txt', C6C, '(6)(d)',
         '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
     'PAIR': (FERRY, 'data/b844_gate_read_PAIR.txt', C6C, '(6)(d)',
         '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
-    'RES': (FERRY, 'data/b844_gate_read_RES.txt', C6C, '(6)(d)',
-        '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
-    'US': (FERRY, 'data/b844_gate_read_US.txt', C6C, '(6)(d)',
+    'THIRD': (FERRY, 'data/b844_gate_read_THIRD.txt', C6C, '(6)(d)',
         '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
     'OPP': (FERRY, 'data/b844_gate_read_OPP.txt', C6C, '(6)(d)',
         '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
     'WSC': (FERRY, 'data/b844_gate_read_WSC.txt', C6C, '(6)(d)',
         '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
-    # ### b844, (R454)(6)(e): the 2 named on the author`s answer to the one question (data/b844_put_1.json, banked by fold.py record answers
-    # ### in data/b844_author_answers.txt, the needle once there)
-    'APTS': (ANSWERS, 'data/b844_put_1.json', 'Do the two enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
-    'BAL': (ANSWERS, 'data/b844_put_1.json', 'Do the two enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
 }
 
 # ### a word typed by the author in place of a menu's answer: none at this act yet; '_T' is the planted control's alone (selftest (24))
@@ -739,13 +738,13 @@ def selftest(*a):
          and restore_set_ok(['?? N.md', ' D E.md', ' M ' + M0], 'N.md', 'E.md') and restore_set_ok(['?? N.md', ' D E.md'], 'N.md', 'E.md')
          and not restore_set_ok(['A  N.md', ' D E.md', ' M ' + M0], 'N.md', 'E.md') and not restore_set_ok(['?? N.md', ' D E.md', ' M Z.md'], 'N.md', 'E.md')
          and not restore_set_ok(['?? N.md', ' M ' + M0], 'N.md', 'E.md'))
-    case('(19) the seventeen keys are the gate tool`s, in (6)`s order, with its titles, papers and earlier editions; no new entry, each key`s '
+    case('(19) the twenty keys are the gate tool`s, in (6)`s order, with its titles, papers and earlier editions; no new entry, each key`s '
          'earlier edition a paper`s name and no two the same',
-         lambda: ORDER == GT.ORDER and len(ORDER) == 17 and TITLES == GT.TITLES
+         lambda: ORDER == GT.ORDER and len(ORDER) == 20 and TITLES == GT.TITLES
          and EDITIONS == GT.EDITIONS and EARLIER == GT.EARLIER and set(EARLIER) == set(ORDER) and COMPANIONS == ()
-         and all(EARLIER[k].endswith('.md') and EARLIER[k] not in NOT_PAPERS for k in EARLIER) and len(set(EARLIER.values())) == 17)
+         and all(EARLIER[k].endswith('.md') and EARLIER[k] not in NOT_PAPERS for k in EARLIER) and len(set(EARLIER.values())) == 20)
     case('(20) (S)(4) PLANTED, the addition b782 made, kept as a control: the changed set the new file and the maps moved, no removal; a set with '
-         'a removal refused; one paper more than the parent`s; each of the seventeen editions read with its earlier edition, none with none',
+         'a removal refused; one paper more than the parent`s; each of the twenty editions read with its earlier edition, none with none',
          lambda: changed_want('N.md', None) == sorted(['N.md'] + list(MAPS)) and changed_ok(['N.md', M0, M1], 'N.md', None)
          and not changed_ok(['N.md', 'E.md', M0], 'N.md', None) and papers_want(['GATE.md', 'P.md', 'Q.md'] + list(MAPS), None) == 3
          and all(earlier_state(k)[0] == EARLIER.get(k) for k in ORDER) and [k for k in ORDER if earlier_state(k)[0] is None] == [])
@@ -758,7 +757,7 @@ def selftest(*a):
         M = list(SL)
         M[n - 1] = M[n - 1] + ' ' + s
         return NL.join(M)
-    case('(21) each of the seventeen papers at the papers` HEAD read, none empty; the screen passing each, none carrying an identifier kind; no '
+    case('(21) each of the twenty papers at the papers` HEAD read, none empty; the screen passing each, none carrying an identifier kind; no '
          'placing at this act (placed now: %s)' % (', '.join(sorted(PLACED)) or 'none'),
          lambda: all(b for b in blobs6) and all(ids_screen(k, b.decode('utf-8')) == [] for k, b in zip(ORDER, blobs6))
          and all(BG.ids_hit(b.decode('utf-8')) == [] for k, b in zip(ORDER, blobs6)) and PLACED == {})
