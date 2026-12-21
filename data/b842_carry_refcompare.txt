@@ -1,0 +1,162 @@
+b842 -- THE CARRY BY DIFF ((R452)(2)(fl), b840`s tool under this act`s name; the standing carry reaches the previous act alone and b841 holds none of these tools): tools/b840_refcompare.py -> tools/b842_refcompare.py (2026-12-21T00:29:28Z)
+
+### b840`s tool carried by the act names` substitution alone (b840 -> b842, b839 -> b841, R450 -> R452, R449 -> R451; scratch carry842.py); 338 lines, 37 lines changed by the substitution;
+### the seat reads the carried tool through this diff, the lines still naming an earlier act and the lines holding a count of b840`s, by offset and limit, before any run;
+### each setting to this act`s counts (20 papers, 260 keys, the groups B and V) is a later commit of its own, named in its words.
+
+### LINES STILL NAMING AN ACT OR RULING BEFORE b841 (read against this act before any run): 43
+  :3 stands, the seventeen of this act. tools/b842_refcompare.py -- b842, (R452)(2)(cx), the gate reads of the papers acts before this one, the reference tool run as b782's (7)
+  :4 ran it: b842, (R452)(2)(ew): carried from tools/b836_refcompare.py by tools/standing/carry.py (data/b842_carry_refcompare.txt; b836 ->
+  :5 b842, R446 -> R452), then by scratch mk_gate837.py its count 17 and its labels (THE SEVENTEEN PAPERS), each edition held to its
+  :7 "Place", as at b836. b836's paragraph, as carried (its b836 read as b842): b842, (R452)(2)(et): carried from tools/b835_refcompare.py by tools/standing/carry.py (data/b842_carry_refcompare.txt; b835 ->
+  :8 b842, R445 -> R452), then by scratch mk_gate836.py its count 20 and its labels (THE TWENTY PAPERS); the first paper of part 2 A Place to
+  :9 Stand, its label "Place". b835's paragraph, as carried (its b835 read as b842): b842, (R452)(2)(eq): carried from tools/b834_refcompare.py by tools/standing/carry.py (data/b842_carry_refcompare.txt; b834 ->
+  :10 b842, R444 -> R452), then by scratch mk_gate835.py its count 6 and its labels (THE SIX PAPERS); the first paper of part 2 the criterion
+  :11 paper, as at b834. b834's paragraph, as carried (its b834 read as b842): b842, (R452)(2)(en): carried from tools/b833_refcompare.py by tools/standing/carry.py (data/b842_carry_refcompare.txt; b833 ->
+  :12 b842, R443 -> R452), then by scratch mk_gate834.py its count 7, its labels (THE SEVEN PAPERS) and the first paper's label (Weil, the
+  :13 criterion paper first in part 2). b833's paragraph, as carried: b833, (R443)(2)(ek): carried from tools/b828_refcompare.py by tools/standing/carry.py (data/b842_carry_refcompare.txt; b828 ->
+  :14 b842, R438 -> R452), then by scratch mk_gate833.py its count 3 and its labels (THE THREE PAPERS), the label (2)(ek). b828's set its count
+  :15 2; b827's paragraph, as carried: b842, (R452)(2)(ds): carried from tools/b826_refcompare.py by tools/standing/carry.py (data/b842_carry_refcompare.txt; b826 ->
+  :16 b842, R436 -> R452), then by scratch mk_gate827.py the label (2)(ds); its count 3 and its labels as b826 set them. b826's paragraph, as
+  :17 carried: b842, (R452)(2)(dp): carried from tools/b823_refcompare.py by tools/standing/carry.py (data/b842_carry_refcompare.txt), then by
+  :18 scratch mk_gate826.py its count 3, its labels (THE THREE PAPERS) and the first paper's label (Structure) set. b823's paragraph, as carried:
+  :19 b842, (R452)(2)(dg): carried from tools/b822_refcompare.py by tools/standing/fold.py carry (data/b842_carry_refcompare.txt), then by
+  :20 scratch mk_gate823.py its count 5, its labels (THE FIVE PAPERS) and the first paper's label (Balance) set. b822's paragraph, as carried:
+  :21 b842, (R452)(2)(dd): carried from tools/b822_refcompare.py by tools/standing/fold.py carry (data/b842_carry_refcompare.txt), then by
+  :22 the Edit tool its count 8, its labels (THE EIGHT PAPERS) and the first paper's label (Invariance) set. b822's paragraph, as carried:
+  :23 b842, (R452)(2)(da): carried from tools/b822_refcompare.py by tools/standing/fold.py carry (data/b842_carry_refcompare.txt), then by the
+  :24 Edit tool its count 10, its labels and the first paper's label (Simplicity) set; b822's words follow as carried: tools/b817_refcompare.py carried
+  :29 head (tools/b775_safe_papermap.py title_of); the editions in part 2's order, the bank's. b812's reading, carried: where the References open with a
+  :30 list, the comparison reads the list alone (data/b803_misses.txt (7)); the tool is not changed for it, and the seat reads A Place to Stand's
+  :31 rows beside b796's.
+  :36 WHY A WRAPPER, BESIDE, [W10] AND [W11]: as tools/b794_refcompare.py's head says them, unchanged.
+  :56 import b779_refcompare as RW   # noqa: E402
+  :59 import b775_safe_papermap as PM   # noqa: E402
+  :64 # ### b817 mend, THE AUTHOR'S WORD [W9] (15:55:20Z): with --accepted, The Control at Discriminant -23 v1.11 alone
+  :69 NED = 1 if ACC else 7   # ### b842, (R452)(2)(ff): the seven editions written (b823's line: 5, (2)(dg))
+  :70 MAPS = (('b777', '(R387)'), ('b778', '(R388)'), ('b780', '(R390)'))
+  :127 """b786: an edition whose References section holds no line opening '- ' (A Place to Stand writes each reference as a paragraph) is read
+  :128 in its own form, as b781 read it (tools/b781_gate.py :106, "each non-blank paragraph line after the heading '## References'"): on a copy,
+  :197 own.append('%s: ITS REFERENCES ARE PARAGRAPHS, READ IN THEIR OWN FORM (b781`s reading): %d LINES' % (e['edition'], nbul))
+  :200 # ### b784's reading, a case b782's (7) did not meet (none of its six paired): the lines that pair are one paper's map across the
+  :202 # ### 05:50:16Z held on Paths v1.5 and Residue v2.5, each paired by (R387)'s and (R388)'s lines; data/b784_misses.txt)
+  :234 pm = dict(label=mp0['label'], version=mp0['version'], line=0, entries=[(' '.join(r1['authors'][:1]) or 'X', 'b777:SRC-R0')])
+  :236 case(x['verdict'] == 'DIFFERS', 'PLANTED: a map line naming the first paper`s :%d by its first author, its row b777:SRC-R0 (no bank holds '
+  :246 # ### b817 mend (defect (d)), carried: the label is the first paper's own. b842, (R452)(2)(da): the first paper of part 2 is Simplicity of
+  :247 # ### Riemann Zeros (data/b842_editions.json, its first row), its title holding the word "Simplicity" (b822's line read "Pair")
+  :249 # ### first row), its title holding the word "Invariance" (b822's line read "Simplicity")
+  :250 lab = 'Control' if ACC else 'Place'   # ### b842: the first paper of part 2 is A Place to Stand (data/b842_editions.json, its first row; b835's line read "Weil"; b842 the same first paper)
+  :257 out = ['%s -- (R452)(2)(cx), AS b782`S (7) RAN IT: EACH REFERENCE LINE OF THE SEVEN PAPERS SET BESIDE THE MAPS OF (R387), (R388) AND (R390) BY '
+  :266 '## THE EDITIONS READ IN THEIR OWN FORM (b786`s reading): ' + (' ; '.join(own) or 'NONE'), '']
+
+### LINES HOLDING A COUNT OR GROUP OF b840`s FORM (7, 26, 18, seven, group A): 12
+  :2 """b842, (R452)(2)(ff): set by scratch mk_gate840.py after the carry: its count 7 and its labels, the seven of this act. b842, (R452)(2)(fc): set by scratch mk_gate839.py after the carry: the carry's label "(R452)(2)(ew)
+  :3 stands, the seventeen of this act. tools/b842_refcompare.py -- b842, (R452)(2)(cx), the gate reads of the papers acts before this one, the reference tool run as b782's (7)
+  :12 b842, R443 -> R452), then by scratch mk_gate834.py its count 7, its labels (THE SEVEN PAPERS) and the first paper's label (Weil, the
+  :30 list, the comparison reads the list alone (data/b803_misses.txt (7)); the tool is not changed for it, and the seat reads A Place to Stand's
+  :69 NED = 1 if ACC else 7   # ### b842, (R452)(2)(ff): the seven editions written (b823's line: 5, (2)(dg))
+  :149 return [(r['ln'], RC.opening(r['line'], 7)) for r in R if HIST in r['line'].lower()]
+  :166 'the seven editions written by part 2 in its order, each EQUAL to part 2`s digest')
+  :185 case(pbn == 2 and [r['ln'] for r in RC.references(pbt)[1]] == [7, 9] and pbt.split(NL)[12] == 'x' and bulleted(pbt) == (pbt, 0)
+  :187 'PLANTED: a References section of two paragraphs read as two lines at :7 and :9, the next heading`s section untouched ; a bulleted '
+  :200 # ### b784's reading, a case b782's (7) did not meet (none of its six paired): the lines that pair are one paper's map across the
+  :224 case(len(papers) == NED, '%s compared' % ('one paper' if ACC else 'the seven papers'))
+  :257 out = ['%s -- (R452)(2)(cx), AS b782`S (7) RAN IT: EACH REFERENCE LINE OF THE SEVEN PAPERS SET BESIDE THE MAPS OF (R387), (R388) AND (R390) BY '
+
+### THE DIFF OF THE SUBSTITUTION:
+  --- tools/b840_refcompare.py
+  +++ tools/b842_refcompare.py
+  @@ -2,4 +2,4 @@
+  -"""b840, (R450)(2)(ff): set by scratch mk_gate840.py after the carry: its count 7 and its labels, the seven of this act. b840, (R450)(2)(fc): set by scratch mk_gate839.py after the carry: the carry's label "(R450)(2)(ew)" read as (2)(fc); its count 17
+  -stands, the seventeen of this act. tools/b840_refcompare.py -- b840, (R450)(2)(cx), the gate reads of the papers acts before this one, the reference tool run as b782's (7)
+  -ran it: b840, (R450)(2)(ew): carried from tools/b836_refcompare.py by tools/standing/carry.py (data/b840_carry_refcompare.txt; b836 ->
+  -b840, R446 -> R450), then by scratch mk_gate837.py its count 17 and its labels (THE SEVENTEEN PAPERS), each edition held to its
+  +"""b842, (R452)(2)(ff): set by scratch mk_gate840.py after the carry: its count 7 and its labels, the seven of this act. b842, (R452)(2)(fc): set by scratch mk_gate839.py after the carry: the carry's label "(R452)(2)(ew)" read as (2)(fc); its count 17
+  +stands, the seventeen of this act. tools/b842_refcompare.py -- b842, (R452)(2)(cx), the gate reads of the papers acts before this one, the reference tool run as b782's (7)
+  +ran it: b842, (R452)(2)(ew): carried from tools/b836_refcompare.py by tools/standing/carry.py (data/b842_carry_refcompare.txt; b836 ->
+  +b842, R446 -> R452), then by scratch mk_gate837.py its count 17 and its labels (THE SEVENTEEN PAPERS), each edition held to its
+  @@ -7,11 +7,11 @@
+  -"Place", as at b836. b836's paragraph, as carried (its b836 read as b840): b840, (R450)(2)(et): carried from tools/b835_refcompare.py by tools/standing/carry.py (data/b840_carry_refcompare.txt; b835 ->
+  -b840, R445 -> R450), then by scratch mk_gate836.py its count 20 and its labels (THE TWENTY PAPERS); the first paper of part 2 A Place to
+  -Stand, its label "Place". b835's paragraph, as carried (its b835 read as b840): b840, (R450)(2)(eq): carried from tools/b834_refcompare.py by tools/standing/carry.py (data/b840_carry_refcompare.txt; b834 ->
+  -b840, R444 -> R450), then by scratch mk_gate835.py its count 6 and its labels (THE SIX PAPERS); the first paper of part 2 the criterion
+  -paper, as at b834. b834's paragraph, as carried (its b834 read as b840): b840, (R450)(2)(en): carried from tools/b833_refcompare.py by tools/standing/carry.py (data/b840_carry_refcompare.txt; b833 ->
+  -b840, R443 -> R450), then by scratch mk_gate834.py its count 7, its labels (THE SEVEN PAPERS) and the first paper's label (Weil, the
+  -criterion paper first in part 2). b833's paragraph, as carried: b833, (R443)(2)(ek): carried from tools/b828_refcompare.py by tools/standing/carry.py (data/b840_carry_refcompare.txt; b828 ->
+  -b840, R438 -> R450), then by scratch mk_gate833.py its count 3 and its labels (THE THREE PAPERS), the label (2)(ek). b828's set its count
+  -2; b827's paragraph, as carried: b840, (R450)(2)(ds): carried from tools/b826_refcompare.py by tools/standing/carry.py (data/b840_carry_refcompare.txt; b826 ->
+  -b840, R436 -> R450), then by scratch mk_gate827.py the label (2)(ds); its count 3 and its labels as b826 set them. b826's paragraph, as
+  -carried: b840, (R450)(2)(dp): carried from tools/b823_refcompare.py by tools/standing/carry.py (data/b840_carry_refcompare.txt), then by
+  +"Place", as at b836. b836's paragraph, as carried (its b836 read as b842): b842, (R452)(2)(et): carried from tools/b835_refcompare.py by tools/standing/carry.py (data/b842_carry_refcompare.txt; b835 ->
+  +b842, R445 -> R452), then by scratch mk_gate836.py its count 20 and its labels (THE TWENTY PAPERS); the first paper of part 2 A Place to
+  +Stand, its label "Place". b835's paragraph, as carried (its b835 read as b842): b842, (R452)(2)(eq): carried from tools/b834_refcompare.py by tools/standing/carry.py (data/b842_carry_refcompare.txt; b834 ->
+  +b842, R444 -> R452), then by scratch mk_gate835.py its count 6 and its labels (THE SIX PAPERS); the first paper of part 2 the criterion
+  +paper, as at b834. b834's paragraph, as carried (its b834 read as b842): b842, (R452)(2)(en): carried from tools/b833_refcompare.py by tools/standing/carry.py (data/b842_carry_refcompare.txt; b833 ->
+  +b842, R443 -> R452), then by scratch mk_gate834.py its count 7, its labels (THE SEVEN PAPERS) and the first paper's label (Weil, the
+  +criterion paper first in part 2). b833's paragraph, as carried: b833, (R443)(2)(ek): carried from tools/b828_refcompare.py by tools/standing/carry.py (data/b842_carry_refcompare.txt; b828 ->
+  +b842, R438 -> R452), then by scratch mk_gate833.py its count 3 and its labels (THE THREE PAPERS), the label (2)(ek). b828's set its count
+  +2; b827's paragraph, as carried: b842, (R452)(2)(ds): carried from tools/b826_refcompare.py by tools/standing/carry.py (data/b842_carry_refcompare.txt; b826 ->
+  +b842, R436 -> R452), then by scratch mk_gate827.py the label (2)(ds); its count 3 and its labels as b826 set them. b826's paragraph, as
+  +carried: b842, (R452)(2)(dp): carried from tools/b823_refcompare.py by tools/standing/carry.py (data/b842_carry_refcompare.txt), then by
+  @@ -19 +19 @@
+  -b840, (R450)(2)(dg): carried from tools/b822_refcompare.py by tools/standing/fold.py carry (data/b840_carry_refcompare.txt), then by
+  +b842, (R452)(2)(dg): carried from tools/b822_refcompare.py by tools/standing/fold.py carry (data/b842_carry_refcompare.txt), then by
+  @@ -21 +21 @@
+  -b840, (R450)(2)(dd): carried from tools/b822_refcompare.py by tools/standing/fold.py carry (data/b840_carry_refcompare.txt), then by
+  +b842, (R452)(2)(dd): carried from tools/b822_refcompare.py by tools/standing/fold.py carry (data/b842_carry_refcompare.txt), then by
+  @@ -23 +23 @@
+  -b840, (R450)(2)(da): carried from tools/b822_refcompare.py by tools/standing/fold.py carry (data/b840_carry_refcompare.txt), then by the
+  +b842, (R452)(2)(da): carried from tools/b822_refcompare.py by tools/standing/fold.py carry (data/b842_carry_refcompare.txt), then by the
+  @@ -26 +26 @@
+  -of (R450)(4), each EQUAL, The Control at Discriminant -23 among them (no --accepted route used at this act) -- tools/refcompare.py's
+  +of (R452)(4), each EQUAL, The Control at Discriminant -23 among them (no --accepted route used at this act) -- tools/refcompare.py's
+  @@ -34 +34 @@
+  -  write   the same, then bank data/b840_refcompare.txt (mode x)
+  +  write   the same, then bank data/b842_refcompare.txt (mode x)
+  @@ -57,2 +57,2 @@
+  -import b840_worklist as K      # noqa: E402
+  -import b840_keys as KT         # noqa: E402
+  +import b842_worklist as K      # noqa: E402
+  +import b842_keys as KT         # noqa: E402
+  @@ -62,2 +62,2 @@
+  -ACT, NL = 'b840', '\n'
+  -BANK = os.path.join(D, 'b840_refcompare.txt')
+  +ACT, NL = 'b842', '\n'
+  +BANK = os.path.join(D, 'b842_refcompare.txt')
+  @@ -65 +65 @@
+  -# ### (data/b840_editions_accepted.json), banked apart, for its gate; the comparison as kept
+  +# ### (data/b842_editions_accepted.json), banked apart, for its gate; the comparison as kept
+  @@ -68,2 +68,2 @@
+  -    BANK = os.path.join(D, 'b840_refcompare_accepted.txt')
+  -NED = 1 if ACC else 7   # ### b840, (R450)(2)(ff): the seven editions written (b823's line: 5, (2)(dg))
+  +    BANK = os.path.join(D, 'b842_refcompare_accepted.txt')
+  +NED = 1 if ACC else 7   # ### b842, (R452)(2)(ff): the seven editions written (b823's line: 5, (2)(dg))
+  @@ -158 +158 @@
+  -    # ### b840, (R450)(2)(da): the ten editions written by keys, in part 2's order (the editions bank's papers whose verdict is EQUAL, the
+  +    # ### b842, (R452)(2)(da): the ten editions written by keys, in part 2's order (the editions bank's papers whose verdict is EQUAL, the
+  @@ -160 +160 @@
+  -    eds = [e for e in json.load(open(os.path.join(D, 'b840_editions.json'), encoding='utf-8'))['papers'] if e.get('verdict') == 'EQUAL']
+  +    eds = [e for e in json.load(open(os.path.join(D, 'b842_editions.json'), encoding='utf-8'))['papers'] if e.get('verdict') == 'EQUAL']
+  @@ -162 +162 @@
+  -        eds = [e for e in json.load(open(os.path.join(D, 'b840_editions_accepted.json'), encoding='utf-8'))['papers']
+  +        eds = [e for e in json.load(open(os.path.join(D, 'b842_editions_accepted.json'), encoding='utf-8'))['papers']
+  @@ -246,3 +246,3 @@
+  -        # ### b817 mend (defect (d)), carried: the label is the first paper's own. b840, (R450)(2)(da): the first paper of part 2 is Simplicity of
+  -        # ### Riemann Zeros (data/b840_editions.json, its first row), its title holding the word "Simplicity" (b822's line read "Pair")
+  -        # ### b840, (R450)(2)(dd): the first paper of part 2 is Invariance Barriers in Analytic Number Theory (data/b840_editions.json, its
+  +        # ### b817 mend (defect (d)), carried: the label is the first paper's own. b842, (R452)(2)(da): the first paper of part 2 is Simplicity of
+  +        # ### Riemann Zeros (data/b842_editions.json, its first row), its title holding the word "Simplicity" (b822's line read "Pair")
+  +        # ### b842, (R452)(2)(dd): the first paper of part 2 is Invariance Barriers in Analytic Number Theory (data/b842_editions.json, its
+  @@ -250 +250 @@
+  -        lab = 'Control' if ACC else 'Place'   # ### b840: the first paper of part 2 is A Place to Stand (data/b840_editions.json, its first row; b835's line read "Weil"; b840 the same first paper)
+  +        lab = 'Control' if ACC else 'Place'   # ### b842: the first paper of part 2 is A Place to Stand (data/b842_editions.json, its first row; b835's line read "Weil"; b842 the same first paper)
+  @@ -257,2 +257,2 @@
+  -    out = ['%s -- (R450)(2)(cx), AS b782`S (7) RAN IT: EACH REFERENCE LINE OF THE SEVEN PAPERS SET BESIDE THE MAPS OF (R387), (R388) AND (R390) BY '
+  -           'tools/refcompare.py`s COMPARISON, AS KEPT, through tools/b840_refcompare.py %s (%s); the papers` HEAD %s' % (ACT, mode, stamp, phead), '',
+  +    out = ['%s -- (R452)(2)(cx), AS b782`S (7) RAN IT: EACH REFERENCE LINE OF THE SEVEN PAPERS SET BESIDE THE MAPS OF (R387), (R388) AND (R390) BY '
+  +           'tools/refcompare.py`s COMPARISON, AS KEPT, through tools/b842_refcompare.py %s (%s); the papers` HEAD %s' % (ACT, mode, stamp, phead), '',
+  @@ -306 +306 @@
+  -    verdict = ('### ### **REFCOMPARE FOR b840: PAPERS %d ; ROWS %d ; AGREES %d ; DIFFERS %d ; NOT IN THE MAP %d (SAYING READ %d, NO SOURCE ROW FOUND %d, '
+  +    verdict = ('### ### **REFCOMPARE FOR b842: PAPERS %d ; ROWS %d ; AGREES %d ; DIFFERS %d ; NOT IN THE MAP %d (SAYING READ %d, NO SOURCE ROW FOUND %d, '
+
+### ### **CARRIED tools/b842_refcompare.py ; LINES 338 ; CHANGED BY THE SUBSTITUTION 37 ; NAMING AN EARLIER ACT 43 ; COUNT LINES 12 ; THE SEAT READS EACH BEFORE ANY RUN.**
