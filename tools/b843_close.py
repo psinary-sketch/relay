@@ -38,7 +38,7 @@ except ImportError:             # ### b843 step zero: the keys tool is carried a
     import b842_keys as KT      # noqa: E402
 try:
     import b843_gate as GT      # noqa: E402  (ORDER, EDITIONS, EARLIER, TITLES: the seventeen papers and their editions)
-except ImportError:             # ### b843 step zero: the gate tool is carried at component 3; before it, no paper is read and each line says so
+except (ImportError, OSError):  # ### b843 step zero: the gate tool stands carried but reads data/b843_editions.json at import, written at component 1; before it, no paper is read and each line says so (b843 defects (b))
     GT = None
 import b790_close as C      # noqa: E402
 
