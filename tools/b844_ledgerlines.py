@@ -85,7 +85,6 @@ def own(case):
     # ### The Exclusion Argument (data/b844_repin.txt :955, :954); the builder's treatment run refuses that one row (data/b844_builder_check.txt :37, :38)
     rp = one('b844_repin.txt', r'ROWS (\d+) ; DISPOSITIONS (\d+): SAME (\d+), MOVED (\d+), STATEMENT DIFFERS 0, GONE 0, UNREAD 0', 'the re-pin reader')
     bc = one('b844_builder_check.txt', r'THE TREATMENT OF \(5\)\) exit \d ; REFUSED LINES (\d+) ; NOTE LINES 0', 'the builder`s check')
-    bcrow = one('b844_builder_check.txt', r'(?m)^      REFUSED (THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_12\.md :\d+ E15): ', 'the builder`s refused row at the treatment')
     case(rd('b844_builder_check.txt') is not None and rd('b844_builder_check.txt').count('REFUSED THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_12.md :155 E15: ') == 2,
          'the builder`s refused row E15 stands at the treatment and at the firing control, the only edition row refused')
     sc = one('b844_reader_scan.txt', r'TABLE D HITS (\d+) ; TABLE E STRINGS (\d+) ;', 'the reader`s scan')
@@ -118,7 +117,7 @@ def own(case):
     t0 = re.findall(r'^### CALL tool-use id \S+ \(session \S+ transcript line \d+, (\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)\.\d+Z\)', AN, re.M)
     t1 = re.findall(r'^RESULT \(transcript line \d+, (\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)\.\d+Z\)', AN, re.M)
     case(len(t0) == len(t1) and len(t0) <= 1, 'the answers bank: the question of (6)(e) put %d time(s), answered %d' % (len(t0), len(t1)))
-    if None in (keys, eds, rp, bc, bcrow, sc, se, gl, sr, rg, eo) or None in IT.values() or len(IT) != NPAPERS - 1 or not mains:
+    if None in (keys, eds, rp, bc, sc, se, gl, sr, rg, eo) or None in IT.values() or len(IT) != NPAPERS - 1 or not mains:
         return []
     ts = lambda s: calendar.timegm(time.strptime(s, '%Y-%m-%dT%H:%M:%S'))
     wait = ts(t1[0]) - ts(t0[0]) if t0 and t1 else 0
