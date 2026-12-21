@@ -124,6 +124,9 @@ def main(argv):
             if not l.strip() or l.strip() in an:
                 continue
             e = entry(l.strip())
+            if not e:   # ### a key that replaces part of an entry's line: its NEW ends before the line does; the name read from the entry's opening
+                m = re.match(r'^(?:\|\s*([^|]+?)\s*\||(?:- )?\*\*(.+?)\.\*\*)', l.strip())
+                e = ((m.group(1) or m.group(2)), '', '') if m else None
             if e and six(e[0]) and six(e[0]) not in names:
                 names.append(six(e[0]))
         itemn = [s for s in SIX if re.search(r'\b%s\b' % re.escape(s), k['item'])]
