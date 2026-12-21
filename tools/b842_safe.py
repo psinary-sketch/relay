@@ -1,5 +1,11 @@
 # -*- coding: utf-8 -*-
-"""b842's own: carried from tools/b841_safe.py by fold.py carry (b841 -> b842, R451 -> R452; the carried words below are b841's and
+"""b842's own: carried from tools/b840_safe.py by scratch carry842.py (b840 -> b842, b839 -> b841, R450 -> R452, R449 -> R451; the carried
+words below are b840's and earlier acts' with the act names shifted by the substitution, and stand as history) and set by scratch
+mk_safe842.py for the 2 keys of tools/b842_gate.py whose gate reads print no item (EXH, EXCL), under (6)(d); the 18 whose gate read prints an
+item (APTS, BAL, ARITY, INV, PATHS, SIMP, SIL, SI, ALP, EPS, SEVEN, LEVEL, PAIR, RES, US, THIRD, OPP, WSC) wait on the one question of (6)(e). The controls that read one paper kept at Balance and Positivity, now v1.0.15 (29412 bytes,
+5856c63d178aa3bb); the counts of (19), (20) and (21) set to twenty. No placing.
+
+b842's own: carried from tools/b841_safe.py by fold.py carry (b841 -> b842, R451 -> R452; the carried words below are b841's and
 earlier acts' with the act names shifted by the substitution, and stand as history) and set by scratch mk_safe840.py for the 6 keys of
 tools/b842_gate.py whose gate reads print no item (APTS, BAL, SEVEN, PAIR, THIRD, WSC), under (6)(d); the 1 whose gate read prints an item (RES) waits on the one
 question of (6)(e). EW_HEAD set to (R452)(2)(ff). The controls that read one paper set to Balance and Positivity v1.0.14 (27181 bytes,
@@ -101,25 +107,14 @@ C6C = "An edition whose gate prints no item enters on this ruling's delivery"   
 # ### the key's word: (the words bank, the bank that carries it -- the composer's question --, the needle, the clause). The key enters only where
 # ### its needle stands once in its words bank and the carrying bank stands.
 WORDS = {
-    # ### b842, (R452)(6)(d): the 6, each gate read printing no item, on the ruling`s delivery: the needle the clause`s own sentence,
+    # ### b842, (R452)(6)(d): the 2, each gate read printing no item, on the ruling`s delivery: the needle the clause`s own sentence,
     # ### standing once in the ferry; the carrier the seat`s own gate read, holding its line "## THE ITEMS: 0" once (relay
-    # ### data/b842_gate_read_<KEY>.txt, committed at relay 4537904f). The 1 whose gate read prints an item
-    # ### (RES) waits on the one question of (6)(e) and is set under it on its answer, by a later commit.
-    'APTS': (FERRY, 'data/b842_gate_read_APTS.txt', C6C, '(6)(d)',
-        '## THE ITEMS: 0 -- the gate of A Place to Stand v7.25 prints no item; by (6)(d) it enters without a question.'),
-    'BAL': (FERRY, 'data/b842_gate_read_BAL.txt', C6C, '(6)(d)',
-        '## THE ITEMS: 0 -- the gate of Balance and Positivity v1.0.14 prints no item; by (6)(d) it enters without a question.'),
-    'SEVEN': (FERRY, 'data/b842_gate_read_SEVEN.txt', C6C, '(6)(d)',
-        '## THE ITEMS: 0 -- the gate of The Instructions in the Specification of ξ(s) v5.11 prints no item; by (6)(d) it enters without a question.'),
-    'PAIR': (FERRY, 'data/b842_gate_read_PAIR.txt', C6C, '(6)(d)',
-        '## THE ITEMS: 0 -- the gate of The Pair {2, 3} and the Seven Quadratic Fields v1.11 prints no item; by (6)(d) it enters without a question.'),
-    'THIRD': (FERRY, 'data/b842_gate_read_THIRD.txt', C6C, '(6)(d)',
-        '## THE ITEMS: 0 -- the gate of The Third Identity Element of Arithmetic v4.10 prints no item; by (6)(d) it enters without a question.'),
-    'WSC': (FERRY, 'data/b842_gate_read_WSC.txt', C6C, '(6)(d)',
-        '## THE ITEMS: 0 -- the gate of Which Structure Confines the Zeros? v3.1.19 prints no item; by (6)(d) it enters without a question.'),
-    # ### b842, (R452)(6)(e): the 1 whose gate read prints an item, on the author`s answer to the one question (data/b842_put_1.json,
-    # ### banked by fold.py record answers in data/b842_author_answers.txt, the needle once there)
-    'RES': (ANSWERS, 'data/b842_put_1.json', 'Does it enter the gated repository?"="Enter it, item carried (Recommended)"', '(6)(e)'),
+    # ### data/b842_gate_read_<KEY>.txt, committed at relay d8b57db6). The 18 whose gate read prints an item
+    # ### (APTS, BAL, ARITY, INV, PATHS, SIMP, SIL, SI, ALP, EPS, SEVEN, LEVEL, PAIR, RES, US, THIRD, OPP, WSC) waits on the one question of (6)(e) and is set under it on its answer, by a later commit.
+    'EXH': (FERRY, 'data/b842_gate_read_EXH.txt', C6C, '(6)(d)',
+        '## THE ITEMS: 0 -- the gate of Exhaustive Enumeration as a Mathematical Method v3.10 prints no item; by (6)(d) it enters without a question.'),
+    'EXCL': (FERRY, 'data/b842_gate_read_EXCL.txt', C6C, '(6)(d)',
+        '## THE ITEMS: 0 -- the gate of The Exclusion Argument for ξ(s), Step by Step v1.10 prints no item; by (6)(d) it enters without a question.'),
 }
 
 # ### a word typed by the author in place of a menu's answer: none at this act yet; '_T' is the planted control's alone (selftest (24))
@@ -650,8 +645,8 @@ def selftest(*a):
     path, n, s16 = gate_edition('BAL')
     ed = edition('BAL')[1]
     case('(6) BAL`s edition read from its gate bank`s line 4, at the papers` HEAD, equal to its working file, its size and digest the gate`s '
-         'and the editions bank`s (27181 bytes, cf6eb5d6efac7ce1; b842: relay data/b842_gate_BAL.txt :4)', lambda: path == EDITIONS['BAL'] and len(ed) == n == 27181
-         and sha(ed).startswith(s16) and s16 == 'cf6eb5d6efac7ce1')
+         'and the editions bank`s (29412 bytes, 5856c63d178aa3bb; b842: relay data/b842_gate_BAL.txt :4)', lambda: path == EDITIONS['BAL'] and len(ed) == n == 29412
+         and sha(ed).startswith(s16) and s16 == '5856c63d178aa3bb')
     case('(7) PLANTED: the edition with one byte changed refused, by its digest', lambda: not check_edition(ed[:-1] + b'X', ed[:-1] + b'X', n, s16))
     case('(8) PLANTED: a working file unlike its blob refused', lambda: not check_edition(ed, ed + b'\n', n, s16))
     case('(9) the identifier scan reads a planted needle and the edition clean', lambda: not BG.ids_hit(ed.decode('utf-8'))
@@ -708,13 +703,13 @@ def selftest(*a):
          and restore_set_ok(['?? N.md', ' D E.md', ' M ' + M0], 'N.md', 'E.md') and restore_set_ok(['?? N.md', ' D E.md'], 'N.md', 'E.md')
          and not restore_set_ok(['A  N.md', ' D E.md', ' M ' + M0], 'N.md', 'E.md') and not restore_set_ok(['?? N.md', ' D E.md', ' M Z.md'], 'N.md', 'E.md')
          and not restore_set_ok(['?? N.md', ' M ' + M0], 'N.md', 'E.md'))
-    case('(19) the seven keys are the gate tool`s, in (6)`s order, with its titles, papers and earlier editions; no new entry, each key`s '
+    case('(19) the twenty keys are the gate tool`s, in (6)`s order, with its titles, papers and earlier editions; no new entry, each key`s '
          'earlier edition a paper`s name and no two the same',
-         lambda: ORDER == GT.ORDER and len(ORDER) == 7 and TITLES == GT.TITLES
+         lambda: ORDER == GT.ORDER and len(ORDER) == 20 and TITLES == GT.TITLES
          and EDITIONS == GT.EDITIONS and EARLIER == GT.EARLIER and set(EARLIER) == set(ORDER) and COMPANIONS == ()
-         and all(EARLIER[k].endswith('.md') and EARLIER[k] not in NOT_PAPERS for k in EARLIER) and len(set(EARLIER.values())) == 7)
+         and all(EARLIER[k].endswith('.md') and EARLIER[k] not in NOT_PAPERS for k in EARLIER) and len(set(EARLIER.values())) == 20)
     case('(20) (S)(4) PLANTED, the addition b782 made, kept as a control: the changed set the new file and the maps moved, no removal; a set with '
-         'a removal refused; one paper more than the parent`s; each of the seven editions read with its earlier edition, none with none',
+         'a removal refused; one paper more than the parent`s; each of the twenty editions read with its earlier edition, none with none',
          lambda: changed_want('N.md', None) == sorted(['N.md'] + list(MAPS)) and changed_ok(['N.md', M0, M1], 'N.md', None)
          and not changed_ok(['N.md', 'E.md', M0], 'N.md', None) and papers_want(['GATE.md', 'P.md', 'Q.md'] + list(MAPS), None) == 3
          and all(earlier_state(k)[0] == EARLIER.get(k) for k in ORDER) and [k for k in ORDER if earlier_state(k)[0] is None] == [])
@@ -727,7 +722,7 @@ def selftest(*a):
         M = list(SL)
         M[n - 1] = M[n - 1] + ' ' + s
         return NL.join(M)
-    case('(21) each of the seven papers at the papers` HEAD read, none empty; the screen passing each, none carrying an identifier kind; no '
+    case('(21) each of the twenty papers at the papers` HEAD read, none empty; the screen passing each, none carrying an identifier kind; no '
          'placing at this act (placed now: %s)' % (', '.join(sorted(PLACED)) or 'none'),
          lambda: all(b for b in blobs6) and all(ids_screen(k, b.decode('utf-8')) == [] for k, b in zip(ORDER, blobs6))
          and all(BG.ids_hit(b.decode('utf-8')) == [] for k, b in zip(ORDER, blobs6)) and PLACED == {})
