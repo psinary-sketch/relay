@@ -75,6 +75,9 @@ def gate_notes():
     out = []
     for k in ORDER:
         pth = os.path.join(D, 'b844_gate_read_%s.txt' % k)
+        if not os.path.isfile(pth) and k in ('EXCL',):
+            out.append('%s: NO GATE, by (5)(b): the builder`s check refused its row E15 (data/b844_builder_check.txt :38)' % k)
+            continue
         if not os.path.isfile(pth):
             out.append('%s: NO GATE READ YET' % k)
             continue
@@ -120,7 +123,12 @@ DEFAULTS = (
 STOPS = 'NOT USED: no stop'   # ### set at the close where a stop is met
 DOUBTS = 'NOT USED'           # ### set at the close where a doubt is entered as an event
 CHAIN_READS = ('the boundary :183806 met before the word ; the boundary :184606 (15:43:48Z), the chain read after reads and a search, LATE (defect (a)) ; '
-               'each later boundary set here at the close from the session file by the Edit tool, committed before its run')   # ### b844: set at the close
+               'at :185472 (16:19:11Z) the chain read :185546 first, the restatement :185564 next ; at :186186 (16:41:46Z) the chain read :186215 first, '
+               'a Glob and a Read for the restatement`s script before it at :186261, no write between (defect (d)) ; at :186940 (17:08:25Z) the chain read '
+               ':186970 first, the restatement :187033 next ; at :188181 (18:09:55Z) the chain read :188272 first, the restatement :188287 next ; at :189270 '
+               '(19:04:34Z) the chain read :189385 first, the restatement :189402 next ; each read from the session file`s assistant rows, the replayed '
+               'request rows set aside (event (33))')   # ### b844: set at the close from the session file (scratch after844.py)
+NOGATE = ('EXCL',)   # ### b844, (R454)(5)(b): the builder's check refused row E15 of The Exclusion Argument; it went to no gate and was not entered
 
 def done_captures(name):
     """the stamps of the captures in a push bank whose block reads DONE (a refused push read apart)"""
@@ -219,6 +227,12 @@ def gate_items():
         m = [(i + 1, re.match(r'^## THE ITEMS: (\d+)', l)) for i, l in enumerate(L)]
         m = [(i, x) for i, x in m if x]
         out[k] = (int(m[-1][1].group(1)), m[-1][0]) if m else (None, None)
+        # ### b844: an amendment bank of (6)(b) beside the read gives the items after it, the read banked standing (INV, RES)
+        A = lines_of('b844_gate_read_%s_amend.txt' % k)
+        a = [(i + 1, re.match(r'^## THE ITEMS AFTER THE AMENDMENT: (\d+) \(the read banked printed (\d+)\)', l)) for i, l in enumerate(A)]
+        a = [(i, x) for i, x in a if x]
+        if len(a) == 1 and out[k][0] == int(a[0][1].group(2)):
+            out[k] = (int(a[0][1].group(1)), out[k][1])
     return out
 
 
@@ -274,6 +288,14 @@ def inside(gated):
     out, used = [], set()
     for k in ORDER:
         hit = [x for x in tree if x.split('/')[-1] == BASE[k]]
+        if not hit and k in NOGATE:
+            # ### b844: a paper of (5)(b) was not entered; its predecessor stands inside, printed in its place and named so
+            prev = [x for x in tree if x.split('/')[-1] == EARLIER[k]]
+            if len(prev) == 1:
+                b = subprocess.run(['git', '-C', K.GATED_DIR, 'show', '%s:%s' % (ref, prev[0])], capture_output=True).stdout
+                used.add(prev[0])
+                out.append((TITLES[k] + ' (its predecessor, this act`s edition not entered by (5)(b))', prev[0], len(b), hashlib.sha256(b).hexdigest()))
+                continue
         if len(hit) != 1:
             out.append((TITLES[k], BASE[k], None, None))
             continue
@@ -388,7 +410,8 @@ def closing(mode):
     n_items = sum(v or 0 for v, _l in gi.values())
     with_items = [k for k in ORDER if gi[k][0]]
     carried = len(ORDER) - len(en)
-    not_begun = [k for k in ORDER if not gb.get(k)]
+    not_begun = [k for k in ORDER if not gb.get(k) and k not in NOGATE]   # ### b844: a paper of (5)(b) is carried by (5)(b), not by (3)(c)
+    nogate = [k for k in ORDER if k in NOGATE and not gb.get(k)]
     repin_foot = foot0('b844_repin.txt')
     repin_same = bool(re.search(r'DISPOSITIONS (\d+): SAME \1,', repin_foot))
     builder_foot = foot0('b844_builder_check.txt')
@@ -484,8 +507,12 @@ def closing(mode):
           '  THE GATES, EACH WITH ITS ITEMS (data/b844_gate_read_<key>.txt, the line THE ITEMS):']
     for i, k in enumerate(ORDER, 1):
         n, ln = gi.get(k)
-        G.append('    gate %2d, %s, in the place of %s, begun %s: ITEMS %s%s' % (i, TITLES[k], EARLIER[k], (gb[k] or 'NOT BEGUN')[11:] if gb[k] else 'NOT BEGUN',
-                                                                         'UNREAD' if n is None else n, (' (:%d)' % ln) if ln else ''))
+        if k in nogate:
+            G.append('    gate %2d, %s, in the place of %s: NO GATE, by (5)(b), the builder`s check refusing its row E15 ; NOT ENTERED, its predecessor standing inside' % (i, TITLES[k], EARLIER[k]))
+            continue
+        G.append('    gate %2d, %s, in the place of %s, begun %s: ITEMS %s%s%s' % (i, TITLES[k], EARLIER[k], (gb[k] or 'NOT BEGUN')[11:] if gb[k] else 'NOT BEGUN',
+                                                                         'UNREAD' if n is None else n, (' (:%d)' % ln) if ln else '',
+                                                                         ' (after the amendment, data/b844_gate_read_%s_amend.txt)' % k if lines_of('b844_gate_read_%s_amend.txt' % k) else ''))
     if not ORDER:
         G.append('    NO GATE TOOL YET: tools/b844_gate.py is carried at component 3')
     G += ['    THE PLACES PRINTED BESIDE THE ITEMS FOR THE NAVIGATOR, NO ITEM BY (6)(b), %d:' % len(GATE_NOTES)] + ['      ' + x for x in GATE_NOTES]
@@ -516,12 +543,12 @@ def closing(mode):
           '  the misses: data/b844_misses.txt', '',
           '## THE NAVIGATOR`S EXPECTATIONS, EACH READ ON ITS OWN',
           '  (N1) %s -- %d of 20 compositions equal to part 2`s digests, keys returned %d' % ('HOLDS' if equal == 20 and returned == 0 else 'DOES NOT HOLD', equal, returned),
-          '  (N2) %s -- the gates printed %d item(s) in %d paper(s) (%s), no more than eight wanted, none on what a statement of the kernel holds at rows X5, C33b or E15 (read by hand at each gate) ; gates read %d of 20' % ('HOLDS' if n_items <= 8 and len(ORDER) == 20 and not not_begun else 'DOES NOT HOLD', n_items, len(with_items), ', '.join('%s %d' % (k, gi[k][0]) for k in with_items) or 'NONE', len(ORDER) - len(not_begun)),
+          '  (N2) %s -- the gates printed %d item(s) in %d paper(s) (%s, the amendments of (6)(b) counted), no more than eight wanted, none on what a statement of the kernel holds at rows X5, C33b or E15 (read by hand at each gate) ; gates read %d of 20, %s at no gate by (5)(b), its row E15 refused by the builder and read under (N3)' % ('HOLDS' if n_items <= 8 and len(ORDER) == 20 and not not_begun else 'DOES NOT HOLD', n_items, len(with_items), ', '.join('%s %d' % (k, gi[k][0]) for k in with_items) or 'NONE', len(ORDER) - len(not_begun) - len(nogate), ', '.join(nogate) or 'NONE'),
           '  (N3) %s -- the re-pin reader SAME at every disposition, rows X5, C33b and E15 among them: %s ; the builder`s check refused no row: %s' % ('HOLDS' if repin_same and builder_zero else 'DOES NOT HOLD', repin_same, builder_zero),
           '  (N4) %s -- the check of (5)(d) readings %s, SAME %s, NOT APPLICABLE %s, DIFFERS %s (by part: as data/b844_sentences.txt prints them ; wanted at most four of the 80 at (i), at most one at (ii), none at (iv), at most four at (iii) and (v) together) ; the reader`s scan hits %s, the two of table D that (5)(c) names wanted and no other' % (
               'READ BY PART AT THE BANK' if c_diff else ('HOLDS' if c_diff == 0 and rs_hits == 2 else 'DOES NOT HOLD'), c_read, c_same, c_vac, c_diff, rs_hits),   # ### b844: the part counts' needle set at component 2
-          '  (N5) %s -- the comparison of (5)(e): entries %s, SAME %s, DIFFERS %s, a name standing twice %s, entries for a word with no use counted %s (wanted every entry SAME, none twice, at most three with no use)' % (
-              'HOLDS' if m_g and g_same == g_n and g_twice == 0 and g_nouse <= 3 else 'DOES NOT HOLD', g_n, g_same, g_diff, g_twice, g_nouse),
+          '  (N5) %s -- the comparison of (5)(e): entries %s, SAME %s, DIFFERS %s, a name standing twice %s, entries for a word with no use counted %s (wanted every entry SAME, none twice, at most three with no use) ; the gates found five names standing twice in three papers that the comparison read as two names (Invariance Barriers 1, The Residue 2, The Unconditional Surround 2 ; defect (g))' % (
+              'HOLDS AT THE BANK AS PRINTED, DOES NOT HOLD AT THE PAPERS' if m_g and g_same == g_n and g_twice == 0 and g_nouse <= 3 else 'DOES NOT HOLD', g_n, g_same, g_diff, g_twice, g_nouse),
           '  (N6) %s -- %s' % ('READ AT THE SEARCH`S FOOT', search_foot[:300]),
           '  (N7) %s -- papers carried by (3)(c): %s ; commits not at their remote: %s ; gated: %s ; the scans (no folder of the host and no address in a bank): %s ; at each summary the chain read and the restatement the next two calls: as (R397)(2)(m) above prints' % (
               'HOLDS' if not not_begun and not bad_rows and not bad_g and ' HOST FORMS 0 ' in sc and 'defect' not in CHAIN_READS else 'DOES NOT HOLD',
@@ -529,6 +556,8 @@ def closing(mode):
           '## WHAT (12) LEAVES TO THE ACTS AFTER, EACH CARRIED BY ONE LINE'] + ['  ' + x for x in LEFT]
     G += ['  the items, each by its line: %s' % (' ; '.join('%s, data/b844_gate_read_%s.txt :%d' % (TITLES[k], k, gi[k][1]) for k in with_items) or 'NONE')]
     G += ['  the papers carried by (3)(c), each with its edition written and unaltered and its predecessor standing inside: %s' % (' ; '.join(TITLES[k] for k in not_begun) or 'NONE')]
+    G += ['  the papers carried by (5)(b), to the navigator, each with its edition written and unaltered in the papers` repository and its predecessor standing inside: %s' % (
+        ' ; '.join('%s, its row E15 refused by the builder`s check (data/b844_builder_check.txt :38) and read MOVED by the re-pin reader (data/b844_repin.txt :954)' % TITLES[k] for k in nogate) or 'NONE')]
     G += ['', '## THE TWENTY PAPERS INSIDE AFTER THE ACT, each at this act`s edition, read at the gated repository`s remote main %s ((10)) ; papers %d' % ((gated['remote'] or 'UNREAD')[:8], len(ins))]
     for t_, f, n, h in ins:
         G.append('  %-80s %s ; %s bytes ; sha256 %s' % (t_, f.split('/')[-1], n if n is not None else 'NOT FOUND ONCE', h or '-'))
