@@ -81,8 +81,13 @@ def own(case):
         return m[0] if m else None
     keys = one('b844_editions.txt', r'KEYS (\d+) IN 20 PAPERS \(GROUP D (\d+) ; GROUP G (\d+) ; VERSION (\d+)\) ; APPLIED (\d+) ; RETURNED UNDER \(4\)\(b\) 0 ; RETURNED UNDER \(4\)\(d\) 0', 'the keys')
     eds = one('b844_editions.txt', r'EDITIONS WRITTEN (\d+) OF 20, EACH A NEW FILE BESIDE ITS SOURCE ; READ BACK EQUAL (\d+)', 'the editions')
-    rp = one('b844_repin.txt', r'ROWS (\d+) ; DISPOSITIONS (\d+): SAME (\d+), MOVED 0, STATEMENT DIFFERS 0, GONE 0, UNREAD 0', 'the re-pin reader')
-    bc = one('b844_builder_check.txt', r'THE TWENTY EDITIONS REFUSED (\d+), THE ACT GOES ON', 'the builder`s check')
+    # ### b844: the two needles set from the banks as written (b842's defect (k)): the re-pin reader's verdict line reads MOVED 1, row E15 of
+    # ### The Exclusion Argument (data/b844_repin.txt :955, :954); the builder's treatment run refuses that one row (data/b844_builder_check.txt :37, :38)
+    rp = one('b844_repin.txt', r'ROWS (\d+) ; DISPOSITIONS (\d+): SAME (\d+), MOVED (\d+), STATEMENT DIFFERS 0, GONE 0, UNREAD 0', 'the re-pin reader')
+    bc = one('b844_builder_check.txt', r'THE TREATMENT OF \(5\)\) exit \d ; REFUSED LINES (\d+) ; NOTE LINES 0', 'the builder`s check')
+    bcrow = one('b844_builder_check.txt', r'(?m)^      REFUSED (THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_12\.md :\d+ E15): ', 'the builder`s refused row at the treatment')
+    case(rd('b844_builder_check.txt') is not None and rd('b844_builder_check.txt').count('REFUSED THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_12.md :155 E15: ') == 2,
+         'the builder`s refused row E15 stands at the treatment and at the firing control, the only edition row refused')
     sc = one('b844_reader_scan.txt', r'TABLE D HITS (\d+) ; TABLE E STRINGS (\d+) ;', 'the reader`s scan')
     se = one('b844_sentences.txt', r'READINGS (\d+) \(FIVE PARTS A KEY\) ; SAME (\d+) ; DIFFERS (\d+) \(at .*?\) ; NOT APPLICABLE (\d+)', 'the check of (5)(d)')
     gl = one('b844_glossary.txt', r'ENTRIES (\d+) ; SAME (\d+) ; DIFFERS (\d+) ; TWICE (\d+) ; NO USE (\d+)', 'the comparison of (5)(e)')
@@ -90,12 +95,21 @@ def own(case):
     rg = one('b844_registry.txt', r'REGISTRY BLOCKS (\d+), EACH NAMING ITS EDITION THE COPY OF RECORD', 'the registry blocks')
     eo = one('b844_errata.txt', r'DATED LINES (\d+) ; ENTRIES FILED 0 ; ERRATA\.md :(\d+) TO :(\d+) ; READ BACK EQUAL', 'this act`s dated lines')
     IT = {}
+    # ### b844: the gate reads are nineteen, The Exclusion Argument going to no gate ((R454)(5)(b)); an amendment bank of (6)(b) beside a
+    # ### read (data/b844_gate_read_<KEY>_amend.txt) gives that paper's items after it, the read banked standing unedited
     for p in sorted(glob.glob(os.path.join(D, 'b844_gate_read_*.txt'))):
         k = os.path.basename(p)[len('b844_gate_read_'):-4]
+        if k.endswith('_amend'):
+            continue
         m = re.findall(r'^## THE ITEMS: (\d+) ', io.open(p, encoding='utf-8').read(), re.M)
         case(len(m) == 1, 'the gate read of %s: its line THE ITEMS once (%s)' % (k, m))
         IT[k] = int(m[0]) if m else None
-    case(len(IT) == NPAPERS, 'the gate reads: %d of %d banked' % (len(IT), NPAPERS))
+        ap = os.path.join(D, 'b844_gate_read_%s_amend.txt' % k)
+        if os.path.isfile(ap):
+            a = re.findall(r'^## THE ITEMS AFTER THE AMENDMENT: (\d+) \(the read banked printed (\d+)\)', io.open(ap, encoding='utf-8').read(), re.M)
+            case(len(a) == 1 and m and int(a[0][1]) == int(m[0]), 'the amendment of %s: its line THE ITEMS AFTER THE AMENDMENT once, the read`s count beside it (%s)' % (k, a))
+            IT[k] = int(a[0][0]) if a else None
+    case(len(IT) == NPAPERS - 1 and 'EXCL' not in IT, 'the gate reads: %d of %d banked, The Exclusion Argument at no gate ((5)(b))' % (len(IT), NPAPERS))
     SF = rd('b844_safe.txt') or ''
     ent = re.findall(r'### ### \*\*(\w+) ENTERED IN PLACE OF ITS EARLIER EDITION, THE MAPS REBUILT WHOLE, THE REMOTE`S MAIN READ BACK EQUAL, 20 PAPERS INSIDE, THE REPOSITORY PRIVATE\.\*\*', SF)
     mains = re.findall(r'THE READ-BACK: the remote`s main ([0-9a-f]{8}), equal to the commit True', SF)
@@ -104,7 +118,7 @@ def own(case):
     t0 = re.findall(r'^### CALL tool-use id \S+ \(session \S+ transcript line \d+, (\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)\.\d+Z\)', AN, re.M)
     t1 = re.findall(r'^RESULT \(transcript line \d+, (\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)\.\d+Z\)', AN, re.M)
     case(len(t0) == len(t1) and len(t0) <= 1, 'the answers bank: the question of (6)(e) put %d time(s), answered %d' % (len(t0), len(t1)))
-    if None in (keys, eds, rp, bc, sc, se, gl, sr, rg, eo) or None in IT.values() or len(IT) != NPAPERS or not mains:
+    if None in (keys, eds, rp, bc, bcrow, sc, se, gl, sr, rg, eo) or None in IT.values() or len(IT) != NPAPERS - 1 or not mains:
         return []
     ts = lambda s: calendar.timegm(time.strptime(s, '%Y-%m-%dT%H:%M:%S'))
     wait = ts(t1[0]) - ts(t0[0]) if t0 and t1 else 0
@@ -114,13 +128,15 @@ def own(case):
     F = (" THE SEAT'S FIGURES FROM THE BANKS: the %s keys of part 2 applied in the twenty papers (group D %s, group G %s, the version keys %s), none "
          "returned, each composition equal to part 2's digest, %s editions written beside their sources and read back equal (relay "
          "`data/b844_editions.txt`); the re-pin reader read %s "
-         "dispositions of %s rows, each SAME (relay `data/b844_repin.txt`); the map's builder in its check mode refused %s of the twenty; the "
+         "dispositions of %s rows, %s SAME and %s MOVED, row E15 of The Exclusion Argument (relay `data/b844_repin.txt`); the map's builder in "
+         "its check mode refused %s row of the twenty editions, the same row E15, so that The Exclusion Argument went to no gate and did not "
+         "enter (relay `data/b844_builder_check.txt`); the "
          "reader's scan printed %s hits in table D and %s strings of table E (relay `data/b844_reader_scan.txt`); of the %s readings of (5)(d), "
          "%s SAME, %s DIFFERS and %s NOT APPLICABLE (relay `data/b844_sentences.txt`); the Glossary comparison of (5)(e) read %s entries, %s SAME and %s DIFFERS (relay `data/b844_glossary.txt`); the search of the twenty as they would stand inside printed %s lines and %s items "
          "(relay `data/b844_search.txt`); the gates printed %d item(s) in %d paper(s)%s; %d entered, %d carried%s; the gated repository at %s, "
          "twenty papers, private, the two maps rebuilt (relay `data/b844_safe.txt`); %s registry blocks (relay `data/b844_registry.txt`) and %s "
          "dated lines of ERRATA at :%s to :%s (relay `data/b844_errata.txt`). Entered under `(R454)`(9)." % (
-             keys[0], keys[1], keys[2], keys[3], eds[0], rp[1], rp[0], bc, sc[0], sc[1], se[0], se[1], se[2], se[3], gl[0], gl[1], gl[2], sr[0], sr[1],
+             keys[0], keys[1], keys[2], keys[3], eds[0], rp[1], rp[0], rp[2], rp[3], bc, sc[0], sc[1], se[0], se[1], se[2], se[3], gl[0], gl[1], gl[2], sr[0], sr[1],
              ni, len(with_items), (' (%s)' % ', '.join(with_items)) if with_items else '', len(ent), carried,
              (', the question of (6)(e) its wait %d s set apart from the ceiling (relay `data/b844_author_answers.txt`)' % wait) if t0 else '',
              mains[-1], rg, eo[0], eo[1], eo[2]))
