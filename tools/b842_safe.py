@@ -115,6 +115,26 @@ WORDS = {
         '## THE ITEMS: 0 -- the gate of Exhaustive Enumeration as a Mathematical Method v3.10 prints no item; by (6)(d) it enters without a question.'),
     'EXCL': (FERRY, 'data/b842_gate_read_EXCL.txt', C6C, '(6)(d)',
         '## THE ITEMS: 0 -- the gate of The Exclusion Argument for ξ(s), Step by Step v1.10 prints no item; by (6)(d) it enters without a question.'),
+    # ### b842, (R452)(6)(e): the 18 named on the author`s answer to the one question (data/b842_put_1.json,
+    # ### banked by fold.py record answers in data/b842_author_answers.txt, the needle once there)
+    'APTS': (ANSWERS, 'data/b842_put_1.json', 'Do the eighteen enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
+    'BAL': (ANSWERS, 'data/b842_put_1.json', 'Do the eighteen enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
+    'ARITY': (ANSWERS, 'data/b842_put_1.json', 'Do the eighteen enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
+    'INV': (ANSWERS, 'data/b842_put_1.json', 'Do the eighteen enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
+    'PATHS': (ANSWERS, 'data/b842_put_1.json', 'Do the eighteen enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
+    'SIMP': (ANSWERS, 'data/b842_put_1.json', 'Do the eighteen enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
+    'SIL': (ANSWERS, 'data/b842_put_1.json', 'Do the eighteen enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
+    'SI': (ANSWERS, 'data/b842_put_1.json', 'Do the eighteen enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
+    'ALP': (ANSWERS, 'data/b842_put_1.json', 'Do the eighteen enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
+    'EPS': (ANSWERS, 'data/b842_put_1.json', 'Do the eighteen enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
+    'SEVEN': (ANSWERS, 'data/b842_put_1.json', 'Do the eighteen enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
+    'LEVEL': (ANSWERS, 'data/b842_put_1.json', 'Do the eighteen enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
+    'PAIR': (ANSWERS, 'data/b842_put_1.json', 'Do the eighteen enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
+    'RES': (ANSWERS, 'data/b842_put_1.json', 'Do the eighteen enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
+    'US': (ANSWERS, 'data/b842_put_1.json', 'Do the eighteen enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
+    'THIRD': (ANSWERS, 'data/b842_put_1.json', 'Do the eighteen enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
+    'OPP': (ANSWERS, 'data/b842_put_1.json', 'Do the eighteen enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
+    'WSC': (ANSWERS, 'data/b842_put_1.json', 'Do the eighteen enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
 }
 
 # ### a word typed by the author in place of a menu's answer: none at this act yet; '_T' is the planted control's alone (selftest (24))
