@@ -398,7 +398,7 @@ def closing(mode):
     mr = re.search(r'TABLE D HITS (\d+)', rs)
     rs_hits = int(mr.group(1)) if mr else None
     cells = foot_with('b842_sentences.txt', 'READINGS') if os.path.isfile(os.path.join(D, 'b842_sentences.txt')) else 'NOT WRITTEN: data/b842_sentences.txt'
-    m_c = re.search(r'READINGS (\d+) \([A-Z ]+\) ; SAME (\d+) ; DIFFERS (\d+) ; NOT APPLICABLE (\d+)', cells)
+    m_c = re.search(r'READINGS (\d+) \([A-Z ]+\) ; SAME (\d+) ; DIFFERS (\d+) \(at .*?\) ; NOT APPLICABLE (\d+)', cells)   # ### b842 defects (k): the foot prints the parts after DIFFERS
     c_read, c_same, c_diff, c_vac = (int(m_c.group(1)), int(m_c.group(2)), int(m_c.group(3)), int(m_c.group(4))) if m_c else (None, None, None, None)
     search_foot = foot0('b842_search.txt')
     lo = jl0('b842_ledgerlines.json', {})
