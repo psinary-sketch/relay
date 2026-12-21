@@ -680,8 +680,8 @@ def selftest(*a):
     path, n, s16 = gate_edition('BAL')
     ed = edition('BAL')[1]
     case('(6) BAL`s edition read from its gate bank`s line 4, at the papers` HEAD, equal to its working file, its size and digest the gate`s '
-         'and the editions bank`s (29412 bytes, f21e28e6cfa8bf5f; b844: relay data/b844_gate_BAL.txt :4, v1.0.16)', lambda: path == EDITIONS['BAL'] and len(ed) == n == 29412
-         and sha(ed).startswith(s16) and s16 == 'f21e28e6cfa8bf5f')
+         'and the editions bank`s (31057 bytes, 83b56a9cc119055f; b844: relay data/b844_gate_BAL.txt :4, v1.0.17)', lambda: path == EDITIONS['BAL'] and len(ed) == n == 31057
+         and sha(ed).startswith(s16) and s16 == '83b56a9cc119055f')
     case('(7) PLANTED: the edition with one byte changed refused, by its digest', lambda: not check_edition(ed[:-1] + b'X', ed[:-1] + b'X', n, s16))
     case('(8) PLANTED: a working file unlike its blob refused', lambda: not check_edition(ed, ed + b'\n', n, s16))
     case('(9) the identifier scan reads a planted needle and the edition clean', lambda: not BG.ids_hit(ed.decode('utf-8'))
