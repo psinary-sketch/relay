@@ -1,0 +1,1427 @@
+b844 -- (R454)(5)(d): EACH CELL AND EACH SENTENCE A KEY OF GROUP D WROTE SET BESIDE ITS ROW AND BESIDE THE KERNEL, EVERY KEY OF THE GROUP (80), by b843`s scratch under this act`s name, set to (R454)(5)(d)`s five parts
+
+### the editions read at the papers` HEAD 4170ee4d, each key placed by part 2`s keys replayed over its source and the composition checked equal
+### to part 2`s digest and to the edition; each row`s Claim, Grade and Status cells from the edition`s own Correspondence; part (i) the
+### seat`s read by hand with its reason, the statements of the kernel printed beside it, NOT APPLICABLE where the needle of (i) finds
+### nothing compiled, counted apart; part (ii) at every unit, NOT APPLICABLE where it names none of the names; part (iii) the labels at each
+### body sentence and glossary entry, and at every key the needle of "places, confines or decides the zeros by itself", each hit read by
+### hand; part (iv) the seven by name and letter, and "instruction" with "class", each hit not read by its needle read by hand; part (v)
+### the form of a label, each hit of its needle and each label the key wrote or moved read by hand beside its row. A DIFFERS
+### stops no paper: it is an item of that paper`s gate by (6)(b). No zero`s value in any line here; a decimal figure other than a version
+### or a real part to four places masked <figure>.
+
+## THE PLANTED CONTROLS, RUN FIRST
+  AS WANTED | (ii) body: ζ_K named beside a label in brackets without "classical" reads DIFFERS
+  AS WANTED | (ii) body: the same with "classically" reads SAME
+  AS WANTED | (ii) body: the same citing its source (Hecke 1917) reads SAME
+  AS WANTED | (ii) body: L(Δ, s) beside a Lean name without "classical" or a source reads DIFFERS
+  AS WANTED | (ii) body: L(s, ψ) with nothing compiled beside it reads NOT APPLICABLE
+  AS WANTED | (ii) cell: a Grade cell naming the Dedekind zeta function without "classical" reads DIFFERS
+  AS WANTED | (ii) cell: the same cell with "is classical and" reads SAME
+  AS WANTED | (ii) cell: a Status cell naming no name reads NOT APPLICABLE
+  AS WANTED | (iii) alone: "The functional equation by itself confines the zeros to the strip." is a hit
+  AS WANTED | (iii) alone: "The Euler product places the zeros in the strip." (no "by itself") is no hit
+  AS WANTED | (iii) alone v3: "the arithmetic sides differ in the prime term alone" is a hit of v3 and of no v2
+  AS WANTED | (iii) labels: a label as the subject of a clause reads DIFFERS
+  AS WANTED | (iii) labels: a Lean name outside brackets reads DIFFERS
+  AS WANTED | (iii) labels: the meaning in words with its labels in brackets reads SAME
+  AS WANTED | (iv) letters: "the theta function's law (C₄)" reads SAME
+  AS WANTED | (iv) letters: "the Euler product (C₄)" reads CHECK, the name of C2
+  AS WANTED | (iv) letters: "the modular law (C₄)" reads CHECK, the letter not after its name
+  AS WANTED | (iv) letters: in The Exclusion Argument "the Hadamard product (C7)" reads SAME and a row label C14 reads none
+  AS WANTED | (iv) letters: "C₂ (Euler product) + C₃ (functional equation)" reads SAME twice, the letter and then its name
+  AS WANTED | (iv) letters: "C₂ (functional equation)" reads CHECK
+  AS WANTED | (iv) letters: "(C₁ to C₇)" reads SAME twice, a range
+  AS WANTED | (iv) class: "each class is a set of instructions" reads SAME in the sentence
+  AS WANTED | (iv) class: "the class of the instruction" with nothing above reads CHECK
+  AS WANTED | (iv) class: a sentence with "instruction" and no "class" reads none
+  AS WANTED | the unit reader takes the key`s sentence alone, not its neighbour
+  AS WANTED | the unit reader takes a table row whole and names the cell the span touches
+  AS WANTED | the mask: a figure of five places masked, a real part to four places and a version kept
+  AS WANTED | the replay: each of the twenty compositions at part 2`s digest and equal to the edition at HEAD (20 of 20)
+  AS WANTED | the Correspondence read in each of the twenty editions (rows: 74, 20, 9, 17, 25, 43, 26, 14, 10, 38, 118, 18, 15, 11, 14, 32, 39, 12, 43, 20)
+  AS WANTED | (v) place: a label straight after a numeral, "is 2 (C5)", reads CHECK
+  AS WANTED | (v) place: a label after a formula`s Greek letter, "Λ_ψ (C41)", reads CHECK
+  AS WANTED | (v) place: a label after a word, "the criterion (C41) holds", reads SAME
+  AS WANTED | (v) row: a label the key wrote that is no row of the paper, (Q99), reads CHECK
+  AS WANTED | (v) none: a sentence with no label in brackets reads none
+
+## THE KERNEL, READ ONCE AT THE TAGS THE PAPERS CITE: each statement from its declaration line to the line that opens its proof (a definition whole, to its blank line)
+  xi_catalogue at SIDE-kernel v1.12, Bridge/SIDEBridgeAtZeta.lean (row THE_UNCONDITIONAL X5) :47 ; declared on that line True ; figures masked 0
+      def xi_catalogue : ExhaustiveCatalogue ℂ OffLineOrNonSimple :=
+        { classes := voice_classes
+          covers_all := by
+            intro s hs
+            obtain ⟨hz, hlo, hhi, h_bad⟩ := hs
+            rcases h_bad with h_off | h_deriv
+            -- Case 1: off-line zero. C1 produces it.
+            · exact ⟨C1, List.Mem.head _, h_off⟩
+            -- Case 2: deriv = 0 on the line. Need s.re = 1/2.
+            · by_cases h12 : s.re = 1 / 2
+              · exact ⟨C_simple, List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _)),
+                  ⟨h12, h_deriv⟩⟩
+              · exact ⟨C1, List.Mem.head _, h12⟩ }
+  xi_none_produces at SIDE-kernel v1.12, Bridge/SIDEBridgeAtZeta.lean (row THE_UNCONDITIONAL X5) :75 ; declared on that line True ; figures masked 0
+      theorem xi_none_produces
+          (h_rh : RHHypothesis) (h_simp : SimplicityHypothesis)
+          (s : ℂ)
+          (hs : completedRiemannZeta s = 0)
+          (hlo : 0 < s.re) (hhi : s.re < 1) :
+          NoneProduces ℂ OffLineOrNonSimple xi_catalogue.classes s := by
+  side_exclusion_bridge at SIDE-kernel v1.12, Bridge/SIDEBridgeAtZeta.lean (row THE_UNCONDITIONAL X5) :100 ; declared on that line True ; figures masked 0
+      theorem side_exclusion_bridge
+          (h_rh : RHHypothesis) (h_simp : SimplicityHypothesis)
+          (s : ℂ)
+          (hs : completedRiemannZeta s = 0)
+          (hlo : 0 < s.re) (hhi : s.re < 1) :
+          s.re = 1 / 2 ∧ deriv completedRiemannZeta s ≠ 0 := by
+  li_nonneg_cfg_imp_online_ne_zero at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Schema/Wide/StripFree.lean (row WEIL_POSITIVITY C33b) :157 ; declared on that line True ; figures masked 0
+      theorem li_nonneg_cfg_imp_online_ne_zero (Z : WideConfig) {A₀ : ℝ} (hc : HCount Z A₀) (hnz : ∀ ρ ∈ Z.carrier, ρ ≠ 0) :
+          (∀ n : ℕ, 0 ≤ liCoeff Z n) → ∀ ρ ∈ Z.carrier, ρ.re = 1 / 2 := by
+  c2b_lesson at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Schema/Wide/StripFree.lean (row WEIL_POSITIVITY C33b) :346 ; declared on that line True ; figures masked 0
+      theorem c2b_lesson : (¬ ∀ ρ ∈ c2bConfig.carrier, ρ ≠ 0) ∧ (∀ n : ℕ, 0 ≤ liCoeff c2bConfig n) ∧
+          ∃ ρ ∈ c2bConfig.carrier, ρ.re ≠ 1 / 2 :=
+  riemannXi_im_eq_zero at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Crossing.lean (row THE_EXCLUSION E15) :190 ; declared on that line True ; figures masked 0
+      theorem riemannXi_im_eq_zero (t : ℝ) : (LiCriterion.riemannXi (linePt t)).im = 0 :=
+  riemannXi_deriv_re_eq_zero at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Crossing.lean (row THE_EXCLUSION E15) :194 ; declared on that line True ; figures masked 0
+      theorem riemannXi_deriv_re_eq_zero (t : ℝ) : (deriv LiCriterion.riemannXi (linePt t)).re = 0 :=
+  online_imp_h2_sign_cfg at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Schema/Config.lean (row WEIL_POSITIVITY C32) :52 ; declared on that line True ; figures masked 0
+      theorem online_imp_h2_sign_cfg (C : WeilConfig) : online C → h2_sign_cfg C := by
+  not_h2_sign_cfg_of_offline at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Schema/Detector.lean (row WEIL_POSITIVITY C32) :120 ; declared on that line True ; figures masked 0
+      theorem not_h2_sign_cfg_of_offline (C : WeilConfig) (ρ₀ : ℂ) (h₀ : ρ₀ ∈ C.carrier) (hoff : ρ₀.re ≠ 1 / 2) :
+          ¬ h2_sign_cfg C := by
+  drop_ef_witness at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Schema/DetectorDrops.lean (row WEIL_POSITIVITY C33) :68 ; declared on that line True ; figures masked 0
+      theorem drop_ef_witness :
+          (∀ ρ ∈ efFails.carrier, ρ.re = 1 / 2) ∧
+            ¬ (∀ k : ℝ → ℂ, B321.classK k → 0 ≤ efFails.rhs k) ∧
+            ¬ (∀ k : ℝ → ℂ, ContDiff ℝ 2 k → HasCompactSupport k → (∀ x : ℝ, k (-x) = k x) →
+                (∑' ρ : efFails.carrier, (efFails.mult ρ : ℂ) * Zeta23.paperFT k (Zeta23.gammaOf ρ)) = efFails.rhs k) := by
+  drop_K4_witness at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Schema/DetectorDrops.lean (row WEIL_POSITIVITY C33) :173 ; declared on that line True ; figures masked 0
+      theorem drop_K4_witness :
+          online (Simplicity.SaltCheck.toyCfg 1 le_rfl) ∧
+            ¬ (∀ k : ℝ → ℂ, classK_noK4 k → 0 ≤ (Simplicity.SaltCheck.toyCfg 1 le_rfl).rhs k) ∧
+            classK_noK4 (-k0) ∧ ¬ B321.classK (-k0) := by
+  drop_target_iff_holds at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Schema/DetectorDrops.lean (row WEIL_POSITIVITY C33) :106 ; declared on that line True ; figures masked 0
+      theorem drop_target_iff_holds (C : WeilConfigNoTarget) :
+          (∀ k : ℝ → ℂ, B321.classK k → 0 ≤ C.rhs k) ↔ ∀ ρ ∈ C.carrier, ρ.re = 1 / 2 :=
+  drop_K2_holds at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Schema/DetectorDrops.lean (row WEIL_POSITIVITY C33) :139 ; declared on that line True ; figures masked 0
+      theorem drop_K2_holds (C : WeilConfig) :
+          (∀ k : ℝ → ℂ, classK_noK2 k → 0 ≤ C.rhs k) ↔ online C := by
+  drop_K3_holds at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Schema/DetectorDrops.lean (row WEIL_POSITIVITY C33) :148 ; declared on that line True ; figures masked 0
+      theorem drop_K3_holds (C : WeilConfig) :
+          (∀ k : ℝ → ℂ, classK_noK3 k → 0 ≤ C.rhs k) ↔ online C := by
+  fam_criterion_of_represents_one at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Schema/ZQ/Criterion/Criterion.lean (row WEIL_POSITIVITY C35) :50 ; declared on that line True ; figures masked 0
+      theorem fam_criterion_of_represents_one (Q : BinForm) (h : famR Q 1 ≠ 0) :
+          (∀ k : ℝ → ℂ, B321.classK k → 0 ≤ B321.poleTerm k - primeTermQ (famC Q) k + famArch Q k) ↔
+            ∀ ρ ∈ LambdaQZeros (famZqFn Q (famShape_of_represents_one Q h)), ρ.re = 1 / 2 := by
+  field23_instance at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Schema/Field23.lean (row WEIL_POSITIVITY C36) :77 ; declared on that line True ; figures masked 0
+      theorem field23_instance : h2_sign_cfg field23Config ↔ RiemannHypothesis ∧ GRH_chi chi23 :=
+  field23_beside_control at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Schema/Field23.lean (row WEIL_POSITIVITY C36) :111 ; declared on that line True ; figures masked 0
+      theorem field23_beside_control : (∀ n : ℕ, 0 ≤ field23Coeff n) ∧ Schema.ZQ.cQ 48 < 0 :=
+  field23_rhs_fam at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Schema/Field23/FamSide.lean (row WEIL_POSITIVITY C37) :233 ; declared on that line True ; figures masked 0
+      theorem field23_rhs_fam {k : ℝ → ℂ} (hk : classK k) :
+          field23Config.rhs k = poleTerm k - primeTermQ c23 k + ZQFamily.famArch ZQFamily.control k := by
+  field23_minus_control at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Schema/Field23/FamSide.lean (row WEIL_POSITIVITY C37) :242 ; declared on that line True ; figures masked 0
+      theorem field23_minus_control {k : ℝ → ℂ} (hk : classK k) :
+          field23Config.rhs k - (poleTerm k - primeTermQ (ZQFamily.famC ZQFamily.control) k + ZQFamily.famArch ZQFamily.control k)
+            = primeTermQ (ZQFamily.famC ZQFamily.control) k - primeTermQ c23 k := by
+  psiA_values at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Schema/Field23/ClassChar.lean (row WEIL_POSITIVITY C38) :159 ; declared on that line True ; figures masked 0
+      theorem psiA_values :
+          psiA 1 = 1 ∧ psiA 2 = -1 ∧ psiA 3 = -1 ∧ psiA 4 = 0 ∧ psiA 6 = 1 ∧ psiA 8 = 1 :=
+  lc_psiA_values at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Schema/Field23/ClassChar.lean (row WEIL_POSITIVITY C38) :198 ; declared on that line True ; figures masked 0
+      theorem lc_psiA_values :
+          lc psiA 2 = -Real.log 2 ∧ lc psiA 3 = -Real.log 3 ∧ lc psiA 4 = -Real.log 2 ∧ lc psiA 8 = 2 * Real.log 2 :=
+  lc_psiA_both_signs at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Schema/Field23/ClassChar.lean (row WEIL_POSITIVITY C38) :203 ; declared on that line True ; figures masked 0
+      theorem lc_psiA_both_signs : lc psiA 2 < 0 ∧ 0 < lc psiA 8 := by
+  psiA_mul_where_control_not at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Schema/Field23/ClassChar.lean (row WEIL_POSITIVITY C38) :221 ; declared on that line True ; figures masked 0
+      theorem psiA_mul_where_control_not :
+          (psiA 6 = psiA 2 * psiA 3 ∧ lc psiA 6 = 0) ∧
+            ((rQ 6 : ℝ) / 2 ≠ ((rQ 2 : ℝ) / 2) * ((rQ 3 : ℝ) / 2) ∧ cQ 6 ≠ 0) :=
+  psiLam at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Schema/Field23/Psi/Completed.lean (row WEIL_POSITIVITY C39) :43 ; declared on that line True ; figures masked 0
+      def psiLam (s : ℂ) : ℂ :=
+        ((famPair ZQFamily.control (famShape_all ZQFamily.control)).Λ₀ s -
+          (famPair formTwoOneThree (famShape_all formTwoOneThree)).Λ₀ s) / 2
+  psiFn at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Schema/Field23/Psi/Completed.lean (row WEIL_POSITIVITY C39) :48 ; declared on that line True ; figures masked 0
+      def psiFn (s : ℂ) : ℂ := famBase ZQFamily.control ^ s * ((Complex.Gamma s)⁻¹ * psiLam s)
+  psiLam_differentiable at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Schema/Field23/Psi/Completed.lean (row WEIL_POSITIVITY C39) :66 ; declared on that line True ; figures masked 0
+      theorem psiLam_differentiable : Differentiable ℂ psiLam := fun s =>
+        (((famPair ZQFamily.control (famShape_all ZQFamily.control)).differentiable_Λ₀ s).sub
+          ((famPair formTwoOneThree (famShape_all formTwoOneThree)).differentiable_Λ₀ s)).div_const 2
+  psiLam_one_sub at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Schema/Field23/Psi/Completed.lean (row WEIL_POSITIVITY C39) :89 ; declared on that line True ; figures masked 0
+      theorem psiLam_one_sub (s : ℂ) : psiLam (1 - s) = psiLam s := by
+  psiFn_LSeries at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Schema/Field23/Psi/Completed.lean (row WEIL_POSITIVITY C39) :139 ; declared on that line True ; figures masked 0
+      theorem psiFn_LSeries {s : ℂ} (hs : 1 < s.re) :
+          Summable (fun n => ‖LSeries.term (fun n => (psiA n : ℂ)) s n‖) ∧
+            psiFn s = LSeries (fun n => (psiA n : ℂ)) s := by
+  psi_explicitFormula at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Schema/Field23/Psi/Formula.lean (row WEIL_POSITIVITY C40) :60 ; declared on that line True ; figures masked 0
+      theorem psi_explicitFormula (n : ℕ) (hE : SignedEdge psiA (3 / 2 + n)) :
+          ∀ k : ℝ → ℂ, ContDiff ℝ 2 k → HasCompactSupport k → (∀ x : ℝ, k (-x) = k x) →
+            famZeroSide (psiConfig hE) k = -primeTermQ (lc psiA) k + famArch ZQFamily.control k := by
+  psiConfig_mem_iff at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Schema/Field23/Psi/Config.lean (row WEIL_POSITIVITY C40) :150 ; declared on that line True ; figures masked 0
+      theorem psiConfig_mem_iff {E : ℝ} (hE : SignedEdge psiA E) (s : ℂ) : s ∈ (psiConfig hE).carrier ↔ psiLam s = 0 :=
+  psi_exists_edge_nat at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Schema/Field23/Psi/Edge.lean (row WEIL_POSITIVITY C40) :125 ; declared on that line True ; figures masked 0
+      theorem psi_exists_edge_nat : ∃ n : ℕ, SignedEdge psiA (3 / 2 + n) := by
+  psi_criterion at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Schema/Field23/Psi/Criterion.lean (row WEIL_POSITIVITY C41) :42 ; declared on that line True ; figures masked 0
+      theorem psi_criterion :
+          (∀ k : ℝ → ℂ, B321.classK k → 0 ≤ -primeTermQ (lc psiA) k + famArch ZQFamily.control k) ↔
+            ∀ s : ℂ, psiLam s = 0 → s.re = 1 / 2 := by
+  field23_psi_sides at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Schema/Field23/Psi/Criterion.lean (row WEIL_POSITIVITY C41) :56 ; declared on that line True ; figures masked 0
+      theorem field23_psi_sides {k : ℝ → ℂ} (hk : B321.classK k) :
+          field23Config.rhs k = B321.poleTerm k - primeTermQ c23 k + famArch ZQFamily.control k ∧
+            field23Config.rhs k - (-primeTermQ (lc psiA) k + famArch ZQFamily.control k)
+              = B321.poleTerm k - primeTermQ c23 k + primeTermQ (lc psiA) k := by
+  zq_continuation at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Schema/ZQ/Continuation.lean (row Which_Structure E1) :221 ; declared on that line True ; figures masked 0
+      theorem zq_continuation : ZQContinuation zqFn where
+  zq_explicit_formula_instance at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Schema/ZQ/EF/Main.lean (row Which_Structure E2) :198 ; declared on that line True ; figures masked 0
+      theorem zq_explicit_formula_instance (k : ℝ → ℂ) (hk : ContDiff ℝ 2 k) (hs : HasCompactSupport k)
+          (he : ∀ x : ℝ, k (-x) = k x) :
+          zeroSideQ zqZeroConfig k = B321.poleTerm k - primeTermQ (fun n => cQ n) k + archTermQ k :=
+  zq_count_instance at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Schema/ZQ/EF/Main.lean (row Which_Structure E3) :194 ; declared on that line True ; figures masked 0
+      theorem zq_count_instance : ∃ A₀ : ℝ, Wide.HCount zqZeroConfig A₀ :=
+  zq_coeff_not_multiplicative at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Schema/ZQ/Mechanism/NoEuler.lean (row Which_Structure E4) :99 ; declared on that line True ; figures masked 0
+      theorem zq_coeff_not_multiplicative :
+          ¬ ArithmeticFunction.IsMultiplicative (⟨fun n => (rQ n : ℝ) / 2, by simp [rQ_zero]⟩ : ArithmeticFunction ℝ) := by
+  zeta_isMultiplicative_control at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Schema/ZQ/Mechanism/NoEuler.lean (row Which_Structure E4) :112 ; declared on that line True ; figures masked 0
+      theorem zeta_isMultiplicative_control : ArithmeticFunction.IsMultiplicative ArithmeticFunction.zeta :=
+  cQ_not_nonneg at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Schema/ZQ/Mechanism/CoeffSign.lean (row Which_Structure E5) :291 ; declared on that line True ; figures masked 0
+      theorem cQ_not_nonneg : ¬ (∀ n : ℕ, 0 ≤ cQ n) := by
+  vonMangoldt_nonneg_control at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Schema/ZQ/Mechanism/CoeffSign.lean (row Which_Structure E5) :301 ; declared on that line True ; figures masked 0
+      theorem vonMangoldt_nonneg_control (n : ℕ) : 0 ≤ ArithmeticFunction.vonMangoldt n :=
+  zq_offline_zero at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Schema/ZQ/OffZero/SP4.lean (row Which_Structure E6) :32 ; declared on that line True ; figures masked 0
+      theorem zq_offline_zero : ∃ ρ ∈ zqZeroConfig.carrier, ρ.re ≠ 1 / 2 :=
+  zq_weil_positivity_fails at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Schema/Wide/HalfScaleControl.lean (row Which_Structure E7) :44 ; declared on that line True ; figures masked 0
+      theorem zq_weil_positivity_fails :
+          ¬ ∀ k : ℝ → ℂ, B321.classK k →
+            0 ≤ B321.poleTerm k - primeTermQ (fun n => cQ n) k + archTermQ k := by
+  controlFailureExists at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Window/ArithNeg.lean (row Which_Structure E7) :31 ; declared on that line True ; figures masked 0
+      theorem controlFailureExists : B321.ControlFailureExists :=
+  field23_one_sign_fam at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Schema/Field23/FamSide.lean (row Which_Structure E16) :249 ; declared on that line True ; figures masked 0
+      theorem field23_one_sign_fam : (∀ n : ℕ, 0 ≤ c23 n) ∧ ZQFamily.famC ZQFamily.control 48 < 0 := by
+  partialPositivity_finiteRange at SIDE-lv-conservation v0.18.0, SIDELvConservation/PartialPositivity.lean (row THE_RESIDUE F1) :140 ; declared on that line True ; figures masked 0
+      theorem partialPositivity_finiteRange
+          (T : ℝ) (lam : ℕ → ℝ) (low : Finset NontrivialZero) (tail : ℕ → ℝ)
+          (hV : VerifiedZerosTo T) (hEF : ExplicitFormulaDecomp lam low tail T)
+          (hTail : TailBoundPremise low tail T) :
+          ∀ n : ℕ, 1 ≤ n → n ≤ N₀ T → 0 ≤ lam n := by
+  theoremA at SIDE-lv-conservation v0.18.0, SIDELvConservation/TheoremA.lean (row THE_RESIDUE F6) :1133 ; declared on that line True ; figures masked 0
+      theorem theoremA : TheoremAStatement := by
+  TheoremAStatement at SIDE-lv-conservation v0.18.0, SIDELvConservation/TheoremA.lean (row THE_RESIDUE F6) :160 ; declared on that line True ; figures masked 0
+      def TheoremAStatement : Prop :=
+        ∀ (T : ℝ) (mult : NontrivialZero → ℕ), 14 ≤ T → VerifiedZerosTo T → NoZeroBelow14 →
+          WeightSymmetric mult → WeightConjSymmetric mult → ZeroCountBound mult →
+          ∀ n : ℕ, 1 ≤ n → (n : ℝ) ≤ T ^ 2 →
+            ∀ L : ℝ, Tendsto (liPartial mult n) atTop (𝓝 L) → 0 < L
+  residue_irreducible at SIDE-lv-conservation v0.18.0, SIDELvConservation/ZeroActingPartial.lean (row THE_RESIDUE R1) :111 ; declared on that line True ; figures masked 0
+      theorem residue_irreducible
+          {lam_A lam_Z lam : ℕ → ℝ} {low : Finset NontrivialZero} {tail : ℕ → ℝ} {T : ℝ}
+          (hZero : NontrivialZeroExistsInStrip)
+          (hdecomp : ∀ n, lam n = lam_A n + lam_Z n)
+          (hV : VerifiedZerosTo T) (hEF : ExplicitFormulaDecomp lam low tail T)
+          (hTail : TailBoundPremise low tail T)
+          (inequalityToPositivity : Register4_channelInequality lam_A lam_Z → Register4_positivity lam)
+          (liCriterion : Register4_positivity lam → RiemannHypothesis) :
+          (¬ RealizesXiZeros certifiedInputSpectrum)
+          ∧ PartialChannelInequality lam_A lam_Z (N₀ T)
+          ∧ (∀ ledger : ℕ → ℝ, ZeroActingPairing lam_A lam_Z ledger → RiemannHypothesis) :=
+  exceptional_mass_le_third at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Simplicity.lean (row A_Place_to_Stand P3) :54 ; declared on that line True ; figures masked 0
+      theorem exceptional_mass_le_third (hP : SimpleProportion) :
+          ∀ ε > 0, ∃ T₀ : ℝ, ∀ T ≥ T₀,
+            (Zeta23.Ncount T (2 * T) : ℝ) - (Zeta23.N0simple T (2 * T) : ℝ) ≤ (1 / 3 + ε) * (Zeta23.Ncount T (2 * T) : ℝ) := by
+  SimpleProportion at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Simplicity.lean (row A_Place_to_Stand P3) :40 ; declared on that line True ; figures masked 0
+      structure SimpleProportion : Prop where
+        /-- **THE CITATION (act b628, ruling (R238)(4)).** This field is the statement of `Zeta23.thmB₀_mult`
+        (`Zeta23/FinalMult.lean` :350) in the repository github.com/anthropics/formal-math at the pin v1.0 =
+        3635e74826a4c1fcece7d1cd2b6fa75e43a00510, toolchain leanprover/lean4:v4.33.0-rc2 with Mathlib 51e6992e. Its axiom
+        profile, `[propext, Classical.choice, Quot.sound]`, is read from that repository's `AUDIT.md` :80 at the pin -- the
+        upstream's recorded run, not a build made here -- and banked with `ThmB_statement`'s print from a build of
+        `Zeta23.Statement` in a clone at the pin (relay `data/b628_zeta23_axioms.txt`, sha256
+        0ce2338fef17abcf5acf4ff5bc218a5590a873b7ceaa47304c79571a0f43bb85). The theorem is
+        discharged at its source kernel, not in this one: here the field stays a named premise, and
+        `exceptional_mass_le_third` stays INTERFACES on it. -/
+        two_thirds : ∀ ε > 0, ∃ T₀ : ℝ, ∀ T ≥ T₀, (2 / 3 - ε) * (Zeta23.Ncount T (2 * T) : ℝ) ≤ Zeta23.N0simple T (2 * T)
+  h2_sign_chi_iff_grh_chi at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Chi/CriterionConverse.lean (row BALANCE_AND_POSITIVITY D1) :270 ; declared on that line True ; figures masked 0
+      theorem h2_sign_chi_iff_grh_chi (χ : DirichletCharacter ℂ N) (hχ : χ.IsPrimitive) (h1 : χ ≠ 1) :
+          h2_sign_chi χ ↔ GRH_chi χ :=
+  family_theorem at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Schema/Family.lean (row BALANCE_AND_POSITIVITY D2) :213 ; declared on that line True ; figures masked 0
+      theorem family_theorem : h2_sign_cfg (familyConfig q) ↔ ∀ χ ∈ family q, GRH_chi χ.primitiveCharacter := by
+  liCoeff_one_pos at SIDE-explicit-formula v0.63, SIDEExplicitFormula/KeiperSign.lean (row BALANCE_AND_POSITIVITY L2) :82 ; declared on that line True ; figures masked 0
+      theorem liCoeff_one_pos : 0 < LiWeil.LiCoeff 1 :=
+  liCoeff_two_pos at SIDE-explicit-formula v0.63, SIDEExplicitFormula/KeiperGammaBound.lean (row BALANCE_AND_POSITIVITY L2b) :438 ; declared on that line True ; figures masked 0
+      theorem liCoeff_two_pos : 0 < LiWeil.LiCoeff 2 :=
+  DerivNonzeroNearThetaMin at SIDE-explicit-formula v0.63, SIDEExplicitFormula/DerivativeWall.lean (row SIMPLICITY D4) :401 ; declared on that line True ; figures masked 2
+      def DerivNonzeroNearThetaMin : Prop :=
+        ∀ t : ℝ, |t| ∈ Set.Icc (<figure> : ℝ) <figure> → deriv riemannZeta (linePt t) ≠ 0
+  none_produce at SIDE-kernel v1.12, Bridge/TheBridgeComplete.lean (row THE_INSTRUCTIONS C4) :198 ; declared on that line True ; figures masked 0
+      theorem none_produce :
+          forall c : MechanismClass, ¬(produces_offline c) := by
+
+## (iv): THE PAPERS` OWN TABLES OF THE SEVEN, read from each edition (a cell that is a letter, the name in the next cell), set beside (4)(c)`s names
+  (4)(c)`s names: C1 the real coefficients ; C2 the Euler product ; C3 the functional equation ; C4 the theta function's law ; C5 the spectral reading ; C6 the Cauchy–Riemann equations ; C7 the Hadamard product
+
+## (4)(c): THE CORRESPONDENCE ROWS OF EACH SOURCE AND EDITION SET BESIDE EACH OTHER, BY LABEL: the Claim, the Declaration and the grade`s own word; the cells the keys changed counted by column
+  A_Place_to_Stand_v7_28.md | rows 74 -> 74 | Claim, Declaration, grade`s word: CHANGED at T8 :1915, T8 :1916, T8 :1917, T8 :1918, T8 :1919, T8 :1920, T8 :1921, T8 :1922, I5 :1937, L1 :1944 | cells changed by column: Claim 10, Declaration 10, File and line 10, Grade 8, Status 9
+  BALANCE_AND_POSITIVITY_v1_0_17.md | rows 20 -> 20 | Claim, Declaration, grade`s word: EQUAL | cells changed by column: none
+  Exhaustive_Enumeration_v3_11.md | rows 9 -> 9 | Claim, Declaration, grade`s word: EQUAL | cells changed by column: none
+  INDEX_ARITY_AT_THE_CRITICAL_LINE_v1_15.md | rows 17 -> 17 | Claim, Declaration, grade`s word: EQUAL | cells changed by column: none
+  INVARIANCE_BARRIERS_v2_19.md | rows 25 -> 25 | Claim, Declaration, grade`s word: EQUAL | cells changed by column: none
+  PATHS_TO_THE_CRITICAL_LINE_v1_25.md | rows 43 -> 43 | Claim, Declaration, grade`s word: CHANGED at §2, §3 :235, §2 :240, §2, §6 :242, §2 :244, §2 :245 | cells changed by column: Claim 5, Declaration 5, File and line 5, Status 5
+  SIMPLICITY_OF_RIEMANN_ZEROS_v2_0_16.md | rows 26 -> 26 | Claim, Declaration, grade`s word: EQUAL | cells changed by column: none
+  Silence_of_Foundations_v3_12.md | rows 14 -> 14 | Claim, Declaration, grade`s word: EQUAL | cells changed by column: none
+  Spectral_Inertness_v3_10.md | rows 10 -> 10 | Claim, Declaration, grade`s word: EQUAL | cells changed by column: none
+  THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_17.md | rows 38 -> 38 | Claim, Declaration, grade`s word: EQUAL | cells changed by column: none
+  THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_22.md | rows 118 -> 118 | Claim, Declaration, grade`s word: CHANGED at §1 :399, §1 :400, §1 :401, §1 :402, §1 :403, §2 :405, §2 :406, §2 :407, §2 :409, §2 :410, T2 :412, §2 :414, §3 :416, §3 :417, §3 :418, §3 :419, §3 :420, §3 :421, §3 :422, §3 :423, §3 :424, §3 :425, §3 :426, §3 :427, §3 :428, §3 :429, §3 :430, §3 :431, §3 :432, §3 :433, §3 :434, §3 :435, §3 :436, §3 :437, §3 :438, T3 :440, §4 :442, §4 :443, §4 :444, T4 :445, §4 :447, §4 :448, §4 :449, §4 :450, §4 :451, §4 :452, §4 :453, §4 :454, §5 :456, §5 :457, §5 :458, §5 :459, §5 :460, §5 :461, §5 :462, §5 :463, §5 :464, §5 :465, §5 :466, §5 :467, §5 :468, §5 :469, §5 :470, §5 :471, §5 :472, §5 :473, §5 :474, §5 :475, §5 :476, §5 :477, §5 :478, §5 :479, §5 :480, §5 :481, §6 :483, §6 :484, §6 :485, §6 :486, §6 :487, §6 :488, §6 :489, §6 :490, §6 :491, §6 :492, §6 :493, §6 :494, §6 :495, §6 :496, §6 :497, §6 :498, §6 :499, §6 :500, §6 :501, §6 :502, §6 :503, §6 :504, §6 :505, §6 :506, §6 :507, §6 :508, §6 :509, §6 :510, T6 :511, §6 :513, §6 :514, §6 :515 | cells changed by column: Claim 106, Declaration 106, File and line 106, Grade 27, Kernel and tag 5, Status 90
+  THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_12.md | rows 18 -> 18 | Claim, Declaration, grade`s word: CHANGED at E15 :155 | cells changed by column: Claim 1, Declaration 1, File and line 1, Kernel and tag 1, Status 1
+  THE_INSTRUCTIONS_IN_THE_SPECIFICATION_OF_XI_v5_14.md | rows 15 -> 15 | Claim, Declaration, grade`s word: EQUAL | cells changed by column: none
+  THE_LEVEL_CURVES_OF_THE_REAL_PART_OF_XI_v1_0_12.md | rows 11 -> 11 | Claim, Declaration, grade`s word: EQUAL | cells changed by column: none
+  THE_PAIR_TWO_THREE_AND_THE_SEVEN_QUADRATIC_FIELDS_v1_14.md | rows 14 -> 14 | Claim, Declaration, grade`s word: EQUAL | cells changed by column: Status 1
+  THE_RESIDUE_OF_RH_v2_20.md | rows 32 -> 32 | Claim, Declaration, grade`s word: EQUAL | cells changed by column: none
+  THE_UNCONDITIONAL_SURROUND_v1_17.md | rows 38 -> 39 | Claim, Declaration, grade`s word: CHANGED at X5 (ADDED) :178 | cells changed by column: none
+  Third_Identity_Element_v4_12.md | rows 12 -> 12 | Claim, Declaration, grade`s word: EQUAL | cells changed by column: none
+  WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_18.md | rows 42 -> 43 | Claim, Declaration, grade`s word: CHANGED at C33b (ADDED) :79 | cells changed by column: Status 1
+  Which_Structure_Confines_v3_1_22.md | rows 20 -> 20 | Claim, Declaration, grade`s word: EQUAL | cells changed by column: none
+
+## PS-D1 | A_Place_to_Stand_v7_28.md :1655 | Chapter 28: what the control gives | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), first file, item 5
+  WHAT THE KEY WROTE: At the compiled control the criterion returns the other verdict, a zero off the line proved from its coefficients; and inside the control's field the two arithmetic sides differ in the prime term alone.
+  :1655 BODY: At the compiled control the criterion returns the other verdict, a zero off the line proved from its coefficients; and inside the control's field the two arithmetic sides differ in the prime term alone.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": 1 hit of v3 (v1 0, v2 0), each read by hand
+    HIT (v3): At the compiled control the criterion returns the other verdict, a zero off the line proved from its coefficients; and inside the control's field the two arithmetic sides differ in the prime term alone.
+    THE SEAT`S READ: SAME -- the hit says what a comparison sets apart or what a condition on σ does, and says of no one instruction that it places, confines or decides the zeros by itself; that multiplicativity sets one function of the field apart is the papers` result as (5)(d)(iii) names it
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- the zero off the line and its detection at the control are zq_offline_zero and zq_weil_positivity_fails; the field`s side differing in the prime term alone is field23_minus_control (C37 of the criterion paper); the sentence says no more
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## PS-D2 | A_Place_to_Stand_v7_28.md :2082 | the errata paragraph on the controlled experiment: the comparison inside the field | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), first file, item 5
+  WHAT THE KEY WROTE: and a test function at which the criterion detects it. Inside the control's field the comparison is compiled with the prime term alone changed, and of the field's three functions multiplicativity sets apart the one with a zero off the line (§<figure>). The Euler product is in the specification of ζ
+  :2082 BODY: At the control of discriminant −23 the kernel compiles a zero off the line and a test function at which the criterion detects it.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :2082 BODY: Inside the control's field the comparison is compiled with the prime term alone changed, and of the field's three functions multiplicativity sets apart the one with a zero off the line (§<figure>).
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :2082 BODY: The Euler product is in the specification of ζ and not in the control's; the compiled condition of the class C₂ is a condition on a real σ in which the product does not enter.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+    (iv) letter C2 after "l's; the compiled condition of the class": CHECK -- the letter not after its name
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": 1 hit of v3 (v1 0, v2 0), each read by hand
+    HIT (v3): Inside the control's field the comparison is compiled with the prime term alone changed, and of the field's three functions multiplicativity sets apart the one with a zero off the line (§<figure>).
+    THE SEAT`S READ: SAME -- the hit says what a comparison sets apart or what a condition on σ does, and says of no one instruction that it places, confines or decides the zeros by itself; that multiplicativity sets one function of the field apart is the papers` result as (5)(d)(iii) names it
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (iv) THE HITS NOT READ BY THE NEEDLE, READ BY HAND: :2082 C2 the letter not after its name
+    THE SEAT`S READ: SAME -- C₂ is the Euler product, named in the clause before it in the same sentence, the letter the monograph`s list and block [G6] give it; "class" is the kernel`s word for an instruction, said in the monograph`s Glossary
+  (i) SAME -- the zero and the detection at the control (E6, E7 of Which Structure); the prime term alone at the field is field23_minus_control, the multiplicativity at the pair 2, 3 where the control`s is not is psiA_mul_where_control_not (C38); the compiled condition of C₂ is a condition on a real σ (none_produce, row C4 of The Instructions)
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) SAME ; (v) NOT APPLICABLE
+
+## PS-D3 | A_Place_to_Stand_v7_28.md :92 | The Account in Brief: the interfaces by the theorem of Chapter 13 | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), first file, item 18
+  WHAT THE KEY WROTE: zero from the interfaces (a theorem: the product formula carries nothing in s, from Tate's construction of 1950, Chapter 13)
+  :92 ENTRY: **(5)** The specification is read as seven instructions, with formation (2, 3, 2, 0) = 7: two from ℤ's algebraic structures, three at the transformation stage, one from each of the two kinds of place that Ostrowski's classification of the places of ℚ (1916) closes and one from the transformation law of θ, two from the local–global bipartition of entire function theory (three classical theorems and an argument), zero from the interfaces (a theorem: the product formula carries nothing in s, from Tate's construction of 1950, Chapter 13).
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) NOT APPLICABLE -- the needle of (i) finds no row, no label in brackets, no Lean name, no tag and none of the words compiled, derived, Lean, kernel, formalized, proved in: names nothing compiled [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) NOT APPLICABLE ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## PS-D4 | A_Place_to_Stand_v7_28.md :101 | the same in the table | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), first file, item 18
+  WHAT THE KEY WROTE: | n₄ = 0 interfaces | Conservation of Spectra | a theorem: the product formula carries nothing in s, from Tate's adelic construction (1950), Chapter 13;
+  :101 ROW n₄ = 0 interfaces, the cells the key wrote: 0, 1, 2
+    CELL 0: n₄ = 0 interfaces
+    (ii) NOT APPLICABLE -- names none of the names
+    CELL 1: Conservation of Spectra
+    (ii) NOT APPLICABLE -- names none of the names
+    CELL 2: a theorem: the product formula carries nothing in s, from Tate's adelic construction (1950), Chapter 13; in Lean the product formula is compiled for every nonzero rational number (`product_formula_rat`)
+    (ii) NOT APPLICABLE -- names none of the names
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- product_formula_rat at SIDE-kernel v1.12, Kernel/ProductFormula_Clean.lean :132, (q : Rat) (hq : q ≠ 0): the product formula for every nonzero rational, as the cell says; that it carries nothing in s is said as Tate`s theorem, classical, and not as compiled
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## PS-D5 | A_Place_to_Stand_v7_28.md :1186 | the two thirds, as §<figure> has it | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), first file, item 19
+  WHAT THE KEY WROTE: at least two thirds of the zeros are proved simple and on the critical line (§<figure>, with its sources; more than two fifths by Conrey 1989), the lowest
+  :1186 BODY: The simplicity of zeros is a much-studied conjecture adjacent to the Hypothesis: at least two thirds of the zeros are proved simple and on the critical line (§<figure>, with its sources; more than two fifths by Conrey 1989), the lowest <figure> × 10¹³ are verified on the line by computation (Platt and Trudgian 2021), each located by a change of sign and so simple, simplicity is predicted by GUE random matrix statistics, and over function fields it is generic in families (Katz–Sarnak 1999).
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) NOT APPLICABLE -- the needle of (i) finds no row, no label in brackets, no Lean name, no tag and none of the words compiled, derived, Lean, kernel, formalized, proved in: names nothing compiled [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) NOT APPLICABLE ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## PS-D6 | A_Place_to_Stand_v7_28.md :1370 | the table of §<figure>: the proportion | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), first file, item 19
+  WHAT THE KEY WROTE: at least two thirds simple and on the line (two fifths by mollifiers, Conrey 1989; two thirds by a rank and trace inequality, §<figure>): a **proportion**
+  :1370 ROW Analytic number theory, the cell the key wrote: 3
+    CELL 3: at least two thirds simple and on the line (two fifths by mollifiers, Conrey 1989; two thirds by a rank and trace inequality, §<figure>): a **proportion**
+    (ii) NOT APPLICABLE -- names none of the names
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) NOT APPLICABLE -- names nothing compiled: the two thirds and the two fifths are cited from their sources, and the cell names no row and no declaration
+  READINGS: (i) NOT APPLICABLE ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## PS-D7 | A_Place_to_Stand_v7_28.md :1586 | Chapter 27: the same | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), first file, item 19
+  WHAT THE KEY WROTE: the two thirds of §<figure>, the GUE prediction
+  :1586 BODY: The community's independent progress converges on the same point (Chapter 24): the two thirds of §<figure>, the GUE prediction of 100% simplicity, the computed verification of the lowest <figure> × 10¹³ zeros, the generic simplicity of the function-field analogues — evidence from traditions that share no tools with this work.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) NOT APPLICABLE -- the needle of (i) finds no row, no label in brackets, no Lean name, no tag and none of the words compiled, derived, Lean, kernel, formalized, proved in: names nothing compiled [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) NOT APPLICABLE ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## PS-D8 | A_Place_to_Stand_v7_28.md :336 | Part II's opening: the located statement in the Glossary's words | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), first file, item 26
+  WHAT THE KEY WROTE: the located statement: Weil's inequality on the test class, compiled as equivalent to the Hypothesis.
+  :336 BODY: Applied to ξ in Part III, it carries the question to one statement, the located statement: Weil's inequality on the test class, compiled as equivalent to the Hypothesis.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- the located statement as the monograph`s Glossary words it: Weil positivity on classK, compiled as equivalent to the Hypothesis (C8 of the criterion paper, both directions); nothing said of where the Hypothesis stands
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## PS-D9 | A_Place_to_Stand_v7_28.md :1378 | §<figure>: the kernel's statement with its height and its count | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), the item of act b843 at this paper
+  WHAT THE KEY WROTE: under it the kernel derives (P3) that for each ε > 0 and every sufficiently large T, the zeros with ordinate in [T, 2T] that are not simple and on the line are at most (1/3 + ε) of the zeros there.
+  :1378 BODY: In the programme's kernel the two thirds enters as a named premise; under it the kernel derives (P3) that for each ε > 0 and every sufficiently large T, the zeros with ordinate in [T, 2T] that are not simple and on the line are at most (1/3 + ε) of the zeros there.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+    (v) P3: SAME -- its place after a word; the labels the key wrote or moved, each a row: P3
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  ITS ROW P3 (the edition`s table :1975) -- Claim: At most a third of the zeros, with multiplicity, fall outside the simple zeros on the line
+    Declaration: `SIDEExplicitFormula.Simplicity.exceptional_mass_le_third` (the premise: `Simplicity.SimpleProportion`, :40)
+    Grade: INTERFACES on the premise named, the two-thirds theorem
+    Status: follows from the premise, which is carried from its source and discharged there, not in this kernel; the source's proof was built at this laboratory from its source (relay `data/b838_zeta23_build.txt`). The record names the source's theorem as `thmB₀_mult` (relay `data/b596_lemmas.txt` :140 to :146); its axioms are in the print of the build at v0.61
+  (v) THE LABELS THE KEY WROTE OR MOVED, EACH ROW`S CLAIM READ BESIDE THE SENTENCE BY HAND: P3
+    THE SEAT`S READ: SAME -- P3`s claim is the exceptional mass on a dyadic window, which the sentence says with its quantifiers
+  (i) SAME -- row P3, exceptional_mass_le_third: for every ε > 0 there is T₀ with, for every T ≥ T₀, Ncount − N0simple ≤ (1/3 + ε) Ncount on the window [T, 2T], under SimpleProportion; the sentence gives the quantifiers, the window and the premise and no more
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) SAME
+
+## PS-D10 | A_Place_to_Stand_v7_28.md :836 | §<figure>: parsing invariance stated as a theorem | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), first file, item 11
+  WHAT THE KEY WROTE: because it rests on the structural content of each class, not on the boundaries between classes. Stated as a theorem: a class's condition is the conjunction of its members' conditions, so if every structural consequence on a list holds at σ = 1/2 alone or selects no value, the same is true of every class in every grouping of the list (*The Instructions in the Specification of ξ(s), Stage by Stage*, the theorem on parsing invariance).
+  :836 BODY: The exclusion is robust under re-parsing because it rests on the structural content of each class, not on the boundaries between classes.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :836 BODY: Stated as a theorem: a class's condition is the conjunction of its members' conditions, so if every structural consequence on a list holds at σ = 1/2 alone or selects no value, the same is true of every class in every grouping of the list (*The Instructions in the Specification of ξ(s), Stage by Stage*, the theorem on parsing invariance).
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+    (iv) "instruction" with "class": CHECK -- neither the sentence nor the paper above says how class and instruction stand
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": 1 hit of v3 (v1 0, v2 0), each read by hand
+    HIT (v3): Stated as a theorem: a class's condition is the conjunction of its members' conditions, so if every structural consequence on a list holds at σ = 1/2 alone or selects no value, the same is true of every class in every grouping of the list (*The Instructions in the Specification of ξ(s), Stage by Stage*, the theorem on parsing invariance).
+    THE SEAT`S READ: SAME -- the hit is the theorem on parsing: a class`s condition on σ, not an instruction placing a zero
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (iv) THE HITS NOT READ BY THE NEEDLE, READ BY HAND: :836 class neither the sentence nor the paper above says how class and instruction stand
+    THE SEAT`S READ: SAME -- "Instructions" stands only inside a companion`s title; the class`s condition is the conjunction of its members`, as the theorem defines it
+  (i) NOT APPLICABLE -- the needle of (i) finds no row, no label in brackets, no Lean name, no tag and none of the words compiled, derived, Lean, kernel, formalized, proved in: names nothing compiled [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) NOT APPLICABLE ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) SAME ; (v) NOT APPLICABLE
+
+## PS-D11 | A_Place_to_Stand_v7_28.md :2060 | the Placement: the sentence on the kernels names its paper | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), first file, item 37
+  WHAT THE KEY WROTE: This paper's Lean is in the eight kerne
+  :2060 BODY: This paper's Lean is in the eight kernels of the table of pins, each at the tag given there.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- the table of pins (:2034 to :2041) holds eight kernels, SIDE-explicit-formula, SIDE-kernel, SIDE-lv-conservation, SIDE-li-map, SIDE-trivium, SIDE-bijection, SIDE-cosmo and SIDE-meta, the eight the Correspondence cites (facts844.py)
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## PS-D12 | A_Place_to_Stand_v7_28.md :478 | §<figure>: Independence, said by what holds | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), second file, item B.4
+  WHAT THE KEY WROTE: Independence is stated on the page; Lean holds four of its consequences, named above, and the separating example at −23.
+  :478 BODY: Independence is stated on the page; Lean holds four of its consequences, named above, and the separating example at −23.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- the paragraph above (:478) names four consequences compiled, silence_universal, productLemma_holds, family_theorem and the pair T3prime_shared_witness / T3doubleprime_general_commutation_fails, and the separating example compiled at the control at −23; Independence itself is on the page
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## PS-D13 | A_Place_to_Stand_v7_28.md :1584 | Chapter 27: what the simplicity route gives | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), second file, item B.5
+  WHAT THE KEY WROTE: The simplicity route is therefore a **second strategy carried under its own named statement**: along a family with the line's two symmetries, zeros near a simple zero on the line stay on it, and the question of a double zero comes to one statement, the simplicity statement. That statement is
+  :1584 BODY: The simplicity route is therefore a **second strategy carried under its own named statement**: along a family with the line's two symmetries, zeros near a simple zero on the line stay on it, and the question of a double zero comes to one statement, the simplicity statement.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :1584 BODY: That statement is the derivative-level counterpart of Part III's located statement, a distinct statement with its own 𝔽_q anchor and ℚ-obstruction (§<figure>; *Paths to the Critical Line*, §8).
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) NOT APPLICABLE -- the needle of (i) finds no row, no label in brackets, no Lean name, no tag and none of the words compiled, derived, Lean, kernel, formalized, proved in: names nothing compiled [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) NOT APPLICABLE ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## PS-D14 | A_Place_to_Stand_v7_28.md :322 | Chapter 7: the paragraph ends on what holds | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), second file, item B.6
+  WHAT THE KEY WROTE: since the sizes differ.
+  :322 BODY: No assignment of fields to classes carries one of these groupings to another, since the sizes differ.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) NOT APPLICABLE -- the needle of (i) finds no row, no label in brackets, no Lean name, no tag and none of the words compiled, derived, Lean, kernel, formalized, proved in: names nothing compiled [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) NOT APPLICABLE ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## BP-D1 | BALANCE_AND_POSITIVITY_v1_0_17.md :110 | the compiled cases | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), first file, item 20
+  WHAT THE KEY WROTE: and the cases n = 1 and n = 2 are compiled (L2, L2b).
+  :110 BODY: The decomposition and its asymptotics are in the literature; they are reproduced here, and the cases n = 1 and n = 2 are compiled (L2, L2b).
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+    (v) L2, L2b: SAME -- its place after a word; the labels the key wrote or moved, each a row: L2, L2b
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  ITS ROW L2 (the edition`s table :127) -- Claim: λ₁ > 0
+    Declaration: `SIDEExplicitFormula.KeiperSign.liCoeff_one_pos`
+    Grade: DERIVES
+    Status: derived
+  ITS ROW L2b (the edition`s table :128) -- Claim: λ₂ > 0
+    Declaration: `SIDEExplicitFormula.KeiperTwo.liCoeff_two_pos`
+    Grade: DERIVES
+    Status: derived
+  (v) THE LABELS THE KEY WROTE OR MOVED, EACH ROW`S CLAIM READ BESIDE THE SENTENCE BY HAND: L2, L2b
+    THE SEAT`S READ: SAME -- L2 and L2b claim λ₁ > 0 and λ₂ > 0, the two compiled cases the sentence names
+  (i) SAME -- L2 liCoeff_one_pos and L2b liCoeff_two_pos: λ₁ > 0 and λ₂ > 0, each from a closed form; the second compiled case named as the row has it
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) SAME
+
+## BP-D2 | BALANCE_AND_POSITIVITY_v1_0_17.md :163 | the section for readers of the earlier paper: each label at its own statement | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), the item of act b843 at this paper
+  WHAT THE KEY WROTE: what is compiled is the equivalence of the inequality with the Generalized Hypothesis, at each primitive character other than the trivial one (D1) and over the characters of a modulus (D2)
+  :163 BODY: Those statements are conditions on a real number σ that no character enters (T1), and what is compiled is the equivalence of the inequality with the Generalized Hypothesis, at each primitive character other than the trivial one (D1) and over the characters of a modulus (D2).
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+    (v) T1: SAME -- its place after a word; no label of it written or moved by the key
+    (v) D1: SAME -- its place after a word; the labels the key wrote or moved, each a row: D1
+    (v) D2: SAME -- its place after a word; the labels the key wrote or moved, each a row: D2
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  ITS ROW D1 (the edition`s table :136) -- Claim: The criterion at a primitive character χ ≠ 1
+    Declaration: `SIDEExplicitFormula.GRHWeil.h2_sign_chi_iff_grh_chi`
+    Grade: DERIVES
+    Status: equivalent to the Generalized Hypothesis at χ
+  ITS ROW D2 (the edition`s table :137) -- Claim: The same over the characters of a modulus
+    Declaration: `SIDEExplicitFormula.Schema.Family.family_theorem`
+    Grade: DERIVES
+    Status: derived; its axioms are in the print of the build at v0.61
+  ITS ROW T1 (the edition`s table :139) -- Claim: Seven conditions on σ fail away from 1/2, with two characters as unused parameters
+    Declaration: `SIDEGRHTransfer.grh_structural_exhaustiveness_proved`
+    Grade: NOT THE CLAIM of a transfer to L(s, χ)
+    Status: derived as a statement about σ; says nothing of L(s, χ)
+  (v) THE LABELS THE KEY WROTE OR MOVED, EACH ROW`S CLAIM READ BESIDE THE SENTENCE BY HAND: D1, D2
+    THE SEAT`S READ: SAME -- D1 claims the equivalence at a primitive χ ≠ 1, D2 the same over the characters of a modulus, each at its own clause
+  (i) SAME -- D1 h2_sign_chi_iff_grh_chi at a primitive character χ ≠ 1, D2 family_theorem over the characters of a modulus; each label stands at its own statement, the mend of b843`s item
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) SAME
+
+## BP-D3 | BALANCE_AND_POSITIVITY_v1_0_17.md :159 | the Placement: the sentence on the kernels names its paper | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), first file, item 37
+  WHAT THE KEY WROTE: This paper's Lean is in SIDE-explicit-f
+  :159 BODY: This paper's Lean is in SIDE-explicit-formula, SIDE-lv-conservation, SIDE-kernel, SIDE-grh-transfer and SIDE-li-map, at the tags the Correspondence gives.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- the kernels the sentence names are the kernels the paper`s Correspondence cites, each one (relay data/b844_repin_rows.json, read by scratch facts844.py), at the tags the Correspondence gives; the sentence names its own paper
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## BP-D4 | BALANCE_AND_POSITIVITY_v1_0_17.md :96 | what the figures are | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), second file, item B.7
+  WHAT THE KEY WROTE: The figures are a check of the instrument at the seven characters.
+  :96 BODY: The figures are a check of the instrument at the seven characters.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) NOT APPLICABLE -- the needle of (i) finds no row, no label in brackets, no Lean name, no tag and none of the words compiled, derived, Lean, kernel, formalized, proved in: names nothing compiled [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) NOT APPLICABLE ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## BP-D5 | BALANCE_AND_POSITIVITY_v1_0_17.md :108 | what carries the Hypothesis | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), second file, item B.8
+  WHAT THE KEY WROTE: What carries the Hypothesis is the inequality (§5).
+  :108 BODY: What carries the Hypothesis is the inequality (§5).
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) NOT APPLICABLE -- the needle of (i) finds no row, no label in brackets, no Lean name, no tag and none of the words compiled, derived, Lean, kernel, formalized, proved in: names nothing compiled [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) NOT APPLICABLE ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## EE-D1 | Exhaustive_Enumeration_v3_11.md :150 | the Placement: the four parts as the paper's own row has them | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), first file, item 25
+  WHAT THE KEY WROTE: a list, a check of each member, a theorem that the list is complete, and the statement that the property arises through the listed members alone.
+  :150 BODY: This paper states the method: a list, a check of each member, a theorem that the list is complete, and the statement that the property arises through the listed members alone.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": 1 hit of v3 (v1 0, v2 0), each read by hand
+    HIT (v3): a list, a check of each member, a theorem that the list is complete, and the statement that the property arises through the listed members alone.
+    THE SEAT`S READ: SAME -- the hit names the method`s four parts and no zero
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) NOT APPLICABLE -- the needle of (i) finds no row, no label in brackets, no Lean name, no tag and none of the words compiled, derived, Lean, kernel, formalized, proved in: names nothing compiled [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) NOT APPLICABLE ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## EE-D2 | Exhaustive_Enumeration_v3_11.md :150 | the Placement: the sentence on the kernels names its paper | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), first file, item 37
+  WHAT THE KEY WROTE: This paper's Lean is in SIDE-kernel and
+  :150 BODY: This paper's Lean is in SIDE-kernel and SIDE-explicit-formula, at the tags the Correspondence gives.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- the kernels the sentence names are the kernels the paper`s Correspondence cites, each one (relay data/b844_repin_rows.json, read by scratch facts844.py), at the tags the Correspondence gives; the sentence names its own paper
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## IA-D1 | INDEX_ARITY_AT_THE_CRITICAL_LINE_v1_15.md :125 | the Placement: the sentence on the kernels names its paper | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), first file, item 37
+  WHAT THE KEY WROTE: This paper's Lean is in SIDE-explicit-f
+  :125 BODY: This paper's Lean is in SIDE-explicit-formula, SIDE-lv-conservation and SIDE-kernel, at the tags the Correspondence gives.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- the kernels the sentence names are the kernels the paper`s Correspondence cites, each one (relay data/b844_repin_rows.json, read by scratch facts844.py), at the tags the Correspondence gives; the sentence names its own paper
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## IB-D1 | INVARIANCE_BARRIERS_v2_19.md :121 | the theorem's reach, said exactly | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), first file, item 4
+  WHAT THE KEY WROTE: **Its reach, said exactly.** The theorem bars every argument whose inputs are properties that ζ and Z share, however many are listed. A proof therefore uses a property Z lacks. Which one is the subject of §5: at the field of Z, where the three functions have one gamma factor and one conductor, it is multiplicativity. That multiplicativity gives the inequality at ζ is the located statement, whose standing is said in the criterion paper.
+  :121 ENTRY: **Its reach, said exactly.** The theorem bars every argument whose inputs are properties that ζ and Z share, however many are listed.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :121 BODY: A proof therefore uses a property Z lacks.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :121 BODY: Which one is the subject of §5: at the field of Z, where the three functions have one gamma factor and one conductor, it is multiplicativity.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :121 BODY: That multiplicativity gives the inequality at ζ is the located statement, whose standing is said in the criterion paper.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) NOT APPLICABLE -- the needle of (i) finds no row, no label in brackets, no Lean name, no tag and none of the words compiled, derived, Lean, kernel, formalized, proved in: names nothing compiled [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) NOT APPLICABLE ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## IB-D2 | INVARIANCE_BARRIERS_v2_19.md :190 | the Placement: the sentence on the kernels names its paper | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), first file, item 37
+  WHAT THE KEY WROTE: This paper's Lean is in SIDE-kernel and
+  :190 BODY: This paper's Lean is in SIDE-kernel and SIDE-explicit-formula, at the tags the Correspondence gives.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- the kernels the sentence names are the kernels the paper`s Correspondence cites, each one (relay data/b844_repin_rows.json, read by scratch facts844.py), at the tags the Correspondence gives; the sentence names its own paper
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## PA-D1 | PATHS_TO_THE_CRITICAL_LINE_v1_25.md :161 | three facts, each compiled | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), first file, item 14
+  WHAT THE KEY WROTE: Three facts stand side by side, each compiled on its named premises: the spectrum of the squares does not realize the zeros (T4); λ_n > 0 for n ≤ T² when the zeros to height T are on the line (P7); and a zero-acting pairing would give the Hypothesis (T4).
+  :161 BODY: Three facts stand side by side, each compiled on its named premises: the spectrum of the squares does not realize the zeros (T4); λ_n > 0 for n ≤ T² when the zeros to height T are on the line (P7); and a zero-acting pairing would give the Hypothesis (T4).
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+    (v) T4: SAME -- its place after a word; the labels the key wrote or moved, each a row: T4
+    (v) P7: CHECK -- a label the key wrote or moved that is no row label of the paper: P7
+    (v) T4: SAME -- its place after a word; the labels the key wrote or moved, each a row: T4
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  ITS ROW T4 (the edition`s table :269) -- Claim: the spectrum of the squares, the inequality on a range and the Hypothesis from a zero-acting pairing, in one statement
+    Declaration: `residue_irreducible`
+    Grade: INTERFACES on its seven premises; its middle conclusion ENCODES-CONCLUSION through the finite-range statement
+    Status: the first and third conclusions hold on their premises; the middle is assumed; that neither part alone gives the Hypothesis is a written reading, its smallest case compiled (*The Residue of the Riemann Hypothesis*, rows R2 and R3)
+  (v) THE HITS OF THE NEEDLE, READ BY HAND: :161 P7 a label the key wrote or moved that is no row label of the paper: P7
+    THE SEAT`S READ: SAME -- P7 and T4 are rows of the paper`s own tables (P7 at :126 in its table of results, T4 in the Correspondence), each after a word; the tool reads the Correspondence alone
+  (v) THE LABELS THE KEY WROTE OR MOVED, EACH ROW`S CLAIM READ BESIDE THE SENTENCE BY HAND: P7, T4
+    THE SEAT`S READ: SAME -- T4`s and P7`s claims are the facts the sentence says at their places
+  (i) SAME -- T4 residue_irreducible: the spectrum of the squares does not realize the zeros and a zero-acting pairing gives the Hypothesis, each on its premises; P7 theoremA (TheoremAStatement, T ≥ 14, n ≤ T²) on its premises; the sentence says each is compiled on its named premises
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) SAME
+
+## PA-D2 | PATHS_TO_THE_CRITICAL_LINE_v1_25.md :139 | what a numerical check of the coefficients reads | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), first file, item 15
+  WHAT THE KEY WROTE: By the theorem of positivity on a range (P7), λ_n is positive for every n ≤ T² once the zeros to height T ≥ 14 are on the line; so a numerical check of λ_n reads nothing above height √n, and Voros's remark (P5) puts the threshold near √(n/2).
+  :139 ENTRY: **The decisive range is beyond measurement.** By the theorem of positivity on a range (P7), λ_n is positive for every n ≤ T² once the zeros to height T ≥ 14 are on the line; so a numerical check of λ_n reads nothing above height √n, and Voros's remark (P5) puts the threshold near √(n/2).
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+    (v) P7: CHECK -- a label the key wrote or moved that is no row label of the paper: P7
+    (v) P5: CHECK -- a label the key wrote or moved that is no row label of the paper: P5
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (v) THE HITS OF THE NEEDLE, READ BY HAND: :139 P7 a label the key wrote or moved that is no row label of the paper: P7 ; :139 P5 a label the key wrote or moved that is no row label of the paper: P5
+    THE SEAT`S READ: SAME -- P7 and P5 are rows of the paper`s table of results (:124, :126), each after a word, whose claims match the sentence
+  (v) THE LABELS THE KEY WROTE OR MOVED, EACH ROW`S CLAIM READ BESIDE THE SENTENCE BY HAND: P5, P7
+    THE SEAT`S READ: SAME -- P7`s claim is λ_n > 0 for n ≤ T², T ≥ 14, on the zeros to height T; P5`s is the classical reading
+  (i) SAME -- P7 TheoremA.theoremA: for T ≥ 14 and 1 ≤ n ≤ T², λ_n > 0 when the zeros to height T are on the line, on the premises the row names; the theorem named in words with its condition T ≥ 14; P5 the classical reading (Voros), not given as compiled
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) SAME
+
+## SZ-D1 | SIMPLICITY_OF_RIEMANN_ZEROS_v2_0_16.md :33 | Spira's theorem as a theorem | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), first file, item 22
+  WHAT THE KEY WROTE: By Spira's theorem on the line:
+  :33 ENTRY: **Theorem 2.** By Spira's theorem on the line: every zero of ζ on the line is simple exactly when ζ′ has no zero on the line.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) NOT APPLICABLE -- the needle of (i) finds no row, no label in brackets, no Lean name, no tag and none of the words compiled, derived, Lean, kernel, formalized, proved in: names nothing compiled [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) NOT APPLICABLE ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## SZ-D2 | SIMPLICITY_OF_RIEMANN_ZEROS_v2_0_16.md :149 | the Placement: the sentence on the kernels names its paper | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), first file, item 37
+  WHAT THE KEY WROTE: This paper's Lean is in SIDE-explicit-f
+  :149 BODY: This paper's Lean is in SIDE-explicit-formula, SIDE-kernel, SIDE-lv-conservation and SIDE-simplicity, at the tags the Correspondence gives.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- the kernels the sentence names are the kernels the paper`s Correspondence cites, each one (relay data/b844_repin_rows.json, read by scratch facts844.py), at the tags the Correspondence gives; the sentence names its own paper
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## SZ-D3 | SIMPLICITY_OF_RIEMANN_ZEROS_v2_0_16.md :31 | the stretch that remains: Spira's theorem | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), second file, item B.1
+  WHAT THE KEY WROTE: On the stretch that remains, heights <figure> to <figure>, the statement is Spira's theorem (1969), cited; the kernel takes it there as a named premise (D4).
+  :31 BODY: On the stretch that remains, heights <figure> to <figure>, the statement is Spira's theorem (1969), cited; the kernel takes it there as a named premise (D4).
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+    (v) D4: SAME -- its place after a word; the labels the key wrote or moved, each a row: D4
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  ITS ROW D4 (the edition`s table :113) -- Claim: The named premise: ζ′ has no zero on the line at heights <figure> to <figure>
+    Declaration: `SIDEExplicitFormula.DerivativeWall.DerivNonzeroNearThetaMin`
+    Grade: definition
+    Status: a hypothesis by design, for a certified enclosure
+  (v) THE LABELS THE KEY WROTE OR MOVED, EACH ROW`S CLAIM READ BESIDE THE SENTENCE BY HAND: D4
+    THE SEAT`S READ: SAME -- D4`s claim is the named premise that ζ′ has no zero on the line on the stretch, which the sentence names
+  (i) SAME -- D4 DerivNonzeroNearThetaMin, a definition taken as a named premise, a hypothesis by design; the sentence says Spira`s theorem is cited and the kernel takes it as a named premise, and no more
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) SAME
+
+## SF-D1 | Silence_of_Foundations_v3_12.md :184 | the Placement: the principle with its second condition | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), first file, item 24
+  WHAT THE KEY WROTE: an interface that a system cannot exist without, and that acts identically on every configuration, carries no information about the system's behaviour.
+  :184 BODY: This paper surveys one principle across coupled systems: an interface that a system cannot exist without, and that acts identically on every configuration, carries no information about the system's behaviour.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) NOT APPLICABLE -- the needle of (i) finds no row, no label in brackets, no Lean name, no tag and none of the words compiled, derived, Lean, kernel, formalized, proved in: names nothing compiled [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) NOT APPLICABLE ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## SF-D2 | Silence_of_Foundations_v3_12.md :184 | the Placement: the sentence on the kernels names its paper | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), first file, item 37
+  WHAT THE KEY WROTE: This paper's Lean is in SIDE-kernel and
+  :184 BODY: This paper's Lean is in SIDE-kernel and SIDE-explicit-formula, at the tags the Correspondence gives.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- the kernels the sentence names are the kernels the paper`s Correspondence cites, each one (relay data/b844_repin_rows.json, read by scratch facts844.py), at the tags the Correspondence gives; the sentence names its own paper
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## SI-D1 | Spectral_Inertness_v3_10.md :154 | the Placement: the sentence on the kernels names its paper | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), first file, item 37
+  WHAT THE KEY WROTE: This paper's Lean is in SIDE-kernel and
+  :154 BODY: This paper's Lean is in SIDE-kernel and SIDE-explicit-formula, at the tags the Correspondence gives.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- the kernels the sentence names are the kernels the paper`s Correspondence cites, each one (relay data/b844_repin_rows.json, read by scratch facts844.py), at the tags the Correspondence gives; the sentence names its own paper
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## AL-D1 | THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_17.md :66 | what the premises would leave unsaid | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), first file, item 7
+  WHAT THE KEY WROTE: so the premises would give the account its conclusion and would not say which instruction the confinement comes from, or whether any one could be removed.
+  :66 BODY: Passing through an equivalence adds nothing to the Hypothesis, so the premises would give the account its conclusion and would not say which instruction the confinement comes from, or whether any one could be removed.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) NOT APPLICABLE -- the needle of (i) finds no row, no label in brackets, no Lean name, no tag and none of the words compiled, derived, Lean, kernel, formalized, proved in: names nothing compiled [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) NOT APPLICABLE ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## AL-D2 | THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_17.md :46 | what the comparison gives, exactly | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), first file, item 6
+  WHAT THE KEY WROTE: What the comparison gives is exact at one field. The three functions have one gamma factor and one conductor, and the criterion is compiled at each: for ζ_K and for L(s, ψ), through the classical identifications, the place of the zeros is carried by the inequality compiled for each, as it is for ζ by Weil's. Of the three, multiplicativity sets apart the one with a zero off the line, and the sign of the coefficients does not (Section 5).
+  :46 BODY: What the comparison gives is exact at one field.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :46 BODY: The three functions have one gamma factor and one conductor, and the criterion is compiled at each: for ζ_K and for L(s, ψ), through the classical identifications, the place of the zeros is carried by the inequality compiled for each, as it is for ζ by Weil's. Of the three, multiplicativity sets apart the one with a zero off the line, and the sign of the coefficients does not (Section 5).
+    (ii) SAME -- names L(s, ψ), ζ_K ; "classical" or a source in the same sentence True
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- at the field the arithmetic sides share the control`s archimedean term (C37, C40) and differ in the prime term alone (field23_minus_control); the criterion is compiled at the field`s configuration (C36), at Λ_ψ (C41) and across the family (C35); multiplicativity at the pair 2, 3 where the control`s sequence is not (psiA_mul_where_control_not); the identifications with ζ_K and L(s, ψ) said classical in the sentence
+  READINGS: (i) SAME ; (ii) SAME ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## AL-D3 | THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_17.md :24 | contribution (B): where the route parts from the control | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), first file, item 8
+  WHAT THE KEY WROTE: - **(B)** The control marks where the Alpöge archive's route parts from it, and at which input: the bound built on the sign of the coefficients (Sections 3 to 6).
+  :24 ENTRY: - **(B)** The control marks where the Alpöge archive's route parts from it, and at which input: the bound built on the sign of the coefficients (Sections 3 to 6).
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) NOT APPLICABLE -- the needle of (i) finds no row, no label in brackets, no Lean name, no tag and none of the words compiled, derived, Lean, kernel, formalized, proved in: names nothing compiled [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) NOT APPLICABLE ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## AL-D4 | THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_17.md :258 | the summary's second point, the same | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), first file, item 8
+  WHAT THE KEY WROTE: 2. The criterion's control marks where the Alpöge archive's route parts from it, and at which input.
+  :258 BODY: 2.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :258 BODY: The criterion's control marks where the Alpöge archive's route parts from it, and at which input.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) NOT APPLICABLE -- the needle of (i) finds no row, no label in brackets, no Lean name, no tag and none of the words compiled, derived, Lean, kernel, formalized, proved in: names nothing compiled [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) NOT APPLICABLE ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## CT-D1 | THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_22.md :197 | §4: the two other figures stand in their row | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), second file, part A, 1
+  WHAT THE KEY WROTE: no coefficient of smaller index is negative in that computation.
+  :197 BODY: Computation names one: the coefficient of index 5938 is negative, its sign certified, when the coefficients are computed from the arithmetic side, and no coefficient of smaller index is negative in that computation.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) NOT APPLICABLE -- the needle of (i) finds no row, no label in brackets, no Lean name, no tag and none of the words compiled, derived, Lean, kernel, formalized, proved in: names nothing compiled [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) NOT APPLICABLE ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## CT-D2 | THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_22.md :199 | §4: the theorem at any enclosed zero | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), second file, part A, 2
+  WHAT THE KEY WROTE: The same theorem applies to any zero of Z off the line that is enclosed as this one is.
+  :199 BODY: The same theorem applies to any zero of Z off the line that is enclosed as this one is.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) NOT APPLICABLE -- the needle of (i) finds no row, no label in brackets, no Lean name, no tag and none of the words compiled, derived, Lean, kernel, formalized, proved in: names nothing compiled [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) NOT APPLICABLE ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## CT-D3 | THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_22.md :239 | §5: one word | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), second file, part A, 3
+  WHAT THE KEY WROTE: Those are confirmations of a theorem.
+  :239 BODY: Those are confirmations of a theorem.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) NOT APPLICABLE -- the needle of (i) finds no row, no label in brackets, no Lean name, no tag and none of the words compiled, derived, Lean, kernel, formalized, proved in: names nothing compiled [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) NOT APPLICABLE ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## CT-D4 | THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_22.md :544 | the row of Theorem 5: the body's count | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), second file, part A, 3
+  WHAT THE KEY WROTE: confirmed at the sixteen fields, at fourteen of them before any coefficient had been computed
+  :544 ROW 5, A, the cell the key wrote: 2
+    CELL 2: a theorem by the written proof of Appendix A, its parts in relay data/b718_derivation.txt, data/b721_derivation.txt and data/b753_registrations.txt :18–:23, the table of Step 5 reproduced by two routes at data/b759_c3table.txt; confirmed at the sixteen fields, at fourteen of them before any coefficient had been computed; not compiled: its steps 1 to 3 use the class group of an imaginary quadratic field, which Lean's library does not hold
+    (ii) NOT APPLICABLE -- names none of the names
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- the cell says the theorem is not compiled, its steps 1 to 3 using the class group, which Lean`s library does not hold; the count of sixteen fields and fourteen before a coefficient is the body`s own (§5)
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## CT-D5 | THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_22.md :295 | §6: what the statement at this form is | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), second file, part A, 4
+  WHAT THE KEY WROTE: the statement is compiled at this form as a check, a form that does not represent 1 (`familyBody_control_two_one_three`).
+  :295 BODY: At Q1 = 2x² + xy + 3y², whose series is the Z₁ of §1, the statement is compiled at this form as a check, a form that does not represent 1 (`familyBody_control_two_one_three`).
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  ITS ROW §6 (the edition`s table :510) -- Claim: the statement at 2x² + xy + 3y², the form of Z₁
+    Declaration: `Schema.ZQFamily.familyBody_control_two_one_three`
+    Grade: DERIVES
+    Status: derived, from `familyStatement_holds`; a control on the build, at a form that does not represent 1
+  (i) SAME -- row §6 familyBody_control_two_one_three, DERIVES from familyStatement_holds, at 2x² + xy + 3y², a form that does not represent 1; the sentence calls it a check, as the Status cell does
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## CT-D6 | THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_22.md :302 | §6: the check said by its content | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), second file, part A, 4
+  WHAT THE KEY WROTE: This checks the theorem against a result with a proof of its own: the proof of Theorem 1 does not use Theorem 6.
+  :302 BODY: This checks the theorem against a result with a proof of its own: the proof of Theorem 1 does not use Theorem 6.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) NOT APPLICABLE -- the needle of (i) finds no row, no label in brackets, no Lean name, no tag and none of the words compiled, derived, Lean, kernel, formalized, proved in: names nothing compiled [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) NOT APPLICABLE ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## CT-D7 | THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_22.md :328 | §8: the figure by its computation | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), second file, part A, 6
+  WHAT THE KEY WROTE: by a computation made for this paper from the primes below 10⁸; the sources cited do not print the figure.
+  :328 BODY: The equation of the same kind for x² + 5y² has root <figure>…, by a computation made for this paper from the primes below 10⁸; the sources cited do not print the figure.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) NOT APPLICABLE -- the needle of (i) finds no row, no label in brackets, no Lean name, no tag and none of the words compiled, derived, Lean, kernel, formalized, proved in: names nothing compiled [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) NOT APPLICABLE ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## CT-D8 | THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_22.md :328 | §8: the test fixed beforehand | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), second file, part A, 6
+  WHAT THE KEY WROTE: its test was fixed before the computation.
+  :328 BODY: The certificate is by Rouché's theorem against the linear part of Z at the disc's centre, in ball arithmetic, with the bound on the second derivative taken from the Dirichlet series; its test was fixed before the computation.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) NOT APPLICABLE -- the needle of (i) finds no row, no label in brackets, no Lean name, no tag and none of the words compiled, derived, Lean, kernel, formalized, proved in: names nothing compiled [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) NOT APPLICABLE ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## CT-D9 | THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_22.md :389 | Appendix A: one word | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), second file, part A, 7
+  WHAT THE KEY WROTE: and the computation of §5 is the theorem observed at sixteen of them.
+  :389 BODY: It uses no list of fields: it holds at every imaginary quadratic field of class number 3, and the computation of §5 is the theorem observed at sixteen of them.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) NOT APPLICABLE -- the needle of (i) finds no row, no label in brackets, no Lean name, no tag and none of the words compiled, derived, Lean, kernel, formalized, proved in: names nothing compiled [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) NOT APPLICABLE ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## EX-D1 | THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_12.md :155 | row E15: the statement at ξ itself | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), first file, item 17
+  WHAT THE KEY WROTE: | E15 | ξ is real on the line, and its derivative has real part zero there | `riemannXi_im_eq_zero`; `riemannXi_deriv_re_eq_zero` | SIDE-explicit-formula v0.63 | Crossing.lean :189, :194 | DERIVES | derived, at ξ |
+  :155 ROW E15, the cells the key wrote: Label, Claim, Declaration, Kernel and tag, File and line, Grade, Status
+    CELL Label: E15
+    (ii) NOT APPLICABLE -- names none of the names
+    CELL Claim: ξ is real on the line, and its derivative has real part zero there
+    (ii) NOT APPLICABLE -- names none of the names
+    CELL Declaration: `riemannXi_im_eq_zero`; `riemannXi_deriv_re_eq_zero`
+    (ii) NOT APPLICABLE -- names none of the names
+    CELL Kernel and tag: SIDE-explicit-formula v0.63
+    (ii) NOT APPLICABLE -- names none of the names
+    CELL File and line: Crossing.lean :189, :194
+    (ii) NOT APPLICABLE -- names none of the names
+    CELL Grade: DERIVES
+    (ii) NOT APPLICABLE -- names none of the names
+    CELL Status: derived, at ξ
+    (ii) NOT APPLICABLE -- names none of the names
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  ITS ROW E15 (the edition`s table :155) -- Claim: ξ is real on the line, and its derivative has real part zero there
+    Declaration: `riemannXi_im_eq_zero`; `riemannXi_deriv_re_eq_zero`
+    Grade: DERIVES
+    Status: derived, at ξ
+  (i) SAME -- riemannXi_im_eq_zero ((LiCriterion.riemannXi (linePt t)).im = 0) and riemannXi_deriv_re_eq_zero ((deriv LiCriterion.riemannXi (linePt t)).re = 0) at SIDE-explicit-formula v0.63 Crossing.lean, each of ξ itself, as the claim says; the first is declared at :190 and the row cites :189, its doc line: the re-pin reader`s MOVED of (5)(a), carried there and not a reading of this part
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## EX-D2 | THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_12.md :166 | the row of statements with no Lean statement: parsing invariance as a theorem | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), first file, item 11
+  WHAT THE KEY WROTE: a theorem of the same paper, proved on the page; four other decompositions are worked in *A Place to Stand*, §<figure>
+  :166 ROW Parsing invariance (§3), the cell the key wrote: 1
+    CELL 1: a theorem of the same paper, proved on the page; four other decompositions are worked in *A Place to Stand*, §<figure>
+    (ii) NOT APPLICABLE -- names none of the names
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- Parsing Invariance stands in The Instructions as a theorem with its proof on the page (IN-D1), not compiled, as the cell says; the four other decompositions are the lists of eight, nine and ten and the grouping into five of A Place to Stand §15.5
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## IN-D1 | THE_INSTRUCTIONS_IN_THE_SPECIFICATION_OF_XI_v5_14.md :155 | Parsing Invariance: the theorem, its proof, and where its hypothesis stands | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), first file, item 10
+  WHAT THE KEY WROTE: **Theorem (Parsing Invariance).** / Let L be a list of structural consequences of the specification, each carrying a condition on a real σ that holds at σ = 1/2 alone or selects no value of σ. Call a parsing any grouping of the members of L into classes, a class carrying the conditions of its members. Then in every parsing each class's condition holds at σ = 1/2 alone or selects no value of σ. /  / *Proof.* A class's condition is the conjunction of its members' conditions. If some member's holds at σ = 1/2 alone, so does the conjunction; if every member's selects no value, neither does the conjunction. ∎ /  / For the list of seven the hypothesis is compiled, and for the lists of eight, nine and ten it is checked on the page in *A Place to Stand*, §<figure>; the grouping into five there is a parsing of the seven. The conclusion does not depend on the specific decomposition
+  :155 ENTRY: **Theorem (Parsing Invariance).**
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :156 BODY: Let L be a list of structural consequences of the specification, each carrying a condition on a real σ that holds at σ = 1/2 alone or selects no value of σ.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :156 BODY: Call a parsing any grouping of the members of L into classes, a class carrying the conditions of its members.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :156 BODY: Then in every parsing each class's condition holds at σ = 1/2 alone or selects no value of σ.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :158 ENTRY: *Proof.* A class's condition is the conjunction of its members' conditions.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :158 BODY: If some member's holds at σ = 1/2 alone, so does the conjunction; if every member's selects no value, neither does the conjunction. ∎
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :160 BODY: For the list of seven the hypothesis is compiled, and for the lists of eight, nine and ten it is checked on the page in *A Place to Stand*, §<figure>; the grouping into five there is a parsing of the seven.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :160 BODY: The conclusion does not depend on the specific decomposition into seven classes.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": 3 hits of v3 (v1 0, v2 0), each read by hand
+    HIT (v3): Let L be a list of structural consequences of the specification, each carrying a condition on a real σ that holds at σ = 1/2 alone or selects no value of σ.
+    HIT (v3): Then in every parsing each class's condition holds at σ = 1/2 alone or selects no value of σ.
+    HIT (v3): If some member's holds at σ = 1/2 alone, so does the conjunction; if every member's selects no value, neither does the conjunction. ∎
+    THE SEAT`S READ: SAME -- each hit is the theorem`s statement or proof on conditions on a real σ, which hold at σ = 1/2 alone or select none; no instruction is said to place a zero
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- the hypothesis for the seven is the kernel`s statement of the seven conditions, none_produce (row C4, Bridge/TheBridgeComplete.lean :198): C₁ to C₄ σ = 1 − σ, C₅ σ − 1/2 = 0, C₆ at the level of the model, C₇ constant in σ, with no class`s condition holding at a σ other than 1/2 (C27 of the criterion paper); the theorem is a written proof, not compiled, and the sentence says so. BESIDE THE ITEMS: row C4 says that C₆ and C₇ are these conditions at ξ(s) is on the page; the sentence`s "the hypothesis is compiled" is the kernel`s statement as the ruling reads it ((4)(c))
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## IN-D2 | THE_INSTRUCTIONS_IN_THE_SPECIFICATION_OF_XI_v5_14.md :246 | the section for readers of the deposited edition: the pointer names the theorem | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), first file, item 10
+  WHAT THE KEY WROTE: the conclusion holds for any parsing (Theorem, Parsing Invariance).
+  :246 ROW "The answer is seven — not approximately, not 'at least,' but exactly … No eighth force exists", the cell the key wrote: 1
+    CELL 1: The classes are seven under the rule of the Definition, which is a choice; the conclusion holds for any parsing (Theorem, Parsing Invariance). What the paper claims, stage by stage, is that no source at any stage is left out: a theorem at the interfaces and for the places of ℚ, an argument at the other steps. That the catalogue covers every way a zero could be placed is the located statement, equivalent to the Hypothesis.
+    (ii) NOT APPLICABLE -- names none of the names
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- the conclusion for any parsing is the theorem of IN-D1, named so; the located statement equivalent to the Hypothesis is C8 of the criterion paper
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## IN-D3 | THE_INSTRUCTIONS_IN_THE_SPECIFICATION_OF_XI_v5_14.md :234 | the Placement: the sentence on the kernels names its paper | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), first file, item 37
+  WHAT THE KEY WROTE: This paper's Lean is in SIDE-kernel, SI
+  :234 BODY: This paper's Lean is in SIDE-kernel, SIDE-explicit-formula, SIDE-lv-conservation and SIDE-trivium, at the tags the Correspondence gives.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- the kernels the sentence names are the kernels the paper`s Correspondence cites, each one (relay data/b844_repin_rows.json, read by scratch facts844.py), at the tags the Correspondence gives; the sentence names its own paper
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## LC-D1 | THE_LEVEL_CURVES_OF_THE_REAL_PART_OF_XI_v1_0_12.md :149 | the Placement: the sentence on the kernels names its paper | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), first file, item 37
+  WHAT THE KEY WROTE: This paper's Lean is in SIDE-explicit-f
+  :149 BODY: This paper's Lean is in SIDE-explicit-formula, SIDE-rcurve and SIDE-kernel, at the tags the Correspondence gives.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- the kernels the sentence names are the kernels the paper`s Correspondence cites, each one (relay data/b844_repin_rows.json, read by scratch facts844.py), at the tags the Correspondence gives; the sentence names its own paper
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## PT-D1 | THE_PAIR_TWO_THREE_AND_THE_SEVEN_QUADRATIC_FIELDS_v1_14.md :101 | row S1: Sylvester's theorem as the paper has it | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), first file, item 23
+  WHAT THE KEY WROTE: that the expression is the Frobenius number is Sylvester's theorem, proved on the page (§2)
+  :101 ROW S1, the cell the key wrote: Status
+    CELL Status: derived; that the expression is the Frobenius number is Sylvester's theorem, proved on the page (§2)
+    (ii) NOT APPLICABLE -- names none of the names
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  ITS ROW S1 (the edition`s table :101) -- Claim: ab − a − b = 1 at (2, 3)
+    Declaration: `SIDEFrobenius.g_two_three`
+    Grade: DERIVES, of the expression
+    Status: derived; that the expression is the Frobenius number is Sylvester's theorem, proved on the page (§2)
+  (i) SAME -- S1 SIDEFrobenius.g_two_three, DERIVES of the expression ab − a − b = 1 at (2, 3); Sylvester`s theorem proved on the page in §2, not compiled, as the cell says
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## PT-D2 | THE_PAIR_TWO_THREE_AND_THE_SEVEN_QUADRATIC_FIELDS_v1_14.md :91 | what the list is | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), third file, part D, 3
+  WHAT THE KEY WROTE: Each is a place where the pair appears in another paper of the programme, stated there in full.
+  :91 BODY: Each is a place where the pair appears in another paper of the programme, stated there in full.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) NOT APPLICABLE -- the needle of (i) finds no row, no label in brackets, no Lean name, no tag and none of the words compiled, derived, Lean, kernel, formalized, proved in: names nothing compiled [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) NOT APPLICABLE ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## PT-D3 | THE_PAIR_TWO_THREE_AND_THE_SEVEN_QUADRATIC_FIELDS_v1_14.md :93 | the count of entries, by parsing invariance | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), third file, part D, 2
+  WHAT THE KEY WROTE: The account's conclusion is the same for every parsing of the catalogue (parsing invariance, a theorem of *The Instructions in the Specification of ξ(s), Stage by Stage*), so the number of entries belongs to the parsing chosen.
+  :93 BODY: The account's conclusion is the same for every parsing of the catalogue (parsing invariance, a theorem of *The Instructions in the Specification of ξ(s), Stage by Stage*), so the number of entries belongs to the parsing chosen.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) NOT APPLICABLE -- the needle of (i) finds no row, no label in brackets, no Lean name, no tag and none of the words compiled, derived, Lean, kernel, formalized, proved in: names nothing compiled [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) NOT APPLICABLE ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## PT-D4 | THE_PAIR_TWO_THREE_AND_THE_SEVEN_QUADRATIC_FIELDS_v1_14.md :135 | the Placement: the sentence on the kernels names its paper | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), first file, item 37
+  WHAT THE KEY WROTE: This paper's Lean is in SIDE-frobenius,
+  :135 BODY: This paper's Lean is in SIDE-frobenius, SIDE-fano-darkness, SIDE-dirichlet-mod-24, SIDE-class-number-anomaly, SIDE-kernel, SIDE-trivium and SIDE-explicit-formula, at the tags the Correspondence gives.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- the kernels the sentence names are the kernels the paper`s Correspondence cites, each one (relay data/b844_repin_rows.json, read by scratch facts844.py), at the tags the Correspondence gives; the sentence names its own paper
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## RS-D1 | THE_RESIDUE_OF_RH_v2_20.md :19 | the summary's fifth point: three facts, each compiled | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), first file, item 12
+  WHAT THE KEY WROTE: 5. The three facts are each compiled on its named premises: the spectrum of the squares does not hold the zeros, the inequality holds for n up to T² by the theorem of section 7, and a pairing acting on the zeros would give the Hypothesis (section 8).
+  :19 BODY: 5.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :19 BODY: The three facts are each compiled on its named premises: the spectrum of the squares does not hold the zeros, the inequality holds for n up to T² by the theorem of section 7, and a pairing acting on the zeros would give the Hypothesis (section 8).
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- the first and third facts are R1 residue_irreducible`s first and third conclusions on its premises; the middle for n up to T² is F6 theoremA on its five named premises; each compiled on its named premises, as the sentence says
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## RS-D2 | THE_RESIDUE_OF_RH_v2_20.md :145 | §8, the list's second member: the sentence on its premises leaves | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), first file, item 13
+  WHAT THE KEY WROTE: holds for 1 ≤ n ≤ ⌊2T²⌋;
+  :145 ENTRY: - the inequality −λ_A(n) ≤ λ_Z(n) holds for 1 ≤ n ≤ ⌊2T²⌋;
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) NOT APPLICABLE -- the needle of (i) finds no row, no label in brackets, no Lean name, no tag and none of the words compiled, derived, Lean, kernel, formalized, proved in: names nothing compiled [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) NOT APPLICABLE ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## RS-D3 | THE_RESIDUE_OF_RH_v2_20.md :148 | §8, after the list: the second member by the theorem | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), first file, item 13
+  WHAT THE KEY WROTE: The second is proved on the range n ≤ T² by the theorem of §7 (F6). Of the seven premises, the zero inside the strip
+  :148 BODY: The second is proved on the range n ≤ T² by the theorem of §7 (F6).
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+    (v) F6: CHECK -- the bracket straight after "theorem of §7"
+  :148 BODY: Of the seven premises, the zero inside the strip and Li's criterion at the Li coefficients are compiled in the criterion's kernel (Z1 and Z2, T3), and the sixth follows from the second by one line, which is compiled (R1b).
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+    (v) Z1, Z2, T3: SAME -- its place after a word; no label of it written or moved by the key
+    (v) R1b: SAME -- its place after a word; no label of it written or moved by the key
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  ITS ROW F6 (the edition`s table :233) -- Claim: The theorem of positivity on the range n ≤ T²: for T ≥ 14 and 1 ≤ n ≤ T², every limit of the symmetric partial sums of λ_n over the zeros is positive
+    Declaration: `SIDELvConservation.TheoremA.theoremA`, proving `SIDELvConservation.TheoremA.TheoremAStatement`
+    Grade: INTERFACES on five named premises: the zeros to height T on the line (`VerifiedZerosTo`), no zero of ordinate under 14 in absolute value (`NoZeroBelow14`), the bound on the count (`ZeroCountBound`), and the multiplicity's symmetries under ρ ↦ 1 − ρ̄ and ρ ↦ ρ̄
+    Status: holds on the premises; the second and third are classical and are not in the kernel, the last two hold for multiplicity 1; that the limit exists is not asserted; F1 stands unedited beside it
+  ITS ROW T3 (the edition`s table :224) -- Claim: Li's criterion at the Li coefficients, in the form T2 takes
+    Declaration: `SIDEExplicitFormula.ResidueDischarge.register4_positivity_liCoeff_imp_rh`
+    Grade: DERIVES
+    Status: derived; the definition is restated from the conservation kernel, the two kernels sharing no toolchain; its axioms are in the print of the build at v0.61
+  ITS ROW Z1 (the edition`s table :226) -- Claim: ζ has a zero on the line with ordinate between 12 and 16
+    Declaration: `SIDEExplicitFormula.Schema.ZetaBox.zeta_box`
+    Grade: DERIVES
+    Status: derived
+  ITS ROW Z2 (the edition`s table :227) -- Claim: The premise of T4, that ζ has a zero strictly inside the strip, in the conservation kernel's own words
+    Declaration: `SIDEExplicitFormula.StripPremise.nontrivialZeroExistsInStrip`
+    Grade: DERIVES, from Z1
+    Status: derived; restated in this kernel with its body unchanged, the two kernels not importing each other, so T4's own statement still carries it as a premise
+  ITS ROW R1b (the edition`s table :239) -- Claim: The same three conclusions, with the sixth premise proved from the second
+    Declaration: `SIDELvConservation.RegisterPentagon.residue_irreducible_of_decomp`, with `SIDELvConservation.RegisterPentagon.channelInequality_to_positivity_of_decomp`
+    Grade: INTERFACES on six premises, those of R1 without the sixth; its middle conclusion ENCODES-CONCLUSION through F1
+    Status: the first and third conclusions hold on their premises; the middle is assumed
+  (v) THE HITS OF THE NEEDLE, READ BY HAND: :148 F6 the bracket straight after "theorem of §7"
+    THE SEAT`S READ: DIFFERS -- the label F6 stands in brackets straight after "§7", a section sign and a numeral, in a separate pair of brackets; the exception of (5)(d)(v) is a section number with a label in one pair of brackets, as RS-D5 writes "(§7; F6)"
+  (v) THE LABELS THE KEY WROTE OR MOVED, EACH ROW`S CLAIM READ BESIDE THE SENTENCE BY HAND: F6
+    THE SEAT`S READ: SAME -- F6`s claim is the theorem of positivity on the range n ≤ T², which the sentence gives at that place
+  (i) SAME -- F6 theoremA on the range n ≤ T² for T ≥ 14, its written proof the theorem of §7 (RS-D7); Z1 zeta_box and Z2 nontrivialZeroExistsInStrip from Z1, T3 register4_positivity_liCoeff_imp_rh, R1b with the sixth premise proved from the second; the sentence gives each no more
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) DIFFERS
+
+## RS-D4 | THE_RESIDUE_OF_RH_v2_20.md :150 | §8: the sentence on the conjunction's premise leaves | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), first file, item 13
+  WHAT THE KEY WROTE: and the two symmetries of the multiplicity (F6). What is not met
+  :150 BODY: Its statement is compiled with what it takes from computation and from the literature kept as hypotheses: the zeros to height T on the line, no zero of ordinate under 14, an explicit bound for the number of zeros to a given height, and the two symmetries of the multiplicity (F6).
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+    (v) F6: SAME -- its place after a word; the labels the key wrote or moved, each a row: F6
+  :150 BODY: What is not met is the two at once, on the zeros and for every n. The inequality for every n is itself the Hypothesis (A2, A3), so the weight of the question sits there, and a zero-acting pairing would be one way of supplying it.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+    (v) A2, A3: SAME -- its place after a word; no label of it written or moved by the key
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  ITS ROW F6 (the edition`s table :233) -- Claim: The theorem of positivity on the range n ≤ T²: for T ≥ 14 and 1 ≤ n ≤ T², every limit of the symmetric partial sums of λ_n over the zeros is positive
+    Declaration: `SIDELvConservation.TheoremA.theoremA`, proving `SIDELvConservation.TheoremA.TheoremAStatement`
+    Grade: INTERFACES on five named premises: the zeros to height T on the line (`VerifiedZerosTo`), no zero of ordinate under 14 in absolute value (`NoZeroBelow14`), the bound on the count (`ZeroCountBound`), and the multiplicity's symmetries under ρ ↦ 1 − ρ̄ and ρ ↦ ρ̄
+    Status: holds on the premises; the second and third are classical and are not in the kernel, the last two hold for multiplicity 1; that the limit exists is not asserted; F1 stands unedited beside it
+  ITS ROW A2 (the edition`s table :212) -- Claim: Every Li coefficient is nonnegative exactly when the Hypothesis holds
+    Declaration: `SIDEExplicitFormula.LiCriterionBridge.li_nonneg_iff_rh`
+    Grade: DERIVES
+    Status: equivalent to the Hypothesis
+  ITS ROW A3 (the edition`s table :213) -- Claim: The same, from n = 1, in the form the conservation kernel names
+    Declaration: `SIDEExplicitFormula.PageConverses.register4_positivity_liCoeff_iff_rh`
+    Grade: DERIVES
+    Status: equivalent to the Hypothesis; its axioms are in the print of the build at v0.61
+  (v) THE LABELS THE KEY WROTE OR MOVED, EACH ROW`S CLAIM READ BESIDE THE SENTENCE BY HAND: F6
+    THE SEAT`S READ: SAME -- F6`s claim with its five premises, which the sentence lists
+  (i) SAME -- F6`s five premises are the four the sentence lists, the symmetries counted as two: VerifiedZerosTo, NoZeroBelow14, ZeroCountBound and the two symmetries of the multiplicity; the inequality for every n is the Hypothesis by A2 li_nonneg_iff_rh and A3
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) SAME
+
+## RS-D5 | THE_RESIDUE_OF_RH_v2_20.md :156 | §9: the second part by the theorem | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), first file, item 13
+  WHAT THE KEY WROTE: on the range n ≤ T².
+  :156 ENTRY: **Difficulty at a conjunction.** The compiled statement (R1) of §8 is a conjunction whose parts are each met apart, the second by the theorem of positivity (§7; F6) on the range n ≤ T².
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+    (v) R1: SAME -- its place after a word; no label of it written or moved by the key
+    (v) F6: SAME -- its place after a word; no label of it written or moved by the key
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  ITS ROW F6 (the edition`s table :233) -- Claim: The theorem of positivity on the range n ≤ T²: for T ≥ 14 and 1 ≤ n ≤ T², every limit of the symmetric partial sums of λ_n over the zeros is positive
+    Declaration: `SIDELvConservation.TheoremA.theoremA`, proving `SIDELvConservation.TheoremA.TheoremAStatement`
+    Grade: INTERFACES on five named premises: the zeros to height T on the line (`VerifiedZerosTo`), no zero of ordinate under 14 in absolute value (`NoZeroBelow14`), the bound on the count (`ZeroCountBound`), and the multiplicity's symmetries under ρ ↦ 1 − ρ̄ and ρ ↦ ρ̄
+    Status: holds on the premises; the second and third are classical and are not in the kernel, the last two hold for multiplicity 1; that the limit exists is not asserted; F1 stands unedited beside it
+  ITS ROW R1 (the edition`s table :238) -- Claim: The spectrum of the squares, the inequality on a range and the Hypothesis from a zero-acting pairing, in one statement
+    Declaration: `SIDELvConservation.RegisterPentagon.residue_irreducible`
+    Grade: INTERFACES on the seven premises of section 8; its middle conclusion ENCODES-CONCLUSION through F1
+    Status: the first and third conclusions hold on their premises; the middle is assumed; that neither part alone gives the Hypothesis is this paper's reading, compiled at its smallest case (R2, R3); the kernel's own comment: "That neither clause alone yields RH is the reading, not compiled."
+  (i) SAME -- R1 residue_irreducible, its first and third conclusions on their premises and its middle assumed in the statement; the sentence says the parts are met apart, the second by F6 on the range n ≤ T², and does not say the compiled conjunction holds
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) SAME
+
+## RS-D6 | THE_RESIDUE_OF_RH_v2_20.md :281 | the Placement: the sentence on the kernels names its paper | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), first file, item 37
+  WHAT THE KEY WROTE: This paper's Lean is in SIDE-lv-conserv
+  :281 BODY: This paper's Lean is in SIDE-lv-conservation, SIDE-explicit-formula and SIDE-li-map, at the tags the Correspondence gives.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- the kernels the sentence names are the kernels the paper`s Correspondence cites, each one (relay data/b844_repin_rows.json, read by scratch facts844.py), at the tags the Correspondence gives; the sentence names its own paper
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## RS-D7 | THE_RESIDUE_OF_RH_v2_20.md :275 | the no-Lean row of the range theorem: the proof and its compiled statement | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), second file, item B.9
+  WHAT THE KEY WROTE: A written proof, read by a second reader; its statement is compiled
+  :275 ROW The theorem of positivity on the range n ≤ T², the cell the key wrote: 1
+    CELL 1: n up to T², for T ≥ 14, on the count of zeros. A written proof, read by a second reader; its statement is compiled, with its inputs from computation and the literature kept as hypotheses (§8, F6).
+    (ii) NOT APPLICABLE -- names none of the names
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- the theorem on the range is a written proof read by a second reader, its statement compiled as F6 with its inputs kept as hypotheses
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## US-D1 | THE_UNCONDITIONAL_SURROUND_v1_17.md :92 | §8: the template's second form stands at the completed zeta function as well | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), third file, part B
+  WHAT THE KEY WROTE: The kernel holds this form at the entire function Λ₀ (X2 to X4) and at the completed zeta function Λ, whose zeros in the strip are those of ζ (X5). The property is "a zero in the strip that is off the line or at which the derivative vanishes". The classes are defined as "off the line" and "on the line with vanishing derivative", so coverage is proved by a case split. "No class produces" then takes two premises, that every zero in the strip is on the line and that every such zero is simple, and the conclusion is the same two statements at each zero. At Λ the two premises are the Hypothesis and the simplicity of the zeros of ζ.
+  :92 ENTRY: *Classes defined by what they would produce.* The kernel holds this form at the entire function Λ₀ (X2 to X4) and at the completed zeta function Λ, whose zeros in the strip are those of ζ (X5).
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+    (v) X2, X4: CHECK -- the bracket straight after "e function Λ₀"
+    (v) X5: CHECK -- the bracket straight after "re those of ζ"
+  :92 BODY: The property is "a zero in the strip that is off the line or at which the derivative vanishes".
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :92 BODY: The classes are defined as "off the line" and "on the line with vanishing derivative", so coverage is proved by a case split.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :92 BODY: "No class produces" then takes two premises, that every zero in the strip is on the line and that every such zero is simple, and the conclusion is the same two statements at each zero.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :92 BODY: At Λ the two premises are the Hypothesis and the simplicity of the zeros of ζ.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  ITS ROW X2 (the edition`s table :175) -- Claim: A catalogue for the zeros of Λ₀ whose coverage holds by a case split
+    Declaration: `SIDEBridge.xi_catalogue`
+    Grade: definition, with its coverage field proved
+    Status: an instance at Λ₀, whose zeros are not those of ζ; its axioms are in the print of the build at v1.12
+  ITS ROW X4 (the edition`s table :177) -- Claim: On the same premises, each zero of Λ₀ in the strip is on the line and simple
+    Declaration: `SIDEBridge.side_exclusion_bridge`
+    Grade: ENCODES-CONCLUSION: the conclusion restates the two premises at a point
+    Status: holds on the premises named; shows the template's second form
+  ITS ROW X5 (the edition`s table :178) -- Claim: The same catalogue and the same two statements at the completed zeta function Λ, whose zeros in the strip are those of ζ: on the Hypothesis and the simplicity of the zeros, each zero in the strip is on the line and simple
+    Declaration: `SIDEBridgeAtZeta.xi_catalogue`; `SIDEBridgeAtZeta.xi_none_produces`; `SIDEBridgeAtZeta.side_exclusion_bridge`
+    Grade: the catalogue a definition, with its coverage field proved; the two statements ENCODES-CONCLUSION: the conclusion restates the two premises, the Hypothesis (`RHHypothesis`, :64) and the simplicity of the zeros (`SimplicityHypothesis`, :69), at a point
+    Status: holds on the premises named; the template's second form at the zeros of ζ
+  (v) THE HITS OF THE NEEDLE, READ BY HAND: :92 X2, X4 the bracket straight after "e function Λ₀" ; :92 X5 the bracket straight after "re those of ζ"
+    THE SEAT`S READ: DIFFERS -- X2 to X4 stands in brackets straight after the symbol Λ₀ and X5 straight after the symbol ζ, where "ζ (X5)" can be read as the function at an argument; (5)(d)(v) forbids a label straight after a symbol
+  (v) THE LABELS THE KEY WROTE OR MOVED, EACH ROW`S CLAIM READ BESIDE THE SENTENCE BY HAND: X2, X4, X5
+    THE SEAT`S READ: SAME -- X2 and X4 at Λ₀, X5 at the completed zeta function, each claim what the sentence says at its place
+  (i) SAME -- X2 xi_catalogue at Λ₀ with its coverage by a case split, X4 side_exclusion_bridge restating its premises at a point, X5 at completedRiemannZeta with RHHypothesis (:64, every zero in the strip on the line) and SimplicityHypothesis (:69, every zero on the line has nonzero derivative), read at SIDE-kernel v1.12; the sentence says the conclusion is the two premises at each zero, as ENCODES-CONCLUSION has it
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) DIFFERS
+
+## US-D2 | THE_UNCONDITIONAL_SURROUND_v1_17.md :177 | the Correspondence: a row for the instance at the completed zeta function | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), third file, part B
+  WHAT THE KEY WROTE: | holds on the premises named; shows the template's second form | / | X5 | The same catalogue and the same two statements at the completed zeta function Λ, whose zeros in the strip are those of ζ: on the Hypothesis and the simplicity of the zeros, each zero in the strip is on the line and simple | `SIDEBridgeAtZeta.xi_catalogue`; `SIDEBridgeAtZeta.xi_none_produces`; `SIDEBridgeAtZeta.side_exclusion_bridge` | SIDE-kernel `v1.12` | Bridge/SIDEBridgeAtZeta.lean :47; :75; :100 | the catalogue a definition, with its coverage field proved; the two statements ENCODES-CONCLUSION: the conclusion restates the two premises, the Hypothesis (`RHHypothesis`, :64) and the simplicity of the zeros (`SimplicityHypothesis`, :69), at a point | holds on the premises named; the template's second form at the zeros of ζ |
+  :177 ROW X4, the cell the key wrote: Status
+    CELL Status: holds on the premises named; shows the template's second form
+    (ii) NOT APPLICABLE -- names none of the names
+  :178 ROW X5, the cells the key wrote: Label, Claim, Declaration, Kernel and tag, File and line, Grade, Status
+    CELL Label: X5
+    (ii) NOT APPLICABLE -- names none of the names
+    CELL Claim: The same catalogue and the same two statements at the completed zeta function Λ, whose zeros in the strip are those of ζ: on the Hypothesis and the simplicity of the zeros, each zero in the strip is on the line and simple
+    (ii) NOT APPLICABLE -- names none of the names
+    CELL Declaration: `SIDEBridgeAtZeta.xi_catalogue`; `SIDEBridgeAtZeta.xi_none_produces`; `SIDEBridgeAtZeta.side_exclusion_bridge`
+    (ii) NOT APPLICABLE -- names none of the names
+    CELL Kernel and tag: SIDE-kernel `v1.12`
+    (ii) NOT APPLICABLE -- names none of the names
+    CELL File and line: Bridge/SIDEBridgeAtZeta.lean :47; :75; :100
+    (ii) NOT APPLICABLE -- names none of the names
+    CELL Grade: the catalogue a definition, with its coverage field proved; the two statements ENCODES-CONCLUSION: the conclusion restates the two premises, the Hypothesis (`RHHypothesis`, :64) and the simplicity of the zeros (`SimplicityHypothesis`, :69), at a point
+    (ii) NOT APPLICABLE -- names none of the names
+    CELL Status: holds on the premises named; the template's second form at the zeros of ζ
+    (ii) NOT APPLICABLE -- names none of the names
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  ITS ROW X4 (the edition`s table :177) -- Claim: On the same premises, each zero of Λ₀ in the strip is on the line and simple
+    Declaration: `SIDEBridge.side_exclusion_bridge`
+    Grade: ENCODES-CONCLUSION: the conclusion restates the two premises at a point
+    Status: holds on the premises named; shows the template's second form
+  ITS ROW X5 (the edition`s table :178) -- Claim: The same catalogue and the same two statements at the completed zeta function Λ, whose zeros in the strip are those of ζ: on the Hypothesis and the simplicity of the zeros, each zero in the strip is on the line and simple
+    Declaration: `SIDEBridgeAtZeta.xi_catalogue`; `SIDEBridgeAtZeta.xi_none_produces`; `SIDEBridgeAtZeta.side_exclusion_bridge`
+    Grade: the catalogue a definition, with its coverage field proved; the two statements ENCODES-CONCLUSION: the conclusion restates the two premises, the Hypothesis (`RHHypothesis`, :64) and the simplicity of the zeros (`SimplicityHypothesis`, :69), at a point
+    Status: holds on the premises named; the template's second form at the zeros of ζ
+  (i) SAME -- row X5`s cells are the declarations SIDEBridgeAtZeta.xi_catalogue, xi_none_produces and side_exclusion_bridge with the premises at :64 and :69 as read at v1.12; X4`s Status as before
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## US-D3 | THE_UNCONDITIONAL_SURROUND_v1_17.md :223 | the reach row | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), third file, part B
+  WHAT THE KEY WROTE: | X1 to X5 | The template, and its second form at Λ₀ and at the completed zeta function. The template discharges neither of its hypotheses. |
+  :223 ROW X1 to X5, the cells the key wrote: 0, 1
+    CELL 0: X1 to X5
+    (ii) NOT APPLICABLE -- names none of the names
+    CELL 1: The template, and its second form at Λ₀ and at the completed zeta function. The template discharges neither of its hypotheses.
+    (ii) NOT APPLICABLE -- names none of the names
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- X1 to X5 discharge neither hypothesis: each statement takes its premises as named
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## US-D4 | THE_UNCONDITIONAL_SURROUND_v1_17.md :230 | the Placement: the sentence on the kernels names its paper | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), first file, item 37
+  WHAT THE KEY WROTE: This paper's Lean is in SIDE-explicit-f
+  :230 BODY: This paper's Lean is in SIDE-explicit-formula, SIDE-kernel and SIDE-lv-conservation, at the tags the Correspondence gives.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- the kernels the sentence names are the kernels the paper`s Correspondence cites, each one (relay data/b844_repin_rows.json, read by scratch facts844.py), at the tags the Correspondence gives; the sentence names its own paper
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## US-D5 | THE_UNCONDITIONAL_SURROUND_v1_17.md :131 | the width: the clause on what is not stated leaves | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), second file, item B.10
+  WHAT THE KEY WROTE: The kernel defines the modulus of ξ′ at a zero as a width (S2).
+  :131 BODY: The kernel defines the modulus of ξ′ at a zero as a width (S2).
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+    (v) S2: SAME -- its place after a word; the labels the key wrote or moved, each a row: S2
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  ITS ROW S2 (the edition`s table :193) -- Claim: The width at a zero, the modulus of ξ′ there
+    Declaration: `SIDEExplicitFormula.transversalityWidth`
+    Grade: definition
+    Status: definition; no theorem is stated about it; its axioms are in the print of the build at v0.61
+  (v) THE LABELS THE KEY WROTE OR MOVED, EACH ROW`S CLAIM READ BESIDE THE SENTENCE BY HAND: S2
+    THE SEAT`S READ: SAME -- S2`s claim is the width at a zero, the modulus of ξ′ there
+  (i) SAME -- S2 transversalityWidth, a definition with no theorem stated about it, as the sentence says
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) SAME
+
+## TI-D1 | Third_Identity_Element_v4_12.md :94 | the two sevens, said as the result | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), third file, part D, 1
+  WHAT THE KEY WROTE: The two sevens are two objects with equal counts (*A Place to Stand*, Chapter 7).
+  :94 BODY: The two sevens are two objects with equal counts (*A Place to Stand*, Chapter 7).
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) NOT APPLICABLE -- the needle of (i) finds no row, no label in brackets, no Lean name, no tag and none of the words compiled, derived, Lean, kernel, formalized, proved in: names nothing compiled [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) NOT APPLICABLE ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## TI-D2 | Third_Identity_Element_v4_12.md :139 | the code: the closing clause leaves | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), third file, part D, 4
+  WHAT THE KEY WROTE: It does not depend on the vector of this paper.
+  :139 BODY: It does not depend on the vector of this paper.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) NOT APPLICABLE -- the needle of (i) finds no row, no label in brackets, no Lean name, no tag and none of the words compiled, derived, Lean, kernel, formalized, proved in: names nothing compiled [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) NOT APPLICABLE ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## TI-D3 | Third_Identity_Element_v4_12.md :224 | the Placement: the sentence on the kernels names its paper | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), first file, item 37
+  WHAT THE KEY WROTE: This paper's Lean is in SIDE-kernel, SI
+  :224 BODY: This paper's Lean is in SIDE-kernel, SIDE-explicit-formula, SIDE-frobenius, SIDE-dirichlet-mod-24, SIDE-trivium and SIDE-cosmo, at the tags the Correspondence gives.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- the kernels the sentence names are the kernels the paper`s Correspondence cites, each one (relay data/b844_repin_rows.json, read by scratch facts844.py), at the tags the Correspondence gives; the sentence names its own paper
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## CP-D1 | WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_18.md :31 | the statements at the field of the control, named | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), first file, item 21
+  WHAT THE KEY WROTE: the statements at the field of the control (C36 to C41): the field's side with the prime term alone changed, the criterion at the field's configuration, and the criterion at Λ_ψ.
+  :31 ENTRY: **What holds with no premise.** Every equivalence above, in both directions; the detection at Z and its zero off the line; the family's theorem and the criterion across the family; the statements at the field of the control (C36 to C41): the field's side with the prime term alone changed, the criterion at the field's configuration, and the criterion at Λ_ψ.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+    (v) C36, C41: SAME -- its place after a word; the labels the key wrote or moved, each a row: C36, C41
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": 1 hit of v3 (v1 0, v2 0), each read by hand
+    HIT (v3): the statements at the field of the control (C36 to C41): the field's side with the prime term alone changed, the criterion at the field's configuration, and the criterion at Λ_ψ.
+    THE SEAT`S READ: SAME -- the hit lists the statements at the field of the control, the criterion at the field and at Λ_ψ; no instruction is named
+  ITS ROW C36 (the edition`s table :82) -- Claim: At the field of discriminant −23: ζ's configuration summed with that of the quadratic character modulo 23 is Weil-positive exactly when the Hypothesis holds for ζ and for the character; its prime-side coefficient Λ(n)(1 + χ(n)) is nonnegative for every n, where Z's is negative at 48
+    Declaration: `Schema.Field23.field23_instance`; `Schema.Field23.field23_beside_control`
+    Grade: DERIVES
+    Status: derived; the configuration is the sum of the two; that it is the configuration of the field's Dedekind zeta function is classical and is not stated in Lean, Mathlib carrying no Dedekind zeta function
+  ITS ROW C41 (the edition`s table :87) -- Claim: The criterion at Λ_ψ: the arithmetic side of that formula is at least 0 at every test function of classK exactly when every zero of Λ_ψ has real part 1/2. Beside it, for every test function of the class, the arithmetic side at the field less the one at Λ_ψ is the pole term, minus the field's prime term, plus the prime term at Λ_ψ
+    Declaration: `Schema.Field23.psi_criterion`; `Schema.Field23.field23_psi_sides`
+    Grade: DERIVES
+    Status: derived, with no hypothesis: at Λ_ψ the inequality holds exactly when every zero of Λ_ψ has real part 1/2. At the control, a form of the same field, both sides are compiled: a zero lies off the line and the inequality fails. That Λ_ψ is the completed L-function of ψ, and its zeros the nontrivial zeros of L(s, ψ), is classical, so that classically the right side says every nontrivial zero of L(s, ψ) is on the line
+  (v) THE LABELS THE KEY WROTE OR MOVED, EACH ROW`S CLAIM READ BESIDE THE SENTENCE BY HAND: C36, C41
+    THE SEAT`S READ: SAME -- C36 to C41 claim the statements at the field of the control the sentence lists
+  (i) SAME -- C36 field23_instance / field23_beside_control, C37 field23_minus_control, C38 to C40 the sequence, Λ_ψ and its explicit formula, C41 psi_criterion: the field`s side with the prime term alone changed, the criterion at the field`s configuration and at Λ_ψ, each DERIVES with no premise
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) SAME
+
+## CP-D2 | WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_18.md :21 | what the criterion needs of its hypotheses, as the kernel has it | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), second file, item B.2 (revised)
+  WHAT THE KEY WROTE: The kernel also compiles what the criterion needs of its hypotheses. The strip of ζ is not needed: the criterion holds for a configuration in a strip 1 − e < Re s < e of any edge e, and from the line to the inequality neither a strip nor a count is used (C32, C35). In Li's form the strip is replaced by the condition that no point is 0, and that condition is needed: the two points 0 and 1 have every coefficient nonnegative with 1 off the line (C33b). Without the explicit formula, or without the test function being an autocorrelation, the criterion fails at a witness.
+  :21 BODY: The kernel also compiles what the criterion needs of its hypotheses.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :21 BODY: The strip of ζ is not needed: the criterion holds for a configuration in a strip 1 − e < Re s < e of any edge e, and from the line to the inequality neither a strip nor a count is used (C32, C35).
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+    (v) C32, C35: SAME -- its place after a word; the labels the key wrote or moved, each a row: C32, C35
+  :21 BODY: In Li's form the strip is replaced by the condition that no point is 0, and that condition is needed: the two points 0 and 1 have every coefficient nonnegative with 1 off the line (C33b).
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+    (v) C33b: SAME -- its place after a word; the labels the key wrote or moved, each a row: C33b
+  :21 BODY: Without the explicit formula, or without the test function being an autocorrelation, the criterion fails at a witness.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  ITS ROW C32 (the edition`s table :77) -- Claim: over every configuration: all points on the line give the inequality, and a point off the line makes it false
+    Declaration: `Schema.online_imp_h2_sign_cfg`; `Schema.not_h2_sign_cfg_of_offline`
+    Grade: DERIVES
+    Status: derived; the form over the widened class is Theorem 4 of *The Control at Discriminant −23* (`wide_detector`), and over a strip of any edge it is the two halves of C35 (`fam_detector`, `fam_online_nonneg`, `SIDEExplicitFormula/Schema/ZQ/Criterion/Halves.lean` :28, :41)
+  ITS ROW C35 (the edition`s table :81) -- Claim: at each positive definite binary quadratic form with integer coefficients that represents 1: the inequality on the arithmetic side of the form's explicit formula holds on the class exactly when every zero of its Epstein zeta function away from 0, 1 and the negative integers has real part 1/2
+    Declaration: `Schema.ZQFamily.fam_criterion_of_represents_one`
+    Grade: DERIVES
+    Status: derived for every form that represents 1, a condition on the form; at each such form the inequality holds exactly when that form's zeros lie on the line; at the control both sides are compiled: a zero lies off the line and the inequality fails (C12; `fam_criterion_control`, `SIDEExplicitFormula/Schema/ZQ/Criterion/Control.lean` :47); *The Control at Discriminant −23*, §6, Theorem 6
+  ITS ROW C33b (the edition`s table :79) -- Claim: in Li's form over the widened class: with the local count and no point at 0, nonnegative coefficients put every point on the line; and the condition is needed, since the two points 0 and 1 have every coefficient nonnegative with 1 off the line
+    Declaration: `Schema.Wide.li_nonneg_cfg_imp_online_ne_zero`; `Schema.Wide.c2b_lesson`
+    Grade: DERIVES
+    Status: derived; *The Control at Discriminant −23*, §6, gives the first
+  (v) THE LABELS THE KEY WROTE OR MOVED, EACH ROW`S CLAIM READ BESIDE THE SENTENCE BY HAND: C32, C33b, C35
+    THE SEAT`S READ: SAME -- C32, C35 the strip of any edge and no count from the line to the inequality; C33b the condition that no point is 0, and the two points
+  (i) SAME -- C32 and C35 cite fam_detector (takes the local count famHCount) and fam_online_nonneg (no count and no edge a hypothesis, Halves.lean :39 to :42), over a strip of any edge; C33b li_nonneg_cfg_imp_online_ne_zero (HCount and no point at 0) and c2b_lesson (the points 0 and 1, every coefficient nonnegative, 1 off the line); C33 drop_ef_witness and drop_K4_witness fail at a witness
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) SAME
+
+## CP-D3 | WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_18.md :78 | row C33: where the other hypotheses stand | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), second file, item B.2 (revised)
+  WHAT THE KEY WROTE: the two witnesses stand at a model configuration on the line; the strip and the count are in rows C32, C33b and C35; the remaining fields (multiplicity at least 1, closure under reflection with equal multiplicities, finitely many points in a window) and the evenness of the test are the definitions of a configuration and of the class | / | C33b | in Li's form over the widened class: with the local count and no point at 0, nonnegative coefficients put every point on the line; and the condition is needed, since the two points 0 and 1 have every coefficient nonnegative with 1 off the line | `Schema.Wide.li_nonneg_cfg_imp_online_ne_zero`; `Schema.Wide.c2b_lesson` | SIDE-explicit-formula v0.63 | `SIDEExplicitFormula/Schema/Wide/StripFree.lean` :157, :346 | DERIVES | derived; *The Control at Discriminant −23*, §6, gives the first |
+  :78 ROW C33, the cell the key wrote: Status
+    CELL Status: derived; the two witnesses stand at a model configuration on the line; the strip and the count are in rows C32, C33b and C35; the remaining fields (multiplicity at least 1, closure under reflection with equal multiplicities, finitely many points in a window) and the evenness of the test are the definitions of a configuration and of the class
+    (ii) NOT APPLICABLE -- names none of the names
+  :79 ROW C33b, the cells the key wrote: Label, Claim, Declaration, Kernel and tag, File and line, Grade, Status
+    CELL Label: C33b
+    (ii) NOT APPLICABLE -- names none of the names
+    CELL Claim: in Li's form over the widened class: with the local count and no point at 0, nonnegative coefficients put every point on the line; and the condition is needed, since the two points 0 and 1 have every coefficient nonnegative with 1 off the line
+    (ii) NOT APPLICABLE -- names none of the names
+    CELL Declaration: `Schema.Wide.li_nonneg_cfg_imp_online_ne_zero`; `Schema.Wide.c2b_lesson`
+    (ii) NOT APPLICABLE -- names none of the names
+    CELL Kernel and tag: SIDE-explicit-formula v0.63
+    (ii) NOT APPLICABLE -- names none of the names
+    CELL File and line: `SIDEExplicitFormula/Schema/Wide/StripFree.lean` :157, :346
+    (ii) NOT APPLICABLE -- names none of the names
+    CELL Grade: DERIVES
+    (ii) NOT APPLICABLE -- names none of the names
+    CELL Status: derived; *The Control at Discriminant −23*, §6, gives the first
+    (ii) NOT APPLICABLE -- names none of the names
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  ITS ROW C33 (the edition`s table :78) -- Claim: the criterion over configurations with one hypothesis removed: without the explicit formula, or without the test being an autocorrelation, it fails at a witness; without the target field, or with the twice differentiability or the compact support of the test left unsaid, it holds as before, the last two following from the autocorrelation
+    Declaration: `Schema.DetectorDrops.drop_ef_witness`; `drop_K4_witness`; `drop_target_iff_holds`; `drop_K2_holds`; `drop_K3_holds`
+    Grade: DERIVES
+    Status: derived; the two witnesses stand at a model configuration on the line; the strip and the count are in rows C32, C33b and C35; the remaining fields (multiplicity at least 1, closure under reflection with equal multiplicities, finitely many points in a window) and the evenness of the test are the definitions of a configuration and of the class
+  ITS ROW C33b (the edition`s table :79) -- Claim: in Li's form over the widened class: with the local count and no point at 0, nonnegative coefficients put every point on the line; and the condition is needed, since the two points 0 and 1 have every coefficient nonnegative with 1 off the line
+    Declaration: `Schema.Wide.li_nonneg_cfg_imp_online_ne_zero`; `Schema.Wide.c2b_lesson`
+    Grade: DERIVES
+    Status: derived; *The Control at Discriminant −23*, §6, gives the first
+  (i) SAME -- C33`s Status close and row C33b as read at v0.63 (Schema/Wide/StripFree.lean): the two statements of C33b and the remaining fields the definitions of a configuration and of classK
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## CP-D4 | WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_18.md :35 | the heading and opening say what is compiled | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), second file, item B.3
+  WHAT THE KEY WROTE: **What it gives beyond ζ.** It gives a test for any proposed proof of positivity: run at Z, the proof stops at a named step, since positivity does not hold there. It is effective at Z: test functions of support log 1024 detect. And the same theorem is compiled in two further settings that have an explicit formula and a local count.
+  :35 ENTRY: **What it gives beyond ζ.** It gives a test for any proposed proof of positivity: run at Z, the proof stops at a named step, since positivity does not hold there.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :35 BODY: It is effective at Z: test functions of support log 1024 detect.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :35 BODY: And the same theorem is compiled in two further settings that have an explicit formula and a local count.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- C13 controlFailureExists, support in [−log 1024, log 1024], and C14 at support log 1024 or more; the two further settings are the family (C34, C35) and Λ_ψ (C40, C41), each with an explicit formula and a local count
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## WS-D1 | Which_Structure_Confines_v3_1_22.md :143 | what the comparison inside the field identifies | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), first file, item 1
+  WHAT THE KEY WROTE: The comparison inside the control's field identifies it: with the gamma factor and the archimedean term held, the prime term alone changes, and of the field's three functions the one whose coefficients are not multiplicative is the one with a zero off the line.
+  :143 BODY: The comparison inside the control's field identifies it: with the gamma factor and the archimedean term held, the prime term alone changes, and of the field's three functions the one whose coefficients are not multiplicative is the one with a zero off the line.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": 1 hit of v3 (v1 0, v2 0), each read by hand
+    HIT (v3): The comparison inside the control's field identifies it: with the gamma factor and the archimedean term held, the prime term alone changes, and of the field's three functions the one whose coefficients are not multiplicative is the one with a zero off the line.
+    THE SEAT`S READ: SAME -- the hit says what a comparison sets apart or what a condition on σ does, and says of no one instruction that it places, confines or decides the zeros by itself; that multiplicativity sets one function of the field apart is the papers` result as (5)(d)(iii) names it
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) NOT APPLICABLE -- the needle of (i) finds no row, no label in brackets, no Lean name, no tag and none of the words compiled, derived, Lean, kernel, formalized, proved in: names nothing compiled [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) NOT APPLICABLE ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## WS-D2 | Which_Structure_Confines_v3_1_22.md :208 | the reach row: where the compiled comparison stands | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), first file, item 3
+  WHAT THE KEY WROTE: Computed zeros, observed. The compiled comparison is the one inside the control's field (rows E16 to E20).
+  :208 ROW The record across families, the cell the key wrote: 1
+    CELL 1: Computed zeros, observed. The compiled comparison is the one inside the control's field (rows E16 to E20).
+    (ii) NOT APPLICABLE -- names none of the names
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- E16 to E20 are the compiled comparison inside the control`s field; the record across families is computation, observed
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## WS-D3 | Which_Structure_Confines_v3_1_22.md :99 | the 68 further zeros as the ledger has them | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), first file, item 9
+  WHAT THE KEY WROTE: 68 more are certified in ball arithmetic, to height 445; they are banked and are not Lean statements.
+  :99 ENTRY: - A zero off the line, in a box about 0.953 + <figure> i (`zq_offline_zero`); 68 more are certified in ball arithmetic, to height 445; they are banked and are not Lean statements.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  ITS ROW E6 (the edition`s table :164) -- Claim: Z_Q0 has a zero off the line
+    Declaration: `SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero`
+    Grade: DERIVES
+    Status: derived; for the family, classical (Davenport–Heilbronn 1936; Voronin 1976)
+  (i) SAME -- E6 zq_offline_zero, the one zero off the line in Lean; the further zeros certified in ball arithmetic are banked and are not Lean statements, as the sentence says
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## WS-D4 | Which_Structure_Confines_v3_1_22.md :58 | one word | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), first file, item 34
+  WHAT THE KEY WROTE: provides corroboration.
+  :58 BODY: The Davenport–Heilbronn function, the function Titchmarsh builds by the method of Davenport and Heilbronn (his section <figure>) and called by that name here, provides corroboration.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) NOT APPLICABLE -- the needle of (i) finds no row, no label in brackets, no Lean name, no tag and none of the words compiled, derived, Lean, kernel, formalized, proved in: names nothing compiled [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) NOT APPLICABLE ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## WS-D5 | Which_Structure_Confines_v3_1_22.md :233 | the errata row: what is compiled at the control and inside its field | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), first file, item 2
+  WHAT THE KEY WROTE: At the control the comparison is compiled (E1 to E7). Inside the control's field it is compiled with the prime term alone changed (E16), and of the field's three functions multiplicativity sets apart the one with a zero off the line (E17 to E20). Across the families tested the same is observed. For ζ
+  :233 ROW "We identify the Euler product as the structural component responsible for confining zeros of L-functions to the critical line.", the cell the key wrote: 1
+    CELL 1: At the control the comparison is compiled (E1 to E7). Inside the control's field it is compiled with the prime term alone changed (E16), and of the field's three functions multiplicativity sets apart the one with a zero off the line (E17 to E20). Across the families tested the same is observed. For ζ the criterion is compiled as equivalent to the Riemann Hypothesis (E8); where the Hypothesis stands is stated in *Weil Positivity Is Equivalent to the Riemann Hypothesis*.
+    (ii) NOT APPLICABLE -- names none of the names
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": 1 hit of v3 (v1 0, v2 0), each read by hand
+    HIT (v3): Inside the control's field it is compiled with the prime term alone changed (E16), and of the field's three functions multiplicativity sets apart the one with a zero off the line (E17 to E20).
+    THE SEAT`S READ: SAME -- the hit says what a comparison sets apart or what a condition on σ does, and says of no one instruction that it places, confines or decides the zeros by itself; that multiplicativity sets one function of the field apart is the papers` result as (5)(d)(iii) names it
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- E1 to E7 at the control, E16 the prime term alone, E17 to E20 multiplicativity at the pair 2, 3 and the criterion at Λ_ψ, E8 the criterion equivalent to the Hypothesis at ζ; nothing said of where the Hypothesis stands
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## WS-D6 | Which_Structure_Confines_v3_1_22.md :225 | the Placement: the sentence on the kernels names its paper | the wording files of 21 December 2026 for the next papers act ((R454), [W24]), first file, item 37
+  WHAT THE KEY WROTE: This paper's Lean is in SIDE-explicit-f
+  :225 BODY: This paper's Lean is in SIDE-explicit-formula and SIDE-kernel, at the tags the Correspondence gives.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- the kernels the sentence names are the kernels the paper`s Correspondence cites, each one (relay data/b844_repin_rows.json, read by scratch facts844.py), at the tags the Correspondence gives; the sentence names its own paper
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## THE KEYS THE NEEDLE OF (i) READS NOT APPLICABLE, EACH READ BY THE SEAT BESIDE ITS TEXT: 29 -- PS-D3, PS-D5, PS-D7, PS-D10, PS-D13, PS-D14, BP-D4, BP-D5, EE-D1, IB-D1, SZ-D1, SF-D1, AL-D1, AL-D3, AL-D4, CT-D1, CT-D2, CT-D3, CT-D6, CT-D7, CT-D8, CT-D9, PT-D2, PT-D3, RS-D2, TI-D1, TI-D2, WS-D1, WS-D4
+
+## THE NEEDLE OF (iii)`s SECOND CLAUSE, EACH VERSION`S YIELD IN SENTENCES OVER THE 80: v1 (a verb of placing, the zeros, alone) 0 ; v2 (the verb and alone) 0 ; v3 (alone) 10 ; keys with a hit of v3 8 (PS-D1 1 SAME, PS-D2 1 SAME, PS-D10 1 SAME, EE-D1 1 SAME, IN-D1 3 SAME, CP-D1 1 SAME, WS-D1 1 SAME, WS-D5 1 SAME)
+
+## A READING DIFFERS AT ANY SENTENCE, CELL, ENTRY OR KEY, FOR THE GATE OF (6) AND THE NAVIGATOR: 2
+  RS-D3 :148 KEY | (v) the form of a label the label F6 stands in brackets straight after "§7", a section sign and a numeral, in a separate pair of brackets; the exception of (5)(d)(v) is a section number with a label in one pair of brackets, as RS-D5 writes "(§7; F6)" F6`s claim is ...
+  US-D1 :92 KEY | (v) the form of a label X2 to X4 stands in brackets straight after the symbol Λ₀ and X5 straight after the symbol ζ, where "ζ (X5)" can be read as the function at an argument; (5)(d)(v) forbids a label straight after a symbol X2 and X4 at Λ₀, X5 at the completed z ...
+
+## THE COUNT BY KEY: PS-D1 SA/NA/SA/NA/NA ; PS-D2 SA/NA/SA/SA/NA ; PS-D3 NA/NA/SA/NA/NA ; PS-D4 SA/NA/SA/NA/NA ; PS-D5 NA/NA/SA/NA/NA ; PS-D6 NA/NA/SA/NA/NA ; PS-D7 NA/NA/SA/NA/NA ; PS-D8 SA/NA/SA/NA/NA ; PS-D9 SA/NA/SA/NA/SA ; PS-D10 NA/NA/SA/SA/NA ; PS-D11 SA/NA/SA/NA/NA ; PS-D12 SA/NA/SA/NA/NA ; PS-D13 NA/NA/SA/NA/NA ; PS-D14 NA/NA/SA/NA/NA ; BP-D1 SA/NA/SA/NA/SA ; BP-D2 SA/NA/SA/NA/SA ; BP-D3 SA/NA/SA/NA/NA ; BP-D4 NA/NA/SA/NA/NA ; BP-D5 NA/NA/SA/NA/NA ; EE-D1 NA/NA/SA/NA/NA ; EE-D2 SA/NA/SA/NA/NA ; IA-D1 SA/NA/SA/NA/NA ; IB-D1 NA/NA/SA/NA/NA ; IB-D2 SA/NA/SA/NA/NA ; PA-D1 SA/NA/SA/NA/SA ; PA-D2 SA/NA/SA/NA/SA ; SZ-D1 NA/NA/SA/NA/NA ; SZ-D2 SA/NA/SA/NA/NA ; SZ-D3 SA/NA/SA/NA/SA ; SF-D1 NA/NA/SA/NA/NA ; SF-D2 SA/NA/SA/NA/NA ; SI-D1 SA/NA/SA/NA/NA ; AL-D1 NA/NA/SA/NA/NA ; AL-D2 SA/SA/SA/NA/NA ; AL-D3 NA/NA/SA/NA/NA ; AL-D4 NA/NA/SA/NA/NA ; CT-D1 NA/NA/SA/NA/NA ; CT-D2 NA/NA/SA/NA/NA ; CT-D3 NA/NA/SA/NA/NA ; CT-D4 SA/NA/SA/NA/NA ; CT-D5 SA/NA/SA/NA/NA ; CT-D6 NA/NA/SA/NA/NA ; CT-D7 NA/NA/SA/NA/NA ; CT-D8 NA/NA/SA/NA/NA ; CT-D9 NA/NA/SA/NA/NA ; EX-D1 SA/NA/SA/NA/NA ; EX-D2 SA/NA/SA/NA/NA ; IN-D1 SA/NA/SA/NA/NA ; IN-D2 SA/NA/SA/NA/NA ; IN-D3 SA/NA/SA/NA/NA ; LC-D1 SA/NA/SA/NA/NA ; PT-D1 SA/NA/SA/NA/NA ; PT-D2 NA/NA/SA/NA/NA ; PT-D3 NA/NA/SA/NA/NA ; PT-D4 SA/NA/SA/NA/NA ; RS-D1 SA/NA/SA/NA/NA ; RS-D2 NA/NA/SA/NA/NA ; RS-D3 SA/NA/SA/NA/DI ; RS-D4 SA/NA/SA/NA/SA ; RS-D5 SA/NA/SA/NA/SA ; RS-D6 SA/NA/SA/NA/NA ; RS-D7 SA/NA/SA/NA/NA ; US-D1 SA/NA/SA/NA/DI ; US-D2 SA/NA/SA/NA/NA ; US-D3 SA/NA/SA/NA/NA ; US-D4 SA/NA/SA/NA/NA ; US-D5 SA/NA/SA/NA/SA ; TI-D1 NA/NA/SA/NA/NA ; TI-D2 NA/NA/SA/NA/NA ; TI-D3 SA/NA/SA/NA/NA ; CP-D1 SA/NA/SA/NA/SA ; CP-D2 SA/NA/SA/NA/SA ; CP-D3 SA/NA/SA/NA/NA ; CP-D4 SA/NA/SA/NA/NA ; WS-D1 NA/NA/SA/NA/NA ; WS-D2 SA/NA/SA/NA/NA ; WS-D3 SA/NA/SA/NA/NA ; WS-D4 NA/NA/SA/NA/NA ; WS-D5 SA/NA/SA/NA/NA ; WS-D6 SA/NA/SA/NA/NA
+
+### ### **(5)(d): KEYS OF GROUP D 80 ; READINGS 400 (FIVE PARTS A KEY) ; SAME 144 ; DIFFERS 2 (at (i) 0 ; (ii) 0 ; (iii) 0 ; (iv) 0 ; (v) 2) ; NOT APPLICABLE 254 (at (i) 30, of them by its needle 29 ; at (ii) 79 ; at (iii) 0 ; at (iv) 78 ; at (v) 67 ; counted apart) ; UNREAD 0 ; THE KERNEL READ 56 OF 56 ; FIGURES MASKED 30 ; PLANTED CONTROLS 34 OF 34 AS WANTED ; (N4) AT (i), (ii) AND (iv) HOLDS, 0 AT (i) OF AT MOST 4, 0 AT (ii) OF AT MOST 1, 0 AT (iv) OF 0 ; AT (iii) AND (v) HOLDS, 2 OF AT MOST 4.**
