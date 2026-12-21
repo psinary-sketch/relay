@@ -83,11 +83,9 @@ def glossary(L):
 def compare(text, want, form, excl):
     w = want.translate(SUB) if excl else want
     t = text.translate(SUB) if excl else text
-    if form == 'table':
-        w = w[0].lower() + w[1:]
-        core = w[:-1] if w.endswith('.') else w
-    else:
-        core = w[:-1] if w.endswith('.') else w
+    core = w[:-1] if w.endswith('.') else w
+    if form == 'table' and t[:1].lower() == core[:1].lower():   # ### (5)(e): the opening letter in lower case is no difference, not a rule; a name (Weil) keeps its capital
+        t = core[:1] + t[1:]
     if not t.startswith(core):
         return 'DIFFERS', None
     r = t[len(core):]
@@ -121,10 +119,11 @@ def main(argv):
             cache[ed] = git('show', 'HEAD:' + ed).split('\n')
         L = cache[ed]
         new, an = k['new'] or '', k['anchor']
-        rest = new[len(an):] if new.startswith(an) else (new[:-len(an)] if an and new.endswith(an) else new)
         names = []
-        for l in rest.split('\n'):
-            e = entry(l.strip()) if l.strip() else None
+        for l in new.split('\n'):   # ### a line of NEW held whole in the anchor is the anchor carried, not an entry entered (the dry run's defect: a strip of the anchor at NEW's start read a replaced entry as none)
+            if not l.strip() or l.strip() in an:
+                continue
+            e = entry(l.strip())
             if e and six(e[0]) and six(e[0]) not in names:
                 names.append(six(e[0]))
         itemn = [s for s in SIX if re.search(r'\b%s\b' % re.escape(s), k['item'])]
