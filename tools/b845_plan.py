@@ -936,15 +936,21 @@ def scan820(write_it):
     # ### b845, (R455)(5)(c) "over the twenty papers as they would stand inside after this act": ten take this act's edition, the other ten
     # ### stand as they are inside, each read from the gated clone at its HEAD
     nkept = 0
+    # ### b845, (R455)(2)(fu): "THE SOURCE OF THE EXCLUSION ARGUMENT is its edition v1.12 ... v1.13, goes to the gate in the place of v1.11, which
+    # ### stands inside ... A tool that takes a paper's source from the gated repository ... is set for this one paper from this line, and the
+    # ### setting is printed": v1.11 inside is read against v1.11 at the papers' HEAD, and its place after the act is the edition of v1.12
+    EXCL_IN, EXCL_SRC = 'THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_11.md', 'THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_12.md'
+    out('  SET BY (2)(fu) FOR ONE PAPER: The Exclusion Argument inside at %s, read against that file at the papers` HEAD ; its source at this act %s, '
+        'its edition in the place of v1.11 after the act' % (EXCL_IN, EXCL_SRC))
     for f in inside:
         b = open(os.path.join(CLONE, f), 'rb').read()
         NOW[f] = b.decode('utf-8')
-        e = bysrc.get(f)
+        e = bysrc.get(EXCL_SRC if f == EXCL_IN else f)
         if not e:
             nkept += 1
             AFTER.append((f, f, NOW[f], head_title(NOW[f])))
             continue
-        src = subprocess.run(['git', '-C', PP, 'show', 'HEAD:%s' % e['source']], capture_output=True).stdout
+        src = subprocess.run(['git', '-C', PP, 'show', 'HEAD:%s' % (e['source'].replace(EXCL_SRC, EXCL_IN) if f == EXCL_IN else e['source'])], capture_output=True).stdout
         ed = subprocess.run(['git', '-C', PP, 'show', 'HEAD:%s' % e['edition']], capture_output=True).stdout
         eq = src == b
         dg = sha(ed).startswith(e.get('edition_sha', e['comp_sha'])[:16])   # ### b845 (4)(e)
