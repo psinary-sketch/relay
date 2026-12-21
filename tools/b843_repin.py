@@ -109,7 +109,7 @@ PP = _WL.PP   # ### b843: the papers' place read from the worklist, so that no h
 PP_REV = subprocess.run(['git', '-C', PP, 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()[:8]   # ### the editions' commit, read at the run
 EDS = [e for e in json.load(io.open('D:/relay/data/b843_editions.json', encoding='utf-8'))['papers']
        if e.get('verdict') == 'EQUAL']   # ### (4)(d): the editions written, nineteen; the control paper's composition differs by (4)(a)
-N_EDS = 20   # ### b843 ((R453)(2)(fl), (5)(a)): the twenty editions written, each EQUAL to part 2; the count and the label set, nothing else
+N_EDS = 17   # ### b843 ((R453)(2)(fo), (5)(a)): the seventeen editions written, each EQUAL to part 2; the count and the label set, nothing else (scratch setchecks843.py)
 # ### b817 mend, THE AUTHOR'S WORD [W9] (15:55:20Z): "run the re-pin reader ... over it": with --accepted, the one edition of
 # ### data/b843_editions_accepted.json, The Control at Discriminant -23 v1.11, read the same way and banked apart (_accepted)
 ACC = '--accepted' in sys.argv
@@ -117,7 +117,7 @@ if ACC:
     EDS = [e for e in json.load(io.open('D:/relay/data/b843_editions_accepted.json', encoding='utf-8'))['papers']
            if e.get('verdict') == 'ACCEPTED BY THE AUTHOR`S WORD [W9]' and e.get('read_back')]
     N_EDS = 1
-LABEL = 'THE CONTROL PAPER`S EDITION v1.11, ACCEPTED BY THE AUTHOR`S WORD [W9],' if ACC else 'THE TWENTY EDITIONS'   # ### b843
+LABEL = 'THE CONTROL PAPER`S EDITION v1.11, ACCEPTED BY THE AUTHOR`S WORD [W9],' if ACC else 'THE SEVENTEEN EDITIONS'   # ### b843
 SFX = '_accepted' if ACC else ''
 ROOT = 'D:/'
 NL = '\n'
@@ -460,7 +460,7 @@ def main(argv):
     H.append('### ### **b843 THE RE-PIN READER OVER THE NINETEEN EDITIONS: CONTROLS %s ; ROWS %d ; DISPOSITIONS %d: SAME %d, MOVED %d, STATEMENT DIFFERS %d, GONE %d, UNREAD %d ; CITING ANOTHER TAG %d ; UNREAD ROWS OF A SIX-CELL TABLE %d ; NAMED %d ; (N3) IN ITS PART %s.**' % (
         'AS WANTED' if cok else 'NOT AS WANTED', len(rows), len(allrows), cnt.get('SAME', 0), cnt.get('MOVED', 0), cnt.get('STATEMENT DIFFERS', 0),
         cnt.get('GONE', 0), cnt.get('UNREAD', 0), len(other), len(alpo), len(named), 'HOLDS' if held else 'DOES NOT HOLD'))
-    text = (NL.join(H) + NL).replace('THE NINETEEN EDITIONS', LABEL).replace('the nineteen editions', LABEL.lower() if ACC else 'the twenty editions')
+    text = (NL.join(H) + NL).replace('THE NINETEEN EDITIONS', LABEL).replace('the nineteen editions', LABEL.lower() if ACC else 'the seventeen editions')
     if argv == ['bank']:
         with io.open('D:/relay/data/b843_repin%s.txt' % SFX, 'x', encoding='utf-8', newline='\n') as fh:
             fh.write(text)

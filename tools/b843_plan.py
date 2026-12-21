@@ -952,7 +952,7 @@ def scan820(write_it):
         AFTER.append((f, e['edition'], ed.decode('utf-8'), head_title(ed.decode('utf-8'))))
         if not (eq and dg):
             out('  INSIDE %s: equal to its source at the papers` HEAD %s ; its edition at the editions bank`s digest %s' % (f, eq, dg))
-    ok_in = ok_in and len(inside) == 20 and len(AFTER) == 20 and nkept == 0 and len(eds) == 20   # ### b843 ((R453)(2)(fl)): twenty editions, none kept
+    ok_in = ok_in and len(inside) == 20 and len(AFTER) == 20 and nkept == 3 and len(eds) == 17   # ### b843 ((R453)(2)(fo)): seventeen editions, the three that take no key kept as they stand inside (scratch setchecks843.py)
     # ### b843 mend, after its dry scan of 23:52:29Z printed "the two" (b834 defects (b), repeated): the count read from the editions bank
     out('  THE TWENTY: inside at the gated HEAD %s %d ; the %d of this act each equal in bytes to its source at the papers` HEAD %s and each with '
         'its edition at the editions bank`s digest, the other %d standing as they are: %s' % (ch.strip(), len(inside), len(eds), pph.strip(), nkept,
@@ -961,9 +961,9 @@ def scan820(write_it):
     # ### THE CONTROL OF (5)(c)
     # ### b843, (R453)(5)(c) "Its control is run before it against the twenty as they stand inside now": the keys of groups P and M (part 2
     # ### of (R453) has no group L), each whose anchor holds a token of the five kinds that its new text does not
-    out('## THE CONTROL OF (5)(c), OVER THE TWENTY AS THEY STAND INSIDE NOW: each key of group B whose anchor holds a token of the five kinds '
+    out('## THE CONTROL OF (5)(c), OVER THE TWENTY AS THEY STAND INSIDE NOW: each key of group C whose anchor holds a token of the five kinds '
         'that its new text does not, the scan to hit the token`s line in the paper inside with that kind and token')
-    LK = [k for k in l_keys() if re.search(r'-B\d+$', k['id'])]   # ### b843: group B, (R453)(2)(fl) "this act's group is B ... the groups B and V"; the version keys apart
+    LK = [k for k in l_keys() if re.search(r'-C\d+$', k['id'])]   # ### b843: group C, (R453)(2)(fo) "this act's group is C ... the groups C and V"; the version keys apart
     nk, nfound, nwant, none_ = 0, 0, 0, []
     cok = c1 and c2 and ok_in
     for k in LK:
@@ -987,8 +987,8 @@ def scan820(write_it):
             nfound += good
             cok &= good
             out('  %-13s | %s | %s :%d | %s | %s' % ('AS WANTED' if good else 'NOT AS WANTED', k['id'], os.path.basename(k['paper']), ln, kd, t))
-    out('  THE KEYS OF GROUP B WHOSE ANCHOR HOLDS NO TOKEN OF THE FIVE KINDS THAT ITS NEW TEXT DROPS: %d -- %s' % (len(none_), ', '.join(none_)))
-    out('### ### **THE CONTROL OF (5)(c): KEYS OF GROUP B %d ; TAKING OUT A TOKEN OF THE FIVE KINDS %d ; TOKENS %d, FOUND AT THEIR LINES %d ; %s.**' % (
+    out('  THE KEYS OF GROUP C WHOSE ANCHOR HOLDS NO TOKEN OF THE FIVE KINDS THAT ITS NEW TEXT DROPS: %d -- %s' % (len(none_), ', '.join(none_)))
+    out('### ### **THE CONTROL OF (5)(c): KEYS OF GROUP C %d ; TAKING OUT A TOKEN OF THE FIVE KINDS %d ; TOKENS %d, FOUND AT THEIR LINES %d ; %s.**' % (
         len(LK), nk, nwant, nfound, 'AS WANTED' if cok and nfound == nwant and nk else (
             'CANNOT FIRE: NO KEY OF THIS ACT TAKES OUT A TOKEN OF THE FIVE KINDS -- READ BY THE PLANTED CONTROL BELOW' if PLANT_NOW and nk == 0
             else 'NOT AS WANTED -- THE SCAN NOT READ')))
@@ -1159,7 +1159,7 @@ if __name__ == '__main__':
             sys.exit(0 if controls() else 1)
         elif sys.argv[1:] == ['write']:
             # ### b843: (R453)(15) "no page is read there by this act"; (2)(ff) "the plan tool for its table D and its table E"
-            sys.exit('### b843: THE ROUTE write READS THE PUBLIC PAGES OF TABLES B AND C: REFUSED AT THIS ACT BY (R453)(15) AND (2)(fl); NOTHING ASKED')
+            sys.exit('### b843: THE ROUTE write READS THE PUBLIC PAGES OF TABLES B AND C: REFUSED AT THIS ACT BY (R453)(15) AND (2)(fo); NOTHING ASKED')
         elif sys.argv[1:] in (['scan'], ['scan', 'write']):
             # ### b843: the planted control beside the keys control of group Q; the bank data/b843_reader_scan.txt
             PLANT_NOW = True
