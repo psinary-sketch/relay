@@ -113,34 +113,44 @@ SHORTQ = {   # ### b842 defects (e): each paper's short name as the question of 
     'SEVEN': 'The Instructions', 'LEVEL': 'The Level Curves', 'PAIR': 'The Pair', 'RES': 'The Residue', 'US': 'The Unconditional Surround',
     'THIRD': 'The Third Identity Element', 'OPP': 'Weil Positivity', 'WSC': 'Which Structure'}
 WORDS = {
-    # ### b843, (R453)(6)(d): the 2, each gate read printing no item, on the ruling`s delivery: the needle the clause`s own sentence,
+    # ### b843, (R453)(6)(d): the 15, each gate read printing no item, on the ruling`s delivery: the needle the clause`s own sentence,
     # ### standing once in the ferry; the carrier the seat`s own gate read, holding its line "## THE ITEMS: 0" once (relay
-    # ### data/b843_gate_read_<KEY>.txt, committed at relay d8b57db6). The 18 whose gate read prints an item
-    # ### (APTS, BAL, ARITY, INV, PATHS, SIMP, SIL, SI, ALP, EPS, SEVEN, LEVEL, PAIR, RES, US, THIRD, OPP, WSC) waits on the one question of (6)(e) and is set under it on its answer, by a later commit.
-    'EXH': (FERRY, 'data/b843_gate_read_EXH.txt', C6C, '(6)(d)',
-        '## THE ITEMS: 0 -- the gate of Exhaustive Enumeration as a Mathematical Method v3.10 prints no item; by (6)(d) it enters without a question.'),
+    # ### data/b843_gate_read_<KEY>.txt, committed at relay 162c5e48). The 2 whose gate read prints an item (APTS, BAL) wait on the one
+    # ### question of (6)(e), set below on its answer (data/b843_put_1.json).
+    'ARITY': (FERRY, 'data/b843_gate_read_ARITY.txt', C6C, '(6)(d)',
+        '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
+    'INV': (FERRY, 'data/b843_gate_read_INV.txt', C6C, '(6)(d)',
+        '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
+    'PATHS': (FERRY, 'data/b843_gate_read_PATHS.txt', C6C, '(6)(d)',
+        '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
+    'SIMP': (FERRY, 'data/b843_gate_read_SIMP.txt', C6C, '(6)(d)',
+        '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
+    'SIL': (FERRY, 'data/b843_gate_read_SIL.txt', C6C, '(6)(d)',
+        '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
+    'ALP': (FERRY, 'data/b843_gate_read_ALP.txt', C6C, '(6)(d)',
+        '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
+    'EPS': (FERRY, 'data/b843_gate_read_EPS.txt', C6C, '(6)(d)',
+        '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
     'EXCL': (FERRY, 'data/b843_gate_read_EXCL.txt', C6C, '(6)(d)',
-        '## THE ITEMS: 0 -- the gate of The Exclusion Argument for ξ(s), Step by Step v1.10 prints no item; by (6)(d) it enters without a question.'),
-    # ### b843, (R453)(6)(e): the 18 named on the author`s answer to the one question (data/b843_put_1.json,
-    # ### banked by fold.py record answers in data/b843_author_answers.txt, the needle once there)
-    'APTS': (ANSWERS, 'data/b843_put_1.json', 'Do the eighteen enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
-    'BAL': (ANSWERS, 'data/b843_put_1.json', 'Do the eighteen enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
-    'ARITY': (ANSWERS, 'data/b843_put_1.json', 'Do the eighteen enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
-    'INV': (ANSWERS, 'data/b843_put_1.json', 'Do the eighteen enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
-    'PATHS': (ANSWERS, 'data/b843_put_1.json', 'Do the eighteen enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
-    'SIMP': (ANSWERS, 'data/b843_put_1.json', 'Do the eighteen enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
-    'SIL': (ANSWERS, 'data/b843_put_1.json', 'Do the eighteen enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
-    'SI': (ANSWERS, 'data/b843_put_1.json', 'Do the eighteen enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
-    'ALP': (ANSWERS, 'data/b843_put_1.json', 'Do the eighteen enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
-    'EPS': (ANSWERS, 'data/b843_put_1.json', 'Do the eighteen enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
-    'SEVEN': (ANSWERS, 'data/b843_put_1.json', 'Do the eighteen enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
-    'LEVEL': (ANSWERS, 'data/b843_put_1.json', 'Do the eighteen enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
-    'PAIR': (ANSWERS, 'data/b843_put_1.json', 'Do the eighteen enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
-    'RES': (ANSWERS, 'data/b843_put_1.json', 'Do the eighteen enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
-    'US': (ANSWERS, 'data/b843_put_1.json', 'Do the eighteen enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
-    'THIRD': (ANSWERS, 'data/b843_put_1.json', 'Do the eighteen enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
-    'OPP': (ANSWERS, 'data/b843_put_1.json', 'Do the eighteen enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
-    'WSC': (ANSWERS, 'data/b843_put_1.json', 'Do the eighteen enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
+        '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
+    'SEVEN': (FERRY, 'data/b843_gate_read_SEVEN.txt', C6C, '(6)(d)',
+        '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
+    'LEVEL': (FERRY, 'data/b843_gate_read_LEVEL.txt', C6C, '(6)(d)',
+        '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
+    'PAIR': (FERRY, 'data/b843_gate_read_PAIR.txt', C6C, '(6)(d)',
+        '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
+    'RES': (FERRY, 'data/b843_gate_read_RES.txt', C6C, '(6)(d)',
+        '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
+    'US': (FERRY, 'data/b843_gate_read_US.txt', C6C, '(6)(d)',
+        '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
+    'OPP': (FERRY, 'data/b843_gate_read_OPP.txt', C6C, '(6)(d)',
+        '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
+    'WSC': (FERRY, 'data/b843_gate_read_WSC.txt', C6C, '(6)(d)',
+        '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
+    # ### b843, (R453)(6)(e): the 2 named on the author`s answer to the one question (data/b843_put_1.json, banked by fold.py record answers
+    # ### in data/b843_author_answers.txt, the needle once there)
+    'APTS': (ANSWERS, 'data/b843_put_1.json', 'Do the two enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
+    'BAL': (ANSWERS, 'data/b843_put_1.json', 'Do the two enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
 }
 
 # ### a word typed by the author in place of a menu's answer: none at this act yet; '_T' is the planted control's alone (selftest (24))
