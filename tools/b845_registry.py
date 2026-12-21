@@ -1,12 +1,13 @@
 # -*- coding: utf-8 -*-
 """tools/b845_registry.py -- b845, (R455)(4)(d), (9)(d): ONE REGISTRY BLOCK FOR EACH EDITION WRITTEN, AS b822 WROTE ITS OWN.
 
-b845 ((R455)(2)(fr), "THE TOOLS OF b844 ARE THE TOOLS OF THIS ACT ... the registry tool ... each under this act's name and committed
-before its run"): carried from tools/b844_registry.py by the standing carry (data/b845_carry_registry.txt; b844 -> b845, b842 -> b844, R454
--> R455, R452 -> R454), then set by scratch setreg844.py: the parts' digests (part 2 3cf08051e965258a, the texts a1c36e11); the twenty rows'
-IDs in part 2's order, b842's twenty, each read again at HEAD by the control on each row; two version keys in the monograph and one in each
-other paper; the keys sentence by groups D, G and V in part 2's words for its groups (its head :3); no statement at this act; UNROWED b836's
-one file alone, each of the twenty taking a key. The blocks dated 2026-12-21, the act's date.
+b845 ((R455)(2)(fu), "THE TOOLS OF b844 ARE THE TOOLS OF THIS ACT ... the registry tool ... each under this act's name and committed
+before its run"): carried from tools/b844_registry.py by the standing carry (data/b845_carry_registry.txt; b844 -> b845, b843 -> b844, R454
+-> R455, R453 -> R454), then set by scratch setreg845.py: the parts' digests (part 2 e439b04d29601fc3, the texts 16e908f4); the twenty rows'
+IDs in part 2's order, b844's twenty, each read again at HEAD by the control on each row; two version keys in the monograph and one in each
+other paper; the keys sentence by groups H, K and V in part 2's words for its groups (its head :3); no statement at this act; UNROWED b836's
+one file alone, each of the twenty taking a key; each title read from the edition's own head, The Level Curves' new title among them; The
+Exclusion Argument's block naming v1.12 its source and v1.11 the edition inside ((2)(fu), (9)). The blocks dated 2026-12-21, the act's date.
 
 b844's paragraph, as carried (the carry reads its b844 as b845 and its (R454) as (R455)): b845 ((R455)(2)(fc), "the registry tool ... each under this act's name and committed before its run"): carried from tools/b837_registry.py
 by tools/standing/carry.py (data/b845_carry_registry.txt; the substitution b837 -> b845, R447 -> R455, written by --shifted), then set by
@@ -165,7 +166,7 @@ import hostmask as HM              # noqa: E402
 
 NL = '\n'
 ACT, DATE = 'b845', '2026-12-21'
-PARTS = (('data/b845_keys.txt', '3cf08051e965258a'), ('data/b845_texts.txt', 'a1c36e11'))   # ### b845: the delivery's two banked parts
+PARTS = (('data/b845_keys.txt', 'e439b04d29601fc3'), ('data/b845_texts.txt', '16e908f4'))   # ### b845: the delivery's two banked parts
 REG = 'REGISTRY.md'
 BANK_TXT, BANK_JSON = os.path.join(D, 'b845_registry.txt'), os.path.join(D, 'b845_registry.json')
 # ### (5)'s order: (source, edition, the row's ID as REGISTRY's row-update reader names it at the papers' HEAD 0528671c, read by scratch
@@ -185,7 +186,7 @@ _EJ = [p for p in _EJ_ALL if p.get('verdict') == 'EQUAL']
 RIDS = ('d1-1', '1.5c-16', 'd1-2', '1.5a-7', '1.5h-8', '1.5a-5', '1.5b-6', 'd1-7', 'd1-4', '1.5a-12', '1.5c-24', '1.5a-9', 'd1-5', '1.5g-4', '1.5e-7', '1.5a-8', '1.5a-6', 'd1-6', 'd1-8', 'd1-3')   # ### b845: in part 2's order, b842's twenty (scratch rids842.py), the same twenty papers here, each read again at HEAD by the control
 RIDMAP = dict(zip(KT.ORDER, RIDS))
 # ### part 2 labels one key of each paper `version`, and two of A Place to Stand's (PS-V1 at its head, PS-V2 at its foot)
-NV = {'day1/A_Place_to_Stand_v7_27.md': 2}   # ### b845: two version keys in the monograph, at its head and at its foot; one in each other paper
+NV = {'day1/A_Place_to_Stand_v7_28.md': 2}   # ### b845: two version keys in the monograph, at its head and at its foot; one in each other paper
 EDS = tuple((p['source'], p['edition'], RIDMAP[p['source']]) for p in _EJ)
 VERS = tuple(LG.version_of(p['edition']) for p in _EJ)
 # ### (4)(e): the files with no version in their names beside the sources; the keys tool's KEEP
@@ -195,6 +196,11 @@ GATE = ('The edition goes to the gate of `(R455)`(6) at this act; its source is 
         'enters there in its place by that clause alone: on the ruling\'s delivery where its gate prints no item ((6)(d)), else on the '
         'author\'s answer ((6)(e)).')
 GATE_CTRL = GATE_NEW = GATE
+EXCL_SRC = 'phase1.5/proofs/THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_12.md'   # ### b845, (R455)(2)(fu): its source v1.12, written at b844 and not entered; v1.11 stands inside
+GATE_EXCL = ('The edition goes to the gate of `(R455)`(6) at this act; its source is v1.12, written at act b844 and not entered, which keeps its '
+             'place in the papers\' repository as written; the edition the gated repository holds is v1.11, and this edition enters there in '
+             'the place of v1.11 by that clause alone: on the ruling\'s delivery where its gate prints no item ((6)(d)), else on the author\'s '
+             'answer ((6)(e)).')
 NEW_ENTRY = ()   # ### b817: no new entry; each edition in its source's place inside
 CTRL_ENTRY = ()
 FIVE = tuple(i for i, (s, n, _r) in enumerate(EDS, 1) if re.sub(r'_v\d+(?:_\d+)*\.md$', '', s) != re.sub(r'_v\d+(?:_\d+)*\.md$', '', n))
@@ -207,9 +213,9 @@ START = 1
 
 
 def kinds(rows):
-    c = dict(D=0, G=0, V=0)   # ### b845: part 2's groups, (R455)(2)(fr) "the groups D, G and V"
+    c = dict(H=0, K=0, V=0)   # ### b845: part 2's groups, (R455)(2)(fu) "the groups H, K and V"
     for r in rows:
-        m = re.search(r'-(D|G|V)\d', r['id'])
+        m = re.search(r'-(H|K|V)\d', r['id'])
         if m and r.get('verdict') == 'APPLIED':
             c[m.group(1)] += 1
     return c
@@ -224,7 +230,7 @@ def reg_block(n, src, new, rid, row_ln, row_cells, text, ekeys, tline=''):
          'record; fold into its table at next hand edit)' % (DATE, rid), '',
          'Appended; **no row above is edited.** The edition is a new file beside its source; neither the source nor the file the row\'s File '
          'cell names is edited; the new cells are read from the edition\'s own head. **The copy of record from this block:** `%s` (%s). Bank: '
-         'relay `data/b845_editions.json`. %s' % (new, ver, GATE_NEW if n in NEW_ENTRY else GATE_CTRL if n in CTRL_ENTRY else GATE), '',
+         'relay `data/b845_editions.json`. %s' % (new, ver, GATE_EXCL if src == EXCL_SRC else GATE_NEW if n in NEW_ENTRY else GATE_CTRL if n in CTRL_ENTRY else GATE), '',
          '| row | ID | File and Version cells as they stand | the source the edition is written from | the edition: version and file '
          '| the edition\'s title | the edition\'s version line |', '|:--|:--|:--|:--|:--|:--|:--|',
          '| `REGISTRY.md:%d` | %s | %s, %s | `%s` | %s (`%s`) | %s | `%s:%d` |' % (
@@ -311,17 +317,18 @@ def run(mode):
         kc = kinds(pb.get('rows', []))
         # ### b845: the group in (R455)(4)(c)'s words, named where the paper holds a key of it
         gparts = [w for g, w in (
-            ('D', 'group D, the wording of the three files the author read on 21 December 2026 for this papers act, each key naming in its '
-                  'reference the file and the item it enters, with the two items of the gates of act b844: where a row, a paragraph on a limit, '
-                  'a line for earlier readers or a closing clause stood behind a result the papers and the kernels hold, it says the result'),
-            ('G', 'group G, the shared Glossary block of six entries (Kernel, Grade, classK, Located statement, Control and Instruction) as the '
-                  'author read it on the same day, each key naming the entries it enters by their numbers in the block'),) if kc[g]]
+            ('H', 'group H, the wording of 21 December 2026 for the further papers act, each key naming in its reference the part and the '
+                  'place it enters: the nine mends that the gates and the builder of act b844 carried, and the places of part two, a count, a '
+                  'label, a row or a companion said as the paper\'s own tables say it, a word a reader outside the laboratory cannot know '
+                  'given as the mathematics, and a sentence that told the history of the work said as the result'),
+            ('K', 'group K, the Glossary: the entry Relay as the author passed it on the same day, and the mends of b844\'s Glossary names '
+                  'compared with the article taken off'),) if kc[g]]
         gk = '; '.join(gparts) or 'the version keys alone'
-        ek = ('**Keys of part 2 applied:** %d of %d (group D %d ; group G %d ; version %d); '
+        ek = ('**Keys of part 2 applied:** %d of %d (group H %d ; group K %d ; version %d); '
               'the edition at part 2\'s sha256, opening %s. **By `(R455)`(4)(c):** %s; '
               'no source and no file with no version in its name is edited, no key touches an image line and none writes a figure of a zero '
               '(relay `data/b845_keys.txt`, `data/b845_editions.txt`).' % (
-                  na, pb.get('keys') or 0, kc['D'], kc['G'], kc['V'], (pb.get('comp_sha') or '-')[:16], gk))
+                  na, pb.get('keys') or 0, kc['H'], kc['K'], kc['V'], (pb.get('comp_sha') or '-')[:16], gk))
         if ACCEPTED:
             ek = ek.replace("the edition at part 2's sha256, opening %s." % (pb.get('comp_sha') or '-')[:16],
                             "the edition at its composition's sha256, opening %s, accepted by the author's word [W9] (2026-12-15) in the place "
