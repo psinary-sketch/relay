@@ -1,0 +1,50 @@
+b845 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b844_glossary.py -> tools/b845_glossary.py (2026-12-21T23:36:41Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b844 -> b845, b843 -> b844, R454 -> R455, R453 -> R454); 191 lines, 12 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b844_tool_repairs.txt AND data/b844_repairdiff_glossary.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b844; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b844_glossary.py
+  +++ tools/b845_glossary.py
+  @@ -2,2 +2,2 @@
+  -"""b844, (R454)(5)(e): EACH GLOSSARY ENTRY A KEY OF GROUP G WROTE SET BESIDE ITS TEXT. One bank, data/b844_glossary.txt, written when
+  -the editions are written and before a gate is read (data/b844_misses.txt (3): a tool of this act, committed before its run).
+  +"""b845, (R455)(5)(e): EACH GLOSSARY ENTRY A KEY OF GROUP G WROTE SET BESIDE ITS TEXT. One bank, data/b845_glossary.txt, written when
+  +the editions are written and before a gate is read (data/b845_misses.txt (3): a tool of this act, committed before its run).
+  @@ -5,1 +5,1 @@
+  -For each of the 43 keys of group G (data/b844_keys.txt) it names each entry the key enters (the six names of block [G] among the entry
+  +For each of the 43 keys of group G (data/b845_keys.txt) it names each entry the key enters (the six names of block [G] among the entry
+  @@ -8,1 +8,1 @@
+  -(data/b844_texts.txt :13 to :18), DIFFERS otherwise. No difference, by (5)(e): the form of the paper's Glossary about the name; in a
+  +(data/b845_texts.txt :13 to :18), DIFFERS otherwise. No difference, by (5)(e): the form of the paper's Glossary about the name; in a
+  @@ -15,1 +15,1 @@
+  -Usage: python -X utf8 -I -u tools/b844_glossary.py [write]   (no argument: the dry run, nothing written)"""
+  +Usage: python -X utf8 -I -u tools/b845_glossary.py [write]   (no argument: the dry run, nothing written)"""
+  @@ -20,1 +20,1 @@
+  -import b844_keys as K
+  +import b845_keys as K
+  @@ -22,1 +22,1 @@
+  -OUT = os.path.join(D, 'b844_glossary.txt')
+  +OUT = os.path.join(D, 'b845_glossary.txt')
+  @@ -43,1 +43,1 @@
+  -    t = io.open(os.path.join(D, 'b844_texts.txt'), encoding='utf-8').read().split('\n')
+  +    t = io.open(os.path.join(D, 'b845_texts.txt'), encoding='utf-8').read().split('\n')
+  @@ -102,2 +102,2 @@
+  -    out = ['b844 -- (R454)(5)(e): EACH GLOSSARY ENTRY A KEY OF GROUP G WROTE SET BESIDE ITS TEXT (block [G], data/b844_texts.txt :13 to :18),'
+  -           ' read in each edition at PLACE-papers HEAD %s by tools/b844_glossary.py' % git('rev-parse', '--short=8', 'HEAD').strip(), '',
+  +    out = ['b845 -- (R455)(5)(e): EACH GLOSSARY ENTRY A KEY OF GROUP G WROTE SET BESIDE ITS TEXT (block [G], data/b845_texts.txt :13 to :18),'
+  +           ' read in each edition at PLACE-papers HEAD %s by tools/b845_glossary.py' % git('rev-parse', '--short=8', 'HEAD').strip(), '',
+  @@ -108,1 +108,1 @@
+  -    t = io.open(os.path.join(D, 'b844_keys.txt'), encoding='utf-8').read()
+  +    t = io.open(os.path.join(D, 'b845_keys.txt'), encoding='utf-8').read()
+  @@ -183,1 +183,1 @@
+  -        print('WRITTEN data/b844_glossary.txt %d bytes' % len(txt.encode('utf-8')))
+  +        print('WRITTEN data/b845_glossary.txt %d bytes' % len(txt.encode('utf-8')))
+
+### ### **CARRIED tools/b845_glossary.py ; LINES 191 ; CHANGED BY THE SUBSTITUTION 12 ; REPAIR SPANS AT b844 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**

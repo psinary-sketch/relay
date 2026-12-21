@@ -152,7 +152,7 @@ def main(argv):
     stamp = time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())
     eds = [e for e in json.load(io.open(os.path.join(RELAY, 'data', 'b845_editions.json'), encoding='utf-8'))['papers']
            if e.get('verdict') == 'EQUAL']   # ### (5): the editions written, nineteen; the control paper's composition differs by (4)(a)
-    if len(eds) != 20:   # ### b845 ((R455)(2)(fr), (5)(b)): the twenty editions written; the count and the bank's labels set, nothing else (scratch setchecks844.py)
+    if len(eds) != 20:   # ### b845 ((R455)(2)(fu), (5)(b)): the twenty editions written; the count and the bank's labels set, nothing else (scratch setchecks845.py)
         die('THE EDITIONS BANK NAMES %d EDITIONS WRITTEN, NOT 20' % len(eds))
     if TW:
         acc = [e for e in json.load(io.open(os.path.join(RELAY, 'data', 'b845_editions_accepted.json'), encoding='utf-8'))['papers']
@@ -260,7 +260,7 @@ def main(argv):
     txt = txt.replace('THE NINETEEN EDITIONS', 'THE TWENTY EDITIONS').replace('THE NINETEEN', 'THE TWENTY EDITIONS').replace(
         'the nineteen editions', 'the twenty editions').replace(
         '; (N2) HOLDS', '; (5)(b) THE ACT GOES ON ; (N3) IN ITS PART HOLDS').replace('; (N2) DOES NOT HOLD', '; (5)(b) CARRIED BY THE CLOSING ; (N3) DOES NOT HOLD').replace(
-        'beside the edition v7.10', 'beside the edition v7.28')   # ### b845: the labels of the bank set for this act's twenty editions; A Place to Stand v7.28 takes v7.27's place, beside which the firing control adds v7.0
+        'beside the edition v7.10', 'beside the edition v7.29')   # ### b845: the labels of the bank set for this act's twenty editions; A Place to Stand v7.29 takes v7.28's place, beside which the firing control adds v7.0
     # ### b823's line, as history (carried as b845): ... 'THE FIVE EDITIONS' ... .replace('beside the edition v7.10', 'beside the edition v7.16')
     # ### b822's line, as history (carried as b845): ... 'THE TEN EDITIONS' ... .replace('beside the edition v7.10', 'beside the edition v7.14')
     # ### b822's line, as history: ... 'THE TWENTY EDITIONS' ... .replace('beside the edition v7.10', 'beside the edition v7.13')

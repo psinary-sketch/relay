@@ -952,7 +952,7 @@ def scan820(write_it):
         AFTER.append((f, e['edition'], ed.decode('utf-8'), head_title(ed.decode('utf-8'))))
         if not (eq and dg):
             out('  INSIDE %s: equal to its source at the papers` HEAD %s ; its edition at the editions bank`s digest %s' % (f, eq, dg))
-    ok_in = ok_in and len(inside) == 20 and len(AFTER) == 20 and nkept == 0 and len(eds) == 20   # ### b845 ((R455)(2)(fr)): twenty editions, none kept (scratch setchecks844.py)
+    ok_in = ok_in and len(inside) == 20 and len(AFTER) == 20 and nkept == 0 and len(eds) == 20   # ### b845 ((R455)(2)(fu)): twenty editions, none kept (scratch setchecks845.py)
     # ### b845 mend, after its dry scan of 23:52:29Z printed "the two" (b834 defects (b), repeated): the count read from the editions bank
     out('  THE TWENTY: inside at the gated HEAD %s %d ; the %d of this act each equal in bytes to its source at the papers` HEAD %s and each with '
         'its edition at the editions bank`s digest, the other %d standing as they are: %s' % (ch.strip(), len(inside), len(eds), pph.strip(), nkept,
@@ -961,9 +961,9 @@ def scan820(write_it):
     # ### THE CONTROL OF (5)(c)
     # ### b845, (R455)(5)(c) "Its control is run before it against the twenty as they stand inside now": the keys of groups P and M (part 2
     # ### of (R455) has no group L), each whose anchor holds a token of the five kinds that its new text does not
-    out('## THE CONTROL OF (5)(c), OVER THE TWENTY AS THEY STAND INSIDE NOW: each key of groups D and G whose anchor holds a token of the five kinds '
+    out('## THE CONTROL OF (5)(c), OVER THE TWENTY AS THEY STAND INSIDE NOW: each key of groups H and K whose anchor holds a token of the five kinds '
         'that its new text does not, the scan to hit the token`s line in the paper inside with that kind and token')
-    LK = [k for k in l_keys() if re.search(r'-[DG]\d+$', k['id'])]   # ### b845: groups D and G, (R455)(2)(fr) "this act's groups are D and G ... the groups D, G and V"; the version keys apart
+    LK = [k for k in l_keys() if re.search(r'-[HK]\d+$', k['id'])]   # ### b845: groups H and K, (R455)(2)(fu) "this act's groups are H and K ... the groups H, K and V"; the version keys apart
     nk, nfound, nwant, none_ = 0, 0, 0, []
     cok = c1 and c2 and ok_in
     for k in LK:
@@ -987,8 +987,8 @@ def scan820(write_it):
             nfound += good
             cok &= good
             out('  %-13s | %s | %s :%d | %s | %s' % ('AS WANTED' if good else 'NOT AS WANTED', k['id'], os.path.basename(k['paper']), ln, kd, t))
-    out('  THE KEYS OF GROUPS D AND G WHOSE ANCHOR HOLDS NO TOKEN OF THE FIVE KINDS THAT ITS NEW TEXT DROPS: %d -- %s' % (len(none_), ', '.join(none_)))
-    out('### ### **THE CONTROL OF (5)(c): KEYS OF GROUPS D AND G %d ; TAKING OUT A TOKEN OF THE FIVE KINDS %d ; TOKENS %d, FOUND AT THEIR LINES %d ; %s.**' % (
+    out('  THE KEYS OF GROUPS H AND K WHOSE ANCHOR HOLDS NO TOKEN OF THE FIVE KINDS THAT ITS NEW TEXT DROPS: %d -- %s' % (len(none_), ', '.join(none_)))
+    out('### ### **THE CONTROL OF (5)(c): KEYS OF GROUPS H AND K %d ; TAKING OUT A TOKEN OF THE FIVE KINDS %d ; TOKENS %d, FOUND AT THEIR LINES %d ; %s.**' % (
         len(LK), nk, nwant, nfound, 'AS WANTED' if cok and nfound == nwant and nk else (
             'CANNOT FIRE: NO KEY OF THIS ACT TAKES OUT A TOKEN OF THE FIVE KINDS -- READ BY THE PLANTED CONTROL BELOW' if PLANT_NOW and nk == 0
             else 'NOT AS WANTED -- THE SCAN NOT READ')))
@@ -1070,7 +1070,7 @@ def scan820(write_it):
     out('### ### **b845 (R455)(5)(c): THE PLANTED CONTROLS %s ; THE CONTROL OF (5)(c) %s ; TABLE D %s ; TABLE E %s ; (N4) IN ITS PART %s.**' % (
         'AS WANTED' if c1 and c2 else 'NOT AS WANTED', 'AS WANTED' if cok else 'NOT AS WANTED',
         ('HITS %d' % D['hits']) if cok else 'NOT READ', ('STRINGS %d' % en) if E else 'NOT READ',
-        'HOLDS' if (cok and D['hits'] == 2 and sorted(re.sub(r'_v[\d_]+\.md$', '', w) for w in D['where']) == ['THE_CONTROL_AT_DISCRIMINANT_MINUS_23', 'THE_RESIDUE_OF_RH']) else 'DOES NOT HOLD'))   # ### b845, (R455)(5)(c) and N4: the two hits of b844's table D, one in The Control and one in The Residue, wanted and no other (b844's defect (e))
+        'HOLDS' if (cok and D['hits'] == 4 and sorted(re.sub(r'_v[\d_]+\.md$', '', w) for w in D['where']) == ['Silence_of_Foundations', 'Silence_of_Foundations', 'THE_CONTROL_AT_DISCRIMINANT_MINUS_23', 'THE_RESIDUE_OF_RH']) else 'DOES NOT HOLD'))   # ### b845, (R455)(5)(c) and N4: the two hits of b844's table D, one in The Control and one in The Residue, and the two SF-H6 and SF-H7 write in The Silence of Foundations, wanted and no other (b843's defect (e))
     t = NL.join(OUT) + NL
     bad = leak(t, I) + ([] if not re.search(r'(?<![\w\-])%s(?![\w\-])' % re.escape(acct), t, re.I) else ['account'])
     if bad:
@@ -1160,7 +1160,7 @@ if __name__ == '__main__':
             sys.exit(0 if controls() else 1)
         elif sys.argv[1:] == ['write']:
             # ### b845: (R455)(15) "no page is read there by this act"; (2)(ff) "the plan tool for its table D and its table E"
-            sys.exit('### b845: THE ROUTE write READS THE PUBLIC PAGES OF TABLES B AND C: REFUSED AT THIS ACT BY (R455)(15) AND (2)(fr); NOTHING ASKED')
+            sys.exit('### b845: THE ROUTE write READS THE PUBLIC PAGES OF TABLES B AND C: REFUSED AT THIS ACT BY (R455)(15) AND (2)(fu); NOTHING ASKED')
         elif sys.argv[1:] in (['scan'], ['scan', 'write']):
             # ### b845: the planted control beside the keys control of group Q; the bank data/b845_reader_scan.txt
             PLANT_NOW = True

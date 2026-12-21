@@ -109,7 +109,7 @@ PP = _WL.PP   # ### b845: the papers' place read from the worklist, so that no h
 PP_REV = subprocess.run(['git', '-C', PP, 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()[:8]   # ### the editions' commit, read at the run
 EDS = [e for e in json.load(io.open('D:/relay/data/b845_editions.json', encoding='utf-8'))['papers']
        if e.get('verdict') == 'EQUAL']   # ### (4)(d): the editions written, nineteen; the control paper's composition differs by (4)(a)
-N_EDS = 20   # ### b845 ((R455)(2)(fr), (5)(a)): the twenty editions written, each EQUAL to part 2; the count and the label set, nothing else (scratch setchecks844.py)
+N_EDS = 20   # ### b845 ((R455)(2)(fu), (5)(a)): the twenty editions written, each EQUAL to part 2; the count and the label set, nothing else (scratch setchecks845.py)
 # ### b817 mend, THE AUTHOR'S WORD [W9] (15:55:20Z): "run the re-pin reader ... over it": with --accepted, the one edition of
 # ### data/b845_editions_accepted.json, The Control at Discriminant -23 v1.11, read the same way and banked apart (_accepted)
 ACC = '--accepted' in sys.argv
