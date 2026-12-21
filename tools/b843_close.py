@@ -120,7 +120,10 @@ DEFAULTS = (
 STOPS = 'NOT USED: no stop'   # ### set at the close where a stop is met
 DOUBTS = 'NOT USED'           # ### set at the close where a doubt is entered as an event
 CHAIN_READS = ('the boundary :178774 met at the word, its chain read late (defect (a)) ; the boundary :179513 (05:57:45Z), the chain read the next call, KEPT ; '
-               'each later boundary set here at the close from the session file by the Edit tool, committed before its run')   # ### b843: set at the close
+               'the boundary :180454 (06:43:11Z), the chain read the first new call (:180518), KEPT (events (17)) ; the boundary :181323 (07:05:05Z), '
+               'the chain read the first new call (:181405), KEPT (events (29)) ; the boundary :182516 (08:04:46Z), the first new call a search '
+               '(:182665), the chain read after the entries of the two, LATE (defect (j)) ; each boundary after this setting entered at the close '
+               'from the session file')   # ### b843: set at component 4 from the session file by scratch cmds.py and the chain read
 
 def done_captures(name):
     """the stamps of the captures in a push bank whose block reads DONE (a refused push read apart)"""
