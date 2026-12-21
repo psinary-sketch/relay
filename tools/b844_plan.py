@@ -952,7 +952,7 @@ def scan820(write_it):
         AFTER.append((f, e['edition'], ed.decode('utf-8'), head_title(ed.decode('utf-8'))))
         if not (eq and dg):
             out('  INSIDE %s: equal to its source at the papers` HEAD %s ; its edition at the editions bank`s digest %s' % (f, eq, dg))
-    ok_in = ok_in and len(inside) == 20 and len(AFTER) == 20 and nkept == 3 and len(eds) == 17   # ### b844 ((R454)(2)(fo)): seventeen editions, the three that take no key kept as they stand inside (scratch setchecks843.py)
+    ok_in = ok_in and len(inside) == 20 and len(AFTER) == 20 and nkept == 0 and len(eds) == 20   # ### b844 ((R454)(2)(fr)): twenty editions, none kept (scratch setchecks844.py)
     # ### b844 mend, after its dry scan of 23:52:29Z printed "the two" (b834 defects (b), repeated): the count read from the editions bank
     out('  THE TWENTY: inside at the gated HEAD %s %d ; the %d of this act each equal in bytes to its source at the papers` HEAD %s and each with '
         'its edition at the editions bank`s digest, the other %d standing as they are: %s' % (ch.strip(), len(inside), len(eds), pph.strip(), nkept,
@@ -961,9 +961,9 @@ def scan820(write_it):
     # ### THE CONTROL OF (5)(c)
     # ### b844, (R454)(5)(c) "Its control is run before it against the twenty as they stand inside now": the keys of groups P and M (part 2
     # ### of (R454) has no group L), each whose anchor holds a token of the five kinds that its new text does not
-    out('## THE CONTROL OF (5)(c), OVER THE TWENTY AS THEY STAND INSIDE NOW: each key of group C whose anchor holds a token of the five kinds '
+    out('## THE CONTROL OF (5)(c), OVER THE TWENTY AS THEY STAND INSIDE NOW: each key of groups D and G whose anchor holds a token of the five kinds '
         'that its new text does not, the scan to hit the token`s line in the paper inside with that kind and token')
-    LK = [k for k in l_keys() if re.search(r'-C\d+$', k['id'])]   # ### b844: group C, (R454)(2)(fo) "this act's group is C ... the groups C and V"; the version keys apart
+    LK = [k for k in l_keys() if re.search(r'-[DG]\d+$', k['id'])]   # ### b844: groups D and G, (R454)(2)(fr) "this act's groups are D and G ... the groups D, G and V"; the version keys apart
     nk, nfound, nwant, none_ = 0, 0, 0, []
     cok = c1 and c2 and ok_in
     for k in LK:
@@ -987,8 +987,8 @@ def scan820(write_it):
             nfound += good
             cok &= good
             out('  %-13s | %s | %s :%d | %s | %s' % ('AS WANTED' if good else 'NOT AS WANTED', k['id'], os.path.basename(k['paper']), ln, kd, t))
-    out('  THE KEYS OF GROUP C WHOSE ANCHOR HOLDS NO TOKEN OF THE FIVE KINDS THAT ITS NEW TEXT DROPS: %d -- %s' % (len(none_), ', '.join(none_)))
-    out('### ### **THE CONTROL OF (5)(c): KEYS OF GROUP C %d ; TAKING OUT A TOKEN OF THE FIVE KINDS %d ; TOKENS %d, FOUND AT THEIR LINES %d ; %s.**' % (
+    out('  THE KEYS OF GROUPS D AND G WHOSE ANCHOR HOLDS NO TOKEN OF THE FIVE KINDS THAT ITS NEW TEXT DROPS: %d -- %s' % (len(none_), ', '.join(none_)))
+    out('### ### **THE CONTROL OF (5)(c): KEYS OF GROUPS D AND G %d ; TAKING OUT A TOKEN OF THE FIVE KINDS %d ; TOKENS %d, FOUND AT THEIR LINES %d ; %s.**' % (
         len(LK), nk, nwant, nfound, 'AS WANTED' if cok and nfound == nwant and nk else (
             'CANNOT FIRE: NO KEY OF THIS ACT TAKES OUT A TOKEN OF THE FIVE KINDS -- READ BY THE PLANTED CONTROL BELOW' if PLANT_NOW and nk == 0
             else 'NOT AS WANTED -- THE SCAN NOT READ')))
@@ -1027,7 +1027,7 @@ def scan820(write_it):
         cok = cok and pok and pw == pf == 100
     else:
         cok = cok and nfound == nwant and nk > 0
-    D = dict(hits=0, papers=0, apart={})
+    D = dict(hits=0, papers=0, apart={}, where=[])
     if cok:
         out('## TABLE D, WIDENED, OVER THE TWENTY AS THEY WOULD STAND INSIDE AFTER THIS ACT: paper | edition | hits ; each hit by line, kind and token ; apart, by kind and count')
         tot = {}
@@ -1041,6 +1041,7 @@ def scan820(write_it):
             for ln, kd, ts in H:
                 tot[kd] = tot.get(kd, 0) + 1
                 out('      HIT :%d %s: %s' % (ln, kd, ', '.join(ts)[:200]))
+                D['where'].append(os.path.basename(edp))
             D['hits'] += len(H)
             D['papers'] += 1 if H else 0
         out('### ### **TABLE D, WIDENED: PAPERS 20 READ ; HITS %d IN %d PAPERS (%s) ; APART AND NO HIT: %s.**' % (
@@ -1069,7 +1070,7 @@ def scan820(write_it):
     out('### ### **b844 (R454)(5)(c): THE PLANTED CONTROLS %s ; THE CONTROL OF (5)(c) %s ; TABLE D %s ; TABLE E %s ; (N4) IN ITS PART %s.**' % (
         'AS WANTED' if c1 and c2 else 'NOT AS WANTED', 'AS WANTED' if cok else 'NOT AS WANTED',
         ('HITS %d' % D['hits']) if cok else 'NOT READ', ('STRINGS %d' % en) if E else 'NOT READ',
-        'HOLDS' if (cok and D['hits'] == 0) else 'DOES NOT HOLD'))
+        'HOLDS' if (cok and D['hits'] == 2 and sorted(re.sub(r'_v[\d_]+\.md$', '', w) for w in D['where']) == ['THE_CONTROL_AT_DISCRIMINANT_MINUS_23', 'THE_RESIDUE_OF_RH']) else 'DOES NOT HOLD'))   # ### b844, (R454)(5)(c) and N4: the two hits of b843's table D, one in The Control and one in The Residue, wanted and no other (b843's defect (e))
     t = NL.join(OUT) + NL
     bad = leak(t, I) + ([] if not re.search(r'(?<![\w\-])%s(?![\w\-])' % re.escape(acct), t, re.I) else ['account'])
     if bad:
@@ -1159,7 +1160,7 @@ if __name__ == '__main__':
             sys.exit(0 if controls() else 1)
         elif sys.argv[1:] == ['write']:
             # ### b844: (R454)(15) "no page is read there by this act"; (2)(ff) "the plan tool for its table D and its table E"
-            sys.exit('### b844: THE ROUTE write READS THE PUBLIC PAGES OF TABLES B AND C: REFUSED AT THIS ACT BY (R454)(15) AND (2)(fo); NOTHING ASKED')
+            sys.exit('### b844: THE ROUTE write READS THE PUBLIC PAGES OF TABLES B AND C: REFUSED AT THIS ACT BY (R454)(15) AND (2)(fr); NOTHING ASKED')
         elif sys.argv[1:] in (['scan'], ['scan', 'write']):
             # ### b844: the planted control beside the keys control of group Q; the bank data/b844_reader_scan.txt
             PLANT_NOW = True
