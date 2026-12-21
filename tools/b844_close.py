@@ -409,8 +409,8 @@ def closing(mode):
     close_h = C.hours(OPENING, begun) - sum((w['wait'] or 0.0) for w in W if w['ask'] and C.ts(w['ask']) <= C.ts(begun)) / 3600.0
     close_kept = close_h <= CLOSE_BY_H
     last_gate = max(x for x in gb.values() if x) if any(gb.values()) else None
-    recommended = ('a short papers act for what this act`s gates carry, its wording going to the author ahead' if n_items else
-                   'the act that prepares the records, under its own ruling, after the navigator`s read of the papers this act changed')
+    recommended = ('the further papers act for the internal references and the history, with what this act`s gates carry, its wording '
+                   'to the author ahead (the author chose it on 21 December, (R454)(14))')   # ### b844: (14) recommends it in each case
     if rw and rw['end'] and rans:
         root_d, root_line = 'NOT USED: the root answered at %s' % rw['end'][11:], '"%s"' % rans
     else:
