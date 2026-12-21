@@ -117,7 +117,7 @@ CFG = {
     'own': dict(
         act='b844', ruling='R454', date='2026-12-21', prose='D', entered='',
         keys_sha='3cf08051e965258a', n_keys=144, groups=dict(D=80, G=43, V=21),
-        order=None, items=None, theta=(), ed=None,
+        order=None, items=dict(SEVEN=1, INV=1, RES=3, US=3, EXCL=-1), nogate=('EXCL',), theta=(), ed=None,
         last_rx=r'^\*\*Dated line \(2026-12-21, b843, `\(R453\)`\(9\)\) — WHICH STRUCTURE CONFINES THE ZEROS\? v3\.1\.21: ITS DEPOSITED EDITION IS v2\.3\.\*\*',
         bank='b844_errata'),
 }
@@ -205,7 +205,17 @@ def run(mode, how):
          'PLANTED: the group read from the id`s letter, an id with no letter read as none')
 
     def items_of(key):
-        t = io.open(os.path.join(RELAY, 'data', '%s_gate_read_%s.txt' % (A, key)), encoding='utf-8').read()
+        # ### b844: a paper that went to no gate ((R454)(5)(b), the builder refusing its row) reads -1; an amendment bank of (6)(b), where
+        # ### one stands beside the gate read, gives the items after it (data/b844_gate_read_<KEY>_amend.txt), the read banked standing
+        gp = os.path.join(RELAY, 'data', '%s_gate_read_%s.txt' % (A, key))
+        if key in C['nogate']:
+            return -1 if not os.path.exists(gp) else None
+        ap = os.path.join(RELAY, 'data', '%s_gate_read_%s_amend.txt' % (A, key))
+        if os.path.exists(ap):
+            t = io.open(ap, encoding='utf-8').read()
+            L = [l for l in t.split(NL) if l.startswith('## THE ITEMS AFTER THE AMENDMENT: ')]
+            return int(L[0].split()[5]) if len(L) == 1 else None
+        t = io.open(gp, encoding='utf-8').read()
         L = [l for l in t.split(NL) if l.startswith('## THE ITEMS: ')]
         return int(L[0].split()[3]) if len(L) == 1 else None
     IT = dict((k, items_of(k)) for k in order)
@@ -300,7 +310,11 @@ def run(mode, how):
         if gl:
             s += ' Its Glossary took the shared entries of block [G]: %s.' % '; '.join(gl)
         n = IT[key]
-        if n == 0:
+        if n == -1:
+            s += (' It went to no gate: the builder\'s check refused its row E15, the row\'s declaration standing at no line the row states '
+                  '(`(%s)`(5)(b), relay `data/%s_builder_check.txt`); it did not enter the gated repository, its predecessor standing there, '
+                  'and the closing carries the row to the navigator.' % (R, A))
+        elif n == 0:
             s += (' Its gate printed no item, and it entered the gated repository by `(%s)`(6)(d) (relay `data/%s_gate_read_%s.txt`, '
                   '`data/%s_safe.txt`).' % (R, A, key, A))
         else:
@@ -322,6 +336,8 @@ def run(mode, how):
          'paper`s line alone, each closing on a key of group D of its own paper')
     case(sum(1 for l in lines if THETA in l) == len(C['theta']), 'the theta law said in the lines of %s and no other' % (', '.join(C['theta']) or 'none'))
     case(all(('(6)(e)' in l) == (IT[k] > 0) for k, l in zip(order, lines)), 'the papers entered on the answer say so in their lines, and no other')
+    case(all(('went to no gate' in l) == (IT[k] == -1) for k, l in zip(order, lines)) and sum(1 for v in IT.values() if v == -1) == len(C['nogate']),
+         'the paper that went to no gate ((5)(b)) says so in its line, and no other (%s)' % ', '.join(C['nogate']))
     case(all(l.count('`') % 2 == 0 for l in lines) and '`a` b`'.count('`') % 2 == 1, 'each dated line`s code spans closed ; PLANTED: an odd count is found')
     add = ''.join(NL + p + NL for p in lines)
     new = er + add.encode('utf-8')
