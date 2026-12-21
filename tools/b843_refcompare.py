@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
-"""b843, (R453)(6): set by scratch mk_gate842.py after the carry: its count 20 and its labels, the twenty of this act; the first paper of
+"""b843, (R453)(6): set by scratch mk_gate843.py: its count 17 and its labels, the seventeen of this act.
+
+b843, (R453)(6): set by scratch mk_gate842.py after the carry: its count 20 and its labels, the twenty of this act; the first paper of
 part 2 A Place to Stand, its label "Place", as at b840.
 
 b843, (R453)(2)(ff): set by scratch mk_gate840.py after the carry: its count 7 and its labels, the seven of this act. b843, (R453)(2)(fc): set by scratch mk_gate839.py after the carry: the carry's label "(R453)(2)(ew)" read as (2)(fc); its count 17
@@ -69,7 +71,7 @@ BANK = os.path.join(D, 'b843_refcompare.txt')
 ACC = '--accepted' in sys.argv
 if ACC:
     BANK = os.path.join(D, 'b843_refcompare_accepted.txt')
-NED = 1 if ACC else 20   # ### b843, (R453)(6): the twenty editions written
+NED = 1 if ACC else 17   # ### b843, (R453)(6): the seventeen editions written
 MAPS = (('b777', '(R387)'), ('b778', '(R388)'), ('b780', '(R390)'))
 HIST = 'named for the history'
 STOPW = {'the', 'of', 'a', 'an', 'and', 'on', 'in', 'to', 'v'}
@@ -166,7 +168,7 @@ def run(mode):
                if e.get('verdict') == 'ACCEPTED BY THE AUTHOR`S WORD [W9]' and e.get('read_back')]
     case(len(eds) == NED and len(set(e['edition'] for e in eds)) == NED,
          'the control paper`s edition v1.11, accepted by the author`s word [W9]' if ACC else
-         'the twenty editions written by part 2 in its order, each EQUAL to part 2`s digest')
+         'the seventeen editions written by part 2 in its order, each EQUAL to part 2`s digest')
     laid, mapread = [], []
     for act, rl in MAPS:
         tx, dg = RW.texts_at_digest(act)
@@ -224,7 +226,7 @@ def run(mode):
         papers.append((e, title, mp, res, t, pr))
         table.append('  %s | %s | %s' % (e['edition'], version(e['edition']), ('%s %s %s :%d' % (pr[0][1], pr[0][2]['label'], pr[0][2]['version'],
                                                                                            pr[0][2]['line'])) if pr else 'NO MAP LINE PAIRS'))
-    case(len(papers) == NED, '%s compared' % ('one paper' if ACC else 'the twenty papers'))
+    case(len(papers) == NED, '%s compared' % ('one paper' if ACC else 'the seventeen papers'))
     # ### planted controls on the first paper
     if papers:
         e0, t0n, mp0, res0, t0, _pr0 = papers[0]
@@ -257,7 +259,7 @@ def run(mode):
          'PLANTED: find_rows reads a row by its authors and year')
     stamp = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
     phead = subprocess.run(['git', '-C', K.PP, 'rev-parse', '--short=8', 'HEAD'], capture_output=True).stdout.decode().strip()
-    out = ['%s -- (R453)(2)(cx), AS b782`S (7) RAN IT: EACH REFERENCE LINE OF THE TWENTY PAPERS SET BESIDE THE MAPS OF (R387), (R388) AND (R390) BY '
+    out = ['%s -- (R453)(2)(cx), AS b782`S (7) RAN IT: EACH REFERENCE LINE OF THE SEVENTEEN PAPERS SET BESIDE THE MAPS OF (R387), (R388) AND (R390) BY '
            'tools/refcompare.py`s COMPARISON, AS KEPT, through tools/b843_refcompare.py %s (%s); the papers` HEAD %s' % (ACT, mode, stamp, phead), '',
            '### THE KEPT VERDICT: AGREES or DIFFERS for a line a map holds; NOT IN THE MAP for one no map holds, which (6)(b) gives to the seat`s hand',
            '### read against BIBLIOGRAPHY.md and the source banks, printed beside each such line and outside every verdict. Opening words only of',

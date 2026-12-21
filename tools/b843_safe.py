@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
-"""b843's own: carried from tools/b840_safe.py by scratch carry842.py (b840 -> b843, b839 -> b842, R450 -> R453, R449 -> R452; the carried
+"""b843, (R453)(6)(d): set by scratch mk_safe843.py: the counts of (19), (20) and (21) to seventeen; the cites at :109 and :756 b842`s.
+
+b843's own: carried from tools/b840_safe.py by scratch carry842.py (b840 -> b843, b839 -> b842, R450 -> R453, R449 -> R452; the carried
 words below are b840's and earlier acts' with the act names shifted by the substitution, and stand as history) and set by scratch
 mk_safe842.py for the 2 keys of tools/b843_gate.py whose gate reads print no item (EXH, EXCL), under (6)(d); the 18 whose gate read prints an
 item (APTS, BAL, ARITY, INV, PATHS, SIMP, SIL, SI, ALP, EPS, SEVEN, LEVEL, PAIR, RES, US, THIRD, OPP, WSC) wait on the one question of (6)(e). The controls that read one paper kept at Balance and Positivity, now v1.0.15 (29412 bytes,
@@ -106,7 +108,7 @@ FERRY = 'data/b843_ferry.txt'
 C6C = "An edition whose gate prints no item enters on this ruling's delivery"   # ### (R453)(6)(d), once in the ferry; b843: read once in data/b843_ferry.txt by the Grep tool and by mk_safe828.py
 # ### the key's word: (the words bank, the bank that carries it -- the composer's question --, the needle, the clause). The key enters only where
 # ### its needle stands once in its words bank and the carrying bank stands.
-SHORTQ = {   # ### b843 defects (e): each paper's short name as the question of (6)(e) (data/b843_put_1.json) opened its line with it
+SHORTQ = {   # ### b842 defects (e): each paper's short name as the question of (6)(e) (data/b842_put_1.json) opened its line with it
     'ARITY': 'Index Arity', 'INV': 'Invariance Barriers', 'SIMP': 'Simplicity', 'SI': 'Spectral Inertness', 'ALP': 'The Alpöge Archive',
     'SEVEN': 'The Instructions', 'LEVEL': 'The Level Curves', 'PAIR': 'The Pair', 'RES': 'The Residue', 'US': 'The Unconditional Surround',
     'THIRD': 'The Third Identity Element', 'OPP': 'Weil Positivity', 'WSC': 'Which Structure'}
@@ -727,13 +729,13 @@ def selftest(*a):
          and restore_set_ok(['?? N.md', ' D E.md', ' M ' + M0], 'N.md', 'E.md') and restore_set_ok(['?? N.md', ' D E.md'], 'N.md', 'E.md')
          and not restore_set_ok(['A  N.md', ' D E.md', ' M ' + M0], 'N.md', 'E.md') and not restore_set_ok(['?? N.md', ' D E.md', ' M Z.md'], 'N.md', 'E.md')
          and not restore_set_ok(['?? N.md', ' M ' + M0], 'N.md', 'E.md'))
-    case('(19) the twenty keys are the gate tool`s, in (6)`s order, with its titles, papers and earlier editions; no new entry, each key`s '
+    case('(19) the seventeen keys are the gate tool`s, in (6)`s order, with its titles, papers and earlier editions; no new entry, each key`s '
          'earlier edition a paper`s name and no two the same',
-         lambda: ORDER == GT.ORDER and len(ORDER) == 20 and TITLES == GT.TITLES
+         lambda: ORDER == GT.ORDER and len(ORDER) == 17 and TITLES == GT.TITLES
          and EDITIONS == GT.EDITIONS and EARLIER == GT.EARLIER and set(EARLIER) == set(ORDER) and COMPANIONS == ()
-         and all(EARLIER[k].endswith('.md') and EARLIER[k] not in NOT_PAPERS for k in EARLIER) and len(set(EARLIER.values())) == 20)
+         and all(EARLIER[k].endswith('.md') and EARLIER[k] not in NOT_PAPERS for k in EARLIER) and len(set(EARLIER.values())) == 17)
     case('(20) (S)(4) PLANTED, the addition b782 made, kept as a control: the changed set the new file and the maps moved, no removal; a set with '
-         'a removal refused; one paper more than the parent`s; each of the twenty editions read with its earlier edition, none with none',
+         'a removal refused; one paper more than the parent`s; each of the seventeen editions read with its earlier edition, none with none',
          lambda: changed_want('N.md', None) == sorted(['N.md'] + list(MAPS)) and changed_ok(['N.md', M0, M1], 'N.md', None)
          and not changed_ok(['N.md', 'E.md', M0], 'N.md', None) and papers_want(['GATE.md', 'P.md', 'Q.md'] + list(MAPS), None) == 3
          and all(earlier_state(k)[0] == EARLIER.get(k) for k in ORDER) and [k for k in ORDER if earlier_state(k)[0] is None] == [])
@@ -746,14 +748,14 @@ def selftest(*a):
         M = list(SL)
         M[n - 1] = M[n - 1] + ' ' + s
         return NL.join(M)
-    case('(21) each of the twenty papers at the papers` HEAD read, none empty; the screen passing each, none carrying an identifier kind; no '
+    case('(21) each of the seventeen papers at the papers` HEAD read, none empty; the screen passing each, none carrying an identifier kind; no '
          'placing at this act (placed now: %s)' % (', '.join(sorted(PLACED)) or 'none'),
          lambda: all(b for b in blobs6) and all(ids_screen(k, b.decode('utf-8')) == [] for k, b in zip(ORDER, blobs6))
          and all(BG.ids_hit(b.decode('utf-8')) == [] for k, b in zip(ORDER, blobs6)) and PLACED == {})
     case('(22) PLANTED: each identifier the keys tool reads, set at BAL`s :64 and at its last line, refused',
          lambda: all(ids_screen('BAL', plant(64, x)) != [] and ids_screen('BAL', plant(len(SL), x)) != [] for x in I if x))
 
-    def short_named(k, qt):   # ### b843 defects (e), scratch mk_safe842_short.py: the question of (6)(e) named thirteen papers by a short name
+    def short_named(k, qt):   # ### b842 defects (e), scratch mk_safe842_short.py: the question of (6)(e) named thirteen papers by a short name
         # ### and the edition's version at a line's opening; carried where that line stands once, its version the edition's own file name's
         if k not in SHORTQ:
             return False
