@@ -88,7 +88,7 @@ def own(case):
     rp = one('b842_repin.txt', r'ROWS (\d+) ; DISPOSITIONS (\d+): SAME (\d+), MOVED 0, STATEMENT DIFFERS 0, GONE 0, UNREAD 0', 'the re-pin reader')
     bc = one('b842_builder_check.txt', r'THE TWENTY EDITIONS REFUSED (\d+), THE ACT GOES ON', 'the builder`s check')
     sc = one('b842_reader_scan.txt', r'TABLE D HITS (\d+) ; TABLE E STRINGS (\d+) ;', 'the reader`s scan')
-    se = one('b842_sentences.txt', r'READINGS (\d+) \(FIVE PARTS A KEY\) ; SAME (\d+) ; DIFFERS (\d+) ; NOT APPLICABLE (\d+)', 'the check of (5)(d)')
+    se = one('b842_sentences.txt', r'READINGS (\d+) \(FIVE PARTS A KEY\) ; SAME (\d+) ; DIFFERS (\d+) \(at [^)]*\) ; NOT APPLICABLE (\d+)', 'the check of (5)(d)')
     sr = one('b842_search.txt', r'; LINES (\d+) ; ITEMS (\d+) ; NO ITEM (\d+) ; BESIDE (\d+) ; UNREAD 0', 'the search of (7)')
     rg = one('b842_registry.txt', r'REGISTRY BLOCKS (\d+), EACH NAMING ITS EDITION THE COPY OF RECORD', 'the registry blocks')
     eo = one('b842_errata.txt', r'DATED LINES (\d+) ; ENTRIES FILED 0 ; ERRATA\.md :(\d+) TO :(\d+) ; READ BACK EQUAL', 'this act`s dated lines')
