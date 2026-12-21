@@ -106,6 +106,10 @@ FERRY = 'data/b842_ferry.txt'
 C6C = "An edition whose gate prints no item enters on this ruling's delivery"   # ### (R452)(6)(d), once in the ferry; b842: read once in data/b842_ferry.txt by the Grep tool and by mk_safe828.py
 # ### the key's word: (the words bank, the bank that carries it -- the composer's question --, the needle, the clause). The key enters only where
 # ### its needle stands once in its words bank and the carrying bank stands.
+SHORTQ = {   # ### b842 defects (e): each paper's short name as the question of (6)(e) (data/b842_put_1.json) opened its line with it
+    'ARITY': 'Index Arity', 'INV': 'Invariance Barriers', 'SIMP': 'Simplicity', 'SI': 'Spectral Inertness', 'ALP': 'The Alpöge Archive',
+    'SEVEN': 'The Instructions', 'LEVEL': 'The Level Curves', 'PAIR': 'The Pair', 'RES': 'The Residue', 'US': 'The Unconditional Surround',
+    'THIRD': 'The Third Identity Element', 'OPP': 'Weil Positivity', 'WSC': 'Which Structure'}
 WORDS = {
     # ### b842, (R452)(6)(d): the 2, each gate read printing no item, on the ruling`s delivery: the needle the clause`s own sentence,
     # ### standing once in the ferry; the carrier the seat`s own gate read, holding its line "## THE ITEMS: 0" once (relay
@@ -749,6 +753,16 @@ def selftest(*a):
     case('(22) PLANTED: each identifier the keys tool reads, set at BAL`s :64 and at its last line, refused',
          lambda: all(ids_screen('BAL', plant(64, x)) != [] and ids_screen('BAL', plant(len(SL), x)) != [] for x in I if x))
 
+    def short_named(k, qt):   # ### b842 defects (e), scratch mk_safe842_short.py: the question of (6)(e) named thirteen papers by a short name
+        # ### and the edition's version at a line's opening; carried where that line stands once, its version the edition's own file name's
+        if k not in SHORTQ:
+            return False
+        mv = re.search(r'_v(\d+(?:_\d+)+)\.md$', EDITIONS[k])
+        if not mv:
+            return False
+        head = '%s v%s:' % (SHORTQ[k], mv.group(1).replace('_', '.'))
+        return [ln.startswith(head) for ln in qt.split(NL)].count(True) == 1 and qt.count(head) == 1
+
     def carried(k):
         if WORDS[k][3] == '(6)(d)':   # ### its gate read holding its line once, the line opening THE ITEMS: 0
             cp = os.path.join(RELAY, *WORDS[k][1].split('/'))
@@ -765,7 +779,7 @@ def selftest(*a):
             # ### "ξ(s)" read as "xi" on both sides, the thirty characters of the title still wanted in the question
             return s.replace('−', '-').replace('ξ(s)', 'xi').replace('ξ', 'xi').replace('ö', 'o').lower().replace('xi(s)', 'xi')
         return len([x for x in q if WORDS[k][2].split('"="')[0] in x['question']
-                    and plain(TITLES[k].split(':')[0])[:30] in plain(x['question'])]) == 1   # ### b842: plain before the cut, so the cut falls past "(s)"
+                    and (plain(TITLES[k].split(':')[0])[:30] in plain(x['question']) or short_named(k, x['question']))]) == 1   # ### b842: plain before the cut, so the cut falls past "(s)"
     case('(23) each key in WORDS carried: a (6)(d) key by the line THE ITEMS: 0 once in the bank beside its gate read; a (6)(e) key by its composer question: one question of its bank, holding the needle`s question and the paper`s title; no needle '
          'carries "Do not enter" or "Stay out" (keys now: %s)' % (', '.join(k for k in ORDER if k in WORDS) or 'none'),
          lambda: all(carried(k) for k in WORDS) and not any('Do not enter' in WORDS[k][2] or 'Stay out' in WORDS[k][2] for k in WORDS))
