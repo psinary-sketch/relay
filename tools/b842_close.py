@@ -120,8 +120,12 @@ DEFAULTS = (
 )
 STOPS = 'NOT USED: no stop'   # ### set at the close where a stop is met
 DOUBTS = 'NOT USED'           # ### set at the close where a doubt is entered as an event
-CHAIN_READS = ('the boundary :172237 met after the word, at step zero, the chain read and the restatement before the next write ; '
-               'each later boundary set here at the close by the Edit tool, committed before its run')   # ### b842: set at the close
+CHAIN_READS = ('six boundaries after the word, read at the close from the session file (writes by Edit, Write, the one-call tool and a route '
+               'that writes, before the first chain read after each): :172237 (22:51:39Z) chain read 22:52:01Z, none before, KEPT ; '
+               ':173039 (23:13:45Z) chain read 23:21:13Z, 20 before (defect (a)) ; :174147 (23:47:04Z) chain read 23:47:14Z, 1 before '
+               '(defect (l)) ; :175117 (00:15:15Z) NO CHAIN READ before the next boundary, 35 writes (defect (m)) ; :175864 (00:42:05Z) '
+               'chain read 01:05:17Z, 16 before (defect (d)) ; :177409 (01:46:18Z) chain read 01:47:26Z, 4 before (defect (j)) ; '
+               'writes lost 0 at every chain read')   # ### b842: set at the close from the session file, by scratch
 
 def done_captures(name):
     """the stamps of the captures in a push bank whose block reads DONE (a refused push read apart)"""
