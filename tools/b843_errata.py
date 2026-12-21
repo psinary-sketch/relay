@@ -49,6 +49,27 @@ LEVEL_CURRENCY = re.compile(r'currency → wave \([^)]*\)')
 HEAD_ONLY = ('OPP',)
 THETA = ("The earlier editions gave the one global step as an argument with no support named; what this edition says is that the step is "
          "argued on three supports, with the row of the determination at SIDE-lv-conservation v0.19.0.")
+# ### b843, (R453)(9): the sentences the clause names for five lines, each from its keys' anchor and new text in part 2 (data/b843_keys.txt,
+# ### read by scratch keys9_843.py): Invariance Barriers (IB-C1); A Place to Stand (PS-C8, PS-C9, PS-C10), The Instructions (IN-C1) and The
+# ### Residue (RS-C2); The Exclusion Argument (EX-C3). Each appended to its paper's line alone (a control below).
+NINE = {
+    'INV': ("Its Placement's sentence on the theorem gained its ground and kept its reach: where it said that no argument confined to the "
+            "properties ζ shares with the control can place the zeros of ζ, it now says why, the control having each of them and a zero off "
+            "the line, and that the theorem, stated for a list of six, stands when any shared property is added (§7) (IB-C1)."),
+    'APTS': ("Sentences which said of a result that it is no proof now say what the result gives: the convergent lines of §24.4, which said "
+             "that none proves the simplicity of the zeros, now say that each gives a part of it, a proportion, a statistic or a range "
+             "(PS-C8); the five lines of §24.5, called convergent evidence and not a proof, now converge on the statement and each says what "
+             "it gives (PS-C9); and the survey of The Account in Brief, said not to be a proof that the catalogue covers, now names that the "
+             "catalogue covers as the located statement (PS-C10)."),
+    'SEVEN': ("A sentence which said of a result that it is no proof now says what the result gives: the reading of those programmes in "
+              "Parsing Invariance, said not to be a proof that the catalogue covers, now names that the catalogue covers as the one premise "
+              "(IN-C1)."),
+    'RES': ("A sentence which said of a result that it is no theorem now says what it is: the wider range of §9, called an expectation of "
+            "this paper and not a theorem, is now said to be this paper's expectation (RS-C2)."),
+    'EXCL': ("Its row on Parsing Invariance, in the table of statements with no Lean statement, said that parsing invariance is a theorem of "
+             "the same paper, proved on the page; it now says that the same paper states it as an observation, and that four other "
+             "decompositions are worked in A Place to Stand, §15.5 (EX-C3)."),
+}
 # ### (the short title, the deposited edition or None, the REGISTRY row, the row's line (deposited) or None): b840's INFO, with Exhaustive
 # ### Enumeration (row d1-2, REGISTRY :84, its section naming v2.3), Index Arity at the Critical Line (row 1.5a-7, :146 and :896, no
 # ### section) and Spectral Inertness (row d1-4, :86, its section naming v2.3), read at step zero (scratch, 2026-12-20 23:2xZ)
@@ -255,6 +276,8 @@ def run(mode, how):
             len(X), '' if len(X) == 1 else 's', C['prose'], '' if nV == 1 else 's', '; '.join('%s (%s)' % (d, i) for i, d in X)))
         if key in C['theta']:
             s += ' ' + THETA
+        if key in NINE:
+            s += ' ' + NINE[key]
         n = IT[key]
         if n == 0:
             s += (' Its gate printed no item, and it entered the gated repository by `(%s)`(6)(d) (relay `data/%s_gate_read_%s.txt`, '
@@ -267,6 +290,11 @@ def run(mode, how):
     N = len(order)
     case(len(lines) == N and all(('key of group %s' % C['prose']) in l or ('keys of group %s' % C['prose']) in l for l in lines),
          'one dated line a paper (%d), each naming its keys of group %s' % (N, C['prose']))
+    case(set(NINE) == {'INV', 'APTS', 'SEVEN', 'RES', 'EXCL'} and all(
+         sum(1 for l in lines if NINE[k] in l) == 1 and NINE[k] in lines[order.index(k)] for k in NINE)
+         and all(re.search(r'\((?:%s)\)\.$' % '|'.join(i for i, _d in PK[k] if group(i) == C['prose']), NINE[k]) for k in NINE),
+         '(R453)(9): the sentences the clause names, Invariance Barriers, A Place to Stand, The Instructions, The Residue and The Exclusion '
+         'Argument, each once and in its own paper`s line alone, each closing on a key of its own paper')
     case(sum(1 for l in lines if THETA in l) == len(C['theta']), 'the theta law said in the lines of %s and no other' % (', '.join(C['theta']) or 'none'))
     case(all(('(6)(e)' in l) == (IT[k] > 0) for k, l in zip(order, lines)), 'the papers entered on the answer say so in their lines, and no other')
     case(all(l.count('`') % 2 == 0 for l in lines) and '`a` b`'.count('`') % 2 == 1, 'each dated line`s code spans closed ; PLANTED: an odd count is found')
