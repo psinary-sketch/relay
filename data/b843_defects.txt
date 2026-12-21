@@ -1,0 +1,11 @@
+b843 -- THE ACT'S DEFECTS, LETTERED AS FOUND, EACH TAGGED CLAIM OR CLOSE ((R332)(2), v9 row (80)) AND NEW OR REPEAT WITH THE ACT AND LETTER IT REPEATS
+
+### rows are defects, each opening four spaces: (letter) THE <ACTOR>'S [TAG ; NEW | REPEAT <act> (<letter>)]: what was done, when, and what the
+### standing rows say. The seat's model: claude-opus-5-5 throughout; no change of session at this act's start (dc0da2e3); summaries met after the
+### word at the chain's boundaries :178774 (03:37:36Z) and :179513 (05:57:45Z). Refusals are read from data/b843_hook_refusals.txt as the hook
+### writes it.
+
+## AT STEP ZERO
+    (a) THE SEAT'S [CLOSE ; REPEAT b842 (a)]: AFTER THE SUMMARY AT :178774 (03:37:36Z) THE CHAIN READ AND THE RESTATEMENT WERE NOT THE NEXT CALLS: the first call after the summary was the search for the delivery, not the chain read; the author's word of b843 names the rule ("After each summary the chain read and the restatement are the next two calls, before any other") and (R453)(2)(fq) names it as b842's repeat, at five of its six summaries ((a), (d), (j), (l), (m)). Entered as defect (a) by the author's word ("Enter the broken rule as defect (a) when the defects bank opens"). At :179513 the rule was kept.
+    (b) THE SEAT'S [CLOSE ; NEW]: THE CLOSE TOOL'S DRY RUN FAILED AT ITS IMPORT OF THE GATE TOOL: tools/b843_gate.py, carried at step zero, reads data/b843_editions.json when imported, and the close caught ImportError alone (a guard written when the gate tool was carried at component 3); FileNotFoundError ended the run. Mended by the Edit tool (ImportError or OSError read as no gate tool yet), committed at 59a1d08d before the next run. The settings script searched for counts and names, not for what a module reads at import.
+    (c) THE SEAT'S [CLOSE ; REPEAT b840 trap (|| is PIPE)]: A LOOP HOLDING || SENT TO THE SHELL and refused by the hook as PIPE (row (77), (14)); the seat's record names || as a pipe to the hook since b840. Sent again as a chain of && alone.
