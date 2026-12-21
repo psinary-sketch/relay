@@ -1,0 +1,69 @@
+{
+ "act": "b842",
+ "at": "2026-12-20T23:47:09Z",
+ "crit": "day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_15.md",
+ "edition": "day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_16.md",
+ "comp_sha": "740070b511334ece573246b22d5dbdaeb0f766398b347f9552be205f6e8462ab",
+ "comp_bytes": 36434,
+ "edition_sha": "86852e504e6e437356f703d00db12dbbe45c5216a9a2f98c854ff202f6c7c871",
+ "edition_bytes": 37027,
+ "tag": "v0.63",
+ "tag_commit": "4a5ce55796b9203c29f73a484268dbfb09c5cd25",
+ "set": 2,
+ "parts": [
+  {
+   "label": "C1",
+   "decl": "B321.classK",
+   "file": "SIDEExplicitFormula/H2Sign.lean",
+   "line": 24,
+   "lines": 3,
+   "set": true
+  },
+  {
+   "label": "C13",
+   "decl": "B321.ControlFailureExists",
+   "file": "SIDEExplicitFormula/ControlFailureExists.lean",
+   "line": 23,
+   "lines": 3,
+   "set": true
+  }
+ ],
+ "controls": [
+  [
+   "THE CONTROL: the block of C1 read back from the scratch edition equals SIDEExplicitFormula/H2Sign.lean :24 to :26 at v0.63, character for character",
+   true
+  ],
+  [
+   "THE CONTROL: the block after C13 read back from the scratch edition equals SIDEExplicitFormula/ControlFailureExists.lean :23 to :25 at v0.63, character for character",
+   true
+  ],
+  [
+   "PLANTED: a block with one character changed reads DIFFERS",
+   true
+  ],
+  [
+   "the tag v0.63 of the rows C1 and C13 in the composition, the kernel`s tag at 4a5ce557",
+   true
+  ],
+  [
+   "the line under the heading gains the one sentence, and nothing else of the composition changes: the three changes undone give it back byte for byte",
+   true
+  ],
+  [
+   "PLANTED: one character changed outside the blocks (the heading Placement) is found by the undoing",
+   true
+  ],
+  [
+   "no figure (15) forbids in either block",
+   true
+  ],
+  [
+   "the close of each body found by the reader`s rule",
+   true
+  ],
+  [
+   "PLANTED: a body whose next line opens no declaration is not set (its lines printed)",
+   true
+  ]
+ ]
+}

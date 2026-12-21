@@ -1,0 +1,27 @@
+b842 -- (R452)(4)(f): TWO STATEMENTS OF THE CRITERION PAPER PRINTED WHOLE, bank (2026-12-20T23:47:09Z ; tools/b842_statements.py)
+
+### the composition of day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_15.md by part 2`s keys: 36434 bytes, sha256 740070b511334ece, equal to part 2 (a) ; the edition day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_16.md with the two blocks: 37027 bytes, sha256 86852e504e6e4373
+### the kernel SIDE-explicit-formula at v0.63 (4a5ce557) ; no character of a statement changed ; no word of the navigator`s in a block
+
+## C1, `B321.classK`, `SIDEExplicitFormula/H2Sign.lean` :24 at v0.63: SET
+  :24  def classK (k : ℝ → ℂ) : Prop :=
+  :25    (∀ x : ℝ, k (-x) = k x) ∧ ContDiff ℝ 2 k ∧ HasCompactSupport k ∧
+  :26      ∃ h : ℝ → ℂ, ContDiff ℝ 2 h ∧ HasCompactSupport h ∧ k = Zeta23.EF.weilTest h h
+
+## C13, `B321.ControlFailureExists`, `SIDEExplicitFormula/ControlFailureExists.lean` :23 at v0.63: SET
+  :23  def ControlFailureExists : Prop :=
+  :24    ∃ k : ℝ → ℂ, classK k ∧ (∀ u : ℝ, Real.log 1024 < |u| → k u = 0) ∧
+  :25      (poleTerm k - Schema.primeTermQ Schema.ZQ.cQ k + Schema.archTermQ k).re < 0
+
+## THE CONTROLS, run before a block is set
+  THE CONTROL: the block of C1 read back from the scratch edition equals SIDEExplicitFormula/H2Sign.lean :24 to :26 at v0.63, character for character                        AS WANTED
+  THE CONTROL: the block after C13 read back from the scratch edition equals SIDEExplicitFormula/ControlFailureExists.lean :23 to :25 at v0.63, character for character      AS WANTED
+  PLANTED: a block with one character changed reads DIFFERS                                                                                                                  AS WANTED
+  the tag v0.63 of the rows C1 and C13 in the composition, the kernel`s tag at 4a5ce557                                                                                      AS WANTED
+  the line under the heading gains the one sentence, and nothing else of the composition changes: the three changes undone give it back byte for byte                        AS WANTED
+  PLANTED: one character changed outside the blocks (the heading Placement) is found by the undoing                                                                          AS WANTED
+  no figure (15) forbids in either block                                                                                                                                     AS WANTED
+  the close of each body found by the reader`s rule                                                                                                                          AS WANTED
+  PLANTED: a body whose next line opens no declaration is not set (its lines printed)                                                                                        AS WANTED
+
+### ### **STATEMENTS SET 2 OF 2 ; THE CONTROL EQUAL ; THE COMPOSITION 36434 BYTES 740070b511334ece ; THE EDITION 37027 BYTES 86852e504e6e4373 ; BANKED.**
