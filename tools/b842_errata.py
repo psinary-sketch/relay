@@ -46,7 +46,7 @@ ER = 'ERRATA.md'
 REG = 'REGISTRY.md'
 DEP_HEAD = '## For readers of the edition deposited in July 2026'
 DEPOSIT_RX = re.compile(r'(?i:deposit|zenodo)|\bDOI\b')
-NOTDEP_RX = re.compile(r'not deposited', re.I)
+NOTDEP_RX = re.compile(r'not deposited|and not in the deposit', re.I)   # ### b842 defects (i): The Control v1.20 :590, a key's new words for v1.19's "not deposited"
 ROWDEP_RX = re.compile(r'Zenodo|DOI|PUBLISHED|deposited as')
 LEVEL_CURRENCY = re.compile(r'currency → wave \([^)]*\)')
 HEAD_ONLY = ('OPP',)
@@ -283,6 +283,9 @@ def run(mode, how):
     case('Ξ' not in add and '[D1]' not in add and 'E-2026-12-' not in add, 'no capital Xi, no line [D1] and no entry named in what is appended')
     case([c.strip() for c in RL[89].split('|')][1] != 'd1-1', 'PLANTED (negative): REGISTRY :90 read as row d1-1 fails')
     case(not re.match(C['last_rx'], EL[-4] if len(EL) > 3 else ''), 'PLANTED (negative): the line before the last read as the form`s line fails')
+    case(not DEPOSIT_RX.search(NOTDEP_RX.sub('', 'which is in the papers repository and not in the deposit, holds'))
+         and DEPOSIT_RX.search(NOTDEP_RX.sub('', 'its edition deposited in July 2026')) and DEPOSIT_RX.search(NOTDEP_RX.sub('', 'the deposit holds v1.0')),
+         'PLANTED (b842 defects (i)): "and not in the deposit" stripped; a deposit named, and the deposit itself, still found')
     print('%s -- (R452)(9): THE DATED LINES OF ERRATA, mode %s, %s (%s)' % ('b842', mode, how, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
     print()
     for p in lines:
