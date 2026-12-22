@@ -585,6 +585,11 @@ def readback(key):
     if prior and not prior.get('as_wanted') and prior.get('remote_main') == '':
         e.setdefault('readback_empty', []).append(prior)
         e.pop('readback')
+    # ### b848 (22:47Z): a read-back made before the gated push, whose remote read found the commit's own parent (the remote not yet moved),
+    # ### may be made again after the push; the early read is kept in the bank under 'readback_before_push', its .txt section standing as appended
+    if prior and not prior.get('as_wanted') and c.get('parent') and prior.get('remote_main') == c.get('parent'):
+        e.setdefault('readback_before_push', []).append(prior)
+        e.pop('readback', None)
     if not c.get('sha') or e.get('readback'):
         die('NO COMMIT OF %s IN THE BANK, OR ITS READ-BACK MADE ALREADY' % key)
     rc, out, _e = git(CLONE, 'ls-remote', 'origin', 'refs/heads/main')
