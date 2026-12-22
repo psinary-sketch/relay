@@ -475,7 +475,7 @@ def closing(mode):
         ('(R404)(2)(t)', 'THE DELETE, NAMED', 'NOT USED: no branch deleted'),
         ('(R405)(2)(ah)', 'STEP ZERO WHOLE', 'USED: whole at %s, before component 1' % stepzero_end[11:]),
         ('(R456)(2)(fx)', 'THE TOOLS OF b845', 'USED: each under this act`s name by the standing carry, committed before its run ; the close, ledger-lines and ERRATA tools set and run dry at step zero'),
-        ('(R456)(2)(fy)', 'THE PARTS BY (2)(af)', 'USED: the editions with the checks, the search, each gate read and each entry, and the lines of (9), each banked with its step row and the relay pushed before the next'),
+        ('(R456)(2)(fy)', 'THE PARTS BY (2)(af)', 'USED: the editions with the checks, the search, each gate read and each entry, and the lines of (9), each banked with its step row ; the relay pushed before the next part save at the gate reads of ALP to LEVEL, committed each in its own message and pushed once at 08:49:48Z (defects (c)) ; the fifteen entries each pushed at the gated remote and read back before the next'),   # ### b846: set at the close by the Edit tool
         ('(R456)(2)(fz)', 'THE REPEATS RESTATED ; THE ROOT BEFORE THE PAGE', 'USED: the root`s question put through the composer before this page ; each summary with the call that followed it as (R397)(2)(m) prints, printed at each part`s close'),
         ('(R456)(3)(f)', 'THE HOOK, ITS TWO CONTROLS', 'USED at step zero: %s (data/b846_hook_mask_control.txt)' % ('AS WANTED' if mask_ok else 'NOT AS WANTED')),
     )
