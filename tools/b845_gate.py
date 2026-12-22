@@ -737,7 +737,8 @@ def controls():
              ref_section('WSC', pt_bank, 'p/a.md')) and BG._refused(lambda: ref_section('WSC', pt_bank, 'p/z.md'))
          and BG._refused(lambda: ref_section('WSC', 'x\n## A_Place_to_Stand v1.0.1 (p/b.md, x): ROWS 1\n')))
     case('(5) PLANTED: a builder foot reading THE TWENTY EDITIONS REFUSED 0 lets the gate go on ; one reading REFUSED 1 does not, nor b840`s seven`s, '
-         'nor b844`s twenty`s, nor b835`s six`s, nor b833`s three`s, nor b828`s two`s foot, nor b822`s eight`s ; this act`s bank`s own foot lets it go on',
+         'nor b844`s twenty`s, nor b835`s six`s, nor b833`s three`s, nor b828`s two`s foot, nor b822`s eight`s ; this act`s bank`s own foot lets each of the twenty go on, '
+         'The Exclusion Argument among them ; a planted refusal with no paper set apart lets none go on',
          lambda: BUILDER_OK in builder_foot('APTS', '### ### **THE BUILDER: x ; THE TWENTY EDITIONS REFUSED 0, THE ACT GOES ON ; y.**\n')[0]
          and BUILDER_OK not in builder_foot('APTS', '### ### **THE BUILDER: x ; THE TWENTY EDITIONS REFUSED 1 ; y.**\n')[0]
          and BUILDER_OK not in builder_foot('APTS', '### ### **THE BUILDER: x ; THE SEVEN EDITIONS REFUSED 0, THE ACT GOES ON ; y.**\n')[0]
@@ -747,8 +748,9 @@ def controls():
          and BUILDER_OK not in builder_foot('APTS', '### ### **THE BUILDER: x ; THE FIVE EDITIONS REFUSED 0, THE ACT GOES ON ; y.**\n')[0]
          and BUILDER_OK not in builder_foot('APTS', '### ### **THE BUILDER: x ; THE EIGHT EDITIONS REFUSED 0, THE ACT GOES ON ; y.**\n')[0]
          and BUILDER_OK not in builder_foot('APTS', '### ### **THE BUILDER: x ; THE TWO EDITIONS REFUSED 0, THE ACT GOES ON ; y.**\n')[0]
-         and builder_ok('APTS', *builder_foot('APTS')) and not builder_ok('EXCL', *builder_foot('APTS'))
-         and not builder_ok('APTS', builder_foot('APTS')[0], (builder_foot('APTS')[1] or '').replace('REFUSED THE_EXCLUSION', 'REFUSED THE_RESIDUE')))
+         and all(builder_ok(k, *builder_foot(k)) for k in ORDER)   # ### b845, (5)(b): the builder refused no row (data/b845_builder_check.txt :48), each paper to its gate, The Exclusion Argument among them
+         and not builder_ok('APTS', '### ### **THE BUILDER: x ; THE POSITIVE CONTROL AS WANTED ; THE TWENTY EDITIONS REFUSED 1 ; y.**\n',
+                            '(2 the twenty editions put in\n  REFUSED THE_RESIDUE_OF_RH_v2_21.md :233 F6\n(3 the treatment\n'))   # ### b845: a planted refusal with no paper set apart lets no gate go on
     pc = BG.count_lines('# The Paper\n\n## 4. The two channels\n\n**The three facts.** text\n\n## 5. Notation\n')
     case('(6)(c) PLANTED: headings and bold lead-ins read, a section`s own number set aside, each count word listed',
          lambda: [(x[0], x[1], x[3]) for x in pc if x[3]] == [(3, 'HEADING', ['two']), (5, 'LEAD-IN', ['three'])])
