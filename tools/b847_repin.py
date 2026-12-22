@@ -109,12 +109,18 @@ PP = _WL.PP   # ### b847: the papers' place read from the worklist, so that no h
 PP_REV = subprocess.run(['git', '-C', PP, 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()[:8]   # ### the editions' commit, read at the run
 EDS = [e for e in json.load(io.open('D:/relay/data/b847_editions.json', encoding='utf-8'))['papers']
        if e.get('verdict') == 'EQUAL']   # ### (4)(d): the editions written, nineteen; the control paper's composition differs by (4)(a)
-N_EDS = 15   # ### b847 ((R457)(2)(fx), (5)(a)): the fifteen editions written, each EQUAL to part 2; the count, the label and the five that stand set (scratch setchecks846.py)
+N_EDS = 9   # ### b847 ((R457)(2)(ga), (5)(a)): the nine editions written, each EQUAL to part 2; the count, the label and the eleven that stand set (scratch setchecks847.py)
 STANDING = (('phase1.5/spectral/BALANCE_AND_POSITIVITY_v1_0_18.md', '91f580f708ff8585'),
             ('phase1.5/deep-structure/THE_PAIR_TWO_THREE_AND_THE_SEVEN_QUADRATIC_FIELDS_v1_15.md', '56891b2e147e17e7'),
             ('day1/Third_Identity_Element_v4_13.md', 'a7cfd6db18410f87'),
             ('day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_19.md', '1addbd1a87b23fe6'),
-            ('day1/Which_Structure_Confines_v3_1_23.md', 'a36c2c1f47139bcc'))   # ### b847: the five papers with no key, at their digests inside
+            ('day1/Which_Structure_Confines_v3_1_23.md', 'a36c2c1f47139bcc'),
+            ('day1/Exhaustive_Enumeration_v3_13.md', '276891e1b213e81c'),
+            ('phase1.5/simplicity/SIMPLICITY_OF_RIEMANN_ZEROS_v2_0_18.md', '498f82f4faaee39d'),
+            ('day1/Spectral_Inertness_v3_12.md', '735839758e5f785a'),
+            ('phase1.5/proofs/THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_14.md', '21ad8198f79c2828'),
+            ('day1/THE_INSTRUCTIONS_IN_THE_SPECIFICATION_OF_XI_v5_16.md', 'a170eafb01f13270'),
+            ('phase1.5/rcurve/THE_LEVEL_CURVES_OF_THE_REAL_PART_OF_XI_v1_0_14.md', '22edfd3c32b36e69'))   # ### b847: the eleven papers with no key, at their digests inside (f1cefcdb, scratch stand847.py)
 # ### b817 mend, THE AUTHOR'S WORD [W9] (15:55:20Z): "run the re-pin reader ... over it": with --accepted, the one edition of
 # ### data/b847_editions_accepted.json, The Control at Discriminant -23 v1.11, read the same way and banked apart (_accepted)
 ACC = '--accepted' in sys.argv
@@ -122,7 +128,7 @@ if ACC:
     EDS = [e for e in json.load(io.open('D:/relay/data/b847_editions_accepted.json', encoding='utf-8'))['papers']
            if e.get('verdict') == 'ACCEPTED BY THE AUTHOR`S WORD [W9]' and e.get('read_back')]
     N_EDS = 1
-LABEL = 'THE CONTROL PAPER`S EDITION v1.11, ACCEPTED BY THE AUTHOR`S WORD [W9],' if ACC else 'THE FIFTEEN EDITIONS AND THE FIVE PAPERS THAT STAND'   # ### b847
+LABEL = 'THE CONTROL PAPER`S EDITION v1.11, ACCEPTED BY THE AUTHOR`S WORD [W9],' if ACC else 'THE NINE EDITIONS AND THE ELEVEN PAPERS THAT STAND'   # ### b847
 SFX = '_accepted' if ACC else ''
 ROOT = 'D:/'
 NL = '\n'
@@ -155,7 +161,7 @@ def papers(B):
         t = raw.decode('utf-8')
         out.append(('EDITION', e['edition'], B.title_of(t) or e['edition'], t))
     # ### b847, (R457)(5)(a): "the five papers that take no edition are read as they stand inside", each at the papers' HEAD at the digest
-    # ### of the copy inside (the gated repository at 31d3ea75, as b846's closing lists them)
+    # ### of the copy inside (the gated repository at f1cefcdb, as b846's closing lists them)
     for f, d in STANDING:
         raw = git(PP, 'cat-file', '-p', '%s:%s' % (PP_REV, f))
         if raw is None or not hashlib.sha256(raw).hexdigest().startswith(d):
@@ -473,7 +479,7 @@ def main(argv):
     H.append('### ### **b847 THE RE-PIN READER OVER THE NINETEEN EDITIONS: CONTROLS %s ; ROWS %d ; DISPOSITIONS %d: SAME %d, MOVED %d, STATEMENT DIFFERS %d, GONE %d, UNREAD %d ; CITING ANOTHER TAG %d ; UNREAD ROWS OF A SIX-CELL TABLE %d ; NAMED %d ; (N3) IN ITS PART %s.**' % (
         'AS WANTED' if cok else 'NOT AS WANTED', len(rows), len(allrows), cnt.get('SAME', 0), cnt.get('MOVED', 0), cnt.get('STATEMENT DIFFERS', 0),
         cnt.get('GONE', 0), cnt.get('UNREAD', 0), len(other), len(alpo), len(named), 'HOLDS' if held else 'DOES NOT HOLD'))
-    text = (NL.join(H) + NL).replace('THE NINETEEN EDITIONS', LABEL).replace('the nineteen editions', LABEL.lower() if ACC else 'the fifteen editions and the five papers that stand')
+    text = (NL.join(H) + NL).replace('THE NINETEEN EDITIONS', LABEL).replace('the nineteen editions', LABEL.lower() if ACC else 'the nine editions and the eleven papers that stand')
     if argv == ['bank']:
         with io.open('D:/relay/data/b847_repin%s.txt' % SFX, 'x', encoding='utf-8', newline='\n') as fh:
             fh.write(text)
