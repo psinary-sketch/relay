@@ -1,0 +1,85 @@
+b847 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b846_errata.py -> tools/b847_errata.py (2026-12-22T15:23:42Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b846 -> b847, b845 -> b846, R456 -> R457, R455 -> R456); 433 lines, 25 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b846_tool_repairs.txt AND data/b846_repairdiff_errata.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b846; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b846_errata.py
+  +++ tools/b847_errata.py
+  @@ -2,1 +2,1 @@
+  -"""tools/b846_errata.py -- b846, (R456)(9): THE DATED LINES OF ERRATA.md FOR THIS ACT'S TWENTY EDITIONS.
+  +"""tools/b847_errata.py -- b847, (R457)(9): THE DATED LINES OF ERRATA.md FOR THIS ACT'S TWENTY EDITIONS.
+  @@ -4,3 +4,3 @@
+  -b846's own: carried from tools/b845_errata.py by the standing carry (data/b846_carry_errata.txt; b845 -> b846, b844 -> b845, R455 -> R456,
+  -R454 -> R455) and set at step zero by scratch seterr846.py ((R456)(2)(fx)) to this act's name, counts and page: one mode, own; ERRATA ends at
+  -b845's dated line for Which Structure Confines (read at step zero, :2360). Its form is b845's, which (R456)(9) names -- one dated line a paper,
+  +b847's own: carried from tools/b846_errata.py by the standing carry (data/b847_carry_errata.txt; b846 -> b847, b844 -> b846, R456 -> R457,
+  +R454 -> R456) and set at step zero by scratch seterr846.py ((R457)(2)(fx)) to this act's name, counts and page: one mode, own; ERRATA ends at
+  +b846's dated line for Which Structure Confines (read at step zero, :2360). Its form is b846's, which (R457)(9) names -- one dated line a paper,
+  @@ -12,2 +12,2 @@
+  -  own  (R456)(9): a dated line for each edition this act writes, from b846's modules and banks (tools/b846_keys.py, tools/b846_gate.py,
+  -       data/b846_keys.txt, data/b846_gate_read_<KEY>.txt, data/b846_author_answers.txt), the keys of group M (9), C (90) and L (37) beside
+  +  own  (R457)(9): a dated line for each edition this act writes, from b847's modules and banks (tools/b847_keys.py, tools/b847_gate.py,
+  +       data/b847_keys.txt, data/b847_gate_read_<KEY>.txt, data/b847_author_answers.txt), the keys of group M (9), C (90) and L (37) beside
+  @@ -15,1 +15,1 @@
+  -       this act (theta none). The gate tool's keys are read from the gate tool once it stands (b842's defect (h)). Banks data/b846_errata.txt
+  +       this act (theta none). The gate tool's keys are read from the gate tool once it stands (b842's defect (h)). Banks data/b847_errata.txt
+  @@ -20,1 +20,1 @@
+  -  python -X utf8 -I -u tools/b846_errata.py own dry|write
+  +  python -X utf8 -I -u tools/b847_errata.py own dry|write
+  @@ -40,1 +40,1 @@
+  -import b846_worklist as K   # noqa: E402
+  +import b847_worklist as K   # noqa: E402
+  @@ -54,2 +54,2 @@
+  -# ### b846, (R456)(9): the sentence of the clause for each of the fifteen papers, each the seat's from (4)(c) and (9) and its keys in part 2
+  -# ### (data/b846_keys.txt, read by scratch seterr846.py at step zero), each closing on a bracket that names a key of its own paper (a control
+  +# ### b847, (R457)(9): the sentence of the clause for each of the fifteen papers, each the seat's from (4)(c) and (9) and its keys in part 2
+  +# ### (data/b847_keys.txt, read by scratch seterr846.py at step zero), each closing on a bracket that names a key of its own paper (a control
+  @@ -96,1 +96,1 @@
+  -    'RES': ("The row of its table of reach that named row T9, which b845's keys removed, names T5 alone (RS-M3); a label follows a word and "
+  +    'RES': ("The row of its table of reach that named row T9, which b846's keys removed, names T5 alone (RS-M3); a label follows a word and "
+  @@ -146,1 +146,1 @@
+  -        act='b846', ruling='R456', date='2026-12-22', prose='MCL', entered='',
+  +        act='b847', ruling='R457', date='2026-12-22', prose='MCL', entered='',
+  @@ -149,2 +149,2 @@
+  -        last_rx=r'^\*\*Dated line \(2026-12-21, b845, `\(R455\)`\(9\)\) — WHICH STRUCTURE CONFINES THE ZEROS\? v3\.1\.23: ITS DEPOSITED EDITION IS v2\.3\.\*\*',
+  -        bank='b846_errata'),
+  +        last_rx=r'^\*\*Dated line \(2026-12-21, b846, `\(R456\)`\(9\)\) — WHICH STRUCTURE CONFINES THE ZEROS\? v3\.1\.23: ITS DEPOSITED EDITION IS v2\.3\.\*\*',
+  +        bank='b847_errata'),
+  @@ -197,1 +197,1 @@
+  -        print('%s -- (R456)(9): THE DATED LINES OF ERRATA, mode %s: NOT RUNNABLE: %s (%s)' % (A, mode, type(e).__name__, str(e)[:160]))
+  +        print('%s -- (R457)(9): THE DATED LINES OF ERRATA, mode %s: NOT RUNNABLE: %s (%s)' % (A, mode, type(e).__name__, str(e)[:160]))
+  @@ -218,1 +218,1 @@
+  -                # ### b846, (2)(fx): part 2 heads each paper by its source, the edition b845 wrote, which stands inside (GT.EARLIER)
+  +                # ### b847, (2)(fx): part 2 heads each paper by its source, the edition b846 wrote, which stands inside (GT.EARLIER)
+  @@ -237,2 +237,2 @@
+  -        # ### b846: a paper that went to no gate ((R456)(5)(b), the builder refusing its row) reads -1; an amendment bank of (6)(b), where
+  -        # ### one stands beside the gate read, gives the items after it (data/b846_gate_read_<KEY>_amend.txt), the read banked standing
+  +        # ### b847: a paper that went to no gate ((R457)(5)(b), the builder refusing its row) reads -1; an amendment bank of (6)(b), where
+  +        # ### one stands beside the gate read, gives the items after it (data/b847_gate_read_<KEY>_amend.txt), the read banked standing
+  @@ -257,1 +257,1 @@
+  -        rc_, out_ = git('log', '--diff-filter=A', '--abbrev=8', '--format=%h', '--', GT.EDITIONS[k])   # ### b846: 8 places, ERRATA's form (:1459 on)
+  +        rc_, out_ = git('log', '--diff-filter=A', '--abbrev=8', '--format=%h', '--', GT.EDITIONS[k])   # ### b847: 8 places, ERRATA's form (:1459 on)
+  @@ -270,1 +270,1 @@
+  -    case('(%s, b846, `(R456)`(9))' % C['date'] not in ers,
+  +    case('(%s, b847, `(R457)`(9))' % C['date'] not in ers,
+  @@ -365,1 +365,1 @@
+  -         '(R456)(9): the sentence of the clause for each of the fifteen papers, each once and in its own paper`s line alone, each closing on a '
+  +         '(R457)(9): the sentence of the clause for each of the fifteen papers, each once and in its own paper`s line alone, each closing on a '
+  @@ -385,1 +385,1 @@
+  -    print('%s -- (R456)(9): THE DATED LINES OF ERRATA, mode %s, %s (%s)' % ('b846', mode, how, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  +    print('%s -- (R457)(9): THE DATED LINES OF ERRATA, mode %s, %s (%s)' % ('b847', mode, how, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  @@ -412,1 +412,1 @@
+  -    bank = ['b846 -- (R456)(9): THE %d DATED LINES (this act`s own) APPENDED TO ERRATA.md BY tools/b846_errata.py %s write (%s)' % (
+  +    bank = ['b847 -- (R457)(9): THE %d DATED LINES (this act`s own) APPENDED TO ERRATA.md BY tools/b847_errata.py %s write (%s)' % (
+  @@ -424,1 +424,1 @@
+  -        json.dump(dict(act='b846', mode=mode, rows=rows, before=sha(er), after=sha(new), read_back=eq), f, indent=1, ensure_ascii=False)
+  +        json.dump(dict(act='b847', mode=mode, rows=rows, before=sha(er), after=sha(new), read_back=eq), f, indent=1, ensure_ascii=False)
+
+### ### **CARRIED tools/b847_errata.py ; LINES 433 ; CHANGED BY THE SUBSTITUTION 25 ; REPAIR SPANS AT b846 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**
