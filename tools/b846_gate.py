@@ -179,7 +179,10 @@ PART2_STEMS = ('A_Place_to_Stand', 'Exhaustive_Enumeration', 'INDEX_ARITY_AT_THE
                'THE_INSTRUCTIONS_IN_THE_SPECIFICATION_OF_XI', 'THE_LEVEL_CURVES_OF_THE_REAL_PART_OF_XI',
                'THE_RESIDUE_OF_RH', 'THE_UNCONDITIONAL_SURROUND')
 # ### b846, (R456)(6): "THE PAPERS TO THE GATE, in the order of part 2"
-ORDER = PART2
+# ### b846, (R456)(3)(c), the hour pressing (fifteen reads by hand in the two hours to 09:52:33Z): the five papers of the catalogue's
+# ### passages first, A Place to Stand, The Instructions, The Exclusion Argument, Exhaustive Enumeration and The Unconditional Surround,
+# ### then Paths, The Residue and the Alpoge paper, then the rest in part 2's order
+ORDER = ('APTS', 'SEVEN', 'EXCL', 'EXH', 'US', 'PATHS', 'RES', 'ALP', 'ARITY', 'INV', 'SIMP', 'SIL', 'SI', 'EPS', 'LEVEL')
 COMPANIONS = ()   # ### (R456)(6)(a): each of the fifteen editions in the place of its predecessor inside; no new entry at this act
 IDX = dict((k, i) for i, k in enumerate(ORDER))
 _EJ = [e for e in json.load(io.open(os.path.join(RELAY, 'data', 'b846_editions.json'), encoding='utf-8'))['papers'] if e.get('verdict') == 'EQUAL']
@@ -685,9 +688,10 @@ def controls():
          lambda: srep.startswith(SWEEP_HEAD) and 'PAPERS INSIDE 0, SO (i) TO (iii) ARE VACUOUS' in srep)
     case('PLANTED: a report carrying a planted identifier of the live needles refused',
          lambda: G.needles_in('by Planted Author Name', dict(name='Planted Author Name')) == ['name'])
-    case('the order of (6): part 2`s fifteen in part 2`s order, A Place to Stand the first and The Unconditional Surround of ξ the last ; '
-         'each edition the stem part 2 gives, in the editions bank`s order ; the twenty each with an earlier edition inside, no new entry',
-         lambda: len(PART2) == 15 and ORDER == PART2 and len(set(ORDER)) == 15 and ORDER[0] == 'APTS' and ORDER[-1] == 'US' and COMPANIONS == ()
+    case('the order of (6) and (3)(c): part 2`s fifteen, the five of the catalogue`s passages first, then Paths, The Residue and the Alpoge paper, '
+         'then the rest in part 2`s order ; each edition the stem part 2 gives, in the editions bank`s order ; each with an earlier edition inside, no new entry',
+         lambda: len(PART2) == 15 and sorted(ORDER) == sorted(PART2) and len(set(ORDER)) == 15 and ORDER[:8] == ('APTS', 'SEVEN', 'EXCL', 'EXH', 'US', 'PATHS', 'RES', 'ALP')
+         and [k for k in PART2 if k in ORDER[8:]] == list(ORDER[8:]) and COMPANIONS == ()
          and [os.path.basename(EDITIONS[k]).rsplit('_v', 1)[0] for k in PART2] == list(PART2_STEMS)
          and sorted(EARLIER) == sorted(ORDER) and len(EARLIER) == 15)
     gd, st, h, om = clone_state()
