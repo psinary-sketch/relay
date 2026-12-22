@@ -1,5 +1,10 @@
 # -*- coding: utf-8 -*-
-"""b845, (R455)(6)(d), set at its gates` close by scratch mk_safe844.py and the Edit tool: WORDS the fifteen whose gate reads print no item
+"""b845, (R455)(6)(d), set at its gates` close by the Edit tool: WORDS the twelve whose gate reads print no item (APTS, BAL, ARITY, INV,
+SIMP, EPS, EXCL, SEVEN, LEVEL, PAIR, THIRD, WSC), each on the ruling`s delivery; EXH, PATHS, SIL, SI, ALP, RES, US and OPP wait on the one
+question of (6)(e), and b844`s four words on its own answer are taken out; The Exclusion Argument enters in the place of v1.11 by the gate
+tool`s EARLIER, set by (2)(fu); control (6) set to this act`s edition of Balance and Positivity, v1.0.18 (30336 bytes, 91f580f708ff8585).
+The line below is b844`s, as carried:
+b844, (R454)(6)(d), set at its gates` close by scratch mk_safe844.py and the Edit tool: WORDS the fifteen whose gate reads print no item
 (APTS, BAL, EXH, ARITY, PATHS, SIMP, SIL, SI, ALP, EPS, LEVEL, PAIR, THIRD, OPP, WSC); SEVEN, INV, RES and US wait on (6)(e); EXCL takes no
 word ((5)(b)); the counts of (19), (20) and (21) set to twenty. The earlier line below, as written at step zero:
 b845, (R455)(6)(d): set by scratch mk_safe843.py: the counts of (19), (20) and (21) to seventeen; the cites at :109 and :756 b844`s.
@@ -116,29 +121,25 @@ SHORTQ = {   # ### b844 defects (e): each paper's short name as the question of 
     'SEVEN': 'The Instructions', 'LEVEL': 'The Level Curves', 'PAIR': 'The Pair', 'RES': 'The Residue', 'US': 'The Unconditional Surround',
     'THIRD': 'The Third Identity Element', 'OPP': 'Weil Positivity', 'WSC': 'Which Structure'}
 WORDS = {
-    # ### b845, (R455)(6)(d): the 15, each gate read printing no item, on the ruling`s delivery: the needle the clause`s own sentence,
+    # ### b845, (R455)(6)(d): the 12, each gate read printing no item, on the ruling`s delivery: the needle the clause`s own sentence,
     # ### standing once in the ferry; the carrier the seat`s own gate read, holding its line "## THE ITEMS: 0" once (relay
-    # ### data/b845_gate_read_<KEY>.txt). The 4 whose gate read or its amendment prints an item (SEVEN; INV and RES by
-    # ### data/b845_gate_read_<KEY>_amend.txt; US) wait on the one question of (6)(e); EXCL goes to no gate ((5)(b)) and takes no word.
+    # ### data/b845_gate_read_<KEY>.txt). The 8 whose gate read prints an item (EXH, PATHS, SIL, SI, ALP, RES, US, OPP) wait on the one
+    # ### question of (6)(e) and take no word here until its answer is banked.
     'APTS': (FERRY, 'data/b845_gate_read_APTS.txt', C6C, '(6)(d)',
         '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
     'BAL': (FERRY, 'data/b845_gate_read_BAL.txt', C6C, '(6)(d)',
         '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
-    'EXH': (FERRY, 'data/b845_gate_read_EXH.txt', C6C, '(6)(d)',
-        '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
     'ARITY': (FERRY, 'data/b845_gate_read_ARITY.txt', C6C, '(6)(d)',
         '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
-    'PATHS': (FERRY, 'data/b845_gate_read_PATHS.txt', C6C, '(6)(d)',
+    'INV': (FERRY, 'data/b845_gate_read_INV.txt', C6C, '(6)(d)',
         '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
     'SIMP': (FERRY, 'data/b845_gate_read_SIMP.txt', C6C, '(6)(d)',
         '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
-    'SIL': (FERRY, 'data/b845_gate_read_SIL.txt', C6C, '(6)(d)',
-        '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
-    'SI': (FERRY, 'data/b845_gate_read_SI.txt', C6C, '(6)(d)',
-        '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
-    'ALP': (FERRY, 'data/b845_gate_read_ALP.txt', C6C, '(6)(d)',
-        '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
     'EPS': (FERRY, 'data/b845_gate_read_EPS.txt', C6C, '(6)(d)',
+        '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
+    'EXCL': (FERRY, 'data/b845_gate_read_EXCL.txt', C6C, '(6)(d)',
+        '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
+    'SEVEN': (FERRY, 'data/b845_gate_read_SEVEN.txt', C6C, '(6)(d)',
         '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
     'LEVEL': (FERRY, 'data/b845_gate_read_LEVEL.txt', C6C, '(6)(d)',
         '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
@@ -146,16 +147,8 @@ WORDS = {
         '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
     'THIRD': (FERRY, 'data/b845_gate_read_THIRD.txt', C6C, '(6)(d)',
         '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
-    'OPP': (FERRY, 'data/b845_gate_read_OPP.txt', C6C, '(6)(d)',
-        '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
     'WSC': (FERRY, 'data/b845_gate_read_WSC.txt', C6C, '(6)(d)',
         '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
-    # ### b845, (R455)(6)(e): the 4 named on the author`s answer to the one question (data/b845_put_1.json, answered 18:54:08Z, banked by
-    # ### fold.py record answers in data/b845_author_answers.txt, the needle once there)
-    'SEVEN': (ANSWERS, 'data/b845_put_1.json', 'Do the four enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
-    'INV': (ANSWERS, 'data/b845_put_1.json', 'Do the four enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
-    'RES': (ANSWERS, 'data/b845_put_1.json', 'Do the four enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
-    'US': (ANSWERS, 'data/b845_put_1.json', 'Do the four enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
 }
 
 # ### a word typed by the author in place of a menu's answer: none at this act yet; '_T' is the planted control's alone (selftest (24))
@@ -686,8 +679,8 @@ def selftest(*a):
     path, n, s16 = gate_edition('BAL')
     ed = edition('BAL')[1]
     case('(6) BAL`s edition read from its gate bank`s line 4, at the papers` HEAD, equal to its working file, its size and digest the gate`s '
-         'and the editions bank`s (31057 bytes, 83b56a9cc119055f; b845: relay data/b845_gate_BAL.txt :4, v1.0.17)', lambda: path == EDITIONS['BAL'] and len(ed) == n == 31057
-         and sha(ed).startswith(s16) and s16 == '83b56a9cc119055f')
+         'and the editions bank`s (30336 bytes, 91f580f708ff8585; b845: relay data/b845_gate_BAL.txt :4, v1.0.18)', lambda: path == EDITIONS['BAL'] and len(ed) == n == 30336
+         and sha(ed).startswith(s16) and s16 == '91f580f708ff8585')
     case('(7) PLANTED: the edition with one byte changed refused, by its digest', lambda: not check_edition(ed[:-1] + b'X', ed[:-1] + b'X', n, s16))
     case('(8) PLANTED: a working file unlike its blob refused', lambda: not check_edition(ed, ed + b'\n', n, s16))
     case('(9) the identifier scan reads a planted needle and the edition clean', lambda: not BG.ids_hit(ed.decode('utf-8'))
