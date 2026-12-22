@@ -1,14 +1,14 @@
 # -*- coding: utf-8 -*-
-"""tools/b847_keys.py -- b847, (R457)(4): PART 2'S 152 KEYS APPLIED TO THE FIFTEEN SOURCES, EACH EDITION A NEW FILE BESIDE ITS SOURCE.
-b847's own ((R457)(2)(fx), "THE TOOLS OF b846 ARE THE TOOLS OF THIS ACT ... their counts set to 15 papers and 152 keys, the foot of the keys
-tool among them ... this act's groups are M, C and L, and a control that reads the groups from the ids is set to the groups M, C, L and V in the
-same commit as the counts ... ONE KIND is used here, REPLACE-PART ... THE SOURCE OF EACH PAPER is the edition b846 wrote, which stands inside"):
-carried from tools/b846_keys.py by the standing carry (data/b847_carry_keys.txt) and set by scratch setkeys846.py: part 2 dated 2026-12-22, the
-act's date (data/b847_keys.txt, 106,367 bytes, sha256 fa17006c0d17cf18); N_PAPERS 15, N_KEYS 152, N_VERSION 16 (one a paper, two in the
-monograph, at its head and at its foot; part 2's head :7); GROUPS M 9, C 90, L 37 and V 16, the foot's groups M, C and L, in the same commit;
-ORDER part 2's fifteen sources (:8 to :22), five of the twenty taking no key ((2)); DATE the act's; STOPPABLE REPLACE-PART; the synthetic row
-"REPLACE-PART across lines" run and printed before the dry run, the anchors of PS-C3, PS-C22, EX-C4, IN-C6 and IN-C10 holding line ends;
-b846's clause (2)(fu) read as (2)(fx).
+"""tools/b847_keys.py -- b847, (R457)(4): PART 2'S 34 KEYS APPLIED TO THE NINE SOURCES, EACH EDITION A NEW FILE BESIDE ITS SOURCE.
+b847's own ((R457)(2)(ga), "THE TOOLS OF b846 ARE THE TOOLS OF THIS ACT ... their counts set to 9 papers and 34 keys, the foot of the keys
+tool among them ... this act's groups are T and R, and a control that reads the groups from the ids is set to the groups T, R and V in the
+same commit as the counts ... ONE KIND is used here, REPLACE-PART ... NO KEY OF PART 2 HOLDS A LINE END ... THE SOURCE OF EACH PAPER is the
+edition b846 wrote, which stands inside"): carried from tools/b846_keys.py by the standing carry (data/b847_carry_keys.txt) and set by scratch
+setkeys847.py: part 2 dated 2026-12-22, the act's date (data/b847_keys.txt, 15,535 bytes, sha256 054b1ace13994ae7); N_PAPERS 9, N_KEYS 34,
+N_VERSION 10 (one a paper, two in the monograph, at its head and at its foot; part 2's head :7); GROUPS T 3, R 21 and V 10, the foot's groups
+T and R, in the same commit; ORDER part 2's nine sources (:8 to :16), eleven of the twenty taking no key ((2)); DATE the act's; STOPPABLE
+REPLACE-PART; the synthetic row "REPLACE-PART across lines" run and printed before the dry run, no anchor of part 2 holding a line end;
+b846's clause (2)(fx) read as (2)(ga).
 b846's paragraph, as carried:
 
 b846 ((R456)(2)(fl), "THE TOOLS OF b840 ARE THE TOOLS OF THIS ACT ... their counts set to 20 papers and 260 keys, the foot of the keys
@@ -167,29 +167,23 @@ import b847_worklist as K   # noqa: E402
 import b773_errata as E     # noqa: E402
 
 ACT, NL, PP = 'b847', '\n', K.PP
-PART2, PART2_SHA, PART2_BYTES = os.path.join(D, 'b847_keys.txt'), 'fa17006c0d17cf18', 106367   # ### b847: the dating of 2026-12-22, the act's date, the author's word
-N_PAPERS, N_KEYS, N_VERSION = 15, 152, 16   # ### b847: (R457)(2)(fx) "their counts set to 15 papers and 152 keys"; part 2's head :7, the version keys 16
-GROUPS = dict(M=9, C=90, L=37, V=16)   # ### b847: part 2's head :3 and :7, by the ids' groups ((R457)(2)(fx): "this act's groups are M, C and L ... the groups M, C, L and V")
-GL = 'MCLV'   # ### b847: the groups' letters, in part 2's order
+PART2, PART2_SHA, PART2_BYTES = os.path.join(D, 'b847_keys.txt'), '054b1ace13994ae7', 15535   # ### b847: the dating of 2026-12-22, the act's date, the author's word
+N_PAPERS, N_KEYS, N_VERSION = 9, 34, 10   # ### b847: (R457)(2)(ga) "their counts set to 9 papers and 34 keys"; part 2's head :7, the version keys 10
+GROUPS = dict(T=3, R=21, V=10)   # ### b847: part 2's head :3 and :7, by the ids' groups ((R457)(2)(ga): "this act's groups are T and R ... the groups T, R and V")
+GL = 'TRV'   # ### b847: the groups' letters, in part 2's order
 EBANK, EJSON = os.path.join(D, 'b847_editions.txt'), os.path.join(D, 'b847_editions.json')
 DATE = '2026-12-22'
 KINDS = ('REPLACE-PART', 'REPLACE-LINE', 'APPEND-TO-LINE', 'REMOVE-LINE', 'INSERT-AFTER', 'INSERT-BEFORE', 'PARAGRAPH-AFTER')
 # ### (R427)(4): part 2's order (its edition lines and its heads)
-ORDER = ('day1/A_Place_to_Stand_v7_29.md',
-         'day1/Exhaustive_Enumeration_v3_12.md',
-         'phase1.5/proofs/INDEX_ARITY_AT_THE_CRITICAL_LINE_v1_16.md',
-         'phase1.5/method/INVARIANCE_BARRIERS_v2_20.md',
-         'phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE_v1_26.md',
-         'phase1.5/simplicity/SIMPLICITY_OF_RIEMANN_ZEROS_v2_0_17.md',
-         'day1/Silence_of_Foundations_v3_13.md',
-         'day1/Spectral_Inertness_v3_11.md',
-         'phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_18.md',
-         'phase1.5/spectral/THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_23.md',
-         'phase1.5/proofs/THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_13.md',
-         'day1/THE_INSTRUCTIONS_IN_THE_SPECIFICATION_OF_XI_v5_15.md',
-         'phase1.5/rcurve/THE_LEVEL_CURVES_OF_THE_REAL_PART_OF_XI_v1_0_13.md',
-         'phase1.5/proofs/THE_RESIDUE_OF_RH_v2_21.md',
-         'phase1.5/proofs/THE_UNCONDITIONAL_SURROUND_v1_18.md')   # ### b847: part 2's fifteen sources in its order, data/b847_keys.txt :8 to :22, each b846's edition ((2)(fx))
+ORDER = ('day1/A_Place_to_Stand_v7_30.md',
+         'phase1.5/proofs/INDEX_ARITY_AT_THE_CRITICAL_LINE_v1_17.md',
+         'phase1.5/method/INVARIANCE_BARRIERS_v2_21.md',
+         'phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE_v1_27.md',
+         'day1/Silence_of_Foundations_v3_14.md',
+         'phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_19.md',
+         'phase1.5/spectral/THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_24.md',
+         'phase1.5/proofs/THE_RESIDUE_OF_RH_v2_22.md',
+         'phase1.5/proofs/THE_UNCONDITIONAL_SURROUND_v1_19.md')   # ### b847: part 2's nine sources in its order, data/b847_keys.txt :8 to :16, each b846's edition ((2)(ga))
 RESIDUE = ORDER[0]   # ### b782's: the planted controls read on the first paper's keys (the name kept)
 RETURNED = {}   # ### b817: no key is returned but under (4)(b)
 # ### (4)(e): the files with no version in their names beside the sources (read from the papers' tree at ac4ea525 by scratch keep814.py), none edited
@@ -201,7 +195,7 @@ KEEP = ('day1/A_Place_to_Stand.md', 'day1/Exhaustive_Enumeration.md', 'day1/Sile
         'day1/Which_Structure_Confines.md', 'phase1.5/method/INVARIANCE_BARRIERS.md', 'phase1.5/proofs/INDEX_ARITY_AT_THE_CRITICAL_LINE.md',
         'phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE.md', 'phase1.5/proofs/THE_RESIDUE_OF_RH.md', 'phase1.5/proofs/THE_UNCONDITIONAL_SURROUND.md',
         'phase1.5/simplicity/SIMPLICITY_OF_RIEMANN_ZEROS.md', 'phase1.5/spectral/BALANCE_AND_POSITIVITY.md', 'day1/ONE_PAGE_PROOF.md')
-STOPPABLE = ('REPLACE-PART',)   # ### b847, (R457)(2)(fx): "ONE KIND is used here, REPLACE-PART ... a row that fails stops the keys, no edition written"
+STOPPABLE = ('REPLACE-PART',)   # ### b847, (R457)(2)(ga): "ONE KIND is used here, REPLACE-PART ... a row that fails stops the keys, no edition written"
 HEAD_RX = re.compile(r'^  (\S+\.md) : (\d+) bytes, sha256 ([0-9a-f]{64}) -> (\S+\.md) : (\d+) bytes, sha256 ([0-9a-f]{64}) ; keys (\d+)$',
                      re.M)
 SEC_RX = re.compile(r'^==== (\S+) ====$', re.M)
@@ -449,7 +443,7 @@ def run(mode):
             papers.append((r, None, None))
             continue
         if set(k['kind'] for k in ks) & set(STOPPED):
-            r['verdict'] = 'CARRIED: A SYNTHETIC ROW OF ITS KIND FAILED ((2)(fx)): %s' % ', '.join(sorted(set(k['kind'] for k in ks) & set(STOPPED)))
+            r['verdict'] = 'CARRIED: A SYNTHETIC ROW OF ITS KIND FAILED ((2)(ga)): %s' % ', '.join(sorted(set(k['kind'] for k in ks) & set(STOPPED)))
             r['carried'] = True
             papers.append((r, None, None))
             continue
@@ -543,7 +537,7 @@ def run(mode):
            ('each key found once but those returned under (4)(d): returned under (4)(b) %s' % (
                ', '.join('%s (%s)' % (i, r['source'].split('/')[-1]) for r in res for i in r['returned_b']) or 'none'),
             all(not r['returned_b'] for r in res) and len(res) == N_PAPERS - NC),
-           ('THE COMPOSITIONS WITH EVERY KEY at part 2`s size and sha256: %d of %d (carried by (2)(fx) %d)' % (sum(1 for r in res if r['full_equal']), N_PAPERS - NC, NC),
+           ('THE COMPOSITIONS WITH EVERY KEY at part 2`s size and sha256: %d of %d (carried by (2)(ga) %d)' % (sum(1 for r in res if r['full_equal']), N_PAPERS - NC, NC),
             sum(1 for r in res if r['full_equal']) == N_PAPERS - NC == len(res)),
            ('the files with no version in their names beside the sources (%d), each at the papers` HEAD and clean in the tree, not edited ((4)(d)): %s' % (
                len(KEEP), UNV0), UNV0 == 'CLEAN'),
@@ -578,7 +572,7 @@ def run(mode):
         '### each paper in (4)`s order: the source at HEAD by its blob, its size and sha256; the composition`s beside part 2`s expected; the',
         '### keys returned; no line of a paper printed. (N1): each composition`s digest equal to part 2`s with no key returned.',
         '### THE READING: b776`s reading %d carried (its lineage at tools/b776_keys.py), tools/b779_keys.py`s; part 2 of (R457) uses REPLACE-PART alone, '
-        'tested by the synthetic rows below, run and printed first ((2)(fx)); THE KINDS STOPPED: %s.' % (READING, ', '.join(STOPPED) or 'NONE'),
+        'tested by the synthetic rows below, run and printed first ((2)(ga)); THE KINDS STOPPED: %s.' % (READING, ', '.join(STOPPED) or 'NONE'),
         '### A version in any number of parts, dated %s, the new above the old. (4)(d): no source and no file with no version in its name edited; no key touches an image line.' % DATE, '']
     for r, _cb, _s in papers:
         W.append('## %s -> %s' % (r['source'], r['edition']))
@@ -610,8 +604,8 @@ def run(mode):
     W += ['  %-160s %s' % (w, 'AS WANTED' if c else 'NOT AS WANTED') for w, c in ctl]
     n_eq = sum(1 for p in papers if p[0].get('verdict') == 'EQUAL')
     n_d = sum(1 for p in papers if p[0].get('verdict') == 'COMPOSED UNDER (4)(d)')
-    W += ['', '### ### **KEYS %d IN %d PAPERS (GROUP M %d ; GROUP C %d ; GROUP L %d ; VERSION %d) ; APPLIED %d ; RETURNED UNDER (4)(b) %d ; RETURNED UNDER (4)(d) %d ; EDITIONS EQUAL TO PART 2 %d, '
-          'COMPOSED UNDER (4)(d) %d ; CARRIED BY (2)(fx) %d ; NOT WRITTEN, DIFFERING FROM PART 2 BY (4)(a) %d ; CONTROLS %d OF %d AS WANTED ; %s.**' % (N_KEYS, N_PAPERS, gc['M'], gc['C'], gc['L'], gc['V'],
+    W += ['', '### ### **KEYS %d IN %d PAPERS (GROUP T %d ; GROUP R %d ; VERSION %d) ; APPLIED %d ; RETURNED UNDER (4)(b) %d ; RETURNED UNDER (4)(d) %d ; EDITIONS EQUAL TO PART 2 %d, '
+          'COMPOSED UNDER (4)(d) %d ; CARRIED BY (2)(ga) %d ; NOT WRITTEN, DIFFERING FROM PART 2 BY (4)(a) %d ; CONTROLS %d OF %d AS WANTED ; %s.**' % (N_KEYS, N_PAPERS, gc['T'], gc['R'], gc['V'],
               sum(1 for r in res for x in r['rows'] if x['verdict'] == 'APPLIED'), sum(len(r['returned_b']) for r in res),
               sum(len(r['returned_d']) for r in res), n_eq, n_d, NC, sum(1 for p in papers if p[0].get('verdict') == 'DIFFERS'), sum(1 for _w, c in ctl if c), len(ctl),
               ('WRITTEN' if mode == 'write' else 'DRY, NOTHING WRITTEN') if ok else 'HELD')]
@@ -628,7 +622,7 @@ def run(mode):
     if E.idcount(sect, I) or E.screened(sect)[0] or HM.count(sect):
         E.die('AN IDENTIFIER, THE ACCOUNT, A HOST FORM OR A SCREENED LINE IN THE BANK')
     wrote = []
-    # ### b847: no statement is set at this act ((R457)(2)(fx)); b842's step of (4)(f) taken out, each edition its composition
+    # ### b847: no statement is set at this act ((R457)(2)(ga)); b842's step of (4)(f) taken out, each edition its composition
     for r, cb, _s in papers:
         if r['verdict'] not in ('EQUAL', 'COMPOSED UNDER (4)(d)'):
             continue
@@ -761,7 +755,7 @@ def main(argv):
         for w, ok in syn:
             print('  SYNTHETIC %-16s %-120s %s' % (syn_kind(w) or '-', w, 'AS WANTED' if ok else 'NOT AS WANTED'))
         st = stopped(syn)
-        print('### ### **SYNTHETIC ROWS %d ; AS WANTED %d ; OF REPLACE-PART %d (AS WANTED %d) ; OF REPLACE-LINE %d (AS WANTED %d) ; THE KINDS STOPPED BY (2)(fx): %s.**' % (
+        print('### ### **SYNTHETIC ROWS %d ; AS WANTED %d ; OF REPLACE-PART %d (AS WANTED %d) ; OF REPLACE-LINE %d (AS WANTED %d) ; THE KINDS STOPPED BY (2)(ga): %s.**' % (
             len(syn), sum(1 for _w, ok in syn if ok), sum(1 for w, _o in syn if syn_kind(w) == 'REPLACE-PART'),
             sum(1 for w, ok in syn if ok and syn_kind(w) == 'REPLACE-PART'), sum(1 for w, _o in syn if syn_kind(w) == 'REPLACE-LINE'),
             sum(1 for w, ok in syn if ok and syn_kind(w) == 'REPLACE-LINE'),
