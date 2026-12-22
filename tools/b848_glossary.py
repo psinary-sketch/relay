@@ -120,7 +120,7 @@ def main(argv):
             if os.path.basename(f).startswith(stem) and kind == 'EDITION':
                 found[nm] = [(ln, L[ln - 1].strip()) for ln, x in ents if norm(x[0]) == nm]
     out += ['', '## NO ENTRY: no key of this act writes in a Glossary ((5)(e)); each key`s place read against the Glossary of its edition']
-    inside, placed = 0, 0
+    inside, placed, unplaced = 0, 0, []
     keys = K.parse(t)[2]
     for e in eds:
         raw = git('show', 'HEAD:' + e['new']).decode('utf-8')
@@ -130,10 +130,16 @@ def main(argv):
             m = re.search(r'the place at :(\d+)', k['item'])   # ### b848 mend: the place stands in the key's item, not its ref (the dry of 21:14Z read 0 of 58 placed, nothing written)
             ln = int(m.group(1)) if m else None
             placed += 1 if ln else 0
+            unplaced.extend([] if ln else [k['id']])
             if gl and ln and gl[0] + 1 <= ln <= gl[1]:
                 inside += 1
                 out.append('  IN A GLOSSARY: %s %s at :%d' % (os.path.basename(e['new']), k['id'], ln))
-    case(inside == 0 and placed == len(keys), 'no key`s place (its ref`s line, each edition keeping its source`s count of lines) in its edition`s Glossary (%d ; placed %d of %d)' % (inside, placed, len(keys)))
+    # ### b848 mend 2: the dry of 21:17Z read 43 of 58 placed, the 15 unplaced the version keys, whose item names the version line and no line
+    # ### number; the 43 of groups A and H are placed by their item and the 15 are the version keys, none in a Glossary
+    ah = [k for k in keys if re.search(r'-[AH]\d+$', k['id'])]
+    case(inside == 0 and placed == len(ah) == 43 and len(unplaced) == 15 and all(re.search(r'-V\d+$', x) for x in unplaced),
+         'no key`s place (its item`s line, each edition keeping its source`s count of lines) in its edition`s Glossary (%d) ; placed %d, the keys of groups A and H %d ; unplaced %d, each a version key' % (
+             inside, placed, len(ah), len(unplaced)))
     case(nogl == 0, 'a Glossary found in each of the twenty (not found %d)' % nogl)
     held = ntw == 0 and all(C)
     out += ['', '### ### **(5)(e): PAPERS %d ; EDITIONS %d ; STANDING %d ; TWICE %d ; NO ENTRY WRITTEN AT THIS ACT ; CONTROLS %d OF %d AS WANTED ; %s.**' % (
