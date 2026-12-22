@@ -87,9 +87,11 @@ def own(case):
     bc = one('b845_builder_check.txt', r'THE TREATMENT OF \(5\)\) exit \d ; REFUSED LINES (\d+) ; NOTE LINES 0', 'the builder`s check')
     case(rd('b845_builder_check.txt') is not None,
          'the builder`s check bank written (each row it refuses read there when written, (R455)(5)(b))')
-    sc = one('b845_reader_scan.txt', r'TABLE D HITS (\d+) ; TABLE E STRINGS (\d+) ;', 'the reader`s scan')
-    se = one('b845_sentences.txt', r'READINGS (\d+) \(FIVE PARTS A KEY\) ; SAME (\d+) ; DIFFERS (\d+) \(at .*?\) ; NOT APPLICABLE (\d+)', 'the check of (5)(d)')
-    gl = one('b845_glossary.txt', r'ENTRIES (\d+) ; SAME (\d+) ; DIFFERS (\d+) ; TWICE (\d+) ; NO USE (\d+)', 'the comparison of (5)(e)')
+    # ### b845, set at component 4 against this act's banks as written: the reader's scan run again by defect (f) (data/b845_reader_scan2.txt,
+    # ### the first run's bank standing with its control NOT AS WANTED); (5)(d)'s footer naming the keys that remove apart; (5)(e)'s naming the entries Relay
+    sc = one('b845_reader_scan2.txt', r'TABLE D HITS (\d+) ; TABLE E STRINGS (\d+) ;', 'the reader`s scan')
+    se = one('b845_sentences.txt', r'READINGS (\d+) \(FIVE PARTS A KEY, ONE A KEY THAT REMOVES\) ; THE KEYS THAT REMOVE \d+, DIFFERS \d+ ; SAME (\d+) ; DIFFERS (\d+) \(at .*?\) ; NOT APPLICABLE (\d+)', 'the check of (5)(d)')
+    gl = one('b845_glossary.txt', r'RELAY ENTRIES (\d+) ; SAME (\d+) ; DIFFERS (\d+) ; TWICE (\d+) ; RELAY WITH NO USE (\d+)', 'the comparison of (5)(e)')
     sr = one('b845_search.txt', r'; LINES (\d+) ; ITEMS (\d+) ; NO ITEM (\d+) ; BESIDE (\d+) ; UNREAD 0', 'the search of (7)')
     rg = one('b845_registry.txt', r'REGISTRY BLOCKS (\d+), EACH NAMING ITS EDITION THE COPY OF RECORD', 'the registry blocks')
     eo = one('b845_errata.txt', r'DATED LINES (\d+) ; ENTRIES FILED 0 ; ERRATA\.md :(\d+) TO :(\d+) ; READ BACK EQUAL', 'this act`s dated lines')
@@ -129,8 +131,8 @@ def own(case):
          "`data/b845_editions.txt`); the re-pin reader read %s "
          "dispositions of %s rows, %s SAME and %s MOVED (relay `data/b845_repin.txt`); the map's builder in "
          "its check mode refused %s row(s) of the twenty editions (relay `data/b845_builder_check.txt`); the "
-         "reader's scan printed %s hits in table D and %s strings of table E (relay `data/b845_reader_scan.txt`); of the %s readings of (5)(d), "
-         "%s SAME, %s DIFFERS and %s NOT APPLICABLE (relay `data/b845_sentences.txt`); the Glossary comparison of (5)(e) read %s entries, %s SAME and %s DIFFERS (relay `data/b845_glossary.txt`); the search of the twenty as they would stand inside printed %s lines and %s items "
+         "reader's scan printed %s hits in table D and %s strings of table E (relay `data/b845_reader_scan2.txt`); of the %s readings of (5)(d), "
+         "%s SAME, %s DIFFERS and %s NOT APPLICABLE (relay `data/b845_sentences.txt`); the Glossary comparison of (5)(e) read %s entries Relay, %s SAME and %s DIFFERS (relay `data/b845_glossary.txt`); the search of the twenty as they would stand inside printed %s lines and %s items "
          "(relay `data/b845_search.txt`); the gates printed %d item(s) in %d paper(s)%s; %d entered, %d carried%s; the gated repository at %s, "
          "twenty papers, private, the two maps rebuilt (relay `data/b845_safe.txt`); %s registry blocks (relay `data/b845_registry.txt`) and %s "
          "dated lines of ERRATA at :%s to :%s (relay `data/b845_errata.txt`). Entered under `(R455)`(9)." % (
