@@ -127,7 +127,7 @@ def main(argv):
         L = raw.split('\n')
         gl = glossary(L)
         for k in [k for k in keys if k['paper'] == e['src']]:
-            m = re.search(r'the place at :(\d+)', k['ref'])
+            m = re.search(r'the place at :(\d+)', k['item'])   # ### b848 mend: the place stands in the key's item, not its ref (the dry of 21:14Z read 0 of 58 placed, nothing written)
             ln = int(m.group(1)) if m else None
             placed += 1 if ln else 0
             if gl and ln and gl[0] + 1 <= ln <= gl[1]:
