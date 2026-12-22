@@ -3,7 +3,8 @@
 PATHS, ALP, ARITY, INV, SIMP, SIL, SI, EPS, LEVEL), each on the ruling`s delivery; APTS and RES, whose gate reads print an item, wait on the
 one question of (6)(e); the five that take no key at this act (BAL, PAIR, THIRD, OPP, WSC) and b845`s eight words on its own answer taken
 out; controls (6) and (22) set to this act`s edition of The Level Curves, v1.0.14 (20395 bytes, 22edfd3c32b36e69); the counts of (19), (20)
-and (21) set to fifteen, the gate tool`s order. The paragraph below is b845`s, its act names shifted by the carry and set back here:
+and (21) set to fifteen, the gate tool`s order. On the answer of (6)(e) (data/b846_put_1.json, answered 09:02:08Z, "Enter each, items
+carried (Recommended)") APTS and RES set under (6)(e) by the Edit tool, a later commit. The paragraph below is b845`s, its act names shifted by the carry and set back here:
 b845, (R455)(6)(d), set at its gates` close by the Edit tool: WORDS the twelve whose gate reads print no item (APTS, BAL, ARITY, INV,
 SIMP, EPS, EXCL, SEVEN, LEVEL, PAIR, THIRD, WSC), each on the ruling`s delivery; EXH, PATHS, SIL, SI, ALP, RES, US and OPP wait on the one
 question of (6)(e), and b845`s four words on its own answer are taken out; The Exclusion Argument enters in the place of v1.11 by the gate
@@ -156,6 +157,10 @@ WORDS = {
         '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
     'LEVEL': (FERRY, 'data/b846_gate_read_LEVEL.txt', C6C, '(6)(d)',
         '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
+    # ### b846, (R456)(6)(e): the 2 whose gate read prints an item, on the author`s answer to the one question (data/b846_put_1.json, put
+    # ### 08:57:12Z, answered 09:02:08Z), banked by fold.py record answers in data/b846_author_answers.txt, the needle once there
+    'APTS': (ANSWERS, 'data/b846_put_1.json', 'Do the two enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
+    'RES': (ANSWERS, 'data/b846_put_1.json', 'Do the two enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
 }
 
 # ### a word typed by the author in place of a menu's answer: none at this act yet; '_T' is the planted control's alone (selftest (24))
