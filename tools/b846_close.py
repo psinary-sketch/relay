@@ -123,8 +123,11 @@ DEFAULTS = (
 )
 STOPS = 'NOT USED: no stop'   # ### set at the close where a stop is met
 DOUBTS = 'NOT USED'           # ### set at the close where a doubt is entered as an event
-CHAIN_READS = ('the boundary :199020 and :199744 each with the chain read the first call ; each boundary after set here at the close from the session file`s assistant rows '
-               '(scratch after846.py, the replayed request rows set aside) by the Edit tool, committed before its run')   # ### b846: set at the close
+CHAIN_READS = ('the ten boundaries of the act, each with the chain read the first call after it, read at the close from the session file`s assistant rows '
+               '(scratch after846.py, the replayed request rows set aside): :199020 (05:41:13Z) -> :199133 ; :199744 (06:01:33Z) -> :199805 ; '
+               ':200383 (06:41:15Z) -> :200439 ; :201218 (07:12:39Z) -> :201283 ; :201734 (07:21:45Z) -> :201779 ; :202523 (07:41:45Z) -> :202582 ; '
+               ':203124 (07:58:04Z) -> :203180 ; :203837 (08:20:36Z) -> :203898 ; :204406 (08:39:24Z) -> :204457 ; :205322 (09:15:14Z) -> :205443 ; '
+               'each then the restatement in four calls and the statement in ten lines')   # ### b846: set at the close by the Edit tool, committed before its run
 NOGATE = ()   # ### b846, (R456)(5)(a), (b): a paper whose row the builder's check refuses or the re-pin reader reads otherwise goes to no gate; set where one does
 
 def done_captures(name):
@@ -421,8 +424,10 @@ def closing(mode):
     c_read, c_same, c_diff, c_vac = (int(m_c.group(1)), int(m_c.group(2)), int(m_c.group(3)), int(m_c.group(4))) if m_c else (None, None, None, None)
     search_foot = foot0('b846_search.txt')
     gloss = foot0('b846_glossary.txt')   # ### b846: the comparison of (5)(e), its needle read against the bank when written at component 2
-    m_g = re.search(r'RELAY ENTRIES (\d+) ; SAME (\d+) ; DIFFERS (\d+) ; TWICE (\d+) ; RELAY WITH NO USE (\d+)', gloss)   # ### b846: the foot as written at component 2
-    g_n, g_same, g_diff, g_twice, g_nouse = (int(x) for x in m_g.groups()) if m_g else (None, None, None, None, None)
+    # ### b846, component 4: the needle set from this act's own foot of data/b846_glossary.txt (:38), no entry Relay compared at this act
+    # ### ((R456)(5)(e)); b845's needle read it 0 times at the dry run of 13:48:20Z
+    m_g = re.search(r'\(5\)\(e\): PAPERS (\d+) ; EDITIONS \d+ ; STANDING \d+ ; TWICE (\d+) ; THE TWO ENTRIES FOUND (\d+) OF 2 ;', gloss)
+    g_n, g_twice, g_found = (int(x) for x in m_g.groups()) if m_g else (None, None, None)
     lo = jl0('b846_ledgerlines.json', {})
     eo = jl0('b846_errata.json', {})
     run_h = C.hours(OPENING, now) - root_wait / 3600.0 - q_wait / 3600.0
@@ -545,8 +550,8 @@ def closing(mode):
           '  (N3) %s -- the re-pin reader SAME at every disposition, row S4 of Paths to the Critical Line among them: %s ; the builder`s check refused no row: %s' % ('HOLDS' if repin_same and builder_zero else 'DOES NOT HOLD', repin_same, builder_zero),
           '  (N4) %s -- the check of (5)(d) readings %s, SAME %s, NOT APPLICABLE %s, DIFFERS %s (by part: as data/b846_sentences.txt prints them ; wanted at most four of the 136 at (i), none at (ii) and (iv), at most five at (iii) and (v) together, and the one key that removes, RS-L2, SAME) ; the reader`s scan hits %s, the four of table D that (5)(c) names wanted and no other' % (
               'READ BY PART AT THE BANK' if c_diff else ('HOLDS' if c_diff == 0 and rs_hits == 4 else 'DOES NOT HOLD'), c_read, c_same, c_vac, c_diff, rs_hits),   # ### b846: the part counts' needle set at component 2
-          '  (N5) %s -- the comparison of (5)(e): entries %s, SAME %s, DIFFERS %s, a name standing twice %s, entries for a word with no use counted %s (wanted no name standing twice in any of the twenty Glossaries, the planted pair printed as one name, the two entries written printed whole)' % (
-              'HOLDS' if m_g and g_twice == 0 and g_diff == 0 else 'DOES NOT HOLD', g_n, g_same, g_diff, g_twice, g_nouse),   # ### b846: the needle of m_g read against data/b846_glossary.txt when written, at component 2
+          '  (N5) %s -- the comparison of (5)(e): the Glossaries of %s papers read, a name standing twice %s, the two entries written found %s of 2 and printed whole (wanted no name standing twice in any of the twenty Glossaries, the planted pair printed as one name, the two entries written printed whole)' % (
+              'HOLDS' if m_g and g_twice == 0 and g_found == 2 else 'DOES NOT HOLD', g_n, g_twice, g_found),   # ### b846: the needle of m_g set at component 4 from the bank`s own foot
           '  (N6) %s -- %s' % ('READ AT THE SEARCH`S FOOT', search_foot[:300]),
           '  (N7) %s -- papers carried by (3)(c): %s ; commits not at their remote: %s ; gated: %s ; the scans (no folder of the host and no address in a bank): %s ; at each summary the chain read and the restatement the next two calls: as (R397)(2)(m) above prints' % (
               'HOLDS' if not not_begun and not bad_rows and not bad_g and ' HOST FORMS 0 ' in sc and 'defect' not in CHAIN_READS else 'DOES NOT HOLD',
@@ -561,8 +566,8 @@ def closing(mode):
         G.append('  %-80s %s ; %s bytes ; sha256 %s' % (t_, f.split('/')[-1], n if n is not None else 'NOT FOUND ONCE', h or '-'))
     G += ['', '## THE ROOT ((14))', '  recommended: %s' % recommended, '  the root`s answer: %s' % root_line, '  the act root: ' + act_root(), '',
           '### ### **b846 CLOSED AS A RECORD CLOSE: EDITIONS %d OF 15 BY 152 KEYS AT PART 2`S DIGESTS ; RE-PIN SAME %s ; CHECK (5)(b) REFUSED 0 %s ; '
-          'THE READER`S SCAN HITS %s ; (5)(d) DIFFERS %s OF %s ; (5)(e) DIFFERS %s ; ITEMS %d ; ENTERED %d OF 15, CARRIED %d ; QUESTIONS BUT THE ROOT`S %d ; THE PAGE AT HOUR %.2f OF %.2f WITH THE WAITS APART.**' % (
-              written, repin_same, builder_zero, rs_hits, c_diff, c_read, g_diff, n_items, len(en), carried, len(qw), run_h, CEIL_H)]
+          'THE READER`S SCAN HITS %s ; (5)(d) DIFFERS %s OF %s ; (5)(e) TWICE %s ; ITEMS %d ; ENTERED %d OF 15, CARRIED %d ; QUESTIONS BUT THE ROOT`S %d ; THE PAGE AT HOUR %.2f OF %.2f WITH THE WAITS APART.**' % (
+              written, repin_same, builder_zero, rs_hits, c_diff, c_read, g_twice, n_items, len(en), carried, len(qw), run_h, CEIL_H)]
     text = NL.join(G) + NL
     k, h, p = C.id_kinds(text)
     if k or h or p or C.path_forms(text) or C.ZERO_RX.search(text):
