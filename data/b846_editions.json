@@ -1,0 +1,2264 @@
+{
+ "act": "b846",
+ "at": "2026-12-22T06:51:40Z",
+ "pp_head": "f393772395c45026561f06a16507ecb449d6bedc",
+ "part2_sha256": "fa17006c0d17cf18cdc1554a60811c3e710bade0625ece7ff97bfa20becd40f5",
+ "controls": [
+  [
+   "part 2 at its delivered bytes (106367 bytes, sha256 fa17006c0d17cf18; wanted 106367, fa17006c0d17cf18)",
+   true
+  ],
+  [
+   "part 2 parsed: 15 edition lines, 15 heads, 152 keys, 1 kinds, ids unique within each paper True (an id standing in two papers: none), text outside the keys and heads 0 characters",
+   true
+  ],
+  [
+   "PLANTED: the first paper`s second key given the first key`s id reads NOT unique within its paper (True)",
+   true
+  ],
+  [
+   "the papers in (4)`s order (part 2`s): the edition lines IN ORDER, the heads IN ORDER",
+   true
+  ],
+  [
+   "each paper`s keys as its edition line counts them (52/52, 7/7, 4/4, 2/2, 9/9, 4/4, 2/2, 3/3, 7/7, 6/6, 10/10, 26/26, 4/4, 8/8, 8/8)",
+   true
+  ],
+  [
+   "each source at the papers` HEAD f3937723 at part 2`s size and sha256, no CR, clean in the tree: 15 of 15",
+   true
+  ],
+  [
+   "each edition`s name absent at HEAD and in the tree: 15 of 15",
+   true
+  ],
+  [
+   "each key found once but those returned under (4)(d): returned under (4)(b) none",
+   true
+  ],
+  [
+   "THE COMPOSITIONS WITH EVERY KEY at part 2`s size and sha256: 15 of 15 (carried by (2)(fx) 0)",
+   true
+  ],
+  [
+   "the files with no version in their names beside the sources (15), each at the papers` HEAD and clean in the tree, not edited ((4)(d)): CLEAN",
+   true
+  ],
+  [
+   "(4)(a): the act`s date by this tool 2026-12-22, part 2`s version lines 2026-12-22",
+   true
+  ],
+  [
+   "the version keys, 16 of N_VERSION 16: dated 2026-12-22, the new as each edition`s name and above the source`s, the old as the source`s name (OK 2, OK 1, OK 1, OK 1, OK 1, OK 1, OK 1, OK 1, OK 1, OK 1, OK 1, OK 1, OK 1, OK 1, OK 1)",
+   true
+  ],
+  [
+   "the author`s identifiers, the account and a host`s address: no count risen from source to edition (5 read, never printed; risen 0)",
+   true
+  ],
+  [
+   "the card`s screens: no edition flags more lines than its source (0/0, 0/0, 0/0, 0/0, 0/0, 0/0, 0/0, 0/0, 0/0, 0/0, 0/0, 0/0, 0/0, 0/0, 0/0)",
+   true
+  ],
+  [
+   "PLANTED: one character added to a NEW of the first paper`s first key moves the composition off part 2`s digest (True)",
+   true
+  ],
+  [
+   "PLANTED: the first paper`s second key with its anchor lengthened is returned with count 0 (True)",
+   true
+  ],
+  [
+   "part 2`s keys by group, read from their ids: M 9, C 90, L 37, V 16 ; part 2`s head: M 9, C 90, L 37, V 16",
+   true
+  ],
+  [
+   "PLANTED GROUPS: the first key`s id given the letter Q reads the groups off part 2`s head (True)",
+   true
+  ],
+  [
+   "SYNTHETIC: REMOVE-LINE between two blank lines takes the blank after it",
+   true
+  ],
+  [
+   "SYNTHETIC: REMOVE-LINE in a run of lines takes its line alone",
+   true
+  ],
+  [
+   "SYNTHETIC: INSERT-AFTER a line followed by a blank line goes after a blank line",
+   true
+  ],
+  [
+   "SYNTHETIC: INSERT-AFTER a table row goes straight after it",
+   true
+  ],
+  [
+   "SYNTHETIC: INSERT-AFTER the last row of a table, a blank line after it, goes straight after it",
+   true
+  ],
+  [
+   "SYNTHETIC: INSERT-BEFORE goes straight before",
+   true
+  ],
+  [
+   "SYNTHETIC: PARAGRAPH-AFTER adds a blank line and NEW",
+   true
+  ],
+  [
+   "SYNTHETIC: APPEND-TO-LINE adds a space and NEW",
+   true
+  ],
+  [
+   "SYNTHETIC: REPLACE-LINE with two lines of NEW",
+   true
+  ],
+  [
+   "SYNTHETIC: REPLACE-LINE whose anchor is the opening of one line, its new text that line whole (IB-Q3`s form)",
+   true
+  ],
+  [
+   "SYNTHETIC: a line kind falls back to a run inside one line",
+   true
+  ],
+  [
+   "SYNTHETIC: REPLACE-PART across lines",
+   true
+  ],
+  [
+   "SYNTHETIC: REPLACE-PART whose new text holds line ends (PS-L13`s form)",
+   true
+  ],
+  [
+   "SYNTHETIC: REPLACE-PART whose anchor runs over several lines with a table, its new text the heading after it (group M`s form)",
+   true
+  ],
+  [
+   "SYNTHETIC: an anchor not in the text is returned with count 0 (count 0, wanted 0)",
+   true
+  ],
+  [
+   "SYNTHETIC: an anchor found more than once is returned with its count (count 3, wanted 3)",
+   true
+  ],
+  [
+   "SYNTHETIC: a line kind opening two lines is returned (count 3, wanted 3)",
+   true
+  ],
+  [
+   "PLANTED VERSION: three parts, the new above the old, dated 2026-12-22, read OK (True)",
+   true
+  ],
+  [
+   "PLANTED VERSION: a major step in two parts (v3.0 to v4.0) read OK (True)",
+   true
+  ],
+  [
+   "PLANTED VERSION: a NEW dated the day before read NOT OK (False)",
+   true
+  ],
+  [
+   "PLANTED VERSION: a new version not above the old read NOT OK (False)",
+   true
+  ],
+  [
+   "PLANTED VERSION: a NEW not the edition`s name read NOT OK (False)",
+   true
+  ],
+  [
+   "PLANTED VERSION: no version key read NOT OK (False)",
+   true
+  ]
+ ],
+ "papers": [
+  {
+   "source": "day1/A_Place_to_Stand_v7_29.md",
+   "edition": "day1/A_Place_to_Stand_v7_30.md",
+   "keys": 52,
+   "named_keys": 52,
+   "src_bytes": 332225,
+   "src_sha": "233bfd0c93fb85feb24317c418b5bb92bc904d163e97dd7210d8cad59c107fb8",
+   "src_confirmed": true,
+   "src_clean": true,
+   "edition_absent": true,
+   "want_bytes": 334069,
+   "want_sha": "87ff187ee449731d588b1abe067fccc5a84b86532e919350b4efe1b98a566143",
+   "full_bytes": 334069,
+   "full_sha": "87ff187ee449731d588b1abe067fccc5a84b86532e919350b4efe1b98a566143",
+   "full_returned": [],
+   "full_equal": true,
+   "returned_only": null,
+   "comp_bytes": 334069,
+   "comp_sha": "87ff187ee449731d588b1abe067fccc5a84b86532e919350b4efe1b98a566143",
+   "comp_lines": 2406,
+   "src_lines": 2399,
+   "rows": [
+    {
+     "id": "PS-C1",
+     "kind": "REPLACE-PART",
+     "at": 28,
+     "count": 1,
+     "line": 92,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PS-C2",
+     "kind": "REPLACE-PART",
+     "at": 32,
+     "count": 1,
+     "line": 94,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PS-C3",
+     "kind": "REPLACE-PART",
+     "at": 36,
+     "count": 1,
+     "line": 98,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PS-C4",
+     "kind": "REPLACE-PART",
+     "at": 42,
+     "count": 1,
+     "line": 99,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PS-C5",
+     "kind": "REPLACE-PART",
+     "at": 46,
+     "count": 1,
+     "line": 100,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PS-C6",
+     "kind": "REPLACE-PART",
+     "at": 50,
+     "count": 1,
+     "line": 427,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PS-C7",
+     "kind": "REPLACE-PART",
+     "at": 54,
+     "count": 1,
+     "line": 498,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PS-C8",
+     "kind": "REPLACE-PART",
+     "at": 58,
+     "count": 1,
+     "line": 587,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PS-C9",
+     "kind": "REPLACE-PART",
+     "at": 62,
+     "count": 1,
+     "line": 719,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PS-C10",
+     "kind": "REPLACE-PART",
+     "at": 66,
+     "count": 1,
+     "line": 726,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PS-C11",
+     "kind": "REPLACE-PART",
+     "at": 70,
+     "count": 1,
+     "line": 742,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PS-C12",
+     "kind": "REPLACE-PART",
+     "at": 74,
+     "count": 1,
+     "line": 745,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PS-C13",
+     "kind": "REPLACE-PART",
+     "at": 78,
+     "count": 1,
+     "line": 748,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PS-C14",
+     "kind": "REPLACE-PART",
+     "at": 82,
+     "count": 1,
+     "line": 753,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PS-C15",
+     "kind": "REPLACE-PART",
+     "at": 86,
+     "count": 1,
+     "line": 806,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PS-C16",
+     "kind": "REPLACE-PART",
+     "at": 90,
+     "count": 1,
+     "line": 814,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PS-C17",
+     "kind": "REPLACE-PART",
+     "at": 94,
+     "count": 1,
+     "line": 816,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PS-C18",
+     "kind": "REPLACE-PART",
+     "at": 98,
+     "count": 1,
+     "line": 818,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PS-C19",
+     "kind": "REPLACE-PART",
+     "at": 102,
+     "count": 1,
+     "line": 856,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PS-C20",
+     "kind": "REPLACE-PART",
+     "at": 106,
+     "count": 1,
+     "line": 858,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PS-C21",
+     "kind": "REPLACE-PART",
+     "at": 110,
+     "count": 1,
+     "line": 862,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PS-C22",
+     "kind": "REPLACE-PART",
+     "at": 114,
+     "count": 1,
+     "line": 866,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PS-C23",
+     "kind": "REPLACE-PART",
+     "at": 120,
+     "count": 1,
+     "line": 868,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PS-C24",
+     "kind": "REPLACE-PART",
+     "at": 124,
+     "count": 1,
+     "line": 869,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PS-C25",
+     "kind": "REPLACE-PART",
+     "at": 128,
+     "count": 1,
+     "line": 871,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PS-C26",
+     "kind": "REPLACE-PART",
+     "at": 138,
+     "count": 1,
+     "line": 1041,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PS-C27",
+     "kind": "REPLACE-PART",
+     "at": 142,
+     "count": 1,
+     "line": 1047,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PS-C28",
+     "kind": "REPLACE-PART",
+     "at": 146,
+     "count": 1,
+     "line": 1061,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PS-C29",
+     "kind": "REPLACE-PART",
+     "at": 150,
+     "count": 1,
+     "line": 1071,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PS-C30",
+     "kind": "REPLACE-PART",
+     "at": 154,
+     "count": 1,
+     "line": 1073,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PS-L1",
+     "kind": "REPLACE-PART",
+     "at": 158,
+     "count": 1,
+     "line": 1075,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PS-C31",
+     "kind": "REPLACE-PART",
+     "at": 162,
+     "count": 1,
+     "line": 1105,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PS-C32",
+     "kind": "REPLACE-PART",
+     "at": 166,
+     "count": 1,
+     "line": 1109,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PS-C33",
+     "kind": "REPLACE-PART",
+     "at": 170,
+     "count": 1,
+     "line": 1113,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PS-L2",
+     "kind": "REPLACE-PART",
+     "at": 174,
+     "count": 1,
+     "line": 1282,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PS-C34",
+     "kind": "REPLACE-PART",
+     "at": 178,
+     "count": 1,
+     "line": 1560,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PS-C35",
+     "kind": "REPLACE-PART",
+     "at": 182,
+     "count": 1,
+     "line": 1610,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PS-C36",
+     "kind": "REPLACE-PART",
+     "at": 186,
+     "count": 1,
+     "line": 1612,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PS-C37",
+     "kind": "REPLACE-PART",
+     "at": 190,
+     "count": 1,
+     "line": 1616,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PS-C38",
+     "kind": "REPLACE-PART",
+     "at": 194,
+     "count": 1,
+     "line": 1622,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PS-C39",
+     "kind": "REPLACE-PART",
+     "at": 198,
+     "count": 1,
+     "line": 1624,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PS-C40",
+     "kind": "REPLACE-PART",
+     "at": 202,
+     "count": 1,
+     "line": 1626,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PS-C41",
+     "kind": "REPLACE-PART",
+     "at": 206,
+     "count": 1,
+     "line": 1631,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PS-C42",
+     "kind": "REPLACE-PART",
+     "at": 210,
+     "count": 1,
+     "line": 1633,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PS-C43",
+     "kind": "REPLACE-PART",
+     "at": 214,
+     "count": 1,
+     "line": 1635,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PS-C44",
+     "kind": "REPLACE-PART",
+     "at": 218,
+     "count": 1,
+     "line": 1746,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PS-C45",
+     "kind": "REPLACE-PART",
+     "at": 222,
+     "count": 1,
+     "line": 2009,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PS-C46",
+     "kind": "REPLACE-PART",
+     "at": 227,
+     "count": 1,
+     "line": 2011,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PS-C47",
+     "kind": "REPLACE-PART",
+     "at": 231,
+     "count": 1,
+     "line": 2073,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PS-C48",
+     "kind": "REPLACE-PART",
+     "at": 235,
+     "count": 1,
+     "line": 2159,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PS-V1",
+     "kind": "REPLACE-PART",
+     "at": 239,
+     "count": 1,
+     "line": 11,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PS-V2",
+     "kind": "REPLACE-PART",
+     "at": 243,
+     "count": 1,
+     "line": 2402,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    }
+   ],
+   "returned": [],
+   "returned_d": [],
+   "returned_b": [],
+   "ids_src": 1,
+   "ids_comp": 1,
+   "ids_risen": 0,
+   "screens_src": 0,
+   "screens_comp": 0,
+   "version_ok": true,
+   "version_keys": 2,
+   "verdict": "EQUAL",
+   "read_back": true,
+   "source_unchanged": true,
+   "written_at": "2026-12-22T06:51:39Z"
+  },
+  {
+   "source": "day1/Exhaustive_Enumeration_v3_12.md",
+   "edition": "day1/Exhaustive_Enumeration_v3_13.md",
+   "keys": 7,
+   "named_keys": 7,
+   "src_bytes": 27655,
+   "src_sha": "e280a3d18c31e2469ec862f2dea97b98b5e742b086ff7f6a03b314c70f537499",
+   "src_confirmed": true,
+   "src_clean": true,
+   "edition_absent": true,
+   "want_bytes": 27944,
+   "want_sha": "276891e1b213e81c0179ac6ce7c3a34d3e8d50b5cd7956c80ee97f79db90db0c",
+   "full_bytes": 27944,
+   "full_sha": "276891e1b213e81c0179ac6ce7c3a34d3e8d50b5cd7956c80ee97f79db90db0c",
+   "full_returned": [],
+   "full_equal": true,
+   "returned_only": null,
+   "comp_bytes": 27944,
+   "comp_sha": "276891e1b213e81c0179ac6ce7c3a34d3e8d50b5cd7956c80ee97f79db90db0c",
+   "comp_lines": 207,
+   "src_lines": 207,
+   "rows": [
+    {
+     "id": "EE-C1",
+     "kind": "REPLACE-PART",
+     "at": 249,
+     "count": 1,
+     "line": 85,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "EE-C2",
+     "kind": "REPLACE-PART",
+     "at": 253,
+     "count": 1,
+     "line": 89,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "EE-C3",
+     "kind": "REPLACE-PART",
+     "at": 257,
+     "count": 1,
+     "line": 94,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "EE-C4",
+     "kind": "REPLACE-PART",
+     "at": 261,
+     "count": 1,
+     "line": 105,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "EE-C5",
+     "kind": "REPLACE-PART",
+     "at": 265,
+     "count": 1,
+     "line": 137,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "EE-M1",
+     "kind": "REPLACE-PART",
+     "at": 269,
+     "count": 1,
+     "line": 145,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "EE-V1",
+     "kind": "REPLACE-PART",
+     "at": 273,
+     "count": 1,
+     "line": 5,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    }
+   ],
+   "returned": [],
+   "returned_d": [],
+   "returned_b": [],
+   "ids_src": 0,
+   "ids_comp": 0,
+   "ids_risen": 0,
+   "screens_src": 0,
+   "screens_comp": 0,
+   "version_ok": true,
+   "version_keys": 1,
+   "verdict": "EQUAL",
+   "read_back": true,
+   "source_unchanged": true,
+   "written_at": "2026-12-22T06:51:39Z"
+  },
+  {
+   "source": "phase1.5/proofs/INDEX_ARITY_AT_THE_CRITICAL_LINE_v1_16.md",
+   "edition": "phase1.5/proofs/INDEX_ARITY_AT_THE_CRITICAL_LINE_v1_17.md",
+   "keys": 4,
+   "named_keys": 4,
+   "src_bytes": 28583,
+   "src_sha": "9aa64af6f40366922d4b1e119756458c93e58d4746a7ccc85dc1df2d1dcea164",
+   "src_confirmed": true,
+   "src_clean": true,
+   "edition_absent": true,
+   "want_bytes": 28568,
+   "want_sha": "8f8177fe656677fff333ee2b3cae58434cdae688dcc45500f329253e092b2181",
+   "full_bytes": 28568,
+   "full_sha": "8f8177fe656677fff333ee2b3cae58434cdae688dcc45500f329253e092b2181",
+   "full_returned": [],
+   "full_equal": true,
+   "returned_only": null,
+   "comp_bytes": 28568,
+   "comp_sha": "8f8177fe656677fff333ee2b3cae58434cdae688dcc45500f329253e092b2181",
+   "comp_lines": 166,
+   "src_lines": 166,
+   "rows": [
+    {
+     "id": "IA-L1",
+     "kind": "REPLACE-PART",
+     "at": 279,
+     "count": 1,
+     "line": 15,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "IA-L2",
+     "kind": "REPLACE-PART",
+     "at": 283,
+     "count": 1,
+     "line": 69,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "IA-L3",
+     "kind": "REPLACE-PART",
+     "at": 287,
+     "count": 1,
+     "line": 79,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "IA-V1",
+     "kind": "REPLACE-PART",
+     "at": 291,
+     "count": 1,
+     "line": 5,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    }
+   ],
+   "returned": [],
+   "returned_d": [],
+   "returned_b": [],
+   "ids_src": 0,
+   "ids_comp": 0,
+   "ids_risen": 0,
+   "screens_src": 0,
+   "screens_comp": 0,
+   "version_ok": true,
+   "version_keys": 1,
+   "verdict": "EQUAL",
+   "read_back": true,
+   "source_unchanged": true,
+   "written_at": "2026-12-22T06:51:39Z"
+  },
+  {
+   "source": "phase1.5/method/INVARIANCE_BARRIERS_v2_20.md",
+   "edition": "phase1.5/method/INVARIANCE_BARRIERS_v2_21.md",
+   "keys": 2,
+   "named_keys": 2,
+   "src_bytes": 44848,
+   "src_sha": "e66e4412c229336a27fda2649c5f83812056da2e92e2f312e184c88904f8e6c7",
+   "src_confirmed": true,
+   "src_clean": true,
+   "edition_absent": true,
+   "want_bytes": 44841,
+   "want_sha": "cd79f8eb8206331d85f9c7213bb7b60c58129a394a4e39266b624169c6b8bb40",
+   "full_bytes": 44841,
+   "full_sha": "cd79f8eb8206331d85f9c7213bb7b60c58129a394a4e39266b624169c6b8bb40",
+   "full_returned": [],
+   "full_equal": true,
+   "returned_only": null,
+   "comp_bytes": 44841,
+   "comp_sha": "cd79f8eb8206331d85f9c7213bb7b60c58129a394a4e39266b624169c6b8bb40",
+   "comp_lines": 239,
+   "src_lines": 239,
+   "rows": [
+    {
+     "id": "IB-L1",
+     "kind": "REPLACE-PART",
+     "at": 297,
+     "count": 1,
+     "line": 101,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "IB-V1",
+     "kind": "REPLACE-PART",
+     "at": 301,
+     "count": 1,
+     "line": 7,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    }
+   ],
+   "returned": [],
+   "returned_d": [],
+   "returned_b": [],
+   "ids_src": 0,
+   "ids_comp": 0,
+   "ids_risen": 0,
+   "screens_src": 0,
+   "screens_comp": 0,
+   "version_ok": true,
+   "version_keys": 1,
+   "verdict": "EQUAL",
+   "read_back": true,
+   "source_unchanged": true,
+   "written_at": "2026-12-22T06:51:39Z"
+  },
+  {
+   "source": "phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE_v1_26.md",
+   "edition": "phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE_v1_27.md",
+   "keys": 9,
+   "named_keys": 9,
+   "src_bytes": 80209,
+   "src_sha": "aa3b961aaec2b4a6a11ecefc2cdb966b8676a6e300037dd8c4ff26fcf5757199",
+   "src_confirmed": true,
+   "src_clean": true,
+   "edition_absent": true,
+   "want_bytes": 80410,
+   "want_sha": "f5e05326b1eba4ff8688bc880271e24c5661a43889a9e1543649360ed87c29e9",
+   "full_bytes": 80410,
+   "full_sha": "f5e05326b1eba4ff8688bc880271e24c5661a43889a9e1543649360ed87c29e9",
+   "full_returned": [],
+   "full_equal": true,
+   "returned_only": null,
+   "comp_bytes": 80410,
+   "comp_sha": "f5e05326b1eba4ff8688bc880271e24c5661a43889a9e1543649360ed87c29e9",
+   "comp_lines": 405,
+   "src_lines": 405,
+   "rows": [
+    {
+     "id": "PA-L1",
+     "kind": "REPLACE-PART",
+     "at": 307,
+     "count": 1,
+     "line": 11,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PA-L2",
+     "kind": "REPLACE-PART",
+     "at": 311,
+     "count": 1,
+     "line": 21,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PA-L3",
+     "kind": "REPLACE-PART",
+     "at": 315,
+     "count": 1,
+     "line": 96,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PA-L4",
+     "kind": "REPLACE-PART",
+     "at": 319,
+     "count": 1,
+     "line": 104,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PA-M1",
+     "kind": "REPLACE-PART",
+     "at": 323,
+     "count": 1,
+     "line": 112,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PA-L5",
+     "kind": "REPLACE-PART",
+     "at": 327,
+     "count": 1,
+     "line": 131,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PA-L6",
+     "kind": "REPLACE-PART",
+     "at": 331,
+     "count": 1,
+     "line": 161,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PA-M2",
+     "kind": "REPLACE-PART",
+     "at": 335,
+     "count": 1,
+     "line": 261,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "PA-V1",
+     "kind": "REPLACE-PART",
+     "at": 339,
+     "count": 1,
+     "line": 5,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    }
+   ],
+   "returned": [],
+   "returned_d": [],
+   "returned_b": [],
+   "ids_src": 0,
+   "ids_comp": 0,
+   "ids_risen": 0,
+   "screens_src": 0,
+   "screens_comp": 0,
+   "version_ok": true,
+   "version_keys": 1,
+   "verdict": "EQUAL",
+   "read_back": true,
+   "source_unchanged": true,
+   "written_at": "2026-12-22T06:51:39Z"
+  },
+  {
+   "source": "phase1.5/simplicity/SIMPLICITY_OF_RIEMANN_ZEROS_v2_0_17.md",
+   "edition": "phase1.5/simplicity/SIMPLICITY_OF_RIEMANN_ZEROS_v2_0_18.md",
+   "keys": 4,
+   "named_keys": 4,
+   "src_bytes": 27505,
+   "src_sha": "6b7bdb78c82e370457de79cdc2e75122e7ea78ce93f63f70e8963f4452ca7e00",
+   "src_confirmed": true,
+   "src_clean": true,
+   "edition_absent": true,
+   "want_bytes": 27490,
+   "want_sha": "498f82f4faaee39ddfc561a2c5c282197d99b67fa34133119611859dc6a730bd",
+   "full_bytes": 27490,
+   "full_sha": "498f82f4faaee39ddfc561a2c5c282197d99b67fa34133119611859dc6a730bd",
+   "full_returned": [],
+   "full_equal": true,
+   "returned_only": null,
+   "comp_bytes": 27490,
+   "comp_sha": "498f82f4faaee39ddfc561a2c5c282197d99b67fa34133119611859dc6a730bd",
+   "comp_lines": 184,
+   "src_lines": 184,
+   "rows": [
+    {
+     "id": "SZ-L1",
+     "kind": "REPLACE-PART",
+     "at": 345,
+     "count": 1,
+     "line": 13,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "SZ-L2",
+     "kind": "REPLACE-PART",
+     "at": 349,
+     "count": 1,
+     "line": 75,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "SZ-L3",
+     "kind": "REPLACE-PART",
+     "at": 353,
+     "count": 1,
+     "line": 80,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "SZ-V1",
+     "kind": "REPLACE-PART",
+     "at": 357,
+     "count": 1,
+     "line": 5,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    }
+   ],
+   "returned": [],
+   "returned_d": [],
+   "returned_b": [],
+   "ids_src": 0,
+   "ids_comp": 0,
+   "ids_risen": 0,
+   "screens_src": 0,
+   "screens_comp": 0,
+   "version_ok": true,
+   "version_keys": 1,
+   "verdict": "EQUAL",
+   "read_back": true,
+   "source_unchanged": true,
+   "written_at": "2026-12-22T06:51:40Z"
+  },
+  {
+   "source": "day1/Silence_of_Foundations_v3_13.md",
+   "edition": "day1/Silence_of_Foundations_v3_14.md",
+   "keys": 2,
+   "named_keys": 2,
+   "src_bytes": 34250,
+   "src_sha": "cc75a6aaeb05536bb154d2d6f1fc6fe38d59ae97ae92c02e789070c6f9c16ecc",
+   "src_confirmed": true,
+   "src_clean": true,
+   "edition_absent": true,
+   "want_bytes": 34229,
+   "want_sha": "eab7dce89a66675d51ec6d519e20abcec69540323ca507d02d02a6a410323b4b",
+   "full_bytes": 34229,
+   "full_sha": "eab7dce89a66675d51ec6d519e20abcec69540323ca507d02d02a6a410323b4b",
+   "full_returned": [],
+   "full_equal": true,
+   "returned_only": null,
+   "comp_bytes": 34229,
+   "comp_sha": "eab7dce89a66675d51ec6d519e20abcec69540323ca507d02d02a6a410323b4b",
+   "comp_lines": 242,
+   "src_lines": 242,
+   "rows": [
+    {
+     "id": "SF-L1",
+     "kind": "REPLACE-PART",
+     "at": 363,
+     "count": 1,
+     "line": 15,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "SF-V1",
+     "kind": "REPLACE-PART",
+     "at": 367,
+     "count": 1,
+     "line": 5,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    }
+   ],
+   "returned": [],
+   "returned_d": [],
+   "returned_b": [],
+   "ids_src": 0,
+   "ids_comp": 0,
+   "ids_risen": 0,
+   "screens_src": 0,
+   "screens_comp": 0,
+   "version_ok": true,
+   "version_keys": 1,
+   "verdict": "EQUAL",
+   "read_back": true,
+   "source_unchanged": true,
+   "written_at": "2026-12-22T06:51:40Z"
+  },
+  {
+   "source": "day1/Spectral_Inertness_v3_11.md",
+   "edition": "day1/Spectral_Inertness_v3_12.md",
+   "keys": 3,
+   "named_keys": 3,
+   "src_bytes": 24472,
+   "src_sha": "a4779c4fddb1d9c1bf9e18f461b6362013b2b019bfd075e2391f51e21d36ac2a",
+   "src_confirmed": true,
+   "src_clean": true,
+   "edition_absent": true,
+   "want_bytes": 24472,
+   "want_sha": "735839758e5f785aeddd7660745c3871cf00358062084f992742e0412d91bdbb",
+   "full_bytes": 24472,
+   "full_sha": "735839758e5f785aeddd7660745c3871cf00358062084f992742e0412d91bdbb",
+   "full_returned": [],
+   "full_equal": true,
+   "returned_only": null,
+   "comp_bytes": 24472,
+   "comp_sha": "735839758e5f785aeddd7660745c3871cf00358062084f992742e0412d91bdbb",
+   "comp_lines": 207,
+   "src_lines": 207,
+   "rows": [
+    {
+     "id": "SI-M1",
+     "kind": "REPLACE-PART",
+     "at": 373,
+     "count": 1,
+     "line": 9,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "SI-L1",
+     "kind": "REPLACE-PART",
+     "at": 377,
+     "count": 1,
+     "line": 57,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "SI-V1",
+     "kind": "REPLACE-PART",
+     "at": 381,
+     "count": 1,
+     "line": 5,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    }
+   ],
+   "returned": [],
+   "returned_d": [],
+   "returned_b": [],
+   "ids_src": 1,
+   "ids_comp": 1,
+   "ids_risen": 0,
+   "screens_src": 0,
+   "screens_comp": 0,
+   "version_ok": true,
+   "version_keys": 1,
+   "verdict": "EQUAL",
+   "read_back": true,
+   "source_unchanged": true,
+   "written_at": "2026-12-22T06:51:40Z"
+  },
+  {
+   "source": "phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_18.md",
+   "edition": "phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_19.md",
+   "keys": 7,
+   "named_keys": 7,
+   "src_bytes": 104176,
+   "src_sha": "be68ea5263491c4970656e81b39548ca1c3c8b777a3152ebc36e2795d69f0a7d",
+   "src_confirmed": true,
+   "src_clean": true,
+   "edition_absent": true,
+   "want_bytes": 104211,
+   "want_sha": "8da6a3dc0fcf4776641d3d8fa8d6774e24ff6d189c7a3262b7053be3956a2bed",
+   "full_bytes": 104211,
+   "full_sha": "8da6a3dc0fcf4776641d3d8fa8d6774e24ff6d189c7a3262b7053be3956a2bed",
+   "full_returned": [],
+   "full_equal": true,
+   "returned_only": null,
+   "comp_bytes": 104211,
+   "comp_sha": "8da6a3dc0fcf4776641d3d8fa8d6774e24ff6d189c7a3262b7053be3956a2bed",
+   "comp_lines": 451,
+   "src_lines": 451,
+   "rows": [
+    {
+     "id": "AL-L1",
+     "kind": "REPLACE-PART",
+     "at": 387,
+     "count": 1,
+     "line": 11,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "AL-L2",
+     "kind": "REPLACE-PART",
+     "at": 391,
+     "count": 1,
+     "line": 21,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "AL-L3",
+     "kind": "REPLACE-PART",
+     "at": 395,
+     "count": 1,
+     "line": 52,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "AL-L4",
+     "kind": "REPLACE-PART",
+     "at": 399,
+     "count": 1,
+     "line": 185,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "AL-L5",
+     "kind": "REPLACE-PART",
+     "at": 403,
+     "count": 1,
+     "line": 194,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "AL-M1",
+     "kind": "REPLACE-PART",
+     "at": 407,
+     "count": 1,
+     "line": 333,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "AL-V1",
+     "kind": "REPLACE-PART",
+     "at": 411,
+     "count": 1,
+     "line": 5,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    }
+   ],
+   "returned": [],
+   "returned_d": [],
+   "returned_b": [],
+   "ids_src": 0,
+   "ids_comp": 0,
+   "ids_risen": 0,
+   "screens_src": 0,
+   "screens_comp": 0,
+   "version_ok": true,
+   "version_keys": 1,
+   "verdict": "EQUAL",
+   "read_back": true,
+   "source_unchanged": true,
+   "written_at": "2026-12-22T06:51:40Z"
+  },
+  {
+   "source": "phase1.5/spectral/THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_23.md",
+   "edition": "phase1.5/spectral/THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_24.md",
+   "keys": 6,
+   "named_keys": 6,
+   "src_bytes": 102292,
+   "src_sha": "d1dead87b59ca1a67ed6ad5aec5de1abe10ce08c6558e9364501d13f076babdf",
+   "src_confirmed": true,
+   "src_clean": true,
+   "edition_absent": true,
+   "want_bytes": 102294,
+   "want_sha": "00c5c959dd28ab5bfcd1bb384bd34320255fb4d0cc1634ddde6aef545e9f9cc4",
+   "full_bytes": 102294,
+   "full_sha": "00c5c959dd28ab5bfcd1bb384bd34320255fb4d0cc1634ddde6aef545e9f9cc4",
+   "full_returned": [],
+   "full_equal": true,
+   "returned_only": null,
+   "comp_bytes": 102294,
+   "comp_sha": "00c5c959dd28ab5bfcd1bb384bd34320255fb4d0cc1634ddde6aef545e9f9cc4",
+   "comp_lines": 632,
+   "src_lines": 632,
+   "rows": [
+    {
+     "id": "CT-L1",
+     "kind": "REPLACE-PART",
+     "at": 417,
+     "count": 1,
+     "line": 45,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "CT-L2",
+     "kind": "REPLACE-PART",
+     "at": 421,
+     "count": 1,
+     "line": 100,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "CT-L3",
+     "kind": "REPLACE-PART",
+     "at": 425,
+     "count": 1,
+     "line": 151,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "CT-L4",
+     "kind": "REPLACE-PART",
+     "at": 429,
+     "count": 1,
+     "line": 249,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "CT-L5",
+     "kind": "REPLACE-PART",
+     "at": 433,
+     "count": 1,
+     "line": 358,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "CT-V1",
+     "kind": "REPLACE-PART",
+     "at": 437,
+     "count": 1,
+     "line": 7,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    }
+   ],
+   "returned": [],
+   "returned_d": [],
+   "returned_b": [],
+   "ids_src": 0,
+   "ids_comp": 0,
+   "ids_risen": 0,
+   "screens_src": 0,
+   "screens_comp": 0,
+   "version_ok": true,
+   "version_keys": 1,
+   "verdict": "EQUAL",
+   "read_back": true,
+   "source_unchanged": true,
+   "written_at": "2026-12-22T06:51:40Z"
+  },
+  {
+   "source": "phase1.5/proofs/THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_13.md",
+   "edition": "phase1.5/proofs/THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_14.md",
+   "keys": 10,
+   "named_keys": 10,
+   "src_bytes": 29762,
+   "src_sha": "97dce0c9fb59268cc0f8b5704d04870f14362a4cab93712d6a2b2803363f8cad",
+   "src_confirmed": true,
+   "src_clean": true,
+   "edition_absent": true,
+   "want_bytes": 29673,
+   "want_sha": "21ad8198f79c2828c2fcf0c35a1355dd6b78059284300d1702c8cb40cd2b4126",
+   "full_bytes": 29673,
+   "full_sha": "21ad8198f79c2828c2fcf0c35a1355dd6b78059284300d1702c8cb40cd2b4126",
+   "full_returned": [],
+   "full_equal": true,
+   "returned_only": null,
+   "comp_bytes": 29673,
+   "comp_sha": "21ad8198f79c2828c2fcf0c35a1355dd6b78059284300d1702c8cb40cd2b4126",
+   "comp_lines": 215,
+   "src_lines": 215,
+   "rows": [
+    {
+     "id": "EX-C1",
+     "kind": "REPLACE-PART",
+     "at": 443,
+     "count": 1,
+     "line": 13,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "EX-C2",
+     "kind": "REPLACE-PART",
+     "at": 447,
+     "count": 1,
+     "line": 22,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "EX-C3",
+     "kind": "REPLACE-PART",
+     "at": 451,
+     "count": 1,
+     "line": 39,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "EX-C4",
+     "kind": "REPLACE-PART",
+     "at": 455,
+     "count": 1,
+     "line": 40,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "EX-C5",
+     "kind": "REPLACE-PART",
+     "at": 461,
+     "count": 1,
+     "line": 41,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "EX-C6",
+     "kind": "REPLACE-PART",
+     "at": 465,
+     "count": 1,
+     "line": 42,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "EX-C7",
+     "kind": "REPLACE-PART",
+     "at": 469,
+     "count": 1,
+     "line": 43,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "EX-C8",
+     "kind": "REPLACE-PART",
+     "at": 473,
+     "count": 1,
+     "line": 44,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "EX-C9",
+     "kind": "REPLACE-PART",
+     "at": 477,
+     "count": 1,
+     "line": 165,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "EX-V1",
+     "kind": "REPLACE-PART",
+     "at": 481,
+     "count": 1,
+     "line": 5,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    }
+   ],
+   "returned": [],
+   "returned_d": [],
+   "returned_b": [],
+   "ids_src": 0,
+   "ids_comp": 0,
+   "ids_risen": 0,
+   "screens_src": 0,
+   "screens_comp": 0,
+   "version_ok": true,
+   "version_keys": 1,
+   "verdict": "EQUAL",
+   "read_back": true,
+   "source_unchanged": true,
+   "written_at": "2026-12-22T06:51:40Z"
+  },
+  {
+   "source": "day1/THE_INSTRUCTIONS_IN_THE_SPECIFICATION_OF_XI_v5_15.md",
+   "edition": "day1/THE_INSTRUCTIONS_IN_THE_SPECIFICATION_OF_XI_v5_16.md",
+   "keys": 26,
+   "named_keys": 26,
+   "src_bytes": 44123,
+   "src_sha": "ea2bb8b3ac27b0df4ee01e997197bfe010ff1dcbe9a4f96423983493aa0fb6a7",
+   "src_confirmed": true,
+   "src_clean": true,
+   "edition_absent": true,
+   "want_bytes": 44063,
+   "want_sha": "a170eafb01f13270adf128184286e24fbe32c57321a36cfb726ec9f4ef6b0edd",
+   "full_bytes": 44063,
+   "full_sha": "a170eafb01f13270adf128184286e24fbe32c57321a36cfb726ec9f4ef6b0edd",
+   "full_returned": [],
+   "full_equal": true,
+   "returned_only": null,
+   "comp_bytes": 44063,
+   "comp_sha": "a170eafb01f13270adf128184286e24fbe32c57321a36cfb726ec9f4ef6b0edd",
+   "comp_lines": 287,
+   "src_lines": 287,
+   "rows": [
+    {
+     "id": "IN-C1",
+     "kind": "REPLACE-PART",
+     "at": 487,
+     "count": 1,
+     "line": 17,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "IN-C2",
+     "kind": "REPLACE-PART",
+     "at": 491,
+     "count": 1,
+     "line": 21,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "IN-C3",
+     "kind": "REPLACE-PART",
+     "at": 495,
+     "count": 1,
+     "line": 34,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "IN-C4",
+     "kind": "REPLACE-PART",
+     "at": 499,
+     "count": 1,
+     "line": 48,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "IN-C5",
+     "kind": "REPLACE-PART",
+     "at": 503,
+     "count": 1,
+     "line": 64,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "IN-C6",
+     "kind": "REPLACE-PART",
+     "at": 507,
+     "count": 1,
+     "line": 68,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "IN-C7",
+     "kind": "REPLACE-PART",
+     "at": 513,
+     "count": 1,
+     "line": 69,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "IN-C8",
+     "kind": "REPLACE-PART",
+     "at": 517,
+     "count": 1,
+     "line": 78,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "IN-C9",
+     "kind": "REPLACE-PART",
+     "at": 521,
+     "count": 1,
+     "line": 88,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "IN-C10",
+     "kind": "REPLACE-PART",
+     "at": 525,
+     "count": 1,
+     "line": 92,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "IN-C11",
+     "kind": "REPLACE-PART",
+     "at": 531,
+     "count": 1,
+     "line": 93,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "IN-C12",
+     "kind": "REPLACE-PART",
+     "at": 535,
+     "count": 1,
+     "line": 99,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "IN-C13",
+     "kind": "REPLACE-PART",
+     "at": 539,
+     "count": 1,
+     "line": 105,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "IN-C14",
+     "kind": "REPLACE-PART",
+     "at": 543,
+     "count": 1,
+     "line": 114,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "IN-C15",
+     "kind": "REPLACE-PART",
+     "at": 547,
+     "count": 1,
+     "line": 115,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "IN-C16",
+     "kind": "REPLACE-PART",
+     "at": 551,
+     "count": 1,
+     "line": 116,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "IN-C17",
+     "kind": "REPLACE-PART",
+     "at": 555,
+     "count": 1,
+     "line": 146,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "IN-C18",
+     "kind": "REPLACE-PART",
+     "at": 559,
+     "count": 1,
+     "line": 150,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "IN-C19",
+     "kind": "REPLACE-PART",
+     "at": 563,
+     "count": 1,
+     "line": 177,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "IN-C20",
+     "kind": "REPLACE-PART",
+     "at": 567,
+     "count": 1,
+     "line": 207,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "IN-C21",
+     "kind": "REPLACE-PART",
+     "at": 571,
+     "count": 1,
+     "line": 223,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "IN-C22",
+     "kind": "REPLACE-PART",
+     "at": 575,
+     "count": 1,
+     "line": 224,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "IN-C23",
+     "kind": "REPLACE-PART",
+     "at": 579,
+     "count": 1,
+     "line": 225,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "IN-C24",
+     "kind": "REPLACE-PART",
+     "at": 583,
+     "count": 1,
+     "line": 244,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "IN-C25",
+     "kind": "REPLACE-PART",
+     "at": 587,
+     "count": 1,
+     "line": 265,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "IN-V1",
+     "kind": "REPLACE-PART",
+     "at": 591,
+     "count": 1,
+     "line": 5,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    }
+   ],
+   "returned": [],
+   "returned_d": [],
+   "returned_b": [],
+   "ids_src": 1,
+   "ids_comp": 1,
+   "ids_risen": 0,
+   "screens_src": 0,
+   "screens_comp": 0,
+   "version_ok": true,
+   "version_keys": 1,
+   "verdict": "EQUAL",
+   "read_back": true,
+   "source_unchanged": true,
+   "written_at": "2026-12-22T06:51:40Z"
+  },
+  {
+   "source": "phase1.5/rcurve/THE_LEVEL_CURVES_OF_THE_REAL_PART_OF_XI_v1_0_13.md",
+   "edition": "phase1.5/rcurve/THE_LEVEL_CURVES_OF_THE_REAL_PART_OF_XI_v1_0_14.md",
+   "keys": 4,
+   "named_keys": 4,
+   "src_bytes": 20413,
+   "src_sha": "de878229ffe69f0adda376477c67ce0a693ab4abd2e1d92a830499f0643bb420",
+   "src_confirmed": true,
+   "src_clean": true,
+   "edition_absent": true,
+   "want_bytes": 20395,
+   "want_sha": "22edfd3c32b36e699359ffc4bcb97f85735fa49f78ae7676a3cf9f7c126fa6a2",
+   "full_bytes": 20395,
+   "full_sha": "22edfd3c32b36e699359ffc4bcb97f85735fa49f78ae7676a3cf9f7c126fa6a2",
+   "full_returned": [],
+   "full_equal": true,
+   "returned_only": null,
+   "comp_bytes": 20395,
+   "comp_sha": "22edfd3c32b36e699359ffc4bcb97f85735fa49f78ae7676a3cf9f7c126fa6a2",
+   "comp_lines": 181,
+   "src_lines": 181,
+   "rows": [
+    {
+     "id": "LC-L1",
+     "kind": "REPLACE-PART",
+     "at": 597,
+     "count": 1,
+     "line": 11,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "LC-L2",
+     "kind": "REPLACE-PART",
+     "at": 601,
+     "count": 1,
+     "line": 17,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "LC-L3",
+     "kind": "REPLACE-PART",
+     "at": 605,
+     "count": 1,
+     "line": 33,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "LC-V1",
+     "kind": "REPLACE-PART",
+     "at": 609,
+     "count": 1,
+     "line": 5,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    }
+   ],
+   "returned": [],
+   "returned_d": [],
+   "returned_b": [],
+   "ids_src": 0,
+   "ids_comp": 0,
+   "ids_risen": 0,
+   "screens_src": 0,
+   "screens_comp": 0,
+   "version_ok": true,
+   "version_keys": 1,
+   "verdict": "EQUAL",
+   "read_back": true,
+   "source_unchanged": true,
+   "written_at": "2026-12-22T06:51:40Z"
+  },
+  {
+   "source": "phase1.5/proofs/THE_RESIDUE_OF_RH_v2_21.md",
+   "edition": "phase1.5/proofs/THE_RESIDUE_OF_RH_v2_22.md",
+   "keys": 8,
+   "named_keys": 8,
+   "src_bytes": 54168,
+   "src_sha": "a6cea9286fc92c9836f9eaa57090743c9756746dba37aa9248b9917490cafce1",
+   "src_confirmed": true,
+   "src_clean": true,
+   "edition_absent": true,
+   "want_bytes": 54098,
+   "want_sha": "9276f7a200ef745f1aade9660b3e1d82b1da72de8ac8c7a76b8aafb347ab978f",
+   "full_bytes": 54098,
+   "full_sha": "9276f7a200ef745f1aade9660b3e1d82b1da72de8ac8c7a76b8aafb347ab978f",
+   "full_returned": [],
+   "full_equal": true,
+   "returned_only": null,
+   "comp_bytes": 54098,
+   "comp_sha": "9276f7a200ef745f1aade9660b3e1d82b1da72de8ac8c7a76b8aafb347ab978f",
+   "comp_lines": 324,
+   "src_lines": 324,
+   "rows": [
+    {
+     "id": "RS-L1",
+     "kind": "REPLACE-PART",
+     "at": 615,
+     "count": 1,
+     "line": 19,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RS-L2",
+     "kind": "REPLACE-PART",
+     "at": 619,
+     "count": 1,
+     "line": 95,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RS-M1",
+     "kind": "REPLACE-PART",
+     "at": 623,
+     "count": 1,
+     "line": 116,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RS-M2",
+     "kind": "REPLACE-PART",
+     "at": 627,
+     "count": 1,
+     "line": 126,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RS-L3",
+     "kind": "REPLACE-PART",
+     "at": 631,
+     "count": 1,
+     "line": 130,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RS-L4",
+     "kind": "REPLACE-PART",
+     "at": 635,
+     "count": 1,
+     "line": 132,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RS-M3",
+     "kind": "REPLACE-PART",
+     "at": 639,
+     "count": 1,
+     "line": 272,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "RS-V1",
+     "kind": "REPLACE-PART",
+     "at": 643,
+     "count": 1,
+     "line": 5,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    }
+   ],
+   "returned": [],
+   "returned_d": [],
+   "returned_b": [],
+   "ids_src": 0,
+   "ids_comp": 0,
+   "ids_risen": 0,
+   "screens_src": 0,
+   "screens_comp": 0,
+   "version_ok": true,
+   "version_keys": 1,
+   "verdict": "EQUAL",
+   "read_back": true,
+   "source_unchanged": true,
+   "written_at": "2026-12-22T06:51:40Z"
+  },
+  {
+   "source": "phase1.5/proofs/THE_UNCONDITIONAL_SURROUND_v1_18.md",
+   "edition": "phase1.5/proofs/THE_UNCONDITIONAL_SURROUND_v1_19.md",
+   "keys": 8,
+   "named_keys": 8,
+   "src_bytes": 41726,
+   "src_sha": "fa6427c6aa64834f3a4807045aeda29863c8269f467ce742c7050c6058bf65e9",
+   "src_confirmed": true,
+   "src_clean": true,
+   "edition_absent": true,
+   "want_bytes": 41665,
+   "want_sha": "fca4d39e78add9278092b632b3e2ac6c2a4688144ae44a21870a76fc1c23f5b5",
+   "full_bytes": 41665,
+   "full_sha": "fca4d39e78add9278092b632b3e2ac6c2a4688144ae44a21870a76fc1c23f5b5",
+   "full_returned": [],
+   "full_equal": true,
+   "returned_only": null,
+   "comp_bytes": 41665,
+   "comp_sha": "fca4d39e78add9278092b632b3e2ac6c2a4688144ae44a21870a76fc1c23f5b5",
+   "comp_lines": 267,
+   "src_lines": 267,
+   "rows": [
+    {
+     "id": "US-L1",
+     "kind": "REPLACE-PART",
+     "at": 649,
+     "count": 1,
+     "line": 13,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "US-L2",
+     "kind": "REPLACE-PART",
+     "at": 653,
+     "count": 1,
+     "line": 19,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "US-C1",
+     "kind": "REPLACE-PART",
+     "at": 657,
+     "count": 1,
+     "line": 60,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "US-M1",
+     "kind": "REPLACE-PART",
+     "at": 661,
+     "count": 1,
+     "line": 106,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "US-L3",
+     "kind": "REPLACE-PART",
+     "at": 665,
+     "count": 1,
+     "line": 133,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "US-C2",
+     "kind": "REPLACE-PART",
+     "at": 669,
+     "count": 1,
+     "line": 199,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "US-C3",
+     "kind": "REPLACE-PART",
+     "at": 673,
+     "count": 1,
+     "line": 200,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "US-V1",
+     "kind": "REPLACE-PART",
+     "at": 677,
+     "count": 1,
+     "line": 5,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    }
+   ],
+   "returned": [],
+   "returned_d": [],
+   "returned_b": [],
+   "ids_src": 0,
+   "ids_comp": 0,
+   "ids_risen": 0,
+   "screens_src": 0,
+   "screens_comp": 0,
+   "version_ok": true,
+   "version_keys": 1,
+   "verdict": "EQUAL",
+   "read_back": true,
+   "source_unchanged": true,
+   "written_at": "2026-12-22T06:51:40Z"
+  }
+ ]
+}
