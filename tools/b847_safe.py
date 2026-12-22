@@ -1,5 +1,9 @@
 # -*- coding: utf-8 -*-
-"""b847, (R457)(6)(d), set at its gates` close by the Edit tool: WORDS the thirteen whose gate reads print no item (SEVEN, EXCL, EXH, US,
+"""b847, (R457)(6)(d), set at its gates` close (17:23Z) by the Edit tool: WORDS the nine of part 2, each gate read printing no item (APTS,
+ARITY, INV, PATHS, SIL, ALP, EPS, RES, US), each on the ruling`s delivery; no question of (6)(e) put; b846`s two words on its own answer
+taken out; controls (6) and (22) set to this act`s edition of The Silence of Foundations, v3.15 (34273 bytes, 37a647339964f08d); the
+counts of (19), (20) and (21) set to nine, the gate tool`s order. The paragraph below is b846`s, as carried:
+b846, (R456)(6)(d), set at its gates` close by the Edit tool: WORDS the thirteen whose gate reads print no item (SEVEN, EXCL, EXH, US,
 PATHS, ALP, ARITY, INV, SIMP, SIL, SI, EPS, LEVEL), each on the ruling`s delivery; APTS and RES, whose gate reads print an item, wait on the
 one question of (6)(e); the five that take no key at this act (BAL, PAIR, THIRD, OPP, WSC) and b846`s eight words on its own answer taken
 out; controls (6) and (22) set to this act`s edition of The Level Curves, v1.0.14 (20395 bytes, 22edfd3c32b36e69); the counts of (19), (20)
@@ -127,40 +131,27 @@ SHORTQ = {   # ### b844 defects (e): each paper's short name as the question of 
     'SEVEN': 'The Instructions', 'LEVEL': 'The Level Curves', 'PAIR': 'The Pair', 'RES': 'The Residue', 'US': 'The Unconditional Surround',
     'THIRD': 'The Third Identity Element', 'OPP': 'Weil Positivity', 'WSC': 'Which Structure'}
 WORDS = {
-    # ### b847, (R457)(6)(d): the 13, each gate read printing no item, on the ruling`s delivery: the needle the clause`s own sentence,
+    # ### b847, (R457)(6)(d): the 9, each gate read printing no item, on the ruling`s delivery: the needle the clause`s own sentence,
     # ### standing once in the ferry; the carrier the seat`s own gate read, holding its line "## THE ITEMS: 0" once (relay
-    # ### data/b847_gate_read_<KEY>.txt). The 2 whose gate read prints an item (APTS, RES) wait on the one question of (6)(e) and take no
-    # ### word here until its answer is banked.
-    'SEVEN': (FERRY, 'data/b847_gate_read_SEVEN.txt', C6C, '(6)(d)',
-        '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
-    'EXCL': (FERRY, 'data/b847_gate_read_EXCL.txt', C6C, '(6)(d)',
-        '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
-    'EXH': (FERRY, 'data/b847_gate_read_EXH.txt', C6C, '(6)(d)',
-        '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
-    'US': (FERRY, 'data/b847_gate_read_US.txt', C6C, '(6)(d)',
-        '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
-    'PATHS': (FERRY, 'data/b847_gate_read_PATHS.txt', C6C, '(6)(d)',
-        '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
-    'ALP': (FERRY, 'data/b847_gate_read_ALP.txt', C6C, '(6)(d)',
+    # ### data/b847_gate_read_<KEY>.txt). No gate read prints an item, so no question of (6)(e) is put and no key takes a word under it.
+    'APTS': (FERRY, 'data/b847_gate_read_APTS.txt', C6C, '(6)(d)',
         '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
     'ARITY': (FERRY, 'data/b847_gate_read_ARITY.txt', C6C, '(6)(d)',
         '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
     'INV': (FERRY, 'data/b847_gate_read_INV.txt', C6C, '(6)(d)',
         '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
-    'SIMP': (FERRY, 'data/b847_gate_read_SIMP.txt', C6C, '(6)(d)',
+    'PATHS': (FERRY, 'data/b847_gate_read_PATHS.txt', C6C, '(6)(d)',
         '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
     'SIL': (FERRY, 'data/b847_gate_read_SIL.txt', C6C, '(6)(d)',
         '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
-    'SI': (FERRY, 'data/b847_gate_read_SI.txt', C6C, '(6)(d)',
+    'ALP': (FERRY, 'data/b847_gate_read_ALP.txt', C6C, '(6)(d)',
         '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
     'EPS': (FERRY, 'data/b847_gate_read_EPS.txt', C6C, '(6)(d)',
         '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
-    'LEVEL': (FERRY, 'data/b847_gate_read_LEVEL.txt', C6C, '(6)(d)',
+    'RES': (FERRY, 'data/b847_gate_read_RES.txt', C6C, '(6)(d)',
         '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
-    # ### b847, (R457)(6)(e): the 2 whose gate read prints an item, on the author`s answer to the one question (data/b847_put_1.json, put
-    # ### 08:57:12Z, answered 09:02:08Z), banked by fold.py record answers in data/b847_author_answers.txt, the needle once there
-    'APTS': (ANSWERS, 'data/b847_put_1.json', 'Do the two enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
-    'RES': (ANSWERS, 'data/b847_put_1.json', 'Do the two enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
+    'US': (FERRY, 'data/b847_gate_read_US.txt', C6C, '(6)(d)',
+        '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
 }
 
 # ### a word typed by the author in place of a menu's answer: none at this act yet; '_T' is the planted control's alone (selftest (24))
@@ -688,11 +679,11 @@ def selftest(*a):
          and not word_ok('_P', text=PW['_P'][2].split('"="')[0] + '"="Stay out"', carrier_text='x', words=PW)
          and not word_ok('_P', text=PW['_P'][2] + NL + PW['_P'][2], carrier_text='x', words=PW) and not word_ok('NONE')
          and all(not word_ok(k, text=WORDS[k][2].split('"="')[0] + '"="Stay out"') for k in WORDS if '"="' in WORDS[k][2]))
-    path, n, s16 = gate_edition('LEVEL')
-    ed = edition('LEVEL')[1]
-    case('(6) LEVEL`s edition read from its gate bank`s line 4, at the papers` HEAD, equal to its working file, its size and digest the gate`s '
-         'and the editions bank`s (20395 bytes, 22edfd3c32b36e69; b847: relay data/b847_gate_LEVEL.txt :4, v1.0.14)', lambda: path == EDITIONS['LEVEL'] and len(ed) == n == 20395
-         and sha(ed).startswith(s16) and s16 == '22edfd3c32b36e69')
+    path, n, s16 = gate_edition('SIL')
+    ed = edition('SIL')[1]
+    case('(6) SIL`s edition read from its gate bank`s line 4, at the papers` HEAD, equal to its working file, its size and digest the gate`s '
+         'and the editions bank`s (34273 bytes, 37a647339964f08d; b847: relay data/b847_gate_SIL.txt :4, v3.15)', lambda: path == EDITIONS['SIL'] and len(ed) == n == 34273
+         and sha(ed).startswith(s16) and s16 == '37a647339964f08d')
     case('(7) PLANTED: the edition with one byte changed refused, by its digest', lambda: not check_edition(ed[:-1] + b'X', ed[:-1] + b'X', n, s16))
     case('(8) PLANTED: a working file unlike its blob refused', lambda: not check_edition(ed, ed + b'\n', n, s16))
     case('(9) the identifier scan reads a planted needle and the edition clean', lambda: not BG.ids_hit(ed.decode('utf-8'))
@@ -749,13 +740,13 @@ def selftest(*a):
          and restore_set_ok(['?? N.md', ' D E.md', ' M ' + M0], 'N.md', 'E.md') and restore_set_ok(['?? N.md', ' D E.md'], 'N.md', 'E.md')
          and not restore_set_ok(['A  N.md', ' D E.md', ' M ' + M0], 'N.md', 'E.md') and not restore_set_ok(['?? N.md', ' D E.md', ' M Z.md'], 'N.md', 'E.md')
          and not restore_set_ok(['?? N.md', ' M ' + M0], 'N.md', 'E.md'))
-    case('(19) the fifteen keys are the gate tool`s, in its order, with its titles, papers and earlier editions; no new entry, each key`s '
+    case('(19) the nine keys are the gate tool`s, in its order, with its titles, papers and earlier editions; no new entry, each key`s '
          'earlier edition a paper`s name and no two the same',
-         lambda: ORDER == GT.ORDER and len(ORDER) == 15 and TITLES == GT.TITLES
+         lambda: ORDER == GT.ORDER and len(ORDER) == 9 and TITLES == GT.TITLES
          and EDITIONS == GT.EDITIONS and EARLIER == GT.EARLIER and set(EARLIER) == set(ORDER) and COMPANIONS == ()
-         and all(EARLIER[k].endswith('.md') and EARLIER[k] not in NOT_PAPERS for k in EARLIER) and len(set(EARLIER.values())) == 15)
+         and all(EARLIER[k].endswith('.md') and EARLIER[k] not in NOT_PAPERS for k in EARLIER) and len(set(EARLIER.values())) == 9)
     case('(20) (S)(4) PLANTED, the addition b782 made, kept as a control: the changed set the new file and the maps moved, no removal; a set with '
-         'a removal refused; one paper more than the parent`s; each of the fifteen editions read with its earlier edition, none with none',
+         'a removal refused; one paper more than the parent`s; each of the nine editions read with its earlier edition, none with none',
          lambda: changed_want('N.md', None) == sorted(['N.md'] + list(MAPS)) and changed_ok(['N.md', M0, M1], 'N.md', None)
          and not changed_ok(['N.md', 'E.md', M0], 'N.md', None) and papers_want(['GATE.md', 'P.md', 'Q.md'] + list(MAPS), None) == 3
          and all(earlier_state(k)[0] == EARLIER.get(k) for k in ORDER) and [k for k in ORDER if earlier_state(k)[0] is None] == [])
@@ -768,12 +759,12 @@ def selftest(*a):
         M = list(SL)
         M[n - 1] = M[n - 1] + ' ' + s
         return NL.join(M)
-    case('(21) each of the fifteen papers at the papers` HEAD read, none empty; the screen passing each, none carrying an identifier kind; no '
+    case('(21) each of the nine papers at the papers` HEAD read, none empty; the screen passing each, none carrying an identifier kind; no '
          'placing at this act (placed now: %s)' % (', '.join(sorted(PLACED)) or 'none'),
          lambda: all(b for b in blobs6) and all(ids_screen(k, b.decode('utf-8')) == [] for k, b in zip(ORDER, blobs6))
          and all(BG.ids_hit(b.decode('utf-8')) == [] for k, b in zip(ORDER, blobs6)) and PLACED == {})
-    case('(22) PLANTED: each identifier the keys tool reads, set at LEVEL`s :64 and at its last line, refused',
-         lambda: all(ids_screen('LEVEL', plant(64, x)) != [] and ids_screen('LEVEL', plant(len(SL), x)) != [] for x in I if x))
+    case('(22) PLANTED: each identifier the keys tool reads, set at SIL`s :64 and at its last line, refused',
+         lambda: all(ids_screen('SIL', plant(64, x)) != [] and ids_screen('SIL', plant(len(SL), x)) != [] for x in I if x))
 
     def short_named(k, qt):   # ### b844 defects (e) (b847 step zero: set back from the carry's shift), scratch mk_safe842_short.py: the question of (6)(e) named thirteen papers by a short name
         # ### and the edition's version at a line's opening; carried where that line stands once, its version the edition's own file name's
