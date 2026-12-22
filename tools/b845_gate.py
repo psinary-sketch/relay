@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
-"""b845, (R455)(6) and (5)(b): set by scratch mk_gate844.py: part 2's twenty (b842's twenty), A Place to Stand v7.27 inside until the
+"""b845, (R455)(6) and (5)(b): set by scratch mk_gate844.py: part 2's twenty (b842's twenty), A Place to Stand v7.28 inside until the
 entries and its edition v7.28 set apart, the mask's Control file the source v1.21, the controls' counts set to twenty; the builder's needle
 set from (5)(b): its bank refuses E15 of The Exclusion Argument alone, so that paper goes to no gate and each other goes on (builder_ok).
 
 b845, (R455)(6): set by scratch mk_gate843.py: part 2's twenty (b844's twenty less EXH, SI and THIRD, which take no key and go to no
-gate), A Place to Stand v7.27 inside until the entries and its edition v7.27 set apart, the mask's Control file the source v1.20, the
+gate), A Place to Stand v7.28 inside until the entries and its edition v7.27 set apart, the mask's Control file the source v1.20, the
 builder's needle THE TWENTY EDITIONS REFUSED 0 (data/b845_builder_check.txt :45), the controls' counts set to twenty.
 
 b845, (R455)(6): set by scratch mk_gate842.py after the carry: part 2's twenty of this act under b836's keys for the same twenty
@@ -193,6 +193,12 @@ TITLES = dict((k, PM.title_of(io.open(os.path.join(K.PP, *EDITIONS[k].split('/')
 # ### the paper inside whose place each edition takes)
 # ### b845: the twenty sources part 2 names, each inside the gated clone (data/b845_editions.json, each row's source)
 EARLIER = dict((k, os.path.basename(e['source'])) for k, e in zip(PART2, _EJ))
+# ### b845, (R455)(2)(fu): The Exclusion Argument's source is v1.12, entered at no act; its predecessor inside is v1.11, in whose place
+# ### its edition v1.13 goes to the gate. Set for this one paper from that line, and the setting printed at each run.
+EXCL_SRC, EXCL_IN = 'THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_12.md', 'THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_11.md'
+assert EARLIER['EXCL'] == EXCL_SRC, EARLIER['EXCL']
+EARLIER['EXCL'] = EXCL_IN
+print('SET BY (2)(fu) FOR ONE PAPER: The Exclusion Argument`s predecessor inside %s, its source %s entered at no act' % (EXCL_IN, EXCL_SRC))
 EARLIER_NONE = 'none inside'
 # ### data/b775_ferry.txt :8 (b794's keys, tools/b794_gate.py :78), as tools/b822_gate.py :95 holds them, for the ten of this act; The
 # ### Exclusion Argument had no text at b775
@@ -201,8 +207,8 @@ EARLIER_NONE = 'none inside'
 B775_KEY = {'APTS': 'P3', 'BAL': 'P14', 'EXH': 'P5', 'ARITY': 'P12', 'INV': 'P18', 'PATHS': 'P10', 'SIMP': 'P15', 'SIL': 'P8', 'SI': 'P6',
             'ALP': 'none', 'EPS': 'P2', 'EXCL': 'none', 'SEVEN': 'P7', 'LEVEL': 'P16', 'PAIR': 'P17', 'RES': 'P13', 'US': 'P11',
             'THIRD': 'P9', 'OPP': 'P1', 'WSC': 'P4'}   # ### b845: b842's twenty (tools/b842_gate.py), EXH (P5), SI (P6) and THIRD (P9) again
-APTS_FILE = 'A_Place_to_Stand_v7_27.md'                          # ### b845: A Place to Stand v7.27, inside until the entries; its edition v7.28 set apart at its own gate
-CONTROL_FILE = 'phase1.5/spectral/THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_21.md'   # ### b845: the mask's figures: the Control's source v1.21 as it stands ((R455)(15)); no key of this act writes a figure of a zero
+APTS_FILE = 'A_Place_to_Stand_v7_28.md'                          # ### b845: A Place to Stand v7.28, inside until the entries (b844 entered it); its edition v7.29 set apart at its own gate
+CONTROL_FILE = 'phase1.5/spectral/THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_22.md'   # ### b845: the mask's figures: the Control's source v1.22 as it stands ((R455)(15)); no key of this act writes a figure of a zero
 REFBANK = 'data/b845_refcompare.txt'
 REFBANKS = {}   # ### b845: one refcompare bank for the twenty papers
 REF_STEM = dict((k, os.path.basename(v).rsplit('_v', 1)[0]) for k, v in EDITIONS.items())
@@ -218,7 +224,7 @@ BUILDER_OK = 'THE TWENTY EDITIONS REFUSED 0, THE ACT GOES ON'   # ### b845: the 
 # ### b845, (R455)(5)(b): "It refuses a row: the row's paper does not go to the gate as an entry, the refusal is printed whole, and the
 # ### closing carries the row to the navigator." The bank (data/b845_builder_check.txt :37 to :39) refuses E15 of The Exclusion Argument
 # ### alone in the treatment, its positive control AS WANTED (:46); that paper goes to no gate, and each other goes on (scratch mk_gate844.py)
-REFUSED_PAPER = {'EXCL': 'THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_12.md'}
+REFUSED_PAPER = {}   # ### b845, (5)(b): the builder refused no row of the twenty (data/b845_builder_check.txt :48); each paper goes to its gate
 
 
 def builder_ok(key, ft, bt):
@@ -557,11 +563,11 @@ def check(key, bank):
                    'edition (%s) set apart: %s ; its verdict: %s' % (key, h[:8], EARLIER.get(key, EARLIER_NONE), ' ; '.join('*%s*' % p[1] for p in inside) or 'NONE',
                                                                      sverdict)]
     if ap is None:
-        sweep_lines.append(('  b782`s (6)(b), carried: A Place to Stand v7.27 (%s) IS THIS EDITION`S OWN EARLIER EDITION, SET APART: no line of the '
+        sweep_lines.append(('  b782`s (6)(b), carried: A Place to Stand v7.28 (%s) IS THIS EDITION`S OWN EARLIER EDITION, SET APART: no line of the '
                             'sweep against it' if key == 'APTS' else
-                            '  b782`s (6)(b), carried: A Place to Stand v7.27 (%s) NOT INSIDE THE CLONE: no line of the sweep against it') % APTS_FILE)
+                            '  b782`s (6)(b), carried: A Place to Stand v7.28 (%s) NOT INSIDE THE CLONE: no line of the sweep against it') % APTS_FILE)
     else:
-        sweep_lines.append('  b782`s (6)(b), carried: THE SWEEP`S SECTION AGAINST A PLACE TO STAND v7.27 (%s), whole, %d lines, for the read of each line that sets a '
+        sweep_lines.append('  b782`s (6)(b), carried: THE SWEEP`S SECTION AGAINST A PLACE TO STAND v7.28 (%s), whole, %d lines, for the read of each line that sets a '
                            'sentence of this edition beside one of the monograph`s: where the two differ it is printed with both sentences, and it does '
                            'not hold the edition back if the edition`s sentence is the one a compiled statement or a read source carries; the closing '
                            'lists each such line for the monograph`s next edition' % (APTS_FILE, len(ap)))
@@ -602,7 +608,7 @@ def check(key, bank):
             'A NEGATION NOT READ WHOLE %d, FOR THE SEAT`S READ ; (f) THE ENTRY BY (6)(d) OR THE QUESTION OF (6)(e), AFTER THE TWENTY READS.**' % (
                 'THE TWENTY EDITIONS REFUSED 0' if (bft and BUILDER_OK in bft) else ('REFUSED 1, AT THE EXCLUSION ARGUMENT`S ROW E15 ALONE, WHICH GOES TO NO GATE; THIS PAPER GOES ON BY (5)(b)' if builder_ok(key, bft, _bt) else 'NOT READ'), rs['rows'], rs['notmap'], rs['said_read'], rs['works'], rs['works_none'],
                 rs['w10'], rs['w11'], len(notpass), ('POINTERS %d FOR THE SEAT`S READ' % len(sp)) if sp is not None else 'VACUOUS, NONE IN THE EDITION',
-                len(inside), ('ITS SECTION AGAINST A PLACE TO STAND v7.27 QUOTED, %d LINES' % len(ap)) if ap else ('A PLACE TO STAND v7.27 SET APART, ITS OWN EARLIER EDITION' if key == 'APTS' else 'A PLACE TO STAND v7.27 NOT INSIDE'),   # ### b817 repair after gate 1: the labels named v7.9 (defect (f))
+                len(inside), ('ITS SECTION AGAINST A PLACE TO STAND v7.28 QUOTED, %d LINES' % len(ap)) if ap else ('A PLACE TO STAND v7.28 SET APART, ITS OWN EARLIER EDITION' if key == 'APTS' else 'A PLACE TO STAND v7.28 NOT INSIDE'),   # ### b817 repair after gate 1: the labels named v7.9 (defect (f))
                 len(cc), len(sd), len(sv), len(sn)))
     reach = G.jload(G.REACH)
     lb = G.line_b(key, text, G.Kern(ROOT), reach)
@@ -694,7 +700,7 @@ def controls():
     ins = PM.papers_in(gd)
     names_in = [p[0] for p in ins]
     case('(6)(a): each of the twenty editions` earlier edition inside the gated clone by its file name, its stem its source`s ; no '
-         'edition`s name inside before its entry ; A Place to Stand v7.27 inside',
+         'edition`s name inside before its entry ; A Place to Stand v7.28 inside',
          lambda: all(EARLIER[k] in names_in for k in ORDER if k not in COMPANIONS and os.path.basename(EDITIONS[k]) not in names_in)
          and all(EARLIER[k].rsplit('_v', 1)[0] == os.path.basename(e['source']).rsplit('_v', 1)[0] for k in ORDER if k not in COMPANIONS
                  for e in papers_bank() if e['edition'] == EDITIONS[k])
@@ -708,8 +714,9 @@ def controls():
          lambda: all(sum(1 for e in eds if e['edition'] == EDITIONS[k]) == 1 for k in ORDER) and len(eds) == 20
          and [e['edition'] for e in eds] == [EDITIONS[k] for k in ORDER]
          and [e['verdict'] for e in eds] == ['EQUAL'] * 20 and all(e['want_sha'] == e['comp_sha'] for e in eds)
-         and all(os.path.basename(e['source']) == EARLIER[k] for k in ORDER for e in eds if e['edition'] == EDITIONS[k]))
-    case('A Place to Stand v7.27`s section found in a planted sweep with another paper`s beside it ; not inside reads None',
+         and all(os.path.basename(e['source']) == (EXCL_SRC if k == 'EXCL' else EARLIER[k]) for k in ORDER for e in eds if e['edition'] == EDITIONS[k])
+         and EARLIER['EXCL'] == EXCL_IN)   # ### b845, (2)(fu): each source the earlier edition inside, The Exclusion Argument`s v1.11 inside and v1.12 its source
+    case('A Place to Stand v7.28`s section found in a planted sweep with another paper`s beside it ; not inside reads None',
          lambda: apts_section('x\n\n## AGAINST *Other*\n  o\n## AGAINST *The Book*\n### (i) one\n  b\n\n## (iv) THE CORRECTED CLAIMS\n  c',
                               [('O.md', 'Other', ''), (APTS_FILE, 'The Book', '')]) == ['## AGAINST *The Book*', '### (i) one', '  b', '']
          and apts_section('## AGAINST *X*', [('O.md', 'X', '')]) is None)
