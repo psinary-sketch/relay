@@ -109,7 +109,12 @@ PP = _WL.PP   # ### b846: the papers' place read from the worklist, so that no h
 PP_REV = subprocess.run(['git', '-C', PP, 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()[:8]   # ### the editions' commit, read at the run
 EDS = [e for e in json.load(io.open('D:/relay/data/b846_editions.json', encoding='utf-8'))['papers']
        if e.get('verdict') == 'EQUAL']   # ### (4)(d): the editions written, nineteen; the control paper's composition differs by (4)(a)
-N_EDS = 20   # ### b846 ((R456)(2)(fu), (5)(a)): the twenty editions written, each EQUAL to part 2; the count and the label set, nothing else (scratch setchecks845.py)
+N_EDS = 15   # ### b846 ((R456)(2)(fx), (5)(a)): the fifteen editions written, each EQUAL to part 2; the count, the label and the five that stand set (scratch setchecks846.py)
+STANDING = (('phase1.5/spectral/BALANCE_AND_POSITIVITY_v1_0_18.md', '91f580f708ff8585'),
+            ('phase1.5/deep-structure/THE_PAIR_TWO_THREE_AND_THE_SEVEN_QUADRATIC_FIELDS_v1_15.md', '56891b2e147e17e7'),
+            ('day1/Third_Identity_Element_v4_13.md', 'a7cfd6db18410f87'),
+            ('day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_19.md', '1addbd1a87b23fe6'),
+            ('day1/Which_Structure_Confines_v3_1_23.md', 'a36c2c1f47139bcc'))   # ### b846: the five papers with no key, at their digests inside
 # ### b817 mend, THE AUTHOR'S WORD [W9] (15:55:20Z): "run the re-pin reader ... over it": with --accepted, the one edition of
 # ### data/b846_editions_accepted.json, The Control at Discriminant -23 v1.11, read the same way and banked apart (_accepted)
 ACC = '--accepted' in sys.argv
@@ -117,7 +122,7 @@ if ACC:
     EDS = [e for e in json.load(io.open('D:/relay/data/b846_editions_accepted.json', encoding='utf-8'))['papers']
            if e.get('verdict') == 'ACCEPTED BY THE AUTHOR`S WORD [W9]' and e.get('read_back')]
     N_EDS = 1
-LABEL = 'THE CONTROL PAPER`S EDITION v1.11, ACCEPTED BY THE AUTHOR`S WORD [W9],' if ACC else 'THE TWENTY EDITIONS'   # ### b846
+LABEL = 'THE CONTROL PAPER`S EDITION v1.11, ACCEPTED BY THE AUTHOR`S WORD [W9],' if ACC else 'THE FIFTEEN EDITIONS AND THE FIVE PAPERS THAT STAND'   # ### b846
 SFX = '_accepted' if ACC else ''
 ROOT = 'D:/'
 NL = '\n'
@@ -149,6 +154,14 @@ def papers(B):
             sys.exit('### %s AT %s NOT AT THE EDITIONS BANK`S DIGEST -- NOTHING READ' % (e['edition'], PP_REV))
         t = raw.decode('utf-8')
         out.append(('EDITION', e['edition'], B.title_of(t) or e['edition'], t))
+    # ### b846, (R456)(5)(a): "the five papers that take no edition are read as they stand inside", each at the papers' HEAD at the digest
+    # ### of the copy inside (the gated repository at 31d3ea75, as b845's closing lists them)
+    for f, d in STANDING:
+        raw = git(PP, 'cat-file', '-p', '%s:%s' % (PP_REV, f))
+        if raw is None or not hashlib.sha256(raw).hexdigest().startswith(d):
+            sys.exit('### %s AT %s NOT AT ITS DIGEST INSIDE -- NOTHING READ' % (f, PP_REV))
+        t = raw.decode('utf-8')
+        out.append(('STANDS', f, B.title_of(t) or f, t))
     return out
 
 
@@ -460,7 +473,7 @@ def main(argv):
     H.append('### ### **b846 THE RE-PIN READER OVER THE NINETEEN EDITIONS: CONTROLS %s ; ROWS %d ; DISPOSITIONS %d: SAME %d, MOVED %d, STATEMENT DIFFERS %d, GONE %d, UNREAD %d ; CITING ANOTHER TAG %d ; UNREAD ROWS OF A SIX-CELL TABLE %d ; NAMED %d ; (N3) IN ITS PART %s.**' % (
         'AS WANTED' if cok else 'NOT AS WANTED', len(rows), len(allrows), cnt.get('SAME', 0), cnt.get('MOVED', 0), cnt.get('STATEMENT DIFFERS', 0),
         cnt.get('GONE', 0), cnt.get('UNREAD', 0), len(other), len(alpo), len(named), 'HOLDS' if held else 'DOES NOT HOLD'))
-    text = (NL.join(H) + NL).replace('THE NINETEEN EDITIONS', LABEL).replace('the nineteen editions', LABEL.lower() if ACC else 'the twenty editions')
+    text = (NL.join(H) + NL).replace('THE NINETEEN EDITIONS', LABEL).replace('the nineteen editions', LABEL.lower() if ACC else 'the fifteen editions and the five papers that stand')
     if argv == ['bank']:
         with io.open('D:/relay/data/b846_repin%s.txt' % SFX, 'x', encoding='utf-8', newline='\n') as fh:
             fh.write(text)
