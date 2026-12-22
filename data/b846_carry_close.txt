@@ -1,0 +1,288 @@
+b846 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b845_close.py -> tools/b846_close.py (2026-12-22T06:09:34Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b845 -> b846, b844 -> b845, R455 -> R456, R454 -> R455); 590 lines, 104 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b845_tool_repairs.txt AND data/b845_repairdiff_close.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b845; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 1 (OWN 0)
+  :42 MOVED b845 defects (b) (the source line cited b844 defects (b))
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b845_close.py
+  +++ tools/b846_close.py
+  @@ -2,5 +2,5 @@
+  -"""tools/b845_close.py -- b845, (R455)(2): THE RECORD CLOSE, AND THE COUNT OF (10).
+  -b845's own: carried from tools/b844_close.py by the standing carry (data/b845_carry_close.txt; b844 -> b845, b843 -> b844, R454 -> R455,
+  -R453 -> R454) and set at step zero by scratch setclose845.py, before component 1, as (R455)(2)(fu) orders: the constants to b845's opening row
+  -(relay aff746cf, 22:20:23Z), the gated repository's main at the act's start (0c21a5c2) and its price table (data/b845_price.json, read at run
+  -time for the ceiling, the close's hour and the last gate's hour); the texts of (11) and (12) as (R455) gives them; closing() on the carried
+  +"""tools/b846_close.py -- b846, (R456)(2): THE RECORD CLOSE, AND THE COUNT OF (10).
+  +b846's own: carried from tools/b845_close.py by the standing carry (data/b846_carry_close.txt; b845 -> b846, b843 -> b845, R455 -> R456,
+  +R453 -> R455) and set at step zero by scratch setclose845.py, before component 1, as (R456)(2)(fu) orders: the constants to b846's opening row
+  +(relay aff746cf, 22:20:23Z), the gated repository's main at the act's start (0c21a5c2) and its price table (data/b846_price.json, read at run
+  +time for the ceiling, the close's hour and the last gate's hour); the texts of (11) and (12) as (R456) gives them; closing() on the carried
+  @@ -10,1 +10,1 @@
+  -of (R455). A bank not yet written is read as NOT WRITTEN, so that the dry run runs at step zero and prints each line the page will hold. The
+  +of (R456). A bank not yet written is read as NOT WRITTEN, so that the dry run runs at step zero and prints each line the page will hold. The
+  @@ -12,1 +12,1 @@
+  -when written ((R455)(2)(fu), b842's defect (k), b844's defect (h)) and set there by the Edit tool, each committed before its run. The scans() route is b835's unchanged; b790's close (tools/b790_close.py)
+  +when written ((R456)(2)(fu), b842's defect (k), b845's defect (h)) and set there by the Edit tool, each committed before its run. The scans() route is b835's unchanged; b790's close (tools/b790_close.py)
+  @@ -15,2 +15,2 @@
+  -  python -X utf8 -u tools/b845_close.py scans dry|bank
+  -  python -X utf8 -u tools/b845_close.py closing dry|write
+  +  python -X utf8 -u tools/b846_close.py scans dry|bank
+  +  python -X utf8 -u tools/b846_close.py closing dry|write
+  @@ -35,1 +35,1 @@
+  -import b845_worklist as K   # noqa: E402
+  +import b846_worklist as K   # noqa: E402
+  @@ -37,3 +37,3 @@
+  -    import b845_keys as KT      # noqa: E402  (its identifiers alone, for the planted control)
+  -except ImportError:             # ### b845 step zero: the keys tool is carried at step zero; were it absent, its identifiers are read from b844's
+  -    import b844_keys as KT      # noqa: E402
+  +    import b846_keys as KT      # noqa: E402  (its identifiers alone, for the planted control)
+  +except ImportError:             # ### b846 step zero: the keys tool is carried at step zero; were it absent, its identifiers are read from b845's
+  +    import b845_keys as KT      # noqa: E402
+  @@ -41,2 +41,2 @@
+  -    import b845_gate as GT      # noqa: E402  (ORDER, EDITIONS, EARLIER, TITLES: the twenty papers and their editions)
+  -except (ImportError, OSError):  # ### b845 step zero: the gate tool stands carried but reads data/b845_editions.json at import, written at component 1; before it, no paper is read and each line says so (b844 defects (b))
+  +    import b846_gate as GT      # noqa: E402  (ORDER, EDITIONS, EARLIER, TITLES: the twenty papers and their editions)
+  +except (ImportError, OSError):  # ### b846 step zero: the gate tool stands carried but reads data/b846_editions.json at import, written at component 1; before it, no paper is read and each line says so (b845 defects (b))
+  @@ -46,1 +46,1 @@
+  -ACT = 'b845'
+  +ACT = 'b846'
+  @@ -48,6 +48,6 @@
+  -OPENING = '2026-12-21T22:20:23Z'        # ### b845: the opening row, step 1 (relay aff746cf)
+  -KEYS_AT = EDITION_AT = ERRATA_AT = None   # ### b845: read from the step rows at run time
+  -SCANS = 'b845_close_scans'
+  -CLOSING = 'b845_closing.txt'
+  -HOOK_BANK = 'data/b845_hook_refusals.txt'
+  -GATED_AT = '0c21a5c2'   # ### b845: the gated repository's main at the act's start (read at step zero)
+  +OPENING = '2026-12-21T22:20:23Z'        # ### b846: the opening row, step 1 (relay aff746cf)
+  +KEYS_AT = EDITION_AT = ERRATA_AT = None   # ### b846: read from the step rows at run time
+  +SCANS = 'b846_close_scans'
+  +CLOSING = 'b846_closing.txt'
+  +HOOK_BANK = 'data/b846_hook_refusals.txt'
+  +GATED_AT = '0c21a5c2'   # ### b846: the gated repository's main at the act's start (read at step zero)
+  @@ -60,4 +60,4 @@
+  -RELAY_CAP = 'b845_relay_push-b845-preroot_push_out.txt'
+  -PP_CAP = 'b845_PLACE-papers_push-b845-preroot_push_out.txt'
+  -SAFE_CAP = 'b845_Leveled-Foundations-Safe_push-b845-safe_push_out.txt'
+  -C.push_captures = lambda: re.findall(CAP_RX, C.rd(RELAY_CAP)) if os.path.isfile(os.path.join(D, RELAY_CAP)) else []   # ### b845: no push before step zero's
+  +RELAY_CAP = 'b846_relay_push-b846-preroot_push_out.txt'
+  +PP_CAP = 'b846_PLACE-papers_push-b846-preroot_push_out.txt'
+  +SAFE_CAP = 'b846_Leveled-Foundations-Safe_push-b846-safe_push_out.txt'
+  +C.push_captures = lambda: re.findall(CAP_RX, C.rd(RELAY_CAP)) if os.path.isfile(os.path.join(D, RELAY_CAP)) else []   # ### b846: no push before step zero's
+  @@ -77,1 +77,1 @@
+  -        pth = os.path.join(D, 'b845_gate_read_%s.txt' % k)
+  +        pth = os.path.join(D, 'b846_gate_read_%s.txt' % k)
+  @@ -79,1 +79,1 @@
+  -            out.append('%s: NO GATE, by (5)(b): the builder`s check refused its row E15 (data/b845_builder_check.txt :38)' % k)
+  +            out.append('%s: NO GATE, by (5)(b): the builder`s check refused its row E15 (data/b846_builder_check.txt :38)' % k)
+  @@ -95,1 +95,1 @@
+  -            out.append('%s (data/b845_gate_read_%s.txt :%d) %s' % (k, k, i + 1, l[5:].strip()[:260]))
+  +            out.append('%s (data/b846_gate_read_%s.txt :%d) %s' % (k, k, i + 1, l[5:].strip()[:260]))
+  @@ -103,1 +103,1 @@
+  -    'LEFT WITH ITS REASON AT THIS ACT: the row of Exhaustive Enumeration as a Mathematical Method that names the kernel SIDE-window, a kernel the navigator has not read ; three lines that name a paper outside the deposit, two of A Place to Stand and one of The Pair {2, 3}, which (7) prints ; the line of Which Structure Confines the Zeros? that b844`s gate printed beside its items ((12)).',
+  +    'LEFT WITH ITS REASON AT THIS ACT: the row of Exhaustive Enumeration as a Mathematical Method that names the kernel SIDE-window, a kernel the navigator has not read ; three lines that name a paper outside the deposit, two of A Place to Stand and one of The Pair {2, 3}, which (7) prints ; the line of Which Structure Confines the Zeros? that b845`s gate printed beside its items ((12)).',
+  @@ -109,1 +109,1 @@
+  -    'FOR THE NEXT ACT THAT EDITS TOOLS: the two readings of the reference compare that are the tool`s own ((R446)(12)), with its matcher for a surname with an initial ; the mask of the gate that matched a word of a heading of A Place to Stand at b833 ; the axioms print that ran with error lines at b841 (its event (27)), set beside b793`s runs of that kernel ; the firing control of the builder`s check, which b844`s closing prints as not as wanted ((12)).',
+  +    'FOR THE NEXT ACT THAT EDITS TOOLS: the two readings of the reference compare that are the tool`s own ((R446)(12)), with its matcher for a surname with an initial ; the mask of the gate that matched a word of a heading of A Place to Stand at b833 ; the axioms print that ran with error lines at b841 (its event (27)), set beside b793`s runs of that kernel ; the firing control of the builder`s check, which b845`s closing prints as not as wanted ((12)).',
+  @@ -111,1 +111,1 @@
+  -    'TO THE AUTHOR`S WORD: each deposit ([W5]) ; the hits of b824`s scan in seven kernels` trees and the thirteen kernels with no licence file at their tags ((12)). To later Lean acts and to the next act that edits tools: what the closings of b841 to b844 leave to each, as they say there.',
+  +    'TO THE AUTHOR`S WORD: each deposit ([W5]) ; the hits of b824`s scan in seven kernels` trees and the thirteen kernels with no licence file at their tags ((12)). To later Lean acts and to the next act that edits tools: what the closings of b841 to b845 leave to each, as they say there.',
+  @@ -128,2 +128,2 @@
+  -               ':195849 the chain read the tenth call, defect (g) ; :197553 no chain read until 02:52Z, the record route`s reads first, defect (k)')   # ### b845: set at the close
+  -NOGATE = ()   # ### b845, (R455)(5)(a), (b): a paper whose row the builder's check refuses or the re-pin reader reads otherwise goes to no gate; set where one does
+  +               ':195849 the chain read the tenth call, defect (g) ; :197553 no chain read until 02:52Z, the record route`s reads first, defect (k)')   # ### b846: set at the close
+  +NOGATE = ()   # ### b846, (R456)(5)(a), (b): a paper whose row the builder's check refuses or the re-pin reader reads otherwise goes to no gate; set where one does
+  @@ -156,1 +156,1 @@
+  -    L = ['%s -- (R455)(2): THE FERRY SCAN AND THE IDENTIFIER SCAN OVER EVERY BANK THE ACT WRITES (%s; tools/b845_close.py scans)' % (ACT, C.utc()), '',
+  +    L = ['%s -- (R456)(2): THE FERRY SCAN AND THE IDENTIFIER SCAN OVER EVERY BANK THE ACT WRITES (%s; tools/b846_close.py scans)' % (ACT, C.utc()), '',
+  @@ -224,1 +224,1 @@
+  -        L = lines_of('b845_gate_read_%s.txt' % k)
+  +        L = lines_of('b846_gate_read_%s.txt' % k)
+  @@ -228,2 +228,2 @@
+  -        # ### b845: an amendment bank of (6)(b) beside the read gives the items after it, the read banked standing (INV, RES)
+  -        A = lines_of('b845_gate_read_%s_amend.txt' % k)
+  +        # ### b846: an amendment bank of (6)(b) beside the read gives the items after it, the read banked standing (INV, RES)
+  +        A = lines_of('b846_gate_read_%s_amend.txt' % k)
+  @@ -238,1 +238,1 @@
+  -    """{key: the stamp of the gate's check} from the first line of data/b845_gate_<key>.txt"""
+  +    """{key: the stamp of the gate's check} from the first line of data/b846_gate_<key>.txt"""
+  @@ -241,1 +241,1 @@
+  -        L = lines_of('b845_gate_%s.txt' % k)
+  +        L = lines_of('b846_gate_%s.txt' % k)
+  @@ -249,1 +249,1 @@
+  -    (b)) is read as entered where its commit in data/b845_safe.json is the main the gated push capture read back once (its DONE block)."""
+  +    (b)) is read as entered where its commit in data/b846_safe.json is the main the gated push capture read back once (its DONE block)."""
+  @@ -251,1 +251,1 @@
+  -    for l in lines_of('b845_safe.txt'):
+  +    for l in lines_of('b846_safe.txt'):
+  @@ -255,1 +255,1 @@
+  -    sp = os.path.join(D, 'b845_safe.json')
+  +    sp = os.path.join(D, 'b846_safe.json')
+  @@ -262,1 +262,1 @@
+  -        elif k not in out and sha_ and any(re.search(r'\b%s\.\.[0-9a-f]{7}\s+push-b845-safe -> main' % sha_[:7], blk)
+  +        elif k not in out and sha_ and any(re.search(r'\b%s\.\.[0-9a-f]{7}\s+push-b846-safe -> main' % sha_[:7], blk)
+  @@ -264,1 +264,1 @@
+  -            # ### b845's mend: its own read-back met an empty remote; a DONE push moved the gated main from its commit (EPS, defect (e))
+  +            # ### b846's mend: its own read-back met an empty remote; a DONE push moved the gated main from its commit (EPS, defect (e))
+  @@ -290,1 +290,1 @@
+  -            # ### b845: a paper of (5)(b) was not entered; its predecessor stands inside, printed in its place and named so
+  +            # ### b846: a paper of (5)(b) was not entered; its predecessor stands inside, printed in its place and named so
+  @@ -321,1 +321,1 @@
+  -    """the author's typed answer after the root's call was declined (data/b845_author_answers.txt, by `record answers`): (answer, its
+  +    """the author's typed answer after the root's call was declined (data/b846_author_answers.txt, by `record answers`): (answer, its
+  @@ -323,1 +323,1 @@
+  -    L = lines_of('b845_author_answers.txt')
+  +    L = lines_of('b846_author_answers.txt')
+  @@ -356,1 +356,1 @@
+  -    """b845's page, written at step zero on the carried helpers: each figure read from the bank it names; a bank not yet written NOT WRITTEN."""
+  +    """b846's page, written at step zero on the carried helpers: each figure read from the bank it names; a bank not yet written NOT WRITTEN."""
+  @@ -361,1 +361,1 @@
+  -    for w in W0:   # ### b844's defect (q): a question's wait counted once, not once for each copy of its prompt
+  +    for w in W0:   # ### b845's defect (q): a question's wait counted once, not once for each copy of its prompt
+  @@ -372,1 +372,1 @@
+  -    price = jl0('b845_price.json', {})
+  +    price = jl0('b846_price.json', {})
+  @@ -377,3 +377,3 @@
+  -    ev = tagged(('b845_events.txt',), r'^    \((\d+)\) ')
+  -    df = tagged(('b845_defects.txt',), r'^    \(([a-z]+)\) ')
+  -    steps = C.jl('b845_steps.json')['rows']
+  +    ev = tagged(('b846_events.txt',), r'^    \((\d+)\) ')
+  +    df = tagged(('b846_defects.txt',), r'^    \(([a-z]+)\) ')
+  +    steps = C.jl('b846_steps.json')['rows']
+  @@ -399,1 +399,1 @@
+  -    eds = jl0('b845_editions.json', {}).get('papers', [])
+  +    eds = jl0('b846_editions.json', {}).get('papers', [])
+  @@ -402,2 +402,2 @@
+  -    keys_foot = foot_with('b845_editions.txt', 'KEYS 179 IN 20 PAPERS') if os.path.isfile(os.path.join(D, 'b845_editions.txt')) else 'NOT WRITTEN: data/b845_editions.txt'
+  -    ed_foot = foot_with('b845_editions.txt', 'EDITIONS WRITTEN') if os.path.isfile(os.path.join(D, 'b845_editions.txt')) else 'NOT WRITTEN: data/b845_editions.txt'
+  +    keys_foot = foot_with('b846_editions.txt', 'KEYS 179 IN 20 PAPERS') if os.path.isfile(os.path.join(D, 'b846_editions.txt')) else 'NOT WRITTEN: data/b846_editions.txt'
+  +    ed_foot = foot_with('b846_editions.txt', 'EDITIONS WRITTEN') if os.path.isfile(os.path.join(D, 'b846_editions.txt')) else 'NOT WRITTEN: data/b846_editions.txt'
+  @@ -406,1 +406,1 @@
+  -    mask_foot = foot_with('b845_hook_mask_control.txt', 'THE TWO CONTROLS')
+  +    mask_foot = foot_with('b846_hook_mask_control.txt', 'THE TWO CONTROLS')
+  @@ -411,1 +411,1 @@
+  -    not_begun = [k for k in ORDER if not gb.get(k) and k not in NOGATE]   # ### b845: a paper of (5)(b) is carried by (5)(b), not by (3)(c)
+  +    not_begun = [k for k in ORDER if not gb.get(k) and k not in NOGATE]   # ### b846: a paper of (5)(b) is carried by (5)(b), not by (3)(c)
+  @@ -413,1 +413,1 @@
+  -    repin_foot = foot0('b845_repin.txt')
+  +    repin_foot = foot0('b846_repin.txt')
+  @@ -415,1 +415,1 @@
+  -    builder_foot = foot0('b845_builder_check.txt')
+  +    builder_foot = foot0('b846_builder_check.txt')
+  @@ -417,1 +417,1 @@
+  -    rs = foot_with('b845_reader_scan2.txt', 'TABLE D HITS') if os.path.isfile(os.path.join(D, 'b845_reader_scan2.txt')) else 'NOT WRITTEN: data/b845_reader_scan2.txt'   # ### b845: the scan run again by defect (f)
+  +    rs = foot_with('b846_reader_scan2.txt', 'TABLE D HITS') if os.path.isfile(os.path.join(D, 'b846_reader_scan2.txt')) else 'NOT WRITTEN: data/b846_reader_scan2.txt'   # ### b846: the scan run again by defect (f)
+  @@ -420,2 +420,2 @@
+  -    cells = foot_with('b845_sentences.txt', 'READINGS') if os.path.isfile(os.path.join(D, 'b845_sentences.txt')) else 'NOT WRITTEN: data/b845_sentences.txt'
+  -    m_c = re.search(r'READINGS (\d+) \([A-Z ,]+\) ; THE KEYS THAT REMOVE \d+, DIFFERS \d+ ; SAME (\d+) ; DIFFERS (\d+) \(at .*?\) ; NOT APPLICABLE (\d+)', cells)   # ### b845: the foot names the keys that remove apart   # ### b842 defects (k): the foot prints the parts after DIFFERS
+  +    cells = foot_with('b846_sentences.txt', 'READINGS') if os.path.isfile(os.path.join(D, 'b846_sentences.txt')) else 'NOT WRITTEN: data/b846_sentences.txt'
+  +    m_c = re.search(r'READINGS (\d+) \([A-Z ,]+\) ; THE KEYS THAT REMOVE \d+, DIFFERS \d+ ; SAME (\d+) ; DIFFERS (\d+) \(at .*?\) ; NOT APPLICABLE (\d+)', cells)   # ### b846: the foot names the keys that remove apart   # ### b842 defects (k): the foot prints the parts after DIFFERS
+  @@ -423,3 +423,3 @@
+  -    search_foot = foot0('b845_search.txt')
+  -    gloss = foot0('b845_glossary.txt')   # ### b845: the comparison of (5)(e), its needle read against the bank when written at component 2
+  -    m_g = re.search(r'RELAY ENTRIES (\d+) ; SAME (\d+) ; DIFFERS (\d+) ; TWICE (\d+) ; RELAY WITH NO USE (\d+)', gloss)   # ### b845: the foot as written at component 2
+  +    search_foot = foot0('b846_search.txt')
+  +    gloss = foot0('b846_glossary.txt')   # ### b846: the comparison of (5)(e), its needle read against the bank when written at component 2
+  +    m_g = re.search(r'RELAY ENTRIES (\d+) ; SAME (\d+) ; DIFFERS (\d+) ; TWICE (\d+) ; RELAY WITH NO USE (\d+)', gloss)   # ### b846: the foot as written at component 2
+  @@ -427,2 +427,2 @@
+  -    lo = jl0('b845_ledgerlines.json', {})
+  -    eo = jl0('b845_errata.json', {})
+  +    lo = jl0('b846_ledgerlines.json', {})
+  +    eo = jl0('b846_errata.json', {})
+  @@ -435,1 +435,1 @@
+  -                   'this act`s gates carry, where they print such an item ((R455)(14))')   # ### b845: set from (14) at step zero, b844`s defect (c)
+  +                   'this act`s gates carry, where they print such an item ((R456)(14))')   # ### b846: set from (14) at step zero, b845`s defect (c)
+  @@ -450,2 +450,2 @@
+  -        ('(R396)(2)(b)', 'THE LATER PUSHES', 'USED: push-b845-preroot in the relay and the papers, push-b845-safe in the gated clone, each moved forward, nothing deleted'),
+  -        ('(R396)(2)(c)', 'THE ARMS FOLLOW THE WORDS', 'USED at step zero: the worklist`s arms set to (R455)`s words, the W list banked from them'),
+  +        ('(R396)(2)(b)', 'THE LATER PUSHES', 'USED: push-b846-preroot in the relay and the papers, push-b846-safe in the gated clone, each moved forward, nothing deleted'),
+  +        ('(R396)(2)(c)', 'THE ARMS FOLLOW THE WORDS', 'USED at step zero: the worklist`s arms set to (R456)`s words, the W list banked from them'),
+  @@ -464,1 +464,1 @@
+  -        ('(R401)(2)(x)', 'A QUESTION THROUGH THE COMPOSER ALONE', 'USED: each question composed and banked before it was put (data/b845_put_<n>.json)'),
+  +        ('(R401)(2)(x)', 'A QUESTION THROUGH THE COMPOSER ALONE', 'USED: each question composed and banked before it was put (data/b846_put_<n>.json)'),
+  @@ -470,1 +470,1 @@
+  -        ('(R403)(2)(af)', 'EACH PART BANKED AND PUSHED BEFORE THE NEXT', 'USED: as (R455)(2)(fv)'),
+  +        ('(R403)(2)(af)', 'EACH PART BANKED AND PUSHED BEFORE THE NEXT', 'USED: as (R456)(2)(fv)'),
+  @@ -473,4 +473,4 @@
+  -        ('(R455)(2)(fu)', 'THE TOOLS OF b844', 'USED: each under this act`s name by the standing carry, committed before its run ; the close, ledger-lines and ERRATA tools set and run dry at step zero'),
+  -        ('(R455)(2)(fv)', 'THE PARTS BY (2)(af)', 'USED: the editions with the checks, the search, each gate read and each entry, and the lines of (9), each banked with its step row and the relay pushed before the next'),
+  -        ('(R455)(2)(fw)', 'THE REPEATS RESTATED ; THE ROOT BEFORE THE PAGE', 'USED: the root`s question put through the composer before this page ; each summary with the call that followed it as (R397)(2)(m) prints, printed at each part`s close'),
+  -        ('(R455)(3)(f)', 'THE HOOK, ITS TWO CONTROLS', 'USED at step zero: %s (data/b845_hook_mask_control.txt)' % ('AS WANTED' if mask_ok else 'NOT AS WANTED')),
+  +        ('(R456)(2)(fu)', 'THE TOOLS OF b845', 'USED: each under this act`s name by the standing carry, committed before its run ; the close, ledger-lines and ERRATA tools set and run dry at step zero'),
+  +        ('(R456)(2)(fv)', 'THE PARTS BY (2)(af)', 'USED: the editions with the checks, the search, each gate read and each entry, and the lines of (9), each banked with its step row and the relay pushed before the next'),
+  +        ('(R456)(2)(fw)', 'THE REPEATS RESTATED ; THE ROOT BEFORE THE PAGE', 'USED: the root`s question put through the composer before this page ; each summary with the call that followed it as (R397)(2)(m) prints, printed at each part`s close'),
+  +        ('(R456)(3)(f)', 'THE HOOK, ITS TWO CONTROLS', 'USED at step zero: %s (data/b846_hook_mask_control.txt)' % ('AS WANTED' if mask_ok else 'NOT AS WANTED')),
+  @@ -478,3 +478,3 @@
+  -    G = ['%s -- THE CLOSING PAGE, A RECORD CLOSE ((R455)(2), (R390)(2)), THE ONE CLOSING PAGE OF THE ACT (%s ; tools/b845_close.py closing)' % (ACT, now), '',
+  -         '### The ruling (R455), three files: the ruling with its ferry and its texts, 88,981 bytes, sha256 d275cbf7f712ff4f (data/b845_ferry.txt ; its texts data/b845_texts.txt) ; '
+  -         'the keys dated 2026-12-21, the act`s date, 87,369 bytes, e439b04d29601fc3 (data/b845_keys.txt) ; the dating of 2026-12-22 (1283fcd99d252ca3) not banked.',
+  +    G = ['%s -- THE CLOSING PAGE, A RECORD CLOSE ((R456)(2), (R390)(2)), THE ONE CLOSING PAGE OF THE ACT (%s ; tools/b846_close.py closing)' % (ACT, now), '',
+  +         '### The ruling (R456), three files: the ruling with its ferry and its texts, 88,981 bytes, sha256 d275cbf7f712ff4f (data/b846_ferry.txt ; its texts data/b846_texts.txt) ; '
+  +         'the keys dated 2026-12-21, the act`s date, 87,369 bytes, e439b04d29601fc3 (data/b846_keys.txt) ; the dating of 2026-12-22 (1283fcd99d252ca3) not banked.',
+  @@ -489,1 +489,1 @@
+  -         '## (1) b844 AT ITS WEIGHT AND THE CORRIGENDUM (data/b845_corrigendum.txt)', '  ' + foot0('b845_corrigendum.txt'), '',
+  +         '## (1) b845 AT ITS WEIGHT AND THE CORRIGENDUM (data/b846_corrigendum.txt)', '  ' + foot0('b846_corrigendum.txt'), '',
+  @@ -491,1 +491,1 @@
+  -         '  THE LEFTOVERS OF b844 BY (1): as data/b845_corrigendum.txt prints them, each TAKEN or NOT THERE']
+  +         '  THE LEFTOVERS OF b845 BY (1): as data/b846_corrigendum.txt prints them, each TAKEN or NOT THERE']
+  @@ -498,1 +498,1 @@
+  -          '  THE SYNTHETIC ROWS OF (2)(fu) AND THE SCAN`S TWO CONTROLS: as data/b845_editions.txt and each gate bank`s line 3 print them',
+  +          '  THE SYNTHETIC ROWS OF (2)(fu) AND THE SCAN`S TWO CONTROLS: as data/b846_editions.txt and each gate bank`s line 3 print them',
+  @@ -503,4 +503,4 @@
+  -          '  THE CHECK OF (5)(d), each sentence of each key with its readings (data/b845_sentences.txt): ' + cells,
+  -          '  THE GLOSSARY COMPARISON OF (5)(e), the names of the twenty Glossaries with the article folded, its planted pair, and the eleven entries Relay of group K against block [G] (data/b845_glossary.txt): ' + gloss,
+  -          '  THE SEARCH OF (7) (data/b845_search.txt): ' + search_foot,
+  -          '  THE GATES, EACH WITH ITS ITEMS (data/b845_gate_read_<key>.txt, the line THE ITEMS):']
+  +          '  THE CHECK OF (5)(d), each sentence of each key with its readings (data/b846_sentences.txt): ' + cells,
+  +          '  THE GLOSSARY COMPARISON OF (5)(e), the names of the twenty Glossaries with the article folded, its planted pair, and the eleven entries Relay of group K against block [G] (data/b846_glossary.txt): ' + gloss,
+  +          '  THE SEARCH OF (7) (data/b846_search.txt): ' + search_foot,
+  +          '  THE GATES, EACH WITH ITS ITEMS (data/b846_gate_read_<key>.txt, the line THE ITEMS):']
+  @@ -514,1 +514,1 @@
+  -                                                                         ' (after the amendment, data/b845_gate_read_%s_amend.txt)' % k if lines_of('b845_gate_read_%s_amend.txt' % k) else ''))
+  +                                                                         ' (after the amendment, data/b846_gate_read_%s_amend.txt)' % k if lines_of('b846_gate_read_%s_amend.txt' % k) else ''))
+  @@ -516,1 +516,1 @@
+  -        G.append('    NO GATE TOOL YET: tools/b845_gate.py is carried at component 3')
+  +        G.append('    NO GATE TOOL YET: tools/b846_gate.py is carried at component 3')
+  @@ -524,6 +524,6 @@
+  -          '  THIS ACT`S LEDGER LINE [L1] ((9)): %s' % ('ENTERED, OPEN_TRAILS.md :%d' % lo['rows'][0]['ot_line'] if lo.get('rows') else 'NOT ENTERED: ' + foot0('b845_ledgerlines.txt')),
+  -          '  ITS DATED LINES OF ERRATA ((9)): %s ; no entry filed' % ('ENTERED %d, ERRATA.md :%d TO :%d' % (len(eo['rows']), eo['rows'][0]['er_line'], eo['rows'][-1]['er_line']) if eo.get('rows') else 'NOT ENTERED: ' + foot0('b845_errata.txt')),
+  -          '  THE REGISTRY ROWS ((9)): ' + foot0('b845_registry.txt'),
+  -          '  THE CORRIGENDUM LINES (jc) TO (ji): ENTERED in data/b845_corrigendum.txt, as (1) above',
+  -          '  THE ENTRIES OF [W]: banked at data/b845_author_words.txt before any clause resting on one ; none struck',
+  -          '  THE LIST OF (3)(d): data/b845_writes_after_lock.txt, banked at step zero',
+  +          '  THIS ACT`S LEDGER LINE [L1] ((9)): %s' % ('ENTERED, OPEN_TRAILS.md :%d' % lo['rows'][0]['ot_line'] if lo.get('rows') else 'NOT ENTERED: ' + foot0('b846_ledgerlines.txt')),
+  +          '  ITS DATED LINES OF ERRATA ((9)): %s ; no entry filed' % ('ENTERED %d, ERRATA.md :%d TO :%d' % (len(eo['rows']), eo['rows'][0]['er_line'], eo['rows'][-1]['er_line']) if eo.get('rows') else 'NOT ENTERED: ' + foot0('b846_errata.txt')),
+  +          '  THE REGISTRY ROWS ((9)): ' + foot0('b846_registry.txt'),
+  +          '  THE CORRIGENDUM LINES (jc) TO (ji): ENTERED in data/b846_corrigendum.txt, as (1) above',
+  +          '  THE ENTRIES OF [W]: banked at data/b846_author_words.txt before any clause resting on one ; none struck',
+  +          '  THE LIST OF (3)(d): data/b846_writes_after_lock.txt, banked at step zero',
+  @@ -541,2 +541,2 @@
+  -          '  events %d (data/b845_events.txt) ; defects %d (data/b845_defects.txt), lettered %s' % (len(ev), len(df), ', '.join(df) or 'NONE'),
+  -          '  the misses: data/b845_misses.txt', '',
+  +          '  events %d (data/b846_events.txt) ; defects %d (data/b846_defects.txt), lettered %s' % (len(ev), len(df), ', '.join(df) or 'NONE'),
+  +          '  the misses: data/b846_misses.txt', '',
+  @@ -547,2 +547,2 @@
+  -          '  (N4) %s -- the check of (5)(d) readings %s, SAME %s, NOT APPLICABLE %s, DIFFERS %s (by part: as data/b845_sentences.txt prints them ; wanted at most three of the 141 at (i), none at (ii) and (iv), at most five at (iii) and (v) together, and at most three of the keys that remove) ; the reader`s scan hits %s, the four of table D that (5)(c) names wanted and no other' % (
+  -              'READ BY PART AT THE BANK' if c_diff else ('HOLDS' if c_diff == 0 and rs_hits == 4 else 'DOES NOT HOLD'), c_read, c_same, c_vac, c_diff, rs_hits),   # ### b845: the part counts' needle set at component 2
+  +          '  (N4) %s -- the check of (5)(d) readings %s, SAME %s, NOT APPLICABLE %s, DIFFERS %s (by part: as data/b846_sentences.txt prints them ; wanted at most three of the 141 at (i), none at (ii) and (iv), at most five at (iii) and (v) together, and at most three of the keys that remove) ; the reader`s scan hits %s, the four of table D that (5)(c) names wanted and no other' % (
+  +              'READ BY PART AT THE BANK' if c_diff else ('HOLDS' if c_diff == 0 and rs_hits == 4 else 'DOES NOT HOLD'), c_read, c_same, c_vac, c_diff, rs_hits),   # ### b846: the part counts' needle set at component 2
+  @@ -550,1 +550,1 @@
+  -              'HOLDS' if m_g and g_twice == 0 and g_diff == 0 else 'DOES NOT HOLD', g_n, g_same, g_diff, g_twice, g_nouse),   # ### b845: the needle of m_g read against data/b845_glossary.txt when written, at component 2
+  +              'HOLDS' if m_g and g_twice == 0 and g_diff == 0 else 'DOES NOT HOLD', g_n, g_same, g_diff, g_twice, g_nouse),   # ### b846: the needle of m_g read against data/b846_glossary.txt when written, at component 2
+  @@ -556,1 +556,1 @@
+  -    G += ['  the items, each by its line: %s' % (' ; '.join('%s, data/b845_gate_read_%s.txt :%d' % (TITLES[k], k, gi[k][1]) for k in with_items) or 'NONE')]
+  +    G += ['  the items, each by its line: %s' % (' ; '.join('%s, data/b846_gate_read_%s.txt :%d' % (TITLES[k], k, gi[k][1]) for k in with_items) or 'NONE')]
+  @@ -559,1 +559,1 @@
+  -        ' ; '.join('%s, its row refused by the builder`s check or read otherwise by the re-pin reader (data/b845_builder_check.txt ; data/b845_repin.txt)' % TITLES[k] for k in nogate) or 'NONE')]
+  +        ' ; '.join('%s, its row refused by the builder`s check or read otherwise by the re-pin reader (data/b846_builder_check.txt ; data/b846_repin.txt)' % TITLES[k] for k in nogate) or 'NONE')]
+  @@ -564,1 +564,1 @@
+  -          '### ### **b845 CLOSED AS A RECORD CLOSE: EDITIONS %d OF 20 BY 179 KEYS AT PART 2`S DIGESTS ; RE-PIN SAME %s ; CHECK (5)(b) REFUSED 0 %s ; '
+  +          '### ### **b846 CLOSED AS A RECORD CLOSE: EDITIONS %d OF 20 BY 179 KEYS AT PART 2`S DIGESTS ; RE-PIN SAME %s ; CHECK (5)(b) REFUSED 0 %s ; '
+
+### ### **CARRIED tools/b846_close.py ; LINES 590 ; CHANGED BY THE SUBSTITUTION 104 ; REPAIR SPANS AT b845 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**
