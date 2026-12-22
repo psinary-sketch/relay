@@ -109,18 +109,13 @@ PP = _WL.PP   # ### b848: the papers' place read from the worklist, so that no h
 PP_REV = subprocess.run(['git', '-C', PP, 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()[:8]   # ### the editions' commit, read at the run
 EDS = [e for e in json.load(io.open('D:/relay/data/b848_editions.json', encoding='utf-8'))['papers']
        if e.get('verdict') == 'EQUAL']   # ### (4)(d): the editions written, nineteen; the control paper's composition differs by (4)(a)
-N_EDS = 9   # ### b848 ((R458)(2)(ga), (5)(a)): the nine editions written, each EQUAL to part 2; the count, the label and the eleven that stand set (scratch setchecks847.py)
-STANDING = (('phase1.5/spectral/BALANCE_AND_POSITIVITY_v1_0_18.md', '91f580f708ff8585'),
-            ('phase1.5/deep-structure/THE_PAIR_TWO_THREE_AND_THE_SEVEN_QUADRATIC_FIELDS_v1_15.md', '56891b2e147e17e7'),
-            ('day1/Third_Identity_Element_v4_13.md', 'a7cfd6db18410f87'),
-            ('day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_19.md', '1addbd1a87b23fe6'),
-            ('day1/Which_Structure_Confines_v3_1_23.md', 'a36c2c1f47139bcc'),
-            ('day1/Exhaustive_Enumeration_v3_13.md', '276891e1b213e81c'),
-            ('phase1.5/simplicity/SIMPLICITY_OF_RIEMANN_ZEROS_v2_0_18.md', '498f82f4faaee39d'),
+N_EDS = 14   # ### b848 ((R458)(2)(gd), (5)(a)): the fourteen editions written, each EQUAL to part 2; the count, the label and the six that stand set (scratch setchecks848.py)
+STANDING = (('day1/Exhaustive_Enumeration_v3_13.md', '276891e1b213e81c'),
             ('day1/Spectral_Inertness_v3_12.md', '735839758e5f785a'),
             ('phase1.5/proofs/THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_14.md', '21ad8198f79c2828'),
-            ('day1/THE_INSTRUCTIONS_IN_THE_SPECIFICATION_OF_XI_v5_16.md', 'a170eafb01f13270'),
-            ('phase1.5/rcurve/THE_LEVEL_CURVES_OF_THE_REAL_PART_OF_XI_v1_0_14.md', '22edfd3c32b36e69'))   # ### b848: the eleven papers with no key, at their digests inside (f1cefcdb, scratch stand847.py)
+            ('phase1.5/rcurve/THE_LEVEL_CURVES_OF_THE_REAL_PART_OF_XI_v1_0_14.md', '22edfd3c32b36e69'),
+            ('phase1.5/deep-structure/THE_PAIR_TWO_THREE_AND_THE_SEVEN_QUADRATIC_FIELDS_v1_15.md', '56891b2e147e17e7'),
+            ('day1/Third_Identity_Element_v4_13.md', 'a7cfd6db18410f87'))   # ### b848: the six papers with no key, at their digests inside (2e3d34e8, scratch stand848.py)
 # ### b817 mend, THE AUTHOR'S WORD [W9] (15:55:20Z): "run the re-pin reader ... over it": with --accepted, the one edition of
 # ### data/b848_editions_accepted.json, The Control at Discriminant -23 v1.11, read the same way and banked apart (_accepted)
 ACC = '--accepted' in sys.argv
@@ -128,7 +123,7 @@ if ACC:
     EDS = [e for e in json.load(io.open('D:/relay/data/b848_editions_accepted.json', encoding='utf-8'))['papers']
            if e.get('verdict') == 'ACCEPTED BY THE AUTHOR`S WORD [W9]' and e.get('read_back')]
     N_EDS = 1
-LABEL = 'THE CONTROL PAPER`S EDITION v1.11, ACCEPTED BY THE AUTHOR`S WORD [W9],' if ACC else 'THE NINE EDITIONS AND THE ELEVEN PAPERS THAT STAND'   # ### b848
+LABEL = 'THE CONTROL PAPER`S EDITION v1.11, ACCEPTED BY THE AUTHOR`S WORD [W9],' if ACC else 'THE FOURTEEN EDITIONS AND THE SIX PAPERS THAT STAND'   # ### b848
 SFX = '_accepted' if ACC else ''
 ROOT = 'D:/'
 NL = '\n'
@@ -479,7 +474,7 @@ def main(argv):
     H.append('### ### **b848 THE RE-PIN READER OVER THE NINETEEN EDITIONS: CONTROLS %s ; ROWS %d ; DISPOSITIONS %d: SAME %d, MOVED %d, STATEMENT DIFFERS %d, GONE %d, UNREAD %d ; CITING ANOTHER TAG %d ; UNREAD ROWS OF A SIX-CELL TABLE %d ; NAMED %d ; (N3) IN ITS PART %s.**' % (
         'AS WANTED' if cok else 'NOT AS WANTED', len(rows), len(allrows), cnt.get('SAME', 0), cnt.get('MOVED', 0), cnt.get('STATEMENT DIFFERS', 0),
         cnt.get('GONE', 0), cnt.get('UNREAD', 0), len(other), len(alpo), len(named), 'HOLDS' if held else 'DOES NOT HOLD'))
-    text = (NL.join(H) + NL).replace('THE NINETEEN EDITIONS', LABEL).replace('the nineteen editions', LABEL.lower() if ACC else 'the nine editions and the eleven papers that stand')
+    text = (NL.join(H) + NL).replace('THE NINETEEN EDITIONS', LABEL).replace('the nineteen editions', LABEL.lower() if ACC else 'the fourteen editions and the six papers that stand')
     if argv == ['bank']:
         with io.open('D:/relay/data/b848_repin%s.txt' % SFX, 'x', encoding='utf-8', newline='\n') as fh:
             fh.write(text)
