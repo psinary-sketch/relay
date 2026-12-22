@@ -123,8 +123,10 @@ DEFAULTS = (
 )
 STOPS = 'NOT USED: no stop'   # ### set at the close where a stop is met
 DOUBTS = 'NOT USED'           # ### set at the close where a doubt is entered as an event
-CHAIN_READS = ('the boundaries of the act, each with the chain read the first call after it, set here at the close from the session file`s assistant rows '
-               '(the replayed request rows set aside) by the Edit tool, committed before its run')   # ### b847: set at the close
+CHAIN_READS = ('the five boundaries of the act, each with the chain read the first call after it, read at the close from the session file`s assistant rows '
+               '(scratch aft847.py, the replayed request rows set aside, 0): :207436 (15:27:33Z) -> :207495 ; :208150 (15:59:54Z) -> :208236 ; '
+               ':209225 (16:36:50Z) -> :209255 ; :210000 (17:06:47Z) -> :210075 ; :211283 (18:10:50Z) -> :211444 ; '
+               'the restatement the second call after four, and after :209225 the third, a read of the session file between, defects (e)')   # ### b847: set at the close by the Edit tool, committed before its run
 NOGATE = ()   # ### b847, (R457)(5)(a), (b): a paper whose row the builder's check refuses or the re-pin reader reads otherwise goes to no gate; set where one does
 
 def done_captures(name):
