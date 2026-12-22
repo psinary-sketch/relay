@@ -235,7 +235,8 @@ def run(mode, how):
         for l in text.split(NL):
             m = re.match(r'==== (\S+) ====$', l)
             if m:
-                cur = [k for k in order if m.group(1).endswith('/' + GT.EARLIER[k])]
+                # ### b845, (2)(fu): part 2 heads The Exclusion Argument by its source v1.12 (GT.EXCL_SRC), not by v1.11 inside (GT.EARLIER)
+                cur = [k for k in order if m.group(1).endswith('/' + GT.EARLIER[k]) or (k == 'EXCL' and m.group(1).endswith('/' + GT.EXCL_SRC))]
                 cur = cur[0] if len(cur) == 1 else None
                 if cur:
                     out[cur] = []
