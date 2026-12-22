@@ -91,7 +91,9 @@ def own(case):
     # ### Relay); each is read again against this act's bank when written, at component 2 and 4, and set there by the Edit tool, committed before its run
     sc = one('b846_reader_scan2.txt', r'TABLE D HITS (\d+) ; TABLE E STRINGS (\d+) ;', 'the reader`s scan')
     se = one('b846_sentences.txt', r'READINGS (\d+) \(FIVE PARTS A KEY, ONE A KEY THAT REMOVES\) ; THE KEYS THAT REMOVE \d+, DIFFERS \d+ ; SAME (\d+) ; DIFFERS (\d+) \(at .*?\) ; NOT APPLICABLE (\d+)', 'the check of (5)(d)')
-    gl = one('b846_glossary.txt', r'RELAY ENTRIES (\d+) ; SAME (\d+) ; DIFFERS (\d+) ; TWICE (\d+) ; RELAY WITH NO USE (\d+)', 'the comparison of (5)(e)')
+    # ### b846, component 4: the needle set from this act's own footer of data/b846_glossary.txt (:38), no entry Relay compared at this act
+    # ### ((R456)(5)(e)); b845's needle read it 0 times at the dry run of 09:25:53Z
+    gl = one('b846_glossary.txt', r'\(5\)\(e\): PAPERS (\d+) ; EDITIONS \d+ ; STANDING \d+ ; TWICE (\d+) ; THE TWO ENTRIES FOUND (\d+) OF 2 ;', 'the comparison of (5)(e)')
     sr = one('b846_search.txt', r'; LINES (\d+) ; ITEMS (\d+) ; NO ITEM (\d+) ; BESIDE (\d+) ; UNREAD 0', 'the search of (7)')
     rg = one('b846_registry.txt', r'REGISTRY BLOCKS (\d+), EACH NAMING ITS EDITION THE COPY OF RECORD', 'the registry blocks')
     eo = one('b846_errata.txt', r'DATED LINES (\d+) ; ENTRIES FILED 0 ; ERRATA\.md :(\d+) TO :(\d+) ; READ BACK EQUAL', 'this act`s dated lines')
@@ -132,7 +134,7 @@ def own(case):
          "dispositions of %s rows, %s SAME and %s MOVED (relay `data/b846_repin.txt`); the map's builder in "
          "its check mode refused %s row(s) of the fifteen editions (relay `data/b846_builder_check.txt`); the "
          "reader's scan printed %s hits in table D and %s strings of table E (relay `data/b846_reader_scan2.txt`); of the %s readings of (5)(d), "
-         "%s SAME, %s DIFFERS and %s NOT APPLICABLE (relay `data/b846_sentences.txt`); the Glossary comparison of (5)(e) read %s entries Relay, %s SAME and %s DIFFERS (relay `data/b846_glossary.txt`); the search of the twenty as they would stand inside printed %s lines and %s items "
+         "%s SAME, %s DIFFERS and %s NOT APPLICABLE (relay `data/b846_sentences.txt`); the Glossaries of the %s papers read for a name standing twice found %s, and the two entries written found %s of 2 (relay `data/b846_glossary.txt`); the search of the twenty as they would stand inside printed %s lines and %s items "
          "(relay `data/b846_search.txt`); the gates printed %d item(s) in %d paper(s)%s; %d entered, %d carried%s; the gated repository at %s, "
          "twenty papers, private, the two maps rebuilt (relay `data/b846_safe.txt`); %s registry blocks (relay `data/b846_registry.txt`) and %s "
          "dated lines of ERRATA at :%s to :%s (relay `data/b846_errata.txt`). Entered under `(R456)`(9)." % (
