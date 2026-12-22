@@ -1,0 +1,135 @@
+b848 -- THE CARRY BY DIFF (tools/standing/carry.py): tools/b824_records.py -> tools/b848_records.py (2026-12-22T20:22:33Z)
+
+### the substitution alone (b824 -> b848, b823 -> b847, R434 -> R458, R433 -> R457); 1314 lines, 45 changed
+### SHIFTED PAST WHAT EXISTS: :2 b848_records; :13 b848_records; :14 b848_records; :335 b848_records; :772 b848_records; :829 b848_records; :907 b848_records; :1238 b848_records
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b824_records.py
+  +++ tools/b848_records.py
+  @@ -2,1 +2,1 @@
+  -"""tools/b824_records.py -- b824, (R434)(2)(dj): THE RECORDS TOOL, new at this act, written by the Write tool and committed before any run
+  +"""tools/b848_records.py -- b848, (R458)(2)(dj): THE RECORDS TOOL, new at this act, written by the Write tool and committed before any run
+  @@ -5,1 +5,1 @@
+  -  data/b824_records.txt         (4)(a) the kernels, (4)(b) the papers, (4)(c) the monograph's new version, then (7) the matters, each part
+  +  data/b848_records.txt         (4)(a) the kernels, (4)(b) the papers, (4)(c) the monograph's new version, then (7) the matters, each part
+  @@ -7,1 +7,1 @@
+  -  data/b824_records_<part>.json the rows of each part of (4) (kernels, papers, monograph), and data/b824_records.json composed from the three
+  +  data/b848_records_<part>.json the rows of each part of (4) (kernels, papers, monograph), and data/b848_records.json composed from the three
+  @@ -9,3 +9,3 @@
+  -  data/b824_monograph_files_list.txt   (4)(c) the list of the new version's files, a plain table drafted by the seat
+  -  data/b824_relations.txt, .json       (5) the relations by name and the order of opening, with the three readings of the documentation
+  -  data/b824_checks.txt, .json          (6) (a) to (e)
+  +  data/b848_monograph_files_list.txt   (4)(c) the list of the new version's files, a plain table drafted by the seat
+  +  data/b848_relations.txt, .json       (5) the relations by name and the order of opening, with the three readings of the documentation
+  +  data/b848_checks.txt, .json          (6) (a) to (e)
+  @@ -13,2 +13,2 @@
+  -  python -X utf8 -I -u tools/b824_records.py controls              each control against its planted subject; nothing asked of a server, nothing written
+  -  python -X utf8 -I -u tools/b824_records.py <part> [write]        part: kernels | papers | monograph | relations | checks | matters; the
+  +  python -X utf8 -I -u tools/b848_records.py controls              each control against its planted subject; nothing asked of a server, nothing written
+  +  python -X utf8 -I -u tools/b848_records.py <part> [write]        part: kernels | papers | monograph | relations | checks | matters; the
+  @@ -18,1 +18,1 @@
+  -Its library is the plan tool carried under this act's name (tools/b824_plan.py, (2)(dj)): the mask and the identifiers, the gated map's rows,
+  +Its library is the plan tool carried under this act's name (tools/b848_plan.py, (2)(dj)): the mask and the identifiers, the gated map's rows,
+  @@ -23,1 +23,1 @@
+  -tried ((11)); each kernel is read at its tag from a clean clone made in the seat's scratch folder (tools/b824_worklist.py SP, outside every
+  +tried ((11)); each kernel is read at its tag from a clean clone made in the seat's scratch folder (tools/b848_worklist.py SP, outside every
+  @@ -49,2 +49,2 @@
+  -import b824_plan as PL       # noqa: E402  the carried plan tool, a library at this act
+  -import b824_worklist as WL   # noqa: E402  SP, the scratch folder in its reader form
+  +import b848_plan as PL       # noqa: E402  the carried plan tool, a library at this act
+  +import b848_worklist as WL   # noqa: E402  SP, the scratch folder in its reader form
+  @@ -53,1 +53,1 @@
+  -ACT, NL = 'b824', '\n'
+  +ACT, NL = 'b848', '\n'
+  @@ -56,9 +56,9 @@
+  -REC = os.path.join(D, 'b824_records.txt')
+  -RJ = os.path.join(D, 'b824_records_%s.json')
+  -RALL = os.path.join(D, 'b824_records.json')
+  -FLIST = os.path.join(D, 'b824_monograph_files_list.txt')
+  -RELB, RELJ = os.path.join(D, 'b824_relations.txt'), os.path.join(D, 'b824_relations.json')
+  -CHB, CHJ = os.path.join(D, 'b824_checks.txt'), os.path.join(D, 'b824_checks.json')
+  -TEXTS = os.path.join(D, 'b824_texts.txt')
+  -B823 = os.path.join(D, 'b823_closing.txt')
+  -WORK = os.path.join(WL.SP, 'b824_records_work')
+  +REC = os.path.join(D, 'b848_records.txt')
+  +RJ = os.path.join(D, 'b848_records_%s.json')
+  +RALL = os.path.join(D, 'b848_records.json')
+  +FLIST = os.path.join(D, 'b848_monograph_files_list.txt')
+  +RELB, RELJ = os.path.join(D, 'b848_relations.txt'), os.path.join(D, 'b848_relations.json')
+  +CHB, CHJ = os.path.join(D, 'b848_checks.txt'), os.path.join(D, 'b848_checks.json')
+  +TEXTS = os.path.join(D, 'b848_texts.txt')
+  +B823 = os.path.join(D, 'b847_closing.txt')
+  +WORK = os.path.join(WL.SP, 'b848_records_work')
+  @@ -126,1 +126,1 @@
+  -    """### b824 mend (events (22)): the plan's e_scan reads its four slots as name, ORCID, address, previous name; KT.ids() gives five, the
+  +    """### b848 mend (events (22)): the plan's e_scan reads its four slots as name, ORCID, address, previous name; KT.ids() gives five, the
+  @@ -335,1 +335,1 @@
+  -    out('# b824 -- (R434)(4) TO (7): THE RECORDS OF THE DEPOSIT, PREPARED AS BANKS AND OPENING NONE (tools/b824_records.py, begun %s)' % utc())
+  +    out('# b848 -- (R458)(4) TO (7): THE RECORDS OF THE DEPOSIT, PREPARED AS BANKS AND OPENING NONE (tools/b848_records.py, begun %s)' % utc())
+  @@ -521,1 +521,1 @@
+  -def b823_list():
+  +def b847_list():
+  @@ -545,1 +545,1 @@
+  -        ('the remote not read (ls-remote exit %d): HEAD %s, b823`s closing read the remote`s main 2dd3b097' % (ex, head[:8]))
+  +        ('the remote not read (ls-remote exit %d): HEAD %s, b847`s closing read the remote`s main 2dd3b097' % (ex, head[:8]))
+  @@ -575,2 +575,2 @@
+  -    LST = b823_list()
+  -    out('## (4)(b) THE PAPERS, %d, IN THE ORDER OF b823`S LIST OF THE TWENTY INSIDE (data/b823_closing.txt :133-:152) ; the gated repository at %s (%s) ; '
+  +    LST = b847_list()
+  +    out('## (4)(b) THE PAPERS, %d, IN THE ORDER OF b847`S LIST OF THE TWENTY INSIDE (data/b847_closing.txt :133-:152) ; the gated repository at %s (%s) ; '
+  @@ -622,1 +622,1 @@
+  -        out('  the file the record would hold: %s ; %d bytes ; sha256 %s ; md5 %s (the gated repository at %s ; b823`s list: %d bytes, %s)' % (
+  +        out('  the file the record would hold: %s ; %d bytes ; sha256 %s ; md5 %s (the gated repository at %s ; b847`s list: %d bytes, %s)' % (
+  @@ -639,1 +639,1 @@
+  -        rows.append(dict(n=n, file=fname, title=title, edition=PL.vstr(fname), size=len(b), sha256=sha(b), md5=md5(b), same_as_b823=(n823 == len(b) and s823 == sha(b)),
+  +        rows.append(dict(n=n, file=fname, title=title, edition=PL.vstr(fname), size=len(b), sha256=sha(b), md5=md5(b), same_as_b847=(n823 == len(b) and s823 == sha(b)),
+  @@ -648,2 +648,2 @@
+  -    out('### ### **(4)(b) THE PAPERS: BLOCKS %d ; THE SAME AS b823`S LIST %d ; COMPANIONS BY (P3) %d ; FILES CALLED FOR %d, ABSENT %d ; A DEPOSITED EDITION %d ; '
+  -        'CELLS NOT READ %d ; CELLS THE AUTHOR`S %d.**' % (len(rows), sum(1 for r in rows if r.get('same_as_b823')), ncomp, ncall, nabs,
+  +    out('### ### **(4)(b) THE PAPERS: BLOCKS %d ; THE SAME AS b847`S LIST %d ; COMPANIONS BY (P3) %d ; FILES CALLED FOR %d, ABSENT %d ; A DEPOSITED EDITION %d ; '
+  +        'CELLS NOT READ %d ; CELLS THE AUTHOR`S %d.**' % (len(rows), sum(1 for r in rows if r.get('same_as_b847')), ncomp, ncall, nabs,
+  @@ -707,1 +707,1 @@
+  -    title = m8.group(1) if m8 else 'NOT READ: (P8) not found in data/b824_texts.txt'
+  +    title = m8.group(1) if m8 else 'NOT READ: (P8) not found in data/b848_texts.txt'
+  @@ -727,1 +727,1 @@
+  -    out('  the list of those files: data/b824_monograph_files_list.txt, a plain table drafted by the seat')
+  +    out('  the list of those files: data/b848_monograph_files_list.txt, a plain table drafted by the seat')
+  @@ -772,1 +772,1 @@
+  -    L = ['b824 -- (R434)(4)(c): THE FILES OF THE MONOGRAPH`S NEW VERSION (v2.0.0), A PLAIN TABLE DRAFTED BY THE SEAT FOR THE RECORD (tools/b824_records.py, %s)' % utc(),
+  +    L = ['b848 -- (R458)(4)(c): THE FILES OF THE MONOGRAPH`S NEW VERSION (v2.0.0), A PLAIN TABLE DRAFTED BY THE SEAT FOR THE RECORD (tools/b848_records.py, %s)' % utc(),
+  @@ -829,1 +829,1 @@
+  -    out('b824 -- (R434)(5): THE RELATIONS BETWEEN THE RECORDS BY NAME, AND THE ORDER OF OPENING (tools/b824_records.py relations, begun %s)' % utc())
+  +    out('b848 -- (R458)(5): THE RELATIONS BETWEEN THE RECORDS BY NAME, AND THE ORDER OF OPENING (tools/b848_records.py relations, begun %s)' % utc())
+  @@ -907,1 +907,1 @@
+  -    out('b824 -- (R434)(6): THE CHECKS OF WHAT WOULD DEPOSIT (tools/b824_records.py checks, begun %s)' % utc())
+  +    out('b848 -- (R458)(6): THE CHECKS OF WHAT WOULD DEPOSIT (tools/b848_records.py checks, begun %s)' % utc())
+  @@ -974,1 +974,1 @@
+  -    sc('data/b824_monograph_files_list.txt', io.open(FLIST, encoding='utf-8').read())
+  +    sc('data/b848_monograph_files_list.txt', io.open(FLIST, encoding='utf-8').read())
+  @@ -984,1 +984,1 @@
+  -        ph, fh, 'A HIT' if eh else 'NO HIT', 'A HIT' if hits_of(C['data/b824_monograph_files_list.txt']) else 'NO HIT', kh, len(KR)))
+  +        ph, fh, 'A HIT' if eh else 'NO HIT', 'A HIT' if hits_of(C['data/b848_monograph_files_list.txt']) else 'NO HIT', kh, len(KR)))
+  @@ -1060,1 +1060,1 @@
+  -    ### b824 mend (events (23)): the first run searched "path of a host" and read NOT READ; the banks write "the path of the host in the
+  +    ### b848 mend (events (23)): the first run searched "path of a host" and read NOT READ; the banks write "the path of the host in the
+  @@ -1135,1 +1135,1 @@
+  -        'Q2': ('the documentation read: an identifier reserved on a draft %s ; metadata changed without a new version %s (data/b824_relations.txt)' % (
+  +        'Q2': ('the documentation read: an identifier reserved on a draft %s ; metadata changed without a new version %s (data/b848_relations.txt)' % (
+  @@ -1138,1 +1138,1 @@
+  -        'Q3': ('the twenty papers` files are Markdown, each a file inside the gate (data/b824_records.txt (4)(b)) ; the public record`s files: %s' % (
+  +        'Q3': ('the twenty papers` files are Markdown, each a file inside the gate (data/b848_records.txt (4)(b)) ; the public record`s files: %s' % (
+  @@ -1173,1 +1173,1 @@
+  -        seat.append('THE HITS OF (6)(c): papers %d, files called for %d, kernel trees %d, each by file, line and kind in data/b824_checks.txt.' % (
+  +        seat.append('THE HITS OF (6)(c): papers %d, files called for %d, kernel trees %d, each by file, line and kind in data/b848_checks.txt.' % (
+  @@ -1238,1 +1238,1 @@
+  -    out('#### THE CONTROLS, run before the part %s (tools/b824_records.py, %s)' % (part, utc()))
+  +    out('#### THE CONTROLS, run before the part %s (tools/b848_records.py, %s)' % (part, utc()))
+  @@ -1269,1 +1269,1 @@
+  -            allj = dict(act=ACT, composed_from=['data/b824_records_kernels.json', 'data/b824_records_papers.json', 'data/b824_records_monograph.json'],
+  +            allj = dict(act=ACT, composed_from=['data/b848_records_kernels.json', 'data/b848_records_papers.json', 'data/b848_records_monograph.json'],
+
+### ### **CARRIED tools/b848_records.py ; LINES 1314 ; CHANGED 45 ; SHIFTED 8 (WRITTEN BY --shifted) ; CITES OF AN ABSENT BANK 0**
