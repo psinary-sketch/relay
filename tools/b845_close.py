@@ -123,8 +123,9 @@ DEFAULTS = (
 )
 STOPS = 'NOT USED: no stop'   # ### set at the close where a stop is met
 DOUBTS = 'NOT USED'           # ### set at the close where a doubt is entered as an event
-CHAIN_READS = ('the boundary :190598 met before the word ; each boundary from :191252 set here at the close from the session file`s assistant rows '
-               '(scratch after845.py, the replayed request rows set aside) by the Edit tool, committed before its run')   # ### b845: set at the close
+CHAIN_READS = ('the boundary :190598 met before the word ; after the word, read from the session file`s assistant rows (scratch after845.py, the '
+               'replayed request rows set aside): :191252, :191873, :192775, :193628, :194427, :195185 and :196593 the chain read the first call ; '
+               ':195849 the chain read the tenth call, defect (g) ; :197553 no chain read until 02:52Z, the record route`s reads first, defect (k)')   # ### b845: set at the close
 NOGATE = ()   # ### b845, (R455)(5)(a), (b): a paper whose row the builder's check refuses or the re-pin reader reads otherwise goes to no gate; set where one does
 
 def done_captures(name):
@@ -413,15 +414,15 @@ def closing(mode):
     repin_same = bool(re.search(r'DISPOSITIONS (\d+): SAME \1,', repin_foot))
     builder_foot = foot0('b845_builder_check.txt')
     builder_zero = bool(re.search(r'EDITIONS REFUSED 0\b', builder_foot))
-    rs = foot_with('b845_reader_scan.txt', 'TABLE D HITS') if os.path.isfile(os.path.join(D, 'b845_reader_scan.txt')) else 'NOT WRITTEN: data/b845_reader_scan.txt'
+    rs = foot_with('b845_reader_scan2.txt', 'TABLE D HITS') if os.path.isfile(os.path.join(D, 'b845_reader_scan2.txt')) else 'NOT WRITTEN: data/b845_reader_scan2.txt'   # ### b845: the scan run again by defect (f)
     mr = re.search(r'TABLE D HITS (\d+)', rs)
     rs_hits = int(mr.group(1)) if mr else None
     cells = foot_with('b845_sentences.txt', 'READINGS') if os.path.isfile(os.path.join(D, 'b845_sentences.txt')) else 'NOT WRITTEN: data/b845_sentences.txt'
-    m_c = re.search(r'READINGS (\d+) \([A-Z ]+\) ; SAME (\d+) ; DIFFERS (\d+) \(at .*?\) ; NOT APPLICABLE (\d+)', cells)   # ### b842 defects (k): the foot prints the parts after DIFFERS
+    m_c = re.search(r'READINGS (\d+) \([A-Z ,]+\) ; THE KEYS THAT REMOVE \d+, DIFFERS \d+ ; SAME (\d+) ; DIFFERS (\d+) \(at .*?\) ; NOT APPLICABLE (\d+)', cells)   # ### b845: the foot names the keys that remove apart   # ### b842 defects (k): the foot prints the parts after DIFFERS
     c_read, c_same, c_diff, c_vac = (int(m_c.group(1)), int(m_c.group(2)), int(m_c.group(3)), int(m_c.group(4))) if m_c else (None, None, None, None)
     search_foot = foot0('b845_search.txt')
     gloss = foot0('b845_glossary.txt')   # ### b845: the comparison of (5)(e), its needle read against the bank when written at component 2
-    m_g = re.search(r'ENTRIES (\d+) ; SAME (\d+) ; DIFFERS (\d+) ; TWICE (\d+) ; NO USE (\d+)', gloss)
+    m_g = re.search(r'RELAY ENTRIES (\d+) ; SAME (\d+) ; DIFFERS (\d+) ; TWICE (\d+) ; RELAY WITH NO USE (\d+)', gloss)   # ### b845: the foot as written at component 2
     g_n, g_same, g_diff, g_twice, g_nouse = (int(x) for x in m_g.groups()) if m_g else (None, None, None, None, None)
     lo = jl0('b845_ledgerlines.json', {})
     eo = jl0('b845_errata.json', {})
