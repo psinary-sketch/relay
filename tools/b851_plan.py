@@ -939,8 +939,11 @@ def scan820(write_it):
     # ### b851, (R461)(2)(fu): "THE SOURCE OF THE EXCLUSION ARGUMENT is its edition v1.12 ... v1.13, goes to the gate in the place of v1.11, which
     # ### stands inside ... A tool that takes a paper's source from the gated repository ... is set for this one paper from this line, and the
     # ### setting is printed": v1.11 inside is read against v1.11 at the papers' HEAD, and its place after the act is the edition of v1.12
-    EXCL_IN, EXCL_SRC = None, None   # ### b851, (R461)(2): each source is the edition b850 wrote, which stands inside; b850's setting for one paper taken out
-    out('  SET BY (2): each of the three sources is the paper inside or, for The Third Identity Element, the edition b850 wrote, read against its source at the papers` HEAD ; the seventeen with no key stand as they are')
+    # ### b851, (R461)(2)(gm): "AND FOR THE THIRD IDENTITY ELEMENT THE EDITION v4.15 THAT b850 WROTE AND DID NOT ENTER ... its predecessor inside
+    # ### the gate is v4.14, and v4.16 enters in the place of v4.14": v4.14 inside is read against v4.14 at the papers' HEAD, and its place after
+    # ### the act is the edition of v4.15, v4.16 (set after the scan dry of 17:39:06Z read the twenty NOT AS WANTED, the line carried unset)
+    EXCL_IN, EXCL_SRC = 'Third_Identity_Element_v4_14.md', 'Third_Identity_Element_v4_15.md'
+    out('  SET BY (2)(gm): each of the three sources is the paper inside but The Third Identity Element`s, the edition v4.15 b850 wrote, whose place inside is v4.14, read against v4.14 at the papers` HEAD ; the seventeen with no key stand as they are')
     for f in inside:
         b = open(os.path.join(CLONE, f), 'rb').read()
         NOW[f] = b.decode('utf-8')
