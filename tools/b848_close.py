@@ -414,7 +414,7 @@ def closing(mode):
     repin_same = bool(re.search(r'DISPOSITIONS (\d+): SAME \1,', repin_foot))
     builder_foot = foot0('b848_builder_check.txt')
     builder_zero = bool(re.search(r'EDITIONS REFUSED 0\b', builder_foot))
-    rs = foot_with('b848_reader_scan2.txt', 'TABLE D HITS') if os.path.isfile(os.path.join(D, 'b848_reader_scan2.txt')) else 'NOT WRITTEN: data/b848_reader_scan2.txt'   # ### b848: the scan run again by defect (f)
+    rs = foot_with('b848_reader_scan.txt', 'TABLE D HITS') if os.path.isfile(os.path.join(D, 'b848_reader_scan.txt')) else 'NOT WRITTEN: data/b848_reader_scan.txt'   # ### b848: the scan run once at this act, its bank b848_reader_scan.txt (:91)
     mr = re.search(r'TABLE D HITS (\d+)', rs)
     rs_hits = int(mr.group(1)) if mr else None
     cells = foot_with('b848_sentences.txt', 'READINGS') if os.path.isfile(os.path.join(D, 'b848_sentences.txt')) else 'NOT WRITTEN: data/b848_sentences.txt'
