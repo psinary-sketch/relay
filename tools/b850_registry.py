@@ -1,14 +1,12 @@
 # -*- coding: utf-8 -*-
 """tools/b850_registry.py -- b850, (R460)(4)(d), (9)(d): ONE REGISTRY BLOCK FOR EACH EDITION WRITTEN, AS b822 WROTE ITS OWN.
 
-b850 ((R460)(2)(gg), "THE TOOLS OF b849 ARE THE TOOLS OF THIS ACT ... the registry tool ... each under this act's name and committed
+b850 ((R460)(2)(gj), "THE TOOLS OF b849 ARE THE TOOLS OF THIS ACT ... the registry tool ... each under this act's name and committed
 before its run"): carried from tools/b849_registry.py by the standing carry (data/b850_carry_registry.txt), then set by scratch
-setreg849.py: the parts' digests (part 2 d8f09993dfefa19e, part 3 for HOLDS 02e244a955ec4868 and for the other verdict 06af9a6ad0ae66ee,
-the texts a0306ba6); the twelve rows' IDs in the keys tool's order, b849's for the eight papers both acts edit and, for the four this act
-adds, each row whose File cell names the paper (REGISTRY at the papers' 812748cb: Spectral Inertness d1-4, The Exclusion Argument 1.5a-9,
-The Pair 1.5e-7, Third Identity Element d1-6), each read again at HEAD by the control on each row; two version keys in the monograph and
-one in each other paper; the keys sentence by groups F, G, Q and V in (R460)(4)(c) and (4)(e)'s words, The Residue's keys named as part
-3's; UNROWED the seven files of KEEP that no row of the twelve names (scratch rowfiles849.py at the papers' 812748cb). The blocks dated
+setreg850.py: part 2's digest (4cca61a03029d587) and the texts' (83928a3f), no part 3 at this act; the five rows' IDs in the keys tool's
+order, b849's for the five papers (d1-1, 1.5h-8, 1.5a-5, 1.5c-24, d1-6), each read again at HEAD by the control on each row; two version
+keys in the monograph and one in each other paper; the keys sentence by groups M and V in part 2's words for group M (data/b850_keys.txt
+:3); UNROWED the eleven files of KEEP that no row of the five names (scratch rowfiles850.py at the papers' d62b54a7). The blocks dated
 2026-12-23, the act's date.
 
 b849's paragraph, as carried (the carry reads its b849 as b850 and its (R459) as (R460)): b850 ((R460)(2)(fc), "the registry tool ... each under this act's name and committed before its run"): carried from tools/b837_registry.py
@@ -168,8 +166,7 @@ import hostmask as HM              # noqa: E402
 
 NL = '\n'
 ACT, DATE = 'b850', '2026-12-23'
-PARTS = (('data/b850_keys.txt', 'd8f09993dfefa19e'), ('data/b850_keys_residue_holds.txt', '02e244a955ec4868'),
-         ('data/b850_keys_residue_other.txt', '06af9a6ad0ae66ee'), ('data/b850_texts.txt', 'a0306ba6'))   # ### b850: the delivery's two banked parts
+PARTS = (('data/b850_keys.txt', '4cca61a03029d587'), ('data/b850_texts.txt', '83928a3f'))   # ### b850: the delivery's two banked parts
 REG = 'REGISTRY.md'
 BANK_TXT, BANK_JSON = os.path.join(D, 'b850_registry.txt'), os.path.join(D, 'b850_registry.json')
 # ### (5)'s order: (source, edition, the row's ID as REGISTRY's row-update reader names it at the papers' HEAD 0528671c, read by scratch
@@ -186,10 +183,10 @@ _EJ = [p for p in _EJ_ALL if p.get('verdict') == 'EQUAL']
 # ### b850: the twenty rows' IDs in part 2's order (tools/b850_keys.py ORDER), each b814's for the same paper (tools/b814_registry.py RIDS)
 # ### b850: the ten rows' IDs in part 2's order (tools/b850_keys.py ORDER), each b822's for the same paper (b822's dated lines of ERRATA,
 # ### :1645 to :1683, name each row); a control reads each again at HEAD
-RIDS = ('d1-1', '1.5c-16', '1.5h-8', '1.5a-5', 'd1-4', '1.5a-12', '1.5c-24', '1.5a-9', '1.5e-7', '1.5a-6', 'd1-6', '1.5a-8')   # ### b850: in the keys tool's order (part 2's eleven, then The Residue), each read again at HEAD by the control (scratch rowfiles849.py)
+RIDS = ('d1-1', '1.5h-8', '1.5a-5', '1.5c-24', 'd1-6')   # ### b850: in the keys tool's order (part 2's five), b849's rows for the same papers, each read again at HEAD by the control (scratch rowfiles850.py)
 RIDMAP = dict(zip(KT.ORDER, RIDS))
 # ### part 2 labels one key of each paper `version`, and two of A Place to Stand's (PS-V1 at its head, PS-V2 at its foot)
-NV = {'day1/A_Place_to_Stand_v7_32.md': 2}   # ### b850: two version keys in the monograph, at its head and at its foot; one in each other paper
+NV = {'day1/A_Place_to_Stand_v7_33.md': 2}   # ### b850: two version keys in the monograph, at its head and at its foot; one in each other paper
 EDS = tuple((p['source'], p['edition'], RIDMAP[p['source']]) for p in _EJ)
 VERS = tuple(LG.version_of(p['edition']) for p in _EJ)
 # ### (4)(e): the files with no version in their names beside the sources; the keys tool's KEEP
@@ -216,9 +213,9 @@ START = 1
 
 
 def kinds(rows):
-    c = dict(F=0, G=0, Q=0, V=0)   # ### b850: the groups of parts 2 and 3, (R460)(2)(gg) "the groups F, G, Q and V"
+    c = dict(M=0, V=0)   # ### b850: part 2's groups, (R460)(2)(gj) "the groups M and V"
     for r in rows:
-        m = re.search(r'-(F|G|Q|V)\d', r['id'])
+        m = re.search(r'-(M|V)\d', r['id'])
         if m and r.get('verdict') == 'APPLIED':
             c[m.group(1)] += 1
     return c
@@ -277,7 +274,7 @@ def run(mode):
                                                                              for p in acc),
              '[W9]: the accepted editions bank names the control paper alone, ACCEPTED BY THE AUTHOR`S WORD [W9], read back EQUAL at its write')
     case([p['source'] for p in eds['papers']] == list(KT.ORDER) and (ACCEPTED or [p['source'] for p in eds['papers'] if p.get('verdict') == 'EQUAL'] == [s for s, _n, _r in EDS]),
-         'the editions bank names the twelve sources of (4), %d of them written here, each taking a block' % len(EDS))
+         'the editions bank names the five sources of (4), %d of them written here, each taking a block' % len(EDS))
     rows = LG.update_rows(reg)
     case(all(n not in rows for _s, n, _r in EDS), 'PLANTED: REGISTRY at HEAD, without the block: the reader names no edition of this act')
     blocks, recs, named_ok, rowfiles, trows = [], [], True, set(), []
@@ -292,7 +289,7 @@ def run(mode):
             i, new.split('/')[-1], ebytes_, (esha_ or '-')[:16]))
         case(stext is not None and LG.sha(stext) == pb.get('src_sha'), '[%d] its source at HEAD unchanged (sha256 %s)' % (i, (pb.get('src_sha') or '-')[:16]))
         na = sum(1 for r in pb.get('rows', []) if r.get('verdict') == 'APPLIED')
-        case(na == pb.get('keys') == nk and not pb.get('returned'), '[%d] the keys: %d of %s APPLIED, none returned (its part names %d)' % (i, na, pb.get('keys'), nk))
+        case(na == pb.get('keys') == nk and not pb.get('returned'), '[%d] the keys: %d of %s APPLIED, none returned (part 2 names %d)' % (i, na, pb.get('keys'), nk))
         if src not in rows:
             fb = [(j, LG.cells(l)[0]) for j, l in enumerate(RL, 1) if l.startswith('| ') and len(LG.cells(l)) >= 4 and ('`%s`' % src) in LG.cells(l)[2]]
             if len(fb) != 1:
@@ -316,21 +313,17 @@ def run(mode):
                  '[%d] its version key %d, and the edition at the digest [W9] accepts (95724 bytes, c84aa36a00909796)' % (i, nv))
         else:
             case(nv == NV.get(src, 1) and pb.get('version_ok') is True and pb.get('want_sha') == pb.get('comp_sha'),
-                 '[%d] its version keys %d read OK, and the edition at its part`s digest' % (i, nv))
+                 '[%d] its version keys %d read OK, and the edition at part 2`s digest' % (i, nv))
         kc = kinds(pb.get('rows', []))
         # ### b850: the group in (R460)(4)(c)'s words, named where the paper holds a key of it
         gparts = [w for g, w in (
-            ('F', 'group F, the wording from the panel of five readers of 22 December, each place shown to the author before and after and passed'),
-            ('G', 'group G, the sister places, in the words of the place they follow'),
-            ('Q', 'group Q, the sentences on the average of the arithmetic channel taken by the verdict of the registered run of (17)'),) if kc[g]]
+            ('M', 'group M, the mends of the four items the gates of act b849 printed, the sentence on Tate\'s local functions set to the thesis as read, and three places those gates printed for the navigator'),) if kc[g]]
         gk = '; '.join(gparts) or 'the version keys alone'
-        prt = '3' if src == KT.ORDER[-1] else '2'   # ### b850, (4)(e): The Residue's keys are part 3's, the file the verdict of (17) names
-        pfile = ('`data/' + os.path.basename(KT.PART3) + '`') if prt == '3' else '`data/b850_keys.txt`'
-        ek = ('**Keys applied:** %d of %d (group F %d ; group G %d ; group Q %d ; version %d); '
-              'the edition at part %s\'s sha256, opening %s. **By `(R460)`(4)(c) and (4)(e):** %s; '
+        ek = ('**Keys applied:** %d of %d (group M %d ; version %d); '
+              'the edition at part 2\'s sha256, opening %s. **By `(R460)`(4)(c):** %s; '
               'no source and no file with no version in its name is edited, no key touches an image line and none writes a figure of a zero '
-              '(relay %s, `data/b850_editions.txt`).' % (
-                  na, pb.get('keys') or 0, kc['F'], kc['G'], kc['Q'], kc['V'], prt, (pb.get('comp_sha') or '-')[:16], gk, pfile))
+              '(relay `data/b850_keys.txt`, `data/b850_editions.txt`).' % (
+                  na, pb.get('keys') or 0, kc['M'], kc['V'], (pb.get('comp_sha') or '-')[:16], gk))
         if ACCEPTED:
             ek = ek.replace("the edition at part 2's sha256, opening %s." % (pb.get('comp_sha') or '-')[:16],
                             "the edition at its composition's sha256, opening %s, accepted by the author's word [W9] (2026-12-15) in the place "
@@ -423,8 +416,10 @@ def run(mode):
     # ### b850 ((R460)(2)(ff)): the seven rows of this act name 5 of KEEP in their File and Version cells (day1/A_Place_to_Stand.md, day1/Third_Identity_Element.md, day1/Which_Structure_Confines.md, phase1.5/proofs/THE_RESIDUE_OF_RH.md, phase1.5/spectral/BALANCE_AND_POSITIVITY.md, read at the papers' HEAD by
     # ### scratch mk_reg840.py with the tool's own reader); the 10 below are KEEP's 15 less those, read again by the control
     UNROWED = {'day1/Exhaustive_Enumeration.md', 'day1/ONE_PAGE_PROOF.md', 'day1/Silence_of_Foundations.md',
-               'day1/Silence_of_Foundations_CORRESPONDENCE.md', 'day1/Which_Structure_Confines.md',
-               'phase1.5/proofs/INDEX_ARITY_AT_THE_CRITICAL_LINE.md', 'phase1.5/simplicity/SIMPLICITY_OF_RIEMANN_ZEROS.md'}   # ### b850: the files of KEEP of the eight papers with no key here and the CORRESPONDENCE file, named by no row of the twelve (scratch rowfiles849.py; read by the control)
+               'day1/Silence_of_Foundations_CORRESPONDENCE.md', 'day1/Spectral_Inertness.md', 'day1/Which_Structure_Confines.md',
+               'phase1.5/proofs/INDEX_ARITY_AT_THE_CRITICAL_LINE.md', 'phase1.5/proofs/THE_RESIDUE_OF_RH.md',
+               'phase1.5/proofs/THE_UNCONDITIONAL_SURROUND.md', 'phase1.5/simplicity/SIMPLICITY_OF_RIEMANN_ZEROS.md',
+               'phase1.5/spectral/BALANCE_AND_POSITIVITY.md'}   # ### b850: the files of KEEP named by no row of the five (scratch rowfiles850.py at the papers' d62b54a7; read by the control)
     # ### b817's line, as history: UNROWED = set()   # ### b817: the two files with no version beside the sources are each its row's file, day1/ONE_PAGE_PROOF.md d1-8's and INDEX_ARITY_AT_THE_CRITICAL_LINE.md 1.5a-7's (read by the control below)
     if ACCEPTED:   # ### b817 [W9]: the control paper's row names its v0_2 file and no file with no version (b803's note above)
         case(not (set(KEEP) & rowfiles), 'the control paper`s row names none of the %d files with no version (%s)' % (len(KEEP), ', '.join(sorted(rowfiles))))
