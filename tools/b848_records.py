@@ -1230,7 +1230,8 @@ def part_matters(I, acct):
         'Q1': ('the kernels` licence files: %s ; the monograph`s public record carries the licence %s' % ('; '.join(lic_k), pub.get('licence') or 'NOT READ'),
                len(lic_k) == 1 and not lic_k[0].startswith(('NO LICENCE', 'NOT READ'))),
         'Q2': ('the documentation read: an identifier reserved on a draft %s ; metadata changed without a new version %s (data/b848_relations.txt)' % (
-            'READ, AS THE LEAD' if kd['reserve']['found'] else 'NOT READ', 'READ, AS THE LEAD' if kd['metadata']['found'] else 'NOT READ'),
+            'READ, AS THE LEAD' if kd['reserve']['found'] else ('NOT READ BY (R458)(15)' if kd['reserve']['status'] == -15 else 'NOT READ'),
+            'READ, AS THE LEAD' if kd['metadata']['found'] else ('NOT READ BY (R458)(15)' if kd['metadata']['status'] == -15 else 'NOT READ')),
             kd['reserve']['found'] and kd['metadata']['found']),
         'Q3': ('the twenty papers` files are Markdown, each a file inside the gate (data/b848_records.txt (4)(b)) ; the public record`s files: %s' % (
             ', '.join(sorted(set(os.path.splitext(f['key'])[1] for f in MR.get('public_files') or []))) or 'NOT READ'), None),
@@ -1250,6 +1251,9 @@ def part_matters(I, acct):
         out('  %s' % q)
         out('      ANSWERED AHEAD, AS RECOMMENDED ([W7]). THE FIGURES: %s%s' % (f, '' if cond is None else
                                                                              (' -- THE CONDITION HOLDS' if cond else ' -- A FIGURE FOR THE AUTHOR`S READ')))
+        if k == 'Q5':
+            out('      ANSWERED AGAIN ON 19 DECEMBER, 20:49Z ((R458)(16)(c), (12)): option (1), the relay`s tree deposited at a tag that reads clean, '
+                'cut by the act that deposits and by none before it. THE FIGURES are those above.')
     seat = []
     if MR.get('no_word'):
         seat.append('THE PUBLIC FILES WITH NO WORD OF THE AUTHOR`S YET (4)(c): %s. Whether each stands with the earlier versions or goes in the new one.' % ', '.join(MR['no_word']))
