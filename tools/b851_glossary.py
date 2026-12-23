@@ -7,9 +7,9 @@ prints each name that stands twice in the Glossary, by the comparison with a lea
 planted pair printed as one name standing twice: none is wanted. No key of this act writes in a Glossary. A name that stands twice is an
 item of that paper's gate by (6)(b)."
 
-WHAT IS SET FROM b850's TOOL (scratch setgloss850.py): the twenty are the five editions of part 2 (data/b851_keys.txt, no part 3 at
-this act) at the papers' HEAD, and the fifteen papers that take no key, each read at the HEAD at its digest inside ((5)(a), the fifteen of
-tools/b851_repin.py's STANDING); the keys of group M placed by their item, the 6 version keys unplaced. The reading of
+WHAT IS SET FROM b850's TOOL (scratch setgloss851.py): the twenty are the three editions of part 2 (data/b851_keys.txt) at the papers'
+HEAD, and the seventeen papers that take no key, each read at the HEAD at its digest inside ((5)(a), the seventeen of
+tools/b851_repin.py's STANDING); the keys of group N placed by their item, the 4 version keys unplaced. The reading of
 a Glossary line, norm() and twice() are b850's unchanged. Nothing of a paper is printed but its Glossary's place and counts.
 The foot: PAPERS n ; EDITIONS n ; STANDING n ; TWICE n ; NO ENTRY WRITTEN AT THIS ACT ; CONTROLS n OF n ; the reading of (5)(e).
 
@@ -21,22 +21,24 @@ sys.path.insert(0, T)
 import b851_keys as K
 D = os.path.join(os.path.dirname(T), 'data')
 OUT = os.path.join(D, 'b851_glossary.txt')
-N_EDS, N_STAND, N_PAPERS = 5, 15, 20
-STANDING = (('phase1.5/proofs/THE_RESIDUE_OF_RH_v2_25.md', 'e559818127bc27fa'),
+N_EDS, N_STAND, N_PAPERS = 3, 17, 20
+STANDING = (('phase1.5/method/INVARIANCE_BARRIERS_v2_25.md', 'ebe55d7bb9ccecab'),
+            ('phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE_v1_31.md', '7cfb7fe08e309b9c'),
+            ('phase1.5/spectral/THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_28.md', 'eeaaa40097052c87'),
             ('phase1.5/spectral/BALANCE_AND_POSITIVITY_v1_0_20.md', '90fb4c1a16a90c52'),
-            ('day1/Spectral_Inertness_v3_13.md', '2ddbc6406248b7de'),
-            ('phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_22.md', '816ac774dad8c650'),
-            ('phase1.5/proofs/THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_15.md', 'c7160145602aabbd'),
-            ('phase1.5/deep-structure/THE_PAIR_TWO_THREE_AND_THE_SEVEN_QUADRATIC_FIELDS_v1_16.md', 'e627807de71c6626'),
-            ('phase1.5/proofs/THE_UNCONDITIONAL_SURROUND_v1_22.md', '0b4eaf2e866e26e1'),
             ('day1/Exhaustive_Enumeration_v3_13.md', '276891e1b213e81c'),
             ('phase1.5/proofs/INDEX_ARITY_AT_THE_CRITICAL_LINE_v1_19.md', 'f770e7601914d0e7'),
             ('phase1.5/simplicity/SIMPLICITY_OF_RIEMANN_ZEROS_v2_0_19.md', '5270aea9f28df766'),
             ('day1/Silence_of_Foundations_v3_16.md', 'f8040f5a012ff8f9'),
+            ('day1/Spectral_Inertness_v3_13.md', '2ddbc6406248b7de'),
+            ('phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_22.md', '816ac774dad8c650'),
             ('day1/THE_INSTRUCTIONS_IN_THE_SPECIFICATION_OF_XI_v5_17.md', 'd9410f7ead2715f6'),
             ('phase1.5/rcurve/THE_LEVEL_CURVES_OF_THE_REAL_PART_OF_XI_v1_0_14.md', '22edfd3c32b36e69'),
+            ('phase1.5/deep-structure/THE_PAIR_TWO_THREE_AND_THE_SEVEN_QUADRATIC_FIELDS_v1_16.md', 'e627807de71c6626'),
+            ('phase1.5/proofs/THE_RESIDUE_OF_RH_v2_25.md', 'e559818127bc27fa'),
+            ('phase1.5/proofs/THE_UNCONDITIONAL_SURROUND_v1_22.md', '0b4eaf2e866e26e1'),
             ('day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_20.md', '9e0d8b326294fc6c'),
-            ('day1/Which_Structure_Confines_v3_1_24.md', 'dc983116bc5e45a9'))   # ### (R461)(2), the fifteen that take no key, as tools/b851_repin.py has them
+            ('day1/Which_Structure_Confines_v3_1_24.md', 'dc983116bc5e45a9'))   # ### (R461)(2), the seventeen that take no key, as tools/b851_repin.py has them
 TWO = ()   # ### (R461)(5)(e): no key of this act writes in a Glossary
 
 
@@ -92,7 +94,7 @@ def main(argv):
     W = argv == ['write']
     head = git('rev-parse', '--short=8', 'HEAD').decode('utf-8').strip()
     out = ['b851 -- (R461)(5)(e): THE GLOSSARIES AFTER THE KEYS, each name standing twice by the comparison with the article taken off, over the'
-           ' twenty papers as they would stand inside (the five editions and the fifteen that stand); no key of this act writes in a Glossary,'
+           ' twenty papers as they would stand inside (the three editions and the seventeen that stand); no key of this act writes in a Glossary,'
            ' read at PLACE-papers HEAD %s by tools/b851_glossary.py' % head, '']
     C = []
 
@@ -145,9 +147,9 @@ def main(argv):
                 out.append('  IN A GLOSSARY: %s %s at :%d' % (os.path.basename(e['new']), k['id'], ln))
     # ### b850 mend 2: the dry of 21:17Z read 43 of 58 placed, the 15 unplaced the version keys, whose item names the version line and no line
     # ### number; the 43 of groups A and H are placed by their item and the 15 are the version keys, none in a Glossary
-    ah = [k for k in keys if re.search(r'-M\d+$', k['id'])]   # ### b851: group M, 9, and the 6 version keys
-    case(inside == 0 and placed == len(ah) == 9 and len(unplaced) == 6 and all(re.search(r'-V\d+$', x) for x in unplaced),
-         'no key`s place (its item`s line, each edition keeping its source`s count of lines) in its edition`s Glossary (%d) ; placed %d, the keys of group M %d ; unplaced %d, each a version key' % (
+    ah = [k for k in keys if re.search(r'-N\d+$', k['id'])]   # ### b851: group N, 5, and the 4 version keys
+    case(inside == 0 and placed == len(ah) == 5 and len(unplaced) == 4 and all(re.search(r'-V\d+$', x) for x in unplaced),
+         'no key`s place (its item`s line, each edition keeping its source`s count of lines) in its edition`s Glossary (%d) ; placed %d, the keys of group N %d ; unplaced %d, each a version key' % (
              inside, placed, len(ah), len(unplaced)))
     case(nogl == 0, 'a Glossary found in each of the twenty (not found %d)' % nogl)
     held = ntw == 0 and all(C)
