@@ -154,7 +154,10 @@ def main():
     T = map_tags()
     EF, efc = ef_print()
     P, yields = banked_prints()
-    P[('SIDE-explicit-formula', T[('SIDE-explicit-formula', 'v0.63')])] = {n: (ax, 'the axioms file of run %s' % RUN, l) for n, (ax, l) in EF.items()}
+    # ### b849, (R459)(18)(d): the run's axioms file merged with, not put in the place of, the relay's banked lines at v0.63 -- the run's line
+    # ### governs a name both hold; a name the run's file lacks keeps its banked line (data/b849_axiom_prints.txt, the three of rows T9, T10)
+    _efk = ('SIDE-explicit-formula', T[('SIDE-explicit-formula', 'v0.63')])
+    P[_efk] = dict(P.get(_efk, {}), **{n: (ax, 'the axioms file of run %s' % RUN, l) for n, (ax, l) in EF.items()})
     out('')
     out('## THE PRINTS READ')
     out('  SIDE-explicit-formula at v0.63 (%s): the axioms file of run %s from source, the one data/b832_print_comparison.txt names, read from '
