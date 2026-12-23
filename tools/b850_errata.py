@@ -306,7 +306,7 @@ def run(mode, how):
                   '(`(%s)`(5)(a), (b), relay `data/%s_builder_check.txt`); it did not enter the gated repository, its predecessor standing there, '
                   'and the closing carries the row to the navigator.' % (R, A))
         elif n == -2:
-            s += (' It was not begun at the gate by the hour of the last gate (`(%s)`(3), (3)(c)): it went to no gate, it did not enter the '
+            s += (' It was not begun at the gate by the hour of the last gate (`(%s)`(3), (3)(c)): no gate read stands for it, it did not enter the '
                   'gated repository, its predecessor standing there, and the closing carries it to the next papers act.' % R)
         elif n == 0:
             s += (' Its gate printed no item, and it entered the gated repository by `(%s)`(6)(d) (relay `data/%s_gate_read_%s.txt`, '
