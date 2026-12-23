@@ -107,7 +107,14 @@ def own(case):
     rl = one('b849_relations.txt', r'\(5\)\(a\) RELATIONS (\d+):', 'the relations of (16)')
     ck = one('b849_checks.txt', r'\(6\)\(a\): PAPERS (\d+) ; EQUAL (\d+) ; DIFFERS (\d+) ; NOT READ (\d+)\.', 'the checks of (16)')
     ri = one('b849_rows_in_prints.txt', r'THE ROWS IN THE PRINTS: PAPERS 20 ; ROWS (\d+) ; DECLARATIONS (\d+) ; FOUND AT ITS TAG (\d+) ; FOUND AT AN EARLIER TAG (\d+) ; A DEFINITION, NO LINE (\d+) ; NOT FOUND IN A BANKED PRINT (\d+)', 'the table of (16)(d)')
-    pr = one('b849_axiom_prints.txt', r'THE FOUR PRINTS OF \(18\): NAMES 4 ; PRINTED (\d+) ; ON THE THREE OR FEWER (\d+) ; ANOTHER AXIOM OR AN ERROR LINE (\d+) ; NOT PRINTED (\d+)', 'the four prints of (18)')   # ### b849 step zero: the form the seat's tool for (18) writes as its foot
+    # ### b849 component 5: set from the bank's own foot when it landed (relay a749636b), the step-zero needle reading it 0 times; the four
+    # ### figures are the foot's count on the three or fewer, the name lines in (P)'s form as printed, and the rest by difference
+    pf = one('b849_axiom_prints.txt', r'THE FOUR PRINTS: (\d+) OF 4 ON THE STANDARD THREE OR FEWER ; ERROR LINES (\d+) ; CONTROLS (\d+) OF (\d+) AS WANTED\.', 'the four prints of (18)')
+    pr = None
+    if pf:
+        npl = len(re.findall(r'(?m)^\s+\S+: axioms (?:none|\[[^\]]*\]), SIDE-[a-z0-9-]+ at [0-9a-f]{7,40}', rd('b849_axiom_prints.txt')))
+        case(pf[2] == pf[3], 'b849_axiom_prints.txt: its controls all as wanted (%s of %s)' % (pf[2], pf[3]))
+        pr = (str(npl), pf[0], str(npl - int(pf[0])), str(4 - npl))
     IT = {}
     # ### b849: the gate reads are twelve, each of the twelve to the gate ((R459)(6)); an amendment bank of (6)(b) beside a
     # ### read (data/b849_gate_read_<KEY>_amend.txt) gives that paper's items after it, the read banked standing unedited
