@@ -128,7 +128,8 @@ DEFAULTS = (
 STOPS = 'NOT USED: no stop'   # ### set at the close where a stop is met
 DOUBTS = 'NOT USED'           # ### set at the close where a doubt is entered as an event
 CHAIN_READS = ('the boundaries of the act, each with the call that followed it, read from the session file`s assistant rows by scratch cmds.py '
-               '(the replayed request rows set aside): :236233 (16:24:54Z) the chain read the first call and the restatement the second ; '
+               '(the replayed request rows set aside): :236233 (16:24:54Z) the chain read the first call (:236262) and the restatement the second (:236342) ; '
+               ':236972 (16:52:04Z) the chain read the first call (:237033) and the restatement the second (:237047) ; '
                'the boundaries after it set here at each part`s close by the Edit tool, committed before its run')   # ### b851: set at each part`s close ((2)(go))
 CARRIED3C = ()   # ### b851 step zero, (R461)(3)(c): a gate read has no default; each of the three is made, none carried
 NOGATE = ()   # ### b851, (R461)(5)(a), (b): a paper whose row the builder's check refuses or the re-pin reader reads otherwise goes to no gate; set where one does
