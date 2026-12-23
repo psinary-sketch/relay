@@ -176,7 +176,9 @@ def run(mode, how):
             m = re.match(r'==== (\S+) ====$', l)
             if m:
                 # ### b851, (2)(gm): part 2 heads each paper by its source, the edition that stands inside, which stands inside (GT.EARLIER)
-                cur = [k for k in order if m.group(1).endswith('/' + GT.EARLIER[k])]
+                # ### b851 component 4: a source not inside ((2)(gm), GT.SRC_NOT_INSIDE: The Third Identity Element`s v4.15) heads its paper by
+                # ### the source, not the edition inside (v4.14); found at the dry run of 18:44Z, KeyError THIRD
+                cur = [k for k in order if m.group(1).endswith('/' + (GT.SRC_NOT_INSIDE[k][0] if k in getattr(GT, 'SRC_NOT_INSIDE', {}) else GT.EARLIER[k]))]
                 cur = cur[0] if len(cur) == 1 else None
                 if cur:
                     out[cur] = []
