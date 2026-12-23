@@ -2,3 +2,5 @@
 2026-12-23T10:45:20Z | PIPE | Bash | "ls data/b849_stepzero* data/b848_stepzero* ; ls \"<host path>" | grep -E \"849\"" | a Bash command carrying a pipe outside quotes
 2026-12-23T11:13:28Z | PIPE | Bash | "for n in builder close errata gate glossary keys ledgerlines plan records refcompare registry repin rows_in_prints safe; do python -X utf8 -u tools/standing/fold.py carry carry $n || break; done" | a Bash command carrying a pipe outside quotes
 2026-12-23T11:49:38Z | REDIR | Bash | "cd \"<host path>" && ls -la --time-style=+%H:%M set*849*.py set*848*.py 2>&1 && wc -l setkeys849.py setreg849.py" | a Bash command carrying a redirect outside quotes
+2026-12-23T12:19:22Z | SED | Bash | "sed -n 1,80p tools/standing/pushcheck.py" | a Bash command running sed
+2026-12-23T12:23:14Z | REDIR | Bash | "cd \"<host path>" && python -X utf8 -I carry850.py N APTS \"^#+ .*17\\.4|^#+ 17\\.4|^### 17\" 200 && python -X utf8 -I carry850.py L APTS 728 728 TI 39 39 IB 0 0 2>&1 ; python -X utf8 -I carry850.py N INV \"\\bT\\b.*propert|properties in T|^#+ .*6|^#+ §6\" 300 && python -X utf8 -I carry850.py N RES | a Bash command carrying a redirect outside quotes
