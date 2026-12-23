@@ -116,10 +116,12 @@ def b824_rows(part):
     return B824[part]
 
 
-def b824_kernel(k, tag):
+def b824_kernel(k, tag, exact=False):
+    """b824's block at the same tag; where none, b824's block of the kernel (its tag moved since), save where the map now gives the kernel
+    at two tags (exact): then a tag new since 17 December has NO BLOCK AT b824"""
     rs = [r for r in b824_rows('kernels') if r.get('kernel') == k]
     at = [r for r in rs if r.get('tag') == tag]
-    return (at or rs or [None])[0]
+    return (at or ([] if exact else rs) or [None])[0]
 
 
 def vs(old_row, field, new, show=None):
@@ -453,7 +455,7 @@ def part_kernels(I, acct):
             rec = 'A NEW VERSION OF A RECORD THAT EXISTS: the record for all versions %s ; its newest public version, record %s, version %s, %s%s' % (
                 f0['concept'], f0['id'], f0['version'], f0['date'], ' ; the page gives the creators, not printed here' if f0['creators'] else '')
         row.update(record=rec, zenodo=zs)
-        o = b824_kernel(k, tag)
+        o = b824_kernel(k, tag, exact=sum(1 for u in units if u[0] == k) > 1)
         cbn = {ti: len(ds) for ti, ds in cby.items()}
         hk = {kk: v for kk, v in K.items() if kk in HIT_KINDS}
         hk_old = None if o is None else {kk: v for kk, v in (o.get('scan') or {}).items() if kk in HIT_KINDS and v}
@@ -591,6 +593,27 @@ def b847_list():
     return F
 
 
+def b848_list():
+    """### b848 (00:12Z), (R458)(16)(a): b847's list of the twenty inside, as this act's entries leave it: each earlier edition an entry removed
+    replaced by the edition entered, with its bytes and sha256 as the entry bank gives them (data/b848_safe.json, each read back as wanted)"""
+    S = json.load(io.open(os.path.join(RELAY, 'data', 'b848_safe.json'), encoding='utf-8')).get('entries') or {}
+    rep = {}
+    for _k, e in S.items():
+        st, rb = e.get('stage') or {}, e.get('readback') or {}
+        if not rb.get('as_wanted') or not st.get('name'):
+            continue
+        it = [x for x in st.get('items') or [] if x.get('name') == st['name']]
+        rem = (st.get('removed') or {}).get('name')
+        if it and rem:
+            rep[rem] = (st['name'], it[0]['bytes'], it[0]['sha256'])
+    return [rep.get(f, (f, n, s)) for f, n, s in b847_list()], len(rep)
+
+
+def b824_paper(fname):
+    rs = [r for r in b824_rows('papers') if PL.stem(r.get('file') or '') == PL.stem(fname)]
+    return rs[0] if rs else None
+
+
 def remote_head(repo):
     rr = subprocess.run(['git', '-C', repo, 'ls-remote', 'origin', 'refs/heads/main'], capture_output=True, env=ENV, timeout=120)
     m = re.match(r'^([0-9a-f]{40})', rr.stdout.decode('utf-8', 'replace'))
@@ -632,9 +655,10 @@ def part_papers(I, acct):
     priv = sorted([k for k, v in V.items() if v == 'PRIVATE'] + [PL.NAME])
     P = PL.d_patterns(priv, ['REGISTRY.md', 'ERRATA.md'])
     T7 = p3_titles() or []
-    LST = b847_list()
-    out('## (4)(b) THE PAPERS, %d, IN THE ORDER OF b847`S LIST OF THE TWENTY INSIDE (data/b847_closing.txt :133-:152) ; the gated repository at %s (%s) ; '
-        'ERRATA.md and REGISTRY.md at %s ; the companions of (P3) by title: %d' % (len(LST), gat[:8], gtxt, ppat[:8], len(T7)))
+    LST, nent = b848_list()
+    out('## (4)(b) THE PAPERS, %d, IN THE ORDER OF b847`S LIST OF THE TWENTY INSIDE (data/b847_closing.txt :133-:152) AS THIS ACT`S %d ENTRIES LEAVE IT '
+        '(each earlier edition replaced by the edition entered, data/b848_safe.json) ; the gated repository at %s (%s) ; '
+        'ERRATA.md and REGISTRY.md at %s ; the companions of (P3) by title: %d' % (len(LST), nent, gat[:8], gtxt, ppat[:8], len(T7)))
     out('')
     rows, nr_all, na_all = [], 0, 0
     for n, (fname, n823, s823) in enumerate(LST, 1):
@@ -676,23 +700,33 @@ def part_papers(I, acct):
                 kc.setdefault((k, tg, cm), set()).add(d)
         named = sorted(BT.get(title, set()))
         relay = sorted(set(x.replace('relay', '').replace('`', '').strip() for _k, kd, tk in PL.d_scan(t, P) if kd == 'A BANK OR TOOL OF THE RELAY' for x in tk))
+        o = b824_paper(fname)
+        kl = [[k, tg, cm, len(ds)] for (k, tg, cm), ds in sorted(kc.items())]
+        cl = [dict(line=c['line'], path=c['path'], present=c['present'], sha256=c.get('sha256')) for c in callf]
+        ocl = None if o is None else [dict(line=c.get('line'), path=c.get('path'), present=c.get('present'), sha256=c.get('sha256')) for c in (o.get('calls_for') or [])]
         out('### P%d. %s' % (n, title))
-        out('  title, the paper`s head line: %s' % title)
-        out('  edition: %s' % (PL.vstr(fname) or 'NOT READ'))
-        out('  the file the record would hold: %s ; %d bytes ; sha256 %s ; md5 %s (the gated repository at %s ; b847`s list: %d bytes, %s)' % (
-            fname, len(b), sha(b), md5(b), gat[:8], n823, 'THE SAME' if (n823 == len(b) and s823 == sha(b)) else 'NOT THE SAME'))
-        out('  the files it calls for: %s' % ('NONE' if not callf else ' ; '.join(
+        out('  title, the paper`s head line: %s%s' % (title, vs(o, 'title', title)))
+        out('  edition: %s%s' % (PL.vstr(fname) or 'NOT READ', vs(o, 'edition', PL.vstr(fname))))
+        out('  the file the record would hold: %s ; %d bytes ; sha256 %s ; md5 %s (the gated repository at %s ; the list: %d bytes, %s)%s' % (
+            fname, len(b), sha(b), md5(b), gat[:8], n823, 'THE SAME' if (n823 == len(b) and s823 == sha(b)) else 'NOT THE SAME',
+            ' -- beside b824: NO BLOCK AT b824' if o is None else (' -- beside b824: SAME' if o.get('sha256') == sha(b) else
+                                                                ' -- beside b824: CHANGED (b824: %s, %s bytes, sha256 %s)' % (o.get('file'), o.get('size'), (o.get('sha256') or '')[:16]))))
+        out('  the files it calls for: %s%s' % ('NONE' if not callf else ' ; '.join(
             ':%d %s %s' % (c['line'], c['path'], ('NOT READ: no copy of record found' if c['present'] is None else
                                                   ('PRESENT beside the copy of record, %d bytes, sha256 %s, md5 %s' % (c['size'], c['sha256'], c['md5']) if c['present'] else 'ABSENT beside the copy of record')))
-            for c in callf)))
-        out('  the record: %s' % rec)
-        out('  a deposited edition, from ERRATA.md`s dated lines: %s' % dep)
-        out('  the paper`s own summary, the candidate for the description (Q2): %s' % (
-            ('lines :%d-:%d, %d words (headings, blank lines and the byline not counted), not quoted' % (sp[0], sp[1], sw)) if sp else 'NOT READ: no opening found'))
-        out('  the kernels it cites, with their tags (the gated map): %s' % (
-            ' ; '.join('%s %s `%s` (%d declarations)' % (k, tg or 'no tag', (cm or '')[:8], len(ds)) for (k, tg, cm), ds in sorted(kc.items())) or 'NONE'))
-        out('  the papers inside the gate it names (the gated map between papers): %d -- %s' % (len(named), ' ; '.join(named) or 'NONE'))
-        out('  the relay`s banks and tools it cites: %d' % len(relay))
+            for c in callf), ' -- beside b824: NO BLOCK AT b824' if o is None else (' -- beside b824: SAME' if ocl == cl else
+                                                                                   ' -- beside b824: CHANGED (b824: %d called for)' % len(ocl))))
+        out('  the record: %s%s' % (rec, vs(o, 'record', rec)))
+        out('  a deposited edition, from ERRATA.md`s dated lines: %s%s' % (dep, vs(o, 'deposited', e[4] if e else None)))
+        out('  the paper`s own summary, the candidate for the description (Q2): %s%s' % (
+            ('lines :%d-:%d, %d words (headings, blank lines and the byline not counted), not quoted' % (sp[0], sp[1], sw)) if sp else 'NOT READ: no opening found',
+            vs(o, 'summary_words', sw, lambda x: '%s words' % x)))
+        out('  the kernels it cites, with their tags (the gated map): %s%s' % (
+            ' ; '.join('%s %s `%s` (%d declarations)' % (k, tg or 'no tag', (cm or '')[:8], len(ds)) for (k, tg, cm), ds in sorted(kc.items())) or 'NONE',
+            vs(o, 'kernels', kl, lambda x: ' ; '.join('%s %s (%s)' % (y[0], y[1], y[3]) for y in (x or [])) or 'NONE')))
+        out('  the papers inside the gate it names (the gated map between papers): %d -- %s%s' % (len(named), ' ; '.join(named) or 'NONE',
+                                                                                                  vs(o, 'named', named, lambda x: '%d named' % len(x or []))))
+        out('  the relay`s banks and tools it cites: %d%s' % (len(relay), vs(o, 'relay', relay, lambda x: '%d' % len(x or []))))
         out('  description: %s (Q2) ; creators and their identifiers: %s (Q1) ; keywords, community and the words of the form: %s (Q6)' % (AUTH, AUTH, AUTH))
         out('  cells NOT READ %d ; cells THE AUTHOR`S 3' % nr)
         out('')
@@ -705,7 +739,7 @@ def part_papers(I, acct):
     ncomp = sum(1 for r in rows if r.get('companion'))
     ncall = sum(len(r.get('calls_for') or []) for r in rows)
     nabs = sum(1 for r in rows for c in (r.get('calls_for') or []) if c['present'] is False)
-    out('### ### **(4)(b) THE PAPERS: BLOCKS %d ; THE SAME AS b847`S LIST %d ; COMPANIONS BY (P3) %d ; FILES CALLED FOR %d, ABSENT %d ; A DEPOSITED EDITION %d ; '
+    out('### ### **(4)(b) THE PAPERS: BLOCKS %d ; THE SAME AS THE LIST AS THIS ACT`S ENTRIES LEAVE IT %d ; COMPANIONS BY (P3) %d ; FILES CALLED FOR %d, ABSENT %d ; A DEPOSITED EDITION %d ; '
         'CELLS NOT READ %d ; CELLS THE AUTHOR`S %d.**' % (len(rows), sum(1 for r in rows if r.get('same_as_b847')), ncomp, ncall, nabs,
                                                        sum(1 for r in rows if r.get('deposited')), nr_all, na_all))
     return rows
