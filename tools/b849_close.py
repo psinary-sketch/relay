@@ -132,7 +132,11 @@ CHAIN_READS = ('the boundaries of the act, each with the call that followed it, 
                'the line set at step zero naming a Write there having read a replayed request row (:220687), set right here by the Edit tool ; '
                ':221396 the chain read the first call (:221458) and the restatement next (:221475) ; '
                ':222150 the write of a scratch of step zero the first call (:222180), then the intake, the chain read not made until after them, defect (a) of this act`s bank ; '
-               'the boundaries after it set here at each part`s close by the Edit tool, committed before its run')   # ### b849: set at each part`s close ((2)(gi))
+               ':222883 the chain read the first call (:222912) ; :223592 the chain read the first call (:223621) ; :224326 the chain read the first call (:224356) ; '
+               ':225148 the chain read the first call (:225233, the replayed request rows set apart) ; '
+               ':226316 a stage of the step rows the first call (:226422), the chain read not made after it, a defect of this act`s bank ; '
+               ':228372 the chain read the first call (:228518) and the restatement next ; '
+               'each summary written before its boundary row (06:44Z against 06:58Z, 08:34Z against 09:15Z), the calls between replayed from before it')   # ### b849: set at the close ((2)(gi)), read by scratch rows849.py
 NOGATE = ()   # ### b849, (R459)(5)(a), (b): a paper whose row the builder's check refuses or the re-pin reader reads otherwise goes to no gate; set where one does
 
 def done_captures(name):
