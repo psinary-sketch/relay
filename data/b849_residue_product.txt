@@ -1,0 +1,57 @@
+b849 -- (R459)(17): THE AVERAGE OF THE ARITHMETIC CHANNEL AT zeta L(s, chi_-3)^2 AND AT zeta^2, REGISTERED (tools/b849_residue_product.py run, 2026-12-23T04:35:27Z)
+### the registration [M] data/b849_registration_residue_product.txt: its commits 589e3bb5 4b4b396f ; wanted 589e3bb5 4b4b396f ([M] alone, then the definitions below it)
+### mpmath 1.3.0 at 90 digits ; M = 256 (the conjugate half evaluated) ; radii 0.6 and 0.5 ; n <= 200 ; the values carried at r = 0.5
+### WHAT THE SEAT HAD SEEN BEFORE THE RUN (the registration`s own line): the row of zeta (data/b787_residue_table_2.txt :48, :56); the range of the
+### four functions other than zeta together, -0.16 to 0.22 (the papers` dated log :1925); no row, mean or value of L(s, chi_-3), of P or of S.
+
+## zeta
+    zeta: the channel`s value at z_(M-k) against the conjugate at z_k, k = 1, 56, 127, r = 0.6: largest relative difference 0.0
+    zeta r = 0.6 channel A : points 129 in 0 s ; largest step 0.02647 ; |Im| at k = 0 0.0, at k = 128 0.0
+    zeta r = 0.6 channel Z : points 129 in 0 s ; largest step 0.0347607 ; |Im| at k = 0 0.0, at k = 128 0.0
+    zeta r = 0.5 channel A : points 129 in 0 s ; largest step 0.0177153 ; |Im| at k = 0 0.0, at k = 128 0.0
+    zeta r = 0.5 channel Z : points 129 in 0 s ; largest step 0.0211008 ; |Im| at k = 0 0.0, at k = 128 0.0
+    zeta: the largest difference of the two radii over n <= 200: lambda_A 2.52e-30 ; lambda_Z 1.55e-30
+
+## (P-K1) the row of zeta, nstr at 6, beside data/b787_residue_table_2.txt :48 and :56: N=10 1.27264 | 1.27264 ; N=25 1.00279 | 1.00279 ; N=50 1.02988 | 1.02988 ; N=100 0.8952 | 0.8952 ; N=120 0.982297 | 0.982297 ; N=200 0.845467 | 0.845467 ; HOLDS
+
+## L(s, chi_-3)
+    L: the channel`s value at z_(M-k) against the conjugate at z_k, k = 1, 56, 127, r = 0.6: largest relative difference 0.0
+    L r = 0.6 channel A : points 129 in 2 s ; largest step 0.0 ; |Im| at k = 0 0.0, at k = 128 0.0
+    L r = 0.6 channel Z : points 129 in 2 s ; largest step 0.0117513 ; |Im| at k = 0 0.0, at k = 128 0.0
+    L r = 0.5 channel A : points 129 in 2 s ; largest step 0.0 ; |Im| at k = 0 0.0, at k = 128 0.0
+    L r = 0.5 channel Z : points 129 in 2 s ; largest step 0.00848083 ; |Im| at k = 0 0.0, at k = 128 0.0
+    L: the largest difference of the two radii over n <= 200: lambda_A 0.0 ; lambda_Z 3.12e-30
+
+## (P-K2) lambda_Z(1) at L = 0.368281615970147842633237904076 ; (L`/L)(1) by the contour method on |s - 1| = 1/4 = (0.368281615970147842633237904076 + 5.58095954917751139592134261e-101j) ; difference 3.27e-80 ; the differentiator`s positive control at zeta(s) - 1/(s - 1) against -gamma_1: difference 1.13e-102 ; HOLDS
+
+## P = zeta L(s, chi_-3)^2
+    P: the channel`s value at z_(M-k) against the conjugate at z_k, k = 1, 56, 127, r = 0.6: largest relative difference 0.0
+    P r = 0.6 channel A : points 129 in 2 s ; largest step 0.0 ; |Im| at k = 0 0.0, at k = 128 0.0
+    P r = 0.6 channel Z : points 129 in 2 s ; largest step 0.0570106 ; |Im| at k = 0 0.0, at k = 128 0.0
+    P r = 0.5 channel A : points 129 in 2 s ; largest step 0.0 ; |Im| at k = 0 0.0, at k = 128 0.0
+    P r = 0.5 channel Z : points 129 in 2 s ; largest step 0.0380493 ; |Im| at k = 0 0.0, at k = 128 0.0
+    P: the largest difference of the two radii over n <= 200: lambda_A 0.0 ; lambda_Z 1.54e-30
+
+## S = zeta^2
+    S: the channel`s value at z_(M-k) against the conjugate at z_k, k = 1, 56, 127, r = 0.6: largest relative difference 0.0
+    S r = 0.6 channel A : points 129 in 0 s ; largest step 0.0 ; |Im| at k = 0 0.0, at k = 128 0.0
+    S r = 0.6 channel Z : points 129 in 0 s ; largest step 0.0695215 ; |Im| at k = 0 0.0, at k = 128 0.0
+    S r = 0.5 channel A : points 129 in 0 s ; largest step 0.0 ; |Im| at k = 0 0.0, at k = 128 0.0
+    S r = 0.5 channel Z : points 129 in 0 s ; largest step 0.0422017 ; |Im| at k = 0 0.0, at k = 128 0.0
+    S: the largest difference of the two radii over n <= 200: lambda_A 0.0 ; lambda_Z 1.44e-30
+
+## (P-K3) the two sums over the six N: largest |C_P - (C_zeta + 2 C_L)| 3.73e-33 ; largest |C_S - 2 C_zeta| 3.06e-32 ; HOLDS
+
+## THE ROWS: C(N) at r = 0.5, six decimals, at N = 10, 25, 50, 100, 120, 200
+  zeta                       N=10 1.272640 ; N=25 1.002787 ; N=50 1.029885 ; N=100 0.895200 ; N=120 0.982297 ; N=200 0.845467
+  L(s, chi_-3)               N=10 -0.044486 ; N=25 -0.033418 ; N=50 -0.035371 ; N=100 0.056668 ; N=120 -0.022390 ; N=200 0.169202
+  P = zeta L(s, chi_-3)^2    N=10 1.183667 ; N=25 0.935951 ; N=50 0.959144 ; N=100 1.008537 ; N=120 0.937516 ; N=200 1.183871
+  S = zeta^2                 N=10 2.545280 ; N=25 2.005573 ; N=50 2.059770 ; N=100 1.790401 ; N=120 1.964594 ; N=200 1.690934
+  C_zeta + 2 C_L (beside P)  N=10 1.183667 ; N=25 0.935951 ; N=50 0.959144 ; N=100 1.008537 ; N=120 0.937516 ; N=200 1.183871
+  2 C_zeta (beside S)        N=10 2.545280 ; N=25 2.005573 ; N=50 2.059770 ; N=100 1.790401 ; N=120 1.964594 ; N=200 1.690934
+
+## THE MEAN OF THE SIX COLUMNS: zeta 1.004713 ; L(s, chi_-3) 0.015034 ; P = zeta L(s, chi_-3)^2 1.034781 ; S = zeta^2 2.009425
+## (P1) the mean of C_P over the six columns 1.034781 in [0.70, 1.30]: HOLDS
+## (P2) beside it, no part of the verdict: each of the six values of C_P in [0.30, 1.80]: HOLDS
+
+### ### **THE REGISTERED READING HOLDS, THE MEAN OF C_P OVER THE SIX COLUMNS 1.034781 ; P-K1 HOLDS ; P-K2 HOLDS ; P-K3 HOLDS ; (P2) HOLDS ; 70 s.**
