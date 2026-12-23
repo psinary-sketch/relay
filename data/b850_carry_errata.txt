@@ -1,0 +1,94 @@
+b850 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b849_errata.py -> tools/b850_errata.py (2026-12-23T11:17:38Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b849 -> b850, b848 -> b849, R459 -> R460, R458 -> R459); 407 lines, 28 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b849_tool_repairs.txt AND data/b849_repairdiff_errata.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b849; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b849_errata.py
+  +++ tools/b850_errata.py
+  @@ -2,1 +2,1 @@
+  -"""tools/b849_errata.py -- b849, (R459)(9): THE DATED LINES OF ERRATA.md FOR THIS ACT'S TWELVE EDITIONS.
+  +"""tools/b850_errata.py -- b850, (R460)(9): THE DATED LINES OF ERRATA.md FOR THIS ACT'S TWELVE EDITIONS.
+  @@ -4,3 +4,3 @@
+  -b849's own: carried from tools/b848_errata.py by the standing carry (data/b849_carry_errata.txt; b848 -> b849, b847 -> b848, R458 -> R459,
+  -R457 -> R458) and set at step zero by scratch seterr849.py ((R459)(2)(gg)) to this act's name, counts and page: one mode, own; ERRATA ends at
+  -b848's dated line for Which Structure Confines the Zeros? (read at step zero, :2436). Its form is b848's, which (R459)(9) names -- one dated
+  +b850's own: carried from tools/b849_errata.py by the standing carry (data/b850_carry_errata.txt; b849 -> b850, b847 -> b849, R459 -> R460,
+  +R457 -> R459) and set at step zero by scratch seterr849.py ((R460)(2)(gg)) to this act's name, counts and page: one mode, own; ERRATA ends at
+  +b849's dated line for Which Structure Confines the Zeros? (read at step zero, :2436). Its form is b849's, which (R460)(9) names -- one dated
+  @@ -11,2 +11,2 @@
+  -  own  (R459)(9): a dated line for each edition this act writes, from b849's modules and banks (tools/b849_keys.py, tools/b849_gate.py,
+  -       data/b849_keys.txt and the file of part 3 the verdict of (17) names, data/b849_gate_read_<KEY>.txt, data/b849_author_answers.txt),
+  +  own  (R460)(9): a dated line for each edition this act writes, from b850's modules and banks (tools/b850_keys.py, tools/b850_gate.py,
+  +       data/b850_keys.txt and the file of part 3 the verdict of (17) names, data/b850_gate_read_<KEY>.txt, data/b850_author_answers.txt),
+  @@ -15,1 +15,1 @@
+  -       stands (b842's defect (h)). Banks data/b849_errata.txt and .json.
+  +       stands (b842's defect (h)). Banks data/b850_errata.txt and .json.
+  @@ -19,1 +19,1 @@
+  -  python -X utf8 -I -u tools/b849_errata.py own dry|write
+  +  python -X utf8 -I -u tools/b850_errata.py own dry|write
+  @@ -39,1 +39,1 @@
+  -import b849_worklist as K   # noqa: E402
+  +import b850_worklist as K   # noqa: E402
+  @@ -53,2 +53,2 @@
+  -# ### b849, (R459)(9): the sentence of the clause for each of the twelve papers, each the seat's from (9), (4)(c) and (4)(e) and its keys in
+  -# ### parts 2 and 3 (data/b849_keys.txt and the file of part 3 the verdict names, read by scratch seterr849.py at step zero), each closing on a
+  +# ### b850, (R460)(9): the sentence of the clause for each of the twelve papers, each the seat's from (9), (4)(c) and (4)(e) and its keys in
+  +# ### parts 2 and 3 (data/b850_keys.txt and the file of part 3 the verdict names, read by scratch seterr849.py at step zero), each closing on a
+  @@ -71,1 +71,1 @@
+  -_RV = os.path.join(RELAY, 'data', 'b849_residue_product.txt')
+  +_RV = os.path.join(RELAY, 'data', 'b850_residue_product.txt')
+  @@ -73,1 +73,1 @@
+  -VERDICT = 'HOLDS' if re.search(r'(?m)^### ### \*\*THE REGISTERED READING HOLDS, ', _RVT) else ('DOES NOT HOLD' if re.search(r'(?m)^### ### \*\*THE REGISTERED READING DOES NOT HOLD, ', _RVT) else 'NOT RUN')   # ### (R459)(17)(e): NOT RUN takes the other file
+  +VERDICT = 'HOLDS' if re.search(r'(?m)^### ### \*\*THE REGISTERED READING HOLDS, ', _RVT) else ('DOES NOT HOLD' if re.search(r'(?m)^### ### \*\*THE REGISTERED READING DOES NOT HOLD, ', _RVT) else 'NOT RUN')   # ### (R460)(17)(e): NOT RUN takes the other file
+  @@ -75,1 +75,1 @@
+  -PART3 = ('b849_keys_residue_holds.txt', '02e244a9') if VERDICT == 'HOLDS' else ('b849_keys_residue_other.txt', '06af9a6a')
+  +PART3 = ('b850_keys_residue_holds.txt', '02e244a9') if VERDICT == 'HOLDS' else ('b850_keys_residue_other.txt', '06af9a6a')
+  @@ -119,1 +119,1 @@
+  -        act='b849', ruling='R459', date='2026-12-23', prose='FGQ', entered='',
+  +        act='b850', ruling='R460', date='2026-12-23', prose='FGQ', entered='',
+  @@ -122,2 +122,2 @@
+  -        last_rx=r'^\*\*Dated line \(2026-12-22, b848, `\(R458\)`\(9\)\) — WHICH STRUCTURE CONFINES THE ZEROS\? v3\.1\.24: ITS DEPOSITED EDITION IS v2\.3\.\*\*',
+  -        bank='b849_errata'),
+  +        last_rx=r'^\*\*Dated line \(2026-12-22, b849, `\(R459\)`\(9\)\) — WHICH STRUCTURE CONFINES THE ZEROS\? v3\.1\.24: ITS DEPOSITED EDITION IS v2\.3\.\*\*',
+  +        bank='b850_errata'),
+  @@ -170,1 +170,1 @@
+  -        print('%s -- (R459)(9): THE DATED LINES OF ERRATA, mode %s: NOT RUNNABLE: %s (%s)' % (A, mode, type(e).__name__, str(e)[:160]))
+  +        print('%s -- (R460)(9): THE DATED LINES OF ERRATA, mode %s: NOT RUNNABLE: %s (%s)' % (A, mode, type(e).__name__, str(e)[:160]))
+  @@ -185,1 +185,1 @@
+  -    k3raw = open(os.path.join(RELAY, 'data', PART3[0]), 'rb').read()   # ### b849, (R459)(4)(e): the file of part 3 the verdict of (17) names
+  +    k3raw = open(os.path.join(RELAY, 'data', PART3[0]), 'rb').read()   # ### b850, (R460)(4)(e): the file of part 3 the verdict of (17) names
+  @@ -194,1 +194,1 @@
+  -                # ### b849, (2)(gg): parts 2 and 3 head each paper by its source, the edition that stands inside, which stands inside (GT.EARLIER)
+  +                # ### b850, (2)(gg): parts 2 and 3 head each paper by its source, the edition that stands inside, which stands inside (GT.EARLIER)
+  @@ -213,2 +213,2 @@
+  -        # ### b849: a paper that went to no gate ((R459)(5)(b), the builder refusing its row) reads -1; an amendment bank of (6)(b), where
+  -        # ### one stands beside the gate read, gives the items after it (data/b849_gate_read_<KEY>_amend.txt), the read banked standing
+  +        # ### b850: a paper that went to no gate ((R460)(5)(b), the builder refusing its row) reads -1; an amendment bank of (6)(b), where
+  +        # ### one stands beside the gate read, gives the items after it (data/b850_gate_read_<KEY>_amend.txt), the read banked standing
+  @@ -233,1 +233,1 @@
+  -        rc_, out_ = git('log', '--diff-filter=A', '--abbrev=8', '--format=%h', '--', GT.EDITIONS[k])   # ### b849: 8 places, ERRATA's form (:1459 on)
+  +        rc_, out_ = git('log', '--diff-filter=A', '--abbrev=8', '--format=%h', '--', GT.EDITIONS[k])   # ### b850: 8 places, ERRATA's form (:1459 on)
+  @@ -246,1 +246,1 @@
+  -    case('(%s, b849, `(R459)`(9))' % C['date'] not in ers,
+  +    case('(%s, b850, `(R460)`(9))' % C['date'] not in ers,
+  @@ -339,1 +339,1 @@
+  -         '(R459)(9): the sentence of the clause for each of the twelve papers, each once and in its own paper`s line alone, each closing on a '
+  +         '(R460)(9): the sentence of the clause for each of the twelve papers, each once and in its own paper`s line alone, each closing on a '
+  @@ -359,1 +359,1 @@
+  -    print('%s -- (R459)(9): THE DATED LINES OF ERRATA, mode %s, %s (%s)' % ('b849', mode, how, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  +    print('%s -- (R460)(9): THE DATED LINES OF ERRATA, mode %s, %s (%s)' % ('b850', mode, how, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  @@ -386,1 +386,1 @@
+  -    bank = ['b849 -- (R459)(9): THE %d DATED LINES (this act`s own) APPENDED TO ERRATA.md BY tools/b849_errata.py %s write (%s)' % (
+  +    bank = ['b850 -- (R460)(9): THE %d DATED LINES (this act`s own) APPENDED TO ERRATA.md BY tools/b850_errata.py %s write (%s)' % (
+  @@ -398,1 +398,1 @@
+  -        json.dump(dict(act='b849', mode=mode, rows=rows, before=sha(er), after=sha(new), read_back=eq), f, indent=1, ensure_ascii=False)
+  +        json.dump(dict(act='b850', mode=mode, rows=rows, before=sha(er), after=sha(new), read_back=eq), f, indent=1, ensure_ascii=False)
+
+### ### **CARRIED tools/b850_errata.py ; LINES 407 ; CHANGED BY THE SUBSTITUTION 28 ; REPAIR SPANS AT b849 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**
