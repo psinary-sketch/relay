@@ -105,6 +105,34 @@ def out(s=''):
     print(s)
 
 
+B824 = {}
+
+
+def b824_rows(part):
+    """### b848 (00:06Z), (R458)(16)(b): b824's rows of a part, read from its bank (data/b824_records_<part>.json), once"""
+    if part not in B824:
+        p = os.path.join(RELAY, 'data', 'b824_records_%s.json' % part)
+        B824[part] = json.load(io.open(p, encoding='utf-8'))['rows'] if os.path.isfile(p) else []
+    return B824[part]
+
+
+def b824_kernel(k, tag):
+    rs = [r for r in b824_rows('kernels') if r.get('kernel') == k]
+    at = [r for r in rs if r.get('tag') == tag]
+    return (at or rs or [None])[0]
+
+
+def vs(old_row, field, new, show=None):
+    """### b848 (00:06Z), (R458)(16)(b): the word beside a new cell: SAME, or CHANGED with b824's cell, or NO BLOCK AT b824"""
+    if old_row is None:
+        return ' -- beside b824: NO BLOCK AT b824'
+    old = old_row.get(field)
+    if old == new:
+        return ' -- beside b824: SAME'
+    s = show(old) if show else old
+    return ' -- beside b824: CHANGED (b824: %s)' % (str(s)[:160] if s is not None else 'NO CELL')
+
+
 def sha(b):
     return hashlib.sha256(b).hexdigest()
 
@@ -346,23 +374,31 @@ def part_kernels(I, acct):
     out('')
     out('### Written to be read from top to bottom. A block opens with the record`s title on its own line; each cell after it is a labelled line.')
     out('### A cell the author fills reads THE AUTHOR`S with the matter of (7) that names it; a cell not read reads NOT READ with its cause.')
-    out('### Nothing deposited, no record opened, no identifier reserved, no file sent. Zenodo read by GET alone, no token, no identity in a header.')
+    out('### Nothing deposited, no record opened, no identifier reserved, no file sent. No page of Zenodo is read at this act ((R458)(15)): each cell that would read one reads NOT READ with that cause.')
     out('### No person`s name, identifier, address, account or host folder is printed: where a Zenodo page gives the creators, the cell says so.')
+    out('### (R458)(16)(b): beside each cell that b824`s bank gave (data/b824_records_kernels.json, data/b824_records_papers.json), the word SAME or CHANGED, with b824`s cell where it moved.')
     out('')
-    out('## (4)(a) THE KERNELS, %d, IN THE ORDER OF THE GATED MAP (MAP_OF_LEAN.md at the gated repository`s HEAD, by each kernel`s first row)' % len(order))
+    # ### b848 (00:06Z), (R458)(16)(b): a block for each tag where the map gives a kernel at two; the kernels counted from the map, not from b824
+    units = []
+    for k in order:
+        kr = [r for r in R if r[1] == k]
+        for c in sorted(set((r[2], r[3]) for r in kr if r[2])) or [None]:
+            units.append((k, c))
+    out('## (4)(a) THE KERNELS, %d, AT %d TAGS, IN THE ORDER OF THE GATED MAP (MAP_OF_LEAN.md at the gated repository`s HEAD, by each kernel`s first row; '
+        'a block for each tag where the map gives a kernel at two)' % (len(order), len(units)))
     out('')
     rows, nr_all, na_all = [], 0, 0
     os.makedirs(WORK, exist_ok=True)
-    for n, k in enumerate(order, 1):
-        kr = [r for r in R if r[1] == k]
-        cites = sorted(set((r[2], r[3]) for r in kr if r[2]))
+    for n, (k, c1) in enumerate(units, 1):
+        kr = [r for r in R if r[1] == k and (c1 is None or (r[2], r[3]) == c1)]
+        cites = [c1] if c1 else []
         cby = {}
         for d, _k, _t, _c, tis in kr:
             for ti in tis:
                 cby.setdefault(ti, set()).add(d)
         nr = 0
         row = dict(n=n, kernel=k, cites=cites)
-        out('### K%d. %s' % (n, k))
+        out('### K%d. %s%s' % (n, k, (' at %s' % c1[0]) if c1 and sum(1 for u in units if u[0] == k) > 1 else ''))
         out('  repository: %s (PUBLIC by data/repo_visibility.txt: %s)' % (k, PL.vis_bank().get(k, 'NOT IN THE BANK')))
         if len(cites) != 1:
             out('  version: NOT READ: the map cites %d tags of this kernel (%s)' % (len(cites), ', '.join('%s %s' % c for c in cites)))
@@ -417,23 +453,35 @@ def part_kernels(I, acct):
             rec = 'A NEW VERSION OF A RECORD THAT EXISTS: the record for all versions %s ; its newest public version, record %s, version %s, %s%s' % (
                 f0['concept'], f0['id'], f0['version'], f0['date'], ' ; the page gives the creators, not printed here' if f0['creators'] else '')
         row.update(record=rec, zenodo=zs)
-        out('  title, the README`s head line at the tag: %s' % PL.mask(title, I))
-        out('  version, the tag the papers cite: %s' % tag)
-        out('  the commit the tag names: %s' % tagcell)
-        out('  the record: %s' % rec)
+        o = b824_kernel(k, tag)
+        cbn = {ti: len(ds) for ti, ds in cby.items()}
+        hk = {kk: v for kk, v in K.items() if kk in HIT_KINDS}
+        hk_old = None if o is None else {kk: v for kk, v in (o.get('scan') or {}).items() if kk in HIT_KINDS and v}
+        out('  title, the README`s head line at the tag: %s%s' % (PL.mask(title, I), vs(o, 'title', title, lambda x: PL.mask(str(x), I))))
+        out('  version, the tag the papers cite: %s%s' % (tag, vs(o, 'tag', tag)))
+        out('  the commit the tag names: %s%s' % (tagcell, vs(o, 'remote_commit', at, lambda x: (x or '')[:8])))
+        out('  the record: %s%s' % (rec, (' -- beside b824: NOT COMPARED, not read at this act (b824: %s)' % o.get('record')[:120]) if o is not None and rec.startswith('NOT READ') and o.get('record')
+                                        else vs(o, 'record', rec)))
         if row.get('archive'):
             a = row['archive']
             out('  the file the record would hold: %s ; %d bytes ; sha256 %s ; md5 %s ; files %d ; %s ; made from a clean clone at the tag in the '
-                'scratch folder, removed when this row was written' % (a['name'], a['size'], a['sha256'], a['md5'], a['files'],
-                                                                     'THE SAME AT TWO MAKINGS' if a['same'] else 'NOT THE SAME AT TWO MAKINGS'))
-        out('  licence, the tree`s licence file at the tag: %s' % PL.mask(lic, I))
-        out('  toolchain, the line the tree holds: %s' % tc)
-        out('  the papers inside the gate that cite it, with the declarations each cites (the gated map): %s' % (
-            ' ; '.join('%s (%d)' % (ti, len(ds)) for ti, ds in sorted(cby.items())) or 'NONE'))
-        hk = {kk: v for kk, v in K.items() if kk in HIT_KINDS}
-        out('  the scan of (6)(c) over the tree at the tag: files %d ; %s ; the byline lines apart %d ; bare drive paths apart %d' % (
+                'scratch folder, removed when this row was written%s' % (a['name'], a['size'], a['sha256'], a['md5'], a['files'],
+                                                                     'THE SAME AT TWO MAKINGS' if a['same'] else 'NOT THE SAME AT TWO MAKINGS',
+                                                                     ' -- beside b824: NO BLOCK AT b824' if o is None else
+                                                                     (' -- beside b824: SAME' if (o.get('archive') or {}).get('sha256') == a['sha256'] else
+                                                                      ' -- beside b824: CHANGED (b824: %s, sha256 %s)' % ((o.get('archive') or {}).get('name'),
+                                                                                                                         ((o.get('archive') or {}).get('sha256') or '')[:16]))))
+        out('  licence, the tree`s licence file at the tag: %s%s' % (PL.mask(lic, I), vs(o, 'licence', lic, lambda x: PL.mask(str(x), I))))
+        out('  toolchain, the line the tree holds: %s%s' % (tc, vs(o, 'toolchain', tc)))
+        out('  the papers inside the gate that cite it, with the declarations each cites (the gated map): %s%s' % (
+            ' ; '.join('%s (%d)' % (ti, len(ds)) for ti, ds in sorted(cby.items())) or 'NONE',
+            vs(o, 'cited_by', cbn, lambda x: ' ; '.join('%s (%d)' % (ti, m) for ti, m in sorted((x or {}).items())) or 'NONE')))
+        out('  the scan of (6)(c) over the tree at the tag: files %d ; %s ; the byline lines apart %d ; bare drive paths apart %d%s' % (
             nf, ' ; '.join('%s %d (%s)' % (kk.replace('_', ' ').upper(), len(v), ', '.join(v[:6])) for kk, v in sorted(hk.items())) or 'NO HIT',
-            len(K.get('byline', [])), len(K.get('drive_path', []))))
+            len(K.get('byline', [])), len(K.get('drive_path', [])),
+            ' -- beside b824: NO BLOCK AT b824' if o is None else (' -- beside b824: SAME' if hk_old == {kk: v for kk, v in hk.items() if v} else
+                                                                ' -- beside b824: CHANGED (b824: %s)' % (' ; '.join('%s %d' % (kk.replace('_', ' ').upper(), len(v)) for kk, v in sorted(hk_old.items())) or 'NO HIT'))))
+        row['beside_b824'] = 'NO BLOCK' if o is None else o.get('tag')
         out('  description: %s (Q2: the README`s opening paragraph, word for word, by the recommendation)' % AUTH)
         out('  creators and their identifiers: %s (Q1)' % AUTH)
         out('  keywords, community and the words of the form: %s (Q6)' % AUTH)
@@ -447,9 +495,11 @@ def part_kernels(I, acct):
     ntag = sum(1 for r in rows if r.get('remote_commit') and r['remote_commit'].startswith(r.get('map_commit') or 'x'))
     nhit = sum(1 for r in rows if any(kk in HIT_KINDS and v for kk, v in (r.get('scan') or {}).items()))
     nnew = sum(1 for r in rows if (r.get('record') or '').startswith('A NEW RECORD'))
-    out('### ### **(4)(a) THE KERNELS: BLOCKS %d ; TAGS AT THE REMOTE NAMING THE MAP`S COMMIT %d ; ARCHIVES THE SAME AT TWO MAKINGS %d ; A NEW RECORD %d, '
-        'A NEW VERSION %d ; TREES WITH A HIT %d ; CELLS NOT READ %d ; CELLS THE AUTHOR`S %d.**' % (
-            len(rows), ntag, nsame, nnew, len(rows) - nnew, nhit, nr_all, na_all))
+    nver = sum(1 for r in rows if (r.get('record') or '').startswith('A NEW VERSION'))
+    nrec = sum(1 for r in rows if (r.get('record') or '').startswith('NOT READ'))
+    out('### ### **(4)(a) THE KERNELS: %d AT %d TAGS, BLOCKS %d ; TAGS AT THE REMOTE NAMING THE MAP`S COMMIT %d ; ARCHIVES THE SAME AT TWO MAKINGS %d ; A NEW RECORD %d, '
+        'A NEW VERSION %d, THE RECORD NOT READ BY (R458)(15) %d ; TREES WITH A HIT %d ; CELLS NOT READ %d ; CELLS THE AUTHOR`S %d.**' % (
+            len(order), len(rows), len(rows), ntag, nsame, nnew, nver, nrec, nhit, nr_all, na_all))
     return rows
 
 
