@@ -100,7 +100,8 @@ def own(case):
     # ### b850 step zero: no entry is written at this act ((R460)(5)(e)); the needle reads the papers and the names standing twice, read again
     # ### against the bank's own foot when it lands at component 2 (b842's defect (k))
     gl = one('b850_glossary.txt', r'\(5\)\(e\): PAPERS (\d+) ; EDITIONS \d+ ; STANDING \d+ ; TWICE (\d+)', 'the comparison of (5)(e)')
-    sr = one('b850_search.txt', r'; LINES (\d+) ; ITEMS (\d+) ; NO ITEM (\d+) ; BESIDE (\d+) ; UNREAD 0', 'the search of (7)')
+    # ### b850 component 6: the needle set to the search bank's own foot (data/b850_search.txt :68), the step-zero needle b849's form
+    sr = one('b850_search.txt', r'\(7\): PAPERS \d+ ; LINES PRINTED (\d+) ; ITEMS (\d+) ; PLACES BESIDE THE ITEMS (\d+) ; UNREAD 0', 'the search of (7)')
     rg = one('b850_registry.txt', r'REGISTRY BLOCKS (\d+), EACH NAMING ITS EDITION THE COPY OF RECORD', 'the registry blocks')
     eo = one('b850_errata.txt', r'DATED LINES (\d+) ; ENTRIES FILED 0 ; ERRATA\.md :(\d+) TO :(\d+) ; READ BACK EQUAL', 'this act`s dated lines')
     # ### b850, (R460)(9) and (16): [L1] after the banks of (16); each needle is the foot the records tool of b824 writes, carried, and the
@@ -126,7 +127,9 @@ def own(case):
             a = re.findall(r'^## THE ITEMS AFTER THE AMENDMENT: (\d+) \(the read banked printed (\d+)\)', io.open(ap, encoding='utf-8').read(), re.M)
             case(len(a) == 1 and m and int(a[0][1]) == int(m[0]), 'the amendment of %s: its line THE ITEMS AFTER THE AMENDMENT once, the read`s count beside it (%s)' % (k, a))
             IT[k] = int(a[0][0]) if a else None
-    case(len(IT) == NPAPERS, 'the gate reads: %d of %d banked' % (len(IT), NPAPERS))
+    CARRIED = ('THIRD',)   # ### b850 component 6: not begun at the gate by the hour of the last gate, carried by (R460)(3)(c), no gate read
+    NREAD = NPAPERS - len(CARRIED)
+    case(len(IT) == NREAD and not set(IT) & set(CARRIED), 'the gate reads: %d of %d banked, %s carried by (3)(c) with none' % (len(IT), NPAPERS, ', '.join(CARRIED)))
     SF = rd('b850_safe.txt') or ''
     ent = re.findall(r'### ### \*\*(\w+) ENTERED IN PLACE OF ITS EARLIER EDITION, THE MAPS REBUILT WHOLE, THE REMOTE`S MAIN READ BACK EQUAL, 20 PAPERS INSIDE, THE REPOSITORY PRIVATE\.\*\*', SF)
     mains = re.findall(r'THE READ-BACK: the remote`s main ([0-9a-f]{8}), equal to the commit True', SF)
@@ -135,7 +138,7 @@ def own(case):
     t0 = re.findall(r'^### CALL tool-use id \S+ \(session \S+ transcript line \d+, (\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)\.\d+Z\)', AN, re.M)
     t1 = re.findall(r'^RESULT \(transcript line \d+, (\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)\.\d+Z\)', AN, re.M)
     case(len(t0) == len(t1) and len(t0) <= 1, 'the answers bank: the question of (6)(e) put %d time(s), answered %d' % (len(t0), len(t1)))
-    if None in (keys, eds, rp, bc, sc, se, snr, gl, sr, rg, eo, rk, rpp, rl, ck, ri) or None in IT.values() or len(IT) != NPAPERS or not mains:
+    if None in (keys, eds, rp, bc, sc, se, snr, gl, sr, rg, eo, rk, rpp, rl, ck, ri) or None in IT.values() or len(IT) != NREAD or not mains:
         return []
     ts = lambda s: calendar.timegm(time.strptime(s, '%Y-%m-%dT%H:%M:%S'))
     wait = ts(t1[0]) - ts(t0[0]) if t0 and t1 else 0
@@ -149,7 +152,7 @@ def own(case):
          "its check mode refused %s row(s) of the five editions (relay `data/b850_builder_check.txt`); the "
          "reader's scan printed %s hits in table D and %s strings of table E (relay `data/b850_reader_scan.txt`); of the %s readings of (5)(d), "
          "%s SAME, %s DIFFERS, %s NOT APPLICABLE and %s NOT READ WITH ITS CAUSE (relay `data/b850_sentences.txt`); the Glossaries of the %s papers read for a name standing twice found %s (relay `data/b850_glossary.txt`); the search of the twenty as they would stand inside printed %s lines and %s items "
-         "(relay `data/b850_search.txt`); the gates printed %d item(s) in %d paper(s)%s; %d entered, %d carried%s; the gated repository at %s, "
+         "(relay `data/b850_search.txt`); the gates printed %d item(s) in %d paper(s)%s; %d entered, %d carried (The Third Identity Element, not begun at the gate by the hour of the last gate, `(R460)`(3)(c))%s; the gated repository at %s, "
          "twenty papers, private, the two maps rebuilt (relay `data/b850_safe.txt`); %s registry blocks (relay `data/b850_registry.txt`) and %s "
          "dated lines of ERRATA at :%s to :%s (relay `data/b850_errata.txt`); the records of the deposit prepared again as banks and none opened: "
          "%s kernel blocks, %s tags at their remotes naming the map's commit and %s archives the same at two makings, %s paper blocks, %s the same as "
