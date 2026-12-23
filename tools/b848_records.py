@@ -925,18 +925,20 @@ def part_relations(I, acct):
     out('')
     out('### Each relation by the records` titles or names, the source line that joins them and the kind the seat proposes in Zenodo`s own word. No')
     out('### identifier is written: none exists until a record opens, and by (P12) the identifiers stand in the records` metadata and in no paper.')
-    out('### Zenodo`s documentation read at the act by GET alone, no identity in a header; each reading cited by its address and the words found there.')
+    out('### No page of Zenodo`s documentation is read at this act ((R458)(15)): each page is cited by its address and the words b824 read there, with the cause it is not read.')
     out('')
-    out('## THE DOCUMENTATION READ')
+    out('## THE DOCUMENTATION, NOT READ BY (R458)(15)')
     for k, d in Rd.items():
-        out('  %-9s %s : HTTP %s ; %s' % (k, d['url'], d['status'], ('the words "%s" FOUND: %s' % (d['needle'], d['word'])) if d['found'] else
-                                           'NOT READ: the words "%s" not found on the page as read' % d['needle']))
+        out('  %-9s %s : %s' % (k, d['url'], ('the words "%s" FOUND: %s' % (d['needle'], d['word'])) if d['found'] else
+                                 ('%s ; the words b824 read there: "%s"' % (ZEN_NOT_READ, d['needle'])) if d['status'] == -15 else
+                                 'HTTP %s ; NOT READ: the words "%s" not found on the page as read' % (d['status'], d['needle'])))
     if Rd['kinds']['found']:
         out('  the kinds proposed below, each found as a word of that vocabulary on the page: %s ; the deposit form`s own labels for them: NOT READ (the '
             'help pages read list none)' % (', '.join(sorted(kinds)) or 'NONE'))
 
     def kw(w):
-        return w if w in kinds else 'NOT READ (%s not found in the vocabulary as read)' % w
+        return w if w in kinds else ('NOT READ (%s: the vocabulary not read by (R458)(15))' % w if Rd['kinds']['status'] == -15 else
+                                     'NOT READ (%s not found in the vocabulary as read)' % w)
     out('')
     out('## (5)(a) THE RELATIONS')
     rel = []
