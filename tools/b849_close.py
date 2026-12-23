@@ -425,7 +425,7 @@ def closing(mode):
     mr = re.search(r'TABLE D HITS (\d+)', rs)
     rs_hits = int(mr.group(1)) if mr else None
     cells = foot_with('b849_sentences.txt', 'READINGS') if os.path.isfile(os.path.join(D, 'b849_sentences.txt')) else 'NOT WRITTEN: data/b849_sentences.txt'
-    m_c = re.search(r'READINGS (\d+)[^;]* ; SAME (\d+) ; DIFFERS (\d+) ; NOT APPLICABLE (\d+)', cells)   # ### b849 step zero: the form the seat`s scratch for (5)(d) writes, its parts (i) and (ii), as tools/b849_ledgerlines.py reads it (scratch setledger848.py)
+    m_c = re.search(r'READINGS (\d+)[^;]* ; THE KEYS THAT REMOVE \d+, DIFFERS \d+ ; SAME (\d+) ; DIFFERS (\d+) \(at \(i\).*?\) ; NOT APPLICABLE (\d+)', cells)   # ### b849 component 2: set from the bank's foot when it landed (relay 469e3d9a), the step-zero needle reading it 0 times (scratch needles849.py) ; b849 step zero: the form the seat`s scratch for (5)(d) writes, its parts (i) and (ii), as tools/b849_ledgerlines.py reads it (scratch setledger848.py)
     c_read, c_same, c_diff, c_vac = (int(m_c.group(1)), int(m_c.group(2)), int(m_c.group(3)), int(m_c.group(4))) if m_c else (None, None, None, None)
     search_foot = foot0('b849_search.txt')
     gloss = foot0('b849_glossary.txt')   # ### b849: the comparison of (5)(e), its needle read against the bank when written at component 2

@@ -92,7 +92,7 @@ def own(case):
     # ### b849: the three needles below are b848's as its banks were written (its reader's scan run again by its defect (f), its (5)(e) naming entries
     # ### Relay); each is read again against this act's bank when written, at component 2 and 4, and set there by the Edit tool, committed before its run
     sc = one('b849_reader_scan.txt', r'TABLE D HITS (\d+) ; TABLE E STRINGS (\d+) ;', 'the reader`s scan')   # ### b849: one run of the scan, its bank b849_reader_scan.txt (:91), no second run
-    se = one('b849_sentences.txt', r'READINGS (\d+)[^;]* ; SAME (\d+) ; DIFFERS (\d+) ; NOT APPLICABLE (\d+)', 'the check of (5)(d)')   # ### b849 step zero: b847's five parts; the needle read against the bank's own foot when it lands at component 2
+    se = one('b849_sentences.txt', r'READINGS (\d+)[^;]* ; THE KEYS THAT REMOVE \d+, DIFFERS \d+ ; SAME (\d+) ; DIFFERS (\d+) \(at \(i\).*?\) ; NOT APPLICABLE (\d+)', 'the check of (5)(d)')   # ### b849 component 2: set from the bank's own foot when it landed (relay 469e3d9a), the step-zero needle reading it 0 times (scratch needles849.py, yield 1)
     # ### b849 step zero: no entry is written at this act ((R459)(5)(e)); the needle reads the papers and the names standing twice, read again
     # ### against the bank's own foot when it lands at component 2 (b842's defect (k))
     gl = one('b849_glossary.txt', r'\(5\)\(e\): PAPERS (\d+) ; EDITIONS \d+ ; STANDING \d+ ; TWICE (\d+)', 'the comparison of (5)(e)')
