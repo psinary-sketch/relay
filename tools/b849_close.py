@@ -128,8 +128,11 @@ DEFAULTS = (
 STOPS = 'NOT USED: no stop'   # ### set at the close where a stop is met
 DOUBTS = 'NOT USED'           # ### set at the close where a doubt is entered as an event
 CHAIN_READS = ('the boundaries of the act, each with the call that followed it, read from the session file`s assistant rows by scratch cmds848.py '
-               '(the replayed request rows set aside): :220664 a Write of a scratch the next call, the chain read not made, by a defect of this act`s bank ; '
-               ':221396 the chain read the first call and the restatement next ; the boundaries after it set here at each part`s close by the Edit tool, committed before its run')   # ### b849: set at each part`s close ((2)(gi))
+               '(the replayed request rows set aside, and read again row by row by scratch rows849.py): :220664 the chain read the first call (:220716) and the restatement next (:220733), '
+               'the line set at step zero naming a Write there having read a replayed request row (:220687), set right here by the Edit tool ; '
+               ':221396 the chain read the first call (:221458) and the restatement next (:221475) ; '
+               ':222150 the write of a scratch of step zero the first call (:222180), then the intake, the chain read not made until after them, defect (a) of this act`s bank ; '
+               'the boundaries after it set here at each part`s close by the Edit tool, committed before its run')   # ### b849: set at each part`s close ((2)(gi))
 NOGATE = ()   # ### b849, (R459)(5)(a), (b): a paper whose row the builder's check refuses or the re-pin reader reads otherwise goes to no gate; set where one does
 
 def done_captures(name):
