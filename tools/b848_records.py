@@ -69,7 +69,7 @@ RALL = os.path.join(D, 'b848_records.json')
 FLIST = os.path.join(D, 'b848_monograph_files_list.txt')
 RELB, RELJ = os.path.join(D, 'b848_relations.txt'), os.path.join(D, 'b848_relations.json')
 CHB, CHJ = os.path.join(D, 'b848_checks.txt'), os.path.join(D, 'b848_checks.json')
-TEXTS = os.path.join(D, 'b848_texts.txt')
+TEXTS = os.path.join(D, 'b824_texts.txt')   # ### b848 (00:22Z), (R458)(16)(a): block [P] of (R434) stands as banked at data/b824_texts.txt (:6, :7), not in this act's texts
 B823 = os.path.join(D, 'b847_closing.txt')
 WORK = os.path.join(WL.SP, 'b848_records_work')
 ENV = dict(os.environ, GIT_TERMINAL_PROMPT='0', GCM_INTERACTIVE='never')
@@ -798,7 +798,7 @@ def part_monograph(I, acct):
     PR = json.load(io.open(RJ % 'papers', encoding='utf-8'))['rows']
     t = io.open(TEXTS, encoding='utf-8').read()
     m8 = re.search(r'\(P8\) The title of the monograph\'s record: "(.+?)" \(', t)
-    title = m8.group(1) if m8 else 'NOT READ: (P8) not found in data/b848_texts.txt'
+    title = m8.group(1) if m8 else 'NOT READ: (P8) not found in data/b824_texts.txt'
     ppat, ptxt = pp_at()
     rc, eb = gitb(PP, 'show', '%s:ERRATA.md' % ppat)
     mono = [r for r in PR if r.get('monograph')]
