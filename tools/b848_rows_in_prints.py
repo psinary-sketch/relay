@@ -38,6 +38,8 @@ import b848_worklist as _WL   # noqa: E402
 PP = _WL.PP   # the papers' place from the worklist, and the run folder from the comparison tool: no folder typed here
 ISDEF = re.compile(r'^\s*(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|partial|unsafe)\s+)*(def|abbrev|structure|class|inductive|instance|opaque)\b')
 PLINE = re.compile(r"^\s+(\S+): axioms (none|\[[^\]]*\]), (SIDE-[a-z0-9-]+) at ([0-9a-f]{7,40})")
+# the second form (b818): a print over the tag's sources at another commit, the tag and its commit named in the line
+PLINE2 = re.compile(r"^\s+(\S+): axioms (none|\[[^\]]*\]), (SIDE-[a-z0-9-]+) PRINTED OVER THE TAG`S SOURCES at ([0-9a-f]{7,40}) \((v[0-9][0-9.]*) ([0-9a-f]{7,40})\)")
 LINES = []
 
 
@@ -63,7 +65,7 @@ def ef_print():
 
 def banked_prints():
     """(kernel, commit8) -> name -> (axioms list, bank, line); the later bank by its act number governs a name printed twice."""
-    rc, o = git(RELAY, 'grep', '-l', '-E', r"^ +[^ :]+: axioms (none|\[[^]]*\]), SIDE-[a-z0-9-]+ at [0-9a-f]{7,40}", '--', 'data')
+    rc, o = git(RELAY, 'grep', '-l', '-E', r"^ +[^ :]+: axioms (none|\[[^]]*\]), SIDE-[a-z0-9-]+ (at|PRINTED OVER THE TAG`S SOURCES at) [0-9a-f]{7,40}", '--', 'data')
     files = sorted(set(o.split()), key=lambda f: (int((re.search(r'b(\d+)_', f) or re.search(r'(\d+)', f)).group(1)), f))
     P = collections.defaultdict(dict)
     yields = []
@@ -71,11 +73,15 @@ def banked_prints():
         n = 0
         rc, t = git(RELAY, 'show', 'HEAD:' + f)
         for i, line in enumerate(t.split('\n'), 1):
-            m = PLINE.match(line)
+            m2 = PLINE2.match(line)
+            m = m2 or PLINE.match(line)
             if not m:
                 continue
             ax = [] if m.group(2) == 'none' else [x.strip() for x in m.group(2)[1:-1].split(',') if x.strip()]
-            P[(m.group(3), m.group(4)[:8])][m.group(1)] = (ax, f, i)
+            if m2:   # keyed at the tag's commit the line names, the line's own words kept beside it
+                P[(m2.group(3), m2.group(6)[:8])][m2.group(1)] = (ax, '%s, PRINTED OVER THE TAG`S SOURCES at %s' % (f, m2.group(4)[:8]), i)
+            else:
+                P[(m.group(3), m.group(4)[:8])][m.group(1)] = (ax, f, i)
             n += 1
         yields.append((f, n))
     return P, yields
@@ -232,7 +238,25 @@ def main():
             out('  %s | %s | %s | %s at %s | %s%s' % (lab, j['title'], j['name'], j['kernel'], j['tag'], j['reading'],
                                                     (' %s' % j['earlier_tag']) if j['earlier_tag'] else ''))
         if not hit:
-            out('  %s | NO ROW OF THAT LABEL IN THE RE-PIN READER`S BANK' % lab)
+            out('  %s | NO ROW OF THAT LABEL IN THE RE-PIN READER`S BANK: the row read at the gated papers, its Lean names from its cells' % lab)
+            rc, g = git(GATED, 'grep', '-n', '-E', r'^\| *%s *\|' % re.escape(lab), '--', '*.md')
+            for gl in g.split('\n'):
+                if not gl.strip():
+                    continue
+                gf, gn, row = gl.split(':', 2)
+                km = re.search(r'compiled in (SIDE-[a-z0-9-]+) at (v[0-9][0-9.]*)', row)
+                names = re.findall(r'`([A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_\']*)+)`', row)
+                if not km or not names:
+                    out('  %s | %s :%s | NO KERNEL AND TAG OR NO NAME READ IN THE ROW' % (lab, gf, gn))
+                    continue
+                k, tg = km.group(1), km.group(2)
+                c = T.get((k, tg))
+                for nm in names:
+                    rd, e, t2 = classify(nm, k, tg, c, False, '', P, earlier, lambda *a: False) if c else ('NOT FOUND IN A BANKED PRINT', None, None)
+                    out('  %s | %s :%s | %s | %s at %s | %s%s' % (lab, gf, gn, nm, k, tg, rd, (' ; axioms %s ; %s :%s' % (
+                        ('[%s]' % ', '.join(e[0]) if e[0] else 'none'), e[1], e[2])) if e else ''))
+                    J.append(dict(paper=gf, title=gf, label=lab, line=int(gn), name=nm, kernel=k, tag=tg, commit=c, reading=rd,
+                                  earlier_tag=t2, axioms=e[0] if e else None, source=None, from_the_row=True))
     out('')
     out('## THE NAMES NOT FOUND IN A BANKED PRINT (%d), for the navigator' % len(notfound))
     for n in notfound:
