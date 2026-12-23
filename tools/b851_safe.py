@@ -1,5 +1,9 @@
 # -*- coding: utf-8 -*-
-"""b851, (R461)(6)(d), set at its gates` close (13:05Z) by scratch setsafe850.py: WORDS the four of the five whose gate reads print
+"""b851, (R461)(6)(d), set at its gates` close (18:17Z) by scratch setsafe851.py: WORDS the three whose gate reads print no item
+(THIRD, APTS, EXCL), each on the ruling`s delivery, The Third Identity Element v4.16 in the place of v4.14 by (2)(gm); controls (6)
+and (22) set to this act`s edition of The Exclusion Argument, v1.16 (29970 bytes, b0661818151bdbed; relay data/b851_gate_EXCL.txt :4);
+the counts of (19), (20) and (21) set to three, the gate tool`s order. The paragraph below is b850`s, set at b850:
+b850, (R460)(6)(d), set at its gates` close (13:05Z) by scratch setsafe850.py: WORDS the four of the five whose gate reads print
 no item (APTS, INV, PATHS, EPS), each on the ruling`s delivery; THIRD, not begun at the gate by the hour of the last gate (12:58:00Z),
 carried by (3)(c), takes no word; controls (6) and (22) set to this act`s edition of Invariance Barriers, v2.25 (45425 bytes,
 ebe55d7bb9ccecab; relay data/b851_gate_INV.txt :4); the counts of (19), (20) and (21) set to five, the gate tool`s order. The
@@ -146,16 +150,14 @@ SHORTQ = {   # ### b844 defects (e): each paper's short name as the question of 
     'SEVEN': 'The Instructions', 'LEVEL': 'The Level Curves', 'PAIR': 'The Pair', 'RES': 'The Residue', 'US': 'The Unconditional Surround',
     'THIRD': 'The Third Identity Element', 'OPP': 'Weil Positivity', 'WSC': 'Which Structure'}
 WORDS = {
-    # ### b851, (R461)(6)(d): the four of the five, each gate read printing no item, on the ruling`s delivery: the needle the clause`s
-    # ### own sentence, standing once in the ferry; the carrier the seat`s own gate read, holding its line "## THE ITEMS: 0" once (relay
-    # ### data/b851_gate_read_<KEY>.txt). THIRD, carried by (3)(c), takes no word and does not enter.
+    # ### b851, (R461)(6)(d): the three, each gate read printing no item, on the ruling`s delivery: the needle the clause`s own
+    # ### sentence, standing once in the ferry; the carrier the seat`s own gate read, holding its line "## THE ITEMS: 0" once (relay
+    # ### data/b851_gate_read_<KEY>.txt). The Third Identity Element v4.16 enters in the place of v4.14 ((2)(gm)).
+    'THIRD': (FERRY, 'data/b851_gate_read_THIRD.txt', C6C, '(6)(d)',
+        '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
     'APTS': (FERRY, 'data/b851_gate_read_APTS.txt', C6C, '(6)(d)',
         '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
-    'INV': (FERRY, 'data/b851_gate_read_INV.txt', C6C, '(6)(d)',
-        '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
-    'PATHS': (FERRY, 'data/b851_gate_read_PATHS.txt', C6C, '(6)(d)',
-        '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
-    'EPS': (FERRY, 'data/b851_gate_read_EPS.txt', C6C, '(6)(d)',
+    'EXCL': (FERRY, 'data/b851_gate_read_EXCL.txt', C6C, '(6)(d)',
         '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
 }
 
@@ -689,11 +691,11 @@ def selftest(*a):
          and not word_ok('_P', text=PW['_P'][2].split('"="')[0] + '"="Stay out"', carrier_text='x', words=PW)
          and not word_ok('_P', text=PW['_P'][2] + NL + PW['_P'][2], carrier_text='x', words=PW) and not word_ok('NONE')
          and all(not word_ok(k, text=WORDS[k][2].split('"="')[0] + '"="Stay out"') for k in WORDS if '"="' in WORDS[k][2]))
-    path, n, s16 = gate_edition('INV')
-    ed = edition('INV')[1]
-    case('(6) INV`s edition read from its gate bank`s line 4, at the papers` HEAD, equal to its working file, its size and digest the gate`s '
-         'and the editions bank`s (45425 bytes, ebe55d7bb9ccecab; b851: relay data/b851_gate_INV.txt :4, v2.25)', lambda: path == EDITIONS['INV'] and len(ed) == n == 45425
-         and sha(ed).startswith(s16) and s16 == 'ebe55d7bb9ccecab')
+    path, n, s16 = gate_edition('EXCL')
+    ed = edition('EXCL')[1]
+    case('(6) EXCL`s edition read from its gate bank`s line 4, at the papers` HEAD, equal to its working file, its size and digest the gate`s '
+         'and the editions bank`s (29970 bytes, b0661818151bdbed; b851: relay data/b851_gate_EXCL.txt :4, v1.16)', lambda: path == EDITIONS['EXCL'] and len(ed) == n == 29970
+         and sha(ed).startswith(s16) and s16 == 'b0661818151bdbed')
     case('(7) PLANTED: the edition with one byte changed refused, by its digest', lambda: not check_edition(ed[:-1] + b'X', ed[:-1] + b'X', n, s16))
     case('(8) PLANTED: a working file unlike its blob refused', lambda: not check_edition(ed, ed + b'\n', n, s16))
     case('(9) the identifier scan reads a planted needle and the edition clean', lambda: not BG.ids_hit(ed.decode('utf-8'))
@@ -750,13 +752,13 @@ def selftest(*a):
          and restore_set_ok(['?? N.md', ' D E.md', ' M ' + M0], 'N.md', 'E.md') and restore_set_ok(['?? N.md', ' D E.md'], 'N.md', 'E.md')
          and not restore_set_ok(['A  N.md', ' D E.md', ' M ' + M0], 'N.md', 'E.md') and not restore_set_ok(['?? N.md', ' D E.md', ' M Z.md'], 'N.md', 'E.md')
          and not restore_set_ok(['?? N.md', ' M ' + M0], 'N.md', 'E.md'))
-    case('(19) the five keys are the gate tool`s, in its order, with its titles, papers and earlier editions; no new entry, each key`s '
+    case('(19) the three keys are the gate tool`s, in its order, with its titles, papers and earlier editions; no new entry, each key`s '
          'earlier edition a paper`s name and no two the same',
-         lambda: ORDER == GT.ORDER and len(ORDER) == 5 and TITLES == GT.TITLES
+         lambda: ORDER == GT.ORDER and len(ORDER) == 3 and TITLES == GT.TITLES
          and EDITIONS == GT.EDITIONS and EARLIER == GT.EARLIER and set(EARLIER) == set(ORDER) and COMPANIONS == ()
-         and all(EARLIER[k].endswith('.md') and EARLIER[k] not in NOT_PAPERS for k in EARLIER) and len(set(EARLIER.values())) == 5)
+         and all(EARLIER[k].endswith('.md') and EARLIER[k] not in NOT_PAPERS for k in EARLIER) and len(set(EARLIER.values())) == 3)
     case('(20) (S)(4) PLANTED, the addition b782 made, kept as a control: the changed set the new file and the maps moved, no removal; a set with '
-         'a removal refused; one paper more than the parent`s; each of the five editions read with its earlier edition, none with none',
+         'a removal refused; one paper more than the parent`s; each of the three editions read with its earlier edition, none with none',
          lambda: changed_want('N.md', None) == sorted(['N.md'] + list(MAPS)) and changed_ok(['N.md', M0, M1], 'N.md', None)
          and not changed_ok(['N.md', 'E.md', M0], 'N.md', None) and papers_want(['GATE.md', 'P.md', 'Q.md'] + list(MAPS), None) == 3
          and all(earlier_state(k)[0] == EARLIER.get(k) for k in ORDER) and [k for k in ORDER if earlier_state(k)[0] is None] == [])
@@ -769,12 +771,12 @@ def selftest(*a):
         M = list(SL)
         M[n - 1] = M[n - 1] + ' ' + s
         return NL.join(M)
-    case('(21) each of the five papers at the papers` HEAD read, none empty; the screen passing each, none carrying an identifier kind; no '
+    case('(21) each of the three papers at the papers` HEAD read, none empty; the screen passing each, none carrying an identifier kind; no '
          'placing at this act (placed now: %s)' % (', '.join(sorted(PLACED)) or 'none'),
          lambda: all(b for b in blobs6) and all(ids_screen(k, b.decode('utf-8')) == [] for k, b in zip(ORDER, blobs6))
          and all(BG.ids_hit(b.decode('utf-8')) == [] for k, b in zip(ORDER, blobs6)) and PLACED == {})
-    case('(22) PLANTED: each identifier the keys tool reads, set at INV`s :64 and at its last line, refused',
-         lambda: all(ids_screen('INV', plant(64, x)) != [] and ids_screen('INV', plant(len(SL), x)) != [] for x in I if x))
+    case('(22) PLANTED: each identifier the keys tool reads, set at EXCL`s :64 and at its last line, refused',
+         lambda: all(ids_screen('EXCL', plant(64, x)) != [] and ids_screen('EXCL', plant(len(SL), x)) != [] for x in I if x))
 
     def short_named(k, qt):   # ### b844 defects (e) (b851 step zero: set back from the carry's shift), scratch mk_safe842_short.py: the question of (6)(e) named thirteen papers by a short name
         # ### and the edition's version at a line's opening; carried where that line stands once, its version the edition's own file name's
