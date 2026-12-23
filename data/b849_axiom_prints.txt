@@ -1,0 +1,79 @@
+b849 -- (R459)(18): FOUR NAMES PRINTED, WHICH THE TABLE OF b848 READ AS NOT FOUND IN A BANKED PRINT (data/b848_rows_in_prints.txt :385 to
+:387 and :918) -- written 2026-12-23T08:33:44Z by scratch axbank849.py from the outputs of scratch lean849.py
+
+### THE ROUTE, inside the bounds of (18)(b): each tree read is the tag`s own (HEAD the tag`s commit, nothing changed in it before or after);
+### the build of each read current with nothing built (`lake build <module> --no-build`: "All targets up-to-date", 3897 jobs at v0.63 and
+### 796 at v1.12); lean then called once a kernel, the tag`s own toolchain, LEAN_PATH the tree`s build. No commit to a kernel, no tag cut or
+### moved, no branch made at a kernel`s remote, no file of a kernel edited, no run dispatched. b832`s route (a dispatched run from source,
+### tools/b832_axprints.py) and b793`s (a dispatched print run, tools/b793_prints.py) were read from their tools at this part; THE ROUTE
+### TAKEN IS NEITHER: a local call of the tag`s toolchain over the tree`s own build, current at the tag, taken for the hour of (3)(c). It is
+### named to the navigator by one line of the closing. b832`s run on disk, at the same commit, holds the three names in its closure file
+### and not in its axioms file; the closure is read beside, not in the place of, the print.
+
+## SIDE-explicit-formula at v0.63 (4a5ce557), toolchain v4.34.0-rc1: the tag`s own check file AxiomCheckFamilyPremises.lean (:19, :21, :27), run by the tag`s toolchain lean over the tree`s own build
+    SIDEExplicitFormula.Schema.Family.eulerFactorPremise_of_primitive: axioms [propext, Classical.choice, Quot.sound], SIDE-explicit-formula at 4a5ce557, run local-ef-v0.63; read at SIDEExplicitFormula/Schema/FamilyPremises.lean :137
+      as printed: 'SIDEExplicitFormula.Schema.Family.eulerFactorPremise_of_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+      (18)(d): ON THE STANDARD THREE OR FEWER -- banked; the table of (16)(d) reads it FOUND AT ITS TAG
+    SIDEExplicitFormula.Schema.Family.eulerFactorPremise_three: axioms [propext, Classical.choice, Quot.sound], SIDE-explicit-formula at 4a5ce557, run local-ef-v0.63; read at SIDEExplicitFormula/Schema/FamilyPremises.lean :174
+      as printed: 'SIDEExplicitFormula.Schema.Family.eulerFactorPremise_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+      (18)(d): ON THE STANDARD THREE OR FEWER -- banked; the table of (16)(d) reads it FOUND AT ITS TAG
+    SIDEExplicitFormula.Schema.Family.not_eulerFactorPremise_six: axioms [propext, Classical.choice, Quot.sound], SIDE-explicit-formula at 4a5ce557, run local-ef-v0.63; read at SIDEExplicitFormula/Schema/FamilyPremises.lean :206
+      as printed: 'SIDEExplicitFormula.Schema.Family.not_eulerFactorPremise_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+      (18)(d): ON THE STANDARD THREE OR FEWER -- banked; the table of (16)(d) reads it FOUND AT ITS TAG
+
+#### the output whole (2445 bytes, sha256 b9a156b4517ebf01):
+    'SIDEExplicitFormula.Schema.Family.parity_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SIDEExplicitFormula.Schema.Family.one_apply_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SIDEExplicitFormula.Schema.Family.archTerm_chi_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SIDEExplicitFormula.Schema.Family.log_nat_gt_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SIDEExplicitFormula.Schema.Family.poleTerm_box_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SIDEExplicitFormula.Schema.Family.not_trivialSummandPremise' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SIDEExplicitFormula.Schema.Family.primitiveCharacter_apply_nat' depends on axioms: [propext,
+     Classical.choice,
+     Quot.sound]
+    'SIDEExplicitFormula.Schema.Family.eulerFactorPremise_of_primitive' depends on axioms: [propext,
+     Classical.choice,
+     Quot.sound]
+    'SIDEExplicitFormula.Schema.Family.primitive_of_ne_one_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SIDEExplicitFormula.Schema.Family.eulerFactorPremise_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SIDEExplicitFormula.Schema.Family.pointLog2' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SIDEExplicitFormula.Schema.Family.paperFT_pointLog2' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SIDEExplicitFormula.Schema.Family.archTerm_chi_pointLog2' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SIDEExplicitFormula.Schema.Family.log_nat_eq_log_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SIDEExplicitFormula.Schema.Family.neg_log_nat_ne_log_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SIDEExplicitFormula.Schema.Family.not_eulerFactorPremise_six' depends on axioms: [propext,
+     Classical.choice,
+     Quot.sound]
+    SIDEExplicitFormula.Schema.Family.not_trivialSummandPremise : ¬SIDEExplicitFormula.Schema.Family.TrivialSummandPremise
+    SIDEExplicitFormula.Schema.Family.eulerFactorPremise_of_primitive : ∀ (q : ℕ) [inst : NeZero q],
+      (∀ (χ : DirichletCharacter ℂ q), χ ≠ 1 → χ.IsPrimitive) → SIDEExplicitFormula.Schema.Family.EulerFactorPremise q
+    SIDEExplicitFormula.Schema.Family.eulerFactorPremise_three : SIDEExplicitFormula.Schema.Family.EulerFactorPremise 3
+    SIDEExplicitFormula.Schema.Family.not_eulerFactorPremise_six : ¬SIDEExplicitFormula.Schema.Family.EulerFactorPremise 6
+
+## SIDE-kernel at v1.12 (a635255e), toolchain v4.29.0-rc8: a print of the one name (a one-line file outside the tree: import Kernel.DerivativeEngine, #print axioms of the name), run by the tag`s toolchain lean over the tree`s own build
+    SIDEDerivative.exactly_c1_derives: axioms none, SIDE-kernel at a635255e, run local-sk-v1.12; read at Kernel/DerivativeEngine.lean :61
+      as printed: 'SIDEDerivative.exactly_c1_derives' does not depend on any axioms
+      (18)(d): ON THE STANDARD THREE OR FEWER -- banked; the table of (16)(d) reads it FOUND AT ITS TAG
+
+#### the output whole (66 bytes, sha256 9a834be3a148ccf1):
+    'SIDEDerivative.exactly_c1_derives' does not depend on any axioms
+
+#### THE CONTROLS
+  SIDE-explicit-formula: the tree at the tag`s own commit 4a5ce557, no change in it -- AS WANTED
+  SIDE-explicit-formula: the lean exit 0, error lines 0 -- AS WANTED
+  SIDE-explicit-formula: each of the 3 names printed -- AS WANTED
+  eulerFactorPremise_of_primitive: its declaration found once in SIDEExplicitFormula/Schema/FamilyPremises.lean at the tag (:137) -- AS WANTED
+  eulerFactorPremise_of_primitive: on propext, Classical.choice and Quot.sound or fewer -- AS WANTED
+  eulerFactorPremise_three: its declaration found once in SIDEExplicitFormula/Schema/FamilyPremises.lean at the tag (:174) -- AS WANTED
+  eulerFactorPremise_three: on propext, Classical.choice and Quot.sound or fewer -- AS WANTED
+  not_eulerFactorPremise_six: its declaration found once in SIDEExplicitFormula/Schema/FamilyPremises.lean at the tag (:206) -- AS WANTED
+  not_eulerFactorPremise_six: on propext, Classical.choice and Quot.sound or fewer -- AS WANTED
+  SIDE-kernel: the tree at the tag`s own commit a635255e, no change in it -- AS WANTED
+  SIDE-kernel: the lean exit 0, error lines 0 -- AS WANTED
+  SIDE-kernel: each of the 1 names printed -- AS WANTED
+  exactly_c1_derives: its declaration found once in Kernel/DerivativeEngine.lean at the tag (:61) -- AS WANTED
+  exactly_c1_derives: on propext, Classical.choice and Quot.sound or fewer -- AS WANTED
+  the table`s own matcher (PLINE of tools/b849_rows_in_prints.py) reads the four lines and no other -- AS WANTED
+  no figure of five places and no host folder in the bank -- AS WANTED
+
+### ### **THE FOUR PRINTS: 4 OF 4 ON THE STANDARD THREE OR FEWER ; ERROR LINES 0 ; CONTROLS 16 OF 16 AS WANTED.**
