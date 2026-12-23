@@ -130,7 +130,11 @@ CHAIN_READS = ('the boundaries of the act, each with the call that followed it, 
                '(the replayed request rows set aside): :229740 the chain read the first call (:229770) with the git half of the restatement, the writes of the seat`s notes the second (:229784) and the reads of the delivery and of b849`s step rows after, no restatement stated, defect (a) of this act`s bank ; '
                ':230513 a search of b849`s sentences bank the first call (:230570), the chain read the second (:230585) and the restatement next, defect (b) of this act`s bank ; '
                ':231262 the chain read the first call (:231318) and the restatement the second (:231336) ; '
-               'the boundaries after it set here at each part`s close by the Edit tool, committed before its run')   # ### b850: set at each part`s close ((2)(gl))
+               ':232444 (12:15:50Z) the chain read the first call and the restatement the second ; '
+               ':233619 (12:58:43Z) an Edit of the Control`s gate read and its re-stage the first calls, the chain read the third and the restatement the fourth, defect (c) of this act`s bank ; '
+               ':235279 (14:40:02Z) the chain read the first call and the restatement the second ; '
+               'set by the Edit tool at the close, committed before its run')   # ### b850: set at each part`s close ((2)(gl))
+CARRIED3C = ('THIRD',)   # ### b850 component 6: not begun at the gate by 12:58:00Z, carried by (3)(c); its predecessor stands inside
 NOGATE = ()   # ### b850, (R460)(5)(a), (b): a paper whose row the builder's check refuses or the re-pin reader reads otherwise goes to no gate; set where one does
 
 def done_captures(name):
@@ -291,13 +295,13 @@ def inside(gated):
     out, used = [], set()
     for k in ORDER:
         hit = [x for x in tree if x.split('/')[-1] == BASE[k]]
-        if not hit and k in NOGATE:
-            # ### b850: a paper of (5)(b) was not entered; its predecessor stands inside, printed in its place and named so
+        if not hit and (k in NOGATE or k in CARRIED3C):
+            # ### b850: a paper of (5)(b), or one carried by (3)(c), was not entered; its predecessor stands inside, printed in its place and named so
             prev = [x for x in tree if x.split('/')[-1] == EARLIER[k]]
             if len(prev) == 1:
                 b = subprocess.run(['git', '-C', K.GATED_DIR, 'show', '%s:%s' % (ref, prev[0])], capture_output=True).stdout
                 used.add(prev[0])
-                out.append((TITLES[k] + ' (its predecessor, this act`s edition not entered by (5)(b))', prev[0], len(b), hashlib.sha256(b).hexdigest()))
+                out.append((TITLES[k] + ' (its predecessor, this act`s edition not entered by %s)' % ('(5)(b)' if k in NOGATE else '(3)(c)'), prev[0], len(b), hashlib.sha256(b).hexdigest()))
                 continue
         if len(hit) != 1:
             out.append((TITLES[k], BASE[k], None, None))
@@ -524,6 +528,9 @@ def closing(mode):
         if k in nogate:
             G.append('    gate %2d, %s, in the place of %s: NO GATE, by (5)(a) or (5)(b) ; NOT ENTERED, its predecessor standing inside' % (i, TITLES[k], EARLIER[k]))
             continue
+        if k in not_begun:
+            G.append('    gate %2d, %s, in the place of %s: NOT BEGUN by the hour of the last gate, carried by (3)(c) ; NO GATE READ ; NOT ENTERED, its predecessor standing inside' % (i, TITLES[k], EARLIER[k]))
+            continue
         G.append('    gate %2d, %s, in the place of %s, begun %s: ITEMS %s%s%s' % (i, TITLES[k], EARLIER[k], (gb[k] or 'NOT BEGUN')[11:] if gb[k] else 'NOT BEGUN',
                                                                          'UNREAD' if n is None else n, (' (:%d)' % ln) if ln else '',
                                                                          ' (after the amendment, data/b850_gate_read_%s_amend.txt)' % k if lines_of('b850_gate_read_%s_amend.txt' % k) else ''))
@@ -563,7 +570,7 @@ def closing(mode):
           '  (N3) %s -- the re-pin reader SAME at every disposition: %s ; the builder`s check refused no row: %s' % ('HOLDS' if repin_same and builder_zero else 'DOES NOT HOLD', repin_same, builder_zero),
           '  (N4) %s -- the check of (5)(d) readings %s, SAME %s, NOT APPLICABLE %s, DIFFERS %s (none wanted) ; the reader`s scan hits %s, the four of table D that (5)(c) names wanted and no other' % (
               'HOLDS' if c_diff == 0 and rs_hits == 4 else 'DOES NOT HOLD', c_read, c_same, c_vac, c_diff, rs_hits),   # ### b850: the needle of m_c set from the bank`s own foot at component 2
-          '  (N5) %s -- each of the twenty files inside EQUAL to its copy of record after the entries, and the table of (16)(d) reading no name as not found: %s ; %s' % ('READ AT THE BANKS` FEET', chk_foot[:300], rip_foot[:300]),
+          '  (N5) %s -- each of the twenty files inside EQUAL to its copy of record after the entries, and the table of (16)(d) reading no name as not found: %s ; %s' % ('READ AT THE BANKS` FEET', (foot_with('b850_checks.txt', '(6)(a): PAPERS') if os.path.isfile(os.path.join(D, 'b850_checks.txt')) else chk_foot)[:300], rip_foot[:300]),
           '  (N6) %s -- after each summary the chain read and the restatement the next two calls: as (R397)(2)(m) above prints' % ('HOLDS' if 'defect' not in CHAIN_READS else 'DOES NOT HOLD'),
           '  THE OTHER READS OF THE CLOSE, no expectation: papers carried by (3)(c): %s ; tables of (16) NOT READ: %s ; commits not at their remote: %s ; gated: %s ; the scans (no folder of the host and no address in a bank): %s' % (
               ', '.join(not_begun) or 'NONE', ', '.join(not_read16) or 'NONE', ', '.join('%s %s %s' % x for x in bad_rows) or 'NONE', ', '.join('%s %s' % x for x in bad_g) or 'NONE', sc[:160]), '',
