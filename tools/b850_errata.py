@@ -104,7 +104,8 @@ CFG = {
     'own': dict(
         act='b850', ruling='R460', date='2026-12-23', prose='M', entered='',
         keys_sha='4cca61a03029d587', n_keys=15, groups=dict(M=9, V=6),
-        order=None, items=None, nogate=(), theta=(), ed=None,
+        order=None, items=dict(APTS=0, INV=0, PATHS=0, EPS=0, THIRD=-2), nogate=(), theta=(), ed=None,
+        carried=('THIRD',),   # ### b850 component 4: not begun at the gate by the hour of the last gate (12:58:00Z), carried by (R460)(3)(c)
         last_rx=r'^\*\*Dated line \(2026-12-23, b849, `\(R459\)`\(9\)\) — THE THIRD IDENTITY ELEMENT OF ARITHMETIC v4\.14: ITS DEPOSITED EDITION IS v2\.3\.\*\*',
         bank='b850_errata'),
 }
@@ -198,6 +199,8 @@ def run(mode, how):
         gp = os.path.join(RELAY, 'data', '%s_gate_read_%s.txt' % (A, key))
         if key in C['nogate']:
             return -1 if not os.path.exists(gp) else None
+        if key in C.get('carried', ()):   # ### b850 component 4: a paper not begun at the gate by its hour ((3)(c)) reads -2, no gate read banked
+            return -2 if not os.path.exists(gp) else None
         ap = os.path.join(RELAY, 'data', '%s_gate_read_%s_amend.txt' % (A, key))
         if os.path.exists(ap):
             t = io.open(ap, encoding='utf-8').read()
@@ -302,6 +305,9 @@ def run(mode, how):
             s += (' It went to no gate: the builder\'s check refused a row of it or the re-pin reader read a row otherwise '
                   '(`(%s)`(5)(a), (b), relay `data/%s_builder_check.txt`); it did not enter the gated repository, its predecessor standing there, '
                   'and the closing carries the row to the navigator.' % (R, A))
+        elif n == -2:
+            s += (' It was not begun at the gate by the hour of the last gate (`(%s)`(3), (3)(c)): it went to no gate, it did not enter the '
+                  'gated repository, its predecessor standing there, and the closing carries it to the next papers act.' % R)
         elif n == 0:
             s += (' Its gate printed no item, and it entered the gated repository by `(%s)`(6)(d) (relay `data/%s_gate_read_%s.txt`, '
                   '`data/%s_safe.txt`).' % (R, A, key, A))
@@ -325,6 +331,9 @@ def run(mode, how):
     case(all(('(6)(e)' in l) == (IT[k] > 0) for k, l in zip(order, lines)), 'the papers entered on the answer say so in their lines, and no other')
     case(all(('went to no gate' in l) == (IT[k] == -1) for k, l in zip(order, lines)) and sum(1 for v in IT.values() if v == -1) == len(C['nogate']),
          'the paper that went to no gate ((5)(b)) says so in its line, and no other (%s)' % ', '.join(C['nogate']))
+    case(all(('by the hour of the last gate' in l) == (IT[k] == -2) for k, l in zip(order, lines))
+         and [k for k in order if IT[k] == -2] == list(C.get('carried', ())),
+         'the paper carried by (3)(c), not begun at the gate by its hour, says so in its line, and no other (%s)' % ', '.join(C.get('carried', ())))
     case(all(l.count('`') % 2 == 0 for l in lines) and '`a` b`'.count('`') % 2 == 1, 'each dated line`s code spans closed ; PLANTED: an odd count is found')
     add = ''.join(NL + p + NL for p in lines)
     new = er + add.encode('utf-8')
