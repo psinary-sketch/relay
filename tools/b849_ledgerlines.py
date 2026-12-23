@@ -93,6 +93,11 @@ def own(case):
     # ### Relay); each is read again against this act's bank when written, at component 2 and 4, and set there by the Edit tool, committed before its run
     sc = one('b849_reader_scan.txt', r'TABLE D HITS (\d+) ; TABLE E STRINGS (\d+) ;', 'the reader`s scan')   # ### b849: one run of the scan, its bank b849_reader_scan.txt (:91), no second run
     se = one('b849_sentences.txt', r'READINGS (\d+)[^;]* ; THE KEYS THAT REMOVE \d+, DIFFERS \d+ ; SAME (\d+) ; DIFFERS (\d+) \(at \(i\).*?\) ; NOT APPLICABLE (\d+)', 'the check of (5)(d)')   # ### b849 component 2: set from the bank's own foot when it landed (relay 469e3d9a), the step-zero needle reading it 0 times (scratch needles849.py, yield 1)
+    # ### b849 component 6: the foot's NOT READ WITH ITS CAUSE read beside, so that the four parts sum to the readings (56 + 3 + 121 + 1 = 181)
+    snr = one('b849_sentences.txt', r'; NOT READ WITH ITS CAUSE (\d+) ;', 'the check of (5)(d), its readings not read with their cause')
+    if se and snr:
+        case(int(se[1]) + int(se[2]) + int(se[3]) + int(snr) == int(se[0]),
+             'the check of (5)(d): SAME, DIFFERS, NOT APPLICABLE and NOT READ WITH ITS CAUSE sum to the readings (%s)' % se[0])
     # ### b849 step zero: no entry is written at this act ((R459)(5)(e)); the needle reads the papers and the names standing twice, read again
     # ### against the bank's own foot when it lands at component 2 (b842's defect (k))
     gl = one('b849_glossary.txt', r'\(5\)\(e\): PAPERS (\d+) ; EDITIONS \d+ ; STANDING \d+ ; TWICE (\d+)', 'the comparison of (5)(e)')
@@ -139,7 +144,7 @@ def own(case):
     t0 = re.findall(r'^### CALL tool-use id \S+ \(session \S+ transcript line \d+, (\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)\.\d+Z\)', AN, re.M)
     t1 = re.findall(r'^RESULT \(transcript line \d+, (\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)\.\d+Z\)', AN, re.M)
     case(len(t0) == len(t1) and len(t0) <= 1, 'the answers bank: the question of (6)(e) put %d time(s), answered %d' % (len(t0), len(t1)))
-    if None in (rv, keys, eds, rp, bc, sc, se, gl, sr, rg, eo, rk, rpp, rl, ck, ri, pr) or None in IT.values() or len(IT) != NPAPERS or not mains:
+    if None in (rv, keys, eds, rp, bc, sc, se, snr, gl, sr, rg, eo, rk, rpp, rl, ck, ri, pr) or None in IT.values() or len(IT) != NPAPERS or not mains:
         return []
     ts = lambda s: calendar.timegm(time.strptime(s, '%Y-%m-%dT%H:%M:%S'))
     wait = ts(t1[0]) - ts(t0[0]) if t0 and t1 else 0
@@ -153,7 +158,7 @@ def own(case):
          "dispositions of %s rows, %s SAME and %s MOVED (relay `data/b849_repin.txt`); the map's builder in "
          "its check mode refused %s row(s) of the twelve editions (relay `data/b849_builder_check.txt`); the "
          "reader's scan printed %s hits in table D and %s strings of table E (relay `data/b849_reader_scan.txt`); of the %s readings of (5)(d), "
-         "%s SAME, %s DIFFERS and %s NOT APPLICABLE (relay `data/b849_sentences.txt`); the Glossaries of the %s papers read for a name standing twice found %s (relay `data/b849_glossary.txt`); the search of the twenty as they would stand inside printed %s lines and %s items "
+         "%s SAME, %s DIFFERS, %s NOT APPLICABLE and %s NOT READ WITH ITS CAUSE (relay `data/b849_sentences.txt`); the Glossaries of the %s papers read for a name standing twice found %s (relay `data/b849_glossary.txt`); the search of the twenty as they would stand inside printed %s lines and %s items "
          "(relay `data/b849_search.txt`); the gates printed %d item(s) in %d paper(s)%s; %d entered, %d carried%s; the gated repository at %s, "
          "twenty papers, private, the two maps rebuilt (relay `data/b849_safe.txt`); %s registry blocks (relay `data/b849_registry.txt`) and %s "
          "dated lines of ERRATA at :%s to :%s (relay `data/b849_errata.txt`); of the four names of (18), %s printed, %s on the three standard axioms or "
@@ -163,7 +168,7 @@ def own(case):
          "their copies of record, %s differing and %s not read (relay `data/b849_checks.txt`); the table of (16)(d) read %s rows and %s declarations: "
          "%s found at their tag, %s at an earlier tag of the same kernel, %s a definition with no line and %s not found in a banked print "
          "(relay `data/b849_rows_in_prints.txt`). Entered under `(R459)`(9)." % (
-             'THE REGISTERED READING ' + rv[0], '%.4f' % float(rv[1]), keys[0], keys[1], keys[2], keys[3], keys[4], eds[0], rp[1], rp[0], rp[2], rp[3], bc, sc[0], sc[1], se[0], se[1], se[2], se[3], gl[0], gl[1], sr[0], sr[1],
+             'THE REGISTERED READING ' + rv[0], '%.4f' % float(rv[1]), keys[0], keys[1], keys[2], keys[3], keys[4], eds[0], rp[1], rp[0], rp[2], rp[3], bc, sc[0], sc[1], se[0], se[1], se[2], se[3], snr, gl[0], gl[1], sr[0], sr[1],
              ni, len(with_items), (' (%s)' % ', '.join(with_items)) if with_items else '', len(ent), carried,
              (', the question of (6)(e) its wait %d s set apart from the ceiling (relay `data/b849_author_answers.txt`)' % wait) if t0 else '',
              mains[-1], rg, eo[0], eo[1], eo[2], pr[0], pr[1], pr[2], pr[3], rk[0], rk[1], rk[2], rpp[0], rpp[1], rl, ck[0], ck[1], ck[2], ck[3], ri[0], ri[1], ri[2], ri[3], ri[4], ri[5]))
