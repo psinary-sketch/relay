@@ -89,7 +89,7 @@ def own(case):
          'the builder`s check bank written (each row it refuses read there when written, (R458)(5)(b))')
     # ### b848: the three needles below are b847's as its banks were written (its reader's scan run again by its defect (f), its (5)(e) naming entries
     # ### Relay); each is read again against this act's bank when written, at component 2 and 4, and set there by the Edit tool, committed before its run
-    sc = one('b848_reader_scan2.txt', r'TABLE D HITS (\d+) ; TABLE E STRINGS (\d+) ;', 'the reader`s scan')
+    sc = one('b848_reader_scan.txt', r'TABLE D HITS (\d+) ; TABLE E STRINGS (\d+) ;', 'the reader`s scan')   # ### b848: one run of the scan, its bank b848_reader_scan.txt (:91), no second run
     se = one('b848_sentences.txt', r'READINGS (\d+) \(PART \(i\) \d+, PART \(ii\) \d+\) ; SAME (\d+) ; DIFFERS (\d+) ; NOT APPLICABLE (\d+)', 'the check of (5)(d)')   # ### b848 step zero: the form the seat's scratch for (5)(d) writes, its two parts (i) and (ii)
     # ### b848 step zero: no entry is written at this act ((R458)(5)(e)); the needle reads the papers and the names standing twice, read again
     # ### against the bank's own foot when it lands at component 2 (b842's defect (k))
@@ -99,8 +99,9 @@ def own(case):
     eo = one('b848_errata.txt', r'DATED LINES (\d+) ; ENTRIES FILED 0 ; ERRATA\.md :(\d+) TO :(\d+) ; READ BACK EQUAL', 'this act`s dated lines')
     # ### b848, (R458)(9) and (16): [L1] after the banks of (16); each needle is the foot the records tool of b824 writes, carried, and the
     # ### table of (16)(d) at the form fixed by scratch setledger848.py
-    rk = one('b848_records.txt', r'\(4\)\(a\) THE KERNELS: BLOCKS (\d+) ; TAGS AT THE REMOTE NAMING THE MAP`S COMMIT (\d+) ; ARCHIVES THE SAME AT TWO MAKINGS (\d+) ;', 'the kernels of (16)')
-    rpp = one('b848_records.txt', r'\(4\)\(b\) THE PAPERS: BLOCKS (\d+) ; THE SAME AS b847`S LIST (\d+) ;', 'the papers of (16)')
+    # ### b848: the two needles set from the footers this act's mended records tool wrote (data/b848_records.txt :326 and :621)
+    rk = one('b848_records.txt', r'\(4\)\(a\) THE KERNELS: \d+ AT \d+ TAGS, BLOCKS (\d+) ; TAGS AT THE REMOTE NAMING THE MAP`S COMMIT (\d+) ; ARCHIVES THE SAME AT TWO MAKINGS (\d+) ;', 'the kernels of (16)')
+    rpp = one('b848_records.txt', r'\(4\)\(b\) THE PAPERS: BLOCKS (\d+) ; THE SAME AS THE LIST AS THIS ACT`S ENTRIES LEAVE IT (\d+) ;', 'the papers of (16)')
     rl = one('b848_relations.txt', r'\(5\)\(a\) RELATIONS (\d+):', 'the relations of (16)')
     ck = one('b848_checks.txt', r'\(6\)\(a\): PAPERS (\d+) ; EQUAL (\d+) ; DIFFERS (\d+) ; NOT READ (\d+)\.', 'the checks of (16)')
     ri = one('b848_rows_in_prints.txt', r'THE ROWS IN THE PRINTS: PAPERS 20 ; ROWS (\d+) ; DECLARATIONS (\d+) ; FOUND AT ITS TAG (\d+) ; FOUND AT AN EARLIER TAG (\d+) ; A DEFINITION, NO LINE (\d+) ; NOT FOUND IN A BANKED PRINT (\d+)', 'the table of (16)(d)')
@@ -140,13 +141,13 @@ def own(case):
          "`data/b848_editions.txt`); the re-pin reader read %s "
          "dispositions of %s rows, %s SAME and %s MOVED (relay `data/b848_repin.txt`); the map's builder in "
          "its check mode refused %s row(s) of the fourteen editions (relay `data/b848_builder_check.txt`); the "
-         "reader's scan printed %s hits in table D and %s strings of table E (relay `data/b848_reader_scan2.txt`); of the %s readings of (5)(d), "
+         "reader's scan printed %s hits in table D and %s strings of table E (relay `data/b848_reader_scan.txt`); of the %s readings of (5)(d), "
          "%s SAME, %s DIFFERS and %s NOT APPLICABLE (relay `data/b848_sentences.txt`); the Glossaries of the %s papers read for a name standing twice found %s (relay `data/b848_glossary.txt`); the search of the twenty as they would stand inside printed %s lines and %s items "
          "(relay `data/b848_search.txt`); the gates printed %d item(s) in %d paper(s)%s; %d entered, %d carried%s; the gated repository at %s, "
          "twenty papers, private, the two maps rebuilt (relay `data/b848_safe.txt`); %s registry blocks (relay `data/b848_registry.txt`) and %s "
          "dated lines of ERRATA at :%s to :%s (relay `data/b848_errata.txt`); the records of the deposit prepared again as banks and none opened: "
          "%s kernel blocks, %s tags at their remotes naming the map's commit and %s archives the same at two makings, %s paper blocks, %s the same as "
-         "b847's list (relay `data/b848_records.txt`), %s relations by name (relay `data/b848_relations.txt`), of the %s papers inside %s equal to "
+         "the list of the twenty as this act's entries leave it (relay `data/b848_records.txt`), %s relations by name (relay `data/b848_relations.txt`), of the %s papers inside %s equal to "
          "their copies of record, %s differing and %s not read (relay `data/b848_checks.txt`); the table of (16)(d) read %s rows and %s declarations: "
          "%s found at their tag, %s at an earlier tag of the same kernel, %s a definition with no line and %s not found in a banked print "
          "(relay `data/b848_rows_in_prints.txt`). Entered under `(R458)`(9)." % (
