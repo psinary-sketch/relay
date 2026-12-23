@@ -162,6 +162,11 @@ WORDS = {
         '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
     'RES': (FERRY, 'data/b849_gate_read_RES.txt', C6C, '(6)(d)',
         '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
+    # ### b849, (R459)(6)(e): the 3 whose gate read prints an item, on the author`s answer to the one question (data/b849_put_1.json, put
+    # ### 07:27:13Z, answered 07:32:27Z), banked by fold.py record answers in data/b849_author_answers.txt, the needle once there
+    'APTS': (ANSWERS, 'data/b849_put_1.json', 'Do the three enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
+    'INV': (ANSWERS, 'data/b849_put_1.json', 'Do the three enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
+    'THIRD': (ANSWERS, 'data/b849_put_1.json', 'Do the three enter the gated repository?"="Enter each, items carried (Recommended)"', '(6)(e)'),
 }
 
 # ### a word typed by the author in place of a menu's answer: none at this act yet; '_T' is the planted control's alone (selftest (24))
