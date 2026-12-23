@@ -393,7 +393,7 @@ def closing(mode):
     stepzero_end = sz[-1] if sz else OPENING
     c1 = first('component 1')
     c2 = first('component 2')
-    c4 = first('component 4')
+    c4 = first('component 6')   # ### b849 component 6: the close is this act's component 6 (the ferry's COMPONENT 6), not b848's component 4
     rootw = [w for w in W if w['header'] == ROOT_HEADER]
     rw = rootw[-1] if rootw else None
     rans = rw['answer'] if rw else None
@@ -443,9 +443,15 @@ def closing(mode):
     rip_foot = foot0('b849_rows_in_prints.txt') if os.path.isfile(os.path.join(D, 'b849_rows_in_prints.txt')) else 'NOT WRITTEN: data/b849_rows_in_prints.txt'
     sixteen = [('data/b849_records.txt', rec_foot), ('data/b849_relations.txt', rel_foot), ('data/b849_checks.txt', chk_foot), ('data/b849_rows_in_prints.txt', rip_foot)]
     not_read16 = [b for b, f in sixteen if f.startswith('NOT WRITTEN')]
-    r17 = re.sub(r'(\d+\.\d{4})\d+', r'\1', foot0('b849_residue_product.txt'))   # ### b849: the verdict of (17), its last line, figures cut to four places; the needle read against the bank when written
+    r17 = re.sub(r'\d+\.\d{5,}', lambda m: '%.4f' % float(m.group(0)), foot0('b849_residue_product.txt'))   # ### b849: the verdict of (17), its last line, figures ROUNDED to four places (component 6: cut, it read 1.0347 against the 1.0348 of FINDINGS and [L1])
     p18_foot = foot0('b849_axiom_prints.txt')   # ### b849: the four prints of (18); its needle read against the bank when written
-    fnd_foot = foot0('b849_findings.txt')   # ### b849: the line of FINDINGS of (9), its bank read against when written
+    # ### b849 component 6: the line of FINDINGS of (9) was appended by the seat's scratch to FINDINGS.md with no relay bank of its own (PLACE-papers
+    # ### 04f6da3b); it is read here at the papers' HEAD, the lines naming (R459) counted, and its opening words printed
+    _fl = subprocess.run(['git', '-C', K.PP, 'show', 'HEAD:FINDINGS.md'], capture_output=True).stdout.decode('utf-8', 'replace').split(NL)
+    _fr = [i for i, l in enumerate(_fl, 1) if l.startswith('**b849, (R459)(17):')]
+    fnd_foot = ('ENTERED, FINDINGS.md :%d at the papers` HEAD (PLACE-papers 04f6da3b), the one line naming (R459) (%d found), its head: %s' % (
+        _fr[0], len(_fr), _fl[_fr[0] - 1][:len('**b849, (R459)(17): the average of the arithmetic channel at a product, registered as block [M] and run, HOLDS.**')])
+        if len(_fr) == 1 else 'NOT FOUND ONCE at the papers` HEAD: %d lines' % len(_fr))
     lo = jl0('b849_ledgerlines.json', {})
     eo = jl0('b849_errata.json', {})
     run_h = C.hours(OPENING, now) - root_wait / 3600.0 - q_wait / 3600.0
