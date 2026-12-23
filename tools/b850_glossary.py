@@ -7,9 +7,9 @@ prints each name that stands twice in the Glossary, by the comparison with a lea
 planted pair printed as one name standing twice: none is wanted. No key of this act writes in a Glossary. A name that stands twice is an
 item of that paper's gate by (6)(b)."
 
-WHAT IS SET FROM b849's TOOL: the twenty are the twelve editions of part 2 (data/b850_keys.txt) and of the one file of part 3 the verdict of
-(17) names (b850_keys.PART3) at the papers' HEAD, and the eight papers that take no key, each read at the HEAD at its digest inside ((5)(a),
-the eight of tools/b850_repin.py's STANDING); the keys of groups F, G and Q placed by their item, the 13 version keys unplaced. The reading of
+WHAT IS SET FROM b849's TOOL (scratch setgloss850.py): the twenty are the five editions of part 2 (data/b850_keys.txt, no part 3 at
+this act) at the papers' HEAD, and the fifteen papers that take no key, each read at the HEAD at its digest inside ((5)(a), the fifteen of
+tools/b850_repin.py's STANDING); the keys of group M placed by their item, the 6 version keys unplaced. The reading of
 a Glossary line, norm() and twice() are b849's unchanged. Nothing of a paper is printed but its Glossary's place and counts.
 The foot: PAPERS n ; EDITIONS n ; STANDING n ; TWICE n ; NO ENTRY WRITTEN AT THIS ACT ; CONTROLS n OF n ; the reading of (5)(e).
 
@@ -21,15 +21,22 @@ sys.path.insert(0, T)
 import b850_keys as K
 D = os.path.join(os.path.dirname(T), 'data')
 OUT = os.path.join(D, 'b850_glossary.txt')
-N_EDS, N_STAND, N_PAPERS = 12, 8, 20
-STANDING = (('day1/Exhaustive_Enumeration_v3_13.md', '276891e1b213e81c'),
+N_EDS, N_STAND, N_PAPERS = 5, 15, 20
+STANDING = (('phase1.5/proofs/THE_RESIDUE_OF_RH_v2_25.md', 'e559818127bc27fa'),
+            ('phase1.5/spectral/BALANCE_AND_POSITIVITY_v1_0_20.md', '90fb4c1a16a90c52'),
+            ('day1/Spectral_Inertness_v3_13.md', '2ddbc6406248b7de'),
+            ('phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_22.md', '816ac774dad8c650'),
+            ('phase1.5/proofs/THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_15.md', 'c7160145602aabbd'),
+            ('phase1.5/deep-structure/THE_PAIR_TWO_THREE_AND_THE_SEVEN_QUADRATIC_FIELDS_v1_16.md', 'e627807de71c6626'),
+            ('phase1.5/proofs/THE_UNCONDITIONAL_SURROUND_v1_22.md', '0b4eaf2e866e26e1'),
+            ('day1/Exhaustive_Enumeration_v3_13.md', '276891e1b213e81c'),
             ('phase1.5/proofs/INDEX_ARITY_AT_THE_CRITICAL_LINE_v1_19.md', 'f770e7601914d0e7'),
             ('phase1.5/simplicity/SIMPLICITY_OF_RIEMANN_ZEROS_v2_0_19.md', '5270aea9f28df766'),
             ('day1/Silence_of_Foundations_v3_16.md', 'f8040f5a012ff8f9'),
             ('day1/THE_INSTRUCTIONS_IN_THE_SPECIFICATION_OF_XI_v5_17.md', 'd9410f7ead2715f6'),
             ('phase1.5/rcurve/THE_LEVEL_CURVES_OF_THE_REAL_PART_OF_XI_v1_0_14.md', '22edfd3c32b36e69'),
             ('day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_20.md', '9e0d8b326294fc6c'),
-            ('day1/Which_Structure_Confines_v3_1_24.md', 'dc983116bc5e45a9'))   # ### (R460)(2), the eight that take no key, as tools/b850_repin.py has them
+            ('day1/Which_Structure_Confines_v3_1_24.md', 'dc983116bc5e45a9'))   # ### (R460)(2), the fifteen that take no key, as tools/b850_repin.py has them
 TWO = ()   # ### (R460)(5)(e): no key of this act writes in a Glossary
 
 
@@ -85,7 +92,7 @@ def main(argv):
     W = argv == ['write']
     head = git('rev-parse', '--short=8', 'HEAD').decode('utf-8').strip()
     out = ['b850 -- (R460)(5)(e): THE GLOSSARIES AFTER THE KEYS, each name standing twice by the comparison with the article taken off, over the'
-           ' twenty papers as they would stand inside (the twelve editions and the eight that stand); no key of this act writes in a Glossary,'
+           ' twenty papers as they would stand inside (the five editions and the fifteen that stand); no key of this act writes in a Glossary,'
            ' read at PLACE-papers HEAD %s by tools/b850_glossary.py' % head, '']
     C = []
 
@@ -100,8 +107,7 @@ def main(argv):
     case(entry('**Exhaustive** — x') == ('Exhaustive', 'x', 'dash') and entry('| Exhaustive | x |') == ('Exhaustive', 'x', 'table') and entry('- **Exhaustive.** x') == ('Exhaustive', 'x', 'list'),
          'PLANTED FORMS: the dash, the table and the list read as entries named Exhaustive')
     t = io.open(os.path.join(D, 'b850_keys.txt'), encoding='utf-8').read()
-    t3 = io.open(K.PART3, encoding='utf-8').read()   # ### b850, (4)(e): the one file of part 3 the verdict of (17) names, parsed apart and joined
-    eds = K.parse(t)[0] + K.parse(t3)[0]
+    eds = K.parse(t)[0]   # ### b850: part 2 alone, no part 3 at this act
     papers = [('EDITION', e['new'], git('show', 'HEAD:' + e['new'])) for e in eds]
     for f, d in STANDING:
         raw = git('cat-file', '-p', 'HEAD:' + f)
@@ -124,7 +130,7 @@ def main(argv):
                 found[nm] = [(ln, L[ln - 1].strip()) for ln, x in ents if norm(x[0]) == nm]
     out += ['', '## NO ENTRY: no key of this act writes in a Glossary ((5)(e)); each key`s place read against the Glossary of its edition']
     inside, placed, unplaced = 0, 0, []
-    keys = K.parse(t)[2] + K.parse(t3)[2]
+    keys = K.parse(t)[2]
     for e in eds:
         raw = git('show', 'HEAD:' + e['new']).decode('utf-8')
         L = raw.split('\n')
@@ -139,9 +145,9 @@ def main(argv):
                 out.append('  IN A GLOSSARY: %s %s at :%d' % (os.path.basename(e['new']), k['id'], ln))
     # ### b849 mend 2: the dry of 21:17Z read 43 of 58 placed, the 15 unplaced the version keys, whose item names the version line and no line
     # ### number; the 43 of groups A and H are placed by their item and the 15 are the version keys, none in a Glossary
-    ah = [k for k in keys if re.search(r'-[FGQ]\d+$', k['id'])]   # ### b850: groups F, G and Q, 37, and the 13 version keys
-    case(inside == 0 and placed == len(ah) == 37 and len(unplaced) == 13 and all(re.search(r'-V\d+$', x) for x in unplaced),
-         'no key`s place (its item`s line, each edition keeping its source`s count of lines) in its edition`s Glossary (%d) ; placed %d, the keys of groups F, G and Q %d ; unplaced %d, each a version key' % (
+    ah = [k for k in keys if re.search(r'-M\d+$', k['id'])]   # ### b850: group M, 9, and the 6 version keys
+    case(inside == 0 and placed == len(ah) == 9 and len(unplaced) == 6 and all(re.search(r'-V\d+$', x) for x in unplaced),
+         'no key`s place (its item`s line, each edition keeping its source`s count of lines) in its edition`s Glossary (%d) ; placed %d, the keys of group M %d ; unplaced %d, each a version key' % (
              inside, placed, len(ah), len(unplaced)))
     case(nogl == 0, 'a Glossary found in each of the twenty (not found %d)' % nogl)
     held = ntw == 0 and all(C)
