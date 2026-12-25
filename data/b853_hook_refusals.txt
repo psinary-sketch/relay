@@ -2,3 +2,5 @@
 2026-12-25T15:17:27Z | PIPE | Bash | "python -X utf8 -I <host path> write 2>&1 | tail -2; cat <host path>" | a Bash command carrying a pipe outside quotes
 2026-12-25T15:26:37Z | PIPE | Bash | "sed -n 74p data/b852_gate_read_APTS.txt | cut -c1-600" | a Bash command carrying a pipe outside quotes
 2026-12-25T15:37:23Z | PIPE | Bash | "for t in builder close errata gate glossary keys ledgerlines plan records refcompare registry repin rows_in_prints safe; do python -X utf8 -u tools/standing/fold.py carry carry $t || break; done" | a Bash command carrying a pipe outside quotes
+2026-12-25T23:05:45Z | PIPE | Bash | "cd /d/relay && head -c 6000 data/b853_events.txt; echo; ls tools | grep -i b853; ls data | grep -c b853" | a Bash command carrying a pipe outside quotes
+2026-12-25T23:11:40Z | REDIR | Bash | "cd <host path> && cat > fixac854.py <<'EOF'\nimport io, sys\np = 'actcur854.py'\nt = io.open(p, encoding='utf-8').read()\nP = [\n (\"    PSID = 'e3d1c567-f6fb-45df-93c2-d4f9672c4ae1'\\n    PPSID = 'dc0da2e3-7505-4125-9869-d1d10349e350'\", \"    PSID = '4f04178f-ab95-45e1-9921-6a2d17e5fde9'\\n    PP | a Bash command carrying a redirect outside quotes
