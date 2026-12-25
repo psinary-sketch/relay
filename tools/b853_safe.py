@@ -1,5 +1,10 @@
 # -*- coding: utf-8 -*-
-"""b853, (R463)(6)(d), set at its gates` close (04:24Z, the sixteenth read pushed at relay 826fecff) by the Edit tool: WORDS the thirteen
+"""b853, (R463)(6)(d), set at its gates` close (17:47Z, the seventh read pushed at relay 083388cb) by the Edit tool: WORDS the seven
+whose gate reads print no item (APTS, PATHS, EPS, RES, SEVEN, SIMP, ARITY), each on the ruling`s delivery; no question of (6)(e) put;
+b852`s sixteen words taken out; controls (6) and (22) set to this act`s edition of Index Arity at the Critical Line, v1.21 (29024 bytes,
+0e489181b49c1935; relay data/b853_gate_ARITY.txt :4); the counts of (19), (20) and (21) seven, as set at step zero. The paragraph below
+is b852`s, as carried:
+b852, (R462)(6)(d), set at its gates` close (04:24Z, the sixteenth read pushed at relay 826fecff) by the Edit tool: WORDS the thirteen
 whose gate reads print no item (PATHS, OPP, ALP, EPS, WSC, RES, EXH, EXCL, SI, SIL, THIRD, PAIR, SIMP), each on the ruling`s delivery;
 APTS, SEVEN and ARITY, whose gate reads print an item, wait on the one question of (6)(e); controls (6) and (22) set to this act`s
 edition of The Exclusion Argument, v1.17 (30949 bytes, 1f6f165e51acb953; relay data/b853_gate_EXCL.txt :4); the counts of (19), (20)
@@ -157,29 +162,18 @@ SHORTQ = {   # ### b844 defects (e): each paper's short name as the question of 
     'SEVEN': 'The Instructions', 'LEVEL': 'The Level Curves', 'PAIR': 'The Pair', 'RES': 'The Residue', 'US': 'The Unconditional Surround',
     'THIRD': 'The Third Identity Element', 'OPP': 'Weil Positivity', 'WSC': 'Which Structure'}
 C6E = 'Do the three enter the gated repository?"="Enter each, items carried (Recommended)"'   # ### (R463)(6)(e): the answer as the answers bank holds it
-C6L = '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'   # ### once in each of the thirteen reads (b853, the Grep tool: 13 files, 1 each)
+C6L = '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'   # ### once in each of the seven reads of b853 (relay data/b853_gate_read_<KEY>.txt :41 or :43, each written once)
 WORDS = {
-    # ### b853, (R463)(6)(d): the thirteen, each gate read printing no item, on the ruling`s delivery: the needle the clause`s own
-    # ### sentence, standing once in the ferry; the carrier the seat`s own gate read, holding its line "## THE ITEMS: 0" once (relay
-    # ### data/b853_gate_read_<KEY>.txt). APTS, SEVEN and ARITY take no word here: each waits on the one question of (6)(e).
+    # ### b853, (R463)(6)(d), set at its gates` close (17:47Z, the seventh read pushed at relay 083388cb) by the Edit tool: the seven, each
+    # ### gate read printing no item, on the ruling`s delivery: the needle the clause`s own sentence, standing once in the ferry; the carrier
+    # ### the seat`s own gate read, holding its line "## THE ITEMS: 0" once. No question of (6)(e) is put; b852`s sixteen words taken out.
+    'APTS': (FERRY, 'data/b853_gate_read_APTS.txt', C6C, '(6)(d)', C6L),
     'PATHS': (FERRY, 'data/b853_gate_read_PATHS.txt', C6C, '(6)(d)', C6L),
-    'OPP': (FERRY, 'data/b853_gate_read_OPP.txt', C6C, '(6)(d)', C6L),
-    'ALP': (FERRY, 'data/b853_gate_read_ALP.txt', C6C, '(6)(d)', C6L),
     'EPS': (FERRY, 'data/b853_gate_read_EPS.txt', C6C, '(6)(d)', C6L),
-    'WSC': (FERRY, 'data/b853_gate_read_WSC.txt', C6C, '(6)(d)', C6L),
     'RES': (FERRY, 'data/b853_gate_read_RES.txt', C6C, '(6)(d)', C6L),
-    'EXH': (FERRY, 'data/b853_gate_read_EXH.txt', C6C, '(6)(d)', C6L),
-    'EXCL': (FERRY, 'data/b853_gate_read_EXCL.txt', C6C, '(6)(d)', C6L),
-    'SI': (FERRY, 'data/b853_gate_read_SI.txt', C6C, '(6)(d)', C6L),
-    'SIL': (FERRY, 'data/b853_gate_read_SIL.txt', C6C, '(6)(d)', C6L),
-    'THIRD': (FERRY, 'data/b853_gate_read_THIRD.txt', C6C, '(6)(d)', C6L),
-    'PAIR': (FERRY, 'data/b853_gate_read_PAIR.txt', C6C, '(6)(d)', C6L),
+    'SEVEN': (FERRY, 'data/b853_gate_read_SEVEN.txt', C6C, '(6)(d)', C6L),
     'SIMP': (FERRY, 'data/b853_gate_read_SIMP.txt', C6C, '(6)(d)', C6L),
-    # ### b853, (R463)(6)(e): the three whose gate reads print an item, on the author's answer to the one question (data/b853_put_1.json,
-    # ### answered 05:05:21Z, "Enter each, items carried (Recommended)"), its needle once in data/b853_author_answers.txt (the Grep tool: 1)
-    'APTS': (ANSWERS, 'data/b853_put_1.json', C6E, '(6)(e)'),
-    'SEVEN': (ANSWERS, 'data/b853_put_1.json', C6E, '(6)(e)'),
-    'ARITY': (ANSWERS, 'data/b853_put_1.json', C6E, '(6)(e)'),
+    'ARITY': (FERRY, 'data/b853_gate_read_ARITY.txt', C6C, '(6)(d)', C6L),
 }
 
 # ### a word typed by the author in place of a menu's answer: none at this act yet; '_T' is the planted control's alone (selftest (24))
@@ -712,11 +706,11 @@ def selftest(*a):
          and not word_ok('_P', text=PW['_P'][2].split('"="')[0] + '"="Stay out"', carrier_text='x', words=PW)
          and not word_ok('_P', text=PW['_P'][2] + NL + PW['_P'][2], carrier_text='x', words=PW) and not word_ok('NONE')
          and all(not word_ok(k, text=WORDS[k][2].split('"="')[0] + '"="Stay out"') for k in WORDS if '"="' in WORDS[k][2]))
-    path, n, s16 = gate_edition('EXCL')
-    ed = edition('EXCL')[1]
-    case('(6) EXCL`s edition read from its gate bank`s line 4, at the papers` HEAD, equal to its working file, its size and digest the gate`s '
-         'and the editions bank`s (30949 bytes, 1f6f165e51acb953; b853: relay data/b853_gate_EXCL.txt :4, v1.17)', lambda: path == EDITIONS['EXCL'] and len(ed) == n == 30949
-         and sha(ed).startswith(s16) and s16 == '1f6f165e51acb953')
+    path, n, s16 = gate_edition('ARITY')   # ### b853: set at the gates` close to this act`s edition of Index Arity, v1.21 (relay data/b853_gate_ARITY.txt :4)
+    ed = edition('ARITY')[1]
+    case('(6) ARITY`s edition read from its gate bank`s line 4, at the papers` HEAD, equal to its working file, its size and digest the gate`s '
+         'and the editions bank`s (29024 bytes, 0e489181b49c1935; b853: relay data/b853_gate_ARITY.txt :4, v1.21)', lambda: path == EDITIONS['ARITY'] and len(ed) == n == 29024
+         and sha(ed).startswith(s16) and s16 == '0e489181b49c1935')
     case('(7) PLANTED: the edition with one byte changed refused, by its digest', lambda: not check_edition(ed[:-1] + b'X', ed[:-1] + b'X', n, s16))
     case('(8) PLANTED: a working file unlike its blob refused', lambda: not check_edition(ed, ed + b'\n', n, s16))
     case('(9) the identifier scan reads a planted needle and the edition clean', lambda: not BG.ids_hit(ed.decode('utf-8'))
@@ -796,8 +790,8 @@ def selftest(*a):
          'placing at this act (placed now: %s)' % (', '.join(sorted(PLACED)) or 'none'),
          lambda: all(b for b in blobs6) and all(ids_screen(k, b.decode('utf-8')) == [] for k, b in zip(ORDER, blobs6))
          and all(BG.ids_hit(b.decode('utf-8')) == [] for k, b in zip(ORDER, blobs6)) and PLACED == {})
-    case('(22) PLANTED: each identifier the keys tool reads, set at EXCL`s :64 and at its last line, refused',
-         lambda: all(ids_screen('EXCL', plant(64, x)) != [] and ids_screen('EXCL', plant(len(SL), x)) != [] for x in I if x))
+    case('(22) PLANTED: each identifier the keys tool reads, set at ARITY`s :64 and at its last line, refused',
+         lambda: all(ids_screen('ARITY', plant(64, x)) != [] and ids_screen('ARITY', plant(len(SL), x)) != [] for x in I if x))
 
     def short_named(k, qt):   # ### b844 defects (e) (b853 step zero: set back from the carry's shift), scratch mk_safe842_short.py: the question of (6)(e) named thirteen papers by a short name
         # ### and the edition's version at a line's opening; carried where that line stands once, its version the edition's own file name's
