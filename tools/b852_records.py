@@ -625,7 +625,7 @@ def gated_at():
     _r, head = git(CLONE, 'rev-parse', 'HEAD')
     head = head.strip()
     return (rh or head), ('the remote`s main read %s, HEAD %s, %s' % (rh[:8], head[:8], 'EQUAL' if rh == head else 'NOT EQUAL')) if rh else \
-        ('the remote not read (ls-remote exit %d): HEAD %s, b851`s closing read the remote`s main 64c9cfc3' % (ex, head[:8]))
+        ('the remote not read (ls-remote exit %d): HEAD %s, b851`s closing read the remote`s main b1eb8df0' % (ex, head[:8]))   # ### b852 step zero: b850's figure 64c9cfc3 as carried, set to b851's closing
 
 
 def pp_at():
