@@ -198,10 +198,16 @@ L.append('### ### **THE PRICE TABLE: STEP ZERO %.2f h SPENT ; THE RECORD CLOSE %
          'THE LAST GATE BEGUN BY HOUR %.2f (PRICED AT %.2f), NO DEFAULT ; THE LAST TABLE OF (16) BY HOUR %.2f (PRICED AT %.2f) ; THE SUM %.2f h AGAINST 6 h ; THE CEILING %.2f h ; BOTH WAITS APART ; PAUSED 0.00 h ; THE DISPATCH CAP 0**' % (
              SPENT, CLOSE, BEGIN_CLOSE, LAST_GATE_BEGIN, LAST_GATE_AT, LAST_TABLE_BEGIN, LAST_TABLE_AT, LO, CEIL_TAKEN))
 TXT = NL.join(L) + NL
-J = dict(act='b853', opening=OPEN, now=NOW.isoformat() + 'Z', spent=SPENT, close=CLOSE, tools=TOOLS, rest=REST_SZ, editions=EDS_EST,
-         checks=CHECK, gates=GATES, entries=ENTRIES, sentences=SENT, ledger=LEDGER, records=RECORDS, sum=LO, ceiling=CEIL_TAKEN,
-         begin_close=BEGIN_CLOSE, last_gate_begin=LAST_GATE_BEGIN, last_gate_at=LAST_GATE_AT, last_table_begin=LAST_TABLE_BEGIN,
-         last_table_at=LAST_TABLE_AT, paused=PAUSED, dispatch_cap=DISPATCH_CAP, spans={k: dict((a, b) for a, b in v.items() if a != 'hx') for k, v in LIKE.items()})
+# ### b853 step zero: the json in b852's own keys (tools/b852_price.py :204), which tools/b853_close.py reads (ceiling_taken_h, begin_close_h,
+# ### last_gate_begin_h); the first run wrote other keys, mended before any tool read the bank (defects (f))
+J = dict(opening=OPEN['commit'], opening_at=OPEN['at'], ceiling_h=CEIL, ceiling_taken_h=CEIL_TAKEN, spent_h=SPENT, paused_h=PAUSED,
+         like={k: dict((a, b) for a, b in v.items() if a != 'hx') for k, v in LIKE.items()},
+         close_record=dict(price=CLOSE, root_wait_851_s=ROOT_WAIT_851, root_wait_852_s=ROOT_WAIT_852), begin_close_h=BEGIN_CLOSE,
+         last_gate_begin_h=LAST_GATE_BEGIN, last_gate_priced_h=LAST_GATE_AT, gate_default=None,
+         last_table_begin_h=LAST_TABLE_BEGIN, last_table_priced_h=LAST_TABLE_AT, tools_h=TOOLS, leftovers_h=0.0, editions_h=EDS_EST, check_h=CHECK,
+         sentences_h=SENT, gates_h=GATES, entries_h=ENTRIES, ledger_h=LEDGER, records_h=RECORDS, rest_sz_h=REST_SZ,
+         scales=dict(editions=NKEYS / 164.0, sentences=NKEYS_B / 147.0, gates_papers=NPAPERS, entries_papers=NPAPERS, errata=NPAPERS / 16.0),
+         waits_apart=['root', '(6)(e)'], sum_h=LO, dispatch_cap=DISPATCH_CAP)
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 print(TXT)
 if sys.argv[1:] == ['write']:
