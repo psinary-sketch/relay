@@ -84,17 +84,18 @@ def gate_notes():
             out.append('%s: NO GATE READ YET' % k)
             continue
         L = io.open(pth, encoding='utf-8').read().split('\n')
-        at = [i for i, l in enumerate(L) if l.startswith('## PRINTED BESIDE THE ITEMS')]
+        # ### b853, (R463)(2)(gs): the needle set from the form this act's gate reads write ("## BESIDE THE ITEMS, for the navigator: ...",
+        # ### its text on that line and the lines "##   " after it), read against the seven banks before its commit: 7 lines, 2 with a place
+        at = [i for i, l in enumerate(L) if l.startswith('## BESIDE THE ITEMS')]
         if not at:
             out.append('%s: NO LINE PRINTED BESIDE THE ITEMS READ' % k)
             continue
+        txt = [L[at[0]].split(': ', 1)[1] if ': ' in L[at[0]] else L[at[0]][3:]]
         for i in range(at[0] + 1, len(L)):
-            l = L[i]
-            if not l.startswith('##   ('):
-                if l.startswith('##   '):
-                    continue
+            if not L[i].startswith('##   '):
                 break
-            out.append('%s (data/b853_gate_read_%s.txt :%d) %s' % (k, k, i + 1, l[5:].strip()[:260]))
+            txt.append(L[i][5:].strip())
+        out.append('%s (data/b853_gate_read_%s.txt :%d) %s' % (k, k, at[0] + 1, ' '.join(txt).strip()[:420]))
     return out
 
 
@@ -129,10 +130,15 @@ DEFAULTS = (
 )
 STOPS = 'NOT USED: no stop'   # ### set at the close where a stop is met
 DOUBTS = 'NOT USED'           # ### set at the close where a doubt is entered as an event
-CHAIN_READS = ('the boundaries of the act, each with the call that followed it, read from the session file`s assistant rows by scratch cmds853.py '
-               '(the replayed request rows set aside): :742 (15:27:14Z) the chain read the first call (:795, its usage, then :808, the read), then a Glob (:814), '
-               'a cat of b852`s restatement scratch (:823) and a scratch write with a read of sizes (:832) before the restatement`s reads (:839), the author`s words and the refusals '
-               'bank read at :957 after the corrigendum`s commit, defect (d)')   # ### b853: set at each part`s close ((2)(gu))
+CHAIN_READS = ('the six boundaries of the act (tools/standing/chain.py read: WRITES LOST 0), each with the calls that followed it, read from the session file`s '
+               'assistant rows by scratch cmds853.py and after853.py (rows counted from 1; the replayed request rows set aside): '
+               ':742 (15:27:14Z) the chain read the first call (:796, its usage, then :809, the read), then a Glob and scratch reads before the restatement`s reads, defect (d) ; '
+               ':1383 (16:12:37Z) a read of the texts bank first (:1447), the chain read second (:1464), the restatement third (:1471), defect (g) ; '
+               ':2279 (16:33:48Z) a search of the keys tool first (:2368), the chain read second (:2388), the restatement third (:2395), defect (h) ; '
+               ':3383 (17:18:42Z) an Edit of the APTS gate read (:3460) and a scan and stage of it (:3461) first, the chain read third (:3480), defect (n) ; '
+               ':4796 (18:23:58Z) the chain read the first call (:4859), the restatement`s reads the second (:4876, :4881), as the rule has it ; '
+               ':5943 (19:41:04Z) a search of the defects bank first (:6024), the chain read second (:6043), defect (p) ; '
+               'one of six summaries met with the chain read and the restatement the next two calls')   # ### b853: set at the close from the six boundaries ((2)(gu))
 CARRIED3C = ()   # ### b853 step zero, (R463)(3)(c): a gate read has no default; each of the seven is made, none carried
 NOGATE = ()   # ### b853, (R463)(5)(a), (b): a paper whose row the builder's check refuses or the re-pin reader reads otherwise goes to no gate; set where one does
 
