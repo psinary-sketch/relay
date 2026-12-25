@@ -625,7 +625,7 @@ def gated_at():
     _r, head = git(CLONE, 'rev-parse', 'HEAD')
     head = head.strip()
     return (rh or head), ('the remote`s main read %s, HEAD %s, %s' % (rh[:8], head[:8], 'EQUAL' if rh == head else 'NOT EQUAL')) if rh else \
-        ('the remote not read (ls-remote exit %d): HEAD %s, b852`s closing read the remote`s main b1eb8df0' % (ex, head[:8]))   # ### b853 step zero: b850's figure 64c9cfc3 as carried, set to b852's closing
+        ('the remote not read (ls-remote exit %d): HEAD %s, b852`s closing read the remote`s main 49afe3a3' % (ex, head[:8]))   # ### b853 step zero: b852's figure b1eb8df0 as carried, set to b852's closing (the gated main at this act's start)
 
 
 def pp_at():
@@ -656,7 +656,7 @@ def part_papers(I, acct):
     P = PL.d_patterns(priv, ['REGISTRY.md', 'ERRATA.md'])
     T7 = p3_titles() or []
     LST, nent = b853_list()
-    out('## (4)(b) THE PAPERS, %d, IN THE ORDER OF b852`S LIST OF THE TWENTY INSIDE (data/b852_closing.txt :138-:157) AS THIS ACT`S %d ENTRIES LEAVE IT '
+    out('## (4)(b) THE PAPERS, %d, IN THE ORDER OF b852`S LIST OF THE TWENTY INSIDE (data/b852_closing.txt :175-:194) AS THIS ACT`S %d ENTRIES LEAVE IT '
         '(each earlier edition replaced by the edition entered, data/b853_safe.json) ; the gated repository at %s (%s) ; '
         'ERRATA.md and REGISTRY.md at %s ; the companions of (P3) by title: %d' % (len(LST), nent, gat[:8], gtxt, ppat[:8], len(T7)))
     out('')

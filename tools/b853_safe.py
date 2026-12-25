@@ -773,13 +773,13 @@ def selftest(*a):
          and restore_set_ok(['?? N.md', ' D E.md', ' M ' + M0], 'N.md', 'E.md') and restore_set_ok(['?? N.md', ' D E.md'], 'N.md', 'E.md')
          and not restore_set_ok(['A  N.md', ' D E.md', ' M ' + M0], 'N.md', 'E.md') and not restore_set_ok(['?? N.md', ' D E.md', ' M Z.md'], 'N.md', 'E.md')
          and not restore_set_ok(['?? N.md', ' M ' + M0], 'N.md', 'E.md'))
-    case('(19) the sixteen keys are the gate tool`s, in its order, with its titles, papers and earlier editions; no new entry, each key`s '
+    case('(19) the seven keys are the gate tool`s, in its order, with its titles, papers and earlier editions; no new entry, each key`s '
          'earlier edition a paper`s name and no two the same',
-         lambda: ORDER == GT.ORDER and len(ORDER) == 16 and TITLES == GT.TITLES
+         lambda: ORDER == GT.ORDER and len(ORDER) == 7 and TITLES == GT.TITLES
          and EDITIONS == GT.EDITIONS and EARLIER == GT.EARLIER and set(EARLIER) == set(ORDER) and COMPANIONS == ()
-         and all(EARLIER[k].endswith('.md') and EARLIER[k] not in NOT_PAPERS for k in EARLIER) and len(set(EARLIER.values())) == 16)
+         and all(EARLIER[k].endswith('.md') and EARLIER[k] not in NOT_PAPERS for k in EARLIER) and len(set(EARLIER.values())) == 7)
     case('(20) (S)(4) PLANTED, the addition b782 made, kept as a control: the changed set the new file and the maps moved, no removal; a set with '
-         'a removal refused; one paper more than the parent`s; each of the sixteen editions read with its earlier edition, none with none',
+         'a removal refused; one paper more than the parent`s; each of the seven editions read with its earlier edition, none with none',
          lambda: changed_want('N.md', None) == sorted(['N.md'] + list(MAPS)) and changed_ok(['N.md', M0, M1], 'N.md', None)
          and not changed_ok(['N.md', 'E.md', M0], 'N.md', None) and papers_want(['GATE.md', 'P.md', 'Q.md'] + list(MAPS), None) == 3
          and all(earlier_state(k)[0] == EARLIER.get(k) for k in ORDER) and [k for k in ORDER if earlier_state(k)[0] is None] == [])
@@ -792,7 +792,7 @@ def selftest(*a):
         M = list(SL)
         M[n - 1] = M[n - 1] + ' ' + s
         return NL.join(M)
-    case('(21) each of the sixteen papers at the papers` HEAD read, none empty; the screen passing each, none carrying an identifier kind; no '
+    case('(21) each of the seven papers at the papers` HEAD read, none empty; the screen passing each, none carrying an identifier kind; no '
          'placing at this act (placed now: %s)' % (', '.join(sorted(PLACED)) or 'none'),
          lambda: all(b for b in blobs6) and all(ids_screen(k, b.decode('utf-8')) == [] for k, b in zip(ORDER, blobs6))
          and all(BG.ids_hit(b.decode('utf-8')) == [] for k, b in zip(ORDER, blobs6)) and PLACED == {})

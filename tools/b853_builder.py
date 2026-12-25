@@ -152,7 +152,7 @@ def main(argv):
     stamp = time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())
     eds = [e for e in json.load(io.open(os.path.join(RELAY, 'data', 'b853_editions.json'), encoding='utf-8'))['papers']
            if e.get('verdict') == 'EQUAL']   # ### (5): the editions written, nineteen; the control paper's composition differs by (4)(a)
-    if len(eds) != 16:   # ### b853 ((R463)(2)(gp), (5)(b)): the sixteen editions written, each in its predecessor's place among the twenty inside; the count and the bank's labels set, nothing else (scratch setbuilder852.py)
+    if len(eds) != 7:   # ### b853 ((R463)(2)(gs), (5)(b)): the seven editions written, each in its predecessor's place among the twenty inside; the count and the bank's labels set, nothing else (scratch setrest853.py)
         die('THE EDITIONS BANK NAMES %d EDITIONS WRITTEN, NOT 16' % len(eds))
     if TW:
         acc = [e for e in json.load(io.open(os.path.join(RELAY, 'data', 'b853_editions_accepted.json'), encoding='utf-8'))['papers']
@@ -257,10 +257,10 @@ def main(argv):
           ('REFUSED 0, THE ACT GOES ON' if held else 'REFUSED %d (%s)' % (len(r2[1]), ', '.join(named))) if (c1 and c3) else 'NOT READ',
           len(r2[3])))
     txt = '\n'.join(OUT) + '\n'
-    txt = txt.replace('THE NINETEEN EDITIONS', 'THE SIXTEEN EDITIONS').replace('THE NINETEEN', 'THE SIXTEEN EDITIONS').replace(
-        'the nineteen editions', 'the sixteen editions').replace(
+    txt = txt.replace('THE NINETEEN EDITIONS', 'THE SEVEN EDITIONS').replace('THE NINETEEN', 'THE SEVEN EDITIONS').replace(
+        'the nineteen editions', 'the seven editions').replace(
         '; (N2) HOLDS', '; (5)(b) THE ACT GOES ON ; (N3) IN ITS PART HOLDS').replace('; (N2) DOES NOT HOLD', '; (5)(b) CARRIED BY THE CLOSING ; (N3) DOES NOT HOLD').replace(
-        'beside the edition v7.10', 'beside the edition v7.36')   # ### b853: the labels of the bank set for this act's sixteen editions; A Place to Stand v7.36 takes v7.35's place, beside which the firing control adds v7.0
+        'beside the edition v7.10', 'beside the edition v7.37')   # ### b853: the labels of the bank set for this act's seven editions; A Place to Stand v7.37 takes v7.36's place, beside which the firing control adds v7.0
     # ### b823's line, as history (carried as b853): ... 'THE FIVE EDITIONS' ... .replace('beside the edition v7.10', 'beside the edition v7.16')
     # ### b822's line, as history (carried as b853): ... 'THE TEN EDITIONS' ... .replace('beside the edition v7.10', 'beside the edition v7.14')
     # ### b822's line, as history: ... 'THE TWENTY EDITIONS' ... .replace('beside the edition v7.10', 'beside the edition v7.13')
