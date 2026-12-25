@@ -1,0 +1,191 @@
+b852 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b851_ledgerlines.py -> tools/b852_ledgerlines.py (2026-12-25T01:39:56Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b851 -> b852, b850 -> b851, R461 -> R462, R460 -> R461); 234 lines, 71 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b851_tool_repairs.txt AND data/b851_repairdiff_ledgerlines.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b851; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b851_ledgerlines.py
+  +++ tools/b852_ledgerlines.py
+  @@ -2,1 +2,1 @@
+  -"""tools/b851_ledgerlines.py -- b851, (R461)(9): THIS ACT'S LEDGER LINE [L1] TO OPEN_TRAILS.md.
+  +"""tools/b852_ledgerlines.py -- b852, (R462)(9): THIS ACT'S LEDGER LINE [L1] TO OPEN_TRAILS.md.
+  @@ -4,3 +4,3 @@
+  -b851's own: carried from tools/b850_ledgerlines.py by the standing carry (data/b851_carry_ledgerlines.txt; b850 -> b851, b849 -> b850,
+  -R460 -> R461, R459 -> R460) and set at step zero by scratch setledger851.py ((R461)(2)(gm)) to this act's name, counts and page: one mode,
+  -own; b850's [L1] stands at OPEN_TRAILS.md :21042 already. Its form is b850's -- the paragraph the line of block [L] with the seat's figures
+  +b852's own: carried from tools/b851_ledgerlines.py by the standing carry (data/b852_carry_ledgerlines.txt; b851 -> b852, b849 -> b851,
+  +R461 -> R462, R459 -> R461) and set at step zero by scratch setledger851.py ((R462)(2)(gm)) to this act's name, counts and page: one mode,
+  +own; b851's [L1] stands at OPEN_TRAILS.md :21042 already. Its form is b851's -- the paragraph the line of block [L] with the seat's figures
+  @@ -10,1 +10,1 @@
+  -  own  (R461)(9): this act's [L1] of data/b851_texts.txt (:10) with its figures from this act's banks: the keys and editions, the re-pin
+  +  own  (R462)(9): this act's [L1] of data/b852_texts.txt (:10) with its figures from this act's banks: the keys and editions, the re-pin
+  @@ -17,1 +17,1 @@
+  -       ABSENT and the write is refused. Banks data/b851_ledgerlines.txt and .json.
+  +       ABSENT and the write is refused. Banks data/b852_ledgerlines.txt and .json.
+  @@ -19,1 +19,1 @@
+  -  python -X utf8 -I -u tools/b851_ledgerlines.py own dry|write
+  +  python -X utf8 -I -u tools/b852_ledgerlines.py own dry|write
+  @@ -40,1 +40,1 @@
+  -import b851_worklist as K   # noqa: E402
+  +import b852_worklist as K   # noqa: E402
+  @@ -49,1 +49,1 @@
+  -L1_HEAD = '[L1] THE SHORT ACT AFTER b850: THREE GATED PAPERS'
+  +L1_HEAD = '[L1] THE SHORT ACT AFTER b851: THREE GATED PAPERS'
+  @@ -68,2 +68,2 @@
+  -    """b851's [L1] composed: the texts' line :10 with the seat's figures from this act's banks, each by a needle found once"""
+  -    TXB = rd('b851_texts.txt')
+  +    """b852's [L1] composed: the texts' line :10 with the seat's figures from this act's banks, each by a needle found once"""
+  +    TXB = rd('b852_texts.txt')
+  @@ -71,1 +71,1 @@
+  -    case(sha(TXB.encode('utf-8')).startswith(TEXTS_SHA), 'b851`s texts at their banked bytes (%s)' % TEXTS_SHA)
+  +    case(sha(TXB.encode('utf-8')).startswith(TEXTS_SHA), 'b852`s texts at their banked bytes (%s)' % TEXTS_SHA)
+  @@ -73,1 +73,1 @@
+  -         'b851`s block [L] at :9 to :11, its [L1] at :10')
+  +         'b852`s block [L] at :9 to :11, its [L1] at :10')
+  @@ -83,3 +83,3 @@
+  -    keys = one('b851_editions.txt', r'KEYS (\d+) IN 3 PAPERS \(GROUP N (\d+) ; VERSION (\d+)\) ; APPLIED (\d+) ; RETURNED UNDER \(4\)\(b\) 0 ; RETURNED UNDER \(4\)\(d\) 0', 'the keys')
+  -    eds = one('b851_editions.txt', r'EDITIONS WRITTEN (\d+) OF 3, EACH A NEW FILE BESIDE ITS SOURCE ; READ BACK EQUAL (\d+)', 'the editions')
+  -    # ### b851: the two needles are b850's as its banks were written; each is read again against this act's bank when written (b842's defect
+  +    keys = one('b852_editions.txt', r'KEYS (\d+) IN 3 PAPERS \(GROUP N (\d+) ; VERSION (\d+)\) ; APPLIED (\d+) ; RETURNED UNDER \(4\)\(b\) 0 ; RETURNED UNDER \(4\)\(d\) 0', 'the keys')
+  +    eds = one('b852_editions.txt', r'EDITIONS WRITTEN (\d+) OF 3, EACH A NEW FILE BESIDE ITS SOURCE ; READ BACK EQUAL (\d+)', 'the editions')
+  +    # ### b852: the two needles are b851's as its banks were written; each is read again against this act's bank when written (b842's defect
+  @@ -87,5 +87,5 @@
+  -    rp = one('b851_repin.txt', r'ROWS (\d+) ; DISPOSITIONS (\d+): SAME (\d+), MOVED (\d+), STATEMENT DIFFERS 0, GONE 0, UNREAD 0', 'the re-pin reader')
+  -    bc = one('b851_builder_check.txt', r'THE TREATMENT OF \(5\)\) exit \d ; REFUSED LINES (\d+) ; NOTE LINES 0', 'the builder`s check')
+  -    case(rd('b851_builder_check.txt') is not None,
+  -         'the builder`s check bank written (each row it refuses read there when written, (R461)(5)(b))')
+  -    # ### b851: the three needles below are b850's as its banks were written (its reader's scan run again by its defect (f), its (5)(e) naming entries
+  +    rp = one('b852_repin.txt', r'ROWS (\d+) ; DISPOSITIONS (\d+): SAME (\d+), MOVED (\d+), STATEMENT DIFFERS 0, GONE 0, UNREAD 0', 'the re-pin reader')
+  +    bc = one('b852_builder_check.txt', r'THE TREATMENT OF \(5\)\) exit \d ; REFUSED LINES (\d+) ; NOTE LINES 0', 'the builder`s check')
+  +    case(rd('b852_builder_check.txt') is not None,
+  +         'the builder`s check bank written (each row it refuses read there when written, (R462)(5)(b))')
+  +    # ### b852: the three needles below are b851's as its banks were written (its reader's scan run again by its defect (f), its (5)(e) naming entries
+  @@ -93,4 +93,4 @@
+  -    sc = one('b851_reader_scan.txt', r'TABLE D HITS (\d+) ; TABLE E STRINGS (\d+) ;', 'the reader`s scan')   # ### b851: one run of the scan, its bank b851_reader_scan.txt (:91), no second run
+  -    se = one('b851_sentences.txt', r'READINGS (\d+)[^;]* ; THE KEYS THAT REMOVE \d+, DIFFERS \d+ ; SAME (\d+) ; DIFFERS (\d+) \(at \(i\).*?\) ; NOT APPLICABLE (\d+)', 'the check of (5)(d)')   # ### b851 component 2: set from the bank's own foot when it landed (relay 469e3d9a), the step-zero needle reading it 0 times (scratch needles849.py, yield 1)
+  -    # ### b851 component 6: the foot's NOT READ WITH ITS CAUSE read beside, so that the four parts sum to the readings (56 + 3 + 121 + 1 = 181)
+  -    snr = one('b851_sentences.txt', r'; NOT READ WITH ITS CAUSE (\d+) ;', 'the check of (5)(d), its readings not read with their cause')
+  +    sc = one('b852_reader_scan.txt', r'TABLE D HITS (\d+) ; TABLE E STRINGS (\d+) ;', 'the reader`s scan')   # ### b852: one run of the scan, its bank b852_reader_scan.txt (:91), no second run
+  +    se = one('b852_sentences.txt', r'READINGS (\d+)[^;]* ; THE KEYS THAT REMOVE \d+, DIFFERS \d+ ; SAME (\d+) ; DIFFERS (\d+) \(at \(i\).*?\) ; NOT APPLICABLE (\d+)', 'the check of (5)(d)')   # ### b852 component 2: set from the bank's own foot when it landed (relay 469e3d9a), the step-zero needle reading it 0 times (scratch needles849.py, yield 1)
+  +    # ### b852 component 6: the foot's NOT READ WITH ITS CAUSE read beside, so that the four parts sum to the readings (56 + 3 + 121 + 1 = 181)
+  +    snr = one('b852_sentences.txt', r'; NOT READ WITH ITS CAUSE (\d+) ;', 'the check of (5)(d), its readings not read with their cause')
+  @@ -100,1 +100,1 @@
+  -    # ### b851 step zero: no entry is written at this act ((R461)(5)(e)); the needle reads the papers and the names standing twice, read again
+  +    # ### b852 step zero: no entry is written at this act ((R462)(5)(e)); the needle reads the papers and the names standing twice, read again
+  @@ -102,8 +102,8 @@
+  -    # ### b851 step zero, (R461)(5)(d): the two readings at Tate's thesis, the foot the seat's scratch for (5)(d) writes, read against the bank when written
+  -    tt = one('b851_sentences.txt', r'THE THREE STATEMENTS: SAME (\d+) ; DIFFERS (\d+) ; NOT READ (\d+) ; THE REFERENCE LINE NAMES BOTH SECTIONS: (\w+)', 'the two readings of (5)(d) at Tate`s thesis')
+  -    gl = one('b851_glossary.txt', r'\(5\)\(e\): PAPERS (\d+) ; EDITIONS \d+ ; STANDING \d+ ; TWICE (\d+)', 'the comparison of (5)(e)')
+  -    # ### b851 component 6: the needle set to the search bank's own foot (data/b851_search.txt :68), the step-zero needle b850's form
+  -    sr = one('b851_search.txt', r'\(7\): PAPERS \d+ ; LINES PRINTED (\d+) ; ITEMS (\d+) ; PLACES BESIDE THE ITEMS (\d+) ; UNREAD 0', 'the search of (7)')
+  -    rg = one('b851_registry.txt', r'REGISTRY BLOCKS (\d+), EACH NAMING ITS EDITION THE COPY OF RECORD', 'the registry blocks')
+  -    eo = one('b851_errata.txt', r'DATED LINES (\d+) ; ENTRIES FILED 0 ; ERRATA\.md :(\d+) TO :(\d+) ; READ BACK EQUAL', 'this act`s dated lines')
+  -    # ### b851, (R461)(9) and (16): [L1] after the banks of (16); each needle is the foot the records tool of b824 writes, carried, and the
+  +    # ### b852 step zero, (R462)(5)(d): the two readings at Tate's thesis, the foot the seat's scratch for (5)(d) writes, read against the bank when written
+  +    tt = one('b852_sentences.txt', r'THE THREE STATEMENTS: SAME (\d+) ; DIFFERS (\d+) ; NOT READ (\d+) ; THE REFERENCE LINE NAMES BOTH SECTIONS: (\w+)', 'the two readings of (5)(d) at Tate`s thesis')
+  +    gl = one('b852_glossary.txt', r'\(5\)\(e\): PAPERS (\d+) ; EDITIONS \d+ ; STANDING \d+ ; TWICE (\d+)', 'the comparison of (5)(e)')
+  +    # ### b852 component 6: the needle set to the search bank's own foot (data/b852_search.txt :68), the step-zero needle b851's form
+  +    sr = one('b852_search.txt', r'\(7\): PAPERS \d+ ; LINES PRINTED (\d+) ; ITEMS (\d+) ; PLACES BESIDE THE ITEMS (\d+) ; UNREAD 0', 'the search of (7)')
+  +    rg = one('b852_registry.txt', r'REGISTRY BLOCKS (\d+), EACH NAMING ITS EDITION THE COPY OF RECORD', 'the registry blocks')
+  +    eo = one('b852_errata.txt', r'DATED LINES (\d+) ; ENTRIES FILED 0 ; ERRATA\.md :(\d+) TO :(\d+) ; READ BACK EQUAL', 'this act`s dated lines')
+  +    # ### b852, (R462)(9) and (16): [L1] after the banks of (16); each needle is the foot the records tool of b824 writes, carried, and the
+  @@ -111,6 +111,6 @@
+  -    # ### b851: the two needles are b850's records tool's footers (data/b850_records.txt), read against this act's bank when written
+  -    rk = one('b851_records.txt', r'\(4\)\(a\) THE KERNELS: \d+ AT \d+ TAGS, BLOCKS (\d+) ; TAGS AT THE REMOTE NAMING THE MAP`S COMMIT (\d+) ; ARCHIVES THE SAME AT TWO MAKINGS (\d+) ;', 'the kernels of (16)')
+  -    rpp = one('b851_records.txt', r'\(4\)\(b\) THE PAPERS: BLOCKS (\d+) ; THE SAME AS THE LIST AS THIS ACT`S ENTRIES LEAVE IT (\d+) ;', 'the papers of (16)')
+  -    rl = one('b851_relations.txt', r'\(5\)\(a\) RELATIONS (\d+):', 'the relations of (16)')
+  -    ck = one('b851_checks.txt', r'\(6\)\(a\): PAPERS (\d+) ; EQUAL (\d+) ; DIFFERS (\d+) ; NOT READ (\d+)\.', 'the checks of (16)')
+  -    ri = one('b851_rows_in_prints.txt', r'THE ROWS IN THE PRINTS: PAPERS 20 ; ROWS (\d+) ; DECLARATIONS (\d+) ; FOUND AT ITS TAG (\d+) ; FOUND AT AN EARLIER TAG (\d+) ; A DEFINITION, NO LINE (\d+) ; NOT FOUND IN A BANKED PRINT (\d+)', 'the table of (16)(d)')
+  +    # ### b852: the two needles are b851's records tool's footers (data/b851_records.txt), read against this act's bank when written
+  +    rk = one('b852_records.txt', r'\(4\)\(a\) THE KERNELS: \d+ AT \d+ TAGS, BLOCKS (\d+) ; TAGS AT THE REMOTE NAMING THE MAP`S COMMIT (\d+) ; ARCHIVES THE SAME AT TWO MAKINGS (\d+) ;', 'the kernels of (16)')
+  +    rpp = one('b852_records.txt', r'\(4\)\(b\) THE PAPERS: BLOCKS (\d+) ; THE SAME AS THE LIST AS THIS ACT`S ENTRIES LEAVE IT (\d+) ;', 'the papers of (16)')
+  +    rl = one('b852_relations.txt', r'\(5\)\(a\) RELATIONS (\d+):', 'the relations of (16)')
+  +    ck = one('b852_checks.txt', r'\(6\)\(a\): PAPERS (\d+) ; EQUAL (\d+) ; DIFFERS (\d+) ; NOT READ (\d+)\.', 'the checks of (16)')
+  +    ri = one('b852_rows_in_prints.txt', r'THE ROWS IN THE PRINTS: PAPERS 20 ; ROWS (\d+) ; DECLARATIONS (\d+) ; FOUND AT ITS TAG (\d+) ; FOUND AT AN EARLIER TAG (\d+) ; A DEFINITION, NO LINE (\d+) ; NOT FOUND IN A BANKED PRINT (\d+)', 'the table of (16)(d)')
+  @@ -118,4 +118,4 @@
+  -    # ### b851: the gate reads are three, each of the three to the gate ((R461)(6)); an amendment bank of (6)(b) beside a
+  -    # ### read (data/b851_gate_read_<KEY>_amend.txt) gives that paper's items after it, the read banked standing unedited
+  -    for p in sorted(glob.glob(os.path.join(D, 'b851_gate_read_*.txt'))):
+  -        k = os.path.basename(p)[len('b851_gate_read_'):-4]
+  +    # ### b852: the gate reads are three, each of the three to the gate ((R462)(6)); an amendment bank of (6)(b) beside a
+  +    # ### read (data/b852_gate_read_<KEY>_amend.txt) gives that paper's items after it, the read banked standing unedited
+  +    for p in sorted(glob.glob(os.path.join(D, 'b852_gate_read_*.txt'))):
+  +        k = os.path.basename(p)[len('b852_gate_read_'):-4]
+  @@ -127,1 +127,1 @@
+  -        ap = os.path.join(D, 'b851_gate_read_%s_amend.txt' % k)
+  +        ap = os.path.join(D, 'b852_gate_read_%s_amend.txt' % k)
+  @@ -132,1 +132,1 @@
+  -    CARRIED = ()   # ### b851 step zero, (R461)(3)(c): a gate read has no default, each of the three made, none carried
+  +    CARRIED = ()   # ### b852 step zero, (R462)(3)(c): a gate read has no default, each of the three made, none carried
+  @@ -135,1 +135,1 @@
+  -    SF = rd('b851_safe.txt') or ''
+  +    SF = rd('b852_safe.txt') or ''
+  @@ -139,1 +139,1 @@
+  -    AN = rd('b851_author_answers.txt') or ''
+  +    AN = rd('b852_author_answers.txt') or ''
+  @@ -152,8 +152,8 @@
+  -         "`data/b851_editions.txt`); the re-pin reader read %s "
+  -         "dispositions of %s rows, %s SAME and %s MOVED (relay `data/b851_repin.txt`); the map's builder in "
+  -         "its check mode refused %s row(s) of the three editions (relay `data/b851_builder_check.txt`); the "
+  -         "reader's scan printed %s hits in table D and %s strings of table E (relay `data/b851_reader_scan.txt`); of the %s readings of (5)(d), "
+  -         "%s SAME, %s DIFFERS, %s NOT APPLICABLE and %s NOT READ WITH ITS CAUSE, and at Tate`s thesis (SRC-32) of its three statements %s SAME, %s DIFFERS and %s not read, the reference line naming both sections %s (relay `data/b851_sentences.txt`); the Glossaries of the %s papers read for a name standing twice found %s (relay `data/b851_glossary.txt`); the search of the twenty as they would stand inside printed %s lines and %s items "
+  -         "(relay `data/b851_search.txt`); the gates printed %d item(s) in %d paper(s)%s; %d entered, %d carried%s; the gated repository at %s, "
+  -         "twenty papers, private, the two maps rebuilt (relay `data/b851_safe.txt`); %s registry blocks (relay `data/b851_registry.txt`) and %s "
+  -         "dated lines of ERRATA at :%s to :%s (relay `data/b851_errata.txt`); the records of the deposit prepared again as banks and none opened: "
+  +         "`data/b852_editions.txt`); the re-pin reader read %s "
+  +         "dispositions of %s rows, %s SAME and %s MOVED (relay `data/b852_repin.txt`); the map's builder in "
+  +         "its check mode refused %s row(s) of the three editions (relay `data/b852_builder_check.txt`); the "
+  +         "reader's scan printed %s hits in table D and %s strings of table E (relay `data/b852_reader_scan.txt`); of the %s readings of (5)(d), "
+  +         "%s SAME, %s DIFFERS, %s NOT APPLICABLE and %s NOT READ WITH ITS CAUSE, and at Tate`s thesis (SRC-32) of its three statements %s SAME, %s DIFFERS and %s not read, the reference line naming both sections %s (relay `data/b852_sentences.txt`); the Glossaries of the %s papers read for a name standing twice found %s (relay `data/b852_glossary.txt`); the search of the twenty as they would stand inside printed %s lines and %s items "
+  +         "(relay `data/b852_search.txt`); the gates printed %d item(s) in %d paper(s)%s; %d entered, %d carried%s; the gated repository at %s, "
+  +         "twenty papers, private, the two maps rebuilt (relay `data/b852_safe.txt`); %s registry blocks (relay `data/b852_registry.txt`) and %s "
+  +         "dated lines of ERRATA at :%s to :%s (relay `data/b852_errata.txt`); the records of the deposit prepared again as banks and none opened: "
+  @@ -161,2 +161,2 @@
+  -         "the list of the twenty as this act's entries leave it (relay `data/b851_records.txt`), %s relations by name (relay `data/b851_relations.txt`), of the %s papers inside %s equal to "
+  -         "their copies of record, %s differing and %s not read (relay `data/b851_checks.txt`); the table of (16)(d) read %s rows and %s declarations: "
+  +         "the list of the twenty as this act's entries leave it (relay `data/b852_records.txt`), %s relations by name (relay `data/b852_relations.txt`), of the %s papers inside %s equal to "
+  +         "their copies of record, %s differing and %s not read (relay `data/b852_checks.txt`); the table of (16)(d) read %s rows and %s declarations: "
+  @@ -164,1 +164,1 @@
+  -         "(relay `data/b851_rows_in_prints.txt`). Entered under `(R461)`(9)." % (
+  +         "(relay `data/b852_rows_in_prints.txt`). Entered under `(R462)`(9)." % (
+  @@ -167,1 +167,1 @@
+  -             (', the question of (6)(e) its wait %d s set apart from the ceiling (relay `data/b851_author_answers.txt`)' % wait) if t0 else '',
+  +             (', the question of (6)(e) its wait %d s set apart from the ceiling (relay `data/b852_author_answers.txt`)' % wait) if t0 else '',
+  @@ -169,1 +169,1 @@
+  -    return [('L1', 10, TX[9] + F + ' (relay `data/b851_texts.txt` :10)')]
+  +    return [('L1', 10, TX[9] + F + ' (relay `data/b852_texts.txt` :10)')]
+  @@ -183,3 +183,3 @@
+  -         'OPEN_TRAILS.md ends at :%d with b850`s [L1] (%d line ends)' % (OT_END, ot.count(b'\n')))
+  -    case('Entered under `(R461)`(9)' not in ot.decode('utf-8'), 'OPEN_TRAILS.md holds no line of (R461)(9)')
+  -    case(not OL[OT_END - 3].startswith(OT_LAST), 'PLANTED (negative): :%d read as b850`s [L1] fails' % (OT_END - 2))
+  +         'OPEN_TRAILS.md ends at :%d with b851`s [L1] (%d line ends)' % (OT_END, ot.count(b'\n')))
+  +    case('Entered under `(R462)`(9)' not in ot.decode('utf-8'), 'OPEN_TRAILS.md holds no line of (R462)(9)')
+  +    case(not OL[OT_END - 3].startswith(OT_LAST), 'PLANTED (negative): :%d read as b851`s [L1] fails' % (OT_END - 2))
+  @@ -188,1 +188,1 @@
+  -        case(len(paras) == 1 and paras[0][2].startswith(L1_HEAD) and paras[0][2].count('Entered under `(R461)`(9)') == 1,
+  +        case(len(paras) == 1 and paras[0][2].startswith(L1_HEAD) and paras[0][2].count('Entered under `(R462)`(9)') == 1,
+  @@ -195,1 +195,1 @@
+  -    print('b851 -- (R461)(9): THIS ACT`S LEDGER LINE FOR OPEN_TRAILS.md, mode own, %s (%s)' % (how, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  +    print('b852 -- (R462)(9): THIS ACT`S LEDGER LINE FOR OPEN_TRAILS.md, mode own, %s (%s)' % (how, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  @@ -217,1 +217,1 @@
+  -    bank = ['b851 -- (R461)(9): THIS ACT`S LEDGER LINE [L1] APPENDED TO OPEN_TRAILS.md BY tools/b851_ledgerlines.py own write (%s)' % stamp, '',
+  +    bank = ['b852 -- (R462)(9): THIS ACT`S LEDGER LINE [L1] APPENDED TO OPEN_TRAILS.md BY tools/b852_ledgerlines.py own write (%s)' % stamp, '',
+  @@ -219,1 +219,1 @@
+  -            "  [L1] b851`s texts :10 -> OPEN_TRAILS.md :%d, sha256 %s" % (n, rows[0]['sha'])]
+  +            "  [L1] b852`s texts :10 -> OPEN_TRAILS.md :%d, sha256 %s" % (n, rows[0]['sha'])]
+  @@ -222,1 +222,1 @@
+  -    with io.open(os.path.join(D, 'b851_ledgerlines.txt'), 'x', encoding='utf-8', newline='\n') as f:
+  +    with io.open(os.path.join(D, 'b852_ledgerlines.txt'), 'x', encoding='utf-8', newline='\n') as f:
+  @@ -224,2 +224,2 @@
+  -    with io.open(os.path.join(D, 'b851_ledgerlines.json'), 'x', encoding='utf-8', newline='\n') as f:
+  -        json.dump(dict(act='b851', mode='own', rows=rows, before=sha(ot), after=sha(new), read_back=eq), f, indent=1)
+  +    with io.open(os.path.join(D, 'b852_ledgerlines.json'), 'x', encoding='utf-8', newline='\n') as f:
+  +        json.dump(dict(act='b852', mode='own', rows=rows, before=sha(ot), after=sha(new), read_back=eq), f, indent=1)
+
+### ### **CARRIED tools/b852_ledgerlines.py ; LINES 234 ; CHANGED BY THE SUBSTITUTION 71 ; REPAIR SPANS AT b851 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**
