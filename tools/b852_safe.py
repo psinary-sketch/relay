@@ -1,5 +1,10 @@
 # -*- coding: utf-8 -*-
-"""b852, (R462)(6)(d), set at its gates` close (18:17Z) by scratch setsafe851.py: WORDS the three whose gate reads print no item
+"""b852, (R462)(6)(d), set at its gates` close (04:24Z, the sixteenth read pushed at relay 826fecff) by the Edit tool: WORDS the thirteen
+whose gate reads print no item (PATHS, OPP, ALP, EPS, WSC, RES, EXH, EXCL, SI, SIL, THIRD, PAIR, SIMP), each on the ruling`s delivery;
+APTS, SEVEN and ARITY, whose gate reads print an item, wait on the one question of (6)(e); controls (6) and (22) set to this act`s
+edition of The Exclusion Argument, v1.17 (30949 bytes, 1f6f165e51acb953; relay data/b852_gate_EXCL.txt :4); the counts of (19), (20)
+and (21) set to sixteen, the gate tool`s order. The paragraph below is the carry`s, as set at b851`s last gates and carried:
+b852, (R462)(6)(d), set at its gates` close (18:17Z) by scratch setsafe851.py: WORDS the three whose gate reads print no item
 (THIRD, APTS, EXCL), each on the ruling`s delivery, The Third Identity Element v4.16 in the place of v4.14 by (2)(gm); controls (6)
 and (22) set to this act`s edition of The Exclusion Argument, v1.16 (29970 bytes, b0661818151bdbed; relay data/b852_gate_EXCL.txt :4);
 the counts of (19), (20) and (21) set to three, the gate tool`s order. The paragraph below is b851`s, set at b851:
@@ -149,16 +154,24 @@ SHORTQ = {   # ### b844 defects (e): each paper's short name as the question of 
     'EXCL': 'The Exclusion Argument', 'ARITY': 'Index Arity', 'INV': 'Invariance Barriers', 'SIMP': 'Simplicity', 'SI': 'Spectral Inertness', 'ALP': 'The Alpöge Archive',
     'SEVEN': 'The Instructions', 'LEVEL': 'The Level Curves', 'PAIR': 'The Pair', 'RES': 'The Residue', 'US': 'The Unconditional Surround',
     'THIRD': 'The Third Identity Element', 'OPP': 'Weil Positivity', 'WSC': 'Which Structure'}
+C6L = '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'   # ### once in each of the thirteen reads (b852, the Grep tool: 13 files, 1 each)
 WORDS = {
-    # ### b852, (R462)(6)(d): the three, each gate read printing no item, on the ruling`s delivery: the needle the clause`s own
+    # ### b852, (R462)(6)(d): the thirteen, each gate read printing no item, on the ruling`s delivery: the needle the clause`s own
     # ### sentence, standing once in the ferry; the carrier the seat`s own gate read, holding its line "## THE ITEMS: 0" once (relay
-    # ### data/b852_gate_read_<KEY>.txt). The Third Identity Element v4.16 enters in the place of v4.14 ((2)(gm)).
-    'THIRD': (FERRY, 'data/b852_gate_read_THIRD.txt', C6C, '(6)(d)',
-        '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
-    'APTS': (FERRY, 'data/b852_gate_read_APTS.txt', C6C, '(6)(d)',
-        '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
-    'EXCL': (FERRY, 'data/b852_gate_read_EXCL.txt', C6C, '(6)(d)',
-        '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'),
+    # ### data/b852_gate_read_<KEY>.txt). APTS, SEVEN and ARITY take no word here: each waits on the one question of (6)(e).
+    'PATHS': (FERRY, 'data/b852_gate_read_PATHS.txt', C6C, '(6)(d)', C6L),
+    'OPP': (FERRY, 'data/b852_gate_read_OPP.txt', C6C, '(6)(d)', C6L),
+    'ALP': (FERRY, 'data/b852_gate_read_ALP.txt', C6C, '(6)(d)', C6L),
+    'EPS': (FERRY, 'data/b852_gate_read_EPS.txt', C6C, '(6)(d)', C6L),
+    'WSC': (FERRY, 'data/b852_gate_read_WSC.txt', C6C, '(6)(d)', C6L),
+    'RES': (FERRY, 'data/b852_gate_read_RES.txt', C6C, '(6)(d)', C6L),
+    'EXH': (FERRY, 'data/b852_gate_read_EXH.txt', C6C, '(6)(d)', C6L),
+    'EXCL': (FERRY, 'data/b852_gate_read_EXCL.txt', C6C, '(6)(d)', C6L),
+    'SI': (FERRY, 'data/b852_gate_read_SI.txt', C6C, '(6)(d)', C6L),
+    'SIL': (FERRY, 'data/b852_gate_read_SIL.txt', C6C, '(6)(d)', C6L),
+    'THIRD': (FERRY, 'data/b852_gate_read_THIRD.txt', C6C, '(6)(d)', C6L),
+    'PAIR': (FERRY, 'data/b852_gate_read_PAIR.txt', C6C, '(6)(d)', C6L),
+    'SIMP': (FERRY, 'data/b852_gate_read_SIMP.txt', C6C, '(6)(d)', C6L),
 }
 
 # ### a word typed by the author in place of a menu's answer: none at this act yet; '_T' is the planted control's alone (selftest (24))
@@ -694,8 +707,8 @@ def selftest(*a):
     path, n, s16 = gate_edition('EXCL')
     ed = edition('EXCL')[1]
     case('(6) EXCL`s edition read from its gate bank`s line 4, at the papers` HEAD, equal to its working file, its size and digest the gate`s '
-         'and the editions bank`s (29970 bytes, b0661818151bdbed; b852: relay data/b852_gate_EXCL.txt :4, v1.16)', lambda: path == EDITIONS['EXCL'] and len(ed) == n == 29970
-         and sha(ed).startswith(s16) and s16 == 'b0661818151bdbed')
+         'and the editions bank`s (30949 bytes, 1f6f165e51acb953; b852: relay data/b852_gate_EXCL.txt :4, v1.17)', lambda: path == EDITIONS['EXCL'] and len(ed) == n == 30949
+         and sha(ed).startswith(s16) and s16 == '1f6f165e51acb953')
     case('(7) PLANTED: the edition with one byte changed refused, by its digest', lambda: not check_edition(ed[:-1] + b'X', ed[:-1] + b'X', n, s16))
     case('(8) PLANTED: a working file unlike its blob refused', lambda: not check_edition(ed, ed + b'\n', n, s16))
     case('(9) the identifier scan reads a planted needle and the edition clean', lambda: not BG.ids_hit(ed.decode('utf-8'))
@@ -752,13 +765,13 @@ def selftest(*a):
          and restore_set_ok(['?? N.md', ' D E.md', ' M ' + M0], 'N.md', 'E.md') and restore_set_ok(['?? N.md', ' D E.md'], 'N.md', 'E.md')
          and not restore_set_ok(['A  N.md', ' D E.md', ' M ' + M0], 'N.md', 'E.md') and not restore_set_ok(['?? N.md', ' D E.md', ' M Z.md'], 'N.md', 'E.md')
          and not restore_set_ok(['?? N.md', ' M ' + M0], 'N.md', 'E.md'))
-    case('(19) the three keys are the gate tool`s, in its order, with its titles, papers and earlier editions; no new entry, each key`s '
+    case('(19) the sixteen keys are the gate tool`s, in its order, with its titles, papers and earlier editions; no new entry, each key`s '
          'earlier edition a paper`s name and no two the same',
-         lambda: ORDER == GT.ORDER and len(ORDER) == 3 and TITLES == GT.TITLES
+         lambda: ORDER == GT.ORDER and len(ORDER) == 16 and TITLES == GT.TITLES
          and EDITIONS == GT.EDITIONS and EARLIER == GT.EARLIER and set(EARLIER) == set(ORDER) and COMPANIONS == ()
-         and all(EARLIER[k].endswith('.md') and EARLIER[k] not in NOT_PAPERS for k in EARLIER) and len(set(EARLIER.values())) == 3)
+         and all(EARLIER[k].endswith('.md') and EARLIER[k] not in NOT_PAPERS for k in EARLIER) and len(set(EARLIER.values())) == 16)
     case('(20) (S)(4) PLANTED, the addition b782 made, kept as a control: the changed set the new file and the maps moved, no removal; a set with '
-         'a removal refused; one paper more than the parent`s; each of the three editions read with its earlier edition, none with none',
+         'a removal refused; one paper more than the parent`s; each of the sixteen editions read with its earlier edition, none with none',
          lambda: changed_want('N.md', None) == sorted(['N.md'] + list(MAPS)) and changed_ok(['N.md', M0, M1], 'N.md', None)
          and not changed_ok(['N.md', 'E.md', M0], 'N.md', None) and papers_want(['GATE.md', 'P.md', 'Q.md'] + list(MAPS), None) == 3
          and all(earlier_state(k)[0] == EARLIER.get(k) for k in ORDER) and [k for k in ORDER if earlier_state(k)[0] is None] == [])
@@ -771,7 +784,7 @@ def selftest(*a):
         M = list(SL)
         M[n - 1] = M[n - 1] + ' ' + s
         return NL.join(M)
-    case('(21) each of the three papers at the papers` HEAD read, none empty; the screen passing each, none carrying an identifier kind; no '
+    case('(21) each of the sixteen papers at the papers` HEAD read, none empty; the screen passing each, none carrying an identifier kind; no '
          'placing at this act (placed now: %s)' % (', '.join(sorted(PLACED)) or 'none'),
          lambda: all(b for b in blobs6) and all(ids_screen(k, b.decode('utf-8')) == [] for k, b in zip(ORDER, blobs6))
          and all(BG.ids_hit(b.decode('utf-8')) == [] for k, b in zip(ORDER, blobs6)) and PLACED == {})
