@@ -3,7 +3,9 @@
 whose gate reads print no item (PATHS, OPP, ALP, EPS, WSC, RES, EXH, EXCL, SI, SIL, THIRD, PAIR, SIMP), each on the ruling`s delivery;
 APTS, SEVEN and ARITY, whose gate reads print an item, wait on the one question of (6)(e); controls (6) and (22) set to this act`s
 edition of The Exclusion Argument, v1.17 (30949 bytes, 1f6f165e51acb953; relay data/b852_gate_EXCL.txt :4); the counts of (19), (20)
-and (21) set to sixteen, the gate tool`s order. The paragraph below is the carry`s, as set at b851`s last gates and carried:
+and (21) set to sixteen, the gate tool`s order. On the answer of (6)(e) (data/b852_put_1.json, answered 05:05:21Z, "Enter each, items
+carried (Recommended)") APTS, SEVEN and ARITY set under (6)(e) by the Edit tool, a later commit. The paragraph below is the carry`s, as
+set at b851`s last gates and carried:
 b852, (R462)(6)(d), set at its gates` close (18:17Z) by scratch setsafe851.py: WORDS the three whose gate reads print no item
 (THIRD, APTS, EXCL), each on the ruling`s delivery, The Third Identity Element v4.16 in the place of v4.14 by (2)(gm); controls (6)
 and (22) set to this act`s edition of The Exclusion Argument, v1.16 (29970 bytes, b0661818151bdbed; relay data/b852_gate_EXCL.txt :4);
@@ -154,6 +156,7 @@ SHORTQ = {   # ### b844 defects (e): each paper's short name as the question of 
     'EXCL': 'The Exclusion Argument', 'ARITY': 'Index Arity', 'INV': 'Invariance Barriers', 'SIMP': 'Simplicity', 'SI': 'Spectral Inertness', 'ALP': 'The Alpöge Archive',
     'SEVEN': 'The Instructions', 'LEVEL': 'The Level Curves', 'PAIR': 'The Pair', 'RES': 'The Residue', 'US': 'The Unconditional Surround',
     'THIRD': 'The Third Identity Element', 'OPP': 'Weil Positivity', 'WSC': 'Which Structure'}
+C6E = 'Do the three enter the gated repository?"="Enter each, items carried (Recommended)"'   # ### (R462)(6)(e): the answer as the answers bank holds it
 C6L = '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'   # ### once in each of the thirteen reads (b852, the Grep tool: 13 files, 1 each)
 WORDS = {
     # ### b852, (R462)(6)(d): the thirteen, each gate read printing no item, on the ruling`s delivery: the needle the clause`s own
@@ -172,6 +175,11 @@ WORDS = {
     'THIRD': (FERRY, 'data/b852_gate_read_THIRD.txt', C6C, '(6)(d)', C6L),
     'PAIR': (FERRY, 'data/b852_gate_read_PAIR.txt', C6C, '(6)(d)', C6L),
     'SIMP': (FERRY, 'data/b852_gate_read_SIMP.txt', C6C, '(6)(d)', C6L),
+    # ### b852, (R462)(6)(e): the three whose gate reads print an item, on the author's answer to the one question (data/b852_put_1.json,
+    # ### answered 05:05:21Z, "Enter each, items carried (Recommended)"), its needle once in data/b852_author_answers.txt (the Grep tool: 1)
+    'APTS': (ANSWERS, 'data/b852_put_1.json', C6E, '(6)(e)'),
+    'SEVEN': (ANSWERS, 'data/b852_put_1.json', C6E, '(6)(e)'),
+    'ARITY': (ANSWERS, 'data/b852_put_1.json', C6E, '(6)(e)'),
 }
 
 # ### a word typed by the author in place of a menu's answer: none at this act yet; '_T' is the planted control's alone (selftest (24))
