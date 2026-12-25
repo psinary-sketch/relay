@@ -1,0 +1,969 @@
+PART 2 OF THE DELIVERY OF (R462): THE KEYS FROM THE AUTHOR'S READ OF THE TWENTY PAPERS, FOR SIXTEEN PAPERS, IN THE FORM tools/b779_keys.py READS. Written against the editions of record at PLACE-papers a130114c, each equal to its copy inside the gate at b1eb8df0.
+
+THE GROUP. Group A: each key is one changed run of lines of its paper, cut from the difference of the edition inside and the composition the author read as wording, and its item names the line of the edition now inside at which the run begins. A key may write a sentence, move a passage, cut one, or set a paragraph down. Part 1 of this delivery says by paper what the keys do, at its (4)(c), and gives the author's word at [W32].
+
+HOW A KEY IS APPLIED. As part 2 of the delivery of (R389) says it (data/b779_keys.txt :3), which this file takes whole: keys in the order of this file, each to the text as the keys before it have left it; REPLACE-PART on a run of characters, which may span lines; found once, applied; found not once, returned with its id and its count. Every key of this file is a REPLACE-PART. The anchors of these keys hold line ends: PS-A1, PS-A3, PS-A4, PS-A5, PS-A6, PS-A7, PS-A26, PS-A37, PS-A42, PS-A45, PA-A7, PA-A13, PA-A15, PA-A33, PA-A35, PA-A36, CT-A9, CT-A12, WS-A1, WS-A2, RS-A2, IN-A5, EE-A2, EE-A4, EX-A1, SI-A4, SI-A5, SF-A5, IA-A4. The NEW of these keys holds line ends: PS-A2, PS-A5, PS-A7, PS-A10, PS-A12, PA-A12, PA-A13, PA-A15, PA-A33, PA-A35, PA-A36, WP-A1, CT-A9, CT-A12, WS-A1, RS-A2, IN-A2, EE-A1, EE-A2, EX-A1, SI-A1, SF-A1, IA-A3.
+
+EACH EDITION: the source, its size and sha256; the new file written beside it; the composition's expected size and sha256. 164 keys in 16 papers, 147 of group A, and the version keys 17, one a paper and two in the monograph, at its head and at its foot.
+  day1/A_Place_to_Stand_v7_35.md : 336919 bytes, sha256 0256bc70c9e323d56e5db55484c3b3eba5bfc3910e258d0bd4c0604b3af1850d -> day1/A_Place_to_Stand_v7_36.md : 330396 bytes, sha256 99fe3967334b70a06624f151b406c442f6456cb174563dd2877530839a74c8e3 ; keys 49
+  phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE_v1_31.md : 80642 bytes, sha256 7cfb7fe08e309b9cb90448f27a4703745ec73de3d59ea8e6929f1614bd20575f -> phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE_v1_32.md : 81034 bytes, sha256 338d146ef10da0137887132889d6351318743d12b8fa393701cee95e94e09298 ; keys 37
+  day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_20.md : 39255 bytes, sha256 9e0d8b326294fc6cd816b0c921ca23f914f00d6825c28c2580d3cb673bc7f9d4 -> day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_21.md : 39736 bytes, sha256 11c626f3bc7ebeeff0c4d72b11a4f3cbef7b92e4fbc23bf00b58feb8e1466658 ; keys 2
+  phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_22.md : 102146 bytes, sha256 816ac774dad8c650c41de54c9ae8a3d91d5ee10c7521bc015b144684ad0091a2 -> phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_23.md : 102596 bytes, sha256 127749c71b2754aa5718a55ab796c40a986263786ffaeadadf9cdec6eb8637b9 ; keys 8
+  phase1.5/spectral/THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_28.md : 102255 bytes, sha256 eeaaa40097052c873f06cc940bdec549738b45d59cf648d16ece47b39a3b7617 -> phase1.5/spectral/THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_29.md : 102688 bytes, sha256 c0d6807e6d8ac2bc16eeaea73a47add4f849c5572c03d465714ed8692aab1472 ; keys 14
+  day1/Which_Structure_Confines_v3_1_24.md : 57654 bytes, sha256 dc983116bc5e45a9bf0c6196bb0fba49c56a443340d685421383566582c73cf7 -> day1/Which_Structure_Confines_v3_1_25.md : 57814 bytes, sha256 f3dc2f86e2dc01afaaf5ead5c96dccae08ff03b6f4113b9b901d4be1af077b61 ; keys 3
+  phase1.5/proofs/THE_RESIDUE_OF_RH_v2_25.md : 55665 bytes, sha256 e559818127bc27fa7f1619a0960e4f7543140c9d13c52e8a5d83c786fdc89ec8 -> phase1.5/proofs/THE_RESIDUE_OF_RH_v2_26.md : 56090 bytes, sha256 6f2cd90bdf0cc65c05b02459e0e16d75e62b123925a55ec2ca208d242f2bbdd3 ; keys 9
+  day1/THE_INSTRUCTIONS_IN_THE_SPECIFICATION_OF_XI_v5_17.md : 44063 bytes, sha256 d9410f7ead2715f6d24da59b3ae9a8fc2a73d15bd76bacc29abd776e8f232e04 -> day1/THE_INSTRUCTIONS_IN_THE_SPECIFICATION_OF_XI_v5_18.md : 44815 bytes, sha256 3036c9df5a80a3056ca8dc6728bc75e3e7de1384224f7c81bdae97daf2c918a8 ; keys 10
+  day1/Exhaustive_Enumeration_v3_13.md : 27944 bytes, sha256 276891e1b213e81c0179ac6ce7c3a34d3e8d50b5cd7956c80ee97f79db90db0c -> day1/Exhaustive_Enumeration_v3_14.md : 28684 bytes, sha256 76866cc5066a7ef71bf24c94e37ffeda4bd7129e9868031a31195bf85cbda4ab ; keys 5
+  phase1.5/proofs/THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_16.md : 29970 bytes, sha256 b0661818151bdbede90bc176f32c5a508f37a19c028b1fee2607c38b943db1f4 -> phase1.5/proofs/THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_17.md : 30949 bytes, sha256 1f6f165e51acb95305c2ebfbe7beb72ba37ac84859f4ab887af23bf85eb63c88 ; keys 2
+  day1/Spectral_Inertness_v3_13.md : 24593 bytes, sha256 2ddbc6406248b7de31df90ee1dedba6597b5bf9a23f1de4c1e09e3104a47f751 -> day1/Spectral_Inertness_v3_14.md : 24933 bytes, sha256 f1ea8aa08a247b5b33f970da49d8e97bb4d742c09e343cb4f8ecf40fbf8be125 ; keys 6
+  day1/Silence_of_Foundations_v3_16.md : 34273 bytes, sha256 f8040f5a012ff8f9f4bf71b2ec9d7b317a4372a4f2820b4bfeba566efce0de78 -> day1/Silence_of_Foundations_v3_17.md : 34344 bytes, sha256 95a381deaeae97a6960f43463e60bef689f39b140885ff43e691815486190152 ; keys 6
+  day1/Third_Identity_Element_v4_16.md : 36625 bytes, sha256 b5bd79f000b54286b34f0e350aa5a2b1e1cfb1bd77825df83a297041d006d529 -> day1/Third_Identity_Element_v4_17.md : 36532 bytes, sha256 729626152ea673fb499a06801c12d7488b53baf29991b5af9a89d65709da6576 ; keys 2
+  phase1.5/deep-structure/THE_PAIR_TWO_THREE_AND_THE_SEVEN_QUADRATIC_FIELDS_v1_16.md : 24288 bytes, sha256 e627807de71c6626344f15ef64fb0a6b97a442308e463951e449261851490b63 -> phase1.5/deep-structure/THE_PAIR_TWO_THREE_AND_THE_SEVEN_QUADRATIC_FIELDS_v1_17.md : 24296 bytes, sha256 333732d7fe542380fcaa30a7cee64d81da296d67bb65ab1d20b129cd8964e16c ; keys 2
+  phase1.5/simplicity/SIMPLICITY_OF_RIEMANN_ZEROS_v2_0_19.md : 27490 bytes, sha256 5270aea9f28df766b455c7a44bb5c83ac1150e3515400ae63708b559428c8e7d -> phase1.5/simplicity/SIMPLICITY_OF_RIEMANN_ZEROS_v2_0_20.md : 27492 bytes, sha256 5a842555bb80e0e3d931229c22e52d455bd2e4001afd6e459526d11ae9b62216 ; keys 2
+  phase1.5/proofs/INDEX_ARITY_AT_THE_CRITICAL_LINE_v1_19.md : 28549 bytes, sha256 f770e7601914d0e7eda3d87ac1d7d6f9cbc5154b06585e2bc709066967647dc3 -> phase1.5/proofs/INDEX_ARITY_AT_THE_CRITICAL_LINE_v1_20.md : 28894 bytes, sha256 e8ce31dd2ae49d415abbdf66b6a27987723db5e25da723df9dfaea09cdec6558 ; keys 7
+
+The version keys are dated 2026-12-25. Where the act's date is another day, the seat takes the other dating of this part where the delivery holds it, and else writes no edition and says so in one line. Each composition was computed at the navigator's seat by the rule above, each anchor found once, and set equal to the composition the navigator wrote by line: a control on seen data and no test. The tool's own dry run is the check of record.
+
+==== day1/A_Place_to_Stand_v7_35.md ====
+
+KEY PS-A1 | REPLACE-PART | the place at :27 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>Each of the seven classes is checked. Six carry a condition that holds at σ = 1/2 alone, the spectral one by its definition, and the seventh contributes a constant; each is compiled as a statement about a real σ, and the step from the classes to the zeros of ξ is the located statement. Five derivations, from five mathematical traditions, each identify σ = 1/2 inside its own machinery; the archimedean, the multiplicative and the geometric rest on the same reflection `σ ↦ 1 − σ` (Chapter 16). That the five meet identifies the line; placing the zeros on it is the located statement. Where paths share the reflection their agreement is one fact read by each; where they do not, they agree because a determined system has one answer.
+
+The programme developed a method for recognizing this kind of structural necessity. The method is exhaustive enumeration, the same logical template Euclid used for the five Platonic solids. It has been applied after the fact to one problem whose answer is known, the Continuum Hypothesis, which it classifies as independent of ZFC. Its computations within the programme include the size of |ζ'(ρ)| at the thirty zeros computed and the R-curve monotonicity at 750 sample points. Chapter 11 gives the tests. Its use outside number theory is taken up in further papers of the programme.<<ANCHOR
+NEW>>The programme developed a method for recognizing this kind of structural necessity. The method is exclusion by exhaustive enumeration: every source of a property is listed, the list is closed by a theorem, each entry is checked, and what no entry produces does not occur. Euclid reached the regular solids this way. Chapter 11 gives the method's tests, and its use outside number theory is taken up in further papers of the programme.<<NEW
+
+KEY PS-A2 | REPLACE-PART | the place at :33 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>The programme's corrections are part of its record: overclaimed confidence levels, misattributed predictions, framing errors, scope retractions, and the Mechanism Theorem, at one time assumed and since derived. They are presented in Part VI. The body states its findings as clearly as it can; errata and clarifications of anticipated confusions stand in the back matter.<<ANCHOR
+NEW>>---
+
+## The Account in Brief
+
+**The statement (the Riemann Hypothesis).** All nontrivial zeros of the Riemann zeta function lie on Re(s) = 1/2.
+
+**The criterion, compiled.** The statement holds if and only if Weil positivity holds on classK: for every test function k of the class, the arithmetic side W(k) of the explicit formula is nonnegative (`h2_sign_iff_rh`).
+
+**The control, compiled.** The Epstein zeta function of the form x² + xy + 6y² has a functional equation and no Euler product. It has a zero off the critical line (`zq_offline_zero`), and at a named test function of the class its arithmetic side is negative (`controlFailureExists`). The criterion detects the control, and so discerns it from ζ.
+
+**The method.** Exclusion by exhaustive enumeration: list every source of a property that the specification holds, close the list by a theorem that says no source is left out, check each entry, and conclude that what no entry produces does not occur. Euclid's regular solids (c. 300 BCE), Hurwitz's normed division algebras (1898) and the classification of the finite simple groups (1981–2004) are reached this way.
+
+**(1)** The completed zeta function ξ(s) is determined by the specification n² → θ → ξ. No free parameters.
+
+**(2)** ξ(s) = ξ(1 − s). Zeros are symmetric about σ = 1/2.
+
+**(3)** On the critical line, ξ(1/2 + it) ∈ ℝ. Zeros require Re(ξ) = 0 — codimension 1.
+
+**(4)** Off the critical line, zeros require Re(ξ) = 0 AND Im(ξ) = 0 simultaneously — codimension 2.
+
+**(5)** The specification is read as seven instructions, with formation (2, 3, 2, 0) = 7. Two come from the ring ℤ, one from each of its operations. Three come at the transformation stage: one from each of the two kinds of place of ℚ, which Ostrowski's classification (1916) lists completely, and one from the transformation law of θ, the identity that binds the places. Two come from the output: the local and the global condition that together characterize the zero sets of entire functions of finite order. None comes from the interfaces: the product formula carries nothing in s (a theorem, from Tate's construction of 1950, Chapter 13). The conclusion does not depend on the parsing: under any other grouping of the same consequences each class carries the same conditions (the theorem of parsing invariance, §15.5).
+
+**(6)** The list is complete at each stage, and a theorem closes each: Ostrowski's classification for the two kinds of place, with Tate's Poisson summation and Hecke's theorem for the law that binds them; the characterization of the zero sets of entire functions of finite order for the output; the ring structure of ℤ for the two operations; and Conservation of Spectra for the interfaces (§15.7 gives the table). That every zero arises through a listed class is a further statement, the premise named in Step 8.
+
+**(7)** Each instruction is checked. Six carry a condition that holds at σ = 1/2 alone, the spectral one by its definition, and the seventh contributes a constant; each is compiled as a statement about a real σ. None couples Re(ξ) to Im(ξ) at an off-line point (§15.1–§15.3).
+
+**(8)** The syllogism: all properties trace to the specification (Determination). If an off-line zero existed, some mechanism would produce it. The list is complete at each stage (Step 6). No single mechanism produces the coincidence (Step 7). No combination of mechanisms produces it either, because the inter-class couplings (product formula and distributive law) are spectrally inert — they carry no s-dependent information (Conservation, Ch 13–14). The syllogism's premise is the second of these sentences: that an off-line zero would be produced by a mechanism of the specification.
+
+**(9)** On that premise all nontrivial zeros of ζ(s) lie on Re(s) = 1/2. The kernel compiles that premise as equivalent to the Riemann Hypothesis (`ch_iff_rh`), and so to Weil positivity on classK (`h2_sign_iff_rh`). The premise is the Hypothesis in the account's own terms; the located statement is the same Hypothesis in Weil's.
+
+*"...und es ist sehr wahrscheinlich, dass alle Wurzeln reell sind." — Riemann, 1859*
+
+**The line, identified.** Five derivations, from five mathematical traditions, each identify σ = 1/2 inside its own machinery; the archimedean, the multiplicative and the geometric rest on the same reflection σ ↦ 1 − σ (Chapter 16). That the five meet identifies the line; placing the zeros on it is the located statement. Where paths share the reflection their agreement is one fact read by each; where they do not, they agree because a determined system has one answer.
+
+**What holds with no premise:** the catalogue's count and its per-class algebra about σ, with Ostrowski's classification of the places of ℚ; the product formula for every nonzero rational; the perpendicular crossing on the line; the explicit formula itself; λ₁ > 0 and λ₂ > 0; and a zero of ζ on the critical line located in Lean by a change of sign (§27.3).
+
+**Formal verification.** The statements this monograph cites are compiled in Lean 4 against Mathlib. SIDE-explicit-formula compiles the criterion in both directions and its detection of the control. SIDE-kernel compiles the method's template, the catalogue with its per-class conditions and Ostrowski's theorem, the product formula for every nonzero rational number, and the perpendicular crossing on the critical line. Chapter 25 says in ordinary mathematics what each statement states; the Correspondence at the back gives its file, its line and its tag.<<NEW
+
+KEY PS-A3 | REPLACE-PART | the place at :41 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>Nineteen companion papers stand beside this monograph (References). Six of them develop individual components of the account in standalone form, and each can be read and evaluated without the others. This monograph contains the whole account. The criterion and its control are stated in full in two of the nineteen, *Weil Positivity Is Equivalent to the Riemann Hypothesis* and *The Control at Discriminant −23*. Two diagrams accompany the deposited record: one of the formation and one of the dependencies among the papers.
+
+The six companion papers, each with the part of this monograph it develops:<<ANCHOR
+NEW>>Companion papers stand beside this monograph (References). The criterion and its control are stated in full in *Weil Positivity Is Equivalent to the Riemann Hypothesis* and *The Control at Discriminant −23*. These develop one part of this account each:<<NEW
+
+KEY PS-A4 | REPLACE-PART | the place at :50 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>- *Which Structure Confines the Zeros?*: the Euler product at the control and among the class zeta functions of class numbers 2 and 3 (Chapter 17).
+
+The monograph assembles all six into one account.<<ANCHOR
+NEW>>- *Which Structure Confines the Zeros?*: the Euler product at the control and among the class zeta functions of class numbers 2 and 3 (Chapter 17).<<NEW
+
+KEY PS-A5 | REPLACE-PART | the place at :64 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>**For the complete story:** Read linearly (6 hours). Each Part answers the question raised by the Part before it.
+<<ANCHOR
+NEW>>**For the complete story:** Read linearly (6 hours). Each Part answers the question raised by the Part before it.
+
+Appendix D sets out how the parts of the account stand to each other.
+
+The programme's corrections are part of its record and are presented in Part VI; errata for readers of the deposited edition stand in the back matter.
+<<NEW
+
+KEY PS-A6 | REPLACE-PART | the place at :70 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>> — Confucius, *Analects* 7:1, in James Legge's translation
+
+---
+
+## The Account in Brief
+
+**The statement (the Riemann Hypothesis).** All nontrivial zeros of the Riemann zeta function lie on Re(s) = 1/2.
+
+**The criterion, compiled.** The statement holds if and only if Weil positivity holds on classK: for every test function k of the class, the arithmetic side W(k) of the explicit formula is nonnegative (`h2_sign_iff_rh`).
+
+**The control, compiled.** The Epstein zeta function of the form x² + xy + 6y² has a functional equation and no Euler product. It has a zero off the critical line (`zq_offline_zero`), and at a named test function of the class its arithmetic side is negative (`controlFailureExists`). The criterion detects the control, and so discerns it from ζ.
+
+**The method.** Exhaustive enumeration — the same logical template as Euclid's five Platonic solids (c. 300 BCE), Hurwitz's four normed division algebras (1898), and the Classification of Finite Simple Groups (1981–2004).
+
+**(1)** The completed zeta function ξ(s) is determined by the specification n² → θ → ξ. No free parameters.
+
+**(2)** ξ(s) = ξ(1 − s). Zeros are symmetric about σ = 1/2.
+
+**(3)** On the critical line, ξ(1/2 + it) ∈ ℝ. Zeros require Re(ξ) = 0 — codimension 1.
+
+**(4)** Off the critical line, zeros require Re(ξ) = 0 AND Im(ξ) = 0 simultaneously — codimension 2.
+
+**(5)** The specification is read as seven instructions, with formation (2, 3, 2, 0) = 7. Two come from the ring ℤ, one from each of its operations. Three come at the transformation stage: one from each of the two kinds of place of ℚ, which Ostrowski's classification (1916) lists completely, and one from the transformation law of θ, the identity that binds the places. Two come from the output: the local and the global condition that together characterize the zero sets of entire functions of finite order. None comes from the interfaces: the product formula carries nothing in s (a theorem, from Tate's construction of 1950, Chapter 13). The conclusion does not depend on the parsing: under any other grouping of the same consequences each class carries the same conditions (the theorem of parsing invariance, §15.5).
+
+**(6)** The list is complete at each stage, and a theorem closes each. The certifications below say what closes each stage; that every zero arises through a listed class is a further statement, the premise named in Step 8:
+
+| Component | Certification | Source |
+|:---|:---|:---|
+| n₂ = 3 at the transformation stage | Ostrowski's theorem for the two kinds of place; Tate's Poisson summation on the adeles for the law that binds them; Hecke's theorem for the determination | the places: 1916, compiled from Mathlib. The law of θ, the spectral reading and a half-plane free of zeros determine the function, compiled on Hecke's theorem (§15.4) |
+| n₃ = 2 scales | The zero sets of entire functions of finite order are characterized by two conditions: no accumulation point, and a bounded exponent of convergence | classical (Jensen, Weierstrass, Borel, Hadamard). Every set meeting both conditions occurs, so there is no third (§28.5) |
+| n₁ = 2 operations | The ring structure of ℤ: addition, and the one biadditive product with unit 1 | classical. The order of ℤ enters with the real place, and the Euclidean and principal-ideal properties with unique factorization (§15.7) |
+| n₄ = 0 interfaces | Conservation of Spectra | a theorem: the product formula carries nothing in s, from Tate's adelic construction (1950), Chapter 13; in Lean the product formula is compiled for every nonzero rational number (`product_formula_rat`) |
+
+**(7)** Each instruction is checked for off-line zero production. None couples Re(ξ) to Im(ξ) at any off-line point (§15.1–§15.3).
+
+**(8)** The SIDE syllogism: all properties trace to the specification (Determination). If an off-line zero existed, some mechanism would produce it. The list is complete at each stage (Step 6). No single mechanism produces the coincidence (Step 7). No combination of mechanisms produces it either, because the inter-class couplings (product formula and distributive law) are spectrally inert — they carry no s-dependent information (Conservation, Ch 13–14). The syllogism's premise is the second of these sentences: that an off-line zero would be produced by a mechanism of the specification.
+
+**(9)** On that premise all nontrivial zeros of ζ(s) lie on Re(s) = 1/2. The kernel compiles that premise as equivalent to the Riemann Hypothesis (`ch_iff_rh`), and so to Weil positivity on classK (`h2_sign_iff_rh`). The premise is the Hypothesis in the account's own terms; the located statement is the same Hypothesis in Weil's.
+
+*"...und es ist sehr wahrscheinlich, dass alle Wurzeln reell sind." — Riemann, 1859*
+
+The conclusion does not depend on the count 7. Whether the specification is parsed into 7, 8, 10 or any other number of classes, each class still identifies σ = 1/2 or is silent in σ, and none produces offline zeros: for the seven by the compiled exclusion, for the other decompositions worked in §15.5 by the same check made on the page. Each exclusion is a condition on a real σ, and the step to ξ's zeros is the located statement. What matters is that each stage is closed by a theorem, so that no source is missed (exhaustiveness), and the per-class exclusion. Eleven major research programmes in analytic number theory — including the Selberg trace formula, random matrix theory, and the Langlands programme — are read in §15.6 as combinations of the seven instructions (C₁ to C₇), with no eighth among them; that reading is a survey of those programmes; that the catalogue covers every way a zero could be placed is the located statement.
+
+**What holds with no premise:** the catalogue's count and its per-class algebra about σ, with Ostrowski's classification of the places of ℚ; the product formula for every nonzero rational; the perpendicular crossing on the line; the explicit formula itself; λ₁ > 0 and λ₂ > 0; and a zero of ζ on the critical line located in Lean by a change of sign (§27.3).
+
+**What the account uses:** Ostrowski (1916), Tate (1950), Størmer (1897), Artin–Whaples (1945), Cartan B (1876/1951). Every component theorem is classical. Weil's criterion (1952), which gives the located statement, is classical as well; its compiled form is `h2_sign_iff_rh`.
+
+**Formal verification:** the statements this monograph cites are compiled in Lean 4 against Mathlib, in the kernels of the table of pins in the back matter, two of them principal. SIDE-explicit-formula compiles the criterion, Weil positivity on classK equivalent to the Riemann Hypothesis in both directions (`h2_sign_iff_rh`), and the criterion's detection of the control at −23. SIDE-kernel compiles the method's template; the catalogue's count, its per-class conditions and Ostrowski's theorem as one conjunction (`structural_exhaustiveness_proved`); the product formula for every nonzero rational number (`product_formula_rat`); and the perpendicular crossing on the critical line (`spectral_cannon`). Chapter 25 says in ordinary mathematics what each statement states and how a reader checks it; the Correspondence at the back gives its file, its line and its tag.
+
+---
+
+*The account has one architecture applied through several layers — seven instructions, five identification paths, five closures, two strategies, the compiled statements of two kernels, and one located statement, equivalent to the Riemann Hypothesis in its Weil form (`h2_sign_iff_rh`). Those counts are a reference, and they are set out in* **Appendix D: How This Monograph Is Organized** *rather than here.*<<ANCHOR
+NEW>>> — Confucius, *Analects* 7:1, in James Legge's translation<<NEW
+
+KEY PS-A7 | REPLACE-PART | the place at :205 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>The pair generates a second finite object. The classes of −1, 2 and 3 in ℚ^×/(ℚ^×)² generate a group of order 8, and its seven elements other than the identity give the quadratic fields ℚ(√d) for d = −1, 2, 3, −2, −3, 6, −6. Each has conductor dividing 24, and the seven characters attached to them are the seven characters modulo 24 other than the trivial one. *The Pair {2, 3} and the Seven Quadratic Fields of Conductor Dividing 24* states this with its Lean and gives the splitting of each prime across the seven.
+
+**Two sevens, and a third.** Three sets of seven appear in this work, and they are three objects.
+
+- *The seven fields.* Forced: 2³ − 1.
+- *The index set of Chapter 4.* Index each consecutive pair (n, n + 1) by its lower member. The pairs of the chain have indices 1, 2 and 3, and by Størmer's theorem for {2, 3} that range is unique and complete. The vector of Chapter 4 is indexed by the integers from −3 to 3. The range is the theorem's; making it symmetric about a centre is the construction's. The vector's entries are the square roots of these integers. They include √−1, √2 and √3, and so they generate the field whose quadratic subfields are the seven fields.
+- *The catalogue of Chapter 15.* The specification of ξ is read there as seven instructions. What the account proves concerns the condition each instruction carries, and it holds for any parsing of the specification into instructions (§15.5). The number of entries is a property of the parsing.
+
+For the fields and the index set, why the counts agree can be said. For the primes up to the k-th, the chain's indices run to the next prime less 2, so the index set has twice the next prime less 3 members, and there are 2^(k+1) − 1 fields. The two are equal exactly when the next prime is 2^k + 1. That holds for {2}, where 3 = 2 + 1, and for {2, 3}, where 5 = 4 + 1, and for no larger set: for {2, 3, 5} the counts are 11 and 15. The agreement of these two sevens is a fact about the pair {2, 3}. It is not two independent confirmations of one number.
+<<ANCHOR
+NEW>>The pair generates a second finite object. The classes of −1, 2 and 3 in ℚ^×/(ℚ^×)² generate a group of order 8, and its seven elements other than the identity give the quadratic fields ℚ(√d) for d = −1, 2, 3, −2, −3, 6, −6. Each has conductor dividing 24, and the seven characters attached to them are the seven characters modulo 24 other than the trivial one. *The Pair {2, 3} and the Seven Quadratic Fields of Conductor Dividing 24* states this with its Lean and gives the splitting of each prime across the seven.
+<<NEW
+
+KEY PS-A8 | REPLACE-PART | the place at :230 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>e theta function, the phase by the conjugation in the functional equation, and the range by the index set of Chapter 3; none of the three is forced by a theorem.<<ANCHOR
+NEW>>e theta function and the phase by the conjugation in the functional equation. The range 1 to 3 is Størmer's theorem's (Chapter 3); making it symmetric about 0 is the construction's.<<NEW
+
+KEY PS-A9 | REPLACE-PART | the place at :288 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>ct, an entropy, an error-correcting code, the senses of zero, the layers of information) stand in Appendix R (R4 to R8).<<ANCHOR
+NEW>>ct, an entropy, the senses of zero, the layers of information) stand in Appendix R (R4 to R7).<<NEW
+
+KEY PS-A10 | REPLACE-PART | the place at :298 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>| | Established | Where |<<ANCHOR
+NEW>>Part I has established the following about σ = 1/2 and the pair {2, 3}.
+
+| Result | What is established | Where |<<NEW
+
+KEY PS-A11 | REPLACE-PART | the place at :304 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>maginary there; one zero on each<<ANCHOR
+NEW>>maginary there; at most one zero on each<<NEW
+
+KEY PS-A12 | REPLACE-PART | the place at :316 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>The pair {2, 3} generates seven quadratic fields (Chapter 3). The specification of ξ is read in Chapter 15 as seven instructions. This chapter says what stands between the two.<<ANCHOR
+NEW>>The pair {2, 3} generates seven quadratic fields (Chapter 3). The specification of ξ is read in Chapter 15 as seven instructions. This chapter says what stands between the two.
+
+**The seven fields and the index set of the vector.** The seven fields are forced: 2³ − 1. The index set is built: index each consecutive pair (n, n + 1) by its lower member; the pairs of the chain have indices 1, 2 and 3, and by Størmer's theorem for {2, 3} that range is unique and complete. The vector of Chapter 4 is indexed by the integers from −3 to 3. The range is the theorem's; making it symmetric about a centre is the construction's. The vector's entries are the square roots of these integers. They include √−1, √2 and √3, and so they generate the field whose quadratic subfields are the seven fields.
+
+For the fields and the index set, why the counts agree can be said. For the primes up to the k-th, the chain's indices run to the next prime less 2, so the index set has twice the next prime less 3 members, and there are 2^(k+1) − 1 fields. The two are equal exactly when the next prime is 2^k + 1. That holds for {2}, where 3 = 2 + 1, and for {2, 3}, where 5 = 4 + 1, and for no larger set: for {2, 3, 5} the counts are 11 and 15. The agreement of these two sevens is a fact about the pair {2, 3}. It is not two independent confirmations of one number.<<NEW
+
+KEY PS-A13 | REPLACE-PART | the place at :369 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>t is composite. SIDE reaches its con<<ANCHOR
+NEW>>t is composite. The method of this Part reaches its con<<NEW
+
+KEY PS-A14 | REPLACE-PART | the place at :409 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>domain for ξ(s) but carries zero information about where zeros lie. The interface holds the building together and says nothing about its photograph (the zero locations).<<ANCHOR
+NEW>>domain for ξ(s) and carries no information about where the zeros lie.<<NEW
+
+KEY PS-A15 | REPLACE-PART | the place at :534 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>chanism Theorem is the intellectual explanation. The syllogism is the logical content. The theorem explains *why* the syllogism works in determined systems: because there is nowhere for uncaused properties to come from. E<<ANCHOR
+NEW>>chanism Theorem says why the syllogism holds in a determined system: there is nowhere for an uncaused property to come from. E<<NEW
+
+KEY PS-A16 | REPLACE-PART | the place at :664 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>he Tate integral. It builds the room. It has nothing to say about the photograph.<<ANCHOR
+NEW>>he Tate integral: it fixes the domain over which ξ is integrated, and it says nothing in s.<<NEW
+
+KEY PS-A17 | REPLACE-PART | the place at :788 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>ritical Line*, §7). **Identifies <<ANCHOR
+NEW>>ritical Line*, §4). **Identifies <<NEW
+
+KEY PS-A18 | REPLACE-PART | the place at :820 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>**(2, 3, 2, 0) = 7. The catalogue is exhaustive,** each stage clos<<ANCHOR
+NEW>>**The catalogue is exhaustive.** Two instructions at the primitive stage, three at the transformation stage, two at the output and none at the interfaces, each stage clos<<NEW
+
+KEY PS-A19 | REPLACE-PART | the place at :890 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>ritical Line*, §2). (These five paths are not the five closures of §18.3: a path identifies the line; a closure shuts one way the search for a mechanism could have fallen short, and the step to ξ's zeros is the located statement. The counts agree at five; the objects do not.)<<ANCHOR
+NEW>>ritical Line*, §1). (A path is not a closure of §18.3: a path identifies the line, and a closure shuts one way the search for a mechanism could have fallen short.)<<NEW
+
+KEY PS-A20 | REPLACE-PART | the place at :910 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>t names no function (*Paths to the Critical Line*, §3).<<ANCHOR
+NEW>>t names no function (*Paths to the Critical Line*, §2).<<NEW
+
+KEY PS-A21 | REPLACE-PART | the place at :917 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>ritical Line*, §3).<<ANCHOR
+NEW>>ritical Line*, §2).<<NEW
+
+KEY PS-A22 | REPLACE-PART | the place at :1053 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>ritical Line*, §5. From Λ(n) ≥ 0 <<ANCHOR
+NEW>>ritical Line*, §3. From Λ(n) ≥ 0 <<NEW
+
+KEY PS-A23 | REPLACE-PART | the place at :1092 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>ritical Line*, §3) |<<ANCHOR
+NEW>>ritical Line*, §2) |<<NEW
+
+KEY PS-A24 | REPLACE-PART | the place at :1159 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>m individually. Such extensions are not claimed in this monograph. What is compiled<<ANCHOR
+NEW>>m individually. What is compiled<<NEW
+
+KEY PS-A25 | REPLACE-PART | the place at :1392 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>ry curve; over ℚ, ξ comes with no family over which to equidistribute (*Paths to the Critical Line*, §8). The mechanism catalogue takes the statement class by class — the one at C₁ is compiled (§22.5) — and leaves the joint step: that ξ(ρ) = ξ′(ρ) = 0, a coincidence of codimension 2, occurs for no class. The five lines of the table converge on the statement, and each says what it gives: a proportion, a conditional statistic, a finite computational record, the control's zeros off the line all simple, and the statements class by class. **Part III's account of RH does not depend on it**: its premise is the located statement alone (§27.3), and the simplicity statement belongs to Part IV's separate strategy. At a single zero the statement is a condition on the orientation of ξ′ there. Its uniformity over all zeros has no single object to carry it, and in its address, its carrier and its manner of escape it differs from the located statement (*Paths to the Critical Line*, §8).<<ANCHOR
+NEW>>ry curve; over ℚ no family with a monodromy group is known that holds ξ (*Paths to the Critical Line*, §5). The mechanism catalogue takes the statement class by class — the one at C₁ is compiled (§22.5) — and leaves the joint step: that ξ(ρ) = ξ′(ρ) = 0, a coincidence of codimension 2, occurs for no class. The five lines of the table converge on the statement, and each says what it gives: a proportion, a conditional statistic, a finite computational record, the control's zeros off the line all simple, and the statements class by class. **Part III's account of RH does not depend on it**: its premise is the located statement alone (§27.3), and the simplicity statement belongs to Part IV's separate strategy. At a single zero the statement is a condition on the orientation of ξ′ there. Its uniformity over all zeros has no single object to carry it, and in its address, its carrier and its manner of escape it differs from the located statement (*Paths to the Critical Line*, §5).<<NEW
+
+KEY PS-A26 | REPLACE-PART | the place at :1474 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>A short path through the source. In SIDE-explicit-formula: `H2Sign.lean` for the class of test functions and the criterion's statement, `Seam.lean` for the equivalence, and the files under `Schema/ZQ/` for the control. In SIDE-kernel: `Kernel/Layer1.lean` for the template, `Kernel/Voice1.lean` for the balance theorem, `Bridge/TheBridgeComplete.lean` for the catalogue, `Bridge/OstrowskiBridge.lean` for the places, `Kernel/ProductFormula_Clean.lean` for the product formula, `Kernel/SilenceTheorem.lean` for the Silence Principle, and `Kernel/SpectralCannonFull.lean` for the perpendicular crossing.
+
+## 25.7 What Is Not in the Kernel
+
+The Spectral Inertness Theorem on the idele classes. Cartan's Theorem B for ℂ. The identification of each class's compiled signature with the constraint a zero of ξ imposes. The statements at the derivative level that Part IV takes up, other than the one at C₁, which is at the tag. And the located statement itself: what is compiled is its equivalence with the Riemann Hypothesis, its instances at the Dirichlet characters, its counterpart at each form of the control's family that represents 1, and its detection of the control.<<ANCHOR
+NEW>>A short path through the source. In SIDE-explicit-formula: `H2Sign.lean` for the class of test functions and the criterion's statement, `Seam.lean` for the equivalence, and the files under `Schema/ZQ/` for the control. In SIDE-kernel: `Kernel/Layer1.lean` for the template, `Kernel/Voice1.lean` for the balance theorem, `Bridge/TheBridgeComplete.lean` for the catalogue, `Bridge/OstrowskiBridge.lean` for the places, `Kernel/ProductFormula_Clean.lean` for the product formula, `Kernel/SilenceTheorem.lean` for the Silence Principle, and `Kernel/SpectralCannonFull.lean` for the perpendicular crossing. The statements this monograph makes with no Lean statement are listed with the standing of each in the back matter.<<NEW
+
+KEY PS-A27 | REPLACE-PART | the place at :1536 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>ritical Line*, §7).<<ANCHOR
+NEW>>ritical Line*, §4).<<NEW
+
+KEY PS-A28 | REPLACE-PART | the place at :1564 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>places. This is a reading of the formula's terms, and no theorem is claimed for it. The control at<<ANCHOR
+NEW>>places. This is how the formula's terms read, place by place. The control at<<NEW
+
+KEY PS-A29 | REPLACE-PART | the place at :1588 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>ld is listed in §25.7: the Spectral I<<ANCHOR
+NEW>>ld is listed in the back matter: the Spectral I<<NEW
+
+KEY PS-A30 | REPLACE-PART | the place at :1594 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>ritical Line*, §8).<<ANCHOR
+NEW>>ritical Line*, §5).<<NEW
+
+KEY PS-A31 | REPLACE-PART | the place at :1647 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>e Simple Groups. No novel principle is required.<<ANCHOR
+NEW>>e Simple Groups.<<NEW
+
+KEY PS-A32 | REPLACE-PART | the place at :1649 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>em (Chapter 10) provides the general context: in determined systems with independent constraints, the syllogism works because there is nowhere for uncaused properties to come from. This is intellectually important — it explains why the method applies. But the account's logical spine is the syllogism, not the theorem. A reader who questions the Mechanism Theorem can still verify the syllogism directly: check Determination (definitional), check Ostrowski for the places (proved, 1916), check the theorem that closes each other stage (Chapter 15, §28.5), check each instruction (seven explicit items). The account asks the reader to check a finite list.<<ANCHOR
+NEW>>em (Chapter 10) gives the ground: in a determined system with independent constraints, every property has a cause in the specification. The syllogism is the theorem's use at ξ, and each of its parts is checked directly: Determination (the chain n² → θ → ξ), Ostrowski's classification for the places (1916), the theorem that closes each other stage (Chapter 15, §28.5), and the condition of each instruction (§15.1 to §15.3). That the cause of a zero is the condition of a listed class is the located statement (§10.4).<<NEW
+
+KEY PS-A33 | REPLACE-PART | the place at :1750 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>**Seven instructions** <<ANCHOR
+NEW>>**The instructions** <<NEW
+
+KEY PS-A34 | REPLACE-PART | the place at :1752 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>**Five identification paths** (Part III, Ch<<ANCHOR
+NEW>>**The paths that identify the line** (Part III, Ch<<NEW
+
+KEY PS-A35 | REPLACE-PART | the place at :1754 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>**Five closures** (Pa<<ANCHOR
+NEW>>**The closures** (Pa<<NEW
+
+KEY PS-A36 | REPLACE-PART | the place at :1756 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>**Two strategies** (P<<ANCHOR
+NEW>>**The strategies** (P<<NEW
+
+KEY PS-A37 | REPLACE-PART | the place at :1812 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>### R6. A code
+
+*Proved:* the parity-check matrix of the Hamming code has seven distinct nonzero columns, and three of them sum to zero (compiled; B3, with the statements beside it in the same file). *Computed:* in *Trivium [[7, 1, 3]] Code Verification*, a computation of the programme outside this deposit, with the seven coordinates split into three blocks and a centre and the errors acting inside the blocks: the states reached by an error in one block are linearly independent of the vector, and those reached by errors in two blocks lie in their span. This holds for any vector with a nonzero part in each of three blocks, since each state is the vector plus one difference for each block touched; the 3 is the number of blocks. The codespace is one line, so the Knill–Laflamme condition holds for it automatically. *Read:* the catalogue as a code, and the name [[7, 1, 3]], by likeness to the Steane code's parameters. Not compiled.
+
+Under the formation-block error model — where an error acts by perturbing the contribution of one formation stage while leaving the others intact — the Trivium functions as a [[7, 1, 3]] error-correcting code: seven components encoding one binary classification (σ = 1/2 or σ ≠ 1/2) with distance 3. This is demonstrated by explicit matrix computation (Knill–Laflamme, the formation-block model).
+
+### R7. The senses of zero<<ANCHOR
+NEW>>### R6. The senses of zero<<NEW
+
+KEY PS-A38 | REPLACE-PART | the place at :1836 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>### R8. Layers of info<<ANCHOR
+NEW>>### R7. Layers of info<<NEW
+
+KEY PS-A39 | REPLACE-PART | the place at :1851 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>### R9. A bundle over <<ANCHOR
+NEW>>### R8. A bundle over <<NEW
+
+KEY PS-A40 | REPLACE-PART | the place at :1855 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>### R10. The earlier bi<<ANCHOR
+NEW>>### R9. The earlier bi<<NEW
+
+KEY PS-A41 | REPLACE-PART | the place at :1994 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>tions (Chapter 7; R6)<<ANCHOR
+NEW>>tions (Chapter 7)<<NEW
+
+KEY PS-A42 | REPLACE-PART | the place at :1999 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>| B2 | An assignment that is injective and surjective at each stage is a bijection | `identity_formation_bijection` | SIDE-bijection v0.2.1 | `SIDEBijection/Theorem.lean` :137 | SHELL at the schema | a hypothesis by design: the conclusion is the conjunction of two assumed fields (Chapter 7) |
+| B3 | The seven columns of the Hamming parity-check matrix are distinct and nonzero | `knill_laflamme_t1` | SIDE-cosmo v0.3.1 | `SIDECosmo/SteaneExemplar.lean` :69 | DERIVES | derived; the Knill–Laflamme condition it is read against is not compiled (R6) |<<ANCHOR
+NEW>>| B2 | An assignment that is injective and surjective at each stage is a bijection | `identity_formation_bijection` | SIDE-bijection v0.2.1 | `SIDEBijection/Theorem.lean` :137 | SHELL at the schema | a hypothesis by design: the conclusion is the conjunction of two assumed fields (Chapter 7) |<<NEW
+
+KEY PS-A43 | REPLACE-PART | the place at :2019 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>n (Appendix R, R10) |<<ANCHOR
+NEW>>n (Appendix R, R9) |<<NEW
+
+KEY PS-A44 | REPLACE-PART | the place at :2034 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>| N24 | The catalogue read as a [[7, 1, 3]] code; the eigenvalue 12 read as a product | Appendix R (R4, R6) | readings; what is compiled is that the Hamming parity-check matrix has seven distinct nonzero columns (SIDE-cosmo; B3) |<<ANCHOR
+NEW>>| N24 | The eigenvalue 12 read as a product | Appendix R (R4) | a reading |<<NEW
+
+KEY PS-A45 | REPLACE-PART | the place at :2050 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>| SIDE-bijection | `v0.2.1`, `b800504` | Lean 4 v4.29.0-rc8 | none: no manifest at the tag | none |
+| SIDE-cosmo | `v0.3.1`, `ca04c8c` | Lean 4 v4.30.0-rc2 | `5450b53e5d` | none |<<ANCHOR
+NEW>>| SIDE-bijection | `v0.2.1`, `b800504` | Lean 4 v4.29.0-rc8 | none: no manifest at the tag | none |<<NEW
+
+KEY PS-A46 | REPLACE-PART | the place at :2083 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>tten; Appendix R10 says why, and C<<ANCHOR
+NEW>>tten; Appendix R9 says why, and C<<NEW
+
+KEY PS-A47 | REPLACE-PART | the place at :2336 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>E-trivium v0.1.2; 5450b53e at SIDE-cosmo v0.3.1) and read at th<<ANCHOR
+NEW>>E-trivium v0.1.2) and read at th<<NEW
+
+KEY PS-V1 | REPLACE-PART | version, at the head | navigator 2026-12-25
+ANCHOR>>**v7.35, 2026-12-23**<<ANCHOR
+NEW>>**v7.36, 2026-12-25**<<NEW
+
+KEY PS-V2 | REPLACE-PART | version, at the foot | navigator 2026-12-25
+ANCHOR>>*v7.35, 2026-12-23*<<ANCHOR
+NEW>>*v7.36, 2026-12-25*<<NEW
+
+==== phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE_v1_31.md ====
+
+KEY PA-A1 | REPLACE-PART | the place at :13 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>able of section 3 asks of each ro<<ANCHOR
+NEW>>able of section 2 asks of each ro<<NEW
+
+KEY PA-A2 | REPLACE-PART | the place at :15 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>Section 1 says where the Lean for each statement is found. Grades, premises and pins are in the back matter.<<ANCHOR
+NEW>>The Lean for each statement is found through the Correspondence in the back matter, with its grade, premises and pins.<<NEW
+
+KEY PA-A3 | REPLACE-PART | the place at :17 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>## 1. The instructions, the derivation paths and the compiled statements, kept apart<<ANCHOR
+NEW>>## 1. The routes, each at its statement<<NEW
+
+KEY PA-A4 | REPLACE-PART | the place at :19 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>The question of how many ways lead to the critical line has no single answer, because three different lists are in use, and a count that mixes them drifts.<<ANCHOR
+NEW>>Three lists are in use when one asks what leads to the critical line, and they are kept apart here.<<NEW
+
+KEY PA-A5 | REPLACE-PART | the place at :21 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>m the condition holds at σ = 1/2 alone, the seventh selects no value of σ, and no instruction alone plac<<ANCHOR
+NEW>>m the condition holds at σ = 1/2 alone, the seventh contributes a constant, and so selects no value of σ, and no instruction alone plac<<NEW
+
+KEY PA-A6 | REPLACE-PART | the place at :23 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>> is not closed: the spinor path of section 2 was found after the others. What bounds it is coverage and not a count, since each pat<<ANCHOR
+NEW>> is not closed: a further path can be added, as the spinor path below was. What bounds it is coverage, since each pat<<NEW
+
+KEY PA-A7 | REPLACE-PART | the place at :29 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>Each compiled statement cited below has a row in the Correspondence of the back matter, with its kernel, tag, file and line. A reader checks a row by opening the file at the tag and printing the axioms of the name.
+
+## 2. The routes<<ANCHOR
+NEW>>Each compiled statement cited below has a row in the Correspondence of the back matter, with its kernel, tag, file and line. A reader checks a row by opening the file at the tag and printing the axioms of the name.<<NEW
+
+KEY PA-A8 | REPLACE-PART | the place at :73 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>and the seventh selects no value<<ANCHOR
+NEW>>and the seventh contributes a constant, and so selects no value<<NEW
+
+KEY PA-A9 | REPLACE-PART | the place at :79 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>## 3. The table of s<<ANCHOR
+NEW>>## 2. The table of s<<NEW
+
+KEY PA-A10 | REPLACE-PART | the place at :102 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>## 4. The registers of the located statement, read at statement<<ANCHOR
+NEW>>## 3. Positivity: what is proved, on what range, and across which families<<NEW
+
+KEY PA-A11 | REPLACE-PART | the place at :104 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>The monograph states its located statement in several registers. Read at statement, they are not approaches to one premise at different distances.<<ANCHOR
+NEW>>### The located statement in its other forms, read at statement<<NEW
+
+KEY PA-A12 | REPLACE-PART | the place at :106 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>- **Universality.** As it was stated, it is false (S1).<<ANCHOR
+NEW>>The located statement has been put as a statement of universality, of conservation, of positivity, of a spectrum, and of a passage from each class to all of them. Read at statement these are not one premise at different distances.
+
+- **Universality.** In the compiled model "essential" alone does not give "universal" (S1); universality is shown interface by interface (*A Place to Stand*, Chapter 14).<<NEW
+
+KEY PA-A13 | REPLACE-PART | the place at :109 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>- **The spectral register.** Its input face is compiled at the theta function (S2). Its output face, as it was stated, is a theorem (S3). The realization of the zeros as a spectrum is not claimed.
+- **Totality through the places.** It is not decided: no statement of it is compiled, and no refutation.<<ANCHOR
+NEW>>- **The spectral reading.** Its input is compiled at the theta function (S2) and its output statement is compiled (S3). The spectrum compiled is that of the squares, and the squares do not realize the zeros (N4).
+- **From each class to all of them.** The passage holds with a shared witness (N2) and fails without one (N1). For Re s > 1 it is compiled at the seven conditions on the theta kernel; in the strip no statement of it is compiled.<<NEW
+
+KEY PA-A14 | REPLACE-PART | the place at :114 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>## 5. What positivity is proved, and <<ANCHOR
+NEW>>### What is proved, and <<NEW
+
+KEY PA-A15 | REPLACE-PART | the place at :139 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>**The decisive range is beyond measurement.** By the theorem of positivity on a range (P7), λ_n is positive for every n ≤ T² once the zeros to height T ≥ 14 are on the line; so a numerical check of λ_n reads nothing above height √n, and Voros's remark (P5) puts the threshold near √(n/2).
+
+What is this programme's own in the table is P6, P7, the compiled equivalences of section 2 and the detection at the control. The rest is classical and is cited.
+<<ANCHOR
+NEW>>**The decisive range is beyond measurement.** By the theorem of positivity on a range (P7), λ_n is positive for every n ≤ T² once the zeros to height T ≥ 14 are on the line; so a numerical check of λ_n reads nothing above height √n, and Voros's remark (P5) puts the threshold near √(n/2).
+<<NEW
+
+KEY PA-A16 | REPLACE-PART | the place at :145 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>## 6. The same bounda<<ANCHOR
+NEW>>### The same bounda<<NEW
+
+KEY PA-A17 | REPLACE-PART | the place at :147 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>The boundary of section 5 is not special <<ANCHOR
+NEW>>This boundary is not special <<NEW
+
+KEY PA-A18 | REPLACE-PART | the place at :153 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>t represent 1 (§2), which at class number above 1 have no Euler product. A third is Λ_ψ of §2, whose prime we<<ANCHOR
+NEW>>t represent 1 (§1), which at class number above 1 have no Euler product. A third is Λ_ψ of §1, whose prime we<<NEW
+
+KEY PA-A19 | REPLACE-PART | the place at :159 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>## 7. What a realization would have to s<<ANCHOR
+NEW>>## 4. What an object over ℚ would have to s<<NEW
+
+KEY PA-A20 | REPLACE-PART | the place at :161 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>> premises (T3). No instance is asserted. These facts st<<ANCHOR
+NEW>> premises (T3). The interfaces are types: they say what an instance must supply. These facts st<<NEW
+
+KEY PA-A21 | REPLACE-PART | the place at :177 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>he kind section 5 gives for the L<<ANCHOR
+NEW>>he kind section 3 gives for the L<<NEW
+
+KEY PA-A22 | REPLACE-PART | the place at :179 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>ment of section 2 proves positivi<<ANCHOR
+NEW>>ment of section 1 proves positivi<<NEW
+
+KEY PA-A23 | REPLACE-PART | the place at :191 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>ar from enough. No route to such an object is claimed here. What the list gives is the shape of what is absent: the proof over a function field is a statement about classes on a square, and over ℚ the square, its classes, and the map from them to Weil's test functions have not been constructed.<<ANCHOR
+NEW>>ar from enough. What the list gives is the shape of the object: the proof over a function field is a statement about classes on a square, and over ℚ the literature read here constructs neither the square, nor its classes, nor the map from them to Weil's test functions (Connes and Consani; Borger; Deninger).<<NEW
+
+KEY PA-A24 | REPLACE-PART | the place at :193 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>## 8. Simplicity of <<ANCHOR
+NEW>>## 5. Simplicity of <<NEW
+
+KEY PA-A25 | REPLACE-PART | the place at :204 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>> generic. Over ℚ, ζ is one function and comes with no family over which to equidistribute. A compiled sta<<ANCHOR
+NEW>> generic. Over ℚ no family with a monodromy group is known that holds ζ and over which its zeros would equidistribute. The families of §3 are of another kind: the criterion is compiled at each member, and no statement about a generic member follows. A compiled sta<<NEW
+
+KEY PA-A26 | REPLACE-PART | the place at :210 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>> × C | a family |<<ANCHOR
+NEW>> × C | a family with monodromy |<<NEW
+
+KEY PA-A27 | REPLACE-PART | the place at :215 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>date of section 7 carries a simpl<<ANCHOR
+NEW>>date of section 4 carries a simpl<<NEW
+
+KEY PA-A28 | REPLACE-PART | the place at :217 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>## 9. Prior work<<ANCHOR
+NEW>>## 6. Prior work<<NEW
+
+KEY PA-A29 | REPLACE-PART | the place at :219 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>ates of section 7 are Deninger's,<<ANCHOR
+NEW>>ates of section 4 are Deninger's,<<NEW
+
+KEY PA-A30 | REPLACE-PART | the place at :221 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>ives of section 3; and the interfaces of section 7.<<ANCHOR
+NEW>>ives of section 2; and the interfaces of section 4.<<NEW
+
+KEY PA-A31 | REPLACE-PART | the place at :232 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>| §1, §2 | Weil positivi<<ANCHOR
+NEW>>| §1 | Weil positivi<<NEW
+
+KEY PA-A32 | REPLACE-PART | the place at :235 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>| §2, §3 | the control's<<ANCHOR
+NEW>>| §1, §2 | the control's<<NEW
+
+KEY PA-A33 | REPLACE-PART | the place at :240 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>| §2 | at each Dirichlet character, Weil positivity is equivalent to the Generalized Hypothesis for it | `h2_sign_chi_iff_grh_chi` | SIDE-explicit-formula v0.63 | `SIDEExplicitFormula/Chi/CriterionConverse.lean` :270 | DERIVES | derived; equivalent to the Generalized Hypothesis at the character |
+| §2, §3 | Weil's form is negative at a test function at the control | `zq_weil_positivity_fails` | SIDE-explicit-formula v0.63 | `SIDEExplicitFormula/Schema/Wide/HalfScaleControl.lean` :44 | DERIVES | derived; the criterion detects at the control |
+| §2, §6 | At each positive definite binary form with integer coefficients that represents 1, Weil's inequality on the arithmetic side of the form's explicit formula holds on the test class exactly when every zero of the form's Epstein zeta function away from 0, 1 and the negative integers has real part 1/2 | `fam_criterion_of_represents_one` | SIDE-explicit-formula v0.63 | `SIDEExplicitFormula/Schema/ZQ/Criterion/Criterion.lean` :50 | DERIVES | derived for every form that represents 1, a condition on the form; at each such form the inequality holds exactly when that form's zeros lie on the line; at the control both sides are compiled: a zero lies off the line and the inequality fails (*The Control at Discriminant −23*, Theorem 6) |
+| §2, §6 | The criterion at Λ_ψ: the arithmetic side of that formula is at least 0 at every test function of classK exactly when every zero of Λ_ψ has real part 1/2. Beside it, for every test function of the class, the arithmetic side at the field less the one at Λ_ψ is the pole term, minus the field's prime term, plus the prime term at Λ_ψ | `psi_criterion`; `field23_psi_sides` | SIDE-explicit-formula v0.63 | `SIDEExplicitFormula/Schema/Field23/Psi/Criterion.lean` :42, :56 | DERIVES | derived, with no hypothesis: at Λ_ψ the inequality holds exactly when every zero of Λ_ψ has real part 1/2. At the control, a form of the same field, both sides are compiled: a zero lies off the line and the inequality fails. That Λ_ψ is the completed L-function of ψ, and its zeros the nontrivial zeros of L(s, ψ), is classical, so that classically the right side says every nontrivial zero of L(s, ψ) is on the line |
+| §2 | λ_n ≥ 0 for every n is equivalent to the Riemann Hypothesis | `li_nonneg_iff_rh` | SIDE-explicit-formula v0.63 | `SIDEExplicitFormula/LiCriterionBridge.lean` :179 | DERIVES | derived; equivalent to the Hypothesis |
+| §2 | the arithmetic form of the Li criterion | `arith_limit_nonneg_iff_rh` | SIDE-explicit-formula v0.63 | `SIDEExplicitFormula/LiCriterionBridge.lean` :191 | DERIVES | derived; equivalent to the Hypothesis |
+| §2 | some Li coefficient of the control is negative | `zq_li_nonneg_fails` | SIDE-explicit-formula v0.63 | `SIDEExplicitFormula/Schema/ZQ/OffZero/SP4.lean` :36 | DERIVES | derived; detected at the control; no index is named |<<ANCHOR
+NEW>>| §1 | at each Dirichlet character, Weil positivity is equivalent to the Generalized Hypothesis for it | `h2_sign_chi_iff_grh_chi` | SIDE-explicit-formula v0.63 | `SIDEExplicitFormula/Chi/CriterionConverse.lean` :270 | DERIVES | derived; equivalent to the Generalized Hypothesis at the character |
+| §1, §2 | Weil's form is negative at a test function at the control | `zq_weil_positivity_fails` | SIDE-explicit-formula v0.63 | `SIDEExplicitFormula/Schema/Wide/HalfScaleControl.lean` :44 | DERIVES | derived; the criterion detects at the control |
+| §1, §3 | At each positive definite binary form with integer coefficients that represents 1, Weil's inequality on the arithmetic side of the form's explicit formula holds on the test class exactly when every zero of the form's Epstein zeta function away from 0, 1 and the negative integers has real part 1/2 | `fam_criterion_of_represents_one` | SIDE-explicit-formula v0.63 | `SIDEExplicitFormula/Schema/ZQ/Criterion/Criterion.lean` :50 | DERIVES | derived for every form that represents 1, a condition on the form; at each such form the inequality holds exactly when that form's zeros lie on the line; at the control both sides are compiled: a zero lies off the line and the inequality fails (*The Control at Discriminant −23*, Theorem 6) |
+| §1, §3 | The criterion at Λ_ψ: the arithmetic side of that formula is at least 0 at every test function of classK exactly when every zero of Λ_ψ has real part 1/2. Beside it, for every test function of the class, the arithmetic side at the field less the one at Λ_ψ is the pole term, minus the field's prime term, plus the prime term at Λ_ψ | `psi_criterion`; `field23_psi_sides` | SIDE-explicit-formula v0.63 | `SIDEExplicitFormula/Schema/Field23/Psi/Criterion.lean` :42, :56 | DERIVES | derived, with no hypothesis: at Λ_ψ the inequality holds exactly when every zero of Λ_ψ has real part 1/2. At the control, a form of the same field, both sides are compiled: a zero lies off the line and the inequality fails. That Λ_ψ is the completed L-function of ψ, and its zeros the nontrivial zeros of L(s, ψ), is classical, so that classically the right side says every nontrivial zero of L(s, ψ) is on the line |
+| §1 | λ_n ≥ 0 for every n is equivalent to the Riemann Hypothesis | `li_nonneg_iff_rh` | SIDE-explicit-formula v0.63 | `SIDEExplicitFormula/LiCriterionBridge.lean` :179 | DERIVES | derived; equivalent to the Hypothesis |
+| §1 | the arithmetic form of the Li criterion | `arith_limit_nonneg_iff_rh` | SIDE-explicit-formula v0.63 | `SIDEExplicitFormula/LiCriterionBridge.lean` :191 | DERIVES | derived; equivalent to the Hypothesis |
+| §1 | some Li coefficient of the control is negative | `zq_li_nonneg_fails` | SIDE-explicit-formula v0.63 | `SIDEExplicitFormula/Schema/ZQ/OffZero/SP4.lean` :36 | DERIVES | derived; detected at the control; no index is named |<<NEW
+
+KEY PA-A34 | REPLACE-PART | the place at :258 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>| S1 | the universality register, as stated, is false | `not_register<<ANCHOR
+NEW>>| S1 | in the compiled model, "essential" alone does not give "universal" | `not_register<<NEW
+
+KEY PA-A35 | REPLACE-PART | the place at :263 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>| §5, §6 | the coefficients of −Z′/Z at the control are not all nonnegative | `cQ_not_nonneg` | SIDE-explicit-formula v0.63 | `SIDEExplicitFormula/Schema/ZQ/Mechanism/CoeffSign.lean` :291 | DERIVES | derived |
+| §6 | the barrier in general form | `derivability_barrier` | SIDE-kernel v1.12 | `Kernel/Cascade/InvarianceBarrier.lean` :60 | DERIVES | derived for any relation and property; its instance at ζ and the control is the theorem of *Invariance Barriers in Analytic Number Theory*, §2 |<<ANCHOR
+NEW>>| §3 | the coefficients of −Z′/Z at the control are not all nonnegative | `cQ_not_nonneg` | SIDE-explicit-formula v0.63 | `SIDEExplicitFormula/Schema/ZQ/Mechanism/CoeffSign.lean` :291 | DERIVES | derived |
+| §3 | the barrier in general form | `derivability_barrier` | SIDE-kernel v1.12 | `Kernel/Cascade/InvarianceBarrier.lean` :60 | DERIVES | derived for any relation and property; its instance at ζ and the control is the theorem of *Invariance Barriers in Analytic Number Theory*, §2 |<<NEW
+
+KEY PA-A36 | REPLACE-PART | the place at :281 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>| 2 | each written reading of a model statement as a statement about ξ (R1, R3, R4, R6, R11) | written; not compiled |
+| 2 | the Hypothesis is equivalent to Re(ξ′/ξ) > 0 throughout σ > 1/2; monotonicity along the arcs through the zeros on the line follows from the Hypothesis | written proofs, in *The Level Curves of the Real Part of ξ* (Theorem 5 and its Corollary); the converse of the second is not shown |
+| 2 | monotonicity at sampled points of the curves through the lowest thirty zeros | numerical; relay data/b773_rcurve_rerun.txt :1639 |
+| 2 | the explicit formula for the Li coefficients; the bound on the tail | Bombieri and Lagarias 1999; Voros 2004 to 2006; premises of R7, not in the library |
+| 2 | equidistribution on average | Bombieri 1965 and A. I. Vinogradov 1965, as §1 of Maynard's preprint states the theorem, read at text |
+| 3 | six properties hold for ζ and for the control alike | classical; the series, the continuation, the functional equation and the local count compiled at both functions, and each given its place in *Invariance Barriers in Analytic Number Theory*, §3 |
+| 3, 6 | the control has zeros off the line | Davenport and Heilbronn 1936; Voronin 1976; one zero is located in Lean and 68 more are certified numerically (the control paper) |
+| 5 | the results P1 to P5, P8 to P10 | classical; cited in the table |
+| 5 | the average of the prime part of the Li coefficients at ζ, at the control and at the Davenport–Heilbronn function | numerical; the prediction stands ahead of the table in the programme's dated log of 26 July 2026 (the control paper gives the place) |
+| 6 | the instance of the ceiling at ξ and the control | a written proof of three lines from compiled facts (*Invariance Barriers in Analytic Number Theory*, §2); the general statements are compiled (C1 and the barrier) |
+| 7 | where each candidate of the literature stops | a reading of the sources named in section 9; Connes and Consani read at source; Connes, Consani and Moscovici read at text; Suzuki's two papers read at text, at the places their reference line names |
+| 7 | Weil's trace on classes of correspondences is positive, and the Hypothesis for the curve follows | Weil 1948, the fourth part, Theorem 10 and no. 22, read at its text |
+| 7 | Weil's criterion of 1952; positivity holds over a function field | Weil 1972, its closing paragraph, read at the text in a transcription of 2025: as in his paper of 1952, positivity of the distribution of the explicit formula is equivalent to the Riemann Hypothesis together with Artin's conjecture for the L-functions concerned, and over a function field the distribution is positive. The paper of 1952 was read in the English translation of Balsam (2012), as the author transcribed it. At ζ the criterion is compiled (the criterion paper) |
+| 7 | a cancellative addition with a + a = a is trivial; the archimedean coordinate of a principal divisor is a function of the finite ones | proved in the sentences that state them |
+| 7 | the adelic setting acts by translations and not by a Frobenius endomorphism | Connes and Consani, *On the Jacobian of Spec ℤ*, the Introduction's account of its §9.1, read at its text |
+| 7 | Λ-rings: a commuting family of Frobenius lifts, one for each prime; nothing about the archimedean place; ℤ initial among rings | Borger, the Introduction, read at its text |
+| 7 | the conjectured cohomology is not constructed; a foliation with a dense leaf is the analogue of Spec ℤ | Deninger 2007, the Introduction, read at its text |
+| 7 | a polarization on the cohomology of a foliation, with spaces not required to be finite dimensional | Deninger and Singhof, 4.4, read at its text |
+| 7 | the requirements can be met by an object with no arithmetic in it | checked by hand: each requirement of §7 is read off the object ℤ × ℝ stated there. The same example is compiled in a kernel of the programme that is not public |
+| 7 | values of the truncated Weil form are exact sums over the zeros; the tail a finite cutoff omits is positive, with a bound that says what the computation certifies | Groskin, arXiv:2607.02828v3, Theorem 2.5, Theorem 3.2 and Corollary 3.3, read at their statements; a preprint, and its proofs were not checked here |
+| 8 | the Hypothesis over function fields is universal and simplicity there is generic | Weil 1948, read at its text; Katz and Sarnak 1999, read at content: its Introduction gives curves whose Frobenius has few distinct eigenvalues, so that nearly all spacings between zeros are 0, and §6.12 uses that the matrices with distinct eigenvalues have full measure in the unitary group |
+| 8 | the located zeros off the line of the Davenport–Heilbronn function and of the control are simple | numerical (*The Residue of the Riemann Hypothesis*, §5; the control paper, §4) |<<ANCHOR
+NEW>>| 1 | each written reading of a model statement as a statement about ξ (R1, R3, R4, R6, R11) | written; not compiled |
+| 1 | the Hypothesis is equivalent to Re(ξ′/ξ) > 0 throughout σ > 1/2; monotonicity along the arcs through the zeros on the line follows from the Hypothesis | written proofs, in *The Level Curves of the Real Part of ξ* (Theorem 5 and its Corollary); the converse of the second is not shown |
+| 1 | monotonicity at sampled points of the curves through the lowest thirty zeros | numerical; relay data/b773_rcurve_rerun.txt :1639 |
+| 1 | the explicit formula for the Li coefficients; the bound on the tail | Bombieri and Lagarias 1999; Voros 2004 to 2006; premises of R7, not in the library |
+| 1 | equidistribution on average | Bombieri 1965 and A. I. Vinogradov 1965, as §1 of Maynard's preprint states the theorem, read at text |
+| 2 | six properties hold for ζ and for the control alike | classical; the series, the continuation, the functional equation and the local count compiled at both functions, and each given its place in *Invariance Barriers in Analytic Number Theory*, §3 |
+| 2, 3 | the control has zeros off the line | Davenport and Heilbronn 1936; Voronin 1976; one zero is located in Lean and 68 more are certified numerically (the control paper) |
+| 3 | the results P1 to P5, P8 to P10 | classical; cited in the table |
+| 3 | the average of the prime part of the Li coefficients at ζ, at the control and at the Davenport–Heilbronn function | numerical; the prediction stands ahead of the table in the programme's dated log of 26 July 2026 (the control paper gives the place) |
+| 3 | the instance of the ceiling at ξ and the control | a written proof from compiled facts (*Invariance Barriers in Analytic Number Theory*, §2); the general statements are compiled (C1 and the barrier) |
+| 4 | where each candidate of the literature stops | a reading of the sources named in section 6; Connes and Consani read at source; Connes, Consani and Moscovici read at text; Suzuki's two papers read at text, at the places their reference line names |
+| 4 | Weil's trace on classes of correspondences is positive, and the Hypothesis for the curve follows | Weil 1948, the fourth part, Theorem 10 and no. 22, read at its text |
+| 4 | Weil's criterion of 1952; positivity holds over a function field | Weil 1972, its closing paragraph, read at the text in a transcription of 2025: as in his paper of 1952, positivity of the distribution of the explicit formula is equivalent to the Riemann Hypothesis together with Artin's conjecture for the L-functions concerned, and over a function field the distribution is positive. The paper of 1952 was read in the English translation of Balsam (2012), as the author transcribed it. At ζ the criterion is compiled (the criterion paper) |
+| 4 | a cancellative addition with a + a = a is trivial; the archimedean coordinate of a principal divisor is a function of the finite ones | proved in the sentences that state them |
+| 4 | the adelic setting acts by translations and not by a Frobenius endomorphism | Connes and Consani, *On the Jacobian of Spec ℤ*, the Introduction's account of its §9.1, read at its text |
+| 4 | Λ-rings: a commuting family of Frobenius lifts, one for each prime; nothing about the archimedean place; ℤ initial among rings | Borger, the Introduction, read at its text |
+| 4 | the conjectured cohomology is not constructed; a foliation with a dense leaf is the analogue of Spec ℤ | Deninger 2007, the Introduction, read at its text |
+| 4 | a polarization on the cohomology of a foliation, with spaces not required to be finite dimensional | Deninger and Singhof, 4.4, read at its text |
+| 4 | the requirements can be met by an object with no arithmetic in it | checked by hand: each requirement of §4 is read off the object ℤ × ℝ stated there. The same example is compiled in a kernel of the programme that is not public |
+| 4 | values of the truncated Weil form are exact sums over the zeros; the tail a finite cutoff omits is positive, with a bound that says what the computation certifies | Groskin, arXiv:2607.02828v3, Theorem 2.5, Theorem 3.2 and Corollary 3.3, read at their statements; a preprint, and its proofs were not checked here |
+| 5 | the Hypothesis over function fields is universal and simplicity there is generic | Weil 1948, read at its text; Katz and Sarnak 1999, read at content: its Introduction gives curves whose Frobenius has few distinct eigenvalues, so that nearly all spacings between zeros are 0, and §6.12 uses that the matrices with distinct eigenvalues have full measure in the unitary group |
+| 5 | the located zeros off the line of the Davenport–Heilbronn function and of the control are simple | numerical (*The Residue of the Riemann Hypothesis*, §5; the control paper, §4) |<<NEW
+
+KEY PA-V1 | REPLACE-PART | version | navigator 2026-12-25
+ANCHOR>>v1.31, 2026-12-23<<ANCHOR
+NEW>>v1.32, 2026-12-25<<NEW
+
+==== day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_20.md ====
+
+KEY WP-A1 | REPLACE-PART | the place at :35 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>**What it gives beyond ζ.** It gives a test for any proposed proof of positivity: run at Z, the proof stops at a named step, since positivity does not hold there. It is effective at Z: test functions of support log 1024 detect. And the same theorem is compiled in two further settings that have an explicit formula and a local count. The control's family has both (C34) at each form that represents 1, and there the theorem is one statement for all such forms (C35). Λ_ψ at the control's field has both, with no pole term, and there the theorem is the equivalence stated above (C41): the criterion at a function that classically is an L-function of degree two and of no Dirichlet character. Across the family the verdict is compiled at Z; at another form of class number above 1 it follows from the theorem of Davenport and Heilbronn, which is not compiled.<<ANCHOR
+NEW>>**What it gives beyond ζ.** It gives a test for any proposed proof of positivity: run at Z, the proof stops at a named step, since positivity does not hold there. It is effective at Z: test functions of support log 1024 detect. And the same theorem is compiled in two further settings that have an explicit formula and a local count. The control's family has both (C34) at each form that represents 1, and there the theorem is one statement for all such forms (C35). Λ_ψ at the control's field has both, with no pole term, and there the theorem is the equivalence stated above (C41): the criterion at a function that classically is an L-function of degree two and of no Dirichlet character. Across the family the verdict is compiled at Z; at another form of class number above 1 it follows from the theorem of Davenport and Heilbronn, which is not compiled.
+
+**Theorem (the criterion across the family; compiled, C35).** Let Q be a positive definite binary quadratic form with integer coefficients that represents 1. The inequality on the arithmetic side of Q's explicit formula holds on the class of test functions exactly when every zero of its Epstein zeta function away from 0, 1 and the negative integers has real part 1/2. At the control, x² + xy + 6y², both sides are compiled: a zero lies off the line, and the inequality fails.<<NEW
+
+KEY WP-V1 | REPLACE-PART | version | navigator 2026-12-25
+ANCHOR>>v3.20, 2026-12-22<<ANCHOR
+NEW>>v3.21, 2026-12-25<<NEW
+
+==== phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_22.md ====
+
+KEY AL-A1 | REPLACE-PART | the place at :19 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>emise unproved. Nothing here tests the archive's route, and nothing in the co<<ANCHOR
+NEW>>emise unproved. This paper does not check the archive's proof. It reads the archive's statements at their source and sets the control beside its route, to see at which input the two part (Sections 3 to 6). Nothing in the co<<NEW
+
+KEY AL-A2 | REPLACE-PART | the place at :30 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>> Alpöge archive in two ways only: its final statement is taken as a named premise in Section 2, and several of its intermediate statements are read at their source in Sections 3, 4 and 9. This laboratory has read the archive's source at its statements and has not compiled it. The mirror rea<<ANCHOR
+NEW>> Alpöge archive as follows: its final statement is taken as a named premise in Section 2, and several of its intermediate statements are read at their source in Sections 3, 4 and 9. This laboratory has read the archive's source at its statements; the archive's own compile is certified by others, as the next paragraph says, and every statement of this laboratory's that the paper cites is compiled in its kernels. The mirror rea<<NEW
+
+KEY AL-A3 | REPLACE-PART | the place at :50 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>The account and its one premise.** *A Place to <<ANCHOR
+NEW>>The account and the premise it rests on.** *A Place to <<NEW
+
+KEY AL-A4 | REPLACE-PART | the place at :52 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>m of a syllogism with one premise: that the list c<<ANCHOR
+NEW>>m of a syllogism. That no class places a zero off the line is checked class by class; the premise that remains is that the list c<<NEW
+
+KEY AL-A5 | REPLACE-PART | the place at :321 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>e to Stand* and its one premise (Section 2) | t<<ANCHOR
+NEW>>e to Stand* and the premise it rests on (Section 2) | t<<NEW
+
+KEY AL-A6 | REPLACE-PART | the place at :394 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>> examined, with one premise, the located st<<ANCHOR
+NEW>> examined, with the premise that remains once each is examined, the located st<<NEW
+
+KEY AL-A7 | REPLACE-PART | the place at :401 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>count it is the one premise: that the list <<ANCHOR
+NEW>>count it is the premise that remains once each class is checked: that the list <<NEW
+
+KEY AL-V1 | REPLACE-PART | version | navigator 2026-12-25
+ANCHOR>>v1.22, 2026-12-23<<ANCHOR
+NEW>>v1.23, 2026-12-25<<NEW
+
+==== phase1.5/spectral/THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_28.md ====
+
+KEY CT-A1 | REPLACE-PART | the place at :9 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>nown in advance.<<ANCHOR
+NEW>>nown in advance. The function does a second job as well: an argument that uses nothing the control lacks cannot place the zeros of ζ, since it would place the control's too (§5; *Invariance Barriers in Analytic Number Theory*).<<NEW
+
+KEY CT-A2 | REPLACE-PART | the place at :110 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>6.6247 for Z. This comparison is a certified computation outside Lean; it is not compiled.<<ANCHOR
+NEW>>6.6247 for Z. The sign at Z is compiled; the two values are certified in ball arithmetic (back matter).<<NEW
+
+KEY CT-A3 | REPLACE-PART | the place at :168 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>se figures are computed outside Lean, with the code fixed before its run; they are not compiled. The prime-powe<<ANCHOR
+NEW>>se figures are certified in ball arithmetic, with the code fixed before its run; what Lean compiles is the sign of Z's arithmetic side. The prime-powe<<NEW
+
+KEY CT-A4 | REPLACE-PART | the place at :338 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>rational prime *bad* when it splits in K and its two prime ideals are not principal, which is to say it splits and Q0 does not represent it; call every other prime *good*.<<ANCHOR
+NEW>>rational prime *unrepresented* when it splits in K and Q0 does not represent it, which is to say its two prime ideals are not principal; every other prime is inert, ramified, or represented by Q0.<<NEW
+
+KEY CT-A5 | REPLACE-PART | the place at :340 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>the three least bad primes. Then b<<ANCHOR
+NEW>>the three least unrepresented primes. Then b<<NEW
+
+KEY CT-A6 | REPLACE-PART | the place at :352 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>- p bad, with prime id<<ANCHOR
+NEW>>- p unrepresented, with prime id<<NEW
+
+KEY CT-A7 | REPLACE-PART | the place at :354 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>> factors at the good primes, the sam<<ANCHOR
+NEW>> factors at the other primes, the sam<<NEW
+
+KEY CT-A8 | REPLACE-PART | the place at :356 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>  H = (1/3) [ Π_bad (1 − x_p)^(−2) + 2 Π_bad (1 + x_p + x_p²<<ANCHOR
+NEW>>  H = (1/3) [ Π_{p unrepresented} (1 − x_p)^(−2) + 2 Π_{p unrepresented} (1 + x_p + x_p²<<NEW
+
+KEY CT-A9 | REPLACE-PART | the place at :358 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>and log(Z/2) = log G + log H. log G is a sum over the good primes of series in one variable each, −log(1 − x²), −log(1 − x) or −2 log(1 − x), with nonnegative coefficients. log H is a power series in the variables of the bad primes alone, symmetric in them. It follows that:
+- If n is a power of a good prime, b(n) ≥ 0.
+- If n is divisible by a good prime and by another prime, b(n) = 0.
+- If n = q1^e1 ⋯ qk^ek with every qi bad, then b(n) is the coefficient of x1^e1 ⋯ xk^ek in log H. It depends on the exponents e1, …, ek and not on the primes. Write it β(e1, …, ek).<<ANCHOR
+NEW>>and log(Z/2) = log G + log H. log G is a sum over the other primes of series in one variable each, −log(1 − x²), −log(1 − x) or −2 log(1 − x), with nonnegative coefficients. log H is a power series in the variables of the unrepresented primes alone, symmetric in them. It follows that:
+- If n is a power of one of the other primes, b(n) ≥ 0.
+- If n is divisible by one of the other primes and by a second prime, b(n) = 0.
+- If n = q1^e1 ⋯ qk^ek with every qi unrepresented, then b(n) is the coefficient of x1^e1 ⋯ xk^ek in log H. It depends on the exponents e1, …, ek and not on the primes. Write it β(e1, …, ek).<<NEW
+
+KEY CT-A10 | REPLACE-PART | the place at :363 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>**Step 4: one bad prime.** In on<<ANCHOR
+NEW>>**Step 4: one unrepresented prime.** In on<<NEW
+
+KEY CT-A11 | REPLACE-PART | the place at :379 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>is a product of bad primes whose p<<ANCHOR
+NEW>>is a product of unrepresented primes whose p<<NEW
+
+KEY CT-A12 | REPLACE-PART | the place at :381 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>**Step 7: size.** Let n be a product of bad primes.
+- If its pattern contains (4,1), then n ≥ q⁴q′ for two distinct bad primes, so n ≥ p₁⁴ p₂.<<ANCHOR
+NEW>>**Step 7: size.** Let n be a product of unrepresented primes.
+- If its pattern contains (4,1), then n ≥ q⁴q′ for two distinct unrepresented primes, so n ≥ p₁⁴ p₂.<<NEW
+
+KEY CT-A13 | REPLACE-PART | the place at :389 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>> at least three bad primes, since <<ANCHOR
+NEW>> at least three unrepresented primes, since <<NEW
+
+KEY CT-V1 | REPLACE-PART | version | navigator 2026-12-25
+ANCHOR>>v1.28, 2026-12-23<<ANCHOR
+NEW>>v1.29, 2026-12-25<<NEW
+
+==== day1/Which_Structure_Confines_v3_1_24.md ====
+
+KEY WS-A1 | REPLACE-PART | the place at :105 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>For this paper's question, lines one to three say that the functional equation, the explicit formula and the count, held by Z_Q0 and by ξ alike, do not by themselves confine zeros to the line, and line one adds that they could not: the functional equation and the count hold at every form of the family, and the explicit formula at each form that represents 1. All three hold at x² + y², whose series is an Euler product up to its count of units, as they do at the control, whose series has a zero off the line. Line four names what differs beside ζ: multiplicative coefficients, and nonnegative coefficients of the logarithmic derivative. Line six shows the two apart at one field, where three functions have one gamma factor and one conductor. The Dedekind zeta function ζ_K has both properties. L(s, ψ) has multiplicative coefficients and not the sign: classically its coefficient sequence is the sequence of line six, and the coefficients of that sequence's logarithmic derivative are compiled as negative at 2 and positive at 8; that they are carried on the prime powers is classical. Z_Q0 has neither. So it is multiplicativity, and not the sign of the coefficients one index at a time, that sets apart the one function of the three with a zero off the line. Both multiplicative functions have their zeros on the line as far as they are computed: classically ζ_K is ζ(s) L(s, χ) for the field's character χ modulo 23, and the zeros of both factors are verified on the line to ordinate 10⁸/23 (Platt and Trudgian 2021; Platt 2016); the zeros of L(s, ψ) to ordinate 92, through the zeta function of the cubic field of discriminant −23 (Tollis 1997). For L(s, ψ) the criterion says what the question is. With Λ_ψ classically its completed function, where its zeros lie is carried whole to one inequality on classK, whose arithmetic side has Q0's archimedean term, no pole term and prime weights of both signs. So one criterion is compiled at two functions of this field, whose arithmetic sides differ in the pole term and the prime term alone. At Z_Q0 its inequality fails, from the coefficients alone. At Λ_ψ the sign of the weights cannot give it, the weights having both signs; a proof of it there must use something Z_Q0 lacks, and the two arithmetic sides differ in the pole term and the prime term alone. Classically the prime term at Λ_ψ is that of a multiplicative sequence; Z_Q0's is not.
+<<ANCHOR
+NEW>>For this paper's question, lines one to three say that the functional equation, the explicit formula and the count, held by Z_Q0 and by ξ alike, do not by themselves confine zeros to the line, and line one adds that they could not: the functional equation and the count hold at every form of the family, and the explicit formula at each form that represents 1. All three hold at x² + y², whose series is an Euler product up to its count of units, as they do at the control, whose series has a zero off the line. Line four names what differs beside ζ: multiplicative coefficients, and nonnegative coefficients of the logarithmic derivative. Line six shows the two apart at one field, where three functions have one gamma factor and one conductor. The Dedekind zeta function ζ_K has both properties. L(s, ψ) has multiplicative coefficients and not the sign: classically its coefficient sequence is the sequence of line six, and the coefficients of that sequence's logarithmic derivative are compiled as negative at 2 and positive at 8; that they are carried on the prime powers is classical. Z_Q0 has neither. So it is multiplicativity, and not the sign of the coefficients one index at a time, that sets apart the one function of the three with a zero off the line. Both multiplicative functions have their zeros on the line as far as they are computed: classically ζ_K is ζ(s) L(s, χ) for the field's character χ modulo 23, and the zeros of both factors are verified on the line to ordinate 10⁸/23 (Platt and Trudgian 2021; Platt 2016); the zeros of L(s, ψ) to ordinate 92, through the zeta function of the cubic field of discriminant −23 (Tollis 1997). For L(s, ψ) the criterion says what the question is. With Λ_ψ classically its completed function, where its zeros lie is carried whole to one inequality on classK, whose arithmetic side has Q0's archimedean term, no pole term and prime weights of both signs. So one criterion is compiled at two functions of this field, whose arithmetic sides differ in the pole term and the prime term alone. At Z_Q0 its inequality fails, from the coefficients alone. At Λ_ψ the sign of the weights cannot give it, the weights having both signs; a proof of it there must use something Z_Q0 lacks, and the two arithmetic sides differ in the pole term and the prime term alone. Classically the prime term at Λ_ψ is that of a multiplicative sequence; Z_Q0's is not.
+
+**Theorem (the criterion across the family; compiled, E15).** Let Q be a positive definite binary quadratic form with integer coefficients that represents 1. Weil positivity on classK, on the arithmetic side of Q's explicit formula, holds exactly when every zero of Z_Q away from 0, 1 and the negative integers has real part 1/2. At Z_Q0 both sides are compiled: a zero lies off the line, and the positivity fails.
+<<NEW
+
+KEY WS-A2 | REPLACE-PART | the place at :147 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>The product formula ∏_v |x|_v = 1 is spectrally inert in the Tate construction (*Spectral Inertness of the Product Formula*, this collection): it builds the integration domain but introduces no constraint depending on the spectral parameter s. All zero-location constraints trace to ℚ's field structure: to its additive group and its multiplicative group, the distributive law being the interface between the two, which carries nothing in s (*The Instructions in the Specification of ξ(s), Stage by Stage*, this collection). The experiment at the control is consistent with this: removing the multiplicative constraint is the structural change after which off-line zeros appear. The check instruction by instruction (*The Instructions in the Specification of ξ(s), Stage by Stage*, this collection) examines each structural component of ξ for a zero-producing mechanism, and the experiment removes one such component and exhibits the outcome. The analysis and the experiment state different things. The compiled condition of each instruction (E12) is a condition on a real σ and names no function; the located zero (E6) is a statement about Z_Q0. What the experiment supplies beside the analysis is what ζ has and Z_Q0 lacks, compiled twice: coefficients that are multiplicative, and coefficients of the logarithmic derivative that are nonnegative. The step from the classes to the zeros of ξ is the located statement, Weil positivity on classK (`h2_sign`), and the same criterion detects the zero of Z_Q0. The routes to the line, each with its standing at this control, are set out in the companion census *Paths to the Critical Line*.
+
+This paper develops the controlled comparison, the experiment at the control, of the account of the companion monograph *A Place to Stand* (2026), whose criterion is compiled: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis.<<ANCHOR
+NEW>>The product formula ∏_v |x|_v = 1 is spectrally inert in the Tate construction (*Spectral Inertness of the Product Formula*, this collection): it builds the integration domain but introduces no constraint depending on the spectral parameter s. All zero-location constraints trace to ℚ's field structure: to its additive group and its multiplicative group, the distributive law being the interface between the two, which carries nothing in s (*The Instructions in the Specification of ξ(s), Stage by Stage*, this collection). The experiment at the control is consistent with this: removing the multiplicative constraint is the structural change after which off-line zeros appear. The check instruction by instruction (*The Instructions in the Specification of ξ(s), Stage by Stage*, this collection) examines each structural component of ξ for a zero-producing mechanism, and the experiment removes one such component and exhibits the outcome. The analysis and the experiment state different things. The compiled condition of each instruction (E12) is a condition on a real σ and names no function; the located zero (E6) is a statement about Z_Q0. What the experiment supplies beside the analysis is what ζ has and Z_Q0 lacks, compiled twice: coefficients that are multiplicative, and coefficients of the logarithmic derivative that are nonnegative. The step from the classes to the zeros of ξ is the located statement, Weil positivity on classK (`h2_sign`), and the same criterion detects the zero of Z_Q0. The routes to the line, each with its standing at this control, are set out in the companion census *Paths to the Critical Line*.<<NEW
+
+KEY WS-V1 | REPLACE-PART | version | navigator 2026-12-25
+ANCHOR>>v3.1.24, 2026-12-22<<ANCHOR
+NEW>>v3.1.25, 2026-12-25<<NEW
+
+==== phase1.5/proofs/THE_RESIDUE_OF_RH_v2_25.md ====
+
+KEY RS-A1 | REPLACE-PART | the place at :13 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>The answers are five.<<ANCHOR
+NEW>>The answers:<<NEW
+
+KEY RS-A2 | REPLACE-PART | the place at :17 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>3. The object that would close the inequality has a type, compiled as a structure of four fields. Over a function field every field is supplied, by Weil. Over ℚ two are supplied and two are not (section 6).
+4. Each of the two that are not supplied exists apart from the other: a positive pairing with a self-adjoint operator exists without the zeros, and the inequality holds for n up to T² when the zeros to height T are on the line, by a proof written in Appendix A and compiled on named premises (section 7, row F6).<<ANCHOR
+NEW>>3. The object that would close the inequality has a type, compiled as a structure. Over a function field Weil's pairing supplies all of it. Over ℚ part is in hand: the von Mangoldt function is nonnegative, and the squares are not the zeros. What is not in hand is a Frobenius with a cohomology to act on, and a form of definite sign; the second is Weil positivity itself (section 6).
+4. Each missing part exists without the other: a positive pairing with a self-adjoint operator exists without the zeros, and the inequality holds for n up to T² when the zeros to height T are on the line, by a proof written in Appendix A and compiled on named premises (section 7, row F6).<<NEW
+
+KEY RS-A3 | REPLACE-PART | the place at :21 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>No instance of the type is asserted, here or in the Lean.<<ANCHOR
+NEW>>The type is a definition. Over a function field Weil's pairing is its instance; over ℚ none is known.<<NEW
+
+KEY RS-A4 | REPLACE-PART | the place at :31 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>> ≤ ⌊2T²⌋, which among those premises is assumed and not derived (section 7); and any objec<<ANCHOR
+NEW>> ≤ ⌊2T²⌋, which this statement takes as a premise; the theorem of section 7 derives it for n ≤ T² (row F6); and any objec<<NEW
+
+KEY RS-A5 | REPLACE-PART | the place at :120 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>> premises (T6). No instance is asserted.<<ANCHOR
+NEW>> premises (T6). Over ℚ no instance is known.<<NEW
+
+KEY RS-A6 | REPLACE-PART | the place at :162 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>ection on what a realization would have to s<<ANCHOR
+NEW>>ection on what an object over ℚ would have to s<<NEW
+
+KEY RS-A7 | REPLACE-PART | the place at :201 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>(comparison).** For 1 ≤ n ≤ T²:<<ANCHOR
+NEW>>(comparison).** Let 1 ≤ n ≤ T². By Steps 5 and 6(b), H ≥ 0.916 · 0.224 · n² log T/T². By Steps 4 and 6(a), E ≤ 0.2852 · 0.353 · n² log T/T³. Hence<<NEW
+
+KEY RS-A8 | REPLACE-PART | the place at :203 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>since T ≥ 14. ∎<<ANCHOR
+NEW>>since T ≥ 14: the bracket is at least 0.197 at T = 14 and increases with T. ∎<<NEW
+
+KEY RS-V1 | REPLACE-PART | version | navigator 2026-12-25
+ANCHOR>>v2.25, 2026-12-23<<ANCHOR
+NEW>>v2.26, 2026-12-25<<NEW
+
+==== day1/THE_INSTRUCTIONS_IN_THE_SPECIFICATION_OF_XI_v5_17.md ====
+
+KEY IN-A1 | REPLACE-PART | the place at :9 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>ion holds at σ = 1/2 alone, the seventh selects no value of σ, and no class alon<<ANCHOR
+NEW>>ion holds at σ = 1/2 alone, the seventh contributes a constant, and so selects no value of σ, and no class alon<<NEW
+
+KEY IN-A2 | REPLACE-PART | the place at :17 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>The function ξ(s) is built from the specification n² → θ → ξ through three stages: input from ℤ's structure, transformation through the places of ℚ, and output as an entire function. We classify the structural consequences of this specification relevant to zero locations into seven mechanism classes, counted by the rule of the Definition below, with formation (n₁, n₂, n₃, n₄) = (2, 3, 2, 0). *(The pair {2, 3} is treated in* The Pair {2, 3} and the Seven Quadratic Fields of Conductor Dividing 24*, §2.)* Each summand is closed by a theorem. n₄ = 0: both interfaces are spectrally inert (for the product formula, proved from Tate's thesis). n₁ = 2: the specification reaches ℤ as a ring, through its additive group and through its multiplication, the one biadditive product with unit 1, with unique factorization. At the transformation stage Ostrowski's classification of the places of ℚ (1916) gives the two kinds of place, archimedean and p-adic, each giving a class; the third class is the transformation law of the theta function, the identity that binds the places; and by Hecke's theorem the stage leaves one function, so that no further class enters. n₃ = 2: the zero sets of entire functions of finite order are characterized by two conditions, one local and one global, and by no third. So no stage admits a further class. Ostrowski's theorem is compiled, through Mathlib (C3), and so is the determination at the transformation stage, on Hecke's theorem (C15); the classical theorems used at the other stages are cited here.<<ANCHOR
+NEW>>The function ξ(s) is built from the specification n² → θ → ξ through three stages: input from ℤ's structure, transformation through the places of ℚ, and output as an entire function. We classify the structural consequences of this specification relevant to zero locations into seven mechanism classes, counted by the rule of the Definition below, with formation (n₁, n₂, n₃, n₄) = (2, 3, 2, 0). *(The pair {2, 3} is treated in* The Pair {2, 3} and the Seven Quadratic Fields of Conductor Dividing 24*, §2.)* Each summand is closed by a theorem. n₄ = 0: both interfaces are spectrally inert (for the product formula, proved from Tate's thesis). n₁ = 2: the specification reaches ℤ as a ring, through its additive group and through its multiplication, the one biadditive product with unit 1, with unique factorization. At the transformation stage Ostrowski's classification of the places of ℚ (1916) gives the two kinds of place, archimedean and p-adic, each giving a class; the third class is the transformation law of the theta function, the identity that binds the places; and by Hecke's theorem the stage leaves one function, so that no further class enters. n₃ = 2: the zero sets of entire functions of finite order are characterized by two conditions, one local and one global, and by no third. So no stage admits a further class. Ostrowski's theorem is compiled, through Mathlib (C3), and so is the determination at the transformation stage, on Hecke's theorem (C15); the classical theorems used at the other stages are cited here.
+
+**The centre this paper stands beside.** Weil's criterion is compiled in Lean in both directions: an inequality over a class of test functions holds exactly when the Riemann Hypothesis does. The same criterion is compiled at a control, the zeta function of the quadratic form x² + xy + 6y², which has a functional equation of the same kind as ζ's and no Euler product; there it returns the other verdict, a zero off the line, read from the control's coefficients alone. A proof of the inequality at ζ must therefore use a property the control lacks, and that property is the Euler product. This paper's part is the catalogue: it proves, instruction by instruction, that no single ingredient of ξ's construction places a zero off the line, so that what confines the zeros is the ingredients together.<<NEW
+
+KEY IN-A3 | REPLACE-PART | the place at :150 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>> depend on σ. That a zero off the line would be produced by a named class is the syllogism's one premise; in the form t<<ANCHOR
+NEW>> depend on σ. The syllogism rests on that check and on a further premise: that a zero off the line would be produced by a named class. That premise is not a theorem here; in the form t<<NEW
+
+KEY IN-A4 | REPLACE-PART | the place at :158 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>e covers is the one premise.<<ANCHOR
+NEW>>e covers is the premise that remains.<<NEW
+
+KEY IN-A5 | REPLACE-PART | the place at :177 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>In the five classical cases a completeness theorem certifies that the list is complete. Here too: the count is closed stage by stage, each stage by a theorem. That no source at any stage is left out of the catalogue is one sense of exhaustive, and it is what this paper proves. A second sense is that the catalogue covers every way a zero of ξ could be placed. The account has the form of a syllogism: every structural consequence catalogued, each checked, none producing a zero off the line. Its one premise is the second sense, that the catalogue covers. In the form the kernel carries it, that premise is compiled (C11) as equivalent to the Riemann Hypothesis; in its Weil form it is the located statement, Weil positivity on classK (`h2_sign`), compiled (C12) as equivalent to the Hypothesis. The silence of the two interfaces (n₄ = 0, above) is a theorem, and a statement apart from that premise.
+
+This paper develops the catalogue of the account of the companion monograph *A Place to Stand* (2026), whose criterion is compiled: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis.<<ANCHOR
+NEW>>In the five classical cases a completeness theorem certifies that the list is complete. Here too: the count is closed stage by stage, each stage by a theorem. That no source at any stage is left out of the catalogue is one sense of exhaustive, and it is what this paper proves. A second sense is that the catalogue covers every way a zero of ξ could be placed. The account has the form of a syllogism: every structural consequence catalogued, each checked, none producing a zero off the line. The check of each class is made above; the premise that remains is the second sense, that the catalogue covers. In the form the kernel carries it, that premise is compiled (C11) as equivalent to the Riemann Hypothesis; in its Weil form it is the located statement, Weil positivity on classK (`h2_sign`), compiled (C12) as equivalent to the Hypothesis. The silence of the two interfaces (n₄ = 0, above) is a theorem, and a statement apart from that premise.<<NEW
+
+KEY IN-A6 | REPLACE-PART | the place at :194 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>the syllogism's one premise, compil<<ANCHOR
+NEW>>the syllogism's remaining premise, compil<<NEW
+
+KEY IN-A7 | REPLACE-PART | the place at :199 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>The syllogism's one premise in the <<ANCHOR
+NEW>>The syllogism's remaining premise in the <<NEW
+
+KEY IN-A8 | REPLACE-PART | the place at :241 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>The syllogism's one premise is that<<ANCHOR
+NEW>>The syllogism's remaining premise is that<<NEW
+
+KEY IN-A9 | REPLACE-PART | the place at :243 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>n) but lack C₅ (multiplicative spectral structure), demonstrating<<ANCHOR
+NEW>>n) but lack C₅ (the spectral reading), demonstrating<<NEW
+
+KEY IN-V1 | REPLACE-PART | version | navigator 2026-12-25
+ANCHOR>>v5.17, 2026-12-22<<ANCHOR
+NEW>>v5.18, 2026-12-25<<NEW
+
+==== day1/Exhaustive_Enumeration_v3_13.md ====
+
+KEY EE-A1 | REPLACE-PART | the place at :9 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>We identify a proof method — enumerate the structural constraints of a finite specification, verify that the enumeration is complete, check each constraint individually, conclude by exclusion — and trace it through its instances over 2,300 years: the five Platonic solids (Euclid, *Elements* XIII), the sieve of Eratosthenes, Moebius inversion, the Euler product, Ostrowski's classification of absolute values on ℚ, and the spectral inertness theorem for the product formula. Each instance translates the same logical template into a different mathematical language. The method needs a completeness theorem for the enumeration, which we call the *domain Ostrowski*; it closes a proof when, in addition, the property in question arises only through the enumerated classes.<<ANCHOR
+NEW>>We identify a proof method — enumerate the structural constraints of a finite specification, verify that the enumeration is complete, check each constraint individually, conclude by exclusion — and trace it through its instances over 2,300 years: the five Platonic solids (Euclid, *Elements* XIII), the sieve of Eratosthenes, Moebius inversion, the Euler product, Ostrowski's classification of absolute values on ℚ, and the spectral inertness theorem for the product formula. Each instance translates the same logical template into a different mathematical language. The method needs a completeness theorem for the enumeration, which we call the *domain Ostrowski* after Ostrowski's classification of the places of ℚ; it closes a proof when, in addition, the property in question arises only through the enumerated classes.
+
+**The centre this paper stands beside.** Weil's criterion is compiled in Lean in both directions: an inequality over a class of test functions holds exactly when the Riemann Hypothesis does. The same criterion is compiled at a control, the zeta function of the quadratic form x² + xy + 6y², which has a functional equation of the same kind as ζ's and no Euler product; there it returns the other verdict, a zero off the line, read from the control's coefficients alone. A proof of the inequality at ζ must therefore use a property the control lacks, and that property is the Euler product. This paper's part is the method of proof by exhaustive enumeration, with its completeness condition; the method is Chapter 8 of the companion monograph *A Place to Stand* (2026).<<NEW
+
+KEY EE-A2 | REPLACE-PART | the place at :82 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>| Platonic solids | Angular constraint + Euler formula | Vertex configurations |
+| Wallpaper groups | Crystallographic restriction | Planar symmetries |
+| Finite simple groups | CFSG | All finite simple groups |<<ANCHOR
+NEW>>| Platonic solids | The angle condition at a vertex: at least three faces meet and their angles sum to less than 2π. It covers every regular polygon and every number of faces at a vertex | Vertex configurations |
+| Wallpaper groups | The crystallographic restriction: a rotation that preserves a lattice in the plane has order 1, 2, 3, 4 or 6 | Planar symmetries |
+| Finite simple groups | The classification theorem: a finite simple group is cyclic of prime order, alternating, of Lie type, or one of 26 sporadic groups | All finite simple groups |<<NEW
+
+KEY EE-A3 | REPLACE-PART | the place at :97 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>termined system. This classification was applied after Cohen's independence proof, not before it — the method organizes the result, it did not predict it.<<ANCHOR
+NEW>>termined system.<<NEW
+
+KEY EE-A4 | REPLACE-PART | the place at :107 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>The concept applies wherever a proof depends on completeness: in classification theorems, in case analyses, in finite model theory. Naming the completeness condition makes the vulnerability visible, and visible vulnerabilities are the ones that get checked.
+
+This paper develops the method of proof by exhaustive enumeration, with its completeness condition; the method is Chapter 8 of the companion monograph *A Place to Stand* (2026), whose criterion is compiled: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis.<<ANCHOR
+NEW>>The concept applies wherever a proof depends on completeness: in classification theorems, in case analyses, in finite model theory. Naming the completeness condition makes the vulnerability visible, and visible vulnerabilities are the ones that get checked.<<NEW
+
+KEY EE-V1 | REPLACE-PART | version | navigator 2026-12-25
+ANCHOR>>v3.13, 2026-12-22<<ANCHOR
+NEW>>v3.14, 2026-12-25<<NEW
+
+==== phase1.5/proofs/THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_16.md ====
+
+KEY EX-A1 | REPLACE-PART | the place at :131 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>**Simplicity.** That every zero of ζ is simple is a statement of its own beside the located statement. It is named in SIDE-explicit-formula as a proposition over the zeros of Mathlib's ζ. Weil positivity does not imply it: within the scheme of configurations there is a configuration with a doubled point at which positivity holds (E16).
+<<ANCHOR
+NEW>>**Simplicity.** That every zero of ζ is simple is a statement of its own beside the located statement. It is named in SIDE-explicit-formula as a proposition over the zeros of Mathlib's ζ. Weil positivity does not imply it: within the scheme of configurations there is a configuration with a doubled point at which positivity holds (E16).
+
+## 11. What the steps give
+
+The specification of ξ is one chain with no free parameter (§2). Its instructions fall into seven classes, and at each stage a theorem closes the list (§3). Each class carries a condition on σ, and no class yields a zero off the line (§4). So no single ingredient of the construction places a zero off the line: this is proved, ingredient by ingredient.
+
+What remains is one statement: that a zero off the line would be produced by a listed class (§6). It is compiled as equivalent to the Riemann Hypothesis, and in Weil's form it is an inequality on which analysis can work.
+
+The control says what that statement must use. Every other step holds at the control as it holds at ξ, and the control has a zero off the line (§8). What the control lacks is the Euler product. A proof of the located statement at ζ therefore uses the Euler product, and uses it together with the other instructions, since the conditions class by class are shared.
+<<NEW
+
+KEY EX-V1 | REPLACE-PART | version | navigator 2026-12-25
+ANCHOR>>v1.16, 2026-12-23<<ANCHOR
+NEW>>v1.17, 2026-12-25<<NEW
+
+==== day1/Spectral_Inertness_v3_13.md ====
+
+KEY SI-A1 | REPLACE-PART | the place at :13 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>The product formula determines the integration domain C¹_ℚ (the elements with |x|_𝔸 = 1). The kernel t^s carries all s-dependence. Conservation proves the product formula's contribution is s-independent: it selects the domain but does not weight it spectrally. The geometry (s-independent, built by the product formula) and the spectrum (s-dependent, built by ℚ's field structure) are separated.<<ANCHOR
+NEW>>The product formula determines the integration domain C¹_ℚ (the elements with |x|_𝔸 = 1). The kernel t^s carries all s-dependence. Conservation proves the product formula's contribution is s-independent: it selects the domain but does not weight it spectrally. The geometry (s-independent, built by the product formula) and the spectrum (s-dependent, built by ℚ's field structure) are separated.
+
+**The centre this paper stands beside.** Weil's criterion is compiled in Lean in both directions: an inequality over a class of test functions holds exactly when the Riemann Hypothesis does. The same criterion is compiled at a control, the zeta function of the quadratic form x² + xy + 6y², which has a functional equation of the same kind as ζ's and no Euler product; there it returns the other verdict, a zero off the line, read from the control's coefficients alone. A proof of the inequality at ζ must therefore use a property the control lacks, and that property is the Euler product. This paper's part is the spectral inertness of the product formula, and the closure that rests on it, in the account of the companion monograph *A Place to Stand* (2026).<<NEW
+
+KEY SI-A2 | REPLACE-PART | the place at :85 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>tatement is the monograph's located statement, equivalent to <<ANCHOR
+NEW>>tatement is the located statement of the companion monograph *A Place to Stand*, equivalent to <<NEW
+
+KEY SI-A3 | REPLACE-PART | the place at :99 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>m's zeros (P9). With the theorem above, which is cited and not compiled, the inequality fails at each of them; at x² + xy + 6y² the failure is itself compiled.<<ANCHOR
+NEW>>m's zeros (P9). By the theorem above, which is classical, the inequality fails at each of them; at x² + xy + 6y² the failure is compiled as well.<<NEW
+
+KEY SI-A4 | REPLACE-PART | the place at :116 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>Tate's construction (Tate 1950) makes spectral inertness transparent; we make it explicit. Ostrowski (1916) classified all absolute values on ℚ, establishing that the places appearing in the construction are exhaustive. Weil's *Basic Number Theory* (1967) develops the adelic framework. Connes (1999) set the construction on the adele class space and gave a trace formula there; Andrews, Connes and La Gatta (2026) use its semilocal form to write the Weil quadratic form, restricted to a window, as a trace. Within this programme the wider principle, that an interface a system cannot exist without is silent about its behaviour, is surveyed across nine coupled systems in number theory, physics, biology, linguistics, and computation (*The Silence of Foundations*, this collection).
+
+This paper develops the spectral inertness of the product formula, and the closure that rests on it, of the account of the companion monograph *A Place to Stand* (2026), whose criterion is compiled: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis.<<ANCHOR
+NEW>>Tate's construction (Tate 1950) makes spectral inertness transparent; we make it explicit. Ostrowski (1916) classified all absolute values on ℚ, establishing that the places appearing in the construction are exhaustive. Weil's *Basic Number Theory* (1967) develops the adelic framework. Connes (1999) set the construction on the adele class space and gave a trace formula there; Andrews, Connes and La Gatta (2026) use its semilocal form to write the Weil quadratic form, restricted to a window, as a trace. Within this programme the wider principle, that an interface a system cannot exist without is silent about its behaviour, is surveyed across nine coupled systems in number theory, physics, biology, linguistics, and computation (*The Silence of Foundations*, this collection).<<NEW
+
+KEY SI-A5 | REPLACE-PART | the place at :146 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>| Zeros of Epstein zeta functions of class number above 1, in Re s > 1 and inside the strip | classical: Davenport–Heilbronn 1936 and Voronin 1976, as stated in Lee 2012 |
+
+### Contributions to Mathlib
+
+Four contributions were submitted to Mathlib from this work. Two were merged (\#36881, \#36865) and two were closed (\#36871, \#36324).<<ANCHOR
+NEW>>| Zeros of Epstein zeta functions of class number above 1, in Re s > 1 and inside the strip | classical: Davenport–Heilbronn 1936 and Voronin 1976, as stated in Lee 2012 |<<NEW
+
+KEY SI-V1 | REPLACE-PART | version | navigator 2026-12-25
+ANCHOR>>v3.13, 2026-12-23<<ANCHOR
+NEW>>v3.14, 2026-12-25<<NEW
+
+==== day1/Silence_of_Foundations_v3_16.md ====
+
+KEY SF-A1 | REPLACE-PART | the place at :15 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>We identify an inverse relationship between structural essentiality and behavioral informativeness in coupled systems: the more essential a component is to a system's existence, the less it constrains the system's behavior. The product formula ∏_v |x|_v = 1 builds the entire integration domain for the completed Riemann zeta function — without it, no adelic construction — yet carries zero information about zero locations. The genetic code maps 64 codons to 20 amino acids — without it, no protein synthesis — yet is maximally conservative for amino acid identity (κ = 0.94) while non-conservative for usage frequency (κ = 0.08). We set this pattern beside nine systems spanning number theory, physics, biology, linguistics, and computation. In five the strength of the constraint is determined, and in each of the five the pattern holds; four more are illustrative. We identify the mechanism: essential components of coupled systems are interfaces, and interfaces must be universal to be essential. Universality implies non-discrimination. Non-discrimination implies silence about behavioral parameters. The Silence Principle stands at three depths. (1) The general form is compiled: an interface that acts identically on every configuration lets no measurement that factors through it tell two configurations apart (S1). The contrapositive is compiled beside it, that an interface through which a measurement tells two configurations apart is not universal (S2), with the interface that passes its configuration through unchanged as the case where the theorem does not apply (S3). (2) The two interfaces in the specification of ξ(s) are of this kind. On the norm-one idele classes |x|_A^s = 1 for every s (Tate 1950; *Spectral Inertness of the Product Formula*, this collection), and the distributive law a(b+c) = ab+ac holds for all integers and does not involve s. (3) Nine instances across number theory, physics, biology, linguistics, and computation are this paper's survey, and their κ values are its measurements. That an essential interface must be universal is shown for each interface in turn; in the compiled model essentiality carries no content, and the bare implication from essential to universal is false there (S8). It is falsifiable: we exhibit a candidate counterexample (the simple harmonic oscillator) that correctly falls outside its scope, sharpening the domain of applicability to coupled systems with independent structures.<<ANCHOR
+NEW>>We identify an inverse relationship between structural essentiality and behavioral informativeness in coupled systems: the more essential a component is to a system's existence, the less it constrains the system's behavior. The product formula ∏_v |x|_v = 1 builds the entire integration domain for the completed Riemann zeta function — without it, no adelic construction — yet carries zero information about zero locations. The genetic code maps 64 codons to 20 amino acids — without it, no protein synthesis — yet is maximally conservative for amino acid identity (κ = 0.94) while non-conservative for usage frequency (κ = 0.08). We set this pattern beside nine systems spanning number theory, physics, biology, linguistics, and computation. In five the strength of the constraint is determined, and in each of the five the pattern holds; four more are illustrative. We identify the mechanism: essential components of coupled systems are interfaces, and interfaces must be universal to be essential. Universality implies non-discrimination. Non-discrimination implies silence about behavioral parameters. The Silence Principle stands at three depths. (1) The general form is compiled: an interface that acts identically on every configuration lets no measurement that factors through it tell two configurations apart (S1). The contrapositive is compiled beside it, that an interface through which a measurement tells two configurations apart is not universal (S2), with the interface that passes its configuration through unchanged as the case where the theorem does not apply (S3). (2) The two interfaces in the specification of ξ(s) are of this kind. On the norm-one idele classes |x|_A^s = 1 for every s (Tate 1950; *Spectral Inertness of the Product Formula*, this collection), and the distributive law a(b+c) = ab+ac holds for all integers and does not involve s. (3) Nine instances across number theory, physics, biology, linguistics, and computation are this paper's survey, and their κ values are its measurements. That an essential interface must be universal is shown for each interface in turn; in the compiled model essentiality carries no content, and the bare implication from essential to universal is false there (S8). It is falsifiable: we exhibit a candidate counterexample (the simple harmonic oscillator) that correctly falls outside its scope, sharpening the domain of applicability to coupled systems with independent structures.
+
+**The centre this paper stands beside.** Weil's criterion is compiled in Lean in both directions: an inequality over a class of test functions holds exactly when the Riemann Hypothesis does. The same criterion is compiled at a control, the zeta function of the quadratic form x² + xy + 6y², which has a functional equation of the same kind as ζ's and no Euler product; there it returns the other verdict, a zero off the line, read from the control's coefficients alone. A proof of the inequality at ζ must therefore use a property the control lacks, and that property is the Euler product. This paper's part is the silence of the two interfaces of ξ's specification, the product formula and the distributive law, in the account of the companion monograph *A Place to Stand* (2026); it sets that silence, which at ξ is a theorem, beside a pattern observed in systems outside mathematics.<<NEW
+
+KEY SF-A2 | REPLACE-PART | the place at :135 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>lence Principle applies to *coupled* systems with independent structures. It does not apply to single-structure systems.<<ANCHOR
+NEW>>lence Principle is a statement about *coupled* systems: two structures, each specified without reference to the other, and an interface that joins them. A system with one structure has no interface in this sense, and the principle says nothing of it.<<NEW
+
+KEY SF-A3 | REPLACE-PART | the place at :139 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>ng between two. The principle correctly predicts that multi-component systems have silent foundations, while single-component systems may not. The counterexample sharpens the scope rather than refuting the principle. Under an alternative decomposition (kinetic vs. potential energy), the oscillator's Lagrangian L = T − V is itself an interface between two structures, and it is universal in form while silent about specific solutions, consistent with the principle.<<ANCHOR
+NEW>>ng between two. By the definition above the oscillator is outside the scope.<<NEW
+
+KEY SF-A4 | REPLACE-PART | the place at :143 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>> is the system. Under an alternative decomposition (kinetic vs. potential energy), the Hamiltonian H = T + V is an interface — and is indeed universal in form (the Hamiltonian framework works for any V) while silent about specific solutions, consistent with the principle. The Silence Principle applies to interfaces, not to single-structure systems.<<ANCHOR
+NEW>> is the system. It too is outside the scope.<<NEW
+
+KEY SF-A5 | REPLACE-PART | the place at :145 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>**Falsification:** Find a coupled system with independent structures where the most essential interface *is* informationally rich about behavioral parameters — where removing the interface removes the system's existence but does not remove behavioral predictability. Such a system would refute the principle.
+
+This paper develops the silence of the two interfaces, the count n₄ = 0, of the account of the companion monograph *A Place to Stand* (2026), whose criterion is compiled: Weil positivity on classK (`h2_sign`) is equivalent to the Riemann Hypothesis.<<ANCHOR
+NEW>>**Falsification:** Find a coupled system with independent structures where the most essential interface *is* informationally rich about behavioral parameters — where removing the interface removes the system's existence but does not remove behavioral predictability. Such a system would refute the principle.<<NEW
+
+KEY SF-V1 | REPLACE-PART | version | navigator 2026-12-25
+ANCHOR>>v3.16, 2026-12-22<<ANCHOR
+NEW>>v3.17, 2026-12-25<<NEW
+
+==== day1/Third_Identity_Element_v4_16.md ====
+
+KEY TI-A1 | REPLACE-PART | the place at :130 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>*Readings.* Three comparisons are suggestive and are not results: the likeness of the cycle to a spinor's return after two turns; the agreement of the argument π/4 of the component sum with the phase e^(iπ/4) of the metaplectic representation, which no statement connects; and the braid group B₃, a central extension of PSL₂(ℤ) by ℤ and the group of the trefoil, as a bridge from the cycle to spin. Appendix R of *A Place to Stand* sets these out.<<ANCHOR
+NEW>>*Proved:* the cycle of order 4, and that the components of v sum to a number of argument π/4. *Read beside it:* the spinor's return after two turns; the phase e^(iπ/4) of the metaplectic representation; and the braid group B₃, a central extension of PSL₂(ℤ) by ℤ and the group of the trefoil. Appendix R of *A Place to Stand* sets the three readings out.<<NEW
+
+KEY TI-V1 | REPLACE-PART | version | navigator 2026-12-25
+ANCHOR>>v4.16, 2026-12-23<<ANCHOR
+NEW>>v4.17, 2026-12-25<<NEW
+
+==== phase1.5/deep-structure/THE_PAIR_TWO_THREE_AND_THE_SEVEN_QUADRATIC_FIELDS_v1_16.md ====
+
+KEY PR-A1 | REPLACE-PART | the place at :73 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>ass numbers are derived above, on the page; the kernel enters them as a table of seven values and does not derive them, as the grade of its row says (C2).<<ANCHOR
+NEW>>ass numbers are proved above, on the page, by Minkowski's bound. The kernel holds them as a table of seven values and certifies what is drawn from the table (C2).<<NEW
+
+KEY PR-V1 | REPLACE-PART | version | navigator 2026-12-25
+ANCHOR>>v1.16, 2026-12-23<<ANCHOR
+NEW>>v1.17, 2026-12-25<<NEW
+
+==== phase1.5/simplicity/SIMPLICITY_OF_RIEMANN_ZEROS_v2_0_19.md ====
+
+KEY SZ-A1 | REPLACE-PART | the place at :69 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>r ψ of order 3. Classically the member A + 2B is 3/2 times the control of *The Control at Discriminant −23*, which has zeros off the line; neither identity is stated in Lean. So somewhere b<<ANCHOR
+NEW>>r ψ of order 3. The member A + 2B is 3/2 times the control of *The Control at Discriminant −23*, which has zeros off the line; both identities are classical (that paper's §1). So somewhere b<<NEW
+
+KEY SZ-V1 | REPLACE-PART | version | navigator 2026-12-25
+ANCHOR>>v2.0.19, 2026-12-22<<ANCHOR
+NEW>>v2.0.20, 2026-12-25<<NEW
+
+==== phase1.5/proofs/INDEX_ARITY_AT_THE_CRITICAL_LINE_v1_19.md ====
+
+KEY IA-A1 | REPLACE-PART | the place at :13 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>Every positivity ζ is known to possess over its whole range is a positivity in one index, and what such a positivity proves is that ζ has no zero on the edge of the strip, the line Re s = 1 (§2). In pairs a positivity is known on a part: Weil's inequality for test functions of short support (Connes and Consani, at the archimedean place; *Paths to the Critical Line*, §7). In two of the settings of §3, curves over a finite field and the lattice gas, the analogue of the Hypothesis is a theorem across the setting, and what proves it is a positivity in pairs. In two more, self-dual codes and regular graphs, the placement holds on a distinguished part of the setting: for graphs a form on pairs gives that the spectrum is real and the bound comes from a theorem of another kind; for codes the proof is by certificate, and a form on pairs behind it is not known to us. One proof is of another kind and is set beside them: Deligne's, for varieties of any dimension over a finite field, reaches the centre with a positivity in one index, by means ζ is not known to have (§3). The located statement, Weil positivity on a class of test functions, is itself a positivity in pairs, and it is compiled as equivalent to the Hypothesis (A1). So the sort explains the form of that statement: it is the kind of statement that reaches the centre.<<ANCHOR
+NEW>>In one index, positivity reaches the edge: every positivity ζ is known to possess over its whole range is of that kind, and what it proves is that ζ has no zero on the line Re s = 1 (§2). In pairs, positivity reaches the centre: across the whole setting for curves over a finite field and for the lattice gas, and on a distinguished part of the setting for regular graphs and self-dual codes; for ζ a positivity in pairs is known on a part, Weil's inequality for test functions of short support (Connes and Consani, at the archimedean place; *Paths to the Critical Line*, §4). Deligne's proof for varieties over a finite field is the one that reaches the centre in one index, and it does so through a family with a monodromy group, which ζ is not known to have (§3). The located statement, Weil positivity on a class of test functions, is itself a positivity in pairs, and it is compiled as equivalent to the Hypothesis (A1). So the sort explains the form of that statement: it is the kind of statement that reaches the centre. And the positivity that is certified at ζ, that of the theta kernel, lives on the wrong space: its spectrum is the squares and not the zeros (§4).<<NEW
+
+KEY IA-A2 | REPLACE-PART | the place at :30 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>n, and a family in which the function moves. For ζ neither is known: its powers have the zeros it has, and it is one function with no parameter.<<ANCHOR
+NEW>>n, and a family with a monodromy group, from which the place of the pole is read. For ζ neither is known. Its powers have the zeros it has, so they supply no new pole; and the families ζ belongs to, the Dirichlet L-functions among them, carry no monodromy group of that kind.<<NEW
+
+KEY IA-A3 | REPLACE-PART | the place at :45 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>In the first two rows the theorem is unconditional across its setting and the positivity is a form on pairs. In the third and fourth the symmetry is free everywhere and the placement holds on a distinguished part of the setting and fails off it. In the fifth the theorem is unconditional across its setting and the positivity is in one index.<<ANCHOR
+NEW>>In the first two rows the theorem is unconditional across its setting and the positivity is a form on pairs. In the third and fourth the symmetry is free everywhere and the placement holds on a distinguished part of the setting and fails off it. In the fifth the theorem is unconditional across its setting and the positivity is in one index.
+
+**The family of ζ has the same shape.** The third and fourth rows hold on a distinguished part of their settings and fail off it. So it is among the zeta functions of positive definite binary forms that represent 1: the placement fails at the control (A2) and, by the theorem of Davenport and Heilbronn, at every form of a field discriminant with class number above 1. Where the class number is 1 the form's zeta function is a constant times the field's Dedekind zeta function and has an Euler product (*The Control at Discriminant −23*, §5); there the placement is the Riemann Hypothesis for ζ and for the field's Dirichlet L-function.
+
+**The de Bruijn–Newman constant.** Rodgers and Tao (2020) proved that the de Bruijn–Newman constant Λ is at least 0. The Hypothesis is the statement that Λ is at most 0. So if the Hypothesis holds, Λ = 0, and it holds with no margin in that parameter. Without the Hypothesis the theorem does not place ζ among the rows above.<<NEW
+
+KEY IA-A4 | REPLACE-PART | the place at :75 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>The first statement is the sort of this paper made exact in the smallest case. It is a statement about 2 × 2 forms and claims nothing about ζ beyond the shape of the difficulty: the data ζ is known to have are one-index, and the property wanted is of a pair form.
+
+## 6. Readings that are conditional
+
+Readings sometimes attached to this subject are conditional and are stated here as such:
+
+- Rodgers and Tao (2020) proved that the de Bruijn–Newman constant Λ is at least 0. The Hypothesis is the statement that Λ is at most 0. So if the Hypothesis holds, Λ = 0, and it holds with no margin in that parameter. Without the Hypothesis the theorem does not place ζ among the rows of §3.
+- That the third and fourth rows of §3 hold only on a distinguished part of their settings is a fact about those settings. Whether ζ is like them in that respect is not known.<<ANCHOR
+NEW>>The first statement is the sort of this paper made exact in the smallest case. It is a statement about 2 × 2 forms and claims nothing about ζ beyond the shape of the difficulty: the data ζ is known to have are one-index, and the property wanted is of a pair form.<<NEW
+
+KEY IA-A5 | REPLACE-PART | the place at :121 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>alence used in §6 |<<ANCHOR
+NEW>>alence used in §3 |<<NEW
+
+KEY IA-A6 | REPLACE-PART | the place at :125 of the edition now inside | (R462), [W32]: the author's read of the twenty
+ANCHOR>>ritical Line* (§7) gives the posi<<ANCHOR
+NEW>>ritical Line* (§4) gives the posi<<NEW
+
+KEY IA-V1 | REPLACE-PART | version | navigator 2026-12-25
+ANCHOR>>v1.19, 2026-12-22<<ANCHOR
+NEW>>v1.20, 2026-12-25<<NEW
