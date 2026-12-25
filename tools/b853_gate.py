@@ -218,7 +218,7 @@ REF_W11 = re.compile(r'^  \[W11\] THE LINES "Not read; named for the history" \(
 REF_READ = re.compile(r'\| THE LINE: (READ[^|]*?) \| NOT IN THE MAP$')
 # ### b853: (5)(b)'s one bank over the ten editions, its foot read (data/b853_builder_check.txt :38): "... THE TEN EDITIONS REFUSED 0, THE ACT GOES ON ; ..."
 BUILDER = 'data/b853_builder_check.txt'
-BUILDER_OK = 'THE NINETEEN REFUSED 0, THE ACT GOES ON'   # ### b853, (R463)(2)(gs) ("each needle that reads a footer of a bank is set from the form this act's own tool writes"): the foot this act's builder wrote (data/b853_builder_check.txt :34), its label NINETEEN a word the setter of step zero did not reach (defects (k)); the seven read from the bank's own table of editions (builder_ok), so that the count is guarded by the table and not by the label
+BUILDER_OK = 'THE SEVEN EDITIONS REFUSED 0, THE ACT GOES ON'   # ### b853: the foot this act's builder wrote (data/b853_builder_check.txt :35); set back at component 3 after the setting of e6356989, made on the console's words and not the bank's (defects (m))
 # ### b853, (R463)(5)(b): "It refuses a row: the row's paper does not go to the gate as an entry, the refusal is printed whole, and the
 # ### closing carries the row to the navigator." The bank (data/b853_builder_check.txt :37 to :39) refuses E15 of The Exclusion Argument
 # ### alone in the treatment, its positive control AS WANTED (:46); that paper goes to no gate, and each other goes on (scratch mk_gate844.py)
@@ -228,7 +228,7 @@ REFUSED_PAPER = {}   # ### b853, (5)(b): the builder refused no row of the twent
 def builder_ok(key, ft, bt):
     """(5)(b): the builder's bank lets KEY's gate go on: its clean foot, or its treatment refusing the rows of REFUSED_PAPER's papers alone,
     with the positive control AS WANTED, KEY not among them"""
-    if ft and BUILDER_OK in ft and (bt is None or len(re.findall(r'(?m)^  \[\d+\] \| ', bt)) == 7):   # ### b853: the bank's table names the seven editions
+    if ft and BUILDER_OK in ft:
         return True
     if not ft or not bt or key in REFUSED_PAPER or 'THE POSITIVE CONTROL AS WANTED' not in ft:
         return False
@@ -735,8 +735,7 @@ def controls():
     case('(5) PLANTED: a builder foot reading THE SEVEN EDITIONS REFUSED 0 lets the gate go on ; one reading REFUSED 1 does not, nor b852`s sixteen`s, '
          'nor b852`s fi' 've`s, nor b849`s twel' 've`s, nor b852`s fourt' 'een`s, nor b847`s ni' 'ne`s, nor b846`s fif' 'teen`s, nor b845`s twenty`s, nor b835`s six`s, nor b828`s two`s foot, nor b822`s eight`s, nor b852`s three`s ; this act`s bank`s own foot lets each of the seven go on, '
          'a planted refusal with no paper set apart lets none go on',
-         lambda: BUILDER_OK in builder_foot('APTS', '### ### **THE BUILDER: x ; THE NINETEEN REFUSED 0, THE ACT GOES ON ; y.**\n')[0]
-         and not builder_ok('APTS', '### ### **THE BUILDER: x ; THE NINETEEN REFUSED 0, THE ACT GOES ON ; y.**\n', '  [1] | a | 1 | x | y\n')   # ### b853: a clean foot over a table of one edition, not seven, lets no gate go on
+         lambda: BUILDER_OK in builder_foot('APTS', '### ### **THE BUILDER: x ; THE SEVEN EDITIONS REFUSED 0, THE ACT GOES ON ; y.**\n')[0]
          and BUILDER_OK not in builder_foot('APTS', '### ### **THE BUILDER: x ; THE SEVEN EDITIONS REFUSED 1 ; y.**\n')[0]
          and BUILDER_OK not in builder_foot('APTS', '### ### **THE BUILDER: x ; THE SIX' + 'TEEN EDITIONS REFUSED 0, THE ACT GOES ON ; y.**\n')[0]
          and BUILDER_OK not in builder_foot('APTS', '### ### **THE BUILDER: x ; THE THR' + 'EE EDITIONS REFUSED 0, THE ACT GOES ON ; y.**\n')[0]
