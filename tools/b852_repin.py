@@ -444,17 +444,24 @@ def main(argv):
                     H.append('      AT THE NEWEST TAG %s (%s :%s):' % (d['newest'], d['new_path'], d['new_line']))
                     H += ['        ' + x for x in d['new_stmt']]
         # ### b852 (R462)(2)(gp), (5)(a): THE ROWS THAT LEAVE BY A KEY, read from each edition's source at the papers' HEAD by the builder's
-        # ### reader: a row of the source whose label stands in no row of its edition; one disposition GONE a row, B3 of the monograph wanted
+        # ### reader: a row of the source whose declarations (by their names; its label where it names none) stand in no row of its edition;
+        # ### one disposition GONE a row, B3 of the monograph wanted. b852 mend before its bank: the dry of 02:36:49Z matched by the label
+        # ### cell alone and read the rows of Paths whose label is a section, renumbered by the keys ((2)), as leaving (GONE 11, named 10);
+        # ### (2): "NO GRADE, NO DECLARATION, NO TAG AND NO LINE OF A ROW THAT STAYS CHANGES", so a row is matched by what it names
+        def rowkey(c):
+            pr_ = B.parse_row(c)
+            nm_ = sorted(set((pr_[2] + pr_[3]) if pr_ else []))
+            return ('NAMES',) + tuple(nm_) if nm_ else ('LABEL', c[0])
         left = []
-        H += ['', '## (5)(a) THE ROWS THAT LEAVE BY A KEY: each row of a source whose label stands in no row of its edition, one disposition GONE a row ; B3 of A Place to Stand wanted ((2)(gp)), any other named']
+        H += ['', '## (5)(a) THE ROWS THAT LEAVE BY A KEY: each row of a source whose declarations (its label where it names none) stand in no row of its edition, one disposition GONE a row ; B3 of A Place to Stand wanted ((2)(gp)), any other named']
         for e in EDS:
             sraw = git(PP, 'cat-file', '-p', '%s:%s' % (PP_REV, e['source']))
             stx = sraw.decode('utf-8') if sraw else ''
             etx = [x for _w, f_, _ti, x in P if f_ == e['edition']][0]
-            elab = set(c[0] for _h, trs, _p in B.tables(etx) for _l, c in trs)
+            ekeys = set(rowkey(c) for _h, trs, _p in B.tables(etx) for _l, c in trs)
             for _h, trs, _p in B.tables(stx):
                 for ln, c in trs:
-                    if c[0] in elab:
+                    if rowkey(c) in ekeys:
                         continue
                     pr = B.parse_row(c)
                     kr = list(pr[0]) if pr else []
@@ -506,7 +513,7 @@ def main(argv):
                                 indent=1, ensure_ascii=False) + NL)
         print('written data/b852_repin%s.txt and data/b852_repin_rows%s.json' % (SFX, SFX))
     else:
-        sys.stdout.write(text if len(text) < 60000 else NL.join(H[:80] + ['...'] + H[-6:]) + NL)
+        sys.stdout.write(text if len(text) < 60000 else NL.join(H[:80] + ['...'] + [h for h in H if h.startswith(('  LEFT BY A KEY', '  ### THE ROWS THAT LEAVE'))] + ['...'] + H[-6:]) + NL)   # ### b852: the dry prints the rows that leave, the needle's yield
     return 0 if cok else 1
 
 
