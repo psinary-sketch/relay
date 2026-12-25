@@ -146,17 +146,18 @@ with no version in their names beside the sources (KEEP) are not edited; each ed
 foot's count of editions read from N_PAPERS, of keys from N_KEYS, and of keys by group from their ids, beside GROUPS, part 2's head.
 Committed before its run.
 
-  synthetic  the synthetic rows of every kind on texts of the seat's own, printed, with the kind of (2)(co) a failed row would stop; nothing
+  synthetic  the synthetic rows of every kind on texts of the seat's own, printed, with the kind of (2)(gs) a failed row would stop; nothing
              read of a paper and nothing written
-  dry      the two compositions, each source read at the papers' HEAD by its blob and confirmed by part 2's size and sha256; each key's count;
+  dry      the seven compositions, each source read at the papers' HEAD by its blob and confirmed by part 2's size and sha256; each key's count;
            each composition's size and sha256 beside part 2's; the controls; nothing written
   write    the same; then, every control as wanted, each edition written as a new file at the name part 2 gives (mode x), read back, the
            sources unchanged; data/b853_editions.txt and .json
 
 (4)(a): a composition whose digest differs from part 2's is not written, both digests printed. (4)(b): a key found not once is returned with
-its id and count, and its paper takes no edition. The act's date by this tool (the host clock's UTC date) is part 2's 2026-12-16, or a
-control reads NOT AS WANTED and no edition is written. The version keys are those part 2 labels "version", one a paper (WP-V1, IA-V1), each
-read by b779's reading (PLANTED VERSION); 2 in all (N_VERSION), the control on them set with the count in the commit that sets it ((2)(co)).
+its id and count, and its paper takes no edition. The act's date by this tool (the host clock's UTC date) is part 2's 2026-12-25, or a
+control reads NOT AS WANTED and no edition is written. The version keys are those part 2 labels "version", one a paper and two in the
+monograph, at its head and at its foot ((R463)(2)(gs), (4)(c)), each read by b779's reading (PLANTED VERSION); 8 in all (N_VERSION), the
+control on them set with the count in the commit that sets it ((2)(gs)).
 Keys in the order of part 2, each to the text as the keys before it leave it.
 
 No line of a paper is printed or banked: keys by id, kind, count and line number; texts by size and sha256. The author's identifiers, the
