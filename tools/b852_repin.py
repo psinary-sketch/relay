@@ -109,24 +109,11 @@ PP = _WL.PP   # ### b852: the papers' place read from the worklist, so that no h
 PP_REV = subprocess.run(['git', '-C', PP, 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()[:8]   # ### the editions' commit, read at the run
 EDS = [e for e in json.load(io.open('D:/relay/data/b852_editions.json', encoding='utf-8'))['papers']
        if e.get('verdict') == 'EQUAL']   # ### (4)(d): the editions written, nineteen; the control paper's composition differs by (4)(a)
-N_EDS = 3   # ### b852 ((R462)(2)(gm), (5)(a)): the three editions written, each EQUAL to part 2; the count, the label and the seventeen that stand set (scratch setchecks851.py)
+N_EDS = 16   # ### b852 ((R462)(2)(gp), (5)(a)): the sixteen editions written, each EQUAL to part 2; the count, the label and the four that stand set (scratch setrepin852.py)
 STANDING = (('phase1.5/method/INVARIANCE_BARRIERS_v2_25.md', 'ebe55d7bb9ccecab'),
-            ('phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE_v1_31.md', '7cfb7fe08e309b9c'),
-            ('phase1.5/spectral/THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_28.md', 'eeaaa40097052c87'),
             ('phase1.5/spectral/BALANCE_AND_POSITIVITY_v1_0_20.md', '90fb4c1a16a90c52'),
-            ('day1/Exhaustive_Enumeration_v3_13.md', '276891e1b213e81c'),
-            ('phase1.5/proofs/INDEX_ARITY_AT_THE_CRITICAL_LINE_v1_19.md', 'f770e7601914d0e7'),
-            ('phase1.5/simplicity/SIMPLICITY_OF_RIEMANN_ZEROS_v2_0_19.md', '5270aea9f28df766'),
-            ('day1/Silence_of_Foundations_v3_16.md', 'f8040f5a012ff8f9'),
-            ('day1/Spectral_Inertness_v3_13.md', '2ddbc6406248b7de'),
-            ('phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_22.md', '816ac774dad8c650'),
-            ('day1/THE_INSTRUCTIONS_IN_THE_SPECIFICATION_OF_XI_v5_17.md', 'd9410f7ead2715f6'),
             ('phase1.5/rcurve/THE_LEVEL_CURVES_OF_THE_REAL_PART_OF_XI_v1_0_14.md', '22edfd3c32b36e69'),
-            ('phase1.5/deep-structure/THE_PAIR_TWO_THREE_AND_THE_SEVEN_QUADRATIC_FIELDS_v1_16.md', 'e627807de71c6626'),
-            ('phase1.5/proofs/THE_RESIDUE_OF_RH_v2_25.md', 'e559818127bc27fa'),
-            ('phase1.5/proofs/THE_UNCONDITIONAL_SURROUND_v1_22.md', '0b4eaf2e866e26e1'),
-            ('day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_20.md', '9e0d8b326294fc6c'),
-            ('day1/Which_Structure_Confines_v3_1_24.md', 'dc983116bc5e45a9'))   # ### b852: the seventeen papers with no key, at their digests inside (64c9cfc3, scratch stand851.py)
+            ('phase1.5/proofs/THE_UNCONDITIONAL_SURROUND_v1_22.md', '0b4eaf2e866e26e1'))   # ### b852 ((R462)(2)): the four papers with no key, at their digests inside, as b851's setting read them (b851 entered three others)
 # ### b817 mend, THE AUTHOR'S WORD [W9] (15:55:20Z): "run the re-pin reader ... over it": with --accepted, the one edition of
 # ### data/b852_editions_accepted.json, The Control at Discriminant -23 v1.11, read the same way and banked apart (_accepted)
 ACC = '--accepted' in sys.argv
@@ -134,7 +121,7 @@ if ACC:
     EDS = [e for e in json.load(io.open('D:/relay/data/b852_editions_accepted.json', encoding='utf-8'))['papers']
            if e.get('verdict') == 'ACCEPTED BY THE AUTHOR`S WORD [W9]' and e.get('read_back')]
     N_EDS = 1
-LABEL = 'THE CONTROL PAPER`S EDITION v1.11, ACCEPTED BY THE AUTHOR`S WORD [W9],' if ACC else 'THE THREE EDITIONS AND THE SEVENTEEN PAPERS THAT STAND'   # ### b852
+LABEL = 'THE CONTROL PAPER`S EDITION v1.11, ACCEPTED BY THE AUTHOR`S WORD [W9],' if ACC else 'THE SIXTEEN EDITIONS AND THE FOUR PAPERS THAT STAND'   # ### b852
 SFX = '_accepted' if ACC else ''
 ROOT = 'D:/'
 NL = '\n'
@@ -365,7 +352,8 @@ def is_named(d):
     paper does not go to the gate as an entry": a row is named where it reads otherwise than SAME. b837's added rule from (R447)(2)(ew), a
     row citing SIDE-explicit-formula at a tag other than v0.63 named whatever its disposition, is not in (R462) (searched: v0.63 stands in
     the ferry at :19 alone, for SimpleProportion in (5)(d)) and is not carried; the rows citing another tag are counted and printed."""
-    return d['disposition'] != 'SAME'
+    # ### b852 (R462)(2)(gp): "one row GONE at A Place to Stand by a key is as wanted and is no item, and any other row GONE or MOVED is one"
+    return d['disposition'] != 'SAME' and not (d.get('where') == 'LEFT BY A KEY' and d.get('label') == 'B3' and 'A_Place_to_Stand_' in d.get('paper', ''))
 
 
 def main(argv):
@@ -455,6 +443,29 @@ def main(argv):
                     H += ['        ' + x for x in (d['cited_stmt'] or ['(absent)'])]
                     H.append('      AT THE NEWEST TAG %s (%s :%s):' % (d['newest'], d['new_path'], d['new_line']))
                     H += ['        ' + x for x in d['new_stmt']]
+        # ### b852 (R462)(2)(gp), (5)(a): THE ROWS THAT LEAVE BY A KEY, read from each edition's source at the papers' HEAD by the builder's
+        # ### reader: a row of the source whose label stands in no row of its edition; one disposition GONE a row, B3 of the monograph wanted
+        left = []
+        H += ['', '## (5)(a) THE ROWS THAT LEAVE BY A KEY: each row of a source whose label stands in no row of its edition, one disposition GONE a row ; B3 of A Place to Stand wanted ((2)(gp)), any other named']
+        for e in EDS:
+            sraw = git(PP, 'cat-file', '-p', '%s:%s' % (PP_REV, e['source']))
+            stx = sraw.decode('utf-8') if sraw else ''
+            etx = [x for _w, f_, _ti, x in P if f_ == e['edition']][0]
+            elab = set(c[0] for _h, trs, _p in B.tables(etx) for _l, c in trs)
+            for _h, trs, _p in B.tables(stx):
+                for ln, c in trs:
+                    if c[0] in elab:
+                        continue
+                    pr = B.parse_row(c)
+                    kr = list(pr[0]) if pr else []
+                    k0, r0 = kr[0] if kr else ('-', '-')
+                    d = dict(where='LEFT BY A KEY', paper=e['edition'], source=e['source'], line=ln, label=c[0], full=', '.join((pr[2] + pr[3]) if pr else []) or '-',
+                             kernel=k0, cited_ref=r0, newest=(newest.get(k0) or {}).get('tag'), at_newest=False, disposition='GONE', same_last_part=[], refused=[], stated=[])
+                    left.append(d)
+                    allrows.append(d)
+                    H.append('  LEFT BY A KEY | %s :%d, the source`s line | %s | %s | %s %s | GONE | %s' % (e['source'].split('/')[-1], ln, c[0], d['full'], k0, r0,
+                             'WANTED, NO ITEM ((2)(gp))' if not is_named(d) else 'NAMED, AN ITEM ((2)(gp))'))
+        H.append('  ### THE ROWS THAT LEAVE BY A KEY: %d ; wanted %d ; named %d' % (len(left), sum(1 for d in left if not is_named(d)), sum(1 for d in left if is_named(d))))
         if alpo:
             H += ['', '## THE ROWS OF A TABLE THE BUILDER`S READER DOES NOT READ (six cells, no Kernel and tag cell): each named, no disposition written']
             H += ['  %s | %s :%d | %s | %s' % (w, f.split('/')[-1], ln, c[0], c[2][:100]) for w, f, ln, c in alpo]
@@ -464,7 +475,7 @@ def main(argv):
     decls = len(set((d['kernel'], d['full']) for d in allrows))
     H += ['', '## THE COUNT: dispositions %d over %d rows, %d declarations ; %s ; rows unread by the builder`s reader %d ; %.0f s' % (
         len(allrows), len(rows), decls, ' ; '.join('%s %d' % kv for kv in sorted(cnt.items())) or 'NONE', len(alpo), time.time() - t0)]
-    other = [d for d in allrows if not d.get('at_newest')]
+    other = [d for d in allrows if not d.get('at_newest') and d.get('where') != 'LEFT BY A KEY']   # ### b852: a row that leaves cites no tag of the edition
     # ### b852, (R462)(5)(a): a row is named where it reads otherwise than SAME (is_named); b837's form named beside them the rows citing
     # ### SIDE-explicit-formula at a tag other than v0.63, by (R447)(2)(ew), not carried; b835's form, as history:
     # ### named = [d for d in allrows if d['disposition'] != 'SAME']
@@ -475,7 +486,7 @@ def main(argv):
     # ### b852, (R462)(5)(a) "The rows C15, S2b and I10 are new ... each is read at its tag as any other": b839's block for its two added rows
     # ### (S2a, C14 at SIDE-lv-conservation v0.18.0) set to this act's three, C15 and S2b at SIDE-lv-conservation, I10 at SIDE-cosmo
     lv = [d for d in allrows if (d['label'] in ('S2b', 'C15') and d.get('kernel') == 'SIDE-lv-conservation') or (d['label'] == 'I10' and d.get('kernel') == 'SIDE-cosmo')]
-    H += ['', '## (5)(a) THE THREE NEW ROWS (C15 and S2b at SIDE-lv-conservation, I10 at SIDE-cosmo), each read at its tag as any other: %d read' % len(lv)]
+    H += ['', '## THE ROWS C15 AND S2b AT SIDE-lv-conservation AND I10 AT SIDE-cosmo, ADDED AT EARLIER ACTS (NO ROW IS ADDED AT THIS ACT, (R462)(2)), each read at its tag as any other: %d read' % len(lv)]
     H += ['  %s :%d | %s | %s | %s %s | %s | %s' % (d['paper'].split('/')[-1], d['line'], d['label'], d['full'], d['kernel'], d['cited_ref'], d['disposition'],
                                                 ', '.join(d['stated'])) for d in lv]
     H += ['', '## (5)(a) THE ROWS NAMED, printed whole: %d' % len(named)]
@@ -485,7 +496,7 @@ def main(argv):
     H.append('### ### **b852 THE RE-PIN READER OVER THE NINETEEN EDITIONS: CONTROLS %s ; ROWS %d ; DISPOSITIONS %d: SAME %d, MOVED %d, STATEMENT DIFFERS %d, GONE %d, UNREAD %d ; CITING ANOTHER TAG %d ; UNREAD ROWS OF A SIX-CELL TABLE %d ; NAMED %d ; (N3) IN ITS PART %s.**' % (
         'AS WANTED' if cok else 'NOT AS WANTED', len(rows), len(allrows), cnt.get('SAME', 0), cnt.get('MOVED', 0), cnt.get('STATEMENT DIFFERS', 0),
         cnt.get('GONE', 0), cnt.get('UNREAD', 0), len(other), len(alpo), len(named), 'HOLDS' if held else 'DOES NOT HOLD'))
-    text = (NL.join(H) + NL).replace('THE NINETEEN EDITIONS', LABEL).replace('the nineteen editions', LABEL.lower() if ACC else 'the three editions and the seventeen papers that stand')
+    text = (NL.join(H) + NL).replace('THE NINETEEN EDITIONS', LABEL).replace('the nineteen editions', LABEL.lower() if ACC else 'the sixteen editions and the four papers that stand')
     if argv == ['bank']:
         with io.open('D:/relay/data/b852_repin%s.txt' % SFX, 'x', encoding='utf-8', newline='\n') as fh:
             fh.write(text)

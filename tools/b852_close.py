@@ -524,7 +524,7 @@ def closing(mode):
           '  THE BUILDER`S CHECK OF (5)(b): ' + builder_foot,
           '  THE READER`S SCAN OF (5)(c), table D and table E: ' + rs + ' ; the contribution statement NOT LAST in each of the twenty (each gate bank)',
           '  THE CHECK OF (5)(d), each sentence and cell a key of group A wrote set beside what carries it, the five parts of (R457)(5)(d) (data/b852_sentences.txt): ' + cells,
-          '  THE GLOSSARY COMPARISON OF (5)(e), the names of the twenty Glossaries with the article folded, its planted pair, no entry written at this act (data/b852_glossary.txt): ' + gloss,
+          '  THE GLOSSARY COMPARISON OF (5)(e), the names of the twenty Glossaries with the article folded, its planted pair, each key that writes in a Glossary read after the key (data/b852_glossary.txt): ' + gloss,
           '  THE SEARCH OF (7) (data/b852_search.txt): ' + search_foot,
           '  THE GATES, EACH WITH ITS ITEMS (data/b852_gate_read_<key>.txt, the line THE ITEMS):']
     for i, k in enumerate(ORDER, 1):

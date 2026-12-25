@@ -939,11 +939,11 @@ def scan820(write_it):
     # ### b852, (R462)(2)(fu): "THE SOURCE OF THE EXCLUSION ARGUMENT is its edition v1.12 ... v1.13, goes to the gate in the place of v1.11, which
     # ### stands inside ... A tool that takes a paper's source from the gated repository ... is set for this one paper from this line, and the
     # ### setting is printed": v1.11 inside is read against v1.11 at the papers' HEAD, and its place after the act is the edition of v1.12
-    # ### b852, (R462)(2)(gm): "AND FOR THE THIRD IDENTITY ELEMENT THE EDITION v4.15 THAT b851 WROTE AND DID NOT ENTER ... its predecessor inside
+    # ### b852, (R462)(2)(gp): "AND FOR THE THIRD IDENTITY ELEMENT THE EDITION v4.15 THAT b851 WROTE AND DID NOT ENTER ... its predecessor inside
     # ### the gate is v4.14, and v4.16 enters in the place of v4.14": v4.14 inside is read against v4.14 at the papers' HEAD, and its place after
     # ### the act is the edition of v4.15, v4.16 (set after the scan dry of 17:39:06Z read the twenty NOT AS WANTED, the line carried unset)
-    EXCL_IN, EXCL_SRC = 'Third_Identity_Element_v4_14.md', 'Third_Identity_Element_v4_15.md'
-    out('  SET BY (2)(gm): each of the three sources is the paper inside but The Third Identity Element`s, the edition v4.15 b851 wrote, whose place inside is v4.14, read against v4.14 at the papers` HEAD ; the seventeen with no key stand as they are')
+    EXCL_IN, EXCL_SRC = None, None   # ### b852 ((R462)(2)(gp)): "THE SOURCE OF EACH PAPER is the edition that stands inside"; no paper takes b851's exception
+    out('  SET BY (2)(gp): each of the sixteen sources is the paper inside, read against itself at the papers` HEAD ; the four with no key stand as they are')
     for f in inside:
         b = open(os.path.join(CLONE, f), 'rb').read()
         NOW[f] = b.decode('utf-8')
@@ -960,7 +960,7 @@ def scan820(write_it):
         AFTER.append((f, e['edition'], ed.decode('utf-8'), head_title(ed.decode('utf-8'))))
         if not (eq and dg):
             out('  INSIDE %s: equal to its source at the papers` HEAD %s ; its edition at the editions bank`s digest %s' % (f, eq, dg))
-    ok_in = ok_in and len(inside) == 20 and len(AFTER) == 20 and nkept == 17 and len(eds) == 3   # ### b852 ((R462)(2)(gm)): three editions, seventeen standing (scratch setchecks851.py)
+    ok_in = ok_in and len(inside) == 20 and len(AFTER) == 20 and nkept == 4 and len(eds) == 16   # ### b852 ((R462)(2)(gp)): sixteen editions, four standing (scratch setplan852.py)
     # ### b852 mend, after its dry scan of 23:52:29Z printed "the two" (b834 defects (b), repeated): the count read from the editions bank
     out('  THE TWENTY: inside at the gated HEAD %s %d ; the %d of this act each equal in bytes to its source at the papers` HEAD %s and each with '
         'its edition at the editions bank`s digest, the other %d standing as they are: %s' % (ch.strip(), len(inside), len(eds), pph.strip(), nkept,
@@ -969,9 +969,9 @@ def scan820(write_it):
     # ### THE CONTROL OF (5)(c)
     # ### b852, (R462)(5)(c) "Its control is run before it against the twenty as they stand inside now": the keys of groups P and M (part 2
     # ### of (R462) has no group L), each whose anchor holds a token of the five kinds that its new text does not
-    out('## THE CONTROL OF (5)(c), OVER THE TWENTY AS THEY STAND INSIDE NOW: each key of group N whose anchor holds a token of the five kinds '
+    out('## THE CONTROL OF (5)(c), OVER THE TWENTY AS THEY STAND INSIDE NOW: each key of group A whose anchor holds a token of the five kinds '
         'that its new text does not, the scan to hit the token`s line in the paper inside with that kind and token')
-    LK = [k for k in l_keys() if re.search(r'-N\d+$', k['id'])]   # ### b852: group N, (R462)(2)(gm) "this act's group is N ... the groups N and V"; the version keys apart
+    LK = [k for k in l_keys() if re.search(r'-A\d+$', k['id'])]   # ### b852: group A, (R462)(2)(gp) "this act's group is A ... the groups A and V"; the version keys apart
     nk, nfound, nwant, none_ = 0, 0, 0, []
     cok = c1 and c2 and ok_in
     for k in LK:
@@ -995,8 +995,8 @@ def scan820(write_it):
             nfound += good
             cok &= good
             out('  %-13s | %s | %s :%d | %s | %s' % ('AS WANTED' if good else 'NOT AS WANTED', k['id'], os.path.basename(k['paper']), ln, kd, t))
-    out('  THE KEYS OF GROUP N WHOSE ANCHOR HOLDS NO TOKEN OF THE FIVE KINDS THAT ITS NEW TEXT DROPS: %d -- %s' % (len(none_), ', '.join(none_)))
-    out('### ### **THE CONTROL OF (5)(c): KEYS OF GROUP N %d ; TAKING OUT A TOKEN OF THE FIVE KINDS %d ; TOKENS %d, FOUND AT THEIR LINES %d ; %s.**' % (
+    out('  THE KEYS OF GROUP A WHOSE ANCHOR HOLDS NO TOKEN OF THE FIVE KINDS THAT ITS NEW TEXT DROPS: %d -- %s' % (len(none_), ', '.join(none_)))
+    out('### ### **THE CONTROL OF (5)(c): KEYS OF GROUP A %d ; TAKING OUT A TOKEN OF THE FIVE KINDS %d ; TOKENS %d, FOUND AT THEIR LINES %d ; %s.**' % (
         len(LK), nk, nwant, nfound, 'AS WANTED' if cok and nfound == nwant and nk else (
             'CANNOT FIRE: NO KEY OF THIS ACT TAKES OUT A TOKEN OF THE FIVE KINDS -- READ BY THE PLANTED CONTROL BELOW' if PLANT_NOW and nk == 0
             else 'NOT AS WANTED -- THE SCAN NOT READ')))
@@ -1075,7 +1075,7 @@ def scan820(write_it):
                                                                    E['name_outside_byline'], E['byline']))
         out('')
     en = sum(v for x, v in (E or {}).items() if x != 'byline') if E else None
-    out('### ### **b852 (R462)(5)(c): THE PLANTED CONTROLS %s ; THE CONTROL OF (5)(c) %s ; TABLE D %s ; TABLE E %s ; (N4) IN ITS PART %s.**' % (
+    out('### ### **b852 (R462)(5)(c): THE PLANTED CONTROLS %s ; THE CONTROL OF (5)(c) %s ; TABLE D %s ; TABLE E %s ; THE EXPECTATION OF (5)(c), THE FOUR HITS OF b851`S TABLE D AND NO OTHER, %s.**' % (
         'AS WANTED' if c1 and c2 else 'NOT AS WANTED', 'AS WANTED' if cok else 'NOT AS WANTED',
         ('HITS %d' % D['hits']) if cok else 'NOT READ', ('STRINGS %d' % en) if E else 'NOT READ',
         'HOLDS' if (cok and D['hits'] == 4 and sorted(re.sub(r'_v[\d_]+\.md$', '', w) for w in D['where']) == ['Silence_of_Foundations', 'Silence_of_Foundations', 'THE_CONTROL_AT_DISCRIMINANT_MINUS_23', 'THE_RESIDUE_OF_RH']) else 'DOES NOT HOLD'))   # ### b852, (R462)(5)(c) and N4: the two hits of b851's table D, one in The Control and one in The Residue, and the two SF-H6 and SF-H7 write in The Silence of Foundations, wanted and no other (b843's defect (e))
@@ -1168,7 +1168,7 @@ if __name__ == '__main__':
             sys.exit(0 if controls() else 1)
         elif sys.argv[1:] == ['write']:
             # ### b852: (R462)(15) "no page is read there by this act"; (2)(ff) "the plan tool for its table D and its table E"
-            sys.exit('### b852: THE ROUTE write READS THE PUBLIC PAGES OF TABLES B AND C: REFUSED AT THIS ACT BY (R462)(15) AND (2)(gm); NOTHING ASKED')
+            sys.exit('### b852: THE ROUTE write READS THE PUBLIC PAGES OF TABLES B AND C: REFUSED AT THIS ACT BY (R462)(15) AND (2)(gp); NOTHING ASKED')
         elif sys.argv[1:] in (['scan'], ['scan', 'write']):
             # ### b852: the planted control beside the keys control of group Q; the bank data/b852_reader_scan.txt
             PLANT_NOW = True
