@@ -87,7 +87,7 @@ def own(case):
     eds = one('b852_editions.txt', r'EDITIONS WRITTEN (\d+) OF 16, EACH A NEW FILE BESIDE ITS SOURCE ; READ BACK EQUAL (\d+)', 'the editions')
     # ### b852: the two needles are b851's as its banks were written; each is read again against this act's bank when written (b842's defect
     # ### (k), b844's defect (h)) and set there by the Edit tool, committed before its run
-    rp = one('b852_repin.txt', r'ROWS (\d+) ; DISPOSITIONS (\d+): SAME (\d+), MOVED (\d+), STATEMENT DIFFERS 0, GONE 0, UNREAD 0', 'the re-pin reader')
+    rp = one('b852_repin.txt', r'ROWS (\d+) ; DISPOSITIONS (\d+): SAME (\d+), MOVED (\d+), STATEMENT DIFFERS 0, GONE (\d+), UNREAD 0', 'the re-pin reader')   # ### b852 component 6: set to the bank's own foot (data/b852_repin.txt :955), GONE 1 by (R462)(2)
     bc = one('b852_builder_check.txt', r'THE TREATMENT OF \(5\)\) exit \d ; REFUSED LINES (\d+) ; NOTE LINES 0', 'the builder`s check')
     case(rd('b852_builder_check.txt') is not None,
          'the builder`s check bank written (each row it refuses read there when written, (R462)(5)(b))')
@@ -105,7 +105,7 @@ def own(case):
     # ### b852 step zero: no readings at Tate's thesis at this act ((R462)(5)(d) runs over the keys of group A), b851's needle out
     gl = one('b852_glossary.txt', r'\(5\)\(e\): PAPERS (\d+) ; EDITIONS \d+ ; STANDING \d+ ; TWICE (\d+)', 'the comparison of (5)(e)')
     # ### b852 component 6: the needle set to the search bank's own foot (data/b852_search.txt :68), the step-zero needle b851's form
-    sr = one('b852_search.txt', r'\(7\): PAPERS \d+ ; LINES PRINTED (\d+) ; ITEMS (\d+) ; PLACES BESIDE THE ITEMS (\d+) ; UNREAD 0', 'the search of (7)')
+    sr = one('b852_search.txt', r'\(7\): PAPERS \d+ ; LINES PRINTED (\d+) ; ITEMS (\d+), OF THEM A CITATION OF PATHS BY SECTION \d+ ; PLACES BESIDE THE ITEMS (\d+) ; UNREAD 0', 'the search of (7)')
     rg = one('b852_registry.txt', r'REGISTRY BLOCKS (\d+), EACH NAMING ITS EDITION THE COPY OF RECORD', 'the registry blocks')
     eo = one('b852_errata.txt', r'DATED LINES (\d+) ; ENTRIES FILED 0 ; ERRATA\.md :(\d+) TO :(\d+) ; READ BACK EQUAL', 'this act`s dated lines')
     # ### b852, (R462)(9) and (16): [L1] after the banks of (16); each needle is the foot the records tool of b824 writes, carried, and the
@@ -161,7 +161,7 @@ def own(case):
     F = (" THE SEAT'S FIGURES FROM THE BANKS: the %s keys of part 2 applied in the sixteen papers "
          "(group A %s, the version keys %s), none returned, each composition equal to part 2's digest, %s editions written beside their sources and read back equal (relay "
          "`data/b852_editions.txt`); the re-pin reader read %s "
-         "dispositions of %s rows, %s SAME and %s MOVED (relay `data/b852_repin.txt`); the map's builder in "
+         "dispositions of %s rows, %s SAME, %s MOVED and %s GONE, row B3 of A Place to Stand, which leaves by a key (relay `data/b852_repin.txt`); the map's builder in "
          "its check mode refused %s row(s) of the sixteen editions (relay `data/b852_builder_check.txt`); the "
          "reader's scan printed %s hits in table D and %s strings of table E (relay `data/b852_reader_scan.txt`); of the %s readings of (5)(d), "
          "%s SAME, %s DIFFERS, %s NOT APPLICABLE and %s NOT READ WITH ITS CAUSE (relay `data/b852_sentences.txt`); the Glossaries of the %s papers read for a name standing twice found %s (relay `data/b852_glossary.txt`); the search of the twenty as they would stand inside printed %s lines and %s items "
@@ -173,7 +173,7 @@ def own(case):
          "their copies of record, %s differing and %s not read (relay `data/b852_checks.txt`); the table of (16)(d) read %s rows and %s declarations: "
          "%s found at their tag, %s at an earlier tag of the same kernel, %s a definition with no line and %s not found in a banked print "
          "(relay `data/b852_rows_in_prints.txt`). Entered under `(R462)`(9)." % (
-             keys[0], keys[1], keys[2], eds[0], rp[1], rp[0], rp[2], rp[3], bc, sc[0], sc[1], se[0], se[1], se[2], se[3], snr, gl[0], gl[1], sr[0], sr[1],
+             keys[0], keys[1], keys[2], eds[0], rp[1], rp[0], rp[2], rp[3], rp[4], bc, sc[0], sc[1], se[0], se[1], se[2], se[3], snr, gl[0], gl[1], sr[0], sr[1],
              ni, len(with_items), (' (%s)' % ', '.join(with_items)) if with_items else '', len(ent), carried,
              (', the question of (6)(e) put once, its wait %d s set apart from the ceiling (relay `data/b852_author_answers.txt`)' % wait) if t0 else ', the question of (6)(e) put 0 times',
              mains[-1], rg, eo[0], eo[1], eo[2], rk[0], rk[1], rk[2], rpp[0], rpp[1], rl, ck[0], ck[1], ck[2], ck[3], ri[0], ri[1], ri[2], ri[3], ri[4], ri[5]))
