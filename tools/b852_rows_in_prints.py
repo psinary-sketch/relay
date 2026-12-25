@@ -155,8 +155,10 @@ def main():
     EF, efc = ef_print()
     P, yields = banked_prints()
     # ### b852, (R462)(18)(d): the run's axioms file merged with, not put in the place of, the relay's banked lines at v0.63 -- the run's line
-    # ### governs a name both hold; a name the run's file lacks keeps its banked line (data/b851_axiom_prints.txt, the three of rows T9, T10;
-    # ### b852 step zero: the carry's substitution had named b852's bank, which no act writes; (R462)(16)(d) names b851's)
+    # ### governs a name both hold; a name the run's file lacks keeps its banked line (the three of rows T9, T10). b852 step zero: the carry's
+    # ### substitution had named data/b852_axiom_prints.txt, which no act writes; (R462)(16)(d) names "b851's bank of the four prints,
+    # ### data/b851_axiom_prints.txt", which does not stand (the intake's one mismatch); the four prints b851's table read are
+    # ### data/b849_axiom_prints.txt (data/b851_rows_in_prints.txt :42), found by banked_prints()'s own search
     _efk = ('SIDE-explicit-formula', T[('SIDE-explicit-formula', 'v0.63')])
     P[_efk] = dict(P.get(_efk, {}), **{n: (ax, 'the axioms file of run %s' % RUN, l) for n, (ax, l) in EF.items()})
     out('')
