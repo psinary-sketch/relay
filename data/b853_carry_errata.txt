@@ -1,0 +1,93 @@
+b853 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b852_errata.py -> tools/b853_errata.py (2026-12-25T15:41:37Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b852 -> b853, b851 -> b852, R462 -> R463, R461 -> R462); 424 lines, 28 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b852_tool_repairs.txt AND data/b852_repairdiff_errata.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b852; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b852_errata.py
+  +++ tools/b853_errata.py
+  @@ -2,1 +2,1 @@
+  -"""tools/b852_errata.py -- b852, (R462)(9): THE DATED LINES OF ERRATA.md FOR THIS ACT'S SIXTEEN EDITIONS.
+  +"""tools/b853_errata.py -- b853, (R463)(9): THE DATED LINES OF ERRATA.md FOR THIS ACT'S SIXTEEN EDITIONS.
+  @@ -4,3 +4,3 @@
+  -b852's own: carried from tools/b851_errata.py by the standing carry (data/b852_carry_errata.txt; b851 -> b852, b850 -> b851, R461 -> R462,
+  -R460 -> R461) and set at step zero by scratch seterr852.py ((R462)(2)(gp), (9)) to this act's name, counts and page: one mode, own; ERRATA ends
+  -at b851's dated line for The Exclusion Argument v1.16 (read at step zero, :2476). Its form is b851's, which (R462)(9) names -- one dated line
+  +b853's own: carried from tools/b852_errata.py by the standing carry (data/b853_carry_errata.txt; b852 -> b853, b850 -> b852, R462 -> R463,
+  +R460 -> R462) and set at step zero by scratch seterr852.py ((R463)(2)(gp), (9)) to this act's name, counts and page: one mode, own; ERRATA ends
+  +at b852's dated line for The Exclusion Argument v1.16 (read at step zero, :2476). Its form is b852's, which (R463)(9) names -- one dated line
+  @@ -11,2 +11,2 @@
+  -  own  (R462)(9): a dated line for each edition this act writes, from b852's modules and banks (tools/b852_keys.py, tools/b852_gate.py,
+  -       data/b852_keys.txt, data/b852_gate_read_<KEY>.txt, data/b852_author_answers.txt), the keys of group A (147) beside the version keys
+  +  own  (R463)(9): a dated line for each edition this act writes, from b853's modules and banks (tools/b853_keys.py, tools/b853_gate.py,
+  +       data/b853_keys.txt, data/b853_gate_read_<KEY>.txt, data/b853_author_answers.txt), the keys of group A (147) beside the version keys
+  @@ -16,1 +16,1 @@
+  -       are read from the gate tool once it stands (b842's defect (h)). Banks data/b852_errata.txt and .json.
+  +       are read from the gate tool once it stands (b842's defect (h)). Banks data/b853_errata.txt and .json.
+  @@ -20,1 +20,1 @@
+  -  python -X utf8 -I -u tools/b852_errata.py own dry|write
+  +  python -X utf8 -I -u tools/b853_errata.py own dry|write
+  @@ -40,1 +40,1 @@
+  -import b852_worklist as K   # noqa: E402
+  +import b853_worklist as K   # noqa: E402
+  @@ -54,1 +54,1 @@
+  -# ### b852, (R462)(9): the sentence of the clause for each of the sixteen papers, each the seat`s from (9) and (4)(c) (scratch seterr852.py at
+  +# ### b853, (R463)(9): the sentence of the clause for each of the sixteen papers, each the seat`s from (9) and (4)(c) (scratch seterr852.py at
+  @@ -121,1 +121,1 @@
+  -        act='b852', ruling='R462', date='2026-12-25', prose='A', entered='',
+  +        act='b853', ruling='R463', date='2026-12-25', prose='A', entered='',
+  @@ -124,3 +124,3 @@
+  -        carried=(),   # ### b852 step zero, (R462)(3)(c): a gate read has no default, no paper carried; items read from each gate read
+  -        last_rx=r'^\*\*Dated line \(2026-12-23, b851, `\(R461\)`\(9\)\) — THE EXCLUSION ARGUMENT FOR ξ\(s\), STEP BY STEP v1\.16: NO DEPOSITED EDITION\.\*\*',   # ### b852 step zero: ERRATA :2476
+  -        bank='b852_errata'),
+  +        carried=(),   # ### b853 step zero, (R463)(3)(c): a gate read has no default, no paper carried; items read from each gate read
+  +        last_rx=r'^\*\*Dated line \(2026-12-23, b852, `\(R462\)`\(9\)\) — THE EXCLUSION ARGUMENT FOR ξ\(s\), STEP BY STEP v1\.16: NO DEPOSITED EDITION\.\*\*',   # ### b853 step zero: ERRATA :2476
+  +        bank='b853_errata'),
+  @@ -173,1 +173,1 @@
+  -        print('%s -- (R462)(9): THE DATED LINES OF ERRATA, mode %s: NOT RUNNABLE: %s (%s)' % (A, mode, type(e).__name__, str(e)[:160]))
+  +        print('%s -- (R463)(9): THE DATED LINES OF ERRATA, mode %s: NOT RUNNABLE: %s (%s)' % (A, mode, type(e).__name__, str(e)[:160]))
+  @@ -194,2 +194,2 @@
+  -                # ### b852, (2)(gp): part 2 heads each paper by its source, the edition that stands inside, which stands inside (GT.EARLIER)
+  -                # ### b852 component 4: a source not inside ((2)(gp), GT.SRC_NOT_INSIDE: The Third Identity Element`s v4.15) heads its paper by
+  +                # ### b853, (2)(gp): part 2 heads each paper by its source, the edition that stands inside, which stands inside (GT.EARLIER)
+  +                # ### b853 component 4: a source not inside ((2)(gp), GT.SRC_NOT_INSIDE: The Third Identity Element`s v4.15) heads its paper by
+  @@ -215,2 +215,2 @@
+  -        # ### b852: a paper that went to no gate ((R462)(5)(b), the builder refusing its row) reads -1; an amendment bank of (6)(b), where
+  -        # ### one stands beside the gate read, gives the items after it (data/b852_gate_read_<KEY>_amend.txt), the read banked standing
+  +        # ### b853: a paper that went to no gate ((R463)(5)(b), the builder refusing its row) reads -1; an amendment bank of (6)(b), where
+  +        # ### one stands beside the gate read, gives the items after it (data/b853_gate_read_<KEY>_amend.txt), the read banked standing
+  @@ -220,1 +220,1 @@
+  -        if key in C.get('carried', ()):   # ### b852 component 4: a paper not begun at the gate by its hour ((3)(c)) reads -2, no gate read banked
+  +        if key in C.get('carried', ()):   # ### b853 component 4: a paper not begun at the gate by its hour ((3)(c)) reads -2, no gate read banked
+  @@ -237,1 +237,1 @@
+  -        rc_, out_ = git('log', '--diff-filter=A', '--abbrev=8', '--format=%h', '--', GT.EDITIONS[k])   # ### b852: 8 places, ERRATA's form (:1459 on)
+  +        rc_, out_ = git('log', '--diff-filter=A', '--abbrev=8', '--format=%h', '--', GT.EDITIONS[k])   # ### b853: 8 places, ERRATA's form (:1459 on)
+  @@ -250,1 +250,1 @@
+  -    case('(%s, b852, `(R462)`(9))' % C['date'] not in ers,
+  +    case('(%s, b853, `(R463)`(9))' % C['date'] not in ers,
+  @@ -349,1 +349,1 @@
+  -         '(R462)(9): the sentence of the clause for each of the sixteen papers, each once and in its own paper`s line alone, each closing on a '
+  +         '(R463)(9): the sentence of the clause for each of the sixteen papers, each once and in its own paper`s line alone, each closing on a '
+  @@ -352,1 +352,1 @@
+  -         '(R462)(9): the line of A Place to Stand says that the code reading R6 of its Appendix R, with row B3, left the monograph and that the readings after it are renumbered')
+  +         '(R463)(9): the line of A Place to Stand says that the code reading R6 of its Appendix R, with row B3, left the monograph and that the readings after it are renumbered')
+  @@ -354,1 +354,1 @@
+  -         '(R462)(9): the line of Paths to the Critical Line says that its sections are renumbered and gives the old numbers beside the new (the marker set from the edition at component 4)')
+  +         '(R463)(9): the line of Paths to the Critical Line says that its sections are renumbered and gives the old numbers beside the new (the marker set from the edition at component 4)')
+  @@ -376,1 +376,1 @@
+  -    print('%s -- (R462)(9): THE DATED LINES OF ERRATA, mode %s, %s (%s)' % ('b852', mode, how, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  +    print('%s -- (R463)(9): THE DATED LINES OF ERRATA, mode %s, %s (%s)' % ('b853', mode, how, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  @@ -403,1 +403,1 @@
+  -    bank = ['b852 -- (R462)(9): THE %d DATED LINES (this act`s own) APPENDED TO ERRATA.md BY tools/b852_errata.py %s write (%s)' % (
+  +    bank = ['b853 -- (R463)(9): THE %d DATED LINES (this act`s own) APPENDED TO ERRATA.md BY tools/b853_errata.py %s write (%s)' % (
+  @@ -415,1 +415,1 @@
+  -        json.dump(dict(act='b852', mode=mode, rows=rows, before=sha(er), after=sha(new), read_back=eq), f, indent=1, ensure_ascii=False)
+  +        json.dump(dict(act='b853', mode=mode, rows=rows, before=sha(er), after=sha(new), read_back=eq), f, indent=1, ensure_ascii=False)
+
+### ### **CARRIED tools/b853_errata.py ; LINES 424 ; CHANGED BY THE SUBSTITUTION 28 ; REPAIR SPANS AT b852 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**

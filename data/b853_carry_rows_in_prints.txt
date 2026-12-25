@@ -1,0 +1,53 @@
+b853 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b852_rows_in_prints.py -> tools/b853_rows_in_prints.py (2026-12-25T16:02:03Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b852 -> b853, b851 -> b852, R462 -> R463, R461 -> R462); 303 lines, 14 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b852_tool_repairs.txt AND data/b852_repairdiff_rows_in_prints.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b852; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 1
+  :165 data/b852_axiom_prints.txt (the source line cited data/b851_axiom_prints.txt)
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b852_rows_in_prints.py
+  +++ tools/b853_rows_in_prints.py
+  @@ -2,1 +2,1 @@
+  -"""b852 -- (R462)(16)(d): EACH ROW OF EACH CORRESPONDENCE BESIDE THE BANKED PRINTS.
+  +"""b853 -- (R463)(16)(d): EACH ROW OF EACH CORRESPONDENCE BESIDE THE BANKED PRINTS.
+  @@ -4,1 +4,1 @@
+  -usage: python -X utf8 -I -u tools/b852_rows_in_prints.py [write]
+  +usage: python -X utf8 -I -u tools/b853_rows_in_prints.py [write]
+  @@ -10,1 +10,1 @@
+  -(data/b852_repin_rows.json); the tags' commits the gated map's (MAP_OF_LEAN.md at the gated repository). The prints, each read as text
+  +(data/b853_repin_rows.json); the tags' commits the gated map's (MAP_OF_LEAN.md at the gated repository). The prints, each read as text
+  @@ -31,2 +31,2 @@
+  -OUT_T = os.path.join(RELAY, 'data', 'b852_rows_in_prints.txt')
+  -OUT_J = os.path.join(RELAY, 'data', 'b852_rows_in_prints.json')
+  +OUT_T = os.path.join(RELAY, 'data', 'b853_rows_in_prints.txt')
+  +OUT_J = os.path.join(RELAY, 'data', 'b853_rows_in_prints.json')
+  @@ -37,1 +37,1 @@
+  -import b852_worklist as _WL   # noqa: E402
+  +import b853_worklist as _WL   # noqa: E402
+  @@ -137,1 +137,1 @@
+  -    out('b852 -- (R462)(16)(d): EACH ROW OF EACH CORRESPONDENCE BESIDE THE BANKED PRINTS (tools/b852_rows_in_prints.py, begun %s)' % utc())
+  +    out('b853 -- (R463)(16)(d): EACH ROW OF EACH CORRESPONDENCE BESIDE THE BANKED PRINTS (tools/b853_rows_in_prints.py, begun %s)' % utc())
+  @@ -152,2 +152,2 @@
+  -    RR = json.load(io.open(os.path.join(RELAY, 'data', 'b852_repin_rows.json'), encoding='utf-8'))
+  -    # ### b852, (R462)(2) and (16)(d): a row the re-pin reader reads GONE (row B3 of A Place to Stand, which leaves by a key) stands in no
+  +    RR = json.load(io.open(os.path.join(RELAY, 'data', 'b853_repin_rows.json'), encoding='utf-8'))
+  +    # ### b853, (R463)(2) and (16)(d): a row the re-pin reader reads GONE (row B3 of A Place to Stand, which leaves by a key) stands in no
+  @@ -162,5 +162,5 @@
+  -    # ### b852, (R462)(18)(d): the run's axioms file merged with, not put in the place of, the relay's banked lines at v0.63 -- the run's line
+  -    # ### governs a name both hold; a name the run's file lacks keeps its banked line (the three of rows T9, T10). b852 step zero: the carry's
+  -    # ### substitution had named data/b852_axiom_prints.txt, which no act writes; (R462)(16)(d) names "b851's bank of the four prints,
+  -    # ### data/b851_axiom_prints.txt", which does not stand (the intake's one mismatch); the four prints b851's table read are
+  -    # ### data/b849_axiom_prints.txt (data/b851_rows_in_prints.txt :42), found by banked_prints()'s own search
+  +    # ### b853, (R463)(18)(d): the run's axioms file merged with, not put in the place of, the relay's banked lines at v0.63 -- the run's line
+  +    # ### governs a name both hold; a name the run's file lacks keeps its banked line (the three of rows T9, T10). b853 step zero: the carry's
+  +    # ### substitution had named data/b853_axiom_prints.txt, which no act writes; (R463)(16)(d) names "b852's bank of the four prints,
+  +    # ### data/b852_axiom_prints.txt", which does not stand (the intake's one mismatch); the four prints b852's table read are
+  +    # ### data/b849_axiom_prints.txt (data/b852_rows_in_prints.txt :42), found by banked_prints()'s own search
+
+### ### **CARRIED tools/b853_rows_in_prints.py ; LINES 303 ; CHANGED BY THE SUBSTITUTION 14 ; REPAIR SPANS AT b852 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**

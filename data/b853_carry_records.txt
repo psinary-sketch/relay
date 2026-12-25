@@ -1,0 +1,230 @@
+b853 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b852_records.py -> tools/b853_records.py (2026-12-25T15:53:57Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b852 -> b853, b851 -> b852, R462 -> R463, R461 -> R462); 1415 lines, 81 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b852_tool_repairs.txt AND data/b852_repairdiff_records.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b852; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b852_records.py
+  +++ tools/b853_records.py
+  @@ -2,4 +2,4 @@
+  -"""tools/b852_records.py -- b852, (R462)(16)(a): THE RECORDS TOOL OF b824 (tools/b824_records.py, new at b824 by (R434)(2)(dj)), carried
+  -under this act`s name by the standing carry (tools/standing/carry.py, data/b852_carry_records.txt) and set at step zero by scratch
+  -setrec848.py, committed before any run of it (a dry run counted as a run). By (R462)(15) no page is read at Zenodo by this act: each of
+  -the four places that read one answers NOT READ BY (R462)(15) and asks nothing of a server. It reads and writes the banks of (4) to (7)
+  +"""tools/b853_records.py -- b853, (R463)(16)(a): THE RECORDS TOOL OF b824 (tools/b824_records.py, new at b824 by (R434)(2)(dj)), carried
+  +under this act`s name by the standing carry (tools/standing/carry.py, data/b853_carry_records.txt) and set at step zero by scratch
+  +setrec848.py, committed before any run of it (a dry run counted as a run). By (R463)(15) no page is read at Zenodo by this act: each of
+  +the four places that read one answers NOT READ BY (R463)(15) and asks nothing of a server. It reads and writes the banks of (4) to (7)
+  @@ -8,1 +8,1 @@
+  -  data/b852_records.txt         (4)(a) the kernels, (4)(b) the papers, (4)(c) the monograph's new version, then (7) the matters, each part
+  +  data/b853_records.txt         (4)(a) the kernels, (4)(b) the papers, (4)(c) the monograph's new version, then (7) the matters, each part
+  @@ -10,1 +10,1 @@
+  -  data/b852_records_<part>.json the rows of each part of (4) (kernels, papers, monograph), and data/b852_records.json composed from the three
+  +  data/b853_records_<part>.json the rows of each part of (4) (kernels, papers, monograph), and data/b853_records.json composed from the three
+  @@ -12,3 +12,3 @@
+  -  data/b852_monograph_files_list.txt   (4)(c) the list of the new version's files, a plain table drafted by the seat
+  -  data/b852_relations.txt, .json       (5) the relations by name and the order of opening, with the three readings of the documentation
+  -  data/b852_checks.txt, .json          (6) (a) to (e)
+  +  data/b853_monograph_files_list.txt   (4)(c) the list of the new version's files, a plain table drafted by the seat
+  +  data/b853_relations.txt, .json       (5) the relations by name and the order of opening, with the three readings of the documentation
+  +  data/b853_checks.txt, .json          (6) (a) to (e)
+  @@ -16,2 +16,2 @@
+  -  python -X utf8 -I -u tools/b852_records.py controls              each control against its planted subject; nothing asked of a server, nothing written
+  -  python -X utf8 -I -u tools/b852_records.py <part> [write]        part: kernels | papers | monograph | relations | checks | matters; the
+  +  python -X utf8 -I -u tools/b853_records.py controls              each control against its planted subject; nothing asked of a server, nothing written
+  +  python -X utf8 -I -u tools/b853_records.py <part> [write]        part: kernels | papers | monograph | relations | checks | matters; the
+  @@ -21,1 +21,1 @@
+  -Its library is the plan tool carried under this act's name (tools/b852_plan.py, (2)(dj)): the mask and the identifiers, the gated map's rows,
+  +Its library is the plan tool carried under this act's name (tools/b853_plan.py, (2)(dj)): the mask and the identifiers, the gated map's rows,
+  @@ -26,1 +26,1 @@
+  -tried ((11)); each kernel is read at its tag from a clean clone made in the seat's scratch folder (tools/b852_worklist.py SP, outside every
+  +tried ((11)); each kernel is read at its tag from a clean clone made in the seat's scratch folder (tools/b853_worklist.py SP, outside every
+  @@ -52,2 +52,2 @@
+  -import b852_plan as PL       # noqa: E402  the carried plan tool, a library at this act
+  -import b852_worklist as WL   # noqa: E402  SP, the scratch folder in its reader form
+  +import b853_plan as PL       # noqa: E402  the carried plan tool, a library at this act
+  +import b853_worklist as WL   # noqa: E402  SP, the scratch folder in its reader form
+  @@ -55,1 +55,1 @@
+  -ZEN_NOT_READ = 'NOT READ BY (R462)(15): no page is read at Zenodo by this act, nothing asked of the server'
+  +ZEN_NOT_READ = 'NOT READ BY (R463)(15): no page is read at Zenodo by this act, nothing asked of the server'
+  @@ -59,1 +59,1 @@
+  -    """### b852 step zero, (R462)(15): in the place of Z.get at each of the three places that read a page of Zenodo's API; the status -15
+  +    """### b853 step zero, (R463)(15): in the place of Z.get at each of the three places that read a page of Zenodo's API; the status -15
+  @@ -63,1 +63,1 @@
+  -ACT, NL = 'b852', '\n'
+  +ACT, NL = 'b853', '\n'
+  @@ -66,9 +66,9 @@
+  -REC = os.path.join(D, 'b852_records.txt')
+  -RJ = os.path.join(D, 'b852_records_%s.json')
+  -RALL = os.path.join(D, 'b852_records.json')
+  -FLIST = os.path.join(D, 'b852_monograph_files_list.txt')
+  -RELB, RELJ = os.path.join(D, 'b852_relations.txt'), os.path.join(D, 'b852_relations.json')
+  -CHB, CHJ = os.path.join(D, 'b852_checks.txt'), os.path.join(D, 'b852_checks.json')
+  -TEXTS = os.path.join(D, 'b824_texts.txt')   # ### b852 (00:22Z), (R462)(16)(a): block [P] of (R434) stands as banked at data/b824_texts.txt (:6, :7), not in this act's texts
+  -B823 = os.path.join(D, 'b851_closing.txt')
+  -WORK = os.path.join(WL.SP, 'b852_records_work')
+  +REC = os.path.join(D, 'b853_records.txt')
+  +RJ = os.path.join(D, 'b853_records_%s.json')
+  +RALL = os.path.join(D, 'b853_records.json')
+  +FLIST = os.path.join(D, 'b853_monograph_files_list.txt')
+  +RELB, RELJ = os.path.join(D, 'b853_relations.txt'), os.path.join(D, 'b853_relations.json')
+  +CHB, CHJ = os.path.join(D, 'b853_checks.txt'), os.path.join(D, 'b853_checks.json')
+  +TEXTS = os.path.join(D, 'b824_texts.txt')   # ### b853 (00:22Z), (R463)(16)(a): block [P] of (R434) stands as banked at data/b824_texts.txt (:6, :7), not in this act's texts
+  +B823 = os.path.join(D, 'b852_closing.txt')
+  +WORK = os.path.join(WL.SP, 'b853_records_work')
+  @@ -112,1 +112,1 @@
+  -    """### b852 step zero, (R462)(16)(b): b851's rows of a part, read from its bank (data/b851_records_<part>.json), once"""
+  +    """### b853 step zero, (R463)(16)(b): b852's rows of a part, read from its bank (data/b852_records_<part>.json), once"""
+  @@ -114,1 +114,1 @@
+  -        p = os.path.join(RELAY, 'data', 'b851_records_%s.json' % part)
+  +        p = os.path.join(RELAY, 'data', 'b852_records_%s.json' % part)
+  @@ -120,2 +120,2 @@
+  -    """b851's block at the same tag; where none, b851's block of the kernel (its tag moved since), save where the map now gives the kernel
+  -    at two tags (exact): then a tag new since b851's banks has NO BLOCK AT b851"""
+  +    """b852's block at the same tag; where none, b852's block of the kernel (its tag moved since), save where the map now gives the kernel
+  +    at two tags (exact): then a tag new since b852's banks has NO BLOCK AT b852"""
+  @@ -128,1 +128,1 @@
+  -    """### b852 (00:06Z), (R462)(16)(b): the word beside a new cell: SAME, or CHANGED with b851's cell, or NO BLOCK AT b851"""
+  +    """### b853 (00:06Z), (R463)(16)(b): the word beside a new cell: SAME, or CHANGED with b852's cell, or NO BLOCK AT b852"""
+  @@ -130,1 +130,1 @@
+  -        return ' -- beside b851: NO BLOCK AT b851'
+  +        return ' -- beside b852: NO BLOCK AT b852'
+  @@ -133,1 +133,1 @@
+  -        return ' -- beside b851: SAME'
+  +        return ' -- beside b852: SAME'
+  @@ -135,1 +135,1 @@
+  -    return ' -- beside b851: CHANGED (b851: %s)' % (str(s)[:160] if s is not None else 'NO CELL')
+  +    return ' -- beside b852: CHANGED (b852: %s)' % (str(s)[:160] if s is not None else 'NO CELL')
+  @@ -375,1 +375,1 @@
+  -    out('# b852 -- (R462)(4) TO (7): THE RECORDS OF THE DEPOSIT, PREPARED AS BANKS AND OPENING NONE (tools/b852_records.py, begun %s)' % utc())
+  +    out('# b853 -- (R463)(4) TO (7): THE RECORDS OF THE DEPOSIT, PREPARED AS BANKS AND OPENING NONE (tools/b853_records.py, begun %s)' % utc())
+  @@ -379,1 +379,1 @@
+  -    out('### Nothing deposited, no record opened, no identifier reserved, no file sent. No page of Zenodo is read at this act ((R462)(15)): each cell that would read one reads NOT READ with that cause.')
+  +    out('### Nothing deposited, no record opened, no identifier reserved, no file sent. No page of Zenodo is read at this act ((R463)(15)): each cell that would read one reads NOT READ with that cause.')
+  @@ -381,1 +381,1 @@
+  -    out('### (R462)(16)(b): beside each cell that b851`s bank gave (data/b851_records_kernels.json, data/b851_records_papers.json), the word SAME or CHANGED, with b851`s cell where it moved.')
+  +    out('### (R463)(16)(b): beside each cell that b852`s bank gave (data/b852_records_kernels.json, data/b852_records_papers.json), the word SAME or CHANGED, with b852`s cell where it moved.')
+  @@ -383,1 +383,1 @@
+  -    # ### b852 (00:06Z), (R462)(16)(b): a block for each tag where the map gives a kernel at two; the kernels counted from the map, not from b824
+  +    # ### b853 (00:06Z), (R463)(16)(b): a block for each tag where the map gives a kernel at two; the kernels counted from the map, not from b824
+  @@ -465,1 +465,1 @@
+  -        out('  the record: %s%s' % (rec, (' -- beside b851: NOT COMPARED, not read at this act (b851: %s)' % o.get('record')[:120]) if o is not None and rec.startswith('NOT READ') and o.get('record')
+  +        out('  the record: %s%s' % (rec, (' -- beside b852: NOT COMPARED, not read at this act (b852: %s)' % o.get('record')[:120]) if o is not None and rec.startswith('NOT READ') and o.get('record')
+  @@ -472,3 +472,3 @@
+  -                                                                     ' -- beside b851: NO BLOCK AT b851' if o is None else
+  -                                                                     (' -- beside b851: SAME' if (o.get('archive') or {}).get('sha256') == a['sha256'] else
+  -                                                                      ' -- beside b851: CHANGED (b851: %s, sha256 %s)' % ((o.get('archive') or {}).get('name'),
+  +                                                                     ' -- beside b852: NO BLOCK AT b852' if o is None else
+  +                                                                     (' -- beside b852: SAME' if (o.get('archive') or {}).get('sha256') == a['sha256'] else
+  +                                                                      ' -- beside b852: CHANGED (b852: %s, sha256 %s)' % ((o.get('archive') or {}).get('name'),
+  @@ -484,3 +484,3 @@
+  -            ' -- beside b851: NO BLOCK AT b851' if o is None else (' -- beside b851: SAME' if hk_old == {kk: v for kk, v in hk.items() if v} else
+  -                                                                ' -- beside b851: CHANGED (b851: %s)' % (' ; '.join('%s %d' % (kk.replace('_', ' ').upper(), len(v)) for kk, v in sorted(hk_old.items())) or 'NO HIT'))))
+  -        row['beside_b851'] = 'NO BLOCK' if o is None else o.get('tag')
+  +            ' -- beside b852: NO BLOCK AT b852' if o is None else (' -- beside b852: SAME' if hk_old == {kk: v for kk, v in hk.items() if v} else
+  +                                                                ' -- beside b852: CHANGED (b852: %s)' % (' ; '.join('%s %d' % (kk.replace('_', ' ').upper(), len(v)) for kk, v in sorted(hk_old.items())) or 'NO HIT'))))
+  +        row['beside_b852'] = 'NO BLOCK' if o is None else o.get('tag')
+  @@ -503,1 +503,1 @@
+  -        'A NEW VERSION %d, THE RECORD NOT READ BY (R462)(15) %d ; TREES WITH A HIT %d ; CELLS NOT READ %d ; CELLS THE AUTHOR`S %d.**' % (
+  +        'A NEW VERSION %d, THE RECORD NOT READ BY (R463)(15) %d ; TREES WITH A HIT %d ; CELLS NOT READ %d ; CELLS THE AUTHOR`S %d.**' % (
+  @@ -583,1 +583,1 @@
+  -def b851_list():
+  +def b852_list():
+  @@ -596,4 +596,4 @@
+  -def b852_list():
+  -    """### b852 (00:12Z), (R462)(16)(a): b851's list of the twenty inside, as this act's entries leave it: each earlier edition an entry removed
+  -    replaced by the edition entered, with its bytes and sha256 as the entry bank gives them (data/b852_safe.json, each read back as wanted)"""
+  -    S = json.load(io.open(os.path.join(RELAY, 'data', 'b852_safe.json'), encoding='utf-8')).get('entries') or {}
+  +def b853_list():
+  +    """### b853 (00:12Z), (R463)(16)(a): b852's list of the twenty inside, as this act's entries leave it: each earlier edition an entry removed
+  +    replaced by the edition entered, with its bytes and sha256 as the entry bank gives them (data/b853_safe.json, each read back as wanted)"""
+  +    S = json.load(io.open(os.path.join(RELAY, 'data', 'b853_safe.json'), encoding='utf-8')).get('entries') or {}
+  @@ -609,1 +609,1 @@
+  -    return [rep.get(f, (f, n, s)) for f, n, s in b851_list()], len(rep)
+  +    return [rep.get(f, (f, n, s)) for f, n, s in b852_list()], len(rep)
+  @@ -628,1 +628,1 @@
+  -        ('the remote not read (ls-remote exit %d): HEAD %s, b851`s closing read the remote`s main b1eb8df0' % (ex, head[:8]))   # ### b852 step zero: b850's figure 64c9cfc3 as carried, set to b851's closing
+  +        ('the remote not read (ls-remote exit %d): HEAD %s, b852`s closing read the remote`s main b1eb8df0' % (ex, head[:8]))   # ### b853 step zero: b850's figure 64c9cfc3 as carried, set to b852's closing
+  @@ -658,3 +658,3 @@
+  -    LST, nent = b852_list()
+  -    out('## (4)(b) THE PAPERS, %d, IN THE ORDER OF b851`S LIST OF THE TWENTY INSIDE (data/b851_closing.txt :138-:157) AS THIS ACT`S %d ENTRIES LEAVE IT '
+  -        '(each earlier edition replaced by the edition entered, data/b852_safe.json) ; the gated repository at %s (%s) ; '
+  +    LST, nent = b853_list()
+  +    out('## (4)(b) THE PAPERS, %d, IN THE ORDER OF b852`S LIST OF THE TWENTY INSIDE (data/b852_closing.txt :138-:157) AS THIS ACT`S %d ENTRIES LEAVE IT '
+  +        '(each earlier edition replaced by the edition entered, data/b853_safe.json) ; the gated repository at %s (%s) ; '
+  @@ -712,2 +712,2 @@
+  -            ' -- beside b851: NO BLOCK AT b851' if o is None else (' -- beside b851: SAME' if o.get('sha256') == sha(b) else
+  -                                                                ' -- beside b851: CHANGED (b851: %s, %s bytes, sha256 %s)' % (o.get('file'), o.get('size'), (o.get('sha256') or '')[:16]))))
+  +            ' -- beside b852: NO BLOCK AT b852' if o is None else (' -- beside b852: SAME' if o.get('sha256') == sha(b) else
+  +                                                                ' -- beside b852: CHANGED (b852: %s, %s bytes, sha256 %s)' % (o.get('file'), o.get('size'), (o.get('sha256') or '')[:16]))))
+  @@ -717,2 +717,2 @@
+  -            for c in callf), ' -- beside b851: NO BLOCK AT b851' if o is None else (' -- beside b851: SAME' if ocl == cl else
+  -                                                                                   ' -- beside b851: CHANGED (b851: %d called for)' % len(ocl))))
+  +            for c in callf), ' -- beside b852: NO BLOCK AT b852' if o is None else (' -- beside b852: SAME' if ocl == cl else
+  +                                                                                   ' -- beside b852: CHANGED (b852: %d called for)' % len(ocl))))
+  @@ -733,1 +733,1 @@
+  -        rows.append(dict(n=n, file=fname, title=title, edition=PL.vstr(fname), size=len(b), sha256=sha(b), md5=md5(b), same_as_b851=(n823 == len(b) and s823 == sha(b)),
+  +        rows.append(dict(n=n, file=fname, title=title, edition=PL.vstr(fname), size=len(b), sha256=sha(b), md5=md5(b), same_as_b852=(n823 == len(b) and s823 == sha(b)),
+  @@ -743,1 +743,1 @@
+  -        'CELLS NOT READ %d ; CELLS THE AUTHOR`S %d.**' % (len(rows), sum(1 for r in rows if r.get('same_as_b851')), ncomp, ncall, nabs,
+  +        'CELLS NOT READ %d ; CELLS THE AUTHOR`S %d.**' % (len(rows), sum(1 for r in rows if r.get('same_as_b852')), ncomp, ncall, nabs,
+  @@ -821,1 +821,1 @@
+  -    out('  the list of those files: data/b852_monograph_files_list.txt, a plain table drafted by the seat')
+  +    out('  the list of those files: data/b853_monograph_files_list.txt, a plain table drafted by the seat')
+  @@ -865,1 +865,1 @@
+  -    L = ['b852 -- (R462)(4)(c): THE FILES OF THE MONOGRAPH`S NEW VERSION (v2.0.0), A PLAIN TABLE DRAFTED BY THE SEAT FOR THE RECORD (tools/b852_records.py, %s)' % utc(),
+  +    L = ['b853 -- (R463)(4)(c): THE FILES OF THE MONOGRAPH`S NEW VERSION (v2.0.0), A PLAIN TABLE DRAFTED BY THE SEAT FOR THE RECORD (tools/b853_records.py, %s)' % utc(),
+  @@ -875,1 +875,1 @@
+  -    if url:   # ### b852 step zero, (R462)(15): no page of the documentation at Zenodo is read; the status -15, the cause ZEN_NOT_READ
+  +    if url:   # ### b853 step zero, (R463)(15): no page of the documentation at Zenodo is read; the status -15, the cause ZEN_NOT_READ
+  @@ -924,1 +924,1 @@
+  -    out('b852 -- (R462)(5): THE RELATIONS BETWEEN THE RECORDS BY NAME, AND THE ORDER OF OPENING (tools/b852_records.py relations, begun %s)' % utc())
+  +    out('b853 -- (R463)(5): THE RELATIONS BETWEEN THE RECORDS BY NAME, AND THE ORDER OF OPENING (tools/b853_records.py relations, begun %s)' % utc())
+  @@ -928,1 +928,1 @@
+  -    out('### No page of Zenodo`s documentation is read at this act ((R462)(15)): each page is cited by its address and the words b824 read there, with the cause it is not read.')
+  +    out('### No page of Zenodo`s documentation is read at this act ((R463)(15)): each page is cited by its address and the words b824 read there, with the cause it is not read.')
+  @@ -930,1 +930,1 @@
+  -    out('## THE DOCUMENTATION, NOT READ BY (R462)(15)')
+  +    out('## THE DOCUMENTATION, NOT READ BY (R463)(15)')
+  @@ -940,1 +940,1 @@
+  -        return w if w in kinds else ('NOT READ (%s: the vocabulary not read by (R462)(15))' % w if Rd['kinds']['status'] == -15 else
+  +        return w if w in kinds else ('NOT READ (%s: the vocabulary not read by (R463)(15))' % w if Rd['kinds']['status'] == -15 else
+  @@ -1004,1 +1004,1 @@
+  -    out('b852 -- (R462)(6): THE CHECKS OF WHAT WOULD DEPOSIT (tools/b852_records.py checks, begun %s)' % utc())
+  +    out('b853 -- (R463)(6): THE CHECKS OF WHAT WOULD DEPOSIT (tools/b853_records.py checks, begun %s)' % utc())
+  @@ -1071,1 +1071,1 @@
+  -    sc('data/b852_monograph_files_list.txt', io.open(FLIST, encoding='utf-8').read())
+  +    sc('data/b853_monograph_files_list.txt', io.open(FLIST, encoding='utf-8').read())
+  @@ -1081,1 +1081,1 @@
+  -        ph, fh, 'A HIT' if eh else 'NO HIT', 'A HIT' if hits_of(C['data/b852_monograph_files_list.txt']) else 'NO HIT', kh, len(KR)))
+  +        ph, fh, 'A HIT' if eh else 'NO HIT', 'A HIT' if hits_of(C['data/b853_monograph_files_list.txt']) else 'NO HIT', kh, len(KR)))
+  @@ -1232,3 +1232,3 @@
+  -        'Q2': ('the documentation read: an identifier reserved on a draft %s ; metadata changed without a new version %s (data/b852_relations.txt)' % (
+  -            'READ, AS THE LEAD' if kd['reserve']['found'] else ('NOT READ BY (R462)(15)' if kd['reserve']['status'] == -15 else 'NOT READ'),
+  -            'READ, AS THE LEAD' if kd['metadata']['found'] else ('NOT READ BY (R462)(15)' if kd['metadata']['status'] == -15 else 'NOT READ')),
+  +        'Q2': ('the documentation read: an identifier reserved on a draft %s ; metadata changed without a new version %s (data/b853_relations.txt)' % (
+  +            'READ, AS THE LEAD' if kd['reserve']['found'] else ('NOT READ BY (R463)(15)' if kd['reserve']['status'] == -15 else 'NOT READ'),
+  +            'READ, AS THE LEAD' if kd['metadata']['found'] else ('NOT READ BY (R463)(15)' if kd['metadata']['status'] == -15 else 'NOT READ')),
+  @@ -1236,1 +1236,1 @@
+  -        'Q3': ('the twenty papers` files are Markdown, each a file inside the gate (data/b852_records.txt (4)(b)) ; the public record`s files: %s' % (
+  +        'Q3': ('the twenty papers` files are Markdown, each a file inside the gate (data/b853_records.txt (4)(b)) ; the public record`s files: %s' % (
+  @@ -1255,1 +1255,1 @@
+  -            out('      ANSWERED AGAIN ON 19 DECEMBER, 20:49Z ((R462)(16)(c), (12)): option (1), the relay`s tree deposited at a tag that reads clean, '
+  +            out('      ANSWERED AGAIN ON 19 DECEMBER, 20:49Z ((R463)(16)(c), (12)): option (1), the relay`s tree deposited at a tag that reads clean, '
+  @@ -1274,1 +1274,1 @@
+  -        seat.append('THE HITS OF (6)(c): papers %d, files called for %d, kernel trees %d, each by file, line and kind in data/b852_checks.txt.' % (
+  +        seat.append('THE HITS OF (6)(c): papers %d, files called for %d, kernel trees %d, each by file, line and kind in data/b853_checks.txt.' % (
+  @@ -1339,1 +1339,1 @@
+  -    out('#### THE CONTROLS, run before the part %s (tools/b852_records.py, %s)' % (part, utc()))
+  +    out('#### THE CONTROLS, run before the part %s (tools/b853_records.py, %s)' % (part, utc()))
+  @@ -1370,1 +1370,1 @@
+  -            allj = dict(act=ACT, composed_from=['data/b852_records_kernels.json', 'data/b852_records_papers.json', 'data/b852_records_monograph.json'],
+  +            allj = dict(act=ACT, composed_from=['data/b853_records_kernels.json', 'data/b853_records_papers.json', 'data/b853_records_monograph.json'],
+
+### ### **CARRIED tools/b853_records.py ; LINES 1415 ; CHANGED BY THE SUBSTITUTION 81 ; REPAIR SPANS AT b852 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**
