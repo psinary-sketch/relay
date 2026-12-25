@@ -1,2 +1,3 @@
 2026-12-25T14:53:21Z | PIPE | PowerShell | "$roots = @(\"$env:USERPROFILE\\Downloads\",\"$env:USERPROFILE\\Desktop\",\"$env:USERPROFILE\\Documents\",\"<the-papers-repository-folder>\")\n$found = @()\nforeach ($r in $roots) { if (Test-Path $r) { $found += Get-ChildItem -LiteralPath $r -File -Recurse -Depth 2 -ErrorAction SilentlyContinue | Wh | a PowerShell command carrying a pipe outside quotes
 2026-12-25T15:17:27Z | PIPE | Bash | "python -X utf8 -I <host path> write 2>&1 | tail -2; cat <host path>" | a Bash command carrying a pipe outside quotes
+2026-12-25T15:26:37Z | PIPE | Bash | "sed -n 74p data/b852_gate_read_APTS.txt | cut -c1-600" | a Bash command carrying a pipe outside quotes
