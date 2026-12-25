@@ -136,8 +136,11 @@ def main(argv):
                 once = (etx.count(k['new']) == 1) if k['new'] else True
                 found_once += 1 if once else 0
                 el = (etx[:etx.find(k['new'])].count('\n') + 1) if (k['new'] and k['new'] in etx) else None
+                # ### b852 mend after its dry of 02:44Z: a run inside an entry names the entry it stands in, read at the edition's line after the key ((5)(e))
+                EL_ = etx.split('\n')
+                host = entry(EL_[el - 1].strip()) if el else None
                 out.append('  IN A GLOSSARY: %s %s at the source`s :%d, the edition`s :%s ; its new text found once in the edition %s ; the entries it writes, by name after the key: %s' % (
-                    os.path.basename(e['new']), k['id'], ln, el if el else '-', once, '; '.join(nm) or 'none (a run inside an entry)'))
+                    os.path.basename(e['new']), k['id'], ln, el if el else '-', once, '; '.join(nm) or ('a run inside the entry %s' % (host[0] if host else 'NOT READ AT THE EDITION`S LINE'))))
     ah = [k for k in keys if re.search(r'-A\d+$', k['id'])]   # ### b852: group A, 147, and the 17 version keys
     case(placed == len(ah) == 147 and len(unplaced) == 17 and all(re.search(r'-V\d+$', x) for x in unplaced),
          'each key of group A placed by its item (%d of %d) ; unplaced %d, each a version key' % (placed, len(ah), len(unplaced)))
