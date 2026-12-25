@@ -150,7 +150,12 @@ def main():
         print('\n'.join(LINES))
         return 1
     RR = json.load(io.open(os.path.join(RELAY, 'data', 'b852_repin_rows.json'), encoding='utf-8'))
-    rows = RR['rows']
+    # ### b852, (R462)(2) and (16)(d): a row the re-pin reader reads GONE (row B3 of A Place to Stand, which leaves by a key) stands in no
+    # ### Correspondence of the twenty as they stand, and is set aside by its disposition and counted, not read beside the prints.
+    gone = [r for r in RR['rows'] if r.get('disposition') == 'GONE']
+    rows = [r for r in RR['rows'] if r.get('disposition') != 'GONE']
+    out('### THE ROWS THE RE-PIN READER READS GONE, SET ASIDE AS STANDING IN NO CORRESPONDENCE: %d (%s)'
+        % (len(gone), ', '.join('%s %s of %s' % (r['label'], r['full'], os.path.basename(r['paper'])) for r in gone) or 'none'))
     T = map_tags()
     EF, efc = ef_print()
     P, yields = banked_prints()
