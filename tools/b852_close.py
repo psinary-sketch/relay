@@ -424,8 +424,8 @@ def closing(mode):
     not_begun = [k for k in ORDER if not gb.get(k) and k not in NOGATE]   # ### b852: a paper of (5)(b) is carried by (5)(b), not by (3)(c)
     nogate = [k for k in ORDER if k in NOGATE and not gb.get(k)]
     repin_foot = foot0('b852_repin.txt')
-    repin_same = bool(re.search(r'DISPOSITIONS (\d+): SAME \1,', repin_foot))
     m_rp = re.search(r'DISPOSITIONS (\d+): SAME (\d+), MOVED (\d+), STATEMENT DIFFERS (\d+), GONE (\d+), UNREAD (\d+)', repin_foot)   # ### b852 step zero, (N3)
+    repin_same = ('%s OF %s, GONE %s (ROW B3, WANTED)' % (m_rp.group(2), m_rp.group(1), m_rp.group(5))) if m_rp else 'NOT READ'   # ### b852 close: b851`s all-SAME predicate printed False where (N3) wants the one GONE row (defects (s))
     gone_b3 = bool([l for l in lines_of('b852_repin.txt') if 'GONE' in l and re.search(r'\bB3\b', l) and not l.lstrip().startswith(('AS WANTED', 'NOT AS WANTED'))]) if os.path.isfile(os.path.join(D, 'b852_repin.txt')) else False   # ### b852 step zero: set against the bank when written
     repin_n3 = bool(m_rp) and m_rp.group(5) == '1' and int(m_rp.group(2)) + 1 == int(m_rp.group(1)) and m_rp.group(3) == '0' and m_rp.group(4) == '0' and m_rp.group(6) == '0' and gone_b3
     builder_foot = foot0('b852_builder_check.txt')
