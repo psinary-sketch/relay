@@ -316,7 +316,7 @@ def run(mode):
         kc = kinds(pb.get('rows', []))
         # ### b852: the group in (R462)(4)(c)'s words, named where the paper holds a key of it
         gparts = [w for g, w in (
-            ('A', 'group A, the keys from the author`s read of the twenty, each one changed run of lines of its paper, cut from the difference of the edition inside and the composition the author read as wording'),) if kc[g]]
+            ('A', "group A, the keys from the author's read of the twenty, each one changed run of lines of its paper, cut from the difference of the edition inside and the composition the author read as wording"),) if kc[g]]   # ### b852 mend before its write: the dry of 02:21:22Z refused "author`s" (a backtick possessive, odd backticks in each keys line), nothing written
         gk = '; '.join(gparts) or 'the version keys alone'
         ek = ('**Keys applied:** %d of %d (group A %d ; version %d); '
               'the edition at part 2\'s sha256, opening %s. **By `(R462)`(4)(c):** %s; '
