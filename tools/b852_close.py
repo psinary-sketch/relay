@@ -133,7 +133,11 @@ CHAIN_READS = ('the boundaries of the act, each with the call that followed it, 
                '(the replayed request rows set aside, scratch cmds852.py): :840 (01:15:00Z) neither the chain read nor the restatement made, the first call a write '
                '(:935, scratch maskctl852.py), the next chain read :1785 after the next boundary, defect (d) ; :1709 (01:46:23Z) two calls before the chain read '
                '(:1767 an Edit refused, :1769 a dry run, nothing written), the chain read the third call (:1785) and the restatement after it, defect (e) ; '
-               'the boundaries after it set here at each part`s close by the Edit tool, committed before its run')   # ### b852: set at each part`s close ((2)(gr)); step zero`s two set at its close
+               ':2635 (02:14:27Z) the chain read the first call (:2715), then a Glob and a Write of the restatement`s scratch (:2732, :2738) before its reads (:2740), defect (q) ; '
+               ':3527 (02:51:08Z) the chain read (:3582) and the restatement (:3596) the next two calls ; :4236 (03:08:59Z) the chain read (:4292) and the restatement (:4308) the next two calls ; '
+               ':5417 (03:55:33Z) neither made, the next call an Edit of a gate read (:5509), no chain read to the next boundary, defect (l) ; '
+               ':7083 (05:21:37Z) a Bash refused by the hook the first call (:7191), the chain read the second (:7205), defect (m) ; '
+               ':7781 (05:38:23Z) the chain read (:7866) and the restatement (:7881) the next two calls ; boundaries 8, held 3, not held 5')   # ### b852: set at each part`s close ((2)(gr)); step zero`s two set at its close
 CARRIED3C = ()   # ### b852 step zero, (R462)(3)(c): a gate read has no default; each of the sixteen is made, none carried
 NOGATE = ()   # ### b852, (R462)(5)(a), (b): a paper whose row the builder's check refuses or the re-pin reader reads otherwise goes to no gate; set where one does
 
