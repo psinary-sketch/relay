@@ -571,10 +571,13 @@ def part_dry():
         hits_plant = scan_bytes('PAGE.txt', (pt_ + 'write to planted@example.org\n').encode('utf-8'), PI, PACCT)
         z = io.BytesIO()
         with zipfile.ZipFile(z, 'w') as zz:
-            zz.writestr('K2-v0.1.0/AGENTS.md', 'see github.com/oldplanted/K2\n')
+            zz.writestr('K2-v0.1.0/AGENTS.md', 'see github.com/oldplanted/K2\nand github.com/%s/K2\n' % PACCT)
         hz = scan_bytes('K2-v0.1.0.zip', z.getvalue(), PI, PACCT)
         nl = pt_.count(NL)
-        ok6 = (not hits_clean and hits_plant == [('PAGE.txt', nl + 1, 'address')] and ('K2-v0.1.0.zip:K2-v0.1.0/AGENTS.md', 1, 'account') in hz)
+        # ### b855 step zero mend: the first dry (08:54:00Z) wanted the kind `account` at a line that plants the previous name, which the scan
+        # ### reads, rightly, as previous_name; the member now plants each, the previous name at :1 and the account at :2, each wanted by its kind
+        ok6 = (not hits_clean and hits_plant == [('PAGE.txt', nl + 1, 'address')] and ('K2-v0.1.0.zip:K2-v0.1.0/AGENTS.md', 1, 'previous_name') in hz
+               and ('K2-v0.1.0.zip:K2-v0.1.0/AGENTS.md', 2, 'account') in hz)
         rows.append((ok6, '(17)(d) a planted page text read clean, the same with a planted address read at its line, a planted archive read '
                           'member by member at its line; no string printed'))
         # (g) the page texts of the delivery read in their two parts
