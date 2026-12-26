@@ -65,6 +65,13 @@ PAGE_TEXTS = os.path.join(D, 'b855_page_texts.txt')
 PAGE_TEXTS_SHA = '41af2026'
 THREE = ('SIDE-kernel', 'SIDE-cosmo', 'SIDE-trivium')   # ### (17)(a)
 WHAT = {'SIDE-kernel': 'host_folder', 'SIDE-cosmo': 'previous_name', 'SIDE-trivium': 'previous_name'}   # ### (17)(a): what the bank named in each
+# ### b855 component 5, THE AUTHOR'S ANSWER to the one question of (17)(a) (2026-12-26T17:10:51Z, data/b855_author_answers.txt :8, amendment
+# ### row 2): "Option 1, and a fourth commit and tag in SIDE-grh-transfer for its one README line, on the same terms." Option 1: SIDE-kernel
+# ### loses its host folder line and has the previous name replaced on its lines; SIDE-cosmo and SIDE-trivium have the previous name replaced.
+FOUR = ('SIDE-kernel', 'SIDE-cosmo', 'SIDE-trivium', 'SIDE-grh-transfer')
+ANSWER = {'SIDE-kernel': ('host_folder', 'previous_name'), 'SIDE-cosmo': ('previous_name',), 'SIDE-trivium': ('previous_name',),
+          'SIDE-grh-transfer': ('previous_name',)}
+CITED = {'SIDE-kernel': 'v1.12', 'SIDE-cosmo': 'v0.3.1', 'SIDE-trivium': 'v0.1.2', 'SIDE-grh-transfer': 'v0.5.1'}   # ### the tags the papers cite (data/b855_records.txt (4)(a))
 TRIAL = 'The Third Identity Element of Arithmetic'
 ENV = dict(os.environ, GIT_TERMINAL_PROMPT='0', GCM_INTERACTIVE='never')
 OUT = []
@@ -153,6 +160,7 @@ def tree_hits(repo, tag, I, acct):
 def part_trees(repo, kernel, tag, I, acct, remote=True):
     """(17)(a), read alone: the plan for one kernel. Returns a dict and prints lines with no string quoted."""
     want = WHAT.get(kernel, 'host_folder')
+    wants = (want,) if isinstance(want, str) else tuple(want)   # ### b855 component 5: one kind, or the kinds the author's answer names
     H = tree_hits(repo, tag, I, acct)
     _r, tagc = git(repo, 'rev-parse', tag + '^{commit}')
     _r, mainc = git(repo, 'rev-parse', 'refs/heads/main')
@@ -165,12 +173,13 @@ def part_trees(repo, kernel, tag, I, acct, remote=True):
     if remote:
         _r, rem = git(repo, 'ls-remote', '--tags', 'origin', 'refs/tags/' + new)
         at_remote = bool(rem.strip())
-    change = {f: h[want] for f, h in H.items() if h.get(want)}
-    other = {f: {k: v for k, v in h.items() if k != want} for f, h in H.items() if any(k != want for k in h)}
+    change = {f: sorted(set(x for w in wants for x in h.get(w, []))) for f, h in H.items() if any(h.get(w) for w in wants)}
+    host = {f: list(h.get('host_folder', [])) for f, h in H.items() if 'host_folder' in wants and h.get('host_folder')}
+    other = {f: {k: v for k, v in h.items() if k not in wants} for f, h in H.items() if any(k not in wants for k in h)}
     kinds = {f: kind_of(f) for f in change}
     stop = sorted(f for f, k in kinds.items() if k in STOPS)
-    out('  %s at %s (%s) : the bank named %s ; lines of that kind %d in %d file(s): %s' % (
-        kernel, tag, tagc[:8], want.replace('_', ' ').upper(), sum(len(v) for v in change.values()), len(change),
+    out('  %s at %s (%s) : the change takes %s ; lines of that kind %d in %d file(s): %s' % (
+        kernel, tag, tagc[:8], ' AND '.join(w.replace('_', ' ').upper() for w in wants), sum(len(v) for v in change.values()), len(change),
         '; '.join('%s :%s [%s]' % (f, ','.join(str(x) for x in v), kinds[f]) for f, v in sorted(change.items())) or 'NONE'))
     out('    beside them, of the other kind (not this kernel`s change by (17)(a)): %s' % (
         '; '.join('%s %s :%s' % (f, k.replace('_', ' '), ','.join(str(x) for x in v)) for f, h in sorted(other.items()) for k, v in sorted(h.items())) or 'NONE'))
@@ -179,7 +188,7 @@ def part_trees(repo, kernel, tag, I, acct, remote=True):
         new, 'STANDS' if loc.strip() else 'ABSENT', 'NOT READ' if at_remote is None else ('STANDS' if at_remote else 'ABSENT'),
         ', '.join('%s [%s]' % (f, kinds[f]) for f in stop) or 'NONE'))
     return dict(kernel=kernel, tag=tag, tag_commit=tagc, main=mainc, main_past=past, new_tag=new, new_local=bool(loc.strip()),
-                new_remote=at_remote, want=want, change={f: v for f, v in change.items()}, kinds=kinds, stop=stop,
+                new_remote=at_remote, want=want, host=host, change={f: v for f, v in change.items()}, kinds=kinds, stop=stop,
                 other={f: {k: v for k, v in h.items()} for f, h in other.items()})
 
 
@@ -193,8 +202,9 @@ def apply_change(repo, plan, I, acct, undo_on_stop=True):
         crlf = b'\r\n' in b
         t = b.decode('utf-8')
         L = t.split('\r\n' if crlf else '\n')
+        gone = plan.get('host', {}).get(f, lines if want == 'host_folder' else [])   # ### b855 component 5: a host folder line removed, a previous name replaced
         for k in sorted(lines, reverse=True):
-            if want == 'host_folder':
+            if k in gone:
                 del L[k - 1]
             else:
                 L[k - 1] = rx.sub(acct, L[k - 1])
@@ -556,6 +566,20 @@ def part_dry():
         ok3 = (d3 == [('AGENTS.md', 1, 1)] and not s3 and t3 == '# helper\nsee github.com/acctplanted/K3 and acctplanted\nclean\n')
         rows.append((ok3, '(17)(a) a planted helper file with the previous name twice on one line: the line replaced, the account`s name in '
                           'its place, one line in and one out'))
+        # (c2) b855 component 5, the author's answer: a kernel whose change takes both kinds -- its host folder line removed and its previous
+        # name replaced, in helper files alone, the Lean file untouched
+        k4 = planted_kernel(os.path.join(WORK, 'planted_k4'), 'K4', {
+            '.gitignore': '.lake/\n/c/Users/Someone/x\nbuild/\n', 'LICENSE': 'MIT License\n\nCopyright (c) 2025 oldplanted\n',
+            'README.md': '# K4\n\nsee github.com/oldplanted/K4\n', 'K4/Basic.lean': 'theorem t : True := trivial\n'})
+        WHAT['K4'] = ('host_folder', 'previous_name')
+        p4 = part_trees(k4, 'K4', 'v0.1.0', PI, PACCT, remote=False)
+        d4, s4 = apply_change(k4, p4, PI, PACCT)
+        t4 = [io.open(os.path.join(k4, f), encoding='utf-8').read() for f in ('.gitignore', 'LICENSE', 'README.md')]
+        ok3b = (p4['change'] == {'.gitignore': [2], 'LICENSE': [3], 'README.md': [3]} and p4['host'] == {'.gitignore': [2]} and not s4
+                and sorted(d4) == [('.gitignore', 0, 1), ('LICENSE', 1, 1), ('README.md', 1, 1)]
+                and t4 == ['.lake/\nbuild/\n', 'MIT License\n\nCopyright (c) 2025 acctplanted\n', '# K4\n\nsee github.com/acctplanted/K4\n'])
+        rows.append((ok3b, '(17)(a) by the author`s answer, a planted kernel whose change takes both kinds: the ignore line removed, the previous '
+                           'name replaced in the licence and the README, the Lean file untouched, no other byte'))
         # (d) the tag raised by one, in its forms
         ok4 = bump('v1.12') == 'v1.13' and bump('v0.3.1') == 'v0.3.2' and bump('v0.1.2') == 'v0.1.3' and bump('v0.63') == 'v0.64'
         rows.append((ok4, '(17)(a) the cited tag`s last part raised by one: v1.12 to v1.13, v0.3.1 to v0.3.2, v0.1.2 to v0.1.3'))
@@ -601,10 +625,10 @@ def part_dry():
         rows.append((ok7, '(17)(d) the page texts at their digest: the landing page, %d short descriptions and %d kernel paragraphs, a paper`s '
                           'found by its title' % (len(desc), len(kern))))
     finally:
-        for k in ('K1', 'K2', 'K3'):
+        for k in ('K1', 'K2', 'K3', 'K4'):
             WHAT.pop(k, None)
         assert list(WHAT.items()) == prev_sys
-        for p in ('planted_k1', 'planted_k2', 'planted_k3'):
+        for p in ('planted_k1', 'planted_k2', 'planted_k3', 'planted_k4'):
             rm_tree(os.path.join(WORK, p))
     return rows
 
@@ -643,7 +667,59 @@ def main(argv):
         out('### ### **THE TRIAL OF (17)(c): %s ; PAGES %d ; READINGS NOT CLEAN %d ; THE COPY IN THE WORK FOLDER ALONE.**' % (
             'READS CLEAN BY THE TOOL`S READING' if c else 'DOES NOT READ CLEAN', n, len(bad)))
         return 0 if c else 1
+    if part in ('trees', 'apply'):
+        # ### b855 component 5, on the author's answer (ANSWER): the plan read at the cited tag; `apply ... write` makes the change in the
+        # ### kernel's working tree, on the act's push-b855-* branch checked out at the cited tag's commit with the tree clean, and nothing else
+        if len(argv) < 2 or argv[1] not in FOUR:
+            sys.exit('### NAME ONE OF THE FOUR: %s' % ', '.join(FOUR))
+        k = argv[1]
+        I = REC.PL.idents()
+        acct = REC.Z.RU.account()
+        if not I or not acct:
+            sys.exit('### THE IDENTIFIERS NOT READ: NOTHING DONE')
+        WHAT[k] = ANSWER[k]
+        repo = 'D:/' + k
+        plan = part_trees(repo, k, CITED[k], I, acct, remote=(part == 'trees'))
+        if part == 'trees' or not write_it:
+            return 0
+        _r, hb = git(repo, 'symbolic-ref', '--short', '-q', 'HEAD')
+        _r, hc = git(repo, 'rev-parse', 'HEAD')
+        _r, st = git(repo, 'status', '--porcelain', '--untracked-files=no')
+        if not hb.strip().startswith('push-%s-' % ACT) or hc.strip() != plan['tag_commit'] or st.strip() or plan['stop'] or plan['new_local']:
+            sys.exit('### NOT APPLIED: HEAD %s at %s (the tag %s), tracked changes %d, a stopping file %s, the new tag locally %s -- the change is made '
+                     'on the act`s push-%s-* branch at the cited tag`s commit with the tree clean' % (
+                         hb.strip() or 'detached', hc.strip()[:8], plan['tag_commit'][:8], len([x for x in st.split(NL) if x.strip()]),
+                         plan['stop'] or 'none', plan['new_local'], ACT))
+        rows, stop = apply_change(repo, plan, I, acct)
+        for f, a, r_ in rows:
+            out('    the diff against %s: %s +%d -%d [%s]' % (CITED[k], f, a, r_, kind_of(f)))
+        after = tree_hits_worktree(repo, I, acct)
+        out('    the scan of the working tree after the change: %s' % ('; '.join('%s %s :%s' % (f, kk.replace('_', ' '), ','.join(str(x) for x in v))
+                                                                          for f, h in sorted(after.items()) for kk, v in sorted(h.items())) or 'NO LINE OF EITHER KIND'))
+        ok = not stop and sorted(f for f, _a, _r in rows) == sorted(plan['change']) and not after
+        out('### ### **(17)(a) %s: %s ; FILES %d ; LINES IN %d, OUT %d ; A STOPPING FILE %s ; THE TREE AFTER %s.**' % (
+            k, 'APPLIED' if ok else 'NOT AS WANTED', len(rows), sum(a for _f, a, _r in rows), sum(r_ for _f, _a, r_ in rows),
+            ', '.join(stop) or 'NONE', 'CLEAN OF BOTH KINDS' if not after else 'WITH A LINE OF A KIND'))
+        return 0 if ok else 1
     sys.exit('### the part `%s` is run at component 5A, after the banks of (16) and the answer of (17)(a): its code stands here, its run waits' % part)
+
+
+def tree_hits_worktree(repo, I, acct):
+    """{file: {kind: [lines]}} over the tracked files of the working tree, the kinds host_folder and previous_name"""
+    _r, ls = git(repo, 'ls-files')
+    H = {}
+    for f in [x for x in ls.split(NL) if x]:
+        p = os.path.join(repo, f)
+        if not os.path.isfile(p):
+            continue
+        b = open(p, 'rb').read()
+        if b'\0' in b[:8000]:
+            continue
+        K = REC.scan_text(b.decode('utf-8', 'replace'), I, acct)
+        h = {kk: K[kk] for kk in ('host_folder', 'previous_name') if K.get(kk)}
+        if h:
+            H[f] = h
+    return H
 
 
 if __name__ == '__main__':
