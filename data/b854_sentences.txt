@@ -1,0 +1,503 @@
+b854 -- (R464)(5)(d): EACH SENTENCE AND CELL A KEY OF GROUP C WROTE SET BESIDE WHAT CARRIES IT, EVERY KEY OF THE GROUP (24), by b847`s scratch under this act`s name, the five parts of (R457)(5)(d) standing as written there, with (R464)(5)(d)(iii) at the six keys it names; no key of this act removes; run after the gates and the entries of (6), by the order of (R464)(3)(e)
+
+### the editions read at the papers` HEAD 24214af2, each key placed by part 2`s keys replayed over its source and the composition checked equal
+### to part 2`s digest and to the edition; each row`s Claim, Grade and Status cells from the edition`s own Correspondence; part (i) the
+### seat`s read by hand with its reason, the statements of the kernel printed beside it, NOT APPLICABLE where the needle of (i) finds
+### nothing compiled, counted apart; part (ii) at every unit, NOT APPLICABLE where it names none of the names; part (iii) the labels at each
+### body sentence and glossary entry, and at every key the needle of "places, confines or decides the zeros by itself", each hit read by
+### hand; part (iv) the seven by name and letter, and "instruction" with "class", each hit not read by its needle read by hand; part (v)
+### the form of a label, each hit of its needle and each label the key wrote or moved read by hand beside its row. A DIFFERS
+### stops no paper: it is an item of that paper`s gate by (6)(b). No zero`s value in any line here; a decimal figure other than a version
+### or a real part to four places masked <figure>.
+
+## THE PLANTED CONTROLS, RUN FIRST
+  AS WANTED | (ii) body: ζ_K named beside a label in brackets without "classical" reads DIFFERS
+  AS WANTED | (ii) body: the same with "classically" reads SAME
+  AS WANTED | (ii) body: the same citing its source (Hecke 1917) reads SAME
+  AS WANTED | (ii) body: L(Δ, s) beside a Lean name without "classical" or a source reads DIFFERS
+  AS WANTED | (ii) body: L(s, ψ) with nothing compiled beside it reads NOT APPLICABLE
+  AS WANTED | (ii) cell: a Grade cell naming the Dedekind zeta function without "classical" reads DIFFERS
+  AS WANTED | (ii) cell: the same cell with "is classical and" reads SAME
+  AS WANTED | (ii) cell: a Status cell naming no name reads NOT APPLICABLE
+  AS WANTED | (iii) alone: "The functional equation by itself confines the zeros to the strip." is a hit
+  AS WANTED | (iii) alone: "The Euler product places the zeros in the strip." (no "by itself") is no hit
+  AS WANTED | (iii) alone v3: "the arithmetic sides differ in the prime term alone" is a hit of v3 and of no v2
+  AS WANTED | (iii) labels: a label as the subject of a clause reads DIFFERS
+  AS WANTED | (iii) labels: a Lean name outside brackets reads DIFFERS
+  AS WANTED | (iii) labels: the meaning in words with its labels in brackets reads SAME
+  AS WANTED | (iv) letters: "the theta function's law (C₄)" reads SAME
+  AS WANTED | (iv) letters: "the Euler product (C₄)" reads CHECK, the name of C2
+  AS WANTED | (iv) letters: "the modular law (C₄)" reads CHECK, the letter not after its name
+  AS WANTED | (iv) letters: in The Exclusion Argument "the Hadamard product (C7)" reads SAME and a row label C14 reads none
+  AS WANTED | (iv) letters: "C₂ (Euler product) + C₃ (functional equation)" reads SAME twice, the letter and then its name
+  AS WANTED | (iv) letters: "C₂ (functional equation)" reads CHECK
+  AS WANTED | (iv) letters: "(C₁ to C₇)" reads SAME twice, a range
+  AS WANTED | (iv) class: "each class is a set of instructions" reads SAME in the sentence
+  AS WANTED | (iv) class: "the class of the instruction" with nothing above reads CHECK
+  AS WANTED | (iv) class: a sentence with "instruction" and no "class" reads none
+  AS WANTED | the unit reader takes the key`s sentence alone, not its neighbour
+  AS WANTED | the unit reader takes a table row whole and names the cell the span touches
+  AS WANTED | the mask: a figure of five places masked, a real part to four places and a version kept
+  AS WANTED | the replay: each of the thirteen compositions at part 2`s digest and equal to the edition at HEAD (13 of 13)
+  AS WANTED | the Correspondence read in each of the thirteen editions (rows: 73, 44, 43, 20, 31, 20, 15, 9, 18, 10, 14, 12, 39)
+  AS WANTED | (v) place: a label straight after a numeral, "is 2 (C5)", reads CHECK
+  AS WANTED | (v) place: a label after a formula`s Greek letter, "Λ_ψ (C41)", reads CHECK
+  AS WANTED | (v) place: a label after a word, "the criterion (C41) holds", reads SAME
+  AS WANTED | (v) row: a label the key wrote that is no row of the paper, (Q99), reads CHECK
+  AS WANTED | (v) place: a label after the token λ_n, "λ_n (C41)", reads CHECK ((R456)(5)(d)(v), b845 defect (i))
+  AS WANTED | (v) place: a label after a word holding a subscript, "ζ_K (C41)", reads CHECK
+  AS WANTED | (v) none: a sentence with no label in brackets reads none
+
+## THE KERNEL, READ ONCE AT THE TAGS THE PAPERS CITE: each statement from its declaration line to the line that opens its proof (a definition whole, to its blank line)
+  zq_coeff_not_multiplicative at SIDE-explicit-formula v0.63, SIDEExplicitFormula/OnePageStatement.lean (row WEIL_POSITIVITY C18) :124 ; declared on that line True ; figures masked 0
+      theorem zq_coeff_not_multiplicative :
+          ¬ ArithmeticFunction.IsMultiplicative
+            (⟨fun n => (Schema.rQ n : ℝ) / 2, by simp [Schema.rQ_zero]⟩ : ArithmeticFunction ℝ) :=
+  zeta_isMultiplicative_control at SIDE-explicit-formula v0.63, SIDEExplicitFormula/OnePageStatement.lean (row WEIL_POSITIVITY C19) :130 ; declared on that line True ; figures masked 0
+      theorem zeta_isMultiplicative_control : ArithmeticFunction.IsMultiplicative ArithmeticFunction.zeta :=
+  cQ_least_negative at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Window/CQLeast.lean (row WEIL_POSITIVITY C20) :30 ; declared on that line True ; figures masked 0
+      theorem cQ_least_negative : Schema.ZQ.cQ 48 < 0 ∧ ∀ n : ℕ, n < 48 → 0 ≤ Schema.ZQ.cQ n := by
+  vonMangoldt_nonneg_control at SIDE-explicit-formula v0.63, SIDEExplicitFormula/OnePageStatement.lean (row WEIL_POSITIVITY C21) :138 ; declared on that line True ; figures masked 0
+      theorem vonMangoldt_nonneg_control (n : ℕ) : 0 ≤ ArithmeticFunction.vonMangoldt n :=
+  cQ_not_nonneg at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Schema/ZQ/Mechanism/CoeffSign.lean (row THE_RESIDUE C2) :291 ; declared on that line True ; figures masked 0
+      theorem cQ_not_nonneg : ¬ (∀ n : ℕ, 0 ≤ cQ n) := by
+  vonMangoldt_nonneg_control at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Schema/ZQ/Mechanism/CoeffSign.lean (row THE_RESIDUE C2) :301 ; declared on that line True ; figures masked 0
+      theorem vonMangoldt_nonneg_control (n : ℕ) : 0 ≤ ArithmeticFunction.vonMangoldt n :=
+  zq_weil_positivity_fails at SIDE-explicit-formula v0.63, SIDEExplicitFormula/OnePageStatement.lean (row WEIL_POSITIVITY C12) :115 ; declared on that line True ; figures masked 0
+      theorem zq_weil_positivity_fails :
+          ¬ ∀ k : ℝ → ℂ, B321.classK k → 0 ≤ B321.poleTerm k - Schema.primeTermQ (fun n => Schema.ZQ.cQ n) k + Schema.archTermQ k :=
+  controlFailureExists at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Window/ArithNeg.lean (row WEIL_POSITIVITY C13) :31 ; declared on that line True ; figures masked 0
+      theorem controlFailureExists : B321.ControlFailureExists :=
+  exceptional_mass_le_third at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Simplicity.lean (row A_Place_to_Stand P3) :54 ; declared on that line True ; figures masked 0
+      theorem exceptional_mass_le_third (hP : SimpleProportion) :
+          ∀ ε > 0, ∃ T₀ : ℝ, ∀ T ≥ T₀,
+            (Zeta23.Ncount T (2 * T) : ℝ) - (Zeta23.N0simple T (2 * T) : ℝ) ≤ (1 / 3 + ε) * (Zeta23.Ncount T (2 * T) : ℝ) := by
+  SimpleProportion at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Simplicity.lean (row A_Place_to_Stand P3) :40 ; declared on that line True ; figures masked 0
+      structure SimpleProportion : Prop where
+        /-- **THE CITATION (act b628, ruling (R238)(4)).** This field is the statement of `Zeta23.thmB₀_mult`
+        (`Zeta23/FinalMult.lean` :350) in the repository github.com/anthropics/formal-math at the pin v1.0 =
+        3635e74826a4c1fcece7d1cd2b6fa75e43a00510, toolchain leanprover/lean4:v4.33.0-rc2 with Mathlib 51e6992e. Its axiom
+        profile, `[propext, Classical.choice, Quot.sound]`, is read from that repository's `AUDIT.md` :80 at the pin -- the
+        upstream's recorded run, not a build made here -- and banked with `ThmB_statement`'s print from a build of
+        `Zeta23.Statement` in a clone at the pin (relay `data/b628_zeta23_axioms.txt`, sha256
+        0ce2338fef17abcf5acf4ff5bc218a5590a873b7ceaa47304c79571a0f43bb85). The theorem is
+        discharged at its source kernel, not in this one: here the field stays a named premise, and
+        `exceptional_mass_le_third` stays INTERFACES on it. -/
+        two_thirds : ∀ ε > 0, ∃ T₀ : ℝ, ∀ T ≥ T₀, (2 / 3 - ε) * (Zeta23.Ncount T (2 * T) : ℝ) ≤ Zeta23.N0simple T (2 * T)
+  product_formula_prime_pow at SIDE-kernel v1.12, Kernel/ProductFormula_Clean.lean (row Spectral_Inertness P1) :86 ; declared on that line True ; figures masked 0
+      theorem product_formula_prime_pow (p : Nat) [hp : Fact p.Prime] (k : Nat) :
+          |(p : Rat) ^ k| * padicNorm p ((p : Rat) ^ k) = 1 := by
+  voice1_balance at SIDE-kernel v1.12, Bridge/TheBridgeComplete.lean (row BALANCE B1) :32 ; declared on that line True ; figures masked 0
+      theorem voice1_balance (sigma : Real) :
+          -sigma = -(1 - sigma) ↔ sigma = 1 / 2 := by
+  c2_exclusion at SIDE-kernel v1.12, Bridge/TheBridgeComplete.lean (row BALANCE B1) :171 ; declared on that line True ; figures masked 0
+      theorem c2_exclusion : ¬ produces_offline .C2_euler := by
+
+## (iv): THE PAPERS` OWN TABLES OF THE SEVEN, read from each edition (a cell that is a letter, the name in the next cell), set beside (4)(c)`s names
+  (4)(c)`s names: C1 the real coefficients ; C2 the Euler product ; C3 the functional equation ; C4 the theta function's law ; C5 the spectral reading ; C6 the Cauchy–Riemann equations ; C7 the Hadamard product
+
+## (4)(c): THE CORRESPONDENCE ROWS OF EACH SOURCE AND EDITION SET BESIDE EACH OTHER, BY LABEL: the Claim, the Declaration and the grade`s own word; the cells the keys changed counted by column
+  A_Place_to_Stand_v7_38.md | rows 73 -> 73 | Claim, Declaration, grade`s word: CHANGED at T8 :1896, T8 :1897, T8 :1898, T8 :1899, T8 :1900, T8 :1901, T8 :1902, T8 :1903, I5 :1918, L1 :1925 | cells changed by column: Claim 10, Declaration 10, File and line 10, Grade 8, Status 9
+  PATHS_TO_THE_CRITICAL_LINE_v1_34.md | rows 44 -> 44 | Claim, Declaration, grade`s word: CHANGED at §1 :229, §1 :230, §1, §2 :233, §1 :238, §1, §3 :240, §1 :242, §1 :243, §3 :261 | cells changed by column: Claim 8, Declaration 8, File and line 8, Kernel and tag 1, Status 8
+  WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_22.md | rows 43 -> 43 | Claim, Declaration, grade`s word: EQUAL | cells changed by column: none
+  Which_Structure_Confines_v3_1_26.md | rows 20 -> 20 | Claim, Declaration, grade`s word: EQUAL | cells changed by column: none
+  THE_RESIDUE_OF_RH_v2_28.md | rows 31 -> 31 | Claim, Declaration, grade`s word: EQUAL | cells changed by column: none
+  BALANCE_AND_POSITIVITY_v1_0_21.md | rows 20 -> 20 | Claim, Declaration, grade`s word: EQUAL | cells changed by column: none
+  THE_INSTRUCTIONS_IN_THE_SPECIFICATION_OF_XI_v5_20.md | rows 15 -> 15 | Claim, Declaration, grade`s word: EQUAL | cells changed by column: none
+  Exhaustive_Enumeration_v3_15.md | rows 9 -> 9 | Claim, Declaration, grade`s word: EQUAL | cells changed by column: none
+  THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_18.md | rows 18 -> 18 | Claim, Declaration, grade`s word: EQUAL | cells changed by column: none
+  Spectral_Inertness_v3_15.md | rows 10 -> 10 | Claim, Declaration, grade`s word: EQUAL | cells changed by column: none
+  Silence_of_Foundations_v3_18.md | rows 14 -> 14 | Claim, Declaration, grade`s word: EQUAL | cells changed by column: none
+  Third_Identity_Element_v4_18.md | rows 12 -> 12 | Claim, Declaration, grade`s word: EQUAL | cells changed by column: none
+  THE_UNCONDITIONAL_SURROUND_v1_23.md | rows 39 -> 39 | Claim, Declaration, grade`s word: EQUAL | cells changed by column: none
+
+## (4)(c), READ A SECOND WAY: THE ROWS THAT NAME A DECLARATION, SOURCE AND EDITION COMPARED AS MULTISETS OF WHOLE LINES (a label standing in two tables is no false CHANGED here)
+  A_Place_to_Stand_v7_38.md | rows 76 -> 76 | rows only in the source 0, only in the edition 0
+  PATHS_TO_THE_CRITICAL_LINE_v1_34.md | rows 41 -> 41 | rows only in the source 0, only in the edition 0
+  WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_22.md | rows 43 -> 43 | rows only in the source 0, only in the edition 0
+  Which_Structure_Confines_v3_1_26.md | rows 20 -> 20 | rows only in the source 0, only in the edition 0
+  THE_RESIDUE_OF_RH_v2_28.md | rows 31 -> 31 | rows only in the source 0, only in the edition 0
+  BALANCE_AND_POSITIVITY_v1_0_21.md | rows 20 -> 20 | rows only in the source 0, only in the edition 0
+  THE_INSTRUCTIONS_IN_THE_SPECIFICATION_OF_XI_v5_20.md | rows 16 -> 16 | rows only in the source 0, only in the edition 0
+  Exhaustive_Enumeration_v3_15.md | rows 9 -> 9 | rows only in the source 0, only in the edition 0
+  THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_18.md | rows 18 -> 18 | rows only in the source 0, only in the edition 0
+  Spectral_Inertness_v3_15.md | rows 10 -> 10 | rows only in the source 0, only in the edition 0
+  Silence_of_Foundations_v3_18.md | rows 14 -> 14 | rows only in the source 0, only in the edition 0
+  Third_Identity_Element_v4_18.md | rows 12 -> 12 | rows only in the source 0, only in the edition 0
+  THE_UNCONDITIONAL_SURROUND_v1_23.md | rows 39 -> 39 | rows only in the source 0, only in the edition 0
+  ROWS CHANGED IN ALL, READ THIS WAY: 0 (each row only on one side printed above; the count read from the editions against their sources at the papers` HEAD)
+
+## PS-C1 | A_Place_to_Stand_v7_38.md :209 | the place at :209 of the edition now inside | (R464), [W34]: the third panel's mends and the conjunction said in its positive form
+  WHAT THE KEY WROTE: · vₙ for every n ≥ 0, so multiplicat
+  :209 BODY: v₋ₙ = i · vₙ for every n ≥ 0, so multiplication by i permutes v, iv, −v, −iv in a cycle of order 4.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- (the gate read data/b854_gate_read_APTS.txt) The Third Identity Element`s Definition (:110): v_n = sqrt|n| eps(n), eps(n) = i for n < 0, eps(0) = 0, eps(n) = 1 for n > 0; v_-n = i v_n holds for n > 0 and at n = 0 (both sides 0) and fails for n < 0, so "for every n >= 0" is what holds; the cycle of order 4 under multiplication by i holds as written. [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## PS-C2 | A_Place_to_Stand_v7_38.md :1193 | the place at :1193 of the edition now inside | (R464), [W34]: the third panel's mends and the conjunction said in its positive form
+  WHAT THE KEY WROTE:  no hypothesis (Claude (Anthropic) 2026; Alpöge and Furman 2026; §<figure>; P3).
+  :1193 BODY: At least two thirds are simple and on the line, with no hypothesis (Claude (Anthropic) 2026; Alpöge and Furman 2026; §<figure>; P3).
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  ITS ROW P3 (the edition`s table :1956) -- Claim: At most a third of the zeros, with multiplicity, fall outside the simple zeros on the line
+    Declaration: `SIDEExplicitFormula.Simplicity.exceptional_mass_le_third` (the premise: `Simplicity.SimpleProportion`, :40)
+    Grade: INTERFACES on the premise named, the two-thirds theorem
+    Status: follows from the premise, which is carried from its source and discharged there, not in this kernel; the source's proof was built at this laboratory from its source (relay `data/b838_zeta23_build.txt`). The source's theorem is `thmB₀_mult` (relay `data/b596_lemmas.txt` :140 to :146); its axioms are in the print of the build at v0.63
+  (i) SAME -- (the gate read data/b854_gate_read_APTS.txt) row P3 (exceptional_mass_le_third on its premise SimpleProportion, printed above; INTERFACES on the two-thirds theorem) and the two reference lines of the monograph at :2232 and :2244 name the two sources the bracket cites; §24.4 is the section of the theorem; "with no hypothesis" is the source`s own reading, the premise named in the row. [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## PA-C1 | PATHS_TO_THE_CRITICAL_LINE_v1_34.md :61 | the place at :61 of the edition now inside | (R464), [W34]: the third panel's mends and the conjunction said in its positive form
+  WHAT THE KEY WROTE: the control the inequality fails on the class (`zq_weil_positivity_fails`), at a test function the criterion paper names. The criterion 
+  :61 BODY: At the control the inequality fails on the class (`zq_weil_positivity_fails`), at a test function the criterion paper names.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :61 BODY: The criterion therefore holds as a test for both functions and returns different verdicts.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  ITS ROW §1, §2 (the edition`s table :239) -- Claim: Weil's form is negative at a test function at the control
+    Declaration: `zq_weil_positivity_fails`
+    Grade: DERIVES
+    Status: derived; the criterion detects at the control
+  (i) SAME -- (the gate read data/b854_gate_read_PATHS.txt) zq_weil_positivity_fails (C12 of the criterion paper, printed above) states that the inequality fails on classK at the control, as the sentence says; the test function is the criterion paper`s C13 (controlFailureExists, printed above, the detecting function vanishing outside [-log 1024, log 1024]); the row of Paths, §1 §2 :239, says the same.
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## PA-C2 | PATHS_TO_THE_CRITICAL_LINE_v1_34.md :153 | the place at :153 of the edition now inside | (R464), [W34]: the third panel's mends and the conjunction said in its positive form
+  WHAT THE KEY WROTE: ge argument uses. At ζ the Euler product turns the one into the other: −ζ′/ζ has the coefficients Λ(n) ≥ 0.
+  :153 BODY: Nonnegative coefficients of the series are not the positivity the edge argument uses.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :153 BODY: At ζ the Euler product turns the one into the other: −ζ′/ζ has the coefficients Λ(n) ≥ 0.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- (the gate read data/b854_gate_read_PATHS.txt) said at zeta: vonMangoldt_nonneg_control (the criterion paper`s C21, printed above) gives 0 <= Lambda(n), the coefficients of -zeta`/zeta; The Residue`s C2 (cQ_not_nonneg, printed above) gives the control`s coefficients not all nonnegative; the sentence no longer says it of an Euler product at large. [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## PA-C3 | PATHS_TO_THE_CRITICAL_LINE_v1_34.md :185 | the place at :185 of the edition now inside | (R464), [W34]: the third panel's mends and the conjunction said in its positive form
+  WHAT THE KEY WROTE: gives log |q| = Σ v_p(q) log p, 
+  :185 BODY: For the divisor of a nonzero rational q this fails, since the product formula gives log |q| = Σ v_p(q) log p, a function of the coordinates at the primes.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- (the gate read data/b854_gate_read_PATHS.txt) Spectral Inertness`s P1 (product_formula_prime_pow, printed above: |p^k| |p^k|_p = 1) and its product formula |q| prod_p |q|_p = 1 with |q|_p = p^(-v_p(q)) give log|q| = sum_p v_p(q) log p, the sign the key writes. [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## WP-C1 | WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_22.md :25 | the place at :25 of the edition now inside | (R464), [W34]: the third panel's mends and the conjunction said in its positive form
+  WHAT THE KEY WROTE: cal line (C16). One named test function, vanishing outside [−log 1024, log 1024], makes the arithmetic side negative (C13), and the proof of that uses no zero; from that, and
+  :25 BODY: For Z the kernel compiles the explicit formula on the same test functions (C11), and the criterion detects what Z is: the corresponding inequality does not hold (C12) for Z, Li's nonnegativity does not hold (C17) for Z, and Z has a zero off the critical line (C16).
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+    (v) C11: SAME -- its place after a word; no label of it written or moved by the key
+    (v) C12: SAME -- its place after a word; no label of it written or moved by the key
+    (v) C17: SAME -- its place after a word; no label of it written or moved by the key
+    (v) C16: SAME -- its place after a word; the labels the key wrote or moved, each a row: C16
+  :25 BODY: One named test function, vanishing outside [−log 1024, log 1024], makes the arithmetic side negative (C13), and the proof of that uses no zero; from that, and from the coefficients of Z below 1024 alone, the kernel proves that Z has a zero off the line (C15), and that positivity does not hold for Z at any support bound from log 1024 on (C14).
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+    (v) C13: SAME -- its place after a word; the labels the key wrote or moved, each a row: C13
+    (v) C15: SAME -- its place after a word; no label of it written or moved by the key
+    (v) C14: SAME -- its place after a word; no label of it written or moved by the key
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  ITS ROW C11 (the edition`s table :58) -- Claim: the explicit formula for Z
+    Declaration: `ZQ.EF.zq_explicit_formula_instance`
+    Grade: DERIVES
+    Status: derived
+  ITS ROW C12 (the edition`s table :59) -- Claim: the criterion detects at Z: the inequality does not hold
+    Declaration: `ZQ.zq_weil_positivity_fails`
+    Grade: DERIVES
+    Status: derived; detected at the control
+  ITS ROW C16 (the edition`s table :63) -- Claim: a zero of Z off the line, located
+    Declaration: `ZQ.OffZero.zq_offline_zero`
+    Grade: DERIVES
+    Status: derived
+  ITS ROW C17 (the edition`s table :64) -- Claim: Li's nonnegativity does not hold for Z
+    Declaration: `ZQ.OffZero.zq_li_nonneg_fails`
+    Grade: DERIVES
+    Status: derived; detected at the control; no index is named
+  ITS ROW C13 (the edition`s table :60) -- Claim: the detecting test function at Z, vanishing outside [−log 1024, log 1024]
+    Declaration: `Window.controlFailureExists`
+    Grade: DERIVES
+    Status: derived; detected at the control from its coefficients
+  ITS ROW C14 (the edition`s table :61) -- Claim: at Z positivity does not hold at support log 1024 or more
+    Declaration: `control_not_positiveUpto_of_le`
+    Grade: DERIVES
+    Status: derived
+  ITS ROW C15 (the edition`s table :62) -- Claim: a zero of Z off the line, from its coefficients below 1024
+    Declaration: `Schema.ZQ.zq_offline_from_coefficients`
+    Grade: DERIVES
+    Status: derived; no zero is located in the proof
+  (v) THE LABELS THE KEY WROTE OR MOVED, EACH ROW`S CLAIM READ BESIDE THE SENTENCE BY HAND: C13, C16
+    THE SEAT`S READ: SAME -- C13`s claim "the detecting test function at Z, vanishing outside [-log 1024, log 1024]" beside "One named test function, vanishing outside [-log 1024, log 1024], makes the arithmetic side negative (C13)"; C16`s claim "a zero of Z off the line, located" beside "Z has a zero off the critical line (C16)"
+  (i) SAME -- (the gate read data/b854_gate_read_OPP.txt) C13 (controlFailureExists, printed above), its status "derived; detected at the control from its coefficients": the proof uses the coefficients and no zero, as the sentence now says beside it; C15 (zq_offline_from_coefficients) "no zero is located in the proof" beside the clause after it.
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) SAME
+
+## WS-C1 | Which_Structure_Confines_v3_1_26.md :131 | the place at :131 of the edition now inside | (R464), [W34]: the third panel's mends and the conjunction said in its positive form
+  WHAT THE KEY WROTE: tional equation relates the completed function of Q at s to that of the dual form at n/2 − s; when the dual is a multiple of a form equivalent to Q, as it is for every binary form, it takes the form ξ
+  :131 BODY: For an n-variable Epstein zeta function, the functional equation relates the completed function of Q at s to that of the dual form at n/2 − s; when the dual is a multiple of a form equivalent to Q, as it is for every binary form, it takes the form ξ_Q(s) = ξ_Q(n/2 − s).
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- (the gate read data/b854_gate_read_WSC.txt) the sentence after it (:131) states the binary case, n = 2, the axis Re s = 1/2; for an n-variable form the functional equation relates Q at s to the dual form at n/2 - s, and takes the form xi_Q(s) = xi_Q(n/2 - s) when the dual is a multiple of an equivalent form, as for every binary form (classical, Epstein). [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## WS-C2 | Which_Structure_Confines_v3_1_26.md :149 | the place at :149 of the edition now inside | (R464), [W34]: the third panel's mends and the conjunction said in its positive form
+  WHAT THE KEY WROTE: tion on a real σ, the same at every function that carries the instruction; the locat
+  :149 BODY: The compiled condition of each instruction (E12) is a condition on a real σ, the same at every function that carries the instruction; the located zero (E6) is a statement about Z_Q0.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+    (v) E12: SAME -- its place after a word; no label of it written or moved by the key
+    (v) E6: SAME -- its place after a word; no label of it written or moved by the key
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  ITS ROW E6 (the edition`s table :164) -- Claim: Z_Q0 has a zero off the line
+    Declaration: `SIDEExplicitFormula.Schema.ZQ.OffZero.zq_offline_zero`
+    Grade: DERIVES
+    Status: derived; for the family, classical (Davenport–Heilbronn 1936; Voronin 1976)
+  ITS ROW E12 (the edition`s table :170) -- Claim: The per-class conditions on a real σ
+    Declaration: `none_produce`
+    Grade: DERIVES for C₁ to C₄, each the equation σ = 1 − σ on a real σ; ENCODES-CONCLUSION for C₅, whose condition is defined as σ − 1/2 = 0; for C₆, DERIVES at the level of the model, from a count of active real constraints, one on the line and two off it; ENCODES-CONCLUSION for C₇
+    Status: derived as stated
+  (i) SAME -- (the gate read data/b854_gate_read_WSC.txt) row E12 (none_produce, printed in its row above): "The per-class conditions on a real sigma", each grade as the row gives it; a condition on a real sigma is the same at every function that carries the instruction; the condition of each class is a condition on a real sigma, compiled once (The Exclusion Argument`s E4, none_produce, "No class`s condition holds off 1/2"; Which Structure Confines the Zeros?` E12; The Unconditional Surround`s F3 to F7, each at its row), so it holds at every function whose specification carries the class; A Place to Stand v7.38 :1541 says the zeros "belong to the whole specification: no class alone produces one ... because the classes are a complete set of instructions only together" (also :651, :655).
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) SAME
+
+## RS-C1 | THE_RESIDUE_OF_RH_v2_28.md :87 | the place at :87 of the edition now inside | (R464), [W34]: the third panel's mends and the conjunction said in its positive form
+  WHAT THE KEY WROTE: ge argument uses. At ζ the Euler product turns the one into the other, since −ζ′/ζ has the coefficients Λ(n) ≥ 0; the control has no Euler product.
+  :87 BODY: Nonnegative coefficients of the series are not the positivity the edge argument uses.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :87 BODY: At ζ the Euler product turns the one into the other, since −ζ′/ζ has the coefficients Λ(n) ≥ 0; the control has no Euler product.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- (the gate read data/b854_gate_read_RES.txt) The Residue`s C2 (cQ_not_nonneg and vonMangoldt_nonneg_control, printed above) and the criterion paper`s C21: at zeta -zeta`/zeta has the coefficients Lambda(n) >= 0; the control`s are not all nonnegative and it has no Euler product (the criterion paper :25, :33). [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## BP-C1 | BALANCE_AND_POSITIVITY_v1_0_21.md :7 | the place at :7 of the edition now inside | (R464), [W34]: the third panel's mends and the conjunction said in its positive form
+  WHAT THE KEY WROTE: Euler factor is balanced on the line Re s = 1/2 and nowhere else. The Riemann Hy
+  :7 ENTRY: *Each Euler factor is balanced on the line Re s = 1/2 and nowhere else.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :7 BODY: The Riemann Hypothesis asks for more: that the primes, assembled, stay under the pole and archimedean terms of the explicit formula for every test function.*
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- (the gate read data/b854_gate_read_BAL.txt) statement B1 (voice1_balance, printed above: -sigma = -(1 - sigma) iff sigma = 1/2): each Euler factor is balanced on the line Re s = 1/2 and nowhere else, as the line under the title now says. [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## IN-C1 | THE_INSTRUCTIONS_IN_THE_SPECIFICATION_OF_XI_v5_20.md :19 | the place at :19 of the edition now inside | (R464), [W34]: the third panel's mends and the conjunction said in its positive form
+  WHAT THE KEY WROTE: he Euler product: the control's coefficients are not multiplicative, and its logarithmic derivative has a negative coefficient where ζ's has Λ(n) ≥ 0, both compiled. This paper's p
+  :19 BODY: A proof of the inequality at ζ must therefore use a property the control lacks, and that property is the Euler product: the control's coefficients are not multiplicative, and its logarithmic derivative has a negative coefficient where ζ's has Λ(n) ≥ 0, both compiled.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :19 BODY: This paper's part is the catalogue: it proves, instruction by instruction, that no single ingredient of ξ's construction places a zero off the line, so that what confines the zeros is the ingredients together.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (iii) BESIDE THE CRITERION PAPER`S OWN WORDS ((R464)(5)(d)(iii)): SAME -- the key says of a proof of the inequality at zeta what the criterion paper says (:25 "a proof of the inequality at zeta must use a property of zeta that Z lacks"; :144), and adds the two compiled facts of C18 to C21; it names no statement as holding at zeta and does not say where the Hypothesis stands
+  (i) SAME -- (the gate read data/b854_gate_read_SEVEN.txt) the criterion paper`s C18 (zq_coeff_not_multiplicative: the control`s coefficients rQ n / 2 are not multiplicative), C19 (zeta_isMultiplicative_control), C20 (cQ_least_negative: cQ 48 < 0, every earlier coefficient nonnegative) and C21 (vonMangoldt_nonneg_control: 0 <= Lambda n), each printed above at SIDE-explicit-formula v0.63, carry the two clauses the key adds, "not multiplicative" and "a negative coefficient where zeta`s has Lambda(n) >= 0", both compiled as the key says; the criterion paper :25 says the same ("a proof of the inequality at zeta must use a property of zeta that Z lacks"; :144 "which part of the Euler product Z lacks").
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## IN-C2 | THE_INSTRUCTIONS_IN_THE_SPECIFICATION_OF_XI_v5_20.md :71 | the place at :71 of the edition now inside | (R464), [W34]: the third panel's mends and the conjunction said in its positive form
+  WHAT THE KEY WROTE: riod 2 beside it, and the two are counted apart because C₃ is the reflection in s while C₄ is a law in τ in which s does not occur; the spectral r
+  :71 BODY: Three and not fewer: the functional equation (C₃) is not derivable from the spectral reading (C₅), since the Euler product does not imply the functional equation, which needs the factor at the archimedean place; the theta function's law (C₄) gives the functional equation by its inversion and adds the period 2 beside it, and the two are counted apart because C₃ is the reflection in s while C₄ is a law in τ in which s does not occur; the spectral reading is not derivable from the other two.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+    (iv) letter C3 after "e and not fewer: the functional equation": SAME -- the name of (4)(c) before its letter
+    (iv) letter C5 after " not derivable from the spectral reading": SAME -- the name of (4)(c) before its letter
+    (iv) letter C4 after "himedean place; the theta function's law": SAME -- the name of (4)(c) before its letter
+    (iv) letter C3 after "t, and the two are counted apart because": CHECK -- the letter not after its name
+    (iv) letter C4 after " because c₃ is the reflection in s while": CHECK -- the letter not after its name
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (iv) THE HITS NOT READ BY THE NEEDLE, READ BY HAND: :71 C3 the letter not after its name ; :71 C4 the letter not after its name
+    THE SEAT`S READ: SAME -- in the same sentence the functional equation (C3) and the theta function`s law (C4) stand each with its name before its letter; the bare letters after "because" refer back to them
+  (i) SAME -- (the gate read data/b854_gate_read_SEVEN.txt) the paragraph on C4 that follows it (the Remark at :75): the theta function`s law is a law in tau, in which s does not occur, and gives the functional equation by its inversion; C3 is the reflection s -> 1 - s; the two are counted apart for that reason, as the key says, and no independence beyond it is claimed. [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) SAME ; (v) NOT APPLICABLE
+
+## IN-C3 | THE_INSTRUCTIONS_IN_THE_SPECIFICATION_OF_XI_v5_20.md :244 | the place at :244 of the edition now inside | (R464), [W34]: the third panel's mends and the conjunction said in its positive form
+  WHAT THE KEY WROTE: the Definition, and the conclusion is the same under any other parsing (Theore
+  :244 ROW "The answer is seven — not approximately, not 'at least,' but exactly … No eighth force exists", the cell the key wrote: 1
+    CELL 1: The classes are seven under the rule of the Definition, and the conclusion is the same under any other parsing (Theorem, Parsing Invariance). What the paper proves, stage by stage, is that no source at any stage is left out, each stage closed by a theorem. That the catalogue covers every way a zero could be placed is the located statement, equivalent to the Hypothesis.
+    (ii) NOT APPLICABLE -- names none of the names
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- (the gate read data/b854_gate_read_SEVEN.txt) the Theorem (Parsing Invariance) at :155: the conclusion of the class-by-class check is the same under any other parsing; the Definition`s rule gives seven; the cell says so and leaves the deposited edition`s quotation in the left cell as it is.
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## EE-C1 | Exhaustive_Enumeration_v3_15.md :11 | the place at :11 of the edition now inside | (R464), [W34]: the third panel's mends and the conjunction said in its positive form
+  WHAT THE KEY WROTE: he Euler product: the control's coefficients are not multiplicative, and its logarithmic derivative has a negative coefficient where ζ's has Λ(n) ≥ 0, both compiled. This paper's p
+  :11 BODY: A proof of the inequality at ζ must therefore use a property the control lacks, and that property is the Euler product: the control's coefficients are not multiplicative, and its logarithmic derivative has a negative coefficient where ζ's has Λ(n) ≥ 0, both compiled.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :11 BODY: This paper's part is the method of proof by exhaustive enumeration, with its completeness condition; the method is Chapter 8 of the companion monograph *A Place to Stand* (2026).
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (iii) BESIDE THE CRITERION PAPER`S OWN WORDS ((R464)(5)(d)(iii)): SAME -- the key says of a proof of the inequality at zeta what the criterion paper says (:25 "a proof of the inequality at zeta must use a property of zeta that Z lacks"; :144), and adds the two compiled facts of C18 to C21; it names no statement as holding at zeta and does not say where the Hypothesis stands
+  (i) SAME -- (the gate read data/b854_gate_read_EXH.txt) the criterion paper`s C18 (zq_coeff_not_multiplicative: the control`s coefficients rQ n / 2 are not multiplicative), C19 (zeta_isMultiplicative_control), C20 (cQ_least_negative: cQ 48 < 0, every earlier coefficient nonnegative) and C21 (vonMangoldt_nonneg_control: 0 <= Lambda n), each printed above at SIDE-explicit-formula v0.63, carry the two clauses the key adds, "not multiplicative" and "a negative coefficient where zeta`s has Lambda(n) >= 0", both compiled as the key says; the criterion paper :25 says the same ("a proof of the inequality at zeta must use a property of zeta that Z lacks"; :144 "which part of the Euler product Z lacks").
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## EX-C1 | THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_18.md :66 | the place at :66 of the edition now inside | (R464), [W34]: the third panel's mends and the conjunction said in its positive form
+  WHAT THE KEY WROTE:  compiled (E4). Each condition belongs to its instruction and to no one function, so the theorem is 
+  :66 BODY: That no class's condition holds off 1/2 is compiled (E4).
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+    (v) E4: SAME -- its place after a word; the labels the key wrote or moved, each a row: E4
+  :66 BODY: Each condition belongs to its instruction and to no one function, so the theorem is proved once and holds for every function whose specification carries the class, ξ and the control of §8 alike.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+    (iv) "instruction" with "class": CHECK -- neither the sentence nor the paper above says how class and instruction stand
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  ITS ROW E4 (the edition`s table :152) -- Claim: No class's condition holds off 1/2
+    Declaration: `none_produce`
+    Grade: DERIVES for C₁ to C₄; ENCODES-CONCLUSION for C₅, whose condition is defined as σ − 1/2 = 0; DERIVES at the level of the model for C₆; ENCODES-CONCLUSION for C₇
+    Status: derived for the conditions as defined; about σ and about no function
+  (iv) THE HITS NOT READ BY THE NEEDLE, READ BY HAND: :66 class neither the sentence nor the paper above says how class and instruction stand
+    THE SEAT`S READ: SAME -- the paper says above how class and instruction stand: :11 "reads that chain as a list of instructions, sorts the instructions into seven classes", :37 the rule of the classes; the needle`s pattern "set of instructions" is not the paper`s wording
+  (v) THE LABELS THE KEY WROTE OR MOVED, EACH ROW`S CLAIM READ BESIDE THE SENTENCE BY HAND: E4
+    THE SEAT`S READ: SAME -- E4`s claim "No class`s condition holds off 1/2" beside "That no class`s condition holds off 1/2 is compiled (E4)"
+  (i) SAME -- (the gate read data/b854_gate_read_EXCL.txt) E4 (none_produce): "No class`s condition holds off 1/2", its status "derived for the conditions as defined; about sigma and about no function": a condition belonging to its instruction and to no one function, proved once, as the key says; the condition of each class is a condition on a real sigma, compiled once (The Exclusion Argument`s E4, none_produce, "No class`s condition holds off 1/2"; Which Structure Confines the Zeros?` E12; The Unconditional Surround`s F3 to F7, each at its row), so it holds at every function whose specification carries the class; A Place to Stand v7.38 :1541 says the zeros "belong to the whole specification: no class alone produces one ... because the classes are a complete set of instructions only together" (also :651, :655).
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) SAME ; (v) SAME
+
+## EX-C2 | THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_18.md :76 | the place at :76 of the edition now inside | (R464), [W34]: the third panel's mends and the conjunction said in its positive form
+  WHAT THE KEY WROTE: ication couples. At the control the theorem holds as it holds at ξ: the zero off the line has a cause in the control's own specification, a sum of two products where ζ has one (*A Place to Stand*, §<figure>).
+  :76 BODY: What the theorem excludes is a property that they would produce together, that none produces alone, and that nothing in the specification couples.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :76 BODY: At the control the theorem holds as it holds at ξ: the zero off the line has a cause in the control's own specification, a sum of two products where ζ has one (*A Place to Stand*, §<figure>).
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- (the gate read data/b854_gate_read_EXCL.txt) A Place to Stand v7.38 §10.4 (:517): at the control the field`s zeta function is classically (2/3)(zeta_K + 2 L(s, psi)), a sum of two products where zeta has one; the Mechanism Theorem holds at the control and its zero off the line has that cause; the classical identification is said in the section cited. [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## EX-C3 | THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_18.md :103 | the place at :103 of the edition now inside | (R464), [W34]: the third panel's mends and the conjunction said in its positive form
+  WHAT THE KEY WROTE: onditions of §4 belong to the instructions. They hold at Z
+  :103 BODY: The conditions of §4 belong to the instructions.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :103 BODY: They hold at Z as they hold at ξ, the Euler class's included, since that condition is an equation in σ.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- (the gate read data/b854_gate_read_EXCL.txt) the conditions of §4 are equations in sigma (E4, the table at :56 to :64), the Euler class`s p^(-sigma) = p^(-(1 - sigma)) among them, and hold at Z as at xi; the condition of each class is a condition on a real sigma, compiled once (The Exclusion Argument`s E4, none_produce, "No class`s condition holds off 1/2"; Which Structure Confines the Zeros?` E12; The Unconditional Surround`s F3 to F7, each at its row), so it holds at every function whose specification carries the class; A Place to Stand v7.38 :1541 says the zeros "belong to the whole specification: no class alone produces one ... because the classes are a complete set of instructions only together" (also :651, :655). [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## EX-C4 | THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_18.md :135 | the place at :135 of the edition now inside | (R464), [W34]: the third panel's mends and the conjunction said in its positive form
+  WHAT THE KEY WROTE: ine (§4). So no instruction, taken alone, places a zero off the line: this is proved, instruction by instruction. Where the zeros are belongs to the specification taken whole, since the instructions make a complete set together, and no part of them does.
+  :135 BODY: Each class carries a condition on σ, and no class yields a zero off the line (§4).
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :135 BODY: So no instruction, taken alone, places a zero off the line: this is proved, instruction by instruction.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :135 BODY: Where the zeros are belongs to the specification taken whole, since the instructions make a complete set together, and no part of them does.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": 1 hit of v3 (v1 1, v2 1), each read by hand
+    HIT (v1, v2, v3): So no instruction, taken alone, places a zero off the line: this is proved, instruction by instruction.
+    THE SEAT`S READ: SAME -- the hit says that no instruction, taken alone, places a zero off the line, the negation of what the needle looks for, proved instruction by instruction (§4, E4); the sentence after it gives where the zeros are to the specification taken whole
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (iii) BESIDE THE CRITERION PAPER`S OWN WORDS ((R464)(5)(d)(iii)): SAME -- the key says where the zeros are belongs to the specification taken whole; the paper`s own table (:25) and the criterion paper give the located statement as compiled equivalent to the Hypothesis; the key says of no statement that it holds at zeta
+  (i) SAME -- (the gate read data/b854_gate_read_EXCL.txt) proved instruction by instruction (§4, E4); where the zeros are belongs to the specification taken whole: the condition of each class is a condition on a real sigma, compiled once (The Exclusion Argument`s E4, none_produce, "No class`s condition holds off 1/2"; Which Structure Confines the Zeros?` E12; The Unconditional Surround`s F3 to F7, each at its row), so it holds at every function whose specification carries the class; A Place to Stand v7.38 :1541 says the zeros "belong to the whole specification: no class alone produces one ... because the classes are a complete set of instructions only together" (also :651, :655). [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## EX-C5 | THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_18.md :184 | the place at :184 of the edition now inside | (R464), [W34]: the third panel's mends and the conjunction said in its positive form
+  WHAT THE KEY WROTE: es the classes. Where a function's zeros are belongs to its whole specification, which is how ξ and the control part (§8).
+  :184 ENTRY: - **§4** reaches seven conditions on a real number, and through them every function whose specification carries the classes.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :184 BODY: Where a function's zeros are belongs to its whole specification, which is how ξ and the control part (§8).
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (iii) BESIDE THE CRITERION PAPER`S OWN WORDS ((R464)(5)(d)(iii)): SAME -- the cell says of §4 what it reaches and that xi and the control part by their whole specifications; it says nothing of where the Hypothesis stands and of no statement that it holds at zeta
+  (i) SAME -- (the gate read data/b854_gate_read_EXCL.txt) the cell of §4 in the table of reach: seven conditions on a real number, reaching every function whose specification carries the classes; xi and the control part at §8 (:108, parts xi and the control at step 5); the condition of each class is a condition on a real sigma, compiled once (The Exclusion Argument`s E4, none_produce, "No class`s condition holds off 1/2"; Which Structure Confines the Zeros?` E12; The Unconditional Surround`s F3 to F7, each at its row), so it holds at every function whose specification carries the class; A Place to Stand v7.38 :1541 says the zeros "belong to the whole specification: no class alone produces one ... because the classes are a complete set of instructions only together" (also :651, :655). [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## SI-C1 | Spectral_Inertness_v3_15.md :15 | the place at :15 of the edition now inside | (R464), [W34]: the third panel's mends and the conjunction said in its positive form
+  WHAT THE KEY WROTE: he Euler product: the control's coefficients are not multiplicative, and its logarithmic derivative has a negative coefficient where ζ's has Λ(n) ≥ 0, both compiled. This paper's p
+  :15 BODY: A proof of the inequality at ζ must therefore use a property the control lacks, and that property is the Euler product: the control's coefficients are not multiplicative, and its logarithmic derivative has a negative coefficient where ζ's has Λ(n) ≥ 0, both compiled.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :15 BODY: This paper's part is the spectral inertness of the product formula, and the closure that rests on it, in the account of the companion monograph *A Place to Stand* (2026).
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (iii) BESIDE THE CRITERION PAPER`S OWN WORDS ((R464)(5)(d)(iii)): SAME -- the key says of a proof of the inequality at zeta what the criterion paper says (:25 "a proof of the inequality at zeta must use a property of zeta that Z lacks"; :144), and adds the two compiled facts of C18 to C21; it names no statement as holding at zeta and does not say where the Hypothesis stands
+  (i) SAME -- (the gate read data/b854_gate_read_SI.txt) the criterion paper`s C18 (zq_coeff_not_multiplicative: the control`s coefficients rQ n / 2 are not multiplicative), C19 (zeta_isMultiplicative_control), C20 (cQ_least_negative: cQ 48 < 0, every earlier coefficient nonnegative) and C21 (vonMangoldt_nonneg_control: 0 <= Lambda n), each printed above at SIDE-explicit-formula v0.63, carry the two clauses the key adds, "not multiplicative" and "a negative coefficient where zeta`s has Lambda(n) >= 0", both compiled as the key says; the criterion paper :25 says the same ("a proof of the inequality at zeta must use a property of zeta that Z lacks"; :144 "which part of the Euler product Z lacks").
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## SF-C1 | Silence_of_Foundations_v3_18.md :17 | the place at :17 of the edition now inside | (R464), [W34]: the third panel's mends and the conjunction said in its positive form
+  WHAT THE KEY WROTE: he Euler product: the control's coefficients are not multiplicative, and its logarithmic derivative has a negative coefficient where ζ's has Λ(n) ≥ 0, both compiled. This paper's p
+  :17 BODY: A proof of the inequality at ζ must therefore use a property the control lacks, and that property is the Euler product: the control's coefficients are not multiplicative, and its logarithmic derivative has a negative coefficient where ζ's has Λ(n) ≥ 0, both compiled.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :17 BODY: This paper's part is the silence of the two interfaces of ξ's specification, the product formula and the distributive law, in the account of the companion monograph *A Place to Stand* (2026); it sets that silence, which at ξ is a theorem, beside a pattern observed in systems outside mathematics.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (iii) BESIDE THE CRITERION PAPER`S OWN WORDS ((R464)(5)(d)(iii)): SAME -- the key says of a proof of the inequality at zeta what the criterion paper says (:25 "a proof of the inequality at zeta must use a property of zeta that Z lacks"; :144), and adds the two compiled facts of C18 to C21; it names no statement as holding at zeta and does not say where the Hypothesis stands
+  (i) SAME -- (the gate read data/b854_gate_read_SIL.txt) the criterion paper`s C18 (zq_coeff_not_multiplicative: the control`s coefficients rQ n / 2 are not multiplicative), C19 (zeta_isMultiplicative_control), C20 (cQ_least_negative: cQ 48 < 0, every earlier coefficient nonnegative) and C21 (vonMangoldt_nonneg_control: 0 <= Lambda n), each printed above at SIDE-explicit-formula v0.63, carry the two clauses the key adds, "not multiplicative" and "a negative coefficient where zeta`s has Lambda(n) >= 0", both compiled as the key says; the criterion paper :25 says the same ("a proof of the inequality at zeta must use a property of zeta that Z lacks"; :144 "which part of the Euler product Z lacks").
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## SF-C2 | Silence_of_Foundations_v3_18.md :91 | the place at :91 of the edition now inside | (R464), [W34]: the third panel's mends and the conjunction said in its positive form
+  WHAT THE KEY WROTE: t be universal. And an interface that is universal returns the same output whatever it joins (the second arrow of the chain below), so it cannot discr
+  :91 BODY: To be essential, it must work for *all* configurations of both structures — it must be universal.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  :91 BODY: And an interface that is universal returns the same output whatever it joins (the second arrow of the chain below), so it cannot discriminate between configurations.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- (the gate read data/b854_gate_read_SIL.txt) the chain at :103: "essential => universal => configuration-independent output => spectrally silent", its second arrow taking an interface that is universal to the same output whatever it couples; the sentence says this of an interface and points to the second arrow. [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## TI-C1 | Third_Identity_Element_v4_18.md :120 | the place at :120 of the edition now inside | (R464), [W34]: the third panel's mends and the conjunction said in its positive form
+  WHAT THE KEY WROTE:  v₋ₙ = i·vₙ for every n ≥ 0.
+  :120 ENTRY: **Phase symmetry:** v₋ₙ = i·vₙ for every n ≥ 0.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- (the gate read data/b854_gate_read_THIRD.txt) the Definition at :110 (v = (i sqrt3, i sqrt2, i, 0, 1, sqrt2, sqrt3)): v_-n = i v_n for n >= 0 and not for n < 0; the Proposition now states what holds. Printed beside the items at the gate: :128 still says "for every n". [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## US-C1 | THE_UNCONDITIONAL_SURROUND_v1_23.md :220 | the place at :220 of the edition now inside | (R464), [W34]: the third panel's mends and the conjunction said in its positive form
+  WHAT THE KEY WROTE: wo models. They hold at every function whose specification carries the instruction. |
+  :220 ROW F3 to F7, the cell the key wrote: 1
+    CELL 1: Conditions on a real σ, and two models. They hold at every function whose specification carries the instruction.
+    (ii) NOT APPLICABLE -- names none of the names
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- (the gate read data/b854_gate_read_US.txt) rows F3 to F7 (:165 to :169), each at SIDE-kernel v1.12: conditions on a real sigma (F3, F4, F7) and two models (F5, F6); a condition on a real sigma stated of the instruction holds wherever the instruction is carried; the cell after it (J1, J2) "They do not locate a zero" stands; the condition of each class is a condition on a real sigma, compiled once (The Exclusion Argument`s E4, none_produce, "No class`s condition holds off 1/2"; Which Structure Confines the Zeros?` E12; The Unconditional Surround`s F3 to F7, each at its row), so it holds at every function whose specification carries the class; A Place to Stand v7.38 :1541 says the zeros "belong to the whole specification: no class alone produces one ... because the classes are a complete set of instructions only together" (also :651, :655).
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## THE KEYS THAT REMOVE, 0 (of group C 0): each read for one thing in the place of the five ((5)(d)) -- the sentence or line before and the one after, as they stand after the key; SAME where they read on with nothing missing between them, no pronoun and no "this", "it", "the second" or "above" left without what it pointed to, and no label left in the paper that pointed to a row removed; otherwise DIFFERS
+
+## THE KEYS THE NEEDLE OF (i) READS NOT APPLICABLE, EACH READ BY THE SEAT BESIDE ITS TEXT: 14 -- PS-C1, PS-C2, PA-C2, PA-C3, WS-C1, RS-C1, BP-C1, IN-C2, EX-C2, EX-C3, EX-C4, EX-C5, SF-C2, TI-C1
+
+## THE NEEDLE OF (iii)`s SECOND CLAUSE, EACH VERSION`S YIELD IN SENTENCES OVER THE 24: v1 (a verb of placing, the zeros, alone) 1 ; v2 (the verb and alone) 1 ; v3 (alone) 1 ; keys with a hit of v3 1 (EX-C4 1 SAME)
+
+## A READING DIFFERS AT ANY SENTENCE, CELL, ENTRY OR KEY, FOR THE GATE OF (6) AND THE NAVIGATOR: 0
+
+## THE COUNT BY KEY: PS-C1 SA/NA/SA/NA/NA ; PS-C2 SA/NA/SA/NA/NA ; PA-C1 SA/NA/SA/NA/NA ; PA-C2 SA/NA/SA/NA/NA ; PA-C3 SA/NA/SA/NA/NA ; WP-C1 SA/NA/SA/NA/SA ; WS-C1 SA/NA/SA/NA/NA ; WS-C2 SA/NA/SA/NA/SA ; RS-C1 SA/NA/SA/NA/NA ; BP-C1 SA/NA/SA/NA/NA ; IN-C1 SA/NA/SA/NA/NA ; IN-C2 SA/NA/SA/SA/NA ; IN-C3 SA/NA/SA/NA/NA ; EE-C1 SA/NA/SA/NA/NA ; EX-C1 SA/NA/SA/SA/SA ; EX-C2 SA/NA/SA/NA/NA ; EX-C3 SA/NA/SA/NA/NA ; EX-C4 SA/NA/SA/NA/NA ; EX-C5 SA/NA/SA/NA/NA ; SI-C1 SA/NA/SA/NA/NA ; SF-C1 SA/NA/SA/NA/NA ; SF-C2 SA/NA/SA/NA/NA ; TI-C1 SA/NA/SA/NA/NA ; US-C1 SA/NA/SA/NA/NA ; THE KEYS THAT REMOVE: 
+
+### ### **(5)(d): KEYS OF GROUP C 24 ; READINGS 120 (FIVE PARTS A KEY, ONE A KEY THAT REMOVES) ; THE KEYS THAT REMOVE 0, DIFFERS 0 ; SAME 53 ; DIFFERS 0 (at (i) 0 ; (ii) 0 ; (iii) 0 ; (iv) 0 ; (v) 0) ; NOT APPLICABLE 67 (at (i) 0, of them by its needle 14 ; at (ii) 24 ; at (iii) 0 ; at (iv) 22 ; at (v) 21 ; counted apart) ; UNREAD 0 ; THE KERNEL READ 13 OF 13 ; FIGURES MASKED 4 ; PLANTED CONTROLS 36 OF 36 AS WANTED ; NOT READ WITH ITS CAUSE 0 ; AT (i), (ii) AND (iv) NAMED BY NO EXPECTATION, 0 AT (i), 0 AT (ii), 0 AT (iv) ; AT (iii), THE 6 KEYS NEAR WHERE THE HYPOTHESIS STANDS, HOLDS, NO DIFFERS ; AT THE KEYS THAT REMOVE NAMED BY NO EXPECTATION, 0 DIFFERS OF 0 ; (N4) AT MOST TWO DIFFERS: HOLDS, 0 DIFFERS.**
