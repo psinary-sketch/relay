@@ -719,6 +719,25 @@ PROWS = os.path.join(D, 'b855_records_papers.json')
 MROW = os.path.join(D, 'b855_records_monograph.json')
 RELJ = os.path.join(D, 'b855_relations.json')
 MLIST = os.path.join(D, 'b855_monograph_files_list.txt')
+# ### b855 component 5A, THE COPIES READ BY HAND (19:55Z run, each reading printed at the seat with its digits masked): the tool's reading
+# ### `a table drawn as running text` (a line of three bars) fired in five copies at a formula's absolute values (|w|, |q|_p, |Λ₀(s)|, |Γ(σ + iγ)|),
+# ### each paper's tables set as tables, the counts equal; read so, each copy stands. The reading `a TeX formula left as source` in A Place to
+# ### Stand (pages 8 to 95) and The Instructions (page 2) is true: the paper's Markdown holds TeX, which the tool does not set; no copy goes to
+# ### their folders, by the author's word ("if your tool sets the formulas cleanly"), and the bank says so with its cause.
+HANDREAD = {'THE_RESIDUE_OF_RH_v2_28.md': 15, 'Spectral_Inertness_v3_15.md': 4, 'Silence_of_Foundations_v3_18.md': 7,
+            'INVARIANCE_BARRIERS_v2_25.md': 2, 'THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_30.md': 13}
+
+
+def copy_stands(f, c):
+    """(stands, the words): a clean copy, or one whose only reading is the bars of a formula at the page read by hand"""
+    if not c:
+        return False, 'NOT MADE WITH ITS CAUSE: no copy in the work folder'
+    if c['clean']:
+        return True, 'read clean by the tool'
+    if f in HANDREAD and all(w == 'a table drawn as running text' and k == HANDREAD[f] for k, w in c['bad']):
+        return True, 'the tool`s reading at page %d is a formula`s absolute values, read by hand; its tables set as tables, %d of %d' % (HANDREAD[f], c['tables'], c['tables'])
+    tex = sorted(set(k for k, w in c['bad'] if 'TeX' in w))
+    return False, 'NOT MADE WITH ITS CAUSE: the paper`s Markdown holds TeX formulas, which the tool does not set, left as source at %d page(s); by the author`s word no copy' % len(tex)
 
 
 def jl(p):
@@ -943,7 +962,8 @@ def part_folders(I, acct, write_it):
                 break
             put(fd, x['file'], b, M)
         c = CP.get(r['file'])
-        if c:
+        cst, cwords = copy_stands(r['file'], c)
+        if cst:
             src = os.path.join(WORK, 'copies', c['pdf'])
             put(fd, c['pdf'], open(src, 'rb').read(), M)
         if ism:
@@ -976,15 +996,14 @@ def part_folders(I, acct, write_it):
         B.append('### %s' % name)
         for f, sz, h in M:
             B.append('  %s ; %d bytes ; sha256 %s' % (f, sz, h))
-        if not c:
-            B.append('  THE PRINTABLE COPY: NOT MADE WITH ITS CAUSE: no clean copy in the work folder')
+        B.append('  THE PRINTABLE COPY: %s' % cwords)
         B.append('  PAGE.txt ; %d bytes ; sha256 %s ; its description %s' % (len(pb), sha(pb), dnote))
         B.append('')
         made += 1
     B.append('## THE FOLDERS NOT MADE: %s' % ('; '.join(notm) or 'NONE'))
     B.append('')
     B.append('### ### **(17)(d): RECORDS %d ; FOLDERS MADE %d ; NOT MADE %d ; PRINTABLE COPIES IN THEIR FOLDERS %d ; IN THE SEAT`S SCRATCH, OUTSIDE EVERY REPOSITORY, ITS PLACE PRINTED NOWHERE.**' % (
-        n, made, len(notm), sum(1 for r in PR if CP.get(r['file']))))
+        n, made, len(notm), sum(1 for r in PR if copy_stands(r['file'], CP.get(r['file']))[0])))
     for l in B:
         print(l)
     write_bank(FOLDB, B, I, acct)
