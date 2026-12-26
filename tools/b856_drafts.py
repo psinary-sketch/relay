@@ -341,18 +341,38 @@ def readback(d, S, R=None):
     return rows
 
 
+ACTION_WORDS = ('actions', 'publish', 'newversion', 'discard', '/edit')
+
+
 def search():
-    src = open(os.path.abspath(__file__), encoding='utf-8').read().split(NL)
-    hits = []
-    for k, l in enumerate(src, 1):
-        code = l.split('#', 1)[0]
-        if re.search(r"call\('(GET|POST|PUT|DELETE)'", code):
-            hits.append((k, re.search(r"call\('(\w+)', ([^,)]+)", code).group(0)))
-    # ### a call whose own arguments hold an action's word, or a string the tool sends that names one
-    bad = [(k, l.strip()) for k, l in enumerate(src, 1) if re.search(r"call\('\w+',[^#]*(actions|publish|newversion|discard)", l.split('#', 1)[0])]
-    bad += [(k, l.strip()) for k, l in enumerate(src, 1) if re.search(r"""['"][^'"]*/actions/(publish|newversion|edit|discard)""", l.split('#', 1)[0])
-            and not l.lstrip().startswith(('-', '"""')) and 'is_action' not in l]
-    return hits, bad
+    """by the tool's own syntax tree: (each call() with its method and the strings of its path, the calls whose path's strings name an
+    action, the string constants outside the docstrings and outside this search that name an action, the names given to call())"""
+    import ast
+    tree = ast.parse(open(os.path.abspath(__file__), encoding='utf-8').read())
+    docs = set()
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Module, ast.FunctionDef)) and node.body and isinstance(node.body[0], ast.Expr) and isinstance(getattr(node.body[0], 'value', None), ast.Constant):
+            docs.add(id(node.body[0].value))
+    skip = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.FunctionDef) and node.name == 'search' or isinstance(node, ast.Assign) and any(getattr(t, 'id', '') == 'ACTION_WORDS' for t in node.targets):
+            for sub in ast.walk(node):
+                skip.add(id(sub))
+    calls, bad_calls, bad_strings, names = [], [], [], set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call) and getattr(node.func, 'id', None) == 'call':
+            meth = node.args[0].value if node.args and isinstance(node.args[0], ast.Constant) else '?'
+            strs = [s.value for s in ast.walk(node.args[1])] if len(node.args) > 1 else []
+            strs = [s for s in strs if isinstance(s, str)]
+            nm = sorted({n.id for n in ast.walk(node.args[1]) if isinstance(n, ast.Name)}) if len(node.args) > 1 else []
+            names.update(nm)
+            calls.append((node.lineno, meth, ' + '.join(strs) or '-', nm))
+            if any(w in s for s in strs for w in ACTION_WORDS):
+                bad_calls.append(node.lineno)
+        if isinstance(node, ast.Constant) and isinstance(node.value, str) and id(node) not in docs and id(node) not in skip:
+            if re.search(r'/actions/(publish|newversion|edit|discard)', node.value):
+                bad_strings.append(node.lineno)
+    return sorted(calls), bad_calls, bad_strings, sorted(names)
 
 
 def main(argv):
@@ -361,19 +381,16 @@ def main(argv):
     part = argv[0]
     print('b856 -- (R466)(18): THE DRAFTS, THE PART `%s` (tools/b856_drafts.py, %s)' % (part, utc()))
     if part == 'search':
-        hits, bad = search()
-        for k, c in hits:
-            print('  :%d %s' % (k, c))
-        print('  A CALL TO AN ACTION THAT PUBLISHES, EDITS A PUBLISHED RECORD, DISCARDS OR MAKES A NEW VERSION, as a string the tool sends: %d%s' % (
-            len(bad), ''.join(' [:%d]' % k for k, _l in bad)))
-        src = open(os.path.abspath(__file__), encoding='utf-8').read().split(NL)
-        pl = [k for k, l in enumerate(src, 1) if 'PLANTED' in l.split('#', 1)[0] or 'planted' in l.split('#', 1)[0]]
-        pl_call = [k for k in pl if re.search(r'call\(', src[k - 1].split('#', 1)[0])]
-        print('  THE DRY CONTROL`S PLANTED PATHS OF THE FOUR ACTIONS (each word joined to actions/ at the run): %d, on the lines %s ; given to call() on %d lines (none wanted)' % (
-            len(PLANTED), ', '.join(':%d' % k for k in pl), len(pl_call)))
-        print('### ### **THE SEARCH OF THE TOOL`S CALLS: CALLS %d, EACH THROUGH call() ; A CALL OR A STRING SENT THAT NAMES AN ACTION %d ; THE PLANTED PATHS GIVEN TO call() %d.**' % (
-            len(hits), len(bad), len(pl_call)))
-        return 0 if not bad and not pl_call else 1
+        calls, bad_calls, bad_strings, names = search()
+        for k, m, s, nm in calls:
+            print('  :%d call(%s, %s)%s' % (k, m, s, (' with the names %s' % ', '.join(nm)) if nm else ''))
+        print('  THE NAMES A PATH IS BUILT FROM: %s ; PLANTED among them: %s' % (', '.join(names), 'PLANTED' in names))
+        print('  A CALL WHOSE PATH NAMES AN ACTION (publish, edit, discard, a new version): %d%s' % (len(bad_calls), ''.join(' [:%d]' % k for k in bad_calls)))
+        print('  A STRING OF THE CODE, OUTSIDE THE DOCSTRINGS AND THIS SEARCH, THAT NAMES AN ACTION`S PATH: %d%s' % (len(bad_strings), ''.join(' [:%d]' % k for k in bad_strings)))
+        print('  THE DRY CONTROL`S %d PLANTED PATHS, each word joined to actions/ at the run, are given to is_action() alone' % len(PLANTED))
+        print('### ### **THE SEARCH OF THE TOOL`S CALLS, BY ITS SYNTAX TREE: CALLS %d, EACH THROUGH call() ; A CALL THAT NAMES AN ACTION %d ; A STRING THAT NAMES ONE %d ; THE PLANTED PATHS IN A CALL %s.**' % (
+            len(calls), len(bad_calls), len(bad_strings), 'PLANTED' in names))
+        return 0 if not bad_calls and not bad_strings and 'PLANTED' not in names else 1
     if part == 'token':
         print('  THE TOKEN IN ITS PLACE: %s (its bytes not read, no character printed)' % os.path.isfile(TOKEN_PLACE()))
         return 0
