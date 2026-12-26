@@ -322,6 +322,10 @@ def readback(d, S, R=None):
         a, b = M.get(k), m.get(k)
         if k == 'license' and isinstance(b, dict):
             b = b.get('id')
+        if k == 'license' and a and b and a != b and ZIDS.get(a) == b:
+            # ### mended at (18)(g) after the kernels' read: Zenodo keeps the licence sent under its own older id, the same licence
+            rows.append(('field license', 'SAME', 'sent %s, kept by Zenodo under its id %s' % (a, b)))
+            continue
         if k == 'communities' and b is not None:
             b = [{'identifier': c.get('identifier')} for c in b]
         if k == 'description' and a and b:
@@ -349,6 +353,7 @@ def readback(d, S, R=None):
 
 ACTION_WORDS = ('actions', 'publish', 'newversion', 'discard', '/edit')
 ZDEFAULT = 'cc-by-4.0'   # ### Zenodo's default licence of an open record sent none, as the trial read it
+ZIDS = {'mit': 'mit-license', 'apache-2.0': 'apache2.0'}   # ### the id sent -> the id Zenodo keeps, as the drafts 05 and 07 read them
 
 
 def search():
