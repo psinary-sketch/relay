@@ -191,7 +191,10 @@ def own(case):
          "and members and in no paper's file, copy or page text (%s) (relay `data/b855_deposit_folders.txt`). Entered under `(R465)`(9)." % (
              keys[0], keys[1], keys[2], eds[0], rp[1], rp[0], rp[2], rp[3], rp[4], bc, sc[0], sc[1], se[0], se[1], se[2], se[3], snr, gl[0], gl[1], sr[0], sr[1],
              ni, len(with_items), (' (%s)' % ', '.join(with_items)) if with_items else '', len(ent), carried,
-             (', the question of (6)(e) put once, its wait %d s set apart from the ceiling (relay `data/b855_author_answers.txt`)' % wait) if t0 else ', the question of (6)(e) put 0 times',
+             # ### b855 component 6: the gates printed no item, so no question of (6)(e) is put; the one question in the answers bank beside the
+             # ### root's is that of (17)(a) (data/b855_put_1.json), the dry of 20:18Z having printed it as (6)(e)'s
+             ((', the question of (6)(e) put 0 times, the one question of (17)(a) put once, its wait %d s set apart from the ceiling (relay `data/b855_author_answers.txt`)' % wait)
+              if ni == 0 else (', the question of (6)(e) put once, its wait %d s set apart from the ceiling (relay `data/b855_author_answers.txt`)' % wait)) if t0 else ', the question of (6)(e) put 0 times',
              mains[-1], rg, eo[0], eo[1], eo[2], rk[0], rk[1], rk[2], rpp[0], rpp[1], rl, ck[0], ck[1], ck[2], ck[3], ri[0], ri[1], ri[2], ri[3], ri[4], ri[5],
              ktc, kt[0], kt[1], kt[2], fo[0], fo[1], fo[2], fo[3], fc[0], fc[1], fc[2], fc[3], fc[4], fc[5], fc[6]))
     return [('L1', 12, TX[11] + F + ' (relay `data/b855_texts.txt` :12)')]
