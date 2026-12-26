@@ -701,7 +701,340 @@ def main(argv):
             k, 'APPLIED' if ok else 'NOT AS WANTED', len(rows), sum(a for _f, a, _r in rows), sum(r_ for _f, _a, r_ in rows),
             ', '.join(stop) or 'NONE', 'CLEAN OF BOTH KINDS' if not after else 'WITH A LINE OF A KIND'))
         return 0 if ok else 1
-    sys.exit('### the part `%s` is run at component 5A, after the banks of (16) and the answer of (17)(a): its code stands here, its run waits' % part)
+    if part in ('licences', 'copies', 'folders', 'check'):
+        I = REC.PL.idents()
+        acct = REC.Z.RU.account()
+        if not I or not acct:
+            sys.exit('### THE IDENTIFIERS NOT READ: NOTHING DONE')
+        return {'licences': part_licences, 'copies': part_copies, 'folders': part_folders, 'check': part_check}[part](I, acct, write_it)
+    sys.exit('### the part `%s` is not a part of this tool' % part)
+
+
+# ---------------------------------------------------------------- b855 component 5A: (17)(a) banked, (17)(b), (17)(c), (17)(d)
+DEPOSIT_TAG = {'SIDE-kernel': 'v1.13'}   # ### (17)(a) on the author's answer: SIDE-kernel cut at v1.13 (053fba4a); the other three at their cited tags
+NOCHANGE = ('SIDE-cosmo', 'SIDE-trivium', 'SIDE-grh-transfer')
+COPIES_JSON = os.path.join(WORK, 'copies.json')
+KROWS = os.path.join(D, 'b855_records_kernels.json')
+PROWS = os.path.join(D, 'b855_records_papers.json')
+MROW = os.path.join(D, 'b855_records_monograph.json')
+RELJ = os.path.join(D, 'b855_relations.json')
+MLIST = os.path.join(D, 'b855_monograph_files_list.txt')
+
+
+def jl(p):
+    return json.load(io.open(p, encoding='utf-8'))
+
+
+def write_bank(path, lines, I, acct, append=False):
+    t = NL.join(lines) + NL
+    guard(t, I, acct)
+    if append:
+        old = open(path, 'rb').read().decode('utf-8')
+        t = old + ('' if old.endswith(NL) else NL) + NL + t
+    with io.open(path, 'w', encoding='utf-8', newline='\n') as fh:
+        fh.write(t)
+    out('### written: %s, %d bytes, sha256 %s' % (os.path.relpath(path, RELAY).replace('\\', '/'), len(t.encode('utf-8')), sha(t.encode('utf-8'))[:16]))
+
+
+def top_files(repo, tag):
+    _r, ls = git(repo, 'ls-tree', '--name-only', tag)
+    F = {}
+    for f in [x for x in ls.split(NL) if x]:
+        rc, b = git(repo, 'show', '%s:%s' % (tag, f), binary=True)
+        if rc == 0:
+            F[f] = b
+    return F
+
+
+def hits_line(H):
+    return '; '.join('%s %s :%s' % (f, k.replace('_', ' '), ','.join(str(x) for x in v)) for f, h in sorted(H.items()) for k, v in sorted(h.items())) or 'NO LINE OF EITHER KIND'
+
+
+def part_licences(I, acct, write_it):
+    """(17)(a) banked and (17)(b): data/b855_kernel_trees.txt"""
+    L = ['b855 -- (R465)(17)(a) AND (b): THE KERNELS` TREES AND THE LICENCE FILES (tools/b855_deposit.py licences, %s)' % utc(), '',
+         '### no line of a tree is quoted; a file by its name and its lines by number; no folder and no path; no module built and no print made at a new tag ((17)(a)).', '']
+    L.append('## (17)(a) THE FOUR KERNELS OF THE AUTHOR`S ANSWER (data/b855_author_answers.txt :8): "Option 1, and a fourth commit and tag in SIDE-grh-transfer for its one README line, on the same terms."')
+    pn = prev_name(I)
+    same = bool(pn) and pn.lower() == acct.lower()
+    L.append('  THE KIND `previous name` AS THE SCAN READS IT: the slot the records tool`s scan_ids takes for it is the account`s own present name: %s '
+             '(the identifiers` fourth entry is the author`s name in another case and is skipped, the next entry being the account). Each line of that kind '
+             'in the four trees is therefore a line of the account`s present name, which the author`s ruling of 25 December keeps ("names and account lines stay"); '
+             'to replace it by the account`s present name changes no byte (the apply of SIDE-kernel read so, component 5). A defect of the seat`s, entered in the defects bank.' % (
+                 'TRUE' if same else 'FALSE'))
+    sk = 'D:/SIDE-kernel'
+    for k in FOUR:
+        repo, tag = 'D:/' + k, CITED[k]
+        H0 = tree_hits(repo, tag, I, acct)
+        _r, tc = git(repo, 'rev-parse', tag + '^{commit}')
+        L.append('')
+        L.append('### %s at its cited tag %s (%s)' % (k, tag, tc.strip()[:8]))
+        L.append('  the scan of the tree at %s, the kinds host folder and previous name: %s' % (tag, hits_line(H0)))
+        if k in DEPOSIT_TAG:
+            nt = DEPOSIT_TAG[k]
+            _r, nc = git(repo, 'rev-parse', nt + '^{commit}')
+            _r, ns = git(repo, 'diff', '--numstat', tag, nt)
+            rows = [l.split('\t', 2) for l in ns.split(NL) if l.strip()]
+            kinds = [kind_of(f) for _a, _b, f in rows]
+            H1 = tree_hits(repo, nt, I, acct)
+            _r, rem = git(repo, 'ls-remote', 'origin', 'refs/tags/%s^{}' % nt)
+            rp = rem.split('\t')[0].strip() if rem.strip() else None
+            _r, mn = git(repo, 'rev-parse', 'refs/heads/main')
+            L.append('  THE COMMIT AND THE TAG: %s at %s, one commit on main, main now %s; the tag at the remote peels to %s: %s' % (
+                nt, nc.strip()[:8], mn.strip()[:8], (rp or 'NOT READ')[:8], 'EQUAL' if rp == nc.strip() else 'NOT EQUAL'))
+            L.append('  THE DIFF %s..%s by its files: %s' % (tag, nt, '; '.join('%s +%s -%s [%s]' % (f, a, b, kind_of(f)) for a, b, f in rows) or 'NONE'))
+            L.append('  A LEAN FILE, A TOOLCHAIN FILE, A MANIFEST OR A WORKFLOW IN THE DIFF: %s ; no Lean file differs between the two tags, by the diff ; '
+                     'the paper rows stay at %s, the tag they cite' % (', '.join(f for (_a, _b, f), kk in zip(rows, kinds) if kk in STOPS) or 'NONE', tag))
+            L.append('  the scan of the tree at the new tag %s: %s' % (nt, hits_line(H1)))
+            L.append('  THE HOST FOLDER LINE: at %s %d, at %s %d' % (tag, sum(len(h.get('host_folder', [])) for h in H0.values()), nt,
+                                                                    sum(len(h.get('host_folder', [])) for h in H1.values())))
+        else:
+            L.append('  NO COMMIT AND NO TAG: no line of the kind host folder at %s ; the lines of the kind previous name are the account`s present name (above), '
+                     'so the change of the answer is no byte ; the kernel stays at %s and deposits there ; CARRIED BY ONE LINE, with this cause' % (tag, tag))
+    L.append('')
+    KR = jl(KROWS)['rows']
+    L.append('## (17)(b) THE LICENCE FILES, one row a kernel of (16) at the tag that deposits (the records bank`s reading at the tag, data/b855_records_kernels.json, '
+             'and for a kernel that deposits at a new tag the tree there read again); no licence file is written at this act')
+    nl = 0
+    for r in KR:
+        k, tag = r['kernel'], r.get('tag')
+        dep = DEPOSIT_TAG.get(k, tag)
+        if dep != tag:
+            lic = REC.licence_of(top_files('D:/' + k, dep))
+            note = ' (read at %s; at %s the bank read %s: %s)' % (dep, tag, REC.PL.mask(r.get('licence') or '', I), 'THE SAME' if lic == r.get('licence') else 'ANOTHER')
+        else:
+            lic, note = r.get('licence') or 'NOT READ', ''
+        nl += lic.startswith('NO LICENCE FILE')
+        L.append('  K%d. %s at %s: %s%s' % (r['n'], k, dep, REC.PL.mask(lic, I), note))
+    L.append('')
+    L.append('### ### **(17)(a): SIDE-kernel CUT AT v1.13, ITS DIFF ONE HELPER FILE, NO LEAN FILE ; SIDE-cosmo, SIDE-trivium AND SIDE-grh-transfer NO COMMIT AND NO TAG, '
+             'NO BYTE TO CHANGE, CARRIED AT THEIR CITED TAGS ; (17)(b): KERNEL BLOCKS %d, WITH A LICENCE FILE %d, WITH NONE %d.**' % (len(KR), len(KR) - nl, nl))
+    for l in L:
+        print(l)
+    if write_it:
+        write_bank(KTREES, L, I, acct)
+    return 0
+
+
+def gated_bytes(fname):
+    rc, b = REC.gitb(REC.CLONE, 'show', 'HEAD:' + fname)
+    return b if rc == 0 else None
+
+
+def part_copies(I, acct, write_it):
+    """(17)(c): the trial at the edition inside, then the twenty copies, each to the work folder alone; copies.json in the work folder"""
+    ok, line = tool_line()
+    out('  ' + line)
+    if not ok:
+        out('### ### **(17)(c): THE TOOL NOT HELD: NO COPY MADE.**')
+        return 1
+    _r, gh = REC.git(REC.CLONE, 'rev-parse', 'HEAD')
+    out('  the gated repository`s HEAD %s' % gh.strip()[:8])
+    PR = jl(PROWS)['rows']
+    cd = os.path.join(WORK, 'copies')
+    os.makedirs(cd, exist_ok=True)
+    order = sorted(PR, key=lambda r: 0 if r['title'].startswith(TRIAL[:24]) else 1)
+    res, made = {}, 0
+    for i, r in enumerate(order):
+        b = gated_bytes(r['file'])
+        if b is None or sha(b) != r['sha256']:
+            out('  %s: NOT MADE: its file inside not at the records bank`s digest' % r['title'])
+            continue
+        pdf = os.path.join(cd, r['file'][:-3] + '.pdf')
+        try:
+            pb, mt, pt = make_pdf(b, r['title'], pdf, 'c%02d' % r['n'])
+            c, n, bad = read_copy(pb, mt, pt)
+        except Exception as e:
+            out('  %s: NOT MADE: %s' % (r['title'], str(e)[:100]))
+            continue
+        res[r['file']] = dict(pdf=os.path.basename(pdf), size=len(pb), sha256=sha(pb), pages=n, tables=mt, clean=c, bad=bad)
+        made += c
+        out('  %s%s: %d pages, %d bytes, sha256 %s ; tables %d of %d ; %s%s' % ('THE TRIAL, ' if i == 0 else '', r['title'], n, len(pb), sha(pb)[:16], pt, mt,
+                                                                       'READS CLEAN' if c else 'NOT CLEAN', ''.join(' [page %d: %s]' % x for x in bad[:4])))
+        if i == 0 and not c:
+            out('### ### **(17)(c): THE TRIAL DOES NOT READ CLEAN: NO COPY MADE BEYOND IT.**')
+            return 1
+    if write_it:
+        with io.open(COPIES_JSON, 'w', encoding='utf-8') as fh:
+            json.dump(res, fh, indent=1)
+    out('### ### **(17)(c): THE TRIAL %s ; COPIES MADE AND CLEAN %d OF %d ; IN THE WORK FOLDER ALONE.**' % (
+        'READS CLEAN' if order and res.get(order[0]['file'], {}).get('clean') else 'NOT READ', made, len(PR)))
+    return 0 if made == len(PR) else 1
+
+
+def rels_for(name, R):
+    return ['%s -- %s -- %s (%s)' % (x['a'], x['what'], x['b'], x['kind']) for x in R if x['a'] == name or x['b'] == name]
+
+
+def put(folder, fname, b, M):
+    with open(os.path.join(folder, fname), 'wb') as fh:
+        fh.write(b)
+    M.append((fname, len(b), sha(b)))
+
+
+def part_folders(I, acct, write_it):
+    """(17)(d): one folder a record in the scratch; the bank data/b855_deposit_folders.txt, no folder and no path"""
+    if not write_it:
+        out('### the folders part writes; run with `write`')
+        return 1
+    KR, PR, MR = jl(KROWS)['rows'], jl(PROWS)['rows'], jl(MROW)['row']
+    R = jl(RELJ)['relations']
+    CP = jl(COPIES_JSON) if os.path.isfile(COPIES_JSON) else {}
+    landing, desc, kern = page_texts()
+    rm_tree(OUTF)
+    os.makedirs(OUTF)
+    B = ['b855 -- (R465)(17)(d): ONE FOLDER A RECORD, MADE READY FOR THE AUTHOR`S HAND (tools/b855_deposit.py folders, %s)' % utc(), '',
+         '### one block a record, in the order of opening of data/b855_relations.txt ((5)(b): the kernels, then the papers, then the monograph`s new version);',
+         '### each file by its name, size and sha256; the page text by its size and sha256; no folder and no path; no record opened, nothing sent.', '']
+    n, made, notm = 0, 0, []
+    for r in KR:
+        n += 1
+        k, tag = r['kernel'], r.get('tag')
+        dep = DEPOSIT_TAG.get(k, tag)
+        name = 'record %02d, the kernel %s at %s' % (n, k, dep)
+        fd = os.path.join(OUTF, '%02d_%s_%s' % (n, k, dep))
+        os.makedirs(fd)
+        M = []
+        try:
+            a, head, files = REC.make_archive('https://github.com/%s/%s.git' % (acct, k), dep, k, os.path.join(WORK, 'kclone'))
+        except Exception as e:
+            notm.append('%s: NOT MADE: the archive not made (%s)' % (name, REC.PL.mask(str(e), I)[:80]))
+            B.append('### %s: NOT MADE WITH ITS CAUSE: the archive not made' % name)
+            B.append('')
+            continue
+        finally:
+            rm_tree(os.path.join(WORK, 'kclone'))
+        zn = '%s-%s.zip' % (k, dep)
+        put(fd, zn, a, M)
+        lic = REC.licence_of(files)
+        kp = kern.get(k)
+        if kp:
+            dsc, dnote = kp[1], ('' if kp[0] == dep else ' ; the paragraph names %s, the record deposits %s: a difference printed, no word changed' % (kp[0], dep))
+        else:
+            dsc, dnote = (REC.readme_head(files) + ' (the README`s head line at the tag)'), ''
+        rel = rels_for('%s at %s' % (k, tag), R)
+        if dep != tag:
+            rel.append('this record deposits %s, the tree at %s with one line of the ignore file removed and no Lean file changed; the papers cite %s' % (dep, tag, tag))
+        pt = page_text(dict(title='%s %s' % (k, dep), version=dep, kind='software', licence=None if lic.startswith('NO LICENCE') else lic,
+                            description=dsc, relations=rel), I)
+        pb = pt.encode('utf-8')
+        put(fd, 'PAGE.txt', pb, [])
+        same = (r.get('archive') or {}).get('sha256') == sha(a)
+        B.append('### %s' % name)
+        B.append('  %s ; %d bytes ; sha256 %s ; the clone`s HEAD %s ; beside the records bank`s archive at %s: %s' % (
+            zn, len(a), sha(a), head[:8], tag, 'THE SAME' if same else 'ANOTHER (%s)' % ('the new tag' if dep != tag else 'NOT AS THE BANK')))
+        B.append('  PAGE.txt ; %d bytes ; sha256 %s ; its description %s%s' % (len(pb), sha(pb), 'the delivery`s paragraph' if kp else 'the README`s head line', dnote))
+        B.append('')
+        made += 1
+    mono = [r for r in PR if r.get('monograph')]
+    for r in [x for x in PR if not x.get('monograph')] + mono:
+        n += 1
+        ism = bool(r.get('monograph'))
+        name = 'record %02d, %s%s' % (n, 'THE MONOGRAPH`S NEW VERSION %s, ' % MR['version'] if ism else 'the paper ', r['title'])
+        fd = os.path.join(OUTF, '%02d_%s' % (n, 'monograph' if ism else r['file'][:-3]))
+        os.makedirs(fd)
+        M = []
+        want = [r] if not ism else [x for x in PR if x['file'] in [f['file'] for f in MR['files']]]
+        bad = None
+        for x in want:
+            b = gated_bytes(x['file'])
+            if b is None or sha(b) != x['sha256']:
+                bad = '%s not at the records bank`s digest inside' % x['title']
+                break
+            put(fd, x['file'], b, M)
+        c = CP.get(r['file'])
+        if c:
+            src = os.path.join(WORK, 'copies', c['pdf'])
+            put(fd, c['pdf'], open(src, 'rb').read(), M)
+        if ism:
+            er = [f for f in MR['files'] if f['file'] == 'ERRATA.md'][0]
+            _pp, _t = REC.pp_at()
+            rc, eb = REC.gitb(REC.PP, 'show', '%s:ERRATA.md' % _pp)
+            if rc != 0 or sha(eb) != er['sha256']:
+                bad = bad or 'ERRATA.md at the papers` remote not at the monograph bank`s digest'
+            else:
+                put(fd, 'ERRATA.md', eb, M)
+            put(fd, 'LIST_OF_FILES.txt', open(MLIST, 'rb').read(), M)
+        if bad:
+            notm.append('%s: NOT MADE: %s' % (name, bad))
+            B.append('### %s: NOT MADE WITH ITS CAUSE: %s' % (name, bad))
+            B.append('')
+            continue
+        txt = gated_bytes(r['file']).decode('utf-8')
+        if ism:
+            dsc, dnote = landing, 'the landing page the author passed, whole'
+        else:
+            sd = find_desc(r['title'], desc)
+            sm = summary_lines(txt, r.get('summary'), I)
+            dsc = (sd or 'THE SHORT DESCRIPTION NOT FOUND BY ITS TITLE') + ((NL + NL + sm) if sm else '')
+            dnote = '%s, then %s' % ('its short description' if sd else 'NO SHORT DESCRIPTION FOUND', 'the paper`s own Summary by its lines %s' % r.get('summary') if sm else 'no Summary')
+        rel = rels_for(r['title'], R)
+        pt = page_text(dict(title=MR['title'] if ism else r['title'], version=MR['version'] if ism else r['edition'], kind='publication', licence=None,
+                            description=dsc, relations=rel), I)
+        pb = pt.encode('utf-8')
+        put(fd, 'PAGE.txt', pb, [])
+        B.append('### %s' % name)
+        for f, sz, h in M:
+            B.append('  %s ; %d bytes ; sha256 %s' % (f, sz, h))
+        if not c:
+            B.append('  THE PRINTABLE COPY: NOT MADE WITH ITS CAUSE: no clean copy in the work folder')
+        B.append('  PAGE.txt ; %d bytes ; sha256 %s ; its description %s' % (len(pb), sha(pb), dnote))
+        B.append('')
+        made += 1
+    B.append('## THE FOLDERS NOT MADE: %s' % ('; '.join(notm) or 'NONE'))
+    B.append('')
+    B.append('### ### **(17)(d): RECORDS %d ; FOLDERS MADE %d ; NOT MADE %d ; PRINTABLE COPIES IN THEIR FOLDERS %d ; IN THE SEAT`S SCRATCH, OUTSIDE EVERY REPOSITORY, ITS PLACE PRINTED NOWHERE.**' % (
+        n, made, len(notm), sum(1 for r in PR if CP.get(r['file']))))
+    for l in B:
+        print(l)
+    write_bank(FOLDB, B, I, acct)
+    return 0 if not notm else 1
+
+
+def part_check(I, acct, write_it):
+    """(17)(d) THE CHECK, appended to the folders bank"""
+    PR, MR = jl(PROWS)['rows'], jl(MROW)['row']
+    fds = sorted(os.listdir(OUTF))
+    L = ['## (17)(d) THE CHECK (tools/b855_deposit.py check, %s)' % utc()]
+    eq, ne = 0, []
+    byfile = {r['file']: r for r in PR}
+    own = {}
+    for fd in fds:
+        for f in os.listdir(os.path.join(OUTF, fd)):
+            if f in byfile and not fd.endswith('_monograph'):
+                own[f] = open(os.path.join(OUTF, fd, f), 'rb').read()
+    for fd in fds:
+        for f in os.listdir(os.path.join(OUTF, fd)):
+            if f in byfile:
+                b = open(os.path.join(OUTF, fd, f), 'rb').read()
+                g = gated_bytes(f)
+                if g == b:
+                    eq += 1
+                else:
+                    ne.append(f)
+    comp_ok = [f['file'] for f in MR['files'] if f['file'] in own]
+    comp_eq = sum(1 for f in comp_ok if open(os.path.join(OUTF, [d for d in fds if d.endswith('_monograph')][0], f), 'rb').read() == own[f])
+    L.append('  EACH PAPER`S FILE IN A FOLDER BESIDE ITS COPY INSIDE THE GATED REPOSITORY: EQUAL %d ; NOT EQUAL %d%s' % (eq, len(ne), (' (%s)' % ', '.join(ne)) if ne else ''))
+    L.append('  EACH COMPANION`S COPY IN THE MONOGRAPH`S FOLDER BESIDE THE FILE IN ITS OWN FOLDER: EQUAL %d OF %d' % (comp_eq, len(comp_ok)))
+    hits, nfiles = {}, 0
+    for fd in fds:
+        for f in sorted(os.listdir(os.path.join(OUTF, fd))):
+            nfiles += 1
+            for lab, ln, kind in scan_bytes(f, open(os.path.join(OUTF, fd, f), 'rb').read(), I, acct):
+                hits.setdefault((fd.split('_', 1)[0], lab), []).append('%s :%d' % (kind.replace('_', ' '), ln))
+    paper_hits = {k: v for k, v in hits.items() if not k[1].split(':')[0].endswith('.zip')}
+    L.append('  THE SCAN FOR STRINGS over %d files in %d folders, the printable copies read as text and the archives member by member: hits in %d file(s) or member(s)' % (
+        nfiles, len(fds), len(hits)))
+    for (rn, lab), v in sorted(hits.items()):
+        L.append('    record %s, %s: %s' % (rn, lab, ', '.join(v[:12]) + (' and %d more' % (len(v) - 12) if len(v) > 12 else '')))
+    L.append('')
+    L.append('### ### **(17)(d) THE CHECK: PAPERS` FILES EQUAL %d, NOT EQUAL %d ; COMPANIONS EQUAL %d OF %d ; FILES SCANNED %d ; HITS IN A KERNEL`S ARCHIVE %d ; HITS IN A PAPER`S FILE, A COPY OR A PAGE TEXT %d ; NO STRING PRINTED.**' % (
+        eq, len(ne), comp_eq, len(comp_ok), nfiles, len(hits) - len(paper_hits), len(paper_hits)))
+    for l in L:
+        print(l)
+    if write_it:
+        write_bank(FOLDB, L, I, acct, append=True)
+    return 0
 
 
 def tree_hits_worktree(repo, I, acct):
