@@ -328,6 +328,12 @@ def readback(d, S, R=None):
             same = re.sub(r'\s+', ' ', HTML.unescape(re.sub(r'<[^>]+>', ' ', a))).strip() == re.sub(r'\s+', ' ', HTML.unescape(re.sub(r'<[^>]+>', ' ', b))).strip()
         else:
             same = (a == b) or (a in (None, []) and b in (None, []))
+        if k == 'license' and a is None and b == ZDEFAULT and F['LICENCE'].startswith('NO LICENCE FILE'):
+            # ### mended after the trial (R466)(18)(c): the kernel holds no licence file and none is sent; Zenodo gives an open record its
+            # ### default (the page for developers: the licence defaults to cc-by), so the draft cannot stand without one ((18)(a): the page governs,
+            # ### the difference printed). Neither SAME nor DIFFERS: its own class, counted apart, and brought to the root's question.
+            rows.append(('field license', 'ZENODO`S DEFAULT', 'none sent, the kernel holding no licence file ; Zenodo set %s on the open draft ; for the author to set before publishing' % b))
+            continue
         rows.append(('field %s' % k, 'SAME' if same else 'DIFFERS', '' if same else ('the page`s %s, the draft`s %s' % (str(a)[:60], str(b)[:60]))))
     C = creators()
     got = [{'name': c.get('name'), 'orcid': c.get('orcid'), 'affiliation': c.get('affiliation')} for c in (m.get('creators') or [])]
@@ -342,6 +348,7 @@ def readback(d, S, R=None):
 
 
 ACTION_WORDS = ('actions', 'publish', 'newversion', 'discard', '/edit')
+ZDEFAULT = 'cc-by-4.0'   # ### Zenodo's default licence of an open record sent none, as the trial read it
 
 
 def search():
@@ -427,10 +434,21 @@ def main(argv):
             ok = make(d, S)
             rows = readback(d, S)
             dif = [w for w, v, _e in rows if v in ('DIFFERS', 'NOT READ', 'NOT MADE')]
-            print('    read back: %s%s' % ('SAME' if not dif else 'DIFFERS', (' (%s)' % '; '.join(dif)) if dif else ''))
+            zd = sum(1 for _w, v, _e in rows if v == 'ZENODO`S DEFAULT')
+            print('    read back: %s%s%s' % ('SAME' if not dif else 'DIFFERS', (' (%s)' % '; '.join(dif)) if dif else '',
+                                         ' ; THE LICENCE AT ZENODO`S DEFAULT' if zd else ''))
             bad += (not ok) or bool(dif)
         print('### ### **THE %s: %d ; MADE AND READ SAME %d ; NOT AS WANTED %d ; CALLS %d.**' % (part.upper(), len(ds), len(ds) - bad, bad, len(CALLS)))
         return 0 if not bad else 1
+    if part == 'reread':
+        d = [x for x in folders() if x.startswith(argv[1])][0]
+        rows = readback(d, S)
+        for w, v, e in rows:
+            print('    %s: %s %s' % (w, v, e))
+        dif = sum(1 for _w, v, _e in rows if v in ('DIFFERS', 'NOT READ', 'NOT MADE'))
+        zd = sum(1 for _w, v, _e in rows if v == 'ZENODO`S DEFAULT')
+        print('### ### **THE DRAFT %s READ AGAIN: READ BACK %s (DIFFERS %d) ; ZENODO`S DEFAULT %d ; CALLS %d.**' % (d[:2], 'SAME' if not dif else 'DIFFERS', dif, zd, len(CALLS)))
+        return 0 if not dif else 1
     if part == 'remake':
         d = [x for x in folders() if x.startswith(argv[1])][0]
         x = S['drafts'].get(d)
@@ -536,7 +554,7 @@ def readback_all(S):
          '### one block a record, in the order of opening of data/b855_relations.txt; each draft read from Zenodo and set beside its folder in its lasting place;',
          '### each file by its name, size and the md5 checksum Zenodo gives, computed in the same kind over the folder`s file; each field beside the page text;',
          '### the creator SAME or DIFFERS with no value; no name, no identifier of a person, no folder and no path. NOTHING IS PUBLISHED.', '']
-    tot = dict(made=0, same=0, differs=0, notmade=0)
+    tot = dict(made=0, same=0, differs=0, notmade=0, zdefault=0)
     for d in folders():
         F = page(d)
         L.append('### record %s, %s' % (d[:2], F['TITLE']))
@@ -553,14 +571,15 @@ def readback_all(S):
         for w, v, e in rows:
             L.append('  %s: %s%s' % (w, v, (' (%s)' % e) if e else ''))
             dif += v in ('DIFFERS', 'NOT READ')
+            tot['zdefault'] += v == 'ZENODO`S DEFAULT'
         st, js = call('GET', API + '/deposit/depositions/' + x['id'])
         rel = ((js or {}).get('metadata') or {}).get('related_identifiers') or []
         L.append('  the relations set: %d (%s)' % (len(rel), ', '.join(sorted({r.get('relation') for r in rel})) or 'none'))
         L.append('  READ BACK: %s' % ('SAME' if not dif else 'DIFFERS %d' % dif))
         tot['same' if not dif else 'differs'] += 1
         L.append('')
-    L.append('### ### **(18)(f): RECORDS %d ; DRAFTS MADE %d, NOT MADE %d ; READ BACK SAME %d, DIFFERS %d ; EACH A DRAFT NOT PUBLISHED ; CALLS %d.**' % (
-        len(folders()), tot['made'], tot['notmade'], tot['same'], tot['differs'], len(CALLS)))
+    L.append('### ### **(18)(f): RECORDS %d ; DRAFTS MADE %d, NOT MADE %d ; READ BACK SAME %d, DIFFERS %d ; THE LICENCE AT ZENODO`S DEFAULT %d ; EACH A DRAFT NOT PUBLISHED ; CALLS %d.**' % (
+        len(folders()), tot['made'], tot['notmade'], tot['same'], tot['differs'], tot['zdefault'], len(CALLS)))
     t = NL.join(L) + NL
     if re.search(r'\d{4}-\d{4}-\d{4}-\d{3}[\dX]', t) or re.search(r'(?i)[a-z]:[\\/]|/users/', t):
         sys.exit('### AN IDENTIFIER OF A PERSON OR A PATH IN THE BANK: NOTHING WRITTEN')
