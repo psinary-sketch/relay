@@ -1,0 +1,242 @@
+b855 -- (R465)(5)(d): EACH SENTENCE AND CELL A KEY OF GROUP D WROTE SET BESIDE WHAT CARRIES IT, EVERY KEY OF THE GROUP (10), by b847`s scratch under this act`s name, the five parts of (R457)(5)(d) standing as written there, with (R465)(5)(d)(iii) at the three keys it names; no key of this act removes; run after the gates and the entries of (6), by the order of (R465)(3)(e)
+
+### the editions read at the papers` HEAD 411edfc6, each key placed by part 2`s keys replayed over its source and the composition checked equal
+### to part 2`s digest and to the edition; each row`s Claim, Grade and Status cells from the edition`s own Correspondence; part (i) the
+### seat`s read by hand with its reason, the statements of the kernel printed beside it, NOT APPLICABLE where the needle of (i) finds
+### nothing compiled, counted apart; part (ii) at every unit, NOT APPLICABLE where it names none of the names; part (iii) the labels at each
+### body sentence and glossary entry, and at every key the needle of "places, confines or decides the zeros by itself", each hit read by
+### hand; part (iv) the seven by name and letter, and "instruction" with "class", each hit not read by its needle read by hand; part (v)
+### the form of a label, each hit of its needle and each label the key wrote or moved read by hand beside its row. A DIFFERS
+### stops no paper: it is an item of that paper`s gate by (6)(b). No zero`s value in any line here; a decimal figure other than a version
+### or a real part to four places masked <figure>.
+
+## THE PLANTED CONTROLS, RUN FIRST
+  AS WANTED | (ii) body: ζ_K named beside a label in brackets without "classical" reads DIFFERS
+  AS WANTED | (ii) body: the same with "classically" reads SAME
+  AS WANTED | (ii) body: the same citing its source (Hecke 1917) reads SAME
+  AS WANTED | (ii) body: L(Δ, s) beside a Lean name without "classical" or a source reads DIFFERS
+  AS WANTED | (ii) body: L(s, ψ) with nothing compiled beside it reads NOT APPLICABLE
+  AS WANTED | (ii) cell: a Grade cell naming the Dedekind zeta function without "classical" reads DIFFERS
+  AS WANTED | (ii) cell: the same cell with "is classical and" reads SAME
+  AS WANTED | (ii) cell: a Status cell naming no name reads NOT APPLICABLE
+  AS WANTED | (iii) alone: "The functional equation by itself confines the zeros to the strip." is a hit
+  AS WANTED | (iii) alone: "The Euler product places the zeros in the strip." (no "by itself") is no hit
+  AS WANTED | (iii) alone v3: "the arithmetic sides differ in the prime term alone" is a hit of v3 and of no v2
+  AS WANTED | (iii) labels: a label as the subject of a clause reads DIFFERS
+  AS WANTED | (iii) labels: a Lean name outside brackets reads DIFFERS
+  AS WANTED | (iii) labels: the meaning in words with its labels in brackets reads SAME
+  AS WANTED | (iv) letters: "the theta function's law (C₄)" reads SAME
+  AS WANTED | (iv) letters: "the Euler product (C₄)" reads CHECK, the name of C2
+  AS WANTED | (iv) letters: "the modular law (C₄)" reads CHECK, the letter not after its name
+  AS WANTED | (iv) letters: in The Exclusion Argument "the Hadamard product (C7)" reads SAME and a row label C14 reads none
+  AS WANTED | (iv) letters: "C₂ (Euler product) + C₃ (functional equation)" reads SAME twice, the letter and then its name
+  AS WANTED | (iv) letters: "C₂ (functional equation)" reads CHECK
+  AS WANTED | (iv) letters: "(C₁ to C₇)" reads SAME twice, a range
+  AS WANTED | (iv) class: "each class is a set of instructions" reads SAME in the sentence
+  AS WANTED | (iv) class: "the class of the instruction" with nothing above reads CHECK
+  AS WANTED | (iv) class: a sentence with "instruction" and no "class" reads none
+  AS WANTED | the unit reader takes the key`s sentence alone, not its neighbour
+  AS WANTED | the unit reader takes a table row whole and names the cell the span touches
+  AS WANTED | the mask: a figure of five places masked, a real part to four places and a version kept
+  AS WANTED | the replay: each of the seven compositions at part 2`s digest and equal to the edition at HEAD (7 of 7)
+  AS WANTED | the Correspondence read in each of the seven editions (rows: 73, 43, 20, 20, 18, 12, 39)
+  AS WANTED | (v) place: a label straight after a numeral, "is 2 (C5)", reads CHECK
+  AS WANTED | (v) place: a label after a formula`s Greek letter, "Λ_ψ (C41)", reads CHECK
+  AS WANTED | (v) place: a label after a word, "the criterion (C41) holds", reads SAME
+  AS WANTED | (v) row: a label the key wrote that is no row of the paper, (Q99), reads CHECK
+  AS WANTED | (v) place: a label after the token λ_n, "λ_n (C41)", reads CHECK ((R456)(5)(d)(v), b845 defect (i))
+  AS WANTED | (v) place: a label after a word holding a subscript, "ζ_K (C41)", reads CHECK
+  AS WANTED | (v) none: a sentence with no label in brackets reads none
+
+## THE KERNEL, READ ONCE AT THE TAGS THE PAPERS CITE: each statement from its declaration line to the line that opens its proof (a definition whole, to its blank line)
+  none_produce at SIDE-kernel v1.12, Bridge/TheBridgeComplete.lean (row THE_UNCONDITIONAL F7) :198 ; declared on that line True ; figures masked 0
+      theorem none_produce :
+          forall c : MechanismClass, ¬(produces_offline c) := by
+  produces_offline at SIDE-kernel v1.12, Bridge/TheBridgeComplete.lean (row THE_UNCONDITIONAL F7) :157 ; declared on that line True ; figures masked 0
+      noncomputable def produces_offline : MechanismClass -> Prop
+        | .C1_schwarz => ∃ σ : Real, σ ≠ 1 / 2 ∧ σ = 1 - σ
+        | .C2_euler => ∃ σ : Real, σ ≠ 1 / 2 ∧ -σ = -(1 - σ)
+        | .C3_functional_eq => ∃ σ : Real, σ ≠ 1 / 2 ∧ (1 - σ) = σ
+        | .C4_modular => ∃ σ : Real, σ ≠ 1 / 2 ∧ 1 - σ = σ
+        | .C5_spectral => ∃ σ : Real, σ ≠ 1 / 2 ∧ σ - 1 / 2 = 0
+        | .C6_cauchy_riemann =>
+            ∃ σ : Real, σ ≠ 1 / 2 ∧ techne_kernel_voice3b.zero_codimension σ = 1
+        | .C7_hadamard => ∃ σ : Real, hadamard_contrib σ ≠ hadamard_contrib (1 / 2)
+  none_produce at SIDE-kernel v1.12, Bridge/TheBridgeComplete.lean (row THE_EXCLUSION E4 (read above)) :198 ; declared on that line True ; figures masked 0
+      theorem none_produce :
+          forall c : MechanismClass, ¬(produces_offline c) := by
+  none_produce at SIDE-kernel v1.12, Bridge/TheBridgeComplete.lean (row WEIL_POSITIVITY C27 (read above)) :198 ; declared on that line True ; figures masked 0
+      theorem none_produce :
+          forall c : MechanismClass, ¬(produces_offline c) := by
+  lam_nonneg_of_nonneg at SIDE-li-map v0.1.1, PrimeLedgerPositivity.lean (row A_Place_to_Stand S8) :70 ; declared on that line True ; figures masked 0
+      theorem lam_nonneg_of_nonneg (η : Nat → Int) (hη : NonnegStream η) (n : Nat) :
+          0 ≤ lam η n := by
+  h2_sign_iff_rh at SIDE-explicit-formula v0.63, SIDEExplicitFormula/Seam.lean (row BALANCE P1) :101 ; declared on that line True ; figures masked 0
+      theorem h2_sign_iff_rh : h2_sign ↔ RiemannHypothesis := ⟨h2_sign_imp_rh_holds, rh_imp_h2_sign⟩
+
+## (iv): THE PAPERS` OWN TABLES OF THE SEVEN, read from each edition (a cell that is a letter, the name in the next cell), set beside (4)(c)`s names
+  (4)(c)`s names: C1 the real coefficients ; C2 the Euler product ; C3 the functional equation ; C4 the theta function's law ; C5 the spectral reading ; C6 the Cauchy–Riemann equations ; C7 the Hadamard product
+
+## (4)(c): THE CORRESPONDENCE ROWS OF EACH SOURCE AND EDITION SET BESIDE EACH OTHER, BY LABEL: the Claim, the Declaration and the grade`s own word; the cells the keys changed counted by column
+  A_Place_to_Stand_v7_39.md | rows 73 -> 73 | Claim, Declaration, grade`s word: CHANGED at T8 :1896, T8 :1897, T8 :1898, T8 :1899, T8 :1900, T8 :1901, T8 :1902, T8 :1903, I5 :1918, L1 :1925 | cells changed by column: Claim 10, Declaration 10, File and line 10, Grade 8, Status 9
+  WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_23.md | rows 43 -> 43 | Claim, Declaration, grade`s word: EQUAL | cells changed by column: Status 1
+  Which_Structure_Confines_v3_1_27.md | rows 20 -> 20 | Claim, Declaration, grade`s word: EQUAL | cells changed by column: none
+  BALANCE_AND_POSITIVITY_v1_0_22.md | rows 20 -> 20 | Claim, Declaration, grade`s word: EQUAL | cells changed by column: none
+  THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_19.md | rows 18 -> 18 | Claim, Declaration, grade`s word: EQUAL | cells changed by column: Status 1
+  Third_Identity_Element_v4_19.md | rows 12 -> 12 | Claim, Declaration, grade`s word: EQUAL | cells changed by column: none
+  THE_UNCONDITIONAL_SURROUND_v1_24.md | rows 39 -> 39 | Claim, Declaration, grade`s word: EQUAL | cells changed by column: Status 1
+
+## (4)(c), READ A SECOND WAY: THE ROWS THAT NAME A DECLARATION, SOURCE AND EDITION COMPARED AS MULTISETS OF WHOLE LINES (a label standing in two tables is no false CHANGED here)
+  A_Place_to_Stand_v7_39.md | rows 76 -> 76 | rows only in the source 0, only in the edition 0
+  WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_23.md | rows 43 -> 43 | rows only in the source 1, only in the edition 1
+     EDITION :74 C27 | the columns differing from the source`s row of that label: [[6]]
+  Which_Structure_Confines_v3_1_27.md | rows 20 -> 20 | rows only in the source 0, only in the edition 0
+  BALANCE_AND_POSITIVITY_v1_0_22.md | rows 20 -> 20 | rows only in the source 0, only in the edition 0
+  THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_19.md | rows 18 -> 18 | rows only in the source 1, only in the edition 1
+     EDITION :152 E4 | the columns differing from the source`s row of that label: [[6]]
+  Third_Identity_Element_v4_19.md | rows 12 -> 12 | rows only in the source 0, only in the edition 0
+  THE_UNCONDITIONAL_SURROUND_v1_24.md | rows 39 -> 39 | rows only in the source 1, only in the edition 1
+     EDITION :169 F7 | the columns differing from the source`s row of that label: [[6]]
+  ROWS CHANGED IN ALL, READ THIS WAY: 3 (each row only on one side printed above; the count read from the editions against their sources at the papers` HEAD)
+
+## PS-D1 | A_Place_to_Stand_v7_39.md :1034 | the place at :1034 of the edition now inside | (R465), [W35]: the places b854's gates printed beside the items, their sisters and three small mends of fact
+  WHAT THE KEY WROTE: t_nonneg`; that Li's map carries a nonnegative sequence to nonnegative values is compiled, S8, a statement of the prime channel taken alone). At the contro
+  :1034 BODY: At ζ the prime side has one sign: Λ(n) ≥ 0 (Mathlib's `ArithmeticFunction.vonMangoldt_nonneg`; that Li's map carries a nonnegative sequence to nonnegative values is compiled, S8, a statement of the prime channel taken alone).
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+    (v) S8: CHECK -- the bracket straight after "ign: Λ(n) ≥ 0"
+  :1034 BODY: At the control it has not: the coefficients of its logarithmic derivative are not carried on the prime powers, and one is negative at 48.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": 1 hit of v3 (v1 0, v2 0), each read by hand
+    HIT (v3): t_nonneg`; that Li's map carries a nonnegative sequence to nonnegative values is compiled, S8, a statement of the prime channel taken alone).
+    THE SEAT`S READ: SAME -- the hit "alone" is of the prime channel taken alone, a statement of one channel; it says of no instruction that it places, confines or decides the zeros
+  ITS ROW S8 (the edition`s table :1944) -- Claim: A nonnegative stream gives nonnegative coefficients
+    Declaration: `LiLinearMap.lam_nonneg_of_nonneg`
+    Grade: DERIVES
+    Status: derived; cited at step (9) of Chapter 19 beside Mathlib's Λ(n) ≥ 0
+  (v) THE HITS OF THE NEEDLE, READ BY HAND: :1034 S8 the bracket straight after "ign: Λ(n) ≥ 0"
+    THE SEAT`S READ: SAME -- the bracket after "Lambda(n) >= 0" opens with Mathlib`s statement named in words ("Mathlib`s `ArithmeticFunction.vonMangoldt_nonneg`"), which the key did not write; the label S8 the key wrote stands after the words "is compiled," and not after a formula, and reads as a pointer, not as part of the formula
+  (v) THE LABELS THE KEY WROTE OR MOVED, EACH ROW`S CLAIM READ BESIDE THE SENTENCE BY HAND: S8
+    THE SEAT`S READ: SAME -- S8`s claim "A nonnegative stream gives nonnegative coefficients" and its declaration lam_nonneg_of_nonneg beside "Li`s map carries a nonnegative sequence to nonnegative values": the coefficients of the claim are the values of the map; the sentence says no more than the declaration
+  (iii) BESIDE THE CRITERION PAPER`S OWN WORDS ((R465)(5)(d)(iii)): SAME -- the key says of S8 that it is a statement of the prime channel taken alone and says of no statement that it holds of the Li coefficients of zeta; it does not say where the Hypothesis stands; the criterion paper gives the inequality as compiled equivalent to the Hypothesis (:15, h2_sign_iff_rh)
+  (i) SAME -- (the gate read data/b855_gate_read_APTS.txt) lam_nonneg_of_nonneg (SIDE-li-map v0.1.1, printed above): for a stream eta : Nat -> Int with NonnegStream eta, 0 <= lam eta n for every n; the sentence says that Li`s map carries a nonnegative sequence to nonnegative values, as the statement does, and that it is a statement of the prime channel taken alone, as the kernel`s comment over it says (it reaches the edge of the strip and no further). Row S8`s claim cell ("A nonnegative stream gives nonnegative coefficients") stands as before and is printed beside the items at the gate.
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) SAME
+
+## WP-D1 | WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_23.md :33 | the place at :33 of the edition now inside | (R465), [W35]: the places b854's gates printed beside the items, their sisters and three small mends of fact
+  WHAT THE KEY WROTE: tatements about a real σ, the same at every function that carries the instruction: the kerne
+  :33 BODY: These are statements about a real σ, the same at every function that carries the instruction: the kernel's check of each class, and the zero of Z off the line, are both compiled and do not meet.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+    (iv) "instruction" with "class": CHECK -- neither the sentence nor the paper above says how class and instruction stand
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (iv) THE HITS NOT READ BY THE NEEDLE, READ BY HAND: :33 class neither the sentence nor the paper above says how class and instruction stand
+    THE SEAT`S READ: SAME -- the paper says above in the same paragraph how class and instruction stand (:33): the specification is read as seven instructions, "which the kernel defines as its type of mechanism classes", one class an instruction
+  (iii) BESIDE THE CRITERION PAPER`S OWN WORDS ((R465)(5)(d)(iii)): SAME -- the key changes no sentence on where the Hypothesis stands; it says the conditions are statements about a real sigma, the same at every function that carries the instruction, and the clause after the colon stands as it was; it says of no statement that it holds at zeta
+  (i) SAME -- (the gate read data/b855_gate_read_OPP.txt) produces_offline (SIDE-kernel v1.12, printed above) defines each class`s condition as a statement on a real sigma alone ("exists sigma : Real, sigma /= 1/2 and ..." for C1 to C6, the Hadamard contribution`s constancy in sigma for C7), naming no function, and none_produce (printed above) gives that none holds; a condition on a real sigma stated of the instruction is the same at every function whose specification carries it, as The Unconditional Surround`s reach table says of F3 to F7 (:220) since b854.
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) SAME ; (v) NOT APPLICABLE
+
+## WP-D2 | WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_23.md :74 | the place at :74 of the edition now inside | (R465), [W35]: the places b854's gates printed beside the items, their sisters and three small mends of fact
+  WHAT THE KEY WROTE: statement about a real σ, the same at every function that carries the instruction |
+  :74 ROW C27, the cell the key wrote: Status
+    CELL Status: derived for the conditions as defined; a statement about a real σ, the same at every function that carries the instruction
+    (ii) NOT APPLICABLE -- names none of the names
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  ITS ROW C27 (the edition`s table :74) -- Claim: no class's condition holds
+    Declaration: `none_produce`
+    Grade: DERIVES for C₁ to C₄; ENCODES-CONCLUSION for C₅, whose condition is defined as σ − 1/2 = 0; DERIVES at the level of the model for C₆; ENCODES-CONCLUSION for C₇
+    Status: derived for the conditions as defined; a statement about a real σ, the same at every function that carries the instruction
+  (i) SAME -- (the gate read data/b855_gate_read_OPP.txt) row C27, none_produce at SIDE-kernel v1.12: its Status cell now says the conditions are a statement about a real sigma, the same at every function that carries the instruction; produces_offline (SIDE-kernel v1.12, printed above) defines each class`s condition as a statement on a real sigma alone ("exists sigma : Real, sigma /= 1/2 and ..." for C1 to C6, the Hadamard contribution`s constancy in sigma for C7), naming no function, and none_produce (printed above) gives that none holds; a condition on a real sigma stated of the instruction is the same at every function whose specification carries it, as The Unconditional Surround`s reach table says of F3 to F7 (:220) since b854.
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## WS-D1 | Which_Structure_Confines_v3_1_27.md :123 | the place at :123 of the edition now inside | (R465), [W35]: the places b854's gates printed beside the items, their sisters and three small mends of fact
+  WHAT THE KEY WROTE: stein functions of class number above 1 lack this: witho
+  :123 BODY: Epstein functions of class number above 1 lack this: without unique factorization, there is no product, no nonvanishing for σ > 1, and no zero-free region.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- (the gate read data/b855_gate_read_WSC.txt) the paper`s opening says it of class number above 1; at class number 1 the Epstein function of the form is the Dedekind zeta function of its field, classically a product over prime ideals; above 1 the form`s function has no Euler product, so no nonvanishing for sigma > 1 and no zero-free region from it, as the sentence now says. [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## BP-D1 | BALANCE_AND_POSITIVITY_v1_0_22.md :106 | the place at :106 of the edition now inside | (R465), [W35]: the places b854's gates printed beside the items, their sisters and three small mends of fact
+  WHAT THE KEY WROTE: he inequality (§2).
+  :106 BODY: What carries the Hypothesis is the inequality (§2).
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (iii) BESIDE THE CRITERION PAPER`S OWN WORDS ((R465)(5)(d)(iii)): SAME -- the key says the inequality carries the Hypothesis, as the criterion paper says (:15: "the located statement: the one statement at which the Hypothesis rests"; h2_sign_iff_rh, compiled in both directions); it says of no statement that it holds at zeta
+  (i) SAME -- (the gate read data/b855_gate_read_BAL.txt) §2 (Two statements about the primes, :17) states the inequality as Positivity (P1, :21), whose row P1 names h2_sign_iff_rh (SIDE-explicit-formula v0.63, printed above: h2_sign <-> RiemannHypothesis); §5 is on what a finite range can show; the pointer now names the section that states what carries the Hypothesis. [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## EX-D1 | THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_19.md :76 | the place at :76 of the edition now inside | (R465), [W35]: the places b854's gates printed beside the items, their sisters and three small mends of fact
+  WHAT THE KEY WROTE:  specification, classically a sum of two pro
+  :76 BODY: At the control the theorem holds as it holds at ξ: the zero off the line has a cause in the control's own specification, classically a sum of two products where ζ has one (*A Place to Stand*, §<figure>).
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- (the gate read data/b855_gate_read_EXCL.txt) A Place to Stand v7.39 §10.4 (:517): the control is classically (2/3)(zeta_K + 2 L(s, psi)), a sum of two products where zeta has one; the identification is the classical one and no compiled statement, and the sentence now says classically. [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## EX-D2 | THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_19.md :152 | the place at :152 of the edition now inside | (R465), [W35]: the places b854's gates printed beside the items, their sisters and three small mends of fact
+  WHAT THE KEY WROTE:  defined; about a real σ, the same at every function that carries the instruction |
+  :152 ROW E4, the cell the key wrote: Status
+    CELL Status: derived for the conditions as defined; about a real σ, the same at every function that carries the instruction
+    (ii) NOT APPLICABLE -- names none of the names
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  ITS ROW E4 (the edition`s table :152) -- Claim: No class's condition holds off 1/2
+    Declaration: `none_produce`
+    Grade: DERIVES for C₁ to C₄; ENCODES-CONCLUSION for C₅, whose condition is defined as σ − 1/2 = 0; DERIVES at the level of the model for C₆; ENCODES-CONCLUSION for C₇
+    Status: derived for the conditions as defined; about a real σ, the same at every function that carries the instruction
+  (i) SAME -- (the gate read data/b855_gate_read_EXCL.txt) row E4, none_produce at SIDE-kernel v1.12: its Status cell takes the words of C27 and of the reach table; produces_offline (SIDE-kernel v1.12, printed above) defines each class`s condition as a statement on a real sigma alone ("exists sigma : Real, sigma /= 1/2 and ..." for C1 to C6, the Hadamard contribution`s constancy in sigma for C7), naming no function, and none_produce (printed above) gives that none holds; a condition on a real sigma stated of the instruction is the same at every function whose specification carries it, as The Unconditional Surround`s reach table says of F3 to F7 (:220) since b854.
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## TI-D1 | Third_Identity_Element_v4_19.md :128 | the place at :128 of the edition now inside | (R465), [W35]: the places b854's gates printed beside the items, their sisters and three small mends of fact
+  WHAT THE KEY WROTE: · vₙ for every n ≥ 0, so multiplicat
+  :128 BODY: v₋ₙ = i · vₙ for every n ≥ 0, so multiplication by i carries v through v, iv, −v, −iv in a cycle of order 4.
+    (ii) NOT APPLICABLE -- names none of the names
+    (iii) labels SAME -- every label and Lean name in brackets, none after a formula`s sign
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- (the gate read data/b855_gate_read_THIRD.txt) the Definition (:110) and the Proposition (:120, Phase symmetry: v_-n = i v_n for every n >= 0): v_-n = i v_n holds for n > 0 and at n = 0 (both sides 0) and fails for n < 0; the sentence now says for every n >= 0, as the Proposition and A Place to Stand §4.2 say. [BY THE NEEDLE OF (i), COUNTED APART]
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## US-D1 | THE_UNCONDITIONAL_SURROUND_v1_24.md :117 | the place at :117 of the edition now inside | (R465), [W35]: the places b854's gates printed beside the items, their sisters and three small mends of fact
+  WHAT THE KEY WROTE: on on σ | these are statements about ℚ and about a real σ; they are the same statements at the control |
+  :117 ROW The product formula, and each class's condition on σ, the cells the key wrote: 0, 1
+    CELL 0: The product formula, and each class's condition on σ
+    (ii) NOT APPLICABLE -- names none of the names
+    CELL 1: these are statements about ℚ and about a real σ; they are the same statements at the control
+    (ii) NOT APPLICABLE -- names none of the names
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  RESTS ON NO ROW BY LABEL OR DECLARATION
+  (i) SAME -- (the gate read data/b855_gate_read_US.txt) the product formula is a statement about Q (Spectral Inertness`s P1, product_formula_prime_pow: |p^k| |p^k|_p = 1, and |q| prod_p |q|_p = 1) and each class`s condition a statement about a real sigma (rows F3 to F7); neither names the function, so each is the same statement at the control, as the cell says; produces_offline (SIDE-kernel v1.12, printed above) defines each class`s condition as a statement on a real sigma alone ("exists sigma : Real, sigma /= 1/2 and ..." for C1 to C6, the Hadamard contribution`s constancy in sigma for C7), naming no function, and none_produce (printed above) gives that none holds; a condition on a real sigma stated of the instruction is the same at every function whose specification carries it, as The Unconditional Surround`s reach table says of F3 to F7 (:220) since b854.
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## US-D2 | THE_UNCONDITIONAL_SURROUND_v1_24.md :169 | the place at :169 of the edition now inside | (R465), [W35]: the places b854's gates printed beside the items, their sisters and three small mends of fact
+  WHAT THE KEY WROTE: statement about a real σ, the same at every function that carries the instruction; the axiom
+  :169 ROW F7, the cell the key wrote: Status
+    CELL Status: derived for the conditions as defined; a statement about a real σ, the same at every function that carries the instruction; the axioms of `produces_offline` are in the print of the build at v1.12
+    (ii) NOT APPLICABLE -- names none of the names
+  (iii) THE NEEDLE "places, confines or decides the zeros by itself": no hit in what the key wrote
+  ITS ROW F7 (the edition`s table :169) -- Claim: No class's condition holds at a σ other than 1/2
+    Declaration: `none_produce`; `produces_offline`
+    Grade: DERIVES for C₁ to C₄; ENCODES-CONCLUSION for C₅, whose condition is defined as σ − 1/2 = 0; DERIVES at the level of the model for C₆; ENCODES-CONCLUSION for C₇
+    Status: derived for the conditions as defined; a statement about a real σ, the same at every function that carries the instruction; the axioms of `produces_offline` are in the print of the build at v1.12
+  (i) SAME -- (the gate read data/b855_gate_read_US.txt) row F7, none_produce and produces_offline at SIDE-kernel v1.12, both printed above; the Status cell now says what the reach table says of F3 to F7 (:220); produces_offline (SIDE-kernel v1.12, printed above) defines each class`s condition as a statement on a real sigma alone ("exists sigma : Real, sigma /= 1/2 and ..." for C1 to C6, the Hadamard contribution`s constancy in sigma for C7), naming no function, and none_produce (printed above) gives that none holds; a condition on a real sigma stated of the instruction is the same at every function whose specification carries it, as The Unconditional Surround`s reach table says of F3 to F7 (:220) since b854.
+  READINGS: (i) SAME ; (ii) NOT APPLICABLE ; (iii) SAME ; (iv) NOT APPLICABLE ; (v) NOT APPLICABLE
+
+## THE KEYS THAT REMOVE, 0 (of group D 0): each read for one thing in the place of the five ((5)(d)) -- the sentence or line before and the one after, as they stand after the key; SAME where they read on with nothing missing between them, no pronoun and no "this", "it", "the second" or "above" left without what it pointed to, and no label left in the paper that pointed to a row removed; otherwise DIFFERS
+
+## THE KEYS THE NEEDLE OF (i) READS NOT APPLICABLE, EACH READ BY THE SEAT BESIDE ITS TEXT: 4 -- WS-D1, BP-D1, EX-D1, TI-D1
+
+## THE NEEDLE OF (iii)`s SECOND CLAUSE, EACH VERSION`S YIELD IN SENTENCES OVER THE 10: v1 (a verb of placing, the zeros, alone) 0 ; v2 (the verb and alone) 0 ; v3 (alone) 1 ; keys with a hit of v3 1 (PS-D1 1 SAME)
+
+## A READING DIFFERS AT ANY SENTENCE, CELL, ENTRY OR KEY, FOR THE GATE OF (6) AND THE NAVIGATOR: 0
+
+## THE COUNT BY KEY: PS-D1 SA/NA/SA/NA/SA ; WP-D1 SA/NA/SA/SA/NA ; WP-D2 SA/NA/SA/NA/NA ; WS-D1 SA/NA/SA/NA/NA ; BP-D1 SA/NA/SA/NA/NA ; EX-D1 SA/NA/SA/NA/NA ; EX-D2 SA/NA/SA/NA/NA ; TI-D1 SA/NA/SA/NA/NA ; US-D1 SA/NA/SA/NA/NA ; US-D2 SA/NA/SA/NA/NA ; THE KEYS THAT REMOVE: 
+
+### ### **(5)(d): KEYS OF GROUP D 10 ; READINGS 50 (FIVE PARTS A KEY, ONE A KEY THAT REMOVES) ; THE KEYS THAT REMOVE 0, DIFFERS 0 ; SAME 22 ; DIFFERS 0 (at (i) 0 ; (ii) 0 ; (iii) 0 ; (iv) 0 ; (v) 0) ; NOT APPLICABLE 28 (at (i) 0, of them by its needle 4 ; at (ii) 10 ; at (iii) 0 ; at (iv) 9 ; at (v) 9 ; counted apart) ; UNREAD 0 ; THE KERNEL READ 6 OF 6 ; FIGURES MASKED 1 ; PLANTED CONTROLS 36 OF 36 AS WANTED ; NOT READ WITH ITS CAUSE 0 ; AT (i), (ii) AND (iv) NAMED BY NO EXPECTATION, 0 AT (i), 0 AT (ii), 0 AT (iv) ; AT (iii), THE 3 KEYS NEAR WHERE THE HYPOTHESIS STANDS, HOLDS, NO DIFFERS ; AT THE KEYS THAT REMOVE NAMED BY NO EXPECTATION, 0 DIFFERS OF 0 ; (N4) NO DIFFERS: HOLDS, NO DIFFERS.**
