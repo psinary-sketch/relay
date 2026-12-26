@@ -133,7 +133,12 @@ DOUBTS = 'NOT USED'           # ### set at the close where a doubt is entered as
 CHAIN_READS = ('the boundaries of the act (tools/standing/chain.py read), each with the calls that followed it, read from the session file`s '
                'assistant rows by scratch after853.py (rows counted from 1; the replayed request rows set aside): '
                ':7256 (23:28:11Z) the chain read the first call (:7304), then a Glob (:7321), a read of b853`s restatement scratch (:7324) and a Write '
-               'of this act`s (:7336) before the restatement`s reads (:7338), defect (c)')   # ### b854: set at each part`s close ((2)(gx))
+               'of this act`s (:7336) before the restatement`s reads (:7338), defect (c) ; '
+               ':8096 (00:05:46Z) the chain read the first call (:8176), the restatement`s reads the next (:8192, :8197), HELD ; '
+               ':9555 (01:02:42Z) the chain read the first call (:9667), the restatement`s reads the next (:9684, :9689), HELD ; '
+               ':11450 (02:41:02Z) the chain read the first call (:11610), the restatement`s reads the next (:11626, :11631), HELD ; '
+               ':12818 (04:03:53Z) the chain read the first call (:12969), the restatement`s reads the next (:12985, :12990), HELD ; '
+               'five summaries, the chain read the first call after each, the restatement the second at four of five')   # ### b854: set at each part`s close ((2)(gx)), and at the close by the Edit tool from scratch after853.py
 CARRIED3C = ()   # ### b854 step zero, (R464)(3)(c): a gate read has no default; each of the thirteen is made, none carried
 NOGATE = ()   # ### b854, (R464)(5)(a), (b): a paper whose row the builder's check refuses or the re-pin reader reads otherwise goes to no gate; set where one does
 
