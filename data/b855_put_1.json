@@ -1,0 +1,26 @@
+{
+ "act": "b855",
+ "at": "2026-12-26T11:37:08Z",
+ "composed": "check_hand over each question, entry_unbacked over each option",
+ "questions": [
+  {
+   "header": "Kernels",
+   "multiSelect": false,
+   "question": "The one question of (R465)(17)(a), put before any kernel is touched, because the files differ from what the ruling says the bank named. Read at the tags the papers cite (no line quoted): SIDE-kernel at v1.12 holds the host folder line (.gitignore :8), which the ruling names, and also the previous name of the account on 8 lines (AGENTS.md :36, :102 to :105; LICENSE :3; README.md :17, :108), which the ruling's account of the bank does not name for this kernel; data/b854_checks.txt :210 lists them. SIDE-cosmo at v0.3.1 holds the previous name on 8 lines (AGENTS.md :45, :113, :114, :116, :117; README.md :47, :57, :67). SIDE-trivium at v0.1.2 holds it on 9 lines (AGENTS.md :39, :89, :91 to :93; LICENSE :3; README.md :75 to :77). Every one of these files is a helper file: none is a Lean file, a toolchain file, a manifest or a workflow. The tags to cut are v1.13, v0.3.2 and v0.1.3, each absent locally and at the remote. SIDE-kernel's main equals its tag. The main branches of SIDE-cosmo and SIDE-trivium stand past their tags, so each commit is made on a branch from the tag's commit and tagged there. SIDE-grh-transfer also holds the previous name once (README.md :57), but the ruling allows no fourth tag, so it stays at its cited tag and is carried. What do the three commits change?",
+   "options": [
+    {
+     "label": "All three, both kinds (Recommended)",
+     "description": "Three commits and three tags (v1.13, v0.3.2, v0.1.3), each changing no Lean file. SIDE-kernel loses its host folder line and has the previous name replaced by the present one on its 8 lines. SIDE-cosmo and SIDE-trivium have the previous name replaced on their 8 and 9 lines. This is your word of 25 December, the host folder line and the previous name go, read in every one of the three. SIDE-grh-transfer is carried."
+    },
+    {
+     "label": "As the ruling names them",
+     "description": "Three commits and three tags, each changing no Lean file. In SIDE-kernel only the host folder line goes, and the previous name stays on its 8 lines. SIDE-cosmo and SIDE-trivium have the previous name replaced, as above."
+    },
+    {
+     "label": "Leave the three as they are",
+     "description": "No kernel is touched and no tag is cut. The folders take the three kernels at the tags the papers cite, each marked in the bank as holding the lines named above."
+    }
+   ]
+  }
+ ]
+}
