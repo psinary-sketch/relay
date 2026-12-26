@@ -914,15 +914,18 @@ def part_folders(I, acct, write_it):
         fd = os.path.join(OUTF, '%02d_%s_%s' % (n, k, dep))
         os.makedirs(fd)
         M = []
+        # ### b855 component 5A mend (the 19:59Z run): the records tool's make_archive removes by its own rm_tree, which takes its own work
+        # ### folder alone; the clone is made there and removed by its tool
+        os.makedirs(REC.WORK, exist_ok=True)
         try:
-            a, head, files = REC.make_archive('https://github.com/%s/%s.git' % (acct, k), dep, k, os.path.join(WORK, 'kclone'))
+            a, head, files = REC.make_archive('https://github.com/%s/%s.git' % (acct, k), dep, k, os.path.join(REC.WORK, 'kclone'))
         except Exception as e:
             notm.append('%s: NOT MADE: the archive not made (%s)' % (name, REC.PL.mask(str(e), I)[:80]))
             B.append('### %s: NOT MADE WITH ITS CAUSE: the archive not made' % name)
             B.append('')
             continue
         finally:
-            rm_tree(os.path.join(WORK, 'kclone'))
+            REC.rm_tree(os.path.join(REC.WORK, 'kclone'))
         zn = '%s-%s.zip' % (k, dep)
         put(fd, zn, a, M)
         lic = REC.licence_of(files)
