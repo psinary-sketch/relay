@@ -382,6 +382,19 @@ v1.40.29, (R451)(2)(fi), (4), (6), (15): THE KERNEL ROUTE FOR b841, A BUILD ON A
   NOCOMMIT_ACTS, PUSHTO_ACTS, RDELETE_ACTS and FORCED_DELETES name nothing for it ((15) "no tag is moved, no kernel branch is removed, no
   push is forced and no pushed commit is rewritten; the deletes of (2)(t) of (R404) ... are the act's whole allowance"). No refusal's code is
   changed.
+v1.40.30, (R465)(17)(a), as the author's answer of 2026-12-26T17:10:51Z amends it (data/b855_amendments.json row 2): THE KERNEL ROUTE FOR
+  b855, FOUR HELPER COMMITS AND FOUR TAGS. KERNELS held neither SIDE-cosmo, SIDE-trivium nor SIDE-grh-transfer, and KERNEL_ACTS named no
+  b855, so each write of (17)(a) was refused before anything was read. The answer: "Option 1, and a fourth commit and tag in
+  SIDE-grh-transfer for its one README line, on the same terms." KERNELS takes the three; b855 opens the four in KERNEL_ACTS. SIDE-kernel
+  and SIDE-grh-transfer stand with main at the cited tag: their commits go on a push-b855-* branch cut there, onto main by tools/push_gated.sh
+  with the new tag, and FF_ACTS opens the two for the clone's own main after. SIDE-cosmo and SIDE-trivium stand with main past the cited tag:
+  "the commit is made on a branch from the tag's commit and the tag is cut there" -- PUSHTO_ACTS opens the two for the branch pushed under
+  its own name, main unmoved, and the new write `tag <name> <commit>` (TAG_ACTS, name by name: v0.3.2 and v0.1.3) makes an annotated tag at
+  a commit the remote holds as a branch's tip, the name absent locally and at the remote by one remote read, read back by its peel; the tag
+  is pushed as it stands by tools/push_gated.sh --existing-tag. RDELETE_ACTS, FORCED_DELETES and NOCOMMIT_ACTS name nothing for b855 ((15)
+  "no push is forced"). fold/record.tpl's STEP_REPOS takes the three kernels in its one line. No refusal's code is changed. Its control
+  (tools/b855_repair_controls.py ROUTE) plants a kernel's clone and its bare remote and reads the tag refused before its push, made after it,
+  refused again, and refused for a name or a kernel the table does not give; and reads b841's openings unmoved.
 
   python -X utf8 -u tools/standing/commit.py <relay|pp> <gate|lock|seal>
   python -X utf8 -u tools/standing/commit.py <relay|pp> branch push-<act>-<preroot|record|closing>
@@ -400,6 +413,7 @@ v1.40.29, (R451)(2)(fi), (4), (6), (15): THE KERNEL ROUTE FOR b841, A BUILD ON A
   python -X utf8 -u tools/standing/commit.py <kernel> delete push-<act>-<word>
   python -X utf8 -u tools/standing/commit.py <kernel> ff main
   python -X utf8 -u tools/standing/commit.py <kernel> pushto <commit> <branch>
+  python -X utf8 -u tools/standing/commit.py <kernel> tag <name> <commit>
   python -X utf8 -u tools/standing/commit.py <kernel> rdelete <branch>
 """
 import json
@@ -419,7 +433,9 @@ SETTINGS = 'D:/.claude/settings.json'   # ### the seat's project settings carryi
 # ### conflicted merge. fold/record.tpl's STEP_REPOS carries the same kernels (the step route's rows), the controls reading the two equal.
 KERNELS = {'SIDE-explicit-formula': 'D:/SIDE-explicit-formula', 'SIDE-dirichlet-mod-24': 'D:/SIDE-dirichlet-mod-24',
            'SIDE-kernel': 'D:/SIDE-kernel', 'SIDE-lv-conservation': 'D:/SIDE-lv-conservation',   # ### v1.40.1, (R384) N5: the two kernels b774 writes beside SIDE-explicit-formula
-           'SIDE-fano-darkness': 'D:/SIDE-fano-darkness'}   # ### v1.40.5, (R393)(4)(k), (5): its push branch and its tag v0.1.0 at 0f6ce5b, no commit (NOCOMMIT_ACTS)
+           'SIDE-fano-darkness': 'D:/SIDE-fano-darkness',   # ### v1.40.5, (R393)(4)(k), (5): its push branch and its tag v0.1.0 at 0f6ce5b, no commit (NOCOMMIT_ACTS)
+           'SIDE-cosmo': 'D:/SIDE-cosmo', 'SIDE-trivium': 'D:/SIDE-trivium',   # ### v1.40.30, (R465)(17)(a): the kernels b855 writes beside SIDE-kernel
+           'SIDE-grh-transfer': 'D:/SIDE-grh-transfer'}   # ### v1.40.30, (R465)(17)(a) as the author's answer of 2026-12-26T17:10:51Z amends it (data/b855_amendments.json row 2)
 KERNEL_ACTS = {'b757': ('SIDE-explicit-formula', 'SIDE-dirichlet-mod-24'),   # ### (R367)(4): the holds lifted "in this act alone"
                'b758': ('SIDE-explicit-formula',),   # ### v1.35.9, (R368)(5), (10): "lifted for SIDE-explicit-formula in this act alone"; SIDE-dirichlet-mod-24's local main by (6)(i)'s route alone
                'b759': ('SIDE-explicit-formula',),   # ### v1.36.7, (R369)(5), (11): "lifted for SIDE-explicit-formula in this act alone"; "no kernel touched beyond SIDE-explicit-formula's tree and the five branches of (3)"
@@ -451,6 +467,7 @@ KERNEL_ACTS = {'b757': ('SIDE-explicit-formula', 'SIDE-dirichlet-mod-24'),   # #
                'b830': ('SIDE-explicit-formula',),   # ### v1.40.25, (R440)(2) "It writes, builds and prints in SIDE-explicit-formula and in no other kernel": the new files of (4) in Schema/Field23/Psi/ on the branch of the build push-b829-psi continued from dc7a3fed (CONTINUED_BRANCHES), the kernel's print list and, where one is needed, its list of imports ((4)(e), (14)); no tag and main not written ((2), (5)(iv)), so no row in FF_ACTS
                'b831': ('SIDE-explicit-formula',),   # ### v1.40.26, (R441)(2) "It writes, builds and prints in SIDE-explicit-formula and in no other kernel": the new files of (4) in Schema/Field23/Psi/ on the branch of the build push-b829-psi continued from 8ba2ccd0 (CONTINUED_BRANCHES), the kernel's print list and, where one is needed, its list of imports ((4), (14)); no tag and main not written ((2), (5)(iv)), so no row in FF_ACTS
                'b832': ('SIDE-explicit-formula',),   # ### v1.40.27, (R442)(2) "It builds and prints in SIDE-explicit-formula and in no other kernel": the run from source at push-b829-psi's head 4a5ce557, the tag v0.63 of (4)(iv) and main brought forward to it by tools/push_gated.sh; no file of the kernel edited ((14))
+               'b855': ('SIDE-kernel', 'SIDE-cosmo', 'SIDE-trivium', 'SIDE-grh-transfer'),   # ### v1.40.30, (R465)(17)(a) and the author's answer of 2026-12-26T17:10:51Z: in each one commit changing no Lean file, toolchain file, manifest or workflow, and one tag
                'b841': ('SIDE-lv-conservation',)}   # ### v1.40.29, (R451)(15) "The one kernel this act writes is SIDE-lv-conservation, on the branch of (2)(fi)": the new file of (3)(e) on push-b841-determination cut from v0.18.0, the print list and, where one is needed, the list of imports ((4)(d)), the tag v0.19.0 of (6)
 # ### v1.40.25, (R440)(2): the branch of an earlier act an act's ruling continues, admitted as HEAD for a commit or a merge and for the
 # ### switch for that act alone; never cut again and never deleted (kernel_branch_refusal and kernel_delete_args read the push-<act>-* form alone)
@@ -487,12 +504,19 @@ FF_ACTS = {'b758': ('SIDE-dirichlet-mod-24', 'SIDE-explicit-formula'),
            'b813': ('SIDE-explicit-formula',),   # ### v1.40.22, (R423)(5): "After the tag's push the clone's main is brought forward by the standing route before the root route"
            'b825': ('SIDE-explicit-formula',),   # ### v1.40.23, (R435)(5): "AFTER THE TAG'S PUSH the clone's own main is brought forward by the standing route before the root route is read"
            'b832': ('SIDE-explicit-formula',),   # ### v1.40.27, (R442)(4)(iv): "AFTER THE TAG'S PUSH the clone's own main is brought forward by the standing route before the root route is read"
-           'b841': ('SIDE-lv-conservation',)}   # ### v1.40.29, (R451)(6): "main is moved by fast-forward to the branch's head", the clone's own main following the remote's after that push
+           'b841': ('SIDE-lv-conservation',),   # ### v1.40.29, (R451)(6): "main is moved by fast-forward to the branch's head", the clone's own main following the remote's after that push
+           'b855': ('SIDE-kernel', 'SIDE-grh-transfer')}   # ### v1.40.30, (R465)(17)(a): the two whose main equals the cited tag, main moved by the gated push with the new tag, the clone's own main following the remote's after it
 # ### v1.36.1, (R368)(6)(ii): `pushto <commit> <branch>`, a named commit pushed to a named non-main branch of a kernel, not forced, opened act by
 # ### act by its own table -- "It has no use in this act once (5) lands, zq-b730 staying at 1e658870; it is built for the acts after": none opened
 # ### v1.40.1, (R384)(4)(e): "the branch phase-1.5 takes one README line saying what it holds" -- SIDE-kernel alone, the line's commit made on
 # ### a push-b774-* branch cut at phase-1.5's remote tip and pushed to phase-1.5 as a fast-forward ((13) "no push is forced")
-PUSHTO_ACTS = {'b774': ('SIDE-kernel',)}
+PUSHTO_ACTS = {'b774': ('SIDE-kernel',),
+               'b855': ('SIDE-cosmo', 'SIDE-trivium')}   # ### v1.40.30, (R465)(17)(a): "Where the kernel's main branch stands past the cited tag by other commits, the commit is made on a branch from the tag's commit and the tag is cut there" -- the branch pushed under its own name, main unmoved, nothing forced
+# ### v1.40.30, (R465)(17)(a): `tag <name> <commit>`, an annotated tag made in a kernel's clone at a commit some branch of the remote holds as its
+# ### tip, the name absent in the clone and at the remote (one remote read), opened act by act, kernel by kernel and name by name by its own
+# ### table; the tag is pushed as it stands by tools/push_gated.sh --existing-tag, which reads its peel back. tools/push_gated.sh makes a tag only
+# ### after it pushes a branch onto main, and two of b855's kernels stand past the cited tag on main.
+TAG_ACTS = {'b855': {'SIDE-cosmo': ('v0.3.2',), 'SIDE-trivium': ('v0.1.3',)}}
 # ### v1.36.3, (R369)(4)(i): `rdelete <branch>`, a branch removed at a kernel's remote, opened act by act and kernel by kernel by its own table
 # ### naming the branches the act's ruling removes -- (R369)(3): "at the remote of SIDE-explicit-formula push-b757-join, push-b757-coeff,
 # ### push-b758-land and push-b758-coeff, and at the remote of SIDE-dirichlet-mod-24 push-b757-mod24"
@@ -656,7 +680,7 @@ def lock_face(repo, act, read, data, run_seal=True):
 
 
 ACT_PHASES = ('step zero', 'component 1', 'component 2', 'component 3', 'component 4', 'component 5', 'component 6', 'pre-root', 'root', 'record', 'closing')   # ### v1.28.1: root ; v1.34.6, (R365)(2)(iii) with b755's amendment row 1: components 5 and 6
-WRITES = ('add', 'restore', 'delete', 'branch', 'switch', 'merge', 'ff', 'pushto', 'rdelete', 'forward')   # ### v1.38.35, (R381)(4) [K35]: forward, the act's own pre-root branch moved forward to HEAD, the relay's or the papers' ; v1.28.1: branch, the push-<act>-<stage> branch at HEAD ; v1.35.4, (R367)(3): switch and merge, a kernel's alone ; v1.36.0, (R368)(6)(i): ff, a kernel's alone, by FF_ACTS ; v1.36.1, (R368)(6)(ii): pushto, a kernel's alone, by PUSHTO_ACTS ; v1.36.3, (R369)(4)(i): rdelete, a kernel's alone, by RDELETE_ACTS
+WRITES = ('add', 'restore', 'delete', 'branch', 'switch', 'merge', 'ff', 'pushto', 'rdelete', 'forward', 'tag')   # ### v1.40.30, (R465)(17)(a): tag, a kernel's alone, by TAG_ACTS ; v1.38.35, (R381)(4) [K35]: forward, the act's own pre-root branch moved forward to HEAD, the relay's or the papers' ; v1.28.1: branch, the push-<act>-<stage> branch at HEAD ; v1.35.4, (R367)(3): switch and merge, a kernel's alone ; v1.36.0, (R368)(6)(i): ff, a kernel's alone, by FF_ACTS ; v1.36.1, (R368)(6)(ii): pushto, a kernel's alone, by PUSHTO_ACTS ; v1.36.3, (R369)(4)(i): rdelete, a kernel's alone, by RDELETE_ACTS
 MARK = os.path.join(RELAY, '.git', 'standing_write_open.json')
 
 
@@ -1397,6 +1421,56 @@ def pushto_route(key, args, act, repo):
         full[:8], args[1], 'the branch made' if kind == 'new' else 'its tip %s moved forward' % tip[:8], back[:8])
 
 
+def tag_refusal(key, act, args, table=None):
+    """v1.40.30, (R465)(17)(a): None, or the refusal, for `tag <name> <commit>` in `key` while `act` runs: a kernel of KERNELS, the name one
+    TAG_ACTS (or `table`, a control's) gives the act at the kernel. Pure."""
+    t = TAG_ACTS if table is None else table
+    if key not in KERNELS:
+        return 'THE TAG IS A KERNEL`S ALONE: %r -- the kernels %s ((R465)(17)(a))' % (key, ', '.join(sorted(KERNELS)))
+    if len(args) != 2:
+        return 'THE TAG NAMES ITS NAME AND ITS COMMIT: `tag <name> <commit>` ((R465)(17)(a))'
+    names = (t.get(act) or {}).get(key) or ()
+    if args[0] not in names:
+        return 'A TAG THE ACT`S RULING DOES NOT NAME: %s in %s while %s runs (named: %s) ((R465)(17)(a))' % (
+            args[0], key, act, ', '.join(names) or 'none')
+    return None
+
+
+def tag_plan(name, full, local_tag, remote_refs):
+    """the git argument list of the tag, or Refused: `remote_refs` the remote's [(sha, ref)] by one ls-remote. Pure."""
+    if not full:
+        raise Refused('NOT A COMMIT OF THE CLONE -- no tag made ((R465)(17)(a))')
+    if local_tag:
+        raise Refused('THE TAG %s STANDS IN THE CLONE ALREADY (%s) -- no tag made, none moved ((R465)(17)(a))' % (name, local_tag[:8]))
+    if any(r in ('refs/tags/%s' % name, 'refs/tags/%s^{}' % name) for _s, r in remote_refs):
+        raise Refused('THE TAG %s STANDS AT THE REMOTE ALREADY -- no tag made, none moved ((R465)(17)(a))' % name)
+    held = sorted(r for s, r in remote_refs if s == full and r.startswith('refs/heads/'))
+    if not held:
+        raise Refused('THE COMMIT %s IS THE TIP OF NO BRANCH AT THE REMOTE -- push it first by `pushto`; no tag made ((R465)(17)(a))' % full[:8])
+    return ['tag', '-a', name, full, '-m', '%s -- made by tools/standing/commit.py tag ((R465)(17)(a)) at %s, the tip of %s at the remote' % (
+        name, full, held[0])], held[0]
+
+
+def tag_route(key, args, act, repo):
+    """v1.40.30, (R465)(17)(a): `tag <name> <commit>` in a kernel TAG_ACTS opens; the line printed, or Refused."""
+    name = args[0]
+    full = _commit_of(repo, args[1])
+    local_tag = _git(repo, 'rev-parse', '-q', '--verify', 'refs/tags/%s' % name).stdout.strip()
+    r = _git(repo, 'ls-remote', 'origin')
+    if r.returncode != 0:
+        raise Refused('THE REMOTE NOT READ (ls-remote exit %d) -- no tag made ((R465)(17)(a))' % r.returncode)
+    refs = [tuple(l.split('\t', 1)) for l in r.stdout.split('\n') if '\t' in l]
+    cmd, held = tag_plan(name, full, local_tag, refs)
+    t = _git(repo, *cmd)
+    back = _commit_of(repo, 'refs/tags/%s' % name)
+    kind = _git(repo, 'cat-file', '-t', 'refs/tags/%s' % name).stdout.strip()
+    if t.returncode != 0 or back != full or kind != 'tag':
+        raise Refused('THE TAG FAILED OR ITS READ-BACK IS UNEQUAL: git tag exit %d (%s) ; the tag peels to %s (%s), the commit %s' % (
+            t.returncode, ((t.stderr or t.stdout) or '').strip()[:120], back[:8] or 'none', kind or 'none', full[:8]))
+    return 'TAG MADE, ANNOTATED: %s at %s, the tip of %s at the remote ; read back, it peels to %s, EQUAL ; nothing pushed -- ' \
+           'push it by tools/push_gated.sh <repo> --existing-tag %s' % (name, full[:8], held, back[:8], name)
+
+
 def kept_names(act, key):
     """v1.36.3, (R369)(4)(i): the names the act's worklist keeps in kernel `key` -- its KEPT_BRANCHES rows (path, name) whose path is the
     kernel's (the previous closing's carried list (f)); Refused where the worklist or the list cannot be read. Reads only."""
@@ -1585,6 +1659,10 @@ def write_route(key, verb, args, act=None, repo=None, mark_path=MARK):
         bad = forward_refusal(key, act, args)
         if bad:
             raise Refused(bad)
+    elif verb == 'tag':   # ### v1.40.30, (R465)(17)(a): its own table, kernel by kernel and name by name
+        bad = tag_refusal(key, act, args)
+        if bad:
+            raise Refused(bad)
     elif verb == 'rdelete':   # ### v1.36.3, (R369)(4)(i): its own table, the kept list and the named branches, read again in the route
         if len(args) != 1:
             raise Refused('ONE BRANCH PER CALL: `rdelete <branch>` ((R369)(4)(i))')
@@ -1613,6 +1691,8 @@ def write_route(key, verb, args, act=None, repo=None, mark_path=MARK):
             return rdelete_route(key, args, act, repo)
         if verb == 'forward':   # ### v1.38.35, (R381)(4) [K35]
             return forward_route(key, args, act, repo)
+        if verb == 'tag':   # ### v1.40.30, (R465)(17)(a)
+            return tag_route(key, args, act, repo)
         if kern:
             cmd = kernel_write(key, verb, args, act, repo)
         else:
@@ -1760,7 +1840,7 @@ def excludes():
 def main(argv):
     if len(argv) < 2:
         sys.exit(__doc__)
-    if argv[0] not in ('relay', 'pp') and argv[1] not in ('ff', 'pushto', 'rdelete'):   # ### v1.35.4, (R367)(3): a third kernel, or a kernel the act's ruling does not open, refused before anything is read ; v1.36.0, v1.36.1, v1.36.3: ff, pushto and rdelete read by their own tables in write_route
+    if argv[0] not in ('relay', 'pp') and argv[1] not in ('ff', 'pushto', 'rdelete', 'tag'):   # ### v1.35.4, (R367)(3): a third kernel, or a kernel the act's ruling does not open, refused before anything is read ; v1.36.0, v1.36.1, v1.36.3: ff, pushto and rdelete read by their own tables in write_route
         import act as A
         bad = repo_refusal(argv[0], A.current()['act'])
         if bad:
