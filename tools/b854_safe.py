@@ -106,7 +106,7 @@ at run time and written <account>; the clone beside the relay, written by its na
 host typed into any string here.
 
   python -X utf8 -I -u tools/b854_safe.py selftest        the planted controls, nothing written
-  python -X utf8 -I -u tools/b854_safe.py branch          the act's branch push-b840-safe made at the clone's HEAD, read equal to its remote's
+  python -X utf8 -I -u tools/b854_safe.py branch          the act's branch push-b854-safe made at the clone's HEAD, read equal to its remote's
                                                           main, and checked out (one git write)
   python -X utf8 -I -u tools/b854_safe.py stage KEY       KEY one of the keys of (6) with a word: the paper the gate read
                                                           (data/b854_gate_<KEY>.txt, its path and digest), read at the papers' HEAD equal to its
@@ -116,7 +116,7 @@ host typed into any string here.
                                                           over the three files; staged, the index read against them (one git write)
   python -X utf8 -I -u tools/b854_safe.py commit KEY      the clone's commit, its subject composed here and naming no act and no person, the
                                                           identity a noreply address (one git write)
-  python -X utf8 -I -u tools/b854_safe.py readback KEY    after `bash tools/push_gated.sh ../Leveled-Foundations-Safe push-b840-safe`: the
+  python -X utf8 -I -u tools/b854_safe.py readback KEY    after `bash tools/push_gated.sh ../Leveled-Foundations-Safe push-b854-safe`: the
                                                           remote's main read against the commit, each blob of its tree against its want and no
                                                           other, the earlier edition absent, the papers inside as many as the parent's, the
                                                           repository read private; data/b854_safe.txt appended
