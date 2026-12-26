@@ -1,0 +1,67 @@
+b854 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b853_glossary.py -> tools/b854_glossary.py (2026-12-25T23:43:34Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b853 -> b854, b852 -> b853, R463 -> R464, R462 -> R463); 174 lines, 18 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b853_tool_repairs.txt AND data/b853_repairdiff_glossary.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b853; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b853_glossary.py
+  +++ tools/b854_glossary.py
+  @@ -2,2 +2,2 @@
+  -"""b853, (R463)(5)(e): THE GLOSSARIES AFTER THE KEYS. One bank, data/b853_glossary.txt, written when the editions are written and before a
+  -gate is read; carried from tools/b852_glossary.py by scratch mkgloss849.py and set from (R463)(5)(e)'s own words:
+  +"""b854, (R464)(5)(e): THE GLOSSARIES AFTER THE KEYS. One bank, data/b854_glossary.txt, written when the editions are written and before a
+  +gate is read; carried from tools/b853_glossary.py by scratch mkgloss849.py and set from (R464)(5)(e)'s own words:
+  @@ -10,1 +10,1 @@
+  -WHAT IS SET FROM b852's TOOL (scratch setrest853.py): the twenty are the seven editions of part 2 (data/b853_keys.txt) at the
+  +WHAT IS SET FROM b853's TOOL (scratch setrest853.py): the twenty are the seven editions of part 2 (data/b854_keys.txt) at the
+  @@ -12,1 +12,1 @@
+  -tools/b853_repin.py's STANDING); the keys of group B placed by their item, the 8 version keys unplaced; each key whose place falls
+  +tools/b854_repin.py's STANDING); the keys of group B placed by their item, the 8 version keys unplaced; each key whose place falls
+  @@ -14,1 +14,1 @@
+  -a Glossary line, norm() and twice() are b852's unchanged. Nothing of a paper is printed but its Glossary's place, counts and entry names.
+  +a Glossary line, norm() and twice() are b853's unchanged. Nothing of a paper is printed but its Glossary's place, counts and entry names.
+  @@ -17,1 +17,1 @@
+  -Usage: python -X utf8 -I -u tools/b853_glossary.py [write]   (no argument: the dry run, nothing written)"""
+  +Usage: python -X utf8 -I -u tools/b854_glossary.py [write]   (no argument: the dry run, nothing written)"""
+  @@ -22,1 +22,1 @@
+  -import b853_keys as K
+  +import b854_keys as K
+  @@ -24,1 +24,1 @@
+  -OUT = os.path.join(D, 'b853_glossary.txt')
+  +OUT = os.path.join(D, 'b854_glossary.txt')
+  @@ -38,2 +38,2 @@
+  -            ('day1/Which_Structure_Confines_v3_1_25.md', 'f3dc2f86e2dc01af'))   # ### (R463)(2), the thirteen that take no key, as tools/b853_repin.py has them
+  -TWO = ()   # ### (R463)(5)(e): the entries a key writes are read in THE KEYS IN A GLOSSARY below, by their names after the key
+  +            ('day1/Which_Structure_Confines_v3_1_25.md', 'f3dc2f86e2dc01af'))   # ### (R464)(2), the thirteen that take no key, as tools/b854_repin.py has them
+  +TWO = ()   # ### (R464)(5)(e): the entries a key writes are read in THE KEYS IN A GLOSSARY below, by their names after the key
+  @@ -93,1 +93,1 @@
+  -    out = ['b853 -- (R463)(5)(e): THE GLOSSARIES AFTER THE KEYS, each name standing twice by the comparison with the article taken off, over the'
+  +    out = ['b854 -- (R464)(5)(e): THE GLOSSARIES AFTER THE KEYS, each name standing twice by the comparison with the article taken off, over the'
+  @@ -95,1 +95,1 @@
+  -           ' read at PLACE-papers HEAD %s by tools/b853_glossary.py' % head, '']
+  +           ' read at PLACE-papers HEAD %s by tools/b854_glossary.py' % head, '']
+  @@ -108,2 +108,2 @@
+  -    t = io.open(os.path.join(D, 'b853_keys.txt'), encoding='utf-8').read()
+  -    eds = K.parse(t)[0]   # ### b853: part 2 alone, no part 3 at this act
+  +    t = io.open(os.path.join(D, 'b854_keys.txt'), encoding='utf-8').read()
+  +    eds = K.parse(t)[0]   # ### b854: part 2 alone, no part 3 at this act
+  @@ -138,1 +138,1 @@
+  -            m = re.search(r'the place at :(\d+)', k['item'])   # ### b852 mend: the place stands in the key's item, not its ref
+  +            m = re.search(r'the place at :(\d+)', k['item'])   # ### b853 mend: the place stands in the key's item, not its ref
+  @@ -148,1 +148,1 @@
+  -                # ### b853 mend after its dry of 02:44Z: a run inside an entry names the entry it stands in, read at the edition's line after the key ((5)(e))
+  +                # ### b854 mend after its dry of 02:44Z: a run inside an entry names the entry it stands in, read at the edition's line after the key ((5)(e))
+  @@ -153,1 +153,1 @@
+  -    ah = [k for k in keys if re.search(r'-B\d+$', k['id'])]   # ### b853: group B, 9, and the 8 version keys
+  +    ah = [k for k in keys if re.search(r'-B\d+$', k['id'])]   # ### b854: group B, 9, and the 8 version keys
+  @@ -165,1 +165,1 @@
+  -        print('WRITTEN data/b853_glossary.txt %d bytes' % len(txt.encode('utf-8')))
+  +        print('WRITTEN data/b854_glossary.txt %d bytes' % len(txt.encode('utf-8')))
+
+### ### **CARRIED tools/b854_glossary.py ; LINES 174 ; CHANGED BY THE SUBSTITUTION 18 ; REPAIR SPANS AT b853 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**
