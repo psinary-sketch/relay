@@ -214,13 +214,21 @@ def apply_change(repo, plan, I, acct, undo_on_stop=True):
 
 
 # ---------------------------------------------------------------- (17)(c): the page a paper's Markdown makes, and its printable copy
+ESC = re.compile(r'\\([\\`*_{}\[\]()#+\-.!|~<>])')   # ### b855 step zero mend: Markdown's backslash escapes, read as their character outside code
+
+
 def inline(s):
+    # ### b855 step zero mend (the dry trial of 08:57:16Z, read by the seat at its pictures): an escaped bar \| printed with its backslash;
+    # ### each backslash escape outside a code span is held as a placeholder through the marks and set as its character after them
+    parts = re.split(r'(`[^`]+`)', s)
+    s = ''.join(p if p.startswith('`') else ESC.sub(lambda m: '\x00%d\x00' % ord(m.group(1)), p) for p in parts)
     s = HTML.escape(s, quote=False)
     s = re.sub(r'`([^`]+)`', r'<code>\1</code>', s)
     s = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', s)
     s = re.sub(r'(?<![\w*])\*(?!\s)([^*\n]+?)(?<!\s)\*(?![\w*])', r'<em>\1</em>', s)
     s = re.sub(r'!\[([^\]]*)\]\(([^)]+)\)', r'[figure: \1]', s)
     s = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', r'\1', s)
+    s = re.sub('\x00(\\d+)\x00', lambda m: HTML.escape(chr(int(m.group(1))), quote=False), s)
     return s
 
 
@@ -313,7 +321,7 @@ def md_html(text, title):
     css = ('@page{size:A4;margin:20mm 18mm}body{font-family:Cambria,"Cambria Math","Segoe UI Symbol","Segoe UI",serif;font-size:10.5pt;'
            'line-height:1.42;color:#000}h1{font-size:17pt}h2{font-size:13.5pt;margin-top:1.3em}h3{font-size:11.5pt}'
            'table{border-collapse:collapse;width:100%;margin:.8em 0;font-size:8.6pt;page-break-inside:auto}tr{page-break-inside:avoid}'
-           'th,td{border:1px solid #777;padding:2px 4px;vertical-align:top;text-align:left;overflow-wrap:anywhere}'
+           'th,td{border:1px solid #777;padding:2px 4px;vertical-align:top;text-align:left;overflow-wrap:break-word;word-break:normal;hyphens:manual}'   # ### b855 step zero mend: anywhere broke words in a narrow column (the Glossary's terms), break-word keeps each word whole where it fits
            'code{font-family:Consolas,monospace;font-size:9pt;overflow-wrap:anywhere}pre{white-space:pre-wrap;font-size:8.6pt}'
            'blockquote{margin:.6em 1.5em;font-style:italic}')
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>%s</title><style>%s</style></head><body>%s</body></html>'
@@ -373,6 +381,7 @@ SOURCE_MARKS = (('a bold or italic mark left as source', re.compile(r'\*\*|(?<![
                 ('a code mark left as source', re.compile(r'`')),
                 ('a TeX formula left as source', re.compile(r'\$[^$\n]{1,80}\$|\\(frac|sum|int|mathrm|mathbb|sigma|zeta|left|right|cdot)\b')),
                 ('a heading mark left as source', re.compile(r'(?m)^\s*#{1,6}\s')),
+                ('a Markdown escape left as source', re.compile(r'\\[|*_`#\[\]]')),   # ### b855 step zero mend
                 ('a table drawn as running text', re.compile(r'(?m)^\s*\|.*\|.*\||\|\s*:?-{3,}')))
 
 
@@ -488,7 +497,8 @@ PI = ['Planted Person', '0000-0001-2345-6789', 'planted@example.org', 'oldplante
 PACCT = 'acctplanted'
 PMD = ('# A Planted Paper\n\nby Planted Person (0000-0001-2345-6789)\n\nThe opening: ζ(s) = ∑ n⁻ˢ for σ > 1, and λ_n ≥ 0 for every n ≥ 0.\n\n'
        '## 1. A table\n\n| Row | Statement | Status |\n|---|---|---|\n| P1 | `Planted.thm` : ∀ σ ∈ ℝ, σ² ≥ 0 | **compiled** |\n'
-       '| P2 | the bound ξ(½ + it) ∈ ℝ | *classical* |\n\n## 2. A list\n\n- one item with ∏_p (1 − p⁻ˢ)⁻¹\n- two\n\n> a quote\n')
+       '| P2 | the bound ξ(½ + it) ∈ ℝ | *classical* |\n| P3 | for \\|n\\| > 3 the bars escaped | stated |\n\n'
+       '| Term | Meaning |\n|---|---|\n| Consecutive pair | two consecutive positive integers with no prime factor beyond 3, a long cell that would press its neighbour narrow if the words of the first could break anywhere at all in the page |\n\n## 2. A list\n\n- one item with ∏_p (1 − p⁻ˢ)⁻¹\n- two\n\n> a quote\n')
 
 
 def planted_kernel(where, name, files, tag='v0.1.0'):
@@ -558,7 +568,11 @@ def part_dry():
             raw = ('```\n' + PMD + '```\n').encode('utf-8')
             b2, mt2, pt2 = make_pdf(raw, 'raw', os.path.join(WORK, 'planted_raw.pdf'), 'planted_raw')
             c2, _n2, bad2 = read_copy(b2, mt2, pt2)
-            ok5 = c and n >= 1 and mt == pt == 1 and not c2 and any('table' in w for _k, w in bad2)
+            # ### b855 step zero mend: two tables planted; the escaped bars read as bars in the copy, and the raw print reads the escape left
+            # ### as source; the long word of the narrow column read whole in the copy's text (no break inside "Consecutive")
+            ptx = NL.join(pdf_text(b)[1])
+            ok5 = (c and n >= 1 and mt == pt == 2 and not c2 and any('table' in w for _k, w in bad2) and any('escape' in w for _k, w in bad2)
+                   and '|n| > 3' in ptx and '\\|' not in ptx and 'Consecutive' in ptx)
             rows.append((ok5, '(17)(c) a planted paper with a table, formulas and marks: its copy made, %d page(s), read clean ; the same text '
                               'printed raw read NOT CLEAN (%d reading(s), a table drawn as running text among them)' % (n, len(bad2))))
         else:
