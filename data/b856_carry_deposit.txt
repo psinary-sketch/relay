@@ -1,0 +1,129 @@
+b856 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b855_deposit.py -> tools/b856_deposit.py (2026-12-26T22:05:13Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b855 -> b856, b854 -> b855, R465 -> R466, R464 -> R465); 1082 lines, 42 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b855_tool_repairs.txt AND data/b855_repairdiff_deposit.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b855; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b855_deposit.py
+  +++ tools/b856_deposit.py
+  @@ -2,1 +2,1 @@
+  -"""tools/b855_deposit.py -- b855, (R465)(17): THE DEPOSIT MADE READY FOR THE AUTHOR'S HAND. Written at step zero, committed before its run
+  +"""tools/b856_deposit.py -- b856, (R466)(17): THE DEPOSIT MADE READY FOR THE AUTHOR'S HAND. Written at step zero, committed before its run
+  @@ -4,1 +4,1 @@
+  -New at this act ((R465)(2): "its last part, (17), is new at this act and its tool is written at step zero and run dry there").
+  +New at this act ((R466)(2): "its last part, (17), is new at this act and its tool is written at step zero and run dry there").
+  @@ -34,1 +34,1 @@
+  -  python -X utf8 -u tools/b855_deposit.py <part> [KERNEL] [write]
+  +  python -X utf8 -u tools/b856_deposit.py <part> [KERNEL] [write]
+  @@ -55,2 +55,2 @@
+  -import b855_records as REC   # noqa: E402  the carried records tool, a library here: its scan, its archive, its licence and README readers
+  -import b855_worklist as WL   # noqa: E402  SP, the scratch folder in its reader form
+  +import b856_records as REC   # noqa: E402  the carried records tool, a library here: its scan, its archive, its licence and README readers
+  +import b856_worklist as WL   # noqa: E402  SP, the scratch folder in its reader form
+  @@ -58,1 +58,1 @@
+  -ACT, NL = 'b855', '\n'
+  +ACT, NL = 'b856', '\n'
+  @@ -60,5 +60,5 @@
+  -KTREES = os.path.join(D, 'b855_kernel_trees.txt')
+  -FOLDB = os.path.join(D, 'b855_deposit_folders.txt')
+  -WORK = os.path.join(WL.SP, 'b855_deposit_work')
+  -OUTF = os.path.join(WL.SP, 'b855_deposit')        # ### the folders of (17)(d): in the seat's scratch, outside every repository
+  -PAGE_TEXTS = os.path.join(D, 'b855_page_texts.txt')
+  +KTREES = os.path.join(D, 'b856_kernel_trees.txt')
+  +FOLDB = os.path.join(D, 'b856_deposit_folders.txt')
+  +WORK = os.path.join(WL.SP, 'b856_deposit_work')
+  +OUTF = os.path.join(WL.SP, 'b856_deposit')        # ### the folders of (17)(d): in the seat's scratch, outside every repository
+  +PAGE_TEXTS = os.path.join(D, 'b856_page_texts.txt')
+  @@ -68,1 +68,1 @@
+  -# ### b855 component 5, THE AUTHOR'S ANSWER to the one question of (17)(a) (2026-12-26T17:10:51Z, data/b855_author_answers.txt :8, amendment
+  +# ### b856 component 5, THE AUTHOR'S ANSWER to the one question of (17)(a) (2026-12-26T17:10:51Z, data/b856_author_answers.txt :8, amendment
+  @@ -74,1 +74,1 @@
+  -CITED = {'SIDE-kernel': 'v1.12', 'SIDE-cosmo': 'v0.3.1', 'SIDE-trivium': 'v0.1.2', 'SIDE-grh-transfer': 'v0.5.1'}   # ### the tags the papers cite (data/b855_records.txt (4)(a))
+  +CITED = {'SIDE-kernel': 'v1.12', 'SIDE-cosmo': 'v0.3.1', 'SIDE-trivium': 'v0.1.2', 'SIDE-grh-transfer': 'v0.5.1'}   # ### the tags the papers cite (data/b856_records.txt (4)(a))
+  @@ -163,1 +163,1 @@
+  -    wants = (want,) if isinstance(want, str) else tuple(want)   # ### b855 component 5: one kind, or the kinds the author's answer names
+  +    wants = (want,) if isinstance(want, str) else tuple(want)   # ### b856 component 5: one kind, or the kinds the author's answer names
+  @@ -205,1 +205,1 @@
+  -        gone = plan.get('host', {}).get(f, lines if want == 'host_folder' else [])   # ### b855 component 5: a host folder line removed, a previous name replaced
+  +        gone = plan.get('host', {}).get(f, lines if want == 'host_folder' else [])   # ### b856 component 5: a host folder line removed, a previous name replaced
+  @@ -227,1 +227,1 @@
+  -ESC = re.compile(r'\\([\\`*_{}\[\]()#+\-.!|~<>])')   # ### b855 step zero mend: Markdown's backslash escapes, read as their character outside code
+  +ESC = re.compile(r'\\([\\`*_{}\[\]()#+\-.!|~<>])')   # ### b856 step zero mend: Markdown's backslash escapes, read as their character outside code
+  @@ -231,1 +231,1 @@
+  -    # ### b855 step zero mend (the dry trial of 08:57:16Z, read by the seat at its pictures): an escaped bar \| printed with its backslash;
+  +    # ### b856 step zero mend (the dry trial of 08:57:16Z, read by the seat at its pictures): an escaped bar \| printed with its backslash;
+  @@ -334,1 +334,1 @@
+  -           'th,td{border:1px solid #777;padding:2px 4px;vertical-align:top;text-align:left;overflow-wrap:break-word;word-break:normal;hyphens:manual}'   # ### b855 step zero mend: anywhere broke words in a narrow column (the Glossary's terms), break-word keeps each word whole where it fits
+  +           'th,td{border:1px solid #777;padding:2px 4px;vertical-align:top;text-align:left;overflow-wrap:break-word;word-break:normal;hyphens:manual}'   # ### b856 step zero mend: anywhere broke words in a narrow column (the Glossary's terms), break-word keeps each word whole where it fits
+  @@ -394,1 +394,1 @@
+  -                ('a Markdown escape left as source', re.compile(r'\\[|*_`#\[\]]')),   # ### b855 step zero mend
+  +                ('a Markdown escape left as source', re.compile(r'\\[|*_`#\[\]]')),   # ### b856 step zero mend
+  @@ -467,1 +467,1 @@
+  -         'DESCRIPTION:', rec['description'].rstrip(NL), '', 'RELATIONS, in words, by data/b855_relations.txt, no identifier of a record not yet made:']
+  +         'DESCRIPTION:', rec['description'].rstrip(NL), '', 'RELATIONS, in words, by data/b856_relations.txt, no identifier of a record not yet made:']
+  @@ -569,1 +569,1 @@
+  -        # (c2) b855 component 5, the author's answer: a kernel whose change takes both kinds -- its host folder line removed and its previous
+  +        # (c2) b856 component 5, the author's answer: a kernel whose change takes both kinds -- its host folder line removed and its previous
+  @@ -595,1 +595,1 @@
+  -            # ### b855 step zero mend: two tables planted; the escaped bars read as bars in the copy, and the raw print reads the escape left
+  +            # ### b856 step zero mend: two tables planted; the escaped bars read as bars in the copy, and the raw print reads the escape left
+  @@ -615,1 +615,1 @@
+  -        # ### b855 step zero mend: the first dry (08:54:00Z) wanted the kind `account` at a line that plants the previous name, which the scan
+  +        # ### b856 step zero mend: the first dry (08:54:00Z) wanted the kind `account` at a line that plants the previous name, which the scan
+  @@ -640,1 +640,1 @@
+  -    out('b855 -- (R465)(17): THE DEPOSIT MADE READY, THE PART `%s` (tools/b855_deposit.py, %s)%s' % (part, utc(), '' if write_it else ' -- DRY'))
+  +    out('b856 -- (R466)(17): THE DEPOSIT MADE READY, THE PART `%s` (tools/b856_deposit.py, %s)%s' % (part, utc(), '' if write_it else ' -- DRY'))
+  @@ -671,2 +671,2 @@
+  -        # ### b855 component 5, on the author's answer (ANSWER): the plan read at the cited tag; `apply ... write` makes the change in the
+  -        # ### kernel's working tree, on the act's push-b855-* branch checked out at the cited tag's commit with the tree clean, and nothing else
+  +        # ### b856 component 5, on the author's answer (ANSWER): the plan read at the cited tag; `apply ... write` makes the change in the
+  +        # ### kernel's working tree, on the act's push-b856-* branch checked out at the cited tag's commit with the tree clean, and nothing else
+  @@ -713,1 +713,1 @@
+  -# ---------------------------------------------------------------- b855 component 5A: (17)(a) banked, (17)(b), (17)(c), (17)(d)
+  +# ---------------------------------------------------------------- b856 component 5A: (17)(a) banked, (17)(b), (17)(c), (17)(d)
+  @@ -717,6 +717,6 @@
+  -KROWS = os.path.join(D, 'b855_records_kernels.json')
+  -PROWS = os.path.join(D, 'b855_records_papers.json')
+  -MROW = os.path.join(D, 'b855_records_monograph.json')
+  -RELJ = os.path.join(D, 'b855_relations.json')
+  -MLIST = os.path.join(D, 'b855_monograph_files_list.txt')
+  -# ### b855 component 5A, THE COPIES READ BY HAND (19:55Z run, each reading printed at the seat with its digits masked): the tool's reading
+  +KROWS = os.path.join(D, 'b856_records_kernels.json')
+  +PROWS = os.path.join(D, 'b856_records_papers.json')
+  +MROW = os.path.join(D, 'b856_records_monograph.json')
+  +RELJ = os.path.join(D, 'b856_relations.json')
+  +MLIST = os.path.join(D, 'b856_monograph_files_list.txt')
+  +# ### b856 component 5A, THE COPIES READ BY HAND (19:55Z run, each reading printed at the seat with its digits masked): the tool's reading
+  @@ -773,2 +773,2 @@
+  -    """(17)(a) banked and (17)(b): data/b855_kernel_trees.txt"""
+  -    L = ['b855 -- (R465)(17)(a) AND (b): THE KERNELS` TREES AND THE LICENCE FILES (tools/b855_deposit.py licences, %s)' % utc(), '',
+  +    """(17)(a) banked and (17)(b): data/b856_kernel_trees.txt"""
+  +    L = ['b856 -- (R466)(17)(a) AND (b): THE KERNELS` TREES AND THE LICENCE FILES (tools/b856_deposit.py licences, %s)' % utc(), '',
+  @@ -776,1 +776,1 @@
+  -    L.append('## (17)(a) THE FOUR KERNELS OF THE AUTHOR`S ANSWER (data/b855_author_answers.txt :8): "Option 1, and a fourth commit and tag in SIDE-grh-transfer for its one README line, on the same terms."')
+  +    L.append('## (17)(a) THE FOUR KERNELS OF THE AUTHOR`S ANSWER (data/b856_author_answers.txt :8): "Option 1, and a fourth commit and tag in SIDE-grh-transfer for its one README line, on the same terms."')
+  @@ -815,1 +815,1 @@
+  -    L.append('## (17)(b) THE LICENCE FILES, one row a kernel of (16) at the tag that deposits (the records bank`s reading at the tag, data/b855_records_kernels.json, '
+  +    L.append('## (17)(b) THE LICENCE FILES, one row a kernel of (16) at the tag that deposits (the records bank`s reading at the tag, data/b856_records_kernels.json, '
+  @@ -895,1 +895,1 @@
+  -    """(17)(d): one folder a record in the scratch; the bank data/b855_deposit_folders.txt, no folder and no path"""
+  +    """(17)(d): one folder a record in the scratch; the bank data/b856_deposit_folders.txt, no folder and no path"""
+  @@ -905,2 +905,2 @@
+  -    B = ['b855 -- (R465)(17)(d): ONE FOLDER A RECORD, MADE READY FOR THE AUTHOR`S HAND (tools/b855_deposit.py folders, %s)' % utc(), '',
+  -         '### one block a record, in the order of opening of data/b855_relations.txt ((5)(b): the kernels, then the papers, then the monograph`s new version);',
+  +    B = ['b856 -- (R466)(17)(d): ONE FOLDER A RECORD, MADE READY FOR THE AUTHOR`S HAND (tools/b856_deposit.py folders, %s)' % utc(), '',
+  +         '### one block a record, in the order of opening of data/b856_relations.txt ((5)(b): the kernels, then the papers, then the monograph`s new version);',
+  @@ -917,1 +917,1 @@
+  -        # ### b855 component 5A mend (the 19:59Z run): the records tool's make_archive removes by its own rm_tree, which takes its own work
+  +        # ### b856 component 5A mend (the 19:59Z run): the records tool's make_archive removes by its own rm_tree, which takes its own work
+  @@ -1020,1 +1020,1 @@
+  -    L = ['## (17)(d) THE CHECK (tools/b855_deposit.py check, %s)' % utc()]
+  +    L = ['## (17)(d) THE CHECK (tools/b856_deposit.py check, %s)' % utc()]
+
+### ### **CARRIED tools/b856_deposit.py ; LINES 1082 ; CHANGED BY THE SUBSTITUTION 42 ; REPAIR SPANS AT b855 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**
