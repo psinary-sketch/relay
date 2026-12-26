@@ -362,7 +362,7 @@ def search():
     for node in ast.walk(tree):
         if isinstance(node, ast.Call) and getattr(node.func, 'id', None) == 'call':
             meth = node.args[0].value if node.args and isinstance(node.args[0], ast.Constant) else '?'
-            strs = [s.value for s in ast.walk(node.args[1])] if len(node.args) > 1 else []
+            strs = [s.value for s in ast.walk(node.args[1]) if isinstance(s, ast.Constant)] if len(node.args) > 1 else []
             strs = [s for s in strs if isinstance(s, str)]
             nm = sorted({n.id for n in ast.walk(node.args[1]) if isinstance(n, ast.Name)}) if len(node.args) > 1 else []
             names.update(nm)
