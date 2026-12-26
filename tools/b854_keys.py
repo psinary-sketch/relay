@@ -527,7 +527,13 @@ def run(mode):
         p_abs = [x for x in compose(resid[0][2], ks)[1] if x['id'] == ks[1]['id']][0]['count'] == 0
     NC = sum(1 for p in papers if p[0].get('carried'))
     UNV0 = 'CLEAN' if all(blob(f) is not None and E.git(PP, 'status', '--porcelain', '--', f).strip() == '' for f in KEEP) else 'NOT CLEAN'
-    TODAY = E.utc()[:10]
+    # ### b854 component 1 (events, misses): the act's date is its opening row's (data/b854_steps.json, its first row, 2026-12-25T23:16:58Z),
+    # ### the date by which part 2's dating was taken and banked in the commit that banks the ferry ((R464) PATHS); the act crossed midnight
+    # ### UTC before its editions, and the host clock's date (2026-12-26 at the dry run of 00:17:11Z) is printed beside it, not compared
+    _S0 = json.load(open(os.path.join(RELAY, 'data', 'b854_steps.json'), encoding='utf-8'))
+    _S0 = _S0 if isinstance(_S0, list) else _S0.get('rows', [])
+    TODAY = _S0[0]['at'][:10] if _S0 and _S0[0].get('phase') == 'step zero' else E.utc()[:10]
+    CLOCK = E.utc()[:10]
     per = dict((s, sum(1 for k in keys if k['paper'] == s)) for s in ORDER)
     gc = dict((g, sum(1 for k in keys if re.search(r'-%s\d' % g, k['id']))) for g in GL)   # ### part 2's groups by the keys' ids (b854: Y, V)
     # ### b817 mend: the first form, -<G>\d+$, read 359 of group R (dry 15:21:03Z); part 2's ids WS-R0a, WS-R0b, WS-R0c carry a letter after
@@ -560,7 +566,7 @@ def run(mode):
             sum(1 for r in res if r['full_equal']) == N_PAPERS - NC == len(res)),
            ('the files with no version in their names beside the sources (%d), each at the papers` HEAD and clean in the tree, not edited ((4)(d)): %s' % (
                len(KEEP), UNV0), UNV0 == 'CLEAN'),
-           ('(4)(a): the act`s date by this tool %s, part 2`s version lines %s' % (TODAY, DATE), TODAY == DATE),
+           ('(4)(a): the act`s date by its opening row %s (the host clock`s %s), part 2`s version lines %s' % (TODAY, CLOCK, DATE), TODAY == DATE),
            ('the version keys, %d of N_VERSION %d: dated %s, the new as each edition`s name and above the source`s, the old as the source`s name (%s)' % (
                sum(r['version_keys'] for r in res), N_VERSION, DATE, ', '.join('%s %d' % ('OK' if r['version_ok'] else 'NOT OK', r['version_keys']) for r in res)),
             all(r['version_ok'] for r in res) and len(res) == N_PAPERS - NC and (NC > 0 or sum(r['version_keys'] for r in res) == N_VERSION)),
