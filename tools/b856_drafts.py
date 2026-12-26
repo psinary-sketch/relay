@@ -586,7 +586,8 @@ def readback_all(S):
     L.append('### ### **(18)(f): RECORDS %d ; DRAFTS MADE %d, NOT MADE %d ; READ BACK SAME %d, DIFFERS %d ; THE LICENCE AT ZENODO`S DEFAULT %d ; EACH A DRAFT NOT PUBLISHED ; CALLS %d.**' % (
         len(folders()), tot['made'], tot['notmade'], tot['same'], tot['differs'], tot['zdefault'], len(CALLS)))
     t = NL.join(L) + NL
-    if re.search(r'\d{4}-\d{4}-\d{4}-\d{3}[\dX]', t) or re.search(r'(?i)[a-z]:[\\/]|/users/', t):
+    # ### mended at the read back before its next run: a drive's letter stands after no letter, so that each draft's https address is not read as a path
+    if re.search(r'\d{4}-\d{4}-\d{4}-\d{3}[\dX]', t) or re.search(r'(?i)(?<![a-z])[a-z]:[\\/]|/users/', t):
         sys.exit('### AN IDENTIFIER OF A PERSON OR A PATH IN THE BANK: NOTHING WRITTEN')
     C = creators()
     for c in C:
