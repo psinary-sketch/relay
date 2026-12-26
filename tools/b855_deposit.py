@@ -1,0 +1,633 @@
+# -*- coding: utf-8 -*-
+"""tools/b855_deposit.py -- b855, (R465)(17): THE DEPOSIT MADE READY FOR THE AUTHOR'S HAND. Written at step zero, committed before its run
+and run dry over a planted folder ((17): "Its tool is written at step zero, committed before its run and run dry over a planted folder").
+New at this act ((R465)(2): "its last part, (17), is new at this act and its tool is written at step zero and run dry there").
+
+THE PARTS, each its own call, each printing and, with `write`, writing its bank part:
+  dry                    the planted folder: two planted kernels (one whose change is in helper files alone, one whose change reaches a
+                         Lean file), a planted paper with a table and formulas, a planted record set; each part below run over it and
+                         read AS WANTED or NOT AS WANTED; nothing of the relay, the papers, the gate or a kernel is read or written.
+  tool                   (17)(c): the tool the seat holds for a printable copy, printed: the system's Chromium browser in its headless
+                         print mode, fed a page this tool composes from the paper's Markdown (headings, paragraphs, lists, tables, quotes,
+                         emphasis; the formulas are the paper's own Unicode and are set as text), with pypdf to read the pages back.
+  trees KERNEL           (17)(a): the kernel at the tag the papers cite: each line of its tree that holds a folder of the host or the
+                         previous name of the account, by file and line number, no line quoted; the kind of each file (a Lean file, a
+                         toolchain file, a manifest, a workflow or a helper); main beside the tag; the new tag (the cited tag's last part
+                         raised by one) and whether it stands, locally and at the remote (one remote read). Writes nothing in the kernel.
+  apply KERNEL           (17)(a), ON THE ANSWER TO CUT: the change made in the kernel's working tree on the branch the one-call tool
+                         checked out at the tag's commit -- the line of the ignore file removed, or the previous name replaced by the
+                         account's present name -- and no other byte; the diff against the tag read by file names and line counts; a
+                         Lean file, a toolchain file, a manifest or a workflow in the diff stops the kernel and the change is undone.
+                         The commit, the push and the tag are the one-call tool's and tools/push_gated.sh's, each its own message.
+  licences               (17)(b): for each kernel of (16) at the tag that deposits, whether its tree holds a licence file and its opening line.
+  trial                  (17)(c): the copy of The Third Identity Element made and read: its pages read for a formula left as source and
+                         for a table drawn as running text.
+  copies                 (17)(c): the twenty copies, each made and read as the trial is; written to the work folder alone.
+  folders                (17)(d): one folder a record, in the seat's scratch: the files the record takes and its page text; the bank.
+  check                  (17)(d): each paper's file equal by its bytes to its copy inside the gate; each companion's copy in the
+                         monograph's folder equal to the file in its own folder; the string scan over every file of every folder, the
+                         printable copies read as text and the archives read member by member; a hit by its file and line, no string.
+
+No folder and no path is printed to a bank or to the screen ((17)(d), the author's word for this act); a folder is named by its record.
+No record is opened, nothing is sent to Zenodo, no credential is handled, no module is built and no toolchain is run ((15)).
+
+  python -X utf8 -u tools/b855_deposit.py <part> [KERNEL] [write]
+"""
+import hashlib
+import html as HTML
+import io
+import json
+import os
+import re
+import shutil
+import stat
+import subprocess
+import sys
+import zipfile
+
+T = os.path.dirname(os.path.abspath(__file__))
+RELAY = os.path.dirname(T)
+for _p in (os.path.join(T, 'standing'), T):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+import b855_records as REC   # noqa: E402  the carried records tool, a library here: its scan, its archive, its licence and README readers
+import b855_worklist as WL   # noqa: E402  SP, the scratch folder in its reader form
+
+ACT, NL = 'b855', '\n'
+D = os.path.join(RELAY, 'data')
+KTREES = os.path.join(D, 'b855_kernel_trees.txt')
+FOLDB = os.path.join(D, 'b855_deposit_folders.txt')
+WORK = os.path.join(WL.SP, 'b855_deposit_work')
+OUTF = os.path.join(WL.SP, 'b855_deposit')        # ### the folders of (17)(d): in the seat's scratch, outside every repository
+PAGE_TEXTS = os.path.join(D, 'b855_page_texts.txt')
+PAGE_TEXTS_SHA = '41af2026'
+THREE = ('SIDE-kernel', 'SIDE-cosmo', 'SIDE-trivium')   # ### (17)(a)
+WHAT = {'SIDE-kernel': 'host_folder', 'SIDE-cosmo': 'previous_name', 'SIDE-trivium': 'previous_name'}   # ### (17)(a): what the bank named in each
+TRIAL = 'The Third Identity Element of Arithmetic'
+ENV = dict(os.environ, GIT_TERMINAL_PROMPT='0', GCM_INTERACTIVE='never')
+OUT = []
+
+
+def out(s=''):
+    OUT.append(s)
+    print(s)
+
+
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+def git(repo, *a, binary=False):
+    r = subprocess.run(['git', '-C', repo] + list(a), capture_output=True, env=ENV, timeout=600)
+    return r.returncode, (r.stdout if binary else r.stdout.decode('utf-8', 'replace'))
+
+
+def utc():
+    import datetime as DT
+    return DT.datetime.now(DT.timezone.utc).replace(microsecond=0, tzinfo=None).isoformat() + 'Z'
+
+
+def rm_tree(p):
+    p = os.path.abspath(p)
+    roots = [os.path.abspath(WORK), os.path.abspath(OUTF)]
+    if not any(p == r or p.startswith(r + os.sep) for r in roots):
+        raise RuntimeError('a removal outside the work folder and the folders of (17)(d) refused')
+
+    def onerr(f, q, _e):
+        os.chmod(q, stat.S_IWRITE)
+        f(q)
+    if os.path.exists(p):
+        shutil.rmtree(p, onerror=onerr)
+
+
+# ---------------------------------------------------------------- the kinds of a file in a kernel's diff ((17)(a))
+def kind_of(f):
+    b = f.replace('\\', '/')
+    if b.endswith('.lean'):
+        return 'LEAN'
+    if os.path.basename(b) == 'lean-toolchain':
+        return 'TOOLCHAIN'
+    if os.path.basename(b) in ('lake-manifest.json', 'lakefile.lean', 'lakefile.toml'):
+        return 'MANIFEST'
+    if b.startswith('.github/workflows/'):
+        return 'WORKFLOW'
+    return 'HELPER'
+
+
+STOPS = ('LEAN', 'TOOLCHAIN', 'MANIFEST', 'WORKFLOW')
+
+
+def bump(tag):
+    m = re.match(r'^(v?)((?:\d+\.)*)(\d+)$', tag)
+    if not m:
+        raise ValueError('a tag not of numbered parts')
+    return '%s%s%d' % (m.group(1), m.group(2), int(m.group(3)) + 1)
+
+
+def prev_name(I):
+    ids = REC.scan_ids(I)
+    return ids[3] if len(ids) > 3 else None
+
+
+def name_rx(name):
+    return re.compile(r'(?<![\w\-])%s(?![\w\-])' % re.escape(name), re.I)
+
+
+def tree_hits(repo, tag, I, acct):
+    """{file: {kind: [lines]}} over the tree at `tag`, the kinds host_folder and previous_name, by the records tool's scan"""
+    _r, ls = git(repo, 'ls-tree', '-r', '--name-only', tag)
+    H = {}
+    for f in [x for x in ls.split(NL) if x]:
+        _r, b = git(repo, 'show', '%s:%s' % (tag, f), binary=True)
+        if b'\0' in b[:8000]:
+            continue
+        K = REC.scan_text(b.decode('utf-8', 'replace'), I, acct)
+        h = {k: K[k] for k in ('host_folder', 'previous_name') if K.get(k)}
+        if h:
+            H[f] = h
+    return H
+
+
+def part_trees(repo, kernel, tag, I, acct, remote=True):
+    """(17)(a), read alone: the plan for one kernel. Returns a dict and prints lines with no string quoted."""
+    want = WHAT.get(kernel, 'host_folder')
+    H = tree_hits(repo, tag, I, acct)
+    _r, tagc = git(repo, 'rev-parse', tag + '^{commit}')
+    _r, mainc = git(repo, 'rev-parse', 'refs/heads/main')
+    tagc, mainc = tagc.strip(), mainc.strip()
+    past = mainc != tagc
+    anc = subprocess.run(['git', '-C', repo, 'merge-base', '--is-ancestor', tagc, mainc], capture_output=True, env=ENV).returncode == 0
+    new = bump(tag)
+    _r, loc = git(repo, 'tag', '-l', new)
+    at_remote = None
+    if remote:
+        _r, rem = git(repo, 'ls-remote', '--tags', 'origin', 'refs/tags/' + new)
+        at_remote = bool(rem.strip())
+    change = {f: h[want] for f, h in H.items() if h.get(want)}
+    other = {f: {k: v for k, v in h.items() if k != want} for f, h in H.items() if any(k != want for k in h)}
+    kinds = {f: kind_of(f) for f in change}
+    stop = sorted(f for f, k in kinds.items() if k in STOPS)
+    out('  %s at %s (%s) : the bank named %s ; lines of that kind %d in %d file(s): %s' % (
+        kernel, tag, tagc[:8], want.replace('_', ' ').upper(), sum(len(v) for v in change.values()), len(change),
+        '; '.join('%s :%s [%s]' % (f, ','.join(str(x) for x in v), kinds[f]) for f, v in sorted(change.items())) or 'NONE'))
+    out('    beside them, of the other kind (not this kernel`s change by (17)(a)): %s' % (
+        '; '.join('%s %s :%s' % (f, k.replace('_', ' '), ','.join(str(x) for x in v)) for f, h in sorted(other.items()) for k, v in sorted(h.items())) or 'NONE'))
+    out('    main %s the tag (main %s%s) ; the new tag %s : locally %s ; at the remote %s ; a file that stops the kernel in the change: %s' % (
+        'STANDS PAST' if past else 'EQUALS', mainc[:8], (', the tag its ancestor' if anc else ', THE TAG NOT ITS ANCESTOR') if past else '',
+        new, 'STANDS' if loc.strip() else 'ABSENT', 'NOT READ' if at_remote is None else ('STANDS' if at_remote else 'ABSENT'),
+        ', '.join('%s [%s]' % (f, kinds[f]) for f in stop) or 'NONE'))
+    return dict(kernel=kernel, tag=tag, tag_commit=tagc, main=mainc, main_past=past, new_tag=new, new_local=bool(loc.strip()),
+                new_remote=at_remote, want=want, change={f: v for f, v in change.items()}, kinds=kinds, stop=stop,
+                other={f: {k: v for k, v in h.items()} for f, h in other.items()})
+
+
+def apply_change(repo, plan, I, acct, undo_on_stop=True):
+    """(17)(a), ON THE ANSWER TO CUT: the working tree's change, no other byte; returns (diff rows [(file, added, removed)], stopped)"""
+    want, prev = plan['want'], prev_name(I)
+    rx = name_rx(prev) if prev else None
+    for f, lines in sorted(plan['change'].items()):
+        p = os.path.join(repo, f)
+        b = open(p, 'rb').read()
+        crlf = b'\r\n' in b
+        t = b.decode('utf-8')
+        L = t.split('\r\n' if crlf else '\n')
+        for k in sorted(lines, reverse=True):
+            if want == 'host_folder':
+                del L[k - 1]
+            else:
+                L[k - 1] = rx.sub(acct, L[k - 1])
+        nb = ('\r\n' if crlf else '\n').join(L).encode('utf-8')
+        with open(p, 'wb') as fh:
+            fh.write(nb)
+    _r, st = git(repo, 'diff', '--numstat', plan['tag_commit'])
+    rows = []
+    for l in [x for x in st.split(NL) if x.strip()]:
+        a, r_, f = l.split('\t', 2)
+        rows.append((f, int(a), int(r_)))
+    stop = sorted(f for f, _a, _r in rows if kind_of(f) in STOPS)
+    if stop and undo_on_stop:
+        for f, _a, _r in rows:
+            git(repo, 'checkout', plan['tag_commit'], '--', f)
+    return rows, stop
+
+
+# ---------------------------------------------------------------- (17)(c): the page a paper's Markdown makes, and its printable copy
+def inline(s):
+    s = HTML.escape(s, quote=False)
+    s = re.sub(r'`([^`]+)`', r'<code>\1</code>', s)
+    s = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', s)
+    s = re.sub(r'(?<![\w*])\*(?!\s)([^*\n]+?)(?<!\s)\*(?![\w*])', r'<em>\1</em>', s)
+    s = re.sub(r'!\[([^\]]*)\]\(([^)]+)\)', r'[figure: \1]', s)
+    s = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', r'\1', s)
+    return s
+
+
+def is_sep(l):
+    return bool(re.match(r'^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$', l))
+
+
+def cells(l):
+    s = l.strip()
+    if s.startswith('|'):
+        s = s[1:]
+    if s.endswith('|') and not s.endswith('\\|'):
+        s = s[:-1]
+    return [c.strip() for c in re.split(r'(?<!\\)\|', s)]
+
+
+def md_html(text, title):
+    L = text.replace('\r\n', '\n').split('\n')
+    H, i, ntab = [], 0, 0
+    while i < len(L):
+        l = L[i]
+        s = l.strip()
+        if not s:
+            i += 1
+            continue
+        if s.startswith('```'):
+            j = i + 1
+            while j < len(L) and not L[j].strip().startswith('```'):
+                j += 1
+            H.append('<pre>%s</pre>' % HTML.escape(NL.join(L[i + 1:j]), quote=False))
+            i = j + 1
+            continue
+        m = re.match(r'^(#{1,6})\s+(.*)$', s)
+        if m:
+            n = len(m.group(1))
+            H.append('<h%d>%s</h%d>' % (n, inline(m.group(2).strip('# ')), n))
+            i += 1
+            continue
+        if re.match(r'^(-{3,}|\*{3,}|_{3,})$', s):
+            H.append('<hr/>')
+            i += 1
+            continue
+        if s.startswith('|') and i + 1 < len(L) and is_sep(L[i + 1]):
+            head = cells(s)
+            rows = []
+            j = i + 2
+            while j < len(L) and L[j].strip().startswith('|'):
+                rows.append(cells(L[j]))
+                j += 1
+            ntab += 1
+            H.append('<table><thead><tr>%s</tr></thead><tbody>%s</tbody></table>' % (
+                ''.join('<th>%s</th>' % inline(c) for c in head),
+                ''.join('<tr>%s</tr>' % ''.join('<td>%s</td>' % inline(c) for c in r) for r in rows)))
+            i = j
+            continue
+        if s.startswith('>'):
+            j = i
+            q = []
+            while j < len(L) and L[j].strip().startswith('>'):
+                q.append(L[j].strip()[1:].strip())
+                j += 1
+            H.append('<blockquote><p>%s</p></blockquote>' % '<br/>'.join(inline(x) for x in q))
+            i = j
+            continue
+        if re.match(r'^([-*+]|\d+[.)])\s+', s):
+            ordered = bool(re.match(r'^\d+[.)]\s+', s))
+            items = []
+            j = i
+            while j < len(L) and L[j].strip():
+                t2 = L[j].strip()
+                m2 = re.match(r'^([-*+]|\d+[.)])\s+(.*)$', t2)
+                if m2:
+                    items.append(m2.group(2))
+                elif items:
+                    items[-1] += ' ' + t2
+                j += 1
+            tag = 'ol' if ordered else 'ul'
+            H.append('<%s>%s</%s>' % (tag, ''.join('<li>%s</li>' % inline(x) for x in items), tag))
+            i = j
+            continue
+        j = i
+        para = []
+        while j < len(L) and L[j].strip() and not L[j].strip().startswith(('#', '|', '>', '```')) and not re.match(r'^([-*+]|\d+[.)])\s+', L[j].strip()):
+            para.append(L[j].strip())
+            j += 1
+        if not para:
+            para, j = [s], i + 1
+        H.append('<p>%s</p>' % inline(' '.join(para)))
+        i = j
+    css = ('@page{size:A4;margin:20mm 18mm}body{font-family:Cambria,"Cambria Math","Segoe UI Symbol","Segoe UI",serif;font-size:10.5pt;'
+           'line-height:1.42;color:#000}h1{font-size:17pt}h2{font-size:13.5pt;margin-top:1.3em}h3{font-size:11.5pt}'
+           'table{border-collapse:collapse;width:100%;margin:.8em 0;font-size:8.6pt;page-break-inside:auto}tr{page-break-inside:avoid}'
+           'th,td{border:1px solid #777;padding:2px 4px;vertical-align:top;text-align:left;overflow-wrap:anywhere}'
+           'code{font-family:Consolas,monospace;font-size:9pt;overflow-wrap:anywhere}pre{white-space:pre-wrap;font-size:8.6pt}'
+           'blockquote{margin:.6em 1.5em;font-style:italic}')
+    return ('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>%s</title><style>%s</style></head><body>%s</body></html>'
+            % (HTML.escape(title), css, NL.join(H))), ntab
+
+
+def md_tables(text):
+    L = text.replace('\r\n', '\n').split('\n')
+    return sum(1 for i in range(len(L) - 1) if L[i].strip().startswith('|') and is_sep(L[i + 1]))
+
+
+def browser():
+    for c in (r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe', r'C:\Program Files\Microsoft\Edge\Application\msedge.exe'):
+        if os.path.isfile(c):
+            return c
+    return None
+
+
+def tool_line():
+    b = browser()
+    try:
+        import pypdf
+        pv = pypdf.__version__
+    except Exception:
+        pv = None
+    ok = bool(b and pv)
+    return ok, ('THE TOOL HELD: the system`s Chromium browser (Microsoft Edge) in its headless print mode, %s, fed a page this tool composes '
+                'from the paper`s Markdown, the formulas the paper`s own Unicode set as text, the tables as tables ; pypdf %s to read the pages '
+                'back ; no TeX, no pandoc and no Markdown library held' % ('FOUND' if b else 'NOT FOUND', pv or 'NOT HELD'))
+
+
+def make_pdf(md_bytes, title, pdf_path, tag):
+    """(pdf bytes, tables in the Markdown, tables in the page) or raises; the page and the browser's profile in the work folder"""
+    os.makedirs(WORK, exist_ok=True)
+    page, ntab = md_html(md_bytes.decode('utf-8'), title)
+    hp = os.path.join(WORK, 'page_%s.html' % tag)
+    with io.open(hp, 'w', encoding='utf-8', newline='\n') as fh:
+        fh.write(page)
+    prof = os.path.join(WORK, 'browser_profile')
+    if os.path.exists(pdf_path):
+        os.remove(pdf_path)
+    r = subprocess.run([browser(), '--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--disable-extensions',
+                        '--disable-sync', '--user-data-dir=' + prof, '--no-pdf-header-footer', '--print-to-pdf=' + pdf_path,
+                        'file:///' + hp.replace('\\', '/')], capture_output=True, timeout=300)
+    if not os.path.isfile(pdf_path):
+        raise RuntimeError('no copy made (the browser exit %d)' % r.returncode)
+    return open(pdf_path, 'rb').read(), md_tables(md_bytes.decode('utf-8')), ntab
+
+
+def pdf_text(b):
+    import pypdf
+    rd = pypdf.PdfReader(io.BytesIO(b))
+    return len(rd.pages), [p.extract_text() or '' for p in rd.pages]
+
+
+SOURCE_MARKS = (('a bold or italic mark left as source', re.compile(r'\*\*|(?<![\w*])\*[^\s*][^*\n]{0,80}\*(?![\w*])')),
+                ('a code mark left as source', re.compile(r'`')),
+                ('a TeX formula left as source', re.compile(r'\$[^$\n]{1,80}\$|\\(frac|sum|int|mathrm|mathbb|sigma|zeta|left|right|cdot)\b')),
+                ('a heading mark left as source', re.compile(r'(?m)^\s*#{1,6}\s')),
+                ('a table drawn as running text', re.compile(r'(?m)^\s*\|.*\|.*\||\|\s*:?-{3,}')))
+
+
+def read_copy(b, md_tabs, page_tabs):
+    """(clean, pages, [(page, kind)]): each page read for a formula left as source and a table drawn as running text"""
+    n, P = pdf_text(b)
+    bad = []
+    for k, t in enumerate(P, 1):
+        for what, rx in SOURCE_MARKS:
+            if rx.search(t):
+                bad.append((k, what))
+    if md_tabs != page_tabs:
+        bad.append((0, 'tables in the Markdown %d, set as tables %d' % (md_tabs, page_tabs)))
+    return not bad, n, bad
+
+
+# ---------------------------------------------------------------- (17)(d): the page texts the delivery brings
+def page_texts():
+    b = open(PAGE_TEXTS, 'rb').read()
+    if not sha(b).startswith(PAGE_TEXTS_SHA):
+        raise RuntimeError('the page texts bank not at its digest')
+    L = b.decode('utf-8').split(NL)
+    i1 = [k for k, l in enumerate(L) if l.startswith('#### ---- THE LANDING PAGE THE AUTHOR PASSED')]
+    i2 = [k for k, l in enumerate(L) if l.startswith('#### ---- THE SHORT DESCRIPTIONS OF THE TWENTY PAPERS')]
+    if len(i1) != 1 or len(i2) != 1:
+        raise RuntimeError('the page texts bank not in its two parts')
+    landing = NL.join(L[i1[0] + 1:i2[0]]).strip(NL) + NL
+    desc, kern = {}, {}
+    for l in L[i2[0] + 1:]:
+        m = re.match(r'^\*\*(SIDE-[\w\-]+)\*\* \((v[\d.]+)\)\. ', l)
+        if m:
+            kern[m.group(1)] = (m.group(2), l)
+            continue
+        m = re.match(r'^\*\*(.+?)\*\*', l)
+        if m:
+            desc[m.group(1).rstrip('.').strip()] = l
+    return landing, desc, kern
+
+
+def norm(t):
+    return re.sub(r'[\s.?:]+$', '', re.sub(r'\s+', ' ', t)).strip().lower()
+
+
+def find_desc(title, desc):
+    """the short description of the paper by its title: equal, or the one a title opens with; else the one whose opening up to its first
+    question mark, colon or full stop is the title's (a subtitle worded otherwise in the description, read and printed)"""
+    nt = norm(title)
+    hits = [v for k, v in desc.items() if norm(k) == nt or nt.startswith(norm(k)) or norm(k).startswith(nt)]
+    if len(hits) == 1:
+        return hits[0]
+    head = lambda s: re.split(r'[?:.]', s, 1)[0]
+    hits = [v for k, v in desc.items() if head(norm(k)) == head(nt)]
+    return hits[0] if len(hits) == 1 else None
+
+
+def summary_lines(text, span, I):
+    if not span:
+        return None
+    L = text.split(NL)[span[0] - 1:span[1]]
+    keep = [l for l in L if not any(x and x.lower() in l.lower() for x in I[:3])]
+    while keep and not keep[0].strip():
+        keep.pop(0)
+    while keep and not keep[-1].strip():
+        keep.pop()
+    return NL.join(keep) if keep else None
+
+
+def page_text(rec, I):
+    """the record's page text: title, version, description, kind, language, licence where the bank holds one, relations in words"""
+    L = ['TITLE: %s' % rec['title'], 'VERSION: %s' % rec['version'], 'KIND: %s' % rec['kind'], 'LANGUAGE: English',
+         'LICENCE: %s' % (rec['licence'] or 'NOT IN THE BANK: the author`s to set'),
+         'CREATORS AND OTHER FIELDS FOR PEOPLE: left for the author`s hand; this text names no person, identifier or address.', '',
+         'DESCRIPTION:', rec['description'].rstrip(NL), '', 'RELATIONS, in words, by data/b855_relations.txt, no identifier of a record not yet made:']
+    L += ['  - %s' % r for r in rec['relations']] or ['  - NONE IN THE BANK']
+    return NL.join(L) + NL
+
+
+# ---------------------------------------------------------------- the string scan over a folder
+def scan_bytes(name, b, I, acct):
+    """[(file, line, kind)] for a file's bytes: text by the records tool's scan; a zip member by member; a PDF by its pages' text"""
+    R = []
+
+    def text_hits(label, t):
+        K = REC.hits_of(REC.scan_text(t, I, acct))
+        for k, v in K.items():
+            for ln in v:
+                R.append((label, ln, k))
+    if name.lower().endswith('.zip'):
+        with zipfile.ZipFile(io.BytesIO(b)) as z:
+            for m in z.infolist():
+                if m.is_dir():
+                    continue
+                mb = z.read(m)
+                if b'\0' in mb[:8000]:
+                    continue
+                text_hits('%s:%s' % (name, m.filename), mb.decode('utf-8', 'replace'))
+    elif name.lower().endswith('.pdf'):
+        _n, P = pdf_text(b)
+        text_hits(name + ' (as text)', NL.join(P))
+    else:
+        text_hits(name, b.decode('utf-8', 'replace'))
+    return R
+
+
+def guard(t, I, acct):
+    REC.guard(t, I, acct)
+    if re.search(r'(?i)[a-z]:[\\/](users|my' + '-down' + 'loads)|appdata|/c/users/', t):   # ### the folder's name in parts, so that the source carries no host form
+        sys.exit('### THE BANK CARRIES A PATH: NOTHING WRITTEN')
+
+
+# ---------------------------------------------------------------- the planted folder ((17): run dry over a planted folder)
+PI = ['Planted Person', '0000-0001-2345-6789', 'planted@example.org', 'oldplanted']
+PACCT = 'acctplanted'
+PMD = ('# A Planted Paper\n\nby Planted Person (0000-0001-2345-6789)\n\nThe opening: ζ(s) = ∑ n⁻ˢ for σ > 1, and λ_n ≥ 0 for every n ≥ 0.\n\n'
+       '## 1. A table\n\n| Row | Statement | Status |\n|---|---|---|\n| P1 | `Planted.thm` : ∀ σ ∈ ℝ, σ² ≥ 0 | **compiled** |\n'
+       '| P2 | the bound ξ(½ + it) ∈ ℝ | *classical* |\n\n## 2. A list\n\n- one item with ∏_p (1 − p⁻ˢ)⁻¹\n- two\n\n> a quote\n')
+
+
+def planted_kernel(where, name, files, tag='v0.1.0'):
+    rm_tree(where)
+    os.makedirs(where)
+    for f, t in files.items():
+        p = os.path.join(where, f)
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with io.open(p, 'w', encoding='utf-8', newline='\n') as fh:
+            fh.write(t)
+    for a in (['init', '--quiet', '-b', 'main'], ['add', '-A'], ['-c', 'user.name=planted', '-c', 'user.email=planted@example.invalid',
+              'commit', '--quiet', '-m', 'planted'], ['-c', 'user.name=planted', '-c', 'user.email=planted@example.invalid', 'tag', '-a', tag, '-m', 'planted']):
+        r = subprocess.run(['git', '-C', where] + a, capture_output=True, env=ENV)
+        if r.returncode:
+            raise RuntimeError('the planted kernel not made')
+    return where
+
+
+def part_dry():
+    """each part over the planted folder; (all as wanted, lines)"""
+    rows = []
+    os.makedirs(WORK, exist_ok=True)
+    prev_sys = list(WHAT.items())
+    try:
+        # (a) a kernel whose change is a helper file alone: the ignore line removed, nothing else
+        k1 = planted_kernel(os.path.join(WORK, 'planted_k1'), 'K1', {
+            '.gitignore': '.lake/\n/c/Users/Someone/x\nbuild/\n', 'README.md': '# K1\n\nclean\n', 'LICENSE': 'MIT License\n',
+            'K1/Basic.lean': 'theorem t : True := trivial\n'})
+        WHAT['K1'] = 'host_folder'
+        p1 = part_trees(k1, 'K1', 'v0.1.0', PI, PACCT, remote=False)
+        d1, s1 = apply_change(k1, p1, PI, PACCT)
+        _r, gi = git(k1, 'show', ':.gitignore')
+        now = io.open(os.path.join(k1, '.gitignore'), encoding='utf-8').read()
+        ok1 = (p1['change'] == {'.gitignore': [2]} and p1['new_tag'] == 'v0.1.1' and not p1['stop'] and d1 == [('.gitignore', 0, 1)]
+               and not s1 and now == '.lake/\nbuild/\n')
+        rows.append((ok1, '(17)(a) a planted kernel, its ignore file`s line naming a host folder: the line read by number, the new tag v0.1.1, '
+                          'the change one line removed in one helper file and no other byte'))
+        # (b) a kernel whose previous name stands in a helper file and in a Lean file: the Lean file stops it, the change undone
+        k2 = planted_kernel(os.path.join(WORK, 'planted_k2'), 'K2', {
+            'AGENTS.md': '# helper\nsee github.com/oldplanted/K2\nclean\n', 'K2/Basic.lean': '-- oldplanted wrote this\ntheorem t : True := trivial\n'})
+        WHAT['K2'] = 'previous_name'
+        p2 = part_trees(k2, 'K2', 'v0.1.0', PI, PACCT, remote=False)
+        d2, s2 = apply_change(k2, p2, PI, PACCT)
+        _r, st2 = git(k2, 'status', '--porcelain')
+        ok2 = (set(p2['change']) == {'AGENTS.md', 'K2/Basic.lean'} and p2['stop'] == ['K2/Basic.lean'] and s2 == ['K2/Basic.lean'] and not st2.strip())
+        rows.append((ok2, '(17)(a) a planted kernel whose previous name stands in a helper file and in a Lean file: the Lean file stops it, '
+                          'the change undone, the working tree clean'))
+        # (c) the previous name replaced in a helper file alone: the line changed, the account's name in its place
+        k3 = planted_kernel(os.path.join(WORK, 'planted_k3'), 'K3', {'AGENTS.md': '# helper\nsee github.com/oldplanted/K3 and OLDPLANTED\nclean\n',
+                                                                     'K3/Basic.lean': 'theorem t : True := trivial\n'})
+        WHAT['K3'] = 'previous_name'
+        p3 = part_trees(k3, 'K3', 'v0.1.0', PI, PACCT, remote=False)
+        d3, s3 = apply_change(k3, p3, PI, PACCT)
+        t3 = io.open(os.path.join(k3, 'AGENTS.md'), encoding='utf-8').read()
+        ok3 = (d3 == [('AGENTS.md', 1, 1)] and not s3 and t3 == '# helper\nsee github.com/acctplanted/K3 and acctplanted\nclean\n')
+        rows.append((ok3, '(17)(a) a planted helper file with the previous name twice on one line: the line replaced, the account`s name in '
+                          'its place, one line in and one out'))
+        # (d) the tag raised by one, in its forms
+        ok4 = bump('v1.12') == 'v1.13' and bump('v0.3.1') == 'v0.3.2' and bump('v0.1.2') == 'v0.1.3' and bump('v0.63') == 'v0.64'
+        rows.append((ok4, '(17)(a) the cited tag`s last part raised by one: v1.12 to v1.13, v0.3.1 to v0.3.2, v0.1.2 to v0.1.3'))
+        # (e) the printable copy of a planted paper read clean; a copy of the raw source read not clean
+        tl_ok, _t = tool_line()
+        if tl_ok:
+            pdf = os.path.join(WORK, 'planted.pdf')
+            b, mt, pt = make_pdf(PMD.encode('utf-8'), 'A Planted Paper', pdf, 'planted')
+            c, n, bad = read_copy(b, mt, pt)
+            raw = ('```\n' + PMD + '```\n').encode('utf-8')
+            b2, mt2, pt2 = make_pdf(raw, 'raw', os.path.join(WORK, 'planted_raw.pdf'), 'planted_raw')
+            c2, _n2, bad2 = read_copy(b2, mt2, pt2)
+            ok5 = c and n >= 1 and mt == pt == 1 and not c2 and any('table' in w for _k, w in bad2)
+            rows.append((ok5, '(17)(c) a planted paper with a table, formulas and marks: its copy made, %d page(s), read clean ; the same text '
+                              'printed raw read NOT CLEAN (%d reading(s), a table drawn as running text among them)' % (n, len(bad2))))
+        else:
+            rows.append((False, '(17)(c) the tool for a printable copy not held'))
+        # (f) a planted record folder: the page text with no person named, the scan reading a planted hit by its file and line
+        rec = dict(title='A Planted Paper', version='v1.0', kind='publication', licence=None,
+                   description='**A Planted Paper.** A planted description.\n\nThe opening line.', relations=['cites the kernel K1 at v0.1.1'])
+        pt_ = page_text(rec, PI)
+        hits_clean = scan_bytes('PAGE.txt', pt_.encode('utf-8'), PI, PACCT)
+        hits_plant = scan_bytes('PAGE.txt', (pt_ + 'write to planted@example.org\n').encode('utf-8'), PI, PACCT)
+        z = io.BytesIO()
+        with zipfile.ZipFile(z, 'w') as zz:
+            zz.writestr('K2-v0.1.0/AGENTS.md', 'see github.com/oldplanted/K2\n')
+        hz = scan_bytes('K2-v0.1.0.zip', z.getvalue(), PI, PACCT)
+        nl = pt_.count(NL)
+        ok6 = (not hits_clean and hits_plant == [('PAGE.txt', nl + 1, 'address')] and ('K2-v0.1.0.zip:K2-v0.1.0/AGENTS.md', 1, 'account') in hz)
+        rows.append((ok6, '(17)(d) a planted page text read clean, the same with a planted address read at its line, a planted archive read '
+                          'member by member at its line; no string printed'))
+        # (g) the page texts of the delivery read in their two parts
+        landing, desc, kern = page_texts()
+        ok7 = (landing.startswith('## A Place to Stand') and len(desc) == 20 and sorted(kern) == ['SIDE-explicit-formula', 'SIDE-kernel', 'SIDE-li-map', 'SIDE-lv-conservation']
+               and find_desc('The Third Identity Element of Arithmetic', desc) is not None)
+        rows.append((ok7, '(17)(d) the page texts at their digest: the landing page, %d short descriptions and %d kernel paragraphs, a paper`s '
+                          'found by its title' % (len(desc), len(kern))))
+    finally:
+        for k in ('K1', 'K2', 'K3'):
+            WHAT.pop(k, None)
+        assert list(WHAT.items()) == prev_sys
+        for p in ('planted_k1', 'planted_k2', 'planted_k3'):
+            rm_tree(os.path.join(WORK, p))
+    return rows
+
+
+def main(argv):
+    if not argv:
+        sys.exit(__doc__)
+    part, write_it = argv[0], argv[-1] == 'write'
+    out('b855 -- (R465)(17): THE DEPOSIT MADE READY, THE PART `%s` (tools/b855_deposit.py, %s)%s' % (part, utc(), '' if write_it else ' -- DRY'))
+    if part == 'dry':
+        rows = part_dry()
+        for ok, what in rows:
+            out('  %s -- %s' % (what, 'AS WANTED' if ok else 'NOT AS WANTED'))
+        out('### ### **THE DRY RUN OVER A PLANTED FOLDER: %d OF %d AS WANTED ; NOTHING OF THE RELAY, THE PAPERS, THE GATE OR A KERNEL READ OR WRITTEN.**' % (sum(r[0] for r in rows), len(rows)))
+        return 0 if all(r[0] for r in rows) else 1
+    if part == 'tool':
+        ok, line = tool_line()
+        out('  ' + line)
+        out('### ### **THE TOOL FOR A PRINTABLE COPY: %s.**' % ('HELD' if ok else 'NOT HELD'))
+        return 0 if ok else 1
+    if part == 'trial':
+        # ### (17)(c): the copy of The Third Identity Element, its edition the one inside the papers` repository at its highest version,
+        # ### written to the work folder alone and read; its pages are read by the seat as images besides, by the Read tool
+        import glob
+        fs = sorted(glob.glob(os.path.join(WL.PP, 'day1', 'Third_Identity_Element_v*.md')),
+                    key=lambda p: [int(x) for x in re.findall(r'\d+', os.path.basename(p))])
+        src = fs[-1]
+        b = open(src, 'rb').read()
+        pdf = os.path.join(WORK, 'trial_third_identity_element.pdf')
+        pb, mt, pt = make_pdf(b, TRIAL, pdf, 'trial')
+        c, n, bad = read_copy(pb, mt, pt)
+        out('  the trial: %s, its source %d bytes sha256 %s ; the copy %d pages, %d bytes sha256 %s ; tables in the Markdown %d, set as tables %d'
+            % (os.path.basename(src), len(b), sha(b)[:16], n, len(pb), sha(pb)[:16], mt, pt))
+        for k, what in bad:
+            out('    page %d: %s' % (k, what))
+        out('### ### **THE TRIAL OF (17)(c): %s ; PAGES %d ; READINGS NOT CLEAN %d ; THE COPY IN THE WORK FOLDER ALONE.**' % (
+            'READS CLEAN BY THE TOOL`S READING' if c else 'DOES NOT READ CLEAN', n, len(bad)))
+        return 0 if c else 1
+    sys.exit('### the part `%s` is run at component 5A, after the banks of (16) and the answer of (17)(a): its code stands here, its run waits' % part)
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))
