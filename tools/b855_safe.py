@@ -1,8 +1,13 @@
 # -*- coding: utf-8 -*-
-"""b855, (R465)(6)(d), set at its gates` close (01:37Z, the thirteenth read pushed at relay 1220861a) by the Edit tool: WORDS the
+"""b855, (R465)(6)(d), set at its gates` close (09:57Z, the seventh read pushed at relay 67303ca9) by the Edit tool: WORDS the
+seven of part 2, each gate read printing no item (APTS, OPP, WSC, BAL, EXCL, THIRD, US), each on the ruling`s delivery; no question of
+(6)(e) put; b854`s thirteen words taken out; control (6) set to this act`s edition of The Unconditional Surround of xi, v1.24 (41671 bytes,
+c7384bff2be8095c; relay data/b855_gate_US.txt :4), control (22) planting at its :64 and its last line as before; the counts of (19), (20)
+and (21) seven, as set at step zero. The paragraph below is b854`s, as carried:
+b854, (R464)(6)(d), set at its gates` close (01:37Z, the thirteenth read pushed at relay 1220861a) by the Edit tool: WORDS the
 thirteen of part 2, each gate read printing no item (APTS, PATHS, OPP, WSC, RES, BAL, SEVEN, EXH, EXCL, SI, SIL, THIRD, US), each on the
 ruling`s delivery; no question of (6)(e) put; b854`s seven words taken out; controls (6) and (22) set to this act`s edition of The
-Unconditional Surround of xi, v1.23 (41604 bytes, 078b2462dd35fdf1; relay data/b855_gate_US.txt :4); the counts of (19), (20) and (21)
+Unconditional Surround of xi, v1.23 (41604 bytes, 078b2462dd35fdf1; relay data/b854_gate_US.txt :4); the counts of (19), (20) and (21)
 thirteen, as set at step zero. The paragraph below is b854`s, as carried:
 b854, (R464)(6)(d), set at its gates` close (17:47Z, the seventh read pushed at relay 083388cb) by the Edit tool: WORDS the seven
 whose gate reads print no item (APTS, PATHS, EPS, RES, SEVEN, SIMP, ARITY), each on the ruling`s delivery; no question of (6)(e) put;
@@ -169,20 +174,14 @@ SHORTQ = {   # ### b844 defects (e): each paper's short name as the question of 
 C6E = 'Do the three enter the gated repository?"="Enter each, items carried (Recommended)"'   # ### (R465)(6)(e): the answer as the answers bank holds it
 C6L = '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'   # ### once in each of the thirteen reads of b855 (relay data/b855_gate_read_<KEY>.txt, its last line, each written once)
 WORDS = {
-    # ### b855, (R465)(6)(d), set at its gates` close (01:37Z, the thirteenth read pushed at relay 1220861a) by the Edit tool: the thirteen,
+    # ### b855, (R465)(6)(d), set at its gates` close (09:57Z, the seventh read pushed at relay 67303ca9) by the Edit tool: the seven of part 2,
     # ### each gate read printing no item, on the ruling`s delivery: the needle the clause`s own sentence, standing once in the ferry; the
-    # ### carrier the seat`s own gate read, holding its line "## THE ITEMS: 0" once. No question of (6)(e) is put; b854`s seven words taken out.
+    # ### carrier the seat`s own gate read, holding its line "## THE ITEMS: 0" once. No question of (6)(e) is put; b854`s thirteen words taken out.
     'APTS': (FERRY, 'data/b855_gate_read_APTS.txt', C6C, '(6)(d)', C6L),
-    'PATHS': (FERRY, 'data/b855_gate_read_PATHS.txt', C6C, '(6)(d)', C6L),
     'OPP': (FERRY, 'data/b855_gate_read_OPP.txt', C6C, '(6)(d)', C6L),
     'WSC': (FERRY, 'data/b855_gate_read_WSC.txt', C6C, '(6)(d)', C6L),
-    'RES': (FERRY, 'data/b855_gate_read_RES.txt', C6C, '(6)(d)', C6L),
     'BAL': (FERRY, 'data/b855_gate_read_BAL.txt', C6C, '(6)(d)', C6L),
-    'SEVEN': (FERRY, 'data/b855_gate_read_SEVEN.txt', C6C, '(6)(d)', C6L),
-    'EXH': (FERRY, 'data/b855_gate_read_EXH.txt', C6C, '(6)(d)', C6L),
     'EXCL': (FERRY, 'data/b855_gate_read_EXCL.txt', C6C, '(6)(d)', C6L),
-    'SI': (FERRY, 'data/b855_gate_read_SI.txt', C6C, '(6)(d)', C6L),
-    'SIL': (FERRY, 'data/b855_gate_read_SIL.txt', C6C, '(6)(d)', C6L),
     'THIRD': (FERRY, 'data/b855_gate_read_THIRD.txt', C6C, '(6)(d)', C6L),
     'US': (FERRY, 'data/b855_gate_read_US.txt', C6C, '(6)(d)', C6L),
 }
@@ -717,11 +716,11 @@ def selftest(*a):
          and not word_ok('_P', text=PW['_P'][2].split('"="')[0] + '"="Stay out"', carrier_text='x', words=PW)
          and not word_ok('_P', text=PW['_P'][2] + NL + PW['_P'][2], carrier_text='x', words=PW) and not word_ok('NONE')
          and all(not word_ok(k, text=WORDS[k][2].split('"="')[0] + '"="Stay out"') for k in WORDS if '"="' in WORDS[k][2]))
-    path, n, s16 = gate_edition('US')   # ### b855: set at the gates` close to this act`s edition of The Unconditional Surround of xi, v1.23 (relay data/b855_gate_US.txt :4)
+    path, n, s16 = gate_edition('US')   # ### b855: set at the gates` close (09:57Z) to this act`s edition of The Unconditional Surround of xi, v1.24 (relay data/b855_gate_US.txt :4)
     ed = edition('US')[1]
     case('(6) US`s edition read from its gate bank`s line 4, at the papers` HEAD, equal to its working file, its size and digest the gate`s '
-         'and the editions bank`s (41604 bytes, 078b2462dd35fdf1; b855: relay data/b855_gate_US.txt :4, v1.23)', lambda: path == EDITIONS['US'] and len(ed) == n == 41604
-         and sha(ed).startswith(s16) and s16 == '078b2462dd35fdf1')
+         'and the editions bank`s (41671 bytes, c7384bff2be8095c; b855: relay data/b855_gate_US.txt :4, v1.24)', lambda: path == EDITIONS['US'] and len(ed) == n == 41671
+         and sha(ed).startswith(s16) and s16 == 'c7384bff2be8095c')
     case('(7) PLANTED: the edition with one byte changed refused, by its digest', lambda: not check_edition(ed[:-1] + b'X', ed[:-1] + b'X', n, s16))
     case('(8) PLANTED: a working file unlike its blob refused', lambda: not check_edition(ed, ed + b'\n', n, s16))
     case('(9) the identifier scan reads a planted needle and the edition clean', lambda: not BG.ids_hit(ed.decode('utf-8'))
