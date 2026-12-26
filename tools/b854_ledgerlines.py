@@ -102,8 +102,10 @@ def own(case):
     # ### b854 step zero: no entry is written at this act ((R464)(5)(e)); the needle reads the papers and the names standing twice, read again
     # ### against the bank's own foot when it lands at component 2 (b842's defect (k))
     gl = one('b854_glossary.txt', r'\(5\)\(e\): PAPERS (\d+) ; EDITIONS \d+ ; STANDING \d+ ; TWICE (\d+)', 'the comparison of (5)(e)')
-    # ### b854 component 6: the needle set to the search bank's own foot (data/b854_search.txt :68), the step-zero needle b853's form
-    sr = one('b854_search.txt', r'\(7\): PAPERS \d+ ; LINES PRINTED (\d+) ; ITEMS (\d+), OF THEM A CITATION OF PATHS BY SECTION \d+ ; PLACES BESIDE THE ITEMS (\d+) ; UNREAD 0', 'the search of (7)')
+    # ### b854 component 6: the needle set to the search bank's own foot (data/b854_search.txt :67, "(7): PAPERS 20 ; LINES PRINTED 8 ; ITEMS 0 ;
+    # ### PLACES BESIDE THE ITEMS 8 ; UNREAD 0"), by the Edit tool after its dry run found it 0 times; the step-zero needle was b853's form, whose search
+    # ### counted the citations of Paths by section, a clause this act's search does not write (defects (j))
+    sr = one('b854_search.txt', r'\(7\): PAPERS \d+ ; LINES PRINTED (\d+) ; ITEMS (\d+) ; PLACES BESIDE THE ITEMS (\d+) ; UNREAD 0', 'the search of (7)')
     rg = one('b854_registry.txt', r'REGISTRY BLOCKS (\d+), EACH NAMING ITS EDITION THE COPY OF RECORD', 'the registry blocks')
     eo = one('b854_errata.txt', r'DATED LINES (\d+) ; ENTRIES FILED 0 ; ERRATA\.md :(\d+) TO :(\d+) ; READ BACK EQUAL', 'this act`s dated lines')
     # ### b854, (R464)(9) and (16): [L1] after the banks of (16); each needle is the foot the records tool of b824 writes, carried, and the
