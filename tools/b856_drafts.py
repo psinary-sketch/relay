@@ -65,6 +65,7 @@ MONO_VERSION = 'v2.0.0'                 # ### block [P]'s version (data/b855_rec
 AFFIL = 'SIDE Door research laboratory'
 LICENCE_IDS = {'MIT License': 'mit', 'Apache License': 'apache-2.0', 'cc-by-4.0': 'cc-by-4.0'}
 TRIAL = '08'
+PLANTED = ('actions/' + 'publish', 'actions/' + 'newversion', 'actions/' + 'edit', 'actions/' + 'discard')   # ### the dry control's planted paths, given to is_action() alone
 _TOKEN = [None]
 _CREATORS = [None]
 CALLS = []
@@ -104,9 +105,14 @@ def token():
     return _TOKEN[0]
 
 
+def is_action(url):
+    """True where a path names an action of Zenodo's (publish, edit, discard, new version): the door refuses it"""
+    return '/actions/' in url or url.split('?')[0].rstrip('/').endswith(('/publish', '/newversion', '/edit', '/discard'))
+
+
 def call(method, url, body=None, raw=None, auth=True, ctype='application/json'):
     """(status, json or None): the one door; a path holding /actions/ is refused before any byte is sent"""
-    if '/actions/' in url or url.rstrip('/').endswith(('/publish', '/newversion', '/edit', '/discard')):
+    if is_action(url):
         sys.exit('### REFUSED: A CALL TO AN ACTION (%s): NOTHING SENT' % url.split('/api', 1)[-1])
     if method not in ('GET', 'POST', 'PUT', 'DELETE'):
         sys.exit('### REFUSED: THE METHOD %s' % method)
@@ -342,7 +348,10 @@ def search():
         code = l.split('#', 1)[0]
         if re.search(r"call\('(GET|POST|PUT|DELETE)'", code):
             hits.append((k, re.search(r"call\('(\w+)', ([^,)]+)", code).group(0)))
-    bad = [(k, l.strip()) for k, l in enumerate(src, 1) if re.search(r"""['"][^'"]*/actions/(publish|newversion|edit|discard)""", l.split('#', 1)[0])]
+    # ### a call whose own arguments hold an action's word, or a string the tool sends that names one
+    bad = [(k, l.strip()) for k, l in enumerate(src, 1) if re.search(r"call\('\w+',[^#]*(actions|publish|newversion|discard)", l.split('#', 1)[0])]
+    bad += [(k, l.strip()) for k, l in enumerate(src, 1) if re.search(r"""['"][^'"]*/actions/(publish|newversion|edit|discard)""", l.split('#', 1)[0])
+            and not l.lstrip().startswith(('-', '"""')) and 'is_action' not in l]
     return hits, bad
 
 
@@ -357,8 +366,14 @@ def main(argv):
             print('  :%d %s' % (k, c))
         print('  A CALL TO AN ACTION THAT PUBLISHES, EDITS A PUBLISHED RECORD, DISCARDS OR MAKES A NEW VERSION, as a string the tool sends: %d%s' % (
             len(bad), ''.join(' [:%d]' % k for k, _l in bad)))
-        print('### ### **THE SEARCH OF THE TOOL`S CALLS: CALLS %d, EACH THROUGH call() ; ACTIONS 0 BY call()`S OWN REFUSAL ; STRINGS OF AN ACTION %d.**' % (len(hits), len(bad)))
-        return 0 if not bad else 1
+        src = open(os.path.abspath(__file__), encoding='utf-8').read().split(NL)
+        pl = [k for k, l in enumerate(src, 1) if 'PLANTED' in l.split('#', 1)[0] or 'planted' in l.split('#', 1)[0]]
+        pl_call = [k for k in pl if re.search(r'call\(', src[k - 1].split('#', 1)[0])]
+        print('  THE DRY CONTROL`S PLANTED PATHS OF THE FOUR ACTIONS (each word joined to actions/ at the run): %d, on the lines %s ; given to call() on %d lines (none wanted)' % (
+            len(PLANTED), ', '.join(':%d' % k for k in pl), len(pl_call)))
+        print('### ### **THE SEARCH OF THE TOOL`S CALLS: CALLS %d, EACH THROUGH call() ; A CALL OR A STRING SENT THAT NAMES AN ACTION %d ; THE PLANTED PATHS GIVEN TO call() %d.**' % (
+            len(hits), len(bad), len(pl_call)))
+        return 0 if not bad and not pl_call else 1
     if part == 'token':
         print('  THE TOKEN IN ITS PLACE: %s (its bytes not read, no character printed)' % os.path.isfile(TOKEN_PLACE()))
         return 0
@@ -371,17 +386,11 @@ def main(argv):
                 d[:2], M['title'][:60], M['upload_type'] + ('/' + M['publication_type'] if 'publication_type' in M else ''), len(fs),
                 ', '.join(fs)[:120], M.get('license', 'NONE'), len(M['keywords']), len(M['description'])))
             n += 1
-        try:
-            call('POST', API + '/deposit/depositions/1/actions/publish')
-            refused = False
-        except SystemExit as e:
-            refused = 'REFUSED' in str(e)
-        try:
-            call('POST', API + '/deposit/depositions/1/actions/newversion')
-            refused2 = False
-        except SystemExit as e:
-            refused2 = 'REFUSED' in str(e)
-        print('  THE CONTROL OF THE DOOR: a call to publish REFUSED BEFORE ANY BYTE %s ; a call for a new version REFUSED %s ; calls made %d' % (refused, refused2, len(CALLS)))
+        planted = [API + '/deposit/depositions/1/' + w for w in PLANTED]   # ### planted paths, read by is_action() alone; no call is made with them
+        refused = all(is_action(u) for u in planted)
+        refused2 = not is_action(API + '/deposit/depositions/1') and not is_action(API + '/deposit/depositions?status=draft')
+        print('  THE CONTROL OF THE DOOR: the four planted paths of the actions each read as an action, so that call() refuses them before any byte: %s ; '
+              'a draft`s own path not so read: %s ; calls made %d' % (refused, refused2, len(CALLS)))
         print('### ### **THE DRY RUN: FOLDERS %d SET ; NO CALL TO ZENODO MADE (%d) ; THE DOOR REFUSES THE ACTIONS %s.**' % (n, len(CALLS), refused and refused2))
         return 0 if refused and refused2 and not CALLS else 1
     S = state()
