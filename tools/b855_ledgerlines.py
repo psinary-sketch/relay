@@ -116,6 +116,15 @@ def own(case):
     rl = one('b855_relations.txt', r'\(5\)\(a\) RELATIONS (\d+):', 'the relations of (16)')
     ck = one('b855_checks.txt', r'\(6\)\(a\): PAPERS (\d+) ; EQUAL (\d+) ; DIFFERS (\d+) ; NOT READ (\d+)\.', 'the checks of (16)')
     ri = one('b855_rows_in_prints.txt', r'THE ROWS IN THE PRINTS: PAPERS 20 ; ROWS (\d+) ; DECLARATIONS (\d+) ; FOUND AT ITS TAG (\d+) ; FOUND AT AN EARLIER TAG (\d+) ; A DEFINITION, NO LINE (\d+) ; NOT FOUND IN A BANKED PRINT (\d+)', 'the table of (16)(d)')
+    # ### b855 component 6: the figures of (17) set into the paragraph when its banks landed (relay 5cdc36c2, 0a70655c), each needle the bank's own foot
+    kt = one('b855_kernel_trees.txt', r'\(17\)\(b\): KERNEL BLOCKS (\d+), WITH A LICENCE FILE (\d+), WITH NONE (\d+)\.', 'the licence files of (17)(b)')
+    ktc = one('b855_kernel_trees.txt', r'\(17\)\(a\): SIDE-kernel CUT AT (v[\d.]+), ITS DIFF ONE HELPER FILE, NO LEAN FILE ; SIDE-cosmo, SIDE-trivium AND SIDE-grh-transfer NO COMMIT AND NO TAG', 'the kernels of (17)(a)')
+    fo = one('b855_deposit_folders.txt', r'\(17\)\(d\): RECORDS (\d+) ; FOLDERS MADE (\d+) ; NOT MADE (\d+) ; PRINTABLE COPIES IN THEIR FOLDERS (\d+) ;', 'the folders of (17)(d)')
+    fc = one('b855_deposit_folders.txt', r'\(17\)\(d\) THE CHECK: PAPERS` FILES EQUAL (\d+), NOT EQUAL (\d+) ; COMPANIONS EQUAL (\d+) OF (\d+) ; FILES SCANNED (\d+) ; HITS IN A KERNEL`S ARCHIVE (\d+) ; HITS IN A PAPER`S FILE, A COPY OR A PAGE TEXT (\d+) ;', 'the check of (17)(d)')
+    nc = len(re.findall(r'THE PRINTABLE COPY: NOT MADE WITH ITS CAUSE: the paper`s Markdown holds TeX', rd('b855_deposit_folders.txt') or ''))
+    case(nc == 2, 'the folders bank: the copies NOT MADE for TeX the tool does not set, read twice, the monograph`s and The Instructions` (%d)' % nc)
+    if None in (kt, ktc, fo, fc):
+        return []
     IT = {}
     # ### b855: the gate reads are seven, each of the seven to the gate ((R465)(6)); an amendment bank of (6)(b) beside a
     # ### read (data/b855_gate_read_<KEY>_amend.txt) gives that paper's items after it, the read banked standing unedited
@@ -172,11 +181,19 @@ def own(case):
          "the list of the twenty as this act's entries leave it (relay `data/b855_records.txt`), %s relations by name (relay `data/b855_relations.txt`), of the %s papers inside %s equal to "
          "their copies of record, %s differing and %s not read (relay `data/b855_checks.txt`); the table of (16)(d) read %s rows and %s declarations: "
          "%s found at their tag, %s at an earlier tag of the same kernel, %s a definition with no line and %s not found in a banked print "
-         "(relay `data/b855_rows_in_prints.txt`). Entered under `(R465)`(9)." % (
+         "(relay `data/b855_rows_in_prints.txt`). THE DEPOSIT MADE READY, AS THE BANKS GIVE IT AND WHERE IT DIFFERS FROM THE LINE ABOVE: SIDE-kernel took "
+         "one commit and one tag, %s, the line naming a folder of the host removed from its ignore file, the diff one helper file and no Lean file; "
+         "SIDE-cosmo, SIDE-trivium and SIDE-grh-transfer took no commit and no tag, NOT CUT, the cause that the lines the scan read as a previous name "
+         "are the account's present name, which the author's ruling keeps, so that the change was no byte; of %s kernel blocks %s hold a licence file "
+         "and %s none (relay `data/b855_kernel_trees.txt`); %s records, %s folders made and %s not made, %s printable copies in their folders, the copy of "
+         "A Place to Stand and of The Instructions NOT MADE, the cause that their Markdown holds formulas the seat's tool does not set; the check: "
+         "%s papers' files equal to their copies inside and %s not, companions %s of %s equal, %s files scanned, hits in kernels' archives in %s files "
+         "and members and in no paper's file, copy or page text (%s) (relay `data/b855_deposit_folders.txt`). Entered under `(R465)`(9)." % (
              keys[0], keys[1], keys[2], eds[0], rp[1], rp[0], rp[2], rp[3], rp[4], bc, sc[0], sc[1], se[0], se[1], se[2], se[3], snr, gl[0], gl[1], sr[0], sr[1],
              ni, len(with_items), (' (%s)' % ', '.join(with_items)) if with_items else '', len(ent), carried,
              (', the question of (6)(e) put once, its wait %d s set apart from the ceiling (relay `data/b855_author_answers.txt`)' % wait) if t0 else ', the question of (6)(e) put 0 times',
-             mains[-1], rg, eo[0], eo[1], eo[2], rk[0], rk[1], rk[2], rpp[0], rpp[1], rl, ck[0], ck[1], ck[2], ck[3], ri[0], ri[1], ri[2], ri[3], ri[4], ri[5]))
+             mains[-1], rg, eo[0], eo[1], eo[2], rk[0], rk[1], rk[2], rpp[0], rpp[1], rl, ck[0], ck[1], ck[2], ck[3], ri[0], ri[1], ri[2], ri[3], ri[4], ri[5],
+             ktc, kt[0], kt[1], kt[2], fo[0], fo[1], fo[2], fo[3], fc[0], fc[1], fc[2], fc[3], fc[4], fc[5], fc[6]))
     return [('L1', 12, TX[11] + F + ' (relay `data/b855_texts.txt` :12)')]
 
 
