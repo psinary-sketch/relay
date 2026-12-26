@@ -1079,6 +1079,11 @@ AFFIL = 'SIDE Door research laboratory'   # ### (R466)(17)(c), the author's word
 CREATOR_WORDS = 'as the monograph`s public record gives it'
 DELIVERED = {'A_Place_to_Stand_v7_39.pdf': (563923, '024b32d3beb18dc4', 'A_Place_to_Stand_v7_39.md'),
              'THE_INSTRUCTIONS_IN_THE_SPECIFICATION_OF_XI_v5_20.pdf': (153020, '86c8ee8547fa58e0', 'THE_INSTRUCTIONS_IN_THE_SPECIFICATION_OF_XI_v5_20.md')}
+# ### b856 (17)(a), THE RESIDUE READ BY HAND (the dry of 22:32:27Z): the one line of A Place to Stand the matcher read as not held, :475,
+# ### stands in the copy at page 18 word for word, its C₁,...,Cₙ set as C1,...,Cn, which the matcher reads as a word of two letters the Markdown
+# ### has not. The copy's page 1 holds the byline lines ‹AUTHOR› and ORCID: ‹ORCID›, which the paper's own file holds at :9 and :10 (and at
+# ### :2373 and :2374): the copy faithful to its file; a matter of the deposited file, which this act does not edit, brought to the root.
+HANDREAD856 = {'A_Place_to_Stand_v7_39.pdf': {475: 18}}
 Q1_WORDS = ('NO LICENCE FILE AT THE TAG ; by the author`s answer to (Q1) of (R434), the kernels take the licence of their trees (data/b824_records.txt :664, '
             'ANSWERED AHEAD, AS RECOMMENDED): none at this tag ; brought to the author in the root`s question, the draft made without one')
 
@@ -1329,11 +1334,14 @@ def part_complete(I, acct, write_it):
                 here = any(x.lower().endswith('.pdf') for x in blk['files'])   # ### the monograph's folder takes it where it holds the companions' copies
             if not here:
                 continue
-            clean = not r['marks'] and not r['miss']
+            hr = HANDREAD856.get(pdfname, {})
+            left = [k for k in r['miss'] if k not in hr]
+            clean = not r['marks'] and not left
             if clean:
                 files[pdfname] = open(os.path.join(INBOX, pdfname), 'rb').read()
-                L.append('  %s ; %d bytes ; sha256 %s ; the navigator`s copy with the formulas set, read by the seat: pages %d, no formula or table left as source, no passage lost -- CHANGED (NEW)' % (
-                    pdfname, r['size'], r['sha'], r['pages']))
+                L.append('  %s ; %d bytes ; sha256 %s ; the navigator`s copy with the formulas set, read by the seat: pages %d, no formula or table left as source, no passage lost%s -- CHANGED (NEW)' % (
+                    pdfname, r['size'], r['sha'], r['pages'],
+                    ''.join(' (the matcher`s line :%d read by hand at page %d, held word for word)' % (k, hr[k]) for k in r['miss'] if k in hr)))
                 nchg['copies'] += 1
             else:
                 L.append('  THE PRINTABLE COPY %s: NOT PLACED: %s -- CHANGED' % (pdfname, '; '.join(
