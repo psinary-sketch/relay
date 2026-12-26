@@ -1122,7 +1122,11 @@ def bank_blocks(path):
 
 def lost_text(md, pdf_pages):
     """the prose lines of the Markdown whose words the copy's text does not hold, by a window of six words from each line's middle"""
-    T = re.sub(r'[^a-z]+', ' ', ' '.join(pdf_pages).lower())
+    # ### b856 step zero mend (the dry of 22:28:59Z, its residue read by hand at 12 lines): the copy's text read in its compatibility form, so
+    # ### that a ligature (fi, ff, fl, ffl) reads as its letters, and a letter of one character dropped on both sides alike, so that a formula
+    # ### set inline between words does not read as a passage lost
+    import unicodedata
+    T = ' ' + ' '.join(x for x in re.sub(r'[^a-z]+', ' ', unicodedata.normalize('NFKC', ' '.join(pdf_pages)).lower()).split() if len(x) > 1) + ' '
     miss, n = [], 0
     for k, l in enumerate(md.split(NL), 1):
         s = l.strip()
