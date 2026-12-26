@@ -54,7 +54,7 @@ CLOSING = 'b855_closing.txt'
 HOOK_BANK = 'data/b855_hook_refusals.txt'
 GATED_AT = '85a9350f'   # ### b855: the gated repository's main at the act's start (read at step zero)
 ROOT_HEADER = 'Next act'
-KERNEL_HEADER = 'The kernels'   # ### b855, (R465)(17)(a): the header of the one question on the three kernels, its wait set apart by (3)(a)
+KERNEL_HEADER = 'Kernels'   # ### b855, (R465)(17)(a): the header of the one question on the three kernels, its wait set apart by (3)(a); set at component 6 to the header the composer banked (data/b855_put_1.json), the step-zero 'The kernels' reading it as (6)(e)'s
 C.K, C.KT, C.ACT, C.OPENING, C.SCANS, C.CLOSING, C.HOOK_BANK = K, KT, ACT, OPENING, SCANS, CLOSING, HOOK_BANK
 C.GATED = K.GATED_DIR
 C.PP = K.PP
@@ -132,8 +132,10 @@ DEFAULTS = (
 STOPS = 'NOT USED: no stop'   # ### set at the close where a stop is met
 DOUBTS = 'NOT USED'           # ### set at the close where a doubt is entered as an event
 CHAIN_READS = ('the boundaries of the act (tools/standing/chain.py read), each with the calls that followed it, read from the session file`s '
-               'assistant rows (rows counted from 1; the replayed request rows set aside): NOT YET READ AT STEP ZERO, set at each part`s close '
-               '((2)(ha)) by the Edit tool from the session file ; the boundary of 08:20:35Z, the chain read not the first call, defect (b)')   # ### b855: set at each part`s close ((2)(ha)), and at the close
+               'assistant rows (rows counted from 1; the replayed request rows set aside), six in the act, read at the close by scratch after855.py: '
+               ':14290 (08:20:35Z) a scratch write (row :14351), the chain read the fifth call, defect (b) ; :15027 (08:36:18Z) the chain read ; '
+               ':16070 (09:03:23Z) the chain read ; :17555 (10:07:12Z) the chain read ; :19061 (11:37:08Z) the question of (17)(a) put (row :19162), '
+               'defect (g) ; :20089 (19:00:06Z) the gated push of SIDE-kernel (row :20138), defect (e) ; THE RULE HELD AT 3 OF 6')   # ### b855: set at the close from the session file
 CARRIED3C = ()   # ### b855 step zero, (R465)(3)(c): a gate read has no default; each of the seven is made, none carried
 NOGATE = ()   # ### b855, (R465)(5)(a), (b): a paper whose row the builder's check refuses or the re-pin reader reads otherwise goes to no gate; set where one does
 
@@ -446,14 +448,21 @@ def closing(mode):
     rip_foot = foot0('b855_rows_in_prints.txt') if os.path.isfile(os.path.join(D, 'b855_rows_in_prints.txt')) else 'NOT WRITTEN: data/b855_rows_in_prints.txt'
     sixteen = [('data/b855_records.txt', rec_foot), ('data/b855_relations.txt', rel_foot), ('data/b855_checks.txt', chk_foot), ('data/b855_rows_in_prints.txt', rip_foot)]
     not_read16 = [b for b, f in sixteen if f.startswith('NOT WRITTEN')]
-    kt_foot = foot_with('b855_kernel_trees.txt', '(17)(a) AND (b)') if os.path.isfile(os.path.join(D, 'b855_kernel_trees.txt')) else 'NOT WRITTEN: data/b855_kernel_trees.txt'
-    fo_foot = foot_with('b855_deposit_folders.txt', '(17)(c) AND (d)') if os.path.isfile(os.path.join(D, 'b855_deposit_folders.txt')) else 'NOT WRITTEN: data/b855_deposit_folders.txt'
-    # ### b855 step zero: the feet of (17), the forms tools/b855_deposit.py is to write at component 5A (fixed here first, read against the banks when written)
-    m_kt = re.search(r'KERNELS (\d+) ; COMMITS (\d+) ; TAGS CUT (\d+) ; STOPPED (\d+) ; A LEAN, TOOLCHAIN, MANIFEST OR WORKFLOW FILE IN A DIFF (\d+) ; KERNELS WITH A LICENCE FILE (\d+) OF (\d+)', kt_foot)
-    m_fo = re.search(r'COPIES (\d+) OF 20 \(THE TRIAL (CLEAN|NOT CLEAN|NOT MADE)\) ; FOLDERS (\d+) OF (\d+) ; FILES (\d+) ; CHECK EQUAL (\d+) OF (\d+) ; SCAN HITS IN A PAPER`S FILE (\d+), IN A PAGE TEXT (\d+), IN A COPY (\d+), IN A KERNEL`S ARCHIVE (\d+)', fo_foot)
-    n8 = ('HOLDS' if m_kt.group(3) == '3' and m_kt.group(5) == '0' and m_kt.group(4) == '0' else 'DOES NOT HOLD') if m_kt else 'NOT READ'
-    n9 = ('HOLDS' if m_fo.group(2) == 'CLEAN' and m_fo.group(1) == '20' else 'DOES NOT HOLD') if m_fo else 'NOT READ'
-    n10 = ('HOLDS' if m_fo.group(8) == '0' and m_fo.group(9) == '0' else 'DOES NOT HOLD') if m_fo else 'NOT READ'
+    # ### b855 component 6: the feet of (17) set to the forms tools/b855_deposit.py wrote (relay 5cdc36c2, 0a70655c), the step-zero forms
+    # ### reading NO LINE at the dry of 20:28Z; the copies counted from the folders bank's own lines, the trial from the copies' run (events (33))
+    kt_foot = foot_with('b855_kernel_trees.txt', '(17)(a): SIDE-kernel CUT') if os.path.isfile(os.path.join(D, 'b855_kernel_trees.txt')) else 'NOT WRITTEN: data/b855_kernel_trees.txt'
+    fo_foot = (foot_with('b855_deposit_folders.txt', '(17)(d): RECORDS') + ' ; ' + foot_with('b855_deposit_folders.txt', '(17)(d) THE CHECK')) if os.path.isfile(os.path.join(D, 'b855_deposit_folders.txt')) else 'NOT WRITTEN: data/b855_deposit_folders.txt'
+    m_kt = re.search(r'\(17\)\(a\): SIDE-kernel CUT AT (v[\d.]+), ITS DIFF ONE HELPER FILE, NO LEAN FILE ; SIDE-cosmo, SIDE-trivium AND SIDE-grh-transfer NO COMMIT AND NO TAG, NO BYTE TO CHANGE, CARRIED AT THEIR CITED TAGS ; \(17\)\(b\): KERNEL BLOCKS (\d+), WITH A LICENCE FILE (\d+), WITH NONE (\d+)', kt_foot)
+    m_fo = re.search(r'\(17\)\(d\): RECORDS (\d+) ; FOLDERS MADE (\d+) ; NOT MADE (\d+) ; PRINTABLE COPIES IN THEIR FOLDERS (\d+) ;', fo_foot)
+    m_fc = re.search(r'THE CHECK: PAPERS` FILES EQUAL (\d+), NOT EQUAL (\d+) ; COMPANIONS EQUAL (\d+) OF (\d+) ; FILES SCANNED (\d+) ; HITS IN A KERNEL`S ARCHIVE (\d+) ; HITS IN A PAPER`S FILE, A COPY OR A PAGE TEXT (\d+) ;', fo_foot)
+    tags_cut = '1' if m_kt else 'NOT READ'
+    n8 = ('DOES NOT HOLD -- one tag cut, %s in SIDE-kernel, of the three the ruling names; SIDE-cosmo and SIDE-trivium (and SIDE-grh-transfer of the answer) NOT CUT, '
+          'the lines read as the previous name being the account`s present name, no byte to change (defects (f)); the diff of SIDE-kernel holds no Lean file, '
+          'no toolchain file, no manifest and no workflow' % m_kt.group(1)) if m_kt else 'NOT READ'
+    n9 = ('DOES NOT HOLD -- the trial reads clean (The Third Identity Element v4.19, 11 pages, events (33)) ; %s copies stand of 20, the copy of A Place to Stand and '
+          'of The Instructions NOT MADE, the cause that their Markdown holds TeX the seat`s tool does not set' % m_fo.group(4)) if m_fo and m_fo.group(4) != '20' else (
+          'HOLDS' if m_fo else 'NOT READ')
+    n10 = ('HOLDS' if m_fc.group(7) == '0' else 'DOES NOT HOLD') if m_fc else 'NOT READ'
     kq = [w for w in W if w['header'] == KERNEL_HEADER]
     kq_wait = sum((w['wait'] or 0.0) for w in kq)
     lo = jl0('b855_ledgerlines.json', {})
@@ -608,7 +617,7 @@ def closing(mode):
     G += ['', '## THE ROOT ((14))', '  recommended: %s' % recommended, '  the root`s answer: %s' % root_line, '  the act root: ' + act_root(), '',
           '### ### **b855 CLOSED AS A RECORD CLOSE: EDITIONS %d OF 7 AT PART 2`S DIGESTS ; RE-PIN SAME %s ; CHECK (5)(b) REFUSED 0 %s ; '
           'THE READER`S SCAN HITS %s ; (5)(d) DIFFERS %s OF %s ; (5)(e) TWICE %s ; ITEMS %d ; ENTERED %d OF 7, CARRIED %d ; TABLES OF (16) NOT READ %d ; TAGS CUT %s ; COPIES %s ; FOLDERS %s ; QUESTIONS BUT THE ROOT`S %d ; THE PAGE AT HOUR %.2f OF %.2f WITH THE WAITS APART.**' % (
-              written, repin_same, builder_zero, rs_hits, c_diff, c_read, g_twice, n_items, len(en), carried, len(not_read16), m_kt.group(3) if m_kt else 'NOT READ', m_fo.group(1) if m_fo else 'NOT READ', m_fo.group(3) if m_fo else 'NOT READ', len(qw) + len(kq), run_h, CEIL_H)]
+              written, repin_same, builder_zero, rs_hits, c_diff, c_read, g_twice, n_items, len(en), carried, len(not_read16), tags_cut, m_fo.group(4) if m_fo else 'NOT READ', m_fo.group(2) if m_fo else 'NOT READ', len(qw) + len(kq), run_h, CEIL_H)]
     text = NL.join(G) + NL
     k, h, p = C.id_kinds(text)
     if k or h or p or C.path_forms(text) or C.ZERO_RX.search(text):
