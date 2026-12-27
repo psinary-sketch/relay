@@ -1,0 +1,191 @@
+b857 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b856_close.py -> tools/b857_close.py (2026-12-27T01:16:09Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b856 -> b857, b855 -> b856, R466 -> R467, R465 -> R466); 360 lines, 71 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b856_tool_repairs.txt AND data/b856_repairdiff_close.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b856; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b856_close.py
+  +++ tools/b857_close.py
+  @@ -2,3 +2,3 @@
+  -"""tools/b856_close.py -- b856, (R466)(2): THE RECORD CLOSE, AND THE COUNT OF (10).
+  -b856's own: carried from tools/b855_close.py by the standing carry (data/b856_carry_close.txt) and set at component 6 ((R466)(2)(hb)):
+  -b855's closing() read the banks of a papers act (keys, editions, re-pin, gates, entries, registry, ERRATA, the banks of (16)) and this act
+  +"""tools/b857_close.py -- b857, (R467)(2): THE RECORD CLOSE, AND THE COUNT OF (10).
+  +b857's own: carried from tools/b856_close.py by the standing carry (data/b857_carry_close.txt) and set at component 6 ((R467)(2)(hb)):
+  +b856's closing() read the banks of a papers act (keys, editions, re-pin, gates, entries, registry, ERRATA, the banks of (16)) and this act
+  @@ -7,5 +7,5 @@
+  -to this act: the count of (10) one disposition each, from the banks of step zero, of (17) (data/b856_deposit_folders.txt), of (18)
+  -(data/b856_trial.txt, data/b856_kernels.txt, data/b856_papers.txt, data/b856_monograph_relations.txt, data/b856_drafts.txt) and of (9)
+  -(data/b856_ledgerlines.json); the expectations N1 to N7, each read on its own; the author's steps of (18)(h); the root of (14).
+  -  python -X utf8 -u tools/b856_close.py scans dry|bank
+  -  python -X utf8 -u tools/b856_close.py closing dry|write
+  +to this act: the count of (10) one disposition each, from the banks of step zero, of (17) (data/b857_deposit_folders.txt), of (18)
+  +(data/b857_trial.txt, data/b857_kernels.txt, data/b857_papers.txt, data/b857_monograph_relations.txt, data/b857_drafts.txt) and of (9)
+  +(data/b857_ledgerlines.json); the expectations N1 to N7, each read on its own; the author's steps of (18)(h); the root of (14).
+  +  python -X utf8 -u tools/b857_close.py scans dry|bank
+  +  python -X utf8 -u tools/b857_close.py closing dry|write
+  @@ -28,2 +28,2 @@
+  -import b856_worklist as K   # noqa: E402
+  -import b855_keys as KT      # noqa: E402  (its identifiers alone, for the scans' planted control; no keys tool at this act)
+  +import b857_worklist as K   # noqa: E402
+  +import b856_keys as KT      # noqa: E402  (its identifiers alone, for the scans' planted control; no keys tool at this act)
+  @@ -32,1 +32,1 @@
+  -ACT = 'b856'
+  +ACT = 'b857'
+  @@ -34,5 +34,5 @@
+  -OPENING = '2026-12-26T21:42:59Z'        # ### b856: the opening row, step 1 (relay abdc5657)
+  -SCANS = 'b856_close_scans'
+  -CLOSING = 'b856_closing.txt'
+  -HOOK_BANK = 'data/b856_hook_refusals.txt'
+  -GATED_AT = 'f35f3f15'   # ### b856: the gated repository's main at the act's start, which takes nothing at this act ((6), (15))
+  +OPENING = '2026-12-26T21:42:59Z'        # ### b857: the opening row, step 1 (relay abdc5657)
+  +SCANS = 'b857_close_scans'
+  +CLOSING = 'b857_closing.txt'
+  +HOOK_BANK = 'data/b857_hook_refusals.txt'
+  +GATED_AT = 'f35f3f15'   # ### b857: the gated repository's main at the act's start, which takes nothing at this act ((6), (15))
+  @@ -47,1 +47,1 @@
+  -RELAY_CAP = 'b856_relay_push-b856-preroot_push_out.txt'
+  +RELAY_CAP = 'b857_relay_push-b857-preroot_push_out.txt'
+  @@ -52,2 +52,2 @@
+  -    'The publishing of any record, which is the author`s own press at each ; any paper, any key and any gate ; any kernel or tag of this programme`s own ; any build of a module or call of a toolchain ; the banks of the records, which stand as b855 made them ((12), (16)).',
+  -    'WHAT (R465)(12) NAMES AS LEFT WITH ITS REASON AND FOR THE WORK AFTER THIS DEPOSIT stands as written there (data/b855_ferry.txt), carried by this line ((12)).',
+  +    'The publishing of any record, which is the author`s own press at each ; any paper, any key and any gate ; any kernel or tag of this programme`s own ; any build of a module or call of a toolchain ; the banks of the records, which stand as b856 made them ((12), (16)).',
+  +    'WHAT (R466)(12) NAMES AS LEFT WITH ITS REASON AND FOR THE WORK AFTER THIS DEPOSIT stands as written there (data/b856_ferry.txt), carried by this line ((12)).',
+  @@ -58,2 +58,2 @@
+  -    'TO THE AUTHOR`S WORD AT EACH DRAFT, BEFORE ITS PRESS: the licence of the 14 kernels that hold no licence file, which stands at Zenodo`s default (cc-by-4.0) on each open draft ; the 18 relations to SIDE-kernel at the tag the papers cite (v1.12), left out because its record deposits v1.13 ; the placeholders for the author and the identifier that A Place to Stand`s own file holds at its byline, which the copy of record carries and the monograph`s draft holds as deposited (data/b856_events.txt (13)) ((14)).',
+  -    'FOR THE NEXT ACT THAT EDITS TOOLS: what the closings of b841 to b855 leave to each, as they say there ; the carried close and ledger-lines tools, each set at this act by a composer of its own because the carried composer read a papers act`s banks ((2)(hb)).',
+  +    'TO THE AUTHOR`S WORD AT EACH DRAFT, BEFORE ITS PRESS: the licence of the 14 kernels that hold no licence file, which stands at Zenodo`s default (cc-by-4.0) on each open draft ; the 18 relations to SIDE-kernel at the tag the papers cite (v1.12), left out because its record deposits v1.13 ; the placeholders for the author and the identifier that A Place to Stand`s own file holds at its byline, which the copy of record carries and the monograph`s draft holds as deposited (data/b857_events.txt (13)) ((14)).',
+  +    'FOR THE NEXT ACT THAT EDITS TOOLS: what the closings of b841 to b856 leave to each, as they say there ; the carried close and ledger-lines tools, each set at this act by a composer of its own because the carried composer read a papers act`s banks ((2)(hb)).',
+  @@ -75,1 +75,1 @@
+  -               'command, defect (e) ; :23949 (00:17:48Z) the chain read ; THE RULE HELD AT 2 OF 4')   # ### b856: set at the close from data/b856_defects.txt; a later boundary is added there
+  +               'command, defect (e) ; :23949 (00:17:48Z) the chain read ; THE RULE HELD AT 2 OF 4')   # ### b857: set at the close from data/b857_defects.txt; a later boundary is added there
+  @@ -87,1 +87,1 @@
+  -    L = ['%s -- (R466)(2): THE FERRY SCAN AND THE IDENTIFIER SCAN OVER EVERY BANK THE ACT WRITES (%s; tools/b856_close.py scans)' % (ACT, C.utc()), '',
+  +    L = ['%s -- (R467)(2): THE FERRY SCAN AND THE IDENTIFIER SCAN OVER EVERY BANK THE ACT WRITES (%s; tools/b857_close.py scans)' % (ACT, C.utc()), '',
+  @@ -177,1 +177,1 @@
+  -    price = jl0('b856_price.json', {})
+  +    price = jl0('b857_price.json', {})
+  @@ -181,3 +181,3 @@
+  -    ev = tagged(('b856_events.txt',), r'^    \((\d+)\) ')
+  -    df = tagged(('b856_defects.txt',), r'^    \(([a-z]+)\) ')
+  -    steps = C.jl('b856_steps.json')['rows']
+  +    ev = tagged(('b857_events.txt',), r'^    \((\d+)\) ')
+  +    df = tagged(('b857_defects.txt',), r'^    \(([a-z]+)\) ')
+  +    steps = C.jl('b857_steps.json')['rows']
+  @@ -196,1 +196,1 @@
+  -    trial = C.rd('b856_trial.txt') if os.path.isfile(os.path.join(D, 'b856_trial.txt')) else ''
+  +    trial = C.rd('b857_trial.txt') if os.path.isfile(os.path.join(D, 'b857_trial.txt')) else ''
+  @@ -199,3 +199,3 @@
+  -    fo1 = foot_with('b856_deposit_folders.txt', '(17): RECORDS')
+  -    fo2 = foot_with('b856_deposit_folders.txt', '(17)(d) THE CHECK')
+  -    m_fo = re.search(r'\(17\): RECORDS (\d+) ; FOLDERS OF b855 TAKEN (\d+), MADE AGAIN (\d+) ; FILES SAME (\d+) ; PRINTABLE COPIES PLACED (\d+) ; PAGE TEXTS CHANGED (\d+) OF (\d+) ; NAMES NOT FOUND (\d+)', fo1)
+  +    fo1 = foot_with('b857_deposit_folders.txt', '(17): RECORDS')
+  +    fo2 = foot_with('b857_deposit_folders.txt', '(17)(d) THE CHECK')
+  +    m_fo = re.search(r'\(17\): RECORDS (\d+) ; FOLDERS OF b856 TAKEN (\d+), MADE AGAIN (\d+) ; FILES SAME (\d+) ; PRINTABLE COPIES PLACED (\d+) ; PAGE TEXTS CHANGED (\d+) OF (\d+) ; NAMES NOT FOUND (\d+)', fo1)
+  @@ -203,1 +203,1 @@
+  -    dr = foot_with('b856_drafts.txt', '(18)(f): RECORDS')
+  +    dr = foot_with('b857_drafts.txt', '(18)(f): RECORDS')
+  @@ -205,3 +205,3 @@
+  -    kn = foot0('b856_kernels.txt')
+  -    pa = foot0('b856_papers.txt')
+  -    mr = foot0('b856_monograph_relations.txt')
+  +    kn = foot0('b857_kernels.txt')
+  +    pa = foot0('b857_papers.txt')
+  +    mr = foot0('b857_monograph_relations.txt')
+  @@ -209,3 +209,3 @@
+  -    lo = jl0('b856_ledgerlines.json', {})
+  -    mask_foot = foot_with('b856_hook_mask_control.txt', 'THE TWO CONTROLS')
+  -    DR = lines_of('b856_drafts.txt')
+  +    lo = jl0('b857_ledgerlines.json', {})
+  +    mask_foot = foot_with('b857_hook_mask_control.txt', 'THE TWO CONTROLS')
+  +    DR = lines_of('b857_drafts.txt')
+  @@ -235,2 +235,2 @@
+  -        ('(R396)(2)(b)', 'THE LATER PUSHES', 'USED: push-b856-preroot in the relay and the papers, each moved forward, nothing deleted'),
+  -        ('(R396)(2)(c)', 'THE ARMS FOLLOW THE WORDS', 'USED at step zero: the worklist`s arms set to (R466)`s words, the W list banked from them'),
+  +        ('(R396)(2)(b)', 'THE LATER PUSHES', 'USED: push-b857-preroot in the relay and the papers, each moved forward, nothing deleted'),
+  +        ('(R396)(2)(c)', 'THE ARMS FOLLOW THE WORDS', 'USED at step zero: the worklist`s arms set to (R467)`s words, the W list banked from them'),
+  @@ -249,1 +249,1 @@
+  -        ('(R401)(2)(x)', 'A QUESTION THROUGH THE COMPOSER ALONE', 'USED: each question composed and banked before it was put (data/b856_put_<n>.json)'),
+  +        ('(R401)(2)(x)', 'A QUESTION THROUGH THE COMPOSER ALONE', 'USED: each question composed and banked before it was put (data/b857_put_<n>.json)'),
+  @@ -255,1 +255,1 @@
+  -        ('(R403)(2)(af)', 'EACH PART BANKED AND PUSHED BEFORE THE NEXT', 'USED: as (R466)(2)(hc)'),
+  +        ('(R403)(2)(af)', 'EACH PART BANKED AND PUSHED BEFORE THE NEXT', 'USED: as (R467)(2)(hc)'),
+  @@ -258,4 +258,4 @@
+  -        ('(R466)(2)(hb)', 'THE TOOLS', 'USED: the deposit tool, the ledger-lines tool and the close carried by the standing carry under this act`s name, each committed before its run, the two last set at component 6 ; the drafts tool new, committed and run dry with no call at step zero ; NOT RUN, each not carried: the keys tool, the registry tool, the builder, the re-pin reader, the gate read, the entry tool, the tool for ERRATA, the records tool'),
+  -        ('(R466)(2)(hc)', 'THE PARTS BY (2)(af)', 'USED: (17), the trial, the kernels, the papers, the monograph`s draft with the relations, the read back, each with its bank committed, its step row and the relay pushed and read back before the next'),
+  -        ('(R466)(2)(hd)', 'THE REPEATS RESTATED ; THE ROOT BEFORE THE PAGE', 'USED: restated after each summary ; the root`s question put through the composer before this page ; each summary with the call that followed it printed (data/b856_defects.txt)'),
+  -        ('(R466)(3)(f)', 'THE HOOK, ITS TWO CONTROLS', 'USED at step zero: %s (data/b856_hook_mask_control.txt)' % ('AS WANTED' if 'AS WANTED' in mask_foot and 'NOT AS WANTED' not in mask_foot else 'NOT AS WANTED')),
+  +        ('(R467)(2)(hb)', 'THE TOOLS', 'USED: the deposit tool, the ledger-lines tool and the close carried by the standing carry under this act`s name, each committed before its run, the two last set at component 6 ; the drafts tool new, committed and run dry with no call at step zero ; NOT RUN, each not carried: the keys tool, the registry tool, the builder, the re-pin reader, the gate read, the entry tool, the tool for ERRATA, the records tool'),
+  +        ('(R467)(2)(hc)', 'THE PARTS BY (2)(af)', 'USED: (17), the trial, the kernels, the papers, the monograph`s draft with the relations, the read back, each with its bank committed, its step row and the relay pushed and read back before the next'),
+  +        ('(R467)(2)(hd)', 'THE REPEATS RESTATED ; THE ROOT BEFORE THE PAGE', 'USED: restated after each summary ; the root`s question put through the composer before this page ; each summary with the call that followed it printed (data/b857_defects.txt)'),
+  +        ('(R467)(3)(f)', 'THE HOOK, ITS TWO CONTROLS', 'USED at step zero: %s (data/b857_hook_mask_control.txt)' % ('AS WANTED' if 'AS WANTED' in mask_foot and 'NOT AS WANTED' not in mask_foot else 'NOT AS WANTED')),
+  @@ -265,2 +265,2 @@
+  -    G = ['%s -- THE CLOSING PAGE, A RECORD CLOSE ((R466)(2), (R390)(2)), THE ONE CLOSING PAGE OF THE ACT (%s ; tools/b856_close.py closing)' % (ACT, now), '',
+  -         '### The ruling (R466), one file: the ruling with its ferry and its texts, 59,974 bytes, sha256 876e182771a14677 (data/b856_ferry.txt ; its texts data/b856_texts.txt) ; '
+  +    G = ['%s -- THE CLOSING PAGE, A RECORD CLOSE ((R467)(2), (R390)(2)), THE ONE CLOSING PAGE OF THE ACT (%s ; tools/b857_close.py closing)' % (ACT, now), '',
+  +         '### The ruling (R467), one file: the ruling with its ferry and its texts, 59,974 bytes, sha256 876e182771a14677 (data/b857_ferry.txt ; its texts data/b857_texts.txt) ; '
+  @@ -275,1 +275,1 @@
+  -         '## (1) b855 AT ITS WEIGHT AND THE CORRIGENDUM (data/b856_corrigendum.txt)', '  ' + foot0('b856_corrigendum.txt'), '',
+  +         '## (1) b856 AT ITS WEIGHT AND THE CORRIGENDUM (data/b857_corrigendum.txt)', '  ' + foot0('b857_corrigendum.txt'), '',
+  @@ -277,2 +277,2 @@
+  -         '  THE LEFTOVERS OF b855 BY (1): as data/b856_corrigendum.txt prints them, each TAKEN or NOT THERE',
+  -         '  THE TWO PRINTABLE COPIES ((17)(a)): each FOUND AT ITS DIGEST ; each READ CLEAN as text (a formula left as source 0, a table run as text 0, a passage lost 0 after the one line read by hand at its page, data/b856_events.txt (11)), the read at the page`s pictures NOT MADE WITH ITS CAUSE, no renderer on this host (events (12)) ; The Instructions placed in its own folder (25), A Place to Stand in the monograph`s (39), which holds no companion copy (data/b856_misses.txt (3))',
+  +         '  THE LEFTOVERS OF b856 BY (1): as data/b857_corrigendum.txt prints them, each TAKEN or NOT THERE',
+  +         '  THE TWO PRINTABLE COPIES ((17)(a)): each FOUND AT ITS DIGEST ; each READ CLEAN as text (a formula left as source 0, a table run as text 0, a passage lost 0 after the one line read by hand at its page, data/b857_events.txt (11)), the read at the page`s pictures NOT MADE WITH ITS CAUSE, no renderer on this host (events (12)) ; The Instructions placed in its own folder (25), A Place to Stand in the monograph`s (39), which holds no companion copy (data/b857_misses.txt (3))',
+  @@ -281,1 +281,1 @@
+  -         '  THE BANK OF THE FOLDERS MADE AGAIN WITH ITS CHECK ((17)(d), data/b856_deposit_folders.txt): ' + fo1,
+  +         '  THE BANK OF THE FOLDERS MADE AGAIN WITH ITS CHECK ((17)(d), data/b857_deposit_folders.txt): ' + fo1,
+  @@ -283,3 +283,3 @@
+  -         '  THE AUTHOR`S WORD: ORDERS (18) in its own words (data/b856_author_words_preseal.txt :2)',
+  -         '  THE READ OF ZENODO`S PUBLIC DOCUMENTATION ((18)(a)): each call the tool makes as the page gives it (data/b856_events.txt (8)) ; two differences printed: an open record sent no licence takes Zenodo`s default, and a new version made at the newer interface carries none of the earlier files',
+  -         '  THE SEARCH OF THE TOOL FOR A CALL THAT PUBLISHES ((18)(b)): CALLS 15, EACH THROUGH call() ; A CALL THAT NAMES AN ACTION 0 ; A STRING THAT NAMES ONE 0 (data/b856_trial.txt)',
+  +         '  THE AUTHOR`S WORD: ORDERS (18) in its own words (data/b857_author_words_preseal.txt :2)',
+  +         '  THE READ OF ZENODO`S PUBLIC DOCUMENTATION ((18)(a)): each call the tool makes as the page gives it (data/b857_events.txt (8)) ; two differences printed: an open record sent no licence takes Zenodo`s default, and a new version made at the newer interface carries none of the earlier files',
+  +         '  THE SEARCH OF THE TOOL FOR A CALL THAT PUBLISHES ((18)(b)): CALLS 15, EACH THROUGH call() ; A CALL THAT NAMES AN ACTION 0 ; A STRING THAT NAMES ONE 0 (data/b857_trial.txt)',
+  @@ -287,5 +287,5 @@
+  -         '  THE TRIAL ((18)(c), data/b856_trial.txt): ' + foot0('b856_trial.txt'),
+  -         '  THE DRAFTS OF THE KERNELS ((18)(d), data/b856_kernels.txt): ' + kn,
+  -         '  THE DRAFTS OF THE PAPERS ((18)(d), data/b856_papers.txt): ' + pa,
+  -         '  THE MONOGRAPH`S DRAFT AND THE RELATIONS ((18)(e), (f), data/b856_monograph_relations.txt): ' + mr,
+  -         '  THE READ BACK ((18)(f), data/b856_drafts.txt): ' + dr,
+  +         '  THE TRIAL ((18)(c), data/b857_trial.txt): ' + foot0('b857_trial.txt'),
+  +         '  THE DRAFTS OF THE KERNELS ((18)(d), data/b857_kernels.txt): ' + kn,
+  +         '  THE DRAFTS OF THE PAPERS ((18)(d), data/b857_papers.txt): ' + pa,
+  +         '  THE MONOGRAPH`S DRAFT AND THE RELATIONS ((18)(e), (f), data/b857_monograph_relations.txt): ' + mr,
+  +         '  THE READ BACK ((18)(f), data/b857_drafts.txt): ' + dr,
+  @@ -293,2 +293,2 @@
+  -         '  THE FILES SENT: each deposited file of its folder ; PAGE.txt, the text the fields are set from, not sent at any record (data/b856_misses.txt (2))',
+  -         '  THIS ACT`S LEDGER LINES ((9)): %s' % (' ; '.join('[%s] ENTERED, OPEN_TRAILS.md :%d' % (r['key'], r['ot_line']) for r in lo.get('rows', [])) or 'NOT ENTERED: ' + foot0('b856_ledgerlines.txt')),
+  +         '  THE FILES SENT: each deposited file of its folder ; PAGE.txt, the text the fields are set from, not sent at any record (data/b857_misses.txt (2))',
+  +         '  THIS ACT`S LEDGER LINES ((9)): %s' % (' ; '.join('[%s] ENTERED, OPEN_TRAILS.md :%d' % (r['key'], r['ot_line']) for r in lo.get('rows', [])) or 'NOT ENTERED: ' + foot0('b857_ledgerlines.txt')),
+  @@ -296,3 +296,3 @@
+  -         '  THE CORRIGENDUM LINES (lw) TO (ma): ENTERED in data/b856_corrigendum.txt, as (1) above',
+  -         '  THE ENTRIES OF [W]: banked at data/b856_author_words.txt before any clause resting on one ; none struck',
+  -         '  THE LIST OF (3)(d): data/b856_writes_after_lock.txt, banked at step zero',
+  +         '  THE CORRIGENDUM LINES (lw) TO (ma): ENTERED in data/b857_corrigendum.txt, as (1) above',
+  +         '  THE ENTRIES OF [W]: banked at data/b857_author_words.txt before any clause resting on one ; none struck',
+  +         '  THE LIST OF (3)(d): data/b857_writes_after_lock.txt, banked at step zero',
+  @@ -310,2 +310,2 @@
+  -          '  events %d (data/b856_events.txt) ; defects %d (data/b856_defects.txt), lettered %s' % (len(ev), len(df), ', '.join(df) or 'NONE'),
+  -          '  the misses: data/b856_misses.txt', '',
+  +          '  events %d (data/b857_events.txt) ; defects %d (data/b857_defects.txt), lettered %s' % (len(ev), len(df), ', '.join(df) or 'NONE'),
+  +          '  the misses: data/b857_misses.txt', '',
+  @@ -316,2 +316,2 @@
+  -          '  (N4) HOLDS -- the trial read SAME after its one mend, the read made again on the same draft (data/b856_trial.txt), not a second draft',
+  -          '  (N5) %s -- %s drafts made of %s, read back SAME %s, DIFFERS %s at (18)(f) ; five kernels read DIFFERS at their first read, the licence id Zenodo keeps, the read mended once (data/b856_kernels.txt) ; no DIFFERS in a description' % (
+  +          '  (N4) HOLDS -- the trial read SAME after its one mend, the read made again on the same draft (data/b857_trial.txt), not a second draft',
+  +          '  (N5) %s -- %s drafts made of %s, read back SAME %s, DIFFERS %s at (18)(f) ; five kernels read DIFFERS at their first read, the licence id Zenodo keeps, the read mended once (data/b857_kernels.txt) ; no DIFFERS in a description' % (
+  @@ -324,1 +324,1 @@
+  -        # ### b856 component 6: set after the root's answer, before the page's write: the presses wait for the short act the author chose
+  +        # ### b857 component 6: set after the root's answer, before the page's write: the presses wait for the short act the author chose
+  @@ -334,1 +334,1 @@
+  -          '### ### **b856 CLOSED AS A RECORD CLOSE: FOLDERS %s OF %s, COPIES PLACED %s, PAGE TEXTS SET %s ; (18) RAN ; DRAFTS MADE %s OF %s, READ BACK SAME %s, DIFFERS %s, THE LICENCE AT ZENODO`S DEFAULT %s ; RELATIONS %s, LEFT OUT %s ; NOTHING PUBLISHED ; LEDGER LINES %d ; THE PAGE AT HOUR %.2f OF %.2f WITH THE WAITS APART.**' % (
+  +          '### ### **b857 CLOSED AS A RECORD CLOSE: FOLDERS %s OF %s, COPIES PLACED %s, PAGE TEXTS SET %s ; (18) RAN ; DRAFTS MADE %s OF %s, READ BACK SAME %s, DIFFERS %s, THE LICENCE AT ZENODO`S DEFAULT %s ; RELATIONS %s, LEFT OUT %s ; NOTHING PUBLISHED ; LEDGER LINES %d ; THE PAGE AT HOUR %.2f OF %.2f WITH THE WAITS APART.**' % (
+
+### ### **CARRIED tools/b857_close.py ; LINES 360 ; CHANGED BY THE SUBSTITUTION 71 ; REPAIR SPANS AT b856 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**

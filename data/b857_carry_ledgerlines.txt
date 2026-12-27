@@ -1,0 +1,107 @@
+b857 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b856_ledgerlines.py -> tools/b857_ledgerlines.py (2026-12-27T01:13:59Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b856 -> b857, b855 -> b856, R466 -> R467, R465 -> R466); 162 lines, 34 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b856_tool_repairs.txt AND data/b856_repairdiff_ledgerlines.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b856; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b856_ledgerlines.py
+  +++ tools/b857_ledgerlines.py
+  @@ -1,1 +1,1 @@
+  -"""tools/b856_ledgerlines.py -- b856, (R466)(9): THIS ACT'S LEDGER LINES [L1] AND [L2] TO OPEN_TRAILS.md.
+  +"""tools/b857_ledgerlines.py -- b857, (R467)(9): THIS ACT'S LEDGER LINES [L1] AND [L2] TO OPEN_TRAILS.md.
+  @@ -3,2 +3,2 @@
+  -b856's own: carried from tools/b855_ledgerlines.py by the standing carry (data/b856_carry_ledgerlines.txt) and set at component 6
+  -((R466)(2)(hb)) to this act: b855's composer read the banks of a papers act (keys, editions, re-pin, gates, registry, ERRATA, the records)
+  +b857's own: carried from tools/b856_ledgerlines.py by the standing carry (data/b857_carry_ledgerlines.txt) and set at component 6
+  +((R467)(2)(hb)) to this act: b856's composer read the banks of a papers act (keys, editions, re-pin, gates, registry, ERRATA, the records)
+  @@ -7,2 +7,2 @@
+  -bank -- and its composer set to this act's banks: the folders of (17) (data/b856_deposit_folders.txt, its two feet), the drafts of (18)
+  -(data/b856_drafts.txt, its foot) and the monograph's draft with the relations (data/b856_monograph_relations.txt, its foot). [L2] is entered
+  +bank -- and its composer set to this act's banks: the folders of (17) (data/b857_deposit_folders.txt, its two feet), the drafts of (18)
+  +(data/b857_drafts.txt, its foot) and the monograph's draft with the relations (data/b857_monograph_relations.txt, its foot). [L2] is entered
+  @@ -11,1 +11,1 @@
+  -  own  (R466)(9): [L1] of data/b856_texts.txt (:10) with its figures, then [L2] (:11) in its own words; banks data/b856_ledgerlines.txt
+  +  own  (R467)(9): [L1] of data/b857_texts.txt (:10) with its figures, then [L2] (:11) in its own words; banks data/b857_ledgerlines.txt
+  @@ -14,1 +14,1 @@
+  -  python -X utf8 -I -u tools/b856_ledgerlines.py own dry|write
+  +  python -X utf8 -I -u tools/b857_ledgerlines.py own dry|write
+  @@ -33,1 +33,1 @@
+  -import b856_worklist as K   # noqa: E402
+  +import b857_worklist as K   # noqa: E402
+  @@ -39,1 +39,1 @@
+  -OT_END = 21052   # ### b856 component 6: OPEN_TRAILS ends with b855's [L1] at :21052, entered by b855's close (read at step zero, scratch sz856.py)
+  +OT_END = 21052   # ### b857 component 6: OPEN_TRAILS ends with b856's [L1] at :21052, entered by b856's close (read at step zero, scratch sz856.py)
+  @@ -42,1 +42,1 @@
+  -L1_HEAD = "[L1] THE ACT AFTER b855: THE FOLDERS OF THE DEPOSIT COMPLETED"
+  +L1_HEAD = "[L1] THE ACT AFTER b856: THE FOLDERS OF THE DEPOSIT COMPLETED"
+  @@ -44,1 +44,1 @@
+  -CLAUSE = 'Entered under `(R466)`(9).'
+  +CLAUSE = 'Entered under `(R467)`(9).'
+  @@ -62,2 +62,2 @@
+  -    """b856's [L1] and [L2]: the texts' lines :10 and :11, [L1] with the seat's figures from this act's banks, each by a needle found once"""
+  -    TXB = rd('b856_texts.txt')
+  +    """b857's [L1] and [L2]: the texts' lines :10 and :11, [L1] with the seat's figures from this act's banks, each by a needle found once"""
+  +    TXB = rd('b857_texts.txt')
+  @@ -65,1 +65,1 @@
+  -    case(sha(TXB.encode('utf-8')).startswith(TEXTS_SHA), 'b856`s texts at their banked bytes (%s)' % TEXTS_SHA)
+  +    case(sha(TXB.encode('utf-8')).startswith(TEXTS_SHA), 'b857`s texts at their banked bytes (%s)' % TEXTS_SHA)
+  @@ -67,1 +67,1 @@
+  -         'b856`s block [L] at :9 to :12, its [L1] at :10 and its [L2] at :11')
+  +         'b857`s block [L] at :9 to :12, its [L1] at :10 and its [L2] at :11')
+  @@ -75,4 +75,4 @@
+  -    fo = one('b856_deposit_folders.txt', r'\(17\): RECORDS (\d+) ; FOLDERS OF b855 TAKEN (\d+), MADE AGAIN (\d+) ; FILES SAME (\d+) ; PRINTABLE COPIES PLACED (\d+) ; PAGE TEXTS CHANGED (\d+) OF (\d+) ; NAMES NOT FOUND (\d+) ;', 'the folders of (17)')
+  -    fc = one('b856_deposit_folders.txt', r'\(17\)\(d\) THE CHECK: PAPERS` FILES EQUAL (\d+), NOT EQUAL (\d+) ; COMPANIONS EQUAL (\d+) OF (\d+) ; FILES SCANNED (\d+) ; HITS IN A KERNEL`S ARCHIVE (\d+) ; HITS IN A PAPER`S FILE, A COPY OR A PAGE TEXT (\d+) ;', 'the check of (17)(d)')
+  -    dr = one('b856_drafts.txt', r'\(18\)\(f\): RECORDS (\d+) ; DRAFTS MADE (\d+), NOT MADE (\d+) ; READ BACK SAME (\d+), DIFFERS (\d+) ; THE LICENCE AT ZENODO`S DEFAULT (\d+) ; EACH A DRAFT NOT PUBLISHED ;', 'the drafts of (18)')
+  -    mr = one('b856_monograph_relations.txt', r"THE MONOGRAPH'S DRAFT: FOUND ONCE AFTER THE AUTHOR'S PRESS, (\d+) FILES SENT, EACH SAME, THE FIELDS SET ; THE RELATIONS: (\d+) SET ON (\d+) DRAFTS, (\d+) LEFT OUT \(SIDE-kernel AT v1\.12\) ;", 'the monograph`s draft and the relations')
+  +    fo = one('b857_deposit_folders.txt', r'\(17\): RECORDS (\d+) ; FOLDERS OF b856 TAKEN (\d+), MADE AGAIN (\d+) ; FILES SAME (\d+) ; PRINTABLE COPIES PLACED (\d+) ; PAGE TEXTS CHANGED (\d+) OF (\d+) ; NAMES NOT FOUND (\d+) ;', 'the folders of (17)')
+  +    fc = one('b857_deposit_folders.txt', r'\(17\)\(d\) THE CHECK: PAPERS` FILES EQUAL (\d+), NOT EQUAL (\d+) ; COMPANIONS EQUAL (\d+) OF (\d+) ; FILES SCANNED (\d+) ; HITS IN A KERNEL`S ARCHIVE (\d+) ; HITS IN A PAPER`S FILE, A COPY OR A PAGE TEXT (\d+) ;', 'the check of (17)(d)')
+  +    dr = one('b857_drafts.txt', r'\(18\)\(f\): RECORDS (\d+) ; DRAFTS MADE (\d+), NOT MADE (\d+) ; READ BACK SAME (\d+), DIFFERS (\d+) ; THE LICENCE AT ZENODO`S DEFAULT (\d+) ; EACH A DRAFT NOT PUBLISHED ;', 'the drafts of (18)')
+  +    mr = one('b857_monograph_relations.txt', r"THE MONOGRAPH'S DRAFT: FOUND ONCE AFTER THE AUTHOR'S PRESS, (\d+) FILES SENT, EACH SAME, THE FIELDS SET ; THE RELATIONS: (\d+) SET ON (\d+) DRAFTS, (\d+) LEFT OUT \(SIDE-kernel AT v1\.12\) ;", 'the monograph`s draft and the relations')
+  @@ -81,2 +81,2 @@
+  -    F = (" THE SEAT'S FIGURES FROM THE BANKS: of %s records, %s folders of b855 taken and %s made again, %s printable copies placed from the delivery, "
+  -         "%s of %s page texts set with the fields and %s name of a kernel's paragraph not found at its tag (relay `data/b856_deposit_folders.txt`); "
+  +    F = (" THE SEAT'S FIGURES FROM THE BANKS: of %s records, %s folders of b856 taken and %s made again, %s printable copies placed from the delivery, "
+  +         "%s of %s page texts set with the fields and %s name of a kernel's paragraph not found at its tag (relay `data/b857_deposit_folders.txt`); "
+  @@ -86,1 +86,1 @@
+  -         "publishing (relay `data/b856_drafts.txt`); the monograph's draft found after the author's press, %s files sent; %s relations set on %s drafts "
+  +         "publishing (relay `data/b857_drafts.txt`); the monograph's draft found after the author's press, %s files sent; %s relations set on %s drafts "
+  @@ -88,1 +88,1 @@
+  -         "(relay `data/b856_monograph_relations.txt`). %s" % (
+  +         "(relay `data/b857_monograph_relations.txt`). %s" % (
+  @@ -91,2 +91,2 @@
+  -    return [('L1', 10, TX[9].rstrip() + ' ' + F + ' (relay `data/b856_texts.txt` :10)'),
+  -            ('L2', 11, TX[10].rstrip() + ' ' + CLAUSE + ' (relay `data/b856_texts.txt` :11)')]
+  +    return [('L1', 10, TX[9].rstrip() + ' ' + F + ' (relay `data/b857_texts.txt` :10)'),
+  +            ('L2', 11, TX[10].rstrip() + ' ' + CLAUSE + ' (relay `data/b857_texts.txt` :11)')]
+  @@ -106,3 +106,3 @@
+  -         'OPEN_TRAILS.md ends at :%d with b855`s [L1] (%d line ends)' % (OT_END, ot.count(b'\n')))
+  -    case('Entered under `(R466)`(9)' not in ot.decode('utf-8'), 'OPEN_TRAILS.md holds no line of (R466)(9)')
+  -    case(not OL[OT_END - 3].startswith(OT_LAST), 'PLANTED (negative): :%d read as b855`s [L1] fails' % (OT_END - 2))
+  +         'OPEN_TRAILS.md ends at :%d with b856`s [L1] (%d line ends)' % (OT_END, ot.count(b'\n')))
+  +    case('Entered under `(R467)`(9)' not in ot.decode('utf-8'), 'OPEN_TRAILS.md holds no line of (R467)(9)')
+  +    case(not OL[OT_END - 3].startswith(OT_LAST), 'PLANTED (negative): :%d read as b856`s [L1] fails' % (OT_END - 2))
+  @@ -119,1 +119,1 @@
+  -    print('b856 -- (R466)(9): THIS ACT`S LEDGER LINES FOR OPEN_TRAILS.md, mode own, %s (%s)' % (how, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  +    print('b857 -- (R467)(9): THIS ACT`S LEDGER LINES FOR OPEN_TRAILS.md, mode own, %s (%s)' % (how, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  @@ -141,1 +141,1 @@
+  -    bank = ['b856 -- (R466)(9): THIS ACT`S LEDGER LINES [L1] AND [L2] APPENDED TO OPEN_TRAILS.md BY tools/b856_ledgerlines.py own write (%s)' % stamp, '',
+  +    bank = ['b857 -- (R467)(9): THIS ACT`S LEDGER LINES [L1] AND [L2] APPENDED TO OPEN_TRAILS.md BY tools/b857_ledgerlines.py own write (%s)' % stamp, '',
+  @@ -143,1 +143,1 @@
+  -    bank += ["  [%s] b856`s texts :%d -> OPEN_TRAILS.md :%d, sha256 %s" % (r['key'], r['texts_line'], r['ot_line'], r['sha']) for r in rows]
+  +    bank += ["  [%s] b857`s texts :%d -> OPEN_TRAILS.md :%d, sha256 %s" % (r['key'], r['texts_line'], r['ot_line'], r['sha']) for r in rows]
+  @@ -146,1 +146,1 @@
+  -    with io.open(os.path.join(D, 'b856_ledgerlines.txt'), 'x', encoding='utf-8', newline='\n') as f:
+  +    with io.open(os.path.join(D, 'b857_ledgerlines.txt'), 'x', encoding='utf-8', newline='\n') as f:
+  @@ -148,2 +148,2 @@
+  -    with io.open(os.path.join(D, 'b856_ledgerlines.json'), 'x', encoding='utf-8', newline='\n') as f:
+  -        json.dump(dict(act='b856', mode='own', rows=rows, before=sha(ot), after=sha(new), read_back=eq), f, indent=1)
+  +    with io.open(os.path.join(D, 'b857_ledgerlines.json'), 'x', encoding='utf-8', newline='\n') as f:
+  +        json.dump(dict(act='b857', mode='own', rows=rows, before=sha(ot), after=sha(new), read_back=eq), f, indent=1)
+
+### ### **CARRIED tools/b857_ledgerlines.py ; LINES 162 ; CHANGED BY THE SUBSTITUTION 34 ; REPAIR SPANS AT b856 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**

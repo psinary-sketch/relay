@@ -1,0 +1,92 @@
+b857 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b856_drafts.py -> tools/b857_drafts.py (2026-12-27T01:20:28Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b856 -> b857, b855 -> b856, R466 -> R467, R465 -> R466); 605 lines, 28 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b856_tool_repairs.txt AND data/b856_repairdiff_drafts.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b856; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 3
+  :35 data/b856_relations.json (the source line cited data/b855_relations.json)
+  :64 data/b856_records_monograph.json (the source line cited data/b855_records_monograph.json)
+  :559 data/b856_relations.txt (the source line cited data/b855_relations.txt)
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b856_drafts.py
+  +++ tools/b857_drafts.py
+  @@ -1,1 +1,1 @@
+  -"""tools/b856_drafts.py -- b856, (R466)(18): THE RECORDS OPENED AS DRAFTS AT ZENODO, BY THE SEAT, AND NONE PUBLISHED.
+  +"""tools/b857_drafts.py -- b857, (R467)(18): THE RECORDS OPENED AS DRAFTS AT ZENODO, BY THE SEAT, AND NONE PUBLISHED.
+  @@ -3,2 +3,2 @@
+  -Written at b856 step zero after the seat's read of Zenodo's public developer documentation (https://developers.zenodo.org/, read
+  -2026-12-26 ~21:57Z), committed before its run and run dry with no call to Zenodo ((R466)(2)(hb), (18)(a)).
+  +Written at b857 step zero after the seat's read of Zenodo's public developer documentation (https://developers.zenodo.org/, read
+  +2026-12-26 ~21:57Z), committed before its run and run dry with no call to Zenodo ((R467)(2)(hb), (18)(a)).
+  @@ -23,1 +23,1 @@
+  -THE HOLDS ((R466)(15), (18)(b)): no call that publishes, edits a published record or makes a new version stands in this tool; every call
+  +THE HOLDS ((R467)(15), (18)(b)): no call that publishes, edits a published record or makes a new version stands in this tool; every call
+  @@ -29,9 +29,9 @@
+  -  python -X utf8 -u tools/b856_drafts.py search          the search of the tool's calls, printed
+  -  python -X utf8 -u tools/b856_drafts.py dry             every draft's files and fields set from the folders and banks; no call made
+  -  python -X utf8 -u tools/b856_drafts.py token           whether the token stands in its place (its bytes not read)
+  -  python -X utf8 -u tools/b856_drafts.py make <NN>       one draft for the folder NN (the trial: 08), then its read back
+  -  python -X utf8 -u tools/b856_drafts.py kernels|papers  the drafts of the kernels or of the papers in the order of opening
+  -  python -X utf8 -u tools/b856_drafts.py monograph       the new version's draft found among the token's depositions and filled
+  -  python -X utf8 -u tools/b856_drafts.py relations       the relations of each draft set by data/b855_relations.json
+  -  python -X utf8 -u tools/b856_drafts.py readback        every draft read back, data/b856_drafts.txt written
+  -  python -X utf8 -u tools/b856_drafts.py remake <NN>     a draft this tool made deleted and made once more ((18)(g))
+  +  python -X utf8 -u tools/b857_drafts.py search          the search of the tool's calls, printed
+  +  python -X utf8 -u tools/b857_drafts.py dry             every draft's files and fields set from the folders and banks; no call made
+  +  python -X utf8 -u tools/b857_drafts.py token           whether the token stands in its place (its bytes not read)
+  +  python -X utf8 -u tools/b857_drafts.py make <NN>       one draft for the folder NN (the trial: 08), then its read back
+  +  python -X utf8 -u tools/b857_drafts.py kernels|papers  the drafts of the kernels or of the papers in the order of opening
+  +  python -X utf8 -u tools/b857_drafts.py monograph       the new version's draft found among the token's depositions and filled
+  +  python -X utf8 -u tools/b857_drafts.py relations       the relations of each draft set by data/b856_relations.json
+  +  python -X utf8 -u tools/b857_drafts.py readback        every draft read back, data/b857_drafts.txt written
+  +  python -X utf8 -u tools/b857_drafts.py remake <NN>     a draft this tool made deleted and made once more ((18)(g))
+  @@ -58,2 +58,2 @@
+  -STATE = os.path.join(D, 'b856_drafts.json')     # ### the drafts this tool made: folder, deposition id, reserved identifier; no person
+  -BANK = os.path.join(D, 'b856_drafts.txt')
+  +STATE = os.path.join(D, 'b857_drafts.json')     # ### the drafts this tool made: folder, deposition id, reserved identifier; no person
+  +BANK = os.path.join(D, 'b857_drafts.txt')
+  @@ -61,1 +61,1 @@
+  -RELJ = os.path.join(D, 'b855_relations.json')
+  +RELJ = os.path.join(D, 'b856_relations.json')
+  @@ -64,1 +64,1 @@
+  -MONO_VERSION = 'v2.0.0'                 # ### block [P]'s version (data/b855_records_monograph.json row.version)
+  +MONO_VERSION = 'v2.0.0'                 # ### block [P]'s version (data/b856_records_monograph.json row.version)
+  @@ -75,1 +75,1 @@
+  -    return os.path.join(os.path.expanduser('~'), '.claude', 'side-deposit', 'b856_deposit')
+  +    return os.path.join(os.path.expanduser('~'), '.claude', 'side-deposit', 'b857_deposit')
+  @@ -188,1 +188,1 @@
+  -        sys.exit('### THE FOLDERS NOT IN THEIR LASTING PLACE: run tools/b856_deposit.py complete write first')
+  +        sys.exit('### THE FOLDERS NOT IN THEIR LASTING PLACE: run tools/b857_deposit.py complete write first')
+  @@ -255,1 +255,1 @@
+  -    return dict(act='b856', drafts={})
+  +    return dict(act='b857', drafts={})
+  @@ -290,1 +290,1 @@
+  -    S['drafts'][d] = dict(id=dep, doi=doi, html=(js.get('links') or {}).get('html'), made=utc(), by='b856_drafts.py')
+  +    S['drafts'][d] = dict(id=dep, doi=doi, html=(js.get('links') or {}).get('html'), made=utc(), by='b857_drafts.py')
+  @@ -336,1 +336,1 @@
+  -            # ### mended after the trial (R466)(18)(c): the kernel holds no licence file and none is sent; Zenodo gives an open record its
+  +            # ### mended after the trial (R467)(18)(c): the kernel holds no licence file and none is sent; Zenodo gives an open record its
+  @@ -394,1 +394,1 @@
+  -    print('b856 -- (R466)(18): THE DRAFTS, THE PART `%s` (tools/b856_drafts.py, %s)' % (part, utc()))
+  +    print('b857 -- (R467)(18): THE DRAFTS, THE PART `%s` (tools/b857_drafts.py, %s)' % (part, utc()))
+  @@ -460,1 +460,1 @@
+  -        if not x or x.get('by') != 'b856_drafts.py' or x.get('remade'):
+  +        if not x or x.get('by') != 'b857_drafts.py' or x.get('remade'):
+  @@ -497,1 +497,1 @@
+  -    S['drafts'][d] = dict(id=dep, doi=doi, html=(js.get('links') or {}).get('html'), made=utc(), by='the author`s press, filled by b856_drafts.py')
+  +    S['drafts'][d] = dict(id=dep, doi=doi, html=(js.get('links') or {}).get('html'), made=utc(), by='the author`s press, filled by b857_drafts.py')
+  @@ -558,2 +558,2 @@
+  -    L = ['b856 -- (R466)(18)(f): THE DRAFTS READ BACK (tools/b856_drafts.py readback, %s)' % utc(), '',
+  -         '### one block a record, in the order of opening of data/b855_relations.txt; each draft read from Zenodo and set beside its folder in its lasting place;',
+  +    L = ['b857 -- (R467)(18)(f): THE DRAFTS READ BACK (tools/b857_drafts.py readback, %s)' % utc(), '',
+  +         '### one block a record, in the order of opening of data/b856_relations.txt; each draft read from Zenodo and set beside its folder in its lasting place;',
+  @@ -599,1 +599,1 @@
+  -    print('### written: data/b856_drafts.txt, %d bytes, sha256 %s' % (len(t.encode('utf-8')), sha(t.encode('utf-8'))[:16]))
+  +    print('### written: data/b857_drafts.txt, %d bytes, sha256 %s' % (len(t.encode('utf-8')), sha(t.encode('utf-8'))[:16]))
+
+### ### **CARRIED tools/b857_drafts.py ; LINES 605 ; CHANGED BY THE SUBSTITUTION 28 ; REPAIR SPANS AT b856 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**
