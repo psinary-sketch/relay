@@ -1,0 +1,43 @@
+b861 -- (R471)(17) AND [L1]: THE PAGES, THE BANKS OF (17)(a) TO (d) JOINED BY THEIR FEET (2026-12-27T22:33:38Z ; tools/b861_pages.py join, which sends nothing)
+
+### each bank of the part stands under its own name; this bank names each by its size, its sha256 and its foot. No folder and no path.
+
+  data/b861_visibility.txt ; 4754 bytes, sha256 b05775c87ec39221
+      ### ### **REPOSITORIES 54 ; PRIVATE 10 ; PUBLIC 44 ; BESIDE THE RELAY`S BANK: A VISIBILITY OTHER THAN ITS ROW 0 [] ; IN ITS BANK AND NOT LISTED 0 [].**
+  data/b861_fields_before.txt ; 4663 bytes, sha256 bf44ff6bdf21f0b2
+      ### ### **ROWS 20 ; OTHER ROWS PUBLIC 19 OF 19 ; NOT PUBLIC OR NOT FOUND 0 [] ; THE ACCOUNT`S OWN NAME NONE STANDS ; THE TWO PRIVATE: PRIVATE, PRIVATE.**
+  data/b861_fields_before.json ; 5562 bytes, sha256 6f3cf1122658d99c
+  data/b861_front_repo.txt ; 864 bytes, sha256 9c51b7e5e3aa8654
+      ### ### **(17)(b) THE NEW REPOSITORY: MADE ; README.md sha256 7a326e363d8229c3 ; PLACES SET 4 ; SCAN HITS 0.**
+  data/b861_about_set.txt ; 2125 bytes, sha256 a3fae16168c785b3
+      ### ### **(17)(c): CALLS 19 ; ANSWERED SAME 19 ; NOT SET 0.**
+  data/b861_visibility_after.txt ; 5000 bytes, sha256 9c51a6d02aa4d613
+      ### ### **REPOSITORIES 55 ; PRIVATE 10 ; PUBLIC 45 ; BESIDE THE RELAY`S BANK: A VISIBILITY OTHER THAN ITS ROW 0 [] ; IN ITS BANK AND NOT LISTED 0 [].**
+      ### ### **BESIDE (a) (data/b861_visibility.txt): A VISIBILITY CHANGED 0 [] ; NEW 1 ['psinary-sketch'] ; GONE 0 [] ; THE TWO PRIVATE: PLACE-papers PRIVATE ; Leveled-Foundations-Safe PRIVATE.**
+  data/b861_readback.txt ; 12165 bytes, sha256 2a86bc80679cddc4
+      ### ### **(17)(d): THE FRONT PAGE SHOWS THE TEXT YES ; README AS SERVED SAME ; ISSUES ANSWERS ; REPOSITORIES SET 20, BOTH FIELDS SAME 20 ; LINKS 48 (doi.org 45, GitHub 3), ANSWERING ON THEIR ROWS 48 ; CARRIED 0 [].**
+
+## HOW EACH FIELD IS SET BACK ((17)(e)), from data/b861_fields_before.json, one call a repository, by the author`s own signed-in client:
+  gh api -X PATCH repos/psinary-sketch/<name> -f "description=<its About line before>" -f "homepage=<its website before>"
+  the values before, one row a repository (the About line | the website; an empty field stood empty):
+    relay | session reports and bench data for the PLACE TO STAND programme; no manuscript or kernel research content | (empty)
+    SIDE-archimedean | Lean 4 kernel: σ ↦ 1 − σ on ℚ fixes only 1/2 -- the fixed-point arithmetic of the Archimedean path (checkpoint 1.2-A) | (empty)
+    SIDE-bijection | Lean 4 kernel: the structure IDSSystem and the statement that its identity map is bijective at four stages, from the structure's own fields | (empty)
+    SIDE-class-number-anomaly | Lean 4 kernel for PLACE TO STAND programme. Topic: Class-number anomaly finding. | (empty)
+    SIDE-compression | Lean 4 kernel: an exhaustive catalogue cleared class by class clears every object; chain length = N is a hypothesis of the record-level statement, not a conclusion | (empty)
+    SIDE-cosmo | Lean 4 kernel: natural-number slot counts on the tuple xi (81 total, 4 visible, 77 dark), a wall-squared identity and Fano-incidence arithmetic | (empty)
+    SIDE-dirichlet-mod-24 | Lean 4 kernel for PLACE TO STAND programme. Topic: Cubit substrate of Dirichlet characters mod 24; count-level Identity-Formation Bijection. | (empty)
+    SIDE-explicit-formula | Lean 4 criterion kernel (PLACE TO STAND): Weil positivity on classK is equivalent to Mathlib's RiemannHypothesis (h2_sign_iff_rh); Li's criterion; the explicit formula and the criterion for primitive Dirichlet characters; built over the vendored zeta23 explicit formula (anthropics/formal-math, Apache 2.0). Branch zq-b730: the Epstein instance. | (empty)
+    SIDE-fano-darkness | (empty) | (empty)
+    SIDE-frobenius | Lean 4 kernel: the double root −1/2 of r² + r + 1/4, g(2,3) = 1 and the {2,3} matrix orders -- the Frobenius path's algebra (checkpoint 1.2-B) | (empty)
+    SIDE-grh-transfer | Lean 4 kernel — Voice1/Euler-balance leg of GRH transfer via Mathlib DirichletCharacter (Phase S.5b LV-M-6) | (empty)
+    SIDE-kernel | Lean 4 kernel (PLACE TO STAND): the logical structure of the programme’s approach to the Riemann Hypothesis -- route terminals (ConservationBridge.riemann_hypothesis on its named premise, which is RH restated; spectral_cannon) and the E-Difficulty SieveCeiling subsystem. The criterion itself is proved in SIDE-explicit-formula. | (empty)
+    SIDE-li-map | (empty) | (empty)
+    SIDE-lv-conservation | Lean 4 companion kernel (PLACE TO STAND): the register pentagon (RegisterPentagon — the single open premise h2 as five faces around the goal state, with h1_complete_at_Phi), the finite-range positivity interface (partialPositivity_finiteRange), and the C5-distance marker (certifiedInput_not_zeroRealizing). Current tag v0.9.0. | (empty)
+    SIDE-meta | Lean 4 kernel: the parametric template SIDESystem and its conservation statement; no instance at this pin | (empty)
+    SIDE-rcurve | Lean 4 kernel: a strictly monotone real function vanishes at most once, with the R-curve criterion's algebraic identities (checkpoint 1.2-D) | (empty)
+    SIDE-simplicity | Lean 4 kernel - Section II transversality/codimension-margin engine of zero simplicity (Simplicity cluster representative) | (empty)
+    SIDE-spinor | Lean 4 kernel: i·w = w forces w = 0 in ℂ, with the arithmetic of the Spinor/Information path (checkpoint 1.2-C) | (empty)
+    SIDE-trivium | Lean 4 kernel: an equivalence between two seven-constructor enumerations, each of cardinality 7 (trivium_theorem); the element-level pairing is a convention and not canonical. | (empty)
+
+### ### **THE PAGES: THE NEW REPOSITORY MADE ; REPOSITORIES SET 20, BOTH FIELDS SAME 20 ; LINKS 48, ANSWERING ON THEIR ROWS 48 ; CARRIED 0 ; THE BANKS JOINED 7.**
