@@ -1182,6 +1182,7 @@ PUBJ = os.path.join(D, 'b860_published.json')
 VERS = {'05': '19938008', '11': '19674312', '13': '21433177', '14': '21433177', '19': '19938002', '39': MONO_CONCEPT}
 PARTS3 = {1: ('01', '13'), 2: ('14', '26'), 3: ('27', '39')}
 _REC = {}
+_VST = {}
 
 
 def all39():
@@ -1205,7 +1206,10 @@ def zid(identifier):
 
 def versions_of(rid):
     """[(record id, version word, publication date)] of every version of the record rid belongs to, in the order Zenodo lists them, or None"""
-    st, js = call('GET', API + '/records/' + rid + '/versions?size=100&sort=version', auth=False)
+    # ### b860 component 1 mend (pub 1's first run, 19:30:18Z: the versions not read at each of 13, the status not printed): no sort asked,
+    # ### the order taken from each version's own index; the status kept for the row
+    st, js = call('GET', API + '/records/' + rid + '/versions?size=100', auth=False)
+    _VST[rid] = st
     if st != 200 or not isinstance(js, dict):
         return None
     H = ((js.get('hits') or {}).get('hits')) or []
@@ -1262,8 +1266,14 @@ def pub_rows(nn, d, rid, doi, W):
     concept = str(js.get('conceptrecid'))
     rows.append(('its date of publication', 'SET' if m.get('publication_date') else 'NONE', m.get('publication_date') or ''))
     V = versions_of(rid)
+    # ### b860 component 1 mend: the record's own words on its versions, from the read already made (no other call): its index, whether
+    # ### it is the newest, and the count, in either form the site gives (versions, or metadata.relations.version)
+    rv = js.get('versions') if isinstance(js.get('versions'), dict) else {}
+    rl = (((m.get('relations') or {}).get('version')) or [{}])[0] if isinstance((m.get('relations') or {}).get('version'), list) else {}
+    own = 'the record`s own words: index %s ; the newest %s ; versions %s' % (
+        rv.get('index', rl.get('index')), rv.get('is_latest', rl.get('is_last')), rl.get('count', '-'))
     if V is None:
-        rows.append(('its place among versions', 'NOT READ', 'the versions not read'))
+        rows.append(('its place among versions', 'NOT READ', 'the versions not read (status %s) ; %s' % (_VST.get(rid), own)))
     elif nn in VERS:
         ix = [k for k, v in enumerate(V) if v[0] == str(rid)]
         words = ' < '.join('%s%s' % (v[1], ' [this]' if v[0] == str(rid) else '') for v in V)
