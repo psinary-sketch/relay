@@ -27,7 +27,7 @@ sys.path.insert(0, os.path.join(T, 'standing'))
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 import b857_worklist as K   # noqa: E402
-import b856_keys as KT      # noqa: E402  (its identifiers alone, for the scans' planted control; no keys tool at this act)
+import b855_keys as KT      # noqa: E402  (its identifiers alone, for the scans' planted control; no keys tool at this act ; b856's close read b855's, the carry's shift set back)
 import b790_close as C      # noqa: E402
 
 ACT = 'b857'
