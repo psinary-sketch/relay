@@ -259,17 +259,23 @@ def make(send):
         with io.open(os.path.join(W, 'README.md'), 'x', encoding='utf-8', newline='\n') as fh:
             fh.write(body)
     res = []
-    for args in (['git', 'init', '-b', 'main'], ['git', 'add', 'README.md'],
-                 ['git', '-c', 'user.name=' + ACCT, '-c', 'user.email=%s@users.noreply.github.com' % ACCT, 'commit', '-m', 'The front page'],
-                 ['gh', 'repo', 'create', '%s/%s' % (ACCT, ACCT), '--public', '--source', '.', '--remote', 'origin', '--push']):
-        r = call(args, send, cwd=W if send else None)
-        if r is not None:
-            rc, o, e = r
-            res.append('  exit %d: %s' % (rc, ' '.join(args[:3]) if args[0] == 'git' else 'gh repo create, public, its one commit pushed'))
-            if rc != 0:
-                out += res + ['  REFUSED: %s' % e.strip()[:400]]
-                write_bank('b861_front_repo.txt', NL.join(out) + NL)
-                sys.exit('### A CALL OF (b) REFUSED -- CARRIED, NOT TRIED BY ANOTHER ROUTE')
+    Wc = W if send else None
+
+    def done(r, what):
+        if r is None:
+            return
+        rc, o, e = r
+        res.append('  exit %d: %s' % (rc, what))
+        if rc != 0:
+            out.extend(res + ['  REFUSED: %s' % e.strip()[:400]])
+            write_bank('b861_front_repo.txt', NL.join(out) + NL)
+            sys.exit('### A CALL OF (b) REFUSED -- CARRIED, NOT TRIED BY ANOTHER ROUTE')
+    done(call(['git', 'init', '-b', 'main'], send, cwd=Wc), 'git init, the scratch clone')
+    done(call(['git', 'add', 'README.md'], send, cwd=Wc), 'git add README.md')
+    done(call(['git', '-c', 'user.name=' + ACCT, '-c', 'user.email=' + ACCT + '@users.noreply.github.com', 'commit', '-m', 'The front page'], send, cwd=Wc),
+         'git commit, its one commit, the account`s name as its author')
+    done(call(['gh', 'repo', 'create', ACCT + '/' + ACCT, '--public', '--source', '.', '--remote', 'origin', '--push'], send, cwd=Wc),
+         'gh repo create, public, its one commit pushed')
     head = None
     if send:
         head = subprocess.run(['git', 'rev-parse', 'HEAD'], capture_output=True, text=True, cwd=W).stdout.strip()
@@ -543,7 +549,7 @@ if __name__ == '__main__':
     mode = sys.argv[1] if len(sys.argv) > 1 else ''
     if mode == 'search':
         t, b, h = search()
-        write_bank('b861_pages_search.txt', t)
+        write_bank(sys.argv[2] if len(sys.argv) > 2 and re.match(r'^b861_pages_search_\d\.txt$', sys.argv[2]) else 'b861_pages_search.txt', t)
     elif mode == 'dry':
         print('b861 -- (R471)(2)(hq): THE PAGES TOOL`S DRY RUN, EACH CALL PRINTED AND NONE SENT (%s) ; the account %s ; the names it may set %d' % (now(), ACCT, len(ALLOWED)))
         listing(False)
