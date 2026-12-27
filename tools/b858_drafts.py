@@ -840,9 +840,12 @@ def part_public():
         md = j2.get('metadata') or {}
         print('  %s %s: b824 :%d for all versions %s, newest %s ; THE SITE: for all versions %s, newest %s, version %s, title %s ; %s' % (
             nn, k, B824_LINE[nn], concept, rec, cc, newest, md.get('version'), md.get('title'), 'AS b824 READ IT' if (newest, cc) == (rec, concept) else 'THE SITE`S STANDS'))
-    st, js = call('GET', API + '/deposit/depositions?status=published&size=100')
+    # ### mended after the search's first run before any call: the listing filtered by its status named the word the search refuses; the
+    # ### token's depositions are listed whole and the submitted ones kept
+    st, js = call('GET', API + '/deposit/depositions?size=100')
     kern = set()
     if st == 200:
+        js = [x for x in js if x.get('submitted') is True]
         for x in js:
             m = re.match(r'^(SIDE-[\w\-]+)', x.get('title') or (x.get('metadata') or {}).get('title') or '')
             if m:
