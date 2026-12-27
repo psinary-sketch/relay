@@ -1183,6 +1183,9 @@ VERS = {'05': '19938008', '11': '19674312', '13': '21433177', '14': '21433177', 
 PARTS3 = {1: ('01', '13'), 2: ('14', '26'), 3: ('27', '39')}
 _REC = {}
 _VST = {}
+# ### b860 component 1 mend: the record below each of the six, by data/b824_records.txt :89, :185, :217, :297 (its newest public version
+# ### then), the monograph's earlier public record MONO_RECID, and record 13 below record 14
+BELOW = {'05': '19938009', '11': '21520474', '13': '21539068', '14': '25676434', '19': '19938003', '39': MONO_RECID}
 
 
 def all39():
@@ -1265,14 +1268,32 @@ def pub_rows(nn, d, rid, doi, W):
     rows.append(('its identifier beside the one its draft reserved', 'SAME' if got_doi == doi else 'DIFFERS', doi if got_doi == doi else 'the record`s %s' % got_doi))
     concept = str(js.get('conceptrecid'))
     rows.append(('its date of publication', 'SET' if m.get('publication_date') else 'NONE', m.get('publication_date') or ''))
-    V = versions_of(rid)
-    # ### b860 component 1 mend: the record's own words on its versions, from the read already made (no other call): its index, whether
-    # ### it is the newest, and the count, in either form the site gives (versions, or metadata.relations.version)
+    # ### b860 component 1 mend, the second (pub 1's second run, 19:32Z: the versions listing answered 400 at each of 13): a read refused is
+    # ### not tried by another route ((15)), so the listing is not read again. The place among versions is read from the record's own read:
+    # ### the record for all versions it belongs to, its index and whether it is the newest; for the six, the record below it (b824's newest
+    # ### public version, or record 13 for record 14) read by the same route, its version word and its index beside this one's
+    V = None
+    _VST[rid] = 'NOT SENT: the listing answered 400 at the first and second runs of pub 1'
     rv = js.get('versions') if isinstance(js.get('versions'), dict) else {}
     rl = (((m.get('relations') or {}).get('version')) or [{}])[0] if isinstance((m.get('relations') or {}).get('version'), list) else {}
-    own = 'the record`s own words: index %s ; the newest %s ; versions %s' % (
-        rv.get('index', rl.get('index')), rv.get('is_latest', rl.get('is_last')), rl.get('count', '-'))
-    if V is None:
+    vix, vnew = rv.get('index', rl.get('index')), rv.get('is_latest', rl.get('is_last'))
+    own = 'the record`s own words: index %s ; the newest %s' % (vix, vnew)
+    if nn in VERS:
+        bid = BELOW[nn]
+        s3, j3 = rec(bid)
+        bv = (j3.get('versions') or {}) if s3 == 200 and isinstance(j3, dict) and isinstance(j3.get('versions'), dict) else {}
+        bword = ((j3.get('metadata') or {}).get('version')) if s3 == 200 and isinstance(j3, dict) else None
+        bconc = str(j3.get('conceptrecid')) if s3 == 200 and isinstance(j3, dict) else None
+        ok = concept == VERS[nn] and isinstance(vix, int) and vix >= 1 and bconc == VERS[nn] and isinstance(bv.get('index'), int) and bv['index'] < vix
+        rows.append(('a version of the record for all versions %s, beside a record that existed' % VERS[nn], 'SAME' if ok else 'DIFFERS',
+                     '%s%s ; below it record %s, version %s, index %s (status %s)' % (
+                         own, '' if concept == VERS[nn] else ' ; the record`s concept %s' % concept, bid, bword, bv.get('index'), s3)))
+    else:
+        ok = vix == 0 and vnew is True and concept not in VERS.values()
+        rows.append(('a record of its own (one version)', 'SAME' if ok else 'DIFFERS', own))
+    if True:
+        pass
+    elif V is None:
         rows.append(('its place among versions', 'NOT READ', 'the versions not read (status %s) ; %s' % (_VST.get(rid), own)))
     elif nn in VERS:
         ix = [k for k, v in enumerate(V) if v[0] == str(rid)]
