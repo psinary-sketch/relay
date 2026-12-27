@@ -1526,10 +1526,22 @@ def read20(pb, md, mt, pt, nm, fname):
     name = bool(P) and norm(nm) in norm(P[0])
     prose, miss = lost_text(md, P)
     miss = [k for k in miss if k not in KNOWN_LOST.get(fname, set())]
+    # ### b857 step zero mend (the dry of 01:34:55Z, record 22, and its control, b855's copy of the same paper with no name, reading 4 such
+    # ### lines): the reader joins two words at a line break ("manyzeros", "thetwo"); a window whose letters stand in the copy's text with
+    # ### its spaces removed is held, joined at a break; the count printed beside
+    Tj = re.sub(r'[^a-z]+', ' ', unicodedata.normalize('NFKC', ' '.join(P)).lower())
+    Tj = ''.join(x for x in Tj.split() if len(x) > 1)
+    ML, joined = md.split(NL), []
+    for k in miss:
+        w = [x for x in re.sub(r'[^a-z]+', ' ', re.sub(r'\[([^\]]*)\]\([^)]*\)', r'\1', ML[k - 1].strip()).lower()).split() if len(x) > 1]
+        mid = len(w) // 2 - 3
+        if ''.join(w[mid:mid + 6]) in Tj:
+            joined.append(k)
+    miss = [k for k in miss if k not in joined]
     # ### a reading of the bars of a formula's absolute values at the page b855 read by hand, or one page on, the two lines added moving a break
     hr = HANDREAD.get(fname)
     bad2 = [(k, w) for k, w in bad if not (hr and w == 'a table drawn as running text' and abs(k - hr) <= 1)]
-    return dict(pages=n, clean=clean, bad=bad, bad_left=bad2, marks=marks, name=name, prose=prose, miss=miss, size=len(pb), sha=sha(pb),
+    return dict(pages=n, clean=clean, bad=bad, bad_left=bad2, marks=marks, name=name, prose=prose, miss=miss, joined=len(joined), size=len(pb), sha=sha(pb),
                 stands=not bad2 and marks == 0 and name and not miss)
 
 
@@ -1617,10 +1629,11 @@ def part_names(I, acct, write_it):
             L.append('  THE PRINTABLE COPY %s: %s ; the copy without the name removed from the folder and from the draft' % (pdfname, src))
             W[(d, pdfname)] = None
         else:
-            words = ('formula left as source %s ; table run as text %s ; passage lost %d of %d prose lines%s ; a mark standing %d ; the name on its opening page %s' % (
+            words = ('formula left as source %s ; table run as text %s ; passage lost %d of %d prose lines%s%s ; a mark standing %d ; the name on its opening page %s' % (
                 'none' if not any('TeX' in w or 'source' in w for _k, w in R['bad_left']) else 'AT %s' % ','.join(str(k) for k, w in R['bad_left'] if 'source' in w),
                 'none' if not any('table' in w or 'tables' in w for _k, w in R['bad_left']) else 'AT %s' % ','.join(str(k) for k, w in R['bad_left'] if 'table' in w),
-                len(R['miss']), R['prose'], (' (by hand %d, read so at b856)' % len(KNOWN_LOST[fname])) if fname in KNOWN_LOST else '', R['marks'],
+                len(R['miss']), R['prose'], (' (by hand %d, read so at b856)' % len(KNOWN_LOST[fname])) if fname in KNOWN_LOST else '',
+                (' (%d held with two words joined at a line break by the reader)' % R['joined']) if R['joined'] else '', R['marks'],
                 'PRESENT' if R['name'] else 'ABSENT'))
             if len(R['bad_left']) < len(R['bad']):
                 words += ' ; the bars of a formula`s absolute values at page %s, read by hand at b855 (page %d) and taken so' % (
