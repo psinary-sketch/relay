@@ -35,12 +35,11 @@ import hostmask as HM       # noqa: E402
 NL = '\n'
 OT = 'OPEN_TRAILS.md'
 D = os.path.join(RELAY, 'data')
-OT_END = 21056   # ### b858 component 5: OPEN_TRAILS ends with b857's [L2] at :21056, entered by b857's close (read at step zero, scratch sz857.py)
-OT_LAST = "[L2] A SUBJECT CLUSTER NOTED BY THE AUTHOR FOR PHASE 2"
-TEXTS_SHA = '728c09c9'
-L1_HEAD = "[L1] THE SHORT ACT AFTER b857, BEFORE THE AUTHOR PUBLISHES: THREE MENDS OF THE DRAFTS AT ZENODO"
+OT_END = 21058   # ### b858 component 6: OPEN_TRAILS ends with b857's [L1] at :21058, entered by b857's close (read at step zero, scratch sz858.py)
+OT_LAST = "[L1] THE SHORT ACT AFTER b856, BEFORE THE AUTHOR PUBLISHES: THREE MENDS OF THE DRAFTS AT ZENODO"   # ### b857's [L1], set back from the carry's shift
+TEXTS_SHA = '9f4c2bde'
+L1_HEAD = "[L1] THE SHORT ACT AFTER b857, BEFORE THE AUTHOR PUBLISHES: TWO MENDS OF THE DRAFTS AT ZENODO"
 CLAUSE = 'Entered under `(R468)`(9).'
-PARTS = ('39', '20_24', '25_29', '30_34', '35_38')
 
 
 def sha(b):
@@ -71,23 +70,27 @@ def own(case):
         case(len(m) == 1, '%s: its needle in %s found once (%d)' % (what, bank, len(m)))
         return m[0] if len(m) == 1 else None
 
-    nm = one('b858_names.txt', r'\(17\)\(a\): DEPOSIT COPIES SET (\d+) OF 20 \(THE MONOGRAPH`S FOUR LINES AND THE TWO LINES IN EACH OF THE NINETEEN\), NOT SET (\d+) ; PRINTABLE COPIES MADE (\d+), NOT MADE (\d+) ; THE COMPANIONS` COPIES REPLACED AND EQUAL (\d+) OF (\d+) ;', 'the names of (17)(a)')
-    fl = [one('b858_drafts_files_%s.txt' % k, r'\(17\)\(a\) THE DRAFTS` FILES: DRAFTS (\d+) ; READ SAME (\d+) ; NOT AS WANTED (\d+) ;', 'the drafts` files, part %s' % k) for k in PARTS]
-    pg = one('b858_pages.txt', r'\(17\)\(b\) IN THE PAGE TEXTS: SET (\d+), THE KERNELS WITH A LICENCE FILE READ AND NOT CHANGED (\d+) ; \(17\)\(c\): THE SENTENCE ADDED (\d+) ;', 'the page texts of (17)(b), (c)')
-    lc = one('b858_drafts_licences.txt', r'\(17\)\(b\): KERNEL DRAFTS WITH NO LICENCE FILE (\d+) ; THE LICENCE SET AND READ SAME (\d+) ; NOT AS WANTED (\d+) ;', 'the licences of (17)(b)')
-    rl = one('b858_drafts_relations.txt', r'THE RELATIONS: DRAFTS (\d+) SET, NOT SET (\d+) ; RELATIONS (\d+), TO SIDE-kernel`S RECORD FROM THE ROWS AT v1\.12 (\d+) ; LEFT OUT (\d+) ; THE SENTENCE SET ;', 'the relations of (17)(c)')
-    dr = one('b858_drafts.txt', r'\(17\)\(d\): RECORDS (\d+) ; DRAFTS READ (\d+), NOT READ (\d+) ; READ BACK SAME (\d+), DIFFERS (\d+) ; THE LICENCE AT ZENODO`S DEFAULT (\d+) ; EACH A DRAFT NOT PUBLISHED ;', 'the read back of (17)(d)')
-    if not all([nm, pg, lc, rl, dr] + fl):
+    # ### b858 component 6: the composer set to this act's banks, each by its foot as this act's tools wrote it, each needle's yield printed
+    pt = one('b858_descs.txt', r'\(17\)\(a\) THE PAGE TEXTS: RECORDS (\d+) ; SET (\d+) ; NOT IN THE FILE (\d+) ; THE FILE`S TITLES MATCHED (\d+) OF (\d+) ;', 'the page texts of (17)(a)')
+    ds = one('b858_drafts_descs.txt', r'\(17\)\(a\) THE DESCRIPTIONS IN THE DRAFTS: SET (\d+) ; NOT AS WANTED (\d+) ;', 'the drafts of (17)(a)')
+    fn = one('b858_drafts_find.txt', r'THE NEW DRAFTS FOUND: (\d+) OF (\d+) ;', 'the new drafts found, (17)(b)')
+    fi = [one('b858_drafts_fill%s.txt' % k, r'\(17\)\(b\) \d\d THE NEW DRAFT FILLED: FILES LEFT FROM THE EARLIER VERSION (\d+) ; SENT (\d+) ; FIELDS CLEARED (\d+) ; READ BACK (SAME|DIFFERS)', 'the fill of %s, (17)(b)' % k) for k in ('05', '11', '13', '19')]
+    rl = one('b858_drafts_rels.txt', r'\(17\)\(c\) THE RELATIONS SET AGAIN: (\d+) ; NOT SET (\d+) ; A RELATION TO A REPLACED DRAFT STILL STANDING (\d+) ;', 'the relations of (17)(c)')
+    rk = one('b858_drafts_rels.txt', r'SIDE-kernel_v1\.13 (\d+),', 'the relations to SIDE-kernel, (17)(c)')
+    dl = one('b858_drafts_delete.txt', r'\(17\)\(c\) THE REPLACED DRAFTS: DELETED (\d+) OF (\d+) ;', 'the deletes of (17)(c)')
+    st = one('b858_second_tag.txt', r'\(17\)\(d\) THE SECOND TAG: THE ASK PUT ONCE ; THE ANSWER (\w+) ; RECORD 14 (CARRIED|MADE)', 'the second tag of (17)(d)')
+    dr = one('b858_drafts.txt', r'\(17\)\(e\): RECORDS (\d+) ; DRAFTS READ (\d+), NOT READ (\d+) ; READ BACK SAME (\d+), DIFFERS (\d+) ; A DESCRIPTION WITH A TOOL`S WORD (\d+) ;', 'the read back of (17)(e)')
+    if not all([pt, ds, fn, rl, rk, dl, st, dr] + fi):
         return []
-    fd, fs = sum(int(x[0]) for x in fl), sum(int(x[1]) for x in fl)
-    F = (" THE SEAT'S FIGURES FROM THE BANKS: the deposit copies set %s of 20 and not set %s, the printable copies made %s and not made %s, by Microsoft "
-         "Edge in its headless print mode, and the companions' copies in the monograph's folder equal %s of %s (relay `data/b858_names.txt`); the "
-         "drafts of papers taking their files %s, read SAME %s (relay `data/b858_drafts_files_*.txt`); the MIT licence set on %s of %s kernel drafts "
-         "with no licence file and read SAME, the %s with a licence file not changed (relay `data/b858_drafts_licences.txt`, `data/b858_pages.txt`); "
-         "%s relations on %s drafts, %s of them to SIDE-kernel's record, %s left out, and the sentence added %s (relay `data/b858_drafts_relations.txt`); "
-         "of %s drafts read back SAME %s and DIFFERS %s, the licence at Zenodo's default %s, each a draft not published (relay `data/b858_drafts.txt`). %s" % (
-             nm[0], nm[1], nm[2], nm[3], nm[4], nm[5], fd, fs, lc[1], lc[0], pg[1], rl[2], rl[0], rl[3], rl[4], pg[2],
-             dr[0], dr[3], dr[4], dr[5], CLAUSE))
+    F = (" THE SEAT'S FIGURES FROM THE BANKS: the description set word for word in %s of %s page texts, the file's titles matched %s of %s "
+         "(relay `data/b858_descs.txt`), and in %s drafts, read SAME (relay `data/b858_drafts_descs.txt`); the four new drafts found %s of %s at the "
+         "author's press of New version, each cleared, filled from its folder and read %s (relay `data/b858_drafts_find.txt`, `data/b858_drafts_fill05.txt`, "
+         "`_fill11.txt`, `_fill13.txt`, `_fill19.txt`); %s relations set again, %s of them to SIDE-kernel's record, %s to a replaced draft left (relay "
+         "`data/b858_drafts_rels.txt`); the replaced drafts deleted %s of %s (relay `data/b858_drafts_delete.txt`); the second tag of SIDE-lv-conservation "
+         "%s on the author's answer, %s (relay `data/b858_second_tag.txt`); of %s drafts read back SAME %s and DIFFERS %s, a description with a "
+         "tool's word %s, each a draft not published (relay `data/b858_drafts.txt`). %s" % (
+             pt[1], pt[0], pt[3], pt[4], ds[0], fn[0], fn[1], '/'.join(sorted(set(x[3] for x in fi))), rl[0], rk, rl[2], dl[0], dl[1],
+             st[1], st[0].lower(), dr[0], dr[3], dr[4], dr[5], CLAUSE))
     return [('L1', 10, TX[9].rstrip() + ' ' + F + ' (relay `data/b858_texts.txt` :10)')]
 
 
@@ -102,9 +105,9 @@ def run_own(how):
     case(rc == 0 and work == ot, 'OPEN_TRAILS.md: its working file its blob at the papers` HEAD')
     OL = ot.decode('utf-8').split(NL)
     case(ot.count(b'\n') == OT_END and OL[OT_END - 1].startswith(OT_LAST),
-         'OPEN_TRAILS.md ends at :%d with b857`s [L2] (%d line ends)' % (OT_END, ot.count(b'\n')))
+         'OPEN_TRAILS.md ends at :%d with b857`s [L1] (%d line ends)' % (OT_END, ot.count(b'\n')))
     case('Entered under `(R468)`(9)' not in ot.decode('utf-8'), 'OPEN_TRAILS.md holds no line of (R468)(9)')
-    case(not OL[OT_END - 3].startswith(OT_LAST), 'PLANTED (negative): :%d read as b857`s [L2] fails' % (OT_END - 2))
+    case(not OL[OT_END - 3].startswith(OT_LAST), 'PLANTED (negative): :%d read as b857`s [L1] fails' % (OT_END - 2))
     case('`a` b`'.count('`') % 2 == 1, 'PLANTED: an odd count of code marks is found')
     if paras:
         case(len(paras) == 1 and paras[0][2].startswith(L1_HEAD) and paras[0][2].count(CLAUSE) == 1, 'one paragraph, [L1], the clause of (9) once')
