@@ -1,0 +1,101 @@
+b861 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b860_ledgerlines.py -> tools/b861_ledgerlines.py (2026-12-27T21:58:24Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b860 -> b861, b859 -> b860, R470 -> R471, R469 -> R470); 161 lines, 31 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b860_tool_repairs.txt AND data/b860_repairdiff_ledgerlines.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b860; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b860_ledgerlines.py
+  +++ tools/b861_ledgerlines.py
+  @@ -1,1 +1,1 @@
+  -"""tools/b860_ledgerlines.py -- b860, (R470)(9): THIS ACT'S LEDGER LINES [L1] AND [L2] TO OPEN_TRAILS.md.
+  +"""tools/b861_ledgerlines.py -- b861, (R471)(9): THIS ACT'S LEDGER LINES [L1] AND [L2] TO OPEN_TRAILS.md.
+  @@ -3,2 +3,2 @@
+  -b860's own: carried from tools/b859_ledgerlines.py by the standing carry (data/b860_carry_ledgerlines.txt) and set at component 3
+  -((R470)(2)(hn)) to this act: (R470)(9) gives [L1] of block [L] to OPEN_TRAILS and [L2] as a dated note beneath REGISTRY's tables; "Where
+  +b861's own: carried from tools/b860_ledgerlines.py by the standing carry (data/b861_carry_ledgerlines.txt) and set at component 3
+  +((R471)(2)(hn)) to this act: (R471)(9) gives [L1] of block [L] to OPEN_TRAILS and [L2] as a dated note beneath REGISTRY's tables; "Where
+  @@ -9,1 +9,1 @@
+  -composer set to this act's banks: the thirty-nine as published (data/b860_published.txt) and the table (data/b860_deposited.txt), each by
+  +composer set to this act's banks: the thirty-nine as published (data/b861_published.txt) and the table (data/b861_deposited.txt), each by
+  @@ -12,1 +12,1 @@
+  -  own  (R470)(9): [L1] and [L2] of data/b860_texts.txt (:7, :8) with their figures; banks data/b860_ledgerlines.txt and .json.
+  +  own  (R471)(9): [L1] and [L2] of data/b861_texts.txt (:7, :8) with their figures; banks data/b861_ledgerlines.txt and .json.
+  @@ -14,1 +14,1 @@
+  -  python -X utf8 -I -u tools/b860_ledgerlines.py own dry|write
+  +  python -X utf8 -I -u tools/b861_ledgerlines.py own dry|write
+  @@ -33,1 +33,1 @@
+  -import b860_worklist as K   # noqa: E402
+  +import b861_worklist as K   # noqa: E402
+  @@ -39,2 +39,2 @@
+  -OT_END = 21062   # ### b860 component 3: OPEN_TRAILS ends with b859's [L1] at :21062 (read at step zero, scratch sz860.py)
+  -OT_LAST = "[L1] THE SHORT ACT AFTER b858: RECORD 14, SIDE-lv-conservation AT v0.19.0, A DRAFT OF A NEW VERSION OF ITS RECORD"   # ### b859's [L1]
+  +OT_END = 21062   # ### b861 component 3: OPEN_TRAILS ends with b860's [L1] at :21062 (read at step zero, scratch sz860.py)
+  +OT_LAST = "[L1] THE SHORT ACT AFTER b858: RECORD 14, SIDE-lv-conservation AT v0.19.0, A DRAFT OF A NEW VERSION OF ITS RECORD"   # ### b860's [L1]
+  @@ -44,1 +44,1 @@
+  -CLAUSE = 'Entered under `(R470)`(9).'
+  +CLAUSE = 'Entered under `(R471)`(9).'
+  @@ -46,1 +46,1 @@
+  -            "tables ((R470)(9)); REGISTRY.md is not written at b860.")
+  +            "tables ((R471)(9)); REGISTRY.md is not written at b861.")
+  @@ -64,2 +64,2 @@
+  -    """b860's [L1] and [L2]: the texts' lines :7 and :8 with the seat's figures from this act's banks, each by a needle found once"""
+  -    TXB = rd('b860_texts.txt')
+  +    """b861's [L1] and [L2]: the texts' lines :7 and :8 with the seat's figures from this act's banks, each by a needle found once"""
+  +    TXB = rd('b861_texts.txt')
+  @@ -67,1 +67,1 @@
+  -    case(sha(TXB.encode('utf-8')).startswith(TEXTS_SHA), 'b860`s texts at their banked bytes (%s)' % TEXTS_SHA)
+  +    case(sha(TXB.encode('utf-8')).startswith(TEXTS_SHA), 'b861`s texts at their banked bytes (%s)' % TEXTS_SHA)
+  @@ -69,1 +69,1 @@
+  -         'b860`s block [L] at :6 to :9, [L1] at :7 and [L2] at :8')
+  +         'b861`s block [L] at :6 to :9, [L1] at :7 and [L2] at :8')
+  @@ -77,1 +77,1 @@
+  -    pb = one('b860_published.txt', r'\(17\)\(a\) THE THIRTY-NINE: READ (\d+) ; PUBLIC (\d+) ; PUBLIC AND SAME (\d+) ; NOT SAME ([A-Z0-9, ]+) ; RELATIONS (\d+), RESOLVING TO A PUBLIC RECORD (\d+), NAMING NO RECORD OF ZENODO (\d+) ; \(17\)\(c\) A DESCRIPTION WITH A TOOL`S WORD (\d+)\.',
+  +    pb = one('b861_published.txt', r'\(17\)\(a\) THE THIRTY-NINE: READ (\d+) ; PUBLIC (\d+) ; PUBLIC AND SAME (\d+) ; NOT SAME ([A-Z0-9, ]+) ; RELATIONS (\d+), RESOLVING TO A PUBLIC RECORD (\d+), NAMING NO RECORD OF ZENODO (\d+) ; \(17\)\(c\) A DESCRIPTION WITH A TOOL`S WORD (\d+)\.',
+  @@ -79,1 +79,1 @@
+  -    tb = one('b860_deposited.txt', r'\(17\)\(b\) THE TABLE: ROWS (\d+) ; KERNELS (\d+), AS PUSHED (\d+) ; PAPERS (\d+), AS PUSHED (\d+) ; THE MONOGRAPH (\d+), AS PUSHED (\d+) ;',
+  +    tb = one('b861_deposited.txt', r'\(17\)\(b\) THE TABLE: ROWS (\d+) ; KERNELS (\d+), AS PUSHED (\d+) ; PAPERS (\d+), AS PUSHED (\d+) ; THE MONOGRAPH (\d+), AS PUSHED (\d+) ;',
+  @@ -84,1 +84,1 @@
+  -          "relations %s, each resolving to a public record of Zenodo (%s); a description holding a tool's word %s (relay `data/b860_published.txt`); "
+  +          "relations %s, each resolving to a public record of Zenodo (%s); a description holding a tool's word %s (relay `data/b861_published.txt`); "
+  @@ -86,1 +86,1 @@
+  -          "author's name; the monograph %s, as pushed %s (relay `data/b860_deposited.txt`). %s" % (
+  +          "author's name; the monograph %s, as pushed %s (relay `data/b861_deposited.txt`). %s" % (
+  @@ -89,2 +89,2 @@
+  -    return [('L1', 7, TX[6].rstrip() + ' ' + F1 + ' (relay `data/b860_texts.txt` :7)'),
+  -            ('L2', 8, TX[7].rstrip() + F2 + ' (relay `data/b860_texts.txt` :8)')]
+  +    return [('L1', 7, TX[6].rstrip() + ' ' + F1 + ' (relay `data/b861_texts.txt` :7)'),
+  +            ('L2', 8, TX[7].rstrip() + F2 + ' (relay `data/b861_texts.txt` :8)')]
+  @@ -104,3 +104,3 @@
+  -         'OPEN_TRAILS.md ends at :%d with b859`s [L1] (%d line ends)' % (OT_END, ot.count(b'\n')))
+  -    case('Entered under `(R470)`(9)' not in ot.decode('utf-8'), 'OPEN_TRAILS.md holds no line of (R470)(9)')
+  -    case(not OL[OT_END - 3].startswith(OT_LAST), 'PLANTED (negative): :%d read as b859`s [L1] fails' % (OT_END - 2))
+  +         'OPEN_TRAILS.md ends at :%d with b860`s [L1] (%d line ends)' % (OT_END, ot.count(b'\n')))
+  +    case('Entered under `(R471)`(9)' not in ot.decode('utf-8'), 'OPEN_TRAILS.md holds no line of (R471)(9)')
+  +    case(not OL[OT_END - 3].startswith(OT_LAST), 'PLANTED (negative): :%d read as b860`s [L1] fails' % (OT_END - 2))
+  @@ -117,1 +117,1 @@
+  -    print('b860 -- (R470)(9): THIS ACT`S LEDGER LINES FOR OPEN_TRAILS.md, mode own, %s (%s)' % (how, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  +    print('b861 -- (R471)(9): THIS ACT`S LEDGER LINES FOR OPEN_TRAILS.md, mode own, %s (%s)' % (how, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  @@ -139,1 +139,1 @@
+  -    bank = ['b860 -- (R470)(9): THIS ACT`S LEDGER LINES [L1] AND [L2] APPENDED TO OPEN_TRAILS.md BY tools/b860_ledgerlines.py own write (%s)' % stamp, '',
+  +    bank = ['b861 -- (R471)(9): THIS ACT`S LEDGER LINES [L1] AND [L2] APPENDED TO OPEN_TRAILS.md BY tools/b861_ledgerlines.py own write (%s)' % stamp, '',
+  @@ -141,2 +141,2 @@
+  -            '### [L2] entered in OPEN_TRAILS after [L1] under its own opening: the tool as carried holds no append beneath REGISTRY`s tables ((R470)(9)); REGISTRY.md not written.', '']
+  -    bank += ["  [%s] b860`s texts :%d -> OPEN_TRAILS.md :%d, sha256 %s" % (r['key'], r['texts_line'], r['ot_line'], r['sha']) for r in rows]
+  +            '### [L2] entered in OPEN_TRAILS after [L1] under its own opening: the tool as carried holds no append beneath REGISTRY`s tables ((R471)(9)); REGISTRY.md not written.', '']
+  +    bank += ["  [%s] b861`s texts :%d -> OPEN_TRAILS.md :%d, sha256 %s" % (r['key'], r['texts_line'], r['ot_line'], r['sha']) for r in rows]
+  @@ -145,1 +145,1 @@
+  -    with io.open(os.path.join(D, 'b860_ledgerlines.txt'), 'x', encoding='utf-8', newline='\n') as f:
+  +    with io.open(os.path.join(D, 'b861_ledgerlines.txt'), 'x', encoding='utf-8', newline='\n') as f:
+  @@ -147,2 +147,2 @@
+  -    with io.open(os.path.join(D, 'b860_ledgerlines.json'), 'x', encoding='utf-8', newline='\n') as f:
+  -        json.dump(dict(act='b860', mode='own', rows=rows, before=sha(ot), after=sha(new), read_back=eq, l2_place='OPEN_TRAILS after [L1]'), f, indent=1)
+  +    with io.open(os.path.join(D, 'b861_ledgerlines.json'), 'x', encoding='utf-8', newline='\n') as f:
+  +        json.dump(dict(act='b861', mode='own', rows=rows, before=sha(ot), after=sha(new), read_back=eq, l2_place='OPEN_TRAILS after [L1]'), f, indent=1)
+
+### ### **CARRIED tools/b861_ledgerlines.py ; LINES 161 ; CHANGED BY THE SUBSTITUTION 31 ; REPAIR SPANS AT b860 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**
