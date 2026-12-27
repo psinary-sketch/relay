@@ -253,7 +253,7 @@ def closing(mode):
         ('(R399)(2)(r)', 'PROBE OUTPUT OUT OF THE TRACKED TREE', 'USED: as (R396)(2)(d)'),
         ('(R399)(2)(s)', 'THE CHAIN READ FIRST', 'USED: as (R397)(2)(m)'),
         ('(R400)(2)(v)', 'A PAPER WITH NO PREDECESSOR INSIDE', 'NOT USED: no paper to the gate ((6))'),
-        ('(R401)(2)(w)', 'A REPAIR IS A FORWARD COMMIT', 'USED: no tool mended after its commit at this act ; no pushed commit rewritten'),
+        ('(R401)(2)(w)', 'A REPAIR IS A FORWARD COMMIT', 'USED: the drafts tool`s comparison beside b858`s bank mended by a forward commit before its next run (9b62c4a9, defects (c)) ; the close mended before its write ; no pushed commit rewritten'),
         ('(R401)(2)(x)', 'A QUESTION THROUGH THE COMPOSER ALONE', 'USED: the root`s question composed and banked before it was put (data/b859_put_<n>.json)'),
         ('(R401)(2)(y)', 'A TOOL`S SENTENCES SET AGAINST THEIR BANKS', 'USED: at each tool run, each needle`s yield printed'),
         ('(R401)(2)(z)', 'AFTER A SUMMARY THE CHAIN READ IS THE NEXT CALL', 'USED: as (R397)(2)(m)'),
@@ -263,7 +263,7 @@ def closing(mode):
         ('(R403)(2)(af)', 'EACH PART BANKED AND PUSHED BEFORE THE NEXT', 'USED: as (R469)(2)(hl)'),
         ('(R404)(2)(t)', 'THE DELETE, NAMED', 'USED for (17)(b) alone: record 14`s draft of b856, 25670749, deleted %s of 1 after its successor read SAME and no relation to it stood ; the new draft brought 0 files, none removed ; no branch deleted' % dl[0]),
         ('(R405)(2)(ah)', 'STEP ZERO WHOLE', 'USED: whole at %s and pushed at 14:57Z, before component 1`s first write' % stepzero_end[11:]),
-        ('(R469)(2)(hk)', 'THE TOOLS', 'USED: the tool of the folders, the drafts tool with its door, its list of one and its search, the ledger-lines tool and the close, carried by the standing carry under this act`s name, each committed before its run, the two last set at component 4 ; NOT RUN, each not carried: the keys tool, the registry tool, the builder, the re-pin reader, the gate read, the entry tool, the tool for ERRATA, the records tool'),
+        ('(R469)(2)(hk)', 'THE TOOLS', 'USED: the tool of the folders, the drafts tool with its door, its list of one and its search, the ledger-lines tool and the close, carried by the standing carry under this act`s name, each committed before its run but the ledger-lines tool, run dry once before its commit (defects (d)), the two last set at component 4 ; NOT RUN, each not carried: the keys tool, the registry tool, the builder, the re-pin reader, the gate read, the entry tool, the tool for ERRATA, the records tool'),
         ('(R469)(2)(hl)', 'THE PARTS BY (2)(af)', 'USED: (17)(a), (b), (c) and (9), each with its bank committed, its step row and the relay pushed and read back before the next ; the summaries met by part: %s' % PART_SUMMARIES),
         ('(R469)(2)(hm)', 'THE REPEATS RESTATED ; THE ROOT BEFORE THE PAGE', 'USED: restated at step zero and after each summary ; the root`s question put through the composer before this page ; each summary with the call that followed it printed (data/b859_defects.txt, data/b859_events.txt)'),
         ('(R469)(3)(f)', 'THE HOOK, ITS TWO CONTROLS', 'USED at step zero: %s (data/b859_hook_control.txt)' % ('AS WANTED' if 'AS WANTED' in hk and 'NOT AS WANTED' not in hk else 'NOT AS WANTED')),
@@ -296,7 +296,11 @@ def closing(mode):
     G += ['  THE RELATIONS SET AGAIN ((17)(b), data/b859_drafts_rels.txt): %s set, %s not set, %s to the replaced draft left ; in records %s' % (rl[0], rl[1], rl[2], ', '.join(RLR) or 'NONE')]
     G += ['  THE REPLACED DRAFT OF RECORD 14 ((17)(b)): the first send (data/b859_drafts_delete.txt) deleted %s of %s:' % (d1[0], d1[1])] + ['    ' + x for x in D1]
     G += ['    the new draft read again alone (data/b859_drafts_reread14.txt): %s, DIFFERS %s ; the first send`s refusal a read of the draft that did not come back, not a difference' % (rr[0], rr[1])]
-    G += ['    the second send (data/%s): DELETED %s of %s' % (DELBANK, dl[0], dl[1])] + ['    ' + x for x in DL]
+    d2 = one(r'\(17\)\(b\) THE REPLACED DRAFT: DELETED (\d+) OF (\d+) ;', C.rd('b859_drafts_delete2.txt'), 'the second delete')
+    D2 = [l.strip() for l in lines_of('b859_drafts_delete2.txt') if re.match(r'^  \d\d: ', l)]
+    G += ['    the second send (data/b859_drafts_delete2.txt): deleted %s of %s, the drafts whose reads did not come back counted as holders by the tool`s guard:' % (d2[0], d2[1])] + ['    ' + x for x in D2]
+    G += ['    Zenodo read again by one draft (data/b859_drafts_reread17.txt): ' + foot0('b859_drafts_reread17.txt')]
+    G += ['    the third send (data/%s): DELETED %s of %s' % (DELBANK, dl[0], dl[1])] + ['    ' + x for x in DL]
     G += ['  THE SEARCH OF THE THIRTY-EIGHT DESCRIPTIONS ((17)(c)): the control first, planted %s, found %s, a clean one %s ; a description with a tool`s word %s ; ' % (ctl_e[0], ctl_e[1], ctl_e[2], dr[5])
           + ' ; '.join('%s %s' % (x['n'], x['srch']) for x in drafts),
           '  THE READ BACK ((17)(c), data/b859_drafts.txt): ' + foot0('b859_drafts.txt'),
