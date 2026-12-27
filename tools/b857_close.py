@@ -1,12 +1,13 @@
 # -*- coding: utf-8 -*-
 """tools/b857_close.py -- b857, (R467)(2): THE RECORD CLOSE, AND THE COUNT OF (10).
-b857's own: carried from tools/b856_close.py by the standing carry (data/b857_carry_close.txt) and set at component 6 ((R467)(2)(hb)):
-b856's closing() read the banks of a papers act (keys, editions, re-pin, gates, entries, registry, ERRATA, the banks of (16)) and this act
-has none of them ((4) to (7), (16)); its helpers are kept (the waits from the session file, each counted once and set apart; the read-backs
-of each commit against its remote's main; the act root; the screens of the page) and the scans() route is b835's unchanged. closing() is set
-to this act: the count of (10) one disposition each, from the banks of step zero, of (17) (data/b857_deposit_folders.txt), of (18)
-(data/b857_trial.txt, data/b857_kernels.txt, data/b857_papers.txt, data/b857_monograph_relations.txt, data/b857_drafts.txt) and of (9)
-(data/b857_ledgerlines.json); the expectations N1 to N7, each read on its own; the author's steps of (18)(h); the root of (14).
+b857's own: carried from tools/b856_close.py by the standing carry (data/b857_carry_close.txt) and set at component 5 ((R467)(2)(he)):
+b856's closing() read the banks of its folders, its trial, its drafts made and its monograph's relations, and this act makes no draft;
+its helpers are kept (the waits from the session file, each counted once and set apart; the read-backs of each commit against its remote's
+main; the act root; the screens of the page) and the scans() route is b835's unchanged. closing() is set to this act: the count of (10)
+one disposition each, from the banks of step zero, of (17)(a) (data/b857_names.txt, data/b857_drafts_files_*.txt), of (17)(b)
+(data/b857_pages.txt, data/b857_drafts_mitid.txt, data/b857_drafts_licences.txt), of (17)(c) (data/b857_drafts_relations.txt), of (17)(d)
+(data/b857_drafts.txt) and of (9) (data/b857_ledgerlines.json); the expectations N1 to N7, each read on its own; the author's steps of
+(17)(f); the root of (14).
   python -X utf8 -u tools/b857_close.py scans dry|bank
   python -X utf8 -u tools/b857_close.py closing dry|write
 """
@@ -31,14 +32,14 @@ import b790_close as C      # noqa: E402
 
 ACT = 'b857'
 NL = '\n'
-OPENING = '2026-12-26T21:42:59Z'        # ### b857: the opening row, step 1 (relay abdc5657)
+OPENING = '2026-12-27T00:59:26Z'        # ### b857: the opening row, step 1 (relay 4c36870e)
 SCANS = 'b857_close_scans'
 CLOSING = 'b857_closing.txt'
 HOOK_BANK = 'data/b857_hook_refusals.txt'
 GATED_AT = 'f35f3f15'   # ### b857: the gated repository's main at the act's start, which takes nothing at this act ((6), (15))
 ROOT_HEADER = 'Next act'
 TOKEN_HEADER = 'Token'
-PRESS_HEADER = 'New version'
+PARTS = ('39', '20_24', '25_29', '30_34', '35_38')
 C.K, C.KT, C.ACT, C.OPENING, C.SCANS, C.CLOSING, C.HOOK_BANK = K, KT, ACT, OPENING, SCANS, CLOSING, HOOK_BANK
 C.GATED = K.GATED_DIR
 C.PP = K.PP
@@ -49,30 +50,27 @@ C.push_captures = lambda: re.findall(CAP_RX, C.rd(RELAY_CAP)) if os.path.isfile(
 C.QKEYS = {ROOT_HEADER: []}
 
 NOT_TAKEN = (
-    'The publishing of any record, which is the author`s own press at each ; any paper, any key and any gate ; any kernel or tag of this programme`s own ; any build of a module or call of a toolchain ; the banks of the records, which stand as b856 made them ((12), (16)).',
-    'WHAT (R466)(12) NAMES AS LEFT WITH ITS REASON AND FOR THE WORK AFTER THIS DEPOSIT stands as written there (data/b856_ferry.txt), carried by this line ((12)).',
-    'ADDED BY THE AUTHOR`S WORD OF 26 DECEMBER ([W37]), for phase 1.6: a name for the method the papers use at a control ("Locating by control", brought in by a paper that can explain it) ; a Glossary entry for the specification in the papers that have none, and the words for a part of it brought in once, in The Instructions, with no sentence that makes the control the one compiled case of it ; a licence file in each kernel that has none, at that kernel`s next tag ((12)).',
+    'The publishing of any record, which is the author`s own press at each ; any paper, any key and any gate ; any kernel or tag of this programme`s own ; any build of a module or call of a toolchain ; the banks of the records, which stand as b855 made them ((12), (16)).',
+    'WHAT (R466)(12) AND (R465)(12) NAME AS LEFT stands as written there (data/b856_ferry.txt, data/b855_ferry.txt), carried by this line ((12)).',
 )
 LEFT = (
+    'FOR EACH KERNEL`S NEXT TAG: a licence file in each of the fourteen kernels that hold none, of the licence (17)(b) set on its record, the MIT licence ((12)).',
+    'FOR A PAPERS ACT AFTER THE DEPOSIT, on the author`s word: whether A Place to Stand`s file inside the gate keeps its two marks, and whether the nineteen take a line for the author`s name inside the gate as the monograph has one ((12)).',
     'AFTER THE AUTHOR PUBLISHES: a read back of each published record against its folder and against the table of deposited beside pushed, an act of its own on the author`s word ((12)).',
-    'TO THE AUTHOR`S WORD AT EACH DRAFT, BEFORE ITS PRESS: the licence of the 14 kernels that hold no licence file, which stands at Zenodo`s default (cc-by-4.0) on each open draft ; the 18 relations to SIDE-kernel at the tag the papers cite (v1.12), left out because its record deposits v1.13 ; the placeholders for the author and the identifier that A Place to Stand`s own file holds at its byline, which the copy of record carries and the monograph`s draft holds as deposited (data/b857_events.txt (13)) ((14)).',
-    'FOR THE NEXT ACT THAT EDITS TOOLS: what the closings of b841 to b856 leave to each, as they say there ; the carried close and ledger-lines tools, each set at this act by a composer of its own because the carried composer read a papers act`s banks ((2)(hb)).',
 )
 DEFAULTS = (
     ('the root`s answer not ready at the closing', 'the recommended option', None),
-    ('the papers` captures', 'staged after a masked read', 'USED: the papers` push captures read masked (the host scan) before their stage'),
+    ('the papers` captures', 'staged after a masked read', 'USED: the papers` push capture read masked (the host scan) before its stage'),
     ('over the ceiling', 'the defaults of (3)(c)', None),
-    ('a stop of any kind', '(2)(ae), no question', 'NOT USED: no stop'),
+    ('a stop of any kind', '(2)(ae), no question', 'NOT USED: no stop ; the write of (17)(a) that stopped at a backup path was the tool`s own exit, mended and run again whole (defects (f))'),
     ('a doubt the composer cannot carry', 'the clause as written, the doubt an event', 'NOT USED'),
     ('a refusal of the close', '(R396)(2)(g)', 'NOT USED'),
     ('a NOT CLEAR naming [U3] alone', 'the record close`s words, an event, no question', 'NOT USED: no NOT CLEAR named [U3]'),
-    ('the token that has not come', '(18)(b): (18) NOT RUN, the folders standing', None),
-    ('the author`s press that has not come', '(18)(e): the monograph`s draft NOT MADE', None),
+    ('the token that is not in its place', '(17)(e): the mends NOT MADE, the steps to the author', 'NOT USED: the token FOUND IN ITS PLACE at step zero'),
     ('the host`s restart flag', 'an event, the act going on ([W6])', 'NOT USED: the flag read at each commit, none set'),
 )
-CHAIN_READS = ('the boundaries of the act (tools/standing/chain.py read), each with the call that followed it: :21289 (21:14:13Z) a listing, '
-               'defect (a) ; :22018 (21:52:46Z) the chain read ; :22922 (22:43:38Z) a read of the step rows chained before the chain read in one '
-               'command, defect (e) ; :23949 (00:17:48Z) the chain read ; THE RULE HELD AT 2 OF 4')   # ### b857: set at the close from data/b857_defects.txt; a later boundary is added there
+CHAIN_READS = ('the boundaries of the act (tools/standing/chain.py read), each with the call that followed it: :24878 (01:05:57Z) a listing, '
+               'defect (a) ; :25727 (01:40:42Z) the chain read, the restatement after it ; THE RULE HELD AT 1 OF 2')   # ### b857: set at the close from data/b857_defects.txt; a later boundary is added there
 
 
 def scans(mode):
@@ -175,129 +173,152 @@ def closing(mode):
         seen.add(key)
         W.append(w)
     price = jl0('b857_price.json', {})
-    CEIL_H = float(price.get('ceiling_taken_h', 5.0))
+    CEIL_H = float(price.get('ceiling_taken_h', 4.0))
     CLOSE_BY_H = float(price.get('begin_close_h', CEIL_H))
-    TRIAL_BY_H = float(price.get('last_gate_begin_h', 2.0))
+    A_BY_H = float(price.get('a_by_h', 1.0))
     ev = tagged(('b857_events.txt',), r'^    \((\d+)\) ')
     df = tagged(('b857_defects.txt',), r'^    \(([a-z]+)\) ')
     steps = C.jl('b857_steps.json')['rows']
     first = lambda ph: [r['at'] for r in steps if r.get('phase') == ph]
-    sz, c1, c6 = first('step zero'), first('component 1'), first('component 6')
+    sz, c1, c5 = first('step zero'), first('component 1'), first('component 5')
     stepzero_end = sz[-1] if sz else OPENING
-    begun = c6[0] if c6 else now
+    begun = c5[0] if c5 else now
     rw = ([w for w in W if w['header'] == ROOT_HEADER] or [None])[-1]
-    tw = ([w for w in W if w['header'] == TOKEN_HEADER] or [None])[-1]
-    pw = ([w for w in W if w['header'] == PRESS_HEADER] or [None])[-1]
     wait_s = lambda w: (w['wait'] or 0.0) if w else 0.0
-    apart = wait_s(rw) + wait_s(tw) + wait_s(pw)
+    apart = wait_s(rw)
     run_h = C.hours(OPENING, now) - apart / 3600.0
-    close_h = C.hours(OPENING, begun) - sum(wait_s(w) for w in (tw, pw) if w and w['ask'] and C.ts(w['ask']) <= C.ts(begun)) / 3600.0
+    close_h = C.hours(OPENING, begun)
     close_kept = close_h <= CLOSE_BY_H
-    trial = C.rd('b857_trial.txt') if os.path.isfile(os.path.join(D, 'b857_trial.txt')) else ''
-    trial_at = one(r'THE TRIAL: MADE AT (\d\d:\d\d:\d\dZ), BEGUN BY HOUR 2 \(HOUR ([\d.]+)\)', trial, 'the trial')
-    trial_h = C.hours(OPENING, '2026-12-26T' + trial_at[0])
-    fo1 = foot_with('b857_deposit_folders.txt', '(17): RECORDS')
-    fo2 = foot_with('b857_deposit_folders.txt', '(17)(d) THE CHECK')
-    m_fo = re.search(r'\(17\): RECORDS (\d+) ; FOLDERS OF b856 TAKEN (\d+), MADE AGAIN (\d+) ; FILES SAME (\d+) ; PRINTABLE COPIES PLACED (\d+) ; PAGE TEXTS CHANGED (\d+) OF (\d+) ; NAMES NOT FOUND (\d+)', fo1)
-    m_fc = re.search(r'HITS IN A PAPER`S FILE, A COPY OR A PAGE TEXT (\d+)', fo2)
-    dr = foot_with('b857_drafts.txt', '(18)(f): RECORDS')
-    m_dr = re.search(r'RECORDS (\d+) ; DRAFTS MADE (\d+), NOT MADE (\d+) ; READ BACK SAME (\d+), DIFFERS (\d+) ; THE LICENCE AT ZENODO`S DEFAULT (\d+)', dr)
-    kn = foot0('b857_kernels.txt')
-    pa = foot0('b857_papers.txt')
-    mr = foot0('b857_monograph_relations.txt')
-    m_mr = re.search(r"FOUND ONCE AFTER THE AUTHOR'S PRESS, (\d+) FILES SENT, EACH SAME, THE FIELDS SET ; THE RELATIONS: (\d+) SET ON (\d+) DRAFTS, (\d+) LEFT OUT", mr)
+    A_AT = '2026-12-27T01:53:48Z'   # ### the write of (17)(a) begun (data/b857_events.txt (14))
+    a_h = C.hours(OPENING, A_AT)
+    NB = C.rd('b857_names.txt')
+    nm = one(r'\(17\)\(a\): DEPOSIT COPIES SET (\d+) OF 20 \(THE MONOGRAPH`S FOUR LINES AND THE TWO LINES IN EACH OF THE NINETEEN\), NOT SET (\d+) ; PRINTABLE COPIES MADE (\d+), NOT MADE (\d+) ; THE COMPANIONS` COPIES REPLACED AND EQUAL (\d+) OF (\d+) ;', NB, 'the names')
+    NL_ = NB.split(NL)
+    recs = []
+    for i, l in enumerate(NL_):
+        m = re.match(r'^### record (\d\d), (\S+)$', l)
+        if m:
+            blk = NL_[i + 1:i + 7]
+            dep = [x for x in blk if x.startswith('  the deposit copy: ')]
+            pc = [x for x in blk if x.startswith('  THE PRINTABLE COPY ')]
+            rd_ = [x for x in blk if x.startswith('    THE READ: ')]
+            set_ = 'SET' if dep and 'NOT CHANGED' not in dep[0] and 'NOT SET' not in dep[0] else 'NOT SET'
+            at = re.search(r'ADDED after it, at :(\d+) and :(\d+)', dep[0]) if dep else None
+            lab = re.search(r'the laboratory`s line :(\d+)', dep[0]) if dep else None
+            made = 'MADE' if pc and ': MADE ' in pc[0] else 'NOT MADE WITH ITS CAUSE'
+            name = 'PRESENT' if rd_ and 'the name on its opening page PRESENT' in rd_[0] else 'ABSENT'
+            pages = re.search(r'; (\d+) pages \(the copy it replaces (\d+)\)', pc[0]) if pc else None
+            recs.append(dict(n=m.group(1), f=m.group(2), set=set_, lab=lab.group(1) if lab else None, at=at.groups() if at else None,
+                             made=made, name=name, read=rd_[0][len('    THE READ: '):] if rd_ else 'NOT READ', pages=pages.groups() if pages else None))
+    comp = [l for l in NL_ if 'EQUAL BY ITS BYTES TO THE FILE OF RECORD' in l]
+    fl = [one(r'\(17\)\(a\) THE DRAFTS` FILES: DRAFTS (\d+) ; READ SAME (\d+) ; NOT AS WANTED (\d+) ;', C.rd('b857_drafts_files_%s.txt' % k), 'the drafts` files %s' % k) for k in PARTS]
+    FL = [l for k in PARTS for l in lines_of('b857_drafts_files_%s.txt' % k) if re.match(r'^  \d\d: files replaced or sent', l)]
+    pg = one(r'\(17\)\(b\) IN THE PAGE TEXTS: SET (\d+), THE KERNELS WITH A LICENCE FILE READ AND NOT CHANGED (\d+) ; \(17\)\(c\): THE SENTENCE ADDED (\d+) ;', C.rd('b857_pages.txt'), 'the page texts')
+    mi = one(r'THE MIT LICENCE`S ID AS THE DRAFTS THAT CARRY IT READ: (\S+)\.\*\*', C.rd('b857_drafts_mitid.txt'), 'the MIT id')
+    lc = one(r'\(17\)\(b\): KERNEL DRAFTS WITH NO LICENCE FILE (\d+) ; THE LICENCE SET AND READ SAME (\d+) ; NOT AS WANTED (\d+) ;', C.rd('b857_drafts_licences.txt'), 'the licences')
+    LC = [l for l in lines_of('b857_drafts_licences.txt') if re.match(r'^  \d\d: the licence set ', l)]
+    rl = one(r'THE RELATIONS: DRAFTS (\d+) SET, NOT SET (\d+) ; RELATIONS (\d+), TO SIDE-kernel`S RECORD FROM THE ROWS AT v1\.12 (\d+) ; LEFT OUT (\d+) ; THE SENTENCE SET ;', C.rd('b857_drafts_relations.txt'), 'the relations')
+    sent = 'SET' if any(l.startswith('  11: SIDE-kernel`s description set from its page text with the sentence of (17)(c), status 200') for l in lines_of('b857_drafts_relations.txt')) else 'NOT SET'
+    DT = C.rd('b857_drafts.txt')
+    dr = one(r'\(17\)\(d\): RECORDS (\d+) ; DRAFTS READ (\d+), NOT READ (\d+) ; READ BACK SAME (\d+), DIFFERS (\d+) ; THE LICENCE AT ZENODO`S DEFAULT (\d+) ; EACH A DRAFT NOT PUBLISHED ; BESIDE b856`S BANK: LINES SAME (\d+), CHANGED (\d+), NEW (\d+) ;', DT, 'the read back')
     lo = jl0('b857_ledgerlines.json', {})
     mask_foot = foot_with('b857_hook_mask_control.txt', 'THE TWO CONTROLS')
-    DR = lines_of('b857_drafts.txt')
+    DR = DT.split(NL)
     addr = []
     for i, l in enumerate(DR):
         m = re.match(r'^### record (\d\d), (.*)$', l)
         if m:
             a = re.search(r'the draft`s address: (\S+) ;', DR[i + 1]) if i + 1 < len(DR) else None
-            lic = [x for x in DR[i:i + 20] if x.startswith('  field license: ')]
-            addr.append((m.group(1), m.group(2), a.group(1) if a else 'NOT MADE', 'ZENODO`S DEFAULT' in (lic[0] if lic else '')))
+            rb = [x for x in DR[i:i + 30] if x.startswith('  READ BACK: ')]
+            st = [x for x in DR[i:i + 30] if x.startswith('  the state: ')]
+            addr.append((m.group(1), m.group(2), a.group(1) if a else 'NOT READ', rb[0][13:17] if rb else 'NOT READ',
+                         'A DRAFT NOT PUBLISHED' in (st[0] if st else '')))
     pp_commits = [x for x in C.gout(K.PP, 'log', '--format=%h', '%s..HEAD' % K.PRE_PP).split() if x]
+    all3 = nm[0] == '20' and nm[3] == '0' and lc[1] == '14' and rl[3] == '18' and rl[4] == '0' and sent == 'SET'
+    all_same = dr[3] == '39' and dr[4] == '0'
     recommended = ('the author reads the drafts and publishes each by the author`s own press, in the order this page gives, and a ruling follows '
-                   'for the read back of what is published (recommended where each draft is made and reads SAME, (14))')
+                   'for the read back of what is published (recommended where each of the three mends is made and the thirty-nine read SAME, (14))') if all3 and all_same else (
+                   'a short act for what this act carries, a mend not made or a DIFFERS of the read back, under its own ruling (recommended where one stands, (14))')
     rans = rw['answer'] if rw else None
     if rw and rw['end'] and rans:
         root_d, root_line = 'NOT USED: the root answered at %s' % rw['end'][11:], '"%s"' % rans
     else:
         root_d, root_line = 'USED: the root not answered at this page', 'NOT READY at this page: the recommended option by (11), %s' % recommended
-    over_d = 'NOT USED: every draft made and read before the close, the close begun at %s, hour %.2f with the waits apart, %s hour %.2f' % (
+    over_d = 'NOT USED: each mend made and read before the close, the close begun at %s, hour %.2f, %s hour %.2f' % (
         begun[11:], close_h, 'before' if close_kept else 'AFTER', CLOSE_BY_H)
-    fill = {'the root`s answer not ready at the closing': root_d, 'over the ceiling': over_d,
-            'the token that has not come': 'NOT USED: the token in its place at the author`s answer (%s)' % ((tw['end'] or 'NONE')[11:] if tw else 'NOT ASKED'),
-            'the author`s press that has not come': 'NOT USED: the author pressed for the new version (%s)' % ((pw['end'] or 'NONE')[11:] if pw else 'NOT ASKED')}
+    fill = {'the root`s answer not ready at the closing': root_d, 'over the ceiling': over_d}
     defaults = [(a, b, c if c is not None else fill[a]) for a, b, c in DEFAULTS]
     clauses = (
-        ('(R396)(2)(a)', 'THE FOUR RUNS MOVED TO THE DEPOSIT ACT', 'USED at step 2 (relay 4381b403): amendment row 1 ; no mirror built at this act'),
+        ('(R396)(2)(a)', 'THE FOUR RUNS MOVED TO THE DEPOSIT ACT', 'USED at step 2 (relay 458da00a): amendment row 1 ; no mirror built at this act'),
         ('(R396)(2)(b)', 'THE LATER PUSHES', 'USED: push-b857-preroot in the relay and the papers, each moved forward, nothing deleted'),
         ('(R396)(2)(c)', 'THE ARMS FOLLOW THE WORDS', 'USED at step zero: the worklist`s arms set to (R467)`s words, the W list banked from them'),
-        ('(R396)(2)(d)', 'PROBE OUTPUT OUTSIDE THE TRACKED TREE', 'USED: the seat`s readers in the scratch folder ; the folders in a place of the seat`s outside every repository'),
-        ('(R396)(2)(e)', 'BANKS PUSHED, THE PUSH CHECK READ BEFORE EACH PUSH', 'USED: the push check read before each push, in each capture ; one papers push refused by it until the step rows were committed ; a record close takes no lock'),
+        ('(R396)(2)(d)', 'PROBE OUTPUT OUTSIDE THE TRACKED TREE', 'USED: the seat`s readers in the scratch folder ; the folders in b856`s lasting place outside every repository'),
+        ('(R396)(2)(e)', 'BANKS PUSHED, THE PUSH CHECK READ BEFORE EACH PUSH', 'USED: the push check read before each push, in each capture ; the first relay push refused by it three times until the step rows were committed alone (defects (e)) ; a record close takes no lock'),
         ('(R396)(2)(f)', 'A ROW AFTER THE SEAL IN THE COUNTER`S FORM', 'a record close takes no seal'),
         ('(R396)(2)(g)', 'THE DEFAULT AT A REFUSAL OF THE CLOSE', 'NOT USED'),
         ('(R396)(2)(h)', 'THE HOST`S RESTART FLAG', 'USED: read by the one-call tool at each commit, none set'),
         ('(R397)(2)(l)', 'THE PAPERS` COMMITS', 'USED: papers %s, pushed and read back' % (', '.join(reversed(pp_commits)) or 'NONE')),
         ('(R397)(2)(m)', 'THE CHAIN READ FIRST AFTER A SUMMARY', CHAIN_READS),
-        ('(R399)(2)(p)', 'THE AMENDMENT ROWS FIRST', 'USED at step 2 (relay 4381b403), straight after the opening row'),
+        ('(R399)(2)(p)', 'THE AMENDMENT ROWS FIRST', 'USED at step 2 (relay 458da00a), straight after the opening row'),
         ('(R399)(2)(r)', 'PROBE OUTPUT OUT OF THE TRACKED TREE', 'USED: as (R396)(2)(d)'),
         ('(R399)(2)(s)', 'THE CHAIN READ FIRST', 'as (R397)(2)(m)'),
         ('(R400)(2)(v)', 'A PAPER WITH NO PREDECESSOR INSIDE', 'NOT USED: no paper to the gate ((6))'),
-        ('(R401)(2)(w)', 'A REPAIR IS A FORWARD COMMIT', 'USED: each mend of a tool a forward commit before its next run ; no pushed commit rewritten'),
-        ('(R401)(2)(x)', 'A QUESTION THROUGH THE COMPOSER ALONE', 'USED: each question composed and banked before it was put (data/b857_put_<n>.json)'),
+        ('(R401)(2)(w)', 'A REPAIR IS A FORWARD COMMIT', 'USED: each mend of a tool a forward commit before its next run (c7de711d, 27e37db8) ; no pushed commit rewritten'),
+        ('(R401)(2)(x)', 'A QUESTION THROUGH THE COMPOSER ALONE', 'USED: the root`s question composed and banked before it was put (data/b857_put_<n>.json)'),
         ('(R401)(2)(y)', 'A TOOL`S SENTENCES SET AGAINST THEIR BANKS', 'KEPT at each tool run'),
         ('(R401)(2)(z)', 'AFTER A SUMMARY THE CHAIN READ IS THE NEXT CALL', 'as (R397)(2)(m)'),
         ('(R401)(2)(aa)', 'NO LINE QUOTED THAT HOLDS A ZERO`S FIGURE', 'KEPT: this page screened for the figures'),
         ('(R402)(2)(ac)', '[U3] AND THE EIGHT LETTERS', 'USED: carried unchanged'),
         ('(R403)(2)(ae)', 'THE CONTINUATION AFTER A STOP', 'NOT USED: no stop'),
-        ('(R403)(2)(af)', 'EACH PART BANKED AND PUSHED BEFORE THE NEXT', 'USED: as (R467)(2)(hc)'),
-        ('(R404)(2)(t)', 'THE DELETE, NAMED', 'NOT USED: no branch deleted ; no draft deleted ((18)(g) NOT USED)'),
-        ('(R405)(2)(ah)', 'STEP ZERO WHOLE', 'USED: whole at %s, after component 1`s write had begun (defects (d))' % stepzero_end[11:]),
-        ('(R467)(2)(hb)', 'THE TOOLS', 'USED: the deposit tool, the ledger-lines tool and the close carried by the standing carry under this act`s name, each committed before its run, the two last set at component 6 ; the drafts tool new, committed and run dry with no call at step zero ; NOT RUN, each not carried: the keys tool, the registry tool, the builder, the re-pin reader, the gate read, the entry tool, the tool for ERRATA, the records tool'),
-        ('(R467)(2)(hc)', 'THE PARTS BY (2)(af)', 'USED: (17), the trial, the kernels, the papers, the monograph`s draft with the relations, the read back, each with its bank committed, its step row and the relay pushed and read back before the next'),
-        ('(R467)(2)(hd)', 'THE REPEATS RESTATED ; THE ROOT BEFORE THE PAGE', 'USED: restated after each summary ; the root`s question put through the composer before this page ; each summary with the call that followed it printed (data/b857_defects.txt)'),
+        ('(R403)(2)(af)', 'EACH PART BANKED AND PUSHED BEFORE THE NEXT', 'USED: as (R467)(2)(hf)'),
+        ('(R404)(2)(t)', 'THE DELETE, NAMED', 'USED for (17)(a) alone: each file a draft took again removed from it before the new one was sent, 47 files in 20 drafts ; no draft deleted, no branch deleted'),
+        ('(R405)(2)(ah)', 'STEP ZERO WHOLE', 'USED: whole at %s and pushed at 01:53:28Z, before component 1`s first write (01:53:48Z)' % stepzero_end[11:]),
+        ('(R467)(2)(he)', 'THE TOOLS', 'USED: the tool of the folders, the drafts tool with its door and its search, the ledger-lines tool and the close, carried by the standing carry under this act`s name, each committed before its run, the two last set at component 5 ; NOT RUN, each not carried: the keys tool, the registry tool, the builder, the re-pin reader, the gate read, the entry tool, the tool for ERRATA, the records tool'),
+        ('(R467)(2)(hf)', 'THE PARTS BY (2)(af)', 'USED: the monograph`s files, the nineteen in four parts (20 to 24, 25 to 29, 30 to 34, 35 to 38), the licences, the relations, the read back, each with its bank committed, its step row and the relay pushed and read back before the next ; no summary met within a part'),
+        ('(R467)(2)(hg)', 'THE REPEATS RESTATED ; THE ROOT BEFORE THE PAGE', 'USED: restated after the summary at :25727 ; the root`s question put through the composer before this page ; each summary with the call that followed it printed (data/b857_defects.txt)'),
         ('(R467)(3)(f)', 'THE HOOK, ITS TWO CONTROLS', 'USED at step zero: %s (data/b857_hook_mask_control.txt)' % ('AS WANTED' if 'AS WANTED' in mask_foot and 'NOT AS WANTED' not in mask_foot else 'NOT AS WANTED')),
     )
     waits_line = ' ; '.join('%s asked %s, answered %s, %s' % (w['header'], (w['ask'] or 'NOT ASKED')[11:], (w['end'] or 'NONE')[11:],
                                                              '%.0f s (%.2f h)' % (w['wait'], w['wait'] / 3600.0) if w['wait'] else '-') for w in W) or 'NONE'
+    mono = [r for r in recs if r['n'] == '39']
+    nine = [r for r in recs if r['n'] != '39']
     G = ['%s -- THE CLOSING PAGE, A RECORD CLOSE ((R467)(2), (R390)(2)), THE ONE CLOSING PAGE OF THE ACT (%s ; tools/b857_close.py closing)' % (ACT, now), '',
-         '### The ruling (R467), one file: the ruling with its ferry and its texts, 59,974 bytes, sha256 876e182771a14677 (data/b857_ferry.txt ; its texts data/b857_texts.txt) ; '
-         'no part 2 ; two printable copies for (17)(a), A_Place_to_Stand_v7_39.pdf 563,923 bytes, sha256 024b32d3beb18dc4, and '
-         'THE_INSTRUCTIONS_IN_THE_SPECIFICATION_OF_XI_v5_20.pdf 153,020 bytes, sha256 86c8ee8547fa58e0, each found at its digest and banked in no repository.',
-         '### The opening row relay abdc5657 at %s ; the ceiling %.2f h by (3)(b), to %s, the waits of the root, of (18)(b) and of (18)(e) apart ; the trial by hour %.2f, %s ; the close priced to begin by hour %.2f, %s.' % (
-             OPENING, CEIL_H, at_h(CEIL_H)[11:], TRIAL_BY_H, at_h(TRIAL_BY_H)[11:], CLOSE_BY_H, at_h(CLOSE_BY_H)[11:]),
+         '### The ruling (R467), one file: the ruling with its ferry and its texts, 55,247 bytes, sha256 0101ab27a251a67f (data/b857_ferry.txt ; its texts data/b857_texts.txt) ; '
+         'no part 2 ; two pages for (17)(a), A_Place_to_Stand_v7_39_PAGE_FOR_THE_PRINTABLE_COPY.html 413,924 bytes, sha256 7bab0ec05f6af396, and '
+         'THE_INSTRUCTIONS_IN_THE_SPECIFICATION_OF_XI_v5_20_PAGE_FOR_THE_PRINTABLE_COPY.html 60,084 bytes, sha256 581e8a7512c28ac1, each found at its digest and banked in no repository.',
+         '### The opening row relay 4c36870e at %s ; the ceiling %.2f h by (3)(b), to %s, the root`s wait apart ; (17)(a) by hour %.2f, %s ; the close priced to begin by hour %.2f, %s.' % (
+             OPENING, CEIL_H, at_h(CEIL_H)[11:], A_BY_H, at_h(A_BY_H)[11:], CLOSE_BY_H, at_h(CLOSE_BY_H)[11:]),
          '### this page at %s, hour %.2f of the clock, %.2f with the waits set apart ; PAUSED 0.00.' % (now, C.hours(OPENING, now), run_h),
-         '### THE HOURS: step zero whole at %s (hour %.2f) ; component 1 committed at %s ; the trial made at %s (hour %.2f) ; the close begun at %s (hour %.2f, the waits apart), %s.' % (
-             stepzero_end[11:], C.hours(OPENING, stepzero_end), c1[0][11:] if c1 else 'NONE', trial_at[0], trial_h, begun[11:], close_h, 'KEPT' if close_kept else 'PASSED'),
+         '### THE HOURS: step zero whole at %s (hour %.2f) ; (17)(a) begun at %s (hour %.2f), %s ; component 1 committed from %s ; the close begun at %s (hour %.2f), %s.' % (
+             stepzero_end[11:], C.hours(OPENING, stepzero_end), A_AT[11:], a_h, 'KEPT' if a_h <= A_BY_H else 'PASSED', c1[0][11:] if c1 else 'NONE',
+             begun[11:], close_h, 'KEPT' if close_kept else 'PASSED'),
          '### THE WAITS, EACH COUNTED ONCE AND SET APART: %s' % waits_line, '',
          '## (1) b856 AT ITS WEIGHT AND THE CORRIGENDUM (data/b857_corrigendum.txt)', '  ' + foot0('b857_corrigendum.txt'), '',
          '## THE COUNT OF (10), ONE DISPOSITION EACH, NONE SILENT',
-         '  THE LEFTOVERS OF b856 BY (1): as data/b857_corrigendum.txt prints them, each TAKEN or NOT THERE',
-         '  THE TWO PRINTABLE COPIES ((17)(a)): each FOUND AT ITS DIGEST ; each READ CLEAN as text (a formula left as source 0, a table run as text 0, a passage lost 0 after the one line read by hand at its page, data/b857_events.txt (11)), the read at the page`s pictures NOT MADE WITH ITS CAUSE, no renderer on this host (events (12)) ; The Instructions placed in its own folder (25), A Place to Stand in the monograph`s (39), which holds no companion copy (data/b857_misses.txt (3))',
-         '  THE PAGE TEXTS READ FOR THEIR TAG ((17)(b)): CORRECTED 2, SIDE-kernel v1.12 to v1.13 (record 11) and SIDE-lv-conservation v0.19.0 to v0.18.0 (record 13) ; SAME at every other ; each name of a kernel`s paragraph FOUND at its tag, none not found',
-         '  THE FIELDS OF (17)(c), alike at every record: the kind, the language, the version, the keywords and the community from the monograph`s public record as b824`s bank read it ; the licence from the kernel`s licence file, or NO LICENCE FILE AT THE TAG with (Q1) of (R434) ; the date left for the day the author publishes ; the creator as the monograph`s public record gives it, no value of a person`s written ; the affiliation SIDE Door research laboratory',
-         '  THE BANK OF THE FOLDERS MADE AGAIN WITH ITS CHECK ((17)(d), data/b857_deposit_folders.txt): ' + fo1,
-         '    ' + fo2,
-         '  THE AUTHOR`S WORD: ORDERS (18) in its own words (data/b857_author_words_preseal.txt :2)',
-         '  THE READ OF ZENODO`S PUBLIC DOCUMENTATION ((18)(a)): each call the tool makes as the page gives it (data/b857_events.txt (8)) ; two differences printed: an open record sent no licence takes Zenodo`s default, and a new version made at the newer interface carries none of the earlier files',
-         '  THE SEARCH OF THE TOOL FOR A CALL THAT PUBLISHES ((18)(b)): CALLS 15, EACH THROUGH call() ; A CALL THAT NAMES AN ACTION 0 ; A STRING THAT NAMES ONE 0 (data/b857_trial.txt)',
+         '  THE LEFTOVERS OF b856 BY (1): its last push capture, its bank hashes and the appends to this act`s scan bank, each TAKEN at the opening row (relay 4c36870e)',
+         '  THE PAGES OF THE DELIVERY: each FOUND AT ITS DIGEST ; A Place to Stand`s holds each mark twice, The Instructions` each once (N1)',
          '  THE TOKEN: FOUND IN ITS PLACE, no character of it read by the seat or printed',
-         '  THE TRIAL ((18)(c), data/b857_trial.txt): ' + foot0('b857_trial.txt'),
-         '  THE DRAFTS OF THE KERNELS ((18)(d), data/b857_kernels.txt): ' + kn,
-         '  THE DRAFTS OF THE PAPERS ((18)(d), data/b857_papers.txt): ' + pa,
-         '  THE MONOGRAPH`S DRAFT AND THE RELATIONS ((18)(e), (f), data/b857_monograph_relations.txt): ' + mr,
-         '  THE READ BACK ((18)(f), data/b857_drafts.txt): ' + dr,
-         '  THE DRAFTS, A RECORD AT A TIME, IN THE ORDER OF OPENING: ' + ' ; '.join('%s %s' % (n, 'MADE' if a != 'NOT MADE' else 'NOT MADE') for n, _t, a, _z in addr),
-         '  THE FILES SENT: each deposited file of its folder ; PAGE.txt, the text the fields are set from, not sent at any record (data/b857_misses.txt (2))',
-         '  THIS ACT`S LEDGER LINES ((9)): %s' % (' ; '.join('[%s] ENTERED, OPEN_TRAILS.md :%d' % (r['key'], r['ot_line']) for r in lo.get('rows', [])) or 'NOT ENTERED: ' + foot0('b857_ledgerlines.txt')),
-         '  NO LINE OF ERRATA, NO REGISTRY ROW, NO LINE OF FINDINGS ((9)): none written at this act',
-         '  THE CORRIGENDUM LINES (lw) TO (ma): ENTERED in data/b857_corrigendum.txt, as (1) above',
-         '  THE ENTRIES OF [W]: banked at data/b857_author_words.txt before any clause resting on one ; none struck',
-         '  THE LIST OF (3)(d): data/b857_writes_after_lock.txt, banked at step zero',
-         '  THE TOOLS NAMED NOT RUN ((2)(hb)): the keys tool, the registry tool, the builder, the re-pin reader, the gate read, the entry tool, the tool for ERRATA, the records tool -- NOT RUN',
-         '', '## THE CLAUSES OF (2), EACH WITH ITS USE OR NOT USED']
+         '  THE SEARCH OF THE DRAFTS TOOL FOR A CALL THAT NAMES AN ACTION ((2)(he)): CALLS 15, A CALL THAT NAMES AN ACTION 0, A STRING THAT NAMES ONE 0, the planted call found ; the door refusing every action, its three controls as wanted',
+         '  THE MONOGRAPH`S DEPOSIT COPY, THE FOUR LINES ((17)(a)): %s' % ('; '.join(':%s SET' % x for x in ('9', '10', '2373', '2374')) if mono and mono[0]['set'] == 'SET' else 'NOT SET'),
+         '  THE NINETEEN, THE TWO LINES EACH ((17)(a)), by the line they follow: ' + ' ; '.join('%s ADDED after :%s' % (r['n'], int(r['lab']) + 1) if r['set'] == 'SET' else '%s NOT ADDED' % r['n'] for r in nine),
+         '  THE TWENTY PRINTABLE COPIES ((17)(a)), each by Microsoft Edge in its headless print mode, no page header and no page footer, and its read:']
+    G += ['    %s %s: %s, %s pages (the copy it replaces %s) ; %s' % (r['n'], r['f'][:-3] + '.pdf', r['made'], *(r['pages'] or ('-', '-')), r['read']) for r in recs]
+    G += ['  THE COMPANIONS` COPIES IN THE MONOGRAPH`S FOLDER: %d of %s EQUAL BY THEIR BYTES to the file of their paper`s own folder' % (len(comp), nm[5]),
+          '  THE TWENTY DRAFTS OF PAPERS, THEIR FILES REPLACED ((17)(a), data/b857_drafts_files_*.txt): %d of %d read SAME ; ' % (sum(int(x[1]) for x in fl), sum(int(x[0]) for x in fl))
+          + ' ; '.join(l.strip() for l in FL),
+          '  THE FOURTEEN DRAFTS OF KERNELS, THE LICENCE ((17)(b), data/b857_drafts_licences.txt): the MIT id read as %s from the drafts that carry it ; ' % mi
+          + ' ; '.join(l.strip() for l in LC) + ' ; the five with a licence file read and not changed (%s) ; the page texts set alike (%s)' % (pg[1], pg[0]),
+          '  THE DESCRIPTION OF SIDE-kernel`S DRAFT, ITS SENTENCE ((17)(c)): ADDED (the page text %s, the draft %s)' % ('SET' if pg[2] == '1' else 'NOT SET', sent),
+          '  THE EIGHTEEN RELATIONS ((17)(c), data/b857_drafts_relations.txt): %s SET of 18, %s left out ; %s relations on %s drafts in all' % (rl[3], rl[4], rl[2], rl[0]),
+          '  THE READ BACK OF THE THIRTY-NINE ((17)(d), data/b857_drafts.txt): ' + foot0('b857_drafts.txt'),
+          '    each, files and fields, and its state: ' + ' ; '.join('%s %s%s' % (n, s, '' if p else ' NOT A DRAFT') for n, _t, _a, s, p in addr),
+          '  THIS ACT`S LEDGER LINE ((9)): %s' % (' ; '.join('[%s] ENTERED, OPEN_TRAILS.md :%d' % (r['key'], r['ot_line']) for r in lo.get('rows', [])) or 'NOT ENTERED: ' + foot0('b857_ledgerlines.txt')),
+          '  NO LINE OF ERRATA, NO REGISTRY ROW, NO LINE OF FINDINGS ((9)): none written at this act',
+          '  THE CORRIGENDUM LINES (mb) TO (mf): ENTERED in data/b857_corrigendum.txt, as (1) above',
+          '  THE ENTRIES OF [W]: banked at data/b857_author_words.txt before any clause resting on one ; none struck',
+          '  THE LIST OF (3)(d): data/b857_writes_after_lock.txt, banked at step zero',
+          '  THE TOOLS NAMED NOT RUN ((2)(he)): the keys tool, the registry tool, the builder, the re-pin reader, the gate read, the entry tool, the tool for ERRATA, the records tool -- NOT RUN',
+          '', '## THE CLAUSES OF (2), EACH WITH ITS USE OR NOT USED']
     G += ['  %-14s %-52s %s' % c for c in clauses]
     G += ['', '## THE DEFAULTS OF (11), EACH AS USED'] + ['  %-44s -> %-44s %s' % d for d in defaults]
     G += ['', '## WHAT (12) NAMES AS NOT TAKEN UP, EACH BY ONE LINE'] + ['  ' + x for x in NOT_TAKEN]
@@ -310,30 +331,27 @@ def closing(mode):
           '  events %d (data/b857_events.txt) ; defects %d (data/b857_defects.txt), lettered %s' % (len(ev), len(df), ', '.join(df) or 'NONE'),
           '  the misses: data/b857_misses.txt', '',
           '## THE NAVIGATOR`S EXPECTATIONS, EACH READ ON ITS OWN',
-          '  (N1) %s -- each of the two copies found at its digest and placed (%s placed) ; read clean as text, the read at its pictures NOT MADE (events (12))' % ('HOLDS AT THE TEXT READ' if m_fo and m_fo.group(5) == '2' else 'DOES NOT HOLD', m_fo.group(5) if m_fo else 'NOT READ'),
-          '  (N2) HOLDS -- two page texts set (records 11 and 13), each other SAME ; no declaration of a kernel`s paragraph not found, at SIDE-lv-conservation v0.18.0 included (names not found %s)' % (m_fo.group(8) if m_fo else 'NOT READ'),
-          '  (N3) HOLDS -- Zenodo`s page gives each call as (18)(a) has it, the search prints no call that publishes ; two differences printed beside, neither a call: the licence default of an open record and a new version`s files',
-          '  (N4) HOLDS -- the trial read SAME after its one mend, the read made again on the same draft (data/b857_trial.txt), not a second draft',
-          '  (N5) %s -- %s drafts made of %s, read back SAME %s, DIFFERS %s at (18)(f) ; five kernels read DIFFERS at their first read, the licence id Zenodo keeps, the read mended once (data/b857_kernels.txt) ; no DIFFERS in a description' % (
-              'HOLDS' if m_dr and m_dr.group(3) == '0' and m_dr.group(5) == '0' else 'DOES NOT HOLD', *(m_dr.group(2, 1, 4, 5) if m_dr else ('-',) * 4)),
+          '  (N1) HOLDS -- each page found at its digest ; A Place to Stand`s holds each mark twice and The Instructions` each once',
+          '  (N2) %s -- Microsoft Edge on the host prints each page ; printable copies made %s of 20, not made %s ; a mark standing in none ; the name PRESENT on the opening page of %d of 20 ; the pages counted 107 against 118 and 14 against 16 for the two from the delivery, as (N2) foresees' % (
+              'HOLDS' if nm[2] == '20' and sum(1 for r in recs if r['name'] == 'PRESENT') == 20 else 'DOES NOT HOLD', nm[2], nm[3], sum(1 for r in recs if r['name'] == 'PRESENT')),
+          '  (N3) %s -- each of the nineteen holds its laboratory`s line once with an empty line after it (%d of 19 set) ; the twenty drafts of papers take their files and read SAME (%d of 20)' % (
+              'HOLDS' if sum(1 for r in nine if r['set'] == 'SET') == 19 and sum(int(x[1]) for x in fl) == 20 else 'DOES NOT HOLD', sum(1 for r in nine if r['set'] == 'SET'), sum(int(x[1]) for x in fl)),
+          '  (N4) %s -- the licence taken by %s of 14 drafts' % ('HOLDS' if lc[1] == '14' else 'DOES NOT HOLD', lc[1]),
+          '  (N5) %s -- %s of 18 relations set, %s left out' % ('HOLDS' if rl[3] == '18' and rl[4] == '0' else 'DOES NOT HOLD', rl[3], rl[4]),
           '  (N6) DOES NOT HOLD -- after each summary the chain read and the restatement the next two calls: %s' % CHAIN_READS,
-          '  (N7) %s -- the monograph`s draft found once after the author`s press, %s files sent, each SAME' % ('HOLDS' if m_mr else 'NOT READ', m_mr.group(1) if m_mr else '-'), '',
+          '  (N7) %s -- the read back %s SAME of %s, DIFFERS %s, each a draft not published' % ('HOLDS' if all_same and all(p for *_x, p in addr) else 'DOES NOT HOLD', dr[3], dr[0], dr[4]), '',
           '## WHAT (12) LEAVES TO THE ACTS AFTER, EACH CARRIED BY ONE LINE'] + ['  ' + x for x in LEFT]
-    G += ['', '## WHAT THE AUTHOR THEN DOES ((18)(h)), IN PLAIN STEPS ; THE SEAT PUBLISHES NONE']
-    if rans and rans.startswith('A short act first'):
-        # ### b857 component 6: set after the root's answer, before the page's write: the presses wait for the short act the author chose
-        G += ['  BY THE ROOT`S ANSWER ("A short act first"): no draft is published before the short act under its own ruling takes up the 14 kernels` licence, '
-              'the 18 relations to SIDE-kernel and the placeholders at A Place to Stand`s byline ; the drafts stand as they are, and these steps are for after it.']
-    G += [
-          '  1. Read the drafts in this order, the kernels, then the papers, then the monograph. Each address below opens its draft at Zenodo, signed in.',
-          '  2. At each kernel marked LICENCE AT ZENODO`S DEFAULT, set the licence you want on the draft`s page before you publish it, or keep cc-by-4.0.',
-          '  3. Press Publish on each draft`s own page, one at a time, in the order below.',
-          '  4. Now, at this act`s close, delete the token at Zenodo (your account, Applications, Personal access tokens), and the file you saved it in ; an act that touches the drafts again asks for a new one.']
-    G += ['  %s %-60s %s%s' % (n, t[:60], a, ' ; LICENCE AT ZENODO`S DEFAULT' if z else '') for n, t, a, z in addr]
+    G += ['', '## WHAT THE AUTHOR THEN DOES ((17)(f)), IN PLAIN STEPS, EACH WITH WHAT IT DOES ; THE SEAT PUBLISHES NONE',
+          '  1. Sign in at Zenodo. The addresses below open each draft`s own page; a draft is seen by you alone until you publish it.',
+          '  2. Go in this order: the nineteen kernels (records 01 to 19), then the nineteen papers (20 to 38), then the monograph (39). The kernels go first because each paper`s record points to the kernels it cites, and the monograph last because it points to all of them; publishing in this order means every link a record makes points to a record that is already public.',
+          '  3. On each draft, before you press anything, look at: the title and the version; the creator (your name and identifier) and the affiliation SIDE Door research laboratory; the licence (MIT on each kernel but SIDE-explicit-formula, which carries Apache 2.0 ; the papers as their page gives) ; the files listed, against the names below ; for a paper, open its PDF and see your name and identifier under the laboratory`s line on its first page ; for SIDE-kernel, the last sentence of its description, on v1.13 beside v1.12.',
+          '  4. The Publish button is in the panel at the right of each draft`s page, below Save draft and Preview. Pressing it makes the record public, fixes its files and registers its DOI. IT CANNOT BE UNDONE: a published record`s files are fixed for good, and a later change is a new version beside it, never an edit of it.',
+          '  5. If anything on a draft looks wrong, do not publish it: leave it as a draft and say so to the navigator; a draft can still be mended.',
+          '  6. After the last record is published, delete the token at Zenodo (your account, Applications, Personal access tokens) and the file it is kept in on this machine; an act that touches the records again asks for a new one.']
+    G += ['  %s %-70s %s' % (n, t[:70], a) for n, t, a, _s, _p in addr]
     G += ['', '## THE ROOT ((14))', '  recommended: %s' % recommended, '  the root`s answer: %s' % root_line, '  the act root: ' + act_root(), '',
-          '### ### **b857 CLOSED AS A RECORD CLOSE: FOLDERS %s OF %s, COPIES PLACED %s, PAGE TEXTS SET %s ; (18) RAN ; DRAFTS MADE %s OF %s, READ BACK SAME %s, DIFFERS %s, THE LICENCE AT ZENODO`S DEFAULT %s ; RELATIONS %s, LEFT OUT %s ; NOTHING PUBLISHED ; LEDGER LINES %d ; THE PAGE AT HOUR %.2f OF %.2f WITH THE WAITS APART.**' % (
-              *(m_fo.group(2, 1, 5, 6) if m_fo else ('-',) * 4), *(m_dr.group(2, 1, 4, 5, 6) if m_dr else ('-',) * 5),
-              *(m_mr.group(2, 4) if m_mr else ('-',) * 2), len(lo.get('rows', [])), run_h, CEIL_H)]
+          '### ### **b857 CLOSED AS A RECORD CLOSE: (17)(a) DEPOSIT COPIES SET %s OF 20, PRINTABLE COPIES MADE %s, DRAFTS OF PAPERS SAME %d OF 20 ; (17)(b) LICENCES SET %s OF 14 ; (17)(c) RELATIONS SET %s OF 18, THE SENTENCE %s ; (17)(d) READ BACK SAME %s OF %s, DIFFERS %s ; NOTHING PUBLISHED ; LEDGER LINES %d ; THE PAGE AT HOUR %.2f OF %.2f WITH THE WAITS APART.**' % (
+              nm[0], nm[2], sum(int(x[1]) for x in fl), lc[1], rl[3], sent, dr[3], dr[0], dr[4], len(lo.get('rows', [])), run_h, CEIL_H)]
     text = NL.join(G) + NL
     k, h, p = C.id_kinds(text)
     if k or h or p or C.path_forms(text) or C.ZERO_RX.search(text):
