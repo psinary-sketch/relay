@@ -684,7 +684,8 @@ def bank856():
         if cur is not None and l.startswith('  '):
             # ### mended at (17)(e) after its first run: b858's bank carries its own tag against b856's at each line's end, which this
             # ### comparison takes off before the line is set beside this act's; the first run read every line CHANGED
-            l = re.sub(r' \[b856: (?:SAME|CHANGED|NEW)\]$', '', l)
+            # ### b859 mended at (17)(c) after its first run: the tag named b856 where b858's bank carries b857's; any act's tag taken off
+            l = re.sub(r' \[b8\d\d: (?:SAME|CHANGED|NEW)\]$', '', l)
             cur[key856(l)] = l
     return B
 
