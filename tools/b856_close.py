@@ -72,7 +72,7 @@ DEFAULTS = (
 )
 CHAIN_READS = ('the boundaries of the act (tools/standing/chain.py read), each with the call that followed it: :21289 (21:14:13Z) a listing, '
                'defect (a) ; :22018 (21:52:46Z) the chain read ; :22922 (22:43:38Z) a read of the step rows chained before the chain read in one '
-               'command, defect (e) ; THE RULE HELD AT 1 OF 3')   # ### b856: set at the close from data/b856_defects.txt; a later boundary is added there
+               'command, defect (e) ; :23949 (00:17:48Z) the chain read ; THE RULE HELD AT 2 OF 4')   # ### b856: set at the close from data/b856_defects.txt; a later boundary is added there
 
 
 def scans(mode):
@@ -319,11 +319,16 @@ def closing(mode):
           '  (N6) DOES NOT HOLD -- after each summary the chain read and the restatement the next two calls: %s' % CHAIN_READS,
           '  (N7) %s -- the monograph`s draft found once after the author`s press, %s files sent, each SAME' % ('HOLDS' if m_mr else 'NOT READ', m_mr.group(1) if m_mr else '-'), '',
           '## WHAT (12) LEAVES TO THE ACTS AFTER, EACH CARRIED BY ONE LINE'] + ['  ' + x for x in LEFT]
-    G += ['', '## WHAT THE AUTHOR THEN DOES ((18)(h)), IN PLAIN STEPS ; THE SEAT PUBLISHES NONE',
+    G += ['', '## WHAT THE AUTHOR THEN DOES ((18)(h)), IN PLAIN STEPS ; THE SEAT PUBLISHES NONE']
+    if rans and rans.startswith('A short act first'):
+        # ### b856 component 6: set after the root's answer, before the page's write: the presses wait for the short act the author chose
+        G += ['  BY THE ROOT`S ANSWER ("A short act first"): no draft is published before the short act under its own ruling takes up the 14 kernels` licence, '
+              'the 18 relations to SIDE-kernel and the placeholders at A Place to Stand`s byline ; the drafts stand as they are, and these steps are for after it.']
+    G += [
           '  1. Read the drafts in this order, the kernels, then the papers, then the monograph. Each address below opens its draft at Zenodo, signed in.',
           '  2. At each kernel marked LICENCE AT ZENODO`S DEFAULT, set the licence you want on the draft`s page before you publish it, or keep cc-by-4.0.',
           '  3. Press Publish on each draft`s own page, one at a time, in the order below.',
-          '  4. When the last is published, delete the token at Zenodo (your account, Applications, Personal access tokens), and the file you saved it in.']
+          '  4. Now, at this act`s close, delete the token at Zenodo (your account, Applications, Personal access tokens), and the file you saved it in ; an act that touches the drafts again asks for a new one.']
     G += ['  %s %-60s %s%s' % (n, t[:60], a, ' ; LICENCE AT ZENODO`S DEFAULT' if z else '') for n, t, a, z in addr]
     G += ['', '## THE ROOT ((14))', '  recommended: %s' % recommended, '  the root`s answer: %s' % root_line, '  the act root: ' + act_root(), '',
           '### ### **b856 CLOSED AS A RECORD CLOSE: FOLDERS %s OF %s, COPIES PLACED %s, PAGE TEXTS SET %s ; (18) RAN ; DRAFTS MADE %s OF %s, READ BACK SAME %s, DIFFERS %s, THE LICENCE AT ZENODO`S DEFAULT %s ; RELATIONS %s, LEFT OUT %s ; NOTHING PUBLISHED ; LEDGER LINES %d ; THE PAGE AT HOUR %.2f OF %.2f WITH THE WAITS APART.**' % (
