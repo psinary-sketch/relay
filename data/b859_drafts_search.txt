@@ -1,0 +1,35 @@
+b859 -- THE RUN OF `tools/b859_drafts.py search`, AS IT PRINTED (2026-12-27T14:51:43Z, exit 0); banked by scratch run859.py, no value, no folder and no path
+
+b859 -- (R469)(17): THE DRAFTS, THE PART `search` (tools/b859_drafts.py, 2026-12-27T14:51:44Z)
+  :173 call(GET, /deposit/depositions/) with the names API, dep
+  :210 call(GET, /records/) with the names API, MONO_RECID
+  :215 call(GET, -) with the names latest
+  :330 call(PUT, /) with the names bucket, f, urllib
+  :343 call(GET, /deposit/depositions/ + id) with the names API, x
+  :358 call(DELETE, /deposit/depositions/%s/files/%s + id + id) with the names API, x, z
+  :362 call(PUT, /) with the names bucket, f, urllib
+  :366 call(DELETE, /deposit/depositions/%s/files/%s + id + id) with the names API, x, z
+  :376 call(GET, /deposit/depositions/ + id) with the names API, x
+  :382 call(PUT, /deposit/depositions/ + id) with the names API, x
+  :391 call(GET, /deposit/depositions/ + id) with the names API, x
+  :594 call(GET, /deposit/depositions/ + id + drafts) with the names API, S, d
+  :655 call(GET, /deposit/depositions/ + id + drafts) with the names API, S, a
+  :659 call(PUT, /deposit/depositions/ + id + drafts) with the names API, S, a
+  :745 call(GET, /deposit/depositions/ + id) with the names API, x
+  :873 call(GET, /records/) with the names API, rec
+  :881 call(GET, -) with the names latest
+  :889 call(GET, /deposit/depositions?size=100) with the names API
+  :909 call(GET, /deposit/depositions?status=draft&size=100&all_versions=true) with the names API
+  :941 call(GET, /deposit/depositions/ + id) with the names API, x
+  :947 call(DELETE, /deposit/depositions/%s/files/%s + id + id) with the names API, f, x
+  :949 call(GET, /deposit/depositions/ + id) with the names API, x
+  :955 call(PUT, /deposit/depositions/ + id) with the names API, x
+  :975 call(GET, /deposit/depositions/ + id + drafts) with the names API, S, d
+  :1044 call(DELETE, /deposit/depositions/) with the names API, ONE, nn
+  :1045 call(GET, /deposit/depositions/) with the names API, ONE, nn
+  :1071 call(GET, /records/) with the names API, rec
+  THE NAMES A PATH IS BUILT FROM: API, MONO_RECID, ONE, S, a, bucket, d, dep, f, latest, nn, rec, urllib, x, z ; PLANTED among them: False
+  A CALL WHOSE PATH NAMES AN ACTION (publish, edit, discard, a new version): 0
+  A STRING OF THE CODE, OUTSIDE THE DOCSTRINGS AND THIS SEARCH, THAT NAMES AN ACTION`S PATH: 0
+  THE DRY CONTROL`S 4 PLANTED PATHS, each word joined to actions/ at the run, are given to is_action() alone
+### ### **THE SEARCH OF THE TOOL`S CALLS, BY ITS SYNTAX TREE: CALLS 27, EACH THROUGH call() ; A CALL THAT NAMES AN ACTION 0 ; A STRING THAT NAMES ONE 0 ; THE PLANTED PATHS IN A CALL False.**
