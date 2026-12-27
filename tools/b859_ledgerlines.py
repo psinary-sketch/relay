@@ -1,14 +1,14 @@
 """tools/b859_ledgerlines.py -- b859, (R469)(9): THIS ACT'S LEDGER LINE [L1] TO OPEN_TRAILS.md.
 
-b859's own: carried from tools/b858_ledgerlines.py by the standing carry (data/b859_carry_ledgerlines.txt) and set at component 5
-((R469)(2)(he)) to this act: b858's composer read its folders, its drafts and its monograph's relations, and wrote two lines; (R469)(9)
+b859's own: carried from tools/b858_ledgerlines.py by the standing carry (data/b859_carry_ledgerlines.txt) and set at component 4
+((R469)(2)(hk)) to this act: b858's composer read its folders, its drafts and its monograph's relations, and wrote one line; (R469)(9)
 gives one line, [L1] of block [L]. Its form is kept -- the line of block [L] with the seat's figures read from this act's banks by needles
 each found once, the file read at the papers' HEAD, the controls with a planted negative, one append, the read back and its bank -- and its
-composer set to this act's banks: the names of (17)(a) (data/b859_names.txt), the drafts' files of (17)(a) (data/b859_drafts_files_*.txt,
-five parts), the page texts and licences of (17)(b) (data/b859_pages.txt, data/b859_drafts_licences.txt), the relations of (17)(c)
-(data/b859_drafts_relations.txt) and the read back of (17)(d) (data/b859_drafts.txt), each by its foot.
+composer set to this act's banks: record 13 as published (data/b859_record13.txt), the new draft's find and fill (data/b859_drafts_find.txt,
+data/b859_drafts_fill14.txt), the relations (data/b859_drafts_rels.txt), the delete (data/b859_drafts_delete3.txt) and the read back of (17)(c)
+(data/b859_drafts.txt), each by its foot.
 
-  own  (R469)(9): [L1] of data/b859_texts.txt (:10) with its figures; banks data/b859_ledgerlines.txt and .json.
+  own  (R469)(9): [L1] of data/b859_texts.txt (:8) with its figures; banks data/b859_ledgerlines.txt and .json.
 
   python -X utf8 -I -u tools/b859_ledgerlines.py own dry|write
 
@@ -35,10 +35,10 @@ import hostmask as HM       # noqa: E402
 NL = '\n'
 OT = 'OPEN_TRAILS.md'
 D = os.path.join(RELAY, 'data')
-OT_END = 21058   # ### b859 component 6: OPEN_TRAILS ends with b858's [L1] at :21058, entered by b858's close (read at step zero, scratch sz858.py)
-OT_LAST = "[L1] THE SHORT ACT AFTER b856, BEFORE THE AUTHOR PUBLISHES: THREE MENDS OF THE DRAFTS AT ZENODO"   # ### b858's [L1], set back from the carry's shift
-TEXTS_SHA = '9f4c2bde'
-L1_HEAD = "[L1] THE SHORT ACT AFTER b858, BEFORE THE AUTHOR PUBLISHES: TWO MENDS OF THE DRAFTS AT ZENODO"
+OT_END = 21060   # ### b859 component 4: OPEN_TRAILS ends with b858's [L1] at :21060, entered by b858's close (read at step zero, scratch sz859.py)
+OT_LAST = "[L1] THE SHORT ACT AFTER b857, BEFORE THE AUTHOR PUBLISHES: TWO MENDS OF THE DRAFTS AT ZENODO"   # ### b858's [L1], as OPEN_TRAILS holds it
+TEXTS_SHA = '94ffcbdc'
+L1_HEAD = "[L1] THE SHORT ACT AFTER b858: RECORD 14, SIDE-lv-conservation AT v0.19.0, A DRAFT OF A NEW VERSION OF ITS RECORD"
 CLAUSE = 'Entered under `(R469)`(9).'
 
 
@@ -61,8 +61,8 @@ def own(case):
     TXB = rd('b859_texts.txt')
     TX = TXB.split(NL)
     case(sha(TXB.encode('utf-8')).startswith(TEXTS_SHA), 'b859`s texts at their banked bytes (%s)' % TEXTS_SHA)
-    case(TX[8].startswith('---- [L]') and TX[9].startswith(L1_HEAD) and TX[10].startswith('---- end [L]'),
-         'b859`s block [L] at :9 to :11, its one line [L1] at :10')
+    case(TX[6].startswith('---- [L]') and TX[7].startswith(L1_HEAD) and TX[8].startswith('---- end [L]'),
+         'b859`s block [L] at :7 to :9, its one line [L1] at :8')
 
     def one(bank, rx, what):
         t = rd(bank) or ''
@@ -70,28 +70,26 @@ def own(case):
         case(len(m) == 1, '%s: its needle in %s found once (%d)' % (what, bank, len(m)))
         return m[0] if len(m) == 1 else None
 
-    # ### b859 component 6: the composer set to this act's banks, each by its foot as this act's tools wrote it, each needle's yield printed
-    pt = one('b859_descs.txt', r'\(17\)\(a\) THE PAGE TEXTS: RECORDS (\d+) ; SET (\d+) ; NOT IN THE FILE (\d+) ; THE FILE`S TITLES MATCHED (\d+) OF (\d+) ;', 'the page texts of (17)(a)')
-    ds = one('b859_drafts_descs.txt', r'\(17\)\(a\) THE DESCRIPTIONS IN THE DRAFTS: SET (\d+) ; NOT AS WANTED (\d+) ;', 'the drafts of (17)(a)')
-    fn = one('b859_drafts_find.txt', r'THE NEW DRAFTS FOUND: (\d+) OF (\d+) ;', 'the new drafts found, (17)(b)')
-    fi = [one('b859_drafts_fill%s.txt' % k, r'\(17\)\(b\) \d\d THE NEW DRAFT FILLED: FILES LEFT FROM THE EARLIER VERSION (\d+) ; SENT (\d+) ; FIELDS CLEARED (\d+) ; READ BACK (SAME|DIFFERS)', 'the fill of %s, (17)(b)' % k) for k in ('05', '11', '13', '19')]
-    rl = one('b859_drafts_rels.txt', r'\(17\)\(c\) THE RELATIONS SET AGAIN: (\d+) ; NOT SET (\d+) ; A RELATION TO A REPLACED DRAFT STILL STANDING (\d+) ;', 'the relations of (17)(c)')
-    rk = one('b859_drafts_rels.txt', r'SIDE-kernel_v1\.13 (\d+),', 'the relations to SIDE-kernel, (17)(c)')
-    dl = one('b859_drafts_delete.txt', r'\(17\)\(c\) THE REPLACED DRAFTS: DELETED (\d+) OF (\d+) ;', 'the deletes of (17)(c)')
-    st = one('b859_second_tag.txt', r'\(17\)\(d\) THE SECOND TAG: THE ASK PUT ONCE ; THE ANSWER (\w+) ; RECORD 14 (CARRIED|MADE)', 'the second tag of (17)(d)')
-    dr = one('b859_drafts.txt', r'\(17\)\(e\): RECORDS (\d+) ; DRAFTS READ (\d+), NOT READ (\d+) ; READ BACK SAME (\d+), DIFFERS (\d+) ; A DESCRIPTION WITH A TOOL`S WORD (\d+) ;', 'the read back of (17)(e)')
-    if not all([pt, ds, fn, rl, rk, dl, st, dr] + fi):
+    # ### b859 component 4: the composer set to this act's banks, each by its foot as this act's tools wrote it, each needle's yield printed
+    r13 = one('b859_record13.txt', r'\(17\)\(a\) RECORD 13: (PUBLIC|NOT READ)\S* AND (SAME|DIFFERS) ; DIFFERS (\d+) ;', 'record 13 as published, (17)(a)')
+    fn = one('b859_drafts_find.txt', r'THE NEW DRAFTS FOUND: (\d+) OF (\d+) ;', 'the new draft found, (17)(b)')
+    fi = one('b859_drafts_fill14.txt', r'\(17\)\(b\) 14 THE NEW DRAFT FILLED: FILES LEFT FROM THE EARLIER VERSION (\d+) ; SENT (\d+) ; FIELDS CLEARED (\d+) ; READ BACK (SAME|DIFFERS)', 'the fill of 14, (17)(b)')
+    rl = one('b859_drafts_rels.txt', r'THE RELATIONS SET AGAIN: (\d+) ; NOT SET (\d+) ; A RELATION TO A REPLACED DRAFT STILL STANDING (\d+) ;', 'the relations, (17)(b)')
+    rr = re.findall(r'(?m)^  (\d\d) -- SIDE-lv-conservation_v0\.19\.0, ', rd('b859_drafts_rels.txt') or '')
+    case(len(rr) >= 1, 'the records whose relations were set again, in b859_drafts_rels.txt: %s' % ', '.join(rr))
+    dl = one('b859_drafts_delete3.txt', r'\(17\)\(b\) THE REPLACED DRAFT: DELETED (\d+) OF (\d+) ;', 'the delete, (17)(b)')
+    dr = one('b859_drafts.txt', r'\(17\)\(c\): RECORDS (\d+) ; DRAFTS READ (\d+), NOT READ (\d+) ; READ BACK SAME (\d+), DIFFERS (\d+) ; A DESCRIPTION WITH A TOOL`S WORD (\d+) ;.*?RECORD 13 READ AS PUBLISHED: SAME (\d+), DIFFERS (\d+) ;', 'the read back, (17)(c)')
+    if not all([r13, fn, fi, rl, rr, dl, dr]):
         return []
-    F = (" THE SEAT'S FIGURES FROM THE BANKS: the description set word for word in %s of %s page texts, the file's titles matched %s of %s "
-         "(relay `data/b859_descs.txt`), and in %s drafts, read SAME (relay `data/b859_drafts_descs.txt`); the four new drafts found %s of %s at the "
-         "author's press of New version, each cleared, filled from its folder and read %s (relay `data/b859_drafts_find.txt`, `data/b859_drafts_fill05.txt`, "
-         "`_fill11.txt`, `_fill13.txt`, `_fill19.txt`); %s relations set again, %s of them to SIDE-kernel's record, %s to a replaced draft left (relay "
-         "`data/b859_drafts_rels.txt`); the replaced drafts deleted %s of %s (relay `data/b859_drafts_delete.txt`); the second tag of SIDE-lv-conservation "
-         "%s on the author's answer, %s (relay `data/b859_second_tag.txt`); of %s drafts read back SAME %s and DIFFERS %s, a description with a "
-         "tool's word %s, each a draft not published (relay `data/b859_drafts.txt`). %s" % (
-             pt[1], pt[0], pt[3], pt[4], ds[0], fn[0], fn[1], '/'.join(sorted(set(x[3] for x in fi))), rl[0], rk, rl[2], dl[0], dl[1],
-             st[1], st[0].lower(), dr[0], dr[3], dr[4], dr[5], CLAUSE))
-    return [('L1', 10, TX[9].rstrip() + ' ' + F + ' (relay `data/b859_texts.txt` :10)')]
+    F = (" THE SEAT'S FIGURES FROM THE BANKS: record 13 read at the site %s and %s beside its folder (relay `data/b859_record13.txt`); record 14's new "
+         "draft found %s of %s at the author's press of New version, cleared of the files it brought (%s left), its archive sent (%s), fields cleared %s, "
+         "read back %s (relay `data/b859_drafts_find.txt`, `data/b859_drafts_fill14.txt`); %s relations set again, in records %s, %s to the replaced "
+         "draft left (relay `data/b859_drafts_rels.txt`); the replaced draft deleted %s of %s (relay `data/b859_drafts_delete3.txt`); of %s drafts read back SAME %s "
+         "and DIFFERS %s, a description with a tool's word %s, each a draft not published, and record 13 read as published SAME %s (relay "
+         "`data/b859_drafts.txt`). %s" % (
+             r13[0].lower(), r13[1], fn[0], fn[1], fi[0], fi[1], fi[2], fi[3], rl[0], ' and '.join(rr), rl[2], dl[0], dl[1],
+             dr[1], dr[3], dr[4], dr[5], dr[6], CLAUSE))
+    return [('L1', 8, TX[7].rstrip() + ' ' + F + ' (relay `data/b859_texts.txt` :8)')]
 
 
 def run_own(how):
@@ -137,7 +135,7 @@ def run_own(how):
     os.replace(p + '.tmp', p)
     eq = open(p, 'rb').read() == new
     n1 = ot.count(b'\n') + 2
-    rows = [dict(key='L1', texts_line=10, ot_line=n1, sha=sha(paras[0][2])[:16])]
+    rows = [dict(key='L1', texts_line=8, ot_line=n1, sha=sha(paras[0][2])[:16])]
     stamp = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
     bank = ['b859 -- (R469)(9): THIS ACT`S LEDGER LINE [L1] APPENDED TO OPEN_TRAILS.md BY tools/b859_ledgerlines.py own write (%s)' % stamp, '',
             '### OPEN_TRAILS.md: %d bytes, sha256 %s before; %d bytes, sha256 %s after; read back %s' % (len(ot), sha(ot)[:16], len(new), sha(new)[:16], 'EQUAL' if eq else 'DIFFERS'), '']
