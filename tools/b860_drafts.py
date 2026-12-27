@@ -1282,6 +1282,10 @@ def pub_rows(nn, d, rid, doi, W):
         bid = BELOW[nn]
         s3, j3 = rec(bid)
         bv = (j3.get('versions') or {}) if s3 == 200 and isinstance(j3, dict) and isinstance(j3.get('versions'), dict) else {}
+        # ### b860 component 1 mend, the third (pub 1's third run: the index of the record below read None): either form the site gives
+        _bl = (((j3.get('metadata') or {}).get('relations') or {}).get('version')) if s3 == 200 and isinstance(j3, dict) else None
+        if not isinstance(bv.get('index'), int) and isinstance(_bl, list) and _bl and isinstance(_bl[0], dict):
+            bv = dict(index=_bl[0].get('index'), is_latest=_bl[0].get('is_last'))
         bword = ((j3.get('metadata') or {}).get('version')) if s3 == 200 and isinstance(j3, dict) else None
         bconc = str(j3.get('conceptrecid')) if s3 == 200 and isinstance(j3, dict) else None
         ok = concept == VERS[nn] and isinstance(vix, int) and vix >= 1 and bconc == VERS[nn] and isinstance(bv.get('index'), int) and bv['index'] < vix
