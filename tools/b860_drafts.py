@@ -558,6 +558,8 @@ def main(argv):
         return part_pub(int(argv[1]))
     if part == 'pubsum':
         return part_pubsum()
+    if part == 'table':
+        return part_table()
     sys.exit('### the part `%s` is not run at this act ((R470)(15)): NOTHING SENT' % part)
     S = state()
     if part == 'files':
@@ -1410,6 +1412,211 @@ def part_pubsum():
         os.replace(p + '.tmp', p)
     print(t)
     return 0 if len(same) == 39 else 1
+
+
+# ================================================================ b860, (R470)(17)(b): THE TABLE OF DEPOSITED BESIDE PUSHED
+TABLE = os.path.join(D, 'b860_deposited.txt')
+GATE_AT = 'f35f3f15'
+B855R = os.path.join(D, 'b855_records.txt')
+B856F = os.path.join(D, 'b856_deposit_folders.txt')
+
+
+def b855_kernels():
+    """{(kernel, tag): (archive sha256, the commit b855 read the tag naming at the remote)} from data/b855_records.txt (4)(a)"""
+    out, k, v, c = {}, None, None, None
+    for l in io.open(B855R, encoding='utf-8').read().split(NL):
+        m = re.match(r'^### K\d+\. (SIDE-[\w-]+)', l)
+        if m:
+            k, v, c = m.group(1), None, None
+        m = re.match(r'^  version, the tag the papers cite: (\S+)', l)
+        if m:
+            v = m.group(1)
+        m = re.match(r'^  the commit the tag names: \S+, AT THE REMOTE, NAMING ([0-9a-f]{40})', l)
+        if m:
+            c = m.group(1)
+        m = re.match(r'^  the file the record would hold: \S+\.zip ; \d+ bytes ; sha256 ([0-9a-f]{64})', l)
+        if m and k and v:
+            out[(k, v)] = (m.group(1), c)
+    return out
+
+
+def b856_archives():
+    """{archive name: (sha256, the clone's HEAD)} from data/b856_deposit_folders.txt"""
+    out = {}
+    for l in io.open(B856F, encoding='utf-8').read().split(NL):
+        m = re.match(r'^  (SIDE-[\w.-]+\.zip) ; \d+ bytes ; sha256 ([0-9a-f]{64}) ; the clone`s HEAD ([0-9a-f]{8})', l)
+        if m:
+            out[m.group(1)] = (m.group(2), m.group(3))
+    return out
+
+
+def remote_tag(acct, kernel, tag):
+    """the commit the tag names at the remote (peeled where annotated), or None, with the exit"""
+    import subprocess
+    url = 'https://github.com/%s/%s.git' % (acct, kernel)
+    env = dict(os.environ, GIT_TERMINAL_PROMPT='0', GCM_INTERACTIVE='never')
+    r = subprocess.run(['git', 'ls-remote', '--tags', url, 'refs/tags/' + tag, 'refs/tags/' + tag + '^{}'], capture_output=True, env=env, timeout=120)
+    T = {}
+    for l in r.stdout.decode('utf-8', 'replace').split(NL):
+        p = l.split('\t')
+        if len(p) == 2:
+            T[p[1].strip()] = p[0].strip()
+    return T.get('refs/tags/' + tag + '^{}') or T.get('refs/tags/' + tag), r.returncode
+
+
+def name_forms():
+    """the author's name in its forms and the identifier, held in memory alone, from the creator read"""
+    F = set()
+    for c in creators():
+        nm = (c.get('name') or '').strip()
+        if nm:
+            F.add(nm.lower())
+            if nm.count(',') == 1:
+                a, b = [x.strip() for x in nm.split(',')]
+                F.add(('%s %s' % (b, a)).lower())
+        if c.get('orcid'):
+            F.add(c['orcid'].lower())
+    return F
+
+
+def beside_gate_lines(dep, gate, F):
+    """(verdict, the deposited lines that differ by number, the gate's lines left out): EQUAL BUT AT THE LINES OF THE AUTHOR'S NAME where
+    each line that differs holds the name or the identifier or is empty, and each line of the gate's that it stands in place of is empty or
+    holds a mark; no value printed"""
+    import difflib
+    A, B = gate.decode('utf-8').split(NL), dep.decode('utf-8').split(NL)
+    sm = difflib.SequenceMatcher(None, A, B, autojunk=False)
+    dl, gl, ok = [], [], True
+    for op, i1, i2, j1, j2 in sm.get_opcodes():
+        if op == 'equal':
+            continue
+        for j in range(j1, j2):
+            dl.append(j + 1)
+            if B[j].strip() and not any(f in B[j].lower() for f in F):
+                ok = False
+        for i in range(i1, i2):
+            gl.append(i + 1)
+            if A[i].strip() and not re.search('[‹›]', A[i]):
+                ok = False
+    if not dl and not gl:
+        return 'EQUAL', dl, gl
+    return ('EQUAL BUT AT THE LINES OF THE AUTHOR`S NAME' if ok and dl else 'NOT EQUAL'), dl, gl
+
+
+def part_table():
+    """(17)(b): one row a record in the order of opening, from the three parts' banks, the kernels' tags at their remotes, b855's records
+    bank, b856's folders bank and the gated repository at f35f3f15; no call to Zenodo but the creator's read, held in memory"""
+    import b855_records as REC
+    acct = REC.Z.RU.account()
+    if not acct:
+        sys.exit('### THE ACCOUNT NOT READ: NOTHING WRITTEN')
+    R = {}
+    for k in (1, 2, 3):
+        if not os.path.isfile(PUBJB % k):
+            sys.exit('### THE PART %d NOT BANKED: NOTHING WRITTEN' % k)
+        R.update(json.load(io.open(PUBJB % k, encoding='utf-8'))['records'])
+    K55, F56, NF = b855_kernels(), b856_archives(), name_forms()
+    byname = {}
+    for nn, x in R.items():
+        for f in x.get('files') or []:
+            byname.setdefault(f['name'], []).append((nn, f['sha256']))
+    L = ['b860 -- (R470)(17)(b): THE TABLE OF WHAT IS DEPOSITED BESIDE WHAT IS PUSHED, ONE ROW A RECORD IN THE ORDER OF OPENING (tools/b860_drafts.py table, %s)' % utc(), '',
+         '### from data/b860_published_1.json to _3.json (each record as read at Zenodo with no token); each kernel`s tag read at its remote; the',
+         '### archives beside data/b855_records.txt (4)(a) at the tag, and for a tag b855 did not bank beside data/b856_deposit_folders.txt; each',
+         '### paper`s file beside the file inside the gated repository at %s by its digest. No name and no identifier of a person is printed:' % GATE_AT,
+         '### a line of the author`s name is named by its number alone. No folder and no path. Nothing at Zenodo, a kernel or the gate is written.',
+         '### This is the bank from which a later sentence says that a paper or a kernel is deposited at an edition or a tag.', '']
+    kinds = dict(kernel=0, paper=0, monograph=0)
+    good = dict(kernel=0, paper=0, monograph=0)
+    for nn in sorted(R):
+        x = R[nn]
+        if not x.get('public'):
+            L += ['## %s NOT PUBLIC: no row' % nn, '']
+            continue
+        d = x['folder']
+        kind = 'kernel' if nn <= '19' else ('monograph' if nn == '39' else 'paper')
+        kinds[kind] += 1
+        L.append('## %s %s, %s' % (nn, x.get('title'), kind.upper()))
+        L.append('  version %s ; identifier %s ; for all its versions %s ; published %s ; licence %s ; https://zenodo.org/records/%s' % (
+            x.get('version'), x.get('doi'), x.get('concept_doi'), x.get('publication_date'), x.get('license'), x.get('record')))
+        files = x.get('files') or []
+        ok_row = True
+        if kind == 'kernel':
+            kname = d[3:].rsplit('_', 1)[0]
+            tag = x.get('version')
+            at, ex = remote_tag(acct, kname, tag)
+            zf = files[0] if len(files) == 1 else None
+            b55 = K55.get((kname, tag))
+            if b55:
+                ref, src, rc = b55[0], 'the records bank`s archive at %s (data/b855_records.txt)' % tag, b55[1]
+            else:
+                f56 = F56.get(zf['name']) if zf else None
+                ref, src, rc = (f56[0], 'the folders bank`s archive at %s (data/b856_deposit_folders.txt), the records bank holding no block at that tag' % tag, f56[1]) if f56 else (None, 'NO BANK AT THAT TAG', None)
+            same_a = bool(zf and ref and zf['sha256'] == ref)
+            same_c = bool(at and rc and at.startswith(rc))
+            L.append('  the tag %s at the remote names %s (ls-remote exit %d) ; beside the bank`s commit %s: %s' % (
+                tag, (at or 'NOT READ')[:12], ex, (rc or '-')[:12], 'THE SAME' if same_c else 'ANOTHER'))
+            L.append('  the archive %s ; %d bytes ; sha256 %s ; beside %s: %s' % (
+                zf['name'] if zf else '-', zf['size'] if zf else 0, (zf['sha256'] if zf else '-')[:16], src, 'THE SAME' if same_a else 'ANOTHER'))
+            ok_row = same_a and same_c
+        elif kind == 'paper':
+            md = [f for f in files if f['name'].endswith('.md')]
+            pdf = [f for f in files if f['name'].endswith('.pdf')]
+            for f in md:
+                rc_, gb = REC.gitb(REC.CLONE, 'show', '%s:%s' % (GATE_AT, f['name']))
+                if rc_ != 0:
+                    L.append('  the file %s: NOT FOUND INSIDE THE GATE AT %s' % (f['name'], GATE_AT))
+                    ok_row = False
+                    continue
+                dep = open(os.path.join(KEEP(), d, f['name']), 'rb').read()
+                v, dl, gl = beside_gate_lines(dep, gb, NF)
+                L.append('  the file inside the gate at %s: %s ; %d bytes ; sha256 %s' % (GATE_AT, f['name'], len(gb), sha(gb)[:16]))
+                L.append('  the deposited file: %d bytes ; sha256 %s ; beside it: %s%s%s' % (
+                    f['size'], f['sha256'][:16], v, (' (the deposited lines :%s)' % ', :'.join(str(k) for k in dl)) if dl else '',
+                    (' ; the gate`s lines in their place :%s' % ', :'.join(str(k) for k in gl)) if gl else ''))
+                ok_row = ok_row and v in ('EQUAL', 'EQUAL BUT AT THE LINES OF THE AUTHOR`S NAME')
+            for f in pdf:
+                L.append('  the printable copy: %s ; %d bytes ; sha256 %s' % (f['name'], f['size'], f['sha256'][:16]))
+            ok_row = ok_row and len(md) == 1 and len(pdf) == 1
+        else:
+            for f in files:
+                others = [(o, s) for o, s in byname.get(f['name'], []) if o != nn]
+                w = ''
+                if others:
+                    eq = all(s == f['sha256'] for _o, s in others)
+                    w = ' ; beside record %s`s file: %s' % (', '.join(o for o, _s in others), 'EQUAL' if eq else 'NOT EQUAL')
+                    ok_row = ok_row and eq
+                elif f['name'].endswith('.md') and f['name'] != 'ERRATA.md':
+                    rc_, gb = REC.gitb(REC.CLONE, 'show', '%s:%s' % (GATE_AT, f['name']))
+                    if rc_ == 0:
+                        dep = open(os.path.join(KEEP(), d, f['name']), 'rb').read()
+                        v, dl, _gl = beside_gate_lines(dep, gb, NF)
+                        w = ' ; beside the file inside the gate at %s (sha256 %s): %s%s' % (GATE_AT, sha(gb)[:16], v, (' (the deposited lines :%s)' % ', :'.join(str(k) for k in dl)) if dl else '')
+                        ok_row = ok_row and v in ('EQUAL', 'EQUAL BUT AT THE LINES OF THE AUTHOR`S NAME')
+                    else:
+                        w = ' ; no record of its own and not inside the gate by its name'
+                else:
+                    w = ' ; no record of its own'
+                L.append('  %s ; %d bytes ; sha256 %s%s' % (f['name'], f['size'], f['sha256'][:16], w))
+        good[kind] += ok_row
+        L.append('  THE ROW: %s' % ('AS PUSHED' if ok_row else 'NOT AS PUSHED, PRINTED AND CARRIED'))
+        L.append('')
+    L.append('### ### **(17)(b) THE TABLE: ROWS %d ; KERNELS %d, AS PUSHED %d ; PAPERS %d, AS PUSHED %d ; THE MONOGRAPH %d, AS PUSHED %d ; CALLS %d, EACH A READ WITHOUT A TOKEN.**' % (
+        sum(kinds.values()), kinds['kernel'], good['kernel'], kinds['paper'], good['paper'], kinds['monograph'], good['monograph'], len(CALLS)))
+    t = NL.join(L) + NL
+    if re.search(r'\d{4}-\d{4}-\d{4}-\d{3}[\dX]', t) or re.search(r'(?i)(?<![a-z])[a-z]:[\\/]|/users/', t) or acct.lower() in t.lower():
+        sys.exit('### AN IDENTIFIER OF A PERSON, AN ACCOUNT OR A PATH IN THE TABLE: NOTHING WRITTEN')
+    for f in NF:
+        if f in t.lower():
+            sys.exit('### A NAME OF A PERSON IN THE TABLE: NOTHING WRITTEN')
+    if any(c[0] != 'GET' for c in CALLS):
+        sys.exit('### A CALL BUT A READ WAS MADE: NOTHING WRITTEN')
+    with io.open(TABLE + '.tmp', 'w', encoding='utf-8', newline='\n') as fh:
+        fh.write(t)
+    os.replace(TABLE + '.tmp', TABLE)
+    print(t)
+    print('### written: data/b860_deposited.txt, %d bytes, sha256 %s' % (len(t.encode('utf-8')), sha(t.encode('utf-8'))[:16]))
+    return 0 if sum(good.values()) == sum(kinds.values()) == 39 else 1
 
 
 if __name__ == '__main__':
