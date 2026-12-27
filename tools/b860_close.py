@@ -225,7 +225,9 @@ def closing(mode):
              C.rd('b860_deposited.txt'), 'the table')
     TBR = [l.strip() for l in lines_of('b860_deposited.txt') if l.startswith('  THE ROW: ')]
     tk = C.rd('b860_token.txt') or ''
-    token = 'STANDING' if 'STANDING' in tk else ('GONE' if 'GONE' in tk else 'NOT READ')
+    # ### b860: the needle set from the form the token part wrote (data/b860_token.txt :4), mended after the close's dry run
+    tkm = re.findall(r'^  THE TOKEN IN ITS PLACE: (True|False) ', tk, re.M)
+    token = ('STANDING' if tkm[0] == 'True' else 'GONE') if len(tkm) == 1 else 'NOT READ'
     R, TT, V, O = records()
     nn = ['%02d' % i for i in range(1, 40)]
     pub = [n for n in nn if (R.get(n) or {}).get('public')]
