@@ -453,6 +453,38 @@ def readback(send):
     print(NL.join(out[-40:]))
 
 
+# ---------------------------------------------------------------- the joining bank [L1] cites
+
+def join():
+    """data/b861_pages.txt: the banks of (17)(a) to (d) and N7's, each by its size, sha256 and foot; sends nothing"""
+    names = ('b861_visibility.txt', 'b861_fields_before.txt', 'b861_fields_before.json', 'b861_front_repo.txt', 'b861_about_set.txt',
+             'b861_visibility_after.txt', 'b861_readback.txt')
+    out = ['b861 -- (R471)(17) AND [L1]: THE PAGES, THE BANKS OF (17)(a) TO (d) JOINED BY THEIR FEET (%s ; tools/b861_pages.py join, which sends nothing)' % now(), '',
+           '### each bank of the part stands under its own name; this bank names each by its size, its sha256 and its foot. No folder and no path.', '']
+    for n in names:
+        b = open(os.path.join(D, n), 'rb').read()
+        ft = [l for l in b.decode('utf-8').split(NL) if l.startswith('### ### **')]
+        out.append('  data/%s ; %d bytes, sha256 %s' % (n, len(b), hashlib.sha256(b).hexdigest()[:16]))
+        for f in ft:
+            out.append('      ' + f)
+    B = before()
+    out += ['', '## HOW EACH FIELD IS SET BACK ((17)(e)), from data/b861_fields_before.json, one call a repository, by the author`s own signed-in client:',
+            '  gh api -X PATCH repos/%s/<name> -f "description=<its About line before>" -f "homepage=<its website before>"' % ACCT,
+            '  the values before, one row a repository (the About line | the website; an empty field stood empty):']
+    for j in B['rows']:
+        if j['row'] == FRONT_ROW:
+            continue
+        out.append('    %s | %s | %s' % (j['name'], j['description'] or '(empty)', j['homepage'] or '(empty)'))
+    fb = rd('b861_front_repo.txt')
+    rb = rd('b861_readback.txt')
+    made = '(17)(b) THE NEW REPOSITORY: MADE ' in fb
+    m = re.search(r'REPOSITORIES SET (\d+), BOTH FIELDS SAME (\d+) ; LINKS (\d+) \(doi\.org (\d+), GitHub (\d+)\), ANSWERING ON THEIR ROWS (\d+) ; CARRIED (\d+)', rb)
+    out += ['', '### ### **THE PAGES: THE NEW REPOSITORY %s ; REPOSITORIES SET %s, BOTH FIELDS SAME %s ; LINKS %s, ANSWERING ON THEIR ROWS %s ; CARRIED %s ; THE BANKS JOINED %d.**' % (
+        'MADE' if made else 'NOT MADE', m.group(1) if m else '?', m.group(2) if m else '?', m.group(3) if m else '?', m.group(6) if m else '?', m.group(7) if m else '?', len(names))]
+    write_bank('b861_pages.txt', NL.join(out) + NL)
+    print(NL.join(out[-3:]))
+
+
 # ---------------------------------------------------------------- the search, by the syntax tree
 
 def search():
@@ -569,5 +601,7 @@ if __name__ == '__main__':
         after(True)
     elif mode == 'readback':
         readback(True)
+    elif mode == 'join':
+        join()
     else:
-        sys.exit('usage: b861_pages.py search|dry|stands|make|about|after|readback')
+        sys.exit('usage: b861_pages.py search|dry|stands|make|about|after|readback|join')
