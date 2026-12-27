@@ -1671,13 +1671,19 @@ def part_names(I, acct, write_it):
     for l in L:
         print(l)
     if write_it:
+        # ### b857 component 1 mend (the write of 01:53:48Z stopped at record 21's backup, a path past the host's 260 characters, record 20
+        # ### written and set back from its backup by scratch restore857.py): the backup under the record's two digits, and every path the
+        # ### write takes read for its length before the first file is written
         prior = os.path.join(WORK, 'prior857')
+        longp = [x for (d, f) in W for x in (os.path.join(K, d, f) + '.tmp', os.path.join(prior, d[:2], f)) if len(os.path.abspath(x)) >= 255]
+        if longp:
+            sys.exit('### %d PATHS OF THE WRITE PAST THE HOST`S LIMIT: NOTHING WRITTEN' % len(longp))
         for (d, f), b in sorted(W.items(), key=lambda x: x[0]):
             p = os.path.join(K, d, f)
             if os.path.isfile(p):
-                os.makedirs(os.path.join(prior, d), exist_ok=True)
-                if not os.path.exists(os.path.join(prior, d, f)):
-                    shutil.copyfile(p, os.path.join(prior, d, f))
+                os.makedirs(os.path.join(prior, d[:2]), exist_ok=True)
+                if not os.path.exists(os.path.join(prior, d[:2], f)):
+                    shutil.copyfile(p, os.path.join(prior, d[:2], f))
             if b is None:
                 if os.path.isfile(p):
                     os.remove(p)
