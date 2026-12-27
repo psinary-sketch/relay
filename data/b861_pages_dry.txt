@@ -1,0 +1,60 @@
+b861 -- (R471)(2)(hq): THE PAGES TOOL`S DRY RUN, EACH CALL PRINTED AND NONE SENT (2026-12-27T22:20:27Z) ; the account psinary-sketch ; the names it may set 20
+  CALL (DRY, NOT SENT): gh repo list psinary-sketch --limit 400 --json name,visibility,description,homepageUrl
+b861 -- (R471)(17)(b): THE NEW REPOSITORY, NAMED AS THE ACCOUNT IS (2026-12-27T22:20:28Z, DRY)
+
+  THE DELIVERED TEXT: 8473 bytes, sha256 28cc4c6a8c8a0769 ; THE PLACES SET 4 ; THE MARK LEFT 0 ; ELSE UNCHANGED True
+  README.md: 8493 bytes, sha256 7a326e363d8229c3 ; CR 0
+  THE SCAN BEFORE THE PUSH: host path 0 ; profile 0 ; the author`s name 0 ; previous address 0 ; previous name 0 ; ORCID 0
+  CALL (DRY, NOT SENT): git init -b main
+  CALL (DRY, NOT SENT): git add README.md
+  CALL (DRY, NOT SENT): git -c user.name=psinary-sketch -c user.email=psinary-sketch@users.noreply.github.com commit -m "The front page"
+  CALL (DRY, NOT SENT): gh repo create psinary-sketch/psinary-sketch --public --source . --remote origin --push
+  CALL (DRY, NOT SENT): gh api -X PATCH repos/psinary-sketch/psinary-sketch -F has_issues=true -f "description=SIDE Door research laboratory: A Place to Stand. Start here; peer review is welcome under Issues." -f homepage=https://doi.org/10.5281/zenodo.19675355
+  CALL (DRY, NOT SENT): gh api -X PATCH repos/psinary-sketch/relay -f "description=The working record of the programme's acts: rulings, banks and tools." -f homepage=https://doi.org/10.5281/zenodo.19675355
+  CALL (DRY, NOT SENT): gh api -X PATCH repos/psinary-sketch/SIDE-archimedean -f "description=Lean 4 kernel of A Place to Stand. Deposited at Zenodo at tag v0.1.1; each citing paper's Correspondence gives its statements by file and line." -f homepage=https://doi.org/10.5281/zenodo.25670689
+  CALL (DRY, NOT SENT): gh api -X PATCH repos/psinary-sketch/SIDE-bijection -f "description=Lean 4 kernel of A Place to Stand. Deposited at Zenodo at tag v0.2.1; each citing paper's Correspondence gives its statements by file and line." -f homepage=https://doi.org/10.5281/zenodo.25670693
+  CALL (DRY, NOT SENT): gh api -X PATCH repos/psinary-sketch/SIDE-class-number-anomaly -f "description=Lean 4 kernel of A Place to Stand. Deposited at Zenodo at tag v0.2.1; each citing paper's Correspondence gives its statements by file and line." -f homepage=https://doi.org/10.5281/zenodo.25670695
+  CALL (DRY, NOT SENT): gh api -X PATCH repos/psinary-sketch/SIDE-compression -f "description=Lean 4 kernel of A Place to Stand. Deposited at Zenodo at tag v0.2.0; each citing paper's Correspondence gives its statements by file and line." -f homepage=https://doi.org/10.5281/zenodo.25670700
+  CALL (DRY, NOT SENT): gh api -X PATCH repos/psinary-sketch/SIDE-cosmo -f "description=Lean 4 kernel of A Place to Stand. Deposited at Zenodo at tag v0.3.1; each citing paper's Correspondence gives its statements by file and line." -f homepage=https://doi.org/10.5281/zenodo.19938008
+  CALL (DRY, NOT SENT): gh api -X PATCH repos/psinary-sketch/SIDE-dirichlet-mod-24 -f "description=Lean 4 kernel of A Place to Stand. Deposited at Zenodo at tag v0.2.0; each citing paper's Correspondence gives its statements by file and line." -f homepage=https://doi.org/10.5281/zenodo.25670709
+  CALL (DRY, NOT SENT): gh api -X PATCH repos/psinary-sketch/SIDE-explicit-formula -f "description=Lean 4 kernel of A Place to Stand. Holds the criterion and its control. Deposited at Zenodo at tag v0.63; each citing paper's Correspondence gives its statements by file and line." -f homepage=https://doi.org/10.5281/zenodo.25670713
+  CALL (DRY, NOT SENT): gh api -X PATCH repos/psinary-sketch/SIDE-fano-darkness -f "description=Lean 4 kernel of A Place to Stand. Deposited at Zenodo at tag v0.1.0; each citing paper's Correspondence gives its statements by file and line." -f homepage=https://doi.org/10.5281/zenodo.25670581
+  CALL (DRY, NOT SENT): gh api -X PATCH repos/psinary-sketch/SIDE-frobenius -f "description=Lean 4 kernel of A Place to Stand. Deposited at Zenodo at tag v0.1.0; each citing paper's Correspondence gives its statements by file and line." -f homepage=https://doi.org/10.5281/zenodo.25670717
+  CALL (DRY, NOT SENT): gh api -X PATCH repos/psinary-sketch/SIDE-grh-transfer -f "description=Lean 4 kernel of A Place to Stand. Deposited at Zenodo at tag v0.5.1; each citing paper's Correspondence gives its statements by file and line." -f homepage=https://doi.org/10.5281/zenodo.25670720
+  CALL (DRY, NOT SENT): gh api -X PATCH repos/psinary-sketch/SIDE-kernel -f "description=Lean 4 kernel of A Place to Stand. Deposited at Zenodo at tag v1.13; each citing paper's Correspondence gives its statements by file and line." -f homepage=https://doi.org/10.5281/zenodo.19674312
+  CALL (DRY, NOT SENT): gh api -X PATCH repos/psinary-sketch/SIDE-li-map -f "description=Lean 4 kernel of A Place to Stand. Deposited at Zenodo at tag v0.1.1; each citing paper's Correspondence gives its statements by file and line." -f homepage=https://doi.org/10.5281/zenodo.25670739
+  CALL (DRY, NOT SENT): gh api -X PATCH repos/psinary-sketch/SIDE-lv-conservation -f "description=Lean 4 kernel of A Place to Stand. Deposited at Zenodo at tag v0.19.0; each citing paper's Correspondence gives its statements by file and line." -f homepage=https://doi.org/10.5281/zenodo.21433177
+  CALL (DRY, NOT SENT): gh api -X PATCH repos/psinary-sketch/SIDE-meta -f "description=Lean 4 kernel of A Place to Stand. Deposited at Zenodo at tag v0.3; each citing paper's Correspondence gives its statements by file and line." -f homepage=https://doi.org/10.5281/zenodo.25670754
+  CALL (DRY, NOT SENT): gh api -X PATCH repos/psinary-sketch/SIDE-rcurve -f "description=Lean 4 kernel of A Place to Stand. Deposited at Zenodo at tag v0.1.1; each citing paper's Correspondence gives its statements by file and line." -f homepage=https://doi.org/10.5281/zenodo.25670756
+  CALL (DRY, NOT SENT): gh api -X PATCH repos/psinary-sketch/SIDE-simplicity -f "description=Lean 4 kernel of A Place to Stand. Deposited at Zenodo at tag v0.1.2; each citing paper's Correspondence gives its statements by file and line." -f homepage=https://doi.org/10.5281/zenodo.25670760
+  CALL (DRY, NOT SENT): gh api -X PATCH repos/psinary-sketch/SIDE-spinor -f "description=Lean 4 kernel of A Place to Stand. Deposited at Zenodo at tag v0.1.2; each citing paper's Correspondence gives its statements by file and line." -f homepage=https://doi.org/10.5281/zenodo.25670764
+  CALL (DRY, NOT SENT): gh api -X PATCH repos/psinary-sketch/SIDE-trivium -f "description=Lean 4 kernel of A Place to Stand. Deposited at Zenodo at tag v0.1.2; each citing paper's Correspondence gives its statements by file and line." -f homepage=https://doi.org/10.5281/zenodo.19938002
+b861 -- (R471)(17)(c): THE ABOUT LINE AND THE WEBSITE FIELD OF EACH OTHER PUBLIC ROW, ONE CALL A REPOSITORY (2026-12-27T22:20:28Z, DRY)
+
+
+### ### **(17)(c): CALLS 19 ; ANSWERED SAME 0 ; NOT SET 0.**
+  (after) the listing again:
+  CALL (DRY, NOT SENT): gh repo list psinary-sketch --limit 400 --json name,visibility,description,homepageUrl
+  VISIT (DRY, NOT SENT): https://api.github.com/repos/psinary-sketch/psinary-sketch
+  VISIT (DRY, NOT SENT): https://api.github.com/repos/psinary-sketch/relay
+  VISIT (DRY, NOT SENT): https://api.github.com/repos/psinary-sketch/SIDE-archimedean
+  VISIT (DRY, NOT SENT): https://api.github.com/repos/psinary-sketch/SIDE-bijection
+  VISIT (DRY, NOT SENT): https://api.github.com/repos/psinary-sketch/SIDE-class-number-anomaly
+  VISIT (DRY, NOT SENT): https://api.github.com/repos/psinary-sketch/SIDE-compression
+  VISIT (DRY, NOT SENT): https://api.github.com/repos/psinary-sketch/SIDE-cosmo
+  VISIT (DRY, NOT SENT): https://api.github.com/repos/psinary-sketch/SIDE-dirichlet-mod-24
+  VISIT (DRY, NOT SENT): https://api.github.com/repos/psinary-sketch/SIDE-explicit-formula
+  VISIT (DRY, NOT SENT): https://api.github.com/repos/psinary-sketch/SIDE-fano-darkness
+  VISIT (DRY, NOT SENT): https://api.github.com/repos/psinary-sketch/SIDE-frobenius
+  VISIT (DRY, NOT SENT): https://api.github.com/repos/psinary-sketch/SIDE-grh-transfer
+  VISIT (DRY, NOT SENT): https://api.github.com/repos/psinary-sketch/SIDE-kernel
+  VISIT (DRY, NOT SENT): https://api.github.com/repos/psinary-sketch/SIDE-li-map
+  VISIT (DRY, NOT SENT): https://api.github.com/repos/psinary-sketch/SIDE-lv-conservation
+  VISIT (DRY, NOT SENT): https://api.github.com/repos/psinary-sketch/SIDE-meta
+  VISIT (DRY, NOT SENT): https://api.github.com/repos/psinary-sketch/SIDE-rcurve
+  VISIT (DRY, NOT SENT): https://api.github.com/repos/psinary-sketch/SIDE-simplicity
+  VISIT (DRY, NOT SENT): https://api.github.com/repos/psinary-sketch/SIDE-spinor
+  VISIT (DRY, NOT SENT): https://api.github.com/repos/psinary-sketch/SIDE-trivium
+  VISIT (DRY, NOT SENT): https://github.com/psinary-sketch ; https://github.com/psinary-sketch/psinary-sketch/issues ; https://raw.githubusercontent.com/psinary-sketch/psinary-sketch/main/README.md
+  VISIT (DRY, NOT SENT): the front page`s links, 48 places, 48 distinct, each asked once
+### ### **THE DRY RUN: CALLS PRINTED 26, SENT 0.**
