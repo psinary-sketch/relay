@@ -70,7 +70,7 @@ DEFAULTS = (
     ('the host`s restart flag', 'an event, the act going on ([W6])', 'NOT USED: the flag read at each commit, none set'),
 )
 CHAIN_READS = ('the boundaries of the act (tools/standing/chain.py read), each with the call that followed it: :24878 (01:05:57Z) a listing, '
-               'defect (a) ; :25727 (01:40:42Z) the chain read, the restatement after it ; THE RULE HELD AT 1 OF 2')   # ### b857: set at the close from data/b857_defects.txt; a later boundary is added there
+               'defect (a) ; :25727 (01:40:42Z) the chain read, the restatement after it ; :26953 (03:03:33Z, component 5, after the scans bank) the chain read, the restatement after it ; THE RULE HELD AT 2 OF 3')   # ### b857: set at the close from data/b857_defects.txt; a later boundary is added there
 
 
 def scans(mode):
@@ -275,7 +275,7 @@ def closing(mode):
         ('(R405)(2)(ah)', 'STEP ZERO WHOLE', 'USED: whole at %s and pushed at 01:53:28Z, before component 1`s first write (01:53:48Z)' % stepzero_end[11:]),
         ('(R467)(2)(he)', 'THE TOOLS', 'USED: the tool of the folders, the drafts tool with its door and its search, the ledger-lines tool and the close, carried by the standing carry under this act`s name, each committed before its run, the two last set at component 5 ; NOT RUN, each not carried: the keys tool, the registry tool, the builder, the re-pin reader, the gate read, the entry tool, the tool for ERRATA, the records tool'),
         ('(R467)(2)(hf)', 'THE PARTS BY (2)(af)', 'USED: the monograph`s files, the nineteen in four parts (20 to 24, 25 to 29, 30 to 34, 35 to 38), the licences, the relations, the read back, each with its bank committed, its step row and the relay pushed and read back before the next ; no summary met within a part'),
-        ('(R467)(2)(hg)', 'THE REPEATS RESTATED ; THE ROOT BEFORE THE PAGE', 'USED: restated after the summary at :25727 ; the root`s question put through the composer before this page ; each summary with the call that followed it printed (data/b857_defects.txt)'),
+        ('(R467)(2)(hg)', 'THE REPEATS RESTATED ; THE ROOT BEFORE THE PAGE', 'USED: restated after the summaries at :25727 and :26953 ; the root`s question put through the composer before this page ; each summary with the call that followed it printed (data/b857_defects.txt)'),
         ('(R467)(3)(f)', 'THE HOOK, ITS TWO CONTROLS', 'USED at step zero: %s (data/b857_hook_mask_control.txt)' % ('AS WANTED' if 'AS WANTED' in mask_foot and 'NOT AS WANTED' not in mask_foot else 'NOT AS WANTED')),
     )
     waits_line = ' ; '.join('%s asked %s, answered %s, %s' % (w['header'], (w['ask'] or 'NOT ASKED')[11:], (w['end'] or 'NONE')[11:],
