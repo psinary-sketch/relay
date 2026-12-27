@@ -215,8 +215,9 @@ def closing(mode):
     ROWS = FB.get('rows', [])
     acct = [r['name'] for r in ROWS if r.get('row') == 'THE FRONT PAGE']
     acct = acct[0] if acct else 'NOT READ'
-    FRONT = 'https://github.com/%s' % acct
-    ISSUES = 'https://github.com/%s/%s/issues' % (acct, acct)
+    MASK = '<account>'   # ### b861: the account's name is an identifier kind to the page's screen (id4); the page carries the masked form push_gated prints
+    FRONT = 'https://github.com/%s' % MASK
+    ISSUES = 'https://github.com/%s/%s/issues' % (MASK, MASK)
     SETL = {}
     for l in lines_of('b861_about_set.txt'):
         m = re.match(r'^  (\S+): (SET|NOT SET[^;]*) ; (.*)$', l)
@@ -312,7 +313,7 @@ def closing(mode):
         before = 'About line %s, website %s' % ('EMPTY' if not r.get('description') else 'BANKED', 'EMPTY' if not r.get('homepage') else 'BANKED')
         st = 'SET at (17)(b) with the new repository' if r.get('row') == 'THE FRONT PAGE' else (SETL.get(nm, ('NOT SET: NO CALL', ''))[0])
         b = RBL.get(nm)
-        G.append('    %-28s before: %-36s %-40s read back: %s' % (nm, before, st, ('About line %s, website %s, public %s' % b) if b else 'NOT READ'))
+        G.append('    %-28s before: %-36s %-40s read back: %s' % (MASK if nm == acct else nm, before, st, ('About line %s, website %s, public %s' % b) if b else 'NOT READ'))
     G += ['  EACH LINK OF THE FRONT PAGE AS A VISITOR`S READ ANSWERS IT ((17)(d)): links %s (doi.org %s, each asked with no redirect followed and its location`s record set beside b860`s table ; GitHub %s), answering on their rows %s, carried %s %s' % (
               rb[5], rb[6], rb[7], rb[8], rb[9], rb[10]),
           '    the front page as a visitor reads it: shows the text %s ; README.md as served %s ; the Issues page %s' % (rb[0], rb[1], rb[2]),
@@ -358,7 +359,7 @@ def closing(mode):
           '  3. Carried: %s.' % ('nothing ; no repository reads NOT SET or DIFFERS, no link lands elsewhere and no read was not made, so there is nothing for you to do' if all_good
                                  else 'the repositories and links named above as NOT SET, DIFFERS, NOT READ or carried ; the navigator gives the mend of each'),
           '  4. To set a field back: the value each field held before the act stands in data/b861_fields_before.json, and data/b861_pages.txt prints it beside the one call that restores it, '
-          'gh api -X PATCH repos/%s/<name> -f "description=<the About line before>" -f "homepage=<the website before>", sent from your own signed-in client ; the new repository itself is removed only by your hand at its settings page.' % acct,
+          'gh api -X PATCH repos/%s/<name> -f "description=<the About line before>" -f "homepage=<the website before>", sent from your own signed-in client ; the new repository itself is removed only by your hand at its settings page.' % MASK,
           '', '## THE ROOT ((14))', '  recommended: %s' % recommended, '  the root`s answer: %s' % root_line, '  the act root: ' + act_root(), '',
           '### ### **b861 CLOSED AS A RECORD CLOSE: (17)(b) THE NEW REPOSITORY %s, ISSUES %s ; (17)(c) CALLS %s, ANSWERED SAME %s, NOT SET %s ; (17)(d) REPOSITORIES SET %d, BOTH FIELDS SAME %s ; LINKS %s ANSWERING ON THEIR ROWS %s ; CARRIED %s ; A VISIBILITY CHANGED %s ; NOTHING SENT TO ZENODO ; LEDGER LINES %d ; THE PAGE AT HOUR %.2f OF %.2f WITH THE WAITS APART.**' % (
               fr[0], fri[0], ab[0], ab[1], ab[2], n_set, rb[4], rb[5], rb[8], rb[9], vb[0], len(lo.get('rows', [])), run_h, CEIL_H)]
