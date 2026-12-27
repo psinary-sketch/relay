@@ -1,0 +1,202 @@
+b860 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b859_close.py -> tools/b860_close.py (2026-12-27T19:13:47Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b859 -> b860, b858 -> b859, R469 -> R470, R468 -> R469); 377 lines, 76 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b859_tool_repairs.txt AND data/b859_repairdiff_close.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b859; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b859_close.py
+  +++ tools/b860_close.py
+  @@ -2,3 +2,3 @@
+  -"""tools/b859_close.py -- b859, (R469)(2): THE RECORD CLOSE, AND THE COUNT OF (10).
+  -b859's own: carried from tools/b858_close.py by the standing carry (data/b859_carry_close.txt) and set at component 4 ((R469)(2)(hk)):
+  -b858's closing() read the banks of its three mends; closing() is set to this act's (17): its helpers are kept (the waits from the session
+  +"""tools/b860_close.py -- b860, (R470)(2): THE RECORD CLOSE, AND THE COUNT OF (10).
+  +b860's own: carried from tools/b859_close.py by the standing carry (data/b860_carry_close.txt) and set at component 4 ((R470)(2)(hk)):
+  +b859's closing() read the banks of its three mends; closing() is set to this act's (17): its helpers are kept (the waits from the session
+  @@ -7,2 +7,2 @@
+  -of (17)(a) (data/b859_record13.txt), of (17)(b) (data/b859_drafts_find.txt, data/b859_drafts_fill14.txt, data/b859_drafts_rels.txt,
+  -the delete's banks), of (17)(c) (data/b859_drafts.txt) and of (9) (data/b859_ledgerlines.json); the expectations N1 to N7, each read on
+  +of (17)(a) (data/b860_record13.txt), of (17)(b) (data/b860_drafts_find.txt, data/b860_drafts_fill14.txt, data/b860_drafts_rels.txt,
+  +the delete's banks), of (17)(c) (data/b860_drafts.txt) and of (9) (data/b860_ledgerlines.json); the expectations N1 to N7, each read on
+  @@ -10,2 +10,2 @@
+  -  python -X utf8 -u tools/b859_close.py scans dry|bank
+  -  python -X utf8 -u tools/b859_close.py closing dry|write
+  +  python -X utf8 -u tools/b860_close.py scans dry|bank
+  +  python -X utf8 -u tools/b860_close.py closing dry|write
+  @@ -28,1 +28,1 @@
+  -import b859_worklist as K   # noqa: E402
+  +import b860_worklist as K   # noqa: E402
+  @@ -32,1 +32,1 @@
+  -ACT = 'b859'
+  +ACT = 'b860'
+  @@ -34,5 +34,5 @@
+  -OPENING = '2026-12-27T14:24:45Z'        # ### b859: the opening row, step 1 (relay 14111b91)
+  -SCANS = 'b859_close_scans'
+  -CLOSING = 'b859_closing.txt'
+  -HOOK_BANK = 'data/b859_hook_refusals.txt'
+  -GATED_AT = 'f35f3f15'   # ### b859: the gated repository's main at the act's start, which takes nothing at this act ((6), (15))
+  +OPENING = '2026-12-27T14:24:45Z'        # ### b860: the opening row, step 1 (relay 14111b91)
+  +SCANS = 'b860_close_scans'
+  +CLOSING = 'b860_closing.txt'
+  +HOOK_BANK = 'data/b860_hook_refusals.txt'
+  +GATED_AT = 'f35f3f15'   # ### b860: the gated repository's main at the act's start, which takes nothing at this act ((6), (15))
+  @@ -41,1 +41,1 @@
+  -DELBANK = 'b859_drafts_delete3.txt'
+  +DELBANK = 'b860_drafts_delete3.txt'
+  @@ -47,1 +47,1 @@
+  -RELAY_CAP = 'b859_relay_push-b859-preroot_push_out.txt'
+  +RELAY_CAP = 'b860_relay_push-b860-preroot_push_out.txt'
+  @@ -53,1 +53,1 @@
+  -    'WHAT (R468)(12), (R467)(12), (R466)(12) AND (R465)(12) NAME AS LEFT stands as written there (data/b858_ferry.txt, data/b857_ferry.txt, data/b856_ferry.txt, data/b855_ferry.txt), carried by this line ((12)).',
+  +    'WHAT (R469)(12), (R467)(12), (R466)(12) AND (R465)(12) NAME AS LEFT stands as written there (data/b859_ferry.txt, data/b857_ferry.txt, data/b856_ferry.txt, data/b855_ferry.txt), carried by this line ((12)).',
+  @@ -84,1 +84,1 @@
+  -    L = ['%s -- (R469)(2): THE FERRY SCAN AND THE IDENTIFIER SCAN OVER EVERY BANK THE ACT WRITES (%s; tools/b859_close.py scans)' % (ACT, C.utc()), '',
+  +    L = ['%s -- (R470)(2): THE FERRY SCAN AND THE IDENTIFIER SCAN OVER EVERY BANK THE ACT WRITES (%s; tools/b860_close.py scans)' % (ACT, C.utc()), '',
+  @@ -165,1 +165,1 @@
+  -    price = jl0('b859_price.json', {})
+  +    price = jl0('b860_price.json', {})
+  @@ -169,3 +169,3 @@
+  -    ev = tagged(('b859_events.txt',), r'^    \((\d+)\) ')
+  -    df = tagged(('b859_defects.txt',), r'^    \(([a-z]+)\) ')
+  -    steps = C.jl('b859_steps.json')['rows']
+  +    ev = tagged(('b860_events.txt',), r'^    \((\d+)\) ')
+  +    df = tagged(('b860_defects.txt',), r'^    \(([a-z]+)\) ')
+  +    steps = C.jl('b860_steps.json')['rows']
+  @@ -186,12 +186,12 @@
+  -    # ### b859: the banks of (17), each by its foot as this act's tools wrote it
+  -    r13 = one(r'\(17\)\(a\) RECORD 13: (PUBLIC|NOT READ)\S* AND (SAME|DIFFERS) ; DIFFERS (\d+) ;', C.rd('b859_record13.txt'), 'record 13')
+  -    R13 = [l.strip() for l in lines_of('b859_record13.txt') if l.startswith('  ')]
+  -    fn = one(r'THE NEW DRAFTS FOUND: (\d+) OF (\d+) ;', C.rd('b859_drafts_find.txt'), 'the new draft found')
+  -    FN = [l.strip() for l in lines_of('b859_drafts_find.txt') if re.match(r'^  \d\d ', l)]
+  -    fi = one(r'\(17\)\(b\) 14 THE NEW DRAFT FILLED: FILES LEFT FROM THE EARLIER VERSION (\d+) ; SENT (\d+) ; FIELDS CLEARED (\d+) ; READ BACK (SAME|DIFFERS)', C.rd('b859_drafts_fill14.txt'), 'the fill of 14')
+  -    CL = ([re.sub(r'^.*CLEARED, BY NAME: ', '', l).strip() for l in lines_of('b859_drafts_fill14.txt') if 'CLEARED, BY NAME: ' in l] or ['NONE'])[0]
+  -    rl = one(r'THE RELATIONS SET AGAIN: (\d+) ; NOT SET (\d+) ; A RELATION TO A REPLACED DRAFT STILL STANDING (\d+) ;', C.rd('b859_drafts_rels.txt'), 'the relations')
+  -    RLR = [m.group(1) for m in (re.match(r'^  (\d\d) -- SIDE-lv-conservation_v0\.19\.0, references: ', l) for l in lines_of('b859_drafts_rels.txt')) if m]
+  -    d1 = one(r'\(17\)\(b\) THE REPLACED DRAFT: DELETED (\d+) OF (\d+) ;', C.rd('b859_drafts_delete.txt'), 'the first delete')
+  -    D1 = [l.strip() for l in lines_of('b859_drafts_delete.txt') if re.match(r'^  \d\d: ', l)]
+  -    rr = one(r'THE DRAFT 14 READ AGAIN: READ BACK (SAME|DIFFERS) \(DIFFERS (\d+)\) ;', C.rd('b859_drafts_reread14.txt'), 'the read again of 14')
+  +    # ### b860: the banks of (17), each by its foot as this act's tools wrote it
+  +    r13 = one(r'\(17\)\(a\) RECORD 13: (PUBLIC|NOT READ)\S* AND (SAME|DIFFERS) ; DIFFERS (\d+) ;', C.rd('b860_record13.txt'), 'record 13')
+  +    R13 = [l.strip() for l in lines_of('b860_record13.txt') if l.startswith('  ')]
+  +    fn = one(r'THE NEW DRAFTS FOUND: (\d+) OF (\d+) ;', C.rd('b860_drafts_find.txt'), 'the new draft found')
+  +    FN = [l.strip() for l in lines_of('b860_drafts_find.txt') if re.match(r'^  \d\d ', l)]
+  +    fi = one(r'\(17\)\(b\) 14 THE NEW DRAFT FILLED: FILES LEFT FROM THE EARLIER VERSION (\d+) ; SENT (\d+) ; FIELDS CLEARED (\d+) ; READ BACK (SAME|DIFFERS)', C.rd('b860_drafts_fill14.txt'), 'the fill of 14')
+  +    CL = ([re.sub(r'^.*CLEARED, BY NAME: ', '', l).strip() for l in lines_of('b860_drafts_fill14.txt') if 'CLEARED, BY NAME: ' in l] or ['NONE'])[0]
+  +    rl = one(r'THE RELATIONS SET AGAIN: (\d+) ; NOT SET (\d+) ; A RELATION TO A REPLACED DRAFT STILL STANDING (\d+) ;', C.rd('b860_drafts_rels.txt'), 'the relations')
+  +    RLR = [m.group(1) for m in (re.match(r'^  (\d\d) -- SIDE-lv-conservation_v0\.19\.0, references: ', l) for l in lines_of('b860_drafts_rels.txt')) if m]
+  +    d1 = one(r'\(17\)\(b\) THE REPLACED DRAFT: DELETED (\d+) OF (\d+) ;', C.rd('b860_drafts_delete.txt'), 'the first delete')
+  +    D1 = [l.strip() for l in lines_of('b860_drafts_delete.txt') if re.match(r'^  \d\d: ', l)]
+  +    rr = one(r'THE DRAFT 14 READ AGAIN: READ BACK (SAME|DIFFERS) \(DIFFERS (\d+)\) ;', C.rd('b860_drafts_reread14.txt'), 'the read again of 14')
+  @@ -200,2 +200,2 @@
+  -    DT = C.rd('b859_drafts.txt')
+  -    dr = one(r'\(17\)\(c\): RECORDS (\d+) ; DRAFTS READ (\d+), NOT READ (\d+) ; READ BACK SAME (\d+), DIFFERS (\d+) ; A DESCRIPTION WITH A TOOL`S WORD (\d+) ; THE LICENCE AT ZENODO`S DEFAULT (\d+) ; EACH A DRAFT NOT PUBLISHED ; RECORD 13 READ AS PUBLISHED: SAME (\d+), DIFFERS (\d+) ; BESIDE b858`S BANK: LINES SAME (\d+), CHANGED (\d+), NEW (\d+) ;', DT, 'the read back')
+  +    DT = C.rd('b860_drafts.txt')
+  +    dr = one(r'\(17\)\(c\): RECORDS (\d+) ; DRAFTS READ (\d+), NOT READ (\d+) ; READ BACK SAME (\d+), DIFFERS (\d+) ; A DESCRIPTION WITH A TOOL`S WORD (\d+) ; THE LICENCE AT ZENODO`S DEFAULT (\d+) ; EACH A DRAFT NOT PUBLISHED ; RECORD 13 READ AS PUBLISHED: SAME (\d+), DIFFERS (\d+) ; BESIDE b859`S BANK: LINES SAME (\d+), CHANGED (\d+), NEW (\d+) ;', DT, 'the read back')
+  @@ -203,2 +203,2 @@
+  -    lo = jl0('b859_ledgerlines.json', {})
+  -    hk = C.rd('b859_hook_control.txt') if os.path.isfile(os.path.join(D, 'b859_hook_control.txt')) else ''
+  +    lo = jl0('b860_ledgerlines.json', {})
+  +    hk = C.rd('b860_hook_control.txt') if os.path.isfile(os.path.join(D, 'b860_hook_control.txt')) else ''
+  @@ -220,3 +220,3 @@
+  -                             rb=(re.sub(r' \[b858: \w+\]$', '', rb[0].split(': ', 1)[1])[:4] if rb else 'NOT READ'),
+  -                             draft='A DRAFT NOT PUBLISHED' in (sd[0] if sd else ''), srch=re.sub(r' \[b858: \w+\]$', '', sr[0].split(': ', 1)[1]) if sr else ('PUBLISHED' if pub else 'NOT READ'),
+  -                             o80=re.sub(r' \[b858: \w+\]$', '', o80[0].split(': ', 1)[1]) if o80 else None))
+  +                             rb=(re.sub(r' \[b859: \w+\]$', '', rb[0].split(': ', 1)[1])[:4] if rb else 'NOT READ'),
+  +                             draft='A DRAFT NOT PUBLISHED' in (sd[0] if sd else ''), srch=re.sub(r' \[b859: \w+\]$', '', sr[0].split(': ', 1)[1]) if sr else ('PUBLISHED' if pub else 'NOT READ'),
+  +                             o80=re.sub(r' \[b859: \w+\]$', '', o80[0].split(': ', 1)[1]) if o80 else None))
+  @@ -243,2 +243,2 @@
+  -        ('(R396)(2)(b)', 'THE LATER PUSHES', 'USED: push-b859-preroot in the relay and the papers, each moved forward, nothing deleted'),
+  -        ('(R396)(2)(c)', 'THE ARMS FOLLOW THE WORDS', 'USED at step zero: the worklist`s arms set to (R469)`s words, the W list banked from them'),
+  +        ('(R396)(2)(b)', 'THE LATER PUSHES', 'USED: push-b860-preroot in the relay and the papers, each moved forward, nothing deleted'),
+  +        ('(R396)(2)(c)', 'THE ARMS FOLLOW THE WORDS', 'USED at step zero: the worklist`s arms set to (R470)`s words, the W list banked from them'),
+  @@ -256,2 +256,2 @@
+  -        ('(R401)(2)(w)', 'A REPAIR IS A FORWARD COMMIT', 'USED: the drafts tool`s comparison beside b858`s bank mended by a forward commit before its next run (9b62c4a9, defects (c)) ; the close mended before its write ; no pushed commit rewritten'),
+  -        ('(R401)(2)(x)', 'A QUESTION THROUGH THE COMPOSER ALONE', 'USED: the root`s question composed and banked before it was put (data/b859_put_<n>.json)'),
+  +        ('(R401)(2)(w)', 'A REPAIR IS A FORWARD COMMIT', 'USED: the drafts tool`s comparison beside b859`s bank mended by a forward commit before its next run (9b62c4a9, defects (c)) ; the close mended before its write ; no pushed commit rewritten'),
+  +        ('(R401)(2)(x)', 'A QUESTION THROUGH THE COMPOSER ALONE', 'USED: the root`s question composed and banked before it was put (data/b860_put_<n>.json)'),
+  @@ -263,1 +263,1 @@
+  -        ('(R403)(2)(af)', 'EACH PART BANKED AND PUSHED BEFORE THE NEXT', 'USED: as (R469)(2)(hl)'),
+  +        ('(R403)(2)(af)', 'EACH PART BANKED AND PUSHED BEFORE THE NEXT', 'USED: as (R470)(2)(hl)'),
+  @@ -266,4 +266,4 @@
+  -        ('(R469)(2)(hk)', 'THE TOOLS', 'USED: the tool of the folders, the drafts tool with its door, its list of one and its search, the ledger-lines tool and the close, carried by the standing carry under this act`s name, each committed before its run but the ledger-lines tool, run dry once before its commit (defects (d)), the two last set at component 4 ; NOT RUN, each not carried: the keys tool, the registry tool, the builder, the re-pin reader, the gate read, the entry tool, the tool for ERRATA, the records tool'),
+  -        ('(R469)(2)(hl)', 'THE PARTS BY (2)(af)', 'USED: (17)(a), (b), (c) and (9), each with its bank committed, its step row and the relay pushed and read back before the next ; the summaries met by part: %s' % PART_SUMMARIES),
+  -        ('(R469)(2)(hm)', 'THE REPEATS RESTATED ; THE ROOT BEFORE THE PAGE', 'USED: restated at step zero and after each summary ; the root`s question put through the composer before this page ; each summary with the call that followed it printed (data/b859_defects.txt, data/b859_events.txt)'),
+  -        ('(R469)(3)(f)', 'THE HOOK, ITS TWO CONTROLS', 'USED at step zero: %s (data/b859_hook_control.txt)' % ('AS WANTED' if 'AS WANTED' in hk and 'NOT AS WANTED' not in hk else 'NOT AS WANTED')),
+  +        ('(R470)(2)(hk)', 'THE TOOLS', 'USED: the tool of the folders, the drafts tool with its door, its list of one and its search, the ledger-lines tool and the close, carried by the standing carry under this act`s name, each committed before its run but the ledger-lines tool, run dry once before its commit (defects (d)), the two last set at component 4 ; NOT RUN, each not carried: the keys tool, the registry tool, the builder, the re-pin reader, the gate read, the entry tool, the tool for ERRATA, the records tool'),
+  +        ('(R470)(2)(hl)', 'THE PARTS BY (2)(af)', 'USED: (17)(a), (b), (c) and (9), each with its bank committed, its step row and the relay pushed and read back before the next ; the summaries met by part: %s' % PART_SUMMARIES),
+  +        ('(R470)(2)(hm)', 'THE REPEATS RESTATED ; THE ROOT BEFORE THE PAGE', 'USED: restated at step zero and after each summary ; the root`s question put through the composer before this page ; each summary with the call that followed it printed (data/b860_defects.txt, data/b860_events.txt)'),
+  +        ('(R470)(3)(f)', 'THE HOOK, ITS TWO CONTROLS', 'USED at step zero: %s (data/b860_hook_control.txt)' % ('AS WANTED' if 'AS WANTED' in hk and 'NOT AS WANTED' not in hk else 'NOT AS WANTED')),
+  @@ -276,2 +276,2 @@
+  -    G = ['%s -- THE CLOSING PAGE, A RECORD CLOSE ((R469)(2), (R390)(2)), THE ONE CLOSING PAGE OF THE ACT (%s ; tools/b859_close.py closing)' % (ACT, now), '',
+  -         '### The ruling (R469), one file: the ruling with its ferry and its texts, 50746 bytes, sha256 921eb4193dba59d5 (data/b859_ferry.txt ; its texts data/b859_texts.txt) ; no part 2 ; nothing beside it.',
+  +    G = ['%s -- THE CLOSING PAGE, A RECORD CLOSE ((R470)(2), (R390)(2)), THE ONE CLOSING PAGE OF THE ACT (%s ; tools/b860_close.py closing)' % (ACT, now), '',
+  +         '### The ruling (R470), one file: the ruling with its ferry and its texts, 50746 bytes, sha256 921eb4193dba59d5 (data/b860_ferry.txt ; its texts data/b860_texts.txt) ; no part 2 ; nothing beside it.',
+  @@ -285,1 +285,1 @@
+  -         '## (1) b858 AT ITS WEIGHT AND THE CORRIGENDUM (data/b859_corrigendum.txt)', '  ' + foot0('b859_corrigendum.txt'), '',
+  +         '## (1) b859 AT ITS WEIGHT AND THE CORRIGENDUM (data/b860_corrigendum.txt)', '  ' + foot0('b860_corrigendum.txt'), '',
+  @@ -287,1 +287,1 @@
+  -         '  THE LEFTOVERS OF b858 BY (1): its last push capture and the appends to this act`s scan bank, each TAKEN at the opening row (relay 14111b91)',
+  +         '  THE LEFTOVERS OF b859 BY (1): its last push capture and the appends to this act`s scan bank, each TAKEN at the opening row (relay 14111b91)',
+  @@ -289,3 +289,3 @@
+  -         '  THE SEARCH OF THE DRAFTS TOOL FOR A CALL THAT NAMES AN ACTION ((2)(hk), data/b859_drafts_search.txt): ' + foot0('b859_drafts_search.txt'),
+  -         '  THE ONE IDENTIFIER IT MAY DELETE: 14 25670749 (data/b859_drafts_dry.txt)',
+  -         '  RECORD 13 ((17)(a), data/b859_record13.txt): %s, and %s beside its folder, DIFFERS %s:' % (r13[0], r13[1], r13[2])]
+  +         '  THE SEARCH OF THE DRAFTS TOOL FOR A CALL THAT NAMES AN ACTION ((2)(hk), data/b860_drafts_search.txt): ' + foot0('b860_drafts_search.txt'),
+  +         '  THE ONE IDENTIFIER IT MAY DELETE: 14 25670749 (data/b860_drafts_dry.txt)',
+  +         '  RECORD 13 ((17)(a), data/b860_record13.txt): %s, and %s beside its folder, DIFFERS %s:' % (r13[0], r13[1], r13[2])]
+  @@ -293,1 +293,1 @@
+  -    G += ['  RECORD 14`S NEW DRAFT ((17)(b), data/b859_drafts_find.txt): FOUND %s of %s' % (fn[0], fn[1])]
+  +    G += ['  RECORD 14`S NEW DRAFT ((17)(b), data/b860_drafts_find.txt): FOUND %s of %s' % (fn[0], fn[1])]
+  @@ -295,8 +295,8 @@
+  -    G += ['    14: the files it brought removed (left %s), the archive sent (%s), each field set from the page text, CLEARED: %s ; read back %s (data/b859_drafts_fill14.txt)' % (fi[0], fi[1], CL, fi[3])]
+  -    G += ['  THE RELATIONS SET AGAIN ((17)(b), data/b859_drafts_rels.txt): %s set, %s not set, %s to the replaced draft left ; in records %s' % (rl[0], rl[1], rl[2], ', '.join(RLR) or 'NONE')]
+  -    G += ['  THE REPLACED DRAFT OF RECORD 14 ((17)(b)): the first send (data/b859_drafts_delete.txt) deleted %s of %s:' % (d1[0], d1[1])] + ['    ' + x for x in D1]
+  -    G += ['    the new draft read again alone (data/b859_drafts_reread14.txt): %s, DIFFERS %s ; the first send`s refusal a read of the draft that did not come back, not a difference' % (rr[0], rr[1])]
+  -    d2 = one(r'\(17\)\(b\) THE REPLACED DRAFT: DELETED (\d+) OF (\d+) ;', C.rd('b859_drafts_delete2.txt'), 'the second delete')
+  -    D2 = [l.strip() for l in lines_of('b859_drafts_delete2.txt') if re.match(r'^  \d\d: ', l)]
+  -    G += ['    the second send (data/b859_drafts_delete2.txt): deleted %s of %s, the drafts whose reads did not come back counted as holders by the tool`s guard:' % (d2[0], d2[1])] + ['    ' + x for x in D2]
+  -    G += ['    Zenodo read again by one draft (data/b859_drafts_reread17.txt): ' + foot0('b859_drafts_reread17.txt')]
+  +    G += ['    14: the files it brought removed (left %s), the archive sent (%s), each field set from the page text, CLEARED: %s ; read back %s (data/b860_drafts_fill14.txt)' % (fi[0], fi[1], CL, fi[3])]
+  +    G += ['  THE RELATIONS SET AGAIN ((17)(b), data/b860_drafts_rels.txt): %s set, %s not set, %s to the replaced draft left ; in records %s' % (rl[0], rl[1], rl[2], ', '.join(RLR) or 'NONE')]
+  +    G += ['  THE REPLACED DRAFT OF RECORD 14 ((17)(b)): the first send (data/b860_drafts_delete.txt) deleted %s of %s:' % (d1[0], d1[1])] + ['    ' + x for x in D1]
+  +    G += ['    the new draft read again alone (data/b860_drafts_reread14.txt): %s, DIFFERS %s ; the first send`s refusal a read of the draft that did not come back, not a difference' % (rr[0], rr[1])]
+  +    d2 = one(r'\(17\)\(b\) THE REPLACED DRAFT: DELETED (\d+) OF (\d+) ;', C.rd('b860_drafts_delete2.txt'), 'the second delete')
+  +    D2 = [l.strip() for l in lines_of('b860_drafts_delete2.txt') if re.match(r'^  \d\d: ', l)]
+  +    G += ['    the second send (data/b860_drafts_delete2.txt): deleted %s of %s, the drafts whose reads did not come back counted as holders by the tool`s guard:' % (d2[0], d2[1])] + ['    ' + x for x in D2]
+  +    G += ['    Zenodo read again by one draft (data/b860_drafts_reread17.txt): ' + foot0('b860_drafts_reread17.txt')]
+  @@ -306,1 +306,1 @@
+  -          '  THE READ BACK ((17)(c), data/b859_drafts.txt): ' + foot0('b859_drafts.txt'),
+  +          '  THE READ BACK ((17)(c), data/b860_drafts.txt): ' + foot0('b860_drafts.txt'),
+  @@ -309,1 +309,1 @@
+  -          '  THIS ACT`S LEDGER LINE ((9)): %s' % (' ; '.join('[%s] ENTERED, OPEN_TRAILS.md :%d' % (r['key'], r['ot_line']) for r in lo.get('rows', [])) or 'NOT ENTERED: ' + foot0('b859_ledgerlines.txt')),
+  +          '  THIS ACT`S LEDGER LINE ((9)): %s' % (' ; '.join('[%s] ENTERED, OPEN_TRAILS.md :%d' % (r['key'], r['ot_line']) for r in lo.get('rows', [])) or 'NOT ENTERED: ' + foot0('b860_ledgerlines.txt')),
+  @@ -311,2 +311,2 @@
+  -          '  THE CORRIGENDUM LINES (ml) TO (mn): ENTERED in data/b859_corrigendum.txt, as (1) above',
+  -          '  THE ENTRIES OF [W]: banked at data/b859_author_words.txt before any clause resting on one ; none struck',
+  +          '  THE CORRIGENDUM LINES (ml) TO (mn): ENTERED in data/b860_corrigendum.txt, as (1) above',
+  +          '  THE ENTRIES OF [W]: banked at data/b860_author_words.txt before any clause resting on one ; none struck',
+  @@ -315,1 +315,1 @@
+  -          '  THE LIST OF (3)(d): data/b859_writes_after_lock.txt, banked at step zero',
+  +          '  THE LIST OF (3)(d): data/b860_writes_after_lock.txt, banked at step zero',
+  @@ -327,2 +327,2 @@
+  -          '  events %d (data/b859_events.txt) ; defects %d (data/b859_defects.txt), lettered %s' % (len(ev), len(df), ', '.join(df) or 'NONE'),
+  -          '  the misses: data/b859_misses.txt', '',
+  +          '  events %d (data/b860_events.txt) ; defects %d (data/b860_defects.txt), lettered %s' % (len(ev), len(df), ', '.join(df) or 'NONE'),
+  +          '  the misses: data/b860_misses.txt', '',
+  @@ -330,1 +330,1 @@
+  -          '  (N1) %s -- record 13 %s and %s beside its folder, its identifier the one b858 reserved (data/b859_record13.txt)' % ('HOLDS' if r13[0] == 'PUBLIC' and r13[1] == 'SAME' else 'DOES NOT HOLD', r13[0], r13[1]),
+  +          '  (N1) %s -- record 13 %s and %s beside its folder, its identifier the one b859 reserved (data/b860_record13.txt)' % ('HOLDS' if r13[0] == 'PUBLIC' and r13[1] == 'SAME' else 'DOES NOT HOLD', r13[0], r13[1]),
+  @@ -344,1 +344,1 @@
+  -          '  4. On each draft, before you press anything, look at: the title and the version ; the creator (your name and identifier) and the affiliation SIDE Door research laboratory ; the licence ; the files listed ; and THE DESCRIPTION, which on each kernel is the one reticent sentence b858 set. On the kernels with a public record (05, 11, 14, 19) the page says it is a new version of that record.',
+  +          '  4. On each draft, before you press anything, look at: the title and the version ; the creator (your name and identifier) and the affiliation SIDE Door research laboratory ; the licence ; the files listed ; and THE DESCRIPTION, which on each kernel is the one reticent sentence b859 set. On the kernels with a public record (05, 11, 14, 19) the page says it is a new version of that record.',
+  @@ -352,1 +352,1 @@
+  -          '### ### **b859 CLOSED AS A RECORD CLOSE: (17)(a) RECORD 13 %s AND %s ; (17)(b) RECORD 14`S NEW DRAFT FOUND %s OF 1, FILLED, READ %s ; RELATIONS SET AGAIN %s IN RECORDS %s, TO THE REPLACED DRAFT LEFT %s ; THE REPLACED DRAFT DELETED %s OF 1 ; (17)(c) READ BACK SAME %s OF %s DRAFTS, DIFFERS %s, A TOOL`S WORD %s, RECORD 13 AS PUBLISHED SAME %s ; NOTHING PUBLISHED BY THE SEAT ; LEDGER LINES %d ; THE PAGE AT HOUR %.2f OF %.2f WITH THE WAITS APART.**' % (
+  +          '### ### **b860 CLOSED AS A RECORD CLOSE: (17)(a) RECORD 13 %s AND %s ; (17)(b) RECORD 14`S NEW DRAFT FOUND %s OF 1, FILLED, READ %s ; RELATIONS SET AGAIN %s IN RECORDS %s, TO THE REPLACED DRAFT LEFT %s ; THE REPLACED DRAFT DELETED %s OF 1 ; (17)(c) READ BACK SAME %s OF %s DRAFTS, DIFFERS %s, A TOOL`S WORD %s, RECORD 13 AS PUBLISHED SAME %s ; NOTHING PUBLISHED BY THE SEAT ; LEDGER LINES %d ; THE PAGE AT HOUR %.2f OF %.2f WITH THE WAITS APART.**' % (
+
+### ### **CARRIED tools/b860_close.py ; LINES 377 ; CHANGED BY THE SUBSTITUTION 76 ; REPAIR SPANS AT b859 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**

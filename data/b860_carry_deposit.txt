@@ -1,0 +1,261 @@
+b860 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b859_deposit.py -> tools/b860_deposit.py (2026-12-27T19:06:59Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b859 -> b860, b858 -> b859, R469 -> R470, R468 -> R469); 1869 lines, 90 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b859_tool_repairs.txt AND data/b859_repairdiff_deposit.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b859; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 2
+  :1324 data/b859_relations.txt (the source line cited data/b858_deposit_folders.txt, data/b858_relations.txt)
+  :1324 data/b859_deposit_folders.txt (the source line cited data/b858_deposit_folders.txt, data/b858_relations.txt)
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b859_deposit.py
+  +++ tools/b860_deposit.py
+  @@ -2,1 +2,1 @@
+  -"""tools/b859_deposit.py -- b859, (R469)(17): THE DEPOSIT MADE READY FOR THE AUTHOR'S HAND. Written at step zero, committed before its run
+  +"""tools/b860_deposit.py -- b860, (R470)(17): THE DEPOSIT MADE READY FOR THE AUTHOR'S HAND. Written at step zero, committed before its run
+  @@ -4,1 +4,1 @@
+  -New at this act ((R469)(2): "its last part, (17), is new at this act and its tool is written at step zero and run dry there").
+  +New at this act ((R470)(2): "its last part, (17), is new at this act and its tool is written at step zero and run dry there").
+  @@ -34,1 +34,1 @@
+  -  python -X utf8 -u tools/b859_deposit.py <part> [KERNEL] [write]
+  +  python -X utf8 -u tools/b860_deposit.py <part> [KERNEL] [write]
+  @@ -55,2 +55,2 @@
+  -import b855_records as REC   # noqa: E402  b855's records tool, a library here: its scan, its archive, its licence and README readers ((R469)(2)(he): the records tool is not run; b859 step zero set back from the carry's shift, the file b858 imported)
+  -import b859_worklist as WL   # noqa: E402  SP, the scratch folder in its reader form
+  +import b855_records as REC   # noqa: E402  b855's records tool, a library here: its scan, its archive, its licence and README readers ((R470)(2)(he): the records tool is not run; b860 step zero set back from the carry's shift, the file b859 imported)
+  +import b860_worklist as WL   # noqa: E402  SP, the scratch folder in its reader form
+  @@ -58,1 +58,1 @@
+  -ACT, NL = 'b859', '\n'
+  +ACT, NL = 'b860', '\n'
+  @@ -60,5 +60,5 @@
+  -KTREES = os.path.join(D, 'b859_kernel_trees.txt')
+  -FOLDB = os.path.join(D, 'b859_deposit_folders.txt')
+  -WORK = os.path.join(WL.SP, 'b859_deposit_work')
+  -OUTF = os.path.join(WL.SP, 'b859_deposit')        # ### the folders of (17)(d): in the seat's scratch, outside every repository
+  -PAGE_TEXTS = os.path.join(D, 'b858_page_texts.txt')   # ### b859 step zero mend: the page texts the delivery brought at b858; this act brings none
+  +KTREES = os.path.join(D, 'b860_kernel_trees.txt')
+  +FOLDB = os.path.join(D, 'b860_deposit_folders.txt')
+  +WORK = os.path.join(WL.SP, 'b860_deposit_work')
+  +OUTF = os.path.join(WL.SP, 'b860_deposit')        # ### the folders of (17)(d): in the seat's scratch, outside every repository
+  +PAGE_TEXTS = os.path.join(D, 'b859_page_texts.txt')   # ### b860 step zero mend: the page texts the delivery brought at b859; this act brings none
+  @@ -68,1 +68,1 @@
+  -# ### b859 component 5, THE AUTHOR'S ANSWER to the one question of (17)(a) (2026-12-26T17:10:51Z, data/b859_author_answers.txt :8, amendment
+  +# ### b860 component 5, THE AUTHOR'S ANSWER to the one question of (17)(a) (2026-12-26T17:10:51Z, data/b860_author_answers.txt :8, amendment
+  @@ -74,1 +74,1 @@
+  -CITED = {'SIDE-kernel': 'v1.12', 'SIDE-cosmo': 'v0.3.1', 'SIDE-trivium': 'v0.1.2', 'SIDE-grh-transfer': 'v0.5.1'}   # ### the tags the papers cite (data/b859_records.txt (4)(a))
+  +CITED = {'SIDE-kernel': 'v1.12', 'SIDE-cosmo': 'v0.3.1', 'SIDE-trivium': 'v0.1.2', 'SIDE-grh-transfer': 'v0.5.1'}   # ### the tags the papers cite (data/b860_records.txt (4)(a))
+  @@ -163,1 +163,1 @@
+  -    wants = (want,) if isinstance(want, str) else tuple(want)   # ### b859 component 5: one kind, or the kinds the author's answer names
+  +    wants = (want,) if isinstance(want, str) else tuple(want)   # ### b860 component 5: one kind, or the kinds the author's answer names
+  @@ -205,1 +205,1 @@
+  -        gone = plan.get('host', {}).get(f, lines if want == 'host_folder' else [])   # ### b859 component 5: a host folder line removed, a previous name replaced
+  +        gone = plan.get('host', {}).get(f, lines if want == 'host_folder' else [])   # ### b860 component 5: a host folder line removed, a previous name replaced
+  @@ -227,1 +227,1 @@
+  -ESC = re.compile(r'\\([\\`*_{}\[\]()#+\-.!|~<>])')   # ### b859 step zero mend: Markdown's backslash escapes, read as their character outside code
+  +ESC = re.compile(r'\\([\\`*_{}\[\]()#+\-.!|~<>])')   # ### b860 step zero mend: Markdown's backslash escapes, read as their character outside code
+  @@ -231,1 +231,1 @@
+  -    # ### b859 step zero mend (the dry trial of 08:57:16Z, read by the seat at its pictures): an escaped bar \| printed with its backslash;
+  +    # ### b860 step zero mend (the dry trial of 08:57:16Z, read by the seat at its pictures): an escaped bar \| printed with its backslash;
+  @@ -334,1 +334,1 @@
+  -           'th,td{border:1px solid #777;padding:2px 4px;vertical-align:top;text-align:left;overflow-wrap:break-word;word-break:normal;hyphens:manual}'   # ### b859 step zero mend: anywhere broke words in a narrow column (the Glossary's terms), break-word keeps each word whole where it fits
+  +           'th,td{border:1px solid #777;padding:2px 4px;vertical-align:top;text-align:left;overflow-wrap:break-word;word-break:normal;hyphens:manual}'   # ### b860 step zero mend: anywhere broke words in a narrow column (the Glossary's terms), break-word keeps each word whole where it fits
+  @@ -394,1 +394,1 @@
+  -                ('a Markdown escape left as source', re.compile(r'\\[|*_`#\[\]]')),   # ### b859 step zero mend
+  +                ('a Markdown escape left as source', re.compile(r'\\[|*_`#\[\]]')),   # ### b860 step zero mend
+  @@ -467,1 +467,1 @@
+  -         'DESCRIPTION:', rec['description'].rstrip(NL), '', 'RELATIONS, in words, by data/b859_relations.txt, no identifier of a record not yet made:']
+  +         'DESCRIPTION:', rec['description'].rstrip(NL), '', 'RELATIONS, in words, by data/b860_relations.txt, no identifier of a record not yet made:']
+  @@ -569,1 +569,1 @@
+  -        # (c2) b859 component 5, the author's answer: a kernel whose change takes both kinds -- its host folder line removed and its previous
+  +        # (c2) b860 component 5, the author's answer: a kernel whose change takes both kinds -- its host folder line removed and its previous
+  @@ -595,1 +595,1 @@
+  -            # ### b859 step zero mend: two tables planted; the escaped bars read as bars in the copy, and the raw print reads the escape left
+  +            # ### b860 step zero mend: two tables planted; the escaped bars read as bars in the copy, and the raw print reads the escape left
+  @@ -615,1 +615,1 @@
+  -        # ### b859 step zero mend: the first dry (08:54:00Z) wanted the kind `account` at a line that plants the previous name, which the scan
+  +        # ### b860 step zero mend: the first dry (08:54:00Z) wanted the kind `account` at a line that plants the previous name, which the scan
+  @@ -640,1 +640,1 @@
+  -    out('b859 -- (R469)(17): THE DEPOSIT MADE READY, THE PART `%s` (tools/b859_deposit.py, %s)%s' % (part, utc(), '' if write_it else ' -- DRY'))
+  +    out('b860 -- (R470)(17): THE DEPOSIT MADE READY, THE PART `%s` (tools/b860_deposit.py, %s)%s' % (part, utc(), '' if write_it else ' -- DRY'))
+  @@ -671,2 +671,2 @@
+  -        # ### b859 component 5, on the author's answer (ANSWER): the plan read at the cited tag; `apply ... write` makes the change in the
+  -        # ### kernel's working tree, on the act's push-b859-* branch checked out at the cited tag's commit with the tree clean, and nothing else
+  +        # ### b860 component 5, on the author's answer (ANSWER): the plan read at the cited tag; `apply ... write` makes the change in the
+  +        # ### kernel's working tree, on the act's push-b860-* branch checked out at the cited tag's commit with the tree clean, and nothing else
+  @@ -704,1 +704,1 @@
+  -    if part == 'descs':   # ### b859 (R469)(17)(a): the fourteen descriptions in the page texts, word for word from the delivery's file; dry plants first
+  +    if part == 'descs':   # ### b860 (R470)(17)(a): the fourteen descriptions in the page texts, word for word from the delivery's file; dry plants first
+  @@ -710,1 +710,1 @@
+  -    if part in ('names', 'pages'):   # ### b858's (17)(a), (b), (c): NOT RUN at b859
+  +    if part in ('names', 'pages'):   # ### b859's (17)(a), (b), (c): NOT RUN at b860
+  @@ -721,1 +721,1 @@
+  -        if part == 'check856':   # ### b859 (17)(d): the check of b858's (17)(d) run again over the folders in their lasting place
+  +        if part == 'check856':   # ### b860 (17)(d): the check of b859's (17)(d) run again over the folders in their lasting place
+  @@ -729,1 +729,1 @@
+  -# ---------------------------------------------------------------- b859 component 5A: (17)(a) banked, (17)(b), (17)(c), (17)(d)
+  +# ---------------------------------------------------------------- b860 component 5A: (17)(a) banked, (17)(b), (17)(c), (17)(d)
+  @@ -733,6 +733,6 @@
+  -KROWS = os.path.join(D, 'b858_records_kernels.json')   # ### b859 step zero set: the records banks are b858's; this act makes none ((R469)(2)(hb))
+  -PROWS = os.path.join(D, 'b858_records_papers.json')
+  -MROW = os.path.join(D, 'b858_records_monograph.json')
+  -RELJ = os.path.join(D, 'b858_relations.json')
+  -MLIST = os.path.join(D, 'b858_monograph_files_list.txt')
+  -# ### b859 component 5A, THE COPIES READ BY HAND (19:55Z run, each reading printed at the seat with its digits masked): the tool's reading
+  +KROWS = os.path.join(D, 'b859_records_kernels.json')   # ### b860 step zero set: the records banks are b859's; this act makes none ((R470)(2)(hb))
+  +PROWS = os.path.join(D, 'b859_records_papers.json')
+  +MROW = os.path.join(D, 'b859_records_monograph.json')
+  +RELJ = os.path.join(D, 'b859_relations.json')
+  +MLIST = os.path.join(D, 'b859_monograph_files_list.txt')
+  +# ### b860 component 5A, THE COPIES READ BY HAND (19:55Z run, each reading printed at the seat with its digits masked): the tool's reading
+  @@ -789,2 +789,2 @@
+  -    """(17)(a) banked and (17)(b): data/b859_kernel_trees.txt"""
+  -    L = ['b859 -- (R469)(17)(a) AND (b): THE KERNELS` TREES AND THE LICENCE FILES (tools/b859_deposit.py licences, %s)' % utc(), '',
+  +    """(17)(a) banked and (17)(b): data/b860_kernel_trees.txt"""
+  +    L = ['b860 -- (R470)(17)(a) AND (b): THE KERNELS` TREES AND THE LICENCE FILES (tools/b860_deposit.py licences, %s)' % utc(), '',
+  @@ -792,1 +792,1 @@
+  -    L.append('## (17)(a) THE FOUR KERNELS OF THE AUTHOR`S ANSWER (data/b859_author_answers.txt :8): "Option 1, and a fourth commit and tag in SIDE-grh-transfer for its one README line, on the same terms."')
+  +    L.append('## (17)(a) THE FOUR KERNELS OF THE AUTHOR`S ANSWER (data/b860_author_answers.txt :8): "Option 1, and a fourth commit and tag in SIDE-grh-transfer for its one README line, on the same terms."')
+  @@ -831,1 +831,1 @@
+  -    L.append('## (17)(b) THE LICENCE FILES, one row a kernel of (16) at the tag that deposits (the records bank`s reading at the tag, data/b859_records_kernels.json, '
+  +    L.append('## (17)(b) THE LICENCE FILES, one row a kernel of (16) at the tag that deposits (the records bank`s reading at the tag, data/b860_records_kernels.json, '
+  @@ -911,1 +911,1 @@
+  -    """(17)(d): one folder a record in the scratch; the bank data/b859_deposit_folders.txt, no folder and no path"""
+  +    """(17)(d): one folder a record in the scratch; the bank data/b860_deposit_folders.txt, no folder and no path"""
+  @@ -921,2 +921,2 @@
+  -    B = ['b859 -- (R469)(17)(d): ONE FOLDER A RECORD, MADE READY FOR THE AUTHOR`S HAND (tools/b859_deposit.py folders, %s)' % utc(), '',
+  -         '### one block a record, in the order of opening of data/b859_relations.txt ((5)(b): the kernels, then the papers, then the monograph`s new version);',
+  +    B = ['b860 -- (R470)(17)(d): ONE FOLDER A RECORD, MADE READY FOR THE AUTHOR`S HAND (tools/b860_deposit.py folders, %s)' % utc(), '',
+  +         '### one block a record, in the order of opening of data/b860_relations.txt ((5)(b): the kernels, then the papers, then the monograph`s new version);',
+  @@ -933,1 +933,1 @@
+  -        # ### b859 component 5A mend (the 19:59Z run): the records tool's make_archive removes by its own rm_tree, which takes its own work
+  +        # ### b860 component 5A mend (the 19:59Z run): the records tool's make_archive removes by its own rm_tree, which takes its own work
+  @@ -1036,1 +1036,1 @@
+  -    L = ['## (17)(d) THE CHECK (tools/b859_deposit.py check, %s)' % utc()]
+  +    L = ['## (17)(d) THE CHECK (tools/b860_deposit.py check, %s)' % utc()]
+  @@ -1078,2 +1078,2 @@
+  -# ---------------------------------------------------------------- b859 (R469)(17): THE FOLDERS COMPLETED
+  -# ### Set at b859 step zero from (R469)(17), committed before its run. The folders of b858 found by size and sha256 against b858's bank and taken;
+  +# ---------------------------------------------------------------- b860 (R470)(17): THE FOLDERS COMPLETED
+  +# ### Set at b860 step zero from (R470)(17), committed before its run. The folders of b859 found by size and sha256 against b859's bank and taken;
+  @@ -1083,6 +1083,6 @@
+  -# ### fields of every page text set alike under one heading in one order; (d) the bank data/b859_deposit_folders.txt in b858's form, each cell
+  -# ### SAME or CHANGED beside b858's bank. `complete` alone is dry: it reads, sets in memory and prints, and writes nothing; `complete write` writes.
+  -FOLDB855 = os.path.join(D, 'b858_deposit_folders.txt')
+  -FOLDB856 = os.path.join(D, 'b859_deposit_folders.txt')
+  -SRC855 = os.path.join(WL.SP, 'b858_deposit')
+  -INBOX = os.path.join(WL.SP, 'b859_in')
+  +# ### fields of every page text set alike under one heading in one order; (d) the bank data/b860_deposit_folders.txt in b859's form, each cell
+  +# ### SAME or CHANGED beside b859's bank. `complete` alone is dry: it reads, sets in memory and prints, and writes nothing; `complete write` writes.
+  +FOLDB855 = os.path.join(D, 'b859_deposit_folders.txt')
+  +FOLDB856 = os.path.join(D, 'b860_deposit_folders.txt')
+  +SRC855 = os.path.join(WL.SP, 'b859_deposit')
+  +INBOX = os.path.join(WL.SP, 'b860_in')
+  @@ -1090,1 +1090,1 @@
+  -AFFIL = 'SIDE Door research laboratory'   # ### (R469)(17)(c), the author's word [W37]
+  +AFFIL = 'SIDE Door research laboratory'   # ### (R470)(17)(c), the author's word [W37]
+  @@ -1094,1 +1094,1 @@
+  -# ### b859 (17)(a), THE RESIDUE READ BY HAND (the dry of 22:32:27Z): the one line of A Place to Stand the matcher read as not held, :475,
+  +# ### b860 (17)(a), THE RESIDUE READ BY HAND (the dry of 22:32:27Z): the one line of A Place to Stand the matcher read as not held, :475,
+  @@ -1104,1 +1104,1 @@
+  -    # ### b859 step zero set back from the carry's shift: the folders stand in b856's lasting place, changed there by (R469)(17) alone
+  +    # ### b860 step zero set back from the carry's shift: the folders stand in b856's lasting place, changed there by (R470)(17) alone
+  @@ -1143,1 +1143,1 @@
+  -    # ### b859 step zero mend (the dry of 22:28:59Z, its residue read by hand at 12 lines): the copy's text read in its compatibility form, so
+  +    # ### b860 step zero mend (the dry of 22:28:59Z, its residue read by hand at 12 lines): the copy's text read in its compatibility form, so
+  @@ -1191,1 +1191,1 @@
+  -    L = ['FIELDS, ALIKE AT EVERY RECORD ((R469)(17)(c)), in one order:',
+  +    L = ['FIELDS, ALIKE AT EVERY RECORD ((R470)(17)(c)), in one order:',
+  @@ -1248,1 +1248,1 @@
+  -    out('  THE FOLDERS OF b858 FOUND: %d of %d records ; FILES EQUAL TO b858`S BANK BY SIZE AND SHA256 %d ; ABSENT OR DIFFERING %d%s' % (
+  +    out('  THE FOLDERS OF b859 FOUND: %d of %d records ; FILES EQUAL TO b859`S BANK BY SIZE AND SHA256 %d ; ABSENT OR DIFFERING %d%s' % (
+  @@ -1251,1 +1251,1 @@
+  -        out('### ### **(17): A FOLDER OF b858 ABSENT OR DIFFERING: NOTHING TAKEN ; the folders are made again by the part `folders` from the banks and the trees, as b858 made them.**')
+  +        out('### ### **(17): A FOLDER OF b859 ABSENT OR DIFFERING: NOTHING TAKEN ; the folders are made again by the part `folders` from the banks and the trees, as b859 made them.**')
+  @@ -1323,2 +1323,2 @@
+  -    L = ['b859 -- (R469)(17): THE FOLDERS COMPLETED, ONE A RECORD (tools/b859_deposit.py complete, %s)' % utc(), '',
+  -         '### one block a record, in the order of opening of data/b858_relations.txt, in b858`s form (data/b858_deposit_folders.txt), each cell SAME or CHANGED beside it;',
+  +    L = ['b860 -- (R470)(17): THE FOLDERS COMPLETED, ONE A RECORD (tools/b860_deposit.py complete, %s)' % utc(), '',
+  +         '### one block a record, in the order of opening of data/b859_relations.txt, in b859`s form (data/b859_deposit_folders.txt), each cell SAME or CHANGED beside it;',
+  @@ -1326,1 +1326,1 @@
+  -         '### the folders of b858 found in the seat`s scratch, each file equal to b858`s bank, and taken; kept in a place of the seat`s that outlasts the session, outside every repository.',
+  +         '### the folders of b859 found in the seat`s scratch, each file equal to b859`s bank, and taken; kept in a place of the seat`s that outlasts the session, outside every repository.',
+  @@ -1365,1 +1365,1 @@
+  -                L.append(l + ' -- CHANGED: b858`s line; the delivered copy read at this act, by the line above')
+  +                L.append(l + ' -- CHANGED: b859`s line; the delivered copy read at this act, by the line above')
+  @@ -1381,1 +1381,1 @@
+  -    L.append('### ### **(17): RECORDS %d ; FOLDERS OF b858 TAKEN %d, MADE AGAIN 0 ; FILES SAME %d ; PRINTABLE COPIES PLACED %d ; PAGE TEXTS CHANGED %d OF %d ; NAMES NOT FOUND %d ; '
+  +    L.append('### ### **(17): RECORDS %d ; FOLDERS OF b859 TAKEN %d, MADE AGAIN 0 ; FILES SAME %d ; PRINTABLE COPIES PLACED %d ; PAGE TEXTS CHANGED %d OF %d ; NAMES NOT FOUND %d ; '
+  @@ -1405,1 +1405,1 @@
+  -    out('### written: data/b859_deposit_folders.txt, %d bytes, sha256 %s' % (len(t.encode('utf-8')), sha(t.encode('utf-8'))[:16]))
+  +    out('### written: data/b860_deposit_folders.txt, %d bytes, sha256 %s' % (len(t.encode('utf-8')), sha(t.encode('utf-8'))[:16]))
+  @@ -1409,2 +1409,2 @@
+  -# ---------------------------------------------------------------- b859 (R469)(17)(a) AND THE PAGE TEXTS OF (b) AND (c)
+  -# ### Set at b859 step zero from (R469)(17), committed before its run. `names` alone is dry: it reads the public record, sets each copy in memory,
+  +# ---------------------------------------------------------------- b860 (R470)(17)(a) AND THE PAGE TEXTS OF (b) AND (c)
+  +# ### Set at b860 step zero from (R470)(17), committed before its run. `names` alone is dry: it reads the public record, sets each copy in memory,
+  @@ -1416,2 +1416,2 @@
+  -NAMESB = os.path.join(D, 'b859_names.txt')
+  -PAGESB = os.path.join(D, 'b859_pages.txt')
+  +NAMESB = os.path.join(D, 'b860_names.txt')
+  +PAGESB = os.path.join(D, 'b860_pages.txt')
+  @@ -1428,1 +1428,1 @@
+  -KNOWN_LOST = {APTS: {475}}              # ### b858 (17)(a): the line read by hand, set in the copy at its page, C1,...,Cn for its subscripts
+  +KNOWN_LOST = {APTS: {475}}              # ### b859 (17)(a): the line read by hand, set in the copy at its page, C1,...,Cn for its subscripts
+  @@ -1430,3 +1430,3 @@
+  -               'repository ignores and by no Lean file.')   # ### (R469)(17)(c), in its words
+  -LIC_LINE = ('  LICENCE: MIT License (set on the record by the author`s word for b859, (R469)(17)(b); the kernel holds no licence file at the tag, '
+  -            'one owed at its next tag, (R469)(12))')
+  +               'repository ignores and by no Lean file.')   # ### (R470)(17)(c), in its words
+  +LIC_LINE = ('  LICENCE: MIT License (set on the record by the author`s word for b860, (R470)(17)(b); the kernel holds no licence file at the tag, '
+  +            'one owed at its next tag, (R470)(12))')
+  @@ -1504,1 +1504,1 @@
+  -    hp, pdf, prof = os.path.join(WORK, 'page_%s.html' % tag), os.path.join(WORK, 'copy_%s.pdf' % tag), os.path.join(WORK, 'browser_profile_b859')
+  +    hp, pdf, prof = os.path.join(WORK, 'page_%s.html' % tag), os.path.join(WORK, 'copy_%s.pdf' % tag), os.path.join(WORK, 'browser_profile_b860')
+  @@ -1535,1 +1535,1 @@
+  -    # ### b859 step zero mend (the dry of 01:34:55Z, record 22, and its control, b855's copy of the same paper with no name, reading 4 such
+  +    # ### b860 step zero mend (the dry of 01:34:55Z, record 22, and its control, b855's copy of the same paper with no name, reading 4 such
+  @@ -1566,1 +1566,1 @@
+  -    L = ['b859 -- (R469)(17)(a): THE AUTHOR`S NAME AND IDENTIFIER IN THE DEPOSIT COPY OF EACH OF THE TWENTY PAPERS, AND EACH PRINTABLE COPY MADE AGAIN (tools/b859_deposit.py names, %s)' % utc(), '',
+  +    L = ['b860 -- (R470)(17)(a): THE AUTHOR`S NAME AND IDENTIFIER IN THE DEPOSIT COPY OF EACH OF THE TWENTY PAPERS, AND EACH PRINTABLE COPY MADE AGAIN (tools/b860_deposit.py names, %s)' % utc(), '',
+  @@ -1570,1 +1570,1 @@
+  -         '### no value, no folder and no path. The folders stand in b858`s lasting place.', '']
+  +         '### no value, no folder and no path. The folders stand in b859`s lasting place.', '']
+  @@ -1641,1 +1641,1 @@
+  -                len(R['miss']), R['prose'], (' (by hand %d, read so at b858)' % len(KNOWN_LOST[fname])) if fname in KNOWN_LOST else '',
+  +                len(R['miss']), R['prose'], (' (by hand %d, read so at b859)' % len(KNOWN_LOST[fname])) if fname in KNOWN_LOST else '',
+  @@ -1680,1 +1680,1 @@
+  -        # ### b859 component 1 mend (the write of 01:53:48Z stopped at record 21's backup, a path past the host's 260 characters, record 20
+  +        # ### b860 component 1 mend (the write of 01:53:48Z stopped at record 21's backup, a path past the host's 260 characters, record 20
+  @@ -1704,1 +1704,1 @@
+  -        out('### written: data/b859_names.txt, %d bytes, sha256 %s ; the folders` files written %d, removed %d, each read back equal ; the copies before kept in the work folder' % (
+  +        out('### written: data/b860_names.txt, %d bytes, sha256 %s ; the folders` files written %d, removed %d, each read back equal ; the copies before kept in the work folder' % (
+  @@ -1713,2 +1713,2 @@
+  -    L = ['b859 -- (R469)(17)(b) AND (c): THE PAGE TEXTS OF THE FOURTEEN KERNELS WITH NO LICENCE FILE AND OF SIDE-kernel (tools/b859_deposit.py pages, %s)' % utc(), '',
+  -         '### each page text in b858`s lasting place; its licence line set, or the sentence added after the description`s last; no other character changed; no folder and no path.', '']
+  +    L = ['b860 -- (R470)(17)(b) AND (c): THE PAGE TEXTS OF THE FOURTEEN KERNELS WITH NO LICENCE FILE AND OF SIDE-kernel (tools/b860_deposit.py pages, %s)' % utc(), '',
+  +         '### each page text in b859`s lasting place; its licence line set, or the sentence added after the description`s last; no other character changed; no folder and no path.', '']
+  @@ -1767,1 +1767,1 @@
+  -        out('### written: data/b859_pages.txt, %d bytes, sha256 %s ; page texts written %d' % (len(t.encode('utf-8')), sha(t.encode('utf-8'))[:16], len(W)))
+  +        out('### written: data/b860_pages.txt, %d bytes, sha256 %s ; page texts written %d' % (len(t.encode('utf-8')), sha(t.encode('utf-8'))[:16], len(W)))
+  @@ -1771,3 +1771,3 @@
+  -DESCB = os.path.join(D, 'b859_descriptions.txt')
+  -DESCSB = os.path.join(D, 'b859_descs.txt')
+  -FOURTEEN = ('01', '02', '03', '04', '05', '06', '08', '09', '10', '15', '16', '17', '18', '19')   # ### (R469)(17)(a), by order of opening
+  +DESCB = os.path.join(D, 'b860_descriptions.txt')
+  +DESCSB = os.path.join(D, 'b860_descs.txt')
+  +FOURTEEN = ('01', '02', '03', '04', '05', '06', '08', '09', '10', '15', '16', '17', '18', '19')   # ### (R470)(17)(a), by order of opening
+  @@ -1796,1 +1796,1 @@
+  -    """(R469)(17)(a): in the page text of each of the fourteen, the description set word for word from the delivery's file by its title;
+  +    """(R470)(17)(a): in the page text of each of the fourteen, the description set word for word from the delivery's file by its title;
+  @@ -1803,1 +1803,1 @@
+  -    L = ['b859 -- (R469)(17)(a): THE FOURTEEN DESCRIPTIONS IN THE PAGE TEXTS, WORD FOR WORD FROM data/b859_descriptions.txt (tools/b859_deposit.py descs, %s)' % utc(), '',
+  +    L = ['b860 -- (R470)(17)(a): THE FOURTEEN DESCRIPTIONS IN THE PAGE TEXTS, WORD FOR WORD FROM data/b860_descriptions.txt (tools/b860_deposit.py descs, %s)' % utc(), '',
+  @@ -1845,1 +1845,1 @@
+  -        out('### written: data/b859_descs.txt, %d bytes, sha256 %s ; page texts written %d, each read back equal' % (len(t.encode('utf-8')), sha(t.encode('utf-8'))[:16], len(W)))
+  +        out('### written: data/b860_descs.txt, %d bytes, sha256 %s ; page texts written %d, each read back equal' % (len(t.encode('utf-8')), sha(t.encode('utf-8'))[:16], len(W)))
+
+### ### **CARRIED tools/b860_deposit.py ; LINES 1869 ; CHANGED BY THE SUBSTITUTION 90 ; REPAIR SPANS AT b859 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**
