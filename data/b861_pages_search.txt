@@ -1,0 +1,27 @@
+b861 -- (R471)(2)(hq): THE SEARCH OF THE PAGES TOOL BY ITS SYNTAX TREE, BEFORE ITS RUN (2026-12-27T22:12:50Z ; tools/b861_pages.py search ; the tool`s sha256 54cc410c26d84cbd)
+
+## THE PLACES A COMMAND IS SENT: 3
+  :100 in call() subprocess.run a list built by its caller
+  :275 in make() subprocess.run the literal ['git', 'rev-parse', 'HEAD']
+  :276 in make() subprocess.run the literal ['git', 'ls-tree', '--name-only', 'HEAD']
+## THE CALLS THROUGH call(): 4
+  :152 in listing() gh repo list ; its literal words ['gh', 'repo', 'list', '<Name>', '--limit', '400', '--json', 'name,visibility,description,homepageUrl'] ; AS WANTED
+  :279 in make() gh api PATCH ; its repository through target() 1 ; its fields ['has_issues', 'description', 'homepage'] ; AS WANTED
+  :265 in make() OTHER ; its literal words ['<NOT A LIST>'] ; NOT AS WANTED
+  :307 in about() gh api PATCH ; its repository through target() 1 ; its fields ['description', 'homepage'] ; AS WANTED
+## THE VISITOR`S REQUESTS (urllib Request): 1, each with its headers ["{'User-Agent': UA}"] and its method ["'GET'"]
+
+## EACH ACTION (2)(hq) FORBIDS, SEARCHED IN EVERY STRING OF THE TOOL BUT THIS SEARCH`S OWN AND THE DOCSTRINGS
+  a change of visibility                             0 
+  a delete of a repository, branch, tag or release   0 
+  a default branch                                   0 
+  a collaborator                                     0 
+  a rule                                             0 
+  a secret                                           0 
+  a webhook                                          0 
+  a page setting                                     0 
+  a push to a repository that exists                 0 
+  a credential                                       0 
+  the one push the tool makes: gh repo create --push, in make() alone (0), after the listing reads no repository of the account`s name, to the repository it has just made
+
+### ### **THE SEARCH OF THE PAGES TOOL BY ITS SYNTAX TREE: COMMANDS SENT IN 3 PLACE(S), EACH IN call() OR A READ OF THE SCRATCH CLONE ; CALLS THROUGH call() 4, NOT AS WANTED 1 ; A STRING THAT NAMES A FORBIDDEN ACTION 0 ; THE PUSH ONE, OF THE NEW REPOSITORY.**
