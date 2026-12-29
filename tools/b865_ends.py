@@ -15,7 +15,7 @@ THE ZEROS. zeta_K: b800's route by its own call, b800_pencil.zero_list(445). L(s
 second value (the sign of (sqrt 23/2pi)^s Gamma(s) L(s, psi) sqrt(cosh(pi r)/pi) at 1/2 + ir, from the evaluation that gives R), on a grid of
 step STEP = 0.0125 from 0, each sign change halved to 1e-9 by b800_pencil.sgn; the count read against theta(445)/pi + S(445), theta the argument
 of (sqrt 23/2pi)^s Gamma(s) at 1/2 + 445i and S by continuous variation of the argument of L(s, psi) (b800_pencil.parts' second value) from
-real part 3 to 1/2 in 600 steps, as b800_pencil.s_chi reads it for L(s, chi_-23): COMPLETE within 0.05; else the grid halved and the count read
+real part 2.5 to 1/2 in 600 steps (the seat's setting at S_FROM, equal to the variation from 3), as b800_pencil.s_chi reads it for L(s, chi_-23): COMPLETE within 0.05; else the grid halved and the count read
 again, to a step of 1/1600 and no further, then NOT COMPLETE.
 
 WHAT IT CALLS: the evaluators of tools/b800_pencil.py as they stand (setup, parts, R, pair, sgn, golden_ext, zero_list, interval, refine,
@@ -70,6 +70,10 @@ TOL = 1e-9
 EDGE = 1e-6
 COUNT_TOL = 0.05
 S_STEPS = 600
+# ### THE SEAT'S SETTING (17)(b): the pencil's evaluator refuses |Re s - 1/2| above 2 (b789's T4 bound), so the variation of the argument of
+# ### L(s, psi) is begun at real part 2.5, not 3: on [2.5, 3] the real part of L(s, psi) stays positive (|L - 1| <= sum over n >= 2 of d(n) n^-2.5
+# ### = zeta(2.5)^2 - 1 < 0.80), so the argument there stays in (-pi/2, pi/2) and the principal value at 2.5 is the value the variation from 3 gives.
+S_FROM = 2.5
 CHUNK = 5.0
 WORKERS = 4
 BUDGET = 480
@@ -211,7 +215,7 @@ def theta_psi(t):
 def s_psi(t, steps=S_STEPS):
     prev, tot = None, 0.0
     for k in range(steps + 1):
-        v = P.parts(23, complex(3.0 - 2.5 * k / steps, t))[1]
+        v = P.parts(23, complex(S_FROM - (S_FROM - 0.5) * k / steps, t))[1]
         a_ = math.atan2(v.imag, v.real)
         if prev is None:
             tot = a_
@@ -284,7 +288,7 @@ def zeros(_dry=False):
     L = ['%s -- (R475)(17)(b): THE ZEROS BELOW 445 (tools/b865_ends.py zeros, %s ; the lists in the unit files, quoted nowhere)' % (ACT, utc()), '',
          '## zeta_K: by b800`s route, b800_pencil.zero_list(445): of zeta %d (by Arb, by index) ; of L(s, chi_-23) %d by the sign of its Hardy Z, against theta(445)/pi + S(445) for it %.4f: %s' % (
              Z['n_zeta'], Z['n_chi'], Z['want'], 'COMPLETE' if abs(Z['n_chi'] - Z['want']) < COUNT_TOL else 'NOT COMPLETE'),
-         '## L(s, psi): by the sign of its real form on a grid of step %s from 0 (points %d), each halved to 1e-9: %d ; against theta(445)/pi + S(445) = %.4f (S in %d steps from real part 3): %s ; halvings %d' % (
+         '## L(s, psi): by the sign of its real form on a grid of step %s from 0 (points %d), each halved to 1e-9: %d ; against theta(445)/pi + S(445) = %.4f (S in %d steps from real part 2.5, the seat`s setting, equal to the variation from 3: Re L(s, psi) > 0 on [2.5, 3]): %s ; halvings %d' % (
              step, pts, len(lz), want, S_STEPS, complete, halvings),
          '## the intervals between neighbouring zeros of zeta_K %d ; with no zero of L(s, psi) between %d ; with one or more %d' % (iz, iz0, iz - iz0),
          '## the pairs of neighbouring zeros of L(s, psi) %d ; with no zero of zeta_K between %d (b800`s 683 less 482: 201)' % (pl, pl0),
