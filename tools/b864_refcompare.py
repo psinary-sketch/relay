@@ -254,7 +254,7 @@ def run(mode):
         # ### Riemann Zeros (data/b864_editions.json, its first row), its title holding the word "Simplicity" (b822's line read "Pair")
         # ### b864, (R474)(2)(dd): the first paper of part 2 is Invariance Barriers in Analytic Number Theory (data/b864_editions.json, its
         # ### first row), its title holding the word "Invariance" (b822's line read "Simplicity")
-        lab = 'Control' if ACC else 'Place'   # ### b864: the first paper of part 2 is A Place to Stand (data/b864_editions.json, its first row; b835's line read "Weil"; b864 the same first paper)
+        lab = 'Control' if ACC else 'Weil'   # ### b864 component 2: the first paper of part 2 is the criterion paper (data/b864_editions.json, its first row), its title holding the word "Weil"; the first write (19:03:41Z) read this control NOT AS WANTED on the carried "Place" and wrote nothing. As carried: the first paper of part 2 is A Place to Stand (data/b864_editions.json, its first row; b835's line read "Weil"; b864 the same first paper)
         case(not pairs(dict(label='PATHS'), t0n, e0['edition']) and pairs(dict(label=lab), t0n, e0['edition']),
              'PLANTED: the label PATHS does not pair with the first paper (%s), the label %s does' % (t0n, lab))
     case(RW.find_rows('- A. Watkins, *A t*, 2004. Read whole.', ['Watkins'], [('b0', 'SRC-1', 'Watkins, A t (2004)')]) == [('b0', 'SRC-1', 'BY ITS AUTHORS AND YEAR')],
