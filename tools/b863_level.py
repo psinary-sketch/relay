@@ -155,7 +155,7 @@ def level(send_writes):
     dr = sum(1 for r in rows if r['state'].startswith('DRY: WOULD'))
     bad = [r for r in rows if r['state'].startswith('NOT LEVELLED')]
     by1 = sum(1 for r in rows if r.get('count') == 1 and (r['state'].startswith('MOVED') or r['state'].startswith('DRY')))
-    w = [s for s, snd in SENT if s.startswith(('merge', 'fetch origin main'))]
+    w = [s for s, snd in SENT if s.startswith(('merge --ff-only', 'fetch origin main:main'))]   # ### b863: the fast-forward calls alone, not the merge-base reads (the dry run's 34 counted them)
     L.append('### ### **THE CLONES%s: LEVEL ALREADY %d ; %s %d (BY ONE COMMIT %d) ; NOT LEVELLED %d%s ; THE FAST-FORWARD CALLS %s %d.**' % (
         '' if send_writes else ' (DRY)', lv, 'MOVED FORWARD' if send_writes else 'WOULD MOVE FORWARD', mv if send_writes else dr, by1, len(bad),
         (' (' + ' ; '.join('%s: %s' % (r['repo'], r['state']) for r in bad) + ')') if bad else '', 'SENT' if send_writes else 'PRINTED, NOT SENT', len(w)))
@@ -234,7 +234,7 @@ if __name__ == '__main__':
     mode = sys.argv[1] if len(sys.argv) > 1 else ''
     if mode == 'search':
         t, b, w = search()
-        write_bank('b863_level_search.txt', t)
+        write_bank(sys.argv[2] if len(sys.argv) > 2 and re.match(r'^b863_level_search_\d\.txt$', sys.argv[2]) else 'b863_level_search.txt', t)
     elif mode == 'dry':
         t, rows = level(False)
         print(t)
