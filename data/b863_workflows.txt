@@ -1,0 +1,15 @@
+b863 -- (R473)(15), N7: THE WORKFLOWS A PUSH BEGAN IN SIDE-cosmo, PRINTED BY NAME, NEITHER AWAITED NOR ACTED ON (scratch wf863.py)
+
+### one listing of the runs by gh run list (a read); each workflow file`s trigger read at the commit placed 5864fec7a591; nothing dispatched, re-run or cancelled.
+
+## THE RUNS AT THE COMMIT PLACED (gh run list exit 0, 5 listed, 2 at 5864fec7a591)
+  Lean Action CI ; event push ; status in_progress (as listed, not awaited) ; begun 2026-12-29T06:31:39Z
+  Lean Action CI ; event push ; status in_progress (as listed, not awaited) ; begun 2026-12-29T06:31:37Z
+
+## THE WORKFLOW FILES AT THE COMMIT, EACH BY ITS TRIGGER
+  build-module.yml: on: | workflow_dispatch: | inputs: | ref: | description: "the commit SHA or branch to build" | required: true | target: | description: "the lake target to build" | required: true | permissions: | cont
+  create-release.yml: on: | push: | branches: | - 'main' | - 'master' | paths: | - 'lean-toolchain'
+  lean_action_ci.yml: on: | push: | pull_request: | workflow_dispatch: | # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages | permissions: | contents: read # Read access to repository contents | pag
+  update.yml: on: | # schedule:             # Sets a schedule to trigger the workflow | #   - cron: "0 8 * * *" # Every day at 08:00 AM UTC (see https://docs.github.com/en/actions/writing-workflows/choosing-when-yo
+
+### ### **THE WORKFLOWS BEGUN AT THE PUSH: 2 (Lean Action CI) ; A RELEASE WORKFLOW BEGUN 0 ; NONE AWAITED, NONE ACTED ON.**
