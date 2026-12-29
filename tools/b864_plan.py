@@ -926,9 +926,13 @@ def scan820(write_it):
     out('  THE NAMES READ AT THE RUN: private %d (%s) ; the papers` top folders %d (%s) ; ledger files %d and the catalogue (%s) ; stems in words %d (%s)' % (
         len(priv), ', '.join(priv), len(tops), ', '.join(tops), len(files) - len(cats), ', '.join(cats), len(words), ', '.join(words)))
     # ### the twenty inside now, each equal to its source at the papers' HEAD; the twenty after, each its edition
-    _r, ch = git(CLONE, 'rev-parse', '--short=8', 'HEAD')
+    # ### b864 component 3 mend: the first scan (19:41:14Z, data/b864_reader_scan.txt) ran after the entries of (6), which (3)(e) puts after
+    # ### it, and read the twenty inside at the gated HEAD 5245fb3a, the editions already in their sources' places: NOT AS WANTED, table D not
+    # ### read. "The twenty as they stand inside now" is read at f35f3f15, the gated main before this act's entries, each from its blob.
+    INSIDE_AT = 'f35f3f15'
+    _r, ch = git(CLONE, 'rev-parse', '--short=8', INSIDE_AT)
     _r, pph = git(PP, 'rev-parse', '--short=8', 'HEAD')
-    _r, names = git(CLONE, 'ls-tree', '--name-only', 'HEAD')
+    _r, names = git(CLONE, 'ls-tree', '--name-only', INSIDE_AT)
     inside = sorted(x for x in names.split(NL) if x.endswith('.md') and x not in NOT_PAPERS)
     eds = [e for e in json.load(io.open(EDS820, encoding='utf-8'))['papers'] if e.get('verdict') == 'EQUAL']
     bysrc = dict((os.path.basename(e['source']), e) for e in eds)
@@ -945,7 +949,7 @@ def scan820(write_it):
     EXCL_IN, EXCL_SRC = None, None   # ### b864 ((R474)(2)(hz)): "THE SOURCE OF EACH PAPER is the edition that stands inside"; no paper takes an exception
     out('  SET BY (2)(hz): each of the three sources is the paper inside, read against itself at the papers` HEAD ; the seventeen with no key stand as they are')
     for f in inside:
-        b = open(os.path.join(CLONE, f), 'rb').read()
+        b = subprocess.run(['git', '-C', CLONE, 'show', '%s:%s' % (INSIDE_AT, f)], capture_output=True).stdout
         NOW[f] = b.decode('utf-8')
         e = bysrc.get(EXCL_SRC if f == EXCL_IN else f)
         if not e:
