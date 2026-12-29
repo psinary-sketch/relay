@@ -34,10 +34,10 @@ import hostmask as HM       # noqa: E402
 NL = '\n'
 OT = 'OPEN_TRAILS.md'
 D = os.path.join(RELAY, 'data')
-OT_END = 21068   # ### b863 component 3: OPEN_TRAILS ends with b862's [L1] at :21068 (read at component 3)
-OT_LAST = "[L1] THE ACCOUNT'S PUBLIC FRONT PAGE AND THE ABOUT LINES OF THE DEPOSIT'S PUBLIC REPOSITORIES"   # ### b862's [L1]
-TEXTS_SHA = '1f8e2835'
-L1_HEAD = "[L1] THE OPENING OF EACH KERNEL'S README AND THE LICENCE FILES"
+OT_END = 21070   # ### b863 component 3: OPEN_TRAILS ends with b862's [L1] at :21070 (read at component 3)
+OT_LAST = "[L1] THE OPENING OF EACH KERNEL'S README AND THE LICENCE FILES"   # ### b862's [L1]
+TEXTS_SHA = 'a3e1d5dd'
+L1_HEAD = "[L1] THE OPENING OF SIDE-cosmo's README PLACED AND THE ACT ROOT OF b862"
 CLAUSE = 'Entered under `(R473)`(9).'
 
 
@@ -73,15 +73,19 @@ def own(case):
     nm = one('b863_names.txt', r'THE NAMES: CITES (\d+) ; AT ITS LINE (\d+) ; AT ANOTHER LINE (\d+) ; NOT FOUND (\d+) ; THE CONTROLS AS WANTED (\d+) OF (\d+)\.', 'the names, (17)(b)')
     rb = one('b863_readback.txt', r'THE READ BACK: KERNELS PLACED (\d+) ; README SAME (\d+) OF \d+ ; LICENSE ANSWERS (\d+) OF \d+ ; THE NEW TAG LISTED AT ITS COMMIT (\d+) OF \d+ ; THE WRITTEN TAG UNMOVED (\d+) OF \d+\.', 'the read back, (17)(d)')
     jn = one('b863_readmes.txt', r'THE OPENINGS AND THE LICENCE FILES: PLACED (\d+) OF (\d+) ; NOT PLACED (\d+)\.', 'the whole, (17)(d)')
-    if not all([st, nm, rb, jn]):
+    lv = one('b863_level.txt', r'THE CLONES: LEVEL ALREADY (\d+) ; MOVED FORWARD (\d+) \(BY ONE COMMIT (\d+)\) ; NOT LEVELLED (\d+) ;', 'the clones, (17)(e)')
+    rt = one('act_roots.txt', r'(?m)^b862 ([0-9a-f]{64}) (56e30717[0-9a-f]{56})$', 'the root b862 carries, (17)(f)')
+    if not all([st, nm, rb, jn, lv, rt]):
         return []
-    F1 = (" THE SEAT'S FIGURES FROM THE BANKS: kernels public %s of %s, the tag to be cut free %s; placed %s of %s, each one commit of README.md "
-          "with LICENSE where it was added or set, pushed with no force, its next tag cut at it and pushed, no tag that stood moved; not placed %s, SIDE-cosmo, "
-          "its default branch ahead of its written tag by a path other than a README, a licence file or a file of notes (relay `data/b863_stands.txt`, "
-          "`data/b863_readmes.txt`). Names cited %s, at their line %s, at another line %s, not found %s, the controls as wanted %s of %s "
-          "(relay `data/b863_names.txt`). Read back as a visitor reads it: README same %s, LICENSE answering %s, the new tag listed at its commit %s, "
-          "the written tag unmoved %s (relay `data/b863_readback.txt`). %s" % (
-              st[0], st[1], st[2], jn[0], jn[1], jn[2], nm[0], nm[1], nm[2], nm[3], nm[4], nm[5], rb[1], rb[2], rb[3], rb[4], CLAUSE))
+    F1 = (" THE SEAT'S FIGURES FROM THE BANKS: SIDE-cosmo public %s of %s, its default branch ahead of v0.3.1 by AGENTS.md and README.md alone, "
+          "the tag v0.3.2 free %s; placed %s of %s, one commit of README.md pushed with no force and v0.3.2 cut at it and pushed, LICENSE standing, "
+          "no tag that stood moved; not placed %s (relay `data/b863_stands.txt`, `data/b863_readmes.txt`). The name cited %s, at its line %s, "
+          "at another line %s, not found %s (relay `data/b863_names.txt`). Read back as a visitor reads it: README same %s, the new tag listed at "
+          "its commit %s, the written tag unmoved %s (relay `data/b863_readback.txt`). The clones of the eighteen: level already %s, moved forward "
+          "%s, by one commit %s, not levelled %s (relay `data/b863_level.txt`). The act root of b862 made, %s, after b861's %s "
+          "(relay `data/act_roots.txt`). %s" % (
+              st[0], st[1], st[2], jn[0], jn[1], jn[2], nm[0], nm[1], nm[2], nm[3], rb[1], rb[3], rb[4],
+              lv[0], lv[1], lv[2], lv[3], rt[0][:8], rt[1][:8], CLAUSE))
     return [('L1', 10, TX[9].rstrip() + ' ' + F1 + ' (relay `data/b863_texts.txt` :10)')]
 
 
