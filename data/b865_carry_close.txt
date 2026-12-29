@@ -1,0 +1,237 @@
+b865 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b864_close.py -> tools/b865_close.py (2026-12-29T21:51:45Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b864 -> b865, b863 -> b864, R474 -> R475, R473 -> R474); 386 lines, 88 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b864_tool_repairs.txt AND data/b864_repairdiff_close.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b864; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 1
+  :317 data/b864_act_root.txt (the source line cited data/b863_act_root.txt)
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b864_close.py
+  +++ tools/b865_close.py
+  @@ -2,3 +2,3 @@
+  -"""tools/b864_close.py -- b864, (R474)(2): THE RECORD CLOSE, AND THE COUNT OF (10).
+  -b864's own: carried from tools/b863_close.py by the standing carry (data/b864_carry_close.txt) and set at component 3 ((R474)(2)(hw)):
+  -b863's closing() read the banks of eighteen kernels; closing() is set to this act's (17): its helpers are kept (the waits from the session
+  +"""tools/b865_close.py -- b865, (R475)(2): THE RECORD CLOSE, AND THE COUNT OF (10).
+  +b865's own: carried from tools/b864_close.py by the standing carry (data/b865_carry_close.txt) and set at component 3 ((R475)(2)(hw)):
+  +b864's closing() read the banks of eighteen kernels; closing() is set to this act's (17): its helpers are kept (the waits from the session
+  @@ -7,2 +7,2 @@
+  -zero, of (17)(a) to (d) for SIDE-cosmo (data/b864_stands, _names, _commits_1, _readback, _readmes, _workflows), of (17)(e)
+  -(data/b864_level.txt and .json), of (17)(f) (data/act_roots.txt's line for b863) and of (9) (data/b864_ledgerlines.json); each clone on
+  +zero, of (17)(a) to (d) for SIDE-cosmo (data/b865_stands, _names, _commits_1, _readback, _readmes, _workflows), of (17)(e)
+  +(data/b865_level.txt and .json), of (17)(f) (data/act_roots.txt's line for b864) and of (9) (data/b865_ledgerlines.json); each clone on
+  @@ -10,2 +10,2 @@
+  -  python -X utf8 -u tools/b864_close.py scans dry|bank
+  -  python -X utf8 -u tools/b864_close.py closing dry|write
+  +  python -X utf8 -u tools/b865_close.py scans dry|bank
+  +  python -X utf8 -u tools/b865_close.py closing dry|write
+  @@ -28,1 +28,1 @@
+  -import b864_worklist as K   # noqa: E402
+  +import b865_worklist as K   # noqa: E402
+  @@ -32,1 +32,1 @@
+  -ACT = 'b864'
+  +ACT = 'b865'
+  @@ -34,5 +34,5 @@
+  -OPENING = '2026-12-29T05:48:39Z'        # ### b864: the opening row, step 1 (relay 93cc0d32)
+  -SCANS = 'b864_close_scans'
+  -CLOSING = 'b864_closing.txt'
+  -HOOK_BANK = 'data/b864_hook_refusals.txt'
+  -GATED_AT = 'f35f3f15'   # ### b864: the gated repository's main at the act's start, which takes nothing at this act ((6), (15))
+  +OPENING = '2026-12-29T05:48:39Z'        # ### b865: the opening row, step 1 (relay 93cc0d32)
+  +SCANS = 'b865_close_scans'
+  +CLOSING = 'b865_closing.txt'
+  +HOOK_BANK = 'data/b865_hook_refusals.txt'
+  +GATED_AT = 'f35f3f15'   # ### b865: the gated repository's main at the act's start, which takes nothing at this act ((6), (15))
+  @@ -40,1 +40,1 @@
+  -D_HEADER = 'No second question'   # ### b864: no question but the root's at this act
+  +D_HEADER = 'No second question'   # ### b865: no question but the root's at this act
+  @@ -46,1 +46,1 @@
+  -RELAY_CAP = 'b864_relay_push-b864-preroot_push_out.txt'
+  +RELAY_CAP = 'b865_relay_push-b865-preroot_push_out.txt'
+  @@ -53,1 +53,1 @@
+  -    'A record or a version at Zenodo for a tag this act or b863 cut: not taken up ; it is the author`s to order ; no call went to Zenodo ((12), (15)).',
+  +    'A record or a version at Zenodo for a tag this act or b864 cut: not taken up ; it is the author`s to order ; no call went to Zenodo ((12), (15)).',
+  @@ -56,1 +56,1 @@
+  -    'The seventeen kernels b863 placed: not taken up ; each took no commit and no tag here, its clone`s main alone moved forward ((12), (17)(e)).',
+  +    'The seventeen kernels b864 placed: not taken up ; each took no commit and no tag here, its clone`s main alone moved forward ((12), (17)(e)).',
+  @@ -62,3 +62,3 @@
+  -    'WHAT (R473)(12) AND THE RULINGS IT NAMES LEAVE stands as written there (data/b863_ferry.txt), one line a matter below ((12)).',
+  -    'The READMEs and the licence files at the kernels` next tags: taken by b863 for 17 of 18 and by this act for SIDE-cosmo ; none carried.',
+  -    'A record or a version at Zenodo for each new tag (b863`s seventeen and v0.3.2): the author`s to order.',
+  +    'WHAT (R474)(12) AND THE RULINGS IT NAMES LEAVE stands as written there (data/b864_ferry.txt), one line a matter below ((12)).',
+  +    'The READMEs and the licence files at the kernels` next tags: taken by b864 for 17 of 18 and by this act for SIDE-cosmo ; none carried.',
+  +    'A record or a version at Zenodo for each new tag (b864`s seventeen and v0.3.2): the author`s to order.',
+  @@ -99,1 +99,1 @@
+  -    L = ['%s -- (R474)(2): THE FERRY SCAN AND THE IDENTIFIER SCAN OVER EVERY BANK THE ACT WRITES (%s; tools/b864_close.py scans)' % (ACT, C.utc()), '',
+  +    L = ['%s -- (R475)(2): THE FERRY SCAN AND THE IDENTIFIER SCAN OVER EVERY BANK THE ACT WRITES (%s; tools/b865_close.py scans)' % (ACT, C.utc()), '',
+  @@ -184,1 +184,1 @@
+  -    price = jl0('b864_price.json', {})
+  +    price = jl0('b865_price.json', {})
+  @@ -189,4 +189,4 @@
+  -    ev = tagged(('b864_events.txt',), r'^    \((\d+)\) ')
+  -    df = tagged(('b864_defects.txt',), r'^    \(([a-z]+)\) ')
+  -    ms = tagged(('b864_misses.txt',), r'^    \((\d+)\) ')
+  -    steps = C.jl('b864_steps.json')['rows']
+  +    ev = tagged(('b865_events.txt',), r'^    \((\d+)\) ')
+  +    df = tagged(('b865_defects.txt',), r'^    \(([a-z]+)\) ')
+  +    ms = tagged(('b865_misses.txt',), r'^    \((\d+)\) ')
+  +    steps = C.jl('b865_steps.json')['rows']
+  @@ -205,2 +205,2 @@
+  -    LVT = C.rd('b864_level.txt')
+  -    E_AT = one(r'tools/b864_level\.py run, (\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ)\)', LVT, 'the levelling run`s time, (e)')
+  +    LVT = C.rd('b865_level.txt')
+  +    E_AT = one(r'tools/b865_level\.py run, (\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ)\)', LVT, 'the levelling run`s time, (e)')
+  @@ -209,2 +209,2 @@
+  -             C.rd('b864_stands.txt'), 'what stands, (a)')
+  -    nm = one(r'THE NAMES: CITES (\d+) ; AT ITS LINE (\d+) ; AT ANOTHER LINE (\d+) ; NOT FOUND (\d+) ;', C.rd('b864_names.txt'), 'the names, (b)')
+  +             C.rd('b865_stands.txt'), 'what stands, (a)')
+  +    nm = one(r'THE NAMES: CITES (\d+) ; AT ITS LINE (\d+) ; AT ANOTHER LINE (\d+) ; NOT FOUND (\d+) ;', C.rd('b865_names.txt'), 'the names, (b)')
+  @@ -212,3 +212,3 @@
+  -             C.rd('b864_readback.txt'), 'the read back, (d)')
+  -    jn = one(r'THE OPENINGS AND THE LICENCE FILES: PLACED (\d+) OF (\d+) ; NOT PLACED (\d+)\.', C.rd('b864_readmes.txt'), 'the whole, (d)')
+  -    p1 = one(r'PART 1: PLACED (\d+) OF (\d+) ; NOT PLACED (\d+)', C.rd('b864_commits_1.txt'), 'part 1, (c)')
+  +             C.rd('b865_readback.txt'), 'the read back, (d)')
+  +    jn = one(r'THE OPENINGS AND THE LICENCE FILES: PLACED (\d+) OF (\d+) ; NOT PLACED (\d+)\.', C.rd('b865_readmes.txt'), 'the whole, (d)')
+  +    p1 = one(r'PART 1: PLACED (\d+) OF (\d+) ; NOT PLACED (\d+)', C.rd('b865_commits_1.txt'), 'part 1, (c)')
+  @@ -216,2 +216,2 @@
+  -    wf = one(r'THE WORKFLOWS BEGUN AT THE PUSH: (\d+) \(([^)]*)\) ; A RELEASE WORKFLOW BEGUN (\d+) ;', C.rd('b864_workflows.txt'), 'the workflows, (d)')
+  -    r862 = [l for l in lines_of('act_roots.txt') if l.startswith('b863 ')]
+  +    wf = one(r'THE WORKFLOWS BEGUN AT THE PUSH: (\d+) \(([^)]*)\) ; A RELEASE WORKFLOW BEGUN (\d+) ;', C.rd('b865_workflows.txt'), 'the workflows, (d)')
+  +    r862 = [l for l in lines_of('act_roots.txt') if l.startswith('b864 ')]
+  @@ -219,8 +219,8 @@
+  -    scan = one(r'\(the scan of the opening: ([^)]*)\)', C.rd('b864_commits_1.txt'), 'the scan of the opening, (c)')
+  -    S = (jl0('b864_stands.json', {}).get('rows') or [{}])[0]
+  -    NMC = (jl0('b864_names.json', {}).get('rows') or [{}])[0].get('cites', [])
+  -    CM = (jl0('b864_commits_1.json', {}).get('rows') or [{}])[0]
+  -    LVR = jl0('b864_level.json', {}).get('rows', [])
+  -    lo = jl0('b864_ledgerlines.json', {})
+  -    hk = C.rd('b864_hook_control.txt') if os.path.isfile(os.path.join(D, 'b864_hook_control.txt')) else ''
+  -    hr = [l for l in lines_of('b864_hook_refusals.txt') if l.strip() and not l.startswith('#')]
+  +    scan = one(r'\(the scan of the opening: ([^)]*)\)', C.rd('b865_commits_1.txt'), 'the scan of the opening, (c)')
+  +    S = (jl0('b865_stands.json', {}).get('rows') or [{}])[0]
+  +    NMC = (jl0('b865_names.json', {}).get('rows') or [{}])[0].get('cites', [])
+  +    CM = (jl0('b865_commits_1.json', {}).get('rows') or [{}])[0]
+  +    LVR = jl0('b865_level.json', {}).get('rows', [])
+  +    lo = jl0('b865_ledgerlines.json', {})
+  +    hk = C.rd('b865_hook_control.txt') if os.path.isfile(os.path.join(D, 'b865_hook_control.txt')) else ''
+  +    hr = [l for l in lines_of('b865_hook_refusals.txt') if l.strip() and not l.startswith('#')]
+  @@ -229,3 +229,3 @@
+  -    b863_head = json.load(io.open(os.path.join(D, 'b863_stands.json'), encoding='utf-8'))
+  -    b863_cosmo = [r for r in b863_head.get('rows', []) if r.get('repo') == 'SIDE-cosmo']
+  -    as_read = bool(b863_cosmo) and b863_cosmo[0].get('head') == S.get('head')
+  +    b864_head = json.load(io.open(os.path.join(D, 'b864_stands.json'), encoding='utf-8'))
+  +    b864_cosmo = [r for r in b864_head.get('rows', []) if r.get('repo') == 'SIDE-cosmo']
+  +    as_read = bool(b864_cosmo) and b864_cosmo[0].get('head') == S.get('head')
+  @@ -236,1 +236,1 @@
+  -             '(recommended where SIDE-cosmo is placed, each clone is level and the root b863 carries is made, (14))')
+  +             '(recommended where SIDE-cosmo is placed, each clone is level and the root b864 carries is made, (14))')
+  @@ -246,1 +246,1 @@
+  -    np_d = 'NOT USED: SIDE-cosmo public, its head as b863 read it, ahead by AGENTS.md and README.md alone, v0.3.2 free, its name found, no push refused' if placed == 1 else 'USED: SIDE-cosmo printed NOT PLACED and carried'
+  +    np_d = 'NOT USED: SIDE-cosmo public, its head as b864 read it, ahead by AGENTS.md and README.md alone, v0.3.2 free, its name found, no push refused' if placed == 1 else 'USED: SIDE-cosmo printed NOT PLACED and carried'
+  @@ -254,2 +254,2 @@
+  -        ('(R396)(2)(b)', 'THE LATER PUSHES', 'USED: push-b864-preroot in the relay, made at step zero and moved forward at each part, and in the papers, made at the ledger commit ; nothing deleted'),
+  -        ('(R396)(2)(c)', 'THE ARMS FOLLOW THE WORDS', 'USED at step zero: the worklist`s arms set to (R474)`s words, the W list banked from them'),
+  +        ('(R396)(2)(b)', 'THE LATER PUSHES', 'USED: push-b865-preroot in the relay, made at step zero and moved forward at each part, and in the papers, made at the ledger commit ; nothing deleted'),
+  +        ('(R396)(2)(c)', 'THE ARMS FOLLOW THE WORDS', 'USED at step zero: the worklist`s arms set to (R475)`s words, the W list banked from them'),
+  @@ -274,1 +274,1 @@
+  -        ('(R403)(2)(af)', 'EACH PART BANKED AND PUSHED BEFORE THE NEXT', 'USED: as (R474)(2)(hx)'),
+  +        ('(R403)(2)(af)', 'EACH PART BANKED AND PUSHED BEFORE THE NEXT', 'USED: as (R475)(2)(hx)'),
+  @@ -277,1 +277,1 @@
+  -        ('(R474)(2)(hw)', 'THE TOOLS', 'USED: the ledger-lines tool, the close and the READMEs tool carried by the standing carry under this act`s name, the READMEs tool set by its two changes printed old and new (data/b864_readmes_set.txt) ; the levelling route written, searched by its syntax tree and run dry first ; each committed before its run, a dry run counted as a run ; '
+  +        ('(R475)(2)(hw)', 'THE TOOLS', 'USED: the ledger-lines tool, the close and the READMEs tool carried by the standing carry under this act`s name, the READMEs tool set by its two changes printed old and new (data/b865_readmes_set.txt) ; the levelling route written, searched by its syntax tree and run dry first ; each committed before its run, a dry run counted as a run ; '
+  @@ -279,3 +279,3 @@
+  -        ('(R474)(2)(hx)', 'THE PARTS', 'USED: SIDE-cosmo (17)(a) to (d), then the clones (17)(e), then the root (17)(f), each with its bank committed, its step row and the relay pushed and read back before the next ; the summaries met by part: %s' % PART_SUMMARIES),
+  -        ('(R474)(2)(hy)', 'THE REPEATS RESTATED ; THE CHAIN READ AND THE RESTATEMENT AFTER EACH SUMMARY', 'USED: restated at step zero and after each summary, late at both (defects (a), (f)) ; the root`s question put through the composer before this page'),
+  -        ('(R474)(3)(f)', 'THE HOOK, ITS TWO CONTROLS', 'USED at step zero: %s (data/b864_hook_control.txt)' % ('AS WANTED' if 'NOT AS WANTED' not in hk and hk else 'NOT AS WANTED')),
+  +        ('(R475)(2)(hx)', 'THE PARTS', 'USED: SIDE-cosmo (17)(a) to (d), then the clones (17)(e), then the root (17)(f), each with its bank committed, its step row and the relay pushed and read back before the next ; the summaries met by part: %s' % PART_SUMMARIES),
+  +        ('(R475)(2)(hy)', 'THE REPEATS RESTATED ; THE CHAIN READ AND THE RESTATEMENT AFTER EACH SUMMARY', 'USED: restated at step zero and after each summary, late at both (defects (a), (f)) ; the root`s question put through the composer before this page'),
+  +        ('(R475)(3)(f)', 'THE HOOK, ITS TWO CONTROLS', 'USED at step zero: %s (data/b865_hook_control.txt)' % ('AS WANTED' if 'NOT AS WANTED' not in hk and hk else 'NOT AS WANTED')),
+  @@ -285,3 +285,3 @@
+  -    G = ['%s -- THE CLOSING PAGE, A RECORD CLOSE ((R474)(2), (R390)(2)), THE ONE CLOSING PAGE OF THE ACT (%s ; tools/b864_close.py closing)' % (ACT, now), '',
+  -         '### The ruling (R474), one file: the ruling with its ferry and its texts, 57371 bytes, sha256 70746a55 (data/b864_ferry.txt ; its texts data/b864_texts.txt) ; '
+  -         'no file beside it ; SIDE-cosmo`s opening its block of b863`s openings file (data/b863_openings.md, 30007 bytes, sha256 8e1b9b52) ; no part 2.',
+  +    G = ['%s -- THE CLOSING PAGE, A RECORD CLOSE ((R475)(2), (R390)(2)), THE ONE CLOSING PAGE OF THE ACT (%s ; tools/b865_close.py closing)' % (ACT, now), '',
+  +         '### The ruling (R475), one file: the ruling with its ferry and its texts, 57371 bytes, sha256 70746a55 (data/b865_ferry.txt ; its texts data/b865_texts.txt) ; '
+  +         'no file beside it ; SIDE-cosmo`s opening its block of b864`s openings file (data/b864_openings.md, 30007 bytes, sha256 8e1b9b52) ; no part 2.',
+  @@ -295,1 +295,1 @@
+  -         '## (1) b863 AT ITS WEIGHT AND THE CORRIGENDUM (data/b864_corrigendum.txt)', '  ' + foot0('b864_corrigendum.txt'), '',
+  +         '## (1) b864 AT ITS WEIGHT AND THE CORRIGENDUM (data/b865_corrigendum.txt)', '  ' + foot0('b865_corrigendum.txt'), '',
+  @@ -297,8 +297,8 @@
+  -         '  THE LEFTOVERS OF b863 BY (1): its last push capture, its hook refusals and the appends to its scan bank, each TAKEN at the opening row (relay 93cc0d32) ; its root`s parts bank TAKEN at relay ea5627ce and its root banks, untracked, rewritten by its root route at (17)(f)',
+  -         '  THE SEARCH OF THE READMEs TOOL ((2)(hw)) (data/b864_readmes_search.txt): ' + foot0('b864_readmes_search.txt'),
+  -         '  ITS DRY RUN (data/b864_readmes_dry.txt): ' + foot0('b864_readmes_dry.txt'),
+  -         '  THE SEARCH OF THE LEVELLING ROUTE, before its mend (data/b864_level_search.txt): ' + foot0('b864_level_search.txt'),
+  -         '    after its mend (data/b864_level_search_2.txt): ' + foot0('b864_level_search_2.txt'),
+  -         '  ITS DRY RUN (data/b864_level_dry.txt): ' + foot0('b864_level_dry.txt') + ' (its count of fast-forward calls read the merge-base reads among them: defects (d), mended before the run)',
+  -         '  SIDE-cosmo BY (17)(a) (data/b864_stands.txt): %s ; its head %s, %s ; ahead of v0.3.1 by %s commits, the paths that differ %s ; v0.3.1 at %s beside data/b860_deposited.txt %s ; v0.3.2 %s' % (
+  -             S.get('public_listing'), S.get('head', '')[:8], 'AS b863 READ IT' if as_read else 'MOVED', S.get('ahead_commits'), S.get('paths_differ'),
+  +         '  THE LEFTOVERS OF b864 BY (1): its last push capture, its hook refusals and the appends to its scan bank, each TAKEN at the opening row (relay 93cc0d32) ; its root`s parts bank TAKEN at relay ea5627ce and its root banks, untracked, rewritten by its root route at (17)(f)',
+  +         '  THE SEARCH OF THE READMEs TOOL ((2)(hw)) (data/b865_readmes_search.txt): ' + foot0('b865_readmes_search.txt'),
+  +         '  ITS DRY RUN (data/b865_readmes_dry.txt): ' + foot0('b865_readmes_dry.txt'),
+  +         '  THE SEARCH OF THE LEVELLING ROUTE, before its mend (data/b865_level_search.txt): ' + foot0('b865_level_search.txt'),
+  +         '    after its mend (data/b865_level_search_2.txt): ' + foot0('b865_level_search_2.txt'),
+  +         '  ITS DRY RUN (data/b865_level_dry.txt): ' + foot0('b865_level_dry.txt') + ' (its count of fast-forward calls read the merge-base reads among them: defects (d), mended before the run)',
+  +         '  SIDE-cosmo BY (17)(a) (data/b865_stands.txt): %s ; its head %s, %s ; ahead of v0.3.1 by %s commits, the paths that differ %s ; v0.3.1 at %s beside data/b860_deposited.txt %s ; v0.3.2 %s' % (
+  +             S.get('public_listing'), S.get('head', '')[:8], 'AS b864 READ IT' if as_read else 'MOVED', S.get('ahead_commits'), S.get('paths_differ'),
+  @@ -306,2 +306,2 @@
+  -         '  BY (17)(b) (data/b864_names.txt): cites %s ; at its line %s ; at another line %s ; not found %s ; %s' % (nm + ('; '.join('%s %s :%s %s' % (c.get('name'), c.get('file'), c.get('line'), c.get('state')) for c in NMC),)),
+  -         '  BY (17)(c) (data/b864_commits_1.txt): part 1 placed %s of %s, not placed %s ; the commit %s, its paths %s, the licence file %s, the tag %s CUT at it and pushed, v0.3.1 %s' % (
+  +         '  BY (17)(b) (data/b865_names.txt): cites %s ; at its line %s ; at another line %s ; not found %s ; %s' % (nm + ('; '.join('%s %s :%s %s' % (c.get('name'), c.get('file'), c.get('line'), c.get('state')) for c in NMC),)),
+  +         '  BY (17)(c) (data/b865_commits_1.txt): part 1 placed %s of %s, not placed %s ; the commit %s, its paths %s, the licence file %s, the tag %s CUT at it and pushed, v0.3.1 %s' % (
+  @@ -309,1 +309,1 @@
+  -         '  BY (17)(d) (data/b864_readback.txt): README %s at v0.3.2 as a visitor reads it ; the licence file NOT READ BACK (it stood outside the commit, the read back reading a licence file only where the commit holds one: LICENSE answers %s of %s) ; the new tag listed at its commit %s of %s ; the written tag unmoved %s of %s' % (
+  +         '  BY (17)(d) (data/b865_readback.txt): README %s at v0.3.2 as a visitor reads it ; the licence file NOT READ BACK (it stood outside the commit, the read back reading a licence file only where the commit holds one: LICENSE answers %s of %s) ; the new tag listed at its commit %s of %s ; the written tag unmoved %s of %s' % (
+  @@ -311,1 +311,1 @@
+  -         '  THE WORKFLOWS THE PUSH BEGAN, BY NAME ALONE (data/b864_workflows.txt): %s run(s) of %s, at the push of the branch and of the tag ; a release workflow begun %s ; neither awaited nor acted on' % wf,
+  +         '  THE WORKFLOWS THE PUSH BEGAN, BY NAME ALONE (data/b865_workflows.txt): %s run(s) of %s, at the push of the branch and of the tag ; a release workflow begun %s ; neither awaited nor acted on' % wf,
+  @@ -313,1 +313,1 @@
+  -         '  BY (17)(e), EACH OF THE EIGHTEEN CLONES (data/b864_level.txt):']
+  +         '  BY (17)(e), EACH OF THE EIGHTEEN CLONES (data/b865_level.txt):']
+  @@ -317,3 +317,3 @@
+  -          '  BY (17)(f), THE ROOT b863 CARRIES: %s' % ('MADE, %s, after b861`s %s (data/act_roots.txt ; data/b863_act_root.txt ; relay 7c37797e)' % (root862[1][:8], root862[2][:8]) if root862 else 'NOT MADE'),
+  -          '    whether one root covers both acts: NO, the route`s to say ; the root route makes one root an act, its line in data/act_roots.txt named by the act ; b863`s root was made under b863`s name and over its banks, and b864`s is made at this close under its own',
+  -          '  THIS ACT`S LEDGER LINE ((9)): %s' % (' ; '.join('[%s] ENTERED, OPEN_TRAILS.md :%d' % (r['key'], r['ot_line']) for r in lo.get('rows', [])) or 'NOT ENTERED: ' + foot0('b864_ledgerlines.txt')),
+  +          '  BY (17)(f), THE ROOT b864 CARRIES: %s' % ('MADE, %s, after b861`s %s (data/act_roots.txt ; data/b864_act_root.txt ; relay 7c37797e)' % (root862[1][:8], root862[2][:8]) if root862 else 'NOT MADE'),
+  +          '    whether one root covers both acts: NO, the route`s to say ; the root route makes one root an act, its line in data/act_roots.txt named by the act ; b864`s root was made under b864`s name and over its banks, and b865`s is made at this close under its own',
+  +          '  THIS ACT`S LEDGER LINE ((9)): %s' % (' ; '.join('[%s] ENTERED, OPEN_TRAILS.md :%d' % (r['key'], r['ot_line']) for r in lo.get('rows', [])) or 'NOT ENTERED: ' + foot0('b865_ledgerlines.txt')),
+  @@ -321,2 +321,2 @@
+  -          '  THE CORRIGENDUM LINES (my) TO (nc): ENTERED in data/b864_corrigendum.txt, as (1) above',
+  -          '  THE ENTRIES OF [W]: banked at data/b864_author_words.txt before any clause resting on one ; none struck',
+  +          '  THE CORRIGENDUM LINES (my) TO (nc): ENTERED in data/b865_corrigendum.txt, as (1) above',
+  +          '  THE ENTRIES OF [W]: banked at data/b865_author_words.txt before any clause resting on one ; none struck',
+  @@ -325,1 +325,1 @@
+  -          '  THE LIST OF (3)(d): data/b864_writes_after_lock.txt, banked at step zero',
+  +          '  THE LIST OF (3)(d): data/b865_writes_after_lock.txt, banked at step zero',
+  @@ -339,1 +339,1 @@
+  -          '  events %d (data/b864_events.txt) ; defects %d (data/b864_defects.txt), lettered %s ; the hook`s refusals %d (data/b864_hook_refusals.txt)' % (
+  +          '  events %d (data/b865_events.txt) ; defects %d (data/b865_defects.txt), lettered %s ; the hook`s refusals %d (data/b865_hook_refusals.txt)' % (
+  @@ -341,1 +341,1 @@
+  -          '  the misses %d (data/b864_misses.txt), each with the reading taken' % len(ms), '',
+  +          '  the misses %d (data/b865_misses.txt), each with the reading taken' % len(ms), '',
+  @@ -345,1 +345,1 @@
+  -              'AS b863 READ IT' if as_read else 'MOVED', S.get('ahead_commits'), S.get('paths_differ'), 'FREE' if S.get('new_free_remote') else 'TAKEN'),
+  +              'AS b864 READ IT' if as_read else 'MOVED', S.get('ahead_commits'), S.get('paths_differ'), 'FREE' if S.get('new_free_remote') else 'TAKEN'),
+  @@ -348,1 +348,1 @@
+  -          '  (N4) %s -- the clones: level already %s, moved forward %s, not levelled %s ; the seventeen b863 placed each by one commit: %d of 17' % (
+  +          '  (N4) %s -- the clones: level already %s, moved forward %s, not levelled %s ; the seventeen b864 placed each by one commit: %d of 17' % (
+  @@ -350,1 +350,1 @@
+  -          '  (N5) %s -- the root b863 carries %s' % ('HOLDS' if root862 else 'DOES NOT HOLD', 'MADE, %s' % root862[1][:8] if root862 else 'NOT MADE'),
+  +          '  (N5) %s -- the root b864 carries %s' % ('HOLDS' if root862 else 'DOES NOT HOLD', 'MADE, %s' % root862[1][:8] if root862 else 'NOT MADE'),
+  @@ -356,1 +356,1 @@
+  -          '  1. SIDE-cosmo now opens on its new opening, its earlier README kept beneath it under "Build and history", at the new tag v0.3.2 ; its licence file and v0.3.1 stand as they were ; with b863`s seventeen, each of the eighteen kernels opens on its opening.',
+  +          '  1. SIDE-cosmo now opens on its new opening, its earlier README kept beneath it under "Build and history", at the new tag v0.3.2 ; its licence file and v0.3.1 stand as they were ; with b864`s seventeen, each of the eighteen kernels opens on its opening.',
+  @@ -358,2 +358,2 @@
+  -          '  3. b863`s act root is made and pushed, so its record is closed in full ; this act`s own root follows at this close.',
+  -          '  4. The records at Zenodo stand at the deposited tags ; a record or a version for v0.3.2 and b863`s seventeen new tags is the author`s to order.',
+  +          '  3. b864`s act root is made and pushed, so its record is closed in full ; this act`s own root follows at this close.',
+  +          '  4. The records at Zenodo stand at the deposited tags ; a record or a version for v0.3.2 and b864`s seventeen new tags is the author`s to order.',
+  @@ -361,1 +361,1 @@
+  -          '### ### **b864 CLOSED AS A RECORD CLOSE: SIDE-cosmo PLACED %d OF 1 AT v0.3.2, README SAME %s OF %s, THE NAME AT ITS LINE %s OF %s ; THE CLONES MOVED FORWARD %s, LEVEL ALREADY %s, NOT LEVELLED %s ; THE ROOT OF b863 %s ; NO TAG MOVED ; NOTHING BUILT ; NOTHING SENT TO ZENODO ; LEDGER LINES %d ; THE PAGE AT HOUR %.2f OF %.2f WITH THE WAITS APART.**' % (
+  +          '### ### **b865 CLOSED AS A RECORD CLOSE: SIDE-cosmo PLACED %d OF 1 AT v0.3.2, README SAME %s OF %s, THE NAME AT ITS LINE %s OF %s ; THE CLONES MOVED FORWARD %s, LEVEL ALREADY %s, NOT LEVELLED %s ; THE ROOT OF b864 %s ; NO TAG MOVED ; NOTHING BUILT ; NOTHING SENT TO ZENODO ; LEDGER LINES %d ; THE PAGE AT HOUR %.2f OF %.2f WITH THE WAITS APART.**' % (
+
+### ### **CARRIED tools/b865_close.py ; LINES 386 ; CHANGED BY THE SUBSTITUTION 88 ; REPAIR SPANS AT b864 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**
