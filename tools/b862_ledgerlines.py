@@ -3,11 +3,11 @@
 b862's own: carried from tools/b861_ledgerlines.py by the standing carry (data/b862_carry_ledgerlines.txt) and set at component 3
 ((R472)(2)(hq)) to this act: (R472)(9) gives [L1] of block [L] to OPEN_TRAILS, one line, and no dated note. Its form is kept -- the line
 of block [L] with the seat's figures read from this act's banks by needles each found once, the file read at the papers' HEAD, the
-controls with a planted negative, one append, the read back and its bank -- and its composer set to this act's banks: the pages
-(data/b862_pages.txt), the read back (data/b862_readback.txt), the new repository (data/b862_front_repo.txt) and the listing after
-(data/b862_visibility_after.txt), each by its foot.
+controls with a planted negative, one append, the read back and its bank -- and its composer set to this act's banks: what stands
+(data/b862_stands.txt), the names (data/b862_names.txt), the read back (data/b862_readback.txt) and the whole (data/b862_readmes.txt),
+each by its foot.
 
-  own  (R472)(9): [L1] of data/b862_texts.txt (:8) with its figures; banks data/b862_ledgerlines.txt and .json.
+  own  (R472)(9): [L1] of data/b862_texts.txt (:10) with its figures; banks data/b862_ledgerlines.txt and .json.
 
   python -X utf8 -I -u tools/b862_ledgerlines.py own dry|write
 
@@ -34,10 +34,10 @@ import hostmask as HM       # noqa: E402
 NL = '\n'
 OT = 'OPEN_TRAILS.md'
 D = os.path.join(RELAY, 'data')
-OT_END = 21066   # ### b862 component 3: OPEN_TRAILS ends with b861's [L2] at :21066 (read at step zero, scratch sz861.py)
-OT_LAST = "[L2] 27 DECEMBER 2026, A DATED NOTE: THE DEPOSIT OF THE WAVE."   # ### b861's [L2]
-TEXTS_SHA = '6a8c4f00'
-L1_HEAD = "[L1] THE ACCOUNT'S PUBLIC FRONT PAGE AND THE ABOUT LINES OF THE DEPOSIT'S PUBLIC REPOSITORIES"
+OT_END = 21068   # ### b862 component 3: OPEN_TRAILS ends with b861's [L1] at :21068 (read at component 3)
+OT_LAST = "[L1] THE ACCOUNT'S PUBLIC FRONT PAGE AND THE ABOUT LINES OF THE DEPOSIT'S PUBLIC REPOSITORIES"   # ### b861's [L1]
+TEXTS_SHA = '1f8e2835'
+L1_HEAD = "[L1] THE OPENING OF EACH KERNEL'S README AND THE LICENCE FILES"
 CLAUSE = 'Entered under `(R472)`(9).'
 
 
@@ -56,12 +56,12 @@ def rd(name):
 
 
 def own(case):
-    """b862's [L1]: the texts' line :8 with the seat's figures from this act's banks, each by a needle found once"""
+    """b862's [L1]: the texts' line :10 with the seat's figures from this act's banks, each by a needle found once"""
     TXB = rd('b862_texts.txt')
     TX = TXB.split(NL)
     case(sha(TXB.encode('utf-8')).startswith(TEXTS_SHA), 'b862`s texts at their banked bytes (%s)' % TEXTS_SHA)
-    case(TX[6].startswith('---- [L]') and TX[7].startswith(L1_HEAD) and TX[8].startswith('---- end [L]'),
-         'b862`s block [L] at :7 to :9, [L1] at :8')
+    case(TX[8].startswith('---- [L]') and TX[9].startswith(L1_HEAD) and TX[10].startswith('---- end [L]'),
+         'b862`s block [L] at :9 to :11, [L1] at :10')
 
     def one(bank, rx, what):
         t = rd(bank) or ''
@@ -69,19 +69,20 @@ def own(case):
         case(len(m) == 1, '%s: its needle in %s found once (%d)' % (what, bank, len(m)))
         return m[0] if len(m) == 1 else None
 
-    pg = one('b862_pages.txt', r'THE PAGES: THE NEW REPOSITORY (MADE|NOT MADE) ; REPOSITORIES SET (\d+), BOTH FIELDS SAME (\d+) ; LINKS (\d+), ANSWERING ON THEIR ROWS (\d+) ; CARRIED (\d+) ;',
-             'the pages, (17)')
-    rb = one('b862_readback.txt', r'ISSUES (ANSWERS|\d+) ; REPOSITORIES SET \d+, BOTH FIELDS SAME \d+ ; LINKS \d+ \(doi\.org (\d+), GitHub (\d+)\)', 'the read back, (17)(d)')
-    fr = one('b862_front_repo.txt', r'README\.md: (\d+) bytes, sha256 ([0-9a-f]{8})', 'the new repository`s file, (17)(b)')
-    va = one('b862_visibility_after.txt', r'A VISIBILITY CHANGED (\d+) \[\] ; NEW (\d+) .*? ; THE TWO PRIVATE: PLACE-papers (PRIVATE|PUBLIC) ; \S+ (PRIVATE|PUBLIC)\.', 'the listing after, (N7)')
-    if not all([pg, rb, fr, va]):
+    st = one('b862_stands.txt', r'WHAT STANDS: PUBLIC (\d+) OF (\d+) ; THE TAG TO BE CUT FREE (\d+) OF \d+ ; AT THE WRITTEN TAG \d+, AHEAD \d+ ; NOT PLACED, HEAD AHEAD (\d+) ;', 'what stands, (17)(a)')
+    nm = one('b862_names.txt', r'THE NAMES: CITES (\d+) ; AT ITS LINE (\d+) ; AT ANOTHER LINE (\d+) ; NOT FOUND (\d+) ; THE CONTROLS AS WANTED (\d+) OF (\d+)\.', 'the names, (17)(b)')
+    rb = one('b862_readback.txt', r'THE READ BACK: KERNELS PLACED (\d+) ; README SAME (\d+) OF \d+ ; LICENSE ANSWERS (\d+) OF \d+ ; THE NEW TAG LISTED AT ITS COMMIT (\d+) OF \d+ ; THE WRITTEN TAG UNMOVED (\d+) OF \d+\.', 'the read back, (17)(d)')
+    jn = one('b862_readmes.txt', r'THE OPENINGS AND THE LICENCE FILES: PLACED (\d+) OF (\d+) ; NOT PLACED (\d+)\.', 'the whole, (17)(d)')
+    if not all([st, nm, rb, jn]):
         return []
-    F1 = (" THE SEAT'S FIGURES FROM THE BANKS: the new repository %s, public, its one file README.md (%s bytes, sha256 %s), its Issues page answering; "
-          "repositories set %s, each About line and website field reading back SAME as a visitor reads them %s; the front page's links %s, answering on their rows %s "
-          "(doi.org %s, each by the location it answers, set beside b861's table with no request to Zenodo; GitHub %s); carried %s (relay `data/b862_pages.txt`, "
-          "`data/b862_readback.txt`). A visibility changed %s; the papers' repository and the gated repository %s and %s (relay `data/b862_visibility_after.txt`). %s" % (
-              pg[0].lower(), fr[0], fr[1], pg[1], pg[2], pg[3], pg[4], rb[1], rb[2], pg[5], va[0], va[2].lower(), va[3].lower(), CLAUSE))
-    return [('L1', 8, TX[7].rstrip() + ' ' + F1 + ' (relay `data/b862_texts.txt` :8)')]
+    F1 = (" THE SEAT'S FIGURES FROM THE BANKS: kernels public %s of %s, the tag to be cut free %s; placed %s of %s, each one commit of README.md "
+          "with LICENSE where it was added or set, pushed with no force, its next tag cut at it and pushed, no tag that stood moved; not placed %s, SIDE-cosmo, "
+          "its default branch ahead of its written tag by a path other than a README, a licence file or a file of notes (relay `data/b862_stands.txt`, "
+          "`data/b862_readmes.txt`). Names cited %s, at their line %s, at another line %s, not found %s, the controls as wanted %s of %s "
+          "(relay `data/b862_names.txt`). Read back as a visitor reads it: README same %s, LICENSE answering %s, the new tag listed at its commit %s, "
+          "the written tag unmoved %s (relay `data/b862_readback.txt`). %s" % (
+              st[0], st[1], st[2], jn[0], jn[1], jn[2], nm[0], nm[1], nm[2], nm[3], nm[4], nm[5], rb[1], rb[2], rb[3], rb[4], CLAUSE))
+    return [('L1', 10, TX[9].rstrip() + ' ' + F1 + ' (relay `data/b862_texts.txt` :10)')]
 
 
 def run_own(how):
@@ -95,9 +96,9 @@ def run_own(how):
     case(rc == 0 and work == ot, 'OPEN_TRAILS.md: its working file its blob at the papers` HEAD')
     OL = ot.decode('utf-8').split(NL)
     case(ot.count(b'\n') == OT_END and OL[OT_END - 1].startswith(OT_LAST),
-         'OPEN_TRAILS.md ends at :%d with b861`s [L2] (%d line ends)' % (OT_END, ot.count(b'\n')))
+         'OPEN_TRAILS.md ends at :%d with b861`s [L1] (%d line ends)' % (OT_END, ot.count(b'\n')))
     case('Entered under `(R472)`(9)' not in ot.decode('utf-8'), 'OPEN_TRAILS.md holds no line of (R472)(9)')
-    case(not OL[OT_END - 3].startswith(OT_LAST), 'PLANTED (negative): :%d read as b861`s [L2] fails' % (OT_END - 2))
+    case(not OL[OT_END - 3].startswith(OT_LAST), 'PLANTED (negative): :%d read as b861`s [L1] fails' % (OT_END - 2))
     case('`a` b`'.count('`') % 2 == 1, 'PLANTED: an odd count of code marks is found')
     if paras:
         case(len(paras) == 1 and paras[0][2].startswith(L1_HEAD) and paras[0][2].count(CLAUSE) == 1,
@@ -128,7 +129,7 @@ def run_own(how):
     os.replace(p + '.tmp', p)
     eq = open(p, 'rb').read() == new
     n1 = ot.count(b'\n') + 2
-    rows = [dict(key='L1', texts_line=8, ot_line=n1, sha=sha(paras[0][2])[:16])]
+    rows = [dict(key='L1', texts_line=10, ot_line=n1, sha=sha(paras[0][2])[:16])]
     stamp = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
     bank = ['b862 -- (R472)(9): THIS ACT`S LEDGER LINE [L1] APPENDED TO OPEN_TRAILS.md BY tools/b862_ledgerlines.py own write (%s)' % stamp, '',
             '### OPEN_TRAILS.md: %d bytes, sha256 %s before; %d bytes, sha256 %s after; read back %s' % (len(ot), sha(ot)[:16], len(new), sha(new)[:16], 'EQUAL' if eq else 'DIFFERS'),
