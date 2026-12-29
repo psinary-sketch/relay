@@ -1,0 +1,89 @@
+b864 -- THE CARRY BY DIFF (tools/standing/carry.py): tools/b839_ledgers.py -> tools/b864_ledgers.py (2026-12-29T18:05:58Z)
+
+### the substitution alone (b839 -> b864, R449 -> R474); 268 lines, 27 changed
+### SHIFTED PAST WHAT EXISTS: :2 b864_ledgers; :20 b864_ledgers; :156 b864_ledgers; :244 b864_ledgers
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b839_ledgers.py
+  +++ tools/b864_ledgers.py
+  @@ -2,1 +2,1 @@
+  -"""tools/b839_ledgers.py -- b839, (R449)(4)(e): THE SOURCES OF BLOCK [S] ENTERED IN BIBLIOGRAPHY.md BEFORE AN EDITION THAT CITES THEM.
+  +"""tools/b864_ledgers.py -- b864, (R474)(4)(e): THE SOURCES OF BLOCK [S] ENTERED IN BIBLIOGRAPHY.md BEFORE AN EDITION THAT CITES THEM.
+  @@ -6,1 +6,1 @@
+  -CHANGED FROM b795's, each for this act's block: (a) the rows are read from this act's texts bank (data/b839_texts.txt :13 to :21, [SR-38] to
+  +CHANGED FROM b795's, each for this act's block: (a) the rows are read from this act's texts bank (data/b864_texts.txt :13 to :21, [SR-38] to
+  @@ -16,1 +16,1 @@
+  -already in the file; no section 17 and no line naming b839 in it. (f) `readback`: after the papers' commit is pushed, the remote's main read
+  +already in the file; no section 17 and no line naming b864 in it. (f) `readback`: after the papers' commit is pushed, the remote's main read
+  @@ -18,1 +18,1 @@
+  -data/b839_sources_readback.txt.
+  +data/b864_sources_readback.txt.
+  @@ -20,2 +20,2 @@
+  -  python -X utf8 -I -u tools/b839_ledgers.py dry|write|readback
+  -    write: BIBLIOGRAPHY.md in the papers' repository; data/b839_sources.txt and .json      readback: data/b839_sources_readback.txt
+  +  python -X utf8 -I -u tools/b864_ledgers.py dry|write|readback
+  +    write: BIBLIOGRAPHY.md in the papers' repository; data/b864_sources.txt and .json      readback: data/b864_sources_readback.txt
+  @@ -41,1 +41,1 @@
+  -import b839_worklist as K   # noqa: E402
+  +import b864_worklist as K   # noqa: E402
+  @@ -45,1 +45,1 @@
+  -TEXTS = os.path.join(RELAY, 'data', 'b839_texts.txt')
+  +TEXTS = os.path.join(RELAY, 'data', 'b864_texts.txt')
+  @@ -52,3 +52,3 @@
+  -HEAD = '## §17 — THE SOURCES READ AT THE NAVIGATOR’S SEAT FOR THE RULING OF THE PAPERS ACT AFTER THE SHORT BUILD ACT *(added 2026-12-20, b839)*'
+  -NOTE = ('*Entered under `(R449)`(4)(e) (relay `data/b839_sources.txt`), in the form of §16, before an edition that cites them is written, as the '
+  -        'order `W-ORD-EPSTEIN-CLASSICAL` (OPEN_TRAILS :18885) requires of its inputs: one row for each row of block [S] of `(R449)` that names a work '
+  +HEAD = '## §17 — THE SOURCES READ AT THE NAVIGATOR’S SEAT FOR THE RULING OF THE PAPERS ACT AFTER THE SHORT BUILD ACT *(added 2026-12-20, b864)*'
+  +NOTE = ('*Entered under `(R474)`(4)(e) (relay `data/b864_sources.txt`), in the form of §16, before an edition that cites them is written, as the '
+  +        'order `W-ORD-EPSTEIN-CLASSICAL` (OPEN_TRAILS :18885) requires of its inputs: one row for each row of block [S] of `(R474)` that names a work '
+  @@ -59,1 +59,1 @@
+  -DATED_HEAD = '*The further reads of works this file holds already, one dated line each, under `(R449)`(4)(e):*'
+  +DATED_HEAD = '*The further reads of works this file holds already, one dated line each, under `(R474)`(4)(e):*'
+  @@ -75,1 +75,1 @@
+  -    import b839_address_scan as SC
+  +    import b864_address_scan as SC
+  @@ -123,2 +123,2 @@
+  -    return key, ('| `%s` | %s | `READ-AT-CONTENT (NAVIGATOR-SIDE)` — %s The seat’s find: %s (block [S] of `(R449)`, [%s] at relay `data/b839_texts.txt` :%d; '
+  -                 'entered under `(R449)`(4)(e); relay `data/b839_sources.txt`) |' % (key, cell(work), cell(grade), seat, k, AT[k]))
+  +    return key, ('| `%s` | %s | `READ-AT-CONTENT (NAVIGATOR-SIDE)` — %s The seat’s find: %s (block [S] of `(R474)`, [%s] at relay `data/b864_texts.txt` :%d; '
+  +                 'entered under `(R474)`(4)(e); relay `data/b864_sources.txt`) |' % (key, cell(work), cell(grade), seat, k, AT[k]))
+  @@ -135,2 +135,2 @@
+  -    return ('- **2026-12-20, b839, `(R449)`(4)(e)** — `%s` (its entry, :%d), %s The seat’s find: %s (block [S] of `(R449)`, [%s] at relay '
+  -            '`data/b839_texts.txt` :%d; entered under `(R449)`(4)(e); relay `data/b839_sources.txt`).' % (key, at, words, seat, k, AT[k]))
+  +    return ('- **2026-12-20, b864, `(R474)`(4)(e)** — `%s` (its entry, :%d), %s The seat’s find: %s (block [S] of `(R474)`, [%s] at relay '
+  +            '`data/b864_texts.txt` :%d; entered under `(R474)`(4)(e); relay `data/b864_sources.txt`).' % (key, at, words, seat, k, AT[k]))
+  @@ -148,1 +148,1 @@
+  -    J = json.load(io.open(os.path.join(RELAY, 'data', 'b839_sources.json'), encoding='utf-8'))
+  +    J = json.load(io.open(os.path.join(RELAY, 'data', 'b864_sources.json'), encoding='utf-8'))
+  @@ -153,1 +153,1 @@
+  -    L = ['b839 -- (R449)(4)(e): THE SECTION OF THE SOURCES READ BACK AT THE PAPERS` REMOTE, BEFORE THE KEYS ARE APPLIED (%s)' % stamp, '',
+  +    L = ['b864 -- (R474)(4)(e): THE SECTION OF THE SOURCES READ BACK AT THE PAPERS` REMOTE, BEFORE THE KEYS ARE APPLIED (%s)' % stamp, '',
+  @@ -156,1 +156,1 @@
+  -         '  BIBLIOGRAPHY.md at that HEAD: sha256 %s ; the bytes tools/b839_ledgers.py wrote: sha256 %s -- %s' % (
+  +         '  BIBLIOGRAPHY.md at that HEAD: sha256 %s ; the bytes tools/b864_ledgers.py wrote: sha256 %s -- %s' % (
+  @@ -159,1 +159,1 @@
+  -    with io.open(os.path.join(RELAY, 'data', 'b839_sources_readback.txt'), 'x', encoding='utf-8', newline='\n') as f:
+  +    with io.open(os.path.join(RELAY, 'data', 'b864_sources_readback.txt'), 'x', encoding='utf-8', newline='\n') as f:
+  @@ -184,1 +184,1 @@
+  -    case('## §17' not in bs and 'b839' not in bs and BL[500].startswith('## §16'), 'no section 17 and no line naming b839 in the file; §16 at :501 the last section')
+  +    case('## §17' not in bs and 'b864' not in bs and BL[500].startswith('## §16'), 'no section 17 and no line naming b864 in the file; §16 at :501 the last section')
+  @@ -217,1 +217,1 @@
+  -    print('b839 -- (R449)(4)(e): THE SOURCES OF BLOCK [S] FOR BIBLIOGRAPHY.md, %s (%s)' % (mode, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  +    print('b864 -- (R474)(4)(e): THE SOURCES OF BLOCK [S] FOR BIBLIOGRAPHY.md, %s (%s)' % (mode, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  @@ -244,1 +244,1 @@
+  -    bank = ['b839 -- (R449)(4)(e): THE SOURCES OF BLOCK [S], [SR-38] TO [SR-46], ENTERED IN BIBLIOGRAPHY.md BY tools/b839_ledgers.py write (%s)' % stamp, '',
+  +    bank = ['b864 -- (R474)(4)(e): THE SOURCES OF BLOCK [S], [SR-38] TO [SR-46], ENTERED IN BIBLIOGRAPHY.md BY tools/b864_ledgers.py write (%s)' % stamp, '',
+  @@ -254,1 +254,1 @@
+  -    with io.open(os.path.join(RELAY, 'data', 'b839_sources.txt'), 'x', encoding='utf-8', newline='\n') as f:
+  +    with io.open(os.path.join(RELAY, 'data', 'b864_sources.txt'), 'x', encoding='utf-8', newline='\n') as f:
+  @@ -256,2 +256,2 @@
+  -    with io.open(os.path.join(RELAY, 'data', 'b839_sources.json'), 'x', encoding='utf-8', newline='\n') as f:
+  -        json.dump(dict(act='b839', rows=rows, before=sha(bo), after=sha(new), read_back=eq), f, indent=1)
+  +    with io.open(os.path.join(RELAY, 'data', 'b864_sources.json'), 'x', encoding='utf-8', newline='\n') as f:
+  +        json.dump(dict(act='b864', rows=rows, before=sha(bo), after=sha(new), read_back=eq), f, indent=1)
+
+### ### **CARRIED tools/b864_ledgers.py ; LINES 268 ; CHANGED 27 ; SHIFTED 4 (WRITTEN BY --shifted) ; CITES OF AN ABSENT BANK 0**
