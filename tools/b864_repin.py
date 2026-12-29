@@ -140,6 +140,10 @@ if ACC:
     N_EDS = 1
 LABEL = 'THE CONTROL PAPER`S EDITION v1.11, ACCEPTED BY THE AUTHOR`S WORD [W9],' if ACC else 'THE THREE EDITIONS AND THE SEVENTEEN PAPERS THAT STAND'   # ### b864
 SFX = '_accepted' if ACC else ''
+# ### b864 component 2: the first bank (18:58Z) read the controls NOT AS WANTED on the carried pin of v0.63 alone, the rows not read; it
+# ### stands as written, and the run after the pin is set to v0.64 (the tag b862 cut at 80f6d356, README.md alone changed since v0.63,
+# ### read by git diff --name-status v0.63 v0.64) is banked as data/b864_repin_2.txt and _rows_2.json
+SFX = SFX or ('_2' if os.path.exists('D:/relay/data/b864_repin.txt') else '')
 ROOT = 'D:/'
 NL = '\n'
 if hasattr(sys.stdout, 'reconfigure'):
@@ -356,7 +360,7 @@ def controls(B, K, F, newest):
     ds, _why = dispose(B, K, F, c61, None, newest)
     for d in ds:
         d['at_newest'] = bool(d.get('newest')) and d.get('cited_ref') == d.get('newest')
-    good = len(ds) == 1 and not ds[0]['at_newest'] and ds[0].get('newest') == 'v0.63' and is_named(ds[0]) == (ds[0]['disposition'] != 'SAME')   # ### b864: named by (5)(a), by its disposition alone
+    good = len(ds) == 1 and not ds[0]['at_newest'] and ds[0].get('newest') == 'v0.64' and is_named(ds[0]) == (ds[0]['disposition'] != 'SAME')   # ### b864: named by (5)(a), by its disposition alone
     ok &= good
     L.append('  %s | a planted row at SIDE-explicit-formula v0.61 (psi_criterion at :42) | wanted NOT AT THE NEWEST, NAMED BY ITS DISPOSITION ALONE ((R474)(5)(a)) | got %s' % (
         'AS WANTED' if good else 'NOT AS WANTED', ', '.join('%s %s -> %s, %s, %s' % (d['disposition'], d.get('cited_ref'), d.get('newest'),
@@ -432,11 +436,11 @@ def main(argv):
     H += ['', '## (e) THE CONTROLS, BEFORE THE ROWS, THROUGH THE SAME FUNCTION']
     cl, cok = controls(B, K, F, newest)
     H += cl
-    # ### b864: carried from b837 as a control of the remote read: v0.63 at 4a5ce557 the newest at SIDE-explicit-formula's remote and in its clone
+    # ### b864: carried from b837 as a control of the remote read, set at component 2 to v0.64 at 80f6d356, the tag b862 cut (README.md alone since v0.63)
     ne = newest.get('SIDE-explicit-formula') or {}
-    tg = ne.get('tag') == 'v0.63' and (ne.get('commit') or '').startswith('4a5ce557') and ne.get('local')
+    tg = ne.get('tag') == 'v0.64' and (ne.get('commit') or '').startswith('80f6d356') and ne.get('local')
     cok = cok and bool(tg)
-    H.append('  %s | SIDE-explicit-formula`s newest tag at its remote v0.63 at 4a5ce557, in the clone | got %s at %s, in the clone %s' % (
+    H.append('  %s | SIDE-explicit-formula`s newest tag at its remote v0.64 at 80f6d356, in the clone | got %s at %s, in the clone %s' % (
         'AS WANTED' if tg else 'NOT AS WANTED', ne.get('tag'), (ne.get('commit') or '-')[:8], ne.get('local')))
     H.append('  ### **THE CONTROLS %s**' % ('AS WANTED' if cok else 'NOT AS WANTED -- THE ROWS NOT READ'))
     allrows = []
