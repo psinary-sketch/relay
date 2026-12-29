@@ -75,6 +75,7 @@ S_STEPS = 600
 # ### = zeta(2.5)^2 - 1 < 0.80), so the argument there stays in (-pi/2, pi/2) and the principal value at 2.5 is the value the variation from 3 gives.
 S_FROM = 2.5
 CHUNK = 5.0
+R0 = 1e-6     # ### the height at which the sign at the grid's start is read, the evaluator returning NaN at r = 0
 WORKERS = 4
 BUDGET = 480
 PREC2 = 2 * P.PREC
@@ -139,7 +140,7 @@ def lz_chunk(a, b, step):
     """the zeros of L(s, psi)'s real form in [a, b) by its sign on the grid of `step` from a, each halved to 1e-9."""
     n = int(round((b - a) / step))
     out = []
-    x0, s0 = a, lsign(a)
+    x0, s0 = a, lsign(a if a > 0 else R0)   # ### the real form at r = 0 is NaN by the pencil's evaluator; its sign read at R0 (b865 events (25))
     for j in range(1, n + 1):
         x1 = a + step * j
         s1 = lsign(x1)
@@ -238,6 +239,13 @@ def lzeros(step, t0):
     if left:
         return None
     got = sorted(uget(uname), key=lambda u: u['a'])
+    # ### the first chunk run again with its starting sign read at R0, into its own unit file, in place of the record whose start was NaN
+    fix = uget(uname + '_c0')
+    if not fix:
+        P.setup(23)
+        uput(uname + '_c0', lz_chunk(0.0, CHUNK, step))
+        fix = uget(uname + '_c0')
+    got = [fix[-1]] + [u for u in got if u['a'] > 0]
     return sorted(z for u in got for z in u['zeros']), sum(u['points'] for u in got)
 
 
@@ -290,6 +298,7 @@ def zeros(_dry=False):
              Z['n_zeta'], Z['n_chi'], Z['want'], 'COMPLETE' if abs(Z['n_chi'] - Z['want']) < COUNT_TOL else 'NOT COMPLETE'),
          '## L(s, psi): by the sign of its real form on a grid of step %s from 0 (points %d), each halved to 1e-9: %d ; against theta(445)/pi + S(445) = %.4f (S in %d steps from real part 2.5, the seat`s setting, equal to the variation from 3: Re L(s, psi) > 0 on [2.5, 3]): %s ; halvings %d' % (
              step, pts, len(lz), want, S_STEPS, complete, halvings),
+         '## THE FIRST READING at the step 0.0125 counted one zero more than theta/pi + S, a sign change in the first step from the NaN the evaluator returns at r = 0 read as a sign; a halving was begun on it (data/b865_pu_lz_160.jsonl, its chunks set aside) and stopped at its budget; the first chunk run again with its starting sign read at r = %s (data/b865_pu_lz_80_c0.jsonl), the count above read from it and the 88 other chunks of the first reading' % R0,
          '## the intervals between neighbouring zeros of zeta_K %d ; with no zero of L(s, psi) between %d ; with one or more %d' % (iz, iz0, iz - iz0),
          '## the pairs of neighbouring zeros of L(s, psi) %d ; with no zero of zeta_K between %d (b800`s 683 less 482: 201)' % (pl, pl0),
          '## %d s this call' % int(time.time() - t0), '',
