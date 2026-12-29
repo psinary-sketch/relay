@@ -1,0 +1,66 @@
+b864 -- THE CARRY BY DIFF (tools/standing/carry.py): tools/b863_level.py -> tools/b864_level.py (2026-12-29T17:41:11Z)
+
+### the substitution alone (b863 -> b864, b862 -> b863, R473 -> R474, R472 -> R473); 250 lines, 18 changed
+### SHIFTED PAST WHAT EXISTS: :19 b864_level; :135 b864_level; :189 b864_level; :249 b864_level
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 2
+  :6 data/b863_commits_N.json (the source line cited data/b862_commits_N.json)
+  :138 data/b863_commits_N.json (the source line cited data/b862_commits_N.json)
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b863_level.py
+  +++ tools/b864_level.py
+  @@ -1,1 +1,1 @@
+  -"""b863 (R473)(17)(e): THE LEVELLING ROUTE. In the seat's own clone of each of the eighteen kernels, the default branch moved forward to
+  +"""b864 (R474)(17)(e): THE LEVELLING ROUTE. In the seat's own clone of each of the eighteen kernels, the default branch moved forward to
+  @@ -6,2 +6,2 @@
+  -  - main an ancestor of origin/main, and origin/main the commit placed (b862's commit for the seventeen, from data/b862_commits_N.json;
+  -    this act's for SIDE-cosmo, from data/b863_commits_1.json):
+  +  - main an ancestor of origin/main, and origin/main the commit placed (b863's commit for the seventeen, from data/b863_commits_N.json;
+  +    this act's for SIDE-cosmo, from data/b864_commits_1.json):
+  @@ -19,1 +19,1 @@
+  -  python -X utf8 -u tools/b863_level.py search|dry|run
+  +  python -X utf8 -u tools/b864_level.py search|dry|run
+  @@ -37,2 +37,2 @@
+  -ACT = 'b863'
+  -RULING = '(R473)'
+  +ACT = 'b864'
+  +RULING = '(R474)'
+  @@ -72,1 +72,1 @@
+  -    """the commit placed in each kernel: b862's commit banks for the seventeen; this act's for SIDE-cosmo"""
+  +    """the commit placed in each kernel: b863's commit banks for the seventeen; this act's for SIDE-cosmo"""
+  @@ -74,1 +74,1 @@
+  -    for name in ('b862_commits_1.json', 'b862_commits_2.json', 'b862_commits_3.json', 'b863_commits_1.json'):
+  +    for name in ('b863_commits_1.json', 'b863_commits_2.json', 'b863_commits_3.json', 'b864_commits_1.json'):
+  @@ -135,1 +135,1 @@
+  -    L = ['%s -- %s(17)(e): THE CLONES BROUGHT LEVEL%s, ONE CLONE AFTER ANOTHER, SIDE-cosmo LAST (tools/b863_level.py %s, %s)' % (
+  +    L = ['%s -- %s(17)(e): THE CLONES BROUGHT LEVEL%s, ONE CLONE AFTER ANOTHER, SIDE-cosmo LAST (tools/b864_level.py %s, %s)' % (
+  @@ -138,2 +138,2 @@
+  -         '### origin/main is the commit placed (b862`s for the seventeen, data/b862_commits_N.json; this act`s for SIDE-cosmo,',
+  -         '### data/b863_commits_1.json), the one fast-forward: `fetch origin main:main` where main is not checked out, `merge --ff-only`',
+  +         '### origin/main is the commit placed (b863`s for the seventeen, data/b863_commits_N.json; this act`s for SIDE-cosmo,',
+  +         '### data/b864_commits_1.json), the one fast-forward: `fetch origin main:main` where main is not checked out, `merge --ff-only`',
+  @@ -158,1 +158,1 @@
+  -    w = [s for s, snd in SENT if s.startswith(('merge --ff-only', 'fetch origin main:main'))]   # ### b863: the fast-forward calls alone, not the merge-base reads (the dry run's 34 counted them)
+  +    w = [s for s, snd in SENT if s.startswith(('merge --ff-only', 'fetch origin main:main'))]   # ### b864: the fast-forward calls alone, not the merge-base reads (the dry run's 34 counted them)
+  @@ -189,1 +189,1 @@
+  -    L = ['%s -- %s(17)(e): THE SEARCH OF THE LEVELLING ROUTE BY ITS SYNTAX TREE, BEFORE ITS RUN (%s ; tools/b863_level.py search ; the tool`s sha256 %s)' % (
+  +    L = ['%s -- %s(17)(e): THE SEARCH OF THE LEVELLING ROUTE BY ITS SYNTAX TREE, BEFORE ITS RUN (%s ; tools/b864_level.py search ; the tool`s sha256 %s)' % (
+  @@ -237,1 +237,1 @@
+  -        write_bank(sys.argv[2] if len(sys.argv) > 2 and re.match(r'^b863_level_search_\d\.txt$', sys.argv[2]) else 'b863_level_search.txt', t)
+  +        write_bank(sys.argv[2] if len(sys.argv) > 2 and re.match(r'^b864_level_search_\d\.txt$', sys.argv[2]) else 'b864_level_search.txt', t)
+  @@ -241,1 +241,1 @@
+  -        write_bank('b863_level_dry.txt', t)
+  +        write_bank('b864_level_dry.txt', t)
+  @@ -245,2 +245,2 @@
+  -        write_bank('b863_level.txt', t)
+  -        with io.open(os.path.join(D, 'b863_level.json'), 'x', encoding='utf-8', newline='\n') as fh:
+  +        write_bank('b864_level.txt', t)
+  +        with io.open(os.path.join(D, 'b864_level.json'), 'x', encoding='utf-8', newline='\n') as fh:
+  @@ -249,1 +249,1 @@
+  -        sys.exit('usage: b863_level.py search|dry|run')
+  +        sys.exit('usage: b864_level.py search|dry|run')
+
+### ### **CARRIED tools/b864_level.py ; LINES 250 ; CHANGED 18 ; SHIFTED 4 (WRITTEN BY --shifted) ; CITES OF AN ABSENT BANK 2**

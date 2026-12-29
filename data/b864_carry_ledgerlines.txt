@@ -1,0 +1,106 @@
+b864 -- THE CARRY BY DIFF (tools/standing/carry.py): tools/b863_ledgerlines.py -> tools/b864_ledgerlines.py (2026-12-29T17:41:11Z)
+
+### the substitution alone (b863 -> b864, b862 -> b863, R473 -> R474, R472 -> R473); 160 lines, 36 changed
+### SHIFTED PAST WHAT EXISTS: :1 b864_ledgerlines; :12 b864_ledgerlines; :138 b864_ledgerlines
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b863_ledgerlines.py
+  +++ tools/b864_ledgerlines.py
+  @@ -1,1 +1,1 @@
+  -"""tools/b863_ledgerlines.py -- b863, (R473)(9): THIS ACT'S LEDGER LINE [L1] TO OPEN_TRAILS.md.
+  +"""tools/b864_ledgerlines.py -- b864, (R474)(9): THIS ACT'S LEDGER LINE [L1] TO OPEN_TRAILS.md.
+  @@ -3,2 +3,2 @@
+  -b863's own: carried from tools/b862_ledgerlines.py by the standing carry (data/b863_carry_ledgerlines.txt) and set at component 3
+  -((R473)(2)(hq)) to this act: (R473)(9) gives [L1] of block [L] to OPEN_TRAILS, one line, and no dated note. Its form is kept -- the line
+  +b864's own: carried from tools/b863_ledgerlines.py by the standing carry (data/b864_carry_ledgerlines.txt) and set at component 3
+  +((R474)(2)(hq)) to this act: (R474)(9) gives [L1] of block [L] to OPEN_TRAILS, one line, and no dated note. Its form is kept -- the line
+  @@ -7,1 +7,1 @@
+  -(data/b863_stands.txt), the names (data/b863_names.txt), the read back (data/b863_readback.txt) and the whole (data/b863_readmes.txt),
+  +(data/b864_stands.txt), the names (data/b864_names.txt), the read back (data/b864_readback.txt) and the whole (data/b864_readmes.txt),
+  @@ -10,1 +10,1 @@
+  -  own  (R473)(9): [L1] of data/b863_texts.txt (:10) with its figures; banks data/b863_ledgerlines.txt and .json.
+  +  own  (R474)(9): [L1] of data/b864_texts.txt (:10) with its figures; banks data/b864_ledgerlines.txt and .json.
+  @@ -12,1 +12,1 @@
+  -  python -X utf8 -I -u tools/b863_ledgerlines.py own dry|write
+  +  python -X utf8 -I -u tools/b864_ledgerlines.py own dry|write
+  @@ -31,1 +31,1 @@
+  -import b863_worklist as K   # noqa: E402
+  +import b864_worklist as K   # noqa: E402
+  @@ -37,2 +37,2 @@
+  -OT_END = 21070   # ### b863 component 3: OPEN_TRAILS ends with b862's [L1] at :21070 (read at component 3)
+  -OT_LAST = "[L1] THE OPENING OF EACH KERNEL'S README AND THE LICENCE FILES"   # ### b862's [L1]
+  +OT_END = 21070   # ### b864 component 3: OPEN_TRAILS ends with b863's [L1] at :21070 (read at component 3)
+  +OT_LAST = "[L1] THE OPENING OF EACH KERNEL'S README AND THE LICENCE FILES"   # ### b863's [L1]
+  @@ -40,2 +40,2 @@
+  -L1_HEAD = "[L1] THE OPENING OF SIDE-cosmo's README PLACED AND THE ACT ROOT OF b862"
+  -CLAUSE = 'Entered under `(R473)`(9).'
+  +L1_HEAD = "[L1] THE OPENING OF SIDE-cosmo's README PLACED AND THE ACT ROOT OF b863"
+  +CLAUSE = 'Entered under `(R474)`(9).'
+  @@ -59,2 +59,2 @@
+  -    """b863's [L1]: the texts' line :10 with the seat's figures from this act's banks, each by a needle found once"""
+  -    TXB = rd('b863_texts.txt')
+  +    """b864's [L1]: the texts' line :10 with the seat's figures from this act's banks, each by a needle found once"""
+  +    TXB = rd('b864_texts.txt')
+  @@ -62,1 +62,1 @@
+  -    case(sha(TXB.encode('utf-8')).startswith(TEXTS_SHA), 'b863`s texts at their banked bytes (%s)' % TEXTS_SHA)
+  +    case(sha(TXB.encode('utf-8')).startswith(TEXTS_SHA), 'b864`s texts at their banked bytes (%s)' % TEXTS_SHA)
+  @@ -64,1 +64,1 @@
+  -         'b863`s block [L] at :9 to :11, [L1] at :10')
+  +         'b864`s block [L] at :9 to :11, [L1] at :10')
+  @@ -72,6 +72,6 @@
+  -    st = one('b863_stands.txt', r'WHAT STANDS: PUBLIC (\d+) OF (\d+) ; THE TAG TO BE CUT FREE (\d+) OF \d+ ; AT THE WRITTEN TAG \d+, AHEAD \d+ ; NOT PLACED, HEAD AHEAD (\d+) ;', 'what stands, (17)(a)')
+  -    nm = one('b863_names.txt', r'THE NAMES: CITES (\d+) ; AT ITS LINE (\d+) ; AT ANOTHER LINE (\d+) ; NOT FOUND (\d+) ; THE CONTROLS AS WANTED (\d+) OF (\d+)\.', 'the names, (17)(b)')
+  -    rb = one('b863_readback.txt', r'THE READ BACK: KERNELS PLACED (\d+) ; README SAME (\d+) OF \d+ ; LICENSE ANSWERS (\d+) OF \d+ ; THE NEW TAG LISTED AT ITS COMMIT (\d+) OF \d+ ; THE WRITTEN TAG UNMOVED (\d+) OF \d+\.', 'the read back, (17)(d)')
+  -    jn = one('b863_readmes.txt', r'THE OPENINGS AND THE LICENCE FILES: PLACED (\d+) OF (\d+) ; NOT PLACED (\d+)\.', 'the whole, (17)(d)')
+  -    lv = one('b863_level.txt', r'THE CLONES: LEVEL ALREADY (\d+) ; MOVED FORWARD (\d+) \(BY ONE COMMIT (\d+)\) ; NOT LEVELLED (\d+) ;', 'the clones, (17)(e)')
+  -    rt = one('act_roots.txt', r'(?m)^b862 ([0-9a-f]{64}) (56e30717[0-9a-f]{56})$', 'the root b862 carries, (17)(f)')
+  +    st = one('b864_stands.txt', r'WHAT STANDS: PUBLIC (\d+) OF (\d+) ; THE TAG TO BE CUT FREE (\d+) OF \d+ ; AT THE WRITTEN TAG \d+, AHEAD \d+ ; NOT PLACED, HEAD AHEAD (\d+) ;', 'what stands, (17)(a)')
+  +    nm = one('b864_names.txt', r'THE NAMES: CITES (\d+) ; AT ITS LINE (\d+) ; AT ANOTHER LINE (\d+) ; NOT FOUND (\d+) ; THE CONTROLS AS WANTED (\d+) OF (\d+)\.', 'the names, (17)(b)')
+  +    rb = one('b864_readback.txt', r'THE READ BACK: KERNELS PLACED (\d+) ; README SAME (\d+) OF \d+ ; LICENSE ANSWERS (\d+) OF \d+ ; THE NEW TAG LISTED AT ITS COMMIT (\d+) OF \d+ ; THE WRITTEN TAG UNMOVED (\d+) OF \d+\.', 'the read back, (17)(d)')
+  +    jn = one('b864_readmes.txt', r'THE OPENINGS AND THE LICENCE FILES: PLACED (\d+) OF (\d+) ; NOT PLACED (\d+)\.', 'the whole, (17)(d)')
+  +    lv = one('b864_level.txt', r'THE CLONES: LEVEL ALREADY (\d+) ; MOVED FORWARD (\d+) \(BY ONE COMMIT (\d+)\) ; NOT LEVELLED (\d+) ;', 'the clones, (17)(e)')
+  +    rt = one('act_roots.txt', r'(?m)^b863 ([0-9a-f]{64}) (56e30717[0-9a-f]{56})$', 'the root b863 carries, (17)(f)')
+  @@ -82,4 +82,4 @@
+  -          "no tag that stood moved; not placed %s (relay `data/b863_stands.txt`, `data/b863_readmes.txt`). The name cited %s, at its line %s, "
+  -          "at another line %s, not found %s (relay `data/b863_names.txt`). Read back as a visitor reads it: README same %s, the new tag listed at "
+  -          "its commit %s, the written tag unmoved %s (relay `data/b863_readback.txt`). The clones of the eighteen: level already %s, moved forward "
+  -          "%s, by one commit %s, not levelled %s (relay `data/b863_level.txt`). The act root of b862 made, %s, after b861's %s "
+  +          "no tag that stood moved; not placed %s (relay `data/b864_stands.txt`, `data/b864_readmes.txt`). The name cited %s, at its line %s, "
+  +          "at another line %s, not found %s (relay `data/b864_names.txt`). Read back as a visitor reads it: README same %s, the new tag listed at "
+  +          "its commit %s, the written tag unmoved %s (relay `data/b864_readback.txt`). The clones of the eighteen: level already %s, moved forward "
+  +          "%s, by one commit %s, not levelled %s (relay `data/b864_level.txt`). The act root of b863 made, %s, after b861's %s "
+  @@ -89,1 +89,1 @@
+  -    return [('L1', 10, TX[9].rstrip() + ' ' + F1 + ' (relay `data/b863_texts.txt` :10)')]
+  +    return [('L1', 10, TX[9].rstrip() + ' ' + F1 + ' (relay `data/b864_texts.txt` :10)')]
+  @@ -103,3 +103,3 @@
+  -         'OPEN_TRAILS.md ends at :%d with b862`s [L1] (%d line ends)' % (OT_END, ot.count(b'\n')))
+  -    case('Entered under `(R473)`(9)' not in ot.decode('utf-8'), 'OPEN_TRAILS.md holds no line of (R473)(9)')
+  -    case(not OL[OT_END - 3].startswith(OT_LAST), 'PLANTED (negative): :%d read as b862`s [L1] fails' % (OT_END - 2))
+  +         'OPEN_TRAILS.md ends at :%d with b863`s [L1] (%d line ends)' % (OT_END, ot.count(b'\n')))
+  +    case('Entered under `(R474)`(9)' not in ot.decode('utf-8'), 'OPEN_TRAILS.md holds no line of (R474)(9)')
+  +    case(not OL[OT_END - 3].startswith(OT_LAST), 'PLANTED (negative): :%d read as b863`s [L1] fails' % (OT_END - 2))
+  @@ -116,1 +116,1 @@
+  -    print('b863 -- (R473)(9): THIS ACT`S LEDGER LINES FOR OPEN_TRAILS.md, mode own, %s (%s)' % (how, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  +    print('b864 -- (R474)(9): THIS ACT`S LEDGER LINES FOR OPEN_TRAILS.md, mode own, %s (%s)' % (how, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  @@ -138,1 +138,1 @@
+  -    bank = ['b863 -- (R473)(9): THIS ACT`S LEDGER LINE [L1] APPENDED TO OPEN_TRAILS.md BY tools/b863_ledgerlines.py own write (%s)' % stamp, '',
+  +    bank = ['b864 -- (R474)(9): THIS ACT`S LEDGER LINE [L1] APPENDED TO OPEN_TRAILS.md BY tools/b864_ledgerlines.py own write (%s)' % stamp, '',
+  @@ -140,2 +140,2 @@
+  -            '### one line, [L1] of block [L] ((R473)(9)); REGISTRY.md, ERRATA.md and FINDINGS.md not written.', '']
+  -    bank += ["  [%s] b863`s texts :%d -> OPEN_TRAILS.md :%d, sha256 %s" % (r['key'], r['texts_line'], r['ot_line'], r['sha']) for r in rows]
+  +            '### one line, [L1] of block [L] ((R474)(9)); REGISTRY.md, ERRATA.md and FINDINGS.md not written.', '']
+  +    bank += ["  [%s] b864`s texts :%d -> OPEN_TRAILS.md :%d, sha256 %s" % (r['key'], r['texts_line'], r['ot_line'], r['sha']) for r in rows]
+  @@ -144,1 +144,1 @@
+  -    with io.open(os.path.join(D, 'b863_ledgerlines.txt'), 'x', encoding='utf-8', newline='\n') as f:
+  +    with io.open(os.path.join(D, 'b864_ledgerlines.txt'), 'x', encoding='utf-8', newline='\n') as f:
+  @@ -146,2 +146,2 @@
+  -    with io.open(os.path.join(D, 'b863_ledgerlines.json'), 'x', encoding='utf-8', newline='\n') as f:
+  -        json.dump(dict(act='b863', mode='own', rows=rows, before=sha(ot), after=sha(new), read_back=eq, l2_place=None), f, indent=1)
+  +    with io.open(os.path.join(D, 'b864_ledgerlines.json'), 'x', encoding='utf-8', newline='\n') as f:
+  +        json.dump(dict(act='b864', mode='own', rows=rows, before=sha(ot), after=sha(new), read_back=eq, l2_place=None), f, indent=1)
+
+### ### **CARRIED tools/b864_ledgerlines.py ; LINES 160 ; CHANGED 36 ; SHIFTED 3 (WRITTEN BY --shifted) ; CITES OF AN ABSENT BANK 0**

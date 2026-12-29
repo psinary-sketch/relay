@@ -1,0 +1,65 @@
+b864 -- THE CARRY BY DIFF (tools/standing/carry.py): tools/b855_glossary.py -> tools/b864_glossary.py (2026-12-29T17:41:00Z)
+
+### the substitution alone (b855 -> b864, b854 -> b855, R465 -> R474, R464 -> R465); 174 lines, 18 changed
+### SHIFTED PAST WHAT EXISTS: :17 b864_glossary; :95 b864_glossary
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b855_glossary.py
+  +++ tools/b864_glossary.py
+  @@ -2,2 +2,2 @@
+  -"""b855, (R465)(5)(e): THE GLOSSARIES AFTER THE KEYS. One bank, data/b855_glossary.txt, written when the editions are written and before a
+  -gate is read; carried from tools/b854_glossary.py by scratch mkgloss849.py and set from (R465)(5)(e)'s own words:
+  +"""b864, (R474)(5)(e): THE GLOSSARIES AFTER THE KEYS. One bank, data/b864_glossary.txt, written when the editions are written and before a
+  +gate is read; carried from tools/b855_glossary.py by scratch mkgloss849.py and set from (R474)(5)(e)'s own words:
+  @@ -10,1 +10,1 @@
+  -WHAT IS SET FROM b854's TOOL (scratch set855.py): the twenty are the seven editions of part 2 (data/b855_keys.txt) at the
+  +WHAT IS SET FROM b855's TOOL (scratch set855.py): the twenty are the seven editions of part 2 (data/b864_keys.txt) at the
+  @@ -12,1 +12,1 @@
+  -tools/b855_repin.py's STANDING); the keys of group D placed by their item, the 8 version keys unplaced; each key whose place falls
+  +tools/b864_repin.py's STANDING); the keys of group D placed by their item, the 8 version keys unplaced; each key whose place falls
+  @@ -14,1 +14,1 @@
+  -a Glossary line, norm() and twice() are b854's unchanged. Nothing of a paper is printed but its Glossary's place, counts and entry names.
+  +a Glossary line, norm() and twice() are b855's unchanged. Nothing of a paper is printed but its Glossary's place, counts and entry names.
+  @@ -17,1 +17,1 @@
+  -Usage: python -X utf8 -I -u tools/b855_glossary.py [write]   (no argument: the dry run, nothing written)"""
+  +Usage: python -X utf8 -I -u tools/b864_glossary.py [write]   (no argument: the dry run, nothing written)"""
+  @@ -22,1 +22,1 @@
+  -import b855_keys as K
+  +import b864_keys as K
+  @@ -24,1 +24,1 @@
+  -OUT = os.path.join(D, 'b855_glossary.txt')
+  +OUT = os.path.join(D, 'b864_glossary.txt')
+  @@ -38,2 +38,2 @@
+  -            ('phase1.5/proofs/THE_RESIDUE_OF_RH_v2_28.md', '7296cbfe2a5701b3'))   # ### (R465)(2), the thirteen that take no key, as tools/b855_repin.py has them (scratch inside855.py, inside 85a9350f)
+  -TWO = ()   # ### (R465)(5)(e): the entries a key writes are read in THE KEYS IN A GLOSSARY below, by their names after the key
+  +            ('phase1.5/proofs/THE_RESIDUE_OF_RH_v2_28.md', '7296cbfe2a5701b3'))   # ### (R474)(2), the thirteen that take no key, as tools/b864_repin.py has them (scratch inside855.py, inside 85a9350f)
+  +TWO = ()   # ### (R474)(5)(e): the entries a key writes are read in THE KEYS IN A GLOSSARY below, by their names after the key
+  @@ -93,1 +93,1 @@
+  -    out = ['b855 -- (R465)(5)(e): THE GLOSSARIES AFTER THE KEYS, each name standing twice by the comparison with the article taken off, over the'
+  +    out = ['b864 -- (R474)(5)(e): THE GLOSSARIES AFTER THE KEYS, each name standing twice by the comparison with the article taken off, over the'
+  @@ -95,1 +95,1 @@
+  -           ' read at PLACE-papers HEAD %s by tools/b855_glossary.py' % head, '']
+  +           ' read at PLACE-papers HEAD %s by tools/b864_glossary.py' % head, '']
+  @@ -108,2 +108,2 @@
+  -    t = io.open(os.path.join(D, 'b855_keys.txt'), encoding='utf-8').read()
+  -    eds = K.parse(t)[0]   # ### b855: part 2 alone, no part 3 at this act
+  +    t = io.open(os.path.join(D, 'b864_keys.txt'), encoding='utf-8').read()
+  +    eds = K.parse(t)[0]   # ### b864: part 2 alone, no part 3 at this act
+  @@ -138,1 +138,1 @@
+  -            m = re.search(r'the place at :(\d+)', k['item'])   # ### b854 mend: the place stands in the key's item, not its ref
+  +            m = re.search(r'the place at :(\d+)', k['item'])   # ### b855 mend: the place stands in the key's item, not its ref
+  @@ -148,1 +148,1 @@
+  -                # ### b855 mend after its dry of 02:44Z: a run inside an entry names the entry it stands in, read at the edition's line after the key ((5)(e))
+  +                # ### b864 mend after its dry of 02:44Z: a run inside an entry names the entry it stands in, read at the edition's line after the key ((5)(e))
+  @@ -153,1 +153,1 @@
+  -    ah = [k for k in keys if re.search(r'-D\d+$', k['id'])]   # ### b855: group D, 10, and the 8 version keys
+  +    ah = [k for k in keys if re.search(r'-D\d+$', k['id'])]   # ### b864: group D, 10, and the 8 version keys
+  @@ -165,1 +165,1 @@
+  -        print('WRITTEN data/b855_glossary.txt %d bytes' % len(txt.encode('utf-8')))
+  +        print('WRITTEN data/b864_glossary.txt %d bytes' % len(txt.encode('utf-8')))
+
+### ### **CARRIED tools/b864_glossary.py ; LINES 174 ; CHANGED 18 ; SHIFTED 2 (WRITTEN BY --shifted) ; CITES OF AN ABSENT BANK 0**
