@@ -1,5 +1,10 @@
-"""b864 (R474)(17)(e): THE LEVELLING ROUTE. In the seat's own clone of each of the eighteen kernels, the default branch moved forward to
-its remote's by a fast-forward and by nothing else, one clone after another, SIDE-cosmo's last (after (17)(c)).
+"""b864 (R474)(17)(e): THE LEVELLING ROUTE. In the seat's own clone of each of the four kernels of (17), the default branch moved forward
+to its remote's by a fast-forward and by nothing else, one kernel a run, each after its own push of (17)(c).
+
+b864, set at step zero by the Edit tool: KERNELS the four of (17) in its order; the commit placed read from this act's bank of that kernel
+(data/b864_commits_<kernel>.json, tools/b864_readmes.py place); the modes `dry K` and `run K` level the one kernel K, banked as
+data/b864_level_dry_<K>.txt and data/b864_level_<K>.txt and .json; `join` writes data/b864_level.txt from the four. The route of each
+clone, its search and its limits, as carried. b863's paragraph, as carried:
 
 For each clone: a fetch of origin; then
   - main equal to origin/main                                   -> LEVEL ALREADY
@@ -36,9 +41,7 @@ if hasattr(sys.stdout, 'reconfigure'):
 NL = '\n'
 ACT = 'b864'
 RULING = '(R474)'
-KERNELS = ('SIDE-explicit-formula', 'SIDE-kernel', 'SIDE-lv-conservation', 'SIDE-fano-darkness', 'SIDE-compression', 'SIDE-simplicity',
-           'SIDE-dirichlet-mod-24', 'SIDE-archimedean', 'SIDE-bijection', 'SIDE-class-number-anomaly', 'SIDE-grh-transfer', 'SIDE-li-map',
-           'SIDE-rcurve', 'SIDE-spinor', 'SIDE-trivium', 'SIDE-meta', 'SIDE-frobenius', 'SIDE-cosmo')   # ### the eighteen, SIDE-cosmo last
+KERNELS = ('SIDE-cosmo', 'SIDE-trivium', 'SIDE-bijection', 'SIDE-meta')   # ### b864 (R474)(17): the four, in that order
 SENT = []
 
 
@@ -69,9 +72,9 @@ def call(k, args, send=True):
 
 
 def placed():
-    """the commit placed in each kernel: b863's commit banks for the seventeen; this act's for SIDE-cosmo"""
+    """the commit placed in each kernel: this act's bank of that kernel (tools/b864_readmes.py place)"""
     out = {}
-    for name in ('b863_commits_1.json', 'b863_commits_2.json', 'b863_commits_3.json', 'b864_commits_1.json'):
+    for name in ['b864_commits_%s.json' % k for k in KERNELS]:
         p = os.path.join(D, name)
         if not os.path.exists(p):
             continue
@@ -130,16 +133,17 @@ def plan(k, pl, send_writes):
     return row
 
 
-def level(send_writes):
+def level(send_writes, only):
     pl = placed()
-    L = ['%s -- %s(17)(e): THE CLONES BROUGHT LEVEL%s, ONE CLONE AFTER ANOTHER, SIDE-cosmo LAST (tools/b864_level.py %s, %s)' % (
-        ACT, RULING, '' if send_writes else ', THE DRY RUN: NO BRANCH MOVED', 'run' if send_writes else 'dry', now()), '',
-         '### each clone fetched; main and origin/main read; LEVEL ALREADY where equal; where main is an ancestor of origin/main and',
-         '### origin/main is the commit placed (b863`s for the seventeen, data/b863_commits_N.json; this act`s for SIDE-cosmo,',
-         '### data/b864_commits_1.json), the one fast-forward: `fetch origin main:main` where main is not checked out, `merge --ff-only`',
-         '### where it is; main read again. No reset, no checkout, no stash, no clean, no rebase, no commit, no push. No folder, no person.', '']
+    clone(only)
+    L = ['%s -- %s(17)(e): THE CLONE OF %s BROUGHT LEVEL%s, AFTER ITS PUSH (tools/b864_level.py %s %s, %s)' % (
+        ACT, RULING, only, '' if send_writes else ', THE DRY RUN: NO BRANCH MOVED', 'run' if send_writes else 'dry', only, now()), '',
+         '### the clone fetched; main and origin/main read; LEVEL ALREADY where equal; where main is an ancestor of origin/main and',
+         '### origin/main is the commit placed (this act`s, data/b864_commits_<kernel>.json), the one fast-forward: `fetch origin main:main`',
+         '### where main is not checked out, `merge --ff-only` where it is; main read again. No reset, no checkout, no stash, no clean, no rebase,',
+         '### no commit, no push. No folder, no person.', '']
     rows = []
-    for i, k in enumerate(KERNELS, 1):
+    for i, k in [(KERNELS.index(only) + 1, only)]:
         r = plan(k, pl, send_writes)
         rows.append(r)
         L.append('## %02d %s' % (i, k))
@@ -235,15 +239,21 @@ if __name__ == '__main__':
     if mode == 'search':
         t, b, w = search()
         write_bank(sys.argv[2] if len(sys.argv) > 2 and re.match(r'^b864_level_search_\d\.txt$', sys.argv[2]) else 'b864_level_search.txt', t)
-    elif mode == 'dry':
-        t, rows = level(False)
+    elif mode == 'dry' and len(sys.argv) == 3:
+        t, rows = level(False, sys.argv[2])
         print(t)
-        write_bank('b864_level_dry.txt', t)
-    elif mode == 'run':
-        t, rows = level(True)
+        write_bank('b864_level_dry_%s.txt' % sys.argv[2], t)
+    elif mode == 'run' and len(sys.argv) == 3:
+        t, rows = level(True, sys.argv[2])
         print(t)
-        write_bank('b864_level.txt', t)
-        with io.open(os.path.join(D, 'b864_level.json'), 'x', encoding='utf-8', newline='\n') as fh:
+        write_bank('b864_level_%s.txt' % sys.argv[2], t)
+        with io.open(os.path.join(D, 'b864_level_%s.json' % sys.argv[2]), 'x', encoding='utf-8', newline='\n') as fh:
             fh.write(json.dumps(dict(at=now(), rows=rows), indent=1, ensure_ascii=False) + NL)
+    elif mode == 'join':
+        L = ['%s -- %s(17)(e): THE FOUR CLONES BROUGHT LEVEL, THEIR BANKS JOINED (tools/b864_level.py join, %s)' % (ACT, RULING, now()), '']
+        for k in KERNELS:
+            p = os.path.join(D, 'b864_level_%s.txt' % k)
+            L += (io.open(p, encoding='utf-8').read().rstrip(NL).split(NL) if os.path.exists(p) else ['## %s: NO LEVEL BANK' % k]) + ['']
+        write_bank('b864_level.txt', NL.join(L) + NL)
     else:
-        sys.exit('usage: b864_level.py search|dry|run')
+        sys.exit('usage: b864_level.py search|dry K|run K|join')
