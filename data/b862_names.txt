@@ -1,0 +1,186 @@
+b862 -- (R472)(17)(b): EACH NAME AN OPENING CITES, READ AT THE WRITTEN TAG (tools/b862_readmes.py names, 2026-12-29T03:50:05Z)
+
+### for each row of a block`s table, and each declaration its prose names with a line, the declaration found in the file at the tag
+### (git cat-file at the tag in the seat`s clone): AT ITS LINE ; AT ANOTHER LINE, the opening`s line then set to the line found ;
+### or NOT FOUND. A name the prose gives with no line (a declaration of another kernel, an axiom, a tag) is listed and not read.
+### The declaration`s own line is printed beside each; the seat judges no row`s wording and sets no row side by side by its own reading.
+### "stated at" names the file and line where the proposition the theorem proves is defined; that line is read for the name in any case.
+
+## 01 SIDE-archimedean at v0.1.1: 1 cite(s) ; the control (one cite moved a line: AT ANOTHER LINE ; a planted name: NOT FOUND): AS WANTED
+  openings :14 archimedean_forces_half -- SIDEArchimedean/Reflection.lean :56 -- AT ITS LINE
+      its line: theorem archimedean_forces_half (σ : ℚ) (h : fe_reflect σ = σ) : σ = 1 / 2 :=
+  named with no line, not read: ['v0.1.1', '#print axioms']
+
+## 02 SIDE-bijection at v0.2.1: 1 cite(s) ; the control (one cite moved a line: AT ANOTHER LINE ; a planted name: NOT FOUND): AS WANTED
+  openings :30 identity_formation_bijection -- SIDEBijection/Theorem.lean :137 -- AT ITS LINE
+      its line: theorem identity_formation_bijection (S : IDSSystem) :
+  named with no line, not read: ['v0.2.1', '#print axioms']
+
+## 03 SIDE-class-number-anomaly at v0.2.1: 4 cite(s) ; the control (one cite moved a line: AT ANOTHER LINE ; a planted name: NOT FOUND): AS WANTED
+  openings :46 three_weight_1 -- SIDEClassNumberAnomaly/Basic.lean :95 -- AT ITS LINE
+      its line: theorem three_weight_1 :
+  openings :46 three_weight_2 -- SIDEClassNumberAnomaly/Basic.lean :99 -- AT ITS LINE
+      its line: theorem three_weight_2 :
+  openings :46 unique_diagonal -- SIDEClassNumberAnomaly/Basic.lean :103 -- AT ITS LINE
+      its line: theorem unique_diagonal : hammingWeight (-6) = 3 := by decide
+  openings :47 triple_identification_diagonal -- SIDEClassNumberAnomaly/Basic.lean :196 -- AT ITS LINE
+      its line: theorem triple_identification_diagonal :
+  named with no line, not read: ['v0.2.1', '#print axioms']
+
+## 04 SIDE-compression at v0.2.0: 1 cite(s) ; the control (one cite moved a line: AT ANOTHER LINE ; a planted name: NOT FOUND): AS WANTED
+  openings :63 Compression.compression -- SIDECompression/ChainLength.lean :39 -- AT ITS LINE
+      its line: theorem compression {α : Type} {N : Nat} (C : Catalogue α N)
+  named with no line, not read: ['v0.2.0', '#print axioms']
+
+## 05 SIDE-cosmo at v0.3.1: 1 cite(s) ; the control (one cite moved a line: AT ANOTHER LINE ; a planted name: NOT FOUND): AS WANTED
+  openings :79 knill_laflamme_t1 -- SIDECosmo/SteaneExemplar.lean :69 -- AT ITS LINE
+      its line: theorem knill_laflamme_t1 :
+  named with no line, not read: ['v0.3.1', '#print axioms']
+
+## 06 SIDE-dirichlet-mod-24 at v0.2.0: 4 cite(s) ; the control (one cite moved a line: AT ANOTHER LINE ; a planted name: NOT FOUND): AS WANTED
+  openings :97 phi_24_eq_eight -- SIDEDirichletMod24/Basic.lean :62 -- AT ITS LINE
+      its line: theorem phi_24_eq_eight :
+  openings :98 all_units_order_two_or_one -- SIDEDirichletMod24/Basic.lean :82 -- AT ITS LINE
+      its line: theorem all_units_order_two_or_one :
+  openings :99 units24_iso_signs -- SIDEDirichletMod24/Units.lean :61 -- AT ITS LINE
+      its line: theorem units24_iso_signs :
+  openings :99 disc_divides_24 -- SIDEDirichletMod24/Basic.lean :145 -- AT ITS LINE
+      its line: theorem disc_divides_24 :
+  named with no line, not read: ['v0.2.0', '#print axioms']
+
+## 07 SIDE-explicit-formula at v0.63: 13 cite(s) ; the control (one cite moved a line: AT ANOTHER LINE ; a planted name: NOT FOUND): AS WANTED
+  openings :113 classK -- SIDEExplicitFormula/H2Sign.lean :24 -- AT ITS LINE
+      its line: def classK (k : ℝ → ℂ) : Prop :=
+  openings :113 h2_sign -- SIDEExplicitFormula/H2Sign.lean :29 -- AT ITS LINE
+      its line: def h2_sign : Prop :=
+  openings :117 h2_sign_iff_rh -- SIDEExplicitFormula/OnePageStatement.lean :65 -- AT ITS LINE
+      its line: theorem h2_sign_iff_rh : B321.h2_sign ↔ RiemannHypothesis :=
+  openings :118 h2_sign_chi_iff_grh_chi -- SIDEExplicitFormula/OnePageStatement.lean :69 -- AT ITS LINE
+      its line: theorem h2_sign_chi_iff_grh_chi {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (hχ : χ.IsPrimitive) (h1 : χ ≠ 1) :
+  openings :119 li_nonneg_iff_rh -- SIDEExplicitFormula/OnePageStatement.lean :78 -- AT ITS LINE
+      its line: theorem li_nonneg_iff_rh : (∀ n : ℕ, 0 ≤ LiWeil.LiCoeff n) ↔ RiemannHypothesis :=
+  openings :120 controlFailureExists -- SIDEExplicitFormula/Window/ArithNeg.lean :31 -- AT ITS LINE
+      its line: theorem controlFailureExists : B321.ControlFailureExists :=
+  openings :120 controlFailureExists -- SIDEExplicitFormula/ControlFailureExists.lean :23 (stated at) -- AT ITS LINE
+      its line: def ControlFailureExists : Prop :=
+  openings :120 arith_num -- SIDEExplicitFormula/Window/ArithJoin.lean :188 -- AT ITS LINE
+      its line: theorem arith_num : arithE + arithA - arithB < 0 := by
+  openings :121 zq_offline_zero -- SIDEExplicitFormula/OnePageStatement.lean :111 -- AT ITS LINE
+      its line: theorem zq_offline_zero : ∃ ρ ∈ (Schema.ZQ.zqZeroConfig).carrier, ρ.re ≠ 1 / 2 :=
+  openings :122 cQ_six -- SIDEExplicitFormula/Schema/ZQ/Mechanism/CoeffSign.lean :247 -- AT ITS LINE
+      its line: theorem cQ_six : cQ 6 = 2 * Real.log 6 := by
+  openings :122 cQ_not_nonneg -- SIDEExplicitFormula/Schema/ZQ/Mechanism/CoeffSign.lean :291 -- AT ITS LINE
+      its line: theorem cQ_not_nonneg : ¬ (∀ n : ℕ, 0 ≤ cQ n) := by
+  openings :123 psi_criterion -- SIDEExplicitFormula/Schema/Field23/Psi/Criterion.lean :42 -- AT ITS LINE
+      its line: theorem psi_criterion :
+  openings :124 positivity_of_premises -- SIDEExplicitFormula/Composition.lean :41 -- AT ITS LINE
+      its line: theorem positivity_of_premises (H0 : RiemannHypothesis) (H : DirichletHypothesis) :
+  named with no line, not read: ['v0.63', 'propext', 'Classical.choice', 'Quot.sound', 'native_decide', 'sorryAx', '#print axioms', 'data/b855_rows_in_prints.txt']
+
+## 08 SIDE-fano-darkness at v0.1.0: 5 cite(s) ; the control (one cite moved a line: AT ANOTHER LINE ; a planted name: NOT FOUND): AS WANTED
+  openings :144 counts -- FanoTwoDarkness.lean :61 -- AT ITS LINE
+      its line: theorem counts : lines.length = 7 ∧ triples.length = 35 := by decide
+  openings :144 point_line_count -- FanoTwoDarkness.lean :67 -- AT ITS LINE
+      its line: theorem point_line_count :
+  openings :144 pair_line_count -- FanoTwoDarkness.lean :72 -- AT ITS LINE
+      its line: theorem pair_line_count :
+  openings :145 first_moment -- FanoTwoDarkness.lean :101 -- AT ITS LINE
+      its line: theorem first_moment (x0 x1 x2 x3 x4 x5 x6 : Int) :
+  openings :145 second_moment -- FanoTwoDarkness.lean :110 -- AT ITS LINE
+      its line: theorem second_moment (x0 x1 x2 x3 x4 x5 x6 : Int) :
+  named with no line, not read: ['v0.1.0', '#print axioms']
+
+## 09 SIDE-frobenius at v0.1.0: 5 cite(s) ; the control (one cite moved a line: AT ANOTHER LINE ; a planted name: NOT FOUND): AS WANTED
+  openings :161 g_two_three -- SIDEFrobenius/Indicial.lean :65 -- AT ITS LINE
+      its line: theorem g_two_three : frobenius_number 2 3 = 1 := by
+  openings :162 g_two_three_minimal -- SIDEFrobenius/Indicial.lean :68 -- AT ITS LINE
+      its line: theorem g_two_three_minimal (a b : ℤ)
+  openings :163 S_squared -- SIDEFrobenius/Indicial.lean :95 -- AT ITS LINE
+      its line: theorem S_squared : Smat * Smat = -1 := by
+  openings :163 ST_cubed -- SIDEFrobenius/Indicial.lean :98 -- AT ITS LINE
+      its line: theorem ST_cubed : (Smat * Tmat) ^ 3 = -1 := by
+  openings :164 indicial_forces_half -- SIDEFrobenius/Indicial.lean :54 -- AT ITS LINE
+      its line: theorem indicial_forces_half (r : ℚ) (h : r ^ 2 + r + 1 / 4 = 0) :
+  named with no line, not read: ['v0.1.0', '#print axioms']
+
+## 10 SIDE-grh-transfer at v0.5.1: 1 cite(s) ; the control (one cite moved a line: AT ANOTHER LINE ; a planted name: NOT FOUND): AS WANTED
+  openings :180 grh_structural_exhaustiveness_proved -- SIDEGRHTransfer/GRHBridge.lean :139 -- AT ITS LINE
+      its line: theorem grh_structural_exhaustiveness_proved
+  named with no line, not read: ['v0.5.1', '#print axioms', 'h2_sign_chi_iff_grh_chi']
+
+## 11 SIDE-kernel at v1.13: 8 cite(s) ; the control (one cite moved a line: AT ANOTHER LINE ; a planted name: NOT FOUND): AS WANTED
+  openings :198 seven_classes -- Bridge/TheBridgeComplete.lean :25 -- AT ITS LINE
+      its line: theorem seven_classes : Fintype.card MechanismClass = 7 := by decide
+  openings :199 none_produce -- Bridge/TheBridgeComplete.lean :198 -- AT ITS LINE
+      its line: theorem none_produce :
+  openings :200 ostrowski_exhaustive -- Bridge/OstrowskiBridge.lean :94 -- AT ITS LINE
+      its line: theorem ostrowski_exhaustive :
+  openings :201 structural_exhaustiveness_proved -- Bridge/TheBridgeComplete.lean :249 -- AT ITS LINE
+      its line: theorem structural_exhaustiveness_proved :
+  openings :202 techne_kernel.SIDE_exclusion -- Kernel/Layer1.lean :30 -- AT ITS LINE
+      its line: theorem SIDE_exclusion
+  openings :203 SilenceTheorem.silence_universal -- Kernel/SilenceTheorem.lean :74 -- AT ITS LINE
+      its line: theorem silence_universal
+  openings :204 ProductFormula.product_formula_rat -- Kernel/ProductFormula_Clean.lean :132 -- AT ITS LINE
+      its line: theorem product_formula_rat (q : Rat) (hq : q ≠ 0) :
+  openings :206 structural_exhaustiveness_iff_rh -- Kernel/Integration.lean :236 -- AT ITS LINE
+      its line: theorem structural_exhaustiveness_iff_rh :
+  named with no line, not read: ['v1.13', '#print axioms', 'propext', 'Classical.choice', 'Quot.sound', 'h2_sign_iff_rh']
+
+## 12 SIDE-li-map at v0.1.1: 2 cite(s) ; the control (one cite moved a line: AT ANOTHER LINE ; a planted name: NOT FOUND): AS WANTED
+  openings :222 LiLinearMap.lam_add -- LiLinearMap.lean :55 -- AT ITS LINE
+      its line: theorem lam_add (η η' : Nat → Int) (n : Nat) :
+  openings :223 LiLinearMap.lam_nonneg_of_nonneg -- PrimeLedgerPositivity.lean :70 -- AT ITS LINE
+      its line: theorem lam_nonneg_of_nonneg (η : Nat → Int) (hη : NonnegStream η) (n : Nat) :
+  named with no line, not read: ['v0.1.1', '#print axioms', 'li_nonneg_iff_rh']
+
+## 13 SIDE-lv-conservation at v0.19.0: 7 cite(s) ; the control (one cite moved a line: AT ANOTHER LINE ; a planted name: NOT FOUND): AS WANTED
+  openings :239 couplings_determine_Phi -- SIDELvConservation/DeterminationAtPhi.lean :294 -- AT ITS LINE
+      its line: theorem couplings_determine_Phi (hH : HeckeThetaUnique) (Φ : ℝ → ℂ)
+  openings :239 HeckeThetaUnique -- SIDELvConservation/DeterminationAtPhi.lean :42 -- AT ITS LINE
+      its line: def HeckeThetaUnique : Prop :=
+  openings :240 C4_C5_growth -- SIDELvConservation/DeterminationAtPhi.lean :165 -- AT ITS LINE
+      its line: theorem C4_C5_growth (Φ : ℝ → ℂ) (h5 : C5_input Φ) (F : ℂ → ℂ)
+  openings :241 C4_alone_does_not_determine -- SIDELvConservation/DeterminationAtPhi.lean :369 -- AT ITS LINE
+      its line: theorem C4_alone_does_not_determine :
+  openings :242 C4_modularity_at_Phi -- SIDELvConservation/CouplingsAtPhi.lean :290 -- AT ITS LINE
+      its line: theorem C4_modularity_at_Phi : C4_modularity Phi := by
+  openings :243 T1_completedRiemannZeta_factors_through_mellin -- SIDELvConservation/T1_MellinFactorization.lean :36 -- AT ITS LINE
+      its line: theorem T1_completedRiemannZeta_factors_through_mellin :
+  openings :247 T3doubleprime_general_commutation_fails -- SIDELvConservation/T3_StepNineBridge.lean :120 -- AT ITS LINE
+      its line: theorem T3doubleprime_general_commutation_fails :
+  named with no line, not read: ['v0.19.0', '#print axioms', 'sorry']
+
+## 14 SIDE-meta at v0.3: 1 cite(s) ; the control (one cite moved a line: AT ANOTHER LINE ; a planted name: NOT FOUND): AS WANTED
+  openings :261 SIDEMeta.SIDESystem -- SIDEMeta/Meta/SIDESystem.lean :99 -- AT ITS LINE
+      its line: structure SIDESystem where
+  named with no line, not read: ['SIDE_exclusion', 'v0.3', '#print axioms']
+
+## 15 SIDE-rcurve at v0.1.1: 3 cite(s) ; the control (one cite moved a line: AT ANOTHER LINE ; a planted name: NOT FOUND): AS WANTED
+  openings :277 monotone_unique_zero -- SIDERCurve/Criterion.lean :26 -- AT ITS LINE
+      its line: theorem monotone_unique_zero {V : ℝ → ℝ} (hV : StrictMono V) {a b : ℝ}
+  openings :278 monotonicity_formula -- SIDERCurve/Criterion.lean :32 -- AT ITS LINE
+      its line: theorem monotonicity_formula (α β : ℝ) (hβ : β ≠ 0) :
+  openings :279 beta_V_re -- SIDERCurve/Criterion.lean :37 -- AT ITS LINE
+      its line: theorem beta_V_re (α β V : ℝ) (hV : V ≠ 0) :
+  named with no line, not read: ['v0.1.1', '#print axioms']
+
+## 16 SIDE-simplicity at v0.1.2: 1 cite(s) ; the control (one cite moved a line: AT ANOTHER LINE ; a planted name: NOT FOUND): AS WANTED
+  openings :295 transversal_generic_empty -- SIDESimplicity/Codimension.lean :34 -- AT ITS LINE
+      its line: theorem transversal_generic_empty (curveDim obstrCodim : ℤ)
+  named with no line, not read: ['v0.1.2', '#print axioms']
+
+## 17 SIDE-spinor at v0.1.2: 1 cite(s) ; the control (one cite moved a line: AT ANOTHER LINE ; a planted name: NOT FOUND): AS WANTED
+  openings :311 spinor_forces_half -- SIDESpinor/Spinor.lean :74 -- AT ITS LINE
+      its line: theorem spinor_forces_half (w : ℂ) (h : Complex.I * w = w) : w = 0 :=
+  named with no line, not read: ['v0.1.2', '#print axioms']
+
+## 18 SIDE-trivium at v0.1.2: 1 cite(s) ; the control (one cite moved a line: AT ANOTHER LINE ; a planted name: NOT FOUND): AS WANTED
+  openings :327 Trivium.trivium_theorem -- Trivium/Bijection.lean :264 -- AT ITS LINE
+      its line: theorem trivium_theorem :
+  named with no line, not read: ['v0.1.2', '#print axioms']
+
+  THE THREE LONG OPENINGS (SIDE-explicit-formula, SIDE-kernel, SIDE-lv-conservation): AT ITS LINE 28 OF 28 ; THE FIFTEEN SHORT: AT ANOTHER LINE 0, NOT FOUND 0
+  ROWS SET SIDE BY SIDE WITH THEIR DECLARATION: 0 (the seat judges no wording; each declaration`s line is printed beside its cite)
+
+### ### **THE NAMES: CITES 60 ; AT ITS LINE 60 ; AT ANOTHER LINE 0 ; NOT FOUND 0 ; THE CONTROLS AS WANTED 18 OF 18.**
