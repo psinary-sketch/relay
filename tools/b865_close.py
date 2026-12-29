@@ -213,7 +213,8 @@ def closing(mode):
     close_h = C.hours(OPENING, begun)
     close_kept = close_h <= CLOSE_BY_H
     hr_ = lambda xs: ('%s (hour %.2f)' % (xs[0][11:], C.hours(OPENING, xs[0]))) if xs else 'NOT YET'
-    tools = soft('b865_tools_dry.txt', LL.RX_TOOLS)
+    # ### the second run's bank where it stands (the first, data/b865_tools_dry.txt, kept as its run fell: the close's TypeError, mended forward)
+    tools = soft('b865_tools_dry_2.txt', LL.RX_TOOLS) or soft('b865_tools_dry.txt', LL.RX_TOOLS)
     table = soft('b865_table.txt', LL.RX_TABLE)
     seenr = soft('b865_registrations.txt', LL.RX_SEEN)
     zeros = soft('b865_zeros.txt', LL.RX_ZEROS)
@@ -355,7 +356,7 @@ def closing(mode):
           '## WHAT (12) LEAVES TO THE ACTS AFTER, EACH CARRIED BY ONE LINE'] + ['  ' + x for x in LEFT]
     G += ['', '## WHAT THE AUTHOR THEN HAS ((17)(g)), IN PLAIN WORDS ; NOTHING IN A PAPER, A KERNEL OR AT ZENODO IS CHANGED',
           '  1. The two rooms at each end, side by side: at the field`s end %s and %s ; at the far end %s and %s.' % (
-              (fe[1], fe[2]) if fe else (NY, '-')) + ((fa[2], fa[3]) if fa else (NY, '-')),
+              ((fe[1], fe[2]) if fe else (NY, '-')) + ((fa[2], fa[3]) if fa else (NY, '-'))),
           '  2. The births below each bar: at the field`s end %s below 1e-2 and %s below one hundredth of the median ; at the far end %s below 1e-3, %s below 1e-2, %s below M/1000, %s below M/100 and %s below M/40.' % (
               ((fe[4], fe[5]) if fe else (NY, '-')) + ((fa[5], fa[6], fa[7], fa[8], fa[9]) if fa else (NY, '-', '-', '-', '-'))),
           '  3. Whether the forecast held, in the sentence block [P] gives for that outcome: %s' % (sc[6].strip() if sc else NY),

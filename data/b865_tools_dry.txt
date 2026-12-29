@@ -1,0 +1,40 @@
+b865 -- (R475)(2)(ic): THE CLOSE TOOL AND THE LEDGER-LINES TOOL, EACH RUN DRY AT STEP ZERO (2026-12-29T22:04:26Z ; scratch tooldry865.py, the tools at relay b5fda919)
+
+## the close tool: python -X utf8 -u tools/b865_close.py closing dry -> exit 1, 5 s
+  STDERR: Traceback (most recent call last):
+  STDERR:   File "D:\relay\tools\b865_close.py", line 388, in <module>
+  STDERR:     sys.exit(closing(a[1]))
+  STDERR:              ^^^^^^^^^^^^^
+  STDERR:   File "D:\relay\tools\b865_close.py", line 357, in closing
+  STDERR:     '  1. The two rooms at each end, side by side: at the field`s end %s and %s ; at the far end %s and %s.' % (
+  STDERR: TypeError: not enough arguments for format string
+
+## the ledger-lines tool: python -X utf8 -u tools/b865_ledgerlines.py own dry -> exit 0, 0 s
+  b865 -- (R475)(9): THIS ACT`S LEDGER LINES FOR OPEN_TRAILS.md, mode own, dry (2026-12-29T22:04:31Z)
+  
+    AS WANTED PLANTED: the field`s foot read once by its needle (1)
+    AS WANTED PLANTED: the far end`s foot read once by its needle (1)
+    AS WANTED PLANTED: the score`s foot read once by its needle (1)
+    AS WANTED PLANTED (negative): a field`s foot with a field renamed read by no needle
+    AS WANTED PLANTED: the zeros foot read once by its needle (1)
+    AS WANTED PLANTED: the controls foot read once by its needle (1)
+    AS WANTED PLANTED: the tools foot read once by its needle (1)
+    AS WANTED PLANTED: the table foot read once by its needle (1)
+    AS WANTED PLANTED: the seat`s row read once by its needle
+    AS WANTED b865`s texts at their banked bytes (f49dd9fd)
+    AS WANTED b865`s block [L] at :8 to :10, [L1] at :9
+    NOT AS WANTED the field`s end, (17)(d): b865_field.txt NOT YET WRITTEN
+    NOT AS WANTED the far end, (17)(e): b865_far.txt NOT YET WRITTEN
+    NOT AS WANTED the score, (17)(f): b865_scores.txt NOT YET WRITTEN
+    AS WANTED OPEN_TRAILS.md: its working file its blob at the papers` HEAD
+    AS WANTED OPEN_TRAILS.md ends at :21074 with b864`s [L1] (21074 line ends)
+    AS WANTED OPEN_TRAILS.md holds no line of (R475)(9)
+    AS WANTED PLANTED (negative): :21072 read as b864`s [L1] fails
+    AS WANTED PLANTED: an odd count of code marks is found
+    AS WANTED each paragraph`s code spans closed
+    AS WANTED no host form and no figure of five places or more in what is appended
+    AS WANTED no identifier of a person`s form in what is appended
+    AS WANTED the file a prefix of the composition, 2 line ends added (1 line)
+  ### ### **LEDGER LINES 0 ; CONTROLS 20 OF 23 AS WANTED ; DRY -- NOTHING WRITTEN.**
+
+### ### **THE TWO TOOLS AT STEP ZERO: THE CLOSE TOOL NOT SET, exit 1, its last line '' , stderr: TypeError: not enough arguments for format string ; THE LEDGER-LINES TOOL RUN DRY TO ITS END.**
