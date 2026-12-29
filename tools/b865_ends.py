@@ -597,7 +597,8 @@ def dry():
 
 
 def search():
-    if rd('%s_ends_search.txt' % ACT):
+    out_name = '%s_ends_search_2.txt' % ACT   # ### the first search's bank kept as it fell (ast.walk read as a listing), this one after the mend
+    if rd(out_name):
         print('### the search banked')
         return 0
     src = io.open(os.path.abspath(__file__), encoding='utf-8').read()
@@ -619,7 +620,8 @@ def search():
         elif isinstance(n, ast.Call):
             fn = n.func
             name = fn.attr if isinstance(fn, ast.Attribute) else (fn.id if isinstance(fn, ast.Name) else '')
-            if name in ('open', 'listdir', 'scandir', 'glob', 'iglob', 'walk'):
+            on_ast = isinstance(fn, ast.Attribute) and isinstance(fn.value, ast.Name) and fn.value.id == 'ast'   # ### ast.walk reads the syntax tree, no folder
+            if name in ('open', 'listdir', 'scandir', 'glob', 'iglob', 'walk') and not on_ast:
                 opens.append((name, n.lineno))
             if name in ('urlopen', 'request', 'get', 'post', 'connect', 'Popen', 'run', 'check_output', 'system'):
                 if not (name == 'get' and isinstance(fn, ast.Attribute)):
@@ -637,8 +639,8 @@ def search():
              ', '.join('%s at :%d' % c for c in opens if c[0] == 'open') or 'NONE', UNIT_PREFIX),
          '## the evaluators of tools/b800_pencil.py called, that file opened by no line of this one: %s' % ', '.join(sorted(set(
              n.attr for n in ast.walk(tree) if isinstance(n, ast.Attribute) and isinstance(n.value, ast.Name) and n.value.id == 'P'))), '',
-         '### ### **THE SEARCH: NETWORK 0 ; REMOTE OR PUSH 0 ; ZENODO 0 ; THE b800 UNIT FILES 0 ; LISTINGS 0 ; %s.**' % ('AS WANTED' if ok else 'NOT AS WANTED')]
-    bank('%s_ends_search.txt' % ACT, L)
+         '### ### **THE SEARCH: NETWORK %d ; A PROCESS OR A SEND %d ; A STRING OF THE b800 UNIT FILES, ZENODO, A REMOTE OR A URL %d ; LISTINGS %d ; %s.**' % (len(net), len(calls_bad), len(strs_bad), len(lst), 'AS WANTED' if ok else 'NOT AS WANTED')]
+    bank(out_name, L)
     return 0 if ok else 1
 
 

@@ -306,7 +306,7 @@ def closing(mode):
          'nine untracked working files of its tools left untracked and named (data/b865_corrigendum.txt)' % OPENING_COMMIT,
          '  THE CLOSE TOOL AND THE LEDGER-LINES TOOL (data/b865_tools_dry.txt): %s' % (('THE CLOSE TOOL %s ; THE LEDGER-LINES TOOL %s' % tools) if tools else NY),
          '  THE TABLE READER (data/b865_table.txt): %s' % (('TRACKED ; ROWS %s ; %s' % table) if table else NY),
-         '  THE SEARCH OF THE ENDS TOOL (data/b865_ends_search.txt): ' + foot0('b865_ends_search.txt'),
+         '  THE SEARCH OF THE ENDS TOOL (data/b865_ends_search.txt, NOT AS WANTED as it fell, ast.walk read as a listing ; mended, data/b865_ends_search_2.txt): ' + foot0('b865_ends_search_2.txt'),
          '  ITS DRY RUN (data/b865_ends_dry.txt): ' + foot0('b865_ends_dry.txt'),
          '  BY (17)(a), THE REGISTRATION (data/b865_registrations.txt): %s ; its gate (data/b865_reg_gate.txt): %s ; the push that carries it: %s' % (
              ('BANKED ; ' + seenr) if seenr else NY, foot0('b865_reg_gate.txt'),
