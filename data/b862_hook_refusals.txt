@@ -1,1 +1,2 @@
 2026-12-29T03:20:03Z | SED | Bash | "cd D:/relay && sed -n 9,16p data/b860_deposited.txt" | a Bash command running sed
+2026-12-29T05:00:47Z | LIMIT | Bash | "cd D:/relay && python -X utf8 -u tools/standing/fold.py record answers --act b862" | a record route (fold.py record ...) sent with no timeout, beneath the limit the tool prints (600000 ms; the host`s default 120000 ms) -- send it again with timeout 600000
