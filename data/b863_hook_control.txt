@@ -1,4 +1,4 @@
-b863 STANDING HOOK CONTROL -- v5 row (77) and the class repair (4)(iii), tools/standing/hook.py at 2026-12-29T05:57:56Z
+b863 STANDING HOOK CONTROL -- v5 row (77) and the class repair (4)(iii), tools/standing/hook.py at 2026-12-29T16:58:08Z
 ### each case: tool | input | wanted | got | AS WANTED
 Read | {"file_path": "D:/relay/data/b863_ferry.txt"} | READ | READ | True
 Read | {"file_path": "D:/relay/data/b863_ferry.txt", "offset": 1, "limit": 201} | READ | READ | True
@@ -37,6 +37,6 @@ Bash | {"command": "python -X utf8 -u tools/standing/fold.py checks --combine x.
 Bash | {"command": "python -X utf8 -u tools/standing/fold.py checks --prev --part act", "timeout": 600000} | ALLOWED | ALLOWED | True
 ### ### **CASES 35 ; AS WANTED 35 ; REFUSAL KINDS ENV,LIMIT,PIPE,PLAINGIT,READ,REDIR,REMOTE,SUITE ; ALLOWED CASES 11 ; ALL AS WANTED True**
 
-### (4)(iii) INSTANCE 1, FROM THE RECORD: data/b862_hook_refusals.txt, named by b862_act_root.json: False ; its sha256 at the root - ; now - ; the class (a refusal after the root changed a rooted bank) NOT REACHABLE SINCE THE REPAIR (no root names the bank refuse() writes)
+### (4)(iii) INSTANCE 1, FROM THE RECORD: data/b862_hook_refusals.txt, named by b862_act_root.json: False ; its sha256 at the root - ; now e6e12ef2ee37ed6e ; the class (a refusal after the root changed a rooted bank) NOT REACHABLE SINCE THE REPAIR (no root names the bank refuse() writes)
 ### (4)(iii) INSTANCE 2, CONSTRUCTED in the temp directory: the standing refuse() wrote data/b863_hook_refusals.txt (named by the test root False) and changed root-named banks none ; the old form (the refusal appended to a root-named bank) changed ['data/b863_old_hook_bank.txt'] ; AS WANTED True
 ### ### **(4)(iii) CONTROL: THE RECORD`S INSTANCE NOT REACHABLE SINCE THE REPAIR (no root names the bank refuse() writes), read apart ; THE CONSTRUCTED AS WANTED ; THE TABLE 35 OF 35 ; THE REPAIR HOLDS True.**
