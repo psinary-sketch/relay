@@ -188,8 +188,15 @@ def scan_text(text):
     home = os.path.expanduser('~')
     prof = sum(text.lower().count(f.lower()) for f in (home, home.replace('\\', '/'), os.path.basename(home)))
     return dict(host=HM.count(text), profile=prof, address=AS.count(text, AS.previous_address()), name=AS.count(text, AS.author_name()),
-                previous_name=AS.count(text, AS.previous_username()), orcid=AS.count(text, AS.author_orcid()),
-                account=text.count(ACCT))
+                previous_name=AS.count(text, AS.previous_username()), orcid=AS.count(text, AS.author_orcid()))
+
+
+def own_words_ok(b, old_line, line):
+    """(15) "No author identifier, host folder or account name stands in anything the act writes": the words the act writes (the run's
+    new words) hold no kind of the scan and no account name; the line's account count stands as it stood at the head (the dry run of
+    18:20:15Z read the account once in the line at the head of SIDE-cosmo and of SIDE-trivium, in the line's bytes outside the run)"""
+    w = scan_text(b['to'])
+    return not any(w.values()) and b['to'].count(ACCT) == 0 and b['old'].count(ACCT) == 0 and line.count(ACCT) == old_line.count(ACCT), line.count(ACCT)
 
 
 # ---------------------------------------------------------------- the remote, read
@@ -394,7 +401,8 @@ def compose(b, raw):
     d = [l for l in difflib.ndiff(a, z) if l[:2] in ('- ', '+ ')]
     one = len(a) == len(z) and len(d) == 2 and d[0].startswith('- ') and d[1].startswith('+ ')
     line = d[1][2:] if one else ''
-    return new.encode('utf-8'), one, line
+    old_line = d[0][2:] if one else ''
+    return new.encode('utf-8'), one, line, old_line
 
 
 def make_commit(k, base, data):
@@ -488,16 +496,20 @@ def place(k, send=True):
     raw = blob(k, st['head'])
     if raw is None or hashlib.sha256(raw).hexdigest() != ru['readme_sha']:
         return stop('README.md AT THE HEAD NOT THE FILE THE RUNS BANK READ')
-    data, one, line = compose(b, raw)
+    data, one, line, old_line = compose(b, raw)
     sc = scan_text(line)
-    L.append('  README.md: %d bytes -> %d bytes, sha256 %s -> %s ; one line out and one line in: %s ; the line as written scanned: %s' % (
-        len(raw), len(data), hashlib.sha256(raw).hexdigest()[:16], hashlib.sha256(data).hexdigest()[:16], one,
-        'CLEAN' if not any(sc.values()) else 'A HIT %s' % {a: v for a, v in sc.items() if v}))
-    row.update(readme_sha=hashlib.sha256(data).hexdigest(), line_at=ru['line'])
+    wok, nacc = own_words_ok(b, old_line, line)
+    L.append('  README.md: %d bytes -> %d bytes, sha256 %s -> %s ; one line out and one line in: %s ; the line as written scanned: %s ; the words the act '
+             'writes: %s ; the account in the line %d time(s), as it stood at the head' % (
+                 len(raw), len(data), hashlib.sha256(raw).hexdigest()[:16], hashlib.sha256(data).hexdigest()[:16], one,
+                 'CLEAN' if not any(sc.values()) else 'A HIT %s' % {a: v for a, v in sc.items() if v}, 'CLEAN' if wok else 'NOT CLEAN', nacc))
+    row.update(readme_sha=hashlib.sha256(data).hexdigest(), line_at=ru['line'], account_in_line=nacc)
     if not one:
         return stop('THE CHANGE IS NOT ONE LINE OUT AND ONE LINE IN')
     if any(sc.values()):
         return stop('THE SCAN OF THE LINE AS WRITTEN HIT')
+    if not wok:
+        return stop('THE WORDS THE ACT WRITES NOT CLEAN, OR THE ACCOUNT IN THE LINE NOT AS IT STOOD')
     if not send:
         call(k, ['hash-object', '-w', '--stdin'], False)
         call(k, ['commit-tree', '<tree>', '-p', st['head'], '-m', WORDS], False)
@@ -633,10 +645,12 @@ def dry():
         print('  %s: the run found %s time(s) at :%s (the navigator :%s), the heading at :%s ; %s' % (b['repo'], r.get('count'), r.get('line'), NAV_LINE[b['repo']],
               r.get('heading_line'), r.get('cause') or 'GOES ON'))
         if raw is not None and not r.get('cause'):
-            data, one, line = compose(b, raw)
+            data, one, line, old_line = compose(b, raw)
             sc = scan_text(line)
-            print('    the change: one line out and one line in %s ; %d -> %d bytes ; the scan of the line as written %s' % (one, len(raw), len(data),
-                  'CLEAN' if not any(sc.values()) else 'A HIT'))
+            wok, nacc = own_words_ok(b, old_line, line)
+            print('    the change: one line out and one line in %s ; %d -> %d bytes ; the scan of the line as written %s ; the words the act writes %s ; '
+                  'the account in the line %d, as it stood' % (one, len(raw), len(data), 'CLEAN' if not any(sc.values()) else 'A HIT',
+                                                               'CLEAN' if wok else 'NOT CLEAN', nacc))
     w = [x for x, snd in SENT if snd and x.split(' ')[0] in ('push', 'tag', 'hash-object', 'mktree', 'commit-tree')]
     print('### ### **DRY: CALLS SENT %d, OF THEM A WRITE %d ; NOTHING WRITTEN.**' % (sum(1 for x in SENT if x[1]), len(w)))
 
@@ -715,7 +729,7 @@ if __name__ == '__main__':
     mode = sys.argv[1] if len(sys.argv) > 1 else ''
     if mode == 'search':
         t, b, w = search()
-        write_bank('b864_readmes_search.txt', t)
+        write_bank(sys.argv[2] if len(sys.argv) > 2 and re.match(r'^b864_readmes_search_\d\.txt$', sys.argv[2]) else 'b864_readmes_search.txt', t)
     elif mode == 'dry':
         dry()
     elif mode == 'stands':

@@ -1,0 +1,18 @@
+b864 -- (R474)(17)(e): THE SEARCH OF THE LEVELLING ROUTE BY ITS SYNTAX TREE, BEFORE ITS RUN (2026-12-29T18:20:07Z ; tools/b864_level.py search ; the tool`s sha256 263cf217cd406ec2)
+
+## THE PLACES A COMMAND IS SENT: 1
+  :70 in call() subprocess.run
+## THE CALLS THROUGH call(), EACH BY ITS LITERAL WORDS
+  :90 in plan() git fetch ; its literal words ['fetch', 'origin'] ; AS WANTED
+  :95 in plan() git rev-parse ; its literal words ['rev-parse', '-q', '--verify', 'refs/heads/main'] ; AS WANTED
+  :96 in plan() git rev-parse ; its literal words ['rev-parse', '-q', '--verify', 'refs/remotes/origin/main'] ; AS WANTED
+  :99 in plan() git symbolic-ref ; its literal words ['symbolic-ref', '-q', '--short', 'HEAD'] ; AS WANTED
+  :107 in plan() git merge-base ; its literal words ['merge-base', '--is-ancestor', '<Name>', '<Name>'] ; AS WANTED
+  :115 in plan() git rev-list ; its literal words ['rev-list', '--count', '<BinOp>'] ; AS WANTED
+  :127 in plan() git rev-parse ; its literal words ['rev-parse', '-q', '--verify', 'refs/heads/main'] ; AS WANTED
+  :119 in plan() git merge ; its literal words ['merge', '--ff-only', 'refs/remotes/origin/main'] ; AS WANTED
+  :122 in plan() git fetch ; its literal words ['fetch', 'origin', 'main:main'] ; AS WANTED
+
+## THE FORBIDDEN WORDS: a verb of ['add', 'am', 'apply', 'branch', 'checkout', 'cherry-pick', 'clean', 'commit', 'config', 'filter-branch', 'gc', 'prune', 'pull', 'push', 'rebase', 'reset', 'restore', 'revert', 'rm', 'stash', 'switch', 'tag', 'update-ref', 'worktree'] in a call`s words, or a force, a credential or Zenodo in any string of the tool, the search and the docstrings apart: 0 
+
+### ### **THE SEARCH OF THE LEVELLING ROUTE BY ITS SYNTAX TREE: COMMANDS SENT IN 1 PLACE(S) ; CALLS 9 BY KIND {'fetch': 2, 'rev-parse': 3, 'symbolic-ref': 1, 'merge-base': 1, 'rev-list': 1, 'merge': 1}, NOT AS WANTED 0 ; A FORBIDDEN WORD 0.**
