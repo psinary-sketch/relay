@@ -183,8 +183,9 @@ def closing(mode):
     price = jl0('b862_price.json', {})
     CEIL_H = float(price.get('ceiling_taken_h', 4.0))
     CLOSE_BY_H = float(price.get('begin_close_h', CEIL_H))
-    A_BY_H = float(price.get('a_by_h', 1.0))
-    C_LAST_H = float(price.get('c_last_part_at_h', 3.0))
+    A_BY_H = float(price.get('a_priced_at_h', 1.0))      # ### b862 mend after the dry run: (17)(a) as priced (hour 1.07)
+    C_LAST_H = float(price.get('a_by_h', 3.0))           # ### b862 mend: the last part of (17)(c), its share by hour 3 (A_BY of the price)
+    C_PRICED_H = float(price.get('c_last_part_at_h', 2.14))
     ev = tagged(('b862_events.txt',), r'^    \((\d+)\) ')
     df = tagged(('b862_defects.txt',), r'^    \(([a-z]+)\) ')
     ms = tagged(('b862_misses.txt',), r'^    \((\d+)\) ')
@@ -300,8 +301,8 @@ def closing(mode):
     G = ['%s -- THE CLOSING PAGE, A RECORD CLOSE ((R472)(2), (R390)(2)), THE ONE CLOSING PAGE OF THE ACT (%s ; tools/b862_close.py closing)' % (ACT, now), '',
          '### The ruling (R472), one file: the ruling with its ferry and its texts, 57888 bytes, sha256 c4cbd0cd (data/b862_ferry.txt ; its texts data/b862_texts.txt) ; '
          'beside it the openings of the READMEs of the eighteen kernels (30007 bytes, sha256 8e1b9b52, data/b862_openings.md) ; no part 2.',
-         '### The opening row relay 4ec0679d at %s ; the ceiling %.2f h by (3)(a), to %s, the waits apart ; (17)(a) by hour %.2f, %s ; the last part of (17)(c) by hour %.2f ; the close priced to begin by hour %.2f, %s.' % (
-             OPENING, CEIL_H, at_h(CEIL_H)[11:], A_BY_H, at_h(A_BY_H)[11:], C_LAST_H, CLOSE_BY_H, at_h(CLOSE_BY_H)[11:]),
+         '### The opening row relay 4ec0679d at %s ; the ceiling %.2f h by (3)(a), to %s, the waits apart ; (17)(a) priced at hour %.2f, %s ; the last part of (17)(c) priced at hour %.2f, its share by hour %.2f, %s ; the close priced to begin by hour %.2f, %s.' % (
+             OPENING, CEIL_H, at_h(CEIL_H)[11:], A_BY_H, at_h(A_BY_H)[11:], C_PRICED_H, C_LAST_H, at_h(C_LAST_H)[11:], CLOSE_BY_H, at_h(CLOSE_BY_H)[11:]),
          '### this page at %s, hour %.2f of the clock, %.2f with the waits set apart ; PAUSED 0.00.' % (now, C.hours(OPENING, now), run_h),
          '### THE HOURS: step zero whole at %s (hour %.2f) ; (17)(a) first committed at %s (hour %.2f), %s ; part 3 of (17)(c) begun at 04:05Z (hour %.2f), %s ; the close begun at %s (hour %.2f), %s.' % (
              stepzero_end[11:], C.hours(OPENING, stepzero_end), A_AT[11:], a_h, 'KEPT' if a_h <= A_BY_H else 'PASSED',
