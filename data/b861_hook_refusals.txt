@@ -1,3 +1,4 @@
 2026-12-27T21:51:22Z | REDIR | Bash | "cd D:/relay && git show HEAD:data/b675_corrigenda.txt -- > <host path>; python -X utf8 -I <host path> <host path>" | a Bash command carrying a redirect outside quotes
 2026-12-27T22:13:06Z | WLIST | Edit | null | a Edit: the (W) bank data/b861_wlist.json is stale (data/b861_amendments.json changed since it was written) -- regenerate the list (python -X utf8 -u tools/standing/wlist.py bank)
 2026-12-27T22:13:08Z | WLIST | Edit | null | a Edit: the (W) bank data/b861_wlist.json is stale (data/b861_amendments.json changed since it was written) -- regenerate the list (python -X utf8 -u tools/standing/wlist.py bank)
+2026-12-29T02:50:54Z | PIPE | Bash | "ls tools | grep -E \"b861|chain|commit|append|fold|close|root|price|hostscan|wlist|intake|ferry|readfirst|hook|leftover\" ; ls CLAUDE.md 2>&1; git log --oneline -3" | a Bash command carrying a pipe outside quotes

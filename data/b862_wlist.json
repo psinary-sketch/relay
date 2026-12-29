@@ -1,0 +1,81 @@
+{
+ "act": "b862",
+ "at": "2026-12-29T02:57:30Z",
+ "source": "kinds",
+ "patterns": [
+  "relay/data/b862_*",
+  "relay/tools/b862_*",
+  "relay/tools/acts/b862.py",
+  "relay/tools/standing/*",
+  "relay/data/act_current.json",
+  "relay/data/act_roots.txt",
+  "relay/data/b675_corrigenda.txt",
+  "relay/data/b862_rules.txt",
+  "relay/tools/mirror_prevbuild.json",
+  "relay/data/b861_*_push_out.txt",
+  "PLACE-papers/FINDINGS.md",
+  "PLACE-papers/OPEN_TRAILS.md",
+  "relay/data/b862_author_answers.txt",
+  "relay/data/b862_author_answers.json",
+  "relay/data/b862_answer_check.txt",
+  "relay/data/b862_author_words.txt",
+  "relay/data/b862_author_words_preseal.txt",
+  "relay/data/b862_address_scan_postlock.txt",
+  "relay/data/b862_address_scan_commits.txt",
+  "relay/data/b862_events_postseal.txt",
+  "relay/data/b861_relay_push-b861-preroot_push_out.txt",
+  "relay/data/b861_hook_refusals.txt",
+  "relay/data/b861_address_scan_commits.txt",
+  "relay/data/b861_steps.json"
+ ],
+ "sources": {
+  "data/b862_ferry.txt": "c4cbd0cd5412ce63ac83dd204148cd6da598626b1fc9b6df219088ab76e06d35",
+  "data/b862_amendments.json": "ABSENT",
+  "tools/b862_worklist.py#PP_EDITED": "5cc0375b84c08f7dff0a1d56b96bcab6fa6b2cf5dfc36911d8c95794290c08ac",
+  "data/b862_face.txt": "ABSENT",
+  "tools/b862_face_blocks.txt": "ABSENT",
+  "tools/b862_worklist.py#W_WORDS": "72b55035a5e33c598f3d3fad26c46316565165f9208433971766f1ba00f05158"
+ },
+ "word_rows": [
+  {
+   "pattern": "relay/data/b861_relay_push-b861-preroot_push_out.txt",
+   "clause": "(R472)(1): b861`s relay push capture, its last push at its close (84dce088), riding with the opening row"
+  },
+  {
+   "pattern": "relay/data/b861_hook_refusals.txt",
+   "clause": "(R472)(1): b861`s hook refusals, any written after its page riding with the opening row"
+  },
+  {
+   "pattern": "relay/data/b861_address_scan_commits.txt",
+   "clause": "(R472)(1): b861`s address-scan bank, its appends after its last commit riding with the opening row"
+  },
+  {
+   "pattern": "relay/data/b861_steps.json",
+   "clause": "(R472)(1): b861`s step rows, none owed at its close; named for a row the opening row may carry"
+  },
+  {
+   "pattern": "relay/data/b862_address_scan_commits.txt",
+   "clause": "(R472)(1): data/b862_address_scan_commits.txt, begun by b861`s closing route and by the commits of b861`s close and root, appended by this act`s commits"
+  },
+  {
+   "pattern": "relay/data/b862_address_scan_commits.txt",
+   "clause": "(R472)(2): the next act`s address-scan bank, begun by this act`s closing route (the one-call tool`s scan after the closing commit, b764 [K19])"
+  },
+  {
+   "pattern": "relay/tools/acts/b862.py",
+   "clause": "(R472)(2): tools/acts/b862.py, the act`s module, written from (R472)`s block by tools/standing/actfile.py new, G-ACTROOT-BANKED`s list naming this act`s own banks and no bank not yet written"
+  },
+  {
+   "pattern": "relay/data/act_current.json",
+   "clause": "(R472)(3): data/act_current.json, from which the standing tools read the act"
+  },
+  {
+   "pattern": "relay/data/b675_corrigenda.txt",
+   "clause": "(R472)(1): the corrigenda bank, one row for b862 appended (shared, additive)"
+  },
+  {
+   "pattern": "PLACE-papers/OPEN_TRAILS.md",
+   "clause": "(R472)(9): this act`s [L1], appended after the work of (17), read back at the papers` remote; no dated line rewritten"
+  }
+ ]
+}
