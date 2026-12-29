@@ -1,0 +1,205 @@
+b862 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b861_close.py -> tools/b862_close.py (2026-12-29T03:16:53Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b861 -> b862, b860 -> b861, R471 -> R472, R470 -> R471); 389 lines, 76 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b861_tool_repairs.txt AND data/b861_repairdiff_close.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b861; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b861_close.py
+  +++ tools/b862_close.py
+  @@ -2,3 +2,3 @@
+  -"""tools/b861_close.py -- b861, (R471)(2): THE RECORD CLOSE, AND THE COUNT OF (10).
+  -b861's own: carried from tools/b860_close.py by the standing carry (data/b861_carry_close.txt) and set at component 3 ((R471)(2)(hq)):
+  -b860's closing() read the banks of the thirty-nine records; closing() is set to this act's (17): its helpers are kept (the waits from
+  +"""tools/b862_close.py -- b862, (R472)(2): THE RECORD CLOSE, AND THE COUNT OF (10).
+  +b862's own: carried from tools/b861_close.py by the standing carry (data/b862_carry_close.txt) and set at component 3 ((R472)(2)(hq)):
+  +b861's closing() read the banks of the thirty-nine records; closing() is set to this act's (17): its helpers are kept (the waits from
+  @@ -7,3 +7,3 @@
+  -banks of step zero, of (17)(a) (data/b861_visibility.txt, data/b861_fields_before.txt and .json), of (17)(b) (data/b861_front_repo.txt),
+  -of (17)(c) (data/b861_about_set.txt), of (17)(d) (data/b861_readback.txt), of (N7) (data/b861_visibility_after.txt), of the joining bank
+  -(data/b861_pages.txt) and of (9) (data/b861_ledgerlines.json); the expectations N1 to N7, each read on its own; what the author then has
+  +banks of step zero, of (17)(a) (data/b862_visibility.txt, data/b862_fields_before.txt and .json), of (17)(b) (data/b862_front_repo.txt),
+  +of (17)(c) (data/b862_about_set.txt), of (17)(d) (data/b862_readback.txt), of (N7) (data/b862_visibility_after.txt), of the joining bank
+  +(data/b862_pages.txt) and of (9) (data/b862_ledgerlines.json); the expectations N1 to N7, each read on its own; what the author then has
+  @@ -11,2 +11,2 @@
+  -  python -X utf8 -u tools/b861_close.py scans dry|bank
+  -  python -X utf8 -u tools/b861_close.py closing dry|write
+  +  python -X utf8 -u tools/b862_close.py scans dry|bank
+  +  python -X utf8 -u tools/b862_close.py closing dry|write
+  @@ -29,1 +29,1 @@
+  -import b861_worklist as K   # noqa: E402
+  +import b862_worklist as K   # noqa: E402
+  @@ -33,1 +33,1 @@
+  -ACT = 'b861'
+  +ACT = 'b862'
+  @@ -35,5 +35,5 @@
+  -OPENING = '2026-12-27T21:43:10Z'        # ### b861: the opening row, step 1 (relay 5f31aa6c)
+  -SCANS = 'b861_close_scans'
+  -CLOSING = 'b861_closing.txt'
+  -HOOK_BANK = 'data/b861_hook_refusals.txt'
+  -GATED_AT = 'f35f3f15'   # ### b861: the gated repository's main at the act's start, which takes nothing at this act ((6), (15))
+  +OPENING = '2026-12-27T21:43:10Z'        # ### b862: the opening row, step 1 (relay 5f31aa6c)
+  +SCANS = 'b862_close_scans'
+  +CLOSING = 'b862_closing.txt'
+  +HOOK_BANK = 'data/b862_hook_refusals.txt'
+  +GATED_AT = 'f35f3f15'   # ### b862: the gated repository's main at the act's start, which takes nothing at this act ((6), (15))
+  @@ -41,1 +41,1 @@
+  -D_HEADER = 'No second question'   # ### b861: no question but the root's at this act
+  +D_HEADER = 'No second question'   # ### b862: no question but the root's at this act
+  @@ -47,1 +47,1 @@
+  -RELAY_CAP = 'b861_relay_push-b861-preroot_push_out.txt'
+  +RELAY_CAP = 'b862_relay_push-b862-preroot_push_out.txt'
+  @@ -59,1 +59,1 @@
+  -    'WHAT (R470)(12) AND THE RULINGS IT NAMES LEAVE stands as written there (data/b860_ferry.txt), one line a matter below ((12)).',
+  +    'WHAT (R471)(12) AND THE RULINGS IT NAMES LEAVE stands as written there (data/b861_ferry.txt), one line a matter below ((12)).',
+  @@ -93,1 +93,1 @@
+  -    L = ['%s -- (R471)(2): THE FERRY SCAN AND THE IDENTIFIER SCAN OVER EVERY BANK THE ACT WRITES (%s; tools/b861_close.py scans)' % (ACT, C.utc()), '',
+  +    L = ['%s -- (R472)(2): THE FERRY SCAN AND THE IDENTIFIER SCAN OVER EVERY BANK THE ACT WRITES (%s; tools/b862_close.py scans)' % (ACT, C.utc()), '',
+  @@ -178,1 +178,1 @@
+  -    price = jl0('b861_price.json', {})
+  +    price = jl0('b862_price.json', {})
+  @@ -182,4 +182,4 @@
+  -    ev = tagged(('b861_events.txt',), r'^    \((\d+)\) ')
+  -    df = tagged(('b861_defects.txt',), r'^    \(([a-z]+)\) ')
+  -    ms = tagged(('b861_misses.txt',), r'^    \((\d+)\) ')
+  -    steps = C.jl('b861_steps.json')['rows']
+  +    ev = tagged(('b862_events.txt',), r'^    \((\d+)\) ')
+  +    df = tagged(('b862_defects.txt',), r'^    \(([a-z]+)\) ')
+  +    ms = tagged(('b862_misses.txt',), r'^    \((\d+)\) ')
+  +    steps = C.jl('b862_steps.json')['rows']
+  @@ -198,2 +198,2 @@
+  -    # ### b861: the banks of (17), each by its foot as this act's tools wrote it, each needle found once
+  -    va = one(r'REPOSITORIES (\d+) ; PRIVATE (\d+) ; PUBLIC (\d+) ; BESIDE THE RELAY`S BANK: A VISIBILITY OTHER THAN ITS ROW (\d+) ', C.rd('b861_visibility.txt'), 'the listing of (a)')
+  +    # ### b862: the banks of (17), each by its foot as this act's tools wrote it, each needle found once
+  +    va = one(r'REPOSITORIES (\d+) ; PRIVATE (\d+) ; PUBLIC (\d+) ; BESIDE THE RELAY`S BANK: A VISIBILITY OTHER THAN ITS ROW (\d+) ', C.rd('b862_visibility.txt'), 'the listing of (a)')
+  @@ -201,8 +201,8 @@
+  -             C.rd('b861_fields_before.txt'), 'the fields before, (a)')
+  -    fr = one(r'\(17\)\(b\) THE NEW REPOSITORY: (MADE|NOT MADE[^;]*) ; README\.md sha256 ([0-9a-f]{16}) ; PLACES SET (\d+) ; SCAN HITS (\d+)\.', C.rd('b861_front_repo.txt'), 'the new repository, (b)')
+  -    frc = one(r'THE COMMIT ([0-9a-f]{8}) ; ITS FILES (\[.*?\]) ; ONE PUSH, NO FORCE', C.rd('b861_front_repo.txt'), 'its commit, (b)')
+  -    fri = one(r'ISSUES (ON|OFF) ; THE ABOUT LINE (\w+) ; THE WEBSITE (\w+) ; VISIBILITY (\w+)', C.rd('b861_front_repo.txt'), 'its Issues, (b)')
+  -    frd = one(r'THE DELIVERED TEXT: (\d+) bytes, sha256 ([0-9a-f]{16})', C.rd('b861_front_repo.txt'), 'the delivered text, (b)')
+  -    frf = one(r'README\.md: (\d+) bytes, sha256 ([0-9a-f]{16})', C.rd('b861_front_repo.txt'), 'the file made, (b)')
+  -    frs = one(r'THE SCAN BEFORE THE PUSH: (.+)', C.rd('b861_front_repo.txt'), 'the scan of the file, (b)')
+  -    ab = one(r'\(17\)\(c\): CALLS (\d+) ; ANSWERED SAME (\d+) ; NOT SET (\d+)\.', C.rd('b861_about_set.txt'), 'the About lines, (c)')
+  +             C.rd('b862_fields_before.txt'), 'the fields before, (a)')
+  +    fr = one(r'\(17\)\(b\) THE NEW REPOSITORY: (MADE|NOT MADE[^;]*) ; README\.md sha256 ([0-9a-f]{16}) ; PLACES SET (\d+) ; SCAN HITS (\d+)\.', C.rd('b862_front_repo.txt'), 'the new repository, (b)')
+  +    frc = one(r'THE COMMIT ([0-9a-f]{8}) ; ITS FILES (\[.*?\]) ; ONE PUSH, NO FORCE', C.rd('b862_front_repo.txt'), 'its commit, (b)')
+  +    fri = one(r'ISSUES (ON|OFF) ; THE ABOUT LINE (\w+) ; THE WEBSITE (\w+) ; VISIBILITY (\w+)', C.rd('b862_front_repo.txt'), 'its Issues, (b)')
+  +    frd = one(r'THE DELIVERED TEXT: (\d+) bytes, sha256 ([0-9a-f]{16})', C.rd('b862_front_repo.txt'), 'the delivered text, (b)')
+  +    frf = one(r'README\.md: (\d+) bytes, sha256 ([0-9a-f]{16})', C.rd('b862_front_repo.txt'), 'the file made, (b)')
+  +    frs = one(r'THE SCAN BEFORE THE PUSH: (.+)', C.rd('b862_front_repo.txt'), 'the scan of the file, (b)')
+  +    ab = one(r'\(17\)\(c\): CALLS (\d+) ; ANSWERED SAME (\d+) ; NOT SET (\d+)\.', C.rd('b862_about_set.txt'), 'the About lines, (c)')
+  @@ -210,5 +210,5 @@
+  -             C.rd('b861_readback.txt'), 'the read back, (d)')
+  -    vb = one(r'A VISIBILITY CHANGED (\d+) (\[.*?\]) ; NEW (\d+) (\[.*?\]) ; GONE (\d+) (\[.*?\]) ; THE TWO PRIVATE: PLACE-papers (\w+) ; (\S+) (\w+)\.', C.rd('b861_visibility_after.txt'), 'the listing after, (N7)')
+  -    pg = one(r'THE PAGES: THE NEW REPOSITORY (MADE|NOT MADE) ; REPOSITORIES SET (\d+), BOTH FIELDS SAME (\d+) ; LINKS (\d+), ANSWERING ON THEIR ROWS (\d+) ; CARRIED (\d+) ; THE BANKS JOINED (\d+)\.', C.rd('b861_pages.txt'), 'the pages')
+  -    srch = [foot0(n) for n in ('b861_pages_search.txt', 'b861_pages_search_2.txt', 'b861_pages_search_3.txt')]
+  -    FB = jl0('b861_fields_before.json', {})
+  +             C.rd('b862_readback.txt'), 'the read back, (d)')
+  +    vb = one(r'A VISIBILITY CHANGED (\d+) (\[.*?\]) ; NEW (\d+) (\[.*?\]) ; GONE (\d+) (\[.*?\]) ; THE TWO PRIVATE: PLACE-papers (\w+) ; (\S+) (\w+)\.', C.rd('b862_visibility_after.txt'), 'the listing after, (N7)')
+  +    pg = one(r'THE PAGES: THE NEW REPOSITORY (MADE|NOT MADE) ; REPOSITORIES SET (\d+), BOTH FIELDS SAME (\d+) ; LINKS (\d+), ANSWERING ON THEIR ROWS (\d+) ; CARRIED (\d+) ; THE BANKS JOINED (\d+)\.', C.rd('b862_pages.txt'), 'the pages')
+  +    srch = [foot0(n) for n in ('b862_pages_search.txt', 'b862_pages_search_2.txt', 'b862_pages_search_3.txt')]
+  +    FB = jl0('b862_fields_before.json', {})
+  @@ -218,1 +218,1 @@
+  -    MASK = '<account>'   # ### b861: the account's name is an identifier kind to the page's screen (id4); the page carries the masked form push_gated prints
+  +    MASK = '<account>'   # ### b862: the account's name is an identifier kind to the page's screen (id4); the page carries the masked form push_gated prints
+  @@ -222,1 +222,1 @@
+  -    for l in lines_of('b861_about_set.txt'):
+  +    for l in lines_of('b862_about_set.txt'):
+  @@ -227,1 +227,1 @@
+  -    for l in lines_of('b861_readback.txt'):
+  +    for l in lines_of('b862_readback.txt'):
+  @@ -231,1 +231,1 @@
+  -    vis_row = '2026-12-27 | PUBLIC | %s | made public at b861' % acct
+  +    vis_row = '2026-12-27 | PUBLIC | %s | made public at b862' % acct
+  @@ -233,3 +233,3 @@
+  -    lo = jl0('b861_ledgerlines.json', {})
+  -    hk = C.rd('b861_hook_control.txt') if os.path.isfile(os.path.join(D, 'b861_hook_control.txt')) else ''
+  -    hr = [l for l in lines_of('b861_hook_refusals.txt') if l.strip() and not l.startswith('#')]
+  +    lo = jl0('b862_ledgerlines.json', {})
+  +    hk = C.rd('b862_hook_control.txt') if os.path.isfile(os.path.join(D, 'b862_hook_control.txt')) else ''
+  +    hr = [l for l in lines_of('b862_hook_refusals.txt') if l.strip() and not l.startswith('#')]
+  @@ -257,2 +257,2 @@
+  -        ('(R396)(2)(b)', 'THE LATER PUSHES', 'USED: push-b861-preroot in the relay, moved forward at each part, and in the papers, made at the ledger commit ; nothing deleted'),
+  -        ('(R396)(2)(c)', 'THE ARMS FOLLOW THE WORDS', 'USED at step zero: the worklist`s arms set to (R471)`s words, the W list banked from them'),
+  +        ('(R396)(2)(b)', 'THE LATER PUSHES', 'USED: push-b862-preroot in the relay, moved forward at each part, and in the papers, made at the ledger commit ; nothing deleted'),
+  +        ('(R396)(2)(c)', 'THE ARMS FOLLOW THE WORDS', 'USED at step zero: the worklist`s arms set to (R472)`s words, the W list banked from them'),
+  @@ -277,1 +277,1 @@
+  -        ('(R403)(2)(af)', 'EACH PART BANKED AND PUSHED BEFORE THE NEXT', 'USED: as (R471)(2)(hr)'),
+  +        ('(R403)(2)(af)', 'EACH PART BANKED AND PUSHED BEFORE THE NEXT', 'USED: as (R472)(2)(hr)'),
+  @@ -280,4 +280,4 @@
+  -        ('(R471)(2)(hq)', 'THE TOOLS', 'USED: the ledger-lines tool and the close, carried by the standing carry under this act`s name ; the pages tool written for (17) ; each committed before its run, a dry run counted as a run ; NOT CARRIED: the drafts tool and the tool of the folders ; NOT RUN, each not carried: the keys tool, the registry tool, the builder, the re-pin reader, the gate read, the entry tool, the tool for ERRATA, the records tool'),
+  -        ('(R471)(2)(hr)', 'THE PARTS BY (2)(af)', 'USED: (17)(a) with (b), then (17)(c) with (d), each with its bank committed, its step row and the relay pushed and read back before the next ; the summaries met by part: %s' % PART_SUMMARIES),
+  -        ('(R471)(2)(hs)', 'THE REPEATS RESTATED ; THE ROOT BEFORE THE PAGE', 'USED: restated at step zero and after each summary ; the root`s question put through the composer before this page ; each summary with the call that followed it printed (data/b861_defects.txt, data/b861_events.txt)'),
+  -        ('(R471)(3)(f)', 'THE HOOK, ITS TWO CONTROLS', 'USED at step zero: %s (data/b861_hook_control.txt)' % ('AS WANTED' if 'AS WANTED' in hk and 'NOT AS WANTED' not in hk else 'NOT AS WANTED')),
+  +        ('(R472)(2)(hq)', 'THE TOOLS', 'USED: the ledger-lines tool and the close, carried by the standing carry under this act`s name ; the pages tool written for (17) ; each committed before its run, a dry run counted as a run ; NOT CARRIED: the drafts tool and the tool of the folders ; NOT RUN, each not carried: the keys tool, the registry tool, the builder, the re-pin reader, the gate read, the entry tool, the tool for ERRATA, the records tool'),
+  +        ('(R472)(2)(hr)', 'THE PARTS BY (2)(af)', 'USED: (17)(a) with (b), then (17)(c) with (d), each with its bank committed, its step row and the relay pushed and read back before the next ; the summaries met by part: %s' % PART_SUMMARIES),
+  +        ('(R472)(2)(hs)', 'THE REPEATS RESTATED ; THE ROOT BEFORE THE PAGE', 'USED: restated at step zero and after each summary ; the root`s question put through the composer before this page ; each summary with the call that followed it printed (data/b862_defects.txt, data/b862_events.txt)'),
+  +        ('(R472)(3)(f)', 'THE HOOK, ITS TWO CONTROLS', 'USED at step zero: %s (data/b862_hook_control.txt)' % ('AS WANTED' if 'AS WANTED' in hk and 'NOT AS WANTED' not in hk else 'NOT AS WANTED')),
+  @@ -287,3 +287,3 @@
+  -    G = ['%s -- THE CLOSING PAGE, A RECORD CLOSE ((R471)(2), (R390)(2)), THE ONE CLOSING PAGE OF THE ACT (%s ; tools/b861_close.py closing)' % (ACT, now), '',
+  -         '### The ruling (R471), one file: the ruling with its ferry and its texts, 52238 bytes, sha256 5f061e52 (data/b861_ferry.txt ; its texts data/b861_texts.txt) ; '
+  -         'beside it the front page`s text (8473 bytes, sha256 28cc4c6a, data/b861_front_page.md) and the About lines (4230 bytes, sha256 5bd26c4d, data/b861_about_lines.txt) ; no part 2.',
+  +    G = ['%s -- THE CLOSING PAGE, A RECORD CLOSE ((R472)(2), (R390)(2)), THE ONE CLOSING PAGE OF THE ACT (%s ; tools/b862_close.py closing)' % (ACT, now), '',
+  +         '### The ruling (R472), one file: the ruling with its ferry and its texts, 52238 bytes, sha256 5f061e52 (data/b862_ferry.txt ; its texts data/b862_texts.txt) ; '
+  +         'beside it the front page`s text (8473 bytes, sha256 28cc4c6a, data/b862_front_page.md) and the About lines (4230 bytes, sha256 5bd26c4d, data/b862_about_lines.txt) ; no part 2.',
+  @@ -297,1 +297,1 @@
+  -         '## (1) b860 AT ITS WEIGHT AND THE CORRIGENDUM (data/b861_corrigendum.txt)', '  ' + foot0('b861_corrigendum.txt'), '',
+  +         '## (1) b861 AT ITS WEIGHT AND THE CORRIGENDUM (data/b862_corrigendum.txt)', '  ' + foot0('b862_corrigendum.txt'), '',
+  @@ -299,1 +299,1 @@
+  -         '  THE LEFTOVERS OF b860 BY (1): its last push capture and the appends to its scan bank, each TAKEN at the opening row (relay 5f31aa6c)',
+  +         '  THE LEFTOVERS OF b861 BY (1): its last push capture and the appends to its scan bank, each TAKEN at the opening row (relay 5f31aa6c)',
+  @@ -301,7 +301,7 @@
+  -         '    first (data/b861_pages_search.txt): ' + srch[0],
+  -         '    second, after the mend (data/b861_pages_search_2.txt): ' + srch[1],
+  -         '    third, after the join mode (data/b861_pages_search_3.txt): ' + srch[2],
+  -         '  ITS DRY RUN (data/b861_pages_dry.txt): ' + foot0('b861_pages_dry.txt'),
+  -         '  THE VISIBILITY READ OF (17)(a) (data/b861_visibility.txt): repositories %s, private %s, public %s, a visibility other than the relay`s bank`s row %s' % va,
+  -         '    the rows of the About-lines file %s ; the other rows public %s of %s, not public or not found %s %s ; a repository of the account`s own name before the act: %s ; the two private %s and %s (data/b861_fields_before.txt)' % fb,
+  -         '  THE NEW REPOSITORY ((17)(b), data/b861_front_repo.txt): %s ; its one commit %s, its files %s, one push, no force ; Issues %s ; its About line %s, its website %s, visibility %s' % (
+  +         '    first (data/b862_pages_search.txt): ' + srch[0],
+  +         '    second, after the mend (data/b862_pages_search_2.txt): ' + srch[1],
+  +         '    third, after the join mode (data/b862_pages_search_3.txt): ' + srch[2],
+  +         '  ITS DRY RUN (data/b862_pages_dry.txt): ' + foot0('b862_pages_dry.txt'),
+  +         '  THE VISIBILITY READ OF (17)(a) (data/b862_visibility.txt): repositories %s, private %s, public %s, a visibility other than the relay`s bank`s row %s' % va,
+  +         '    the rows of the About-lines file %s ; the other rows public %s of %s, not public or not found %s %s ; a repository of the account`s own name before the act: %s ; the two private %s and %s (data/b862_fields_before.txt)' % fb,
+  +         '  THE NEW REPOSITORY ((17)(b), data/b862_front_repo.txt): %s ; its one commit %s, its files %s, one push, no force ; Issues %s ; its About line %s, its website %s, visibility %s' % (
+  @@ -310,1 +310,1 @@
+  -         '  EACH ROW OF THE ABOUT-LINES FILE: its two fields before (data/b861_fields_before.json) ; SET or NOT SET (data/b861_about_set.txt) ; READ BACK as a visitor (data/b861_readback.txt)']
+  +         '  EACH ROW OF THE ABOUT-LINES FILE: its two fields before (data/b862_fields_before.json) ; SET or NOT SET (data/b862_about_set.txt) ; READ BACK as a visitor (data/b862_readback.txt)']
+  @@ -317,1 +317,1 @@
+  -    G += ['  EACH LINK OF THE FRONT PAGE AS A VISITOR`S READ ANSWERS IT ((17)(d)): links %s (doi.org %s, each asked with no redirect followed and its location`s record set beside b860`s table ; GitHub %s), answering on their rows %s, carried %s %s' % (
+  +    G += ['  EACH LINK OF THE FRONT PAGE AS A VISITOR`S READ ANSWERS IT ((17)(d)): links %s (doi.org %s, each asked with no redirect followed and its location`s record set beside b861`s table ; GitHub %s), answering on their rows %s, carried %s %s' % (
+  @@ -321,1 +321,1 @@
+  -          '  THIS ACT`S LEDGER LINE ((9)): %s' % (' ; '.join('[%s] ENTERED, OPEN_TRAILS.md :%d' % (r['key'], r['ot_line']) for r in lo.get('rows', [])) or 'NOT ENTERED: ' + foot0('b861_ledgerlines.txt')),
+  +          '  THIS ACT`S LEDGER LINE ((9)): %s' % (' ; '.join('[%s] ENTERED, OPEN_TRAILS.md :%d' % (r['key'], r['ot_line']) for r in lo.get('rows', [])) or 'NOT ENTERED: ' + foot0('b862_ledgerlines.txt')),
+  @@ -323,1 +323,1 @@
+  -          '  THE JOINING BANK [L1] CITES (data/b861_pages.txt): ' + foot0('b861_pages.txt'),
+  +          '  THE JOINING BANK [L1] CITES (data/b862_pages.txt): ' + foot0('b862_pages.txt'),
+  @@ -325,2 +325,2 @@
+  -          '  THE CORRIGENDUM LINES (mq) TO (ms): ENTERED in data/b861_corrigendum.txt, as (1) above',
+  -          '  THE ENTRIES OF [W]: banked at data/b861_author_words.txt before any clause resting on one ; none struck',
+  +          '  THE CORRIGENDUM LINES (mq) TO (ms): ENTERED in data/b862_corrigendum.txt, as (1) above',
+  +          '  THE ENTRIES OF [W]: banked at data/b862_author_words.txt before any clause resting on one ; none struck',
+  @@ -329,1 +329,1 @@
+  -          '  THE LIST OF (3)(d): data/b861_writes_after_lock.txt, banked at step zero',
+  +          '  THE LIST OF (3)(d): data/b862_writes_after_lock.txt, banked at step zero',
+  @@ -342,1 +342,1 @@
+  -          '  events %d (data/b861_events.txt) ; defects %d (data/b861_defects.txt), lettered %s ; the hook`s refusals %d (data/b861_hook_refusals.txt)' % (
+  +          '  events %d (data/b862_events.txt) ; defects %d (data/b862_defects.txt), lettered %s ; the hook`s refusals %d (data/b862_hook_refusals.txt)' % (
+  @@ -344,1 +344,1 @@
+  -          '  the misses %d (data/b861_misses.txt), each with the reading taken' % len(ms), '',
+  +          '  the misses %d (data/b862_misses.txt), each with the reading taken' % len(ms), '',
+  @@ -361,1 +361,1 @@
+  -          '  4. To set a field back: the value each field held before the act stands in data/b861_fields_before.json, and data/b861_pages.txt prints it beside the one call that restores it, '
+  +          '  4. To set a field back: the value each field held before the act stands in data/b862_fields_before.json, and data/b862_pages.txt prints it beside the one call that restores it, '
+  @@ -364,1 +364,1 @@
+  -          '### ### **b861 CLOSED AS A RECORD CLOSE: (17)(b) THE NEW REPOSITORY %s, ISSUES %s ; (17)(c) CALLS %s, ANSWERED SAME %s, NOT SET %s ; (17)(d) REPOSITORIES SET %d, BOTH FIELDS SAME %s ; LINKS %s ANSWERING ON THEIR ROWS %s ; CARRIED %s ; A VISIBILITY CHANGED %s ; NOTHING SENT TO ZENODO ; LEDGER LINES %d ; THE PAGE AT HOUR %.2f OF %.2f WITH THE WAITS APART.**' % (
+  +          '### ### **b862 CLOSED AS A RECORD CLOSE: (17)(b) THE NEW REPOSITORY %s, ISSUES %s ; (17)(c) CALLS %s, ANSWERED SAME %s, NOT SET %s ; (17)(d) REPOSITORIES SET %d, BOTH FIELDS SAME %s ; LINKS %s ANSWERING ON THEIR ROWS %s ; CARRIED %s ; A VISIBILITY CHANGED %s ; NOTHING SENT TO ZENODO ; LEDGER LINES %d ; THE PAGE AT HOUR %.2f OF %.2f WITH THE WAITS APART.**' % (
+
+### ### **CARRIED tools/b862_close.py ; LINES 389 ; CHANGED BY THE SUBSTITUTION 76 ; REPAIR SPANS AT b861 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**

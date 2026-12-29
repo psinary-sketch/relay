@@ -76,7 +76,10 @@ ACCT = account()
 
 
 def mask(s):
-    return s.replace(ACCT, '<account>')
+    s = s.replace(ACCT, '<account>')
+    for f in (KROOT, KROOT.replace('\\', '/')):
+        s = s.replace(f, '<the clones>' + os.sep)
+    return s
 
 
 # ---------------------------------------------------------------- the openings file

@@ -1,0 +1,101 @@
+b862 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b861_ledgerlines.py -> tools/b862_ledgerlines.py (2026-12-29T03:14:30Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b861 -> b862, b860 -> b861, R471 -> R472, R470 -> R471); 155 lines, 32 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b861_tool_repairs.txt AND data/b861_repairdiff_ledgerlines.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b861; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b861_ledgerlines.py
+  +++ tools/b862_ledgerlines.py
+  @@ -1,1 +1,1 @@
+  -"""tools/b861_ledgerlines.py -- b861, (R471)(9): THIS ACT'S LEDGER LINE [L1] TO OPEN_TRAILS.md.
+  +"""tools/b862_ledgerlines.py -- b862, (R472)(9): THIS ACT'S LEDGER LINE [L1] TO OPEN_TRAILS.md.
+  @@ -3,2 +3,2 @@
+  -b861's own: carried from tools/b860_ledgerlines.py by the standing carry (data/b861_carry_ledgerlines.txt) and set at component 3
+  -((R471)(2)(hq)) to this act: (R471)(9) gives [L1] of block [L] to OPEN_TRAILS, one line, and no dated note. Its form is kept -- the line
+  +b862's own: carried from tools/b861_ledgerlines.py by the standing carry (data/b862_carry_ledgerlines.txt) and set at component 3
+  +((R472)(2)(hq)) to this act: (R472)(9) gives [L1] of block [L] to OPEN_TRAILS, one line, and no dated note. Its form is kept -- the line
+  @@ -7,2 +7,2 @@
+  -(data/b861_pages.txt), the read back (data/b861_readback.txt), the new repository (data/b861_front_repo.txt) and the listing after
+  -(data/b861_visibility_after.txt), each by its foot.
+  +(data/b862_pages.txt), the read back (data/b862_readback.txt), the new repository (data/b862_front_repo.txt) and the listing after
+  +(data/b862_visibility_after.txt), each by its foot.
+  @@ -10,1 +10,1 @@
+  -  own  (R471)(9): [L1] of data/b861_texts.txt (:8) with its figures; banks data/b861_ledgerlines.txt and .json.
+  +  own  (R472)(9): [L1] of data/b862_texts.txt (:8) with its figures; banks data/b862_ledgerlines.txt and .json.
+  @@ -12,1 +12,1 @@
+  -  python -X utf8 -I -u tools/b861_ledgerlines.py own dry|write
+  +  python -X utf8 -I -u tools/b862_ledgerlines.py own dry|write
+  @@ -31,1 +31,1 @@
+  -import b861_worklist as K   # noqa: E402
+  +import b862_worklist as K   # noqa: E402
+  @@ -37,2 +37,2 @@
+  -OT_END = 21066   # ### b861 component 3: OPEN_TRAILS ends with b860's [L2] at :21066 (read at step zero, scratch sz861.py)
+  -OT_LAST = "[L2] 27 DECEMBER 2026, A DATED NOTE: THE DEPOSIT OF THE WAVE."   # ### b860's [L2]
+  +OT_END = 21066   # ### b862 component 3: OPEN_TRAILS ends with b861's [L2] at :21066 (read at step zero, scratch sz861.py)
+  +OT_LAST = "[L2] 27 DECEMBER 2026, A DATED NOTE: THE DEPOSIT OF THE WAVE."   # ### b861's [L2]
+  @@ -41,1 +41,1 @@
+  -CLAUSE = 'Entered under `(R471)`(9).'
+  +CLAUSE = 'Entered under `(R472)`(9).'
+  @@ -59,2 +59,2 @@
+  -    """b861's [L1]: the texts' line :8 with the seat's figures from this act's banks, each by a needle found once"""
+  -    TXB = rd('b861_texts.txt')
+  +    """b862's [L1]: the texts' line :8 with the seat's figures from this act's banks, each by a needle found once"""
+  +    TXB = rd('b862_texts.txt')
+  @@ -62,1 +62,1 @@
+  -    case(sha(TXB.encode('utf-8')).startswith(TEXTS_SHA), 'b861`s texts at their banked bytes (%s)' % TEXTS_SHA)
+  +    case(sha(TXB.encode('utf-8')).startswith(TEXTS_SHA), 'b862`s texts at their banked bytes (%s)' % TEXTS_SHA)
+  @@ -64,1 +64,1 @@
+  -         'b861`s block [L] at :7 to :9, [L1] at :8')
+  +         'b862`s block [L] at :7 to :9, [L1] at :8')
+  @@ -72,1 +72,1 @@
+  -    pg = one('b861_pages.txt', r'THE PAGES: THE NEW REPOSITORY (MADE|NOT MADE) ; REPOSITORIES SET (\d+), BOTH FIELDS SAME (\d+) ; LINKS (\d+), ANSWERING ON THEIR ROWS (\d+) ; CARRIED (\d+) ;',
+  +    pg = one('b862_pages.txt', r'THE PAGES: THE NEW REPOSITORY (MADE|NOT MADE) ; REPOSITORIES SET (\d+), BOTH FIELDS SAME (\d+) ; LINKS (\d+), ANSWERING ON THEIR ROWS (\d+) ; CARRIED (\d+) ;',
+  @@ -74,3 +74,3 @@
+  -    rb = one('b861_readback.txt', r'ISSUES (ANSWERS|\d+) ; REPOSITORIES SET \d+, BOTH FIELDS SAME \d+ ; LINKS \d+ \(doi\.org (\d+), GitHub (\d+)\)', 'the read back, (17)(d)')
+  -    fr = one('b861_front_repo.txt', r'README\.md: (\d+) bytes, sha256 ([0-9a-f]{8})', 'the new repository`s file, (17)(b)')
+  -    va = one('b861_visibility_after.txt', r'A VISIBILITY CHANGED (\d+) \[\] ; NEW (\d+) .*? ; THE TWO PRIVATE: PLACE-papers (PRIVATE|PUBLIC) ; \S+ (PRIVATE|PUBLIC)\.', 'the listing after, (N7)')
+  +    rb = one('b862_readback.txt', r'ISSUES (ANSWERS|\d+) ; REPOSITORIES SET \d+, BOTH FIELDS SAME \d+ ; LINKS \d+ \(doi\.org (\d+), GitHub (\d+)\)', 'the read back, (17)(d)')
+  +    fr = one('b862_front_repo.txt', r'README\.md: (\d+) bytes, sha256 ([0-9a-f]{8})', 'the new repository`s file, (17)(b)')
+  +    va = one('b862_visibility_after.txt', r'A VISIBILITY CHANGED (\d+) \[\] ; NEW (\d+) .*? ; THE TWO PRIVATE: PLACE-papers (PRIVATE|PUBLIC) ; \S+ (PRIVATE|PUBLIC)\.', 'the listing after, (N7)')
+  @@ -81,2 +81,2 @@
+  -          "(doi.org %s, each by the location it answers, set beside b860's table with no request to Zenodo; GitHub %s); carried %s (relay `data/b861_pages.txt`, "
+  -          "`data/b861_readback.txt`). A visibility changed %s; the papers' repository and the gated repository %s and %s (relay `data/b861_visibility_after.txt`). %s" % (
+  +          "(doi.org %s, each by the location it answers, set beside b861's table with no request to Zenodo; GitHub %s); carried %s (relay `data/b862_pages.txt`, "
+  +          "`data/b862_readback.txt`). A visibility changed %s; the papers' repository and the gated repository %s and %s (relay `data/b862_visibility_after.txt`). %s" % (
+  @@ -84,1 +84,1 @@
+  -    return [('L1', 8, TX[7].rstrip() + ' ' + F1 + ' (relay `data/b861_texts.txt` :8)')]
+  +    return [('L1', 8, TX[7].rstrip() + ' ' + F1 + ' (relay `data/b862_texts.txt` :8)')]
+  @@ -98,3 +98,3 @@
+  -         'OPEN_TRAILS.md ends at :%d with b860`s [L2] (%d line ends)' % (OT_END, ot.count(b'\n')))
+  -    case('Entered under `(R471)`(9)' not in ot.decode('utf-8'), 'OPEN_TRAILS.md holds no line of (R471)(9)')
+  -    case(not OL[OT_END - 3].startswith(OT_LAST), 'PLANTED (negative): :%d read as b860`s [L2] fails' % (OT_END - 2))
+  +         'OPEN_TRAILS.md ends at :%d with b861`s [L2] (%d line ends)' % (OT_END, ot.count(b'\n')))
+  +    case('Entered under `(R472)`(9)' not in ot.decode('utf-8'), 'OPEN_TRAILS.md holds no line of (R472)(9)')
+  +    case(not OL[OT_END - 3].startswith(OT_LAST), 'PLANTED (negative): :%d read as b861`s [L2] fails' % (OT_END - 2))
+  @@ -111,1 +111,1 @@
+  -    print('b861 -- (R471)(9): THIS ACT`S LEDGER LINES FOR OPEN_TRAILS.md, mode own, %s (%s)' % (how, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  +    print('b862 -- (R472)(9): THIS ACT`S LEDGER LINES FOR OPEN_TRAILS.md, mode own, %s (%s)' % (how, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  @@ -133,1 +133,1 @@
+  -    bank = ['b861 -- (R471)(9): THIS ACT`S LEDGER LINE [L1] APPENDED TO OPEN_TRAILS.md BY tools/b861_ledgerlines.py own write (%s)' % stamp, '',
+  +    bank = ['b862 -- (R472)(9): THIS ACT`S LEDGER LINE [L1] APPENDED TO OPEN_TRAILS.md BY tools/b862_ledgerlines.py own write (%s)' % stamp, '',
+  @@ -135,2 +135,2 @@
+  -            '### one line, [L1] of block [L] ((R471)(9)); REGISTRY.md, ERRATA.md and FINDINGS.md not written.', '']
+  -    bank += ["  [%s] b861`s texts :%d -> OPEN_TRAILS.md :%d, sha256 %s" % (r['key'], r['texts_line'], r['ot_line'], r['sha']) for r in rows]
+  +            '### one line, [L1] of block [L] ((R472)(9)); REGISTRY.md, ERRATA.md and FINDINGS.md not written.', '']
+  +    bank += ["  [%s] b862`s texts :%d -> OPEN_TRAILS.md :%d, sha256 %s" % (r['key'], r['texts_line'], r['ot_line'], r['sha']) for r in rows]
+  @@ -139,1 +139,1 @@
+  -    with io.open(os.path.join(D, 'b861_ledgerlines.txt'), 'x', encoding='utf-8', newline='\n') as f:
+  +    with io.open(os.path.join(D, 'b862_ledgerlines.txt'), 'x', encoding='utf-8', newline='\n') as f:
+  @@ -141,2 +141,2 @@
+  -    with io.open(os.path.join(D, 'b861_ledgerlines.json'), 'x', encoding='utf-8', newline='\n') as f:
+  -        json.dump(dict(act='b861', mode='own', rows=rows, before=sha(ot), after=sha(new), read_back=eq, l2_place=None), f, indent=1)
+  +    with io.open(os.path.join(D, 'b862_ledgerlines.json'), 'x', encoding='utf-8', newline='\n') as f:
+  +        json.dump(dict(act='b862', mode='own', rows=rows, before=sha(ot), after=sha(new), read_back=eq, l2_place=None), f, indent=1)
+
+### ### **CARRIED tools/b862_ledgerlines.py ; LINES 155 ; CHANGED BY THE SUBSTITUTION 32 ; REPAIR SPANS AT b861 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**
