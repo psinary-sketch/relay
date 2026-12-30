@@ -1,0 +1,57 @@
+b867 -- (R477)(2)(cx), AS b782`S (7) RAN IT: EACH REFERENCE LINE OF THE ONE PAPER SET BESIDE THE MAPS OF (R387), (R388) AND (R390) BY tools/refcompare.py`s COMPARISON, AS KEPT, through tools/b867_refcompare.py write (2026-12-30T19:32:51Z); the papers` HEAD d4d19cfc
+
+### THE KEPT VERDICT: AGREES or DIFFERS for a line a map holds; NOT IN THE MAP for one no map holds, which (6)(b) gives to the seat`s hand
+### read against BIBLIOGRAPHY.md and the source banks, printed beside each such line and outside every verdict. Opening words only of
+### each paper`s lines; no other line of a paper printed. [W10]: a line the tool fails to match to a name in the body, where the line
+### exists, is not an item. [W11]: a line "Not read; named for the history" is printed once.
+
+## THE MAPS READ
+  (R387) data/b777_texts.txt: PATHS v1.2 (:42, 31 entries) ; RESIDUE v2.2 (:43, 18 entries) ; SURROUND v1.2 (:44, 12 entries)
+  (R388) data/b778_texts.txt: PATHS v1.3 (:17, 6 entries) ; RESIDUE v2.3 (:18, 4 entries) ; SURROUND v1.3 (:19, 1 entries)
+  (R390) data/b780_texts.txt: A PLACE TO STAND v7.0 (:17, 18 entries)
+
+## EACH EDITION BESIDE THE MAP LINES (a line pairs where every word of its label stands in the edition`s title or stem)
+  day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_25.md | v3.25 | NO MAP LINE PAIRS
+
+## THE SOURCE BANKS READ: b458_sources.json 0 ; b776_sources.json 51 ; b777_sources.json 26 ; b778_sources.json 3 ; b779_sources.json 18 ; b780_sources.json 10 ; b783_sources.json 6 ; b785_sources.json 2 ; b786_sources.json 1 ; b788_sources.json 2 ; b790_sources.json 1 ; b792_sources.json 14 ; b795_sources.json 0 ; b839_sources.json 0 ; b842_sources.json 0 ; b864_sources.json 0
+## THE EDITIONS READ IN THEIR OWN FORM (b786`s reading): NONE
+
+## WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS v3.25 (day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_25.md, its References from :176, the body to :40): ROWS 7 ; AGREES 0 ; DIFFERS 0 ; NOT IN THE MAP 7
+  :180 Alpöge, an untitled note of four pages accompanying | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  :181 E. Bombieri, J. C. Lagarias. Complements to Li's | MAP - = - | THE LINE: READ AT TEXT | NOT IN THE MAP
+      BESIDE, FOR THE HAND READ: authors Bombieri, Riemann ; source rows NONE FOUND ; BIBLIOGRAPHY.md lines :270, :330, :489
+  :182 H. Davenport, H. Heilbronn. On the zeros of | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  :183 Y. Lee. On the zeros of Epstein zeta | MAP - = - | THE LINE: READ WHOLE | NOT IN THE MAP
+      BESIDE, FOR THE HAND READ: authors Read ; source rows b776:SRC-4 BY ITS arXiv NUMBER ; b777:SRC-R22 BY ITS arXiv NUMBER ; BIBLIOGRAPHY.md lines :50, :61, :62, :283, :284, :285, :292, :293
+  :184 X.-J. Li. The positivity of a sequence of | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  :185 A. Weil. Sur les « formules explicites » | MAP - = - | THE LINE: READ IN A TRANSLATION | NOT IN THE MAP
+      BESIDE, FOR THE HAND READ: authors nombres ; source rows NONE FOUND ; BIBLIOGRAPHY.md lines :61, :199, :354
+  :186 Lean sources: Mathlib, for ζ, Dirichlet L-functions and | MAP - = - | THE LINE: NO READ STATED | NOT IN THE MAP
+  THE WORKS THE BODY NAMES (2; with no reference line 2) ; THE MATCHERS` YIELD: version 1 (one or two names beside a year, a possessive with a year, an arXiv number) 1, with no reference line 1 ; version 2 (and lists with particles, each name alone, works by a possessive, lists with no year) 2, with no reference line 2:
+    :19 Bombieri and Lagarias 1999 -- NO LINE HOLDS THEM ALL: Bombieri at :181 ; Lagarias NO REFERENCE LINE [v1]
+    :35 Davenport and Heilbronn (no year) -- NO LINE HOLDS THEM ALL: Davenport at :182 ; Heilbronn NO REFERENCE LINE [v2]
+  [W10] THE REFERENCE LINES NONE OF WHOSE BODY LINES NAMES ALL THEIR AUTHORS (4), each line existing, NOT ITEMS:
+    :181 E. Bombieri, J. C. Lagarias. Complements
+    :183 Y. Lee. On the zeros of
+    :184 X.-J. Li. The positivity of a
+    :185 A. Weil. Sur les « formules
+  [W11] THE LINES "Not read; named for the history" (0)
+
+## THE CONTROLS
+  AS WANTED the one edition written by part 2, EQUAL to part 2`s digest
+  AS WANTED (R387)`s part 3 (data/b777_texts.txt) at the size and digest its ferry gives (f4b60423cd1bab91), its [MAP] lines 3
+  AS WANTED (R388)`s part 3 (data/b778_texts.txt) at the size and digest its ferry gives (5349327a96eb8f19), its [MAP] lines 3
+  AS WANTED (R390)`s part 3 (data/b780_texts.txt) at the size and digest its ferry gives (31e1b6015f28c91f), its [MAP] lines 1
+  AS WANTED BIBLIOGRAPHY.md at the papers` HEAD read (543 lines)
+  AS WANTED the relay`s source banks read: 134 rows over 16 banks
+  AS WANTED PLANTED: a References section of two paragraphs read as two lines at :7 and :9, the next heading`s section untouched ; a bulleted section unchanged
+  AS WANTED day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_25.md at the papers` HEAD at its bank`s digest (after (5) and (6))
+  AS WANTED the one paper compared
+  AS WANTED the first paper: each of its 7 reference lines NOT IN THE MAP where no map line pairs with it (no map line pairs)
+  AS WANTED PLANTED: a map line naming the first paper`s :180 by its first author, its row b777:SRC-R0 (no bank holds it): the line compared, DIFFERS
+  AS WANTED PLANTED: a line "Not read; named for the history" found by the [W11] reader
+  AS WANTED PLANTED: a work the body names by author and year with no reference line printed
+  AS WANTED PLANTED: the label PATHS does not pair with the first paper (Weil positivity is equivalent to the Riemann Hypothesis: the criterion compiled in Lean, with a control it detects), the label Weil does
+  AS WANTED PLANTED: find_rows reads a row by its authors and year
+
+### ### **REFCOMPARE FOR b867: PAPERS 1 ; ROWS 7 ; AGREES 0 ; DIFFERS 0 ; NOT IN THE MAP 7 (SAYING READ 3, NO SOURCE ROW FOUND 2, FOR THE HAND READ) ; BODY WORKS WITH NO REFERENCE LINE 2 ; [W10] LINES THE BODY DOES NOT NAME 4, NOT ITEMS ; [W11] LINES 0 ; WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS 7 LINES, NOT IN THE MAP 7 ; CONTROLS 15 OF 15 AS WANTED ; WRITTEN.**
