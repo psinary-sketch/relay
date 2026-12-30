@@ -1,0 +1,257 @@
+{
+ "act": "b867",
+ "at": "2026-12-30T19:06:03Z",
+ "pp_head": "e5214b62bdcd1afa66f0a54354b9ccc0449992a6",
+ "part2_sha256": "f71d6abd2faa4150e3877e409a3c85bd3d0d2876773ef263b1d5d78d003c62b9",
+ "controls": [
+  [
+   "part 2 at its delivered bytes (17680 bytes, sha256 f71d6abd2faa4150; wanted 17680, f71d6abd2faa4150)",
+   true
+  ],
+  [
+   "part 2 parsed: 2 edition lines, 2 heads, 11 keys, 1 kinds, ids unique within each paper True (an id standing in two papers: none), text outside the keys and heads 0 characters",
+   true
+  ],
+  [
+   "PLANTED: the first paper`s second key given the first key`s id reads NOT unique within its paper (True)",
+   true
+  ],
+  [
+   "the papers in (4)`s order (part 2`s): the edition lines IN ORDER, the heads IN ORDER",
+   true
+  ],
+  [
+   "each paper`s keys as its edition line counts them (3/3, 8/8)",
+   true
+  ],
+  [
+   "each source at the papers` HEAD e5214b62 at part 2`s size and sha256, no CR, clean in the tree: 2 of 2",
+   true
+  ],
+  [
+   "each edition`s name absent at HEAD and in the tree: 2 of 2",
+   true
+  ],
+  [
+   "each key found once but those returned under (4)(d): returned under (4)(b) none",
+   true
+  ],
+  [
+   "THE COMPOSITIONS WITH EVERY KEY at part 2`s size and sha256: 1 of 1 (carried by (2)(ii) or by (4)(e) 1)",
+   true
+  ],
+  [
+   "the files with no version in their names beside the sources (15), each at the papers` HEAD and clean in the tree, not edited ((4)(d)): CLEAN",
+   true
+  ],
+  [
+   "(4)(a): the act`s date by its opening row 2026-12-30 (the host clock`s 2026-12-30), part 2`s version lines 2026-12-30",
+   true
+  ],
+  [
+   "the version keys, 1 of N_VERSION 2: dated 2026-12-30, the new as each edition`s name and above the source`s, the old as the source`s name (OK 1)",
+   true
+  ],
+  [
+   "the author`s identifiers, the account and a host`s address: no count risen from source to edition (5 read, never printed; risen 0)",
+   true
+  ],
+  [
+   "the card`s screens: no edition flags more lines than its source (0/0)",
+   true
+  ],
+  [
+   "PLANTED: one character added to a NEW of the first paper`s first key moves the composition off part 2`s digest (True)",
+   true
+  ],
+  [
+   "PLANTED: the first paper`s second key with its anchor lengthened is returned with count 0 (True)",
+   true
+  ],
+  [
+   "part 2`s keys by group, read from their ids: F 9, V 2 ; part 2`s head: F 9, V 2",
+   true
+  ],
+  [
+   "PLANTED GROUPS: the first key`s id given the letter X reads the groups off part 2`s head (True)",
+   true
+  ],
+  [
+   "SYNTHETIC: REMOVE-LINE between two blank lines takes the blank after it",
+   true
+  ],
+  [
+   "SYNTHETIC: REMOVE-LINE in a run of lines takes its line alone",
+   true
+  ],
+  [
+   "SYNTHETIC: INSERT-AFTER a line followed by a blank line goes after a blank line",
+   true
+  ],
+  [
+   "SYNTHETIC: INSERT-AFTER a table row goes straight after it",
+   true
+  ],
+  [
+   "SYNTHETIC: INSERT-AFTER the last row of a table, a blank line after it, goes straight after it",
+   true
+  ],
+  [
+   "SYNTHETIC: INSERT-BEFORE goes straight before",
+   true
+  ],
+  [
+   "SYNTHETIC: PARAGRAPH-AFTER adds a blank line and NEW",
+   true
+  ],
+  [
+   "SYNTHETIC: APPEND-TO-LINE adds a space and NEW",
+   true
+  ],
+  [
+   "SYNTHETIC: REPLACE-LINE with two lines of NEW",
+   true
+  ],
+  [
+   "SYNTHETIC: REPLACE-LINE whose anchor is the opening of one line, its new text that line whole (IB-Q3`s form)",
+   true
+  ],
+  [
+   "SYNTHETIC: a line kind falls back to a run inside one line",
+   true
+  ],
+  [
+   "SYNTHETIC: REPLACE-PART across lines",
+   true
+  ],
+  [
+   "SYNTHETIC: REPLACE-PART whose new text holds line ends (PS-L13`s form)",
+   true
+  ],
+  [
+   "SYNTHETIC: REPLACE-PART whose anchor runs over several lines with a table, its new text the heading after it (group N`s form)",
+   true
+  ],
+  [
+   "SYNTHETIC: an anchor not in the text is returned with count 0 (count 0, wanted 0)",
+   true
+  ],
+  [
+   "SYNTHETIC: an anchor found more than once is returned with its count (count 3, wanted 3)",
+   true
+  ],
+  [
+   "SYNTHETIC: a line kind opening two lines is returned (count 3, wanted 3)",
+   true
+  ],
+  [
+   "PLANTED VERSION: three parts, the new above the old, dated 2026-12-30, read OK (True)",
+   true
+  ],
+  [
+   "PLANTED VERSION: a major step in two parts (v3.0 to v4.0) read OK (True)",
+   true
+  ],
+  [
+   "PLANTED VERSION: a NEW dated the day before read NOT OK (False)",
+   true
+  ],
+  [
+   "PLANTED VERSION: a new version not above the old read NOT OK (False)",
+   true
+  ],
+  [
+   "PLANTED VERSION: a NEW not the edition`s name read NOT OK (False)",
+   true
+  ],
+  [
+   "PLANTED VERSION: no version key read NOT OK (False)",
+   true
+  ]
+ ],
+ "papers": [
+  {
+   "source": "day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_24.md",
+   "edition": "day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_25.md",
+   "keys": 3,
+   "named_keys": 3,
+   "src_bytes": 40223,
+   "src_sha": "b487b550a7a1408240af786b08743796ac8a3d7adc20e92d72649f91ee6c45aa",
+   "src_confirmed": true,
+   "src_clean": true,
+   "edition_absent": true,
+   "want_bytes": 40566,
+   "want_sha": "555a02e21dce01950aed02dcca4365b95ba47d2d35ebc48143ee3bc6ccf4c905",
+   "full_bytes": 40566,
+   "full_sha": "555a02e21dce01950aed02dcca4365b95ba47d2d35ebc48143ee3bc6ccf4c905",
+   "full_returned": [],
+   "full_equal": true,
+   "returned_only": null,
+   "comp_bytes": 40566,
+   "comp_sha": "555a02e21dce01950aed02dcca4365b95ba47d2d35ebc48143ee3bc6ccf4c905",
+   "comp_lines": 186,
+   "src_lines": 186,
+   "rows": [
+    {
+     "id": "WP-F1",
+     "kind": "REPLACE-PART",
+     "at": 15,
+     "count": 1,
+     "line": 60,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "WP-F2",
+     "kind": "REPLACE-PART",
+     "at": 19,
+     "count": 1,
+     "line": 63,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "WP-V1",
+     "kind": "REPLACE-PART",
+     "at": 23,
+     "count": 1,
+     "line": 5,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    }
+   ],
+   "returned": [],
+   "returned_d": [],
+   "returned_b": [],
+   "ids_src": 0,
+   "ids_comp": 0,
+   "ids_risen": 0,
+   "screens_src": 0,
+   "screens_comp": 0,
+   "version_ok": true,
+   "version_keys": 1,
+   "verdict": "EQUAL",
+   "read_back": true,
+   "source_unchanged": true,
+   "written_at": "2026-12-30T19:06:03Z"
+  },
+  {
+   "source": "phase1.5/spectral/THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_31.md",
+   "edition": "phase1.5/spectral/THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_32.md",
+   "keys": 8,
+   "named_keys": 8,
+   "src_bytes": 103850,
+   "src_sha": "b92d23287a5cf36abb01bb7d7bec89101156f15a434632d4758e7fcb07064729",
+   "src_confirmed": true,
+   "src_clean": true,
+   "edition_absent": true,
+   "want_bytes": 110790,
+   "want_sha": "1b92920b9cbd2611cc02b1640f08500c8d71f676e4330eb12ffeefd86735016e",
+   "verdict": "CARRIED: A KEY STRUCK BY THE AUTHOR AFTER THE OPENING ((4)(e)): CT-F4 ; NO KEY OF THE PAPER APPLIED, NO EDITION WRITTEN",
+   "carried": true
+  }
+ ]
+}
